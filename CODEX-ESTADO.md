@@ -1,7 +1,173 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 07:34** · publicado em **23/12/2026 07:34** (UTC-3)
+> Ultima resposta processada: **23/12/2026 07:47** · publicado em **23/12/2026 07:48** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 07:47 · sessao 87888f8bab16 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+RESUMO: achado | proximo: verificador executar REDs, mutantes e conferir sobreposicao | onde: app/ponto/services/fechamento.py:284
+
+### Entrega
+
+- Recorte da apuração aplicado nas duas lavras. `app/ponto/services/espelho.py:1319`, `app/ponto/services/he_pendente_lavrado.py:87`, `app/ponto/services/cxr_na_lista.py:79`.
+- R1, R2 e os seis controles escritos em [test_lavra_da_noite_so_a_competencia.py](ponto/tests/test_lavra_da_noite_so_a_competencia.py:144).
+- Sintaxe dos quatro arquivos e aplicabilidade dos sete patches conferidas localmente. Execução dos testes [nao verificado]. [nao verificado]
+
+**LEI-AKITA:** origem=espelho.py:1319, testemunha=autoridade_do_periodo:1034, RED=R1/R2, quem-mais-le=admin, app, PDF, folha e relavra individual, juizes novos=0, padrao=Single Source of Truth.
+
+### D-3, D-4 e D-5
+
+**D-3.** A carga histórica conserva vínculos, células, batidas, feriados, efeitos de ausência e folgas. O builder também conserva seu início de carga. O contexto da FT continua associado ao motor da respectiva fatia. `app/ponto/services/espelho.py:509,1086-1138,1199-1226`, `app/ponto/services/fechamento.py:425-426`.
+
+**Achado pendente:** `_julgados` depende do intervalo da fatia. Uma sobreposição com célula apenas antes da competência pode mudar a cobertura dos dias internos sem célula quando a janela encolhe. A confirmação executada desse caso e sua ocorrência na frota estão [nao verificado]. A resolução reside em arquivo fora do escopo desta construção. `app/ponto/services/fechamento.py:284-335`.
+
+O diff reutiliza as consultas existentes. A contagem efetiva por pessoa, inclusive a recuperação do vínculo na nova borda, está [nao verificado]. `app/ponto/services/fechamento.py:268-278`.
+
+**D-4.** A leitura indica que a régua CCT alcança as rubricas de excedente, noturno e dobra. A pendência integral lê minutos trabalhados, enquanto CXR lê as pontas e marcos. `app/core/regua_cct.py:459-478`, `app/ponto/motor_calculo_v2.py:1726-1746,1810-1883,3231-3239,3543-3569`. Prova executada [nao verificado].
+
+**D-5.** A publicação sem dia continua entrando em `sem_dia`. O contador `fora_da_competencia` pode diminuir pela redução das publicações históricas recebidas, conforme esperado. `app/ponto/services/cxr_na_lista.py:85-111,128-129`.
+
+### Mutantes
+
+| Mutante | Asserção que deve matá-lo |
+|---|---|
+| M1 — opção ignorada | R1, início das lavras, teste:157 | [nao verificado]
+| M2 — default verdadeiro | R1, piso da tela, teste:157 | [nao verificado]
+| M3 — perda da foto anterior | R2, 240 minutos e sentido `dia`, teste:172 | [nao verificado]
+| M4 — início em D+1 | R1, início da competência, teste:157 | [nao verificado]
+| M5 — `periodo_exato` | C5, presença do último dia, teste:244 | [nao verificado]
+| M6 — encolhimento dos vínculos | C3, carga do vínculo encerrado, teste:220-221 | [nao verificado]
+| M7 — descarte sem dia | C8, total e `sem_dia`, teste:260-262 | [nao verificado]
+
+Morte de cada mutante por execução [nao verificado]. Os patches abaixo passaram em `git apply --check` sobre a cópia construída.
+
+**M1**
+
+```diff
+--- a/app/ponto/services/espelho.py
++++ b/app/ponto/services/espelho.py
+@@ -1316,9 +1316,6 @@
+         vis_ini, vis_fim = apur_ini, ate_ontem(apur_fim, hoje=hoje)
+     else:
+         vis_ini, vis_fim = min(piso_visual(colaborador, hoje), apur_ini), hoje
+-        if inicio_na_competencia:
+-            carga['inicio_carga'] = vis_ini
+-            vis_ini = apur_ini
+     # A AUTORIDADE E UMA SO (E4-CALENDARIO): esta tela nao monta mais o motor, ela o pede.
+     _aut = autoridade_do_periodo(colaborador, vis_ini, vis_fim, **carga)
+     batidas, feriados, esc = _aut.batidas, _aut.feriados, _aut.esc
+```
+
+**M2**
+
+```diff
+--- a/app/ponto/services/espelho.py
++++ b/app/ponto/services/espelho.py
+@@ -1273,7 +1273,7 @@
+
+ def espelho_do_colab(colaborador, hoje: 'datetime.date', apur_ini, apur_fim, *, ano=None,
+                      modo_gestor=False, agora, periodo_exato=False, lavratura_parcial: bool = False,
+-                     inicio_na_competencia=False):
++                     inicio_na_competencia=True):
+     """BUG 139 (14/09): FONTE UNICA do espelho -- a tela do admin e o app do colaborador leem daqui.
+
+     Antes o app montava o proprio motor sobre o MES CIVIL inteiro com a escala do vinculo ATIVO, e contava
+```
+
+**M3**
+
+```diff
+--- a/app/ponto/services/espelho.py
++++ b/app/ponto/services/espelho.py
+@@ -1131,7 +1131,7 @@
+     # recebia -- `regua_para` julgava pelo ciclo DESCONHECIDO. Nenhum deles perde resposta.
+     esc = vinculo_do_dia(colaborador.pk, fim, _escalas, celulas=_celulas)
+     tipo_escala = esc.tipo_escala if esc else None
+-    _folgas = _folgas_per([_e.pk for _e in _escalas], inicio_carga, fim)
++    _folgas = _folgas_per([_e.pk for _e in _escalas], ini, fim)
+     _ef_aus = _efeitos_aus(colaborador, inicio_carga, fim)
+     inicio_previsto = max(inicio_carga, ini - _dt.timedelta(days=1))
+     _previstas = _prev_per(_escalas, inicio_previsto, fim, celulas=_celulas, folgas=_folgas,
+```
+
+**M4**
+
+```diff
+--- a/app/ponto/services/espelho.py
++++ b/app/ponto/services/espelho.py
+@@ -1318,7 +1318,7 @@
+         vis_ini, vis_fim = min(piso_visual(colaborador, hoje), apur_ini), hoje
+         if inicio_na_competencia:
+             carga['inicio_carga'] = vis_ini
+-            vis_ini = apur_ini
++            vis_ini = apur_ini + datetime.timedelta(days=1)
+     # A AUTORIDADE E UMA SO (E4-CALENDARIO): esta tela nao monta mais o motor, ela o pede.
+     _aut = autoridade_do_periodo(colaborador, vis_ini, vis_fim, **carga)
+     batidas, feriados, esc = _aut.batidas, _aut.feriados, _aut.esc
+```
+
+**M5**
+
+```diff
+--- a/app/ponto/services/he_pendente_lavrado.py
++++ b/app/ponto/services/he_pendente_lavrado.py
+@@ -84,5 +84,5 @@
+     no evento (`minutos_fora_por_dia`). Dois filtros da mesma janela divergem no dia em que um deles mudar."""
+     from ponto.services.espelho import espelho_do_colab
+     esp = espelho_do_colab(colaborador, fim, ini, fim, ano=ano, agora=agora,
+-                           inicio_na_competencia=True)
++                           periodo_exato=True)
+     return [(dd, d) for d in (esp.get('dias') or []) for dd in (data_do_dia(d),) if dd is not None and ini <= dd <= fim]
+--- a/app/ponto/services/cxr_na_lista.py
++++ b/app/ponto/services/cxr_na_lista.py
+@@ -76,7 +76,7 @@
+                 try:
+                     c = Colaborador._base_manager.select_related('empresa').get(pk=pk)
+                     esp = espelho_do_colab(c, hoje, ini, fim, agora=agora,
+-                                           inicio_na_competencia=True)
++                                           periodo_exato=True)
+                     publicados = getattr(esp.get('resultado'), 'dias_cadastro_x_realidade', None) or [] [nao verificado]
+                     ins = None
+                     for x in publicados: [nao verificado]
+```
+
+**M6**
+
+```diff
+--- a/app/ponto/services/espelho.py
++++ b/app/ponto/services/espelho.py
+@@ -1117,7 +1117,7 @@
+     # O VINCULO DO DIA PODE ESTAR FORA DA JANELA e a celula o nomeia (O69, 26/09): aqui as celulas ja
+     # estao carregadas ANTES, entao a geradora entra pela PORTA (`mais=`) -- e nao pelo remendo que o
+     # PDF ainda carrega por ter a ordem invertida (lapide em `pdf_espelho.py:304-318`).
+-    _escalas = sorted(_esc_per(colaborador.pk, inicio_carga, fim,
++    _escalas = sorted(_esc_per(colaborador.pk, ini, fim,
+                                mais={g for g in (getattr(c, 'escala_geradora_id', None)
+                                                  for c in _celulas.values()) if g}),
+                       key=lambda _e: _e.data_inicio)
+```
+
+**M7**
+
+```diff
+--- a/app/ponto/services/cxr_na_lista.py
++++ b/app/ponto/services/cxr_na_lista.py
+@@ -85,6 +85,8 @@
+                         it = {'colab': pk, 'empresa': emp.pk, 'competencia': comp, 'data': None, 'ec': None,
+                               'template_id': None, 'dono': None}
+                         it.update({k: _txt(x.get(k)) for k in _CAMPOS_DO_MOTOR if x.get(k) is not None})
++                        if x.get('dia') is None:
++                            continue
+                         if x.get('dia') is not None:
+                             d = x['dia'] if isinstance(x['dia'], datetime.date) else \
+                                 datetime.date.fromisoformat(str(x['dia'])[:10])
+```
+
+### Portão pendente
+
+RED na BASE, controles, suíte inteira, mutantes executados, censo, igualdade integral das duas lavras, ganho de tempo e opus final [nao verificado]. [nao verificado]
+
+**Pouso depende da conferência do achado D-3 pelo verificador.** `app/ponto/services/fechamento.py:284-335`.
 
 ## 23/12 07:34 · sessao b1d977c16f6c · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
 
@@ -2153,43 +2319,4 @@ A L-113 prevê aviso ao DP quando o gravado entregue muda. O corte específico d
 - A execução efetiva em produção e os colaboradores recalculados são [nao verificado].
 - Conforme decisão fornecida em x_4, qualquer mudança segue à lista ao DP. Os grupos qualificam a diferença para essa lista. [nao verificado] quanto à localização da decisão em arquivo do repositório.
 
-## 23/12 06:55 · sessao 8f5670570c42 · - · - · origem=Ronald (tmux)
-
-O leitor real é `intervalo_cadastrado(ec.tipo_escala, dia, cadastro=True, pausas=None)`, retornando a duração declarada em minutos. O pouso exige DNA com `intervalo_livre=True`, dia trabalhável e ausência de janelas fixas. A pausa pré-assinalada financeira sem batida é expressamente excluída. `app/ponto/motor_calculo_v2.py:1155-1203`, `app/ponto/juiz_batida.py:136-160`.
-
-Para consultar o cadastro sem recomputar:
-
-```python
-from escala.models import CelulaDia
-from escala.alimentacao import vinculo_do_dia_carregado
-from ponto.juiz_batida import intervalo_cadastrado
-
-def pausa_cadastrada(cid, dia):
-    cel = CelulaDia.objects.filter(
-        colaborador_id=cid, data=dia
-    ).first()
-    ec = vinculo_do_dia_carregado(cid, dia)
-    if cel is None or ec is None:
-        return 0
-    dna = cel.dna
-    if (
-        not isinstance(dna, dict)
-        or not dna.get("marcos")
-        or dna.get("intervalo_livre") is not True
-        or cel.trabalha is not True
-        or cel.escala_geradora_id not in (None, ec.pk)
-    ):
-        return 0
-    if ec.pausas_do_dia(dia, celulas={(cid, dia): cel}):
-        return 0
-    duracao, fonte = intervalo_cadastrado(
-        ec.tipo_escala, dia, cadastro=True, pausas=None
-    )
-    return duracao if fonte == "duracao declarada" and duracao > 0 else 0
-```
-
-A seleção do vínculo respeita a geradora e sua vigência, inclusive vínculos históricos. `app/escala/alimentacao.py:240-330`. A seleção das janelas consulta o DNA daquele dia. `app/escala/models.py:1313-1356`.
-
-A assinatura cadastral permite a classificação solicitada. A atribuição causal ao teto depende também de turno único fechado, pausa efetivamente batida e descontada e demais guardas do motor. `app/ponto/motor_calculo_v2.py:1163-1182`. Essa confirmação causal fica [nao verificado].
-
-_6715 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6716 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
