@@ -1,7 +1,19 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 23:06** · publicado em **22/12/2026 23:07** (UTC-3)
+> Ultima resposta processada: **22/12/2026 23:17** · publicado em **22/12/2026 23:17** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 23:17 · sessao 7c97619e8f76 · ESMERIL-DA-FABRICA · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: Code repetir o selo literal com /tmp gravavel e verificar os REDs | onde: bin/tests/test_registro_job.sh:496
+
+Cura implementada nos dois arquivos autorizados.
+
+- **28/28 casos passaram** com as pastas descartáveis redirecionadas. (`bin/tests/test_registro_job.sh:1092`)
+- C1 e C2 reproduziram os defeitos na base. C3 e C4 nasceram verdes. Os quatro casos falharam com seus respectivos mutantes.
+- O selo literal parou em R12 pela restrição de escrita em `/tmp`. A autorização para executar fora do sandbox falhou.
+
+**Entrega completa** em [r.md](/tmp/tmp.hrXmNiqyAw/r.md), com resultados, mutantes, contraexemplos e pendências.
 
 ## 22/12 23:06 · sessao 77400c5e5601 · ESMERIL-DA-FABRICA · leitura · origem=Code
 
@@ -1511,21 +1523,4 @@ Ficam [nao verificado] as próximas durações, a ocorrência dos alarmes em pro
 
 O leitor do JSON é `_dur_medida`, além da leitura do próprio valor anterior pelo medidor. `app/config/crons.py:154-168`, `bin/crons_duracao.py:102-118`. Os consumidores diretos de `DUR_MAX_S` em produção são `inicio_derivado` e `orcamento_cron.duracao_s`, este último alimentando prazos de corrente e orçamento/colisões da grade. `app/config/crons.py:284-296`, `app/config/orcamento_cron.py:17-50`, `:61-112`. Os leitores diretos de `render` são o management command, selo fabricante e testes de documentação/cron longo. `app/core/management/commands/crons.py:21,55`, `bin/tests/test_fabricante_seco.sh:234`, `app/core/tests/test_crons_na_documentacao.py:7,43`, `app/chamados/tests/test_cron_longo_sai_da_medida.py:81,401`.
 
-## 22/12 20:41 · sessao 456fab45326d · - · - · origem=Ronald (tmux)
-
-**3b — Mover o vizinho.** O primeiro horário admissível é 04:08 (00:13 + 233 min + 2 min), exigindo mover conjuntamente o `backup_all.sh`, a medição das 04:05, as métricas das 04:07 e os scores das 04:09, preservando a sequência declarada até o reload das 04:16. O selo B6 inclui os RAW. `app/config/crons.py:237-242,309,351-359,435-438`; `app/chamados/tests/test_contract_crons.py:354-373`.
-
-- O backup percorre os tenants serialmente, valida os arquivos e retém 14 dias. `scripts/backup_all.sh:5-8`; `scripts/backup_tenant.sh:4-17`.
-- A sombra agendada usa dump próprio. A modalidade `--refazer` sem `--dump-agora` continua lendo os backups. `bin/sombra.sh:330-344`; `app/config/crons.py:385-386`.
-- A janela de proteção do backup fecha todas as raias entre 03:40 e 04:45. Dinheiro nos dias úteis fecha desde 03:00. O integrador consulta essas portas, e o vigia consome a janela. `bin/trava.sh:25-38`; `bin/integrador.sh:18-23`; `app/core/esteira_vigia.py:64-65,382-390,572`.
-- Na medida da cópia, uma grade candidata seria 04:08 backup, 04:11 medição, 04:14 métricas, 04:17 scores, 04:25 reload. Permaneceria dentro da proteção até 04:45. Durações vivas e validação integral [nao verificado]. `app/config/crons_duracao.json:11-17,56`; `app/docs/CRONS.md:40`.
-
-**4 — Arquivos e dependências.** Mover a agenda toca `app/config/crons.py`, `app/docs/CRONS.md`, `app/docs/INFRA.md`, o selo que fixa 04:05 e referências do medidor. `app/docs/CRONS.md:7-10`; `app/docs/INFRA.md:58-63`; `app/core/tests/test_cron_mede_as_0405.py:16-20`; `bin/crons.sh:12`. Reavaliar também o piso 04:06 do noturno. `app/config/crons.py:635-639`.
-
-`crons.py` é exclusivo do opus. `CLAUDE.md:331-335`; `bin/codex_pergunta.sh:328,963`. A obra registrada CRON-15-FIM-B-0512-1102 também consome esse arquivo, e o registro explicita um escritor por vez. Ela serializa somente `pre_fechamento` e `health_crawl`. `app/docs/BACKLOG.md:888`; `app/docs/RELATO.md:11066`. Estado efetivo da obra e posse atual do arquivo [nao verificado].
-
-O portão por comando já foi registrado como obra SOMBRA-PORTAO-POR-COMANDO, mas requer alterar `bin/deploy.sh`, exclusivo do opus na pétrea. `app/docs/BACKLOG.md:920`; `bin/codex_pergunta.sh:351-358`; `CLAUDE.md:345-355`.
-
-**5 — Apetite proposto.** Esperar vale zero voltas de construção e uma de conferência. Mover a grade vale duas voltas. Encurtar na origem vale uma leitura do histórico existente e uma correção comprovada, teto de duas voltas. Alterar o portão pertence à obra já registrada. Estimativas [nao verificado].
-
-_6568 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6569 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
