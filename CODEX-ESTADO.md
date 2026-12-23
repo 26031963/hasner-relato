@@ -1,7 +1,81 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 11:53** · publicado em **23/12/2026 11:52** (UTC-3)
+> Ultima resposta processada: **23/12/2026 11:54** · publicado em **23/12/2026 11:54** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 11:54 · sessao 359b1b01594a · ESMERIL-DA-FABRICA · verificador · origem=Code
+
+RESUMO: bloqueia 8 | fila 1 | proximo: encerrar a tentativa pelo teto do aval | onde: bin/registro_job.py:458
+
+## 1. Os nove bloqueios
+
+| Nº | Julgamento | Fundamentação |
+|---|---|---|
+| 1 | Fecha a classe | A raiz é exportada antes das chamadas filhas e respeitada pelo escritor. `bin/suite.sh:39`, `bin/volta_intermediaria.sh:17,124`, `bin/suite_impacto_host.sh:18`, `bin/acorda.py:276`, `bin/registro_job.py:90,488`. |
+| 6 | **BLOQUEIA B1** | Fecha a espera bloqueante ordinária, mas perde contagens de avisos entre processos. `bin/registro_job.py:35-60,458-470,548-586`. |
+| 7 | **BLOQUEIA B2** | Corrige o redirecionamento externo da volta e limpa a decisão antes da segunda pista. Permanece decisão atribuída a etapa que não executou. `bin/volta_intermediaria.sh:117-175`, `bin/suite.sh:708-722`. |
+| 8 | Fecha a classe | A declaração da bateria inclui a opção que seleciona o comportamento especial do selo. `bin/suite_impacto_host.sh:46,92-94`. |
+| 9 | **BLOQUEIA B3** | Os fatos auxiliares passaram para pipe, porém o registro durável continua disputando recursos do canal original. `bin/suite.sh:282,993-1006`, `bin/registro_job.py:206-224,302-319`. |
+| 10 | **BLOQUEIA B4** | Corrige caminhos absolutos e relativos convencionais. Caminhos válidos rejeitados pelo filtro continuam descobertos. `bin/registro_job.py:268-280,436-446,627-632`. |
+| 11 | **BLOQUEIA B5** | Conta os rastros disponíveis, mas pode atribuí-los à porta errada. `bin/registro_job.py:663-686`. |
+| 12 | Fecha a classe do prazo | Recuperação e varredura têm orçamentos independentes. O vencimento produz situação indeterminada e progresso. R10 conserva o prazo ativo. `bin/registro_job.py:690-714`, `bin/tests/test_registro_job.sh:388-403,441-462`. |
+| 13 | **BLOQUEIA B6** | O parser e os chamadores instrumentados sanitizam seus erros. A entrada CLI direta permanece exposta à falha anterior ao carregamento do módulo. `bin/registro_job.py:1,766-823`, `bin/suite.sh:44-56`, `bin/volta_intermediaria.sh:20-32`, `bin/suite_impacto_host.sh:21-33`, `bin/acorda.py:249-289`. |
+
+### Contraexemplos
+
+**B1 — BLOQUEIA, nº 6.** Executar pela CLI um comando inexistente com `REGISTRO_JOB_AVISO_FD=-1`. O filho incrementa `_avisos_perdidos` ao falhar o aviso e termina com `os._exit`. O pai recebe apenas `E`, publica o resultado AMBIENTE e conserva contagem zero. O escritor conseguiu concluir o registro, embora a perda conhecida tenha desaparecido. R19 verifica a recusa do executável, mas omite a contagem. `bin/registro_job.py:54-60,257,458-470,548-586`, `bin/tests/test_registro_job.sh:929-943`.
+
+**B2 — BLOQUEIA, nº 7.** Volta com árvore válida, sem Python tocado, `OUT.log` gravável e `OUT.porque` indisponível para escrita. A suite não é chamada, `testes_rc` conserva 71 e o registro recebe `decisao=suite` com evidência. A proteção `etapa_decidida` confirma somente que o grupo externo chegou ao final. R20 cobre a falha do redirecionamento externo. `bin/volta_intermediaria.sh:92-118,119-135,154-175`, `bin/tests/test_registro_job.sh:978-982`.
+
+**B3 — BLOQUEIA, nº 9.** Suite com `TMPDIR` no mesmo filesystem do acervo e disponibilidade de inodes suficiente apenas para a execução original. A abertura pode consumir os últimos inodes com o JSON e o lock permanente, inclusive quando `rodando` falha. O `mktemp` original passa a falhar por interferência do registro, produzindo rc 3. O pipe elimina os dois auxiliares específicos, enquanto a precedência contratual de `_RCF` continua ausente. `bin/suite.sh:282,993`, `bin/registro_job.py:115-122,206-224,302-338`. Disponibilidade real do filesystem [nao verificado].
+
+**B4 — BLOQUEIA, nº 10.** Chamar a volta com `OUT="$RAIZ/logs/OBRA/volta com espaco"`. A porta aceita o caminho, produz o log e entrega sua referência absoluta. O filtro rejeita o espaço e substitui a evidência por `bin/volta_intermediaria.sh#decisao`. A própria medida classifica o log válido como descoberto. R16 prova apenas caminhos aceitos pelo filtro. `bin/volta_intermediaria.sh:87,155-175`, `bin/registro_job.py:268-280,443-445,627-632`, `bin/tests/test_registro_job.sh:812-823`.
+
+**B5 — BLOQUEIA, nº 11.** A chamada válida `sombra.sh --com-a-sombra 'simular_folha foto teste' -- true` produz um rastro atribuído a `simular_folha.sh`. O total global permanece correto, mas o total por porta exigido em F8 fica errado. A ressalva publicada reconhece a ambiguidade. `bin/sombra.sh:587-591`, `bin/sombra_trava.sh:22-31`, `bin/registro_job.py:676-684,759`.
+
+**B6 — BLOQUEIA, nº 13.** A invocação direta do escritor para `medida`, diante de módulo indisponível ou falha de inicialização do interpretador, carece da proteção externa usada pelas três portas Bash. A sanitização depende de Python alcançar o parser. O diagnóstico bruto nessa condição é justamente o comportamento exercitado por R18/M8b no dado fornecido. `bin/registro_job.py:1,766-823,867-868`, `bin/tests/test_registro_job.sh:887-897`. Incidência efetiva dessa falha pela CLI direta [nao verificado].
+
+## 2. Resto do transporte
+
+A busca na árvore não encontrou chamadas produtivas a `abre-adiado`, `fecha-adiado` ou `_recolhe_adiados`. As transições comuns e a CLI permanecem em `bin/registro_job.py:302-457,771-868`. As referências a `abre-adiado` nos selos são as guardas negativas substitutivas autorizadas. `bin/tests/test_registro_job.sh:989,1039,1054`.
+
+As três portas apresentam o protocolo original de aquisição e herança da sombra, sem dependência do escritor de registro. `bin/sombra.sh:571-629`, `bin/simular_folha.sh:61-104`, `bin/diff_janela_he_total.sh:12-42`.
+
+**F1 — FILA.** R23 ainda desativa o prazo para a ação `anota`, que inexiste na CLI atual. O ramo é órfão no selo. Sua origem específica no transporte adiado [nao verificado]. `bin/tests/test_registro_job.sh:1110-1112`, `bin/registro_job.py:771-818`.
+
+**B7 — BLOQUEIA a certificação de F2.** A cópia disponível não contém metadados Git utilizáveis. A comparação independente das três portas com a main está [nao verificado]. A ausência delas no diff fornecido é compatível com a restauração, mas não comprova a identidade exigida.
+
+## 3. Travas do registro
+
+- **Mesmo ID.** A reserva exclusiva usa lock estável e publicação por link exclusivo. A segunda reserva recebe recusa. `bin/registro_job.py:110-122,206-224,302-319`.
+- **Pai e filhos.** A abertura libera sua trava antes da execução das filhas. O vínculo pelo `id_pai` é declarativo e dispensa adquirir a trava do pai. `bin/registro_job.py:289-319,413-427`.
+- **Recuperador e titular.** A recuperação relê o estado e testa novamente a morte do titular sob a mesma trava do ID. Uma conclusão já publicada impede recuperação posterior. `bin/registro_job.py:363-411`.
+- **Ordem operacional.** A suite recolhe o processo da vez antes do fechamento durável. ACORDA fecha o registro após sair de `_passagem`. Nessas ordens não encontrei ciclo de aquisição. `bin/suite.sh:1036-1055`, `bin/acorda.py:218-246,297-313`.
+
+**B8 — BLOQUEIA por perda de registro na transição.** Dois processos usam o mesmo ID. A reserva de A conclui, B toma a trava desse ID e demora na publicação temporária anterior à recusa por colisão. O prazo de A pode vencer em `rodando`. A libera o filho com `S`, que executa sem ID, deixando no acervo a reserva com `nascimento=nao_nascido`. Depois da morte do titular, o recuperador encerra essa reserva como SEM CAUSA, embora o comando tenha executado. R16 verifica a remoção do ID diante da falha, sem verificar a verdade da reserva sobrevivente. `bin/registro_job.py:206-224,302-319,385-411,482,541-569`, `bin/tests/test_registro_job.sh:797-804`.
+
+O dado x_5 informa 35/35 resultados esperados. Esses ensaios foram considerados na leitura. Reexecução independente, equivalência com a main e ocorrência efetiva dos contraexemplos em produção [nao verificado].
+
+## 23/12 11:53 · sessao f86fdd30f346 · - · - · origem=Ronald (tmux)
+
+- Chamado vivo pelo critério de x3 resulta de `VIVOS` e `dia_do_fato(ch, fortes=True)`. A pergunta pode estar vinculada a chamado de outro dia pela autoridade `chamado_que_lista`. `app/chamados/catalogo/motor.py:24`, `app/chamados/juizes.py:90-139`, `app/chamados/services/fio.py:98-119`.
+- Pedido gravado pode ser lido pelos campos `tipo`, `hora`, `motivo` de `contexto_json.marcos_faltantes`. O pedido atual vem de `carga_da_tarefa(...).tarefa(p,d)`, projetando `instancias`, `motivo`, `hora`, `razao`, `acoes`, `rota`, `fio` e `verbos`. `app/ponto/management/commands/detectar_ausencias.py:480-502`, `app/chamados/services/tarefa_do_dia.py:44-70`, `app/chamados/services/tarefa_do_dia.py:301-354`.
+- A tarefa declara zero escritores. O crédito de perguntas deixou de relavrar durante leitura e o cache do catálogo de ausências reside em memória. Há handlers que escrevem logs em arquivo. Recomendo desabilitar logging na sonda independente. `app/chamados/services/tarefa_do_dia.py:1280-1289`, `app/chamados/services/raiox.py:65-166`, `app/ponto/catalogo/ausencias.py:240-287`, `app/config/settings/saas.py:138-176`. Ausência absoluta de efeitos transitivos e duração real [nao verificado].
+
+## 23/12 11:53 · sessao bfdcbdcd4051 · - · - · origem=Ronald (tmux)
+
+- Lâmpadas e marcos previstos: `periodos_do_dia(cel, None, com_intervalo=False, vinculos_por_id=carga.vinculos_por_id(cid))`. Os `papeis` retornam `chave`, `acesa`, `luz`, `tipo_real` e `instante_marco`. `app/ponto/juiz_batida.py:109-122,225-371`
+- Agrupar `carga.turnos(p)` pela `data_turno`, deduplicando batidas pelo PK e ordenando pelo timestamp, conforme a autoridade. `app/ponto/turnos.py:3384,3442-3468`
+- Identificar a batida pelo único HH:MM correspondente no turno e conferir `tipo_real` quando disponível. A ata carece de PK e minutos ambíguos são inconclusivos. `app/ponto/services/cartorio.py:751-755`, `app/ponto/turnos.py:1618-1629`
+- Comparar o timestamp real local com `instante_marco`, preservando a data do turno noturno. `app/ponto/turnos.py:873-888`, `app/ponto/management/commands/gerar_celulas.py:36-69`
+- Classificar as pausas por `CelulaDia.PARES_PAUSA_DNA` e a saída final por `hf`. `app/escala/models.py:1810-1827`
+- O mapa `papel_por_minuto_da_ata` exclui dias sem uma das pontas, portanto perderia a classe de saída final apagada. `app/ponto/turnos.py:1699-1700`
+
+Tempo efetivo e cobertura dos oito casos [nao verificado].
+
+## 23/12 11:53 · sessao 3beeefc86548 · ESMERIL-DA-FABRICA · verificador · origem=Code
+
+[resposta retida: caminho_de_segredo -- nao se publica credencial nem caminho de segredo]
 
 ## 23/12 11:53 · sessao 763c481f861d · - · - · origem=Ronald (tmux)
 
@@ -506,216 +580,4 @@ RESUMO: achado | proximo: encerrar pela saída (3) | onde: CLAUDE.md:282
 - Com duas voltas consumidas, uma terceira exige autorização expressa de Ronald. O precedente está em `app/docs/CORTES.md:1368`. O teto da O121 consta em `app/docs/BACKLOG.md:1415`.
 - A saída (3) encerra a obra independente, registra o saldo e utiliza uma saída existente quando aplicável, sem publicar a regressão. `CLAUDE.md:166-178`, `CLAUDE.md:270-283`.
 
-## 23/12 09:01 · sessao b5569c977e42 · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
-
-RESUMO: vermelho | proximo: devolver item (3) ao chat | onde: app/docs/LEIS.md:119
-
-**1. Bloqueio.** O item (3) afirma automaticamente «ai e codigo, nao producao». A L-085 determina que «hora depois da meia-noite herda o dia em que o plantao COMECOU» (app/docs/LEIS.md:119). Existe contraexemplo no teste de retorno do intervalo noturno (app/ponto/tests/test_o195_dia_do_turno_por_envelope.py:86-89). Portanto, a desigualdade entre dia civil e dia do juiz pode ser legítima. A atribuição automática contraria também a L-099, «Divergencia tem DONO» (app/docs/LEIS.md:124).
-
-Os demais itens respeitam:
-
-- V3 e DIVIDA-A-ZERO, «juiz novo» e «afrouxar a catraca» proibidos (app/docs/CORTES.md:1231, :846).
-- F/H encerradas e B fechada sem abrir (app/docs/CORTES.md:1482).
-- Leitura sem vaga do Codex, «so a leitura que nao alimenta portao» (app/docs/CORTES.md:1112). Permanecem obrigatórios `PAPEL: verificar` e a proibição de contagem inline pela sessão (CLAUDE.md:294, :338).
-
-**2. OMITI correto.**
-
-- D cumprido pelo ramo de encerramento, «ENCERRA com a divida registrada» (app/docs/RELATO.md:1279), com lista ao DP (:1349).
-- B cumprido, medida registrada e conclusão «cura de POUCOS CASOS» (app/docs/RELATO.md:1365-1377).
-- V2 expressamente «substitui inteiro» pelo V3 (app/docs/CORTES.md:1216).
-
-**3. Dado pessoal.** Permitido manter a lista interna em `logs/` (`.gitignore:53`) e apresentar números e `colNNN`. Há precedente literal «so o id colNNN» e proibição de nome ou CPF no chat (app/docs/CORTES.md:1165, :1168). Rege «Dado pessoal: nao exportar» (CLAUDE.md:159).
-
-**Fila:** conteúdo integral das listas, situação atual dos dias, quantidade de resolvidos e causa do col922 em dezembro [nao verificado].
-
-## 23/12 09:01 · sessao cc9803945da2 · PILHA-DA-BATIDA-RECALCULO-INLINE · verificador · origem=Code
-
-RESUMO: achado | bloqueia 1 | fila 0 | proximo: fechar concorrência e concluir volta completa | onde: app/chamados/services/disputa_emissao.py:261
-
-1. **BLOQUEIA.** R1 e R2 foram corrigidos, mas resta uma janela maior quando um chamado liberado precisa ter seu dia perguntado na segunda passada. Considere A, B e C, nessa ordem, com B inicialmente ocupado.
-
-   - **Main:** consulta A → dia A (B libera) → consulta B → dia B (C ocupa) → consulta C (exclui C).
-   - **Cópia:** lote → dia A (B libera) → dia C → releitura → dia B (C ocupa) → C permanece elegível pelo dia memorizado.
-
-   O inverso também ocorre se C ficar livre durante o dia de B. Sem dias novos na segunda passada, a releitura ocorre mais tarde que as consultas da main. Duração efetiva [nao verificado]. `app/chamados/services/disputa_emissao.py:212–266` (main conforme x_1).
-
-   A trava do reatamento continua posterior à derivação, e a costura não reconfere essa ocupação. A dúvida concorrente bloqueia pelo princípio. `app/chamados/reconciliador.py:2022–2133`, `app/chamados/services/fio.py:1270–1314`, `CLAUDE.md:166–171`
-
-2. **Verde.** Com dados estáveis, preserva ordem, desempate, aviso, candidato sem dia e filtro dos vivos. A costura continua conferindo o estado terminal. `app/chamados/services/disputa_emissao.py:202–285`, `app/chamados/services/fio.py:1136–1139`
-
-3. **Verde.** A exceção do juiz propaga nas duas passadas quando chamado. `app/chamados/services/disputa_emissao.py:212–216,264–266`
-
-4. **Verde.** Teto justificado, asserções funcionais preservadas e tetos de uma e zero consultas garantidos. M1 e M11 morreram por asserção. `app/chamados/tests/test_selo_mapa_motivos_do_dia.py:86–90,175–180,198–199`, `x_6_provas.txt:20–22,74–76`
-
-5. **Pronto parcial.** Dois REDs corretos, 276 testes verdes, onze mutantes mortos, economia de 7.490 consultas nas 68 batidas e 7.653 destinos iguais. `x_6_provas.txt:2–19,77–81`. Falta fechar o bloqueio concorrente. Volta completa [nao verificado], fora da contagem de bloqueios. [nao verificado]
-
-## 23/12 08:58 · sessao 2a22c1549ad7 · INTERVALO-FILA-DO-OPUS · leitura · origem=Code
-
-RESUMO: achado | proximo: rodar | onde: app/escala/models.py:370
-
-### 1. Obrigação real
-
-A validação recusa `comercial` em duas situações:
-
-- Qualquer ciclo com início posterior ao fim.
-- Ciclos `12x36` e `24x48`, independentemente do horário.
-
-O modelo admite outras bases, inclusive `12x36` para ciclos 5x2/6x1. O wizard permite escolhê-las na criação sem pai. Na edição e criação sob pai, o canônico fica travado. `app/escala/models.py:158-174,370-381` · `app/templates/escala/wizard_tipo_escala.html:25-61`
-
-### 2. Sonda
-
-A candidata segue o mapeamento geométrico já existente: contínuo noturno → `12x36`, contínuo diurno → `comercial`, partido → `turno_partido`. `app/ponto/management/commands/diff_reclassificar_partido.py:12-18` · `app/ponto/motor_calculo_v2.py:4139-4144`
-
-OBRIGADO significa candidata recusada com base original válida. As pessoas são as do anexo x₁ (54 tipos, 36 pessoas). A validação é o `full_clean()` usado pelo modelo. `app/escala/models.py:934-935`. Execução [nao verificado].
-
-```python
-from collections import Counter, defaultdict
-from django.core.exceptions import ValidationError
-from escala.models import TipoEscala
-from escala.servico_jornada import (
-    eh_turno_partido_do_tipo, turno_cruza_meia_noite,
-)
-
-ids = [
-    189,194,198,226,259,272,292,318,328,398,401,409,413,426,
-    428,440,446,467,468,473,475,479,482,495,499,500,510,513,
-    514,515,522,523,524,533,534,535,536,538,539,549,552,557,
-    558,563,570,571,576,579,591,592,598,600,613,614,
-]
-pessoas = {
-    189:[81,522,819], 194:[118], 198:[129,155], 328:[857],
-    398:[922,992], 401:[879], 409:[245,988], 482:[235],
-    499:[256,257,266,493,1042], 500:[131], 510:[598],
-    513:[648], 515:[218], 522:[382], 523:[474], 524:[491],
-    536:[923], 552:[369], 558:[212], 563:[1105], 576:[297],
-    591:[220,489], 592:[200], 598:[217], 614:[415,788],
-}
-P = "BASE_PARTIDA_DESENHO_CONTINUO"
-N = "BASE_NAO_PARTIDA_DESENHO_PARTIDO"
-cont = Counter()
-afetados = defaultdict(set)
-erros = Counter()
-
-for pk in ids:
-    sentido = N if pk in (194, 539) else P
-    cols = {f"col{n:03d}" for n in pessoas.get(pk, [])}
-    try:
-        t = TipoEscala.objects.get(pk=pk)
-        base, ciclo = t.tipo_base, t.tipo_ciclo
-        hi, hf = t.hora_inicio, t.hora_fim
-        partido = eh_turno_partido_do_tipo(t)
-        if (base.startswith("turno_partido") != (sentido == P)
-                or partido != (sentido == N)):
-            raise ValueError("Divergencia com x_1")
-
-        a, b = t.hora_inicio_intervalo, t.hora_fim_intervalo
-        vao = ((b.hour*60+b.minute)-(a.hour*60+a.minute)) % 1440 \
-            if a and b else "-"
-        candidata = "turno_partido" if partido else (
-            "12x36" if turno_cruza_meia_noite(hi, hf) else "comercial"
-        )
-        t.tipo_base = candidata
-        try:
-            t.full_clean()
-        except ValidationError:
-            t.tipo_base = base
-            t.full_clean()
-            classe = "OBRIGADO"
-        else:
-            classe = "EVITAVEL"
-        finally:
-            t.tipo_base = base
-
-        print("TIPO", pk, classe, base, ciclo, hi or "-", hf or "-",
-              vao, "pessoas", ",".join(sorted(cols)) or "-")
-    except Exception as exc:
-        classe = "ERRO"
-        nome = type(exc).__name__
-        erros[nome] += 1
-        print("ERRO", nome, "tipo", pk, "contagem", erros[nome])
-
-    for s in (sentido, "TOTAL"):
-        cont[classe, s] += 1
-        afetados[classe, s].update(cols)
-
-for classe in ("OBRIGADO", "EVITAVEL", "ERRO"):
-    for s in (P, N, "TOTAL"):
-        print("RESUMO", classe, s, "tipos", cont[classe, s],
-              "pessoas", len(afetados[classe, s]))
-for nome, quantidade in sorted(erros.items()):
-    print("RESUMO ERRO", nome, quantidade)
-print("FIM")
-```
-
-### 3. Minutos da folha
-
-- **Partido gravado, contínuo desenhado:** com início e fim declarados, o motor já corrige o roteamento pela geometria. `app/ponto/motor_calculo_v2.py:4111-4143`
-- **Contínuo gravado, partido desenhado:** pode alterar minutos. A fábrica mantém a classe indicada pela base, mudando o tratamento das pausas e o acesso ao juiz da ata. `app/ponto/motor_calculo_v2.py:4144,835-837,3310-3311,616-629`
-
-A base também influencia a jornada na criação e o padrão de feriado de novos vínculos. `app/escala/services/cadastro_tipo.py:285-301` · `app/escala/models.py:1041-1064`
-
-Minutos efetivamente afetados nos 54 tipos [nao verificado].
-
-### 4. Corte da obra
-
-- **Abaixo de 10 pessoas**, sem dinheiro errado já exportado, lista ao DP, correção cadastral ou aviso.
-- **A partir de 10**, segue o rito vigente. Aviso simples cabe quando resolve.
-
-O corte numérico determina a redução de escopo. A escolha entre aviso e lista depende de qual saída resolve o caso. `CLAUDE.md:179-183,250-272`
-
-## 23/12 08:57 · sessao 745bb6fcf838 · O121 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code certificar B1 e verificador avaliar D-2 | onde: app/colaboradores/services/calendario.py:733
-
-**B1 corrigido.** As duas leituras de justificativas compartilham o tratamento de exceção existente. `app/escala/utils.py:1323-1331`.
-
-**RED-CERTO**
-
-- BASE: `FAILED (failures=1)` por asserção, na falha da leitura com carga. `app/ponto/tests/test_resolver_f1a.py:112`.
-- Cópia: `Ran 45 tests — OK`, incluindo o controle da justificativa aprovada. `app/ponto/tests/test_resolver_f1a.py:63-113`.
-- Mutante: `FAILED (failures=1)`, pela mesma asserção. `app/ponto/tests/test_resolver_f1a.py:112`.
-- Ruff: [nao verificado]. Módulo indisponível nesta máquina.
-
-**D-2 — achado fora do arquivo autorizado.** A foto histórica de folgas passou a ser carregada antes do `try` do calendário. No caso sem vínculo ativo, mas com vínculo histórico, a leitura anteriormente ocorria dentro de `fatos_do_periodo`. Uma falha pode escapar sem o registro previsto pelo tratamento original, que já propagava a exceção. `app/colaboradores/services/calendario.py:733,753,759-763`, `app/ponto/precedencia.py:380-397`. Incidência real [nao verificado]. PAREI nesse achado conforme D-2.
-
-LEI-AKITA: origem=app/escala/utils.py:1323, testemunha=app/ponto/turnos.py:3443, RED=app/ponto/tests/test_resolver_f1a.py:63, quem-mais-le=app/escala/utils.py:856,1104,2038, juizes novos=0, padrao=Identity Map
-
-CASO-DE-ORIGEM: col926, comp 12/2026 → abertura abaixo de 3 s com as mesmas ofertas [nao verificado].
-
-**Mutante M1**
-
-Recoloca a leitura pela carga fora do tratamento. Morto por `ResolverJustificativaGradeTest.test_RED_justificativa_com_carga_tem_a_mesma_grade_inclusive_na_falha`, pela asserção da linha 112. Aplicabilidade conferida com `git apply --check`.
-
-```diff
-diff --git a/app/escala/utils.py b/app/escala/utils.py
---- a/app/escala/utils.py
-+++ b/app/escala/utils.py
-@@ -1320,15 +1320,17 @@ def _marcar_ausencias(colab, dias_out, ref, dias, deslocamentos=None, direcoes_d
-                         _parte(a, parciais=parciais), linha[0] if linha else None)
-     # Justificativa aprovada (esqueci_saida etc) ABONA o dia: limpa o furo
-     # (missing/orfa) sem mudar o tipo_dia. Marco o dia como justificado.
--    try:
--        if carga is None:
-+    if carga is not None:
-+        just_dias = carga.justificativas_aprovadas(colab)
-+    else:
-+        just_dias = set()
-+        try:
-             from ponto.models import Justificativa
-             jq = Justificativa.objects.filter(colaborador=colab, status='aprovada',
-                                               data_turno__gte=ini, data_turno__lte=ref)
--        just_dias = (set(jq.values_list('data_turno', flat=True)) if carga is None
--                     else carga.justificativas_aprovadas(colab))
--    except Exception:
--        just_dias = set()
-+            just_dias = set(jq.values_list('data_turno', flat=True))
-+        except Exception:
-+            just_dias = set()
-     if not cobertura and not just_dias:
-         return
-     for i, dia in enumerate(dias_out):
-```
-
-Certificação pelo Code e opus verificador pendente [nao verificado].
-
-_6779 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6783 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
