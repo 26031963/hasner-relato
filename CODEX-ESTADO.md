@@ -1,7 +1,75 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 13:02** · publicado em **23/12/2026 13:03** (UTC-3)
+> Ultima resposta processada: **23/12/2026 13:27** · publicado em **23/12/2026 13:28** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 13:27 · sessao 9e7e5d63b46b · V3-BATERIA-DE-CASOS-PELA-REGRA · construtor · origem=Code
+
+RESUMO: achado | proximo: Code rodar o recorte e os mutantes | onde: app/ponto/tests/test_o280_bateria_da_lei.py:6355
+
+### E-2 — Causa
+
+A fixture cadastrava o colaborador ativo, mas faltava a célula lavrada do dia 16. O espelho recebia uma grade vazia e `apurar` omitía o colaborador do retrato. A montagem foi corrigida com DNA e ata das quatro batidas do turno previsto.
+
+Referências: `app/ponto/services/he_pendente_lavrado.py:101`, `:156`, `:178`, `app/escala/services/leitor_celula.py:529`, `app/ponto/tests/test_o280_bateria_da_lei.py:6351`.
+
+### Resultados previstos
+
+| Caso | Resultado esperado | Onde |
+|---|---|---|
+| Col211 | Verde, 660 min. Gêmeo removido conforme medição x_1. | `app/ponto/tests/test_bateria_lavratura.py:1624` |
+| Col879, lei | RED por asserção contra `(0, 0, 0, 0, 747, 'sem_decisao')` | `app/ponto/tests/test_o280_bateria_da_lei.py:6388` |
+| Col879, gêmeo | `(120, 1167, 0, 0, 5, 'nao')` [nao verificado] | `app/ponto/tests/test_o280_bateria_da_lei.py:6391` |
+| Col879, controle sem autorização do dia 17 | `(5, 'nao')` [nao verificado] | `app/ponto/tests/test_o280_bateria_da_lei.py:6394` |
+
+O controle cobra a entrada às 19:55, cinco minutos antes do marco das 20:00. A retirada da marcação dessa ponta em `app/ponto/janela_he.py:282` deve derrubá-lo por asserção.
+
+A previsão do gêmeo considera a herança da jornada pelo vão de três horas, a autorização do dia 17 e a divisão do excedente pelo calculador. Base de 480 min, cauda de 1287 min, HE50 de 120 e HE100 de 1167 [nao verificado]. Referências: `app/ponto/motor_calculo_v2.py:1952`, `:2802`, `:2826`, `app/ponto/calculador/regras.py:900`, `:932`, `:947`.
+
+### MA — Pausa externa substituída pela batida interior
+
+A deduplicação passa a conservar a última batida repetida. Resultado previsto de 662 min contra 660 [nao verificado].
+
+Teste que deve matar o mutante: `app/ponto/tests/test_bateria_lavratura.py:1624`.
+
+```diff
+diff --git a/app/escala/utils.py b/app/escala/utils.py
+--- a/app/escala/utils.py
++++ b/app/escala/utils.py
+@@ -1483,6 +1483,7 @@
+         for _loc in seq:
+             _ts, _tp = _loc[0], _loc[1]
+             if _out and _out[-1][1] == _tp and (_ts - _out[-1][0]) < _DUP:
++                _out[-1] = _loc
+                 continue
+             _out.append(_loc)
+         return _out
+```
+
+### MB — Desconto duplicado da pausa pré-assinalada
+
+A rubrica desconta novamente os 20 minutos já retirados dos segmentos. Resultado previsto de 460 min contra 480 [nao verificado]. Referência `app/ponto/calculador/alimentacao.py:154`.
+
+Teste que deve matar o mutante: `app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:752`.
+
+```diff
+diff --git a/app/ponto/calculador/regras.py b/app/ponto/calculador/regras.py
+--- a/app/ponto/calculador/regras.py
++++ b/app/ponto/calculador/regras.py
+@@ -860,7 +860,9 @@
+             return Rubricas({}, _nd, det)
+         det['intermitente_segue_como_trabalho'] = True
+ 
+-    val['horas_trabalhadas'] = trab / 60
++    val['horas_trabalhadas'] = (
++        trab - float(pausa_min or 0) if intra_indenizada_do_motor_min is not None else trab
++    ) / 60
+ 
+     # O PISO QUANDO O JUIZ NAO SABE O PREVISTO (S5b item 2, 28/09). O motor faz exatamente isto em
+     # `MotorBase._intra_minima`: quando o previsto e 0 -- e o juiz devolve 0 tambem para "sem escala
+```
+
+**Validação local:** sintaxe AST, `git diff --check` e `git apply --check` dos dois mutantes passaram. Apenas os dois arquivos de teste autorizados foram alterados. Suite, RED e morte dos mutantes [nao verificado], pendentes do Code e do opus verificador. [nao verificado]
 
 ## 23/12 13:02 · sessao 7f21629c79de · V3-BATERIA-DE-CASOS-PELA-REGRA · construtor · origem=Code
 
@@ -1708,15 +1776,4 @@ O dado x_5 informa 35/35 resultados esperados. Esses ensaios foram considerados 
 - Pedido gravado pode ser lido pelos campos `tipo`, `hora`, `motivo` de `contexto_json.marcos_faltantes`. O pedido atual vem de `carga_da_tarefa(...).tarefa(p,d)`, projetando `instancias`, `motivo`, `hora`, `razao`, `acoes`, `rota`, `fio` e `verbos`. `app/ponto/management/commands/detectar_ausencias.py:480-502`, `app/chamados/services/tarefa_do_dia.py:44-70`, `app/chamados/services/tarefa_do_dia.py:301-354`.
 - A tarefa declara zero escritores. O crédito de perguntas deixou de relavrar durante leitura e o cache do catálogo de ausências reside em memória. Há handlers que escrevem logs em arquivo. Recomendo desabilitar logging na sonda independente. `app/chamados/services/tarefa_do_dia.py:1280-1289`, `app/chamados/services/raiox.py:65-166`, `app/ponto/catalogo/ausencias.py:240-287`, `app/config/settings/saas.py:138-176`. Ausência absoluta de efeitos transitivos e duração real [nao verificado].
 
-## 23/12 11:53 · sessao bfdcbdcd4051 · - · - · origem=Ronald (tmux)
-
-- Lâmpadas e marcos previstos: `periodos_do_dia(cel, None, com_intervalo=False, vinculos_por_id=carga.vinculos_por_id(cid))`. Os `papeis` retornam `chave`, `acesa`, `luz`, `tipo_real` e `instante_marco`. `app/ponto/juiz_batida.py:109-122,225-371`
-- Agrupar `carga.turnos(p)` pela `data_turno`, deduplicando batidas pelo PK e ordenando pelo timestamp, conforme a autoridade. `app/ponto/turnos.py:3384,3442-3468`
-- Identificar a batida pelo único HH:MM correspondente no turno e conferir `tipo_real` quando disponível. A ata carece de PK e minutos ambíguos são inconclusivos. `app/ponto/services/cartorio.py:751-755`, `app/ponto/turnos.py:1618-1629`
-- Comparar o timestamp real local com `instante_marco`, preservando a data do turno noturno. `app/ponto/turnos.py:873-888`, `app/ponto/management/commands/gerar_celulas.py:36-69`
-- Classificar as pausas por `CelulaDia.PARES_PAUSA_DNA` e a saída final por `hf`. `app/escala/models.py:1810-1827`
-- O mapa `papel_por_minuto_da_ata` exclui dias sem uma das pontas, portanto perderia a classe de saída final apagada. `app/ponto/turnos.py:1699-1700`
-
-Tempo efetivo e cobertura dos oito casos [nao verificado].
-
-_6800 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6801 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
