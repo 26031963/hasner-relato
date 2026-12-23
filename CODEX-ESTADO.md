@@ -1,7 +1,38 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 04:53** · publicado em **23/12/2026 04:52** (UTC-3)
+> Ultima resposta processada: **23/12/2026 04:55** · publicado em **23/12/2026 04:54** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 04:55 · sessao 48c2d0f13736 · ORDEM-CADASTRO-CELULA · construtor · origem=Code
+
+RESUMO: achado | proximo: Code certificar RED-CERTO e avaliar os dubles externos | onde: app/ponto/tests/test_resolver_passa_na_frente.py:169
+
+### Entrega
+
+- `app/ponto/tests/test_cadastro_futuro_sem_banco.py:338,465-489` — autocommit verdadeiro, autoridades simuladas e lista única exigindo Empresa antes do Colaborador.
+- `app/escala/tests/test_escala_nao_descreve_c5_sem_banco.py:24,82,195` — autocommit falso e `travar_entrega.assert_not_called()`. Asserções anteriores preservadas.
+
+### RED e mutantes
+
+Os dois casos isolados passaram. Na BASE, ambos falharam por `AttributeError` em `app/ponto/portas/celula.py:738`.
+
+- M2 — antecipar a trava do Colaborador inverte a lista e derruba a asserção em `app/ponto/tests/test_cadastro_futuro_sem_banco.py:484`.
+- M5 — tornar incondicional a guarda da trava da Empresa derruba a asserção em `app/escala/tests/test_escala_nao_descreve_c5_sem_banco.py:195`.
+
+### Censo externo
+
+Dublê sem `get_autocommit` em `app/ponto/tests/test_resolver_passa_na_frente.py:169`, também utilizado por:
+
+- `app/ponto/tests/test_resolver_f1a.py:64,796`
+- `app/chamados/tests/test_fio_k6_sem_banco.py:15,88`
+- `app/ponto/tests/test_saida_noturna_c48_sem_banco.py:18,208`
+
+Alcançam a validação com `somente_pergunta=True`, que dispensa a consulta ao autocommit:
+
+- `app/chamados/tests/test_saida_noturna_c45_sem_banco.py:173,183,243`
+- `app/ponto/tests/test_resolver_f1a_grade.py:115,259`
+
+Execução dos casos externos e certificação da suíte [nao verificado]. [nao verificado]
 
 ## 23/12 04:53 · sessao e09ba6db4e71 · - · - · origem=Ronald (tmux)
 
@@ -1404,57 +1435,4 @@ Lacunas:
 
 Identidade Git da cópia [nao verificado]. Nenhum arquivo criado, editado ou apagado. Uma janela de leitura excedeu o limite solicitado em `app/ponto/services/cartorio.py:1290-1442`.
 
-## 23/12 04:21 · sessao b0e52054b6cb · SELOS-LENTOS-CENSO-300 · leitura · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 1 | proximo: medir volta com entrada ja certificada | onde: bin/tests/test_censo_antes_da_vaga.sh:192
-
-### 1. Condições para aceitar a prova
-
-- Ocasião `intermediaria` e raiz correspondente ao repositório Git. (`bin/tests/test_censo_antes_da_vaga.sh:336-347`)
-- `main` válida, diretório `logs` presente e versão atual do selo encontrada no histórico de `main`. (`bin/tests/test_censo_antes_da_vaga.sh:270-283`)
-- Pouso colhido no `RELATO.md` de `main`, com `r.rc` verde, SHA completo, `deploy ok` e referências ao commit concordantes. (`bin/tests/test_censo_antes_da_vaga.sh:284-321`)
-- Na mesma obra, procura recibos `.log` e `.out` diretamente nas etapas `host*`, `inteira*` ou `pouso*`, cujo `r.rc` esteja verde. (`bin/tests/test_censo_antes_da_vaga.sh:222-250`)
-- Recibo de host com uma única linha integral de 168 mutantes executados e mortos, SHA válido e contagem verde correspondente a todos os selos da árvore certificada. (`bin/tests/test_censo_antes_da_vaga.sh:252-267`)
-- Recibo Django `CERTIFICA` com `rc=0 oom=0`. As árvores certificadas pelo host e pelo Django devem coincidir com a do pouso em caminhos, blobs e modos, excetuando `app/docs/**`. (`bin/tests/test_censo_antes_da_vaga.sh:230-235,323-332`)
-- Seleciona o primeiro pouso certificado encontrado na ordem do histórico de `main`. Depois compara a entrada da candidata com esse pouso. (`bin/tests/test_censo_antes_da_vaga.sh:311-344`)
-- Exige igualdade byte a byte dos 17 arquivos de `ENTRADAS`, todos regulares. Recusa variáveis de ambiente interferentes, módulos concorrentes, caches suspeitos e módulos Python novos nos diretórios examinados, mesmo fora de `ENTRADAS`. (`bin/tests/test_censo_antes_da_vaga.sh:133-141,167-220`)
-
-### 2. O que falhou na a16d
-
-**O principal candidato é `bin/registro_job.py`.** O diff apresenta 940 linhas acrescentadas nesse arquivo. Caso ele esteja ausente da árvore certificada, a guarda de módulo novo recusa a prova. (`x_2_medidas.txt:10`, `bin/tests/test_censo_antes_da_vaga.sh:192-195`)
-
-Dos arquivos de `bin/` alterados que o anexo lista, nenhum pertence diretamente a `ENTRADAS`. (`x_2_medidas.txt:8-16`, `bin/tests/test_censo_antes_da_vaga.sh:133-141`)
-
-Sobra outro candidato. A existência de um certificado integral utilizável da p4 ainda está [nao verificado]. O x_1 comprova a linha dos mutantes do host, mas faltam os recibos completos e a comparação das árvores. (`x_1_recibos.txt:7`, `bin/tests/test_censo_antes_da_vaga.sh:252-332`)
-
-Uma linha, executada na raiz da a16d sob o mesmo ambiente de leitura do selo, distingue os dois casos usando as próprias funções existentes:
-
-```bash
-python3 -I -c 'from pathlib import Path; r=Path.cwd().resolve(); n={"__name__":"sonda"}; exec("\n".join((r/"bin/tests/test_censo_antes_da_vaga.sh").read_text().splitlines()[123:414]),n); s=n["certificado"](r); print(s or "sem certificado", n["entradas_iguais"](r,s) if s else None, n["git"](r,"ls-tree",s,"--","bin/registro_job.py") if s else None)'
-```
-
-(`bin/tests/test_censo_antes_da_vaga.sh:270,336`)
-
-### 3. Esperado ou defeito?
-
-Se confirmado o módulo novo ausente do certificado, **é esperado**. Existe inclusive caso negativo para essa guarda. (`bin/tests/test_censo_antes_da_vaga.sh:531-532,838-839`)
-
-A prova casaria numa volta intermediária que alterasse, por exemplo, um documento de `app/docs/`, preservando as entradas certificadas e as condições de importação. (`bin/suite_impacto.py:199-218`, `bin/tests/test_censo_antes_da_vaga.sh:167-220`)
-
-O x_1 ainda não demonstra um casamento real em produção. Todas as dispensas exibem `bbbb…`, precisamente o SHA artificial usado pelo teste de propagação da ocasião. A origem de cada uma dessas linhas permanece [nao verificado]. (`x_1_recibos.txt:2-4,9`, `bin/tests/test_suite_impacto.py:15,710-725`)
-
-### 4. Tempo
-
-Dos 251 s, a parcela dos mutantes e a parcela restante estão ambas [nao verificado]. O anexo só fornece o tempo agregado. (`x_2_medidas.txt:4-6`)
-
-A prova elimina a execução dos 168 mutantes, mantendo o porteiro, as oito famílias de origem e as oito de controle. Há quatro lotes paralelos. (`bin/tests/test_censo_antes_da_vaga.sh:33-34,943-953,3030-3076`)
-
-Para atingir o teto de 200 s, são necessários pelo menos 51 s de economia líquida. Se a prova proporciona essa economia, [nao verificado].
-
-### 5. Passo único
-
-**0 linhas de código.** Medir o selo numa volta intermediária com entrada certificada preservada, VM livre, exigindo SHA real em `prova=`, `mutantes_por_prova=168` e tempo ≤ 200 s. (`bin/tests/test_censo_antes_da_vaga.sh:336-344,395-399`, `x_2_medidas.txt:4-6`)
-
-Com os dados atuais, uma cura de código ainda carece de caso vermelho demonstrado. [nao verificado]
-
-_6647 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6648 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
