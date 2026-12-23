@@ -1798,6 +1798,18 @@ PUXA FURO-APURADO-FALSE-EM-VEZ-DE-NONE -> DIA-DA-BATIDA-JUIZ-UNICO causa E: divi
 - 16:19 DESPACHO O121 mensal_fora: o TXT leva essas pessoas? caminho, regra e sonda -> Codex leitura. Os outros 12 itens nao abrem obra (ENTRADA-DE-OBRA 2)
 - 16:24 colhido ENTRADA-LOTE4-2312 r.rc (16:23 rc=0) -- 12 linhas: 1 obra (O196), 4 fatias de dona viva (O68, INTERVALO-DECLARADO, O79, O10), 3 listas ao DP (O136, O95, O178), 1 cadastro (ADMIN-ESCREVE-EMPRESA), 1 espera do Ronald (LOTE-ATRASO-ADMITIDO), 2 fechadas (O200, O235). Destinos no BACKLOG
 - 17:30 CINCO AVAIS registrados, todos opcao (a): IA-PRAZO-75-E-ENTER, ESMERIL-BATERIA-4-CASOS, O121-TROCA-DE-NOME, IA-LEITURAS-LENTAS e K1-LIBERA-B3. DECISAO TECNICA (PARADA 5), ordem: 1o o prazo do assistente (bug em producao, minutos); depois a K1, na frente da O196
+- 17:32 colhido IA-RESPONDE-INDISPONIVEL pouso_w3b/r.rc (17:31 rc=0) -- NO AR 6e55117f5: mensageria recriado com --timeout 75 e 3 trabalhadores, conferido no PID 1; saas_core e saas_ui nao tocados; selo da reciclagem verde. PROVA: logs/IA-RESPONDE-INDISPONIVEL/pouso_w3b/prova.txt, pergunta respondida em 28,3 s, 0 mortes por tempo depois do pouso; ficou abaixo dos 30 s antigos, falta uma que passe deles
+- 17:32 colhido PIRAMIDE-DOS-JUIZES volta_jp8/r.rc (17:30 rc=1) -- 144 selos de host verdes, 21.589 testes, 1 vermelho da propria obra (test_selo_1_camadas_composicoes_e_matriz); vai ao construtor. Os tres verificadores nao abriram
+- 17:32 colhido PIRAMIDE-DOS-JUIZES verif_jp8_a/r.rc (17:30 rc=3) -- nao aberto, volta vermelha
+- 17:32 colhido PIRAMIDE-DOS-JUIZES verif_jp8_b/r.rc (17:30 rc=3) -- nao aberto, volta vermelha
+- 17:32 colhido PIRAMIDE-DOS-JUIZES verif_jp8_c/r.rc (17:30 rc=3) -- nao aberto, volta vermelha
+- 17:32 colhido O196 construtor_1/r.rc (17:31 rc=9) -- parado por mim com segundos de trabalho: a VM soltou e o aval K1-LIBERA-B3 poe a K1 na frente; volta depois da bateria
+- 17:32 DESPACHO ORDEM-CADASTRO-CELULA: juncao a49df6983 do pouso A sobre a main nova, mudanca identica byte a byte a aprovada e mesmo resumo do APROVA-DIFF (dff60993c); host_k1A2 na VM e inteira_k1A2 na pista, em paralelo
+- 17:37 DECISAO TECNICA (PARADA 5): a V3-BATERIA sai do pouso B da K1, porque o B3 dela segue armado e o aval soltou so o da K1 (LEI-AKITA 9); inteira_k1B cancelada por mim e trocada pela inteira_k1B2 (e5d721587, so a K1)
+- 17:37 colhido ORDEM-CADASTRO-CELULA inteira_k1B/r.rc (17:35 rc=9) -- cancelada por mim, trocada pela inteira_k1B2
+- 17:37 colhido FOLGA-TRABALHADA-RESOLVE construtor_ft/r.rc (17:37 rc=9) -- esperava a pasta velha do pouso A; trocado pelo construtor_ft2
+- 17:37 PUXA PIRAMIDE-DOS-JUIZES -> ORDEM-CADASTRO-CELULA: o pouso da K1 acrescenta juiz ao registro que a PIRAMIDE confere
+- 17:37 DESPACHO IA-RESPONDE-INDISPONIVEL, O121 e ESMERIL-DA-FABRICA: a (trava do Enter), b (nome da variavel), c (teste do registro) -> Codex construtor, nessa ordem, depois da bateria do pouso A; bateria do pouso B em seguida; O196 e FOLGA depois dela
 - 16:24 PUXADA O196 -> dossie no Codex, teto 2 voltas: (1) o defeito existe, conferido em recalcular_fechamento.py:57-71 (a foto le so FechamentoMensal); (2) 597 colabs com linha diaria; (3) a unica saida existente e um script avulso da comp 10 em bin/, ao lado da porta; (4) so le o resultado da lavra; (5) 2 voltas. Mao unica: opus final antes do pouso
 - 16:24 colhido IA-RESPONDE-INDISPONIVEL inteira_f1/r.rc (16:23 rc=0) -- suite inteira do prazo com a frase: 21553 testes, 0 vermelhos. A trava do Enter, se autorizada, muda a arvore e pede suite nova
 - 16:26 colhido O121 mensal_fora/r.rc (16:25 rc=0) -- quem esta fora do universo NAO vai no TXT; o mensal gravado e sobra parada. So o desligado com demissao anterior a janela sai do universo. Falta medir o risco oposto: alguem fora do universo com batida na janela ficaria sem receber. Sonda conferida, com batidas e status somados por mim, largada na sombra (sonda_fora)
@@ -18438,6 +18450,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**23/12 17:36:11 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:822f8778ba (9894 car., na trilha privada)
 
 **23/12 17:30:00 disjuntor (NEGOU CHAVE)** -- agente principal -- Bash -- alvo sha1:67e863d57e (4908 car., na trilha privada)
 
