@@ -1720,6 +1720,8 @@ PUXA FURO-APURADO-FALSE-EM-VEZ-DE-NONE -> DIA-DA-BATIDA-JUIZ-UNICO causa E: divi
 - 14:48 colhido O121 frota_f2t1/r.rc (14:44 rc=0) -- versao anterior: 419 calendarios iguais; acima de 3 s, 49 pessoas antes e 18 depois; o pior caso, de 10,2 s para 6,7 s. DESPACHO: frota_f2t1e com 729ce1cb5
 - 14:48 colhido JUSTIFICATIVA-PAGA-O-PERIODO medida_2312/roda/r.rc (14:46 rc=0) -- a 1a rodada caiu em 2 partes por corrida no usuario leitor, refeitas espacadas. Desconto real: 17 pessoas e 1.757 min na 10, ja paga fora do sistema; 3 pessoas e 129 min na 11. DESPACHO: dossie_2312 no Codex
 - 14:48 colhido REJULGAR-61-COBPARC medida_2312/roda/r.rc (14:47 rc=0) -- 76 atas lidas, 47 do recorte antigo, 0 mudam de veredito; 1 pessoa com 42 min a mais de desconto em competencia entregue. Fecha sem ato
+- 14:51 colhido V3-BATERIA-DE-CASOS-PELA-REGRA verif_v5/r.rc (14:50 rc=0) -- 0 bloqueios, fila 4; espera o pouso A da K1 para entrar na juncao do pouso B
+- 14:54 colhido JUSTIFICATIVA-PAGA-O-PERIODO dossie_2312/r.rc (14:53 rc=0) -- DECIDIDO PELA LEI ENTRADA-DE-OBRA (3): lista ao DP e 3 casos na V3-BATERIA, sem obra | contestavel. 27 dias de 20 pessoas com desconto. A cura inteira passa pelo motor v2 e so com ! do Ronald
 - 14:07 RETOMA-VAGA e COLHE-AUTO (titulos repetidos): construtor livre porque a bateria de host da PIRAMIDE ocupa a VM desde 13:52 e a REGRA DO TETO DE HOST nao deixa Codex junto; construtor_k1r6 e a medida da JUSTIFICATIVA abrem sozinhos quando ela acabar. Nas raias nada mais tem passo de construtor: O121 e DIA esperam resposta, PISTA-PESO a instalacao, FOLGA-TRABALHADA e V3-BATERIA a K1 no ar, LIMPEZA-3 e REGISTRO-LIMPO as 18:00
 - 02:14 PUXADA DIA-DA-BATIDA-JUIZ-UNICO causa F, construtor_F1 -> vaga de construtor. Ordem do aval: D encerrada, E no verificador, G parada no teto; o runner nao tem passo pronto para o Codex. Dossie de 22/12 conferido: os arquivos de producao nao mudaram ate a main de hoje
 - 02:10 colhido DIA-DA-BATIDA-JUIZ-UNICO construtor_E3/r.rc (02:08 rc=0): 3o duble da causa E curado, diff lido, commit ea7e6303c na copia; recorte_E3 (controle e 1 mutante) nas pistas e o verificador da E religado atras dele
@@ -18352,6 +18354,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**23/12 14:54:14 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:ca58d055b0 (423 car., na trilha privada)
 
 **23/12 14:44:28 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:0d344e3453 (3991 car., na trilha privada)
 

@@ -1,7 +1,167 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 14:51** · publicado em **23/12/2026 14:51** (UTC-3)
+> Ultima resposta processada: **23/12/2026 14:53** · publicado em **23/12/2026 14:54** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 14:53 · sessao f5916f1f1289 · JUSTIFICATIVA-PAGA-O-PERIODO · leitura · origem=Code
+
+RESUMO: achado | proximo: lista ao DP dos descontos e casos na V3-BATERIA | onde: app/ponto/services/dia_pago.py:408-421
+SAIDA: lista ao DP | pessoas com desconto: 20 | minutos: 1886
+
+## 1. Impacto financeiro da divergência
+
+A contagem confere, considerando o arredondamento dos minutos de desconto por dia. As referências aos anexos abaixo numeram as linhas do conteúdo fornecido.
+
+| Medida | Comp. 10 | Comp. 11 |
+|---|---:|---:|
+| Dias divergentes no x_2 | 141 | 30 |
+| Dias divergentes visíveis no x_3 | 141 | 29 |
+| Pessoas divergentes no x_2 | 83 | 25 |
+| Dias divergentes com desconto | 24 | 3 |
+| Pessoas com desconto | 17 | 3 |
+| Desconto na sombra, minutos exatos | 1.758,29 | 128,71 |
+| Desconto arredondado por dia | 1.757 | 129 |
+| Desconto na lavratura, minutos exatos | 1.645,11 | 128,71 |
+| Dias divergentes sem desconto, confirmados | 117 | 26 |
+
+Fontes: `x_2_soma.txt:1-42`, `x_3_dias.txt:1-381`.
+
+São **20 pessoas distintas, 27 dias e 1.887 minutos exatos** de desconto na sombra. A segunda linha deste relatório usa a medida da sessão, arredondada individualmente por dia. (`x_3_dias.txt:1-381`)
+
+A diferença de novembro corresponde a um dia, uma pessoa e 660 minutos de abono faltante. O x_3 contém uma linha DSR de col1004, mas a identidade do dia omitido permanece [nao verificado]. (`x_2_soma.txt:25-36`, `x_3_dias.txt:110`)
+
+### O que muda para a pessoa
+
+| Efeito | Conclusão | Fonte |
+|---|---|---|
+| Rubrica 8069 | Soma atraso e saída antecipada. Há 26 dias divergentes com esses descontos. | `app/folha/export.py:453-475` |
+| Rubrica 8792 | Uma falta decidida de 528 minutos, col507 em 02/10. A exportação expressa a falta em dias. | `app/folha/export.py:125-143,215-220` |
+| DSR | Zero furo do motor nas datas justificadas. A proteção já funciona por esse caminho. | `app/ponto/motor_calculo_v2.py:3023-3050,3918-3924` |
+| HE | O abono faltante não integra diretamente a rubrica de HE. O efeito individual sobre HE permanece [nao verificado]. | `app/folha/export.py:453-475,845-857` |
+| Espelho, fechamento e prontidão | O abono faltante altera os totais apresentados e a cobertura do previsto. | `app/ponto/services/fechamento.py:1338-1342`, `app/folha/export.py:1250-1258` |
+
+### Lista dos dias com desconto
+
+Minutos apurados na sombra, por dia, com datas de 2026.
+
+| Comp. | Pessoa | Dia e minutos | Rubrica | Fonte |
+|---|---|---|---|---|
+| 10 | col055 | 27/09 — 176,16 | 8069 | `x_3_dias.txt:304` |
+| 10 | col224 | 11/10 — 14,60 | 8069 | `x_3_dias.txt:15` |
+| 10 | col358 | 30/09 — 1,24 | 8069 | `x_3_dias.txt:241` |
+| 10 | col373 | 16/10 — 113,49 | 8069 | `x_3_dias.txt:137` |
+| 10 | col428 | 25/09 — 71,93 | 8069 | `x_3_dias.txt:34` |
+| 10 | col451 | 01/10 — 15,03 | 8069 | `x_3_dias.txt:326` |
+| 10 | col507 | 02/10 — 528 | 8792 | `x_3_dias.txt:331` |
+| 10 | col564 | 23/09 — 162,89; 01/10 — 20,06; 10/10 — 18,15 | 8069 | `x_3_dias.txt:44,46,49` |
+| 10 | col634 | 12/10 — 18,63 | 8069 | `x_3_dias.txt:264` |
+| 10 | col736 | 26/09 — 56,49; 03/10 — 29,34; 10/10 — 18,45 | 8069 | `x_3_dias.txt:60-62` |
+| 10 | col741 | 30/09 — 17,47 | 8069 | `x_3_dias.txt:155` |
+| 10 | col826 | 10/10 — 22,84 | 8069 | `x_3_dias.txt:271` |
+| 10 | col836 | 03/10 — 45,07; 10/10 — 34,80 | 8069 | `x_3_dias.txt:77-78` |
+| 10 | col869 | 22/09 — 30,89 | 8069 | `x_3_dias.txt:177` |
+| 10 | col922 | 01/10 — 10,53 | 8069 | `x_3_dias.txt:284` |
+| 10 | col961 | 26/09 — 199,39; 29/09 — 89,08; 10/10 — 57,87 | 8069 | `x_3_dias.txt:201-204` |
+| 10 | col967 | 09/10 — 5,89 | 8069 | `x_3_dias.txt:378` |
+| 11 | col334 | 24/10 — 15,18 | 8069 | `x_3_dias.txt:238` |
+| 11 | col788 | 27/10 — 26,54 | 8069 | `x_3_dias.txt:69` |
+| 11 | col996 | 25/10 — 86,99 | 8069 | `x_3_dias.txt:108` |
+
+Duas diferenças entre sombra e lavratura explicam os 113,18 minutos adicionais de outubro.
+
+- col564, 23/09. Sombra 162,89, lavrado 109,71. (`x_3_dias.txt:44`)
+- col373, 16/10. Sombra 113,49, lavrado 53,49. (`x_3_dias.txt:137`)
+
+### Abono faltante sem desconto
+
+- **Comp. 10:** 117 dias, com 36.421 minutos de abono faltante.
+- **Comp. 11:** 26 dias visíveis, com 10.711 minutos de abono faltante. Pelo agregado, são 27 dias e 11.371 minutos.
+
+Esses dias apresentam falta, atraso e saída antecipada zerados. O efeito comprovado está nos totais de abono, espelho e prontidão. (`x_2_soma.txt:1-42`, `x_3_dias.txt:1-381`, `app/folha/export.py:1250-1258`)
+
+**Importante:** a coexistência de desconto e abono faltante ainda não demonstra quanto do desconto seria eliminado pela cura. As rubricas possuem cálculos próprios. (`app/folha/export.py:125-143,453-475`)
+
+## 2. A regra vigente
+
+O corte JUSTIFICATIVA-COMPLETA-ATE-O-PREVISTO de 14/11 determina literalmente:
+
+> a justificativa aprovada paga o que FALTA para o trabalhado do dia chegar ao previsto, nunca mais que isso e nunca negativo; todo trabalho do dia entra na soma, inclusive turno curto anterior; o que passar do previsto NAO e pago pela justificativa, vai para a lista do admin como hora alem do turno (porta da HE). Nenhum dia vira falta nem perde DSR por causa desta regra. Esqueci_saida aprovada sem saida informada segue a mesma conta. O motor e o periodos_justificados leem o MESMO juiz: um numero so.
+
+`app/docs/CORTES.md:693`
+
+O aval posterior confirma:
+
+> JUSTIFICATIVA paga max(0, previsto - trabalhado) e nada alem, excedente sem porta nova
+
+`app/docs/PROMPTS.md:2312`
+
+O aval COBERTURA-ABONO-DO-PERIODO já havia determinado:
+
+> NAO pousa enquanto nao houver quem pague o periodo
+
+E exige DIFF de frota publicado antes da pergunta do motor. (`app/docs/CORTES.md:608`, `app/docs/LEIS.md:371,442`)
+
+### Compatibilidade com as demais regras
+
+| Regra | Conclusão |
+|---|---|
+| L-032 | Compatível. O intervalo cadastrado sai da jornada. A conta do abono usa o previsto e o realizado apurados respeitando essa regra. (`app/docs/LEIS.md:82`, `app/docs/CORTES.md:811`) |
+| Célula soberana | Compatível. O previsto e o realizado devem vir da autoridade do dia, preservando o DNA congelado e o número único. (`app/docs/LEIS.md:60,71`) |
+| Informar a hora | Compatível. O formulário pede literalmente “Informe o horário mais próximo do real”. Quando informada e vinculada à entrada, a saída pode ser materializada. Para a justificativa já aprovada sem hora informada, vale expressamente o corte de 14/11. (`app/templates/ponto/justificativa_form.html:60-63`, `app/ponto/services/justificativa.py:385-455`, `app/docs/CORTES.md:693`) |
+
+A classe específica de `esqueci_saida` sem batida casada ao marco pertence à lista de cadastro do admin. A identificação dessa classe em cada dia da sonda permanece [nao verificado]. (`app/docs/CORTES.md:614`)
+
+## 3. ENTRADA-DE-OBRA
+
+| Pergunta | Veredito |
+|---|---|
+| **(1) Já faz ou é cadastro?** | **ESTRUTURA.** A justificativa conserva o tipo `trabalho`, enquanto o mapa financeiro exige `ausencia` para abonar. Cadastro e decisões particulares precisam de tratamento próprio. (`app/escala/utils.py:1386-1391`, `app/ponto/services/dia_pago.py:408-421`) |
+| **(2) Quanto afeta?** | 17 pessoas em outubro, três em novembro, pelos descontos medidos na função real. A devolução efetivamente devida permanece [nao verificado]. (`x_3_dias.txt:1-381`, `CLAUDE.md:263-269`) |
+| **(3) Cabe em saída existente?** | **Sim.** Lista ao DP para conferência financeira, porta do admin para fatos e decisões de cadastro, V3-BATERIA para a regra estrutural. (`CLAUDE.md:270-272`, `app/docs/LEIS.md:124,138`, `app/docs/BACKLOG.md:1779`) |
+| **(4) Depende de juiz em obra?** | Uma construção que consuma a entrada ainda em unificação da DIA-DA-BATIDA-JUIZ-UNICO deve entrar como fatia da dona. O cruzamento preciso permanece [nao verificado]. (`CLAUDE.md:273-276`, `app/docs/BACKLOG.md:1943`) |
+| **(5) Teto** | Uma entrega de lista ao DP e três casos pela regra na V3-BATERIA, como saída proposta. A abertura de construtor exigiria teto escrito próprio. (`CLAUDE.md:277-283`) |
+
+### Outubro já pago fora do sistema
+
+O corte confirma o pagamento externo da competência 10 das empresas 2, 3 e 4. O estado `ABERTA` da sonda verifica a existência de TXT vigente no sistema. (`app/docs/CORTES.md:709`, `app/folha/export.py:670-708`)
+
+Isso mantém os 17 colaboradores medidos no item (2), acima do limiar de dez, e encaminha a conferência do pagamento efetivo ao DP. O holerite, o valor efetivamente descontado e eventual restituição permanecem [nao verificado]. (`CLAUDE.md:252-269`, `app/docs/LEIS.md:160`)
+
+## 4. Decisão pela lei viva
+
+**Lista ao DP, acompanhada dos casos da V3-BATERIA.**
+
+O item (3) da ENTRADA-DE-OBRA admite saída existente mesmo acima de dez pessoas. Novembro já está abaixo desse limiar. (`CLAUDE.md:263-283`)
+
+A cura integral na V2 exige `!` do Ronald.
+
+- A tentativa anterior pela porta de ausência parcial, com motor intocado, está registrada em `app/docs/CORTES.md:614`.
+- O corte JUSTIFICATIVA-B-NAO-FECHA passou a exigir que o motor leia a mesma fonte do período pago. (`app/docs/CORTES.md:631`)
+- O motor recebe datas justificadas e calcula abono binário. O mapa financeiro pode ser corrigido em `por_dia_da_grade`, mas a autoridade do motor continuaria divergente. (`app/ponto/motor_calculo_v2.py:3028-3050`, `app/ponto/services/dia_pago.py:386-421`)
+- O aval anterior do motor está gasto. Uma nova intervenção exige DIFF publicado e novo `!`. (`app/docs/BACKLOG.md:2570,3508`)
+
+Portanto, a saída atual cabe na lista e na bateria. O DIFF necessário para autorizar uma cura integral na V2 permanece [nao verificado].
+
+## 5. CASOS-DE-ORIGEM
+
+Escolho três casos que cobrem o caso histórico, o desconto de pontualidade e a falta decidida, conforme a exigência de resposta pela regra em `CLAUDE.md:39-49`.
+
+| Caso | Conta pela regra de 14/11 | Efeito observado |
+|---|---|---|
+| **col789, 11/10, comp. 10** | 440 − 0 = **440 min de abono** | Abono atual zero, desconto zero. É o RT-04 da própria obra. (`x_3_dias.txt:158`, `app/docs/BACKLOG.md:2570`) |
+| **col428, 25/09, comp. 10** | 660 − 589 = **71 min de abono** | Abono atual zero, atraso de 71,93 minutos, zero marcos dispensados. (`x_3_dias.txt:34`) |
+| **col507, 02/10, comp. 10** | 528 − 0 = **528 min de abono** | Abono atual zero, falta decidida de 528 minutos. Exige conferência do veredito pelo DP. (`x_3_dias.txt:331`, `app/folha/export.py:125-143`) |
+
+A resposta dos três casos decorre de `app/docs/CORTES.md:693`. No terceiro, o cancelamento da falta decidida depende da resolução das decisões coexistentes. (`app/escala/utils.py:1335-1345`)
+
+## Pendências de verificação
+
+- Identidade do trigésimo dia divergente de novembro [nao verificado].
+- Universo de dezembro, marcado `universo_nao_sei=4` em `x_2_soma.txt:63`.
+- Pagamento efetivo, HE individual e delta financeiro após a cura [nao verificado].
+- Confirmação independente do hash Git, pois a cópia não contém metadados Git [nao verificado].
+
+Leitura concluída. Nenhum arquivo criado, editado ou apagado.
 
 ## 23/12 14:51 · sessao d5669ff94348 · - · - · origem=Ronald (tmux)
 
@@ -2134,42 +2294,4 @@ A execução dos comandos inofensivos está expressamente autorizada no anexo (`
 
 Disponibilidade e comportamento efetivo do systemd na VM [nao verificado]. Nenhuma prova foi executada nesta conferência.
 
-## 23/12 14:27 · sessao 647e862b7519 · PISTA-PESO · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir RED e mutante | onde: bin/tests/test_pista_admissao.sh:249
-
-**Cura**
-
-- `saiu()` passa a retornar `True` também diante de `ProcessLookupError` (`bin/tests/test_pista_admissao.sh:249`).
-- `encerra()` já trata essa exceção (`bin/tests/test_pista_admissao.sh:282`).
-- Preservadas as verificações de identidade em `mata()` (258), do comando pai (39) e dos descritores (158, 928). Nenhum outro leitor com a semântica de saída foi encontrado.
-
-**Verificação local**
-
-- RED na base — `caso24`, rc 1 por `ProcessLookupError`.
-- Cópia corrigida — `OK caso24`, rc 0.
-- Caso de origem — `OK caso18`, rc 0.
-- `bash -n` — rc 0.
-
-O `caso24` verifica tanto o dono vivo quanto o ESRCH injetado, sem espera (`bin/tests/test_pista_admissao.sh:1079-1107`). Bateria host completa [nao verificado].
-
-**Mutante**
-
-```diff
---- a/bin/tests/test_pista_admissao.sh
-+++ b/bin/tests/test_pista_admissao.sh
-@@ -246,6 +246,6 @@
-             try:
-                 stat = Path(f"/proc/{pid}/stat").read_text().rsplit(")", 1)[1].split()
-                 return stat[0] == "Z" or stat[19] != self.dono(id)[2]
--            except (FileNotFoundError, ProcessLookupError):
-+            except FileNotFoundError:
-                 return True
-         ate(saiu, "saida do executor")
-```
-
-Mutante executado em memória, morto pelo `caso24` com rc 1 e `ProcessLookupError` (`bin/tests/test_pista_admissao.sh:1094`).
-
-LEI-AKITA: origem=bin/tests/test_pista_admissao.sh:249, testemunha=bin/tests/test_pista_admissao.sh:282, RED=caso24 (1079), quem-mais-le=bin/suite_impacto_host.sh:20, juizes novos=0, padrao=n/a (instrumento).
-
-_6840 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6841 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
