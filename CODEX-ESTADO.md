@@ -1,7 +1,230 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 13:50** · publicado em **23/12/2026 13:49** (UTC-3)
+> Ultima resposta processada: **23/12/2026 13:52** · publicado em **23/12/2026 13:53** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 13:52 · sessao 76736621e5fe · ENTRADA-LOTE-2312 · leitura · origem=Code
+
+RESUMO: achado | proximo: JUSTIFICATIVA-PAGA-O-PERIODO — retomar pela sonda da HJ-093, medindo abono, falta e DSR | onde: app/docs/BACKLOG.md:816
+
+## Regra de entrada
+
+Apliquei os cinco critérios de abertura, incluindo o mínimo de 10 colaboradores, a possibilidade de resolver pela porta existente, a absorção pela obra dona do juiz e o teto de voltas. `CLAUDE.md:255-283`. [nao verificado]
+
+Para todas as sondas propostas:
+
+- Competência pela autoridade `janela_atual` ou `janela_fechamento`. `app/ponto/janelas.py:66-75`.
+- Dinheiro pela função `recalcular_fechamento_mes`, com `somente_leitura=True`, `retornar_objeto=True`, `calcular_devido=True` e `lavrar_dias_pagos=False`. `app/ponto/services/fechamento.py:654-679,755`.
+- Estratificação pelo atributo da causa, conferida na competência anterior. `CLAUDE.md:264-269`.
+
+Os números históricos abaixo são os registrados nos documentos da cópia. Atualização em produção e identidade Git da cópia [nao verificado].
+
+## 1. DESLIGAR-LIQUIDA-TUDO
+
+**(0) Estado:** absorvida pela DESLIGADO-PORTA-DO-CHAMADO, inicialmente item (d) da O50. A fatia de origem pousou em 18/12, `b4ba47a7c`. A porta de reversão do passivo foi arquivada. `app/docs/BACKLOG.md:748,1524,2074,2385`, `app/docs/RELATO.md:14881`.
+
+**(1) Já faz?** Sim, quanto à liquidação na origem. `executar_desligamento` chama `_efetivar`, percorre o universo de liquidação, encerra perguntas pela via própria e fecha disputas e chamados. O cron usa a mesma porta. O antigo requisito de criar especificamente `desligamento_revisao` não teve entrega confirmada. `app/colaboradores/services/desligamento.py:137-185,225-269`, `app/chamados/models.py:3744-3753`, `app/colaboradores/management/commands/efetivar_desligamentos_agendados.py:32-45`.
+
+**(2) Medida:**
+
+- 13/11: 39 respostas sem veredito em sete disputas e 396 chamados no levantamento inicial. `app/docs/RELATO-ARQUIVO.md:46371`.
+- 18/12: saldo de 48 chamados de 10 desligados. `app/docs/PROMPTS.md:3994`.
+- Dias e minutos por competência [nao medido].
+
+Sonda mínima: `reparar_passivo_desligamento` em DRY, usando `classificar_vivos_desligados` e `universo_da_liquidacao`. Agrupar perguntas e chamados por colaborador, dia do fato e competência, consultando a conta correspondente. `app/chamados/management/commands/reparar_passivo_desligamento.py:24-59`.
+
+**(3) Saída existente:** lista administrativa do passivo. O comando recusa `--apply`. `app/chamados/management/commands/reparar_passivo_desligamento.py:25-26`.
+
+**(4) Dependência:** eventual alteração do encerramento dos vínculos ou da cobrança cruza ORDEM-CADASTRO-CELULA. A liquidação das perguntas já tem dona própria. `app/docs/BACKLOG.md:2232,2385`.
+
+**(5) Apetite:** zero voltas independentes. Eventual retomada do passivo exige caso real e reversão. Tocaria `reparar_passivo_desligamento.py`, a porta de desligamento e seus testes. Alteração de escala, vínculo ou gravado exportado exige `!`. `app/docs/BACKLOG.md:2074`, `CLAUDE.md:193-196`.
+
+## 2. HJ-091-REJEITADA-SOBREVIVE-A-JANELA
+
+**(0) Estado:** decidida em 13/12, às 23:42, pela saída de aviso ao DP. Entrega do aviso específico [nao verificado]. `app/docs/BACKLOG.md:750`.
+
+**(1) Já faz?** Parcialmente. O espelhamento preserva a rejeitada enquanto ela existe. A retirada do dia da janela pode apagar a ausência pela FK, inclusive rejeitada. O retorno do dia pode criar uma nova ausência aprovada. `app/ponto/services/ausencia.py:1615-1662,1711-1728`.
+
+**(2) Medida:** 18 colaboradores candidatos e zero sequências provadas em 13/12. Dias e minutos [nao medido]. `app/docs/BACKLOG.md:750`.
+
+Sonda mínima: cruzar a trilha de alterações do agendamento com a rejeição do DP, procurando a sequência rejeitada → retirada → retorno. Consultar `efeitos_da_ausencia` e a conta da competência para os casos encontrados. `app/ferias/views.py:544-550`, `app/ponto/services/ausencia.py:1732-1743`, `app/ponto/services/efeito_ausencia.py:28-65`.
+
+**(3) Saída existente:** aviso na edição administrativa de férias, que já possui canal de avisos, e lista de vetos ao DP. `app/ferias/views.py:525-530,560-565`, `app/ponto/services/ausencia.py:1666-1696`.
+
+**(4) Dependência:** o aviso é independente. Uma eventual cura da persistência da rejeição altera a entrada de ausência que repercute na célula, exigindo conferência com ORDEM-CADASTRO-CELULA. `app/docs/BACKLOG.md:2232`.
+
+**Lei falta:** a rejeição deve sobreviver à retirada e posterior reinclusão do dia? O corte HJ-091-REJEITADA-GANHA-A-ORIGEM preserva o status no vínculo de uma rejeitada existente. L-007 disciplina escritor e trilha. Nenhum desses textos decide a sobrevivência depois da exclusão. `app/docs/PROMPTS.md:2281`, `app/docs/LEIS.md:65,140`, `app/docs/BACKLOG.md:750`.
+
+**(5) Apetite:** zero voltas de obra. Se o aviso estiver faltando, proposta de uma volta em `ferias/views.py` e teste da edição. Sem necessidade de motor, escala, vínculo ou exportada para entregar o aviso. `CLAUDE.md:270-283`.
+
+## 3. PARIDADE-ABSOLVIDAS-168
+
+**(0) Estado:** absorvida pela BUG-PAR. A obra dona foi encerrada e a BUG-PAR-VOLTA-AGORA pousou em 16/11, merge `41f5648af`. `app/docs/BACKLOG.md:752,2683,2807`.
+
+**(1) Já faz?** A porta e o universo congelado existem. O predicado lê a via, o carimbo anterior a 18/10 e a lâmpada do marco. O contador distingue pendência administrativa, entregue, sem dia e resolvida. Aplicação efetiva das 103 [nao verificado]. `app/chamados/services/materializacao.py:279-308,326-356`, `app/chamados/services/validacao.py:343-405`.
+
+**(2) Medida:** em 13/11, 168 respostas de 70 colaboradores, competências 07–11. Das 168, 65 acesas e 103 destinadas ao tratamento da BUG-PAR, sendo 87 apagadas e 16 indecidíveis. `app/docs/BACKLOG.md:752`, `app/docs/RELATO-ARQUIVO.md:46340-46342`. Dias distintos e minutos [nao medido].
+
+Sonda mínima: `bug_par_103` em DRY, contador real e `competencia_do_fato`, agrupando colaboradores, dias e respostas pelo destino. Consultar a lâmpada e a conta real do espelho para quantificar minutos. `app/chamados/management/commands/bug_par_103.py:37-95`, `app/chamados/services/materializacao.py:872-885`.
+
+**(3) Saída existente:** lista ao DP para o saldo. O corte posterior mantém as listas 163/75/84 sem plantio. `app/docs/CORTES.md:1003`.
+
+**(4) Dependência:** competência entregue e competência paga cruzam O121 e ORDEM-CADASTRO-CELULA. O corte das listas continua delimitando a ação. `app/docs/CORTES.md:1003`, `app/docs/PROMPTS.md:4297`.
+
+**(5) Apetite:** zero voltas. Os arquivos da porta já existem em `chamados/services/materializacao.py`, `validacao.py` e `management/commands/bug_par_103.py`. Qualquer intervenção no gravado exportado exige `!` específico. `app/docs/PROMPTS.md:2242`, `CLAUDE.md:193-196`.
+
+## 4. RAIOX-DIAS-DERIVA
+
+**(0) Estado:** feita em 13/12, às 04:02, merge `00d5b2e31`. As sobras pertencem à RAIOX-DIAS-DERIVA-FILA. `app/docs/BACKLOG.md:753-754`.
+
+**(1) Já faz?** Sim. Preview, matriz e PDF passaram a consumir os dias publicados pelo juiz e a mesma função de contagem. `app/folha/views.py:339-362,435-444,608-661`, `app/folha/fora_da_folha.py:119-188`, `app/folha/retidos_pdf.py:94`.
+
+**(2) Medida:** em 13/12, 148 colaboradores tinham contagem divergente no preview/PDF e 146 colaboradores, com 620 dias divergentes, na matriz. `app/docs/RELATO.md:9112`. Minutos [nao medido].
+
+Sonda mínima: chamar `dias_que_seguram` e `quantidade_dias_retidos` por empresa e competência, confrontando datas e contagens das três testemunhas e consultando a conta dos dias divergentes. `app/folha/fora_da_folha.py:129-188`.
+
+**(3) Saída existente:** JA FAZ. As pequenas sobras documentais estão na lista de ajustes. `app/docs/BACKLOG.md:754`.
+
+**(4) Dependência:** apenas o saldo de relógio e leitura repetida cruza RC1-6 e o juiz do export. Em 20/12, 154 pessoas poderiam mudar de porta numa virada de dia durante a exportação. `app/docs/RELATO.md:3390`.
+
+**(5) Apetite:** zero voltas da obra original. O saldo toca `folha/export.py`, `views.py`, `fora_da_folha.py` e testes da RC1-6. Sem necessidade de alterar motor, escala, vínculo ou gravado exportado. `app/docs/BACKLOG.md:754`.
+
+## 5. SITUACAO-LEITOR-CRU
+
+**(0) Estado:** pousada em 03/12, às 19:55, merge `c06ed46c7`. Confirmada na varredura de 12/12. `app/docs/BACKLOG.md:755`, `app/docs/RELATO.md:10641,11086`.
+
+**(1) Já faz?** Sim, no escopo entregue. `esta_desligado` possui forma individual e em lote, consumida pelo fio, refresh, login, barreira de batida e retentor da folha. `app/colaboradores/services/desligamento.py:27-53`, `app/inteligencia/resumo.py:62`, `app/api/views.py:121,408-419`, `app/api/views_core.py:175,392-403`, `app/folha/export.py:1382`.
+
+Resta um filtro por situação ativa na trava de âncora do export. Substituí-lo pelo predicado de desligado mudaria potencialmente seu universo. `app/folha/export.py:928-934`.
+
+**(2) Medida:** em 03/12, universo de 974 colaboradores, com 544 ativos, 11 afastados, 419 desligados e zero fora dos estados autorizados. `app/docs/RELATO.md:12762`. Atingidos por competência, dias e minutos [nao medido].
+
+Sonda mínima: comparar o juiz individual, em lote e os consumidores, incluindo a classe 12x36 sem âncora. Para divergências, consultar os dias retidos e a conta real. `app/colaboradores/services/desligamento.py:27-53`, `app/folha/export.py:928-934`.
+
+**(3) Saída existente:** JA FAZ para a migração entregue. `app/docs/BACKLOG.md:755`.
+
+**(4) Dependência:** eventual saldo do filtro de âncora deve entrar no censo da PIRAMIDE ou na dona da entrada de cadastro, conforme a pergunta comprovada. `app/docs/BACKLOG.md:2232,2421`, `app/docs/CORTES.md:970`.
+
+**(5) Apetite:** zero voltas da linha pousada. Alterar a semântica restante exige medida e definição do escopo. `CLAUDE.md:263-283`.
+
+## 6. PAR-CONFIRMADO-PELO-SUPERVISOR
+
+**(0) Estado:** substituída integralmente por PAR-PELO-TURNO em 23/11. A substituta encerrou sem pouso em 17/12. O saldo de MOTOR-LE-O-TURNO foi transferido à DIA-DA-BATIDA-JUIZ-UNICO. `app/docs/BACKLOG.md:761,2195,2574`, `app/docs/CORTES.md:804,907`.
+
+**(1) Já faz?** O mecanismo de confirmação proposto não está implementado. `parear_turnos` continua sem o parâmetro `pares_confirmados` e separa pares pelo teto. A lei posterior determina o tratamento do teto por aviso, respeitando o limite de 26h. `app/ponto/turnos.py:190-220,1177,1431-1465`, `app/docs/CORTES.md:813`.
+
+**(2) Medida:** o corte posterior registra dois colaboradores e 2.404 minutos nos casos de HJ026 das competências 11/12. A repartição por competência e o delta monetário [nao medido]. `app/docs/CORTES.md:810,813`.
+
+Sonda mínima: `teto_na_lista.medir`, retornando colaborador, data, vão, teto e dono. Confrontar os minutos com a apuração real por rubrica. O vão do par isoladamente não quantifica perda de pagamento. `app/ponto/services/teto_na_lista.py:39-109`.
+
+**(3) Saída existente:** lista ao DP e caso na bateria V3, conforme a regra do dia e do turno. `app/docs/CORTES.md:813,907`, `app/docs/LEIS.md:138`.
+
+**(4) Dependência:** DIA-DA-BATIDA-JUIZ-UNICO, FOLGA-TRABALHADA-RESOLVE e bateria V3 são os encaixes pertinentes ao saldo. `app/docs/BACKLOG.md:1165,1779,1943`.
+
+**(5) Apetite:** zero voltas da proposta substituída. O saldo segue o teto da dona. Os arquivos relevantes são `turnos.py`, `espelho.py`, `fechamento.py` e `teto_na_lista.py`. Qualquer alteração no motor exige `!`. `app/docs/CORTES.md:907,1198`, `CLAUDE.md:193-196`.
+
+## 7. RC1-2-VENCENDO-EXCLUI-VENCIDO
+
+**(0) Estado:** não abriu em 12/12, às 21:25. `app/docs/BACKLOG.md:777`, `app/docs/RELATO.md:9228`.
+
+**(1) Já faz?** O juiz `vencendo` exclui vencidos corretamente. O serviço `periodos_vencendo` e a lista da tela ainda possuem filtro divergente, baseado no limite superior e no estado salvo. `app/ferias/models.py:94-105,255-261`, `app/ferias/services.py:256-270`, `app/ferias/views.py:64-67`.
+
+A lei escrita exige a exclusão de vencidos. `app/docs/CORTES.md:654`.
+
+**(2) Medida:** zero vencidos entre 28 períodos listados, três empresas, em 12/12. `app/docs/BACKLOG.md:777`, `app/docs/RELATO.md:9228`. Dias e minutos [nao medido].
+
+Sonda mínima: comparar `periodos_vencendo` com `vencendo` e `status_de_periodo` em todo o universo, agrupando as divergências por colaborador e competência do dia limite. `app/ferias/services.py:256-270`, `app/ferias/models.py:94-105,255-261`.
+
+**(3) Saída existente:** acompanhamento pela lista de férias. A medida registrada fecha a entrada como obra. `app/docs/BACKLOG.md:777`.
+
+**(4) Dependência:** eventual migração da pergunta pode integrar a PIRAMIDE mediante comprovação no censo. `app/docs/CORTES.md:970`.
+
+**(5) Apetite:** zero voltas agora. Se reabrir pela medida, proposta de uma volta em `ferias/services.py`, `views.py` e teste próprio. Sem necessidade de motor, exportada, escala ou vínculo. `CLAUDE.md:268-283`.
+
+## 8. RC1-3-FRACAO-14
+
+**(0) Estado:** baixa em 12/12, às 21:32. `app/docs/BACKLOG.md:778`, `app/docs/RELATO.md:9223`.
+
+**(1) Já faz?** Sim. No escopo autorizado, o texto informa até três frações, sendo uma de pelo menos 14 dias, e corresponde ao juiz. O piso de cinco dias pertence à FRAC5-MINIMO-5. `app/templates/ferias/agendar.html:10`, `app/ferias/models.py:264-273`, `app/ferias/test_frac5_texto_agendar.py:35-54`, `app/docs/CORTES.md:655,663`.
+
+**(2) Medida:** em 14/11, cinco agendados e zero com fração inferior a cinco dias. `app/docs/CORTES.md:663`. Histórico, dias e minutos por competência [nao medido].
+
+Sonda mínima: agrupar agendamentos por período aquisitivo, chamar `violacoes_de_fracionamento` e distribuir os dias das frações pelas competências. `app/ferias/models.py:264-273`.
+
+**(3) Saída existente:** aviso já presente na tela de agendamento. `app/templates/ferias/agendar.html:10`.
+
+**(4) Dependência:** o saldo de cinco dias está registrado na FRAC5, fora do escopo já entregue. `app/docs/BACKLOG.md:778,806`.
+
+**(5) Apetite:** zero voltas e zero arquivos a alterar para esta linha. `app/docs/RELATO.md:9223`.
+
+## 9. RC1-6-EXPORT-FILTRO-NO-JUIZ
+
+**(0) Estado:** saldo vivo. A PAR deixou de travar em 17/12. Em 20/12, a RC1-6 recebeu a sobra de relógio e leitura repetida do Raio-X. `app/docs/BACKLOG.md:754,810`, `app/docs/RELATO.md:3390,3426`.
+
+**(1) Já faz?** O TXT já recebe o filtro `STATUS_NO_TXT = ('aberto', 'aprovado')` pela montagem. O juiz ainda classifica fechamentos de todos os estados, contrariando a localização exigida pelo corte. `app/folha/export.py:801,828-839,881-911`, `app/docs/CORTES.md:658`.
+
+**(2) Medida:** em 20/12 foram registradas 154 pessoas que poderiam mudar de porta na virada do relógio. O alcance exclusivo do filtro de status e seu delta em minutos [nao medido]. `app/docs/RELATO.md:3390`.
+
+Sonda mínima:
+
+- Chamar `classificar_export` sobre gravados e objetos destacados da recalculadora.
+- Confrontar seu resultado com `montar_linhas_export`, indicando divergências de entrada por status, colaborador, competência e rubrica.
+- Conferir também a segunda resposta do juiz, `travas_aprovacao`, e a igualdade do TXT.
+
+`app/folha/export.py:804-859,881-897`, `app/core/juizes.py:338-339`.
+
+**(3) Saída existente:** a correção cabe no juiz atual. Uma lista ao DP não resolve a divergência entre testemunhas. `app/docs/LEIS.md:60`, `app/docs/CORTES.md:658`.
+
+**(4) Dependência:** proponho **FATIA DE O121**, que trabalha sobre a porta de geração do TXT e consome o mesmo veredito. Coordenar com ORDEM-CADASTRO-CELULA e a PIRAMIDE. Esse encaixe é proposta técnica. O registro existente ainda identifica RC1-6 como saldo próprio. `app/folha/views.py:207-260`, `app/docs/BACKLOG.md:810,1414-1416,2232`, `app/docs/RELATO.md:3426`, `app/docs/CORTES.md:970`.
+
+**(5) Apetite:** proposta de uma volta depois da medida e do encaixe com a dona. Tocaria `folha/export.py`, `views.py`, `fora_da_folha.py`, testes e o texto da lei de 31/07. O corte exige TXT idêntico e competências 09/10 intactas. Qualquer alteração efetiva do gravado exportado exige `!`. `app/docs/CORTES.md:658`, `CLAUDE.md:193-196,277-283`.
+
+## 10. FERIADO-RUBRICA-DO-FLAG-CORRENTE
+
+**(0) Estado:** fechada sem obra em 13/12, às 22:22. O caso col940 pertence ao item G da FERIADO-K1-MOTOR. `app/docs/BACKLOG.md:819,2389`, `app/docs/PROMPTS.md:3166`.
+
+**(1) Já faz?** Continua existindo a leitura do flag corrente. O caminho atual passa pelo fechamento, `particionar_ft`, `rubrica_da_folga` e `feriado_vira_folga`. O DNA gerado não contém aquele flag. `app/ponto/services/fechamento.py:1241-1264`, `app/ponto/calculador/regras.py:390-463`, `app/escala/models.py:1524-1555`, `app/ponto/management/commands/gerar_celulas.py:73-129`.
+
+**(2) Medida:** em 15/11, zero mudanças atribuídas ao flag em 31 colab-competências. O único movimento, col940 em 09/2026, veio do fallback de dia de trabalho. `app/docs/BACKLOG.md:819`. Dias e minutos atribuíveis ao flag [nao medido].
+
+Sonda mínima: medir a partição FT pela recalculadora em leitura, variando o flag somente em memória, e comparar os minutos de FT, HE de feriado e saldo. Identificar separadamente a ausência da célula pelo juiz `eh_dia_trabalho`. `app/ponto/calculador/regras.py:418-463`, `app/escala/models.py:1216-1243,1399,1516-1520`.
+
+**(3) Saída existente:** fechamento da entrada. Novo caso de cadastro segue lista ao DP. `app/docs/BACKLOG.md:819`, `app/docs/LEIS.md:124`.
+
+**(4) Dependência:** FOLGA-TRABALHADA-RESOLVE toca a fronteira de folga trabalhada. O saldo G já tem dona, FERIADO-K1-MOTOR. `app/docs/BACKLOG.md:1165,2389`.
+
+**(5) Apetite:** zero voltas. Alterar DNA, vínculo, gravado exportado ou motor exige `!` no escopo correspondente. `CLAUDE.md:193-196`, `app/docs/LEIS.md:71`.
+
+## 11. FRAC5-MINIMO-5
+
+**(0) Estado:** viva guardada, sem construtor. A candidata `b7d6b6aed` depende de novo corte para pouso. `app/docs/BACKLOG.md:806`, `app/docs/CORTES.md:663`, `app/docs/PROMPTS.md:2290`.
+
+**(1) Já faz?** Não. `violacoes_de_fracionamento` cobra o máximo de três frações e uma com pelo menos 14 dias. Falta o mínimo de cinco dias nas demais. `app/ferias/models.py:264-273,357-386`.
+
+A regra dos cinco dias está registrada inclusive no inventário da CCT, como conflito do código atual. `app/docs/LEIS.md:852`.
+
+**(2) Medida:** cinco agendados e zero com fração inferior a cinco dias em 14/11. O histórico completo, os colaboradores atingidos atualmente, dias e minutos [nao medido]. `app/docs/CORTES.md:663`, `app/docs/RELATO.md:17456-17462`.
+
+Sonda mínima: chamar o juiz em todos os períodos aquisitivos com frações agendadas, em gozo ou concluídas. Identificar as frações de um a quatro dias aceitas, distribuir os dias pela competência e medir eventual repercussão na folha pela recalculadora. `app/ferias/models.py:264-273`, `app/ponto/services/fechamento.py:654-679`.
+
+**(3) Saída existente:** aviso ao DP, seguido de eventual validação simples na origem. Há registro do aviso na fila da API-RETIDOS-ROTULO. `app/docs/RELATO.md:10312`, `CLAUDE.md:179-184`.
+
+**(4) Dependência:** `AgendamentoFerias.clean` e seus escritores já constituem a origem da validação. A eliminação de leitores paralelos pode integrar a PIRAMIDE se confirmada no censo. `app/core/juizes.py:289`, `app/ferias/services.py:330-332,717-762,802`, `app/docs/CORTES.md:970`.
+
+**(5) Apetite:** zero voltas agora. Se o novo corte autorizar após a medida, proposta de uma volta limitada ao juiz e às portas de agendamento, remarcação e aprovação. Arquivos `ferias/models.py`, `services.py`, `situacao.py`, templates e testes. `app/docs/BACKLOG.md:806`.
+
+A regra material está identificada. Falta autorização de pouso, conforme o corte literal. `app/docs/CORTES.md:663`.
+
+## 12. HJ-093
+
+**(0) Estado:** absorvida pela JUSTIFICATIVA-PAGA-O-PERIODO em 13/12, às 23:42. A condição de retorno após HJ-090 está satisfeita documentalmente, pois HJ-090 pousou em 11/12. `app/docs/BACKLOG.md:816,2336,2570`, `app/docs/LEIS.md:142`.
+
+**(1) Já faz?**
+
+- **Pergunta:** sim. A resposta sem veredito permanece viva pelo juiz O168. A recusa administrativa exige motivo. `app/chamados/models.py:2082-2136`, `app/chamados/services/validacao.py:985-1021`, `app/docs/CORTES.md:651`.
+- **Cadastro:**
+
+[truncado em 20000 de 24615 caracteres]
 
 ## 23/12 13:50 · sessao ec410050f4a0 · - · - · origem=Ronald (tmux)
 
@@ -1446,16 +1669,4 @@ Ficam fora:
 
 Leitura concluída. Nenhum arquivo criado, editado ou apagado. Resultados de execução [nao verificado].
 
-## 23/12 12:47 · sessao e024ecfd62c0 · - · - · origem=Ronald (tmux)
-
-**FALTA LEI** para decidir se a primeira S, junto do marco de saída da pausa e seguida de E/S, deve deixar de receber o papel de entrada.
-
-- O corte de 28/10 trata do papel atribuído pelo juiz. O teste usa E gravada, seguida de S: “E 11:50 e S 19:00, sem par”. Ele afirma que a entrada senta no `hi`. `app/docs/PROMPTS.md:1598`, `app/escala/tests/test_juiz_do_par_ata_casa_pelo_turno.py:138-149`.
-- A implementação generaliza a regra para qualquer tipo gravado ao atribuir `out = [(_ks[0], 'ent')]`. `app/escala/utils.py:471`.
-- A L-087 diz “O TIPO GRAVADO NAO DECIDE”. O corte E3 reafirma “o MARCO manda, nunca o tipo gravado”, referindo-se ao conflito entre tipo e marco atribuído. A proibição de usar tipo como evidência adicional durante a atribuição está [nao verificado]. `app/docs/LEIS.md:121,184`, `app/docs/CORTES.md:576,632`.
-- [nome] preserva ou retira casamentos segundo concorrência pelo marco. Não responde qual papel atribuir à primeira S quando a saída da pausa está vaga. `app/docs/CORTES.md:737`, `app/docs/CORTES.json:2112-2117`.
-- O271 e col345 distinguem entrada atrasada de volta da pausa. Os testes específicos examinados usam pares ou timestamps, sem reproduzir a sequência S/E/S. `app/ponto/tests/test_o271_pontualidade_no_comercial.py:193-210`, `app/ponto/tests/test_calculador_portoes_de_marco.py:54-63`.
-
-A lista existente para regularização humana cabe na L-099. Mudar a atribuição comum exige decidir o critério que distingue a entrada realmente atrasada da entrada esquecida. `app/docs/LEIS.md:124`, `app/escala/utils.py:523-535`.
-
-_6811 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6812 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
