@@ -1,7 +1,266 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 23:40** · publicado em **22/12/2026 23:40** (UTC-3)
+> Ultima resposta processada: **22/12/2026 23:42** · publicado em **22/12/2026 23:42** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 23:42 · sessao b57e2275b003 · TELA-DO-COLAB-NAVEGADOR-V2 · leitura · origem=Code
+
+RESUMO: vermelho | perguntas de lei 0 | proximo: aval de reparo do passo 10, teto de 1 volta | onde: app/templates/chamados/meu_atendimento.html:505-542
+
+## A. Entrada de obra
+
+Aplicando os cinco itens de `CLAUDE.md:260-282`:
+
+| Item do smoke | Já funciona? | Impacto comprovado | Destino |
+|---|---|---|---|
+| Passos 1–3 | Smoke pendente. O código contempla a retirada do ícone e a volta do primeiro acesso. | Originalmente 11 pessoas com 43 toques no ícone e 2 pessoas no primeiro acesso. Impacto atual [nao verificado]. | Completar o smoke existente. `app/core/tests/test_tela_do_colab_navegador.py:35-90` |
+| Passo 4 | OK nas duas modalidades segundo x_2. O roteiro individual desse passo [nao verificado]. | Um colaborador no smoke. | Smoke existente. |
+| Passo 5 | Trava implementada por formulário. | Classe original de 163 perguntas, 77 pessoas, conforme x_1. | Preservar a cura. `app/templates/chamados/meu_atendimento.html:505-538` |
+| Passo 6 | Reenvio após recarga permitido. | Um colaborador no smoke. | Preservar a correção voluntária. `app/chamados/views.py:1316-1324` |
+| Passo 7 | Os dois diálogos antecedem o envio. | Um colaborador no smoke. | Preservar os diálogos. `app/templates/chamados/meu_atendimento.html:477-497` |
+| Passo 8 | Envio funcionando, apresentação duplicada. | Um colaborador observado. Universo [nao verificado]. | Usar o componente de aviso existente. `app/templates/chamados/meu_atendimento.html:52-56` |
+| Passo 9 | Inconclusivo. Existe liberação por `pageshow`. | [nao verificado]. | Repetir com pendência preparada. `app/templates/chamados/meu_atendimento.html:539-542` |
+| Passo 10 | **Reprovado.** O envio nativo permite abandonar a tela quando a rede falha. | Um colaborador, em Safari e no atalho, segundo x_2. Universo [nao verificado]. | Reparar a entrega obrigatória. `app/templates/chamados/meu_atendimento.html:530-542` |
+| Rodapé | Sobrepõe conteúdo por posicionamento fixo. | Todas as páginas que usam as respectivas cascas. Número de pessoas [nao verificado]. | Correção visual sujeita à entrada. `app/templates/base.html:411-415`; `app/templates/base_app.html:146-153` |
+| Número cortado | Existe uma insuficiência de espaço na navbar estreita. | Usuários da navbar correspondente. Número de pessoas [nao verificado]. | Correção responsiva. `app/static/css/hasner-ponto.css:238-256,501-505` |
+| Espaço branco | O aviso é inserido antes do espaçador da navbar. | Usuários elegíveis ao convite de notificações no navegador instalado. Número [nao verificado]. | Corrigir a posição do aviso. `app/static/pwa.js:332-365` |
+| Envio adicional | Existe registro de gravação de `12:00`. A origem do toque [nao verificado]. | Uma pergunta. | Esclarecimento pela trilha existente, conforme seção F. `app/chamados/views.py:1316-1324` |
+
+### Entregas originais
+
+- **Confirmar Batidas.** Ambos os dashboards passaram a oferecer os demais atalhos, sem o link para os lotes. A porta da supervisão continua protegida por `_gate`, devolvendo 404 quando necessário. A confirmação do colaborador permanece no Meu Atendimento. `app/templates/core/dashboard_colaborador_v2.html:54-99`; `app/templates/core/dashboard_colaborador.html:34-103`; `app/chamados/views_regularizacao.py:18-34`; `app/templates/chamados/meu_atendimento.html:6-30`.
+- **Primeiro acesso.** As duas rotas de bater ponto levam ao onboarding com `next`. O onboarding valida o destino e a conclusão normal exige resposta JSON positiva. `Configurar depois` ainda confere somente o status HTTP, portanto um login que termine em HTML 200 pode ser interpretado como conclusão. `app/ponto/urls.py:11-12`; `app/ponto/views.py:263-265`; `app/core/views.py:439-465`; `app/templates/core/onboarding.html:126-129,318-338`.
+
+**O passo 10 pertence à entrega da obra.** A F1 foi deixada expressamente para decisão pelo smoke. A reprovação impede o PRONTO, conforme o princípio que bloqueia bug comprovado no caminho e entrega obrigatória pendente. `app/docs/RELATO.md:1207`; `CLAUDE.md:168-174`.
+
+Quanto aos demais itens da entrada:
+
+- A cura da tela pode consumir as respostas HTTP e os avisos existentes. Cadastro ou lista ao DP não recuperam uma página perdida durante envio. `app/core/respostas.py:176-192`.
+- MSG-1..4 permanece registrada, sem construção. A TRIAGEM-OFFLINE-SEM-CAMERA consta como revertida. A O199 foi encerrada sem pouso. A cura proposta dispensa modificar os respectivos juízes. `app/docs/BACKLOG.md:2727-2730,2954`.
+- O teto original de duas voltas foi consumido. A volta 2 foi expressamente a última. Cabe propor um corte curto para reparar o smoke, nos termos do item 5 da entrada. `app/docs/RELATO.md:1208-1209,1221`; `CLAUDE.md:277-282`.
+
+**Proveniência histórica.** A cópia não contém `.git`, cuja exclusão está documentada em `CLAUDE.md:350`. A origem por `git log/blame` do aviso dobrado, rodapé, corte do número e espaço branco permanece [nao verificado]. Há registros anteriores da unificação dos diálogos e da pílula do usuário em `app/docs/TICKETS.md:337,864`. Nenhum dos quatro pode ser classificado documentalmente como regressão desta obra sem o diff histórico.
+
+## B. Caminho exato do envio
+
+### Formulários de pergunta
+
+Todos os formulários identificados por `data-resposta-pergunta` apontam para `chamados:responder_pergunta_disputa`. `app/templates/chamados/partials/_card_atendimento.html:80,174`; `app/chamados/urls.py:18`.
+
+| Resposta | Caminho |
+|---|---|
+| Hora | Relógio da casa alimenta o input `resposta`. A guarda verifica interação. Hora implausível passa por dois diálogos antes da submissão. `app/templates/chamados/partials/_card_atendimento.html:119-145`; `app/templates/chamados/meu_atendimento.html:333-346,477-497` |
+| Data e hora | Input `datetime-local`, confirmação por extenso quando aplicável e nova submissão. `app/templates/chamados/partials/_card_atendimento.html:148-154`; `app/templates/chamados/meu_atendimento.html:254-271` |
+| Escolha | Radio obrigatório, submit normal. Inclui também as escolhas de posto e escala por dropdown. `app/templates/chamados/partials/_card_atendimento.html:112-117,155-167` |
+| Não trabalhou | Formulários irmãos da pergunta de hora, com resposta oculta e `hxConfirmSubmit`. `app/templates/chamados/partials/_card_atendimento.html:169-179` |
+| Folga e atestado | Quando oferecidos como opção da pergunta, seguem os mesmos formulários de escape acima. `app/chamados/models.py:4524-4536`; `app/templates/chamados/partials/_card_atendimento.html:174-179` |
+
+Existem duas entradas na trava atual:
+
+1. O evento `submit` do navegador.
+2. O método `form.submit()` interceptado por formulário. Esse caminho é usado após confirmações, inclusive por `hxConfirmSubmit`, que chama diretamente `submit()`. `app/templates/chamados/meu_atendimento.html:505-538`; `app/templates/core/_dialogo.html:228-243`.
+
+Ambos terminam em **submissão nativa**. A trava escreve `Enviando`, desabilita o botão e acompanha exceções síncronas. A falha posterior da requisição HTTP fica fora desse tratamento. A liberação restante depende de `pageshow`. `app/templates/chamados/meu_atendimento.html:519-542`.
+
+Com rede, o servidor chama o core e devolve a resposta de ação, normalmente 302 para Meu Atendimento. `app/chamados/views.py:1320-1324`; `app/core/respostas.py:184-192`.
+
+Sem rede, a própria navegação falha. Isso explica o mecanismo do erro observado no Safari. A aparência preta específica do atalho é comprovada somente pelo relato x_2, sua implementação no iPhone [nao verificado].
+
+### Outros formulários da tela
+
+| Formulário | Caminho com JavaScript ativo |
+|---|---|
+| Declaração de hora sem pergunta viva | `form-declara-hora`, `fetch` com `FormData`, tratamento JSON. `app/templates/chamados/partials/_card_atendimento.html:231-239`; `app/templates/chamados/meu_atendimento.html:407-434` |
+| Folga/atestado pelo formulário de escape | `form-escape`, `fetch`, endpoint `responder_colaborador`. `app/templates/chamados/partials/_card_atendimento.html:410-425`; `app/templates/chamados/meu_atendimento.html:435-460` |
+| Anexo | Seleção de arquivo dispara `fetch` multipart. O código testa `r.ok` e recarrega. `app/templates/chamados/partials/_card_atendimento.html:67-72` |
+| Campo livre “Responder...” | `form-resposta-inline`, `fetch` com `FormData`, sem tratamento adequado de falha de rede e sem confirmar o resultado HTTP antes de atualizar a conversa. `app/templates/chamados/partials/_card_atendimento.html:432-437`; `app/templates/chamados/meu_atendimento.html:221-236` |
+
+Os três formulários de texto/declaração/escape podem voltar à submissão nativa na ausência do JavaScript. O anexo depende do `onchange`. Os formulários de regularização, férias e pedido de correção também existem na tela e têm outras portas. `app/templates/chamados/meu_atendimento.html:18-29`; `app/templates/ferias/_meu_atendimento_ferias.html:8-15`; `app/templates/chamados/partials/_card_atendimento.html:202-206`.
+
+### Service worker
+
+O worker está registrado pelo código PWA carregado pelas cascas. Entretanto, ele **ignora todos os métodos diferentes de GET**, inclusive POST nativo e POST por `fetch`.
+
+- O GET posterior ao redirect pode passar pelo worker.
+- Navegação GET usa rede primeiro e tenta cache quando falha.
+- Sem cópia em cache, o worker devolve `Response.error()`.
+
+`app/static/pwa.js:11-14`; `app/static/sw.js:29-50,82-85`.
+
+O estado efetivo do worker instalado no aparelho do teste está [nao verificado]. A cura do POST pode ser feita inteiramente na tela. [nao verificado]
+
+## C. Menor cura para o passo 10
+
+| Situação | Consultar `navigator.onLine` | Enviar por `fetch` protegido |
+|---|---|---|
+| Já sem rede | Pode impedir o envio quando detecta offline. | Falha capturada, formulário preservado. |
+| Rede cai depois da consulta | A submissão nativa continua sujeita à página de erro. | Captura a falha assíncrona. |
+| Servidor grava e resposta se perde | Resultado desconhecido. A navegação pode falhar. | Resultado desconhecido, com possibilidade de avisar e consultar antes de reenviar. |
+| Sessão vencida | Segue redirect de autenticação. | Detecta redirect/login, inclusive HTML 200. |
+| CSRF 403 | Abre resposta de erro. | Trata 403 e apresenta a indicação correspondente. |
+| Recusa do servidor | Preserva o redirect normal com mensagem. | Deve preservar mensagem, tipo e retorno da recusa. |
+| Anexo | Só verifica conectividade inicial. | Preserva multipart com `FormData` e verifica o resultado JSON. |
+| HTMX e diálogos | Mantém comportamento atual. | Precisa entrar depois das confirmações e respeitar os contratos HTTP existentes. |
+| Voltar | Continua dependente de `pageshow`. | Mantém a página em falha e restaura a trava no histórico. |
+| Duplo toque | Continua sujeito à trava atual por formulário. | Pode travar todos os formulários da mesma pergunta durante a requisição. |
+
+Fundamentos no código atual: `app/templates/chamados/meu_atendimento.html:221-236,477-542`; `app/core/views.py:1220-1230`; `app/core/respostas.py:176-192`; `app/templates/chamados/partials/_card_atendimento.html:72,80,174`.
+
+**Recomendo a segunda opção**, aproveitando o contrato HTTP de HTMX que o servidor já oferece.
+
+A view `responder_pergunta_disputa` usa `resposta_acao` em todos os ramos de POST autenticado. Com `HX-Request: true`, essa função devolve 204 e `HX-Trigger` contendo `showToast`, mensagem e tipo. Isso permite conhecer sucesso ou recusa antes de atualizar a tela. `app/chamados/views.py:1275-1288,1310-1324`; `app/core/respostas.py:176-181`.
+
+A implementação proposta deve:
+
+- Passar os dois caminhos de submissão pela mesma função de envio, depois da validação e dos diálogos.
+- Preservar `FormData`, CSRF, a URL do formulário e a submissão nativa quando o script estiver indisponível.
+- Reconhecer 204 com `HX-Trigger` válido, tratar login, 403, timeout e falha de transporte.
+- Obter a tela atualizada por GET protegido e só substituir o documento depois de receber o HTML completo.
+- Se o POST foi confirmado e apenas o GET falhou, informar que a resposta foi registrada e permitir atualizar a tela.
+- Se o resultado do POST é incerto, pedir conferência da resposta antes de outro envio, sem repetir automaticamente.
+
+A origem do feedback já existe em `app/templates/core/_dialogo.html:26-88`. Os eventos HTMX desses handlers precisam ser reproduzidos pelo consumidor do `fetch` quando aplicável.
+
+Um `fetch` convencional que segue o 302 exige cuidado adicional: o GET final pode consumir a mensagem Django. Fazer depois `location.href = response.url` significa outro GET, sujeito à perda do aviso e a nova falha de rede. `app/core/respostas.py:184-192`; `app/templates/base.html:338`; `app/templates/chamados/meu_atendimento.html:52-56`.
+
+### Resposta repetida é segura no servidor?
+
+**Não há garantia de idempotência da gravação.**
+
+- A view calcula `ja_respondida` e chama o core novamente. `app/chamados/views.py:1316-1324`.
+- Enquanto a pergunta estiver viva, o core admite nova resposta, atualiza o instante e o ato, podendo desfazer validação anterior. `app/chamados/services/disputa_emissao.py:1644-1691,1700-1740`.
+- A auditoria de gravação é chamada novamente. A deduplicação da nota do fio tem alcance próprio. `app/chamados/services/disputa_emissao.py:1756-1785`.
+- A pergunta respondida pode continuar viva segundo o juiz existente. `app/core/juizes.py:1599-1631`.
+
+Logo, a trava da tela reduz a repetição concorrente, mas uma nova requisição depois de resultado perdido pode produzir outra gravação.
+
+A F3 merece correção no mesmo transporte: travar por pergunta, pois hora e Não trabalhou são formulários distintos com o mesmo destino. `app/templates/chamados/partials/_card_atendimento.html:80,174`; `app/templates/chamados/meu_atendimento.html:505-525`.
+
+A F2 também procede estruturalmente. O campo livre possui seu próprio fluxo e exige avaliação de escopo para sua cura. `app/templates/chamados/meu_atendimento.html:221-236`.
+
+## D. Aviso dobrado
+
+O servidor produz uma mensagem `Resposta registrada.`. Existem duas apresentações dessa mesma mensagem:
+
+1. A casca transforma `messages` em marcadores consumidos por `_dialogo.html`, que desenha o toast.
+2. Meu Atendimento percorre novamente `messages` e desenha alertas locais.
+
+`app/chamados/views.py:1324`; `app/core/respostas.py:184-192`; `app/templates/base.html:338`; `app/templates/base_app.html:92`; `app/templates/core/_dialogo.html:47-54`; `app/templates/chamados/meu_atendimento.html:52-56`.
+
+Outras telas acessíveis ao colaborador apresentam a mesma duplicação estrutural:
+
+| Tela | Segunda apresentação |
+|---|---|
+| Abrir chamado | `app/templates/chamados/form_abertura.html:12-15` |
+| Detalhe do chamado | `app/templates/chamados/detalhe.html:14-18` |
+| Detalhe local | `app/templates/chamados/detalhe_local.html:16-20` |
+| Justificar | `app/templates/ponto/justificativa_form.html:13-15` |
+| Submeter ausência | `app/templates/ponto/submeter_ausencia.html:12-14` |
+| Regularizar retorno | `app/templates/ponto/regularizar_retorno.html:12-14` |
+| Solicitar benefício | `app/templates/colaboradores/solicitar_beneficio.html:11-13` |
+| Trocar senha | `app/templates/core/trocar_senha.html:32-33` |
+
+A duplicação efetivamente observada em produção nessas outras telas está [nao verificado].
+
+**Origem única a manter:** a apresentação central das cascas com `_dialogo.html`. Convém garantir que sua mensagem continue legível se o JavaScript falhar, pois atualmente os marcadores são ocultos. `app/templates/base.html:338`; `app/templates/base_app.html:92`; `app/templates/core/_dialogo.html:47-54`.
+
+## E. Visual
+
+| Defeito | Causa | Menor cura |
+|---|---|---|
+| Rodapé por cima dos botões | `position:fixed`, `bottom:4px`, `right:8px`, sem reserva correspondente de espaço no conteúdo. `app/templates/base.html:411-415`; `app/templates/base_app.html:146-153`; `app/static/css/hasner-ponto.css:275-285` | Colocar o rodapé no fluxo normal após o conteúdo, preservando os links. |
+| Número cortado no topo | A marca e o lado direito da navbar resistem ao encolhimento. A regra mobile não acomoda adequadamente a largura da pílula. `app/static/css/hasner-ponto.css:70-86,238-256,501-505` | Liberar espaço da marca em tela estreita e assegurar largura suficiente para o número e as ações da pílula. |
+| Branco abaixo do aviso | `pwa.js` insere o convite no começo do `body`, antes da navbar fixa e de seu espaçador. A casca `base_app` também possui espaçador apesar de não desenhar essa navbar. `app/static/pwa.js:352-365`; `app/templates/base.html:113-120,335`; `app/templates/base_app.html:83-95` | Inserir o aviso depois do espaçador da navbar real. Renderizar espaçador somente onde exista barra correspondente. |
+
+O número da navbar é `user.username`, normalmente criado com o CPF sem formatação. Há também a matrícula na faixa azul do dashboard, sujeita a ellipsis. Sem imagem do smoke, qual dos dois números Ronald viu cortado está [nao verificado]. `app/templates/base.html:320`; `app/colaboradores/views.py:1333-1344`; `app/templates/core/dashboard_colaborador_v2.html:16`.
+
+Rodapé e navbar são compartilhados por diversas telas, inclusive Espelho, Escala, Holerites e Meu Atendimento. O convite depende da condição de instalação e das permissões verificadas em `app/static/pwa.js:332-343`. A contagem de pessoas atingidas permanece [nao verificado].
+
+**Distinção importante das cascas:** Safari e atalho PWA podem usar ambos `base.html`. A seleção de `base_app.html` decorre do modo app/WebView ou parâmetro correspondente. O smoke no ícone, por si só, não comprova a segunda casca. `app/core/utils.py:67-75`; `app/core/context_processors.py:195-210`.
+
+## F. O envio de 23:09:49
+
+O x_3 permite estabelecer:
+
+| Horário | Evidência |
+|---|---|
+| 23:04:43 | GET no endereço de resposta, 302, seguido de GET Meu Atendimento. |
+| 23:05:36 | Mesmo comportamento. |
+| 23:09:49 | POST, 302, auditoria de `12:00` e GET Meu Atendimento no segundo seguinte. |
+| 23:13:46 | POST, 302, sem linha correspondente de auditoria fornecida. |
+
+Os dois GETs caem no retorno antecipado da view. Nenhuma resposta é lida ou gravada por esse ramo. `app/chamados/views.py:1273-1274`.
+
+O POST das 23:09:49 comprova chegada ao servidor e gravação auditada. O campo `resposta_tocou` é apenas um valor submetido, preenchido pelo JavaScript durante a interação. Não distingue toque novo de uma eventual repetição do corpo da requisição. `app/templates/chamados/meu_atendimento.html:340-346`; `app/chamados/views.py:1310-1320`.
+
+**Foi toque do testador ou reenvio do navegador? [nao verificado].** O IP variável e o GET posterior não resolvem essa distinção.
+
+### POST das 23:13:46
+
+O código permite vários retornos 302:
+
+- Usuário sem vínculo.
+- Pergunta inexistente para o colaborador ou disputa fora da condição admitida.
+- Ausência de interação exigida para relógio.
+- Recusa pelo core.
+- Sucesso com falha no registro da auditoria.
+
+`app/chamados/views.py:1275-1288,1310-1324`; `app/chamados/services/disputa_emissao.py:1644-1691,1756-1764`; `app/core/auditoria.py:17-27`.
+
+**O ramo efetivo está [nao verificado].** A ausência de auditoria fornecida sequer prova, isoladamente, que houve recusa. Seriam necessários o corpo submetido, a mensagem devolvida ou outra evidência correspondente.
+
+## G. Contrato proposto para o construtor
+
+1. Fatia 1/2 — concluir o passo 10 da obra original. `CLAUDE.md:168-174`.
+2. Arquivos: `chamados/meu_atendimento.html:505-542`, `chamados/partials/_card_atendimento.html:80-179` sob `app/templates/`, e teste Chromium existente.
+3. Transporte único por pergunta, `fetch`, `FormData`, CSRF, confirmações preservadas e resultado HTTP explícito. `app/core/respostas.py:176-181`.
+4. Atualização protegida da tela após resposta válida, com aviso único e possibilidade de nova correção.
+5. RED `offline_antes`: página HTTP aberta, rede cortada, confirmar envio; hoje perde a tela, depois mantém valores, aviso, botão livre e zero POST. Mata submit nativo.
+6. RED `rede_cai_durante`: iniciar online e cortar durante POST; hoje navegação falha, depois tela preservada. Mata solução exclusiva por `onLine`.
+7. RED 
+
+[truncado em 20000 de 22802 caracteres]
+
+## 22/12 23:41 · sessao 6f81c38561f2 · - · - · origem=Ronald (tmux)
+
+**Passo 10 vermelho.** As perguntas vivas enviam por navegação POST nativa e a trava só trata erro síncrono de JavaScript ou `pageshow`. A queda de rede provoca falha de navegação fora desse tratamento. Tanto o Safari como o ícone registram o service worker, que ignora POST. `app/templates/chamados/meu_atendimento.html:505-542`, `app/static/pwa.js:11-14`, `app/static/sw.js:29-50`.
+
+### B. Caminhos
+
+- Hora, data/hora, escolha e dropdown de posto/escala usam o mesmo formulário `data-resposta-pergunta` com CSRF e action `responder_pergunta_disputa`. Hora oculta montada pelo relógio de 24h passa diretamente pela guarda de confirmação por extenso, enquanto input visível pede confirmação. Hora implausível pede dois diálogos. Os callbacks usam `requestSubmit()` ou `submit()`. `app/templates/chamados/partials/_card_atendimento.html:80-168`, `app/templates/chamados/meu_atendimento.html:254-271`, `:291-329`, `:477-497`.
+- Cada botão de “Não trabalhou” constitui outro formulário para a mesma action, com resposta oculta. `hxConfirmSubmit` cancela o submit inicial e chama diretamente `f.submit()` após confirmação. A trava atual envolve esse método. Folga, atestado e falta pertencem à lista de opções de hora. `app/templates/chamados/partials/_card_atendimento.html:169-179`, `app/templates/core/_dialogo.html:228-243`, `app/templates/chamados/meu_atendimento.html:527-538`, `app/chamados/models.py:4524-4536`.
+- Declaração de hora sem pergunta viva e dropdown de motivos, incluindo folga e atestado, usam `responder_colaborador` via `fetch` com FormData, JSON, desabilitação de botão e tratamento de erro. `app/templates/chamados/partials/_card_atendimento.html:231-239`, `:384-425`, `app/templates/chamados/meu_atendimento.html:407-460`, `app/chamados/services/declaracao_texto.py:169-187`, `app/chamados/views.py:1102-1142`.
+- Anexo usa `onchange` com `fetch` multipart e CSRF, reabilita em falha e recarrega em `r.ok`. Deve validar resposta JSON, pois depende de confirmação do servidor. `app/templates/chamados/partials/_card_atendimento.html:67-72`, `app/api/views.py:3031-3069`, `:3074-3111`.
+- “Responder...” usa `fetch` POST com FormData, mas não trava, não trata rejeição de rede e interpreta toda resolução da promessa como sucesso, inclusive HTTP 403. `app/templates/chamados/partials/_card_atendimento.html:432-439`, `app/templates/chamados/meu_atendimento.html:221-236`, `app/chamados/views.py:1143-1166`.
+- POST nativo ou fetch não sofre interceptação do service worker. GET posterior a redirect ou recarga está sujeito às regras de rede/cache do SW, que retorna `Response.error()` sem cópia. `app/static/sw.js:29-50`, `:82-85`.
+
+### C. Cura
+
+O teste antecipado por `navigator.onLine` ajuda somente quando a indisponibilidade é detectada antes do envio. Não trata perda durante POST ou resposta posterior, nem impede que o navegador abandone a tela após a perda. O comportamento preciso do Safari em cada corte é [nao verificado]. [nao verificado]
+
+Recomendo fetch nos dois pontos terminais do envio, com trava por ação/pergunta e preservação dos diálogos. A porta existente já aceita `HX-Request: true`, devolvendo **204 + HX-Trigger com mensagem e tipo** tanto no sucesso quanto na recusa, sem flash/redirect. Todos os ramos POST autenticados de `responder_pergunta_disputa` usam esse envelope. Há precedente de leitura por fetch. `app/core/respostas.py:160-192`, `app/chamados/views.py:1275-1288`, `:1310-1324`, `app/templates/ponto/ausencias.html:267-278`.
+
+Exigir status, envelope e resposta coerentes. Em sucesso ou recusa confirmados, mostrar a mensagem e obter a atualização da tela por GET protegido, usando apenas HTML recebido integralmente. Se GET falhar após sucesso confirmado, conservar a tela com indicação para atualizar, vedando reenvio automático. Uma resposta POST perdida deixa resultado ambíguo. Recomenda-se conferir a resposta armazenada antes de oferecer nova tentativa. `app/core/respostas.py:176-192`, `app/chamados/services/disputa_emissao.py:1700-1764`.
+
+A alternativa clássica de fetch seguindo 302 também pode funcionar, consumindo e renderizando o HTML já recebido. Executar `location.href` depois perde o flash do primeiro GET e reabre a possibilidade de erro de rede. Há precedente de substituição de documento por HTML recebido. `app/core/respostas.py:183-192`, `app/templates/base.html:338`, `app/templates/base_app.html:92`, `app/templates/core/_dialogo.html:47-54`, `app/templates/ponto/bater_ponto.html:538-539`.
+
+Sessão vencida pode redirecionar para login HTML 200, exigindo verificação de destino e envelope. CSRF 403 pode ser JSON mediante header AJAX ou HTML. FormData preserva campos e token. `app/config/settings/base.py:59`, `:107`, `:139`, `app/core/views.py:42-48`, `:76`, `:1220-1230`. Fetch manual precisa chamar explicitamente o feedback que o HTMX normalmente desenha, pois os ouvintes são eventos HTMX. `app/templates/core/_dialogo.html:61-88`.
+
+Manter `pageshow` e limpeza das duas flags dos diálogos, limitar trava ao envio efetivo, liberar em cancelamento/falha confirmada, manter entrada nativa se a instalação do transporte falhar. O fallback integral sem JS para hora atualmente leva hidden `resposta_tocou` vazio à recusa do servidor. `app/templates/chamados/meu_atendimento.html:519-542`, `app/templates/chamados/partials/_card_atendimento.html:85`, `:140-142`, `app/chamados/views.py:1310-1315`. O teste sem JS atual cobre escolha. `app/core/tests/test_tela_do_colab_navegador_chromium.py:208-243`.
+
+**Repetição após gravação não é idempotente.** A pergunta respondida pode continuar viva. A view calcula `ja_respondida`, mas não rejeita valores repetidos. O core relê sob trava e, autorizada a resposta, grava novo instante e ato, potencialmente desfaz validação, registra auditoria e aciona os efeitos do escape. A fusão de nota idêntica não elimina nova resposta. `app/chamados/juizes.py:1599-1631`, `app/chamados/views.py:1316-1324`, `app/chamados/services/disputa_emissao.py:1654-1691`, `:1700-1788`, `app/chamados/services/nota.py:95-109`.
+
+### F. Linha do tempo
+
+O dado x_3 registra POST 302 às 23:09:49, auditoria de `12:00` e GET do atendimento às 23:09:50. Isso demonstra resposta gravada, sem identificar se a origem foi toque humano ou reenvio. O campo `resposta_tocou` é transmitido pelo formulário e pode integrar o mesmo corpo reenviado. `app/chamados/views.py:1301-1324`, `app/templates/chamados/meu_atendimento.html:340-346`.
+
+Os GET às 23:04:43 e 23:05:36 apenas redirecionam para atendimento antes de escritas. `app/chamados/views.py:1273-1274`. A origem desses GETs é [nao verificado].
+
+O POST de 23:13:46 sem auditoria não identifica ramo recusante. Pode corresponder a pergunta indisponível, ausência de interação, valor inválido, vínculo encerrado, absorção ou mudança de vitalidade. O log também pode falhar depois da gravação. `app/chamados/views.py:1275-1288`, `:1310-1323`, `app/chamados/services/disputa_emissao.py:1644-1649`, `:1662-1691`, `:1756-1764`, `app/core/auditoria.py:17-27`. A causa individual é [nao verificado].
+
+### Testemunha para contrato
+
+O Chromium atual executa navegador real, porém mede `formdata` com destino `about:blank` em iframe e evento sintético de histórico. Não mede HTTP realmente cortado nem queda após commit. `app/core/tests/test_tela_do_colab_navegador_chromium.py:22-37`, `:121-135`, `:159-165`. Acrescentar servidor HTTP local e corte efetivo após carregar a tela, corte após aceitar o POST, confirmação com `submit()` e `requestSubmit()`, irmãos concorrentes, recusa, login, CSRF, preservação dos dados e correção posterior. [nao verificado] quanto ao resultado futuro.
 
 ## 22/12 23:40 · sessao 397da5f98395 · - · - · origem=Ronald (tmux)
 
@@ -1054,37 +1313,4 @@ O corte proíbe construir sobre `--encadeia` e wrapper velho. Invocar a porta co
 
 A divisão em fatias consta de `app/docs/RELATO.md:11584`. A sequência histórica lista explicitamente “1 registro do job (fatia a); 2 registro na petrea (fatia b); 3 orquestrador”, com as sete etapas preservadas pelo corte sucessor. `app/docs/CORTES.md:786,850`.
 
-## 22/12 21:17 · sessao f75bf2356939 · - · - · origem=Ronald (tmux)
-
-**PRECISA DA FATIA B.**
-
-- A ACORDA registra o término de sua passagem, inclusive com RC 0 enquanto um `lanca.sh` retorna 75. O teste escrito exige exatamente esse comportamento. `bin/acorda.py:196-214,238-247,266-307`; `bin/tests/test_registro_job.sh:265-303`.
-- A entrada `executa` registra início, término e RC do comando que supervisiona. Salvo falha comprovada de `exec`, um retorno vermelho recebe `SEM CAUSA`. `bin/registro_job.py:584-602,660-702`.
-- O RC 75 pode indicar `SEM_VAGA` ou `LIMITE`. O primeiro preserva a posição, enquanto o segundo exige seguir pelo caminho anterior. Ambos produzem recibos indistinguíveis quanto à causa pelo `executa`. `bin/codex_pergunta.sh:523-534,760-770,1218-1232`.
-- O marcador `CODEX_RESULTADO` é explícito, porém publicado em stderr apenas pelo construtor. O sidecar `.rc` fornece chamada, RC e fim sob condições específicas, sem motivo. A projeção da vaga pode ficar intocada quando se perde a lease. `bin/codex_pergunta.sh:529-534,578-599,856-891`.
-- O corte do registro inclui expressamente o wrapper e a migração de um leitor X. O corte do orquestrador condiciona a construção ao pouso desse registro. A divisão da fatia b está documentada no RELATO e na enumeração das etapas. `app/docs/CORTES.md:756,762-765,786`; `app/docs/RELATO.md:11584,11615-11619`.
-
-A ordem **a16c, fatia b, orquestrador** ainda exige idempotência própria de despacho. Uma segunda chamada de `executa` com ID previamente reservado executa o comando sem registro após a recusa da reserva. O contratante precisa vincular a chave lógica do passo à tentativa e impedir repetição de GO. `bin/registro_job.py:272-292,590-602`; `bin/tests/test_registro_job.sh:642-646`.
-
-Efeito em produção e implementação definitiva da fatia b [nao verificado].
-
-## 22/12 21:17 · sessao a6cb4c40a31c · - · - · origem=Ronald (tmux)
-
-A a16c registra as tentativas das portas de suite, volta, bateria de host e sombra. Os respectivos lançadores fornecem os fatos ao `registro_job.py`, que escreve `reservado_em`, `rodando_em`, `terminado_em`, `rc_executor`, `rc_job`, `veredito`, `decisao` e `evidencia`. A causa pode permanecer `SEM CAUSA` e um zero sem decisão não libera avanço. (`bin/registro_job.py:259-267,299-323,335-341,386-414`)
-
-| Job | Escritor e limite |
-|---|---|
-| Recorte e inteira | Suite, via trap EXIT. Preserva RC bruto e RC da porta. (`bin/suite.sh:50-83,788,1018-1023`) |
-| Volta | Volta, via trap EXIT. Registra decisão composta e bruto da perna determinante. (`bin/volta_intermediaria.sh:26-46,148-160`) |
-| Bateria de host | `suite_impacto_host.sh`. Um registro da bateria inteira, com ausência de causa específica em parte dos vermelhos. (`bin/suite_impacto_host.sh:16-39,42-93,466-469`) |
-| Sombra | Sombra e subportas `simular_folha.sh` e `diff_janela_he_total.sh`. Publicação adiada até devolver a trava. (`bin/sombra.sh:571-642`, `bin/simular_folha.sh:75-115`, `bin/diff_janela_he_total.sh:32-72`, `bin/registro_job.py:447-554`) |
-| Inteira de pouso | Suite da própria candidata, sujeita ao certificador. (`bin/suite.sh:856-861,883-887`) |
-| Pouso efetivo | Decisão da sessão. Registro do lançamento se executado pela entrada `executa`. (`app/docs/CORTES.md:762-765`, `bin/registro_job.py:584-700`) |
-
-`executa` fornece identidade, partida e retorno do processo diretamente supervisionado. Em saídas não-zero ordinárias, registra `SEM CAUSA` e `decisao=retorno`. A recusa do próprio `exec` recebe AMBIENTE e `diagnostico='comando nao iniciou'`. Isso não fornece por si o motivo semântico do wrapper. (`bin/registro_job.py:584-603,641-700,402-406`)
-
-**PRECISA DA FATIA B** para a cobertura semântica universal exigida pelo registro e seu consumo pelo orquestrador. A integração do wrapper é explicitamente definida como fatia b em `app/docs/RELATO.md:11584`. O corte exige começar depois do registro, que inclui o wrapper e todos os jobs. (`app/docs/CORTES.md:756,762-765`)
-
-Cobertura real e resultados das medições em produção [nao verificado].
-
-_6573 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6575 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
