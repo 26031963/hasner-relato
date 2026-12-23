@@ -1,7 +1,233 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 15:10** · publicado em **23/12/2026 15:13** (UTC-3)
+> Ultima resposta processada: **23/12/2026 15:18** · publicado em **23/12/2026 15:19** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 15:18 · sessao ce796473e94d · ESMERIL-DA-FABRICA · construtor · origem=Code
+
+RESUMO: achado | proximo: Code roda selo, mutantes pendentes e ruff na VM | onde: bin/tests/test_tentativa.sh:246
+
+## Entrega
+
+- `bin/tentativa.py` — **200 linhas**.
+- `bin/tests/test_tentativa.sh` — **248 linhas**.
+
+Ambos dentro do teto da obra. (`bin/tentativa.py:200`, `bin/tests/test_tentativa.sh:248`)
+
+**CASO-DE-ORIGEM:** TERM com `resultado=success`, `forma=killed`, `codigo=TERM` deve produzir estado vermelho e rc 90, conforme a regra implementada e o C2. A execução desta contraprova na VM permanece [nao verificado]. (`x_3_prova_gancho.txt:7`, `bin/tentativa.py:69`, `bin/tentativa.py:90`, `bin/tests/test_tentativa.sh:169`)
+
+## Execuções locais
+
+| Prova | Resultado | Onde |
+|---|---|---|
+| RED sem supervisor | rc 1, `VERMELHO RED: bin/tentativa.py ausente` | `bin/tests/test_tentativa.sh:14` |
+| C10 | Guarda local exercitada, rc 90 e diagnóstico | `bin/tests/test_tentativa.sh:107` |
+| C12 | `VERDE C12` | `bin/tests/test_tentativa.sh:114` |
+| C14 | `VERDE C14` | `bin/tests/test_tentativa.sh:121` |
+| C15 | `VERDE C15` | `bin/tests/test_tentativa.sh:131` |
+| C15 com leitor plantado | rc 1, `VERMELHO C15: leitor antes da etapa: app/leitor.py` | `bin/tests/test_tentativa.sh:140` |
+| `bash -n` | rc 0 | `bin/tests/test_tentativa.sh:1` |
+| AST Python | Sem erro | `bin/tentativa.py:1` |
+| `ruff` | Executável ausente, rc 127 | [nao verificado] |
+
+**O selo completo saiu vermelho**, rc 1, com a frase:
+
+```text
+VERMELHO BARRAMENTO: sem barramento de usuario: Failed to connect to bus: Operation not permitted
+```
+
+C1–C9, C11 e C13 aguardam execução. A contraprova de C10 com barramento disponível também permanece [nao verificado]. (`bin/tests/test_tentativa.sh:243`)
+
+## Mutantes
+
+Os nove patches abaixo passaram em `git apply --check --no-index` sobre uma cópia temporária do supervisor. A certificação cabe ao Code.
+
+O selo aceita o número do caso como argumento para executar a contraprova individual. (`bin/tests/test_tentativa.sh:11`, `bin/tests/test_tentativa.sh:240`)
+
+### M1 — regra sem resultado
+
+C9, frase esperada `VERMELHO C9: rc esperado 90, veio 0` [nao verificado]. C14 também produziu rc 1 e `VERMELHO C14: resultado deu verde` na execução local. (`bin/tests/test_tentativa.sh:45`, `:121`, `:204`)
+
+```diff
+--- a/bin/tentativa.py
++++ b/bin/tentativa.py
+@@ -68,5 +68,5 @@
+ 
+ def verde(fechou, integro): [nao verificado]
+-    return (integro and len(fechou) == 1 and fechou[0]['resultado'] == 'success'
++    return (integro and len(fechou) == 1
+             and fechou[0]['forma'] == 'exited' and type(fechou[0]['codigo']) is int and fechou[0]['codigo'] == 0)
+ 
+```
+
+### M2 — regra sem forma
+
+C14 produziu rc 1 e `VERMELHO C14: forma deu verde`. (`bin/tests/test_tentativa.sh:128`)
+
+```diff
+--- a/bin/tentativa.py
++++ b/bin/tentativa.py
+@@ -69,5 +69,5 @@
+ def verde(fechou, integro): [nao verificado]
+     return (integro and len(fechou) == 1 and fechou[0]['resultado'] == 'success'
+-            and fechou[0]['forma'] == 'exited' and type(fechou[0]['codigo']) is int and fechou[0]['codigo'] == 0)
++            and type(fechou[0]['codigo']) is int and fechou[0]['codigo'] == 0)
+ 
+ 
+```
+
+### M3 — regra sem código
+
+C14 produziu rc 1 e `VERMELHO C14: codigo deu verde`. (`bin/tests/test_tentativa.sh:128`)
+
+```diff
+--- a/bin/tentativa.py
++++ b/bin/tentativa.py
+@@ -69,5 +69,5 @@
+ def verde(fechou, integro): [nao verificado]
+     return (integro and len(fechou) == 1 and fechou[0]['resultado'] == 'success'
+-            and fechou[0]['forma'] == 'exited' and type(fechou[0]['codigo']) is int and fechou[0]['codigo'] == 0)
++            and fechou[0]['forma'] == 'exited')
+ 
+ 
+```
+
+### M4 — not-found como verde [nao verificado]
+
+C4, frase esperada `VERMELHO C4: estado esperado sem fim`. [nao verificado] (`bin/tests/test_tentativa.sh:175`)
+
+```diff
+--- a/bin/tentativa.py
++++ b/bin/tentativa.py
+@@ -115,5 +115,5 @@
+         palavra = 'rodando'
+     else:
+-        palavra = 'sem fim'
++        palavra = 'verde' if bruto.get('LoadState') == 'not-found' else 'sem fim' [nao verificado]
+     print(palavra)
+     print(json.dumps(dict(abriu=abriu, fechou=fechamentos, **bruto)))
+```
+
+### M5 — falha do abriu ignorada
+
+C10, frase esperada `VERMELHO C10: porta rodou sem abriu gravado`. [nao verificado] (`bin/tests/test_tentativa.sh:111`)
+
+```diff
+--- a/bin/tentativa.py
++++ b/bin/tentativa.py
+@@ -131,5 +131,5 @@
+     except OSError as erro:
+         print(f'registro: nao gravou abriu: {erro}', file=sys.stderr)
+-        return 90
++        pass
+     (RAIZ / evidencia).parent.mkdir(parents=True, exist_ok=True)
+     pasta = Path(args.pasta).resolve()
+```
+
+### M6 — código do cliente decide
+
+C2, frase esperada `VERMELHO C2: lanca apos TERM esperava rc 90, veio 0`. [nao verificado] (`bin/tests/test_tentativa.sh:169`)
+
+```diff
+--- a/bin/tentativa.py
++++ b/bin/tentativa.py
+@@ -136,5 +136,5 @@
+     gancho = f':/usr/bin/python3 -B {json.dumps(str(SCRIPT).replace("%", "%%"))} fechou {tentativa}'
+     caminho = f'{Path.home()}/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'
+-    subprocess.run([
++    cliente = subprocess.run([
+         'systemd-run', '--user', '--wait', '--collect', '--quiet', '--expand-environment=no',
+         '--unit', unidade(tentativa), '--description', f'{args.obra} {args.passo} {args.tipo}',
+@@ -145,10 +145,5 @@
+         f'--setenv=PATH={caminho}', '--', '/bin/bash', str(pasta / PORTAS[args.tipo]), *args.argumentos[1:],
+     ], env=ambiente_systemd(), start_new_session=True)
+-    _, fechamentos, integro = le(tentativa)
+-    if verde(fechamentos, integro): [nao verificado]
+-        return 0
+-    codigo = codigo_saida(fechamentos, integro)
+-    print(f'{tentativa}: fim sem verde (rc {codigo})', file=sys.stderr) [nao verificado]
+-    return codigo
++    return cliente.returncode
+ 
+ 
+```
+
+### M7 — 75 como vermelho
+
+C7, frase esperada `VERMELHO C7: estado esperado sem vez`. [nao verificado] (`bin/tests/test_tentativa.sh:192`)
+
+```diff
+--- a/bin/tentativa.py
++++ b/bin/tentativa.py
+@@ -108,5 +108,5 @@
+         palavra = 'sem fim'
+     elif fechamentos:
+-        palavra = 'sem vez' if codigo_saida(fechamentos, integro) == 75 else 'vermelho'
++        palavra = 'vermelho'
+     elif not abriu:
+         palavra = 'desconhecida'
+```
+
+### M8 — fechou escrito por quem espera, sem gancho
+
+C8, frase esperada `VERMELHO C8: estado verde nao chegou no teto`. [nao verificado] (`bin/tests/test_tentativa.sh:197`, `:73`)
+
+```diff
+--- a/bin/tentativa.py
++++ b/bin/tentativa.py
+@@ -134,7 +134,6 @@
+     (RAIZ / evidencia).parent.mkdir(parents=True, exist_ok=True)
+     pasta = Path(args.pasta).resolve()
+-    gancho = f':/usr/bin/python3 -B {json.dumps(str(SCRIPT).replace("%", "%%"))} fechou {tentativa}'
+     caminho = f'{Path.home()}/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'
+-    subprocess.run([
++    cliente = subprocess.run([
+         'systemd-run', '--user', '--wait', '--collect', '--quiet', '--expand-environment=no',
+         '--unit', unidade(tentativa), '--description', f'{args.obra} {args.passo} {args.tipo}',
+@@ -142,7 +141,9 @@
+         '-p', f'RuntimeMaxSec={args.teto}', '-p', 'TimeoutStopSec=60',
+         '-p', f'StandardOutput=append:{RAIZ / evidencia}', '-p', 'StandardError=inherit',
+-        '-p', f'ExecStopPost={gancho}', *[f'--setenv={nome}' for nome in args.env],
++        *[f'--setenv={nome}' for nome in args.env],
+         f'--setenv=PATH={caminho}', '--', '/bin/bash', str(pasta / PORTAS[args.tipo]), *args.argumentos[1:],
+     ], env=ambiente_systemd(), start_new_session=True)
++    grava('fechou', tentativa, invocacao='mutante', resultado='success' if cliente.returncode == 0 else 'exit-code',
++          forma='exited', codigo=cliente.returncode)
+     _, fechamentos, integro = le(tentativa)
+     if verde(fechamentos, integro): [nao verificado]
+```
+
+### M9 — argumento na descrição
+
+C11, frase esperada `VERMELHO C11: argumento no diario`. [nao verificado] (`bin/tests/test_tentativa.sh:222`)
+
+```diff
+--- a/bin/tentativa.py
++++ b/bin/tentativa.py
+@@ -138,5 +138,5 @@
+     subprocess.run([
+         'systemd-run', '--user', '--wait', '--collect', '--quiet', '--expand-environment=no',
+-        '--unit', unidade(tentativa), '--description', f'{args.obra} {args.passo} {args.tipo}',
++        '--unit', unidade(tentativa), '--description', f'{args.obra} {args.passo} {args.tipo} ' + ' '.join(args.argumentos[1:]),
+         '--working-directory', str(pasta), '-p', 'Type=exec', '-p', 'ExitType=cgroup',
+         '-p', f'RuntimeMaxSec={args.teto}', '-p', 'TimeoutStopSec=60',
+```
+
+### M10 — ordem da consulta
+
+Se o leitor abrir primeiro o registro, pode encontrar apenas `abriu`. Entre essa leitura e a consulta ao systemd, o gancho grava `fechou` e a unidade desaparece. O leitor classificaria uma tentativa concluída como `sem fim`. Consultar o systemd primeiro e ler o registro depois permite observar o encerramento já gravado. (`bin/tentativa.py:98`, `:105`, `:116`)
+
+## Conduta
+
+O registro tem caminho derivado do script real, abertura anterior ao lançamento, escrita em `O_APPEND` com um único `os.write` e fechamento pelo `ExecStopPost`. A regra do verde é compartilhada por `estado` e `lanca`. (`bin/tentativa.py:13`, `:29`, `:69`, `:82`, `:123`)
+
+O selo tem teto de 53 segundos, com limite adicional de 3 segundos para encerramento, e limpeza por nomes das unidades do próprio ensaio. O tempo efetivo com barramento disponível permanece [nao verificado]. (`bin/tests/test_tentativa.sh:5`, `:18`)
+
+Houve uma janela de leitura de 144 linhas do selo novo, acima da dieta de aproximadamente 120 linhas. (`bin/tests/test_tentativa.sh:107`, antes dos ajustes finais)
+
+LEI-AKITA: origem=bin/tentativa.py:69, testemunha=x_3_prova_gancho.txt:7, RED=bin/tests/test_tentativa.sh:14, quem-mais-le=bin/tests/test_tentativa.sh:131 e bin/suite_impacto_host.sh:392, juizes novos=regra do verde (aval ESMERIL-REGISTRO-NOVO-2312-1458), padrao=n/a (instrumento).
+
+**Pronto pendente da execução do Code na VM e do verificador.**
 
 ## 23/12 15:10 · sessao bc66c69a7892 · ENTRADA-LOTE3-2312 · leitura · origem=Code
 
@@ -1845,12 +2071,4 @@ Há incompatibilidades potenciais adicionais durante B que escapam à comparaç�
 
 A incidência dessas misturas em produção permanece [nao verificado].
 
-## 23/12 14:34 · sessao 50cc1f749d9e · - · - · origem=Ronald (tmux)
-
-Partição de 25 arquivos entregue ao agente principal. Os mapas podem acompanhar A, pois `app/core/management/commands/gerar_diagrama.py:712–716` declara que os leitores efetivos saem na saída do comando, fora do mapa commitado.
-
-Há uma dependência adicional entre os consumidores de B. `app/templates/chamados/painel_gestao.html:70` exige `p.excluidos`, `app/chamados/views_cobrar.py:104` exige o argumento `excluidos` e `app/ponto/management/commands/materializar_turnos.py:41` exige `holerite_publicado`. A publicação de contratos aditivos em A, mantendo a semântica anterior de cobrança e pagamento, permite preservar a interface visível e obter a árvore final idêntica a x4.
-
-A passagem efetiva dos selos, das suites intermediárias e das misturas permanece [nao verificado].
-
-_6846 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6847 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
