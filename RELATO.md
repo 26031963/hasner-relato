@@ -1,3 +1,5 @@
+AVISO: CLEAR devido desde 09:21
+
 ESPERANDO: agente a9f6e69411fc05679 | arquivo=/home/ronald/.claude/projects/-home-ronald-saas-hasner/8431ece4-0746-4ae8-86a9-ec3a6c2dd78a/subagents/agent-a9f6e69411fc05679.jsonl
 
 ESPERANDO: agente a2af5de34c4358159 | arquivo=/home/ronald/.claude/projects/-home-ronald-saas-hasner/8431ece4-0746-4ae8-86a9-ec3a6c2dd78a/subagents/agent-a2af5de34c4358159.jsonl
