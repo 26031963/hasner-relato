@@ -1,7 +1,42 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 08:00** · publicado em **23/12/2026 08:00** (UTC-3)
+> Ultima resposta processada: **23/12/2026 08:04** · publicado em **23/12/2026 08:04** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 08:04 · sessao 8593c76ad67e · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
+
+RESUMO: achado | bloqueia 2 | fila 1 | proximo: colher ensaio integral e encerrar a volta com o contraexemplo | onde: app/ponto/services/fechamento.py:284-335
+
+**1. Achado do construtor — procedente, bloqueia.** Existe produtor de sobreposição. `corrigir_escala_retroativa --novo-trecho` cria vínculo inativo com vigência declarada e permite pular a regeneração. A porta `editar_dia` permite criar uma célula isolada. `app/colaboradores/services/vinculo.py:1065-1072`, `app/colaboradores/management/commands/corrigir_escala_retroativa.py:194-245`, `app/ponto/portas/celula.py:772-793`.
+
+Contraexemplo mínimo deduzido:
+
+- Dois vínculos 12x36, iniciados em 01/11 e 02/11, ambos encerrados em 20/12, mesma âncora em 01/11. Única célula em 03/11. Corte em 02/12.
+- Antes, `_julgados` restringe ambas as fatias e exclui os dias sobrepostos sem célula. Depois, `_julgados` fica vazio e ambas apuram esses dias. `app/ponto/services/fechamento.py:280-335`.
+- Em 02/12, E05:30–S09:30, a previsão é de duas pendências de 240 minutos na folga. Em variante com trabalho em 03/12, a chegada 90 minutos antes do marco gera CXR e repetição. `app/escala/models.py:1439-1442`, `app/ponto/motor_calculo_v2.py:1691-1746,1956-1969`, `app/ponto/services/espelho.py:445-450`, `app/ponto/services/cxr_na_lista.py:105-111`.
+
+Execução desse contraexemplo e ocorrência atual na frota [nao verificado]. A dúvida bloqueia pelo `CLAUDE.md:166-171`.
+
+**2. Alimentação**
+
+| Insumo | Verificação |
+|---|---|
+| Batidas | Carga igual, seleção por fatia diferente. `espelho.py:1086-1088`, `fechamento.py:399-402`. |
+| Feriados | Conjunto do motor preservado. `espelho.py:1095-1096`. |
+| Células, geradoras, vínculos | Carga histórica preservada, cobertura sujeita ao achado. `espelho.py:1114-1123`. |
+| Folgas, ausências | Alimentação histórica preservada. `espelho.py:1134-1138`. |
+| Previstas | Mesmo cálculo diário em D−1 até o fim. `_d_prev` conserva ambos os memos nesse intervalo. Dias anteriores perdem a alimentação antecipada. `espelho.py:1136-1138,1219-1227`. |
+| CCT | Fonte e carimbo podem mudar. Os parâmetros atingem rubricas, sem alteração direta identificada nas duas listas. `core/regua_cct.py:459-478`, `ponto/motor_calculo_v2.py:3231-3239,3543-3567`. |
+| Contexto FT | Continua associado ao motor da fatia, cuja cobertura pode mudar. `fechamento.py:425-426`. |
+| Sobras | Builder preserva a janela histórica e a associação diária. Igualdade nas bordas complexas [nao verificado]. `espelho.py:485-490,509-526`, `escala/services/leitor_celula.py:321-334`. |
+
+**3. Outros leitores.** Com a opção desligada, os argumentos efetivos permanecem iguais para tela, app, PDF e folha. Evento, lote e relavra compartilham a conta alterada. O export também consome o retrato HE publicado. `espelho.py:1274-1276,1312-1323`, `he_pendente_lavrado.py:91-96,148-151,298-311`, `app/folha/export.py:1129-1139`.
+
+**4. Selos.** R1 prova forma. R2 prova regra, mas o vermelho na BASE morreu pela última asserção de forma. M3 morreu semanticamente. M6 morreu pela chamada mockada, antes das asserções de resultado — fila 1. M4 também teve erros de chave ausente, além das falhas legítimas. C1/C2/C4/C5 verificam comportamento, C8 verifica o consumidor simulado. `app/ponto/tests/test_lavra_da_noite_so_a_competencia.py:144-267`, `x_5_placar.txt:1-9` (anexo).
+
+**5. Dinheiro.** O diff muda os minutos que alimentam portas existentes de recusa e revogação. A revogação grava decisão, trilha e dispara fechamento e relavra. A igualdade financeira permanece [nao verificado]. `ponta_pequena.py:98-105`, `he_pendente_lavrado.py:165-173`, `app/ponto/portas/he.py:438-453,542-550`.
+
+**6. Pouso.** Segundo bloqueio: falta comprovar a entrega obrigatória — igualdade integral dos dois comandos reais, decisões, gravados, exportadas, ganho efetivo, consultas, suíte inteira, censo e opus final [nao verificado]. O placar fornecido comprova 179 testes e sete mutantes abatidos (`x_5_placar.txt:1-9`, anexo). Portão obrigatório em `CLAUDE.md:166-178`. [nao verificado]
 
 ## 23/12 08:00 · sessao 875be64cdd8d · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
 
@@ -1601,12 +1636,4 @@ def medir():
 - Conferir contador de engolidos, logs com exceção e exceções internas da montagem, incluindo as duas capturas silenciosas. `app/core/observ.py:60-86`, `app/escala/utils.py:949-964,1319-1326`, `app/ponto/services/fechamento.py:1355-1374`.
 - Os resultados de janeiro e os totais individuais permanecem [nao verificado].
 
-## 23/12 07:17 · sessao 9cf9b96e2ce2 · - · - · origem=Ronald (tmux)
-
-- `oferecido=1` comprova que o juiz ofereceu **Resolver dia**. A disponibilidade de **Trabalhou** depende do ensaio adicional, ausente da chamada de x₁. [app/colaboradores/services/calendario.py:365], [app/colaboradores/services/calendario.py:999], [app/templates/ponto/partials/_veredito_dia.html:51].
-- `simular_trabalhou` retorna vazio quando o dia já está perfeito, ensaia inversões autorizadas pelos marcos e eventuais preenchimentos, ou recusa se nenhum candidato produzir dia perfeito. A alternância E/S por posição não é seu algoritmo. [app/ponto/services/veredito_celula.py:388], [app/ponto/turnos.py:2490].
-- O resultado concreto para col502 depende dos horários, marcos e grade resultante. [nao verificado].
-- O contrato propõe alternância por ordem em folga e preserva o comportamento dos dias de trabalho. Col502, pelo resultado fornecido, é dia de trabalho. O critério de aceite precisa ser reconferido. [app/docs/BACKLOG.md:1165], [app/docs/PROMPTS.md:1666], [x_2_resultado.txt:7].
-- Para os minutos diários, a grade publica `minutos_realizados` pela autoridade `realizado_do_dia`, inclusive em folga. [app/escala/utils.py:2233], [app/ponto/turnos.py:757].
-
-_6723 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6724 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
