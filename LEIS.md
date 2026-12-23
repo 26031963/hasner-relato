@@ -653,6 +653,7 @@ Estavam no indice como vigentes e alguma clausula nao tem efeito. Gerada do ESTA
 - `RUNNER-REDESENHO-NO-PAPEL-2312-1435` (corte de 23/12, so leitura, obra ESMERIL-DA-FABRICA: desenho novo do registro de tentativas no papel, o que o systemd de usuario ja entrega, os bloqueios dos oito laudos por classe e a recomendacao; nada se constroi; sem lei nova)
 - `ESMERIL-REGISTRO-NOVO-2312-1458` (resposta de 23/12, opcao (a), obra ESMERIL-DA-FABRICA: registro de tentativas por um supervisor de fora, com 2 voltas, ate 200 linhas de codigo e 250 de teste, os casos vermelhos e o pronto do desenho; o orquestrador segue no plano; sem lei nova)
 - `PISTA-PESO-INSTALA-DEPOIS-2312-1501` (resposta de 23/12, obra PISTA-PESO: a instalacao nas duas pistas fica para quando o Codex zerar e as pistas estiverem ociosas, com aviso dele antes; a ACORDA solta e os pedidos voltam ja; sem lei nova)
+- `IA-RESPONDE-INDISPONIVEL-2312-1520` (corte de 23/12, obra IA-RESPONDE-INDISPONIVEL: tempo limite declarado no servidor do mensageria, a tela diz que a resposta demorou, e a contagem de 30 dias; sem lei nova)
 
 ## CORTES que viraram lei
 
