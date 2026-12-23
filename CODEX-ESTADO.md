@@ -1,7 +1,34 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 23:17** · publicado em **22/12/2026 23:17** (UTC-3)
+> Ultima resposta processada: **22/12/2026 23:25** · publicado em **22/12/2026 23:25** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 23:25 · sessao 6e8fc72e9fca · ESMERIL-DA-FABRICA · construtor · origem=Code
+
+RESUMO: verde 0 | proximo: Code conferir RED e opus verificar | onde: bin/tests/test_registro_job.sh:1137
+
+**Selo inteiro:** 31/31 passaram, rc=0. `bash -n` passou. As asserções de R1–R24 e C1–C4 foram preservadas (`bin/tests/test_registro_job.sh:1279`).
+
+### RED dos quatro mutantes de x_2
+
+| Mutante | Regra removida | Falha observada |
+|---|---|---|
+| m2 | Trava local na recolha | C5b, rc=1, `recolha atravessou a trava local` (`bin/tests/test_registro_job.sh:1175`) |
+| m3 | Trava local na abertura | C5a, rc=1, `abertura atravessou a trava local` (`bin/tests/test_registro_job.sh:1149`) |
+| m7 | Exigência de morte comprovada | C6, rc=1, vida incerta publicada como `terminado` (`bin/tests/test_registro_job.sh:1237`) |
+| m8 | Validação de UID e permissões | C7, rc=1, ambas as pastas inseguras aceitas e com fato criado (`bin/tests/test_registro_job.sh:1276`) |
+
+C5c passou para os retornos 0 e 1 da porta herdada, com aviso `PrazoExcedido` e sem criação parcial (`bin/tests/test_registro_job.sh:1197`).
+
+A contenção foi observada mediante `flock` real, processo vivo e estado da pasta (`bin/tests/test_registro_job.sh:1107`).
+
+### Limites da verificação
+
+- Os quatro mutantes foram executados em cópias temporárias. O diretório redirecionado ficou vazio ao final (`bin/tests/test_registro_job.sh:7`).
+- A alteração ficou restrita ao selo. `bin/registro_job.py` permaneceu intacto (`bin/registro_job.py:462`).
+- Execução literal com escrita direta em `/tmp`, demais mutantes históricos e dados de produção [nao verificado].
+
+A certificação permanece com o Code e o opus verificador.
 
 ## 22/12 23:17 · sessao 7c97619e8f76 · ESMERIL-DA-FABRICA · construtor · origem=Code
 
@@ -1506,21 +1533,4 @@ Os custos efetivos dessas voltas são [nao verificado].
 
 Ficam [nao verificado] as próximas durações, a ocorrência dos alarmes em produção, o custo de cada etapa, eventuais crons aguardando instalação e o estado atual da trilha B.
 
-## 22/12 20:42 · sessao 48bbd4a85a4c · - · - · origem=Ronald (tmux)
-
-**P1 — problema de produção, com raio delimitado.**
-
-- Instalação e comparação de toda a agenda impedidas, inclusive instalação seca. O render falha antes de ler ou alterar o crontab instalado. `bin/crons.sh:14-40`.
-- `crons_duracao.py` continua medindo pelo crontab realmente instalado e escreve antes do render. `bin/crons_duracao.py:43-66`, `bin/crons.sh:14-18`.
-- Vigia A5 das 08:40 perde a comparação inteira e os alarmes de fio mudo e nunca bateu sem adesão, pois pergunta o horário da sombra antes de ler medições. `app/config/crons.py:803`, `app/core/management/commands/pipeline_placar.py:40-53`, `:112-114`, `:148-149`.
-- Placar Code engole falha e conta somente linhas do diff, portanto falsa ausência de divergência. `bin/placar_code.sh:33-39`, `:460-461`. Vigia independente de cron quebrado continua lendo rc do envelope. `bin/cron_run.sh:11-35`, `app/core/services/crons_quebrados.py:24-48`, `:57-73`.
-- Sombra e cadeia de cartório preservadas pelo agendamento preguiçoso. `app/config/crons.py:97-114`, `:1962-2006`, `:2062-2068`, `app/config/orcamento_cron.py:32-50`.
-- Deploy lê carimbo de hoje, status OK e existência do banco de ensaio, além do reload instalado. `bin/deploy.sh:126-150`, `:284`, `:404`, `bin/sombra.sh:545-568`, `bin/selo_reciclagem.sh:70-79`.
-- Régua viva efetivamente executada cai no selo fabricante. O atalho de régua ainda compara somente `.py` e `.html`, podendo pular o selo quando só JSON mudou. `bin/tests/test_fabricante_seco.sh:233-255`, `bin/regua.sh:25-45`, `:84-94`, `:138-145`.
-- Push testa o commit materializado, não a árvore viva, e não roda todos os selos de host. JSON sujo impede equivalência para reaproveitar carimbo, mas sozinho não barra push. `bin/pre-push.sh:12-16`, `:27-42`, `:65-74`, `:144`. O pre-commit só barra divergência dos próprios arquivos staged. `bin/index_vs_arvore.sh:61-77`.
-- Vigia da árvore pode pegar JSON vivo via rsync ou ficar cego via fallback HEAD. `bin/vigia_arvore.sh:36-59`, `:75-88`. Resultado real [nao verificado].
-- Gerador de diagrama atualmente exclui RAW antes de consultar horário, logo a sombra não o derruba por essa via. `app/core/management/commands/gerar_diagrama.py:166-172`.
-
-O leitor do JSON é `_dur_medida`, além da leitura do próprio valor anterior pelo medidor. `app/config/crons.py:154-168`, `bin/crons_duracao.py:102-118`. Os consumidores diretos de `DUR_MAX_S` em produção são `inicio_derivado` e `orcamento_cron.duracao_s`, este último alimentando prazos de corrente e orçamento/colisões da grade. `app/config/crons.py:284-296`, `app/config/orcamento_cron.py:17-50`, `:61-112`. Os leitores diretos de `render` são o management command, selo fabricante e testes de documentação/cron longo. `app/core/management/commands/crons.py:21,55`, `bin/tests/test_fabricante_seco.sh:234`, `app/core/tests/test_crons_na_documentacao.py:7,43`, `app/chamados/tests/test_cron_longo_sai_da_medida.py:81,401`.
-
-_6569 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6570 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
