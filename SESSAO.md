@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 23/12/2026 00:10:10.** Transcript: `44e47514-d0e0-46a4-a362-bce3fd1e185e.jsonl` (7.3 MB). Acoes na janela: **203**.
+**Medido em 23/12/2026 00:15:35.** Transcript: `44e47514-d0e0-46a4-a362-bce3fd1e185e.jsonl` (7.3 MB). Acoes na janela: **205**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 00:11:31 | Bash | Espera única em segundo plano: acorda no veredito do juiz de colheita | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
+| 00:11:29 | Bash |  | `cd /home/ronald/saas-hasner; date; grep -v 'Permission denied' /tmp/claude-1001/-home-ronald-saas-hasner/ca56af74-7049-4f32-b34f-44abe5cf9b90/tasks/b0k9s72s7.output \| tail -3; python3 bin/rc_sem_colher.py; echo "juiz rc=$?"; find logs -mindepth 2 -name '*.rc' -newermt '2026-12-23 00:06' 2>/dev/null \| head; uptime` |
 | 00:06:26 | Bash | Espera única em segundo plano: acorda no veredito do juiz de colheita | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 00:06:17 | Bash |  | `cd /home/ronald/saas-hasner; date; grep -v 'Permission denied' /tmp/claude-1001/-home-ronald-saas-hasner/ca56af74-7049-4f32-b34f-44abe5cf9b90/tasks/bv64l2q5x.output \| tail -3; python3 bin/rc_sem_colher.py; echo "juiz rc=$?"; pgrep -af 'suite_impacto_host\|bin/tests/test_' \| awk '{print $1,$2,$3,$4,$5}' \| cut -c1-140 \| head -8; find logs -mindepth 2 -name '*.rc' -newermt '2026-12-23 00:01' 2>/d ...` |
 | 00:01:11 | Bash | Espera única em segundo plano: acorda no veredito do juiz de colheita | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
