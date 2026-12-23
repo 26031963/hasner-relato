@@ -1,7 +1,36 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 05:16** · publicado em **23/12/2026 05:15** (UTC-3)
+> Ultima resposta processada: **23/12/2026 05:17** · publicado em **23/12/2026 05:17** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 05:17 · sessao 1bb7065f4764 · - · - · origem=Ronald (tmux)
+
+**Publicador B3 — achado estrutural.** O job protege o estado do lote na entrada, o motor grava os holerites em uma transação própria e o job carimba a publicação em outra transação. K9 depende desse último carimbo. Existe uma janela entre os commits em que os recibos existem e a proteção K9 continua aberta. `app/holerite/management/commands/processar_lote_holerite.py:53-94,124-147`, `app/holerite/motor.py:337-350,394-411`, `app/folha/export.py:711-742`.
+
+O recorte mínimo de eventual cura abrange:
+
+- `motor.py:312-411` e `processar_lote_holerite.py:85-147`. Parse e progresso fora da transação de publicação. Adquirir o universo das Empresas por PK, seguido dos Colaboradores por PK. Reler titularidade e recibos existentes. Gravar recibos e carimbo definitivo até o mesmo commit. `app/folha/export.py:601-620`, `app/chamados/models.py:3274-3306`.
+- Reusar a resposta de erro do lote diante de titularidade divergente ou universo alterado. A verificação atual de CNPJ acontece somente na prévia. `app/holerite/management/commands/processar_lote_holerite.py:95-122`.
+- Provar integração com transferência, preservando o encerramento da fatia 2. A transferência utiliza a trava do Colaborador, suficiente para coordenar a releitura do titular durante a publicação. `app/colaboradores/views.py:1539-1578`, `app/colaboradores/services/colaborador.py:72-91,152-161`.
+
+**RED e mutantes propostos**
+
+| Caso | Resposta exigida | Mutante |
+|---|---|---|
+| Transferência entre primeiro match e publicação | Releitura sob trava recusa associação obsoleta ou reinicia com universo completo | Reusar match provisório, adquirir Empresa tardiamente |
+| Resolver concorrente com publicação | Ambos se ordenam, K9 protege quando a publicação vence | Soltar Empresa antes do carimbo definitivo |
+| Exceção ao carimbar publicação | Nenhum recibo novo persiste, retry completo | Carimbo em atomic separado |
+| Dois lotes concorrentes | Republicação incremental, sem duplicação nem perda de ciência | Consultar `_ja` antes da serialização |
+
+Fundamento dos casos: `app/holerite/motor.py:337-350,397-411,439-448`, `app/folha/export.py:711-742`, `app/docs/RELATO.md:196`.
+
+Controles existentes: prévia sem recibos, idempotência, rollback integral das linhas e recusa de CNPJ divergente. `app/holerite/tests/test_selo_job_lote.py:100-140`, `app/holerite/tests/test_selo_c3_lote_atomico.py:67-116`, `app/holerite/tests/test_selo_modo_quadrinho.py:165-194`.
+
+**Medida:** o RELATO registra B3 sem regressão nem alteração monetária e encaminha a questão à fatia 2/3. Ocorrência efetiva de corrida, colaboradores atingidos e minutos exportados incorretamente [nao verificado]. `app/docs/RELATO.md:1619,1623`. Recomendo medir a exposição pelo K9 real e manter a eventual construção restrita à coordenação exigida pela FOLGA. `CLAUDE.md:250-283`.
+
+A porta avulsa merece constar do censo, pois elimina recibos anteriores sem ciência e grava o substituto sem lote, podendo retirar a proteção K9 herdada do anterior. `app/holerite/views.py:1173-1205`, `app/folha/export.py:734-739`, `app/docs/RELATO.md:10020`. Impacto em produção [nao verificado].
+
+Nenhum arquivo criado ou alterado. Execução dos REDs e mutantes [nao verificado].
 
 ## 23/12 05:16 · sessao 7c1be2c69bef · ORDEM-CADASTRO-CELULA · verificador · origem=Code
 
@@ -1543,53 +1572,4 @@ AST dos quatro arquivos alterados e `git diff --check` passaram. Tetos de consul
 
 Os cinco patches de mutação foram preparados para a sessão. Morte por asserção [nao verificado].
 
-## 23/12 04:46 · sessao cf389e8ea58b · ABSOLVIDA-PELA-FOLGA · leitura · origem=Code
-
-RESUMO: achado | proximo: pergunta | onde: CLAUDE.md:263
-
-### 1. Contagem de 22/12
-
-Ordem dos campos conferida em `x_2_sonda.py.txt:183-202`. Contagem dos colabs por identificador distinto, dentro da competência do turno.
-
-| Competência | Deslocadas / colabs | Defeito / colabs | Defeito entregue / colabs | Defeito aberto / colabs | Fonte x_1 |
-|---|---:|---:|---:|---:|---|
-| 07/2026 | 27 / 22 | 0 / 0 | 0 / 0 | 0 / 0 | :1-14 |
-| 08/2026 | 109 / 54 | 14 / 12 | 6 / 6 | 8 / 6 | :15-43 |
-| 09/2026 | 52 / 38 | 20 / 17 | 20 / 17 | 0 / 0 | :44-92,94 |
-| 10/2026 | 61 / 35 | 15 / 15 | 0 / 0 | 15 / 15 | :93,95-148,150 |
-| 11/2026 | 42 / 30 | 19 / 18 | 0 / 0 | 19 / 18 | :149,151-185 |
-| 12/2026 | 18 / 10 | 3 / 3 | 0 / 0 | 3 / 3 | :186-202 |
-| **Total global** | **309 / 127** | **71 / 54** | **26 / 22** | **45 / 38** | :1-202 |
-
-**71 defeitos**, dos quais 26 entregues e 45 fora de competência entregue. `x_1_deslocadas.txt:1-202`.
-
-### 2. Lista das absolvidas sem resposta
-
-Para todas as perguntas abaixo, dia gravado e dia do turno **[nao verificado]**. A impressão suprimiu as datas individuais. A diferença comprovada é de um dia. `x_2_sonda.py.txt:196,229`.
-
-**Turno hoje aberto — 71 perguntas**
-
-- **08/2026 — entregue não:** 23252/col072, 3533/col110, 6055/col165, 9782/col094, 3686/col134, 5715/col134, 7642/col134, 9189/col127. `x_1_deslocadas.txt:15,23-24`.
-- **08/2026 — entregue sim:** 23261/col499, 25262/col634, 35287/col865, 37081/col296, 9192/col344, 10104/col891. `x_1_deslocadas.txt:27-30,43`.
-- **09/2026 — entregue sim:** 20900/col649, 21229/col425, 22275/col272, 22514/col747, 22518/col820, 23025/col067, 23344/col888, 25187/col499, 25561/col499, 25567/col820, 25832/col475, 26113/col332, 26178/col612, 26344/col331, 26346/col673, 26717/col331, 32655/col110, 33624/col241, 15980/col072, 16271/col478. `x_1_deslocadas.txt:44-92`.
-- **10/2026 — entregue não:** 34753/col165, 36109/col938, 36061/col863, 38296/col396, 38608/col121, 38600/col841, 39002/col347, 39409/col960, 40234/col331, 42053/col340, 42809/col467, 44515/col451, 45740/col599, 55068/col496, 46463/col516. `x_1_deslocadas.txt:95-150`.
-- **11/2026 — entregue não:** 49135/col496, 50394/col999, 50668/col976, 51001/col551, 51402/col490, 51404/col888, 51407/col999, 52139/col516, 52434/col876, 53269/col335, 53628/col407, 53376/col416, 53721/col332, 54170/col297, 54345/col1011, 54473/col612, 54449/col879, 57521/col992, 58977/col300. `x_1_deslocadas.txt:151-185`.
-- **12/2026 — entregue não:** 64683/col566, 70089/col1052, 73151/col300. `x_1_deslocadas.txt:188,193,198`.
-
-**Turno hoje fechado — zero defeitos.** `x_1_deslocadas.txt:1-202`.
-
-### 3. Lei viva
-
-- **Entregue:** lista textual ao DP. Alteração do gravado exige aval próprio. `app/docs/CORTES.md:719`, `CLAUDE.md:193-203`.
-- **Aberta:** pergunta ressuscitada pertence ao ADMIN, que resolve ou cobra caso a caso. Resposta exige instante e texto. `app/docs/CORTES.md:719`, `app/docs/LEIS.md:153`.
-- **ENTRADA-DE-OBRA:** agosto, setembro, outubro e novembro atingem 12, 17, 15 e 18 colabs afetados. O limite de menos de 10 não se cumpre. `x_1_deslocadas.txt:15-185`, `CLAUDE.md:263-272`. Dinheiro errado já exportado e minutos afetados [nao verificado].
-- O migrador existente exclui órfãs materializadas. `app/chamados/management/commands/migrar_data_evento_dia_do_turno.py:169-170`.
-
-### 4. Recomendação — pergunta
-
-Com 71 defeitos, todos de turno aberto, e quatro competências acima do limiar, qual opção seguir? `x_1_deslocadas.txt:15-202`, `CLAUDE.md:263-272`.
-
-- **A)** Encerrar com lista ao DP das 26 entregues e triagem individual pelo ADMIN das 45 abertas.
-- **B)** Manter a obra para tratar as 45 abertas e encaminhar as 26 entregues ao DP. Custo do reparo [nao verificado].
-
-_6661 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6662 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
