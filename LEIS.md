@@ -654,6 +654,11 @@ Estavam no indice como vigentes e alguma clausula nao tem efeito. Gerada do ESTA
 - `ESMERIL-REGISTRO-NOVO-2312-1458` (resposta de 23/12, opcao (a), obra ESMERIL-DA-FABRICA: registro de tentativas por um supervisor de fora, com 2 voltas, ate 200 linhas de codigo e 250 de teste, os casos vermelhos e o pronto do desenho; o orquestrador segue no plano; sem lei nova)
 - `PISTA-PESO-INSTALA-DEPOIS-2312-1501` (resposta de 23/12, obra PISTA-PESO: a instalacao nas duas pistas fica para quando o Codex zerar e as pistas estiverem ociosas, com aviso dele antes; a ACORDA solta e os pedidos voltam ja; sem lei nova)
 - `IA-RESPONDE-INDISPONIVEL-2312-1520` (corte de 23/12, obra IA-RESPONDE-INDISPONIVEL: tempo limite declarado no servidor do mensageria, a tela diz que a resposta demorou, e a contagem de 30 dias; sem lei nova)
+- `IA-PRAZO-75-E-ENTER-2312-1729` (resposta de 23/12, obra IA-RESPONDE-INDISPONIVEL: prazo de 75 s e 3 processos no servidor do assistente, risco dito e aceito; trava do Enter e frase de demora no pouso seguinte; sem lei nova)
+- `ESMERIL-BATERIA-4-CASOS-2312-1729` (resposta de 23/12, obra ESMERIL-DA-FABRICA: a bateria de host roda os 4 casos do registro que nao pedem systemd e escreve que dispensou os 11; os 11 rodam na prova da VM em todo pouso que tocar o registro; vale so para este selo; sem lei nova)
+- `O121-TROCA-DE-NOME-2312-1730` (resposta de 23/12, obra O121: reabre a cura da lentidao do calendario so para trocar o nome da variavel; depois volta, verificador, inteira, opus final e pouso; sem lei nova)
+- `IA-LEITURAS-LENTAS-2312-1730` (resposta de 23/12, obra IA-LEITURAS-LENTAS: abre a obra das leituras do assistente, teto de 2 voltas, mesma resposta, atras da K1; sem lei nova)
+- `K1-LIBERA-B3-2312-1730` (resposta de 23/12, obra ORDEM-CADASTRO-CELULA: libera a trava B3 da K1 para os pousos A e B; bateria de host do pouso A na frente da O196; sem lei nova)
 
 ## CORTES que viraram lei
 
