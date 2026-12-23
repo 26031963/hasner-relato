@@ -1,7 +1,84 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 12:46** · publicado em **23/12/2026 12:46** (UTC-3)
+> Ultima resposta processada: **23/12/2026 12:47** · publicado em **23/12/2026 12:47** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 12:47 · sessao e024ecfd62c0 · - · - · origem=Ronald (tmux)
+
+**FALTA LEI** para decidir se a primeira S, junto do marco de saída da pausa e seguida de E/S, deve deixar de receber o papel de entrada.
+
+- O corte de 28/10 trata do papel atribuído pelo juiz. O teste usa E gravada, seguida de S: “E 11:50 e S 19:00, sem par”. Ele afirma que a entrada senta no `hi`. `app/docs/PROMPTS.md:1598`, `app/escala/tests/test_juiz_do_par_ata_casa_pelo_turno.py:138-149`.
+- A implementação generaliza a regra para qualquer tipo gravado ao atribuir `out = [(_ks[0], 'ent')]`. `app/escala/utils.py:471`.
+- A L-087 diz “O TIPO GRAVADO NAO DECIDE”. O corte E3 reafirma “o MARCO manda, nunca o tipo gravado”, referindo-se ao conflito entre tipo e marco atribuído. A proibição de usar tipo como evidência adicional durante a atribuição está [nao verificado]. `app/docs/LEIS.md:121,184`, `app/docs/CORTES.md:576,632`.
+- [nome] preserva ou retira casamentos segundo concorrência pelo marco. Não responde qual papel atribuir à primeira S quando a saída da pausa está vaga. `app/docs/CORTES.md:737`, `app/docs/CORTES.json:2112-2117`.
+- O271 e col345 distinguem entrada atrasada de volta da pausa. Os testes específicos examinados usam pares ou timestamps, sem reproduzir a sequência S/E/S. `app/ponto/tests/test_o271_pontualidade_no_comercial.py:193-210`, `app/ponto/tests/test_calculador_portoes_de_marco.py:54-63`.
+
+A lista existente para regularização humana cabe na L-099. Mudar a atribuição comum exige decidir o critério que distingue a entrada realmente atrasada da entrada esquecida. `app/docs/LEIS.md:124`, `app/escala/utils.py:523-535`.
+
+## 23/12 12:47 · sessao 52b9ad12d372 · - · - · origem=Ronald (tmux)
+
+**Q1 — Falha no casamento.** A L-033 exige “dia com entrada E saida batidas” (LEIS.md:83). A entrada de x_1 está ausente. O exportador consulta corretamente a autoridade `periodos_do_dia` (export.py:1299-1306,1324-1331). Esta reconhece a ponta acesa pela ata (juiz_batida.py:341-360), que recebeu indevidamente a primeira S como cabeça (utils.py:471,554-555,580-605). A regra específica de casamento precisa de decisão.
+
+**Alternativas:**
+
+- **Menor, sem construção.** Lista ao DP com confirmação e inclusão da entrada pelo fluxo existente (regularizacao_editar.html:49-68). Zero retenções novas automáticas. Regularização efetiva [nao verificado].
+- **Só folha.** A trava extra no exportador julgaria novamente os marcos, contrariando export.py:1299-1306. Afetaria também o vigia, prévia e fora da folha (vigia_pausa.py:62,125-127,157; previa.py:180; fora_da_folha.py:125). Não corrige o chamado.
+- **Só chamado.** A contagem alternativa já detecta E faltante (servico_jornada.py:480-489), mas a emissão por ata foi deliberadamente separada desse caminho (disputa_emissao.py:1314-1318,1334-1340). A substituição criaria divergência. cartorio.py:2290-2293 diz “recasar aqui seria um segundo dono do mesmo fato”.
+- **Casamento.** Atribuir a primeira S à ida e apagar `hi`. A folha retém pela regra existente, selada em test_furo_so_intervalo_nao_retem.py:94-96. O chamado aponta entrada via cartorio.py:2328-2354. Afeta também Zona 5 e `cumpriu_a_volta` (utils.py:622-627). O motor deixa o dia aberto seguir pelo pareamento geométrico (motor_calculo_v2.py:689-692). Efeito monetário [nao verificado].
+
+A via `batida_sem_par` também existe, mas requer sobra `SAIDA_SEM_ENTRADA` com realizado positivo (orfa_classe.py:48-55) e todas as lâmpadas acesas para a nova ponta (supra_juiz.py:383-385). O caso medido tem a pausa apagada.
+
+O teto conhecido de novas pessoas sujeitas à retenção é 12 na comp 11 e 20 na comp 12, pelo anexo x_1. Retenções incrementais efetivas [nao verificado], inclusive porque isentos e desligados são dispensados (export.py:1382-1388).
+
+## 23/12 12:47 · sessao 3d11b80423c1 · - · - · origem=Ronald (tmux)
+
+**ENTRADA-DE-OBRA**
+
+1. Há defeito na identificação da falta, conforme x_1 e `app/escala/utils.py:554-605`. A regularização individual existe.
+2. Comp. 11: 12 pessoas, 12 dias, 3.660 minutos previstos, quatro dias zerados. Comp. 12: 20 pessoas, 24 dias, aproximadamente 6.900 minutos previstos, seis dias zerados. Ambos superam o limiar de dez pessoas (`CLAUDE.md:263-268`). Validação de falsos positivos e negativos [nao verificado].
+3. Cabe lista ao DP, com inclusão da entrada pela regularização existente (`app/templates/chamados/regularizacao_editar.html:43-68`). Essa solução depende da decisão individual.
+4. A dona é a DIA-DA-BATIDA-JUIZ-UNICO. `app/docs/BACKLOG.md:958` manda os leitores consultar `_match_marcos` e declara “TRIPWIRE: selo AST casamento batida x marco fora do juiz = VERMELHO”. O item 4 determina “vira fatia k/N da dona” (`CLAUDE.md:273-275`).
+5. Teto sugerido de zero voltas agora. Se houver corte para construção, uma volta pelo teto vigente: “construcao que estourar encerra com lista e volta ao chat, sem segunda volta” (`app/docs/CORTES.md:1219`).
+
+**Cortes restantes.** `DIA-LISTA-UNICA-AO-DP-V3-2312-0935` prevê lista e desenho da regra fixa exclusivamente para as causas nomeadas, com decisão de construir reservada ao Ronald (`app/docs/CORTES.md:1502-1512`). A aplicação à classe S/E/S não está determinada nesse texto.
+
+O `CORTE-FOLHA-UNIDADE-1711` preserva a “isencao L-033 pelo leitor nao_retem_pela_pausa” (`app/docs/CORTES.md:727`). O corte do contador exige “furo_so_intervalo que bloqueia apto = 0” (`app/docs/CORTES.json:669`). Ambos dependem da classificação correta do furo. A classificação desta primeira S continua sem decisão específica.
+
+O último estado nominal de JUIZ-DO-PAR-GRUPO-1 é “pouso 1 NO AR 9ed75130 29/10 20:1x (DIFF ZERO); pouso 2 (detector) a seguir” (`app/docs/BACKLOG.md:958`). Fechamento posterior [nao verificado].
+
+## 23/12 12:47 · sessao 9c7737d9114b · - · - · origem=Ronald (tmux)
+
+**Bateria O280** — 180 métodos de teste, 13 com `expectedFailure`. O catálogo possui 152 IDs, dos quais 139 exercitáveis e 13 classificados como `fora`. A matriz possui 60 chaves. São contagens estáticas, distintas dos 174 testes históricos do BACKLOG. (`app/ponto/tests/test_o280_bateria_da_lei.py:199-284,1110-6300`; `app/docs/BACKLOG.md:1779`).
+
+Extensões diretamente relacionadas, com contagem por métodos declarados:
+
+| Arquivo em `app/ponto/tests/` | Métodos |
+|---|---:|
+| `test_o287_leg2_absurdos_do_esmeril.py:64-523` | 11 |
+| `test_bob_dia_pago_se_contradiz.py:131-244` | 10 |
+| `test_v3_dobra_sem_noturna.py:60-116` | 6 |
+| `test_v3_dobra_split_noturno_porta.py:75-150` | 5 |
+| `test_v3_parei_p5_parte_menor_que_todo.py:50-531` | 34 |
+| `test_s6_intermitente_feriado.py:133-168` | 6 |
+| `test_feriado_sem_limite_do_suprimido.py:31-541` | 33 |
+| `test_inventario_escala.py:188-473` | 15 |
+| `test_inventario_ausencia.py:27-263` | 12 |
+
+**Propriedades** — partição e idempotência cobertas no cálculo e releitura (`test_o280_bateria_da_lei.py:2872,2945,5538,5594`). Previsto independente do realizado em `test_bob_dia_pago_se_contradiz.py:236`. Igualdade entre fechamento, DiaPago motor, DiaPago oráculo e motor direto em casos de pontualidade (`test_abono_parcial_abate_a_ponta.py:79-127`). Igualdade geral entre espelho, fechamento, exportação e DiaPago [nao verificado].
+
+**RED conhecido** — `@unittest.expectedFailure`, preservando o gabarito normativo e identificando o dono da pendência. A bateria documenta também o gêmeo medido e a remoção obrigatória do pino quando a lei passar a ser atendida (`test_o280_bateria_da_lei.py:50-67,6225-6229`, `app/docs/BACKLOG.md:2980`). Dúvida de lei usa `skip` com pergunta escrita (`app/docs/BACKLOG.md:1779`, `test_inventario_escala.py:381`).
+
+Os 174 testes OK, 151 IDs, 76 itens de matriz e o estado de `wt-v3` são registros históricos (`app/docs/BACKLOG.md:1779`). Execução atual e situação de commit [nao verificado].
+
+## 23/12 12:46 · sessao c28c139aa6b2 · - · - · origem=Ronald (tmux)
+
+- **S1:** cobertura parcial em `app/ponto/tests/test_o280_bateria_da_lei.py:1915` e `app/ponto/tests/test_v3_dobra_split_noturno_porta.py:96`. Fixture proposta, CLT 6x1, E00 S04 E05 S08, previsto 420. Pela L-035, 240 + 180 = 420 minutos-relógio, equivalentes a 480 legais. Vermelho previsto em `app/ponto/calculador/regras.py:82-89`. Lei em `app/docs/LEIS.md:85`. Horários do caso original [nao verificado].
+- **S2:** cobertura parcial em `app/ponto/tests/test_dia_pago_soma.py:273-297`. Fixture proposta, normal E07 S14 com pausa preassinalada 11–12, previsto 360, intra 0, mais período classificado como FT E15 S22, intra 60. Resultado 0 + 60 = 60. Também cabe caso de intra normal positiva. Fundamento em `app/docs/LEIS.md:79-80` e `app/docs/PROMPTS.md:299`. Vermelho previsto em `app/ponto/calculador/regras.py:885-896` e `app/ponto/calculador/alimentacao.py:390-435`.
+- **S3:** SEM LEI. O trabalhado da L-093 inclui a FT do dia misto? Previsto 660, normal 630 e FT 420 dão teto 30 ou máximo de 660 − 1.050 e zero, conforme a resposta. `app/docs/BACKLOG.md:2955`, `app/docs/LEIS.md:113`, `app/docs/PROMPTS.md:4215`. Teste próximo em `app/ponto/tests/test_teto_pausa_batida.py:503` cobre apenas a exclusão da FT da cura do desconto da pausa. Destino skip com a pergunta.
+- **S4:** cobertura parcial do fator em `app/ponto/tests/test_cl38d_hora_reduzida_12x36.py:140`. Fixture proposta, empresa CCT Vigilantes, início da competência em 12x36, troca para 6x1, E22 S02 E03 S05, previsto 360. Regra 360 × 60/52,5 = 411,428571 legais (`app/docs/LEIS.md:86`). Vermelho previsto pela retenção do fator mensal em `app/ponto/calculador/alimentacao.py:479-495,597-608,653`. Cadastro e batidas de 14/11 em `app/docs/BACKLOG.md:2574` trazem ressalva de pertença e C9. FALTA DADO de 07/11; os minutos absolutos dos dias reais permanecem [nao verificado].
+- **REFATORA:** `app/docs/CORTES.md:859,977` determina autoridade única no juiz e consumo em um sítio pelo motor. col1023 E10 S18:20, escala 14:40–23, pausa 18–19 preassinalada, previsto 440, trabalho 500 − 20 = 480, HE pendente 40, intra e HE paga zero (`app/docs/RELATO.md:326,14756,14760`, `app/docs/LEIS.md:79-82,117-119`). Cobertura numérica parcial em `app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:408-444`, inclusive pausa não alcançada. Faltam a prova do juiz único, o cadastro específico do col1023 e os dados dos sete casos c71 e dos 18 dias da medida.
+
+S1 e S2 cabem na porta real de `test_v3_dobra_split_noturno_porta.py`, S4 na bateria de troca de vínculo e CCT, REFATORA em `test_intervalo_pre_assinalado_contrato.py`, S3 como pergunta pendente. As execuções permanecem [nao verificado].
 
 ## 23/12 12:46 · sessao d203c2f84b49 · ORDEM-CADASTRO-CELULA · construtor · origem=Code
 
@@ -1236,121 +1313,4 @@ O DP vê pergunta, data, resposta e efeito previsto da validação. Validar a S 
 
 **4.** A lista ao DP pode encaminhar a conferência e regularização pela porta existente, que aceita inclusão explícita de entrada mediante confirmação do colaborador. Disputa aberta impede a materialização até sua resolução. `app/templates/chamados/regularizacao_editar.html:43-68`, `app/chamados/services/regularizacao_ext.py:37-78,117-125,183-185`, `app/docs/LEIS.md:124`. Mudar o texto da pergunta isoladamente deixa o marco apagado e a seleção de ações conforme a ATA. `app/chamados/services/disputa_emissao.py:978-987`, `app/chamados/services/tarefa_do_dia.py:301-360`.
 
-## 23/12 11:49 · sessao e881e80272d7 · - · - · origem=Ronald (tmux)
-
-5. `JUIZ-DO-PAR-GRUPO-1` migra leitores para `_match_marcos`, com primeiro pouso publicado e segundo pendente no registro. `DIA-DA-BATIDA-JUIZ-UNICO` unifica a entrada do juiz do turno. Eventual mudança deve integrar a obra dona. `app/docs/BACKLOG.md:958`, `app/docs/BACKLOG.md:1943`, `CLAUDE.md:271-274`.
-
-6. **A lei manda fazer assim.** O corte `JUIZ-DO-PAR-CURA-NA-FONTE` determina que o papel de entrada reconhecido pelo pareador ocupe o primeiro marco, salvo quando o retorno da pausa for o marco mais próximo. L-087 confirma que o tipo gravado não decide o papel. `app/docs/PROMPTS.md:1598`, `app/escala/utils.py:527-535`, `app/escala/utils.py:554-555`, `app/docs/LEIS.md:121`.
-
-7. Teto sugerido de zero voltas agora. Encaminhar ao DP e medir a classe. Se a medida e eventual revisão da lei justificarem construção, duas voltas na obra dona, seguindo o precedente do ensaio. `CLAUDE.md:263-282`, `app/docs/BACKLOG.md:1943`.
-
-## 23/12 09:29 · sessao 3653a650bf76 · O121 · verificador · origem=Code
-
-RESUMO: vermelho | bloqueia 1 | fila 2 | proximo: esclarecer D-2, concluir suite completa, medir frota e conferir Ruff | onde: app/colaboradores/services/calendario.py:733
-
-1. **B1 fechado.** Ambas as leituras convertem a exceção em conjunto vazio. O comportamento sem carga permanece igual ao da base. `app/escala/utils.py:1323-1331`.
-
-2. **D-2 bloqueia por dúvida.** Quando a base consulta a foto histórica, ambas propagam a falha e a diferença é o aviso. Porém, sem vínculo elegível, a base dispensava a consulta. A carga consulta inclusive vínculos antigos fora da janela. Uma falha específica nessa leitura pode derrubar uma abertura anteriormente válida. Incidência real [nao verificado]. `app/ponto/precedencia.py:397`, `app/ponto/turnos.py:3392-3424`, `CLAUDE.md:166-171`.
-
-3. Nenhum outro deslocamento de tratamento introduzido pela volta 2. `app/escala/utils.py:1323-1331`.
-
-4. **M11 morto pelo motivo certo.** O teste compara grades integrais, verifica o abono sem falha e a preservação dos furos com falha. M11 falha pela propagação indevida da exceção. `app/ponto/tests/test_resolver_f1a.py:93-113`, `x_6_placar.txt:2`.
-
-5. O restante do veredito anterior permanece. Controle de 409 testes verde. `x_6_placar.txt:1`. Permanecem as duas filas anteriores, custo e qualidade de M2/M10. `app/ponto/turnos.py:3336-3386`, `app/ponto/tests/test_resolver_f1a.py:941-1027`.
-
-Suite integral, paridade da frota, teto de 3 segundos e Ruff [nao verificado]. [nao verificado]
-
-## 23/12 09:14 · sessao c97d7d4057bd · ORDEM-CADASTRO-CELULA · construtor · origem=Code
-
-RESUMO: bloqueia 2 | proximo: decidir incompatibilidade R1/R5/teto e certificar RED-CERTO | onde: app/folha/export.py:702
-
-Retirada construída. Os oito casos RED e os dez patches de mutação estão no [r.md](/tmp/tmp.OY918xfg8Y/r.md). Todos os patches passaram em `git apply --check`. Execução comportamental [nao verificado].
-
-### Bloqueios encontrados
-
-1. Restaurar K6 byte a byte reintroduz sua segunda consulta. Com a consulta adicional do K10, o total previsto é três, enquanto o selo exige duas. `app/folha/export.py:702`, `app/folha/services/competencia_paga.py:32`, `app/folha/tests/test_competencia_ja_paga.py:138`.
-2. A restituição também retira a otimização de leitura que sustentava dois testes anteriores de concorrência. `app/folha/tests/test_competencia_ja_paga.py:103`, `app/folha/tests/test_competencia_ja_paga.py:107`.
-
-Preservei R5 e os tetos existentes. A resolução desses conflitos exige decidir qual contrato prevalece.
-
-### Lista final contra `9298e0799`
-
-```text
-app/chamados/services/cobranca_folha.py
-app/chamados/views_cobrar.py
-app/core/censo_escritas.py
-app/core/juizes.py
-app/core/portas.py
-app/folha/admin.py
-app/folha/migrations/0014_competenciapagaforadosistema.py
-app/folha/models.py
-app/folha/services/competencia_paga.py
-app/ponto/management/commands/materializar_turnos.py
-app/ponto/services/fechamento.py
-app/templates/chamados/painel_gestao.html
-```
-
-Foram verificadas 44 restituições byte a byte. A lista de produção respeita o recorte autorizado. HEAD permanece `844af4df68f22ca1102f92fe95ffef399d0df765`.
-
-### RED e mutantes
-
-Referências às asserções que devem falhar:
-
-| Caso | Testemunha | Mutante |
-|---|---|---|
-| a | `test_consumidores_competencia_paga.py:690` | M1 |
-| b | `test_consumidores_competencia_paga.py:733` | M1 |
-| c | `test_consumidores_competencia_paga.py:245`, `:267` | M2, M3, M4 |
-| d | `test_consumidores_competencia_paga.py:772` | M2 |
-| e | `test_consumidores_competencia_paga.py:807` | M6 |
-| f | `test_consumidores_competencia_paga.py:374` | M5 |
-| g | `test_consumidores_competencia_paga.py:184` | M7 |
-| h | `test_consumidores_competencia_paga.py:974` | M8 |
-| Cobrança | `test_consumidores_competencia_paga.py:150` | M9 |
-| Marco pago | `app/ponto/tests/test_marco_da_competencia.py:88` | M10 |
-
-Os patches integrais, as respostas esperadas, o censo dos leitores e os controles estão documentados no [r.md](/tmp/tmp.OY918xfg8Y/r.md).
-
-**Pendente:** decisão dos dois bloqueios, RED-CERTO, execução dos mutantes e suíte pela sessão. [nao verificado] [nao verificado]
-
-## 23/12 09:09 · sessao 1810e1ce0eac · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
-
-RESUMO: verde | proximo: executar leitura do aval V3 | onde: app/docs/LEIS.md:124
-
-**1. Bloqueio anterior fechado.** O item (3) exige julgamento por dono, «sem veredito automatico». Respeita a L-085, «hora depois da meia-noite herda o dia em que o plantao COMECOU», e a L-099, «Divergencia tem DONO» (app/docs/LEIS.md:119, :124).
-
-**2. Nenhuma divergência bloqueante.**
-
-- Os cortes permanecem respeitados. «juiz novo; afrouxar a catraca» são proibidos, F e H estão encerradas e B fechada sem abrir (app/docs/CORTES.md:846, :1231, :1482).
-- O item (6) autoriza somente leitura preparatória. A eventual construção depende de decisão posterior do Ronald, observadas a ENTRADA-DE-OBRA, a MENOS-E-MAIS, a TRAVA JUIZ-NOVO e a L-117 (CLAUDE.md:255-283, :179-184, :74-76, app/docs/LEIS.md:140).
-- Opus verificador autorizado para «so a leitura que nao alimenta portao», com `PAPEL: verificar` e sem contagem inline pela sessão (app/docs/CORTES.md:1112, CLAUDE.md:295, :338).
-
-**3. Referências conferem.**
-
-- MAPA-JUIZES.md existe e declara «cada pergunta tem UM dono» (app/docs/MAPA-JUIZES.md:7-11).
-- L-085 e L-099 estão nas linhas citadas.
-- Os 23 lugares correspondem ao agrupamento original, «23 em sete causas, 2 numa oitava» (app/docs/CORTES.md:1220).
-- Retenção tem regras específicas, incluindo «isencao L-033» e «desligado = conjunto vazio» (app/docs/CORTES.md:725, :650).
-
-**Fila:** as formas do item (3) são indícios. O juiz de dono admite dia sem batidas como ESTRUTURA quando o fato foi atribuído a outro dia (app/ponto/management/commands/e6_oraculo.py:74-77). Emissor aplicável, situação atual dos dias, totais, impacto e causa do col922 [nao verificado].
-
-## 23/12 09:09 · sessao 297aa70fd049 · PILHA-DA-BATIDA-RECALCULO-INLINE · leitura · origem=Code
-
-RESUMO: achado | proximo: encerrar sem pouso, saida (3) | onde: app/chamados/services/disputa_emissao.py:261
-
-**1. Mesma classe? Sim.** Ocupação desatualizada durante a derivação.
-
-- Volta 1: “a cópia conserva a leitura anterior”. `x_3_concorrencia_volta1.md:14`
-- Volta 2: “C permanece elegível pelo dia memorizado”. `x_1_bloqueio.md:6`
-
-**2. Quanto afeta?** As 68 batidas economizaram 7.490 consultas. As 7.653 derivações produziram os mesmos 224 destinos. Quantidade de candidatos compatíveis por derivação, colaboradores afetados e minutos por competência [nao verificado]. `x_4_provas.txt:77–81`
-
-Há portas concorrentes para o mesmo colaborador. Uma batida deriva sem trava, outra pode materializar B e uma emissão pode ocupar C. A emissão trava o colaborador antes de derivar, mas o reatamento da batida deriva antes de adquirir essa trava. A unicidade da batida por colaborador/timestamp também não serializa essas operações. `app/chamados/reconciliador.py:726–788,2022–2137`, `app/chamados/services/disputa_emissao.py:731–798`, `app/ponto/models.py:111`. Ocorrência concreta do entrelaçamento A/B/C [nao verificado].
-
-**3. Efeito.** A costura confere o destino, mas não reconfere sua ocupação. Duas perguntas do mesmo motivo podem permanecer no mesmo chamado, pois a unicidade é por identidade do fato. A pergunta reatada sai da seleção de órfãs. Existe reversão pelo reapontamento. `app/chamados/services/fio.py:1270–1354`, `app/chamados/models.py:4434–4447`, `app/chamados/reconciliador.py:1966–1983`. Dinheiro errado e mistura efetiva de dados em produção [nao verificado].
-
-**4. Main.** Também tem a janela após consultar A, enquanto pergunta o dia de B. A cópia deixa a janela **maior para C na ordem apresentada**, embora a releitura reduza outras janelas. A divergência em relação à main permanece. Sua reprodução por porta de produção [nao verificado]. A exceção de saldo exige ausência demonstrada de produtor, condição que a leitura não estabeleceu. `x_1_bloqueio.md:5–10`, `app/chamados/services/disputa_emissao.py:212–266`, `CLAUDE.md:166–171`.
-
-**5. DECIDIDO PELA LEI CLAUDE.md:166–171,277–283: (c) | contestavel.** Encerrar sem pouso, com aviso simples e registro do saldo. O teto acabou e o PRONTO exige bloqueia 0. O recorte de lote somente sob trava foi rejeitado pelo contrato, e sua economia mínima permanece [nao verificado]. `x_5_contrato.md:6,13–14`, `CLAUDE.md:270–283`. A lei escrita resolve a decisão. [nao verificado]
-
-_6787 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6792 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
