@@ -1,7 +1,65 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 02:02** · publicado em **23/12/2026 02:03** (UTC-3)
+> Ultima resposta processada: **23/12/2026 02:08** · publicado em **23/12/2026 02:08** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 02:08 · sessao 2f59f7386b0e · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar alvo, mutante e suíte inteira | onde: app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:262
+
+### T1 e T2 — Construídos
+
+Causa confirmada pela leitura do código. A aprovação enviava `dia_da_guarda` ao dublê, que o repassava a `Batida`. A exceção interrompia a aprovação antes do `save` que inicia a segunda conexão, explicando o `queue.Empty` do anexo x_2. `app/ponto/services/justificativa.py:427`, `:446`, `:458` e `app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:164`, `:208`, `:216`.
+
+- T1. Parâmetro explícito `dia_da_guarda=...`, preservando o repasse dos demais campos. `app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:162`.
+- T2. Nova asserção exige `dia_da_guarda == DIA`. As oito verificações originais foram preservadas, conforme conferência por AST. `app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:247`.
+
+### T3 — Censo
+
+Varredura textual com `rg` e análise AST dos 2.748 arquivos Python versionados sob `tests`.
+
+| Dublê | Resultado da leitura |
+|---|---|
+| `app/ponto/tests/test_resolver_f1a.py:216` | Não quebra. Repassa os campos a `SimpleNamespace`. Usa o escritor real nos cenários de `:435` e `:786`. |
+| `app/ponto/tests/test_lote_justificativas_honesto.py:40` | Não quebra. Encaminha os argumentos ao escritor real. |
+| `app/ponto/tests/test_veredito_view.py:534` | Não quebra. Encaminha os argumentos ao escritor original. |
+| `app/ponto/tests/test_resolver_passa_na_frente.py:505` | Não quebra. Aceita `**campos` e não os repassa. |
+
+Demais substituições conferidas:
+
+- `app/ponto/tests/test_justificativa_entrada_c13.py:124` e `app/ponto/tests/test_justificativa_encerra_origem.py:197`, `:337`, `:471`, `:582` — mocks aceitam o argumento adicional.
+- `app/chamados/tests/test_bug_par_projetado.py:92`, `app/chamados/tests/test_bug_par_sem_banco.py:234`, `app/chamados/tests/test_dia_batida_c1.py:262`, `:277`, `:334`, `app/chamados/tests/test_e4_backfill_porta_c3.py:541` — mocks ou lambda compatíveis com o argumento.
+- `app/chamados/tests/test_a27_recusa_com_dono.py:296`, `app/chamados/tests/test_implausivel_exige_motivo.py:265`, `app/ponto/tests/test_dia_causa_e_guarda.py:272` — encaminham ao escritor real.
+- `app/ponto/tests/test_dedup_retratada_c2.py:90` — encaminha ao escritor real no teste das cascas de batida.
+
+A varredura não identificou outra assinatura fechada incompatível nos caminhos solicitados. Comportamento em execução [nao verificado].
+
+### RED-CERTO
+
+Alvo: `ponto.tests.test_dp_lote_rejeita_sob_trava.RejeitarLoteSobTravaTest.test_aprovacao_ganha_do_lote`.
+
+Patch do mutante para execução pela sessão:
+
+```diff
+--- a/app/ponto/services/justificativa.py
++++ b/app/ponto/services/justificativa.py
+@@ -424,7 +424,6 @@
+                 batida_saida, _conflito = registrar_batida(
+                     j.colaborador, ts_saida, 'S', 'manual',
+                     autoridade_humana=True,
+-                    dia_da_guarda=j.data_turno,
+                     justificativa=f"Aprovado por {request.user.username} — justificativa #{j.pk}",
+                     aprovada=True,
+                     aprovada_por=request.user,
+```
+
+RED esperado: `AssertionError: None != datetime.date(2026, 10, 7)` em `app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:262`. Execução do mutante e suíte inteira [nao verificado].
+
+Diff restrito ao arquivo autorizado, com `git diff --check` limpo. `app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:162`, `:262`.
+
+except/fallback novos no diff: 0, esperado 0. `app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:162`, `:262`.
+
+LEI-AKITA: origem=app/ponto/services/justificativa.py:427, testemunha=app/ponto/registro_batida.py:171, RED=app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:262, quem-mais-le=censo T3, juizes novos=0, padrao=Policy Enforcement Point
 
 ## 23/12 02:02 · sessao 33d58e1346b3 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
 
@@ -3129,16 +3187,4 @@ São seis tentativas recusadas, quatro intervalos até re-pouso mensuráveis, to
 
 Em dez das vinte noites não consta espera ou recusa (05, 08, 09, 11, 12, 13, 15, 16, 20 e 22/12). Ausência absoluta de espera nessas noites [nao verificado].
 
-## 23/12 01:24 · sessao 28a5fabca4a9 · - · - · origem=Ronald (tmux)
-
-**A e E.** Não há ganho comprovado ao paralelizar etapas inteiras. A restauração precede a captura de classificação por nome, as máscaras escrevem tabelas em comum e o selo depende da conclusão das máscaras. É possível estudar a divisão interna da máscara 2 e do selo e a sobreposição das consultas independentes da divergência. Ganhos reais [nao verificado]. `bin/sombra.sh:327-432`, `bin/sombra_mascara.py:51-98`, `bin/sombra_mascara_pessoal.py:16-65`, `bin/sombra_selo_pessoal.py:23-90`.
-
-A mediana da máscara 2 entre 13 e 22/12 é 319 s. O tempo fora da soma dos comandos, após aquisição da trava do bloco, tem mediana de 97 s (1,62 min), incluindo reposições da lavra, inicialização e encerramento. Em 23/12 os primeiros 37 comandos somam 3640 s em 3680 s corridos, diferença de 40 s. O custo isolado de inicialização do Django [nao verificado]. Anexos x_1 e x_3, `bin/sombra.sh:504-511`.
-
-A amostra de CPU registra aproximadamente 80–84% no processo e 16–21% no banco. O teto é de uma CPU, com compartilhamento das quatro threads de teste. Ganho decorrente de aumentar o teto [nao verificado]. Anexo x_6, `bin/sombra.sh:182-190`, `bin/recursos.sh:30-41`.
-
-**Construtor:** Codex para `bin/sombra.sh`, máscaras, selo e recursos. Opus para `app/config/crons.py`. `bin/codex_pergunta.sh:317-359`. Concorrência exige revisão proporcional, e o teto da obra precisa estar escrito. `CLAUDE.md:176-181,255-283`.
-
-**NAO VALE** abrir obra de paralelização estrutural pelos dados disponíveis. A economia demonstrável permanece limitada e a equivalência da execução paralela carece de prova. A cura da escala na origem corresponde ao corte registrado em `app/docs/CORTES.md:604`.
-
-_6607 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6608 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
