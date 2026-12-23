@@ -1,7 +1,118 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 02:19** · publicado em **23/12/2026 02:19** (UTC-3)
+> Ultima resposta processada: **23/12/2026 02:24** · publicado em **23/12/2026 02:23** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 02:24 · sessao 401ab7071998 · DIA-DA-BATIDA-JUIZ-UNICO · censo · origem=Code
+
+RESUMO: achado | proximo: rodar a sonda | onde: app/chamados/services/materializacao.py:1874
+
+Quantidade atingida em produção [nao verificado].
+
+A associação da marca segue a janela de reuso de 60 segundos e a chave exata do escritor. `app/ponto/registro_batida.py:185-201`. O vínculo histórico individual permanece [nao verificado].
+
+```python
+from collections import defaultdict
+from datetime import timedelta
+from django.utils import timezone
+from chamados.models import PerguntaDisputa, MOTIVOS_DATA_EVENTO_NA_RESPOSTA
+from chamados.juizes import q_respondida_com_texto  # app/chamados/juizes.py:1777
+from chamados.services.materializacao import (
+    instante_da_resposta_data_hora,  # app/chamados/services/materializacao.py:1847
+    _dia_do_plantio,                 # app/chamados/services/materializacao.py:636
+)
+from ponto.turnos import (
+    batidas_apuraveis,               # app/ponto/turnos.py:2997
+    dia_do_turno_da_batida,          # app/ponto/turnos.py:3084
+)
+from ponto.janelas import (
+    periodo_apuracao_atual,         # app/ponto/janelas.py:36
+    corte_da_empresa,               # app/ponto/janelas.py:47
+)
+from ponto.models import FechamentoMensal  # app/ponto/models.py:403
+
+class ErrosParser(list):
+    def append(self, mensagem):
+        raise  # Propaga a excecao original capturada pelo parser:1859.
+
+def competencia(dia, corte):
+    fim = periodo_apuracao_atual(dia, corte)[1]
+    return fim.year, fim.month
+
+def status(c, comp):
+    return FechamentoMensal.objects.filter(
+        colaborador=c, ano=comp[0], mes=comp[1]
+    ).values_list("status", flat=True).first() or "sem_fechamento"
+
+def rotulo(comp):
+    return f"{comp[1]:02d}/{comp[0]}" if comp != (0, 0) else "anteriores"
+
+ps = list(PerguntaDisputa.objects.filter(
+    q_respondida_com_texto(), tipo_resposta="data_hora",
+    motivo__in=MOTIVOS_DATA_EVENTO_NA_RESPOSTA,
+).select_related("disputa__colaborador").order_by("pk"))
+
+nm = batidas_apuraveis(None).filter(origem="disputa_ancora").count()
+print("UNIVERSO respostas", len(ps), "vazio" if not ps else "")
+print("UNIVERSO marcas vivas", nm, "vazio" if not nm else "")
+
+grupos = defaultdict(list)
+grupos[(0, 0)] = []
+divergentes = []
+erros = 0
+tol = timedelta(seconds=60)
+
+for p in ps:
+    col = f"col{p.disputa.colaborador_id:03d}"
+    try:
+        c = p.disputa.colaborador
+        ts = instante_da_resposta_data_hora(p, ErrosParser())
+        dp = _dia_do_plantio(p, ts)
+        vivas = batidas_apuraveis(c)
+        b = vivas.filter(tipo="E", timestamp__range=(ts-tol, ts+tol)).first()
+        if b is None:
+            b = vivas.filter(timestamp=ts).first()
+        dj = (dia_do_turno_da_batida(c, b) if b is not None
+              else dia_do_turno_da_batida(c, tentativa=(ts, "E")))
+        if dp is None or dj is None:
+            raise ValueError("dia indisponivel")
+
+        # Mesma conta da guarda: app/ponto/janelas.py:101-114.
+        corte = corte_da_empresa(c.empresa_id)
+        cp, cj = competencia(dp, corte), competencia(dj, corte)
+        divergiu = dp != dj
+        cruzou = cp != cj
+        fechado = False
+        if divergiu:
+            sp, sj = status(c, cp), status(c, cj)
+            fechado = cruzou and sj in ("aprovado", "exportado")
+            divergentes.append((
+                col, dp, dj, timezone.localtime(ts).strftime("%H:%M"),
+                "com_marca" if b else "sem_marca",
+                rotulo(cp), sp, rotulo(cj), sj,
+            ))
+        chave = cj if cj >= (2026, 9) else (0, 0)
+        grupos[chave].append((col, divergiu, cruzou, fechado))
+    except Exception as e:
+        erros += 1
+        print("ERRO", col, type(e).__name__)
+
+print("COMP respostas pessoas divergentes cruzam juiz_fechado_destas")
+for comp, linhas in sorted(grupos.items()):
+    print(rotulo(comp), len(linhas), len({r[0] for r in linhas}),
+          sum(r[1] for r in linhas), sum(r[2] for r in linhas),
+          sum(r[3] for r in linhas))
+
+print("PESSOAS_ATINGIDAS", len({r[0] for r in divergentes}))
+print("COL PLANTIO JUIZ HORA MARCA COMP_PLANTIO STATUS COMP_JUIZ STATUS")
+for linha in sorted(divergentes):
+    print(*linha)
+
+contadas = sum(map(len, grupos.values())) + erros
+rc = int(contadas != len(ps) or erros != 0)
+print(f"FIM rc={rc} erros={erros}")
+raise SystemExit(rc)
+```
 
 ## 23/12 02:19 · sessao abc258ec1030 · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
 
@@ -3262,16 +3373,4 @@ Leitura concluída. Enviei ao agente principal os oito grupos de comandos, respe
 
 Os candidatos mais concretos são o compartilhamento das passadas sobre perguntas no `vigiar_fio_morto`, o reaproveitamento da alimentação histórica no `reconciliar_grade` e a eliminação de consultas redundantes no `mapa_divergencia`. O ganho de cada alteração permanece [nao verificado], pois os anexos medem comandos inteiros, sem decompor suas operações internas.
 
-## 23/12 01:26 · sessao 1fb9ab50e846 · - · - · origem=Ronald (tmux)
-
-**Recomposição da s6**
-
-- Reaplicar a seção da s6 em `.claude/skills/raias-e-pouso/SKILL.md`, preservando a regra e o selo do aval. A cópia atual contém a regra de primeiro efeito real nas linhas 67–72. As linhas 74–76 da s6 constam de x_1.
-- Regenerar `bin/tests/claude_md_linhas.ref` sobre o texto composto atualizado. O conflito está confirmado em `x_4_medida.txt:10-14`. O mecanismo existente exige a regeneração no mesmo commit. `bin/tests/test_claude_md_regras_preservadas.sh:93-96,118-138`
-- Recompor `bin/tests/claude_md_regras.ref`, apesar do merge automático registrado em `x_4_medida.txt:15`. Preservar todos os nomes anteriores e acrescentar os novos, inclusive os das alterações paralelas. `bin/tests/test_claude_md_regras_preservadas.sh:28-35,54-55,149-150`, `bin/tests/claude_md_regras.ref:62,64,163-164`
-
-A recomposição efetiva e os novos verdes estão [nao verificado]. Exigem certificação da árvore recomposta, selos host, inteira e opus final com `APROVA-DIFF`. `.claude/skills/raias-e-pouso/SKILL.md:41-50`, `bin/regua.sh:138-145`, `CLAUDE.md:348-358`
-
-O BACKLOG atual já atribui construção ao Codex e conferência final ao opus. Construção e verificação em vaga ociosa, pouso somente a partir de 23/12 às 18:00. `app/docs/BACKLOG.md:3021`, `app/docs/CORTES.md:878`
-
-_6612 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6613 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
