@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 23/12/2026 12:17:36.** Transcript: `8431ece4-0746-4ae8-86a9-ec3a6c2dd78a.jsonl` (10.5 MB). Acoes na janela: **327**.
+**Medido em 23/12/2026 12:23:06.** Transcript: `8431ece4-0746-4ae8-86a9-ec3a6c2dd78a.jsonl` (10.5 MB). Acoes na janela: **329**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 12:20:42 | Bash | Espera única pelo próximo resultado | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
+| 12:20:40 | Bash |  | `cd /home/ronald/saas-hasner; grep -hv 'Permission denied' /tmp/claude-1001/-home-ronald-saas-hasner/ca56af74-7049-4f32-b34f-44abe5cf9b90/tasks/b685fwrvi.output; python3 bin/rc_sem_colher.py; echo "juiz rc=$?"; [ -s logs/PISTA-PESO/host_pouso/r.rc ] && head -1 logs/PISTA-PESO/host_pouso/r.rc; date` |
 | 12:15:37 | Bash | Espera única pelo próximo resultado | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 12:15:35 | Bash |  | `cd /home/ronald/saas-hasner; grep -hv 'Permission denied' /tmp/claude-1001/-home-ronald-saas-hasner/ca56af74-7049-4f32-b34f-44abe5cf9b90/tasks/brf2bn25s.output; python3 bin/rc_sem_colher.py; echo "juiz rc=$?"; [ -s logs/PISTA-PESO/host_pouso/r.rc ] && head -1 logs/PISTA-PESO/host_pouso/r.rc; date` |
 | 12:12:37 | Bash | Arma a contagem da frota na sombra atrás da contagem das 8 noites e registra | `cd /home/ronald/saas-hasner; B=logs/DIA-DA-BATIDA-JUIZ-UNICO; R=$B/roda_l033; for k in 0 1 2 3; do sed "s@^PARTE = \"0/4\"@PARTE = \"$k/4\"@" $R/sonda.py > $R/p$k.py; done; grep -hc "^PARTE = \"[0-3]/4\"" $R/p?.py \| sort \| uniq -c; sed -n 75,95p $R/sonda.py; grep -n 'argv' $R/soma.py \| head -3 sed -e 's@^# medida da classe.*@# universo da L-033 na frota e as perguntas abertas do desenho; so lei ...` |
