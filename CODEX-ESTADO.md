@@ -1,7 +1,588 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 06:55** · publicado em **23/12/2026 06:55** (UTC-3)
+> Ultima resposta processada: **23/12/2026 06:59** · publicado em **23/12/2026 06:59** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 06:59 · sessao e21848efc77b · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
+
+RESUMO: verde | proximo: executar a sonda de comparacao da comp 11 | onde: bin/sonda_leitura.sh:235
+
+## 1. Quem recalcula a competência 11
+
+O cron é o `processar_cartorio --apply`, com três disparos diários.
+
+| Hora | Empresa |
+|---|---:|
+| 06:27 | 2 |
+| 07:10 | 3 |
+| 07:22 | 4 |
+
+A fila está correta quanto às 07:22, que correspondem ao último disparo. `app/config/crons.py:668-671`, `app/docs/CRONS.md:72`.
+
+O command seleciona colaboradores distintos da empresa indicada com `CelulaDia.data < hoje`, sem filtro de situação ou competência. O cartório rejulga células cujo insumo tenha mudado. A alteração do veredito ou da ata pode disparar o recálculo mensal da pessoa por evento. `app/ponto/management/commands/processar_cartorio.py:47-71`, `app/ponto/services/cartorio.py:1657-1694`, `app/ponto/portas/celula.py:1608-1628`.
+
+### Um fato posterior importante
+
+A documentação da cópia registra dois atos depois do pouso original. [nao verificado]
+
+- Às 17:30 de 22/12, regravação da comp 11 para col043, col282, col522, col924, col932 e col934. `app/docs/RELATO.md:1452`.
+- Às 19:12, regravação da comp 11 nas quatro empresas, com 657 processados, 10 pessoas modificadas e 43 fechamentos zerados criados. O corte posterior emendou expressamente a restrição do pouso original. `app/docs/RELATO.md:1412`, `app/docs/CORTES.md:1286-1295`.
+
+A execução efetiva desses atos e o estado atual do banco são [nao verificado]. Portanto, a diferença encontrada pela sonda pode incluir recálculos deliberados posteriores ao pouso. [nao verificado]
+
+## 2. Script para a sessão
+
+O script recebe `MES=11`, `FOTO_B64` e `SNAPSHOT_B64` previamente definidos pela sessão. Usa `snap.estado()` para ler os dois modelos, como em x_1 e x_2. `bin/snapshot_o263_comp10.py:97-108`.
+
+A classificação emprega os seguintes critérios:
+
+- **TETO** — redução exclusivamente nas duas rubricas da 8069, sustentada pelos dias modificados e pelo cadastro de pausa por duração. `app/ponto/motor_calculo_v2.py:1155-1203`.
+- **FATO NOVO** — carimbo posterior à foto em cada dia com diferença material. `app/ponto/models.py:27-84,813-829,1352-1400`, `app/escala/models.py:1861-1896`.
+- **SEM CAUSA** — diferenças restantes, incluindo pessoas com dias cuja explicação está incompleta.
+
+Os campos ignorados são os de x_3. Os carimbos de procedência do DiaPago continuam sendo comparados e exibidos. Textos livres são representados por hashes para evitar exposição de identificação pessoal. `app/ponto/models.py:379-384,457-481`.
+
+```python
+# A sessão define previamente:
+# MES = 11
+# FOTO_B64 = ...
+# SNAPSHOT_B64 = ...
+
+import base64
+import datetime as dt
+import hashlib
+import json
+import types
+from collections import Counter, defaultdict
+from decimal import Decimal
+from zoneinfo import ZoneInfo
+
+from django.db import connection, transaction
+from django.db.models import Q
+
+from escala.alimentacao import vinculo_do_dia_carregado
+from escala.models import CelulaDia
+from ponto.juiz_batida import intervalo_cadastrado
+from ponto.models import (
+    Ausencia, Batida, DecisaoHE, DiaPago, FechamentoMensal,
+)
+from ponto.services.fechamento import universo_da_competencia
+from ponto.turnos import dias_da_ausencia, julgar_evento_da_batida
+
+ANO = 2026
+
+# IGN literal de x_3.
+IGN = {
+    "derivado_em", "previsto_em", "atualizado_em",
+    "calculado_em", "lavrado_em", "criado_em", "id",
+}
+ALVO = {"horas_atraso", "horas_saida_antecipada"}
+PROVENIENCIA = {"versao_motor", "versao_dna", "evento_origem"}
+CHAVES = {"colaborador_id", "mes", "ano", "data", "tipo", "versao"}
+GRUPOS = ("TETO", "FATO NOVO", "SEM CAUSA")
+SEM_LINHA = object()
+ZERO = Decimal("0")
+
+
+def exigir(condicao, mensagem):
+    if not condicao:
+        raise ValueError(mensagem)
+
+
+def col(cid):
+    return f"col{cid:03d}"
+
+
+def campo_de_hora(campo):
+    return campo.startswith("horas_") or campo == "saldo_banco_horas"
+
+
+def campo_de_tempo(campo):
+    return campo_de_hora(campo) or campo.startswith("minutos_")
+
+
+def minutos(campo, valor):
+    if valor is SEM_LINHA or valor is None:
+        return None
+    numero = Decimal(str(valor))
+    exigir(numero.is_finite(), "numero nao finito")
+    return numero * 60 if campo_de_hora(campo) else numero
+
+
+def mostrar_valor(campo, valor):
+    if valor is SEM_LINHA:
+        return "SEM_LINHA"
+    if valor is None:
+        return "NULL"
+    if campo_de_tempo(campo):
+        return f"{minutos(campo, valor):f} min"
+    if campo == "linha":
+        return valor
+    if isinstance(valor, (int, float, bool)):
+        return str(valor)
+    # Texto livre e JSON podem conter identificação.
+    conteudo = json.dumps(valor, sort_keys=True, ensure_ascii=False)
+    return "sha256=" + hashlib.sha256(conteudo.encode()).hexdigest()
+
+
+def mostrar_diff(prefixo, mudancas):
+    for campo, (antes, depois) in sorted(mudancas.items()):
+        print(
+            prefixo, campo,
+            mostrar_valor(campo, antes), "->",
+            mostrar_valor(campo, depois),
+        )
+
+
+def diff(antes, depois):
+    if antes is None and depois is None:
+        return {}
+
+    resultado = {}
+    if antes is None or depois is None:
+        resultado["linha"] = (
+            "ausente" if antes is None else "presente",
+            "ausente" if depois is None else "presente",
+        )
+
+    campos = set(antes or {}) | set(depois or {})
+    for campo in sorted(campos - IGN - CHAVES):
+        a = SEM_LINHA if antes is None else antes[campo]
+        b = SEM_LINHA if depois is None else depois[campo]
+        if a != b:
+            resultado[campo] = (a, b)
+    return resultado
+
+
+def indexar(registros, modelo, ids, diarios=False):
+    excluidos = snap.DP_EXCLUIDOS if diarios else ()
+    campos = {
+        f.attname for f in snap.campos_concretos(modelo, excluidos)
+    }
+    resultado = defaultdict(dict) if diarios else {}
+
+    for linha in registros:
+        exigir(set(linha) == campos, "campos da foto divergem do modelo")
+        cid = linha["colaborador_id"]
+        exigir(cid in ids, "linha fora do alvo")
+        exigir(
+            (linha["mes"], linha["ano"]) == (MES, ANO),
+            "linha fora da competencia",
+        )
+
+        if diarios:
+            exigir(linha["versao"] in snap.VERSOES_DP, "versao inesperada")
+            dia = dt.date.fromisoformat(linha["data"]) if linha["data"] else None
+            tipo = linha["tipo"]
+            exigir(
+                (dia is None and tipo == DiaPago.TIPO_AJUSTE)
+                or (dia is not None and tipo == DiaPago.TIPO_DIA),
+                "data/tipo DiaPago inconsistente",
+            )
+            chave = (dia, linha["versao"], tipo)
+            exigir(chave not in resultado[cid], "DiaPago duplicado")
+            resultado[cid][chave] = linha
+        else:
+            exigir(cid not in resultado, "FechamentoMensal duplicado")
+            resultado[cid] = linha
+
+    return resultado
+
+
+def so_teto(mudancas):
+    if not mudancas or set(mudancas) - ALVO:
+        return False
+
+    for campo, (antes, depois) in mudancas.items():
+        a = minutos(campo, antes)
+        b = minutos(campo, depois)
+        if a is None or b is None or b >= a:
+            return False
+    return True
+
+
+# Cadastro usado pelo teto.
+# motor_calculo_v2.py:1183-1203
+# juiz_batida.py:136-160
+# escala/alimentacao.py:240-330
+def pausa_cadastrada(cid, dia):
+    cel = CelulaDia.objects.filter(
+        colaborador_id=cid, data=dia
+    ).first()
+    ec = vinculo_do_dia_carregado(cid, dia)
+
+    if cel is None or ec is None:
+        return 0, "sem celula/vinculo"
+
+    dna = cel.dna
+    if (
+        not isinstance(dna, dict)
+        or not dna.get("marcos")
+        or dna.get("intervalo_livre") is not True
+        or cel.trabalha is not True
+        or cel.escala_geradora_id not in (None, ec.pk)
+    ):
+        return 0, "DNA inelegivel"
+
+    if ec.pausas_do_dia(dia, celulas={(cid, dia): cel}):
+        return 0, "janela fixa"
+
+    duracao, fonte = intervalo_cadastrado(
+        ec.tipo_escala, dia, cadastro=True, pausas=None
+    )
+    if fonte == "duracao declarada" and duracao > 0:
+        return duracao, fonte
+    return 0, fonte
+
+
+def recentes(qs, campos):
+    filtro = Q()
+    for campo in campos:
+        filtro |= Q(**{
+            campo + "__gt": foto_em,
+            campo + "__lte": leitura_em,
+        })
+    return qs.filter(filtro)
+
+
+def carimbos(objeto, campos):
+    return [
+        (campo, getattr(objeto, campo))
+        for campo in campos
+        if getattr(objeto, campo) is not None
+        and foto_em < getattr(objeto, campo) <= leitura_em
+    ]
+
+
+def fatos_nos_dias(cid, dias):
+    fatos = defaultdict(set)
+    if not dias:
+        return fatos
+
+    def registrar(tipo, objeto, campos, datas):
+        for dia in dias.intersection(datas):
+            for campo, carimbo in carimbos(objeto, campos):
+                fatos[dia].add(
+                    (tipo, objeto.pk, campo, carimbo.isoformat())
+                )
+
+    # ponto/models.py:1352-1400
+    campos = ("decidida_em", "atualizada_em", "revogada_em")
+    qs = DecisaoHE.objects.filter(colaborador_id=cid, data__in=dias)
+    for decisao in recentes(qs, campos):
+        registrar("DecisaoHE", decisao, campos, {decisao.data})
+
+    # ponto/models.py:27-84; ponto/turnos.py:3260-3290
+    campos = (
+        "criado_em", "retratada_em",
+        "aprovada_em", "sincronizado_em",
+    )
+    qs = Batida.objects.filter(colaborador_id=cid)
+    for batida in recentes(qs, campos):
+        nomes = {campo for campo, _ in carimbos(batida, campos)}
+
+        if "retratada_em" in nomes:
+            julgamento = julgar_evento_da_batida(
+                batida, reapresentar=True
+            )
+        elif nomes & {"criado_em", "aprovada_em", "sincronizado_em"}:
+            julgamento = julgar_evento_da_batida(
+                batida, anterior=None
+            )
+        else:
+            julgamento = julgar_evento_da_batida(batida)
+
+        registrar("Batida", batida, campos, set(julgamento.dias))
+
+    # ponto/models.py:748-829; ponto/turnos.py:2927-2943
+    campos = ("criado_em", "atualizado_em", "aprovada_em")
+    qs = Ausencia.objects.filter(
+        colaborador_id=cid, data__lte=max(dias)
+    )
+    for ausencia in recentes(qs, campos):
+        cobertura = dias_da_ausencia(
+            ausencia.tipo, ausencia.data, ausencia.data_fim,
+            min(dias), max(dias),
+        )
+        registrar("Ausencia", ausencia, campos, set(cobertura))
+
+    # escala/models.py:1861-1896
+    campos = ("editada_em", "regenerada_em")
+    qs = CelulaDia.objects.filter(colaborador_id=cid, data__in=dias)
+    for celula in recentes(qs, campos):
+        registrar("CelulaDia", celula, campos, {celula.data})
+
+    return fatos
+
+
+exigir(MES == 11, "esta sonda exige MES=11")
+
+foto = json.loads(base64.b64decode(FOTO_B64, validate=True))
+snap = types.ModuleType("snapshot_o263_comp10")
+exec(
+    compile(
+        base64.b64decode(SNAPSHOT_B64, validate=True),
+        "snapshot_o263_comp10.py",
+        "exec",
+    ),
+    snap.__dict__,
+)
+
+exigir(foto["formato"] == snap.FORMATO == 2, "formato incorreto")
+exigir(foto["competencia"] == "11/2026", "foto de outra competencia")
+
+foto_em = dt.datetime.fromisoformat(foto["gerado_em"])
+exigir(foto_em.utcoffset() is not None, "foto sem fuso horario")
+local = foto_em.astimezone(ZoneInfo("America/Sao_Paulo"))
+exigir(
+    (local.year, local.month, local.day, local.hour, local.minute)
+    == (2026, 12, 22, 7, 22),
+    "foto diferente da solicitada",
+)
+
+alvo = {
+    r["colaborador_id"]: r["empresa_id"]
+    for r in foto["alvo"]
+}
+exigir(alvo and len(alvo) == len(foto["alvo"]), "alvo invalido")
+
+ids_foto = set(alvo)
+n_grupo = Counter()
+queda_8069 = defaultdict(lambda: ZERO)
+queda_por_campo = defaultdict(lambda: defaultdict(lambda: ZERO))
+sem_par_fm = Counter()
+sem_delta = Counter()
+
+mudadas_fm = 0
+somente_dia = 0
+somente_proveniencia = 0
+
+with transaction.atomic():
+    with connection.cursor() as cur:
+        cur.execute(
+            "SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY"
+        )
+        cur.execute(
+            "SELECT current_database(), current_schema(), "
+            "transaction_timestamp()"
+        )
+        banco, tenant, leitura_em = cur.fetchone()
+
+    exigir(
+        (banco, tenant) == ("saas_hasner", "juliani")
+        == (foto["banco"], foto["tenant"]),
+        "ambiente diferente da foto",
+    )
+    exigir(foto_em < leitura_em, "foto posterior a leitura")
+
+    universo = universo_da_competencia(MES, ANO, foto["empresa"])
+    atual = dict(universo.order_by("pk").values_list("pk", "empresa_id"))
+
+    ids_atual = set(atual)
+    ids_leitura = ids_foto | ids_atual
+
+    # Mesmo instrumento da foto. Ambas as versões de DiaPago.
+    fm, dp = snap.estado(MES, ANO, sorted(ids_leitura))
+
+    A = indexar(foto["fechamento_mensal"], FechamentoMensal, ids_foto)
+    B = indexar(fm, FechamentoMensal, ids_leitura)
+    DA = indexar(foto["dia_pago"], DiaPago, ids_foto, diarios=True)
+    DB = indexar(dp, DiaPago, ids_leitura, diarios=True)
+
+    sem_antes = ids_foto - set(A)
+    sem_agora = ids_atual - set(B)
+
+    exigir(
+        sem_antes == set(foto["sem_linha_hoje"]),
+        "sem_linha_hoje inconsistente",
+    )
+
+    entraram = ids_atual - ids_foto
+    sairam = ids_foto - ids_atual
+    comuns = ids_foto & ids_atual
+    trocaram_empresa = {
+        cid for cid in comuns if alvo[cid] != atual[cid]
+    }
+
+    print("FOTO", foto_em.isoformat(), "LEITURA", leitura_em.isoformat())
+    print("UNIVERSO antes", len(ids_foto), "depois", len(ids_atual))
+    print("FM antes", len(A), "depois", len(B))
+
+    for cid in sorted(entraram):
+        print("ENTROU", col(cid), "SEM_BASE_NA_FOTO",
+              "FM_ATUAL", "sim" if cid in B else "nao")
+
+    for cid in sorted(sairam):
+        print("SAIU", col(cid), "FM_ATUAL",
+              "sim" if cid in B else "nao")
+
+    for cid in sorted(trocaram_empresa):
+        print("TROCOU_EMPRESA", col(cid), alvo[cid], "->", atual[cid])
+
+    for cid in sorted(sem_antes):
+        print("SEM_FM_ANTES", col(cid))
+
+    for cid in sorted(sem_agora | (ids_foto - set(B))):
+        print("SEM_FM_AGORA", col(cid))
+
+    for cid in sorted(ids_foto):
+        antes, depois = A.get(cid), B.get(cid)
+        mensal = diff(antes, depois)
+
+        dias_antes = DA.get(cid, {})
+        dias_depois = DB.get(cid, {})
+        diarios = {}
+        materiais = {}
+
+        chaves = set(dias_antes) | set(dias_depois)
+        for chave in sorted(
+            chaves, key=lambda k: (k[0] or dt.date.min, k[1], k[2])
+        ):
+            mudancas = diff(
+                dias_antes.get(chave), dias_depois.get(chave)
+            )
+            if mudancas:
+                diarios[chave] = mudancas
+                material = {
+                    k: v for k, v in mudancas.items()
+                    if k not in PROVENIENCIA
+                }
+                if material:
+                    materiais[chave] = material
+
+        if mensal:
+            mudadas_fm += 1
+        elif materiais:
+            somente_dia += 1
+        elif diarios:
+            somente_proveniencia += 1
+            print("SO_PROVENIENCIA", col(cid), "linhas", len(diarios))
+            continue
+        else:
+            continue
+
+        datas = {chave[0] for chave in materiais if chave[0] is not None}
+        fatos = fatos_nos_dias(cid, datas)
+        grupos_dia = {}
+        pausas = {}
+
+        for chave, mudancas in materiais.items():
+            dia, versao, tipo = chave
+
+            if dia is not None and fatos.get(dia):
+                grupo = "FATO NOVO"
+            elif dia is not None and so_teto(mudancas):
+                pausa, fonte = pausa_cadastrada(cid, dia)
+                pausas[chave] = (pausa, fonte)
+                grupo = "TETO" if pausa > 0 else "SEM CAUSA"
+            else:
+                grupo = "SEM CAUSA"
+
+            grupos_dia[chave] = grupo
+
+        # Classificação da pessoa. Todos os dias materiais
+        # precisam sustentar a classificação escolhida.
+        grupos_encontrados = set(grupos_dia.values())
+
+        if grupos_encontrados == {"FATO NOVO"}:
+            grupo = "FATO NOVO"
+        elif grupos_encontrados == {"TETO"} and so_teto(mensal):
+            grupo = "TETO"
+        else:
+            grupo = "SEM CAUSA"
+
+        n_grupo[grupo] += 1
+
+        print("PESSOA", col(cid), grupo)
+        mostrar_diff("  MES", mensal)
+
+        for chave, mudancas in diarios.items():
+            dia, versao, tipo = chave
+            print(
+                "  DIA", dia.isoformat() if dia else "AJUSTE_MES",
+                versao, tipo,
+                grupos_dia.get(chave, "SO_PROVENIENCIA"),
+            )
+            mostrar_diff("    DP", mudancas)
+
+            if chave in pausas:
+                duracao, fonte = pausas[chave]
+                print("    PAUSA_CADASTRADA", duracao, "min", fonte)
+
+            for fato in sorted(fatos.get(dia, ())):
+                print("    FATO", *fato)
+
+        # Totais pelo FM. Nunca somar motor e oráculo.
+        if antes is None or depois is None:
+            sem_par_fm[grupo] += 1
+            continue
+
+        for campo, (a, b) in mensal.items():
+            if not campo_de_tempo(campo):
+                continue
+            ma, mb = minutos(campo, a), minutos(campo, b)
+            if ma is None or mb is None:
+                sem_delta[grupo] += 1
+                continue
+
+            queda = ma - mb
+            queda_por_campo[grupo][campo] += queda
+
+            if campo in ALVO:
+                queda_8069[grupo] += queda
+
+for grupo in GRUPOS:
+    print(
+        "GRUPO", grupo,
+        "pessoas", n_grupo[grupo],
+        "queda_8069_min", f"{queda_8069[grupo]:.2f}",
+        "sem_par_FM", sem_par_fm[grupo],
+        "campos_sem_delta", sem_delta[grupo],
+    )
+    for campo, queda in sorted(queda_por_campo[grupo].items()):
+        print("  QUEDA_MIN", campo, f"{queda:.2f}")
+
+print(
+    "FIM 11",
+    f"mudadas={mudadas_fm}",
+    f"somente_dia={somente_dia}",
+    f"somente_proveniencia={somente_proveniencia}",
+    f"TETO_pessoas={n_grupo['TETO']}",
+    f"TETO_min={queda_8069['TETO']:.2f}",
+    f"FATO_NOVO_pessoas={n_grupo['FATO NOVO']}",
+    f"FATO_NOVO_min={queda_8069['FATO NOVO']:.2f}",
+    f"SEM_CAUSA_pessoas={n_grupo['SEM CAUSA']}",
+    f"SEM_CAUSA_min={queda_8069['SEM CAUSA']:.2f}",
+    f"comparadas={len(ids_foto)}",
+    f"pares_FM={len(set(A) & set(B) & ids_foto)}",
+    f"entrou={len(entraram)}",
+    f"saiu={len(sairam)}",
+    f"trocou_empresa={len(trocaram_empresa)}",
+    f"sem_FM_antes={len(sem_antes)}",
+    f"sem_FM_agora={len(sem_agora)}",
+    f"sem_par_FM={sum(sem_par_fm.values())}",
+)
+```
+
+**Leitura dos totais:** minutos positivos representam redução, negativos representam aumento. A linha `FIM 11` totaliza a 8069 pelo mensal, enquanto `QUEDA_MIN` discrimina as demais rubricas. `comparadas` é o número de pessoas da foto confrontadas com o estado atual. Quem entrou depois aparece sem base histórica. A estrutura decorre das rubricas e versões dos dois modelos. `app/ponto/models.py:315-356,417-473`.
+
+O grupo TETO identifica a assinatura solicitada. A prova causal completa exigiria também confirmar turno único fechado, pausa efetivamente batida e desconto correspondente. Exclusões físicas de insumos e estados cadastrais anteriores à foto ficam [nao verificado]. `app/ponto/motor_calculo_v2.py:1163-1182`, `app/escala/models.py:1861-1889`.
+
+Execução e resultado da sonda em produção [nao verificado].
+
+## 3. Quando levar ao DP
+
+| Resultado da sonda | Decisão |
+|---|---|
+| Zero mudanças materiais no FM e DiaPago, universo igual, nenhuma alteração de existência de linha | Nada a levar ao DP |
+| TETO com mudança de rubrica | Lista ao DP com antes e depois |
+| FATO NOVO com mudança de rubrica | Lista ao DP com o fato identificado |
+| SEM CAUSA | Lista ao DP, com causa pendente de apuração |
+| Entrada, saída ou alteração de existência de linha | Lista para conferência do DP |
+
+A L-113 prevê aviso ao DP quando o gravado entregue muda. O corte específico da competência 11 determina atualizar a lista da homologação com os novos minutos. `app/docs/LEIS.md:161`, `app/docs/RE
+
+[truncado em 20000 de 20407 caracteres]
 
 ## 23/12 06:55 · sessao 037490d5573b · - · - · origem=Ronald (tmux)
 
@@ -1584,12 +2165,4 @@ app/pautas/management/commands/pauta_folga_nao_definida_ex
 
 Demais consumidores e controles foram encaminhados ao agente principal com os respectivos arquivos e linhas.
 
-## 23/12 05:29 · sessao 53aa989717a8 · - · - · origem=Ronald (tmux)
-
-- **P3 exige exatamente K10 no marco `paga`.** O registro literal diz “marcos['paga'] pergunta a _K10 [...] so relatorio”. Holerite publicado continua autoridade independente para K9 e para o veto do F1. `app/docs/RELATO-ARQUIVO.md:45711`, `app/docs/RELATO.md:12243`, `app/folha/export.py:711-742`, `app/ponto/management/commands/materializar_turnos.py:37-48`.
-- **GUARDA-10-B:** apenas 09 consta da guarda, condicionada a TXT vigente. A 10 continua recalculável, inclusive com TXT posterior. `app/ponto/services/fechamento.py:39-55,782-810,1122-1156,1945-1957`, `app/docs/PROMPTS.md:2967,3714`.
-- **Gravado e hash:** marcação e desfazimento escrevem exclusivamente o cadastro e a auditoria. O TXT conserva conteúdo e hash inclusive ao ser invalidado. `app/folha/services/competencia_paga.py:101-145`, `app/folha/models.py:174-220`, `app/folha/export.py:570-581`. Preservação efetiva da produção [nao verificado].
-- **RED discriminante na base:** holerite publicado sozinho, sem TXT, deve dar `marcos['paga'] == False`, K9 individual verdadeiro e F1 barrado. Outro caso com TXT vigente sozinho deve dar `paga == True`, `exportada == True`. Ambos chamam portas antigas e dispensam importação do modelo novo. `app/docs/RELATO-ARQUIVO.md:45711`, `app/ponto/tests/test_marco_da_competencia.py:51-83`, `app/ponto/tests/test_materializar_turnos.py:143-215`.
-- Controles existentes de hash e guarda em `app/ponto/tests/test_previsto_zerado_sem_guarda.py:103-124`, `app/folha/tests/test_txt_invalidado_com_trilha.py:56-68`, `app/ponto/tests/test_guarda_10_b.py:152-167`.
-
-_6697 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6698 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
