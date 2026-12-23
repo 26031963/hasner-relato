@@ -1,7 +1,148 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 01:24** · publicado em **23/12/2026 01:24** (UTC-3)
+> Ultima resposta processada: **23/12/2026 01:25** · publicado em **23/12/2026 01:25** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 01:25 · sessao 9a021816fc37 · - · - · origem=Ronald (tmux)
+
+### B, C e F — comandos pesados
+
+| Comando | Mediana x_2 (13–22/12) | Leitura e gravação | Dependência e possibilidade interna |
+|---|---:|---|---|
+| `lavrar_he_pendente` | 1.588 s | Lê Empresa, Colaborador, DecisaoHE e espelho. Grava MetricaSnapshot e pode revogar DecisaoHE, com recálculo da folha. `app/ponto/services/he_pendente_lavrado.py:125-257`, `app/ponto/portas/he.py:511-550` | **DEPENDE DE ORDEM** após cartório/células e apuração dos furos. `app/config/crons.py:1684-1698`. Itera empresa, competência e colaborador. A corrente precede a anterior, inclusive pelo contrato de frescor. Empresas distintas são candidatas à divisão interna, com ganho [nao verificado]. `app/ponto/management/commands/lavrar_he_pendente.py:31-38`, `app/ponto/services/he_pendente_lavrado.py:156-183`, `:268-282`, `:362-371`. |
+| `lavrar_cxr_do_motor` | 896 s | Lê Empresa, Batida, Colaborador, espelho e insumos do dono; grava MetricaSnapshot. `app/ponto/services/cxr_na_lista.py:53-118`, `:142-148` | **DEPENDE DE ORDEM**, especialmente cartório e vigia do fio, que deve ler a lavra anterior. `app/config/crons.py:1916-1925`. Medição por empresa/competência/colaborador é candidata forte à divisão interna, agregando os resultados antes da única gravação. `app/ponto/services/cxr_na_lista.py:62-139`. |
+| `processar_cartorio` emp2,3,4 | 759 + 152 + 30,5 s | Lê Colaborador, CelulaDia, EscalaColaborador, Batida, ausência e chamados. Grava CelulaDia, chamados, justificativas e produz perguntas por evento. `app/ponto/management/commands/processar_cartorio.py:51-71`, `app/ponto/services/cartorio.py:1028-1049`, `:1138-1189`, `:1301-1397` | **DEPENDE DE ORDEM** por tabelas comuns e cron. Os três recortes de empresa são distintos. Dentro de cada empresa há trava da Empresa antes da do colaborador, limitando ganho concorrente. `app/ponto/services/cartorio.py:1064-1102`, `app/folha/export.py:601-614`, `app/config/crons.py:671`. Teto teórico de sobrepor emp3 e emp4 à emp2 é `(152+30,5)/60 = 3,04 min`, desconsiderando contenção. Ganho real [nao verificado]. |
+| `selo_leitores_no_mesmo_numero` | 624 s | Lê Colaborador, CelulaDia, DiaPago, FechamentoMensal, exportação e DecisaoHE. Grava MetricaSnapshot, tentativas e retrato HE. `app/folha/porta_export.py:385-405`, `:532-548`, `:673-712`, `:795-806`, `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:30-61`, `:265-269` | **DEPENDE DE ORDEM**, por cartório, HE e corrente CXR→selo. Itera alvos, anteriores antes de correntes, com trava por schema/empresa/competência. O contador de TXT abrange toda competência, logo as fatias não são integralmente independentes. `app/config/crons.py:1933-1935`, `app/folha/porta_export.py:950-1002`, `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:91-95`, `:187-213`, `:298-303`. |
+| `esmeril_espelho` | 500 s | Lê vínculos, células, atas, batidas, turnos, ausências, chamados e exportação. Grava MetricaSnapshot e JSON. `app/ponto/services/esmeril_espelho.py:38-78`, `:109-127`, `:143-198`, `:227-233`, `:269-301`, `:367-401` | **DEPENDE DE ORDEM** após cartório e escritores de chamados. Medição por colaborador é candidata à divisão interna, preservando ordenação dos empates do top 5 e agregação global. `app/config/crons.py:694`, `app/ponto/services/esmeril_espelho.py:269-302`. |
+| `auditar_invariantes_chamados` | 487,5 s | Lê ChamadoColaborador, PerguntaDisputa, DisputaSupervisao, DecisaoPergunta, TurnoMaterializado, CelulaDia, FolgaDia, FuroDiario, LogAuditoria e placares. Grava HTML. `app/chamados/management/commands/auditar_invariantes_chamados.py:124`, `:266`, `:560-612`, `:1234`, `:1276`, `:1337-1338`, `:1557`, `:1880-1892` | **DEPENDE DE ORDEM** das escritas anteriores de chamados, disputas, perguntas e células. Divisão possível por invariantes de leitura, com fusão determinística dos resultados, amostras e código de saída. Independência integral e ganho [nao verificado]. `app/chamados/management/commands/auditar_invariantes_chamados.py:566-575`, `:1871-1897`. |
+
+### Excesso de trabalho
+
+- **HE e CXR** chamam repetidamente o espelho visual, que calcula do menor entre o piso cadastral e início pedido até hoje. Os consumidores filtram posteriormente os dias da competência. O próprio código registra 89 dias para uma competência de 31 na HE e a mesma lista ampla produzida para duas competências no CXR. Há trabalho fora do recorte comprovado. Reduzir a janela exige demonstrar igualdade dos resultados e contadores, inclusive de dias fora da competência. Ganho [nao verificado]. `app/ponto/services/espelho.py:1302-1335`, `app/ponto/services/he_pendente_lavrado.py:76-87`, `app/ponto/services/cxr_na_lista.py:71-99`.
+- **Selo** repete `cartao_x_txt_divergentes`, contador de toda a competência, para cada empresa. A lógica atual conserva o maior valor entre medições em instantes diferentes. Reutilizar uma medição mudaria essa testemunha. Ganho [nao verificado], requer tempos por contador e prova de equivalência temporal. `app/folha/porta_export.py:690-701`, `app/relatorios/management/commands/cartao_x_txt_divergentes.py:51-63`, `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:298-303`.
+- **Cartório** percorre todo histórico das células passadas para detectar alterações de insumos, inclusive retroativas. Os três comandos têm universos distintos por empresa. A segunda leitura dentro do mesmo ato atende à ordem lavra→ata→fio→releitura quando há emissão. Cortar a janela ou retirar essa releitura muda a prova. `app/ponto/management/commands/processar_cartorio.py:3-13`, `:47-71`, `app/ponto/services/cartorio.py:1193-1228`.
+- **Vigia do fio** repete `contador_fio_mudo` usado antes por `disparar_perguntas_competencia`. A identidade da função é comprovada. As duas medições ocorrem em pontos diferentes da sequência x_5, com comandos intermediários. `app/chamados/management/commands/disparar_perguntas_competencia.py:77-101`, `:192`, `app/chamados/management/commands/vigiar_fio_morto.py:191-207`, `:253-255`.
+- O F1 da auditoria também mede fio mudo, mas percorre todos os chamados vivos, enquanto o mencionado contador usa intervalo de datas. F2 e o vigia de viva em disputa fechada também têm universos e consequências próprias. `app/chamados/management/commands/auditar_invariantes_chamados.py:1661-1685`, `:1799-1804`, `:1894-1897`, `app/chamados/management/commands/vigiar_fio_morto.py:195`, `:224-227`.
+
+A otimização mais promissora para investigar é reduzir o custo de obtenção dos insumos do espelho para HE/CXR preservando todas as saídas. Os dois comandos representam `(1588+896)/60 = 41,4 min` de trabalho mediano por noite, conforme x_2. A fração recuperável é [nao verificado].
+
+## 23/12 01:25 · sessao ec2ebbe39511 · - · - · origem=Ronald (tmux)
+
+**A saída de origem já existe na skill raias-e-pouso.** Ela disciplina a criação de cópias e o pouso. A linha com selo exigida pelo aval completa essa conduta com a limpeza no mesmo ato. `.claude/skills/raias-e-pouso/SKILL.md:36-50`, `app/docs/BACKLOG.md:3021`, `x_3_aval.txt:1`
+
+- **Com selo textual reduzido:** atende ao PRONTO avalizado e ao MENOS-E-MAIS. O alcance efetivo do comparador está demonstrado no anexo s6. `CLAUDE.md:179-184`, `bin/tests/test_copias_por_obra.sh:4-7,41-61` (conforme x_1).
+- **Sem selo:** economiza esforço, mas descumpre entrega obrigatória. `app/docs/BACKLOG.md:3021`, `CLAUDE.md:166-171`
+- **Retenção existente:** opera sobre cópias `codex_ws` de hashes sem uso há mais de 48 horas, protege worktrees registradas e seus HEADs. Seu produtor não implementa teto por obra nem limpeza integral no pouso. `bin/retencao_disco.py:6-17,193-231,529-532`. A alteração desse arquivo está expressamente vedada pelo aval. `x_3_aval.txt:1`
+
+A máquina e a lista no RELATO atendem ao ato pontual condicionado ao `!`. A linha com selo atende à prevenção na origem. `app/docs/CORTES.md:842`, `app/docs/BACKLOG.md:3021`
+
+## 23/12 01:25 · sessao d06ea175a0c0 · CRON-NAO-CABE-SOMBRA-155-MIN · verificador · origem=Code
+
+RESUMO: verde | proximo: executar a leitura das cinco perguntas pela fila vigente | onde: CLAUDE.md:208-214 [nao verificado]
+
+## 1. Conferência contra a lei viva
+
+**Nenhum bloqueio à leitura solicitado pelo aval.**
+
+| Lei ou corte | Conferência | Trecho decisivo |
+|---|---|---|
+| ENTRADA-DE-OBRA | Verde. O aval pede medida anterior à decisão de abertura. | `CLAUDE.md:258-259` — “nenhuma obra nova abre [...] sem o Codex responder, com arquivo:linha”. | [nao verificado]
+| LEI-PELO-CODEX | Verde. O aval contém expressamente `corte Ronald`. | `CLAUDE.md:214` — “valem como ordem nos seus limites”. | [nao verificado]
+| CODEX item 2 | Verde. A conferência e a investigação pertencem ao escopo autorizado. | `CLAUDE.md:327-329` — “leitura de codigo [...] leitura de LOG”. | [nao verificado]
+| SOMBRA-NAO-CABE-ENCURTAR-O-BLOCO | Verde. A medida deve preservar a cobertura e investigar a origem do crescimento. | `app/docs/CORTES.md:604` — “medir por comando” e “cura na origem, nao na agenda”. |
+| BANCO SOMBRA | Verde. A leitura dos registros é compatível com a conduta. | `CLAUDE.md:159` — “so `bin/sombra.sh --refazer`, nunca scripts/restore_tenant.sh”. |
+
+O item (3) pode identificar quem construiria futuramente. `bin/sombra.sh` pertence ao Codex construtor, enquanto `bin/deploy.sh` e `app/config/crons.py` pertencem ao opus. A lista vigente está em `bin/codex_pergunta.sh:338-359` e `CLAUDE.md:330-335`.
+
+A alteração do selo v12.2 e a dispensa efetiva do leitor independente estão [nao verificado].
+
+## 2. Registros citados
+
+Todos os registros nomeados no aval existem na cópia.
+
+| Registro | Linha atual na cópia | Trecho literal |
+|---|---|---|
+| CRON-NAO-CABE-SOMBRA-155-MIN | `app/docs/BACKLOG.md:890` | “NAO ABRE AGORA (entrada do Codex 22/12, entrada/r.md)” |
+| SOMBRA-NAO-CABE-ENCURTAR-O-BLOCO | `app/docs/CORTES.md:604` | “(c) com medida antes” |
+| SOMBRA-NAO-CABE-ANTES-DO-VIZINHO | `app/docs/BACKLOG.md:885` | “instrumento POUSADO 28/10” |
+| CRON-NAO-CABE-SOMBRA-87-MIN | `app/docs/BACKLOG.md:886` | “NO AR SEM EFEITO 12/12 17:53” |
+| SOMBRA-DA-VIRADA-0412-0610 | `app/docs/BACKLOG.md:889` | “ensaio do dia logo apos 00:00” |
+| SOMBRA-PORTAO-POR-COMANDO | `app/docs/BACKLOG.md:920` | “registrada -- instrumento” |
+| PAR-RELAMPAGO-RETROATIVO-27-11-A-10-12 | `app/docs/BACKLOG.md:891` | “registrada, NAO roda” |
+
+No anexo x_2, o corte de outubro aparece na linha viva 609. Na cópia, permanece na 604, como citado pelo aval.
+
+O instrumento de medição por comando está implementado. `bin/sombra.sh:511` grava a duração e `bin/sombra.sh:524` conserva o histórico diário em `resultado_hist`. A existência dos resultados de cada noite está [nao verificado].
+
+## 3. Omissões — fila
+
+| Registro omitido | Relevância para a leitura |
+|---|---|
+| `app/docs/BACKLOG.md:885` | A SOMBRA-NAO-CABE-ANTES-DO-VIZINHO consta expressamente como “ACONTECE -> VIVA”. Continua pertinente. |
+| `app/docs/BACKLOG.md:2114` | SOMBRA-NAO-CABE-2 registra “motor NO AR [...] (~139 s/dia)” e etapas restantes da cura de outubro. |
+| `app/docs/BACKLOG.md:2483` | CUSTO-DE-COORDENACAO-SOMBRA-PORTAO-X-MEDIDA registra que “refazer a sombra de medida” pode apagar o verde do portão. Importa para contar esperas de pouso. |
+| `app/docs/BACKLOG.md:2892` | SOMBRA-LEITURA-V3 trata de “sondas de leitura concorrentes na sombra”, com pendências de isolamento. Importa para examinar paralelismo. |
+| `app/docs/BACKLOG.md:3016` | CRON-FILA-DO-LAUDO-C26 registra “carimbo da sombra que falha ao gravar devolve 0” e “trava da sombra presa as 00:13”. |
+| `app/docs/CORTES.md:1094-1096` | CODEX-SO-CONSTROI-V2 atribui a leitura comum ao opus até 26/12. A conferência de aval permanece com o Codex. A ordem específica do novo corte autoriza esta leitura pelo Codex, conforme `CLAUDE.md:214`. |
+
+Há ainda uma divergência de data entre `app/docs/BACKLOG.md:3529`, que menciona 24/12, e a linha 890, que menciona 25/12. O código inclui o próprio dia do limite na janela de sete dias (`bin/crons_duracao.py:78-91`). Portanto, a amostra de 17/12 sai em 25/12. O resultado efetivo do check está [nao verificado].
+
+Essas omissões complementam a investigação sem impedir sua execução.
+
+## 4. O ensaio segura pouso e bateria de host? [nao verificado]
+
+**Pouso — confirmado pelo código.** [nao verificado]
+
+- `bin/deploy.sh:144-145` — `elif ! bash "$RAIZ/bin/sombra.sh" --conferir; then` seguido de `falhou "sem ensaio verde de hoje"`.
+- `bin/sombra.sh:546` — recusa se faltar carimbo.
+- `bin/sombra.sh:563-567` — verifica a existência do banco de ensaio pelas migrations e exige `[ "$dia" = "$HOJE" ] && [ "$st" = "OK" ]`.
+- `bin/deploy.sh:230-238` — prevê as exceções `--reload-agendado` e `--sem-sombra "motivo"`.
+
+O portão por comando previsto em outubro permanece registrado, enquanto o deploy examinado exige o carimbo geral do dia. `app/docs/BACKLOG.md:920` e `bin/deploy.sh:144`.
+
+**Bateria de host — existe regra escrita específica.**
+
+- `app/docs/CORTES.md:1002` — “a host_cb1c so larga perto de 02:45, depois do ensaio da sombra”.
+- `app/docs/CORTES.md:1044-1046` — corte TEMPO-NAO-PARA-O-CB1-V2, vigente até o pouso do cb1: “Cada rodada so larga com a VM sem Codex, sem sombra e carga abaixo de 5”.
+
+A espera dessa bateria tem fundamento em corte registrado. Uma guarda mecânica universal que obrigue toda bateria de host a esperar o ensaio está [nao verificado]. A função de execução dos selos, em `bin/suite_impacto_host.sh:16-55`, aplica os tetos individuais.
+
+**Limite da evidência:** a espera específica do `pouso_dois`, as durações noturnas desde 04/12, a frequência das esperas e os respectivos minutos estão [nao verificado]. Esses números dependem dos registros de produção ausentes do anexo.
+
+**Verde para a leitura, observada a vez da VM estabelecida em `app/docs/CORTES.md:1046-1049`.**
+
+## 23/12 01:24 · sessao 14cd3fd21489 · - · - · origem=Ronald (tmux)
+
+(5) Foram mensuráveis **9 pousos, 781min08s de espera acumulada, mediana de 95min21s**. Há outros dois casos com espera registrada, mas duração completa indisponível. Fontes: `app/logs/placar.jsonl` (x_1) e lançadores e provas de x_4.
+
+| Noite | Obra | Pronto | Fim do ensaio | Espera |
+|---|---|---|---|---:|
+| 10 | VERMELHO-DE-BASE | 06:03:43 | 06:17:54 | 14min11s |
+| 14 | ESPURIA-TELA-RETRATADA-UM-JEITO | [nao verificado] | 02:21:53 | [nao verificado] |
+| 14 | O143, via fila | 01:46:15 | 02:21:53 | 35min38s |
+| 17 | TESTE-RETRATADA-INTERMITENTE | 00:45:23 | 02:47:50 | 122min27s | [nao verificado]
+| 17 | ORFAOS-DOS-CENSOS-DE-HOST | 00:45:23 | 02:47:50 | 122min27s |
+| 18 | BO-[nome]-DESTRAVA | 00:55:10 | 02:29:12 | 94min02s |
+| 19 | PREVISTO-ZERADO-SEM-GUARDA | 00:23:52 | 02:31:51 | 127min59s |
+| 19 | AVISO-ABONO-EM-DIA-TRABALHADO, via fila | 00:37:21 | 02:31:51 | 114min30s |
+| 19 | ORFAS-VOLTOU, via fila | 01:37:18 | 02:31:51 | 54min33s |
+| 21 | P14 mi7a2c | 01:06:06 | 02:41:27 | 95min21s |
+| 23 | SELOS-LENTOS-CENSO-300 | 00:40:03 | [nao verificado] | Em curso, ≥41min44s |
+
+Subtotal até 12/12 de 14min11s. Subtotal de 13 a 22/12 de 766min57s. As recusas estão separadas conforme abaixo.
+
+| Noite | Recusa | Hora | Re-pouso | Intervalo | [nao verificado]
+|---|---|---|---|---:|
+| 04 | FIM-DE-SEMANA-JA-OS-6-DO-RETRATO c17 | 00:39:56 | 03:42:17 | 182min21s |
+| 06 | RAZAO-DA-SOBRA c39, revert | 00:15:12 | [nao verificado] | [nao verificado] |
+| 06 | RAZAO-DA-SOBRA c40 | 01:23:40 | [nao verificado] | [nao verificado] |
+| 07 | BECO-FIO-FECHADO-CELULA-ABERTA | 00:39:33 | 05:31:14 | 291min41s |
+| 10 | VERMELHO-DE-BASE c8 | 06:02:22 | 06:18:59 | 16min37s |
+| 14 | ESPURIA-TELA-RETRATADA-UM-JEITO j1 | 00:06:11 | 02:23:10 | 136min59s |
+
+São seis tentativas recusadas, quatro intervalos até re-pouso mensuráveis, totalizando 627min38s. Fontes: `logs/deploy/historico.log` e os `deploy.log`/`deploy_revert.log` de x_4.
+
+Em dez das vinte noites não consta espera ou recusa (05, 08, 09, 11, 12, 13, 15, 16, 20 e 22/12). Ausência absoluta de espera nessas noites [nao verificado].
 
 ## 23/12 01:24 · sessao 28a5fabca4a9 · - · - · origem=Ronald (tmux)
 
@@ -1107,109 +1248,4 @@ A origem temporal exata dessas linhas permanece [nao verificado]. O Git não exi
 
 Duas janelas de leitura ultrapassaram 120 linhas sem justificativa prévia. Nenhum arquivo foi criado, editado ou apagado.
 
-## 22/12 23:40 · sessao 69e5f89bc008 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-RESUMO: verde | proximo: suite completa pela sessao e verificacao | onde: app/chamados/tests/test_e3_degrau_dono_e_porta.py:792
-
-### Q1 — corrigida
-
-A asserção passou a exigir `dias_das_batidas=cal.carga.dia_das_batidas(cal.colab)`, preservando todos os argumentos anteriores. O dublê fornece `{}` para o turno fechado e `{1: dia}` para o aberto. (`app/chamados/tests/test_e3_degrau_dono_e_porta.py:795`, `app/chamados/tests/e3_lu3_apoio.py:112`)
-
-### Q2 — varredura
-
-Asserções que já cobram `dias_das_batidas`:
-
-| Arquivo:linha | Valor exigido |
-|---|---|
-| `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:79` | `{}` |
-| `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:104` | `None`, explicitamente |
-| `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:412` | `{1: DIA}` |
-
-O mapa entregue à apuração também é conferido em `app/colaboradores/tests/test_calendario_le_dia_pago.py:317` e `:327`.
-
-Asserções sem cobrança do mapa:
-
-- `app/chamados/tests/test_e3_degrau_dono_e_porta.py:792` — assinatura antiga, corrigida nesta volta.
-- `app/chamados/tests/test_e3_degrau_dono_e_porta.py:893` — exige ausência da chamada.
-- `app/relatorios/tests/test_ramo2_c15_pdf.py:112` — exige ausência da chamada.
-- `app/colaboradores/tests/test_calendario_le_dia_pago.py:249` — exige a presença da chamada por análise estática.
-
-A busca por nomes, apelidos, patches e atributos dos dublês encontrou somente a asserção de `:792` com a assinatura desatualizada.
-
-### Execuções locais
-
-- **BASE:** dois FAIL pela ausência do argumento na expectativa (`:792`).
-- **Corrigido:** ambos os subcasos verdes (`:792`).
-- **Mutante:** fonte de `0b0a46221` carregada em memória por `FONTES_MUTADAS`, suprimindo o repasse de `dias_das_batidas` em `app/colaboradores/services/calendario.py:789`. Dois FAIL na asserção `:792`, pelo argumento ausente.
-- **Recorte complementar:** 14 testes verdes. [nao verificado]
-- `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:412` — [nao verificado] por ausência de `django.db` durante a preparação do caso.
-- Suite completa após a alteração — [nao verificado]. [nao verificado]
-
-LEI-AKITA: origem=app/colaboradores/services/calendario.py:789, testemunha=app/chamados/tests/test_e3_degrau_dono_e_porta.py:792, juizes novos=0, padrao=Single Source of Truth.
-
-Diff restrito a uma linha da asserção em `app/chamados/tests/test_e3_degrau_dono_e_porta.py:795`. Certificação pendente pelo Code e pelo opus verificador.
-
-## 22/12 23:40 · sessao 01e5b35143e0 · - · - · origem=Ronald (tmux)
-
-**Teto esgotado.** O RELATO registra duas voltas consumidas e F1 condicionada ao smoke (`app/docs/RELATO.md:1207-1209,1221,1256`). Uma volta adicional requer corte explícito do Ronald, conforme `CLAUDE.md:277-282`. A exceção da O199 exemplifica esse procedimento (`app/docs/CORTES.md:1223-1225`). Perguntas de lei novas: **0**.
-
-A O199 foi encerrada sem pouso, o PODE-EMITIR da comp. 11 foi registrado e a tela está no ar aguardando smoke (`app/docs/BACKLOG.md:2549,2730,2954`). MSG-1..4 continua registrada sem construção (`:2729`).
-
-**Limitação do teste atual:** o Chromium é real, mas o documento é carregado por `file://`, o POST passa para `about:blank` e o teste observa `formdata`. O erro de rede do onboarding é simulado por um `fetch` substituto. A volta pelo histórico é simulada por evento (`app/core/tests/test_tela_do_colab_navegador_chromium.py:22-36,128-135,163-171,352-357`). O RED de rede deve usar HTTP real e cortar a conexão com o documento aberto.
-
-**Casos propostos para o contrato:**
-
-- `rede_cortada_antes_de_enviar` — navegador carregado, rede realmente desligada, toque confirmado. Hoje perde a tela; depois mantém valores, mostra aviso, libera botão e registra zero POST. Mata submissão nativa.
-- `rede_cai_durante_post` — rede disponível inicialmente e cortada durante envio. Mata solução exclusiva por `navigator.onLine`.
-- `resposta_perdida_apos_commit` — servidor grava e conexão cai antes da resposta. Exibe resultado incerto, sem repetição automática. Mata reenvio automático e falsa certeza de que nada foi registrado.
-- `recusa_csrf_sessao` — 403, sessão vencida com HTML 200 e recusa legítima. Preserva mensagem/tipo do servidor, sem falso sucesso. Mata verificação exclusiva de `response.ok`.
-- `duplo_toque_irmaos` — hora e escape da mesma pergunta, caminhos `requestSubmit` e `submit()`, cancelamento e Voltar real. Mata trava por formulário e ausência de cobertura programática.
-- `mensagem_unica` — sucesso e recusa nas duas cascas. Mata renderização duplicada.
-- Preservar os RED anteriores de correção após recarga, envio sem script, dashboard e onboarding (`app/core/tests/test_tela_do_colab_navegador_chromium.py:208-243`, `app/core/tests/test_tela_do_colab_navegador.py:35-90`).
-
-Há resposta estruturada já disponível em `core/respostas.py:176-195`: enviar `HX-Request: true` produz 204 com `HX-Trigger` contendo mensagem e tipo. O fetch convencional que segue o 302 pode consumir o aviso Django e perdê-lo em uma segunda navegação. A cura deve preservar o feedback e evitar novo POST.
-
-Fatia 1/2 proposta para o passo 10, com uma volta excepcional autorizada. Fatia visual 2/2 sujeita à entrada e ao impacto comprovado. `CLAUDE.md:168-174,255-282`. Smoke final em Safari, atalho do iPhone e computador (`app/docs/PENDENTES_RONALD.json:3221`).
-
-Histórico Git indisponível nesta cópia: `git log` retorna que o diretório não é repositório. Proveniência histórica dos itens visuais **[nao verificado]**.
-
-## 22/12 23:25 · sessao 6e8fc72e9fca · ESMERIL-DA-FABRICA · construtor · origem=Code
-
-RESUMO: verde 0 | proximo: Code conferir RED e opus verificar | onde: bin/tests/test_registro_job.sh:1137
-
-**Selo inteiro:** 31/31 passaram, rc=0. `bash -n` passou. As asserções de R1–R24 e C1–C4 foram preservadas (`bin/tests/test_registro_job.sh:1279`).
-
-### RED dos quatro mutantes de x_2
-
-| Mutante | Regra removida | Falha observada |
-|---|---|---|
-| m2 | Trava local na recolha | C5b, rc=1, `recolha atravessou a trava local` (`bin/tests/test_registro_job.sh:1175`) |
-| m3 | Trava local na abertura | C5a, rc=1, `abertura atravessou a trava local` (`bin/tests/test_registro_job.sh:1149`) |
-| m7 | Exigência de morte comprovada | C6, rc=1, vida incerta publicada como `terminado` (`bin/tests/test_registro_job.sh:1237`) |
-| m8 | Validação de UID e permissões | C7, rc=1, ambas as pastas inseguras aceitas e com fato criado (`bin/tests/test_registro_job.sh:1276`) |
-
-C5c passou para os retornos 0 e 1 da porta herdada, com aviso `PrazoExcedido` e sem criação parcial (`bin/tests/test_registro_job.sh:1197`).
-
-A contenção foi observada mediante `flock` real, processo vivo e estado da pasta (`bin/tests/test_registro_job.sh:1107`).
-
-### Limites da verificação
-
-- Os quatro mutantes foram executados em cópias temporárias. O diretório redirecionado ficou vazio ao final (`bin/tests/test_registro_job.sh:7`).
-- A alteração ficou restrita ao selo. `bin/registro_job.py` permaneceu intacto (`bin/registro_job.py:462`).
-- Execução literal com escrita direta em `/tmp`, demais mutantes históricos e dados de produção [nao verificado].
-
-A certificação permanece com o Code e o opus verificador.
-
-## 22/12 23:17 · sessao 7c97619e8f76 · ESMERIL-DA-FABRICA · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: Code repetir o selo literal com /tmp gravavel e verificar os REDs | onde: bin/tests/test_registro_job.sh:496
-
-Cura implementada nos dois arquivos autorizados.
-
-- **28/28 casos passaram** com as pastas descartáveis redirecionadas. (`bin/tests/test_registro_job.sh:1092`)
-- C1 e C2 reproduziram os defeitos na base. C3 e C4 nasceram verdes. Os quatro casos falharam com seus respectivos mutantes.
-- O selo literal parou em R12 pela restrição de escrita em `/tmp`. A autorização para executar fora do sandbox falhou.
-
-**Entrega completa** em [r.md](/tmp/tmp.hrXmNiqyAw/r.md), com resultados, mutantes, contraexemplos e pendências.
-
-_6588 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6592 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
