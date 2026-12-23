@@ -1,7 +1,40 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 05:04** · publicado em **23/12/2026 05:04** (UTC-3)
+> Ultima resposta processada: **23/12/2026 05:06** · publicado em **23/12/2026 05:05** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 05:06 · sessao dae4ad704d8f · - · - · origem=Ronald (tmux)
+
+**Q7 — saldo registrado.** Os 17 deadlocks dos anexos x5/x6 possuem assinatura `COMMIT × DELETE ponto_turnomaterializado`, ausente dos ciclos C1–C8 descritos em x1. São 16 vítimas no COMMIT, sendo 14 esperando FK de Batida e duas de Colaborador, e uma no DELETE. A atribuição individual das vítimas a raiz de cadastro permanece [nao verificado]. [nao verificado]
+
+Um par estrutural demonstrável é `recompute_turnos`, que apaga e reinsere turnos com referências FK a Batida e Colaborador, concorrendo com `anotar`, que trava Batida antes de salvar e acionar o signal do próprio recompute. A selfie é uma entrada possível dessa escrita. `app/ponto/nucleo.py:40-86`, `app/ponto/models.py:1244-1259`, `app/ponto/registro_batida.py:353-387,460-475`, `app/ponto/signals.py:19-48`, `app/api/views_core.py:751-757,807-819`. Identidade efetiva [nao verificado].
+
+- **Alertas de turno:** desfaz o recompute e o evento correspondente, avisa no stdout e segue consumindo os turnos remanescentes. Próximo tick previsto em cinco minutos, condicionado à elegibilidade do colaborador. `app/ponto/nucleo.py:61-72`, `app/ponto/management/commands/processar_alertas_turno.py:54-81`, `app/config/crons.py:397`.
+- **Avançados:** falha interrompe o comando antes do N3/N5 daquela pessoa e das seguintes. Atos anteriores podem estar gravados. Próxima execução prevista em 30 minutos, enquanto elegível para o dia de ontem. `app/ponto/management/commands/processar_alertas_avancados.py:28-100,119-205`, `app/config/crons.py:398`.
+- **Core:** o signal captura a falha do atomic de recompute. A criação da batida pelo chokepoint ocorre antes do signal, sem atomic externo demonstrado nas APIs ou configurações examinadas. Pelo caminho normal de chão, perde-se o refazer, preservando-se a marca. `app/ponto/registro_batida.py:228-237`, `app/ponto/signals.py:19-48`, `app/config/settings/saas.py:83-92`, `app/api/views_core.py:376-378,648-664`. Identidade e persistência da marca efetivamente envolvida [nao verificado]. A ocorrência core às 08:00:18 coincide com a única vítima DELETE às 11:00:18 UTC caso x7 use hora local.
+
+O x7 contabiliza 16 ocorrências/linhas. As duas do avançado podem representar a mesma exceção encadeada [nao verificado]. Os demais horários também não permitem associar todos os 17 eventos.
+
+A porta de trava de Colaborador da cópia usa `no_key=True`. O RELATO documenta a mudança em 29/11, inicialmente em cópia, e o RED anterior com `FOR UPDATE` incompatível com FK. `app/chamados/models.py:3304`, `app/docs/RELATO-ARQUIVO.md:55986,56002,57991,58056`. Encontram-se pousos posteriores da DIA em `app/docs/RELATO.md:3975,1597`, mas o Git da cópia está indisponível (`fatal: not a git repository`). A alteração responsável pelo zero posterior a 19/12 permanece [nao verificado].
+
+A ENTRADA-DE-OBRA exige alcance medido por colaboradores e dias, além da dependência do juiz em construção. Os 17 eventos não identificam 17 pessoas. Registrar o saldo, reabrindo pela medida de pelo menos dez colaboradores afetados ou dinheiro errado efetivamente exportado. `CLAUDE.md:255-274`. Nenhum arquivo alterado.
+
+## 23/12 05:05 · sessao 552484ff3282 · - · - · origem=Ronald (tmux)
+
+**Achados para o recorte B**
+
+- **C1:** os signals capturam falha na regeneração histórica e continuam com o suplemento futuro. O encerramento pode confirmar o vínculo com células históricas desatualizadas. O executor tem regeneração explícita posterior, que pode reparar o trecho ou desfazer o ato se falhar. `app/escala/signals.py:68-83,120-134`, `app/colaboradores/services/vinculo.py:343-367,933-944`.
+- **C3:** o template pode confirmar com regeneração histórica incompleta, preservando o prefixo que passou. A falha histórica é registrada somente no log e o wizard pode comunicar sucesso. `app/escala/services/cadastro_tipo.py:142-143,309-359`, `app/ponto/portas/celula.py:118-135`, `app/escala/views_wizard.py:105-115`.
+- **C5:** a correção avulsa da vigência confirma os três passos separadamente. Uma falha depois da reabertura pode preservar vigências sobrepostas. A repetição manual pode completar o ato. `app/escala/management/commands/corrigir_vinculo_vigencia.py:81-123`, `app/colaboradores/services/vinculo.py:798-843,847-873`.
+- **C7:** cada migração individual desfaz F e relavra no atomic próprio, mas o signal captura a exceção e permite que o vínculo novo permaneça com folgas antigas. `app/escala/folgas.py:741-753`, `app/escala/signals.py:205-211`.
+- **C8:** o par vítima desfaz plantio, regeneração e pauta. Uma falha interrompendo o lote pode deixar uma disputa de par anterior sem o fechamento posterior. Reexecutar pula perguntas classificadas com registro. `app/chamados/services/passivo_validado.py:359-363,431-489,671-673`, `app/chamados/services/vigia_carimbo.py:65-80`.
+- **C2, C4 e C6:** o erro sobe à tela ou ao operador do comando, com rollback da respectiva unidade atômica. A repetição humana é possível, com os limites do próprio ato. `app/chamados/services/acoes_chamado.py:144-157`, `app/core/views_config.py:40-95,126-181`, `app/escala/services/escala_auto_executor.py:101-114,118-151`.
+
+O cron diário regenera células existentes de hoje, preservando células históricas existentes e contando divergências futuras. Não recompõe por construção a regeneração histórica perdida. `app/config/crons.py:466-470`, `app/ponto/management/commands/gerar_celulas.py:303-325`, `app/ponto/portas/celula.py:1519-1540`.
+
+O menor remendo para a gravação parcial dos C1/C3/C7 é propagar erro transacional nos quatro pontos de captura de dois arquivos. Isso protege os atomics existentes. A cura dos ciclos requer antecipar as travas nas respectivas raízes. `app/escala/signals.py:76-78,128-130,209-211`, `app/escala/services/cadastro_tipo.py:327-328`. Linhas líquidas de implementação e RED reais [nao verificado].
+
+Nenhum arquivo escrito.
 
 ## 23/12 05:04 · sessao 7f8093d69ff0 · - · - · origem=Ronald (tmux)
 
@@ -1251,201 +1284,4 @@ Recomendo **A**, condicionada ao corte literal do Ronald. A próxima construçã
 
 Execução dos REDs e mutantes, equivalência com a BASE, efeito em produção e economia efetiva [nao verificado]. Leitura realizada sem criação, edição ou remoção de arquivos.
 
-## 23/12 04:41 · sessao b285984cbbfd · ABSOLVIDA-PELA-FOLGA · leitura · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 1 | proximo: lista | onde: app/chamados/services/disputa_emissao.py:1333
-
-## 1. Nascimentos depois da f21
-
-**Zero perguntas comprovadamente nascidas com dia errado. Quatro candidatas, de três colaboradores, todas na competência 12/2026.** As quatro têm célula de trabalho no dia gravado, permitindo uma cobrança nominal legítima pela regra da seção 6 de `x_1_leitura9.md`. `x_4_nascidas.txt:8,10-12`, `app/chamados/services/disputa_emissao.py:954-987`
-
-| Competência | Erros comprovados | Perguntas candidatas | Colaboradores candidatos |
-|---|---:|---:|---:|
-| 07/2026 | 0 | 0 | 0 |
-| 08/2026 | 0 | 0 | 0 |
-| 09/2026 | 0 | 0 | 0 |
-| 10/2026 | 0 | 0 | 0 |
-| 11/2026 | 0 | 0 | 0 |
-| 12/2026 | 0 | 4 | 3 |
-
-Fonte: `x_4_nascidas.txt:2-42`.
-
-A sonda identifica um turno anterior pela coincidência da saída prevista com o dia gravado. Essa coincidência admite outra cobrança legítima. A quantidade real de nascimentos defeituosos permanece [nao verificado]. `app/chamados/management/commands/migrar_data_evento_dia_do_turno.py:109-127`
-
-### Lista das quatro candidatas
-
-| Pergunta | Colaborador | Dia gravado | Dia do turno candidato | Destino no nascimento | Produtor |
-|---|---|---|---|---:|---|
-| 73899 | col451 | 18/12¹ | 17/12¹ | 46110 | Fábrica ou repasse pela ata [nao verificado] |
-| 75256 | col451 | [nao verificado] | Dia gravado − 1 | 46594 | [nao verificado] |
-| 75259 | col673 | [nao verificado] | Dia gravado − 1 | 46593 | [nao verificado] |
-| 75093 | col369 | [nao verificado] | Dia gravado − 1 | 46554 | [nao verificado] |
-
-Fonte: `x_4_nascidas.txt:8,10-12`. ¹ Datas da leitura anterior, `x_1_leitura9.md`, seção 1, linha 73899. A confirmação dessas datas no nascimento permanece [nao verificado].
-
-A nova sonda imprime a diferença entre os dias, mas omite seus valores absolutos e a origem usada para identificar o turno. `x_2_sonda.py.txt:86-108,176-202`
-
-A pergunta 74709 apresenta diferença zero e turno fechado. Nenhuma das quatro candidatas recebeu o carimbo de absolvição pela célula. `x_4_nascidas.txt:8-12`
-
-## 2. R1 e R3 na árvore atual
-
-**R1 — vermelho pela porta real [nao verificado].**
-
-A fábrica chamada pelo julgamento já retorna sem emitir quando a célula é de folga. Além disso, as entradas pendentes passam individualmente pelo juiz do dia da batida. `app/ponto/services/cartorio.py:1187-1189`, `app/chamados/services/fabrica_da_celula.py:110-113`, `app/chamados/services/disputa_emissao.py:280-303`
-
-Subsiste uma abertura na emissão genérica caso o produtor entregue diretamente 11/12 como dia do fato. A porta aceita a chave MARCO e vincula a célula correspondente. Sua reprodução pelo produtor real de R1 permanece [nao verificado]. `app/chamados/services/disputa_emissao.py:392-398,451-479`, `app/chamados/models.py:3534-3555`
-
-**R3 — vermelho condicional pela porta real.**
-
-O caminho que conserva o risco é:
-
-`criar_disputa_a_partir_de_chamados_orfaos` → `_por_ata` → `_complementar_marcos_faltantes` → `_criar_pergunta_se_couber` → `PerguntaDisputa.abrir`. `app/chamados/services/disputa_emissao.py:1317-1342,978-987,938-948`
-
-Nesse caminho, 18/12 vem da ata. A pergunta nominal de 18/12 é legítima. Se a cobrança efetivamente representar a saída da entrada de 17/12, a chave continua capaz de atravessar a porta como 18/12. O ramo que identifica a batida já consulta T1. `app/chamados/services/disputa_emissao.py:1333-1340,1363-1378`, `app/chamados/services/fio.py:2245-2255`
-
-A execução de R1 e R3, incluindo FK, destino, idempotência e decisão do C6, permanece [nao verificado].
-
-## 3. ENTRADA-DE-OBRA
-
-1. **Já faz?** Parcialmente. A emissão com episódio identificado consulta T1. A emissão por data declarada ainda admite erro de origem. `app/chamados/services/disputa_emissao.py:1363,1394-1409`
-
-2. **Quanto afeta?** Dezembro tem três colaboradores candidatos, abaixo do limite de dez. Os quatro casos pertencem a competência ainda não entregue. Minutos e dinheiro errado já exportado permanecem [nao verificado]. `x_4_nascidas.txt:8,10-12`, `CLAUDE.md:263-269`
-
-3. **Cabe em saída existente?** Sim, lista ao DP para conferir a identidade das quatro cobranças. Confirmado o erro, existe a porta `rechavear_data_evento`, sujeita às guardas de identidade, célula e resolvedora. `CLAUDE.md:270-272`, `app/chamados/services/fio.py:1398-1415,1452-1463`
-
-4. **Depende de juiz em obra viva?** A lista é independente. A causa H trata da supressão de cobrança de turno fechado na virada. Os quatro candidatos têm turno aberto. Existe sobreposição de arquivo registrada entre as obras. `app/chamados/services/disputa_emissao.py:786-814,858-882`, `x_4_nascidas.txt:8,10-12`, `app/docs/RELATO.md:1275`
-
-## 4. Decisão
-
-**Lista ao DP**, com as quatro perguntas da tabela, para conferência do turno efetivamente cobrado. A evidência disponível fica abaixo do limiar da ENTRADA-DE-OBRA e não comprova nova absolvição pela folga. `CLAUDE.md:268-272`, `x_4_nascidas.txt:8,10-12`
-
-Leitura concluída em modo somente leitura.
-
-## 23/12 04:37 · sessao b0cbb84ab0a2 · ESMERIL-DA-FABRICA · verificador · origem=Code
-
-RESUMO: bloqueia 7 | fila 5 | proximo: corrigir cobertura, prazo, canal de aviso, ordem de trava e selo | onde: bin/registro_job.py:733
-
-## 6. MEDIDA
-
-As contagens fecham somente sobre os registros legíveis selecionados pela janela:
-
-`verde + CODIGO + AMBIENTE + SUPERADO + SEM CAUSA + sem_final` [nao verificado]
-
-DONO MORTO integra `sem_final` e também DESCOBERTO. Os ilegíveis são contados antes do filtro temporal. Os rastros de uma mesma tentativa podem aparecer várias vezes em DESCOBERTO. Portanto, a soma geral não representa um universo de tentativas distintas. `bin/registro_job.py:795-838`
-
-**B1 — BLOQUEIA — Registro dividido entre raízes.** Na chamada direta da volta com motivo `pouso OBRA`, a volta abre o registro na árvore instalada e executa a suite da candidata. Exporta ID e obra, mas omite `REGISTRO_JOB_RAIZ`. Sem essa variável previamente definida, a suite filha registra na candidata. A medida da árvore instalada perde essa tentativa. `bin/volta_intermediaria.sh:43-45,112-116`, `bin/registro_job.py:68-71,737`
-
-**B2 — BLOQUEIA — Evidência de saída classificada incorretamente.** Uma volta executada numa cópia, com saída absoluta dentro dos próprios `logs/OBRA/` e sem `REGISTRO_JOB_RAIZ`, produz seu `.log` normalmente. O fechamento guarda a referência fixa `bin/volta_intermediaria.sh#decisao`. A medida considera aquela saída descoberta, embora a volta esteja registrada. `bin/volta_intermediaria.sh:143-162`, `bin/registro_job.py:758-762`
-
-**B3 — BLOQUEIA — Perda com rastro independente ignorado.** O cron chama `sombra.sh --refazer`. Se a abertura do registro falhar por contenção da trava local, a operação prossegue e `trancar_sombra` escreve `logs/sombra_espera.jsonl`. A medida ignora essa trilha, apesar de existir um produtor real de tentativas descobertas. `app/config/crons.py:385-386`, `bin/sombra.sh:589-606`, `bin/sombra_trava.sh:26-32`, `bin/registro_job.py:733-793`
-
-**B4 — BLOQUEIA — Medida sem resultado sob crescimento do acervo.** Recuperação, leitura integral dos JSONs, varredura dos logs e cruzamento das trilhas compartilham 1,8 segundo. Ao vencer, a CLI devolve 1 sem publicar medida parcial. O cron da ACORDA gera continuamente registros para esse acervo. R10 desativa precisamente o prazo na prova com 200 tentativas. O volume em que a medida deixa de caber no prazo está [nao verificado]. `bin/registro_job.py:47-65,367-385,795-838,931-935`, `app/config/crons.py:346`, `bin/tests/test_registro_job.sh:338-352`
-
-| Recibo dentro da janela | Classificação |
-|---|---|
-| Sem `job=` ou vazio | DESCOBERTO |
-| ID aberto, ilegível, inexistente ou com evidência de outro caminho | INDETERMINADO |
-| ID terminado com evidência do mesmo caminho | Coberto |
-
-`bin/registro_job.py:744-755`
-
-**F1 — FILA — Recibo reescrito com conteúdo divergente.** Um recibo que conserve o ID e o caminho, mas troque `rc=0` por `rc=1`, continua coberto. Também falta conferir o tipo da tentativa associada. R16 prova a reescrita idêntica e o ID de outro caminho. Produtor real dessa reescrita divergente [nao verificado]. `bin/registro_job.py:750-755`, `bin/tests/test_registro_job.sh:616-648`
-
-Os anexos fornecidos não apresentam os recibos reais de hoje necessários para classificá-los individualmente. Quantidades efetivas e incidência dos contraexemplos em produção [nao verificado].
-
-## 7. SEGREDO
-
-**B5 — BLOQUEIA — Diagnóstico anterior à sanitização.** A CLI executa `parse_args()` fora do tratamento que reduz os erros à classe da exceção. Contraexemplo pela entrada de produção `executa`, com `--paralelo=TOKEN-PRIVADO`: o argumento inválido chega ao diagnóstico do parser. As portas também encaminham diretamente ao descritor de aviso o diagnóstico do interpretador quando o módulo está ausente. R18 exige somente que esse aviso tenha conteúdo. `bin/registro_job.py:41-43,851-854,892-893`, `bin/suite_impacto_host.sh:18-24`, `bin/tests/test_registro_job.sh:720-731`
-
-**F2 — FILA — Campos de metadados permissivos.** A árvore pedida entra como caminho relativo, inclusive com componentes livres. O titular adiado guarda o caminho absoluto da trava e o caminho temporário. Esses metadados chegam ao JSON ou fato local por portas reais. A presença efetiva de nome pessoal ou segredo nesses campos está [nao verificado]. `bin/volta_intermediaria.sh:36-44`, `bin/registro_job.py:233-270,450-482`
-
-O comando opaco, no caminho normal de `executa`, vira rótulo fechado e contagem de argumentos. `bin/registro_job.py:610-619`
-
-## 8. CUSTO
-
-| Operação | Acréscimo estrutural |
-|---|---|
-| Job comum | 2 arquivos persistentes, 3 publicações, 6 `fsync` |
-| Titular da sombra | Publicações duráveis e fatos temporários de abertura e fechamento |
-| Filho adiado | 2 fatos locais, mais publicação durável na recolha |
-| Suite VM | Até 2 arquivos temporários adicionais | [nao verificado]
-
-`bin/registro_job.py:88-100,184-199,273-310,336-342,450-504,559-587`, `bin/colher_rc.py:66-83`, `bin/suite.sh:977-979,1018-1020`
-
-A ACORDA está configurada para uma passagem por minuto. Isso representa até **1.440 jobs e 2.880 arquivos persistentes por dia**, pela ACORDA sozinha. `app/config/crons.py:346-347`
-
-**F3 — FILA — Retenção.** O coletor remove os fatos locais publicados. Os JSONs duráveis e suas travas permanecem. A retenção examinada seleciona arquivos `.log`, deixando esses dois tipos fora. Retenção externa, bytes por dia e tempo efetivo adicional [nao verificado]. `bin/registro_job.py:583-587`, `bin/retencao_disco.py:385-405`
-
-## 9. PÉTREA
-
-O diff apresentado não toca diretamente nenhum dos 12 itens fechados. O selo novo também não contém os nomes pelos quais o juiz reconhece esses itens. `bin/codex_pergunta.sh:345-358`, `bin/tests/test_registro_job.sh:1`
-
-Os três selos restaurados mantêm as seguintes provas na cópia:
-
-| Selo | Prova preservada pela leitura |
-|---|---|
-| `test_suite_impacto_host_mundo.sh` | Entrega da montagem, RC e SHA da porta candidata. `bin/tests/test_suite_impacto_host_mundo.sh:135-162,651-675` |
-| `test_suite_impacto.py` | Seleção da volta e propagação do RC da bateria. `bin/tests/test_suite_impacto.py:668-714` |
-| `test_volta_intermediaria_rc.sh` | Precedência do veredito, tradução dos RCs e mutantes do Ruff. `bin/tests/test_volta_intermediaria_rc.sh:115-175` |
-
-Igualdade byte a byte com a main e execução dos três selos nesta recomposição [nao verificado]. A cópia não disponibiliza o histórico Git para comparação independente.
-
-## 10. SELO
-
-O anexo x_5 informa controle verde e mutantes derrubados nas linhagens anteriores. A execução desses resultados no hash desta leitura está [nao verificado]. [nao verificado]
-
-| Caso | Mordida conferida pela leitura |
-|---|---|
-| R1 | RC bruto e devolvido, inclusive 124 e morte por sinal. `bin/tests/test_registro_job.sh:61` |
-| R2 | Exclusividade do ID entre concorrentes. `bin/tests/test_registro_job.sh:76` |
-| R3 | Declaração imutável e fechamento divergente. `bin/tests/test_registro_job.sh:86` |
-| R4 | Pasta indisponível e flock ocupado. `bin/tests/test_registro_job.sh:108` |
-| R5 | Morte comprovada, executor vivo e recuperação pela medida. `bin/tests/test_registro_job.sh:125` |
-| R6 | Vínculo parental e ausência de nova tentativa na subporta. `bin/tests/test_registro_job.sh:171` |
-| R7 | Ordem, argv, tradução de RC e portas com dublês. `bin/tests/test_registro_job.sh:211` |
-| R8 | Segredo sintético no executável e argumento. `bin/tests/test_registro_job.sh:309` |
-| R9 | Tripwire textual, insuficiente como prova de escritor único. F4 abaixo. `bin/tests/test_registro_job.sh:326` |
-| R10 | Denominador e cobertura. Prazo retirado na prova de volume, B4. `bin/tests/test_registro_job.sh:338` |
-| R11 | TERM anterior à decisão. `bin/tests/test_registro_job.sh:444` |
-| R12 | Decisão explícita nas saídas verdes. `bin/tests/test_registro_job.sh:456` |
-| R13 | Bruto separado do RC final e segunda suite entrando antes da publicação. `bin/tests/test_registro_job.sh:509` |
-| R14 | ACORDA com escritor indisponível, com passagem substituída por dublê. `bin/tests/test_registro_job.sh:556` |
-| R15 | Ausência de escrita após prazo simulado. `bin/tests/test_registro_job.sh:601` |
-| R16 | ID correto, aberto, ilegível, ausente e relance com falha. `bin/tests/test_registro_job.sh:616` |
-| R17 | Obra, árvore e cadeia de IDs. A fixture fornece explicitamente a raiz, deixando escapar B1. `bin/tests/test_registro_job.sh:671,694-705` |
-| R18 | Igualdade da decisão com escritor ausente e canal separado. `bin/tests/test_registro_job.sh:709` |
-| R19 | Exec recusado versus retorno legítimo e causa sem decisão. `bin/tests/test_registro_job.sh:734` |
-| R20 | Bruto anterior à tradução e ausência de nascimento. `bin/tests/test_registro_job.sh:768` |
-| R21 | Identidades, quantidade de filhos e publicação da sombra. Falta a disputa descrita em B7. `bin/tests/test_registro_job.sh:780` |
-| R22 | Descendente com posse retida ou devolvida. Possui corrida, B6. `bin/tests/test_registro_job.sh:845` |
-| R23 | Repasse de TERM, INT e HUP mediante marcadores observados. `bin/tests/test_registro_job.sh:897` |
-| R24 | Reinício do bruto entre pedidos e conservação dos IDs. `bin/tests/test_registro_job.sh:940` |
-| C1 | Abertura tardia após remoção da pasta. `bin/tests/test_registro_job.sh:967` |
-| C2 | Filho morto sem fato final. `bin/tests/test_registro_job.sh:1012` |
-| C3 | Titular inexistente, pasta alheia e symlink. `bin/tests/test_registro_job.sh:1049` |
-| C4 | Variante com três argumentos da volta. `bin/tests/test_registro_job.sh:1082` |
-| C5 | Contenção observada dos dois lados e vencimento do prazo. Ainda compartilha a trava global de `/tmp`. `bin/tests/test_registro_job.sh:1093-1209` |
-| C6 | Vida incerta preservada. `bin/tests/test_registro_job.sh:1211` |
-| C7 | Modo inseguro e UID divergente. `bin/tests/test_registro_job.sh:1242` |
-
-**B6 — BLOQUEIA — R22 pode reprovar código correto.** Na variante `retendo=False`, o filho abre `filho.rc` para escrita depois de já soltar o FD 8. O teste pode observar a existência do arquivo entre a abertura e o `echo`, passar pela condição de espera e encontrar conteúdo vazio na asserção seguinte. C1 utiliza também a condição de conteúdo não vazio. O vermelho desse selo derruba a bateria de host. `bin/tests/test_registro_job.sh:862-884,996-997`, `bin/suite_impacto_host.sh:80-94`
-
-## 12. CLASSES
-
-**B7 — BLOQUEIA — Ordem de trava operacional ainda vulnerável.** `_trava_local` é o flock do próprio `/tmp`. O novo titular conserva essa trava durante reserva e publicação durável. Enquanto isso, outro titular pode estar com a sombra presa e chamar `--conferir`, que precisa da mesma trava local.
-
-Contraexemplo concreto: uma foto já detém a sombra. Outra chamada inicia a reserva de um titular e segura `_trava_local` durante a escrita durável. O `--conferir` da primeira foto espera pela escrita da segunda, prolongando a posse operacional e podendo consumir o prazo de uma terceira chamada. `bin/registro_job.py:428-435,462-482`, `bin/simular_folha.sh:125-128`, `bin/sombra_trava.sh:17-34`
-
-R21 intercepta a aquisição de `_trava` e verifica a posse naquele instante. Seu comentário promete cobrar qualquer publicação durante a posse, mas a prova não cobre essa contenção entre titulares. `bin/tests/test_registro_job.sh:783-787`
-
-C5 também utiliza o inode global de `/tmp`. Duas execuções literais concorrentes podem disputar a trava que C5c deliberadamente conserva até o prazo vencer. A bateria isolada monta seu próprio `/tmp`, mas a entrada avulsa continua sujeita à disputa. `bin/tests/test_registro_job.sh:1197-1209`, `bin/suite_impacto_host.sh:261-263`
-
-**F4 — FILA — Tripwire de segundo escritor insuficiente.** R9 procura a palavra `registro_jobs`. Seu mutante acrescenta um comentário. Um segundo escritor que obtivesse o caminho por `registro_job.pasta()` escaparia dessa busca. Segundo escritor de produção identificado [nao verificado]. `bin/tests/test_registro_job.sh:326-336`, `bin/registro_job.py:74-75`
-
-**F5 — FILA — Derivação paralela.** Sim, o protocolo shell está repetido integralmente nos três scripts. Uma futura correção do fechamento, da pasta adiada ou do descritor 8 precisaria ser replicada. Divergência atual entre essas três implementações [nao verificado]. `bin/sombra.sh:571-625`, `bin/simular_folha.sh:61-115`, `bin/diff_janela_he_total.sh:18-72`
-
-O escritor durável permanece centralizado no módulo, que reutiliza a publicação de `colher_rc`. Os demais juízos de cobertura apresentam B1–B4. `bin/registro_job.py:184-199,227-230,733-838`
-
-Há leitores efetivos no código, `recupera` e `medida`. O primeiro efeito real, a cobertura efetiva em produção e o cumprimento do percentual esperado estão [nao verificado]. `bin/registro_job.py:367,795`
-
-_6654 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6656 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
