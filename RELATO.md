@@ -1,3 +1,5 @@
+PAREI: censo-ORDEM-CADASTRO-CELULA | espera Codex
+
 AVISO: CLEAR devido desde 09:22
 
 RESPONDIDA por clear_auto (09:27 23/12, retomada pelo HANDOFF-SESSAO.md): antes: clear pedido (09:25) PRONTO PARA CLEAR (09:25). Nenhum agente vivo. Seguem sozinhos, com rc em arquivo: O121 recorte_f2t1d e verif_f2t1d; ORDEM-CADASTRO-CELULA construtor_k1r2; DIA-DA-BATIDA-JUIZ-UNICO regra_b e entrada_8noites (depois das baterias); baterias ESMERIL, PISTA-PESO, SELOS-LENTOS e PIRAMIDE. Na retomada: PROXIMO.md de cada obra; a pergunta da O121 segue aberta logo abaixo
@@ -1584,6 +1586,11 @@ PUXA FURO-APURADO-FALSE-EM-VEZ-DE-NONE -> DIA-DA-BATIDA-JUIZ-UNICO causa E: divi
 - 11:05 COMBOIO de instrumento preparado: SELOS-LENTOS d304c9d96, ESMERIL c53598f01 e PISTA-PESO 1f6da6e6c juntam sobre a main 764e87d93 sem conflito e sem arquivo em comum (merge-tree). Com os verificadores sem bloqueio e a PISTA-PESO verde: UMA juncao, UMA inteira, UMA bateria de host, opus final por obra, um pouso. A PIRAMIDE tambem junta, mas toca app/core e pousa a parte
 - 11:36 PISTA-PESO volta_c12f, 2a rodada: bateria de host VERDE 11:31, 144 selos em 2.526 s, nenhum acima de 200 s; a que tinha caido (test_codex_n_vagas, 300 s) passou; falta a suite na pista
 - 11:36 TABELA do CODEX-COM-BATERIA-V2-2312-0100, item (6), 1a rodada dividindo a VM x 2a rodada sozinha: ESMERIL volta_a16d caiu em 706 s (censo_antes_da_vaga 420/420; carga na largada 4,95; Codex, sombra, sonda e suite) x verde; SELOS-LENTOS volta_prova caiu em 676 s (censo 420/420; carga 9,06; 8 Codex, sombra, sonda) x verde com o censo em 206 s; ESMERIL volta_ultima caiu em 655 s (censo 421/420; carga 7,5; 4 Codex, sombra) x verde com o censo em 241 s. A 4a, PISTA-PESO, tambem caiu na 1a (codex_n_vagas 300/300) e passou sozinha. 3 de 3: a REGRA DO TETO DE HOST volta desde a 1a rodada, sem novo aval. Efeito: Codex e bateria nao dividem mais a VM; CORRECAO das 10:52: a PIRAMIDE tambem espera a VM vazia
+- 11:47 colhido PISTA-PESO volta_c12f/r.rc (11:47 rc=0) -- volta verde em c8efb6f17: 144 selos de host, 21.481 testes; verif_c12f ja no Codex. As tres do comboio estao verdes, faltam os verificadores
+- 11:47 colhido ORDEM-CADASTRO-CELULA construtor_k1r2/r.rc (11:47 rc=2) -- o portao do censo recusou o meu pedido (decisoes em texto corrido, sem a lista); Codex nao chamado. Duas correcoes de forma no pedido, portao conferido em verde antes da largada, construtor relancado as 11:48
+- 11:49 colhido DIA-DA-BATIDA-JUIZ-UNICO regra_b/r.rc (11:49 rc=0) -- contagem do item (6)(b), 683 pessoas, 0 erro: comp 10 = 199 dias de 125 pessoas, 116 com chamado, furo ou pauta, 76 sem nada aberto (60 pessoas); comp 11 = 242 dias, 131 pessoas, 158, 47 (33); comp 12 = 337 dias, 173 pessoas, 223, 16 (14). A sobra passa de 10 pessoas nas tres. O agente do desenho fecha o texto
+- 11:51 colhido DIA-DA-BATIDA-JUIZ-UNICO entrada_8noites/r.rc (11:50 rc=0) -- ENTRADA-DE-OBRA do achado: nao e defeito solto, e a regra escrita do corte JUIZ-DO-PAR-CURA-NA-FONTE (28/10): a primeira batida do turno ocupa o marco da entrada (escala/utils.py:523-605). DECIDIDO PELA LEI ENTRADA-DE-OBRA (3) e (4): aviso na lista ao DP agora; se virar codigo e fatia da JUIZ-DO-PAR-GRUPO-1, com corte do Ronald | contestavel
+- 11:51 DESPACHO DIA-DA-BATIDA-JUIZ-UNICO: sonda_8noites -> Codex leitura escreve a sonda que mede a classe nas comps 10 a 12; abaixo de 10 pessoas fica na lista
 - 02:14 PUXADA DIA-DA-BATIDA-JUIZ-UNICO causa F, construtor_F1 -> vaga de construtor. Ordem do aval: D encerrada, E no verificador, G parada no teto; o runner nao tem passo pronto para o Codex. Dossie de 22/12 conferido: os arquivos de producao nao mudaram ate a main de hoje
 - 02:10 colhido DIA-DA-BATIDA-JUIZ-UNICO construtor_E3/r.rc (02:08 rc=0): 3o duble da causa E curado, diff lido, commit ea7e6303c na copia; recorte_E3 (controle e 1 mutante) nas pistas e o verificador da E religado atras dele
 - 02:10 colhido DIA-DA-BATIDA-JUIZ-UNICO volta_G1/r.rc (02:08 rc=3): suite da causa G nao largou, porque o controle do recorte estourou o teto de consulta por batida: 225 contra 224 no cenario de 3 chamados que ficam; os outros 3 cenarios cabem. O teto nao sobe (G-4); medida da base e da cura nas pistas, sem Codex
@@ -18215,6 +18222,12 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**23/12 11:48:02 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:65e589456c (1298 car., na trilha privada)
+
+**23/12 11:47:40 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:9203fcdcdd (47 car., na trilha privada)
+
+**23/12 11:47:10 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:9203fcdcdd (47 car., na trilha privada)
 
 **23/12 10:19:52 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:3cf21137a3 (891 car., na trilha privada)
 
