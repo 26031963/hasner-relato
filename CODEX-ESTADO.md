@@ -1,7 +1,87 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 23:25** · publicado em **22/12/2026 23:25** (UTC-3)
+> Ultima resposta processada: **22/12/2026 23:40** · publicado em **22/12/2026 23:40** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 23:40 · sessao 397da5f98395 · - · - · origem=Ronald (tmux)
+
+D. A duplicidade corresponde a uma mensagem do servidor (`app/chamados/views.py:1324`, `app/core/respostas.py:184-192`) que as cascas encaminham ao toast global e Meu Atendimento também imprime como alerta (`app/templates/base.html:338`, `app/templates/base_app.html:92`, `app/templates/core/_dialogo.html:47-54`, `app/templates/chamados/meu_atendimento.html:52-56`). Manter o componente único da casa, preservando uma apresentação alternativa quando o JavaScript falha.
+
+E. Os três defeitos têm causas distintas.
+
+- Rodapé fixo sobre o conteúdo em ambas as cascas. Colocá-lo no fluxo normal após o conteúdo (`app/templates/base.html:411-415`, `app/templates/base_app.html:146-153`).
+- Número da navbar vem de `user.username`, cadastrado normalmente como CPF (`app/templates/base.html:320`, `app/colaboradores/views.py:1333-1344`). Marca e lado direito da navbar não encolhem, e a regra responsiva não acomoda a largura necessária (`app/static/css/hasner-ponto.css:70-86,238-256,501-505`).
+- Convite de notificações inserido antes da navbar e seu espaçador (`app/static/pwa.js:352-360`, `app/templates/base.html:335`). Inserir depois do espaçador. A casca sem navbar também contém um espaçador desnecessário (`app/templates/base_app.html:89`).
+
+A origem temporal exata dessas linhas permanece [nao verificado]. O Git não existe nesta cópia, conforme a exclusão documentada em `CLAUDE.md:350`. Há registros anteriores da unificação do diálogo e da pílula do usuário em `app/docs/TICKETS.md:337,864`.
+
+Duas janelas de leitura ultrapassaram 120 linhas sem justificativa prévia. Nenhum arquivo foi criado, editado ou apagado.
+
+## 22/12 23:40 · sessao 69e5f89bc008 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+RESUMO: verde | proximo: suite completa pela sessao e verificacao | onde: app/chamados/tests/test_e3_degrau_dono_e_porta.py:792
+
+### Q1 — corrigida
+
+A asserção passou a exigir `dias_das_batidas=cal.carga.dia_das_batidas(cal.colab)`, preservando todos os argumentos anteriores. O dublê fornece `{}` para o turno fechado e `{1: dia}` para o aberto. (`app/chamados/tests/test_e3_degrau_dono_e_porta.py:795`, `app/chamados/tests/e3_lu3_apoio.py:112`)
+
+### Q2 — varredura
+
+Asserções que já cobram `dias_das_batidas`:
+
+| Arquivo:linha | Valor exigido |
+|---|---|
+| `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:79` | `{}` |
+| `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:104` | `None`, explicitamente |
+| `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:412` | `{1: DIA}` |
+
+O mapa entregue à apuração também é conferido em `app/colaboradores/tests/test_calendario_le_dia_pago.py:317` e `:327`.
+
+Asserções sem cobrança do mapa:
+
+- `app/chamados/tests/test_e3_degrau_dono_e_porta.py:792` — assinatura antiga, corrigida nesta volta.
+- `app/chamados/tests/test_e3_degrau_dono_e_porta.py:893` — exige ausência da chamada.
+- `app/relatorios/tests/test_ramo2_c15_pdf.py:112` — exige ausência da chamada.
+- `app/colaboradores/tests/test_calendario_le_dia_pago.py:249` — exige a presença da chamada por análise estática.
+
+A busca por nomes, apelidos, patches e atributos dos dublês encontrou somente a asserção de `:792` com a assinatura desatualizada.
+
+### Execuções locais
+
+- **BASE:** dois FAIL pela ausência do argumento na expectativa (`:792`).
+- **Corrigido:** ambos os subcasos verdes (`:792`).
+- **Mutante:** fonte de `0b0a46221` carregada em memória por `FONTES_MUTADAS`, suprimindo o repasse de `dias_das_batidas` em `app/colaboradores/services/calendario.py:789`. Dois FAIL na asserção `:792`, pelo argumento ausente.
+- **Recorte complementar:** 14 testes verdes. [nao verificado]
+- `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:412` — [nao verificado] por ausência de `django.db` durante a preparação do caso.
+- Suite completa após a alteração — [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=app/colaboradores/services/calendario.py:789, testemunha=app/chamados/tests/test_e3_degrau_dono_e_porta.py:792, juizes novos=0, padrao=Single Source of Truth.
+
+Diff restrito a uma linha da asserção em `app/chamados/tests/test_e3_degrau_dono_e_porta.py:795`. Certificação pendente pelo Code e pelo opus verificador.
+
+## 22/12 23:40 · sessao 01e5b35143e0 · - · - · origem=Ronald (tmux)
+
+**Teto esgotado.** O RELATO registra duas voltas consumidas e F1 condicionada ao smoke (`app/docs/RELATO.md:1207-1209,1221,1256`). Uma volta adicional requer corte explícito do Ronald, conforme `CLAUDE.md:277-282`. A exceção da O199 exemplifica esse procedimento (`app/docs/CORTES.md:1223-1225`). Perguntas de lei novas: **0**.
+
+A O199 foi encerrada sem pouso, o PODE-EMITIR da comp. 11 foi registrado e a tela está no ar aguardando smoke (`app/docs/BACKLOG.md:2549,2730,2954`). MSG-1..4 continua registrada sem construção (`:2729`).
+
+**Limitação do teste atual:** o Chromium é real, mas o documento é carregado por `file://`, o POST passa para `about:blank` e o teste observa `formdata`. O erro de rede do onboarding é simulado por um `fetch` substituto. A volta pelo histórico é simulada por evento (`app/core/tests/test_tela_do_colab_navegador_chromium.py:22-36,128-135,163-171,352-357`). O RED de rede deve usar HTTP real e cortar a conexão com o documento aberto.
+
+**Casos propostos para o contrato:**
+
+- `rede_cortada_antes_de_enviar` — navegador carregado, rede realmente desligada, toque confirmado. Hoje perde a tela; depois mantém valores, mostra aviso, libera botão e registra zero POST. Mata submissão nativa.
+- `rede_cai_durante_post` — rede disponível inicialmente e cortada durante envio. Mata solução exclusiva por `navigator.onLine`.
+- `resposta_perdida_apos_commit` — servidor grava e conexão cai antes da resposta. Exibe resultado incerto, sem repetição automática. Mata reenvio automático e falsa certeza de que nada foi registrado.
+- `recusa_csrf_sessao` — 403, sessão vencida com HTML 200 e recusa legítima. Preserva mensagem/tipo do servidor, sem falso sucesso. Mata verificação exclusiva de `response.ok`.
+- `duplo_toque_irmaos` — hora e escape da mesma pergunta, caminhos `requestSubmit` e `submit()`, cancelamento e Voltar real. Mata trava por formulário e ausência de cobertura programática.
+- `mensagem_unica` — sucesso e recusa nas duas cascas. Mata renderização duplicada.
+- Preservar os RED anteriores de correção após recarga, envio sem script, dashboard e onboarding (`app/core/tests/test_tela_do_colab_navegador_chromium.py:208-243`, `app/core/tests/test_tela_do_colab_navegador.py:35-90`).
+
+Há resposta estruturada já disponível em `core/respostas.py:176-195`: enviar `HX-Request: true` produz 204 com `HX-Trigger` contendo mensagem e tipo. O fetch convencional que segue o 302 pode consumir o aviso Django e perdê-lo em uma segunda navegação. A cura deve preservar o feedback e evitar novo POST.
+
+Fatia 1/2 proposta para o passo 10, com uma volta excepcional autorizada. Fatia visual 2/2 sujeita à entrada e ao impacto comprovado. `CLAUDE.md:168-174,255-282`. Smoke final em Safari, atalho do iPhone e computador (`app/docs/PENDENTES_RONALD.json:3221`).
+
+Histórico Git indisponível nesta cópia: `git log` retorna que o diretório não é repositório. Proveniência histórica dos itens visuais **[nao verificado]**.
 
 ## 22/12 23:25 · sessao 6e8fc72e9fca · ESMERIL-DA-FABRICA · construtor · origem=Code
 
@@ -1007,530 +1087,4 @@ A a16c registra as tentativas das portas de suite, volta, bateria de host e somb
 
 Cobertura real e resultados das medições em produção [nao verificado].
 
-## 22/12 21:02 · sessao bfc9153da431 · GESTAO-DE-CAMPO · verificador · origem=Code
-
-RESUMO: bloqueia 4 | fila 3 | proximo: devolver ao construtor e repetir os selos | onde: app/core/views_quadro.py:16
-
-**GESTAO-DE-CAMPO — laudo do verificador**
-
-Examinei o x_1 fornecido e os produtores existentes na cópia. A confirmação independente do hash e do diff contra a base ficou [nao verificado], pois a cópia não contém metadados Git acessíveis.
-
-## 1. Endereço oculto
-
-A condição é compartilhada entre o endereço e o quadro de Chamados. A inversão da ordem em relação ao brief preserva o resultado booleano. (`app/core/views_gestao_campo.py:9-19`, `app/chamados/views.py:681`)
-
-| Usuário autenticado | Permissão efetiva | Carimbo | GET |
-|---|---|---|---|
-| Comum | Sim | Sessão do app | 200 |
-| Comum | Sim | Cookie reconhecido | 200 |
-| Comum | Sim | Ausente, mesmo com `?app=1` | 404 |
-| Comum | Não | Qualquer | 404 |
-| Superusuário | Implícita | Reconhecido | 200 |
-| Superusuário | Implícita | Ausente | 404 |
-| Anônimo | Nenhuma | Qualquer | 404 |
-
-Fonte da tabela — `app/colaboradores/mixins.py:322-331`, `app/core/utils.py:45-74`, `app/core/views_gestao_campo.py:9-19`.
-
-O user agent é indiferente para essa rota, pois `/webview/` está entre os prefixos isentos do gate de plataforma. Isso inclui Android, iOS, computador e UA vazio. (`app/core/middleware.py:247-255`)
-
-**BLOQUEIA 1 — procedência do carimbo.** O leitor aceita o cookie `hasner_app` com qualquer plataforma reconhecida (`app`, `apk`, `ios`), independentemente da origem do cookie. Aceita também sessão com `via_app` verdadeiro, inclusive com plataforma vazia. O cookie é deliberadamente não assinado. Assim, um navegador autenticado e autorizado que apresente um cookie reconhecido entra sem necessariamente ter passado pelo portão. Existe uma divergência entre a exigência literal do aval e a garantia oferecida pela autoridade que ele nomeia. (`app/core/utils.py:25`, `app/core/utils.py:45-65`, `app/core/views.py:1260-1268`)
-
-**BLOQUEIA 2 — descoberta do endereço antes da view.** Existem dois caminhos decorrentes dos middlewares instalados:
-
-- A variante sem barra final pode receber o redirecionamento de normalização do `CommonMiddleware`, revelando que existe uma rota registrada.
-- Um POST sem CSRF pode receber 403 antes da condição de acesso, enquanto uma rota inexistente recebe 404.
-
-Os produtores são `app/config/settings/base.py:54-61`, `app/core/urls.py:23` e `app/core/views.py:1220-1230`. O comportamento HTTP decorre desses middlewares do Django. A reprodução das respostas completas ficou [nao verificado].
-
-Demais superfícies:
-
-- A recusa dentro da view levanta `Http404`, sem redirecionamento explícito ou cabeçalho próprio. (`app/core/views_gestao_campo.py:13-19`)
-- O middleware geral aplica cabeçalhos de log e de cache também a outras respostas. (`app/core/middleware.py:107-123`, `app/core/middleware.py:202-215`)
-- A busca possui catálogo fechado de objetos, sem essa tela. (`app/core/busca.py:203-213`)
-- O service worker possui cache de navegação específico para outros caminhos. O manifest inicia em `/`. (`app/static/sw.js:33-84`, `app/static/manifest.json:5`)
-- O único link encontrado para o endereço está no quadro condicionado. (`app/templates/chamados/meu_atendimento.html:50`, `app/templates/chamados/partials/_quadro_supervisao.html:4`)
-- O access log registra caminho, status e duração. Sua exposição pública, a igualdade integral dos corpos de 404 e a possibilidade de distinguir a rota pelo tempo de resposta ficaram [nao verificado]. (`app/gunicorn.conf.py:48-49`, `app/gunicorn.conf.py:97-103`)
-
-## 2. Habilitação e escritores
-
-| Autoridade | Escritor | Leitor |
-|---|---|---|
-| Carimbo de plataforma | `app/core/views.py:1251-1268` | `app/core/utils.py:45-65` |
-| Permission | `app/colaboradores/migrations/0058_acao_gestao_campo.py:5-10` | `app/colaboradores/mixins.py:322-331` |
-| Atribuição aos setores | `app/core/views_quadro.py:16-45` | `app/colaboradores/mixins.py:331` |
-
-A emissão do token nasce na API autenticada e o portão consome o token por atualização condicionada a uso único e validade temporal. (`app/api/views.py:2985-3014`, `app/core/views.py:1232-1255`)
-
-O superusuário passa pelo desenho existente do RBAC. Um usuário de painel com papel de setor depende de possuir efetivamente a ação. O colaborador comum também pode recebê-la individualmente, sem precisar tornar-se staff. O login administrativo em dispositivo móvel possui guardas anteriores à chegada à rota. (`app/colaboradores/mixins.py:322-331`, `app/api/login_helpers.py:146-165`)
-
-**BLOQUEIA 3 — a ação individual entra no quadro geral de setores.**
-
-O produtor real está fora do diff:
-
-1. A API enumera todas as permissões `rbac_` de colaboradores. (`app/core/views_quadro.py:16-20`)
-2. O drawer coloca ações ausentes de `FAMILIAS_ACOES` na categoria **Outros** e cria checkboxes por setor. (`app/templates/core/config/usuarios_ad.html:341-369`)
-3. O POST aceita qualquer ação desse catálogo e a concede ao grupo escolhido. (`app/core/views_quadro.py:21-45`)
-
-Portanto, a migration abre uma interface de concessão coletiva para a ação destinada, nesta fase, à habilitação individual do col677. O fato de a ação estar ausente de `FAMILIAS_ACOES` é insuficiente. (`app/core/views_usuarios.py:127-135`)
-
-A semeadura automática está correta quanto ao aval. A ação não integra `SEMEIA_PADRAO`, e a criação de setor consome essa fonte. (`app/colaboradores/mixins.py:354-398`, `app/colaboradores/signals.py:23-30`)
-
-A concessão exclusivamente ao col677 em produção e sua linha no RELATO ficam [nao verificado].
-
-## 3. Chamados sem o quadro
-
-A alteração do template mantém a mesma linha e a mesma quebra após `</div>`. Quando a condição é falsa, o bloco acrescentado produz zero caracteres. Isso preserva estaticamente o HTML anterior nas duas cascas. (`app/templates/chamados/meu_atendimento.html:50`, `app/core/context_processors.py:194-210`)
-
-A busca na cópia encontrou um único renderizador de produção desse template. O ramo sem vínculo retorna antes do render. Os demais usos diretos encontrados pertencem a testes. (`app/chamados/views.py:593-599`, `app/chamados/views.py:667-691`, `app/chamados/tests/test_rotulo_do_estado_um_nome.py:114-126`, `app/core/tests/test_tela_do_colab_navegador_chromium.py:85`)
-
-**FILA 1 — falta prova byte a byte.** O selo exige ausência da palavra, do endereço e presença da casca esperada. Passaria com uma alteração de espaçamento ou de qualquer outro elemento da tela. A igualdade integral contra a base permanece [nao verificado]. (`app/core/tests/test_gestao_campo.py:118-139`)
-
-## 4. Custo
-
-**Estimativa estática de acréscimo líquido em Chamados: zero consultas**, considerando o backend padrão do Django.
-
-A nova condição antecipa a leitura das permissões, potencialmente duas consultas, uma de permissões individuais e outra de grupos. Entretanto, todo render já executa o processor da IA, que chama o mesmo `tem_acao`. O cache de permissões da instância do usuário permite reaproveitar a leitura. O superusuário retorna antes disso. (`app/chamados/views.py:681`, `app/config/settings/base.py:76-85`, `app/core/context_processors_ia.py:22-34`, `app/core/ia_acoes.py:66-69`, `app/colaboradores/mixins.py:327-331`)
-
-A medição efetiva, com captura de SQL antes e depois, fica [nao verificado].
-
-## 5. Migration 0058
-
-| Aspecto | Resultado da leitura |
-|---|---|
-| Dependência | 0057 existente. A cadeia anterior já depende de auth. (`app/colaboradores/migrations/0058_acao_gestao_campo.py:19-21`, `app/colaboradores/migrations/0020_setor.py:9-10`) |
-| Idempotência | `get_or_create` pelas chaves do ContentType e da Permission. Um nome diferente preexistente seria preservado. (`0058_acao_gestao_campo.py:5-10`) |
-| Reversão | Apaga a Permission correspondente, incluindo a perda das atribuições relacionadas. Conserva o ContentType. (`0058_acao_gestao_campo.py:13-16`) |
-| Tenant | `colaboradores`, auth e contenttypes pertencem ao tenant. O deploy executa `migrate_schemas --tenant`. (`app/config/settings/saas.py:34-49`, `bin/deploy.sh:294-296`) |
-| Public | `colaboradores` está fora de `SHARED_APPS`. A execução da operação deve ser recusada pelo router nesse schema. (`app/config/settings/saas.py:22-34`, `app/config/settings/saas.py:93`) |
-
-A migration faz DML de criação e exclusão. Em PostgreSQL, espera-se lock de escrita nas relações atingidas e locks de linha conforme inserção, exclusão e verificação de referências. Não há operação explícita de alteração de tabela em 0058. A tranca efetivamente adquirida e sua duração ficam [nao verificado]. (`app/colaboradores/migrations/0058_acao_gestao_campo.py:5-21`)
-
-Se o código subir primeiro, os usuários comuns ficam sem a ação até a criação e atribuição da Permission. O superusuário continua passando pelo privilégio implícito. Se houver reversão somente do código, a Permission permanece no banco e continua enumerável pelo quadro geral. (`app/colaboradores/mixins.py:322-331`, `app/core/views_quadro.py:16-20`)
-
-**FILA 2 — prova insuficiente de reversão e isolamento por schema.** O teste chama `forward` e `backward` diretamente, repetindo a criação e verificando ausência de grupos. Falta exercitar a reversão com atribuição individual existente e comprovar a operação nos schemas tenant e public. (`app/core/tests/test_gestao_campo.py:233-257`)
-
-## 6. Universo e leis de UI
-
-A derivação dos exemplos fecha corretamente:
-
-- 150 pessoas, oito postos e 14 pessoas com problema.
-- Quatro faltas, quatro casos de ausência de batida e seis atrasos.
-- Ordem dos postos por problemas e, no empate, por nome.
-
-Os totais são derivados da mesma coleção que alimenta a lista e suas quebras. (`app/core/gestao_campo_exemplo.py:13-50`)
-
-**BLOQUEIA 4 — leitura indireta de colaborador real.** A nova view chama `render`, que executa os context processors globais. Para um usuário comum autenticado, `navbar_context` acessa `request.user.colaborador`, mesmo antes de saber se a casca utiliza aquele conteúdo. A leitura é alheia ao universo de exemplo, mas integra a nova requisição e ultrapassa a proibição literal do aval. (`app/core/views_gestao_campo.py:16`, `app/config/settings/base.py:83`, `app/core/context_processors.py:161-165`)
-
-O módulo de exemplos é inteiramente em memória. Nenhuma escrita de dados de colaborador, posto ou batida aparece no corpo da nova view ou no agregador. (`app/core/gestao_campo_exemplo.py:1-50`, `app/core/views_gestao_campo.py:13-19`)
-
-| Lei | Veredito |
-|---|---|
-| L1 | Atendida. Topo e linhas vêm da mesma agregação. (`app/core/gestao_campo_exemplo.py:31-50`) |
-| L2 | Atendida na entrada. Quadro e endereço consultam a mesma função. (`app/chamados/views.py:681`, `app/core/views_gestao_campo.py:9-15`) |
-| L4 | As linhas dos postos são informativas e sem ação. (`app/templates/core/gestao_campo.html:28-37`) |
-| L8 | Nenhum diálogo nativo introduzido pelos templates novos. (`app/templates/core/gestao_campo.html:17-42`, `app/templates/chamados/partials/_quadro_supervisao.html:1-12`) |
-| L10 | SVG inline, `currentColor` e `title` no ícone Gestão. (`app/templates/chamados/partials/_quadro_supervisao.html:6`) |
-
-**FILA 3 — retorno para Chamados em situações de borda.** A tela admite superusuário sem vínculo com colaborador e carimbo `apk`. O botão de retorno é produzido para ambos, mas Chamados pode recusar essas situações por falta de vínculo ou pelo gate APK. O componente também omite o voltar com `?app=1`. (`app/templates/core/gestao_campo.html:19-20`, `app/templates/core/_voltar.html:6`, `app/chamados/views.py:595-599`, `app/core/middleware.py:269-271`)
-
-A ergonomia em 360 px e o smoke no aparelho do Ronald ficam [nao verificado].
-
-## 7. RED, mutantes e volta completa
-
-O x_4 informa 11 falhas no RED, os oito mutantes mortos e a volta de 21.481 testes verde, com 104 skips e 28 falhas esperadas. Execução independente [nao verificado]. [nao verificado]
-
-Os selos apresentam mordida nos seguintes pontos:
-
-| Mutante | Propriedade atingida |
-|---|---|
-| M1–M3 | Obrigatoriedade das duas condições e rejeição de `?app=1`. (`app/core/tests/test_gestao_campo.py:73-116`) |
-| M4 | Visibilidade condicionada do quadro. (`app/core/tests/test_gestao_campo.py:118-139`) |
-| M5 | Topo recalculado quando muda o universo. (`app/core/tests/test_gestao_campo.py:178-189`, `:218-229`) |
-| M6 | Ordenação dos postos. (`app/core/tests/test_gestao_campo.py:174`, `:216`) |
-| M7 | Semeadura indevida de grupos pela migration. (`app/core/tests/test_gestao_campo.py:233-257`) |
-| M8 | Consulta ao usuário pela rota. (`app/core/tests/test_rota_pede_sessao.py:255-269`) |
-
-O patch exato de M8 e os patches dos demais mutantes ficaram [nao verificado].
-
-As provas fornecidas não cobrem:
-
-- Procedência efetiva do cookie reconhecido.
-- Descoberta da rota por normalização de URL ou CSRF.
-- Enumeração e concessão pelo quadro geral.
-- Leitura real indireta pelos context processors.
-- Igualdade byte a byte e custo líquido de Chamados.
-- Isolamento da migration por schema.
-- Retorno para Chamados nos casos de borda.
-
-Os produtores e respectivos sítios estão nos quatro bloqueios e três itens de fila acima.
-
-## 8. Classes que já reprovaram obras
-
-| Classe | Veredito |
-|---|---|
-| Segundo juiz | Nenhum novo juiz de domínio identificado. Composição única de autoridades existentes. (`app/core/views_gestao_campo.py:9-10`) |
-| Segundo escritor | BLOQUEIA 3. O escritor genérico existente passa a conceder a nova ação coletivamente. (`app/core/views_quadro.py:16-45`) |
-| Relógio | Nenhum relógio novo no agregador ou na view. Testes dependentes do tempo congelados. (`app/core/gestao_campo_exemplo.py:1-50`, `app/core/tests/test_gestao_campo.py:31`, `:231`) |
-| Derivação paralela | Nenhuma encontrada entre topo, linhas e quebras. (`app/core/gestao_campo_exemplo.py:31-50`) |
-| Selo sem mordida | FILA 1 e FILA 2. Lacunas adicionais correspondem aos bloqueios de acesso e concessão. |
-| Fallback | Zero `except` ou fallback novo no x_1. A confiança no cookie existente produz o BLOQUEIA 1. (`app/core/utils.py:45-65`, `app/core/views_gestao_campo.py:9-19`) |
-| Campo com dois significados | Nenhum introduzido no universo fictício. Cada pessoa possui uma situação ou `None`. (`app/core/gestao_campo_exemplo.py:6-28`) |
-
-**LEI-AKITA** — juízes novos=0, padrão=`Single Writer Principle` e `Policy Enforcement Point (o gate que APLICA a decisao; o juiz e o Policy Decision Point)`. (`app/docs/GLOSSARIO.md:12`, `:33`)
-
-**Veredito:** retenho a obra pelos quatro bloqueios. O verde da volta completa informado no x_4 não encerra as lacunas demonstradas nos produtores de produção. A leitura foi realizada sem criar, editar ou apagar arquivos. [nao verificado]
-
-## 22/12 20:44 · sessao 94cd9da8b0d0 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
-
-RESUMO: verde | proximo: gerar os 13 patches e executar os rotulos nas pistas | onde: app/ponto/services/fechamento.py:256
-
-```python
-import difflib
-import sys
-from pathlib import Path
-
-F = 'app/ponto/services/fechamento.py'
-COMP = 'ponto.tests.test_composicao_de_fatias_e_total.FatiaFiltraPeloDiaLocalTest.'
-O85 = 'ponto.tests.test_o85_buraco_de_vinculo.DiaJulgadoDaFatiaEO85Test.'
-PRE = 'ponto.tests.test_premarcacao_sem_marcos.PremarcacaoSemMarcosTest.'
-CONTRATO = 'ponto.tests.test_contract_no_batida_date.ContractNoBatidaDateTest.test_registro_por_sitio'
-
-D10 = O85 + 'test_RED_D10_descoberta_certa_nao_basta_para_apropriar_o_envelope'
-D15 = O85 + 'test_RED_D15_FT_da_propria_passada_usa_dia_publicado'
-
-MUT = [
-    (1, F,
-     '                             and (dia_julgado in _dias_da_fatia\n'
-     '                                  or dia_julgado in (fatia_ini_busca, fatia_fim_busca))]\n',
-     '                             and (dia_fisico in _dias_da_fatia\n'
-     '                                  or dia_fisico in (fatia_ini_busca, fatia_fim_busca))]\n',
-     [O85 + 'test_RED_D2_plantao_de_A_nas_duas_portas_com_B_entre_as_celulas',
-      COMP + 'test_RED_D2_pk_julgada_na_vespera_entra_na_fatia_A']),
-
-    (2, F,
-     '    for batida, dia in batidas_geometria_com_dia:\n'
-     '        batidas_por_dia.setdefault(dia, []).append(batida)\n',
-     '    for batida, dia in batidas_geometria_com_dia:\n'
-     '        batidas_por_dia.setdefault(dias_das_batidas.get(batida.pk), []).append(batida)\n',
-     [PRE + 'test_RED_D5_geometria_fisica_independe_do_dia_julgado']),
-
-    (3, F,
-     '            batidas_fatia = [b for b, dia_fisico in batidas_com_dia\n'
-     '                             if fatia_ini_busca <= dia_fisico <= fatia_fim_busca\n'
-     '                             and (dia_julgado := dias_das_batidas.get(b.pk)) is not None\n'
-     '                             and (dia_julgado in _dias_da_fatia\n'
-     '                                  or dia_julgado in (fatia_ini_busca, fatia_fim_busca))]\n',
-     '            dias_por_instante = {b.timestamp: dias_das_batidas.get(b.pk) for b, _ in batidas_com_dia}\n'
-     '            batidas_fatia = [b for b, dia_fisico in batidas_com_dia\n'
-     '                             if fatia_ini_busca <= dia_fisico <= fatia_fim_busca\n'
-     '                             and (dia_julgado := dias_por_instante.get(b.timestamp)) is not None\n'
-     '                             and (dia_julgado in _dias_da_fatia\n'
-     '                                  or dia_julgado in (fatia_ini_busca, fatia_fim_busca))]\n',
-     [COMP + 'test_RED_D2_duas_pks_em_um_instante_conservam_os_dias_do_juiz']),
-
-    (4, F,
-     '    if dias_das_batidas is None:\n'
-     '        dias_das_batidas = dia_das_batidas(colab, ini, fim) if any(cargas) else {}\n',
-     '    if dias_das_batidas is None:\n'
-     '        from ponto.turnos import _carregar_dias_das_batidas\n'
-     '        dias_das_batidas = (_carregar_dias_das_batidas(\n'
-     '            [colab.pk], ini, fim, escalas_ata={colab.pk: escalas}\n'
-     '        ).get(colab.pk, ([], {}))[1] if any(cargas) else {})\n',
-     [PRE + 'test_RED_D_juiz_do_dia_le_geradora_da_vespera_fora_da_competencia']),
-
-    (5, F,
-     '                    chave = (motor.AUT_INTRA_MAX_S, tuple(id(e) for e in escalas),\n',
-     '                    chave = (tuple(id(e) for e in escalas),\n',
-     [PRE + 'test_RED_D_cargas_do_motor_so_compartilham_papeis_com_mesmo_teto']),
-
-    (6, F,
-     '            _com_batida = {_dias_das_batidas.get(b.pk) for b in batidas}\n',
-     '            _com_batida = {timezone.localtime(b.timestamp).date() for b in batidas}\n',
-     [O85 + 'test_RED_D7_dia_civil_da_saida_nao_dispara_passada_orfa',
-      O85 + 'test_RED_D8_orfaos_espacados_nao_dobram_plantao_coberto',
-      CONTRATO]),
-
-    (7, F,
-     '                _d_orf = _r_orfa.dia_da_jornada.get(id(_p_orf))\n',
-     '                _d_orf = timezone.localtime(_p_orf.entrada).date()\n',
-     [D10, D15, CONTRATO]),
-
-    (8, F,
-     '                _d_orf = _r_orfa.dia_da_jornada.get(id(_p_orf))\n',
-     '                _d_orf = resultado.dia_da_jornada.get(id(_p_orf))\n',
-     [O85 + 'test_controle_D9_orfao_verdadeiro_colado_na_vigencia', D10, D15]),
-
-    (9, F,
-     '                if _d_orf in _alvo:\n'
-     '                    _orfaos_por_dia[_d_orf] = (_orfaos_por_dia.get(_d_orf, 0.0)\n'
-     '                                               + (_p_orf.minutos_trabalhados or 0))\n',
-     '                _orfaos_por_dia[_d_orf] = (_orfaos_por_dia.get(_d_orf, 0.0)\n'
-     '                                           + (_p_orf.minutos_trabalhados or 0))\n',
-     [D10]),
-
-    (10, F,
-     '            for _p_orf in (list(_r_orfa.periodos) + list(_r_orfa.periodos_ft)):\n',
-     '            for _p_orf in _r_orfa.periodos:\n',
-     [D15]),
-
-    (11, F,
-     '    batidas = batidas_apuraveis(None, batidas=batidas)\n'
-     '    cargas = (batidas,) if batidas_da_geometria is None else (\n'
-     '        batidas, batidas_apuraveis(None, batidas=batidas_da_geometria))\n',
-     '    batidas = list(batidas)\n'
-     '    cargas = (batidas,) if batidas_da_geometria is None else (\n'
-     '        batidas, list(batidas_da_geometria))\n',
-     [COMP + 'test_controle_D12_universo_apuravel_precede_o_mapa']),
-
-    (12, F,
-     ['                             and (dia_julgado := dias_das_batidas.get(b.pk)) is not None\n',
-      '            _com_batida = {_dias_das_batidas.get(b.pk) for b in batidas}\n'],
-     ['                             and (dia_julgado := dias_das_batidas.get(b.pk, dia_fisico)) is not None\n',
-      '            _com_batida = {_dias_das_batidas.get(b.pk, timezone.localtime(b.timestamp).date()) for b in batidas}\n'],
-     [COMP + 'test_RED_D14_pk_sem_resposta_fica_fora_e_e_contada',
-      O85 + 'test_RED_D14_ausencia_de_resposta_nao_vira_orfao_pelo_dia_civil',
-      O85 + 'test_RED_D14_consulta_fresca_O85_exclui_pks_sem_resposta',
-      CONTRATO]),
-
-    (13, F,
-     '        if colab.pk not in barrados_na_leitura and batidas and escalas_periodo:\n',
-     '        if colab.pk not in barrados_na_leitura and batidas:\n',
-     [O85 + 'test_controle_D11_sem_cadastro_na_janela_nao_entra_no_O85']),
-]
-
-
-def main():
-    if len(sys.argv) != 3:
-        print(
-            'Uso: python3 -I script.py <raiz da copia> <pasta de saida>',
-            file=sys.stderr,
-        )
-        return 1
-
-    raiz, saida = map(Path, sys.argv[1:])
-    linhas_tsv = []
-
-    for n, arquivo, antigo, novo, rotulos in MUT:
-        try:
-            original = (raiz / arquivo).read_bytes().decode('utf-8')
-            originais = [antigo] if isinstance(antigo, str) else antigo
-            trocas = [novo] if isinstance(novo, str) else novo
-
-            if len(originais) != len(trocas):
-                raise ValueError('Quantidades de trechos diferentes')
-
-            alterado = original
-
-            for i, (a, b) in enumerate(zip(originais, trocas), 1):
-                ocorrencias = original.count(a)
-                if ocorrencias != 1:
-                    raise ValueError(
-                        f'Trecho {i}: esperado count=1, obtido {ocorrencias}'
-                    )
-                if alterado.count(a) != 1:
-                    raise ValueError(f'Trecho {i}: conflito entre substituicoes')
-
-                alterado = alterado.replace(a, b, 1)
-
-            if alterado == original:
-                raise ValueError('Mutacao sem alteracao textual')
-
-            compile(alterado, arquivo, 'exec')
-
-            patch = ''.join(difflib.unified_diff(
-                original.splitlines(keepends=True),
-                alterado.splitlines(keepends=True),
-                fromfile='a/' + arquivo,
-                tofile='b/' + arquivo,
-                n=3,
-            ))
-
-            if not patch:
-                raise ValueError('Diff vazio')
-
-            saida.mkdir(parents=True, exist_ok=True)
-            destino = saida / f'M_{n}.patch'
-            destino.write_bytes(patch.encode('utf-8'))
-            linhas_tsv.append(f"M_{n}\t{' '.join(rotulos)}\n")
-
-        except Exception as erro:
-            print(f'M_{n}: {arquivo}: {erro}', file=sys.stderr)
-            return 1
-
-    try:
-        (saida / 'rotulos.tsv').write_bytes(
-            ''.join(linhas_tsv).encode('utf-8')
-        )
-    except OSError as erro:
-        print(f'M_1 a M_13: rotulos.tsv: {erro}', file=sys.stderr)
-        return 1
-
-    return 0
-
-
-if __name__ == '__main__':
-    sys.exit(main())
-```
-
-| Mutante | Por que o teste deve cair | Há caminho em que sobrevive? | [nao verificado]
-|---|---|---|
-| M_1 | A perde as duas marcas do plantão e os 468 minutos. `test_composicao_de_fatias_e_total.py:312`, `test_o85_buraco_de_vinculo.py:315,320`. | **Sim.** Dia físico igual ao julgado. `fechamento.py:404-408`. |
-| M_2 | A marca deslocada pelo mapa sai da janela geométrica. A lista esperada `[10,11]` fica vazia. `test_premarcacao_sem_marcos.py:440`. | **Sim.** Quando as datas julgadas preservam a distribuição física. `fechamento.py:269-270`. |
-| M_3 | A segunda PK sobrescreve a primeira no mesmo instante. A lista esperada com uma marca fica vazia. `test_composicao_de_fatias_e_total.py:323`. | **Sim.** Instantes distintos ou PKs coincidentes com o mesmo dia julgado. `fechamento.py:404-408`. |
-| M_4 | O julgamento histórico perde a geradora encerrada em 20/10. A sequência de julgamentos esperada muda. `test_premarcacao_sem_marcos.py:291`, `turnos.py:3228-3239`. | **Sim.** Mapa fornecido previamente ou candidatos históricos iguais aos explícitos. `fechamento.py:261-262,1023`, `espelho.py:1234`. |
-| M_5 | No subcaso dos tetos diferentes, duas avaliações passam a uma. `test_premarcacao_sem_marcos.py:364-365`. | **Sim.** Tetos iguais ou demais componentes da chave diferentes. `fechamento.py:421-432`. |
-| M_6 | D7 dispara passada órfã indevida. D8 amplia o envelope até o dia civil do plantão coberto. `test_o85_buraco_de_vinculo.py:366,392`. | **Sim.** Dias civis e julgados coincidentes. `fechamento.py:1061-1063`. |
-| M_7 | D10 soma 468 minutos em dobro, elevando 948 para 1416. D15 perde o aviso esperado no `assertLogs` e a atribuição correta dos 240 minutos. `test_o85_buraco_de_vinculo.py:425,499-502`. | **Sim.** Entrada civil coincidente com o dia publicado e sem publicação ausente. `fechamento.py:1115-1121`. | [nao verificado]
-| M_8 | Os IDs dos períodos da passada órfã ficam sem resposta no mapa da fatia. D9 perde 240 minutos, D10 perde 480 e D15 perde 240. `test_o85_buraco_de_vinculo.py:403,425,502`. | **Sim.** Ausência de passada órfã ou de períodos atribuíveis. `fechamento.py:1064,1114-1121`. |
-| M_9 | Os 468 minutos já cobertos entram novamente no total, elevando 948 para 1416. `test_o85_buraco_de_vinculo.py:425`. | **Sim.** Todos os períodos publicados pertencem ao alvo. `fechamento.py:1119`. | [nao verificado]
-| M_10 | D15 perde os períodos FT e o aviso esperado por `assertLogs`. O total passa de 240 para zero. `test_o85_buraco_de_vinculo.py:499-502,506`. | **Sim.** Passada órfã sem períodos FT. `fechamento.py:1114`. |
-| M_11 | A PK retratada chega ao motor falso, alterando a lista esperada de marcas. `test_composicao_de_fatias_e_total.py:343`. | **Sim.** Inclusive D12 nas duas portas, pois ambas já filtram a carga. `fechamento.py:898`, `espelho.py:1082`. |
-| M_12 | A PK desconhecida entra na fatia, dispara passada órfã indevida ou amplia seu envelope. `test_composicao_de_fatias_e_total.py:332`, `test_o85_buraco_de_vinculo.py:466,482`. | **Sim.** Mapa completo. `fechamento.py:406,1061`. |
-| M_13 | A ausência de cadastro deixa de impedir a passada órfã. `test_o85_buraco_de_vinculo.py:434`. | **Sim.** Cadastro presente, ausência de batidas ou colaborador barrado. `fechamento.py:1060`. |
-
-M6, M7 e M12 têm também o selo estrutural que detecta a nova projeção civil em `test_contract_no_batida_date.py:432`.
-
-Os 13 mutantes passaram pela conferência de unicidade, `compile` e `git apply --check` em memória. Os 17 rótulos distintos tiveram classe e método confirmados na árvore. Morte efetiva dos mutantes e hash Git da cópia **[nao verificado]**.
-
-## 22/12 20:42 · sessao 52d0a5154950 · CRON-NAO-CABE-SOMBRA-155-MIN · leitura · origem=Code
-
-RESUMO: achado | proximo: colher a medicao de 25/12 | onde: bin/crons_duracao.py:78
-
-## 1. Já faz ou é produção?
-
-É um achado operacional real. A recusa da agenda é intencional quando a duração medida ultrapassa o corredor. O ensaio instalado continua funcionando, conforme o dado fornecido. `app/config/crons.py:284-304`, `app/docs/RELATO.md:1083`.
-
-| Componente | Efeito da recusa | Evidência |
-|---|---|---|
-| `crons.sh check` | RC 1 antes de comparar a agenda | `bin/crons.sh:18` |
-| `crons.sh install`, inclusive `--seco` | Impedido | `bin/crons.sh:18-40` |
-| Medição das 04:05 | Continua usando os horários instalados | `bin/crons_duracao.py:43-66` |
-| Régua na árvore viva | Selo fabricante vermelho quando executado | `bin/tests/test_fabricante_seco.sh:233-255`, `bin/regua.sh:138-145` |
-| Push pelo hook | Pode passar usando a cópia do SHA | `bin/pre-push.sh:27-42,65-74,144` |
-| Deploy | Portão E2 consulta carimbo de hoje, status OK e existência do banco de ensaio | `bin/deploy.sh:126-150`, `bin/sombra.sh:546-569` |
-| Placar A5 das 08:40 | A derivação dos esperados levanta antes de produzir o placar e seus alarmes | `app/core/management/commands/pipeline_placar.py:40-53,112-149` |
-| Placar Code | Contadores de crons faltantes e excedentes podem apresentar falso zero | `bin/placar_code.sh:33-40` |
-| Vigia de cron quebrado | Continua recebendo o RC 1 pelo envelope | `bin/cron_run.sh:22-35`, `bin/placar_code.sh:472-473` |
-
-O efeito sobre a observação é relevante. O A5 perde também os alarmes consolidados de fio mudo e nunca bateu sem adesão. `app/core/management/commands/pipeline_placar.py:148-174`. A ocorrência efetiva dessa perda em produção é [nao verificado].
-
-**Censo dos leitores**
-
-- `render()` é consumido pelo comando Django, por `crons.sh`, pelo selo fabricante e pelos testes de documentação e derivação. `app/core/management/commands/crons.py:41-55`, `bin/crons.sh:18`, `bin/tests/test_fabricante_seco.sh:234`, `app/core/tests/test_crons_na_documentacao.py:7,43`, `app/chamados/tests/test_cron_longo_sai_da_medida.py:81`.
-- `crons_duracao.json` é lido por `_dur_medida()` e pelo próprio medidor para conservar valores anteriores quando faltam amostras. `app/config/crons.py:154-168`, `bin/crons_duracao.py:102-125`.
-- `DUR_MAX_S` alimenta `inicio_derivado()` e `duracao_s()`. Este último serve aos prazos dos encadeados, disparos diários e contrato de sobreposição. `app/config/crons.py:284-295`, `app/config/orcamento_cron.py:17-81,98-112`.
-- Os demais leitores diretos em selos estão em `app/chamados/tests/test_contract_crons.py:264-459`, `app/chamados/tests/test_cron_longo_sai_da_medida.py:79-195`, `app/chamados/tests/test_jv4a_elo_encadeado_tem_log.py:34-38`, `app/core/tests/test_orcamento_cron.py:3-18`, `app/core/tests/test_crons_marca_cobre_install.py:12-14`, `bin/tests/test_furo_encadeado_ao_cartorio.sh:47-51` e `bin/tests/test_medicao_de_cron_nao_expira.sh:118-127`.
-
-A derivação preguiçosa preserva a consulta das correntes e do próprio bloco da sombra. O bloco exclui os RAW antes de perguntar o horário. `app/config/crons.py:97-114,1962-2008,2062-2068`.
-
-## 2. Quanto afeta?
-
-**A noite de 17/12 sai da janela em 25/12.** O corte é inclusivo pela data de início da corrida. Em 24/12, o corte ainda é 17/12. `bin/crons_duracao.py:78,92`.
-
-A fórmula real é:
-
-```text
-corte = hoje - 7 dias
-p95 = sorted(vs)[int(round(0.95 * (len(vs) - 1)))]
-dur_s = max(30, int(round(p95 * 1.5)))
-dur_min = ceil(dur_s / 60)
-```
-
-Entram corridas com duração inteira, exit 0 ou 2 e horário compatível com o crontab instalado. O `round` é o do Python. `bin/crons_duracao.py:31-36,43-101`, `app/config/crons.py:291-292`.
-
-| Conta | 22/12 | 25/12, considerando somente amostras conhecidas que permanecerão |
-|---|---:|---:|
-| P95 bruto | 9.289 s | 8.906 s |
-| Com folga | 13.934 s | 13.359 s |
-| Minutos arredondados para cima | 233 | 223 |
-| Corredor disponível | 225 | 225 |
-| Sobra | **−8 min** | **+2 min** |
-
-Fontes da conta: anexo `x_1_tempos.txt:8-15`, `bin/crons_duracao.py:69-101`, `app/config/crons.py:191,241-242,291-304`.
-
-As noites de 23, 24 e 25/12 ainda são [nao verificado]. Para caber, o P95 bruto precisa ficar em até 9.000 segundos. `app/config/crons.py:291-295`.
-
-O registro de `app/docs/BACKLOG.md:3527` indica 24/12 e três minutos de sobra. A função real e as amostras fornecidas dão 25/12 e dois minutos de sobra.
-
-Colaboradores, dias de folha e dinheiro afetados são [nao verificado].
-
-## 3. Cabe em saída existente?
-
-**(a) Esperar a janela virar.**
-
-Preserva o ensaio completo, o backup e a agenda instalada. Custo de três dias com instalação de crons impedida, régua viva potencialmente vermelha e A5 comprometido. A própria medição das 04:05 pode recuperar a agenda. `bin/crons_duracao.py:43-101`, `bin/crons.sh:14-18`, `app/core/management/commands/pipeline_placar.py:40-53`.
-
-**(b) Mover o vizinho.**
-
-O primeiro horário matematicamente possível para o backup seria **04:08**. É necessário acomodar também a sequência existente.
-
-- Medição às 04:05, métricas às 04:07, scores às 04:09, reload às 04:16 e piso do eval às 04:06. `app/config/crons.py:351-359,435-438,635-639`.
-- O backup percorre os tenants serialmente, produz dumps, verifica sua leitura e conserva 14 dias. `scripts/backup_all.sh:5-8`, `scripts/backup_tenant.sh:4-17`.
-- A variante convencional da sombra consome esses backups. A sombra da virada produz seus próprios dumps. `bin/sombra.sh:330-344`.
-- A proteção das raias impede concorrência com o backup entre 03:40 e 04:45. `bin/trava.sh:22-50`, `app/core/esteira_vigia.py:382-390,572`.
-
-A duração viva dos demais crons e a viabilidade de uma nova grade inteira são [nao verificado].
-
-**(c) Encurtar o ensaio.**
-
-| Etapa serial existente | Local |
-|---|---|
-| Garantir banco e extrair dumps de juliani e public | `bin/sombra.sh:327-342` |
-| Recriar banco, restaurar public e juliani, verificar restauração | `bin/sombra.sh:346-389` |
-| Capturar classificação, mascarar dados e validar selo | `bin/sombra.sh:391-402` |
-| Comparar catálogo, migrations e completude, carimbar | `bin/sombra.sh:411-452` |
-| Importar lavra e derivar bloco da agenda | `bin/sombra.sh:454-475` |
-| Repor lavra e executar cada comando em sequência | `bin/sombra.sh:476-513` |
-| Consolidar resultados, carimbar e publicar captura | `bin/sombra.sh:514-542` |
-
-As consultas independentes de completude e catálogo são candidatas a paralelismo. Os dois dumps também podem ser estudados, sujeito à consistência requerida e à carga em produção. O SHA-256 já corre simultaneamente à restauração. `bin/sombra.sh:330-368,411-451`.
-
-O bloco compartilha banco e lavra, além de preservar a ordem dos encadeados. A independência entre seus comandos é [nao verificado]. `bin/sombra.sh:490-512`, `app/config/crons.py:2049-2093`.
-
-Já há medição suficiente para investigar a origem:
-
-- Duração total pelo envelope. `bin/cron_run.sh:7-13`.
-- Espera da trava. `bin/sombra_trava.sh:17-31`.
-- Segundos por comando em `resultado.tsv` e `resultado_hist/`, excluindo a reposição anterior da lavra. `bin/sombra.sh:504-524`.
-
-A distribuição dos 9.289 segundos pelas etapas é [nao verificado]. Mesmo encurtando as próximas corridas, a amostra de 17/12 permanece no P95 até sair da janela. `bin/crons_duracao.py:69-101`.
-
-**(d) Usar outra saída existente.**
-
-O incremental exige base completa do dia, mede sua duração e declara a cobertura da janela. Conserva o status anterior do ensaio. `bin/sombra.sh:194-231`.
-
-O portão por comando tocado já está registrado como alternativa, condicionado à cura de escala. Exigiria alterar a cobertura E2. `app/docs/BACKLOG.md:920`. Sua implementação em produção é [nao verificado].
-
-## 4. Depende de juiz ou arquivo em obra?
-
-| Saída | Arquivos envolvidos |
-|---|---|
-| Esperar | `app/config/crons_duracao.json`, pelo escritor existente `bin/crons_duracao.py:124-125` |
-| Mover agenda | `app/config/crons.py`, `app/docs/CRONS.md`, selo `app/core/tests/test_cron_mede_as_0405.py:16-20` |
-| Encurtar | `bin/sombra.sh` ou código dos comandos identificados pelo histórico. Arquivos específicos [nao verificado] |
-| Portão por comando | `bin/deploy.sh`, lógica de cobertura da sombra e respectivos selos |
-
-`app/config/crons.py` permanece exclusivo do Opus, conforme `CLAUDE.md:331-335` e `bin/codex_pergunta.sh:328`. `bin/deploy.sh` também permanece no residual exclusivo, conforme `bin/codex_pergunta.sh:351-358`.
-
-Há ainda a trilha B já registrada, `CRON-15-FIM-B-0512-1102`, que pretende disparar os dependentes pelo fim da sombra e exige um escritor por vez em `crons.py`. `app/docs/BACKLOG.md:888`. Seu estado atual é [nao verificado]. Se ainda estiver viva, a alteração de agenda pertence à obra dona, conforme `CLAUDE.md:273-276`.
-
-## 5. Apetite
-
-Tetos propostos, sujeitos à decisão de abertura prevista em `CLAUDE.md:277-282`.
-
-| Saída | Voltas |
-|---|---:|
-| Esperar e colher a medição | 0 de construção, 1 de conferência |
-| Mover a agenda | 2 |
-| Investigar histórico e executar uma cura de escala comprovada | 2 |
-| Portão por comando | 3, dentro da obra já registrada |
-
-Os custos efetivos dessas voltas são [nao verificado].
-
-## Decisão
-
-**Não abrir obra independente agora. Recomendo esperar a medição de 25/12 e conferir o `crons.sh check` existente.** A saída tem custo de construção zero, preserva a cobertura do ensaio e pode recuperar a agenda pela própria renovação da janela. `CLAUDE.md:270-283`, `bin/crons_duracao.py:78-101`.
-
-Ficam [nao verificado] as próximas durações, a ocorrência dos alarmes em produção, o custo de cada etapa, eventuais crons aguardando instalação e o estado atual da trilha B.
-
-_6570 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6573 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
