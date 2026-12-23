@@ -1,7 +1,48 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 18:43** · publicado em **23/12/2026 18:43** (UTC-3)
+> Ultima resposta processada: **23/12/2026 18:43** · publicado em **23/12/2026 18:44** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 18:43 · sessao e9553f0f6cc5 · ESMERIL-DA-FABRICA · leitura · origem=Code
+
+RESUMO: achado | nao abre | proximo: aplicar a saida existente e apurar os rc sem causa | onde: CLAUDE.md:270-283
+
+**1. Já faz?**
+
+| Item de x_1 | Entrega hoje |
+|---|---|
+| Jaula e insumos MUNDO | **Entrega.** Namespace, montagem somente leitura, conferência e coleta Docker externa. `bin/suite_impacto_host.sh:235-237,393-456` |
+| Montagem | **Em parte.** Caches descartáveis, staticfiles externo somente leitura. `bin/arvore_do_push.sh:50-81` |
+| Fotografia e cópia | **Em parte.** Archive por SHA e revalidação da candidata. Ruff ainda monta a WT gravável e usa `latest`. `bin/arvore_do_push.sh:94-99`; `bin/suite.sh:144-172`; `bin/volta_intermediaria.sh:61-64` |
+| Seleção e precedência | **Entrega.** Escopo de host, seleção conservadora e precedência do vermelho. `bin/suite_impacto.py:199-217,289-324`; `bin/volta_intermediaria.sh:88-103` |
+| Trava | **Em parte.** Reserva do banco compartilhado, com descritor herdado pelos filhos. `bin/trava_teste.sh:265-338` |
+| Pista por peso | **Entrega.** Admissão por núcleos, cópia e banco próprios por job. `bin/pista.sh:146-186`; `bin/pista_roda.sh:53-116` |
+| Identidade e recuperação integral da tentativa | **Não entrega.** Há marcador de fim local. A garantia de recuperação integral permanece [nao verificado]. `bin/volta_intermediaria.sh:105-110` |
+
+**2. Quanto afeta?**
+
+Contagem de `x_4_voltas_7dias.txt:1–fim`:
+
+- **63 recibos rc71** sem causa específica. Outro rc71 declara cancelamento pela ordem viva.
+- **4 impedimentos por Docker ausente na jaula**, registrados como rc75. `x_4_voltas_7dias.txt:24-25,71-72`.
+- **4 rodadas divididas**, expressamente excluídas da contagem de voltas. Três atingiram o teto do censo (420 s), uma o de vagas Codex (300 s). Todas tiveram recibo verde posterior. [nao verificado]
+- **7 rc9** de lançador sem veredito. Causa [nao verificado].
+
+Quantidade de tentativas únicas, minutos de ambiente, interferência e redução frente aos 341 minutos [nao verificado].
+
+**3. Cabe em saída existente?**
+
+Sim. Docker já é tratado pela coleta externa. Os timeouts têm diagnóstico próprio e a execução exclusiva da VM voltou a vigorar. `bin/suite_impacto_host.sh:16-67,393-448`; `app/docs/CORTES.md:433,1411-1420`.
+
+Há um ajuste localizado possível na estimativa de fila de `bin/suite.sh:501-547`, que ainda conta vagas de dois jobs, embora a pista informe peso em `bin/pista.sh:309-315`. Sua relação com os rc71 observados [nao verificado].
+
+**4. Depende de obra viva?**
+
+Cancelamento coordenado, retomada com nova identidade, recuperação após morte do supervisor e medição por tentativa dependiam do registro e do orquestrador. `x_1_contrato.md`, §2.3 e §2.6; `app/docs/CORTES.md:830-851`. O registro apresentou verde falso nas interrupções. `x_2_medida_registro.txt:3,5,7`.
+
+**5. Apetite**
+
+**Zero voltas de construção nova.** O saldo comprovado cabe nas portas existentes. O benefício de outra fatia de isolamento [nao verificado]. `CLAUDE.md:270-283`.
 
 ## 23/12 18:43 · sessao c4484e25b0c2 · - · - · origem=Ronald (tmux)
 
@@ -1237,222 +1278,4 @@ A fotografia precisa distinguir colaboradores processados, linhas mensais e linh
 
 As citações e o contrato detalhado foram enviados ao agente principal. Nenhuma alteração de arquivo foi realizada.
 
-## 23/12 16:25 · sessao 3dd2b53a5fe1 · O121 · leitura · origem=Code
-
-RESUMO: achado | proximo: rodar sonda no tenant | onde: app/docs/CORTES.md:548
-
-**x_1:** 11 pessoas na competência 11 e 16 na 12. O critério `valores_do_gravado != None` comprova existência do mensal, inclusive se todos os valores estiverem zerados. (Anexo `x_1_medida.txt:2-3`, `app/ponto/portas/regen_exportada.py:77-84`.)
-
-### 1. Saída do universo
-
-| Caminho | Resultado |
-|---|---|
-| Desligamento anterior à janela | Exclusão legítima. `app/ponto/services/fechamento.py:557-573` |
-| Desligado com demissão nula | Exclusão legada. Legitimidade do cadastro [nao verificado]. `app/ponto/services/fechamento.py:540` |
-| Vínculo encerrado | Isoladamente, permanece no universo. `app/colaboradores/services/vinculo.py:917-942` |
-| Empresa trocada ou corte alterado | Pode alterar a elegibilidade do desligado pela janela da empresa atual. `app/ponto/services/fechamento.py:561-572` |
-| Cadastro apagado | O mensal protege o colaborador contra exclusão (`PROTECT`). `app/ponto/models.py:410-412` |
-
-Demissão dentro ou depois da janela mantém a pessoa no universo. Motivo histórico de cada ID [nao verificado]. `app/ponto/services/fechamento.py:561-573`.
-
-### 2. TXT
-
-**Quem permanece fora do universo fica fora do TXT efetivamente gerado.**
-
-- Tela → prévia → `dias_que_seguram` → `classificar_export` sobre o gravado. `app/templates/folha/exportar.html:30`, `app/folha/views.py:339-376`, `app/folha/fora_da_folha.py:151`.
-- POST → `gerar_dominio_txt` → `recalcular_fechamento_mes(somente_leitura=True)` → `classificar_export` → `montar_linhas_export` → `validar_layout_dominio` → `conteudo_do_txt` → `ExportacaoDominio.registrar` → download. `app/folha/urls.py:21`, `app/folha/views.py:201-319`.
-- Existem guardas de autorização, integração, prontidão da porta, existência de mensal, linhas emitíveis e layout. Há aviso de reexportação e retenções. Guarda específica para x_1 [nao verificado]. `app/folha/views.py:127-196,262-319`.
-- A prévia pode identificar demissões anteriores ou dentro da janela como `rescisao_modulo_proprio`. `app/folha/export.py:54-61,987-992`.
-
-### 3. Relavratura e consumidores
-
-O valor fica parado enquanto a pessoa estiver fora. O escritor restringe inclusive chamadas individuais pelo universo. Batidas e alterações de células podem disparar relavratura. Justificativas também podem invalidar o carimbo. `app/ponto/services/fechamento.py:758-762,2357-2365`, `app/ponto/registro_batida.py:276-285`, `app/ponto/portas/celula.py:596-606`, `app/ponto/services/justificativa.py:452-456`.
-
-O escritor canônico é `recalcular_fechamento_mes`. Existem também restauração e operações de carimbo. `app/ponto/services/fechamento.py:1423,1646-1698,1765-1776`.
-
-Leitores adicionais encontrados incluem:
-
-- Saldo de rescisão. `app/folha/services/rescisao.py:71-86`.
-- Relatórios de horas e inconsistências. `app/relatorios/views.py:76,147`.
-- Detalhe 360, inteligência e ranking HE. `app/colaboradores/services/detalhe.py:115`, `app/inteligencia/resumo.py:36`, `app/folha/services/ranking_he.py:111`.
-- Comparação do cartão e retrato de dias pagos. `app/relatorios/cartao_pela_celula.py:241`, `app/ponto/services/dia_pago.py:532`.
-
-### 4. Lei viva
-
-**Existe corte expresso:** desligado com demissão anterior à janela deve ter a linha aposentada, com `status=encerrado` e `derivado_em=NULL`. `app/docs/CORTES.md:548`.
-
-A implementação ainda apresenta somente os status aberto, aprovado e exportado. `app/ponto/models.py:403-415`.
-
-Para outras causas de exclusão, **lei falta** [nao verificado]. Candidatas lidas: L-113 (`app/docs/LEIS.md:160-161`), O50 (`app/docs/CORTES.md:939-944`) e O121 (`app/docs/CORTES.md:996-1005`).
-
-### 5. Saídas existentes
-
-- **Pago × devido:** comando avulso para competência entregue. Ausência de cálculo cai em `sem_devido`, imprime o motivo e fica sem pauta gravada. `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:111-141,163-172`.
-- **Tela de fechamento:** omite x_1 pelo próprio universo. `app/ponto/views.py:1141-1165`.
-- **Vigia de projeções vencidas:** alcança o resíduo se `derivado_em=NULL`. `app/ponto/services/fechamento.py:2188-2241`.
-- **Porta pré-TXT:** mede gravado/lavratura inclusive de pessoas excluídas do TXT, mas essas divergências ficam fora do contador bloqueante. `app/folha/porta_export.py:719-752`.
-
-Cobertura dos IDs pelas listas ao DP e execução efetiva dessas verificações [nao verificado].
-
-### 6. Sonda
-
-Executar no shell já posicionado no tenant. `None` representa ausência de apuração. Os minutos usam o mapeamento vigente das rubricas, com a falta integral convertida de `horas_falta`, pois o TXT a emite em dias. `app/folha/export.py:388-475,825-859,1156-1163`, `app/ponto/models.py:432`.
-
-Tempo efetivo [nao verificado]. A sonda tem limite de execução de 150 segundos e timeout SQL.
-
-```python
-import signal
-import traceback
-from django.db import connection, transaction
-
-from colaboradores.models import Colaborador
-from colaboradores.services.desligamento import esta_desligado
-from ponto.models import FechamentoMensal
-from ponto.janelas import janela_fechamento
-from ponto.services.fechamento import (
-    universo_da_competencia,
-    recalcular_fechamento_mes,
-)
-from folha.export import (
-    competencia_entregue,
-    classificar_export,
-    montar_linhas_export,
-    eventos_do_fechamento_da_competencia,
-    _rubricas_map,
-)
-
-IDS = {
-    11: [41, 510, 667, 746, 832, 929, 939, 946, 951, 963, 997],
-    12: [270, 292, 518, 569, 638, 723, 746, 909, 921, 946,
-         951, 963, 967, 1022, 1023, 1033],
-}
-ANO = 2026
-
-
-class PrazoSonda(BaseException):
-    pass
-
-
-def timeout(*_):
-    raise PrazoSonda()
-
-
-def minutos(fechamento, rubricas):
-    if fechamento is None:
-        return None
-    eventos = eventos_do_fechamento_da_competencia(fechamento)
-    eventos = list(eventos) + [('falta_diurna', fechamento.horas_falta)]
-    totais = {}
-    for evento, horas in eventos:
-        rubrica = rubricas.get(evento)
-        codigo = rubrica.codigo_fopag.zfill(4) if rubrica else (
-            'sem_rubrica/' + evento
-        )
-        totais[codigo] = totais.get(codigo, 0) + float(horas or 0) * 60
-    return {k: round(v, 2) for k, v in totais.items()}
-
-
-def sonda():
-    if connection.schema_name == 'public' or connection.in_atomic_block:
-        raise RuntimeError('Exige schema tenant e transacao propria')
-
-    with transaction.atomic():
-        with connection.cursor() as cursor:
-            cursor.execute("SET TRANSACTION READ ONLY")
-            cursor.execute("SET LOCAL statement_timeout = '12s'")
-
-        for mes, ids in IDS.items():
-            pessoas = Colaborador.objects.filter(
-                pk__in=ids
-            ).select_related('empresa').in_bulk()
-
-            gravados = {
-                f.colaborador_id: f
-                for f in FechamentoMensal.objects.filter(
-                    mes=mes, ano=ANO, colaborador_id__in=ids
-                ).select_related('colaborador__empresa')
-            }
-
-            dentro = set(universo_da_competencia(mes, ANO).filter(
-                pk__in=ids
-            ).values_list('pk', flat=True))
-
-            opcoes = dict(
-                colaborador_ids=ids, somente_leitura=True,
-                retornar_objeto=True, propagar_falha=True,
-            )
-
-            devido = recalcular_fechamento_mes(
-                mes, ANO, calcular_devido=True, **opcoes
-            )
-            lido_txt = recalcular_fechamento_mes(mes, ANO, **opcoes)
-
-            for cid in ids:
-                c = pessoas[cid]
-                emp = c.empresa
-                g = gravados.get(cid)
-                inicio, _ = janela_fechamento(mes, ANO, emp)
-
-                if cid in dentro:
-                    motivo = 'no_universo_hoje'
-                elif esta_desligado(c) and c.data_demissao is None:
-                    motivo = 'desligado:data_demissao_nula'
-                elif esta_desligado(c) and c.data_demissao < inicio:
-                    motivo = 'desligado:data_demissao_antes_inicio'
-                else:
-                    motivo = '[nao verificado]'
-
-                f = lido_txt.get(cid)
-                fechs = [f] if f is not None else []
-                abertos = {}
-                if g is not None and g.status in ('aberto', 'aprovado'):
-                    abertos[cid] = g.turnos_abertos
-
-                itens = classificar_export(
-                    emp, mes, ANO, fechamentos=fechs,
-                    abertos_gravados=abertos,
-                )
-                linhas, entra = montar_linhas_export(
-                    emp, mes, ANO, itens=itens, fechamentos=fechs,
-                )
-                rubricas = _rubricas_map(emp)
-
-                print(dict(
-                    comp=mes,
-                    id=cid,
-                    motivo=motivo,
-                    empresa_exportada='sim' if competencia_entregue(
-                        emp.pk, mes, ANO
-                    ) else 'nao',
-                    minutos_gravados=minutos(g, rubricas),
-                    minutos_hoje=minutos(devido.get(cid), rubricas),
-                    elegivel_txt=cid in entra,
-                    incluido_txt=bool(linhas),
-                ), flush=True)
-
-        transaction.set_rollback(True)
-
-
-anterior = signal.signal(signal.SIGALRM, timeout)
-signal.alarm(150)
-
-try:
-    sonda()
-except BaseException as erro:
-    atual = erro
-    while atual is not None:
-        for quadro in traceback.extract_tb(atual.__traceback__):
-            print('ERRO', type(atual).__name__,
-                  quadro.filename, quadro.lineno, flush=True)
-        atual = atual.__cause__
-    raise SystemExit(1) from None
-finally:
-    signal.alarm(0)
-    signal.signal(signal.SIGALRM, anterior)
-
-print("FIM OK")
-```
-
-Limitação da função real: existem capturas internas na montagem da grade que convertem exceções em campos nulos, mesmo com `propagar_falha=True`. Para os IDs que continuarem fora do universo, esse laço sequer executa. `app/ponto/services/fechamento.py:758-762,1359-1378`.
-
-_6890 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6891 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
