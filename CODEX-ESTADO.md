@@ -1,7 +1,298 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 01:29** · publicado em **23/12/2026 01:29** (UTC-3)
+> Ultima resposta processada: **23/12/2026 01:32** · publicado em **23/12/2026 01:32** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 01:32 · sessao 77b05bcbd1f8 · CRON-NAO-CABE-SOMBRA-155-MIN · leitura · origem=Code
+
+RESUMO: achado | proximo: leitura e decisao do Ronald | onde: app/docs/BACKLOG.md:890
+
+**OBRA CRON-NAO-CABE-SOMBRA-155-MIN — ENSAIO-MEDE-ANTES-2312-0145**
+
+O crescimento persiste. Entre 05 e 22/12, o ensaio cresceu **127,4 s/dia**, dos quais **116,8 s/dia** vieram dos comandos do bloco. Há nove pousos com espera mensurável, somando **781 minutos e 8 segundos**, além dos casos incompletos e das recusas de deploy. Fontes `app/logs/placar.jsonl`, `logs/sombra/resultado_hist` e `logs/deploy/historico.log` (x_1, x_2, x_4).
+
+Leitura compatível com o escopo do aval e com `CLAUDE.md:31-32,159,326-332` e `app/docs/CORTES.md:604`. Os números de linha originais dos logs de produção e a conferência do hash por Git estão [nao verificado]. As referências aos logs abaixo usam os arquivos de origem identificados pelos anexos.
+
+## (1) Onde está o tempo
+
+### Tempo por etapa
+
+A série cobre 27/11 a 22/12. Há 23 noites com decomposição coerente da corrida inteira. A corrida de 23/12 fornece horários intermediários por `mtime` (x_1 e x_3).
+
+| Parte | Noites com registro | Menor / mediana / maior (s) | Fonte e alcance |
+|---|---:|---:|---|
+| Espera da trava | 26 | 0 / 0 / 1800 | `logs/sombra_espera.jsonl`. Somente corridas inteiras coerentes 0 / 0 / 635. `bin/sombra_trava.sh:27-35` |
+| Dump | 1 | 11 / 11 / 11 | Intervalo da largada ao fim dos dois dumps, incluindo inicialização. `logs/sombra/dumps/{juliani,public}_agora.dump`, x_3. `bin/sombra.sh:327-336` |
+| Restauração | 1, parcial | sem registro isolado | `logs/sombra/restore_public.log` e `restore_juliani.log`. Este último está vazio. Falta horário de conclusão efetiva do restore. `bin/sombra.sh:347-379` |
+| Máscara 1 | 1, parcial | sem registro isolado | `logs/sombra/mascara.log`. Restauração, captura e máscara 1 juntas ocuparam 28 s em 23/12. Falta a fronteira entre as etapas. `bin/sombra.sh:350-393` |
+| Máscara 2 | 24 | 261 / 305 / 384 | `logs/sombra.log`, linha `MASCARA2`. Nas 23 corridas coerentes, 261 / 308 / 384. `bin/sombra_mascara_pessoal.py:14,66` |
+| Selo pessoal | 1 | 83 / 83 / 83 | Intervalo entre os arquivos de máscara 2 e selo de 23/12. `logs/sombra/selo_pessoal.log`. `bin/sombra.sh:397-402` |
+| Divergência e lavra | 1, conjunta | 7 / 7 / 7 | Intervalo entre selo e `bloco.txt`, incluindo carimbo intermediário e preparação do bloco. `bin/sombra.sh:417-431,465-473` |
+| Reposição da lavra antes de cada comando | 0 | sem registro | Falta tempo de início e fim de cada reposição. `_repor_lavra.log` é sobrescrito e o cronômetro começa depois da reposição. `bin/sombra.sh:504-511` |
+| Bloco, soma dos comandos | 26 | 5095 / 6983 / 9113 | `logs/sombra/resultado_hist`. Nas 23 corridas coerentes, 5095 / 7098 / 8286. `bin/sombra.sh:506-524` |
+| Resto conjunto | 23 | 186 / 223 / 324 | Diferença entre duração, trava, máscara 2 e soma dos comandos, conforme x_1. |
+
+Embora a máscara 2 tenha registro regular, x_1 traz a lista vazia em 04 e 07/12. A duração individual dessas duas noites está [nao verificado].
+
+### A corrida de 23/12
+
+| Fronteira registrada | Hora | Intervalo desde a anterior |
+|---|---:|---:|
+| Largada | 00:13:01 | |
+| Dumps concluídos | 00:13:12 | 11 s |
+| Restore + captura + máscara 1 concluídos | 00:13:40 | 28 s |
+| Máscara 2 concluída | 00:18:59 | 319 s |
+| Selo pessoal concluído | 00:20:22 | 83 s |
+| Arquivo `lavra_prod.json` | 00:20:26 | 4 s |
+| Arquivo `bloco.txt` | 00:20:29 | 3 s |
+
+Fonte de todas as fronteiras `logs/sombra/`, arquivos de x_3. Ordem efetiva em `bin/sombra.sh:327-431,465-473`. Os intervalos por `mtime` incluem trabalho entre as respectivas etapas.
+
+A corrida ainda estava em andamento no momento do raspado. Seu tempo completo e a duração isolada das reposições estão [nao verificado].
+
+O bloco contém 82 linhas, das quais `pipeline_placar` é pulado. O código executa a reposição para os demais comandos antes de medir sua duração (`bin/sombra.sh:125,481-485,504-511`).
+
+### Os 12 comandos mais pesados
+
+Agrupamento por nome do comando, somando todas as execuções, empresas e opções da mesma noite. Medianas de 13 a 22/12. Participação calculada sobre a mediana do bloco, 7677 s.
+
+| Comando | Mediana (s) | Parte do bloco |
+|---|---:|---:|
+| `lavrar_he_pendente` | 1588 | 20,69% |
+| `processar_cartorio` | 941 | 12,26% |
+| `lavrar_cxr_do_motor` | 896 | 11,67% |
+| `selo_leitores_no_mesmo_numero` | 624 | 8,13% |
+| `esmeril_espelho` | 500 | 6,51% |
+| `auditar_invariantes_chamados` | 487,5 | 6,35% |
+| `vigiar_fio_morto` | 338,5 | 4,41% |
+| `supra_juiz` | 269,5 | 3,51% |
+| `calcular_scores` | 215 | 2,80% |
+| `reconciliar_grade` | 200,5 | 2,61% |
+| `mapa_divergencia` | 188 | 2,45% |
+| `pre_fechamento` | 111,5 | 1,45% |
+| **Soma das medianas** | **6359,5** | **82,84%** |
+
+Fonte de toda a tabela `logs/sombra/resultado_hist` (x_1 e x_2).
+
+## (2) Cresce ou não
+
+### Série noite a noite
+
+Valores em segundos. Resto = duração − trava − máscara 2 − bloco.
+
+| Noite | Duração | Trava | Máscara 2 | Bloco | Resto | Situação |
+|---|---:|---:|---:|---:|---:|---|
+| 04/12 00:40 | 3570 | 0 | — | 6161* | −2591* | Excluída |
+| 04/12 01:47 | 6716 | 0 | — | 6161* | 555* | Excluída da decomposição |
+| 04/12 04:11 | 1800 | 1800 | — | 6161* | −6161* | Trava negada |
+| 05/12 | 6043 | 0 | 293 | 5527 | 223 | Completa |
+| 06/12 | 6809 | 0 | 286 | 6312 | 211 | Completa |
+| 07/12 | 1800 | 1800 | — | 9113* | −9113* | Trava negada |
+| 08/12 | 7197 | 0 | 294 | 6703 | 200 | Completa |
+| 09/12 | 7167 | 0 | 301 | 6668 | 198 | Completa |
+| 10/12 | 7613 | 0 | 300 | 7098 | 215 | Completa |
+| 11/12 | 7991 | 0 | 310 | 7439 | 242 | Completa |
+| 12/12 | 7369 | 0 | 302 | 6868 | 199 | Completa |
+| 13/12 | 7938 | 0 | 327 | 7336 | 275 | Completa |
+| 14/12 | 7732 | 0 | 308 | 7194 | 230 | Completa |
+| 15/12 | 7748 | 0 | 313 | 7209 | 226 | Completa |
+| 16/12 | 7740 | 0 | 312 | 7214 | 214 | Completa |
+| 17/12 | 9289 | 635 | 384 | 7964 | 306 | Completa |
+| 18/12 | 8171 | 0 | 314 | 7648 | 209 | Completa |
+| 19/12 | 8330 | 0 | 316 | 7791 | 223 | Completa |
+| 20/12 | 8320 | 44 | 322 | 7706 | 248 | Completa |
+| 21/12 | 8906 | 0 | 350 | 8286 | 270 | Completa |
+| 22/12 | 8461 | 0 | 329 | 7899 | 233 | Completa |
+| 23/12 | [nao verificado] | [nao verificado] | 319¹ | [nao verificado] | [nao verificado] | Em curso |
+
+Fontes de todas as linhas `app/logs/placar.jsonl`, `logs/sombra_espera.jsonl`, `logs/sombra.log`, `logs/sombra/resultado_hist` (x_1); ¹ intervalo por `mtime`, x_3.
+
+**Exclusões da série de crescimento**
+
+- **03/12:** duração 6071 s, máscara 288 s e bloco diário 6410 s. Resto impossível de −627 s. A associação entre o bloco diário e aquele envelope está [nao verificado].
+- **04/12:** três envelopes, uma única cópia diária de 6161 s do bloco. O envelope de 6716 s é compatível com uma execução inteira, mas a decomposição individual está [nao verificado].
+- **07/12:** o cron termina com exit 1 após 1800 s de trava negada. Os 9113 s do histórico pertencem a outra execução cuja duração inteira está [nao verificado].
+
+O histórico é gravado por dia, no mesmo nome de arquivo a cada corrida (`bin/sombra.sh:521-524`). Fontes das exclusões `app/logs/placar.jsonl` e `logs/sombra/resultado_hist` (x_1).
+
+### Crescimento diário
+
+Regressão linear por dia civil nas 17 noites completas de 05 a 22/12, excluindo 07/12.
+
+| Parte | Crescimento (s/dia) |
+|---|---:|
+| Duração inteira | **+127,40** |
+| Duração descontada a trava | **+122,29** |
+| Bloco | **+116,84** |
+| Máscara 2 | +2,99 |
+| Resto | +2,46 |
+| Trava | +5,11 |
+
+Mesmo excluindo os picos de 17 e 21/12, a duração cresce **112,50 s/dia** e o bloco **108,28 s/dia**. Entre os extremos 05 e 22/12, o aumento do bloco é de 2372 s, equivalente a 139,53 s/dia. Fonte `app/logs/placar.jsonl` e `logs/sombra/resultado_hist` (x_1).
+
+| Medianas | 05–12/12 | 15–22/12 | Diferença |
+|---|---:|---:|---:|
+| Duração | 7197 | 8325 | +1128 s |
+| Duração sem trava | 7197 | 8303 | +1106 s |
+| Bloco | 6703 | 7748,5 | +1045,5 s |
+| Máscara 2 | 300 | 319 | +19 s |
+| Resto | 211 | 229,5 | +18,5 s |
+
+Fonte `app/logs/placar.jsonl`, `logs/sombra.log`, `logs/sombra/resultado_hist` (x_1).
+
+### Comparação por comando e dos dois picos
+
+Todos os números das próximas tabelas vêm de `logs/sombra/resultado_hist` (x_2). A identificação usa o comando, independentemente da mudança de horário de 13/12. A comparação das medianas usa sete noites no primeiro período e oito no segundo.
+
+| Comando | Mediana 05–12 → 15–22 | 16 / **17** / 18 | 20 / **21** / 22 |
+|---|---:|---:|---:|
+| lavrar_he_pendente | 1496 → 1605 | 1554 / 1688 / 1656 | 1648 / 1471 / 1384 |
+| processar_cartorio | 846 → 959,5 | 927 / 1020 / 924 | 973 / 2217 / 964 |
+| lavrar_cxr_do_motor | 835 → 905,5 | 875 / 970 / 957 | 936 / 505 / 813 |
+| selo_leitores_no_mesmo_numero | 671 → 612 | 619 / 639 / 605 | 549 / 579 / 1395 |
+| esmeril_espelho | 414 → 506 | 460 / 511 / 512 | 517 / 531 / 499 |
+| auditar_invariantes_chamados | 416 → 506 | 453 / 529 / 525 | 499 / 513 / 469 |
+| vigiar_fio_morto | 319 → 342,5 | 332 / 377 / 349 | 373 / 271 / 293 |
+| supra_juiz | 219 → 272 | 266 / 295 / 278 | 278 / 258 / 250 |
+| calcular_scores | 203 → 215 | 224 / 236 / 213 | 207 / 57 / 235 |
+| reconciliar_grade | 177 → 204,5 | 188 / 204 / 197 | 228 / 238 / 239 |
+| mapa_divergencia | 114 → 191,5 | 163 / 187 / 189 | 213 / 248 / 207 |
+| pre_fechamento | 85 → 117 | 108 / 115 / 107 | 120 / 120 / 119 |
+| termometro_regua | 92 → 105 | 102 / 116 / 103 | 104 / 107 / 106 |
+| lavrar_retrato_folha | 88 → 94 | 91 / 109 / 97 | 99 / 67 / 68 |
+| recusar_ponta_pequena | 48 → 77 | 64 / 76 / 76 | 82 / 78 / 86 |
+| tripwire_tipo_batida | 48 → 63,5 | 61 / 65 / 64 | 63 / 64 / 60 |
+| flip_automatico | 40 → 65 | 56 / 68 / 78 | 63 / 6 / 37 |
+| vigia_plantio_overnight | 62 → 52 | 54 / 62 / 55 | 49 / 46 / 44 |
+| vigiar_carimbo_sem_registro | 49 → 53 | 51 / 56 / 54 | 56 / 52 / 49 |
+| disparar_perguntas_competencia | 41 → 54,5 | 52 / 63 / 57 | 66 / 21 / 18 |
+| censo_fase_12x36 | 35 → 50,5 | 49 / 38 / 52 | 39 / 59 / 62 |
+| reavaliar_ausencias_feriado | 37 → 45,5 | 41 / 45 / 43 | 49 / 50 / 46 |
+| detectar_par_relampago | 40 → 43 | 41 / 46 / 43 | 43 / 47 / 47 |
+| apurar_furos_diarios | 29 → 36,5 | 31 / 42 / 36 | 39 / 31 / 31 |
+| gerar_celulas | 33 → 30,5 | 31 / 34 / 28 | 29 / 260 / 42 |
+| marcar_foto_ausente_retro | 12 → 36 | 18 / 31 / 29 | 64 / 56 / 41 |
+| lavrar_previsto_cego | 5 → 29 | 27 / 29 / 29 | 30 / 33 / 28 |
+| lavrar_teto_do_dia | 25 → 28 | 26 / 28 / 28 | 29 / 28 / 26 |
+| lavrar_furo_sem_canal | 38 → 28,5 | 27 / 30 / 32 | 34 / 2 / 6 |
+| fechar_becos_disputa | 23 → 26 | 23 / 26 / 29 | 26 / 29 / 26 |
+| verificar_nucleo | 22 → 24,5 | 24 / 30 / 25 | 25 / 29 / 23 |
+| calcular_metricas | 19 → 20,5 | 21 / 25 / 19 | 23 / 22 / 20 |
+| vigia_b5_ausencia | 18 → 20 | 19 / 20 / 21 | 19 / 21 / 21 |
+| vigiar_txt_dominio | 18 → 18 | 18 / 22 / 18 | 17 / 17 / 18 |
+| vigiar_pausa_export | 13 → 14,5 | 15 / 15 / 14 | 15 / 14 / 13 |
+| vigia_pareador_celula | 8 → 11 | 10 / 11 / 11 | 12 / 13 / 5 |
+| tripwire_celulas | 13 → 9,5 | 10 / 11 / 9 | 8 / 23 / 21 |
+| vigiar_ausencia_x_veredito | 8 → 9,5 | 9 / 10 / 9 | 10 / 11 / 10 |
+| lavrar_deslogados | 6 → 6 | 5 / 7 / 6 | 6 / 8 / 6 |
+| reconciliar_geofence | 4 → 6 | 5 / 7 / 3 | 6 / 6 / 6 |
+| detectar_intervalo_ausente | 4 → 5 | 4 / 5 / 5 | 4 / 6 / 5 |
+| detectar_cluster_espurio | 4 → 4,5 | 5 / 4 / 5 | 4 / 4 / 5 |
+| reconciliar_perguntas_orfas | 4 → 4,5 | 4 / 5 / 5 | 4 / 6 / 4 |
+| alertar_disputas_pendentes | 3 → 3,5 | 3 / 3 / 4 | 3 / 4 / 4 |
+| lavrar_jornada_lixo | 3 → 3 | 3 / 3 / 3 | 3 / 5 / 4 |
+| lavrar_foto_folgas | 3 → 3 | 3 / 4 / 3 | 3 / 3 / 3 |
+| alertar_ferias_vencendo | 3 → 3 | 2 / 3 / 3 | 3 / 4 / 3 |
+| alertar_retornos | 3 → 3 | 2 / 3 / 3 | 3 / 3 / 2 |
+| escalonar_documentos_ausencia | 2 → 3 | 3 / 4 / 5 | 3 / 4 / 3 |
+| health_crawl | 2 → 2 | 2 / 3 / 2 | 2 / 2 / 3 |
+| vigia_entrada_faltante | 2 → 2 | 2 / 2 / 2 | 2 / 3 / 2 |
+| lavrar_fase_conflitante | 2 → 2 | 2 / 3 / 2 | 3 / 2 / 2 |
+| lavrar_vigencia_impossivel | 2 → 2 | 2 / 2 / 2 | 3 / 3 / 2 |
+| tripwire_status_ferias | 2 → 2 | 2 / 2 / 1 | 2 / 2 / 2 |
+| lavrar_vigencia_sem_trilha | 2 → 2 | 2 / 2 / 2 | 1 / 2 / 2 |
+| vigiar_retido_calado | 2 → 2 | 2 / 2 / 2 | 1 / 2 / 2 |
+| alertar_justificativas_sla | 2 → 2 | 2 / 2 / 2 | 2 / 3 / 2 |
+| tripwire_situacao_afastado | 2 → 2 | 1 / 3 / 2 | 1 / 2 / 2 |
+| pautas_de_ferias | 2 → 2 | 2 / 2 / 2 | 2 / 2 / 2 |
+| sincronizar_status_ferias | 2 → 2 | 2 / 2 / 1 | 1 / 2 / 2 |
+| reverter_situacao_afastado | 1 → 2 | 2 / 2 / 2 | 2 / 2 / 2 |
+| silenciar_chamados_isentos | 2 → 2 | 2 / 2 / 2 | 1 / 2 / 2 |
+| suporte_hasner | 2 → 2 | 2 / 2 / 2 | 2 / 2 / 1 |
+| pautas_do_esmeril | 2 → 1,5 | 2 / 1 / 2 | 1 / 2 / 2 |
+| reconciliar_vinculo | 2 → 2 | 2 / 2 / 1 | 1 / 3 / 1 |
+| tripwire_vinculo_orfao | 2 → 1 | 2 / 2 / 2 | 1 / 1 / 1 |
+| efetivar_desligamentos_agendados | 1 → 1,5 | 1 / 2 / 1 | 2 / 2 / 1 |
+| pipeline_placar | 0 → 0 | 0 / 0 / 0 | 0 / 0 / 0 |
+
+Desdobramento dos comandos repetidos, preservando seus argumentos (mesma fonte).
+
+| Variante | Medianas | 16 / 17 / 18 | 20 / 21 / 22 |
+|---|---:|---:|---:|
+| processar_cartorio emp. 2 | 688 → 775 | 746 / 801 / 744 | 778 / 1733 / 784 |
+| processar_cartorio emp. 3 | 135 → 152 | 150 / 180 / 150 | 163 / 405 / 151 |
+| processar_cartorio emp. 4 | 27 → 30,5 | 31 / 39 / 30 | 32 / 79 / 29 |
+| supra_juiz emp. 2 encerrada | 53 → 66 | 63 / 70 / 66 | 66 / 75 / 68 |
+| supra_juiz emp. 2 alarme | 57 → 68,5 | 68 / 75 / 73 | 69 / 58 / 57 |
+| supra_juiz emp. 2 executar | 52 → 67,5 | 67 / 75 / 68 | 71 / 57 / 60 |
+| supra_juiz emp. 3 encerrada | 14 → 18 | 18 / 19 / 18 | 18 / 20 / 18 |
+| supra_juiz emp. 3 alarme | 14 → 18 | 17 / 21 / 18 | 18 / 16 / 16 |
+| supra_juiz emp. 3 executar | 13 → 18,5 | 18 / 19 / 20 | 20 / 18 / 17 |
+| supra_juiz emp. 4 encerrada | 4 → 5 | 5 / 5 / 5 | 5 / 5 / 4 |
+| supra_juiz emp. 4 alarme | 5 → 5 | 5 / 6 / 5 | 5 / 4 / 5 |
+| supra_juiz emp. 4 executar | 4 → 5 | 5 / 5 / 5 | 6 / 5 / 5 |
+| reavaliar_ausencias_feriado emp. 2 | 28 → 34 | 31 / 33 / 33 | 38 / 37 / 35 |
+| reavaliar_ausencias_feriado emp. 3 | 7 → 8 | 7 / 9 / 8 | 8 / 9 / 8 |
+| reavaliar_ausencias_feriado emp. 4 | 2 → 3 | 3 / 3 / 2 | 3 / 4 / 3 |
+| reconciliar_geofence emp. 2 | 2 → 2 | 2 / 3 / 1 | 2 / 2 / 2 |
+| reconciliar_geofence emp. 3 | 1 → 2 | 1 / 2 / 1 | 2 / 2 / 2 |
+| reconciliar_geofence emp. 4 | 1 → 2 | 2 / 2 / 1 | 2 / 2 / 2 |
+
+### 17/12 — ponto fora sobre tendência de crescimento
+
+| Parte | 16/12 | 17/12 | 18/12 |
+|---|---:|---:|---:|
+| Duração | 7740 | 9289 | 8171 |
+| Trava | 0 | **635** | 0 |
+| Duração sem trava | 7740 | **8654** | 8171 |
+| Bloco | 7214 | 7964 | 7648 |
+| Máscara 2 | 312 | 384 | 314 |
+| Resto | 214 | 306 | 209 |
+
+A trava explica 635 s dos 1333,5 s de excesso em relação à média das duas noites vizinhas, aproximadamente 48%. Descontada a trava, ainda há 698,5 s de excesso, dos quais 533 s no bloco. A elevação aparece em vários comandos, especialmente HE, CXR, cartório, auditoria e vigiar fio morto. A causa operacional dessa lentidão simultânea está [nao verificado]. Fonte `app/logs/placar.jsonl`, `logs/sombra_espera.jsonl` e `logs/sombra/resultado_hist` (x_1 e x_2).
+
+### 21/12 — segundo ponto fora, de composição diferente
+
+| Parte | 20/12 | 21/12 | 22/12 |
+|---|---:|---:|---:|
+| Duração | 8320 | 8906 | 8461 |
+| Trava | 44 | **0** | 0 |
+| Duração sem trava | 8276 | **8906** | 8461 |
+| Bloco | 7706 | 8286 | 7899 |
+| Máscara 2 | 322 | 350 | 329 |
+| Resto | 248 | 270 | 233 |
+
+O cartório somado passa de 973 para 2217 s e volta a 964 s. `gerar_celulas` passa de 29 para 260 s e volta a 42 s. Parte do pico é compensada pela redução de CXR e scores. Também há um pico próprio de `selo_leitores_no_mesmo_numero` em 22/12, com 1395 s. A causa concreta de cada oscilação está [nao verificado]. Fonte `logs/sombra/resultado_hist` (x_2).
+
+Portanto, **17 e 21/12 são picos locais dentro de uma série crescente**. O crescimento de 108,28 s/dia do bloco persiste quando ambos são retirados do cálculo (x_1).
+
+### O que os comandos crescentes percorrem na cópia
+
+Há 40 executáveis cuja mediana aumentou. As diferenças de 0,5 a 3 s devem ser lidas na resolução inteira do cronômetro (`bin/sombra.sh:506-511`, x_2).
+
+Um caminho comum merece atenção. `turnos_do_colab` e `dia_das_batidas` apresentam resultados por janela, mas o carregador consulta o histórico apurável dos colaboradores, sem limite inferior de data. Quando recebe `ate`, aplica limite superior. Isso está explícito em `app/ponto/turnos.py:1864-1885,3041-3067,3154-3199`.
+
+| Comando crescente | Alcance observado no código |
+|---|---|
+| `lavrar_he_pendente` | Competência atual e anterior ainda não entregue. O espelho pode ampliar a leitura até o piso visual, além de usar o juiz histórico. `app/ponto/services/he_pendente_lavrado.py:76-86,330-346`, `app/ponto/services/espelho.py:1303-1312,484-485` |
+| `processar_cartorio` | Histórico de células anterior a hoje, para a empresa, sem piso de data. `app/ponto/management/commands/processar_cartorio.py:51-69` |
+| `lavrar_cxr_do_motor` | Duas competências como alvo. O espelho percorre o período ampliado e usa o juiz histórico. `app/ponto/services/cxr_na_lista.py:27,62-79`, `app/ponto/services/espelho.py:1303-1312,484-485` |
+| `esmeril_espelho` | Janela desde a competência mais antiga não entregue, mais leitura histórica dos turnos. `app/ponto/services/esmeril_espelho.py:55-79,122-125,227-232,270-277` |
+| `auditar_invariantes_chamados` | Acervo de chamados, perguntas e células. Há verificações sem recorte temporal e outras com piso fixo ou amostragem. `app/chamados/management/commands/auditar_invariantes_chamados.py:1079-1088,1186-1194,1625-1629` |
+| `vigiar_fio_morto` | Misto. Censo de chamados vivos e de competências abertas, acompanhado de contadores sobre perguntas de todo o acervo. `app/chamados/management/commands/vigiar_fio_morto.py:191-206`, `app/chamados/services/vigia_fio.py:319-329,579-585` |
+| `supra_juiz` | Competência corrente ou anterior como resultado. Carrega explicitamente todo o mapa histórico de batidas dos colaboradores selecionados. `app/ponto/management/commands/supra_juiz.py:81-91,107-118` |
+| `calcular_scores` | Mês civil e competência corrente, com fila geral de incidentes e leitura do fechamento que pode recorrer ao histórico das batidas. `app/inteligencia/management/commands/calcular_scores.py:53-96`, `app/ponto/services/fechamento.py:609,1289,2259-2267` |
+| `reconciliar_grade` | Janela de 31 dias, mas carrega histórico para o piso e passa `c.batidas.all()` à grade. `app/ponto/management/commands/reconciliar_grade.py:69,83-117` |
+| `mapa_divergencia` | Competência solicitada. Percorre todos os chamados do colaborador e depois descarta os dias de fora da janela. `app/ponto/management/commands/mapa_divergencia.py:61-65,93-105,237-260` |
+| `pre_fechamento` | Competências corrente e anterior. Particiona a fila geral de chamados antes de recortar pela competência. `app/folha/management/commands/pre_fechamento.py:41-76`, `app/chamados/services/fila_por_causa.py:139-160,349-387` |
+| `recusar_ponta_pequena` | Retratos da competência atual e anterior ainda não entregue. `app/ponto/management/commands/recusar_ponta_pequena.py:48-80` |
+| `flip_automatico` | Candidatos da competência corrente. A identificação do dia das batidas usa o histórico. `app/ponto/management/commands/flip_automatico.py:21-33`, `app/ponto/services/flip_auto.py:31-59`, `app/ponto/turnos.py:3071-3075` |
+| `marcar_foto_ausente_retro` | Consulta principal dos últimos três dias. `app/ponto/management/commands/marcar_foto_ausente_retro.py:44-73` |
+| `lavrar_previsto_cego` | Competências abertas dentre as últimas três. A `CargaDaJanela` carrega o histórico para atribuir o dia. `app/escala/services/previsto_cego.py:139-159`, `app/ponto/turnos.py:3371-3409` |
+| `tripwire_tipo_batida` | Candidatos de 60 dias nesta execução, com classificação pelo mapa histórico. `app/ponto/management/commands/tripwire_tipo_batida.py:39-51`, `app/ponto/services/flip_auto.py:31-59`, `app/ponto/turnos.py:3071-3075` |
+| `censo_fase_12x36` | Competências corrente, anterior e reabertas. Lê os turnos pelo juiz histórico. `app/ponto/management/commands/censo_fase
+
+[truncado em 20000 de 36156 caracteres]
 
 ## 23/12 01:29 · sessao c81427160fef · CRON-NAO-CABE-SOMBRA-155-MIN · leitura · origem=Code
 
@@ -836,8 +1127,4 @@ A regra de publicação determina “SEM NOME e SEM CPF”, e o CLAUDE determina
 
 
 
-## 23/12 00:55 · sessao 89b97f41f02a · - · - · origem=Ronald (tmux)
-
-[resposta retida: caminho_de_segredo -- nao se publica credencial nem caminho de segredo]
-
-_6597 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6598 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
