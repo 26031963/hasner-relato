@@ -1,7 +1,28 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 05:24** · publicado em **23/12/2026 05:23** (UTC-3)
+> Ultima resposta processada: **23/12/2026 05:24** · publicado em **23/12/2026 05:25** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 05:24 · sessao a1e8d9a0ce88 · - · - · origem=Ronald (tmux)
+
+Varredura do intervalo `app/docs/BACKLOG.md:1373–1900` concluída.
+
+**Nenhuma vaga de construtor confirmada nesse trecho.** A medição independente que ainda pode valer é o saldo do Raio-X da Q-VIVAS.
+
+- `app/chamados/services/raiox.py:65,155–160` ainda permite leitura sem confirmação pelo juiz. `app/chamados/services/verbos.py:34` utiliza esse caminho.
+- A cobrança já consulta o juiz em `app/chamados/services/cobranca.py:242`.
+- O escritor já consulta o juiz sob trava em `app/ponto/services/veredito_celula.py:217`.
+- Colaboradores, dias e minutos afetados especificamente pelo Raio-X [nao verificado].
+- Teto proposto [nao verificado]: uma fatia de leitor, duas voltas, condicionado à medição e à independência das obras em voo.
+
+**Linhas desatualizadas**
+
+- `1734` — janela_colab pousou em 20/12, conforme `app/docs/RELATO.md:945`.
+- `1868` — FURO-APURADO-FALSE encerrada em 23/12, conforme premissa fornecida.
+- `1886` — ORIGEM-DISPUTA-S84-RETRO pousou em 13/12. `app/docs/RELATO.md:9579`, `app/ponto/models.py:24`.
+- `1435` — O108 ainda espera aval para alimentar o previsto, já presente no código. `app/ponto/services/espelho.py:1174–1176`.
+
+Exclusões e proposta de sonda encaminhadas ao agente principal.
 
 ## 23/12 05:24 · sessao 964e898809f6 · - · - · origem=Ronald (tmux)
 
@@ -1488,21 +1509,4 @@ A porta de trava de Colaborador da cópia usa `no_key=True`. O RELATO documenta 
 
 A ENTRADA-DE-OBRA exige alcance medido por colaboradores e dias, além da dependência do juiz em construção. Os 17 eventos não identificam 17 pessoas. Registrar o saldo, reabrindo pela medida de pelo menos dez colaboradores afetados ou dinheiro errado efetivamente exportado. `CLAUDE.md:255-274`. Nenhum arquivo alterado.
 
-## 23/12 05:05 · sessao 552484ff3282 · - · - · origem=Ronald (tmux)
-
-**Achados para o recorte B**
-
-- **C1:** os signals capturam falha na regeneração histórica e continuam com o suplemento futuro. O encerramento pode confirmar o vínculo com células históricas desatualizadas. O executor tem regeneração explícita posterior, que pode reparar o trecho ou desfazer o ato se falhar. `app/escala/signals.py:68-83,120-134`, `app/colaboradores/services/vinculo.py:343-367,933-944`.
-- **C3:** o template pode confirmar com regeneração histórica incompleta, preservando o prefixo que passou. A falha histórica é registrada somente no log e o wizard pode comunicar sucesso. `app/escala/services/cadastro_tipo.py:142-143,309-359`, `app/ponto/portas/celula.py:118-135`, `app/escala/views_wizard.py:105-115`.
-- **C5:** a correção avulsa da vigência confirma os três passos separadamente. Uma falha depois da reabertura pode preservar vigências sobrepostas. A repetição manual pode completar o ato. `app/escala/management/commands/corrigir_vinculo_vigencia.py:81-123`, `app/colaboradores/services/vinculo.py:798-843,847-873`.
-- **C7:** cada migração individual desfaz F e relavra no atomic próprio, mas o signal captura a exceção e permite que o vínculo novo permaneça com folgas antigas. `app/escala/folgas.py:741-753`, `app/escala/signals.py:205-211`.
-- **C8:** o par vítima desfaz plantio, regeneração e pauta. Uma falha interrompendo o lote pode deixar uma disputa de par anterior sem o fechamento posterior. Reexecutar pula perguntas classificadas com registro. `app/chamados/services/passivo_validado.py:359-363,431-489,671-673`, `app/chamados/services/vigia_carimbo.py:65-80`.
-- **C2, C4 e C6:** o erro sobe à tela ou ao operador do comando, com rollback da respectiva unidade atômica. A repetição humana é possível, com os limites do próprio ato. `app/chamados/services/acoes_chamado.py:144-157`, `app/core/views_config.py:40-95,126-181`, `app/escala/services/escala_auto_executor.py:101-114,118-151`.
-
-O cron diário regenera células existentes de hoje, preservando células históricas existentes e contando divergências futuras. Não recompõe por construção a regeneração histórica perdida. `app/config/crons.py:466-470`, `app/ponto/management/commands/gerar_celulas.py:303-325`, `app/ponto/portas/celula.py:1519-1540`.
-
-O menor remendo para a gravação parcial dos C1/C3/C7 é propagar erro transacional nos quatro pontos de captura de dois arquivos. Isso protege os atomics existentes. A cura dos ciclos requer antecipar as travas nas respectivas raízes. `app/escala/signals.py:76-78,128-130,209-211`, `app/escala/services/cadastro_tipo.py:327-328`. Linhas líquidas de implementação e RED reais [nao verificado].
-
-Nenhum arquivo escrito.
-
-_6674 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6675 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
