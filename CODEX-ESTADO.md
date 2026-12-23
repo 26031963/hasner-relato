@@ -1,7 +1,126 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 01:32** · publicado em **23/12/2026 01:32** (UTC-3)
+> Ultima resposta processada: **23/12/2026 01:41** · publicado em **23/12/2026 01:41** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 01:41 · sessao 18b66e75a792 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+RESUMO: vermelho | proximo: conferir a cura e resolver dois dublês fora dos ARQUIVOS autorizados | onde: app/ponto/tests/test_dia_batida_c1.py:41
+
+## Cura entregue
+
+- F6 consulta as competências física e julgada em uma única consulta de mensais, preservando o motivo da recusa. `app/ponto/janelas.py:87`
+- O escritor consulta T1 após a deduplicação, quando exige guarda e ainda precisa do dia. `dia_da_guarda` fica separado dos dias da relavra. `app/ponto/registro_batida.py:207`
+- Lote, aprovação individual, materialização retroativa e Resolver transportam o dia conhecido. `app/ponto/views.py:1817`, `app/ponto/services/justificativa.py:427`, `app/ponto/services/justificativa.py:767`, `app/ponto/services/veredito_celula.py:593`
+- A materialização transporta a âncora validada das respostas de hora e data-hora. `app/chamados/services/materializacao.py:1759`, `app/chamados/services/materializacao.py:1884`
+- A exceção de chamado devolve a recusa do escritor. `app/chamados/services/acoes_chamado.py:52`
+- O evento exige dias julgados quando recebe um instante de batida. A justificativa avulsa normaliza seu representante administrativo. `app/ponto/services/fechamento.py:2267`, `app/ponto/services/justificativa.py:354`
+- Retiradas as duas funções mortas de adesão e suas dependências de fixture. `app/ponto/services/adesao.py:31`, `app/ponto/tests/test_dia_causa_e_guarda.py:462`
+
+**LEI-AKITA** — juizes novos=0, padrao=Policy Enforcement Point. `app/ponto/janelas.py:87`, `app/ponto/registro_batida.py:215`, `app/core/juizes.py:324`
+
+**except/fallback novos no diff: 0, esperado 0.** A consulta a T1 e o transporte da âncora declarada seguem o contrato do brief. `app/ponto/registro_batida.py:210`, `app/chamados/services/materializacao.py:782`
+
+## RED-CERTO
+
+Ensaio local da base com os testes novos e o selo C4 ampliado deu 20 falhas de asserção, incluindo subcasos, e zero erros. Na cópia construída, os 30 testes da causa E passam em memória. A certificação pelo Code permanece [nao verificado]. [nao verificado]
+
+### Matriz da guarda
+
+| Caso | Resultado na BASE | Asserção |
+|---|---|---|
+| E1 | RED, cria saída indevida | `assertIsNone(batida)` — `test_dia_causa_e_guarda.py:58` |
+| E2/E3 | Controle verde | Recusa por qualquer competência aprovada ou exportada — `test_dia_causa_e_guarda.py:63` | [nao verificado]
+| E4 | RED, omite T1 | Consulta ao juiz e conservação dos dias da relavra — `test_dia_causa_e_guarda.py:71` |
+| E5 | Controle verde | F6 de dezembro preservada apesar do TXT de novembro — `test_dia_causa_e_guarda.py:97` | [nao verificado]
+| E6 | Controle verde | Vetos separados de tranca, holerite e guarda — `test_dia_causa_e_guarda.py:105` | [nao verificado]
+| E7 | Controle verde | Marca de chão gravada — `test_dia_causa_e_guarda.py:118` | [nao verificado]
+| E8 | RED na guarda | Recusa da saída do vínculo anterior — `test_dia_causa_e_guarda.py:129` |
+| E8, T1 real | Controle verde | 420 e 170 minutos brutos nos respectivos dias — `test_dia_causa_e_guarda.py:139` | [nao verificado]
+| E9 | Controle verde | Marca sem reclamante autorizada pelo dia físico — `test_dia_causa_e_guarda.py:156` | [nao verificado]
+| E10 | RED, cria desconhecida | Recusa antes de consultar mensais — `test_dia_causa_e_guarda.py:163` |
+| E11 | Controle verde | Identidade preservada no reenvio — `test_dia_causa_e_guarda.py:170` | [nao verificado]
+| E12 | Controle verde | Competências distintas das datas administrativas — `test_dia_causa_e_guarda.py:178` | [nao verificado]
+
+### RED por porta
+
+| Porta | Falha na BASE | Teste | [nao verificado]
+|---|---|---|
+| Lote | Anuncia aprovação | `test_dia_causa_e_guarda.py:184` |
+| Aprovação individual | Cria marca indevida | `test_dia_causa_e_guarda.py:220` |
+| Materialização retroativa | Cria marca indevida | `test_dia_causa_e_guarda.py:220` |
+| Resolver legado | Cria marca indevida | `test_dia_causa_e_guarda.py:248` |
+| Resposta de hora | Omite dia validado da guarda | `test_dia_causa_e_guarda.py:266` |
+| Primeira entrada data-hora | Omite dia validado da guarda | `test_dia_causa_e_guarda.py:290` |
+| Exceção de chamado | Anuncia sucesso ou perde motivo da recusa | `test_dia_causa_e_guarda.py:306`, `test_dia_causa_e_guarda.py:329` |
+| Flip sem dia | Chega à anotação | `test_dia_causa_e_guarda.py:344` |
+| L-111 | Símbolo morto presente | `test_dia_causa_e_guarda.py:462` |
+
+### Eventos
+
+| Caso | Resultado na BASE | Teste | [nao verificado]
+|---|---|---|
+| F1 | Controle verde, novembro | `test_dia_causa_e_guarda.py:381` | [nao verificado]
+| F2 | Controle verde, união física e julgada C13 | `test_dia_causa_e_guarda.py:406` | [nao verificado]
+| F3 | Controle verde, aware seleciona novembro | `test_dia_causa_e_guarda.py:413` | [nao verificado]
+| F4 | Controle verde, naive seleciona dezembro | `test_dia_causa_e_guarda.py:420` | [nao verificado]
+| F5 | RED, falta `ValueError` nos quatro subcasos | `test_dia_causa_e_guarda.py:427` |
+| F6 | Controle verde, nenhuma competência | `test_dia_causa_e_guarda.py:437` | [nao verificado]
+| F7/F8 | Controles verdes, intervalo nas duas ordens | `test_dia_causa_e_guarda.py:442` |
+| F9 | Controle verde, registra falha e continua | `test_dia_causa_e_guarda.py:447` | [nao verificado]
+| F10 | Controle verde, C13 propaga falha | `test_dia_causa_e_guarda.py:455` | [nao verificado]
+
+## Mutantes para a sessão
+
+Os oito mutantes foram ensaiados localmente em memória e produziram falhas de asserção. Patches reproduzíveis:
+
+| Mutante | Patch | Asserção que o mata |
+|---|---|---|
+| M1 | Remover `dia_da_guarda=j.data_turno,` em `app/ponto/views.py:1817` | Lote deve recusar — `test_dia_causa_e_guarda.py:214` |
+| M2 | Trocar `else (data_turno, _dloc)` por `else (data_turno,)` em `app/ponto/janelas.py:102` | E2 recusa pela competência física — `test_dia_causa_e_guarda.py:63` |
+| M3 | Trocar a recusa de dia desconhecido por `data_turno = ...` em `app/ponto/janelas.py:98` | E10 exige ausência da marca — `test_dia_causa_e_guarda.py:163` |
+| M4 | Trocar `if not fato_de_chao:` por `if True:` em `app/ponto/registro_batida.py:207` | E7 exige marca gravada — `test_dia_causa_e_guarda.py:118` |
+| M5 | Passar `data_turno=dia_da_guarda` à `_fechamento_por_evento` em `app/ponto/registro_batida.py:236` | E4 exige somente os dias anteriores à cura — `test_dia_causa_e_guarda.py:76` |
+| M6 | Substituir a expressão aware por `quando.date()` em `app/ponto/services/fechamento.py:1907` | F3 exige 20/11 — `test_dia_causa_e_guarda.py:413` |
+| M7 | Trocar a seleção por `dias_da_jornada or (quando,)` em `app/ponto/services/fechamento.py:2312` | F6 exige nenhuma relavra — `test_dia_causa_e_guarda.py:437` |
+| M8 | Restaurar as duas funções de adesão da BASE em `app/ponto/services/adesao.py:31` | Selo L-111 exige ausência dos símbolos — `test_dia_causa_e_guarda.py:462` |
+
+## Catraca e custo
+
+- Dívida J medida na cópia **25 → 22**, com as três transições autorizadas. `app/ponto/tests/test_contract_no_batida_date.py:257`, `app/ponto/tests/test_contract_no_batida_date.py:340`, `app/ponto/tests/test_contract_no_batida_date.py:341`
+- Medida lexical conservada em B1=44 e derivacações=47. `app/core/tests/test_medida_turno_do_par.py:280`
+- O selo C4 cobra uma consulta conjunta aos mensais. `app/ponto/tests/test_dia_batida_leitores_c4.py:19`
+- O selo das entradas F6 cobra a presença do dia nas três portas de marca. `app/ponto/tests/test_contract_no_batida_date.py:435`
+
+## Quem mais lê
+
+| Leitor | Efeito |
+|---|---|
+| `app/api/views.py:659` | Escrita de chão dispensada da F6. |
+| `app/api/views_core.py:648` | Escrita de chão dispensada da F6. |
+| `app/ponto/services/triagem_batida.py:715` | Conserva a passagem pelo escritor de chão. |
+| `app/chamados/services/regularizacao_ext.py:67` | Conserva a dispensa da guarda pelo contrato da porta. |
+| `app/colaboradores/services/calendario.py:155` | Conserva carga histórica compartilhada e memo dos fechos. |
+| `app/escala/management/commands/lavrar_foto_folgas.py:92` | Usa a entrada administrativa pelas datas declaradas. |
+| `app/ponto/services/flip_batida.py:72` | F6 recusa dia desconhecido. |
+| `app/ponto/services/flip_batida.py:102` | Representante físico já normalizado. |
+| `app/ponto/services/veredito_celula.py:660` | Representantes físicos já normalizados. |
+| `app/ponto/services/par_relampago_na_lista.py:110`, `:361`, `:536` | Conservam projeções físicas para vínculo, oferta e revisão. |
+| `app/ponto/registro_batida.py:48` | Conserva a distância física usada na coalescência. |
+| `app/ponto/services/fechamento.py:1929`, `:1946`, `:2422` | Conservam normalização administrativa, seleção de competência e união C13. |
+
+O censo nominal confirmou zero chamador produtivo externo das duas funções mortas de adesão. `ids_com_adesao` segue consumido nas listas. `app/ponto/services/adesao.py:32`, `app/api/views_mensageria.py:1254`, `app/escala/services/furos_diarios.py:231`, `app/colaboradores/services/situacional.py:115`
+
+## Pendências ao encerrar a volta
+
+Os ensaios selecionados em memória passaram em 105 testes. A inteira permanece vermelha por dois dublês fora da lista de arquivos autorizados: [nao verificado]
+
+1. `app/ponto/tests/test_dia_batida_c1.py:41` — o dublê precisa fornecer T1 para a escrita sob F6, conforme a regra E2.
+2. `app/ponto/tests/test_dia_batida_leitores_c10.py:23` — o dublê aceita somente a consulta mensal individual anterior. Precisa representar a consulta conjunta.
+
+Suite com Django/banco, tetos efetivos de consultas, DIFF das competências 10, 11 e 12, impacto monetário e homologação pelo Opus [nao verificado]. [nao verificado]
+
+A volta retorna ao chat para decisão sobre os dois arquivos fora do escopo.
 
 ## 23/12 01:32 · sessao 77b05bcbd1f8 · CRON-NAO-CABE-SOMBRA-155-MIN · leitura · origem=Code
 
@@ -1067,64 +1186,4 @@ O Pronto do x_1 continua sujeito à suite inteira verde e ao opus final por ser 
 
 **Veredito verde para o aval.** O texto autoriza a última volta dentro dos limites vigentes. A aprovação da cura e do pouso depende dos resultados dessa volta. `app/docs/CORTES.md:1201,1213-1217`, `CLAUDE.md:166-178`.
 
-## 23/12 00:55 · sessao 9f06a159a6f0 · TELA-DO-COLAB-NAVEGADOR-V2 · verificador · origem=Code
-
-RESUMO: verde | proximo: cumprir o aval TRES-RESPOSTAS-2312-0025 | onde: app/docs/CORTES.md:1222
-
-### 1. Última volta da TELA-DO-COLAB — VERDE [nao verificado]
-
-- **O molde existe.** O corte anterior diz literalmente “excecao ao teto de 2 voltas de verificador so para esta volta” e determina encerramento pela opção (b) se houver bloqueio confirmado ou reprovação final. O próprio molde foi executado dessa maneira. `app/docs/CORTES.md:1222-1225`.
-- A exceção expressa de Ronald é admitida pela lei viva, que reconhece decisões identificadas como “`corte Ronald` (decisao do proprio Ronald) ou `!` dele, que valem como ordem nos seus limites”. `CLAUDE.md:213-217`.
-- O aval original determina “PROIBIDO camera/selfie/GPS/SW/envio da batida, escritor da resposta, permissao da supervisao”. O transporte por `fetch` cabe nesse limite, pois o formulário já chama `responder_pergunta_disputa`, cujo escritor permanece `responder_pergunta_disputa_core`. O servidor já oferece o retorno HTTP 204 com `HX-Trigger`. `app/docs/PROMPTS.md:4185`, `app/templates/chamados/partials/_card_atendimento.html:80,174`, `app/chamados/views.py:1316-1324`, `app/core/respostas.py:176-181`.
-- Os cortes de ordem permitem a volta. O FOCO terminava no PODE-EMITIR da 11. O tempo 3 foi liberado pelo pouso do cb1, registrado às 03:26. A TELA consta expressamente nesse tempo e sua antecedente O199 está encerrada. `app/docs/PROMPTS.md:4180,4193,4199`, `app/docs/BACKLOG.md:9-11`, `app/docs/RELATO.md:143,1605`, `app/docs/CORTES.md:1222`.
-
-### 2. Smoke e duas cascas — VERDE [nao verificado]
-
-O smoke de Ronald vem **depois da entrada no ar**, para o recorte restrito aos templates de Chamados.
-
-- “.html muda NA HORA (sem cached.Loader)”. `.claude/skills/raias-e-pouso/SKILL.md:18`.
-- “template na arvore principal JA ESTA NO AR [...] e tira-lo e `!`”. `.claude/skills/raias-e-pouso/SKILL.md:39-40`.
-- O FRONT SEM SMOKE NAO SOBE abrange “`static/js/`, service worker ou template base”. O selo automatizado de front continua obrigado a renderizar as duas cascas ou provar o grafo de includes. `.claude/skills/front-ui/SKILL.md:15-17`.
-
-Safari e ícone satisfazem as modalidades pedidas por Ronald. A segunda casca depende de `modo_app`, cuja definição distingue WebView de PWA/browser. O ícone sozinho não comprova a cobertura das duas cascas. `app/core/utils.py:67-75`, `app/core/context_processors.py:195-210`.
-
-### 3. PREVIEW-REOFERECE-RECUSADA — VERDE [nao verificado]
-
-- O primeiro corte determina “sem construtor: eu decido de manha”. O segundo exige as duas medidas antes da decisão. `app/docs/CORTES.md:999,1303-1308`.
-- O resultado registrado confirma 600 oferecidas, 549 gravadas, 51 recusadas e alcance da cura de **12 respostas de 4 pessoas** nas três competências solicitadas. `app/docs/RELATO.md:4`.
-- A ENTRADA-DE-OBRA determina “Abaixo de 10 colabs e sem dinheiro errado ja exportado, vira correcao de cadastro ou lista ao DP, nao obra”. `CLAUDE.md:263-270`.
-
-As 28 respostas da competência 09 entregue têm destino legítimo na lista do DP, conforme a própria medida. A L-099 determina que “CADASTRO e BATIDA sao lista de admin, nao codigo”. O dono individual das 28 permanece [nao verificado]. `app/docs/RELATO.md:4`, `app/docs/LEIS.md:124`.
-
-### 4. O50-CELULA-APOS-DESLIGAMENTO — VERDE [nao verificado]
-
-O encerramento está sustentado pelo estado das quatro fatias.
-
-| Fatia | Destino registrado |
-|---|---|
-| 1/4 e 2/4 | Pousadas. `app/docs/BACKLOG.md:1525` |
-| 3/4 | Fechada sem construtor, lista ao DP de 5 colaboradores. `app/docs/RELATO.md:2102` |
-| 4/4 | “214 celulas de 4 colabs [...] = lista ao DP (L-099), sem construtor”. `app/docs/RELATO.md:2137` |
-
-A ENTRADA-DE-OBRA sustenta expressamente a saída por lista ao DP. O corte anterior preserva a proibição de tocar competências exportadas. `CLAUDE.md:269-272`, `app/docs/CORTES.md:927`.
-
-Nenhuma das quatro fatias fica sem destino registrado. A O155 continua identificada como dependência, com tratamento do passivo sujeito a `!` próprio. Seu destravamento efetivo permanece [nao verificado]. `app/docs/BACKLOG.md:1620`, `app/docs/PROMPTS.md:3959`.
-
-### 5. Dado pessoal — VERDE [nao verificado]
-
-O formato por identificador interno encontra precedente literal em “lista nominal por pk ao DP”, com registro de entrega sem nome ou CPF. `app/docs/RELATO.md:2102,2106`.
-
-A regra de publicação determina “SEM NOME e SEM CPF”, e o CLAUDE determina “Dado pessoal: nao exportar”. O formato solicitado cabe no padrão documentado da casa. O conteúdo efetivo das listas e eventual identificação indireta pelas datas permanecem [nao verificado]. `bin/relato.sh:2`, `CLAUDE.md:159`.
-
-### 6. Divergências de citação — FILA
-
-- As referências do x_2 a `RELATO.md:1207-1209,1221` estão deslocadas nesta cópia. As linhas pertinentes ao teto, à F1 e à reprovação são `app/docs/RELATO.md:3,1181,1230,1244`.
-- O x_2 contém uma fatia visual condicional. O aval expressamente deixa esse saldo fora da última volta, em concordância com o registro separado da TELA-DO-COLAB-VISUAL. `app/docs/BACKLOG.md:2731`.
-- O commit registrado do pouso da TELA é `26897db57`. Os números e horários das duas paradas conferem documentalmente. `app/docs/RELATO.md:3-4,1067`.
-- O literal do PROXIMO da O50 às 09:54, o histórico Git e a alteração do script v12.2 permanecem [nao verificado]. O fechamento da fatia 4 consta no RELATO. `app/docs/RELATO.md:2137`.
-
-**Conclusão:** nenhum bloqueio à execução do aval foi demonstrado pela lei viva consultada. `CLAUDE.md:213-217,269-282`, `app/docs/CORTES.md:1222-1225`.
-
-
-
-_6598 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6599 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
