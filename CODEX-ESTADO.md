@@ -1,7 +1,26 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 08:08** · publicado em **23/12/2026 08:09** (UTC-3)
+> Ultima resposta processada: **23/12/2026 08:12** · publicado em **23/12/2026 08:12** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 08:12 · sessao 5e0834978234 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
+
+RESUMO: achado | decisao: bloqueia | proximo: encerrar a fatia sem pouso | onde: app/ponto/services/fechamento.py:281-335
+
+**1. Mesmo defeito de origem.** A1 e x_2 compartilham a admissão do mesmo par em duas fatias sobrepostas quando `_julgados` está vazio. A diferença está no efeito: A1 identifica crédito duplicado na folha; x_2 deduz duas pendências de 240 minutos na HE. A execução do contraexemplo permanece [nao verificado]. (`app/docs/CORTES.md:801`, `app/ponto/services/fechamento.py:281-335`, `app/ponto/services/espelho.py:771-773`).
+
+**2. Alcance do corte.**
+
+- **A favor da fila:** a volta aproxima a janela da lavra daquela utilizada pela folha. A causa é preexistente e tem destino expresso na O69. A nova sonda encontrou 98 dias sobrepostos, todos com célula, e zero casos. (`app/ponto/services/fechamento.py:1007-1009`, `app/ponto/services/espelho.py:1315-1323`, `app/docs/BACKLOG.md:1568`, `x_4_sonda_frota.txt:3-14`).
+- **A favor do bloqueio:** o recorte passa a expor à Gestão de HE uma duplicação que a janela anterior excluía. É alinhamento da janela de apuração, com regressão deduzida na publicação. (`app/ponto/services/fechamento.py:281-335`, `app/ponto/services/espelho.py:1315-1323`, `CLAUDE.md:166-171`).
+
+**3. Consequência persistente.**
+
+- CXR elimina itens idênticos e contabiliza a repetição. (`app/ponto/services/cxr_na_lista.py:105-111`).
+- HE soma as pontas. O admin pode gravar os 480 minutos como `minutos_na_decisao`, com trilha e recálculo. A recusa automática exige célula julgada, mas a revogação de recusa existente também consome o total apurado. (`app/ponto/services/he_pendente_lavrado.py:60-74,165-173`, `app/ponto/services/ponta_pequena.py:55-60`, `app/ponto/portas/he.py:66-85,228-250,542-550`).
+- O retrato pode ser atualizado e a decisão pode ser trocada com trilha. A próxima lavra, por si só, não desfaz a decisão. Dinheiro efetivamente errado ou alteração de exportada [nao verificado]. (`app/ponto/services/he_pendente_lavrado.py:288-311`, `app/ponto/portas/he.py:72-95`).
+
+**4. Decisão: mantenho x_1.** O corte preserva A1 como fatia latente da O69. A exposição nova de um número duplicado a uma porta de decisão continua sujeita ao PRINCIPIO, inclusive à cláusula «Dúvida bloqueia». Encerrar esta fatia sem pouso é compatível com manter A1 na fila, sem construtor. (`app/docs/CORTES.md:797,801`, `CLAUDE.md:166-171`).
 
 ## 23/12 08:08 · sessao 0bf9995d6fbe · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
 
@@ -906,66 +925,4 @@ O ganho efetivo da volta 1, o diff pretendido para a volta 2 e a identidade das 
 
 **BLOQUEIA: 0 divergências identificadas.** Permanecem os portões de verificação e a condição de ganho mínimo do aval. (CLAUDE.md:166-177, app/docs/LEIS.md:641)
 
-## 23/12 07:26 · sessao 583003d31caf · ESMERIL-DA-FABRICA · verificador · origem=Code
-
-RESUMO: verde | proximo: registrar o aval e o teto | onde: app/docs/CORTES.md:814
-
-## 1. Retirada do registro automático da sombra — VERDE [nao verificado]
-
-A resposta literal do Ronald, «opcao (a), teto de uma volta», acolhe a opção A da pergunta apresentada na seção 5 do LAÇO (`x_1_aval.txt:1`, `x_2_laco.md`, seção 5).
-
-O corte original exigia:
-
-> «todo job da esteira ganha registro proprio e duravel»
-
-A opção A emenda expressamente essa abrangência, aceitando os descobertos, as perdas sem rastro e a redução do universo dos PRONTOS 1 e 2. A exceção à moratória de ferramenta permanece aplicável à fatia (`app/docs/CORTES.md:814`).
-
-Três pontos conferidos:
-
-- **E1 SOMBRA.** A exigência anterior era «comando que deixa descendente em segundo plano perde o registro». A aceitação expressa das perdas nas chamadas excluídas resolve essa obrigação contratual (`app/docs/CORTES.md:1327`).
-- **Cobertura do ensaio.** Continua exigido «ensaio de HOJE dos comandos que a fatia TOCA». A retirada da instrumentação do registro é compatível com a conservação dos comandos e das provas operacionais (`app/docs/CORTES.md:615,814`).
-- **Medida honesta.** Continua valendo «ZERO NUMERO SEM MEDICAO NA FONTE». A chamada herdada retorna antes de escrever a trilha de espera, justificando declarar sua quantidade indeterminada (`app/docs/LEIS.md:61`, `bin/sombra_trava.sh:22-31`).
-
-Não identifiquei divergência impeditiva no escopo autorizado (`CLAUDE.md:162-183`, `app/docs/CORTES.md:814`).
-
-## 2. Última volta e construtor — VERDE [nao verificado]
-
-O teto de uma volta, seguido de encerramento se houver nova reprovação de código, está de acordo com a ENTRADA-DE-OBRA:
-
-> «Estourado o teto, decide so entre reduzir ao que cabe no teto ou encerrar pela saida do item (3)»
-
-`CLAUDE.md:277-281`.
-
-**Codex pode ser o construtor.** A regra determina que:
-
-> «`bin/` comum e migration sao do Codex construtor»
-
-`CLAUDE.md:330-332`.
-
-Os oito arquivos de produção da tabela estão fora dos itens proibidos e da lista fechada do wrapper (`bin/codex_pergunta.sh:317-356`). O selo `bin/tests/test_registro_job.sh` também é admissível em princípio, sujeito à guarda de conteúdo residual da base e da cópia. O selo está ausente da cópia disponível, portanto sua classificação definitiva está [nao verificado].
-
-O pouso continua sujeito ao opus final e ao recibo `APROVA-DIFF`, conforme `.claude/skills/codex-e-agentes/SKILL.md:28-31`.
-
-## 3. Construtor da fatia b — condição preservada
-
-O FATIA-B-CONSTROI-JA determina:
-
-> «Abre quando a a16c, ja com a cura do E1, tiver volta e verificador verdes, sem esperar a inteira, a leitura final nem o pouso dela.» [nao verificado]
-
-`app/docs/CORTES.md:1341`.
-
-A referência ao E1 passa a ser lida conforme a exclusão autorizada. A abertura continua dependendo da volta e do verificador verdes da fatia a reduzida. Seu teto permanece em duas voltas de código e a ordem de pouso permanece a → b → orquestrador (`app/docs/CORTES.md:1341-1345`).
-
-A prova de espera atual procura um processo vivo do wrapper, da raiz, obra, UID e papel correspondentes. Sua função é independente dos registros individuais da sombra (`bin/hook_stop_fila1.py:867-908`).
-
-Se a fatia a encerrar sem cumprir a condição de abertura, o construtor da b permanece travado (`app/docs/CORTES.md:1341-1344`).
-
-## Fila
-
-- A tabela da seção 5 contém dez linhas e nove arquivos distintos, pois `bin/registro_job.py` aparece duas vezes (`x_2_laco.md`, seção 5).
-- As referências do LAÇO ao corte original em `app/docs/CORTES.md:803` correspondem, nesta cópia, à linha `814`.
-- Código candidato do registro, resultados dos REDs, mutantes, disponibilidade de vaga e efeito em produção [nao verificado].
-
-Nenhum arquivo criado, editado ou apagado.
-
-_6727 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6728 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
