@@ -1,7 +1,270 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 23:42** · publicado em **22/12/2026 23:42** (UTC-3)
+> Ultima resposta processada: **22/12/2026 23:54** · publicado em **22/12/2026 23:55** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 23:54 · sessao b8c1b5105cb6 · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
+
+RESUMO: bloqueia 3 | fila 4 | proximo: devolver os achados ao chat pelo teto de uma volta | onde: app/ponto/services/fechamento.py:401
+
+# Laudo — causa D e fecho D3
+
+## 1. Gabarito pela regra
+
+Gabarito estabelecido a partir dos cadastros e das marcações do dossiê, antes da conferência das asserções.
+
+| Caso | Resposta pela regra |
+|---|---|
+| D2 | A recebe 468 minutos em D. B recebe zero. Um único par. L-020 e L-085. |
+| D7 | 468 minutos em D. Nenhum dia órfão decorrente da saída física em D+1. L-085. |
+| D10 | 948 minutos. 468 da fatia e 240 de cada órfão verdadeiro. O plantão coberto fica fora da apropriação O85. L-085 e L-110. |
+| D14 | PK desconhecida fica fora da apropriação, com ausência de resposta declarada, conforme D5 do brief. L-002 e L-103. |
+| D15 | Os 240 minutos do FT com dia publicado entram como trabalhados crus no O85. Os 90 minutos sem dia exigem declaração da ausência de resposta. L-085 e L-095. | [nao verificado]
+
+Fontes da regra: `app/docs/LEIS.md:60,71,115,119,131,138,155`. A condição específica de exclusão de PK desconhecida consta do brief x_4.
+
+### Conferência contra código e testes [nao verificado]
+
+| Caso | Código e asserção | Julgamento |
+|---|---|---|
+| D2 | `app/ponto/services/fechamento.py:403-407` e `app/ponto/tests/test_o85_buraco_de_vinculo.py:282-321` | Concordam. O teste cobra também 468/0 por fatia. |
+| D7 | `app/ponto/services/fechamento.py:1060-1064` e `app/ponto/tests/test_o85_buraco_de_vinculo.py:361-367` | Concordam. |
+| D10 | `app/ponto/services/fechamento.py:1113-1125` e `app/ponto/tests/test_o85_buraco_de_vinculo.py:409-428` | Concordam quanto à apropriação. A publicação do motor órfão é injetada pelo teste. |
+| D14 | `app/ponto/services/fechamento.py:263-266,405,1061-1063` e `app/ponto/tests/test_o85_buraco_de_vinculo.py:455-482` | Concordam com D5 do brief. |
+| D15 | `app/ponto/services/fechamento.py:1113-1124` e `app/ponto/tests/test_o85_buraco_de_vinculo.py:484-507` | Concordam. O período sem publicação é produzido artificialmente pelo teste. |
+
+## 2. Achados que bloqueiam
+
+### BLOQUEIA 1 — A borda admite a mesma jornada em dois vínculos
+
+A seleção admite uma PK cujo dia julgado pertence à fatia vizinha. O motor recebe essa marca como contexto e volta a determinar o dia do período. Sua guarda final verifica o intervalo da fatia pelo dia que ele próprio calculou. `app/ponto/services/fechamento.py:403-407,437-442` e `app/ponto/motor_calculo_v2.py:2798,2847-2850`.
+
+**Contraprova pela porta de produção:**
+
+- Empresa com corte 2, admitido por `app/ponto/janelas.py:23-31`.
+- A termina em 01/12, com plantão 23:50–07:50. B começa em 02/12, com jornada diurna 00:02–07:50.
+- E02/12 00:02 e S02/12 07:50. Pela L-085, os 468 minutos pertencem ao plantão de A.
+- O juiz histórico dispõe da célula da véspera. Pode atribuir as duas PKs a 01/12. A fatia de B, entretanto, também admite ambas, pois 01/12 é sua borda julgada. `app/ponto/turnos.py:255-317,3209-3245` e `app/ponto/services/fechamento.py:403-407`.
+- Na competência de B, a carga mensal de células começa em 02/12. O motor de B fica sem o DNA de 01/12. O espelho também entrega ao motor células restritas ao período pedido. `app/ponto/services/fechamento.py:840-862,1016` e `app/ponto/services/espelho.py:1108-1110,1192`.
+- Com essa carga, o julgamento interno pode publicar 02/12 e admitir novamente o mesmo par. Os dois juízos da virada sequer são acionados com apenas duas marcas. `app/ponto/motor_calculo_v2.py:976-1006,2798,2847-2850` e `app/ponto/services/fechamento.py:359-366`.
+
+Produtores reais: cadastro de vínculo por `app/colaboradores/services/vinculo.py:317`, registro da marca por `app/ponto/registro_batida.py:223` e apuração pelas duas portas.
+
+A contraprova é deduzida estaticamente. Execução e quantidade de minutos efetivamente duplicados [nao verificado].
+
+O controle D6 conserva um vínculo através do corte. Portanto, ele não certifica a combinação corte de competência, troca de vínculo e perda do DNA da véspera. `app/ponto/tests/test_o85_buraco_de_vinculo.py:336-342`.
+
+### BLOQUEIA 2 — D3 mistura duas fotografias das marcas
+
+No calendário com veredito, a leitura histórica é alimentada pelo lote cru obtido anteriormente. Depois, a autoridade consulta novamente as marcas para calcular. O mapa fornecido faz a autoridade dispensar sua consulta histórica. `app/colaboradores/services/calendario.py:432-446,784-789` e `app/ponto/services/espelho.py:1081-1082,1231-1236`.
+
+Existe um caminho concreto de produção:
+
+1. O calendário carrega uma entrada.
+2. O colaborador registra a saída pela API.
+3. A autoridade carrega entrada e saída.
+4. O mapa antecipado contém somente a entrada.
+5. A saída é excluída da fatia, com aviso em log.
+
+Produtor da saída: `app/api/views.py:659`, por `app/ponto/registro_batida.py:223`. Consumidor do mapa incompleto: `app/ponto/services/fechamento.py:263-266,403-407`.
+
+O mesmo problema de identidade temporal existe na consulta fresca do O85. Uma saída gravada depois do mapa, de um dia órfão já descoberto, passa a ser retirada antes do pareamento. `app/ponto/services/fechamento.py:898,1060-1091`.
+
+O D5 do brief determina a exclusão diante de resposta ausente. O P3 do fecho D3 exige equivalência para **todas** as marcas da apuração. A composição das duas cargas não garante essa condição.
+
+Ocorrência efetiva em produção e eventual minuto perdido no gravado [nao verificado].
+
+### BLOQUEIA 3 — Asserções preservam resposta incompatível com L-132
+
+O dublê declara que o segundo par, 06:00–11:00, pertence à jornada nova. A asserção exige que seus 300 minutos sejam publicados no vínculo anterior, inclusive na janela conjunta. `app/ponto/tests/test_ramo2_heranca_vao.py:451-483,544-549`.
+
+Pela L-132, pontas 22:00–02:00 e 06:00–11:00 após a troca valem 240 minutos no vínculo anterior e 300 no seguinte. `app/docs/LEIS.md:155`.
+
+O produtor real da divergência é a herança existente em `app/ponto/motor_calculo_v2.py:2800-2828`. A herança foi devolvida à VAO pelo aval x_2. Todavia, T3 do brief dos dublês determinava interromper a certificação ao encontrar uma asserção cujo valor contrariasse a regra.
+
+A resposta anterior permanece congelada pelo teste. A certificação desse caso pela L-110 e pela L-132 fica reprovada. `app/docs/LEIS.md:138,155`.
+
+---
+
+## 3. Fatia — cobertura e exclusividade
+
+A fatia pode receber a mesma marca que outra fatia quando seu dia julgado coincide com a borda. A composição concatena períodos das fatias sem conferir exclusividade por PK ou por período publicado. O filtro posterior por `_dias_da_fatia` aplica-se às anomalias. `app/ponto/services/fechamento.py:403-407,443-457`.
+
+O bloqueio 1 demonstra por que a guarda temporal do motor é insuficiente como prova geral de exclusividade.
+
+**FILA 1 — Limites físicos e cobertura herdada.**
+
+Uma marca julgada dentro da fatia continua excluída se seu instante físico estiver além do pad. O dia pode já estar em `_dias_cobertos`, de modo que O85 não o recupera. Tampouco haverá aviso de PK desconhecida quando o mapa tiver respondido. `app/ponto/services/fechamento.py:263-266,340-342,403-407,1061-1063`.
+
+Existe cadastro de ciclo 24x48 e o pareador admite envelope de 26 horas. Uma saída física em D+2 constitui contraprova relevante para uma fatia encerrada em D. `app/escala/models.py:27,38` e `app/ponto/turnos.py:390,1437-1465`.
+
+Também permanece o caso de vigências sobrepostas sem célula. Na ausência de `_julgados`, cada vínculo recebe a faixa inteira. Trata-se de cobertura herdada da base apresentada em x_1. `app/ponto/services/fechamento.py:289-342`.
+
+Ocorrência e impacto desses casos em produção [nao verificado]. O brief D2 preservava expressamente o recorte físico.
+
+## 4. Marca sem resposta
+
+Para um conjunto estável de marcas, a ausência de reclamante é respondida pela própria autoridade. O mapa começa com todas as PKs vivas e seus dias físicos, sobre os quais são aplicadas as reivindicações dos turnos. `app/ponto/turnos.py:3119-3128,3199,3238-3245`.
+
+Portanto, uma marca viva sem turno reclamante e uma PK ausente do mapa representam situações distintas. `app/ponto/turnos.py:3041-3068`.
+
+Os produtores alcançáveis de ausência efetiva são as diferenças entre consultas descritas no bloqueio 2. A restauração e a retratação também modificam o universo consultado. `app/ponto/registro_batida.py:392-424` e `app/ponto/turnos.py:3019-3028`.
+
+O aviso possui destino configurado no log do ponto. A busca textual pelo identificador `dia_da_batida_sem_resposta` encontrou apenas seus dois emissores de produção e asserções de testes. Leitor operacional específico, lista para o DP e acompanhamento humano [nao verificado]. `app/config/settings/saas.py:160-181` e `app/ponto/services/fechamento.py:265,1089`.
+
+O calendário já possui um contrato explícito para pergunta sem resposta, publicando desconhecimento mediante `_perguntou=False`. A exclusão de PKs não aciona esse contrato. `app/colaboradores/services/calendario.py:795-803`. A identificação de outra lei específica sobre leituras desconhecidas [nao verificado].
+
+## 5. Janela do mapa e censo dos chamadores
+
+A busca da apuração abrange fisicamente `[ini-1, fim+1]`. O juiz histórico apresenta PKs em `[ini-2, fim+1]`, além das PKs dos turnos do recorte. Portanto, numa fotografia estável, o mapa cobre a busca física das duas portas. `app/ponto/janelas.py:12-19` e `app/ponto/turnos.py:1848-1861,3241-3245`.
+
+**Censo confirmado por AST e texto:**
+
+| Chamador de produção de `apurar_por_fatia` | Entrada do mapa |
+|---|---|
+| `app/ponto/services/fechamento.py:1020` | `_dias_das_batidas`, carregado na janela da competência. |
+| `app/ponto/services/espelho.py:1233` | Mapa recebido ou carregado para `ini, fim`. |
+
+Nenhum dos dois omite o argumento. Ambos os caminhos de produção passam apenas uma lista de marcas, utilizando essa mesma lista para a geometria. `app/ponto/services/fechamento.py:257-262,1020-1023` e `app/ponto/services/espelho.py:1233-1236`.
+
+As chamadas de teste que omitem o argumento caem na carga interna com `ini, fim` recebidos pela função, inclusive quando somente a geometria contém marcas. `app/ponto/services/fechamento.py:257-262`.
+
+Esses caminhos aparecem, entre outros, em:
+
+- `app/ponto/tests/test_composicao_de_fatias_e_total.py:89,107,130,168,200,296`
+- `app/ponto/tests/test_premarcacao_sem_marcos.py:73,283,318,362,408,438`
+- `app/ponto/tests/test_feriado_um_juiz.py:1259`
+- `app/ponto/tests/test_feriado_um_juiz_porta.py:413,824,855,884,1009,1088,1189`
+- `app/ponto/tests/test_ultimo_dia_da_competencia.py:179`
+
+As diferenças causadas por fixtures, janelas menores ou respostas injetadas pertencem aos seus respectivos contratos de teste. Equivalência de chamadores dinâmicos [nao verificado]. [nao verificado]
+
+## 6. O85 e a publicação do dinheiro
+
+A descoberta lê os dias julgados, subtrai a cobertura e restringe à competência. A apropriação lê o mapa do próprio resultado órfão, incluindo FT. `_min_orfaos` sai da soma do mapa diário. `app/ponto/services/fechamento.py:1060-1064,1113-1125`.
+
+O mesmo mapa chega ao mensal e às duas lavraturas. `app/ponto/services/fechamento.py:1289-1293,1497,1560`. O DiaPago incorpora os minutos como horas trabalhadas. `app/ponto/services/dia_pago.py:300-303`.
+
+**FILA 2 — Certificação integral das duas lavras.**
+
+O oráculo ainda pode substituir rubricas pela sua própria publicação. D10 fiscaliza o mapa entregue às duas chamadas de `lavrar`. A igualdade dos valores finalmente publicados pelo oráculo e pelo mensal permanece [nao verificado]. `app/ponto/services/dia_pago.py:348-361` e `app/ponto/tests/test_o85_buraco_de_vinculo.py:424-428`.
+
+Quanto ao período positivo sem dia, o motor registra a chave antes de acrescentar o período à lista e publica o mapa ao concluir. `app/ponto/motor_calculo_v2.py:2876-2879,2911-2913,3146`. Produtor real de período órfão positivo sem chave [nao verificado]. D15 retira deliberadamente a chave de um resultado artificial. `app/ponto/tests/test_o85_buraco_de_vinculo.py:493-497`.
+
+A consulta fresca preserva a proteção contra reutilização de instâncias anteriormente modificadas. Sua coerência temporal com o mapa continua sujeita ao bloqueio 2. `app/ponto/services/fechamento.py:1066-1091`.
+
+## 7. Memo dos papéis
+
+A chave incorpora teto, identidades dos vínculos, datas e identidades das células e ordem das marcas. Os objetos das células e das marcas permanecem referenciados no valor do memo. Os vínculos permanecem na lista `escalas` durante a execução. Assim, a reutilização de `id()` por objeto destruído fica impedida nessa vida do memo. `app/ponto/services/fechamento.py:288,421-431`.
+
+Os leitores examinados consultam os papéis e as recusas. `atas_no_ato` cria um conjunto imutável das células recusadas. `app/ponto/turnos.py:888,1585-1590` e `app/ponto/juiz_batida.py:201-208`.
+
+Mutação posterior do mapa devolvido por consumidor de produção [nao verificado]. Não encontrei atribuição a ele na busca textual.
+
+## 8. Custo
+
+Uma consulta histórica fria custa estruturalmente três consultas, podendo chegar a quatro:
+
+- Marcas históricas. `app/ponto/turnos.py:3165-3176`.
+- Células históricas. `app/ponto/turnos.py:3214-3218`.
+- Vínculos e eventual complemento das geradoras. `app/escala/alimentacao.py:148-162`.
+
+No mensal, essa carga substitui a consulta que a base fazia ao montar as sobras. No percurso completo com marcas, o saldo nominal é zero consultas adicionais do juiz histórico. Percursos anteriormente encerrados antes das sobras podem pagar a carga antecipada. `app/ponto/services/fechamento.py:898,611-631,1317-1321`, comparado ao x_1.
+
+No espelho com vínculos e marcas, a consulta nova custa três ou quatro consultas por colaborador. `app/ponto/services/espelho.py:1231-1236`.
+
+**FILA 3 — Espelho pergunta duas vezes.**
+
+A tela chama a autoridade em `app/ponto/services/espelho.py:1312`. Sua montagem de dias pergunta novamente pelo mapa em `app/ponto/services/espelho.py:485`. Esse é o caso expressamente deixado para relato pelo P5 do brief D3.
+
+O teto do calendário permanece 55. `app/core/tests/test_selo_performance.py:260,439`. O resultado da rodada fornecida em x_6 é verde para esse selo. Custo total na frota [nao verificado].
+
+## 9. Competência exportada
+
+A guarda da competência protegida continua interceptando a escrita antes da apuração e entregando o gravado nas leituras correspondentes. `app/ponto/services/fechamento.py:813-830,877-879`.
+
+A ressalva é que exportação e guarda têm contratos distintos na árvore. A porta de produção existente pode recalcular uma competência exportada que não esteja guardada, atualizar o mensal e lavrar DiaPago. `app/ponto/services/fechamento.py:775-795,1422-1451,1485-1497`.
+
+Consequentemente, uma chamada autorizada dessa porta poderá persistir números decorrentes da causa D. A tela também possui percursos de cálculo vivo. `app/ponto/services/fechamento.py:2289-2297` e `app/relatorios/cartao_pela_celula.py:55-70`.
+
+Não há escrita adicional introduzida pelo diff fornecido. Identidade dos gravados exportados e dos valores apresentados depois da cura [nao verificado]. O DIFF das competências 10, 11 e 12 continua devido.
+
+## 10. Dublês, mutantes e contagem
+
+Os dublês diurnos de `test_feriado_um_juiz.py:408-420` e os casos com turnos distintos de `:1081-1116` recebem mapas compatíveis com suas marcações declaradas. O teste do vínculo único ainda distingue o dia do juiz da herança publicada pelo cálculo. [nao verificado]
+
+A exceção material é o bloqueio 3.
+
+As mudanças de asserções apresentadas em x_1 nos testes D3b e D3c acrescentam o valor do mapa ao contrato da chamada. Exemplos em `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:79,104,412` e `app/chamados/tests/test_e3_degrau_dono_e_porta.py:792-798`.
+
+O adaptador de mutantes preserva os argumentos aceitos pela assinatura histórica. `app/ponto/tests/feriado_um_juiz_mutantes.py:855-860`. Execução independente da bateria histórica desse arquivo [nao verificado].
+
+### Lacunas dos treze mutantes
+
+O conjunto fornecido em x_5 não certifica:
+
+- Exclusividade do período quando a PK é admitida pelas duas bordas. `app/ponto/services/fechamento.py:403-407`.
+- Perda do DNA da véspera numa troca simultânea de competência e vínculo. `app/ponto/services/espelho.py:1108-1110`.
+- Intercalação de registro entre a carga histórica e a consulta fresca. `app/ponto/services/fechamento.py:1081-1091`.
+- Igualdade do dinheiro efetivamente lavrado pelo oráculo. `app/ponto/services/dia_pago.py:348-361`.
+
+**FILA 4 — Alerta de interjornada.** D5 cobra os períodos e quatro horas de descanso, mas não a emissão do alerta. O produtor do alerta segue registrado como obra pendente. `app/ponto/tests/test_premarcacao_sem_marcos.py:295-324` e `app/docs/BACKLOG.md:2195`.
+
+### Catraca conferida na árvore
+
+Executei os medidores AST existentes em memória, em modo somente leitura. [nao verificado]
+
+| Contador | Resultado |
+|---|---:|
+| Sítios J | 25 |
+| Sítios novos sem registro | 0 |
+| Registros obsoletos | 0 |
+| B1 | 44 |
+| Derivações de dia | 47 |
+| Ocorrências das derivações | 95 |
+
+Os registros de ocorrências também conferem. Fontes dos medidores em `app/ponto/tests/test_contract_no_batida_date.py:387-433`, `app/core/medida_turno_do_par.py:335,447` e `app/core/tests/test_medida_turno_do_par.py:140-141,538-555`.
+
+A queda 28→25 é compatível com as três retiradas do diff fornecido. A cópia não possui metadados Git. Conferência independente do hash e da base [nao verificado].
+
+## 11. Fecho D3 — equivalência dos mapas
+
+Com fatos estáveis, a janela maior contém fisicamente todas as marcas da janela menor. O juiz calcula o histórico antes de recortar a apresentação. `app/ponto/turnos.py:3199-3207,3238-3245`.
+
+Há uma diferença de alimentação dos vínculos. `CargaDaJanela` fornece todos os vínculos daquele colaborador, enquanto a porta singular carrega os candidatos históricos e acrescenta as geradoras das células. `app/ponto/turnos.py:3333-3340,3376-3379,3228-3239`.
+
+A autoridade de vigência resolve ambas as alimentações pela célula ou pela vigência. O cadastro possui unicidade por colaborador e data inicial. `app/escala/alimentacao.py:283-299` e `app/escala/models.py:1150-1151`. Isso sustenta a equivalência para a marca de outro vínculo do mesmo colaborador, sob a condição de fatos estáveis.
+
+O bloqueio 2 impede estender essa prova para todas as marcas carregadas durante o ato real.
+
+**Demais leitores:**
+
+| Leitor | Mapa |
+|---|---|
+| `app/colaboradores/services/calendario.py:784` | Passa o mapa histórico. |
+| `app/ponto/services/espelho.py:396` | Repassa o argumento recebido. |
+| `app/ponto/services/espelho.py:1312` | Omite. |
+| `app/folha/porta_export.py:77` | Omite. |
+| `app/ponto/services/autorizacao_he_periodo.py:96` | Omite. |
+| `app/ponto/management/commands/aplicar_09_he_intra.py:87` | Omite. |
+| `app/ponto/management/commands/diff_calculador.py:150` | Omite. |
+| `app/ponto/management/commands/diff_janela_he.py:59` | Omite. |
+
+Quem omite recebe a consulta singular, conforme `app/ponto/services/espelho.py:1231-1232`.
+
+O calendário usa o mesmo colaborador na construção da carga, na extração do mapa e na chamada da autoridade. `app/colaboradores/services/calendario.py:429,784-789`. Caminho que entrega mapa de outro colaborador [nao verificado]. O caminho que entrega `{}` enquanto surgem marcas na consulta seguinte está compreendido no bloqueio 2.
+
+O RED novo cobre a saída existente com instante posterior a agora e cobra uma carga histórica. Ele não intercala um registro entre as duas consultas. `app/colaboradores/tests/test_calendario_le_dia_pago.py:255-326`.
+
+## 12. Classes de reprovação
+
+| Classe | Julgamento |
+|---|---|
+| Segundo juiz | Nenhum algoritmo de julgamento novo no diff. Persistem respostas divergentes entre cargas histórica e explícita. Bloqueio 1. `app/ponto/services/fechamento.py:403-432` |
+| Segundo escritor | Nenhuma porta de persistência nova identificada. `app/ponto/services/fechamento.py:1422-1451,1494-1497` |
+| Relógio | Corte de agora preservado na apresentação. A apuração usa histórico integral. `app/colaborado
+
+[truncado em 20000 de 21232 caracteres]
 
 ## 22/12 23:42 · sessao b57e2275b003 · TELA-DO-COLAB-NAVEGADOR-V2 · leitura · origem=Code
 
@@ -1293,24 +1556,4 @@ A fila de pousos já encadeados consta em `app/docs/RELATO.md:2`, incluindo GEST
 
 **Bloqueio único:** a primeira alternativa de ordem do item (2), diante do comando expresso de seguir para a etapa 2 após o pouso da a16c (`app/docs/CORTES.md:971`).
 
-## 22/12 21:17 · sessao 9c497f81e895 · - · - · origem=Ronald (tmux)
-
-**PRECISA DA FATIA B.** A a16c registra o retorno do processo imediato, com `decisao=retorno`. RC 75 ou 3 produzem `SEM CAUSA`, sem preservar a decisão do wrapper. `bin/registro_job.py:402-406,689-700`.
-
-- **Construtor:** recibos existentes incluem `vaga.k.json` e histórico, `chamadas.log` e `<resposta>.rc`. As recusas anteriores à admissão ficam fora da projeção, que também pode permanecer aberta quando a lease é perdida. O marcador `CODEX_RESULTADO` fornece RC e motivo diretamente ao chamador, mas somente após a instalação do trap do construtor. `bin/codex_pergunta.sh:522-535,579-607,747-770,806-812,856-889`.
-- **Verificador e leitura:** `chamadas.log` registra início e fim após `INI`, sem motivo estruturado. O `.id` identifica a resposta promovida exclusivamente em RC zero. `bin/codex_pergunta.sh:856-878,925-926,1247-1258`.
-- **ACORDA:** registra sua passagem. O titular lança `lanca.sh`, devolve PID e entrega RC a um leitor que o descarta. `bin/acorda.py:195-212,237-245,270-300`.
-- **`executa`:** registra o processo imediato e seu retorno. Sua causa genérica não distingue `SEM_VAGA`, `LIMITE` ou `LEASE_PERDIDA`. O corte exige registro próprio de cada job. `bin/registro_job.py:584-700`; `app/docs/CORTES.md:756`.
-- **Bloqueio do verificador:** já existe recibo textual `RESUMO: bloqueia N | fila M`, cuja resposta é vinculada pelo `.id`. A conferência e triagem continuam sendo decisões da sessão. `.claude/skills/codex-e-agentes/SKILL.md:61-66`; `.claude/skills/cura-e-selos/SKILL.md:38-50`; `bin/disjuntor.py:1702-1727`.
-
-A fatia b precisa preservar, na origem, `estado`, `rodando_em`, `terminado_em`, `rc_executor`, `rc_job`, `veredito`, `decisao` e `evidencia`, incluindo o motivo de máquina da porta. A representação implementada da fatia b está [nao verificado]. `bin/registro_job.py:299-342`; x_2, seção 3.
-
-A autoridade da vaga continua sendo a lease do kernel. O registro precisa preservar sua decisão, enquanto a migração de `_prova_censo` atende à prova de espera do Stop. `bin/codex_pergunta.sh:65-70`; `bin/hook_stop_fila1.py:867-922`.
-
-**Contraexemplo contra considerar a ordem suficiente:** mesmo com a fatia b, repetir `executa --id` de uma tentativa existente pode executar novamente pela rota sem registro. O contrato precisa reservar o despacho idempotentemente antes de chamar `executa`. `bin/registro_job.py:272-288,593-600`; `bin/tests/test_registro_job.sh:642-646`.
-
-O corte proíbe construir sobre `--encadeia` e wrapper velho. Invocar a porta competente diretamente continua compatível com manter a política nos juízes, mas o registro do lançador sozinho perde as decisões necessárias. `app/docs/CORTES.md:762-765`.
-
-A divisão em fatias consta de `app/docs/RELATO.md:11584`. A sequência histórica lista explicitamente “1 registro do job (fatia a); 2 registro na petrea (fatia b); 3 orquestrador”, com as sete etapas preservadas pelo corte sucessor. `app/docs/CORTES.md:786,850`.
-
-_6575 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6576 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
