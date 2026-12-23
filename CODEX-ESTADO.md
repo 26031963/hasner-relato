@@ -1,7 +1,94 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 18:26** · publicado em **23/12/2026 18:27** (UTC-3)
+> Ultima resposta processada: **23/12/2026 18:29** · publicado em **23/12/2026 18:30** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 18:29 · sessao 84d2675caf67 · ESMERIL-DA-FABRICA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir RED, mutantes e suite | onde: bin/suite_impacto_host.sh:75
+
+## Diff
+
+- `bin/suite_impacto_host.sh:19-90` — seis linhas acrescentadas. Guarda a linha `DISPENSADOS ` de `test_tentativa.sh` e publica-a antes do resumo final da bateria.
+- `bin/tests/test_suite_impacto.py:761-789` — 30 linhas acrescentadas, com quatro casos.
+
+## RED-CERTO
+
+| Caso | Base | Cópia | Prova |
+|---|---|---|---|
+| Dispensa | VERMELHO, linha ausente | Verde | `test_suite_impacto.py:781` | [nao verificado]
+| Outro selo | Verde | Verde | `test_suite_impacto.py:768` | [nao verificado]
+| Com barramento simulado | Verde | Verde | `test_suite_impacto.py:769` | [nao verificado]
+| Vermelho posterior | Verde | Verde | `test_suite_impacto.py:782-789` | [nao verificado]
+
+Execução local de `bin/tests/test_suite_impacto.py` — **90 testes, OK**.
+
+## Mutantes
+
+Os três foram aplicados individualmente com `git apply`, exercitados e revertidos. [nao verificado]
+
+**M1** — captura a dispensa de qualquer selo. Morto pelo controle `outro selo` em `bin/tests/test_suite_impacto.py:781`.
+
+```diff
+--- a/bin/suite_impacto_host.sh
++++ b/bin/suite_impacto_host.sh
+@@ -72,7 +72,8 @@
+           'censo_antes_da_vaga: origem='*) resumo_censo="$linha" ;;
+         esac
+       done <<< "$saida"
+-    elif [ "${selo##*/}" = test_tentativa.sh ]; then
++    fi
++    if true; then
+       while IFS= read -r linha; do
+         if [[ "$linha" == 'DISPENSADOS '* ]]; then resumo_tentativa="${selo##*/}: $linha"; fi
+       done <<< "$saida"
+```
+
+**M2** — imprime imediatamente. Morto pelo vermelho posterior, cujo rc passou de 1 para 71 (`bin/tests/test_suite_impacto.py:787`).
+
+```diff
+--- a/bin/suite_impacto_host.sh
++++ b/bin/suite_impacto_host.sh
+@@ -74,7 +74,7 @@
+       done <<< "$saida"
+     elif [ "${selo##*/}" = test_tentativa.sh ]; then
+       while IFS= read -r linha; do
+-        if [[ "$linha" == 'DISPENSADOS '* ]]; then resumo_tentativa="${selo##*/}: $linha"; fi
++        if [[ "$linha" == 'DISPENSADOS '* ]]; then printf '%s\n' "${selo##*/}: $linha"; fi
+       done <<< "$saida"
+     fi
+     n=$((n + 1))
+```
+
+**M3** — imprime depois de `SELOS HOST`. Morto pela comparação da saída em `bin/tests/test_suite_impacto.py:781`.
+
+```diff
+--- a/bin/suite_impacto_host.sh
++++ b/bin/suite_impacto_host.sh
+@@ -86,8 +86,8 @@
+   # Devolve a prova junto do verde da bateria, preservando o diagnostico inicial [nao verificado]
+   # de um selo posterior que cair (a porta de volta classifica por esse inicio).
+   if [ -n "$resumo_censo" ]; then printf '%s\n' "$resumo_censo"; fi
++  printf 'SELOS HOST: %d verde(s)\n' "$n" [nao verificado]
+   if [ -n "$resumo_tentativa" ]; then printf '%s\n' "$resumo_tentativa"; fi
+-  printf 'SELOS HOST: %d verde(s)\n' "$n" [nao verificado]
+ }
+ 
+ # Dado do MUNDO: somente comandos fixos do executor, nunca codigo da candidata.
+```
+
+## Quem mais lê
+
+- `bin/volta_intermediaria.sh:18-25` — encaminha a saída e classifica o vermelho pelo início.
+- `bin/suite_impacto.py:303-306` — propaga a saída e o rc.
+- `bin/tests/test_censo_antes_da_vaga.sh:249-256` — seleciona os prefixos do censo e do resumo final.
+- `bin/tests/test_suite_impacto_host_mundo.sh:454-498` — verifica os resumos existentes.
+
+LEI-AKITA: origem=bin/suite_impacto_host.sh:75, testemunha=bin/tests/test_tentativa.sh:248, RED=bin/tests/test_suite_impacto.py:761, quem-mais-le=bin/volta_intermediaria.sh:18, juizes novos=0, padrao=n/a (instrumento)
+
+Perguntas de lei: 0 (`CLAUDE.md:31`).
+
+Pendente de certificação pelo Code e opus. Bateria real, selo mundo, prova da VM e produção: [nao verificado].
 
 ## 23/12 18:26 · sessao f93ff9555ba0 · IA-RESPONDE-INDISPONIVEL · construtor · origem=Code
 
@@ -1154,14 +1241,4 @@ Os tetos abaixo são propostas de escopo. Nenhuma execução em banco foi realiz
 - **O68 — FATIA DE DIA-DA-BATIDA-JUIZ-UNICO, ESPERA !.** Alimentação pela ata existe, mas o pareamento pelo tipo gravado subsiste. Medição histórica de 758 dias, 199 colaboradores. Saldo atual [nao medido]. `app/docs/BACKLOG.md:1566`, `:2574`; `app/ponto/motor_calculo_v2.py:509-564`, `:674-732`; `app/ponto/turnos.py:1387-1389`.
 - **INTERVALO-DECLARADO — FATIA DE RESOLVER-F1 condicionada à sonda.** O fluxo genérico da lâmpada apagada já emite pergunta e admite validação com materialização e recálculo. Falta verificar os casos efetivamente descobertos e a redação. 84 colaboradores, 132 dias, 7.884 minutos indenizados na competência 10, irregularidade financeira [nao medido]. `app/docs/CORTES.md:551`; `app/ponto/services/cartorio.py:2158-2196`; `app/chamados/services/disputa_emissao.py:921-989`, `:1320-1343`; `app/chamados/services/validacao.py:850-870`.
 
-## 23/12 16:20 · sessao e79513acba57 · - · - · origem=Ronald (tmux)
-
-**O136** — Viva. `get_motor` ainda consulta o juiz somente no ramo de rótulo partido. O sentido inverso cai em `MOTOR_POR_BASE`. Medidos em 03/10 dois colaboradores, dias e minutos [nao medido]. Lei L-091. Lista ao DP e cenário da V3 agora. Se o DIFF justificar alteração estrutural, fatia da PIRAMIDE-DOS-JUIZES, duas voltas propostas, com `!` para o motor. `app/docs/BACKLOG.md:1601`, `app/ponto/motor_calculo_v2.py:4111-4143`, `app/docs/LEIS.md:126`, `CLAUDE.md:192-196`.
-
-**O178** — Não abre pelo censo de 13/12, dois colaboradores sem pauta e nenhuma pauta sem prazo. O143 pousou em 14/12. A porta geral ainda permite pauta sem prazo. Lista ao DP, medir novamente pelo juiz de dono e sincronização dry. Minutos [nao medido]. `app/docs/BACKLOG.md:1645`, `app/docs/BACKLOG.md:1611`, `app/docs/RELATO.md:10602`, `app/ponto/services/pautas_dos_discordantes.py:168-214`, `app/pautas/services.py:176`.
-
-**O79** — Viva. Falta decidida tem autoridade separada, mas AUS-05 comprova perda de furo lavrado no caso sintético. Fatia da V3-BATERIA, com censo de consumidores AST e comparação entre furos apurados, faltas decididas, DiaPago e TXT. Impacto produtivo [nao medido]. Uma volta de testes e censo, eventual cura da origem em outra fatia. `app/docs/BACKLOG.md:1578`, `app/docs/FILA.md:25`, `app/ponto/tests/test_inventario_ausencia.py:105-144`, `app/folha/export.py:125-143`, `app/docs/LEIS.md:89`, `app/docs/LEIS.md:122`.
-
-**LOTE-ATRASO-ADMITIDO** — Viva, registrada, espera `!`. A tela antecedente está fechada e a validação individual existe. O lote atual aceita somente classe A, recusando delta fora da tolerância. Sonda pela fila classificada, delta sinalizado e regime de pontualidade, agrupados por competência, pessoa e dia. Teto do novo lote e efeito monetário [nao medido]. Lei falta para definir o teto e condições da validação ampliada. Zero voltas agora, duas propostas após aval. `app/docs/BACKLOG.md:1475-1476`, `app/chamados/services/validacao.py:1196-1280`, `app/chamados/services/validacao.py:1361-1403`, `app/chamados/juizes.py:2138-2243`, `app/docs/PROMPTS.md:314-316`.
-
-_6883 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6884 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
