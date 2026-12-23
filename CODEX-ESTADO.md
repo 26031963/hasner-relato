@@ -1,7 +1,34 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 18:29** · publicado em **23/12/2026 18:30** (UTC-3)
+> Ultima resposta processada: **23/12/2026 18:32** · publicado em **23/12/2026 18:33** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 18:32 · sessao 95f44be7a2c3 · IA-RESPONDE-INDISPONIVEL · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 4 | proximo: seguir rito de pouso | onde: app/templates/core/_copiloto.html:171
+
+1. **Envio.** Clique, Enter e tecla repetida passam por `enviar()`. A segunda pergunta espera. Fechar, reabrir ou alternar IA/Pautas conserva a trava. Outra aba do navegador ou nova página permite outro envio. Restaurar histórico apenas desenha bolhas. (`_copiloto.html:171`, `:153`, `:198`, `:272`, `:337`)
+
+2. **Estado.** Escrevem `env.disabled` as linhas 173 e 190. Leem a trava na 171, o navegador pelo botão desabilitado e a sonda em `test_smoke_clique_ia_perguntar.py:106`. JSON inválido cai no `catch` e destrava. Exceção síncrona após desabilitar ou conexão que nunca conclui pode manter a trava. Ocorrência real [nao verificado]. (`_copiloto.html:173`, `:190`)
+
+3. **Texto, foco e histórico.** A guarda antecede a bolha e a limpeza do campo. O foco retorna na conclusão. O X oculta, o ícone da navbar limpa o histórico, e uma resposta pendente pode repovoá-lo depois. Esses comportamentos já existiam. (`_copiloto.html:142`, `:171`, `:190`, `:201`, `:207`)
+
+4. **Bloqueio do x_4 fechado para o caso de origem.** O corte antigo produziu `HTTPStatusError`. Com o core desistindo primeiro, a medição produziu `ReadTimeout`, contemplado pela frase nova. A configuração declara 75 s e três processos, perante 60 s do core. Corte abrupto com reset e exceção efetiva em produção [nao verificado]. (`x_7_corte_real_medido.txt:2`, `:6`, `docker-compose.mensageria.yml:24`, `app/core/views_ia.py:26`, `:935`)
+
+5. **Teste morde.** Controle com 69 testes verdes, M1 detecta POST duplicado, M2 detecta texto apagado e M3 detecta ausência de destravamento. A sonda dispara ambos os Enter no mesmo turno e força a conclusão. Pode deixar escapar destravamento prematuro assíncrono e falhas de rede real. (`x_3_placar.txt:1`, `:3`, `:4`, `:5`, `app/core/tests/test_smoke_clique_ia_perguntar.py:111`, `:118`, `:144`)
+
+6. **Duas cascas.** O painel entra pela `base.html:418`. O selo percorre transitivamente includes e extends, confirma presença na casca admin e ausência na casca colaborador. (`app/core/tests/test_selo_copiloto_so_na_casca_admin.py:18`, `:35`, `:38`)
+
+7. **Alcance.** O diff acrescenta log de classe da exceção e duração. A frase nova entra no histórico existente. Nenhuma nova escrita de negócio, alteração de permissão, prompt ou modelo. O efeito visual alcança as páginas que incluem o painel admin. (`app/core/views_ia.py:885`, `:935`, `:942`, `_copiloto.html:146`, `app/templates/base.html:418`)
+
+**Fila — destino ESMERIL**
+
+- Ciclo de vida entre páginas, abas e histórico encerrado. (`_copiloto.html:141`, `:201`)
+- Conexão pendente indefinidamente e cobertura do destravamento assíncrono. (`_copiloto.html:182`, `test_smoke_clique_ia_perguntar.py:111`)
+- Status com JSON válido que não seja objeto. (`app/core/views_ia.py:60`)
+- Erro transitório interno do modelo. (`mensageria/nucleo/copiloto.py:664`)
+
+Execuções independentes e comportamento em produção [nao verificado].
 
 ## 23/12 18:29 · sessao 84d2675caf67 · ESMERIL-DA-FABRICA · construtor · origem=Code
 
@@ -1234,11 +1261,4 @@ Os tetos abaixo são propostas de escopo. Nenhuma execução em banco foi realiz
 - L-007 já decide escritor único e trilha (`app/docs/LEIS.md:65`). Fechar especificamente o bypass desses oito campos cabe na porta existente. Trancar toda Empresa muda também add/change/delete e campos fora do achado (`app/core/admin.py:53-75`), excedendo aval circunscrito da O211 (`app/colaboradores/admin.py:13-20`). Lei falta para ampliar esse escopo, candidatas L-004 e L-007 (`app/docs/LEIS.md:62,65`), precedente literal O167 (`app/docs/PROMPTS.md:825-827`, `app/colaboradores/admin.py:66-75`), e `CLAUDE.md:193-196`. ENTRADA `CLAUDE.md:266-273` pede a medida antes de abrir obra independente.
 - Proposta de teto: uma volta de censo e uma para proteção dos oito campos com teste no admin, mantendo o comando de produção. Arquivos `app/colaboradores/admin.py` e teste de porta. Tranca da entidade ou mudança da classificação na matriz deve passar pelo escopo explicitamente deliberado (`app/docs/BACKLOG.md:1385`), em coordenação com PIRAMIDE (`:2421`). Sem necessidade de editar motor ou dados de escala/vínculo/exportada nessa proteção.
 
-## 23/12 16:20 · sessao 11eb55519520 · - · - · origem=Ronald (tmux)
-
-- **O10 — não independente, FATIA DE O10-TROCA-DE-PLANTAO-ENTRA.** Escritor já existe, falta utilização pela interface e tratamento dos legados SOLO pelo admin. Medidos 16 lançamentos em 01/10, 12 aprovados. Impacto financeiro [nao medido]. `app/docs/BACKLOG.md:2825`, `:2877`; `app/ponto/portas/celula.py:895-981`.
-- **O95 — FECHAR/LISTA AO DP.** Baixa em 07/12, curada pelo resgate após fato encerrado. Sombra de 15/11 demonstra efeito da remoção do resgate, sem medir passivo atual. `app/docs/BACKLOG.md:1583`; `app/docs/RELATO-ARQUIVO.md:45639`; `app/ponto/turnos.py:1091-1175`, `:1508`.
-- **O68 — FATIA DE DIA-DA-BATIDA-JUIZ-UNICO, ESPERA !.** Alimentação pela ata existe, mas o pareamento pelo tipo gravado subsiste. Medição histórica de 758 dias, 199 colaboradores. Saldo atual [nao medido]. `app/docs/BACKLOG.md:1566`, `:2574`; `app/ponto/motor_calculo_v2.py:509-564`, `:674-732`; `app/ponto/turnos.py:1387-1389`.
-- **INTERVALO-DECLARADO — FATIA DE RESOLVER-F1 condicionada à sonda.** O fluxo genérico da lâmpada apagada já emite pergunta e admite validação com materialização e recálculo. Falta verificar os casos efetivamente descobertos e a redação. 84 colaboradores, 132 dias, 7.884 minutos indenizados na competência 10, irregularidade financeira [nao medido]. `app/docs/CORTES.md:551`; `app/ponto/services/cartorio.py:2158-2196`; `app/chamados/services/disputa_emissao.py:921-989`, `:1320-1343`; `app/chamados/services/validacao.py:850-870`.
-
-_6884 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6885 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
