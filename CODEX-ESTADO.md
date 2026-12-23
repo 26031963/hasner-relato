@@ -1,7 +1,49 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 08:33** · publicado em **23/12/2026 08:33** (UTC-3)
+> Ultima resposta processada: **23/12/2026 08:34** · publicado em **23/12/2026 08:35** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 08:34 · sessao dd7a3f1407a0 · INTERVALO-FILA-DO-OPUS · leitura · origem=Code
+
+RESUMO: achado | decisao: medida | proximo: medir e fechar contrato de cadastro | onde: app/docs/BACKLOG.md:3003
+
+A INTERVALO-PRE-ASSINALADO-CONTRATO fechou em 23/12. `app/docs/BACKLOG.md:2955`  
+A identificação Git da cópia como main está [nao verificado].
+
+### Entrada de obra
+
+| Item | Ainda existe? | Quem sente e efeito | Saída 7b | Cruzamento |
+|---|---|---|---|---|
+| 1. Dia 0/00 | Sim. `app/escala/models.py:705` | Cadastro. 0/407 tipos com colisão na medida anterior. Sem dinheiro errado. `app/docs/RELATO.md:8988` | Nada agora. | Entrada da célula. |
+| 2. Personalizada | Sim. `app/escala/models.py:781` | Tela/DP. Recusa jornada fictícia. Pessoas [nao verificado]. | Validação pelo horário real do dia. | Modelo hospeda juiz da célula. `app/core/juizes.py:192` |
+| 3. Minutos divergentes | Sim. `app/ponto/juiz_batida.py:153-185` | Folha. Pode alterar indenização. Pessoas e valores [nao verificado]. `app/docs/RELATO.md:6829` | Caso na bateria v3 e medida. | `app/ponto/turnos.py:1583`. DIA-DA-BATIDA-JUIZ-UNICO, `app/docs/BACKLOG.md:1943`. |
+| 4. Legado impede edição | Sim. `app/escala/models.py:356`, `app/chamados/services/limbo_folgas.py:76-87` | DP. Impede aceite. Dois colabs ligados a tipo irregular na medida anterior. Edições recusadas [nao verificado]. `app/docs/RELATO.md:6466,8268` | Lista ao DP e correção cadastral. | Aceite também consta na O121 F2. `app/docs/BACKLOG.md:1415` |
+| 5. Lista só piso 60 | Sim. `app/relatorios/pendencias.py:138` | DP. Omissão na lista, sem escrita financeira direta. Pessoas [nao verificado]. | Lista ao DP. Escopo de 60 deliberado. `app/docs/RELATO.md:9400` | Validação existente. |
+| 6. Ajuste automático | Sim. `app/escala/management/commands/ajustar_escalas_auto.py:95` | DP. Recusa interrompe lote; ajustes anteriores podem permanecer aplicados. Pessoas [nao verificado]. | Lista ao DP pelo DRY. | Derivação e regeneração da célula. `app/escala/services/escala_auto_executor.py:101-114` |
+| 7. Cópia perde indenizável | Sim. `app/escala/services/cadastro_tipo.py:391-413` | Cadastro e folha. Pode alterar dinheiro futuro. Pessoas [nao verificado]. `app/docs/LEIS.md:79` | Preservar a escolha na origem. | Entrada do juiz da ata. `app/ponto/juiz_batida.py:438` |
+| 8. ERROR como prova | Histórico confirmado. Erro atual [nao verificado]. `app/docs/RELATO.md:6747` | Certificação. Efeito no produto [nao verificado]. | Nada próprio. RED pela regra. `CLAUDE.md:169-176` | [nao verificado] |
+| 9. Smoke de 1 s | Sim. `app/core/tests/test_smoke_feriado_chromium_encerramento.py:78,145` | Teste. Sem efeito financeiro. | Nada. Saldo já aceito. `app/docs/BACKLOG.md:3005` | Instrumento. |
+| x₂. Aviso da base | Ausente. `app/escala/services/cadastro_tipo.py:302-309` | Tela/DP. 36/242 tipos, 41 colabs nas comps 10/11. Efeito financeiro [nao verificado]. `app/docs/RELATO.md:9135` | Aviso que permite salvar. `app/docs/RELATO.md:15305` | Juiz existente `app/escala/servico_jornada.py:159`. |
+
+### 1. Fatia escolhida — cadastro (2, 7 e x₂)
+
+| Arquivo | Regra e RED | Mutante |
+|---|---|---|
+| `app/escala/models.py:758-835` | Personalizada seg. 06–10, ter. 15–19, pausa zero: aceita. Dia real acima de 6 h com pausa 59: recusa. | Restaurar piso sobre envelope fictício ou dispensar piso do HPD. |
+| `app/escala/services/cadastro_tipo.py:391-413` | Cópia preserva `True` e `False`, inclusive indenizável com pausa inferior a 60. | Omitir a flag. |
+| `app/escala/views_wizard.py:110-126` | Avisar divergência nos dois sentidos pelo juiz existente. Vão 120/121, concordância, noturno legítimo e legado. | Omitir aviso, inverter comparação ou recusar noturno legítimo. |
+
+**Teto proposto:** uma fatia, duas voltas. Mão única por `models.py`. `bin/mao_unica.py:31-34`. Sem necessidade de editar os três arquivos da O121 pelo recorte acima.
+
+### 2. Medida antes do construtor
+
+- **Cadastro:** todos os tipos e vínculos vigentes, `TipoEscala.violacoes_intervalo_piso_legal()` e `piso_intervalo_art71()`. Contar falsas recusas da personalizada, legado e piso 15. `app/escala/models.py:6,830`, `app/escala/alimentacao.py:227`.
+- **Ajustes e cópias:** `dry_da_frota()`, propostas automáticas e tipos indenizáveis vinculados. A cópia histórica não registra diretamente o original. Perda efetiva [nao verificado]. `app/escala/services/escala_auto.py:163`, `app/escala/services/cadastro_tipo.py:406`.
+- **Dinheiro:** universo inteiro das comps 12 e 11, por `universo_da_competencia()`, `janela_fechamento()`, `intervalo_cadastrado()` e `recalcular_fechamento_mes(somente_leitura=True, calcular_devido=True)`. Colabs, dias, minutos por rubrica e competência. `app/ponto/services/fechamento.py:511,654`, `app/ponto/janelas.py:66`, `app/ponto/juiz_batida.py:136`. Aplicar o limite da entrada. `CLAUDE.md:262-276`.
+
+### 3. Lei
+
+**Nenhuma pergunta nova.** L-031 decide a flag, L-032 a autoridade do intervalo cadastrado e L-091 a geometria. A saída simples já está decidida pela MENOS-E-MAIS. `app/docs/LEIS.md:79,82,126`, `CLAUDE.md:179-183`.
 
 ## 23/12 08:33 · sessao c2d617b9da6c · - · - · origem=Ronald (tmux)
 
@@ -1322,59 +1364,4 @@ Execução desse contraexemplo e ocorrência atual na frota [nao verificado]. A 
 
 **6. Pouso.** Segundo bloqueio: falta comprovar a entrega obrigatória — igualdade integral dos dois comandos reais, decisões, gravados, exportadas, ganho efetivo, consultas, suíte inteira, censo e opus final [nao verificado]. O placar fornecido comprova 179 testes e sete mutantes abatidos (`x_5_placar.txt:1-9`, anexo). Portão obrigatório em `CLAUDE.md:166-178`. [nao verificado]
 
-## 23/12 08:00 · sessao 875be64cdd8d · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
-
-RESUMO: achado | proximo: encaminhar os quatro saldos à bateria v3 e encerrar a fatia 2/2 | onde: app/docs/BACKLOG.md:2955
-
-**A fatia 2/2 não justifica abrir construtor.** O calculador lavra a versão oráculo, enquanto calendário e exportação consomem a versão motor. O destino existente é a bateria v3. `app/ponto/services/fechamento.py:1519-1551`, `CLAUDE.md:268-283`.
-
-### S1 — Noturno prorrogado após a pausa
-
-- **Hoje:** defeito do calculador. O motor preserva os 420 minutos-relógio. O oráculo divide o par pela pausa, perdendo 180 minutos de prorrogação. Regra L-035. `app/ponto/motor_calculo_v2.py:1109-1112`, `app/ponto/calculador/regras.py:82-89`, `app/docs/LEIS.md:85`.
-- **Impacto:** dos 341 carimbados com noturno positivo, nenhum tem prorrogação ativa e todos passam na conta do relógio pela regra. Incidência de S1 fora desse recorte [nao verificado]. `x_3_universo_b1.txt:18-32`.
-
-### S2 — Intrajornada da FT no dia misto
-
-- **Hoje:** defeito do calculador. O motor soma a intra normal e a da FT. O oráculo usa a intra carimbada como valor do dia e perde os 60 minutos da FT no contraexemplo. A regra está decidida pelo corte FOLGA-TRABALHADA-NAO-APAGA-RUBRICA, item 2. `app/ponto/motor_calculo_v2.py:399`, `app/ponto/calculador/alimentacao.py:626-638`, `app/ponto/calculador/regras.py:885-896,1006-1010`, `app/docs/PROMPTS.md:299`.
-- **Impacto:** zero mistos nos 483 carimbados da comp 11 e 467 da comp 12. Fora desse recorte [nao verificado]. `x_3_universo_b1.txt:2,4,6,8`.
-
-### S3 — FT no trabalhado da L-093
-
-**Hoje:** permanece a divergência. O motor soma períodos normais, dando teto 30. A releitura acrescenta a FT, dando teto zero. A cura d45c06645 exclui dias com FT do novo desconto de duração. `app/ponto/motor_calculo_v2.py:1163,1240-1245,1400-1402`, `app/ponto/calculador/periodo.py:830-835`.
-
-**Candidatas à resposta de lei**
-
-- L-093 define o teto pelo trabalhado do dia, sem explicitar a composição normal + FT. `app/docs/LEIS.md:113`.
-- L-084 e FOLGA-TRABALHADA-NAO-APAGA-RUBRICA extinguem a pontualidade da própria FT, sem decidir sua contribuição ao teto do período normal. `app/docs/LEIS.md:118`, `app/docs/PROMPTS.md:299`.
-- L-085 determina o dia da jornada. L-097 e L-TETO-USA-O-TRABALHADO-REAL tratam do minuto bloqueado pela janela. `app/docs/LEIS.md:119,117`, `app/docs/PROMPTS.md:14`.
-- TETO-PAUSA-BATIDA-2212-0110 resolve exclusivamente a dedução da pausa por duração. `app/docs/CORTES.md:1018-1023`.
-
-**Lacuna confirmada:** Ronald retirou expressamente a afirmação de que 30 era o número da lei, preservou o motor b1 e deixou a pergunta no BACKLOG. `app/docs/PROMPTS.md:4215`.
-
-Impacto observado de zero dias mistos carimbados. Impacto nos demais dias mistos [nao verificado]. `x_3_universo_b1.txt:2,4,6,8`.
-
-### S4 — Fator noturno da col174
-
-- **Hoje:** defeito do calculador. O motor aplica corretamente 60/52,5 no 6x1. A cláusula 38-d afasta a hora reduzida exclusivamente no 12x36. O calculador conserva o parâmetro mensal mesmo após resolver a escala diária. `app/docs/LEIS.md:86`, `app/core/regua_cct.py:470-472`, `app/ponto/calculador/alimentacao.py:479-495,597-608,653`.
-- **Impacto:** comp 11, uma pessoa, dois dias, 69,06 minutos divergentes. Comp 12, zero entre carimbados. O RELATO identifica col174 em 07 e 14/11. Os 76 dias 6x1 examinados têm fator correto no motor. `x_3_universo_b1.txt:6,30`, `app/docs/RELATO.md:12321,12325`.
-
-### Contagem que falta
-
-- S1 — comparar `rubricas_por_dia` com `calcular_noturnas` nos pares efetivos com pausa recortada e prorrogação ativa. `app/ponto/calculador/alimentacao.py:650-653`, `app/ponto/motor_calculo_v2.py:1095`.
-- S2 — agrupar normal e FT pelo dia da jornada, filtrar carimbo e comparar a intra do oráculo com a soma dos períodos. `app/ponto/motor_calculo_v2.py:321,399`.
-- S3 — nos dias mistos, medir ambas as opções do teto pela função real, variando somente a contribuição da FT ao trabalhado. `app/ponto/motor_calculo_v2.py:1205,1400-1402`.
-- S4 — comparar réguas por fatia e minutos legais com relógio igual, isolando a diferença do fator. `app/ponto/calculador/nucleo.py:328-335`, `app/ponto/calculador/alimentacao.py:653`.
-- Em todos, contar pessoas distintas, dias e minutos por competência, incluindo não carimbados. A sonda registra 248 ocorrências de erro e 356 lacunas. Cobertura integral e dinheiro exportado [nao verificado]. `x_3_universo_b1.txt:2,4,6,8`.
-
-### Fechamento
-
-| Saldo | Afeta | Dono | Saída | O que falta |
-|---|---|---|---|---|
-| S1 | 180 min no caso de papel | Calculador | Bateria v3 | Incidência real [nao verificado] |
-| S2 | 60 min no caso de papel | Calculador | Bateria v3 | Incidência real [nao verificado] |
-| S3 | Teto 0 ou 30 | Ronald, questão de lei | Bateria v3, caso pendente | Resposta da lei (`PROMPTS.md:4215`) |
-| S4 | 1 pessoa, 2 dias, 69,06 min no oráculo (`x_3_universo_b1.txt:6`) | Calculador | Bateria v3 | Extensão do defeito [nao verificado] |
-
-**Teto de construção: zero voltas.** A bateria existente admite caso com dúvida de lei como `skip` acompanhado da pergunta. `app/docs/BACKLOG.md:1779`. Encerrar a fatia como obra independente, conforme `CLAUDE.md:268-283`.
-
-_6742 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6743 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
