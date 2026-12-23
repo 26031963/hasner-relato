@@ -630,6 +630,7 @@ Estavam no indice como vigentes e alguma clausula nao tem efeito. Gerada do ESTA
 - `GESTAO-DE-CAMPO-ESQUELETO-2212-1930` (corte de 22/12, obra GESTAO-DE-CAMPO: primeira tela, so com dados de exemplo, 1 volta; excecao escrita ao item (2) da ENTRADA-DE-OBRA; sem lei nova)
 - `PREVIEW-MEDE-ANTES-2212-2005` (corte de 22/12, so leitura, obra PREVIEW-REOFERECE-RECUSADA: a medida antes e depois da O121 vem antes de decidir se constroi; sem lei nova)
 - `RUNNER-FECHA-CONTRATO-2212-2120` (corte de 22/12, so leitura, obra ESMERIL-DA-FABRICA: fecha as duas lacunas do contrato do orquestrador e cobra o RUNNER.md; sem lei nova)
+- `FATIA-B-CONSTROI-JA-2212-2140` (corte de 22/12, obra ESMERIL-DA-FABRICA: a fatia b do registro do job comeca sem esperar o pouso da a16c; emenda so o inicio da etapa 2 no item (6) do PROVA-POR-ENTRADA-2112-0845; a ordem de pouso nao muda; teto 2 voltas; sem lei nova)
 
 ## CORTES que viraram lei
 
