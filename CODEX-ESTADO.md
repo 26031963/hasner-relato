@@ -1,7 +1,53 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 15:58** · publicado em **23/12/2026 15:59** (UTC-3)
+> Ultima resposta processada: **23/12/2026 16:01** · publicado em **23/12/2026 16:01** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 16:01 · sessao 067b85df4a33 · IA-RESPONDE-INDISPONIVEL · leitura · origem=Code
+
+RESUMO: vermelho | proximo: encerrar a volta sem pouso | onde: docker-compose.mensageria.yml:24 [nao verificado]
+
+1. **Mesma classe? Sim.** Laudo 1: “regressão de disponibilidade” (`x_2_laudo_1.md:22`). Laudo 2: “B1 permanece parcialmente aberto” (`x_3_laudo_2.md:3`).
+
+2. **Quanto afeta?** 101 mortes em 30 dias, sete diurnas, cinco perguntas de duas pessoas pela tela. Pico reconstruído de duas perguntas simultâneas. PostgreSQL com 6/100 conexões e 12 GB livres na VM (`x_5_medidas.txt:2-10`). Colabs e minutos por competência [nao verificado].
+
+3. **B1 residual.** A saturação por três perguntas permanece hipótese. A frase decisiva exige “ausencia de produtor nas portas de producao pertinentes demonstrada” (`CLAUDE.md:170`). O diário registra o momento da gravação (`mensageria/nucleo/models.py:217`). Subtrair 30 segundos de todos os términos pode distorcer os intervalos entre chegadas (`x_5_medidas.txt:8`). Portanto, **“Duvida bloqueia” ainda se aplica** (`CLAUDE.md:171`).
+
+4. **DECIDIDO PELA LEI 7b — (c), encerrar esta volta sem pouso**, deixando a cura pendente. A opção (a) perderia a garantia exigida pelo PRINCIPIO. A opção (b) exigiria uma alteração cuja suficiência permanece [nao verificado]. O custo de (c) é manter o bug confirmado (`x_4_aval.txt:2,4`). [nao verificado]
+
+5. **Não.** A frase sustentada é “pico estimado de duas perguntas simultâneas nos 30 dias analisados” (`x_5_medidas.txt:7-11`). O máximo efetivamente observado nas chegadas está [nao verificado].
+
+Nota de leitura: uma janela excedeu a dieta solicitada, com 141 linhas (`CLAUDE.md:150`).
+
+## 23/12 16:01 · sessao aa83907f0b79 · ESMERIL-DA-FABRICA · construtor · origem=Code
+
+RESUMO: achado | proximo: VM rodar selo e mutantes | onde: bin/tests/test_tentativa.sh:127
+
+- **C15:** usa `/usr/bin/grep`, com extensões e exclusões exatas. Erro 2 é vermelho (`bin/tests/test_tentativa.sh:131-148`).
+- **C14:** corrigidos três verdes indevidos, fechamento órfão, abertura tardia e chave JSON duplicada (`bin/tentativa.py:25-29,52,68`).
+
+### Classes da D-2
+
+| Classe | Prova |
+|---|---|
+| Verde sem prova | C14, `bin/tentativa.py:68` |
+| Concorrência | C13, `bin/tentativa.py:35-40` |
+| Linha cortada | C14, `bin/tentativa.py:52-66` |
+| Tentativa repetida | C14, `bin/tentativa.py:70-74` |
+| Segundo juiz | `bin/tentativa.py:72,105,148` |
+| Relógio | `bin/tentativa.py:31-33` |
+| Campo ambíguo | C14, `bin/tentativa.py:25-29` |
+| Segredos | C1/C11, `bin/tentativa.py:82-86,140-145`. Diário do ambiente [nao verificado]. |
+
+### Mutantes
+
+M2 e M3 produziram os vermelhos esperados. Os novos mutantes retiram a guarda da ordem, das chaves únicas, da duplicidade, das extensões, das exclusões exatas ou do erro do grep. Todos produziram o RED correspondente (`bin/tests/test_tentativa.sh:116-149`).
+
+**C10, C12, C14 e C15 imprimiram VERDE.** AST, `bash -n` e `git diff --check` passaram. C1–C9, C11, C13, os demais mutantes e Ruff nesta volta [nao verificado]. [nao verificado]
+
+Teto respeitado, `bin/tentativa.py:200` e `bin/tests/test_tentativa.sh:250`.
+
+[Relatório completo, RED e patches dos mutantes](</tmp/tmp.BiLEdlTNAv/r.md>).
 
 ## 23/12 15:58 · sessao a88965a403cc · O121 · leitura · origem=Code
 
@@ -1549,79 +1595,4 @@ Leitura concluída. Nenhum arquivo criado, editado ou apagado.
 
 5. **Teto e motor.** A tentativa pela porta parcial sem tocar o motor foi expressamente autorizada em `app/docs/CORTES.md:614`. O aval posterior JUSTIFICATIVA-B-NAO-FECHA exigiu leitura da mesma fonte pelo motor (`app/docs/CORTES.md:631`). O corte de 14/11 exige motor e `periodos_justificados` consumindo um número só (`app/docs/CORTES.md:693`). Como o motor trabalha com conjunto de datas e abono binário (`app/ponto/motor_calculo_v2.py:3028-3050`), corrigir exclusivamente o mapa financeiro deixa a regra incompleta. O aval anterior foi gasto (`app/docs/BACKLOG.md:3508`). Uma cura integral na V2 precisa de novo `!` e DIFF prévio de frota (`CLAUDE.md:123,193-196`, `app/docs/BACKLOG.md:2570`). A saída atual cabe em uma entrega de lista e casos, sem abrir construção independente.
 
-## 23/12 14:50 · sessao 0d92b166aabf · V3-BATERIA-DE-CASOS-PELA-REGRA · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 4 | proximo: conferir mensagem do commit e executar os selos de host | onde: bin/tests/test_inventario_gerador.sh:6
-
-## 1. Bloqueios anteriores
-
-**Ambos resolvidos na árvore candidata.**
-
-- **INVENTARIO:** `ler_casos` seleciona quatro módulos explícitos e arquivos `test_inventario_*.py`. O arquivo novo fica fora dos dois conjuntos. A leitura usa AST, sem seguir imports. Portanto, os testes S4 sem etiqueta ficaram fora do gerador. (`app/folha/tests/_inventario_bateria.py:8-12`, `bin/gerar_inventario.py:208-256`)
-- **col211:** a busca nos arquivos Python de `app/` encontrou zero ocorrências de `col211` e da matrícula 992911. O arquivo anteriormente reprovado termina no teste da pausa interior, anterior ao acréscimo rejeitado. (`app/ponto/tests/test_bateria_lavratura.py:1549-1597`)
-
-O registro do col211 permanece no BACKLOG com os 660 minutos pela regra, 599 recalculados e 660 gravados, conforme a decisão de retirada. (`app/docs/BACKLOG.md:1378`, `app/docs/BACKLOG.md:1779`)
-
-## 2. S4
-
-A classe coincide linha a linha com o x_1 fornecido, considerando o CPF raspado. Foram preservados cadastro, vínculos, batidas, fechamento, asserções, decorador e gêmeo. A igualdade literal do CPF e com a versão intermediária do x_2 está [nao verificado]. (`app/ponto/tests/test_v3_fator_noturno_vinculo.py:14-62`)
-
-Todos os imports são utilizados:
-
-- `unittest`, `freeze_time`, `AGORA` nos decoradores.
-- `time`, `Colaborador`, `Posto`, `TipoEscala` no cadastro.
-- `DiaPago`, `ANO` na consulta.
-- `dia`, `NOTURNO`, `UM_DIA`, `_Inventario` na montagem e herança.
-
-(`app/ponto/tests/test_v3_fator_noturno_vinculo.py:3-62`)
-
-**Sem duplicação de testes pela importação.** `_Inventario` contém apenas auxiliares. A classe concreta `InventarioEscalaTest`, que possui os testes anteriores, fica no módulo original. O runner delega a descoberta ao `DiscoverRunner`. (`app/ponto/tests/test_inventario_escala.py:47-189`, `app/ponto/tests/test_v3_fator_noturno_vinculo.py:11`, `app/core/runner_quarentena.py:72-76`)
-
-## 3. Selos
-
-| Selo | Resultado pela leitura |
-|---|---|
-| Relógio | Cumpre. `freeze_time(AGORA)` satisfaz o predicado do varredor. `AGORA` é fixo. (`app/core/tests/test_selo_teste_sem_relogio.py:29-59`, `app/ponto/tests/test_v3_fator_noturno_vinculo.py:14`, `app/ponto/tests/test_inventario_escala.py:25`) |
-| Nome | Fixture denominada `V3 FIXTURE FATOR NOTURNO`. O selo consulta arquivos rastreados do repositório público contra nomes do banco. Resultado efetivo [nao verificado]. (`app/ponto/tests/test_v3_fator_noturno_vinculo.py:23`, `bin/tests/test_publicacao_sem_nome.sh:37-81`) |
-| Cadastro | As escritas da fixture ficam excluídas pelo censo de produção. A criação de `TipoEscala` passa pela validação do modelo. (`app/colaboradores/tests/test_chokepoint_cadastro_gate.py:46-48`, `app/core/censo_escritas.py:74-90`, `app/escala/models.py:934`) |
-| Inventário pessoal | O selo examina campos de modelos Django. A classe nova apenas utiliza modelos existentes. (`bin/inventario_pessoal_dos_modelos.py:65-80`, `app/ponto/tests/test_v3_fator_noturno_vinculo.py:8-10`) |
-| Proporção | O caminho novo satisfaz o critério B de arquivo de teste e fica fora da exceção nominal. (`bin/selo_proporcao.py:110-128`, `app/docs/CORTES.md:647`) |
-
-Execução efetiva dos selos e classificação do diff pelo Git [nao verificado].
-
-## 4. S1 e sábado
-
-**S1 preservado.** Coincide com o x_1 raspado, inclusive gabarito de 420 minutos de relógio e 480 legais, pela L-035. (`app/ponto/tests/test_v3_dobra_split_noturno_porta.py:182-241`, `app/docs/LEIS.md:85`)
-
-**Sábado preservado.** Coincide com o x_1 raspado, inclusive as tuplas do pino e do gêmeo. (`app/ponto/tests/test_o62_pausa_sem_marco_no_dia.py:260-310`)
-
-A frase do docstring permanece mais abrangente que a prova. O RED está na leitura histórica auxiliar. Os 240 minutos previstos entram como argumento e o realizado é conferido pela asserção. (`app/ponto/tests/test_o62_pausa_sem_marco_no_dia.py:296-310`)
-
-## 5. Mensagem do commit [nao verificado]
-
-[nao verificado]. A cópia não contém metadados Git e os anexos não fornecem a mensagem candidata.
-
-A linha LEI-AKITA deve refletir os três casos conservados e reconhecer o gerador do INVENTARIO, chamado pelo RELATO, cuja seleção foi respeitada pela mudança do S4. (`CLAUDE.md:62-64`, `bin/relato.sh:175`, `bin/gerar_inventario.py:232-235`)
-
-## Fila
-
-1. S4 ainda carece do espelho 6x1 → 12x36. (`app/ponto/tests/test_v3_fator_noturno_vinculo.py:30-35`)
-2. Alcance do RED e precisão do docstring do sábado. (`app/ponto/tests/test_o62_pausa_sem_marco_no_dia.py:296-310`)
-3. Contrato histórico concorrente do override fixo vazio, que exige 60 minutos. (`app/ponto/tests/test_o62_pausa_sem_marco_no_dia.py:204-205`)
-4. Explicitar nos registros do BACKLOG que o col211 está pendente de reconstrução. (`app/docs/BACKLOG.md:932`, `app/docs/BACKLOG.md:1378`, `app/docs/BACKLOG.md:1779`)
-
-Titularidade dos CPF de fixture, recorte, suite inteira e resultados dos selos de host [nao verificado]. [nao verificado]
-
-Pelo PRINCIPIO, nenhum dos quatro achados de fila sustenta bloqueio nesta árvore. Os portões de execução continuam pendentes de comprovação. (`CLAUDE.md:165-178`)
-
-## 23/12 14:50 · sessao 81e7a7105df6 · - · - · origem=Ronald (tmux)
-
-- CORTES.md:693 determina literalmente “a justificativa aprovada paga o que FALTA para o trabalhado do dia chegar ao previsto, nunca mais que isso e nunca negativo”. Inclui `esqueci_saida` aprovada sem saída informada, todo trabalho realizado e encaminhamento do excedente à porta de HE. PROMPTS.md:2312 confirma `max(0, previsto - trabalhado)`.
-- CORTES.md:608 exige DIFF de frota publicado antes da pergunta do motor, preservando ausência de novas faltas e perdas de DSR. [nao verificado]
-- A L-032 determina a composição da jornada descontada da pausa prevista, observada a exceção do turno interrompido em até quatro horas. LEIS.md:82, CORTES.md:811.
-- A célula fornece o previsto e o realizado soberanos. Seus leitores devem compartilhar a mesma autoridade. LEIS.md:60,71.
-- O formulário pede “Informe o horário mais próximo do real”. A API declara `requer_saida=True`, e a aprovação com entrada vinculada materializa a saída pela porta de batida. A aprovação sem saída também é possível e está expressamente contemplada pela regra de 14/11. app/templates/ponto/justificativa_form.html:60-63, app/api/views.py:1979, app/ponto/services/justificativa.py:385-455, app/docs/CORTES.md:693.
-- LEIS.md:371,442 indexa os dois cortes sob a seção de atos dispensados do selo (LEIS.md:212). O conteúdo vinculante da fórmula consta de CORTES.md:693 e PROMPTS.md:2312.
-- A classificação individual como cadastro por falta de casamento de batida ao marco permanece [nao verificado]. CORTES.md:614.
-
-_6856 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6858 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
