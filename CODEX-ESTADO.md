@@ -1,7 +1,184 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 04:19** · publicado em **23/12/2026 04:20** (UTC-3)
+> Ultima resposta processada: **23/12/2026 04:21** · publicado em **23/12/2026 04:22** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 04:21 · sessao f8ad779a71d9 · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 4 | proximo: DIFF das comps 10, 11 e 12 na sombra e opus final | onde: app/ponto/services/cartorio.py:1439
+
+## 1. A regra e a bateria
+
+| Caso | Piso pela regra | Conferência |
+|---|---|---|
+| G1. Diurno | D | Correto. `app/ponto/tests/test_pisos_adesao_f5.py:137` |
+| G2. Noturno, entrada após meia-noite | D, dia do turno | Correto. `app/docs/LEIS.md:119`, `app/ponto/tests/test_pisos_adesao_f5.py:142` |
+| G3. Entrada aberta | D, mesmo sem saída | Correto. `app/ponto/tests/test_pisos_adesao_f5.py:156` |
+| G4. Saída sem entrada | D, quando reclamada pelo turno de D | Correto. `app/ponto/tests/test_pisos_adesao_f5.py:166` |
+| G5. Primeira retratada | Dia da primeira viva, D+2 | Correto. `app/docs/LEIS.md:76`, `app/ponto/tests/test_pisos_adesao_f5.py:172` |
+| G6. Ninguém bateu | Ausente, inclusive se todas foram retratadas | Correto. `app/ponto/tests/test_pisos_adesao_f5.py:179` |
+| G7. Primeira marca sem reclamante, seguida de par da véspera | D+1 | Correto. `app/docs/CORTES.md:446`, `app/ponto/tests/test_pisos_adesao_f5.py:443` |
+| G8. Virada da competência | 20/12, competência 12 | Correto. `app/docs/LEIS.md:125`, `app/ponto/tests/test_pisos_adesao_f5.py:200` |
+| G9. Primeira marca após meia-noite junto à troca de vínculo | D, se reclamada pelo vínculo anterior | Caso combinado sem prova específica. [nao verificado] |
+| G10. Troca de vínculo, pares 22–02 e 06–11 | D, com jornadas separadas | Correto. `app/docs/LEIS.md:155`, `app/ponto/tests/test_pisos_adesao_f5.py:210` |
+| G11. Marca sem turno reclamante | Dia local da marca publicado pelo juiz | Correto. `app/ponto/tests/test_pisos_adesao_f5.py:230` |
+| G12. Falha técnica | Exceção propagada pela porta de julgamento | Correto dentro do cartório. `app/ponto/tests/test_pisos_adesao_f5.py:237` |
+| G13. Primeira marca fora da janela | Dia histórico da primeira marca | Correto. `app/ponto/tests/test_pisos_adesao_f5.py:248` |
+| G14. Trabalho anterior à adesão | Pré-adoção | Correto. `app/ponto/tests/test_pisos_adesao_f5.py:254` |
+
+## 2. Ordem do mapa
+
+**Confirmada para a chamada de G.**
+
+- A consulta histórica ordena por `colaborador_id, timestamp, pk`. `app/ponto/turnos.py:3176`
+- O mapa nasce nessa ordem. O juiz substitui valores de chaves existentes, preservando sua posição. `app/ponto/turnos.py:3201,3119-3128`
+- Reapresentação, evento, recorte e teto possuem argumentos próprios. G usa a chamada integral, sem esses argumentos. `app/ponto/turnos.py:3173-3197,3241-3247`, `app/ponto/services/cartorio.py:1439`
+
+O piso seleciona corretamente a primeira PK apurável, inclusive quando seu dia é maior que o menor dia do mapa. `app/ponto/tests/test_pisos_adesao_f5.py:449-452`
+
+## 3. Fonte única e leitores remanescentes
+
+Cartório, supra-juiz e emissor retroativo usam `dia_das_batidas(c, None, None)` e o primeiro valor. O reconciliador da grade consome o mesmo carregador histórico em lote. `app/ponto/services/cartorio.py:1439-1440`, `app/ponto/management/commands/supra_juiz.py:110-115`, `app/ponto/management/commands/emitir_furo_retroativo.py:60-65`, `app/ponto/management/commands/reconciliar_grade.py:104-107`
+
+O censo por AST e texto encontrou os quatro fornecimentos produtivos de `em_operacao_desde`. `app/ponto/services/cartorio.py:1517,1752`, `app/ponto/management/commands/supra_juiz.py:197`, `app/ponto/management/commands/emitir_furo_retroativo.py:110`
+
+A antiga `data_de_adesao` conserva a data civil. Nenhum chamador produtivo identificado, inclusive mediante importação com apelido. Sua retirada pertence à E. `app/ponto/services/adesao.py:31-45`, `app/docs/CORTES.md:1200`
+
+## 4. Segundo leitor de pré-adoção e retenção
+
+**FILA 1 — estoque, relavratura e retenção.**
+
+Antecipar o piso de P para D pode acender `PREVISTO_COM_DIA_INDEFINIDO` nos dias entre D inclusive e P exclusive, havendo célula de trabalho sem vínculo válido, previsto zero, dia passado, ausência de cobrança viva e ausência de cobertura integral. `app/ponto/supra_juiz.py:243-247,344,535-537`
+
+O produtor real é o cartório, que carrega o cadastro e fornece o piso ao classificador. O protesto pode produzir veredito `indefinida` e motivo `espelho_indefinida` na retenção. `app/ponto/services/cartorio.py:1343-1346,1752`, `app/escala/models.py:1773,1927`, `app/folha/export.py:1418-1425,1478-1482`
+
+O controle novo demonstra a mudança do classificador. Ele usa insumos sintéticos. O dado fornecido informa zero divergências de piso nas comps 11 e 12, em 601 pessoas. Colaborador real atingido pelo segundo ramo, mudança de retenção e estado efetivo do gravado [nao verificado]. `app/ponto/tests/test_pisos_adesao_f5.py:263-270`
+
+## 5. Impressão e competência exportada
+
+A FILA 1 possui produtor concreto. A impressão permanece igual quando somente o piso muda. Uma célula anteriormente julgada pode ser pulada antes da classificação. `app/ponto/services/cartorio.py:504-519,1657-1668,1682-1685`
+
+A relavratura forçada existe no `processar_cartorio` e no comando de relavratura da janela. A passagem ordinária depende da mudança dos insumos impressos. `app/ponto/management/commands/processar_cartorio.py:69-71`, `app/ponto/management/commands/celula_veredito_velho.py:172-173`
+
+**A proteção de exportada merece conferência no DIFF.** O cartório protege especificamente células fora do vínculo em competência fechada e atas sem par em competência entregue. Uma célula ordinária pode alcançar a lavratura existente. `app/ponto/services/cartorio.py:1313-1330,1637,1677-1685,2209-2239`
+
+O fechamento mensal possui a guarda da 09/2026, com recusa das empresas efetivamente guardadas. Alteração financeira exportada atribuível a G [nao verificado]. `app/ponto/services/fechamento.py:39-53,862-864,1120-1145`
+
+## 6. Custo
+
+**FILA 2 — custo histórico fora dos cenários medidos.**
+
+A leitura ocorre uma vez por passada do corpo. Existem até três passadas produtivas por julgamento, multiplicando a carga histórica. `app/ponto/services/cartorio.py:1130,1165,1222,1439`
+
+- Cron diário, por colaborador com células passadas. `app/config/crons.py:671`, `app/ponto/management/commands/processar_cartorio.py:51-71`
+- Vigia a cada dez minutos, por célula candidata. `app/config/crons.py:402`, `app/ponto/services/vigia_de_hora.py:183`
+- Evento de batida, por dia afetado. `app/ponto/signals.py:113-114,168-171`
+
+A carga pode acrescentar a consulta complementar de vínculos geradores. `app/escala/alimentacao.py:150-162`
+
+O teto 225 está justificado na linha autorizada, com medição declarada de 223 → 225. Os selos passaram conforme x_5. Custo de tempo, memória e consultas dos lotes e cron [nao verificado]. `app/ponto/tests/test_selo_chokepoint_escrita.py:291,531-534`
+
+## 7. Falha do juiz
+
+**FILA 3 — alcance da prova de falha.**
+
+No lote diário, o cartório adquire as travas, relê as células e consulta os insumos antes da nova leitura histórica. A primeira lavratura sucede essa leitura. A exceção aciona a saída da transação com rollback. `app/ponto/services/cartorio.py:1086-1130,1300-1440,1258-1285,1540`
+
+Na porta unitária, o contexto transacional envolve o julgamento e a publicação da precedência. `app/ponto/services/cartorio.py:2509-2532`
+
+No evento completo de batida, entretanto:
+
+- A própria batida já foi criada. `app/ponto/registro_batida.py:223-229`
+- O signal do núcleo pode ter materializado turnos. `app/ponto/signals.py:19-48`, `app/ponto/nucleo.py:61-70`
+- A falha do cartório é registrada pela fronteira best-effort. `app/ponto/signals.py:97-114`, `app/core/observ.py:86-91`
+
+Essa fronteira é anterior à cura e está expressamente amparada pela L-030. O G12 prova a falha sem lavratura na porta unitária. Falha injetada numa segunda passada ou num segundo dia do mesmo evento, com conferência de todo o gravado, [nao verificado]. `app/docs/LEIS.md:78`, `app/ponto/tests/test_selo_engolir_conta.py:78-85`, `app/ponto/tests/test_pisos_adesao_f5.py:237-246`
+
+## 8. Dublês, catracas e certificação
+
+**FILA 4 — lacunas da certificação.**
+
+Nenhuma asserção removida foi identificada em x_1. Os dublês passam a representar a nova resposta do juiz. `app/chamados/tests/test_o66_classe_c_memoria.py:110`, `app/ponto/tests/test_ausencia_ata_dispensa.py:149`
+
+A catraca civil perdeu somente o J curado. A catraca B1 baixou de 2 para 1 e conserva a igualdade estrita. `app/ponto/tests/test_contract_no_batida_date.py:319,429-435`, `app/core/tests/test_medida_turno_do_par.py:296,551-557`
+
+Os seis mutantes de x_5 possuem falhas comportamentais específicas, ainda que alguns também tenham falhas de importação ou de teto. Suas provas correspondem às asserções de G2–G8, G12, G13 e G7. `app/ponto/tests/test_pisos_adesao_f5.py:142-208,237-252,449-452`
+
+Lacunas:
+
+- G9 combinado, alteração da primeira marca durante a leitura e falha em passadas posteriores [nao verificado].
+- Relavratura ordinária com impressão antiga e mudança efetiva de retenção [nao verificado].
+- A inteira de x_5 rodou em `924aa2aa5`, com dois vermelhos posteriormente curados pelos recortes G2 e G3. Inteira executada no hash final [nao verificado].
+
+## 9. Classes de reprovação
+
+| Classe | Veredito |
+|---|---|
+| Segundo juiz | Nenhum introduzido. `app/ponto/services/cartorio.py:1438-1440` |
+| Segundo escritor | Lavratura existente. `app/ponto/services/cartorio.py:2209,2238` |
+| Relógio | Nenhuma leitura nova de relógio no piso. `app/ponto/services/cartorio.py:1439` |
+| Derivação paralela | Eliminada no sítio de G. `app/ponto/services/cartorio.py:1439-1440` |
+| Selo sem mordida | M1–M6 apresentam falhas específicas em x_5. `app/ponto/tests/test_pisos_adesao_f5.py:142-270,443-452` |
+| Fallback | Histórico vazio tratado pelo mapa. `app/ponto/services/cartorio.py:1440` |
+| Except que engula | Nenhum novo no diff. Fronteira preexistente registrada na FILA 3. `app/ponto/signals.py:102` |
+| Campo com dois significados | Piso permanece dia de adesão publicado pelo juiz. `app/ponto/services/cartorio.py:1440,1752` |
+
+**Conclusão:** a troca da fonte está correta. As quatro filas tratam do alcance da relavratura, custo histórico, prova de falha e cobertura da certificação. Nenhum defeito novo bloqueante demonstrado pelo código e pelo dado fornecido. `app/ponto/services/cartorio.py:1438-1440`
+
+Identidade Git da cópia [nao verificado]. Nenhum arquivo criado, editado ou apagado. Uma janela de leitura excedeu o limite solicitado em `app/ponto/services/cartorio.py:1290-1442`.
+
+## 23/12 04:21 · sessao b0e52054b6cb · SELOS-LENTOS-CENSO-300 · leitura · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 1 | proximo: medir volta com entrada ja certificada | onde: bin/tests/test_censo_antes_da_vaga.sh:192
+
+### 1. Condições para aceitar a prova
+
+- Ocasião `intermediaria` e raiz correspondente ao repositório Git. (`bin/tests/test_censo_antes_da_vaga.sh:336-347`)
+- `main` válida, diretório `logs` presente e versão atual do selo encontrada no histórico de `main`. (`bin/tests/test_censo_antes_da_vaga.sh:270-283`)
+- Pouso colhido no `RELATO.md` de `main`, com `r.rc` verde, SHA completo, `deploy ok` e referências ao commit concordantes. (`bin/tests/test_censo_antes_da_vaga.sh:284-321`)
+- Na mesma obra, procura recibos `.log` e `.out` diretamente nas etapas `host*`, `inteira*` ou `pouso*`, cujo `r.rc` esteja verde. (`bin/tests/test_censo_antes_da_vaga.sh:222-250`)
+- Recibo de host com uma única linha integral de 168 mutantes executados e mortos, SHA válido e contagem verde correspondente a todos os selos da árvore certificada. (`bin/tests/test_censo_antes_da_vaga.sh:252-267`)
+- Recibo Django `CERTIFICA` com `rc=0 oom=0`. As árvores certificadas pelo host e pelo Django devem coincidir com a do pouso em caminhos, blobs e modos, excetuando `app/docs/**`. (`bin/tests/test_censo_antes_da_vaga.sh:230-235,323-332`)
+- Seleciona o primeiro pouso certificado encontrado na ordem do histórico de `main`. Depois compara a entrada da candidata com esse pouso. (`bin/tests/test_censo_antes_da_vaga.sh:311-344`)
+- Exige igualdade byte a byte dos 17 arquivos de `ENTRADAS`, todos regulares. Recusa variáveis de ambiente interferentes, módulos concorrentes, caches suspeitos e módulos Python novos nos diretórios examinados, mesmo fora de `ENTRADAS`. (`bin/tests/test_censo_antes_da_vaga.sh:133-141,167-220`)
+
+### 2. O que falhou na a16d
+
+**O principal candidato é `bin/registro_job.py`.** O diff apresenta 940 linhas acrescentadas nesse arquivo. Caso ele esteja ausente da árvore certificada, a guarda de módulo novo recusa a prova. (`x_2_medidas.txt:10`, `bin/tests/test_censo_antes_da_vaga.sh:192-195`)
+
+Dos arquivos de `bin/` alterados que o anexo lista, nenhum pertence diretamente a `ENTRADAS`. (`x_2_medidas.txt:8-16`, `bin/tests/test_censo_antes_da_vaga.sh:133-141`)
+
+Sobra outro candidato. A existência de um certificado integral utilizável da p4 ainda está [nao verificado]. O x_1 comprova a linha dos mutantes do host, mas faltam os recibos completos e a comparação das árvores. (`x_1_recibos.txt:7`, `bin/tests/test_censo_antes_da_vaga.sh:252-332`)
+
+Uma linha, executada na raiz da a16d sob o mesmo ambiente de leitura do selo, distingue os dois casos usando as próprias funções existentes:
+
+```bash
+python3 -I -c 'from pathlib import Path; r=Path.cwd().resolve(); n={"__name__":"sonda"}; exec("\n".join((r/"bin/tests/test_censo_antes_da_vaga.sh").read_text().splitlines()[123:414]),n); s=n["certificado"](r); print(s or "sem certificado", n["entradas_iguais"](r,s) if s else None, n["git"](r,"ls-tree",s,"--","bin/registro_job.py") if s else None)'
+```
+
+(`bin/tests/test_censo_antes_da_vaga.sh:270,336`)
+
+### 3. Esperado ou defeito?
+
+Se confirmado o módulo novo ausente do certificado, **é esperado**. Existe inclusive caso negativo para essa guarda. (`bin/tests/test_censo_antes_da_vaga.sh:531-532,838-839`)
+
+A prova casaria numa volta intermediária que alterasse, por exemplo, um documento de `app/docs/`, preservando as entradas certificadas e as condições de importação. (`bin/suite_impacto.py:199-218`, `bin/tests/test_censo_antes_da_vaga.sh:167-220`)
+
+O x_1 ainda não demonstra um casamento real em produção. Todas as dispensas exibem `bbbb…`, precisamente o SHA artificial usado pelo teste de propagação da ocasião. A origem de cada uma dessas linhas permanece [nao verificado]. (`x_1_recibos.txt:2-4,9`, `bin/tests/test_suite_impacto.py:15,710-725`)
+
+### 4. Tempo
+
+Dos 251 s, a parcela dos mutantes e a parcela restante estão ambas [nao verificado]. O anexo só fornece o tempo agregado. (`x_2_medidas.txt:4-6`)
+
+A prova elimina a execução dos 168 mutantes, mantendo o porteiro, as oito famílias de origem e as oito de controle. Há quatro lotes paralelos. (`bin/tests/test_censo_antes_da_vaga.sh:33-34,943-953,3030-3076`)
+
+Para atingir o teto de 200 s, são necessários pelo menos 51 s de economia líquida. Se a prova proporciona essa economia, [nao verificado].
+
+### 5. Passo único
+
+**0 linhas de código.** Medir o selo numa volta intermediária com entrada certificada preservada, VM livre, exigindo SHA real em `prova=`, `mutantes_por_prova=168` e tempo ≤ 200 s. (`bin/tests/test_censo_antes_da_vaga.sh:336-344,395-399`, `x_2_medidas.txt:4-6`)
+
+Com os dados atuais, uma cura de código ainda carece de caso vermelho demonstrado. [nao verificado]
 
 ## 23/12 04:19 · sessao f6cde92b6a4b · DIA-DA-BATIDA-JUIZ-UNICO · sonda · origem=Code
 
@@ -1292,86 +1469,4 @@ RESUMO: verde | proximo: registrar retirada no RELATO | onde: app/docs/CORTES.md
 
 **Fila:** a afirmação de passo único é imprecisa. `app/docs/CORTES.md:1330` permite construir a fatia b “sem esperar a inteira, a leitura final nem o pouso dela”. Preferência aplicada às 02:08 e cota atual [nao verificado].
 
-## 23/12 02:10 · sessao 3983c70de905 · ESMERIL-DA-FABRICA · verificador · origem=Code
-
-RESUMO: vermelho | proximo: devolver divergencia ao chat | onde: app/docs/CORTES.md:877
-
-**1. Compatibilidade com a lei viva**
-
-- **FATIA-B e RUNNER-FECHA:** preservados os portões e a sequência de pouso: “a16c, fatia b, orquestrador” (CORTES.md:1330-1334). [nao verificado]
-- **CODEX-SO-CONSTROI-V2:** compatível. “O Codex fica com tudo o que alimenta portao” (CORTES.md:1095).
-- **VAGA-NUNCA-OCIOSA, ORDEM-VIVA-E-SO-O-TOPO e DEPENDENCIA-PUXA:** continuam exigíveis “NA HORA”, “foco e prioridade que o aval escreve” e “o pre-requisito herda o lugar dela” (`.claude/skills/fila-e-dossie/SKILL.md:16-35`). A precedência específica diverge conforme item 3.
-- **Comboio:** preservado pelo item (1) do aval. “Ninguem espera mais de 30 min” e “INSTRUMENTO [...] nao pousa com PRODUTO” (`.claude/skills/raias-e-pouso/SKILL.md:45-48`).
-
-**2. Conferência dos registros**
-
-- Ordem confirmada: “ordem a16c, fatia b, orquestrador” (CORTES.md:1315).
-- **Fila:** o RELATO das 01:22 lista SELOS, ESMERIL, PISTA-PESO, PIRAMIDE, causas D e E, tela do colaborador e frota O121 (x_2_registros_citados.txt:33). A medida B e as demais leituras mencionadas estão [nao verificado].
-- Reset registrado: “vale ate o reset do Codex, 26/12 18:58” (CORTES.md:1094). Cota atual de 80% [nao verificado].
-
-**3. Cortes omitidos que impedem o verde** [nao verificado]
-
-- **ORDEM-VIVA-1912-1012:** “a cadeia SELOS-LENTOS-CENSO-300 -> B3-SOLTA-INSTAVEL -> ESMERIL-DA-FABRICA e a PISTA-PESO pegam a primeira vaga (Codex, volta, pista)” (CORTES.md:877). Marcador ainda vigente (BACKLOG.md:8).
-- **PARALELO-ABRE-NO-COMBOIO-2112-2020:** “FABRICA e PRODUTO juntas, uma vaga cada” (PROMPTS.md:4199), mantido no BACKLOG.md:10.
-
-Ambos exigem emenda nominal para cumprir a preferência irrestrita do item (2) de x_1_aval.txt:4.
-
-## 23/12 02:08 · sessao 2f59f7386b0e · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar alvo, mutante e suíte inteira | onde: app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:262
-
-### T1 e T2 — Construídos
-
-Causa confirmada pela leitura do código. A aprovação enviava `dia_da_guarda` ao dublê, que o repassava a `Batida`. A exceção interrompia a aprovação antes do `save` que inicia a segunda conexão, explicando o `queue.Empty` do anexo x_2. `app/ponto/services/justificativa.py:427`, `:446`, `:458` e `app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:164`, `:208`, `:216`.
-
-- T1. Parâmetro explícito `dia_da_guarda=...`, preservando o repasse dos demais campos. `app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:162`.
-- T2. Nova asserção exige `dia_da_guarda == DIA`. As oito verificações originais foram preservadas, conforme conferência por AST. `app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:247`.
-
-### T3 — Censo
-
-Varredura textual com `rg` e análise AST dos 2.748 arquivos Python versionados sob `tests`.
-
-| Dublê | Resultado da leitura |
-|---|---|
-| `app/ponto/tests/test_resolver_f1a.py:216` | Não quebra. Repassa os campos a `SimpleNamespace`. Usa o escritor real nos cenários de `:435` e `:786`. |
-| `app/ponto/tests/test_lote_justificativas_honesto.py:40` | Não quebra. Encaminha os argumentos ao escritor real. |
-| `app/ponto/tests/test_veredito_view.py:534` | Não quebra. Encaminha os argumentos ao escritor original. |
-| `app/ponto/tests/test_resolver_passa_na_frente.py:505` | Não quebra. Aceita `**campos` e não os repassa. |
-
-Demais substituições conferidas:
-
-- `app/ponto/tests/test_justificativa_entrada_c13.py:124` e `app/ponto/tests/test_justificativa_encerra_origem.py:197`, `:337`, `:471`, `:582` — mocks aceitam o argumento adicional.
-- `app/chamados/tests/test_bug_par_projetado.py:92`, `app/chamados/tests/test_bug_par_sem_banco.py:234`, `app/chamados/tests/test_dia_batida_c1.py:262`, `:277`, `:334`, `app/chamados/tests/test_e4_backfill_porta_c3.py:541` — mocks ou lambda compatíveis com o argumento.
-- `app/chamados/tests/test_a27_recusa_com_dono.py:296`, `app/chamados/tests/test_implausivel_exige_motivo.py:265`, `app/ponto/tests/test_dia_causa_e_guarda.py:272` — encaminham ao escritor real.
-- `app/ponto/tests/test_dedup_retratada_c2.py:90` — encaminha ao escritor real no teste das cascas de batida.
-
-A varredura não identificou outra assinatura fechada incompatível nos caminhos solicitados. Comportamento em execução [nao verificado].
-
-### RED-CERTO
-
-Alvo: `ponto.tests.test_dp_lote_rejeita_sob_trava.RejeitarLoteSobTravaTest.test_aprovacao_ganha_do_lote`.
-
-Patch do mutante para execução pela sessão:
-
-```diff
---- a/app/ponto/services/justificativa.py
-+++ b/app/ponto/services/justificativa.py
-@@ -424,7 +424,6 @@
-                 batida_saida, _conflito = registrar_batida(
-                     j.colaborador, ts_saida, 'S', 'manual',
-                     autoridade_humana=True,
--                    dia_da_guarda=j.data_turno,
-                     justificativa=f"Aprovado por {request.user.username} — justificativa #{j.pk}",
-                     aprovada=True,
-                     aprovada_por=request.user,
-```
-
-RED esperado: `AssertionError: None != datetime.date(2026, 10, 7)` em `app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:262`. Execução do mutante e suíte inteira [nao verificado].
-
-Diff restrito ao arquivo autorizado, com `git diff --check` limpo. `app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:162`, `:262`.
-
-except/fallback novos no diff: 0, esperado 0. `app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:162`, `:262`.
-
-LEI-AKITA: origem=app/ponto/services/justificativa.py:427, testemunha=app/ponto/registro_batida.py:171, RED=app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:262, quem-mais-le=censo T3, juizes novos=0, padrao=Policy Enforcement Point
-
-_6627 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6629 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
