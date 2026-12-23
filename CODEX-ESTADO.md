@@ -1,7 +1,128 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 02:24** · publicado em **23/12/2026 02:23** (UTC-3)
+> Ultima resposta processada: **23/12/2026 02:26** · publicado em **23/12/2026 02:26** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 02:26 · sessao e39f86697f12 · TELA-DO-COLAB-NAVEGADOR-V2 · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 4 | proximo: encerrar pela opção (b) do aval | onde: app/templates/chamados/meu_atendimento.html:567
+
+## Bloqueios
+
+**1. BLOQUEIA — a atualização pode descartar outra resposta em andamento.**
+
+O controle de concorrência considera apenas POSTs iniciados. Preencher outra pergunta ou abrir sua confirmação não altera `revisao`. O sucesso da primeira pergunta pode, portanto, substituir todos os cartões enquanto a segunda está sendo respondida. `app/templates/chamados/meu_atendimento.html:557-568,575-579,622-623`
+
+Há dois efeitos comprováveis pelo código:
+
+- Uma hora preenchida em outra pergunta desaparece quando o novo relógio é montado com os campos vazios. Perder rascunhos durante uma recarga completa já era possível na base. `app/templates/chamados/partials/_card_atendimento.html:124-142` e `app/templates/chamados/meu_atendimento.html:304-329`.
+- **Regressão nova:** uma confirmação aberta pode sobreviver à substituição do formulário. Ao confirmar, o callback usa o formulário removido e `enviar()` retorna silenciosamente por `!f.isConnected`. A pessoa confirmou, mas nenhum POST acontece. Os produtores reais são os formulários de escape e a confirmação de horário. `app/templates/chamados/partials/_card_atendimento.html:174-179`, `app/templates/core/_dialogo.html:228-243` e `app/templates/chamados/meu_atendimento.html:267-270,499-501,575`.
+
+O mesmo alcance afeta o campo livre, cuja resposta assíncrona pode chegar depois da remoção do cartão que deveria exibir a mensagem. Isso alcança formulários protegidos por T8. `app/templates/chamados/meu_atendimento.html:221-236,567` e `app/chamados/views.py:1143-1166`.
+
+**2. BLOQUEIA — regressão de compatibilidade com JavaScript legado.**
+
+A tela tem contrato explícito de funcionamento em iPhone/WebView antigo. A nova interceptação introduz dependências sem verificar sua disponibilidade. `app/chamados/tests/test_contract_js_colab_legado.py:1-22` e `app/templates/chamados/meu_atendimento.html:513-517,575-594,638-649`.
+
+- Sem `async` ou `Map`, a montagem do transporte falha e permanece o envio nativo, reproduzindo o mecanismo do passo 10.
+- Com a interceptação montada, mas sem `AbortController`, até um envio online termina em aviso de falta de confirmação, sem POST. `app/templates/chamados/meu_atendimento.html:589-594,631-635`.
+- Sem `isConnected`, o envio retorna silenciosamente antes de qualquer aviso. `app/templates/chamados/meu_atendimento.html:575`.
+
+Essas consequências são determinísticas nas respectivas condições. A versão e as capacidades do Safari utilizado no smoke estão [nao verificado].
+
+## 1. Passo 10
+
+| Situação | Resultado pelo código |
+|---|---|
+| Sem rede antes do toque | Permanece na tela original, conserva a resposta e libera os botões. Aviso de falta de confirmação. `meu_atendimento.html:511,590-594,631-635` |
+| Rede cai durante o POST | Mesmo tratamento. O resultado da gravação permanece desconhecido. `meu_atendimento.html:590-594,631-635` |
+| POST gravado, resposta perdida | Valor preenchido, botão livre e pedido de conferência antes de reenviar. `meu_atendimento.html:511,526-535,631-635` |
+| POST confirmado, GET falha | Exibe a mensagem de sucesso do servidor, informa que a atualização falhou e oferece **Atualizar atendimento**. `meu_atendimento.html:538-543,623-629` |
+
+Nos quatro casos, o segundo toque no botão de resposta pode iniciar novo POST depois da liberação. O botão **Atualizar atendimento** executa apenas GET. `app/templates/chamados/meu_atendimento.html:573-594,651-665`.
+
+A cura do transporte contempla o caso de origem em navegador compatível. Smoke no iPhone [nao verificado].
+
+## 2. Gravação, trava e Voltar
+
+Os dois caminhos chegam a `enviar(f)`. Os formulários irmãos compartilham a mesma URL e a mesma trava. Durante a requisição, os dois botões ficam desabilitados. `app/templates/chamados/meu_atendimento.html:573-587,638-649`.
+
+**FILA 1 — duplicidade após resultado incerto.** Aos 15 segundos, o navegador aborta sua espera e libera a trava. O código do servidor pode continuar executando. Um segundo toque pode produzir outro ato `RESPOSTA` para a mesma pergunta viva. `app/templates/chamados/meu_atendimento.html:510-524,631-635` e `app/chamados/services/disputa_emissao.py:1654-1691,1700-1740`.
+
+A ausência de idempotência já existe na base. Há inclusive teste de caracterização que exige dois registros de auditoria para duas submissões da mesma resposta. `app/chamados/tests/test_porta_resposta_pergunta.py:196-223`. O timeout introduz uma janela adicional para esse risco, e T3 expressamente determina a liberação após resultado incerto.
+
+No Voltar por bfcache, os controladores são abortados e as travas liberadas. A situação do POST anterior no servidor continua desconhecida. `app/templates/chamados/meu_atendimento.html:668-687`.
+
+Reenvio automático: nenhum no transporte implementado. `app/templates/chamados/meu_atendimento.html:588-635`.
+
+## 3. Contrato do servidor
+
+As saídas explícitas da view autenticada conferem.
+
+| Caminho | Produtor real |
+|---|---|
+| Sem vínculo | `app/chamados/views.py:1275-1278` |
+| Pergunta inexistente ou que deixou de estar viva | `app/chamados/views.py:1281-1288` |
+| Hora sem interação | `app/chamados/views.py:1310-1315` |
+| Recusa do escritor | `app/chamados/views.py:1320-1323` |
+| Sucesso, inclusive correção de resposta anterior | `app/chamados/views.py:1316-1324` |
+
+Todas essas saídas usam `resposta_acao`, que devolve 204 com `HX-Trigger` contendo `showToast.msg` e `showToast.tipo` quando recebe `HX-Request: true`. O navegador exibe o texto original da recusa. `app/core/respostas.py:160-181` e `app/templates/chamados/meu_atendimento.html:609-617`.
+
+**FILA 2 — falha posterior à gravação.** Existe trabalho executado depois do bloco transacional da resposta, incluindo resgate do chamado e materialização de ausência. Uma exceção propagada nessa etapa pode impedir o 204 mesmo depois da gravação. É uma possibilidade existente na base, tratada pelo novo aviso de resultado incerto. `app/chamados/services/disputa_emissao.py:1736-1742,1765-1770` e `app/templates/chamados/meu_atendimento.html:605-606`. Ocorrência efetiva [nao verificado].
+
+Autenticação e CSRF também podem produzir respostas externas ao envelope normal, tratadas pelo transporte. `app/chamados/views.py:1269`, `app/config/settings/base.py:54-60` e `app/templates/chamados/meu_atendimento.html:596-607`.
+
+## 4. GET, cache e ouvintes
+
+O service worker procura pela requisição exata. O parâmetro exclusivo impede o reaproveitamento da entrada antiga da URL comum. Essas consultas ao Meu Atendimento também ficam fora dos dois ramos que gravam no Cache Storage. `app/static/sw.js:29-30,53-85` e `app/templates/chamados/meu_atendimento.html:546-551`.
+
+A checagem de fechamento do HTML corresponde às duas cascas reais, e os elementos exigidos pertencem ao template compartilhado. `app/templates/base.html:427-428`, `app/templates/base_app.html:164-165` e `app/templates/chamados/meu_atendimento.html:34,57,80,116,558-561`.
+
+| Componente | Após a troca |
+|---|---|
+| Anexo | Conserva o `onchange` no novo elemento. `app/templates/chamados/partials/_card_atendimento.html:72` |
+| Campo livre | Ouvinte delegado no documento. `meu_atendimento.html:221-236` |
+| Declaração de hora e escape | Delegação preservada e sincronização na atualização. `meu_atendimento.html:360-411` |
+| Relógio | Remontado nos elementos novos. `meu_atendimento.html:291-333` |
+| Confirmações | Ouvintes delegados e atributos HTML conservados, com a falha de confirmação pendente do bloqueio 1. `meu_atendimento.html:254-271,482-502,638-649` |
+| `meuAtendPos` | Continua ativo nos outros formulários. As perguntas passaram a ser excluídas e a troca restaura apenas a aba. `meu_atendimento.html:188-220,563-570` |
+
+A montagem dos relógios e do transporte é executada sobre os nós novos, sem acumular ouvintes nesses elementos. `app/templates/chamados/meu_atendimento.html:333,568,649`.
+
+## 5. Outros formulários e T8
+
+As portas e os tratamentos próprios de anexo, campo livre, declaração e escape foram preservados. Férias e regularizações ficam fora do elemento substituído. `app/templates/chamados/partials/_card_atendimento.html:72`, `app/templates/chamados/meu_atendimento.html:5-34,221-236,412-468`.
+
+O efeito indireto da troca sobre os formulários dentro dos cartões viola T8 pelo bloqueio 1. `app/templates/chamados/meu_atendimento.html:567`.
+
+## 6. Sem script e Safari antigo
+
+**FILA 3 — limitação preexistente do funcionamento sem JavaScript.** O formulário conserva `method="post"`, URL e CSRF. Contudo, a abertura da aba Pendências depende de JavaScript, assim como o preenchimento de `resposta_tocou` exigido para hora. O teste força a exibição da aba. `app/templates/chamados/partials/_card_atendimento.html:80-85`, `app/templates/chamados/meu_atendimento.html:65,116,344-350`, `app/chamados/views.py:1310-1315` e `app/core/tests/test_tela_do_colab_navegador_chromium.py:264,341-342`.
+
+No Safari legado incidem as falhas do bloqueio 2. Caso `fetch` ignore o sinal de abortamento, o prazo também deixa de garantir o desfecho. O comportamento de `redirect:manual` na versão efetivamente utilizada está [nao verificado]. `app/templates/chamados/meu_atendimento.html:517-524,591-599`.
+
+## 7. Proibidos
+
+O diff fornecido delimita mudanças ao template Meu Atendimento e ao teste Chromium. As portas e o escritor observados permanecem com o contrato anterior. `app/chamados/views.py:1270-1324` e `app/chamados/services/disputa_emissao.py:1636-1798`.
+
+A integridade de todos os demais arquivos em comparação independente com a base, inclusive das zonas proibidas, está [nao verificado]. A cópia não oferece histórico Git para essa comparação.
+
+Dinheiro errado, competência exportada alterada ou corrupção de dados em produção [nao verificado].
+
+## 8. Testes [nao verificado]
+
+**FILA 4 — limites da cobertura e da evidência entregue.**
+
+- O teste usa os templates reais do cartão e diálogo, mas monta uma casca artificial e substitui o produtor HTTP por listas em memória. `app/core/tests/test_tela_do_colab_navegador_chromium.py:51-105,191-246`.
+- A demora usa espera real de 25 segundos no servidor e tolerância aproximada de 20 segundos na sonda. Não mede precisamente os 15 segundos nem simula gravação posterior ao abortamento. `app/core/tests/test_tela_do_colab_navegador_chromium.py:225-227,257-259,433-437`.
+- O Voltar real pode passar por recarga convencional. A asserção verifica botão livre, sem exigir documento restaurado por bfcache. `app/core/tests/test_tela_do_colab_navegador_chromium.py:319-328,491-492`.
+- Os casos HTTP exercitam perguntas sucessivas. Faltam a resposta vizinha preenchida, a confirmação pendente durante GET e os outros formulários em curso, precisamente os caminhos do bloqueio 1. `app/core/tests/test_tela_do_colab_navegador_chromium.py:302-328,480-494`.
+- Pelo diff apresentado, as asserções existentes conservaram os valores esperados. A observação passou de `formdata` para a entrada de `fetch` em dois testes, e o cenário sem script ganhou prova HTTP. `app/core/tests/test_tela_do_colab_navegador_chromium.py:534-537,602-612,635-662`.
+
+O x_6 declara controle verde, RED e oito mutantes mortos, além de 21.489 testes na suíte. Não contém os detalhes das asserções que mataram cada mutante. Execução independente e certificação caso a caso [nao verificado]. [nao verificado]
+
+**Parecer:** reprovação pelos dois bloqueios acima. O aval determina o encerramento pela opção (b) diante de bloqueio nesta última volta. `x_2_aval.txt:2` e `CLAUDE.md:166-172`.
 
 ## 23/12 02:24 · sessao 401ab7071998 · DIA-DA-BATIDA-JUIZ-UNICO · censo · origem=Code
 
@@ -3367,10 +3488,4 @@ Portões restantes:
 
 **Construção e verificação somente em vaga ociosa. Pouso somente a partir de 23/12 às 18:00.** `app/docs/CORTES.md:878`
 
-## 23/12 01:26 · sessao d670345314d7 · - · - · origem=Ronald (tmux)
-
-Leitura concluída. Enviei ao agente principal os oito grupos de comandos, respectivas leituras, escritas, dependências, travas e candidatos à redução de trabalho.
-
-Os candidatos mais concretos são o compartilhamento das passadas sobre perguntas no `vigiar_fio_morto`, o reaproveitamento da alimentação histórica no `reconciliar_grade` e a eliminação de consultas redundantes no `mapa_divergencia`. O ganho de cada alteração permanece [nao verificado], pois os anexos medem comandos inteiros, sem decompor suas operações internas.
-
-_6613 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6614 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
