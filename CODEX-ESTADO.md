@@ -1,7 +1,21 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 08:07** · publicado em **23/12/2026 08:07** (UTC-3)
+> Ultima resposta processada: **23/12/2026 08:08** · publicado em **23/12/2026 08:09** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 08:08 · sessao 0bf9995d6fbe · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
+
+RESUMO: achado | decisao: bloqueia | proximo: encerrar a fatia sem pouso | onde: app/ponto/services/fechamento.py:286-335
+
+1. **Produtor.** Nas portas rotineiras examinadas, nenhum produtor foi identificado. A manutenção sob ordem permite criar o vínculo inativo e pular a regeneração. No uso padrão, regenera os dias, salvo competência protegida. O cron não recupera dias passados de vínculos inativos. (`app/colaboradores/services/vinculo.py:244-287,1065-1072`, `app/colaboradores/management/commands/corrigir_escala_retroativa.py:223-245`, `app/config/crons.py:1521`, `app/ponto/portas/celula.py:354-366,1511-1524`).
+
+2. **Folha: DEPOIS.** O recorte aproxima a lavra do fechamento, expondo uma ambiguidade preexistente, expressamente registrada em fila. A igualdade financeira efetiva permanece [nao verificado]. (`app/ponto/services/fechamento.py:281-335,875-885,1007-1009`).
+
+3. **Bloqueia pela cláusula “Dúvida bloqueia”.** Existe uma porta de manutenção capaz de produzir o estado. A exceção que permite enfileirar reprodução exclusivamente em memória exige ausência demonstrada de produtor. Dinheiro errado, alteração de exportada e corrupção efetiva [nao verificado]. (`CLAUDE.md:166-171`).
+
+4. **Teto esgotado.** Encerrar a fatia sem pouso. Redução que preserve D-1 e D-2 e elimine o achado [nao verificado]. (`x_5_contrato.md:3,14-15`, `CLAUDE.md:277-283`). [nao verificado]
+
+5. **Impacto atual.** 98 dias sobrepostos, zero pessoas no contraexemplo e zero minutos atribuíveis aos casos encontrados. A sonda não apura minutos trabalhados, dinheiro, exportadas nem validade da geradora. (`x_3_sonda_frota.txt:3-14`, `x_4_codigo_da_sonda.txt:8-29`, anexos).
 
 ## 23/12 08:07 · sessao 9bfe5c8e85ef · - · - · origem=Ronald (tmux)
 
@@ -954,149 +968,4 @@ Se a fatia a encerrar sem cumprir a condição de abertura, o construtor da b pe
 
 Nenhum arquivo criado, editado ou apagado.
 
-## 23/12 07:25 · sessao cd1c83fe0225 · ORDEM-CADASTRO-CELULA · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 7 | proximo: fechar os selos, executar smoke nas duas cascas, medida na sombra e suite certificada | onde: app/core/juizes.py:365
-
-## 1. Testes antigos [nao verificado]
-
-**FILA 1 — Divergência entre o diagnóstico do backfill e sua porta de escrita.**
-
-O `backfill_decisoes_pergunta` mantém consultas diretas ao K6 para classificar o acervo, enquanto a porta `aplicar` consulta o veto que agora lê K10. Com somente a marca externa, as classificações podem divergir. Os testes que simulam simultaneamente K6 e K10 escondem essa diferença. A porta continua vetando a escrita. `app/chamados/management/commands/backfill_decisoes_pergunta.py:505,532,286`, `app/chamados/tests/test_e1_v5_portas_backfill.py:281,294`.
-
-**FILA 2 — Duas asserções antigas perderam capacidade de detectar regressões.**
-
-- O teste da Central usa o mesmo `Mock` para K6 e K10. Continua contando consultas, mas aceita um leitor que volte exclusivamente ao K6. Os novos testes de integração compensam parcialmente essa lacuna. `app/chamados/tests/test_atalho_he_na_central.py:137-142,202`, `app/folha/tests/test_consumidores_competencia_paga.py:160`.
-- O teste do holerite não publicado e da outra empresa ainda verifica `paga=False`. A antiga evidência passou para `holerite_publicado`. Faltam as respectivas asserções negativas nesse campo, que é consumido pelo backfill de turnos. `app/ponto/tests/test_marco_da_competencia.py:103,113`, `app/ponto/management/commands/materializar_turnos.py:41`.
-
-Os testes de BUG-PAR preservam o K6 real nos casos correspondentes. A fixture que verifica entrega concorrente também conserva as asserções de ausência de escrita e preservação integral dos dados. `app/chamados/tests/test_bug_par_volta.py:505-506,579-589`, `app/chamados/tests/test_e4_backfill.py:263-282`.
-
-## 2. Tetos de consulta
-
-| Selo | Antes | Depois | Veredito |
-|---|---:|---:|---|
-| Central HE, sem TXT | 6 | 6 | Igual |
-| Central HE, corrente entregue | 5 | 5 | Igual |
-| Central HE, anterior revogada | 6 | 6 | Igual |
-| Tarefa em lote, `test_e3_c8b_sem_banco` | 2 | 2 | Igual |
-
-Base fornecida em x_3. Tetos atuais em `app/chamados/tests/test_atalho_he_na_central.py:298-316` e `app/chamados/tests/test_e3_c8b_sem_banco.py:556-574`.
-
-O custo do lote mudou de composição. A leitura de marcas substitui a segunda leitura do acervo TXT. O K6 individual também utiliza o acervo completo já consultado. `app/folha/services/competencia_paga.py:73-86`, `app/folha/export.py:702-704`.
-
-Os dois selos gerais mantêm seus mecanismos de teto. Nenhuma alteração deles consta em x_3. `app/ponto/tests/test_selo_chokepoint_escrita.py:348-354`, `app/core/tests/test_selo_performance.py:363-369`. Comparação independente com a árvore base [nao verificado].
-
-## 3. Equivalência do K10 individual e em lote
-
-O `Exists` de TXT funciona como condição para consultar o K6. A atribuição da fonte `exportacao` exige resposta positiva do K6. `app/folha/services/competencia_paga.py:33-44`.
-
-| Entrada | Individual | Lote |
-|---|---|---|
-| Empresa inexistente | `False` / `None` | `False` / `None` |
-| Empresa `None` | `False` / `None` | `False` / `None` |
-| Objeto Empresa | Normaliza pelo PK | Normaliza pelo PK |
-| Mês e ano numéricos em texto | Converte para `int` | Converte para `int` |
-
-Equivalência por leitura de código, considerando o acervo estável e as chaves estrangeiras válidas. `app/folha/services/competencia_paga.py:30-44,65-95`, `app/folha/models.py:78,107`.
-
-**FILA 3 — Cobertura incompleta das entradas.** O teste individual versus lote contém empresa inexistente, TXT revogado e marca inativa. Faltam exercícios explícitos com empresa `None`, objeto Empresa e mês/ano em texto nas duas APIs. `app/folha/tests/test_competencia_ja_paga.py:125-155,344-350`.
-
-## 4. RED e mutantes
-
-**FILA 4 — Certificação comportamental parcial.**
-
-Pelos resultados de x_5, os seguintes mutantes encontram testemunhas coerentes com a alteração injetada. A linha exata de cada falha e o respectivo traceback permanecem [nao verificado].
-
-| Mutante | Testemunha correspondente |
-|---|---|
-| M1, `Exists` substitui K6 | `test_competencia_ja_paga.py:112,283` |
-| M2, ignora marca individual | `test_competencia_ja_paga.py:198` |
-| M3, consulta K6 desnecessariamente | `test_competencia_ja_paga.py:125` |
-| M4, marca inativa no individual | `test_competencia_ja_paga.py:217,283` |
-| M5, marca inativa no lote | `test_competencia_ja_paga.py:308` |
-| M6, ignora marca no lote | `test_competencia_ja_paga.py:308` |
-| M7, perde idempotência | `test_competencia_ja_paga.py:217,366` |
-| M8, apaga histórico | `test_competencia_ja_paga.py:500` |
-| M9, K9 ignora marca | `test_competencia_ja_paga.py:198` |
-| M10, enumerador omite marca | `test_competencia_ja_paga.py:230` |
-| M11, cobrança individual | `test_consumidores_competencia_paga.py:679` |
-| M12, barra individual sem data | `app/chamados/tests/test_e5_cobrar.py:34` |
-| M13, motivo incorreto | `test_consumidores_competencia_paga.py:639-665` |
-| M14, espinha permanece K6 | `test_consumidores_competencia_paga.py:692-730` |
-| M15, tarefa permanece K6 | `test_consumidores_competencia_paga.py:730-744` |
-| M16, anterior paga entra | `test_consumidores_competencia_paga.py:149` |
-| M17, corrente paga na Central | `test_consumidores_competencia_paga.py:160` |
-| M18, leitura da ponta pequena | `test_consumidores_competencia_paga.py:188` |
-| M19, escrita da ponta pequena | `test_consumidores_competencia_paga.py:208` |
-| M20, abandono | `test_consumidores_competencia_paga.py:301` |
-| M21, reata da corrente paga | `test_consumidores_competencia_paga.py:381` |
-| M22, Pauta DP | `test_consumidores_competencia_paga.py:337` |
-| M23, marco paga | `app/ponto/tests/test_marco_da_competencia.py:84` |
-| M24, violações históricas | `app/ponto/tests/test_marco_da_competencia.py:71,96` |
-| M25, materialização | `test_consumidores_competencia_paga.py:588` |
-
-Os arquivos `test_competencia_ja_paga.py` e `test_consumidores_competencia_paga.py` ficam em `app/folha/tests/`.
-
-Ressalvas:
-
-- M7 morreu por `IntegrityError`, conforme x_5. A restrição física protege o cadastro, mas a asserção comportamental da idempotência ficou interrompida. `app/folha/models.py:94-99`.
-- M8 apresenta 24 erros e uma falha no teste de preservação histórica. A falha específica é pertinente. A causa dos 24 erros [nao verificado]. [nao verificado]
-- M12 foi corrigido na segunda rodada, passando a alcançar o teste da cobrança individual legítima. `app/chamados/tests/test_e5_cobrar.py:34`.
-- O RED da base ainda apresenta um `ERROR` no cartão misto, evidenciado em x_5. O teste contém um patch direto do módulo introduzido nesta obra. A causa exata do erro [nao verificado]. `app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:337`.
-- Os REDs que começam por `_modelo` demonstram ausência da entidade na base. Sua falha inicial não exercita a regra subsequente. `app/folha/tests/test_competencia_ja_paga.py:54-58`.
-
-Os mutantes fornecidos não demonstram cobertura específica da concorrência com marcação/desfazimento, da perda isolada de cada dimensão da tripla, da auditoria fora do atomic, do veto indevido ao recálculo da 10 ou da montagem da prévia no navegador. Há testes de controle para parte desses contratos. `app/folha/tests/test_competencia_ja_paga.py:198-215,436-450`, `app/folha/tests/test_competencia_paga_lote2.py:101-115`.
-
-## 5. Prévia da cobrança
-
-**FILA 5 — Smoke de clique pendente.**
-
-- **Escape:** a lista chega ao DOM por `textContent`, inclusive nomes e demais campos da resposta JSON. `app/templates/chamados/painel_gestao.html:69-75`, `app/templates/core/_dialogo.html:190`.
-- **500 excluídos:** serão enumerados os 500 chamados, identificados por PK, colaborador, empresa, competência, dia, origem, motivo e destino. O texto tem altura máxima de `60vh` e rolagem vertical. `app/templates/chamados/painel_gestao.html:39,69-75`.
-- **Zero excluídos:** aparece a confirmação habitual, sem o bloco adicional de exclusões. `app/templates/chamados/painel_gestao.html:74-75`.
-- **Celular:** há viewport, quebra de texto e largura limitada do modal. Funcionamento efetivo da rolagem e acesso aos botões em tela pequena [nao verificado]. `app/templates/base.html:6`, `app/templates/core/_dialogo.html:113-135`.
-- **Cascas:** os dois templates base incluem o mesmo diálogo. Existe selo do grafo de includes. `app/templates/base.html:405`, `app/templates/base_app.html:145`, `app/core/tests/test_selo_modal_nao_nasce_vazio.py:115`.
-- **Smoke:** a skill front-ui exige prova de clique nas duas cascas. O `node_check.sh` deixa expressamente os scripts inline fora da verificação. `.claude/skills/front-ui/SKILL.md:15-17`, `bin/node_check.sh:17-21`. Execução do smoke [nao verificado].
-
-## 6. Órfãos e L-111
-
-**FILA 6 — Referências à regra antiga remanescentes.**
-
-| Sítio | Sobra |
-|---|---|
-| `app/chamados/views_cobrar.py:96` | Comentário atribui a cobrança a `empresas_exportadas_no_escopo`. |
-| `app/chamados/services/fio.py:1733-1734` | Docstring do veto ainda termina no K6. |
-| `app/chamados/services/tarefa_do_dia.py:549` | Descreve custo do K6 onde o lote consulta K10. |
-| `app/ponto/management/commands/recusar_ponta_pequena.py:34,55` | Ajuda e comentário descrevem a anterior não exportada e o K6. |
-| `app/ponto/management/commands/gerar_celulas.py:155` | Identifica K6 onde o juiz consultado é K9. |
-| `app/chamados/tests/test_cobrar_so_o_que_muda_a_folha.py:11-12` | Docstring aponta para a autoridade anterior da cobrança. |
-
-`empresas_exportadas_no_escopo` tem leitores reais e deve permanecer, inclusive na guarda financeira. `app/ponto/services/fechamento.py:766,1963`.
-
-O parâmetro histórico `apesar_da_lavra` continua tendo consumidores e efeito nas portas existentes. Sua preservação é coerente com a retirada da normalização geral do recorte. `app/ponto/portas/celula.py:251,738,1393`, `app/ponto/portas/regen_exportada.py:280`.
-
-## 7. Registro e selos
-
-**FILA 7 — Registro formal incompleto para o pouso.** [nao verificado]
-
-- K10 está registrado na família fechamento. K9 declara sua composição com K10. `app/core/juizes.py:358-365`.
-- A autorização literal existe em `app/docs/PROMPTS.md:2328`. Falta a frase correspondente em CORTES, cobrada pela L-011 e pelo selo de host. `app/docs/LEIS.md:69`, `bin/tests/test_juiz_novo_tem_corte.sh:33-41`.
-- `MAPA-JUIZES.md` conserva a descrição antiga de K9 e contabiliza nove juízes de fechamento. O selo exige a presença da autoridade nova. `app/docs/MAPA-JUIZES.md:128,197`, `bin/tests/test_mapa_juizes.sh:53`.
-- O mapa geral e o diagrama já apresentam K10. `app/docs/MAPA.md:216`, `app/docs/ARQUITETURA.mmd:356-358`.
-
-## 8. Classes de reprovação anteriores
-
-| Classe | Resultado da leitura |
-|---|---|
-| Segundo juiz | Ambas as modalidades do K10 delegam o TXT ao K6. `app/folha/services/competencia_paga.py:40,85` |
-| Derivação paralela | Divergência diagnóstica identificada na fila 1. |
-| Selo sem mordida | Lacunas identificadas nas filas 2 e 4. |
-| Fallback | Empresa inexistente tem retorno explícito. `app/folha/services/competencia_paga.py:37-38` |
-| Except que engole | K10 propaga falhas. O consumidor do outbox registra a falha e conserva o evento pendente. `app/folha/services/competencia_paga.py:23-44`, `app/chamados/reconciliador.py:1719-1727` |
-| Memo entre transações | A HE reutiliza memo no lote e a porta relê K10 quando efetivamente tenta escrever. A atualidade de uma resposta positiva durante desfazimento concorrente permanece [nao verificado]. `app/ponto/services/ponta_pequena.py:95-110`, `app/ponto/portas/he.py:396` |
-
-**Conclusão:** nesta parte da verificação, os sete achados ficam em fila. A ocorrência em produção e a preservação efetiva dos hashes continuam [nao verificado]. A medida na sombra e a suite certificada permanecem como próximos passos do corte. `app/docs/CORTES.md:702`.
-
-Nenhum arquivo foi criado, editado ou apagado.
-
-_6726 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6727 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
