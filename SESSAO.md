@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 23/12/2026 04:02:31.** Transcript: `2e34f455-6ed0-4fe7-91d4-5be4dadc6db0.jsonl` (13.5 MB). Acoes na janela: **355**.
+**Medido em 23/12/2026 04:08:01.** Transcript: `2e34f455-6ed0-4fe7-91d4-5be4dadc6db0.jsonl` (13.6 MB). Acoes na janela: **357**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 04:03:43 | Bash | Espera única: acorda no veredito do juiz de colheita | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
+| 04:03:41 | Bash |  | `cd /home/ronald/saas-hasner; date; python3 bin/rc_sem_colher.py 2>/dev/null \| head -8 \| cut -c1-260; O=logs/DIA-DA-BATIDA-JUIZ-UNICO; for d in sonda_H1 verif_H verif_G diff_G1 piso_G1 diff_D4_porque causa_B_caso/roda inteira_egh1; do [ -s $O/$d/r.rc ] && echo "== $d $(cut -c1-500 $O/$d/r.rc)"; done; E=logs/ESMERIL-DA-FABRICA/volta_a16d; F=logs/SELOS-LENTOS-CENSO-300/fecho_a16d; [ -s $E/r.rc ] && ...` |
 | 03:58:39 | Bash |  | `P=$(pgrep -of "wt-esmeril-a16d-volta/bin/volta_intermediaria.sh --somente-host"); pstree -ap $P 2>/dev/null \| cut -c1-170 \| head -14; ps -o pid,etime,time,args -p $(pgrep -f "wt-esmeril-a16d-volta/bin/tests" \| tr '\n' ',' \| sed 's/,$//') 2>/dev/null \| cut -c1-170 \| head; date` |
 | 03:58:35 | Bash | Espera única: acorda no veredito do juiz de colheita | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 03:58:33 | Bash |  | `cd /home/ronald/saas-hasner; date; python3 bin/rc_sem_colher.py 2>/dev/null \| head -6 \| cut -c1-260; O=logs/DIA-DA-BATIDA-JUIZ-UNICO; for d in sonda_H1 verif_H verif_G diff_G1 piso_G1 diff_D4_porque causa_B_caso/roda inteira_egh1; do [ -s $O/$d/r.rc ] && echo "== $d $(cut -c1-500 $O/$d/r.rc)"; done; for f in logs/ESMERIL-DA-FABRICA/volta_a16d/r.rc logs/SELOS-LENTOS-CENSO-300/fecho_a16d/r.rc; do  ...` |
