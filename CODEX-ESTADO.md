@@ -1,7 +1,180 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 20:44** · publicado em **22/12/2026 20:44** (UTC-3)
+> Ultima resposta processada: **22/12/2026 21:02** · publicado em **22/12/2026 21:01** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 21:02 · sessao bfc9153da431 · GESTAO-DE-CAMPO · verificador · origem=Code
+
+RESUMO: bloqueia 4 | fila 3 | proximo: devolver ao construtor e repetir os selos | onde: app/core/views_quadro.py:16
+
+**GESTAO-DE-CAMPO — laudo do verificador**
+
+Examinei o x_1 fornecido e os produtores existentes na cópia. A confirmação independente do hash e do diff contra a base ficou [nao verificado], pois a cópia não contém metadados Git acessíveis.
+
+## 1. Endereço oculto
+
+A condição é compartilhada entre o endereço e o quadro de Chamados. A inversão da ordem em relação ao brief preserva o resultado booleano. (`app/core/views_gestao_campo.py:9-19`, `app/chamados/views.py:681`)
+
+| Usuário autenticado | Permissão efetiva | Carimbo | GET |
+|---|---|---|---|
+| Comum | Sim | Sessão do app | 200 |
+| Comum | Sim | Cookie reconhecido | 200 |
+| Comum | Sim | Ausente, mesmo com `?app=1` | 404 |
+| Comum | Não | Qualquer | 404 |
+| Superusuário | Implícita | Reconhecido | 200 |
+| Superusuário | Implícita | Ausente | 404 |
+| Anônimo | Nenhuma | Qualquer | 404 |
+
+Fonte da tabela — `app/colaboradores/mixins.py:322-331`, `app/core/utils.py:45-74`, `app/core/views_gestao_campo.py:9-19`.
+
+O user agent é indiferente para essa rota, pois `/webview/` está entre os prefixos isentos do gate de plataforma. Isso inclui Android, iOS, computador e UA vazio. (`app/core/middleware.py:247-255`)
+
+**BLOQUEIA 1 — procedência do carimbo.** O leitor aceita o cookie `hasner_app` com qualquer plataforma reconhecida (`app`, `apk`, `ios`), independentemente da origem do cookie. Aceita também sessão com `via_app` verdadeiro, inclusive com plataforma vazia. O cookie é deliberadamente não assinado. Assim, um navegador autenticado e autorizado que apresente um cookie reconhecido entra sem necessariamente ter passado pelo portão. Existe uma divergência entre a exigência literal do aval e a garantia oferecida pela autoridade que ele nomeia. (`app/core/utils.py:25`, `app/core/utils.py:45-65`, `app/core/views.py:1260-1268`)
+
+**BLOQUEIA 2 — descoberta do endereço antes da view.** Existem dois caminhos decorrentes dos middlewares instalados:
+
+- A variante sem barra final pode receber o redirecionamento de normalização do `CommonMiddleware`, revelando que existe uma rota registrada.
+- Um POST sem CSRF pode receber 403 antes da condição de acesso, enquanto uma rota inexistente recebe 404.
+
+Os produtores são `app/config/settings/base.py:54-61`, `app/core/urls.py:23` e `app/core/views.py:1220-1230`. O comportamento HTTP decorre desses middlewares do Django. A reprodução das respostas completas ficou [nao verificado].
+
+Demais superfícies:
+
+- A recusa dentro da view levanta `Http404`, sem redirecionamento explícito ou cabeçalho próprio. (`app/core/views_gestao_campo.py:13-19`)
+- O middleware geral aplica cabeçalhos de log e de cache também a outras respostas. (`app/core/middleware.py:107-123`, `app/core/middleware.py:202-215`)
+- A busca possui catálogo fechado de objetos, sem essa tela. (`app/core/busca.py:203-213`)
+- O service worker possui cache de navegação específico para outros caminhos. O manifest inicia em `/`. (`app/static/sw.js:33-84`, `app/static/manifest.json:5`)
+- O único link encontrado para o endereço está no quadro condicionado. (`app/templates/chamados/meu_atendimento.html:50`, `app/templates/chamados/partials/_quadro_supervisao.html:4`)
+- O access log registra caminho, status e duração. Sua exposição pública, a igualdade integral dos corpos de 404 e a possibilidade de distinguir a rota pelo tempo de resposta ficaram [nao verificado]. (`app/gunicorn.conf.py:48-49`, `app/gunicorn.conf.py:97-103`)
+
+## 2. Habilitação e escritores
+
+| Autoridade | Escritor | Leitor |
+|---|---|---|
+| Carimbo de plataforma | `app/core/views.py:1251-1268` | `app/core/utils.py:45-65` |
+| Permission | `app/colaboradores/migrations/0058_acao_gestao_campo.py:5-10` | `app/colaboradores/mixins.py:322-331` |
+| Atribuição aos setores | `app/core/views_quadro.py:16-45` | `app/colaboradores/mixins.py:331` |
+
+A emissão do token nasce na API autenticada e o portão consome o token por atualização condicionada a uso único e validade temporal. (`app/api/views.py:2985-3014`, `app/core/views.py:1232-1255`)
+
+O superusuário passa pelo desenho existente do RBAC. Um usuário de painel com papel de setor depende de possuir efetivamente a ação. O colaborador comum também pode recebê-la individualmente, sem precisar tornar-se staff. O login administrativo em dispositivo móvel possui guardas anteriores à chegada à rota. (`app/colaboradores/mixins.py:322-331`, `app/api/login_helpers.py:146-165`)
+
+**BLOQUEIA 3 — a ação individual entra no quadro geral de setores.**
+
+O produtor real está fora do diff:
+
+1. A API enumera todas as permissões `rbac_` de colaboradores. (`app/core/views_quadro.py:16-20`)
+2. O drawer coloca ações ausentes de `FAMILIAS_ACOES` na categoria **Outros** e cria checkboxes por setor. (`app/templates/core/config/usuarios_ad.html:341-369`)
+3. O POST aceita qualquer ação desse catálogo e a concede ao grupo escolhido. (`app/core/views_quadro.py:21-45`)
+
+Portanto, a migration abre uma interface de concessão coletiva para a ação destinada, nesta fase, à habilitação individual do col677. O fato de a ação estar ausente de `FAMILIAS_ACOES` é insuficiente. (`app/core/views_usuarios.py:127-135`)
+
+A semeadura automática está correta quanto ao aval. A ação não integra `SEMEIA_PADRAO`, e a criação de setor consome essa fonte. (`app/colaboradores/mixins.py:354-398`, `app/colaboradores/signals.py:23-30`)
+
+A concessão exclusivamente ao col677 em produção e sua linha no RELATO ficam [nao verificado].
+
+## 3. Chamados sem o quadro
+
+A alteração do template mantém a mesma linha e a mesma quebra após `</div>`. Quando a condição é falsa, o bloco acrescentado produz zero caracteres. Isso preserva estaticamente o HTML anterior nas duas cascas. (`app/templates/chamados/meu_atendimento.html:50`, `app/core/context_processors.py:194-210`)
+
+A busca na cópia encontrou um único renderizador de produção desse template. O ramo sem vínculo retorna antes do render. Os demais usos diretos encontrados pertencem a testes. (`app/chamados/views.py:593-599`, `app/chamados/views.py:667-691`, `app/chamados/tests/test_rotulo_do_estado_um_nome.py:114-126`, `app/core/tests/test_tela_do_colab_navegador_chromium.py:85`)
+
+**FILA 1 — falta prova byte a byte.** O selo exige ausência da palavra, do endereço e presença da casca esperada. Passaria com uma alteração de espaçamento ou de qualquer outro elemento da tela. A igualdade integral contra a base permanece [nao verificado]. (`app/core/tests/test_gestao_campo.py:118-139`)
+
+## 4. Custo
+
+**Estimativa estática de acréscimo líquido em Chamados: zero consultas**, considerando o backend padrão do Django.
+
+A nova condição antecipa a leitura das permissões, potencialmente duas consultas, uma de permissões individuais e outra de grupos. Entretanto, todo render já executa o processor da IA, que chama o mesmo `tem_acao`. O cache de permissões da instância do usuário permite reaproveitar a leitura. O superusuário retorna antes disso. (`app/chamados/views.py:681`, `app/config/settings/base.py:76-85`, `app/core/context_processors_ia.py:22-34`, `app/core/ia_acoes.py:66-69`, `app/colaboradores/mixins.py:327-331`)
+
+A medição efetiva, com captura de SQL antes e depois, fica [nao verificado].
+
+## 5. Migration 0058
+
+| Aspecto | Resultado da leitura |
+|---|---|
+| Dependência | 0057 existente. A cadeia anterior já depende de auth. (`app/colaboradores/migrations/0058_acao_gestao_campo.py:19-21`, `app/colaboradores/migrations/0020_setor.py:9-10`) |
+| Idempotência | `get_or_create` pelas chaves do ContentType e da Permission. Um nome diferente preexistente seria preservado. (`0058_acao_gestao_campo.py:5-10`) |
+| Reversão | Apaga a Permission correspondente, incluindo a perda das atribuições relacionadas. Conserva o ContentType. (`0058_acao_gestao_campo.py:13-16`) |
+| Tenant | `colaboradores`, auth e contenttypes pertencem ao tenant. O deploy executa `migrate_schemas --tenant`. (`app/config/settings/saas.py:34-49`, `bin/deploy.sh:294-296`) |
+| Public | `colaboradores` está fora de `SHARED_APPS`. A execução da operação deve ser recusada pelo router nesse schema. (`app/config/settings/saas.py:22-34`, `app/config/settings/saas.py:93`) |
+
+A migration faz DML de criação e exclusão. Em PostgreSQL, espera-se lock de escrita nas relações atingidas e locks de linha conforme inserção, exclusão e verificação de referências. Não há operação explícita de alteração de tabela em 0058. A tranca efetivamente adquirida e sua duração ficam [nao verificado]. (`app/colaboradores/migrations/0058_acao_gestao_campo.py:5-21`)
+
+Se o código subir primeiro, os usuários comuns ficam sem a ação até a criação e atribuição da Permission. O superusuário continua passando pelo privilégio implícito. Se houver reversão somente do código, a Permission permanece no banco e continua enumerável pelo quadro geral. (`app/colaboradores/mixins.py:322-331`, `app/core/views_quadro.py:16-20`)
+
+**FILA 2 — prova insuficiente de reversão e isolamento por schema.** O teste chama `forward` e `backward` diretamente, repetindo a criação e verificando ausência de grupos. Falta exercitar a reversão com atribuição individual existente e comprovar a operação nos schemas tenant e public. (`app/core/tests/test_gestao_campo.py:233-257`)
+
+## 6. Universo e leis de UI
+
+A derivação dos exemplos fecha corretamente:
+
+- 150 pessoas, oito postos e 14 pessoas com problema.
+- Quatro faltas, quatro casos de ausência de batida e seis atrasos.
+- Ordem dos postos por problemas e, no empate, por nome.
+
+Os totais são derivados da mesma coleção que alimenta a lista e suas quebras. (`app/core/gestao_campo_exemplo.py:13-50`)
+
+**BLOQUEIA 4 — leitura indireta de colaborador real.** A nova view chama `render`, que executa os context processors globais. Para um usuário comum autenticado, `navbar_context` acessa `request.user.colaborador`, mesmo antes de saber se a casca utiliza aquele conteúdo. A leitura é alheia ao universo de exemplo, mas integra a nova requisição e ultrapassa a proibição literal do aval. (`app/core/views_gestao_campo.py:16`, `app/config/settings/base.py:83`, `app/core/context_processors.py:161-165`)
+
+O módulo de exemplos é inteiramente em memória. Nenhuma escrita de dados de colaborador, posto ou batida aparece no corpo da nova view ou no agregador. (`app/core/gestao_campo_exemplo.py:1-50`, `app/core/views_gestao_campo.py:13-19`)
+
+| Lei | Veredito |
+|---|---|
+| L1 | Atendida. Topo e linhas vêm da mesma agregação. (`app/core/gestao_campo_exemplo.py:31-50`) |
+| L2 | Atendida na entrada. Quadro e endereço consultam a mesma função. (`app/chamados/views.py:681`, `app/core/views_gestao_campo.py:9-15`) |
+| L4 | As linhas dos postos são informativas e sem ação. (`app/templates/core/gestao_campo.html:28-37`) |
+| L8 | Nenhum diálogo nativo introduzido pelos templates novos. (`app/templates/core/gestao_campo.html:17-42`, `app/templates/chamados/partials/_quadro_supervisao.html:1-12`) |
+| L10 | SVG inline, `currentColor` e `title` no ícone Gestão. (`app/templates/chamados/partials/_quadro_supervisao.html:6`) |
+
+**FILA 3 — retorno para Chamados em situações de borda.** A tela admite superusuário sem vínculo com colaborador e carimbo `apk`. O botão de retorno é produzido para ambos, mas Chamados pode recusar essas situações por falta de vínculo ou pelo gate APK. O componente também omite o voltar com `?app=1`. (`app/templates/core/gestao_campo.html:19-20`, `app/templates/core/_voltar.html:6`, `app/chamados/views.py:595-599`, `app/core/middleware.py:269-271`)
+
+A ergonomia em 360 px e o smoke no aparelho do Ronald ficam [nao verificado].
+
+## 7. RED, mutantes e volta completa
+
+O x_4 informa 11 falhas no RED, os oito mutantes mortos e a volta de 21.481 testes verde, com 104 skips e 28 falhas esperadas. Execução independente [nao verificado]. [nao verificado]
+
+Os selos apresentam mordida nos seguintes pontos:
+
+| Mutante | Propriedade atingida |
+|---|---|
+| M1–M3 | Obrigatoriedade das duas condições e rejeição de `?app=1`. (`app/core/tests/test_gestao_campo.py:73-116`) |
+| M4 | Visibilidade condicionada do quadro. (`app/core/tests/test_gestao_campo.py:118-139`) |
+| M5 | Topo recalculado quando muda o universo. (`app/core/tests/test_gestao_campo.py:178-189`, `:218-229`) |
+| M6 | Ordenação dos postos. (`app/core/tests/test_gestao_campo.py:174`, `:216`) |
+| M7 | Semeadura indevida de grupos pela migration. (`app/core/tests/test_gestao_campo.py:233-257`) |
+| M8 | Consulta ao usuário pela rota. (`app/core/tests/test_rota_pede_sessao.py:255-269`) |
+
+O patch exato de M8 e os patches dos demais mutantes ficaram [nao verificado].
+
+As provas fornecidas não cobrem:
+
+- Procedência efetiva do cookie reconhecido.
+- Descoberta da rota por normalização de URL ou CSRF.
+- Enumeração e concessão pelo quadro geral.
+- Leitura real indireta pelos context processors.
+- Igualdade byte a byte e custo líquido de Chamados.
+- Isolamento da migration por schema.
+- Retorno para Chamados nos casos de borda.
+
+Os produtores e respectivos sítios estão nos quatro bloqueios e três itens de fila acima.
+
+## 8. Classes que já reprovaram obras
+
+| Classe | Veredito |
+|---|---|
+| Segundo juiz | Nenhum novo juiz de domínio identificado. Composição única de autoridades existentes. (`app/core/views_gestao_campo.py:9-10`) |
+| Segundo escritor | BLOQUEIA 3. O escritor genérico existente passa a conceder a nova ação coletivamente. (`app/core/views_quadro.py:16-45`) |
+| Relógio | Nenhum relógio novo no agregador ou na view. Testes dependentes do tempo congelados. (`app/core/gestao_campo_exemplo.py:1-50`, `app/core/tests/test_gestao_campo.py:31`, `:231`) |
+| Derivação paralela | Nenhuma encontrada entre topo, linhas e quebras. (`app/core/gestao_campo_exemplo.py:31-50`) |
+| Selo sem mordida | FILA 1 e FILA 2. Lacunas adicionais correspondem aos bloqueios de acesso e concessão. |
+| Fallback | Zero `except` ou fallback novo no x_1. A confiança no cookie existente produz o BLOQUEIA 1. (`app/core/utils.py:45-65`, `app/core/views_gestao_campo.py:9-19`) |
+| Campo com dois significados | Nenhum introduzido no universo fictício. Cada pessoa possui uma situação ou `None`. (`app/core/gestao_campo_exemplo.py:6-28`) |
+
+**LEI-AKITA** — juízes novos=0, padrão=`Single Writer Principle` e `Policy Enforcement Point (o gate que APLICA a decisao; o juiz e o Policy Decision Point)`. (`app/docs/GLOSSARIO.md:12`, `:33`)
+
+**Veredito:** retenho a obra pelos quatro bloqueios. O verde da volta completa informado no x_4 não encerra as lacunas demonstradas nos produtores de produção. A leitura foi realizada sem criar, editar ou apagar arquivos. [nao verificado]
 
 ## 22/12 20:44 · sessao 94cd9da8b0d0 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
 
@@ -2228,24 +2401,4 @@ Essa sonda mede a foto atual. A quantidade de supressões indevidas e o delta hi
 
 A consulta encaminhada conta pessoas e dias atualmente registrados como trabalho, gerados e concordes, que estão fora do mapa de previstos, estratificando por tipo de dia e efeito da ausência. O histórico da alteração exige a ata anterior. [nao verificado]
 
-## 22/12 19:09 · sessao 34b875d3c925 · - · - · origem=Ronald (tmux)
-
-- Escritor canônico é `recalcular_fechamento_mes`, que soma minutos e conta chaves do mapa previsto produzido por `por_dia_da_grade`. `app/ponto/services/fechamento.py:1300-1303,1334-1358,1419-1448`. A restauração literal também pode gravar campos fornecidos, invalidando `derivado_em` por padrão. `app/ponto/services/fechamento.py:1712-1739,1752-1763`.
-
-- `grade_do_fechamento` lê a célula pela janela da competência. O leitor prefere `ata.tipo_dia` a `trabalha` e `ata.minutos_previstos` ao cálculo cadastral. `app/folha/export.py:329-338`; `app/escala/services/leitor_celula.py:522-559`.
-
-- A perda simultânea de 720 minutos e uma chave exige que um dia deixe o universo `trabalho|ausencia` ou seja `ausencia` com efeito `SUPRIME`. Um dia de trabalho com zero minutos continua contando uma chave. `app/ponto/services/dia_pago.py:414-429`.
-
-- O builder produz folga quando o vínculo ou tipo falta, a escala responde dia sem trabalho, ou a jornada intermitente não tem convocação reconhecida. Também há overlay de `FolgaDia`, inclusive manual de outro vínculo da pessoa. `app/escala/utils.py:1767-1775,1942-1981,1243-1253`; `app/ponto/precedencia.py:254-271`. Uma geradora fora da própria vigência retorna `None`, mesmo com célula `trabalha=True`, caso classificado CADASTRO. `app/escala/alimentacao.py:281-298`.
-
-- Falta aprovada muda o tipo para `falta`, excluído do mapa, inclusive com efeito cadastral DESCONTA. Abonos e atestado comum permanecem no mapa. SUPRIME retira a chave, conforme efeito vigente. `app/escala/utils.py:1307-1316,1335-1346`; `app/ponto/services/dia_pago.py:414-429`; `app/ponto/catalogo/ausencias.py:86-104,269-283`. A própria regra declara *“suprime = dia sai do previsto; paga outro (INSS) ou nao ha jornada”*. `app/ponto/catalogo/ausencias.py:1,9-19`.
-
-- Feriado só suprime jornada dos ciclos elegíveis sem `trabalha_em_feriado`; no 12x36 previsto entra na escala. `app/escala/models.py:1517-1553`; `app/ponto/precedencia.py:437-445`; `app/docs/CORTES.md:729`.
-
-- Teto temporal recorta as lâmpadas, sem alterar tipo ou minutos previstos. Dispensa de ausência/justificativa altera lâmpadas e `n_missing`. `app/ponto/services/cartorio.py:968-992,881-894`. Há outra exclusão, cadastral, por pós-demissão e bordas de admissão/demissão, dependente dos fatos lavrados na ata. `app/escala/services/leitor_celula.py:39-72,527-528`.
-
-- Caminho do evento é `cartorio.julgar_colab` → `ata_do_dia` → `lavrar_veredito` → `carimbar` → `salvar_e_emitir` → `recalcular_por_evento` após commit → mensal individual → grade da célula. `app/ponto/services/cartorio.py:1383-1394,1628-1631,2201-2238`; `app/ponto/portas/celula.py:1500,1557-1577,1817-1837`; `app/ponto/services/fechamento.py:2256-2286,2293-2298`.
-
-- Causa concreta no colaborador 938 [nao verificado]. Faltam atas antes/depois, cadastro de vínculo, FolgaDia e cobertura de ausência. Ausência utiliza `data` e `data_fim` inclusive, podendo ser dia único ou começar antes de dezembro e permanecer aberta. `app/ponto/models.py:754-764`; `app/ponto/turnos.py:2604-2612,2631-2652,2893-2924`. A ausência de edição da célula não exclui relavra de ata pelo cartório. `app/ponto/portas/celula.py:1670-1700`.
-
-_6552 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6553 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
