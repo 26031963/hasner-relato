@@ -1,4 +1,4 @@
-PAREI: ! CLEAR | espera Ronald -- (18:24 23/12) PRONTO PARA CLEAR (CLEAR-RAPIDO armado pelo hook). Marco: pouso B da K1 aprovado na leitura final. Nenhum agente vivo, tudo colhido. Seguem sozinhos, com rc em arquivo: IA-RESPONDE construtor_enter2, conferencia do ESMERIL-BATERIA-4-CASOS e construtor_reg4 atras dela, conferencia do K1-LIBERA-B3 e O196 construtor_4 atras dela, O121 volta_nome nas pistas e verif_nome; pouso_k1A2 vivo, esperando a liberacao do Ronald (PAREI abaixo; nao repetir sem a palavra dele). O passo de cada uma esta na 1a linha do PROXIMO.md
+AVISO: CLEAR devido desde 18:21 -- Marco: pouso B da K1 aprovado na leitura final. Nenhum agente vivo, tudo colhido. Seguem sozinhos, com rc em arquivo: IA-RESPONDE construtor_enter2, conferencia do ESMERIL-BATERIA-4-CASOS e construtor_reg4 atras dela, conferencia do K1-LIBERA-B3 e O196 construtor_4 atras dela, O121 volta_nome nas pistas e verif_nome; pouso_k1A2 vivo, esperando a liberacao do Ronald (PAREI abaixo; nao repetir sem a palavra dele). O passo de cada uma esta na 1a linha do PROXIMO.md
 
 PAREI: ! ORDEM-CADASTRO-CELULA liberacao do pouso A | espera Ronald -- (18:24 23/12) o pouso A tem todas as provas verdes (21.578 testes, 144 selos, leitura final) e o aval das 17:30, mas a permissao da ferramenta recusou a liberacao duas vezes. Nada entrou na main. O roteiro segue vivo, esperando. Enquanto isso param tambem o pouso B, ja aprovado, a PIRAMIDE, a FOLGA-TRABALHADA e o dossie da IA-LEITURAS-LENTAS
 
@@ -1837,6 +1837,8 @@ PUXA FURO-APURADO-FALSE-EM-VEZ-DE-NONE -> DIA-DA-BATIDA-JUIZ-UNICO causa E: divi
 - 18:24 colhido IA-PRAZO-75-E-ENTER-2312-1729 r.rc (18:23 rc=0) -- conferencia verde; construtor_enter2 no Codex
 - 18:24 colhido O196 construtor_2/r.rc (18:22 rc=9) -- parado por mim para nao esperar a K1
 - 18:24 colhido O196 construtor_3/r.rc (18:22 rc=2) -- recusado antes do Codex: faltava a conferencia do aval K1-LIBERA-B3, que fala da ordem da O196; conferencia lancada e construtor_4 armado atras dela
+- 18:26 colhido ESMERIL-BATERIA-4-CASOS-2312-1729 r.rc (18:26 rc=0) -- reconferencia verde, o segundo arquivo cabe no texto do aval; construtor_reg4 aberto
+- 18:26 colhido K1-LIBERA-B3-2312-1730 r.rc (18:26 rc=0) -- conferencia verde; O196 construtor_4 aberto. O pouso A segue parado na permissao da ferramenta
 - 17:45 DESPACHO IA-LEITURAS-LENTAS: dossie -> Codex leitura, armado atras da bateria do pouso B da K1 (logs/IA-LEITURAS-LENTAS/dossie)
 - 16:24 PUXADA O196 -> dossie no Codex, teto 2 voltas: (1) o defeito existe, conferido em recalcular_fechamento.py:57-71 (a foto le so FechamentoMensal); (2) 597 colabs com linha diaria; (3) a unica saida existente e um script avulso da comp 10 em bin/, ao lado da porta; (4) so le o resultado da lavra; (5) 2 voltas. Mao unica: opus final antes do pouso
 - 16:24 colhido IA-RESPONDE-INDISPONIVEL inteira_f1/r.rc (16:23 rc=0) -- suite inteira do prazo com a frase: 21553 testes, 0 vermelhos. A trava do Enter, se autorizada, muda a arvore e pede suite nova
@@ -18478,6 +18480,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**23/12 18:27:01 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:5961a15938 (328 car., na trilha privada)
 
 **23/12 18:22:53 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:c0b12348f9 (30 car., na trilha privada)
 

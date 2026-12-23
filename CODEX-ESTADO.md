@@ -1,7 +1,152 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 18:26** · publicado em **23/12/2026 18:25** (UTC-3)
+> Ultima resposta processada: **23/12/2026 18:26** · publicado em **23/12/2026 18:27** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 18:26 · sessao f93ff9555ba0 · IA-RESPONDE-INDISPONIVEL · construtor · origem=Code
+
+RESUMO: verde | proximo: executar RED-CERTO, controles e mutantes nas pistas | onde: app/templates/core/_copiloto.html:171
+
+## Diff
+
+- Uma linha de produto impede novo envio enquanto `env.disabled` estiver ativo, antes de limpar o campo ou desenhar a bolha. `app/templates/core/_copiloto.html:171`
+- A liberação continua no encerramento da cadeia de resposta e erro. `app/templates/core/_copiloto.html:188-190`
+- Smoke ampliado com dois Enter consecutivos enquanto o primeiro POST permanece pendente. `app/core/tests/test_smoke_clique_ia_perguntar.py:203-223`
+
+## RED esperado
+
+| Caso | Resultado esperado |
+|---|---|
+| BASE/M1 | Vermelho, dois POSTs durante a espera. Teste:213 | [nao verificado]
+| M2 | Vermelho, segunda pergunta apagada. Teste:214 | [nao verificado]
+| M3 | Vermelho, botão permanece travado após erro. Teste:221 | [nao verificado]
+| Resposta ou erro na cópia | Verde, Enter envia a pergunta preservada. Teste:222 | [nao verificado]
+| Clique e campo vazio | Verde, controles existentes. Teste:175,194 | [nao verificado]
+
+Execução desses casos [nao verificado]. A prova da outra casca está indicada no smoke (:18) e reside no grafo de includes de `app/core/tests/test_selo_copiloto_so_na_casca_admin.py:35-44`.
+
+## Mutantes
+
+Os três patches passaram em `git apply --check` sobre a cópia. A morte pelos testes permanece [nao verificado]. [nao verificado]
+
+**M1 — retirar a trava**
+
+```diff
+diff --git a/app/templates/core/_copiloto.html b/app/templates/core/_copiloto.html
+--- a/app/templates/core/_copiloto.html
++++ b/app/templates/core/_copiloto.html
+@@ -168,7 +168,6 @@
+           if(!mudo){guardar(quem,texto,cor);}
+         }
+         function enviar(){
+-          if(env.disabled)return;
+           var q=(txt.value||'').trim(); if(!q)return;
+           bolha('Voce',q,'#f1f3f4'); txt.value=''; env.disabled=true;
+           var fd=new FormData(); fd.append('pergunta',q);
+```
+
+**M2 — travar depois de limpar**
+
+```diff
+diff --git a/app/templates/core/_copiloto.html b/app/templates/core/_copiloto.html
+--- a/app/templates/core/_copiloto.html
++++ b/app/templates/core/_copiloto.html
+@@ -168,9 +168,10 @@
+           if(!mudo){guardar(quem,texto,cor);}
+         }
+         function enviar(){
++          var q=(txt.value||'').trim(); if(!q)return;
++          txt.value='';
+           if(env.disabled)return;
+-          var q=(txt.value||'').trim(); if(!q)return;
+-          bolha('Voce',q,'#f1f3f4'); txt.value=''; env.disabled=true;
++          bolha('Voce',q,'#f1f3f4'); env.disabled=true;
+           var fd=new FormData(); fd.append('pergunta',q);
+           try{
+             var hist=JSON.parse(localStorage.getItem(CHAVE)||'[]').slice(-6)
+```
+
+**M3 — liberar somente após sucesso**
+
+```diff
+diff --git a/app/templates/core/_copiloto.html b/app/templates/core/_copiloto.html
+--- a/app/templates/core/_copiloto.html
++++ b/app/templates/core/_copiloto.html
+@@ -185,9 +185,9 @@
+               if(!r.ok){throw new Error('http '+r.status);}
+               return r.json();
+             })
+-            .then(function(d){bolha('IA-HASNER',d.resposta||'Sem resposta agora.','#e8f0fe');})
++            .then(function(d){bolha('IA-HASNER',d.resposta||'Sem resposta agora.','#e8f0fe');env.disabled=false;})
+             .catch(function(e){bolha('IA-HASNER','Nao consegui falar com o assistente agora ('+e.message+').','#fee2e2');})
+-            .then(function(){env.disabled=false;txt.focus();});
++            .then(function(){txt.focus();});
+         }
+         function abrirPainel(){
+           p.style.display='flex'; b.classList.add('hx-ia-aberto');
+```
+
+## Censo de leitores e escritores
+
+- Clique e Enter chamam `enviar()` em `_copiloto.html:272-273`.
+- Escritores de `env.disabled` em `_copiloto.html:173,190`.
+- Leitores do template em `app/core/tests/test_ia_perguntar_rbac.py:187`, `test_contract_copiloto_dataset.py:83,163`, `test_selo_volta_ao_contexto.py:370,618`, `app/pautas/tests/test_selo_janela.py:42` e `test_selo_p2b_render.py:23`.
+
+## Conferência
+
+Sintaxe Python validada por AST e sintaxe JavaScript por V8, incluindo o stub e as sondas, sem execução. `git diff --check` passou nos dois arquivos autorizados. [nao verificado]
+
+Django, Chromium, RED, mutantes em execução e suite [nao verificado]. Certificação a cargo do Code e do opus verificador. [nao verificado]
+
+LEI-AKITA: origem=app/templates/core/_copiloto.html:170, testemunha=app/docs/LEIS-UI.md:56, RED=app/core/tests/test_smoke_clique_ia_perguntar.py:203, quem-mais-le=censo acima, juizes novos=0, padrao=Single Source of Truth / fonte unica (app/docs/GLOSSARIO.md:11, realizado pela leitura de env.disabled em _copiloto.html:171)
+
+## 23/12 18:26 · sessao 2567118bd337 · O196 · verificador · origem=Code
+
+RESUMO: verde | proximo: liberar o pouso A conforme os recibos | onde: app/docs/CORTES.md:1568
+
+### 1. Alcance do aval
+
+Libera o B3 da ORDEM-CADASTRO-CELULA para **ambos os pousos, A e B**. O literal é “opcao (a), pousos A e B”. O PAREI consta como RESPONDIDA. (`x_1_aval.txt:1`, `x_2_pergunta.txt:1`)
+
+A autorização não dispensa os demais selos, a suite verde ou o opus final exigido para B, nem estende a liberação do B3 à O196. (`CLAUDE.md:31-32,175-177`, `x_4_vivo.md:15-16`) [nao verificado]
+
+### 2. Ordem entre K1 e O196
+
+O trecho decisivo é “relanca a bateria de host do pouso A assim que a VM soltar, na frente do O196”. A precedência expressa recai sobre a bateria de A. (`x_1_aval.txt:1`) [nao verificado]
+
+- **Construir O196 em cópia depois da bateria A e antes da bateria B:** não contraria, por si só, o literal do aval. (`app/docs/CORTES.md:1568`, fornecido em `x_4_vivo.md`)
+- **Pousar O196 antes de B:** o literal do aval não determina expressamente essa relação. A ordem operacional registrada, porém, põe até o construtor da O196 atrás da bateria B. A L-105 também determina que a raia com suite verde pouse antes de abrir fatia nova na fila 1. (`x_4_vivo.md:4,13-16`, `app/docs/LEIS.md:133`)
+
+Às 18:24, A tinha `rc=0`, 144 selos verdes, mas aguardava liberação do pouso. B ainda dependia de A. (`x_4_vivo.md:33-34`) [nao verificado]
+
+### 3. Arquivos comuns e impedimentos vivos
+
+O pedido da O196 delimita dois arquivos. (`x_3_brief_o196.md:8`)
+
+- `app/ponto/management/commands/recalcular_fechamento.py`
+- `app/ponto/tests/test_o208_contador_do_recalculo.py`
+
+O recorte descreve A como cadastro da competência paga e B como pouso que inclui a V3. As listas completas dos arquivos modificados nesses dois pousos estão [nao verificado]. Portanto, a ausência de arquivos comuns está [nao verificado]. [nao verificado]
+
+A regra aplicável à construção paralela diz “Obra que nao cruza ARQUIVO com a que esta na raia anda em AGENTE PROPRIO ao lado”. (`.claude/skills/raias-e-pouso/SKILL.md:36-38`)
+
+Há duas restrições relevantes de ordem e disponibilidade:
+
+- **L-105:** “RAIA COM SUITE VERDE POUSA ANTES DE SE ABRIR FATIA NOVA NA FILA 1”. A ainda aguarda pouso. O enquadramento do relançamento da O196, já aberta às 16:24, como abertura de fatia nova está [nao verificado]. (`app/docs/LEIS.md:133`, `x_4_vivo.md:7,34`)
+- **Exclusividade da VM:** o CODEX-COM-BATERIA-V2 foi encerrado às 11:36 e restabeleceu a REGRA DO TETO DE HOST. A bateria B requer VM sem Codex. Isso impede concorrência com a bateria. A disponibilidade efetiva da VM no intervalo anterior a B está [nao verificado]. (`app/docs/CORTES.md:1411,1414,1418`, `x_4_vivo.md:34`)
+
+Quanto ao conteúdo da O196, a foto existente lê `FechamentoMensal`, enquanto o serviço também lavra `DiaPago`. O escopo declarado é compatível com a LEI-AKITA 1, 2, 8 e 10. (`app/ponto/management/commands/recalcular_fechamento.py:57-72`, `app/ponto/services/fechamento.py:1468-1478,1535-1555`, `CLAUDE.md:11-15,29-34`)
+
+### 4. ENTRADA-DE-OBRA
+
+**Teto escrito.** “APETITE: 2 voltas; esta e a 1a, e a 2a so existe para acerto do verificador.” Satisfaz o item (5), “sem teto escrito, nao abre”. (`x_3_brief_o196.md:3`, `CLAUDE.md:277-278`)
+
+### Fila
+
+- Divergência de minuto do rearme, 15:41 no literal e 15:40 no BACKLOG. (`x_1_aval.txt:1`, `app/docs/BACKLOG.md:2234`, fornecido em x_4)
+- A reserva da O196 atrás de B é uma decisão operacional registrada, mais restritiva que a precedência expressamente escrita no aval. (`x_4_vivo.md:4`, `x_1_aval.txt:1`)
+
+**Veredito verde.** A sequência registrada permite cumprir integralmente a resposta de Ronald e respeitar as restrições de pouso e bateria. (`x_4_vivo.md:4,13-16,33-34`) [nao verificado]
 
 ## 23/12 18:26 · sessao fd527e0269eb · ESMERIL-DA-FABRICA · verificador · origem=Code
 
@@ -1019,47 +1164,4 @@ Os tetos abaixo são propostas de escopo. Nenhuma execução em banco foi realiz
 
 **LOTE-ATRASO-ADMITIDO** — Viva, registrada, espera `!`. A tela antecedente está fechada e a validação individual existe. O lote atual aceita somente classe A, recusando delta fora da tolerância. Sonda pela fila classificada, delta sinalizado e regime de pontualidade, agrupados por competência, pessoa e dia. Teto do novo lote e efeito monetário [nao medido]. Lei falta para definir o teto e condições da validação ampliada. Zero voltas agora, duas propostas após aval. `app/docs/BACKLOG.md:1475-1476`, `app/chamados/services/validacao.py:1196-1280`, `app/chamados/services/validacao.py:1361-1403`, `app/chamados/juizes.py:2138-2243`, `app/docs/PROMPTS.md:314-316`.
 
-## 23/12 16:10 · sessao 12182187b730 · IA-RESPONDE-INDISPONIVEL · leitura · origem=Code
-
-RESUMO: vermelho | proximo: encerrar a volta sem pouso | onde: CLAUDE.md:169-171 [nao verificado]
-
-**1. A janela máxima ainda tem furos.**
-
-- O diário grava antes de terminar a requisição e admite falha de gravação. A ocupação pode ultrapassar o instante registrado. `mensageria/nucleo/diario.py:140-147`, `mensageria/nucleo/views.py:147-159`.
-- O script fixa a chegada da morta em `t−31`. Admitindo somente a duração máxima informada, o extremo final conservador seria `t+76`, contra `t+45` calculado. `x_7_conta.py:34-35`.
-- Toda morte dentro de rodada é atribuída ao exame. Uma pergunta humana com texto igual ao do exame também desaparece da contagem. `x_7_conta.py:15-18,36`.
-- Existe produtor de diário fora do Gunicorn. `eval/investigador.py:23-26,83-84`.
-- **A tela permite perguntas concorrentes pelo Enter**, que chama `enviar()` mesmo com o botão desabilitado. `app/templates/core/_copiloto.html:170-172,271-272`.
-
-O máximo corrigido está [nao verificado].
-
-**2. B1 permanece aberto.** A saturação por três perguntas em produção está [nao verificado]. A ausência de produtor tampouco foi demonstrada, inclusive pela própria tela. A dúvida bloqueante é se a carga real pode ocupar os três trabalhadores por tempo suficiente para esgotar o prazo da navbar. `CLAUDE.md:169-171`, `app/core/views_ia.py:24-40`.
-
-**3. Comparação.** Nas janelas calculadas, o pico permanece três incluindo o exame. O terceiro trabalhador melhora a capacidade. `x_8_saida.txt:10-11`. Sob três perguntas longas, porém, o status pode esperar nominalmente 75 s contra aproximadamente 30 s hoje. A ocorrência real dessa regressão está [nao verificado]. `x_1_diff.patch:5-14`, `mensageria/config/urls.py:7-15`.
-
-**4. (c) Manter a decisão anterior.** A opção (a) perderia a garantia exigida pelo PRINCÍPIO. A opção (b) exigiria dimensionamento cuja suficiência está [nao verificado]. O custo de (c) é conservar temporariamente o bug comprovado. `CLAUDE.md:166-171`, `x_4_aval.txt:2-4`.
-
-**5. Frase sustentada:** “A reconstrução dos registros de 30 dias calculou pico de duas perguntas fora das rodadas e três incluindo o exame, para ambos os prazos, sob as hipóteses do método.” `x_8_saida.txt:10-11`.
-
-## 23/12 16:05 · sessao 30eb4f68faf4 · ESMERIL-DA-FABRICA · leitura · origem=Code
-
-RESUMO: achado | proximo: palavra do Ronald | onde: CLAUDE.md:193
-
-1. **Teto esgotado.** Só restam “reduzir ao que cabe no teto ou encerrar”. O erro do contrato da sessão concede volta adicional [nao verificado]. As duas voltas foram entregues. (CLAUDE.md:277-281, x_4_fatos.txt:2-5)
-
-2. **Encerramento automático:** o desenho diz “Encerra sem nova pergunta se um verificador achar qualquer verde falso, ou se passar do tamanho”. Nenhuma dessas condições foi demonstrada. (x_2_redesenho.md:234, x_4_fatos.txt:2-4) [nao verificado]
-
-3. **Precedentes da casa:**
-   - `bin/tests/test_codex_estado_evento.sh:99-113` pula explicitamente o bloco 7 sem systemd.
-   - `bin/tests/test_smoke_lancadores.sh:30-65` usa mocks.
-   - `bin/suite_impacto_host.sh:392-448` coleta fatos externos e monta `/run/selos-mundo` somente para leitura.
-   - O aviso do bloco pulado fica oculto no agregado verde. (bin/suite_impacto_host.sh:54-84)
-
-4. **Nesta obra, reduzir a execução exige `!`.** O precedente admite a dispensa naquele selo. O contrato desta obra diz expressamente “sem barramento de usuario: sai vermelho com a frase, nunca pula”. (x_3_contrato.md:31, CLAUDE.md:193-196)
-
-5. **Decisão (c) — falta a palavra do Ronald.** (CLAUDE.md:193-196, 280-281)
-
-   - **A — Autorizar redução:** somente `bin/tests/test_tentativa.sh:245-249`. C10/C12/C14/C15 na bateria, os demais executados fora, com dispensa explícita na caixa. Custo: 11 casos deixam de ter cobertura recorrente pela bateria.
-   - **B — Encerrar sem pouso:** preservar a cópia e as provas dos 15 casos e 12 mutantes. Custo: entregar o registro fica pendente. (x_4_fatos.txt:2-6) [nao verificado]
-
-_6881 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6883 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
