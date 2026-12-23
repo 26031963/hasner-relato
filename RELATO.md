@@ -1848,6 +1848,11 @@ PUXA FURO-APURADO-FALSE-EM-VEZ-DE-NONE -> DIA-DA-BATIDA-JUIZ-UNICO causa E: divi
 - 18:33 colhido IA-RESPONDE-INDISPONIVEL recorte_enter/r.rc (18:31 rc=0) e verif_enter/r.rc (18:32 rc=0) -- leitura final do 2o pouso: bloqueia 0, fila 4, triado descartado por mim (_copiloto.html:171 e views_ia.py:935 abertos). Fila ao ESMERIL: conversa entre paginas e abas; conexao que nunca termina deixa o painel travado ate recarregar; status que nao e objeto; erro passageiro do modelo. Faltam a inteira e o clique do Ronald
 - 18:33 colhido ESMERIL-DA-FABRICA prova_reg4b/r.rc (18:33 rc=0) -- 15 casos com barramento, dispensa escrita sem ele, 12 de 12 mutantes antigos e 6 de 6 novos mortos, 90 testes da bateria e o selo mundo verdes
 - 18:33 DESPACHO ESMERIL-DA-FABRICA: verif_reg4 sobre o diff inteiro -> Codex. O teste tem 254 linhas contra o teto de 250; os 4 a mais sao o bloco que o aval das 17:30 mandou por. Vai como pergunta
+- 18:38 colhido O196 construtor_4/r.rc (18:37 rc=0) -- 79 linhas no comando e 14 testes, so leitura; diff lido por mim, servico, dia_pago.py e motor intactos; gravado em 5a2a90589
+- 18:38 DESPACHO O196: recorte_v1 (controle, RED, M1 a M5) -> pistas | verif_v1 atras do recorte verde -> Codex
+- 18:40 colhido ESMERIL-DA-FABRICA verif_reg4/r.rc (18:38 rc=0) -- bloqueia 5, fila 6. Conferi o que decide com o proprio bin/tentativa.py de 48cb5f056, na VM, so com sleep (logs/ESMERIL-DA-FABRICA/medida_b3/placar.txt): porta que sai com 0 e deixa filho vivo, parada antes do teto por stop, TERM e KILL, saiu verde com rc 0 nas 3; a de controle, que estourou o teto, saiu vermelha
+- 18:40 ESMERIL-DA-FABRICA registro novo ENCERRADO sem pouso, sem pergunta nova: o aval ESMERIL-REGISTRO-NOVO-2312-1458 manda encerrar com qualquer verde falso ou se passar do tamanho (o teste tem 254 linhas contra 250). Nada foi ao ar; o codigo fica em refs/guardado/esmeril-tentativa-r4. Os outros bloqueios: identidade do fechamento e fechamento forjado a mao (nao medido), codigo 71 dito vermelho, semana de uso que so existe depois do pouso
+- 18:41 DESPACHO ESMERIL-DA-FABRICA: entrada_isolamento (perguntas da ENTRADA-DE-OBRA para o isolamento da volta, sem o registro) -> Codex
 - 17:45 DESPACHO IA-LEITURAS-LENTAS: dossie -> Codex leitura, armado atras da bateria do pouso B da K1 (logs/IA-LEITURAS-LENTAS/dossie)
 - 16:24 PUXADA O196 -> dossie no Codex, teto 2 voltas: (1) o defeito existe, conferido em recalcular_fechamento.py:57-71 (a foto le so FechamentoMensal); (2) 597 colabs com linha diaria; (3) a unica saida existente e um script avulso da comp 10 em bin/, ao lado da porta; (4) so le o resultado da lavra; (5) 2 voltas. Mao unica: opus final antes do pouso
 - 16:24 colhido IA-RESPONDE-INDISPONIVEL inteira_f1/r.rc (16:23 rc=0) -- suite inteira do prazo com a frase: 21553 testes, 0 vermelhos. A trava do Enter, se autorizada, muda a arvore e pede suite nova
@@ -18489,6 +18494,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**23/12 18:41:11 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:477b5de9ae (3209 car., na trilha privada)
 
 **23/12 18:27:01 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:5961a15938 (328 car., na trilha privada)
 
