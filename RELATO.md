@@ -1,6 +1,6 @@
 
 
-PAREI: ! CLEAR | espera Ronald | (12:57) PRONTO PARA CLEAR (CLEAR-RAPIDO armado pelo hook). Nenhum agente vivo. Seguem sozinhos, com rc em arquivo: ORDEM-CADASTRO-CELULA construtor_k1r4; DIA-DA-BATIDA roda_concorde; V3-BATERIA construtor_v1; PIRAMIDE volta_jp6 e, atras dela, O121 frota_f2t1. O passo seguinte de cada um esta no PROXIMO.md da obra. Esperam o Ronald: a pergunta de lei da entrada esquecida (a ou b), O121, instalar a PISTA-PESO, smoke da RESOLVER-F1
+RESPONDIDA por Ronald (13:05 23/12, RETOMA-VAGA e COLHE-AUTO, sem clear): antes: clear pedido (12:57) PRONTO PARA CLEAR (CLEAR-RAPIDO armado pelo hook). Nenhum agente vivo. Seguem sozinhos, com rc em arquivo: ORDEM-CADASTRO-CELULA construtor_k1r4; DIA-DA-BATIDA roda_concorde; V3-BATERIA construtor_v1; PIRAMIDE volta_jp6 e, atras dela, O121 frota_f2t1. O passo seguinte de cada um esta no PROXIMO.md da obra. Esperam o Ronald: a pergunta de lei da entrada esquecida (a ou b), O121, instalar a PISTA-PESO, smoke da RESOLVER-F1
 
 RESPONDIDA por clear_auto (12:53 23/12, retomada pelo HANDOFF-SESSAO.md): antes: clear pedido (12:52) PRONTO PARA CLEAR (CLEAR-RAPIDO armado pelo hook). Nenhum agente vivo. Seguem sozinhos, com rc em arquivo: V3-BATERIA construtor_v1; ORDEM-CADASTRO-CELULA recorte_k1r3; DIA-DA-BATIDA concorde_uma_marca; PIRAMIDE volta_jp6. Esperam o Ronald: a pergunta de lei da entrada esquecida (a ou b), O121, instalar a PISTA-PESO, smoke da RESOLVER-F1
 
