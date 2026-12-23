@@ -637,6 +637,8 @@ Estavam no indice como vigentes e alguma clausula nao tem efeito. Gerada do ESTA
 - `CODEX-COM-BATERIA-2312-0040` (corte de 23/12, conduta, obra SELOS-LENTOS-CENSO-300: substituido inteiro pelo CODEX-COM-BATERIA-V2-2312-0100)
 - `CODEX-COM-BATERIA-V2-2312-0100` (corte de 23/12, conduta, obra SELOS-LENTOS-CENSO-300: substitui inteiro o CODEX-COM-BATERIA-2312-0040; com o pouso_dois no ar o Codex nao espera bateria de host; a 1a rodada divide a VM e a que cair roda de novo uma vez pela REGRA DO TETO DE HOST inteira, a volta do meio toda; 2 ou 3 quedas nas 3 primeiras trazem a regra antiga de volta; emenda pontos do TXT-ECONOMIA-PRODUTO-V2-2112-1858, UMA-BATERIA-2112-0930, PARALELO-ABRE-NO-COMBOIO-2112-2020, FATIA-B-CONSTROI-JA-2212-2140 e CANARIO-DUAS-BATERIAS-2212-2355; nada muda em bin/, selo, teto ou trava; sem lei nova)
 - `ENSAIO-MEDE-ANTES-2312-0145` (corte de 23/12, so leitura, obra CRON-NAO-CABE-SOMBRA-155-MIN: medir as partes do ensaio da sombra, o crescimento, o que roda lado a lado e o custo da espera, antes de o Ronald decidir obra; nada se constroi; sem lei nova)
+- `DIA-CAUSA-B-MEDE-O-CASO-2312-0155` (corte de 23/12, so medida na sombra, obra DIA-DA-BATIDA-JUIZ-UNICO: quantas pessoas, dias e minutos a causa B muda de verdade, quantas vezes a data civil entra por falta de resposta do juiz do turno, e o que os 4.713 dias de 22/12 contavam; nada se constroi; sem lei nova)
+- `ENSAIO-DA-SOMBRA-ABRIR-OU-NAO` (resposta de 23/12, opcao (a), obra CRON-NAO-CABE-SOMBRA-155-MIN: abre com teto de 2 voltas, so na lavra de HE pendente e na de cadastro x realidade; a 1a volta so mede e encerra se o ganho for menor que 15 min por noite; sem lei nova)
 
 ## CORTES que viraram lei
 

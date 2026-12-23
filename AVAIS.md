@@ -1,4 +1,4 @@
-# AVAIS NA MESA — 12
+# AVAIS NA MESA — 11
 
 > Gerado por `bin/gerar_avais.py` a partir de `app/docs/PENDENTES_RONALD.json`.
 > **So itens ABERTOS.** Item respondido SOME daqui na proxima geracao -- a historia dele fica
@@ -17,11 +17,10 @@
 | 9 | `REGRAVA-11-SEIS-PESSOAS-APLICADO-REVISE` | **!** | 2026-12-22T17:32 | **APLICADO, revise** -- GRAVADO-DA-11-OPCAO-A-2212-1720 (opcao (a)): fechamento da comp 11/2026 regravado em producao em 22/12 so para os ids 43, 282, 522, 924, 932 e 934 da empresa 2 (recalcular_fechamento, processados= | `revisado, fica   OU   volta a foto (bin/restore_o263_comp10.py com a foto da comp 11, primeiro em --dry, depois --apply)` |
 | 10 | `POUSO-REGRAVA-11-12-01-APLICADO-REVISE` | **!** | 2026-12-22T19:45 | APLICADO, revise (aval POUSO-REGRAVA-2212-1900). Regravadas em producao as comps 11, 12 e 01/2027, quatro empresas, nenhuma com TXT vigente. Comp 11: mudam 10 pessoas; HE 100 de feriado +446,4 min em 2 pessoas, atraso -3 | `revisado, fica   OU   volta a foto (bin/restore_o263_comp10.py com a foto da competencia, logs/POUSO-REGRAVA/regrava/c11, c12 ou c1/foto.json, primeiro em --dry, depois --apply)` |
 | 11 | `SMOKE-TELA-DO-COLAB-NAVEGADOR-V2` | **smoke** | 2026-12-22T20:02 | 7 envios do testador, 7 gravacoes, um por envio; nenhum reenvio sozinho (confirmado por ele 23:54). Suite inteira do pouso: 21.468 testes, 0 vermelhos. | `passos 1 a 3 da tela do colaborador OK   OU   FALHOU no passo <n>: <o que apareceu>` |
-| 12 | `ENSAIO-DA-SOMBRA-ABRIR-OU-NAO` | **ok-desenho** | 2026-12-23T01:34 | Ensaio de 6.043 s em 05/12 para 8.461 s em 22/12. Os dois comandos somam 41,4 min por noite; quanto se recupera nao foi medido. 9 pousos esperaram 781 min somados desde 04/12, mediana 95 min. | `aval Ronald: ENSAIO-DA-SOMBRA-ABRIR-OU-NAO: opcao (a)   OU   opcao (b)` |
 
 ---
 
-Total no JSON: **282** · aberto **12** · respondido **110** · sem-motivo **160**.
+Total no JSON: **282** · aberto **11** · respondido **111** · sem-motivo **160**.
 
 > `sem-motivo` nao e "resolvido": e *"ninguem julgou este item"*. A ordem de 18:4x proibe
 > triar os 163 antigos, entao eles ficam ai, nomeados, em vez de serem chutados para um lado.

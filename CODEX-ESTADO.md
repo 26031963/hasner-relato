@@ -1,7 +1,46 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 01:41** · publicado em **23/12/2026 01:41** (UTC-3)
+> Ultima resposta processada: **23/12/2026 01:49** · publicado em **23/12/2026 01:48** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 01:49 · sessao d12019d231cf · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+RESUMO: verde | proximo: Code rodar suite e certificar mutantes, seguido do opus | onde: app/ponto/tests/test_dia_batida_c1.py:41
+
+## Cura entregue
+
+- **T1.** A guarda consulta T1 exatamente uma vez, com `tentativa=(ts, 'E')`, e recebe o dia julgado. A gravação continua exigida e a janela de colisão continua dispensada. `app/ponto/tests/test_dia_batida_c1.py:48-59`
+- **T2.** O dublê responde à consulta conjunta das competências 11 e 12, somente com novembro exportado. Permanecem as asserções de recusa, tipo preservado, mensagem e ausência de atualização dos turnos. `app/ponto/tests/test_dia_batida_leitores_c10.py:23-49`
+- **T3.** A expectativa de consultas passou de `[11]` para `[{11, 12}]`, conforme autorização expressa de T2. Nenhuma asserção de negócio foi afrouxada. `app/ponto/tests/test_dia_batida_leitores_c10.py:47`
+
+**LEI-AKITA** — juizes novos=0, padrao=Policy Enforcement Point. `app/ponto/registro_batida.py:215`
+
+**except/fallback novos no diff: 0, esperado 0.** `app/ponto/tests/test_dia_batida_c1.py:48`, `app/ponto/tests/test_dia_batida_leitores_c10.py:23`
+
+## RED-CERTO
+
+Ensaio local em memória com C1, C10, C4 e causa E teve **62 testes passando**. Os quatro mutantes abaixo produziram uma falha de asserção cada, com zero erros. [nao verificado]
+
+| Mutante | Alteração na regra | Asserção que o mata |
+|---|---|---|
+| M1 | Substituir a consulta a T1 por `dia_da_guarda = data_turno`. `app/ponto/registro_batida.py:214` | T1 chamado zero vezes. `app/ponto/tests/test_dia_batida_c1.py:58` |
+| M2 | Consultar `_janela_oposto` mesmo sem opostas. `app/ponto/registro_batida.py:148` | Janela consultada indevidamente. `app/ponto/tests/test_dia_batida_c1.py:57` |
+| M3 | Trocar `(data_turno, _dloc)` por `(data_turno,)`. `app/ponto/janelas.py:102` | Somente novembro consultado. `app/ponto/tests/test_dia_batida_leitores_c10.py:47` |
+| M4 | Trocar `(data_turno, _dloc)` por `(_dloc,)`. `app/ponto/janelas.py:102` | Flip indevidamente autorizado. `app/ponto/tests/test_dia_batida_leitores_c10.py:47` |
+
+## T4 — Censo
+
+Varredura textual e por AST de 2.748 arquivos Python sob `tests/`. Nenhum outro dublê incompatível identificado. Os seguintes candidatos já atendem ao contrato vigente.
+
+| Local | Motivo |
+|---|---|
+| `app/ponto/tests/test_dia_batida_leitores_c4.py:34` | Conserva `.first()` para ensaio anterior e implementa `values_list()` para a consulta conjunta. |
+| `app/ponto/tests/test_dia_causa_e_guarda.py:27` | Representa ambos os contratos de consulta e fornece T1. |
+| `app/ponto/tests/test_dedup_retratada_c2.py:74` | Fornece T1 inclusive no cenário institucional. |
+| `app/ponto/tests/test_e5_evento_mantem_o_gravado.py:104` | Informa `data_turno` na escrita manual. |
+| `app/ponto/tests/test_juiz_unico_eventos.py:805` | Informa `data_turno` na escrita sob guarda. |
+
+Diff restrito aos dois ARQUIVOS autorizados. Suite inteira com banco e certificação pelo Code e pelo Opus [nao verificado]. [nao verificado]
 
 ## 23/12 01:41 · sessao 18b66e75a792 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
 
@@ -1062,128 +1101,4 @@ A exaustão das chamadas indiretas restantes e o comportamento observado sob con
 
 [resposta retida: caminho_de_segredo -- nao se publica credencial nem caminho de segredo]
 
-## 23/12 00:55 · sessao f82bc73a9a0a · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
-
-RESUMO: verde | proximo: registrar o aval conferido | onde: app/docs/CORTES.md:1201
-
-### 1. Teto de uma volta
-
-**Confere.** O precedente existe e concede exceção expressa da mesma natureza.
-
-- `app/docs/PROMPTS.md:4178` — “excecao ao teto do DIA-POR-CLASSE so para os dois”.
-- `app/docs/CORTES.md:1223` — “excecao ao teto de 2 voltas de verificador so para esta volta, na forma do DIA-GA-GB-ULTIMA-VOLTA-2112-1135”.
-
-O teto anterior está em `app/docs/CORTES.md:1201`. O x_1, por corte literal do Ronald, concede precisamente mais uma volta.
-
-A ENTRADA-DE-OBRA e o LACO julgam pelo teto escrito. A exceção altera esse teto para a causa D.
-
-- `CLAUDE.md:277-281` — “toda obra nasce com o teto escrito no contrato”.
-- `CLAUDE.md:231-233` — “Estourado o teto, decide so entre reduzir ao que cabe no teto ou encerrar”.
-
-O B3 também não impede a volta. `.claude/skills/paradas-e-avais/SKILL.md:21-23` determina que “o B3 segura so o MERGE da obra”. Sua eventual liberação continua sujeita ao rito das linhas 24-34. Estado atual do B3 [nao verificado].
-
-### 2. Bloqueio 3 e a VAO
-
-**Confere no recorte autorizado.**
-
-O corte anterior estabelece em `app/docs/CORTES.md:1214` que “a heranca de calcular_mes, o agrupador do oraculo e a completude do propositor nao ganham construtor na DIA”.
-
-A lei específica estabelece em `app/docs/LEIS.md:155` que “jornada nao atravessa troca de vinculo”.
-
-A contradição do teste também está presente na cópia. `app/ponto/tests/test_ramo2_heranca_vao.py:441-443` exige os 240 e os 300 minutos no vínculo anterior.
-
-O x_1, itens (1) e Proibido, autoriza a cura dos três bloqueios por fora do motor. Isso abrange a fronteira entre vínculos pela L-132. A herança interna de `calcular_mes` permanece atribuída à VAO, conforme `app/docs/CORTES.md:1214`. Eventual necessidade de alterar o motor exige o `!` previsto em `CLAUDE.md:123,194-196`.
-
-Viabilidade concreta da cura integral por fora do motor [nao verificado].
-
-### 3. Motor
-
-**As duas referências conferem exatamente.**
-
-- `app/docs/CORTES.md:1206` — “os 3 lugares de _periodos_pelo_marco e o do fallback de calcular_mes caem no dia civil”.
-- `app/docs/CORTES.md:1213` — “A e B esperam o item (1): este texto nao da ! novo no motor”.
-
-O fallback permanece em `app/ponto/motor_calculo_v2.py:2798`:
-
-```python
-data_jornada = _dia_turno_juiz.get(entrada_local, entrada_local.date())
-```
-
-A zona inviolável está em `CLAUDE.md:123` — “ponto/motor_calculo_v2.py: so com aval explicito do Ronald”.
-
-### 4. DIFF e competências
-
-**Cabe na lei viva.** A medida na sombra pode abranger as três competências nas quatro empresas.
-
-- `app/docs/LEIS.md:160`, L-113 — “DIFF de impacto publicado ANTES de ato de frota”.
-- `app/docs/LEIS.md:127`, L-092 — “depois do export, diferenca nao se aplica”.
-- `app/docs/CORTES.md:799`, COMP11-SEM-TRAVA — “a 10 e a 11 recalculam pela L-113 quando qualquer evento mexer”.
-- `app/docs/CORTES.md:1280` emenda expressamente a restrição anterior do TETO-PAUSA, item (6) — “a comp 11 se regrava”.
-
-**Situação documentada na cópia**
-
-| Competência | Último estado documentado |
-|---|---|
-| 10/2026 | Paga à mão, sem TXT, com holerite publicado. `app/docs/CORTES.md:1251,1281`. |
-| 11/2026 | Sem TXT vigente nas quatro empresas na conferência de 22/12. `app/docs/RELATO.md:1222,1267`. |
-| 12/2026 | Sem TXT vigente na conferência anterior à regravação de 22/12. `app/docs/RELATO.md:1222`. |
-
-Vigência efetiva dos TXT hoje [nao verificado]. O juiz que responde essa pergunta é `app/folha/export.py:670-685`.
-
-O pouso tem ainda a regra posterior, POUSO-REGRAVA, incorporada ao DINHEIRO item 1. `.claude/skills/dinheiro-e-exportacao/SKILL.md:30-35` exige regravação de “toda competencia sem TXT vigente, sem tranca, fora da `GUARDA_COMPETENCIA` e sem holerite publicado em que a conta mudou”.
-
-Consequências:
-
-- Comp 10 entra no DIFF de leitura, ficando fora da regravação pelo holerite publicado. `app/docs/CORTES.md:1281-1282`.
-- Comps 11 e 12 seguem a regra de regravação e medida da porta, conforme a situação no ato do pouso. `app/docs/CORTES.md:1277`.
-- Competência com TXT vigente pode ter seu impacto medido em leitura, preservando o gravado pelo limite literal do x_1. A distinção é material porque o caminho genérico de recálculo tem a guarda restrita à comp 09. `app/ponto/services/fechamento.py:39-53,752,779`.
-
-### 5. Catraca
-
-**A conta fecha.**
-
-| Estado | Sítios J |
-|---|---:|
-| Registro da cópia examinada | 28 |
-| Retiradas da causa D | 3 |
-| Saldo esperado | 25 |
-
-Contei os ordinais do registro, conforme o próprio desdobramento de `app/ponto/tests/test_contract_no_batida_date.py:390-409`. São 24 linhas J, com quatro ocorrências adicionais na linha 304.
-
-Os três lugares D estão nas linhas 337, 341 e 342 desse arquivo.
-
-A catraca mora em `app/ponto/tests/test_contract_no_batida_date.py:409`:
-
-```python
-DIVIDA_DIA_DA_BATIDA = {chave: dados for chave, dados in ALLOWLIST.items() if dados[0] == 'J'}
-```
-
-O anexo x_2 informa 25 na D3c, compatível com a queda registrada em `app/docs/RELATO.md:1088`. O número efetivamente no ar permanece [nao verificado].
-
-### 6. Demais leis e cortes
-
-Nenhuma divergência impeditiva identificada no texto.
-
-| Regra | Trecho decisivo e conferência |
-|---|---|
-| PRINCIPIO | “Bloqueiam a regressao criada pela volta, o bug provado no caminho da fatia”. O x_1 exige a cura antes do pouso. `CLAUDE.md:166-178`. | [nao verificado]
-| L-111 | “Ela se APAGA no ato”. Eventuais órfãos da cura seguem sujeitos à retirada no mesmo commit. `app/docs/LEIS.md:139`. |
-| L-114 | “O DIFF de frota roda uma vez [...] so para dizer quem muda e quanto”. Os REDs pela regra certificam, e o DIFF mede impacto. `app/docs/LEIS.md:159`. |
-| L-117 | “Lei nova so nasce de corte LITERAL do Ronald”. A L-132 já responde o caso. `app/docs/LEIS.md:140,155`. |
-| CODEX-SO-CONSTROI-V2 | “construir; conferir aval; o verificador de volta”. A leitura final independente continua obrigatória. `app/docs/CORTES.md:1095-1097`. |
-| ORDEM-VIVA | “a DIA-DA-BATIDA-JUIZ-UNICO entra no PRODUTO”. A ordem específica posterior estabelece D, E, G, F, H, C. `app/docs/CORTES.md:879,1213`. |
-| TXT-ECONOMIA-PRODUTO-V2 | A abertura do tempo 3 foi emendada para o pouso do cb1. O cumprimento consta no registro. `app/docs/PROMPTS.md:4193,4199`, `app/docs/RELATO.md:136-138`. |
-
-O Pronto do x_1 continua sujeito à suite inteira verde e ao opus final por ser mão única. `CLAUDE.md:163-178`, `.claude/skills/cura-e-selos/SKILL.md:50-54`.
-
-### 7. Fila e consistência interna
-
-- **Pousar o limpo.** O item (3) do x_1 permite pouso de recorte efetivamente livre de bloqueios, sujeito aos portões vigentes. A alternativa de encerrar com dívida registrada cobre a impossibilidade desse recorte. `CLAUDE.md:166-178`. [nao verificado]
-- **Commit 7fd0d3f86.** Confere com o registro da construção e da abertura do verificador em `app/docs/RELATO.md:1187,1192`. Identidade dos bytes do commit [nao verificado].
-- **Contraprova.** O x_2 declara dedução estática pela porta de produção. Duplicação efetivamente executada e seu impacto monetário [nao verificado]. A dúvida sustenta o bloqueio conforme `CLAUDE.md:169-171`.
-- **Selo v12.2.** A mudança às 19:51 está documentada em `app/docs/CORTES.md:1312,1339`. A execução do leitor e o resultado alegado para este aval [nao verificado].
-- **PROXIMO de 23/12 00:01.** Texto integral [nao verificado].
-
-**Veredito verde para o aval.** O texto autoriza a última volta dentro dos limites vigentes. A aprovação da cura e do pouso depende dos resultados dessa volta. `app/docs/CORTES.md:1201,1213-1217`, `CLAUDE.md:166-178`.
-
-_6599 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6600 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
