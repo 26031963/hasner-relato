@@ -1,7 +1,105 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 06:35** · publicado em **23/12/2026 06:34** (UTC-3)
+> Ultima resposta processada: **23/12/2026 06:45** · publicado em **23/12/2026 06:45** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 06:45 · sessao 1b847e44120e · ORDEM-CADASTRO-CELULA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED-CERTO e conferir os três tetos | onde: app/folha/services/competencia_paga.py:23
+
+## K1c — função construída
+
+`app/folha/services/competencia_paga.py:23`
+
+```python
+def competencia_ja_paga(empresa_id, mes, ano, *, fonte=False):
+    """K10 individual: o Exists de TXT só pergunta se há o que julgar, junto à leitura da marca ativa.
+    Havendo TXT, só o K6 julga a vigência; quando ele nega ou não há TXT, decide a marca ativa."""
+    from django.db.models import Exists
+    from colaboradores.models import Empresa
+    from folha import export
+
+    tripla = _tripla(empresa_id, mes, ano)
+    filtro = dict(empresa_id=tripla[0], mes=tripla[1], ano=tripla[2])
+    perguntas = Empresa.objects.filter(pk=tripla[0]).annotate(
+        tem_txt=Exists(ExportacaoDominio.objects.filter(**filtro)),
+        marca_ativa=Exists(CompetenciaPagaForaDoSistema.objects.filter(**filtro, ativo=True)),
+    ).values_list('tem_txt', 'marca_ativa').first()
+    if perguntas is None:
+        return None if fonte else False
+    tem_txt, marca_ativa = perguntas
+    origem = None
+    if tem_txt and export.competencia_entregue(*tripla):
+        origem = 'exportacao'
+    elif marca_ativa:
+        origem = 'paga_fora_do_sistema'
+    return origem if fonte else origem is not None
+```
+
+## Testes alterados [nao verificado]
+
+K6 designa `folha.export.competencia_entregue` e K10 designa `folha.services.competencia_paga.competencia_ja_paga`.
+
+| Arquivo de teste | Leitor exercitado | Simulação anterior → atual | [nao verificado]
+|---|---|---|
+| `app/chamados/tests/test_atalho_he_na_central.py:298` | `app/ponto/services/gestao_he.py:479` | K6 e K10 já simulados. Contagem SQL adaptada aos dois Exists na mesma consulta. |
+| `app/chamados/tests/test_bug_par_projetado.py:118` | `app/chamados/services/materializacao.py:885,1512` | K6 → K6 e K10. |
+| `app/chamados/tests/test_bug_par_volta.py:30` | `app/chamados/services/materializacao.py:885,1512` | K6 → K6 e K10. Autoridades reais no controle U163 (`:506`). |
+| `app/chamados/tests/test_e1_c2_grupo_vetado_inteiro.py:61` | `app/chamados/services/vigia_fio.py:857` | K6 → K10. |
+| `app/chamados/tests/test_e1_entradas.py:275` | `app/chamados/management/commands/backfill_decisoes_pergunta.py:286,505` | K6 → K6 e K10. |
+| `app/chamados/tests/test_e1_v13d_exportada_fora.py:57,216,326` | `app/chamados/services/fio.py:1740` e `app/chamados/management/commands/backfill_decisoes_pergunta.py:532` | K6 → ambos no helper do CLI; K10 no veto e na migração. |
+| `app/chamados/tests/test_e1_v15d.py:126` | `app/chamados/services/vigia_fio.py:857` | K6 → K10. |
+| `app/chamados/tests/test_e1_v5_portas_backfill.py:282,294` | `app/chamados/management/commands/backfill_decisoes_pergunta.py:286,532` | K6 → K6 e K10. |
+| `app/chamados/tests/test_e1_v6_horizonte.py:344` | `app/chamados/services/fio.py:1740` | K6 → K10. |
+| `app/chamados/tests/test_e4_backfill.py:216,223,254` | `app/ponto/services/fechamento.py:1920` e `app/chamados/services/foto_e4b.py:256` | K6 → K6 e K10, com a mesma visibilidade da entrega concorrente. |
+| `app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:338` | `app/chamados/services/materializacao.py:885` e `app/chamados/models.py:416` | K6 → K6 e K10. |
+| `app/chamados/tests/test_migrar_data_evento_dia_do_turno.py:201` | `app/chamados/management/commands/migrar_data_evento_dia_do_turno.py:326` | K6 → K10. |
+| `app/chamados/tests/test_o261e_f1_porta_encerramento.py:116` | `app/chamados/models.py:416` | K6 → K10. |
+| `app/chamados/tests/test_s139.py:28` | `app/chamados/services/materializacao.py:885,1512` | K6 → K6 e K10. |
+| `app/folha/tests/test_competencia_ja_paga.py:112,125` | `app/folha/services/competencia_paga.py:23` | TXT real como precondição do teste da assinatura pública de K6. Prova nova de custo e paridade individual/lote. |
+| `app/folha/tests/test_porta_sem_beco.py:355` | `app/ponto/services/he_pendente_lavrado.py:344` | K6 → K10. Conservadas as duas chamadas esperadas e a mudança do relógio dentro da primeira leitura. |
+
+O teste de custo da Central passa a exigir exatamente 6, 5 e 6 consultas por empresa nos respectivos cenários, contando as duas subconsultas Exists dentro da consulta do K10. `app/chamados/tests/test_atalho_he_na_central.py:303,307,310,313,317`.
+
+## RED novo e mutantes para o Code
+
+`app/folha/tests/test_competencia_ja_paga.py:125,135,148,152`
+
+| Caso | Fonte esperada | Consultas esperadas |
+|---|---|---:|
+| Sem TXT e sem marca | `None` | 1 |
+| Sem TXT, marca ativa | `paga_fora_do_sistema` | 1 |
+| TXT vigente | `exportacao` | 2 |
+| TXT revogado | `None` | 2 |
+| TXT revogado, marca ativa | `paga_fora_do_sistema` | 2 |
+| Marca inativa | `None` | 1 |
+| Empresa inexistente | `None` | 1 |
+
+Todos os casos comparam também a resposta booleana e a fonte com o lote. O RED na BASE deve aparecer pela contagem individual nos casos sem TXT e no caso com TXT vigente. `app/folha/tests/test_competencia_ja_paga.py:146-155`. Execução do RED [nao verificado].
+
+| Mutante | Motivo esperado da morte |
+|---|---|
+| Trocar `if tem_txt and export.competencia_entregue(*tripla)` por `if tem_txt` | TXT revogado passa a entregar a competência. `app/folha/tests/test_competencia_ja_paga.py:139` |
+| Eliminar `elif marca_ativa` | Marca ativa perde o efeito. `app/folha/tests/test_competencia_ja_paga.py:137,140` |
+| Eliminar `tem_txt and` | K6 faz consulta adicional nos casos sem TXT. `app/folha/tests/test_competencia_ja_paga.py:136,137,148` |
+| Retirar `ativo=True` do Exists da marca | Marca desfeita passa a pagar a competência. `app/folha/tests/test_competencia_ja_paga.py:141` |
+
+Morte efetiva dos mutantes [nao verificado].
+
+## Arquivos preservados
+
+- Leitores diretos de K6 em `app/chamados/tests/test_e4c_f5_instante_c1.py:153,221`, `app/chamados/tests/test_f1nova_b2_leitores.py:508`, `app/folha/tests/test_he_retem_so_o_colab.py:449`, `app/folha/tests/test_raiox_dias_deriva.py:67` e `app/ponto/tests/test_feriado_um_juiz.py:68`.
+- TXT real em `app/ponto/tests/test_e3_status_lavrado.py:299`.
+- Simulações já direcionadas ao K10 em `app/ponto/tests/test_feriado_guarda_c11n.py:227` e `app/folha/tests/test_consumidores_competencia_paga.py:79`.
+- Lote e escritores permanecem conforme a BASE. `app/folha/services/competencia_paga.py:55,121,144`.
+- Diagrama reservado à sessão, conforme x_2. `app/core/tests/test_selo_diagrama_do_codigo.py:46`.
+
+## Conferência local
+
+- 71 testes sem banco passaram em `app/chamados/tests/test_e3_c8b_sem_banco.py:482` e `app/chamados/tests/test_e4_backfill_porta_c3.py:42`.
+- Sintaxe dos 17 arquivos alterados e `git diff --check` conferidos.
+- Tetos 148, 225 e 55 [nao verificado]. `app/ponto/tests/test_selo_chokepoint_escrita.py:526,531`, `app/core/tests/test_selo_performance.py:439`.
+- Certificação RED-CERTO, suíte integral e verificador único pendentes do Code e do Opus [nao verificado]. [nao verificado]
 
 ## 23/12 06:35 · sessao 2c89bfc6f1ee · ORDEM-CADASTRO-CELULA · leitura · origem=Code
 
@@ -1731,31 +1829,4 @@ Varredura do intervalo `app/docs/BACKLOG.md:1373–1900` concluída.
 
 Exclusões e proposta de sonda encaminhadas ao agente principal.
 
-## 23/12 05:24 · sessao 964e898809f6 · - · - · origem=Ronald (tmux)
-
-**Faixa examinada:** `app/docs/BACKLOG.md:726–1372`. Nenhuma obra com entrada completa para ocupar a vaga.
-
-**Candidata ainda sem alcance medido**
-
-- ESMERIL-LIVE-CELL-LINHA-REPROVADA — a substituição de uma linha perde o estado do filtro. Defeito vivo em `app/static/js/live-cell.js:46–50`, combinado com `app/templates/colaboradores/partials/painel_situacional.html:42–58` e `:114–134`. Colabs, dias e minutos afetados [nao verificado]. Depende de interação e temporização no navegador. Sem juiz de negócio. Teto proposto de uma volta de UI.
-
-**Exclusões relevantes**
-
-- RECONCILIAR-SEM-GATILHO — 112 chamados, emissor omitido ainda desconhecido. `app/docs/BACKLOG.md:943`.
-- SILENCIO-VENCIDO-VOLTA — depende de QUARENTENA-DO-COLAB. `app/docs/BACKLOG.md:928`.
-- FOLGA-TRABALHADA-RESOLVE — espera DIA e COMPETENCIA-PAGA. `app/docs/BACKLOG.md:1165`.
-- CONTRATO-20-E2-QUAL-ATO — depende de O-OUTBOX. `app/docs/BACKLOG.md:1240`.
-- CHAMADO-NASCE-EM-EXPORTADA — 10 pessoas em 17/12, registro sem autorização de construção, decisão da competência pendente. `app/docs/BACKLOG.md:1305`, `app/chamados/models.py:1097`.
-- UI-ANEXO-AUSENCIA — histórico já lê tipo real, conversão HEIC espera rebuild. `app/templates/ponto/partials/painel_ausencia.html:216–230`, `app/docs/BACKLOG.md:1317`.
-- VETO-ATO-HUMANO-MOSTRA-E-TRILHA — duas pessoas e nenhuma reabertura em dia vetado na medida de 20/12. `app/docs/BACKLOG.md:1180`.
-- E2-EMISSORES-FATOS-DO-DIA — quatro pessoas, oito faltas, lista ao DP. `app/docs/BACKLOG.md:1232`.
-
-**Linhas velhas**
-
-- `app/docs/BACKLOG.md:1083` — F1C4-3 ainda diz aberta; entrada de 20/12 fechou por alcance de uma pessoa.
-- `app/docs/BACKLOG.md:1166` — BO-[nome]-DESTRAVA pousou em 18/12, merge a2f671609. `app/docs/RELATO.md:14258`.
-- `app/docs/BACKLOG.md:1196` — CAL-CUSTO-NO-MAPA-DE-FUROS ainda registrada, fechada em 17/12.
-- `app/docs/BACKLOG.md:869` — UI-EDITOR-CAL-REPETIR-CONFIRMA ainda FILA, fechada com pouso e38d3001c.
-- `app/docs/BACKLOG.md:1077` — V-FASE-AS-OF-UNIVERSO ainda aberta, consulta atual contempla qualquer vínculo 12x36 histórico. `app/ponto/management/commands/censo_fase_12x36.py:109–115`. Pouso [nao verificado].
-
-_6693 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6694 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
