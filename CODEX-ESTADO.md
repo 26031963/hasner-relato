@@ -1,7 +1,87 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 23:54** · publicado em **22/12/2026 23:55** (UTC-3)
+> Ultima resposta processada: **23/12/2026 00:43** · publicado em **23/12/2026 00:44** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 00:43 · sessao 48fb16290e11 · SELOS-LENTOS-CENSO-300 · verificador · origem=Code
+
+RESUMO: vermelho | proximo: devolver as divergencias ao chat | onde: app/docs/CORTES.md:1329
+
+As referências aos anexos usam a numeração das linhas dentro de cada texto transcrito. A autenticidade dos arquivos originais em `logs/` está [nao verificado].
+
+## 1. Conferência do texto emendado
+
+- **TXT-ECONOMIA-PRODUTO-V2**, itens (i) a (iv). Conferem os quatro trechos literais: “largar so com carga de 1 min < 5”, “durante a bateria a sessao nao lanca nada na VM, nem Codex”, “repetir UMA vez com a VM vazia” e “caiu de novo com a VM vazia [...] PAREI !”. O registro corresponde ao anexo (`app/docs/PROMPTS.md:4193`, x_2, TXT, linhas 11–14).
+- **UMA-BATERIA**, itens (5) e (6). Conferem “Bateria larga com carga de 1 min abaixo de 8” e a proibição de o construtor Codex rodar os quatro selos lentos ou a bateria (`app/docs/PROMPTS.md:4163`, x_2, UMA-BATERIA, linhas 6–7).
+- **PARALELO-ABRE-NO-COMBOIO**, item (3). **Fila de redação.** “na bateria de host nada larga na VM” é literal no resumo do PROMPTS. O aval transcrito diz “DURANTE UMA BATERIA DE HOST vale a REGRA DO TETO inteira: nada novo larga na VM, nem Codex” (`app/docs/PROMPTS.md:4199`, x_2, PARALELO, linha 4).
+- **FATIA-B-CONSTROI-JA**. O Proibido confere literalmente. O item (1) também contém “com bateria de host rodando ou na fila, nao larga” (`app/docs/CORTES.md:1329,1334`).
+- **CANARIO**, itens (1), (2) e (3). Conferem no anexo: “LEITURA primeiro, no Codex”, “duas baterias de host ao mesmo tempo [...] 3 rodadas” e “RESULTADO no RELATO, em tabela”. A supressão de (2) e (3) deixa a leitura de (1) exigível. Registro independente do CANARIO na cópia [nao verificado].
+
+## 2. Restrições que sobram
+
+**Vermelho.** O próprio item (3) do PARALELO contém outra determinação: “O passo de Codex do PRODUTO fica escrito e pronto durante a bateria e larga no mesmo turno em que ela gravar o rc”. O x_1 emenda a frase geral, mas preserva essa determinação expressa sobre a largada do PRODUTO (x_2, PARALELO, linha 4, `app/docs/PROMPTS.md:4199`, x_1, linha 3).
+
+**Vermelho.** O FATIA-B mantém no item (1) a vedação “com bateria de host rodando ou na fila, nao larga”. O x_1 nomeia expressamente o Proibido. O BACKLOG registra que o contrato da fatia b já foi escrito, o que limita o efeito imediato desse conflito (`app/docs/CORTES.md:1329,1334`, `app/docs/BACKLOG.md:3017`, x_1, linha 3).
+
+Quanto aos três cortes omitidos:
+
+- ESMERIL-VOLTA-SOZINHA-V2: “cumprido 18:09: bateria de host da a11 verde (143 selos), trava solta”. A redação do item (1) é mais ampla, “A VM fica so da ESMERIL enquanto a bateria de selos de host dela roda”. O registro dá o corte como cumprido (`app/docs/CORTES.md:909`).
+- TEMPO-NAO-PARA-O-CB1-V2: “vale ate o pouso do cb1”. O pouso consta registrado às 03:26 (`app/docs/CORTES.md:1044`, `app/docs/RELATO.md:1605`).
+- REGRA-DO-TETO-CB1B: “Ate a bateria terminar: nao abrir nada novo na VM”. Seu alcance é a host_cb1b (`app/docs/CORTES.md:998`).
+
+Nas três skills solicitadas, a restrição permanente relevante é a preservação do rito e dos portões. Não encontrei outra vedação geral à coexistência de Codex e bateria (`.claude/skills/codex-e-agentes/SKILL.md:47`, `.claude/skills/suite-e-pistas/SKILL.md:20–24`, `.claude/skills/raias-e-pouso/SKILL.md:42–49`).
+
+## 3. Pouso do PRODUTO [nao verificado]
+
+**Continua valendo.** “Pouso: um por vez; o do PRODUTO nao larga com bateria no ar”. O x_1 limita a emenda à concorrência da primeira rodada da bateria (x_2, PARALELO, linha 4, x_1, linhas 1 e 3). [nao verificado]
+
+## 4. Repetição da bateria vermelha
+
+- **VOLTA DO MEIO — vermelho para o caso integrado.** O CLAUDE.md determina “vermelho volta ao construtor sem gastar verificador”. O código encerra a volta com `VOLTA_VERMELHA` e rc 1 quando o selo reprova. A segunda bateria verde, isoladamente, não completa o recorte que deixou de rodar (`CLAUDE.md:150–154`, `bin/suite_impacto.py:302–306`, `bin/suite.sh:277`, `bin/volta_intermediaria.sh:88–91`).
+- **CINCO, item 5 — compatível.** A vedação incide sobre repetição de teste vermelho na pista do aceite: “vermelho de teste real sai rc 1, sem repetir”. O item (2) do x_1 trata da bateria de host (`.claude/skills/suite-e-pistas/SKILL.md:18,46`).
+- **LACO-SUITE — compatível para bateria avulsa.** O gatilho exige “os mesmos testes falharem na suite inteira em duas voltas seguidas da mesma obra” (`CLAUDE.md:217–221`). [nao verificado]
+- **Teto (iii) e (iv) — emenda expressa.** A regra anterior repetia por teto. O x_1 amplia deliberadamente a repetição ao vermelho comum compartilhado. O segundo resultado vermelho continua impedindo o pouso (x_2, TXT, linhas 13–14, x_1, linhas 4 e 10). [nao verificado]
+- **B3 — compatível.** “A VOLTA e a chamada (obra+hash+pid+fim)”. A contagem utiliza verificadores Codex triados como procedentes e reprovações finais. As duas tentativas da bateria não incrementam mecanicamente esse contador (`bin/disjuntor.py:1679–1681,1701–1708,1809–1820`).
+
+## 5. Comboio e APROVA-DIFF
+
+A montagem antes da suite inteira cabe no rito: “UMA copia main + as duas, UMA suite”. Continuam aplicáveis o limite de 30 minutos, a separação por vermelho ou conflito e o pouso próprio de instrumento (`.claude/skills/raias-e-pouso/SKILL.md:42–49`, `app/docs/LEIS.md:133`).
+
+O “um pouso” do UMA-BATERIA pertence ao comboio especificado naquele aval (x_2, UMA-BATERIA, linha 4). [nao verificado]
+
+**Vermelho se “uma leitura final” significar um único verificador para todas as obras.** O código exige “CADA obra declarada precisa do proprio recibo do digest que pousa”. Uma etapa final conjunta pode conter os recibos de cada obra, todos relativos ao diff efetivamente pousado (`bin/disjuntor.py:2587–2592,2654–2681`, `.claude/skills/codex-e-agentes/SKILL.md:29–33`).
+
+A exceção a16c antes da fatia b confere com a ordem expressa (`app/docs/CORTES.md:1331,1333`).
+
+## 6. UM RUN POR BANCO
+
+A lei diz “UM run por vez no juliani_db_test - push conta como run” (`CLAUDE.md:146–149`). [nao verificado]
+
+Compartilhar CPU da VM com Codex, sombra ou sonda é compatível com essa lei enquanto não houver dois runs disputando esse banco. A sombra usa `sombra_db` e a sonda seleciona `saas_db` ou `sombra_db` (`bin/sombra.sh:60,73`, `bin/sonda_leitura.sh:34–39`). A suite da VM passa pela trava (`bin/suite.sh:887–895`).
+
+A ausência de disputa de banco, container ou porta entre todos os selos está [nao verificado]. O item (1) do CANARIO continua sendo a condição para autorizar duas baterias simultâneas (x_1, linha 6).
+
+## 7. Retorno automático da regra antiga
+
+**Fila de precisão com efeito operacional.** A expressão “2 das 3 primeiras cairem dividindo a VM e passarem na segunda rodada” permite entender três baterias distintas, cada qual com até duas rodadas. O texto deixa indeterminados o tratamento de três quedas recuperadas em três baterias e a seleção das três primeiras caso haja largadas simultâneas. Também não explicita o tratamento de uma quarta bateria já iniciada quando a condição for conhecida (x_1, linha 8).
+
+## 8. Lançador em `logs/`
+
+**Compatível dentro do escopo declarado.** A sessão já utiliza “setsid + lanca.sh + rc em arquivo logs/<OBRA>/<etapa>/*.rc” (`.claude/skills/raias-e-pouso/SKILL.md:58–64`).
+
+O CONTRATO-DE-INSTRUMENTO exige contrato para “instrumento, hook, wrapper, cron ou regra de pista novos”. A moratória veda obra nova que toque `bin/`, `.claude/` ou `CLAUDE.md`. A L-117 diz que lei nova “so nasce de corte LITERAL do Ronald” (`.claude/skills/fila-e-dossie/SKILL.md:36`, `app/docs/BACKLOG.md:3382`, `app/docs/LEIS.md:140`).
+
+O ajuste declarado de lançador existente cabe nesses limites. Seu conteúdo efetivo está [nao verificado].
+
+## 9. Demais divergências e referências
+
+- **Fila.** O OMITI atribui ao REGRA-DO-TETO-CB1B vigência até o pouso do cb1. O prazo literal é até a bateria terminar (`app/docs/CORTES.md:998`).
+- **Fila.** A remissão ao CODEX-SO-CONSTROI-V2 confere, inclusive a validade até 26/12 às 18:58 (`app/docs/CORTES.md:1094–1100`).
+- A meta de todos os selos em até 200 s com a VM vazia confere (`app/docs/PROMPTS.md:4193`).
+- O pouso_dois consta montado e condicionado a bateria verde e laudo aprovado (`app/docs/RELATO.md:1174`). Sua conclusão efetiva em produção está [nao verificado].
+- O intervalo de ociosidade de 21:20 a 22:55 e os cinco bloqueios curados pelo leitor independente estão [nao verificado].
+
+**Conclusão — vermelho.** Permanecem a restrição expressa de largada do Codex do PRODUTO, a vedação específica do dossiê da fatia b e a incompatibilidade do descarte de vermelho com a volta do meio integrada. O comboio também precisa satisfazer a exigência vigente de certificação por obra (x_2, PARALELO, linha 4, `app/docs/CORTES.md:1329`, `CLAUDE.md:154`, `bin/disjuntor.py:2655–2656`).
 
 ## 22/12 23:54 · sessao b8c1b5105cb6 · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
 
@@ -1499,61 +1579,4 @@ O PRONTO medido, a implantação em produção e o hash Git efetivo estão [nao 
 
 Entrega somente no chat, sem alterações de arquivos ou execução de testes. Uma janela de leitura excedeu o limite solicitado de aproximadamente 120 linhas (`bin/registro_job.py:259-425`).
 
-## 22/12 21:18 · sessao ae13e42edbbe · ESMERIL-DA-FABRICA · verificador · origem=Code
-
-RESUMO: vermelho | proximo: devolver ao chat a divergencia de ordem do item (2) | onde: app/docs/CORTES.md:971
-
-### 1. Cortes do runner — VERMELHO no item (2)
-
-- **REGISTRO-DO-JOB:** `app/docs/CORTES.md:801` — “Os lancadores de hoje (wrapper do Codex, suite, volta, ACORDA) passam a gravar nele”. A fatia b compreende justamente o wrapper e o leitor `_prova_censo`, conforme `app/docs/RELATO.md:14453`.
-- **ORQUESTRADOR:** `app/docs/CORTES.md:808-810` — “logo depois do registro do job” e “comecar antes do registro do job pousar”. O corte condiciona a construção ao pouso do registro.
-- **QUADRO-VIVO:** `app/docs/CORTES.md:895` — “segue com as 7 etapas”. A definição dessas etapas consta em `app/docs/CORTES.md:831` — “1 registro do job (fatia a); 2 registro na petrea (fatia b); 3 orquestrador”.
-
-A divergência decisiva está em `app/docs/CORTES.md:971`, que determina expressamente “Verde: verificador, inteira, opus final, pouso e etapa 2 do runner”.
-
-Portanto, a alternativa **a16c → orquestrador → fatia b** contraria a sequência escrita no 0845, que o novo aval mantém vigente. Mesmo que a leitura demonstre suficiência técnica da a16c, permanece essa divergência de ordem.
-
-### 2. Reescrita do RUNNER.md — VERDE [nao verificado]
-
-`app/docs/CORTES.md:972`, item (7), manda literalmente:
-
-> Reescrever o RUNNER.md, que esta parado em 20/12 10:43.
-
-O item (3) do aval confere integralmente. A data efetiva do quadro neste momento está [nao verificado].
-
-### 3. Codex leitura — VERDE [nao verificado]
-
-`app/docs/CORTES.md:1094` determina “so a leitura que nao alimenta portao” ao Opus até 26/12 18:58.
-
-O novo aval, identificado como `corte Ronald`, pede expressamente “Codex leitura” nos itens (1) e (2). Constitui exceção escrita e específica para essas duas leituras, amparada pelo `CLAUDE.md:214` — “decisao do proprio Ronald [...] que valem como ordem nos seus limites”.
-
-A própria conferência deste aval continua atribuída ao Codex pelo `app/docs/CORTES.md:1093`.
-
-### 4. Cura do E1 na mesma volta — VERDE, nos limites da volta [nao verificado]
-
-- `CLAUDE.md:277-281` — “Dentro do teto, o LACO decide pela lei viva entre continuar, reduzir escopo ou redesenhar”.
-- `CLAUDE.md:153` — “vermelho volta ao construtor sem gastar verificador”.
-- `CLAUDE.md:147` — “UM run por vez no juliani_db_test”.
-
-A cura condicional na volta existente é compatível com essas regras. Permanecem exigíveis o teto, os gatilhos do LACO e a exclusividade do banco. O teto específico da a16c e a ocorrência atual dos gatilhos estão [nao verificado].
-
-### 5. Ordem viva — ressalva de precedência
-
-- `app/docs/CORTES.md:875` — “pegam a primeira vaga [...] em que tiverem passo andavel”.
-- `app/docs/PROMPTS.md:4192-4193` registra a sequência cb1, PROVA-POR-ENTRADA, runner a16c e orquestrador, com prioridade absoluta da SELOS-LENTOS dentro do cb1.
-- `app/docs/CORTES.md:971` determina a retomada da a16c após o pouso da PROVA-POR-ENTRADA, seguida da etapa 2.
-
-A fila de pousos já encadeados consta em `app/docs/RELATO.md:2`, incluindo GESTAO-DE-CAMPO atrás da ESMERIL. A ordem exata das próximas vagas está [nao verificado]. O aval preserva expressamente esses pousos.
-
-### 6. Fila de imprecisões e verificações
-
-- **Commit:** `1dd5b7446` confere com a identificação documental da a16c em `app/docs/RELATO.md:2967`. A identidade da árvore está [nao verificado].
-- **E1:** `app/docs/RELATO.md:2605` confirma o vermelho “sombra com descendente em segundo plano”. A cura efetiva está [nao verificado].
-- **Contrato do orquestrador:** a lacuna citada confere com `app/docs/RELATO.md:2050` — “espera o pouso do registro do job (a16c, fatia b) e as interfaces dele”.
-- **NOC-VERRUN:** a omissão procede. `app/docs/PROMPTS.md:4058` registra “so leitura do RUNNER.md e dos rc da obra”.
-- **Redação:** “tres leituras” descreve duas leituras e uma reescrita (`x_1_aval.txt:1-4`).
-- **Selo v12.2:** a descrição da regra consta em `app/docs/CORTES.md:1310`. Sua implementação e aplicabilidade ao ramo condicional de cura estão [nao verificado].
-
-**Bloqueio único:** a primeira alternativa de ordem do item (2), diante do comando expresso de seguir para a etapa 2 após o pouso da a16c (`app/docs/CORTES.md:971`).
-
-_6576 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6577 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
