@@ -629,6 +629,7 @@ Estavam no indice como vigentes e alguma clausula nao tem efeito. Gerada do ESTA
 - `POUSO-REGRAVA-2212-1900` (corte de 22/12: todo pouso que muda conta de folha regrava no mesmo marco as competencias abertas em que a conta mudou e mede a porta delas; aplica a L-121 a competencia anterior e nao toca a L-124; o texto da regra mora na skill dinheiro-e-exportacao, item 1; sem L-NNN)
 - `GESTAO-DE-CAMPO-ESQUELETO-2212-1930` (corte de 22/12, obra GESTAO-DE-CAMPO: primeira tela, so com dados de exemplo, 1 volta; excecao escrita ao item (2) da ENTRADA-DE-OBRA; sem lei nova)
 - `PREVIEW-MEDE-ANTES-2212-2005` (corte de 22/12, so leitura, obra PREVIEW-REOFERECE-RECUSADA: a medida antes e depois da O121 vem antes de decidir se constroi; sem lei nova)
+- `RUNNER-FECHA-CONTRATO-2212-2120` (corte de 22/12, so leitura, obra ESMERIL-DA-FABRICA: fecha as duas lacunas do contrato do orquestrador e cobra o RUNNER.md; sem lei nova)
 
 ## CORTES que viraram lei
 
