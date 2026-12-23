@@ -1,7 +1,166 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 18:32** · publicado em **23/12/2026 18:33** (UTC-3)
+> Ultima resposta processada: **23/12/2026 18:37** · publicado em **23/12/2026 18:37** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 18:37 · sessao d96e752dc366 · O196 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir RED na BASE, suite e mutantes na pista | onde: app/ponto/management/commands/recalcular_fechamento.py:78
+
+## Entrega O196 — volta 1
+
+- Comando **+73/-6**, total de 79 linhas de diff. Fotografa `DiaPago` das duas versões, por competência e empresa, em uma consulta por instante. `app/ponto/management/commands/recalcular_fechamento.py:78-89`.
+- Imprime contadores por versão e tipo, rubricas alteradas com unidades, inclusive redistribuições com delta líquido zero, e IDs alterados fora de `--colabs`. `app/ponto/management/commands/recalcular_fechamento.py:128-162`.
+- JSON ampliado com `colabs`, `dias_antes` e `dias_depois`. DRY apresenta as contagens atuais. Falha na leitura diária final preserva a foto mensal, informa o tipo da exceção e relança o erro. `app/ponto/management/commands/recalcular_fechamento.py:172-238`.
+- **14 testes novos**, pela porta `call_command`, com relógio fixado e escrita controlada no banco de teste. O controle da guarda usa o serviço real. `app/ponto/tests/test_o208_contador_do_recalculo.py:50,112-340`.
+
+## Verificações locais
+
+| Verificação | Resultado |
+|---|---|
+| `py_compile` dos dois arquivos | OK |
+| `git diff --check` | OK |
+| `git apply --check` dos cinco mutantes | OK |
+| `py_compile` dos cinco mutantes | OK |
+| RED na BASE, suite e morte efetiva dos mutantes | [nao verificado] | [nao verificado]
+
+Diff restrito aos dois arquivos autorizados, conferido por `git status --short`. A certificação permanece com Code e opus.
+
+LEI-AKITA: origem=recalcular_fechamento.py::foto_dia, testemunha=FechamentoMensal e DiaPago gravados, RED=apply que move exclusivamente DiaPago, quem-mais-le=O208 e consumidores da saída/JSON, juizes novos=0, padrao=CQRS com projecoes reconstruiveis
+
+`CLAUDE.md:11-30`, `app/docs/GLOSSARIO.md:25`.
+
+## RED esperado por teste [nao verificado]
+
+Resultados dinâmicos [nao verificado]. Todas as linhas abaixo referem-se a `app/ponto/tests/test_o208_contador_do_recalculo.py`.
+
+| Linha | Caso | RED esperado na BASE | Mutação que deve matar |
+|---|---|---|---|
+| 137 | Dia muda, soma mensal igual | Ausência do contador de dois dias mudados | Ignorar redistribuição com delta líquido zero |
+| 160 | Só oráculo muda | Ausência do contador do oráculo | M1 |
+| 170 | Linha zerada apagada | Ausência de `apagadas=1` | M3 |
+| 177 | Linha zerada incluída | Ausência de `incluidas=1` | Zerar inclusões |
+| 188 | Recriação idêntica | Ausência do contador diário zerado | M2 |
+| 204 | Só mês muda | Ausência da foto diária intacta | Suprimir foto diária quando só o mensal muda |
+| 213 | Outra empresa | Ausência do contador restrito à empresa | M4 |
+| 224 | Alteração fora de `--colabs` | Ausência da alteração e do alerta | Recortar a fotografia pela lista solicitada |
+| 240 | Ajuste mensal | Ausência dos contadores separados | M5 |
+| 252 | Furo, detalhe e limiar | Ausência do contador de três linhas mudadas | Omitir metadados ou alterar o limiar |
+| 275 | DRY | Ausência das contagens atuais | Retirar apresentação diária do DRY |
+| 291 | Guarda 09 | Ausência da foto diária intacta | Omitir fotografia na competência guardada |
+| 305 | Erro antes | Exceção esperada não ocorre | Omitir leitura inicial ou engolir sua falha |
+| 317 | Erro depois | Exceção esperada não ocorre | Engolir a falha final ou abandonar a foto mensal |
+
+## Quem mais lê
+
+- O208 importa `RUBRICAS` e `foto`. `app/ponto/tests/test_o208_contador_do_recalculo.py:36`.
+- Guarda c11n lê `processados` do JSON. `app/ponto/tests/test_feriado_guarda_c11n.py:207-214`.
+- Guarda 10 B verifica rótulos, caminho da foto, DRY e vigia. `app/ponto/tests/test_guarda_10_b.py:69-111`.
+- `aplicar_janela_he_total` chama a porta por empresa. `app/ponto/management/commands/aplicar_janela_he_total.py:137-146`.
+- Operador confere o escopo e identifica reversões individuais. `app/docs/PENDENTES_RONALD.json:3043-3050`.
+
+## Mutantes
+
+Patches independentes sobre a cópia curada. Aplicabilidade verificada com `git apply --check`. Morte efetiva [nao verificado].
+
+**M1 — ler somente motor.** Caso que deve matar o mutante em `app/ponto/tests/test_o208_contador_do_recalculo.py:160`.
+
+```diff
+diff --git a/app/ponto/management/commands/recalcular_fechamento.py b/app/ponto/management/commands/recalcular_fechamento.py
+--- a/app/ponto/management/commands/recalcular_fechamento.py
++++ b/app/ponto/management/commands/recalcular_fechamento.py
+@@ -78,7 +78,7 @@
+ def foto_dia(mes, ano, empresa_id=None):
+     """DiaPago gravado por versao e tipo, inclusive os ajustes sem data."""
+     from ponto.models import DiaPago
+-    qs = DiaPago.objects.filter(mes=mes, ano=ano, versao__in=VERSOES)
++    qs = DiaPago.objects.filter(mes=mes, ano=ano, versao='motor')
+     if empresa_id:
+         qs = qs.filter(colaborador__empresa_id=empresa_id)
+     grupos = {v: {DiaPago.TIPO_DIA: [], DiaPago.TIPO_AJUSTE: []} for v in VERSOES}
+```
+
+**M2 — comparar por PK.** A recriação idêntica passa a indicar inclusão e exclusão. Caso em `app/ponto/tests/test_o208_contador_do_recalculo.py:188`.
+
+```diff
+diff --git a/app/ponto/management/commands/recalcular_fechamento.py b/app/ponto/management/commands/recalcular_fechamento.py
+--- a/app/ponto/management/commands/recalcular_fechamento.py
++++ b/app/ponto/management/commands/recalcular_fechamento.py
+@@ -83,7 +83,7 @@
+         qs = qs.filter(colaborador__empresa_id=empresa_id)
+     grupos = {v: {DiaPago.TIPO_DIA: [], DiaPago.TIPO_AJUSTE: []} for v in VERSOES}
+     for linha in qs.order_by('colaborador_id', 'data').values(
+-            'colaborador_id', 'data', 'tipo', 'versao', *RUBRICAS_DIA, 'furo_apurado', 'detalhe'):
++            'colaborador_id', 'pk', 'data', 'tipo', 'versao', *RUBRICAS_DIA, 'furo_apurado', 'detalhe'):
+         linha['data'] = linha['data'].isoformat() if linha['data'] is not None else None
+         grupos[linha['versao']][linha['tipo']].append(linha)
+     return grupos
+@@ -136,7 +136,7 @@
+                 continue
+             totais = [0] * 5
+             for tipo, linhas in grupos.items():
+-                a, b = ({(l['colaborador_id'], l['data']): l for l in registros}
++                a, b = ({(l['colaborador_id'], l['pk']): l for l in registros}
+                         for registros in (linhas, depois[versao][tipo]))
+                 incluidas, apagadas = b.keys() - a.keys(), a.keys() - b.keys()
+                 mudadas, rubricas_mexidas = set(), set()
+```
+
+**M3 — ignorar linha apagada.** A exclusão zerada deixa de ser contada. Caso em `app/ponto/tests/test_o208_contador_do_recalculo.py:170`.
+
+```diff
+diff --git a/app/ponto/management/commands/recalcular_fechamento.py b/app/ponto/management/commands/recalcular_fechamento.py
+--- a/app/ponto/management/commands/recalcular_fechamento.py
++++ b/app/ponto/management/commands/recalcular_fechamento.py
+@@ -138,9 +138,9 @@
+             for tipo, linhas in grupos.items():
+                 a, b = ({(l['colaborador_id'], l['data']): l for l in registros}
+                         for registros in (linhas, depois[versao][tipo]))
+-                incluidas, apagadas = b.keys() - a.keys(), a.keys() - b.keys()
++                incluidas, apagadas = b.keys() - a.keys(), set()
+                 mudadas, rubricas_mexidas = set(), set()
+-                for chave in a.keys() | b.keys():
++                for chave in b.keys():
+                     la, lb = a.get(chave, {}), b.get(chave, {})
+                     rubricas = {r for r in RUBRICAS_DIA if abs(la.get(r, 0) - lb.get(r, 0)) >= LIMIAR}
+                     rubricas_mexidas.update(rubricas)
+```
+
+**M4 — retirar recorte de empresa.** A linha da outra empresa entra na fotografia. Caso em `app/ponto/tests/test_o208_contador_do_recalculo.py:213`.
+
+```diff
+diff --git a/app/ponto/management/commands/recalcular_fechamento.py b/app/ponto/management/commands/recalcular_fechamento.py
+--- a/app/ponto/management/commands/recalcular_fechamento.py
++++ b/app/ponto/management/commands/recalcular_fechamento.py
+@@ -79,8 +79,6 @@
+     """DiaPago gravado por versao e tipo, inclusive os ajustes sem data."""
+     from ponto.models import DiaPago
+     qs = DiaPago.objects.filter(mes=mes, ano=ano, versao__in=VERSOES)
+-    if empresa_id:
+-        qs = qs.filter(colaborador__empresa_id=empresa_id)
+     grupos = {v: {DiaPago.TIPO_DIA: [], DiaPago.TIPO_AJUSTE: []} for v in VERSOES}
+     for linha in qs.order_by('colaborador_id', 'data').values(
+             'colaborador_id', 'data', 'tipo', 'versao', *RUBRICAS_DIA, 'furo_apurado', 'detalhe'):
+```
+
+**M5 — misturar ajuste com dia.** Os contadores por tipo deixam de representar o gravado. Caso em `app/ponto/tests/test_o208_contador_do_recalculo.py:240`.
+
+```diff
+diff --git a/app/ponto/management/commands/recalcular_fechamento.py b/app/ponto/management/commands/recalcular_fechamento.py
+--- a/app/ponto/management/commands/recalcular_fechamento.py
++++ b/app/ponto/management/commands/recalcular_fechamento.py
+@@ -85,7 +85,7 @@
+     for linha in qs.order_by('colaborador_id', 'data').values(
+             'colaborador_id', 'data', 'tipo', 'versao', *RUBRICAS_DIA, 'furo_apurado', 'detalhe'):
+         linha['data'] = linha['data'].isoformat() if linha['data'] is not None else None
+-        grupos[linha['versao']][linha['tipo']].append(linha)
++        grupos[linha['versao']][DiaPago.TIPO_DIA].append(linha)
+     return grupos
+ 
+ 
+```
+
+**Pronto para a pista.** Construção e verificações estáticas concluídas. Certificação dinâmica [nao verificado].
 
 ## 23/12 18:32 · sessao 95f44be7a2c3 · IA-RESPONDE-INDISPONIVEL · verificador · origem=Code
 
@@ -1234,31 +1393,4 @@ Os tetos abaixo são propostas de escopo. Nenhuma execução em banco foi realiz
 - A leitura do devido também passa pelo universo. Para excluído, devolve ausência de resultado. `app/ponto/services/fechamento.py:754-762,2271-2279`.
 - `valores_do_gravado != None` comprova existência do mensal. Rubricas não zeradas e causas históricas individuais permanecem [nao verificado]. `app/ponto/portas/regen_exportada.py:77-84`.
 
-## 23/12 16:20 · sessao 97c9e1476360 · - · - · origem=Ronald (tmux)
-
-**O200 — FECHAR.** Pousada em 08/10, `6c53bc46` (anexo `BACKLOG.md:1669`; cópia `app/docs/BACKLOG.md:1667`).
-
-- PINO e juiz leem `classificar_posicao` e `raio_do_posto`. O primeiro traduz a classe em cor, enquanto o escritor grava o alerta. O cadastro recusa raio ≤ 0, e o vigia conta inválidos. `app/colaboradores/views.py:2667-2700,884-891`, `app/ponto/services/geofence.py:95-123,169-206,254-302`, `app/colaboradores/services/geofence_raios.py:35-75`.
-- Medido em 08/10: 320/25.539 batidas retiradas do vermelho, contador 54→48, zero postos inválidos de 226, zero alertas nesses postos de 5.289. Anexo `BACKLOG.md:1669`, `app/ponto/services/geofence.py:186-188`. Colabs/dias/minutos por competência [nao medido]. Sonda proposta: classificador puro sobre batidas e postos do universo, confronto de classe com `_geo_do_pino`, agrupamento por competência; `raios_fora_do_padrao()` para cadastro. O teste cobre o caso original, paridade e persistência do vermelho confiante. `app/colaboradores/tests/test_o200_pino_geo_le_o_juiz.py:128,181,204,246,303`.
-- Saída de cadastro/vigia já disponível. L-001/L-002, `app/docs/LEIS.md:59-60`; corte JUIZ-CLASSIFICAR-POSICAO-NASCE `app/docs/CORTES.md:93,560`. Zero volta. Dependência de outra obra viva para confirmar a cura [nao verificado].
-
-**O196 — OBRA, viva.** Anexo `BACKLOG.md:1665`, cópia `app/docs/BACKLOG.md:1663`; decisão expressa da ENTRADA em `app/docs/RELATO.md:8996`, espera PAR reiterada em `:13501`. A PAR encerrou sem pouso em 17/12 14:35 (`app/docs/BACKLOG.md:2195`), liberando a espera antiga.
-
-- `foto()` fotografa somente FechamentoMensal e RUBRICAS. O apply chama a função real, que também lavra DiaPago motor e oráculo. `app/ponto/management/commands/recalcular_fechamento.py:57-71,117-135,155-164`, `app/ponto/services/fechamento.py:1460-1472,1536-1554`, `app/ponto/services/dia_pago.py:359-382`. A foto continua incompleta.
-- Medidas de 05/10 no anexo: motor 10.720→10.759 linhas, oráculo 7.703→9.221 linhas e 387→463 colabs; 568 elegíveis, 572 mensais, nenhum elegível perdido. 13/12 na sombra: 597 colabs com linha diária, 625 na mensal, 22.288 linhas de dia (`app/docs/BACKLOG.md:1663`, `app/docs/RELATO.md:8996`). Minutos [nao medido]. Sonda: ler `universo_da_competencia` (`app/ponto/services/fechamento.py:511,548-573`), `foto()` e DiaPago nas duas versões; comparar snapshots existentes por `(colab,versao,tipo,data)` e rubricas, converter horas em minutos, separar ajuste sem data. Sem snapshots anteriores não se determina delta diário.
-- Cabe na própria porta de relavratura, com foto das duas tabelas e rótulos de unidades; o script paralelo `bin/snapshot_relavratura_10_2026.py:5-8,26,34` passa a lê-la. L-001/L-002/L-003 (`app/docs/LEIS.md:59-61`) e L-095 (`:115`). Proposta de teto: duas voltas, uma para foto/selo e outra para migrar o consumidor e conferir. Arquivos `recalcular_fechamento.py`, `bin/snapshot_relavratura_10_2026.py` e selo existente da porta. Campos de DiaPago derivados da autoridade `app/ponto/services/dia_pago.py:33-43`; a cura de foto não requer modificar a lavra, motor, escala, vínculo ou gravado exportado. Apply real em exportada exige `!` (`CLAUDE.md:193-196`). O121 lê calendário e TXT, DIA consome a lavra, portanto alinhar com essas donas caso ampliem escopo para escrita (`app/docs/BACKLOG.md:1414,1943`). Nenhum dinheiro errado provado pela fotografia incompleta.
-
-**O235 — FECHAR.** Pouso em 13/12 15:39, hash `59562219b`, inteira 20.101 rc0, smoke de leitura nas duas cascas, sem abertura pelo navegador (`app/docs/RELATO.md:9663,9667`). Anexo `BACKLOG.md:1687`, cópia `app/docs/BACKLOG.md:1685`.
-
-- Wizard atual declara vazio→60 na criação, vazio conserva na edição, zero sujeito à validação; HPD sem par de pausa segue modo da escala e conferência mínima acima de seis horas (`app/templates/escala/wizard_tipo_escala.html:99,112,443-460`). Porta `wizard_salvar` → `salvar_tipo` (`app/escala/views_wizard.py:98-108`, `app/escala/services/cadastro_tipo.py:240-248,265-270`); modelo default 60 (`app/escala/models.py:109`); provas da porta em `app/escala/tests/test_o235_ajuda_do_intervalo.py:29,45,57`.
-- Medido antes da cura em 10/10: 355 tipos, 333 em 60, 22 digitados, zero em zero; 169 colabs na sombra de 13/12 (`app/docs/RELATO.md:8569`; anexo `BACKLOG.md:1687`). Dias/minutos [nao medido]. Sonda de exposição atual: vincular tipos e HPD sem par aos dias da competência, usando a jornada efetiva; medir rubricas Diapago existentes nesses dias. Intenção histórica sobre digitação do vazio [nao verificado] por ausência de trilha descrita no backlog.
-- Aviso simples já entregue. L-002/L-003, `app/docs/LEIS.md:60-61`; ENTRADA já decidiu aviso em `app/docs/RELATO.md:8549,8579`. Zero volta. Não depende de mexer em juiz em curso.
-
-**ADMIN-ESCREVE-EMPRESA-FORA-DA-PORTA — viva, CADASTRO/ESPERA ! conforme escopo.** Registrada em 10/10 e confirmada estruturalmente na cópia (`app/docs/BACKLOG.md:1385`).
-
-- EmpresaAdmin tem somente `regime_trabalhista` readonly, sem `SoLeitura` ou lista de campos. Os oito campos HE seguem expostos (`app/colaboradores/admin.py:7-20`, `app/colaboradores/models.py:58-117`). A porta de produção `atualizar_empresa()` grava pelo modelo (`app/colaboradores/services/estrutura.py:18-22`), os commands passam por ela (`app/ponto/management/commands/diff_janela_he.py:101-103`, `aplicar_janela_he_total.py:119,125`). A tela ordinária de empresa escreve sete chaves via essa porta, sem os oito campos HE (`app/colaboradores/views.py:625-628`).
-- Impacto potencial provado pelos consumidores (`app/core/configuracao_efeito.py:219-237`, `app/ponto/motor_calculo_v2.py:1615,1633,1748`, `app/folha/export.py:1111`). O censo O223 mediu 15 campos expostos, oito HE, em 10/10 (`app/docs/BACKLOG.md:1385`, `app/docs/LEIS.md:64`). Ocorrência real por acesso, dias, colabs e minutos [nao medido]. Sonda: lista efetiva de campos do `EmpresaAdmin.get_form`, histórico das alterações de Empresa no admin e `LogAuditoria` (`app/core/models.py:285-306`), confronto com o escritor e fotos existentes do antes/depois e TXT por competência. Para devido atual, `recalcular_fechamento_mes(somente_leitura=True,lavrar_dias_pagos=False,calcular_devido=True)` (`app/ponto/services/fechamento.py:654-686`). Histórico sem valores anteriores não permite medir contrafactual.
-- L-007 já decide escritor único e trilha (`app/docs/LEIS.md:65`). Fechar especificamente o bypass desses oito campos cabe na porta existente. Trancar toda Empresa muda também add/change/delete e campos fora do achado (`app/core/admin.py:53-75`), excedendo aval circunscrito da O211 (`app/colaboradores/admin.py:13-20`). Lei falta para ampliar esse escopo, candidatas L-004 e L-007 (`app/docs/LEIS.md:62,65`), precedente literal O167 (`app/docs/PROMPTS.md:825-827`, `app/colaboradores/admin.py:66-75`), e `CLAUDE.md:193-196`. ENTRADA `CLAUDE.md:266-273` pede a medida antes de abrir obra independente.
-- Proposta de teto: uma volta de censo e uma para proteção dos oito campos com teste no admin, mantendo o comando de produção. Arquivos `app/colaboradores/admin.py` e teste de porta. Tranca da entidade ou mudança da classificação na matriz deve passar pelo escopo explicitamente deliberado (`app/docs/BACKLOG.md:1385`), em coordenação com PIRAMIDE (`:2421`). Sem necessidade de editar motor ou dados de escala/vínculo/exportada nessa proteção.
-
-_6885 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6886 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
