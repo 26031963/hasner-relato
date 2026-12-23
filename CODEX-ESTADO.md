@@ -1,7 +1,57 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 11:56** · publicado em **23/12/2026 11:57** (UTC-3)
+> Ultima resposta processada: **23/12/2026 12:46** · publicado em **23/12/2026 12:46** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 12:46 · sessao d203c2f84b49 · ORDEM-CADASTRO-CELULA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code rodar recorte_k1r2 e mutante | onde: app/folha/models.py:233
+
+**Cura entregue**
+
+- A eleição por `(gerado_em, pk)` voltou para dentro de `anotar_vigencia`, preservando `acervo_completo` e as consultas. A auxiliar saiu. `app/folha/models.py:233-260`
+- Removidos exclusivamente a classe `PautaFolgaCadastroConcorrenteTest`, seu auxiliar de concorrência e os dois imports exclusivos. `app/folha/tests/test_consumidores_competencia_paga.py:519` (BASE).
+- Conferência estática confirmou os 28 testes restantes com AST idêntica à base. Somente os dois arquivos autorizados foram modificados. [nao verificado]
+
+**RED de x_2**
+
+| Teste | Resultado esperado | [nao verificado]
+|---|---|
+| `test_juiz_K6_com_e_sem_carga_e_leituras_constantes` | A função carregada isoladamente passa a conter toda a eleição. `app/chamados/tests/test_e3_c8b_sem_banco.py:505` |
+| `test_T6h_lista_admin_descarta_transferencia_entre_cargas` | Retirado conforme S-2. `app/folha/tests/test_consumidores_competencia_paga.py:588` (BASE) |
+| `test_T6h_lote_multiempresa_confere_a_empresa_de_cada_celula` | Retirado conforme S-2. Mesmo arquivo, linha 604 (BASE). |
+| `test_T6h_lista_admin_descarta_inativacao_entre_cargas` | Retirado conforme S-2. Mesmo arquivo, linha 622 (BASE). |
+
+**Mutante:** extrair novamente o laço de eleição para `_ultimos_por_competencia` e chamá-lo de `anotar_vigencia`. O teste de K6 reproduzirá o `NameError` de x_2. `app/folha/models.py:250`, `app/chamados/tests/e4_apoio.py:14`.
+
+**Outras sobras encontradas e preservadas**
+
+- `app/folha/tests/test_consumidores_competencia_paga.py:290` — comentário ainda atribui ao K10 a leitura do dia.
+- `app/folha/tests/test_consumidores_competencia_paga.py:434` e `:473` — testes B4 de idempotência da pauta com TXT, independentes da marca.
+- `app/folha/services/competencia_paga.py:30` — `tripla_da_competencia` ficou sem chamador de produção. Restaram seu teste em `app/folha/tests/test_competencia_ja_paga.py:342` e seu dublê em `app/folha/tests/test_consumidores_competencia_paga.py:95`.
+- `app/folha/services/competencia_paga.py:43` — docstring ainda menciona consumidores nas fronteiras das portas de escrita.
+- `app/docs/MAPA-JUIZES.md:128` e `app/docs/MAPA.md:215` — descrição antiga do K9 contradiz `app/folha/export.py:734`.
+
+**Validação:** `git diff --check` passou. Suíte e mutante [nao verificado], reservados ao Code. [nao verificado]
+
+## 23/12 12:45 · sessao 39cc4d950344 · - · - · origem=Ronald (tmux)
+
+**Col879 — não coberto integralmente.**
+
+- `app/ponto/tests/test_h_portao_teto_do_dia.py:32-36` cobre somente o fechamento de três batidas. A autorização em D+1 estava em teste de uma cópia que não pousou (`app/docs/RELATO.md:3894`, `app/docs/BACKLOG.md:2574`).
+- Fixture do anexo x2, CLT 12x36, 20h–05h, pausa 01h–02h, previsto 480, janela ativa piso zero/teto 60, recusa de 5 min em D e autorização de 747 min em D+1. Batidas E 16/10 19:55, S 17/10 01:00, E 02:00, S 05:00, E 08:00, S 18/10 05:27.
+- Vão 180 < 360, jornada pertence a D. Trabalhadas `(545−60)+1287=1772`, noturnas `(360+420)×8/7=891,428571`, HE zero, intra zero. Trabalhadas em D+1 zero. O gabarito anterior encaminhado ao DP é 1767 min, sem os cinco minutos da entrada antecipada. (`app/docs/LEIS.md:79-85,117,119-120`, `app/docs/CORTES.md:786,813,818,869`). FALTA DADO da pausa real, segundos exatos, CCT real e confirmação do previsto D+1 [nao verificado].
+- Novo caso em `test_o280_bateria_da_lei.py`, no molde de `:5251-5272`. RED histórico em `RELATO.md:3894`, execução atual [nao verificado].
+
+**Col211 — não coberto integralmente.**
+
+- Casos próximos em `app/escala/tests/test_juiz_do_par_ata_casa_pelo_turno.py:106-131` e `app/ponto/tests/test_bateria_lavratura.py:919-971`. O teste de origem da cópia não pousada consta em `app/docs/RELATO-ARQUIVO.md:47278-47279`.
+- X6 dá a pausa julgada 21:01:59.219–22:00 e marca interior 21:02:07.573, além da marca 20:00:20.402 na ata. Realizado de folha pela regra 660, pausa em minutos inteiros 59. FALTA DADO de bordas do turno, tipos, cadastro e previsto para fechar a conta real. A sonda limita o realizado de folha ao previsto (`app/ponto/services/dia_pago.py:386-421`).
+- Fixture sintética possível, 12x36 19h–07h, cadastro pausa 21–22, previsto 660. E19:01, solta20:00:20.402, S21:01:59.219, solta21:02:07.573, E22:00, S07:00 D+1. Conta `719−59=660`. Fixar os papéis julgados das pontas externas, com duas soltas sem par (`app/ponto/turnos.py:781-798`). Acrescentar variante de pausa interna inteiramente aninhada, absorvida pela externa.
+- L-085, L-087 (`app/docs/LEIS.md:119,121`), juiz único da ata (`app/docs/CORTES.md:632`). A resposta explícita LEI-PAR-ANINHADO está em `app/docs/PROMPTS.md:2003`, sua presença em LEIS/CORTES [nao verificado].
+- Novo caso preferencialmente em `app/ponto/tests/test_bateria_lavratura.py`, pela ata e minuto; teste direto do consumidor no arquivo específico em escala referido acima. RED estrutural comprovado pela exigência de adjacência em `app/escala/utils.py:467-487` e pelo encerramento sem pouso em `app/docs/BACKLOG.md:1378`.
+
+Exemplo do padrão para guardar número decidido e cura pendente `app/ponto/tests/test_o280_bateria_da_lei.py:2290-2319,5251-5272`, com `@unittest.expectedFailure`. O sucesso inesperado exige retirar o pino após a cura (`:2314-2317`).
 
 ## 23/12 11:56 · sessao 2ac5c54e2106 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
 
@@ -1303,17 +1353,4 @@ Há portas concorrentes para o mesmo colaborador. Uma batida deriva sem trava, o
 
 **5. DECIDIDO PELA LEI CLAUDE.md:166–171,277–283: (c) | contestavel.** Encerrar sem pouso, com aviso simples e registro do saldo. O teto acabou e o PRONTO exige bloqueia 0. O recorte de lote somente sob trava foi rejeitado pelo contrato, e sua economia mínima permanece [nao verificado]. `x_5_contrato.md:6,13–14`, `CLAUDE.md:270–283`. A lei escrita resolve a decisão. [nao verificado]
 
-## 23/12 09:08 · sessao cd460d02f6ef · - · - · origem=Ronald (tmux)
-
-- Reatamento deriva antes da trava e depois grava o destino. A costura relê a pergunta, recusa desligamento, colisão ao datar, dia incompatível e destino terminal. Pergunta já datada passa sem dedup da ocupação. `app/chamados/reconciliador.py:2022–23,2133–37`; `app/chamados/services/fio.py:1270–1314,1342–54`.
-- Identidades diferentes podem compartilhar destino e motivo. Os índices únicos são parciais e por fato, e a seleção de órfãs exclui perguntas já reatadas. `app/chamados/models.py:4434–47`; `app/chamados/reconciliador.py:1966–72`.
-- É possível persistir duas perguntas no cartão. A materialização tem guardas de anuência, paridade e reuso, mas utiliza o marco do destino. Dinheiro errado efetivo [nao verificado]. `app/api/views.py:1013–20,1133–55`; `app/chamados/services/materializacao.py:742–72,1592–1637`.
-- O ponteiro é reversível pela costura existente, inclusive com destino nulo. Cura automática da dupla ocupação [nao verificado]. `app/chamados/juizes.py:2555–56`; `app/chamados/services/fio.py:1336–54`.
-
-## 23/12 09:08 · sessao 2f5c09c371d8 · - · - · origem=Ronald (tmux)
-
-- O caminho API da batida deriva antes de adquirir a trava da costura. Não há mutex abrangendo a batida. A chave única limita duplicatas de timestamp, não eventos do mesmo colaborador. `app/api/views.py:657–673`; `app/ponto/models.py:111`; `app/chamados/reconciliador.py:2022–2023,2132–2137`.
-- Outra batida pode liberar B carimbando uma pergunta absolvida pela célula. Outra emissão pode ocupar C pelo nascimento de pergunta. Ambas adquirem a trava do colaborador, que o primeiro derivador não detém. `app/chamados/reconciliador.py:726–753,788`; `app/chamados/services/disputa_emissao.py:731–745,769–798,498–506`.
-- A sequência completa A/B/C, distribuição de candidatos compatíveis, colabs atingidos e minutos por competência são [nao verificado]. Ausência de produtor nas portas reais também [nao verificado].
-
-_6785 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6787 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
