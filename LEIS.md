@@ -643,6 +643,8 @@ Estavam no indice como vigentes e alguma clausula nao tem efeito. Gerada do ESTA
 - `CODEX-RESTO-NO-RUNNER-2312-0215` (corte de 23/12, conduta: retirado inteiro pelo CODEX-RESTO-NO-RUNNER-RETIRADO-2312-0225, sem ter emendado regra de vaga nenhuma)
 - `CODEX-RESTO-NO-RUNNER-RETIRADO-2312-0225` (corte de 23/12, conduta, obra ESMERIL-DA-FABRICA: retira o CODEX-RESTO-NO-RUNNER-2312-0215; vale a regra de vaga de antes; fica so a linha no RELATO quando a cota do Codex zerar, ate 26/12 18:58; sem lei nova)
 - `CAUSA-G-PISO-DE-ADESAO-2312-0217` (resposta de 23/12, opcao (a), obra DIA-DA-BATIDA-JUIZ-UNICO, causa G: o teto de consulta do cenario de 3 chamados que ficam vai de 224 a 225 com justificativa no selo; aproveitar as marcas que o juiz ja le vira saldo, sem vaga agora; sem lei nova)
+- `DIA-CAUSAS-F-H-B-2312-0725` (resposta de 23/12, obra DIA-DA-BATIDA-JUIZ-UNICO: causas F e H encerram sem publicar, com a volta extra de cada uma em saldo sem vaga ate 26/12 18:58; causa B nao abre, o caso vai em lista ao DP; sem lei nova)
+- `ESMERIL-REGISTRO-DA-SOMBRA-2312-0725` (resposta de 23/12, opcao (a), obra ESMERIL-DA-FABRICA: sai o registro automatico das chamadas da sombra, uma ultima volta para o resto da fatia a; sem lei nova)
 
 ## CORTES que viraram lei
 
