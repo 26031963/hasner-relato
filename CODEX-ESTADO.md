@@ -1,7 +1,53 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 08:40** · publicado em **23/12/2026 08:40** (UTC-3)
+> Ultima resposta processada: **23/12/2026 08:41** · publicado em **23/12/2026 08:41** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 08:41 · sessao 29b726ee3be1 · - · - · origem=Ronald (tmux)
+
+Roteiro integrado enviado em três partes. O fechamento real pode comparar os mensais e os períodos calculados pelo motor, enquanto a chamada de `rubricas_por_dia()` mede as rubricas do oráculo com os mesmos insumos da folha. `app/ponto/services/fechamento.py:1389,1525`
+
+A atribuição do histórico sem dia ocorre no consumo de `_intra_minima()`. `app/ponto/motor_calculo_v2.py:2129,3214,3424,3681`
+
+A comparação das rubricas finais entregues por dia, incluindo a partição da folga e o crédito de atraso, permanece [nao verificado] quando se utiliza apenas `ResultadoMes`. `app/ponto/services/fechamento.py:1242,1282`
+
+Nenhum roteiro executado em produção. [nao verificado]
+
+## 23/12 08:41 · sessao 6537f1070fcc · PILHA-DA-BATIDA-RECALCULO-INLINE · leitura · origem=Code
+
+RESUMO: achado | decisao: b | proximo: corrigir a leitura quando não houver trava do colaborador | onde: app/chamados/services/disputa_emissao.py:235
+
+**1. Travas**
+
+- **Batida pelo app:** nenhuma obrigatória. As transações anteriores do cartório terminam antes do reconciliador, salvo transação externa. `app/ponto/registro_batida.py:229–232` · `app/ponto/signals.py:245–254` · `app/ponto/services/cartorio.py:2507–2532`
+- **Emissão:** Colaborador, adquirido antes da derivação. `app/chamados/services/disputa_emissao.py:712–779`
+- **Fecho:** o reatamento disparado por `on_commit` já perdeu as travas do encerramento. `app/chamados/signals.py:383–403`
+- PostgreSQL, sem isolamento explicitamente configurado. READ COMMITTED por padrão. Isolamento efetivo em produção [nao verificado]. `app/config/settings/prod.py:9–18`
+
+**2. Entrelaçamentos**
+
+- **Batida × emissão:** piora. A batida lê a ocupação em lote. Enquanto examina o primeiro candidato, de outro dia, a emissão pendura Q no segundo, sem dia, e confirma. A cópia ainda escolhe o segundo para P. A base já o encontraria ocupado. P e Q podem ter dias distintos, evitando colisão de identidade. A costura aceita destino sem dia e não reconfere ocupação. `app/chamados/services/disputa_emissao.py:235–247,474–487` · `app/chamados/models.py:4434–4447` · `app/chamados/juizes.py:2582–2597` · `app/chamados/services/fio.py:1270–1314`
+- **Batida × batida:** podem correr juntas. A ordem concreta em que duas perguntas distintas alcançam essa mesma brecha, considerando o laço de órfãs, [nao verificado]. `app/chamados/reconciliador.py:1987–2023`
+- **Batida × fecho:** piora possível. O fecho automático pode transferir uma pergunta para outro chamado vivo durante a derivação. A base consultaria novamente sua ocupação ao chegar ao candidato. A cópia conserva a leitura anterior. A duplicação pode alcançar identidades preexistentes do legado, fora da restrição parcial. `app/chamados/models.py:426–497,2996–3002,4434–4447`
+
+A janela adicional vai da consulta do primeiro candidato compatível até o ponto em que a base consultaria o candidato posterior, incluindo os `dia_do_fato` intermediários. Duração em segundos [nao verificado]. `app/chamados/services/disputa_emissao.py:235–247`
+
+**3. Efeito**
+
+Duas perguntas ainda vivas podem aparecer no mesmo cartão. Fecho errado, perda de minutos ou dinheiro [nao verificado]. `app/api/views.py:1133–1155` · `app/chamados/services/materializacao.py:1473–1515,1592–1637`
+
+**4. Decisão b**
+
+Menor correção que preserva a leitura da base nos caminhos concorrentes: usar o lote quando o colaborador constar em `colaboradores_travados()` e manter o `exists()` original nos demais casos. Reconferir somente o escolhido deixaria passar a divergência inversa, de ocupado para livre. `app/chamados/services/trava_do_colaborador.py:55–62` · `app/chamados/services/disputa_emissao.py:235–249`
+
+Pelo dado fornecido, a economia de 7.041 corresponde a 7.851 − 810. A consulta individual nas derivações sem trava consome parte dessa economia. O PRONTO de consultas permanece [nao verificado].
+
+- **RED:** durante `dia_do_fato` do primeiro candidato, ocupar o segundo e exigir que seja excluído. Repetir liberando o segundo. Exercitar o teto de uma consulta com a trava existente adquirida.
+- **Mutante:** tornar novamente incondicional a leitura em lote. `app/chamados/services/disputa_emissao.py:235–243`
+
+**5. Caso faltante**
+
+Dois chamados compatíveis do mesmo dia D. A, mais recente, livre. B, ocupado por pergunta pendente de `intervalo_saida` em outra disputa. Derivar `intervalo_saida` para D deve devolver **`(A, D)`**. `app/chamados/models.py:120` · `app/chamados/tests/test_selo_mapa_motivos_do_dia.py:131–165`
 
 ## 23/12 08:40 · sessao 652aafc6406b · - · - · origem=Ronald (tmux)
 
@@ -1780,63 +1826,4 @@ A construção está entregue nos dois arquivos autorizados. A certificação pe
 - `grade_da_celula(colab, ini, fim, *, celulas=None, escalas=None)` é a porta usada pela folha, lendo o realizado da ata existente. `app/escala/services/leitor_celula.py:494-559`, `app/folha/export.py:329-338`.
 - Divergência do DiaPago atual em competência exportada não comprova divergência histórica do TXT. Existe porta de retrato posterior à exportação. `app/ponto/services/dia_pago.py:478-510`.
 
-## 23/12 08:21 · sessao 03477b599758 · PAR-NAO-ADJACENTE · leitura · origem=Code
-
-RESUMO: achado | decisao: medida | proximo: medir minutos e rubricas por competencia | onde: app/escala/utils.py:480
-
-**1. JÁ FAZ?** Parcialmente. A exigência `_iz == _i + 1` continua. A ata ainda realimenta o juiz por `periodos_do_dia(com_intervalo=False)`, antes da valoração do intervalo. `app/escala/utils.py:480`, `app/ponto/turnos.py:1645`, `app/ponto/juiz_batida.py:371`.
-
-Os pousos C, E, G, O121 e INTERVALO não eliminaram o defeito. D encerrou com lista ao DP. O circuito permanece funcionalmente igual ao dossiê nesse ponto. Diff textual entre os hashes [nao verificado]. `app/docs/BACKLOG.md:1943`, `:2955`, `:1414`.
-
-**2. QUANTO AFETA?** Outubro 3 pessoas/4 dias, novembro 3/3, dezembro 0/0. A sonda mediu papéis omitidos. Minutos e rubricas dessas competências [nao verificado]. `x_2/d2.out:12,18,24`.
-
-Existe prova histórica de efeito em minutos: 211, 03/09, regra 660 contra código 599, diferença de 61 minutos. Competência exportada, gravado correto de 660. Valor incorreto efetivamente exportado [nao verificado]. `app/docs/BACKLOG.md:936`, `app/docs/RELATO-ARQUIVO.md:47282`.
-
-**3. CABE EM SAÍDA EXISTENTE?** Sim, lista ao DP e caso na bateria v3. A lei do par aninhado já responde o caso. Solução pela porta do admin [nao verificado]. `CLAUDE.md:270`, `app/docs/BACKLOG.md:1779`, `app/docs/PROMPTS.md:2003`.
-
-**4. DEPENDE DE JUIZ EM OBRA?** O121 segue viva na fatia 2/3. A causa A da DIA espera medida e `!`. Sobreposição efetiva com o mesmo juiz ou sua entrada na cópia O121 [nao verificado]. Se confirmada, cabe fatia da dona. `app/docs/RELATO.md:1489`, `app/docs/BACKLOG.md:1943`, `CLAUDE.md:273`.
-
-**5. DECIDIDO PELA LETRA — medida antes de abrir.** A peneira de 19/12 classificou como obra pelos 13 de agosto. Falta medir o efeito financeiro e o alcance acionável hoje. Nenhuma volta autorizada nesta entrada. `app/docs/BACKLOG.md:1378`, `CLAUDE.md:263-282`.
-
-**Sonda, somente leitura:**
-
-- Universo inteiro das competências 08–12/2026, por `universo_da_competencia` e `janela_fechamento`. `app/ponto/services/fechamento.py:511`, `app/ponto/janelas.py:66`.
-- Repetir a estratificação pelos pares de `turnos_do_colab`, `intervalos_do_turno`, `pausas_abaixo_do_piso` e `_papeis_do_turno`, com a mesma carga da grade. `app/ponto/turnos.py:1864,485,532`, `app/escala/utils.py:450`.
-- Conferir o realizado antes e depois da leitura da ata em memória, pelas funções reais `realizado_do_dia` e `apurar_por_fatia`. Confrontar com o gravado e o TXT vigente, preservando as exportadas. `app/escala/utils.py:2078`, `app/ponto/turnos.py:757`, `app/ponto/services/fechamento.py:167,654`, `app/docs/LEIS.md:127`.
-- Colunas propostas — `competencia`, `colaborador_id`, `dia_turno`, `exportada`, `par_juiz`, `par_ata`, `aninhado`, `minutos_regra`, `minutos_codigo`, `minutos_gravados`, `delta_rubricas`, `erro_exportado`, `fn`, `fp`. `CLAUDE.md:263-269`.
-
-Confirmados menos de dez afetados por competência acionável e ausência de dinheiro errado exportado, lista ao DP e encerramento. `CLAUDE.md:268-282`.
-
-## 23/12 08:19 · sessao d6f430d0ad49 · ATA-X-TURNO-PAUSA · leitura · origem=Code
-
-RESUMO: achado | decisao: lista | proximo: lista ao DP e encerra | onde: CLAUDE.md:270-273
-
-**1. TRAVA.** A entrada única ainda não pousou. `turnos_de_batidas` e `turnos_do_colab` continuam alimentando diferentemente o pareador. O acusador independe da correção da causa A, mas a equivalência entre os pares da sonda e os recebidos pelo motor segue [nao verificado]. (`app/ponto/turnos.py:1526-1544`, `:1963`, `app/docs/CORTES.md:1216`)
-
-**2. AVAL.** O `!` da ATA continua válido para o acusador, condicionado a 10/10 explicados e dinheiro igual no DIFF. O V3 preserva esse aval específico. (`app/docs/CORTES.md:579`, `:1228`)
-
-O contrato permanece tecnicamente aplicável, com âncoras atualizadas:
-
-- Turnos do juiz: `app/ponto/motor_calculo_v2.py:2791`.
-- Predicado das duas pontas: `app/ponto/motor_calculo_v2.py:2321-2337`.
-- Publicação: `app/ponto/motor_calculo_v2.py:3148`.
-- Transporte e apresentação: `app/ponto/services/cxr_na_lista.py:30-31`, `app/escala/services/cadastro_realidade.py:447-466`.
-
-**3. ENTRADA-DE-OBRA.** A medida de hoje dá:
-
-| Competência aberta | Pessoas | Dias |
-|---|---:|---:|
-| 10/2026 | 5 | 5 |
-| 11/2026 | 7 | 14 |
-| 12/2026 | 5 | 20 |
-| 01/2027 | 2 | 2 |
-
-41 dias abertos, envolvendo entre 15 e 19 pessoas distintas. Número exato de pessoas distintas nas abertas [nao verificado]. Total geral: 19 pessoas, 56 dias ausentes de 94. (`x_4_medida_de_hoje.txt:72-83`)
-
-A sonda demonstra ausência do aviso. Dinheiro ou minutos errados [nao verificado]. O limite de dez pessoas foi superado, mas a pergunta (3) permite resolver pela lista existente. **Lista ao DP e fecha**, pela MENOS-E-MAIS. (`app/docs/PROMPTS.md:4160`, `CLAUDE.md:259-273`, `:179-183`)
-
-**4. LISTA.** ID numérico do colaborador, empresa, competência, dia do turno, pausa real, pausa cadastrada, delta de ida, delta de volta. Destino: DP da empresa, com encaminhamento ao administrador responsável pelo cadastro. (`app/ponto/services/cxr_na_lista.py:84-101`, `app/docs/LEIS.md:124`)
-
-Relação individual completa dos 56 dias [nao verificado].
-
-_6750 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6752 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
