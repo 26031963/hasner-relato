@@ -1,7 +1,83 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 06:29** · publicado em **23/12/2026 06:28** (UTC-3)
+> Ultima resposta processada: **23/12/2026 06:33** · publicado em **23/12/2026 06:33** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 06:33 · sessao 556e82ee8b30 · ORDEM-CADASTRO-CELULA · construtor · origem=Code
+
+RESUMO: bloqueia 2 | proximo: resolver custo da leitura individual e executar RED-CERTO pelo Code | onde: app/folha/services/competencia_paga.py:23
+
+## Construção
+
+| Arquivo | Alteração |
+|---|---|
+| `folha/services/competencia_paga.py:23,45` | K10 consulta K6 no momento da chamada. Individual usa três argumentos e lote conserva duas leituras. |
+| `chamados/views_cobrar.py:36` | Cobrança individual volta a admitir chamado sem data. |
+| `chamados/services/vigia_fio.py:805,839,861` | Retirados `por_fonte` e `fonte`. Preservados os baldes históricos por dono. |
+| `ponto/services/fechamento.py:1934` | Violações calculadas pela evidência histórica de TXT e holerite. |
+| `templates/chamados/painel_gestao.html:39,74` | Lista textual rolável pelo diálogo existente, com altura máxima de 60vh. |
+| `core/tests/testes_sem_relogio.txt:385` | Retirada a entrada do teste que passou a congelar o relógio. |
+
+O diálogo utiliza `textContent`, que preserva a apresentação segura dos valores, inclusive a quantidade de excluídos. `app/templates/core/_dialogo.html:190`.
+
+## Vermelhos do x_2
+
+- **A — feriado:** dublê consulta K10 e conserva as asserções de ordem. K1b-6. `app/ponto/tests/test_feriado_guarda_c11n.py:220`.
+- **A — batidas:** pendência K1b-2, detalhada abaixo.
+- **B — E1, migração, F1:** K1b-1 recupera a assinatura pública do K6. Os testes indicados permanecem no texto da BASE. Aprovação pelo Code [nao verificado]. `app/folha/services/competencia_paga.py:25`.
+- **B — cobrança:** K1b-3 recupera o comportamento individual sem data. `app/chamados/views_cobrar.py:36`.
+- **B — E3 e E4:** carga em lote, dublês do pagamento e testemunha da entrega concorrente adequados. `app/chamados/tests/test_e3_c8b_sem_banco.py:556`, `app/chamados/tests/test_e4_backfill_porta_c3.py:291`, `app/chamados/tests/test_e4_backfill.py:214`.
+- **B — relatórios:** dublê da origem K10. `app/relatorios/tests/test_selo_leitores_no_mesmo_numero.py:138`.
+- **C — calendário:** pendência K1b-8.
+- **C — recorte R6:** recuperada a chamada de três argumentos. `app/folha/tests/test_porta_sem_beco.py:372`, `app/folha/services/competencia_paga.py:29`.
+- **C — template e relógio:** aplicados K1b-10 e K1b-11. `app/templates/chamados/painel_gestao.html:39,74`, `app/core/tests/testes_sem_relogio.txt:385`.
+- **C — diagrama:** regeneração pertence à sessão, conforme K1b-12.
+
+## Cartório
+
+Na competência marcada, o ramo sem adesão preserva a ata anterior que contém `batida_sem_par`. O ramo normal pula igualmente a lavra com ata sem par ou ponta sem par de turno encerrado. O dia entregue é registrado no conjunto do ato automático.
+
+`app/ponto/services/cartorio.py:1431,1505,1677`.
+
+## RED e mutantes para o Code
+
+| Mutante | Testemunha |
+|---|---|
+| Voltar a importar K6 no topo do módulo | `app/folha/tests/test_competencia_ja_paga.py:112` |
+| Ignorar a marca externa no lote | `app/chamados/tests/test_e3_c8b_sem_banco.py:556` |
+| Reconsultar TXT após materializar o acervo | `app/chamados/tests/test_e3_c8b_sem_banco.py:576` |
+| Recusar cobrança individual sem data | `app/chamados/tests/test_e5_cobrar.py:34` |
+| Calcular violações diretamente pelo marco visual `paga` | `app/ponto/tests/test_marco_da_competencia.py:68,92,109` |
+| Vigia voltar a consultar exclusivamente K6 | `app/folha/tests/test_consumidores_competencia_paga.py:749` |
+
+K1b-7: a Central verifica a presença da chave antes de acessá-la. Os B4 receberam cabeçalhos históricos literais, permitindo executar as asserções sem depender da assinatura de `_cabeca`. `app/folha/tests/test_consumidores_competencia_paga.py:175,422,445`.
+
+RED efetivo em 9298, morte dos mutantes e certificação [nao verificado].
+
+## Bloqueios
+
+**1. Tetos de consultas — K1b-2 e K1b-8.**
+
+O K6 individual realiza uma leitura de TXT. Quando a competência está aberta, K10 precisa consultar a existência da marca ativa. `app/folha/export.py:702`, `app/folha/services/competencia_paga.py:31`.
+
+| Caminho | x_2 | Teto |
+|---|---:|---:|
+| Batida, um furo que fica | 149 | 148 |
+| Batida, três furos que ficam | 226 | 225 |
+| Calendário | 56 | 55 |
+
+Os memos existentes já abrangem a rodada do cartório, o gate F1 e as leituras de fechamento do calendário. Não identifiquei uma duplicação eliminável nesses cenários. Atribuição SQL e nova contagem [nao verificado]. `app/ponto/services/cartorio.py:1424`, `app/chamados/models.py:407`, `app/ponto/services/fechamento.py:2067`.
+
+A leitura conjunta exigiria intervenção no carregamento do K6, em `app/folha/export.py:702`, fora dos arquivos autorizados.
+
+**2. Diagrama — K1b-12.** Regeneração de `app/docs/ARQUITETURA.mmd` pela sessão. `app/core/tests/test_selo_diagrama_do_codigo.py:46`.
+
+## Verificação e saldo
+
+- Execução local sem banco de E3 C8b e E4 C3: **71 testes passaram**. `app/chamados/tests/test_e3_c8b_sem_banco.py`, `app/chamados/tests/test_e4_backfill_porta_c3.py`.
+- Sintaxe dos 12 arquivos Python alterados e `git diff --check` conferidos.
+- Suite integral, limites de consultas e comportamento visual [nao verificado]. [nao verificado]
+- Caso de origem, empresas 2, 3 e 4 de 10/2026, com zero dos 499 chamados cobrados após a marcação [nao verificado].
 
 ## 23/12 06:29 · sessao 31dd6407450a · REABERTURA-QUE-A-PORTA-RECUSA · verificador · origem=Code
 
@@ -1250,226 +1326,4 @@ O caminho histórico exato que emitiu a pergunta 52340 está [nao verificado].
 
 **Teto: 1 construção + 1 volta de verificador.** Bloqueio confirmado ao esgotar o teto encerra a volta pelo rito da ENTRADA-DE-OBRA (5). `CLAUDE.md:279-284`.
 
-## 23/12 05:21 · sessao 738a47ac2088 · ORDEM-CADASTRO-CELULA · leitura · origem=Code
-
-RESUMO: achado | proximo: encerra | onde: CLAUDE.md:231
-
-## 1. B1 e B2 confirmados
-
-**B1 — regressão criada pela volta, com duas portas de produção identificadas.**
-
-Chamando Empresa de E e Colaborador de C, a sequência é:
-
-1. A validação inline adquire C numa transação externa. O fio faz o mesmo. `app/chamados/views_cobrar.py:211-226`, `app/chamados/services/fio.py:969-981`.
-2. A validação interna dispensa E porque a transação já está aberta. Aceita a folga e chama a declaração. `app/chamados/services/validacao.py:763-774,598-599`.
-3. O Resolver ordinário, simultaneamente, adquire E e espera C. `app/ponto/services/veredito_celula.py:514-526`.
-4. A declaração escreve a folga. Havendo outra cobrança viva no intervalo regenerado, a regeneração pede E enquanto conserva C. **Fecha-se o ciclo E → C → E.** `app/ponto/services/declarar_dia.py:208-223`, `app/escala/folgas.py:477-485,533-540`, `app/ponto/portas/celula.py:285-297`.
-
-O POST do Resolver e o da validação inline são produtores reais. O aceite avulso pelo detalhe do chamado também pode ocupar o lado E → C. `app/ponto/urls.py:58`, `app/chamados/urls.py:36`, `app/chamados/views.py:515-534`, `app/chamados/services/validacao.py:763-774`.
-
-Pelos laudos x_1 e x_2, o Resolver ordinário e o aceite avulso adquiriam C primeiro na base. A inversão interna é herdada, mas o ciclo entre essas portas nasce da volta. Comparação independente com o diff da base [nao verificado].
-
-**B2 — corrida herdada, com caminho de produção confirmado.**
-
-1. O aceite pelo inline ou fio conserva C e dispensa E. `app/chamados/services/validacao.py:763-774`.
-2. A declaração consulta a guarda da competência e aceita o dia. `app/ponto/services/declarar_dia.py:108-119,208-219`.
-3. O TXT adquire E, registra a entrega e comita. `app/folha/views.py:126,163,298-301`.
-4. A declaração grava `FolgaDia`. Mesmo se a regeneração barrar a célula pela entrega, a declaração contabiliza o dia como feito. `app/escala/folgas.py:526-540`, `app/ponto/services/declarar_dia.py:182-194,220-240`.
-
-Existe a segunda janela de B2. A regeneração pode ler `_exp` antes da entrega, esperar E e prosseguir usando a resposta anterior, reescrevendo a célula. `app/ponto/portas/celula.py:252-297,349-375`.
-
-B2 precede a volta segundo x_1, seção 6. Comparação independente com a base e ocorrência efetiva em produção [nao verificado].
-
-## 2. Quanto afeta a fatia 1?
-
-| Medida | Resultado |
-|---|---|
-| Travamentos atribuídos ao cadastro | 0 de 17 travamentos observados. `x_3_ocorrencias.txt:5-7` |
-| Avisos das origens sondadas | 0 ocorrências. `x_3_ocorrencias.txt:1-4` |
-| Medida original da MAPA-TRAVAS f1 | 15 colabs, 106 dia-colab contrafactuais. `app/docs/BACKLOG.md:2231`, `app/docs/RELATO.md:939` |
-| Sondagem anterior da classe ampla | 208 dia-colab, 70.120 minutos previstos, zero em entregue. `app/docs/RELATO.md:926` |
-| Folgas indevidamente gravadas após entrega por B2 | [nao verificado] |
-| Células desatualizadas atribuíveis à concorrência | [nao verificado] |
-| Dinheiro errado já exportado atribuível à fatia 1 | [nao verificado] |
-
-Os 15 colabs justificaram a entrada da obra ampla. A atribuição dessa medida às portas efetivamente modificadas na oc1 permanece [nao verificado]. `app/docs/BACKLOG.md:2231`, `CLAUDE.md:263-269`.
-
-**Sonda de leitura para o número que falta.** Usa K6, a competência do fato, a trilha do aceite efetivo, os carimbos da folga/célula e o tripwire existente. `app/folha/export.py:670-709`, `app/ponto/services/fechamento.py:1993-2000`, `app/chamados/services/validacao.py:598-612`, `app/escala/models.py:1740-1759,1860-1879`, `app/ponto/management/commands/tripwire_celulas.py:12-35`.
-
-Para executar no Django shell autorizado, em leitura:
-
-```python
-from collections import defaultdict
-from datetime import date, timedelta
-import re
-
-from django.db import connection, transaction
-from core.models import LogAuditoria
-from chamados.models import PerguntaDisputa
-from colaboradores.models import Colaborador
-from escala.models import FolgaDia, CelulaDia
-from escala.utils import minutos_previstos_do_dia
-from folha.export import competencia_entregue
-from ponto.services.fechamento import competencia_do_fato
-from ponto.management.commands.tripwire_celulas import medir_stale
-
-with transaction.atomic():
-    with connection.cursor() as cur:
-        cur.execute(
-            "SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY"
-        )
-
-    grupos = defaultdict(set)
-    cache = {}
-    universo = 0
-    sem_rastro = 0
-
-    def marca(rotulo, cid, dia):
-        c = cache[cid]
-        mes, ano = competencia_do_fato(c, dia)
-        grupos[rotulo, ano, mes].add((cid, dia))
-
-    for log in LogAuditoria.objects.filter(
-        acao="val_perg_folga", modelo="PerguntaDisputa"
-    ).iterator():
-        universo += 1
-        m = re.match(
-            r"O199 colab=(\d+) dia=(\d{4}-\d{2}-\d{2}): antes=sem folga",
-            log.descricao,
-        )
-        if not m:
-            sem_rastro += 1
-            continue
-
-        cid, dia = int(m[1]), date.fromisoformat(m[2])
-        if cid not in cache:
-            cache[cid] = Colaborador.objects.select_related(
-                "empresa"
-            ).filter(pk=cid).first()
-
-        c = cache[cid]
-        if c is None:
-            sem_rastro += 1
-            continue
-
-        comp = competencia_do_fato(c, dia)
-        txt = competencia_entregue(c.empresa_id, *comp, registro=True)
-        if not txt:
-            continue
-
-        fd = FolgaDia.objects.filter(
-            escala_colaborador__colaborador_id=cid,
-            data=dia,
-            calendario_origem_id=None,
-            gerado_em__gt=txt.gerado_em,
-            gerado_em__lte=log.criado_em,
-        ).first()
-
-        if not fd:
-            continue
-
-        marca("B2_folga_candidata", cid, dia)
-
-        validada = PerguntaDisputa.objects.filter(
-            pk=log.objeto_id
-        ).values_list("validada_em", flat=True).first()
-
-        if validada and validada < txt.gerado_em:
-            marca("B2_janela_temporal_candidata", cid, dia)
-
-        cel = CelulaDia.objects.filter(
-            colaborador_id=cid, data=dia, origem="gerada"
-        ).first()
-
-        if cel:
-            if cel.trabalha is not False:
-                marca("B2_celula_divergente_candidata", cid, dia)
-            carimbo = cel.regenerada_em or cel.gerada_em
-            if txt.gerado_em < carimbo <= log.criado_em:
-                marca("B2_celula_tocada_candidata", cid, dia)
-
-    hoje = date.today()
-    ok, stale, sem_vinculo = medir_stale(
-        hoje, hoje + timedelta(days=45)
-    )
-
-    for cid, dia, *_ in stale:
-        if cid not in cache:
-            cache[cid] = Colaborador.objects.select_related(
-                "empresa"
-            ).get(pk=cid)
-        marca("stale_futura", cid, dia)
-
-    print("aceites", universo, "sem_rastro", sem_rastro)
-    print("tripwire", ok, len(stale), sem_vinculo)
-
-    for (rotulo, ano, mes), dias in sorted(grupos.items()):
-        ids = {cid for cid, dia in dias}
-        minutos = sum(
-            minutos_previstos_do_dia(cache[cid], dia)
-            for cid, dia in dias
-        )
-        print(rotulo, ano, mes, len(ids), len(dias), minutos,
-              ",".join(f"col{cid:03d}" for cid in sorted(ids)))
-```
-
-A sonda produz candidatos por competência, com minutos previstos pela função real. Os carimbos antecedem o commit, o K6 consulta a entrega vigente e a auditoria pode ser incompleta. O tripwire tem domínio futuro, pois o passado possui irretroatividade. `app/folha/models.py:176-227`, `app/core/auditoria.py:8-24`, `app/escala/utils.py:2427-2478`, `app/ponto/management/commands/tripwire_celulas.py:1-8`.
-
-Causalidade, falsos positivos e negativos zerados, diferença monetária e certificação na competência anterior [nao verificado]. A sonda permanece por executar.
-
-## 3. Teto esgotado
-
-**Sim.** O teto do dossiê é uma fatia integral e uma volta de verificador. A construção ocorreu e x_1/x_2 são as duas partes dessa volta. `x_4_dossie_fatia1.md:192`.
-
-A lei restringe agora a decisão a reduzir ao que cabe no teto ou encerrar. Os bloqueios de concorrência, exportada e certificação continuam exigíveis. `CLAUDE.md:166-178,231-233,277-283`, `app/docs/CORTES.md:972`.
-
-## 4. Decisão única
-
-**DECIDIDO PELA LEI ENTRADA-DE-OBRA (5) + PRINCIPIO: (c) encerrar a fatia 1 sem pouso | contestavel.** `CLAUDE.md:166-174,277-283`. [nao verificado]
-
-Corrigir B1 e B2 exigiria outra construção e certificação concorrente. O teto não comporta esse trabalho. `CLAUDE.md:177-178,231-233`.
-
-Para reduzir, seria necessário retirar as novas aquisições antecipadas e conferências associadas:
-
-- Edição avulsa, preservando sua guarda e a proteção anterior do ato humano. `app/ponto/portas/celula.py:738-779`.
-- Troca e permuta. `app/ponto/portas/celula.py:928-950,1225-1255`.
-- Aceite avulso de folga. `app/chamados/services/validacao.py:763-778,826-829`.
-- Resolver ordinário. `app/ponto/services/veredito_celula.py:514-532`.
-
-Retirar somente o Resolver deixa outros cruzamentos E → C contra C → E. Manter apenas releituras conserva a possibilidade de entrega concorrente. Os controles R1–R7 perderiam parte de seu objeto, e os K1–K4 são provas de conservação. `app/ponto/portas/celula.py:285-297,738-779`, `app/ponto/tests/test_ordem_cadastro_oc1.py:150-278`.
-
-Recorte autônomo certificado que valha o pouso dentro do teto [nao verificado]. A inteira e o DIFF também estão [nao verificado]. [nao verificado]
-
-**Linha de saldo proposta**
-
-> ORDEM-CADASTRO-CELULA f1 ENCERRADA SEM POUSO — teto consumido, B1 regressivo e B2 herdado. 0/17 travamentos atribuídos ao cadastro. Reabre mediante ≥10 colabs afetados pela causa comprovada, dinheiro errado já exportado ou bug comprovado no caminho obrigatório de outra fatia, com teto próprio escrito e prova pela colheita existente. B2 permanece saldo da integração da f3. [nao verificado]
-
-`CLAUDE.md:166-174,228-235,250-283`, `x_3_ocorrencias.txt:5-7`.
-
-## 5. Destino de B2
-
-**ORDEM-CADASTRO-CELULA, fatia 3, saldo de integração entre os escritores e a autoridade da entrega.** A origem da cura continua sendo o aceite/declaração. `app/docs/BACKLOG.md:2231`, `app/docs/RELATO.md:191,2133`, `app/docs/LEIS.md:59,65`.
-
-Quando essa integração for caminho obrigatório da f3, B2 bloqueia seu pouso. Se ultrapassar o contrato ou teto da f3, permanece saldo estrutural registrado, com aviso ao DP para os casos identificados pela medida. `CLAUDE.md:166-174,231-233`, `app/docs/LEIS.md:124`.
-
-Preservar K6/K9 e a guarda vigente. O aval da O121 sobre atos humanos possui jurisdição expressa e limitada. `app/folha/export.py:670-741`, `app/docs/CORTES.md:989-996`, `CLAUDE.md:193-197`.
-
-## 6. Efeito nas dependências
-
-| Opção | FOLGA-TRABALHADA-RESOLVE | Fatia 3 |
-|---|---|---|
-| (a) Corrigir | Poderia receber a garantia comum do aceite e Resolver após certificação. Continuaria dependente da DIA e do K1. | Receberia as portas humanas coordenadas. |
-| (b) Reduzir | Perderia a garantia comum de serialização. | Perderia a premissa de proteção já certificada nas portas retiradas. |
-| **(c) Encerrar** | Continua esperando a resolução da classe, DIA e autoridade de competência. Os cinco casos medidos seguem para o DP. | Segue seu contrato integral, incluindo fechamento, publicador, K1, LU2-06 e prova concorrente de integração com os escritores. | [nao verificado]
-
-Fundamentos `app/docs/BACKLOG.md:12,1165,2231`, `app/docs/RELATO.md:2186,2725,2871`, `app/docs/CORTES.md:702`, `x_5_fecho_fatia2.md:21`.
-
-O encerramento da f1 consome sua vez de construção. A dependência técnica da FOLGA permanece registrada. `CLAUDE.md:274-283`, `app/docs/BACKLOG.md:12`.
-
-## 7. Perguntas de lei
-
-**0.** PRINCIPIO, MENOS-E-MAIS, LAÇO e ENTRADA-DE-OBRA respondem à decisão. `CLAUDE.md:162-184,198-207,228-283`, `app/docs/LEIS.md:59-65,140`.
-
-Leitura concluída. Nenhum arquivo criado, editado ou apagado.
-
-_6691 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6692 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
