@@ -1,7 +1,444 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 14:29** · publicado em **23/12/2026 14:29** (UTC-3)
+> Ultima resposta processada: **23/12/2026 14:30** · publicado em **23/12/2026 14:30** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 14:30 · sessao 19aed042076c · JUSTIFICATIVA-PAGA-O-PERIODO · leitura · origem=Code
+
+RESUMO: achado | proximo: rodar a sonda em 4 partes e medir a classe | onde: app/ponto/services/dia_pago.py:386-421
+
+## 1. O que o código paga hoje
+
+**O corte de 14/11 continua válido. O fechamento não aplica a conta da justificativa aprovada.** A condição para abonar permanece ligada ao tipo `ausencia`, enquanto a justificativa conserva o tipo `trabalho`. (`app/docs/CORTES.md:693`, `app/escala/utils.py:1386-1391`, `app/ponto/services/dia_pago.py:408-421`)
+
+### Caminho do cadastro ao pagamento
+
+| Etapa | Comportamento atual | Fonte |
+|---|---|---|
+| Aprovação | Com entrada vinculada e saída informada, pode criar a batida de saída. Nos demais casos, aprova a justificativa e invalida o fechamento. | `app/ponto/services/justificativa.py:385-455` |
+| Grade | Dispensa os marcos faltantes e marca o dia como justificado, conservando `tipo_dia='trabalho'`. | `app/escala/utils.py:1386-1391` |
+| Ata | Carimba os marcos dispensados por justificativa. | `app/ponto/services/cartorio.py:881-894` |
+| Efeito da ausência | Inclui todas as justificativas aprovadas em `justificadas`. O crédito parcial soma somente registros de `Ausencia`. | `app/ponto/services/efeito_ausencia.py:40-65` |
+| Fechamento | Monta seu próprio conjunto `datas_justificadas` e o entrega ao motor. | `app/ponto/services/fechamento.py:913-978` |
+| Motor | Abona o previsto inteiro quando o dia obrigatório justificado carece de período normal trabalhado. Com período normal, o abono é zero. | `app/ponto/motor_calculo_v2.py:3023-3050` |
+| DSR | Exclui as datas justificadas da lista de faltas injustificadas. | `app/ponto/motor_calculo_v2.py:3028-3036,3918-3924` |
+| Fechamento financeiro | Chama `por_dia_da_grade` e soma seu mapa de abono. | `app/ponto/services/fechamento.py:1338-1342` |
+| DiaPago | Recebe o mesmo mapa de abono do fechamento, em minutos. | `app/ponto/services/fechamento.py:1470-1496`, `app/ponto/services/dia_pago.py:303-310` |
+| Espelho | Inicialmente lê o abono do motor. Depois aplica os totais do fechamento ou da lavratura, quando disponíveis. | `app/ponto/services/espelho.py:1353-1379`, `app/relatorios/cartao_pela_celula.py:354-386` |
+
+### As três situações
+
+Para dia de trabalho com justificativa aprovada, sem ausência abonada coexistente:
+
+| Realizado | Motor, considerando seus períodos normais | Fechamento e DiaPago | Lei de 14/11 |
+|---|---:|---:|---:|
+| Zero | Previsto inteiro, se obrigatório e sem período normal | 0 | Previsto inteiro |
+| 300 de 480 | 0, havendo período normal | 0 | 180 |
+| 480 ou mais de 480 | 0, havendo período normal | 0 | 0 |
+
+Fontes da tabela: `app/ponto/motor_calculo_v2.py:3023-3050`, `app/ponto/services/dia_pago.py:408-421`, `app/docs/CORTES.md:693`.
+
+A distinção entre realizado da grade e períodos normais do motor importa. A divergência entre essas duas entradas em batida aberta já consta como K2. (`app/docs/BACKLOG.md:3508`)
+
+**Descontos:** a falta financeira tem autoridade própria em `minutos_de_falta_por_dia`. A justificativa, isoladamente, também não entra na guarda que zera a pontualidade por ausência de dia inteiro. Podem coexistir atraso ou saída antecipada. (`app/folha/export.py:125-143`, `app/ponto/services/fechamento.py:1279-1288`, `app/ponto/motor_calculo_v2.py:1244-1266`)
+
+### Controle col1004, 27/10
+
+O HJ-093 registra a JUST 3331, `esqueci_saida`, sem saída informada, realizado zero e três marcos dispensados. (`app/docs/BACKLOG.md:816`)
+
+- Pela lei, deve receber o previsto inteiro. (`app/docs/CORTES.md:693`)
+- Se a ata conserva `tipo_dia='trabalho'`, recebe zero abono pelo fechamento. (`app/ponto/services/dia_pago.py:408-421`)
+- Valor exato do previsto, abono lavrado e entrega dessa competência: [nao verificado].
+
+### Existe corte posterior que mudou a conta?
+
+Não encontrei alteração posterior da fórmula nos quatro documentos solicitados.
+
+- Em 14/11, às 21:4x, o aval reafirma `max(0, previsto - trabalhado)` e a porta de HE existente. (`app/docs/PROMPTS.md:2312`)
+- Em 15/11, há aval de desenho, com declaração de nenhuma lei nova. (`app/docs/PROMPTS.md:2315`)
+- Em 16/11, a obra reabre pela medição. (`app/docs/CORTES.md:709`)
+- O BACKLOG conserva a fórmula e exige a medição pela função real antes do pedido de `!`. (`app/docs/BACKLOG.md:791,2570`)
+- A lei permanece registrada em `app/docs/LEIS.md:442`.
+
+## 2. Sonda
+
+A sonda usa uma chamada de `autoridade_do_periodo` por colaborador e competência, aproveitando suas células na grade. O abono vem da função que alimenta o fechamento, `por_dia_da_grade`. O trabalhado vem do realizado bruto da grade, pois o mapa financeiro limita o realizado ao previsto. (`app/ponto/services/espelho.py:1262-1264`, `app/escala/services/leitor_celula.py:494-518`, `app/ponto/services/dia_pago.py:386-421`)
+
+O realizado da grade soma os turnos do dia, inclusive os pares fechados de turno aberto. (`app/ponto/turnos.py:690-754`, `app/escala/utils.py:2233-2249`)
+
+A comparação diária mede o abono que o código calcula hoje e apresenta também as rubricas lavradas em `DiaPago`, quando existentes. A competência entregue é julgada por `competencia_entregue`. (`app/ponto/services/dia_pago.py:303-310`, `app/folha/export.py:670-708`)
+
+```python
+import signal
+from collections import Counter, defaultdict
+from datetime import date, timedelta
+
+from django.db import connection, transaction
+
+from colaboradores.models import Colaborador
+from escala.services.leitor_celula import grade_da_celula
+from folha.export import (
+    competencia_entregue,
+    minutos_de_falta_por_dia,
+)
+from ponto.models import DiaPago, Justificativa
+from ponto.calculador.nucleo import periodos_do_resultado
+from ponto.janelas import janela_fechamento, periodo_apuracao
+from ponto.services.credito_parcial import (
+    abater_no_proprio_dia,
+    atraso_por_dia,
+    creditos_por_dia,
+)
+from ponto.services.dia_pago import por_dia_da_grade
+from ponto.services.espelho import autoridade_do_periodo
+
+
+PARTE = 0
+ANO = 2026
+MESES = (10, 11, 12)
+CONTROLE = (1004, date(2026, 10, 27))
+PRAZO = 60
+
+assert PARTE in range(4)
+
+
+class PrazoExcedido(BaseException):
+    pass
+
+
+def prazo(signum, frame):
+    raise PrazoExcedido()
+
+
+cont = defaultdict(Counter)
+pessoas = defaultdict(set)
+afetados = defaultdict(set)
+afetados_entregues = defaultdict(set)
+pessoas_nao_sei = defaultdict(set)
+pendentes = {}
+grupos = defaultdict(lambda: defaultdict(list))
+janelas = {}
+entregues = {}
+
+universo_pronto = False
+controle_encontrado = False
+incompleta = False
+
+
+def emitir_nao_sei(chave, motivo):
+    mes, cid, dia = chave
+    dados = pendentes.pop(chave)
+    cont[mes]["dias_nao_sei"] += 1
+    pessoas_nao_sei[mes].add(cid)
+
+    rotulo = "CONTROLE NAO_SEI" if (cid, dia) == CONTROLE else "NAO_SEI"
+    print(rotulo, dados, "motivo", motivo, flush=True)
+
+
+signal.signal(signal.SIGALRM, prazo)
+signal.alarm(PRAZO)
+
+try:
+    with transaction.atomic():
+        try:
+            with connection.cursor() as c:
+                c.execute(
+                    "SET TRANSACTION ISOLATION LEVEL "
+                    "REPEATABLE READ, READ ONLY"
+                )
+                c.execute("SET LOCAL statement_timeout = '12000ms'")
+
+            # Envelope máximo dos cortes de empresa (janelas.py:22-33).
+            ini0 = periodo_apuracao(10, ANO, 2)[0]
+            fim0 = periodo_apuracao(12, ANO, 28)[1]
+
+            # Somente Justificativa aprovada. Uma carga inicial.
+            linhas = [
+                (cid, dia, tipo, saida is not None)
+                for cid, dia, tipo, saida in
+                Justificativa.objects.filter(
+                    status="aprovada",
+                    data_turno__range=(ini0, fim0),
+                ).order_by().values_list(
+                    "colaborador_id",
+                    "data_turno",
+                    "tipo",
+                    "saida_informada",
+                )
+                if cid % 4 == PARTE
+            ]
+
+            ids = {cid for cid, _, _, _ in linhas}
+            colabs = {
+                col.pk: col
+                for col in Colaborador.objects.filter(
+                    pk__in=ids
+                ).select_related("empresa")
+            }
+
+            # Competência pela empresa, nunca pelo mês civil do dia.
+            for cid, dia, tipo, tem_saida in linhas:
+                col = colabs[cid]
+
+                for mes in MESES:
+                    k = (col.empresa_id, mes)
+                    if k not in janelas:
+                        janelas[k] = janela_fechamento(
+                            mes, ANO, col.empresa
+                        )
+
+                    ini, fim = janelas[k]
+                    if not ini <= dia <= fim:
+                        continue
+
+                    grupos[cid, mes][dia].append((tipo, tem_saida))
+                    cont[mes]["justificativas_lidas"] += 1
+                    pessoas[mes].add(cid)
+
+            for (cid, mes), dias in grupos.items():
+                col = colabs[cid]
+                for dia, justs in dias.items():
+                    chave = (mes, cid, dia)
+                    pendentes[chave] = dict(
+                        comp=f"{mes:02d}/{ANO}",
+                        col=cid,
+                        empresa=col.empresa_id,
+                        dia=dia.isoformat(),
+                        justificativas=tuple(sorted(justs)),
+                        situacao=col.situacao,
+                        entregue="NAO_SEI",
+                    )
+                    cont[mes]["dias_universo"] += 1
+                    if (cid, dia) == CONTROLE:
+                        controle_encontrado = True
+
+            universo_pronto = True
+
+            print("PARTE", PARTE, "PESSOAS",
+                  len({cid for cid, _ in grupos}), flush=True)
+
+            for mes in MESES:
+                if not pessoas[mes]:
+                    cont[mes]["universo_nao_sei"] += 1
+                    print("NAO_SEI", mes, "universo_vazio_na_parte",
+                          flush=True)
+
+            for (cid, mes), justs in sorted(grupos.items()):
+                col = colabs[cid]
+                k = (col.empresa_id, mes)
+                ini, fim = janelas[k]
+
+                try:
+                    # Savepoint para recuperar erro de leitura isolado.
+                    with transaction.atomic():
+                        if k not in entregues:
+                            entregues[k] = competencia_entregue(
+                                col.empresa_id, mes, ANO
+                            )
+
+                        estado = "ENTREGUE" if entregues[k] else "ABERTA"
+                        for dia in justs:
+                            pendentes[mes, cid, dia]["entregue"] = estado
+
+                        # Uma apuração real por colaborador/competência.
+                        aut = autoridade_do_periodo(
+                            col, ini, fim, competencia=(ANO, mes)
+                        )
+                        r = aut.resultado
+
+                        # Reutiliza as células carregadas pela autoridade.
+                        # leitor_celula.py:494-518.
+                        cels = {
+                            d: cel for (_, d), cel in aut.celulas.items()
+                        }
+                        grade = grade_da_celula(
+                            col, ini, fim, celulas=cels
+                        )
+                        gd = {d["data"]: d for d in grade["dias"]}
+
+                        # Função real usada pelo mensal e pela lavratura.
+                        # dia_pago.py:386-421.
+                        ab, prev_exigivel, real_limitado = por_dia_da_grade(
+                            grade
+                        )
+
+                        # Descontos que o escritor do fechamento consome.
+                        # fechamento.py:1181-1183,1279-1288.
+                        faltas = minutos_de_falta_por_dia(col, ini, fim)
+                        atrasos = atraso_por_dia(
+                            r.periodos, r.dia_da_jornada
+                        )
+                        creditos = creditos_por_dia(col, ini, fim)
+
+                        antecipadas = defaultdict(float)
+                        trabalho_motor = defaultdict(float)
+
+                        for p in r.periodos:
+                            if p.entrada is None:
+                                continue
+                            d = r.dia_da_jornada[id(p)]
+                            antecipadas[d] += p.minutos_saida_antecipada or 0
+
+                        for p in periodos_do_resultado(r):
+                            if p.entrada is None:
+                                continue
+                            d = r.dia_da_jornada[id(p)]
+                            trabalho_motor[d] += p.minutos_trabalhados or 0
+
+                        # Foto diária existente, uma consulta no recorte.
+                        # Campos do modelo: ponto/models.py:328-356.
+                        lavrados = {
+                            x.data: x
+                            for x in DiaPago.objects.filter(
+                                colaborador_id=cid,
+                                ano=ANO,
+                                mes=mes,
+                                versao="motor",
+                                tipo=DiaPago.TIPO_DIA,
+                                data__in=justs.keys(),
+                            )
+                        }
+
+                        # A lista real de faltas do motor decide o DSR.
+                        # motor_calculo_v2.py:3023-3083.
+                        furos = set(r.datas_falta)
+                        furos_justificados = furos.intersection(justs)
+                        semanas = {
+                            d - timedelta(days=d.weekday())
+                            for d in furos_justificados
+                        }
+
+                        cont[mes]["semanas_dsr_total_motor"] += (
+                            r.semanas_dsr_perdido
+                        )
+                        cont[mes]["semanas_dsr_com_furo_justificado"] += (
+                            len(semanas)
+                        )
+
+                        print(
+                            "DSR", mes, cid, col.empresa_id, estado,
+                            "perdidas_total", r.semanas_dsr_perdido,
+                            "com_furo_justificado", len(semanas),
+                            "datas", sorted(furos_justificados),
+                            "abono_motor_mes_min", r.horas_abono * 60,
+                            flush=True,
+                        )
+
+                        for dia in sorted(justs):
+                            chave = (mes, cid, dia)
+                            g = gd.get(dia)
+                            cel = cels.get(dia)
+                            ata = (cel.ata or {}) if cel is not None else {}
+
+                            if (
+                                g is None
+                                or g.get("tipo_dia") in (
+                                    "sem_celula", "indefinido"
+                                )
+                            ):
+                                emitir_nao_sei(chave, "grade_sem_resposta")
+                                continue
+
+                            tipo_dia = g.get("tipo_dia")
+
+                            # O leitor usa or 0 para realizado ausente.
+                            # Exigir fato declarado, salvo fora_vinculo,
+                            # que é resposta expressa da grade.
+                            if (
+                                tipo_dia != "fora_vinculo"
+                                and ata.get("minutos_realizados") is None
+                            ):
+                                emitir_nao_sei(
+                                    chave, "realizado_nao_lavrado"
+                                )
+                                continue
+
+                            pv = g.get("minutos_previstos")
+                            real = g.get("minutos_realizados")
+                            if pv is None or real is None:
+                                emitir_nao_sei(
+                                    chave, "minutos_sem_resposta"
+                                )
+                                continue
+
+                            hoje = ab.get(dia, 0)
+                            regra = max(0, pv - real)
+
+                            atraso, _ = abater_no_proprio_dia(
+                                {dia: atrasos.get(dia, 0)}, creditos
+                            )
+                            falta = faltas.get(dia, 0)
+                            antecipada = antecipadas.get(dia, 0)
+
+                            menos = max(0, regra - hoje)
+                            mais = max(0, hoje - regra)
+
+                            diverge = menos > 0 or mais > 0
+                            desconto = falta > 0 or atraso > 0 or antecipada > 0
+                            furo = dia in furos
+
+                            cont[mes]["dias_divergentes" if diverge
+                                      else "dias_iguais"] += 1
+
+                            if diverge:
+                                afetados[mes].add(cid)
+                                if entregues[k]:
+                                    afetados_entregues[mes].add(cid)
+                                    cont[mes]["dias_divergentes_entregues"] += 1
+                                cont[mes]["minutos_a_menos"] += menos
+                                cont[mes]["minutos_a_mais"] += mais
+
+                            if desconto:
+                                cont[mes]["dias_com_desconto"] += 1
+                            if furo:
+                                cont[mes]["dias_com_furo_motor"] += 1
+                            if real > pv:
+                                cont[mes]["dias_com_excedente"] += 1
+                                cont[mes]["minutos_excedentes"] += real - pv
+
+                            lavra = lavrados.get(dia)
+                            foto = None
+                            lavra_diverge = False
+
+                            if lavra is None:
+                                cont[mes]["dias_sem_lavratura"] += 1
+                            else:
+                                foto = dict(
+                                    abono=lavra.minutos_abonados,
+                                    previsto=lavra.minutos_previstos,
+                                    realizado_limitado=lavra.minutos_realizados,
+                                    falta=lavra.horas_falta * 60,
+                                    atraso=lavra.horas_atraso * 60,
+                                    antecipada=lavra.horas_saida_antecipada * 60,
+                                    furo=lavra.furo_apurado,
+                                )
+                                lavra_diverge = (
+                                    lavra.minutos_abonados != regra
+                                )
+                                if lavra_diverge:
+                                    cont[mes]["dias_lavrados_divergentes"] += 1
+
+                            nominal = (cid, dia) == CONTROLE
+                            if (
+                                nominal or diverge or desconto or furo
+                                or lavra_diverge or lavra is None
+                            ):
+                                dados = pendentes[chave]
+                                dados.update(
+                                    tipo_dia=tipo_dia,
+                                    efeito_ausencia=g.get("ausencia_efeito"),
+                                    isento=col.isento_ponto,
+                                    marcos_dispensados_justificativa=sum(
+                                        x.get("dispensada") == "justificativa"
+                                        for x in ata.get("lampadas", [])
+                                        if isinstance(x, dict)
+                                    ),
+                                    previsto=pv,
+                                    previsto_exigivel=prev_exigivel.get(dia),
+                                    trabalhado=real,
+         
+
+[truncado em 20000 de 28296 caracteres]
 
 ## 23/12 14:29 · sessao 6017c3575a77 · ENTRADA-LOTE2-2312 · leitura · origem=Code
 
@@ -1143,18 +1580,4 @@ Os leitores são os dois ramos do motor, o adicional noturno, o teto da pausa ba
 
 **Exige ! novo de Ronald.** A correção proposta toca o motor. O aval de 21/12 era específico daquela fatia, já fechada. `CLAUDE.md:122-123`; `app/docs/PROMPTS.md:4175`; `app/docs/BACKLOG.md:2955`.
 
-## 23/12 13:41 · sessao d809af7bc37c · - · - · origem=Ronald (tmux)
-
-**DECIDIDO PELA LEI L-084.** As duas pontas do caso col1023 distam 280 minutos. A pausa cadastrada deve descontar zero e o dia contabiliza 500 minutos trabalhados, pelas batidas fornecidas e pela exceção nominal. `app/docs/LEIS.md:118`, `app/docs/PROMPTS.md:3996`.
-
-- `PROMPTS.md:3990` estabelece a regra geral de desconto parcial. `:3996` resolve expressamente a exceção L-084. `:4175` autoriza reconstruir a fatia O49/L-031/L-032. `:4201` reafirma o desconto parcial no contexto da pergunta de desenho.
-- `CORTES.md:859` e `CORTES.json:2819` reafirmam que o caso col1023 de 06/11 pertence à matriz L-084 da refatoração no juiz.
-- `LEIS.md:82` registra a regra geral. `:118` define o cadastro que não descreve o dia. `:140` exige corte literal para lei nova. `:555` registra a refatoração como corte de obra.
-- `BACKLOG.md:1957` registra expressamente a classe pausa × cadastro em dia L-084. `:2955` registra o encerramento da obra e a passagem dos saldos do calculador à bateria V3.
-- `RELATO.md:14875` confirma que o aval L-084 tornou a candidata c68 superada. `:149` delimita as duas perguntas de desenho posteriores. `:131` registra a resposta geral de 21/12. `:4140` confirma a obrigação de publicar o dia em CADASTRO × REALIDADE.
-
-A revogação da exceção nominal está [nao verificado]. A lei escrita responde ao caso.
-
-A medição histórica registrada em `RELATO.md:14901` encontrou 23, 9 e 6 dias L-084 com pausa em parte nas comps 10, 11 e 12, respectivamente, com 596, 191 e 112 minutos. Esses números pertencem à sombra de 18/12. Sua reprodução pelo código do hash atual está [nao verificado].
-
-_6823 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6824 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
