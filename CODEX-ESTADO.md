@@ -1,7 +1,547 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 07:18** · publicado em **23/12/2026 07:19** (UTC-3)
+> Ultima resposta processada: **23/12/2026 07:21** · publicado em **23/12/2026 07:22** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 07:21 · sessao 6f169559b3c5 · FOLGA-TRABALHADA-RESOLVE · leitura · origem=Code
+
+RESUMO: achado | proximo: rodar a remedição individual de 11/2026 a 01/2027 | onde: CLAUDE.md:263-272
+
+## 1. Conferência da sonda
+
+A leitura dos **73 dias e 42 colaboradores** confere. São 76 dias com quantidade par de batidas fora da ordem, dos quais três têm decisão humana. `x_2_resultado.txt:1-6`
+
+| Competência | Dias sem decisão humana | Colaboradores |
+|---|---:|---:|
+| 08/2026 | 24 | 14 |
+| 09/2026 | 17 | 12 |
+| 10/2026 | 16 | 12 |
+| 11/2026 | 8 | 6 |
+| 12/2026 | 8 | 7 |
+
+Fonte: `x_2_resultado.txt:1-5`, contando as linhas JSON do anexo.
+
+### Significado dos campos
+
+| Campo | Significado |
+|---|---|
+| `batidas` | Batidas apuráveis, excluídas as retratadas. Pendentes de DP contam. `app/ponto/turnos.py:2997-3030` |
+| `folga` | A grade plural classificou o dia como `folga`. `app/escala/utils.py:2520-2543` |
+| `folga_grade_dia` | A mesma comparação, usando a grade isolada do dia. `app/ponto/services/simular_dia.py:5-9` |
+| `par_fora_ordem` | Quantidade par cuja sequência cronológica diverge de E,S,E,S, conforme a classificação do anexo x₁. |
+| `lavrado` | Existe valor em `CelulaDia.veredito`. `app/escala/models.py:1928-1933`, anexo x₁, `classificar`. |
+| `humano` | Existe `veredito_via='admin'` na célula. `app/ponto/catalogo/vereditos.py:3-17` |
+| `oferecido` | O juiz ofereceu Resolver dia. `app/colaboradores/services/calendario.py:94-104` |
+| `entregue` | Existe TXT vigente para a competência. `app/folha/export.py:670-709` |
+| `fechada` | A guarda F6 encontrou mensal aprovado ou exportado. `app/ponto/janelas.py:87-113` |
+| `trancada` | A guarda de acervo cala a pergunta daquele dia. `app/chamados/juizes.py:1092-1111` |
+| `protegida` | Pelo menos uma das três guardas anteriores respondeu positivamente, conforme a composição do anexo x₁. |
+| `_atual`, `_historica` | Consultas respectivamente pela empresa atual e pela empresa do vínculo histórico do dia. `app/escala/alimentacao.py:301-326` |
+| `_indeterminado` | A sonda não obteve resposta conclusiva para aquele estado, conforme a função `algum` do anexo x₁. |
+| `vinculo_ausente` | O carregador não encontrou vínculo para pelo menos uma das datas consultadas. `app/escala/alimentacao.py:301-326` |
+| `empresa_divergente` | A empresa histórica difere da atual, conforme `guardas` do anexo x₁. |
+| `inversao_intocavel` | A alternância exigiria modificar batida manual, de disputa retroativa ou aprovada. `app/ponto/services/veredito_celula.py:20,428-434` |
+
+**Duas ressalvas sobre a leitura de x₁.**
+
+- Os 73 dias têm lavra e ausência de decisão via admin. A via literal de cada lavra automática permanece [nao verificado], pois x₁ não a emite. `app/ponto/catalogo/vereditos.py:16-17`
+- Em x₁, a memória das guardas usa empresa e competência como chave. A tranca também depende do dia e do toque humano posterior. Portanto, essa agregação merece reconferência por dia. `app/chamados/juizes.py:1092-1111`
+
+Em agosto, os 25 dias da classe foram declarados protegidos pela sonda. Em setembro, os 17 foram declarados entregues. Em outubro, o corte confirma pagamento externo das empresas 2, 3 e 4, porém x₂ não identifica a empresa dos 16 dias-alvo. A exclusão integral desses 16 por pagamento permanece [nao verificado]. `x_2_resultado.txt:1-3`, `app/docs/CORTES.md:702`
+
+### O caso col502, 10/10, chamado #35892
+
+**A conclusão de que hoje existe um botão Trabalhou acionável não está demonstrada.**
+
+`oferecido=1` comprova a oferta de Resolver dia. A sonda chamou `contexto_calendario` sem habilitar `com_resolver_f1a`, cujo valor padrão é `False`. O ensaio específico de Trabalhou ocorre posteriormente. `app/colaboradores/services/calendario.py:365,999-1007`
+
+A interface ainda verifica a permissão do admin, a tranca e o impedimento específico de Trabalhou. `app/colaboradores/views.py:2145-2158`, `app/templates/colaboradores/partials/_calendario_grade.html:151-160`, `app/templates/ponto/partials/_veredito_dia.html:51-55`
+
+Os dois campos `folga=0` e `folga_grade_dia=0` confirmam que o caso está fora da classificação de folga. O valor literal de `tipo_dia` permanece [nao verificado]. `x_2_resultado.txt:7`
+
+Admitindo a natureza de trabalho informada na pergunta, `simular_trabalhou` pode:
+
+- Retornar sem inversões nem novas batidas, se a grade já estiver perfeita. `app/ponto/services/veredito_celula.py:413-416`
+- Propor inversões autorizadas pela geometria dos marcos e eventuais preenchimentos. Somente aceita o candidato que produz dia perfeito. `app/ponto/services/veredito_celula.py:428-491`
+- Recusar se nenhum candidato tornar o dia coerente. `app/ponto/services/veredito_celula.py:485-489`
+
+O simulador usa `decidir_tipo_estrito`, que exige proximidade ao marco oposto e distância do marco próprio. A mera quantidade par não determina a inversão. `app/ponto/turnos.py:2490-2516`
+
+**Qual dessas três respostas ocorre concretamente em col502?** [nao verificado]. Faltam horários, marcos e a resposta do simulador.
+
+Há ainda uma incompatibilidade no aceite da obra. O aval determina alternância por ordem em folga, preserva o dia de trabalho e exige col502 como caso de aceite. Hoje esse caso não aparece na classe de folga medida. `app/docs/BACKLOG.md:1165`, `app/docs/PROMPTS.md:1666`, `x_2_resultado.txt:7`
+
+## 2. Script completo
+
+O roteiro conserva o universo, a classificação e o mecanismo de hipótese de x₁. Usa competências pelo corte da empresa, inclusive a virada do ano. Os minutos diários vêm de `minutos_realizados`, produzido pela autoridade `realizado_do_dia`. O mensal é recalculado em memória, inclusive quando ainda não existe fechamento gravado. `app/ponto/janelas.py:21-75`, `app/escala/utils.py:2230-2249`, `app/ponto/services/fechamento.py:654-682`
+
+A hipótese ordena conjuntamente os dias-alvo de cada colaborador nas três competências. Por isso, `rubricas_mes_conjunto` é a diferença mensal desse conjunto, repetida nas linhas dos respectivos dias. As quantidades são minutos de rubrica, conforme os eventos-horas da exportação. `app/folha/export.py:388-398,452-476,1156-1164`
+
+O script também identifica vetos observáveis por dia. A contagem exata de pessoas curáveis pelo contrato dependerá dessas respostas. A execução do roteiro permanece [nao verificado].
+
+```python
+import datetime as dt
+import json
+import logging
+import sys
+
+from collections import Counter, defaultdict
+from contextlib import contextmanager, redirect_stdout, redirect_stderr
+from copy import copy
+from decimal import Decimal
+from unittest.mock import patch
+
+from django.db import connection, transaction
+from django.utils import timezone
+
+from colaboradores.models import Colaborador
+from colaboradores.services.calendario import contexto_calendario
+from chamados.models import ChamadoColaborador
+from chamados.juizes import dia_do_fato, dia_da_pergunta_trancado
+from core.observ import engolidos
+from escala import utils as escala_utils
+from escala.models import CelulaDia
+from escala.alimentacao import vinculo_do_dia_carregado
+from folha.export import (
+    competencia_entregue,
+    competencia_fechada_para_celula,
+    eventos_do_fechamento_da_competencia,
+    _rubricas_map,
+)
+from ponto import turnos
+from ponto.catalogo.vereditos import datas_com_decisao_humana
+from ponto.janelas import (
+    janela_atual,
+    janela_fechamento,
+    competencia_fechada,
+    limites_das_batidas_da_apuracao,
+)
+from ponto.models import Batida
+from ponto.services.fechamento import recalcular_fechamento_mes
+from ponto.services.simular_dia import grade_dia
+from ponto.services.veredito_celula import (
+    ORIGENS_INTOCAVEIS,
+    _marcos_do_dia,
+    simular_trabalhou,
+)
+
+
+def medir():
+    comps = ((11, 2026), (12, 2026), (1, 2027))
+    um = dt.timedelta(days=1)
+    caso_id = 502
+    caso_dia = dt.date(2026, 10, 10)
+    caso_ref = 35892
+    saida = sys.stdout
+    contexto = {}
+    erros_log = Counter()
+    excecoes_internas = Counter()
+    pessoas = set()
+    pessoas_dia = set()
+    pessoas_mes = set()
+    pessoas_sem_veto = set()
+    dias_comp = Counter()
+    pessoas_comp = defaultdict(set)
+    n_dias = 0
+    agora = None
+
+    class Mudo:
+        def write(self, texto):
+            return len(texto)
+
+        def flush(self):
+            pass
+
+    class Coletor(logging.Handler):
+        def emit(self, registro):
+            if registro.exc_info and registro.exc_info[0]:
+                erros_log[registro.exc_info[0].__name__] += 1
+            elif registro.levelno >= logging.ERROR:
+                erros_log['ErroDeLogSemClasse'] += 1
+
+    def emitir(registro, **campos):
+        print(
+            json.dumps(
+                {'registro': registro, **campos},
+                ensure_ascii=False,
+                allow_nan=False,
+            ),
+            file=saida,
+            flush=True,
+        )
+
+    codigos_rastreados = {
+        recalcular_fechamento_mes.__code__,
+        escala_utils._marcar_isencao.__code__,
+        escala_utils._marcar_ausencias.__code__,
+    }
+
+    def trace_local(frame, evento, arg):
+        if evento == 'exception':
+            classe = arg[0]
+            if not issubclass(classe, (StopIteration, GeneratorExit)):
+                excecoes_internas[classe.__name__] += 1
+        return trace_local
+
+    def trace_global(frame, evento, arg):
+        if evento == 'call' and frame.f_code in codigos_rastreados:
+            frame.f_trace_lines = False
+            return trace_local
+        return None
+
+    def ler(etapa, funcao):
+        contexto['etapa'] = etapa
+        antes = (
+            engolidos()['total'],
+            sum(erros_log.values()),
+            sum(excecoes_internas.values()),
+        )
+
+        resposta = funcao()
+
+        depois = (
+            engolidos()['total'],
+            sum(erros_log.values()),
+            sum(excecoes_internas.values()),
+        )
+
+        if depois != antes or connection.needs_rollback:
+            raise RuntimeError('LeituraIndeterminada')
+
+        return resposta
+
+    def instante(dia):
+        return timezone.make_aware(
+            dt.datetime.combine(dia, dt.time.min)
+        )
+
+    def competencia(c, dia):
+        fim = janela_atual(dia, c.empresa)[1]
+        return fim.month, fim.year
+
+    def chave_comp(comp):
+        m, a = comp
+        return f'{a:04d}-{m:02d}'
+
+    def numero(valor):
+        if valor is None:
+            raise RuntimeError('MinutosIndeterminados')
+        v = Decimal(str(valor))
+        if not v.is_finite():
+            raise ValueError('NumeroInvalido')
+        return v.quantize(Decimal('0.0001'))
+
+    def minutos_horas(valor):
+        return numero(Decimal(str(valor)) * Decimal(60))
+
+    def montar(c, ini, fim):
+        carga = turnos.CargaDaJanela(
+            [c], ini, fim, dias_anteriores=1,
+        )
+        mapa = carga.dia_das_batidas(c, ate=agora)
+        historico = carga._batidas_lidas.get(agora, {}).get(c.pk, [])
+
+        if set(mapa) - {b.pk for b in historico}:
+            raise RuntimeError('MapaSemBatida')
+
+        marcas = sorted(
+            {
+                b.pk: b
+                for t in carga.turnos(c, ate=agora)
+                for b in t.batidas
+            }.values(),
+            key=lambda b: (b.timestamp, b.pk),
+        )
+
+        grade = escala_utils.grade_espelho_janela(
+            c, marcas, ini, fim, agora=agora, carga=carga,
+        )['dias']
+
+        if len(grade) != (fim - ini).days + 1:
+            raise RuntimeError('GradeIncompleta')
+
+        return mapa, historico, grade
+
+    def alvos(c, ini, fim, mapa, historico, grade):
+        humanas = datas_com_decisao_humana(
+            CelulaDia.objects.filter(
+                colaborador=c, data__range=(ini, fim),
+            )
+        )
+        grupos = defaultdict(list)
+
+        for b in historico:
+            d = mapa.get(b.pk)
+            if d is not None and competencia(c, d) in comps:
+                if not ini <= d <= fim:
+                    raise RuntimeError('DiaForaDaJanela')
+                grupos[d].append(b)
+
+        resultado = []
+
+        for d, bs in sorted(grupos.items()):
+            bs.sort(key=lambda b: (b.timestamp, b.pk))
+            dd = grade[(fim - d).days]
+
+            if not dd.get('tipo_dia'):
+                raise RuntimeError('NaturezaIndeterminada')
+
+            if dd['tipo_dia'] != 'folga' or d in humanas:
+                continue
+            if len(bs) % 2:
+                continue
+
+            tipos = ['E' if i % 2 == 0 else 'S'
+                     for i in range(len(bs))]
+            alteracoes = {
+                b.pk: (tipo, b.timestamp)
+                for b, tipo in zip(bs, tipos)
+                if b.tipo != tipo
+            }
+
+            if not alteracoes:
+                continue
+
+            resultado.append({
+                'dia': d,
+                'comp': competencia(c, d),
+                'bs': bs,
+                'tipos': tipos,
+                'alteracoes': alteracoes,
+            })
+
+        return resultado
+
+    def guardas(c, row):
+        d = row['dia']
+        bs = row['bs']
+
+        intocavel = any(
+            b.pk in row['alteracoes']
+            and (
+                b.origem in ORIGENS_INTOCAVEIS
+                or b.aprovada_por_id is not None
+            )
+            for b in bs
+        )
+
+        estados = {
+            'entregue': False,
+            'fechada': False,
+            'trancada': False,
+            'paga_pelo_corte': False,
+            'protecao_da_celula': False,
+            'vinculo_ausente': False,
+            'empresa_divergente': False,
+            'inversao_intocavel': intocavel,
+        }
+
+        datas = {d}
+        datas.update(timezone.localdate(b.timestamp) for b in bs)
+
+        for dia in sorted(datas):
+            empresas = {c.empresa_id: c.empresa}
+            v = vinculo_do_dia_carregado(c.pk, dia)
+
+            if v is None:
+                estados['vinculo_ausente'] = True
+            else:
+                empresa_h = v.posto.empresa
+                empresas[empresa_h.pk] = empresa_h
+                estados['empresa_divergente'] |= (
+                    empresa_h.pk != c.empresa_id
+                )
+
+            for eid, empresa in empresas.items():
+                cc = copy(c)
+                cc.empresa = empresa
+                m, a = competencia(cc, dia)
+
+                ts = timezone.make_aware(
+                    dt.datetime.combine(dia, dt.time(12))
+                )
+
+                estados['entregue'] |= bool(
+                    competencia_entregue(eid, m, a)
+                )
+                estados['fechada'] |= bool(
+                    competencia_fechada(cc, ts, data_turno=dia)
+                )
+                estados['trancada'] |= bool(
+                    dia_da_pergunta_trancado(
+                        colaborador=cc, dia=dia,
+                    )
+                )
+                estados['protecao_da_celula'] |= bool(
+                    competencia_fechada_para_celula(
+                        eid, m, a, c.pk,
+                    )
+                )
+                estados['paga_pelo_corte'] |= (
+                    (m, a) == (10, 2026) and eid in (2, 3, 4)
+                )
+
+        estados['sem_veto_medido'] = not any(estados.values())
+        return estados
+
+    @contextmanager
+    def hipotese(cid, alteracoes):
+        real = turnos.batidas_apuraveis
+        recebidas = set()
+        cargas_motor = defaultdict(set)
+        limites_motor = {}
+
+        def bap(colab, ini=None, fim=None, *, batidas=None):
+            resposta = real(colab, ini, fim, batidas=batidas)
+            carga_motor = (
+                getattr(colab, 'pk', colab) == cid
+                and (ini, fim) in limites_motor
+            )
+
+            def converter(b):
+                if b.pk not in alteracoes:
+                    return b
+
+                recebidas.add(b.pk)
+
+                if carga_motor:
+                    cargas_motor[limites_motor[ini, fim]].add(b.pk)
+
+                novo = alteracoes[b.pk][0]
+
+                # Preserva identidade quando o objeto ja foi retipado.
+                if b.tipo == novo:
+                    return b
+
+                copia = copy(b)
+                copia.tipo = novo
+                return copia
+
+            if batidas is not None:
+                return [converter(b) for b in resposta]
+
+            class Copiadas(resposta._iterable_class):
+                def __iter__(self):
+                    for b in super().__iter__():
+                        yield converter(b)
+
+            resposta._iterable_class = Copiadas
+            return resposta
+
+        with patch.object(turnos, 'batidas_apuraveis', bap):
+            yield recebidas, cargas_motor, limites_motor
+
+    def calcular(c, comp, mapa_rubricas):
+        m, a = comp
+        f = recalcular_fechamento_mes(
+            m, a,
+            colaborador_ids=[c.pk],
+            somente_leitura=True,
+            lavrar_dias_pagos=False,
+            calcular_devido=True,
+            retornar_objeto=True,
+            propagar_falha=True,
+            agora=agora,
+        ).get(c.pk)
+
+        if f is None:
+            raise RuntimeError('FechamentoSemResposta')
+
+        if any(
+            getattr(f, campo) is None
+            for campo in (
+                'minutos_previstos',
+                'minutos_realizados',
+                'minutos_abonados',
+            )
+        ):
+            raise RuntimeError('GradeMensalIndeterminada')
+
+        vetor = defaultdict(Decimal)
+
+        for evento, horas in eventos_do_fechamento_da_competencia(f):
+            if not horas:
+                continue
+
+            rub = mapa_rubricas.get(evento)
+            if rub is None or rub.tipo != 'horas':
+                raise RuntimeError('RubricaNaoMensuravel')
+
+            codigo = rub.codigo_fopag
+            if not codigo.isascii() or not codigo.isdigit():
+                raise RuntimeError('CodigoRubricaInvalido')
+
+            vetor[int(codigo)] += minutos_horas(horas)
+
+        return dict(vetor), minutos_horas(f.horas_trabalhadas)
+
+    def diferencas(atual, ordenado):
+        zero = Decimal(0)
+        return [
+            {
+                'codigo': k,
+                'min_atual': float(atual.get(k, zero)),
+                'min_ordenado': float(ordenado.get(k, zero)),
+                'delta_min': float(
+                    ordenado.get(k, zero) - atual.get(k, zero)
+                ),
+            }
+            for k in sorted(set(atual) | set(ordenado))
+            if atual.get(k, zero) != ordenado.get(k, zero)
+        ]
+
+    def medir_caso():
+        c = Colaborador.objects.select_related('empresa').get(pk=caso_id)
+        ch = ChamadoColaborador.objects.get(pk=caso_ref)
+
+        if (
+            ch.colaborador_id != caso_id
+            or dia_do_fato(ch, fortes=True) != caso_dia
+        ):
+            raise RuntimeError('ReferenciaDivergente')
+
+        ini, fim = janela_atual(caso_dia, c.empresa)
+        mapa, historico, grade = montar(c, ini, fim)
+        bs = sorted(
+            (b for b in historico if mapa.get(b.pk) == caso_dia),
+            key=lambda b: (b.timestamp, b.pk),
+        )
+
+        bs_isolada = list(
+            Batida.objects.filter(
+                colaborador=c,
+                timestamp__gte=instante(caso_dia),
+                timestamp__lt=instante(caso_dia + 2 * um),
+            ).order_by('timestamp', 'pk')
+        )
+        _, isolada = grade_dia(c, bs_isolada, caso_dia, agora=agora)
+
+        cal = contexto_calendario(
+            c,
+            {
+                'modo': 'custom',
+                'data_ini': caso_dia.isoformat(),
+                'data_fim': caso_dia.isoformat(),
+                'mes': str(caso_dia.month),
+                'ano': str(caso_dia.year),
+            },
+            agora=agora,
+            com_resolver_f1a=True,
+        )
+        dd = next(d for d in cal['dias'] if d['data'] == caso_dia)
+
+        _, marcos, pausas = _marcos_do_dia(c, caso_dia)
+        flips, novas, erro = simular_trabalhou(
+            c, caso_dia, marcos, pausas, agora=agora,
+        )
+
+        if erro:
+            resultado = 'recusa'
+        elif flips or novas:
+            resultado = 'propoe_alteracoes'
+        else:
+
+[truncado em 20000 de 34219 caracteres]
 
 ## 23/12 07:18 · sessao 740ed30c1a72 · - · - · origem=Ronald (tmux)
 
@@ -1893,97 +2433,4 @@ Morte dos mutantes [nao verificado].
 - Sintaxe AST conferida nos três arquivos alterados. Nenhuma outra alteração identificada na cópia.
 - Suite, RED executado e certificação pelo opus verificador [nao verificado]. [nao verificado]
 
-## 23/12 05:51 · sessao ee9aa69f241b · ORDEM-CADASTRO-CELULA · construtor · origem=Code
-
-RESUMO: bloqueia 3 | proximo: sessão adequar os selos fora do escopo, registrar o corte e executar RED-CERTO | onde: app/chamados/tests/test_e3_c8b_sem_banco.py:562
-
-## Construção entregue
-
-- Cadastro sem `carga_id`, com histórico e auditoria estrita. `app/folha/models.py:77`, `app/folha/migrations/0014_competenciapagaforadosistema.py:73`, `app/folha/admin.py:21`, `app/folha/services/competencia_paga.py:101`.
-- Espinha consulta K10 pela composição compartilhada. `app/chamados/services/vigia_fio.py:847`.
-- Cobrança individual, prévia e envio em massa consultam a mesma regra, com identificação dos excluídos e destino DP. `app/chamados/services/cobranca_folha.py:39`, `app/chamados/views_cobrar.py:36`, `app/templates/chamados/painel_gestao.html:69`.
-- Carga automática consulta K10 em lote. `app/chamados/services/tarefa_do_dia.py:625`.
-- Marco visual `paga` consulta K10, com evidência independente de holerite publicado para F1. `app/ponto/services/fechamento.py:1905`, `app/ponto/management/commands/materializar_turnos.py:43`.
-- C11 reutiliza o julgamento da competência anterior. `app/escala/services/cadastro_realidade.py:648`.
-- K10 registrado como `competencia_ja_paga`. `app/core/juizes.py:365`.
-- Testes exclusivos da carga retirados. Os dois testes de normalização foram restaurados byte a byte para `9298e0799`. `app/folha/tests/test_competencia_ja_paga.py:408`, `app/folha/tests/test_chokepoint_folha_gate.py:91`, `app/ponto/tests/test_cadastro_futuro_c5.py:71`, `app/ponto/tests/test_reverter_exportada_sem_banco.py:1`.
-
-## RED caso a caso
-
-Bases indicadas correspondem ao RED esperado por leitura. A execução e o motivo efetivo de cada RED permanecem **[nao verificado]**.
-
-| Caso | Base esperada | Linha da asserção |
-|---|---|---|
-| R1 | 9298 | `app/folha/tests/test_competencia_ja_paga.py:151` |
-| R2 | 9298 | `app/folha/tests/test_competencia_ja_paga.py:159` |
-| R3 | 9298 | `app/folha/tests/test_competencia_ja_paga.py:174` |
-| R4 | 9298 | `app/folha/tests/test_competencia_ja_paga.py:190` |
-| R5a, R5b, R5c | 9298 | `app/folha/tests/test_competencia_paga_lote2.py:63`, casos independentes em 73, 76 e 79 |
-| R6 | 9298 | `app/folha/tests/test_consumidores_competencia_paga.py:136`, isolado em 646 |
-| R7a | 9298 e BASE | `app/folha/tests/test_consumidores_competencia_paga.py:657` |
-| R7b | 9298 e BASE | `app/folha/tests/test_consumidores_competencia_paga.py:670` |
-| R7c | 9298 e BASE | `app/folha/tests/test_consumidores_competencia_paga.py:685` |
-| R8 | 9298 e BASE | `app/folha/tests/test_consumidores_competencia_paga.py:698`, 707 e 757 |
-| R9a | 9298 e BASE | `app/folha/tests/test_consumidores_competencia_paga.py:717` |
-| R9b | 9298 e BASE | `app/folha/tests/test_consumidores_competencia_paga.py:726` |
-| R10 | 9298 e BASE | `app/folha/tests/test_consumidores_competencia_paga.py:741` |
-| R11a | 9298 | `app/folha/tests/test_consumidores_competencia_paga.py:154` |
-| R11b | 9298 | `app/folha/tests/test_consumidores_competencia_paga.py:170` |
-| R12a | 9298 | `app/folha/tests/test_consumidores_competencia_paga.py:193` |
-| R12b | 9298 | `app/folha/tests/test_consumidores_competencia_paga.py:203` |
-| R12c | 9298 | `app/folha/tests/test_consumidores_competencia_paga.py:213` |
-| R13 | 9298 | `app/folha/tests/test_consumidores_competencia_paga.py:279` |
-| R14 | 9298 | `app/folha/tests/test_consumidores_competencia_paga.py:312` |
-| R15a | 9298; BASE pela consulta duplicada | `app/folha/tests/test_consumidores_competencia_paga.py:389`, 393 |
-| R15b | 9298 | `app/folha/tests/test_consumidores_competencia_paga.py:353` |
-| R16a | 9298 e BASE | `app/ponto/tests/test_marco_da_competencia.py:76` |
-| R16b | 9298 e BASE | `app/ponto/tests/test_marco_da_competencia.py:105` |
-| R17 | 9298 | `app/folha/tests/test_consumidores_competencia_paga.py:600` |
-
-A preparação usa POST pela tela e tolera sua ausência no RED. `app/folha/tests/test_competencia_ja_paga.py:28`. Os casos isolados da espinha usam dublê do K10 com K6 real. `app/folha/tests/test_consumidores_competencia_paga.py:63`.
-
-## Mutantes para o Code
-
-| Arquivo e trecho a mutar | Caso que deve matar |
-|---|---|
-| `app/folha/admin.py:12`, retirar registro no admin | R1 |
-| `app/folha/services/competencia_paga.py:67`, ignorar marca ativa | R2, R6, R16, R17 |
-| `app/folha/services/competencia_paga.py:53`, aceitar marca inativa ou perder dimensão da tripla | R2, R3 |
-| `app/folha/services/competencia_paga.py:114`, duplicar marca ativa; `:139`, apagar histórico | R3 |
-| `app/folha/services/competencia_paga.py:100`, retirar atomicidade; `:119`, retirar auditoria estrita | Controle em `app/folha/tests/test_competencia_ja_paga.py:391` |
-| `app/folha/export.py:732`, retornar apenas K6 | R5a–c |
-| `app/ponto/management/commands/gerar_celulas.py:174`, retirar marcas da enumeração | R4 |
-| `app/chamados/views_cobrar.py:36`, retirar filtro individual; `:104`, retirar filtro comum | R7a–c |
-| `app/chamados/services/cobranca_folha.py:56`, retirar identificação ou destino | R7a–c |
-| `app/chamados/services/vigia_fio.py:865`, voltar ao K6 exclusivo | R8, R9a–b |
-| `app/chamados/services/tarefa_do_dia.py:628`, voltar ao lote exclusivo de TXT | R10 |
-| `app/ponto/services/he_pendente_lavrado.py:344`, aceitar anterior paga; `app/ponto/services/gestao_he.py:479`, aceitar corrente paga | R11a–b |
-| `app/ponto/services/ponta_pequena.py:62`, ignorar pagamento; `app/ponto/portas/he.py:396`, retirar veto automático | R12a–c, R13 |
-| `app/ponto/management/commands/marcar_abandono_provisorio.py:100`, retirar veto adicional | R14 |
-| `app/escala/services/cadastro_realidade.py:648`, ignorar paga ou consultar novamente a anterior | R15a |
-| `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:101`, substituir K10 por K6 | R15b |
-| `app/ponto/services/fechamento.py:1928`, derivar `paga` do holerite | R16a–b |
-| `app/ponto/management/commands/materializar_turnos.py:43`, retirar motivo de pagamento externo | R17 |
-| `app/ponto/services/fechamento.py:1949`, incluir marca externa na guarda | Controle da 10 em `app/folha/tests/test_competencia_paga_lote2.py:113` |
-
-Morte efetiva dos mutantes **[nao verificado]**.
-
-## Bloqueios fora dos arquivos autorizados
-
-1. Registro literal em `app/docs/CORTES.md` pela sessão, conforme autorização em `app/docs/PROMPTS.md:2328`. O selo exige essa inscrição. `bin/tests/test_juiz_novo_tem_corte.sh:41`.
-2. Adequação dos dublês antigos à origem K10, incluindo o selo de contagem de consultas em `app/chamados/tests/test_e3_c8b_sem_banco.py:562`. Também requerem conferência `app/chamados/tests/test_e4_backfill_porta_c3.py:198`, `app/chamados/tests/test_e1_v15d.py:126`, `app/chamados/tests/test_e1_v13d_exportada_fora.py:57` e `app/chamados/tests/test_o261e_f1_porta_encerramento.py:116`.
-3. Fixtures de cobrança individual sem data que esperam envio. Precisam receber dia conhecido em competência aberta. `app/chamados/tests/test_e5_cobrar.py:19`, `app/chamados/tests/test_aceite_cobranca.py:23`, `app/chamados/tests/test_cobranca_persiste_na_lista.py:38`.
-
-Os demais dublês de K6 encontrados em testes de fronteira também precisam ser conferidos pela sessão. `app/chamados/tests/test_e1_entradas.py:275`, `app/chamados/tests/test_e1_c2_grupo_vetado_inteiro.py:61`, `app/chamados/tests/test_migrar_data_evento_dia_do_turno.py:201`, `app/chamados/tests/test_e4c_f5_instante_c1.py:153`, `app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:332`.
-
-## Verificação e saldo
-
-- Sintaxe Python compilada em memória e `git diff --check` concluídos. Os dois arquivos restaurados tiveram igualdade de bytes conferida.
-- Suite, RED efetivo, mutantes e sombra **[nao verificado]**. [nao verificado]
-- **CASO-DE-ORIGEM:** E2, E3 e E4, 10/2026. Dos 499 chamados em cobrança fornecidos, resultado exigido após as três marcas é zero em cobrança, com destino identificável e gravado preservado. Medida real e desfazimento na sombra **[nao verificado]**.
-
-LEI-AKITA: origem=app/folha/services/competencia_paga.py:23 + app/chamados/services/vigia_fio.py:847, testemunha=marca ativa ou TXT vigente, RED=app/folha/tests/test_consumidores_competencia_paga.py:646, quem-mais-le=seção 2 de x_1, juizes novos=competencia_ja_paga (app/docs/PROMPTS.md:2328), padrao=Single Source of Truth.
-
-Perguntas de lei: 0.
-
-_6705 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6706 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
