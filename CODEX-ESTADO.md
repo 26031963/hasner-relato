@@ -1,7 +1,62 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 08:55** · publicado em **23/12/2026 08:54** (UTC-3)
+> Ultima resposta processada: **23/12/2026 08:57** · publicado em **23/12/2026 08:56** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 08:57 · sessao 745bb6fcf838 · O121 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code certificar B1 e verificador avaliar D-2 | onde: app/colaboradores/services/calendario.py:733
+
+**B1 corrigido.** As duas leituras de justificativas compartilham o tratamento de exceção existente. `app/escala/utils.py:1323-1331`.
+
+**RED-CERTO**
+
+- BASE: `FAILED (failures=1)` por asserção, na falha da leitura com carga. `app/ponto/tests/test_resolver_f1a.py:112`.
+- Cópia: `Ran 45 tests — OK`, incluindo o controle da justificativa aprovada. `app/ponto/tests/test_resolver_f1a.py:63-113`.
+- Mutante: `FAILED (failures=1)`, pela mesma asserção. `app/ponto/tests/test_resolver_f1a.py:112`.
+- Ruff: [nao verificado]. Módulo indisponível nesta máquina.
+
+**D-2 — achado fora do arquivo autorizado.** A foto histórica de folgas passou a ser carregada antes do `try` do calendário. No caso sem vínculo ativo, mas com vínculo histórico, a leitura anteriormente ocorria dentro de `fatos_do_periodo`. Uma falha pode escapar sem o registro previsto pelo tratamento original, que já propagava a exceção. `app/colaboradores/services/calendario.py:733,753,759-763`, `app/ponto/precedencia.py:380-397`. Incidência real [nao verificado]. PAREI nesse achado conforme D-2.
+
+LEI-AKITA: origem=app/escala/utils.py:1323, testemunha=app/ponto/turnos.py:3443, RED=app/ponto/tests/test_resolver_f1a.py:63, quem-mais-le=app/escala/utils.py:856,1104,2038, juizes novos=0, padrao=Identity Map
+
+CASO-DE-ORIGEM: col926, comp 12/2026 → abertura abaixo de 3 s com as mesmas ofertas [nao verificado].
+
+**Mutante M1**
+
+Recoloca a leitura pela carga fora do tratamento. Morto por `ResolverJustificativaGradeTest.test_RED_justificativa_com_carga_tem_a_mesma_grade_inclusive_na_falha`, pela asserção da linha 112. Aplicabilidade conferida com `git apply --check`.
+
+```diff
+diff --git a/app/escala/utils.py b/app/escala/utils.py
+--- a/app/escala/utils.py
++++ b/app/escala/utils.py
+@@ -1320,15 +1320,17 @@ def _marcar_ausencias(colab, dias_out, ref, dias, deslocamentos=None, direcoes_d
+                         _parte(a, parciais=parciais), linha[0] if linha else None)
+     # Justificativa aprovada (esqueci_saida etc) ABONA o dia: limpa o furo
+     # (missing/orfa) sem mudar o tipo_dia. Marco o dia como justificado.
+-    try:
+-        if carga is None:
++    if carga is not None:
++        just_dias = carga.justificativas_aprovadas(colab)
++    else:
++        just_dias = set()
++        try:
+             from ponto.models import Justificativa
+             jq = Justificativa.objects.filter(colaborador=colab, status='aprovada',
+                                               data_turno__gte=ini, data_turno__lte=ref)
+-        just_dias = (set(jq.values_list('data_turno', flat=True)) if carga is None
+-                     else carga.justificativas_aprovadas(colab))
+-    except Exception:
+-        just_dias = set()
++            just_dias = set(jq.values_list('data_turno', flat=True))
++        except Exception:
++            just_dias = set()
+     if not cobertura and not just_dias:
+         return
+     for i, dia in enumerate(dias_out):
+```
+
+Certificação pelo Code e opus verificador pendente [nao verificado].
 
 ## 23/12 08:55 · sessao 17f5f54ae580 · ORDEM-CADASTRO-CELULA · verificador · origem=Code
 
@@ -1900,20 +1955,4 @@ Abaixo de dez pessoas e sem dinheiro exportado errado, lista ao DP e fecha. `CLA
 
 Identidade Git da cópia [nao verificado].
 
-## 23/12 08:32 · sessao ec692ca15c48 · - · - · origem=Ronald (tmux)
-
-| Item | Existe e efeito | Saída e dependência |
-|---|---|---|
-| Piso 60 na lista | Sim. DP/tela, sem escrita financeira direta. `relatorios/pendencias.py:138–168` | Lista ao DP, conforme escopo deliberado em `RELATO.md:9400`. |
-| Recusa no ajuste automático | Sim. Interrompe comando manual após ajustes anteriores; atomicidade por vínculo. `ajustar_escalas_auto.py:93–100`, `escala_auto_executor.py:101–114` | Lista DRY ao DP. Derivação e regeneração de células. |
-| Cópia perde flag | Sim. Pode alterar dinheiro futuro. `cadastro_tipo.py:391–413`, `models.py:107`, `LEIS.md:79–80` | Preservar flag na origem; entrada do juiz `juiz_batida.py:438`. |
-| ERROR como prova | Causas específicas [nao verificado]. | RED pela regra, `CLAUDE.md:169–176`. |
-| Smoke com teto de 1 s | Sim, somente teste. `test_smoke_feriado_chromium_encerramento.py:78,145` | Nada. Risco já registrado e aceito em `RELATO.md:8623–8627`. | [nao verificado]
-
-Pessoas efetivamente atingidas pelos cinco itens [nao verificado].
-
-A cópia pode ser corrigida na mesma porta do aviso x₂. RED preserva `True` e `False`, incluindo intervalo inferior a 60 com flag `True`. Mutante omite a flag e restaura o defeito. A decisão registrada para x₂ é **aviso sem impedir salvar** (`RELATO.md:15305`).
-
-Nenhuma pergunta de lei demonstrada. O piso está em `models.py:6–20`, a flag em `LEIS.md:79–80`.
-
-_6759 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6760 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
