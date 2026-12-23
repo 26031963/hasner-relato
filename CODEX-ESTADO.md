@@ -1,7 +1,140 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 22:58** · publicado em **22/12/2026 22:58** (UTC-3)
+> Ultima resposta processada: **22/12/2026 23:00** · publicado em **22/12/2026 22:59** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 23:00 · sessao f1776c23bed2 · - · - · origem=Ronald (tmux)
+
+### B. Saídas do wrapper
+
+Referências de linha desta tabela: `bin/codex_pergunta.sh`. C = construtor. L = leitura, censo, verificador e sonda. O bruto é ausente até existir retorno observável do executor.
+
+| Saída | Linhas | Bruto → entregue | Motivo atual | Fase |
+|---|---|---|---|---|
+| Argumentos, pergunta, repo, nomes reservados, hash, obra e papel inválidos | 118–148 | — → 2 | nenhum | Antes da validação |
+| Encadeamento, teto, timeout, sonda, anexos ou fronteira final inválidos | 150–191 | — → 2 | nenhum | Antes da vaga, antes dos traps |
+| Saídas fora da raiz, pasta ou sidecar inválidos em L | 234–257 | — → 2 | nenhum marcador | Antes da vaga |
+| Flags incompatíveis, obra, configuração, cadeia, worktree, censo, provisão ou titular inválidos | 608–624,628–644,700–768 | — → 2 | `PRE_CHECK` | Antes da vaga |
+| Pausa | 626,747,749 | — → 75 | `PAUSADO` | Antes da vaga |
+| Meta ocupada | 747 | — → 75 | `META_OCUPADA` | Antes da vaga |
+| WT já admitida | 761 | — → 2 | `MESMA_WT` | Antes da vaga |
+| Vaga indisponível | 762 | — → 75 | `SEM_VAGA` | Antes da vaga |
+| N+1, após concessão kernel | 770 | — → 75 | `SEM_VAGA` | Após vaga |
+| Portão de janela/health/legado | 771–795 | — → 2 | `PORTAO` | Após vaga |
+| Base velha/inventário inicial sujo | 796–801 | — → 2 | `PRE_CHECK` | Após vaga |
+| Projeção da vaga ou `vagas.log` não publicado | 808,810 | — → 3 | `FALHA_TRILHA` | Após vaga | [nao verificado]
+| Diretório e trilha do LOGD inválidos | 834–854 | — → 2 | C `PRE_CHECK`, L nenhum | C após vaga |
+| Temporários, cópia e cabeçalho não produzidos | 917,931–936,956 | — → 3 | C `FALHA_OPERACIONAL`, L nenhum | Antes do executor |
+| Pasta CLAUDE.md/linha ini | 922,926 | — → 3 | C `FALHA_TRILHA`, L nenhum | Antes do executor |
+| Lista de nomes, envelope ou raspagem recusados | 942,946,951 | — → 4 | C `FALHA_EXECUCAO`, L diagnóstico humano literal | Antes do executor |
+| Trava gate/slot quebrada ou CPUSET inválido | 987–1000,1008,1018,1025,1029,1033,1091 | — → C 2/L 3 | C `PRE_CHECK`, L nenhum | Antes do executor |
+| Espera gate/slot vencida | 1006 | — → 75 | `ESPERA_SLOT` | Após vaga |
+| Pausa esperando gate/slot/resposta | 1010,1026,1055 | — → 75 | `PAUSADO` | Após vaga |
+| Trava resposta não abre/ocupada | 1047–1059 | — → 3 | C `FALHA_OPERACIONAL`, L nenhum | Antes do executor |
+| JSONL inválido/não abre | 1067–1073 | — → 2 | C `PRE_CHECK`, L nenhum | Antes do executor |
+| Sinais velhos/ID antigo não removidos | 1077,1082 | — → 3 | C `FALHA_TRILHA`/`FALHA_OPERACIONAL`, L nenhum | Antes do executor |
+| Meta na autorização | 1097–1101 | — → 2/75 | `PRE_CHECK`, `PAUSADO`, `META_OCUPADA` | Após vaga |
+| N, titular, lease, WT ou insumo mudaram | 1103–1118 | — → 2 | `REVALIDACAO` | Após vaga |
+| Publicação do iniciou falhou | 1119 | — → 3 | `FALHA_TRILHA` | Após vaga |
+| Cadeia não pronta | 1128,1132,1134 | — → 2 | `PRE_CHECK` | Após vaga |
+| CLAUDE.md/argv temporário | 1138,1142 | — → 3 | `FALHA_OPERACIONAL` | Após vaga |
+| Pipe GO quebrado | 1152 | — → 3 | `LEASE_PERDIDA` | Partida não comprovada |
+| Titular não devolve RC | 1153–1155 | — → 1 sintético, sujeito aos demais juízos | `FALHA_EXECUCAO` se chegar à normalização | Executor |
+| Promoção/inventário/recusa não gravados | 1164–1176,1187–1194,1201,1222 | Qualquer → 3 | C `FALHA_TRILHA`, L nenhum | Após executor |
+| Lease perdida | 1205–1207,1221 | Qualquer → 3 | `LEASE_PERDIDA` | Após executor |
+| Inventário recusado | 1208–1214,1221 | Qualquer → 3 | `INVENTARIO` | Após executor |
+| Limite reconhecido | 1223–1232 | ≠0,≠124 → 75 | `LIMITE` também explícito em stderr dos quatro outros papéis | Após executor |
+| Escrita de `limite.log` falha | 1228–1229 | ≠0,≠124 → 3 | C `FALHA_TRILHA`, L nenhum | Após executor |
+| RC bruto 2/75 sem limite | 1237–1239 | 2/75 → 1 C, inalterado L | C `FALHA_EXECUCAO`, L nenhum | Após executor |
+| Timeout | 1240,1158–1160 | 124 → 124 | C `TIMEOUT`, L nenhum | Executor |
+| Outros RCs vermelhos | 1241 | bruto → bruto | C `FALHA_EXECUCAO`, L nenhum | Após executor |
+| RC zero sem resposta/ID de chamada | 1250–1257 | 0 → 3 | C `FALHA_TRILHA`, L nenhum | Após executor |
+| Encadeia não armou | 1262–1266 | 0 → 0 | Aviso `--encadeia NAO armou`, C `OK` | Após executor |
+| Sucesso | 1268–1269 | 0 → 0 | C `OK`, L nenhum | Após executor |
+| TERM/INT/HUP C | 548–552,561–567 | observado se disponível → 143/130/129 | `SINAL` | Desde trap C |
+| Sinal anterior ao trap C ou papel L | 111,548–552,892,1158 | [nao verificado] | nenhum marcador próprio | Qualquer fase |
+| KILL wrapper | 548–552,607,892 | RC bruto ausente ou desconhecido, observador externo pode colher 137 | nenhum | Qualquer fase |
+| Fecho da vaga falha | 574,584,602,605 | anterior 0 → 3 | `FALHA_TRILHA` | EXIT C |
+| Vida titular perdida no fecho | 582–583 | GO=1 e anterior <128 → 3 | `LEASE_PERDIDA` | EXIT C |
+| .rc não abre, linha fim ou .rc não gravados | 868–883 | qualquer anterior → 3 | C `FALHA_TRILHA`, L nenhum | EXIT |
+
+A linha 534 é o emissor de `CODEX_RESULTADO`, invocado pelos traps 606 e 889. A exceção é opção `--construtor` passada a outro papel, que entra no trap inicial por 541 e recusa em 608. O décimo campo de `chamadas.log` é opcional e exclusivo do construtor. O motivo pode mudar depois de escrevê-lo, se a publicação do `.rc` falhar. (`bin/codex_pergunta.sh:528–535,541,606–608,873–883,889`)
+
+### C. Escrita e recuperação
+
+- Instalar fecho antes de qualquer recusa. Abrir o registro ordinário após obter identidade e declaração seguras, antes de qualquer espera. A mesma rotina de abertura/fecho deve alcançar as recusas iniciais, inclusive quando obra/papel são ausentes ou inválidos, declarando ausência explícita com valores seguros. O RC bruto permanece ausente. (`bin/codex_pergunta.sh:118–191,257,607,745–749`; `bin/registro_job.py:259–269,386–399`)
+- O campo `decisao` já aceita os motivos literais do wrapper. Sua validação é rótulo alfanumérico com `_`, `.`, `-`, de 1 a 160 caracteres. Não introduzir conceitos de política no núcleo. A causa é escolhida pela porta, com referência de evidência. (`bin/registro_job.py:232–250,312–323,402–406,853–857`)
+- `verde` quando RC entregue zero. Indisponibilidade, limite reconhecido, lease perdida, pausa preservando vez, portão, trava e falha operacional comprovada são `AMBIENTE`. Recusa de inventário por alteração proibida comprovada é `CODIGO`. Inventário quebrado e `PRE_CHECK`/`REVALIDACAO` exigem a subcausa comprovada. Sinal sem origem, morte sem testemunha e falha genérica são `SEM CAUSA`. `SUPERADO` exige decisão de substituição comprovada. Nenhum ramo atual declara essa decisão. (`bin/codex_pergunta.sh:523–531,626,771–801,1103–1119,1205–1242`)
+- RC 124 sozinho permite preservar o motivo literal emitido hoje, mas não demonstra se timeout venceu ou se o comando devolveu aquele inteiro. (`bin/codex_pergunta.sh:1145,1158,1240`)
+- Capturar o bruto em 1153–1160. Nunca interpretar o 1 sintético de 1155 como RC observado. Fechar depois dos juízos, das mutações de RC nos traps, da limpeza de `.id` e da devolução dos recursos. Usar o mesmo RC/motivo final de `CODEX_RESULTADO`. (`bin/codex_pergunta.sh:605–607,860–890,1153–1160`)
+- Reusar prazo e falha tolerada existentes, sem contaminar saída legada. A reserva+fecho síncronos podem somar tempo mesmo com o teto existente de 1,8 s por operação. Nenhuma espera do registro deve consumir prazo de gate, slot, resposta ou executor, nem prolongar posse de recurso. Falha total de armazenamento implica cobertura incompleta. (`bin/registro_job.py:46–64,386–423,907–910`; `bin/codex_pergunta.sh:151–160,1001–1006`)
+- A raiz deve ser a origem canônica do script, fornecida explicitamente ao registro. O Stop exige o wrapper da própria raiz. `REGISTRO_JOB_RAIZ` herdado, repo de vaga e WT de trabalho não podem deslocar a testemunha. (`bin/codex_pergunta.sh:113–114,134–139,232–257,731–732,914,1149,1159`; `bin/registro_job.py:67–74,817,867`; `bin/hook_stop_fila1.py:881`)
+- Proteger o namespace `logs/registro_jobs`, incluindo resposta, LOGD e aliases, para impedir colisão com o escritor do registro. A reserva atual cria pais ausentes, portanto deve preservar a recusa por `logs/` ausente do wrapper. (`bin/registro_job.py:73–74,276–278`; `bin/codex_pergunta.sh:234,238–254,834–854`)
+- O Python isolado precisa importar `colher_rc` pelo bin canônico do próprio módulo. A publicação depende desse import tardio e de módulos locais transitivos. (`bin/registro_job.py:226–229`; `bin/colher_rc.py:15–16`)
+- A cópia admite `R==WT`, pois confere WT contra VIVOR. O registrador tem de fixar seu código e dependências antes de autorizar o executor, evitando recarregar um módulo que o construtor acabou de poder editar. (`bin/codex_pergunta.sh:700–722,1139–1149`)
+- Filhos recebem ambiente através da execução direta ou do titular. Construção passa somente descritores da lease pelo titular. Outros papéis fecham descritores das trilhas na chamada, mantendo os locks. Isolar ID de escrita, raiz, descritores, canal e aviso do registro. A autoridade por ancestralidade não constitui isolamento contra um descendente. (`bin/codex_admissao.py:294–296`; `bin/codex_pergunta.sh:1145–1159`; `bin/registro_job.py:111–119,294–296`)
+- `abre_porta` marca `rodando` com PID da própria porta antes das esperas. O padrão `externo=True` impede recuperar um rodando morto. Mesmo `externo=False` exige grupo morto e o wrapper pode pertencer ao grupo do shell. A menor extensão é declarar objetivamente o processo local supervisionado para permitir recuperar seu término pela identidade, independentemente da vida de recursos ou grupo alheio. Ausência de testemunha do RC gera `SEM CAUSA`, com RCs desconhecidos. (`bin/registro_job.py:122–142,353–399`)
+- `executa` preserva ID de pai em env quando reserva funciona. O filho deve ter seu ID nativo próprio e validar o vínculo na mesma raiz. A unidade da medida é uma tentativa, sem dupla contagem de supervisor e tentativa nativa idêntica. A passagem de ACORDA existe na cópia e remove o ID antes do `lanca.sh`, portanto o vínculo automático não existe. Não inventar elo. (`bin/registro_job.py:259–269,584–700,789–808`; `bin/acorda.py:239–247,266–307`)
+- A cobertura atual marca todo `LANCADO` da ACORDA como descoberto e até uma correspondência de `vagas.log` como indeterminada. A medida tem de deixar explícitos esses estados e distinguir os tipos. (`bin/registro_job.py:742–766,789–809`)
+
+O anexo x_3 afirma retirada do registro da passagem ACORDA em outro diff, mas o x_5 fornecido nesta conversa trata apenas de E1 da sombra. Retirada dessa passagem [nao verificado].
+
+Nenhum arquivo alterado. Nenhum teste executado. [nao verificado]
+
+## 22/12 22:58 · sessao a0d99a963675 · ESMERIL-DA-FABRICA · verificador · origem=Code
+
+RESUMO: verde | proximo: seguir o aval, respeitada a precedencia vigente | onde: app/docs/CORTES.md:1328
+
+1. **PROVA-POR-ENTRADA — confere.** O item (6) determinava “Verde: verificador, inteira, opus final, pouso e etapa 2 do runner” (`app/docs/CORTES.md:973`). O novo aval emenda expressamente o início da etapa 2 e preserva a ordem de pouso (`:1328`). A exigência geral de “pre-requisito pousado” (`.claude/skills/fila-e-dossie/SKILL.md:17`) fica excepcionada nesse ponto. Os demais itens do PROVA-POR-ENTRADA permanecem compatíveis (`app/docs/CORTES.md:968-977`).
+
+2. **ESMERIL-ANDA — confere.** O corte diz “segura-se so o pouso” e, no item (3), “proibido tocar o wrapper, o disjuntor ou o bin/ vivo; a troca so com aval meu” (`app/docs/CORTES.md:785`). A construção em cópia própria, a autorização posterior para gravar no registro e o pouso separado são compatíveis com esses limites (`:803`, `:1330-1334`).
+
+3. **RUNNER-REGISTRO-DO-JOB — confere.**
+
+   - Autorização literal: “Os lancadores de hoje (wrapper do Codex, suite, volta, ACORDA) passam a gravar nele” (`app/docs/CORTES.md:803`).
+   - A ampliação da exceção à moratória é expressa no item (4) do novo corte Ronald (`:1332`). A autoridade do texto decorre do `CLAUDE.md:214-216`, “`corte Ronald` (decisao do proprio Ronald) ou `!` dele, que valem como ordem nos seus limites”.
+   - “O nucleo e burro: nao sabe o que e petrea, cota, vaga, obra, ordem nem B3” (`app/docs/CORTES.md:803`). Registrar o motivo textual já decidido pelo wrapper preserva essa regra.
+   - Os proibidos relativos à política, fluxo, ordem dos jobs, peça velha e rito da pétrea permanecem aplicáveis (`:803`, `:1334`). A conformidade da implementação futura é [nao verificado].
+
+4. **Os três cortes do runner convivem com o aval.**
+
+   - ORQUESTRADOR: “comecar antes do registro do job pousar” é proibido (`app/docs/CORTES.md:812`). O item (5) preserva isso (`:1333`).
+   - QUADRO-VIVO: “reescrito inteiro a cada colheita de job da propria obra OU da obra que a trava”, pela sessão, sem instrumento (`:897`). A obrigação continua durante a fatia b.
+   - FECHA-CONTRATO: “E1 nao curado por inteiro, cura entra na volta da a16c; ordem a16c, fatia b, orquestrador” (`:1315`). Os itens (2), (3) e (5) reproduzem essa dependência (`:1330-1333`).
+
+5. **CLÁUSULA PÉTREA — confere.** O wrapper e o hook pertencem à `FECHADA`; os selos que nomeiam seus integrantes também (`bin/codex_pergunta.sh:345-358`). O `CLAUDE.md:348-354` determina “em obra de petrea ABERTA DEPOIS do 0950, o Codex constroi” e “todo diff que toca a petrea e MAO UNICA, com opus final completo e `APROVA-DIFF` antes do merge”. O item (2) descreve corretamente o rito. A ressalva dos selos exclusivamente residuais continua valendo.
+
+   A ESMERIL-DA-FABRICA aparece como programa em 13/12 (`app/docs/PROMPTS.md:3906`), e a fatia do registro consta explicitamente como “ABERTA 18/12” (`app/docs/BACKLOG.md:3015`). Portanto, a fatia b está sob o rito posterior ao 0950. O instante exato da abertura do programa é [nao verificado].
+
+6. **Dossiê, entrada, suíte e contagem — confere, observadas as condições cumulativas.** [nao verificado]
+
+   - Dossiê, censo e contrato prévios são obrigatórios: “PROIBIDO [...] construir sem dossie” e “CONTRATO de 5 linhas no RELATO” (`.claude/skills/fila-e-dossie/SKILL.md:20-36`).
+   - O teto de duas voltas atende ao APETITE: “toda obra nasce com o teto escrito no contrato” (`CLAUDE.md:277-282`).
+   - A inteira verde antes do opus final permanece obrigatória (`.claude/skills/cura-e-selos/SKILL.md:50-51`). “UM run por vez no juliani_db_test” permanece vigente (`CLAUDE.md:146-148`).
+   - B3 conta chamadas de verificador julgadas procedentes (`.claude/skills/cura-e-selos/SKILL.md:47-48`; `bin/disjuntor.py:151-152,1701-1709`). LACO-SUITE dispara quando “os mesmos testes falharem na suite inteira em duas voltas seguidas” (`CLAUDE.md:217-220`). O código distingue teto de selo comprovado, `rc=71`, de vermelho, `rc=1` (`bin/suite_impacto_host.sh:57-62`). Excluir infra do teto de voltas de código é compatível com essas contagens. Os limites operacionais de repetição da bateria continuam aplicáveis (`app/docs/PROMPTS.md:4193`).
+
+7. **CODEX-SO-CONSTROI-V2 — confere.** O corte preserva no Codex “tudo o que alimenta portao”, inclusive “o censo, cuja espera o hook prova pelo processo do wrapper” (`app/docs/CORTES.md:1095`). A skill estabelece “Dossie = Codex leitura/censo” (`.claude/skills/fila-e-dossie/SKILL.md:34`). O hook aceita expressamente `CODEX_PAPEL=censo` e `CODEX_PAPEL=leitura` (`bin/hook_stop_fila1.py:863`), e o disjuntor julga o censo pelo conteúdo dos briefs (`bin/disjuntor.py:3203-3228`). O dossiê e contrato pedidos no item (1) alimentam esse rito. Cabe no corte vigente sem precisar de exceção adicional.
+
+8. **Ordem viva — confere.** A ORDEM-VIVA-1912-1012 estabelece a cadeia SELOS-LENTOS → B3-SOLTA → ESMERIL (`app/docs/CORTES.md:877`). B3-SOLTA consta encerrada (`app/docs/BACKLOG.md:1203`). O TXT-ECONOMIA-V2 preserva “prioridade absoluta no tempo 2” da SELOS-LENTOS (`app/docs/PROMPTS.md:4193`), posteriormente emendado para FABRICA e PRODUTO juntas, uma vaga cada (`:4199`). O novo aval mantém a precedência e exige terminar os pousos encadeados (`app/docs/CORTES.md:1329`). Disponibilidade efetiva de vagas e baterias [nao verificado].
+
+9. **Consistência interna e referências.** O anexo corresponde ao corte registrado (`app/docs/CORTES.md:1327-1340`), também indexado em `app/docs/LEIS.md:633`. A numeração das etapas confere: “1 registro do job (fatia a); 2 registro na petrea (fatia b); 3 orquestrador” (`app/docs/CORTES.md:833`). O hash `1dd5b7446` coincide com o registrado em `:1316` e `app/docs/RELATO.md:1112-1113`. Seu conteúdo integral, os recibos de produção e a execução do leitor independente v12.2 são [nao verificado].
+
+**Bloqueios de lei ou corte encontrados: 0.** A liberação textual do aval está fundamentada em `app/docs/CORTES.md:1328-1335`, condicionada aos portões vigentes acima.
+
+## 22/12 22:58 · sessao 4eee85e81959 · - · - · origem=Ronald (tmux)
+
+D e E conferidos e encaminhados ao agente principal.
+
+Achados decisivos:
+
+- A prova atual aceita o wrapper vivo inclusive durante espera de trava, antes de qualquer execução do Codex. (`bin/hook_stop_fila1.py:867-908`)
+- `vida()` já distingue PID reciclado, boot anterior, zumbi e identidade incerta. O leitor precisa consumir a declaração do registro e exigir identidade comprovadamente viva. (`bin/registro_job.py:102-142`)
+- O selo do censo contém um mutante cuja âncora precisa acompanhar a migração da lista de papéis. (`bin/tests/test_censo_antes_da_vaga.sh:2460`)
+- A entrada de prova certificada descrita no x6 precisa incluir o novo import de `registro_job.py`.
+- Existe leitor adicional de `vagas.log` na medida da própria a16c. Atualmente até seus casamentos aproximados são considerados indeterminados. (`bin/registro_job.py:742-767`)
+- A pasta do registro precisa ingressar na proteção existente das saídas do wrapper, pois hoje uma resposta JSON pode ocupar esse destino. (`bin/codex_pergunta.sh:232-256`)
+
+Nenhum teste foi executado, nenhum arquivo foi alterado. Duas janelas de leitura excederam o limite solicitado, circunstância comunicada ao agente principal. [nao verificado]
 
 ## 22/12 22:58 · sessao dac32aefffca · - · - · origem=Ronald (tmux)
 
@@ -1001,401 +1134,4 @@ M7 merece atenção especial. Em D15, a remoção da publicação do dia também
 
 A execução dos mutantes permanece [nao verificado].
 
-## 22/12 20:25 · sessao 9bda00524f78 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-RESUMO: achado | proximo: Code conferir RED-CERTO, resolver dublês fora do recorte e rodar suite | onde: app/ponto/tests/test_ramo2_heranca_vao.py:25
-
-**LEI-AKITA:** origem=fechamento.py:404,1060,1114, testemunha=turnos.py:3041 e ResultadoMes.dia_da_jornada, RED=D2/D7/D10/D14/D15/cl1d, quem-mais-le=mensal/espelho/DiaPago, juizes novos=0, padrao=Single Source of Truth
-
-**CASO-DE-ORIGEM:** D2, células A/B/A, plantão de 23:50–07:50 batido às 00:02–07:50. Gabarito pela L-020 e L-085: A recebe 468 minutos, B recebe zero, um par. Teste pelas duas portas em `app/ponto/tests/test_o85_buraco_de_vinculo.py:282`. Execução [nao verificado].
-
-## Entrega
-
-A cura dos três sítios foi construída na cópia sobre a BASE indicada.
-
-- **D1/D2.** Mapa histórico por PK entregue pelo mensal e pelo espelho. Busca física, geometria e juízos de virada preservados. (`app/ponto/services/fechamento.py:255,404,898,1019`, `app/ponto/services/espelho.py:1231`)
-- **D3/D4.** Descoberta O85 pelo mesmo mapa, descontada a cobertura. Apropriação pelo dia publicado pela própria passada órfã, inclusive FT. (`app/ponto/services/fechamento.py:1060,1113`)
-- **D5.** Ausências de resposta excluídas e contabilizadas em log. Consulta fresca O85 também respeita o mapa do ato. (`app/ponto/services/fechamento.py:263,1085,1115`)
-- **D6.** Carga histórica independente dos candidatos explícitos do motor. Reutilização dos papéis do motor condicionada à identidade, ordem e teto da carga. (`app/ponto/services/fechamento.py:420`, `app/ponto/turnos.py:3236`)
-- **D7.** Registro da projeção física como P e retirada das duas derivações civis O85. (`app/ponto/tests/test_contract_no_batida_date.py:337`)
-
-**ARQUIVOS:** os sete autorizados, conforme `git status` da cópia.
-
-## Contadores medidos
-
-| Contador | BASE | Cópia |
-|---|---:|---:|
-| Dívida J | 28 | 25 |
-| B1 — fatia | 2 | 1 |
-| B1 — fechamento mensal | 14 | 12 |
-| Ocorrências de derivação | 98 | 95 |
-| Contador agregado de derivações | 47 | 47 |
-
-Os quatro testes lexicais das catracas passaram localmente. A BASE efetiva tinha 28 sítios J. (`app/ponto/tests/test_contract_no_batida_date.py:406`, `app/core/tests/test_medida_turno_do_par.py:39,303`)
-
-## RED-CERTO
-
-Casos escritos antes da alteração produtiva, com relógio congelado. A tabela contém o resultado esperado pela regra e o motivo do RED na BASE. A execução comportamental permanece [nao verificado].
-
-Referências abreviadas relativas a `app/ponto/tests/`.
-
-| Caso | Gabarito e comportamento esperado na BASE | Teste | [nao verificado]
-|---|---|---|
-| D1 | Controle, 468 min em D | `test_o85_buraco_de_vinculo.py:278` |
-| D2 | A=468, B=0. BASE exclui as marcas de A | `test_o85_buraco_de_vinculo.py:282` |
-| D3 | A=468, B=240 | `test_o85_buraco_de_vinculo.py:323` |
-| D4 | Controle da troca definitiva, 468 min | `test_o85_buraco_de_vinculo.py:333` |
-| D5 | 240/300 min, descanso de 4 h, geometria física preservada | `test_premarcacao_sem_marcos.py:295,417` |
-| D6 | 468 na competência 12, zero na 01 | `test_o85_buraco_de_vinculo.py:336` |
-| D7 | BASE dispara indevidamente a passada O85 | `test_o85_buraco_de_vinculo.py:361` |
-| D8 | 708 min. BASE candidata também o dia civil 10/12 | `test_o85_buraco_de_vinculo.py:383` |
-| D9 | 240 min órfãos adicionais, preservação das rubricas | `test_o85_buraco_de_vinculo.py:394` |
-| D10 | 948 min. BASE pode apropriar novamente os 468 cobertos | `test_o85_buraco_de_vinculo.py:409` |
-| D11 | Controle, zero de pagamento automático sem cadastro | `test_o85_buraco_de_vinculo.py:430` |
-| D12 | Retratada excluída de ambas as cargas | `test_composicao_de_fatias_e_total.py:336`, `test_premarcacao_sem_marcos.py:386` |
-| D13 | Marca sem reclamante recebe o dia do juiz, zero de par | `test_o85_buraco_de_vinculo.py:443` |
-| D14 | PK ausente excluída e contada. BASE admite pelo dia civil | `test_composicao_de_fatias_e_total.py:325`, `test_o85_buraco_de_vinculo.py:455,470` |
-| D15 | FT publicado de 240 min. Período sem publicação excluído | `test_o85_buraco_de_vinculo.py:484` | [nao verificado]
-| D16 | Controle diurno, 240 min, cobertura e carimbos iguais | `test_o85_buraco_de_vinculo.py:509` |
-
-**Cl1d.** Geradora histórica encerrada em 20/10 reivindica 06:00 e recusa a ata seguinte. O motor conserva a resposta da sua carga explícita. Selo adicional exige uma avaliação para cargas equivalentes e avaliações distintas quando muda o teto. (`test_premarcacao_sem_marcos.py:241,326`)
-
-## Treze mutantes para a sessão
-
-Referências relativas a `app/ponto/services/fechamento.py`. Morte efetiva dos mutantes [nao verificado].
-
-| # | Alteração a aplicar temporariamente | Teste que deve morder | [nao verificado]
-|---|---|---|
-| 1 | Em `:404`, substituir o dia julgado por `dia_fisico` | D2, ambas as portas |
-| 2 | Em `:270`, agrupar a geometria pelo dia do mapa | D5, geometria física |
-| 3 | Em `:404`, converter o mapa para chave `timestamp` e consultar pelo instante | Duas PKs coincidentes, `test_composicao_de_fatias_e_total.py:314` |
-| 4 | Em `:262`, chamar `_carregar_dias_das_batidas` restringindo `escalas_ata` aos candidatos da fatia | Cl1d, geradora de 20/10 |
-| 5 | Em `:420`, retirar `motor.AUT_INTRA_MAX_S` da chave do memo | Cl1d, cargas com tetos distintos |
-| 6 | Em `:1060`, restaurar `timezone.localtime(b.timestamp).date()` | D7/D8 |
-| 7 | Em `:1114`, restaurar `timezone.localtime(_p_orf.entrada).date()` | D10/D15 |
-| 8 | Em `:1114`, trocar `_r_orfa.dia_da_jornada` por `resultado.dia_da_jornada` | D9/D10/D15 |
-| 9 | Em `:1119`, retirar a condição `_d_orf in _alvo` | D10 |
-| 10 | Em `:1113`, iterar somente `_r_orfa.periodos` | D15 |
-| 11 | Em `:256`, retirar a filtragem `batidas_apuraveis` das cargas | D12 |
-| 12 | Em `:404` e `:1060`, usar o dia civil quando faltar a PK no mapa | D14 |
-| 13 | Em `:1059`, retirar `and escalas_periodo` da guarda O85 | D11 |
-
-## Recorte e pendências
-
-**leitores:** mensal e espelho, total O85, lavras motor e oráculo. (`fechamento.py:1019,1290,1496,1559`, `espelho.py:1231`)
-
-**escritores:** composição das fatias, mapa O85, mensal e DiaPago. (`fechamento.py:436,459,1119,1428`, `dia_pago.py:303,395`)
-
-**leis lidas:** L-001, L-002, L-020, L-025, L-085, L-090, L-103, L-110, L-113 e L-132 (`app/docs/LEIS.md:59,60,71,76,119,125,131,138,155,160`). Perguntas de lei novas: zero.
-
-**Bloqueios fora dos ARQUIVOS autorizados:**
-
-- `app/ponto/tests/test_ramo2_heranca_vao.py:24,142` precisa fornecer PKs e respostas julgadas nas chamadas em memória.
-- `app/ponto/tests/test_feriado_um_juiz.py:1091,1145` precisa alimentar o mapa para as PKs fictícias.
-- `app/ponto/tests/feriado_um_juiz_mutantes.py:857` precisa conferir o novo argumento no dublê da porta.
-- O alerta de interjornada solicitado em D5 consta como obra registrada, ainda sem construção. O teste cobre as jornadas e as quatro horas de descanso. O alerta permanece pendente da obra INTERJORNADA-ALERTA. (`app/docs/BACKLOG.md:2195`)
-
-Os sete arquivos passaram na análise sintática e no `git diff --check`. Sete testes existentes do escritor e de turnos abertos passaram em execução sem banco. A tentativa de executar `test_razao_sobra_c11_sem_banco` encontrou ausência de `django.db` no ambiente. [nao verificado]
-
-**Impacto:** a medida fornecida permanece 1 pessoa/dia na competência 11 e 2 pessoas/dias na 12, com 63,07 minutos de exposição, em 601 pessoas (`app/docs/RELATO.md:1362` e anexo x₂). DIFF financeiro posterior à cura, REDs comportamentais, mutantes, suite inteira e certificação pelo Code e opus [nao verificado].
-
-Volta de construção encerrada com os sete arquivos modificados e HEAD na BASE. Sem commit. [nao verificado]
-
-## 22/12 20:23 · sessao bcd797d1de13 · GESTAO-DE-CAMPO · construtor · origem=Code
-
-RESUMO: verde | proximo: Code rodar os selos, M8 e suite; opus final | onde: app/core/views_gestao_campo.py:10
-
-**Cura entregue:** uma linha de produção alterada. AST, compilação em memória e `git diff --check` passaram (`app/core/views_gestao_campo.py:10`).
-
-**Leitores:**
-
-- Endereço oculto — `app/core/views_gestao_campo.py:14`.
-- Chamados — `app/chamados/views.py:681`.
-- Quadro SUPERVISÃO, consumidor do contexto — `app/templates/chamados/meu_atendimento.html:50`.
-
-**Custo no navegador:** previsão de zero consultas adicionais no render completo. `tem_acao` usa `get_all_permissions()` (`app/colaboradores/mixins.py:331`), leitura que a tela já solicita pelo processador de contexto da IA (`app/config/settings/base.py:84`, `app/core/context_processors_ia.py:30`, `app/core/ia_acoes.py:69`). O cache de permissões do Django permite reutilizar essa leitura. Contagem efetiva de SQL [nao verificado].
-
-**M8 — mutante que restaura a ordem antiga**, com três linhas de contexto:
-
-```diff
---- a/app/core/views_gestao_campo.py
-+++ b/app/core/views_gestao_campo.py
-@@ -7,7 +7,7 @@ from core.utils import carimbo_app
- 
- 
- def gestao_campo_liberada(request):
--    return tem_acao(request.user, 'gestao_campo') and carimbo_app(request) is not None
-+    return carimbo_app(request) is not None and tem_acao(request.user, 'gestao_campo')
- 
- 
- def gestao_campo(request):
-```
-
-Quem mata M8 é `test_MORDE_nenhuma_rota_responde_sem_sessao`, conforme o RED fornecido em x_2 (`app/core/tests/test_rota_pede_sessao.py:265`). Execução após a cura e resultado dos 13 testes existentes [nao verificado].
-
-except/fallback novos no diff: 0, esperado 0 (`app/core/views_gestao_campo.py:10`).
-
-LEI-AKITA: origem=app/core/views_gestao_campo.py:10, testemunha=app/colaboradores/mixins.py:322, RED=app/core/tests/test_rota_pede_sessao.py:265, quem-mais-le=app/chamados/views.py:681, juizes novos=0, padrao=porta / gate do pai (app/docs/GLOSSARIO.md:33).
-
-## 22/12 20:14 · sessao 7013433496d5 · O121 · censo · origem=Code
-
-RESUMO: achado | proximo: medir a parcela removivel por T1 e T2, fechar o RED e construir na ordem da obra | onde: app/colaboradores/services/calendario.py:201-237
-
-## 1. ENTRADA-DE-OBRA
-
-**(1) Já faz ou é produção?**
-
-É uma regressão de desempenho do produto. A fatia 1/3 passou a ensaiar antecipadamente o que o administrador poderia executar. O custo nasce nessa oferta, que atende tanto ao calendário quanto à gaveta. `app/colaboradores/services/calendario.py:201-237`, `app/colaboradores/services/drawer.py:133-143`
-
-**(2) Quanto afeta?**
-
-Medianas das leituras do x_2, considerando separadamente cada tela.
-
-| Acima de 3 s | Base | Fatia 1/3 |
-|---|---:|---:|
-| Calendário | 0/20 | 6/20 |
-| Gaveta | 0/20 | 10/20 |
-| Pelo menos uma das telas | 0/20 | 11/20 |
-
-Fonte: `x_2_tempo_medido.txt:6-45,51-90`.
-
-Os 20 colaboradores somam 305 dias pendentes. Os três casos destacados apresentam os seguintes custos.
-
-| Pessoa | Pendentes | Calendário base → obra | Consultas base → obra | Gaveta base → obra | Consultas base → obra |
-|---|---:|---:|---:|---:|---:|
-| col926 | 25 | 1.340 → 7.294 ms | 138 → 1.034 | 1.836 → 6.360 ms | 443 → 1.128 |
-| col607 | 28 | 1.229 → 3.330 ms | 84 → 647 | 2.095 → 4.632 ms | 821 → 1.428 |
-| col829 | 6 | 1.448 → 2.412 ms | 216 → 305 | 2.024 → 6.542 ms | 624 → 1.036 |
-
-Fonte: `x_2_tempo_medido.txt:10-13,40-41,55-58,85-86`. Medianas da gaveta arredondadas.
-
-Falta medir na frota, por empresa e competência, quantos colaboradores e dias efetivamente chegam ao simulador, quantos ensaios cada dia exige, quantas testemunhas de horário são consultadas e quantas chegam ao ramo do par. O universo de retenção da folha e o universo das ofertas possuem predicados distintos. `app/folha/fora_da_folha.py:129-168`, `app/colaboradores/services/calendario.py:96-104,191-237`
-
-Minutos de espera são a grandeza relevante nesta entrada. Alteração em minutos de jornada ou dinheiro permanece [nao verificado].
-
-**(3) Cabe em saída que já existe?**
-
-Cabe na alimentação das autoridades existentes, dentro da própria O121. As duas telas já compartilham `contexto_calendario`. A composição dos fechos já possui memo. A grade já aceita carga. `app/colaboradores/services/drawer.py:142`, `app/ponto/services/fechamento.py:2026-2077`, `app/escala/utils.py:1409-1445`
-
-**(4) Depende de juiz em obra?**
-
-Sim. A **DIA-DA-BATIDA-JUIZ-UNICO** está viva, com a causa D em construção, nos três sítios de `fechamento.py:396,1048,1090`. A causa F também alcança `escala/utils.py` e `turnos.py`. `app/docs/BACKLOG.md:1941`, `app/docs/RELATO.md:1056,1187,1193`
-
-O corte de desempenho permanece na fatia já registrada da O121. Qualquer mudança na decisão de pertença das marcas pertence à DIA. A junção precisa respeitar essa dependência, conforme `CLAUDE.md:273-276` e `app/docs/BACKLOG.md:1414`.
-
-**(5) Apetite**
-
-Proponho **duas voltas**, T1 na primeira e T2 na segunda, caso necessária. O teto atende ao rito de `CLAUDE.md:277-283`. A suficiência das duas intervenções na sombra permanece [nao verificado].
-
-## 2. Conferência do x_1 nesta árvore
-
-| Arquivo | Conferência |
-|---|---|
-| `app/colaboradores/services/calendario.py` | A carga chega a `_marcos_do_dia`, mas o simulador recebe somente as marcas cruas. O memo chega à tarefa e aos vetos de Trabalhou, flip e feriado. Falta na testemunha de horário. Linhas 126, 162-184, 201-237, 432-444, 942. |
-| `app/ponto/services/veredito_celula.py` | A primeira grade é reutilizada quando não há flips. O histórico apurável inteiro continua alimentando cada ensaio. Linhas 403-414, 472-489. |
-| `app/ponto/services/simular_dia.py` | `grade_dia` transmite `janela_ensaio` e `historico_apuravel`, mas omite `carga`. Linhas 5-9. |
-| `app/escala/utils.py` | O construtor aceita carga para vínculos e células. DNA, folgas e overlays continuam com leituras próprias. O ramo de ensaio ainda chama o pareador avulso duas vezes. Linhas 1437-1473, 1566-1625, 2022-2078. |
-| `app/ponto/turnos.py` | O carregador histórico continua aceitando `batidas_lidas`, `celulas_lidas`, `escalas_ata` e marcas reapresentadas. Os sítios relevantes do x_1 estão agora em 3154-3247 e 3389-3398. |
-| `app/chamados/services/materializacao.py` | A derivação já aceita carga. A testemunha permanece avulsa, inclusive nas composições de fechos. Linhas 522-606, 689-787, 890-955, 1008-1100. |
-| `app/chamados/services/validacao.py` | `entrega_que_barra_a_validacao` continua sem receber memo. Linhas 214-229. |
-| `app/ponto/services/fechamento.py` | A composição preserva fontes, tranca, guarda e F6 em chaves próprias, por competência. Linhas 2026-2077. |
-
-### O que o último corte já resolveu
-
-A contagem de **três grades no caso simples sem flip deixou de valer**. O ensaio inicial serve de base para o preenchimento. O selo registra 60 consultas para um dia pendente e 100 para três, com dois ensaios por dia. `app/ponto/services/veredito_celula.py:472-485`, `app/core/tests/test_selo_performance.py:283-288`
-
-A distribuição atual é:
-
-- Dia perfeito ou recusa inicial da grade: uma grade.
-- Sem flips, com preenchimento ensaiado: duas grades.
-- Com flips: até cinco grades, porque os candidatos precisam ser julgados novamente.
-
-`app/ponto/services/veredito_celula.py:411-418,472-489`
-
-O caso com flip e eco de flush possui prova específica para impedir o reaproveitamento indevido da primeira grade. `app/ponto/tests/test_resolver_f1a.py:865-942`
-
-## 3. Menor corte que basta
-
-### T1 — Alimentação do simulador
-
-Consultas explícitas de **uma montagem completa** da grade, antes de alimentar.
-
-| Fonte | Consultas por grade | Onde |
-|---|---:|---|
-| Vínculos com tipo de escala | 1 | `app/escala/utils.py:1440` |
-| Células da janela | 1 | `app/escala/utils.py:1441` |
-| Marcos do DNA | 1 | `app/escala/utils.py:1566` |
-| Pausas do DNA | 1 | `app/escala/utils.py:1567` |
-| Foto mensal das folgas | 1, havendo vínculos | `app/escala/utils.py:1586` |
-| Células históricas, primeiro pareamento | 1 | `app/ponto/turnos.py:3205-3215` |
-| Vínculos históricos, primeiro pareamento | 1-2 | `app/ponto/turnos.py:3228-3231`, `app/escala/alimentacao.py:145-158` |
-| Folgas lançadas da pessoa | 1 | `app/escala/utils.py:1247-1248` |
-| Cobertura de ausência | 1 | `app/escala/utils.py:1305` |
-| Catálogo de ausência | 0-1 | `app/escala/utils.py:1308` |
-| Justificativas | 1 | `app/escala/utils.py:1323-1325` |
-| Células históricas, segundo pareamento | 1 | `app/escala/utils.py:2078`, `app/ponto/turnos.py:3205-3215` |
-| Vínculos históricos, segundo pareamento | 1-2 | `app/ponto/turnos.py:3228-3231`, `app/escala/alimentacao.py:145-158` |
-
-São **12 a 15 consultas por grade** nesse percurso, havendo contexto histórico nos dois pareamentos. Existem ainda uma leitura condicional para a reserva intermitente e uma possível leitura da lavra CXR. `app/escala/utils.py:1615-1622,1028-1053`, `app/ponto/services/cxr_na_lista.py:152-175`
-
-O ensaio sem flips que chega ao preenchimento percorre essa carga duas vezes, podendo alcançar 24 a 30 consultas. O candidato com cinco grades pode alcançar 60 a 75, nas mesmas condições. A carga inicial da abertura tem custo próprio e deve ser descontada da economia. `app/ponto/services/veredito_celula.py:472-485`
-
-### T2 — Memo dos fechos na testemunha
-
-Contagem das chamadas à composição, quando o caminho chega ao fim.
-
-| Trecho | Hora simples | Par |
-|---|---:|---:|
-| Guarda inicial da pergunta | 1 | 1 |
-| Fechos antes do exame das marcas | 1 | 1 |
-| Fechos da irmã, incluindo K6 das duas perguntas | 0 | 3 |
-| Composição final | 1 | 4 |
-| **Total** | **3** | **9** |
-
-`app/chamados/services/materializacao.py:890-955,1017-1083`, `app/chamados/services/validacao.py:214-229`
-
-Cada composição sem memo pode pagar, por competência:
-
-- Uma consulta aos registros de `ExportacaoDominio`, mais outra se houver registros para anotar a vigência. `app/folha/export.py:696-709`, `app/folha/models.py:203-222`
-- Uma consulta ao holerite da pessoa, mediante publicação do lote. `app/folha/export.py:734-739`
-- Uma consulta a `PeriodoFechado` quando o ato alcança TXT. `app/ponto/services/fechamento.py:1846-1853,2050-2056`
-- Consulta adicional da guarda quando a competência pertence à `GUARDA_COMPETENCIA`. Nesse ramo, a composição de marcos consulta mensal, exportação, tranca e holerite. `app/ponto/services/fechamento.py:1890-1917,1934-1947`
-- F6, quando exigida e sem TXT naquela competência: consulta à empresa pelo PK e ao fechamento mensal. `app/ponto/janelas.py:49-60,87-105`
-
-Exemplo de uma competência aberta, sem registros de exportação, percorrendo todos os degraus: **8 consultas de fechos na hora simples e 22 no par**. Com o memo compartilhado, as fontes já lidas deixam de repetir, permanecendo apenas as chaves inéditas. `app/ponto/services/fechamento.py:2040-2077`
-
-### T3 — Cargas das perguntas
-
-Há custo real adicional neste caminho:
-
-- Grade da célula na derivação do tipo, outra quando a resposta exige conferir o relógio padrão. `app/chamados/services/materializacao.py:522-606,721-739`
-- Vínculo e DNA na derivação overnight. `app/chamados/juizes.py:308-344`, `app/escala/servico_jornada.py:15-91`
-- Uma ou duas consultas de existência de marca, duas de vizinhança e uma condicional de célula. `app/chamados/services/materializacao.py:96-130,435-486,1091-1100`
-- No par, consulta das irmãs e prefetch das decisões, nova derivação, consulta de existência e quatro consultas de vizinhança. A colisão acrescenta leitura de marcas e pode consultar geometria e escala. `app/chamados/services/materializacao.py:154-176,198-270`, `app/ponto/registro_batida.py:54-79,124-154`
-- C6 avulso na primeira leitura das perguntas, embora a tarefa já disponha de carga própria. `app/colaboradores/services/calendario.py:688-702`, `app/chamados/services/tarefa_do_dia.py:690-699`
-
-### Escolha
-
-**T1 é o primeiro corte proposto**, pela multiplicação das consultas por montagem de grade. T2 fica como segundo corte, conforme a própria ordem registrada no backlog. `app/docs/BACKLOG.md:1414`
-
-A atribuição exata das consultas excedentes aos três caminhos permanece [nao verificado]. O x_2 fornece totais por abertura, sem quantidade de ensaios, perguntas ou chamadas de fechos. Inclusive, um par de horário pode custar mais em fechos do que um ensaio simples custa em alimentação.
-
-| Pessoa | Excesso no calendário | Excesso na gaveta |
-|---|---:|---:|
-| col926 | 896 | 685 |
-| col607 | 563 | 607 |
-| col829 | 89 | 412 |
-
-`x_2_tempo_medido.txt:10-13,40-41,55-58,85-86`
-
-É necessário medir T1 isoladamente. Se atingir o PRONTO, encerra-se o pedaço. Se faltar, entra T2. T3 fica fora deste contrato. A suficiência de T1 ou T1+T2 permanece [nao verificado].
-
-## 4. Semântica das alimentações
-
-| Alimentação | Contrato que deve ser preservado |
-|---|---|
-| `batidas`, `historico_apuravel` | Histórico completo da pessoa. O lote cru é filtrado pelo juiz de apuração. A janela substituída pelo candidato é de **instantes**, com início inclusivo e fim exclusivo `[D 00:00, D+2 00:00)`. `app/ponto/services/veredito_celula.py:399-409`, `app/ponto/turnos.py:2997-3028`, `app/escala/utils.py:1459-1473` |
-| `agora`, `ate` | A apresentação usa o corte inclusivo `timestamp <= agora`. Trabalhou usa o histórico inteiro, inclusive marcas posteriores ao corte da apresentação. `app/colaboradores/services/calendario.py:432-444`, `app/ponto/turnos.py:1864-1886` |
-| Células e DNA | `celulas_de` e os auxiliares de DNA usam `(colaborador_id, data)`; o pareador recebe células por `data`. A data é a do turno/célula. Os limites das datas são inclusivos. Chave ausente significa inexistência de célula dentro de uma janela comprovadamente carregada. `app/ponto/turnos.py:1848-1886,3351-3355`, `app/escala/utils.py:28-51,85-108` |
-| `celulas_lidas` | Usar a chave completa do envelope histórico, incluindo seu pad. Cada candidato pode ampliar o envelope. As células e atas da montagem substituem apenas as da janela fornecida. `app/ponto/turnos.py:3194-3238` |
-| `escalas_ata`, vínculos | Preservar o universo de candidatos do carregador avulso, inclusive geradoras admitidas, vigência e ordenação. A lista de geradoras da carga e a lista de vínculos próprios são interfaces distintas. `app/escala/alimentacao.py:145-158,240-299`, `app/ponto/turnos.py:3324-3364` |
-| Folgas da foto | `{vinculo_id: datas}`, com meses inteiros. A existência da foto no mês interfere na decisão da fase. A foto do vínculo ativo disponível na tela pode ser insuficiente para o ensaio. `app/escala/alimentacao.py:83-104`, `app/colaboradores/services/calendario.py:729-747` |
-| Folgas lançadas | `{data: [FolgaDia]}`, todas da pessoa, ordenadas por PK, janela inclusiva. A folga manual pertence à pessoa e a de calendário ao vínculo. Preservar a eleição existente. `app/ponto/precedencia.py:226-262`, `app/escala/utils.py:1244-1254` |
-| Cobertura de ausência | Mapa por dia, para `folha`, somente aprovada, com desempate por `(data, pk)` mais recente. A cobertura de cobrança inclui pendentes e tem outra finalidade. `app/ponto/turnos.py:2604-2614,2872-2924`, `app/colaboradores/services/calendario.py:718,761-765` |
-| Catálogo e justificativas | Catálogo `vigente(fresco=True)` quando houver cobertura. Justificativas aprovadas por `data_turno`, limites inclusivos. `app/escala/utils.py:1305-1325`, `app/ponto/catalogo/ausencias.py:240-280` |
-| `memo_fechos` | Fontes e F6 por empresa, pessoa, mês e ano. Tranca e guarda por empresa e competência. O turno declarado e o dia civil local do instante plantado podem pertencer a competências diferentes. Reexecutar a composição completa em cada oferta. `app/ponto/services/fechamento.py:1950-2001,2026-2077`, `app/chamados/services/materializacao.py:890-955` |
-
-### Incompatibilidades que o RED precisa alcançar
-
-- O caminho existente `turnos_para_grade` usa `self.fim` e o corte da carga. O simulador deve conservar seu próprio dia de referência, suas marcas substituídas e o histórico integral. `app/ponto/turnos.py:3389-3398`, `app/escala/utils.py:1606-1611`
-- A reserva intermitente pode pedir células anteriores ao pad da tela. `app/escala/utils.py:1615-1622`
-- A cobertura vazia da tela pode resultar de uma falha engolida. Somente um mapa obtido com sucesso pode alimentar o simulador. `app/colaboradores/services/calendario.py:759-768`
-- O primeiro e o segundo pareamento usam atas distintas. O segundo recebe a ata da própria montagem, após os overlays. `app/escala/utils.py:2022-2078`
-- O pareamento modifica atributos em memória, inclusive `_eco_flush`. O ensaio seguinte precisa conservar seu julgamento próprio. `app/ponto/turnos.py:351-383,1907,1951-1966`, `app/ponto/services/veredito_celula.py:474-477`
-
-### Frescor dentro do pedido
-
-A carga de leitura morre na abertura da tela. O POST de horário relê a empresa e as guardas sob trava. O POST de Trabalhou faz sua própria simulação. `app/ponto/services/veredito_celula.py:274-304,514-548`
-
-Mesmo depois da trava há mudanças possíveis dentro do ato:
-
-- Flip ou plantio escreve marcas, seguido de nova composição das competências atingidas. `app/ponto/services/veredito_celula.py:572-617`
-- A validação carimba a pergunta, chama o recálculo, materializa e consulta de novo a entrega. `app/chamados/services/validacao.py:854-890`
-- O lote resolve um dia por vez e pode escrever antes de consultar o seguinte. `app/ponto/views.py:3630-3643`
-- C20 já documenta que uma resposta negativa sobre toque humano pode envelhecer no próprio pedido. `app/chamados/juizes.py:1382-1414`
-
-O contrato limita o compartilhamento à leitura. As releituras dos escritores continuam respondendo aos fatos encontrados durante o ato.
-
-## 5. CONTRATO — O121-GERAR-TXT-F2, primeiro pedaço
-
-decisoes:
-
-- **D1.** Alimentar o simulador com a carga da abertura, propagada por `simular_trabalhou` e `grade_dia`, até a grade. `app/colaboradores/services/calendario.py:209-211`, `app/ponto/services/simular_dia.py:5-9`
-- **D2.** Compartilhar as fontes invariantes entre os ensaios, conservando integralmente os candidatos, as duas atas e os dois pareamentos de cada montagem. `app/escala/utils.py:1459-1473,1625,2048-2078`
-- **D3.** Se T1 for insuficiente, propagar o memo existente por `_opcoes_resolver_f1a`, `estado_aplicacao_pergunta`, `_estado_pelo_derivador`, `entrega_que_barra_a_validacao`, `_k6_que_barra` e `_competencia_que_barra`. `app/chamados/services/materializacao.py:890-1083`, `app/chamados/services/validacao.py:214-229`
-- **D4.** Preservar composição, precedências, razões de recusa, universo das marcas e ofertas integrais. `app/ponto/services/fechamento.py:2026-2077`, `app/docs/LEIS.md:60,75-77`
-- **D5.** T2 reutiliza `motivo_que_barra_ato_humano` como está. A causa D da DIA está construindo em `fechamento.py`. `app/docs/RELATO.md:1193`
-- **D6.** Encerrar assim que o teto de desempenho e as provas de igualdade forem satisfeitos. Apetite máximo proposto de duas voltas. `CLAUDE.md:277-283`
-
-leitores:
-
-- Calendário do perfil e gaveta. `app/colaboradores/views.py:2131-2146,3155-3163`
-- Oferta de Trabalhou, flip e C19 na leitura comum. `app/colaboradores/services/calendario.py:107-237`
-- Grade viva, cartório e espelho, consumidores do construtor compartilhado. `app/escala/utils.py:2274-2282`, `app/ponto/services/cartorio.py:1397`, `app/ponto/services/espelho.py:512`
-- Flip automático e simulação do escritor. `app/ponto/services/flip_auto.py:312-313`, `app/ponto/services/veredito_celula.py:547`
-- Testemunhas do fio, explicador e porta de validação. `app/chamados/services/fio.py:463`, `app/chamados/services/explicador.py:129`, `app/chamados/services/validacao.py:817-823`
-
-escritores:
-
-- `veredito_celula` e `resolver_horario` pelas portas existentes. `app/ponto/views.py:3600-3643`
-- `flip_tipo` e `registrar_batida`. `app/ponto/services/veredito_celula.py:572-605`
-- `validar_pergunta` e materialização, com reconferência sob trava. `app/chamados/services/validacao.py:763-890`, `app/chamados/services/materializacao.py:2412-2434`
-- Lavra da célula e recálculo por evento. `app/ponto/services/veredito_celula.py:653-672`
-
-perguntas de lei: 0
-
-leis lidas: LEI-AKITA 1-13 (`CLAUDE.md:8-60`), L-002 (`app/docs/LEIS.md:60`), L-007 (`app/docs/LEIS.md:65`), L-024 (`app/docs/LEIS.md:75`), L-025 (`app/docs/LEIS.md:76`), L-026 (`app/docs/LEIS.md:77`), L-085 (`app/docs/LEIS.md:119`), L-095 (`app/docs/LEIS.md:115`), L-110 (`app/docs/LEIS.md:138`), L-111 (`app/docs/LEIS.md:139`), L-113 (`app/docs/LEIS.md:160-161`), GERAR-TXT-NAO-FECHA-2112-1140 (`app/docs/CORTES.md:964-970`).
-
-DECIDIDO PELA LEI L-002/L-024/L-025: alimentação das autoridades existentes, preservados universo, geometria e resultado | contestavel. `CLAUDE.md:199-207`
-
-### ARQUIVOS
-
-**T1**
-
-- `app/colaboradores/services/calendario.py`
-- `app/ponto/services/veredito_celula.py`
-- `app/ponto/services/simular_dia.py`
-- `app/escala/utils.py`
-- `app/ponto/turnos.py`
-
-**T2, se necessário**
-
-- `app/colaboradores/services/calendario.py`
-- `app/chamados/services/materializacao.py`
-- `app/chamados/services/validacao.py`
-
-**Selos existentes a estender**
-
-- `app/core/tests/test_selo_performance.py`
-- `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py`
-- `app/ponto/tests/test_resolver_f1a.py`
-- `app/ponto/tests/test_veredito_view.py`
-- `app/ponto/tests/test_resolver_f1a_grade.py`
-- `app/colaboradores/tests/test_drawer_caracterizacao.py`
-
-Lista proposta a partir dos caminhos de produção e provas localizados acima. Resultado de execução [nao verificado].
-
-### RED — Caso e resposta da regra
-
-Para **1, 5 e 31 dias efetivamente candidatos**, usar a mesma pessoa, cadastro, histórico e relógio, variando os dias alcançados. Capturar consultas pela ferramenta de teste existente e comparar o contexto integral das duas telas. [nao verificado]
-
-| Caso | Resposta exigida |
-|---|---|
-| Dia incompleto, sem flip | Mesmo preenchimento e mesma oferta, com duas grades e menos consultas. |
-| Dia perfeito | Nenhum plantio, uma grade. |
-| Flip que altera eco de flush | Mesmo candidato vencedor ou mesma recusa, com rejulgamento do candidato vazio. |
-| Noturno na virada | Mesmo dia do turno e instante de plantio. Os fechos das du
-
-[truncado em 20000 de 25147 caracteres]
-
-_6561 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6564 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
