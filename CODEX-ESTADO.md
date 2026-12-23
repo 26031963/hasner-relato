@@ -1,7 +1,111 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 23:03** · publicado em **22/12/2026 23:03** (UTC-3)
+> Ultima resposta processada: **22/12/2026 23:05** · publicado em **22/12/2026 23:05** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 23:05 · sessao 348d73acae15 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+RESUMO: vermelho | proximo: sessão executar selo com Django e mutantes | onde: app/chamados/veredito_lavrado.py:90
+
+## Cura
+
+Q1 e Q2 implementadas nos dois arquivos autorizados.
+
+- `app/ponto/services/espelho.py:396` — eliminada `alimentacao`. A autoridade recebe sempre `dias_das_batidas` por nome.
+- `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:79` — exige o mapa `{}`.
+- `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:104` — exige `dias_das_batidas=None`.
+- `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:412` — exige `{1: DIA}`.
+
+Os mapas correspondem exatamente às respostas do dublê em `app/chamados/tests/e3_lu3_apoio.py:82,113`.
+
+## Verificação
+
+O selo inteiro foi executado nas duas versões.
+
+| Resultado | BASE | Após a cura |
+|---|---:|---:|
+| Testes executados | 33 | 33 | [nao verificado]
+| Falhas de asserção | 2 | 0 |
+| Erros, incluindo subtestes | 37 | 37 |
+
+Na BASE, a linha 79 falhava para ambos os valores de `minutos`, pois a autoridade recebia `dias_das_batidas={}`.
+
+Após a cura, as asserções das linhas 79 e 104 passaram. A chamada exigida pela linha 412 foi confirmada em sonda isolada. O teste completo dessa linha permanece [nao verificado], bloqueado na linha 399. [nao verificado]
+
+Os 37 erros após a cura decorrem da ausência de `django.db` e `django.template` (`app/chamados/veredito_lavrado.py:90`, `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:722`).
+
+Q3 respeitada. O diff contém exclusivamente a chamada da autoridade e as três asserções autorizadas. Nenhuma outra falha de asserção foi observada nos testes que chegaram a executá-las. [nao verificado]
+
+## RED-CERTO
+
+Com as asserções atualizadas e Q1 ainda ausente, a linha 104 falhou porque a chamada omitia o argumento esperado. Com Q1 aplicada, passou. [nao verificado]
+
+**Mutante de Q1:** restaurar o dicionário condicional `alimentacao` e a chamada com `**alimentacao` da BASE. Esse mutante reproduz o RED observado em `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:104`.
+
+## Mutantes do construtor D3
+
+M1 e M2 conservam seus contextos. M3 e M4 têm suas posições atualizadas pela redução de uma linha em Q1.
+
+**M1 — Calendário omite o mapa.** Deve morrer na contagem de cargas (`app/colaboradores/tests/test_calendario_le_dia_pago.py:315`).
+
+```diff
+--- a/app/colaboradores/services/calendario.py
++++ b/app/colaboradores/services/calendario.py
+@@ -786,6 +786,4 @@
+                 sobras_por_data=sobras_por_data, turnos=turnos_calendario,
+                 medir_abertos=_medir_abertos, com_recortes_he=bool(fora_map),
+-                # A apuração considera o histórico inteiro, inclusive as marcas depois de agora.
+-                dias_das_batidas=_carga.dia_das_batidas(colaborador),
+             )
+             if _medir_abertos:
+```
+
+**M2 — Calendário corta em agora.** Deve morrer pela ausência da PK da saída futura (`app/colaboradores/tests/test_calendario_le_dia_pago.py:317`).
+
+```diff
+--- a/app/colaboradores/services/calendario.py
++++ b/app/colaboradores/services/calendario.py
+@@ -787,5 +787,5 @@
+                 medir_abertos=_medir_abertos, com_recortes_he=bool(fora_map),
+                 # A apuração considera o histórico inteiro, inclusive as marcas depois de agora.
+-                dias_das_batidas=_carga.dia_das_batidas(colaborador),
++                dias_das_batidas=_carga.dia_das_batidas(colaborador, ate=agora),
+             )
+             if _medir_abertos:
+```
+
+**M3 — Autoridade ignora mapa recebido.** Deve morrer na contagem de cargas (`app/colaboradores/tests/test_calendario_le_dia_pago.py:315`).
+
+```diff
+--- a/app/ponto/services/espelho.py
++++ b/app/ponto/services/espelho.py
+@@ -1229,6 +1229,5 @@
+             return ultimas_batidas_apuraveis([colaborador.pk]).get(colaborador.pk)
+
+-        if dias_das_batidas is None:
+-            dias_das_batidas = _dia_das_batidas(colaborador, ini, fim) if batidas else {}
++        dias_das_batidas = _dia_das_batidas(colaborador, ini, fim) if batidas else {}
+         _ap = _apurar_por_fatia(colaborador, ini, fim, batidas, _escalas, _celulas, _montar_motor,
+                                 competencia=competencia, celulas_da_geometria=_celulas_da_geometria,
+```
+
+**M4 — Autoridade usa mapa vazio quando omitido.** Deve morrer na cobrança da consulta ao juiz (`app/colaboradores/tests/test_calendario_le_dia_pago.py:325`).
+
+```diff
+--- a/app/ponto/services/espelho.py
++++ b/app/ponto/services/espelho.py
+@@ -1230,5 +1230,5 @@
+
+         if dias_das_batidas is None:
+-            dias_das_batidas = _dia_das_batidas(colaborador, ini, fim) if batidas else {}
++            dias_das_batidas = {}
+         _ap = _apurar_por_fatia(colaborador, ini, fim, batidas, _escalas, _celulas, _montar_motor,
+                                 competencia=competencia, celulas_da_geometria=_celulas_da_geometria,
+```
+
+Diferenças geradas sobre o código final, com sintaxe conferida. Execução dos quatro mutantes, suite ORM, teto 55 e minutos do caso de origem [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=app/ponto/services/espelho.py:1231, testemunha=app/colaboradores/services/calendario.py:789, RED=app/ponto/tests/test_razao_sobra_c11_sem_banco.py:104, quem-mais-le=app/ponto/services/espelho.py:396, juizes novos=0, padrao=Single Source of Truth.
 
 ## 22/12 23:03 · sessao 82f68e08093d · ESMERIL-DA-FABRICA · verificador · origem=Code
 
@@ -1268,10 +1372,4 @@ O portão por comando já foi registrado como obra SOMBRA-PORTAO-POR-COMANDO, ma
 
 O precedente manda medir por comando e curar escala na origem (`app/docs/CORTES.md:602`). A agenda atual prevê decisão de agenda quando estourar os 225 minutos (`app/config/crons.py:239`). O achado de 22/12 está registrado como ainda sujeito à ENTRADA-DE-OBRA (`app/docs/BACKLOG.md:3527`).
 
-## 22/12 20:40 · sessao 4401f5ee9a47 · - · - · origem=Ronald (tmux)
-
-Mutantes M9–M13 conferidos e encaminhados ao agente principal. Os rótulos correspondem a métodos existentes em `test_o85_buraco_de_vinculo.py:409,430,455,470,484` e `test_composicao_de_fatias_e_total.py:325,336`.
-
-M11 exige o teste direto com mapa contendo a PK retratada, pois as duas portas reais já filtram as cargas (`fechamento.py:898`, `espelho.py:1082`). Morte efetiva dos mutantes [nao verificado]. [nao verificado]
-
-_6566 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6567 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
