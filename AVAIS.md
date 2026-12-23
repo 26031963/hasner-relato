@@ -1,4 +1,4 @@
-# AVAIS NA MESA — 12
+# AVAIS NA MESA — 13
 
 > Gerado por `bin/gerar_avais.py` a partir de `app/docs/PENDENTES_RONALD.json`.
 > **So itens ABERTOS.** Item respondido SOME daqui na proxima geracao -- a historia dele fica
@@ -18,10 +18,11 @@
 | 10 | `POUSO-REGRAVA-11-12-01-APLICADO-REVISE` | **!** | 2026-12-22T19:45 | APLICADO, revise (aval POUSO-REGRAVA-2212-1900). Regravadas em producao as comps 11, 12 e 01/2027, quatro empresas, nenhuma com TXT vigente. Comp 11: mudam 10 pessoas; HE 100 de feriado +446,4 min em 2 pessoas, atraso -3 | `revisado, fica   OU   volta a foto (bin/restore_o263_comp10.py com a foto da competencia, logs/POUSO-REGRAVA/regrava/c11, c12 ou c1/foto.json, primeiro em --dry, depois --apply)` |
 | 11 | `SMOKE-TELA-DO-COLAB-NAVEGADOR-V2` | **smoke** | 2026-12-22T20:02 | 8 envios chegaram ao servidor e 7 tem registro na auditoria, um por envio; o das 23:13:46 nao tem, motivo [nao verificado]. Suite inteira do pouso: 21.468 testes, 0 vermelhos. | `passos 1 a 3 da tela do colaborador OK   OU   FALHOU no passo <n>: <o que apareceu>` |
 | 12 | `TELA-DO-COLAB-V2-ULTIMA-VOLTA` | **ok-desenho** | 2026-12-22T23:44 | Em 8 dias (15 a 22/12), 914 envios de 140 pessoas; 0 com rastro de recarregar a pagina de erro. Quem fecha e desiste nao deixa rastro. | `aval Ronald: TELA-DO-COLAB-V2-ULTIMA-VOLTA: opcao (a)   OU   opcao (b)` |
+| 13 | `PREVIEW-CONSTROI-OU-NAO` | **ok-desenho** | 2026-12-22T23:53 | 600 oferecidas, 51 recusadas, igual antes e depois da O121. Nas comps 11, 12 e 01 a cura evitaria 12 recusas de 4 pessoas (2.507 min); na 09, ja entregue, 28 de 8 pessoas. | `aval Ronald: PREVIEW-CONSTROI-OU-NAO: opcao (b)   OU   opcao (a)` |
 
 ---
 
-Total no JSON: **279** · aberto **12** · respondido **107** · sem-motivo **160**.
+Total no JSON: **280** · aberto **13** · respondido **107** · sem-motivo **160**.
 
 > `sem-motivo` nao e "resolvido": e *"ninguem julgou este item"*. A ordem de 18:4x proibe
 > triar os 163 antigos, entao eles ficam ai, nomeados, em vez de serem chutados para um lado.
