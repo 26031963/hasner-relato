@@ -1,7 +1,336 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 13:42** · publicado em **23/12/2026 13:42** (UTC-3)
+> Ultima resposta processada: **23/12/2026 13:45** · publicado em **23/12/2026 13:46** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 13:45 · sessao 82c7d8ebb1aa · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
+
+RESUMO: achado | proximo: medir o alcance atual e pedir ! para a cura na origem | onde: app/ponto/motor_calculo_v2.py:2217
+
+## 1. Lei viva
+
+**A L-084 responde ao caso. O desconto correto da pausa cadastrada é zero.**
+
+| Grandeza | Minutos |
+|---|---:|
+| Trabalho entre 10:00 e 18:20 | 500 |
+| Distância da entrada ao marco | 280 |
+| Distância da saída ao marco | 280 |
+| Desconto cadastral pela exceção L-084 | 0 |
+| Trabalhado pela regra | **500** |
+
+Fundamento: dado fornecido, `app/docs/LEIS.md:118` e `app/docs/PROMPTS.md:3996`.
+
+### Confronto dos avais
+
+| Fonte | Conclusão |
+|---|---|
+| `PROMPTS.md:3990` | Regra geral do desconto parcial, conforme o trecho alcançado. |
+| `PROMPTS.md:3996` | Exceção expressa para dia L-084. Nomeia col1023 em 06/11 e 12/11. |
+| `CORTES.md:859` e `CORTES.json:2819` | O aval posterior das 16:15 mantém col1023 de 06/11 entre os casos obrigatórios da L-084. |
+| `LEIS.md:82,118` | Regra geral da pré-assinalação e regra do cadastro que não descreve o dia. |
+| `BACKLOG.md:1957` | Registra expressamente a classe pausa × cadastro em dia L-084. |
+| `PROMPTS.md:4175` | Autoriza a construção da fatia O49/L-031/L-032. Substitui a parte B do aval de 21/12 às 10:25. |
+| `PROMPTS.md:4201` | Responde às duas perguntas de desenho registradas em `RELATO.md:149`. |
+| `RELATO.md:14875` | Registra que a decisão específica da L-084 superou a c68. |
+
+O anexo `x_2_aval_desenho.txt` declara expressamente que a resposta de 21/12 não constitui lei nova e remete ao item 2 do aval geral das 10:13 de 18/12. A pergunta registrada em `RELATO.md:149` trata da extensão do desconto e da indenização no turno curto.
+
+Revogação da exceção L-084 por aval posterior: **[nao verificado]**.
+
+**Veredito: a lei escrita responde. A lacuna é de implementação.** `app/docs/PROMPTS.md:3996`, `app/ponto/motor_calculo_v2.py:2157–2219`.
+
+## 2. Caminho do código
+
+### Origem e alimentação
+
+| Etapa | Local |
+|---|---|
+| Carregamento das células, batidas apuráveis e vínculos | `app/ponto/services/fechamento.py:848–910` |
+| Montagem do motor CCT com as células alimentadas | `app/ponto/services/fechamento.py:977–1011` |
+| Apuração por fatia, sob o contexto das atas | `app/ponto/services/fechamento.py:400–424` |
+| Montagem dos turnos pelo juiz | `app/ponto/motor_calculo_v2.py:976–991` |
+| Associação do período ao dia da jornada | `app/ponto/motor_calculo_v2.py:2791–2798` |
+| Classificação de folga e chamada de `calcular_periodo` | `app/ponto/motor_calculo_v2.py:2864–2879` |
+
+### Onde nasce o desconto indevido
+
+O escritor da decisão é `MotorBase._pausa_pre_assinalada`, em `app/ponto/motor_calculo_v2.py:2157`.
+
+A função exige:
+
+- célula alimentada, correspondente ao vínculo e com ata (`:2164–2180`);
+- turno único, ausência de pausa batida e flag de indenização falsa (`:2182–2188`);
+- resposta válida de `periodos_do_dia`, com pontas coincidentes (`:2190–2198`).
+
+Em seguida lê as pausas declaradas, constrói as janelas, carimba `pausa_pre_assinalada_min` e devolve a interseção com o período efetivo. **Nesse caminho falta a pergunta à `_cadastro_nao_descreve`.** `app/ponto/motor_calculo_v2.py:2200–2219`.
+
+Os dois ramos consumidores são:
+
+- Comercial: `app/ponto/motor_calculo_v2.py:3663–3696`.
+- 12x36: `app/ponto/motor_calculo_v2.py:3196–3239`.
+
+Ambos descontam a pausa, gravam `intra_descontada` e alimentam o trabalhado, a base da HE e o noturno.
+
+### Por que a L-084 existente não protege esse desconto
+
+A janela de HE pergunta ao juiz pelas pontas reais em `app/ponto/motor_calculo_v2.py:1817–1829`. Sua resposta protege a geometria da janela. A decisão da pré-assinalação vem depois, em `:3663` ou `:3196`.
+
+A pontualidade também pergunta ao juiz em `:2376`, mas pode retirar o marco de saída quando a saída está próxima do início da pausa, precisamente a classe do caso apresentado (`:2560–2565`).
+
+Consequência: nem `_janela_fora_por_l084` nem a lista `dias_cadastro_x_realidade` constituem seleção completa para medir o problema. `app/ponto/motor_calculo_v2.py:1820–1829,2560–2565,3148`.
+
+### Fixture versus produção
+
+`PausaParcialCol1023PelaRegraTest` monta escala comercial, ata própria e janela HE desligada. Chama o motor real e o calculador, exigindo 480 trabalhados e zero de intra indenizada. `app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:39–125,737–753`.
+
+Para as pontas exatas da fixture:
+
+```text
+500 minutos de envelope
+− 20 minutos de pausa alcançada
+= 480 minutos trabalhados
+```
+
+`app/ponto/motor_calculo_v2.py:2217–2218,3674–3691`.
+
+**Em produção, o mesmo ramo existe.** Se a célula real satisfizer as guardas da função, ocorrerá o mesmo desconto. A ata, o DNA integral, o vínculo gerador e os segundos das batidas reais necessários para confirmar essa execução específica estão [nao verificado].
+
+### Quem grava
+
+| Destino | Local |
+|---|---|
+| Agregação das horas trabalhadas pelo motor | `app/ponto/motor_calculo_v2.py:324–325` |
+| Gravação de `FechamentoMensal` | `app/ponto/services/fechamento.py:1265–1269,1423–1437` |
+| Lavratura do dia pago, versão motor | `app/ponto/services/fechamento.py:1469–1506` |
+| Alimentação do calculador pela pausa carimbada | `app/ponto/calculador/alimentacao.py:35–39,147–176` |
+| Lavratura do oráculo | `app/ponto/services/fechamento.py:1520–1555` |
+| Escrita de `DiaPago` | `app/ponto/services/dia_pago.py:364–382` |
+
+O desconto nasce no motor e chega tanto ao mensal quanto à testemunha diária pelas respectivas portas. Os valores efetivamente gravados para col1023 estão [nao verificado].
+
+## 3. Histórico e menor correção
+
+### Onde a pergunta se perdeu
+
+| Marco | Evidência |
+|---|---|
+| c64 | Barrada porque descontava pausa em dia L-084 e criava HE50. `app/docs/RELATO.md:14785` |
+| c68 `5c4bd06b2` | Superada pelo aval específico das 11:43. `app/docs/RELATO.md:14872–14876` |
+| c69 `d1d09c9f7` | Cura construída após esse aval. `app/docs/RELATO.md:14915` |
+| c70 `96b3d9268` | Chegou a perguntar ao juiz em `turnos.py:1819`, ainda em candidata. `app/docs/RELATO.md:14941,14968` |
+| c73 e voltas posteriores | Encerradas sem pouso. `app/docs/CORTES.md:859,977` |
+| b1 `220d058f6` | Construção reduzida à pausa fixa. `app/docs/RELATO.md:12407` |
+| `939e356b1` | Pouso documentado da b1 às 22:55 de 21/12. `app/docs/RELATO.md:12487` |
+
+A b1 é o primeiro pouso documentado dessa construção reduzida. A cópia fornecida não contém histórico Git. O commit exato em que a consulta foi retirada ou deixou de ser incorporada está **[nao verificado]**. [nao verificado]
+
+### Correção mínima proposta
+
+1. **Origem.** Na função `_pausa_pre_assinalada`, antes de carimbar e devolver a janela, consultar `_cadastro_nao_descreve` com as pontas reais e os marcos datados pelo dia do turno. Reutilizar as funções de distância existentes. `app/ponto/motor_calculo_v2.py:2199–2219,2321–2337`, `app/ponto/janela_he.py:20–69`.
+
+2. **Resposta.** Em dia L-084, impedir o desconto cadastral e preservar a valoração anterior determinada pelo aval. Publicar o dia em CADASTRO x REALIDADE pela origem existente, com deduplicação. `app/docs/PROMPTS.md:3996`, `app/ponto/motor_calculo_v2.py:1861–1884`.
+
+3. **Testemunha.** Corrigir o gabarito de col1023 para 500 minutos trabalhados. Exigir desconto zero, HE e pendente iguais à main e publicação em CADASTRO x REALIDADE. Cobrir janela HE ligada e desligada, além do controle com cadastro que descreve o dia. `app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:737–753`, `app/docs/PROMPTS.md:3996`.
+
+4. **Indenização e limite.** A retirada do carimbo também reabre o ramo anterior de intra suprimida, que influencia o limite de HE. É necessário conferir esse resultado contra a main. A c64 já demonstrou o efeito de retirar aquela indenização: 39,9 minutos indevidos de HE50. `app/ponto/motor_calculo_v2.py:3679–3690,3817–3824`, `app/docs/RELATO.md:14785`.
+
+**Quem mais lê a decisão:**
+
+- Teto da pontualidade: `app/ponto/motor_calculo_v2.py:1169–1178`.
+- Agregação diária da HE: `app/ponto/motor_calculo_v2.py:3817–3824`.
+- Calculador e releitura dos períodos: `app/ponto/calculador/alimentacao.py:147–176,627–638`, `app/ponto/calculador/periodo.py:761–783`.
+- Lista CADASTRO x REALIDADE: `app/ponto/services/cxr_na_lista.py:79`.
+
+**PAREI ! para construir.** A menor alteração proposta toca `motor_calculo_v2.py`. O aval das 11:20 de 21/12 era restrito àquela fatia, posteriormente encerrada. Exige aval explícito de Ronald. `CLAUDE.md:122–123`, `app/docs/PROMPTS.md:4175`, `app/docs/BACKLOG.md:2955`.
+
+## 4. Sonda da frota
+
+Existe uma medida histórica, registrada em `app/docs/RELATO.md:14901`, feita em 18/12 sobre a candidata c68.
+
+| Comp. | Colabs L-084 | Dias L-084 | Minutos |
+|---|---:|---:|---:|
+| 10 | 11 | 23 | 596 |
+| 11 | 6 | 9 | 191 |
+| 12 | 5 | 6 | 112 |
+
+Esses números abrangem a sondagem histórica da pausa em parte. A reprodução na árvore atual está [nao verificado].
+
+### Sonda proposta
+
+Duas etapas para reduzir o custo:
+
+- Selecionar candidatos pelo juiz da ata e pelo mesmo juiz L-084, incluindo a margem de segundos que a ata perde ao registrar HH:MM. `app/ponto/juiz_batida.py:89–110,225`, `app/ponto/motor_calculo_v2.py:2196–2198`.
+- Apurar somente as competências dos colaboradores candidatos pela `autoridade_do_periodo` e somar o desconto realmente devolvido pelo motor. `app/ponto/services/espelho.py:1031,1239–1259`, `app/ponto/calculador/alimentacao.py:35–39`.
+
+```python
+import signal
+from collections import defaultdict
+
+from django.db import connection, transaction
+
+from escala.models import CelulaDia
+from ponto.calculador.alimentacao import pausas_descontadas_do_motor
+from ponto.calculador.nucleo import periodos_do_resultado
+from ponto.janelas import periodo_apuracao, janela_fechamento
+from ponto.janela_he import marco_de_saida, minutos_ate_o_marco
+from ponto.juiz_batida import periodos_do_dia
+from ponto.motor_calculo_v2 import MotorBase, localizar
+from ponto.services.espelho import autoridade_do_periodo
+
+ANO = 2026
+MESES = (10, 11, 12)
+
+
+def prazo(signum, frame):
+    raise SystemExit("INCOMPLETA: prazo da sonda excedido")
+
+
+def distancias(cel, entrada, saida):
+    ec = cel.escala_geradora
+    cels = {(cel.colaborador_id, cel.data): cel}
+    hi, hf, _, _ = ec.marcos_do_dia(cel.data, celulas=cels)
+
+    if hi is None or hf is None:
+        return None, None
+
+    e, s = localizar(entrada), localizar(saida)
+    ms = marco_de_saida(s, hi, hf, e, cel.data)
+    return (
+        -minutos_ate_o_marco(e, hi, cel.data),
+        (ms - s).total_seconds() / 60,
+    )
+
+
+signal.signal(signal.SIGALRM, prazo)
+signal.alarm(50)
+
+try:
+    with transaction.atomic():
+        with connection.cursor() as cursor:
+            cursor.execute(
+                "SET TRANSACTION ISOLATION LEVEL "
+                "REPEATABLE READ, READ ONLY"
+            )
+            cursor.execute("SET LOCAL statement_timeout = '4s'")
+            cursor.execute("SET LOCAL lock_timeout = '2s'")
+
+        juiz = MotorBase()
+        candidatos = {}
+        janelas = {}
+        dias_candidatos = set()
+        totais = defaultdict(float)
+
+        inicio = periodo_apuracao(10, ANO, 2)[0]
+        fim = periodo_apuracao(12, ANO, 28)[1]
+
+        qs = CelulaDia.objects.filter(
+            data__range=(inicio, fim),
+            escala_geradora__isnull=False,
+            escala_geradora__tipo_escala__intervalo_indenizavel=False,
+            ata__has_key="lampadas",
+        ).select_related(
+            "escala_geradora__tipo_escala",
+            "colaborador__empresa",
+        )
+
+        # Primeira passagem: candidatos pela célula real.
+        for cel in qs.iterator(chunk_size=2000):
+            col = cel.colaborador
+            ec = cel.escala_geradora
+            cels = {(col.pk, cel.data): cel}
+
+            if not ec.pausas_do_dia(cel.data, celulas=cels):
+                continue
+
+            r = periodos_do_dia(
+                cel, ec.tipo_escala, com_intervalo=False
+            )
+            if (
+                r["desalinhado"] or r["em_aberto"]
+                or r["nao_sei"] or r["orfas"]
+                or not r["entrada"] or not r["saida"]
+            ):
+                continue
+
+            de, ds = distancias(cel, r["entrada"], r["saida"])
+            if de is None or ds is None:
+                continue
+
+            # Margem conservadora para os segundos ausentes da ata.
+            if not any(
+                juiz._cadastro_nao_descreve(de + a, ds + b)
+                for a in (-1, 1)
+                for b in (-1, 1)
+            ):
+                continue
+
+            for mes in MESES:
+                chave = (col.empresa_id, mes)
+                if chave not in janelas:
+                    janelas[chave] = janela_fechamento(
+                        mes, ANO, col.empresa
+                    )
+                ini, f = janelas[chave]
+                if ini <= cel.data <= f:
+                    candidatos[col.pk, mes] = (col, ini, f)
+                    dias_candidatos.add((mes, col.pk, cel.data))
+
+        # Segunda passagem: desconto efetivo pelo motor real.
+        for (cid, mes), (col, ini, f) in candidatos.items():
+            aut = autoridade_do_periodo(
+                col, ini, f, competencia=(ANO, mes)
+            )
+
+            for p in periodos_do_resultado(aut.resultado):
+                if p.pausa_pre_assinalada_min is None:
+                    continue
+
+                desconto, _ = pausas_descontadas_do_motor(p)
+                if desconto <= 0:
+                    continue
+
+                dia = aut.resultado.dia_da_jornada[id(p)]
+                if not ini <= dia <= f:
+                    continue
+
+                cel = aut.celulas[cid, dia]
+                de, ds = distancias(cel, p.entrada, p.saida)
+
+                if juiz._cadastro_nao_descreve(de, ds):
+                    assert (mes, cid, dia) in dias_candidatos
+                    totais[mes, cid, dia] += desconto
+
+        transaction.set_rollback(True)
+
+    for mes in MESES:
+        linhas = {
+            (cid, dia): minutos
+            for (m, cid, dia), minutos in totais.items()
+            if m == mes
+        }
+        print(
+            "COMP", mes,
+            "COLABS", len({cid for cid, dia in linhas}),
+            "DIAS", len(linhas),
+            "MINUTOS", round(sum(linhas.values()), 2),
+        )
+
+    print("COMPETENCIAS_APURADAS", len(candidatos))
+    print("DIAS_CANDIDATOS", len(dias_candidatos))
+    print("COMPLETA")
+
+finally:
+    signal.alarm(0)
+```
+
+A sonda usa o corte de cada empresa (`app/ponto/janelas.py:22–66`), o dia atribuído pelo motor e o leitor único do desconto (`app/ponto/calculador/alimentacao.py:35–39`).
+
+O corpo é compatível com o molde `bin/sombra.sh --rodar`, identificado em `bin/sombra.sh:612–628`. Para execução sem alteração dos dados de apuração da sombra, há também `bin/sonda_leitura.sh --sombra`, pois o `--rodar` repõe a lavra antes de executar a sonda (`bin/sombra.sh:136–173,624`).
+
+Execução, contagens atuais e conclusão integral em menos de um minuto: **[nao verificado]**. O limite de tempo proposto interrompe a sonda antes de publicar contagens incompletas.
+
+Nenhum arquivo foi criado ou alterado durante esta leitura.
 
 ## 23/12 13:42 · sessao a065fa082653 · - · - · origem=Ronald (tmux)
 
@@ -1119,14 +1448,4 @@ Extensões diretamente relacionadas, com contagem por métodos declarados:
 
 Os 174 testes OK, 151 IDs, 76 itens de matriz e o estado de `wt-v3` são registros históricos (`app/docs/BACKLOG.md:1779`). Execução atual e situação de commit [nao verificado].
 
-## 23/12 12:46 · sessao c28c139aa6b2 · - · - · origem=Ronald (tmux)
-
-- **S1:** cobertura parcial em `app/ponto/tests/test_o280_bateria_da_lei.py:1915` e `app/ponto/tests/test_v3_dobra_split_noturno_porta.py:96`. Fixture proposta, CLT 6x1, E00 S04 E05 S08, previsto 420. Pela L-035, 240 + 180 = 420 minutos-relógio, equivalentes a 480 legais. Vermelho previsto em `app/ponto/calculador/regras.py:82-89`. Lei em `app/docs/LEIS.md:85`. Horários do caso original [nao verificado].
-- **S2:** cobertura parcial em `app/ponto/tests/test_dia_pago_soma.py:273-297`. Fixture proposta, normal E07 S14 com pausa preassinalada 11–12, previsto 360, intra 0, mais período classificado como FT E15 S22, intra 60. Resultado 0 + 60 = 60. Também cabe caso de intra normal positiva. Fundamento em `app/docs/LEIS.md:79-80` e `app/docs/PROMPTS.md:299`. Vermelho previsto em `app/ponto/calculador/regras.py:885-896` e `app/ponto/calculador/alimentacao.py:390-435`.
-- **S3:** SEM LEI. O trabalhado da L-093 inclui a FT do dia misto? Previsto 660, normal 630 e FT 420 dão teto 30 ou máximo de 660 − 1.050 e zero, conforme a resposta. `app/docs/BACKLOG.md:2955`, `app/docs/LEIS.md:113`, `app/docs/PROMPTS.md:4215`. Teste próximo em `app/ponto/tests/test_teto_pausa_batida.py:503` cobre apenas a exclusão da FT da cura do desconto da pausa. Destino skip com a pergunta.
-- **S4:** cobertura parcial do fator em `app/ponto/tests/test_cl38d_hora_reduzida_12x36.py:140`. Fixture proposta, empresa CCT Vigilantes, início da competência em 12x36, troca para 6x1, E22 S02 E03 S05, previsto 360. Regra 360 × 60/52,5 = 411,428571 legais (`app/docs/LEIS.md:86`). Vermelho previsto pela retenção do fator mensal em `app/ponto/calculador/alimentacao.py:479-495,597-608,653`. Cadastro e batidas de 14/11 em `app/docs/BACKLOG.md:2574` trazem ressalva de pertença e C9. FALTA DADO de 07/11; os minutos absolutos dos dias reais permanecem [nao verificado].
-- **REFATORA:** `app/docs/CORTES.md:859,977` determina autoridade única no juiz e consumo em um sítio pelo motor. col1023 E10 S18:20, escala 14:40–23, pausa 18–19 preassinalada, previsto 440, trabalho 500 − 20 = 480, HE pendente 40, intra e HE paga zero (`app/docs/RELATO.md:326,14756,14760`, `app/docs/LEIS.md:79-82,117-119`). Cobertura numérica parcial em `app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:408-444`, inclusive pausa não alcançada. Faltam a prova do juiz único, o cadastro específico do col1023 e os dados dos sete casos c71 e dos 18 dias da medida.
-
-S1 e S2 cabem na porta real de `test_v3_dobra_split_noturno_porta.py`, S4 na bateria de troca de vínculo e CCT, REFATORA em `test_intervalo_pre_assinalado_contrato.py`, S3 como pergunta pendente. As execuções permanecem [nao verificado].
-
-_6807 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6808 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
