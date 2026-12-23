@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 22/12/2026 21:59:55.** Transcript: `c2f342ed-ac0c-44ea-b0f4-0a2cc1936bd6.jsonl` (1.0 MB). Acoes na janela: **27**.
+**Medido em 22/12/2026 22:05:28.** Transcript: `c2f342ed-ac0c-44ea-b0f4-0a2cc1936bd6.jsonl` (1.0 MB). Acoes na janela: **29**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 22:01:07 | Bash | Espera unica pelo veredito do juiz de rc (teto 5 min) | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
+| 22:01:05 | Bash |  | `cd /home/ronald/saas-hasner; date '+%d/%m %H:%M:%S'; kill -0 1419448 && echo "host_1 viva"; ls logs/POUSO-REGRAVA-NA-SKILL/host_1/r.rc 2>&1 \| tail -1; tail -1 logs/POUSO-REGRAVA-NA-SKILL/host_1/carga.txt; cat logs/POUSO-REGRAVA-NA-SKILL/host_1/volta.out \| tail -3` |
 | 21:56:01 | Bash | Espera unica pelo veredito do juiz de rc (teto 5 min) | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 21:55:59 | Bash | Commita o RELATO na main | `cd /home/ronald/saas-hasner; git diff --cached --quiet && ! git rev-parse -q --verify MERGE_HEAD && git add app/docs/RELATO.md && git commit -q -F - <<'EOF' RELATO: volta_D2 da causa D da DIA colhida com 1 vermelho so (calendario), contagem em partes explicada, volta_jp6 da PIRAMIDE armada Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com> EOF echo rc=$?; git log --oneline -1; git status --sh ...` |
 | 21:55:55 | Bash | Registra a colheita no RELATO e nos PROXIMO | `cd /home/ronald/saas-hasner; cat ~/.claude/projects/-home-ronald-saas-hasner/memory/relato-tem-vocabulario-proibido.md \| tail -12; python3 - <<'EOF' import subprocess,time h=time.strftime('%H:%M') p='app/docs/RELATO.md'; s=open(p,encoding='utf-8').read() a='-- (21:45) bateria de host da skill viva desde 21:20, a ultima verde levou uns 48 min; Codex novo so depois dela e da host_p4' assert s.count ...` |
