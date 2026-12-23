@@ -1,7 +1,259 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 16:23** · publicado em **23/12/2026 16:23** (UTC-3)
+> Ultima resposta processada: **23/12/2026 16:26** · publicado em **23/12/2026 16:26** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 16:26 · sessao 98f54b85b39c · - · - · origem=Ronald (tmux)
+
+### Leis e convivência
+
+- **Origem da cura:** ampliação da foto dentro da porta existente, conforme LEI-AKITA 1, 2 e 8 (`CLAUDE.md:11,14,29`, `app/docs/LEIS.md:59-61`). A foto lê os valores persistidos por cada escritor.
+- **Padrão:** `CQRS com projecoes reconstruiveis`, que nomeia expressamente `DiaPago` e `FechamentoMensal` (`app/docs/GLOSSARIO.md:25`, `app/docs/LEIS.md:144,146`).
+- **Guarda:** L-113 prevalece fora da `GUARDA_COMPETENCIA`. A competência 09 permanece protegida. As competências 10 e 11 seguem as autorizações vigentes, inclusive a emenda da regravação da 11 (`app/docs/LEIS.md:127,160-161`, `app/docs/CORTES.md:817,1126,1293-1299`).
+- **Script órfão:** L-111 exige remoção no ato após migração do último chamador. Mudança de instrumento tem pouso próprio conforme L-105 (`app/docs/LEIS.md:133,139`, `app/docs/CORTES.md:519,956`).
+- **Teto:** duas voltas, reduzindo ou encerrando se esgotadas. Se a obra dependesse de juiz ainda em unificação, seria fatia da dona (`app/docs/CORTES.md:920,979`).
+
+### Arquivos e obras vivas
+
+| Obra | Convivência |
+|---|---|
+| ORDEM-CADASTRO-CELULA | Fatias 1 e 2 encerradas sem pouso. K1 viva, fechamento/publicador em saldo (`app/docs/BACKLOG.md:2232`, `app/docs/RELATO.md:1435`). |
+| DIA-DA-BATIDA-JUIZ-UNICO | Consome a lavra e possui intervenções em `dia_pago.py` e `fechamento.py`. Concentrar O196 na fotografia (`app/docs/RELATO.md:1748,1753`). |
+| O121 | Fatias 2 e 3 pendentes. Fatia 4 encerrada, desenho C em saldo (`app/docs/BACKLOG.md:1414-1417`). |
+| V3-BATERIA | Casos de cálculo pela regra, fora do RED específico da fotografia (`app/docs/BACKLOG.md:1779`, `app/docs/LEIS.md:138,159`). |
+| PIRAMIDE | Guarda e mapa em obra. Leitura direta da autoridade permitida quando responde à pergunta inteira sem recalcular (`app/docs/BACKLOG.md:2421`, `app/docs/CORTES.md:928`). |
+
+PAR e FOLHA-ONLINE encerradas sem pouso (`app/docs/BACKLOG.md:2195,2654`), liberando a disputa histórica por `recalcular_fechamento.py` (`app/docs/RELATO.md:6326,6370`). Conflitos concretos com diffs das cópias de obras vivas [nao verificado].
+
+O teste existente `app/ponto/tests/test_o208_contador_do_recalculo.py:25,60,71,84` importa `RUBRICAS` e `foto`. O teste de escopo já cobre seleção todo/nominal/vazia/empresa (`app/ponto/tests/test_fechamento_escopo_colabs.py:54-70`).
+
+**Perguntas de lei: 0.** As leis vigentes respondem ao recorte de fotografia, sem criação de autoridade. Qualquer apply protegido conserva a exigência de aval literal (`app/docs/LEIS.md:59-62,69,140,160-161`).
+
+## 23/12 16:25 · sessao ca89abd577cc · - · - · origem=Ronald (tmux)
+
+Leitura concluída. O contrato deve reaproveitar `CAMPOS_DIA` e `CAMPOS_AJUSTE`, comparar as chaves naturais de ambas as versões e manter as unidades originais. `rubricas_do_dia` oferece um recorte de apresentação e deixa campos lavrados de fora. (`app/ponto/services/dia_pago.py:33-46,354-382,994-1021`).
+
+A fotografia precisa distinguir colaboradores processados, linhas mensais e linhas diárias, inclusive as recusas da lavra e os vetos da guarda. (`app/ponto/services/fechamento.py:1124-1156,1507-1594,1631-1634`).
+
+As citações e o contrato detalhado foram enviados ao agente principal. Nenhuma alteração de arquivo foi realizada.
+
+## 23/12 16:25 · sessao 3dd2b53a5fe1 · O121 · leitura · origem=Code
+
+RESUMO: achado | proximo: rodar sonda no tenant | onde: app/docs/CORTES.md:548
+
+**x_1:** 11 pessoas na competência 11 e 16 na 12. O critério `valores_do_gravado != None` comprova existência do mensal, inclusive se todos os valores estiverem zerados. (Anexo `x_1_medida.txt:2-3`, `app/ponto/portas/regen_exportada.py:77-84`.)
+
+### 1. Saída do universo
+
+| Caminho | Resultado |
+|---|---|
+| Desligamento anterior à janela | Exclusão legítima. `app/ponto/services/fechamento.py:557-573` |
+| Desligado com demissão nula | Exclusão legada. Legitimidade do cadastro [nao verificado]. `app/ponto/services/fechamento.py:540` |
+| Vínculo encerrado | Isoladamente, permanece no universo. `app/colaboradores/services/vinculo.py:917-942` |
+| Empresa trocada ou corte alterado | Pode alterar a elegibilidade do desligado pela janela da empresa atual. `app/ponto/services/fechamento.py:561-572` |
+| Cadastro apagado | O mensal protege o colaborador contra exclusão (`PROTECT`). `app/ponto/models.py:410-412` |
+
+Demissão dentro ou depois da janela mantém a pessoa no universo. Motivo histórico de cada ID [nao verificado]. `app/ponto/services/fechamento.py:561-573`.
+
+### 2. TXT
+
+**Quem permanece fora do universo fica fora do TXT efetivamente gerado.**
+
+- Tela → prévia → `dias_que_seguram` → `classificar_export` sobre o gravado. `app/templates/folha/exportar.html:30`, `app/folha/views.py:339-376`, `app/folha/fora_da_folha.py:151`.
+- POST → `gerar_dominio_txt` → `recalcular_fechamento_mes(somente_leitura=True)` → `classificar_export` → `montar_linhas_export` → `validar_layout_dominio` → `conteudo_do_txt` → `ExportacaoDominio.registrar` → download. `app/folha/urls.py:21`, `app/folha/views.py:201-319`.
+- Existem guardas de autorização, integração, prontidão da porta, existência de mensal, linhas emitíveis e layout. Há aviso de reexportação e retenções. Guarda específica para x_1 [nao verificado]. `app/folha/views.py:127-196,262-319`.
+- A prévia pode identificar demissões anteriores ou dentro da janela como `rescisao_modulo_proprio`. `app/folha/export.py:54-61,987-992`.
+
+### 3. Relavratura e consumidores
+
+O valor fica parado enquanto a pessoa estiver fora. O escritor restringe inclusive chamadas individuais pelo universo. Batidas e alterações de células podem disparar relavratura. Justificativas também podem invalidar o carimbo. `app/ponto/services/fechamento.py:758-762,2357-2365`, `app/ponto/registro_batida.py:276-285`, `app/ponto/portas/celula.py:596-606`, `app/ponto/services/justificativa.py:452-456`.
+
+O escritor canônico é `recalcular_fechamento_mes`. Existem também restauração e operações de carimbo. `app/ponto/services/fechamento.py:1423,1646-1698,1765-1776`.
+
+Leitores adicionais encontrados incluem:
+
+- Saldo de rescisão. `app/folha/services/rescisao.py:71-86`.
+- Relatórios de horas e inconsistências. `app/relatorios/views.py:76,147`.
+- Detalhe 360, inteligência e ranking HE. `app/colaboradores/services/detalhe.py:115`, `app/inteligencia/resumo.py:36`, `app/folha/services/ranking_he.py:111`.
+- Comparação do cartão e retrato de dias pagos. `app/relatorios/cartao_pela_celula.py:241`, `app/ponto/services/dia_pago.py:532`.
+
+### 4. Lei viva
+
+**Existe corte expresso:** desligado com demissão anterior à janela deve ter a linha aposentada, com `status=encerrado` e `derivado_em=NULL`. `app/docs/CORTES.md:548`.
+
+A implementação ainda apresenta somente os status aberto, aprovado e exportado. `app/ponto/models.py:403-415`.
+
+Para outras causas de exclusão, **lei falta** [nao verificado]. Candidatas lidas: L-113 (`app/docs/LEIS.md:160-161`), O50 (`app/docs/CORTES.md:939-944`) e O121 (`app/docs/CORTES.md:996-1005`).
+
+### 5. Saídas existentes
+
+- **Pago × devido:** comando avulso para competência entregue. Ausência de cálculo cai em `sem_devido`, imprime o motivo e fica sem pauta gravada. `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:111-141,163-172`.
+- **Tela de fechamento:** omite x_1 pelo próprio universo. `app/ponto/views.py:1141-1165`.
+- **Vigia de projeções vencidas:** alcança o resíduo se `derivado_em=NULL`. `app/ponto/services/fechamento.py:2188-2241`.
+- **Porta pré-TXT:** mede gravado/lavratura inclusive de pessoas excluídas do TXT, mas essas divergências ficam fora do contador bloqueante. `app/folha/porta_export.py:719-752`.
+
+Cobertura dos IDs pelas listas ao DP e execução efetiva dessas verificações [nao verificado].
+
+### 6. Sonda
+
+Executar no shell já posicionado no tenant. `None` representa ausência de apuração. Os minutos usam o mapeamento vigente das rubricas, com a falta integral convertida de `horas_falta`, pois o TXT a emite em dias. `app/folha/export.py:388-475,825-859,1156-1163`, `app/ponto/models.py:432`.
+
+Tempo efetivo [nao verificado]. A sonda tem limite de execução de 150 segundos e timeout SQL.
+
+```python
+import signal
+import traceback
+from django.db import connection, transaction
+
+from colaboradores.models import Colaborador
+from colaboradores.services.desligamento import esta_desligado
+from ponto.models import FechamentoMensal
+from ponto.janelas import janela_fechamento
+from ponto.services.fechamento import (
+    universo_da_competencia,
+    recalcular_fechamento_mes,
+)
+from folha.export import (
+    competencia_entregue,
+    classificar_export,
+    montar_linhas_export,
+    eventos_do_fechamento_da_competencia,
+    _rubricas_map,
+)
+
+IDS = {
+    11: [41, 510, 667, 746, 832, 929, 939, 946, 951, 963, 997],
+    12: [270, 292, 518, 569, 638, 723, 746, 909, 921, 946,
+         951, 963, 967, 1022, 1023, 1033],
+}
+ANO = 2026
+
+
+class PrazoSonda(BaseException):
+    pass
+
+
+def timeout(*_):
+    raise PrazoSonda()
+
+
+def minutos(fechamento, rubricas):
+    if fechamento is None:
+        return None
+    eventos = eventos_do_fechamento_da_competencia(fechamento)
+    eventos = list(eventos) + [('falta_diurna', fechamento.horas_falta)]
+    totais = {}
+    for evento, horas in eventos:
+        rubrica = rubricas.get(evento)
+        codigo = rubrica.codigo_fopag.zfill(4) if rubrica else (
+            'sem_rubrica/' + evento
+        )
+        totais[codigo] = totais.get(codigo, 0) + float(horas or 0) * 60
+    return {k: round(v, 2) for k, v in totais.items()}
+
+
+def sonda():
+    if connection.schema_name == 'public' or connection.in_atomic_block:
+        raise RuntimeError('Exige schema tenant e transacao propria')
+
+    with transaction.atomic():
+        with connection.cursor() as cursor:
+            cursor.execute("SET TRANSACTION READ ONLY")
+            cursor.execute("SET LOCAL statement_timeout = '12s'")
+
+        for mes, ids in IDS.items():
+            pessoas = Colaborador.objects.filter(
+                pk__in=ids
+            ).select_related('empresa').in_bulk()
+
+            gravados = {
+                f.colaborador_id: f
+                for f in FechamentoMensal.objects.filter(
+                    mes=mes, ano=ANO, colaborador_id__in=ids
+                ).select_related('colaborador__empresa')
+            }
+
+            dentro = set(universo_da_competencia(mes, ANO).filter(
+                pk__in=ids
+            ).values_list('pk', flat=True))
+
+            opcoes = dict(
+                colaborador_ids=ids, somente_leitura=True,
+                retornar_objeto=True, propagar_falha=True,
+            )
+
+            devido = recalcular_fechamento_mes(
+                mes, ANO, calcular_devido=True, **opcoes
+            )
+            lido_txt = recalcular_fechamento_mes(mes, ANO, **opcoes)
+
+            for cid in ids:
+                c = pessoas[cid]
+                emp = c.empresa
+                g = gravados.get(cid)
+                inicio, _ = janela_fechamento(mes, ANO, emp)
+
+                if cid in dentro:
+                    motivo = 'no_universo_hoje'
+                elif esta_desligado(c) and c.data_demissao is None:
+                    motivo = 'desligado:data_demissao_nula'
+                elif esta_desligado(c) and c.data_demissao < inicio:
+                    motivo = 'desligado:data_demissao_antes_inicio'
+                else:
+                    motivo = '[nao verificado]'
+
+                f = lido_txt.get(cid)
+                fechs = [f] if f is not None else []
+                abertos = {}
+                if g is not None and g.status in ('aberto', 'aprovado'):
+                    abertos[cid] = g.turnos_abertos
+
+                itens = classificar_export(
+                    emp, mes, ANO, fechamentos=fechs,
+                    abertos_gravados=abertos,
+                )
+                linhas, entra = montar_linhas_export(
+                    emp, mes, ANO, itens=itens, fechamentos=fechs,
+                )
+                rubricas = _rubricas_map(emp)
+
+                print(dict(
+                    comp=mes,
+                    id=cid,
+                    motivo=motivo,
+                    empresa_exportada='sim' if competencia_entregue(
+                        emp.pk, mes, ANO
+                    ) else 'nao',
+                    minutos_gravados=minutos(g, rubricas),
+                    minutos_hoje=minutos(devido.get(cid), rubricas),
+                    elegivel_txt=cid in entra,
+                    incluido_txt=bool(linhas),
+                ), flush=True)
+
+        transaction.set_rollback(True)
+
+
+anterior = signal.signal(signal.SIGALRM, timeout)
+signal.alarm(150)
+
+try:
+    sonda()
+except BaseException as erro:
+    atual = erro
+    while atual is not None:
+        for quadro in traceback.extract_tb(atual.__traceback__):
+            print('ERRO', type(atual).__name__,
+                  quadro.filename, quadro.lineno, flush=True)
+        atual = atual.__cause__
+    raise SystemExit(1) from None
+finally:
+    signal.alarm(0)
+    signal.signal(signal.SIGALRM, anterior)
+
+print("FIM OK")
+```
+
+Limitação da função real: existem capturas internas na montagem da grade que convertem exceções em campos nulos, mesmo com `propagar_falha=True`. Para os IDs que continuarem fora do universo, esse laço sequer executa. `app/ponto/services/fechamento.py:758-762,1359-1378`.
 
 ## 23/12 16:23 · sessao 4c1bb9fbc46a · ENTRADA-LOTE4-2312 · leitura · origem=Code
 
@@ -693,38 +945,4 @@ O teto de geração é por chamada. O diário grava no banco e sua detecção de
 
 **5. Fila 2 — exame noturno.** O veredito já estava interrompido hoje. Os seis tiros mortos em 23/12 poderiam consumir até 270 s adicionais, reduzindo a cobertura parcial, embora possam produzir respostas válidas. Piora efetiva [nao verificado]. `x_6_medidas.txt:5`, `eval/harness.py:73-86`, `eval/noturno.py:36-44`.
 
-## 23/12 15:56 · sessao 5ff7b8f872cc · - · - · origem=Ronald (tmux)
-
-- **F3:** continua a recusa integral de calendário misto. `alcance_calendarios_de_folga(ec, projecoes, *, hoje)` retorna os vetos e dias atingidos. Cabe na própria porta administrativa. A recusa ocorre antes da gravação, conservando o calendário e a foto. `app/escala/folgas.py:102-166`, `app/colaboradores/services/vinculo.py:510-518`.
-- **Central:** validação legada conserva K6/F6. A sonda deve comparar `estado_aplicacao_pergunta(disputa,p,*,ato_humano=False)` com a modalidade avulsa. Para aceite de folga, usar `checar_declaracao(*,colaborador,dias,tipo,ato_humano=False)`. As recusas precedem a escrita. `app/chamados/services/acoes_disputa.py:27`, `app/chamados/services/materializacao.py:893-963,983-1010`, `app/ponto/services/declarar_dia.py:135-161`.
-- **Vínculos:** regeneração passada e futura ainda conservam a guarda do TXT. A exposição pode ser medida por `competencia_fechada_para_celula` e `motivo_que_barra_ato_humano`; a ocorrência efetiva depende da intenção de alterar cadastro. O pós-vínculo ainda grava projeção de furos. `app/colaboradores/services/vinculo.py:358-375`, `app/ponto/portas/celula.py:254,355-370`, `app/colaboradores/services/pos_vinculo.py:72-105`.
-- **Cobrança humana:** `julgar_celula(...,apply_=False,forcar=True,toque=True)` permite medir candidatos ao pulo por competência entregue, comparando com `ato_humano=True`. A resposta efetiva após emissão continua [nao verificado]. `app/chamados/services/cobrar_dia.py:41-69`, `app/ponto/services/cartorio.py:1426-1434,1677-1681,2423-2541`.
-- **B4:** o aceite carimba pergunta quando existe folga lançada, mesmo se férias vencem pela precedência. Medir `o_dia_ja_e_folga(c,d) and fatos_do_dia(c,d)['faixa']=='ferias'`, e cruzar com perguntas de aceite. Há risco de carimbo incorreto, consequência monetária [nao verificado]. `app/chamados/services/validacao.py:545-582`, `app/ponto/services/declarar_dia.py:78-96`, `app/ponto/precedencia.py:274-289,468-496`.
-
-Nenhum teste ou escritor executado. O hash não pôde ser confirmado pela ausência de `.git` na cópia [nao verificado]. [nao verificado]
-
-## 23/12 15:55 · sessao 326517baeb33 · - · - · origem=Ronald (tmux)
-
-| Item | HEAD e condição | Saída e risco |
-|---|---|---|
-| Corrida entre grades | Ainda possível. `simular_trabalhou(colaborador,data,marcos,pausas,*,agora,batidas=None)` usa grades que releem vínculos e células. `app/ponto/services/veredito_celula.py:388-419,471-484`, `app/escala/utils.py:1438-1445` | Aviso ou bateria v3. Não há escrita pelo GET. POST refaz ensaio sob trava. `app/ponto/services/veredito_celula.py:512-552` |
-| `_abs_marcos` | Duplicação permanece. Trabalho imperfeito com marcos cadastrados chega a `_abs_marcos(data,marcos,pausas=None)`; autoridade existente `cadeia_do_dia(dia,marcos,pausas)`. `app/ponto/services/veredito_celula.py:57-79,411-419`, `app/escala/utils.py:331-364` | Bateria v3. Divergência de dinheiro [nao verificado]. |
-| F5 | Pós-vínculo permanece no atomic sob trava Empresa, após qualquer Resolver bem-sucedido. `reconciliar_apos_vinculo(colaborador,desde,ate=None,autor=None,motivo='',ja_julgados=())`. `app/ponto/views.py:3644-3659`, `app/colaboradores/services/pos_vinculo.py:56-116` | Bateria v3. Contenção da entrega pela trava é possível. `app/folha/export.py:601-620`. Dinheiro incorreto [nao verificado]. |
-| F6 | `recalcular_por_evento` retorna sem relavra se a pessoa está fora de `universo_da_competencia(mes,ano,empresa_id=None)`. `app/ponto/services/fechamento.py:511-572,2355-2368` | Sim, mantém gravado antigo potencialmente incorreto. O leitor de exportação consulta gravados. `app/folha/export.py:881-910`. Saída existente `sem_devido`, `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:97-142`. |
-
-Sonda F6 pode chamar `valores_do_gravado(colaborador,mes,ano)` (`app/ponto/portas/regen_exportada.py:77-84`) no complemento da queryset real do universo, contando pessoas e IDs de mensais. Dias atribuíveis, ocorrência de corrida, atos bem-sucedidos e sua contenção [nao verificado].
-
-Espias com `wraps` das funções reais `grade_dia` e `_abs_marcos`, durante o simulador, contam exposição a múltiplas grades e à função duplicada. Ocorrência concreta da corrida [nao verificado].
-
-Desvio de dieta informado ao coordenador. Uma janela de 146 linhas do comando de pauta foi lida sem justificativa prévia. Nenhum arquivo alterado.
-
-## 23/12 15:55 · sessao 69b7b5ae93e0 · - · - · origem=Ronald (tmux)
-
-- **Faltou/Justificado:** permanece. A view ativa `ato_humano` exclusivamente para Trabalhou avulso, e os outros vereditos gravam ausência aprovada após consultar somente a tranca. `app/ponto/views.py:3633-3636`, `app/ponto/services/veredito_celula.py:529-535,619-630`. A exposição é o veto de `motivo_que_barra_ato_humano(colaborador,dia)` sem tranca e com `veto_de_lancamento(colab,tipo,data,data_fim=None,excluir_pk=None,excluir_ausencias=())` favorável. `app/ponto/services/fechamento.py:2037-2106`, `app/ponto/precedencia.py:514-639`. Pode alterar célula e insumo de competência protegida. `app/ponto/services/veredito_celula.py:245-248`, `app/ponto/services/ausencia.py:232-275,768-770`.
-- **B3:** permanece a possibilidade de corrida. O ato avulso trava Empresa, porém a tranca grava diretamente e a publicação trava apenas o lote. `app/ponto/services/veredito_celula.py:515-535`, `app/ponto/services/fechamento.py:1784-1814`, `app/holerite/management/commands/processar_lote_holerite.py:125-146`. A relavra reconfirma veto. Consequência financeira efetiva [nao verificado]. `app/ponto/services/fechamento.py:2343-2346`.
-- **Trabalhou perfeito:** permanece. A F6 recusa antes do ensaio que reconhece o dia completo. `app/ponto/services/veredito_celula.py:529-551`. Sonda chama `competencia_fechada(colaborador,timestamp,*,data_turno=...)`, `_marcos_do_dia(colaborador,data,*,carga=None)` e `simular_trabalhou(colaborador,data,marcos,pausas,*,agora,batidas=None)` para identificar mensal aprovado e retorno `([], [], '')`. `app/ponto/janelas.py:87-114`, `app/ponto/services/veredito_celula.py:27-54,388-493`. Veto impede escrita.
-- **F1:** materialização da saída curada no HEAD, com rollback e motivo no envelope. `app/ponto/services/justificativa.py:820-824`, `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:1186-1224`. Outros atos de horário ainda propagam falha de relavra na confirmação. `app/ponto/services/veredito_celula.py:287-299`, `app/ponto/views.py:3619-3622`. Uma sonda estática não identifica falhas transacionais reais [nao verificado].
-
-`resolver_dia_oferecido_nas_datas(colaborador,datas,*,agora=None,carga=None)` permite restringir a medida à oferta-base, com `None` indicando desconhecimento. `app/colaboradores/services/calendario.py:293-339`.
-
-_6870 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6873 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
