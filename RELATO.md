@@ -1438,6 +1438,8 @@ PUXA FURO-APURADO-FALSE-EM-VEZ-DE-NONE -> DIA-DA-BATIDA-JUIZ-UNICO causa E: divi
 - 05:53 colhido ORDEM-CADASTRO-CELULA construtor_k1/r.rc (05:51 rc=0): 21 arquivos, lidos inteiros por mim, commit 95e0c0cdc na copia. Vai ao complemento da mesma construcao: chamado sem data ficou fora da cobranca individual, o que o corte nao pede; parametro por_fonte sem leitor; marca externa contaria como violacao no pre-fechamento; dubles antigos do K6 fora da lista. DESPACHO: suite em 3 partes e RED nas duas bases -> pista (volta_k1a, red_k1a) | complemento -> Codex construtor, com a lista real de vermelhos
 - 05:56 colhido ORDEM-CADASTRO-CELULA red_k1a/r.rc (05:56 rc=0): RED certo, 0 vermelho de importacao (o que reprovou a m11). Sobre a causa C sem a m11: 62 falhas por assercao e 5 erros, que nao contam como prova; sobre a base da m11: 16 falhas, 0 erro (cobranca, espinha, marco e carga automatica). Os 5 erros vao ao complemento
 - 05:58 colhido REABERTURA-QUE-A-PORTA-RECUSA medida_2312/r.rc (05:56 rc=0): 117 cartoes de 68 pessoas (comps 09 a 12) mostram ao admin o formulario de reabrir que a porta recusa, de 7.690 formularios; a condicao da cura separa os 117 com 0 falso positivo e 0 falso negativo. Passa na ENTRADA-DE-OBRA, teto 1 construcao e 1 verificador; a regra e o item A9 do aval RESPOSTA-DESENHO-F5-82-C-2311-2105. PUXADA REABERTURA-QUE-A-PORTA-RECUSA -> vaga 1. DESPACHO REABERTURA-QUE-A-PORTA-RECUSA: construcao -> Codex (construtor_r1) | RED, mutantes e suite -> pista | verif -> Codex
+- 06:05 colhido REABERTURA-QUE-A-PORTA-RECUSA construtor_r1/r.rc (06:03 rc=0): diff lido inteiro, so fio.py e testes, commit 7f2ce8f58 na copia. DESPACHO REABERTURA-QUE-A-PORTA-RECUSA: RED e 5 mutantes -> pista (recorte_r1) | verif -> Codex depois
+- 06:06 colhido REABERTURA-QUE-A-PORTA-RECUSA recorte_r1/r.rc (06:06 rc=0): RED certo por assercao (C1 e C6), controle 79 testes verde, 5 mutantes mortos. Juncao com a causa C da DIA em 7a1db4bf6, sem conflito. DESPACHO: volta em 3 partes -> pista (volta_r1) | verif unico -> Codex quando a volta fechar verde
 - 02:14 PUXADA DIA-DA-BATIDA-JUIZ-UNICO causa F, construtor_F1 -> vaga de construtor. Ordem do aval: D encerrada, E no verificador, G parada no teto; o runner nao tem passo pronto para o Codex. Dossie de 22/12 conferido: os arquivos de producao nao mudaram ate a main de hoje
 - 02:10 colhido DIA-DA-BATIDA-JUIZ-UNICO construtor_E3/r.rc (02:08 rc=0): 3o duble da causa E curado, diff lido, commit ea7e6303c na copia; recorte_E3 (controle e 1 mutante) nas pistas e o verificador da E religado atras dele
 - 02:10 colhido DIA-DA-BATIDA-JUIZ-UNICO volta_G1/r.rc (02:08 rc=3): suite da causa G nao largou, porque o controle do recorte estourou o teto de consulta por batida: 225 contra 224 no cenario de 3 chamados que ficam; os outros 3 cenarios cabem. O teto nao sobe (G-4); medida da base e da cura nas pistas, sem Codex
@@ -18069,6 +18071,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**23/12 06:04:58 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:1d976acf70 (6474 car., na trilha privada)
 
 **23/12 04:33:21 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:9203fcdcdd (47 car., na trilha privada)
 
