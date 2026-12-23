@@ -1,4 +1,4 @@
-# AVAIS NA MESA — 14
+# AVAIS NA MESA — 15
 
 > Gerado por `bin/gerar_avais.py` a partir de `app/docs/PENDENTES_RONALD.json`.
 > **So itens ABERTOS.** Item respondido SOME daqui na proxima geracao -- a historia dele fica
@@ -20,10 +20,11 @@
 | 12 | `CAUSA-F-SAIDA-VIRA-FALTA` | **ok-desenho** | 2026-12-23T04:37 | 16 pessoas em 28 dias com falta falsa nas comps 11 e 12; so 2 pessoas mudam de minuto (col841 e col992); suite inteira com 15 vermelhos. A volta unica do aval acabou. | `aval Ronald: CAUSA-F-SAIDA-VIRA-FALTA: opcao (a)   OU   opcao (b)` |
 | 13 | `CAUSA-H-COBRANCA-NA-VIRADA` | **ok-desenho** | 2026-12-23T04:37 | 17 cobrancas de 16 pessoas mudariam (2 na comp 9, 6 na 11, 8 na 12, 1 na 01); em 15 falta mesmo a saida. 0 minuto muda. 1 bloqueio do verificador; a volta unica do aval acabou. | `aval Ronald: CAUSA-H-COBRANCA-NA-VIRADA: opcao (a)   OU   opcao (b)` |
 | 14 | `CAUSA-B-ABRIR-OU-NAO` | **ok-desenho** | 2026-12-23T04:37 | Dias que faltam na lista: 9 pessoas e 10 dias na comp 11, 16 e 17 na 12. Minuto mudado: 1 pessoa (col200, comp 11), e a cura tiraria 240 min que ela bateu e poria 1 falta. Comp 12: 0 minuto. | `aval Ronald: CAUSA-B-ABRIR-OU-NAO: opcao (a)   OU   opcao (b)` |
+| 15 | `ESMERIL-REGISTRO-DA-SOMBRA` | **ok-desenho** | 2026-12-23T04:45 | 14 defeitos, 5 deles nascidos dessa peca; 3 reprovacoes pela mesma classe (a11, a15b, a16d); a fatia nunca teve teto escrito. | `aval Ronald: ESMERIL-REGISTRO-DA-SOMBRA: opcao (a), teto de uma volta   OU   opcao (b)` |
 
 ---
 
-Total no JSON: **285** · aberto **14** · respondido **111** · sem-motivo **160**.
+Total no JSON: **286** · aberto **15** · respondido **111** · sem-motivo **160**.
 
 > `sem-motivo` nao e "resolvido": e *"ninguem julgou este item"*. A ordem de 18:4x proibe
 > triar os 163 antigos, entao eles ficam ai, nomeados, em vez de serem chutados para um lado.
