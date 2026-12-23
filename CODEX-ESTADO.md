@@ -1,7 +1,32 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 07:47** · publicado em **23/12/2026 07:48** (UTC-3)
+> Ultima resposta processada: **23/12/2026 07:48** · publicado em **23/12/2026 07:53** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 07:48 · sessao f344fac16a91 · ESMERIL-DA-FABRICA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code certifica suite, RED e mutantes; opus verifica | onde: bin/tests/test_registro_job.sh:1192
+
+Entrega completa em [r.md](/tmp/tmp.vKJVkTwtCn/r.md), com os nove bloqueios, as asserções vermelhas na BASE, os trechos antes e depois de cada mutante e o diff.
+
+**Resultados locais**
+
+- 25 casos verdes no controle.
+- 16 casos vermelhos por asserção na BASE.
+- 18 execuções de mutantes vermelhas por asserção.
+- `bash -n`, `py_compile` e `git diff --check` passaram.
+
+`bin/tests/test_registro_job.sh:1192`.
+
+O diff contra a main ficou vazio nos três scripts da sombra. Foram alterados exclusivamente os nove arquivos autorizados.
+
+```text
+9 files changed, 604 insertions(+), 892 deletions(-)
+```
+
+A quantidade de avisos perdidos quando escritor e canal falham simultaneamente fica declarada como desconhecida na medida. `bin/registro_job.py:761`.
+
+Certificação independente, efeito em produção e IO físico ininterruptível [nao verificado].
 
 ## 23/12 07:47 · sessao 87888f8bab16 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
 
@@ -2310,13 +2335,4 @@ A L-113 prevê aviso ao DP quando o gravado entregue muda. O corte específico d
 
 [truncado em 20000 de 20407 caracteres]
 
-## 23/12 06:55 · sessao 037490d5573b · - · - · origem=Ronald (tmux)
-
-- Cron diário `processar_cartorio --apply` às 06:27, 07:10 e 07:22, respectivamente para empresas 2, 3 e 4. A expressão “cartório das 07:22” corresponde ao último disparo. `app/config/crons.py:17,668-671` e `app/docs/CRONS.md:72`.
-- Seleciona colaboradores distintos com células anteriores a hoje, da empresa indicada, sem filtro de situação ou competência. `app/ponto/management/commands/processar_cartorio.py:25-29,47-71`.
-- O julgamento verifica a impressão dos insumos e pula células em dia, respeitando as guardas. A lavra da célula que altera veredito ou ata aciona o fechamento por evento da competência a que pertence seu dia. `app/ponto/services/cartorio.py:1657-1694,2209-2241`, `app/ponto/portas/celula.py:1551,1608-1628,1868-1889`, `app/ponto/services/fechamento.py:1993-2000,2374-2387,2401-2406`.
-- A competência 11 não consta da guarda. O comando mensal `recalcular_fechamento` não tem cron próprio. `app/ponto/services/fechamento.py:39-53`, `app/config/crons.py:1239-1249`.
-- A execução efetiva em produção e os colaboradores recalculados são [nao verificado].
-- Conforme decisão fornecida em x_4, qualquer mudança segue à lista ao DP. Os grupos qualificam a diferença para essa lista. [nao verificado] quanto à localização da decisão em arquivo do repositório.
-
-_6716 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6717 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
