@@ -1,7 +1,24 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 05:02** · publicado em **23/12/2026 05:02** (UTC-3)
+> Ultima resposta processada: **23/12/2026 05:04** · publicado em **23/12/2026 05:04** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 05:04 · sessao 7f8093d69ff0 · - · - · origem=Ronald (tmux)
+
+### 3. Já faz e dependências
+
+- **Nenhum dos oito ciclos desaparece integralmente com a fatia 1.** C1–C4, C7 e C8 têm contraparte no Plano de Folgas, já ordenado. C5 e C6 envolvem edição de calendário, fechamento/reabertura de vigência e ESCALA-AUTO. `app/escala/views_plano_folgas.py:115-124,214-252`, `app/escala/folgas.py:828-851`, `app/colaboradores/services/vinculo.py:731-756,820-844,1231-1238`.
+- **FOLGA-TRABALHADA-RESOLVE:** o bloqueio B1 registrado era Resolver E→C contra declaração pela pergunta C→E. A fatia 1 informada resolve essa inversão. Dependência específica de C1–C8 [nao verificado]. Permanece a dependência dos juízes da DIA e da competência. `app/docs/RELATO.md:2725,2730,2871`, `app/ponto/services/veredito_celula.py:514-528`, `app/chamados/services/validacao.py:591-599`, `app/ponto/services/declarar_dia.py:203-223`.
+- **P4-SYNC-FERIADO:** C2 é o impedimento explicitamente documentado, inclusive com modo N. O sync pretendido adquire C antes de V, enquanto a recusa restaura V/D antes de adquirir C. `app/docs/RELATO.md:16366`, `app/chamados/services/acoes_chamado.py:144-157`, `app/colaboradores/services/vinculo.py:1116-1137`. Também precisa da ordem antecipada de C1, especialmente executor de vínculo com aceite, que adquire C depois da escrita de V. `app/colaboradores/services/vinculo.py:313-329,411-425,53-61`. A própria porta de feriado adquire V antes da regeneração que pode pedir E/C. `app/colaboradores/services/vinculo.py:959-1015`, `app/ponto/portas/celula.py:286-298`. Modo N já existe. `app/chamados/models.py:3301-3306`.
+- P4 pode participar de um C5 equivalente, pois a regeneração futura trava todas as D alcançadas antes de filtrar o vínculo dono. Seu RED de integração deve conferir essa possibilidade e C8 quando adquirir E antes de C. Existência das condições iniciais em produção [nao verificado]. `app/ponto/services/cadastro_futuro.py:52-67`, `app/escala/folgas.py:828-851`, `app/chamados/services/passivo_validado.py:431-449`.
+
+### 6. Fatia 3
+
+O contrato permanece necessário. Qualquer redução da fatia 2 deve preservar a conferência das arestas C1/C3 quando a fatia 3 ampliar os escritores protegidos por Empresa. O ciclo entre calendário e publicador da m9 foi registrado expressamente. `app/docs/RELATO.md:191-192`.
+
+O fechamento já dispõe de aquisição ordenada, releitura e recusa por ordem incorreta. `app/ponto/services/fechamento.py:779-797,1118-1152,2433-2453`. O publicador atual grava o carimbo `publicado_em` sem trava de Empresa demonstrada, alterando a resposta do K9. `app/holerite/management/commands/processar_lote_holerite.py:124-147`, `app/folha/export.py:711-742`.
+
+K1 permanece transferido à obra, com cadastro pela tela, trilha, desfazimento, medida na sombra e portão da espinha. A carga por Empresa termina uma transação antes de adquirir a próxima. `app/docs/BACKLOG.md:2231`, `app/docs/CORTES.md:702`, `app/docs/RELATO.md:2100-2101,2133`. A base guardada da m11 e o histórico Git estão [nao verificado], pois a cópia não contém repositório Git.
 
 ## 23/12 05:02 · sessao 079c34209381 · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
 
@@ -1431,86 +1448,4 @@ O escritor durável permanece centralizado no módulo, que reutiliza a publicaç
 
 Há leitores efetivos no código, `recupera` e `medida`. O primeiro efeito real, a cobertura efetiva em produção e o cumprimento do percentual esperado estão [nao verificado]. `bin/registro_job.py:367,795`
 
-## 23/12 04:37 · sessao 2cf77d209859 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-RESUMO: achado | proximo: sessão rodar RED, mutantes, suíte e DIFF 10/11/12 | onde: app/ponto/tests/test_dia_causa_c.py:140
-
-### Cura
-
-- Crédito parcial e DiaPago passam a consumir o mapa publicado pelo motor. `app/ponto/services/credito_parcial.py:72`, `app/ponto/services/dia_pago.py:113`.
-- A recusa `sem_dia_da_jornada` preserva o mensal válido e a lavra anterior, utilizando o savepoint existente. A falha técnica mantém o rollback. `app/ponto/services/fechamento.py:1508`, `app/ponto/services/dia_pago.py:380`.
-- A sinalização de recusa alcança o evento e a REGEN, preservando a lavra anterior inclusive na passagem pelo retrato. `app/ponto/services/fechamento.py:2370`, `app/ponto/portas/regen_exportada.py:298`.
-- Ambas as testemunhas declaram cobertura incompleta. O contador de divergências efetivamente medidas continua sendo cobrado. `app/folha/porta_export.py:108`, `app/folha/porta_export.py:596`, `app/folha/porta_export.py:728`.
-
-**LEI-AKITA** — juízes novos=0, padrão=Single Source of Truth. `app/ponto/services/dia_pago.py:113`.
-
-**Except/fallback novos no diff: 0, esperado no máximo 1.** Reutilizado o bloco de tratamento existente em `app/ponto/services/fechamento.py:1508`.
-
-### RED
-
-Testes escritos antes da cura. A execução Django ficou bloqueada por `ModuleNotFoundError: django.core`, em `app/manage.py:11`.
-
-| Caso | BASE e asserção que deve cair |
-|---|---|
-| C1 | Líquido 30, esperado 0. `test_dia_causa_c.py:140` |
-| C2 | Líquido 0, esperado 30. `test_dia_causa_c.py:145` |
-| C3 | Líquido 50, esperado 20. `test_dia_causa_c.py:150` |
-| C7 | Líquido 30, esperado 0. `test_dia_causa_c.py:189` [nao verificado] |
-| C8 | Líquido 30, esperado 0 na composição A/B. `test_dia_causa_c.py:198` [nao verificado] |
-| C12 | Ausência da recusa declarada, cobrada por `assertLogs`, e substituição indevida da lavra anterior. `test_dia_causa_c.py:218` [nao verificado] |
-| C13 | Motivo de não medição ausente, cobrado por `assertEqual`. `test_dia_causa_c.py:301` [nao verificado] |
-
-C1–C3 foram observados na execução isolada das funções da BASE e da cura, em memória. A execução integrada permanece [nao verificado].
-
-Controles C4, C5, C6, C9, C14, C15, C16 e C17 escritos em `app/ponto/tests/test_dia_causa_c.py:158`, `:164`, `:177`, `:208`, `:244`, `:253`, `:269`, `:281`. [nao verificado]
-
-### Mutantes para a sessão
-
-| Mutante | Patch | Asserção que deve matar |
-|---|---|---|
-| M1 | Trocar `_dia_de(p, dia_da_jornada)` por `timezone.localtime(p.entrada).date()` em `credito_parcial.py:79`. | C1/C2, líquido mensal. |
-| M2 | Somar `creditos.get(d + timedelta(days=1), 0)` ao crédito de D em `credito_parcial.py:93`. | C2, 30 minutos líquidos. |
-| M3 | Acumular o excedente em saldo para o dia seguinte em `credito_parcial.py:91`. | C3, conservação dos 20 minutos. |
-| M4 | Trocar `.update(...)` pela atribuição do último mapa em `fechamento.py:441`. | C8, processamento da composição. |
-| M5 | Trocar a recusa por `return timezone.localtime(p.entrada).date()` em `dia_pago.py:118`. | C12, recusa e lavra anterior. |
-| M6 | Remover o tratamento específico, executando sempre o rollback em `fechamento.py:1510`. | C12, mensal processado. |
-| M7 | Substituir a condição da recusa por `True` em `fechamento.py:1510`. | C15, `assertRaises(RuntimeError)`. |
-| M8 | Retirar `not recusou_motor` em `fechamento.py:1576`. | C12, `assertNotIn(chave, completas)`. |
-| M9 | Retornar `([], None)` ou `[]` na ausência de cobertura em `porta_export.py:109`, `:349`. | C13, contadores de não medição. |
-
-Execução dos nove mutantes pela sessão [nao verificado].
-
-### C-4 e quem mais lê
-
-O motor publica a chave antes de incluir o período. A composição mescla os mapas. Não encontrei produtor atual de período sem chave. `app/ponto/motor_calculo_v2.py:2879`, `:2911`, `:2913`, `:3146`, `app/ponto/services/fechamento.py:441`.
-
-A partição FT exige a chave antes da dobra mensal. A fixture dessa pré-condição está em `app/ponto/tests/test_dia_causa_c.py:292`. Sua execução permanece [nao verificado].
-
-O calculador já consome o mapa e declara ausência de resposta. O retrato lê o gravado e a grade. `app/ponto/calculador/alimentacao.py:399`, `:460`, `app/ponto/services/dia_pago.py:478`.
-
-### Catracas
-
-- Dívida J medida **25 → 23**. `app/ponto/tests/test_contract_no_batida_date.py:406`.
-- Censo efetivo A1=6, A2=15, B1=42, B2=163, pareadores=9, derivações=45, ocorrências=95. `app/core/tests/test_medida_turno_do_par.py:38`, `:140`.
-- Seis testes estruturais executados em memória com `unittest` passaram, segundo os selos em `app/core/tests/test_medida_turno_do_par.py:523`, `:553` e `app/ponto/tests/test_contract_no_batida_date.py:427`.
-
-### Expectativas invertidas
-
-- `test_o116_lavratura_le_o_dia_do_motor.py:61` — pela C-2, fornecer o mapa é obrigatório.
-- `test_o116_lavratura_le_o_dia_do_motor.py:65` — pela L-007/L-085, mapa sem a chave exige recusa declarada.
-- Fixtures em `test_dia_pago_soma.py:235`, `:262`, `:280` receberam a identidade publicada. [nao verificado]
-
-### Dublês pendentes fora da lista autorizada
-
-- `app/ponto/tests/test_o140_furo_lavrado.py:81`, `:97`, `:107`, `:157`, `:160`, `:171`, `:175` — fornecer mapa aos períodos sintéticos.
-- `app/folha/tests/test_porta_do_export.py:502` — fornecer mapa aos dois períodos.
-- `app/ponto/tests/test_ramo2b_c2u_export.py:22` — expectativa civil desmentida pela C-5. Deve exigir cobertura incompleta.
-- `app/ponto/tests/test_juiz_unico_eventos.py:653` — atualizar a expectativa da chamada com a saída `lavras_sem_dia`.
-
-### Pendências
-
-Suíte Django, RED integrados, mutantes, contagem efetiva de consultas e DIFF das competências 10, 11 e 12 [nao verificado]. [nao verificado]
-
-A construção está na cópia indicada, aguardando a sessão de certificação. Nenhum commit realizado. [nao verificado]
-
-_6653 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6654 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
