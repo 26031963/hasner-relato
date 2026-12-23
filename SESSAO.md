@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 23/12/2026 17:00:07.** Transcript: `b6caf494-baa0-4263-a22f-a125450c76a4.jsonl` (7.9 MB). Acoes na janela: **259**.
+**Medido em 23/12/2026 17:05:28.** Transcript: `b6caf494-baa0-4263-a22f-a125450c76a4.jsonl` (7.9 MB). Acoes na janela: **261**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 17:02:06 | Bash | Espera única da sessão, até 5 min | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
+| 17:02:05 | Bash |  | `cd /home/ronald/saas-hasner; grep -v 'Permission denied' /tmp/claude-1001/-home-ronald-saas-hasner/ca56af74-7049-4f32-b34f-44abe5cf9b90/tasks/bme0dixou.output; echo "== rc novos"; find logs -mindepth 2 -name 'r.rc' -newermt '2026-12-23 16:56:55' 2>/dev/null \| while read f; do echo "$f: $(cut -c1-300 "$f")"; done; s=$(pgrep -af 'wt-piramide-juncao-p8/bin/tests/test_' \| grep -oE 'tests/test_[a-z0- ...` |
 | 16:57:00 | Bash | Espera única da sessão, até 5 min | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 16:56:58 | Bash |  | `cd /home/ronald/saas-hasner; grep -v 'Permission denied' /tmp/claude-1001/-home-ronald-saas-hasner/ca56af74-7049-4f32-b34f-44abe5cf9b90/tasks/bc7h9kako.output; echo "== rc novos"; find logs -mindepth 2 -name 'r.rc' -newermt '2026-12-23 16:51:55' 2>/dev/null \| while read f; do echo "$f: $(cut -c1-300 "$f")"; done; s=$(pgrep -af 'wt-piramide-juncao-p8/bin/tests/test_' \| grep -oE 'tests/test_[a-z0- ...` |
 | 16:52:03 | Bash |  | `cd /home/ronald/wt-piramide-juncao-p8/bin/tests && ls test_*.sh \| awk '/test_hora_da_secao_nao_e_futura/{print "selo",NR} END{print "de",NR}'; date '+%H:%M:%S'` |
