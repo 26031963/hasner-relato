@@ -1578,6 +1578,7 @@ PUXA FURO-APURADO-FALSE-EM-VEZ-DE-NONE -> DIA-DA-BATIDA-JUIZ-UNICO causa E: divi
 - 09:30 colhido O121 verif_f2t1d/r.rc (09:29 rc=0) -- bloqueia 1, fila 2: B1 da volta anterior fechado, M11 morto pelo motivo certo; novo D-2, por duvida (leitura antecipada de vinculos fora da janela). Pergunta no topo atualizada para 4 pontos
 - 09:30 CORRECAO das 09:27: o verif_f2t1d NAO esperava a bateria; o lancador dele, feito por mim, nao tinha codex_pode e o Codex rodou das 09:27 as 09:29 dentro da rodada exclusiva da SELOS-LENTOS (volta_prova). Se ela cair por teto, a queda nao e prova limpa: ler o dividiu da medida_2.txt. Os outros lancadores vivos tem a trava, conferidos
 - 10:06 SELOS-LENTOS volta_prova, 2a rodada: bateria de host terminou 10:04 com 143 verdes em 2.648 s; test_censo_antes_da_vaga em 206 s de 420 (na 1a rodada estourou os 420); 168 mutantes mortos; o Codex da O121 dividiu 6% do tempo e nao derrubou (medida_2.txt). Falta a suite, na pista3. ESMERIL volta_ultima largou 10:04 na rodada exclusiva, entao o Codex segue esperando
+- 10:20 colhido SELOS-LENTOS-CENSO-300 volta_prova/r.rc (10:19 rc=0) -- volta verde em 8a4dfb777: 143 selos de host, 21.525 testes, 168 mutantes mortos. DESPACHO SELOS-LENTOS-CENSO-300: verif_prova -> Codex verificador, larga depois da bateria da ESMERIL; depois opus final, juncao com a main de hoje, inteira e bateria (em comboio com a ESMERIL se ela fechar verde)
 - 02:14 PUXADA DIA-DA-BATIDA-JUIZ-UNICO causa F, construtor_F1 -> vaga de construtor. Ordem do aval: D encerrada, E no verificador, G parada no teto; o runner nao tem passo pronto para o Codex. Dossie de 22/12 conferido: os arquivos de producao nao mudaram ate a main de hoje
 - 02:10 colhido DIA-DA-BATIDA-JUIZ-UNICO construtor_E3/r.rc (02:08 rc=0): 3o duble da causa E curado, diff lido, commit ea7e6303c na copia; recorte_E3 (controle e 1 mutante) nas pistas e o verificador da E religado atras dele
 - 02:10 colhido DIA-DA-BATIDA-JUIZ-UNICO volta_G1/r.rc (02:08 rc=3): suite da causa G nao largou, porque o controle do recorte estourou o teto de consulta por batida: 225 contra 224 no cenario de 3 chamados que ficam; os outros 3 cenarios cabem. O teto nao sobe (G-4); medida da base e da cura nas pistas, sem Codex
@@ -18209,6 +18210,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**23/12 10:19:52 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:3cf21137a3 (891 car., na trilha privada)
 
 **23/12 08:46:06 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:eeaad48463 (8110 car., na trilha privada)
 
