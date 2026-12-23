@@ -1,7 +1,66 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 13:27** · publicado em **23/12/2026 13:28** (UTC-3)
+> Ultima resposta processada: **23/12/2026 13:34** · publicado em **23/12/2026 13:34** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 13:34 · sessao 2afa463642ee · ORDEM-CADASTRO-CELULA · construtor · origem=Code
+
+RESUMO: achado | proximo: Code rodar a suite e conferir o G-4 | onde: app/chamados/services/fio.py:607
+
+### G-1 e G-2 — Executados
+
+`empresas_exportadas_no_escopo` restaurada byte a byte ao texto de `b83ca6726`. O restante de `fechamento.py` foi conferido byte a byte contra a BASE.
+
+Diff final da volta de quatro linhas adicionadas e quatro retiradas, exclusivamente em `app/ponto/services/fechamento.py:1880`.
+
+### G-3 — Respostas da guarda
+
+| Cenário | Fonte K10 | `exportada` | Guarda de exportação |
+|---|---|---|---|
+| Marca ativa, sem TXT | `paga_fora_do_sistema` | False | Não inclui |
+| TXT vigente e marca ativa | `exportacao` | True | Inclui |
+| TXT vigente e holerite publicado | `exportacao` | True | Inclui | [nao verificado]
+
+O TXT tem precedência sobre a marca no K10. A guarda responde como na main nesses três cenários, considerando os mesmos dados. Referências `app/folha/services/competencia_paga.py:57`, `app/ponto/services/fechamento.py:1902` e `app/ponto/services/fechamento.py:1926`.
+
+### G-4 — Diff contra `b83ca6726`
+
+Inventário de produção obtido por `git diff --name-only b83ca6726 -- app ':!*/tests/*' ':!app/docs'`.
+
+| Arquivo e função | Resposta sem marca |
+|---|---|
+| `app/chamados/services/fio.py:607` — `montar_chamados_fio` | **Diferente.** Com cabeçalho fechado e sem alvo da porta, o formulário passa a aparecer e usa o contador do cabeçalho. |
+| `app/ponto/management/commands/materializar_turnos.py:37` — `handle` | Igual. Preserva os vetos por TXT vigente e holerite publicado. |
+| `app/folha/models.py:233` — `anotar_vigencia` | Igual na chamada padrão. A opção `acervo_completo` acrescenta eleição pela leitura já realizada. |
+| `app/ponto/services/fechamento.py:1880` — `empresas_exportadas_no_escopo` | Corpo idêntico. Mesma resposta com dados estáveis. |
+| `app/ponto/services/fechamento.py:1905` — `marcos_da_competencia` | Marco visual diferente por decisão da K1. |
+| `app/chamados/services/cobranca_folha.py:39` — `muda_a_folha` | Mesmo predicado com dados estáveis, acrescentando motivo e destino. |
+| `app/chamados/views_cobrar.py:24` — `cobrar_chamado` | Diferente. Passa a recusar cobrança individual com TXT vigente. |
+| `app/chamados/views_cobrar.py:69` — `cobrar_massa` | Acrescenta informações de exclusão à resposta. |
+| `app/templates/chamados/painel_gestao.html:69` | Acrescenta a lista de excluídos na confirmação da cobrança. |
+| `app/core/juizes.py:367` | Novo registro do K10. |
+| `app/core/portas.py:78` | Novo registro da entidade e da porta de escrita. |
+| `app/folha/admin.py:24` | Novos métodos administrativos do cadastro da marca. |
+| `app/folha/services/competencia_paga.py:23` | K10 e suas funções auxiliares são novos. |
+| `app/folha/migrations/0014_competenciapagaforadosistema.py:10` | Nova operação de esquema. |
+
+**Outro achado independente da marca:** `app/core/censo_escritas.py` também mudou.
+
+- `__init__`, `_colher_ligacoes` e `visit_ClassDef` passam a registrar modelos do admin e origem dos parâmetros (`:293`, `:410`, `:507`).
+- `_modelos_do_admin`, `visit_Call` e `_escrita_do_admin` passam a reconhecer escritas administrativas (`:517`, `:559`, `:609`).
+- `_candidatos_por_vinculo`, `_valor_dos_vinculos` e `_projecao` passam a compartilhar a resolução de vínculos, inclusive parâmetros (`:637`, `:667`, `:690`).
+
+O resultado do censo pode mudar independentemente da existência de marca. Inventário executado [nao verificado].
+
+Há ainda uma diferença possível sob concorrência na guarda. O K10 julga a fotografia de TXT já lida, enquanto a leitura direta do K6 consulta novamente o acervo na anotação de vigência. A igualdade em todas as intercalações concorrentes permanece [nao verificado]. Referências `app/folha/models.py:242`, `app/folha/export.py:702` e `app/folha/tests/test_competencia_ja_paga.py:103`.
+
+### RED e mutante
+
+Nenhum teste foi alterado. O mutante consiste em recolocar o import de `competencia_entregue` na função restaurada e retornar diretamente pelo K6. [nao verificado]
+
+Os selos existentes fornecem a resposta por `marcos_da_competencia`, conforme `app/chamados/tests/test_e4_backfill_porta_c3.py:774` e `app/chamados/tests/test_e4_backfill_guarda_competencia.py:37`.
+
+Suíte, motivo individual dos 22 vermelhos e morte do mutante [nao verificado]. A certificação fica com o Code e o verificador. [nao verificado]
 
 ## 23/12 13:27 · sessao 9e7e5d63b46b · V3-BATERIA-DE-CASOS-PELA-REGRA · construtor · origem=Code
 
@@ -1770,10 +1829,4 @@ As três portas apresentam o protocolo original de aquisição e herança da som
 
 O dado x_5 informa 35/35 resultados esperados. Esses ensaios foram considerados na leitura. Reexecução independente, equivalência com a main e ocorrência efetiva dos contraexemplos em produção [nao verificado].
 
-## 23/12 11:53 · sessao f86fdd30f346 · - · - · origem=Ronald (tmux)
-
-- Chamado vivo pelo critério de x3 resulta de `VIVOS` e `dia_do_fato(ch, fortes=True)`. A pergunta pode estar vinculada a chamado de outro dia pela autoridade `chamado_que_lista`. `app/chamados/catalogo/motor.py:24`, `app/chamados/juizes.py:90-139`, `app/chamados/services/fio.py:98-119`.
-- Pedido gravado pode ser lido pelos campos `tipo`, `hora`, `motivo` de `contexto_json.marcos_faltantes`. O pedido atual vem de `carga_da_tarefa(...).tarefa(p,d)`, projetando `instancias`, `motivo`, `hora`, `razao`, `acoes`, `rota`, `fio` e `verbos`. `app/ponto/management/commands/detectar_ausencias.py:480-502`, `app/chamados/services/tarefa_do_dia.py:44-70`, `app/chamados/services/tarefa_do_dia.py:301-354`.
-- A tarefa declara zero escritores. O crédito de perguntas deixou de relavrar durante leitura e o cache do catálogo de ausências reside em memória. Há handlers que escrevem logs em arquivo. Recomendo desabilitar logging na sonda independente. `app/chamados/services/tarefa_do_dia.py:1280-1289`, `app/chamados/services/raiox.py:65-166`, `app/ponto/catalogo/ausencias.py:240-287`, `app/config/settings/saas.py:138-176`. Ausência absoluta de efeitos transitivos e duração real [nao verificado].
-
-_6801 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6802 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
