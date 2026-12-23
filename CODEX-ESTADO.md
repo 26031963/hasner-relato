@@ -1,7 +1,46 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 04:48** · publicado em **23/12/2026 04:48** (UTC-3)
+> Ultima resposta processada: **23/12/2026 04:51** · publicado em **23/12/2026 04:51** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 04:51 · sessao ca4865210af3 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+RESUMO: achado | proximo: Code certificar RED/verde e mutantes | onde: app/ponto/tests/test_dia_causa_c.py:47
+
+### Entrega
+
+- `app/ponto/tests/test_dia_causa_c.py:47` — base `turno_partido`. As variantes C5, C6, C9 e C17 passam pelo `save()` validado. Todas as asserções e chamadas `_confere` permanecem idênticas à BASE.
+- `app/ponto/tests/test_resolver_f1a.py:754` — acrescentado `lavras_sem_dia=set()`.
+- `app/folha/tests/_inventario_c3_mutantes.py:519` — carregadas as duas dependências de `_dia_de`.
+- `app/ponto/tests/ramo2b_c2u_mutantes.py:17` — atualizado o teste renomeado e substituído o mutante superado.
+
+### Rastro dos cadastros
+
+| Create | Validações e motivo da aceitação |
+|---|---|
+| Empresa, teste `:38` | CNPJ com 14 dígitos, normalizado pelo `save()`. Corte 21 válido. `app/colaboradores/models.py:40,172`, `app/core/identifiers.py:46`, `app/ponto/janelas.py:63`. |
+| Praça, teste `:41` | Campos textuais e defaults aceitos pela escrita ORM. `app/colaboradores/models.py:177`. |
+| Posto, teste `:40` | FKs previamente criadas. Receiver de reativação retorna em `created=True`, geofence fica em `on_commit`. `app/colaboradores/models.py:219,230`, `app/colaboradores/signals.py:58`, `app/ponto/signals.py:330,346`. |
+| Colaborador, teste `:42` | CPF normalizado para 11 dígitos. Matrícula gerada dentro de transação. Isenção falsa encerra o receiver. `app/colaboradores/models.py:294,319,415,427`, `app/core/identifiers.py:24`, `app/chamados/signals.py:304`. |
+| TipoEscala, teste `:46` | Código explícito, nível zero, modo duração derivado, campos tipados e escolhas válidas. Ciclo 5x2, jornada bruta 480 min, intervalo declarado 60 min e piso 60 min. Base aceita a virada. Sem pai, HPD ou segunda pausa. `app/escala/models.py:46,109,162,356,370,386,594,680,734,782,837,899,934`, `app/ponto/juiz_batida.py:155`. |
+| EscalaColaborador, teste `:50,66` | FKs existentes, inícios distintos, fim nulo nos creates. Vínculo anterior termina em D, novo começa em D+1. Os receivers de vigência e âncora retornam em criação; invalidam previsto, consultam folgas e recompõem o núcleo defensivamente. `app/escala/models.py:1007,1151,1185`, `app/escala/signals.py:18,54,111,137,162,189`, `app/ponto/signals.py:65,84`. |
+| TipoEscala de `_troca`, teste `:62` | Comercial diurno 08–11 em C8 e 06–11 em C9. Pisos respectivos de 0 e 15 min, duração declarada de 60 min. Mesmas validações do cadastro principal. `app/escala/models.py:6,356,370,782,934`. |
+| Células, teste `:69,172` | Chave colaborador/data única, geradoras existentes, origem válida, DNA serializável. Trabalho/folga responde pela célula; marcos recorrem ao tipo quando ausentes no DNA. `app/escala/models.py:1241,1271,1839,1855,1994`. |
+| Ausência, teste `:56` | Declaração aprovada, minutos positivos, um dia, sem fim declarado. `save()` carimba aprovação e preserva minutos. Unicidade por colaborador/tipo/dia. Cartório defensivo e consumidor pós-commit. `app/ponto/models.py:675,766,842,883,892,908`, `app/ponto/signals.py:97,179,314`. |
+| Feriado, teste `:188` | Data válida, abrangência nacional, campos territoriais vazios permitidos. Unicidade territorial/data. Regeneração retorna porque 10/12 antecede o relógio congelado em 23/01. `app/core/models.py:5,28`, `app/core/signals.py:14,28`, `app/ponto/services/cadastro_futuro.py:78`, `app/chamados/signals.py:358`. |
+
+As variantes também atravessam o piso legal. C5 tem 720/60 min, C6 tem 780/300 min com pausa dentro do turno, C9 tem 240 min e piso zero, C17 tem 480/60 min (`app/ponto/tests/test_dia_causa_c.py:164,180,213,288`, `app/escala/models.py:6,594,660`).
+
+O mapa publicado continua alimentado pelas mesmas identidades e datas, com fatias por vigência e corte 21 preservados (`app/ponto/tests/test_dia_causa_c.py:86,194,203`, `app/ponto/services/fechamento.py:280,440`, `app/ponto/janelas.py:22`).
+
+### RED e mutantes
+
+- **1.** Vermelho observado em x_2, `test_dia_causa_c.py:46`, pela recusa de `comercial` em `app/escala/models.py:372`.
+- **3.** Na BASE, cai `test_resolver_f1a.py:754` pela expectativa incompleta da chamada (`app/ponto/services/fechamento.py:2355`).
+- **4.** Na BASE, `_dia_de` levanta `NameError` ao alcançar `app/ponto/services/dia_pago.py:117`. Os mutantes de folga continuam visando a asserção de rubricas em `app/ponto/tests/test_inventario_escala.py:173,346`.
+- **5.** Na BASE, o carregamento do teste em `ramo2b_c2u_mutantes.py:44` usa nome inexistente. O novo mutante troca `return None` por `continue` na guarda de `app/folha/porta_export.py:349`. A medição perde o motivo declarado e deve cair em `app/ponto/tests/test_ramo2b_c2u_export.py:32`.
+
+**Conferência estática:** sintaxe AST dos quatro arquivos, preservação dos esperados e `git diff --check` conferidos. Execução dos testes, unicidade efetiva no banco e morte dos mutantes [nao verificado]. [nao verificado]
 
 ## 23/12 04:48 · sessao 7eafc2c295c4 · ORDEM-CADASTRO-CELULA · construtor · origem=Code
 
@@ -1482,19 +1521,4 @@ Nenhum ciclo adicional envolvendo a trava corrigida foi identificado nos caminho
 
 Execução concorrente, contenção efetiva e exaustividade dos caminhos indiretos [nao verificado].
 
-## 23/12 04:18 · sessao 08ea76607000 · - · - · origem=Ronald (tmux)
-
-**(1)** Há defeito no comando vigente. Os dias do alcance antigo pulam K6 e chegam à porta de ausência, mesmo em competência entregue. `app/ponto/management/commands/marcar_abandono_provisorio.py:95-112`. O comando está fora do cron, como ação de RH sob ordem. `app/config/crons.py:825,1520`. O censo literal encontrou referências em comentários e testes. Nenhum chamador de tela ou outro comando foi identificado. Execuções efetivas em produção [nao verificado].
-
-A trilha é consequência da criação, com ator `sistema_bot`. `app/ponto/management/commands/marcar_abandono_provisorio.py:34-39,104-112` e `app/ponto/services/ausencia.py:753-767,780-789`.
-
-**(2)** São duas medidas distintas.
-
-- 152 linhas de 9 colaboradores, 543 colaboradores varridos, 259 candidatos e 21,7 segundos, em 16/12. `app/docs/BACKLOG.md:3389`.
-- 2.045 dias em competências entregues, 60 colaboradores, caso o `--apply` fosse executado naquela fotografia. Simulação sem gravação. `app/docs/RELATO.md:2585,2663`.
-
-Faltam a distribuição por competência, os minutos, dinheiro efetivamente afetado, sobreposição das populações, duração atual e espera efetiva por TXT [nao verificado]. `CLAUDE.md:250-269`.
-
-**(3)** Cabe encerrar sem pouso, mantendo a restrição operacional e encaminhando a lista ao DP. Essa saída já está registrada em `app/docs/BACKLOG.md:1946,3389`. A lei manda aplicar saída existente quando suficiente, e o contrato sem teto impede nova abertura. `CLAUDE.md:270-283`.
-
-_6643 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6644 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
