@@ -1,7 +1,28 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 12:49** · publicado em **23/12/2026 12:49** (UTC-3)
+> Ultima resposta processada: **23/12/2026 12:50** · publicado em **23/12/2026 12:50** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 12:50 · sessao 3cb094b3a9cb · - · - · origem=Ronald (tmux)
+
+- `app/chamados/services/fabrica_da_celula.py:120-121` impede a pergunta quando `if cel.veredito and cel.veredito not in CelulaDia.VEREDITOS_ACUSAM: return []`.
+- `app/ponto/services/cartorio.py:2158-2182` exige `FURO_PARCIAL` nos códigos para emitir a cobrança parcial. O `concorde` com códigos vazios fica fora desse caminho.
+- `app/chamados/reconciliador.py:1321-1343` absolve chamados de turno conforme o veredito, salvo ata provisória. `:1305-1306` protege a conversa pendente. `app/chamados/juizes.py:1627-1631` protege resposta discordante ainda não decidida pelo administrador.
+- Leitura dos chamados por dia com `dias_do_fato` (`app/chamados/juizes.py:177`). Consultar todos os estados, com `VIVOS` definido em `app/chamados/catalogo/motor.py:24`. A existência de chamado nos 55 dias permanece [nao verificado].
+- `app/docs/LEIS.md:147` determina que “o passado fica FOTO ate fato novo”, com BACKFILL-UNICO registrado em `app/docs/BACKLOG.md:1110`. `app/docs/BACKLOG.md:1918` registra cura anterior da lavra prematura. `:2770` registra LAVRA-PREMATURA-CONCORDE como fechada sem mexida e sem dono. O corte atual `app/docs/CORTES.md:1502-1512` exige lista, desenho em papel e apuração do dono, sem construção.
+- A sonda pode chamar `cartorio.julgar_celula(..., apply_=False, forcar=True)` e instrumentar `ponto.supra_juiz.classificar_dia` para recolher os argumentos reais (`app/ponto/services/cartorio.py:1048,1115,1399-1402,1748-1755,2423,2510-2513`). Evitar `reconciliaria()` em transação READ ONLY, pois a leitura passa por uma trava `select_for_update` (`app/chamados/models.py:712-716,796-798,3304`).
+
+Todas as citações detalhadas foram encaminhadas ao agente principal.
+
+## 23/12 12:49 · sessao faf823b71aa3 · - · - · origem=Ronald (tmux)
+
+A porta mais relevante é `sem_ancora`: o juiz combina a âncora da grade com `folga_nao_definida`, mas a ata guarda somente o primeiro indicador. Assim, `ata.sem_ancora=False` ainda pode calar `FURO_PARCIAL` por defeito de cadastro 6x1 (`app/ponto/supra_juiz.py:290`, `app/escala/models.py:1388`, `app/ponto/services/cartorio.py:783`). Aplicação aos 55 dias [nao verificado].
+
+`julgada_em` pode avançar quando os insumos mudam, mesmo que o veredito permaneça idêntico. A decisão humana também conserva seu veredito enquanto o cartório atualiza ata/status (`app/ponto/portas/celula.py:1745`, `:1761`, `:1868`). A porta atual aceita somente `trabalhou`, `faltou`, `justificado` como vereditos administrativos (`app/escala/models.py:1919`).
+
+O Calendário traduz decisões de ausência e lê decisões administrativas da célula, sem gravar `concorde` (`app/colaboradores/services/calendario.py:621`, `:765`, `app/ponto/services/dia_decidido.py:365`).
+
+A sonda pode executar `julgar_colab` em lote, `apply_=False, forcar=True`, sob transação READ ONLY, instrumentando em memória a função real `classificar_dia` para capturar os insumos. A janela completa é necessária para preservar o pareamento (`app/ponto/services/cartorio.py:1015`, `:1034`, `:1048`, `:1237`).
 
 ## 23/12 12:49 · sessao 718ad71f7918 · - · - · origem=Ronald (tmux)
 
@@ -1348,161 +1369,4 @@ O escritor continua centralizado e reutiliza a publicação existente. Há leito
 
 A ausência de instrumentação automática das três portas da sombra está autorizada. O encerramento decorre do teto desta última volta. `app/docs/CORTES.md:1482`.
 
-## 23/12 11:52 · sessao a186e74979fa · PISTA-PESO · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 1 | proximo: registrar F10 e seguir o rito do pouso A | onde: bin/tests/test_pista_admissao.sh:46
-
-## 1. Bloqueios da c11
-
-| Bloqueio | Julgamento | Evidência |
-|---|---|---|
-| B1 — falhas anteriores ao lançamento | **Fechado** | `roda.out` é aberto antes do `Popen`. O NUL passa a produzir rc 71, seguido de limpeza e liberação da reserva. `bin/pista.sh:166-174`, `bin/pista_roda.sh:95-98,135-140`. |
-| B2 — reutilização de ID na volta | **Fechado** | O `mkdir` exclusivo impede reutilizar o diretório e lançar outro executor sobre o recibo existente. `bin/pista_retorno.sh:24-27`. |
-| B3 — `fim` truncado impede a volta | **Fechado** | A restauração confere colisões entre as raízes e realiza os renames sem interpretar datas. `bin/pista.sh:290-302`. |
-
-Nenhuma regressão de produção identificada nas alterações da c12 sobre a c11. Há uma fragilidade nova na repetição da prova de calendário, registrada em F10. `bin/tests/test_pista_admissao.sh:46-50,1053-1076`.
-
-## 2. Decisões do brief
-
-| Decisão | Julgamento | Evidência |
-|---|---|---|
-| D1 | **Cumprida** | Abertura anterior ao lançamento, descritor entregue ao executor e retirada da abertura posterior. `bin/pista.sh:166-174`, `bin/pista_roda.sh:119-133`. |
-| D2 | **Cumprida** | Captura estreita de `ValueError`, com limpeza antes do rc terminal. `bin/pista_roda.sh:95-104,135-145`. |
-| D3 | **Cumprida** | Guarda exclusiva, instalação do arquivo versionado no selo e comparação byte a byte descontando a guarda. `bin/pista_retorno.sh:25`, `bin/tests/test_pista_admissao.sh:723-727,822-842`. |
-| D4 | **Cumprida** | Retirada da inferência de calendário. `timedelta` continua necessário para a geração de IDs. `bin/pista.sh:151-159,295-302`. |
-| D5 | **Cumprida** | Quatro casos com as testemunhas requeridas. F9 corrigido pela espera do conteúdo `1` de `rc`. `bin/tests/test_pista_admissao.sh:410-422,829-842,895-916,1053-1076`. |
-| D6 | **Cumprida** | O censo literal solicitado consta da entrega. Os enumeradores genéricos também alcançam o arquivo novo, por exemplo `bin/tests/test_trava_teste.sh:41-64` e `bin/tests/test_recursos_sourced.sh:38-43`, sem identificar infração no servidor de retorno. `bin/pista_retorno.sh:1-56`, `x_a_entrega_c12.md:44`. |
-| D7 | **Cumprida** | As quatro mutações estão especificadas na entrega e suas mortes constam do placar. `x_a_entrega_c12.md:37-40`, `x_b_placar.txt:7-11`. |
-
-Existência física de `r.md` e instalação efetiva nas pistas [nao verificado].
-
-## 3. Segurança de `roda.out`
-
-- **Escrita antes da publicação:** possível e correta. O executor recebe stdout e stderr apontando para o arquivo já aberto no temporário. O rename conserva o inode e os descritores continuam válidos. `bin/pista.sh:162-174`.
-- **Perda de saída em publicação bem-sucedida:** o caminho examinado preserva os bytes escritos antes e depois do rename. O arquivo é aberto em append e stderr compartilha stdout. `bin/pista.sh:166-174`.
-- **Retenção do SSH ou da exclusão:** stdin aponta para `DEVNULL`, stdout e stderr para o arquivo, e o `Popen` usa o fechamento padrão dos demais descritores. A trava de admissão fica com o processo publicador. `bin/pista.sh:34-37,166-175`.
-- **Falha na abertura:** ocorre antes do `Popen`, portanto deixa zero executor lançado e zero pedido publicado. `bin/pista.sh:162-174`.
-
-**Falha depois do `Popen`.** Pode deixar transitoriamente um executor vivo sem pedido. A implementação não faz `kill` ou `wait` nesse caminho. Entretanto, antes de reservar peso ou executar Docker, o filho precisa adquirir a exclusão e conferir diretório, identidade e ausência de rc. Sem publicação válida, termina na guarda de autorização. `bin/pista.sh:167-174`, `bin/pista_roda.sh:27-28,119-132`.
-
-Essa janela já existia na c11. Na c12, um executor suspenso pode adicionalmente conservar aberto o inode do `roda.out` removido com o temporário até sua saída. A consequência demonstrada é retenção temporária do arquivo, sem nova autorização para executar a suite. `bin/pista.sh:162-174`, `bin/pista_roda.sh:121-123`.
-
-## 4. Servidor de retorno
-
-A guarda cobre ID corrente, adiantado, aniversário, retrocesso de relógio e dois pedidos simultâneos que produzam o mesmo nome. A exclusividade é aplicada à criação do diretório efetivamente solicitado. `bin/pista_retorno.sh:24-27`.
-
-O cliente trata corretamente rc 71 sem ID. Marca `_RP_SEM_ID`, tenta a outra pista elegível e, esgotadas as possibilidades, segue a política existente de rota. Pouso e ACORDA terminam com infraestrutura rc 71. `bin/suite.sh:638-656,669-677,399-410,825-831`.
-
-Ainda impedem a volta:
-
-- Pedido em `runs` sem `rc`, inclusive órfão legítimo produzido pelo predecessor que morreu entre a publicação e o lançamento. `x_5_servidor_atual.sh:24-27`, `bin/pista.sh:69-74,290-293`.
-- Colisão efetiva de nomes entre `runs` e `runs_antigos`. A conferência precede todos os renames. `bin/pista.sh:295-302`.
-
-Recibos terminais com `fim` vazio, truncado ou ausente podem ser restaurados pelo caminho atual. A ocorrência desses históricos nas pistas está [nao verificado]. `bin/pista.sh:295-302`.
-
-## 5. Captura de `ValueError`
-
-Para o NUL, a falha ocorre na validação local dos argumentos do `Popen`, antes de executar Docker. O caso18 exige ausência de lançamento, rc 71, peso zerado, remoção da cópia e conclusão do pedido seguinte. `bin/tests/test_pista_admissao.sh:64-65,895-916`.
-
-O `wait`, o `inspect` e a confirmação de término continuam fora da captura estreita. Uma exceção nesses pontos conserva a reserva. Nenhum produtor de `ValueError` posterior ao lançamento foi identificado no código examinado. `bin/pista_roda.sh:95-104,135-145`. Comportamento de exceções internas de outras implementações do Python [nao verificado].
-
-## 6. Selos e placar
-
-Os quatro casos executam os scripts versionados pela porta de produção, usando `SSH_ORIGINAL_COMMAND` e dublês de infraestrutura. A instrumentação do caso07 delega ao código original por `runpy`. `bin/tests/test_pista_admissao.sh:145-152,176-201`.
-
-| Caso | Testemunha conferida | RED e mutante no placar |
-|---|---|---|
-| 07 | Recusa sem ID, ausência de publicação e de tentativa de `Popen`, pedido seguinte concluído e stdout/stderr preservados. `bin/tests/test_pista_admissao.sh:410-422`. | RED07 e m1 morrem em `roda.out recusado publicou pedido`. `x_b_placar.txt:5,7`. |
-| 16 | Drenagem do predecessor, migração, volta, colisão recusada com arquivos preservados e pedido seguinte concluído. `bin/tests/test_pista_admissao.sh:730-842`. | m3 morre em `colisao aceitou id na volta`. `x_b_placar.txt:11`. |
-| 18 | NUL obtido da régua pelo pedido sem `--only`. Exige conclusão terminal e liberação do peso. `bin/tests/test_pista_admissao.sh:895-916`. | RED18 e m2 morrem em `labels_nul: falha anterior ao run prendeu pedido`. `x_b_placar.txt:8,10`. |
-| 23 | Restauração do histórico truncado, preservação dos bytes e recusa posterior da colisão. `bin/tests/test_pista_admissao.sh:1053-1076`. | RED23 e m4 morrem em `fim truncado impediu a volta`, com erro de interpretação de data. `x_b_placar.txt:6,9`. |
-
-Os quatro controles passaram e as sete execuções negativas atingiram as asserções esperadas no placar fornecido. `x_b_placar.txt:1-11`.
-
-**Sob carga:** as esperas são orientadas por eventos, com prazos de 15 segundos. Uma máquina suficientemente carregada ainda pode provocar timeout. Oscilação efetivamente observada nesses quatro casos [nao verificado]. `bin/tests/test_pista_admissao.sh:128-132,196-204,743-745,837-839`.
-
-As asserções retiradas também conferiam a integridade dos recibos durante as recusas temporais. Essa propriedade foi reancorada na recusa da publicação e na conferência dos arquivos restaurados. `bin/tests/test_pista_admissao.sh:730-749,813-842,1065-1076`.
-
-## FILA — 1
-
-**F10. A repetição do mutante D4 depende parcialmente do relógio real.**
-
-A retirada do formato de `date` com ano é correta para a c12. Quando o mutante restaura o código da c11, entretanto, esse formato volta a ser chamado e passa para `/bin/date` real. Dependendo do instante, a guarda temporal pode recusar o primeiro recibo válido antes de alcançar o `fim` truncado. A asserção continuará vermelha por outra causa. `bin/tests/test_pista_admissao.sh:46-50,1055-1070`.
-
-**Correção mínima:** fixar também o relógio com ano na preparação exclusiva do RED23/m4 e conferir o diagnóstico de `fromisoformat`. Na prova entregue, a causa correta está registrada. `x_b_placar.txt:6,9`.
-
-## BLOQUEIO — 0
-
-No diff inteiro, nenhum bloqueio adicional identificado. A decisão FIFO e a gravação da reserva continuam sob a mesma exclusão. O lançamento inconclusivo conserva o peso, e as consultas por ID preservam o acesso ao histórico. `bin/pista.sh:77-82,178-186`, `bin/pista_roda.sh:100-104,121-145`.
-
-A barreira operacional nas duas pistas, as medições posteriores, a identidade Git da cópia e a execução independente dos selos permanecem [nao verificado]. Conferência realizada exclusivamente por leitura.
-
-## 23/12 11:50 · sessao 9c9284800182 · SELOS-LENTOS-CENSO-300 · verificador · origem=Code
-
-RESUMO: bloqueia 3 | fila 1 | proximo: corrigir a montagem real e a validade da prova | onde: bin/tests/test_censo_antes_da_vaga.sh:277
-
-### Achados
-
-**BLOQUEIA 1. A cura continuará sem funcionar na bateria de host.**
-
-O produtor real da montagem instala o Git comum em `/tmp/selos-git` e reescreve o ponteiro Git da candidata. `certificado()` exige que o diretório comum se chame `.git`. Portanto, a montagem real provoca recusa mesmo depois do pouso. (`bin/suite_impacto_host.sh:320-325`, `bin/tests/test_censo_antes_da_vaga.sh:277-279`)
-
-R1 usa uma worktree convencional, fora desse isolamento. O verde da fixture deixa escapar precisamente o caminho utilizado pela bateria. (`bin/tests/test_censo_antes_da_vaga.sh:574-583`)
-
-**BLOQUEIA 2. Recibos forjados ou reescritos podem conceder prova.**
-
-O leitor aceita `r.rc` verde e combina linhas de host e Django encontradas em diferentes etapas da obra. Não vincula o SHA dos respectivos `r.rc` ao conteúdo dos logs. Uma colheita existente pode assim sustentar um certificado fabricado para uma árvore jamais certificada pelos produtores reais. (`bin/tests/test_censo_antes_da_vaga.sh:222-225`, `:238-267`, `:301-341`)
-
-Há também uma janela de concorrência. O `r.rc` é conferido antes da leitura do log, sem reconferência posterior. As expressões aceitam linhas finais sem quebra de linha. Um recibo em reescrita pode apresentar temporariamente conteúdo aceito como verde. (`bin/tests/test_censo_antes_da_vaga.sh:242-257`, `:336-341`)
-
-Produtores reais identificados: `bin/suite_impacto_host.sh:81-84` e `bin/pista_certifica.sh:113-115`. A colheita confere a versão do recibo durante sua publicação (`bin/colher_rc.py:157-168`). A atomicidade efetiva dos escritores dos recibos em produção é [nao verificado].
-
-**BLOQUEIA 3. A prova pode sobreviver à alteração das entradas após sua concessão.**
-
-A igualdade é conferida uma vez. Depois, o pai distribui o SHA aos lotes, que ainda copiarão as entradas para execução. A candidata pode mudar nesse intervalo. A reconferência final de identidade só ocorre no caminho integral. (`bin/tests/test_censo_antes_da_vaga.sh:212-219`, `:351-353`, `:1001-1017`, `:3094-3095`)
-
-`main` também pode perder o SHA certificado após a última conferência de ancestralidade. Uma alteração concorrente de caminho após `regular()` pode escapar à conferência de symlink. (`bin/tests/test_censo_antes_da_vaga.sh:153-157`, `:213-217`, `:273`, `:324-341`)
-
-Ocorrência dessas corridas em produção [nao verificado].
-
-**FILA 1. Cobertura incompleta das fronteiras de P-3.**
-
-Os controles `git-link` e `git-separado` consultam a principal diretamente. Falta exercitar essas condições pela worktree vinculada, além de outro repositório e ambiente Git contaminado. (`bin/tests/test_censo_antes_da_vaga.sh:582`, `:593-606`, `:793-795`)
-
-### Contrato e mutantes
-
-- **P-2 preservado:** as 17 entradas, módulos concorrentes e caches continuam conferidos na candidata. O RELATO vem do commit de `main`, portanto alterações não gravadas na principal não alteram essa leitura. `GIT_DIR` e `GIT_COMMON_DIR` são removidos pelo leitor Python. (`bin/tests/test_censo_antes_da_vaga.sh:133-219`, `:293`, `:351-352`)
-- **P-3 parcial:** links estáveis nas entradas e nos caminhos retornados são recusados. A resolução de links intermediários pelo próprio Git é [nao verificado]. (`bin/tests/test_censo_antes_da_vaga.sh:153-157`, `:277-286`)
-- **P-4 preservado no diff fornecido:** as oito famílias de origem e oito de controle continuam obrigatórias, inclusive com prova. A ocasião integral continua sem dispensa. (`bin/tests/test_censo_antes_da_vaga.sh:345-347`, `:398-408`, `:3082-3115`)
-
-| Caso | Resultado exigido no código |
-|---|---|
-| R1 igual | SHA |
-| R2 byte alterado | Vazio |
-| R3 módulo novo | Vazio |
-| R4 sem logs | Vazio |
-| R5 principal | SHA |
-| R6 recibo na cópia | Vazio |
-
-Todos estão implementados e chamados (`bin/tests/test_censo_antes_da_vaga.sh:574-606`, `:793-795`).
-
-Os dois mutantes novos atacam as condições corretas. O primeiro deve morrer em R1 e R6, o segundo em R2 e R3. Cada testemunha precisa produzir sua própria `AssertionError`. (`bin/tests/test_censo_antes_da_vaga.sh:753-763`, `:807-811`). Execução independente [nao verificado].
-
-### Placar e condição de fecho
-
-O x_4 mostra 143 selos verdes, 21.525 testes, 168 mutantes executados, zero pela prova e censo em 206 s. (`x_4_placar.txt:1-11`) [nao verificado]
-
-Antes do primeiro pouso, zero pela prova é esperado caso o novo blob do selo esteja ausente do histórico de `main`. (`bin/tests/test_censo_antes_da_vaga.sh:289-292`). A situação efetiva desse histórico é [nao verificado]. O bloqueio 1 persistirá após o pouso no caminho de montagem identificado.
-
-A volta seguinte ao pouso precisa demonstrar, pela bateria real: [nao verificado]
-
-- `origem=8 controle=8 mutantes_executados=0 mutantes_por_prova=168 prova=<SHA certificado>` (`bin/tests/test_censo_antes_da_vaga.sh:404-407`).
-- Censo em até 200 s, conforme o contrato fornecido (`x_2_contrato.md:6`).
-
-### Fallback
-
-Git sem árvore de trabalho, principal sem logs e clone sem recibos conduzem à prova vazia. Com o selo disponível, o pai segue pelo caminho integral e exige os 168 mutantes executados. (`bin/tests/test_censo_antes_da_vaga.sh:277-286`, `:345-356`, `:1001-1006`, `:3110-3126`).
-
-Execução desses fallbacks em ambiente real [nao verificado].
-
-_6795 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6797 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
