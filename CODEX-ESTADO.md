@@ -1,7 +1,29 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 16:26** · publicado em **23/12/2026 16:26** (UTC-3)
+> Ultima resposta processada: **23/12/2026 16:27** · publicado em **23/12/2026 16:28** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 16:27 · sessao cb96fd68a29c · - · - · origem=Ronald (tmux)
+
+**Censo da porta O196**
+
+- Comando chamado por `aplicar_janela_he_total.py:137-146`, por empresa. `aplicar_col900.py:252` instrui sua execução pelo operador. `bin/snapshot_o263_comp10.py:173-189` imprime o comando com escopo congelado.
+- Tela chama diretamente o serviço por POST, com permissão `editar_folha`, e apresenta quantidade de colaboradores processados. `app/ponto/views.py:1254-1281`, `app/templates/ponto/fechamento.html:102-111,204-211`.
+- Comando sem cron próprio. Relavratura automática ocorre por evento, inclusive pelas células produzidas pelo cron das 05:50. `app/config/crons.py:1239-1248`.
+- Frequência comprovada no RELATO de dezembro: quatro aplicações em 05/12 e uma em 22/12. `app/docs/RELATO.md:11619-11620,1675`. Frequência total [nao verificado]. O censo histórico da tela apresentou zero uso em 18/09. `app/docs/CENSO_PORTAS.md:1-5,100`.
+
+**Consumidores da saída**
+
+- Operadores comparam o resultado com o DIFF autorizado e decidem manter ou reverter. `app/docs/PENDENTES_RONALD.json:3043-3050`.
+- Fotos mensais serviram como referência para reversão manual por colaborador. `app/docs/PENDENTES_RONALD.json:2726`, `app/docs/RELATO-ARQUIVO.md:19000`.
+- Nenhum parser de produção da `FOTO_DIR` localizado, coerente com censo histórico. `app/docs/RELATO-ARQUIVO.md:191`. Existe leitor automatizado em teste que consome a chave `processados` do JSON e compara FM e DP antes/depois. `app/ponto/tests/test_feriado_guarda_c11n.py:207-214`.
+
+**Script avulso**
+
+- `bin/snapshot_relavratura_10_2026.py:17-70` captura antes do apply, com competência fixa, mensal e exclusivamente DP motor.
+- Seu arquivo possui leitor executável em `bin/restore_relavratura_10_2026.py:31-87`, comprovado em DRY com 10.684 linhas. `app/docs/RELATO-ARQUIVO.md:24761-24770`.
+- O instrumento O263 mais recente fotografa ambas as versões e aplica filtros pelo universo da competência. `bin/snapshot_o263_comp10.py:97-109,124-155`. Tem formato e restaurador próprios. `bin/restore_o263_comp10.py:179-205`.
+- A eliminação pela L-111 exige fechar o uso do snapshot prévio e o consumidor legado. Ausência de uso contemporâneo ou substituição integral pelo O263 [nao verificado]. A foto da CLI gravada depois do ato não satisfaz sozinha a condição de reversão prévia. `app/docs/RELATO-ARQUIVO.md:635`.
 
 ## 23/12 16:26 · sessao 98f54b85b39c · - · - · origem=Ronald (tmux)
 
@@ -912,37 +934,4 @@ LEI-AKITA: origem=app/core/views_ia.py:934, testemunha=app/core/views_ia.py:50, 
 
 Certificação pendente pelo Code e pelo opus verificador.
 
-## 23/12 15:58 · sessao ef9606d6bb37 · IA-RESPONDE-INDISPONIVEL · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 2 | proximo: medir concorrencia real e carga no core | onde: docker-compose.mensageria.yml:24
-
-**1. B1 permanece parcialmente aberto.** Espera nominal das rotas `/api/status/` e `/health/` do mensageria sob saturação:
-
-| Perguntas simultâneas | Hoje | Diff |
-|---|---|---|
-| 1 | Livre | Livre |
-| 2 | ~30 s | Livre |
-| 3 | ~30 s | ~75 s |
-| 4 | ~30–60 s | ~75 s |
-
-`docker-compose.mensageria.yml:24`, `mensageria/config/urls.py:7-15`.
-
-Com cache vencido, a navbar pode esperar 60 s, desabilitar o botão e guardar a indisponibilidade por outros 60 s. `app/core/views_ia.py:24-54`, `app/core/context_processors_ia.py:22-34`.
-
-O x_6 registra zero pares na amostra da tela e um par de mortes em 30 dias. Falta o censo das chegadas simultâneas. Saturação por três ou quatro perguntas em produção [nao verificado]. A dúvida mantém B1. `x_6_medidas.txt:2-3`, `CLAUDE.md:166-171`.
-
-**2. O terceiro trabalhador aumenta:**
-
-- Cópias independentes dos quatro caches locais, com novas consultas ao core quando vencem. `mensageria/nucleo/ferramentas.py:255-262,1235-1270,1319-1326,1465-1469`.
-- Capacidade nominal de conexões simultâneas ao PostgreSQL de duas para três. Folga do banco [nao verificado]. `mensageria/config/settings.py:30-36`.
-- Concorrência das leituras pesadas em até 50%. O consumo efetivo do core [nao verificado]. `mensageria/nucleo/ferramentas.py:372-431`.
-
-O teto de geração é por chamada. O diário grava no banco e sua detecção de repetição já admite corrida concorrente. `mensageria/nucleo/copiloto.py:24,661-676`, `mensageria/nucleo/diario.py:89-102,128-144`.
-
-**3. Aval.** Cabe como mitigação técnica do item (2), dentro do limite literal “tocar em qualquer coisa fora do mensageria e da frase do item (3)”. O prazo de 75 s cumpre o item. `x_5_aval.txt:4,7`, `docker-compose.mensageria.yml:24`.
-
-**4. Fila 1 — corrigir a documentação.** O máximo simultâneo de duas perguntas carece de prova. Os 101 timeouts e sete diurnos conferem com x_6, mas atribuir todos à experiência do admin é incorreto. Registro no BACKLOG [nao verificado]. `docker-compose.mensageria.yml:23`, `x_3_mensagem.txt:3-10`, `x_6_medidas.txt:2-3`.
-
-**5. Fila 2 — exame noturno.** O veredito já estava interrompido hoje. Os seis tiros mortos em 23/12 poderiam consumir até 270 s adicionais, reduzindo a cobertura parcial, embora possam produzir respostas válidas. Piora efetiva [nao verificado]. `x_6_medidas.txt:5`, `eval/harness.py:73-86`, `eval/noturno.py:36-44`.
-
-_6873 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6874 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
