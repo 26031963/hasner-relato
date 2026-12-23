@@ -1,5 +1,7 @@
 
 
+PAREI: ! CLEAR | espera Ronald | (12:57) PRONTO PARA CLEAR (CLEAR-RAPIDO armado pelo hook). Nenhum agente vivo. Seguem sozinhos, com rc em arquivo: ORDEM-CADASTRO-CELULA construtor_k1r4; DIA-DA-BATIDA roda_concorde; V3-BATERIA construtor_v1; PIRAMIDE volta_jp6 e, atras dela, O121 frota_f2t1. O passo seguinte de cada um esta no PROXIMO.md da obra. Esperam o Ronald: a pergunta de lei da entrada esquecida (a ou b), O121, instalar a PISTA-PESO, smoke da RESOLVER-F1
+
 RESPONDIDA por clear_auto (12:53 23/12, retomada pelo HANDOFF-SESSAO.md): antes: clear pedido (12:52) PRONTO PARA CLEAR (CLEAR-RAPIDO armado pelo hook). Nenhum agente vivo. Seguem sozinhos, com rc em arquivo: V3-BATERIA construtor_v1; ORDEM-CADASTRO-CELULA recorte_k1r3; DIA-DA-BATIDA concorde_uma_marca; PIRAMIDE volta_jp6. Esperam o Ronald: a pergunta de lei da entrada esquecida (a ou b), O121, instalar a PISTA-PESO, smoke da RESOLVER-F1
 
 RESPONDIDA por clear_auto (09:27 23/12, retomada pelo HANDOFF-SESSAO.md): antes: clear pedido (09:25) PRONTO PARA CLEAR (09:25). Nenhum agente vivo. Seguem sozinhos, com rc em arquivo: O121 recorte_f2t1d e verif_f2t1d; ORDEM-CADASTRO-CELULA construtor_k1r2; DIA-DA-BATIDA-JUIZ-UNICO regra_b e entrada_8noites (depois das baterias); baterias ESMERIL, PISTA-PESO, SELOS-LENTOS e PIRAMIDE. Na retomada: PROXIMO.md de cada obra; a pergunta da O121 segue aberta logo abaixo
@@ -1621,6 +1623,11 @@ PUXA FURO-APURADO-FALSE-EM-VEZ-DE-NONE -> DIA-DA-BATIDA-JUIZ-UNICO causa E: divi
 - 12:51 colhido V3-BATERIA-DE-CASOS-PELA-REGRA dossie_casos/r.rc (12:49 rc=0) -- a bateria esta em app/ponto/tests; 7 casos tem resposta na regra, 1 (folga trabalhada no teto da L-093) segue sem lei, com 0 dia real em 950. A referencia "RELATO.md:3894" do laudo nao confere e foi descartada
 - 12:51 RETOMA-VAGA, RETOMA-AUTO e COLHE-AUTO recebidos (titulos repetidos). ORDEM VIVA obra por obra: nenhuma tem passo de construtor agora (PISTA-PESO espera instalar; O121 e DIA esperam resposta; PIRAMIDE espera VM vazia; LIMPEZA-3 e REGISTRO-LIMPO so depois das 18:00; o resto encerrado ou no ar). PUXADA V3-BATERIA-DE-CASOS-PELA-REGRA -> vaga 1: 7 casos, so teste, teto 1 volta (portao do censo rc=0)
 - 12:53 retomada depois do clear: juiz rc=0, nada por colher. Vagas do Codex 2 de 2 (V3-BATERIA construtor_v1; DIA concorde_uma_marca); recorte_k1r3 da ORDEM-CADASTRO-CELULA na pista; volta_jp6 da PIRAMIDE espera a VM vazia e a frota_f2t1 da O121 espera a volta_jp6. Nenhuma outra obra das raias com passo andavel
+- 12:56 colhido ORDEM-CADASTRO-CELULA recorte_k1r3/r.rc (12:54 rc=0) -- controle 114 verdes, RED com 9 falhas e 12 de 12 mutantes mortos por assercao em 92d315c55. Antes da volta, a L-111: a retirada deixou tripla_da_competencia sem chamador, 1 teste dela, prosa velha e o MAPA com a regra antiga do K9
+- 12:56 DESPACHO ORDEM-CADASTRO-CELULA: orfaos -> Codex construtor_k1r4 (so retirada, vaga 2) | mapas, juncao, recorte e volta -> sessao
+- 12:56 SELOS-LENTOS-CENSO-300: o juiz da espera a lia como ociosa porque a linha dizia ENCERRADA; estado passou a FECHADA, mesmo fato
+- 12:57 colhido ORDEM-CADASTRO-CELULA construtor_k1r4/r.rc (12:55 rc=2) -- a guarda recusou a copia por __pycache__; Codex nao chamado; copia nova e relancado 12:56
+- 12:57 colhido DIA-DA-BATIDA-JUIZ-UNICO concorde_uma_marca/r.rc (12:55 rc=0) -- o juiz ja teria de acusar esses 55 dias; duas portas a provar: folga 6x1 sem folga cadastrada no mes (entra em sem_ancora e a ata nao mostra) e dia julgado antes de fechar com so a data andando depois. Sonda so leitura conferida; roda_concorde na sombra em 4 partes
 - 02:14 PUXADA DIA-DA-BATIDA-JUIZ-UNICO causa F, construtor_F1 -> vaga de construtor. Ordem do aval: D encerrada, E no verificador, G parada no teto; o runner nao tem passo pronto para o Codex. Dossie de 22/12 conferido: os arquivos de producao nao mudaram ate a main de hoje
 - 02:10 colhido DIA-DA-BATIDA-JUIZ-UNICO construtor_E3/r.rc (02:08 rc=0): 3o duble da causa E curado, diff lido, commit ea7e6303c na copia; recorte_E3 (controle e 1 mutante) nas pistas e o verificador da E religado atras dele
 - 02:10 colhido DIA-DA-BATIDA-JUIZ-UNICO volta_G1/r.rc (02:08 rc=3): suite da causa G nao largou, porque o controle do recorte estourou o teto de consulta por batida: 225 contra 224 no cenario de 3 chamados que ficam; os outros 3 cenarios cabem. O teto nao sobe (G-4); medida da base e da cura nas pistas, sem Codex
@@ -18252,6 +18259,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**23/12 12:57:20 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:2b2eadc2ba (433 car., na trilha privada)
 
 **23/12 12:51:15 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:5c8d045a5d (56 car., na trilha privada)
 
