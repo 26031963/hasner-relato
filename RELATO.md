@@ -1,5 +1,5 @@
 
-AVISO: CLEAR devido desde 15:41
+AVISO: CLEAR devido desde 16:19
 
 RESPONDIDA pela sessao (15:26 23/12, clear nao dado, seguiu): antes: clear pedido (15:25) PRONTO PARA CLEAR (CLEAR-RAPIDO armado pelo hook). Marco: bug do assistente confirmado e item (2) em prova. Nenhum agente vivo, tudo colhido. PRIMEIRO na retomada: logs/IA-RESPONDE-INDISPONIVEL/PROXIMO.md (producao). Seguem sozinhos, com rc em arquivo: IA-RESPONDE-INDISPONIVEL conferencia, construtor_f1, causa e verif_i2 no Codex, inteira_i2 nas pistas, pouso esperando o vai; ORDEM-CADASTRO-CELULA host_k1A na VM e inteira_k1A; O121 recorte_f2t1e e volta_f2t1e. ESMERIL-DA-FABRICA: rodar o selo novo na VM depois da bateria. Espera o Ronald: libera B3 da ORDEM-CADASTRO-CELULA
 
@@ -1790,6 +1790,10 @@ PUXA FURO-APURADO-FALSE-EM-VEZ-DE-NONE -> DIA-DA-BATIDA-JUIZ-UNICO causa E: divi
 - 16:11 colhido IA-RESPONDE-INDISPONIVEL pouso_w3/r.rc (16:11 rc=9) -- lancador do pouso desarmado por mim, sem merge e sem recriar nada
 - 16:17 DESPACHO ENTRADA-LOTE4-2312: 12 linhas de produto do BACKLOG -> Codex leitura (as 5 perguntas da entrada), enquanto a sombra mede a O121. Nenhum construtor abre antes da resposta
 - 16:18 colhido IA-RESPONDE-INDISPONIVEL inteira_w3/r.rc (16:17 rc=0) -- suite inteira do prazo de 75 s: 21.548 testes, 0 vermelhos. O pouso esta montado e NAO largado (pouso_w3b); so abre com aval do Ronald registrado
+- 16:19 colhido O121 sonda_resto/r.rc (16:19 rc=0) -- 13 itens do resto da 2/3 e da 3/3, comps 11 e 12, na sombra, 1.047 s: itens 2, 3, 4, 5, 6, 7, 10 e 13 = 0 pessoas nas duas comps; item 1 (calendario) = 0 na comp 12, e os 502 da comp 11 sao simulacao de mudanca passada; itens 8, 9 e 11 = exposicao, 242 a 349 pessoas, sem erro mostrado; item 12 (mensal gravado de quem esta fora do universo) = 11 pessoas na 11 e 16 na 12
+- 16:19 DESPACHO O121 mensal_fora: o TXT leva essas pessoas? caminho, regra e sonda -> Codex leitura. Os outros 12 itens nao abrem obra (ENTRADA-DE-OBRA 2)
+- 16:24 colhido ENTRADA-LOTE4-2312 r.rc (16:23 rc=0) -- 12 linhas: 1 obra (O196), 4 fatias de dona viva (O68, INTERVALO-DECLARADO, O79, O10), 3 listas ao DP (O136, O95, O178), 1 cadastro (ADMIN-ESCREVE-EMPRESA), 1 espera do Ronald (LOTE-ATRASO-ADMITIDO), 2 fechadas (O200, O235). Destinos no BACKLOG
+- 16:24 PUXADA O196 -> dossie no Codex, teto 2 voltas: (1) o defeito existe, conferido em recalcular_fechamento.py:57-71 (a foto le so FechamentoMensal); (2) 597 colabs com linha diaria; (3) a unica saida existente e um script avulso da comp 10 em bin/, ao lado da porta; (4) so le o resultado da lavra; (5) 2 voltas. Mao unica: opus final antes do pouso
 - 14:07 RETOMA-VAGA e COLHE-AUTO (titulos repetidos): construtor livre porque a bateria de host da PIRAMIDE ocupa a VM desde 13:52 e a REGRA DO TETO DE HOST nao deixa Codex junto; construtor_k1r6 e a medida da JUSTIFICATIVA abrem sozinhos quando ela acabar. Nas raias nada mais tem passo de construtor: O121 e DIA esperam resposta, PISTA-PESO a instalacao, FOLGA-TRABALHADA e V3-BATERIA a K1 no ar, LIMPEZA-3 e REGISTRO-LIMPO as 18:00
 - 02:14 PUXADA DIA-DA-BATIDA-JUIZ-UNICO causa F, construtor_F1 -> vaga de construtor. Ordem do aval: D encerrada, E no verificador, G parada no teto; o runner nao tem passo pronto para o Codex. Dossie de 22/12 conferido: os arquivos de producao nao mudaram ate a main de hoje
 - 02:10 colhido DIA-DA-BATIDA-JUIZ-UNICO construtor_E3/r.rc (02:08 rc=0): 3o duble da causa E curado, diff lido, commit ea7e6303c na copia; recorte_E3 (controle e 1 mutante) nas pistas e o verificador da E religado atras dele
