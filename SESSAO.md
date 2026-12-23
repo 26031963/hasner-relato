@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 23/12/2026 09:38:28.** Transcript: `8431ece4-0746-4ae8-86a9-ec3a6c2dd78a.jsonl` (6.6 MB). Acoes na janela: **160**.
+**Medido em 23/12/2026 09:43:29.** Transcript: `8431ece4-0746-4ae8-86a9-ec3a6c2dd78a.jsonl` (6.6 MB). Acoes na janela: **162**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 09:40:31 | Bash | Espera única pelo próximo resultado | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
+| 09:40:29 | Bash |  | `cd /home/ronald/saas-hasner; python3 bin/rc_sem_colher.py; for f in ORDEM-CADASTRO-CELULA/construtor_k1r2 DIA-DA-BATIDA-JUIZ-UNICO/regra_b DIA-DA-BATIDA-JUIZ-UNICO/entrada_8noites ESMERIL-DA-FABRICA/volta_ultima PISTA-PESO/volta_c12f SELOS-LENTOS-CENSO-300/volta_prova PIRAMIDE-DOS-JUIZES/volta_jp6; do echo "$f $(head -1 logs/$f/r.rc 2>/dev/null \| cut -c1-150 \|\| true)"; done; . logs/avais/CODEX- ...` |
 | 09:35:21 | Bash | Espera única pelo próximo resultado | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 09:35:19 | Bash |  | `cd /home/ronald/saas-hasner; python3 bin/rc_sem_colher.py; for f in ORDEM-CADASTRO-CELULA/construtor_k1r2 DIA-DA-BATIDA-JUIZ-UNICO/regra_b DIA-DA-BATIDA-JUIZ-UNICO/entrada_8noites ESMERIL-DA-FABRICA/volta_ultima PISTA-PESO/volta_c12f SELOS-LENTOS-CENSO-300/volta_prova PIRAMIDE-DOS-JUIZES/volta_jp6; do echo "$f $(head -1 logs/$f/r.rc 2>/dev/null \| cut -c1-150 \|\| true)"; done; cat logs/ESMERIL-DA ...` |
 | 09:30:13 | Bash | Espera única pelo próximo resultado | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
