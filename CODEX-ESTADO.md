@@ -1,7 +1,326 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 02:41** · publicado em **23/12/2026 02:42** (UTC-3)
+> Ultima resposta processada: **23/12/2026 02:44** · publicado em **23/12/2026 02:44** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 02:44 · sessao 992c3c5096d6 · DIA-DA-BATIDA-JUIZ-UNICO · censo · origem=Code
+
+RESUMO: achado | proximo: rodar a sonda | onde: bin/sonda_leitura.sh:235
+
+- O lançador aceita `SONDA_ARVORE`, mas não encaminha `SONDA_EMPRESAS` e `SONDA_COMPS` ao container. Para recortes, a sessão precisa encaminhar essas duas variáveis ao Python. Vazias abrangem toda a frota das competências 11 e 12. (`bin/sonda_leitura.sh:232-241`)
+- O universo oficial de x_1 considera situação e demissão. A sonda seleciona todos com marca ou célula na janela e registra a diferença perante o universo oficial. (`app/ponto/services/fechamento.py:511-568`)
+- Execução e impacto na frota [nao verificado].
+
+```python
+import json
+import logging
+import os
+import sys
+from collections import defaultdict
+from datetime import datetime, time, timedelta
+
+from django.conf import settings
+from django.db import connection, transaction
+from django.utils import timezone
+from django_tenants.utils import schema_context
+
+from colaboradores.models import Empresa, Colaborador
+from escala.models import CelulaDia
+from escala.utils import montar_grade_prevista_periodo
+from ponto.models import Batida
+from ponto.janelas import janela_fechamento, limites_das_batidas_da_apuracao
+from ponto.marcos import chaves_de_ocorrencia
+from ponto.services.cartorio import lampadas_do_dia
+from ponto.services.fechamento import universo_da_competencia
+from ponto.turnos import batidas_apuraveis, CargaDaJanela
+
+AGORA = datetime.fromisoformat("2026-12-23T00:00:00-03:00")
+CAMPOS = ("minutos_realizados", "minutos_previstos", "tipo_dia",
+          "realizado_turno_aberto", "realizado_sem_turno", "periodo_parcial")
+
+
+def filtro(nome):
+    return os.getenv(nome, "").replace(",", " ").split()
+
+
+def col(cid):
+    return f"col{cid:03d}"
+
+
+def emitir(obj):
+    print(json.dumps(obj, ensure_ascii=True, allow_nan=False), flush=True)
+
+
+def fotografar(grade, ini, fim):
+    # escala/utils.py:1988-2030,2246-2287
+    dias = grade["dias"]
+    if len(dias) != (fim - ini).days + 1:
+        raise ValueError("Janela incompleta")
+
+    marcos = grade["marcos"]
+    # ponto/marcos.py:12
+    chaves = list(chaves_de_ocorrencia(
+        (m["tipo"], m["hora"]) for m in marcos
+    ))
+    resultado = {}
+    for i, dia in enumerate(dias):
+        cels = dia["celulas"]
+        if len(cels) != len(marcos):
+            raise ValueError("Regua divergente")
+
+        # ponto/services/cartorio.py:637-776
+        # Projecao das lampadas publicadas pela propria grade. [nao verificado]
+        lamps = lampadas_do_dia(cels, marcos=marcos, orfas=dia.get("orfas"))
+        presentes = [k for k, c in zip(chaves, cels) if isinstance(c, dict)]
+        lampadas = [
+            {"marco": k, "tipo": l["tipo"], "acesa": l["acesa"],
+             "hora": "missing" if l["acesa"] is False else l["luz"]}
+            for k, l in zip(presentes, lamps, strict=True)
+        ]
+        # escala/utils.py:1028-1058; escala/orfa_classe.py:121-125
+        resultado[(fim - timedelta(days=i)).isoformat()] = {
+            **{k: dia.get(k) for k in CAMPOS},
+            "lampadas": lampadas,
+            "orfas": [{"hora": o["hora"], "batida_id": o["batida_id"]}
+                      for o in dia.get("razoes_orfas", ())],
+        }
+    return resultado
+
+
+def coletar():
+    erros = 0
+    comps = sorted({int(x.removeprefix("2026-"))
+                    for x in filtro("SONDA_COMPS")} or {11, 12})
+    if not set(comps) <= {11, 12}:
+        raise ValueError("Competencia fora do escopo")
+
+    with schema_context("juliani"), transaction.atomic():
+        with connection.cursor() as cur:
+            cur.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
+            cur.execute("SELECT current_database(), current_schema(), current_user")
+            if cur.fetchone() != ("sombra", "juliani", "leitor"):
+                raise RuntimeError("Escopo incorreto")
+            cur.execute("SHOW transaction_read_only")
+            if cur.fetchone() != ("on",):
+                raise RuntimeError("Transacao gravavel")
+
+        # colaboradores/models.py:40,283,321
+        empresas = Empresa.objects.all().order_by("pk")
+        ids_emp = {int(x) for x in filtro("SONDA_EMPRESAS")}
+        if ids_emp:
+            empresas = empresas.filter(pk__in=ids_emp)
+        empresas = list(empresas)
+        if ids_emp and ids_emp != {e.pk for e in empresas}:
+            raise ValueError("Empresa desconhecida")
+
+        for mes in comps:
+            comp = f"2026-{mes:02d}"
+            for emp in empresas:
+                # ponto/janelas.py:66
+                ini, fim = janela_fechamento(mes, 2026, emp)
+                inicio = timezone.make_aware(datetime.combine(ini, time.min))
+                limite = timezone.make_aware(
+                    datetime.combine(fim + timedelta(days=1), time.min))
+
+                # Universo do molde x_1: ponto/services/fechamento.py:511
+                oficial = set(universo_da_competencia(
+                    mes, 2026, emp.pk).values_list("pk", flat=True))
+
+                # ponto/models.py:12,27-28; escala/models.py:1793,1839-1843
+                fatos = set(Batida.objects.filter(
+                    colaborador__empresa_id=emp.pk,
+                    timestamp__gte=inicio, timestamp__lt=limite
+                ).values_list("colaborador_id", flat=True))
+                fatos.update(CelulaDia.objects.filter(
+                    colaborador__empresa_id=emp.pk, data__range=(ini, fim)
+                ).values_list("colaborador_id", flat=True))
+
+                pessoas = list(Colaborador.objects.filter(
+                    pk__in=fatos).select_related("empresa").order_by("pk"))
+                emitir({"escopo": {
+                    "comp": comp, "empresa": emp.pk,
+                    "ini": ini.isoformat(), "fim": fim.isoformat(),
+                    "pessoas": [col(c.pk) for c in pessoas],
+                    "fora_molde": len(fatos - oficial),
+                    "molde_sem_fato": len(oficial - fatos),
+                    "grade_por_turno": settings.GRADE_POR_TURNO,
+                }})
+
+                # Bordas de apuracao: ponto/janelas.py:12
+                lo, hi = limites_das_batidas_da_apuracao(ini, fim)
+                marcas = defaultdict(list)
+                # ponto/turnos.py:3002
+                for b in batidas_apuraveis(None, lo, hi).filter(
+                    colaborador_id__in=fatos
+                ).order_by("colaborador_id", "timestamp", "pk"):
+                    marcas[b.colaborador_id].append(b)
+
+                # ponto/turnos.py:3314-3350; escala/utils.py:2541-2556
+                carga = CargaDaJanela(pessoas, ini, fim, dias_anteriores=1)
+                for c in pessoas:
+                    try:
+                        with transaction.atomic():
+                            # escala/utils.py:2299-2308
+                            g = montar_grade_prevista_periodo(
+                                c, marcas[c.pk], dias=(fim - ini).days + 1,
+                                ref=fim, agora=AGORA, carga=carga)
+                            linha = {
+                                "comp": comp, "empresa": emp.pk, "col": col(c.pk),
+                                "dias": fotografar(g, ini, fim),
+                                # escala/utils.py:2283-2287
+                                "sobras_sem_dia": g.get("sobras_sem_dia", []),
+                            }
+                            serial = json.dumps(linha, allow_nan=False)
+                        print(serial, flush=True)
+                    except Exception as erro:
+                        erros += 1
+                        print("ERRO", type(erro).__name__, col(c.pk),
+                              comp, file=sys.stderr, flush=True)
+    return erros
+
+
+logging.disable(logging.CRITICAL)
+try:
+    erros = coletar()
+except Exception as erro:
+    print("ERRO_COLETA", type(erro).__name__, file=sys.stderr)
+    raise SystemExit(1) from None
+
+if erros:
+    print("ERROS", erros, flush=True)
+    raise SystemExit(1)
+print("FIM", flush=True)
+```
+
+```python
+import json
+import sys
+from collections import defaultdict
+from datetime import date, timedelta
+
+
+def exigir(ok, motivo):
+    if not ok:
+        raise SystemExit(motivo)
+
+
+def ler(path):
+    with open(path, encoding="utf-8") as f:
+        linhas = [x.strip() for x in f if x.strip()]
+    exigir(linhas and linhas[-1] == "FIM" and linhas.count("FIM") == 1,
+           "Coleta incompleta")
+
+    escopos, pessoas = {}, {}
+    for linha in linhas:
+        if not linha.startswith("{"):
+            continue
+        r = json.loads(linha)
+        if "escopo" in r:
+            e = r["escopo"]
+            k = e["comp"], e["empresa"]
+            exigir(k not in escopos, "Escopo duplicado")
+            escopos[k] = e
+        else:
+            k = r["comp"], r["empresa"], r["col"]
+            exigir(k not in pessoas, "Pessoa duplicada")
+            pessoas[k] = r
+
+    exigir(bool(escopos), "Sem escopo")
+    esperado = set()
+    for k, e in escopos.items():
+        ini, fim = map(date.fromisoformat, (e["ini"], e["fim"]))
+        dias = {(ini + timedelta(days=i)).isoformat()
+                for i in range((fim - ini).days + 1)}
+        for c in e["pessoas"]:
+            chave = (*k, c)
+            esperado.add(chave)
+            exigir(chave in pessoas and set(pessoas[chave]["dias"]) == dias,
+                   f"Janela divergente {chave}")
+    exigir(esperado == set(pessoas), "Universo incompleto")
+    return escopos, pessoas
+
+
+def enderecos(pessoa):
+    out = defaultdict(set)
+    for dia, linha in pessoa["dias"].items():
+        for sobra in linha["orfas"]:
+            if sobra["batida_id"] is not None:
+                out[sobra["batida_id"]].add(dia)
+    return out
+
+
+def chave_lampadas(linha):
+    return {tuple(l["marco"]): l["acesa"] for l in linha["lampadas"]}
+
+
+def mostrar(classe, registros):
+    print(classe, "dias", len(registros),
+          "pessoas", len({r[0] for r in registros}))
+    for r in registros if classe in "ADE" else registros[:10]:
+        print(classe, json.dumps(r, ensure_ascii=True))
+
+
+ea, a = ler(sys.argv[1])
+eb, b = ler(sys.argv[2])
+exigir(ea == eb and set(a) == set(b), "Universos divergentes")
+
+for comp in sorted({k[0] for k in ea}):
+    classes = {c: [] for c in "ABCDE"}
+    pessoas = dias = fa = fb = 0
+    fpa, fpb, fm = set(), set(), set()
+
+    for k in sorted(a):
+        if k[0] != comp:
+            continue
+        c = k[2]
+        x, y = a[k], b[k]
+        pessoas += 1
+        dias += len(x["dias"])
+
+        fa += len(x["sobras_sem_dia"])
+        fb += len(y["sobras_sem_dia"])
+        if x["sobras_sem_dia"]:
+            fpa.add(c)
+        if y["sobras_sem_dia"]:
+            fpb.add(c)
+        if x["sobras_sem_dia"] != y["sobras_sem_dia"]:
+            fm.add(c)
+
+        ox, oy = enderecos(x), enderecos(y)
+        movidos = set()
+        for pk in ox.keys() & oy.keys():
+            saiu, entrou = ox[pk] - oy[pk], oy[pk] - ox[pk]
+            if saiu and entrou:
+                movidos.update(saiu | entrou)
+
+        for d, p in sorted(x["dias"].items()):
+            q = y["dias"][d]
+            lp, lq = chave_lampadas(p), chave_lampadas(q)
+            pares = [(lp[m], lq[m]) for m in lp.keys() & lq.keys()]
+            if any(u is True and v is False for u, v in pares):
+                classes["A"].append((c, d, p["lampadas"], q["lampadas"]))
+            if any(u is False and v is True for u, v in pares):
+                classes["B"].append((c, d, p["lampadas"], q["lampadas"]))
+            if d in movidos:
+                classes["C"].append((c, d, p["orfas"], q["orfas"]))
+            for cls, campo in (("D", "minutos_realizados"), ("E", "periodo_parcial")):
+                if p[campo] != q[campo]:
+                    classes[cls].append((c, d, p[campo], q[campo]))
+
+    print("COMP", comp, "PESSOAS", pessoas, "DIAS", dias)
+    for cls, registros in classes.items():
+        mostrar(cls, registros)
+    print("F", "sobras antes/depois", fa, fb,
+          "pessoas antes/depois", len(fpa), len(fpb),
+          "pessoas alteradas", len(fm))
+
+    for grupo in ("AB", "ABCDE"):
+        uniao = {(r[0], r[1]) for cls in grupo for r in classes[cls]}
+        print("UNIAO", grupo, "dias", len(uniao),
+              "pessoas", len({c for c, d in uniao}))
+    print("UNIAO PESSOAS A-F", len({r[0] for rs in classes.values()
+                                   for r in rs} | fm))
+```
 
 ## 23/12 02:41 · sessao d1bb34869c15 · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
 
@@ -2981,43 +3300,4 @@ Nenhum bloqueio identificado na medida pedida.
 
 Os números novos, o motivo de cada reserva e a dimensão efetiva da cura B permanecem [nao verificado] até a execução da sonda.
 
-## 23/12 01:49 · sessao d12019d231cf · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-RESUMO: verde | proximo: Code rodar suite e certificar mutantes, seguido do opus | onde: app/ponto/tests/test_dia_batida_c1.py:41
-
-## Cura entregue
-
-- **T1.** A guarda consulta T1 exatamente uma vez, com `tentativa=(ts, 'E')`, e recebe o dia julgado. A gravação continua exigida e a janela de colisão continua dispensada. `app/ponto/tests/test_dia_batida_c1.py:48-59`
-- **T2.** O dublê responde à consulta conjunta das competências 11 e 12, somente com novembro exportado. Permanecem as asserções de recusa, tipo preservado, mensagem e ausência de atualização dos turnos. `app/ponto/tests/test_dia_batida_leitores_c10.py:23-49`
-- **T3.** A expectativa de consultas passou de `[11]` para `[{11, 12}]`, conforme autorização expressa de T2. Nenhuma asserção de negócio foi afrouxada. `app/ponto/tests/test_dia_batida_leitores_c10.py:47`
-
-**LEI-AKITA** — juizes novos=0, padrao=Policy Enforcement Point. `app/ponto/registro_batida.py:215`
-
-**except/fallback novos no diff: 0, esperado 0.** `app/ponto/tests/test_dia_batida_c1.py:48`, `app/ponto/tests/test_dia_batida_leitores_c10.py:23`
-
-## RED-CERTO
-
-Ensaio local em memória com C1, C10, C4 e causa E teve **62 testes passando**. Os quatro mutantes abaixo produziram uma falha de asserção cada, com zero erros. [nao verificado]
-
-| Mutante | Alteração na regra | Asserção que o mata |
-|---|---|---|
-| M1 | Substituir a consulta a T1 por `dia_da_guarda = data_turno`. `app/ponto/registro_batida.py:214` | T1 chamado zero vezes. `app/ponto/tests/test_dia_batida_c1.py:58` |
-| M2 | Consultar `_janela_oposto` mesmo sem opostas. `app/ponto/registro_batida.py:148` | Janela consultada indevidamente. `app/ponto/tests/test_dia_batida_c1.py:57` |
-| M3 | Trocar `(data_turno, _dloc)` por `(data_turno,)`. `app/ponto/janelas.py:102` | Somente novembro consultado. `app/ponto/tests/test_dia_batida_leitores_c10.py:47` |
-| M4 | Trocar `(data_turno, _dloc)` por `(_dloc,)`. `app/ponto/janelas.py:102` | Flip indevidamente autorizado. `app/ponto/tests/test_dia_batida_leitores_c10.py:47` |
-
-## T4 — Censo
-
-Varredura textual e por AST de 2.748 arquivos Python sob `tests/`. Nenhum outro dublê incompatível identificado. Os seguintes candidatos já atendem ao contrato vigente.
-
-| Local | Motivo |
-|---|---|
-| `app/ponto/tests/test_dia_batida_leitores_c4.py:34` | Conserva `.first()` para ensaio anterior e implementa `values_list()` para a consulta conjunta. |
-| `app/ponto/tests/test_dia_causa_e_guarda.py:27` | Representa ambos os contratos de consulta e fornece T1. |
-| `app/ponto/tests/test_dedup_retratada_c2.py:74` | Fornece T1 inclusive no cenário institucional. |
-| `app/ponto/tests/test_e5_evento_mantem_o_gravado.py:104` | Informa `data_turno` na escrita manual. |
-| `app/ponto/tests/test_juiz_unico_eventos.py:805` | Informa `data_turno` na escrita sob guarda. |
-
-Diff restrito aos dois ARQUIVOS autorizados. Suite inteira com banco e certificação pelo Code e pelo Opus [nao verificado]. [nao verificado]
-
-_6619 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6620 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
