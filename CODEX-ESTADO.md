@@ -1,7 +1,185 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 01:50** · publicado em **23/12/2026 01:50** (UTC-3)
+> Ultima resposta processada: **23/12/2026 01:50** · publicado em **23/12/2026 01:51** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 01:50 · sessao fdda6c56c2bb · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
+
+RESUMO: vermelho | bloqueia 4 | fila 5 | proximo: encerrar a causa D com a divida e devolver ao Ronald os recortes separaveis | onde: app/ponto/services/fechamento.py:327
+
+## 1. Diagnóstico dos 300 minutos
+
+**A leitura da sessão está parcialmente certa.** Há uma perda criada pela volta, causada pela combinação da seleção exclusiva da fatia (U1) com a alimentação indiscriminada do DNA da véspera (U2). `app/ponto/services/fechamento.py:327-333` · `app/ponto/services/espelho.py:1204`
+
+Na troca de 19–07 para 06–11:
+
+1. O teste atribui as quatro PKs aos dois vínculos, duas para cada dia. A fatia nova recebe apenas E06:00 e S11:00. `app/ponto/tests/test_ramo2_heranca_vao.py:483-496`
+2. O motor recebe o DNA dos dois vínculos. A leitura dos marcos seleciona células por colaborador e data, sem distinguir o vínculo que está sendo apurado. `app/ponto/tests/test_ramo2_heranca_vao.py:411-431` · `app/escala/utils.py:85-109`
+3. O juiz interno encontra a véspera com DNA 19–07. A entrada das 06h cabe antes das 07h e a saída das 11h cabe exatamente no envelope de 12 horas previstas mais quatro horas. `app/ponto/turnos.py:83-88,244-246,307-317,1284-1290`
+4. O motor atribui o período ao dia anterior. **O descarte acontece em `app/ponto/motor_calculo_v2.py:2848-2849`**, antes de calcular e publicar o período.
+5. O O85 deixa de recuperá-lo porque a fatia já declarou aquele dia coberto. `app/ponto/services/fechamento.py:304,994-997`
+
+| Situação do caso injetado | Comp. 11 | Comp. 12 | Total |
+|---|---:|---:|---:|
+| Expectativa anterior, conforme x_2 | 540 | 0 | 540 |
+| Resultado diagnosticado na volta | 240 | 0 | 240 |
+| Resposta exigida pelo teste atual | 240 | 300 | 540 | [nao verificado]
+
+Referências. `app/ponto/tests/test_ramo2_heranca_vao.py:483-496` · `app/docs/LEIS.md:155`. Valores efetivamente executados além do diagnóstico fornecido em x_8 [nao verificado].
+
+**Retirar o DNA da véspera resolve essa direção da troca, mas não resolve todas.** Na direção diurno → noturno, se o mapa de DNA ficar vazio, o pareador volta ao template noturno e pode descartar novamente os 300 minutos. Há um teste explícito que exige esse resultado de perda. `app/ponto/motor_calculo_v2.py:989-991` · `app/ponto/turnos.py:1287-1290` · `app/ponto/tests/test_ramo2_heranca_vao.py:946-961`
+
+## 2. Produtor real e contagem na sombra
+
+### Caso da direção noturno → diurno
+
+O teste vermelho injeta o mapa histórico. Portanto, suas quatro batidas, isoladamente, não demonstram que o juiz histórico real atribuiria o segundo par ao vínculo novo. `app/ponto/tests/test_ramo2_heranca_vao.py:490-496`
+
+Existe, entretanto, uma forma alcançável pelas portas reais.
+
+- Vínculo A termina em D, com célula de trabalho e DNA 19–07. B começa em D+1, com DNA 06–11. As portas de vínculo e de geração de células produzem esses fatos. `app/colaboradores/services/vinculo.py:317-330` · `app/ponto/portas/celula.py:1519-1522`
+- A registra E19:00/S23:00 em D. B registra E06:00/S11:00 em D+1. O juiz histórico vê o primeiro turno encerrado dentro de D e, por isso, recusa a atribuição do segundo à véspera. `app/ponto/registro_batida.py:223-229` · `app/ponto/turnos.py:1954-1968,1284-1286`
+- A fatia de B perde aquele contexto anterior ao selecionar somente as suas PKs. O motor de B continua recebendo o DNA noturno de A e pode descartar o par de 300 minutos. `app/ponto/services/fechamento.py:327-333,955-957` · `app/ponto/services/espelho.py:1204,1245-1248` · `app/ponto/motor_calculo_v2.py:2848-2849`
+
+Trata-se de contraprova estática pela alimentação das portas de produção. Execução dessa combinação específica e existência de colaboradores reais nela [nao verificado].
+
+Há também produtor real de célula sem marcos, pois o DNA de uma folga é criado com `marcos=None`. Isso torna alcançável a condição contrária de U3, na qual a fatia noturna não recebe DNA diurno suficiente para conservar a jornada nova. `app/ponto/management/commands/gerar_celulas.py:85-109`
+
+### Contagem no DIFF já armado
+
+Para as competências 10, 11 e 12, nas quatro empresas, contar por competência e por colaborador distinto.
+
+- Identificar mudança de vínculo, DNA efetivo da véspera, dia julgado das PKs e pares fechados que pertencem à fatia nova. Comparar o período publicado antes/depois, incluindo `periodos_ft`. `app/ponto/services/fechamento.py:225-233,327-376`
+- Medir quantas pessoas perdem minutos de pares fechados, quantos dias e quantos minutos. Registrar separadamente deslocamentos entre competências e perdas na soma conjunta. O mensal incorpora trabalhadas, FT e O85 em caminhos próprios. `app/ponto/services/fechamento.py:1031-1042,1209-1211,1370-1385`
+- Usar **NOVO − HOJE** como efeito da obra, por pessoa e rubrica. O próprio DIFF distingue essa coluna da deriva do gravado. Listar também os colaboradores sem resposta nas duas leituras. `app/ponto/services/diff_frota.py:101-130`
+- Para competência guardada, o devido pode ser calculado em memória com `somente_leitura=True`, `calcular_devido=True`, sem lavratura. `app/ponto/services/fechamento.py:602-606,700,746-763`
+
+O número de pessoas afetadas permanece [nao verificado]. Os 63,07 minutos do dossiê são exposição anterior do O85, segundo o dado fornecido, e servem a outra medição.
+
+### O aviso cobre a perda?
+
+**Apenas parcialmente.** O aviso `etapa=motor` exige que o início cadastral do vínculo esteja na fatia, existam pelo menos duas marcas julgadas naquele dia e nenhum período seja publicado nesse dia. `app/ponto/services/fechamento.py:368-375`
+
+Se o colaborador também tiver um par próprio publicado no dia, por exemplo 18–20, a condição de ausência total do dia deixa de valer. Os 300 minutos anteriores podem desaparecer sem aviso. O mesmo vale para perda numa retomada de vínculo que não coincida com `esc.data_inicio`. `app/ponto/services/fechamento.py:368-375`
+
+## 3. Os 660 minutos com `saida=None`
+
+**A fixture com DNA cruzado expõe um comportamento preexistente do motor.** A ocorrência nas duas árvores foi informada pelo usuário. A saída detalhada dessa execução está truncada em x_8 [nao verificado].
+
+O teste cria: [nao verificado]
+
+- A com 19–07 e pausa 04:30–05:30;
+- B com 05:30–13:30;
+- DNA de ambos os dias, inclusive os marcos de B, dentro da apuração de A. `app/ponto/tests/test_ramo2_heranca_vao.py:411-431,615-626`
+
+Às 07h, a saída está a 90 minutos do fim da pausa do template antigo e a 90 minutos da entrada declarada no DNA novo. O predicado de absorção admite a igualdade de distâncias e pode consumir a saída final como intervalo. `app/ponto/turnos.py:1217-1232,1364-1377`
+
+O motor possui um caminho deliberado para creditar minutos fechados de um turno ainda aberto, mantendo `saida=None`. Isso explica a coexistência dos 660 minutos e do rótulo aberto. `app/ponto/motor_calculo_v2.py:2920-2944,2960-2992` · `app/ponto/turnos.py:592-605`
+
+O controle sem essa alimentação cruzada cobra os mesmos 660 minutos e a saída correta do turno. `app/ponto/tests/test_ramo2_heranca_vao.py:362-375`
+
+Classificação: saldo de alimentação/pareamento exposto pela fixture. O produtor real dessa divergência específica de saída continua [nao verificado]. A asserção do teste deve permanecer exigindo a saída das 07h. [nao verificado]
+
+## 4. Os três bloqueios anteriores
+
+| Bloqueio x_4 | Julgamento | Asserção relevante |
+|---|---|---|
+| 1 — mesma jornada admitida em dois vínculos | **Curado na seleção da borda para os casos escritos.** Persiste o novo defeito de reapuração com DNA cruzado. | 468 minutos na antiga, zero na seguinte, também no corte 2. `app/ponto/tests/test_o85_buraco_de_vinculo.py:540-580` |
+| 2 — duas fotografias no calendário e O85 | **Curado quanto à inserção entre as leituras originalmente denunciadas.** A consistência integral do ato continua incompleta. | Calendário entrega somente a PK original, preserva as instâncias, e o próximo ato vê a nova saída. `app/colaboradores/tests/test_calendario_le_dia_pago.py:389-413`. O85 conserva 240 minutos no ato e 480 no seguinte. `app/ponto/tests/test_o85_buraco_de_vinculo.py:666-671` |
+| 3 — asserções contrárias à L-132 | **Gabarito corrigido, cura reprovada.** | `comp_11=[primeiro], comp_12=[segundo], conjunta=[primeiro, segundo]`. `app/ponto/tests/test_ramo2_heranca_vao.py:490-492`. O teste noturno → diurno está vermelho no x_8. |
+
+Os mutantes M2, M3, M4 e M6 acrescentam falhas específicas aos controles, segundo x_8. A certificação completa dos mutantes depende de controle verde. `CLAUDE.md:172-177` [nao verificado]
+
+## 5. Bloqueios desta volta
+
+### BLOQUEIA 1 — Perda de 300 minutos na fatia nova
+
+É a regressão descrita nos itens 1 e 2. O vínculo novo recebe as PKs corretas, mas o motor pode devolver sua entrada à véspera e descartá-la. O aviso cobre apenas a ausência integral de publicação no primeiro dia. `app/ponto/services/fechamento.py:327-375` · `app/ponto/motor_calculo_v2.py:2848-2849`
+
+### BLOQUEIA 2 — Coerência temporal incompleta nas portas
+
+A folha e o espelho singular ainda carregam as marcas e depois consultam o juiz histórico separadamente. Uma anotação de tipo da mesma PK entre essas leituras pode mudar a atribuição histórica sem produzir PK ausente. A porta real permite alterar esse tipo. `app/ponto/services/fechamento.py:831-835` · `app/ponto/services/espelho.py:1086-1088,1243-1248` · `app/ponto/registro_batida.py:343-380`
+
+Sob a mesma preocupação, o calendário passa a conservar a fotografia das marcas, mas o provedor de `ultima_batida` continua consultando o fato atual. Esse fato é capaz de alterar o fechamento de uma saída absorvida como pausa. `app/ponto/services/espelho.py:1239-1248` · `app/ponto/turnos.py:1141-1159`
+
+O RED de inserção comprova a identidade das PKs entregues ao motor e dos objetos apresentados, sem cobrar essa decisão posterior de fechamento. `app/colaboradores/tests/test_calendario_le_dia_pago.py:389-400`. Impacto efetivo [nao verificado].
+
+### BLOQUEIA 3 — Cópias do O85 encolhem a janela disponível
+
+O relato afirma que a passada conserva o pad anterior. Há diferença concreta entre os limites.
+
+- A carga inicial termina em `fim+1`, às 23:59:59. `app/ponto/janelas.py:12-19`
+- A passada órfã admite até `ultimo_orfao+2`, à meia-noite, inclusive. `app/ponto/services/fechamento.py:1002-1008`
+- A consulta fresca anterior, apresentada em x_2, alcançava esse instante. A cópia proveniente da primeira janela não o contém.
+
+Se o último dia da competência for órfão, uma entrada naquele dia às 23:30 e uma saída às 00:00 de D+2 cabem no envelope de 26 horas do pareador. A marca de saída pode estar na resposta histórica, mas faltar na lista que alimenta o O85. `app/ponto/turnos.py:390,1440-1463,3238-3245` · `app/ponto/services/fechamento.py:1006-1021`
+
+A porta de registro produz essas marcações, inclusive para jornadas longas. `app/ponto/registro_batida.py:223-229` · `app/escala/models.py:27,38`. A reprodução do minuto final desse caso [nao verificado]. A diferença de universo impede certificar o recorte como equivalente.
+
+### BLOQUEIA 4 — Entrega obrigatória incompleta
+
+O dado x_8 informa recorte com oito falhas/erros e suíte com 17 vermelhos. O DIFF por pessoa das três competências não consta do dado fornecido. O portão exige suíte verde e cumprimento do pronto da fatia. `CLAUDE.md:166-177` · `app/docs/CORTES.md:1200-1202`
+
+Conferência dos erros:
+
+- **`timezone`** pertence ao teste. O ajudante usa `timezone.override` sem importação disponível nesse escopo. `app/ponto/tests/test_premarcacao_sem_marcos.py:1-12,386-407`
+- **`copy`** pertence ao arnês sem banco. A produção importa `copy`, enquanto o ambiente que extrai a função mensal não o fornece. `app/ponto/services/fechamento.py:12,834` · `app/ponto/tests/test_razao_sobra_fechamento.py:139-159`
+- **`celulas`** pertence ao dublê de `eh_dia_trabalho` que não aceita argumentos nomeados. `app/ponto/tests/test_ramo2_heranca_vao.py:895-901` · `app/ponto/motor_calculo_v2.py:2755`
+- **Catraca de vigência:** as novas comparações com `esc.data_inicio` acionam literalmente o detector existente. `app/ponto/services/fechamento.py:368-369` · `app/folha/tests/test_e4_parte5_dinheiro.py:127-141`
+
+A competência guardada conserva sua proteção. A competência exportada sem guarda possui caminho de escrita do mensal, inclusive por `save()` e `update()`. Alteração efetiva de gravado exportado pela volta [nao verificado]. `app/ponto/services/fechamento.py:811-813,1339-1385`
+
+**Except/fallback novos no diff: 0.** O ramo novo de vigência usa a autoridade existente, e a ausência de mapa ou marca não autoriza derivar um novo dia civil. `app/ponto/services/fechamento.py:247-251,327-333` · `app/ponto/services/espelho.py:1084-1093`
+
+## 6. O que pode ser separado sobre a main
+
+| Pedaço | Decisão | Dívida J que baixa |
+|---|---|---:|
+| `turnos.py::CargaDaJanela.batidas_de` + `calendario.py::contexto_calendario` + `espelho.py::resumo_abertos_do_periodo/autoridade_do_periodo` | Separável da seleção da fatia. Cura a divergência de PKs e protege os objetos da grade e Flip. A ressalva de `ultima_batida` impede certificação integral imediata. `app/ponto/turnos.py:3348,3411-3415` · `app/ponto/services/espelho.py:393-400,1084-1093,1239-1248` | 0 |
+| `fechamento.py::recalcular_fechamento_mes`, cópias O85 | Separável da virada. Cura a segunda consulta de marcas, porém permanece bloqueado pela diferença de envelope. `app/ponto/services/fechamento.py:831-835,1002-1008` | 0 |
+| Descoberta e apropriação O85 pelo dia julgado | Dois lugares J efetivamente substituídos. A descoberta depende da cobertura produzida pela fatia. A segurança de pousá-los sobre a seleção antiga permanece [nao verificado]. `app/ponto/services/fechamento.py:304,994-997,1031-1042` | 2, se certificados |
+| `fechamento.py::apurar_por_fatia`, seleção pelo dono da borda | Cura a duplicação demonstrada no x_4, mas provoca perda quando a reapuração interna devolve outro dia. `app/ponto/services/fechamento.py:225-233,327-333` | 1, se certificado |
+| DNA da véspera na folha e espelho | Recupera os 300 minutos no sentido diurno → noturno e abre a perda no sentido contrário. Bloqueado. `app/ponto/services/fechamento.py:795,951` · `app/ponto/services/espelho.py:1204` · `app/ponto/tests/test_o85_buraco_de_vinculo.py:628-638` | 0 |
+| Retirada dos dois juízos da virada | Dependente da seleção substituta conservar todos os pares. A retirada isolada não está provada. O motor ainda possui a leitura dos dois juízos. `app/ponto/motor_calculo_v2.py:2774,2813-2828` | 0 |
+
+**Nenhum pedaço está certificado para entrar imediatamente.** O reaproveitamento mais próximo de um recorte autônomo é o calendário. Sua certificação sobre a main permanece [nao verificado].
+
+A catraca textual da cópia contém 25 lugares J, pela contagem das ocorrências registradas. A baixa da causa D é de três lugares, condicionada à cura no ar. Portanto, na decisão de encerrar sem pousar D, a dívida de referência continua **28**. `app/ponto/tests/test_contract_no_batida_date.py:173-341` · `app/docs/CORTES.md:1189-1202`
+
+## 7. Existe cura pequena fora do motor?
+
+Existe uma alteração pequena capaz de curar o exemplo noturno → diurno, restringindo o DNA da véspera ao vínculo dono da fatia. Com o DNA diurno do dia novo presente, o mapa fica sem marcos da véspera e o par recebe seu próprio dia. `app/ponto/turnos.py:1287-1290` · `app/escala/utils.py:85-109`
+
+Entretanto, ela derrubaria precisamente:
+
+- `test_RED_L132_espelho_le_dna_diurno_da_vespera_para_conservar_300_minutos`;
+- `test_RED_L132_folha_le_dna_da_vespera_fora_do_envelope_no_corte_2`.
+
+Nesses dois testes, o vínculo novo é noturno e suas células de folga não possuem marcos. Remover o DNA diurno anterior deixa o template noturno decidir novamente pela véspera. `app/ponto/tests/test_o85_buraco_de_vinculo.py:597-638`
+
+O efeito esperado é recuperar 300 minutos numa direção e perder 300 na outra. A execução dessa alteração [nao verificado]. **A cura geral de poucas linhas fora do motor permanece [nao verificado].**
+
+## 8. Opções para Ronald
+
+| Opção | Efeito em minutos | Dívida |
+|---|---|---:|
+| **A — Encerrar D e seguir para E. Recomendada.** | Preserva os números da main, inclusive suas divergências anteriores. Evita introduzir a perda demonstrada de 300 minutos. `app/ponto/services/fechamento.py:327-333` | **28 J**, três de D pendentes. |
+| B — Aproveitar somente o calendário, após certificação do recorte separado | Corrige a identidade das marcações apresentadas e apuradas. Efeito monetário na sombra [nao verificado]. `app/colaboradores/tests/test_calendario_le_dia_pago.py:389-400` | **28 J** |
+| C — Devolver ao chat a correção da alimentação da fatia, para decisão futura | Exigiria preservar simultaneamente os 468 minutos da véspera e os 300 minutos da jornada nova, nos dois sentidos da troca. `app/ponto/tests/test_o85_buraco_de_vinculo.py:540-638` | **28 J agora**, podendo chegar a 25 com cura certificada. |
+
+O aval fornecido em x_3 encerra a última volta em caso de novo bloqueio. A opção C fica registrada como dívida para decisão de Ronald.
+
+### Fila — 5
+
+1. Pad físico e sobreposição de vigências sem célula. `app/ponto/services/fechamento.py:264-304,327-333`
+2. Igualdade final da lavra do oráculo com o mensal. `app/ponto/services/fechamento.py:1414,1477` [nao verificado].
+3. Segunda consulta histórica na montagem do espelho. `app/ponto/services/espelho.py:485,1243`
+4. Alerta de interjornada de quatro horas, cuja emissão o RED de geometria ainda precisa comprovar. `app/ponto/tests/test_premarcacao_sem_marcos.py:320-324`
+5. Plantão de 660 minutos com saída aberta exposto pela fixture de DNA. `app/ponto/tests/test_ramo2_heranca_vao.py:615-626`
+
+**Veredito final:** causa D inteira reprovada. Dívida de referência **28 lugares J**, dos quais três permanecem pendentes da causa D. `app/docs/CORTES.md:1193,1200-1202`
+
+Nenhum arquivo foi criado, editado ou apagado.
 
 ## 23/12 01:50 · sessao 66a6be8bd71d · CRON-NAO-CABE-SOMBRA-155-MIN · verificador · origem=Code
 
@@ -1184,8 +1362,4 @@ Não identifiquei choque novo que impeça executar os itens (1), (2), (3) e (6).
 
 A efetiva entrada no ar do pouso_dois está [nao verificado]. O registro disponível informa sua montagem condicionada à aprovação do laudo, à bateria verde e à autorização da sessão (`app/docs/RELATO.md:1174`).
 
-## 23/12 00:59 · sessao 9289fa32fd42 · SELOS-LENTOS-CENSO-300 · leitura · origem=Code
-
-[resposta retida: caminho_de_segredo -- nao se publica credencial nem caminho de segredo]
-
-_6602 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6603 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
