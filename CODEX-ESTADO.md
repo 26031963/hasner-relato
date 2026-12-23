@@ -1,7 +1,50 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 08:58** · publicado em **23/12/2026 08:58** (UTC-3)
+> Ultima resposta processada: **23/12/2026 09:01** · publicado em **23/12/2026 09:01** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 09:01 · sessao b5569c977e42 · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
+
+RESUMO: vermelho | proximo: devolver item (3) ao chat | onde: app/docs/LEIS.md:119
+
+**1. Bloqueio.** O item (3) afirma automaticamente «ai e codigo, nao producao». A L-085 determina que «hora depois da meia-noite herda o dia em que o plantao COMECOU» (app/docs/LEIS.md:119). Existe contraexemplo no teste de retorno do intervalo noturno (app/ponto/tests/test_o195_dia_do_turno_por_envelope.py:86-89). Portanto, a desigualdade entre dia civil e dia do juiz pode ser legítima. A atribuição automática contraria também a L-099, «Divergencia tem DONO» (app/docs/LEIS.md:124).
+
+Os demais itens respeitam:
+
+- V3 e DIVIDA-A-ZERO, «juiz novo» e «afrouxar a catraca» proibidos (app/docs/CORTES.md:1231, :846).
+- F/H encerradas e B fechada sem abrir (app/docs/CORTES.md:1482).
+- Leitura sem vaga do Codex, «so a leitura que nao alimenta portao» (app/docs/CORTES.md:1112). Permanecem obrigatórios `PAPEL: verificar` e a proibição de contagem inline pela sessão (CLAUDE.md:294, :338).
+
+**2. OMITI correto.**
+
+- D cumprido pelo ramo de encerramento, «ENCERRA com a divida registrada» (app/docs/RELATO.md:1279), com lista ao DP (:1349).
+- B cumprido, medida registrada e conclusão «cura de POUCOS CASOS» (app/docs/RELATO.md:1365-1377).
+- V2 expressamente «substitui inteiro» pelo V3 (app/docs/CORTES.md:1216).
+
+**3. Dado pessoal.** Permitido manter a lista interna em `logs/` (`.gitignore:53`) e apresentar números e `colNNN`. Há precedente literal «so o id colNNN» e proibição de nome ou CPF no chat (app/docs/CORTES.md:1165, :1168). Rege «Dado pessoal: nao exportar» (CLAUDE.md:159).
+
+**Fila:** conteúdo integral das listas, situação atual dos dias, quantidade de resolvidos e causa do col922 em dezembro [nao verificado].
+
+## 23/12 09:01 · sessao cc9803945da2 · PILHA-DA-BATIDA-RECALCULO-INLINE · verificador · origem=Code
+
+RESUMO: achado | bloqueia 1 | fila 0 | proximo: fechar concorrência e concluir volta completa | onde: app/chamados/services/disputa_emissao.py:261
+
+1. **BLOQUEIA.** R1 e R2 foram corrigidos, mas resta uma janela maior quando um chamado liberado precisa ter seu dia perguntado na segunda passada. Considere A, B e C, nessa ordem, com B inicialmente ocupado.
+
+   - **Main:** consulta A → dia A (B libera) → consulta B → dia B (C ocupa) → consulta C (exclui C).
+   - **Cópia:** lote → dia A (B libera) → dia C → releitura → dia B (C ocupa) → C permanece elegível pelo dia memorizado.
+
+   O inverso também ocorre se C ficar livre durante o dia de B. Sem dias novos na segunda passada, a releitura ocorre mais tarde que as consultas da main. Duração efetiva [nao verificado]. `app/chamados/services/disputa_emissao.py:212–266` (main conforme x_1).
+
+   A trava do reatamento continua posterior à derivação, e a costura não reconfere essa ocupação. A dúvida concorrente bloqueia pelo princípio. `app/chamados/reconciliador.py:2022–2133`, `app/chamados/services/fio.py:1270–1314`, `CLAUDE.md:166–171`
+
+2. **Verde.** Com dados estáveis, preserva ordem, desempate, aviso, candidato sem dia e filtro dos vivos. A costura continua conferindo o estado terminal. `app/chamados/services/disputa_emissao.py:202–285`, `app/chamados/services/fio.py:1136–1139`
+
+3. **Verde.** A exceção do juiz propaga nas duas passadas quando chamado. `app/chamados/services/disputa_emissao.py:212–216,264–266`
+
+4. **Verde.** Teto justificado, asserções funcionais preservadas e tetos de uma e zero consultas garantidos. M1 e M11 morreram por asserção. `app/chamados/tests/test_selo_mapa_motivos_do_dia.py:86–90,175–180,198–199`, `x_6_provas.txt:20–22,74–76`
+
+5. **Pronto parcial.** Dois REDs corretos, 276 testes verdes, onze mutantes mortos, economia de 7.490 consultas nas 68 batidas e 7.653 destinos iguais. `x_6_provas.txt:2–19,77–81`. Falta fechar o bloqueio concorrente. Volta completa [nao verificado], fora da contagem de bloqueios. [nao verificado]
 
 ## 23/12 08:58 · sessao 2a22c1549ad7 · INTERVALO-FILA-DO-OPUS · leitura · origem=Code
 
@@ -1968,63 +2011,4 @@ RESUMO: achado | bloqueia 2 | fila 1 | proximo: verificar concorrencia e conclui
 
 7. **Pouso — BLOQUEIA pelo PRONTO pendente.** RED correto, 273 testes de controle verdes e 12 mutantes mortos (`x_5_placar.txt:1–14`). Falta confirmar a volta, resolver a dúvida concorrente e comprovar na sombra resultados idênticos com pelo menos 7.041 consultas a menos [nao verificado]. `CLAUDE.md:166–177` [nao verificado]
 
-## 23/12 08:34 · sessao dd7a3f1407a0 · INTERVALO-FILA-DO-OPUS · leitura · origem=Code
-
-RESUMO: achado | decisao: medida | proximo: medir e fechar contrato de cadastro | onde: app/docs/BACKLOG.md:3003
-
-A INTERVALO-PRE-ASSINALADO-CONTRATO fechou em 23/12. `app/docs/BACKLOG.md:2955`  
-A identificação Git da cópia como main está [nao verificado].
-
-### Entrada de obra
-
-| Item | Ainda existe? | Quem sente e efeito | Saída 7b | Cruzamento |
-|---|---|---|---|---|
-| 1. Dia 0/00 | Sim. `app/escala/models.py:705` | Cadastro. 0/407 tipos com colisão na medida anterior. Sem dinheiro errado. `app/docs/RELATO.md:8988` | Nada agora. | Entrada da célula. |
-| 2. Personalizada | Sim. `app/escala/models.py:781` | Tela/DP. Recusa jornada fictícia. Pessoas [nao verificado]. | Validação pelo horário real do dia. | Modelo hospeda juiz da célula. `app/core/juizes.py:192` |
-| 3. Minutos divergentes | Sim. `app/ponto/juiz_batida.py:153-185` | Folha. Pode alterar indenização. Pessoas e valores [nao verificado]. `app/docs/RELATO.md:6829` | Caso na bateria v3 e medida. | `app/ponto/turnos.py:1583`. DIA-DA-BATIDA-JUIZ-UNICO, `app/docs/BACKLOG.md:1943`. |
-| 4. Legado impede edição | Sim. `app/escala/models.py:356`, `app/chamados/services/limbo_folgas.py:76-87` | DP. Impede aceite. Dois colabs ligados a tipo irregular na medida anterior. Edições recusadas [nao verificado]. `app/docs/RELATO.md:6466,8268` | Lista ao DP e correção cadastral. | Aceite também consta na O121 F2. `app/docs/BACKLOG.md:1415` |
-| 5. Lista só piso 60 | Sim. `app/relatorios/pendencias.py:138` | DP. Omissão na lista, sem escrita financeira direta. Pessoas [nao verificado]. | Lista ao DP. Escopo de 60 deliberado. `app/docs/RELATO.md:9400` | Validação existente. |
-| 6. Ajuste automático | Sim. `app/escala/management/commands/ajustar_escalas_auto.py:95` | DP. Recusa interrompe lote; ajustes anteriores podem permanecer aplicados. Pessoas [nao verificado]. | Lista ao DP pelo DRY. | Derivação e regeneração da célula. `app/escala/services/escala_auto_executor.py:101-114` |
-| 7. Cópia perde indenizável | Sim. `app/escala/services/cadastro_tipo.py:391-413` | Cadastro e folha. Pode alterar dinheiro futuro. Pessoas [nao verificado]. `app/docs/LEIS.md:79` | Preservar a escolha na origem. | Entrada do juiz da ata. `app/ponto/juiz_batida.py:438` |
-| 8. ERROR como prova | Histórico confirmado. Erro atual [nao verificado]. `app/docs/RELATO.md:6747` | Certificação. Efeito no produto [nao verificado]. | Nada próprio. RED pela regra. `CLAUDE.md:169-176` | [nao verificado] |
-| 9. Smoke de 1 s | Sim. `app/core/tests/test_smoke_feriado_chromium_encerramento.py:78,145` | Teste. Sem efeito financeiro. | Nada. Saldo já aceito. `app/docs/BACKLOG.md:3005` | Instrumento. |
-| x₂. Aviso da base | Ausente. `app/escala/services/cadastro_tipo.py:302-309` | Tela/DP. 36/242 tipos, 41 colabs nas comps 10/11. Efeito financeiro [nao verificado]. `app/docs/RELATO.md:9135` | Aviso que permite salvar. `app/docs/RELATO.md:15305` | Juiz existente `app/escala/servico_jornada.py:159`. |
-
-### 1. Fatia escolhida — cadastro (2, 7 e x₂)
-
-| Arquivo | Regra e RED | Mutante |
-|---|---|---|
-| `app/escala/models.py:758-835` | Personalizada seg. 06–10, ter. 15–19, pausa zero: aceita. Dia real acima de 6 h com pausa 59: recusa. | Restaurar piso sobre envelope fictício ou dispensar piso do HPD. |
-| `app/escala/services/cadastro_tipo.py:391-413` | Cópia preserva `True` e `False`, inclusive indenizável com pausa inferior a 60. | Omitir a flag. |
-| `app/escala/views_wizard.py:110-126` | Avisar divergência nos dois sentidos pelo juiz existente. Vão 120/121, concordância, noturno legítimo e legado. | Omitir aviso, inverter comparação ou recusar noturno legítimo. |
-
-**Teto proposto:** uma fatia, duas voltas. Mão única por `models.py`. `bin/mao_unica.py:31-34`. Sem necessidade de editar os três arquivos da O121 pelo recorte acima.
-
-### 2. Medida antes do construtor
-
-- **Cadastro:** todos os tipos e vínculos vigentes, `TipoEscala.violacoes_intervalo_piso_legal()` e `piso_intervalo_art71()`. Contar falsas recusas da personalizada, legado e piso 15. `app/escala/models.py:6,830`, `app/escala/alimentacao.py:227`.
-- **Ajustes e cópias:** `dry_da_frota()`, propostas automáticas e tipos indenizáveis vinculados. A cópia histórica não registra diretamente o original. Perda efetiva [nao verificado]. `app/escala/services/escala_auto.py:163`, `app/escala/services/cadastro_tipo.py:406`.
-- **Dinheiro:** universo inteiro das comps 12 e 11, por `universo_da_competencia()`, `janela_fechamento()`, `intervalo_cadastrado()` e `recalcular_fechamento_mes(somente_leitura=True, calcular_devido=True)`. Colabs, dias, minutos por rubrica e competência. `app/ponto/services/fechamento.py:511,654`, `app/ponto/janelas.py:66`, `app/ponto/juiz_batida.py:136`. Aplicar o limite da entrada. `CLAUDE.md:262-276`.
-
-### 3. Lei
-
-**Nenhuma pergunta nova.** L-031 decide a flag, L-032 a autoridade do intervalo cadastrado e L-091 a geometria. A saída simples já está decidida pela MENOS-E-MAIS. `app/docs/LEIS.md:79,82,126`, `CLAUDE.md:179-183`.
-
-## 23/12 08:33 · sessao c2d617b9da6c · - · - · origem=Ronald (tmux)
-
-| Item | Estado e efeito | Saída e cruzamento |
-|---|---|---|
-| 0/00 | Existe. Aceita chaves não canônicas. Medida de 0/407 tipos com duplicidade, POST artesanal, sem dinheiro errado. `app/escala/models.py:676–711`, `app/docs/RELATO.md:8988`. | Validação na origem, dispensável como obra isolada. |
-| Personalizada | Existe. Menor entrada e maior saída produzem jornada escalar fictícia e recusa indevida. Pessoas [nao verificado]. `app/escala/services/cadastro_tipo.py:63–71,208–221`, `app/escala/models.py:781–789,998–1003`. | Validação pelo HPD real. A mesma cura beneficia a lista DP (`models.py:830–835`). |
-| Minutos divergentes | Existe. Uma pausa HPD cai indevidamente no escalar/duração. Pode alterar indenização. Pessoas e dinheiro exportado [nao verificado]. `app/ponto/juiz_batida.py:153–185`, `app/ponto/motor_calculo_v2.py:940–956,2155,3214–3232`. | Caso na bateria v3 e medida. Eventual fatia da DIA, que recebeu os sítios do motor (`BACKLOG.md:1943`). |
-| Legado recusando edição | Existe. `full_clean` barra save, aceite devolve recusa ao DP. Dois colaboradores com tipo irregular anteriormente medidos, quantidade de edições impedidas [nao verificado]. `app/escala/models.py:356–360,934–935`, `app/chamados/services/limbo_folgas.py:76–87`, `app/docs/RELATO.md:6466,8268`. | Lista DP e correção do cadastro. O121 F2 também trata aceite de folga (`BACKLOG.md:1415`). |
-
-**RED sugerido para personalizada:** HPD segunda 06–10, terça 15–19, duração zero deve salvar. Dia realmente superior a seis horas, pausa 59, deve recusar. Padrão regular e plantão integral conservam validação. Mutante restaura piso sobre envelope fictício. `cadastro_tipo.py:63–71,208–221`, `models.py:758–835`, `app/escala/tests/test_intervalo_piso_art71_cadastro.py:282–321`.
-
-O aviso x2 deve permitir salvar, conforme decisão expressa em `app/docs/RELATO.md:15305`.
-
-**Sonda:** universo completo de tipos com vínculos, competências 12 e 11 via `universo_da_competencia` e `janela_fechamento`, comparar pausas do vínculo com `intervalo_cadastrado`; derivar rubricas por `recalcular_fechamento_mes(..., somente_leitura=True, calcular_devido=True, lavrar_dias_pagos=False)`. `app/ponto/services/fechamento.py:511,654–684`, `app/ponto/janelas.py:66`, `app/escala/alimentacao.py:240`.
-
-L-032 já resolve a autoridade do cadastro e o aval registrado determina que, com dia, sejam lidas as pausas daquele dia. Nenhuma pergunta de lei necessária para esses quatro itens. `app/docs/LEIS.md:82`, `app/docs/RELATO.md:8015`.
-
-_6761 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6763 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
