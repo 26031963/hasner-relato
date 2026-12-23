@@ -1,5 +1,5 @@
 
-AVISO: CLEAR devido desde 16:19
+RESPONDIDA por clear_auto (17:42 23/12, clear feito, retomada pelo HANDOFF-SESSAO.md): antes: PAREI: ! CLEAR | espera Ronald
 
 RESPONDIDA pela sessao (15:26 23/12, clear nao dado, seguiu): antes: clear pedido (15:25) PRONTO PARA CLEAR (CLEAR-RAPIDO armado pelo hook). Marco: bug do assistente confirmado e item (2) em prova. Nenhum agente vivo, tudo colhido. PRIMEIRO na retomada: logs/IA-RESPONDE-INDISPONIVEL/PROXIMO.md (producao). Seguem sozinhos, com rc em arquivo: IA-RESPONDE-INDISPONIVEL conferencia, construtor_f1, causa e verif_i2 no Codex, inteira_i2 nas pistas, pouso esperando o vai; ORDEM-CADASTRO-CELULA host_k1A na VM e inteira_k1A; O121 recorte_f2t1e e volta_f2t1e. ESMERIL-DA-FABRICA: rodar o selo novo na VM depois da bateria. Espera o Ronald: libera B3 da ORDEM-CADASTRO-CELULA
 
@@ -1807,9 +1807,13 @@ PUXA FURO-APURADO-FALSE-EM-VEZ-DE-NONE -> DIA-DA-BATIDA-JUIZ-UNICO causa E: divi
 - 17:32 DESPACHO ORDEM-CADASTRO-CELULA: juncao a49df6983 do pouso A sobre a main nova, mudanca identica byte a byte a aprovada e mesmo resumo do APROVA-DIFF (dff60993c); host_k1A2 na VM e inteira_k1A2 na pista, em paralelo
 - 17:37 DECISAO TECNICA (PARADA 5): a V3-BATERIA sai do pouso B da K1, porque o B3 dela segue armado e o aval soltou so o da K1 (LEI-AKITA 9); inteira_k1B cancelada por mim e trocada pela inteira_k1B2 (e5d721587, so a K1)
 - 17:37 colhido ORDEM-CADASTRO-CELULA inteira_k1B/r.rc (17:35 rc=9) -- cancelada por mim, trocada pela inteira_k1B2
-- 17:37 colhido FOLGA-TRABALHADA-RESOLVE construtor_ft/r.rc (17:37 rc=9) -- esperava a pasta velha do pouso A; trocado pelo construtor_ft2
+- 17:37 colhido FOLGA-TRABALHADA-RESOLVE construtor_ft/r.rc (17:37 rc=9) -- esperava a pasta velha do pouso A; trocado pelo construtor_k1a
+- 17:38 colhido FOLGA-TRABALHADA-RESOLVE construtor_ft2/r.rc (17:37 rc=2) -- ERRO meu: relarguei a pasta da volta de 19/12; saiu na pre-checagem sem chamar o Codex. Laudo e contrato de 19/12 intactos; o codex.out daquela volta se perdeu e o r.rc foi refeito com a anotacao
 - 17:37 PUXA PIRAMIDE-DOS-JUIZES -> ORDEM-CADASTRO-CELULA: o pouso da K1 acrescenta juiz ao registro que a PIRAMIDE confere
 - 17:37 DESPACHO IA-RESPONDE-INDISPONIVEL, O121 e ESMERIL-DA-FABRICA: a (trava do Enter), b (nome da variavel), c (teste do registro) -> Codex construtor, nessa ordem, depois da bateria do pouso A; bateria do pouso B em seguida; O196 e FOLGA depois dela
+- 17:38 IA-RESPONDE-INDISPONIVEL, prova do prazo: duas perguntas feitas por mim em producao, respondidas em 28,3 s e 27,0 s (pouso_w3b/prova.txt e prova_longa.txt), 0 mortes desde o pouso. Nenhuma passou dos 30 s antigos: o prazo novo esta conferido no PID 1, mas pergunta acima de 30 s respondida segue [nao verificado]; confere no exame de 24/12 05:02. Foram duas porque a primeira nao era longa
+- 17:43 retomada pelo HANDOFF (clear_auto); CLEAR do topo marcado RESPONDIDA; juiz rc_sem_colher rc=0, nada a colher
+- 17:43 vagas do Codex: 0 abertas agora, porque a regra do aval CODEX-COM-BATERIA nao esta valendo (as baterias divididas cairam) e a bateria do pouso A da K1 esta na VM. Na fila, nesta ordem: trava do Enter, nome da variavel da O121, teste do registro da ESMERIL; travada por: ORDEM-CADASTRO-CELULA (host_k1A2)
 - 16:24 PUXADA O196 -> dossie no Codex, teto 2 voltas: (1) o defeito existe, conferido em recalcular_fechamento.py:57-71 (a foto le so FechamentoMensal); (2) 597 colabs com linha diaria; (3) a unica saida existente e um script avulso da comp 10 em bin/, ao lado da porta; (4) so le o resultado da lavra; (5) 2 voltas. Mao unica: opus final antes do pouso
 - 16:24 colhido IA-RESPONDE-INDISPONIVEL inteira_f1/r.rc (16:23 rc=0) -- suite inteira do prazo com a frase: 21553 testes, 0 vermelhos. A trava do Enter, se autorizada, muda a arvore e pede suite nova
 - 16:26 colhido O121 mensal_fora/r.rc (16:25 rc=0) -- quem esta fora do universo NAO vai no TXT; o mensal gravado e sobra parada. So o desligado com demissao anterior a janela sai do universo. Falta medir o risco oposto: alguem fora do universo com batida na janela ficaria sem receber. Sonda conferida, com batidas e status somados por mim, largada na sombra (sonda_fora)
