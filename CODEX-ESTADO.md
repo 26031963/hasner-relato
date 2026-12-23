@@ -1,7 +1,353 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 15:58** · publicado em **23/12/2026 15:57** (UTC-3)
+> Ultima resposta processada: **23/12/2026 15:58** · publicado em **23/12/2026 15:59** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 15:58 · sessao a88965a403cc · O121 · leitura · origem=Code
+
+RESUMO: achado | proximo: medir na sombra | onde: app/docs/BACKLOG.md:1415
+
+### Entrada da O121
+
+| Item | HEAD e condição de incidência pela função real | Saída existente e dependência | Risco do item 5 |
+|---|---|---|---|
+| 1. F3 — calendário misto | **Sim.** Havendo dias protegidos e abertos na mesma intenção, recusa tudo. `alcance_calendarios_de_folga(ec, projecoes, *, hoje)` (`app/escala/folgas.py:102-166`). | Porta do admin. Interseção com ORDEM-CADASTRO-CELULA (`app/docs/BACKLOG.md:2232`). | **Não.** Recusa antes de salvar (`app/colaboradores/services/vinculo.py:510-518`). |
+| 2. Central e aceite de folga | **Sim.** Resposta pendente barrada pelo TXT. `estado_aplicacao_pergunta(disputa,p,*,ato_humano=False)` e `checar_declaracao(*,colaborador,dias,tipo,ato_humano=False)` (`app/chamados/services/materializacao.py:983`, `app/ponto/services/declarar_dia.py:135`). | Central. O199-DEVOLVE encerrada sem pouso. Aceite entregue em medida pela ORDEM-CADASTRO-CELULA (`app/docs/BACKLOG.md:2956,2232`). | **Não** na recusa. Aceite já lançado tem o risco do item 7. |
+| 3. Demais mudanças de vínculo | **Sim.** Regeneração legada barrada por TXT, mesmo sem veto individual. `competencia_fechada_para_celula(empresa_id,mes,ano,colaborador_id=None,fontes=False)` (`app/folha/export.py:711`, `app/colaboradores/services/vinculo.py:358-375`). | Validação de cadastro/lista DP. ORDEM-CADASTRO-CELULA (`app/docs/BACKLOG.md:2232`). | **Sim**, potencial divergência entre cadastro e projeção gravada (`app/colaboradores/services/pos_vinculo.py:72-105`). Dinheiro efetivo [nao verificado]. |
+| 4. Cobrança humana | **Sim**, conserva a cerca do TXT durante o julgamento. `julgar_celula(colaborador,data,*,agora=None,apply_=True,write=None,forcar=False,teto_de_hoje=False,toque=False,ato_humano=False)` (`app/ponto/services/cartorio.py:1426,1677,2423`). | Porta Cobrar este dia. K1 da ORDEM-CADASTRO-CELULA (`app/docs/BACKLOG.md:2232`). | **Não** quanto ao pulo da lavra. Resposta final após emissão [nao verificado]. |
+| 5. Faltou/Justificado | **Sim.** Consulta tranca, porém omite veto do holerite/guarda. `motivo_que_barra_ato_humano(colaborador,dia,*,lavrada=None,outro_dia=None,outros_dias=(),conferir_f6=False,memo=None)` e `veto_de_lancamento(colab,tipo,data,data_fim=None,excluir_pk=None,excluir_ausencias=())` (`app/ponto/services/fechamento.py:2037`, `app/ponto/precedencia.py:514`). | Resolver/admin. RESOLVER-F1 viva (`app/docs/BACKLOG.md:2586`). | **Sim.** Cria ausência aprovada e altera insumo da célula (`app/ponto/views.py:3633-3636`, `app/ponto/services/veredito_celula.py:619-655`). |
+| 6. B3 — publicação/tranca concorrente | **Sim**, possibilidade estrutural. Ato trava empresa, publicação trava lote e tranca grava diretamente. `trancar_periodo(empresa_id,mes,ano,*,por)` (`app/ponto/services/fechamento.py:1784-1814`, `app/holerite/management/commands/processar_lote_holerite.py:125-146`). | Porta administrativa. O199 encerrada (`app/docs/BACKLOG.md:2956`). Outro dono específico [nao verificado]. | **Sim**, exposição a alteração concorrente de proteção. Relavra reconfirma veto (`app/ponto/services/fechamento.py:2343-2346`). Corrupção efetiva [nao verificado]. |
+| 7. B4 — aceite em férias com folga lançada | **Sim.** `o_dia_ja_e_folga(colaborador,data)` responde verdadeiro enquanto `fatos_do_dia(colab,data,*,diagnosticar=False)` responde férias. O atalho carimba o aceite (`app/ponto/services/declarar_dia.py:78`, `app/ponto/precedencia.py:274`, `app/chamados/services/validacao.py:557-579`). | Lista DP/admin. O199 encerrada (`app/docs/BACKLOG.md:2956`). | **Sim.** Carimbo e fechamento do fio indevidos (`app/chamados/services/validacao.py:565-579`). Efeito monetário [nao verificado]. |
+| 8. Corrida entre grades | **Sim**, possibilidade no ensaio. `simular_trabalhou(colaborador,data,marcos,pausas,*,agora,batidas=None)` chama grades que releem vínculo/célula (`app/ponto/services/veredito_celula.py:388-484`, `app/escala/utils.py:1438-1445`). | Aviso/bateria. **RESOLVER-F1** é dona do ensaio (`app/docs/BACKLOG.md:2586`). | **Não** pelo GET. POST refaz ensaio sob trava (`app/ponto/services/veredito_celula.py:512-552`). |
+| 9. `_abs_marcos` | **Sim.** Dia imperfeito com marcos chega a `_abs_marcos(data,marcos,pausas=None)`, duplicando `encadear_marcos(dia,seq)` (`app/ponto/services/veredito_celula.py:57-79,411-419`, `app/escala/utils.py:331-364`). | Bateria v3. RESOLVER-F1 e DIA-DA-BATIDA-JUIZ-UNICO (`app/docs/BACKLOG.md:2586,1943`). | Dinheiro errado [nao verificado]. Os marcos alimentam novas batidas (`app/ponto/services/veredito_celula.py:455-468`). |
+| 10. F1 — erro da relavra | **Parcialmente curado** na 1/3, materialização de saída devolve motivo (`app/ponto/services/justificativa.py:820-824`). Outros atos de `resolver_horario(colaborador,data,acao,alvo,request)` ainda propagam exceção (`app/ponto/services/veredito_celula.py:287-299`, `app/ponto/views.py:3619-3622`). | Envelope existente, RESOLVER-F1 (`app/docs/BACKLOG.md:2586`). | **Não** para a falha revertida no atomic. Frequência de 500 [nao verificado]. |
+| 11. F5 — reconciliação no atomic | **Sim.** Resolver bem-sucedido aciona `reconciliar_apos_vinculo(colaborador,desde,ate=None,autor=None,motivo='',ja_julgados=())` sob trava da empresa (`app/ponto/views.py:3644-3659`, `app/colaboradores/services/pos_vinculo.py:56-116`). | Aviso. Interseção ORDEM-CADASTRO-CELULA (`app/docs/BACKLOG.md:2232`). | **Não** quanto a dinheiro errado pelo alargamento da trava. Pode conter a entrega (`app/folha/export.py:601-620`). |
+| 12. F6 — mensal fora do universo | **Sim.** Mensal existente de pessoa excluída por `universo_da_competencia(mes,ano,empresa_id=None)`. Relavra retorna sem lavrar (`app/ponto/services/fechamento.py:511,2355-2368`). | Lista DP, classe `sem_devido` (`app/pautas/management/commands/pauta_pago_x_devido_exportada.py:97-142`). Dono vivo específico [nao verificado]. | **Sim.** Conserva gravado potencialmente errado consumido pela exportação (`app/folha/export.py:881-910`). |
+| 13. Trabalhou já completo | **Sim.** F6 recusa mensal aprovado sem TXT antes do ensaio que responderia `([], [], '')`. `competencia_fechada(colaborador,timestamp,*,data_turno=...)` e `simular_trabalhou(...)` (`app/ponto/janelas.py:87`, `app/ponto/services/veredito_celula.py:414-420,529-551`). | Porta Resolver. RESOLVER-F1 (`app/docs/BACKLOG.md:2586`). | **Não.** Veto anterior à escrita (`app/ponto/services/veredito_celula.py:529-551`). |
+
+### Sonda única
+
+Shell já no schema do tenant. Universo da competência e vínculo do dia pelas autoridades existentes (`app/ponto/services/fechamento.py:511`, `app/escala/alimentacao.py:346`, `app/ponto/janelas.py:65`). Saída numérica no formato `ano, mês, item, pessoas, dias, IDs`.
+
+```python
+from collections import defaultdict
+from datetime import date, timedelta
+from calendar import monthrange
+from unittest.mock import patch
+import logging
+
+from django.db import connection, transaction
+from django.utils import timezone
+from colaboradores.models import Colaborador
+from colaboradores.services.calendario import resolver_dia_oferecido_nas_datas
+from escala.models import FolgaCalendario
+from escala.alimentacao import vinculos_dos_dias
+from escala.folgas import (
+    alcance_calendarios_de_folga, meses_da_foto_do_calendario,
+    datas_que_o_calendario_manda,
+)
+from folha.export import competencia_fechada_para_celula
+from ponto.models import FechamentoMensal
+from ponto.janelas import janela_fechamento, competencia_fechada
+from ponto.services.fechamento import (
+    universo_da_competencia, competencia_do_fato,
+    motivo_que_barra_ato_humano,
+)
+from ponto.services.cadastro_futuro import alcance_celulas_geradas
+from ponto.services.cartorio import julgar_celula
+from ponto.services.declarar_dia import checar_declaracao, o_dia_ja_e_folga
+from ponto.precedencia import fatos_do_dia, veto_de_lancamento, VetoDePrecedencia
+from ponto.catalogo.ausencias import choices_vigentes
+from ponto.portas.regen_exportada import valores_do_gravado
+from ponto.services import veredito_celula as vc, simular_dia as sd
+from chamados.juizes import perguntas_respondidas_a_validar, dia_da_pergunta_trancado
+from chamados.services.materializacao import estado_aplicacao_pergunta
+from chamados.services.validacao import _e_aceite_de_folga
+
+logging.disable(logging.CRITICAL)
+
+def sondar():
+    assert connection.schema_name != "public"
+    with transaction.atomic():
+        with connection.cursor() as cursor:
+            cursor.execute(
+                "SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY"
+            )
+
+        agora = timezone.now()
+        hoje = timezone.localdate(agora)
+        colabs = {c.pk: c for c in Colaborador.objects.select_related("empresa")}
+        perguntas = perguntas_respondidas_a_validar()
+        calendarios = list(FolgaCalendario.objects.prefetch_related("tamanhos"))
+        futuras = set(alcance_celulas_geradas(hoje=hoje).values_list(
+            "colaborador_id", "data"
+        ))
+        resultado = []
+
+        for mes in (11, 12):
+            hits = defaultdict(set)
+            incertos = set()
+            universo = universo_da_competencia(mes, 2026)
+            pares = []
+
+            for cid, c in colabs.items():
+                ini, fim = janela_fechamento(mes, 2026, c.empresa)
+                pares.extend((cid, ini + timedelta(days=n))
+                             for n in range((fim - ini).days + 1))
+
+            vinculos = {p: v for p, v in vinculos_dos_dias(pares).items()
+                       if v is not None}
+            por_colab = defaultdict(list)
+            for cid, d in vinculos:
+                por_colab[cid].append(d)
+
+            memo = {}
+            for cid, dias in por_colab.items():
+                c = colabs[cid]
+                fontes = competencia_fechada_para_celula(
+                    c.empresa_id, mes, 2026, cid, fontes=True
+                )
+                txt = "exportacao" in fontes
+                ofertas = resolver_dia_oferecido_nas_datas(c, dias, agora=agora)
+
+                for d in dias:
+                    par = (cid, d)
+                    veto = motivo_que_barra_ato_humano(c, d, memo=memo)
+                    if txt and not veto and (d <= hoje or par in futuras):
+                        hits[3].add(par)
+
+                    if d >= hoje:
+                        continue
+
+                    if txt:
+                        a = julgar_celula(c, d, agora=agora, apply_=False,
+                                         forcar=True, toque=True)
+                        b = julgar_celula(c, d, agora=agora, apply_=False,
+                                         forcar=True, toque=True, ato_humano=True)
+                        if a and b and a["pulados"] > b["pulados"]:
+                            hits[4].add(par)
+
+                    tranca = dia_da_pergunta_trancado(colaborador=c, dia=d)
+                    if tranca:
+                        continue
+
+                    if veto:
+                        tipos = ["falta"] + [
+                            t for t, _ in choices_vigentes()
+                            if t not in ("falta", "ferias")
+                        ]
+                        for tipo in tipos:
+                            try:
+                                veto_de_lancamento(c, tipo, d)
+                            except VetoDePrecedencia:
+                                continue
+                            hits[5].add(par)
+                            break
+
+                    oferecido = ofertas.get(d)
+                    if oferecido is None:
+                        incertos.add(par)
+
+                    veto6 = motivo_que_barra_ato_humano(
+                        c, d, conferir_f6=True, memo=memo
+                    )
+                    if oferecido:
+                        hits[11].add(par)
+                        if txt and not veto6:
+                            hits[6].add(par)
+                            hits[10].add(par)
+
+                    aprovado = (
+                        not fontes and " aprovado " in competencia_fechada(c, d)
+                    )
+                    if (oferecido and not veto6) or aprovado:
+                        _, marcos, pausas = vc._marcos_do_dia(c, d)
+                        with patch.object(sd, "grade_dia", wraps=sd.grade_dia) as g:
+                            with patch.object(vc, "_abs_marcos",
+                                              wraps=vc._abs_marcos) as am:
+                                r = vc.simular_trabalhou(
+                                    c, d, marcos, pausas, agora=agora
+                                )
+                        if oferecido and not veto6:
+                            if g.call_count > 1:
+                                hits[8].add(par)
+                            if am.called:
+                                hits[9].add(par)
+                        if aprovado and r == ([], [], ""):
+                            hits[13].add(par)
+
+            for p in perguntas:
+                if not p.disputa_id or not p.data_evento:
+                    continue
+                c = p.disputa.colaborador
+                d = p.data_evento
+                par = (c.pk, d)
+                if par not in vinculos:
+                    continue
+
+                if _e_aceite_de_folga(p):
+                    if o_dia_ja_e_folga(c, d):
+                        if fatos_do_dia(c, d)["faixa"] == "ferias":
+                            hits[7].add(par)
+                    else:
+                        a = checar_declaracao(colaborador=c, dias=[d], tipo="folga")
+                        b = checar_declaracao(colaborador=c, dias=[d], tipo="folga",
+                                              ato_humano=True)
+                        if not a["aceitos"] and b["aceitos"]:
+                            hits[2].add(par)
+                else:
+                    a = estado_aplicacao_pergunta(p.disputa, p) or {}
+                    b = estado_aplicacao_pergunta(
+                        p.disputa, p, ato_humano=True
+                    ) or {}
+                    if (a.get("estado") in (
+                        "bloqueada_competencia", "bloqueada_competencia_entregue"
+                    ) and b.get("estado") == "aplicavel"):
+                        hits[2].add(par)
+
+            # F3: intenções hipotéticas sobre os dados atuais.
+            ecs = {ec.pk: ec for ec in vinculos.values()}
+            meses_civis = {(d.year, d.month) for _, d in vinculos}
+            for ano, m in meses_civis:
+                ref = min(hoje, date(ano, m, monthrange(ano, m)[1]))
+                projecoes = [
+                    (cal, [(x, datas_que_o_calendario_manda(cal, x.year, x.month))
+                           for x in meses_da_foto_do_calendario(ref)])
+                    for cal in calendarios
+                ] + [(None, [])]
+                for ec in ecs.values():
+                    for plano in alcance_calendarios_de_folga(
+                        ec, projecoes, hoje=ref
+                    ).values():
+                        bloqueados = {b["de"] for b in plano["barrados"]}
+                        comps = {competencia_do_fato(ec.colaborador, d)
+                                 for d in bloqueados}
+                        if bloqueados and plano["competencias"] - comps:
+                            dias = bloqueados | (plano["dias"] & plano["datas_foto"])
+                            hits[1].update((ec.colaborador_id, d) for d in dias
+                                           if (ec.colaborador_id, d) in vinculos)
+
+            fora = FechamentoMensal.objects.filter(mes=mes, ano=2026).exclude(
+                colaborador_id__in=universo.values("pk")
+            ).select_related("colaborador__empresa")
+            ids_fora = {
+                f.colaborador_id for f in fora
+                if valores_do_gravado(f.colaborador, mes, 2026) is not None
+            }
+
+            for item in range(1, 14):
+                ids = {cid for cid, _ in hits[item]}
+                ndias = len(hits[item])
+                if item == 12:
+                    ids, ndias = ids_fora, -1
+                resultado.append((2026, mes, item, len(ids), ndias, *sorted(ids)))
+            resultado.append((2026, mes, 0, len(incertos)))
+
+        transaction.set_rollback(True)
+
+    for linha in resultado:
+        print(*linha)
+
+try:
+    sondar()
+except Exception:
+    print(0, -1)
+```
+
+**Limites da sonda [nao verificado].**
+
+- F3 mede propostas sobre o cadastro atual e os dias explicitados pelo plano. Alterações exclusivamente na foto aberta podem escapar (`app/escala/folgas.py:157-166`).
+- Itens 3, 5, 6, 8, 10 e 11 medem exposição. Atos realizados, corridas, exceções efetivas, minutos e dinheiro errado permanecem [nao verificado].
+- Central e B4 medem perguntas atualmente vivas respondidas. Aprovação individual de exceções e aceites históricos [nao verificado].
+- F6 conta pessoas com mensal fora do universo. Dias atribuíveis permanecem desconhecidos, representados por `-1` (`app/ponto/services/fechamento.py:2355-2368`).
+
+**Conferência [nao verificado].** Sonda não executada. Hash não confirmável por ausência de `.git` na cópia. Houve um desvio da dieta na leitura delegada de 146 linhas de `app/pautas/management/commands/pauta_pago_x_devido_exportada.py`. Nenhum arquivo foi alterado.
+
+## 23/12 15:58 · sessao 0f724790a543 · IA-RESPONDE-INDISPONIVEL · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar RED-CERTO com dependencias reais | onde: app/core/tests/test_ia_demora_nao_e_indisponivel.py:40
+
+### Cura
+
+Implementada a frase aprovada quando ocorre `ReadTimeout` ou `RemoteProtocolError` e `estado_do_modulo()` confirma serviço ativo. A consulta recebe prazo de 5 segundos. (`app/core/views_ia.py:929`)
+
+O prazo padrão segue em 60 segundos. O log registra o tipo da exceção e o tempo decorrido. (`app/core/views_ia.py:26`, `app/core/views_ia.py:936`)
+
+### RED e controles
+
+Criado `SimpleTestCase` dedicado, com dublê de `_chamar_servico`. (`app/core/tests/test_ia_demora_nao_e_indisponivel.py:11`)
+
+| Caso | Base | Cópia |
+|---|---|---|
+| Leitura estourada, ativo | RED | Verde | [nao verificado]
+| Conexão cortada, ativo | RED | Verde | [nao verificado]
+| Leitura estourada, indisponível | Verde | Verde | [nao verificado]
+| ConnectError e demais falhas | Verde | Verde | [nao verificado]
+| Resposta normal | Verde | Verde | [nao verificado]
+
+Resultados do ensaio substitutivo com Django e httpx simulados (`ensaio_base.txt:43`, `ensaio_copia.txt:14`). Execução com dependências reais **[nao verificado]**, pois o ambiente local carece delas.
+
+Ruff 0.17.4 passou em todo `app/` (`ruff_ia.txt:1`). Versão fixada 0.16.4 [nao verificado]. [nao verificado]
+
+### Censo de leitores
+
+- O copiloto exibe `d.resposta`. A introdução de `demorou` dispensa alteração de JavaScript. (`app/templates/core/_copiloto.html:187`)
+- A trilha consome o motivo da aplicação de propostas confirmadas. (`app/core/views_ia.py:899`, `app/core/intake_conversa.py:79`)
+- O teste existente de indisponibilidade continua coberto pela mensagem anterior. (`app/core/tests/test_ia_painel.py:48`)
+- A navbar continua consultando a autoridade existente com prazo padrão. (`app/core/context_processors_ia.py:26`)
+
+### Mutantes
+
+Os três patches passaram em `git apply --check`. A morte de cada mutante foi observada no ensaio substitutivo.
+
+**M1 — omitir consulta de estado.** Morto pelo controle de serviço indisponível e pela exigência da consulta nos REDs. (`app/core/tests/test_ia_demora_nao_e_indisponivel.py:31`, `:46`; `ensaio_M1.txt:79`)
+
+```diff
+--- a/app/core/views_ia.py
++++ b/app/core/views_ia.py
+@@ -936,6 +936,5 @@
+             logger.warning('IA /api/perguntar/ falhou com %s apos %.2fs',
+                            type(exc).__name__, time.monotonic() - inicio)
+-            if estado_do_modulo(timeout=5.0) == ATIVO:
+-                return JsonResponse({'resposta': DEMOROU, 'motivo': 'demorou'})
++            return JsonResponse({'resposta': DEMOROU, 'motivo': 'demorou'})
+         # servico fora do ar nao pode virar erro na cara do admin
+         return JsonResponse({'resposta': FORA_DO_AR, 'motivo': 'servico_fora'})
+```
+
+**M2 — tratar qualquer exceção como demora.** Morto pelo controle `ConnectError` e demais falhas. (`app/core/tests/test_ia_demora_nao_e_indisponivel.py:54`; `ensaio_M2.txt:110`)
+
+```diff
+--- a/app/core/views_ia.py
++++ b/app/core/views_ia.py
+@@ -933,5 +933,5 @@
+                                  'historico': _fio_do_pedido(request)})
+     except Exception as exc:
+-        if isinstance(exc, (httpx.ReadTimeout, httpx.RemoteProtocolError)):
++        if isinstance(exc, Exception):
+             logger.warning('IA /api/perguntar/ falhou com %s apos %.2fs',
+                            type(exc).__name__, time.monotonic() - inicio)
+```
+
+**M3 — retirar RemoteProtocolError.** Morto pelo RED de conexão cortada. (`app/core/tests/test_ia_demora_nao_e_indisponivel.py:43`; `ensaio_M3.txt:30`)
+
+```diff
+--- a/app/core/views_ia.py
++++ b/app/core/views_ia.py
+@@ -933,5 +933,5 @@
+                                  'historico': _fio_do_pedido(request)})
+     except Exception as exc:
+-        if isinstance(exc, (httpx.ReadTimeout, httpx.RemoteProtocolError)):
++        if isinstance(exc, httpx.ReadTimeout):
+             logger.warning('IA /api/perguntar/ falhou com %s apos %.2fs',
+                            type(exc).__name__, time.monotonic() - inicio)
+```
+
+CASO-DE-ORIGEM: admin, 23/12 15:00:35 → mensagem de demora e convite para tentar novamente, condicionado ao serviço ativo (`app/core/views_ia.py:938`). Reprodução em produção [nao verificado].
+
+LEI-AKITA: origem=app/core/views_ia.py:934, testemunha=app/core/views_ia.py:50, RED=app/core/tests/test_ia_demora_nao_e_indisponivel.py:40, quem-mais-le=app/templates/core/_copiloto.html:187 e app/core/context_processors_ia.py:26, juizes novos=0, padrao=Single Source of Truth / Aggregate Root (app/docs/GLOSSARIO.md:11).
+
+Certificação pendente pelo Code e pelo opus verificador.
 
 ## 23/12 15:58 · sessao ef9606d6bb37 · IA-RESPONDE-INDISPONIVEL · verificador · origem=Code
 
@@ -1278,221 +1624,4 @@ Pelo PRINCIPIO, nenhum dos quatro achados de fila sustenta bloqueio nesta árvor
 - LEIS.md:371,442 indexa os dois cortes sob a seção de atos dispensados do selo (LEIS.md:212). O conteúdo vinculante da fórmula consta de CORTES.md:693 e PROMPTS.md:2312.
 - A classificação individual como cadastro por falta de casamento de batida ao marco permanece [nao verificado]. CORTES.md:614.
 
-## 23/12 14:44 · sessao 341d1adc3277 · V3-BATERIA-DE-CASOS-PELA-REGRA · leitura · origem=Code
-
-RESUMO: achado | proximo: reduzir a S1, sabado e S4, mover S4 e devolver col211 ao BACKLOG | onde: app/ponto/tests/test_bateria_lavratura.py:1619
-MESMA CLASSE: sim | SAIDA: b
-
-## 1. Mesma classe de reprovação
-
-**Sim.** O col211 repete a classe do BLOQUEIA 4 do col879, uma prova que permite o verde enquanto o defeito permanece. [nao verificado]
-
-- **x_1, BLOQUEIA 2:** “A exigencia de adjacencia nunca e exercitada.” (`app/escala/utils.py:480`)
-- **x_2, BLOQUEIA 4:** “O controle descarta justamente as quatro rubricas de HE”. (`app/ponto/tests/test_o280_bateria_da_lei.py:6393`, linha da versão anterior citada no anexo.)
-
-O x_2 já apontava, na FILA 1, a insuficiência da geometria do col211. O x_3 manteve a ressalva, mas liberou o caso. O bloqueio do gerador do INVENTARIO é uma regressão adicional. (`app/ponto/tests/test_bateria_lavratura.py:1614`, `bin/gerar_inventario.py:232-256`)
-
-## 2. Teto
-
-O registro das 11:56 estabelece **uma volta de construtor só de teste**. Foram consumidas três: [nao verificado]
-
-| Volta | Registro |
-|---|---|
-| construtor_v1 | 12:51 |
-| construtor_v2 | 13:18 |
-| construtor_v3 | 13:40 |
-
-(`x_5_registro.md:7-13`)
-
-A inscrição formal do teto no contrato está [nao verificado]. A linha da obra no BACKLOG também não especifica quantidade de voltas. (`app/docs/BACKLOG.md:1779`)
-
-**Não cabe uma quarta volta de construtor.** O registro operacional já foi excedido, e o item (5) da ENTRADA-DE-OBRA determina redução ou encerramento quando o teto se esgota. (`CLAUDE.md:277-283`)
-
-## 3. Decisão pela lei viva
-
-### ENTRADA-DE-OBRA (2) — quanto afeta
-
-A sonda fornecida apresenta:
-
-| Competência | Pessoas/dias examinados | Dias divergentes | Diferença |
-|---|---:|---:|---:|
-| 08/2026 | 13/14 | 0 | 0 min |
-| 09/2026 | 3/4 | 1 | −61 min |
-| 10/2026 | 3/4 | 0 | 0 min |
-| 11/2026 | 3/3 | 0 | 0 min |
-| 12/2026 | 0/0 | 0 | 0 min |
-| 01/2027 | 0/0 | 0 | 0 min |
-
-(`x_6_col211_sonda.txt:28-33`)
-
-Na competência 09, o col211 tem 660 minutos pela regra, 599 no recálculo e 660 gravados. Na competência 08, há 13 dias exportados sem comparação com valor diário gravado. (`x_6_col211_sonda.txt:6`, `:28-29`)
-
-A medida sustenta o encerramento pela saída existente, lista ao DP e caso pendente na bateria, conforme o limite de dez pessoas. (`CLAUDE.md:250-253`, `:263-272`, `app/docs/BACKLOG.md:1378`)
-
-### CASO-DE-ORIGEM
-
-**CASO-DE-ORIGEM: col211, 03/09/2026, comp 09 → 660 minutos pela regra.** (`app/docs/BACKLOG.md:1378`)
-
-A sonda registra a marca das 20:00:20 e o par interior 21:01:59–21:02:07. A fixture omite a primeira marca e coloca duas saídas consecutivas, separadas por dois minutos. A deduplicação elimina a segunda saída antes do alinhamento. (`x_6_col211_sonda.txt:6`, `app/ponto/tests/test_bateria_lavratura.py:1614-1615`, `app/escala/utils.py:1478-1486`, `:1554`)
-
-O defeito de adjacência permanece. Consequentemente, o teste verde não satisfaz o portão do caso de origem. O mutante MA demonstrou sensibilidade à deduplicação, conforme x_1 e x_2. (`app/escala/utils.py:480`, `CLAUDE.md:39-49`)
-
-### Saída escolhida
-
-**DECIDIDO PELA LEI ENTRADA-DE-OBRA (2), (3) e (5): opção (b) | contestavel.**
-
-- Preservar S1 e seu gêmeo, com 420 minutos de relógio e 480 legais como gabarito. (`app/docs/LEIS.md:85`, `app/ponto/tests/test_v3_dobra_split_noturno_porta.py:230-241`)
-- Preservar sábado e seu gêmeo, com a ressalva de alcance indicada abaixo. (`app/ponto/tests/test_o62_pausa_sem_marco_no_dia.py:296-310`)
-- Preservar S4 e seu gêmeo mediante mudança de arquivo. (`app/docs/LEIS.md:86`, `app/ponto/tests/test_inventario_escala.py:530-542`)
-- Retirar o col211 deste diff e devolvê-lo ao BACKLOG com seu gabarito e a medida original. (`CLAUDE.md:39-49`, `app/docs/BACKLOG.md:1378`)
-
-O PRINCIPIO exige resolver a regressão criada pela volta. MENOS-E-MAIS e a ENTRADA-DE-OBRA autorizam aproveitar os casos válidos e reduzir o restante à saída existente. (`CLAUDE.md:162-184`, `:271-281`)
-
-**É retirada e mudança de lugar**, sem nova volta de produto. A opção (c) exigiria reconstruir a fixture do col211, demonstrar seu RED e repetir a construção. (`CLAUDE.md:231-234`, `:277-281`)
-
-## 4. Destino do S4 e selos de host
-
-Mover integralmente `FatorNoturnoNaTrocaDeVinculoTest` para:
-
-`app/ponto/tests/test_v3_fator_noturno_vinculo.py`
-
-A regra do gerador seleciona os módulos explícitos e os arquivos `test_inventario_*.py`. O novo nome fica fora dessa seleção. (`bin/gerar_inventario.py:232-256`, `app/folha/tests/_inventario_bateria.py:8-12`)
-
-Imports necessários, conforme as dependências da classe atual. (`app/ponto/tests/test_inventario_escala.py:3-35`, `:494-542`)
-
-```python
-import unittest
-from datetime import time
-
-from freezegun import freeze_time
-
-from colaboradores.models import Colaborador, Posto
-from escala.models import TipoEscala
-from ponto.models import DiaPago
-from ponto.tests.test_inventario_escala import (
-    AGORA, ANO, NOTURNO, UM_DIA, _Inventario, dia,
-)
-```
-
-**Selos exigidos:**
-
-- `bin/tests/test_inventario_gerador.sh`, especificamente a geração sobre a árvore candidata. (`bin/tests/test_inventario_gerador.sh:6-9`, `bin/tests/test_grade_fonte_em_dados.py:1096-1111`)
-- A bateria inteira `bin/tests/test_*.sh` no pre-opus e no pouso. A dispensa por impacto vale para a volta intermediária. (`.claude/skills/suite-e-pistas/SKILL.md:21-24`, `bin/volta_intermediaria.sh:75-80`, `bin/suite_impacto_host.sh:16-23`)
-
-O leitor real do INVENTARIO é chamado também pelo RELATO. Portanto, o censo da mensagem de pouso precisa reconhecer esse leitor. (`bin/relato.sh:175`, `:209`)
-
-## 5. Destino dos registros anteriores
-
-Manter os registros históricos e corrigir seus ponteiros:
-
-- **PAR-NAO-ADJACENTE:** manter o encerramento sem pouso, a lista ao DP e apontar para o col211 **pendente de reconstrução** na V3-BATERIA-DE-CASOS-PELA-REGRA. (`app/docs/BACKLOG.md:1378`, `app/docs/RELATO.md:1529`)
-- **ATA-DEFASADA-COMP09:** preservar a história da medição e apontar para a mesma pendência, com o registro dos 660 gravados e 599 recalculados. (`app/docs/BACKLOG.md:932`, `x_6_col211_sonda.txt:6`)
-- **V3-BATERIA-DE-CASOS-PELA-REGRA:** acrescentar col211 à lista de casos a refazer, junto de S2, col1023 e col879. (`x_5_registro.md:15`)
-
-O encerramento atualizado da ATA-DEFASADA-COMP09 na cópia está [nao verificado].
-
-## 6. Outros verdes indevidos
-
-Nenhum outro falso verde integral foi demonstrado entre os testes acrescentados. Há três ressalvas: [nao verificado]
-
-| Caso | Alcance demonstrado |
-|---|---|
-| S1 | Pino e gêmeo exercitam a mesma porta e as rubricas noturnas. (`test_v3_dobra_split_noturno_porta.py:212-241`) |
-| S4 | Exercita a troca 12x36 → 6x1. O caso de origem do col174 na direção inversa continua pendente. (`test_inventario_escala.py:496-542`, `app/docs/BACKLOG.md:1779`) |
-| Sábado | O RED está na leitura histórica auxiliar. O DNA e o realizado já respondem corretamente. Uma cura no consumidor pode deixar esse RED intacto. (`test_o62_pausa_sem_marco_no_dia.py:296-310`, `app/ponto/juiz_batida.py:175-184`) |
-
-O sábado possui ainda um contrato histórico concorrente que exige 60 minutos para override fixo vazio. Deve entrar no registro da futura cura. (`app/ponto/tests/test_o62_pausa_sem_marco_no_dia.py:189-205`)
-
-## Pendências
-
-- Bateria de host, recorte e inteira da futura árvore reduzida: [nao verificado].
-- Conjunto completo de batidas reais do col211, com tipos gravados: [nao verificado].
-- Contrato original com teto formal: [nao verificado].
-
-Leitura encerrada. Nenhum arquivo criado, editado ou apagado.
-
-## 23/12 14:42 · sessao b22130fbb1fb · O121 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code rodar suite, RED, mutantes e Ruff, depois opus verificador | onde: app/ponto/turnos.py:3336
-
-LEI-AKITA (padrao=Identity Map) — reutilização das células e ampliação pelo envelope solicitado pelo juiz. `app/ponto/turnos.py:3377`.
-
-### Quatro pontos
-
-1. **Curado sim.** Reserva e D+1 independem das marcas. O envelope repetido reaproveita a leitura. `app/ponto/turnos.py:3336`, `:3377`.
-2. **Curado sim.** A vigência passa pela autoridade existente, preservando a precedência e as geradoras nomeadas. `app/ponto/turnos.py:3415`.
-3. **Curado sim.** A asserção espera `historico_ensaio=None`. `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:117`.
-4. **Curado sim.** A foto respeita os vínculos elegíveis, inclusive diante de falha na leitura. `app/colaboradores/services/calendario.py:731`, `app/ponto/tests/test_resolver_f1a.py:152`.
-
-### Equivalência D-3
-
-Para vigências ordenadas, `min(fim, max(ini, data_inicio))` fornece o dia testemunha da interseção. A juíza decide sua cobertura, inclusive para fim vazio e vínculo desativado. As vigências invertidas antigas, preservadas pela constraint `NOT VALID`, são respondidas pelo próprio carregador SQL. `app/escala/alimentacao.py:213`, `app/escala/migrations/0041_ec_vigencia_not_valid.py:1`, `app/ponto/turnos.py:3423`.
-
-### Evidência local
-
-- **45 derivações, zero cópias da pergunta 2.** Os nove testes vermelhos de x_3 passaram localmente, com substituição em memória de `SimpleTestCase` por `unittest.TestCase` nos selos AST. `app/core/tests/test_medida_turno_do_par.py:523`, `app/escala/tests/test_contract_juiz_escala.py:370`.
-- **51 testes selecionados verdes.** `app/ponto/tests/test_resolver_f1a.py:116`, `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:108`.
-- **RED:** (a) nasceu vermelho por asserção. A reexecução final contra os fontes da BASE produziu seis falhas e zero erros. (b), (c) e o recorte inclusivo nasceram verdes. `app/ponto/tests/test_resolver_f1a.py:152`, `:210`, `:239`, `:266`.
-
-Ruff, suite integral, tetos SQL e tempo de abertura de col926 [nao verificado]. A certificação cabe ao Code e ao opus verificador. [nao verificado]
-
-### Mutantes
-
-Os três patches passaram `git apply --check` na raiz da cópia. A execução local em memória produziu as falhas por asserção descritas abaixo. `app/chamados/tests/e4_catracas.py:8`.
-
-**MA — suprime a ampliação.** Morto por `test_historico_fora_da_janela_preserva_turnos_e_dias_por_marca`, pela ausência das células exteriores entregues ao juiz. `app/ponto/tests/test_resolver_f1a.py:231`.
-
-```diff
-diff --git a/app/ponto/turnos.py b/app/ponto/turnos.py
---- a/app/ponto/turnos.py
-+++ b/app/ponto/turnos.py
-@@ -3397,7 +3397,6 @@
-         if getattr(self, '_ensaio', False):
-             if ini > fim or cid not in self._colabs:
-                 raise ValueError('Envelope de células fora da carga de ensaio.')
--            self._alargar_ensaio(ini, fim)
-         return {(cid, d): c for d, c in self._cels.get(cid, {}).items() if ini <= d <= fim}
- 
-     def celula(self, cid, data):
-```
-
-**MB — restaura a leitura de todos os vínculos.** Morto por `test_RED_abertura_sem_vinculo_elegivel_dispensa_foto_antiga`, pela consulta indevida e pela falha propagada. `app/ponto/tests/test_resolver_f1a.py:202-206`.
-
-```diff
-diff --git a/app/colaboradores/services/calendario.py b/app/colaboradores/services/calendario.py
---- a/app/colaboradores/services/calendario.py
-+++ b/app/colaboradores/services/calendario.py
-@@ -729,8 +729,9 @@
-     # HE passou a precisar dela e DUAS cargas da mesma janela seriam a copia que a S4 arrancou. Aqui fica [nao verificado]
-     # so o consumo.
-     from escala.alimentacao import folgas_do_periodo
--    if com_resolver_f1a and ec is not None:
--        _folgas_mes = _carga.folgas_foto(colaborador, vinculos=[ec], desde=data_ini)
-+    if com_resolver_f1a:
-+        foto = _carga.folgas_foto(colaborador)
-+        _folgas_mes = {ec.pk: foto[ec.pk]} if ec is not None and ec.pk in foto else {}
-     else:
-         _folgas_mes = (folgas_do_periodo([ec.pk], data_ini, data_fim)
-                        if ec is not None else {})
-```
-
-**MC — perde a borda final inclusiva.** Morto por `test_recorte_inclusivo_conserva_candidatos_e_geradoras_do_carregador`, pela ausência do vínculo 5, iniciado no último dia da janela. `app/ponto/tests/test_resolver_f1a.py:250-251`.
-
-```diff
-diff --git a/app/ponto/turnos.py b/app/ponto/turnos.py
---- a/app/ponto/turnos.py
-+++ b/app/ponto/turnos.py
-@@ -3438,7 +3438,7 @@
-             # O primeiro dia possível, limitado à janela, é testemunha da
-             # interseção de duas vigências válidas. A juíza responde por ele.
-             vigentes = [e for e in vinculos if cid in cids
--                        and vinculo_cobre_a_data(e, min(fim, max(ini, e.data_inicio or ini)))]
-+                        and vinculo_cobre_a_data(e, min(fim - datetime.timedelta(days=1), max(ini, e.data_inicio or ini)))]
-             presentes = {e.pk for e in vigentes}
-             faltam = geradoras - presentes
-             nomeadas = sorted((e for e in vinculos if e.pk in faltam),
-```
-
-Relatório gravado em [r.md](/tmp/tmp.Fi11c5yzsS/r.md:1).
-
-_6854 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6856 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
