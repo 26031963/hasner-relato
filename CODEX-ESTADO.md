@@ -1,7 +1,66 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 06:45** · publicado em **23/12/2026 06:45** (UTC-3)
+> Ultima resposta processada: **23/12/2026 06:55** · publicado em **23/12/2026 06:55** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 06:55 · sessao 037490d5573b · - · - · origem=Ronald (tmux)
+
+- Cron diário `processar_cartorio --apply` às 06:27, 07:10 e 07:22, respectivamente para empresas 2, 3 e 4. A expressão “cartório das 07:22” corresponde ao último disparo. `app/config/crons.py:17,668-671` e `app/docs/CRONS.md:72`.
+- Seleciona colaboradores distintos com células anteriores a hoje, da empresa indicada, sem filtro de situação ou competência. `app/ponto/management/commands/processar_cartorio.py:25-29,47-71`.
+- O julgamento verifica a impressão dos insumos e pula células em dia, respeitando as guardas. A lavra da célula que altera veredito ou ata aciona o fechamento por evento da competência a que pertence seu dia. `app/ponto/services/cartorio.py:1657-1694,2209-2241`, `app/ponto/portas/celula.py:1551,1608-1628,1868-1889`, `app/ponto/services/fechamento.py:1993-2000,2374-2387,2401-2406`.
+- A competência 11 não consta da guarda. O comando mensal `recalcular_fechamento` não tem cron próprio. `app/ponto/services/fechamento.py:39-53`, `app/config/crons.py:1239-1249`.
+- A execução efetiva em produção e os colaboradores recalculados são [nao verificado].
+- Conforme decisão fornecida em x_4, qualquer mudança segue à lista ao DP. Os grupos qualificam a diferença para essa lista. [nao verificado] quanto à localização da decisão em arquivo do repositório.
+
+## 23/12 06:55 · sessao 8f5670570c42 · - · - · origem=Ronald (tmux)
+
+O leitor real é `intervalo_cadastrado(ec.tipo_escala, dia, cadastro=True, pausas=None)`, retornando a duração declarada em minutos. O pouso exige DNA com `intervalo_livre=True`, dia trabalhável e ausência de janelas fixas. A pausa pré-assinalada financeira sem batida é expressamente excluída. `app/ponto/motor_calculo_v2.py:1155-1203`, `app/ponto/juiz_batida.py:136-160`.
+
+Para consultar o cadastro sem recomputar:
+
+```python
+from escala.models import CelulaDia
+from escala.alimentacao import vinculo_do_dia_carregado
+from ponto.juiz_batida import intervalo_cadastrado
+
+def pausa_cadastrada(cid, dia):
+    cel = CelulaDia.objects.filter(
+        colaborador_id=cid, data=dia
+    ).first()
+    ec = vinculo_do_dia_carregado(cid, dia)
+    if cel is None or ec is None:
+        return 0
+    dna = cel.dna
+    if (
+        not isinstance(dna, dict)
+        or not dna.get("marcos")
+        or dna.get("intervalo_livre") is not True
+        or cel.trabalha is not True
+        or cel.escala_geradora_id not in (None, ec.pk)
+    ):
+        return 0
+    if ec.pausas_do_dia(dia, celulas={(cid, dia): cel}):
+        return 0
+    duracao, fonte = intervalo_cadastrado(
+        ec.tipo_escala, dia, cadastro=True, pausas=None
+    )
+    return duracao if fonte == "duracao declarada" and duracao > 0 else 0
+```
+
+A seleção do vínculo respeita a geradora e sua vigência, inclusive vínculos históricos. `app/escala/alimentacao.py:240-330`. A seleção das janelas consulta o DNA daquele dia. `app/escala/models.py:1313-1356`.
+
+A assinatura cadastral permite a classificação solicitada. A atribuição causal ao teto depende também de turno único fechado, pausa efetivamente batida e descontada e demais guardas do motor. `app/ponto/motor_calculo_v2.py:1163-1182`. Essa confirmação causal fica [nao verificado].
+
+## 23/12 06:55 · sessao 3aed5dfb43ad · - · - · origem=Ronald (tmux)
+
+- **DecisaoHE** — filtrar por `colaborador_id`, `data` e pelos carimbos `decidida_em`, `atualizada_em` ou `revogada_em` posteriores à foto. Usar `objects` para incluir revogadas. `app/ponto/models.py:1301-1319,1352-1400`.
+- **Batida** — verificar `criado_em`, `retratada_em`, `aprovada_em` e `sincronizado_em`. `app/ponto/models.py:27-84`. Associar ao dia do turno pelo leitor `ponto.turnos.julgar_evento_da_batida`, incluindo a reapresentação de retratadas. `app/ponto/turnos.py:3260-3290`.
+- **Ausencia** — verificar `criado_em`, `atualizado_em`, `aprovada_em`, inclusive rejeitadas. Determinar cobertura do dia por `dias_da_ausencia(tipo, data, data_fim, dia, dia)`, contemplando afastamentos em aberto. `app/ponto/models.py:748-767,813-829`, `app/ponto/turnos.py:2927-2943`.
+- **Edição de célula** — `escala.models.CelulaDia`, por `colaborador_id`, `data` e `editada_em`. `app/escala/models.py:1793,1841-1896`.
+
+O cartório possui `houve_fato_novo`, mas responde apenas booleano e considera uma janela mais ampla de batidas. `app/ponto/services/cartorio.py:387-425`.
+
+Exclusões físicas, intervalos anteriores de ausências editadas e atribuição histórica exata de batidas após múltiplas alterações ficam [nao verificado] pelo conjunto da foto e registros atuais.
 
 ## 23/12 06:45 · sessao 1b847e44120e · ORDEM-CADASTRO-CELULA · construtor · origem=Code
 
@@ -1533,300 +1592,4 @@ Demais consumidores e controles foram encaminhados ao agente principal com os re
 - **RED discriminante na base:** holerite publicado sozinho, sem TXT, deve dar `marcos['paga'] == False`, K9 individual verdadeiro e F1 barrado. Outro caso com TXT vigente sozinho deve dar `paga == True`, `exportada == True`. Ambos chamam portas antigas e dispensam importação do modelo novo. `app/docs/RELATO-ARQUIVO.md:45711`, `app/ponto/tests/test_marco_da_competencia.py:51-83`, `app/ponto/tests/test_materializar_turnos.py:143-215`.
 - Controles existentes de hash e guarda em `app/ponto/tests/test_previsto_zerado_sem_guarda.py:103-124`, `app/folha/tests/test_txt_invalidado_com_trilha.py:56-68`, `app/ponto/tests/test_guarda_10_b.py:152-167`.
 
-## 23/12 05:28 · sessao 0db876dcad50 · FILA-LIVRE · leitura · origem=Code
-
-RESUMO: achado | proximo: sonda REABERTURA-QUE-A-PORTA-RECUSA | onde: app/docs/BACKLOG.md:2248
-
-**Vaga vazia por falta de obra que já tenha passado pela ENTRADA-DE-OBRA.** A melhor candidata para medir agora é a REABERTURA-QUE-A-PORTA-RECUSA. O defeito permanece no código e há uma medida histórica de 119 cartões afetados. Falta contar colaboradores distintos. `CLAUDE.md:255`, `app/docs/BACKLOG.md:2248`, `app/docs/RELATO.md:16260`.
-
-A varredura considerou o bloco OBRAS até seu delimitador atual, na linha 3023. `app/docs/BACKLOG.md:729`, `app/docs/BACKLOG.md:3023`, `.claude/skills/fila-e-dossie/SKILL.md:25`.
-
-## 1. Descartes relevantes
-
-| Obra | Motivo |
-|---|---|
-| PORTA-DO-ADMIN-NA-PERGUNTA-VENCIDA | Espera decisão de lei. `BACKLOG.md:789` |
-| SILENCIO-VENCIDO-VOLTA | Espera QUARENTENA. `BACKLOG.md:928` |
-| RECONCILIAR-SEM-GATILHO | 112 chamados, emissor responsável ainda desconhecido, somente registro autorizado. `BACKLOG.md:943` |
-| F1C4-3-NONE-LEITORES | Um colaborador, 30 dias, saída pelo cadastro. `BACKLOG.md:1083` |
-| FOLGA-TRABALHADA-RESOLVE | Espera DIA e COMPETENCIA-PAGA, toca veredito_celula.py. `BACKLOG.md:1165` |
-| VETO-ATO-HUMANO-MOSTRA-E-TRILHA | Dois colaboradores, nenhuma reabertura em dia vetado. `BACKLOG.md:1180` |
-| E2-EMISSORES-FATOS-DO-DIA | Quatro pessoas, oito faltas, lista ao DP. `BACKLOG.md:1232` |
-| CONTRATO-20-E2-QUAL-ATO | Continua subordinada à O-OUTBOX. `BACKLOG.md:1240` |
-| PAR-NAO-ADJACENTE | Espera INTERVALO. `BACKLOG.md:1378` |
-| O38 | Fechada em 21/12, pouso `a682f237e`. `BACKLOG.md:1511` |
-| O50-CELULA-APOS-DESLIGAMENTO | Fechada em 23/12, quatro colaboradores na lista do DP. `BACKLOG.md:1525` |
-| INTERVALO-DECLARADO | Consome o julgamento do intervalo e da célula. `BACKLOG.md:1716` |
-| Q-VIVAS-LEITORES-SEM-JUIZ | Janela pousada. Saldo inclui o escritor veredito_celula.py. `BACKLOG.md:1734`, `RELATO.md:945` |
-| INTERMITENTE-K-FORA-DO-DNA | Depende do DNA da célula e do ESPELHO-VERDADE. `BACKLOG.md:1740` |
-| FURO-APURADO-FALSE-EM-VEZ-DE-NONE | Encerrada hoje, conforme dado fornecido. `BACKLOG.md:1868` |
-| ORACULO-RECUSA-LINHA-SO-FOLGA | Toca dia_pago.py. `BACKLOG.md:1924` |
-| LOTE-VAZA-ENTRE-COLABS | Toca fechamento.py. `BACKLOG.md:1925` |
-| DIA-ULTIMO-DIA-SALDO | Depende de medida e de novo `!`. `BACKLOG.md:1944` |
-| DIA-GUARDA-E-PISO-SALDO | Espera decisões F e H. `BACKLOG.md:1945` |
-| DIA-FILA-ABANDONO-COMPETENCIA | Fechada hoje, nove colaboradores, lista ao DP. `BACKLOG.md:1947` |
-| ATA-X-TURNO-PAUSA | Espera julgamento da pausa pela DIA. `BACKLOG.md:1957`, `RELATO.md:1280` |
-| FICHA-LE-O-CARIMBO | Consome célula da ORDEM-CADASTRO-CELULA. `BACKLOG.md:1982` |
-| V3-ALIMENTACAO-VAZIA | Toca dia_pago.py e fechamento.py. `BACKLOG.md:2109` |
-| MESA-BOTOES-CEGOS-SEM-TRATADOR | Cinco pessoas, entrada recusada. `RELATO.md:4745` |
-| A-TELA-PARTE-2 | Espera FOLGA-TRABALHADA-RESOLVE. `BACKLOG.md:2202`, `RELATO.md:1280` |
-| [nome]-VIEW-EMPRESAS-VISIVEIS | Zero pessoas expostas na medida registrada. `RELATO.md:4742` |
-| P4-SYNC-FERIADO | Espera ORDEM-CADASTRO-CELULA. `BACKLOG.md:2230`, `BACKLOG.md:2232` |
-| ORDEM-CREDENCIAL | Espera corte de ordem do Ronald. `BACKLOG.md:2233` |
-| AUSENCIA-UMA-VIGENTE | Consome a conta de faltas do fechamento em voo, passivo exportado exige `!`. `BACKLOG.md:2300`, `app/ponto/services/fechamento.py:1177` |
-| ESMERIL-SEM-DIAS-PREVISTOS | Toca fechamento.py e regen_exportada.py. `BACKLOG.md:2322` |
-| UI-RESCISAO-UNIVERSO-FM | Depende do juiz do universo da competência. `BACKLOG.md:2424` |
-| E4C-F5-L130-DUPLO | Toca validacao.py. `BACKLOG.md:2441` |
-| LOGIN-PUBLICO-HERDA-SESSAO | Entrada recusada em 19/12, alcance máximo de oito respostas 403. `RELATO.md:4729` |
-| APP-LE-PROXIMA-BATIDA | Espera próxima versão Android/iOS. `BACKLOG.md:2543` |
-| ABSOLVIDA-PELA-FOLGA | Fechada hoje, passivo destinado ao DP e admin. `BACKLOG.md:2765` |
-| PWA-FILA-OFFLINE-400 | Espera corte sobre o desfecho visível da reconexão. `BACKLOG.md:2822` |
-| JV1-MERGE-FILA | Toca fechamento.py. `BACKLOG.md:2853` |
-| CELULA-TRILHA-QUE-FALHA-ENGOLIDA | Toca portas/celula.py. `BACKLOG.md:2977` |
-| GRADE-FONTE-EM-DADOS | Moratória de instrumento. `BACKLOG.md:2429` |
-| V6-FURO-OUTPUT | Moratória de instrumento. `BACKLOG.md:2477` |
-| LOTE-CONHECE-A-IRMA | Pousada em 22/12. `BACKLOG.md:2961` |
-
-## 2. Candidatas restantes, em ordem de efeito para o usuário
-
-### 1. REABERTURA-QUE-A-PORTA-RECUSA
-
-`app/docs/BACKLOG.md:2248`
-
-1. **Erra hoje? Sim.** O formulário é oferecido para cartão sem disputa própria reabrível. O POST devolve «Nenhuma disputa fechada neste chamado para reabrir». `app/chamados/services/fio.py:606`, `app/templates/chamados/partials/modal_fio.html:429`, `app/chamados/services/acoes_disputa.py:286`.
-2. **Alcance:** 119 cartões entre 38.821, na sombra de 23/11. Colaboradores, dias e minutos [nao verificado]. `app/docs/RELATO.md:16260`.
-3. **Saída simples:** o montador já conhece o alvo da porta. Pode corrigir a oferta pelo campo existente, conforme aval A9. `app/chamados/services/fio.py:606`, `app/docs/PROMPTS.md:2859`.
-4. **Juiz em obra:** a correção proposta fica na apresentação e usa o eleitor existente. `app/chamados/services/fio.py:197`.
-5. **Teto proposto:** uma fatia, uma volta. [nao verificado]
-
-### 2. BO-ROTULO-RF2-FILA-DO-VERIF-I5 — colisão GLPI
-
-`app/docs/BACKLOG.md:2529`
-
-1. **Erra hoje? Sim.** O endereço de um ticket GLPI redireciona para um chamado interno quando os números coincidem. Há links reais que chegam por essa rota. `app/chamados/views.py:244`, `app/templates/chamados/fio_colaborador.html:291`.
-2. **Alcance:** colaboradores, dias e minutos [nao verificado].
-3. **Saída simples:** corrigir a identificação do destino na rota existente. `app/chamados/urls.py:12`, `app/chamados/urls.py:15`.
-4. **Juiz em obra:** a correção proposta está no roteamento. `app/chamados/views.py:245`.
-5. **Teto proposto:** uma fatia, uma volta. [nao verificado]
-
-### 3. ESMERIL-LIVE-CELL-LINHA-REPROVADA
-
-`app/docs/BACKLOG.md:1066`
-
-1. **Erra hoje? Sim.** Atualizar uma linha do painel pode fazê-la reaparecer apesar do filtro selecionado. `app/static/js/live-cell.js:46`, `app/templates/colaboradores/partials/painel_situacional.html:114`.
-2. **Alcance:** colaboradores, dias e minutos [nao verificado].
-3. **Saída simples:** reaplicar o filtro existente depois da substituição. `app/templates/colaboradores/partials/painel_situacional.html:114`.
-4. **Juiz em obra:** correção exclusivamente de apresentação. `app/static/js/live-cell.js:46`.
-5. **Teto proposto:** uma volta de UI. [nao verificado]
-
-### 4. DIA-FILA-HORA-DA-TENTATIVA-OFFLINE
-
-`app/docs/BACKLOG.md:1952`
-
-1. **Erra hoje? Sim, no contexto gravado.** As APIs colocam a hora da recepção em `hora_tentativa`, embora já tenham o instante efetivo. `app/api/views.py:631`, `app/api/views_core.py:620`, `app/api/views.py:750`.
-2. **Alcance:** colaboradores, dias, minutos divergentes e consumo efetivo desse campo aninhado pela tela [nao verificado].
-3. **Saída simples:** corrigir o preenchimento na origem. `app/api/views.py:631`, `app/api/views_core.py:620`.
-4. **Juiz em obra:** a troca proposta da fonte do horário pode usar `ts_efetivo` já recebido pela rota. `app/api/views.py:752`.
-5. **Teto proposto:** uma fatia, uma volta nas duas APIs. [nao verificado]
-
-## 3. Sonda pronta — REABERTURA-QUE-A-PORTA-RECUSA
-
-A sonda usa o montador real do modal administrativo, a autorização de ação e o eleitor que a porta consulta. Conta o universo inteiro, cartões afetados, colaboradores distintos, dias por competência e divergências entre o filtro e a regra da porta. `app/chamados/views.py:928`, `app/chamados/services/fio.py:197`, `app/chamados/utils.py:68`, `app/chamados/juizes.py:2651`.
-
-Python destinado a `bin/sonda_leitura.sh <arquivo.py>`. Disponível abaixo para execução externa. Execução e resultados [nao verificado]. `bin/sonda_leitura.sh:56`.
-
-```python
-import logging
-from collections import defaultdict, Counter
-from django.contrib.auth import get_user_model
-from django.db.models import Q
-
-from colaboradores.models import Colaborador
-from chamados.models import DisputaSupervisao
-from chamados.services.fio import (
-    montar_chamados_fio,
-    disputa_fechada_da_reabertura_admin,
-)
-from chamados.utils import pode_agir_chamado
-from chamados.juizes import competencia_do_chamado
-
-logging.disable(logging.CRITICAL)
-
-
-def medir():
-    admins = list(
-        get_user_model().objects.filter(is_active=True)
-        .filter(Q(is_staff=True) | Q(groups__name="admin_ti"))
-        .distinct()
-    )
-    totais = Counter()
-    pessoas = Counter()
-    dias = set()
-    por_comp = defaultdict(Counter)
-    pessoas_comp = defaultdict(set)
-    dias_comp = defaultdict(set)
-
-    colabs = (
-        Colaborador.objects.filter(chamados__isnull=False)
-        .distinct().select_related("empresa").order_by("pk")
-    )
-
-    for col in colabs.iterator(chunk_size=100):
-        cartoes = list(montar_chamados_fio(col, com_explicacao=True))
-        proprias = defaultdict(list)
-
-        for d in DisputaSupervisao.objects.filter(
-            chamado_id__in=[ch.pk for ch in cartoes],
-            fechada_em__isnull=False,
-        ):
-            proprias[d.chamado_id].append(d)
-
-        for ch in cartoes:
-            totais["universo"] += 1
-
-            oferece = (
-                ch.disputa_obj is not None
-                and not ch.disputa_obj.aberta
-                and ch.reabertura_admin_visivel
-                and ch.reaberturas_admin_do_formulario < 2
-                and any(pode_agir_chamado(u, ch) for u in admins)
-            )
-
-            alvo = disputa_fechada_da_reabertura_admin(
-                proprias[ch.pk]
-            )
-            defeito = oferece and alvo is None
-            filtro = oferece and ch.disputa_da_reabertura_admin is None
-
-            totais["formularios"] += int(oferece)
-            totais["falso_positivo"] += int(filtro and not defeito)
-            totais["falso_negativo"] += int(defeito and not filtro)
-
-            if oferece and alvo is not None:
-                totais["controle_com_alvo"] += 1
-
-            if not defeito:
-                continue
-
-            totais["cartoes_afetados"] += 1
-            pessoas[col.pk] += 1
-            comp = competencia_do_chamado(ch)
-            chave = f"{comp.ano}-{comp.mes:02d}" if comp else "sem_dia"
-
-            por_comp[chave]["cartoes"] += 1
-            pessoas_comp[chave].add(col.pk)
-
-            if comp:
-                dia = (col.pk, comp.dia)
-                dias.add(dia)
-                dias_comp[chave].add(dia)
-            else:
-                totais["cartoes_sem_dia"] += 1
-
-    print("admins", len(admins))
-    for chave, quantidade in sorted(totais.items()):
-        print(chave, quantidade)
-
-    print("colabs_distintos", len(pessoas))
-    print("colab_dias_distintos", len(dias))
-
-    for chave in sorted(por_comp):
-        print(
-            chave,
-            "cartoes", por_comp[chave]["cartoes"],
-            "colabs", len(pessoas_comp[chave]),
-            "dias", len(dias_comp[chave]),
-        )
-
-    for pk, quantidade in sorted(pessoas.items()):
-        print(f"col{pk:03d}", quantidade)
-
-
-try:
-    medir()
-except Exception:
-    print("erros", 1)
-    raise SystemExit(1)
-```
-
-O contador de dias usa a competência do fato atribuída pelo juiz existente. Minutos financeiros e ocorrência efetiva de cliques recusados [nao verificado]. `app/chamados/juizes.py:2651`.
-
-## 4. Linhas velhas do BACKLOG
-
-| Linha | Fato |
-|---|---|
-| 1083 | F1C4-3 ainda diz aberta, entrada recusada em 20/12. `BACKLOG.md:1083` |
-| 1525 | O50 ainda contém estado em construção, encerrada em 23/12. `BACKLOG.md:1525` |
-| 1734 | Q-VIVAS ainda diz janela_colab em construção, pousada em 20/12. `RELATO.md:945` |
-| 1868 | FURO-APURADO-FALSE ainda registrada, encerrada conforme dado fornecido. |
-| 1886 | ORIGEM-DISPUTA-S84-RETRO pousada em 13/12. `RELATO.md:9579` |
-| 2192 | MESA-BOTOES-CEGOS registrada, entrada recusada em 19/12. `RELATO.md:4745` |
-| 2247 | E4C-F5-82-FALTA ainda aberta, pousada. `RELATO.md:11760` |
-| 2755 | BO-ROTULO-FILA-DO-VERIF-RF2 ainda aberta, encerrada em 21/12. `RELATO.md:2350` |
-| 2756 | BO-ROTULO-FILA-DO-LAUDO-J1 ainda em curso, pousada. `RELATO.md:2121` |
-| 2944 | AVISO-ABONO-EM-DIA-TRABALHADO ainda diz fatia 2 aberta, ambas pousadas. `RELATO.md:887` |
-
-**Decisão:** manter a vaga de construtor vazia e medir primeiro a REABERTURA-QUE-A-PORTA-RECUSA. A contagem histórica de cartões ainda não satisfaz a pergunta (2) da ENTRADA-DE-OBRA. `CLAUDE.md:263`, `app/docs/RELATO.md:16260`.
-
-## 23/12 05:26 · sessao 1ed7695529fb · - · - · origem=Ronald (tmux)
-
-### Trecho 1901–2400
-
-A candidata mais delimitada do trecho é **REABERTURA-QUE-A-PORTA-RECUSA** (`app/docs/BACKLOG.md:2248`).
-
-- Defeito confirmado. O montador oferece formulário administrativo mesmo sem disputa própria fechada, que a porta recusa. `app/chamados/services/fio.py:606–610`, `app/templates/chamados/partials/modal_fio.html:429`, `app/chamados/services/acoes_disputa.py:286–288`.
-- Medida histórica de 23/11: 119 cartões entre 38.821, sem contagem de pessoas, dias ou minutos. `app/docs/RELATO.md:16260`.
-- Pré-requisito F5 pousado. `app/docs/RELATO.md:11760`.
-- Saída possível pela apresentação existente, ocultando a oferta impossível. Teto proposto de uma fatia e uma volta. [nao verificado]
-- Sonda pela função `montar_chamados_fio(c, com_explicacao=True)`, usando `competencia_do_chamado` para agrupar fatos. `app/chamados/services/fio.py:544`, `app/chamados/juizes.py:2651`.
-
-**AUSENCIA-UMA-VIGENTE** (`BACKLOG.md:2300`) ainda apresenta divergência entre soma de descontos e cobertura única. `app/folha/export.py:125–144`, `app/ponto/turnos.py:2872–2920`. Quatro pessoas, quatro dias, 2.820 minutos medidos historicamente na sombra, três dias em competências exportadas. `app/docs/RELATO-ARQUIVO.md:47619`. Pagamento errado efetivo e alcance atual [nao verificado]. A correção consome o mapa lido pelo fechamento em voo, e o passivo requer decisão expressa. `app/ponto/services/fechamento.py:1177`.
-
-### Descartes relevantes
-
-- ORACULO-RECUSA-LINHA-SO-FOLGA — toca `dia_pago.py`. `BACKLOG.md:1924`.
-- DIA-FILA-ABANDONO-COMPETENCIA — encerrada 23/12, nove pessoas, lista ao DP. `BACKLOG.md:1947`.
-- DIA-GUARDA-E-PISO-SALDO — espera decisão F/H. `BACKLOG.md:1945`.
-- ATA-X-TURNO-PAUSA — registrada sem construtor, depende da pausa do juiz. `BACKLOG.md:1957`.
-- V3-ALIMENTACAO-VAZIA — toca `dia_pago.py` e `fechamento.py`. `BACKLOG.md:2109`.
-- MESA-BOTOES-CEGOS-SEM-TRATADOR — cinco pessoas, entrada recusada. `RELATO.md:4745`.
-- [nome]-VIEW-EMPRESAS-VISIVEIS — nenhuma pessoa exposta. `RELATO.md:4742`.
-- A-TELA-PARTE-2 — depende da FOLGA-TRABALHADA-RESOLVE, conforme anexo.
-- ORDEM-CREDENCIAL — aguarda corte de ordem. `BACKLOG.md:2233`.
-- ESMERIL-SEM-DIAS-PREVISTOS — toca `fechamento.py` e `regen_exportada.py`. `BACKLOG.md:2322`.
-
-### Linhas velhas
-
-| BACKLOG | Fato registrado |
-|---:|---|
-| 2156 | PORTA-CONFERE-TRAVA-C3 recusada pela entrada em `RELATO.md:4805`. |
-| 2174 | A4-FILA-DO-OPUS recusada em `RELATO.md:4806`. |
-| 2192 | MESA-BOTOES-CEGOS recusada em `RELATO.md:4745`. |
-| 2225 | [nome]-VIEW recusada em `RELATO.md:4742`. |
-| 2247 | E4C-F5-82-FALTA pousada em `RELATO.md:11760`. |
-| 2311 | UI-PILULA-HE-CENTRAL-SALDO pousada em `RELATO.md:2657`. |
-
-DIA-FILA-HORA-DA-TENTATIVA-OFFLINE está na linha `app/docs/BACKLOG.md:1952`.
-
-## 23/12 05:24 · sessao a1e8d9a0ce88 · - · - · origem=Ronald (tmux)
-
-Varredura do intervalo `app/docs/BACKLOG.md:1373–1900` concluída.
-
-**Nenhuma vaga de construtor confirmada nesse trecho.** A medição independente que ainda pode valer é o saldo do Raio-X da Q-VIVAS.
-
-- `app/chamados/services/raiox.py:65,155–160` ainda permite leitura sem confirmação pelo juiz. `app/chamados/services/verbos.py:34` utiliza esse caminho.
-- A cobrança já consulta o juiz em `app/chamados/services/cobranca.py:242`.
-- O escritor já consulta o juiz sob trava em `app/ponto/services/veredito_celula.py:217`.
-- Colaboradores, dias e minutos afetados especificamente pelo Raio-X [nao verificado].
-- Teto proposto [nao verificado]: uma fatia de leitor, duas voltas, condicionado à medição e à independência das obras em voo.
-
-**Linhas desatualizadas**
-
-- `1734` — janela_colab pousou em 20/12, conforme `app/docs/RELATO.md:945`.
-- `1868` — FURO-APURADO-FALSE encerrada em 23/12, conforme premissa fornecida.
-- `1886` — ORIGEM-DISPUTA-S84-RETRO pousou em 13/12. `app/docs/RELATO.md:9579`, `app/ponto/models.py:24`.
-- `1435` — O108 ainda espera aval para alimentar o previsto, já presente no código. `app/ponto/services/espelho.py:1174–1176`.
-
-Exclusões e proposta de sonda encaminhadas ao agente principal.
-
-_6694 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6697 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
