@@ -1,7 +1,34 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 08:19** · publicado em **23/12/2026 08:19** (UTC-3)
+> Ultima resposta processada: **23/12/2026 08:21** · publicado em **23/12/2026 08:20** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 08:21 · sessao 03477b599758 · PAR-NAO-ADJACENTE · leitura · origem=Code
+
+RESUMO: achado | decisao: medida | proximo: medir minutos e rubricas por competencia | onde: app/escala/utils.py:480
+
+**1. JÁ FAZ?** Parcialmente. A exigência `_iz == _i + 1` continua. A ata ainda realimenta o juiz por `periodos_do_dia(com_intervalo=False)`, antes da valoração do intervalo. `app/escala/utils.py:480`, `app/ponto/turnos.py:1645`, `app/ponto/juiz_batida.py:371`.
+
+Os pousos C, E, G, O121 e INTERVALO não eliminaram o defeito. D encerrou com lista ao DP. O circuito permanece funcionalmente igual ao dossiê nesse ponto. Diff textual entre os hashes [nao verificado]. `app/docs/BACKLOG.md:1943`, `:2955`, `:1414`.
+
+**2. QUANTO AFETA?** Outubro 3 pessoas/4 dias, novembro 3/3, dezembro 0/0. A sonda mediu papéis omitidos. Minutos e rubricas dessas competências [nao verificado]. `x_2/d2.out:12,18,24`.
+
+Existe prova histórica de efeito em minutos: 211, 03/09, regra 660 contra código 599, diferença de 61 minutos. Competência exportada, gravado correto de 660. Valor incorreto efetivamente exportado [nao verificado]. `app/docs/BACKLOG.md:936`, `app/docs/RELATO-ARQUIVO.md:47282`.
+
+**3. CABE EM SAÍDA EXISTENTE?** Sim, lista ao DP e caso na bateria v3. A lei do par aninhado já responde o caso. Solução pela porta do admin [nao verificado]. `CLAUDE.md:270`, `app/docs/BACKLOG.md:1779`, `app/docs/PROMPTS.md:2003`.
+
+**4. DEPENDE DE JUIZ EM OBRA?** O121 segue viva na fatia 2/3. A causa A da DIA espera medida e `!`. Sobreposição efetiva com o mesmo juiz ou sua entrada na cópia O121 [nao verificado]. Se confirmada, cabe fatia da dona. `app/docs/RELATO.md:1489`, `app/docs/BACKLOG.md:1943`, `CLAUDE.md:273`.
+
+**5. DECIDIDO PELA LETRA — medida antes de abrir.** A peneira de 19/12 classificou como obra pelos 13 de agosto. Falta medir o efeito financeiro e o alcance acionável hoje. Nenhuma volta autorizada nesta entrada. `app/docs/BACKLOG.md:1378`, `CLAUDE.md:263-282`.
+
+**Sonda, somente leitura:**
+
+- Universo inteiro das competências 08–12/2026, por `universo_da_competencia` e `janela_fechamento`. `app/ponto/services/fechamento.py:511`, `app/ponto/janelas.py:66`.
+- Repetir a estratificação pelos pares de `turnos_do_colab`, `intervalos_do_turno`, `pausas_abaixo_do_piso` e `_papeis_do_turno`, com a mesma carga da grade. `app/ponto/turnos.py:1864,485,532`, `app/escala/utils.py:450`.
+- Conferir o realizado antes e depois da leitura da ata em memória, pelas funções reais `realizado_do_dia` e `apurar_por_fatia`. Confrontar com o gravado e o TXT vigente, preservando as exportadas. `app/escala/utils.py:2078`, `app/ponto/turnos.py:757`, `app/ponto/services/fechamento.py:167,654`, `app/docs/LEIS.md:127`.
+- Colunas propostas — `competencia`, `colaborador_id`, `dia_turno`, `exportada`, `par_juiz`, `par_ata`, `aninhado`, `minutos_regra`, `minutos_codigo`, `minutos_gravados`, `delta_rubricas`, `erro_exportado`, `fn`, `fp`. `CLAUDE.md:263-269`.
+
+Confirmados menos de dez afetados por competência acionável e ausência de dinheiro errado exportado, lista ao DP e encerramento. `CLAUDE.md:268-282`.
 
 ## 23/12 08:19 · sessao d6f430d0ad49 · ATA-X-TURNO-PAUSA · leitura · origem=Code
 
@@ -803,14 +830,4 @@ Nenhum arquivo alterado. Houve um desvio da dieta na leitura delegada de `app/ch
 
 - As curas concorrentes e a recuperação de evento demandariam nova construção e verificação comportamental, fora do teto consumido (`CLAUDE.md:231-233`, x_6, APETITE). Nenhum arquivo alterado.
 
-## 23/12 07:31 · sessao 4a00dcf85dd6 · - · - · origem=Ronald (tmux)
-
-**Órfãos:** os seis apontamentos de x_2 foram confirmados literalmente, incluindo uma segunda referência indevida ao K6 em `app/ponto/management/commands/gerar_celulas.py:209`. Outras referências desatualizadas estão em `app/chamados/management/commands/backfill_fio_morto_e4b.py:27`, `app/ponto/management/commands/rederivar_minutos_h06_comp11.py:12` e `app/chamados/tests/test_o261_c_viva_sem_chamado_do_dia.py:388`.
-
-São sobras de documentação. As funções novas possuem chamadores. Outros órfãos efetivos pela L-111 [nao verificado]. `app/docs/LEIS.md:139`, `app/folha/services/competencia_paga.py:30,52,65,123-162`, `app/folha/admin.py:52-54`.
-
-Sonda B1 entregue ao agente principal, utilizando a janela real, resposta composta, declaração seca e minutos previstos. Incidência e minutos [nao verificado].
-
-Nenhum arquivo criado, editado ou apagado. Uma janela de leitura excedeu a dieta sem justificativa prévia, `app/chamados/services/validacao.py:511-644`.
-
-_6731 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6732 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
