@@ -1,7 +1,36 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 18:58** · publicado em **23/12/2026 18:58** (UTC-3)
+> Ultima resposta processada: **23/12/2026 19:00** · publicado em **23/12/2026 19:00** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 19:00 · sessao 8ec5f85a0e7a · - · - · origem=Ronald (tmux)
+
+**Há portas capazes de deixar dias cobertos sem célula.**
+
+- Admissão e reativação da pessoa não criam vínculo nem célula. O vínculo é cadastrado separadamente. `app/colaboradores/views.py:1347-1393`, `app/colaboradores/services/desligamento.py:315-337`.
+- Troca ou reativação do vínculo grava a foto padrão e regenera até hoje no mesmo ato. Dias futuros ausentes aguardam o cron. `app/colaboradores/services/vinculo.py:180-205,287-366`, `app/ponto/services/cadastro_futuro.py:23-34`.
+- Reparo de vigência impossível e restauração de snapshot podem ampliar cobertura passada sem criar células ausentes. `app/colaboradores/services/vinculo.py:821-843,1124-1136`.
+- Alteração de vigência por `save()` tenta regenerar, mas tolera falha no passado. `app/escala/signals.py:70-83`.
+- Ajuste automático cria ausentes no mesmo ato. `app/escala/services/escala_auto_executor.py:103-108,145-149`.
+- Exclusão do vínculo apaga suas folgas e desassocia suas células. `app/escala/models.py:1743-1745,1850-1854`.
+- Importação AEJ desabilitada. Sincronização externa Nexti por banco declarada. Seus efeitos [nao verificado]. `app/ponto/views.py:60-74`.
+
+Reprodução integral do caso do laudo em produção [nao verificado]. Ausência de produtor não demonstrada.
+
+## 23/12 19:00 · sessao 62fb5ce35e82 · - · - · origem=Ronald (tmux)
+
+- Plano de Folgas aceita vínculos vigentes sem restrição de ciclo. Grava ou apaga `FolgaDia` e relavra no mesmo ato. Para dias futuros, alcança exclusivamente células geradas existentes. Uma folga futura pode ficar gravada sem célula, aguardando geração posterior (`app/escala/views_plano_folgas.py:145-178`, `app/escala/folgas.py:543-563`, `:585-598`, `app/ponto/services/cadastro_futuro.py:23-33`, `:54-68`).
+- Editor de calendário fotografa o restante do mês mesmo fora do alcance das células existentes (`app/escala/folgas.py:849-884`). A lavra mensal precede o gerador diário (`app/config/crons.py:466-467`).
+- Migração de folga manual altera seu vínculo e relavra. Antes da competência corrente, somente rejulga (`app/escala/folgas.py:743-753`). Exclusão de vínculo apaga suas folgas em cascata, enquanto exclusão do calendário preserva as fotos (`app/escala/models.py:1743-1749`).
+- Produção efetiva do contraexemplo completo, incluindo oferta no dia sem célula, [nao verificado]. A ausência de produtor pertinente permanece sem demonstração.
+
+## 23/12 19:00 · sessao 7cd5c1ae7ec5 · - · - · origem=Ronald (tmux)
+
+- Regeneração cria célula faltante no próprio ato para todo dia coberto, inclusive folga, excetuada competência exportada. `app/ponto/portas/celula.py:301-364`.
+- Cron cria faltantes às 05:50, somente na competência corrente. Vínculo inativo só entra em dias futuros. `app/config/crons.py:466-467`, `app/ponto/management/commands/gerar_celulas.py:290-302`, `app/ponto/portas/celula.py:1510-1523`.
+- A lavra da foto alcança a competência seguinte; o calendário permite período arbitrário de até 366 dias. Há alcance possível de foto sem geração de célula. Oferta divergente nesse estado [nao verificado]. `app/escala/management/commands/lavrar_foto_folgas.py:61-83`, `app/colaboradores/services/calendario.py:401-420`.
+- Editar dia cria célula imediatamente. Veredito tenta gerá-la quando há perguntas abertas. `app/ponto/portas/celula.py:754-800`, `app/ponto/services/veredito_celula.py:636-643`.
+- Exclusão de vínculo preserva células e elimina suas folgas. Exclusão do colaborador elimina ambos. `app/escala/models.py:1008`, `:1743-1745`, `:1839-1853`. Apagador direto de célula [nao verificado].
 
 ## 23/12 18:58 · sessao fe23521e468b · O196 · verificador · origem=Code
 
@@ -1164,155 +1193,4 @@ Vale `app/docs/CORTES.md:920` — “Se sim, nao abre: vira fatia k/N da dona.�
 
 **Fila de conferência:** a exceção à leitura de fila-idade, a medida de impacto da pergunta (2) e o censo de sobreposição permanecem pendentes nos limites acima. Nenhuma divergência impeditiva demonstrada pelos anexos e pelo código lido.
 
-## 23/12 18:22 · sessao ff36f561dda2 · ESMERIL-DA-FABRICA · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar controles na VM e matar mutantes | onde: bin/tests/test_tentativa.sh:247
-
-### Diff
-
-- `bin/tests/test_tentativa.sh:13,244` admite `vm` para executar os 15 casos.
-- `bin/tests/test_tentativa.sh:245-250` dispensa explicitamente os 11 casos somente na chamada sem argumento e sem barramento.
-- `bin/tests/test_tentativa.sh:251-254` preserva a exigência de barramento nas demais chamadas.
-- Diff restrito ao arquivo autorizado. Corpos dos casos, prazo de 53 segundos e limpeza preservados (`bin/tests/test_tentativa.sh:5,18-30,102-243`).
-
-### RED e controles
-
-Executados com `XDG_RUNTIME_DIR` apontando para uma pasta vazia e `DBUS_SESSION_BUS_ADDRESS` removido do ambiente.
-
-| Ensaio | Resultado observado |
-|---|---|
-| BASE, sem argumento | Quatro verdes, VERMELHO BARRAMENTO, rc 1 (`:246-248` da base) |
-| Cópia, sem argumento | Quatro verdes, linha DISPENSADOS, rc 0 (`:246-250`) |
-| Cópia, `vm` | VERMELHO BARRAMENTO, rc 1 (`:252`) |
-| Cópia, `C1` | VERMELHO BARRAMENTO, rc 1 (`:252`) |
-| Cópia, `todos` explícito | VERMELHO BARRAMENTO, rc 1 (`:252`) |
-| Com barramento, sem argumento ou `vm` | Esperados 15 verdes (`:244-254`) [nao verificado] |
-
-`bash -n` e `git diff --check` passaram.
-
-### Mutantes
-
-Os três patches passaram em `git apply --check` contra a cura. Execução dos mutantes pendente de certificação pelo Code.
-
-**M1 — dispensa indevida no alvo `vm`.** O controle `vm` sem barramento deve matar o mutante pelo rc.
-
-```diff
---- a/bin/tests/test_tentativa.sh
-+++ b/bin/tests/test_tentativa.sh
-@@ -244,7 +244,7 @@
- roda() { if [[ $alvo == todos || $alvo == vm || $alvo == "$1" ]]; then "$1"; echo "VERDE $1"; fi; } [nao verificado]
- if systemctl --user show -p Version --value > "$base/bus" 2>&1; then barramento=1; fi
- for c in C10 C12 C14 C15; do roda "$c"; done
--if (( ! barramento && $# == 1 )); then
-+if (( ! barramento )) && { (( $# == 1 )) || [[ $alvo == vm ]]; }; then
-     echo 'DISPENSADOS C1 C2 C3 C4 C5 C6 C7 C8 C9 C11 C13 por falta do systemd do usuario (rodam na prova da VM)'
-     exit 0
- fi
-```
-
-**M2 — dispensa calada.** A exigência da linha completa com os 11 nomes deve matar o mutante.
-
-```diff
---- a/bin/tests/test_tentativa.sh
-+++ b/bin/tests/test_tentativa.sh
-@@ -244,9 +244,8 @@
- roda() { if [[ $alvo == todos || $alvo == vm || $alvo == "$1" ]]; then "$1"; echo "VERDE $1"; fi; } [nao verificado]
- if systemctl --user show -p Version --value > "$base/bus" 2>&1; then barramento=1; fi
- for c in C10 C12 C14 C15; do roda "$c"; done
- if (( ! barramento && $# == 1 )); then
--    echo 'DISPENSADOS C1 C2 C3 C4 C5 C6 C7 C8 C9 C11 C13 por falta do systemd do usuario (rodam na prova da VM)'
-     exit 0
- fi
- caso=BARRAMENTO
- (( barramento )) || falha "sem barramento de usuario: $(cat "$base/bus")"
-```
-
-**M3 — C10 falho produz verde.** Na prova, trocar temporariamente o rc esperado de C10 de 90 para 91 (`:105`). A cura deve falhar e o mutante deve produzir verde indevido. Restaurar a sonda após a prova. [nao verificado]
-
-```diff
---- a/bin/tests/test_tentativa.sh
-+++ b/bin/tests/test_tentativa.sh
-@@ -241,7 +241,10 @@
- assert len(por_id) == 2 and all(v == ['abriu', 'fechou'] for v in por_id.values()), por_id
- PY
- }
--roda() { if [[ $alvo == todos || $alvo == vm || $alvo == "$1" ]]; then "$1"; echo "VERDE $1"; fi; } [nao verificado]
-+roda() { if [[ $alvo == todos || $alvo == vm || $alvo == "$1" ]]; then
-+    if [[ $1 == C10 ]]; then ( "$1" ) || :; else "$1"; fi
-+    echo "VERDE $1" [nao verificado]
-+fi; }
- if systemctl --user show -p Version --value > "$base/bus" 2>&1; then barramento=1; fi
- for c in C10 C12 C14 C15; do roda "$c"; done
- if (( ! barramento && $# == 1 )); then
-```
-
-### Leitores e pendências
-
-- `bin/suite_impacto_host.sh:20,48-55` chama o selo sem argumento.
-- `bin/tests/test_tentativa.sh:4-5` repassa os argumentos pela chamada `--limitado`.
-- **Achado:** o selo emite a linha DISPENSADOS, mas a bateria captura a saída dos selos verdes e imprime seu resumo agregado (`bin/suite_impacto_host.sh:54-84`). A exibição da dispensa no log agregado permanece pendente.
-- Execução com barramento real, chamada pelo pouso e certificação dos mutantes [nao verificado]. [nao verificado]
-- Aval identificado no anexo `x_1_x_1_aval.txt`. Registro pelo identificador informado em `app/docs/LEIS.md` [nao verificado].
-
-LEI-AKITA: origem=bin/tests/test_tentativa.sh:245-254, testemunha=systemctl --user:245, RED=sem argumento sem barramento:247, quem-mais-le=bin/suite_impacto_host.sh:55 e bin/tests/test_tentativa.sh:5, juizes novos=0, padrao=n/a (instrumento)
-
-## 23/12 18:21 · sessao d246d4044589 · ESMERIL-DA-FABRICA · verificador · origem=Code
-
-RESUMO: vermelho | proximo: conferir a preservacao da dispensa escrita na BASE | onde: bin/suite_impacto_host.sh:54-84
-
-### 1. Cortes e leis vivas
-
-- **Moratória:** a construção está autorizada pela exceção do registro. `app/docs/CORTES.md:821`: “excecao a moratoria de ferramenta so para esta fatia”. O aval novo restringe a intervenção ao teste (`app/docs/CORTES.md:1565`, recorte x_4).
-- **Duas voltas gastas:** Ronald respondeu à pergunta que explicitava “as 2 voltas acabaram”. A opção (a) autoriza a intervenção adicional de escopo reduzido (`x_2_pergunta.txt:1`, `x_1_aval.txt:1`).
-- **Dispensa de testes:** `CLAUDE.md:194-196` exige aval para “qualquer atalho (fallback, pular teste, SKIP_TESTS)”. O aval recebido autoriza precisamente os 11 casos, condicionado à dispensa escrita e à prova na VM (`app/docs/LEIS.md:658`, recorte x_4).
-
-### 2. Escopo literal do brief
-
-D-1 a D-6 cabem no aval. O alvo `vm`, os controles e os mutantes servem às condições autorizadas (`x_3_brief.md:11-20`).
-
-**Bloqueio:** a bateria da cópia captura a saída dos selos em `saida="$(...)”`. Quando o rc é zero, conserva apenas o resumo específico de `test_censo_antes_da_vaga.sh` e imprime `SELOS HOST: %d verde(s)` (`bin/suite_impacto_host.sh:54-84`).
-
-Assim, a linha de dispensa exigida por D-1 desapareceria do log da bateria pelo caminho normal de execução. Isso impede cumprir a condição literal “a bateria roda os 4 casos e escreve que dispensou os 11” (`x_1_aval.txt:1`). O comportamento desse consumidor na BASE a847cfa5 [nao verificado].
-
-### 3. JUIZ-FECHADA e autores
-
-O juiz considera o conteúdo do selo na base e na candidata. Trecho decisivo:
-
-> `return p.startswith("bin/tests/") and any(_NOME_RE.search(t) for t in ler(p))`
-
-`bin/codex_pergunta.sh:345-356,406-409`.
-
-O conteúdo de `bin/tests/test_tentativa.sh` está ausente da cópia disponível. Se nomeia algum dos 12 itens [nao verificado].
-
-O brief atribui a construção ao Codex. O rito registrado da obra prevê Opus final com APROVA-DIFF (`x_3_brief.md:1-8`, `x_4_vivo.md:9-11`). A classificação definitiva do selo depende da leitura de seu conteúdo (`CLAUDE.md:348-358`).
-
-### 4. Garantia dos 11 casos na VM
-
-É **conduta escrita** no material disponível. D-3 declara “E o que o pouso chama” (`x_3_brief.md:13`). [nao verificado]
-
-A porta de pouso examinada chama `_roda_host "$WT"` e a suite inteira (`bin/volta_intermediaria.sh:75-82`). A bateria chama os selos sem argumento por padrão (`bin/suite_impacto_host.sh:48-55`). Essas portas não exigem o alvo `vm`.
-
-**Fila:** o brief deixa em aberto quem chama `vm` em cada futuro pouso que tocar o registro, onde fica a prova e quem confere seu resultado. A existência dessa garantia mecânica na BASE [nao verificado]. [nao verificado]
-
-### 5. Teto
-
-Escrito expressamente: “APETITE: 1 volta. So o arquivo de teste.” (`x_3_brief.md:3`), atendendo ao requisito de `CLAUDE.md:277-280`. [nao verificado]
-
-**Veredito:** vermelho exclusivamente pela perda da dispensa escrita no caminho da bateria examinada (`bin/suite_impacto_host.sh:54-84`).
-
-## 23/12 18:18 · sessao 875514f6708d · O121 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code rodar o selo e o mutante na volta | onde: app/ponto/turnos.py:3457
-
-- **Diff:** quatro ocorrências de `faltam` renomeadas para `ids_faltantes` (`app/ponto/turnos.py:3457-3460`). O conjunto das linhas 3443-3444 e o selo foram preservados.
-- **RED esperado:** `test_MORDE_carregador_PLURAL_nao_recebe_um_pk`. Vermelho informado no anexo `x_2_vermelhos.txt:1`. O novo nome atende ao sufixo exigido pelo selo (`app/escala/tests/test_carregadores_contrato.py:56,83`).
-- **Mutante:** restaurar `faltam` nas quatro ocorrências. Vermelho esperado pelo mesmo selo.
-- **Leitores:** referências locais em `app/ponto/turnos.py:3458-3460` e inspeção por AST em `app/escala/tests/test_carregadores_contrato.py:83`.
-- **Validação:** sintaxe Python e `git diff --check` passaram. Selo, mutante e suíte inteira [nao verificado]. Certificação a cargo do Code e do opus verificador. [nao verificado]
-- **Padrão:** Identity Map, memo por identidade (`app/docs/GLOSSARIO.md:31`), empregado na carga de folgas (`app/ponto/turnos.py:3456-3461`).
-
-LEI-AKITA: origem=app/ponto/turnos.py:3457, testemunha=app/escala/alimentacao.py:83, RED=app/escala/tests/test_carregadores_contrato.py:83, quem-mais-le=referências locais e selo AST, juizes novos=0, padrao=Identity Map (app/docs/GLOSSARIO.md:31).
-
-Escopo literal do aval cumprido (CLAUDE.md:31).
-
-_6895 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6898 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
