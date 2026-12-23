@@ -1,7 +1,25 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 05:32** · publicado em **23/12/2026 05:33** (UTC-3)
+> Ultima resposta processada: **23/12/2026 05:38** · publicado em **23/12/2026 05:38** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 05:38 · sessao 81ccfa7cba75 · - · - · origem=Ronald (tmux)
+
+- **Defeito confirmado.** O desvio pelo PK de chamado interno antecede a consulta GLPI e a autorização. O fio e a tabela publicam links para essa rota. `app/chamados/views.py:245-250,252-269`, `app/templates/chamados/fio_colaborador.html:289-292`, `app/templates/chamados/partials/tabela_chamados.html:46`.
+- **Cura existente parcialmente.** A rota interna específica já existe e é utilizada. O desvio permanece no detalhe GLPI. `app/chamados/urls.py:12,15`, `app/chamados/views.py:143,215,245-250`.
+- **Alcance mensurável.** Links locais com ticket GLPI positivo, contando os redirecionamentos pela rota real. O próprio registro com PK igual ao ticket GLPI não colide, pois a procura exige ticket nulo. Todo desvio aponta a outro registro local. `app/chamados/models.py:52-53`, `app/chamados/views.py:245-250`, `app/chamados/services/fio.py:544-564,773-776`. Cliques efetivos e impacto financeiro [nao verificado].
+- **MEDIR** — corrigir a ambiguidade do roteamento existente, teto proposto de uma fatia e uma volta. `app/chamados/views.py:245-250`, `app/chamados/urls.py:12,15`. Sem dependência de juiz ou célula no trecho proposto. Cura de links legados externos [nao verificado].
+
+O parent recebeu a estratégia da sonda com sentinela na autorização, interrompendo a execução antes de qualquer chamada GLPI. `app/chamados/views.py:38-41,252,271-275`.
+
+## 23/12 05:37 · sessao a422a1478e20 · - · - · origem=Ronald (tmux)
+
+**Painel — MEDIR.**
+
+- Defeito presente. O `replaceChild` substitui a linha sem reaplicar filtros. O fragmento perde `data-filtered` e `display:none`, expondo novamente a linha. `app/static/js/live-cell.js:50–51`, `app/templates/colaboradores/partials/_ps_linha.html:1–2`, `app/templates/colaboradores/partials/painel_situacional.html:129–144`.
+- Há cura equivalente para lotes HTMX, preservando a página atual. Reaproveitar `__painelFiltroApply` após o refresh da linha. `app/templates/colaboradores/partials/painel_situacional.html:114–122`.
+- Universo potencial atual mensurável por `colaboradores_em_operacao().select_related('empresa')`, mesma consulta da tela, agrupando pela competência de `janela_atual(hoje, c.empresa)[1]`. Casos reais, pessoas atingidas e dias dependem do filtro local, visibilidade e momento do refresh [nao verificado]. `app/colaboradores/views.py:2806,2992`, `app/colaboradores/queries.py:50–65`, `app/ponto/janelas.py:72–75`, `app/static/js/live-cell.js:29–32,58–63`.
+- Saída na lista existente, saldo registrado na ESMERIL. Correção proposta restrita à apresentação e teto de uma volta UI. `app/docs/BACKLOG.md:1066`, `app/templates/colaboradores/partials/painel_situacional.html:114–122`.
 
 ## 23/12 05:32 · sessao 4b6a01add1bf · ORDEM-CADASTRO-CELULA · leitura · origem=Code
 
@@ -1463,52 +1481,4 @@ Nenhum arquivo alterado.
 
 A decisão de entrada deve depender do efeito real nos leitores da lavratura. Eventual alteração das contagens fornecidas após os pousos está [nao verificado].
 
-## 23/12 05:18 · sessao a3dbc2baf9a7 · - · - · origem=Ronald (tmux)
-
-**Achado — fechamento parcialmente coordenado.**
-
-- Recálculo da 09 com TXT vigente já tem ordem, releitura da empresa e recusas por entrega, ordem ou mudança de empresa. O motor roda antes da aquisição individual. `app/ponto/services/fechamento.py:782-800,1007-1011,1122-1156`.
-- Aprovações individual e lote ainda têm crivo anterior à escrita e carecem de trava Empresa → Colaborador. Tranca e reabertura também carecem dessa coordenação. `app/ponto/views.py:1320-1395,1498-1544`, `app/ponto/services/fechamento.py:1646-1700,1784-1836`.
-- Resolver já adquire Empresa → Colaborador, relê empresa e consulta veto humano. `app/ponto/services/veredito_celula.py:514-538`.
-- Autoridade atual de jurisdição do ato humano é `motivo_que_barra_ato_humano`, que compõe K9, tranca, guarda e F6. Para competência do fato usa `competencia_do_fato`, que delega ao intervalo. `app/ponto/services/fechamento.py:2004-2011,2037-2104`, `app/ponto/services/dia_pago.py:786-803`. A autoridade planejada `competencia_ja_paga` continua pendente conforme `app/docs/BACKLOG.md:2567`.
-
-**Corte decisivo:** a marca paga fora protege a célula, e fechamento continua guardado pela exportação. `app/docs/RELATO.md:3109`. A 10 recalcula e diferença vai à lista do DP; não há fonte registrada do valor pago manualmente. Sombra empresas 2/3 registrou 96 divergências entre 597 gravados e 58 sem mensal. A sonda de 25/11 registrou zero TXT para a 10. `app/docs/RELATO.md:15998,16011`.
-
-**Contrato mínimo:** serializar os atos de aprovação/tranca/reabertura, reler crivo e universo sob as travas, preservar aprovação parcial e carimbos. Tranca com gancho best-effort exige atenção ao subprocesso disparado antes do commit. `app/chamados/services/competencia_trancada.py:188-238,264-332`.
-
-Controles existentes incluem idempotência da porta de fechamento, recálculo da 10, trilha L-113 e veto de holerite/tranca. `app/folha/tests/test_porta_folha.py:33-91`, `app/ponto/tests/test_guarda_10_b.py:152-163`, `app/ponto/tests/test_o80_selo_l092.py:98-202`, `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:561-583,733,1235-1245`.
-
-Cruzes indispensáveis incluem F1, que já veta exportada ou paga, mas admite publicação concorrente (`app/ponto/management/commands/materializar_turnos.py:3-5,22-48`), retrato de `DiaPago` e exceção expressa de backfill da 09 (`app/ponto/services/dia_pago.py:519-531,669-761`), testemunhas do espelho e campos medidos pela porta da exportação (`app/ponto/services/espelho.py:122-136,800-854,1031-1082`, `app/folha/porta_export.py:378-419`).
-
-As demais conclusões e REDs foram enviados à consolidação. Testes e dados atuais de produção [nao verificado]. [nao verificado]
-
-## 23/12 05:17 · sessao 1bb7065f4764 · - · - · origem=Ronald (tmux)
-
-**Publicador B3 — achado estrutural.** O job protege o estado do lote na entrada, o motor grava os holerites em uma transação própria e o job carimba a publicação em outra transação. K9 depende desse último carimbo. Existe uma janela entre os commits em que os recibos existem e a proteção K9 continua aberta. `app/holerite/management/commands/processar_lote_holerite.py:53-94,124-147`, `app/holerite/motor.py:337-350,394-411`, `app/folha/export.py:711-742`.
-
-O recorte mínimo de eventual cura abrange:
-
-- `motor.py:312-411` e `processar_lote_holerite.py:85-147`. Parse e progresso fora da transação de publicação. Adquirir o universo das Empresas por PK, seguido dos Colaboradores por PK. Reler titularidade e recibos existentes. Gravar recibos e carimbo definitivo até o mesmo commit. `app/folha/export.py:601-620`, `app/chamados/models.py:3274-3306`.
-- Reusar a resposta de erro do lote diante de titularidade divergente ou universo alterado. A verificação atual de CNPJ acontece somente na prévia. `app/holerite/management/commands/processar_lote_holerite.py:95-122`.
-- Provar integração com transferência, preservando o encerramento da fatia 2. A transferência utiliza a trava do Colaborador, suficiente para coordenar a releitura do titular durante a publicação. `app/colaboradores/views.py:1539-1578`, `app/colaboradores/services/colaborador.py:72-91,152-161`.
-
-**RED e mutantes propostos**
-
-| Caso | Resposta exigida | Mutante |
-|---|---|---|
-| Transferência entre primeiro match e publicação | Releitura sob trava recusa associação obsoleta ou reinicia com universo completo | Reusar match provisório, adquirir Empresa tardiamente |
-| Resolver concorrente com publicação | Ambos se ordenam, K9 protege quando a publicação vence | Soltar Empresa antes do carimbo definitivo |
-| Exceção ao carimbar publicação | Nenhum recibo novo persiste, retry completo | Carimbo em atomic separado |
-| Dois lotes concorrentes | Republicação incremental, sem duplicação nem perda de ciência | Consultar `_ja` antes da serialização |
-
-Fundamento dos casos: `app/holerite/motor.py:337-350,397-411,439-448`, `app/folha/export.py:711-742`, `app/docs/RELATO.md:196`.
-
-Controles existentes: prévia sem recibos, idempotência, rollback integral das linhas e recusa de CNPJ divergente. `app/holerite/tests/test_selo_job_lote.py:100-140`, `app/holerite/tests/test_selo_c3_lote_atomico.py:67-116`, `app/holerite/tests/test_selo_modo_quadrinho.py:165-194`.
-
-**Medida:** o RELATO registra B3 sem regressão nem alteração monetária e encaminha a questão à fatia 2/3. Ocorrência efetiva de corrida, colaboradores atingidos e minutos exportados incorretamente [nao verificado]. `app/docs/RELATO.md:1619,1623`. Recomendo medir a exposição pelo K9 real e manter a eventual construção restrita à coordenação exigida pela FOLGA. `CLAUDE.md:250-283`.
-
-A porta avulsa merece constar do censo, pois elimina recibos anteriores sem ciência e grava o substituto sem lote, podendo retirar a proteção K9 herdada do anterior. `app/holerite/views.py:1173-1205`, `app/folha/export.py:734-739`, `app/docs/RELATO.md:10020`. Impacto em produção [nao verificado].
-
-Nenhum arquivo criado ou alterado. Execução dos REDs e mutantes [nao verificado].
-
-_6681 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6683 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
