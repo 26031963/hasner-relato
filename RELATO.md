@@ -1,5 +1,5 @@
 
-ESPERANDO: construtor da ultima volta da O121 (4 pontos) | pid=3061143 | arquivo=logs/O121/construtor_f2t1e/r.rc
+ESPERANDO: selos de host do pouso A da ORDEM-CADASTRO-CELULA | pid=3169803 | arquivo=logs/ORDEM-CADASTRO-CELULA/host_k1A/r.rc
 
 PAREI: ! PISTA-PESO instalar nas duas pistas | espera Ronald | (14:42 23/12) AS DUAS PISTAS ESTAO VAZIAS desde 14:41, pode instalar. A ACORDA esta pausada e nenhum pedido novo sai daqui ate o aviso de que as duas terminaram. Um bloco por pista, pronto para colar: logs/PISTA-PESO/instalacao/comandos.md
 
@@ -1713,6 +1713,13 @@ PUXA FURO-APURADO-FALSE-EM-VEZ-DE-NONE -> DIA-DA-BATIDA-JUIZ-UNICO causa E: divi
 - 14:42 colhido V3-BATERIA-DE-CASOS-PELA-REGRA verif_v4/r.rc (14:35 rc=0) -- 0 bloqueios, fila 3
 - 14:42 colhido V3-BATERIA-DE-CASOS-PELA-REGRA inteira_v4/r.rc (14:41 rc=9) -- cancelada por mim: a leitura final reprovou a arvore com 2 bloqueios (S4 sem etiqueta derruba o gerador do INVENTARIO; col211 passa sem tocar o defeito). DESPACHO: laco_v4 no Codex
 - 14:42 ESMERIL-DA-FABRICA, desenho novo do registro (redesenho/r.md): 60 bloqueios = 27 somem, 17 ficam, 16 por escopo; na ultima volta, 4, 10 e 8 de 22. Recomenda redesenhar com teto escrito (2 voltas, 200 linhas) se o orquestrador vier depois, senao parar. A decisao e do Ronald, no topo
+- 14:45 colhido ORDEM-CADASTRO-CELULA import_k1ab/r.rc (14:43 rc=0) -- pouso A (bc42178c9) contra o ar e pouso B (241af13ee) contra A: zero acusados. DESPACHO: host_k1A na VM e inteira_k1A, que espera a liberacao das pistas
+- 14:45 colhido O121 construtor_f2t1e/r.rc (14:42 rc=0) -- verde nos 4 pontos; gravado em 729ce1cb5, ruff verde, 14 mutantes. DESPACHO: recorte_f2t1e e volta_f2t1e, que esperam a liberacao das pistas
+- 14:45 colhido REJULGAR-61-COBPARC medida_2312/r.rc (14:41 rc=0) -- sonda conferida (transacao somente leitura, desfeita no fim). DESPACHO: 4 partes na fila da sombra
+- 14:48 colhido V3-BATERIA-DE-CASOS-PELA-REGRA laco_v4/r.rc (14:44 rc=0) -- DECIDIDO PELA LEI ENTRADA-DE-OBRA (2)(3)(5): opcao (b), so retirada e mudanca de lugar | contestavel. Gravada em abb0f2989: S4 em arquivo proprio, col211 de volta ao BACKLOG. Pousa com o pouso B da K1. DESPACHO: verif_v5 no Codex
+- 14:48 colhido O121 frota_f2t1/r.rc (14:44 rc=0) -- versao anterior: 419 calendarios iguais; acima de 3 s, 49 pessoas antes e 18 depois; o pior caso, de 10,2 s para 6,7 s. DESPACHO: frota_f2t1e com 729ce1cb5
+- 14:48 colhido JUSTIFICATIVA-PAGA-O-PERIODO medida_2312/roda/r.rc (14:46 rc=0) -- a 1a rodada caiu em 2 partes por corrida no usuario leitor, refeitas espacadas. Desconto real: 17 pessoas e 1.757 min na 10, ja paga fora do sistema; 3 pessoas e 129 min na 11. DESPACHO: dossie_2312 no Codex
+- 14:48 colhido REJULGAR-61-COBPARC medida_2312/roda/r.rc (14:47 rc=0) -- 76 atas lidas, 47 do recorte antigo, 0 mudam de veredito; 1 pessoa com 42 min a mais de desconto em competencia entregue. Fecha sem ato
 - 14:07 RETOMA-VAGA e COLHE-AUTO (titulos repetidos): construtor livre porque a bateria de host da PIRAMIDE ocupa a VM desde 13:52 e a REGRA DO TETO DE HOST nao deixa Codex junto; construtor_k1r6 e a medida da JUSTIFICATIVA abrem sozinhos quando ela acabar. Nas raias nada mais tem passo de construtor: O121 e DIA esperam resposta, PISTA-PESO a instalacao, FOLGA-TRABALHADA e V3-BATERIA a K1 no ar, LIMPEZA-3 e REGISTRO-LIMPO as 18:00
 - 02:14 PUXADA DIA-DA-BATIDA-JUIZ-UNICO causa F, construtor_F1 -> vaga de construtor. Ordem do aval: D encerrada, E no verificador, G parada no teto; o runner nao tem passo pronto para o Codex. Dossie de 22/12 conferido: os arquivos de producao nao mudaram ate a main de hoje
 - 02:10 colhido DIA-DA-BATIDA-JUIZ-UNICO construtor_E3/r.rc (02:08 rc=0): 3o duble da causa E curado, diff lido, commit ea7e6303c na copia; recorte_E3 (controle e 1 mutante) nas pistas e o verificador da E religado atras dele
@@ -18345,6 +18352,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**23/12 14:44:28 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:0d344e3453 (3991 car., na trilha privada)
 
 **23/12 14:43:34 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:b3b597cc2a (1893 car., na trilha privada)
 
