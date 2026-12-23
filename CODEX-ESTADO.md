@@ -1,7 +1,144 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 04:55** · publicado em **23/12/2026 04:54** (UTC-3)
+> Ultima resposta processada: **23/12/2026 04:57** · publicado em **23/12/2026 04:57** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 04:57 · sessao 55598530df48 · ORDEM-CADASTRO-CELULA · leitura · origem=Code
+
+RESUMO: achado | proximo: construtor | onde: app/escala/folgas.py:262-284
+
+A BASE já eliminou parte das inversões enumeradas em `x_1`. Permanecem ciclos entre escritores de vínculo, calendário, fotografia de folgas e regenerações em lote. A cura cabe nas raízes transacionais existentes. `app/escala/folgas.py:262-284,806-851`, `app/escala/services/cadastro_tipo.py:342-384`, `app/colaboradores/services/vinculo.py:198-367`.
+
+## 1. CHAMADORES
+
+**Legenda:** E = Empresa, C = Colaborador, V = EscalaColaborador, D = CelulaDia, F = FolgaDia, P = Posto. E e C são travados por `FOR NO KEY UPDATE`. `app/folha/export.py:601-621`, `app/chamados/models.py:3239-3307`.
+
+As configurações examinadas de produção e SaaS não declaram `ATOMIC_REQUESTS`. As fronteiras abaixo são os atomics encontrados no código. Configuração efetiva do processo de produção [nao verificado]. `app/config/settings/prod.py:9-18`, `app/config/settings/saas.py:83-92`.
+
+### 1.1. Cadastro futuro — três funções públicas
+
+| Função | Chamadores diretos e comportamento |
+|---|---|
+| `alcance_celulas_geradas` | Vigia, somente leitura, em `app/ponto/services/vigia_cadastro_futuro.py:44`. Leitura por feriado em `app/ponto/services/cadastro_futuro.py:82`. Escrita futura trava D em `app/ponto/services/cadastro_futuro.py:54-57`. Sincronização de calendário trava V antes de chamar o alcance com trava em `app/escala/folgas.py:848-851`. |
+| `regenerar_futuras_do_cadastro` | Signals de vínculo em `app/escala/signals.py:81,132`. Template em `app/escala/services/cadastro_tipo.py:372`. Folgas em `app/escala/folgas.py:464,486,597,898`. Vínculo em `app/colaboradores/services/vinculo.py:364,753,841,1012,1059,1134`. Correção retroativa em `app/colaboradores/management/commands/corrigir_escala_retroativa.py:243`. Feriado em `app/ponto/services/cadastro_futuro.py:95`. |
+| `regenerar_futuras_por_feriado` | `post_save` e `post_delete` de Feriado. Agrupa células por geradora e percorre os grupos dentro da transação herdada. Pode alcançar várias empresas. `app/core/signals.py:28-43`, `app/ponto/services/cadastro_futuro.py:70-97`. |
+
+**Distinção decisiva:** `regenerar_futuras_do_cadastro` seleciona exclusivamente D posteriores a hoje e chama a regeneração com `estender_horizonte=False`. Isso, por si só, não ativa `tem_cobranca`, cuja aquisição E → C exige alcance até hoje ou rejulgamento passado. `app/ponto/services/cadastro_futuro.py:24-34,52-67`, `app/ponto/portas/celula.py:267-298`.
+
+Existe aquisição tardia de C pela marcação de cobrança órfã, inclusive sem filtro explícito de data passada. A existência de cobrança viva futura apta a esse ramo em produção está [nao verificado]. `app/ponto/portas/celula.py:386-391`, `app/ponto/management/commands/gerar_celulas.py:232-265`, `app/chamados/services/contexto.py:101-104`, `app/chamados/models.py:529-540`.
+
+### 1.2. Folgas — raízes transacionais
+
+| Raiz | Árvore, ordem atual e alcance |
+|---|---|
+| Plano individual e lote | Views atômicas → `_travar_correcao` → `lancar_folga`, `alterar_folga`, `aplicar_folgas_em_lote` → `_foto_do_dia`, `_relavrar_folgas_corrigidas`, `concluir_folgas_corrigidas`. E por PK → C por PK → V → F/D. Individual de uma E, lote de várias. `app/escala/views_plano_folgas.py:115-124,134-175,181-252`, `app/escala/folgas.py:491-653,1004-1054`. |
+| Declaração avulsa | View IA → intake → `_escrever_folga` → `lancar_folga`. Uma E por ato. Já adquire E e C na entrada autônoma. `app/core/views_ia.py:154-162,770-795`, `app/core/intake.py:78`, `app/ponto/services/declarar_dia.py:203-221`. |
+| Declaração pela pergunta | `_aceitar_a_folga` → `trava_na_ordem` → declaração. Uma E. Raiz entregue à fatia 1. `app/chamados/services/validacao.py:589-599`, `app/ponto/services/declarar_dia.py:203-221`. |
+| Fotografia mensal comum | `gerar_foto_folgas` → trava V → `_gerar_foto_folgas_no_ato` → F → `relavrar_celulas_da_foto` → E/C condicionais. Chamadores `executar_vinculo` e calendário em lote. Uma E por chamada, várias no lote. `app/escala/folgas.py:251-358,479-487`, `app/colaboradores/services/vinculo.py:180-199`, `app/escala/views.py:642-655`. |
+| Fotografia aditiva | Command `lavrar_foto_folgas` → `gerar_foto_folgas(aditiva=True)` → E → C → V → F/D. Uma E por transação de vínculo/mês. `app/escala/management/commands/lavrar_foto_folgas.py:161-167`, `app/escala/folgas.py:262-306`. |
+| Aplicação de calendário por tipo | `aplicar_folga_calendario` abre atomic da coleção → `trocar_calendario_de_folga` → fotografia de dois meses → relavra. V antes de E/C. Pode alcançar várias E. `app/escala/views.py:611-655`, `app/colaboradores/services/vinculo.py:478-556`. |
+| Edição do calendário | `editar_folga_calendario` → `salvar_calendario_de_folga`, atomic → grava calendário → `sincronizar_foto_futura_do_calendario`. V (`FOR UPDATE`) → todas D futuras do C → F → regeneração. Vínculos percorridos por `-data_inicio`. Pode alcançar toda a frota. `app/escala/views.py:551,591`, `app/escala/folgas.py:799-899`, `app/escala/models.py:1147-1150`. |
+| Reparentamento | Signal de vínculo → `reparentar_folgas_do_colaborador` → `reparentar_folga`. Também command `reparentar_folgas`. Atualiza F antes da relavra, que pode pedir E/C. Uma E por pessoa. `app/escala/signals.py:189-211`, `app/escala/folgas.py:699-771`, `app/escala/management/commands/reparentar_folgas.py:20-34`. |
+| Criação de calendário | Wizard → `criar_calendario_de_folga`, atomic próprio. Grava calendário e tamanhos, zero E de colaboradores alcançadas nesse ato. `app/escala/views_wizard.py:140-192`, `app/escala/folgas.py:903-920`. |
+
+### 1.3. Gravação de vínculo
+
+| Raiz | Ordem e universo |
+|---|---|
+| `executar_vinculo` | Atomic externo. Fecha/absorve vigências, grava V e regenera. O aceite pode pedir C posteriormente. Uma E. `app/colaboradores/services/vinculo.py:198-367,416-429`. |
+| `encerrar_vinculo` | Atomic próprio → grava V → signals de vigência e folga. Uma E. `app/colaboradores/services/vinculo.py:917-944`. |
+| `fechar_vigencia` e `reabrir_vigencia_impossivel` | UPDATE em V → alcance e trava D futuras. Uma E nos chamadores examinados. `app/colaboradores/services/vinculo.py:731-764,820-844`. |
+| `absorver_vigencias_posteriores` | Atualiza V. Uma E por colaborador. Sem aquisição tardia demonstrada isoladamente. `app/colaboradores/services/vinculo.py:847-913`. |
+| `trocar_calendario_de_folga` | No ramo humano, E → C → V, releitura da empresa e relavra. No ramo de lote, V antes da fotografia. `app/colaboradores/services/vinculo.py:478-556`. |
+| `marcar_trabalha_em_feriado` | Atomic → V → regeneração passada e futura. E/C podem ser adquiridos tarde. Uma E. `app/colaboradores/services/vinculo.py:959-1018`. |
+| Recusa do aceite de escala | Atomic de `acao_responder_escala` → `reverter_para_snapshot` → V → D → transição do chamado, que pede C. Uma E. `app/chamados/services/acoes_chamado.py:144-157`, `app/colaboradores/services/vinculo.py:1116-1137`, `app/chamados/services/fecho_runtime.py:181-187`. |
+| Desligamento | Atomic → coleção C por PK → entidades do fio → fechamento de V e regeneração futura. Pode alcançar várias E pelos donos do repasse. `app/colaboradores/services/desligamento.py:156-183,230-232`, `app/colaboradores/services/vinculo.py:946-956`. |
+| ESCALA-AUTO | Atomic de aplicação/desfazimento → V → D. Desfazimento também tem aquisição explícita de todos os V por PK antes de D. Uma E. `app/escala/services/escala_auto_executor.py:101-114,144-151`, `app/colaboradores/services/vinculo.py:1203-1248`. |
+| Correção retroativa | Command → criação/correção de V → regeneração passada e futura. Sem atomic externo abrangendo toda a sequência demonstrado. Uma E por caso. `app/colaboradores/management/commands/corrigir_escala_retroativa.py:164-245`, `app/colaboradores/services/vinculo.py:1065-1082`. |
+| Régua | `gravar_regua` atualiza os campos próprios de V. Sem signal pelo UPDATE. Uma E por vínculo. `app/colaboradores/services/vinculo.py:1149-1182`, `app/escala/regua_defesa.py:728-765`. |
+
+**Subida até as entradas de produção:**
+
+- `executar_vinculo` recebe tela de vínculo, proposta da lista, troca pelo chat e command de fase. `app/colaboradores/views.py:477-527`, `app/escala/views.py:675-741`, `app/escala/regua_defesa.py:283-329`, `app/colaboradores/services/troca_pelo_chat.py:64-75`, `app/ponto/management/commands/censo_fase_12x36.py:401-428`.
+- Encerramento recebe a remoção pela tela de escala e o command de vínculos de desligados. `app/escala/views.py:491-504`, `app/colaboradores/management/commands/fechar_vinculo_de_desligado.py:33-60`.
+- Correção de vigência recebe o command que chama reabertura, fechamento e absorção em passos separados. `app/escala/management/commands/corrigir_vinculo_vigencia.py:86-120`.
+- Desligamento recebe tela e command de efetivação de agendados. `app/colaboradores/views.py:1623`, `app/colaboradores/management/commands/efetivar_desligamentos_agendados.py:45`.
+- ESCALA-AUTO recebe o command de ajuste/desfazimento. `app/escala/management/commands/ajustar_escalas_auto.py:39,95`.
+- Recusa de aceite recebe a view de chamados. `app/chamados/views.py:499`, `app/chamados/services/acoes_chamado.py:129-157`.
+
+Os signals são descendentes do `save` de vínculo. Vigência e âncora regeneram, âncora também remove motivo de disputa podendo adquirir C, e nascimento/vigência reparentam folgas. A aquisição precisa anteceder o `save` no escritor. `app/escala/signals.py:18-83,86-134,158-211`, `app/chamados/models.py:2516-2523`.
+
+O admin de EscalaColaborador é somente leitura. O admin de template tem escritor próprio. `app/escala/admin.py:24-49`, `app/core/admin.py:53-65`.
+
+### 1.4. Template, transferência e três caminhos
+
+| Raiz | Ordem atual e empresas |
+|---|---|
+| Template pelo wizard/limbo | `salvar_tipo`, atomic → grava template → regenera histórico pela ordem de C, adquirindo E sucessivamente → futuras por ordem dos vínculos. Várias E. `app/escala/views_wizard.py:98-108`, `app/chamados/services/limbo_folgas.py:66-84`, `app/escala/services/cadastro_tipo.py:142-143,309-373`. |
+| Template pelo admin | `save_model` → `salvar_tipo_no_admin`, atomic → template → regenerações futuras na ordem padrão de V. Várias E. Atomic adicional do framework admin [nao verificado]. `app/escala/admin.py:24-28`, `app/escala/services/cadastro_tipo.py:362-384`. |
+| Transferência/edição de empresa | View → `salvar_inteiro` → atomic da guarda → C → save. Até duas E, origem e destino. `app/colaboradores/views.py:1481-1514,1540-1578`, `app/colaboradores/services/colaborador.py:72-91,152-162`. |
+| Feriado do posto | Command → `aplicar_marca` → atomic de propagação P → V → regeneração E/C. Uma pessoa por transação de propagação. `app/colaboradores/management/commands/marcar_feriado_do_posto.py:104-124`, `app/colaboradores/services/feriado_do_posto.py:325-374`, `app/colaboradores/services/vinculo.py:959-1018`. |
+| Sincronização de feriado administrativo | Command → `marcar_trabalha_em_feriado`. Atomic por V, uma E. `app/colaboradores/management/commands/sincronizar_feriado_admin.py:40-74`. |
+| Município do posto | Formulário/backfill → `atualizar_posto` ou `definir_municipio_posto`, atomic → UPDATE de P → `reavaliar_pela_troca_de_municipio` → regenerações por C. Pode alcançar várias E, pois o vínculo aponta para P e a empresa pertence a C. `app/colaboradores/views.py:978`, `app/colaboradores/management/commands/backfill_municipio_posto.py:87-93`, `app/colaboradores/services/estrutura.py:66-107`, `app/colaboradores/services/vinculo.py:1052-1061`, `app/escala/models.py:1007-1009`, `app/colaboradores/models.py:321`. |
+| Calendário de feriados | Formulário atômico, importação atômica em lote e exclusão pela view → signals → `regenerar_futuras_por_feriado`. D por geradora, várias E. Atomic implícito da exclusão ORM [nao verificado na cópia]. `app/core/views_config.py:40-95,126-167,185-201`, `app/core/signals.py:28-43`, `app/ponto/services/cadastro_futuro.py:70-97`. |
+
+### 1.5. Crons e comandos regeneradores
+
+| Entrada | Fronteira e ordem |
+|---|---|
+| `gerar_celulas` | Atomic da frota → `_regenerar_hoje_existentes` por C → E/C condicionais → `gerar_celulas_periodo`. Pode adquirir E2 antes de E1. `app/ponto/management/commands/gerar_celulas.py:303-325,337-353`, `app/ponto/portas/celula.py:286-298,1465-1545`. |
+| `lavrar_foto_folgas` | Uma transação por V/mês, pela fotografia aditiva. Já ordenado. `app/escala/management/commands/lavrar_foto_folgas.py:163-167`, `app/escala/folgas.py:262-285`. |
+| `marcar_abandono_provisorio` | Atomic do command, todas E por PK antes do laço C. Par de ciclo próprio [nao verificado]. `app/ponto/management/commands/marcar_abandono_provisorio.py:22-23,41-79,104-112`. |
+| `termometro_regua` | Grava régua e fotografia da lista, sem regeneração nesse percurso. `app/escala/management/commands/termometro_regua.py:35-48,92-95`, `app/escala/regua_defesa.py:728-765`, `app/escala/services/regua_na_lista.py:42-54`. |
+
+Os crons de fotografia e geração são de frota, às 05:47 e 05:50, com dependência declarada. `app/config/crons.py:466-467,2024-2033`.
+
+Outras entradas localizadas:
+
+- `materializar_passivo_validado` → atomic por pessoa/competência → C e fio → plantio → `regenerar_em_exportada`. Pode pedir E depois de C. `app/chamados/management/commands/materializar_passivo_validado.py:67-84`, `app/chamados/services/passivo_validado.py:431-449,541-551`, `app/ponto/portas/regen_exportada.py:271-287`.
+- `curar_residuo_bug115` e Resolver chamam `gerar_celulas_periodo`. O primeiro é avulso, o segundo pertence à fatia 1. `app/ponto/management/commands/curar_residuo_bug115.py:133-146`, `app/ponto/services/veredito_celula.py:514-522,634-637`.
+- `aplicar_col900` opera por dia. `diff_col900` usa atomic de ensaio com rollback envolvendo várias empresas. `app/ponto/management/commands/aplicar_col900.py:173-203,227-241`, `app/ponto/management/commands/diff_col900.py:59-79`, `app/ponto/services/diff_frota.py:72-96`.
+
+## 2. JA FAZ — retirar da construção
+
+| Raiz ou ramo | Prova da ordem |
+|---|---|
+| Plano de folgas, individual e lote | E → C → V → F/D. `app/escala/views_plano_folgas.py:115-124,134-252`. |
+| Cron de fotografia aditiva | E → C → V, com releitura da empresa e divergência. `app/escala/folgas.py:262-306`, `app/escala/management/commands/lavrar_foto_folgas.py:163-167`. |
+| Troca individual de calendário, humana | E → C → V, com releitura. `app/colaboradores/views.py:261-262`, `app/colaboradores/services/vinculo.py:489-525`. |
+| Declaração avulsa autônoma | E → C antes da folga. `app/ponto/services/declarar_dia.py:203-221`. |
+| Restauração exata do previsto | E → C → fechamento mensal. `app/ponto/portas/regen_exportada.py:146-159`. |
+
+A ordem do Plano está demonstrada. A certificação integral da corrida de mudança de titularidade permanece [nao verificado]. `app/escala/views_plano_folgas.py:115-124`.
+
+## 3. CICLO REAL — pares demonstráveis pelo código
+
+São contraexemplos estruturais com estados iniciais a montar no RED. A execução concorrente e a ocorrência em produção estão [nao verificado].
+
+| Raiz A | Porta B que fecha o ciclo | Condição do contraexemplo |
+|---|---|---|
+| **C1. Executor de vínculo, encerramento, fotografia comum, calendário aplicado em lote e marca de feriado**. V → pede E/C. | Plano ou troca humana de calendário. E → C → pede V. | Mesmo vínculo com regeneração de passado/hoje e cobrança viva. `app/colaboradores/services/vinculo.py:198-367,933-937,959-1018`, `app/escala/folgas.py:262-356,479-487`, `app/escala/views.py:642-655`, `app/ponto/portas/celula.py:286-298`, `app/escala/views_plano_folgas.py:115-124`. |
+| **C2. Recusa do aceite**. V → D → pede C. | Plano. E → C → pede V. | Snapshot e confirmação concorrentes da mesma pessoa. `app/chamados/services/acoes_chamado.py:144-157`, `app/colaboradores/services/vinculo.py:1116-1137`, `app/escala/views_plano_folgas.py:115-124`. |
+| **C3. Template histórico, cron de células, lote de calendário e município**. E2 → C correspondente → pede E1. | Plano em lote. E1 → pede E2. | Duas empresas, com ordem de aquisição do primeiro laço inversa à dos PKs de E. `app/escala/services/cadastro_tipo.py:342-359`, `app/ponto/management/commands/gerar_celulas.py:316-325,345-352`, `app/escala/views.py:642-655`, `app/colaboradores/services/vinculo.py:1052-1061`, `app/escala/views_plano_folgas.py:119-124`. |
+| **C4. Feriado e propagação futura de template**. D2 → pede D1. | Plano em lote. D1 → pede D2. | Ordenar as duas pessoas inversamente pela chave usada no lote futuro e pelo PK de V do Plano. Independe de cobrança futura. `app/ponto/services/cadastro_futuro.py:53-67,82-96`, `app/escala/models.py:1147-1150,1991-1995`, `app/escala/services/cadastro_tipo.py:362-384`, `app/escala/views_plano_folgas.py:214-252`, `app/escala/folgas.py:595-598`. |
+| **C5. Edição de calendário**. V novo → D futuras → pede V antigo. | Fechamento/reabertura de V antigo. V antigo → pede D futura. | Dois vínculos da mesma pessoa e do mesmo calendário. A sincronização trava todas as D alcançadas antes de filtrar cobertura. `app/escala/folgas.py:828-851`, `app/escala/models.py:1147-1150`, `app/colaboradores/services/vinculo.py:731-756,820-844`. |
+| **C6. Desfazimento ESCALA-AUTO**. V antigo → pede V novo por PK. | Edição de calendário. V novo → pede V antigo pela data de início. | O ajuste herdou o calendário. `app/colaboradores/services/vinculo.py:1211-1218,1231-1238`, `app/escala/folgas.py:828-848`, `app/escala/models.py:1147-1150`. |
+| **C7. Reparentamento**. Atualiza F → pede E durante relavra. | Plano. E → C → V → pede a linha/chave única de F. | Folga migrada para o destino onde o Plano tenta materializar a mesma data. `app/escala/folgas.py:741-753,480-487,548-562`, `app/escala/models.py:1761`, `app/escala/views_plano_folgas.py:115-124`. |
+| **C8. Passivo validado**. C → fio → regeneração → pede E. | Plano. E → pede C. | Par exportado com regeneração que alcança cobrança viva. `app/chamados/services/passivo_validado.py:431-449,547-551`, `app/chamados/services/materializacao.py:2421-2428`, `app/ponto/portas/regen_exportada.py:271-287`, `app/ponto/portas/celula.py:286-298`. |
+
+O C5 também alcança o fechamento efetuado pelo ESCALA-AUTO e pelo desligamento. Este último já adquire C antes de V, de modo que a serialização por C na edição do calendário elimina esse par com o desligamento. `app/colaboradores/services/vinculo.py:946-956,1209-1218`, `app/colaboradores/services/desligamento.py:156-183,230-232`.
+
+Há um segundo contraexemplo para a edição de calendário. V travado com `FOR UPDATE` → D, contra `editar_dia` que trava D e altera sua FK para V. Exige D inicialmente com outra geradora ou sem geradora. A confirmação desta corrida FK no banco está [nao verificado]. `app/escala/folgas.py:848-851`, `app/ponto/portas/celula.py:780,794-801`, `app/escala/models.py:1850-1854`.
+
+### Saldo
+
+- **Transferência de empresa, B2.** A ordem incompleta existe, mas não encontrei aquisição de E posterior a C que feche o ciclo. O signal examinado usa `on_commit`. A trava de E é `NO KEY UPDATE`, compatível com a referência FK. Continua a dívida de titularidade e releitura. `app/colaboradores/services/colaborador.py:72-91,152-162`, `app/chamados/signals.py:302-314`, `app/folha/export.py:614-615`, `app/colaboradores/models.py:321`.
+- **Abandono, B5.** Falta certificar a releitura integral do universo. Par de ciclo próprio [nao verificado]. `app/ponto/management/commands/marcar_abandono_provisorio.py:41-112`.
+- **Correção retroativa avulsa.** Dívida de atomicidade do ato inteiro. Retenção simultânea de V seguida de aquisição reversa durante todo o command [nao verificado]. `app/colaboradores/management/commands/corrigir_escala_retroativa.py:164-245`.
+- **Absorção isolada, régua e criação de calendário.** Par demonstrado [nao verificado]. `app/colaboradores/services/vinculo.py:847-913,1149-1182`, `app/escala/folgas.py:903-920`.
+- **Comandos avulsos e instrumentos de DIFF.** `diff_col900` admite inversão multiempresa no ensaio. Sua concorrência efetiva com escritores de produção está [nao verificado]. `app/ponto/mana
+
+[truncado em 20000 de 32939 caracteres]
 
 ## 23/12 04:55 · sessao 48c2d0f13736 · ORDEM-CADASTRO-CELULA · construtor · origem=Code
 
@@ -1311,128 +1448,4 @@ A causa H fica bloqueada pela identidade mutável usada na decisão de cobrança
 
 Revisão entregue em texto, somente leitura.
 
-## 23/12 04:21 · sessao f8ad779a71d9 · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 4 | proximo: DIFF das comps 10, 11 e 12 na sombra e opus final | onde: app/ponto/services/cartorio.py:1439
-
-## 1. A regra e a bateria
-
-| Caso | Piso pela regra | Conferência |
-|---|---|---|
-| G1. Diurno | D | Correto. `app/ponto/tests/test_pisos_adesao_f5.py:137` |
-| G2. Noturno, entrada após meia-noite | D, dia do turno | Correto. `app/docs/LEIS.md:119`, `app/ponto/tests/test_pisos_adesao_f5.py:142` |
-| G3. Entrada aberta | D, mesmo sem saída | Correto. `app/ponto/tests/test_pisos_adesao_f5.py:156` |
-| G4. Saída sem entrada | D, quando reclamada pelo turno de D | Correto. `app/ponto/tests/test_pisos_adesao_f5.py:166` |
-| G5. Primeira retratada | Dia da primeira viva, D+2 | Correto. `app/docs/LEIS.md:76`, `app/ponto/tests/test_pisos_adesao_f5.py:172` |
-| G6. Ninguém bateu | Ausente, inclusive se todas foram retratadas | Correto. `app/ponto/tests/test_pisos_adesao_f5.py:179` |
-| G7. Primeira marca sem reclamante, seguida de par da véspera | D+1 | Correto. `app/docs/CORTES.md:446`, `app/ponto/tests/test_pisos_adesao_f5.py:443` |
-| G8. Virada da competência | 20/12, competência 12 | Correto. `app/docs/LEIS.md:125`, `app/ponto/tests/test_pisos_adesao_f5.py:200` |
-| G9. Primeira marca após meia-noite junto à troca de vínculo | D, se reclamada pelo vínculo anterior | Caso combinado sem prova específica. [nao verificado] |
-| G10. Troca de vínculo, pares 22–02 e 06–11 | D, com jornadas separadas | Correto. `app/docs/LEIS.md:155`, `app/ponto/tests/test_pisos_adesao_f5.py:210` |
-| G11. Marca sem turno reclamante | Dia local da marca publicado pelo juiz | Correto. `app/ponto/tests/test_pisos_adesao_f5.py:230` |
-| G12. Falha técnica | Exceção propagada pela porta de julgamento | Correto dentro do cartório. `app/ponto/tests/test_pisos_adesao_f5.py:237` |
-| G13. Primeira marca fora da janela | Dia histórico da primeira marca | Correto. `app/ponto/tests/test_pisos_adesao_f5.py:248` |
-| G14. Trabalho anterior à adesão | Pré-adoção | Correto. `app/ponto/tests/test_pisos_adesao_f5.py:254` |
-
-## 2. Ordem do mapa
-
-**Confirmada para a chamada de G.**
-
-- A consulta histórica ordena por `colaborador_id, timestamp, pk`. `app/ponto/turnos.py:3176`
-- O mapa nasce nessa ordem. O juiz substitui valores de chaves existentes, preservando sua posição. `app/ponto/turnos.py:3201,3119-3128`
-- Reapresentação, evento, recorte e teto possuem argumentos próprios. G usa a chamada integral, sem esses argumentos. `app/ponto/turnos.py:3173-3197,3241-3247`, `app/ponto/services/cartorio.py:1439`
-
-O piso seleciona corretamente a primeira PK apurável, inclusive quando seu dia é maior que o menor dia do mapa. `app/ponto/tests/test_pisos_adesao_f5.py:449-452`
-
-## 3. Fonte única e leitores remanescentes
-
-Cartório, supra-juiz e emissor retroativo usam `dia_das_batidas(c, None, None)` e o primeiro valor. O reconciliador da grade consome o mesmo carregador histórico em lote. `app/ponto/services/cartorio.py:1439-1440`, `app/ponto/management/commands/supra_juiz.py:110-115`, `app/ponto/management/commands/emitir_furo_retroativo.py:60-65`, `app/ponto/management/commands/reconciliar_grade.py:104-107`
-
-O censo por AST e texto encontrou os quatro fornecimentos produtivos de `em_operacao_desde`. `app/ponto/services/cartorio.py:1517,1752`, `app/ponto/management/commands/supra_juiz.py:197`, `app/ponto/management/commands/emitir_furo_retroativo.py:110`
-
-A antiga `data_de_adesao` conserva a data civil. Nenhum chamador produtivo identificado, inclusive mediante importação com apelido. Sua retirada pertence à E. `app/ponto/services/adesao.py:31-45`, `app/docs/CORTES.md:1200`
-
-## 4. Segundo leitor de pré-adoção e retenção
-
-**FILA 1 — estoque, relavratura e retenção.**
-
-Antecipar o piso de P para D pode acender `PREVISTO_COM_DIA_INDEFINIDO` nos dias entre D inclusive e P exclusive, havendo célula de trabalho sem vínculo válido, previsto zero, dia passado, ausência de cobrança viva e ausência de cobertura integral. `app/ponto/supra_juiz.py:243-247,344,535-537`
-
-O produtor real é o cartório, que carrega o cadastro e fornece o piso ao classificador. O protesto pode produzir veredito `indefinida` e motivo `espelho_indefinida` na retenção. `app/ponto/services/cartorio.py:1343-1346,1752`, `app/escala/models.py:1773,1927`, `app/folha/export.py:1418-1425,1478-1482`
-
-O controle novo demonstra a mudança do classificador. Ele usa insumos sintéticos. O dado fornecido informa zero divergências de piso nas comps 11 e 12, em 601 pessoas. Colaborador real atingido pelo segundo ramo, mudança de retenção e estado efetivo do gravado [nao verificado]. `app/ponto/tests/test_pisos_adesao_f5.py:263-270`
-
-## 5. Impressão e competência exportada
-
-A FILA 1 possui produtor concreto. A impressão permanece igual quando somente o piso muda. Uma célula anteriormente julgada pode ser pulada antes da classificação. `app/ponto/services/cartorio.py:504-519,1657-1668,1682-1685`
-
-A relavratura forçada existe no `processar_cartorio` e no comando de relavratura da janela. A passagem ordinária depende da mudança dos insumos impressos. `app/ponto/management/commands/processar_cartorio.py:69-71`, `app/ponto/management/commands/celula_veredito_velho.py:172-173`
-
-**A proteção de exportada merece conferência no DIFF.** O cartório protege especificamente células fora do vínculo em competência fechada e atas sem par em competência entregue. Uma célula ordinária pode alcançar a lavratura existente. `app/ponto/services/cartorio.py:1313-1330,1637,1677-1685,2209-2239`
-
-O fechamento mensal possui a guarda da 09/2026, com recusa das empresas efetivamente guardadas. Alteração financeira exportada atribuível a G [nao verificado]. `app/ponto/services/fechamento.py:39-53,862-864,1120-1145`
-
-## 6. Custo
-
-**FILA 2 — custo histórico fora dos cenários medidos.**
-
-A leitura ocorre uma vez por passada do corpo. Existem até três passadas produtivas por julgamento, multiplicando a carga histórica. `app/ponto/services/cartorio.py:1130,1165,1222,1439`
-
-- Cron diário, por colaborador com células passadas. `app/config/crons.py:671`, `app/ponto/management/commands/processar_cartorio.py:51-71`
-- Vigia a cada dez minutos, por célula candidata. `app/config/crons.py:402`, `app/ponto/services/vigia_de_hora.py:183`
-- Evento de batida, por dia afetado. `app/ponto/signals.py:113-114,168-171`
-
-A carga pode acrescentar a consulta complementar de vínculos geradores. `app/escala/alimentacao.py:150-162`
-
-O teto 225 está justificado na linha autorizada, com medição declarada de 223 → 225. Os selos passaram conforme x_5. Custo de tempo, memória e consultas dos lotes e cron [nao verificado]. `app/ponto/tests/test_selo_chokepoint_escrita.py:291,531-534`
-
-## 7. Falha do juiz
-
-**FILA 3 — alcance da prova de falha.**
-
-No lote diário, o cartório adquire as travas, relê as células e consulta os insumos antes da nova leitura histórica. A primeira lavratura sucede essa leitura. A exceção aciona a saída da transação com rollback. `app/ponto/services/cartorio.py:1086-1130,1300-1440,1258-1285,1540`
-
-Na porta unitária, o contexto transacional envolve o julgamento e a publicação da precedência. `app/ponto/services/cartorio.py:2509-2532`
-
-No evento completo de batida, entretanto:
-
-- A própria batida já foi criada. `app/ponto/registro_batida.py:223-229`
-- O signal do núcleo pode ter materializado turnos. `app/ponto/signals.py:19-48`, `app/ponto/nucleo.py:61-70`
-- A falha do cartório é registrada pela fronteira best-effort. `app/ponto/signals.py:97-114`, `app/core/observ.py:86-91`
-
-Essa fronteira é anterior à cura e está expressamente amparada pela L-030. O G12 prova a falha sem lavratura na porta unitária. Falha injetada numa segunda passada ou num segundo dia do mesmo evento, com conferência de todo o gravado, [nao verificado]. `app/docs/LEIS.md:78`, `app/ponto/tests/test_selo_engolir_conta.py:78-85`, `app/ponto/tests/test_pisos_adesao_f5.py:237-246`
-
-## 8. Dublês, catracas e certificação
-
-**FILA 4 — lacunas da certificação.**
-
-Nenhuma asserção removida foi identificada em x_1. Os dublês passam a representar a nova resposta do juiz. `app/chamados/tests/test_o66_classe_c_memoria.py:110`, `app/ponto/tests/test_ausencia_ata_dispensa.py:149`
-
-A catraca civil perdeu somente o J curado. A catraca B1 baixou de 2 para 1 e conserva a igualdade estrita. `app/ponto/tests/test_contract_no_batida_date.py:319,429-435`, `app/core/tests/test_medida_turno_do_par.py:296,551-557`
-
-Os seis mutantes de x_5 possuem falhas comportamentais específicas, ainda que alguns também tenham falhas de importação ou de teto. Suas provas correspondem às asserções de G2–G8, G12, G13 e G7. `app/ponto/tests/test_pisos_adesao_f5.py:142-208,237-252,449-452`
-
-Lacunas:
-
-- G9 combinado, alteração da primeira marca durante a leitura e falha em passadas posteriores [nao verificado].
-- Relavratura ordinária com impressão antiga e mudança efetiva de retenção [nao verificado].
-- A inteira de x_5 rodou em `924aa2aa5`, com dois vermelhos posteriormente curados pelos recortes G2 e G3. Inteira executada no hash final [nao verificado].
-
-## 9. Classes de reprovação
-
-| Classe | Veredito |
-|---|---|
-| Segundo juiz | Nenhum introduzido. `app/ponto/services/cartorio.py:1438-1440` |
-| Segundo escritor | Lavratura existente. `app/ponto/services/cartorio.py:2209,2238` |
-| Relógio | Nenhuma leitura nova de relógio no piso. `app/ponto/services/cartorio.py:1439` |
-| Derivação paralela | Eliminada no sítio de G. `app/ponto/services/cartorio.py:1439-1440` |
-| Selo sem mordida | M1–M6 apresentam falhas específicas em x_5. `app/ponto/tests/test_pisos_adesao_f5.py:142-270,443-452` |
-| Fallback | Histórico vazio tratado pelo mapa. `app/ponto/services/cartorio.py:1440` |
-| Except que engula | Nenhum novo no diff. Fronteira preexistente registrada na FILA 3. `app/ponto/signals.py:102` |
-| Campo com dois significados | Piso permanece dia de adesão publicado pelo juiz. `app/ponto/services/cartorio.py:1440,1752` |
-
-**Conclusão:** a troca da fonte está correta. As quatro filas tratam do alcance da relavratura, custo histórico, prova de falha e cobertura da certificação. Nenhum defeito novo bloqueante demonstrado pelo código e pelo dado fornecido. `app/ponto/services/cartorio.py:1438-1440`
-
-Identidade Git da cópia [nao verificado]. Nenhum arquivo criado, editado ou apagado. Uma janela de leitura excedeu o limite solicitado em `app/ponto/services/cartorio.py:1290-1442`.
-
-_6648 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6649 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
