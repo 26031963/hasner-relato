@@ -634,6 +634,7 @@ Estavam no indice como vigentes e alguma clausula nao tem efeito. Gerada do ESTA
 - `CANARIO-DUAS-BATERIAS-2212-2355` (corte de 22/12, obra SELOS-LENTOS-CENSO-300: so medida, duas baterias de selos de host juntas em copias da main, 3 rodadas; so para elas nao valem o item (5) do UMA-BATERIA-2112-0930 nem a frase "na bateria de host nada larga na VM" do PARALELO-ABRE-NO-COMBOIO-2112-2020; nao vale como bateria de obra; sem lei nova)
 - `DIA-CAUSA-D-ULTIMA-VOLTA-2312-0020` (corte de 23/12, obra DIA-DA-BATIDA-JUIZ-UNICO: uma ultima volta da causa D para os 3 bloqueios do verificador; excecao ao teto de 1 volta do DIA-POR-CAUSA-V3-2212-1300 so para ela; motor fora; sem lei nova)
 - `TRES-RESPOSTAS-2312-0025` (corte de 23/12: ultima volta do passo 10 da TELA-DO-COLAB-NAVEGADOR-V2, excecao ao teto de 2 voltas so para ela; PREVIEW-REOFERECE-RECUSADA encerra sem construir; O50-CELULA-APOS-DESLIGAMENTO fecha com lista ao DP; sem lei nova)
+- `CODEX-COM-BATERIA-2312-0040` (corte de 23/12, conduta, obra SELOS-LENTOS-CENSO-300: com o pouso_dois no ar o Codex nao espera bateria de host; a 1a rodada divide a VM e a que cair roda de novo uma vez pela REGRA DO TETO DE HOST inteira; emenda pontos do TXT-ECONOMIA-PRODUTO-V2-2112-1858, UMA-BATERIA-2112-0930, PARALELO-ABRE-NO-COMBOIO-2112-2020, FATIA-B-CONSTROI-JA-2212-2140 e CANARIO-DUAS-BATERIAS-2212-2355; nada muda em bin/, selo, teto ou trava; sem lei nova)
 
 ## CORTES que viraram lei
 
