@@ -1,7 +1,48 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 07:32** · publicado em **23/12/2026 07:33** (UTC-3)
+> Ultima resposta processada: **23/12/2026 07:34** · publicado em **23/12/2026 07:34** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 07:34 · sessao b1d977c16f6c · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+RESUMO: vermelho | proximo: resolver D-5 | onde: app/ponto/services/cxr_na_lista.py:84
+
+### D-5 — condição de parada
+
+O recorte elimina publicações históricas sem dia exigidas pelo brief.
+
+- O motor pode publicar `dia=None` quando a entrada não consta do mapa do juiz. `app/ponto/motor_calculo_v2.py:2385`
+- A janela menor impede a apuração dos períodos anteriores, antes mesmo de calcular sua pontualidade. `app/ponto/motor_calculo_v2.py:2848`
+- A lavra atual conserva itens sem dia, inclusive na contagem. O selo exige essa publicação. `app/ponto/services/cxr_na_lista.py:84-110,127` e `app/ponto/tests/test_cxr_tela_le_o_motor.py:208-218`
+
+Preservar as folgas e os vínculos é insuficiente para recuperar essa publicação histórica. A existência de ocorrências concretas na frota está [nao verificado].
+
+O contador `fora_da_competencia` pode diminuir, conforme esperado. `app/ponto/services/cxr_na_lista.py:95-97`
+
+### D-3 — alimentação
+
+- **Vínculos e folgas.** Exigem a carga histórica, inclusive as células que nomeiam vínculos geradores. `app/ponto/services/espelho.py:1108-1131,1223-1253`
+- **Células.** Podem afetar a atribuição na borda pela alimentação da geometria. `app/ponto/services/fechamento.py:355-389`
+- **Ausências e feriados.** A cobertura é resolvida por data. `app/ponto/turnos.py:2872-2926` e `app/core/feriados.py:135-169`
+- **Contexto da folga trabalhada.** Associado ao período e ao motor da respectiva fatia. `app/ponto/services/fechamento.py:425-426`
+
+Equivalência integral [nao verificado].
+
+### D-4 — régua CCT
+
+Nenhuma dependência direta dos parâmetros convencionais foi encontrada nos campos-alvo. Os minutos trabalhados são registrados antes da conversão noturna. `app/core/regua_cct.py:459-478` e `app/ponto/motor_calculo_v2.py:3231-3239,3691-3696`
+
+Resultado executado [nao verificado].
+
+### Encerramento
+
+**LEI-AKITA** — juízes novos=0, padrão=Single Source of Truth. `app/ponto/services/cxr_na_lista.py:8-20`
+
+Quem mais lê — espelho admin, app, PDF, folha e relavra individual. `app/ponto/views.py:164`, `app/api/views.py:1314`, `app/relatorios/pdf_espelho.py:240`, `app/folha/porta_export.py:545`, `app/ponto/services/he_pendente_lavrado.py:300`
+
+Construção interrompida pelo portão D-5. Cópia limpa conforme `git status --short`.
+
+Pendentes cura, REDs, controles, patches dos sete mutantes, suíte, censo, igualdade da frota e verificação final [nao verificado]. [nao verificado]
 
 ## 23/12 07:32 · sessao e97642c0c7af · ORDEM-CADASTRO-CELULA · leitura · origem=Code
 
@@ -2151,15 +2192,4 @@ A seleção do vínculo respeita a geradora e sua vigência, inclusive vínculos
 
 A assinatura cadastral permite a classificação solicitada. A atribuição causal ao teto depende também de turno único fechado, pausa efetivamente batida e descontada e demais guardas do motor. `app/ponto/motor_calculo_v2.py:1163-1182`. Essa confirmação causal fica [nao verificado].
 
-## 23/12 06:55 · sessao 3aed5dfb43ad · - · - · origem=Ronald (tmux)
-
-- **DecisaoHE** — filtrar por `colaborador_id`, `data` e pelos carimbos `decidida_em`, `atualizada_em` ou `revogada_em` posteriores à foto. Usar `objects` para incluir revogadas. `app/ponto/models.py:1301-1319,1352-1400`.
-- **Batida** — verificar `criado_em`, `retratada_em`, `aprovada_em` e `sincronizado_em`. `app/ponto/models.py:27-84`. Associar ao dia do turno pelo leitor `ponto.turnos.julgar_evento_da_batida`, incluindo a reapresentação de retratadas. `app/ponto/turnos.py:3260-3290`.
-- **Ausencia** — verificar `criado_em`, `atualizado_em`, `aprovada_em`, inclusive rejeitadas. Determinar cobertura do dia por `dias_da_ausencia(tipo, data, data_fim, dia, dia)`, contemplando afastamentos em aberto. `app/ponto/models.py:748-767,813-829`, `app/ponto/turnos.py:2927-2943`.
-- **Edição de célula** — `escala.models.CelulaDia`, por `colaborador_id`, `data` e `editada_em`. `app/escala/models.py:1793,1841-1896`.
-
-O cartório possui `houve_fato_novo`, mas responde apenas booleano e considera uma janela mais ampla de batidas. `app/ponto/services/cartorio.py:387-425`.
-
-Exclusões físicas, intervalos anteriores de ausências editadas e atribuição histórica exata de batidas após múltiplas alterações ficam [nao verificado] pelo conjunto da foto e registros atuais.
-
-_6714 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6715 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

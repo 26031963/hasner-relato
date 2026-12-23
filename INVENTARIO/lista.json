@@ -1,6 +1,6 @@
 {
-  "deploy": "2026-12-23 04:31:11.539916 452cb1e372ca95d2d6e3b3addad092ec20423bee 0",
-  "hora": "2026-12-23T04:35:01-03:00",
+  "deploy": "2026-12-23 07:30:39.458000 09db29cfa5cd206ecd95563a9f9f36fa02e50924 0",
+  "hora": "2026-12-23T07:35:25-03:00",
   "casos": [
     {
       "classe": "CMP-01",
@@ -513,7 +513,7 @@
       "classe": "AUS-02",
       "família": "ausencia_ferias",
       "frente": "espelho",
-      "nascente": "app/ponto/services/dia_pago.py:399",
+      "nascente": "app/ponto/services/dia_pago.py:386",
       "caso em": "app/ponto/tests/test_inventario_ausencia.py:53",
       "teste": "ponto.tests.test_inventario_ausencia.InventarioAusenciaTest.test_AUS_02_atestado_de_dia_previsto",
       "dono": "[nao verificado]",
@@ -539,7 +539,7 @@
       "classe": "AUS-04",
       "família": "ausencia_ferias",
       "frente": "espelho",
-      "nascente": "app/ponto/services/dia_pago.py:160",
+      "nascente": "app/ponto/services/dia_pago.py:147",
       "caso em": "app/ponto/tests/test_inventario_ausencia.py:90",
       "teste": "ponto.tests.test_inventario_ausencia.InventarioAusenciaTest.test_AUS_04_atraso_sem_falta_integral",
       "dono": "[nao verificado]",
@@ -617,7 +617,7 @@
       "classe": "AUS-10",
       "família": "ausencia_ferias",
       "frente": "espelho",
-      "nascente": "app/ponto/services/dia_pago.py:399",
+      "nascente": "app/ponto/services/dia_pago.py:386",
       "caso em": "app/ponto/tests/test_inventario_ausencia.py:229",
       "teste": "ponto.tests.test_inventario_ausencia.InventarioAusenciaTest.test_AUS_10_licenca_casamento_tres_dias",
       "dono": "[nao verificado]",
