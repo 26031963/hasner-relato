@@ -1,7 +1,182 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 23:05** · publicado em **22/12/2026 23:05** (UTC-3)
+> Ultima resposta processada: **22/12/2026 23:06** · publicado em **22/12/2026 23:07** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 23:06 · sessao 77400c5e5601 · ESMERIL-DA-FABRICA · leitura · origem=Code
+
+RESUMO: achado | perguntas de lei 0 | casos vermelhos 34 | proximo: construtor em copia da a16c com E1 curado, volta e verificador verdes | onde: bin/codex_pergunta.sh:860
+
+# ESMERIL-DA-FABRICA — Dossiê e contrato da fatia b
+
+## A. MAPA CURTO
+
+A fatia b fecha duas lacunas do registro do job.
+
+| Peça | Existe na cópia | Falta na fatia b |
+|---|---|---|
+| Registro durável | Reserva exclusiva, declaração, identidade do processo, transições e veredito terminal. `bin/registro_job.py:259-351` | Consulta pública validada e recuperação apropriada ao job cuja execução observada é o próprio lançador. |
+| Wrapper | Motivos, RC do executor, RC entregue, trilhas e projeção da vaga. `bin/codex_pergunta.sh:522-607,856-892,1152-1269` | Registro próprio de todas as tentativas dos cinco papéis, inclusive recusas anteriores à admissão. |
+| Prova de espera | O Stop procura um wrapper vivo por `/proc`, argv e ambiente. `bin/hook_stop_fila1.py:867-922` | Ler o registro e comprovar a vida da identidade declarada. |
+| Medida | Contagem por tipo, causa e cobertura. `bin/registro_job.py:707-809` | Fechar a unidade de contagem das chamadas Codex e seus vínculos. |
+
+**Confirmação de x_3.** O orquestrador precisa da fatia b. `executa` sozinho pode entregar dois registros com RC 75 e `decisao=retorno`, embora uma chamada tenha sido recusada por `SEM_VAGA` e outra tenha terminado por `LIMITE`. `bin/registro_job.py:402-406,692-700`, `bin/codex_pergunta.sh:762,1223-1232`.
+
+**O que mudou em relação a x_4.**
+
+- Já existem `id_pai`, `boot`, `starttime`, `pgid`, escritor exclusivo e validação de término. `bin/registro_job.py:102-142,259-351`.
+- A recuperação já existe, porém exclui registros externos em execução e exige prova sobre o grupo para os demais. `bin/registro_job.py:353-383`.
+- O núcleo já separa `decisao`, `veredito` e `evidencia`. A fatia b pode aproveitar esses campos. `bin/registro_job.py:312-332`.
+- A escolha de `_prova_censo` permanece correta. O universo dessa pergunta corresponde aos papéis leitura e censo. `bin/hook_stop_fila1.py:863-922`.
+- O E1 continua presente na abertura adiada tardia. A pasta pode desaparecer antes de o descendente escrever seu primeiro fato. `bin/registro_job.py:447-462,559-561`.
+
+A ordem autorizada é a16c, fatia b, orquestrador. O início antecipado da construção da b e as condições do seu pouso vêm de `x_1_aval.txt:3-9`. O quadro antigo já identifica a b como etapa 2. `app/docs/CORTES.md:756,762-765,786`.
+
+O hash Git efetivo, a situação das baterias, os pousos em produção e a cura posterior do E1 estão [nao verificado]. A cópia fornecida não disponibiliza metadados Git. Nenhum teste foi executado. Na exploração delegada, duas janelas excederam o limite solicitado, em `bin/registro_job.py:1-145,253-425`.
+
+## B. SAÍDAS DO WRAPPER
+
+Convenções da tabela:
+
+- **C** representa o papel construtor.
+- **L4** representa leitura, censo, verificador e sonda.
+- **Bruto** é o RC observado do executor Codex. `∅` significa que esse RC não existe ou não foi observado.
+- **Motivo** é o literal usado pelo wrapper hoje. Nos L4, o décimo campo da linha `fim` é ausente e normalmente inexiste `CODEX_RESULTADO`. `bin/codex_pergunta.sh:531-535,856-859,873,889`.
+- Os RCs abaixo correspondem ao ramo de saída. O trap posterior pode alterá-los conforme as últimas linhas da tabela.
+
+### Tabela fechada dos caminhos explícitos
+
+| Papel | Saída ou condição | Arquivo e linha | Bruto | Entregue | Motivo hoje | Momento |
+|---|---|---|---:|---:|---|---|
+| Todos | Falta argumento de `--sonda`, `--anexo`, `--construtor`, `--encadeia` | `bin/codex_pergunta.sh:118-121` | ∅ | 2 | nenhum | Antes de validar obra/papel |
+| Todos | Quantidade de argumentos inválida | `bin/codex_pergunta.sh:125` | ∅ | 2 | nenhum, stderr `uso:` | Antes da validação |
+| Todos | Pergunta ilegível ou caminho irresolúvel | `bin/codex_pergunta.sh:127,130` | ∅ | 2 | nenhum, `pergunta ilegivel` ou `pergunta sem caminho resolvido` | Antes da validação |
+| Todos | Repo vivo ilegível | `bin/codex_pergunta.sh:134` | ∅ | 2 | nenhum, `repo vivo ilegivel` | Antes da validação |
+| Todos | Resposta com nome reservado das vagas e pausas | `bin/codex_pergunta.sh:141-142` | ∅ | 2 | nenhum, `resposta com nome reservado` | Antes da validação |
+| Todos | Hash inválido | `bin/codex_pergunta.sh:143` | ∅ | 2 | nenhum, `hash invalido` | Antes da validação |
+| Todos | Obra ausente ou papel inválido | `bin/codex_pergunta.sh:145-148` | ∅ | 2 | nenhum, `CODEX_OBRA obrigatoria` ou `CODEX_PAPEL obrigatorio` | Na validação |
+| Todos | `--encadeia` incompatível com papel ou flag | `bin/codex_pergunta.sh:150` | ∅ | 2 | nenhum | Antes da vaga |
+| Todos | Papel sem teto ou timeout inválido | `bin/codex_pergunta.sh:162-164` | ∅ | 2 | nenhum. Papel sem teto é ramo defensivo após a validação | Antes da vaga |
+| Todos | Sonda/anexo ilegível ou irresolúvel | `bin/codex_pergunta.sh:166-169` | ∅ | 2 | nenhum | Antes da vaga |
+| Todos | Saída reservada ao opus final ou fronteira indeterminada | `bin/codex_pergunta.sh:191` | ∅ | 2 | nenhum | Antes da vaga |
+| L4 | Raiz de logs, LOGD, resposta, diretório, symlink ou nome recusado | `bin/codex_pergunta.sh:232-257` | ∅ | 2 | `PRE_CHECK` internamente, stderr `<papel>: ... (rc 2; Codex nao chamado)`, nenhum marcador | Antes das travas |
+| C e L4 com flag construtor indevida | Combinação papel/flag inválida, sonda no construtor, obra inválida | `bin/codex_pergunta.sh:541-611` | ∅ | 2 | `PRE_CHECK` | Antes da vaga |
+| C | Topologia, configuração de N, universo ou prazo da meta inválidos | `bin/codex_pergunta.sh:612-624` | ∅ | 2 | `PRE_CHECK` | Antes da vaga |
+| C | Pausa já presente | `bin/codex_pergunta.sh:626` | ∅ | 75 | `PAUSADO` | Antes da vaga |
+| C | Fronteira das saídas ou declaração de cadeia recusada | `bin/codex_pergunta.sh:628-644` | ∅ | 2 | `PRE_CHECK` | Antes da vaga |
+| C | WT inválida, identidade Git divergente, CENSO recusado | `bin/codex_pergunta.sh:700-729` | ∅ | 2 | `PRE_CHECK` | Antes da vaga |
+| C | Provisionamento, symlink, abertura de meta ou geração de pausa inválidos | `bin/codex_pergunta.sh:735-744,750` | ∅ | 2 | `PRE_CHECK` | Antes da vaga |
+| C | Meta ocupada até o prazo | `bin/codex_pergunta.sh:747` | ∅ | 75 | `META_OCUPADA`, ou `PAUSADO` quando a pausa vence | Antes da vaga |
+| C | Pausa após esperar a meta | `bin/codex_pergunta.sh:749` | ∅ | 75 | `PAUSADO` | Antes da vaga |
+| C | Titular não nasce, não responde ou devolve resposta ilegível | `bin/codex_pergunta.sh:754-768` | ∅ | 2 | `PRE_CHECK` | Admissão, antes da vaga comprovada |
+| C | WT já admitida | `bin/codex_pergunta.sh:761` | ∅ | 2 | `MESMA_WT` | Admissão |
+| C | Vagas ocupadas | `bin/codex_pergunta.sh:762` | ∅ | 75 | `SEM_VAGA` | Antes da vaga |
+| C | N+1 excede N | `bin/codex_pergunta.sh:770` | ∅ | 75 | `SEM_VAGA` | Depois de tomar a vaga, antes da publicação |
+| C | Janela, saúde, latência, série ausente ou titular legado | `bin/codex_pergunta.sh:771-795` | ∅ | 2 | `PORTAO` | Depois da vaga |
+| C | HEAD divergente ou inventário inicial recusado | `bin/codex_pergunta.sh:796-801` | ∅ | 2 | `PRE_CHECK` | Depois da vaga |
+| C | Projeção da vaga ou `abriu` não gravado | `bin/codex_pergunta.sh:804-810` | ∅ | 3 | `FALHA_TRILHA` | Depois da vaga |
+| Todos | LOGD não nasce, não abre, muda de destino, colide com resposta ou `chamadas.log` recusado | `bin/codex_pergunta.sh:834-854` | ∅ | 2 | C `PRE_CHECK`; L4 stderr da recusa, nenhum marcador | Depois da vaga C; antes do Codex L4 |
+| Todos | `mktemp` ou cópia por hash falha | `bin/codex_pergunta.sh:895,917,931-936,956` | ∅ | 3 | C `FALHA_OPERACIONAL`; L4 `mktemp falhou`, `git archive falhou` ou saída sem motivo | Antes do Codex |
+| Todos | Pasta CLAUDE.md ou linha `ini` falha | `bin/codex_pergunta.sh:922-926` | ∅ | 3 | C `FALHA_TRILHA`; L4 diagnóstico `codex: ... (rc 3)` | Antes do Codex |
+| Todos, conforme insumos permitidos | Lista de nomes, envelope da sonda ou raspagem recusados | `bin/codex_pergunta.sh:942-951` | ∅ | 4 | C `FALHA_EXECUCAO`; L4 `sem a lista de nomes`, `envelope de leitura falhou` ou `raspagem recusou` | Antes do Codex |
+| Todos | Gate/slot quebrado, abertura/descritor/flock ou CPUSET inválido | `bin/codex_pergunta.sh:987-1000,1008,1018,1025-1033,1091` | ∅ | C 2, L4 3 | C `PRE_CHECK`; L4 `codex: ... (rc 3; Codex nao chamado)` | Antes do Codex |
+| C | Prazo de gate/slot vencido | `bin/codex_pergunta.sh:1006` | ∅ | 75 | `ESPERA_SLOT` | Depois da vaga |
+| C | Pausa enquanto espera gate, slot ou resposta | `bin/codex_pergunta.sh:1010,1026,1055` | ∅ | 75 | `PAUSADO` | Depois da vaga |
+| Todos | Trava da resposta não abre ou não recebe o FD | `bin/codex_pergunta.sh:1047-1048` | ∅ | 3 | C `FALHA_OPERACIONAL`; L4 `chamada recusada` | Antes do Codex |
+| Todos | Trava da resposta ocupada até TIMEOUT | `bin/codex_pergunta.sh:1056,1059` | ∅ | 3 | C `FALHA_OPERACIONAL`; L4 `trava ... ocupada ha ...s: chamada recusada` | Antes do Codex |
+| Todos | JSONL/.err inválidos ou abertura recusada | `bin/codex_pergunta.sh:1067-1073` | ∅ | 2 | C `PRE_CHECK`; L4 diagnóstico da recusa | Antes do Codex |
+| C | Sinais antigos `.rc`, `.inventario`, `.recusa` não saem | `bin/codex_pergunta.sh:1076-1077` | ∅ | 3 | `FALHA_TRILHA` | Antes do Codex |
+| Todos | `.id` velho não removido | `bin/codex_pergunta.sh:1082` | ∅ | 3 | C `FALHA_OPERACIONAL`; L4 `sidecar velho ... nao removido: chamada recusada` | Antes do Codex |
+| C | Meta não abre na autorização | `bin/codex_pergunta.sh:1097` | ∅ | 2 | `PRE_CHECK` | Depois da vaga |
+| C | Meta vencida ou pausa na revalidação | `bin/codex_pergunta.sh:1099-1101` | ∅ | 75 | `META_OCUPADA` ou `PAUSADO` | Depois da vaga |
+| C | N, CONFERE, WT ou insumo mudou/falhou na revalidação | `bin/codex_pergunta.sh:1103-1118` | ∅ | 2 | `REVALIDACAO` | Depois da vaga |
+| C | Projeção não publicou `iniciou` | `bin/codex_pergunta.sh:1119` | ∅ | 3 | `FALHA_TRILHA` | Depois da vaga |
+| C | Cadeia, `r.rc` preexistente ou PROXIMO recusado | `bin/codex_pergunta.sh:1128-1134` | ∅ | 2 | `PRE_CHECK` | Antes do Codex |
+| C | Transporte de CLAUDE.md ou arquivo argv falha | `bin/codex_pergunta.sh:1138,1142` | ∅ | 3 | `FALHA_OPERACIONAL` | Antes do Codex |
+| C | Titular morreu antes de receber GO | `bin/codex_pergunta.sh:1152` | ∅ | 3 | `LEASE_PERDIDA` | Fronteira de nascimento do Codex |
+| C | Titular não devolve RC válido | `bin/codex_pergunta.sh:1153-1155` | ∅ | 1 inicialmente | `FALHA_EXECUCAO`, sujeito a inventário/lease | No Codex |
+| Todos | Executor verde e resposta válida | `bin/codex_pergunta.sh:1246-1269` | 0 | 0 | C `OK`; L4 `sessao=... rc=0 jsonl=...` | Depois do Codex |
+| Todos | Erro reconhecido como limite/indisponibilidade | `bin/codex_pergunta.sh:1223-1232` | b≠0,124 | 75 | `LIMITE`, texto comum `codex: LIMITE (rc=75) -- siga pelo caminho anterior (sonnet), sem esperar nem repetir` | Depois do Codex |
+| C | RC bruto 2 ou 75 sem evidência de limite | `bin/codex_pergunta.sh:1237-1239` | 2/75 | 1 | `FALHA_EXECUCAO` | Depois do Codex |
+| C | Retorno 124 | `bin/codex_pergunta.sh:1237-1241` | 124 | 124 | `TIMEOUT` | No Codex |
+| L4 | Retorno 124 | `bin/codex_pergunta.sh:1158-1160,1223,1268-1269` | 124 | 124 | nenhum, `sessao=... rc=124 jsonl=...` | No Codex |
+| C | Demais retornos vermelhos | `bin/codex_pergunta.sh:1241` | b | b | `FALHA_EXECUCAO` | No Codex |
+| L4 | Demais retornos vermelhos, inclusive 2 e 75 sem limite reconhecido | `bin/codex_pergunta.sh:1158-1160,1237-1242,1268-1269` | b | b | nenhum, `sessao=... rc=... jsonl=...` | No Codex |
+| C | Prova de vida perdida após o executor/inventário | `bin/codex_pergunta.sh:1205-1214,1221` | b ou ∅ | 3 | `LEASE_PERDIDA` | Depois do Codex |
+| C | Inventário proibido ou falho | `bin/codex_pergunta.sh:1194-1214,1221` | b ou ∅ | 3 | `INVENTARIO` | Depois do Codex |
+| Todos | Promoção, inventário/recusa, `limite.log`, resposta verde ausente ou `.id` falhou | `bin/codex_pergunta.sh:1164-1178,1187-1201,1222,1228-1229,1250-1257` | b ou ∅ | 3 | C `FALHA_TRILHA`; L4 stderr `codex: ... (rc 3)` | Depois do Codex |
+| C | `--encadeia` não arma após RC 0 | `bin/codex_pergunta.sh:1262-1265` | 0 | 0 | `OK`, com aviso `construtor: --encadeia NAO armou` | Depois do Codex |
+| C | TERM/INT/HUP, após instalação do tratador | `bin/codex_pergunta.sh:548-552,561-567` | b se colhido, senão ∅ | 143/130/129 | `SINAL` | Antes/depois da vaga ou no Codex |
+| Todos | Sinal fatal fora do tratador anterior | `bin/codex_pergunta.sh:111,548-552,892` | ∅ ou b observado | Conforme status observado pelo chamador | nenhum motivo de sinal garantido | Qualquer fase |
+| Todos | KILL do wrapper | `bin/codex_pergunta.sh:548-552,607,892` | ∅ ou fato previamente observado | 137, se colhido pelo supervisor | nenhum, o trap não executa | Qualquer fase |
+| C | Falha no fecho de vagas.log/projeção | `bin/codex_pergunta.sh:574-605` | preservado | 0→3, demais preservados | `FALHA_TRILHA` na conversão | Trap de saída |
+| C | Lease perdida no fecho, GO entregue e RC<128 | `bin/codex_pergunta.sh:581-584` | preservado | 3 | `LEASE_PERDIDA` | Trap de saída |
+| Todos | Falha na linha `fim` | `bin/codex_pergunta.sh:873-876` | preservado | qualquer RC→3 | C `FALHA_TRILHA`; L4 `linha fim do chamadas.log nao gravada (rc 3)` | Trap de saída |
+| C | Abertura, escrita ou rename do `.rc` falha | `bin/codex_pergunta.sh:867-884` | preservado | qualquer RC→3 | `FALHA_TRILHA` | Trap de saída |
+
+A derivação final ainda tem os literais defensivos `PRE_CHECK`, `FALHA_OPERACIONAL`, `SEM_MOTIVO`, `TIMEOUT` e `FALHA_EXECUCAO`, pela tabela de RC de `_motivo`. `bin/codex_pergunta.sh:529-533`.
+
+**Bordas da tabela.**
+
+- `_fim_cons` é instalado antes da validação da combinação papel/flag. Assim, uma chamada com papel L4 e flag `--construtor` indevida pode emitir `CODEX_RESULTADO` por esse trap inicial. `bin/codex_pergunta.sh:541,606-609`.
+- Erros não tratados do próprio Bash, falhas de comandos sem conferência e sinais fora dos traps não possuem uma tabela própria de motivos. Sua incidência e o RC concreto de cada interrupção estão [nao verificado]. `bin/codex_pergunta.sh:111,548-552,607,892`.
+- O construtor usa `timeout -k 30`, os L4 usam `timeout` sem essa escalada explícita. Os tetos são 1929, 657 e 1179 segundos, respectivamente construtor, verificador e grupo leitura/censo/sonda. `bin/codex_pergunta.sh:151-165,1143-1160`.
+
+## C. ESCRITA
+
+### 1. Nascimento e fechamento
+
+**Escolha técnica:** a unidade registrada pela porta é a tentativa do wrapper, desde sua entrada. O processo cuja vida interessa ao Stop é o wrapper, inclusive quando espera uma trava. O Codex CLI é seu executor subordinado. `bin/hook_stop_fila1.py:867-908`, `bin/codex_pergunta.sh:1000-1059,1152-1160`.
+
+O registro deve nascer no começo do wrapper, antes das operações que podem bloquear e antes da primeira recusa de admissão. Instalar uma guarda de saída inicial antes de `bin/codex_pergunta.sh:118`. O parser existente fornece a declaração segura. Se sair durante o parser, a guarda inicial registra a tentativa recusada e fecha com o RC 2, sem fabricar nascimento do Codex. `bin/codex_pergunta.sh:112-150`, `bin/registro_job.py:259-310,386-425`.
+
+O núcleo deverá aceitar ausência explícita de procedência representável. Atualmente exige `obra` e `tipo` como rótulos, ao passo que o wrapper L4 aceita qualquer obra não vazia. Uma chamada inválida ou uma obra sem representação segura precisa deixar registro, preservando o significado da ausência e o RC original. `bin/registro_job.py:201-224,232-235,259-269`, `bin/codex_pergunta.sh:145-148`.
+
+Toda recusa da tabela B anterior ao Codex deve terminar com `rc_executor=null`, inclusive `SEM_VAGA`, `PRE_CHECK`, `PORTAO` e `ESPERA_SLOT`. `bin/codex_pergunta.sh:193,535,762-795,1006`, `app/docs/CORTES.md:756`.
+
+KILL anterior à primeira publicação e armazenamento indisponível podem deixar tentativa descoberta. O contrato anterior já determina que falha de registro não derruba o job e conta como descoberta. `app/docs/RELATO.md:11615-11620`.
+
+### 2. Campo que recebe o motivo
+
+Usar **`decisao`**, já existente.
+
+`bin/registro_job.py:312-323` recebe a decisão textual, validada por `_rotulo` em `bin/registro_job.py:232-235` segundo `[A-Za-z0-9_.-]{1,160}`. Todos os motivos de máquina da tabela B cabem nessa representação.
+
+`veredito` permanece o enum `verde`, `CODIGO`, `AMBIENTE`, `SUPERADO`, `SEM CAUSA`. `bin/registro_job.py:20,312-320`.
+
+O núcleo precisa de três extensões mecânicas.
+
+1. Consulta validada de registros, reaproveitando `_le` e `vida`. `bin/registro_job.py:127-142,201-224`.
+2. Identidade de origem verificável, com raiz e UID, e declaração explícita de ausência para entradas inválidas. `bin/registro_job.py:259-269`.
+3. Recuperação genérica de uma porta cuja execução observada é o próprio processo lançador. O atual `externo=True` impede essa recuperação. Apenas trocar para `externo=False` também deixa a dependência do grupo inteiro. `bin/registro_job.py:353-396`.
+
+A função `_resultado` já recebe o texto sem precisar conhecer seu significado. A tabela de motivos continua em `bin/codex_pergunta.sh:522-535`.
+
+### 3. Quem classifica e qual evidência leva
+
+O wrapper fornece motivo, veredito e referência ao fato que presenciou. O núcleo valida e publica a declaração terminal. `app/docs/CORTES.md:756`, `bin/registro_job.py:312-351`.
+
+| Motivo literal ou ramo | Veredito contratado | Evidência |
+|---|---|---|
+| `OK` | `verde` quando RC efetivamente entregue é 0 | Resposta promovida, `.id` e ramo final. `bin/codex_pergunta.sh:1250-1269` |
+| `SEM_VAGA`, `META_OCUPADA`, `MESMA_WT`, `ESPERA_SLOT` | `AMBIENTE` | Ramo real da recusa do recurso. `bin/codex_pergunta.sh:747,761-770,1006` |
+| `PAUSADO` | `AMBIENTE`, como indisponibilidade temporária que preserva a vez | Predicado de pausa ou geração. `bin/codex_pergunta.sh:523-526,539-540,749,1101` |
+| `PORTAO` | `AMBIENTE` | Subcausa observada de janela, saúde, latência, série ou legado. `bin/codex_pergunta.sh:771-795` |
+| `LIMITE` | `AMBIENTE` | Evento de erro/stderr reconhecido pelo ramo atual e referência ao recibo. `bin/codex_pergunta.sh:1223-1232` |
+| `LEASE_PERDIDA` | `AMBIENTE` | GO sem titular, prova VIVO sem SIM ou falha no fecho. `bin/codex_pergunta.sh:581-584,1152,1205-1214` |
+| `PRE_CHECK`, `REVALIDACAO` | `AMBIENTE` quando o ramo demonstra indisponibilidade operacional. `CODIGO` quando demonstra violação concreta de código. Demais `SEM CAUSA` | Predicado específico que recusou. `bin/codex_pergunta.sh:193,612-624,729,796-801,1103-1118` |
+| `INVENTARIO` | `CODIGO` com alteração proibida comprovada e lease própria viva. `AMBIENTE` com falha operacional comprovada. Demais `SEM CAUSA` | Inventário e `.recusa` desta tentativa. `bin/codex_pergunta.sh:1194-1214` |
+| `FALHA_TRILHA` | `AMBIENTE` quando há prova da falha de E/S | Ramo da escrita, promoção ou fecho que falhou. `bin/codex_pergunta.sh:195,808-810,867-884` |
+| `FALHA_OPERACIONAL` | `AMBIENTE` quando há prova da falha operacional, inclusive trava vencida. Demais `SEM CAUSA` | Ramo específico. `bin/codex_pergunta.sh:531,917,1047-1059,1138-1142` |
+| `TIMEOUT` | `AMBIENTE` com vencimento comprovado. RC 124 isolado fica `SEM CAUSA`, preservando o motivo declarado | Prazo efetivo e retorno observado. `bin/codex_pergunta.sh:1143-1160,1240` |
+| `SINAL` | `AMBIENTE` com interrupção operacional demonstrada, `SUPERADO` com cancelamento explícito comprovado, demais `SEM CAUSA` | Sinal recebido ou recibo do observador. `bin/codex_pergunta.sh:551-552,561-567` |
+| `FALHA_EXECUCAO`, `SEM_MOTIVO` | `SEM CAUSA` para retorno genérico | RC bruto e ramo. `bin/codex_pergunta.sh:531,1237-1242` |
+| Raspagem recusada | `AMBIENTE` com a falha concreta do insumo/envelope/raspador | Referência ao ramo, sem reproduzir o dado bruto. `bin/codex_pergunta.sh:942-951` |
+| Morte sem recibo recuperável | `SEM CAUSA` | Identidade e prova de morte. RCs desconhecidos permanecem nulos. `bin/registro_job.py:127-142,366-380` |
+
+Nenhum ramo atual do wrapper comprova por si uma decisão explícita de superação da tentativa. A pausa preserva a vez. Portanto, `SUPERADO` exige fato documentado que o justifi
+
+[truncado em 20000 de 66606 caracteres]
 
 ## 22/12 23:05 · sessao 348d73acae15 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
 
@@ -1353,23 +1528,4 @@ O portão por comando já foi registrado como obra SOMBRA-PORTAO-POR-COMANDO, ma
 
 **5 — Apetite proposto.** Esperar vale zero voltas de construção e uma de conferência. Mover a grade vale duas voltas. Encurtar na origem vale uma leitura do histórico existente e uma correção comprovada, teto de duas voltas. Alterar o portão pertence à obra já registrada. Estimativas [nao verificado].
 
-## 22/12 20:40 · sessao f23387cf20e9 · - · - · origem=Ronald (tmux)
-
-**3(c) — Encurtar o ensaio**
-
-- `--refazer --dump-agora` garante o banco de ensaio, faz sequencialmente os dumps juliani/public de produção, recria o banco sombra, restaura public e juliani (SHA-256 simultâneo ao restore juliani), captura classificação pré-máscara, aplica máscara geral, pessoal e selo, compara catálogo/migrations/completude e carimba REFEITA/DIVERGE. `bin/sombra.sh:327-432`, `:437-452`.
-- `--bloco` importa a lavra de produção, deriva a lista da própria árvore, ensaia comandos sequencialmente no mesmo banco, repõe lavra antes de cada comando, contabiliza resultados, carimba e publica captura quando OK. `bin/sombra.sh:454-542`.
-- Consultas de comparação somente leitura podem ser concorrentes, assim como potencialmente os dumps. Ganho e carga adicional em produção [nao verificado]. Restore, captura, máscaras e selo têm dependências de ordem. Os comandos do bloco compartilham estado, lavra e ordem da agenda, inclusive encadeados. Paralelizá-los genericamente mudaria a semântica do ensaio. `bin/sombra.sh:330-431`, `:490-512`; `app/config/crons.py:2049-2093`.
-- Já existem: duração total de cada cron (`bin/cron_run.sh:7-13`), espera individual da trava (`bin/sombra_trava.sh:17-31`), horário registrado após refazer e bloco (`bin/sombra.sh:430,530`) e segundos por comando, excluindo a reposição da lavra, em `resultado.tsv` e histórico diário (`bin/sombra.sh:504-524`). Atribuição dos 9.289 segundos às etapas [nao verificado].
-
-**3(d) — Alternativas existentes**
-
-- Incremental mantém a cobertura da janela, exige base completa do dia, mede sua duração e declara que o bloco não passou sobre a janela atualizada. `bin/sombra.sh:194-216`. A mudança para portão por comando tocado foi registrada em `app/docs/BACKLOG.md:920`; implementação [nao verificado].
-- `--refazer` sem `--dump-agora` usa os dumps existentes, exigindo dump do dia para divergência zero. Às 00:13 dependeria de backup anterior à agenda atual. `bin/sombra.sh:339-342,425`; `app/config/crons.py:227-242,309`.
-- `--sem-sombra "motivo"` existe como exceção do deploy, mas rotina foi expressamente proibida pelo aval da virada. `bin/deploy.sh:144-147`; `app/docs/PROMPTS.md:3467`.
-
-**Arquivos e apetite.** Medir o histórico existente pode tomar uma volta somente leitura. Otimizar a origem dependerá dos comandos identificados, seus serviços e provas de equivalência. Alterar a orquestração toca `bin/sombra.sh`, o isolamento de CPU é regido por `bin/recursos.sh:37-61` e mudar cobertura envolve `bin/deploy.sh`. Os arquivos específicos da cura e número de voltas [nao verificado].
-
-O precedente manda medir por comando e curar escala na origem (`app/docs/CORTES.md:602`). A agenda atual prevê decisão de agenda quando estourar os 225 minutos (`app/config/crons.py:239`). O achado de 22/12 está registrado como ainda sujeito à ENTRADA-DE-OBRA (`app/docs/BACKLOG.md:3527`).
-
-_6567 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6568 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
