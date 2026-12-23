@@ -1,7 +1,135 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 06:03** · publicado em **23/12/2026 06:03** (UTC-3)
+> Ultima resposta processada: **23/12/2026 06:29** · publicado em **23/12/2026 06:28** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 06:29 · sessao 31dd6407450a · REABERTURA-QUE-A-PORTA-RECUSA · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 3 | proximo: pouso com suite inteira da junção verde conforme x_4 | onde: app/chamados/services/fio.py:599
+
+## 1. Regra primeiro, confronto com os testes [nao verificado]
+
+Expectativas derivadas do A9 e da regra anterior de eleição (`app/docs/BACKLOG.md:2248`, `app/chamados/services/fio.py:165-208`).
+
+| Caso | Resposta esperada pelo corte | Confronto com o teste | [nao verificado]
+|---|---|---|
+| C1 | Fechada de outro container: formulário ausente, POST recusado. | Confere. `test_reabertura_que_a_porta_recusa.py:127-136` |
+| C2 | Eleger a fechada própria mais recente e reabrir exclusivamente ela. | Confere. `test_reabertura_que_a_porta_recusa.py:138-149` |
+| C3 | Aberta pelo destino: oferecer a reabertura da fechada própria. | Confere. `test_reabertura_que_a_porta_recusa.py:151-160` |
+| C4 | Aberta própria: preservar a supressão da base. | Confere com a base. A equivalência com a aceitação do POST tem a ressalva FILA 1 abaixo. `test_reabertura_que_a_porta_recusa.py:162-168` |
+| C5 | Fechada própria com duas reaberturas: somente aviso do limite. | Confere. `test_reabertura_que_a_porta_recusa.py:170-175` |
+| C6 | Fechada externa no limite: histórico preservado, formulário e aviso ausentes naquele cartão. | Confere. `test_reabertura_que_a_porta_recusa.py:177-184` |
+| C7 | Conferir eleição, visibilidade, contador e HTML contra a consulta da porta. | Confere para os cenários exercitados. O teste incorpora a supressão de C4. `test_reabertura_que_a_porta_recusa.py:101-116` | [nao verificado]
+
+## 2. Autoridade do A9
+
+- **Aval B:** “PROIBIDO esconder pergunta/validar/reabertura em fechada”. `app/docs/PROMPTS.md:2850`
+- **Aval C:** “SUBSTITUI INTEIRO o 82-B-1845” e “proibido esconder o que a PORTA aceita”. `app/docs/PROMPTS.md:2859`
+- **A9:** “o form de reabertura admin so aparece para D que a porta reabre”. `app/docs/BACKLOG.md:2248`
+
+O aval C prevalece. O desaparecimento do formulário recusado no R1 inverso está expressamente autorizado pelo A9.
+
+A medida fornecida registra 117 cartões afetados, 68 colaboradores distintos, 7.573 controles com alvo e zero falsos positivos ou negativos. As somas dos cartões mensais conferem. `x_2_corte_e_medida.txt:5-17`
+
+## 3. Consumidores dos três campos
+
+- **Template:** é o único consumidor de produção encontrado dos três campos. `app/templates/chamados/partials/modal_fio.html:428-438`
+- **GET e POST do modal:** ambos consomem o mesmo montador. `app/chamados/views.py:928`, `app/chamados/services/fio.py:796`
+- **API e aplicativo:** os leitores localizados usam a eleição e a carga das perguntas. `app/api/views.py:2532`, `app/chamados/services/janela_colab.py:94`
+- **Comandos:** o escalonador usa o seletor em lote. `app/ponto/management/commands/escalonar_chamados_supervisao.py:149`
+- **Testes:** os consumidores diretos são o novo C7, o teste do cartão misto e a âncora do template. `app/chamados/tests/test_reabertura_que_a_porta_recusa.py:111-113`, `app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:195,302-303,786`
+
+Perda de informação necessária por outro consumidor [nao verificado].
+
+## 4. Eleição da tela e da porta
+
+A função é a mesma. O universo tem uma diferença de propriedade.
+
+- A porta consulta todas as fechadas com `chamado=ch`. `app/chamados/services/acoes_disputa.py:285-288`
+- A tela restringe a carga histórica ao colaborador e agrupa pelo chamado. `app/chamados/services/fio.py:280-292,592`
+
+| Contraexemplo procurado | Resultado |
+|---|---|
+| Fechada própria e aberta de outro chamado | Formulário da própria preservado. `fio.py:592-600` |
+| Duas fechadas | Vence a maior `fechada_em`, com desempate pela maior PK. `fio.py:197-208` |
+| Fechada sem `fechada_por` | Elegível pela data de fechamento. O teste anterior cobre inclusive essa apresentação. `fio.py:208`, `test_views.py:243-275` | [nao verificado]
+| Fechada eleita no limite | Aviso de limite e POST recusado, mesmo existindo fechada mais antiga abaixo do limite. `modal_fio.html:429-431`, `models.py:2646-2647` |
+
+**FILA 1 — Supressão da aberta própria e aceitação pela porta.**
+
+O produtor real é o primeiro POST de reabertura. C2 demonstra a transição que deixa uma disputa aberta e outra fechada no mesmo container. Um POST subsequente pode eleger a fechada restante, pois `reabrir_admin` verifica o estado da disputa selecionada, o limite e o usuário. C7 reproduz a supressão da tela em sua expectativa. A segunda execução efetiva e sua incidência na frota [nao verificado]. A supressão já existia na base. `app/chamados/tests/test_reabertura_que_a_porta_recusa.py:138-149`, `app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:170-182`, `app/chamados/services/acoes_disputa.py:286-305`, `app/chamados/models.py:2641-2668`
+
+**FILA 2 — A3, diferença de universo por dono, já registrada.**
+
+Uma fechada de outro colaborador ligada ao container pode ser eleita pela porta e excluída pela carga da tela. A possibilidade de esconder um formulário anteriormente aceito existe caso o cabeçalho fechado por destino sustentasse o formulário antigo. Produtor desse vínculo cruzado e ocorrência desse contraexemplo na frota [nao verificado]. O A3 está expressamente registrado entre os itens que seguem em fila. `app/chamados/services/fio.py:280-292,592-604`, `app/chamados/services/acoes_disputa.py:286`, `app/docs/BACKLOG.md:2247`
+
+## 5. Limite de duas reaberturas
+
+O zero sem alvo é correto para o contador do formulário. O histórico mantém sua própria exibição de `reaberturas_admin`, inclusive quando alcançou 2/2. A ressalva de propriedade permanece no A3. `app/chamados/services/fio.py:599-604`, `app/templates/chamados/partials/modal_fio.html:423-431`
+
+## 6. Teste antigo invertido [nao verificado]
+
+As provas relevantes foram preservadas:
+
+- Pergunta viva e botão Validar nas duas cascas. `app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:138-144,294-295`
+- Nomeação exclusiva da disputa pelo cartão container. `app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:296-303`
+- Eleição correta e reabertura pelo POST. `app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:184-198`
+
+A ausência integral do formulário agora garante também a ausência de sua nomeação indevida. `app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:296`
+
+## 7. Órfãos — L-111
+
+**FILA 3 — Documentação da regra revogada.**
+
+Sobrevivem duas docstrings que citam a proibição ampla do aval B:
+
+- `app/chamados/services/fio.py:203-204`
+- `app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:4-5`
+
+Devem registrar a autoridade atual do A9. A variável `_do_limite` e sua derivação pelo cabeçalho foram retiradas do montador. `app/chamados/services/fio.py:596-604`
+
+## 8. Classes de reprovação e provas
+
+- **Segundo juiz:** seletor compartilhado. As diferenças preexistentes estão nas filas 1 e 2. `app/chamados/services/fio.py:197-208,592-604`
+- **Derivação paralela e fallback:** visibilidade e contador derivam diretamente do alvo atribuído. `app/chamados/services/fio.py:599-604`
+- **Selo sem mordida:** o anexo informa controle de 79 testes verdes, RED de C1/C6 e cinco mutantes mortos. `x_4_provas.txt:1-8` [nao verificado]
+- **Except que engula:** o trecho alterado contém somente seleção e atribuições. `app/chamados/services/fio.py:592-604`
+
+A suite inteira da junção informa **21.567 testes, zero vermelhos, rc=0**. `x_4_provas.txt:9-10` [nao verificado]
+
+Hash conferido independentemente e execução independente das provas [nao verificado]. A verificação foi exclusivamente de leitura.
+
+**Parecer:** A9 aprovado para pouso, com três itens de fila e zero bloqueadores demonstrados. `app/chamados/services/fio.py:599-604`
+
+## 23/12 06:29 · sessao 62742636fecf · - · - · origem=Ronald (tmux)
+
+- Hash integral da 09: `FechamentoMensal` e `DiaPago` por mês/ano, incluindo ajustes sem data e todas as versões. CelulaDia pela janela de cada empresa. `app/ponto/models.py:286-326,410-414`, `app/escala/models.py:1839-1843`, `app/ponto/janelas.py:46-74`.
+- Para preservar também chamados legados e sem data, hashear integralmente `ChamadoColaborador`, `FollowupChamado`, `DisputaSupervisao`, `PerguntaDisputa` e `DecisaoPergunta`, abrangendo a 09. `app/chamados/models.py:41-64,1887-1894,1944-1983,3005-3036,4816-4852`.
+- Incluir `ExportacaoDominio`, `PeriodoFechado` e `RetratoFolha` de setembro. Verificar tanto o hash armazenado quanto a resposta de `hash_do_txt(conteudo)`. `app/folha/models.py:105-135,323-395`, `app/ponto/models.py:956-967`, `app/folha/export.py:570-581`.
+- Ordenar linhas por PK, serializar todos os campos via `json.dumps` com `sort_keys=True, default=str` e alimentar SHA256, uma linha por vez. Imprimir quantidade de linhas e igualdade, mantendo os hashes em memória. O `hash_do_gravado` existente exclui carimbos deliberadamente. `app/ponto/portas/regen_exportada.py:57-74`.
+- Cadastro e desfazimento escrevem cadastro e auditoria estrita. Trava usa `SELECT FOR UPDATE` e callback sentinela sem efeito. `app/folha/services/competencia_paga.py:99-144`, `app/core/observ.py:110-154`, `app/folha/export.py:584-621`.
+- Prévia retorna antes do push e do registro de cobrança. O envio real usa Firebase e pode limpar tokens inválidos. `app/chamados/views_cobrar.py:115-146`, `app/chamados/fcm_utils.py:30-46,85-97`.
+- Sombra configura email dummy, VAPID vazio, proxy morto e logs/media em tmpfs. `app/config/settings/sombra.py:53-60`, `bin/sombra.sh:185-190`.
+- A aplicação de `Migration.apply` dentro de atomic está exercitada em `app/folha/tests/test_competencia_paga_lote2.py:134-143`. O tenant usa backend PostgreSQL e `folha` pertence a `TENANT_APPS`. `app/config/settings/saas.py:35-50,85-95`. Execução efetiva com django-tenants na sombra e restauração de sequências após rollback [nao verificado].
+
+## 23/12 06:28 · sessao 40003b395b2b · - · - · origem=Ronald (tmux)
+
+- A definição histórica exata dos 620 permanece [nao verificado]. `app/docs/RELATO-ARQUIVO.md:45711` registra a mudança em #1/#4, sem enumerar os sítios ou o universo. A fonte indicada, `logs/LU2-CORTES/06/entrega.md`, está indisponível.
+- O universo substituto é `universo_da_competencia(10, 2026, empresa_id)` e a mudança individual pode ser medida pelo K9, pelo enumerador `_competencias_exportadas` e pelo K10. `app/ponto/services/fechamento.py:511-570`, `app/folha/export.py:711-744`, `app/ponto/management/commands/gerar_celulas.py:135-191`.
+- Perguntas que deixam de impedir fechamento podem ser obtidas por `_vivas_entre('resolvido', ch._ancoradas(agora=agora), agora=agora)`. A tarefa efetivamente publicada pode ser comparada pela carga real e seus conjuntos de `pergunta_id` com ações administrativas ou do colaborador. `app/chamados/models.py:382-424`, `app/chamados/services/tarefa_do_dia.py:285-381,725-754,1266-1269`.
+- O cartório consulta `competencia_do_dia_entregue` e acumula os dias efetivamente abrangidos pela proteção em `dias_entregues`. O mesmo `julgar_colab` do comando aceita `apply_=False`, com o conjunto observável por `wraps` do corpo original. `app/ponto/services/cartorio.py:1061,1113-1116,1426-1434,1505-1507,1674-1681`, `app/ponto/management/commands/processar_cartorio.py:40-71`.
+- O modelo financeiro diário existe como `DiaPago`, inclusive com linhas de ajuste sem data, que devem integrar o hash por mês e ano. `app/ponto/models.py:286-327`.
+
+## 23/12 06:28 · sessao d7cb3ae3b8a8 · - · - · origem=Ronald (tmux)
+
+- A prévia da cobrança em massa executa a seleção real, com `POST /chamados/cobrar/massa/`, `empresa=<id>` e `previa=1`. Retorna antes do envio. `app/chamados/urls.py:34`, `app/chamados/views_cobrar.py:69-128`.
+- Um `patch(..., wraps=muda_a_folha)` permite identificar os chamados efetivamente examinados. Subtraindo os PKs retornados em `excluidos`, obtêm-se os cobráveis. As recusas distinguem `exportada` e `paga_fora` com destino DP, e `sem_data` com destino triagem de data. `app/chamados/services/cobranca_folha.py:54-82`.
+- `qs_vivos` fornece o universo vivo. `dia_do_chamado` e `janela_atual` determinam a competência. Chamados sem data devem ser contabilizados no universo da empresa. `app/chamados/services/painel.py:135-155`, `app/chamados/services/cobranca_folha.py:29-36,65-82`.
+- Para perguntas, a fronteira `_dia_fora_do_alcance_c` identifica a mudança de destino ao DP. A consulta real `consulta_do_app` permite verificar as perguntas que continuam pendentes de resposta. `app/chamados/reconciliador.py:915-948`, `app/chamados/services/pergunta_no_app.py:73-89,116-128`.
+- `_vivas_entre` mede as perguntas de competência aberta que seguram a espinha. É leitura em memória, com restauração do estado. `app/chamados/models.py:381-424`.
+- A seleção por verbos, os estados `COBRANCA` e a cobrança efetiva são universos distintos. A definição precisa do agregado 499 da sonda histórica permanece [nao verificado]. `app/chamados/catalogo/motor.py:24-29`, `app/chamados/services/verbos.py:30-62`, `app/chamados/views_cobrar.py:85-128`.
+
+Os trechos e referências foram encaminhados ao agente principal.
 
 ## 23/12 06:03 · sessao 6eebe3e3897c · REABERTURA-QUE-A-PORTA-RECUSA · construtor · origem=Code
 
@@ -1344,433 +1472,4 @@ O encerramento da f1 consome sua vez de construção. A dependência técnica da
 
 Leitura concluída. Nenhum arquivo criado, editado ou apagado.
 
-## 23/12 05:21 · sessao 83c3257454cf · ORDEM-CADASTRO-CELULA · leitura · origem=Code
-
-RESUMO: achado | proximo: construtor | onde: app/ponto/services/fechamento.py:1646
-
-## 1. ENTRADA-DE-OBRA — Já faz?
-
-| Pedido da fatia 3 | Estado da árvore |
-|---|---|
-| Recálculo com trava ordenada | Existe para a guarda da competência 09, incluindo releitura da empresa e recusa por entrega concorrente, inversão de ordem ou mudança de empresa. `app/ponto/services/fechamento.py:782-800,1122-1156` |
-| Aprovação individual | Parcial. O crivo ocorre antes da escrita. O ramo com TXT salva o objeto inteiro; o outro usa atualização condicional. Falta serialização Empresa → Colaborador. `app/ponto/views.py:1498-1544`, `app/ponto/services/fechamento.py:1658-1686` |
-| Aprovação em lote | Falta. O crivo precede a atualização, e a tranca acontece em chamada subsequente. `app/ponto/views.py:1320-1395` |
-| Tranca e reabertura | Existem as portas e a idempotência. Falta coordenação com os atos concorrentes. `app/ponto/services/fechamento.py:1784-1836` |
-| Publicador | Trava o lote. O motor casa os titulares antes do atomic de gravação. O carimbo definitivo da publicação ocorre em outro atomic. `app/holerite/motor.py:337-411`, `app/holerite/management/commands/processar_lote_holerite.py:53-94,124-147` |
-| Marca paga fora | Ausente. A candidatura m11 encerrou sem pouso, transferindo K1 e suas três pendências à ORDEM. `app/docs/RELATO.md:2197` |
-
-**K1 para o DP:** cadastro reversível do pagamento realizado fora do sistema, por empresa e competência, para que a proteção das células e a cobrança reconheçam esse pagamento. `app/docs/CORTES.md:702`, `app/docs/RELATO.md:3109`
-
-Hoje a competência paga fora pode continuar aberta para K6 e para a cobrança. A proteção K9 depende do TXT vigente ou do holerite publicado do próprio colaborador. O marco visual `paga` depende de holerite publicado. `app/folha/export.py:670-742`, `app/chamados/services/cobranca_folha.py:39-72`, `app/ponto/services/fechamento.py:1905-1931`
-
-**Distinção indispensável:** o pagamento externo protege a célula. A guarda do gravado do fechamento continua vinculada à exportação, conforme decisão já registrada. `app/docs/RELATO.md:3109`, `app/docs/LEIS.md:161`
-
-## 2. Quanto afeta?
-
-| Medida existente | Número e procedência |
-|---|---|
-| Entrada original da ORDEM | 15 colaboradores, 106 dia-colab contrafactuais. `app/docs/BACKLOG.md:2232` |
-| K1, LU2-06 | Três triplas da competência 10/2026, empresas 2, 3 e 4. Na simulação histórica, 620 colaboradores mudariam de estado e 1.134 chamados vivos sairiam da cobrança. `app/docs/RELATO-ARQUIVO.md:45711` |
-| Marco de pagamento | 6 de 37 triplas divergentes na comparação histórica, chegando a 7 com a marca da 10. `app/docs/RELATO-ARQUIVO.md:45711` |
-| Holerites da 10 | 418 colaboradores na empresa 2, 111 na 3, zero na 4, conforme levantamento de 27/11. `app/docs/RELATO.md:15641` |
-| TXT da 10 | Zero exportações em todas as empresas na sonda de 25/11. A 09 possuía exportação protegida. `app/docs/RELATO.md:16011` |
-| Diferenças do recálculo da 10 | 96 colaboradores entre 597 gravados das empresas 2 e 3, além de 58 sem mensal. Medida histórica do GUARDA-10-B. `app/docs/RELATO.md:15998` |
-| FOLGA-TRABALHADA | 70 dias de 40 colaboradores, com alteração de minutos nas competências 08 a 12. `app/docs/RELATO.md:2926` |
-| Corrida do publicador | B3 registrado como ocorrência estrutural sem regressão nem alteração monetária demonstrada naquele laudo. `app/docs/RELATO.md:1619,1623` |
-
-**Medida faltante:** incidência efetiva das corridas de aprovação, tranca e publicação, colaboradores atingidos por elas, minutos efetivamente alterados e dinheiro exportado incorretamente [nao verificado].
-
-O K1 possui medida histórica acima do limiar de entrada. A exposição do publicador precisa de medida própria. `CLAUDE.md:263-269`, `app/docs/RELATO-ARQUIVO.md:45711`
-
-### Sonda de leitura
-
-A sonda abaixo mede exposição atual por competência, usando o universo do fechamento, K6, K9, o crivo real de aprovação e o juiz da cobrança. Inclui a 09 como controle e as competências históricas alcançadas pelo cadastro previsto. Os minutos são os registrados no mensal dos grupos expostos. `app/ponto/services/fechamento.py:511-572`, `app/folha/export.py:670-742,881-898`, `app/chamados/services/cobranca_folha.py:39-72`, `app/ponto/models.py:437-450`
-
-Salvar o código em arquivo próprio e executar `bin/sonda_leitura.sh <arquivo.py>`. Para sombra, acrescentar `--sombra`. `bin/sonda_leitura.sh:4-5,54-68`
-
-```python
-from collections import Counter, defaultdict
-
-from colaboradores.models import Empresa
-from chamados.models import ChamadoColaborador
-from chamados.catalogo.motor import VIVOS
-from chamados.services.verbos import particionar_verbos
-from chamados.services.cobranca_folha import dia_do_chamado, muda_a_folha
-from folha.export import (
-    competencia_entregue, competencia_fechada_para_celula,
-    classificar_export, hash_do_txt,
-)
-from folha.models import ExportacaoDominio
-from holerite.models import Holerite
-from ponto.janelas import janela_atual
-from ponto.models import DiaPago, FechamentoMensal
-from ponto.services.fechamento import (
-    universo_da_competencia, marcos_da_competencia,
-)
-
-def cols(ids):
-    return " ".join(f"col{i:03d}" for i in sorted(set(ids)))
-
-def alvo(e, m, a):
-    return (a, m) < (2026, 9) or (
-        (a, m) == (2026, 10) and e in (2, 3, 4)
-    )
-
-chamados = defaultdict(Counter)
-cobrados = defaultdict(set)
-holerites = defaultdict(Counter)
-expostos = defaultdict(set)
-cache = {}
-
-qs = ChamadoColaborador.objects.filter(status_local__in=VIVOS)
-verbos = particionar_verbos(qs)["mapa"]
-sem_data = 0
-
-for ch in qs.select_related("colaborador__empresa").iterator():
-    dia = dia_do_chamado(ch)
-    if dia is None:
-        sem_data += 1
-        continue
-    emp = ch.colaborador.empresa_id
-    fim = janela_atual(dia, ch.colaborador.empresa)[1]
-    k = emp, fim.month, fim.year
-    chamados[k]["vivos"] += 1
-    if muda_a_folha(ch, cache=cache):
-        chamados[k]["vivos_comp_aberta"] += 1
-        if verbos.get(ch.pk) == "cobrar":
-            chamados[k]["cobrar_comp_aberta"] += 1
-            cobrados[k].add(ch.colaborador_id)
-
-for cid, emp, doc, m, a, lote, pub in Holerite.objects.values_list(
-    "colaborador_id", "colaborador__empresa_id", "empresa_folha_id",
-    "competencia_mes", "competencia_ano", "lote_id", "lote__publicado_em"
-).iterator():
-    k = emp, m, a
-    holerites[k]["recibos"] += 1
-    if doc is not None and doc != emp:
-        holerites[k]["empresa_documento_diferente"] += 1
-    if lote is None:
-        holerites[k]["sem_lote"] += 1
-    elif pub is None:
-        holerites[k]["lote_sem_publicacao"] += 1
-        if not competencia_fechada_para_celula(emp, m, a, cid):
-            expostos[k].add(cid)
-
-mensais = FechamentoMensal.objects
-txts = ExportacaoDominio.objects
-triplas = set(chamados) | set(holerites)
-triplas.update(mensais.values_list(
-    "colaborador__empresa_id", "mes", "ano"
-).distinct())
-triplas.update(txts.values_list("empresa_id", "mes", "ano").distinct())
-
-empresas = {e.pk: e for e in Empresa.objects.all()}
-triplas.update((e, m, 2026) for e in empresas for m in (9, 10, 11, 12))
-
-print("chamados_sem_data", sem_data)
-
-for e, m, a in sorted(triplas, key=lambda k: (k[2], k[1], k[0])):
-    k = e, m, a
-    ids = set(universo_da_competencia(m, a, e).values_list("pk", flat=True))
-    abertos = {
-        i for i in ids
-        if not competencia_fechada_para_celula(e, m, a, i)
-    }
-    fm = mensais.filter(colaborador_id__in=abertos, mes=m, ano=a)
-    ed = competencia_entregue(e, m, a, registro=True)
-    marcos = marcos_da_competencia(e, m, a)
-
-    print(k, "alvo_K1", int(alvo(*k)), "universo", len(ids),
-          "K9_abertos", len(abertos), "K6", int(bool(ed)),
-          "paga_hoje", int(marcos["paga"]),
-          "TXT_registros", txts.filter(empresa_id=e, mes=m, ano=a).count())
-    print("chamados", dict(chamados[k]), "cobrar", cols(cobrados[k]))
-    print("publicador", dict(holerites[k]), [nao verificado]
-          "K9_abertos_com_recibo", len(expostos[k]), cols(expostos[k]))
-    print("colabs_K9_abertos", cols(abertos))
-
-    print("dias_gravados_expostos", DiaPago.objects.filter(
-        colaborador_id__in=abertos, mes=m, ano=a,
-        tipo=DiaPago.TIPO_DIA, versao="motor"
-    ).values("colaborador_id", "data").distinct().count())
-
-    for campo in ("minutos_previstos", "minutos_realizados", "minutos_abonados"):
-        valores = list(fm.values_list(campo, flat=True))
-        print(campo, sum(v for v in valores if v is not None),
-              "nulos", valores.count(None), "sem_mensal", len(abertos)-len(valores))
-
-    if (a, m) in {(2026, 9), (2026, 10), (2026, 11), (2026, 12)}:
-        aprovados = list(mensais.filter(
-            colaborador__empresa_id=e, mes=m, ano=a, status="aprovado"
-        ).select_related("colaborador"))
-        itens = classificar_export(empresas[e], m, a, fechamentos=aprovados)
-        travados = {
-            it["colaborador_id"] for it in itens if it["travas_aprovacao"]
-        }
-        print("aprovados_com_crivo_atual", len(travados), cols(travados))
-
-    if (a, m) == (2026, 9) and ed:
-        print("TXT_hash_divergente", int(hash_do_txt(ed.conteudo) != ed.hash_sha256))
-```
-
-Fontes adicionais da sonda: `app/holerite/models.py:103-125,173`, `app/ponto/models.py:316-328`, `app/folha/models.py:75-86`, `app/folha/export.py:570-579`, `app/chamados/services/verbos.py:30-62`.
-
-A diferença entre empresa do documento e empresa atual pode decorrer de transferência legítima. A existência de recibo ainda sem publicação representa exposição à janela transacional. A ocorrência histórica da corrida permanece [nao verificado]. `app/holerite/models.py:115-125`, `app/holerite/management/commands/processar_lote_holerite.py:85-147`
-
-**Portão final da LU2-06:** medir novamente na sombra com a marca real, apresentar os destinos dos chamados, confrontar 1.134/620 e comprovar a preservação do hash da 09. A sonda acima permite estabelecer a base dessa comparação. `app/docs/CORTES.md:702`
-
-Execução da sonda [nao verificado].
-
-## 3. Cabe em saída que já existe?
-
-- **K1:** cabe na porta administrativa existente. Falta o cadastro, seu escritor e a trilha reversível. `app/config/urls.py:24`, `app/folha/admin.py:1-2`, `app/docs/CORTES.md:702`.
-- **Diferença de valores da 10:** lista ao DP por colaborador e rubrica, conforme GUARDA-10-LISTA-DP. O valor efetivamente pago fora carece de fonte no sistema. `app/docs/RELATO.md:15998`.
-- **Aprovação e publicador:** reutilizar o crivo, a recusa administrativa e o estado de erro do lote. A serialização precisa acontecer dentro das portas existentes. `app/ponto/views.py:1332-1399,1533-1544`, `app/holerite/management/commands/processar_lote_holerite.py:95-147`.
-- **Fatia 2:** permanece encerrada pela saída por aviso, conforme `x_2_fecho_da_fatia2.md:3-12` (anexo fornecido).
-
-## 4. Depende de juiz em obra?
-
-**A autoridade que a FOLGA espera possui três partes.**
-
-| Pergunta | Autoridade |
-|---|---|
-| Competência do fato | `competencia_do_fato`, existente. `app/ponto/services/fechamento.py:2004-2011` |
-| Ato humano pode prosseguir? | `motivo_que_barra_ato_humano`, existente e já consumida pelo Resolver. `app/ponto/services/fechamento.py:2037-2104`, `app/ponto/services/veredito_celula.py:514-538` |
-| Competência já paga? | `competencia_ja_paga`, K10 autorizado, ainda pendente de implementação. `app/docs/PROMPTS.md:2328`, `app/docs/RELATO.md:6340,2197` |
-
-K10 possui predicado definido, composto por K6 ou marca externa ativa. K9 conserva o holerite publicado próprio como proteção individual. `app/docs/RELATO.md:12325`, `app/folha/export.py:711-742`
-
-### DIA
-
-- **B:** mapa interno do motor, com decisão pendente. `app/docs/CORTES.md:1217`, `app/docs/RELATO.md:7`.
-- **F:** destino da sobra na grade, com decisão pendente. `app/docs/CORTES.md:1221`, `app/docs/RELATO.md:5`.
-- **H:** cobrança que cruza a meia-noite, com decisão pendente. `app/docs/CORTES.md:1222`, `app/docs/RELATO.md:6`.
-
-O recorte desta fatia pode consumir as autoridades atuais e serializar os atos. A definição do dia, a atribuição dos minutos e a geometria da cobrança permanecem sob responsabilidade da DIA. Eventual alteração compartilhada em `disputa_emissao.py` exige conciliação com H. `CLAUDE.md:273-276`, `app/docs/CORTES.md:1217-1226`
-
-Existe também interseção expressa com o B3 residual da O121, referente à publicação ou tranca durante ato administrativo. A mesma prova concorrente serve às duas obras. `app/docs/BACKLOG.md:1415`
-
-## 5. Decisão
-
-**DECIDIDO PELA LEI L-001, L-007 e ENTRADA-DE-OBRA — CONSTRUIR o recorte mínimo | contestável.** `app/docs/LEIS.md:59,65`, `CLAUDE.md:255-283`
-
-- **K1:** construir pelo impacto histórico medido e pelo corte literal LU2-06. `app/docs/RELATO-ARQUIVO.md:45711`, `app/docs/CORTES.md:702`.
-- **Publicador e fechamento:** construir exclusivamente a serialização necessária ao contrato herdado e à integração da FOLGA. A justificativa é estrutural. O impacto monetário dessas corridas permanece [nao verificado]. `app/docs/BACKLOG.md:2232`, `app/docs/RELATO.md:1358,1619`.
-
-## 6. Contrato da fatia 3/3
-
-**Teto:** uma volta de construção e uma de verificador, conforme o teto registrado da divisão em três fatias. `app/docs/RELATO.md:1358`
-
-### Recorte de construção
-
-1. **Fechamento.** Adquirir Empresas por PK e Colaboradores por PK antes de reler o universo, a titularidade e o crivo. Aprovação e eventual tranca do mesmo ato ficam coordenadas até o commit. Preservar aprovação parcial, seleção manual e os retornos existentes. `app/ponto/views.py:1285-1395,1489-1544`, `app/ponto/services/fechamento.py:1646-1700,1784-1836`.
-
-2. **Publicador.** Coordenar o casamento definitivo, a consulta dos recibos já publicados, a gravação e o carimbo do lote. Relê-se a titularidade sob trava. Universo novo exige reinício integral da unidade transacional ou recusa pela porta existente. `app/holerite/motor.py:200-258,312-411,489-514`, `app/holerite/management/commands/processar_lote_holerite.py:85-147`.
-
-3. **K1.** Cadastro ativo por empresa, mês e ano, com escritor de marcação/desfazimento, trilha e tela administrativa. Carga histórica anterior a setembro de 2026 e cobertura da 10 das empresas 2, 3 e 4. Uma Empresa por transação, inclusive na reversão. `app/docs/BACKLOG.md:2567`, `app/docs/RELATO.md:191,194,2164`.
-
-4. **K10 e consumidores.** Implementar a autoridade autorizada, consumir a marca na proteção da célula e na fronteira da cobrança. O marco `paga` segue o K10 contratado. Preservar a evidência independente de holerite publicado utilizada pelo F1 e pelo K9. `app/docs/RELATO.md:6340`, `app/docs/RELATO-ARQUIVO.md:45711`, `app/ponto/management/commands/materializar_turnos.py:27-48`.
-
-Reutilizar `travar_entrega`, `exigir_entrega_travada` e `PerguntaDisputa.trava_na_ordem`. `app/folha/export.py:601-667`, `app/chamados/models.py:3239-3306`.
-
-### RED pela regra — respostas anteriores à construção
-
-| Caso | Resposta exigida | Mutante |
-|---|---|---|
-| Edição vence aprovação individual ou lote | Crivo relido recusa ou pula a pessoa que ficou inelegível | Crivo somente antes da trava |
-| Tranca vence Resolver em competência com TXT | Resolver recusa conforme veto humano existente | Consulta de tranca antecipada |
-| Publicação vence Resolver | K9 identifica holerite publicado antes da decisão do ato | Soltar Empresa antes do carimbo | [nao verificado]
-| Transferência entre casamento inicial e publicação | Titularidade relida, operação coerente ou reiniciada | Objeto antigo, Empresa adquirida tardiamente |
-| Falha no carimbo da publicação | Recibos novos revertidos; repetição idempotente | Dois commits independentes | [nao verificado]
-| Competência 10 paga fora, sem TXT nem holerite | Célula protegida, cobrança retirada com destino, backfill recusado | Consumidor lê apenas K6 |
-| Carga E1/E2 com falha em E2 | E1 concluída, E2 revertida, retomada sem duplicação | Atomic global |
-| Desfazimento repetido | Uma reversão efetiva com trilha coerente | Trilha duplicada |
-
-Fundamentos dos casos: `app/ponto/views.py:1320-1395,1508-1544`, `app/ponto/services/fechamento.py:2037-2104`, `app/holerite/motor.py:337-411`, `app/holerite/management/commands/processar_lote_holerite.py:124-147`, `app/docs/CORTES.md:702`, `app/docs/RELATO.md:191,2164`.
-
-**Controles obrigatórios:**
-
-- Aprovação parcial e idempotência do carimbo. `app/folha/tests/test_porta_folha.py:33-91`.
-- TXT vigente, TXT revogado, holerite próprio e holerite de outro colaborador. `app/folha/export.py:670-742`.
-- Prévia sem gravação, republicação e rollback. `app/holerite/tests/test_selo_job_lote.py:100-140`, `app/holerite/tests/test_selo_c3_lote_atomico.py:67-116`.
-- Recálculo permitido da competência 10, preservada a guarda da 09. `app/ponto/tests/test_guarda_10_b.py:152-163`.
-- Tranca/reabertura e os ganchos da fila, incluindo subprocesso que precisa observar o commit. `app/chamados/services/competencia_trancada.py:188-238,264-332`.
-
-Os REDs devem chamar as portas existentes na base. A falha deve decorrer da resposta de negócio esperada. O erro de importação dos três módulos novos foi precisamente o bloqueio que encerrou a m11. `app/docs/RELATO.md:2197`
-
-### Censo para o construtor
-
-```text
-leitores:
-  app/folha/export.py:670-742
-  app/ponto/services/fechamento.py:1905-1931,2037-2104
-  app/ponto/services/veredito_celula.py:514-538
-  app/ponto/portas/celula.py:773-788
-  app/colaboradores/services/calendario.py:201-214
-  app/ponto/management/commands/gerar_celulas.py:182-214
-  app/ponto/management/commands/materializar_turnos.py:27-48
-  app/escala/services/cadastro_realidade.py:612-667
-  app/chamados/services/tarefa_do_dia.py:612-639
-  app/chamados/models.py:401-424
-  app/chamados/services/fio.py:1141-1143,1730-1740
-  app/chamados/services/vigia_fio.py:839-861
-  app/chamados/services/cobranca_folha.py:39-72
-  app/chamados/views_cobrar.py:78-114
-
-escritores:
-  app/ponto/views.py:1386-1395,1542-1544
-  app/ponto/services/fechamento.py:1646-1700,1784-1836
-  app/folha/views.py:162-163,243
-  app/holerite/motor.py:394-514
-  app/holerite/management/commands/processar_lote_holerite.py:53-94,124-147
-  app/holerite/views.py:1173-1205
-  app/chamados/services/competencia_trancada.py:188-238,264-332
-  app/colaboradores/services/colaborador.py:72-91,152-161
-```
-
-A porta avulsa de holerite e a transferência entram como controles de integração. A m11 guardada e seus diffs integrais estão [nao verificado].
-
-**Portão LU2-06:** a espinha ainda utiliza a entrega K6. A prévia de cobrança discrimina somente exportada e sem data. A migração deve alcançar a decisão comum à prévia e ao envio, com destino dos chamados conforme a regra. `app/chamados/models.py:416`, `app/chamados/services/fio.py:1730-1740`, `app/chamados/views_cobrar.py:95-114`
-
-### Cruzamentos obrigatórios
-
-| Arquivo | Condição de integração |
-|---|---|
-| `app/ponto/services/espelho.py:1031-1082` | Preservar a autoridade do período e a apuração comum. |
-| `app/ponto/services/dia_pago.py:478-535,669-761` | Preservar retrato exportado e exceção já autorizada da 09. |
-| `app/folha/porta_export.py:378-419` | Continuar medindo exportadas pela autoridade de entrega. A marca externa possui jurisdição própria. |
-| `app/ponto/services/fechamento.py:1945-1957` | Preservar a guarda baseada em competência e TXT vigente. |
-
-**PRONTO:** RED comportamental na base, controles verdes, mutantes mortos, prova concorrente com `TransactionTestCase`, verificador, inteira e portão LU2-06 certificado. `CLAUDE.md:163-178`, `app/escala/tests/test_atomicidade_plano_folgas.py:13-45`, `app/docs/CORTES.md:702`
-
-## 7. Perguntas de lei — 0
-
-L-001, L-002, L-003, L-006, L-007, L-011 e L-117, juntamente com o corte LU2-06, o GUARDA-10-B e a autorização literal do K10, respondem ao desenho. Cabe registrar formalmente a autorização já recebida do K10 ao incorporá-lo. `app/docs/LEIS.md:59-69,140,160-161`, `app/docs/CORTES.md:702`, `app/docs/PROMPTS.md:2328`
-
-**Estado da entrega:** somente leitura. Nenhum arquivo criado, editado ou apagado. Testes, sonda e dados atuais de prod
-
-[truncado em 20000 de 20139 caracteres]
-
-## 23/12 05:20 · sessao 15857cd1c542 · - · - · origem=Ronald (tmux)
-
-- A medida de 15 colabs/106 dias é contrafactual da MAPA-TRAVAS f1, não medida de dano real causado ou curado pela oc1. `app/docs/BACKLOG.md:2231`, `app/docs/RELATO.md:939`.
-- A sondagem anterior registrou 208 dias, 70.120 minutos previstos e zero em entregue. `app/docs/RELATO.md:926`.
-- B2 ocorrido, célula velha atribuível à concorrência e dinheiro errado já exportado estão [nao verificado].
-- A sonda encaminhada ao agente principal utiliza K6, competência do fato, trilha `val_perg_folga`, timestamp da foto manual e o tripwire real de células futuras, em transação somente leitura. `app/folha/export.py:670-709`, `app/ponto/services/fechamento.py:1993-2000`, `app/chamados/services/validacao.py:607-612`, `app/escala/models.py:1740-1759`, `app/ponto/management/commands/tripwire_celulas.py:12-67`.
-- Os resultados serão candidatos. Atribuição causal, transações históricas, falsos positivos/negativos e impacto monetário permanecem [nao verificado]. `app/folha/models.py:176-227`, `app/core/auditoria.py:8-24`. 
-
-Nenhum arquivo criado ou alterado.
-
-## 23/12 05:20 · sessao 1dc578154355 · FURO-APURADO-FALSE-EM-VEZ-DE-NONE · leitura · origem=Code
-
-RESUMO: achado | proximo: encerra | onde: app/ponto/services/dia_pago.py:365
-
-## 1. JA FAZ?
-
-**Não. O defeito permanece.**
-
-- `fechamento.py:487-491` continua declarando expressamente a dívida.
-- `fechamento.py:493-508` entrega somente os furos cujo encerramento foi afirmado.
-- `dia_pago.py:365` grava `False` para qualquer dia fora dessa lista, inclusive em voo.
-- As duas versões da lavratura, motor e oráculo, recebem a mesma lista. `app/ponto/services/fechamento.py:1495,1552`.
-
-A causa C corrigiu a atribuição do dia utilizando o mapa publicado pelo motor e introduziu a recusa quando falta resposta nesse mapa. O contrato de `furo_apurado` permanece intacto. `app/ponto/services/dia_pago.py:109-119,365`, `app/ponto/services/fechamento.py:1283,1510-1511`.
-
-As antigas dependências de fila também perderam o objeto. ABONO pousou em 20/12 e COMPETENCIA-PAGA encerrou sem pouso em 21/12. `app/docs/BACKLOG.md:2345,2567`.
-
-Confirmação independente do hash e histórico completo dos pousos [nao verificado].
-
-## 2. QUANTO AFETA DE VERDADE?
-
-**328 linhas e 296 pessoas com estado diário incorreto**, conforme a medida de 19/12. `x_3_backlog.txt:1868`, `app/docs/BACKLOG.md:1868`.
-
-O censo dos leitores atuais apresenta o seguinte resultado.
-
-| Leitor | Consequência |
-|---|---|
-| Vigia O140 | Considera `False` e `True` igualmente apurados. `app/ponto/services/dia_pago.py:665-666` |
-| Porta do TXT | Publica o contador estrutural O140, fora de `falhas`. `app/folha/porta_export.py:490-500,735-737` |
-| Selo | Conta a ocorrência, sem alterar o veredito pelo O140 isoladamente. `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:287-307,396-409` |
-| Backfill histórico | Seleciona linhas nulas. `app/ponto/services/dia_pago.py:726-737` |
-| Espelho e PDF | Leem listas produzidas pelo motor. `app/ponto/services/espelho.py:384`, `app/relatorios/pdf_espelho.py:293-297` |
-| Prontidão | Consome horas e grade. `app/folha/export.py:1255-1285` |
-| Painel de furos | Consome o estado D4 e os marcos da ata. `app/relatorios/furos.py:138-188` |
-| Rubricas | O campo está expressamente excluído dos campos monetários. `app/ponto/services/dia_pago.py:166-169` |
-| Pauta | A decisão diária usa listas do motor, decisões cadastradas e dias em curso. `app/ponto/services/dia_decidido.py:346-355` |
-
-Existem ainda leitores técnicos que fotografam todos os campos do `DiaPago` e detectam diferenças, incluindo essa coluna. `app/chamados/services/foto_e4b.py:126-131,258-263,300`.
-
-**Nenhum leitor de produção identificado decide tela, prontidão, liberação do TXT, rubrica ou pauta pelo `False` indevido.** Os consumidores específicos do campo são controles de apuração e backfill. `app/ponto/services/dia_pago.py:665-666,726-737`, `app/folha/porta_export.py:735-737`.
-
-A sonda fornecida também possui uma limitação. Ela considera o `False` conhecido e concordante com a ausência na lista dos afirmáveis, deixando passar precisamente este defeito. `logs/REGISTRO-LIMPO/nove_sombra/r.md:796-809`, anexo x_2.
-
-### A lavra seguinte corrige?
-
-**Sim, na próxima lavra elegível e bem-sucedida após o encerramento do dia.** O escritor substitui atomicamente todas as linhas daquela competência e versão. `app/ponto/services/dia_pago.py:380-383`.
-
-A antiguidade do defeito não garante sua correção diária em toda a frota. O cron atual agenda recálculo dos colaboradores tocados e a recusa introduzida pela causa C pode preservar a lavra anterior. `app/config/crons.py:1240-1249`, `app/ponto/services/fechamento.py:1509-1511`.
-
-- Linhas já corrigidas, persistentes ou congeladas em exportada [nao verificado].
-- Dinheiro efetivamente exportado incorretamente por essas linhas [nao verificado].
-- Movimento monetário decorrente da troca isolada do campo nas linhas existentes é zero pelo contrato das rubricas. `app/ponto/services/dia_pago.py:166-169`.
-
-Nenhuma contagem faltante decide a entrada diante do censo atual de consumidores. A sonda adicional fica dispensada pelo critério da ENTRADA-DE-OBRA. `CLAUDE.md:263-272`.
-
-## 3. CABE EM SAIDA QUE JA EXISTE?
-
-**Sim.** A relavratura existente recompõe a resposta quando o dia termina, mediante recálculo elegível. `app/ponto/services/fechamento.py:493-508`, `app/ponto/services/dia_pago.py:365,380-383`.
-
-O erro de representação fica registrado como saldo. A entrada vigente permite encerrar pela saída existente. `CLAUDE.md:270-282`.
-
-## 4. DEPENDE DE JUIZ EM OBRA?
-
-| Causa | Dependência |
-|---|---|
-| B | Pode alterar `datas_falta`, pois a presença de trabalho por dia depende do mapa dos períodos. `app/ponto/motor_calculo_v2.py:2794-2799,3005-3039` |
-| F | Atua na destinação da sobra na grade. Alterações de ata podem repercutir indiretamente nos insumos. `app/escala/utils.py:1994-2012`, `app/ponto/juiz_batida.py:240-247` |
-| H | Atua na cobrança que atravessa meia-noite. `app/chamados/services/disputa_emissao.py:786-813,874-882` |
-
-`dias_encerrados` já existe e aplica em lote o mesmo predicado de encerramento. `app/ponto/turnos.py:2079-2148`.
-
-**A cura proposta mudaria o contrato do escritor e consumiria as autoridades existentes.** Não exigiria modificar o mapa que B está unificando, a grade de F ou a cobrança de H. O conteúdo futuro de `datas_falta` poderá mudar por B. `app/ponto/services/dia_pago.py:151-169`, `app/docs/CORTES.md:1216-1223`.
-
-A dependência de implementação das três causas, portanto, não justifica transformar este saldo em fatia da DIA. `CLAUDE.md:273-275`.
-
-## 5. DECISÃO ÚNICA
-
-**ENCERRAR COM LINHA DE SALDO.**
-
-DECIDIDO PELA LEI ENTRADA-DE-OBRA (2)(3) | contestável. `CLAUDE.md:263-272,282-283`.
-
-Linha de saldo proposta para o BACKLOG, item de `app/docs/BACKLOG.md:1868`.
-
-> FURO-APURADO-FALSE-EM-VEZ-DE-NONE — ENCERRADA SEM POUSO pela ENTRADA-COM-APETITE-V2. Achado permanece em dia_pago.py:365. Medida 19/12: 328 linhas/296 pessoas. Nenhum consumidor decisório de produto identificado. O140 estrutural fora de falhas. Autocorrigível na próxima lavra elegível após encerramento. Persistência em produção [nao verificado]. [nao verificado]
-
-## 6. BRIEF
-
-Sem abertura de construtor, conforme a decisão de encerramento. `CLAUDE.md:282-283`.
-
-## 7. PERGUNTAS DE LEI
-
-**0.**
-
-Leis lidas que resolvem a entrada.
-
-- L-002 — autoridade única. `app/docs/LEIS.md:60`.
-- L-073 — teto temporal pelo instante ou fato encerrado. `app/docs/LEIS.md:102`.
-- L-092 — preservação da exportada. `app/docs/LEIS.md:127`.
-- ENTRADA-COM-APETITE-V2 — impacto, saída existente e encerramento. `CLAUDE.md:255-283`, `app/docs/CORTES.md:972`.
-
-## 23/12 05:19 · sessao 5c39064bbb0f · - · - · origem=Ronald (tmux)
-
-**Leitores decisórios:** nenhum encontrado com semântica de `False` = dia limpo. O vigia O140 distingue nulo de preenchido, a porta publica esse contador fora de `falhas`, e o selo mantém-no fora do veredito. `app/folha/porta_export.py:490-500,735-737,787-789,823,1394-1417`, `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:287-307,349-352,373,396-409`.
-
-A tela, o espelho e a pauta usam outras autoridades para os furos. `app/relatorios/furos.py:138-163,175-188`, `app/ponto/services/espelho.py:371-386`, `app/ponto/services/dia_decidido.py:346-355`, `app/relatorios/pdf_espelho.py:293-297`. Prontidão usa horas e grade. `app/folha/export.py:1255-1285`.
-
-**Leitores técnicos:** inventário do backfill identifica nulos, fotografias e DIFFs genéricos incluem todos os campos concretos, e a reversão confere igualdade integral. `app/ponto/management/commands/apurar_furo_da_exportada.py:56-67,95-113`, `app/chamados/services/foto_e4b.py:126-131,155-174,258-263,300`, `bin/snapshot_o263_comp10.py:88-108`, `bin/restore_o263_comp10.py:122-137`. Outros leitores indiretos [nao verificado].
-
-**Auto-correção:** próxima lavra elegível após encerramento. O cron diário gera células e agenda mensal dos colaboradores tocados, portanto não garante relavrar todos os colaboradores. `app/config/crons.py:467,1240-1249`, `app/ponto/portas/celula.py:1449-1462,1518-1545`, `app/ponto/registro_batida.py:274-284`. Quantas das 328 linhas já se corrigiram [nao verificado].
-
-Não identifiquei número faltante que determine uma decisão negocial e justifique sonda. `app/folha/porta_export.py:735-737`, `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:373,396-409`.
-
-_6687 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6691 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
