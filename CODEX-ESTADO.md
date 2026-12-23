@@ -1,7 +1,21 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 04:24** · publicado em **23/12/2026 04:23** (UTC-3)
+> Ultima resposta processada: **23/12/2026 04:29** · publicado em **23/12/2026 04:30** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 04:29 · sessao d771f8b1591a · SELOS-LENTOS-CENSO-300 · construtor · origem=Code
+
+RESUMO: verde | proximo: certificação pelo Code e opus verificador | onde: bin/tests/test_censo_antes_da_vaga.sh:270
+
+LEI-AKITA: origem=certificado:270, testemunha=Git e recibos:277, RED=caso_copia:574, quem-mais-le=decidir:345 e pai:1000, juizes novos=0, padrao=fonte unica (app/docs/GLOSSARIO.md:11).
+
+- **Cura:** recibos localizados na principal pelo diretório comum do Git. Entradas conferidas na candidata. (`bin/tests/test_censo_antes_da_vaga.sh:277`, `:352`)
+- **BASE:** R1 devolveu vazio; R6 aceitou indevidamente o SHA. R2–R5 verdes. (`:574–606`)
+- **Mutante 1:** restaura `raiz/logs`; morto pelas asserções de R1 e R6. (`:807`)
+- **Mutante 2:** retira `entradas_iguais`; morto por R2 e R3. (`:809`)
+- `_testa_prova_entrada` executado com `falhas=0`, rc 3 esperado. Incluídos controles de symlink, Git separado e repositório nu. (`:593–606`, `:994`)
+
+Bateria de host, selo integral e tempo ≤ 200 s [nao verificado].
 
 ## 23/12 04:24 · sessao 29b6a33eb48c · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
 
@@ -1604,14 +1618,4 @@ A sonda fornecida informa zero pessoas expostas na F6 nas competências 11 e 12,
 
 A cópia não disponibiliza metadados Git verificáveis. A identidade do hash e a comparação integral com a main foram consideradas conforme os anexos fornecidos. [nao verificado]
 
-## 23/12 02:19 · sessao f43d01e10091 · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
-
-RESUMO: verde | proximo: cumprir (a) | onde: app/ponto/tests/test_selo_chokepoint_escrita.py:291
-
-1. **Sem divergência.** O C8 exige “JUSTIFICATIVA ESCRITA AO LADO DO NUMERO” (app/ponto/tests/test_selo_chokepoint_escrita.py:54). A medida fornecida sustenta 225, com folga zero (x_2_pergunta_do_topo.txt:1). O V3 preserva o “teto de 1 volta” (app/docs/CORTES.md:1201), respeitado pela opção (a).
-
-2. **Sem divergência.** “Achado de fora do marco = linha na fila, nunca trabalho agora” (.claude/skills/cura-e-selos/SKILL.md:24-25). O saldo sem vaga respeita o aval.
-
-Fila: economia esperada pelo reaproveitamento e resultados posteriores da suite e do DIFF [nao verificado]. [nao verificado]
-
-_6630 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6631 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
