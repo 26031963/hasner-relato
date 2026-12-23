@@ -1,7 +1,44 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 12:58** · publicado em **23/12/2026 12:59** (UTC-3)
+> Ultima resposta processada: **23/12/2026 13:02** · publicado em **23/12/2026 13:03** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 13:02 · sessao 7f21629c79de · V3-BATERIA-DE-CASOS-PELA-REGRA · construtor · origem=Code
+
+RESUMO: achado | proximo: Code rodar os casos, conferir gêmeos e mutantes, seguir ao opus verificador | onde: app/ponto/tests/test_v3_dobra_split_noturno_porta.py:233
+
+| Caso | Teste | Resposta da regra (min) | Lei | Espera hoje | Gêmeo previsto | [nao verificado]
+|---|---|---|---|---|---|
+| S1 | `test_v3_dobra_split_noturno_porta.py:233` | 420 relógio, 480 legais | L-035 | Vermelho | 240 relógio, 274,285714 legais (`:241`) |
+| S2 | `test_v3_dobra_split_noturno_porta.py:276` | 60 e 100 de intra | L-031, PROMPTS.md:299 | Vermelho | 0 e 0 (`:283`) |
+| S4 | `test_inventario_escala.py:530` | 360 relógio, 411,428571 legais no 6x1, 420 legais no plantão anterior | L-036 | Vermelho | 411,428571 e 480 (`:539`) |
+| col1023 | `test_intervalo_pre_assinalado_contrato.py:738` | 480 trabalhados, intra zero | L-031/032/097 | Verde | — | [nao verificado]
+| col211 | `test_bateria_lavratura.py:1621` | 660 realizados | PROMPTS.md:2003 | Vermelho | 662 (`:1628`) |
+| Item 3 | `test_o62_pausa_sem_marco_no_dia.py:306` | Pausa 0, realizado 240 | L-020/032 | Vermelho | Histórico 60, DNA 0, realizado 240 (`:302`) |
+| col879 | `test_o280_bateria_da_lei.py:6370` | HE zero, 747 pendentes no dia 16 | L-085/097, CORTES.md:869 | Vermelho | HE zero, 5 recusados (`:6377`) |
+
+Todos os testes da tabela estão em `app/ponto/tests/`. As previsões de execução e os gêmeos permanecem [nao verificado]. [nao verificado]
+
+### Mutantes para o RED-CERTO
+
+| Caso | Mutante a matar |
+|---|---|
+| S1 | Perder a prorrogação quando a pausa divide o par (`calculador/regras.py:82-89`). |
+| S2 | Descartar a intra da FT na composição diária (`calculador/regras.py:885-896`). |
+| S4 | Aplicar o fator mensal a todos os vínculos (`calculador/alimentacao.py:479-495,650-653`). |
+| col1023 | Descontar a pausa inteira ou repetir o desconto dos 20 minutos (`motor_calculo_v2.py:2217-2220`). |
+| col211 | Exigir adjacência das pontas da pausa externa (`escala/utils.py:467-487`). |
+| Item 3 | Usar a pausa escalar em lugar da pausa do sábado (`juiz_batida.py:164-189`). |
+| col879 | Usar a autorização do dia seguinte e deixar de devolver os 747 minutos à pendência da jornada (`CORTES.md:869`). |
+
+### Ressalvas
+
+- **S4:** na fixture, a referência mensal é o último vínculo. A asserção inclui o plantão anterior para capturar o fator indevido (`app/ponto/services/fechamento.py:1104-1107`).
+- **col1023:** a janela de HE foi desligada na fixture para isolar o desconto de 20 minutos. A pendência financeira real permanece [nao verificado].
+- **col879:** o total trabalhado ficou de fora, conforme D-7. A geometria integral e a célula de D+1 permanecem [nao verificado].
+- **S3:** excluído por falta de resposta de lei (`app/docs/PROMPTS.md:4215`).
+
+**Entrega:** sete casos normativos e seis gêmeos. Inspeção AST e `git diff --check` concluídas, com alterações exclusivamente aditivas nos seis arquivos autorizados. Suíte, REDs e morte dos mutantes [nao verificado]. [nao verificado]
 
 ## 23/12 12:58 · sessao 0513ed644b20 · ORDEM-CADASTRO-CELULA · construtor · origem=Code
 
@@ -1682,8 +1719,4 @@ O dado x_5 informa 35/35 resultados esperados. Esses ensaios foram considerados 
 
 Tempo efetivo e cobertura dos oito casos [nao verificado].
 
-## 23/12 11:53 · sessao 3beeefc86548 · ESMERIL-DA-FABRICA · verificador · origem=Code
-
-[resposta retida: caminho_de_segredo -- nao se publica credencial nem caminho de segredo]
-
-_6799 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6800 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
