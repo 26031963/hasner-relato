@@ -1,7 +1,767 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 11:54** · publicado em **23/12/2026 11:54** (UTC-3)
+> Ultima resposta processada: **23/12/2026 11:56** · publicado em **23/12/2026 11:57** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 11:56 · sessao 2ac5c54e2106 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
+
+RESUMO: achado | proximo: rodar a sonda | onde: app/ponto/juiz_batida.py:225
+
+```python
+import sys
+sys.dont_write_bytecode = True
+
+import json
+import logging
+import traceback
+from collections import Counter, defaultdict
+from datetime import date, time, timedelta
+
+logging.disable(logging.CRITICAL)
+
+from django.utils import timezone
+from django_tenants.utils import schema_context
+
+PARTE = "0/4"  # "k/n": pk % n == k; somar os contadores das partes
+COMPS = ((10, 2026), (11, 2026), (12, 2026))
+NV = "[nao verificado]"
+ERROS = []
+
+# Conferencia independente da condicao, x_2_oito_dias.json:1-8
+DEVE_PEGAR = {
+    (cid, date.fromisoformat(d)) for cid, d in (
+        (37, "2026-11-14"),
+        (37, "2026-12-14"),
+        (200, "2026-10-29"),
+        (272, "2026-12-03"),
+        (515, "2026-12-06"),
+        (727, "2026-11-10"),
+        (852, "2026-12-15"),
+        (857, "2026-12-05"),
+    )
+}
+
+# app/escala/models.py:1810-1827
+OUTROS = {
+    "hii": "saida_da_pausa",
+    "hii2": "saida_da_pausa",
+    "hfi": "volta_da_pausa",
+    "hfi2": "volta_da_pausa",
+    "hf": "saida_final",
+}
+
+
+def col(cid):
+    return "col%03d" % cid
+
+
+def hora(b):
+    return timezone.localtime(b.timestamp).strftime("%d/%m %H:%M") if b is not None else None
+
+
+def sai(rotulo, **dados):
+    print(rotulo, json.dumps(dados, ensure_ascii=False, default=str, sort_keys=True), flush=True)
+
+
+def erro(quem, etapa):
+    tipo, _, tb = sys.exc_info()
+    onde = ["%s:%d:%s" % (f.filename.rsplit("/", 1)[-1], f.lineno, f.name)
+            for f in traceback.extract_tb(tb)[-4:]]
+    ERROS.append(quem)
+    sai("ERRO", quem=quem, etapa=etapa, tipo=tipo.__name__, onde=onde)
+
+
+def marca(b, gravadas):
+    return dict(id=b.pk, tipo=gravadas.get(b.pk, NV),
+                tipo_turno=b.tipo, hora=hora(b),
+                instante=timezone.localtime(b.timestamp).isoformat())
+
+
+def minutos(b, marco):
+    instante = timezone.localtime(b.timestamp).replace(tzinfo=None)
+    return abs((instante - marco["instante_marco"]).total_seconds()) / 60
+
+
+def cobranca(ch):
+    marcos = []
+    for m in (ch.contexto_json or {}).get("marcos_faltantes") or []:
+        if not isinstance(m, dict):
+            continue
+        try:
+            h = time.fromisoformat(str(m.get("hora"))).strftime("%H:%M")
+        except ValueError:
+            h = None
+        marcos.append(dict(
+            tipo=m.get("tipo") if m.get("tipo") in ("E", "S") else None,
+            hora=h,
+            motivo=m.get("motivo") if m.get("motivo") in (
+                "saida_sem_entrada", "intervalo_saida", "intervalo_volta",
+                "orfao_14h",
+            ) else None,
+            sem_par=m.get("marco") == "batida_sem_par"))
+    return dict(id=ch.pk, status=ch.status_local, categoria=ch.categoria,
+                modulo=ch.modulo_origem, marcos_cobrados=marcos)
+
+
+def caso_do_dia(cel, bs, vinculos, gravadas, conta):
+    from ponto.juiz_batida import periodos_do_dia
+
+    if cel is None:
+        conta["sem_celula"] += 1
+        return None
+
+    # Autoridade da ata, app/ponto/juiz_batida.py:225-371
+    leitura = periodos_do_dia(
+        cel, None, com_intervalo=False, vinculos_por_id=vinculos)
+    papeis = leitura.get("papeis") or []
+    hi = next((m for m in papeis if m["chave"] == "hi"), None)
+
+    if hi is None or hi["instante_marco"] is None:
+        conta["sem_papel_da_entrada"] += 1
+        return None
+    if hi["acesa"] is not True or not hi["luz"]:
+        return None
+
+    apagados = [
+        m for m in papeis
+        if m["chave"] in OUTROS and m["acesa"] is False
+        and m["instante_marco"] is not None
+    ]
+    if not apagados:
+        return None
+
+    # A ata identifica a luz pelo minuto, app/ponto/services/cartorio.py:751-755.
+    # Ambiguidade de identidade, app/ponto/turnos.py:1618-1629.
+    candidatas = [
+        b for b in bs
+        if timezone.localtime(b.timestamp).strftime("%H:%M") == hi["luz"]
+    ]
+    if len(candidatas) != 1:
+        conta["luz_inconclusiva"] += 1
+        return None
+
+    b = candidatas[0]
+    if b.pk not in gravadas or (
+        hi.get("tipo_real") is not None
+        and hi["tipo_real"] not in (gravadas[b.pk], b.tipo)
+    ):
+        conta["luz_inconclusiva"] += 1
+        return None
+
+    dist_hi = minutos(b, hi)
+    outros = []
+    for m in apagados:
+        dist = minutos(b, m)
+        if dist < dist_hi:
+            outros.append(dict(
+                marco=m["chave"], classe=OUTROS[m["chave"]],
+                previsto=m["instante_marco"], distancia_min=round(dist, 2)))
+
+    if not outros:
+        return None
+
+    return dict(
+        marcos_previstos=[
+            dict(marco=m["chave"], tipo=m["tipo"],
+                 previsto=m["instante_marco"], acesa=m["acesa"],
+                 luz=m["luz"], tipo_real=m.get("tipo_real"))
+            for m in papeis
+        ],
+        batidas=[marca(x, gravadas) for x in bs],
+        entrada_acesa_por=marca(b, gravadas),
+        distancia_entrada_min=round(dist_hi, 2),
+        outros_marcos_apagados=outros,
+        veredito=cel.veredito,
+        chamados=None,
+        tarefa=NV,
+        retem=NV,
+        motivo_retencao=NV,
+        dia_pago_lavrado=NV,
+        pago_h=NV,
+    )
+
+
+def total(c, regs, esperado, conta):
+    casos = {(r["cid"], r["dia"]) for r in regs}
+    pegos = esperado & casos
+    faltam = esperado - casos
+
+    classes = {
+        classe: sum(
+            any(m["classe"] == classe for m in r["outros_marcos_apagados"])
+            for r in regs
+        )
+        for classe in sorted(set(OUTROS.values()))
+    }
+
+    sai("TOTAL", comp="%02d/%d" % c,
+        dias=len(regs), pessoas=len({r["cid"] for r in regs}),
+        **classes,
+        com_chamado=sum(bool(r["chamados"]) for r in regs),
+        sem_chamado=sum(r["chamados"] == [] for r in regs),
+        chamado_nao_lido=sum(r["chamados"] is None for r in regs),
+        retidos=sum(r["retem"] is True for r in regs),
+        nao_retidos=sum(r["retem"] is False for r in regs),
+        retencao_nao_lida=sum(r["retem"] == NV for r in regs),
+        sem_hora_paga=sum(r["pago_h"] in (None, 0) for r in regs),
+        pago_zero=sum(r["pago_h"] == 0 for r in regs),
+        pago_nao_sustentado=sum(r["pago_h"] is None for r in regs),
+        pago_nao_lido=sum(r["pago_h"] == NV for r in regs),
+        sem_linha_dia_pago=sum(r["dia_pago_lavrado"] is False for r in regs),
+        x2_esperados=len(esperado), x2_pegos=len(pegos),
+        x2_faltantes=[(col(cid), str(d)) for cid, d in sorted(faltam)],
+        CONFERE="igual" if not faltam else "DIFERENTE",
+        cobertura=dict(conta))
+
+
+def main():
+    from django.db import connection
+    from chamados.catalogo.motor import VIVOS
+    from chamados.juizes import dias_do_fato, dia_do_fato
+    from chamados.models import ChamadoColaborador
+    from chamados.services.tarefa_do_dia import carga_da_tarefa
+    from colaboradores.models import Empresa, Colaborador
+    from folha.export import competencia_entregue, motivos_retencao_celula
+    from ponto.janelas import janela_fechamento
+    from ponto.models import Batida, DiaPago
+    from ponto.services.dia_pago import pago_do_dia
+    from ponto.services.fechamento import universo_da_competencia
+    from ponto.turnos import CargaDaJanela
+
+    k, n = (int(x) for x in PARTE.split("/"))
+    assert 0 <= k < n
+    agora = timezone.now()
+    um_dia = timedelta(days=1)
+    ultima = Batida.objects.order_by("-criado_em").values_list(
+        "criado_em", flat=True).first()
+
+    sai("CABECALHO", parte=PARTE, banco=connection.settings_dict.get("NAME"),
+        agora=timezone.localtime(agora),
+        ultima_batida_gravada=timezone.localtime(ultima) if ultima else None)
+
+    tudo = defaultdict(list)
+    contas = defaultdict(Counter)
+    esperados = defaultdict(set)
+    pendentes = {(cid, d) for cid, d in DEVE_PEGAR if cid % n == k}
+    empresas_x2 = dict(Colaborador.objects.filter(
+        pk__in={cid for cid, _ in pendentes}
+    ).values_list("pk", "empresa_id"))
+    lidos = set()
+
+    for emp in Empresa.objects.filter(pk__in=(1, 2, 3, 4)).order_by("pk"):
+        janelas = {c: janela_fechamento(c[0], c[1], emp) for c in COMPS}
+        pessoas, comps_de = {}, defaultdict(list)
+
+        for c in COMPS:
+            ini, fim = janelas[c]
+            da_comp = {
+                (cid, d) for cid, d in pendentes
+                if empresas_x2.get(cid) == emp.pk and ini <= d <= fim
+            }
+            esperados[c].update(da_comp)
+            pendentes.difference_update(da_comp)
+
+            for p in universo_da_competencia(
+                c[0], c[1], emp.pk
+            ).select_related("empresa"):
+                if p.pk % n == k:
+                    pessoas.setdefault(p.pk, p)
+                    comps_de[p.pk].append(c)
+
+            sai("COMP", comp="%02d/%d" % c, empresa=emp.pk,
+                ini=ini, fim=fim,
+                txt_entregue=bool(competencia_entregue(emp.pk, *c)))
+
+        if not pessoas:
+            continue
+
+        ini0 = min(j[0] for j in janelas.values())
+        fim0 = max(j[1] for j in janelas.values())
+        ids = list(pessoas)
+
+        gravadas = dict(Batida.objects.filter(
+            colaborador_id__in=ids,
+            timestamp__date__range=(ini0 - um_dia, fim0 + 3 * um_dia)
+        ).values_list("pk", "tipo"))
+
+        carga = CargaDaJanela(list(pessoas.values()), ini0, fim0)
+        regs = []
+
+        for cid, p in sorted(pessoas.items()):
+            try:
+                por_dia = defaultdict(dict)
+                for t in carga.turnos(p):
+                    if t.data_turno is not None:
+                        por_dia[t.data_turno].update(
+                            {b.pk: b for b in t.batidas})
+
+                vinculos = carga.vinculos_por_id(cid)
+
+                for c in comps_de[cid]:
+                    ini, fim = janelas[c]
+                    contas[c]["pessoas_no_universo"] += 1
+                    contas[c]["dias_no_universo"] += (fim - ini).days + 1
+
+                    for d, batidas in sorted(por_dia.items()):
+                        if not ini <= d <= fim or not batidas:
+                            continue
+                        contas[c]["dias_com_batida"] += 1
+                        try:
+                            bs = sorted(batidas.values(), key=lambda b: b.timestamp)
+                            r = caso_do_dia(
+                                carga.celula(cid, d), bs, vinculos,
+                                gravadas, contas[c])
+                            if r is not None:
+                                r.update(cid=cid, dia=d, comp=c)
+                                regs.append(r)
+                        except Exception:
+                            contas[c]["dias_com_erro"] += 1
+                            erro(col(cid), "marcos %s" % d)
+
+                lidos.add(cid)
+            except Exception:
+                erro(col(cid), "turnos da janela")
+
+        if not regs:
+            continue
+
+        alvo = sorted({r["cid"] for r in regs})
+        por_chave = defaultdict(list)
+        por_pago = {}
+        por_pessoa = defaultdict(list)
+
+        for r in regs:
+            cid, d, c = r["cid"], r["dia"], r["comp"]
+            por_chave[(cid, d)].append(r)
+            por_pago[(cid, c[0], c[1], d)] = r
+            por_pessoa[(cid, c)].append(r)
+
+        # Chamados vivos, juiz do dia do fato em lote.
+        try:
+            chamados = list(ChamadoColaborador.objects.filter(
+                colaborador_id__in=alvo, status_local__in=VIVOS
+            ).select_related("celula").order_by("pk"))
+            dias = dias_do_fato(chamados)
+            sem_dia = Counter(ch.colaborador_id for ch in chamados
+                              if dias.get(ch.pk) is None)
+
+            for r in regs:
+                r["chamados"] = []
+                r["chamados_vivos_sem_dia"] = sem_dia[r["cid"]]
+
+            for ch in chamados:
+                d = dias.get(ch.pk)
+                for r in por_chave.get((ch.colaborador_id, d), ()):
+                    item = cobranca(ch)
+                    item["dia_forte"] = dia_do_fato(ch, fortes=True) == d
+                    r["chamados"].append(item)
+        except Exception:
+            for r in regs:
+                r["chamados"] = None
+            erro("empresa%d" % emp.pk, "chamados vivos")
+
+        # O pedido atual publicado pela tarefa. [nao verificado]
+        try:
+            carga_t = carga_da_tarefa(
+                [pessoas[cid] for cid in alvo], ini0, fim0, agora)
+            for r in regs:
+                try:
+                    t = carga_t.tarefa(pessoas[r["cid"]], r["dia"])
+                    r["tarefa"] = dict(
+                        rota=t.get("rota"), fio=t.get("fio"), acao=t.get("acao"),
+                        pedidos=[
+                            dict(instancia=i.get("instancia"), tipo=i.get("tipo"),
+                                 hora=i.get("hora"), motivo=i.get("motivo"),
+                                 razao=i.get("razao"),
+                                 acoes=[(a.get("acao"), a.get("de"), a.get("porta"))
+                                        for a in i.get("acoes") or []])
+                            for i in t.get("instancias") or []
+                            if i.get("acoes")
+                        ])
+                except Exception:
+                    erro(col(r["cid"]), "tarefa %s" % r["dia"])
+        except Exception:
+            erro("empresa%d" % emp.pk, "carga da tarefa")
+
+        # Retencao pela porta da folha, somente nas pessoas com casos.
+        for (cid, c), dela in sorted(por_pessoa.items()):
+            try:
+                _, dias = motivos_retencao_celula(
+                    pessoas[cid], *janelas[c],
+                    hoje=timezone.localdate(agora), com_dias=True)
+                motivos = {x["data"]: x["motivo"] for x in dias}
+                for r in dela:
+                    r["retem"] = r["dia"] in motivos
+                    r["motivo_retencao"] = motivos.get(r["dia"])
+            except Exception:
+                erro(col(cid), "retencao da folha")
+
+        # Horas pela lavra do motor da propria competencia.
+        try:
+            linhas = list(DiaPago.objects.filter(
+                colaborador_id__in=alvo,
+                versao="motor", tipo=DiaPago.TIPO_DIA,
+                ano=2026, mes__in=(10, 11, 12),
+                data__range=(ini0, fim0)))
+
+            for r in regs:
+                r["dia_pago_lavrado"] = False
+                r["pago_h"] = None
+
+            for lin in linhas:
+                r = por_pago.get(
+                    (lin.colaborador_id, lin.mes, lin.ano, lin.data))
+                if r is None:
+                    continue
+                r["dia_pago_lavrado"] = True
+                try:
+                    r["pago_h"] = pago_do_dia(lin)
+                except Exception:
+                    r["pago_h"] = NV
+                    erro(col(lin.colaborador_id), "horas pagas")
+        except Exception:
+            erro("empresa%d" % emp.pk, "carga do dia pago")
+
+        for r in regs:
+            tudo[r["comp"]].append(r)
+            sai("DIA", col=col(r["cid"]), empresa=emp.pk,
+                comp="%02d/%d" % r["comp"],
+                **{x: v for x, v in r.items() if x not in ("cid", "comp")})
+
+    for c in COMPS:
+        total(c, tudo[c], esperados[c], contas[c])
+
+    for cid, d in sorted(pendentes):
+        sai("CONFERE", col=col(cid), dia=d, comp=NV,
+            resultado="DIFERENTE", motivo="fora das janelas das empresas 1 a 4")
+
+    sai("LEITURA", parte=PARTE, pessoas_lidas=len(lidos),
+        erros=len(ERROS), quem=sorted(set(ERROS)))
+
+
+from django.db import connection, transaction
+
+try:
+    with schema_context("juliani"):
+        with transaction.atomic():
+            with connection.cursor() as cursor:
+                cursor.execute("SET TRANSACTION READ ONLY")
+            main()
+except Exception:
+    erro("lote", "leitura")
+print("FIM")
+```
+
+- Universo e competência — `universo_da_competencia` e `janela_fechamento`. `app/ponto/services/fechamento.py:511`, `app/ponto/janelas.py:66`
+- Turno e batidas — `CargaDaJanela.turnos`, agrupando pelo dia-turno. `app/ponto/turnos.py:3384`, `app/ponto/turnos.py:3442`
+- Marcos e luzes — `periodos_do_dia`. Distâncias calculadas sobre os instantes previstos fornecidos pelo juiz. `app/ponto/juiz_batida.py:109-122`, `app/ponto/juiz_batida.py:225`
+- Veredito — `CargaDaJanela.celula`, campo `veredito` lavrado. `app/ponto/turnos.py:3309`, `app/folha/export.py:1352`
+- Chamado e pedido — `VIVOS`, `dias_do_fato` e `carga_da_tarefa`. `app/chamados/catalogo/motor.py:24`, `app/chamados/juizes.py:177`, `app/chamados/services/tarefa_do_dia.py:1274`
+- Retenção e horas — `motivos_retencao_celula` e `pago_do_dia`. `app/folha/export.py:1352`, `app/ponto/services/dia_pago.py:964`
+- A ata guarda luz por minuto. Identidade ambígua fica inconclusiva. `app/ponto/services/cartorio.py:751-755`, `app/ponto/turnos.py:1618-1629`
+- Hora efetivamente exportada, tempo de execução inferior a três minutos por parte e conferência real dos oito casos [nao verificado].
+
+## 23/12 11:56 · sessao 4193a9c0d8ae · ORDEM-CADASTRO-CELULA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code certificar RED-CERTO, mutantes e suite | onde: app/folha/services/competencia_paga.py:23
+
+**Construção concluída.** O verde corresponde às verificações estáticas. Execução comportamental [nao verificado]. [nao verificado]
+
+### Cura
+
+- `competencia_ja_paga` delega ao lote de uma tripla e preserva a assinatura e as fontes. `app/folha/services/competencia_paga.py:23`
+- O lote carrega TXT e marca ativa, entregando ao K6 as linhas já anotadas. `app/folha/services/competencia_paga.py:56`
+- Os sete casos exigem duas consultas, tanto para fonte quanto para booleano. `app/folha/tests/test_competencia_ja_paga.py:129`
+- O censo por AST confirmou os mesmos dois pontos de escrita da BASE. `app/folha/services/competencia_paga.py:116` e `:142`
+
+Somente os arquivos do serviço e do teste receberam diff. Os dois leitores continuam em `app/chamados/services/cobranca_folha.py:78` e `app/ponto/services/fechamento.py:1920`.
+
+### RED na BASE
+
+| Asserção | Motivo previsto do RED |
+|---|---|
+| `test_competencia_ja_paga.py:141` | A BASE executa uma consulta sem TXT e três com TXT. |
+| `test_competencia_ja_paga.py:106` | O substituto intercalado deixa o TXT anteriormente lido sem vigência. |
+| `test_competencia_ja_paga.py:116` | A chamada individual da BASE omite `exportacoes`. |
+
+RED por execução e morte dos mutantes [nao verificado].
+
+### Lista de produção contra `9298e0799`
+
+```text
+app/chamados/services/cobranca_folha.py
+app/chamados/views_cobrar.py
+app/core/censo_escritas.py
+app/core/juizes.py
+app/core/portas.py
+app/folha/admin.py
+app/folha/migrations/0014_competenciapagaforadosistema.py
+app/folha/models.py
+app/folha/services/competencia_paga.py
+app/ponto/management/commands/materializar_turnos.py
+app/ponto/services/fechamento.py
+app/templates/chamados/painel_gestao.html
+```
+
+### Mutantes
+
+Os 12 patches passaram individualmente em `git apply --check` sobre a cópia corrigida. As testemunhas abaixo são as asserções previstas para matá-los [nao verificado].
+
+**M1 — K9 volta a ler a marca**
+
+Testemunhas em `app/folha/tests/test_consumidores_competencia_paga.py:690` e `:733`.
+
+```diff
+diff --git a/app/folha/export.py b/app/folha/export.py
+--- a/app/folha/export.py
++++ b/app/folha/export.py
+@@ -730,5 +730,8 @@
+     """
++    from folha.services.competencia_paga import competencia_ja_paga
++
+     _f = []
+-    if competencia_entregue(empresa_id, mes, ano):
+-        _f.append('exportacao')
++    fonte = competencia_ja_paga(empresa_id, mes, ano, fonte=True)
++    if fonte:
++        _f.append(fonte)
+     if colaborador_id:
+```
+
+**M2 — Composição partilhada volta ao K10**
+
+Testemunha em `app/folha/tests/test_consumidores_competencia_paga.py:772`.
+
+```diff
+diff --git a/app/chamados/services/vigia_fio.py b/app/chamados/services/vigia_fio.py
+--- a/app/chamados/services/vigia_fio.py
++++ b/app/chamados/services/vigia_fio.py
+@@ -852,3 +852,3 @@
+         return None
+-    from folha.export import competencia_entregue
++    from folha.services.competencia_paga import competencia_ja_paga
+     from ponto import janelas
+@@ -857,5 +857,5 @@
+     if memo is None:
+-        return bool(competencia_entregue(*k))
++        return competencia_ja_paga(*k)
+     if k not in memo:
+-        memo[k] = bool(competencia_entregue(*k))
++        memo[k] = competencia_ja_paga(*k)
+     return memo[k]
+```
+
+**M3 — Ponta pequena volta ao K10**
+
+Testemunha em `app/folha/tests/test_consumidores_competencia_paga.py:245`.
+
+```diff
+diff --git a/app/ponto/services/ponta_pequena.py b/app/ponto/services/ponta_pequena.py
+--- a/app/ponto/services/ponta_pequena.py
++++ b/app/ponto/services/ponta_pequena.py
+@@ -43,3 +43,3 @@
+     `competencia_do_dia_entregue` para quem pergunta varios dias da mesma competencia."""
+-    from chamados.services.vigia_fio import competencia_do_dia_entregue
++    from folha.services.competencia_paga import competencia_ja_paga, tripla_da_competencia
+     from escala.models import CelulaDia
+@@ -57,3 +57,8 @@
+         return MOTIVO_SEM_CELULA
+-    if competencia_do_dia_entregue(data, colaborador.empresa, memo):
++    tripla = tripla_da_competencia(data, colaborador.empresa)
++    if memo is None:
++        memo = {}
++    if tripla not in memo:
++        memo[tripla] = competencia_ja_paga(*tripla)
++    if memo[tripla]:
+         return MOTIVO_ENTREGUE
+```
+
+**M4 — Porta de HE volta ao K10**
+
+Testemunhas em `app/folha/tests/test_consumidores_competencia_paga.py:257` e `:267`.
+
+```diff
+diff --git a/app/ponto/portas/he.py b/app/ponto/portas/he.py
+--- a/app/ponto/portas/he.py
++++ b/app/ponto/portas/he.py
+@@ -385,3 +385,3 @@
+ 
+-    from chamados.services.vigia_fio import competencia_do_dia_entregue
++    from folha.services.competencia_paga import competencia_ja_paga, tripla_da_competencia
+     if not dry_run:
+@@ -396,3 +396,3 @@
+             cursor.execute(f'LOCK TABLE {tabela} IN SHARE MODE')
+-    if competencia_do_dia_entregue(data, colaborador.empresa):
++    if competencia_ja_paga(*tripla_da_competencia(data, colaborador.empresa)):
+         return {'recusada': False, 'ja_decidido': None, 'minutos': _min, 'entregue': True}
+```
+
+**M5 — Abandono volta ao K10**
+
+Testemunha em `app/folha/tests/test_consumidores_competencia_paga.py:374`.
+
+```diff
+diff --git a/app/ponto/management/commands/marcar_abandono_provisorio.py b/app/ponto/management/commands/marcar_abandono_provisorio.py
+--- a/app/ponto/management/commands/marcar_abandono_provisorio.py
++++ b/app/ponto/management/commands/marcar_abandono_provisorio.py
+@@ -23,3 +23,4 @@
+     def handle(self, *args, **opts):
+-        from folha.export import competencia_entregue, travar_entrega
++        from folha.export import travar_entrega
++        from folha.services.competencia_paga import competencia_ja_paga
+         from ponto.services.fechamento import competencia_do_fato
+@@ -98,3 +99,3 @@
+                     mes, ano = competencia_do_fato(colab, dia)
+-                    if competencia_entregue(colab.empresa_id, mes, ano):
++                    if competencia_ja_paga(colab.empresa_id, mes, ano):
+                         ignorados_entregue += 1
+```
+
+**M6 — Materializar volta a recusar pela marca**
+
+Testemunha em `app/folha/tests/test_consumidores_competencia_paga.py:807`.
+
+```diff
+diff --git a/app/ponto/management/commands/materializar_turnos.py b/app/ponto/management/commands/materializar_turnos.py
+--- a/app/ponto/management/commands/materializar_turnos.py
++++ b/app/ponto/management/commands/materializar_turnos.py
+@@ -42,2 +42,4 @@
+                     motivos.append("paga")
++                if marcos["fonte_pagamento"] == "paga_fora_do_sistema":
++                    motivos.append("paga fora do sistema")
+                 if motivos:
+```
+
+**M7 — Retrato de HE volta ao K10**
+
+Testemunha em `app/folha/tests/test_consumidores_competencia_paga.py:184`.
+
+```diff
+diff --git a/app/ponto/services/he_pendente_lavrado.py b/app/ponto/services/he_pendente_lavrado.py
+--- a/app/ponto/services/he_pendente_lavrado.py
++++ b/app/ponto/services/he_pendente_lavrado.py
+@@ -338,3 +338,3 @@
+     """
+-    from folha.export import competencia_entregue
++    from folha.services.competencia_paga import competencia_ja_paga
+     from ponto import janelas
+@@ -343,3 +343,3 @@
+     _ini_a, _fim_a = janelas.janela_anterior(hoje, empresa)
+-    if not competencia_entregue(empresa.pk, _fim_a.month, _fim_a.year):
++    if not competencia_ja_paga(empresa.pk, _fim_a.month, _fim_a.year):
+         out.append((_fim_a.month, _fim_a.year))
+```
+
+**M8 — Tarefa do dia volta ao K10**
+
+Testemunha em `app/folha/tests/test_consumidores_competencia_paga.py:974`.
+
+```diff
+diff --git a/app/chamados/services/tarefa_do_dia.py b/app/chamados/services/tarefa_do_dia.py
+--- a/app/chamados/services/tarefa_do_dia.py
++++ b/app/chamados/services/tarefa_do_dia.py
+@@ -624,14 +624,6 @@
+                 return barrados
+-            from folha.models import ExportacaoDominio, anotar_vigencia
+-            from folha.export import competencia_entregue
++            from folha.services.competencia_paga import competencias_ja_pagas
+             triplas = {(c.empresa_id, f.month, f.year) for c, d in pares if c.empresa_id
+                        for f in [janela_atual(d, c.empresa)[1]]}
+-            if not triplas:
+-                return set()
+-            linhas = list(ExportacaoDominio.objects.filter(
+-                empresa_id__in={e for e, m, a in triplas},
+-                mes__in={m for e, m, a in triplas}, ano__in={a for e, m, a in triplas}))
+-            anotar_vigencia(linhas)  # uma leitura para TODAS as triplas
+-            entregues = {t for t in triplas if competencia_entregue(*t, exportacoes=[
+-                x for x in linhas if (x.empresa_id, x.mes, x.ano) == t])}
++            entregues = {t for t, paga in competencias_ja_pagas(triplas).items() if paga}
+             return {(c.pk, d) for c, d in pares if c.empresa_id
+```
+
+**M9 — Cobrança deixa de ler a marca**
+
+Testemunha em `app/folha/tests/test_consumidores_competencia_paga.py:150`.
+
+```diff
+diff --git a/app/chamados/services/cobranca_folha.py b/app/chamados/services/cobranca_folha.py
+--- a/app/chamados/services/cobranca_folha.py
++++ b/app/chamados/services/cobranca_folha.py
+@@ -46,3 +46,3 @@
+     from ponto.janelas import janela_atual
+-    from folha.services.competencia_paga import competencia_ja_paga
++    from folha.export import competencia_entregue
+ 
+@@ -77,3 +77,3 @@
+     if chave not in cache:
+-        cache[chave] = competencia_ja_paga(*chave, fonte=True)
++        cache[chave] = 'exportacao' if competencia_entregue(*chave) else None
+     if cache[chave]:
+```
+
+**M10 — Marco deixa de mostrar a marca**
+
+Testemunha em `app/ponto/tests/test_marco_da_competencia.py:88`.
+
+```diff
+diff --git a/app/ponto/services/fechamento.py b/app/ponto/services/fechamento.py
+--- a/app/ponto/services/fechamento.py
++++ b/app/ponto/services/fechamento.py
+@@ -1916,6 +1916,6 @@
+     from django.db.models import Q
+-    from folha.services.competencia_paga import competencia_ja_paga
++    from folha.export import competencia_entregue
+     from holerite.models import Holerite
+     from ponto.models import FechamentoMensal
+-    fonte = competencia_ja_paga(empresa_id, mes, ano, fonte=True)
++    fonte = 'exportacao' if competencia_entregue(empresa_id, mes, ano) else None
+     m = {
+```
+
+**M11 — Individual volta a consultar K6 sem as linhas lidas**
+
+Testemunhas em `app/folha/tests/test_competencia_ja_paga.py:106`, `:116` e `:141`.
+
+```diff
+diff --git a/app/folha/services/competencia_paga.py b/app/folha/services/competencia_paga.py
+--- a/app/folha/services/competencia_paga.py
++++ b/app/folha/services/competencia_paga.py
+@@ -26,3 +26,9 @@
+     tripla = _tripla(empresa_id, mes, ano)
+-    return competencias_ja_pagas([tripla], fontes=fonte)[tripla]
++    from folha.export import competencia_entregue
++
++    if competencia_entregue(*tripla):
++        return 'exportacao' if fonte else True
++    marca = CompetenciaPagaForaDoSistema.objects.filter(
++        empresa_id=tripla[0], mes=tripla[1], ano=tripla[2], ativo=True).exists()
++    return ('paga_fora_do_sistema' if marca else None) if fonte else marca
+ 
+```
+
+**M12 — Individual ignora a marca**
+
+Testemunhas em `app/folha/tests/test_competencia_ja_paga.py:143` e `:294`.
+
+```diff
+diff --git a/app/folha/services/competencia_paga.py b/app/folha/services/competencia_paga.py
+--- a/app/folha/services/competencia_paga.py
++++ b/app/folha/services/competencia_paga.py
+@@ -26,3 +26,6 @@
+     tripla = _tripla(empresa_id, mes, ano)
+-    return competencias_ja_pagas([tripla], fontes=fonte)[tripla]
++    origem = competencias_ja_pagas([tripla], fontes=True)[tripla]
++    if origem == 'paga_fora_do_sistema':
++        origem = None
++    return origem if fonte else origem is not None
+ 
+```
+
+### Fila
+
+A janela das duas leituras do K6 na main segue aberta. O selo exclusivo dessa janela saiu conforme C-3. A cura desta volta passa pelas linhas previamente carregadas pelo K10. `app/folha/export.py:702` e `app/folha/services/competencia_paga.py:68`.
+
+Pendente de certificação pelo Code e opus verificador. Suíte, RED por execução e morte dos 12 mutantes [nao verificado]. [nao verificado]
 
 ## 23/12 11:54 · sessao 359b1b01594a · ESMERIL-DA-FABRICA · verificador · origem=Code
 
@@ -556,28 +1316,4 @@ Há portas concorrentes para o mesmo colaborador. Uma batida deriva sem trava, o
 - Outra batida pode liberar B carimbando uma pergunta absolvida pela célula. Outra emissão pode ocupar C pelo nascimento de pergunta. Ambas adquirem a trava do colaborador, que o primeiro derivador não detém. `app/chamados/reconciliador.py:726–753,788`; `app/chamados/services/disputa_emissao.py:731–745,769–798,498–506`.
 - A sequência completa A/B/C, distribuição de candidatos compatíveis, colabs atingidos e minutos por competência são [nao verificado]. Ausência de produtor nas portas reais também [nao verificado].
 
-## 23/12 09:05 · sessao a43e874fe5dd · O121 · leitura · origem=Code
-
-RESUMO: achado | proximo: encerrar pela saída (3) | onde: CLAUDE.md:282
-
-1. **Alcance de leitura.** A linha 3341 determina os extremos da carga de células e vínculos. Nenhum dia de turno, hora ou soma é decidido diretamente nela. Diapuração ocorre no julgamento posterior. `app/ponto/turnos.py:3341-3355`, `:3247-3255`.
-
-2. **Reuso indisponível.** `_carregar_dias_das_batidas` calcula os extremos internamente, mas devolve turnos e dias julgados. `app/ponto/turnos.py:3202-3216`, `:3243-3256`.
-
-   - Marca anterior ou posterior à janela pode ficar sem contexto. `:3205-3210`.
-   - Histórico vazio ainda exige reserva na carga. `:3342-3346`.
-   - Plantio em D+1 exige extensão mesmo sem marca existente. `:3343`.
-
-3. **Subir para 46 é proibido.** A catraca registra 45 e exige igualdade. A lei veda seu afrouxamento. `app/core/tests/test_medida_turno_do_par.py:140`, `:485-493`; `CLAUDE.md:11-23`, `:163-178`; `app/docs/CORTES.md:840-845`.
-
-4. **Decisão (b).** Executar novo recorte, volta e verificador após 2/2 exige autorização expressa do Ronald. Há precedente dessa exceção em `app/docs/CORTES.md:1368`. O rito vigente determina encerramento pelo teto gasto. `CLAUDE.md:277-283`.
-
-5. A troca exata por leitura de função existente permanece [nao verificado]. O teste curto que cobra a catraca é `test_selo_turno_sem_derivacao_nova`. `app/chamados/tests/test_e3_c8c_sem_banco.py:164-175`.
-
-## 23/12 09:05 · sessao 12c237218e3e · - · - · origem=Ronald (tmux)
-
-- A catraca deve permanecer em 45. O afrouxamento é expressamente proibido. `CLAUDE.md:11-23`, `app/docs/CORTES.md:845`, `app/core/tests/test_medida_turno_do_par.py:140`.
-- Com duas voltas consumidas, uma terceira exige autorização expressa de Ronald. O precedente está em `app/docs/CORTES.md:1368`. O teto da O121 consta em `app/docs/BACKLOG.md:1415`.
-- A saída (3) encerra a obra independente, registra o saldo e utiliza uma saída existente quando aplicável, sem publicar a regressão. `CLAUDE.md:166-178`, `CLAUDE.md:270-283`.
-
-_6783 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6785 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
