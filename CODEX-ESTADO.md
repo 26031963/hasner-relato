@@ -1,7 +1,31 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 15:53** · publicado em **23/12/2026 15:53** (UTC-3)
+> Ultima resposta processada: **23/12/2026 15:55** · publicado em **23/12/2026 15:55** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 15:55 · sessao 326517baeb33 · - · - · origem=Ronald (tmux)
+
+| Item | HEAD e condição | Saída e risco |
+|---|---|---|
+| Corrida entre grades | Ainda possível. `simular_trabalhou(colaborador,data,marcos,pausas,*,agora,batidas=None)` usa grades que releem vínculos e células. `app/ponto/services/veredito_celula.py:388-419,471-484`, `app/escala/utils.py:1438-1445` | Aviso ou bateria v3. Não há escrita pelo GET. POST refaz ensaio sob trava. `app/ponto/services/veredito_celula.py:512-552` |
+| `_abs_marcos` | Duplicação permanece. Trabalho imperfeito com marcos cadastrados chega a `_abs_marcos(data,marcos,pausas=None)`; autoridade existente `cadeia_do_dia(dia,marcos,pausas)`. `app/ponto/services/veredito_celula.py:57-79,411-419`, `app/escala/utils.py:331-364` | Bateria v3. Divergência de dinheiro [nao verificado]. |
+| F5 | Pós-vínculo permanece no atomic sob trava Empresa, após qualquer Resolver bem-sucedido. `reconciliar_apos_vinculo(colaborador,desde,ate=None,autor=None,motivo='',ja_julgados=())`. `app/ponto/views.py:3644-3659`, `app/colaboradores/services/pos_vinculo.py:56-116` | Bateria v3. Contenção da entrega pela trava é possível. `app/folha/export.py:601-620`. Dinheiro incorreto [nao verificado]. |
+| F6 | `recalcular_por_evento` retorna sem relavra se a pessoa está fora de `universo_da_competencia(mes,ano,empresa_id=None)`. `app/ponto/services/fechamento.py:511-572,2355-2368` | Sim, mantém gravado antigo potencialmente incorreto. O leitor de exportação consulta gravados. `app/folha/export.py:881-910`. Saída existente `sem_devido`, `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:97-142`. |
+
+Sonda F6 pode chamar `valores_do_gravado(colaborador,mes,ano)` (`app/ponto/portas/regen_exportada.py:77-84`) no complemento da queryset real do universo, contando pessoas e IDs de mensais. Dias atribuíveis, ocorrência de corrida, atos bem-sucedidos e sua contenção [nao verificado].
+
+Espias com `wraps` das funções reais `grade_dia` e `_abs_marcos`, durante o simulador, contam exposição a múltiplas grades e à função duplicada. Ocorrência concreta da corrida [nao verificado].
+
+Desvio de dieta informado ao coordenador. Uma janela de 146 linhas do comando de pauta foi lida sem justificativa prévia. Nenhum arquivo alterado.
+
+## 23/12 15:55 · sessao 69b7b5ae93e0 · - · - · origem=Ronald (tmux)
+
+- **Faltou/Justificado:** permanece. A view ativa `ato_humano` exclusivamente para Trabalhou avulso, e os outros vereditos gravam ausência aprovada após consultar somente a tranca. `app/ponto/views.py:3633-3636`, `app/ponto/services/veredito_celula.py:529-535,619-630`. A exposição é o veto de `motivo_que_barra_ato_humano(colaborador,dia)` sem tranca e com `veto_de_lancamento(colab,tipo,data,data_fim=None,excluir_pk=None,excluir_ausencias=())` favorável. `app/ponto/services/fechamento.py:2037-2106`, `app/ponto/precedencia.py:514-639`. Pode alterar célula e insumo de competência protegida. `app/ponto/services/veredito_celula.py:245-248`, `app/ponto/services/ausencia.py:232-275,768-770`.
+- **B3:** permanece a possibilidade de corrida. O ato avulso trava Empresa, porém a tranca grava diretamente e a publicação trava apenas o lote. `app/ponto/services/veredito_celula.py:515-535`, `app/ponto/services/fechamento.py:1784-1814`, `app/holerite/management/commands/processar_lote_holerite.py:125-146`. A relavra reconfirma veto. Consequência financeira efetiva [nao verificado]. `app/ponto/services/fechamento.py:2343-2346`.
+- **Trabalhou perfeito:** permanece. A F6 recusa antes do ensaio que reconhece o dia completo. `app/ponto/services/veredito_celula.py:529-551`. Sonda chama `competencia_fechada(colaborador,timestamp,*,data_turno=...)`, `_marcos_do_dia(colaborador,data,*,carga=None)` e `simular_trabalhou(colaborador,data,marcos,pausas,*,agora,batidas=None)` para identificar mensal aprovado e retorno `([], [], '')`. `app/ponto/janelas.py:87-114`, `app/ponto/services/veredito_celula.py:27-54,388-493`. Veto impede escrita.
+- **F1:** materialização da saída curada no HEAD, com rollback e motivo no envelope. `app/ponto/services/justificativa.py:820-824`, `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:1186-1224`. Outros atos de horário ainda propagam falha de relavra na confirmação. `app/ponto/services/veredito_celula.py:287-299`, `app/ponto/views.py:3619-3622`. Uma sonda estática não identifica falhas transacionais reais [nao verificado].
+
+`resolver_dia_oferecido_nas_datas(colaborador,datas,*,agora=None,carga=None)` permite restringir a medida à oferta-base, com `None` indicando desconhecimento. `app/colaboradores/services/calendario.py:293-339`.
 
 ## 23/12 15:53 · sessao 0fc6acc51fdf · IA-RESPONDE-INDISPONIVEL · leitura · origem=Code
 
@@ -2244,71 +2268,4 @@ Reverter somente B deixa:
 
 [truncado em 20000 de 22266 caracteres]
 
-## 23/12 14:35 · sessao ec759a68fda3 · - · - · origem=Ronald (tmux)
-
-- A chamada solicitada deriva fechamento em memória, inclusive sob guarda, com `grava=False`. A escrita mensal e de `DiaPago` ficam em ramos excluídos pelas flags. `app/ponto/services/fechamento.py:755-766,801-818,1184-1201,1389-1506,1570-1576`.
-- Há mensagens de log possíveis durante leitura, inclusive nome numa falha. O SaaS possui `RotatingFileHandler` em `/app/logs/ponto.log`. Suprimir logging no processo da sonda e usar `propagar_falha=True`. `app/ponto/services/fechamento.py:1100-1101,1272-1273,1586-1594`, `app/config/settings/saas.py:160-183`.
-- O fechamento consulta células diretamente e consulta outra vez através da grade. Para o contrafactual integral, substituir somente os objetos `CelulaDia` correspondentes à ata rejulgada em memória, instrumentando temporariamente `ModelIterable.__iter__`. `app/ponto/services/fechamento.py:849-850,1304-1305`, `app/folha/export.py:329-339`, `app/escala/services/leitor_celula.py:494-518`. Execução dessa instrumentação [nao verificado].
-- Comparar o gravado mensal, a leitura atual sem substituição e a leitura com substituição. O efeito isolado da ata é a diferença entre as duas leituras atuais. A soma de efeitos individuais pode divergir do efeito do grupo [nao verificado].
-- Os três mapas diários de minutos devidos podem ser coletados de `por_dia_da_grade`, na chamada real do fechamento. A porta de lavratura diária escreve, portanto não deve ser chamada. `app/ponto/services/fechamento.py:1338-1342`, `app/ponto/services/dia_pago.py:380-421`. Os campos diários restantes são calculados na lavratura, sem retorno de linhas diárias pela porta mensal. `app/ponto/services/dia_pago.py:147-382`, `app/ponto/services/fechamento.py:1389-1395`.
-- A comparação de rubricas emitíveis deve utilizar `eventos_do_fechamento_da_competencia`. A rubrica 8069 é desconto de atraso mais saída antecipada. Horas extras, folga, noturno e intrajornada são acréscimos. DSR reflexo é derivado no Domínio. `app/folha/export.py:388-475`.
-- Pagamento efetivamente realizado, tempo de execução e quantidade atual de divergências [nao verificado].
-
-## 23/12 14:35 · sessao 92f838ee8b28 · V3-BATERIA-DE-CASOS-PELA-REGRA · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 3 | proximo: colher suite inteira | onde: app/ponto/tests/test_o62_pausa_sem_marco_no_dia.py:306
-
-## 1. Retirada dos quatro bloqueios
-
-| Bloqueio anterior | Veredito |
-|---|---|
-| S2 — vigência e classificação | Retirado. `app/ponto/tests/test_v3_dobra_split_noturno_porta.py:220–241` |
-| col1023 — resposta contrária à L-084 | Retirado. O arquivo termina na linha 733. `app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:733` |
-| col879 — geometria e decisão | Retirado. `app/ponto/tests/test_o280_bateria_da_lei.py:6304` |
-| col879 — montagem e controle | Retirado junto com o caso. `app/ponto/tests/test_o280_bateria_da_lei.py:6304` |
-
-Os quatro bloqueios de conteúdo desapareceram. Os imports adicionados pelo diff têm uso nos casos restantes. Persiste uma provável sobra nominal de S2, registrada na fila 3. `app/ponto/tests/test_v3_dobra_split_noturno_porta.py:30`, `:33`, `:183`, `:229`, `app/ponto/tests/test_o62_pausa_sem_marco_no_dia.py:305`.
-
-A comparação independente contra a main `b83ca6726` permanece [nao verificado], pois a cópia veio sem metadados Git.
-
-## 2. Contas refeitas pela regra
-
-| Caso | Conta manual | Veredito |
-|---|---|---|
-| S1 | CLT, 6x1. 00–04 = 240; 05–08 = 180 de prorrogação. Total 420 × 60 ÷ 52,5 = **480 legais**. | Correto. `app/docs/LEIS.md:85`, `app/docs/PROMPTS.md:1937`, `app/ponto/tests/test_v3_dobra_split_noturno_porta.py:192–224` |
-| S4 — vínculo antigo | 12x36, CCT cadastrada, pausa 21–22. Janela noturna 22–05 = 420 × 1 = **420 legais**. | Correto. `app/docs/LEIS.md:86`, `app/ponto/tests/test_inventario_escala.py:58–72`, `:85–89` |
-| S4 — vínculo novo | 6x1. 22–02 = 240; 03–05 = 120. Total 360 × 60 ÷ 52,5 = **411,428571 legais**. | Correto. `app/docs/LEIS.md:86`, `app/ponto/tests/test_inventario_escala.py:505–515` |
-| Sábado | 08–12 = 240. Override sem pausa, piso legal zero. Resultado **240 minutos integrais**. | Correto. `app/docs/LEIS.md:71`, `:82`, `app/escala/models.py:6–15`, `:307–317`, `app/ponto/tests/test_o62_pausa_sem_marco_no_dia.py:277–295` |
-| col211 | 19–07 = 720. Pausa 21–22 = 60. A saída repetida de 21:02 dista dois minutos do marco, enquanto 21:00 coincide com ele. Resultado **660 minutos**. | Correto. `app/docs/CORTES.md:737`, `app/ponto/tests/test_bateria_lavratura.py:1605–1626` |
-
-## 3. Expected failures e provas
-
-| Caso | Asserção normativa | Gêmeo de hoje |
-|---|---|---|
-| S1 | 420 minutos de relógio | 240 de relógio e 274,285714 legais. `app/ponto/tests/test_v3_dobra_split_noturno_porta.py:234–241` |
-| S4 | 420 legais no plantão antigo | 480 legais no plantão antigo; ambos exigem 411,428571 no novo. `app/ponto/tests/test_inventario_escala.py:535–542` |
-| Sábado | `(0, 0, 0, 240)` | `(0, 60, 0, 240)`. `app/ponto/tests/test_o62_pausa_sem_marco_no_dia.py:300–310` |
-
-Os três gêmeos executam os mesmos auxiliares, incluindo cadastro, consultas e asserções intermediárias. A divergência está nas asserções normativas. `app/ponto/tests/test_v3_dobra_split_noturno_porta.py:234–241`, `app/ponto/tests/test_inventario_escala.py:518–542`, `app/ponto/tests/test_o62_pausa_sem_marco_no_dia.py:302–310`.
-
-O recorte fornecido terminou com 320 testes, 15 skips, 16 expected failures e `rc=0`. Os tracebacks individuais e a vinculação independente da execução ao hash desta cópia permanecem [nao verificado]. `x_3_recorte.txt:1–2`. [nao verificado]
-
-**col211:** o mutante MA derrubou precisamente o teste novo, com uma única falha em 53 testes. Isso demonstra sensibilidade à mutação. O valor efetivo produzido pelo mutante nesta volta permanece [nao verificado]. `x_3_recorte.txt:3`. [nao verificado]
-
-## 4. Relógio, cadastro e regressões
-
-- **Relógio:** congelado nos quatro casos, com datas explícitas. `app/ponto/tests/test_bateria_lavratura.py:1604`, `app/ponto/tests/test_inventario_escala.py:25`, `:494`, `app/ponto/tests/test_o62_pausa_sem_marco_no_dia.py:260`, `app/ponto/tests/test_v3_dobra_split_noturno_porta.py:182`.
-- **Cadastro:** nomes de fixture e registros criados pelos próprios testes. A origem fictícia dos identificadores numéricos e sua eventual correspondência com pessoas reais permanecem [nao verificado]. `app/ponto/tests/test_inventario_escala.py:503`, `app/ponto/tests/test_v3_dobra_split_noturno_porta.py:203`, `app/ponto/tests/test_o62_pausa_sem_marco_no_dia.py:274`, `app/ponto/tests/test_bateria_lavratura.py:454`.
-- **Regressões:** nenhuma demonstrada pelo recorte fornecido. Suíte inteira [nao verificado]. `x_3_recorte.txt:2`. [nao verificado]
-
-## 5. Fila
-
-1. **col211 — alcance da referência.** A LEI-PAR-ANINHADO trata de pausa interna completa. A fixture cobre uma saída repetida dentro da pausa externa. O número 660 encontra respaldo no corte de preferência pelo marco. `app/docs/PROMPTS.md:2003`, `app/docs/CORTES.md:737`, `app/ponto/tests/test_bateria_lavratura.py:1614`.
-
-2. **Sábado — vizinho concorrente.** O teste antigo exige 60 minutos para override fixo vazio. A futura correção do leitor datado precisará alinhar esse contrato ao gabarito normativo novo. `app/ponto/tests/test_o62_pausa_sem_marco_no_dia.py:204–205`, `:310`.
-
-3. **Sobra nominal de S2.** A classe `NoturnoProrrogadoEIntraMistaTest` conserva a expressão `IntraMista` embora seus métodos cubram somente S1. A origem exata desse nome na volta anterior permanece [nao verificado]. `app/ponto/tests/test_v3_dobra_split_noturno_porta.py:183–241`.
-
-**Veredito:** liberado pelo conteúdo dos quatro casos. Resultado da suíte inteira [nao verificado]. [nao verificado]
-
-_6850 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6852 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
