@@ -1,7 +1,72 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 13:45** · publicado em **23/12/2026 13:46** (UTC-3)
+> Ultima resposta processada: **23/12/2026 13:50** · publicado em **23/12/2026 13:49** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 13:50 · sessao ec410050f4a0 · - · - · origem=Ronald (tmux)
+
+### RC1-6-EXPORT-FILTRO-NO-JUIZ
+
+0. Viva, com saldo adicional da RAIOX-DIAS-DERIVA-FILA. PAR deixou de travar em 17/12. `app/docs/BACKLOG.md:754,810`.
+1. O TXT filtra os estados previstos, porém a classificação ainda aceita todos os estados. O corte exige centralizar o filtro no juiz. `app/folha/export.py:801-839,881-911`; `app/docs/CORTES.md:658`.
+2. Sonda somente leitura. Comparar `classificar_export` e `montar_linhas_export`, com fechamentos gravados e recalculados em memória, por competência. Contar pessoas divergentes, dias e minutos das rubricas e comparar TXT byte a byte. `app/ponto/services/fechamento.py:654-679`. Em 20/12, 154 pessoas poderiam mudar de porta caso a leitura atravessasse a virada do dia, risco do saldo RAIOX. Delta efetivo da RC1-6 [nao medido]. `app/docs/RELATO.md:3390`.
+3. Cabe nas portas atuais do TXT. Preservar ambas as respostas do juiz, inclusive travas de aprovação. `app/folha/views.py:207-260`; `app/core/juizes.py:338-339`.
+4. FATIA DE O121, com coordenação da K1 e dos selos da pirâmide. `app/docs/BACKLOG.md:1414,2232`; `app/docs/RELATO.md:3426`; `app/docs/ADR/0004-piramide-dos-juizes-camada-aberta.md:73-74`.
+5. Teto proposto de uma volta, após as dependências. `folha/export.py`, `folha/views.py` e respectivos testes. TXT idêntico, 09/10 intactas conforme corte. Qualquer escrita em gravado exportado exige `!`. `app/docs/CORTES.md:658`; `CLAUDE.md:193-195,277-283`.
+
+### FERIADO-RUBRICA-DO-FLAG-CORRENTE
+
+0. Fechada sem obra em 13/12 às 22:22. G segue em sua própria decisão. `app/docs/BACKLOG.md:819`.
+1. A dependência do flag corrente subsiste. `recalcular_fechamento_mes` chama `particionar_ft`, que lê `feriado_vira_folga` e consequentemente `trabalha_em_feriado` do vínculo. O DNA congela outros atributos. `app/ponto/services/fechamento.py:1241-1264`; `app/ponto/calculador/regras.py:418-463`; `app/escala/models.py:1524-1555`; `app/ponto/management/commands/gerar_celulas.py:73-129`.
+2. Em 15/11, zero movimento pelo flag em 31 colab-comp. Col940 apresentou movimento no saldo da 09, de −4,24 para −6,44, pelo fallback de dia sem célula. `app/docs/BACKLOG.md:745,819`. Sonda contrafactual em memória isolando a flag na função `particionar_ft`, comparando minutos por rubrica e dias por competência. A fonte do fallback é `app/escala/models.py:1216-1243,1399-1520`. Minutos e exposição atual [nao medido].
+3. Fecha pela medida. Eventual cadastro incorreto segue a lista ao DP. `app/docs/LEIS.md:124`; `CLAUDE.md:269-275`.
+4. G transferida à FERIADO-K1-MOTOR por corte posterior. A FOLGA-TRABALHADA-RESOLVE altera a porta de decisão em folga. `app/docs/PROMPTS.md:3166`; `app/docs/BACKLOG.md:1165,2389`.
+5. Zero voltas. Alterar retroativamente dados de escala, vínculo, gravado exportado ou motor exigiria `!`. `CLAUDE.md:193-195`.
+
+### FRAC5-MINIMO-5
+
+0. Viva guardada, sem autorização de pouso. FRAC5 original absorvida. `app/docs/BACKLOG.md:804,806`; `app/docs/PROMPTS.md:2290`.
+1. O juiz verifica máximo de três frações e uma com pelo menos 14 dias. Uma fração adicional de 1–4 dias passa. `app/ferias/models.py:264-273,357-386`. Agendar chama `clean`, remarcar usa `_trocar_janela` e aprovar chama `full_clean`. `app/ferias/services.py:330-332,717-762,802`.
+2. Em 14/11, cinco agendamentos, zero frações inferiores a cinco dias. `app/docs/CORTES.md:663`. Histórico [nao medido]. Sonda agrupa agendamentos válidos por período aquisitivo, roda `violacoes_de_fracionamento`, cruza frações de 1–4 dias com a grade real da competência, conta colabs/dias/minutos e compara abono em leitura. `app/ferias/models.py:264-273,362-365`; `app/folha/export.py:329-338`; `app/ponto/services/dia_pago.py:386-421`.
+3. Aviso ao DP já previsto em `app/docs/RELATO.md:10312`. A autorização de construir e pousar a correção guardada depende de novo corte. `app/docs/RELATO.md:17456-17462`.
+4. Dependência direta das cinco obras vivas [nao verificado]. A regra de fracionamento consta do conflito de CCT registrado. `app/docs/LEIS.md:852`.
+5. Zero voltas independentes agora. Após nova medida e corte autorizando a cura, propor uma volta para `ferias/models.py`, `services.py`, `situacao.py` e testes. Cura na porta de férias sem alteração dos arquivos invioláveis, condicionada ao escopo do corte. `app/docs/BACKLOG.md:806`; `CLAUDE.md:193-195,277-283`.
+
+### HJ-093
+
+0. Absorvida pela JUSTIFICATIVA-PAGA-O-PERIODO, que permanece reaberta. `app/docs/BACKLOG.md:816,2570`; `app/docs/CORTES.md:709`.
+1. A pergunta viva por resposta sem veredito está correta pela O168. `app/chamados/models.py:2082-2136`; `app/docs/CORTES.md:651`. O admin pode recusar com motivo. `app/chamados/services/validacao.py:985-1021`. A dimensão financeira permanece divergente da regra. A grade marca justificativa aprovada pelo dia, o cartório dispensa lâmpadas faltantes, o fechamento injeta datas justificadas, o motor abona dias previstos sem trabalho. `app/escala/utils.py:1317-1327,1386-1391`; `app/ponto/services/cartorio.py:860-891`; `app/ponto/services/fechamento.py:914-922`; `app/ponto/motor_calculo_v2.py:3001-3050`. A regra exige pagar o complemento até o previsto. `app/docs/CORTES.md:693`.
+2. Em 13/12 às 23:42, 24 dias de 22 colabs em out/emp2. Minutos [nao medido], entregue [nao verificado]. `app/docs/BACKLOG.md:816`. Sonda pelo universo completo da competência, justificativas aprovadas `esqueci_saida` sem saída informada, cruzando atas com dispensa por justificativa, grade soberana, `por_dia_da_grade` e `recalcular_fechamento_mes(somente_leitura=True, retornar_objeto=True, calcular_devido=True)`. Medir dias, abono, faltas, DSR e minutos por competência, separando ausência de âncora. `app/ponto/models.py:120-154`; `app/folha/export.py:329-338`; `app/ponto/services/dia_pago.py:386-421`; `app/ponto/services/fechamento.py:654-679`.
+3. Recusa humana e cadastro pela porta existente. Esqueci saída sem batida casada é CADASTRO pela regra. `app/docs/CORTES.md:614`. Cura financeira estrutural segue a dona.
+4. FATIA DE JUSTIFICATIVA-PAGA-O-PERIODO. Coordenar a K1 para cobrança e marco da competência paga, e O121 se houver alteração nas portas humanas. `app/docs/BACKLOG.md:2570`; `app/docs/PROMPTS.md:4297`.
+5. Propor uma volta de sonda e uma de cura na dona, após comprovação financeira. Possíveis arquivos `escala/utils.py`, `ponto/services/cartorio.py`, `fechamento.py`, `dia_pago.py` e testes. Motor ou gravado exportado exigem `!`. A condição histórica exige zero faltas inteiras adicionais, zero DSR perdido adicional e proteção das exportadas. `app/docs/CORTES.md:614,693`; `CLAUDE.md:193-195`.
+
+| Obra | Viva | Saída | Medida | Próximo passo |
+|---|---|---|---|---|
+| RC1-6 | Sim | FATIA DE O121 | 154 risco de virada do relógio, delta [nao medido] | Sonda conjunta, `RELATO.md:3390` |
+| FERIADO-RUBRICA | Não | FECHAR | 0/31 | Manter G na dona, `BACKLOG.md:819` |
+| FRAC5-MINIMO-5 | Sim, guardada | LISTA AO DP | 0/5 agendamentos históricos | Medir e emitir aviso, `RELATO.md:10312` |
+| HJ-093 | Não, absorvida | FATIA DE JUSTIFICATIVA-PAGA-O-PERIODO | 22 colabs, 24 dias, minutos [nao medido] | Sonda da dona e decisão humana, `BACKLOG.md:816` |
+
+Nenhuma dessas quatro linhas prova dinheiro incorreto já entregue pela própria classe analisada. `app/docs/BACKLOG.md:806,810,816,819`; [nao verificado].
+
+## 23/12 13:49 · sessao 704d88fd7971 · - · - · origem=Ronald (tmux)
+
+| Linha | Viva independente | Saída | Medida | Próximo passo |
+|---|---|---|---|---|
+| DESLIGAR-LIQUIDA-TUDO | Não | FECHAR | 48 chamados de 10 desligados no saldo de 18/12. Dias/minutos [nao medido] | DRY administrativo. Passivo arquivado e aplicação proibida. Origem pousada. `BACKLOG.md:2074,2385`, `PROMPTS.md:3994`, `RELATO.md:14881` |
+| HJ-091-REJEITADA-SOBREVIVE-A-JANELA | Não | LISTA AO DP | 18 candidatos, nenhuma sequência provada em 13/12. Minutos [nao medido] | Conferir aviso na edição. Preservação após saída e retorno da janela exige lei. `BACKLOG.md:750`, `ferias/views.py:525-530,560-565`, `ponto/services/ausencia.py:1711-1728` |
+| PARIDADE-ABSOLVIDAS-168 | Não | FECHAR | 168 respostas, 70 colabs, 103 destinadas à obra BUG-PAR, comps 07–11. Dias/minutos [nao medido] | DRY pela porta existente, saldo entregue ao DP. `BACKLOG.md:752`, `RELATO-ARQUIVO.md:44841,46340-46342`, `CORTES.md:1003` |
+| RAIOX-DIAS-DERIVA | Não | JA FAZ | Em 13/12, 148 colabs com contagem errada, 146 colabs e 620 dias divergentes. Minutos [nao medido] | Fechar original. Resíduo do relógio e leitura repetida na RC1-6. `BACKLOG.md:753-754`, `RELATO.md:9112,3390` |
+
+As quatro consolidações completas, com caminhos, sondas, leis, dependências e limites das voltas, foram encaminhadas ao agente principal.
+
+## 23/12 13:49 · sessao 7b5b3ef00235 · - · - · origem=Ronald (tmux)
+
+- **SITUACAO-LEITOR-CRU** — não viva, pousada em 03/12 às 19:55. O juiz funciona por objeto e lote. Resta filtro cru por situação ativa na trava de âncora, cuja equivalência ao juiz exige medida e decisão de escopo. **JA FAZ**, 0 voltas da obra original. `app/docs/BACKLOG.md:755`, `app/colaboradores/services/desligamento.py:27`, `app/folha/export.py:928`.
+- **PAR-CONFIRMADO-PELO-SUPERVISOR** — não viva, substituída pela PAR, posteriormente encerrada sem pouso. O resíduo HJ026 pertence à DIA-DA-BATIDA-JUIZ-UNICO. **FECHAR** a linha original, lista ao DP e fatia da dona. Medidos 2 colabs e 2.404 minutos nas competências 11 e 12, repartição [nao medido]. `app/docs/BACKLOG.md:761`, `app/docs/CORTES.md:804`, `app/docs/CORTES.md:810`, `app/docs/CORTES.md:907`.
+- **RC1-2-VENCENDO-EXCLUI-VENCIDO** — não abre. O juiz exclui vencidos, mas o serviço e a lista possuem filtro divergente. 0 de 28 períodos afetados em 12/12. **FECHAR**, reabrir conforme a entrada vigente. `app/docs/BACKLOG.md:777`, `app/docs/RELATO.md:9228`, `app/ferias/models.py:255`, `app/ferias/services.py:256`, `app/ferias/views.py:64`.
+- **RC1-3-FRACAO-14** — baixa em 12/12, texto alinhado ao juiz. **JA FAZ**, 0 voltas. A cobrança de cinco dias pertence à FRAC5-MINIMO-5. Medida anterior de cinco agendados, nenhum abaixo de cinco dias. `app/docs/RELATO.md:9223`, `app/docs/CORTES.md:663`, `app/templates/ferias/agendar.html:10`, `app/ferias/models.py:264`.
 
 ## 23/12 13:45 · sessao 82c7d8ebb1aa · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
 
@@ -1393,59 +1458,4 @@ Leitura concluída. Nenhum arquivo criado, editado ou apagado. Resultados de exe
 
 A lista existente para regularização humana cabe na L-099. Mudar a atribuição comum exige decidir o critério que distingue a entrada realmente atrasada da entrada esquecida. `app/docs/LEIS.md:124`, `app/escala/utils.py:523-535`.
 
-## 23/12 12:47 · sessao 52b9ad12d372 · - · - · origem=Ronald (tmux)
-
-**Q1 — Falha no casamento.** A L-033 exige “dia com entrada E saida batidas” (LEIS.md:83). A entrada de x_1 está ausente. O exportador consulta corretamente a autoridade `periodos_do_dia` (export.py:1299-1306,1324-1331). Esta reconhece a ponta acesa pela ata (juiz_batida.py:341-360), que recebeu indevidamente a primeira S como cabeça (utils.py:471,554-555,580-605). A regra específica de casamento precisa de decisão.
-
-**Alternativas:**
-
-- **Menor, sem construção.** Lista ao DP com confirmação e inclusão da entrada pelo fluxo existente (regularizacao_editar.html:49-68). Zero retenções novas automáticas. Regularização efetiva [nao verificado].
-- **Só folha.** A trava extra no exportador julgaria novamente os marcos, contrariando export.py:1299-1306. Afetaria também o vigia, prévia e fora da folha (vigia_pausa.py:62,125-127,157; previa.py:180; fora_da_folha.py:125). Não corrige o chamado.
-- **Só chamado.** A contagem alternativa já detecta E faltante (servico_jornada.py:480-489), mas a emissão por ata foi deliberadamente separada desse caminho (disputa_emissao.py:1314-1318,1334-1340). A substituição criaria divergência. cartorio.py:2290-2293 diz “recasar aqui seria um segundo dono do mesmo fato”.
-- **Casamento.** Atribuir a primeira S à ida e apagar `hi`. A folha retém pela regra existente, selada em test_furo_so_intervalo_nao_retem.py:94-96. O chamado aponta entrada via cartorio.py:2328-2354. Afeta também Zona 5 e `cumpriu_a_volta` (utils.py:622-627). O motor deixa o dia aberto seguir pelo pareamento geométrico (motor_calculo_v2.py:689-692). Efeito monetário [nao verificado].
-
-A via `batida_sem_par` também existe, mas requer sobra `SAIDA_SEM_ENTRADA` com realizado positivo (orfa_classe.py:48-55) e todas as lâmpadas acesas para a nova ponta (supra_juiz.py:383-385). O caso medido tem a pausa apagada.
-
-O teto conhecido de novas pessoas sujeitas à retenção é 12 na comp 11 e 20 na comp 12, pelo anexo x_1. Retenções incrementais efetivas [nao verificado], inclusive porque isentos e desligados são dispensados (export.py:1382-1388).
-
-## 23/12 12:47 · sessao 3d11b80423c1 · - · - · origem=Ronald (tmux)
-
-**ENTRADA-DE-OBRA**
-
-1. Há defeito na identificação da falta, conforme x_1 e `app/escala/utils.py:554-605`. A regularização individual existe.
-2. Comp. 11: 12 pessoas, 12 dias, 3.660 minutos previstos, quatro dias zerados. Comp. 12: 20 pessoas, 24 dias, aproximadamente 6.900 minutos previstos, seis dias zerados. Ambos superam o limiar de dez pessoas (`CLAUDE.md:263-268`). Validação de falsos positivos e negativos [nao verificado].
-3. Cabe lista ao DP, com inclusão da entrada pela regularização existente (`app/templates/chamados/regularizacao_editar.html:43-68`). Essa solução depende da decisão individual.
-4. A dona é a DIA-DA-BATIDA-JUIZ-UNICO. `app/docs/BACKLOG.md:958` manda os leitores consultar `_match_marcos` e declara “TRIPWIRE: selo AST casamento batida x marco fora do juiz = VERMELHO”. O item 4 determina “vira fatia k/N da dona” (`CLAUDE.md:273-275`).
-5. Teto sugerido de zero voltas agora. Se houver corte para construção, uma volta pelo teto vigente: “construcao que estourar encerra com lista e volta ao chat, sem segunda volta” (`app/docs/CORTES.md:1219`).
-
-**Cortes restantes.** `DIA-LISTA-UNICA-AO-DP-V3-2312-0935` prevê lista e desenho da regra fixa exclusivamente para as causas nomeadas, com decisão de construir reservada ao Ronald (`app/docs/CORTES.md:1502-1512`). A aplicação à classe S/E/S não está determinada nesse texto.
-
-O `CORTE-FOLHA-UNIDADE-1711` preserva a “isencao L-033 pelo leitor nao_retem_pela_pausa” (`app/docs/CORTES.md:727`). O corte do contador exige “furo_so_intervalo que bloqueia apto = 0” (`app/docs/CORTES.json:669`). Ambos dependem da classificação correta do furo. A classificação desta primeira S continua sem decisão específica.
-
-O último estado nominal de JUIZ-DO-PAR-GRUPO-1 é “pouso 1 NO AR 9ed75130 29/10 20:1x (DIFF ZERO); pouso 2 (detector) a seguir” (`app/docs/BACKLOG.md:958`). Fechamento posterior [nao verificado].
-
-## 23/12 12:47 · sessao 9c7737d9114b · - · - · origem=Ronald (tmux)
-
-**Bateria O280** — 180 métodos de teste, 13 com `expectedFailure`. O catálogo possui 152 IDs, dos quais 139 exercitáveis e 13 classificados como `fora`. A matriz possui 60 chaves. São contagens estáticas, distintas dos 174 testes históricos do BACKLOG. (`app/ponto/tests/test_o280_bateria_da_lei.py:199-284,1110-6300`; `app/docs/BACKLOG.md:1779`).
-
-Extensões diretamente relacionadas, com contagem por métodos declarados:
-
-| Arquivo em `app/ponto/tests/` | Métodos |
-|---|---:|
-| `test_o287_leg2_absurdos_do_esmeril.py:64-523` | 11 |
-| `test_bob_dia_pago_se_contradiz.py:131-244` | 10 |
-| `test_v3_dobra_sem_noturna.py:60-116` | 6 |
-| `test_v3_dobra_split_noturno_porta.py:75-150` | 5 |
-| `test_v3_parei_p5_parte_menor_que_todo.py:50-531` | 34 |
-| `test_s6_intermitente_feriado.py:133-168` | 6 |
-| `test_feriado_sem_limite_do_suprimido.py:31-541` | 33 |
-| `test_inventario_escala.py:188-473` | 15 |
-| `test_inventario_ausencia.py:27-263` | 12 |
-
-**Propriedades** — partição e idempotência cobertas no cálculo e releitura (`test_o280_bateria_da_lei.py:2872,2945,5538,5594`). Previsto independente do realizado em `test_bob_dia_pago_se_contradiz.py:236`. Igualdade entre fechamento, DiaPago motor, DiaPago oráculo e motor direto em casos de pontualidade (`test_abono_parcial_abate_a_ponta.py:79-127`). Igualdade geral entre espelho, fechamento, exportação e DiaPago [nao verificado].
-
-**RED conhecido** — `@unittest.expectedFailure`, preservando o gabarito normativo e identificando o dono da pendência. A bateria documenta também o gêmeo medido e a remoção obrigatória do pino quando a lei passar a ser atendida (`test_o280_bateria_da_lei.py:50-67,6225-6229`, `app/docs/BACKLOG.md:2980`). Dúvida de lei usa `skip` com pergunta escrita (`app/docs/BACKLOG.md:1779`, `test_inventario_escala.py:381`).
-
-Os 174 testes OK, 151 IDs, 76 itens de matriz e o estado de `wt-v3` são registros históricos (`app/docs/BACKLOG.md:1779`). Execução atual e situação de commit [nao verificado].
-
-_6808 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6811 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
