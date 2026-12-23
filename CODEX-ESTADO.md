@@ -1,7 +1,23 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 09:29** · publicado em **23/12/2026 09:30** (UTC-3)
+> Ultima resposta processada: **23/12/2026 11:49** · publicado em **23/12/2026 11:49** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 11:49 · sessao d35cf8067473 · - · - · origem=Ronald (tmux)
+
+**2.** O juiz `classificar_falta` identifica a entrada pela contagem de tipos. Com 1 E e 2 S frente a 2 E e 2 S previstos, devolve `saida_sem_entrada`, superadas as guardas. O repasse comum usa esse resultado. Para chamado passado `batida_ausente` com marcos nomeados, porém, prevalece a ATA, produzindo pergunta sobre a pausa apagada. `app/escala/servico_jornada.py:478-489`, `app/chamados/services/disputa_emissao.py:817-842,1314-1342,1366-1381`.
+
+O DP vê pergunta, data, resposta e efeito previsto da validação. Validar a S 02:00 de col515 reutilizaria a S 01:51, dentro dos 20 minutos, encerrando a pendência sem nova batida. A resposta efetivamente registrada não consta no anexo, portanto o resultado real é `[nao verificado]`. `app/templates/chamados/partials/modal_fio.html:159-186,220-224,267-325`, `app/chamados/juizes.py:241-253,334-342`, `app/chamados/services/materializacao.py:1043-1049,1616-1630`.
+
+**4.** A lista ao DP pode encaminhar a conferência e regularização pela porta existente, que aceita inclusão explícita de entrada mediante confirmação do colaborador. Disputa aberta impede a materialização até sua resolução. `app/templates/chamados/regularizacao_editar.html:43-68`, `app/chamados/services/regularizacao_ext.py:37-78,117-125,183-185`, `app/docs/LEIS.md:124`. Mudar o texto da pergunta isoladamente deixa o marco apagado e a seleção de ações conforme a ATA. `app/chamados/services/disputa_emissao.py:978-987`, `app/chamados/services/tarefa_do_dia.py:301-360`.
+
+## 23/12 11:49 · sessao e881e80272d7 · - · - · origem=Ronald (tmux)
+
+5. `JUIZ-DO-PAR-GRUPO-1` migra leitores para `_match_marcos`, com primeiro pouso publicado e segundo pendente no registro. `DIA-DA-BATIDA-JUIZ-UNICO` unifica a entrada do juiz do turno. Eventual mudança deve integrar a obra dona. `app/docs/BACKLOG.md:958`, `app/docs/BACKLOG.md:1943`, `CLAUDE.md:271-274`.
+
+6. **A lei manda fazer assim.** O corte `JUIZ-DO-PAR-CURA-NA-FONTE` determina que o papel de entrada reconhecido pelo pareador ocupe o primeiro marco, salvo quando o retorno da pausa for o marco mais próximo. L-087 confirma que o tipo gravado não decide o papel. `app/docs/PROMPTS.md:1598`, `app/escala/utils.py:527-535`, `app/escala/utils.py:554-555`, `app/docs/LEIS.md:121`.
+
+7. Teto sugerido de zero voltas agora. Encaminhar ao DP e medir a classe. Se a medida e eventual revisão da lei justificarem construção, duas voltas na obra dona, seguindo o precedente do ensaio. `CLAUDE.md:263-282`, `app/docs/BACKLOG.md:1943`.
 
 ## 23/12 09:29 · sessao 3653a650bf76 · O121 · verificador · origem=Code
 
@@ -1450,22 +1466,4 @@ A implementação efetiva da K1, a equivalência com o commit `9298e0799` e a el
 
 **Limite da conferência:** somente os anexos fornecidos e o código disponível. Houve sobreposição de janelas de leitura ao recuperar saídas truncadas [nao verificado].
 
-## 23/12 08:43 · sessao 29b726ee3be1 · - · - · origem=Ronald (tmux)
-
-Todos os argumentos da projeção diária estão disponíveis antes da captura em `_forma_da_leitura`. `app/ponto/services/fechamento.py:1019,1046,1108,1113,1159,1182,1245,1283,1284,1339,1395`
-
-A opção `lavrar_dias_pagos` deve permanecer `False`, pois ativa o caminho de escrita quando verdadeira. `app/ponto/services/fechamento.py:755`
-
-A função `rubricas_do_dia` lê os campos da linha diária projetada, com horas e `minutos_extra` em minutos. `app/ponto/services/dia_pago.py:994-1021`
-
-## 23/12 08:41 · sessao 29b726ee3be1 · - · - · origem=Ronald (tmux)
-
-Roteiro integrado enviado em três partes. O fechamento real pode comparar os mensais e os períodos calculados pelo motor, enquanto a chamada de `rubricas_por_dia()` mede as rubricas do oráculo com os mesmos insumos da folha. `app/ponto/services/fechamento.py:1389,1525`
-
-A atribuição do histórico sem dia ocorre no consumo de `_intra_minima()`. `app/ponto/motor_calculo_v2.py:2129,3214,3424,3681`
-
-A comparação das rubricas finais entregues por dia, incluindo a partição da folga e o crédito de atraso, permanece [nao verificado] quando se utiliza apenas `ResultadoMes`. `app/ponto/services/fechamento.py:1242,1282`
-
-Nenhum roteiro executado em produção. [nao verificado]
-
-_6771 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6773 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
