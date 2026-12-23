@@ -1,7 +1,110 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 14:53** · publicado em **23/12/2026 14:54** (UTC-3)
+> Ultima resposta processada: **23/12/2026 15:03** · publicado em **23/12/2026 15:04** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 15:03 · sessao ce86e361443a · ESMERIL-DA-FABRICA · verificador · origem=Code
+
+RESUMO: verde | proximo: registrar o aval e fechar o contrato de instrumento antes de construir | onde: .claude/skills/fila-e-dossie/SKILL.md:36
+
+## 1. Conferência contra os cortes e leis
+
+**O aval é compatível com a construção do registro redesenhado, dentro do escopo escolhido por Ronald.** `x_1_aval.txt:1`, `x_2_pergunta.txt:1`.
+
+- **Moratória:** a autorização antiga era expressamente limitada: “excecao a moratoria de ferramenta so para esta fatia” (`app/docs/CORTES.md:821`). Sua extensão alcançava a fatia b por ser “a segunda parte do mesmo registro” (`app/docs/CORTES.md:1350`).
+- **Encerramento confirmado:** “23/12 11:54 fatia a (registro unico de tentativas) ENCERRADA sem pouso [...] fatia b nao abre” (`app/docs/BACKLOG.md:3018`). Os três laudos somaram 22 bloqueios (`app/docs/RELATO.md:1596-1598`).
+- **Autorização atual:** Ronald respondeu diretamente ao PAREI escolhendo a alternativa de redesenhar e incorporando seu teto, casos e pronto. Interpreto essa resposta como autorização específica posterior ao encerramento, suficiente para este redesenho. `x_1_aval.txt:1`, `x_2_pergunta.txt:1`, `.claude/skills/paradas-e-avais/SKILL.md:35-39`.
+- A autorização atual altera o antigo pronto de registrar todos os jobs, medir suas causas e migrar um leitor. Altera também a necessidade da fatia b. `app/docs/CORTES.md:821`, `app/docs/CORTES.md:1351-1353`, `x_3_redesenho.md:226-244`.
+- A extinção geral da moratória de ferramenta permanece [nao verificado]. Sua condição original consta em `app/docs/PROMPTS.md:3870`, item (2).
+
+**O CONTRATO-DE-INSTRUMENTO continua obrigatório.** O trecho decisivo é:
+
+> instrumento, hook, wrapper, cron ou regra de pista novos so depois de CONTRATO de 5 linhas no RELATO (quem chama, quem espera, falha/limite, medida, quem desliga), mandado UMA vez ao Codex.
+
+`.claude/skills/fila-e-dossie/SKILL.md:36`.
+
+O desenho fornece matéria para esse contrato em `x_3_redesenho.md:180-196,232-235,264`. A identidade do chamador durante a semana, a responsabilidade pela espera e quem desliga ainda precisam ser fechadas. O registro desse contrato no RELATO é [nao verificado].
+
+O pronto de uma semana é compatível com a exigência de “PRIMEIRO EFEITO REAL medido em producao”. `.claude/skills/raias-e-pouso/SKILL.md:68-73`.
+
+## 2. ENTRADA-DE-OBRA
+
+| Pergunta | Resposta |
+|---|---|
+| **1. Já faz ou é produção?** | Em parte. O systemd supervisiona, mas perde a unidade verde e não fornece registro durável da tentativa. `CLAUDE.md:259-261`, `x_3_redesenho.md:62-74`. | [nao verificado]
+| **2. Quanto afeta?** | Instrumento da esteira. Dos 60 bloqueios, 27 desaparecem pelo desenho, 17 ficam e 16 saem por escopo. Benefício futuro depende do orquestrador. Colabs, dias e minutos por competência [nao verificado]. `CLAUDE.md:262-268`, `x_3_redesenho.md:9-11`. |
+| **3. Cabe em saída existente?** | A supervisão cabe no systemd existente. A persistência da identidade e do término permanece descoberta. `CLAUDE.md:269-271`, `x_3_redesenho.md:62-74`. |
+| **4. Depende de juiz em obra?** | Não pelo escopo escrito. As portas permanecem intactas e a política dos juízes permanece onde está. `CLAUDE.md:272-275`, `x_3_redesenho.md:180,245`. |
+| **5. Apetite?** | Sim. Duas voltas, 200 linhas de código e 250 de teste. `CLAUDE.md:276-281`, `x_3_redesenho.md:232`. | [nao verificado]
+
+## 3. Pétrea, mão única e responsáveis
+
+O arquivo novo em `bin/` fica fora da lista pétrea fechada, desde que seja realmente um arquivo independente. O trecho decisivo é:
+
+```python
+if p in FECHADA: return True
+return p.startswith("bin/tests/") and any(_NOME_RE.search(t) for t in ler(p))
+```
+
+`bin/codex_pergunta.sh:348-350`.
+
+Um selo novo que nomeie exclusivamente esse supervisor também fica fora da pétrea. O reconhecimento considera nomes dos arquivos e módulos da lista no texto do selo. `bin/codex_pergunta.sh:345-350`.
+
+**A classificação esperada é mão dupla por caminho**, ressalvados os nomes definitivos dos arquivos e a leitura do diff. `bin/mao_unica.py:233-292`. O conteúdo definitivo é [nao verificado].
+
+- **Construtor:** Codex, em cópia própria, incluindo código e teste. `CLAUDE.md:329-332`. [nao verificado]
+- **Leitura final:** opus, pois há concorrência entre supervisor, unidade e gancho de fim. `CLAUDE.md:176-178`, `x_3_redesenho.md:186-189`.
+- **Merge:** exige `APROVA-DIFF` mesmo para `bin/` comum. `.claude/skills/codex-e-agentes/SKILL.md:28-32`, `bin/disjuntor.py:2576,2600-2604`.
+
+## 4. Casos, teto, encerramento e pronto
+
+Os oito casos estão escritos literalmente na mesma linha.
+
+| Nº | Caso vermelho | Fonte |
+|---|---|---|
+| 1 | `TERM` | `x_3_redesenho.md:233` |
+| 2 | `systemctl stop` | `x_3_redesenho.md:233` |
+| 3 | unidade que não existe | `x_3_redesenho.md:233` |
+| 4 | ainda rodando | `x_3_redesenho.md:233` |
+| 5 | pasta inexistente | `x_3_redesenho.md:233` |
+| 6 | porta que devolve 75 | `x_3_redesenho.md:233` |
+| 7 | quem espera morto por KILL | `x_3_redesenho.md:233` |
+| 8 | tempo estourado com o principal já em 0 | `x_3_redesenho.md:233` |
+
+**Teto** (`x_3_redesenho.md:232`)
+
+> **2 voltas:** construir e uma correção. Até 200 linhas de código e 250 de teste (a cópia tem 868 e 1.196). [nao verificado]
+
+**Encerramento** (`x_3_redesenho.md:234`)
+
+> **Encerra sem nova pergunta** se um verificador achar qualquer verde falso, ou se passar do tamanho. [nao verificado]
+
+**Pronto** (`x_3_redesenho.md:235`)
+
+> **Pronto:** os casos verdes, e uma semana de uma porta só (sugiro a volta) em que cada "abriu" tem "fechou" ou sai como "sem fim".
+
+As quatro cláusulas são compatíveis. A volta de correção cabe para defeitos que não constituam verde falso. O teto impede uma terceira volta. `x_3_redesenho.md:232-235`. [nao verificado]
+
+### Fila de definições técnicas
+
+- Os oito casos têm nomes, mas faltam os resultados esperados completos. Em particular, 75 é “sem vez”, fora da contagem dos vermelhos, e a morte do esperador permite que o trabalho termine posteriormente em verde legítimo. `x_3_redesenho.md:30,189-191,206,233`. [nao verificado]
+- A lista dos casos positivos ainda precisa ser explicitada. `x_3_redesenho.md:235`.
+- Faltam formato das linhas, tipos permitidos, nomes dos arquivos, campos obrigatórios e comportamento da escrita concorrente. `x_3_redesenho.md:180-189,204,209`.
+- Falta definir o código devolvido ao chamador quando há sinal, parada, timeout ou ausência de fechamento comprovado. `x_3_redesenho.md:183,191-194`.
+- Conteúdo recebido pelo `ExecStopPost`, morte de descendentes e timeout depois de o principal sair 0 permanecem [nao verificado]. `x_3_redesenho.md:194,251,290`.
+- A garantia de ausência de argumento sensível no diário permanece [nao verificado]. `x_3_redesenho.md:140,181,208`.
+
+## 5. Leitores existentes
+
+**Nenhuma porta existente passa a ler o registro nesta etapa.** O desenho determina literalmente:
+
+> O `r.rc` continua sendo o que a esteira lê. Até a etapa dos leitores, nenhuma porta pode ler o registro novo.
+
+`x_3_redesenho.md:252`.
+
+O orquestrador espera a semana do pronto. A migração dos leitores existentes acontece depois dele ou junto dele. `x_3_redesenho.md:242-244`.
+
+**Limites da conferência:** as referências aos anexos contam a partir da primeira linha de seu conteúdo. A identidade Git da cópia e os resultados das provas em execução permanecem [nao verificado].
 
 ## 23/12 14:53 · sessao f5916f1f1289 · JUSTIFICATIVA-PAGA-O-PERIODO · leitura · origem=Code
 
@@ -2257,41 +2360,4 @@ Sonda mínima, ler as atas sem carimbo, confrontar o juiz de ausência com o ver
 
 [truncado em 20000 de 23887 caracteres]
 
-## 23/12 14:28 · sessao a2116d5fc60e · ESMERIL-DA-FABRICA · verificador · origem=Code
-
-RESUMO: verde | proximo: desenho no papel pelo Opus verificador | onde: app/docs/CORTES.md:1114
-
-## 1. Conferência dos cortes e leis
-
-**Zero bloqueios.**
-
-- **Moratória.** A regra continua viva: «Moratoria de instrumento segue» (`.claude/skills/fila-e-dossie/SKILL.md:29`). O aval autoriza estudo e desenho escrito, compatíveis com ela (`x_1_aval.txt:1,9`).
-- **CONTRATO-DE-INSTRUMENTO.** Continua exigível antes de eventual construção: «CONTRATO de 5 linhas no RELATO (quem chama, quem espera, falha/limite, medida, quem desliga), mandado UMA vez ao Codex» (`.claude/skills/fila-e-dossie/SKILL.md:36`). O contrato em quatro pontos é material para decisão.
-- **Quem lê.** O CODEX item 2 de `CLAUDE.md:325-340` está emendado pelo corte vigente até 26/12 18:58: «Passa a agente Opus verificador [...] so a leitura que nao alimenta portao» (`app/docs/CORTES.md:1112-1116`). A conferência do aval continua com o Codex.
-- **Escopo e ordem.** Os cortes anteriores exigem registro de todo job, fixam a medida dos 42% e subordinam o orquestrador ao pouso do registro (`app/docs/CORTES.md:821,830,1351`). O x_1 pede alternativas para decisão posterior do Ronald (`x_1_aval.txt:10`). Permanecem aplicáveis as proibições relativas à política, à pétrea e à troca do wrapper (`app/docs/CORTES.md:1352`).
-
-## 2. Referências
-
-| Referência | Conferência |
-|---|---|
-| RELATO 11:53 | Confirmado: «ENCERRA sem pouso e sai do comboio; a fatia b nao abre» (`app/docs/RELATO.md:1596`). |
-| a11 e a15b | 10 e 10. «o laudo anterior (a11) tambem tinha 10» (`app/docs/RELATO.md:3100,5007`). |
-| a16d1 a 3 | 5 + 6 + 7 = 18 bloqueios, correspondentes a 14 defeitos após deduplicação (`app/docs/RELATO.md:1385-1397`). |
-| u1 a u3 | 8 + 5 + 9 = 22 bloqueios (`app/docs/RELATO.md:1596-1598`). |
-| Verde por sinal | Confirmado na a11: «TERM apos comando verde, trap ve 0, processo sai 143» (`app/docs/RELATO.md:5007`). Repetição específica na u2 [nao verificado]. |
-| mapa_runner | Entrega registrada, com 2.132 linhas de mecânica (`app/docs/RELATO.md:14961`). Conteúdo integral [nao verificado]. |
-| RUNNER-REGISTRO-DO-JOB | Existe e corresponde ao x_2: «identidade, declaracao imutavel [...] estados reservado -> rodando -> terminado» (`app/docs/CORTES.md:821`). |
-| ea800fac7 | Referência confirmada: «volta verde em ea800fac7» (`app/docs/RELATO.md:1584`). Árvore efetiva [nao verificado]. |
-| 2.376 linhas, 1.196 de teste | [nao verificado]. | [nao verificado]
-
-**Fila:** a sequência 10, 10, 18, 22 está correta como soma de bloqueios dos laudos. Houve estabilidade na segunda volta e repetições na terceira (`app/docs/RELATO.md:3100,1397`). Os oito laudos integrais e a colagem das 14:18 [nao verificado].
-
-## 3. Unidade transitória
-
-**Cabe no aval.** Há precedente no próprio código: «unit transitoria do systemd --user» (`bin/tests/test_codex_estado_evento.sh:99-106`).
-
-A execução dos comandos inofensivos está expressamente autorizada no anexo (`x_1_aval.txt:3,9`), respeitando as cercas da VM (`.claude/skills/infra-operacional/SKILL.md:14`) e a exclusividade da bateria de host, restabelecida às 11:36 (`app/docs/RELATO.md:1587`).
-
-Disponibilidade e comportamento efetivo do systemd na VM [nao verificado]. Nenhuma prova foi executada nesta conferência.
-
-_6841 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6842 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
