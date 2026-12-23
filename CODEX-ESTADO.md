@@ -1,7 +1,112 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 01:49** · publicado em **23/12/2026 01:48** (UTC-3)
+> Ultima resposta processada: **23/12/2026 01:50** · publicado em **23/12/2026 01:50** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 01:50 · sessao 66a6be8bd71d · CRON-NAO-CABE-SOMBRA-155-MIN · verificador · origem=Code
+
+RESUMO: verde | proximo: volta 1, medir a economia de HE e CXR | onde: app/docs/CORTES.md:604
+
+**Verde para abrir e medir.** A construção permanece condicionada ao resultado da primeira volta e à ENTRADA-DE-OBRA item (4). `app/docs/CORTES.md:604`, `CLAUDE.md:273-282`, anexo x_2.
+
+## 1. Cortes e leis vivas
+
+- **SOMBRA-NAO-CABE-ENCURTAR-O-BLOCO:** compatível. O corte manda identificar o crescimento e fazer a *“cura na origem, nao na agenda”*. A ordem (2), referente ao incremental e ao portão do deploy, continua pendente conforme `bin/deploy.sh:144`. `app/docs/CORTES.md:604`.
+- **ENSAIO-MEDE-ANTES-2312-0145:** a tabela fornecida responde às cinco perguntas e declara a economia recuperável ainda desconhecida. O texto integral desse corte na cópia permanece [nao verificado]. Anexo x_2, linhas 1244-1252.
+- **Moratória de ferramenta:** respeitada pelo recorte nos dois serviços existentes. *“Instrumento novo so por bug provado travando a fila.”* `app/docs/PROMPTS.md:3502`. A moratória segue vigente em `.claude/skills/fila-e-dossie/SKILL.md:29`.
+- **Moratória de lei:** a cura de desempenho cabe no corte existente. *“Lei nova so nasce de corte LITERAL do Ronald.”* `app/docs/LEIS.md:140`.
+
+## 2. ENTRADA-DE-OBRA
+
+| Pergunta | Resposta e trecho decisivo |
+|---|---|
+| **1. Já faz?** | Já lavra os resultados pedidos, mas calcula trabalho excedente. HE comenta *“89 dias para uma competencia de 31”*. CXR registra e descarta itens fora da competência. `app/ponto/services/he_pendente_lavrado.py:76-87`, `app/ponto/services/cxr_na_lista.py:85-97`. |
+| **2. Quanto afeta?** | 41,4 min/noite de custo dos comandos, economia recuperável [nao verificado]. O anexo x_2:1252 declara *“0 colab e 0 minuto de folha”*. FOLHA-ESTRATIFICA diz *“Vale para toda abertura, LACO e BO”*, mas sua estratificação por competência não mede duração de cron. A abertura excepcional deste recorte decorre do aval literal de Ronald em x_1. `app/docs/CORTES.md:798`, `CLAUDE.md:263-269`. |
+| **3. Cabe em saída existente?** | A medição cabe na sonda e no histórico existentes. *“medir QUEM cresce exige a duracao POR COMANDO”*. O defeito de desempenho permanece nas lavras. `bin/sombra.sh:504-524`. |
+| **4. Depende de juiz em obra?** | Existe dependência concreta, tratada abaixo. *“A obra muda ou consome juiz, celula ou entrada de juiz que outra obra viva ainda esta unificando? Se sim, nao abre: vira fatia k/N da dona.”* `CLAUDE.md:273-276`. |
+| **5. Teto escrito?** | Sim. Duas voltas, primeira somente de medida, encerra abaixo de 15 min/noite. Anexo x_2:1252. *“toda obra nasce com o teto escrito no contrato”*. `CLAUDE.md:278-282`. |
+
+**Colisão com a DIA:** as duas lavras chamam `espelho_do_colab`, que chama `autoridade_do_periodo`, que por sua vez consome `apurar_por_fatia` do fechamento. `app/ponto/services/he_pendente_lavrado.py:85-87`, `app/ponto/services/cxr_na_lista.py:76-77`, `app/ponto/services/espelho.py:1307-1309,1224-1233`.
+
+A medida pode observar esse caminho existente. Uma volta 2 que altere a autoridade compartilhada ou sua entrada colide com a DIA e cai no item (4). A causa D da DIA já está em construção conforme `app/docs/BACKLOG.md:1943`. A existência de uma cura disjunta e equivalente permanece [nao verificado].
+
+## 3. Volta 2 e invariantes
+
+**Mão única. Construtor Codex.** O classificador contém `_PASTAS = ('ponto', 'folha', 'migrations')` e retorna mão única pelo segmento do caminho. `bin/mao_unica.py:26,233-241,280-284`. A atribuição ao Codex decorre de `CLAUDE.md:329-335` e `bin/codex_pergunta.sh:317-338`.
+
+O rito exige dossiê, censo, mutantes, revisão e opus final. `CLAUDE.md:177-178`, `.claude/skills/fila-e-dossie/SKILL.md:34-35`.
+
+Atos a preservar:
+
+| Ato | Trecho literal decisivo |
+|---|---|
+| Revogação da recusa HE | `dry_run=not aplicar` e nova medição após revogação. `app/ponto/services/he_pendente_lavrado.py:164-177,195-209`. |
+| Recálculo e atomicidade | *“As três escritas têm o mesmo commit”*, seguido de `recalcular_por_evento(... apos_lavra=relavrar_colaborador, no_atomic_do_ato=True)`. `app/ponto/portas/he.py:542-550`. |
+| MetricaSnapshot HE | *“A atualização parcial conserva o carimbo do lote.”* `app/ponto/services/he_pendente_lavrado.py:238-257`. |
+| MetricaSnapshot CXR | *“UM MetricaSnapshot por dia, idempotente”*, escopo frota, numerador, denominador e detalhe integral. `app/ponto/services/cxr_na_lista.py:142-148`. |
+| Contadores CXR | *“fora_da_competencia, nunca some sem numero”*. `app/ponto/services/cxr_na_lista.py:85-118,125-135`. |
+| Frescor HE | *“o cron lavra a de hoje PRIMEIRO e a anterior logo depois”*. A foto anterior ausente ou mais antiga é contada pelo vigia. `app/ponto/services/he_pendente_lavrado.py:349-373`, `bin/placar_code.sh:187-193`. |
+
+O recorte existente `periodo_exato` também limita a apuração ao último dia encerrado. Sua equivalência para essas duas lavras permanece [nao verificado]. `app/ponto/services/espelho.py:1277-1278,1302-1307`.
+
+## 4. `fora_da_competencia`
+
+- **O que conta:** itens publicados pelo motor fora da competência solicitada. Chegada e saída do mesmo dia podem contar separadamente. Os itens são descartados da lista daquela competência. `app/ponto/services/cxr_na_lista.py:11-15,85-97`.
+- **Quem lê diretamente:** o comando imprime `d['fora_da_competencia']`, o snapshot guarda o detalhe integral e o teste exige `self.assertEqual(lav['fora_da_competencia'], 4)`. `app/ponto/management/commands/lavrar_cxr_do_motor.py:35-36`, `app/ponto/services/cxr_na_lista.py:145-148`, `app/ponto/tests/test_cxr_tela_le_o_motor.py:227-237`.
+- **Leitores funcionais:** a lista C12 lê `itens`. O leitor do dono usa `cobertos` e `itens`, devolvendo `None` quando a competência não está coberta. `app/escala/services/cadastro_realidade.py:446-465`, `app/ponto/services/cxr_na_lista.py:165-184`.
+- **Se cair a zero:** muda a saída do comando, o detalhe lavrado e a resposta do teste citado. Se `itens` e `cobertos` permanecerem iguais, os leitores funcionais identificados mantêm suas respostas. Outros consumidores indiretos permanecem [nao verificado]. `app/ponto/management/commands/lavrar_cxr_do_motor.py:35-36`, `app/ponto/services/cxr_na_lista.py:145-184`, `app/ponto/tests/test_cxr_tela_le_o_motor.py:237`.
+
+**Fila para eventual volta 2:** provar ausência de colisão com a DIA, igualdade integral das duas lavras e dos atos de HE, incluindo o contador de itens descartados e a prova de frescor. `CLAUDE.md:273-282`, `app/ponto/services/cxr_na_lista.py:85-135`, `app/ponto/services/he_pendente_lavrado.py:164-257,349-373`.
+
+Ganho efetivamente recuperável e equivalência da futura cura [nao verificado].
+
+## 23/12 01:49 · sessao ae27dd06aa3b · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
+
+RESUMO: verde | proximo: despachar a sonda na sombra apos o ensaio, preservando a vez de D e E | onde: app/docs/CORTES.md:1203
+
+## 1. Conformidade com a lei viva
+
+- **DIA-POR-CAUSA-V3:** compatível. O item (1) determina: “A sessao roda na sombra, so leitura, comps 11 e 12” (`app/docs/CORTES.md:1203`). O novo aval autoriza expressamente a medida complementar de impacto em memória.
+- **Proibido do V3:** respeitado. “construtor de A ou de B antes do item (1) voltar ao chat; juiz novo; mudar regra de calculo junto com a troca de leitura” (`app/docs/CORTES.md:1215`).
+- **Causa D:** preservada. O corte fornecido determina “A causa E vem logo depois” e mantém a B “sem !”. (`x_2_registros_citados.txt:31-35`). Registro atualizado na cópia local: [nao verificado].
+- **ENTRADA-DE-OBRA e FOLHA-ESTRATIFICA:** a medida atende à pergunta “Colabs e dias medidos pela funcao real, e minutos por comp”. O limite de 10 colaboradores permanece aplicável à decisão posterior (`CLAUDE.md:263-269`).
+- **CODEX item 2:** o despacho cabe ao Codex. “Sessao principal nao faz sonda, DIFF de leitura nem contagem inline” (`CLAUDE.md:338`).
+- **BANCO SOMBRA e ZONAS INVIOLÁVEIS:** observar `config.settings.sombra`, universo de `batidas_apuraveis`, UTC-3 e saída sem dados pessoais (`CLAUDE.md:127-139,159`).
+
+## 2. Conferência das premissas
+
+| Premissa | Veredito e trecho literal |
+|---|---|
+| 188 pessoas e 4.713 dias na comp 11 | CONFERE. “diverge em 188 pessoas e 4.713 dias na 11” (`app/docs/RELATO.md:1057`). |
+| Origem inferida | CONFERE. “inferido, nao medido” (`app/docs/RELATO.md:1057`). |
+| Quatro lugares da causa B | CONFERE. “os 3 lugares de _periodos_pelo_marco e o do fallback de calcular_mes [...] 4 lugares” (`app/docs/CORTES.md:1206`). |
+| Caso col382 | CONFERE como caso registrado. “`21/09 00:00`, marco `23:50` de 20/09, saida `07:50`” (`app/ponto/tests/test_o93_dia_da_jornada.py:19`). Reprodução atual no banco: [nao verificado]. |
+
+O mecanismo também confere. O motor forma a lista com `dias = {localizar(b.timestamp).date() for b in batidas` e depois procura `cel = cels.get((cid, dia))` (`app/ponto/motor_calculo_v2.py:635-671`). Um dia atribuído pelo juiz que esteja ausente dessa lista pode deixar de ser consultado.
+
+**Ressalva:** a hipótese de que os 4.713 dias sejam exclusivamente batidas após a meia-noite continua [nao verificado]. O RELATO registra exposição, e o código original da sonda de 22/12 não foi fornecido (`app/docs/RELATO.md:1055-1057`).
+
+## 3. Simulação em memória
+
+**Permitida.** A lei exige que a “Sonda chama a FUNCAO REAL (interceptando a escrita), nunca reconstroi a chamada” (`.claude/skills/cura-e-selos/SKILL.md:18`).
+
+A porta existente monta a árvore como somente leitura, com `-v "$ARVORE:/app:ro"` (`bin/sonda_leitura.sh:238`). A substituição temporária da função dentro do processo da sonda é compatível com esse limite.
+
+Duas precisões para a medida:
+
+- O resultado do item (2) será impacto da simulação. O DIFF da eventual construção e sua certificação continuam sujeitos ao V3 e à L-110 (`app/docs/CORTES.md:1201-1203`, `app/docs/LEIS.md:138`).
+- Nos três lugares de reserva, distinguir chave ausente no mapa de ausência de resposta do juiz. O mapa guarda somente batidas cujo tipo gravado começa com `E` (`app/ponto/motor_calculo_v2.py:993-1003`). As três reservas estão nas linhas 743, 744 e 2798 do mesmo arquivo.
+
+## 4. Cortes omitidos
+
+Nenhum bloqueio identificado na medida pedida.
+
+**Fila de citações e redação:**
+
+- Citar MOTOR-14-VOLTA, item (2), que mantém os 15 pares como RED pela regra, e MOTOR-VIRA-FATIA-V4, item (1), cujo portão rege a futura construção (`app/docs/CORTES.md:962,890`).
+- Registrar a correção dos 4.713 dias mediante nova linha explicativa no RELATO, preservando a história. A regra determina “secao escrita nao se reescreve” (`.claude/skills/relato-e-pendentes/SKILL.md:17`).
+
+Os números novos, o motivo de cada reserva e a dimensão efetiva da cura B permanecem [nao verificado] até a execução da sonda.
 
 ## 23/12 01:49 · sessao d12019d231cf · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
 
@@ -1083,22 +1188,4 @@ A efetiva entrada no ar do pouso_dois está [nao verificado]. O registro dispon�
 
 [resposta retida: caminho_de_segredo -- nao se publica credencial nem caminho de segredo]
 
-## 23/12 00:56 · sessao fb5de74ec234 · - · - · origem=Ronald (tmux)
-
-B — 30 selos identificados incluindo leituras do próprio processo, PID, descritor e namespace, com a lista e as respectivas referências já encaminhadas.
-
-Principais interferências comprovadas:
-
-- `test_disjuntor.sh:405-415,2096-2104` — processos opacos de outra rodada podem alterar seu resultado. A jaula existente separa os PIDs (`bin/suite_impacto_host.sh:235`).
-- `test_cpuset_de_teste.sh:50-75` — desaparecimento de contêiner entre `docker ps` e `docker inspect` pode causar vermelho (`bin/suite_impacto_host.sh:108-120,125,293`).
-- `test_codex_estado_evento.sh:99-109` — consulta systemd e cria unidade transitória com sufixo PID. Disponibilidade do socket real dentro da jaula [nao verificado].
-- `test_fabricante_seco.sh:237-263,350` — lê crontab real. Alteração da agenda pela outra bateria [nao verificado].
-- `test_recusa_estado.sh:230-236` — consulta tmux indiretamente, sem conferir o conteúdo do painel (`bin/gerar_estado.py:185-194`).
-
-A exaustão das chamadas indiretas restantes e o comportamento observado sob concorrência permanecem [nao verificado].
-
-## 23/12 00:55 · sessao 78de0f0fa997 · - · - · origem=Ronald (tmux)
-
-[resposta retida: caminho_de_segredo -- nao se publica credencial nem caminho de segredo]
-
-_6600 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6602 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
