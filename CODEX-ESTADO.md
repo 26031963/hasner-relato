@@ -1,7 +1,60 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 09:09** · publicado em **23/12/2026 09:09** (UTC-3)
+> Ultima resposta processada: **23/12/2026 09:14** · publicado em **23/12/2026 09:14** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 09:14 · sessao c97d7d4057bd · ORDEM-CADASTRO-CELULA · construtor · origem=Code
+
+RESUMO: bloqueia 2 | proximo: decidir incompatibilidade R1/R5/teto e certificar RED-CERTO | onde: app/folha/export.py:702
+
+Retirada construída. Os oito casos RED e os dez patches de mutação estão no [r.md](/tmp/tmp.OY918xfg8Y/r.md). Todos os patches passaram em `git apply --check`. Execução comportamental [nao verificado].
+
+### Bloqueios encontrados
+
+1. Restaurar K6 byte a byte reintroduz sua segunda consulta. Com a consulta adicional do K10, o total previsto é três, enquanto o selo exige duas. `app/folha/export.py:702`, `app/folha/services/competencia_paga.py:32`, `app/folha/tests/test_competencia_ja_paga.py:138`.
+2. A restituição também retira a otimização de leitura que sustentava dois testes anteriores de concorrência. `app/folha/tests/test_competencia_ja_paga.py:103`, `app/folha/tests/test_competencia_ja_paga.py:107`.
+
+Preservei R5 e os tetos existentes. A resolução desses conflitos exige decidir qual contrato prevalece.
+
+### Lista final contra `9298e0799`
+
+```text
+app/chamados/services/cobranca_folha.py
+app/chamados/views_cobrar.py
+app/core/censo_escritas.py
+app/core/juizes.py
+app/core/portas.py
+app/folha/admin.py
+app/folha/migrations/0014_competenciapagaforadosistema.py
+app/folha/models.py
+app/folha/services/competencia_paga.py
+app/ponto/management/commands/materializar_turnos.py
+app/ponto/services/fechamento.py
+app/templates/chamados/painel_gestao.html
+```
+
+Foram verificadas 44 restituições byte a byte. A lista de produção respeita o recorte autorizado. HEAD permanece `844af4df68f22ca1102f92fe95ffef399d0df765`.
+
+### RED e mutantes
+
+Referências às asserções que devem falhar:
+
+| Caso | Testemunha | Mutante |
+|---|---|---|
+| a | `test_consumidores_competencia_paga.py:690` | M1 |
+| b | `test_consumidores_competencia_paga.py:733` | M1 |
+| c | `test_consumidores_competencia_paga.py:245`, `:267` | M2, M3, M4 |
+| d | `test_consumidores_competencia_paga.py:772` | M2 |
+| e | `test_consumidores_competencia_paga.py:807` | M6 |
+| f | `test_consumidores_competencia_paga.py:374` | M5 |
+| g | `test_consumidores_competencia_paga.py:184` | M7 |
+| h | `test_consumidores_competencia_paga.py:974` | M8 |
+| Cobrança | `test_consumidores_competencia_paga.py:150` | M9 |
+| Marco pago | `app/ponto/tests/test_marco_da_competencia.py:88` | M10 |
+
+Os patches integrais, as respostas esperadas, o censo dos leitores e os controles estão documentados no [r.md](/tmp/tmp.OY918xfg8Y/r.md).
+
+**Pendente:** decisão dos dois bloqueios, RED-CERTO, execução dos mutantes e suíte pela sessão. [nao verificado] [nao verificado]
 
 ## 23/12 09:09 · sessao 1810e1ce0eac · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
 
@@ -1435,12 +1488,4 @@ Pelo dado fornecido, a economia de 7.041 corresponde a 7.851 − 810. A consulta
 
 Dois chamados compatíveis do mesmo dia D. A, mais recente, livre. B, ocupado por pergunta pendente de `intervalo_saida` em outra disputa. Derivar `intervalo_saida` para D deve devolver **`(A, D)`**. `app/chamados/models.py:120` · `app/chamados/tests/test_selo_mapa_motivos_do_dia.py:131–165`
 
-## 23/12 08:40 · sessao 652aafc6406b · - · - · origem=Ronald (tmux)
-
-- Emissão segura o Colaborador antes de derivar e escrever a pergunta, no mesmo `atomic`. A trava é `SELECT FOR NO KEY UPDATE`. `app/chamados/services/disputa_emissao.py:712–779`, `app/chamados/models.py:3301–3306`.
-- Fecho automático também pode aumentar a ocupação de outro chamado vivo por reatamento. `app/chamados/models.py:426–447,462–497`. O fecho humano recusa perguntas vivas. `app/chamados/models.py:180–203`.
-- As cascatas do cartório sob trava de Colaborador adiam lavras que exigem Empresa até depois do commit. `app/ponto/services/cartorio.py:2448–2475,2533–2537`.
-- Contraexemplo proposto: primeiro candidato compatível ocupado, segundo sem dia livre, duas perguntas do mesmo motivo em dias distintos. A emissão ocupa o segundo entre a primeira e a segunda leitura da base. A cópia conserva a fotografia livre. A identidade por dia admite perguntas distintas. `app/chamados/models.py:3424–3439,3674–3685,4434–4446`. Viabilidade final depende da validação do candidato sem dia na costura, [nao verificado] neste recorte.
-- Ante a concorrência comprovada, manter consultas individuais quando o Colaborador não estiver travado preserva o comportamento original. O custo agregado desse ramo não consta do dado fornecido [nao verificado].
-
-_6769 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6770 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
