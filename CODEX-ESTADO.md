@@ -1,7 +1,90 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 15:18** · publicado em **23/12/2026 15:19** (UTC-3)
+> Ultima resposta processada: **23/12/2026 15:52** · publicado em **23/12/2026 15:51** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 15:52 · sessao a6dc10f9b13f · IA-RESPONDE-INDISPONIVEL · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 3 | proximo: resolver a regressao de disponibilidade antes do pouso | onde: docker-compose.mensageria.yml:23 [nao verificado]
+
+## 1. A conta dos 75 s
+
+A conta fecha como margem para o proxy do core, mas não como orçamento completo da pergunta.
+
+- O core configura 60 s para a chamada HTTP. `app/core/views_ia.py:24,32-40`.
+- As ferramentas fazem consultas sucessivas, com prazos individuais de 30, 45 e até 60 s. `mensageria/nucleo/ferramentas.py:372-430`, `mensageria/nucleo/core_client.py:249,282,316,397`.
+- O modelo tem prazo de 20 s por chamada e admite uma segunda tentativa de reescrita. `mensageria/nucleo/ia.py:20,79-90`, `mensageria/nucleo/copiloto.py:661-676`.
+
+Com os contextos medidos no anexo:
+
+| Pergunta | Contexto | Uma chamada ao modelo | Duas chamadas |
+|---|---:|---:|---:|
+| Simples | 33,3 s | 53,3 s | 73,3 s |
+| Escala | 57,8 s | 77,8 s | 97,8 s |
+
+Valores calculados usando os prazos nominais, sem despesas adicionais de processamento. `x_2_fatos.txt:6`, `mensageria/nucleo/copiloto.py:661-676`.
+
+O exame noturno também chama `/api/perguntar/` e espera 90 s. A rota `/chat/` usa o mesmo motor. Portanto, existe consumidor interessado na resposta depois dos 75 s. `eval/harness.py:18-24`, `mensageria/nucleo/views.py:84-108`.
+
+## 2. BLOQUEIO B1 — regressão de disponibilidade
+
+Os dois trabalhadores síncronos são compartilhados pelas rotas do mensageria. O diff aumenta de 30 para 75 s o prazo nominal de ocupação de cada trabalhador. `docker-compose.mensageria.yml:23`, `mensageria/config/urls.py:10-18`, `x_1_diff.patch`.
+
+Com duas perguntas simultâneas suficientemente longas:
+
+| Consumidor | Antes | Depois |
+|---|---|---|
+| `/api/status/` | Espera pela liberação por volta de 30 s | Pode esperar até 75 s |
+| `/health/` do mensageria | Mesma fila | Até 45 s adicionais de ocupação dos trabalhadores |
+| Navbar com cache vencido | Pode obter status após a liberação dos trabalhadores | Pode esgotar seus próprios 60 s |
+
+Comparação dos prazos nominais, sujeita ao tempo de reposição dos trabalhadores e à fila de pedidos. `docker-compose.mensageria.yml:23`, `mensageria/config/urls.py:7-15`, `app/core/views_ia.py:24-54`.
+
+**A navbar amplia o efeito para outras páginas do sistema.** O processador de contexto consulta o serviço sincronamente quando falta cache. Se a consulta expira, grava `indisponivel` por outros 60 s e o botão aparece desabilitado. Consultas concorrentes durante a falta de cache podem acumular espera na UI. `app/config/settings/base.py:77-85`, `app/core/context_processors_ia.py:12-32`, `app/templates/base.html:301-303`.
+
+O `/health/` público pertence ao saas_core, com trabalhadores próprios. Seu impacto indireto por carga concorrente está [nao verificado]. `Caddyfile:8-10`, `app/gunicorn.core.conf.py:1-6`.
+
+A prova de saúde do `deploy.sh` usa o cliente de testes do Django dentro do contêiner e pode passar durante a saturação do Gunicorn. `bin/deploy.sh:373-396`.
+
+A janela de saturação adicional decorre diretamente deste diff. Sua frequência em produção está [nao verificado].
+
+## 3. Leitores da configuração
+
+- `bin/selo_reciclagem.sh:53-68` aceita argumentos adicionais depois de `--max-requests 0` e verifica sua presença no compose.
+- `bin/deploy.sh:284,404` invoca esse selo antes e depois da publicação.
+- `bin/recursos.sh:191-197` verifica o cpuset vivo e o compose principal.
+
+Nenhuma incompatibilidade encontrada nesses leitores. A configuração efetiva do PID 1 após a recriação está [nao verificado].
+
+## 4. Recriação
+
+O novo contêiner executará novamente `migrate --noinput` e importará o código presente na montagem `./mensageria:/srv`. Também carregará o ambiente declarado e a configuração de recursos e exposição de porta. `docker-compose.mensageria.yml:2-26`.
+
+O anexo informa imagem idêntica, ambiente igual, migrações pendentes zero e log antigo copiado. `x_2_fatos.txt:7`.
+
+Perdas possíveis:
+
+- Requisições em andamento e processos iniciados por `docker exec`.
+- Memória e caches locais dos trabalhadores, incluindo o cache da fila por causa.
+- Log associado ao contêiner removido.
+
+`eval/harness.py:45-56`, `mensageria/bin/sentinela_diario.sh:16`, `mensageria/nucleo/ferramentas.py:1465-1469`, `x_2_fatos.txt:7`.
+
+Os registros persistentes do diário utilizam PostgreSQL no serviço `db`. `mensageria/nucleo/diario.py:140-143`, `mensageria/config/settings.py:30-37`.
+
+Igualdade do código em disco com o código carregado pelos trabalhadores atuais, configuração efetiva da rede, duração da interrupção e existência de pedidos durante a recriação estão [nao verificado]. O compose principal não pôde ser conferido.
+
+## 5. Fila
+
+**F1 — Corrigir o comentário e a mensagem.** A afirmação de que ninguém espera além dos 75 s é falsa para o exame noturno. A aplicação dos 60 s como teto absoluto de duração também carece de demonstração. `eval/harness.py:18-24`, `app/core/views_ia.py:32-40`, `docker-compose.mensageria.yml:22`.
+
+**F2 — Corrigir o diagnóstico da origem da demora.** Os fatos mostram mortes em `propostas_escala` e 25 mortes durante leitura do modelo. As médias de 15–18 s e a afirmação de que a causa se restringe a duas rotas não estão sustentadas pelo anexo. Registro no BACKLOG [nao verificado]. `x_2_fatos.txt:3-6`, `x_3_mensagem.txt:7-8`.
+
+**F3 — Conferir o orçamento do exame noturno.** O harness executa perguntas sequencialmente e tem prazo global de 1.200 s no processo pai. Permitir mais 45 s por tiro pode aumentar o risco de interrupção da rodada. Impacto real [nao verificado]. `eval/harness.py:73-86`, `eval/noturno.py:36-37`.
+
+O diff declara os 75 s conforme o item (2) descrito no pedido. O bloqueio é exclusivamente B1, pela regressão introduzida nas rotas compartilhadas e na renderização da UI. `docker-compose.mensageria.yml:23`, `app/core/context_processors_ia.py:22-28`.
+
+Nota de leitura — uma chamada de leitura excedeu a janela solicitada em `mensageria/nucleo/views.py:1`, com saída truncada. Nenhum arquivo foi alterado.
 
 ## 23/12 15:18 · sessao ce796473e94d · ESMERIL-DA-FABRICA · construtor · origem=Code
 
@@ -2057,18 +2140,4 @@ O recorte fornecido terminou com 320 testes, 15 skips, 16 expected failures e `r
 - O ramo sem adesão só calcula o veredito dentro de `apply_`. A ausência de captura nesse ramo requer `NAO_SEI`. `app/ponto/services/cartorio.py:1513-1570`
 - A quantidade atual de atas atingidas permanece [nao verificado]. O ponto de partida documentado é 61. `app/docs/BACKLOG.md:947`
 
-## 23/12 14:34 · sessao 751b18a1e9f8 · - · - · origem=Ronald (tmux)
-
-Foram identificados 144 scripts de host, enumerados pelo glob de `bin/suite_impacto_host.sh:20`. A bateria interrompe no primeiro selo reprovado (`:67`).
-
-O vermelho confirmado é `test_import_tardio_contra_o_ar.sh:24-30`. O inventário pessoal foi corrigido em `bin/sombra_regras_pessoais.py:107`. Os demais selos relevantes e suas previsões foram encaminhados ao agente principal. A execução integral permanece [nao verificado].
-
-Há incompatibilidades potenciais adicionais durante B que escapam à comparação de nomes do importador (`bin/import_tardio_contra_o_ar.py:197-203`):
-
-- Assinatura nova `excluidos=` em `app/chamados/views_cobrar.py:36,104`.
-- Chave nova `holerite_publicado` em `app/ponto/management/commands/materializar_turnos.py:41`.
-- `p.excluidos.map` no template novo contra resposta de view residente antiga, em `app/templates/chamados/painel_gestao.html:70`.
-
-A incidência dessas misturas em produção permanece [nao verificado].
-
-_6847 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6848 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
