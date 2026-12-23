@@ -1,7 +1,133 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 05:15** · publicado em **23/12/2026 05:14** (UTC-3)
+> Ultima resposta processada: **23/12/2026 05:16** · publicado em **23/12/2026 05:15** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 05:16 · sessao 7c1be2c69bef · ORDEM-CADASTRO-CELULA · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 3 | proximo: encerrar volta, conferir o ciclo entre Resolver e aceite inline, colher inteira e DIFF [nao verificado] | onde: app/chamados/views_cobrar.py:218
+
+## Achados
+
+**BLOQUEIA 1 — Novo ciclo entre duas portas de produção.**
+
+1. `validar_inline` adquire o Colaborador na transação externa e chama a validação. `app/chamados/views_cobrar.py:211-226`.
+2. A validação interna dispensa a Empresa porque `get_autocommit()` é falso. `app/chamados/services/validacao.py:763-771`.
+3. O aceite escreve a folga e pode alcançar a regeneração com cobrança viva, que pede a Empresa enquanto ainda segura o Colaborador. `app/ponto/services/declarar_dia.py:208-223`, `app/escala/folgas.py:533-539,481-486`, `app/ponto/portas/celula.py:285-297`.
+4. O Resolver de falta agora pode segurar essa Empresa e esperar o mesmo Colaborador. `app/ponto/views.py:3634-3636`, `app/ponto/services/veredito_celula.py:514-526`.
+
+A inversão do aceite é herdada. O ciclo específico com o Resolver ordinário nasce nesta volta, pois anteriormente ele adquiria primeiro o Colaborador. O fio também possui a entrada externa que trava C antes da validação. `app/chamados/services/fio.py:969-981`, anexo x_1, diff de `veredito_celula.py`.
+
+Produtores reais são o POST do Resolver e o botão de validação inline. `app/ponto/urls.py:58`, `app/templates/chamados/partials/_lista_chamados.html:83`. Ocorrência efetiva do deadlock em produção [nao verificado].
+
+**FILA 1 — Cobertura das recusas concorrentes incompleta.** R7 protege somente a edição. A troca, a permuta, o aceite e o Resolver receberam novas conferências de titularidade sem testes equivalentes de mudança concorrente. `app/ponto/tests/test_ordem_cadastro_oc1.py:212-220`, `app/ponto/portas/celula.py:949,1254`, `app/chamados/services/validacao.py:776`, `app/ponto/services/veredito_celula.py:531`.
+
+**FILA 2 — Órfãos candidatos à L-111.** O censo textual encontrou zero chamador externo produtivo de `trocar_plantao` e `permutar_plantoes`. Ambas as portas já existiam na BASE. Chamadas dinâmicas [nao verificado]. `app/ponto/portas/celula.py:870,1173`, `app/docs/LEIS.md:139`.
+
+**FILA 3 — Documentação da ordem incompleta.** A permuta descreve a aquisição começando pelos colaboradores. O PAR ainda descreve o Resolver com Colaborador no topo, e a declaração mantém o comentário de ordem global antiga. `app/ponto/portas/celula.py:1180-1182`, `app/ponto/services/par_relampago_na_lista.py:179`, `app/ponto/services/declarar_dia.py:213`.
+
+## 1. Regra primeiro, teste depois [nao verificado]
+
+L-001 exige a cura na origem, L-007 preserva o escritor canônico e a trilha, e L-111 exige remover autoridades órfãs. `app/docs/LEIS.md:59,65,139`. A ordem contratada está em `app/docs/BACKLOG.md:2231` e no anexo x_3.
+
+| Caso | Resposta exigida pela regra | Comparação com o teste | [nao verificado]
+|---|---|---|
+| R1 | TXT vence; edição recusada, sem escrita ou efeito posterior. | Confere `barrada`, motivo, fotografia, trilha e rabo. `app/ponto/tests/test_ordem_cadastro_oc1.py:150-157`. |
+| R2 | E antes de C, edição permitida. | Confere as duas primeiras aquisições e `editada`. `app/ponto/tests/test_ordem_cadastro_oc1.py:159-164`. |
+| R3 | E1, E2, C1, C2; troca integral. | Confere ordenação, `trocada` e ausência de aquisições adicionais de E. `app/ponto/tests/test_ordem_cadastro_oc1.py:166-173`. |
+| R4 | Mesma ordem, seguida de recusa por CNPJ. | Confere ordem, recusa, frase e fotografia. `app/ponto/tests/test_ordem_cadastro_oc1.py:175-187`. |
+| R5 | E antes do fio; aceite produz a folga. | Confere ordem, `ok` e existência de FolgaDia. `app/ponto/tests/test_ordem_cadastro_oc1.py:189-199`. |
+| R6 | E antes de C; Resolver produz a falta aprovada. | Confere ordem, `ok` e ausência aprovada. `app/ponto/tests/test_ordem_cadastro_oc1.py:201-210`. |
+| R7 | Empresa mudou; recusa explícita, nenhuma edição. | Confere `mudou`, frase integral, fotografia, trilha e rabo. `app/ponto/tests/test_ordem_cadastro_oc1.py:212-220`. |
+| K1 | Plano já protege a edição interna; nenhuma aquisição adicional de E. | Confere sucesso, célula corrigida e zero chamadas adicionais. `app/ponto/tests/test_ordem_cadastro_oc1.py:257-278`. |
+| K3 | Repetição devolve `igual` sem nova escrita ou despacho. | Confere fotografia final, uma trilha e um rabo. Ausência absoluta de SQL de escrita [nao verificado]. `app/ponto/tests/test_ordem_cadastro_oc1.py:222-229`. |
+| K4 | Recusa do segundo lado desfaz o primeiro integralmente. | Confere tentativa de UPDATE, recusa, fotografia, ausência de trilha e rabo. `app/ponto/tests/test_ordem_cadastro_oc1.py:231-242`. |
+
+K2 conserva as asserções de ausência de despacho e trava na regeneração sem cobrança viva. `app/ponto/tests/test_e4b_c5_sem_banco.py:1497-1507`.
+
+## 2. O teste prova a corrida? [nao verificado]
+
+**R1 e R7 exercitam duas conexões e transações sobrepostas.** Usam `TransactionTestCase`, executor em outra thread, eventos de sincronização e limite de 15 segundos. A conexão principal segura E enquanto a edição chega à aquisição. `app/ponto/tests/test_ordem_cadastro_oc1.py:27,39,110-145`.
+
+O evento é sinalizado antes de executar o SQL. A espera efetiva dentro do PostgreSQL em cada execução está [nao verificado]. O intercalamento da leitura anterior com a alteração concorrente está representado no teste. [nao verificado]
+
+R1 utiliza `ExportacaoDominio.registrar`, a autoridade de gravação, diretamente. A execução concorrente do POST completo de exportação está [nao verificado]. `app/ponto/tests/test_ordem_cadastro_oc1.py:83-84,150-157`.
+
+R2–R6 observam a sequência de SQL numa conexão. A concorrência dessas quatro portas com as demais origens de escrita e a ausência universal de ciclos estão [nao verificado]. `app/ponto/tests/test_ordem_cadastro_oc1.py:95-108,159-210`.
+
+## 3. RED e mutantes
+
+O anexo x_4 registra controle de 408 testes verdes, RED com sete falhas e cinco mutantes mortos. Os nomes das falhas correspondem aos casos exigidos. A asserção exata de cada traceback está [nao verificado]. [nao verificado]
+
+| Mutante | Falhas registradas | Asserção esperada |
+|---|---|---|
+| M1 | R1 | `estado == 'barrada'`. `app/ponto/tests/test_ordem_cadastro_oc1.py:153`. |
+| M2 | R2, R5, R6 | Ordem E → C. `app/ponto/tests/test_ordem_cadastro_oc1.py:163,197,208`. |
+| M3 | R3, R4 | Empresas crescentes antes dos colaboradores. `app/ponto/tests/test_ordem_cadastro_oc1.py:171,183`. |
+| M4 | R7 | `estado == 'mudou'` e recusa declarada. `app/ponto/tests/test_ordem_cadastro_oc1.py:216-217`. |
+| M5 | K1 e R3 | Zero aquisição adicional no Plano e exatamente duas Empresas na troca. `app/ponto/tests/test_ordem_cadastro_oc1.py:278,173`. |
+
+Resultado compatível com os cinco defeitos injetados, conforme `x_4_provas.txt:4-9`.
+
+Ficam sem mutante específico a releitura do vínculo, a mudança de Empresa nas demais portas, a resposta que vira aceite de folga durante a espera e o ciclo encontrado nas transações externas. `app/ponto/portas/celula.py:779,949,1254`, `app/chamados/services/validacao.py:826-829`, `app/ponto/services/veredito_celula.py:531`.
+
+## 4. Dublês sem banco
+
+Pelo diff fornecido, as asserções anteriores foram preservadas.
+
+- Cadastro futuro ganhou a conferência E → C nas duas edições. `app/ponto/tests/test_cadastro_futuro_sem_banco.py:483-490`.
+- Escala representa a transação externa e acrescentou `travar_entrega.assert_not_called()`. `app/escala/tests/test_escala_nao_descreve_c5_sem_banco.py:24,189-195`.
+- Resolver acrescentou a ordem às verificações anteriores de ausência, pergunta, decisão e trilha. `app/ponto/tests/test_resolver_passa_na_frente.py:325-342`.
+- C29/C30 conservam as asserções originais. `app/ponto/tests/test_e4b_c5_sem_banco.py:1497-1507`.
+
+O `setdefault` preserva autoridades explicitamente fornecidas pelos testes. Contudo, `frozenset` sempre vazio deixa sem representação a evolução dos registros durante a transação. Essa limitação pode ocultar comportamento de reentrada. A ordem avulsa continua tendo asserção própria. `app/ponto/tests/test_resolver_passa_na_frente.py:108-114,328`, `app/folha/export.py:619-630`, `app/chamados/services/trava_do_colaborador.py:55-61,72-82`.
+
+## 5. Censo dos chamadores e respostas
+
+| Chamador produtivo | Fronteira e resposta |
+|---|---|
+| Feriado vira trabalho | Avulsa, `ato_humano=True`. Recusa conserva o envelope de erro e transmite `barrados`. A nova frase de Empresa mudada chega à tela. `app/ponto/views.py:3737-3749`. |
+| Plano individual e lote | Transação externa, E e C previamente adquiridos. A edição recusada continua levantando `ValueError` com o resultado da porta. `app/escala/views_plano_folgas.py:115-124,154,214`, `app/escala/folgas.py:578-584`. |
+| Troca e permuta | Edições internas. A recusa continua sendo `'recusada'`, com motivo em `barrados` e rollback. `app/ponto/portas/celula.py:972-974,1003,1310,1330-1334`. |
+| Detalhe do chamado | Validação avulsa. `folga_recusada` e `resposta_mudou` chegam como `aviso` com a mensagem da autoridade. `app/chamados/views.py:534`, `app/chamados/services/acoes_disputa.py:68-69`. |
+| Inline | Transação externa C primeiro. Avisos continuam no JSON `avisos`, com contagem de pendências. Há o ciclo descrito em BLOQUEIA 1. `app/chamados/views_cobrar.py:211-234`. |
+| Fio | Transação externa C primeiro. Conserva a resposta renderizada com tipo e mensagem; também alcança BLOQUEIA 1. `app/chamados/services/fio.py:850-854,969-981`. |
+| Lote classe A | Transação externa por item. Aceite de folga é excluído como escape. Recusas conservam os motivos do resultado. `app/chamados/services/validacao.py:1260-1292,1375-1385`. |
+| CLI classe A | Transação externa por item. Conserva contagem pelo `estado` retornado. `app/chamados/management/commands/validar_classe_a.py:119-135`. |
+| Correção de resposta e declaração textual | Conservam recusa explícita e mensagem da validação. `app/chamados/services/acoes_disputa.py:465-477`, `app/chamados/services/declaracao_texto.py:747-749`. |
+| Processamento de foto | Transação externa com C previamente travado. Continua contabilizando somente `ok`. `app/api/foto_recebida.py:92-99`. |
+| Resolver na tela | Avulsa por dia. Recusas seguem `erro` no dia individual e `aviso` no lote parcial, conservando o texto da porta. `app/ponto/views.py:3634-3642,3664-3684`. |
+| Resolver de horário | Validação com `somente_pergunta=True`, fora do novo ramo de aceite. Conserva `ok` e mensagem. `app/ponto/services/veredito_celula.py:343-350`. |
+| Declaração de falta pelo chat | Chamada dinâmica pelo registro de intenções. A recusa do Resolver é convertida em `ValueError`, depois em motivo declarado no lote JSON. `app/core/intake.py:90-93,481-487`, `app/ponto/services/declarar_dia.py:244-249,265-279`, `app/core/views_ia.py:791-803`. |
+
+Os envelopes convencionais do ponto conservam HTTP 204 em HTMX e redirect fora dele. O inline mantém `JsonResponse`. Certificação efetiva dos códigos HTTP após a mudança [nao verificado]. `app/core/respostas.py:176-192`, `app/chamados/views_cobrar.py:232-233`.
+
+## 6. Custo
+
+Estimativa estática das consultas nas entradas, antes dos efeitos posteriores.
+
+| Ato | Acréscimo |
+|---|---:|
+| Edição avulsa ordinária | +1 trava E, +1 releitura do colaborador. A recusa previamente barata por entrega passa também pela trava C. `app/ponto/portas/celula.py:738-757`. |
+| Edição avulsa humana da tela | 0 consultas adicionais nessas aquisições, já existentes na BASE. `app/ponto/portas/celula.py:741-756`, anexo x_1. |
+| Troca e permuta avulsas | +2 leituras de Empresa e +1 ou +2 travas E, conforme empresas distintas. `app/ponto/portas/celula.py:930-934,1226-1230`. |
+| Aceite avulso de folga | +1 leitura do colaborador anterior à trava e +1 trava E no caminho comum. `app/chamados/services/validacao.py:763-776`. |
+| Resolver ordinário avulso | +1 trava E. `app/ponto/services/veredito_celula.py:514-532`. |
+| Edição interna no Plano | 0 aquisições adicionais de E. `app/ponto/tests/test_ordem_cadastro_oc1.py:278`. |
+
+Os registros `entregas_travadas` e `colaboradores_travados` consultam a fila da conexão, sem novo SQL. `app/folha/export.py:623-630`, `app/chamados/services/trava_do_colaborador.py:55-61`.
+
+Nenhum teto foi aumentado no diff fornecido. Totais líquidos medidos por ato e situação dos tetos na inteira [nao verificado].
+
+## 7–8. Órfãos e classes reincidentes
+
+- **Segundo juiz e derivação paralela:** nenhuma nova autoridade de competência ou escritor de trava introduzido. A edição reutiliza a guarda da lavra e a leitura canônica do vínculo. `app/ponto/portas/celula.py:742-781`, `app/escala/alimentacao.py:301-330`.
+- **Selo sem mordida:** os cinco mutantes morreram segundo o anexo. Permanecem as lacunas de concorrência e cobertura da FILA 1. `app/ponto/tests/test_ordem_cadastro_oc1.py:159-220`, `x_4_provas.txt:5-9`.
+- **Fallback e except que engula:** a exceção larga da identificação textual da lavra foi deslocada com a guarda, preservando a recusa. `app/ponto/portas/celula.py:759-771`, anexo x_1. Nenhum except largo novo no diff.
+- **Trava antiga:** persiste a aquisição tardia alcançável pelo aceite interno, fundamento do BLOQUEIA 1. `app/ponto/portas/celula.py:292-297`.
+- **Órfãos e prosa:** FILAS 2 e 3. `app/ponto/portas/celula.py:870,1173,1180`, `app/ponto/services/par_relampago_na_lista.py:179`.
+
+**Limite da verificação:** inteira, DIFF, incidência em produção e tracebacks integrais [nao verificado]. Desvio da dieta durante a leitura de `app/chamados/services/trava_do_colaborador.py:1-170`, cuja saída inicial foi limitada a 119 linhas. O parecer foi produzido em modo somente leitura, sem criar o `r.md`.
 
 ## 23/12 05:15 · sessao 6e65eb525836 · ORDEM-CADASTRO-CELULA · verificador · origem=Code
 
@@ -1466,19 +1592,4 @@ Com 71 defeitos, todos de turno aberto, e quatro competências acima do limiar, 
 - **A)** Encerrar com lista ao DP das 26 entregues e triagem individual pelo ADMIN das 45 abertas.
 - **B)** Manter a obra para tratar as 45 abertas e encaminhar as 26 entregues ao DP. Custo do reparo [nao verificado].
 
-## 23/12 04:45 · sessao 9b11a0d0a329 · - · - · origem=Ronald (tmux)
-
-| Competência do turno | Deslocadas / colabs | Defeito / colabs | Entregues / colabs |
-|---|---:|---:|---:|
-| 07/2026 | 27 / 22 | 0 / 0 | 0 / 0 |
-| 08/2026 | 109 / 54 | 14 / 12 | 6 / 6 |
-| 09/2026 | 52 / 38 | 20 / 17 | 20 / 17 |
-| 10/2026 | 61 / 35 | 15 / 15 | 0 / 0 |
-| 11/2026 | 42 / 30 | 19 / 18 | 0 / 0 |
-| 12/2026 | 18 / 10 | 3 / 3 | 0 / 0 |
-
-309 deslocadas, 71 defeitos, 26 entregues e 45 fora. Todos os 71 turnos estão abertos. Fonte: x_1_deslocadas.txt:1–202, x_2_sonda.py.txt:183–201.
-
-Os dias exatos são [nao verificado]. O anexo imprime somente pergunta, colab e destino (x_2_sonda.py.txt:229). A diferença é de um dia para todos os defeitos (x_1_deslocadas.txt:15–202).
-
-_6660 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6661 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
