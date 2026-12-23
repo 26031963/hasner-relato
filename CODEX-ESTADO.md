@@ -1,7 +1,29 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 16:05** · publicado em **23/12/2026 16:05** (UTC-3)
+> Ultima resposta processada: **23/12/2026 16:10** · publicado em **23/12/2026 16:11** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 16:10 · sessao 12182187b730 · IA-RESPONDE-INDISPONIVEL · leitura · origem=Code
+
+RESUMO: vermelho | proximo: encerrar a volta sem pouso | onde: CLAUDE.md:169-171 [nao verificado]
+
+**1. A janela máxima ainda tem furos.**
+
+- O diário grava antes de terminar a requisição e admite falha de gravação. A ocupação pode ultrapassar o instante registrado. `mensageria/nucleo/diario.py:140-147`, `mensageria/nucleo/views.py:147-159`.
+- O script fixa a chegada da morta em `t−31`. Admitindo somente a duração máxima informada, o extremo final conservador seria `t+76`, contra `t+45` calculado. `x_7_conta.py:34-35`.
+- Toda morte dentro de rodada é atribuída ao exame. Uma pergunta humana com texto igual ao do exame também desaparece da contagem. `x_7_conta.py:15-18,36`.
+- Existe produtor de diário fora do Gunicorn. `eval/investigador.py:23-26,83-84`.
+- **A tela permite perguntas concorrentes pelo Enter**, que chama `enviar()` mesmo com o botão desabilitado. `app/templates/core/_copiloto.html:170-172,271-272`.
+
+O máximo corrigido está [nao verificado].
+
+**2. B1 permanece aberto.** A saturação por três perguntas em produção está [nao verificado]. A ausência de produtor tampouco foi demonstrada, inclusive pela própria tela. A dúvida bloqueante é se a carga real pode ocupar os três trabalhadores por tempo suficiente para esgotar o prazo da navbar. `CLAUDE.md:169-171`, `app/core/views_ia.py:24-40`.
+
+**3. Comparação.** Nas janelas calculadas, o pico permanece três incluindo o exame. O terceiro trabalhador melhora a capacidade. `x_8_saida.txt:10-11`. Sob três perguntas longas, porém, o status pode esperar nominalmente 75 s contra aproximadamente 30 s hoje. A ocorrência real dessa regressão está [nao verificado]. `x_1_diff.patch:5-14`, `mensageria/config/urls.py:7-15`.
+
+**4. (c) Manter a decisão anterior.** A opção (a) perderia a garantia exigida pelo PRINCÍPIO. A opção (b) exigiria dimensionamento cuja suficiência está [nao verificado]. O custo de (c) é conservar temporariamente o bug comprovado. `CLAUDE.md:166-171`, `x_4_aval.txt:2-4`.
+
+**5. Frase sustentada:** “A reconstrução dos registros de 30 dias calculou pico de duas perguntas fora das rodadas e três incluindo o exame, para ambos os prazos, sob as hipóteses do método.” `x_8_saida.txt:10-11`.
 
 ## 23/12 16:05 · sessao 30eb4f68faf4 · ESMERIL-DA-FABRICA · leitura · origem=Code
 
@@ -1337,31 +1359,4 @@ Lei falta exclusivamente para o aviso da divergência histórica sem fato novo n
 
 As duas H10 compartilham a mesma pergunta de alcance da regra e fato novo. O caso col926 já tem dono BATIDA e saída nominal. `app/docs/BACKLOG.md:1110`, `app/docs/RELATO-ARQUIVO.md:55043`.
 
-## 23/12 15:07 · sessao 2603a744d370 · - · - · origem=Ronald (tmux)
-
-### E4-7-D4-ABERTO-SEM-TURNO
-
-0. **Registrada nominalmente, absorvida pelo desenho da E4-CALENDARIO-L1.** O complemento de 01/11 distinguiu os rótulos de andamento e turno aberto. Pouso em 03/11, 01:50. `app/docs/BACKLOG.md:994,1025`; `app/docs/PROMPTS.md:1776`; `app/docs/RELATO-ARQUIVO.md:48021`.
-1. **Já faz certo para a classe prevista pela lei.** D4 responde o status do dia, enquanto o painel responde presença naquele instante. Um dia em andamento com pares fechados é `aberto`, com rótulo próprio. O painel consulta D4 somente após o encerramento do dia. `app/core/juizes.py:207,219`; `app/ponto/status_dia.py:53-56,283-295`; `app/core/services/painel_op.py:285-310`. Os testes cobrem turno aberto e par fechado antes do fim previsto. `app/ponto/tests/test_e4cal_l1_d4_natureza.py:154-172`.
-2. Em 31/10, às 10h, eram 171 dos 325 classificados como encerrados, no universo de 531 ativos. A contagem antecede o complemento. Minutos e distribuição atual [nao medido]. `app/docs/RELATO-ARQUIVO.md:48143`. Sonda mínima por competência da empresa, no mesmo instante, chamando `status_do_dia_lavrado`, `turno_aberto_de` e `dias_encerrados(motivos=True)`. Estratificar pelo motivo e pelo rótulo real. Medir colabs distintos, dias e minutos com `realizado_do_dia`, separando andamento legítimo de eventual turno sem saída com presença nula. `app/ponto/status_dia.py:201-219,283-295`; `app/ponto/turnos.py:757-776,2099-2149,2332-2356`; `app/folha/export.py:47`.
-3. **JA FAZ**, com ressonda antes da baixa. Eventual divergência residual entre os pareamentos de presença e histórico pode exigir cura estrutural. `app/ponto/turnos.py:2245-2328,3154-3247`; `app/docs/LEIS.md:124`.
-4. Caso residual pertence à autoridade do turno da DIA ou ao lote de violações comprovadas da PIRAMIDE. `app/docs/BACKLOG.md:1943,2421`; `app/docs/CORTES.md:970`. A classe corrigida dispensa construção nova. `CLAUDE.md:273-280`.
-5. Zero volta construtora. Sonda apenas de leitura. Se aparecer resíduo, situar na dona e propor apetite próprio, sem escrita de motor, competência exportada, escala ou vínculo. `CLAUDE.md:193-196,263-282`.
-
-### PAREADOR-JANELA-ORFA
-
-0. **Fila nominal, causa absorvida pela DIA-DA-BATIDA-JUIZ-UNICO.** A obra posterior tratou expressamente a instabilidade do dia da batida em função da janela, incluindo saída órfã. `app/docs/BACKLOG.md:1027`; `app/docs/RELATO.md:16155,16162,16169,4262`.
-1. O caminho atual de `turnos_do_colab` julga o histórico apurável antes de recortar a resposta pela janela. `CargaDaJanela` chama o mesmo carregador, com corte temporal comum. `app/ponto/turnos.py:1864-1884,3154-3247,3367-3403`. Há teste da série de saídas órfãs e do par de 24h10 sem marcos. `app/ponto/tests/test_dia_das_batidas_estavel_na_janela.py:51-77`. A paridade de D4 em toda a frota atual permanece [nao verificado].
-2. Em 26/11, a medida da DIA na comp 11 encontrou 161 PKs de 27.775, 87 colabs, cuja atribuição de dia mudava entre janela mensal e estreita. Todos tinham deslocamento −1 na borda da competência. `app/docs/RELATO.md:16162`. Essa é medida do juiz do dia da batida. A contagem específica de divergências D4/minutos é [nao medido]. Sonda mínima: `status_do_dia_lavrado(c,d,agora=t)` versus `status_dos_dias_lavrados(pares,agora=t,carga=CargaDaJanela(...))` por competência da empresa, comparando status, rótulo, fonte, motivos e assinaturas de turnos. Medir minutos com `realizado_do_dia` alimentado pelos turnos de cada forma, preservando `None` como ausência de turno. `app/ponto/status_dia.py:201-245,283-300`; `app/ponto/turnos.py:757-776,3367-3403`; `app/folha/export.py:47`.
-3. **JA FAZ**, com baixa após ressonda. Lei aplicável L-002 e L-099. Caso residual comprovado vai à dona e à bateria. `app/docs/LEIS.md:60,124`; `CLAUDE.md:270-280`.
-4. A DIA já incorporou a correção da fonte. Eventual violação ainda existente entra como fatia dela ou da PIRAMIDE, conforme a pergunta comprovadamente divergente. `app/docs/RELATO.md:16162,4262`; `app/docs/BACKLOG.md:1943,2421`; `app/docs/CORTES.md:970`.
-5. Zero volta construtora proposta, apenas confirmação de paridade. Qualquer alteração futura dependerá do resultado dessa medição. Alterar gravado exportado, motor ou dado de escala/vínculo exige `!`. `CLAUDE.md:193-196,263-282`.
-
-| Obra | Viva | Saída | Medida | Próximo passo |
-|---|---|---|---|---|
-| E4-7-D4-ABERTO-SEM-TURNO | Não, classe absorvida | JA FAZ | 171, 31/10; minutos [nao medido] (`app/docs/RELATO-ARQUIVO.md:48143`) | Resson​dar por motivo e rótulo, fechar entrada (`app/ponto/status_dia.py:283-295`) |
-| PAREADOR-JANELA-ORFA | Não, causa absorvida | JA FAZ | DIA: 87 colabs, 161 PKs, 26/11; D4/minutos [nao medido] (`app/docs/RELATO.md:16162`) | Confirmar paridade D4 pela carga histórica, fechar entrada (`app/ponto/turnos.py:3154-3247`) |
-
-Nenhum arquivo alterado.
-
-_6862 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6863 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
