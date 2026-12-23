@@ -1839,6 +1839,12 @@ PUXA FURO-APURADO-FALSE-EM-VEZ-DE-NONE -> DIA-DA-BATIDA-JUIZ-UNICO causa E: divi
 - 18:24 colhido O196 construtor_3/r.rc (18:22 rc=2) -- recusado antes do Codex: faltava a conferencia do aval K1-LIBERA-B3, que fala da ordem da O196; conferencia lancada e construtor_4 armado atras dela
 - 18:26 colhido ESMERIL-BATERIA-4-CASOS-2312-1729 r.rc (18:26 rc=0) -- reconferencia verde, o segundo arquivo cabe no texto do aval; construtor_reg4 aberto
 - 18:26 colhido K1-LIBERA-B3-2312-1730 r.rc (18:26 rc=0) -- conferencia verde; O196 construtor_4 aberto. O pouso A segue parado na permissao da ferramenta
+- 18:28 colhido IA-RESPONDE-INDISPONIVEL construtor_enter2/r.rc (18:26 rc=0) -- 1 linha de produto (app/templates/core/_copiloto.html:171) e o smoke com dois Enter; gravado em 04390de1c
+- 18:28 DESPACHO IA-RESPONDE-INDISPONIVEL: recorte_enter (controle, M1 a M3) -> pistas | verif_enter, leitura final do 2o pouso (mao dupla), atras do recorte verde -> Codex. A inteira espera a main parar de mudar (pousos da K1), e subir depende do clique do Ronald
+- 18:30 colhido ESMERIL-DA-FABRICA construtor_reg4/r.rc (18:29 rc=0) -- 6 linhas em bin/suite_impacto_host.sh e 4 casos no teste; gravado em 48cb5f056
+- 18:30 DESPACHO ESMERIL-DA-FABRICA: prova_reg4 (15 casos com barramento, dispensa sem ele, 12 mutantes antigos e 6 novos) -> VM
+- 18:32 colhido ESMERIL-DA-FABRICA prova_reg4/r.rc (18:31 rc=1) -- vermelho do meu roteiro, nao da cura: contagem errada, dois selos rodados numa copia so de bin/ e a sonda do C10 gravada ao lado do teste. 12 de 12 mutantes antigos mortos; refeito em prova_reg4b
+- 18:32 colhido IA-RESPONDE-INDISPONIVEL recorte_enter: controle verde (69 testes), M1, M2 e M3 mortos pela assercao certa; o verif_enter abre sozinho
 - 17:45 DESPACHO IA-LEITURAS-LENTAS: dossie -> Codex leitura, armado atras da bateria do pouso B da K1 (logs/IA-LEITURAS-LENTAS/dossie)
 - 16:24 PUXADA O196 -> dossie no Codex, teto 2 voltas: (1) o defeito existe, conferido em recalcular_fechamento.py:57-71 (a foto le so FechamentoMensal); (2) 597 colabs com linha diaria; (3) a unica saida existente e um script avulso da comp 10 em bin/, ao lado da porta; (4) so le o resultado da lavra; (5) 2 voltas. Mao unica: opus final antes do pouso
 - 16:24 colhido IA-RESPONDE-INDISPONIVEL inteira_f1/r.rc (16:23 rc=0) -- suite inteira do prazo com a frase: 21553 testes, 0 vermelhos. A trava do Enter, se autorizada, muda a arvore e pede suite nova
