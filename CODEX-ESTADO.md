@@ -1,7 +1,81 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **22/12/2026 21:20** · publicado em **22/12/2026 21:21** (UTC-3)
+> Ultima resposta processada: **22/12/2026 22:58** · publicado em **22/12/2026 22:58** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 22/12 22:58 · sessao dac32aefffca · - · - · origem=Ronald (tmux)
+
+## H. Arquivos e cruzamentos
+
+| Arquivo | Classificação e mudança |
+|---|---|
+| `bin/codex_pergunta.sh` | Pétrea, Codex constrói, opus confere. Grava tentativa na entrada e término pelo motivo efetivo. `bin/codex_pergunta.sh:347-358` |
+| `bin/hook_stop_fila1.py` | Pétrea. Substitui `_prova_censo` pela consulta ao registro, preservando a gramática e consumidores. `bin/hook_stop_fila1.py:863-922` |
+| `bin/registro_job.py` | Comum, núcleo genérico. Aproveita `decisao`, recuperação e leitura validada. `bin/registro_job.py:201-226,312-424` |
+| `bin/tests/test_registro_job.sh` | Comum hoje. Se passar a nomear o wrapper ou Stop, torna-se pétreo. `bin/codex_pergunta.sh:348-358` |
+| `bin/tests/test_hook_esperando_com_prova.sh` | Pétrea. Fixtures hoje dependem de wrapper falso vivo sem registro, inclusive handoff. `bin/tests/test_hook_esperando_com_prova.sh:193-236` |
+| `bin/tests/test_censo_antes_da_vaga.sh` | Pétrea. Atualiza fixture `casos_papel`, reancora `hook-verificador-prova-parei` no predicado novo, acrescenta registro aos imports cobertos pela comparação do x_6. Inventário de 168 preservado. `bin/tests/test_censo_antes_da_vaga.sh:1759-1774,2460`; x_6, hunk `ENTRADAS`. |
+| `bin/tests/test_rc_sem_colher.sh` | Pétrea. Migra a fixture de censo e mantém as provas dos consumidores. `bin/tests/test_rc_sem_colher.sh:477-483,596-602,692-693,1328-1331` |
+| `bin/tests/test_codex_pergunta.sh`, `test_codex_n_vagas.sh`, `test_codex_limite.sh` | Pétrea. As raízes de mentira que recebem o wrapper precisam receber também o registro. `bin/tests/test_codex_pergunta.sh:95,1066,1232`; `bin/tests/test_codex_n_vagas.sh:133-166`; `bin/tests/test_codex_limite.sh:11-19`. |
+| Selo específico novo de integração wrapper-registro-Stop | Pétrea pela menção aos arquivos protegidos. Casos isolados e leves. `bin/codex_pergunta.sh:348-358`. |
+
+O rito vigente vale imediatamente para obras abertas depois de 12/12 09:50, com Codex construtor, opus final completo, mão única e `APROVA-DIFF`. O bloco JUIZ-FECHADA está em `bin/codex_pergunta.sh:338-359`, e não nas linhas antigas indicadas pelo x_4. `CLAUDE.md:293-305`, `app/docs/CORTES.md:736-737`.
+
+**Recortes a anexar ao construtor**, com os bytes correspondentes aos seguintes intervalos da árvore após a cura E1, conforme `app/docs/CORTES.md:860`:
+
+- Wrapper `112-193`, `338-359`, `522-607`, `734-831`, `860-892`, `920-1018`, `1140-1268`.
+- Núcleo `18-99`, `102-142`, `201-269`, `272-365`, `366-425`, `447-484`, `506-561`, interface CLI e `medida`.
+- Stop `678-749`, `863-922`, `950-1025`.
+- Testes `test_censo_antes_da_vaga.sh:1759-1774,2218-2261,2460`, `test_hook_esperando_com_prova.sh:193-236`, `test_rc_sem_colher.sh:477-483,596-602,692-693,1328-1331`. [nao verificado]
+- O trecho de `ENTRADAS`, da comparação de bytes e os mutantes do porteiro contidos no x_6, com linhas conferidas na árvore da junção [nao verificado].
+
+O cruzamento E1 é em `bin/registro_job.py:447-462,506-561` e `bin/tests/test_registro_job.sh:841-888`. A cura do E1 precede a abertura da b, conforme x_1 item 2 e x_5. O x_6 cruza o selo do censo, o selo das vagas, handoff e o transporte da ocasião na volta/suite/host. A junção precisa conservar as alterações da a16c e a opção `--volta-intermediaria`, sem restaurar o código antigo na integração.
+
+## I. Selos e tempo
+
+- A volta do meio roda a bateria de host pelo diff em `bin/`, `.claude/` ou `app/docs/`. O critério está em `bin/suite_impacto.py:199-216,293-309`.
+- A bateria percorre `bin/tests/test_*.sh`, teto de 300 s, com exceção do censo a 420 s. `bin/suite_impacto_host.sh:42-94`.
+- As mudanças no wrapper e no Stop atingem diretamente as entradas da comparação do x_6. Mudança em qualquer um deles ou em `bin/disjuntor.py` obriga os 168 mutantes também na volta do meio. **A inclusão do novo import `registro_job.py` no conjunto explícito `ENTRADAS` é necessária**, inclusive para futura reutilização correta da prova. O x_6 ainda não o inclui. x_2, PROVA-POR-ENTRADA itens 1-3, x_6 hunk `ENTRADAS`.
+- Pre-opus e pouso sempre executam os 168. x_2, PROVA-POR-ENTRADA item 3. [nao verificado]
+- Tempos históricos registrados na cópia:
+
+| Selo | Tempo/teto |
+|---|---|
+| Censo | 290,5 → 277,2 s, outra medição 423,4 s contra 420. `app/docs/RELATO.md:1063,1702`. x_2 fornece 389,67 s e 601,84 s sob cargas distintas. |
+| Vagas | 281 s e 412 s conforme carga contra 300. `app/docs/RELATO.md:11687`. |
+| Wrapper | 361 s candidata e 363 s base contra 300. `app/docs/RELATO.md:6746`. |
+| B3 | 296 s contra 300 na base em uma medição. `app/docs/RELATO.md:6746`. |
+
+Tempos atuais da árvore que vai pousar e da bateria de hoje [nao verificado]. Concentrar novos casos e mutantes de integração em selo pequeno, fora do laço das 168 mutações. Migrar os controles existentes sem ampliar a família repetida, mantendo a mordida do mutante de papel e a prova por entrada. O inventário e julgamento atuais estão em `bin/tests/test_censo_antes_da_vaga.sh:2218-2261`.
+
+## J. Leis e instrumento
+
+- L-001 origem, L-002 testemunha lê, L-003 medida na fonte, L-004 escopo literal, L-005 cópia, L-007 escritor único. `app/docs/LEIS.md:59-65`.
+- L-074 RC do processo, precedente aplicável à suite. L-076 proteção de segredo no argv. `app/docs/LEIS.md:103,105`.
+- L-105 pouso próprio de instrumento, L-111 retirada do sítio órfão, L-117 moratória de lei, L-123 padrão nomeado, L-127 Parallel Change. `app/docs/LEIS.md:133,139-140,146,150`.
+- RED primeiro, prova adversarial, pergunta da semântica e pre-verificador no alcance completo dos campos. `CLAUDE.md:22-30`; `.claude/skills/cura-e-selos/SKILL.md:13-54`.
+- Padrões `Single Writer Principle`, `Single Source of Truth`, `Parallel Change / Expand-Contract`. `app/docs/GLOSSARIO.md:11-12,19`.
+- Juízes novos **0**. A porta existente continua decidindo admissão e resultado, e o Stop continua decidindo a prova de espera. `app/docs/CORTES.md:756`.
+
+Contrato de instrumento, conforme `app/docs/PISTA.md:174-180`:
+
+1. Quem chama — wrapper nas cinco funções, por tentativa individual, com identidade do pai quando existente. `bin/codex_pergunta.sh:145-149`, `bin/registro_job.py:259-269`.
+2. Quem espera — chamadores atuais, Stop consulta a fonte e identidade do produtor. `bin/hook_stop_fila1.py:867-922`.
+3. Falha e limite — falha do registro observável e RC original da porta, orçamento limitado da gravação. `bin/registro_job.py:46-64,386-424`.
+4. Medida — nos três dias posteriores ao pouso, proporção de vermelhos com causa maior que 42%, por tentativa, cobertura e incompletos explícitos. `app/docs/CORTES.md:756`.
+5. Quem desliga — sessão pelo rito de reversão do pouso próprio em caso de defeito comprovado do instrumento. `app/docs/LEIS.md:133`.
+
+## K. Fora da fatia
+
+A autorização cobre o registro paralelo e a migração de um leitor. Troca do wrapper, orquestrador antecipado, nova política de vaga/cota/B3, isolamento, alterações na JUIZ-FECHADA, desativação de outras trilhas, aumento de teto, alteração da ordem de pousos ou execução concorrente de construtores no mesmo arquivo seguem vedados. `app/docs/CORTES.md:738,756,765`; x_1 itens 2-5 e proibidos, x_2 PROVA-POR-ENTRADA.
+
+O RUNNER.md continua sendo reescrito pela sessão a cada colheita prevista, com as duas linhas de topo, sem novo instrumento. `app/docs/CORTES.md:850`.
+
+## L. Perguntas de lei
+
+**Zero.** A autorização para escrever vem do RUNNER-REGISTRO-DO-JOB, e a mudança da ordem temporal inicial vem do x_1. A proibição anterior de trocar o wrapper permanece vigente, e o rito da pétrea coincide com o aval. `app/docs/CORTES.md:736-738,756,765`; `CLAUDE.md:293-305`.
+
+O tratamento de registro morto, a preservação do RC e o encaixe dos campos são definições técnicas dentro do corte. `CLAUDE.md:195-205`. A cobertura de produção, o fim das baterias em curso, os respectivos pousos e a cura E1 posterior a esta cópia estão [nao verificado].
 
 ## 22/12 21:20 · sessao 0a25778f7def · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
 
@@ -1324,194 +1398,4 @@ Para **1, 5 e 31 dias efetivamente candidatos**, usar a mesma pessoa, cadastro, 
 
 [truncado em 20000 de 25147 caracteres]
 
-## 22/12 20:10 · sessao 2a7d7f96b3e8 · GESTAO-DE-CAMPO · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir RED, mutantes e suite, seguido de opus final | onde: app/core/views_gestao_campo.py:9
-
-## Entrega
-
-- Endereço e quadro consultam a mesma condição de acesso. Recusa por HTTP 404 e resposta autorizada com `no-store`. `app/core/views_gestao_campo.py:9`, `app/chamados/views.py:681`.
-- Quadro SUPERVISÃO conforme o padrão visual do painel. `app/templates/chamados/partials/_quadro_supervisao.html:1`.
-- O exemplo contém **8 postos, 150 pessoas e 14 pessoas com problema**, calculados pela função real do exemplo. `app/core/gestao_campo_exemplo.py:31`.
-- Migration reversível e sem semeadura de setores. `app/colaboradores/migrations/0058_acao_gestao_campo.py:5`.
-- Comparação byte a byte do template anterior após retirar a inserção confirmou sua igualdade. Inclusores preservados nas linhas 127 e 144. `app/templates/chamados/meu_atendimento.html:50`.
-
-AST e compilação dos seis arquivos Python conferidos. Os nove arquivos alterados pertencem à lista autorizada.
-
-A tentativa de renderização isolada encontrou `ModuleNotFoundError: django.conf`. RED, execução dos mutantes, suite, ergonomia em 360 px e smoke do col677 permanecem [nao verificado]. [nao verificado]
-
-**except/fallback novos no diff: 0, esperado 0**
-
-LEI-AKITA: origem=app/core/views_gestao_campo.py:9, testemunha=app/core/utils.py:45 + app/colaboradores/mixins.py:322, RED=app/core/tests/test_gestao_campo.py:73, quem-mais-le=app/chamados/views.py:681, juizes novos=0, padrao=Single Source of Truth / Aggregate Root
-
-## RED-CERTO
-
-Classificação esperada na base, por leitura do código. Execução [nao verificado].
-
-| Casos | Esperado na base | Teste | [nao verificado]
-|---|---|---|
-| App autorizado em Android e iOS, cookie após novo login, superusuário no app | RED, endereço ausente | `app/core/tests/test_gestao_campo.py:73,81,114` |
-| Recusas por plataforma, permissão, anonimato e `?app=1` | Controle, 404 | `app/core/tests/test_gestao_campo.py:73,93,98,102,107,114` |
-| Quadro presente para autorizado | RED, quadro ausente | `app/core/tests/test_gestao_campo.py:118` |
-| Quadro ausente nas duas cascas sem autorização | Controle | `app/core/tests/test_gestao_campo.py:127` |
-| Universo, somas, ordem e HTML | RED, funcionalidade ausente | `app/core/tests/test_gestao_campo.py:141,178,193,218` |
-| Permission criada pela migration | RED, Permission ausente | `app/core/tests/test_gestao_campo.py:233` |
-
-O teste da migration exercita sua criação com setores existentes, incluindo TI, para alcançar efetivamente M7. `app/core/tests/test_gestao_campo.py:240`.
-
-## Mutantes
-
-Patches independentes sobre a árvore construída, gerados com três linhas de contexto. Resultado dos testes contra os mutantes [nao verificado]. [nao verificado]
-
-### M1 — Retirar carimbo
-
-Teste que deve matar: navegador com permissão recebe 404, `app/core/tests/test_gestao_campo.py:93`.
-
-```diff
---- a/app/core/views_gestao_campo.py
-+++ b/app/core/views_gestao_campo.py
-@@ -3,11 +3,10 @@
- 
- from colaboradores.mixins import tem_acao
- from core.gestao_campo_exemplo import PESSOAS, resumir_pessoas
--from core.utils import carimbo_app
- 
- 
- def gestao_campo_liberada(request):
--    return carimbo_app(request) is not None and tem_acao(request.user, 'gestao_campo')
-+    return tem_acao(request.user, 'gestao_campo')
- 
- 
- def gestao_campo(request):
-```
-
-### M2 — Retirar permissão
-
-Teste que deve matar: app sem permissão recebe 404, `app/core/tests/test_gestao_campo.py:73`.
-
-```diff
---- a/app/core/views_gestao_campo.py
-+++ b/app/core/views_gestao_campo.py
-@@ -1,13 +1,12 @@
- from django.http import Http404
- from django.shortcuts import render
- 
--from colaboradores.mixins import tem_acao
- from core.gestao_campo_exemplo import PESSOAS, resumir_pessoas
- from core.utils import carimbo_app
- 
- 
- def gestao_campo_liberada(request):
--    return carimbo_app(request) is not None and tem_acao(request.user, 'gestao_campo')
-+    return carimbo_app(request) is not None
- 
- 
- def gestao_campo(request):
-```
-
-### M3 — Usar modo_app
-
-Teste que deve matar: navegador autorizado com `?app=1` recebe 404, `app/core/tests/test_gestao_campo.py:98`.
-
-```diff
---- a/app/core/views_gestao_campo.py
-+++ b/app/core/views_gestao_campo.py
-@@ -3,11 +3,11 @@
- 
- from colaboradores.mixins import tem_acao
- from core.gestao_campo_exemplo import PESSOAS, resumir_pessoas
--from core.utils import carimbo_app
-+from core.utils import modo_app
- 
- 
- def gestao_campo_liberada(request):
--    return carimbo_app(request) is not None and tem_acao(request.user, 'gestao_campo')
-+    return modo_app(request) and tem_acao(request.user, 'gestao_campo')
- 
- 
- def gestao_campo(request):
-```
-
-### M4 — Quadro incondicional
-
-Teste que deve matar: quadro ausente sem as duas condições, `app/core/tests/test_gestao_campo.py:127`.
-
-```diff
---- a/app/templates/chamados/meu_atendimento.html
-+++ b/app/templates/chamados/meu_atendimento.html
-@@ -47,7 +47,7 @@
-       Arquivados</button>
-     {% if nova_solicitacao_no_app %}<a href="{% url 'chamados:abrir' %}" class="hx-btn hx-btn-primary" style="font-size:12px;padding:6px 14px;">+ Nova solicitação</a>{% endif %}
-   </div>
--</div>{% if gestao_campo_liberada %}{% include 'chamados/partials/_quadro_supervisao.html' %}{% endif %}
-+</div>{% include 'chamados/partials/_quadro_supervisao.html' %}
- 
- {% if messages %}
- {% for message in messages %}
-```
-
-### M5 — Cravar total
-
-O mutante conserva o número correto do exemplo original. Os testes com universo alterado devem matá-lo na função e no HTML. `app/core/tests/test_gestao_campo.py:178,218`.
-
-```diff
---- a/app/core/gestao_campo_exemplo.py
-+++ b/app/core/gestao_campo_exemplo.py
-@@ -44,7 +44,7 @@
-         })
-     postos.sort(key=lambda posto: (-posto['problemas'], posto['nome']))
-     return {
--        'total_problemas': sum(posto['problemas'] for posto in postos),
-+        'total_problemas': 14,
-         'total_pessoas': sum(posto['pessoas'] for posto in postos),
-         'postos': postos,
-     }
-```
-
-### M6 — Inverter ordem
-
-Testes que devem matar: ordem dos postos na lista e no HTML, `app/core/tests/test_gestao_campo.py:173,193`.
-
-```diff
---- a/app/core/gestao_campo_exemplo.py
-+++ b/app/core/gestao_campo_exemplo.py
-@@ -42,7 +42,7 @@
-             'problemas': sum(quebra.values()),
-             'quebra': quebra,
-         })
--    postos.sort(key=lambda posto: (-posto['problemas'], posto['nome']))
-+    postos.sort(key=lambda posto: (-posto['problemas'], posto['nome']), reverse=True)
-     return {
-         'total_problemas': sum(posto['problemas'] for posto in postos),
-         'total_pessoas': sum(posto['pessoas'] for posto in postos),
-```
-
-### M7 — Semear TI
-
-Teste que deve matar: migration executada com setores existentes e verificação de ausência da permissão em todos os grupos, `app/core/tests/test_gestao_campo.py:233`.
-
-```diff
---- a/app/colaboradores/migrations/0058_acao_gestao_campo.py
-+++ b/app/colaboradores/migrations/0058_acao_gestao_campo.py
-@@ -5,9 +5,12 @@
- def forward(apps, schema_editor):
-     Permission = apps.get_model('auth', 'Permission')
-     ContentType = apps.get_model('contenttypes', 'ContentType')
-+    Setor = apps.get_model('colaboradores', 'Setor')
-     ct, _ = ContentType.objects.get_or_create(app_label='colaboradores', model='setor')
--    Permission.objects.get_or_create(codename='rbac_gestao_campo', content_type=ct,
--                                     defaults={'name': 'Gestao de campo no app'})
-+    permissao, _ = Permission.objects.get_or_create(
-+        codename='rbac_gestao_campo', content_type=ct, defaults={'name': 'Gestao de campo no app'})
-+    for setor in Setor.objects.filter(competencia='ti', group__isnull=False):
-+        setor.group.permissions.add(permissao)
- 
- 
- def backward(apps, schema_editor):
-```
-
-**Mão única.** A migration determina o rito de verificação final. `CLAUDE.md:163-178`.
-
-Perguntas de lei = 0.
-
-_6560 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6561 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
