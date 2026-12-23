@@ -1,7 +1,254 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 16:27** · publicado em **23/12/2026 16:28** (UTC-3)
+> Ultima resposta processada: **23/12/2026 16:29** · publicado em **23/12/2026 16:29** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 16:29 · sessao b57388bb7d4b · O196 · leitura · origem=Code
+
+RESUMO: achado | proximo: construtor volta 1 — foto das duas tabelas dentro da porta | onde: app/ponto/management/commands/recalcular_fechamento.py:57
+
+# DOSSIE — O196 — FOTO DA RELAVRATURA
+
+**Entrada:** x_1, linha O196 do BACKLOG, e x_2, ENTRADA-DE-OBRA, fornecidos nos anexos. Teto de duas voltas. Obra de mão única pelo caminho que toca. `app/docs/BACKLOG.md:1663`, `CLAUDE.md:163-165`
+
+**Decisão:** a obra vale duas voltas curtas. Uma relavratura escreve duas tabelas e apresenta como testemunha somente uma delas. Existe também um consumidor do snapshot avulso que precisa ser considerado na migração. `app/ponto/management/commands/recalcular_fechamento.py:57-71`, `app/ponto/services/fechamento.py:1460-1472,1536-1554`, `bin/restore_relavratura_10_2026.py:32`
+
+## 1. Mapa da porta
+
+| Entrada | Caminho |
+|---|---|
+| Comando manual | `tenant_command recalcular_fechamento --schema=juliani --mes M --ano A [--apply]`. `app/ponto/management/commands/recalcular_fechamento.py:3,77-98` |
+| Comando encadeado | `aplicar_janela_he_total` chama a porta com apply por empresa. `app/ponto/management/commands/aplicar_janela_he_total.py:137-146` |
+| Tela | Botão de fechamento chama diretamente `recalcular_fechamento_mes`, por POST, e apresenta os colaboradores processados. `app/templates/ponto/fechamento.html:102-111,204-211`, `app/ponto/views.py:1254-1281` |
+| Cron | Sem cron próprio do comando. A relavratura mensal também ocorre por evento, inclusive após a geração de células das 05:50. `app/config/crons.py:1239-1248` |
+| Script | O snapshot O263 imprime o comando com o escopo congelado para execução pelo operador. `bin/snapshot_o263_comp10.py:173-189` |
+| Runbook | A regravação de 22/12 prescreve snapshot prévio, comando com `--colabs --apply` e conferência posterior. `app/docs/CORTES.md:1250` |
+| Instrução de outra porta | `aplicar_col900` instrui o operador a executar a relavratura. `app/ponto/management/commands/aplicar_col900.py:252` |
+
+### Prova de uso
+
+| Ocorrência documentada | Evidência |
+|---|---|
+| 05/10 | Competência 10, 568 processados e 572 fechamentos fotografados. `app/docs/BACKLOG.md:1663` |
+| 17/10 | Quatro aplicações registradas com fotos. `app/docs/RELATO-ARQUIVO.md:633-635` |
+| 05/12 | Quatro aplicações da competência 11, todas rc=0. `app/docs/RELATO.md:11619-11620` |
+| 22/12 | Seis colaboradores processados, seis fechamentos mexidos de 625. `app/docs/RELATO.md:1675` |
+
+Há prova documental de pelo menos cinco aplicações em dezembro nesses dois registros. Frequência total, distribuição por competência e conteúdo atual de `logs/` [nao verificado]. `app/docs/RELATO.md:11619-11620,1675`
+
+O censo histórico da tela registrava zero uso em 18/09. Essa medida era da porta HTTP. `app/docs/CENSO_PORTAS.md:1-5,100`
+
+**Decisão apoiada na saída:** conferir a aplicação contra o escopo e o DIFF autorizado, decidir manter ou reverter e identificar colaboradores para reversão individual. `app/docs/PENDENTES_RONALD.json:2726,3043-3050`
+
+## 2. Censo de escritores e leitores
+
+### 2.1. Dentro da relavratura
+
+| Estado | Escritor | Leitor da fotografia |
+|---|---|---|
+| `FechamentoMensal` | `recalcular_fechamento_mes`: obtém ou cria a linha e persiste campos calculados. `app/ponto/services/fechamento.py:1198-1218,1395-1458` | `foto()`, com `CAMPOS` canônico. `app/ponto/management/commands/recalcular_fechamento.py:34,54-71` |
+| `DiaPago`, motor | A mesma relavratura chama `dia_pago.lavrar`. A lavra apaga as linhas anteriores e recria as da versão correspondente. `app/ponto/services/fechamento.py:1459-1509`, `app/ponto/services/dia_pago.py:354-382` | Ausente da foto. `app/ponto/management/commands/recalcular_fechamento.py:57-71` |
+| `DiaPago`, oráculo | Lavra separada por versão desde a competência 10/2026, após sucesso do motor, com savepoint próprio. `app/ponto/services/fechamento.py:1515-1555` | Ausente da foto. `app/ponto/management/commands/recalcular_fechamento.py:57-71` |
+
+A recusa da lavratura diária preserva o estado anterior nos caminhos previstos pelo serviço. Falhas do motor e do oráculo têm tratamento distinto. `app/ponto/services/fechamento.py:1507-1514,1556-1594`
+
+`processados` é o retorno da relavratura em colaboradores processados. Uma contagem positiva não certifica que as duas versões diárias foram lavradas para todos. `app/ponto/services/fechamento.py:1507-1594,1629-1634`
+
+### 2.2. Chamadores diretos do serviço
+
+Censo estático das chamadas nominais fora dos testes em `app/` e `bin/`. Essas chamadas passam pelo serviço, enquanto a foto de O196 pertence ao comando. [nao verificado]
+
+- Tela e folha — `app/ponto/views.py:1280`, `app/folha/views.py:203-204`, `app/folha/management/commands/simular_folha.py:123,130`.
+- Reconciliação, folgas e regeneração — `app/chamados/reconciliador.py:1760`, `app/escala/folgas.py:998,1049`, `app/ponto/portas/regen_exportada.py:287`.
+- Leituras e provas — `app/ponto/services/diff_frota.py:84,87`, `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:125`, `app/scripts/medir_custo_frota_razao.py:58`.
+- Comandos — `app/ponto/management/commands/recalcular_fechamento.py:130`, `app/ponto/management/commands/lavrar_dias_pagos.py:108`, `app/ponto/management/commands/plano_b_no_dinheiro.py:110`, `app/ponto/management/commands/folga_que_sumiu.py:70`, `app/ponto/management/commands/apurar_furo_da_exportada.py:111`, `app/ponto/management/commands/diff_reclassificar_partido.py:194`, `app/ponto/management/commands/desvio_o68b.py:94`, `app/ponto/management/commands/diff_calculador.py:128,143`.
+- Instrumentos — `bin/r5_idempotencia_frota.py:117`, `bin/diff_o118_col221.py:16`, `bin/ensaio_reversao_o263_sombra.sh:196`.
+- Chamadas internas, incluindo leitura, eventos e revisão — `app/ponto/services/fechamento.py:579,586,2277,2357,2402,2444,2516`.
+
+A ampliação da fotografia fica no comando, dispensando migração desses chamadores do serviço. `app/ponto/management/commands/recalcular_fechamento.py:117-135`
+
+### 2.3. Leitores do gravado
+
+| Autoridade | Leitores relevantes ao caminho |
+|---|---|
+| Mensal | Fechamento na tela, cartão e folha. `app/ponto/views.py:1016-1019,1106,1162-1163`, `app/relatorios/cartao_pela_celula.py:49-65`, `app/folha/export.py:825-834,902-905` |
+| Diário | Calendário, espelho, cartão/PDF, API. `app/colaboradores/services/calendario.py:509,872`, `app/ponto/services/espelho.py:464-466`, `app/relatorios/cartao_pela_celula.py:133-134,336,422`, `app/relatorios/pdf_espelho.py:540,565,615`, `app/api/views.py:1430` |
+| Diário | Causas da folha, exportação, gestão e autorização de HE, foto de chamados. `app/folha/causas.py:31`, `app/folha/export.py:1270`, `app/ponto/services/gestao_he.py:256`, `app/ponto/services/autorizacao_he_periodo.py:172`, `app/chamados/services/foto_e4b.py:300` |
+| Ambas | Porta de exportação confronta mensal, soma diária e espelho. `app/folha/porta_export.py:396-398,603-629` |
+
+### 2.4. Saída impressa e arquivo da porta
+
+O escritor é exclusivamente `Command.handle` no caminho examinado. `app/ponto/management/commands/recalcular_fechamento.py:110-171`
+
+| Saída atual | Unidade/conteúdo |
+|---|---|
+| `competencia ... N fechamento(s)` | Linhas mensais na foto inicial. |
+| `processados=N` | Colaboradores processados pelo serviço. |
+| Tabela de rubricas | Soma mensal antes, depois e delta. |
+| `fechamentos_mexidos`, `fechamentos_novos` | Comparação das rubricas mensais, com limiar de 0,005 para diferenças. |
+| Lista impressa | Até 40 colaboradores com diferenças mensais. |
+| `foto=...` | `/app/logs/recalculo/recalculo_MM-AAAA_<timestamp>.json`. |
+
+`app/ponto/management/commands/recalcular_fechamento.py:38,117-171`
+
+O JSON contém `mes`, `ano`, `empresa`, `processados`, `antes` e `depois`, indexados por colaborador. A foto inicial é coletada antes da aplicação e o arquivo é gravado depois dela. Se a gravação falhar, a porta emite aviso após o recálculo. `app/ponto/management/commands/recalcular_fechamento.py:117-151`
+
+**Consumidores encontrados:**
+
+- Teste O208 importa `RUBRICAS` e `foto`. `app/ponto/tests/test_o208_contador_do_recalculo.py:25,60-95`
+- Teste da guarda lê a chave JSON `processados`. `app/ponto/tests/test_feriado_guarda_c11n.py:207-214`
+- Testes da guarda verificam os rótulos impressos, o caminho da foto e o comportamento do DRY. `app/ponto/tests/test_guarda_10_b.py:69-111`
+- Há uso humano documentado para reversões individuais. `app/docs/PENDENTES_RONALD.json:2726`, `app/docs/RELATO-ARQUIVO.md:19000`
+
+Nenhum parser de produção do JSON de `FOTO_DIR` foi localizado na busca estática, coerente com o censo histórico. Consumidores externos à cópia [nao verificado]. `app/docs/RELATO-ARQUIVO.md:191`
+
+## 3. Leis herdadas
+
+| Lei | Aplicação à O196 |
+|---|---|
+| LEI-AKITA 1 / L-001 | Cura dentro da porta de relavratura, onde nasce a fotografia do ato. `CLAUDE.md:11-13`, `app/docs/LEIS.md:59` |
+| LEI-AKITA 2 / L-002 | A fotografia lê os gravados e reutiliza os campos canônicos da lavra. `CLAUDE.md:14-16`, `app/docs/LEIS.md:60` |
+| LEI-AKITA 8 / L-003 | Explicitar a unidade de cada contador. Medir na fonte. `CLAUDE.md:29-30`, `app/docs/LEIS.md:61` |
+| LEI-AKITA 4 e 5 | Lei existente e RED primeiro. `CLAUDE.md:18-23` |
+| L-092 e L-113 | Respeitar a fronteira vigente da regravação e a guarda das competências protegidas. `app/docs/LEIS.md:127,160-161`, `app/docs/CORTES.md:817,1126` |
+| L-111 | Sítio que perde o último chamador sai no mesmo ato, com sua lápide. `app/docs/LEIS.md:139`, `app/docs/CORTES.md:519` |
+| L-117 e L-123 | Lei nova depende de corte literal. O padrão da cura deve existir no glossário. `app/docs/LEIS.md:140,146` |
+| L-110 e L-114 | A fotografia mede o efeito do ato. A certificação do cálculo permanece a bateria pela regra. `app/docs/LEIS.md:138,159` |
+| L-105 | Mudança de instrumento tem pouso próprio. `app/docs/LEIS.md:133`, `app/docs/CORTES.md:956` |
+
+A guarda de 09/2026 permanece. A de 10/2026 foi retirada pelo corte aplicável. A fotografia deve representar os vetos efetivos por empresa. `app/ponto/services/fechamento.py:30-54,782-818`, `app/docs/CORTES.md:817,1126`
+
+Tocar o gravado protegido exige o `!` aplicável. `CLAUDE.md:193-196`
+
+## 4. Contrato de entrada
+
+### Fonte e chave
+
+| Tabela | Chave lógica | Campos |
+|---|---|---|
+| `FechamentoMensal` | Colaborador, mês, ano | `CAMPOS` canônico, excluídas as duas chaves da competência. |
+| `DiaPago` | Colaborador, mês, ano, data, tipo, versão | `CAMPOS_DIA` e `CAMPOS_AJUSTE` da própria lavra. |
+
+`app/ponto/models.py:316-328,390-393,490`, `app/ponto/management/commands/aplicar_09_corte_b.py:71-79`, `app/ponto/services/dia_pago.py:33-46`
+
+O ajuste mensal possui `tipo='ajuste'` e data nula. É criado pela lavra mesmo quando seus valores são zero. `app/ponto/services/dia_pago.py:367-382`
+
+### Unidades
+
+| Unidade | Campos |
+|---|---|
+| Horas | `horas_trabalhadas`, `horas_noturnas`, `horas_extras_50`, `horas_extras_50_noturna`, `horas_extras_100`, `horas_extras_100_feriado`, `horas_extras_100_noturna`, `horas_folga_trabalhada`, `horas_atraso`, `horas_saida_antecipada`, `horas_falta`, `horas_intra_indenizada`. |
+| Horas, ajuste | `horas_reflexo_dsr`, `saldo_banco_horas`. |
+| Minutos | `minutos_previstos`, `minutos_abonados`, `minutos_realizados`. |
+| Contagem mensal | `turnos_abertos`, `dias_incertos`, `dias_previstos`, `semanas_dsr_ok`, `semanas_dsr_perdido`, `inconsistencias`. |
+| Horas, total mensal adicional | `horas_extras`. |
+
+`app/ponto/services/dia_pago.py:33-46`, `app/ponto/models.py:417-451,470-474`, `app/ponto/management/commands/aplicar_09_corte_b.py:71-79`
+
+As subclasses de HE noturna e de feriado já integram seus totais correspondentes. Cada rubrica deve ter sua própria soma. `app/colaboradores/services/calendario.py:868-875`
+
+### Universo
+
+- **Escrita:** `universo_da_competencia` é a autoridade atual. Inclui não desligados e desligados cuja demissão alcança o início da janela da respectiva empresa. A demissão nula exclui o desligado. `app/ponto/services/fechamento.py:511-572`
+- **Versões:** fotografar motor e oráculo individualmente, inclusive quando uma versão não possuir linha. `app/ponto/services/dia_pago.py:354-382`
+- **Empresa:** a foto atual filtra pela empresa do colaborador quando informada. Aplicar o mesmo recorte à foto diária. `app/ponto/management/commands/recalcular_fechamento.py:59-62`
+- **`--colabs`:** o comando restringe a escrita por IDs, mantendo hoje a foto de toda a competência dentro do recorte de empresa. Proponho conservar esse alcance da foto, declarar sua unidade e registrar os IDs solicitados no JSON. Isso permite conferir alterações indevidas fora da lista. `app/ponto/management/commands/recalcular_fechamento.py:89-98,112-134`
+- **Exclusões:** ignorar PK recriada e carimbo temporal da lavratura na comparação lógica. Preservar a distinção entre linha ausente e linha existente zerada. Identificar ajustes separadamente. `app/ponto/services/dia_pago.py:354-382`
+
+### Medida disponível
+
+Dados históricos fornecidos em x_1 e x_2:
+
+| Competência 10, 05/10 | Antes | Depois | Saldo de linhas |
+|---|---:|---:|---:|
+| Motor | 10.720 | 10.759 | +39 |
+| Oráculo | 7.703 | 9.221 | +1.518 |
+| Total diário | 18.423 | 19.980 | +1.557 |
+
+`app/docs/BACKLOG.md:1663`
+
+O saldo de linhas permite medir a diferença de cardinalidade. Inclusões, exclusões e alterações individualizadas, bem como os minutos afetados, [nao verificado].
+
+O mesmo dado registra 572 fechamentos, 568 elegíveis, zero elegível sem fechamento e quatro fechamentos de não elegíveis. São dois universos diferentes. `app/docs/BACKLOG.md:1663`
+
+Em 13/12, na sombra, a medida foi de 22.288 linhas diárias, 597 colaboradores com linha diária e 625 colaboradores na foto mensal. `app/docs/RELATO.md:8996`, anexo x_2
+
+**Escala:** os totais históricos de 05/10 correspondem a 38.403 linhas diárias lidas entre as duas fotografias. Com a cardinalidade da sombra constante, seriam aproximadamente 44.576 linhas diárias, além das mensais. Tempo, memória e tamanho do JSON [nao verificado]. `app/docs/BACKLOG.md:1663`, `app/docs/RELATO.md:8996`
+
+Proposta de custo mínimo: uma leitura em lote por tabela e instante, reaproveitando as linhas carregadas para os contadores, somas e arquivo. A foto mensal já segue essa forma. `app/ponto/management/commands/recalcular_fechamento.py:57-71`
+
+## 5. Contrato da foto diária
+
+### Reutilização disponível
+
+| Função ou constante | Decisão |
+|---|---|
+| `CAMPOS_DIA`, `CAMPOS_AJUSTE` | Reutilizar integralmente. São os campos da lavra. `app/ponto/services/dia_pago.py:33-46,354-382` |
+| `rubricas_do_dia` | Existe e lê uma linha gravada. Seu recorte de apresentação deixa de fora campos necessários à fotografia completa. `app/ponto/services/dia_pago.py:994-1021` |
+| `soma_da_competencia` | Soma canônica existente das rubricas e ajustes de um colaborador por versão. Referência para conferência. `app/ponto/services/dia_pago.py:621-640` |
+| `linhas_do_periodo`, `soma_do_periodo` | Leitores por intervalo civil. O recorte é diferente do universo mensal com ajustes. `app/ponto/services/dia_pago.py:836-874,917-940` |
+
+A leitura mais curta é fotografar o lote da competência pelos campos já definidos na lavra. `app/ponto/services/dia_pago.py:33-46,354-382`
+
+### Saída esperada
+
+Para cada versão, motor e oráculo:
+
+- Quantidade de linhas antes e depois, incluídas, apagadas e mudadas pela chave lógica.
+- Soma antes, depois e delta de cada rubrica, nas unidades originais.
+- No JSON, duas fotografias completas por colaborador, data e tipo, com identificação da versão e ajustes mensais separados.
+
+Contrato proposto a partir da identidade e campos do gravado. `app/ponto/models.py:316-397`, `app/ponto/services/dia_pago.py:33-46,354-382`
+
+A inclusão e a exclusão são diferenças de presença da chave. A alteração é diferença de conteúdo de uma chave presente nos dois instantes. A comparação das rubricas deve ainda distinguir mudanças em `furo_apurado` e `detalhe` que afetam leitores, sem lhes atribuir uma soma financeira. `app/ponto/models.py:358-384`, `app/ponto/services/dia_pago.py:951-991`
+
+Preservar o contrato mensal existente do JSON, em particular `antes`, `depois` e `processados`, e acrescentar a parte diária. `app/ponto/management/commands/recalcular_fechamento.py:144-146`, `app/ponto/tests/test_feriado_guarda_c11n.py:213`
+
+A saída deve dizer expressamente **colaboradores processados**, **linhas mensais fotografadas** e **linhas de DiaPago por versão**. `CLAUDE.md:29-30`
+
+## 6. Matriz RED
+
+Casos a construir pela porta real, com fixtures controladas. Execução dos RED nesta leitura [nao verificado].
+
+| Caso | Resultado exigido | Base |
+|---|---|---|
+| Mudou somente o dia | Duas linhas da mesma pessoa podem trocar minutos mantendo a soma mensal. Mensal com zero mexidos, diário indicando as duas alterações e seus deltas. | `app/ponto/management/commands/recalcular_fechamento.py:57-71`, `app/ponto/services/dia_pago.py:354-382` |
+| Mudou somente o oráculo | Motor e mensal sem diferenças. Alteração aparece no oráculo. | `app/ponto/services/fechamento.py:1536-1554` |
+| Mudou somente o mês | Foto mensal acusa alteração. Diário com zero mudanças. | `app/ponto/tests/test_o208_contador_do_recalculo.py:60-95` |
+| Nada mudou | Zero diferenças lógicas, inclusive após apagar e recriar linhas com valores idênticos. | `app/ponto/services/dia_pago.py:354-382` |
+| Linha apagada | Uma exclusão apenas na versão correspondente, inclusive se a linha valia zero. Delta da rubrica reproduz a remoção. | `app/ponto/services/dia_pago.py:359-382` |
+| Linha nova | Uma inclusão, inclusive se os valores são zero. | `app/ponto/services/dia_pago.py:367-382` |
+| Ajuste mensal | Ajuste identificado por tipo, separado das datas de dia. | `app/ponto/models.py:316-328`, `app/ponto/services/dia_pago.py:367-382` |
+| `--empresa` | Linhas de outra empresa fora da foto e da escrita. | `app/ponto/management/commands/recalcular_fechamento.py:59-62,130-132` |
+| `--colabs` | Alterações aparecem nos IDs autorizados. Colaborador fora da lista permanece igual nas duas fotos. JSON identifica a lista solicitada. | `app/ponto/management/commands/recalcular_fechamento.py:89-98,112-134` |
+| Não elegível com fechamento | Conta na fotografia do gravado, com zero alteração pela escrita. Contador de processados conserva sua própria unidade. | `app/ponto/services/fechamento.py:511-572`, `app/ponto/management/commands/recalcular_fechamento.py:59-71` |
+| DRY | Mostra estado das duas tabelas, sem chamar escritor, sem arquivo de apply e com o vigia existente. | `app/ponto/management/commands/recalcular_fechamento.py:117-126` |
+| Competência guardada | Empresa efetivamente protegida mantém mensal e diário. A saída registra o veto; empresa sem exportação segue o comportamento vigente. | `app/ponto/services/fechamento.py:782-818,1124-1156`, `app/ponto/tests/test_feriado_guarda_c11n.py:207-214` |
+
+**RED de origem:** apply que move exclusivamente `DiaPago` aparece hoje com diferença mensal zero e sem qualquer contador diário. `app/ponto/management/commands/recalcular_fechamento.py:133-171`
+
+Caso individual de produção com pessoa, data e minutos [nao verificado].
+
+## 7. Arquivos e obras vivas
+
+### Arquivos previstos
+
+| Volta | Arquivo | Entrega |
+|---|---|---|
+| 1 | `app/ponto/management/commands/recalcular_fechamento.py` | Foto diária, contadores identificados e extensão do JSON. |
+| 1 | `app/ponto/tests/test_o208_contador_do_recalculo.py` | RED da foto exclusivamente diária e casos da matriz. |
+| 2 | `bin/snapshot_relavratura_10_2026.py` | Consumir a leitura da fotografia da porta, preservando seu contrato de reversão prévia. |
+
+Escopo fundamentado em `app/ponto/management/commands/recalcular_fechamento.py:57-171`, `app/ponto/tests/test_o208_contador_do_recalculo.py:25,60-95`, `bin/snapshot_relavratura_10_2026.py:20-64`.
+
+### Convivência
+
+| Obra | Interseção |
+|---|---|
+| ORDEM-CADASTRO-CELULA | K1 viva. Fechamento/publicador registrado em saldo. O196 pode ficar na fotografia. `app/docs/BACKLOG.md:2232`, `app/docs/RELATO.md:1435` |
+| DIA-DA-BATIDA-JUIZ-UNICO | Trabalha nos caminhos de `dia_pago.py` e
+
+[truncado em 20000 de 24606 caracteres]
 
 ## 23/12 16:27 · sessao cb96fd68a29c · - · - · origem=Ronald (tmux)
 
@@ -848,90 +1095,4 @@ except Exception:
 
 **Conferência [nao verificado].** Sonda não executada. Hash não confirmável por ausência de `.git` na cópia. Houve um desvio da dieta na leitura delegada de 146 linhas de `app/pautas/management/commands/pauta_pago_x_devido_exportada.py`. Nenhum arquivo foi alterado.
 
-## 23/12 15:58 · sessao 0f724790a543 · IA-RESPONDE-INDISPONIVEL · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar RED-CERTO com dependencias reais | onde: app/core/tests/test_ia_demora_nao_e_indisponivel.py:40
-
-### Cura
-
-Implementada a frase aprovada quando ocorre `ReadTimeout` ou `RemoteProtocolError` e `estado_do_modulo()` confirma serviço ativo. A consulta recebe prazo de 5 segundos. (`app/core/views_ia.py:929`)
-
-O prazo padrão segue em 60 segundos. O log registra o tipo da exceção e o tempo decorrido. (`app/core/views_ia.py:26`, `app/core/views_ia.py:936`)
-
-### RED e controles
-
-Criado `SimpleTestCase` dedicado, com dublê de `_chamar_servico`. (`app/core/tests/test_ia_demora_nao_e_indisponivel.py:11`)
-
-| Caso | Base | Cópia |
-|---|---|---|
-| Leitura estourada, ativo | RED | Verde | [nao verificado]
-| Conexão cortada, ativo | RED | Verde | [nao verificado]
-| Leitura estourada, indisponível | Verde | Verde | [nao verificado]
-| ConnectError e demais falhas | Verde | Verde | [nao verificado]
-| Resposta normal | Verde | Verde | [nao verificado]
-
-Resultados do ensaio substitutivo com Django e httpx simulados (`ensaio_base.txt:43`, `ensaio_copia.txt:14`). Execução com dependências reais **[nao verificado]**, pois o ambiente local carece delas.
-
-Ruff 0.17.4 passou em todo `app/` (`ruff_ia.txt:1`). Versão fixada 0.16.4 [nao verificado]. [nao verificado]
-
-### Censo de leitores
-
-- O copiloto exibe `d.resposta`. A introdução de `demorou` dispensa alteração de JavaScript. (`app/templates/core/_copiloto.html:187`)
-- A trilha consome o motivo da aplicação de propostas confirmadas. (`app/core/views_ia.py:899`, `app/core/intake_conversa.py:79`)
-- O teste existente de indisponibilidade continua coberto pela mensagem anterior. (`app/core/tests/test_ia_painel.py:48`)
-- A navbar continua consultando a autoridade existente com prazo padrão. (`app/core/context_processors_ia.py:26`)
-
-### Mutantes
-
-Os três patches passaram em `git apply --check`. A morte de cada mutante foi observada no ensaio substitutivo.
-
-**M1 — omitir consulta de estado.** Morto pelo controle de serviço indisponível e pela exigência da consulta nos REDs. (`app/core/tests/test_ia_demora_nao_e_indisponivel.py:31`, `:46`; `ensaio_M1.txt:79`)
-
-```diff
---- a/app/core/views_ia.py
-+++ b/app/core/views_ia.py
-@@ -936,6 +936,5 @@
-             logger.warning('IA /api/perguntar/ falhou com %s apos %.2fs',
-                            type(exc).__name__, time.monotonic() - inicio)
--            if estado_do_modulo(timeout=5.0) == ATIVO:
--                return JsonResponse({'resposta': DEMOROU, 'motivo': 'demorou'})
-+            return JsonResponse({'resposta': DEMOROU, 'motivo': 'demorou'})
-         # servico fora do ar nao pode virar erro na cara do admin
-         return JsonResponse({'resposta': FORA_DO_AR, 'motivo': 'servico_fora'})
-```
-
-**M2 — tratar qualquer exceção como demora.** Morto pelo controle `ConnectError` e demais falhas. (`app/core/tests/test_ia_demora_nao_e_indisponivel.py:54`; `ensaio_M2.txt:110`)
-
-```diff
---- a/app/core/views_ia.py
-+++ b/app/core/views_ia.py
-@@ -933,5 +933,5 @@
-                                  'historico': _fio_do_pedido(request)})
-     except Exception as exc:
--        if isinstance(exc, (httpx.ReadTimeout, httpx.RemoteProtocolError)):
-+        if isinstance(exc, Exception):
-             logger.warning('IA /api/perguntar/ falhou com %s apos %.2fs',
-                            type(exc).__name__, time.monotonic() - inicio)
-```
-
-**M3 — retirar RemoteProtocolError.** Morto pelo RED de conexão cortada. (`app/core/tests/test_ia_demora_nao_e_indisponivel.py:43`; `ensaio_M3.txt:30`)
-
-```diff
---- a/app/core/views_ia.py
-+++ b/app/core/views_ia.py
-@@ -933,5 +933,5 @@
-                                  'historico': _fio_do_pedido(request)})
-     except Exception as exc:
--        if isinstance(exc, (httpx.ReadTimeout, httpx.RemoteProtocolError)):
-+        if isinstance(exc, httpx.ReadTimeout):
-             logger.warning('IA /api/perguntar/ falhou com %s apos %.2fs',
-                            type(exc).__name__, time.monotonic() - inicio)
-```
-
-CASO-DE-ORIGEM: admin, 23/12 15:00:35 → mensagem de demora e convite para tentar novamente, condicionado ao serviço ativo (`app/core/views_ia.py:938`). Reprodução em produção [nao verificado].
-
-LEI-AKITA: origem=app/core/views_ia.py:934, testemunha=app/core/views_ia.py:50, RED=app/core/tests/test_ia_demora_nao_e_indisponivel.py:40, quem-mais-le=app/templates/core/_copiloto.html:187 e app/core/context_processors_ia.py:26, juizes novos=0, padrao=Single Source of Truth / Aggregate Root (app/docs/GLOSSARIO.md:11).
-
-Certificação pendente pelo Code e pelo opus verificador.
-
-_6874 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6875 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

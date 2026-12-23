@@ -18,7 +18,7 @@ lista — ela e o que esta EM PE._
 | **O7** | COL857 / ORIGEM-DA-BATIDA | **FECHADA 01/10 02:3x -- as duas medicoe |
 | **O8** | PDF-ROTULO-PARCIAL-E-PENDENTE | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
 | **O9** | PDF-E-O-ESPELHO | espera corte |
-| **O10** | TROCA-DE-PLANTAO | espera corte |
+| **O10** | TROCA-DE-PLANTAO | **CENSO REFEITO em 01/10 12:1x, antes de |
 | **O11** | BAIXA-DIFERIDA-TODA-FAMILIA | espera corte |
 | **O12** | CHAVE-MORTA-TRAB-FERIADO | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O13** | ESPELHO-TELA-TAMBEM-DERIVA-DIA | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
@@ -76,7 +76,7 @@ lista — ela e o que esta EM PE._
 | **O65** | O JUIZ DE GEOMETRIA AINDA PAREIA PELO TIPO GRAVADO | PAREI |
 | **O66** | BECO-FIO-FECHADO-CELULA-ABERTA | espera `!` |
 | **O67** | CASO [nome] -> QUATRO CLASSES DE FROTA | **livre** -- entra junto da O66 |
-| **O68** | APOSENTAR O PLANO B NO DINHEIRO | espera corte |
+| **O68** | APOSENTAR O PLANO B NO DINHEIRO | espera `!` |
 | **O69** | VINCULO-DO-DIA | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O70** | GERADORA-EM-TODA-CELULA | **livre** -- entra APOS a O68 |
 | **O71** | REJULGAR-09 | espera `!` |
@@ -144,7 +144,7 @@ lista — ela e o que esta EM PE._
 | **O133** | CLEAR-NO-MARCO | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
 | **O134** | ESPINHA-ANTES-DA-UI | espera corte |
 | **O135** | TETO-20: a matriz desconta familia sem campo editavel | espera `!` |
-| **O136** | O DISPATCH SO PERGUNTA NUM SENTIDO | **livre, fila 1 atras da espinha** -- `m |
+| **O136** | O DISPATCH SO PERGUNTA NUM SENTIDO | espera `!` |
 | **O137** | ESMERIL-NO-RASTRO | espera aval |
 | **O138** | DADO DERIVADO DO GIT NAO SE GRAVA EM ARQUIVO QUE VAI NO PUSH | fila 2, raia `wt-ui` nao serve (e `bin/` |
 | **O139** | PAPEL-PRAZO | espera corte |

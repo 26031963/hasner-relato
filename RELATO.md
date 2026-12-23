@@ -1794,6 +1794,11 @@ PUXA FURO-APURADO-FALSE-EM-VEZ-DE-NONE -> DIA-DA-BATIDA-JUIZ-UNICO causa E: divi
 - 16:19 DESPACHO O121 mensal_fora: o TXT leva essas pessoas? caminho, regra e sonda -> Codex leitura. Os outros 12 itens nao abrem obra (ENTRADA-DE-OBRA 2)
 - 16:24 colhido ENTRADA-LOTE4-2312 r.rc (16:23 rc=0) -- 12 linhas: 1 obra (O196), 4 fatias de dona viva (O68, INTERVALO-DECLARADO, O79, O10), 3 listas ao DP (O136, O95, O178), 1 cadastro (ADMIN-ESCREVE-EMPRESA), 1 espera do Ronald (LOTE-ATRASO-ADMITIDO), 2 fechadas (O200, O235). Destinos no BACKLOG
 - 16:24 PUXADA O196 -> dossie no Codex, teto 2 voltas: (1) o defeito existe, conferido em recalcular_fechamento.py:57-71 (a foto le so FechamentoMensal); (2) 597 colabs com linha diaria; (3) a unica saida existente e um script avulso da comp 10 em bin/, ao lado da porta; (4) so le o resultado da lavra; (5) 2 voltas. Mao unica: opus final antes do pouso
+- 16:24 colhido IA-RESPONDE-INDISPONIVEL inteira_f1/r.rc (16:23 rc=0) -- suite inteira do prazo com a frase: 21553 testes, 0 vermelhos. A trava do Enter, se autorizada, muda a arvore e pede suite nova
+- 16:26 colhido O121 mensal_fora/r.rc (16:25 rc=0) -- quem esta fora do universo NAO vai no TXT; o mensal gravado e sobra parada. So o desligado com demissao anterior a janela sai do universo. Falta medir o risco oposto: alguem fora do universo com batida na janela ficaria sem receber. Sonda conferida, com batidas e status somados por mim, largada na sombra (sonda_fora)
+- 16:27 colhido O121 sonda_fora/r.rc (16:26 rc=0) e O121 sonda_fora2/r.rc (16:26 rc=0; a 2a conta o ultimo dia da janela) -- mesmo resultado: as 16 pessoas da comp 12 sao desligadas antes da janela, com 0 minutos gravados e 0 batidas; nada a corrigir antes do TXT. Das 11 da comp 11, so o col510 tem batida (26, em 7 dias) e minutos gravados
+- 16:27 colhido O121 sonda_desligado/r.rc (16:27 rc=0) -- frota: 452 desligados; com demissao anterior a janela e batida dentro dela, 1 pessoa na comp 11 (col510, emp 4) e 0 na 12 e na 01/2027
+- 16:27 DECIDIDO PELA LEI GRADE-E-O66-LEI-0512-2045 item 2 (desligado com batida = cadastro errado, vai ao DP): o col510 ja esta em logs/INTERVALO-PRE-ASSINALADO-CONTRATO/lista_dp_cadastro_comp11.md:7 (demissao 06/02/2026 anterior a admissao 27/04/2026; 32,45 h trabalhadas fora do TXT da 11). Item 12 fechado sem obra; o resto da 2/3 e da 3/3 da O121 fecha junto | contestavel
 - 14:07 RETOMA-VAGA e COLHE-AUTO (titulos repetidos): construtor livre porque a bateria de host da PIRAMIDE ocupa a VM desde 13:52 e a REGRA DO TETO DE HOST nao deixa Codex junto; construtor_k1r6 e a medida da JUSTIFICATIVA abrem sozinhos quando ela acabar. Nas raias nada mais tem passo de construtor: O121 e DIA esperam resposta, PISTA-PESO a instalacao, FOLGA-TRABALHADA e V3-BATERIA a K1 no ar, LIMPEZA-3 e REGISTRO-LIMPO as 18:00
 - 02:14 PUXADA DIA-DA-BATIDA-JUIZ-UNICO causa F, construtor_F1 -> vaga de construtor. Ordem do aval: D encerrada, E no verificador, G parada no teto; o runner nao tem passo pronto para o Codex. Dossie de 22/12 conferido: os arquivos de producao nao mudaram ate a main de hoje
 - 02:10 colhido DIA-DA-BATIDA-JUIZ-UNICO construtor_E3/r.rc (02:08 rc=0): 3o duble da causa E curado, diff lido, commit ea7e6303c na copia; recorte_E3 (controle e 1 mutante) nas pistas e o verificador da E religado atras dele
@@ -18426,6 +18431,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**23/12 16:27:41 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:df7d1aeb2a (2447 car., na trilha privada)
+
+**23/12 16:24:16 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:cfcdff44b2 (1046 car., na trilha privada)
 
 **23/12 15:43:46 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:86e7c8f540 (684 car., na trilha privada)
 
