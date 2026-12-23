@@ -1,7 +1,64 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 16:01** · publicado em **23/12/2026 16:01** (UTC-3)
+> Ultima resposta processada: **23/12/2026 16:05** · publicado em **23/12/2026 16:05** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 16:05 · sessao 30eb4f68faf4 · ESMERIL-DA-FABRICA · leitura · origem=Code
+
+RESUMO: achado | proximo: palavra do Ronald | onde: CLAUDE.md:193
+
+1. **Teto esgotado.** Só restam “reduzir ao que cabe no teto ou encerrar”. O erro do contrato da sessão concede volta adicional [nao verificado]. As duas voltas foram entregues. (CLAUDE.md:277-281, x_4_fatos.txt:2-5)
+
+2. **Encerramento automático:** o desenho diz “Encerra sem nova pergunta se um verificador achar qualquer verde falso, ou se passar do tamanho”. Nenhuma dessas condições foi demonstrada. (x_2_redesenho.md:234, x_4_fatos.txt:2-4) [nao verificado]
+
+3. **Precedentes da casa:**
+   - `bin/tests/test_codex_estado_evento.sh:99-113` pula explicitamente o bloco 7 sem systemd.
+   - `bin/tests/test_smoke_lancadores.sh:30-65` usa mocks.
+   - `bin/suite_impacto_host.sh:392-448` coleta fatos externos e monta `/run/selos-mundo` somente para leitura.
+   - O aviso do bloco pulado fica oculto no agregado verde. (bin/suite_impacto_host.sh:54-84)
+
+4. **Nesta obra, reduzir a execução exige `!`.** O precedente admite a dispensa naquele selo. O contrato desta obra diz expressamente “sem barramento de usuario: sai vermelho com a frase, nunca pula”. (x_3_contrato.md:31, CLAUDE.md:193-196)
+
+5. **Decisão (c) — falta a palavra do Ronald.** (CLAUDE.md:193-196, 280-281)
+
+   - **A — Autorizar redução:** somente `bin/tests/test_tentativa.sh:245-249`. C10/C12/C14/C15 na bateria, os demais executados fora, com dispensa explícita na caixa. Custo: 11 casos deixam de ter cobertura recorrente pela bateria.
+   - **B — Encerrar sem pouso:** preservar a cópia e as provas dos 15 casos e 12 mutantes. Custo: entregar o registro fica pendente. (x_4_fatos.txt:2-6) [nao verificado]
+
+## 23/12 16:05 · sessao 7a458ecb6b02 · - · - · origem=Ronald (tmux)
+
+A bateria exige o selo inteiro e interrompe no primeiro vermelho (`bin/suite_impacto_host.sh:20-26,54-84`). Isola `/run` (`:235-237`) e dispõe de coleta externa por comandos fixos, com montagem somente leitura e julgamento pelo selo (`:4-13,87-104,392-448`). Adicionar a coleta de tentativas exigiria alterar arquivo existente.
+
+O precedente `bin/tests/test_codex_estado_evento.sh:101-113` declara expressamente o bloco real pulado quando falta systemd. `bin/tests/test_smoke_lancadores.sh:30-48` usa mocks. O primeiro demonstra o encaixe técnico, mas a dispensa literal pelo Ronald está [nao verificado]. `CLAUDE.md:193-196,280-281` exige a palavra dele para pular teste, inclusive na redução.
+
+Minha decisão é **(c)**, pedir `!` para reduzir a bateria a C10/C12/C14/C15 (`bin/tests/test_tentativa.sh:102-149,244-250`), mantendo os 11 casos reais em ensaio fora da caixa, com indicação explícita. Custo: perde-se a prova automática desses 11 nas próximas baterias. Alternativa: encerrar, conservar cópia e provas raspadas, sem pouso nem adoção pelo orquestrador.
+
+## 23/12 16:05 · sessao 75306881633a · IA-RESPONDE-INDISPONIVEL · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 2 | proximo: provar a excecao do corte real | onde: app/core/views_ia.py:935
+
+1. **BLOQUEIO — duvida no caso de origem.** `ReadTimeout` e `RemoteProtocolError` recebem a frase nova se ativo. Erros de conexao, escrita, pool, HTTP 503/504 e JSON invalido seguem na antiga. Um corte com reset pode produzir `ReadError`, fora da guarda. A excecao efetivamente recebida pelo core permanece [nao verificado]. O teste injeta a classe, sem reproduzir o corte. `app/core/views_ia.py:935`, `app/core/tests/test_ia_demora_nao_e_indisponivel.py:44`.
+
+2. **Espera.** 60 + 5 = 65 s nominais. O HTTPX aplica prazos por operacao, sem teto absoluto demonstrado. O envio fica desabilitado durante a consulta. O `saas_ui` tem 20 threads e timeout de trabalhador de 30 s. `app/core/views_ia.py:26`, `app/core/views_ia.py:938`, `app/templates/core/_copiloto.html:172`, `app/gunicorn.conf.py:18`.
+
+3. **Chamadores.** `_chamar_servico`: pergunta e estado. `estado_do_modulo`: navbar e tratamento novo. O default permanece 60 s. Nenhum duble com assinatura incompatível encontrado. `app/core/views_ia.py:37`, `app/core/views_ia.py:57`, `app/core/views_ia.py:931`, `app/core/context_processors_ia.py:26`, `app/core/tests/test_ia_painel.py:62`.
+
+4. **Leitores.** A tela exibe e guarda o texto no historico. O motivo novo retorna antes das guardas de proposta e da trilha. Nenhum consumidor decisorio encontrado. `app/templates/core/_copiloto.html:145`, `app/templates/core/_copiloto.html:187`, `app/core/views_ia.py:136`, `app/core/views_ia.py:899`.
+
+5. **Frase e log.** Um corte imediato tambem pode ser chamado de demora. O estado confirma disponibilidade declarada. O warning grava somente classe e segundos. `mensageria/nucleo/views.py:175`, `app/core/views_ia.py:935`.
+
+**Fila**
+
+- Status com JSON valido nao objeto escaparia com erro 500. O produtor atual devolve objeto. `app/core/views_ia.py:60`, `mensageria/nucleo/views.py:174`.
+- Timeout interno do modelo continua podendo retornar `erro_transitorio`, fora do tratamento novo. `mensageria/nucleo/ia.py:20`, `mensageria/nucleo/copiloto.py:664`.
+
+Verde final, ruff e comportamento em producao [nao verificado]. [nao verificado]
+
+## 23/12 16:05 · sessao dd477a411d9e · - · - · origem=Ronald (tmux)
+
+- `test_codex_estado_evento.sh:99-113` pula o bloco 7 sem barramento, anuncia expressamente o caso pulado e permite verde pelos demais. A bateria descarta essa mensagem dos selos verdes (`bin/suite_impacto_host.sh:54-84`).
+- `test_smoke_lancadores.sh:30-48` usa mocks de subprocesso e cgroup, sem pular casos.
+- `bin/suite_impacto_host.sh:392-448` coleta fatos externos e monta `/run/selos-mundo` somente para leitura. Medição ausente ou falha fica a cargo do selo (`:4-13`). Há selos que exigem medição para passar (`bin/tests/test_inventario_pessoal_no_commit.sh:32-39`).
+- O precedente do bloco 7 admite execução parcial naquele selo. O contrato x_3 exige expressamente os 15 casos e proíbe pulá-los. Aplicar a mesma dispensa nesta obra exige a palavra de Ronald (`CLAUDE.md:193-196`).
 
 ## 23/12 16:01 · sessao 067b85df4a33 · IA-RESPONDE-INDISPONIVEL · leitura · origem=Code
 
@@ -1307,292 +1364,4 @@ As duas H10 compartilham a mesma pergunta de alcance da regra e fato novo. O cas
 
 Nenhum arquivo alterado.
 
-## 23/12 15:03 · sessao ce86e361443a · ESMERIL-DA-FABRICA · verificador · origem=Code
-
-RESUMO: verde | proximo: registrar o aval e fechar o contrato de instrumento antes de construir | onde: .claude/skills/fila-e-dossie/SKILL.md:36
-
-## 1. Conferência contra os cortes e leis
-
-**O aval é compatível com a construção do registro redesenhado, dentro do escopo escolhido por Ronald.** `x_1_aval.txt:1`, `x_2_pergunta.txt:1`.
-
-- **Moratória:** a autorização antiga era expressamente limitada: “excecao a moratoria de ferramenta so para esta fatia” (`app/docs/CORTES.md:821`). Sua extensão alcançava a fatia b por ser “a segunda parte do mesmo registro” (`app/docs/CORTES.md:1350`).
-- **Encerramento confirmado:** “23/12 11:54 fatia a (registro unico de tentativas) ENCERRADA sem pouso [...] fatia b nao abre” (`app/docs/BACKLOG.md:3018`). Os três laudos somaram 22 bloqueios (`app/docs/RELATO.md:1596-1598`).
-- **Autorização atual:** Ronald respondeu diretamente ao PAREI escolhendo a alternativa de redesenhar e incorporando seu teto, casos e pronto. Interpreto essa resposta como autorização específica posterior ao encerramento, suficiente para este redesenho. `x_1_aval.txt:1`, `x_2_pergunta.txt:1`, `.claude/skills/paradas-e-avais/SKILL.md:35-39`.
-- A autorização atual altera o antigo pronto de registrar todos os jobs, medir suas causas e migrar um leitor. Altera também a necessidade da fatia b. `app/docs/CORTES.md:821`, `app/docs/CORTES.md:1351-1353`, `x_3_redesenho.md:226-244`.
-- A extinção geral da moratória de ferramenta permanece [nao verificado]. Sua condição original consta em `app/docs/PROMPTS.md:3870`, item (2).
-
-**O CONTRATO-DE-INSTRUMENTO continua obrigatório.** O trecho decisivo é:
-
-> instrumento, hook, wrapper, cron ou regra de pista novos so depois de CONTRATO de 5 linhas no RELATO (quem chama, quem espera, falha/limite, medida, quem desliga), mandado UMA vez ao Codex.
-
-`.claude/skills/fila-e-dossie/SKILL.md:36`.
-
-O desenho fornece matéria para esse contrato em `x_3_redesenho.md:180-196,232-235,264`. A identidade do chamador durante a semana, a responsabilidade pela espera e quem desliga ainda precisam ser fechadas. O registro desse contrato no RELATO é [nao verificado].
-
-O pronto de uma semana é compatível com a exigência de “PRIMEIRO EFEITO REAL medido em producao”. `.claude/skills/raias-e-pouso/SKILL.md:68-73`.
-
-## 2. ENTRADA-DE-OBRA
-
-| Pergunta | Resposta |
-|---|---|
-| **1. Já faz ou é produção?** | Em parte. O systemd supervisiona, mas perde a unidade verde e não fornece registro durável da tentativa. `CLAUDE.md:259-261`, `x_3_redesenho.md:62-74`. | [nao verificado]
-| **2. Quanto afeta?** | Instrumento da esteira. Dos 60 bloqueios, 27 desaparecem pelo desenho, 17 ficam e 16 saem por escopo. Benefício futuro depende do orquestrador. Colabs, dias e minutos por competência [nao verificado]. `CLAUDE.md:262-268`, `x_3_redesenho.md:9-11`. |
-| **3. Cabe em saída existente?** | A supervisão cabe no systemd existente. A persistência da identidade e do término permanece descoberta. `CLAUDE.md:269-271`, `x_3_redesenho.md:62-74`. |
-| **4. Depende de juiz em obra?** | Não pelo escopo escrito. As portas permanecem intactas e a política dos juízes permanece onde está. `CLAUDE.md:272-275`, `x_3_redesenho.md:180,245`. |
-| **5. Apetite?** | Sim. Duas voltas, 200 linhas de código e 250 de teste. `CLAUDE.md:276-281`, `x_3_redesenho.md:232`. | [nao verificado]
-
-## 3. Pétrea, mão única e responsáveis
-
-O arquivo novo em `bin/` fica fora da lista pétrea fechada, desde que seja realmente um arquivo independente. O trecho decisivo é:
-
-```python
-if p in FECHADA: return True
-return p.startswith("bin/tests/") and any(_NOME_RE.search(t) for t in ler(p))
-```
-
-`bin/codex_pergunta.sh:348-350`.
-
-Um selo novo que nomeie exclusivamente esse supervisor também fica fora da pétrea. O reconhecimento considera nomes dos arquivos e módulos da lista no texto do selo. `bin/codex_pergunta.sh:345-350`.
-
-**A classificação esperada é mão dupla por caminho**, ressalvados os nomes definitivos dos arquivos e a leitura do diff. `bin/mao_unica.py:233-292`. O conteúdo definitivo é [nao verificado].
-
-- **Construtor:** Codex, em cópia própria, incluindo código e teste. `CLAUDE.md:329-332`. [nao verificado]
-- **Leitura final:** opus, pois há concorrência entre supervisor, unidade e gancho de fim. `CLAUDE.md:176-178`, `x_3_redesenho.md:186-189`.
-- **Merge:** exige `APROVA-DIFF` mesmo para `bin/` comum. `.claude/skills/codex-e-agentes/SKILL.md:28-32`, `bin/disjuntor.py:2576,2600-2604`.
-
-## 4. Casos, teto, encerramento e pronto
-
-Os oito casos estão escritos literalmente na mesma linha.
-
-| Nº | Caso vermelho | Fonte |
-|---|---|---|
-| 1 | `TERM` | `x_3_redesenho.md:233` |
-| 2 | `systemctl stop` | `x_3_redesenho.md:233` |
-| 3 | unidade que não existe | `x_3_redesenho.md:233` |
-| 4 | ainda rodando | `x_3_redesenho.md:233` |
-| 5 | pasta inexistente | `x_3_redesenho.md:233` |
-| 6 | porta que devolve 75 | `x_3_redesenho.md:233` |
-| 7 | quem espera morto por KILL | `x_3_redesenho.md:233` |
-| 8 | tempo estourado com o principal já em 0 | `x_3_redesenho.md:233` |
-
-**Teto** (`x_3_redesenho.md:232`)
-
-> **2 voltas:** construir e uma correção. Até 200 linhas de código e 250 de teste (a cópia tem 868 e 1.196). [nao verificado]
-
-**Encerramento** (`x_3_redesenho.md:234`)
-
-> **Encerra sem nova pergunta** se um verificador achar qualquer verde falso, ou se passar do tamanho. [nao verificado]
-
-**Pronto** (`x_3_redesenho.md:235`)
-
-> **Pronto:** os casos verdes, e uma semana de uma porta só (sugiro a volta) em que cada "abriu" tem "fechou" ou sai como "sem fim".
-
-As quatro cláusulas são compatíveis. A volta de correção cabe para defeitos que não constituam verde falso. O teto impede uma terceira volta. `x_3_redesenho.md:232-235`. [nao verificado]
-
-### Fila de definições técnicas
-
-- Os oito casos têm nomes, mas faltam os resultados esperados completos. Em particular, 75 é “sem vez”, fora da contagem dos vermelhos, e a morte do esperador permite que o trabalho termine posteriormente em verde legítimo. `x_3_redesenho.md:30,189-191,206,233`. [nao verificado]
-- A lista dos casos positivos ainda precisa ser explicitada. `x_3_redesenho.md:235`.
-- Faltam formato das linhas, tipos permitidos, nomes dos arquivos, campos obrigatórios e comportamento da escrita concorrente. `x_3_redesenho.md:180-189,204,209`.
-- Falta definir o código devolvido ao chamador quando há sinal, parada, timeout ou ausência de fechamento comprovado. `x_3_redesenho.md:183,191-194`.
-- Conteúdo recebido pelo `ExecStopPost`, morte de descendentes e timeout depois de o principal sair 0 permanecem [nao verificado]. `x_3_redesenho.md:194,251,290`.
-- A garantia de ausência de argumento sensível no diário permanece [nao verificado]. `x_3_redesenho.md:140,181,208`.
-
-## 5. Leitores existentes
-
-**Nenhuma porta existente passa a ler o registro nesta etapa.** O desenho determina literalmente:
-
-> O `r.rc` continua sendo o que a esteira lê. Até a etapa dos leitores, nenhuma porta pode ler o registro novo.
-
-`x_3_redesenho.md:252`.
-
-O orquestrador espera a semana do pronto. A migração dos leitores existentes acontece depois dele ou junto dele. `x_3_redesenho.md:242-244`.
-
-**Limites da conferência:** as referências aos anexos contam a partir da primeira linha de seu conteúdo. A identidade Git da cópia e os resultados das provas em execução permanecem [nao verificado].
-
-## 23/12 14:53 · sessao f5916f1f1289 · JUSTIFICATIVA-PAGA-O-PERIODO · leitura · origem=Code
-
-RESUMO: achado | proximo: lista ao DP dos descontos e casos na V3-BATERIA | onde: app/ponto/services/dia_pago.py:408-421
-SAIDA: lista ao DP | pessoas com desconto: 20 | minutos: 1886
-
-## 1. Impacto financeiro da divergência
-
-A contagem confere, considerando o arredondamento dos minutos de desconto por dia. As referências aos anexos abaixo numeram as linhas do conteúdo fornecido.
-
-| Medida | Comp. 10 | Comp. 11 |
-|---|---:|---:|
-| Dias divergentes no x_2 | 141 | 30 |
-| Dias divergentes visíveis no x_3 | 141 | 29 |
-| Pessoas divergentes no x_2 | 83 | 25 |
-| Dias divergentes com desconto | 24 | 3 |
-| Pessoas com desconto | 17 | 3 |
-| Desconto na sombra, minutos exatos | 1.758,29 | 128,71 |
-| Desconto arredondado por dia | 1.757 | 129 |
-| Desconto na lavratura, minutos exatos | 1.645,11 | 128,71 |
-| Dias divergentes sem desconto, confirmados | 117 | 26 |
-
-Fontes: `x_2_soma.txt:1-42`, `x_3_dias.txt:1-381`.
-
-São **20 pessoas distintas, 27 dias e 1.887 minutos exatos** de desconto na sombra. A segunda linha deste relatório usa a medida da sessão, arredondada individualmente por dia. (`x_3_dias.txt:1-381`)
-
-A diferença de novembro corresponde a um dia, uma pessoa e 660 minutos de abono faltante. O x_3 contém uma linha DSR de col1004, mas a identidade do dia omitido permanece [nao verificado]. (`x_2_soma.txt:25-36`, `x_3_dias.txt:110`)
-
-### O que muda para a pessoa
-
-| Efeito | Conclusão | Fonte |
-|---|---|---|
-| Rubrica 8069 | Soma atraso e saída antecipada. Há 26 dias divergentes com esses descontos. | `app/folha/export.py:453-475` |
-| Rubrica 8792 | Uma falta decidida de 528 minutos, col507 em 02/10. A exportação expressa a falta em dias. | `app/folha/export.py:125-143,215-220` |
-| DSR | Zero furo do motor nas datas justificadas. A proteção já funciona por esse caminho. | `app/ponto/motor_calculo_v2.py:3023-3050,3918-3924` |
-| HE | O abono faltante não integra diretamente a rubrica de HE. O efeito individual sobre HE permanece [nao verificado]. | `app/folha/export.py:453-475,845-857` |
-| Espelho, fechamento e prontidão | O abono faltante altera os totais apresentados e a cobertura do previsto. | `app/ponto/services/fechamento.py:1338-1342`, `app/folha/export.py:1250-1258` |
-
-### Lista dos dias com desconto
-
-Minutos apurados na sombra, por dia, com datas de 2026.
-
-| Comp. | Pessoa | Dia e minutos | Rubrica | Fonte |
-|---|---|---|---|---|
-| 10 | col055 | 27/09 — 176,16 | 8069 | `x_3_dias.txt:304` |
-| 10 | col224 | 11/10 — 14,60 | 8069 | `x_3_dias.txt:15` |
-| 10 | col358 | 30/09 — 1,24 | 8069 | `x_3_dias.txt:241` |
-| 10 | col373 | 16/10 — 113,49 | 8069 | `x_3_dias.txt:137` |
-| 10 | col428 | 25/09 — 71,93 | 8069 | `x_3_dias.txt:34` |
-| 10 | col451 | 01/10 — 15,03 | 8069 | `x_3_dias.txt:326` |
-| 10 | col507 | 02/10 — 528 | 8792 | `x_3_dias.txt:331` |
-| 10 | col564 | 23/09 — 162,89; 01/10 — 20,06; 10/10 — 18,15 | 8069 | `x_3_dias.txt:44,46,49` |
-| 10 | col634 | 12/10 — 18,63 | 8069 | `x_3_dias.txt:264` |
-| 10 | col736 | 26/09 — 56,49; 03/10 — 29,34; 10/10 — 18,45 | 8069 | `x_3_dias.txt:60-62` |
-| 10 | col741 | 30/09 — 17,47 | 8069 | `x_3_dias.txt:155` |
-| 10 | col826 | 10/10 — 22,84 | 8069 | `x_3_dias.txt:271` |
-| 10 | col836 | 03/10 — 45,07; 10/10 — 34,80 | 8069 | `x_3_dias.txt:77-78` |
-| 10 | col869 | 22/09 — 30,89 | 8069 | `x_3_dias.txt:177` |
-| 10 | col922 | 01/10 — 10,53 | 8069 | `x_3_dias.txt:284` |
-| 10 | col961 | 26/09 — 199,39; 29/09 — 89,08; 10/10 — 57,87 | 8069 | `x_3_dias.txt:201-204` |
-| 10 | col967 | 09/10 — 5,89 | 8069 | `x_3_dias.txt:378` |
-| 11 | col334 | 24/10 — 15,18 | 8069 | `x_3_dias.txt:238` |
-| 11 | col788 | 27/10 — 26,54 | 8069 | `x_3_dias.txt:69` |
-| 11 | col996 | 25/10 — 86,99 | 8069 | `x_3_dias.txt:108` |
-
-Duas diferenças entre sombra e lavratura explicam os 113,18 minutos adicionais de outubro.
-
-- col564, 23/09. Sombra 162,89, lavrado 109,71. (`x_3_dias.txt:44`)
-- col373, 16/10. Sombra 113,49, lavrado 53,49. (`x_3_dias.txt:137`)
-
-### Abono faltante sem desconto
-
-- **Comp. 10:** 117 dias, com 36.421 minutos de abono faltante.
-- **Comp. 11:** 26 dias visíveis, com 10.711 minutos de abono faltante. Pelo agregado, são 27 dias e 11.371 minutos.
-
-Esses dias apresentam falta, atraso e saída antecipada zerados. O efeito comprovado está nos totais de abono, espelho e prontidão. (`x_2_soma.txt:1-42`, `x_3_dias.txt:1-381`, `app/folha/export.py:1250-1258`)
-
-**Importante:** a coexistência de desconto e abono faltante ainda não demonstra quanto do desconto seria eliminado pela cura. As rubricas possuem cálculos próprios. (`app/folha/export.py:125-143,453-475`)
-
-## 2. A regra vigente
-
-O corte JUSTIFICATIVA-COMPLETA-ATE-O-PREVISTO de 14/11 determina literalmente:
-
-> a justificativa aprovada paga o que FALTA para o trabalhado do dia chegar ao previsto, nunca mais que isso e nunca negativo; todo trabalho do dia entra na soma, inclusive turno curto anterior; o que passar do previsto NAO e pago pela justificativa, vai para a lista do admin como hora alem do turno (porta da HE). Nenhum dia vira falta nem perde DSR por causa desta regra. Esqueci_saida aprovada sem saida informada segue a mesma conta. O motor e o periodos_justificados leem o MESMO juiz: um numero so.
-
-`app/docs/CORTES.md:693`
-
-O aval posterior confirma:
-
-> JUSTIFICATIVA paga max(0, previsto - trabalhado) e nada alem, excedente sem porta nova
-
-`app/docs/PROMPTS.md:2312`
-
-O aval COBERTURA-ABONO-DO-PERIODO já havia determinado:
-
-> NAO pousa enquanto nao houver quem pague o periodo
-
-E exige DIFF de frota publicado antes da pergunta do motor. (`app/docs/CORTES.md:608`, `app/docs/LEIS.md:371,442`)
-
-### Compatibilidade com as demais regras
-
-| Regra | Conclusão |
-|---|---|
-| L-032 | Compatível. O intervalo cadastrado sai da jornada. A conta do abono usa o previsto e o realizado apurados respeitando essa regra. (`app/docs/LEIS.md:82`, `app/docs/CORTES.md:811`) |
-| Célula soberana | Compatível. O previsto e o realizado devem vir da autoridade do dia, preservando o DNA congelado e o número único. (`app/docs/LEIS.md:60,71`) |
-| Informar a hora | Compatível. O formulário pede literalmente “Informe o horário mais próximo do real”. Quando informada e vinculada à entrada, a saída pode ser materializada. Para a justificativa já aprovada sem hora informada, vale expressamente o corte de 14/11. (`app/templates/ponto/justificativa_form.html:60-63`, `app/ponto/services/justificativa.py:385-455`, `app/docs/CORTES.md:693`) |
-
-A classe específica de `esqueci_saida` sem batida casada ao marco pertence à lista de cadastro do admin. A identificação dessa classe em cada dia da sonda permanece [nao verificado]. (`app/docs/CORTES.md:614`)
-
-## 3. ENTRADA-DE-OBRA
-
-| Pergunta | Veredito |
-|---|---|
-| **(1) Já faz ou é cadastro?** | **ESTRUTURA.** A justificativa conserva o tipo `trabalho`, enquanto o mapa financeiro exige `ausencia` para abonar. Cadastro e decisões particulares precisam de tratamento próprio. (`app/escala/utils.py:1386-1391`, `app/ponto/services/dia_pago.py:408-421`) |
-| **(2) Quanto afeta?** | 17 pessoas em outubro, três em novembro, pelos descontos medidos na função real. A devolução efetivamente devida permanece [nao verificado]. (`x_3_dias.txt:1-381`, `CLAUDE.md:263-269`) |
-| **(3) Cabe em saída existente?** | **Sim.** Lista ao DP para conferência financeira, porta do admin para fatos e decisões de cadastro, V3-BATERIA para a regra estrutural. (`CLAUDE.md:270-272`, `app/docs/LEIS.md:124,138`, `app/docs/BACKLOG.md:1779`) |
-| **(4) Depende de juiz em obra?** | Uma construção que consuma a entrada ainda em unificação da DIA-DA-BATIDA-JUIZ-UNICO deve entrar como fatia da dona. O cruzamento preciso permanece [nao verificado]. (`CLAUDE.md:273-276`, `app/docs/BACKLOG.md:1943`) |
-| **(5) Teto** | Uma entrega de lista ao DP e três casos pela regra na V3-BATERIA, como saída proposta. A abertura de construtor exigiria teto escrito próprio. (`CLAUDE.md:277-283`) |
-
-### Outubro já pago fora do sistema
-
-O corte confirma o pagamento externo da competência 10 das empresas 2, 3 e 4. O estado `ABERTA` da sonda verifica a existência de TXT vigente no sistema. (`app/docs/CORTES.md:709`, `app/folha/export.py:670-708`)
-
-Isso mantém os 17 colaboradores medidos no item (2), acima do limiar de dez, e encaminha a conferência do pagamento efetivo ao DP. O holerite, o valor efetivamente descontado e eventual restituição permanecem [nao verificado]. (`CLAUDE.md:252-269`, `app/docs/LEIS.md:160`)
-
-## 4. Decisão pela lei viva
-
-**Lista ao DP, acompanhada dos casos da V3-BATERIA.**
-
-O item (3) da ENTRADA-DE-OBRA admite saída existente mesmo acima de dez pessoas. Novembro já está abaixo desse limiar. (`CLAUDE.md:263-283`)
-
-A cura integral na V2 exige `!` do Ronald.
-
-- A tentativa anterior pela porta de ausência parcial, com motor intocado, está registrada em `app/docs/CORTES.md:614`.
-- O corte JUSTIFICATIVA-B-NAO-FECHA passou a exigir que o motor leia a mesma fonte do período pago. (`app/docs/CORTES.md:631`)
-- O motor recebe datas justificadas e calcula abono binário. O mapa financeiro pode ser corrigido em `por_dia_da_grade`, mas a autoridade do motor continuaria divergente. (`app/ponto/motor_calculo_v2.py:3028-3050`, `app/ponto/services/dia_pago.py:386-421`)
-- O aval anterior do motor está gasto. Uma nova intervenção exige DIFF publicado e novo `!`. (`app/docs/BACKLOG.md:2570,3508`)
-
-Portanto, a saída atual cabe na lista e na bateria. O DIFF necessário para autorizar uma cura integral na V2 permanece [nao verificado].
-
-## 5. CASOS-DE-ORIGEM
-
-Escolho três casos que cobrem o caso histórico, o desconto de pontualidade e a falta decidida, conforme a exigência de resposta pela regra em `CLAUDE.md:39-49`.
-
-| Caso | Conta pela regra de 14/11 | Efeito observado |
-|---|---|---|
-| **col789, 11/10, comp. 10** | 440 − 0 = **440 min de abono** | Abono atual zero, desconto zero. É o RT-04 da própria obra. (`x_3_dias.txt:158`, `app/docs/BACKLOG.md:2570`) |
-| **col428, 25/09, comp. 10** | 660 − 589 = **71 min de abono** | Abono atual zero, atraso de 71,93 minutos, zero marcos dispensados. (`x_3_dias.txt:34`) |
-| **col507, 02/10, comp. 10** | 528 − 0 = **528 min de abono** | Abono atual zero, falta decidida de 528 minutos. Exige conferência do veredito pelo DP. (`x_3_dias.txt:331`, `app/folha/export.py:125-143`) |
-
-A resposta dos três casos decorre de `app/docs/CORTES.md:693`. No terceiro, o cancelamento da falta decidida depende da resolução das decisões coexistentes. (`app/escala/utils.py:1335-1345`)
-
-## Pendências de verificação
-
-- Identidade do trigésimo dia divergente de novembro [nao verificado].
-- Universo de dezembro, marcado `universo_nao_sei=4` em `x_2_soma.txt:63`.
-- Pagamento efetivo, HE individual e delta financeiro após a cura [nao verificado].
-- Confirmação independente do hash Git, pois a cópia não contém metadados Git [nao verificado].
-
-Leitura concluída. Nenhum arquivo criado, editado ou apagado.
-
-## 23/12 14:51 · sessao d5669ff94348 · - · - · origem=Ronald (tmux)
-
-- **Comp. 10:** x3 confirma 141 dias/83 pessoas. Desconto em 24 dias/17 pessoas, total exato 1.758,29 minutos na sombra. O total informado de 1.757 resulta do arredondamento individual por dia. No lavrado, 1.645,11 minutos. O restante, 117 dias e 36.421 minutos de abono faltante, apresenta zero desconto. Dados x2/x3.
-- **Comp. 11:** x3 contém 29 dias/24 pessoas, contra 30 dias/25 pessoas no x2. Falta uma linha de 660 minutos de abono. Os 3 dias com desconto somam 128,71 minutos, aproximadamente 129. A identidade do dia omitido está [nao verificado].
-- **Rubricas:** 8069 soma atraso e saída antecipada. 8792 conta faltas decididas em dias, pela Ausencia aprovada. Abono não integra diretamente esses eventos ou HE. `app/folha/export.py:125-143,165-181,215-220,400-416,453-475,845-857`.
-- **DSR:** nenhum furo justificado medido. A justificativa aprovada já exclui a falta injustificada do motor e preserva DSR por esse caminho. `app/ponto/motor_calculo_v2.py:3023-3050,3057-3083,3910-3947`.
-- **Efeito da cura:** mudar somente o mapa de abono altera DiaPago, fechamento e prontidão, mas não reverte os descontos nas rubricas. `app/ponto/services/dia_pago.py:278-310,386-421`, `app/ponto/services/fechamento.py:1279-1288,1338-1342`, `app/folha/export.py:1250-1258`.
-- **Atenção:** `grade['justificado']` depende de uma lâmpada dispensada. Há casos aprovados no x3 com zero lâmpadas dispensadas. A fonte precisa representar explicitamente a justificativa aprovada para aplicar a lei a todos os casos. `app/escala/services/leitor_celula.py:134-145,575-578`, `app/ponto/services/fechamento.py:913-918`.
-- **Casos de origem:** col788 26/09, 420−59=361, sem desconto, caso expressamente exigido no corte (`app/docs/CORTES.md:693`). Col507 02/10, 528−0=528, falta decidida de 528 minutos com rubrica 8792 de um dia (`app/escala/utils.py:1335-1345`, `app/folha/export.py:215-220`). Col428 25/09, 660−589=71, atraso de 71,93 minutos em 8069 e zero marco dispensado (x3).
-- **Comp. 10 paga externamente:** o corte confirma esse pagamento nas empresas 2, 3 e 4 (`app/docs/CORTES.md:709`). O estado ABERTA da sonda responde somente à ausência de TXT vigente (`app/folha/export.py:670-708`). Dinheiro efetivamente descontado no holerite permanece [nao verificado].
-
-## 23/12 14:51 · sessao ce38a1eee7a8 · - · - · origem=Ronald (tmux)
-
-**DECIDIDO PELA LEI CLAUDE.md:250-283: lista ao DP e casos na V3-BATERIA | contestável.**
-
-1. **Já faz ou cadastro?** Há defeito estrutural comprovado. O mapa financeiro abona somente `ausencia` com efeito correspondente, enquanto a justificativa conserva `trabalho`. (`app/ponto/services/dia_pago.py:386-421`, `app/escala/utils.py:1386-1391`)
-
-2. **Impacto.** Comp. 10 tem 24 dias de 17 pessoas com 1.758,29 minutos brutos, ou 1.757 arredondando cada dia. A lavratura soma 1.645,11 minutos devido às diferenças de saída antecipada de col564 e col373. Comp. 11 tem 3 pessoas e 128,71 minutos, arredondados para 129. São 20 pessoas distintas. Pagamento externo incorreto e abatimento que uma cura efetivamente produziria: [nao verificado]. Comp. 10 foi paga fora do sistema para as empresas 2–4, embora a sonda marque ABERTA. Isso conserva os 17 afetados pela função real e direciona a conferência financeira ao DP. (`app/docs/CORTES.md:709`, `CLAUDE.md:263-272`)
-
-3. **Saída existente.** Lista simples ao DP para os descontos. A Pauta pago × devido de exportada não alcança ABERTA (`app/pautas/management/commands/pauta_pago_x_devido_exportada.py:113-118`). Col507, 02/10, tem 528 minutos de falta decidida, cuja autoridade é independente da justificativa (`app/folha/export.py:125-143`, `app/escala/utils.py:1335-1344`). Casos estruturais entram na bateria prevista por L-110 (`app/docs/LEIS.md:138`, `app/docs/BACKLOG.md:1779`).
-
-4. **Dependências.** A DIA-DA-BATIDA ainda unifica a entrada do dia da jornada (`app/docs/BACKLOG.md:1943`, `app/ponto/motor_calculo_v2.py:3005-3009`). Se houver construção consumindo essa entrada, será fatia da dona conforme `CLAUDE.md:273-276`. O cruzamento específico é [nao verificado]. A K1 de ORDEM-CADASTRO-CELULA hoje alcança cobrança e marco (`app/docs/LEIS.md:647`). A lista pode seguir.
-
-5. **Teto e motor.** A tentativa pela porta parcial sem tocar o motor foi expressamente autorizada em `app/docs/CORTES.md:614`. O aval posterior JUSTIFICATIVA-B-NAO-FECHA exigiu leitura da mesma fonte pelo motor (`app/docs/CORTES.md:631`). O corte de 14/11 exige motor e `periodos_justificados` consumindo um número só (`app/docs/CORTES.md:693`). Como o motor trabalha com conjunto de datas e abono binário (`app/ponto/motor_calculo_v2.py:3028-3050`), corrigir exclusivamente o mapa financeiro deixa a regra incompleta. O aval anterior foi gasto (`app/docs/BACKLOG.md:3508`). Uma cura integral na V2 precisa de novo `!` e DIFF prévio de frota (`CLAUDE.md:123,193-196`, `app/docs/BACKLOG.md:2570`). A saída atual cabe em uma entrega de lista e casos, sem abrir construção independente.
-
-_6858 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6862 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
