@@ -1,5 +1,5 @@
 
-ESPERANDO: suite inteira da ORDEM-CADASTRO-CELULA na pista3, juncao 65ab160f3 | pid=3039516 | arquivo=logs/ORDEM-CADASTRO-CELULA/inteira_k1r7/r.rc
+ESPERANDO: suite inteira da V3-BATERIA-DE-CASOS-PELA-REGRA, juncao 616a83af9 | pid=3121638 | arquivo=logs/V3-BATERIA-DE-CASOS-PELA-REGRA/inteira_v4/r.rc
 
 RESPONDIDA por Ronald (14:05 23/12, RETOMA-VAGA e COLHE-AUTO, sem clear): antes: clear pedido (13:55) PRONTO PARA CLEAR (CLEAR-RAPIDO armado pelo hook). Nenhum agente vivo, tudo colhido. Seguem sozinhos, com rc em arquivo: ORDEM-CADASTRO-CELULA inteira_k1r5 -> verif_k1r5 (unico) -> host_k1r5, e pouso_k1r5 montado sem o vai; JUSTIFICATIVA-PAGA-O-PERIODO medida_2312 no Codex; PIRAMIDE volta_jp6 espera a VM vazia. Depois da K1 no ar: V3-BATERIA (juncao, inteira, leitura final) e FOLGA-TRABALHADA-RESOLVE (construtor). O passo seguinte de cada uma esta na 1a linha do PROXIMO.md dela. Esperam o Ronald: a pergunta da entrada esquecida (a ou b), O121 (a ou b), instalar a PISTA-PESO
 
@@ -1694,6 +1694,14 @@ PUXA FURO-APURADO-FALSE-EM-VEZ-DE-NONE -> DIA-DA-BATIDA-JUIZ-UNICO causa E: divi
 - 14:27 colhido O121-MAIS-UMA-VOLTA-2312-1416 r.rc (14:26 rc=0) -- conferencia verde: a volta extra e so dos 4 pontos cabe na lei; construtor_f2t1e aberto
 - 14:27 colhido ORDEM-CADASTRO-CELULA construtor_k1r7/r.rc (14:26 rc=0) -- entrega byte a byte igual a hipotese; commit cef862650; juntado a main da a arvore 710ddd0c2
 - 14:27 colhido ORDEM-CADASTRO-CELULA inteira_k1r6/r.rc (14:26 rc=0) -- 21.608 testes, 0 vermelhos na juncao f806ff689; a inteira_k1r7 repete na arvore que pousa
+- 14:31 colhido PISTA-PESO construtor_c18/r.rc (14:27 rc=0) -- selo curado 24 de 24 casos, mutante morto pelo caso24; commit 9349bc45b; pousa no comboio da PIRAMIDE, uma bateria prova os dois
+- 14:31 opus final da ORDEM-CADASTRO-CELULA (14:28): REPROVADO de novo, 1 bloqueio, fila 11 (final/laudo_k1r7.md). O inventario esta curado; o que nao passa e pousar tudo num deploy so: 2 importacoes dentro de funcao pedem um modulo que o ar nao tem. Confirmado por mim com o checador real (2 acusados com o ar em 853f33cfc)
+- 14:31 DESPACHO ORDEM-CADASTRO-CELULA: laco (mesma classe? dois pousos cabem no aval?) e a particao A e B -> Codex laco_k1r7. host_k1r7 cancelada: a arvore nao pousa inteira. DECIDIDO PELA LEI PARADA 5 (encaixe tecnico): V3-BATERIA, so testes, passa na frente | contestavel
+- 14:31 DESPACHO V3-BATERIA-DE-CASOS-PELA-REGRA: inteira_v4 -> pista | verif_v4 -> Codex | leitura final -> opus. Juncao 616a83af9
+- 14:32 colhido RUNNER-REDESENHO-NO-PAPEL-2312-1435 r.rc (14:28 rc=0) -- conferencia verde, zero divergencia; os numeros do aval batem (10, 10, 18 e 22 bloqueios)
+- 14:32 colhido ENTRADA-LOTE2-2312 r.rc (14:29 rc=0) -- 12 linhas, nenhuma obra nova: 5 fechadas (FECHO-NAO-PROTESTA, AUSENCIA-EFEITO, ATA-DEFASADA, CXR-BECO, LAUDO-COL94), 5 viram fatia ou medida da dona, 1 so mensagem, e REJULGAR-61-COBPARC vai medir. Estado no BACKLOG
+- 14:32 colhido JUSTIFICATIVA-PAGA-O-PERIODO medida_2312/r.rc (14:30 rc=0) -- pela leitura, o fechamento e o dia pago dao zero de abono para justificativa aprovada, contra max(0, previsto - trabalhado) do corte de 14/11. DESPACHO: sonda em 4 partes na sombra, atras da frota da O121, que mede tempo e nao pode dividir a trava
+- 14:32 DESPACHO REJULGAR-61-COBPARC: sonda das 61 atas, so leitura -> Codex (medida_2312)
 - 14:07 RETOMA-VAGA e COLHE-AUTO (titulos repetidos): construtor livre porque a bateria de host da PIRAMIDE ocupa a VM desde 13:52 e a REGRA DO TETO DE HOST nao deixa Codex junto; construtor_k1r6 e a medida da JUSTIFICATIVA abrem sozinhos quando ela acabar. Nas raias nada mais tem passo de construtor: O121 e DIA esperam resposta, PISTA-PESO a instalacao, FOLGA-TRABALHADA e V3-BATERIA a K1 no ar, LIMPEZA-3 e REGISTRO-LIMPO as 18:00
 - 02:14 PUXADA DIA-DA-BATIDA-JUIZ-UNICO causa F, construtor_F1 -> vaga de construtor. Ordem do aval: D encerrada, E no verificador, G parada no teto; o runner nao tem passo pronto para o Codex. Dossie de 22/12 conferido: os arquivos de producao nao mudaram ate a main de hoje
 - 02:10 colhido DIA-DA-BATIDA-JUIZ-UNICO construtor_E3/r.rc (02:08 rc=0): 3o duble da causa E curado, diff lido, commit ea7e6303c na copia; recorte_E3 (controle e 1 mutante) nas pistas e o verificador da E religado atras dele

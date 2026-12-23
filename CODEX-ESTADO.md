@@ -1,7 +1,203 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 14:30** · publicado em **23/12/2026 14:30** (UTC-3)
+> Ultima resposta processada: **23/12/2026 14:33** · publicado em **23/12/2026 14:33** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 14:33 · sessao 3d3a26933367 · - · - · origem=Ronald (tmux)
+
+**Mesma classe: sim. Dois pousos: cabe**, como publicação ordenada da mesma entrega.
+
+- Ambos os laudos classificam a reprovação como `ACHADO`. O primeiro identifica “regressao criada por esta volta, com produtor em producao”. O segundo identifica “a FORMA DE POUSAR”. Ambos são regressões em portões obrigatórios introduzidas pela entrega, com causas imediatas distintas. (x_1, x_2, `CLAUDE.md:166-170`).
+- O teto permanece uma volta e uma leitura. A divisão de publicação cabe na decisão técnica por dependência, prevista na PARADA 5. Uma construção adicional que altere o desenho excederia o teto. (`CLAUDE.md:231-235`, `:277-281`, `.claude/skills/paradas-e-avais/SKILL.md:40-46`, `app/docs/RELATO.md:1536`).
+- P14 estabeleceu “mi7 em dois pousos pelo deploy existente (fornecedores compativeis, depois consumidores)”. Ronald posteriormente confirmou o pouso daquele caso. A precedência técnica existe, sem constituir dispensa geral de teto. (`app/docs/RELATO.md:1063-1064`, `:2384`, `:2424`, `:2431`, `app/docs/CORTES.md:979-980`).
+- Cada árvore requer sua aprovação independente e suite verde. O B3 de ACHADO admite a aprovação de novo opus final com `ERRO-BOBO` no handback. (`.claude/skills/paradas-e-avais/SKILL.md:20-28`, `CLAUDE.md:175-178`).
+- O menor caminho é publicar fornecedores antes dos consumidores. O próprio checador determina “A CURA, quando ele acusa, e uma so: `bin/deploy.sh`. Nao se ‘ajusta o selo’.” (`bin/import_tardio_contra_o_ar.py:20,215`).
+- Entre pousos, cabe aviso simples ao DP/admin sobre a marca registrada ainda sem efeito na cobrança. A conclusão de B depende da troca comprovada dos workers, mesmo no mesmo dia. (`CLAUDE.md:270-272`, `bin/deploy.sh:330-351`, `app/folha/admin.py:49-56`).
+- Há incompatibilidades de mistura além dos imports. A assinatura `excluidos`, as novas chaves JSON e `holerite_publicado` devem preceder seus consumidores. (`app/chamados/services/cobranca_folha.py:39`, `app/chamados/views_cobrar.py:36,104,112`, `app/templates/chamados/painel_gestao.html:70`, `app/ponto/management/commands/materializar_turnos.py:41`, `app/ponto/services/fechamento.py:1937`). Prova executada [nao verificado].
+- Reverter B preserva cadastro, marcas e inventário. Reverter também A preserva a tabela física pela migration, mas retira modelo e inventário. Manter `TEXTO` sem modelo também falha. Isentar colunas de texto livre pode silenciar o selo e deixar motivos crus. A reversão integral segura permanece [nao verificado]. (`app/folha/migrations/0014_competenciapagaforadosistema.py:46-49`, `bin/inventario_pessoal_dos_modelos.py:52-60`, `bin/sombra_selo_pessoal.py:24-36,74-80`, `bin/sombra_mascara_pessoal.py:44-64`).
+
+## 23/12 14:32 · sessao 10cc82941b0b · ORDEM-CADASTRO-CELULA · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 5 | proximo: concluir inteira_k1r7, medir sombra, conferir 09, rodar selos de host e smoke da cobrança | onde: app/folha/services/competencia_paga.py:23
+
+Os mecanismos dos quatro bloqueios anteriores foram retirados. A marca altera a cobrança e o marco de pagamento. As portas do dia e da HE voltaram às autoridades K6 e K9. `app/folha/export.py:732`, `app/chamados/services/vigia_fio.py:852`.
+
+A cópia não contém metadados Git. A identidade dos hashes e a igualdade byte a byte contra a main estão **[nao verificado]**. A comparação abaixo usa x_1, x_3 e o código presente.
+
+## 1. Lista fechada
+
+O censo de produção encontrou estes consumidores.
+
+| Consumidor | Uso | Onde |
+|---|---|---|
+| K10 individual e lote | Consulta marca ativa e TXT | `app/folha/services/competencia_paga.py:23-63` |
+| Cobrança | Exclui chamado com motivo e destino | `app/chamados/services/cobranca_folha.py:78-82` |
+| Cobrança individual e massa | Consulta a mesma regra antes do push | `app/chamados/views_cobrar.py:36,104` |
+| Marcos | Expõe pagamento e sua fonte | `app/ponto/services/fechamento.py:1920-1937` |
+| Admin | Cadastro e desfazimento | `app/folha/admin.py:49-56` |
+| Pré-fechamento | Imprime marco e violações | `app/folha/management/commands/pre_fechamento.py:74-76` |
+
+Dois consumidores indiretos merecem atenção. A guarda financeira lê exclusivamente `exportada`. A materialização lê `exportada` e `holerite_publicado`. A marca isolada não altera esses predicados. `app/ponto/services/fechamento.py:1902,1926`, `app/ponto/management/commands/materializar_turnos.py:39-42`.
+
+**Lista de produção apresentada em x_1**, integralmente contida na autorização de x_2:
+
+```text
+app/chamados/services/cobranca_folha.py
+app/chamados/views_cobrar.py
+app/core/censo_escritas.py
+app/core/juizes.py
+app/core/portas.py
+app/folha/admin.py
+app/folha/migrations/0014_competenciapagaforadosistema.py
+app/folha/models.py
+app/folha/services/competencia_paga.py
+app/ponto/services/fechamento.py
+app/ponto/management/commands/materializar_turnos.py
+app/templates/chamados/painel_gestao.html
+```
+
+A confirmação independente da lista contra `b83ca672` está [nao verificado].
+
+A alteração adicional de inventário está presente na cópia, cobrindo os dois motivos livres. `bin/sombra_regras_pessoais.py:107`.
+
+## 2. B1 a B4
+
+| Bloqueio anterior | Caminho atual | Resultado |
+|---|---|---|
+| B1 — Folga gravada sem correção da célula | Cartão → validação → declaração pelo K6 → `lancar_folga` → regeneração pelo K9 → fechamento da pergunta | Resolvido. `app/chamados/views.py:534`, `app/ponto/services/declarar_dia.py:116,221`, `app/escala/folgas.py:534-536`, `app/folha/export.py:732-742`, `app/chamados/services/validacao.py:598-606` |
+| B2 — HE atravessando a marcação | Consumidor → `decidir_eventos` → `recusar_ponta_pequena` → composição de entrega pelo K6 | Resolvido. A marca deixou de ser condição da decisão. `app/chamados/reconciliador.py:1718`, `app/ponto/portas/he.py:386-397`, `app/chamados/services/vigia_fio.py:852-861` |
+| B3 — Regeneração após conclusão da marca | Signal de vigência → regeneração → competências exportadas → K9 → escrita da célula | Resolvido. A marca deixou de integrar `_exp`. `app/escala/signals.py:69-75`, `app/ponto/management/commands/gerar_celulas.py:182`, `app/ponto/portas/celula.py:254,354-375` |
+| B4 — Evento consumido sem oportunidade de decisão após desfazer | Ponta pequena → K6 → decisão → baixa do evento | Resolvido. A marca deixou de provocar o descarte da oportunidade. `app/ponto/services/ponta_pequena.py:58-59,94-106`, `app/chamados/reconciliador.py:1718,1732` |
+
+Os demais caminhos conferidos também recuperaram a fronteira da entrega:
+
+- Cartório, fábrica e emissão de perguntas leem a composição K6. `app/ponto/services/cartorio.py:1431`, `app/chamados/services/fabrica_da_celula.py:233`, `app/chamados/services/disputa_emissao.py:1231,2150`.
+- Abandono provisório consulta K6. `app/ponto/management/commands/marcar_abandono_provisorio.py:99`.
+- Retrato da HE anterior consulta K6, compartilhado pela central, pelo cadastro e pela pauta de folga. `app/ponto/services/he_pendente_lavrado.py:344`, `app/ponto/services/gestao_he.py:477`, `app/escala/services/cadastro_realidade.py:633`, `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:96`.
+- Tarefa administrativa consulta K6 com as exportações carregadas. `app/chamados/services/tarefa_do_dia.py:612-639,743`.
+
+## 3. Competência sem marca
+
+`empresas_exportadas_no_escopo` conserva as quatro populações de consulta, inclusive conjuntos explícitos vazios, e retorna empresas pelo campo `exportada`. `app/ponto/services/fechamento.py:1880-1902`.
+
+| Sítio | Resultado |
+|---|---|
+| Cobrança em massa | Preserva exclusão por TXT vigente e ausência de data. `app/chamados/services/cobranca_folha.py:65-82` |
+| Cobrança individual | Passa a excluir TXT vigente. Sem data continua podendo cobrar. Diferença prevista pela integração da cobrança. `app/chamados/views_cobrar.py:36-52` |
+| `anotar_vigencia` | O modo padrão conserva a consulta ao acervo e o desempate por `(gerado_em, pk)`. O modo completo usa as mesmas linhas entregues ao K6. `app/folha/models.py:233-259` |
+| Marcos | TXT sozinho passa a indicar pagamento. Holerite sozinho permanece evidência individual. `app/ponto/services/fechamento.py:1926-1937` |
+| Materialização | Reproduz os impedimentos anteriores por TXT e holerite publicado. `app/ponto/management/commands/materializar_turnos.py:37-48` |
+| Censo de escritas | Reconhece gravações de ModelAdmin e preserva a inferência anterior das demais escritas. `app/core/censo_escritas.py:465-468,589-627` |
+
+A 09 conserva a guarda condicionada à exportação, com reconfirmação antes da escrita. A 10 continua fora dela. `app/ponto/services/fechamento.py:39-53,1124-1148,1959-1963`.
+
+Os controles da 10 marcada exigem recálculo efetivo e mudança das horas gravadas de 123 para zero. `app/folha/tests/test_competencia_paga_lote2.py:106-117`.
+
+## 4. Marca ativa sem TXT e desfazimento
+
+A cobrança individual retorna recusa com motivo `paga_fora` e destino DP antes do push. O lote exclui o chamado antes de formar o conjunto de colaboradores a cobrar. `app/chamados/views_cobrar.py:34-41,100-112`.
+
+O marco devolve `paga=True`, `exportada=False` e `fonte_pagamento='paga_fora_do_sistema'`. `app/ponto/services/fechamento.py:1920-1937`.
+
+Desfazer preserva a linha histórica, inativa a marca e restaura a elegibilidade da cobrança, sujeita às condições ordinárias. Os três testes HTTP verificam prévia, massa e individual após desfazer. `app/folha/services/competencia_paga.py:116-137`, `app/folha/tests/test_consumidores_competencia_paga.py:717-758`.
+
+**FILA 1 — Marco visual parcialmente integrado.** A prévia identifica pagamento externo, e o admin apresenta o cadastro. O censo encontrou o marco consolidado sendo exibido pelo comando `pre_fechamento`, sem consumidor identificado nas telas de relatórios. A distinção visual completa entre paga e exportada permanece por demonstrar. `app/templates/chamados/painel_gestao.html:69-74`, `app/folha/admin.py:14-18`, `app/folha/management/commands/pre_fechamento.py:74-76`.
+
+## 5. K10 individual e lote
+
+O individual delega integralmente ao lote de uma tripla. `_tripla` normaliza objeto Empresa, identificador numérico e texto numérico. `app/folha/services/competencia_paga.py:23-27,66-68`.
+
+| Caso | Fonte |
+|---|---|
+| Empresa `None` ou inexistente | `None` |
+| TXT vigente | `exportacao` |
+| TXT revogado, sem marca ativa | `None` |
+| Marca ativa sem TXT vigente | `paga_fora_do_sistema` |
+| Marca inativa sem TXT vigente | `None` |
+| TXT vigente e marca ativa | `exportacao` |
+
+As respostas decorrem de `app/folha/services/competencia_paga.py:38-63` e `app/folha/export.py:694-708`.
+
+**FILA 2 — Corrida na cobrança.** Há uma resposta composta de duas consultas. Considere TXT vigente e ausência de marca na primeira consulta. Entre consultas, registra-se a marca e revoga-se o TXT. O K10 pode responder competência aberta, embora sempre tenha existido uma das evidências de pagamento. Além disso, uma marcação posterior à seleção pode deixar passar um push já selecionado. Os produtores são as duas portas de cobrança. `app/folha/services/competencia_paga.py:46-62`, `app/chamados/views_cobrar.py:36-63,100-146`.
+
+O teste de substituição concorrente de TXT cobre a eleição sobre o acervo já lido. A alternância concorrente entre as duas fontes de pagamento permanece sem prova de teste. `app/folha/tests/test_competencia_ja_paga.py:86-106,150-156`.
+
+## 6. Migration
+
+- A reversão de estado preserva fisicamente tabela e histórico. A reaplicação verifica colunas, índice parcial válido e chaves estrangeiras. `app/folha/migrations/0014_competenciapagaforadosistema.py:10-49`.
+- A restrição única parcial garante uma marca ativa por empresa, mês e ano. `app/folha/migrations/0014_competenciapagaforadosistema.py:88-92`.
+- A criação é de tabela nova. Existem referências à Empresa e ao usuário. Duração e bloqueios efetivos em produção [nao verificado]. `app/folha/migrations/0014_competenciapagaforadosistema.py:59-83`.
+- A dependência aponta para a 0013 presente na cópia e para o modelo de usuário configurado. Compatibilidade independente com o hash da main [nao verificado]. `app/folha/migrations/0014_competenciapagaforadosistema.py:53-56`.
+
+Há testes da ida, volta, reaplicação e rejeição de estrutura incompleta. `app/folha/tests/test_competencia_ja_paga.py:444-532`, `app/folha/tests/test_competencia_paga_lote2.py:117-141`.
+
+## 7. Admin e trilha
+
+- Permissão de alteração exige permissão do ModelAdmin e marca ativa. `app/folha/admin.py:34-35`.
+- Motivo obrigatório no formulário e novamente na porta. `app/folha/admin.py:8-9`, `app/folha/services/competencia_paga.py:71-75`.
+- Exclusão pela tela recusada. Campos históricos protegidos contra alteração direta. `app/folha/admin.py:19-38`.
+- Outro administrador autorizado pode desfazer a marca. O teste faz precisamente esse ato e verifica que os campos de empresa, mês e ano enviados indevidamente são ignorados. `app/folha/tests/test_competencia_ja_paga.py:253-279`.
+- Marcação e desfazimento são transacionais, serializados pela Empresa, com auditoria estrita e fotografia do antes/depois. `app/folha/services/competencia_paga.py:93-137`, `app/core/observ.py:98-110,152`.
+
+A falha simulada da auditoria exige rollback integral de ambos os atos. `app/folha/tests/test_competencia_ja_paga.py:426-440`.
+
+## 8. Testes e mutantes [nao verificado]
+
+Os dois dublês corrigidos preservam suas provas:
+
+- **E4 backfill.** A assinatura aceita `exportacoes=` e repassa ao K6 real. Permanecem as asserções de entrega visível após reversão, recusa integral e preservação do TXT, mensal e estado. `app/chamados/tests/test_e4_backfill.py:214-219,250-270`.
+- **Feriado C11N.** O dublê repassa `exportacoes=` e continua registrando a resposta do K6. As asserções exigem consulta antes do update e ausência de update quando entregue. `app/ponto/tests/test_feriado_guarda_c11n.py:221-239`.
+
+**FILA 3 — Asserção antiga perdeu força.** `test_MORDE_a_maquina_em_ordem_nao_tem_violacao` passou a esperar `marco='paga'` mesmo depois de trancar. Isso é coerente com a nova precedência, mas deixou de provar que `m['trancada']` efetivamente passou a verdadeiro na competência exportada. O produtor é a composição dos marcos. `app/ponto/tests/test_marco_da_competencia.py:53-61`, `app/ponto/services/fechamento.py:1927-1930`.
+
+### Mutantes
+
+O x_5 relata 12 mutantes mortos. A execução independente está [nao verificado]. As asserções correspondentes existem:
+
+| Mutante | Testemunha da mordida |
+|---|---|
+| M1 — K9 lê marca | `app/folha/tests/test_competencia_ja_paga.py:196-200` |
+| M2 — Composição compartilhada | `app/folha/tests/test_consumidores_competencia_paga.py:608,760-798` |
+| M3 — Ponta pequena | `app/folha/tests/test_consumidores_competencia_paga.py:200,290` |
+| M4 — Porta HE | `app/folha/tests/test_consumidores_competencia_paga.py:223-252` |
+| M5 — Abandono | `app/folha/tests/test_consumidores_competencia_paga.py:332-354` |
+| M6 — Materialização | `app/folha/tests/test_consumidores_competencia_paga.py:644-675` |
+| M7 — Retrato HE | `app/folha/tests/test_consumidores_competencia_paga.py:135-190` |
+| M8 — Tarefa do dia | `app/folha/tests/test_consumidores_competencia_paga.py:799-831` |
+| M9 — Cobrança | `app/folha/tests/test_consumidores_competencia_paga.py:707-758` |
+| M10 — Marco visual | `app/ponto/tests/test_marco_da_competencia.py:84-95` |
+| M11 — K10 individual separado | `app/folha/tests/test_competencia_ja_paga.py:103-148` |
+| M12 — K10 individual ignora marca | `app/folha/tests/test_competencia_ja_paga.py:282-306` |
+
+M2 e M4 também registraram erros, acompanhados de falhas de asserção pertinentes. A causa exata dos erros e a correspondência de cada traceback estão [nao verificado].
+
+O material apresentado ainda não demonstra testes de permissões com funcionários comuns, transações concorrentes reais de marcação/desfazimento e renderização da lista de exclusões em navegador. [nao verificado] [nao verificado]
+
+## 9. Prévia da cobrança
+
+- O escape está correto pelo caminho `hxConfirm` → `hxConfirmar` → `textContent`. `app/templates/chamados/painel_gestao.html:75`, `app/templates/core/_dialogo.html:190,223-226`.
+- Zero excluídos produz lista vazia, sem cabeçalho adicional. `app/templates/chamados/painel_gestao.html:70-74`.
+- Centenas de exclusões têm texto rolável com altura máxima de `60vh` e quebra de palavras. `app/templates/chamados/painel_gestao.html:39`.
+
+**Smoke de clique necessário**, incluindo celular, zero exclusões, centenas de exclusões e cancelamento. Comportamento efetivo no navegador [nao verificado].
+
+## 10. Órfãos, mapas e corte da 10
+
+**FILA 4 — Mapa detalhado e prosa desatualizados.** K10 está corretamente registrado e consta dos mapas gerais de juízes. O mapa detalhado da bolha folha ainda omite sua inscrição. Há também comentário atribuindo o marco `paga` ao holerite, e o retorno documentado de `marcos_da_competencia` omite os dois campos novos. `app/core/juizes.py:189,364-367`, `app/docs/MAPA-JUIZES.md:130`, `app/docs/MAPA/folha.md:5-18`, `app/ponto/management/commands/passivo_disputa_retro.py:37`, `app/ponto/services/fechamento.py:1906`.
+
+A função `marco_da_competencia` permanece sem chamador de produção identificado no censo. Sua utilização nos testes continua presente. `app/ponto/services/fechamento.py:1946-1948`, `app/ponto/tests/test_marco_da_competencia.py:58`.
+
+O registro literal do nascimento do K10 já consta em CORTES. `app/docs/CORTES.md:697`.
+
+**FILA 5 — Diferença devido × pago externo.** O corte da 10 determina o destino DP. O produtor existente da pauta comparativa exclui competências sem TXT vigente. Os valores efetivamente pagos externamente e outro produtor dessa lista estão [nao verificado]. `app/docs/PROMPTS.md:2967`, `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:114-137`.
+
+## Próximo
+
+Conforme os dados fornecidos, a inteira_k1r6 terminou com 21.608 testes e zero vermelhos, o recorte teve zero mutantes vivos e o inventário passou após a inclusão dos dois campos. A execução independente e o resultado final da inteira_k1r7 estão [nao verificado]. [nao verificado]
+
+Restam a certificação da junção que pousa, a sombra antes/depois/desfazimento, a comparação com 1.134 chamados e 620 colaboradores, a integridade da 09 e os selos de host. [nao verificado]
+
+Parecer entregue em somente leitura, sem criação de `r.md`.
 
 ## 23/12 14:30 · sessao 19aed042076c · JUSTIFICATIVA-PAGA-O-PERIODO · leitura · origem=Code
 
@@ -1545,39 +1741,4 @@ Nenhum arquivo foi criado ou alterado durante esta leitura.
 
 O carimbo pré-assinalado também interfere na indenização e no limite de HE, além do desconto. Se retirado, reaparece o ramo anterior de intra suprimida, que pode alterar o limite. A cura deve provar o resultado de todas essas rubricas e a publicação CXR. `app/ponto/motor_calculo_v2.py:2089–2127`, `:3679–3690`, `:3817–3824`, `:3146–3149`, `app/ponto/calculador/regras.py:885–901`.
 
-## 23/12 13:42 · sessao bafb19f1e209 · V3-BATERIA-DE-CASOS-PELA-REGRA · construtor · origem=Code
-
-RESUMO: verde | proximo: Code repetir recorte, mutantes e suite inteira, seguido do opus verificador | onde: app/ponto/tests/test_v3_dobra_split_noturno_porta.py:183
-
-- **R-1:** S2 retirado. S1 e gêmeo preservados (`app/ponto/tests/test_v3_dobra_split_noturno_porta.py:230`).
-- **R-2 e R-3:** col1023 e col879 retirados. Ambos os arquivos conferidos byte a byte contra `b83ca6726` (`app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:733`, `app/ponto/tests/test_o280_bateria_da_lei.py:6304`).
-- **R-4:** referência ao fundamento da deduplicação acrescentada à docstring (`app/ponto/tests/test_bateria_lavratura.py:1623`).
-- **R-5:** S4 e sábado intactos (`app/ponto/tests/test_inventario_escala.py:530`, `app/ponto/tests/test_o62_pausa_sem_marco_no_dia.py:306`).
-
-**Mutante MA:** conservar a segunda saída, às 21:02, produz 662 contra 660, conforme o anexo `x_1_verificador.md`, seção 3 (`app/escala/utils.py:1483`).
-
-RED, mutantes e suíte nesta volta: [nao verificado]. [nao verificado]
-
-## 23/12 13:42 · sessao a0eb4fc76f1d · - · - · origem=Ronald (tmux)
-
-**Histórico:** a cópia não contém repositório Git. O commit exato que introduziu ou retirou a pergunta está [nao verificado]. [nao verificado]
-
-A documentação permite localizar a sequência.
-
-- A c64 descontava a pausa em dia L-084 e foi bloqueada. `app/docs/RELATO.md:14785`.
-- A c68 (`5c4bd06b2`) foi superada pelo aval específico da L-084. `app/docs/RELATO.md:14872-14876`.
-- A c69 teve RED `8ab3debb1` e cura `d1d09c9f7`. A c70 teve RED `21901a81c` e cura `96b3d9268`. A c70 perguntava a `_cadastro_nao_descreve` em `turnos.py:1819`, segundo o registro da volta ainda vermelha. `app/docs/RELATO.md:14915,14941,14968`.
-- As primeiras tentativas foram encerradas sem pouso. `app/docs/CORTES.md:859,977`.
-- A b1 (`220d058f6`), restrita à pausa fixa, pousou em `939e356b1`, em 21/12 às 22:55. `app/docs/RELATO.md:12407,12487`. A obra foi posteriormente fechada. `app/docs/BACKLOG.md:2955`.
-
-**Correção mínima proposta:** inserir a consulta à autoridade existente dentro de `_pausa_pre_assinalada`, antes do carimbo, usando as pontas reais e o dia do juiz. Reutilizar os marcos datados e a função de distância empregados pela janela de HE. `app/ponto/motor_calculo_v2.py:1805-1820,2190-2219,2321-2337`; `app/ponto/janela_he.py:20-69`.
-
-A consulta deve funcionar também com a janela HE desligada, pois a janela retorna antes de perguntar à L-084 quando não encontra empresa habilitada. `app/ponto/motor_calculo_v2.py:1791-1793`.
-
-A testemunha é composta pelo carimbo da pré-assinalação, as janelas financeiras e o caso das duas pontas afastadas. Corrigir o gabarito de 480 para 500, incluir contraprova de dia descrito e exigir a publicação em CADASTRO x REALIDADE. `app/ponto/motor_calculo_v2.py:2217-2230`; `app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:737-753`; `app/docs/RELATO.md:4139-4141`.
-
-Os leitores são os dois ramos do motor, o adicional noturno, o teto da pausa batida, a agregação diária e o calculador. `app/ponto/motor_calculo_v2.py:1149,1169-1178,3196-3198,3663-3665,3817`; `app/ponto/calculador/alimentacao.py:128,150-152,557`; `app/ponto/calculador/periodo.py:766-772,797`; `app/ponto/calculador/regras.py:414,460,963`.
-
-**Exige ! novo de Ronald.** A correção proposta toca o motor. O aval de 21/12 era específico daquela fatia, já fechada. `CLAUDE.md:122-123`; `app/docs/PROMPTS.md:4175`; `app/docs/BACKLOG.md:2955`.
-
-_6824 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6826 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
