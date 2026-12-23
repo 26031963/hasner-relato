@@ -1,7 +1,47 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 05:24** · publicado em **23/12/2026 05:25** (UTC-3)
+> Ultima resposta processada: **23/12/2026 05:26** · publicado em **23/12/2026 05:26** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 05:26 · sessao 1ed7695529fb · - · - · origem=Ronald (tmux)
+
+### Trecho 1901–2400
+
+A candidata mais delimitada do trecho é **REABERTURA-QUE-A-PORTA-RECUSA** (`app/docs/BACKLOG.md:2248`).
+
+- Defeito confirmado. O montador oferece formulário administrativo mesmo sem disputa própria fechada, que a porta recusa. `app/chamados/services/fio.py:606–610`, `app/templates/chamados/partials/modal_fio.html:429`, `app/chamados/services/acoes_disputa.py:286–288`.
+- Medida histórica de 23/11: 119 cartões entre 38.821, sem contagem de pessoas, dias ou minutos. `app/docs/RELATO.md:16260`.
+- Pré-requisito F5 pousado. `app/docs/RELATO.md:11760`.
+- Saída possível pela apresentação existente, ocultando a oferta impossível. Teto proposto de uma fatia e uma volta. [nao verificado]
+- Sonda pela função `montar_chamados_fio(c, com_explicacao=True)`, usando `competencia_do_chamado` para agrupar fatos. `app/chamados/services/fio.py:544`, `app/chamados/juizes.py:2651`.
+
+**AUSENCIA-UMA-VIGENTE** (`BACKLOG.md:2300`) ainda apresenta divergência entre soma de descontos e cobertura única. `app/folha/export.py:125–144`, `app/ponto/turnos.py:2872–2920`. Quatro pessoas, quatro dias, 2.820 minutos medidos historicamente na sombra, três dias em competências exportadas. `app/docs/RELATO-ARQUIVO.md:47619`. Pagamento errado efetivo e alcance atual [nao verificado]. A correção consome o mapa lido pelo fechamento em voo, e o passivo requer decisão expressa. `app/ponto/services/fechamento.py:1177`.
+
+### Descartes relevantes
+
+- ORACULO-RECUSA-LINHA-SO-FOLGA — toca `dia_pago.py`. `BACKLOG.md:1924`.
+- DIA-FILA-ABANDONO-COMPETENCIA — encerrada 23/12, nove pessoas, lista ao DP. `BACKLOG.md:1947`.
+- DIA-GUARDA-E-PISO-SALDO — espera decisão F/H. `BACKLOG.md:1945`.
+- ATA-X-TURNO-PAUSA — registrada sem construtor, depende da pausa do juiz. `BACKLOG.md:1957`.
+- V3-ALIMENTACAO-VAZIA — toca `dia_pago.py` e `fechamento.py`. `BACKLOG.md:2109`.
+- MESA-BOTOES-CEGOS-SEM-TRATADOR — cinco pessoas, entrada recusada. `RELATO.md:4745`.
+- [nome]-VIEW-EMPRESAS-VISIVEIS — nenhuma pessoa exposta. `RELATO.md:4742`.
+- A-TELA-PARTE-2 — depende da FOLGA-TRABALHADA-RESOLVE, conforme anexo.
+- ORDEM-CREDENCIAL — aguarda corte de ordem. `BACKLOG.md:2233`.
+- ESMERIL-SEM-DIAS-PREVISTOS — toca `fechamento.py` e `regen_exportada.py`. `BACKLOG.md:2322`.
+
+### Linhas velhas
+
+| BACKLOG | Fato registrado |
+|---:|---|
+| 2156 | PORTA-CONFERE-TRAVA-C3 recusada pela entrada em `RELATO.md:4805`. |
+| 2174 | A4-FILA-DO-OPUS recusada em `RELATO.md:4806`. |
+| 2192 | MESA-BOTOES-CEGOS recusada em `RELATO.md:4745`. |
+| 2225 | [nome]-VIEW recusada em `RELATO.md:4742`. |
+| 2247 | E4C-F5-82-FALTA pousada em `RELATO.md:11760`. |
+| 2311 | UI-PILULA-HE-CENTRAL-SALDO pousada em `RELATO.md:2657`. |
+
+DIA-FILA-HORA-DA-TENTATIVA-OFFLINE está na linha `app/docs/BACKLOG.md:1952`.
 
 ## 23/12 05:24 · sessao a1e8d9a0ce88 · - · - · origem=Ronald (tmux)
 
@@ -1493,20 +1533,4 @@ O ID da batida, o tipo de ato, o ato
 
 [truncado em 20000 de 21585 caracteres]
 
-## 23/12 05:06 · sessao dae4ad704d8f · - · - · origem=Ronald (tmux)
-
-**Q7 — saldo registrado.** Os 17 deadlocks dos anexos x5/x6 possuem assinatura `COMMIT × DELETE ponto_turnomaterializado`, ausente dos ciclos C1–C8 descritos em x1. São 16 vítimas no COMMIT, sendo 14 esperando FK de Batida e duas de Colaborador, e uma no DELETE. A atribuição individual das vítimas a raiz de cadastro permanece [nao verificado]. [nao verificado]
-
-Um par estrutural demonstrável é `recompute_turnos`, que apaga e reinsere turnos com referências FK a Batida e Colaborador, concorrendo com `anotar`, que trava Batida antes de salvar e acionar o signal do próprio recompute. A selfie é uma entrada possível dessa escrita. `app/ponto/nucleo.py:40-86`, `app/ponto/models.py:1244-1259`, `app/ponto/registro_batida.py:353-387,460-475`, `app/ponto/signals.py:19-48`, `app/api/views_core.py:751-757,807-819`. Identidade efetiva [nao verificado].
-
-- **Alertas de turno:** desfaz o recompute e o evento correspondente, avisa no stdout e segue consumindo os turnos remanescentes. Próximo tick previsto em cinco minutos, condicionado à elegibilidade do colaborador. `app/ponto/nucleo.py:61-72`, `app/ponto/management/commands/processar_alertas_turno.py:54-81`, `app/config/crons.py:397`.
-- **Avançados:** falha interrompe o comando antes do N3/N5 daquela pessoa e das seguintes. Atos anteriores podem estar gravados. Próxima execução prevista em 30 minutos, enquanto elegível para o dia de ontem. `app/ponto/management/commands/processar_alertas_avancados.py:28-100,119-205`, `app/config/crons.py:398`.
-- **Core:** o signal captura a falha do atomic de recompute. A criação da batida pelo chokepoint ocorre antes do signal, sem atomic externo demonstrado nas APIs ou configurações examinadas. Pelo caminho normal de chão, perde-se o refazer, preservando-se a marca. `app/ponto/registro_batida.py:228-237`, `app/ponto/signals.py:19-48`, `app/config/settings/saas.py:83-92`, `app/api/views_core.py:376-378,648-664`. Identidade e persistência da marca efetivamente envolvida [nao verificado]. A ocorrência core às 08:00:18 coincide com a única vítima DELETE às 11:00:18 UTC caso x7 use hora local.
-
-O x7 contabiliza 16 ocorrências/linhas. As duas do avançado podem representar a mesma exceção encadeada [nao verificado]. Os demais horários também não permitem associar todos os 17 eventos.
-
-A porta de trava de Colaborador da cópia usa `no_key=True`. O RELATO documenta a mudança em 29/11, inicialmente em cópia, e o RED anterior com `FOR UPDATE` incompatível com FK. `app/chamados/models.py:3304`, `app/docs/RELATO-ARQUIVO.md:55986,56002,57991,58056`. Encontram-se pousos posteriores da DIA em `app/docs/RELATO.md:3975,1597`, mas o Git da cópia está indisponível (`fatal: not a git repository`). A alteração responsável pelo zero posterior a 19/12 permanece [nao verificado].
-
-A ENTRADA-DE-OBRA exige alcance medido por colaboradores e dias, além da dependência do juiz em construção. Os 17 eventos não identificam 17 pessoas. Registrar o saldo, reabrindo pela medida de pelo menos dez colaboradores afetados ou dinheiro errado efetivamente exportado. `CLAUDE.md:255-274`. Nenhum arquivo alterado.
-
-_6675 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6676 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
