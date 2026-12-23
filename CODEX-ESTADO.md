@@ -1,7 +1,71 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 18:23** · publicado em **23/12/2026 18:24** (UTC-3)
+> Ultima resposta processada: **23/12/2026 18:26** · publicado em **23/12/2026 18:25** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 18:26 · sessao fd527e0269eb · ESMERIL-DA-FABRICA · verificador · origem=Code
+
+RESUMO: verde | proximo: seguir pelo PEDIDO 2 | onde: bin/suite_impacto_host.sh:67-84
+
+### 1. Cortes e leis vivas
+
+- **Moratória:** cabe na exceção concedida ao registro. `app/docs/CORTES.md:821`: “excecao a moratoria de ferramenta so para esta fatia”.
+- **Duas voltas gastas:** Ronald respondeu sabendo que “as 2 voltas acabaram” (`x_2_pergunta.txt:1`). A opção (a) autoriza a intervenção adicional específica na bateria (`x_1_aval.txt:1`).
+- **Dispensa de testes:** `CLAUDE.md:194-196` exige aval para “qualquer atalho (fallback, pular teste, SKIP_TESTS)”. O aval autoriza os 11 casos mediante dispensa escrita e prova na VM (`app/docs/LEIS.md:658`, recorte x_4).
+- O corte anterior que proíbe alterações em `suite_impacto_host.sh` e `test_suite_impacto.py` se refere à bateria host_cb1c da obra SELOS-LENTOS-CENSO-300 (`app/docs/CORTES.md:1061-1068`).
+
+### 2. Escopo literal
+
+Os dois pedidos cabem na resposta. A regra decisiva é “ESCOPO DO AVAL E' LITERAL” (`CLAUDE.md:29-30`).
+
+O selo fornecido em x_7 executa C10, C12, C14 e C15 antes da dispensa, nomeia os 11 dispensados e tem o alvo `vm` que exige barramento (`x_7_test_tentativa.sh:244-254`). O PEDIDO 2 completa a obrigação de publicidade da dispensa (`x_3_brief.md:48-56`).
+
+A obrigação recorrente da prova na VM está escrita, com a lacuna operacional descrita no item 4 (`x_3_brief.md:14`).
+
+### 3. JUIZ-FECHADA
+
+**Nenhum dos 12 itens é nomeado** no conteúdo integral do selo fornecido (`x_7_test_tentativa.sh:1-254`).
+
+O critério literal é:
+
+> `return p.startswith("bin/tests/") and any(_NOME_RE.search(t) for t in ler(p))`
+
+`bin/codex_pergunta.sh:345-350`. A comparação considera a base e a candidata (`bin/codex_pergunta.sh:406-409`). O diff fornecido altera somente a seleção dos casos (`x_5_reg3.patch`).
+
+**Codex constrói. Opus dá a leitura final com APROVA-DIFF.** O recibo é exigido também para arquivos comuns de `bin/`, conforme `.claude/skills/codex-e-agentes/SKILL.md:24-31` e `bin/disjuntor.py:2576`.
+
+### 4. Garantia dos 11 casos na VM
+
+**Conduta escrita.** O brief diz “E o que o pouso chama” (`x_3_brief.md:14`). [nao verificado]
+
+A porta examinada chama `_roda_host "$WT"` (`bin/volta_intermediaria.sh:76`). A bateria inicializa `args=()` e executa os selos, reservando o argumento especial ao censo (`bin/suite_impacto_host.sh:48-55`).
+
+**Fila:** o brief deixa em aberto quem chama `vm` em cada pouso futuro que tocar o registro, onde guarda a prova e quem confere seu rc. Uma porta que imponha essa obrigação na BASE [nao verificado]. [nao verificado]
+
+### 5. Teto
+
+Está escrito:
+
+- “APETITE: 1 volta. So o arquivo de teste.” (`x_3_brief.md:4`). [nao verificado]
+- “esta e a 2a e ultima metade da volta unica do aval; nao ha outra. Ate 6 linhas em bin/suite_impacto_host.sh.” (`x_3_brief.md:40`).
+
+Atende à exigência de teto escrito de `CLAUDE.md:277-280`. O texto integral do aval anterior ESMERIL-REGISTRO-NOVO-2312-1458 [nao verificado].
+
+### 6. Reconferência
+
+**O PEDIDO 2 fecha a divergência anterior no contrato.**
+
+O anexo x_8 confirma que a BASE captura a saída dos selos verdes, preserva apenas `resumo_censo` e imprime o resumo final (`x_8_suite_impacto_host_base.sh:54-84`).
+
+D-1 a D-5 corrigem precisamente essa perda. O RED, os controles e os mutantes cobrem a identificação do selo, a posição da linha e a preservação do diagnóstico vermelho (`x_3_brief.md:48-56`).
+
+Acrescentar `bin/suite_impacto_host.sh` e seu teste cabe no literal “a bateria roda os 4 casos e escreve que dispensou os 11” (`x_1_aval.txt:1`). Trata-se do encaixe técnico previsto em `.claude/skills/paradas-e-avais/SKILL.md:41-46`.
+
+**Fila:** “construindo: so bin/tests/test_tentativa.sh” aparece na coluna **estado** do corte, enquanto a coluna **frase (literal)** contém o aval integral (`app/docs/CORTES.md:450` e `:1565`, recorte x_4). O estado registrado ficou desatualizado diante do PEDIDO 2.
+
+**Fila:** a porta usa `$RAIZ/bin/suite_impacto_host.sh` (`bin/volta_intermediaria.sh:18`). Qual versão dessa porta será executada na prova do primeiro pouso [nao verificado].
+
+A implementação do PEDIDO 2, seu RED/GREEN, os mutantes e a prova efetiva dos 15 casos na VM [nao verificado].
 
 ## 23/12 18:23 · sessao f5237722f5a5 · IA-RESPONDE-INDISPONIVEL · verificador · origem=Code
 
@@ -998,12 +1062,4 @@ RESUMO: achado | proximo: palavra do Ronald | onde: CLAUDE.md:193
    - **A — Autorizar redução:** somente `bin/tests/test_tentativa.sh:245-249`. C10/C12/C14/C15 na bateria, os demais executados fora, com dispensa explícita na caixa. Custo: 11 casos deixam de ter cobertura recorrente pela bateria.
    - **B — Encerrar sem pouso:** preservar a cópia e as provas dos 15 casos e 12 mutantes. Custo: entregar o registro fica pendente. (x_4_fatos.txt:2-6) [nao verificado]
 
-## 23/12 16:05 · sessao 7a458ecb6b02 · - · - · origem=Ronald (tmux)
-
-A bateria exige o selo inteiro e interrompe no primeiro vermelho (`bin/suite_impacto_host.sh:20-26,54-84`). Isola `/run` (`:235-237`) e dispõe de coleta externa por comandos fixos, com montagem somente leitura e julgamento pelo selo (`:4-13,87-104,392-448`). Adicionar a coleta de tentativas exigiria alterar arquivo existente.
-
-O precedente `bin/tests/test_codex_estado_evento.sh:101-113` declara expressamente o bloco real pulado quando falta systemd. `bin/tests/test_smoke_lancadores.sh:30-48` usa mocks. O primeiro demonstra o encaixe técnico, mas a dispensa literal pelo Ronald está [nao verificado]. `CLAUDE.md:193-196,280-281` exige a palavra dele para pular teste, inclusive na redução.
-
-Minha decisão é **(c)**, pedir `!` para reduzir a bateria a C10/C12/C14/C15 (`bin/tests/test_tentativa.sh:102-149,244-250`), mantendo os 11 casos reais em ensaio fora da caixa, com indicação explícita. Custo: perde-se a prova automática desses 11 nas próximas baterias. Alternativa: encerrar, conservar cópia e provas raspadas, sem pouso nem adoção pelo orquestrador.
-
-_6880 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6881 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
