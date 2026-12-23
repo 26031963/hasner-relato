@@ -1,7 +1,564 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 06:33** · publicado em **23/12/2026 06:33** (UTC-3)
+> Ultima resposta processada: **23/12/2026 06:35** · publicado em **23/12/2026 06:34** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 06:35 · sessao 2c89bfc6f1ee · ORDEM-CADASTRO-CELULA · leitura · origem=Code
+
+RESUMO: achado | proximo: executar a medida na sombra e reconciliar os 620 historicos | onde: app/docs/RELATO-ARQUIVO.md:45711
+
+## 1. Fundamentação da medida
+
+- **Cadastro:** `POST /admin/folha/competenciapagaforadosistema/add/`, com `empresa`, `mes`, `ano`, `motivo` e `_save`. Desfazimento por `POST /admin/folha/competenciapagaforadosistema/<pk>/change/`, com `motivo` e `_save`. O admin exige permissão de inclusão ou alteração, respectivamente. A alteração somente está disponível para marca ativa. `app/config/urls.py:24`, `app/folha/admin.py:24-56`.
+- **Tenant:** `juliani`, host `juliani.hasner.com.br`. O script usa superusuário ativo e confirma banco e esquema antes das escritas. `app/config/settings/saas.py:85-115`, `bin/sombra.sh:625-627`.
+- **Migration:** `Migration.apply` com `schema_editor` é o caminho já empregado nos testes, inclusive dentro de `atomic`. A aplicação positiva do DDL sob django-tenants na sombra permanece [nao verificado]. O script confirma o roteador, a capacidade de rollback do DDL e a existência da tabela criada. `app/folha/tests/test_competencia_ja_paga.py:463-477`, `app/folha/tests/test_competencia_paga_lote2.py:134-143`.
+- **Se o DDL transacional falhar:** o caminho alternativo seria migrar previamente o tenant da sombra e depois executar a medida transacional. Isso deixaria a tabela física e, usando `migrate`, o registro da migration. A própria 0014 preserva a tabela na reversão. A recomposição completa da sombra pela porta existente resolveria esse saldo. `app/folha/migrations/0014_competenciapagaforadosistema.py:47-50`, `CLAUDE.md:159`.
+- **Cobrança:** a prévia da rota real percorre a seleção, a partição de verbos, a autorização por área e o K10, retornando antes de enviar push. A observação das chamadas à função real permite recuperar todos os PKs examinados, inclusive quando várias cobranças pertencem à mesma pessoa. `app/chamados/views_cobrar.py:69-128`.
+- **Cartório:** a execução em `apply_=False` permite observar os dias efetivamente colocados em `dias_entregues` pelo corpo original. Também permite medir o veto individual do K9 no ramo O66. `app/ponto/services/cartorio.py:1061,1113-1116,1313-1330,1426-1434`.
+
+## 2. Script
+
+```python
+import hashlib
+import json
+import logging
+
+from collections import defaultdict
+from contextlib import ExitStack
+from unittest.mock import patch
+
+from django.conf import settings
+from django.contrib.auth import get_user_model
+from django.db import connection, router, transaction
+from django.db.migrations.loader import MigrationLoader
+from django.db.models import Q
+from django.test import Client
+from django.urls import reverse
+from django.utils import timezone
+from freezegun import freeze_time
+
+from chamados.catalogo.motor import COBRANCA
+from chamados.juizes import dia_do_fato, pergunta_viva
+from chamados.models import (
+    ChamadoColaborador, DecisaoPergunta, DisputaSupervisao,
+    FollowupChamado, PerguntaDisputa,
+)
+from chamados.reconciliador import _dia_fora_do_alcance_c
+from chamados.services import cobranca_folha
+from chamados.services.painel import qs_vivos
+from chamados.services.pergunta_no_app import consulta_do_app
+from chamados.services.tarefa_do_dia import carga_da_tarefa
+from chamados.services.vigia_fio import (
+    carimbos_sem_lastro_por_dono,
+    competencia_do_dia_entregue,
+)
+from colaboradores.models import Colaborador, Empresa
+from core.models import LogAuditoria
+from escala.models import CelulaDia
+from folha.export import competencia_fechada_para_celula, hash_do_txt
+from folha.models import (
+    CompetenciaPagaForaDoSistema as Marca,
+    ExportacaoDominio, RetratoFolha,
+)
+from folha.services.competencia_paga import competencia_ja_paga
+from holerite.models import Holerite, LoteHolerite
+from ponto.janelas import janela_atual, janela_fechamento
+from ponto.management.commands.detectar_ausencias import Command as Emissor
+from ponto.management.commands.gerar_celulas import _competencias_exportadas
+from ponto.models import DiaPago, FechamentoMensal, PeriodoFechado
+from ponto.services import cartorio
+from ponto.services.fechamento import (
+    marcos_da_competencia, universo_da_competencia,
+)
+
+EMPRESAS = (2, 3, 4)
+MES, ANO = 10, 2026
+HOST = 'juliani.hasner.com.br'
+ADMIN = 'admin:folha_competenciapagaforadosistema'
+MIGRATION = ('folha', '0014_competenciapagaforadosistema')
+
+# x_1, secao 7. Valores fornecidos, sem acesso a x_6 integral.
+REFERENCIA = {
+    2: (553, 135, 749, 394, 92),
+    3: (123, 12, 183, 85, 19),
+    4: (21, 21, 33, 20, 5),
+}
+
+
+class DesfazerEnsaio(Exception):
+    pass
+
+
+def conferir_sombra():
+    assert settings.HASNER_SOMBRA
+    assert settings.BANCO_DE_ENSAIO
+    assert connection.settings_dict['HOST'] == 'sombra_db'
+    assert connection.settings_dict['NAME'] == 'sombra'
+    with connection.cursor() as cursor:
+        cursor.execute('SELECT current_database(), current_schema()')
+        assert cursor.fetchone() == ('sombra', 'juliani')
+
+
+def instalar_0014():
+    # app/folha/tests/test_competencia_ja_paga.py:463-477
+    assert connection.features.can_rollback_ddl
+    assert connection.in_atomic_block
+    assert router.allow_migrate(
+        connection.alias, 'folha', model_name=Marca._meta.model_name
+    )
+    tabela = Marca._meta.db_table
+    assert tabela not in connection.introspection.table_names()
+
+    loader = MigrationLoader(connection)
+    assert MIGRATION not in loader.applied_migrations
+    assert (
+        'folha', '0013_retrato_lavrado_em_help_text_e3r3'
+    ) in loader.applied_migrations
+
+    migracao = loader.get_migration(*MIGRATION)
+    anterior = loader.project_state([MIGRATION], at_end=False)
+    with connection.schema_editor() as editor:
+        migracao.apply(anterior.clone(), editor)
+
+    assert tabela in connection.introspection.table_names()
+    assert Marca.objects.count() == 0
+
+
+def hash_linhas(qs):
+    digest = hashlib.sha256()
+    n = 0
+    for linha in qs.order_by('pk').values().iterator(chunk_size=500):
+        digest.update(json.dumps(
+            linha, sort_keys=True, ensure_ascii=True,
+            default=str, separators=(',', ':'),
+        ).encode('utf-8'))
+        digest.update(b'\n')
+        n += 1
+    return n, digest.hexdigest()
+
+
+def foto_gravado():
+    foto = {}
+    for mes in (9, 10):
+        for modelo in (
+            FechamentoMensal, DiaPago, PeriodoFechado,
+            ExportacaoDominio, RetratoFolha,
+        ):
+            foto[f'{mes:02d}_{modelo.__name__}'] = hash_linhas(
+                modelo.objects.filter(mes=mes, ano=ANO)
+            )
+
+        for modelo in (Holerite, LoteHolerite):
+            foto[f'{mes:02d}_{modelo.__name__}'] = hash_linhas(
+                modelo.objects.filter(
+                    competencia_mes=mes, competencia_ano=ANO
+                )
+            )
+
+        # app/ponto/janelas.py:46-74
+        filtro = Q(pk__in=[])
+        for emp in Empresa.objects.all():
+            ini, fim = janela_fechamento(mes, ANO, emp)
+            filtro |= Q(
+                colaborador__empresa_id=emp.pk,
+                data__range=(ini, fim),
+            )
+        foto[f'{mes:02d}_CelulaDia'] = hash_linhas(
+            CelulaDia.objects.filter(filtro)
+        )
+
+        # app/folha/export.py:570-581
+        txts = tuple(
+            (pk, hash_gravado, hash_do_txt(conteudo))
+            for pk, hash_gravado, conteudo in
+            ExportacaoDominio.objects.filter(mes=mes, ano=ANO)
+            .order_by('pk')
+            .values_list('pk', 'hash_sha256', 'conteudo')
+        )
+        foto[f'{mes:02d}_TXT'] = (len(txts), txts)
+
+    # Superconjunto integral, inclusive legados sem data determinavel.
+    for modelo in (
+        CelulaDia, ChamadoColaborador, FollowupChamado,
+        DisputaSupervisao, PerguntaDisputa, DecisaoPergunta,
+    ):
+        foto[f'integral_{modelo.__name__}'] = hash_linhas(
+            modelo.objects.all()
+        )
+    return foto
+
+
+def competencia(dia, emp):
+    if dia is None:
+        return None
+    fim = janela_atual(dia, emp)[1]
+    return fim.year, fim.month
+
+
+def medir_cobranca(cliente, emp, vivos, m):
+    # app/chamados/services/cobranca_folha.py:29-82
+    comps = {
+        ch.pk: competencia(cobranca_folha.dia_do_chamado(ch), emp)
+        for ch in vivos
+    }
+    pessoas = {ch.pk: ch.colaborador_id for ch in vivos}
+
+    m['vivos10'] = {
+        pk for pk, comp in comps.items() if comp == (ANO, MES)
+    }
+    m['vivos10_dia_do_fato'] = {
+        ch.pk for ch in vivos
+        if competencia(dia_do_fato(ch), emp) == (ANO, MES)
+    }
+    m['status_COBRANCA10'] = {
+        ch.pk for ch in vivos
+        if ch.pk in m['vivos10'] and ch.status_local in COBRANCA
+    }
+    m['vivos_sem_data'] = {
+        pk for pk, comp in comps.items() if comp is None
+    }
+    m['vivos_anteriores09'] = {
+        pk for pk, comp in comps.items()
+        if comp is not None and comp < (ANO, 9)
+    }
+
+    examinados = {}
+    regra_real = cobranca_folha.muda_a_folha
+
+    def observar(ch, *args, **kwargs):
+        resposta = regra_real(ch, *args, **kwargs)
+        examinados[ch.pk] = resposta
+        return resposta
+
+    # A regra continua sendo executada pelo leitor da rota real.
+    # app/chamados/views_cobrar.py:76-128
+    with patch.object(cobranca_folha, 'muda_a_folha', new=observar):
+        resposta = cliente.post(
+            reverse('chamados:cobrar_massa'),
+            {'empresa': str(emp.pk), 'previa': '1'},
+            secure=True,
+        )
+
+    assert resposta.status_code == 200
+    previa = resposta.json()
+    assert previa['ok'] and previa['previa']
+    assert len(examinados) == previa['chamados']
+
+    recusas = {
+        e['pk']: (e['motivo'], e['destino'])
+        for e in previa['excluidos']
+    }
+    efetivos = {pk for pk, permite in examinados.items() if permite}
+
+    assert set(examinados) - efetivos == set(recusas)
+    assert len({pessoas[pk] for pk in efetivos}) == previa['colabs']
+
+    m['verbo_cobrar10'] = set(examinados) & m['vivos10']
+    m['em_cobranca10'] = efetivos & m['vivos10']
+    m['pessoas_cobradas10'] = {
+        pessoas[pk] for pk in m['em_cobranca10']
+    }
+    m['em_cobranca_anteriores09'] = (
+        efetivos & m['vivos_anteriores09']
+    )
+
+    for motivo, destino in (
+        ('exportada', 'DP'),
+        ('paga_fora', 'DP'),
+        ('sem_data', 'triagem de data'),
+    ):
+        ids = {
+            pk for pk, causa in recusas.items()
+            if causa == (motivo, destino)
+        }
+        assert len(ids) == previa[f'fora_da_folha_{motivo}']
+        m[f'excluidos_{motivo}_empresa'] = ids
+        if motivo != 'sem_data':
+            m[f'excluidos_{motivo}10'] = ids & m['vivos10']
+
+    m['previa_pessoas_empresa'] = previa['colabs']
+    m['previa_ja_cobrados_empresa'] = previa['ja_cobrados']
+    m['previa_sem_app_empresa'] = previa['sem_app']
+    m['previa_a_enviar_empresa'] = previa['a_enviar']
+    return pessoas, recusas
+
+
+def medir_perguntas(emp, ini, fim, agora, vivos, m):
+    # app/chamados/juizes.py:936-970
+    perguntas = list(
+        PerguntaDisputa.objects.filter(
+            disputa__colaborador__empresa_id=emp.pk,
+            data_evento__range=(ini, fim),
+        ).select_related(
+            'disputa__colaborador__empresa',
+            'celula', 'chamado_destino', 'disputa__chamado',
+        ).prefetch_related('decisoes')
+    )
+    pessoas = {p.pk: p.disputa.colaborador_id for p in perguntas}
+    m['perguntas_vivas10'] = set()
+    m['perguntas_alcance_cobranca10'] = set()
+    m['perguntas_fora_alcance10'] = set()
+
+    for p in perguntas:
+        if pergunta_viva(p, agora=agora):
+            m['perguntas_vivas10'].add(p.pk)
+            # app/chamados/reconciliador.py:915-948
+            fora = _dia_fora_do_alcance_c(
+                p, p.disputa.colaborador, p.data_evento
+            )
+            chave = (
+                'perguntas_fora_alcance10' if fora
+                else 'perguntas_alcance_cobranca10'
+            )
+            m[chave].add(p.pk)
+
+    # Portao real da espinha, no pos-estado resolvido.
+    # app/chamados/models.py:381-424
+    m['perguntas_seguram_fecho10'] = {
+        p.pk
+        for ch in vivos
+        for p in ch._vivas_entre(
+            'resolvido', ch._ancoradas(agora=agora), agora=agora
+        )
+        if p.pk in pessoas
+    }
+
+    # A tarefa e a pendencia do app sao leitores distintos.
+    # app/chamados/services/pergunta_no_app.py:73-89,116-128
+    # app/chamados/services/tarefa_do_dia.py:285-298,725-754
+    colabs = list(
+        Colaborador.objects.filter(pk__in=set(pessoas.values()))
+        .select_related('empresa')
+    )
+    m['perguntas_pendentes_app10'] = set()
+    m['perguntas_tarefa_responder10'] = set()
+    m['perguntas_tarefa_admin10'] = set()
+
+    if colabs:
+        carga = carga_da_tarefa(colabs, ini, fim, agora)
+        por_id = {c.pk: c for c in colabs}
+
+        for c in colabs:
+            m['perguntas_pendentes_app10'].update(
+                p.pk for p in consulta_do_app(c, agora=agora)['pendentes']
+                if p.pk in pessoas
+            )
+
+        pares = {
+            (p.disputa.colaborador_id, p.data_evento)
+            for p in perguntas
+        }
+        for cid, dia in sorted(pares):
+            tarefa = carga.tarefa(por_id[cid], dia)
+            for instancia in tarefa['instancias']:
+                pk = instancia['pergunta_id']
+                if pk not in pessoas:
+                    continue
+                for acao in instancia['acoes']:
+                    if acao['de'] == 'admin':
+                        m['perguntas_tarefa_admin10'].add(pk)
+                    if (
+                        acao['de'] == 'colaborador'
+                        and acao['acao'] == 'responder'
+                    ):
+                        m['perguntas_tarefa_responder10'].add(pk)
+
+    # Leitor do passivo DP com a fonte do pagamento.
+    # app/chamados/services/vigia_fio.py:805-845
+    for motivo, ids in carimbos_sem_lastro_por_dono(
+        [emp.pk], por_fonte=True
+    ).items():
+        m[f'carimbos_{motivo}_empresa'] = set(ids)
+
+    return pessoas
+
+
+def medir_cartorio(emp, ini, fim, agora, m):
+    hoje = timezone.localdate(agora)
+    celulas10 = CelulaDia.objects.filter(
+        colaborador__empresa_id=emp.pk,
+        data__range=(ini, fim), data__lt=hoje,
+    )
+    pares = set(celulas10.values_list('colaborador_id', 'data'))
+    memo = {}
+
+    m['dias_celula10'] = pares
+    m['dias_competencia_entregue10'] = {
+        (cid, dia) for cid, dia in pares
+        if competencia_do_dia_entregue(dia, emp, memo=memo)
+    }
+    m['dias_cartorio_entregues10'] = set()
+    m['dias_cartorio_veto_O6610'] = set()
+
+    # Observar os conjuntos preenchidos pelo proprio cartorio.
+    # app/ponto/services/cartorio.py:1313-1330,1426-1434
+    corpo_real = cartorio._julgar_colab_corpo
+
+    def observar_corpo(c, cels, **kwargs):
+        retorno = corpo_real(c, cels, **kwargs)
+        m['dias_cartorio_entregues10'].update(
+            (c.pk, dia) for dia in kwargs['dias_entregues']
+            if ini <= dia <= fim
+        )
+        dias_ato = kwargs['out'].get('_dias_do_ato', {})
+        m['dias_cartorio_veto_O6610'].update(
+            (c.pk, dia)
+            for dia in dias_ato.get(
+                'lavras_o66_bloqueadas_competencia_fechada', set()
+            )
+            if ini <= dia <= fim
+        )
+        return retorno
+
+    # Mesma entrada do command: todas as celulas passadas da pessoa.
+    # app/ponto/management/commands/processar_cartorio.py:40-71
+    with patch.object(
+        cartorio, '_julgar_colab_corpo', new=observar_corpo
+    ):
+        for cid in sorted({cid for cid, _ in pares}):
+            c = Colaborador.objects.select_related('empresa').get(pk=cid)
+            cels = list(CelulaDia.objects.filter(
+                colaborador=c, data__lt=hoje
+            ).order_by('data'))
+            cartorio.julgar_colab(
+                c, cels, hoje=hoje, agora=agora,
+                apply_=False, emissor=Emissor(),
+                out=cartorio.contadores(), reler_lote=True,
+            )
+
+
+def medir(cliente, agora):
+    resultado = {}
+    for eid in EMPRESAS:
+        emp = Empresa.objects.get(pk=eid)
+        ini, fim = janela_fechamento(MES, ANO, emp)
+        m = {}
+
+        # Universo real do escritor e das telas de fechamento.
+        # app/ponto/services/fechamento.py:511-572
+        universo = set(universo_da_competencia(
+            MES, ANO, eid
+        ).values_list('pk', flat=True))
+        m['universo'] = universo
+
+        fontes = {
+            cid: tuple(competencia_fechada_para_celula(
+                eid, MES, ANO, colaborador_id=cid, fontes=True
+            ))
+            for cid in sorted(universo)
+        }
+        m['K9_abertas'] = {
+            cid for cid, f in fontes.items() if not f
+        }
+        for fonte in ('holerite', 'exportacao', 'paga_fora_do_sistema'):
+            m[f'K9_{fonte}'] = {
+                cid for cid, f in fontes.items() if fonte in f
+            }
+
+        # Consumidor real da guarda de regeneracao.
+        # app/ponto/management/commands/gerar_celulas.py:135-191
+        m['K9_protegidos_gerador'] = {
+            cid for cid in universo
+            if (ini, fim, MES, ANO) in _competencias_exportadas(eid, cid)
+        }
+
+        paga = competencia_ja_paga(eid, MES, ANO)
+        m['K10_colaboradores_alcancados'] = (
+            set(universo) if paga else set()
+        )
+        marco = marcos_da_competencia(eid, MES, ANO)
+        for chave in ('paga', 'exportada', 'holerite_publicado'):
+            m[f'marco_{chave}'] = int(marco[chave])
+
+        vivos = list(qs_vivos(f_empresa=str(eid)))
+        ch_pessoas, recusas = medir_cobranca(cliente, emp, vivos, m)
+        p_pessoas = medir_perguntas(emp, ini, fim, agora, vivos, m)
+        medir_cartorio(emp, ini, fim, agora, m)
+
+        resultado[eid] = (m, fontes, ch_pessoas, p_pessoas, recusas)
+
+    conferir_sombra()
+    return resultado
+
+
+def conferir_trilha(marca, acao, ator, antes, depois):
+    evento = LogAuditoria.objects.get(
+        modelo='CompetenciaPagaForaDoSistema',
+        objeto_id=marca.pk,
+        acao=acao,
+    )
+    assert evento.usuario_id == ator.pk
+    assert evento.valor_antes['ativo'] is antes
+    assert evento.valor_depois['ativo'] is depois
+
+
+def cadastrar(cliente, ator):
+    marcas = {}
+    for eid in EMPRESAS:
+        resposta = cliente.post(
+            reverse(f'{ADMIN}_add'),
+            {
+                'empresa': eid, 'mes': MES, 'ano': ANO,
+                'motivo': 'Ensaio CORTE-LU2-06-PAGA',
+                '_save': '1',
+            },
+            secure=True,
+        )
+        assert resposta.status_code == 302
+        conferir_sombra()
+
+        marca = Marca.objects.get(
+            empresa_id=eid, mes=MES, ano=ANO, ativo=True
+        )
+        assert marca.marcado_por_id == ator.pk
+        conferir_trilha(
+            marca, 'marcar_competencia_paga', ator, False, True
+        )
+        marcas[eid] = marca.pk
+
+    assert Marca.objects.filter(ativo=True).count() == 3
+    return marcas
+
+
+def desfazer_pela_tela(cliente, ator, marcas):
+    for eid, pk in marcas.items():
+        resposta = cliente.post(
+            reverse(f'{ADMIN}_change', args=[pk]),
+            {'motivo': 'Desfazimento do ensaio', '_save': '1'},
+            secure=True,
+        )
+        assert resposta.status_code == 302
+        conferir_sombra()
+        marca = Marca.objects.get(pk=pk)
+        assert not marca.ativo
+        assert marca.desfeito_por_id == ator.pk
+        conferir_trilha(
+            marca, 'desfazer_competencia_paga', ator, True, False
+        )
+
+    assert Marca.objects.count() == 3
+    assert Marca.objects.filter(ativo=True).count() == 0
+
+
+def quantidade(valor):
+    return len(valor) if isinstance(valor, set) else int(valor)
+
+
+def mostrar_colabs(rotulo, ids):
+    print(rotulo, len(ids), ' '.join(
+        f'col{cid:03d}' for cid in sorted(ids)
+    ))
+
+
+def apresentar(fases, hashes):
+    for eid in EMPRESAS:
+        a, af, ac, ap, _ = fases[0][eid]
+        d, df, dc, dp, recusas = fases[1][eid]
+        r, rf, rc, rp, _ = fases[2][eid]
+
+        
+
+[truncado em 20000 de 30275 caracteres]
 
 ## 23/12 06:33 · sessao 556e82ee8b30 · ORDEM-CADASTRO-CELULA · construtor · origem=Code
 
@@ -1201,129 +1758,4 @@ Exclusões e proposta de sonda encaminhadas ao agente principal.
 - `app/docs/BACKLOG.md:869` — UI-EDITOR-CAL-REPETIR-CONFIRMA ainda FILA, fechada com pouso e38d3001c.
 - `app/docs/BACKLOG.md:1077` — V-FASE-AS-OF-UNIVERSO ainda aberta, consulta atual contempla qualquer vínculo 12x36 histórico. `app/ponto/management/commands/censo_fase_12x36.py:109–115`. Pouso [nao verificado].
 
-## 23/12 05:22 · sessao db38c027abae · BUG-ORFAO-COM-PAR · sonda · origem=Code
-
-RESUMO: achado | proximo: construtor | onde: app/ponto/utils_turno_orfao.py:20-31
-
-## 1. Completude e comparabilidade
-
-**Sonda completa e comparável em agregado**, conforme os dois envelopes fornecidos.
-
-| Cobertura | 20/12 | 23/12 |
-|---|---:|---:|
-| Colaboradores consultados | 770 | 773 |
-| Colaboradores com geometria | 496 | 492 |
-| Perguntas consultadas | 35.314 | 35.994 |
-| Perguntas vivas medidas | 7.918 | 8.100 |
-| Erros | 0 | 0 |
-| Interrupções | 0 | 0 |
-
-A definição de vitalidade e a porta da geometria continuam disponíveis na cópia. `app/chamados/juizes.py:936-977`, `app/ponto/turnos.py:1864-1882`.
-
-A execução independente da sonda, a identidade individual dos universos e o motivo de 281 colaboradores consultados ficarem sem geometria estão [nao verificado].
-
-## 2. Impacto
-
-| Medida | 20/12 | 23/12 | Variação |
-|---|---:|---:|---:|
-| Perguntas indevidas comprovadas | 59 | **64** | +5 |
-| Pessoas | 31 | **33** | +2 |
-| Colaborador-dias | 59 | **64** | +5 |
-| Datas distintas | 43 | **45** | +2 |
-
-Fonte: envelopes fornecidos, com a medida anterior registrada em `app/docs/BACKLOG.md:3483`. Execução independente [nao verificado].
-
-**Quantas nasceram depois de 20/12?** [nao verificado]. A janela móvel de 14 dias contém hoje 20 comprovadas, contra 17 anteriormente. A diferença de três entre essas janelas não permite determinar os nascimentos desde 20/12. O nascimento individual é registrado pela auditoria. `app/chamados/models.py:3685-3699`.
-
-Das 20 nascidas nos últimos 14 dias:
-
-- 2 possuem saída registrada antes do nascimento.
-- 6 possuem saída registrada depois do nascimento.
-- 12 têm cronologia indeterminada.
-
-Ordem efetiva dos commits e geometria histórica no nascimento [nao verificado]. `app/ponto/models.py:84`, `app/chamados/models.py:3693-3699`.
-
-**Distribuição por competência**, conforme envelope e definição do K6 em `app/folha/export.py:670-708`.
-
-| Empresa | Competência | Pessoas | Dias | Minutos brutos | Entregue |
-|---|---|---:|---:|---:|---|
-| 2 | 09/26 | 14 | 24 | 6.136,43 | Sim |
-| 2 | 10/26 | 5 | 5 | 1.144,56 | Não |
-| 2 | 11/26 | 2 | 2 | 891,31 | Não |
-| 2 | 12/26 | 11 | 21 | 10.857,15 | Não |
-| 2 | 01/27 | 2 | 2 | 1.383,74 | Não |
-| 3 | 10/26 | 2 | 4 | 1.266,60 | Não |
-| 3 | 11/26 | 3 | 3 | 557,59 | Não |
-| 3 | 12/26 | 1 | 1 | 779,46 | Não |
-| 3 | 01/27 | 2 | 2 | 1.565,07 | Não |
-
-Total de 24.581,91 minutos brutos dos pares. Dinheiro errado exportado [nao verificado].
-
-## 3. Trava da DIA
-
-**O emissor está livre para a construção preventiva na origem**, pela leitura literal da ENTRADA-DE-OBRA (4). `CLAUDE.md:274-278`.
-
-- A entrada histórica necessária já está disponível em `turnos_do_colab`. O detector ainda alimenta diretamente o pareador, sem aquela carga histórica. `app/ponto/turnos.py:1864-1882`, `app/ponto/utils_turno_orfao.py:20-31`.
-- A, B, C e D tratam do motor, fechamento e atribuição de períodos. E e G tratam da guarda e do piso de adesão. São causas distintas da alimentação do detector. `app/docs/CORTES.md:1216-1221`.
-- H merece atenção específica. Seus dois sítios pertencem a `_orfao_resolvido_cross_meianoite`, chamado pela guarda de elegibilidade de chamados órfãos. A emissão direta passa por `gerar_perguntas_disputa`. A prevenção pode consumir o juiz histórico existente, independentemente da solução de H. `app/ponto/tests/test_contract_no_batida_date.py:172-174`, `app/chamados/services/disputa_emissao.py:769-774,785-815,878-886`.
-- H está parada por decisão do Ronald, e seu arquivo foi liberado para outra obra. `app/docs/RELATO.md:1348-1350`.
-- A fatia estrutural do DESLIGADO pousou em 18/12. A emissão já consulta o desligamento sob trava. `app/docs/RELATO.md:14658`, `app/chamados/services/disputa_emissao.py:704-715`.
-
-O caminho histórico exato que emitiu a pergunta 52340 está [nao verificado].
-
-## 4. Decisão
-
-**DECIDIDO PELA LEI ENTRADA-DE-OBRA: obra independente BUG-ORFAO-COM-PAR, com recorte preventivo na origem | contestavel.** `CLAUDE.md:260-284`.
-
-- **(1) Já faz?** Parcialmente. Das 64 comprovadas, somente uma recebe `encerra` pela porta medida. Sobram 63 sem esse veredito. `app/chamados/reconciliador.py:1372-1418`.
-- **(2) Quanto afeta?** 33 pessoas e 64 colaborador-dias, acima do limiar de dez. `CLAUDE.md:263-270`.
-- **(3) Cabe na saída existente?** As portas existentes servem à reconciliação, mas a prevenção ainda exige corrigir a origem da emissão. `app/chamados/reconciliador.py:1848-1880`, `app/ponto/utils_turno_orfao.py:20-31`.
-- **(5) Apetite:** uma construção e uma volta de verificador. `CLAUDE.md:279-284`.
-
-## 5. Brief ao construtor
-
-**Padrão:** juiz único. `app/docs/BACKLOG.md:3483`, `app/docs/LEIS.md:60,146`.
-
-**leitores:**
-
-- Geometria histórica e instante de corte. `app/ponto/turnos.py:1864-1882`.
-- Detector e triagem web. `app/ponto/utils_turno_orfao.py:20-42`, `app/chamados/detector_anomalias.py:29-53`, `app/ponto/services/triagem_batida.py:129-204`.
-- C6, identidade C8 e K6. `app/chamados/juizes.py:936-977,2457-2465`, `app/folha/export.py:670-708`.
-
-**escritores:**
-
-- Emissão e repasse das entradas pendentes. `app/chamados/services/disputa_emissao.py:261-303,704-779`.
-- Porta única de nascimento. `app/chamados/models.py:3424-3441`.
-- Reconciliação por batida e evento. `app/ponto/signals.py:245-257`, `app/chamados/signals.py:272-295`, `app/chamados/reconciliador.py:1773-1798,1848-1880`.
-
-**decisoes:**
-
-1. Consumir a geometria histórica e conferir a entrada particular sob a trava existente, usando o envelope do ato de emissão. `app/ponto/turnos.py:1864-1882`, `app/chamados/services/disputa_emissao.py:310-325,704-715`.
-2. Provar reavaliação após o último commit da corrida entre batida e emissão. A consulta anterior à trava pode retornar antes que a pergunta concorrente esteja visível. `app/chamados/reconciliador.py:725-738`.
-3. Reutilizar as portas de reconciliação. A suficiência delas para perguntas sem célula e sem destino está [nao verificado].
-
-**perguntas de lei:** zero identificadas para esse recorte. `app/docs/LEIS.md:59-60,76,102,119,156`.
-
-**leis lidas:** L-001, L-002, L-025, L-073, L-085, L-099, L-110, L-113, L-123, L-130 e L-133. `app/docs/LEIS.md:59-60,76,102,119,124,138,146,153,156,160`.
-
-**REDs — resposta pela regra antes do código**
-
-| Caso | Resultado exigido | Fundamento |
-|---|---|---|
-| 52340: entrada 31/10 19h, saída 01/11 07h | Zero pergunta pela entrada fechada | BACKLOG.md:3483 |
-| Par fechado e outra entrada realmente aberta | Cobrança legítima preservada | LEIS.md:156 |
-| Saída do intervalo e jornada ainda aberta | Cobrança conforme o prazo real | LEIS.md:102 |
-| Emissão e saída concorrentes, ambas as ordens de commit, com e sem célula | Zero cobrança indevida viva após reavaliação | app/chamados/reconciliador.py:725-738,1773-1798 |
-| Resposta humana existente, repetição do evento e competência entregue | Respeito à resposta, idempotência e proteção do gravado | app/chamados/reconciliador.py:1372-1418, CLAUDE.md:163-172 |
-
-**Controles e mutantes**
-
-- Controles de orfandade verdadeira, limites de 14h/96h, batida retratada e disponibilidade da batida de chão. `app/ponto/services/triagem_batida.py:17-30`, `app/docs/LEIS.md:76`, `CLAUDE.md:124`.
-- Mutantes que restauram o pareamento cru, confundem entradas do mesmo dia, aceitam contexto desatualizado ou retiram a reavaliação de cada uma das duas ordens de commit. `app/ponto/utils_turno_orfao.py:20-31`, `app/chamados/services/disputa_emissao.py:261-303`, `app/chamados/reconciliador.py:725-738`.
-- Tetos de consultas existentes, controle verde, RED por asserção, mutantes mortos e suíte inteira. `app/ponto/tests/test_selo_chokepoint_escrita.py:110`, `app/docs/LEIS.md:149`.
-
-**Arquivos candidatos:** `app/ponto/utils_turno_orfao.py`, `app/chamados/detector_anomalias.py`, `app/ponto/services/triagem_batida.py`, `app/chamados/services/disputa_emissao.py`, os gatilhos e reconciliador acima, com testes em `app/chamados/tests/test_emissao_reata_orfa.py:109`. Diff exato necessário [nao verificado].
-
-**Teto: 1 construção + 1 volta de verificador.** Bloqueio confirmado ao esgotar o teto encerra a volta pelo rito da ENTRADA-DE-OBRA (5). `CLAUDE.md:279-284`.
-
-_6692 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6693 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
