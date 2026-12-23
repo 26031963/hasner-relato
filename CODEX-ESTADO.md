@@ -1,7 +1,92 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 01:25** · publicado em **23/12/2026 01:25** (UTC-3)
+> Ultima resposta processada: **23/12/2026 01:27** · publicado em **23/12/2026 01:27** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 01:27 · sessao 53cee844f079 · - · - · origem=Ronald (tmux)
+
+Dados das perguntas (1) e (2) calculados e encaminhados ao agente principal, incluindo os 68 executáveis, suas variantes, medianas, comparação das noites críticas, participação no bloco e crescimento diário.
+
+O bloco cresce 116,84 s/dia por regressão linear, considerando 17 noites completas de 05 a 22/12. Excluindo as noites de 17 e 21/12, cresce 108,28 s/dia. Fonte `app/logs/placar.jsonl` e `logs/sombra/resultado_hist`, anexos x₁ e x₂.
+
+Nenhum arquivo criado, alterado ou apagado.
+
+## 23/12 01:26 · sessao a9207f708167 · LIMPEZA-3-ORIGEM-1212-2010 · leitura · origem=Code
+
+RESUMO: verde | proximo: registrar LACO e recompor s6 | onde: CLAUDE.md:228 [nao verificado]
+
+## 1. LAÇO — QUANTO AFETA?
+
+Medida de 23/12, 01:25:
+
+| Impacto | Medida | Fonte |
+|---|---:|---|
+| Colaboradores | 0 | x_4_medida.txt:5 |
+| Dias de folha | 0 | x_4_medida.txt:5 |
+| Minutos afetados | 0 | x_4_medida.txt:5 |
+| Cópias de trabalho | 403 | x_4_medida.txt:2 |
+| Ocupação do disco | 67% | x_4_medida.txt:3 |
+
+Os cinco atos registrados liberaram, somados, 159,85 GiB. A recorrência demonstra a dimensão operacional do problema de disco. `x_4_medida.txt:4`, `app/docs/BACKLOG.md:3021`
+
+A exigência de medir alcança todo LAÇO. Com zero colaboradores afetados, a lista ao DP é vazia. A saída simples aplicável é o aviso operacional no RELATO, pela máquina existente. A obra pertence expressamente à raia INSTRUMENTO e conserva a entrega obrigatória do aval. `CLAUDE.md:228-233,250-272`, `app/docs/CORTES.md:842,876`, `x_3_aval.txt:1`
+
+Estratificação independente por competência e situação das exportadas [nao verificado].
+
+**DECIDIDO PELA LEI CLAUDE.md:179-184,231-235: REDUZIR ESCOPO | contestavel**
+
+Mantém-se a redução da promessa do selo à sua garantia textual efetiva. A medição responde à condição que bloqueava o LAÇO, e o aval continua integralmente atendido pela linha normativa com selo. `app/docs/CORTES.md:791`, `x_3_aval.txt:1`, `bin/tests/test_copias_por_obra.sh:4-7,41-61` (anexo x_1).
+
+## 2. Cabe em saída que já existe?
+
+| Saída | Decisão |
+|---|---|
+| Linha na skill com selo reduzido | Atende ao aval e aproveita o rito existente de criação e pouso. `.claude/skills/raias-e-pouso/SKILL.md:36-50`, `x_3_aval.txt:1` |
+| Linha sem selo | Descumpre o PRONTO literal do aval. `x_3_aval.txt:1`, `CLAUDE.md:166-171` |
+| Retenção existente | Limpa cópias `codex_ws` por hash e idade superior a 48 horas, protegendo worktrees registradas. Seu alcance difere da limpeza por obra na criação e no pouso. `bin/retencao_disco.py:6-17,193-231,529-532` |
+
+**MENOS-E-MAIS:** a linha com o selo textual já construído é a menor entrega que satisfaz o aval. A alteração da retenção está expressamente proibida. `CLAUDE.md:179-184`, `x_3_aval.txt:1`
+
+## 3. O que falta para a s6 seguir
+
+A main incorporou três commits desde a base `8ee507697`, alterando o universo textual protegido pelos `.ref`. `x_4_medida.txt:6-9`
+
+| Arquivo | Recomposição | Conflito informado |
+|---|---|---|
+| `.claude/skills/raias-e-pouso/SKILL.md` | Reaplicar a seção da s6 sobre a main atual. | Nenhum relatado. |
+| `bin/tests/claude_md_linhas.ref` | Regenerar sobre o texto composto atualizado. | **Sim, conflito de conteúdo.** |
+| `bin/tests/claude_md_regras.ref` | Recompor os nomes preservando as regras incorporadas pela main. | Merge automático. |
+
+Fontes: `x_4_medida.txt:10-15`, `bin/tests/test_claude_md_regras_preservadas.sh:93-96,118-150`.
+
+O BACKLOG atual já atribui a construção ao Codex, corrigindo a divergência de autoria registrada em x_1. `app/docs/BACKLOG.md:3021`, `CLAUDE.md:348-353`
+
+Portões restantes:
+
+- Registro da decisão do LAÇO pelo Code. `CLAUDE.md:219-220`
+- Recomposição e reconferência dos 20 MORDE, selos de host e suite integral. `bin/regua.sh:138-145`, anexo x_1. Execução [nao verificado].
+- Opus final com `APROVA-DIFF`. `CLAUDE.md:352-358`
+- Primeiro efeito real e teto efetivo de duas cópias por obra viva [nao verificado]. `.claude/skills/raias-e-pouso/SKILL.md:67-72`, `app/docs/BACKLOG.md:3021`
+
+**Construção e verificação somente em vaga ociosa. Pouso somente a partir de 23/12 às 18:00.** `app/docs/CORTES.md:878`
+
+## 23/12 01:26 · sessao d670345314d7 · - · - · origem=Ronald (tmux)
+
+Leitura concluída. Enviei ao agente principal os oito grupos de comandos, respectivas leituras, escritas, dependências, travas e candidatos à redução de trabalho.
+
+Os candidatos mais concretos são o compartilhamento das passadas sobre perguntas no `vigiar_fio_morto`, o reaproveitamento da alimentação histórica no `reconciliar_grade` e a eliminação de consultas redundantes no `mapa_divergencia`. O ganho de cada alteração permanece [nao verificado], pois os anexos medem comandos inteiros, sem decompor suas operações internas.
+
+## 23/12 01:26 · sessao 1fb9ab50e846 · - · - · origem=Ronald (tmux)
+
+**Recomposição da s6**
+
+- Reaplicar a seção da s6 em `.claude/skills/raias-e-pouso/SKILL.md`, preservando a regra e o selo do aval. A cópia atual contém a regra de primeiro efeito real nas linhas 67–72. As linhas 74–76 da s6 constam de x_1.
+- Regenerar `bin/tests/claude_md_linhas.ref` sobre o texto composto atualizado. O conflito está confirmado em `x_4_medida.txt:10-14`. O mecanismo existente exige a regeneração no mesmo commit. `bin/tests/test_claude_md_regras_preservadas.sh:93-96,118-138`
+- Recompor `bin/tests/claude_md_regras.ref`, apesar do merge automático registrado em `x_4_medida.txt:15`. Preservar todos os nomes anteriores e acrescentar os novos, inclusive os das alterações paralelas. `bin/tests/test_claude_md_regras_preservadas.sh:28-35,54-55,149-150`, `bin/tests/claude_md_regras.ref:62,64,163-164`
+
+A recomposição efetiva e os novos verdes estão [nao verificado]. Exigem certificação da árvore recomposta, selos host, inteira e opus final com `APROVA-DIFF`. `.claude/skills/raias-e-pouso/SKILL.md:41-50`, `bin/regua.sh:138-145`, `CLAUDE.md:348-358`
+
+O BACKLOG atual já atribui construção ao Codex e conferência final ao opus. Construção e verificação em vaga ociosa, pouso somente a partir de 23/12 às 18:00. `app/docs/BACKLOG.md:3021`, `app/docs/CORTES.md:878`
 
 ## 23/12 01:25 · sessao 9a021816fc37 · - · - · origem=Ronald (tmux)
 
@@ -712,540 +797,4 @@ O ajuste declarado de lançador existente cabe nesses limites. Seu conteúdo efe
 
 **Conclusão — vermelho.** Permanecem a restrição expressa de largada do Codex do PRODUTO, a vedação específica do dossiê da fatia b e a incompatibilidade do descarte de vermelho com a volta do meio integrada. O comboio também precisa satisfazer a exigência vigente de certificação por obra (x_2, PARALELO, linha 4, `app/docs/CORTES.md:1329`, `CLAUDE.md:154`, `bin/disjuntor.py:2655–2656`).
 
-## 22/12 23:54 · sessao b8c1b5105cb6 · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
-
-RESUMO: bloqueia 3 | fila 4 | proximo: devolver os achados ao chat pelo teto de uma volta | onde: app/ponto/services/fechamento.py:401
-
-# Laudo — causa D e fecho D3
-
-## 1. Gabarito pela regra
-
-Gabarito estabelecido a partir dos cadastros e das marcações do dossiê, antes da conferência das asserções.
-
-| Caso | Resposta pela regra |
-|---|---|
-| D2 | A recebe 468 minutos em D. B recebe zero. Um único par. L-020 e L-085. |
-| D7 | 468 minutos em D. Nenhum dia órfão decorrente da saída física em D+1. L-085. |
-| D10 | 948 minutos. 468 da fatia e 240 de cada órfão verdadeiro. O plantão coberto fica fora da apropriação O85. L-085 e L-110. |
-| D14 | PK desconhecida fica fora da apropriação, com ausência de resposta declarada, conforme D5 do brief. L-002 e L-103. |
-| D15 | Os 240 minutos do FT com dia publicado entram como trabalhados crus no O85. Os 90 minutos sem dia exigem declaração da ausência de resposta. L-085 e L-095. | [nao verificado]
-
-Fontes da regra: `app/docs/LEIS.md:60,71,115,119,131,138,155`. A condição específica de exclusão de PK desconhecida consta do brief x_4.
-
-### Conferência contra código e testes [nao verificado]
-
-| Caso | Código e asserção | Julgamento |
-|---|---|---|
-| D2 | `app/ponto/services/fechamento.py:403-407` e `app/ponto/tests/test_o85_buraco_de_vinculo.py:282-321` | Concordam. O teste cobra também 468/0 por fatia. |
-| D7 | `app/ponto/services/fechamento.py:1060-1064` e `app/ponto/tests/test_o85_buraco_de_vinculo.py:361-367` | Concordam. |
-| D10 | `app/ponto/services/fechamento.py:1113-1125` e `app/ponto/tests/test_o85_buraco_de_vinculo.py:409-428` | Concordam quanto à apropriação. A publicação do motor órfão é injetada pelo teste. |
-| D14 | `app/ponto/services/fechamento.py:263-266,405,1061-1063` e `app/ponto/tests/test_o85_buraco_de_vinculo.py:455-482` | Concordam com D5 do brief. |
-| D15 | `app/ponto/services/fechamento.py:1113-1124` e `app/ponto/tests/test_o85_buraco_de_vinculo.py:484-507` | Concordam. O período sem publicação é produzido artificialmente pelo teste. |
-
-## 2. Achados que bloqueiam
-
-### BLOQUEIA 1 — A borda admite a mesma jornada em dois vínculos
-
-A seleção admite uma PK cujo dia julgado pertence à fatia vizinha. O motor recebe essa marca como contexto e volta a determinar o dia do período. Sua guarda final verifica o intervalo da fatia pelo dia que ele próprio calculou. `app/ponto/services/fechamento.py:403-407,437-442` e `app/ponto/motor_calculo_v2.py:2798,2847-2850`.
-
-**Contraprova pela porta de produção:**
-
-- Empresa com corte 2, admitido por `app/ponto/janelas.py:23-31`.
-- A termina em 01/12, com plantão 23:50–07:50. B começa em 02/12, com jornada diurna 00:02–07:50.
-- E02/12 00:02 e S02/12 07:50. Pela L-085, os 468 minutos pertencem ao plantão de A.
-- O juiz histórico dispõe da célula da véspera. Pode atribuir as duas PKs a 01/12. A fatia de B, entretanto, também admite ambas, pois 01/12 é sua borda julgada. `app/ponto/turnos.py:255-317,3209-3245` e `app/ponto/services/fechamento.py:403-407`.
-- Na competência de B, a carga mensal de células começa em 02/12. O motor de B fica sem o DNA de 01/12. O espelho também entrega ao motor células restritas ao período pedido. `app/ponto/services/fechamento.py:840-862,1016` e `app/ponto/services/espelho.py:1108-1110,1192`.
-- Com essa carga, o julgamento interno pode publicar 02/12 e admitir novamente o mesmo par. Os dois juízos da virada sequer são acionados com apenas duas marcas. `app/ponto/motor_calculo_v2.py:976-1006,2798,2847-2850` e `app/ponto/services/fechamento.py:359-366`.
-
-Produtores reais: cadastro de vínculo por `app/colaboradores/services/vinculo.py:317`, registro da marca por `app/ponto/registro_batida.py:223` e apuração pelas duas portas.
-
-A contraprova é deduzida estaticamente. Execução e quantidade de minutos efetivamente duplicados [nao verificado].
-
-O controle D6 conserva um vínculo através do corte. Portanto, ele não certifica a combinação corte de competência, troca de vínculo e perda do DNA da véspera. `app/ponto/tests/test_o85_buraco_de_vinculo.py:336-342`.
-
-### BLOQUEIA 2 — D3 mistura duas fotografias das marcas
-
-No calendário com veredito, a leitura histórica é alimentada pelo lote cru obtido anteriormente. Depois, a autoridade consulta novamente as marcas para calcular. O mapa fornecido faz a autoridade dispensar sua consulta histórica. `app/colaboradores/services/calendario.py:432-446,784-789` e `app/ponto/services/espelho.py:1081-1082,1231-1236`.
-
-Existe um caminho concreto de produção:
-
-1. O calendário carrega uma entrada.
-2. O colaborador registra a saída pela API.
-3. A autoridade carrega entrada e saída.
-4. O mapa antecipado contém somente a entrada.
-5. A saída é excluída da fatia, com aviso em log.
-
-Produtor da saída: `app/api/views.py:659`, por `app/ponto/registro_batida.py:223`. Consumidor do mapa incompleto: `app/ponto/services/fechamento.py:263-266,403-407`.
-
-O mesmo problema de identidade temporal existe na consulta fresca do O85. Uma saída gravada depois do mapa, de um dia órfão já descoberto, passa a ser retirada antes do pareamento. `app/ponto/services/fechamento.py:898,1060-1091`.
-
-O D5 do brief determina a exclusão diante de resposta ausente. O P3 do fecho D3 exige equivalência para **todas** as marcas da apuração. A composição das duas cargas não garante essa condição.
-
-Ocorrência efetiva em produção e eventual minuto perdido no gravado [nao verificado].
-
-### BLOQUEIA 3 — Asserções preservam resposta incompatível com L-132
-
-O dublê declara que o segundo par, 06:00–11:00, pertence à jornada nova. A asserção exige que seus 300 minutos sejam publicados no vínculo anterior, inclusive na janela conjunta. `app/ponto/tests/test_ramo2_heranca_vao.py:451-483,544-549`.
-
-Pela L-132, pontas 22:00–02:00 e 06:00–11:00 após a troca valem 240 minutos no vínculo anterior e 300 no seguinte. `app/docs/LEIS.md:155`.
-
-O produtor real da divergência é a herança existente em `app/ponto/motor_calculo_v2.py:2800-2828`. A herança foi devolvida à VAO pelo aval x_2. Todavia, T3 do brief dos dublês determinava interromper a certificação ao encontrar uma asserção cujo valor contrariasse a regra.
-
-A resposta anterior permanece congelada pelo teste. A certificação desse caso pela L-110 e pela L-132 fica reprovada. `app/docs/LEIS.md:138,155`.
-
----
-
-## 3. Fatia — cobertura e exclusividade
-
-A fatia pode receber a mesma marca que outra fatia quando seu dia julgado coincide com a borda. A composição concatena períodos das fatias sem conferir exclusividade por PK ou por período publicado. O filtro posterior por `_dias_da_fatia` aplica-se às anomalias. `app/ponto/services/fechamento.py:403-407,443-457`.
-
-O bloqueio 1 demonstra por que a guarda temporal do motor é insuficiente como prova geral de exclusividade.
-
-**FILA 1 — Limites físicos e cobertura herdada.**
-
-Uma marca julgada dentro da fatia continua excluída se seu instante físico estiver além do pad. O dia pode já estar em `_dias_cobertos`, de modo que O85 não o recupera. Tampouco haverá aviso de PK desconhecida quando o mapa tiver respondido. `app/ponto/services/fechamento.py:263-266,340-342,403-407,1061-1063`.
-
-Existe cadastro de ciclo 24x48 e o pareador admite envelope de 26 horas. Uma saída física em D+2 constitui contraprova relevante para uma fatia encerrada em D. `app/escala/models.py:27,38` e `app/ponto/turnos.py:390,1437-1465`.
-
-Também permanece o caso de vigências sobrepostas sem célula. Na ausência de `_julgados`, cada vínculo recebe a faixa inteira. Trata-se de cobertura herdada da base apresentada em x_1. `app/ponto/services/fechamento.py:289-342`.
-
-Ocorrência e impacto desses casos em produção [nao verificado]. O brief D2 preservava expressamente o recorte físico.
-
-## 4. Marca sem resposta
-
-Para um conjunto estável de marcas, a ausência de reclamante é respondida pela própria autoridade. O mapa começa com todas as PKs vivas e seus dias físicos, sobre os quais são aplicadas as reivindicações dos turnos. `app/ponto/turnos.py:3119-3128,3199,3238-3245`.
-
-Portanto, uma marca viva sem turno reclamante e uma PK ausente do mapa representam situações distintas. `app/ponto/turnos.py:3041-3068`.
-
-Os produtores alcançáveis de ausência efetiva são as diferenças entre consultas descritas no bloqueio 2. A restauração e a retratação também modificam o universo consultado. `app/ponto/registro_batida.py:392-424` e `app/ponto/turnos.py:3019-3028`.
-
-O aviso possui destino configurado no log do ponto. A busca textual pelo identificador `dia_da_batida_sem_resposta` encontrou apenas seus dois emissores de produção e asserções de testes. Leitor operacional específico, lista para o DP e acompanhamento humano [nao verificado]. `app/config/settings/saas.py:160-181` e `app/ponto/services/fechamento.py:265,1089`.
-
-O calendário já possui um contrato explícito para pergunta sem resposta, publicando desconhecimento mediante `_perguntou=False`. A exclusão de PKs não aciona esse contrato. `app/colaboradores/services/calendario.py:795-803`. A identificação de outra lei específica sobre leituras desconhecidas [nao verificado].
-
-## 5. Janela do mapa e censo dos chamadores
-
-A busca da apuração abrange fisicamente `[ini-1, fim+1]`. O juiz histórico apresenta PKs em `[ini-2, fim+1]`, além das PKs dos turnos do recorte. Portanto, numa fotografia estável, o mapa cobre a busca física das duas portas. `app/ponto/janelas.py:12-19` e `app/ponto/turnos.py:1848-1861,3241-3245`.
-
-**Censo confirmado por AST e texto:**
-
-| Chamador de produção de `apurar_por_fatia` | Entrada do mapa |
-|---|---|
-| `app/ponto/services/fechamento.py:1020` | `_dias_das_batidas`, carregado na janela da competência. |
-| `app/ponto/services/espelho.py:1233` | Mapa recebido ou carregado para `ini, fim`. |
-
-Nenhum dos dois omite o argumento. Ambos os caminhos de produção passam apenas uma lista de marcas, utilizando essa mesma lista para a geometria. `app/ponto/services/fechamento.py:257-262,1020-1023` e `app/ponto/services/espelho.py:1233-1236`.
-
-As chamadas de teste que omitem o argumento caem na carga interna com `ini, fim` recebidos pela função, inclusive quando somente a geometria contém marcas. `app/ponto/services/fechamento.py:257-262`.
-
-Esses caminhos aparecem, entre outros, em:
-
-- `app/ponto/tests/test_composicao_de_fatias_e_total.py:89,107,130,168,200,296`
-- `app/ponto/tests/test_premarcacao_sem_marcos.py:73,283,318,362,408,438`
-- `app/ponto/tests/test_feriado_um_juiz.py:1259`
-- `app/ponto/tests/test_feriado_um_juiz_porta.py:413,824,855,884,1009,1088,1189`
-- `app/ponto/tests/test_ultimo_dia_da_competencia.py:179`
-
-As diferenças causadas por fixtures, janelas menores ou respostas injetadas pertencem aos seus respectivos contratos de teste. Equivalência de chamadores dinâmicos [nao verificado]. [nao verificado]
-
-## 6. O85 e a publicação do dinheiro
-
-A descoberta lê os dias julgados, subtrai a cobertura e restringe à competência. A apropriação lê o mapa do próprio resultado órfão, incluindo FT. `_min_orfaos` sai da soma do mapa diário. `app/ponto/services/fechamento.py:1060-1064,1113-1125`.
-
-O mesmo mapa chega ao mensal e às duas lavraturas. `app/ponto/services/fechamento.py:1289-1293,1497,1560`. O DiaPago incorpora os minutos como horas trabalhadas. `app/ponto/services/dia_pago.py:300-303`.
-
-**FILA 2 — Certificação integral das duas lavras.**
-
-O oráculo ainda pode substituir rubricas pela sua própria publicação. D10 fiscaliza o mapa entregue às duas chamadas de `lavrar`. A igualdade dos valores finalmente publicados pelo oráculo e pelo mensal permanece [nao verificado]. `app/ponto/services/dia_pago.py:348-361` e `app/ponto/tests/test_o85_buraco_de_vinculo.py:424-428`.
-
-Quanto ao período positivo sem dia, o motor registra a chave antes de acrescentar o período à lista e publica o mapa ao concluir. `app/ponto/motor_calculo_v2.py:2876-2879,2911-2913,3146`. Produtor real de período órfão positivo sem chave [nao verificado]. D15 retira deliberadamente a chave de um resultado artificial. `app/ponto/tests/test_o85_buraco_de_vinculo.py:493-497`.
-
-A consulta fresca preserva a proteção contra reutilização de instâncias anteriormente modificadas. Sua coerência temporal com o mapa continua sujeita ao bloqueio 2. `app/ponto/services/fechamento.py:1066-1091`.
-
-## 7. Memo dos papéis
-
-A chave incorpora teto, identidades dos vínculos, datas e identidades das células e ordem das marcas. Os objetos das células e das marcas permanecem referenciados no valor do memo. Os vínculos permanecem na lista `escalas` durante a execução. Assim, a reutilização de `id()` por objeto destruído fica impedida nessa vida do memo. `app/ponto/services/fechamento.py:288,421-431`.
-
-Os leitores examinados consultam os papéis e as recusas. `atas_no_ato` cria um conjunto imutável das células recusadas. `app/ponto/turnos.py:888,1585-1590` e `app/ponto/juiz_batida.py:201-208`.
-
-Mutação posterior do mapa devolvido por consumidor de produção [nao verificado]. Não encontrei atribuição a ele na busca textual.
-
-## 8. Custo
-
-Uma consulta histórica fria custa estruturalmente três consultas, podendo chegar a quatro:
-
-- Marcas históricas. `app/ponto/turnos.py:3165-3176`.
-- Células históricas. `app/ponto/turnos.py:3214-3218`.
-- Vínculos e eventual complemento das geradoras. `app/escala/alimentacao.py:148-162`.
-
-No mensal, essa carga substitui a consulta que a base fazia ao montar as sobras. No percurso completo com marcas, o saldo nominal é zero consultas adicionais do juiz histórico. Percursos anteriormente encerrados antes das sobras podem pagar a carga antecipada. `app/ponto/services/fechamento.py:898,611-631,1317-1321`, comparado ao x_1.
-
-No espelho com vínculos e marcas, a consulta nova custa três ou quatro consultas por colaborador. `app/ponto/services/espelho.py:1231-1236`.
-
-**FILA 3 — Espelho pergunta duas vezes.**
-
-A tela chama a autoridade em `app/ponto/services/espelho.py:1312`. Sua montagem de dias pergunta novamente pelo mapa em `app/ponto/services/espelho.py:485`. Esse é o caso expressamente deixado para relato pelo P5 do brief D3.
-
-O teto do calendário permanece 55. `app/core/tests/test_selo_performance.py:260,439`. O resultado da rodada fornecida em x_6 é verde para esse selo. Custo total na frota [nao verificado].
-
-## 9. Competência exportada
-
-A guarda da competência protegida continua interceptando a escrita antes da apuração e entregando o gravado nas leituras correspondentes. `app/ponto/services/fechamento.py:813-830,877-879`.
-
-A ressalva é que exportação e guarda têm contratos distintos na árvore. A porta de produção existente pode recalcular uma competência exportada que não esteja guardada, atualizar o mensal e lavrar DiaPago. `app/ponto/services/fechamento.py:775-795,1422-1451,1485-1497`.
-
-Consequentemente, uma chamada autorizada dessa porta poderá persistir números decorrentes da causa D. A tela também possui percursos de cálculo vivo. `app/ponto/services/fechamento.py:2289-2297` e `app/relatorios/cartao_pela_celula.py:55-70`.
-
-Não há escrita adicional introduzida pelo diff fornecido. Identidade dos gravados exportados e dos valores apresentados depois da cura [nao verificado]. O DIFF das competências 10, 11 e 12 continua devido.
-
-## 10. Dublês, mutantes e contagem
-
-Os dublês diurnos de `test_feriado_um_juiz.py:408-420` e os casos com turnos distintos de `:1081-1116` recebem mapas compatíveis com suas marcações declaradas. O teste do vínculo único ainda distingue o dia do juiz da herança publicada pelo cálculo. [nao verificado]
-
-A exceção material é o bloqueio 3.
-
-As mudanças de asserções apresentadas em x_1 nos testes D3b e D3c acrescentam o valor do mapa ao contrato da chamada. Exemplos em `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:79,104,412` e `app/chamados/tests/test_e3_degrau_dono_e_porta.py:792-798`.
-
-O adaptador de mutantes preserva os argumentos aceitos pela assinatura histórica. `app/ponto/tests/feriado_um_juiz_mutantes.py:855-860`. Execução independente da bateria histórica desse arquivo [nao verificado].
-
-### Lacunas dos treze mutantes
-
-O conjunto fornecido em x_5 não certifica:
-
-- Exclusividade do período quando a PK é admitida pelas duas bordas. `app/ponto/services/fechamento.py:403-407`.
-- Perda do DNA da véspera numa troca simultânea de competência e vínculo. `app/ponto/services/espelho.py:1108-1110`.
-- Intercalação de registro entre a carga histórica e a consulta fresca. `app/ponto/services/fechamento.py:1081-1091`.
-- Igualdade do dinheiro efetivamente lavrado pelo oráculo. `app/ponto/services/dia_pago.py:348-361`.
-
-**FILA 4 — Alerta de interjornada.** D5 cobra os períodos e quatro horas de descanso, mas não a emissão do alerta. O produtor do alerta segue registrado como obra pendente. `app/ponto/tests/test_premarcacao_sem_marcos.py:295-324` e `app/docs/BACKLOG.md:2195`.
-
-### Catraca conferida na árvore
-
-Executei os medidores AST existentes em memória, em modo somente leitura. [nao verificado]
-
-| Contador | Resultado |
-|---|---:|
-| Sítios J | 25 |
-| Sítios novos sem registro | 0 |
-| Registros obsoletos | 0 |
-| B1 | 44 |
-| Derivações de dia | 47 |
-| Ocorrências das derivações | 95 |
-
-Os registros de ocorrências também conferem. Fontes dos medidores em `app/ponto/tests/test_contract_no_batida_date.py:387-433`, `app/core/medida_turno_do_par.py:335,447` e `app/core/tests/test_medida_turno_do_par.py:140-141,538-555`.
-
-A queda 28→25 é compatível com as três retiradas do diff fornecido. A cópia não possui metadados Git. Conferência independente do hash e da base [nao verificado].
-
-## 11. Fecho D3 — equivalência dos mapas
-
-Com fatos estáveis, a janela maior contém fisicamente todas as marcas da janela menor. O juiz calcula o histórico antes de recortar a apresentação. `app/ponto/turnos.py:3199-3207,3238-3245`.
-
-Há uma diferença de alimentação dos vínculos. `CargaDaJanela` fornece todos os vínculos daquele colaborador, enquanto a porta singular carrega os candidatos históricos e acrescenta as geradoras das células. `app/ponto/turnos.py:3333-3340,3376-3379,3228-3239`.
-
-A autoridade de vigência resolve ambas as alimentações pela célula ou pela vigência. O cadastro possui unicidade por colaborador e data inicial. `app/escala/alimentacao.py:283-299` e `app/escala/models.py:1150-1151`. Isso sustenta a equivalência para a marca de outro vínculo do mesmo colaborador, sob a condição de fatos estáveis.
-
-O bloqueio 2 impede estender essa prova para todas as marcas carregadas durante o ato real.
-
-**Demais leitores:**
-
-| Leitor | Mapa |
-|---|---|
-| `app/colaboradores/services/calendario.py:784` | Passa o mapa histórico. |
-| `app/ponto/services/espelho.py:396` | Repassa o argumento recebido. |
-| `app/ponto/services/espelho.py:1312` | Omite. |
-| `app/folha/porta_export.py:77` | Omite. |
-| `app/ponto/services/autorizacao_he_periodo.py:96` | Omite. |
-| `app/ponto/management/commands/aplicar_09_he_intra.py:87` | Omite. |
-| `app/ponto/management/commands/diff_calculador.py:150` | Omite. |
-| `app/ponto/management/commands/diff_janela_he.py:59` | Omite. |
-
-Quem omite recebe a consulta singular, conforme `app/ponto/services/espelho.py:1231-1232`.
-
-O calendário usa o mesmo colaborador na construção da carga, na extração do mapa e na chamada da autoridade. `app/colaboradores/services/calendario.py:429,784-789`. Caminho que entrega mapa de outro colaborador [nao verificado]. O caminho que entrega `{}` enquanto surgem marcas na consulta seguinte está compreendido no bloqueio 2.
-
-O RED novo cobre a saída existente com instante posterior a agora e cobra uma carga histórica. Ele não intercala um registro entre as duas consultas. `app/colaboradores/tests/test_calendario_le_dia_pago.py:255-326`.
-
-## 12. Classes de reprovação
-
-| Classe | Julgamento |
-|---|---|
-| Segundo juiz | Nenhum algoritmo de julgamento novo no diff. Persistem respostas divergentes entre cargas histórica e explícita. Bloqueio 1. `app/ponto/services/fechamento.py:403-432` |
-| Segundo escritor | Nenhuma porta de persistência nova identificada. `app/ponto/services/fechamento.py:1422-1451,1494-1497` |
-| Relógio | Corte de agora preservado na apresentação. A apuração usa histórico integral. `app/colaborado
-
-[truncado em 20000 de 21232 caracteres]
-
-## 22/12 23:42 · sessao b57e2275b003 · TELA-DO-COLAB-NAVEGADOR-V2 · leitura · origem=Code
-
-RESUMO: vermelho | perguntas de lei 0 | proximo: aval de reparo do passo 10, teto de 1 volta | onde: app/templates/chamados/meu_atendimento.html:505-542
-
-## A. Entrada de obra
-
-Aplicando os cinco itens de `CLAUDE.md:260-282`:
-
-| Item do smoke | Já funciona? | Impacto comprovado | Destino |
-|---|---|---|---|
-| Passos 1–3 | Smoke pendente. O código contempla a retirada do ícone e a volta do primeiro acesso. | Originalmente 11 pessoas com 43 toques no ícone e 2 pessoas no primeiro acesso. Impacto atual [nao verificado]. | Completar o smoke existente. `app/core/tests/test_tela_do_colab_navegador.py:35-90` |
-| Passo 4 | OK nas duas modalidades segundo x_2. O roteiro individual desse passo [nao verificado]. | Um colaborador no smoke. | Smoke existente. |
-| Passo 5 | Trava implementada por formulário. | Classe original de 163 perguntas, 77 pessoas, conforme x_1. | Preservar a cura. `app/templates/chamados/meu_atendimento.html:505-538` |
-| Passo 6 | Reenvio após recarga permitido. | Um colaborador no smoke. | Preservar a correção voluntária. `app/chamados/views.py:1316-1324` |
-| Passo 7 | Os dois diálogos antecedem o envio. | Um colaborador no smoke. | Preservar os diálogos. `app/templates/chamados/meu_atendimento.html:477-497` |
-| Passo 8 | Envio funcionando, apresentação duplicada. | Um colaborador observado. Universo [nao verificado]. | Usar o componente de aviso existente. `app/templates/chamados/meu_atendimento.html:52-56` |
-| Passo 9 | Inconclusivo. Existe liberação por `pageshow`. | [nao verificado]. | Repetir com pendência preparada. `app/templates/chamados/meu_atendimento.html:539-542` |
-| Passo 10 | **Reprovado.** O envio nativo permite abandonar a tela quando a rede falha. | Um colaborador, em Safari e no atalho, segundo x_2. Universo [nao verificado]. | Reparar a entrega obrigatória. `app/templates/chamados/meu_atendimento.html:530-542` |
-| Rodapé | Sobrepõe conteúdo por posicionamento fixo. | Todas as páginas que usam as respectivas cascas. Número de pessoas [nao verificado]. | Correção visual sujeita à entrada. `app/templates/base.html:411-415`; `app/templates/base_app.html:146-153` |
-| Número cortado | Existe uma insuficiência de espaço na navbar estreita. | Usuários da navbar correspondente. Número de pessoas [nao verificado]. | Correção responsiva. `app/static/css/hasner-ponto.css:238-256,501-505` |
-| Espaço branco | O aviso é inserido antes do espaçador da navbar. | Usuários elegíveis ao convite de notificações no navegador instalado. Número [nao verificado]. | Corrigir a posição do aviso. `app/static/pwa.js:332-365` |
-| Envio adicional | Existe registro de gravação de `12:00`. A origem do toque [nao verificado]. | Uma pergunta. | Esclarecimento pela trilha existente, conforme seção F. `app/chamados/views.py:1316-1324` |
-
-### Entregas originais
-
-- **Confirmar Batidas.** Ambos os dashboards passaram a oferecer os demais atalhos, sem o link para os lotes. A porta da supervisão continua protegida por `_gate`, devolvendo 404 quando necessário. A confirmação do colaborador permanece no Meu Atendimento. `app/templates/core/dashboard_colaborador_v2.html:54-99`; `app/templates/core/dashboard_colaborador.html:34-103`; `app/chamados/views_regularizacao.py:18-34`; `app/templates/chamados/meu_atendimento.html:6-30`.
-- **Primeiro acesso.** As duas rotas de bater ponto levam ao onboarding com `next`. O onboarding valida o destino e a conclusão normal exige resposta JSON positiva. `Configurar depois` ainda confere somente o status HTTP, portanto um login que termine em HTML 200 pode ser interpretado como conclusão. `app/ponto/urls.py:11-12`; `app/ponto/views.py:263-265`; `app/core/views.py:439-465`; `app/templates/core/onboarding.html:126-129,318-338`.
-
-**O passo 10 pertence à entrega da obra.** A F1 foi deixada expressamente para decisão pelo smoke. A reprovação impede o PRONTO, conforme o princípio que bloqueia bug comprovado no caminho e entrega obrigatória pendente. `app/docs/RELATO.md:1207`; `CLAUDE.md:168-174`.
-
-Quanto aos demais itens da entrada:
-
-- A cura da tela pode consumir as respostas HTTP e os avisos existentes. Cadastro ou lista ao DP não recuperam uma página perdida durante envio. `app/core/respostas.py:176-192`.
-- MSG-1..4 permanece registrada, sem construção. A TRIAGEM-OFFLINE-SEM-CAMERA consta como revertida. A O199 foi encerrada sem pouso. A cura proposta dispensa modificar os respectivos juízes. `app/docs/BACKLOG.md:2727-2730,2954`.
-- O teto original de duas voltas foi consumido. A volta 2 foi expressamente a última. Cabe propor um corte curto para reparar o smoke, nos termos do item 5 da entrada. `app/docs/RELATO.md:1208-1209,1221`; `CLAUDE.md:277-282`.
-
-**Proveniência histórica.** A cópia não contém `.git`, cuja exclusão está documentada em `CLAUDE.md:350`. A origem por `git log/blame` do aviso dobrado, rodapé, corte do número e espaço branco permanece [nao verificado]. Há registros anteriores da unificação dos diálogos e da pílula do usuário em `app/docs/TICKETS.md:337,864`. Nenhum dos quatro pode ser classificado documentalmente como regressão desta obra sem o diff histórico.
-
-## B. Caminho exato do envio
-
-### Formulários de pergunta
-
-Todos os formulários identificados por `data-resposta-pergunta` apontam para `chamados:responder_pergunta_disputa`. `app/templates/chamados/partials/_card_atendimento.html:80,174`; `app/chamados/urls.py:18`.
-
-| Resposta | Caminho |
-|---|---|
-| Hora | Relógio da casa alimenta o input `resposta`. A guarda verifica interação. Hora implausível passa por dois diálogos antes da submissão. `app/templates/chamados/partials/_card_atendimento.html:119-145`; `app/templates/chamados/meu_atendimento.html:333-346,477-497` |
-| Data e hora | Input `datetime-local`, confirmação por extenso quando aplicável e nova submissão. `app/templates/chamados/partials/_card_atendimento.html:148-154`; `app/templates/chamados/meu_atendimento.html:254-271` |
-| Escolha | Radio obrigatório, submit normal. Inclui também as escolhas de posto e escala por dropdown. `app/templates/chamados/partials/_card_atendimento.html:112-117,155-167` |
-| Não trabalhou | Formulários irmãos da pergunta de hora, com resposta oculta e `hxConfirmSubmit`. `app/templates/chamados/partials/_card_atendimento.html:169-179` |
-| Folga e atestado | Quando oferecidos como opção da pergunta, seguem os mesmos formulários de escape acima. `app/chamados/models.py:4524-4536`; `app/templates/chamados/partials/_card_atendimento.html:174-179` |
-
-Existem duas entradas na trava atual:
-
-1. O evento `submit` do navegador.
-2. O método `form.submit()` interceptado por formulário. Esse caminho é usado após confirmações, inclusive por `hxConfirmSubmit`, que chama diretamente `submit()`. `app/templates/chamados/meu_atendimento.html:505-538`; `app/templates/core/_dialogo.html:228-243`.
-
-Ambos terminam em **submissão nativa**. A trava escreve `Enviando`, desabilita o botão e acompanha exceções síncronas. A falha posterior da requisição HTTP fica fora desse tratamento. A liberação restante depende de `pageshow`. `app/templates/chamados/meu_atendimento.html:519-542`.
-
-Com rede, o servidor chama o core e devolve a resposta de ação, normalmente 302 para Meu Atendimento. `app/chamados/views.py:1320-1324`; `app/core/respostas.py:184-192`.
-
-Sem rede, a própria navegação falha. Isso explica o mecanismo do erro observado no Safari. A aparência preta específica do atalho é comprovada somente pelo relato x_2, sua implementação no iPhone [nao verificado].
-
-### Outros formulários da tela
-
-| Formulário | Caminho com JavaScript ativo |
-|---|---|
-| Declaração de hora sem pergunta viva | `form-declara-hora`, `fetch` com `FormData`, tratamento JSON. `app/templates/chamados/partials/_card_atendimento.html:231-239`; `app/templates/chamados/meu_atendimento.html:407-434` |
-| Folga/atestado pelo formulário de escape | `form-escape`, `fetch`, endpoint `responder_colaborador`. `app/templates/chamados/partials/_card_atendimento.html:410-425`; `app/templates/chamados/meu_atendimento.html:435-460` |
-| Anexo | Seleção de arquivo dispara `fetch` multipart. O código testa `r.ok` e recarrega. `app/templates/chamados/partials/_card_atendimento.html:67-72` |
-| Campo livre “Responder...” | `form-resposta-inline`, `fetch` com `FormData`, sem tratamento adequado de falha de rede e sem confirmar o resultado HTTP antes de atualizar a conversa. `app/templates/chamados/partials/_card_atendimento.html:432-437`; `app/templates/chamados/meu_atendimento.html:221-236` |
-
-Os três formulários de texto/declaração/escape podem voltar à submissão nativa na ausência do JavaScript. O anexo depende do `onchange`. Os formulários de regularização, férias e pedido de correção também existem na tela e têm outras portas. `app/templates/chamados/meu_atendimento.html:18-29`; `app/templates/ferias/_meu_atendimento_ferias.html:8-15`; `app/templates/chamados/partials/_card_atendimento.html:202-206`.
-
-### Service worker
-
-O worker está registrado pelo código PWA carregado pelas cascas. Entretanto, ele **ignora todos os métodos diferentes de GET**, inclusive POST nativo e POST por `fetch`.
-
-- O GET posterior ao redirect pode passar pelo worker.
-- Navegação GET usa rede primeiro e tenta cache quando falha.
-- Sem cópia em cache, o worker devolve `Response.error()`.
-
-`app/static/pwa.js:11-14`; `app/static/sw.js:29-50,82-85`.
-
-O estado efetivo do worker instalado no aparelho do teste está [nao verificado]. A cura do POST pode ser feita inteiramente na tela. [nao verificado]
-
-## C. Menor cura para o passo 10
-
-| Situação | Consultar `navigator.onLine` | Enviar por `fetch` protegido |
-|---|---|---|
-| Já sem rede | Pode impedir o envio quando detecta offline. | Falha capturada, formulário preservado. |
-| Rede cai depois da consulta | A submissão nativa continua sujeita à página de erro. | Captura a falha assíncrona. |
-| Servidor grava e resposta se perde | Resultado desconhecido. A navegação pode falhar. | Resultado desconhecido, com possibilidade de avisar e consultar antes de reenviar. |
-| Sessão vencida | Segue redirect de autenticação. | Detecta redirect/login, inclusive HTML 200. |
-| CSRF 403 | Abre resposta de erro. | Trata 403 e apresenta a indicação correspondente. |
-| Recusa do servidor | Preserva o redirect normal com mensagem. | Deve preservar mensagem, tipo e retorno da recusa. |
-| Anexo | Só verifica conectividade inicial. | Preserva multipart com `FormData` e verifica o resultado JSON. |
-| HTMX e diálogos | Mantém comportamento atual. | Precisa entrar depois das confirmações e respeitar os contratos HTTP existentes. |
-| Voltar | Continua dependente de `pageshow`. | Mantém a página em falha e restaura a trava no histórico. |
-| Duplo toque | Continua sujeito à trava atual por formulário. | Pode travar todos os formulários da mesma pergunta durante a requisição. |
-
-Fundamentos no código atual: `app/templates/chamados/meu_atendimento.html:221-236,477-542`; `app/core/views.py:1220-1230`; `app/core/respostas.py:176-192`; `app/templates/chamados/partials/_card_atendimento.html:72,80,174`.
-
-**Recomendo a segunda opção**, aproveitando o contrato HTTP de HTMX que o servidor já oferece.
-
-A view `responder_pergunta_disputa` usa `resposta_acao` em todos os ramos de POST autenticado. Com `HX-Request: true`, essa função devolve 204 e `HX-Trigger` contendo `showToast`, mensagem e tipo. Isso permite conhecer sucesso ou recusa antes de atualizar a tela. `app/chamados/views.py:1275-1288,1310-1324`; `app/core/respostas.py:176-181`.
-
-A implementação proposta deve:
-
-- Passar os dois caminhos de submissão pela mesma função de envio, depois da validação e dos diálogos.
-- Preservar `FormData`, CSRF, a URL do formulário e a submissão nativa quando o script estiver indisponível.
-- Reconhecer 204 com `HX-Trigger` válido, tratar login, 403, timeout e falha de transporte.
-- Obter a tela atualizada por GET protegido e só substituir o documento depois de receber o HTML completo.
-- Se o POST foi confirmado e apenas o GET falhou, informar que a resposta foi registrada e permitir atualizar a tela.
-- Se o resultado do POST é incerto, pedir conferência da resposta antes de outro envio, sem repetir automaticamente.
-
-A origem do feedback já existe em `app/templates/core/_dialogo.html:26-88`. Os eventos HTMX desses handlers precisam ser reproduzidos pelo consumidor do `fetch` quando aplicável.
-
-Um `fetch` convencional que segue o 302 exige cuidado adicional: o GET final pode consumir a mensagem Django. Fazer depois `location.href = response.url` significa outro GET, sujeito à perda do aviso e a nova falha de rede. `app/core/respostas.py:184-192`; `app/templates/base.html:338`; `app/templates/chamados/meu_atendimento.html:52-56`.
-
-### Resposta repetida é segura no servidor?
-
-**Não há garantia de idempotência da gravação.**
-
-- A view calcula `ja_respondida` e chama o core novamente. `app/chamados/views.py:1316-1324`.
-- Enquanto a pergunta estiver viva, o core admite nova resposta, atualiza o instante e o ato, podendo desfazer validação anterior. `app/chamados/services/disputa_emissao.py:1644-1691,1700-1740`.
-- A auditoria de gravação é chamada novamente. A deduplicação da nota do fio tem alcance próprio. `app/chamados/services/disputa_emissao.py:1756-1785`.
-- A pergunta respondida pode continuar viva segundo o juiz existente. `app/core/juizes.py:1599-1631`.
-
-Logo, a trava da tela reduz a repetição concorrente, mas uma nova requisição depois de resultado perdido pode produzir outra gravação.
-
-A F3 merece correção no mesmo transporte: travar por pergunta, pois hora e Não trabalhou são formulários distintos com o mesmo destino. `app/templates/chamados/partials/_card_atendimento.html:80,174`; `app/templates/chamados/meu_atendimento.html:505-525`.
-
-A F2 também procede estruturalmente. O campo livre possui seu próprio fluxo e exige avaliação de escopo para sua cura. `app/templates/chamados/meu_atendimento.html:221-236`.
-
-## D. Aviso dobrado
-
-O servidor produz uma mensagem `Resposta registrada.`. Existem duas apresentações dessa mesma mensagem:
-
-1. A casca transforma `messages` em marcadores consumidos por `_dialogo.html`, que desenha o toast.
-2. Meu Atendimento percorre novamente `messages` e desenha alertas locais.
-
-`app/chamados/views.py:1324`; `app/core/respostas.py:184-192`; `app/templates/base.html:338`; `app/templates/base_app.html:92`; `app/templates/core/_dialogo.html:47-54`; `app/templates/chamados/meu_atendimento.html:52-56`.
-
-Outras telas acessíveis ao colaborador apresentam a mesma duplicação estrutural:
-
-| Tela | Segunda apresentação |
-|---|---|
-| Abrir chamado | `app/templates/chamados/form_abertura.html:12-15` |
-| Detalhe do chamado | `app/templates/chamados/detalhe.html:14-18` |
-| Detalhe local | `app/templates/chamados/detalhe_local.html:16-20` |
-| Justificar | `app/templates/ponto/justificativa_form.html:13-15` |
-| Submeter ausência | `app/templates/ponto/submeter_ausencia.html:12-14` |
-| Regularizar retorno | `app/templates/ponto/regularizar_retorno.html:12-14` |
-| Solicitar benefício | `app/templates/colaboradores/solicitar_beneficio.html:11-13` |
-| Trocar senha | `app/templates/core/trocar_senha.html:32-33` |
-
-A duplicação efetivamente observada em produção nessas outras telas está [nao verificado].
-
-**Origem única a manter:** a apresentação central das cascas com `_dialogo.html`. Convém garantir que sua mensagem continue legível se o JavaScript falhar, pois atualmente os marcadores são ocultos. `app/templates/base.html:338`; `app/templates/base_app.html:92`; `app/templates/core/_dialogo.html:47-54`.
-
-## E. Visual
-
-| Defeito | Causa | Menor cura |
-|---|---|---|
-| Rodapé por cima dos botões | `position:fixed`, `bottom:4px`, `right:8px`, sem reserva correspondente de espaço no conteúdo. `app/templates/base.html:411-415`; `app/templates/base_app.html:146-153`; `app/static/css/hasner-ponto.css:275-285` | Colocar o rodapé no fluxo normal após o conteúdo, preservando os links. |
-| Número cortado no topo | A marca e o lado direito da navbar resistem ao encolhimento. A regra mobile não acomoda adequadamente a largura da pílula. `app/static/css/hasner-ponto.css:70-86,238-256,501-505` | Liberar espaço da marca em tela estreita e assegurar largura suficiente para o número e as ações da pílula. |
-| Branco abaixo do aviso | `pwa.js` insere o convite no começo do `body`, antes da navbar fixa e de seu espaçador. A casca `base_app` também possui espaçador apesar de não desenhar essa navbar. `app/static/pwa.js:352-365`; `app/templates/base.html:113-120,335`; `app/templates/base_app.html:83-95` | Inserir o aviso depois do espaçador da navbar real. Renderizar espaçador somente onde exista barra correspondente. |
-
-O número da navbar é `user.username`, normalmente criado com o CPF sem formatação. Há também a matrícula na faixa azul do dashboard, sujeita a ellipsis. Sem imagem do smoke, qual dos dois números Ronald viu cortado está [nao verificado]. `app/templates/base.html:320`; `app/colaboradores/views.py:1333-1344`; `app/templates/core/dashboard_colaborador_v2.html:16`.
-
-Rodapé e navbar são compartilhados por diversas telas, inclusive Espelho, Escala, Holerites e Meu Atendimento. O convite depende da condição de instalação e das permissões verificadas em `app/static/pwa.js:332-343`. A contagem de pessoas atingidas permanece [nao verificado].
-
-**Distinção importante das cascas:** Safari e atalho PWA podem usar ambos `base.html`. A seleção de `base_app.html` decorre do modo app/WebView ou parâmetro correspondente. O smoke no ícone, por si só, não comprova a segunda casca. `app/core/utils.py:67-75`; `app/core/context_processors.py:195-210`.
-
-## F. O envio de 23:09:49
-
-O x_3 permite estabelecer:
-
-| Horário | Evidência |
-|---|---|
-| 23:04:43 | GET no endereço de resposta, 302, seguido de GET Meu Atendimento. |
-| 23:05:36 | Mesmo comportamento. |
-| 23:09:49 | POST, 302, auditoria de `12:00` e GET Meu Atendimento no segundo seguinte. |
-| 23:13:46 | POST, 302, sem linha correspondente de auditoria fornecida. |
-
-Os dois GETs caem no retorno antecipado da view. Nenhuma resposta é lida ou gravada por esse ramo. `app/chamados/views.py:1273-1274`.
-
-O POST das 23:09:49 comprova chegada ao servidor e gravação auditada. O campo `resposta_tocou` é apenas um valor submetido, preenchido pelo JavaScript durante a interação. Não distingue toque novo de uma eventual repetição do corpo da requisição. `app/templates/chamados/meu_atendimento.html:340-346`; `app/chamados/views.py:1310-1320`.
-
-**Foi toque do testador ou reenvio do navegador? [nao verificado].** O IP variável e o GET posterior não resolvem essa distinção.
-
-### POST das 23:13:46
-
-O código permite vários retornos 302:
-
-- Usuário sem vínculo.
-- Pergunta inexistente para o colaborador ou disputa fora da condição admitida.
-- Ausência de interação exigida para relógio.
-- Recusa pelo core.
-- Sucesso com falha no registro da auditoria.
-
-`app/chamados/views.py:1275-1288,1310-1324`; `app/chamados/services/disputa_emissao.py:1644-1691,1756-1764`; `app/core/auditoria.py:17-27`.
-
-**O ramo efetivo está [nao verificado].** A ausência de auditoria fornecida sequer prova, isoladamente, que houve recusa. Seriam necessários o corpo submetido, a mensagem devolvida ou outra evidência correspondente.
-
-## G. Contrato proposto para o construtor
-
-1. Fatia 1/2 — concluir o passo 10 da obra original. `CLAUDE.md:168-174`.
-2. Arquivos: `chamados/meu_atendimento.html:505-542`, `chamados/partials/_card_atendimento.html:80-179` sob `app/templates/`, e teste Chromium existente.
-3. Transporte único por pergunta, `fetch`, `FormData`, CSRF, confirmações preservadas e resultado HTTP explícito. `app/core/respostas.py:176-181`.
-4. Atualização protegida da tela após resposta válida, com aviso único e possibilidade de nova correção.
-5. RED `offline_antes`: página HTTP aberta, rede cortada, confirmar envio; hoje perde a tela, depois mantém valores, aviso, botão livre e zero POST. Mata submit nativo.
-6. RED `rede_cai_durante`: iniciar online e cortar durante POST; hoje navegação falha, depois tela preservada. Mata solução exclusiva por `onLine`.
-7. RED 
-
-[truncado em 20000 de 22802 caracteres]
-
-## 22/12 23:41 · sessao 6f81c38561f2 · - · - · origem=Ronald (tmux)
-
-**Passo 10 vermelho.** As perguntas vivas enviam por navegação POST nativa e a trava só trata erro síncrono de JavaScript ou `pageshow`. A queda de rede provoca falha de navegação fora desse tratamento. Tanto o Safari como o ícone registram o service worker, que ignora POST. `app/templates/chamados/meu_atendimento.html:505-542`, `app/static/pwa.js:11-14`, `app/static/sw.js:29-50`.
-
-### B. Caminhos
-
-- Hora, data/hora, escolha e dropdown de posto/escala usam o mesmo formulário `data-resposta-pergunta` com CSRF e action `responder_pergunta_disputa`. Hora oculta montada pelo relógio de 24h passa diretamente pela guarda de confirmação por extenso, enquanto input visível pede confirmação. Hora implausível pede dois diálogos. Os callbacks usam `requestSubmit()` ou `submit()`. `app/templates/chamados/partials/_card_atendimento.html:80-168`, `app/templates/chamados/meu_atendimento.html:254-271`, `:291-329`, `:477-497`.
-- Cada botão de “Não trabalhou” constitui outro formulário para a mesma action, com resposta oculta. `hxConfirmSubmit` cancela o submit inicial e chama diretamente `f.submit()` após confirmação. A trava atual envolve esse método. Folga, atestado e falta pertencem à lista de opções de hora. `app/templates/chamados/partials/_card_atendimento.html:169-179`, `app/templates/core/_dialogo.html:228-243`, `app/templates/chamados/meu_atendimento.html:527-538`, `app/chamados/models.py:4524-4536`.
-- Declaração de hora sem pergunta viva e dropdown de motivos, incluindo folga e atestado, usam `responder_colaborador` via `fetch` com FormData, JSON, desabilitação de botão e tratamento de erro. `app/templates/chamados/partials/_card_atendimento.html:231-239`, `:384-425`, `app/templates/chamados/meu_atendimento.html:407-460`, `app/chamados/services/declaracao_texto.py:169-187`, `app/chamados/views.py:1102-1142`.
-- Anexo usa `onchange` com `fetch` multipart e CSRF, reabilita em falha e recarrega em `r.ok`. Deve validar resposta JSON, pois depende de confirmação do servidor. `app/templates/chamados/partials/_card_atendimento.html:67-72`, `app/api/views.py:3031-3069`, `:3074-3111`.
-- “Responder...” usa `fetch` POST com FormData, mas não trava, não trata rejeição de rede e interpreta toda resolução da promessa como sucesso, inclusive HTTP 403. `app/templates/chamados/partials/_card_atendimento.html:432-439`, `app/templates/chamados/meu_atendimento.html:221-236`, `app/chamados/views.py:1143-1166`.
-- POST nativo ou fetch não sofre interceptação do service worker. GET posterior a redirect ou recarga está sujeito às regras de rede/cache do SW, que retorna `Response.error()` sem cópia. `app/static/sw.js:29-50`, `:82-85`.
-
-### C. Cura
-
-O teste antecipado por `navigator.onLine` ajuda somente quando a indisponibilidade é detectada antes do envio. Não trata perda durante POST ou resposta posterior, nem impede que o navegador abandone a tela após a perda. O comportamento preciso do Safari em cada corte é [nao verificado]. [nao verificado]
-
-Recomendo fetch nos dois pontos terminais do envio, com trava por ação/pergunta e preservação dos diálogos. A porta existente já aceita `HX-Request: true`, devolvendo **204 + HX-Trigger com mensagem e tipo** tanto no sucesso quanto na recusa, sem flash/redirect. Todos os ramos POST autenticados de `responder_pergunta_disputa` usam esse envelope. Há precedente de leitura por fetch. `app/core/respostas.py:160-192`, `app/chamados/views.py:1275-1288`, `:1310-1324`, `app/templates/ponto/ausencias.html:267-278`.
-
-Exigir status, envelope e resposta coerentes. Em sucesso ou recusa confirmados, mostrar a mensagem e obter a atualização da tela por GET protegido, usando apenas HTML recebido integralmente. Se GET falhar após sucesso confirmado, conservar a tela com indicação para atualizar, vedando reenvio automático. Uma resposta POST perdida deixa resultado ambíguo. Recomenda-se conferir a resposta armazenada antes de oferecer nova tentativa. `app/core/respostas.py:176-192`, `app/chamados/services/disputa_emissao.py:1700-1764`.
-
-A alternativa clássica de fetch seguindo 302 também pode funcionar, consumindo e renderizando o HTML já recebido. Executar `location.href` depois perde o flash do primeiro GET e reabre a possibilidade de erro de rede. Há precedente de substituição de documento por HTML recebido. `app/core/respostas.py:183-192`, `app/templates/base.html:338`, `app/templates/base_app.html:92`, `app/templates/core/_dialogo.html:47-54`, `app/templates/ponto/bater_ponto.html:538-539`.
-
-Sessão vencida pode redirecionar para login HTML 200, exigindo verificação de destino e envelope. CSRF 403 pode ser JSON mediante header AJAX ou HTML. FormData preserva campos e token. `app/config/settings/base.py:59`, `:107`, `:139`, `app/core/views.py:42-48`, `:76`, `:1220-1230`. Fetch manual precisa chamar explicitamente o feedback que o HTMX normalmente desenha, pois os ouvintes são eventos HTMX. `app/templates/core/_dialogo.html:61-88`.
-
-Manter `pageshow` e limpeza das duas flags dos diálogos, limitar trava ao envio efetivo, liberar em cancelamento/falha confirmada, manter entrada nativa se a instalação do transporte falhar. O fallback integral sem JS para hora atualmente leva hidden `resposta_tocou` vazio à recusa do servidor. `app/templates/chamados/meu_atendimento.html:519-542`, `app/templates/chamados/partials/_card_atendimento.html:85`, `:140-142`, `app/chamados/views.py:1310-1315`. O teste sem JS atual cobre escolha. `app/core/tests/test_tela_do_colab_navegador_chromium.py:208-243`.
-
-**Repetição após gravação não é idempotente.** A pergunta respondida pode continuar viva. A view calcula `ja_respondida`, mas não rejeita valores repetidos. O core relê sob trava e, autorizada a resposta, grava novo instante e ato, potencialmente desfaz validação, registra auditoria e aciona os efeitos do escape. A fusão de nota idêntica não elimina nova resposta. `app/chamados/juizes.py:1599-1631`, `app/chamados/views.py:1316-1324`, `app/chamados/services/disputa_emissao.py:1654-1691`, `:1700-1788`, `app/chamados/services/nota.py:95-109`.
-
-### F. Linha do tempo
-
-O dado x_3 registra POST 302 às 23:09:49, auditoria de `12:00` e GET do atendimento às 23:09:50. Isso demonstra resposta gravada, sem identificar se a origem foi toque humano ou reenvio. O campo `resposta_tocou` é transmitido pelo formulário e pode integrar o mesmo corpo reenviado. `app/chamados/views.py:1301-1324`, `app/templates/chamados/meu_atendimento.html:340-346`.
-
-Os GET às 23:04:43 e 23:05:36 apenas redirecionam para atendimento antes de escritas. `app/chamados/views.py:1273-1274`. A origem desses GETs é [nao verificado].
-
-O POST de 23:13:46 sem auditoria não identifica ramo recusante. Pode corresponder a pergunta indisponível, ausência de interação, valor inválido, vínculo encerrado, absorção ou mudança de vitalidade. O log também pode falhar depois da gravação. `app/chamados/views.py:1275-1288`, `:1310-1323`, `app/chamados/services/disputa_emissao.py:1644-1649`, `:1662-1691`, `:1756-1764`, `app/core/auditoria.py:17-27`. A causa individual é [nao verificado].
-
-### Testemunha para contrato
-
-O Chromium atual executa navegador real, porém mede `formdata` com destino `about:blank` em iframe e evento sintético de histórico. Não mede HTTP realmente cortado nem queda após commit. `app/core/tests/test_tela_do_colab_navegador_chromium.py:22-37`, `:121-135`, `:159-165`. Acrescentar servidor HTTP local e corte efetivo após carregar a tela, corte após aceitar o POST, confirmação com `submit()` e `requestSubmit()`, irmãos concorrentes, recusa, login, CSRF, preservação dos dados e correção posterior. [nao verificado] quanto ao resultado futuro.
-
-## 22/12 23:40 · sessao 397da5f98395 · - · - · origem=Ronald (tmux)
-
-D. A duplicidade corresponde a uma mensagem do servidor (`app/chamados/views.py:1324`, `app/core/respostas.py:184-192`) que as cascas encaminham ao toast global e Meu Atendimento também imprime como alerta (`app/templates/base.html:338`, `app/templates/base_app.html:92`, `app/templates/core/_dialogo.html:47-54`, `app/templates/chamados/meu_atendimento.html:52-56`). Manter o componente único da casa, preservando uma apresentação alternativa quando o JavaScript falha.
-
-E. Os três defeitos têm causas distintas.
-
-- Rodapé fixo sobre o conteúdo em ambas as cascas. Colocá-lo no fluxo normal após o conteúdo (`app/templates/base.html:411-415`, `app/templates/base_app.html:146-153`).
-- Número da navbar vem de `user.username`, cadastrado normalmente como CPF (`app/templates/base.html:320`, `app/colaboradores/views.py:1333-1344`). Marca e lado direito da navbar não encolhem, e a regra responsiva não acomoda a largura necessária (`app/static/css/hasner-ponto.css:70-86,238-256,501-505`).
-- Convite de notificações inserido antes da navbar e seu espaçador (`app/static/pwa.js:352-360`, `app/templates/base.html:335`). Inserir depois do espaçador. A casca sem navbar também contém um espaçador desnecessário (`app/templates/base_app.html:89`).
-
-A origem temporal exata dessas linhas permanece [nao verificado]. O Git não existe nesta cópia, conforme a exclusão documentada em `CLAUDE.md:350`. Há registros anteriores da unificação do diálogo e da pílula do usuário em `app/docs/TICKETS.md:337,864`.
-
-Duas janelas de leitura ultrapassaram 120 linhas sem justificativa prévia. Nenhum arquivo foi criado, editado ou apagado.
-
-_6592 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6596 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
