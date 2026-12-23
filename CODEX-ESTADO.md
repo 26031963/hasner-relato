@@ -1,7 +1,199 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 00:43** · publicado em **23/12/2026 00:44** (UTC-3)
+> Ultima resposta processada: **23/12/2026 00:55** · publicado em **23/12/2026 00:55** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 00:55 · sessao 78de0f0fa997 · - · - · origem=Ronald (tmux)
+
+[resposta retida: caminho_de_segredo -- nao se publica credencial nem caminho de segredo]
+
+## 23/12 00:55 · sessao f82bc73a9a0a · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
+
+RESUMO: verde | proximo: registrar o aval conferido | onde: app/docs/CORTES.md:1201
+
+### 1. Teto de uma volta
+
+**Confere.** O precedente existe e concede exceção expressa da mesma natureza.
+
+- `app/docs/PROMPTS.md:4178` — “excecao ao teto do DIA-POR-CLASSE so para os dois”.
+- `app/docs/CORTES.md:1223` — “excecao ao teto de 2 voltas de verificador so para esta volta, na forma do DIA-GA-GB-ULTIMA-VOLTA-2112-1135”.
+
+O teto anterior está em `app/docs/CORTES.md:1201`. O x_1, por corte literal do Ronald, concede precisamente mais uma volta.
+
+A ENTRADA-DE-OBRA e o LACO julgam pelo teto escrito. A exceção altera esse teto para a causa D.
+
+- `CLAUDE.md:277-281` — “toda obra nasce com o teto escrito no contrato”.
+- `CLAUDE.md:231-233` — “Estourado o teto, decide so entre reduzir ao que cabe no teto ou encerrar”.
+
+O B3 também não impede a volta. `.claude/skills/paradas-e-avais/SKILL.md:21-23` determina que “o B3 segura so o MERGE da obra”. Sua eventual liberação continua sujeita ao rito das linhas 24-34. Estado atual do B3 [nao verificado].
+
+### 2. Bloqueio 3 e a VAO
+
+**Confere no recorte autorizado.**
+
+O corte anterior estabelece em `app/docs/CORTES.md:1214` que “a heranca de calcular_mes, o agrupador do oraculo e a completude do propositor nao ganham construtor na DIA”.
+
+A lei específica estabelece em `app/docs/LEIS.md:155` que “jornada nao atravessa troca de vinculo”.
+
+A contradição do teste também está presente na cópia. `app/ponto/tests/test_ramo2_heranca_vao.py:441-443` exige os 240 e os 300 minutos no vínculo anterior.
+
+O x_1, itens (1) e Proibido, autoriza a cura dos três bloqueios por fora do motor. Isso abrange a fronteira entre vínculos pela L-132. A herança interna de `calcular_mes` permanece atribuída à VAO, conforme `app/docs/CORTES.md:1214`. Eventual necessidade de alterar o motor exige o `!` previsto em `CLAUDE.md:123,194-196`.
+
+Viabilidade concreta da cura integral por fora do motor [nao verificado].
+
+### 3. Motor
+
+**As duas referências conferem exatamente.**
+
+- `app/docs/CORTES.md:1206` — “os 3 lugares de _periodos_pelo_marco e o do fallback de calcular_mes caem no dia civil”.
+- `app/docs/CORTES.md:1213` — “A e B esperam o item (1): este texto nao da ! novo no motor”.
+
+O fallback permanece em `app/ponto/motor_calculo_v2.py:2798`:
+
+```python
+data_jornada = _dia_turno_juiz.get(entrada_local, entrada_local.date())
+```
+
+A zona inviolável está em `CLAUDE.md:123` — “ponto/motor_calculo_v2.py: so com aval explicito do Ronald”.
+
+### 4. DIFF e competências
+
+**Cabe na lei viva.** A medida na sombra pode abranger as três competências nas quatro empresas.
+
+- `app/docs/LEIS.md:160`, L-113 — “DIFF de impacto publicado ANTES de ato de frota”.
+- `app/docs/LEIS.md:127`, L-092 — “depois do export, diferenca nao se aplica”.
+- `app/docs/CORTES.md:799`, COMP11-SEM-TRAVA — “a 10 e a 11 recalculam pela L-113 quando qualquer evento mexer”.
+- `app/docs/CORTES.md:1280` emenda expressamente a restrição anterior do TETO-PAUSA, item (6) — “a comp 11 se regrava”.
+
+**Situação documentada na cópia**
+
+| Competência | Último estado documentado |
+|---|---|
+| 10/2026 | Paga à mão, sem TXT, com holerite publicado. `app/docs/CORTES.md:1251,1281`. |
+| 11/2026 | Sem TXT vigente nas quatro empresas na conferência de 22/12. `app/docs/RELATO.md:1222,1267`. |
+| 12/2026 | Sem TXT vigente na conferência anterior à regravação de 22/12. `app/docs/RELATO.md:1222`. |
+
+Vigência efetiva dos TXT hoje [nao verificado]. O juiz que responde essa pergunta é `app/folha/export.py:670-685`.
+
+O pouso tem ainda a regra posterior, POUSO-REGRAVA, incorporada ao DINHEIRO item 1. `.claude/skills/dinheiro-e-exportacao/SKILL.md:30-35` exige regravação de “toda competencia sem TXT vigente, sem tranca, fora da `GUARDA_COMPETENCIA` e sem holerite publicado em que a conta mudou”.
+
+Consequências:
+
+- Comp 10 entra no DIFF de leitura, ficando fora da regravação pelo holerite publicado. `app/docs/CORTES.md:1281-1282`.
+- Comps 11 e 12 seguem a regra de regravação e medida da porta, conforme a situação no ato do pouso. `app/docs/CORTES.md:1277`.
+- Competência com TXT vigente pode ter seu impacto medido em leitura, preservando o gravado pelo limite literal do x_1. A distinção é material porque o caminho genérico de recálculo tem a guarda restrita à comp 09. `app/ponto/services/fechamento.py:39-53,752,779`.
+
+### 5. Catraca
+
+**A conta fecha.**
+
+| Estado | Sítios J |
+|---|---:|
+| Registro da cópia examinada | 28 |
+| Retiradas da causa D | 3 |
+| Saldo esperado | 25 |
+
+Contei os ordinais do registro, conforme o próprio desdobramento de `app/ponto/tests/test_contract_no_batida_date.py:390-409`. São 24 linhas J, com quatro ocorrências adicionais na linha 304.
+
+Os três lugares D estão nas linhas 337, 341 e 342 desse arquivo.
+
+A catraca mora em `app/ponto/tests/test_contract_no_batida_date.py:409`:
+
+```python
+DIVIDA_DIA_DA_BATIDA = {chave: dados for chave, dados in ALLOWLIST.items() if dados[0] == 'J'}
+```
+
+O anexo x_2 informa 25 na D3c, compatível com a queda registrada em `app/docs/RELATO.md:1088`. O número efetivamente no ar permanece [nao verificado].
+
+### 6. Demais leis e cortes
+
+Nenhuma divergência impeditiva identificada no texto.
+
+| Regra | Trecho decisivo e conferência |
+|---|---|
+| PRINCIPIO | “Bloqueiam a regressao criada pela volta, o bug provado no caminho da fatia”. O x_1 exige a cura antes do pouso. `CLAUDE.md:166-178`. | [nao verificado]
+| L-111 | “Ela se APAGA no ato”. Eventuais órfãos da cura seguem sujeitos à retirada no mesmo commit. `app/docs/LEIS.md:139`. |
+| L-114 | “O DIFF de frota roda uma vez [...] so para dizer quem muda e quanto”. Os REDs pela regra certificam, e o DIFF mede impacto. `app/docs/LEIS.md:159`. |
+| L-117 | “Lei nova so nasce de corte LITERAL do Ronald”. A L-132 já responde o caso. `app/docs/LEIS.md:140,155`. |
+| CODEX-SO-CONSTROI-V2 | “construir; conferir aval; o verificador de volta”. A leitura final independente continua obrigatória. `app/docs/CORTES.md:1095-1097`. |
+| ORDEM-VIVA | “a DIA-DA-BATIDA-JUIZ-UNICO entra no PRODUTO”. A ordem específica posterior estabelece D, E, G, F, H, C. `app/docs/CORTES.md:879,1213`. |
+| TXT-ECONOMIA-PRODUTO-V2 | A abertura do tempo 3 foi emendada para o pouso do cb1. O cumprimento consta no registro. `app/docs/PROMPTS.md:4193,4199`, `app/docs/RELATO.md:136-138`. |
+
+O Pronto do x_1 continua sujeito à suite inteira verde e ao opus final por ser mão única. `CLAUDE.md:163-178`, `.claude/skills/cura-e-selos/SKILL.md:50-54`.
+
+### 7. Fila e consistência interna
+
+- **Pousar o limpo.** O item (3) do x_1 permite pouso de recorte efetivamente livre de bloqueios, sujeito aos portões vigentes. A alternativa de encerrar com dívida registrada cobre a impossibilidade desse recorte. `CLAUDE.md:166-178`. [nao verificado]
+- **Commit 7fd0d3f86.** Confere com o registro da construção e da abertura do verificador em `app/docs/RELATO.md:1187,1192`. Identidade dos bytes do commit [nao verificado].
+- **Contraprova.** O x_2 declara dedução estática pela porta de produção. Duplicação efetivamente executada e seu impacto monetário [nao verificado]. A dúvida sustenta o bloqueio conforme `CLAUDE.md:169-171`.
+- **Selo v12.2.** A mudança às 19:51 está documentada em `app/docs/CORTES.md:1312,1339`. A execução do leitor e o resultado alegado para este aval [nao verificado].
+- **PROXIMO de 23/12 00:01.** Texto integral [nao verificado].
+
+**Veredito verde para o aval.** O texto autoriza a última volta dentro dos limites vigentes. A aprovação da cura e do pouso depende dos resultados dessa volta. `app/docs/CORTES.md:1201,1213-1217`, `CLAUDE.md:166-178`.
+
+## 23/12 00:55 · sessao 9f06a159a6f0 · TELA-DO-COLAB-NAVEGADOR-V2 · verificador · origem=Code
+
+RESUMO: verde | proximo: cumprir o aval TRES-RESPOSTAS-2312-0025 | onde: app/docs/CORTES.md:1222
+
+### 1. Última volta da TELA-DO-COLAB — VERDE [nao verificado]
+
+- **O molde existe.** O corte anterior diz literalmente “excecao ao teto de 2 voltas de verificador so para esta volta” e determina encerramento pela opção (b) se houver bloqueio confirmado ou reprovação final. O próprio molde foi executado dessa maneira. `app/docs/CORTES.md:1222-1225`.
+- A exceção expressa de Ronald é admitida pela lei viva, que reconhece decisões identificadas como “`corte Ronald` (decisao do proprio Ronald) ou `!` dele, que valem como ordem nos seus limites”. `CLAUDE.md:213-217`.
+- O aval original determina “PROIBIDO camera/selfie/GPS/SW/envio da batida, escritor da resposta, permissao da supervisao”. O transporte por `fetch` cabe nesse limite, pois o formulário já chama `responder_pergunta_disputa`, cujo escritor permanece `responder_pergunta_disputa_core`. O servidor já oferece o retorno HTTP 204 com `HX-Trigger`. `app/docs/PROMPTS.md:4185`, `app/templates/chamados/partials/_card_atendimento.html:80,174`, `app/chamados/views.py:1316-1324`, `app/core/respostas.py:176-181`.
+- Os cortes de ordem permitem a volta. O FOCO terminava no PODE-EMITIR da 11. O tempo 3 foi liberado pelo pouso do cb1, registrado às 03:26. A TELA consta expressamente nesse tempo e sua antecedente O199 está encerrada. `app/docs/PROMPTS.md:4180,4193,4199`, `app/docs/BACKLOG.md:9-11`, `app/docs/RELATO.md:143,1605`, `app/docs/CORTES.md:1222`.
+
+### 2. Smoke e duas cascas — VERDE [nao verificado]
+
+O smoke de Ronald vem **depois da entrada no ar**, para o recorte restrito aos templates de Chamados.
+
+- “.html muda NA HORA (sem cached.Loader)”. `.claude/skills/raias-e-pouso/SKILL.md:18`.
+- “template na arvore principal JA ESTA NO AR [...] e tira-lo e `!`”. `.claude/skills/raias-e-pouso/SKILL.md:39-40`.
+- O FRONT SEM SMOKE NAO SOBE abrange “`static/js/`, service worker ou template base”. O selo automatizado de front continua obrigado a renderizar as duas cascas ou provar o grafo de includes. `.claude/skills/front-ui/SKILL.md:15-17`.
+
+Safari e ícone satisfazem as modalidades pedidas por Ronald. A segunda casca depende de `modo_app`, cuja definição distingue WebView de PWA/browser. O ícone sozinho não comprova a cobertura das duas cascas. `app/core/utils.py:67-75`, `app/core/context_processors.py:195-210`.
+
+### 3. PREVIEW-REOFERECE-RECUSADA — VERDE [nao verificado]
+
+- O primeiro corte determina “sem construtor: eu decido de manha”. O segundo exige as duas medidas antes da decisão. `app/docs/CORTES.md:999,1303-1308`.
+- O resultado registrado confirma 600 oferecidas, 549 gravadas, 51 recusadas e alcance da cura de **12 respostas de 4 pessoas** nas três competências solicitadas. `app/docs/RELATO.md:4`.
+- A ENTRADA-DE-OBRA determina “Abaixo de 10 colabs e sem dinheiro errado ja exportado, vira correcao de cadastro ou lista ao DP, nao obra”. `CLAUDE.md:263-270`.
+
+As 28 respostas da competência 09 entregue têm destino legítimo na lista do DP, conforme a própria medida. A L-099 determina que “CADASTRO e BATIDA sao lista de admin, nao codigo”. O dono individual das 28 permanece [nao verificado]. `app/docs/RELATO.md:4`, `app/docs/LEIS.md:124`.
+
+### 4. O50-CELULA-APOS-DESLIGAMENTO — VERDE [nao verificado]
+
+O encerramento está sustentado pelo estado das quatro fatias.
+
+| Fatia | Destino registrado |
+|---|---|
+| 1/4 e 2/4 | Pousadas. `app/docs/BACKLOG.md:1525` |
+| 3/4 | Fechada sem construtor, lista ao DP de 5 colaboradores. `app/docs/RELATO.md:2102` |
+| 4/4 | “214 celulas de 4 colabs [...] = lista ao DP (L-099), sem construtor”. `app/docs/RELATO.md:2137` |
+
+A ENTRADA-DE-OBRA sustenta expressamente a saída por lista ao DP. O corte anterior preserva a proibição de tocar competências exportadas. `CLAUDE.md:269-272`, `app/docs/CORTES.md:927`.
+
+Nenhuma das quatro fatias fica sem destino registrado. A O155 continua identificada como dependência, com tratamento do passivo sujeito a `!` próprio. Seu destravamento efetivo permanece [nao verificado]. `app/docs/BACKLOG.md:1620`, `app/docs/PROMPTS.md:3959`.
+
+### 5. Dado pessoal — VERDE [nao verificado]
+
+O formato por identificador interno encontra precedente literal em “lista nominal por pk ao DP”, com registro de entrega sem nome ou CPF. `app/docs/RELATO.md:2102,2106`.
+
+A regra de publicação determina “SEM NOME e SEM CPF”, e o CLAUDE determina “Dado pessoal: nao exportar”. O formato solicitado cabe no padrão documentado da casa. O conteúdo efetivo das listas e eventual identificação indireta pelas datas permanecem [nao verificado]. `bin/relato.sh:2`, `CLAUDE.md:159`.
+
+### 6. Divergências de citação — FILA
+
+- As referências do x_2 a `RELATO.md:1207-1209,1221` estão deslocadas nesta cópia. As linhas pertinentes ao teto, à F1 e à reprovação são `app/docs/RELATO.md:3,1181,1230,1244`.
+- O x_2 contém uma fatia visual condicional. O aval expressamente deixa esse saldo fora da última volta, em concordância com o registro separado da TELA-DO-COLAB-VISUAL. `app/docs/BACKLOG.md:2731`.
+- O commit registrado do pouso da TELA é `26897db57`. Os números e horários das duas paradas conferem documentalmente. `app/docs/RELATO.md:3-4,1067`.
+- O literal do PROXIMO da O50 às 09:54, o histórico Git e a alteração do script v12.2 permanecem [nao verificado]. O fechamento da fatia 4 consta no RELATO. `app/docs/RELATO.md:2137`.
+
+**Conclusão:** nenhum bloqueio à execução do aval foi demonstrado pela lei viva consultada. `CLAUDE.md:213-217,269-282`, `app/docs/CORTES.md:1222-1225`.
+
+
+
+## 23/12 00:55 · sessao 89b97f41f02a · - · - · origem=Ronald (tmux)
+
+[resposta retida: caminho_de_segredo -- nao se publica credencial nem caminho de segredo]
 
 ## 23/12 00:43 · sessao 48fb16290e11 · SELOS-LENTOS-CENSO-300 · verificador · origem=Code
 
@@ -1288,295 +1480,4 @@ Achados decisivos:
 
 Nenhum teste foi executado, nenhum arquivo foi alterado. Duas janelas de leitura excederam o limite solicitado, circunstância comunicada ao agente principal. [nao verificado]
 
-## 22/12 22:58 · sessao dac32aefffca · - · - · origem=Ronald (tmux)
-
-## H. Arquivos e cruzamentos
-
-| Arquivo | Classificação e mudança |
-|---|---|
-| `bin/codex_pergunta.sh` | Pétrea, Codex constrói, opus confere. Grava tentativa na entrada e término pelo motivo efetivo. `bin/codex_pergunta.sh:347-358` |
-| `bin/hook_stop_fila1.py` | Pétrea. Substitui `_prova_censo` pela consulta ao registro, preservando a gramática e consumidores. `bin/hook_stop_fila1.py:863-922` |
-| `bin/registro_job.py` | Comum, núcleo genérico. Aproveita `decisao`, recuperação e leitura validada. `bin/registro_job.py:201-226,312-424` |
-| `bin/tests/test_registro_job.sh` | Comum hoje. Se passar a nomear o wrapper ou Stop, torna-se pétreo. `bin/codex_pergunta.sh:348-358` |
-| `bin/tests/test_hook_esperando_com_prova.sh` | Pétrea. Fixtures hoje dependem de wrapper falso vivo sem registro, inclusive handoff. `bin/tests/test_hook_esperando_com_prova.sh:193-236` |
-| `bin/tests/test_censo_antes_da_vaga.sh` | Pétrea. Atualiza fixture `casos_papel`, reancora `hook-verificador-prova-parei` no predicado novo, acrescenta registro aos imports cobertos pela comparação do x_6. Inventário de 168 preservado. `bin/tests/test_censo_antes_da_vaga.sh:1759-1774,2460`; x_6, hunk `ENTRADAS`. |
-| `bin/tests/test_rc_sem_colher.sh` | Pétrea. Migra a fixture de censo e mantém as provas dos consumidores. `bin/tests/test_rc_sem_colher.sh:477-483,596-602,692-693,1328-1331` |
-| `bin/tests/test_codex_pergunta.sh`, `test_codex_n_vagas.sh`, `test_codex_limite.sh` | Pétrea. As raízes de mentira que recebem o wrapper precisam receber também o registro. `bin/tests/test_codex_pergunta.sh:95,1066,1232`; `bin/tests/test_codex_n_vagas.sh:133-166`; `bin/tests/test_codex_limite.sh:11-19`. |
-| Selo específico novo de integração wrapper-registro-Stop | Pétrea pela menção aos arquivos protegidos. Casos isolados e leves. `bin/codex_pergunta.sh:348-358`. |
-
-O rito vigente vale imediatamente para obras abertas depois de 12/12 09:50, com Codex construtor, opus final completo, mão única e `APROVA-DIFF`. O bloco JUIZ-FECHADA está em `bin/codex_pergunta.sh:338-359`, e não nas linhas antigas indicadas pelo x_4. `CLAUDE.md:293-305`, `app/docs/CORTES.md:736-737`.
-
-**Recortes a anexar ao construtor**, com os bytes correspondentes aos seguintes intervalos da árvore após a cura E1, conforme `app/docs/CORTES.md:860`:
-
-- Wrapper `112-193`, `338-359`, `522-607`, `734-831`, `860-892`, `920-1018`, `1140-1268`.
-- Núcleo `18-99`, `102-142`, `201-269`, `272-365`, `366-425`, `447-484`, `506-561`, interface CLI e `medida`.
-- Stop `678-749`, `863-922`, `950-1025`.
-- Testes `test_censo_antes_da_vaga.sh:1759-1774,2218-2261,2460`, `test_hook_esperando_com_prova.sh:193-236`, `test_rc_sem_colher.sh:477-483,596-602,692-693,1328-1331`. [nao verificado]
-- O trecho de `ENTRADAS`, da comparação de bytes e os mutantes do porteiro contidos no x_6, com linhas conferidas na árvore da junção [nao verificado].
-
-O cruzamento E1 é em `bin/registro_job.py:447-462,506-561` e `bin/tests/test_registro_job.sh:841-888`. A cura do E1 precede a abertura da b, conforme x_1 item 2 e x_5. O x_6 cruza o selo do censo, o selo das vagas, handoff e o transporte da ocasião na volta/suite/host. A junção precisa conservar as alterações da a16c e a opção `--volta-intermediaria`, sem restaurar o código antigo na integração.
-
-## I. Selos e tempo
-
-- A volta do meio roda a bateria de host pelo diff em `bin/`, `.claude/` ou `app/docs/`. O critério está em `bin/suite_impacto.py:199-216,293-309`.
-- A bateria percorre `bin/tests/test_*.sh`, teto de 300 s, com exceção do censo a 420 s. `bin/suite_impacto_host.sh:42-94`.
-- As mudanças no wrapper e no Stop atingem diretamente as entradas da comparação do x_6. Mudança em qualquer um deles ou em `bin/disjuntor.py` obriga os 168 mutantes também na volta do meio. **A inclusão do novo import `registro_job.py` no conjunto explícito `ENTRADAS` é necessária**, inclusive para futura reutilização correta da prova. O x_6 ainda não o inclui. x_2, PROVA-POR-ENTRADA itens 1-3, x_6 hunk `ENTRADAS`.
-- Pre-opus e pouso sempre executam os 168. x_2, PROVA-POR-ENTRADA item 3. [nao verificado]
-- Tempos históricos registrados na cópia:
-
-| Selo | Tempo/teto |
-|---|---|
-| Censo | 290,5 → 277,2 s, outra medição 423,4 s contra 420. `app/docs/RELATO.md:1063,1702`. x_2 fornece 389,67 s e 601,84 s sob cargas distintas. |
-| Vagas | 281 s e 412 s conforme carga contra 300. `app/docs/RELATO.md:11687`. |
-| Wrapper | 361 s candidata e 363 s base contra 300. `app/docs/RELATO.md:6746`. |
-| B3 | 296 s contra 300 na base em uma medição. `app/docs/RELATO.md:6746`. |
-
-Tempos atuais da árvore que vai pousar e da bateria de hoje [nao verificado]. Concentrar novos casos e mutantes de integração em selo pequeno, fora do laço das 168 mutações. Migrar os controles existentes sem ampliar a família repetida, mantendo a mordida do mutante de papel e a prova por entrada. O inventário e julgamento atuais estão em `bin/tests/test_censo_antes_da_vaga.sh:2218-2261`.
-
-## J. Leis e instrumento
-
-- L-001 origem, L-002 testemunha lê, L-003 medida na fonte, L-004 escopo literal, L-005 cópia, L-007 escritor único. `app/docs/LEIS.md:59-65`.
-- L-074 RC do processo, precedente aplicável à suite. L-076 proteção de segredo no argv. `app/docs/LEIS.md:103,105`.
-- L-105 pouso próprio de instrumento, L-111 retirada do sítio órfão, L-117 moratória de lei, L-123 padrão nomeado, L-127 Parallel Change. `app/docs/LEIS.md:133,139-140,146,150`.
-- RED primeiro, prova adversarial, pergunta da semântica e pre-verificador no alcance completo dos campos. `CLAUDE.md:22-30`; `.claude/skills/cura-e-selos/SKILL.md:13-54`.
-- Padrões `Single Writer Principle`, `Single Source of Truth`, `Parallel Change / Expand-Contract`. `app/docs/GLOSSARIO.md:11-12,19`.
-- Juízes novos **0**. A porta existente continua decidindo admissão e resultado, e o Stop continua decidindo a prova de espera. `app/docs/CORTES.md:756`.
-
-Contrato de instrumento, conforme `app/docs/PISTA.md:174-180`:
-
-1. Quem chama — wrapper nas cinco funções, por tentativa individual, com identidade do pai quando existente. `bin/codex_pergunta.sh:145-149`, `bin/registro_job.py:259-269`.
-2. Quem espera — chamadores atuais, Stop consulta a fonte e identidade do produtor. `bin/hook_stop_fila1.py:867-922`.
-3. Falha e limite — falha do registro observável e RC original da porta, orçamento limitado da gravação. `bin/registro_job.py:46-64,386-424`.
-4. Medida — nos três dias posteriores ao pouso, proporção de vermelhos com causa maior que 42%, por tentativa, cobertura e incompletos explícitos. `app/docs/CORTES.md:756`.
-5. Quem desliga — sessão pelo rito de reversão do pouso próprio em caso de defeito comprovado do instrumento. `app/docs/LEIS.md:133`.
-
-## K. Fora da fatia
-
-A autorização cobre o registro paralelo e a migração de um leitor. Troca do wrapper, orquestrador antecipado, nova política de vaga/cota/B3, isolamento, alterações na JUIZ-FECHADA, desativação de outras trilhas, aumento de teto, alteração da ordem de pousos ou execução concorrente de construtores no mesmo arquivo seguem vedados. `app/docs/CORTES.md:738,756,765`; x_1 itens 2-5 e proibidos, x_2 PROVA-POR-ENTRADA.
-
-O RUNNER.md continua sendo reescrito pela sessão a cada colheita prevista, com as duas linhas de topo, sem novo instrumento. `app/docs/CORTES.md:850`.
-
-## L. Perguntas de lei
-
-**Zero.** A autorização para escrever vem do RUNNER-REGISTRO-DO-JOB, e a mudança da ordem temporal inicial vem do x_1. A proibição anterior de trocar o wrapper permanece vigente, e o rito da pétrea coincide com o aval. `app/docs/CORTES.md:736-738,756,765`; `CLAUDE.md:293-305`.
-
-O tratamento de registro morto, a preservação do RC e o encaixe dos campos são definições técnicas dentro do corte. `CLAUDE.md:195-205`. A cobertura de produção, o fim das baterias em curso, os respectivos pousos e a cura E1 posterior a esta cópia estão [nao verificado].
-
-## 22/12 21:20 · sessao 0a25778f7def · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-RESUMO: achado | proximo: Code rodar a suite e conferir T3 | onde: app/ponto/tests/test_ramo2_heranca_vao.py:459
-
-Relatório completo, com causa e cura teste a teste, em [r.md](/tmp/tmp.mVawdB39IW/r.md). [nao verificado]
-
-- Diff restrito aos três arquivos autorizados. As 260 asserções foram preservadas.
-- 19 casos diretos passaram localmente.
-- **Mutante de entrada:** substituir `dias_das_batidas` por `{}` provocou 29 falhas de asserção nos 19 casos, sem erros técnicos. [Prova](/tmp/tmp.mVawdB39IW/r.md:80)
-- **Mutante T4:** restaurar a assinatura antiga do dublê provocou dois erros adicionais de argumento inesperado. [Prova](/tmp/tmp.mVawdB39IW/r.md:59)
-
-**Achado T3:** expectativas legadas atribuem 540 minutos à véspera em casos de virada. A L-132 determina 240 minutos em D e 300 em D+1 quando há jornada nova. As expectativas foram preservadas e os casos estão enumerados no [relatório](/tmp/tmp.mVawdB39IW/r.md:45).
-
-Suite completa e certificação pelo Code e opus [nao verificado]. [nao verificado]
-
-LEI-AKITA: juizes novos=0, padrao=Single Source of Truth.
-
-## 22/12 21:18 · sessao 9c3f768afe83 · ESMERIL-DA-FABRICA · leitura · origem=Code
-
-RESUMO: achado | E1 curado: NAO | proximo: corrigir a abertura tardia e acrescentar RED | onde: bin/registro_job.py:457-462,559-561
-
-**NAO.** O defeito original foi corrigido para descendentes que já escreveram o fato inicial. Permanece um contraexemplo quando o descendente fecha o descritor 8 e ainda não escreveu esse fato. O titular pode apagar a pasta antes da abertura herdada. (`bin/registro_job.py:457-462,513-514,559-561`)
-
-## 1. Caminho completo
-
-| Passo | Código da cópia |
-|---|---|
-| Criação da pasta | `_job_abre` cria `/tmp/registro-job-sombra.XXXXXX`, reserva o titular e exporta a pasta e seu id. `bin/sombra.sh:589-595` |
-| Aquisição da posse | `trancar_sombra` abre o FD 8, adquire o flock e exporta a marca de herança. `bin/sombra_trava.sh:21-38` |
-| `--com-a-sombra` | Adquire a posse, executa o comando recebido e conserva seu retorno. `bin/sombra.sh:659-668` |
-| `--rodar` | Abre seu próprio job, adquire ou herda a posse e captura o bruto do container. `bin/sombra.sh:630-641,690-701` |
-| `--conferir` e `--cobre-competencia` | Passam pela abertura comum e executam suas respectivas operações. Quando herdadas, usam `abre-adiado`. `bin/sombra.sh:583-588,631-641,670-682` |
-| `simular_folha.sh` | Repete o protocolo de titular ou herdada. `foto` chama as duas conferências e `par` chama duas fotos e a comparação. `bin/simular_folha.sh:73-115,124-129,159-166` |
-| `diff_janela_he_total.sh` | Repete o protocolo, instala EXIT sob `set -e` e chama as duas conferências. `bin/diff_janela_he_total.sh:12,30-80` |
-
-No módulo, `abre_adiado` escreve um JSON inicial por tentativa, com id próprio, pai, declaração e identidade. `fecha_adiado` acrescenta o resultado e o instante de conclusão. `_fato_local` substitui atomicamente o arquivo temporário. (`bin/registro_job.py:122-124,259-269,435-484`)
-
-No EXIT, o titular grava seu fato final, fecha seu FD 8 e chama `recolhe`. A chamada herdada grava seu fato local. (`bin/sombra.sh:608-625`, `bin/simular_folha.sh:98-115`, `bin/diff_janela_he_total.sh:55-72`)
-
-A decisão de publicar e apagar pertence a `_recolhe_adiados`. A função verifica a devolução da posse, publica os registros pelo módulo, remove os fatos finais publicados e apaga a pasta quando não encontra mais JSONs de filhos. (`bin/registro_job.py:492-561`)
-
-## 2. Titular sai com descendente aberto
-
-**Se o descendente conserva o FD 8**, a pasta fica. `_posse_devolvida` falha na tentativa de flock não bloqueante e `_recolhe_adiados` retorna antes da publicação e da limpeza. (`bin/registro_job.py:492-514`)
-
-Depois da conclusão do descendente e da devolução efetiva da posse, `recupera` chama `_recolhe_adiados` para publicar o fato. Existem chamadores reais do recuperador.
-
-- `medida`, antes de ler os registros. (`bin/registro_job.py:769-777`)
-- `abre_porta`, durante a abertura. (`bin/registro_job.py:386-396`)
-- `abre_adiado`, na abertura de um novo titular. (`bin/registro_job.py:463-468`)
-- `executa`, depois de publicar `rodando`. (`bin/registro_job.py:665-672`)
-
-A recuperação tem caminho operacional. Sua próxima ocorrência em produção é [nao verificado].
-
-## 3. Contraexemplos
-
-| Caso | Resultado pela leitura |
-|---|---|
-| Descendente fecha FD 8, mas já tem fato inicial | **Atrasa.** O coletor publica o filho aberto e mantém seu arquivo até a conclusão. `bin/registro_job.py:538-561` |
-| Descendente conserva FD 8 e ainda não tem fato inicial | **Atrasa.** O flock impede a coleta enquanto a posse estiver retida. A lista `adiados_abertos` pode ficar desatualizada, pois é fotografada no fechamento do titular. `bin/registro_job.py:482-489,513-514,535-537` |
-| **Descendente fecha FD 8 e ainda não tem fato inicial** | **Perde o registro.** O coletor encontra zero filhos, apaga o JSON do titular e remove a pasta. A abertura posterior falha. `bin/registro_job.py:426-431,457-462,559-561` |
-| Dois descendentes com fatos iniciais | **Atrasa.** Cada um tem id e arquivo próprios. A pasta permanece enquanto houver fato de filho pendente. O descendente de abertura tardia continua exposto ao contraexemplo anterior. `bin/registro_job.py:450-462,538-561` |
-| Titular morto por TERM | Se o EXIT concluir, segue o fechamento normal. Se morrer antes do fato final, o recuperador pode fechar o titular com RCs nulos e recolher os filhos. A execução efetiva do EXIT nesse cenário é [nao verificado]. `bin/sombra.sh:606-625`, `bin/registro_job.py:526-537` |
-| Titular morto por HUP | Mesma rota de recuperação quando faltar o fato final. O resultado efetivo do EXIT é [nao verificado]. `bin/sombra.sh:606-625`, `bin/registro_job.py:526-537` |
-| Titular morto por KILL | **Perde o RC não registrado do titular.** Os fatos existentes dos descendentes continuam recuperáveis após a devolução da posse, desde que a pasta e os metadados tenham sido criados. `bin/registro_job.py:451-462,526-558` |
-| Falha na publicação durável do fato final | **Atrasa**, se o fato local estiver íntegro. A remoção do arquivo do filho ocorre depois da publicação. `bin/registro_job.py:545-558` |
-| Falha na escrita do próprio fato local | **Pode perder o registro final.** O erro é tolerado pelo EXIT da porta. `bin/registro_job.py:471-484,907-909`, `bin/sombra.sh:613-615` |
-| Descendente morre sem fato final | **Vazamento possível.** Seu JSON aberto nunca satisfaz a condição de remoção. A recuperação genérica também exclui registros externos em execução. `bin/registro_job.py:357-363,460-461,557-561` |
-
-O contraexemplo decisivo é esta sequência.
-
-1. O comando de `--com-a-sombra` deixa um descendente em segundo plano que fecha o FD 8, conservando o ambiente herdado. (`bin/sombra.sh:595,668`, `bin/sombra_trava.sh:26-38`)
-2. O titular sai antes de o descendente executar `abre-adiado`. (`bin/sombra.sh:608-625`)
-3. `_recolhe_adiados` encontra a posse devolvida e nenhum JSON de filho. Remove a pasta. (`bin/registro_job.py:513-514,559-561`)
-4. O descendente tenta abrir sua chamada herdada. A validação da pasta falha, `_JOB_ID` fica vazio e a chamada segue sem registro. (`bin/registro_job.py:426-431,448-449`, `bin/sombra.sh:586-588,611-618`)
-
-## 4. RED existente
-
-**R22** cobre o descendente em segundo plano tanto conservando quanto fechando o FD 8. (`bin/tests/test_registro_job.sh:841-864`)
-
-Ele exige:
-
-- Pasta preservada após o EXIT normal do titular. (`bin/tests/test_registro_job.sh:867-870`)
-- Estado dos registros coerente com a retenção da posse. (`bin/tests/test_registro_job.sh:871-877`)
-- Dois registros terminados, ligados pelo id do titular, após `medida`. Identidade, declaração, lista de adiados e remoção final da pasta também são conferidas. (`bin/tests/test_registro_job.sh:878-888`)
-
-**Sim**, falharia diante da remoção prematura descrita em x_1, pela asserção da linha 870.
-
-A lacuna do RED é que o titular espera o marcador `aberto`, produzido quando a chamada filha já está dentro da operação. Portanto, a abertura inicial precede a saída do titular. (`bin/tests/test_registro_job.sh:849-861`, `bin/sombra.sh:641,670`)
-
-## 5. Menor cura e RED faltante
-
-- **`bin/registro_job.py`, `abre_adiado` e `_recolhe_adiados`.** Usar os metadados duráveis do titular para permitir uma abertura herdada tardia, inclusive recriando a pasta validada após uma coleta anterior. Coordenar a abertura e a remoção final por uma trava local estável, independente do FD 8. A publicação durável continua condicionada à devolução da posse. Os pontos a corrigir são `bin/registro_job.py:447-462,506-561`.
-- **`bin/registro_job.py`, `_recolhe_adiados`.** Reconciliar também o filho comprovadamente morto sem fato final, com RC desconhecido, para permitir a limpeza após sua publicação. (`bin/registro_job.py:127-142,526-532,538-561`)
-- **`bin/tests/test_registro_job.sh`, R22.** Acrescentar uma variante em que o descendente fecha o FD 8 e aguarda autorização **antes** de chamar `--conferir`. Aguardar o EXIT do titular, liberar a abertura herdada, chamar `medida` e exigir os dois registros terminados e a pasta removida. Essa variante expõe a remoção prematura nas linhas `bin/registro_job.py:559-561`.
-
-**Execução dos REDs, incidência em produção e confirmação independente do hash:** [nao verificado].
-
-Duas janelas de leitura ultrapassaram aproximadamente 120 linhas sem justificativa prévia (`bin/sombra.sh:571-704`, `bin/registro_job.py:426-569`).
-
-**5. COMANDO — SIM.** `executa` grava um rótulo da lista fechada ou `opaco`, com a contagem de argumentos. R8 exercita explicitamente o segredo no nome do executável. (`bin/registro_job.py:587-593,577-581,40-42`, `bin/tests/test_registro_job.sh:308-322`)
-
-## 22/12 21:18 · sessao 0d5c8aab756e · ESMERIL-DA-FABRICA · leitura · origem=Code
-
-RESUMO: achado | ordem: a16c, fatia b, orquestrador | proximo: fechar a cobertura do Codex na fatia b | onde: bin/registro_job.py:700
-
-**PRECISA DA FATIA B.**
-
-O registro da a16c conhece o término do processo supervisionado, mas perde decisões do wrapper que determinam o próximo passo da obra. Dois resultados que exigem ações diferentes podem produzir recibos indistinguíveis. (`bin/registro_job.py:402-406,692-700`, `bin/codex_pergunta.sh:522-535`)
-
-## 1. Cobertura dos jobs pela a16c
-
-O módulo já possui `reservado_em`, `rodando_em`, `terminado_em`, `rc_executor`, `rc_job`, `veredito`, `decisao` e `evidencia`. A contratação desses campos pelas portas é que determina sua utilidade. (`bin/registro_job.py:259-269,299-341`)
-
-| Job | Registro existente e escritor |
-|---|---|
-| Construtor | Parcial nas trilhas antigas do wrapper. A projeção da vaga nasce depois da admissão. Recusas anteriores ficam descobertas. `bin/codex_pergunta.sh:747-807,578-606` |
-| Verificador | Parcial. Wrapper escreve `chamadas.log` e, no sucesso, `.id`. Falta registro próprio com causa terminal. `bin/codex_pergunta.sh:856-889,1246-1258` |
-| Leitura/censo | Mesma cobertura parcial do verificador. `bin/codex_pergunta.sh:856-889,1156-1161` |
-| Recorte | Suite escreve registro com início, fim, RC e veredito, podendo resultar em `SEM CAUSA`. `bin/suite.sh:50-83,1018-1023` |
-| Volta | A própria volta escreve o resultado composto, preservando o bruto da perna determinante. `bin/volta_intermediaria.sh:16-46,148-160` |
-| Inteira | Suite escreve o registro, inclusive identidade do pedido remoto e RC recebido. `bin/suite.sh:729-740,788,865-875,893-894` |
-| Bateria de host | `suite_impacto_host.sh` escreve o registro da bateria. Parte dos vermelhos permanece sem causa específica. `bin/suite_impacto_host.sh:16-39,42-93,466-469` |
-| Sombra | `sombra.sh` escreve o registro. Publicação adiada até devolver a trava. `bin/sombra.sh:571-642` |
-| Inteira de pouso | Suite da própria candidata escreve o registro, se ela contém a instrumentação. Aceite depende do certificador. `bin/suite.sh:856-861,883-887` |
-| Ato de pouso | Decisão da sessão. Pode ter registro externo pela entrada `executa`. Cobertura integral do ato [nao verificado]. `app/docs/CORTES.md:762-765`, `bin/registro_job.py:584-700` |
-
-### O Codex lançado pelo próprio orquestrador
-
-| Caminho | O que o recibo comprova |
-|---|---|
-| ACORDA → `lanca.sh` | A passagem grava `LANCADO` e PID. O leitor descarta o RC entregue pelo titular. O registro `acorda` pode terminar verde enquanto o filho continua executando. `bin/acorda.py:196-214,238-247,289-303` |
-| `executa` → `lanca.sh` | Início, término e RC do script supervisionado. A propagação do RC interno depende do script. Implementações reais dos lançadores [nao verificado]. `bin/registro_job.py:584-593,668-700` |
-| `executa` → wrapper diretamente | Término e RC final do wrapper. Em retorno vermelho ordinário, grava `decisao=retorno` e `veredito=SEM CAUSA`. `bin/registro_job.py:402-406,692-700` |
-
-O x_5 fornecido retira o registro da própria passagem da ACORDA. O diff apresentado continua carente de publicação terminal do Codex filho. (`x_5`, hunks de `bin/acorda.py:237,247`)
-
-## 2. Dependências efetivas da fatia b
-
-A fatia b precisa alimentar os campos já existentes na origem das decisões do wrapper. O formato definitivo dessa integração está [nao verificado].
-
-| Transição | Fato necessário | Recibo disponível hoje |
-|---|---|---|
-| Despachar | Admissão efetiva e identidade da tentativa | Titular e locks existentes respondem pela disponibilidade dos recursos. Essa consulta independe da b. `bin/codex_admissao.py:224-295` |
-| Esperar | `estado`, identidade do executor e obra exata | Leases respondem pela posse do construtor. Para censo/leitura, `_prova_censo` ainda procura processos em `/proc`. `bin/codex_admissao.py:148-175`, `bin/hook_stop_fila1.py:867-907` |
-| Colher | `terminado`, `rc_job`, `rc_executor`, `decisao` e evidência da tentativa | `executa` conhece o retorno externo. `.rc` do wrapper só cobre determinadas saídas do construtor e contém RC, chamada e fim. `bin/registro_job.py:684-700`, `bin/codex_pergunta.sh:868-880` |
-| Recusa de vaga | Motivo `SEM_VAGA`, associado ao RC 75 | Existe `CODEX_RESULTADO`, protocolo explícito em stderr do construtor. Falta sua publicação no registro da tentativa. `bin/codex_pergunta.sh:522-535,760-770` |
-| Limite de uso | Motivo `LIMITE`, também RC 75 | Mesmo marcador para construtor. `limite.log` registra hora, obra e mensagem, sem identidade individual da tentativa. `bin/codex_pergunta.sh:1223-1232` |
-| Lease perdida | Motivo `LEASE_PERDIDA`, RC 3 | Marcador e `.recusa` em determinados caminhos. A própria projeção da vaga pode ficar sem fechamento quando o titular deixa de responder. `bin/codex_pergunta.sh:578-599,1152,1204-1214` |
-| Verificador com bloqueio | Resultado do laudo e decisão da sessão | Já existe `RESUMO: bloqueia N`, identidade `.id` e triagem vinculada à resposta. A b fornece o término da chamada, e o juiz existente fornece a decisão. `.claude/skills/codex-e-agentes/SKILL.md:61-70`, `bin/disjuntor.py:1701-1727` |
-
-O `CODEX_RESULTADO` merece atenção. É um recibo de máquina legítimo que o chamador pode capturar diretamente. Sua cobertura é parcial, restrita ao construtor após a instalação dos traps, e `executa` não incorpora seu conteúdo ao resultado terminal. (`bin/codex_pergunta.sh:117-191,522-535,606-607,889`, `bin/registro_job.py:699-700`)
-
-A migração de `_prova_censo` completa o leitor previsto no PRONTO 3 do registro. Sua função é provar a espera existente do Stop. (`app/docs/CORTES.md:756`, `bin/hook_stop_fila1.py:867-922`, x_2, seção 7)
-
-## 3. A proibição do wrapper velho
-
-**Ler exclusivamente um recibo da a16c não viola, por si, a proibição.** A entrada `executa` pertence ao runner e pode chamar o wrapper como porta existente. (`app/docs/RELATO.md:11615-11619`, `bin/registro_job.py:584-700`)
-
-O problema é a insuficiência daquele recibo para conduzir toda a esteira. Fazer do `--encadeia` ou das trilhas antigas do wrapper a autoridade de despacho contraria o corte. (`app/docs/CORTES.md:763-765`, `bin/codex_pergunta.sh:1260-1266`)
-
-## 4. A origem do pré-requisito escrito no x_1
-
-A frase **“Registro fatias a e b: pré-requisito obrigatório”** é conclusão da leitura do x_1, seção 6.
-
-O corte do orquestrador estabelece literalmente:
-
-> “comecar antes do registro do job pousar.”
-
-Essa é uma das ações proibidas. (x_4:810, `app/docs/CORTES.md:765`)
-
-O corte do registro estabelece:
-
-> “Os lancadores de hoje (wrapper do Codex, suite, volta, ACORDA) passam a gravar nele” [nao verificado]
-
-E exige:
-
-> “todo job lancado depois do pouso tem registro com estado final e causa” [nao verificado]
-
-(x_4:801, `app/docs/CORTES.md:756`)
-
-A divisão posterior identifica expressamente a fatia b como wrapper e `_prova_censo`. O quadro original enumera b antes do orquestrador. (`app/docs/RELATO.md:11584`, `app/docs/CORTES.md:786`)
-
-Portanto, a conclusão do x_1 tem fundamento tanto funcional quanto no alcance do corte original.
-
-## 5. Contraexemplos
-
-**Se o orquestrador começar somente com a16c:** um construtor recusado por `SEM_VAGA` e outro encerrado por `LIMITE` podem produzir exatamente o mesmo resultado externo.
-
-```text
-rc_executor = 75
-rc_job      = 75
-veredito    = SEM CAUSA
-decisao     = retorno
-```
-
-O primeiro deve preservar a vez. O segundo deve seguir pela alternativa autorizada. Uma decisão uniforme pode deixar trabalho pronto parado, provocar nova tentativa inútil ou acordar a sessão desnecessariamente. (`bin/codex_pergunta.sh:523-525,760-770,1223-1232`, `bin/registro_job.py:402-406,699-700`)
-
-**Contraexemplo da própria ordem escolhida:** mesmo com a b pousada, duas passagens que chamem `executa` com o mesmo ID podem repetir o efeito. A segunda reserva é recusada, mas `executa` prossegue sem registro. O caso está expresso no selo escrito. (`bin/registro_job.py:272-292,590-602`, `bin/tests/test_registro_job.sh:642-646`)
-
-Logo, a b é necessária e o contrato de despacho ainda precisa garantir idempotência.
-
-## 6. Ordem e fecho do contrato
-
-**`a16c, fatia b, orquestrador`**
-
-O contrato do orquestrador deve exigir:
-
-- Registro próprio do Codex desde a entrada, incluindo recusas anteriores à admissão, RC bruto, RC final e motivo declarado pelo wrapper. (`app/docs/CORTES.md:756`, `bin/codex_pergunta.sh:522-535`)
-- Reserva de despacho pela identidade lógica do passo, vinculada à tentativa, com consumo único do resultado. (`bin/acorda.py:216-247`, `bin/registro_job.py:272-292,590-602`)
-- Avanço condicionado ao aceite competente, inclusive triagem do verificador e certificação da inteira de pouso. (`.claude/skills/cura-e-selos/SKILL.md:38-54`, `bin/suite.sh:856-861`)
-- Reconsideração do passo quando a vaga estiver disponível, conservando as decisões dos juízes existentes. (`app/docs/CORTES.md:763-765`)
-
-O PRONTO medido, a implantação em produção e o hash Git efetivo estão [nao verificado].
-
-Entrega somente no chat, sem alterações de arquivos ou execução de testes. Uma janela de leitura excedeu o limite solicitado de aproximadamente 120 linhas (`bin/registro_job.py:259-425`).
-
-_6577 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6581 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
