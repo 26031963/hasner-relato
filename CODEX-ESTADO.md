@@ -1,7 +1,51 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 16:10** · publicado em **23/12/2026 16:11** (UTC-3)
+> Ultima resposta processada: **23/12/2026 16:20** · publicado em **23/12/2026 16:20** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 16:20 · sessao 97c9e1476360 · - · - · origem=Ronald (tmux)
+
+**O200 — FECHAR.** Pousada em 08/10, `6c53bc46` (anexo `BACKLOG.md:1669`; cópia `app/docs/BACKLOG.md:1667`).
+
+- PINO e juiz leem `classificar_posicao` e `raio_do_posto`. O primeiro traduz a classe em cor, enquanto o escritor grava o alerta. O cadastro recusa raio ≤ 0, e o vigia conta inválidos. `app/colaboradores/views.py:2667-2700,884-891`, `app/ponto/services/geofence.py:95-123,169-206,254-302`, `app/colaboradores/services/geofence_raios.py:35-75`.
+- Medido em 08/10: 320/25.539 batidas retiradas do vermelho, contador 54→48, zero postos inválidos de 226, zero alertas nesses postos de 5.289. Anexo `BACKLOG.md:1669`, `app/ponto/services/geofence.py:186-188`. Colabs/dias/minutos por competência [nao medido]. Sonda proposta: classificador puro sobre batidas e postos do universo, confronto de classe com `_geo_do_pino`, agrupamento por competência; `raios_fora_do_padrao()` para cadastro. O teste cobre o caso original, paridade e persistência do vermelho confiante. `app/colaboradores/tests/test_o200_pino_geo_le_o_juiz.py:128,181,204,246,303`.
+- Saída de cadastro/vigia já disponível. L-001/L-002, `app/docs/LEIS.md:59-60`; corte JUIZ-CLASSIFICAR-POSICAO-NASCE `app/docs/CORTES.md:93,560`. Zero volta. Dependência de outra obra viva para confirmar a cura [nao verificado].
+
+**O196 — OBRA, viva.** Anexo `BACKLOG.md:1665`, cópia `app/docs/BACKLOG.md:1663`; decisão expressa da ENTRADA em `app/docs/RELATO.md:8996`, espera PAR reiterada em `:13501`. A PAR encerrou sem pouso em 17/12 14:35 (`app/docs/BACKLOG.md:2195`), liberando a espera antiga.
+
+- `foto()` fotografa somente FechamentoMensal e RUBRICAS. O apply chama a função real, que também lavra DiaPago motor e oráculo. `app/ponto/management/commands/recalcular_fechamento.py:57-71,117-135,155-164`, `app/ponto/services/fechamento.py:1460-1472,1536-1554`, `app/ponto/services/dia_pago.py:359-382`. A foto continua incompleta.
+- Medidas de 05/10 no anexo: motor 10.720→10.759 linhas, oráculo 7.703→9.221 linhas e 387→463 colabs; 568 elegíveis, 572 mensais, nenhum elegível perdido. 13/12 na sombra: 597 colabs com linha diária, 625 na mensal, 22.288 linhas de dia (`app/docs/BACKLOG.md:1663`, `app/docs/RELATO.md:8996`). Minutos [nao medido]. Sonda: ler `universo_da_competencia` (`app/ponto/services/fechamento.py:511,548-573`), `foto()` e DiaPago nas duas versões; comparar snapshots existentes por `(colab,versao,tipo,data)` e rubricas, converter horas em minutos, separar ajuste sem data. Sem snapshots anteriores não se determina delta diário.
+- Cabe na própria porta de relavratura, com foto das duas tabelas e rótulos de unidades; o script paralelo `bin/snapshot_relavratura_10_2026.py:5-8,26,34` passa a lê-la. L-001/L-002/L-003 (`app/docs/LEIS.md:59-61`) e L-095 (`:115`). Proposta de teto: duas voltas, uma para foto/selo e outra para migrar o consumidor e conferir. Arquivos `recalcular_fechamento.py`, `bin/snapshot_relavratura_10_2026.py` e selo existente da porta. Campos de DiaPago derivados da autoridade `app/ponto/services/dia_pago.py:33-43`; a cura de foto não requer modificar a lavra, motor, escala, vínculo ou gravado exportado. Apply real em exportada exige `!` (`CLAUDE.md:193-196`). O121 lê calendário e TXT, DIA consome a lavra, portanto alinhar com essas donas caso ampliem escopo para escrita (`app/docs/BACKLOG.md:1414,1943`). Nenhum dinheiro errado provado pela fotografia incompleta.
+
+**O235 — FECHAR.** Pouso em 13/12 15:39, hash `59562219b`, inteira 20.101 rc0, smoke de leitura nas duas cascas, sem abertura pelo navegador (`app/docs/RELATO.md:9663,9667`). Anexo `BACKLOG.md:1687`, cópia `app/docs/BACKLOG.md:1685`.
+
+- Wizard atual declara vazio→60 na criação, vazio conserva na edição, zero sujeito à validação; HPD sem par de pausa segue modo da escala e conferência mínima acima de seis horas (`app/templates/escala/wizard_tipo_escala.html:99,112,443-460`). Porta `wizard_salvar` → `salvar_tipo` (`app/escala/views_wizard.py:98-108`, `app/escala/services/cadastro_tipo.py:240-248,265-270`); modelo default 60 (`app/escala/models.py:109`); provas da porta em `app/escala/tests/test_o235_ajuda_do_intervalo.py:29,45,57`.
+- Medido antes da cura em 10/10: 355 tipos, 333 em 60, 22 digitados, zero em zero; 169 colabs na sombra de 13/12 (`app/docs/RELATO.md:8569`; anexo `BACKLOG.md:1687`). Dias/minutos [nao medido]. Sonda de exposição atual: vincular tipos e HPD sem par aos dias da competência, usando a jornada efetiva; medir rubricas Diapago existentes nesses dias. Intenção histórica sobre digitação do vazio [nao verificado] por ausência de trilha descrita no backlog.
+- Aviso simples já entregue. L-002/L-003, `app/docs/LEIS.md:60-61`; ENTRADA já decidiu aviso em `app/docs/RELATO.md:8549,8579`. Zero volta. Não depende de mexer em juiz em curso.
+
+**ADMIN-ESCREVE-EMPRESA-FORA-DA-PORTA — viva, CADASTRO/ESPERA ! conforme escopo.** Registrada em 10/10 e confirmada estruturalmente na cópia (`app/docs/BACKLOG.md:1385`).
+
+- EmpresaAdmin tem somente `regime_trabalhista` readonly, sem `SoLeitura` ou lista de campos. Os oito campos HE seguem expostos (`app/colaboradores/admin.py:7-20`, `app/colaboradores/models.py:58-117`). A porta de produção `atualizar_empresa()` grava pelo modelo (`app/colaboradores/services/estrutura.py:18-22`), os commands passam por ela (`app/ponto/management/commands/diff_janela_he.py:101-103`, `aplicar_janela_he_total.py:119,125`). A tela ordinária de empresa escreve sete chaves via essa porta, sem os oito campos HE (`app/colaboradores/views.py:625-628`).
+- Impacto potencial provado pelos consumidores (`app/core/configuracao_efeito.py:219-237`, `app/ponto/motor_calculo_v2.py:1615,1633,1748`, `app/folha/export.py:1111`). O censo O223 mediu 15 campos expostos, oito HE, em 10/10 (`app/docs/BACKLOG.md:1385`, `app/docs/LEIS.md:64`). Ocorrência real por acesso, dias, colabs e minutos [nao medido]. Sonda: lista efetiva de campos do `EmpresaAdmin.get_form`, histórico das alterações de Empresa no admin e `LogAuditoria` (`app/core/models.py:285-306`), confronto com o escritor e fotos existentes do antes/depois e TXT por competência. Para devido atual, `recalcular_fechamento_mes(somente_leitura=True,lavrar_dias_pagos=False,calcular_devido=True)` (`app/ponto/services/fechamento.py:654-686`). Histórico sem valores anteriores não permite medir contrafactual.
+- L-007 já decide escritor único e trilha (`app/docs/LEIS.md:65`). Fechar especificamente o bypass desses oito campos cabe na porta existente. Trancar toda Empresa muda também add/change/delete e campos fora do achado (`app/core/admin.py:53-75`), excedendo aval circunscrito da O211 (`app/colaboradores/admin.py:13-20`). Lei falta para ampliar esse escopo, candidatas L-004 e L-007 (`app/docs/LEIS.md:62,65`), precedente literal O167 (`app/docs/PROMPTS.md:825-827`, `app/colaboradores/admin.py:66-75`), e `CLAUDE.md:193-196`. ENTRADA `CLAUDE.md:266-273` pede a medida antes de abrir obra independente.
+- Proposta de teto: uma volta de censo e uma para proteção dos oito campos com teste no admin, mantendo o comando de produção. Arquivos `app/colaboradores/admin.py` e teste de porta. Tranca da entidade ou mudança da classificação na matriz deve passar pelo escopo explicitamente deliberado (`app/docs/BACKLOG.md:1385`), em coordenação com PIRAMIDE (`:2421`). Sem necessidade de editar motor ou dados de escala/vínculo/exportada nessa proteção.
+
+## 23/12 16:20 · sessao 11eb55519520 · - · - · origem=Ronald (tmux)
+
+- **O10 — não independente, FATIA DE O10-TROCA-DE-PLANTAO-ENTRA.** Escritor já existe, falta utilização pela interface e tratamento dos legados SOLO pelo admin. Medidos 16 lançamentos em 01/10, 12 aprovados. Impacto financeiro [nao medido]. `app/docs/BACKLOG.md:2825`, `:2877`; `app/ponto/portas/celula.py:895-981`.
+- **O95 — FECHAR/LISTA AO DP.** Baixa em 07/12, curada pelo resgate após fato encerrado. Sombra de 15/11 demonstra efeito da remoção do resgate, sem medir passivo atual. `app/docs/BACKLOG.md:1583`; `app/docs/RELATO-ARQUIVO.md:45639`; `app/ponto/turnos.py:1091-1175`, `:1508`.
+- **O68 — FATIA DE DIA-DA-BATIDA-JUIZ-UNICO, ESPERA !.** Alimentação pela ata existe, mas o pareamento pelo tipo gravado subsiste. Medição histórica de 758 dias, 199 colaboradores. Saldo atual [nao medido]. `app/docs/BACKLOG.md:1566`, `:2574`; `app/ponto/motor_calculo_v2.py:509-564`, `:674-732`; `app/ponto/turnos.py:1387-1389`.
+- **INTERVALO-DECLARADO — FATIA DE RESOLVER-F1 condicionada à sonda.** O fluxo genérico da lâmpada apagada já emite pergunta e admite validação com materialização e recálculo. Falta verificar os casos efetivamente descobertos e a redação. 84 colaboradores, 132 dias, 7.884 minutos indenizados na competência 10, irregularidade financeira [nao medido]. `app/docs/CORTES.md:551`; `app/ponto/services/cartorio.py:2158-2196`; `app/chamados/services/disputa_emissao.py:921-989`, `:1320-1343`; `app/chamados/services/validacao.py:850-870`.
+
+## 23/12 16:20 · sessao e79513acba57 · - · - · origem=Ronald (tmux)
+
+**O136** — Viva. `get_motor` ainda consulta o juiz somente no ramo de rótulo partido. O sentido inverso cai em `MOTOR_POR_BASE`. Medidos em 03/10 dois colaboradores, dias e minutos [nao medido]. Lei L-091. Lista ao DP e cenário da V3 agora. Se o DIFF justificar alteração estrutural, fatia da PIRAMIDE-DOS-JUIZES, duas voltas propostas, com `!` para o motor. `app/docs/BACKLOG.md:1601`, `app/ponto/motor_calculo_v2.py:4111-4143`, `app/docs/LEIS.md:126`, `CLAUDE.md:192-196`.
+
+**O178** — Não abre pelo censo de 13/12, dois colaboradores sem pauta e nenhuma pauta sem prazo. O143 pousou em 14/12. A porta geral ainda permite pauta sem prazo. Lista ao DP, medir novamente pelo juiz de dono e sincronização dry. Minutos [nao medido]. `app/docs/BACKLOG.md:1645`, `app/docs/BACKLOG.md:1611`, `app/docs/RELATO.md:10602`, `app/ponto/services/pautas_dos_discordantes.py:168-214`, `app/pautas/services.py:176`.
+
+**O79** — Viva. Falta decidida tem autoridade separada, mas AUS-05 comprova perda de furo lavrado no caso sintético. Fatia da V3-BATERIA, com censo de consumidores AST e comparação entre furos apurados, faltas decididas, DiaPago e TXT. Impacto produtivo [nao medido]. Uma volta de testes e censo, eventual cura da origem em outra fatia. `app/docs/BACKLOG.md:1578`, `app/docs/FILA.md:25`, `app/ponto/tests/test_inventario_ausencia.py:105-144`, `app/folha/export.py:125-143`, `app/docs/LEIS.md:89`, `app/docs/LEIS.md:122`.
+
+**LOTE-ATRASO-ADMITIDO** — Viva, registrada, espera `!`. A tela antecedente está fechada e a validação individual existe. O lote atual aceita somente classe A, recusando delta fora da tolerância. Sonda pela fila classificada, delta sinalizado e regime de pontualidade, agrupados por competência, pessoa e dia. Teto do novo lote e efeito monetário [nao medido]. Lei falta para definir o teto e condições da validação ampliada. Zero voltas agora, duas propostas após aval. `app/docs/BACKLOG.md:1475-1476`, `app/chamados/services/validacao.py:1196-1280`, `app/chamados/services/validacao.py:1361-1403`, `app/chamados/juizes.py:2138-2243`, `app/docs/PROMPTS.md:314-316`.
 
 ## 23/12 16:10 · sessao 12182187b730 · IA-RESPONDE-INDISPONIVEL · leitura · origem=Code
 
@@ -1041,322 +1085,4 @@ LEI-AKITA: origem=bin/tentativa.py:69, testemunha=x_3_prova_gancho.txt:7, RED=bi
 
 **Pronto pendente da execução do Code na VM e do verificador.**
 
-## 23/12 15:10 · sessao bc66c69a7892 · ENTRADA-LOTE3-2312 · leitura · origem=Code
-
-RESUMO: achado | proximo: JUSTIFICATIVA-PAGA-O-PERIODO — medir parcial com justificativa aprovada e incorporar o saldo COBPARC | onde: app/docs/BACKLOG.md:2570
-
-## Decisão de entrada
-
-Nenhuma das 12 linhas demonstrou, pelas evidências disponíveis, dinheiro errado já exportado que justifique abrir imediatamente uma obra independente. A prioridade é medir a coincidência de ausência parcial e justificativa aprovada, que conserva uma divergência no caminho da cobrança e do abono. `app/escala/utils.py:1356-1391`, `app/ponto/services/efeito_ausencia.py:40-64`, `CLAUDE.md:263-282`
-
-**Critério comum das sondas propostas**
-
-- Usar a competência da empresa, pelo juiz `janela_fechamento`, contar colaboradores distintos, dias e minutos por causa, conferir a competência inteira e repetir na anterior. `app/ponto/janelas.py:66`, `CLAUDE.md:263-269`
-- Quando houver dinheiro envolvido, confrontar o gravado com `recalcular_fechamento_mes(somente_leitura=True, calcular_devido=True, lavrar_dias_pagos=False)`. `app/ponto/services/fechamento.py:654-679`
-- Motor v2, gravado de exportada e alteração de dados de escala ou vínculo exigem `!`. Os tetos abaixo são propostas de entrada. `CLAUDE.md:193-196,277-282`
-
-As medidas citadas são históricas, provenientes do BACKLOG, RELATO e RELATO-ARQUIVO. Medição atual em produção [nao medido]. A identificação independente do commit por Git ficou [nao verificado]. [nao verificado]
-
-## 1. E4-7-D4-ABERTO-SEM-TURNO
-
-**(0) Absorvida.** A linha permanece registrada, mas o complemento da E4-CALENDARIO-L1 distinguiu os rótulos de dia em andamento e turno aberto. Pouso em 03/11. `app/docs/BACKLOG.md:994,1025`, `app/docs/PROMPTS.md:1776`, `app/docs/RELATO-ARQUIVO.md:48021`
-
-**(1) Já faz.** D4 pode responder aberto para um dia ainda em andamento, inclusive com pares fechados. O painel responde presença naquele instante. O teste cobre essa distinção. `app/ponto/status_dia.py:283-295`, `app/core/services/painel_op.py:285-310`, `app/ponto/tests/test_e4cal_l1_d4_natureza.py:154-172`
-
-**(2) Medida.** Em 31/10, 171 casos no universo de 531 ativos, antes do complemento. Minutos e distribuição atual [nao medido]. `app/docs/RELATO-ARQUIVO.md:48143`
-
-Sonda mínima: comparar `status_do_dia_lavrado`, `turno_aberto_de` e `dias_encerrados(motivos=True)` no mesmo instante. Separar andamento legítimo de turno sem saída com presença nula. Somar minutos pelo `realizado_do_dia`. `app/ponto/status_dia.py:201-219`, `app/ponto/turnos.py:757-776,2099-2149,2332-2356`
-
-**(3) JA FAZ.** O rótulo existente responde a distinção autorizada. `app/ponto/status_dia.py:53-56,289-295`
-
-**(4)** Eventual resíduo comprovado pertence à DIA-DA-BATIDA-JUIZ-UNICO ou à PIRAMIDE. `app/docs/BACKLOG.md:1943,2421`
-
-**(5)** Zero voltas de construção. Uma confirmação de paridade em leitura. Nenhuma intervenção nos quatro itens protegidos. `CLAUDE.md:193-196,260-282`
-
-## 2. COBPARC-PORTAO-PARCIAL-JUIZ-UNICO
-
-**(0) Viva.** O item de rótulo fechou e o portão ganhou registro próprio. `app/docs/BACKLOG.md:1005-1007`, `app/docs/PROMPTS.md:1811`
-
-**(1) Parcialmente atendida.** Existe o predicado `ausencia_parcial_cobra_o_resto`. Permanecem cinco portões compostos:
-
-- `app/relatorios/furos.py:224`
-- `app/inteligencia/calculadores.py:52,149`
-- `app/escala/services/furos_diarios.py:45`
-- `app/chamados/services/declaracao_texto.py:120`
-
-O juiz `dia_sem_trabalho` considera também `cel.trabalha is False`. Essa condição precisa entrar na prova de equivalência dos leitores. `app/chamados/juizes.py:489-518`
-
-**(2)** Em 20/12, a obra irmã COBPARC-FUROS-LEITOR-PARCIAL mediu 52 dias parciais nas competências 10–12, com zero omissões exigíveis. Divergência específica dos cinco portões e minutos [nao medido]. `app/docs/RELATO.md:3311`
-
-Sonda: comparar `furos_por_dia`, `preenchimento_espelho`, `preenchimento_marcos`, `apurar_colab` e `_marcos_faltantes` com `dia_sem_trabalho` e as lâmpadas lavradas. Contar dias e colaboradores divergentes e respectivos minutos. `app/relatorios/furos.py:210-238`, `app/inteligencia/calculadores.py:11,115`, `app/escala/services/furos_diarios.py:18-57`, `app/chamados/services/declaracao_texto.py:87-144`
-
-**(3)** Parcial sem período já possui saída ao DP. Em 20/12 foram 11 dias de oito colaboradores. `app/docs/RELATO.md:3311`
-
-**(4) FATIA DE PIRAMIDE-DOS-JUIZES**, mediante prova de violação na P4. Coincide parcialmente com EMIS-LEITORES-RESTANTES e CENSO-V7. `app/docs/CORTES.md:970`, `app/docs/BACKLOG.md:1091`
-
-**(5)** Teto proposto de duas voltas, medida e migração dos leitores comprovadamente divergentes. Arquivos dos cinco portões e `chamados/juizes.py`. Sem necessidade demonstrada de tocar motor ou dados protegidos. `CLAUDE.md:193-196,273-282`
-
-## 3. COBPARC-FILA-MATERIALIZACAO
-
-**(0) Viva.** Complemento candidato de PARCIAL-NA-PORTA. `app/docs/BACKLOG.md:1004,1009`, `app/docs/PROMPTS.md:1807`
-
-**(1) Saldo presente.** `_coberto_por_ausencia` consulta o cadastro para determinar cobertura. A ausência pendente pode suspender cobrança, enquanto a aprovada tem efeito na folha. A migração para a lâmpada precisa preservar essa distinção. `app/chamados/services/materializacao.py:60-88`, `app/ponto/turnos.py:2604-2653`, `app/docs/LEIS.md:97`
-
-**(2) [nao medido].** Comparar `_coberto_por_ausencia`, `parcial_so_lista`, ausência vencedora para cobrança e folha, e ata lavrada. Separar suspensão legítima por pendência de divergência após aprovação. Contar colaboradores, dias e minutos devidos por competência. `app/ponto/services/cartorio.py:428-459`, `app/ponto/services/fechamento.py:654-679`
-
-**(3)** Já existe lista do admin, retenção `parcial_na_lista_do_admin` e veto no reconciliador. `app/chamados/services/disputa_emissao.py:1021-1047`, `app/chamados/services/pergunta_no_app.py:193-201`, `app/chamados/reconciliador.py:1069-1112`
-
-**(4) FATIA DE PARCIAL-NA-PORTA.** Deve conferir o encaixe com K1 da ORDEM-CADASTRO-CELULA, que altera cobrança em competência paga. `app/docs/BACKLOG.md:1004,2232`, `app/docs/PROMPTS.md:4297`
-
-**(5)** Duas voltas propostas, medida e unificação. Candidatos `materializacao.py`, `disputa_emissao.py`, `reconciliador.py`, `cartorio.py` e porta de nascimento em `chamados/models.py`. Motor e dados protegidos dispensáveis para esse escopo. `CLAUDE.md:193-196,273-282`
-
-## 4. COBPARC-FILA-CENSO-V7
-
-**(0) Viva, com absorção parcial.** COBPARC-FUROS-LEITOR-PARCIAL fechou em 20/12. `app/docs/BACKLOG.md:938,1010`, `app/docs/RELATO.md:3311`
-
-**(1)** Restam quatro sítios com verificações próprias:
-
-| Função | Situação |
-|---|---|
-| `_data_furo_da_grade` | Fallback de emissão para motivo sem data. `app/chamados/services/disputa_emissao.py:90,367-384` |
-| `simular_trabalhou` | Julgamento da simulação do Resolver. `app/ponto/services/veredito_celula.py:412,547-557` |
-| `dia_perfeito` | Avalia a perfeição do dia simulado. `app/ponto/services/simular_dia.py:12-24` |
-| `bordas_do_realizado` | Contador diagnóstico de realizado. `app/ponto/services/bordas_realizado.py:54-91` |
-
-A equivalência dessas perguntas com o portão de cobrança precisa ser demonstrada individualmente. `app/docs/ADR/0004-piramide-dos-juizes-camada-aberta.md:24,47-52`
-
-**(2) [nao medido].** Sondar o fallback no universo de motivos sem data, `simular_trabalhou` em memória e `bordas_do_realizado` nas parciais com período. Comparar realizado do juiz, ata e DiaPago. `app/chamados/services/disputa_emissao.py:367-384`, `app/ponto/services/veredito_celula.py:388-412`, `app/ponto/services/bordas_realizado.py:54-91`
-
-**(3)** Já existem relatório de bordas e porta humana Resolver. `app/ponto/management/commands/bordas_realizado.py:25`, `app/ponto/services/veredito_celula.py:547-557`
-
-**(4)** O fallback pertence à família PORTAO/PIRAMIDE. A simulação deve entrar na avaliação da FOLGA-TRABALHADA-RESOLVE e do calendário. `app/docs/BACKLOG.md:1165,2421`, `app/colaboradores/services/calendario.py:207-210`
-
-**(5)** Uma volta de medida. Uma volta adicional por pergunta comprovadamente divergente, dentro da dona correspondente. Os quatro módulos acima são os candidatos. O contador de bordas é somente leitura. `app/ponto/services/bordas_realizado.py:13,54-91`, `CLAUDE.md:273-282`
-
-## 5. COBPARC-FILA-V8-PARCIAL-DEMISSAO
-
-**(0) Viva.** A obrigação de medir após pouso permanece registrada. `app/docs/BACKLOG.md:1011`
-
-**(1) Parcialmente atendida.** O leitor considera lâmpada dispensada como fato na borda do vínculo. Cartório usa essa decisão sobre a ata da lavra atual. Existe teste para ausência de dia inteiro que preserva o abono. A classe específica de parcial sem batida e sem marco dispensado permanece [nao verificado]. `app/escala/services/leitor_celula.py:35-36,49-74,527-572`, `app/ponto/services/cartorio.py:1631-1636`, `app/escala/tests/test_cobparc8_vinculo_conta_a_dispensada.py:83-96`
-
-**(2)** Em 01/11, outra revisão encontrou três demissões em competência aberta com perda de abono de 660, 440 e 720 minutos. A medida exclusiva desta parcial [nao medido]. `app/docs/RELATO-ARQUIVO.md:55086`
-
-Sonda: selecionar dia de demissão com parcial aprovada, período cadastrado e nenhuma batida apurável. Separar ata com dispensa e sem dispensa. Comparar `grade_da_celula`, `por_dia_da_grade`, DiaPago e fechamento devido. `app/escala/services/leitor_celula.py:494-585`, `app/ponto/services/dia_pago.py:386-423`, `app/ponto/services/fechamento.py:654-679`
-
-**(3)** Diferença em exportada cabe na Pauta DP. Caso de cálculo cabe na bateria V3, conforme resultado da medida. `app/docs/LEIS.md:127,138,160-161`, `CLAUDE.md:270-272`
-
-**(4)** Encaixe com ORDEM-CADASTRO-CELULA pela borda do vínculo e regeneração. O50-CELULA-APOS-DESLIGAMENTO já fechou em 23/12 com lista ao DP, referente às células posteriores ao desligamento. `app/docs/BACKLOG.md:2232,1525`
-
-**(5)** Uma volta de medida. Eventual cura envolveria `escala/utils.py`, `cartorio.py`, `leitor_celula.py` e leitores financeiros identificados. Alterar regra de vínculo ou gravado exportado exige `!`. `CLAUDE.md:193-205`
-
-## 6. COBPARC-FILA-V8-VOCABULARIO
-
-**(0) Viva.** `app/docs/BACKLOG.md:1012`
-
-**(1) Risco confirmado no código.** `TipoAusencia.codigo` aceita `justificativa`. A grade usa esse código como valor de `dispensada`. O cartório usa a mesma palavra como marcador da justificativa, e `_justificado_lavrado` interpreta o marcador. Uma colisão pode calar o furo restante. `app/ponto/models.py:582`, `app/escala/utils.py:1376-1382`, `app/ponto/services/cartorio.py:857`, `app/escala/services/leitor_celula.py:134-145`, `app/ponto/supra_juiz.py:453-454`
-
-**(2)** Zero tipos com esse código em 01/11. Colaboradores, dias e minutos atuais [nao medido]. `app/docs/BACKLOG.md:1012`
-
-Sonda: consultar catálogo, ausências aprovadas, atas com `dispensada='justificativa'` e justificativas efetivamente aprovadas. Confrontar `_justificado_lavrado` e `classificar_dia`. `app/escala/services/leitor_celula.py:134-145`, `app/ponto/supra_juiz.py:255,453-454`
-
-**(3) CADASTRO.** Validar o código reservado na porta existente `gravar_tipo_ausencia`. `app/ponto/services/ausencia.py:2027-2056`, `app/docs/LEIS.md:64`, `CLAUDE.md:270-272`
-
-**(4)** Se houver atas contaminadas, a migração delas entra na dona da cobertura/PIRAMIDE. `app/docs/LEIS.md:97`, `app/docs/BACKLOG.md:2421`
-
-**(5)** Uma volta proposta para validação na porta e respectivo selo. Sem motor, gravado exportado ou dados de escala/vínculo nesse escopo. `app/ponto/services/ausencia.py:2027-2056`, `CLAUDE.md:193-196`
-
-## 7. COBPARC-FILA-V8-PARCIAL-JUSTIF
-
-**(0) Viva, parada.** A construção anterior ficou interrompida. `app/docs/BACKLOG.md:1013`
-
-**(1) Divergência presente.** O ramo de ausência parcial impede alcançar o `elif` da justificativa aprovada. O supra-juiz pode devolver `FURO_SEM_COBRANCA`. O efeito financeiro inclui a justificativa nos dias justificados e acumula os minutos da ausência parcial. `app/escala/utils.py:1337,1356-1391`, `app/ponto/supra_juiz.py:448-454`, `app/ponto/services/efeito_ausencia.py:40-64`
-
-**(2) [nao medido].** Selecionar todos os dias com cobertura parcial e justificativa aprovada coincidentes. Comparar a cobertura por marco na grade viva, ata, classificação real e fechamento em memória. Medir colaboradores, dias, minutos de abono e falta e efeito no DSR por competência. `app/escala/services/leitor_celula.py:494`, `app/ponto/services/fechamento.py:654-679`
-
-**(3) FATIA DE JUSTIFICATIVA-PAGA-O-PERIODO.** O corte separou a justificativa da obra COBPARC até existir pagamento do período. A lei posterior manda completar até o previsto. `app/docs/CORTES.md:608,614,693`, `app/docs/BACKLOG.md:2570`
-
-**(4)** Depende do juiz autorizado `marcos_cobertos_por_justificativa`, cuja implementação efetiva na cópia ficou [nao verificado]. Deve ainda conferir o efeito da K1 sobre cobrança e incorporar o caso na V3-BATERIA. `app/docs/CORTES.md:598`, `app/docs/BACKLOG.md:2232,1779`, `app/docs/RELATO.md:10074`
-
-**(5)** Uma volta de medida, seguida de uma volta proposta na dona. Arquivos candidatos `escala/utils.py`, `cartorio.py`, `leitor_celula.py`, `supra_juiz.py`, `efeito_ausencia.py` e `turnos.py`. A alternativa autorizada em 28/10 usa a porta do efeito de ausência. Alteração do motor exigiria `!` específico. `app/docs/CORTES.md:614`, `CLAUDE.md:193-196`
-
-## 8. COBPARC-FILA-H10-PARCIAIS-09
-
-**(0) Absorvida.** BACKFILL-UNICO recebeu expressamente esta linha em 02/11 e teve sua condição viva confirmada em 11/12. `app/docs/BACKLOG.md:1110`
-
-**(1) Já preserva o horizonte.** A competência 09 fica na regra 1 e a versão 4 começa em 10. O fato novo tem caminho próprio. `app/ponto/services/cartorio.py:162-165,252-270,288-307,387-459`, `app/docs/LEIS.md:147`
-
-**(2) Medida.** Em 02/11, 38 dias de 26 colaboradores, todos sem período. O ensaio com horizonte 09 produzia +15 `batida_ausente`, +56 perguntas e +12 disputas, estas sem competência discriminada. Minutos [nao medido]. `app/docs/RELATO-ARQUIVO.md:55114`, `app/docs/BACKLOG.md:1014`
-
-Sonda: confrontar versão da ata, ausência parcial, fato novo, `julgar_celula(apply_=False)` e fechamento devido em memória. Separar motivo de cadastro, correção de fato e mudança exclusiva de regra. `app/ponto/services/cartorio.py:387-459,2423`, `app/ponto/services/fechamento.py:654-679`
-
-**(3) FATIA DE BACKFILL-UNICO.** A lei já prevê uma lista com dono. `app/docs/BACKLOG.md:1110`, `app/docs/PROMPTS.md:1817`
-
-**(4)** Depende dos limites de entrega da O121 e da cobrança da ORDEM-CADASTRO-CELULA. `app/docs/BACKLOG.md:1414,2232`
-
-**(5)** Zero voltas independentes. O futuro backfill pode envolver `cartorio.py`, `fechamento.py`, REGEN e aviso ao DP. Gravado da 09 exige `!`. `app/docs/LEIS.md:147,161`, `CLAUDE.md:193-196`
-
-## 9. COBPARC-FILA-H10-COL926
-
-**(0) Absorvida.** Destino expresso em BACKFILL-UNICO. `app/docs/BACKLOG.md:1110`
-
-**(1)** A fotografia de setembro permanece protegida pelo horizonte. A Pauta DP foi destinada à fila própria. Sua efetiva publicação [nao verificado]. `app/ponto/services/cartorio.py:162-165`, `app/docs/PROMPTS.md:1785,1809`
-
-**(2) Medida.** Em 01/11, 15:17, na sombra, um colaborador e um dia da comp. 09, 03/09. Realizado 480 → 420 min, delta −60 min, intra +1h somente na rodada com bump. O juiz real atribuiu dono BATIDA. `app/docs/RELATO-ARQUIVO.md:55043-55044`
-
- Sonda: repetir `InsumosDoDono.dono` na classe BATIDA, com o caso de origem como controle, e comparar gravado, devido e Pauta existente. `app/ponto/management/commands/e6_oraculo.py:195-213`, `app/ponto/services/fechamento.py:654-679`
-
-**(3) LISTA AO DP.** Existe `_pauta_da_competencia` para comunicação da diferença. `app/chamados/services/passivo_validado.py:168-219`, `app/docs/PROMPTS.md:1785`
-
-**(4)** Mesma dona e dependências da H10-PARCIAIS-09. `app/docs/BACKLOG.md:1110,1414,2232`
-
-**(5)** Zero voltas independentes. Conferir a lista existente. Qualquer retificação do gravado de setembro exige `!`. `app/docs/LEIS.md:161`, `CLAUDE.md:193-196`
-
-## 10. PAREADOR-JANELA-ORFA
-
-**(0) Absorvida na fonte.** A linha ainda aparece em fila. DIA-DA-BATIDA-JUIZ-UNICO tratou a instabilidade do dia da batida em função da janela. `app/docs/BACKLOG.md:1027`, `app/docs/RELATO.md:16155,16162,4262`
-
-**(1) Já faz.** `turnos_do_colab` usa `_carregar_dias_das_batidas`, que julga o histórico antes de recortar a janela. `CargaDaJanela` usa o mesmo carregador. Existe teste de estabilidade para saídas órfãs e par de 24h10. `app/ponto/turnos.py:1864-1884,3154-3247,3367-3403`, `app/ponto/tests/test_dia_das_batidas_estavel_na_janela.py:51-77`
-
-**(2) Medida da causa estrutural.** Em 26/11, comp. 11, 161 PKs de 27.775 em 87 colaboradores mudavam de dia, todos com deslocamento −1 na borda. Divergência específica do D4 e minutos [nao medido]. `app/docs/RELATO.md:16162`
-
-Sonda: comparar `status_do_dia_lavrado` e `status_dos_dias_lavrados` com `CargaDaJanela`, congelando o instante. Conferir status, rótulo, fonte, motivos e minutos de `realizado_do_dia` de ambas as respostas. `app/ponto/status_dia.py:201-245,283-300`, `app/ponto/turnos.py:757-776,3367-3403`
-
-**(3) JA FAZ.** Cabe confirmar paridade e dar baixa. `app/docs/LEIS.md:60,124`, `CLAUDE.md:260-272`
-
-**(4)** Eventual divergência residual pertence à DIA ou à PIRAMIDE, conforme a pergunta responsável. `app/docs/BACKLOG.md:1943,2421`
-
-**(5)** Zero voltas construtoras. Uma confirmação de leitura. `CLAUDE.md:273-282`
-
-## 11. LENVIVOS-A6-ALARME
-
-**(0) Viva.** O retratador pousou em 31/10. O A6 ficou expressamente como saldo. `app/docs/BACKLOG.md:1053-1054`, `app/docs/RELATO-ARQUIVO.md:54865-54870`
-
-**(1) Ainda diverge.** O comando alimenta `classificar_dia` com `len(vivos)` e o alarme consome `COBRANCA_SEM_FURO`. O cartório usa `len(_protestam)`, e o retratador lê `_lavra_da_cobranca` via `pode_executar_csf`. Existe teste que demonstra a divergência entre classificação do comando e lavra. `app/ponto/management/commands/supra_juiz.py:193-227,243-254`, `app/ponto/services/cartorio.py:1739-1740,1765-1767`, `app/ponto/tests/test_lenvivos_retratador_le_a_lavra.py:106-111`
-
-**(2) Medida.** Em 31/10, emp2 tinha dois dias-colaborador acusados e emp3 um. A sombra registrou três dias com mudança de decisão e zero chamados movidos. Colaboradores distintos, competência e minutos [nao medido]. `app/docs/BACKLOG.md:1054`, `app/docs/RELATO-ARQUIVO.md:54868`
-
-Sonda mínima:
-
-- `supra_juiz --empresa <id> --ini <inicio> --fim <fim> --dump`, em modo seco.
-- Confrontar os acusados com `_lavra_da_cobranca`, `codigo_da_cobranca_indevida` e impedimentos do juiz.
-- Contar falsos alarmes e omissões em ambos os sentidos, colaboradores, dias e minutos lavrados.
-
-O modo seco e seus parâmetros estão em `app/ponto/management/commands/supra_juiz.py:8-21,52-65,193-234`, e a autoridade da lavra em `app/ponto/supra_juiz.py:633-694`.
-
-**(3)** Cabe no próprio alarme A6. Os crons da competência anterior e corrente já existem. `app/config/crons.py:651,655`
-
-**(4) FATIA DE PIRAMIDE-DOS-JUIZES.** Conferir a cobrança após K1, preservando a lavra como autoridade. `app/docs/LEIS.md:97`, `app/docs/ADR/0004-piramide-dos-juizes-camada-aberta.md:61-66`, `app/docs/PROMPTS.md:4297`
-
-**(5)** Uma volta de medida e uma de leitor, dentro da dona se confirmada a violação. Arquivos candidatos `ponto/management/commands/supra_juiz.py` e seus testes. O escopo é diagnóstico existente. `CLAUDE.md:263-282`
-
-## 12. EMIS-LEITORES-RESTANTES
-
-**(0) Viva.** A precondição de pouso da COBERTURA-PARCIAL-UM-JUIZ foi satisfeita. `app/docs/BACKLOG.md:931,1091`, `app/docs/PROMPTS.md:1766`
-
-**(1) Há três situações distintas.**
-
-- `etiquetas_pela_celula` ainda exige `trabalha is True` na véspera de turno noturno. Pode recusar limbo. `app/ponto/services/flip_auto.py:218-227`
-- A auditoria C5 procura contradição positiva entre folga cadastrada e célula de trabalho. GRADE-FOLGA-C5 já foi fechada em 11/12. `app/chamados/management/commands/auditar_invariantes_chamados.py:1543-1584`, `app/docs/BACKLOG.md:1133`
-- `_marcos_faltantes` já trata a parcial pelo predicado compartilhado, mas conserva o portão composto do item 2. `app/chamados/services/declaracao_texto.py:110-133`
-
-**
-
-[truncado em 20000 de 25967 caracteres]
-
-## 23/12 15:07 · sessao 38e0a21fd8a6 · - · - · origem=Ronald (tmux)
-
-### COBPARC-PORTAO-PARCIAL-JUIZ-UNICO
-
-0. Viva como saldo técnico. O item anterior de rótulo fechou, mas o portão ganhou registro próprio. `app/docs/BACKLOG.md:1005-1007`, `app/docs/PROMPTS.md:1811`.
-1. O código já utiliza `ausencia_parcial_cobra_o_resto` como predicado compartilhado. Restam cinco portões compostos. `app/relatorios/furos.py:224`, `app/inteligencia/calculadores.py:52,149`, `app/escala/services/furos_diarios.py:45`, `app/chamados/services/declaracao_texto.py:120`. O juiz `dia_sem_trabalho` também considera `cel.trabalha is False`, uma condição ausente desses portões. `app/chamados/juizes.py:489-518`.
-2. A sonda deve comparar `furos_por_dia`, `preenchimento_espelho`, `preenchimento_marcos`, `apurar_colab` e `_marcos_faltantes` com o juiz real, usando a ata e o atributo `trabalha`, por competência inteira e anterior. Contar pessoas, dias divergentes e minutos lavrados e devidos. `app/relatorios/furos.py:210-238`, `app/inteligencia/calculadores.py:11,115`, `app/escala/services/furos_diarios.py:18-57`, `app/chamados/services/declaracao_texto.py:87-144`, `app/ponto/services/fechamento.py:654-680`. **[nao medido]** para esses cinco portões. Em 20/12, a obra irmã mediu 52 dias parciais, zero omissão exigível, e fechou. `app/docs/RELATO.md:3311`.
-3. A parcial sem período já tem lista ao DP, com 11 dias de oito pessoas em 20/12. `app/docs/RELATO.md:3311`.
-4. FATIA DE PIRAMIDE-DOS-JUIZES se comprovada violação de composição na P4. Também coincide em parte com EMIS-LEITORES-RESTANTES e CENSO-V7. `app/docs/CORTES.md:928,970`, `app/docs/BACKLOG.md:1091`.
-5. Teto proposto de uma volta de medida e uma de leitores, condicionada à prova. Arquivos dos cinco portões e `chamados/juizes.py`. Motor e gravado dispensáveis para a unificação. `CLAUDE.md:193-195,273-278`.
-
-### COBPARC-FILA-MATERIALIZACAO
-
-0. Viva, candidata ao complemento de PARCIAL-NA-PORTA. `app/docs/BACKLOG.md:1004,1009`, `app/docs/PROMPTS.md:1807`.
-1. `_coberto_por_ausencia` ainda consulta cadastro, usando os juízes de ausência vencedora, dia inteiro e período. `app/chamados/services/materializacao.py:60-88`, `app/ponto/turnos.py:2631-2653,2807-2814`. A distinção entre ausência pendente que suspende cobrança e ausência aprovada que altera a folha é uma lei expressa. `app/ponto/turnos.py:2604-2613`. A L-061 exige leitura da lâmpada, portanto a composição deve preservar ambas as perguntas. `app/docs/LEIS.md:97`.
-2. Comparar `_coberto_por_ausencia` com `parcial_so_lista`, ata lavrada e ausência vencedora para cobrança e folha. Separar a suspensão legítima por pendência dos casos de divergência aprovada após lavra, usando a mesma hora. Contar pessoas, dias, minutos e diferença de gravado/devido em leitura. `app/ponto/services/cartorio.py:428-459`, `app/ponto/services/fechamento.py:654-680`. **[nao medido]** para divergência específica.
-3. Existe lista do admin, retenção identificada como `parcial_na_lista_do_admin`, e veto no reconciliador. `app/chamados/services/disputa_emissao.py:1021-1047`, `app/chamados/services/pergunta_no_app.py:193-201`, `app/chamados/reconciliador.py:1069-1112`. O veto de nascimento em `models.py:1227-1247` continua dedicado à régua.
-4. FATIA DE PARCIAL-NA-PORTA, com dependência de ORDEM-CADASTRO-CELULA K1 caso altere cobrança de competência paga. `app/docs/BACKLOG.md:1004,2232`.
-5. Proposta de uma volta de medida e uma de unificação. `materializacao.py`, `disputa_emissao.py`, `reconciliador.py`, `cartorio.py`, possivelmente `chamados/models.py`. Sem mexer diretamente no motor. Alteração do gravado exportado ou dado de vínculo exigiria `!`. `CLAUDE.md:193-195,273-278`.
-
-### COBPARC-FILA-CENSO-V7
-
-0. Viva como saldo parcialmente absorvido. A COBPARC-FUROS-LEITOR-PARCIAL fechou em 20/12. `app/docs/BACKLOG.md:938,1010`, `app/docs/RELATO.md:3311`.
-1. Ainda há verificações estritas de `tipo_dia == trabalho` em `_data_furo_da_grade`, `simular_trabalhou`, `dia_perfeito` e `bordas_do_realizado`. `app/chamados/services/disputa_emissao.py:90`, `app/ponto/services/veredito_celula.py:412`, `app/ponto/services/simular_dia.py:13`, `app/ponto/services/bordas_realizado.py:74`. O primeiro é fallback de pergunta sem data, cuja emissão desiste caso ele não responda. `app/chamados/services/disputa_emissao.py:367-384`. Os demais respondem julgamento de simulação e diagnóstico de realizado, perguntas distintas.
-2. Sonda com a função real de fallback, simulação em memória e `bordas_do_realizado`, nos dias de parcial com período. Contar pessoas/dias afetados e comparar realizado do juiz com minutos lavrados e do DiaPago. `app/ponto/services/simular_dia.py:5-24`, `app/ponto/services/bordas_realizado.py:54-91`. **[nao medido]**. O próprio registro da obra fechada aponta `_data_furo_da_grade` sem caso medido. `app/docs/BACKLOG.md:938`.
-3. O comando de bordas já é saída diagnóstica somente leitura. `app/ponto/management/commands/bordas_realizado.py:25`, `app/ponto/services/bordas_realizado.py:13`. O Resolver é porta humana existente. `app/ponto/services/veredito_celula.py:547-557`.
-4. A simulação depende de FOLGA-TRABALHADA-RESOLVE, que toca o Resolver, e do calendário. `app/docs/BACKLOG.md:1165`, `app/colaboradores/services/calendario.py:207-210`. O fallback de emissão é da família PORTAO/PIRAMIDE. Lei falta caso se pretenda fazer o Resolver produzir trabalho na parcial sem eliminar a dispensa. As candidatas L-061, L-089, COBERTURA-PARCIAL-PERIODO e FOLGA não especificam esse ato. `app/docs/LEIS.md:97,123`, `app/docs/CORTES.md:597`, `app/docs/BACKLOG.md:1165`.
-5. Proposta de uma volta de censo por função e uma volta por pergunta comprovadamente divergente, dentro da obra dona. Os quatro arquivos acima. `bordas_do_realizado` apenas conta, sem escrever dinheiro. Alterar motor, gravado exportado ou vínculo é `!`. `app/ponto/services/bordas_realizado.py:54-91`, `CLAUDE.md:193-195`.
-
-### COBPARC-FILA-V8-PARCIAL-DEMISSAO
-
-0. Viva como obrigação de medir efeito após pouso. `app/docs/BACKLOG.md:1011`.
-1. O vínculo atualmente considera lâmpada dispensada como fato na borda. `app/escala/services/leitor_celula.py:35-36,49-74`. Cartório aplica o juiz sobre a ata da lavra atual. `app/ponto/services/cartorio.py:1631-1636`. A parcial com marco dispensado pode aparecer como ausência, e o caso sem marco dispensado ou realizado fica sujeito à regra de fora de vínculo. `app/escala/services/leitor_celula.py:527-572`. Há teste da ausência de dia inteiro, cuja expectativa preserva o abono, atualmente não prova a classe parcial. `app/escala/tests/test_cobparc8_vinculo_conta_a_dispensada.py:83-96`.
-2. Sonda nos dias de demissão com ausência parcial aprovada, período cadastrado e nenhuma batida apurável. Separar atas com dispensa e sem dispensa; chamar `grade_da_celula`, `por_dia_da_grade`, `recalcular_fechamento_mes(somente_leitura=True, calcular_devido=True, lavrar_dias_pagos=False)` e comparar DiaPago/TXT gravado por competência. `app/escala/services/leitor_celula.py:494-585`, `app/ponto/services/dia_pago.py:386-423`, `app/ponto/services/fechamento.py:654-680`. **[nao medido]** para parcial específica. Em 01/11 foram medidos três casos de perda de abono de demissão em outra revisão, 660, 440 e 720 minutos, em aberta. `app/docs/RELATO-ARQUIVO.md:55086`. O teste documenta a classe de atestado integral e a restauração do comportamento anterior. `app/escala/tests/test_cobparc8_vinculo_conta_a_dispensada.py:1-18`.
-3. Para divergência exportada, Pauta DP com gravado e devido. `app/docs/LEIS.md:127,160-161`.
-4. Depende de preservar a decisão da célula e a borda do vínculo. ORDEM-CADASTRO-CELULA é dona das operações de cadastro e regeneração. `app/docs/LEIS.md:71,97`, `app/docs/BACKLOG.md:2232`. Caso a medida encontre disputa entre cobertura parcial sem fato lavrado e exclusão por demissão, falta lei específica sobre essa borda, candidatas L-020, L-061, L-089 e corte de cobertura parcial. `app/docs/LEIS.md:71,97,123`, `app/docs/CORTES.md:597`.
-5. Proposta de uma volta de sonda, caso na V3-BATERIA se confirmado e abaixo do limiar. Qualquer nova regra de vínculo exige `!`; se houver ajuste de código, os sítios seriam `escala/utils.py`, `cartorio.py`, `leitor_celula.py` e leitores do dinheiro identificados pela medida. `CLAUDE.md:193-205,261-279`.
-
-| Obra | Viva | Saída sugerida | Medida | Próximo passo |
-|---|---|---|---|---|
-| PORTAO | Sim | FATIA DE PIRAMIDE-DOS-JUIZES | [nao medido] | Provar diferença dos cinco leitores, CORTES:970 |
-| MATERIALIZACAO | Sim | FATIA DE PARCIAL-NA-PORTA | [nao medido] | Comparar decisões de cobrança/folha/ata, BACKLOG:1004 |
-| CENSO-V7 | Sim | FATIA DE FOLGA-TRABALHADA-RESOLVE e P4 | [nao medido] | Medir perguntas distintas; BACKLOG:938,1165 |
-| PARCIAL-DEMISSAO | Sim | JA FAZ para ramo com dispensa; saldo de sonda | [nao medido] | Medir partial com e sem dispensa; leitor_celula.py:67-71 |
-
-Nenhuma dessas quatro entradas contém prova atual de dinheiro errado exportado. [nao verificado]
-
-## 23/12 15:07 · sessao 716c81315dcc · - · - · origem=Ronald (tmux)
-
-### COBPARC-FILA-V8-VOCABULARIO
-
-- **(0) Viva.** Registrada em `app/docs/BACKLOG.md:1012`.
-- **(1) Risco presente.** O cadastro aceita o código `justificativa`, que coincide com o marcador utilizado pelo cartório. Uma ausência parcial poderia fazer o leitor identificar uma justificativa inexistente e calar o furo restante. `app/ponto/models.py:582`, `app/ponto/views_tipos_ausencia.py:87`, `app/escala/utils.py:1376`, `app/ponto/services/cartorio.py:857`, `app/escala/services/leitor_celula.py:134`, `app/ponto/supra_juiz.py:453`.
-- **(2)** Em 01/11 havia zero tipos com esse código. Colabs, dias e minutos atuais [nao medido]. Sonda por catálogo, ausências aprovadas, atas com esse marcador e justificativas efetivamente aprovadas. Comparar `_justificado_lavrado` e `classificar_dia`, agrupando por competência. `app/docs/BACKLOG.md:1012`, `app/ponto/janelas.py:72`.
-- **(3) CADASTRO.** Validação do código reservado em `gravar_tipo_ausencia`, conforme ENTRADA item 3 e L-006. `app/ponto/services/ausencia.py:2027`, `CLAUDE.md:270`, `app/docs/LEIS.md:64`.
-- **(4)** Se aparecer acervo contaminado por esse código, a correção da ata precisa acompanhar a dona da cobertura, pela L-061 e pela PIRAMIDE. `app/docs/LEIS.md:97`, `app/docs/BACKLOG.md:2421`.
-- **(5)** Uma volta proposta na porta existente e seu teste. Sem intervenção no motor, gravado exportado, dado de escala ou vínculo. `app/ponto/services/ausencia.py:2027`, `CLAUDE.md:193`.
-
-### COBPARC-FILA-V8-PARCIAL-JUSTIF
-
-- **(0) Viva, parada.** `app/docs/BACKLOG.md:1013`.
-- **(1) Ainda diverge.** O ramo de ausência parcial impede que o `elif` da justificativa aprovada marque o dia. O supra-juiz continua podendo devolver `FURO_SEM_COBRANCA`. O efeito financeiro simultaneamente inclui a justificativa em dias justificados e soma minutos da ausência parcial. `app/escala/utils.py:1337`, `app/escala/utils.py:1386`, `app/ponto/supra_juiz.py:448`, `app/ponto/services/efeito_ausencia.py:40`.
-- **(2)** [nao medido]. Sonda por cobertura parcial e justificativa aprovada coincidentes. Comparar grade viva, ata, resultado de `classificar_dia` e fechamento devido em memória. Contar dias, colabs, diferença em minutos, abono, falta e DSR por competência. `app/escala/services/leitor_celula.py:494`, `app/ponto/services/fechamento.py:654`.
-- **(3) FATIA DE JUSTIFICATIVA-PAGA-O-PERIODO.** O corte exige que justificativa cubra o marco e que o pagamento do período acompanhe a cobertura. Retorno de cobrança por mudança de regra segue lista administrativa. `app/docs/CORTES.md:597`, `app/docs/CORTES.md:608`, `app/docs/CORTES.md:693`, `app/docs/BACKLOG.md:2570`.
-- **(4)** Depende também da cobrança em ORDEM-CADASTRO-CELULA. O juiz `marcos_cobertos_por_justificativa` foi autorizado, sua implementação no hash [nao verificado]. `app/docs/BACKLOG.md:2232`, `app/docs/CORTES.md:598`, `app/docs/PROMPTS.md:4297`.
-- **(5)** Uma volta proposta dentro da dona, após medir. Arquivos candidatos são `escala/utils.py`, `ponto/services/cartorio.py`, `escala/services/leitor_celula.py`, `ponto/supra_juiz.py`, `ponto/services/efeito_ausencia.py`, `ponto/turnos.py` e respectivos testes. A intervenção no motor ou gravado exportado exige `!`. `app/docs/CORTES.md:614`, `CLAUDE.md:193`.
-
-### COBPARC-FILA-H10-PARCIAIS-09
-
-- **(0) Absorvida** em BACKFILL-UNICO. `app/docs/BACKLOG.md:1110`.
-- **(1) Já preserva o horizonte.** Competência 09 segue regra 1. A versão 4 começa na 10. Regra nova sem fato novo preserva a fotografia e encaminha a cobrança parcial à lista. `app/ponto/services/cartorio.py:162`, `app/ponto/services/cartorio.py:288`, `app/ponto/services/cartorio.py:429`, `app/docs/LEIS.md:147`.
-- **(2)** Medida de 02/11 01:34, 38 parciais registradas, +15 `batida_ausente`, +56 perguntas na 09 e +12 disputas sem competência discriminada no cenário de horizonte 09. FM09 intacto. Colabs distintos, dias e minutos [nao medido]. Sonda `julgar_celula(apply_=False)` e fechamento em memória com `calcular_devido=True`, confrontando fotografia e fato novo. `app/ponto/services/cartorio.py:252`, `app/ponto/services/cartorio.py:2423`, `app/ponto/services/fechamento.py:654`.
-- **(3)** FATIA DE BACKFILL-UNICO, pela lista existente. `app/docs/BACKLOG.md:1110`.
-- **(4)** Depende das portas de entrega e cobrança modificadas por O121 e ORDEM-CADASTRO-CELULA. `app/docs/BACKLOG.md:1414`, `app/docs/BACKLOG.md:2232`.
-- **(5)** Zero voltas próprias agora. Futuro backfill por `cartorio.py`, `fechamento.py`, porta REGEN e aviso ao DP, conforme desenho da dona. Alterar gravado da 09 exige `!`. `app/docs/LEIS.md:161`, `CLAUDE.md:193`.
-
-Lei falta exclusivamente para o aviso da divergência histórica sem fato novo no BACKFILL, pergunta expressa na dona. L-124 determina alcance, L-113/L-092 determinam os avisos de mudança efetiva da exportada e L-099 determina o dono. `app/docs/BACKLOG.md:1110`, `app/docs/LEIS.md:147`, `app/docs/LEIS.md:160`, `app/docs/LEIS.md:127`, `app/docs/LEIS.md:124`.
-
-### COBPARC-FILA-H10-COL926
-
-- **(0) Absorvida** em BACKFILL-UNICO. `app/docs/BACKLOG.md:1110`.
-- **(1)** A fotografia de setembro permanece protegida pela regra 1 e pela guarda do gravado. `app/ponto/services/cartorio.py:162`, `app/docs/LEIS.md:161`.
-- **(2)** Medição de 01/11 15:17, 1 colab, 1 dia, 03/09, realizado 480→420 (-60 min), intra +1h somente na rodada com bump, dono BATIDA. `app/docs/RELATO-ARQUIVO.md:55043`. Sonda relê `InsumosDoDono.dono`, aplicado à classe abrangente, e compara gravado e devido em memória. `app/ponto/management/commands/e6_oraculo.py:195`, `app/ponto/services/fechamento.py:654`.
-- **(3) LISTA AO DP**, dentro de BACKFILL-UNICO. A Pauta existente recebe os dois valores. Entrega efetiva [nao verificado]. `app/chamados/services/passivo_validado.py:168`, `app/docs/PROMPTS.md:1785`, `app/docs/PROMPTS.md:1809`.
-- **(4)** Depende da mesma dona e das portas O121 e ORDEM-CADASTRO-CELULA. `app/docs/BACKLOG.md:1110`, `app/docs/BACKLOG.md:1414`, `app/docs/BACKLOG.md:2232`.
-- **(5)** Zero voltas próprias. Uma retificação do gravado 09 exigiria `!`. `CLAUDE.md:193`, `app/docs/LEIS.md:161`.
-
-| Obra | Viva | Saída | Medida | Próximo passo |
-|---|---|---|---|---|
-| V8-VOCABULARIO | Sim | CADASTRO | 0 tipos em 01/11, resto [nao medido] | Validar código na porta (`BACKLOG:1012`) |
-| V8-PARCIAL-JUSTIF | Sim | FATIA DE JUSTIFICATIVA-PAGA-O-PERIODO | [nao medido] | Sonda da coincidência de cobertura (`BACKLOG:2570`) |
-| H10-PARCIAIS-09 | Não | FATIA DE BACKFILL-UNICO | 38 parciais em 02/11 | Preservar horizonte e medir na dona (`BACKLOG:1110`) |
-| H10-COL926 | Não | LISTA AO DP | -60 min, 1 dia, 1 colab, BATIDA 01/11 | Conferir pago/devido e Pauta na dona (`RELATO-ARQUIVO:55043`, `BACKLOG:1110`) |
-
-As duas H10 compartilham a mesma pergunta de alcance da regra e fato novo. O caso col926 já tem dono BATIDA e saída nominal. `app/docs/BACKLOG.md:1110`, `app/docs/RELATO-ARQUIVO.md:55043`.
-
-_6863 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6866 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
