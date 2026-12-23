@@ -1,7 +1,20 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 02:44** · publicado em **23/12/2026 02:44** (UTC-3)
+> Ultima resposta processada: **23/12/2026 02:52** · publicado em **23/12/2026 02:53** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 02:52 · sessao 7b7d03d0bfb4 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+RESUMO: verde | proximo: certificacao pelo Code e opus | onde: app/core/tests/test_medida_turno_do_par.py:296
+
+- Baixa registrada em B1, de 2 para 1. Única diferença no censo.
+- Medidos: pareadores=9, derivações=47, A1=6, A2=15, B1=44, B2=165, nomeados=3, ocorrências de derivação=97. `app/core/medida_turno_do_par.py:335`
+- RED reproduzido antes da alteração. Mutante: restaurar a contagem 2, reproduzindo a falha de igualdade. `app/core/tests/test_medida_turno_do_par.py:552`
+- Quatro testes puros passaram após a alteração. Diff restrito à linha 296, com asserções preservadas. Suite inteira [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=app/ponto/services/cartorio.py:1439, testemunha=app/core/medida_turno_do_par.py:335, RED=app/core/tests/test_medida_turno_do_par.py:555, juizes novos=0, padrao=Single Source of Truth
+
+except/fallback novos no diff: 0, esperado 0. `app/core/tests/test_medida_turno_do_par.py:296`
 
 ## 23/12 02:44 · sessao 992c3c5096d6 · DIA-DA-BATIDA-JUIZ-UNICO · censo · origem=Code
 
@@ -3252,52 +3265,4 @@ O recorte existente `periodo_exato` também limita a apuração ao último dia e
 
 Ganho efetivamente recuperável e equivalência da futura cura [nao verificado].
 
-## 23/12 01:49 · sessao ae27dd06aa3b · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
-
-RESUMO: verde | proximo: despachar a sonda na sombra apos o ensaio, preservando a vez de D e E | onde: app/docs/CORTES.md:1203
-
-## 1. Conformidade com a lei viva
-
-- **DIA-POR-CAUSA-V3:** compatível. O item (1) determina: “A sessao roda na sombra, so leitura, comps 11 e 12” (`app/docs/CORTES.md:1203`). O novo aval autoriza expressamente a medida complementar de impacto em memória.
-- **Proibido do V3:** respeitado. “construtor de A ou de B antes do item (1) voltar ao chat; juiz novo; mudar regra de calculo junto com a troca de leitura” (`app/docs/CORTES.md:1215`).
-- **Causa D:** preservada. O corte fornecido determina “A causa E vem logo depois” e mantém a B “sem !”. (`x_2_registros_citados.txt:31-35`). Registro atualizado na cópia local: [nao verificado].
-- **ENTRADA-DE-OBRA e FOLHA-ESTRATIFICA:** a medida atende à pergunta “Colabs e dias medidos pela funcao real, e minutos por comp”. O limite de 10 colaboradores permanece aplicável à decisão posterior (`CLAUDE.md:263-269`).
-- **CODEX item 2:** o despacho cabe ao Codex. “Sessao principal nao faz sonda, DIFF de leitura nem contagem inline” (`CLAUDE.md:338`).
-- **BANCO SOMBRA e ZONAS INVIOLÁVEIS:** observar `config.settings.sombra`, universo de `batidas_apuraveis`, UTC-3 e saída sem dados pessoais (`CLAUDE.md:127-139,159`).
-
-## 2. Conferência das premissas
-
-| Premissa | Veredito e trecho literal |
-|---|---|
-| 188 pessoas e 4.713 dias na comp 11 | CONFERE. “diverge em 188 pessoas e 4.713 dias na 11” (`app/docs/RELATO.md:1057`). |
-| Origem inferida | CONFERE. “inferido, nao medido” (`app/docs/RELATO.md:1057`). |
-| Quatro lugares da causa B | CONFERE. “os 3 lugares de _periodos_pelo_marco e o do fallback de calcular_mes [...] 4 lugares” (`app/docs/CORTES.md:1206`). |
-| Caso col382 | CONFERE como caso registrado. “`21/09 00:00`, marco `23:50` de 20/09, saida `07:50`” (`app/ponto/tests/test_o93_dia_da_jornada.py:19`). Reprodução atual no banco: [nao verificado]. |
-
-O mecanismo também confere. O motor forma a lista com `dias = {localizar(b.timestamp).date() for b in batidas` e depois procura `cel = cels.get((cid, dia))` (`app/ponto/motor_calculo_v2.py:635-671`). Um dia atribuído pelo juiz que esteja ausente dessa lista pode deixar de ser consultado.
-
-**Ressalva:** a hipótese de que os 4.713 dias sejam exclusivamente batidas após a meia-noite continua [nao verificado]. O RELATO registra exposição, e o código original da sonda de 22/12 não foi fornecido (`app/docs/RELATO.md:1055-1057`).
-
-## 3. Simulação em memória
-
-**Permitida.** A lei exige que a “Sonda chama a FUNCAO REAL (interceptando a escrita), nunca reconstroi a chamada” (`.claude/skills/cura-e-selos/SKILL.md:18`).
-
-A porta existente monta a árvore como somente leitura, com `-v "$ARVORE:/app:ro"` (`bin/sonda_leitura.sh:238`). A substituição temporária da função dentro do processo da sonda é compatível com esse limite.
-
-Duas precisões para a medida:
-
-- O resultado do item (2) será impacto da simulação. O DIFF da eventual construção e sua certificação continuam sujeitos ao V3 e à L-110 (`app/docs/CORTES.md:1201-1203`, `app/docs/LEIS.md:138`).
-- Nos três lugares de reserva, distinguir chave ausente no mapa de ausência de resposta do juiz. O mapa guarda somente batidas cujo tipo gravado começa com `E` (`app/ponto/motor_calculo_v2.py:993-1003`). As três reservas estão nas linhas 743, 744 e 2798 do mesmo arquivo.
-
-## 4. Cortes omitidos
-
-Nenhum bloqueio identificado na medida pedida.
-
-**Fila de citações e redação:**
-
-- Citar MOTOR-14-VOLTA, item (2), que mantém os 15 pares como RED pela regra, e MOTOR-VIRA-FATIA-V4, item (1), cujo portão rege a futura construção (`app/docs/CORTES.md:962,890`).
-- Registrar a correção dos 4.713 dias mediante nova linha explicativa no RELATO, preservando a história. A regra determina “secao escrita nao se reescreve” (`.claude/skills/relato-e-pendentes/SKILL.md:17`).
-
-Os números novos, o motivo de cada reserva e a dimensão efetiva da cura B permanecem [nao verificado] até a execução da sonda.
-
-_6620 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6621 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
