@@ -1,7 +1,307 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 08:21** · publicado em **23/12/2026 08:20** (UTC-3)
+> Ultima resposta processada: **23/12/2026 08:24** · publicado em **23/12/2026 08:24** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 08:24 · sessao f97da43f9755 · PILHA-DA-BATIDA-RECALCULO-INLINE · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar RED, mutantes, volta e sombra | onde: app/chamados/services/disputa_emissao.py:235
+
+## Entrega
+
+- Leitura única dos destinos ocupados, iniciada no primeiro candidato compatível. O conjunto é local à derivação. `app/chamados/services/disputa_emissao.py:202–241`
+- Chamados carregados por PK, preservando a ordem de leitura e reutilizando as chaves na consulta de ocupação. `app/chamados/services/disputa_emissao.py:202–209`
+- Ordem motivo → ocupação → dia → desempate preservada. `app/chamados/services/disputa_emissao.py:219–249`
+- RED escrito antes da alteração do derivador. `app/chamados/tests/test_selo_mapa_motivos_do_dia.py:69`
+
+**LEI-AKITA: origem=app/chamados/services/disputa_emissao.py:235, testemunha=app/chamados/juizes.py:90 e :2443, RED=app/chamados/tests/test_selo_mapa_motivos_do_dia.py:69, quem-mais-le=app/chamados/reconciliador.py:2022 e app/chamados/services/disputa_emissao.py:442 e :444, juizes novos=0, padrao=Identity Map**
+
+## RED de volume
+
+O teste semeia oito chamados vivos em oito dias distintos e exige o par exato do quarto chamado, acompanhado de no máximo uma consulta de ocupação. `app/chamados/tests/test_selo_mapa_motivos_do_dia.py:69–88`
+
+A identificação do SQL usa a tabela obtida de `PerguntaDisputa._meta.db_table` e a presença dos campos `chamado_destino_id`, `motivo` e `materializada_em` no `WHERE`. A contagem independe da posição da consulta. `app/chamados/tests/test_selo_mapa_motivos_do_dia.py:61–67`
+
+O caso de categoria incompatível exige zero consultas de ocupação. `app/chamados/tests/test_selo_mapa_motivos_do_dia.py:110–119`
+
+## Paridade
+
+| Caso | Selo |
+|---|---|
+| Ocupado por pergunta de outra disputa | `test_selo_mapa_motivos_do_dia.py:157` |
+| Dois motivos pendurados e terceiro livre | `test_selo_mapa_motivos_do_dia.py:141` |
+| Pergunta materializada | `test_selo_mapa_motivos_do_dia.py:167` |
+| Terminal, outro colaborador e disputa_supervisao | `test_selo_mapa_motivos_do_dia.py:180` |
+| Categoria incompatível | `test_selo_mapa_motivos_do_dia.py:110` |
+| Dois candidatos do mesmo dia | `test_selo_desempate_destino.py:97,109` |
+| Candidato único sem dia | `test_selo_mapa_motivos_do_dia.py:201` |
+| Data da pergunta diferente do contexto | `test_selo_derivacao_pela_data_da_pergunta.py:80` |
+| Ocupado ou incompatível com juiz de dia que levanta exceção | `test_selo_mapa_motivos_do_dia.py:213` |
+
+O último caso também exige que uma nova derivação enxergue o destino recém-liberado e propague a exceção do juiz. `app/chamados/tests/test_selo_mapa_motivos_do_dia.py:224–230`
+
+## Mutantes
+
+Os patches abaixo passaram individualmente por `git apply --check` sobre a cópia. A morte de cada mutante pela execução do selo está [nao verificado].
+
+### M1 — Voltar ao `exists()` dentro do laço
+
+Teste que deve matar: `test_MORDE_oito_chamados_uma_consulta_de_ocupacao`, `test_selo_mapa_motivos_do_dia.py:69`. [nao verificado]
+
+```diff
+--- a/app/chamados/services/disputa_emissao.py
++++ b/app/chamados/services/disputa_emissao.py
+@@ -200,12 +200,9 @@
+         or ctx.get('data')
+     cands = []
+-    vivos = {
+-        ch.pk: ch for ch in ChamadoColaborador.objects.filter(
+-            colaborador=disputa.colaborador,
+-            status_local__in=VIVOS,
+-        ).exclude(categoria='disputa_supervisao')
+-    }
+-    ocupados = None
+-    for ch in vivos.values():
++    vivos = ChamadoColaborador.objects.filter(
++        colaborador=disputa.colaborador,
++        status_local__in=VIVOS,
++    ).exclude(categoria='disputa_supervisao')
++    for ch in vivos:
+         cat = (ch.categoria or '').lower().strip()
+         sub = (ch.subcategoria or '').lower().strip()
+@@ -231,12 +228,7 @@
+         # desta funcao, e trocar por `pergunta_viva` custaria o juiz inteiro
+         # por candidato num caminho que roda por emissao.
+-        # So na primeira passagem que casa com o motivo, usando os IDs ja
+-        # carregados. A ocupacao e local a esta derivacao.
+-        if ocupados is None:
+-            ocupados = set(PerguntaDisputa.objects.filter(
+-                chamado_destino_id__in=vivos.keys(), motivo=motivo,
+-                materializada_em__isnull=True,
+-            ).order_by().values_list('chamado_destino_id', flat=True))
+-        if ch.pk in ocupados:
++        if PerguntaDisputa.objects.filter(
++                chamado_destino=ch, motivo=motivo,
++                materializada_em__isnull=True).exists():
+             continue
+         # C5-FABRICA (16/09): o dia do chamado e o do juiz (chamados/juizes.py::dia_do_fato), nao o data_turno cru
+```
+
+### M2 — Retirar o filtro de motivo
+
+Teste que deve matar: `test_MORDE_pendente_de_OUTRO_motivo_nao_tranca_a_porta`, `test_selo_mapa_motivos_do_dia.py:141`. [nao verificado]
+
+```diff
+--- a/app/chamados/services/disputa_emissao.py
++++ b/app/chamados/services/disputa_emissao.py
+@@ -235,5 +235,5 @@
+         if ocupados is None:
+             ocupados = set(PerguntaDisputa.objects.filter(
+-                chamado_destino_id__in=vivos.keys(), motivo=motivo,
++                chamado_destino_id__in=vivos.keys(),
+                 materializada_em__isnull=True,
+             ).order_by().values_list('chamado_destino_id', flat=True))
+```
+
+### M3 — Retirar o filtro de carimbo nulo
+
+Teste que deve matar: `test_MORDE_pendente_MATERIALIZADA_do_mesmo_motivo_nao_barra`, `test_selo_mapa_motivos_do_dia.py:167`. [nao verificado]
+
+```diff
+--- a/app/chamados/services/disputa_emissao.py
++++ b/app/chamados/services/disputa_emissao.py
+@@ -236,5 +236,4 @@
+             ocupados = set(PerguntaDisputa.objects.filter(
+                 chamado_destino_id__in=vivos.keys(), motivo=motivo,
+-                materializada_em__isnull=True,
+             ).order_by().values_list('chamado_destino_id', flat=True))
+         if ch.pk in ocupados:
+```
+
+### M4 — Filtrar também pela disputa
+
+Teste que deve matar: `test_MORDE_pendente_do_MESMO_motivo_SEGUE_barrando`, `test_selo_mapa_motivos_do_dia.py:157`. [nao verificado]
+
+```diff
+--- a/app/chamados/services/disputa_emissao.py
++++ b/app/chamados/services/disputa_emissao.py
+@@ -236,5 +236,5 @@
+             ocupados = set(PerguntaDisputa.objects.filter(
+                 chamado_destino_id__in=vivos.keys(), motivo=motivo,
+-                materializada_em__isnull=True,
++                materializada_em__isnull=True, disputa=disputa,
+             ).order_by().values_list('chamado_destino_id', flat=True))
+         if ch.pk in ocupados:
+```
+
+### M5 — Ler a ocupação antes do motivo
+
+Teste que deve matar: `test_MORDE_batida_espuria_NAO_responde_por_orfao_14h`, `test_selo_mapa_motivos_do_dia.py:110`. [nao verificado]
+
+```diff
+--- a/app/chamados/services/disputa_emissao.py
++++ b/app/chamados/services/disputa_emissao.py
+@@ -206,5 +206,8 @@
+         ).exclude(categoria='disputa_supervisao')
+     }
+-    ocupados = None
++    ocupados = set(PerguntaDisputa.objects.filter(
++        chamado_destino_id__in=vivos.keys(), motivo=motivo,
++        materializada_em__isnull=True,
++    ).order_by().values_list('chamado_destino_id', flat=True))
+     for ch in vivos.values():
+         cat = (ch.categoria or '').lower().strip()
+@@ -231,11 +234,4 @@
+         # desta funcao, e trocar por `pergunta_viva` custaria o juiz inteiro
+         # por candidato num caminho que roda por emissao.
+-        # So na primeira passagem que casa com o motivo, usando os IDs ja
+-        # carregados. A ocupacao e local a esta derivacao.
+-        if ocupados is None:
+-            ocupados = set(PerguntaDisputa.objects.filter(
+-                chamado_destino_id__in=vivos.keys(), motivo=motivo,
+-                materializada_em__isnull=True,
+-            ).order_by().values_list('chamado_destino_id', flat=True))
+         if ch.pk in ocupados:
+             continue
+```
+
+### M6 — Perguntar o dia antes da ocupação
+
+Teste que deve matar: `test_MORDE_dia_so_depois_do_motivo_e_da_ocupacao`, `test_selo_mapa_motivos_do_dia.py:213`. [nao verificado]
+
+```diff
+--- a/app/chamados/services/disputa_emissao.py
++++ b/app/chamados/services/disputa_emissao.py
+@@ -231,4 +231,7 @@
+         # desta funcao, e trocar por `pergunta_viva` custaria o juiz inteiro
+         # por candidato num caminho que roda por emissao.
++        # C5-FABRICA (16/09): o dia do chamado e o do juiz (chamados/juizes.py::dia_do_fato), nao o data_turno cru
++        _dia_ch = dia_do_fato(ch)
++        dt_ch = _dia_ch.isoformat() if _dia_ch else None
+         # So na primeira passagem que casa com o motivo, usando os IDs ja
+         # carregados. A ocupacao e local a esta derivacao.
+@@ -240,7 +243,4 @@
+         if ch.pk in ocupados:
+             continue
+-        # C5-FABRICA (16/09): o dia do chamado e o do juiz (chamados/juizes.py::dia_do_fato), nao o data_turno cru
+-        _dia_ch = dia_do_fato(ch)
+-        dt_ch = _dia_ch.isoformat() if _dia_ch else None
+         if data_ctx and dt_ch and str(dt_ch) != str(data_ctx):
+             continue
+```
+
+### M7 — Escolher o primeiro candidato
+
+Teste que deve matar: `test_MORDE_sem_turno_aberto_segue_None`, `test_selo_desempate_destino.py:109`. [nao verificado]
+
+```diff
+--- a/app/chamados/services/disputa_emissao.py
++++ b/app/chamados/services/disputa_emissao.py
+@@ -247,5 +247,5 @@
+         cands.append((ch, dt_ch))
+     if len(cands) > 1:
+-        cands = _desempatar_pelo_turno(disputa.colaborador, data_ctx, motivo, cands)
++        cands = cands[:1]
+     if len(cands) != 1:
+         if len(cands) > 1:
+```
+
+## Mutantes complementares de paridade
+
+### P1 — Admitir chamado terminal
+
+Deve morrer em `test_selo_mapa_motivos_do_dia.py:180`.
+
+```diff
+--- a/app/chamados/services/disputa_emissao.py
++++ b/app/chamados/services/disputa_emissao.py
+@@ -203,5 +203,4 @@
+         ch.pk: ch for ch in ChamadoColaborador.objects.filter(
+             colaborador=disputa.colaborador,
+-            status_local__in=VIVOS,
+         ).exclude(categoria='disputa_supervisao')
+     }
+```
+
+### P2 — Admitir chamado de outro colaborador
+
+Deve morrer em `test_selo_mapa_motivos_do_dia.py:180`.
+
+```diff
+--- a/app/chamados/services/disputa_emissao.py
++++ b/app/chamados/services/disputa_emissao.py
+@@ -202,5 +202,4 @@
+     vivos = {
+         ch.pk: ch for ch in ChamadoColaborador.objects.filter(
+-            colaborador=disputa.colaborador,
+             status_local__in=VIVOS,
+         ).exclude(categoria='disputa_supervisao')
+```
+
+### P3 — Admitir disputa_supervisao
+
+Deve morrer em `test_selo_mapa_motivos_do_dia.py:180`.
+
+```diff
+--- a/app/chamados/services/disputa_emissao.py
++++ b/app/chamados/services/disputa_emissao.py
+@@ -204,5 +204,5 @@
+             colaborador=disputa.colaborador,
+             status_local__in=VIVOS,
+-        ).exclude(categoria='disputa_supervisao')
++        )
+     }
+     ocupados = None
+```
+
+### P4 — Exigir dia do chamado
+
+Deve morrer em `test_selo_mapa_motivos_do_dia.py:201`.
+
+```diff
+--- a/app/chamados/services/disputa_emissao.py
++++ b/app/chamados/services/disputa_emissao.py
+@@ -243,5 +243,5 @@
+         _dia_ch = dia_do_fato(ch)
+         dt_ch = _dia_ch.isoformat() if _dia_ch else None
+-        if data_ctx and dt_ch and str(dt_ch) != str(data_ctx):
++        if not dt_ch or (data_ctx and str(dt_ch) != str(data_ctx)):
+             continue
+         cands.append((ch, dt_ch))
+```
+
+### P5 — Admitir motivo incompatível
+
+Deve morrer em `test_selo_mapa_motivos_do_dia.py:110`.
+
+```diff
+--- a/app/chamados/services/disputa_emissao.py
++++ b/app/chamados/services/disputa_emissao.py
+@@ -217,6 +217,4 @@
+         # (o `par_relampago` denuncia batidas coladas, nao dia sem fechar).
+         from chamados.juizes import motivos_atendidos as _motivos_atendidos
+-        if motivo not in _motivos_atendidos(cat, sub):
+-            continue
+         # BUG-UMA-PERGUNTA-POR-CHAMADO (06/09, corte Ronald ITEM 6d). A guarda
+         # existia para nao pendurar duas perguntas no mesmo chamado -- mas o
+```
+
+## Estado da volta
+
+- Sintaxe Python, `git diff --check` e aplicabilidade individual dos 12 patches conferidas. `app/chamados/services/disputa_emissao.py:170`, `app/chamados/tests/test_selo_mapa_motivos_do_dia.py:69`.
+- RED executado na base, verde dos selos, morte dos mutantes, Ruff, volta intermediária e aprovação do verificador [nao verificado]. [nao verificado]
+- Economia prevista de pelo menos 7.041 consultas nas 68 batidas, conforme x_1, seção 4. Economia efetiva e identidade dos resultados na sombra [nao verificado].
+- Equivalência sob escritas concorrentes e falhas SQL intercaladas [nao verificado].
+
+A construção está entregue nos dois arquivos autorizados. A certificação permanece com o Code e o opus verificador, conforme `bin/codex_pergunta.sh:965`.
+
+## 23/12 08:24 · sessao 2542e294c960 · - · - · origem=Ronald (tmux)
+
+- `DiaPago.objects.filter(mes=mes, ano=ano, colaborador_id__in=ids, tipo=DiaPago.TIPO_DIA, versao='motor').values_list('colaborador_id', 'data', 'minutos_realizados')`. Campo em minutos, unicidade por colaborador, competência, dia e versão. Ausência de linha deve sair como `NA`. `app/ponto/models.py:316-329,356,391-392`.
+- `competencia_entregue(empresa_id, mes, ano)` responde se existe TXT vigente entregue para a empresa. `app/folha/export.py:670-706`.
+- `por_dia_da_grade(grade)[2]` devolve o realizado diário que o fechamento lavra, com limite pelo previsto e efeito da ausência. `app/ponto/services/dia_pago.py:386-421`, `app/ponto/services/fechamento.py:1339-1342`.
+- `grade_da_celula(colab, ini, fim, *, celulas=None, escalas=None)` é a porta usada pela folha, lendo o realizado da ata existente. `app/escala/services/leitor_celula.py:494-559`, `app/folha/export.py:329-338`.
+- Divergência do DiaPago atual em competência exportada não comprova divergência histórica do TXT. Existe porta de retrato posterior à exportação. `app/ponto/services/dia_pago.py:478-510`.
 
 ## 23/12 08:21 · sessao 03477b599758 · PAR-NAO-ADJACENTE · leitura · origem=Code
 
@@ -652,182 +952,4 @@ Construção interrompida pelo portão D-5. Cópia limpa conforme `git status --
 
 Pendentes cura, REDs, controles, patches dos sete mutantes, suíte, censo, igualdade da frota e verificação final [nao verificado]. [nao verificado]
 
-## 23/12 07:32 · sessao e97642c0c7af · ORDEM-CADASTRO-CELULA · leitura · origem=Code
-
-RESUMO: vermelho | proximo: pergunta ao Ronald | onde: CLAUDE.md:280
-
-## 1. MESMA CLASSE? SIM.
-
-- **x_1, B1/B3:** “cadastro e encerrar o fio sem corrigir a célula” e “regeneração usa a resposta antiga”. `app/ponto/services/declarar_dia.py:217-240`, `app/ponto/portas/celula.py:251-375`.
-- **x_3, §6:** “Mesmo quando a regeneração encontra a entrega e barra a célula, a declaração contabiliza o dia como feito”. `app/ponto/services/declarar_dia.py:182-194`.
-- **x_4, bloqueio 1:** “A inversão do aceite é herdada.” `app/ponto/portas/celula.py:285-297`.
-
-A classe reincidente é a integração entre cadastro, proteção da célula e escritores concorrentes. `CLAUDE.md:221-225`.
-
-## 2. Julgamento dos bloqueios
-
-| Bloqueio | Origem, contrato e consequência | Ordem operacional |
-|---|---|---|
-| **B1 — bloqueia** | Nasce na K1 mesmo sem concorrência. K6 recusaria pelo literal `Declare a folga avulsa`. Com marca, o aceite comum chega a `feitos.append(dia)`, grava folga e fecha pergunta com célula divergente. Fora do saldo K1-6. `app/ponto/services/declarar_dia.py:114-117,191,223-240`, `app/chamados/services/validacao.py:597-612`. | Gestor valida pelo cartão. Fila vazia é insuficiente. Evitar o aceite comum durante toda a marca evita esse caminho. `app/chamados/views.py:515-534`. |
-| **B2 — bloqueia** | Nasce na K1. O TXT tinha `LOCK TABLE ... IN SHARE MODE`. A marca escreve outra tabela. O consumidor pode gravar `DecisaoHE.NAO` depois da marca. A própria porta declara `nao move dinheiro`. HE está fora da enumeração K1-6. `app/ponto/portas/he.py:336-340,389-410`, `app/folha/services/competencia_paga.py:128-140`. | Esvaziar a fila e garantir ausência de novos consumidores durante os três POSTs elimina a corrida. `app/chamados/reconciliador.py:1713-1718`. Garantia operacional [nao verificado]. |
-| **B3 — herdado, saldo K1-6** | Mesma janela do TXT descrita em x_3 §6. `_exp` antecede a transação. Pode mudar `trabalha`, DNA e geradora. A nova marca amplia o alcance dessa corrida. `app/ponto/portas/celula.py:251-300,354-375`. | Marcar sem regeneração, edição ou reversão concorrente. Alteração de vigência também dispara regeneração. `app/escala/signals.py:57-75`. Sem comprovar essa ordem, a dúvida bloqueia o pouso integral. `CLAUDE.md:171`. |
-| **B4 — bloqueia** | Seria possível com TXT invalidado sem substituto, mas o produtor localizado fornece substituto. A K1 introduz o desfazimento ordinário pela tela. Perde-se a oportunidade de decisão automática de HE. `app/folha/management/commands/regerar_txt_dominio.py:127`, `app/folha/services/competencia_paga.py:149-164`, `app/chamados/reconciliador.py:1732`. Fora de K1-6. | Só dispara ao desfazer. Outubro já está fora do vigia de hoje/ontem. A decisão manual pela Gestão HE pode recuperar o caso, havendo retrato. `app/ponto/services/vigia_de_hora.py:23-32`, `app/ponto/views.py:556-623`. |
-
-O contrato é literal: “As travas do publicador, do fechamento, da reata e da regeneracao ficam de fora”. `x_6_contrato_k1.md`, K1-6. [nao verificado]
-
-Ocorrência efetiva de B1–B4 e dinheiro errado atribuível a eles [nao verificado].
-
-## 3. QUANTO AFETA
-
-O dado fornecido registra 965 chamados vivos, 499 em cobrança e 116 pessoas. Esses totais medem o caso de origem da K1. Colabs, dias e minutos específicos de B1/B4 [nao verificado].
-
-Sonda para `bin/sonda_leitura.sh`, comparando 09 e 10, com minutos previstos para B1 e minutos efetivamente fora da janela para B4. `app/escala/utils.py:2427-2478`, `app/ponto/services/ponta_pequena.py:39-85`, `bin/sonda_leitura.sh:4-5`.
-
-```python
-from collections import defaultdict
-from datetime import timedelta
-from django.apps import apps
-from django.db import connection, transaction
-from django.utils import timezone
-from colaboradores.models import Empresa, Colaborador
-from chamados.models import PerguntaDisputa, DecisaoPergunta
-from chamados.juizes import pergunta_respondida
-from chamados.services.fio import chamado_que_lista
-from chamados.services.validacao import _e_aceite_de_folga
-from chamados.reconciliador import eventos_pendentes, filtro_evento_morto
-from escala.models import CelulaDia, EventoCelula
-from escala.utils import minutos_previstos_do_dia
-from folha.export import janela_competencia, competencia_entregue
-from holerite.models import Holerite
-from ponto.services.declarar_dia import checar_declaracao
-from ponto.services.ponta_pequena import motivo_de_nao_decidir, minutos_do_dia
-from ponto.portas.he import acima_do_limite
-from ponto.turnos import dia_encerrado
-
-def imprimir(rotulo, pares):
-    ids = {cid for cid, d in pares}
-    print(rotulo, len(ids), len(pares), sum(pares.values()),
-          ",".join(f"col{cid:03d}" for cid in sorted(ids)))
-
-with transaction.atomic():
-    with connection.cursor() as cur:
-        cur.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
-    agora = timezone.now()
-    hoje = timezone.localdate()
-    Marca = apps.all_models["folha"].get("competenciapagaforadosistema")
-    tem_marca = Marca and Marca._meta.db_table in connection.introspection.table_names()
-
-    for e in Empresa.objects.filter(pk__in=(2, 3, 4)):
-        for mes in (9, 10):
-            tri = (e.pk, mes, 2026)
-            ini, fim = janela_competencia(e, mes, 2026)
-            txt = bool(competencia_entregue(*tri))
-            qs = PerguntaDisputa.objects.filter(
-                disputa__colaborador__empresa=e,
-                disputa__fechada_em__isnull=True,
-                data_evento__range=(ini, fim))
-            cols = Colaborador.objects.filter(empresa=e).select_related("empresa")
-            marcas = list(Marca.objects.filter(
-                empresa=e, mes=mes, ano=2026)) if tem_marca else []
-            print("UNIVERSO", tri, ini, fim, "perguntas", qs.count(),
-                  "colabs", cols.count(), "TXT", txt,
-                  "marcas", len(marcas) if tem_marca else "sem_tabela")
-
-            g, cache = defaultdict(dict), {}
-            for p in qs.iterator():
-                c, d = p.disputa.colaborador, p.data_evento
-                l = DecisaoPergunta.composta(p)
-                if (l.validada_em or p.encerrada_no_desligamento()
-                    or not chamado_que_lista(p) or not pergunta_respondida(l)
-                    or not _e_aceite_de_folga(p)):
-                    continue
-                if not checar_declaracao(
-                    colaborador=c, dias=[d], tipo="folga")["aceitos"]:
-                    continue
-                if txt or Holerite.objects.filter(
-                    colaborador=c, competencia_mes=mes,
-                    competencia_ano=2026, lote__publicado_em__isnull=False).exists():
-                    continue
-                cel = CelulaDia.objects.filter(colaborador=c, data=d).first()
-                if cel is None or (cel.origem == "gerada" and cel.trabalha):
-                    g["B1_candidato"][c.pk, d] = minutos_previstos_do_dia(c, d)
-
-            for c in cols.iterator():
-                for d in CelulaDia.objects.filter(
-                    colaborador=c, data__range=(ini, fim),
-                    veredito__isnull=False).values_list("data", flat=True):
-                    if motivo_de_nao_decidir(c, d, agora, memo={tri: txt}):
-                        continue
-                    m = minutos_do_dia(c, d, agora, cache=cache)
-                    if m <= 0 or acima_do_limite(m, e.limite_decisao_he_min):
-                        continue
-                    k = (c.pk, d)
-                    g["B4_elegivel"][k] = m
-                    if eventos_pendentes().filter(colaborador=c, data=d).exists():
-                        continue
-                    g["B4_sem_pendente"][k] = m
-                    if d < hoje - timedelta(days=1):
-                        g["B4_fora_horizonte"][k] = m
-                    u = EventoCelula.objects.filter(
-                        colaborador=c, data=d).exclude(
-                            filtro_evento_morto()).order_by("-criado_em").first()
-                    if u and u.processado_em and dia_encerrado(c, d, agora=u.criado_em):
-                        g["B4_vigia_dispensa"][k] = m
-                        if any(x.marcado_em <= u.processado_em and
-                               (not x.desfeito_em or u.processado_em < x.desfeito_em)
-                               for x in marcas):
-                            g["B4_baixa_na_marca"][k] = m
-            for rotulo in ("B1_candidato", "B4_elegivel", "B4_sem_pendente",
-                           "B4_fora_horizonte", "B4_vigia_dispensa",
-                           "B4_baixa_na_marca"):
-                imprimir(rotulo, g[rotulo])
-```
-
-São candidatos contrafactuais. A retenção de eventos é de sete dias. Causalidade histórica, falsos positivos e negativos e execução da sonda [nao verificado]. `app/chamados/reconciliador.py:1543,1740`.
-
-## 4. DECISÃO — PERGUNTA AO RONALD
-
-O teto acabou. `x_6_contrato_k1.md`, APETITE. Encerrar com lista ao DP deixa sem cumprimento o literal “cadastro pela tela [...] desfazivel pela mesma tela”. `app/docs/CORTES.md:702`. Reduzir exige dispensar parte das decisões K1-2 e K1-5.
-
-**Ronald, qual das duas opções vale?**
-
-- **A — reduzir ao cadastro e à cobrança.** Ficam modelo, admin, K10, espinha de cobrança e marco pago. Saem a marca da proteção K9, do enumerador de células e da recusa automática de HE. Benefício esperado de 499 chamados e 116 pessoas, com três marcas. Exige certificar o recorte e autorizar a redução do contrato. `app/folha/export.py:733-744`, `app/ponto/management/commands/gerar_celulas.py:170-190`, `app/ponto/services/ponta_pequena.py:58-64`, `app/ponto/portas/he.py:396`.
-- **B — autorizar uma segunda construção e um verificador**, para cumprir a K1 integral. Mesmo benefício de cobrança, mais as quatro correções abaixo. Impacto adicional [nao verificado].
-
-| Correção mínima | RED | Mutante |
-|---|---|---|
-| B1 — `_recusa_do_dia` consultar K10 na declaração comum. `declarar_dia.py:114-117`. | POST recusado integralmente, folga/célula/pergunta intactas. | Restituir K6. |
-| B2 — `recusar_ponta_pequena` estender a serialização existente à tabela da marca. `he.py:389-396`. | Marca e recusa concorrentes, em duas conexões. | Retirar a proteção da marca. |
-| B3 — serializar antes de consultar K9 nas três portas. `celula.py:251-300,738-760,1393-1416`. | Marca vence, célula intacta. | Reutilizar a resposta anterior. |
-| B4 — `desfazer` restaurar o sinal elegível pela porta existente. `competencia_paga.py:149-164`, `celula.py:1554`. | Evento baixado durante marca, desfazimento e decisão única. | Suprimir a reemissão. |
-
-Todas essas curas exigem autorização para outra construção. `CLAUDE.md:231-233,277-283`. Certificação concorrente das soluções [nao verificado].
-
-## 5. Órfãos próprios da K1
-
-Confirmadas as seis sobras de x_2 §6, com os respectivos literais:
-
-- `empresas_exportadas_no_escopo` — `app/chamados/views_cobrar.py:96`.
-- `competencia_entregue, K6` — `app/chamados/services/fio.py:1733-1734`.
-- `K6 ate 2 leituras` — `app/chamados/services/tarefa_do_dia.py:549`.
-- `anterior enquanto nao exportada` e `juiz K6` — `app/ponto/management/commands/recusar_ponta_pequena.py:34,55`.
-- `JUIZ (K6` — `app/ponto/management/commands/gerar_celulas.py:155,209`.
-- `esta competencia foi exportada?` — `app/chamados/tests/test_cobrar_so_o_que_muda_a_folha.py:11-12`.
-
-Outras referências antigas a corrigir em `app/chamados/management/commands/backfill_fio_morto_e4b.py:27`, `app/ponto/management/commands/rederivar_minutos_h06_comp11.py:12` e `app/chamados/tests/test_o261_c_viva_sem_chamado_do_dia.py:388`.
-
-São sobras de prosa. Outros órfãos efetivos pela L-111 [nao verificado]. `app/docs/LEIS.md:139`.
-
-Nenhum arquivo alterado. Houve um desvio da dieta na leitura delegada de `app/chamados/services/validacao.py:511-644`.
-
-## 23/12 07:31 · sessao c6e88a0b2c48 · - · - · origem=Ronald (tmux)
-
-- **B2:** nasce na K1. O TXT estava serializado por `LOCK TABLE ... IN SHARE MODE`, mas a marca é gravada em outra tabela (`app/ponto/portas/he.py:389-410`, `app/folha/services/competencia_paga.py:128-140`). O consumidor real pode gravar recusa depois da marca. Perde-se a regra de parar o automatismo, sem mudança de dinheiro por essa recusa (`app/ponto/portas/he.py:336-340`). Fila vazia mais ausência de novos eventos durante a marcação evita a corrida. K1-6 não inclui a porta de HE (x_6, decisões). Bloqueia pela regressão (`CLAUDE.md:166-170`).
-
-- **B4:** o defeito abstrato existiria na invalidação de TXT sem substituição, mas o único chamador produtivo localizado sempre fornece substituto (`app/folha/models.py:173-200`, `app/folha/management/commands/regerar_txt_dominio.py:127`). Desfazer pela tela introduz caminho produtivo novo, sem recuperar os eventos baixados (`app/folha/admin.py:49-56`, `app/folha/services/competencia_paga.py:149-164`, `app/chamados/reconciliador.py:1732`). Perde-se uma oportunidade de recusa automática, não dinheiro. Outubro está fora do horizonte hoje/ontem (`app/ponto/services/vigia_de_hora.py:23-32`). Não desfazer evita o disparo, mas a reversibilidade é obrigatória (`app/docs/CORTES.md:702`). A recusa manual pela Gestão HE é possível se existir retrato (`app/ponto/views.py:556-623,900-960`). K1-6 não abrange desfazimento (x_6, decisões). Bloqueia pela regressão.
-
-- **Medida:** sonda B4 remetida ao coordenador, usando a competência real, a elegibilidade do consumidor, minutos reais e eventos retidos (`app/ponto/services/ponta_pequena.py:39-85`). Retenção de sete dias limita a atribuição histórica (`app/chamados/reconciliador.py:1543,1740`). Magnitude real [nao verificado].
-
-- As curas concorrentes e a recuperação de evento demandariam nova construção e verificação comportamental, fora do teto consumido (`CLAUDE.md:231-233`, x_6, APETITE). Nenhum arquivo alterado.
-
-_6732 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6734 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
