@@ -1,7 +1,77 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 04:37** · publicado em **23/12/2026 04:37** (UTC-3)
+> Ultima resposta processada: **23/12/2026 04:41** · publicado em **23/12/2026 04:42** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 04:41 · sessao b285984cbbfd · ABSOLVIDA-PELA-FOLGA · leitura · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 1 | proximo: lista | onde: app/chamados/services/disputa_emissao.py:1333
+
+## 1. Nascimentos depois da f21
+
+**Zero perguntas comprovadamente nascidas com dia errado. Quatro candidatas, de três colaboradores, todas na competência 12/2026.** As quatro têm célula de trabalho no dia gravado, permitindo uma cobrança nominal legítima pela regra da seção 6 de `x_1_leitura9.md`. `x_4_nascidas.txt:8,10-12`, `app/chamados/services/disputa_emissao.py:954-987`
+
+| Competência | Erros comprovados | Perguntas candidatas | Colaboradores candidatos |
+|---|---:|---:|---:|
+| 07/2026 | 0 | 0 | 0 |
+| 08/2026 | 0 | 0 | 0 |
+| 09/2026 | 0 | 0 | 0 |
+| 10/2026 | 0 | 0 | 0 |
+| 11/2026 | 0 | 0 | 0 |
+| 12/2026 | 0 | 4 | 3 |
+
+Fonte: `x_4_nascidas.txt:2-42`.
+
+A sonda identifica um turno anterior pela coincidência da saída prevista com o dia gravado. Essa coincidência admite outra cobrança legítima. A quantidade real de nascimentos defeituosos permanece [nao verificado]. `app/chamados/management/commands/migrar_data_evento_dia_do_turno.py:109-127`
+
+### Lista das quatro candidatas
+
+| Pergunta | Colaborador | Dia gravado | Dia do turno candidato | Destino no nascimento | Produtor |
+|---|---|---|---|---:|---|
+| 73899 | col451 | 18/12¹ | 17/12¹ | 46110 | Fábrica ou repasse pela ata [nao verificado] |
+| 75256 | col451 | [nao verificado] | Dia gravado − 1 | 46594 | [nao verificado] |
+| 75259 | col673 | [nao verificado] | Dia gravado − 1 | 46593 | [nao verificado] |
+| 75093 | col369 | [nao verificado] | Dia gravado − 1 | 46554 | [nao verificado] |
+
+Fonte: `x_4_nascidas.txt:8,10-12`. ¹ Datas da leitura anterior, `x_1_leitura9.md`, seção 1, linha 73899. A confirmação dessas datas no nascimento permanece [nao verificado].
+
+A nova sonda imprime a diferença entre os dias, mas omite seus valores absolutos e a origem usada para identificar o turno. `x_2_sonda.py.txt:86-108,176-202`
+
+A pergunta 74709 apresenta diferença zero e turno fechado. Nenhuma das quatro candidatas recebeu o carimbo de absolvição pela célula. `x_4_nascidas.txt:8-12`
+
+## 2. R1 e R3 na árvore atual
+
+**R1 — vermelho pela porta real [nao verificado].**
+
+A fábrica chamada pelo julgamento já retorna sem emitir quando a célula é de folga. Além disso, as entradas pendentes passam individualmente pelo juiz do dia da batida. `app/ponto/services/cartorio.py:1187-1189`, `app/chamados/services/fabrica_da_celula.py:110-113`, `app/chamados/services/disputa_emissao.py:280-303`
+
+Subsiste uma abertura na emissão genérica caso o produtor entregue diretamente 11/12 como dia do fato. A porta aceita a chave MARCO e vincula a célula correspondente. Sua reprodução pelo produtor real de R1 permanece [nao verificado]. `app/chamados/services/disputa_emissao.py:392-398,451-479`, `app/chamados/models.py:3534-3555`
+
+**R3 — vermelho condicional pela porta real.**
+
+O caminho que conserva o risco é:
+
+`criar_disputa_a_partir_de_chamados_orfaos` → `_por_ata` → `_complementar_marcos_faltantes` → `_criar_pergunta_se_couber` → `PerguntaDisputa.abrir`. `app/chamados/services/disputa_emissao.py:1317-1342,978-987,938-948`
+
+Nesse caminho, 18/12 vem da ata. A pergunta nominal de 18/12 é legítima. Se a cobrança efetivamente representar a saída da entrada de 17/12, a chave continua capaz de atravessar a porta como 18/12. O ramo que identifica a batida já consulta T1. `app/chamados/services/disputa_emissao.py:1333-1340,1363-1378`, `app/chamados/services/fio.py:2245-2255`
+
+A execução de R1 e R3, incluindo FK, destino, idempotência e decisão do C6, permanece [nao verificado].
+
+## 3. ENTRADA-DE-OBRA
+
+1. **Já faz?** Parcialmente. A emissão com episódio identificado consulta T1. A emissão por data declarada ainda admite erro de origem. `app/chamados/services/disputa_emissao.py:1363,1394-1409`
+
+2. **Quanto afeta?** Dezembro tem três colaboradores candidatos, abaixo do limite de dez. Os quatro casos pertencem a competência ainda não entregue. Minutos e dinheiro errado já exportado permanecem [nao verificado]. `x_4_nascidas.txt:8,10-12`, `CLAUDE.md:263-269`
+
+3. **Cabe em saída existente?** Sim, lista ao DP para conferir a identidade das quatro cobranças. Confirmado o erro, existe a porta `rechavear_data_evento`, sujeita às guardas de identidade, célula e resolvedora. `CLAUDE.md:270-272`, `app/chamados/services/fio.py:1398-1415,1452-1463`
+
+4. **Depende de juiz em obra viva?** A lista é independente. A causa H trata da supressão de cobrança de turno fechado na virada. Os quatro candidatos têm turno aberto. Existe sobreposição de arquivo registrada entre as obras. `app/chamados/services/disputa_emissao.py:786-814,858-882`, `x_4_nascidas.txt:8,10-12`, `app/docs/RELATO.md:1275`
+
+## 4. Decisão
+
+**Lista ao DP**, com as quatro perguntas da tabela, para conferência do turno efetivamente cobrado. A evidência disponível fica abaixo do limiar da ENTRADA-DE-OBRA e não comprova nova absolvição pela folga. `CLAUDE.md:268-272`, `x_4_nascidas.txt:8,10-12`
+
+Leitura concluída em modo somente leitura.
 
 ## 23/12 04:37 · sessao b0cbb84ab0a2 · ESMERIL-DA-FABRICA · verificador · origem=Code
 
@@ -1616,16 +1686,4 @@ LEI-AKITA: juizes novos=0, padrao=Policy Enforcement Point (:257).
 
 except/fallback novos no diff: 0, esperado 0 (:257).
 
-## 23/12 02:36 · sessao 2bdedc2a2600 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-RESUMO: verde | proximo: suite pela sessao | onde: app/ponto/tests/test_selo_chokepoint_escrita.py:291
-
-Diff conferido. Uma linha alterada, teto 224→225, justificativa C8 acrescentada e histórico preservado.
-
-Mutante 224 reprova com 225 consultas segundo a medição fornecida. Execução da suite [nao verificado]. [nao verificado]
-
-LEI-AKITA: origem=app/ponto/services/cartorio.py:1439, juizes novos=0, padrao=Single Source of Truth (app/ponto/turnos.py:3041).
-
-except/fallback novos no diff: 0, esperado 0 (app/ponto/tests/test_selo_chokepoint_escrita.py:291).
-
-_6635 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6636 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
