@@ -1,7 +1,62 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 07:59** · publicado em **23/12/2026 07:58** (UTC-3)
+> Ultima resposta processada: **23/12/2026 08:00** · publicado em **23/12/2026 08:00** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 08:00 · sessao 875be64cdd8d · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
+
+RESUMO: achado | proximo: encaminhar os quatro saldos à bateria v3 e encerrar a fatia 2/2 | onde: app/docs/BACKLOG.md:2955
+
+**A fatia 2/2 não justifica abrir construtor.** O calculador lavra a versão oráculo, enquanto calendário e exportação consomem a versão motor. O destino existente é a bateria v3. `app/ponto/services/fechamento.py:1519-1551`, `CLAUDE.md:268-283`.
+
+### S1 — Noturno prorrogado após a pausa
+
+- **Hoje:** defeito do calculador. O motor preserva os 420 minutos-relógio. O oráculo divide o par pela pausa, perdendo 180 minutos de prorrogação. Regra L-035. `app/ponto/motor_calculo_v2.py:1109-1112`, `app/ponto/calculador/regras.py:82-89`, `app/docs/LEIS.md:85`.
+- **Impacto:** dos 341 carimbados com noturno positivo, nenhum tem prorrogação ativa e todos passam na conta do relógio pela regra. Incidência de S1 fora desse recorte [nao verificado]. `x_3_universo_b1.txt:18-32`.
+
+### S2 — Intrajornada da FT no dia misto
+
+- **Hoje:** defeito do calculador. O motor soma a intra normal e a da FT. O oráculo usa a intra carimbada como valor do dia e perde os 60 minutos da FT no contraexemplo. A regra está decidida pelo corte FOLGA-TRABALHADA-NAO-APAGA-RUBRICA, item 2. `app/ponto/motor_calculo_v2.py:399`, `app/ponto/calculador/alimentacao.py:626-638`, `app/ponto/calculador/regras.py:885-896,1006-1010`, `app/docs/PROMPTS.md:299`.
+- **Impacto:** zero mistos nos 483 carimbados da comp 11 e 467 da comp 12. Fora desse recorte [nao verificado]. `x_3_universo_b1.txt:2,4,6,8`.
+
+### S3 — FT no trabalhado da L-093
+
+**Hoje:** permanece a divergência. O motor soma períodos normais, dando teto 30. A releitura acrescenta a FT, dando teto zero. A cura d45c06645 exclui dias com FT do novo desconto de duração. `app/ponto/motor_calculo_v2.py:1163,1240-1245,1400-1402`, `app/ponto/calculador/periodo.py:830-835`.
+
+**Candidatas à resposta de lei**
+
+- L-093 define o teto pelo trabalhado do dia, sem explicitar a composição normal + FT. `app/docs/LEIS.md:113`.
+- L-084 e FOLGA-TRABALHADA-NAO-APAGA-RUBRICA extinguem a pontualidade da própria FT, sem decidir sua contribuição ao teto do período normal. `app/docs/LEIS.md:118`, `app/docs/PROMPTS.md:299`.
+- L-085 determina o dia da jornada. L-097 e L-TETO-USA-O-TRABALHADO-REAL tratam do minuto bloqueado pela janela. `app/docs/LEIS.md:119,117`, `app/docs/PROMPTS.md:14`.
+- TETO-PAUSA-BATIDA-2212-0110 resolve exclusivamente a dedução da pausa por duração. `app/docs/CORTES.md:1018-1023`.
+
+**Lacuna confirmada:** Ronald retirou expressamente a afirmação de que 30 era o número da lei, preservou o motor b1 e deixou a pergunta no BACKLOG. `app/docs/PROMPTS.md:4215`.
+
+Impacto observado de zero dias mistos carimbados. Impacto nos demais dias mistos [nao verificado]. `x_3_universo_b1.txt:2,4,6,8`.
+
+### S4 — Fator noturno da col174
+
+- **Hoje:** defeito do calculador. O motor aplica corretamente 60/52,5 no 6x1. A cláusula 38-d afasta a hora reduzida exclusivamente no 12x36. O calculador conserva o parâmetro mensal mesmo após resolver a escala diária. `app/docs/LEIS.md:86`, `app/core/regua_cct.py:470-472`, `app/ponto/calculador/alimentacao.py:479-495,597-608,653`.
+- **Impacto:** comp 11, uma pessoa, dois dias, 69,06 minutos divergentes. Comp 12, zero entre carimbados. O RELATO identifica col174 em 07 e 14/11. Os 76 dias 6x1 examinados têm fator correto no motor. `x_3_universo_b1.txt:6,30`, `app/docs/RELATO.md:12321,12325`.
+
+### Contagem que falta
+
+- S1 — comparar `rubricas_por_dia` com `calcular_noturnas` nos pares efetivos com pausa recortada e prorrogação ativa. `app/ponto/calculador/alimentacao.py:650-653`, `app/ponto/motor_calculo_v2.py:1095`.
+- S2 — agrupar normal e FT pelo dia da jornada, filtrar carimbo e comparar a intra do oráculo com a soma dos períodos. `app/ponto/motor_calculo_v2.py:321,399`.
+- S3 — nos dias mistos, medir ambas as opções do teto pela função real, variando somente a contribuição da FT ao trabalhado. `app/ponto/motor_calculo_v2.py:1205,1400-1402`.
+- S4 — comparar réguas por fatia e minutos legais com relógio igual, isolando a diferença do fator. `app/ponto/calculador/nucleo.py:328-335`, `app/ponto/calculador/alimentacao.py:653`.
+- Em todos, contar pessoas distintas, dias e minutos por competência, incluindo não carimbados. A sonda registra 248 ocorrências de erro e 356 lacunas. Cobertura integral e dinheiro exportado [nao verificado]. `x_3_universo_b1.txt:2,4,6,8`.
+
+### Fechamento
+
+| Saldo | Afeta | Dono | Saída | O que falta |
+|---|---|---|---|---|
+| S1 | 180 min no caso de papel | Calculador | Bateria v3 | Incidência real [nao verificado] |
+| S2 | 60 min no caso de papel | Calculador | Bateria v3 | Incidência real [nao verificado] |
+| S3 | Teto 0 ou 30 | Ronald, questão de lei | Bateria v3, caso pendente | Resposta da lei (`PROMPTS.md:4215`) |
+| S4 | 1 pessoa, 2 dias, 69,06 min no oráculo (`x_3_universo_b1.txt:6`) | Calculador | Bateria v3 | Extensão do defeito [nao verificado] |
+
+**Teto de construção: zero voltas.** A bateria existente admite caso com dúvida de lei como `skip` acompanhado da pergunta. `app/docs/BACKLOG.md:1779`. Encerrar a fatia como obra independente, conforme `CLAUDE.md:268-283`.
 
 ## 23/12 07:59 · sessao 37db3204be3b · - · - · origem=Ronald (tmux)
 
@@ -1554,23 +1609,4 @@ def medir():
 - O contrato propõe alternância por ordem em folga e preserva o comportamento dos dias de trabalho. Col502, pelo resultado fornecido, é dia de trabalho. O critério de aceite precisa ser reconferido. [app/docs/BACKLOG.md:1165], [app/docs/PROMPTS.md:1666], [x_2_resultado.txt:7].
 - Para os minutos diários, a grade publica `minutos_realizados` pela autoridade `realizado_do_dia`, inclusive em folga. [app/escala/utils.py:2233], [app/ponto/turnos.py:757].
 
-## 23/12 07:17 · sessao 8960b4777414 · - · - · origem=Ronald (tmux)
-
-**Conclusão da lei:** destinar os meses entregues ao DP e medir novamente o alcance da cura antes de abrir o construtor. [app/docs/CORTES.md:809] [app/docs/PROMPTS.md:4160]
-
-- **ENTRADA, item 1:** cadastro ou decisão humana com cálculo correto dispensa obra. O erro financeiro da classe precisa ser demonstrado. `CLAUDE.md:260-263`
-- **Item 2:** exige pessoas, dias e minutos pela função real. A redução exige simultaneamente menos de 10 colaboradores e ausência de dinheiro errado já exportado. `CLAUDE.md:263-269`
-- **Item 3:** se a lista ao DP ou a porta existente resolver o problema, esse é o destino. `CLAUDE.md:270-272`
-- **FOLHA-ESTRATIFICA:** exige filtro causal, FP=FN=0 no universo da competência, controle anterior sem ajuste. O que foi ao TXT vai ao DP, cadastro ao admin e motor à sua obra dona. `app/docs/CORTES.md:809`
-- **NOTURNO-CONTADOR:** exige remedição no dia de abrir o construtor e manda fechar com lista ao DP abaixo do limite, satisfeita a condição financeira. `app/docs/PROMPTS.md:4160`
-
-No anexo x₂, 11 e 12 somam 16 dias, em 7 a 13 pessoas distintas. Janeiro e a união exata estão [nao verificado]. As diferenças em horas trabalhadas das competências entregues não comprovam, isoladamente, dinheiro incorreto no TXT, cujas rubricas não foram apresentadas para 08 e 09. [nao verificado]
-
-As três regras deixam em aberto se dinheiro errado já exportado exclusivamente fora do alcance contratual impede o fechamento de uma obra com menos de 10 pessoas curáveis. Se essa condição for confirmada, cabe pergunta ao Ronald, com duas opções e custos:
-
-- Contar o alcance curável, encaminhar o histórico ao DP e fechar abaixo do limite.
-- Considerar também o erro financeiro histórico para manter a obra, arcando com construção sem recuperação desse histórico.
-
-O rito de lacuna está em `CLAUDE.md:197-206,233-236`. O corte de outubro comprova o pagamento externo das empresas 2, 3 e 4, mas os IDs de empresa dos 16 dias-alvo de outubro e a efetivação do cadastro estão [nao verificado]. `app/docs/CORTES.md:702`
-
-_6722 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6723 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
