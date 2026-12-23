@@ -646,7 +646,8 @@ Estavam no indice como vigentes e alguma clausula nao tem efeito. Gerada do ESTA
 - `DIA-CAUSAS-F-H-B-2312-0725` (resposta de 23/12, obra DIA-DA-BATIDA-JUIZ-UNICO: causas F e H encerram sem publicar, com a volta extra de cada uma em saldo sem vaga ate 26/12 18:58; causa B nao abre, o caso vai em lista ao DP; sem lei nova)
 - `COMPETENCIA-PAGA-REDUZIR-OU-COMPLETAR-2312-0840` (resposta de 23/12, opcao (a), obra ORDEM-CADASTRO-CELULA, fatia K1: a marca de competencia paga fora do sistema tira a cobranca e mostra a competencia como paga; dia e hora extra seguem como na main; uma volta de retirada e uma leitura; sem lei nova)
 - `ESMERIL-REGISTRO-DA-SOMBRA-2312-0725` (resposta de 23/12, opcao (a), obra ESMERIL-DA-FABRICA: sai o registro automatico das chamadas da sombra, uma ultima volta para o resto da fatia a; sem lei nova)
-- `DIA-LISTA-UNICA-AO-DP-2312-0910` (corte de 23/12, so leitura, obra DIA-DA-BATIDA-JUIZ-UNICO: uma lista unica ao DP, por pessoa, com os dias das causas D, F, H, B e A; as listas velhas apontam para ela; nada se constroi; sem lei nova)
+- `DIA-LISTA-UNICA-AO-DP-2312-0910` (corte de 23/12, so leitura, obra DIA-DA-BATIDA-JUIZ-UNICO: substituido inteiro pelo DIA-LISTA-UNICA-AO-DP-V3-2312-0935; sem lei nova)
+- `DIA-LISTA-UNICA-AO-DP-V3-2312-0935` (corte de 23/12, so leitura, obra DIA-DA-BATIDA-JUIZ-UNICO: lista unica ao DP com o dono de cada dia pela L-099, o valor em minutos dos dias de dono ESTRUTURA e o desenho no papel da regra fixa para os de dono BATIDA; construir e decisao do Ronald depois; sem lei nova)
 
 ## CORTES que viraram lei
 
