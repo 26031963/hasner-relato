@@ -1,7 +1,44 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 21:37** · publicado em **23/12/2026 21:37** (UTC-3)
+> Ultima resposta processada: **23/12/2026 21:38** · publicado em **23/12/2026 21:38** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 21:38 · sessao 06179269c630 · - · - · origem=Ronald (tmux)
+
+## Fila por causa
+
+**A origem das consultas individuais** é o laço de `particionar`, que passa `_disputa_do_chamado` para `_gaveta_de`. O seletor executa uma busca em lote com apenas um chamado. A classificação também carrega as perguntas e decisões da disputa e consulta a tranca da competência. `app/chamados/services/fila_por_causa.py:206-227`, `app/chamados/services/fio.py:121-194`, `app/chamados/models.py:2082-2135`.
+
+O código já oferece a alimentação necessária:
+
+- `disputas_do_chamado_em_lote`, até duas consultas, preservando a precedência da disputa própria aberta e o desempate da pergunta de destino. `app/chamados/services/fio.py:165-194`.
+- `respostas_sem_veredito(perguntas=...)` e `sem_veredito_entre` aceitam perguntas previamente carregadas, com os atos em `Prefetch`. `app/chamados/models.py:2095-2135`.
+- `tranca_da_consulta` e `dias_trancados` fornecem o julgamento em lote da tranca, com escopo de uma leitura. `app/chamados/juizes.py:1126-1218,1308-1332`.
+- A partição já devolve `dias`, mas `toques` recalcula. `bloqueios_para_fechar` já usa o mapa pronto, com fallback quando ausente. `app/chamados/services/fila_por_causa.py:211,318-319,363-367`.
+
+A menor alteração concentra-se em `fila_por_causa.py`, usando esses carregadores e os mesmos juízes. A assinatura privada de `_gaveta_de` pode receber os vereditos das disputas preparados, preservando a eleição, os degraus e o universo de perguntas da disputa inteira. `app/chamados/services/fila_por_causa.py:209-275`, `app/chamados/models.py:2095-2135`.
+
+### Censo de leitores
+
+| Função | Leitores e campos |
+|---|---|
+| `particionar` | `quadro`: gavetas, nomes, total, lido_em; `toques`: gavetas, pk, colaborador_id, dias, total; `bloqueios_para_fechar`: dias, gavetas, pk, empresa_id. `app/chamados/services/fila_por_causa.py:278-337,363-386` |
+| `particionar` | Comando `validar_classe_a`: gaveta `respondido_a_decidir`, com releitura da disputa e perguntas. `app/chamados/management/commands/validar_classe_a.py:55-96` |
+| `quadro` | API repassa total, linhas, lido_em, incorpora toques/agrupamento/alavanca e ordena. Comando manual lê total, rótulo, n, colaboradores, dono, ação e top. `app/api/views_mensageria.py:1612-1633`, `app/chamados/management/commands/fila_por_causa.py:12-26` |
+| `toques` | API lê gavetas.chave/toques/agrupado_por, n/meta. Lavra da navbar lê n/chamados/solicitacoes. Pauta lê grade_errada.chamados/toques e n/meta. `app/api/views_mensageria.py:1616-1632`, `app/core/management/commands/lavrar_badge_navbar.py:63-78`, `app/chamados/services/fila_por_causa.py:395-411` |
+| `bloqueios_para_fechar` | Lavra da navbar lê n/por_empresa.*.n; pré-fechamento lê n/por_empresa.*.n/gavetas. `app/core/management/commands/lavrar_badge_navbar.py:65-67`, `app/folha/management/commands/pre_fechamento.py:42-63` |
+
+A revisão semanal também paga a partição por `linhas_para_a_pauta`, tanto pelo comando cronificado quanto pela ferramenta condicional da mensageria. `app/escala/services/fase_12x36.py:245-280`, `app/ponto/management/commands/vigiar_familia_escala.py:21-36`, `app/config/crons.py:795`, `app/api/views_mensageria.py:2231-2253`, `mensageria/nucleo/ferramentas.py:918-937`.
+
+### Limites da prova
+
+A sonda mede 36.490 consultas no quadro e 11,09 s para toques sobre partição pronta. As duas consultas destacadas somam 10.920 execuções e 2,95 s de SQL. O ganho final de parede permanece [nao verificado]. `x_4_sonda_leituras.txt` (anexo).
+
+Há ainda um ramo individual de recuperação do dia por tentativa, que chama o carregador de histórico de batidas para um colaborador e janela de três dias. A frequência desse ramo no acervo e uma porta de alimentação em lote para esse caso estão [nao verificado]. `app/chamados/juizes.py:144-174`, `app/ponto/turnos.py:3084-3110`.
+
+Um teto constante deve levar isso em conta e também os pares distintos empresa/competência, pois o lote existente consulta a tranca uma vez por par. `app/chamados/juizes.py:1197-1208`.
+
+Nenhum arquivo foi alterado.
 
 ## 23/12 21:37 · sessao d191248fd2be · - · - · origem=Ronald (tmux)
 
@@ -959,31 +996,4 @@ diff --git a/app/ponto/management/commands/recalcular_fechamento.py b/app/ponto/
 
 **Pronto para a pista.** Construção e verificações estáticas concluídas. Certificação dinâmica [nao verificado].
 
-## 23/12 18:32 · sessao 95f44be7a2c3 · IA-RESPONDE-INDISPONIVEL · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 4 | proximo: seguir rito de pouso | onde: app/templates/core/_copiloto.html:171
-
-1. **Envio.** Clique, Enter e tecla repetida passam por `enviar()`. A segunda pergunta espera. Fechar, reabrir ou alternar IA/Pautas conserva a trava. Outra aba do navegador ou nova página permite outro envio. Restaurar histórico apenas desenha bolhas. (`_copiloto.html:171`, `:153`, `:198`, `:272`, `:337`)
-
-2. **Estado.** Escrevem `env.disabled` as linhas 173 e 190. Leem a trava na 171, o navegador pelo botão desabilitado e a sonda em `test_smoke_clique_ia_perguntar.py:106`. JSON inválido cai no `catch` e destrava. Exceção síncrona após desabilitar ou conexão que nunca conclui pode manter a trava. Ocorrência real [nao verificado]. (`_copiloto.html:173`, `:190`)
-
-3. **Texto, foco e histórico.** A guarda antecede a bolha e a limpeza do campo. O foco retorna na conclusão. O X oculta, o ícone da navbar limpa o histórico, e uma resposta pendente pode repovoá-lo depois. Esses comportamentos já existiam. (`_copiloto.html:142`, `:171`, `:190`, `:201`, `:207`)
-
-4. **Bloqueio do x_4 fechado para o caso de origem.** O corte antigo produziu `HTTPStatusError`. Com o core desistindo primeiro, a medição produziu `ReadTimeout`, contemplado pela frase nova. A configuração declara 75 s e três processos, perante 60 s do core. Corte abrupto com reset e exceção efetiva em produção [nao verificado]. (`x_7_corte_real_medido.txt:2`, `:6`, `docker-compose.mensageria.yml:24`, `app/core/views_ia.py:26`, `:935`)
-
-5. **Teste morde.** Controle com 69 testes verdes, M1 detecta POST duplicado, M2 detecta texto apagado e M3 detecta ausência de destravamento. A sonda dispara ambos os Enter no mesmo turno e força a conclusão. Pode deixar escapar destravamento prematuro assíncrono e falhas de rede real. (`x_3_placar.txt:1`, `:3`, `:4`, `:5`, `app/core/tests/test_smoke_clique_ia_perguntar.py:111`, `:118`, `:144`)
-
-6. **Duas cascas.** O painel entra pela `base.html:418`. O selo percorre transitivamente includes e extends, confirma presença na casca admin e ausência na casca colaborador. (`app/core/tests/test_selo_copiloto_so_na_casca_admin.py:18`, `:35`, `:38`)
-
-7. **Alcance.** O diff acrescenta log de classe da exceção e duração. A frase nova entra no histórico existente. Nenhuma nova escrita de negócio, alteração de permissão, prompt ou modelo. O efeito visual alcança as páginas que incluem o painel admin. (`app/core/views_ia.py:885`, `:935`, `:942`, `_copiloto.html:146`, `app/templates/base.html:418`)
-
-**Fila — destino ESMERIL**
-
-- Ciclo de vida entre páginas, abas e histórico encerrado. (`_copiloto.html:141`, `:201`)
-- Conexão pendente indefinidamente e cobertura do destravamento assíncrono. (`_copiloto.html:182`, `test_smoke_clique_ia_perguntar.py:111`)
-- Status com JSON válido que não seja objeto. (`app/core/views_ia.py:60`)
-- Erro transitório interno do modelo. (`mensageria/nucleo/copiloto.py:664`)
-
-Execuções independentes e comportamento em produção [nao verificado].
-
-_6904 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6905 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
