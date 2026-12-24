@@ -1,7 +1,23 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **24/12/2026 00:18** · publicado em **24/12/2026 00:18** (UTC-3)
+> Ultima resposta processada: **24/12/2026 00:25** · publicado em **24/12/2026 00:25** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 24/12 00:25 · sessao d13cfa03c6d4 · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
+
+RESUMO: verde | proximo: registrar o Laço e o aval, conferir a base e fechar o pedido antes do construtor | onde: CLAUDE.md:219 [nao verificado]
+
+**1. Teto e saída.** O Laço apontou “falta teto escrito para a P3”. Ronald respondeu “uma ultima volta, teto escrito de 1” e “Vermelho ou bloqueio = encerra, codigo guardado, e a P4 nao abre”. Isso cabe na regra de apetite. O rito ainda pede registrar a decisão do Laço antes de abrir construtor. A P4 segue condicionada ao pouso da P3 e à medida por camada. `anexo:x_2_laco_jp9.md:1` `anexo:x_2_laco_jp9.md:20` `anexo:x_1_aval.txt:1` `CLAUDE.md:219` `CLAUDE.md:277` `anexo:x_4_contrato.txt:11` [nao verificado]
+
+**2. Itens (1) e (2).** O V3 diz “PROIBIDO: mudar [...] os selos da P3”. O aval posterior autoriza o ajuste estritamente necessário para cumprir as duas ordens juntas: corrigir as declarações e os dois pontos do diagrama e inscrever o ponto cego como “limite conhecido, com destino ESMERIL-V2”. O P-2 preserva a cobrança sobre os demais pares e exige que o selo acuse inscrição obsoleta ou duplicada. A frase “Par novo que essa ligacao revelar”, no P-3, fica em fila de redação: vale para os caminhos autorizados de reabertura e status. Os quatro achados do selo do corte ficam em saldo. `anexo:x_4_contrato.txt:12` `anexo:x_1_aval.txt:1` `anexo:x_3_pedido.txt:3` `anexo:x_3_pedido.txt:11` `anexo:x_3_pedido.txt:15` `app/docs/LEIS.md:62`
+
+**3. Rito.** Continuam devidos o RED evidenciado na base, os seis mutantes executados na certificação final, o verificador Codex da volta com triagem da sessão, a suíte inteira, a bateria de host e a leitura final independente. A inteira verde precede a leitura final. O `PRONTO` de x₃ só pede `git apply --check` para os mutantes: falta explicitar o resultado de cada execução e o teste que a matou. Também faltam no pedido a etapa de pré-verificação e os recortes de código exigidos no anexo do construtor. São passos da esteira antes de declarar pronto ou pousar, conforme o caso. `CLAUDE.md:22` `anexo:x_3_pedido.txt:23` `anexo:x_3_pedido.txt:36` `app/docs/CORTES.md:812` `app/docs/CORTES.md:925` `app/docs/CORTES.md:1113` `.claude/skills/cura-e-selos/SKILL.md:38` `.claude/skills/cura-e-selos/SKILL.md:50` `.claude/skills/suite-e-pistas/SKILL.md:22`
+
+**4. Item (5).** Sim. REGISTRO-LIMPO e o acerto do selo da PISTA-PESO cumprem o aval em pousos próprios, com inteira, bateria de host e leitura final da árvore de cada pouso, além da prova específica de cada entrega. Se o merge tocar `bin/`, vale o recibo `APROVA-DIFF` da própria obra. A certificação efetiva de ambas fica [nao verificado]. `anexo:x_1_aval.txt:1` `anexo:x_2_laco_jp9.md:18` `.claude/skills/raias-e-pouso/SKILL.md:41` `.claude/skills/codex-e-agentes/SKILL.md:28`
+
+**5. Referências e os 11 pares.** Na cópia, `abrir` chama `_renascer_por_premissa_viva`, que passa por `_dia_em_competencia_trancada` antes de chegar a `competencia_do_chamado`. O status delega ao lote, e `checar_fracionamento` chama `AgendamentoFerias(...).clean()`. Essas referências conferem. `app/chamados/models.py:1021` `app/chamados/models.py:1111` `app/chamados/models.py:1145` `app/ponto/status_dia.py:219` `app/ferias/services.py:330`
+
+Na cópia, `gerar_diagrama.py:914` é comentário de saída. A leitura AST está em `:555`. As coordenadas do passivo, das composições e dos selos de x₃ na base `ad0b2387…` ficam [nao verificado]. O pedido exige a tabela que tornará os 11 pares auditáveis, mas ainda remete aos grupos do Laço. Antes do despacho, a fila é conferir na base os dois símbolos, o chamador e o argumento ou ramo de cada par, corrigir P-3/P-4 para apontar aos bloqueios de x₂ e P-5 para apontar ao saldo de x₂, e alinhar o RED do status e o R-1 à checagem prevista no P-1. A contagem de 180, a prova individual das 11 remoções e o impacto em produção ficam [nao verificado]. `app/core/management/commands/gerar_diagrama.py:555` `app/core/management/commands/gerar_diagrama.py:914` `anexo:x_2_laco_jp9.md:11` `anexo:x_2_laco_jp9.md:16` `anexo:x_3_pedido.txt:4` `anexo:x_3_pedido.txt:11` `anexo:x_3_pedido.txt:19` `anexo:x_3_pedido.txt:37`
 
 ## 24/12 00:18 · sessao 4d3b850b9390 · GESTAO-DE-CAMPO · construtor · origem=Code
 
@@ -2250,139 +2266,4 @@ O confronto final com os diffs das quatro obras em voo permanece pendente [nao v
 
 Conferência estática. Suite, concorrência executada, deploy e cliques de produção [nao verificado]. [nao verificado]
 
-## 23/12 23:03 · sessao 44ddb69ccb9d · O121 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar RED, verde e mutantes nas pistas | onde: app/escala/utils.py:1582
-
-## 1. Diff
-
-Seis arquivos alterados.
-
-- Função pura com margem bilateral de 30 dias. O corpo de `folgas_do_periodo` permanece idêntico à BASE. `app/escala/alimentacao.py:83-114`.
-- Grade avulsa e carga usam a mesma função. A carga conserva o reaproveitamento da foto entre candidatos. `app/escala/utils.py:1593`, `app/ponto/turnos.py:3450-3466`.
-- Calendário alimenta os fatos do vínculo ativo e histórico com a margem nas duas leituras. `app/colaboradores/services/calendario.py:731-766`.
-
-**CASO-DE-ORIGEM:** 02/12/2026 → FOLGA pela distância de dois dias até 30/11. `app/escala/models.py:1502-1513`, `app/ponto/tests/test_resolver_f1a_grade.py:91`.
-
-## 2. RED e consultas esperadas
-
-| Caso | RED esperado na BASE | Consultas a FolgaDia esperadas | Prova |
-|---|---|---:|---|
-| R1 | Avulsa responde trabalho | 2 por leitura | `test_resolver_f1a_grade.py:91` |
-| R2 | Ambas respondem trabalho | 2 por leitura | `test_resolver_f1a_grade.py:98` |
-| R3 | Janeiro responde folga incorretamente | Carga: 2, depois 0 | `test_resolver_f1a_grade.py:105` |
-| R4 | Função ausente na BASE | 0 | `test_resolver_f1a.py:29` |
-| Fevereiro comum, espelho | Ambas respondem folga incorretamente | 2 por leitura | `test_resolver_f1a_grade.py:120` |
-| Reaproveitamento da foto | Janeiro ausente da foto | 1 pelas duas chamadas | `test_resolver_f1a_grade.py:127` |
-| Fatos do calendário | Previsto incorreto | 1 foto + 1 leitura de folgas lançadas | `test_resolver_f1a_grade.py:141` |
-
-Controles escritos para célula soberana e mês sem foto própria. `app/ponto/tests/test_resolver_f1a_grade.py:170-187`.
-
-Contagens fundamentadas nos dois carregadores existentes. `app/escala/alimentacao.py:93-114`, `app/ponto/precedencia.py:226-241`. Execução e totais efetivos da BASE e da cópia [nao verificado].
-
-## 3. Mutantes
-
-Os quatro patches passaram individualmente no `git apply --check`, contra a cópia modificada. Morte por asserção [nao verificado].
-
-**M1 — retirar margem da avulsa.** R1 deve matar, `app/ponto/tests/test_resolver_f1a_grade.py:91`.
-
-```diff
---- a/app/escala/utils.py
-+++ b/app/escala/utils.py
-@@ -1590,7 +1590,7 @@
-     # `rows` ja tem TODAS as escalas do colaborador, carregadas la em cima --
-     # buscar de novo custaria uma query por chamada da funcao (medido: +5 por
-     # colaborador no espelho). Alimentacao que consulta e' dieta que engorda.
--    _folgas_gr = (folgas_do_periodo([e.pk for e in rows], *janela_folgas(_ini_al, ref)) if carga_fontes is None
-+    _folgas_gr = (folgas_do_periodo([e.pk for e in rows], _ini_al, ref) if carga_fontes is None
-                   else carga_fontes.folgas_foto(colab))
-
-     # Por dia-entrada: casa o turno e guarda as celulas JA alinhadas a regua-fixa.
-```
-
-**M2 — retirar margem final da carga.** R2 deve matar, `app/ponto/tests/test_resolver_f1a_grade.py:98`.
-
-```diff
---- a/app/ponto/turnos.py
-+++ b/app/ponto/turnos.py
-@@ -3461,7 +3461,7 @@
-         foto = self._folgas_foto.setdefault((colab.pk, mes, inicio_foto.replace(day=1)), {})
-         ids_faltantes = [pk for pk in ids if pk not in foto]
-         if ids_faltantes:
--            lidas = folgas_do_periodo(ids_faltantes, inicio_foto, fim_foto)
-+            lidas = folgas_do_periodo(ids_faltantes, inicio_foto, self.fim)
-             foto.update({pk: lidas.get(pk) for pk in ids_faltantes})
-         return {pk: foto[pk] for pk in ids if foto[pk] is not None}
-
-```
-
-**M3 — retirar margem inicial da função.** R4 e o espelho de fevereiro devem matar, `app/ponto/tests/test_resolver_f1a.py:29`, `app/ponto/tests/test_resolver_f1a_grade.py:120`.
-
-```diff
---- a/app/escala/alimentacao.py
-+++ b/app/escala/alimentacao.py
-@@ -87,7 +87,7 @@
-     A margem nos dois sentidos cobre essa busca, inclusive na virada de fevereiro.
-     """
-     margem = datetime.timedelta(days=30)
--    return data_ini - margem, data_fim + margem
-+    return data_ini, data_fim + margem
-
-
- def folgas_do_periodo(escala_colaborador_ids, data_ini, data_fim):
-```
-
-**M4 — retirar margem final da função.** R2 e R4 devem matar, `app/ponto/tests/test_resolver_f1a_grade.py:98`, `app/ponto/tests/test_resolver_f1a.py:29`.
-
-```diff
---- a/app/escala/alimentacao.py
-+++ b/app/escala/alimentacao.py
-@@ -87,7 +87,7 @@
-     A margem nos dois sentidos cobre essa busca, inclusive na virada de fevereiro.
-     """
-     margem = datetime.timedelta(days=30)
--    return data_ini - margem, data_fim + margem
-+    return data_ini - margem, data_fim
-
-
- def folgas_do_periodo(escala_colaborador_ids, data_ini, data_fim):
-```
-
-## 4. Fila J-4
-
-Leitores que seguem consultando sem margem, com dono **ESTRUTURA**, conforme L-099 (`app/docs/LEIS.md:124`).
-
-| Leitor | Dono funcional |
-|---|---|
-| `app/ponto/precedencia.py:397` | A2 |
-| `app/api/views.py:1539` | Espelho do aplicativo |
-| `app/core/views.py:397` | Dashboard do supervisor |
-| `app/core/services/painel_op.py:118` | Painel operacional |
-| `app/ponto/services/dia_pago.py:462` | Previsto do dia pago |
-| `app/ponto/services/espelho.py:1128` | Autoridade do período |
-| `app/ponto/management/commands/censo_fase_12x36.py:176` | Censo de fase |
-| `app/ponto/management/commands/diff_espelho_alimentacao.py:101` | Diagnóstico do espelho |
-
-`app/escala/services/fase_na_tela.py:180` já usa margem de 31 dias.
-
-## 5. Achado de compatibilidade
-
-Dois testes fora dos arquivos autorizados substituem o módulo `escala.alimentacao` por dublês que não oferecem `janela_folgas`. A nova importação indica falha de compatibilidade nesses testes. [nao verificado]
-
-- `app/escala/tests/test_dia_batida_c1.py:197-210`.
-- `app/ponto/tests/test_atela_pergunta_sem_par.py:247-276`.
-
-Execução [nao verificado]. A restrição literal dos seis arquivos impede a correção desses dublês nesta volta.
-
-## 6. Verificações
-
-- `py_compile` dos seis arquivos e `git diff --check` concluídos com rc 0.
-- `git apply --check` concluído com rc 0 nos quatro mutantes acima.
-- Instrumento AST mediu **9 pareadores e 45 derivações de dia**, conforme os números registrados em `app/core/tests/test_medida_turno_do_par.py:140-141`. Instrumento `app/core/medida_turno_do_par.py:447`.
-- Suíte Django, RED efetivo, verde efetivo, mutantes executados e tetos de consultas [nao verificado]. [nao verificado]
-
-HEAD conferido em `0d0750bbcee9408bf060698143540e7c10d5e5fd`.
-
-LEI-AKITA: origem=app/escala/alimentacao.py:83, testemunha=L-022 app/escala/models.py:1493-1513, RED=app/ponto/tests/test_resolver_f1a_grade.py:91-168 e app/ponto/tests/test_resolver_f1a.py:29, quem-mais-le=censo da seção 4, juizes novos=0, padrao=Identity Map (app/docs/GLOSSARIO.md:31).
-
-_6934 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6935 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
