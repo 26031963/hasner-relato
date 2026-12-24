@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 24/12/2026 15:56:08.** Transcript: `ac9cfb59-6afb-433c-a90b-908208804dfb.jsonl` (1.8 MB). Acoes na janela: **68**.
+**Medido em 24/12/2026 16:01:10.** Transcript: `ac9cfb59-6afb-433c-a90b-908208804dfb.jsonl` (1.8 MB). Acoes na janela: **70**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 15:58:01 | Bash | Espera única da sessão | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
+| 15:57:59 | Bash |  | `F=logs/O10-D-PERMUTA-RECIPROCA/fatia2; date +%H:%M:%S; cat $F/volta_v1d/r.rc 2>/dev/null; python3 bin/rc_sem_colher.py; echo "juiz rc=$?"` |
 | 15:52:56 | Bash | Espera única da sessão | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 15:52:54 | Bash |  | `F=logs/O10-D-PERMUTA-RECIPROCA/fatia2; date +%H:%M:%S; cat $F/volta_v1d/r.rc 2>/dev/null; python3 bin/rc_sem_colher.py; echo "juiz rc=$?"` |
 | 15:47:51 | Bash | Espera única da sessão | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
