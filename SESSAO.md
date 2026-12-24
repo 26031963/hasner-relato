@@ -6,10 +6,11 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 23/12/2026 23:40:14.** Transcript: `15abf383-1c79-4521-8bf1-c13006e129af.jsonl` (1.1 MB). Acoes na janela: **21**.
+**Medido em 23/12/2026 23:41:42.** Transcript: `15abf383-1c79-4521-8bf1-c13006e129af.jsonl` (1.2 MB). Acoes na janela: **22**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 23:41:37 | Bash |  | `cd /home/ronald/saas-hasner; date '+%d/%m %H:%M:%S'; echo "== juiz"; python3 bin/rc_sem_colher.py; echo "juiz=$?"; echo "== rc novos"; find logs -mindepth 2 -name '*.rc' -newermt '2026-12-23 23:33:00' 2>/dev/null \| while read f; do echo "$(stat -c %y $f \| cut -c12-19) $f: $(head -c 260 $f \| head -1)"; done \| sort; for d in $(find logs -mindepth 2 -name 'r.rc' -newermt '2026-12-23 23:33:00' -pr ...` |
 | 23:38:39 | Bash | Religa a espera única das obras | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 23:38:32 | Bash |  | `cd /home/ronald/saas-hasner; date '+%d/%m %H:%M:%S'; echo "== espera"; grep -v "Permission denied" /tmp/claude-1001/-home-ronald-saas-hasner/65220b0e-bc59-455a-9d68-5fbce4cfbe77/tasks/b0fh37eg2.output \| tail -5 \| cut -c1-300; echo "== juiz"; python3 bin/rc_sem_colher.py; echo "juiz=$?"; echo "== rc novos"; find logs -mindepth 2 -name '*.rc' -newermt '2026-12-23 23:31:00' 2>/dev/null \| while rea ...` |
 | 23:33:27 | Bash | Religa a espera única das obras | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
