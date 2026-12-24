@@ -1,7 +1,133 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 22:51** · publicado em **23/12/2026 22:51** (UTC-3)
+> Ultima resposta processada: **23/12/2026 22:51** · publicado em **23/12/2026 22:52** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 22:51 · sessao 0739001f93b6 · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
+
+RESUMO: verde | proximo: medir pela funcao real, em memoria | onde: app/docs/CORTES.md:1221
+
+**Nenhuma divergência bloqueante encontrada.** O aval contém autorização expressa para a medida e preserva a exigência de `!` para construir no motor. (`x_1_aval.txt:1`; `CLAUDE.md:123`)
+
+As referências `x_1` a `x_5` usam a numeração dos anexos fornecidos na mensagem.
+
+## 1. Alcance do aval
+
+O aval libera a tabela, a simulação em memória, a classificação pela regra e o parecer. O trecho decisivo é **“aqui o minuto sai em memoria, sem gravar, em copia descartavel fora da arvore viva”**. (`x_1_aval.txt:1-8`)
+
+A medida do motor recebendo os turnos prontos do juiz fica dentro desse alcance, inclusive diante da zona inviolável do motor. A autorização termina na experimentação em memória. (`CLAUDE.md:123,195-196`; `x_1_aval.txt:1,6`)
+
+Continuam proibidos:
+
+- Construtor, juiz novo, alteração da catraca e reabertura das causas D, F, H e B. (`x_1_aval.txt:9`)
+- Alteração do gravado de qualquer competência, uso da sombra durante o ensaio e disputa de recursos com as baterias nomeadas. (`x_1_aval.txt:9`)
+- Construção no motor sem novo aval de Ronald. **“Este texto nao da ! para o motor e nao abre construtor.”** (`x_1_aval.txt:1`)
+
+A viabilidade técnica de executar toda a medida sem escrita persistente ainda é [nao verificado].
+
+## 2. Emenda e os três lugares retirados
+
+A emenda é precisa. O corte anterior dizia **“o minuto que muda so sai do DIFF de cada construcao”**. A exceção autoriza obter esse minuto em memória para esta medida específica. (`app/docs/CORTES.md:1221`; `x_1_aval.txt:1`)
+
+Os três lugares continuam com os donos estabelecidos pela V3.
+
+| Lugar | Dono da obra | Classe atual |
+|---|---|---|
+| Herança | VAO-DA-JORNADA-JUIZ | J — catraca:309 |
+| Propositor | Bateria do v3 | J — catraca:313 |
+| Oráculo | APOSENTA-ORACULO | J — catraca:254 |
+
+A V3 determina literalmente **“Ficam J na catraca, com o nome de cada um”**. O novo aval determina **“aqui so se medem e nao trocam de dono”**. (`app/docs/CORTES.md:1232`; `x_1_aval.txt:1`)
+
+O reconciliador efetivamente consome o propositor e veta quando todos os turnos abertos consultados apresentam completude posicional. (`app/chamados/reconciliador.py:113-116`)
+
+## 3. Quem mede e quem lê
+
+- **Codex:** censo, ancoragem e sonda pela função real, conferência do aval e verificação de volta. (`CLAUDE.md:327-329`; `app/docs/CORTES.md:1113,1221`)
+- **Opus verificador:** leitura dos laudos, classificação pela lei viva, interpretação dos resultados e parecer. O corte explicita **“so a leitura que nao alimenta portao”**. (`app/docs/CORTES.md:1114`)
+- **Opus final:** agente distinto, quando houver construção sujeita à certificação. (`app/docs/CORTES.md:1115`; `app/docs/LEIS.md:149`)
+
+A divisão vale até 26/12 às 18:58. (`app/docs/CORTES.md:1112,1116`)
+
+## 4. Referência e os 23 lugares
+
+As duas funções existem na cópia.
+
+- `turnos_do_colab` — **“Julga o histórico e apresenta os turnos cujo dia está em [ini, fim].”** (`app/ponto/turnos.py:1864-1884`)
+- `dia_das_batidas` — **“AUTORIDADE do DIA DE CADA BATIDA”**, com resposta por PK. (`app/ponto/turnos.py:3041-3068`)
+
+Ambas consultam `_carregar_dias_das_batidas`. Já `turnos_de_batidas` utiliza a receita de pareamento para batidas previamente carregadas. Portanto, a comparação separada solicitada pelo aval tem fundamento no código. (`app/ponto/turnos.py:1880,3065,1526-1543`)
+
+O motivo do aval também confere:
+
+- O motor alimenta `parear_turnos` com seus parâmetros `AUT_*`. (`app/ponto/motor_calculo_v2.py:559-563`)
+- Consulta separadamente os turnos e o mapa de dias. (`app/ponto/motor_calculo_v2.py:2736-2743`)
+- O mapa conserva batidas gravadas como entrada. (`app/ponto/motor_calculo_v2.py:993-1004`)
+- `periodos_de_turnos` devolve o par `(e_ts, s_ts)` sem o dia no par. (`app/ponto/adaptador_motor.py:79-82`)
+
+### Conferência da catraca
+
+Os 23 lugares de x_4 correspondem ao registro J da cópia, incluindo os cinco ordinais de `e.date()`. A chave do registro contém arquivo, função, expressão e ordinal. (`app/ponto/tests/test_contract_no_batida_date.py:387-406`)
+
+Na tabela abaixo, **catraca** significa `app/ponto/tests/test_contract_no_batida_date.py`. Os caminhos da última coluna são relativos a `app/`.
+
+| Nº x_4 | Expressão | Catraca | Código atual |
+|---|---|---|---|
+| 1 | Data da entrada | 173 | chamados/services/disputa_emissao.py:810 |
+| 2 | Data da saída | 174 | chamados/services/disputa_emissao.py:811 |
+| 3 | `locs[_k][0].date()` | 238 | escala/utils.py:1994 |
+| 4 | `tu[0].date()` | 254 | ponto/calculador/nucleo.py:220 |
+| 5 | Data de `timestamp` | 257 | ponto/janelas.py:100 |
+| 6 | `localizar(b.timestamp).date()` | 298 | ponto/motor_calculo_v2.py:635 |
+| 7 | `localizar(e).date()` | 299 | ponto/motor_calculo_v2.py:743 |
+| 8 | `localizar(k).date()` | 300 | ponto/motor_calculo_v2.py:744 |
+| 9 | `_ent.date()` | 301 | ponto/motor_calculo_v2.py:1060 |
+| 10 | `quando.date()` | 302 | ponto/motor_calculo_v2.py:1470 |
+| 11 | `quando.date()` | 303 | ponto/motor_calculo_v2.py:1556 |
+| 12–16 | `e.date()`, ordinais 1–5 | 304 | ponto/motor_calculo_v2.py:2441,2481,2506,2586,2588 |
+| 17 | `localizar(entrada).date()` | 305 | ponto/motor_calculo_v2.py:2598 |
+| 18 | `entrada_local.date()` | 306 | ponto/motor_calculo_v2.py:2798 |
+| 19 | `data_jornada = _prev_dj` | 309 | ponto/motor_calculo_v2.py:2826 |
+| 20 | `_tzp.localdate(b.timestamp)` | 313 | ponto/propositor.py:364 |
+| 21 | `_data_local(b.timestamp)` | 334 | ponto/services/fechamento.py:255 |
+| 22 | Data civil da batida | 338 | ponto/services/fechamento.py:1048 |
+| 23 | Data civil do período órfão | 339 | ponto/services/fechamento.py:1094 |
+
+### Deslocamentos e sentidos que a sonda deve respeitar
+
+- As antigas referências `:2663` e `:2691` do MOTOR-14-VOLTA correspondem hoje a `:2798` e `:2826`. (`app/docs/CORTES.md:980`; `app/ponto/motor_calculo_v2.py:2798,2826`)
+- A expressão da sobra aparece também em outra função, na linha 843. O lugar registrado é o da linha 1994. (`app/escala/utils.py:843,1409,1994`)
+- A segunda ocorrência de `entrada_local.date()` e a segunda de `_data_local(b.timestamp)` são P na catraca atual. (`app/ponto/tests/test_contract_no_batida_date.py:307,335`)
+- A herança atual contém condições de cobertura e de virada antes de aplicar `_prev_dj`. (`app/ponto/motor_calculo_v2.py:2800-2826`)
+- A guarda `competencia_fechada` considera também a competência civil quando recebe o dia do turno. Seu efeito precisa ser medido pela resposta completa da função. (`app/ponto/janelas.py:100-113`)
+
+A atribuição exata de cada alteração aos três pousos citados é [nao verificado]. A cópia disponível permite conferir o estado final, sem o histórico Git desses commits. [nao verificado]
+
+## 5. Compatibilidade com os cortes e a lei viva
+
+**A medida é compatível com as regras localizadas.**
+
+- **L-085:** “A JORNADA PERTENCE AO DIA DE INICIO”. (`app/docs/LEIS.md:119`)
+- **L-099:** “Divergencia tem DONO (ESTRUTURA / CADASTRO / BATIDA)”. (`app/docs/LEIS.md:124`)
+- **L-110:** a resposta correta vem da regra aplicada ao cadastro e às batidas, escrita antes da leitura do resultado do código. (`app/docs/LEIS.md:138`)
+- A sonda deve chamar a **“FUNCAO REAL (interceptando a escrita)”**. (`.claude/skills/cura-e-selos/SKILL.md:18`)
+- F e H continuam encerradas, e B fechada sem abrir. (`app/docs/CORTES.md:440,1484`; `x_5_causas_f_h_b.txt:1-3`)
+
+Quanto ao dado pessoal, a regra é explícita: **“Dado pessoal: nao exportar.”** (`CLAUDE.md:159`)
+
+A leitura por Codex tem via autorizada pelo envelope de sonda, com raspagem anterior à entrega. (`.claude/skills/codex-e-agentes/SKILL.md:16-20`; `bin/codex_pergunta.sh:21-26`)
+
+A saída solicitada por `colNNN`, sem nome nem CPF, é compatível com essa via. (`x_1_aval.txt:4,10`)
+
+As perguntas sem resposta ficam no parecer por determinação expressa deste aval. Continua vigente a moratória de criação de lei. (`x_1_aval.txt:5`; `app/docs/LEIS.md:140`)
+
+## Fila de conferência
+
+1. Autenticidade do hash da cópia e diferenças individuais dos três pousos — [nao verificado].
+2. Atualidade das medidas anteriores, os 31 indecidíveis, controle positivo, pessoas sem apuração e resultados das quatro competências — [nao verificado].
+3. Disponibilidade da sombra e dos recursos no instante da execução — [nao verificado].
+
+**Parecer sobre o aval: verde.** A medida pode prosseguir dentro dos limites expressos. A hipótese de zerar os 23 lugares permanece [nao verificado]. [nao verificado]
 
 ## 23/12 22:51 · sessao 1b218d8e5a05 · PIRAMIDE-DOS-JUIZES · construtor · origem=Code
 
@@ -1059,12 +1185,4 @@ Cancelamento coordenado, retomada com nova identidade, recuperação após morte
 
 **Zero voltas de construção nova.** O saldo comprovado cabe nas portas existentes. O benefício de outra fatia de isolamento [nao verificado]. `CLAUDE.md:270-283`.
 
-## 23/12 18:43 · sessao c4484e25b0c2 · - · - · origem=Ronald (tmux)
-
-- **Pista entrega:** admissão por peso sob flock, considerando núcleos disponíveis. Área, banco e contêiner por ID, imagem fixada, reserva mantida quando término inconclusivo. (`bin/pista.sh:34–37,146–186,254–273`; `bin/pista_roda.sh:55–62,83–116,119–145`)
-- **Fotografia parcial:** a suite fixa commit/ref e a pista materializa worktree detached. Staticfiles e env continuam compartilhados. (`bin/suite.sh:607–636`; `bin/pista_roda.sh:55–62,83–90`)
-- **Trava parcial:** flock protege titulares obedientes e mantém FD nos filhos. CPU/memória da VM são tetos compartilhados. (`bin/trava_teste.sh:265–338`; `bin/recursos.sh:58–69`)
-- **Ajuste localizado:** `_rp_estima` ainda declara vaga contando menos de dois jobs e estima espera dividindo por dois. Pode aproveitar os pesos já publicados no ping. Afeta a escolha inicial e o transbordo. (`bin/suite.sh:501–516,543–547,594–606,638–647`; `bin/pista.sh:309–315`). Quanto reduziria os rc71 [nao verificado].
-- **Timeouts:** os tetos 420/300 e rc71 já existem. A regra vigente voltou a exigir VM exclusiva para bateria de host. (`bin/suite_impacto_host.sh:20–29,49–67`; `app/docs/CORTES.md:1411–1418`). Economia adicional e apetite de obra de isolamento [nao verificado].
-
-_6909 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6910 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
