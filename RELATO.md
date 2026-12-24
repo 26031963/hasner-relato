@@ -2068,6 +2068,11 @@ PUXA FURO-APURADO-FALSE-EM-VEZ-DE-NONE -> DIA-DA-BATIDA-JUIZ-UNICO causa E: divi
 - 01:14 colhido IA-LEITURAS-LENTAS verif_v1/r.rc (01:09 rc=3) -- o verificador nao abriu, porque a volta nao veio verde
 - 01:14 IA-LEITURAS-LENTAS: as 2 linhas saem da lista em a3ce5cd38 (refs/guardado/ia-leituras-v1c), feitas pela sessao, sem tocar codigo. recorte_v1c roda o selo que caiu e os modulos da obra; verde abre o verificador no Codex (verif_v1c). A volta completa nao se repete agora: o codigo e o mesmo, e a inteira da juncao cobre tudo antes do pouso | contestavel
 - 01:15 colhido PIRAMIDE-DOS-JUIZES volta_p10/r.rc (01:14 rc=0) -- volta completa da ultima volta verde: rc=0 5e5b6e5b4b976840d6ce5fcd86f3ba3621feb4f6 testes=21704 de 21685 vermelhos=0 ruff=0 01:14:51. Falta o recorte com os mutantes para o verificador abrir
+- 01:19 colhido ESMERIL-REGISTRO-COM-PAI-2412-0115 r.rc (01:16 rc=0) -- conferencia VERDE; construtor_pai aberto no Codex. Da fila de redacao vale: depois do pouso o registro fica NO AR SEM EFEITO ate o primeiro uso medido, e o orquestrador pede pouso e semana
+- 01:19 colhido RECONCILIAR-SEM-GATILHO entrada_foto_2412/r.rc (01:15 rc=0) -- a pergunta de foto ausente nasce morta quando o dia esta em ordem (juizes.py, ramo do veredito da celula). Na comp 12, 579 perguntas de 224 colabs, 499 mortas sem resposta; na 11, 74. A pergunta de lei nao sobe agora: o volume vem da batida lenta, nao do colaborador
+- 01:19 ACHADO EM PRODUCAO, medido: desde a manha de 07/12 faltam fotos nas batidas do Android, de 0,4% para 2% a 8,6% por dia, 643 fotos de 223 colabs ate 23/12, mesma versao do aplicativo. O servidor aceita as fotos; o aplicativo nao manda quando a batida demora: resposta acima de 30 s, 159 de 160 sem foto; de 1 a 5 s, 0% a 2%; abaixo de 1 s, 36%, que sao em boa parte os reenvios respondidos como ja_registrada [causa nao verificada]. De 17 a 23/12, 574 de 6.535 envios passaram de 15 s, juntos as 07h, 12h, 13h e 19h. A batida fica gravada; perde-se a foto (sonda_dias.py, sonda_versao.py e access-core.log)
+- 01:19 DESPACHO PILHA-DA-BATIDA-RECALCULO-INLINE: o que entrou no caminho da batida na noite de 06 para 07/12 e o que cresceu ate 18/12 -> Codex leitura (regressao_0712), so diagnostico; volta nova da obra segue dependendo de aval
+- 01:20 colhido REGISTRO-LIMPO inteira_pr3/r.rc (01:19 rc=0) -- inteira VERDE em d717231e8 (PISTA-PESO, REGISTRO-LIMPO e REV1 juntas): 21640 testes, 0 vermelhos. Falta a bateria de host (host_pr2), que espera a da O196
 - 18:54 colhido O121 volta_nome/r.rc (18:50 rc=0) -- 21.571 testes, 0 vermelhos, nas tres partes; verif_nome segue no Codex
 - 18:44 colhido ESMERIL-DA-FABRICA entrada_isolamento/r.rc (18:43 rc=0) -- NAO ABRE: jaula, montagem e pista por peso ja entregam a maior parte; o resto dependia do registro. Zero volta de construcao. Sobra apurar 63 recibos rc71 de volta sem causa escrita em 7 dias
 - 18:44 CORRECAO da linha de cima: a pista por peso tem o codigo na main (853f33cfc), mas nao esta instalada nas pistas (adiada pelo aval PISTA-PESO-INSTALA-DEPOIS-2312-1501); meu brief disse "pousada" e o laudo a contou como entregue. O NAO ABRE segue: ela e obra propria, ja construida, e os 63 rc71 se remedem depois da instalacao
@@ -18712,6 +18717,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**24/12 01:16:07 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:ae6cd59d6e (2060 car., na trilha privada)
 
 **24/12 00:49:21 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:0f5e3994ac (948 car., na trilha privada)
 
