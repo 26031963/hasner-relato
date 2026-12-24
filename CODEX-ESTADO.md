@@ -1,7 +1,232 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 23:03** · publicado em **23/12/2026 23:04** (UTC-3)
+> Ultima resposta processada: **23/12/2026 23:06** · publicado em **23/12/2026 23:06** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 23:06 · sessao b70b30419d1b · O196 · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 5 | proximo: rito de pouso | onde: app/ponto/management/commands/recalcular_fechamento.py:234
+
+**1. Bloqueio resolvido.** Para 10/2026, no mesmo segundo, os arquivos serão:
+
+- Empresas distintas: `recalculo_10-2026_emp2_<carimbo>_<uuid1>.json` e `recalculo_10-2026_emp3_<carimbo>_<uuid2>.json`.
+- Mesma empresa: mesmo prefixo e carimbo, com UUID independente por execução.
+- Sem empresa: `recalculo_10-2026_todas_<carimbo>_<uuid>.json`, com `empresa=null` no JSON.
+
+`recalcular_fechamento.py:233-242`.
+
+**2. Aval cumprido.** O delta altera exclusivamente a composição do nome e acrescenta os testes. Pasta, modo de abertura, conteúdo, saída e tratamento de erro preservados. `x_1_delta.patch:1-23`, `recalcular_fechamento.py:231-246`. [nao verificado]
+
+**3. Leitores.** Os testes consomem o caminho emitido, enumeram a pasta ou interceptam o JSON. Nenhuma dependência do formato antigo encontrada. O uso humano permanece compatível. `test_o208_contador_do_recalculo.py:118-129,410-429`, `test_guarda_10_b.py:82-103`, `test_feriado_guarda_c11n.py:207-214`, `app/docs/PENDENTES_RONALD.json:2726`.
+
+A retenção comprime somente `.log` de suite; a rotação alcança os arquivos de acesso. `bin/retencao_disco.py:385-408,536-540`, `rotacionar_access_log.py:27-32,69-82`. Rotinas externas [nao verificado].
+
+**4. Mordida confirmada pelo placar fornecido.** Controle 55 OK; RED três falhas; M1 três, M2 duas, M3 uma. A porta real confere existência, cardinalidade, nomes e conteúdo com relógio congelado. `x_3_placar.txt:2-7`, `test_o208_contador_do_recalculo.py:50,410-447`. Patches efetivos dos mutantes e execução independente [nao verificado].
+
+**5. Diff inteiro.** DRY retorna antes do escritor e da gravação da foto. APPLY conserva a chamada ao escritor existente. Campos fotográficos derivados das listas canônicas. `recalcular_fechamento.py:37-38,58-61,64-92,200-218`, `test_o208_contador_do_recalculo.py:310-338`.
+
+**Fila — ESMERIL**
+
+1. Emparelhamento de ajustes repetidos, já registrado na volta 2. `recalcular_fechamento.py:95-105,162-173`.
+2. Falha de gravação permite sucesso, preexistente pela porta `--apply` quando ocorre `OSError`. `recalcular_fechamento.py:243-246`.
+3. Permissões e retenção efetiva das fotos em produção [nao verificado].
+4. Conversão preexistente de `None` em zero na fotografia mensal; finitude dos valores diários [nao verificado]. `recalcular_fechamento.py:72-75`.
+5. `--empresa=0` seleciona a frota por falsidade do filtro, embora o JSON registre zero. Defeito preexistente da porta CLI, sem ampliação do escopo nesta volta. `recalcular_fechamento.py:68-69,85-86,114,234-238`, `fechamento.py:561-572,758`.
+
+## 23/12 23:05 · sessao 239a41b009bc · GESTAO-DE-CAMPO · verificador · origem=Code
+
+RESUMO: verde | proximo: construtor na ultima vaga da fila | onde: CLAUDE.md:255-283 [nao verificado]
+
+## A. Conferência do aval
+
+### 1. ENTRADA-DE-OBRA
+
+| Pergunta | Conferência |
+|---|---|
+| (1) Já faz ou é produção? | **Produto novo.** Existe o modelo, existe o leitor, falta a porta humana de cadastro. `app/colaboradores/models.py:646-667`, `app/core/portas.py:451-468`. A lei diz «Se o sistema ja calcula certo, nao e obra: vira aviso ou cadastro» (`CLAUDE.md:262`). Aqui falta justamente o cadastro pela UI. |
+| (2) Impacto | Exceção expressamente autorizada. São 216 postos ativos, 182 ocupados, 34 vazios e zero vínculos, segundo o dado fornecido. `x_1_aval.txt:1-3`, `x_4_medida_e_modelo.txt:3-5`. |
+| (3) Saída existente | A infraestrutura de cadastro pode ser reaproveitada. O Django admin não registra `PostoSupervisor`. A lei diz «Lista ao DP, porta do admin, validacao de cadastro, aviso simples [...] cabendo, e isso» (`CLAUDE.md:270-272`). A entidade ainda não tem porta de escrita inscrita (`app/core/portas.py:451-468`). |
+| (4) Juiz em obra | A ESCOPO-POR-BASE conserva expressamente `PostoSupervisor` para o recorte por posto (`x_3_escopo_por_base.txt:1`). O cadastro usa essa entrada existente, cuja definição permanece a mesma. A vedação de `CLAUDE.md:273-276` alcança a entrada que outra obra ainda está unificando. Pelo corte fornecido, esta entrada já está definida. |
+| (5) Apetite | «Teto: 2 voltas» (`x_1_aval.txt:1`). Cumpre «toda obra nasce com o teto escrito no contrato» (`CLAUDE.md:277-278`). |
+
+### 2. Acesso
+
+**Compatível com o aval nas condições medidas.**
+
+- O leitor já existente consulta `supervisor=user.colaborador, ativo=True` quando o perfil efetivo é `supervisor_posto` (`app/colaboradores/mixins.py:221-228`).
+- O dado fornecido registra zero usuários ativos julgados nesse perfil e zero colaboradores com esse perfil cadastrado (`x_4_medida_e_modelo.txt:3-5`).
+- Se posteriormente alguém passar a ser julgado `supervisor_posto`, os vínculos ativos previamente cadastrados determinarão imediatamente os postos que poderá ver. O recorte também alcança a leitura de colaboradores visíveis (`app/colaboradores/mixins.py:258-259`).
+
+Esse efeito futuro é consequência da concessão posterior do perfil. Nesta fatia, a autorização literal é cadastrar o vínculo conservando a vedação de «mudar perfil, permissao ou acesso de qualquer pessoa» (`x_1_aval.txt:7-9`).
+
+Existe outro leitor relevante, apontado no item 8.
+
+### 3. Modelo
+
+**Viável sem alteração de esquema.**
+
+- `limit_choices_to={'perfil': 'supervisor_posto'}` restringe as escolhas e a validação convencional do campo. A gravação direta pelo ORM pode usar o colaborador ativo selecionado pelo serviço. O modelo não declara `clean()` nem sobrescreve `save()` (`app/colaboradores/models.py:646-667`). A própria suíte documenta que `objects.create` não chama `full_clean` (`app/colaboradores/tests/test_aparelho_pessoal_ou_do_posto.py:77`).
+- Não encontrei formulário específico de `PostoSupervisor` ou selo específico exigindo aquele perfil. A execução efetiva da gravação permanece [nao verificado].
+- «`unique_together = [["supervisor", "posto"]]`» permite reaproveitar a mesma linha, reativando-a quando o posto retornar ao supervisor anterior. A unicidade de dono por posto depende da transação e da trava exigidas pelo aval (`app/colaboradores/models.py:664`, `x_1_aval.txt:7`).
+
+### 4. Leis de UI
+
+| Lei | Aplicação ao aval |
+|---|---|
+| L1 | «O numero exibido sai do MESMO queryset que produz a lista e a acao». Contagens, filtros, carga e lote precisam coincidir. `app/docs/LEIS-UI.md:12-21`. |
+| L2 | «Tela e acao consultam a MESMA funcao». A classificação dos postos da gaveta deve sustentar também os gestos de gravação. `app/docs/LEIS-UI.md:23-29`. |
+| L3 | «Nunca o primeiro achado». O estado mostrado deve refletir a última gravação efetiva. `app/docs/LEIS-UI.md:31-37`. |
+| L4 | «Sem acao, sem botao». Permite pílulas que gravam imediatamente. Sem alvo, o botão do lote não deve sair no HTML. `app/docs/LEIS-UI.md:39-54`. |
+| L5 | «Toda acao que passa de um segundo trava o proprio botao e diz o que esta fazendo». Abrange especialmente a praça inteira. `app/docs/LEIS-UI.md:56-66`. |
+| L6 | «Um filtro universal, um contrato de querystring, um aplicador server-side». Busca e praça cumulativas. `app/docs/LEIS-UI.md:68-75`. |
+| L7 | «Texto de ajuda vai em tooltip/componente». Os rótulos curtos pedidos são compatíveis. `app/docs/LEIS-UI.md:77-85`. |
+| L8 | «`confirm` / `alert` / `prompt` / `hx-confirm` proibidos». A escolha de supervisor e o aviso devem usar componentes da casa. `app/docs/LEIS-UI.md:87-93`. |
+| L9 | Trata do botão PDF, fora desta fatia. `app/docs/LEIS-UI.md:95-118`. |
+| L10 | «Nenhum render imprime emoji». O aval coincide com a lei. `app/docs/LEIS-UI.md:120-123`. |
+| L11 | Trata da dimensão dos ícones do espelho, fora desta fatia. `app/docs/LEIS-UI.md:174-190`. |
+
+A gravação sem Salvar, o aviso com Desfazer, as pílulas e a ocultação dos postos vazios cabem na gaveta existente. As duas bases já incluem `_drawer_generico.html` e disponibilizam `{% block scripts %}` (`app/templates/base.html:402-416`, `app/templates/base_app.html:142-154`).
+
+**FRONT SEM SMOKE:** a regra literal abrange «`static/js/`, service worker ou template base (base.html/base_app.html e o que eles incluem)» (`.claude/skills/front-ui/SKILL.md:15`). O corte registrado confirma esse alcance (`app/docs/CORTES.md:532`). Portanto, mantendo o JS no template próprio e usando os componentes existentes, o clique posterior ao deploy previsto no aval é compatível. Os selos de front continuam obrigados a provar as duas cascas (`.claude/skills/front-ui/SKILL.md:16-17`).
+
+### 5. Contradições e fila
+
+**Nenhuma divergência impeditiva identificada.**
+
+A obrigação anterior de marcar a permissão do ícone está expressamente adiada pelo novo corte Ronald (`app/docs/CORTES.md:1310`, `x_1_aval.txt:2`).
+
+Pontos de precisão para a construção:
+
+- Desfazer após outra transferência concorrente. O aval exige reversão e dono único, mas não especifica qual ato prevalece nessa situação (`x_1_aval.txt:6-7`).
+- Praça inicial de um supervisor sem postos e desempate entre praças com a mesma quantidade (`x_1_aval.txt:6`).
+- A classificação de supervisor afastado ou em férias deve seguir a definição de ativo do cadastro, distinguindo-a do juiz de desligamento (`app/colaboradores/models.py:295-323`, `app/colaboradores/services/desligamento.py:27-49`).
+- O aviso padrão da casa aceita apenas mensagem e tipo. O botão Desfazer precisará morar no conteúdo próprio da tela (`app/templates/core/_dialogo.html:26-45`).
+
+## B. Mapa para o construtor
+
+### 6. Configurações
+
+| Peça | Local |
+|---|---|
+| View | `hub_configuracoes`, `app/core/views_config.py:31-36` |
+| Rota | `configuracoes/`, nome `core:hub_configuracoes`, `app/core/urls.py:42` |
+| Template | `app/templates/core/config/hub.html:1-19` |
+| Entrada | Entre Passe livre, linha 14, e Auditoria do sistema, linha 16, no mesmo template. A auditoria está condicionada ao perfil administrativo. |
+| Decorator | `@login_required`, `app/core/views_config.py:31` |
+| Permissão | `_requer_admin(request)` chama `tem_acao(request.user, 'gerir_usuarios')`, `app/core/views_config.py:12-13` |
+
+A mesma ação deve guardar página, busca, gaveta e gravações. Existe também `acao_required` sobre o juiz `tem_acao` (`app/colaboradores/mixins.py:322-348`).
+
+### 7. Gaveta e aviso
+
+- Assinatura **`window.abrirDrawer(titulo, url, larg, onload)`**. Busca HTML com credenciais da sessão, rejeita redirect e erro HTTP, injeta o partial, processa HTMX e chama `onload(corpo)` (`app/templates/core/_drawer_generico.html:12-38`).
+- O endpoint de conteúdo deve responder um fragmento HTML. Scripts injetados pelo `innerHTML` não têm execução garantida (`app/templates/core/_drawer_generico.html:40-44`).
+- Exemplo diretamente vizinho: a tela de postos abre a gaveta e faz operações de adicionar e retirar colaboradores por POST, com CSRF e reinjeção do HTML (`app/templates/colaboradores/postos.html:65-102`, `:129-138`). As duas views devolvem novamente `painel_posto` após a gravação (`app/colaboradores/views.py:741-793`).
+- A casa já dispõe de `showToast(msg, tipo)` e do evento HTMX `showToast` (`app/templates/core/_dialogo.html:26-45`, `:72-82`). Há também aviso renderizado com `hx-alert` e `role="status"` no painel do posto (`app/colaboradores/views.py:711-718`), adequado ao botão Desfazer dentro do partial.
+
+Componente genérico de toast que aceite uma ação Desfazer [nao verificado].
+
+### 8. Escritor
+
+**Porta prevista:** `app/colaboradores/services/estrutura.py`.
+
+O módulo concentra as gravações de Empresa, Praça, Posto e Setor. As views julgam permissão e validam, a porta escreve (`app/colaboradores/services/estrutura.py:1-45`).
+
+Referências para a construção:
+
+- Atualização transacional com `update_fields`, evitando devolver valores antigos de outros campos (`app/colaboradores/services/estrutura.py:66-87`).
+- Trava efetiva da linha do posto dentro de `transaction.atomic()` (`app/colaboradores/services/feriado_do_posto.py:325-326`).
+- Trilha com autor e fotografias de antes/depois por `core.observ.evento`. A assinatura admite `estrito=True`, que propaga falha da auditoria (`app/core/observ.py:94-108`).
+- Declaração de `PostoSupervisor` na família `cadastro` já existente (`app/core/portas.py:85`). Falta associar a entidade ao módulo escritor em `PORTAS['cadastro']` (`app/core/portas.py:451-468`).
+
+A lei exige literalmente «campo de estado tem 1 escritor canonico + tripwire» (`app/docs/LEIS.md:65`, L-007). Também exige cadastro com leitor (`app/docs/LEIS.md:64`, L-006).
+
+**Universo encontrado de referências ao modelo:**
+
+| Papel | Sítio |
+|---|---|
+| Leitor de acesso | `app/colaboradores/mixins.py:221-228` |
+| Leitor de agregação de furos | `app/escala/services/furos_diarios.py:139-153` |
+| Definição | `app/colaboradores/models.py:646-667` |
+| Classificação de escrita | `app/core/portas.py:85` |
+| Esquema histórico | `app/colaboradores/migrations/0007_colaborador_perfil_postosupervisor.py:20-26`, `0013_posto_revisar.py:19` |
+
+Na busca pelo modelo e seus nomes reversos, nenhum escritor de aplicação, comando, teste ou registro próprio no admin apareceu [nao verificado quanto a acessos dinâmicos sem esses nomes]. [nao verificado]
+
+**Atenção ao segundo leitor:** a agregação de furos por supervisor filtra apenas `PostoSupervisor.ativo`. Ela inclui o supervisor independentemente da situação do colaborador. Cadastrar os vínculos produzirá efeito nessa agregação (`app/escala/services/furos_diarios.py:139-153`). Uso efetivo desse eixo em produção [nao verificado].
+
+### 9. Contagens e situação
+
+- Pessoas ativas por posto: `Posto.colaboradores_ativos()`, com `filter(situacao='ativo').count()` (`app/colaboradores/models.py:279-280`). A lista de postos exibe essa contagem (`app/templates/colaboradores/partials/_postos_tabela.html:29`).
+- Postos por praça: a lista existente usa `p.postos.count` (`app/templates/colaboradores/pracas.html:31`). Nesta fatia, o universo deverá respeitar `Posto.ativo=True`, como a listagem de postos (`app/colaboradores/views.py:797-811`).
+- Colaborador ativo para o cadastro: `situacao='ativo'`, incluindo administrativos. A busca de pessoas para lotação já usa esse critério (`app/colaboradores/queries.py:4-9`, `app/colaboradores/views.py:730`).
+- Afastado, férias e desligado são situações distintas de ativo (`app/colaboradores/models.py:295-300`). Para a pergunta específica de desligamento existe `esta_desligado`, que julga somente o estado gravado `desligado` (`app/colaboradores/services/desligamento.py:27-49`).
+
+As contagens devem ser agregadas em lote sobre esses mesmos critérios, em cumprimento à escala e à L1 (`x_1_aval.txt:8`, `app/docs/LEIS-UI.md:12-21`).
+
+### 10. Testes e selos alcançados [nao verificado]
+
+**Moldes vizinhos:**
+
+| Prova | Referência |
+|---|---|
+| Concorrência real em duas conexões, com espera de trava | `app/colaboradores/tests/test_feriado_matriz_p3_trava.py:65-122` |
+| GET e POST barrados a usuário comum | `app/colaboradores/tests/test_gate_postos.py:24-31` |
+| Mesma ação de Configurações, sem permissão não entra nem grava | `app/core/tests/test_o223_porta_humana_da_aplicacao.py:180-188` |
+| Consulta em lote com custo independente da quantidade de pessoas | `app/colaboradores/tests/test_situacional_pergunta_em_lote.py:83-104` |
+| Gravação com trilha e desativação sem exclusão | `app/core/tests/test_o223_porta_humana_da_aplicacao.py:109-138`, `:168-178` |
+
+**Selos e censos relevantes:**
+
+| Selo | O que alcança |
+|---|---|
+| `app/colaboradores/tests/test_chokepoint_cadastro_gate.py:52-72` | Escrita fora da porta e entidade escrita sem porta declarada. |
+| `app/core/tests/test_censo_escritas.py:298-360` | Existência e reconhecimento do escritor na árvore. |
+| `app/core/tests/test_contract_trilha.py:57-65` | Escritor único de auditoria. |
+| `app/core/tests/test_rota_pede_sessao.py:255-339` | Rotas novas, sessão e cobertura das cascas. |
+| `app/core/tests/test_contract_portas.py:32-50` | Censo de portas humanas, guarda, trilha e smoke. |
+| `app/core/tests/test_contract_juiz_tela.py:24-56` | Autoridades e pendências declaradas das telas. |
+| `app/core/tests/test_contract_configuracao_nao_mente.py:93-107` | Campos editáveis das telas inscritas. |
+| `app/core/tests/test_selo_mapa_contrato.py:41-58` | Módulo inscrito como porta ou juiz sem contrato de bolha. |
+| `app/core/tests/test_selo_diagrama_do_codigo.py:44-60` | Regeneração de `ARQUITETURA.mmd` e `MAPA.md`. |
+| `app/core/tests/test_todo_template_compila.py:44` | Compilação de todo template da árvore. |
+| `app/core/tests/test_contract_template_bem_formado.py:162-207` | HTML válido, comentários e escape de valores. |
+| `app/core/tests/test_contract_l8_dialogo.py:80-155` | Diálogo nativo proibido, voz única da casa. |
+| `app/core/tests/test_selo_js_por_posicao.py:14-31` | JS que identifica elementos pela posição. |
+| `app/core/tests/test_selo_leitores_de_desligamento.py:183-218` | Leitura de desligamento fora do juiz. |
+| `app/core/tests/test_smoke_chromium.py:172-191` | Overlay e console nas duas cascas. |
+
+Detalhe do censo: `_guarda` procura `tem_acao` ou `acao_required` literalmente na fonte da view. Uma guarda chamada apenas por `_requer_admin` pode aparecer como simples login no censo, embora use a autorização correta em execução (`app/core/portas_da_tela.py:85-94`). A trilha procurada pelo censo está igualmente sujeita à sua detecção estática (`app/core/portas_da_tela.py:130-154`).
+
+**Duas cascas:** `base.html` e `base_app.html`, ambas com a gaveta e o diálogo comum. Há prova existente de inclusão dos componentes nas duas (`app/core/tests/test_selo_modal_nao_nasce_vazio.py:115-121`, `app/core/tests/test_gestao_campo.py:118-140`).
+
+### 11. Arquivos previstos
+
+Estimativa de construção sobre os pontos existentes, com nomes novos a definir pelo construtor.
+
+| Categoria | Arquivo |
+|---|---|
+| Produção — 5 existentes | `app/core/views_config.py`, `app/core/urls.py`, `app/core/portas.py`, `app/colaboradores/services/estrutura.py`, `app/templates/core/config/hub.html` |
+| Produção — 2 novos | Template da página e partial da gaveta, sob `app/templates/core/config/` |
+| Testes — 2 novos previstos | Um módulo de operações, atomicidade e concorrência. Um módulo de tela, autorização, consultas e gestos | [nao verificado]
+| Documentação derivada — 2 | `app/docs/MAPA.md`, `app/docs/ARQUITETURA.mmd` |
+
+**Total estimado: 11 arquivos**, sendo 7 de produção, 2 de teste e 2 derivados. A regeneração dos dois documentos decorre do selo de igualdade com o código (`app/core/tests/test_selo_diagrama_do_codigo.py:44-60`, `app/core/management/commands/gerar_diagrama.py:803-911`). A contagem do diff futuro é [nao verificado].
+
+**Sobreposição com obras em voo:**
+
+| Obra | Evidência disponível |
+|---|---|
+| FOLGA-TRABALHADA-RESOLVE | Escopo de resolução de folga nas portas de ponto e calendário (`app/docs/BACKLOG.md:1165`). Interseção exata de arquivos [nao verificado]. |
+| IA-LEITURAS-LENTAS | Interseção [nao verificado]. |
+| O121 | Possui alteração declarada no selo de performance do calendário (`app/core/tests/test_selo_performance.py:283-287`, `app/docs/BACKLOG.md:1415`). Interseção exata do diff [nao verificado]. |
+| O196 | Escopo de fotografia das tabelas afetadas pela relavratura (`app/docs/BACKLOG.md:1663`). Interseção exata de arquivos [nao verificado]. |
+
+O confronto final com os diffs das quatro obras em voo permanece pendente [nao verificado].
+
+**Conclusão:** aval liberado para a última vaga, com teto de duas voltas. A construção tem uma porta existente para receber o escritor e componentes suficientes para realizar a UI conforme o corte (`x_1_aval.txt:1-10`, `app/colaboradores/services/estrutura.py:1-10`, `app/templates/core/_drawer_generico.html:12-38`).
+
+Conferência estática. Suite, concorrência executada, deploy e cliques de produção [nao verificado]. [nao verificado]
 
 ## 23/12 23:03 · sessao 44ddb69ccb9d · O121 · construtor · origem=Code
 
@@ -1055,19 +1280,4 @@ A sonda usa o carregador e o cálculo reais, com os respectivos intervalos de fo
 
 Reprodução integral do caso do laudo em produção [nao verificado]. Ausência de produtor não demonstrada.
 
-## 23/12 19:00 · sessao 62fb5ce35e82 · - · - · origem=Ronald (tmux)
-
-- Plano de Folgas aceita vínculos vigentes sem restrição de ciclo. Grava ou apaga `FolgaDia` e relavra no mesmo ato. Para dias futuros, alcança exclusivamente células geradas existentes. Uma folga futura pode ficar gravada sem célula, aguardando geração posterior (`app/escala/views_plano_folgas.py:145-178`, `app/escala/folgas.py:543-563`, `:585-598`, `app/ponto/services/cadastro_futuro.py:23-33`, `:54-68`).
-- Editor de calendário fotografa o restante do mês mesmo fora do alcance das células existentes (`app/escala/folgas.py:849-884`). A lavra mensal precede o gerador diário (`app/config/crons.py:466-467`).
-- Migração de folga manual altera seu vínculo e relavra. Antes da competência corrente, somente rejulga (`app/escala/folgas.py:743-753`). Exclusão de vínculo apaga suas folgas em cascata, enquanto exclusão do calendário preserva as fotos (`app/escala/models.py:1743-1749`).
-- Produção efetiva do contraexemplo completo, incluindo oferta no dia sem célula, [nao verificado]. A ausência de produtor pertinente permanece sem demonstração.
-
-## 23/12 19:00 · sessao 7cd5c1ae7ec5 · - · - · origem=Ronald (tmux)
-
-- Regeneração cria célula faltante no próprio ato para todo dia coberto, inclusive folga, excetuada competência exportada. `app/ponto/portas/celula.py:301-364`.
-- Cron cria faltantes às 05:50, somente na competência corrente. Vínculo inativo só entra em dias futuros. `app/config/crons.py:466-467`, `app/ponto/management/commands/gerar_celulas.py:290-302`, `app/ponto/portas/celula.py:1510-1523`.
-- A lavra da foto alcança a competência seguinte; o calendário permite período arbitrário de até 366 dias. Há alcance possível de foto sem geração de célula. Oferta divergente nesse estado [nao verificado]. `app/escala/management/commands/lavrar_foto_folgas.py:61-83`, `app/colaboradores/services/calendario.py:401-420`.
-- Editar dia cria célula imediatamente. Veredito tenta gerá-la quando há perguntas abertas. `app/ponto/portas/celula.py:754-800`, `app/ponto/services/veredito_celula.py:636-643`.
-- Exclusão de vínculo preserva células e elimina suas folgas. Exclusão do colaborador elimina ambos. `app/escala/models.py:1008`, `:1743-1745`, `:1839-1853`. Apagador direto de célula [nao verificado].
-
-_6915 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6917 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
