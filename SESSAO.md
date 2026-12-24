@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 24/12/2026 08:11:16.** Transcript: `c5966133-35cc-4e10-8319-fba0d45915df.jsonl` (13.6 MB). Acoes na janela: **452**.
+**Medido em 24/12/2026 08:16:19.** Transcript: `c5966133-35cc-4e10-8319-fba0d45915df.jsonl` (13.6 MB). Acoes na janela: **454**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 08:13:33 | Bash | Espera única em segundo plano: acorda no próximo resultado | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
+| 08:13:32 | Bash |  | `cd /home/ronald/saas-hasner; date; grep -v "Permission denied" /tmp/claude-1001/-home-ronald-saas-hasner/65220b0e-bc59-455a-9d68-5fbce4cfbe77/tasks/bsts3nb0u.output; timeout 60 python3 bin/rc_sem_colher.py; echo "juiz rc=$?"; uptime \| grep -o 'load.*'; sed -n 2p app/docs/RELATO.md \| cut -c1-90` |
 | 08:08:38 | Bash | Completa o parecer com janeiro e registra o aval cumprido | `cd /home/ronald/saas-hasner; T=$PWD/logs/DIA-DA-BATIDA-JUIZ-UNICO/tabela_par_com_dia; python3 - $T <<'EOF' import sys p=sys.argv[1]+'/r.md'; t=open(p,encoding='utf-8').read(); i=t.index('## Comp 01/2027, em separado') t=t[:i]+'''## Comp 01/2027, em separado Dado: foto da sombra de 24/12 04:00, medido das 07:56 as 08:08 de 24/12. A competencia comecou em 21/12 e ainda corre: sao tres dias de batida ...` |
 | 08:08:28 | Bash | Espera única em segundo plano: acorda no próximo resultado | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 08:08:26 | Bash | Consolida a competência de janeiro e registra a colheita | `cd /home/ronald/saas-hasner; T=$PWD/logs/DIA-DA-BATIDA-JUIZ-UNICO/tabela_par_com_dia; J=$T/roda_a1jan; rmdir $T/jan 2>/dev/null; python3 $T/consolida_a1.py $J/sombra.log $T/tabela_a1jan.md --parcial 2>&1 \| tail -2 \| cut -c1-300; grep -E '^\\| J[0-9]{2} \\| 2027-01 \\| [0-9]' $T/tabela_a1jan.md \| awk -F'\|' '{print $2,"pass",$4,"div",$5,"muda",$6,"pess",$9,"dias",$10}' \| tr -s ' ' \| grep -vE " ...` |
