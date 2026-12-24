@@ -1895,6 +1895,9 @@ PUXA FURO-APURADO-FALSE-EM-VEZ-DE-NONE -> DIA-DA-BATIDA-JUIZ-UNICO causa E: divi
 - 21:16 colhido IA-RESPONDE-INDISPONIVEL inteira_v3enter2/r.rc (21:15 rc=0) -- juncao Enter + V3-BATERIA bbd3316c5: 21.620 testes, 0 vermelhos, job 1223205952_bbd3316c, certifica_rc=0
 - 21:16 superado IA-RESPONDE-INDISPONIVEL inteira_v3enter/r.rc (20:59 rc=9) -- motivo recusado pelo suite.sh; refeita em inteira_v3enter2
 - 21:16 DESPACHO V3-BATERIA-DE-CASOS-PELA-REGRA: leitura final da juncao, em final/laudo_v6.md -> opus verificador
+- 21:22 colhido V3-BATERIA-DE-CASOS-PELA-REGRA final/laudo_v6.md (21:22) -- juncao Enter + V3 APROVADA, arvore e8e3c3728, bloqueia 0, fila 9, sem parte guardada
+- 21:22 CORRECAO: escrevi as 20:59 que este pouso dispensava a bateria de selos; errado, a dispensa e so da volta do meio e no pouso ela roda inteira (CORTES.md:814, skill suite-e-pistas). Achado do verificador. Bateria host_enter armada atras do pouso B, com a VM reservada, e exigida pelo roteiro do pouso
+- 21:22 DECISAO TECNICA (PARADA 5): a host_enter passa na frente dos construtores da O196 e da O121, porque o deploy recusa depois da meia-noite ate o ensaio do dia e a volta do clique do Ronald depende dele
 - 18:54 colhido O121 volta_nome/r.rc (18:50 rc=0) -- 21.571 testes, 0 vermelhos, nas tres partes; verif_nome segue no Codex
 - 18:44 colhido ESMERIL-DA-FABRICA entrada_isolamento/r.rc (18:43 rc=0) -- NAO ABRE: jaula, montagem e pista por peso ja entregam a maior parte; o resto dependia do registro. Zero volta de construcao. Sobra apurar 63 recibos rc71 de volta sem causa escrita em 7 dias
 - 18:44 CORRECAO da linha de cima: a pista por peso tem o codigo na main (853f33cfc), mas nao esta instalada nas pistas (adiada pelo aval PISTA-PESO-INSTALA-DEPOIS-2312-1501); meu brief disse "pousada" e o laudo a contou como entregue. O NAO ABRE segue: ela e obra propria, ja construida, e os 63 rc71 se remedem depois da instalacao
