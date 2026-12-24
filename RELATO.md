@@ -2144,6 +2144,8 @@ PUXA FURO-APURADO-FALSE-EM-VEZ-DE-NONE -> DIA-DA-BATIDA-JUIZ-UNICO causa E: divi
 - 04:25 colhido DIA-DA-BATIDA-JUIZ-UNICO tabela_par_com_dia/piloto_b_a1/r.rc (04:23 rc=2) -- nada medido: a a1 precisa do Django ja iniciado e a b caiu antes da transacao, com o rastro escondido. A lista dos 42 saiu certa (39 da empresa 2, 3 da empresa 3). Refeito em piloto2_b_a1
 - 04:29 colhido DIA-DA-BATIDA-JUIZ-UNICO tabela_par_com_dia/piloto2_b_a1/r.rc (04:25 rc=3) -- causa achada e curada nas sondas (2 comparacoes de codigo, originais em sonda_a1_codex.py e sonda_b_codex.py) e no chamador (entra como leitor por bin/sonda_leitura.sh --sombra). PILOTO 3 VERDE 04:28: 42 casos em 29 s, 8 de 8 da heranca conferidos, controle col922 passou, contagens iguais. Largadas roda_b (22 lotes) e, atras dela, roda_a1 (171 lotes), dois por vez, foto fixa 24/12 04:00
 - 04:40 colhido DIA-DA-BATIDA-JUIZ-UNICO tabela_par_com_dia/roda_b/r.rc (04:40 rc=0) -- itens 3 e 4 da tabela medidos: 1.972 fechamentos das comps 10, 11 e 12 nas 4 empresas, 0 erros, contagens iguais; 41 dos 42 pares da heranca persistem e 1 nao existe mais (col1103 21/12). Consolidado em tabela_par_com_dia/tabela_b.md. rc=2 em 6 lotes e so a falta do caso de controle fora da empresa 2
+- 05:18 colhido IA-LEITURAS-LENTAS host_ia/r.rc (05:17 rc=0) e pouso_ia/r.rc (05:18 rc=0) -- NO AR 5df75c50c, 5 arquivos, deploy ok 05:18:06; 144 selos verdes; inteira 21.643 sem vermelho; na sombra a fila de 5.793 e o contador de 7.031 saem iguais e o contador cai de 6.446 para 13 consultas. Falta medir a rota em uso real
+- 05:18 colhido V3-BATERIA-DE-CASOS-PELA-REGRA construtor_l2/r.rc (05:17 rc=2) -- o Codex nao chegou a ser chamado: a porta do censo cobra a conferencia do aval B3-FORMA-DO-PAREI-2312-2136, que nao tinha recibo. DESPACHO V3-BATERIA-DE-CASOS-PELA-REGRA: conferencia do aval -> Codex verificador; depois, o mesmo construtor
 - 18:54 colhido O121 volta_nome/r.rc (18:50 rc=0) -- 21.571 testes, 0 vermelhos, nas tres partes; verif_nome segue no Codex
 - 18:44 colhido ESMERIL-DA-FABRICA entrada_isolamento/r.rc (18:43 rc=0) -- NAO ABRE: jaula, montagem e pista por peso ja entregam a maior parte; o resto dependia do registro. Zero volta de construcao. Sobra apurar 63 recibos rc71 de volta sem causa escrita em 7 dias
 - 18:44 CORRECAO da linha de cima: a pista por peso tem o codigo na main (853f33cfc), mas nao esta instalada nas pistas (adiada pelo aval PISTA-PESO-INSTALA-DEPOIS-2312-1501); meu brief disse "pousada" e o laudo a contou como entregue. O NAO ABRE segue: ela e obra propria, ja construida, e os 63 rc71 se remedem depois da instalacao
@@ -18788,6 +18790,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**24/12 05:17:14 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:5c8d045a5d (56 car., na trilha privada)
 
 **24/12 04:21:33 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:088e26bfe3 (5549 car., na trilha privada)
 
