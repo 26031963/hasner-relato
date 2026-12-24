@@ -1,7 +1,231 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 21:38** · publicado em **23/12/2026 21:38** (UTC-3)
+> Ultima resposta processada: **23/12/2026 21:41** · publicado em **23/12/2026 21:41** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 21:41 · sessao d61be85dfe50 · IA-LEITURAS-LENTAS · leitura · origem=Code
+
+RESUMO: achado | proximo: após K1, RED de equivalência e teto de consultas | onde: app/chamados/services/fila.py:134
+
+# DOSSIE — IA-LEITURAS-LENTAS
+
+**Aval:** abrir atrás da K1, teto de duas voltas, mesma resposta. Dossiê anterior ao construtor. `x_1_aval.txt:1`, `x_2_linha_backlog.md:1`, `.claude/skills/fila-e-dossie/SKILL.md:32-35`.
+
+**Parecer:** vale a obra. Em idade, basta dispensar um cálculo que o assistente descarta. Em causa, existe alimentação em lote para os principais pontos de repetição. `mensageria/nucleo/ferramentas.py:1166-1190`, `app/chamados/services/fio.py:165-194`, `app/chamados/juizes.py:1308-1332`.
+
+## 1. Mapa das leituras
+
+O chat e a API do assistente montam o contexto antes de chamar `copiloto.responder()`. `mensageria/nucleo/views.py:100-102,145-147`.
+
+| Quando | Leitura |
+|---|---|
+| Toda pergunta | Operação, saúde, prontidão da folha, fábrica, fonte da jornada, telas, ausências, férias, desvios de escala e pendências de cadastro. `mensageria/nucleo/ferramentas.py:379-402` |
+| Pergunta comum | Fila-idade, fila-gestão e fila-decidir. `mensageria/nucleo/ferramentas.py:384-390,1155-1157` |
+| Pergunta de estratégia | Fila-por-causa substitui o bloco de fila por idade e verbo. Possui cache existente de 300 segundos por cliente. `mensageria/nucleo/ferramentas.py:1448-1472,1558-1566` |
+| Perguntas específicas | Lote, escala, revisão semanal, histórico, pessoa, dia, frota do dia, diagnóstico, horas extras e demais ferramentas condicionais. `mensageria/nucleo/ferramentas.py:391-434` |
+
+A participação das demais leituras no tempo total está [nao verificado].
+
+### Caminhos das duas leituras da obra
+
+| Leitor | Caminho |
+|---|---|
+| Assistente — idade | `como_esta_a_fila` → `core_client.fila_idade` → GET `/api/mensageria/fila-idade/` → `idade_e_vazao` → `qs_na_fila`, `qs_vivos`, `ChamadoColaborador`, juízes do dia e partição por verbo. `mensageria/nucleo/ferramentas.py:1155-1157`, `mensageria/nucleo/core_client.py:397-399`, `app/api/views_mensageria.py:669-686`, `app/chamados/services/fila.py:88-142` |
+| Assistente — causa | `estrategia_da_pergunta` → `fila_por_causa` → GET `/api/mensageria/fila-por-causa/` → `quadro(top=3)` → `particionar` → `toques(p=...)`. `mensageria/nucleo/ferramentas.py:1558-1566`, `mensageria/nucleo/core_client.py:249-251`, `app/api/views_mensageria.py:1611-1633` |
+| Tela da Central | Compartilha a fonte da fila e a partição por verbo. `app/chamados/views.py:865-940`, `app/chamados/services/painel.py:212-232` |
+| Cron da navbar | `lavrar_badge_navbar` → `particionar` → `toques` e `bloqueios_para_fechar` → `PlacarNavbar.payload_placar`. A cada cinco minutos. `app/core/management/commands/lavrar_badge_navbar.py:58-93`, `app/config/crons.py:411-412` |
+| Revisão semanal | API e cron → `revisao_semanal_supervisao` → `linhas_para_a_pauta` → `toques`. `app/api/views_mensageria.py:2231-2253`, `app/ponto/management/commands/vigiar_familia_escala.py:21-36`, `app/escala/services/fase_12x36.py:267-278` |
+| Comandos | `fila_por_causa` → `quadro`; `validar_classe_a` → `particionar`; `pre_fechamento` → `bloqueios_para_fechar`. `app/chamados/management/commands/fila_por_causa.py:12-26`, `app/chamados/management/commands/validar_classe_a.py:55-96`, `app/folha/management/commands/pre_fechamento.py:42-63` |
+
+## 2. Onde nasce o custo
+
+### Fila-idade
+
+A sonda fornecida mede:
+
+| Trecho | Tempo total | Consultas |
+|---|---:|---:|
+| Idade inteira | 23,58 s | 6.320 |
+| `_sem_dia()` | 15,62 s | 6.303 |
+| `por_verbo()` | 0,92 s | 3 |
+
+`x_4_sonda_leituras.txt:5-11`.
+
+O caminho das consultas repetidas é:
+
+1. `idade_e_vazao()` chama `_sem_dia()`. `app/chamados/services/fila.py:134`.
+2. `chamados_sem_dia_do_fato()` carrega somente `id`, `celula_id`, `contexto_json` e `modulo_origem`. `app/chamados/services/juizes_do_dia.py:92-94`.
+3. `dias_do_fato()` percorre os chamados e chama `dia_do_fato(c, fortes=True)`. `app/chamados/juizes.py:177-194`.
+4. O acesso a `chamado.celula.data` busca individualmente a célula pelo PK. O degrau de contexto fraco também pode buscar `colaborador_id`, omitido da carga inicial. `app/chamados/juizes.py:102-105,144-174`.
+
+A sonda confirma 5.967 consultas unitárias de `CelulaDia` e 323 consultas de `ChamadoColaborador`. `x_4_sonda_leituras.txt:6-10`.
+
+**O assistente usa:** `em_aberto`, `por_idade`, `mais_antigos_que_45_dias`, `vazao.ultimos_7_dias`, `por_categoria` e `por_verbo`. `mensageria/nucleo/ferramentas.py:1166-1181`.
+
+**São calculados e descartados:** `sem_dia_do_fato`, `arquivados`, `registrados` e a vazão de 30 dias. `app/chamados/services/fila.py:104-142`, `mensageria/nucleo/ferramentas.py:1166-1190`.
+
+### Fila-por-causa
+
+| Trecho | Tempo total | Consultas |
+|---|---:|---:|
+| `quadro(top=3)` | 121,13 s | 36.490 |
+| `particionar()` isolado | 129,12 s | 36.490 |
+| `toques()` com partição pronta | 11,09 s | 12 |
+
+`x_4_sonda_leituras.txt:12-18`. São medições separadas.
+
+As repetições nascem em quatro lugares.
+
+- `particionar()` carrega a fila e chama `dias_do_fato()`, sem carregar conjuntamente a relação `celula`. `app/chamados/services/fila_por_causa.py:160-162`, `app/chamados/juizes.py:104-105`.
+- No laço por chamado, `_gaveta_de()` chama `_disputa_do_chamado()`. Este executa `disputas_do_chamado_em_lote()` com um único PK, buscando disputa aberta pelo container ou pelo destino da pergunta. `app/chamados/services/fila_por_causa.py:206-227`, `app/chamados/services/fio.py:121-194`.
+- Havendo disputa aberta, `respostas_sem_veredito()` carrega perguntas, decisões e consulta a tranca da competência pelo juiz existente. O caminho avulso chega a `PeriodoFechado`, pela empresa, mês e ano, com `reaberto_em` nulo. `app/chamados/models.py:2082-2135`, `app/chamados/juizes.py:1092-1114,1197-1203`, `app/ponto/services/fechamento.py:1848-1854`.
+- `toques()` recebe a partição com o mapa `dias` pronto e volta a executar `dias_do_fato()` sobre os chamados. `app/chamados/services/fila_por_causa.py:211,318-319`.
+
+A sonda confirma 5.708 consultas repetidas de `PeriodoFechado` e 5.212 de `DisputaSupervisao`. Juntas, são 10.920 consultas. O SQL inteiro de `quadro` consumiu 22,90 s, com 98,23 s fora do SQL. A parcela do custo de materialização ORM e cálculo atribuível a cada repetição está [nao verificado]. `x_4_sonda_leituras.txt:12-14`.
+
+O assistente recebe as gavetas completas, nomes, donos, ações, quantidades, toques, alavancas e data da leitura. O piso determinístico também consome esses resultados. `app/api/views_mensageria.py:1612-1633`, `mensageria/nucleo/ferramentas.py:1465-1472`, `mensageria/nucleo/copiloto.py:701-720`.
+
+## 3. Censo fechado dos leitores
+
+Censo dos chamadores produtivos encontrados para as funções candidatas à mudança na cópia.
+
+| Função | Leitor e campos consumidos |
+|---|---|
+| `_sem_dia` | `idade_e_vazao`, campo `sem_dia_do_fato` inteiro. `app/chamados/services/fila.py:134` |
+| `idade_e_vazao` | `api_mensageria_fila_idade`, resposta integral. `app/api/views_mensageria.py:686` |
+| `core_client.fila_idade` | `como_esta_a_fila`, os seis campos discriminados no item 2. `mensageria/nucleo/ferramentas.py:1156-1190` |
+| `_gaveta_de` | `particionar`, chave da gaveta na qual deposita o chamado. `app/chamados/services/fila_por_causa.py:206-211` |
+| `particionar` | `quadro`, campos `total`, `gavetas`, `lido_em`; `toques`, `total`, `gavetas`; `bloqueios_para_fechar`, `gavetas`, `dias`; `validar_classe_a`, gaveta `respondido_a_decidir`. `app/chamados/services/fila_por_causa.py:278-337,349-386`, `app/chamados/management/commands/validar_classe_a.py:55-96` |
+| `particionar` | Cron da navbar, que entrega a partição inteira a `toques` e `bloqueios_para_fechar`. `app/core/management/commands/lavrar_badge_navbar.py:58-65` |
+| `quadro` | API da mensageria, todos os campos e `_particao`; comando manual, `total`, linhas, rótulos, donos, ações, colaboradores e nomes mais frequentes. `app/api/views_mensageria.py:1612-1633`, `app/chamados/management/commands/fila_por_causa.py:12-26` |
+| `toques` | API, `gavetas.chave`, `toques`, `agrupado_por`, `n`, `meta`; navbar, `n`, `chamados`, `solicitacoes`; pauta semanal, `n`, `meta`, `grade_errada.chamados` e `grade_errada.toques`. `app/api/views_mensageria.py:1616-1633`, `app/core/management/commands/lavrar_badge_navbar.py:63-78`, `app/chamados/services/fila_por_causa.py:389-411` |
+
+O oráculo de avaliação usa `como_esta_a_fila` e `fila_por_causa`. A reconciliação dos alertas usa `o_que_a_fila_pede.verbo` e `total`. `eval/oraculo.py:20,32`, `mensageria/nucleo/ferramentas.py:313-330`.
+
+Há testes consumidores do contrato integral de idade, da equivalência com a lista e da exclusividade das gavetas. `app/api/tests/test_api_mensageria_fila.py:56-88,159-190`, `app/chamados/tests/test_f9_contador_bate_com_a_lista.py:181-213`, `app/chamados/tests/test_fila_por_causa.py:124-171`.
+
+Consumidores externos à cópia estão [nao verificado].
+
+## 4. Leis herdadas
+
+| Lei | Consequência para a obra |
+|---|---|
+| L-001 / LEI-AKITA 1 | Curar a alimentação na origem das consultas repetidas. `app/docs/LEIS.md:59`, `CLAUDE.md:11-13` |
+| L-002 / LEI-AKITA 2 | Entregar os fatos aos mesmos juízes, preservando a autoridade. `app/docs/LEIS.md:60`, `CLAUDE.md:14-16` |
+| L-003 / LEI-AKITA 8 | Medir pela função real, com o universo correspondente. `app/docs/LEIS.md:61`, `CLAUDE.md:29-30` |
+| L-004 | Respeitar literalmente o aval e o teto de duas voltas. `app/docs/LEIS.md:62` |
+| L-061 | Ler a célula e a ata pela autoridade existente. `app/docs/LEIS.md:97` |
+| L-090 | Competência determinada pela janela da empresa. `app/docs/LEIS.md:125` |
+| L-110 | RED escrito pela regra. O DIFF desta obra comprova preservação do resultado. `app/docs/LEIS.md:138`, `CLAUDE.md:39-58` |
+| L-123 e L-128 | Padrão declarado; relógio fornecido à prova. `app/docs/LEIS.md:146,152` |
+| L-130 | Pergunta respondida exige instante e texto. `app/docs/LEIS.md:153` |
+
+Cortes aplicáveis: LEI-AKITA, padrão na cura, autoridade de tranca e autoridade de resposta sem veredito. `app/docs/CORTES.md:468,589,642,651`.
+
+## 5. Contrato de entrada
+
+| Grandeza | Fonte, unidade e universo |
+|---|---|
+| Estoque e idade | Um `ChamadoColaborador` em cobrança: `aberto` ou `em_analise`, excluído silêncio futuro. Idade desde `criado_em`. `app/chamados/catalogo/motor.py:24-32`, `app/chamados/services/painel.py:135-190`, `app/chamados/services/fila.py:91-101` |
+| Vivos | Inclui `registrado`. É o universo de `por_verbo` e do contador de chamados sem dia. `app/chamados/services/fila.py:117-142`, `app/chamados/services/juizes_do_dia.py:92-100` |
+| Vazão | Toda a tabela, por `criado_em` e `resolvido_em` nos últimos 7 e 30 dias. `app/chamados/services/fila.py:104-110` |
+| Dia do fato | Célula, data declarada, batida identificada, disputa e contexto fraco, pela ordem do juiz existente. `app/chamados/juizes.py:90-238` |
+| Causa | Uma gaveta por chamado em cobrança. Batidas apuráveis, células de trabalho, vínculo do dia, feriado, fase lavrada e disputa eleita. `app/chamados/services/fila_por_causa.py:139-275` |
+| Toque | Dependendo da gaveta, um chamado, um colaborador ou um colaborador por semana ISO. `app/chamados/services/fila_por_causa.py:68-90,295-337` |
+
+**Escala medida na sombra:** 6.881 vivos, dos quais 5.664 na fila. `x_4_sonda_leituras.txt:4`.
+
+O relógio participa da idade, vazão, vencimento do silêncio, horizonte da fase, competência e `lido_em`. `app/chamados/services/fila.py:91-141`, `app/chamados/services/painel.py:158-190`, `app/chamados/services/fila_por_causa.py:157-211,362-377`.
+
+Entre duas leituras podem mudar o estado do chamado, o silêncio, a disputa, a célula, as respostas, a tranca e os atos humanos posteriores a ela. `app/chamados/models.py:66-107,2082-2135`, `app/chamados/juizes.py:1140-1145,1197-1218`.
+
+## 6. Desenho mínimo
+
+### Idade — dispensar o cálculo descartado
+
+Permitir que a chamada feita por `como_esta_a_fila()` solicite a resposta sem executar `_sem_dia()`. Preservar a resposta integral como padrão de `idade_e_vazao()` e da API para os demais leitores. `app/chamados/services/fila.py:78-142`, `app/api/views_mensageria.py:669-686`, `mensageria/nucleo/ferramentas.py:1155-1190`.
+
+**Ganho estimado pela sonda:** 23,58 − 15,62 = **7,96 s restantes**, economia aproximada de 66% do tempo e 6.303 consultas. Resultado posterior à mudança [nao verificado]. `x_4_sonda_leituras.txt:5-10`.
+
+### Causa — alimentar os mesmos juízes
+
+1. Carregar a célula junto com os chamados entregues a `dias_do_fato()`. O juiz já recebe a lista de chamados e possui os degraus em lote para batidas identificadas e disputas. `app/chamados/services/fila_por_causa.py:160-162`, `app/chamados/juizes.py:177-238`.
+2. Chamar `disputas_do_chamado_em_lote()` uma vez para os PKs da fila. A busca existente elege a disputa com até duas consultas. `app/chamados/services/fio.py:165-194`.
+3. Carregar todas as perguntas das disputas eleitas e suas decisões. `respostas_sem_veredito(perguntas=...)` já aceita a carga pronta e delega ao corpo único `sem_veredito_entre`. `app/chamados/models.py:2082-2135`.
+4. Alimentar a tranca pela porta existente `tranca_da_consulta(perguntas)`, usando as mesmas instâncias. Ela chama `dias_trancados()` em lote. `app/chamados/juizes.py:1308-1332`.
+5. Entregar o resultado dos juízes à `_gaveta_de()`, preservando a precedência atual de suas gavetas. Reaproveitar `p['dias']` em `toques()`, como `bloqueios_para_fechar()` já faz. `app/chamados/services/fila_por_causa.py:214-275,318-319,364-367`.
+
+**Assinaturas:** `_gaveta_de` já recebe dias, turnos, previstos, feriados, fase e a função de eleição de disputa. A alteração privada mais direta é receber também o resultado pronto do juiz de respostas sem veredito. Os juízes de eleição, respostas e tranca possuem entradas existentes em lote. `app/chamados/services/fila_por_causa.py:214-227`, `app/chamados/models.py:2095-2135`, `app/chamados/services/fio.py:165-194`.
+
+**Limite encontrado:** `dias_trancados()` ainda consulta por empresa × competência distinta. O degrau fraco de `dias_do_fato()` também pode carregar histórico individualmente para uma tentativa por timestamp. Uma porta em lote para várias tentativas está [nao verificado]. `app/chamados/juizes.py:144-174,1197-1203`, `app/ponto/turnos.py:3084-3110`.
+
+Eliminar a releitura de dias em `toques()` pode economizar parte dos 11,09 s medidos. O ganho final de causa está [nao verificado]. `x_4_sonda_leituras.txt:15`.
+
+## 7. Prova da mesma resposta
+
+**Proposta de prova na sombra, execução [nao verificado].**
+
+1. Fixar uma fotografia consistente do banco e um único `agora`, incluindo `localdate`. Executar a versão anterior e a candidata com instâncias ORM novas, evitando que a primeira leitura aqueça a segunda. `app/docs/GLOSSARIO.md:20,31`, `app/chamados/juizes.py:1269-1332`.
+2. Percorrer a frota inteira pelas funções reais `idade_e_vazao`, `particionar`, `quadro` e `toques`. `app/chamados/services/fila.py:88-142`, `app/chamados/services/fila_por_causa.py:139-337`.
+3. Comparar campo a campo:
+
+| Saída | Igualdade exigida |
+|---|---|
+| API padrão de idade | JSON integral, inclusive `sem_dia_do_fato`. `app/chamados/services/fila.py:123-142` |
+| Contexto do assistente | `como_esta_a_fila` integral e alertas reconciliados. `mensageria/nucleo/ferramentas.py:313-330,1166-1190` |
+| Partição de causa | PK de cada chamado na mesma gaveta, mapa de dias, total e ordem. `app/chamados/services/fila_por_causa.py:206-211` |
+| Quadro e toques | Todos os campos, nomes, ordem, meta, alavanca, arredondamento e `lido_em`. `app/chamados/services/fila_por_causa.py:278-337`, `app/api/views_mensageria.py:1616-1633` |
+| Leitores derivados | Bloqueios por empresa, linhas da pauta e piso determinístico da estratégia. `app/chamados/services/fila_por_causa.py:349-411`, `mensageria/nucleo/copiloto.py:701-720` |
+
+**Teto de consultas:** escrever RED com `CaptureQueriesContext`, comparando um chamado com muitos chamados, incluindo colaboradores distintos sob as mesmas chaves de empresa e competência. Contar a execução integral e exigir que o número de consultas permaneça constante nesse crescimento. Já existe teste desse padrão para o juiz da tranca. `app/chamados/tests/test_e2_tarefa_do_dia.py:1197-1210`.
+
+Repetir com os casos de contexto fraco e empresas/competências distintas. A constância universal do custo ainda está [nao verificado].
+
+## 8. Matriz RED
+
+| Caso | Resposta da regra |
+|---|---|
+| Chamado sem dono atribuído | Permanece na fila, contabilizado como fila geral sem responsável. O colaborador é FK obrigatória. `app/chamados/models.py:52,78-80`, `app/chamados/services/fila.py:145-182` |
+| Sem data | O contador completo declara ausência de dia. Em causa, preservar a precedência das gavetas e a distinção entre revisão de cadastro, sem dia por natureza e sem dia apurável. Semana desconhecida agrupa por PK. `app/chamados/services/juizes_do_dia.py:94-100`, `app/chamados/services/fila_por_causa.py:214-275,295-301` |
+| Encerrado no meio | Encerrado antes da seleção fica fora. Depois da materialização da lista, permanece naquela fotografia carregada. Comparar ambas as versões no mesmo corte. `app/chamados/services/painel.py:158-190`, `app/chamados/services/fila_por_causa.py:160-162,206-211`. Equivalência sob alterações concorrentes entre consultas [nao verificado]. |
+| Com pergunta filha | Eleger primeiro a disputa aberta do container. Na ausência, eleger a disputa aberta da pergunta de maior PK destinada ao chamado. Julgar todas as perguntas da disputa eleita. `app/chamados/services/fio.py:165-194`, `app/chamados/models.py:2095-2135` |
+| Colaborador desligado | Se o chamado permanece no universo de cobrança, conta. A seleção da fila utiliza estado e silêncio do chamado. `app/chamados/services/painel.py:135-190` |
+| Duas empresas | Manter a competência de cada empresa, o vínculo do dia e a identidade do colaborador no toque. `app/chamados/services/fila_por_causa.py:168-182,295-301,370-386`, `app/chamados/juizes.py:1197-1203` |
+| Lista vazia | Totais e faixas zerados; partição por verbo vazia; gavetas de causa zeradas, toques zero e meta 100. `app/chamados/services/fila.py:53-67,94-142`, `app/chamados/services/fila_por_causa.py:206-211,278-337` |
+
+## 9. Arquivos candidatos e obras vivas
+
+Arquivos candidatos à intervenção mínima, conforme os caminhos identificados:
+
+- `mensageria/nucleo/ferramentas.py:1156` e `mensageria/nucleo/core_client.py:397-399`.
+- `app/api/views_mensageria.py:669-686`.
+- `app/chamados/services/fila.py:88-142`.
+- `app/chamados/services/fila_por_causa.py:139-337`.
+- Testes de idade, causa e equivalência em `app/api/tests/test_api_mensageria_fila.py:52-88` e `app/chamados/tests/test_fila_por_causa.py:124-237`.
+
+| Obra viva | Relação |
+|---|---|
+| ORDEM-CADASTRO-CELULA | K1 reduzida a cobrança e marco, prioridade anterior a esta obra. `app/docs/BACKLOG.md:2232`, `x_1_aval.txt:1` |
+| IA-RESPONDE-INDISPONIVEL | Obra que originou a medição. Arquivos em voo [nao verificado]. `x_2_linha_backlog.md:1` |
+| O121 | Fatia sobre lentidão de calendário e gaveta. Sobreposição direta [nao verificado]. `app/docs/BACKLOG.md:1414-1415` |
+| O196 | Relavratura de fechamento mensal e diário. Sobreposição direta [nao verificado]. `app/docs/BACKLOG.md:1663` |
+| FOLGA-TRABALHADA-RESOLVE | Dependente da K1 e do juiz do dia. `app/docs/BACKLOG.md:1165` |
+| PIRAMIDE-DOS-JUIZES | Migração por camada após P3. Preservar as autoridades registradas. `app/docs/BACKLOG.md:2421`, `app/docs/CORTES.md:970` |
+| V3-BATERIA | Casos do motor pela regra. Sobreposição direta [nao verificado]. `app/docs/BACKLOG.md:1779` |
+
+Reconfirmar o censo no código após o pouso da K1. `x_1_aval.txt:1`, `.claude/skills/fila-e-dossie/SKILL.md:35`.
+
+## 10. Perguntas de lei
+
+**0 — abre após K1.** A mudança está restrita à alimentação e ao trabalho de leitura necessário, conforme o aval. `x_1_aval.txt:1`, `CLAUDE.md:197-207`.
+
+**Padrão:** `single source of truth / um juiz por pergunta`. `app/docs/PLANO-PADROES.md:55-62`.
+
+## 11. Contra e teto
+
+A saída mais barata para idade já está identificada e deve vir primeiro.
+
+[truncado em 20000 de 20812 caracteres]
 
 ## 23/12 21:38 · sessao 06179269c630 · - · - · origem=Ronald (tmux)
 
@@ -837,163 +1061,4 @@ A lacuna mais grave é a interrupção depois de o principal sair zero, com desc
 
 A conclusão decorre do teto literal, das divergências identificadas e da regra de que dúvida bloqueia. `CLAUDE.md:165-172`, `x_3_avais.txt:1-2`.
 
-## 23/12 18:37 · sessao d96e752dc366 · O196 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir RED na BASE, suite e mutantes na pista | onde: app/ponto/management/commands/recalcular_fechamento.py:78
-
-## Entrega O196 — volta 1
-
-- Comando **+73/-6**, total de 79 linhas de diff. Fotografa `DiaPago` das duas versões, por competência e empresa, em uma consulta por instante. `app/ponto/management/commands/recalcular_fechamento.py:78-89`.
-- Imprime contadores por versão e tipo, rubricas alteradas com unidades, inclusive redistribuições com delta líquido zero, e IDs alterados fora de `--colabs`. `app/ponto/management/commands/recalcular_fechamento.py:128-162`.
-- JSON ampliado com `colabs`, `dias_antes` e `dias_depois`. DRY apresenta as contagens atuais. Falha na leitura diária final preserva a foto mensal, informa o tipo da exceção e relança o erro. `app/ponto/management/commands/recalcular_fechamento.py:172-238`.
-- **14 testes novos**, pela porta `call_command`, com relógio fixado e escrita controlada no banco de teste. O controle da guarda usa o serviço real. `app/ponto/tests/test_o208_contador_do_recalculo.py:50,112-340`.
-
-## Verificações locais
-
-| Verificação | Resultado |
-|---|---|
-| `py_compile` dos dois arquivos | OK |
-| `git diff --check` | OK |
-| `git apply --check` dos cinco mutantes | OK |
-| `py_compile` dos cinco mutantes | OK |
-| RED na BASE, suite e morte efetiva dos mutantes | [nao verificado] | [nao verificado]
-
-Diff restrito aos dois arquivos autorizados, conferido por `git status --short`. A certificação permanece com Code e opus.
-
-LEI-AKITA: origem=recalcular_fechamento.py::foto_dia, testemunha=FechamentoMensal e DiaPago gravados, RED=apply que move exclusivamente DiaPago, quem-mais-le=O208 e consumidores da saída/JSON, juizes novos=0, padrao=CQRS com projecoes reconstruiveis
-
-`CLAUDE.md:11-30`, `app/docs/GLOSSARIO.md:25`.
-
-## RED esperado por teste [nao verificado]
-
-Resultados dinâmicos [nao verificado]. Todas as linhas abaixo referem-se a `app/ponto/tests/test_o208_contador_do_recalculo.py`.
-
-| Linha | Caso | RED esperado na BASE | Mutação que deve matar |
-|---|---|---|---|
-| 137 | Dia muda, soma mensal igual | Ausência do contador de dois dias mudados | Ignorar redistribuição com delta líquido zero |
-| 160 | Só oráculo muda | Ausência do contador do oráculo | M1 |
-| 170 | Linha zerada apagada | Ausência de `apagadas=1` | M3 |
-| 177 | Linha zerada incluída | Ausência de `incluidas=1` | Zerar inclusões |
-| 188 | Recriação idêntica | Ausência do contador diário zerado | M2 |
-| 204 | Só mês muda | Ausência da foto diária intacta | Suprimir foto diária quando só o mensal muda |
-| 213 | Outra empresa | Ausência do contador restrito à empresa | M4 |
-| 224 | Alteração fora de `--colabs` | Ausência da alteração e do alerta | Recortar a fotografia pela lista solicitada |
-| 240 | Ajuste mensal | Ausência dos contadores separados | M5 |
-| 252 | Furo, detalhe e limiar | Ausência do contador de três linhas mudadas | Omitir metadados ou alterar o limiar |
-| 275 | DRY | Ausência das contagens atuais | Retirar apresentação diária do DRY |
-| 291 | Guarda 09 | Ausência da foto diária intacta | Omitir fotografia na competência guardada |
-| 305 | Erro antes | Exceção esperada não ocorre | Omitir leitura inicial ou engolir sua falha |
-| 317 | Erro depois | Exceção esperada não ocorre | Engolir a falha final ou abandonar a foto mensal |
-
-## Quem mais lê
-
-- O208 importa `RUBRICAS` e `foto`. `app/ponto/tests/test_o208_contador_do_recalculo.py:36`.
-- Guarda c11n lê `processados` do JSON. `app/ponto/tests/test_feriado_guarda_c11n.py:207-214`.
-- Guarda 10 B verifica rótulos, caminho da foto, DRY e vigia. `app/ponto/tests/test_guarda_10_b.py:69-111`.
-- `aplicar_janela_he_total` chama a porta por empresa. `app/ponto/management/commands/aplicar_janela_he_total.py:137-146`.
-- Operador confere o escopo e identifica reversões individuais. `app/docs/PENDENTES_RONALD.json:3043-3050`.
-
-## Mutantes
-
-Patches independentes sobre a cópia curada. Aplicabilidade verificada com `git apply --check`. Morte efetiva [nao verificado].
-
-**M1 — ler somente motor.** Caso que deve matar o mutante em `app/ponto/tests/test_o208_contador_do_recalculo.py:160`.
-
-```diff
-diff --git a/app/ponto/management/commands/recalcular_fechamento.py b/app/ponto/management/commands/recalcular_fechamento.py
---- a/app/ponto/management/commands/recalcular_fechamento.py
-+++ b/app/ponto/management/commands/recalcular_fechamento.py
-@@ -78,7 +78,7 @@
- def foto_dia(mes, ano, empresa_id=None):
-     """DiaPago gravado por versao e tipo, inclusive os ajustes sem data."""
-     from ponto.models import DiaPago
--    qs = DiaPago.objects.filter(mes=mes, ano=ano, versao__in=VERSOES)
-+    qs = DiaPago.objects.filter(mes=mes, ano=ano, versao='motor')
-     if empresa_id:
-         qs = qs.filter(colaborador__empresa_id=empresa_id)
-     grupos = {v: {DiaPago.TIPO_DIA: [], DiaPago.TIPO_AJUSTE: []} for v in VERSOES}
-```
-
-**M2 — comparar por PK.** A recriação idêntica passa a indicar inclusão e exclusão. Caso em `app/ponto/tests/test_o208_contador_do_recalculo.py:188`.
-
-```diff
-diff --git a/app/ponto/management/commands/recalcular_fechamento.py b/app/ponto/management/commands/recalcular_fechamento.py
---- a/app/ponto/management/commands/recalcular_fechamento.py
-+++ b/app/ponto/management/commands/recalcular_fechamento.py
-@@ -83,7 +83,7 @@
-         qs = qs.filter(colaborador__empresa_id=empresa_id)
-     grupos = {v: {DiaPago.TIPO_DIA: [], DiaPago.TIPO_AJUSTE: []} for v in VERSOES}
-     for linha in qs.order_by('colaborador_id', 'data').values(
--            'colaborador_id', 'data', 'tipo', 'versao', *RUBRICAS_DIA, 'furo_apurado', 'detalhe'):
-+            'colaborador_id', 'pk', 'data', 'tipo', 'versao', *RUBRICAS_DIA, 'furo_apurado', 'detalhe'):
-         linha['data'] = linha['data'].isoformat() if linha['data'] is not None else None
-         grupos[linha['versao']][linha['tipo']].append(linha)
-     return grupos
-@@ -136,7 +136,7 @@
-                 continue
-             totais = [0] * 5
-             for tipo, linhas in grupos.items():
--                a, b = ({(l['colaborador_id'], l['data']): l for l in registros}
-+                a, b = ({(l['colaborador_id'], l['pk']): l for l in registros}
-                         for registros in (linhas, depois[versao][tipo]))
-                 incluidas, apagadas = b.keys() - a.keys(), a.keys() - b.keys()
-                 mudadas, rubricas_mexidas = set(), set()
-```
-
-**M3 — ignorar linha apagada.** A exclusão zerada deixa de ser contada. Caso em `app/ponto/tests/test_o208_contador_do_recalculo.py:170`.
-
-```diff
-diff --git a/app/ponto/management/commands/recalcular_fechamento.py b/app/ponto/management/commands/recalcular_fechamento.py
---- a/app/ponto/management/commands/recalcular_fechamento.py
-+++ b/app/ponto/management/commands/recalcular_fechamento.py
-@@ -138,9 +138,9 @@
-             for tipo, linhas in grupos.items():
-                 a, b = ({(l['colaborador_id'], l['data']): l for l in registros}
-                         for registros in (linhas, depois[versao][tipo]))
--                incluidas, apagadas = b.keys() - a.keys(), a.keys() - b.keys()
-+                incluidas, apagadas = b.keys() - a.keys(), set()
-                 mudadas, rubricas_mexidas = set(), set()
--                for chave in a.keys() | b.keys():
-+                for chave in b.keys():
-                     la, lb = a.get(chave, {}), b.get(chave, {})
-                     rubricas = {r for r in RUBRICAS_DIA if abs(la.get(r, 0) - lb.get(r, 0)) >= LIMIAR}
-                     rubricas_mexidas.update(rubricas)
-```
-
-**M4 — retirar recorte de empresa.** A linha da outra empresa entra na fotografia. Caso em `app/ponto/tests/test_o208_contador_do_recalculo.py:213`.
-
-```diff
-diff --git a/app/ponto/management/commands/recalcular_fechamento.py b/app/ponto/management/commands/recalcular_fechamento.py
---- a/app/ponto/management/commands/recalcular_fechamento.py
-+++ b/app/ponto/management/commands/recalcular_fechamento.py
-@@ -79,8 +79,6 @@
-     """DiaPago gravado por versao e tipo, inclusive os ajustes sem data."""
-     from ponto.models import DiaPago
-     qs = DiaPago.objects.filter(mes=mes, ano=ano, versao__in=VERSOES)
--    if empresa_id:
--        qs = qs.filter(colaborador__empresa_id=empresa_id)
-     grupos = {v: {DiaPago.TIPO_DIA: [], DiaPago.TIPO_AJUSTE: []} for v in VERSOES}
-     for linha in qs.order_by('colaborador_id', 'data').values(
-             'colaborador_id', 'data', 'tipo', 'versao', *RUBRICAS_DIA, 'furo_apurado', 'detalhe'):
-```
-
-**M5 — misturar ajuste com dia.** Os contadores por tipo deixam de representar o gravado. Caso em `app/ponto/tests/test_o208_contador_do_recalculo.py:240`.
-
-```diff
-diff --git a/app/ponto/management/commands/recalcular_fechamento.py b/app/ponto/management/commands/recalcular_fechamento.py
---- a/app/ponto/management/commands/recalcular_fechamento.py
-+++ b/app/ponto/management/commands/recalcular_fechamento.py
-@@ -85,7 +85,7 @@
-     for linha in qs.order_by('colaborador_id', 'data').values(
-             'colaborador_id', 'data', 'tipo', 'versao', *RUBRICAS_DIA, 'furo_apurado', 'detalhe'):
-         linha['data'] = linha['data'].isoformat() if linha['data'] is not None else None
--        grupos[linha['versao']][linha['tipo']].append(linha)
-+        grupos[linha['versao']][DiaPago.TIPO_DIA].append(linha)
-     return grupos
- 
- 
-```
-
-**Pronto para a pista.** Construção e verificações estáticas concluídas. Certificação dinâmica [nao verificado].
-
-_6905 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6906 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
