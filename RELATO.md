@@ -2389,6 +2389,7 @@ PUXA FURO-APURADO-FALSE-EM-VEZ-DE-NONE -> DIA-DA-BATIDA-JUIZ-UNICO causa E: divi
 - 02:10 colhido DIA-DA-BATIDA-JUIZ-UNICO volta_G1/r.rc (02:08 rc=3): suite da causa G nao largou, porque o controle do recorte estourou o teto de consulta por batida: 225 contra 224 no cenario de 3 chamados que ficam; os outros 3 cenarios cabem. O teto nao sobe (G-4); medida da base e da cura nas pistas, sem Codex
 - 19:36 superado APP-RECEBE-A-TELA p1/r1/r.rc (19:34 rc=1) -- a rodada velha, com 2 falhas de montagem do teste do navegador ja curadas no 8f274ad53; vale a r2 (RED ja conferido: falta o modulo, a chave painel e a ultima_batida)
 - 19:36 retomada pelo clear_auto: PAREI ! CLEAR do topo RESPONDIDA; espera unica religada
+- 19:37 colhido APP-RECEBE-A-TELA p1/r2/r.rc (19:37 rc=0) -- controle verde nos tres pedacos (190, 197 e 20 testes), RED com 2 falhas e 23 erros pelo motivo certo (falta o modulo, a chave painel e a ultima_batida), ruff limpo; os 37 mutantes largaram
 
 - 23:56 colhido DIA-DA-BATIDA-JUIZ-UNICO verif_D3c/r.rc (23:54 rc=0): bloqueia 3, fila 4. (1) a mesma jornada admitida em dois vinculos na borda; (2) o mapa do dia e as marcas lidos em momentos diferentes; (3) o teste da heranca guarda resposta contraria a L-132. O (1) e deduzido do codigo: provo com teste nas pistas antes de aplicar o teto de 1 volta
 - 23:20 colhido DIA-DA-BATIDA-JUIZ-UNICO recorte_D3/r.rc (23:19 rc=0): controle 59 verdes, RED com 6 falhas na base, 4 de 4 mutantes mortos, hash 7af479ddf
