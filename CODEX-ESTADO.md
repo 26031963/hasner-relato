@@ -1,7 +1,142 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 22:57** · publicado em **23/12/2026 22:57** (UTC-3)
+> Ultima resposta processada: **23/12/2026 23:03** · publicado em **23/12/2026 23:04** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 23:03 · sessao 44ddb69ccb9d · O121 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar RED, verde e mutantes nas pistas | onde: app/escala/utils.py:1582
+
+## 1. Diff
+
+Seis arquivos alterados.
+
+- Função pura com margem bilateral de 30 dias. O corpo de `folgas_do_periodo` permanece idêntico à BASE. `app/escala/alimentacao.py:83-114`.
+- Grade avulsa e carga usam a mesma função. A carga conserva o reaproveitamento da foto entre candidatos. `app/escala/utils.py:1593`, `app/ponto/turnos.py:3450-3466`.
+- Calendário alimenta os fatos do vínculo ativo e histórico com a margem nas duas leituras. `app/colaboradores/services/calendario.py:731-766`.
+
+**CASO-DE-ORIGEM:** 02/12/2026 → FOLGA pela distância de dois dias até 30/11. `app/escala/models.py:1502-1513`, `app/ponto/tests/test_resolver_f1a_grade.py:91`.
+
+## 2. RED e consultas esperadas
+
+| Caso | RED esperado na BASE | Consultas a FolgaDia esperadas | Prova |
+|---|---|---:|---|
+| R1 | Avulsa responde trabalho | 2 por leitura | `test_resolver_f1a_grade.py:91` |
+| R2 | Ambas respondem trabalho | 2 por leitura | `test_resolver_f1a_grade.py:98` |
+| R3 | Janeiro responde folga incorretamente | Carga: 2, depois 0 | `test_resolver_f1a_grade.py:105` |
+| R4 | Função ausente na BASE | 0 | `test_resolver_f1a.py:29` |
+| Fevereiro comum, espelho | Ambas respondem folga incorretamente | 2 por leitura | `test_resolver_f1a_grade.py:120` |
+| Reaproveitamento da foto | Janeiro ausente da foto | 1 pelas duas chamadas | `test_resolver_f1a_grade.py:127` |
+| Fatos do calendário | Previsto incorreto | 1 foto + 1 leitura de folgas lançadas | `test_resolver_f1a_grade.py:141` |
+
+Controles escritos para célula soberana e mês sem foto própria. `app/ponto/tests/test_resolver_f1a_grade.py:170-187`.
+
+Contagens fundamentadas nos dois carregadores existentes. `app/escala/alimentacao.py:93-114`, `app/ponto/precedencia.py:226-241`. Execução e totais efetivos da BASE e da cópia [nao verificado].
+
+## 3. Mutantes
+
+Os quatro patches passaram individualmente no `git apply --check`, contra a cópia modificada. Morte por asserção [nao verificado].
+
+**M1 — retirar margem da avulsa.** R1 deve matar, `app/ponto/tests/test_resolver_f1a_grade.py:91`.
+
+```diff
+--- a/app/escala/utils.py
++++ b/app/escala/utils.py
+@@ -1590,7 +1590,7 @@
+     # `rows` ja tem TODAS as escalas do colaborador, carregadas la em cima --
+     # buscar de novo custaria uma query por chamada da funcao (medido: +5 por
+     # colaborador no espelho). Alimentacao que consulta e' dieta que engorda.
+-    _folgas_gr = (folgas_do_periodo([e.pk for e in rows], *janela_folgas(_ini_al, ref)) if carga_fontes is None
++    _folgas_gr = (folgas_do_periodo([e.pk for e in rows], _ini_al, ref) if carga_fontes is None
+                   else carga_fontes.folgas_foto(colab))
+
+     # Por dia-entrada: casa o turno e guarda as celulas JA alinhadas a regua-fixa.
+```
+
+**M2 — retirar margem final da carga.** R2 deve matar, `app/ponto/tests/test_resolver_f1a_grade.py:98`.
+
+```diff
+--- a/app/ponto/turnos.py
++++ b/app/ponto/turnos.py
+@@ -3461,7 +3461,7 @@
+         foto = self._folgas_foto.setdefault((colab.pk, mes, inicio_foto.replace(day=1)), {})
+         ids_faltantes = [pk for pk in ids if pk not in foto]
+         if ids_faltantes:
+-            lidas = folgas_do_periodo(ids_faltantes, inicio_foto, fim_foto)
++            lidas = folgas_do_periodo(ids_faltantes, inicio_foto, self.fim)
+             foto.update({pk: lidas.get(pk) for pk in ids_faltantes})
+         return {pk: foto[pk] for pk in ids if foto[pk] is not None}
+
+```
+
+**M3 — retirar margem inicial da função.** R4 e o espelho de fevereiro devem matar, `app/ponto/tests/test_resolver_f1a.py:29`, `app/ponto/tests/test_resolver_f1a_grade.py:120`.
+
+```diff
+--- a/app/escala/alimentacao.py
++++ b/app/escala/alimentacao.py
+@@ -87,7 +87,7 @@
+     A margem nos dois sentidos cobre essa busca, inclusive na virada de fevereiro.
+     """
+     margem = datetime.timedelta(days=30)
+-    return data_ini - margem, data_fim + margem
++    return data_ini, data_fim + margem
+
+
+ def folgas_do_periodo(escala_colaborador_ids, data_ini, data_fim):
+```
+
+**M4 — retirar margem final da função.** R2 e R4 devem matar, `app/ponto/tests/test_resolver_f1a_grade.py:98`, `app/ponto/tests/test_resolver_f1a.py:29`.
+
+```diff
+--- a/app/escala/alimentacao.py
++++ b/app/escala/alimentacao.py
+@@ -87,7 +87,7 @@
+     A margem nos dois sentidos cobre essa busca, inclusive na virada de fevereiro.
+     """
+     margem = datetime.timedelta(days=30)
+-    return data_ini - margem, data_fim + margem
++    return data_ini - margem, data_fim
+
+
+ def folgas_do_periodo(escala_colaborador_ids, data_ini, data_fim):
+```
+
+## 4. Fila J-4
+
+Leitores que seguem consultando sem margem, com dono **ESTRUTURA**, conforme L-099 (`app/docs/LEIS.md:124`).
+
+| Leitor | Dono funcional |
+|---|---|
+| `app/ponto/precedencia.py:397` | A2 |
+| `app/api/views.py:1539` | Espelho do aplicativo |
+| `app/core/views.py:397` | Dashboard do supervisor |
+| `app/core/services/painel_op.py:118` | Painel operacional |
+| `app/ponto/services/dia_pago.py:462` | Previsto do dia pago |
+| `app/ponto/services/espelho.py:1128` | Autoridade do período |
+| `app/ponto/management/commands/censo_fase_12x36.py:176` | Censo de fase |
+| `app/ponto/management/commands/diff_espelho_alimentacao.py:101` | Diagnóstico do espelho |
+
+`app/escala/services/fase_na_tela.py:180` já usa margem de 31 dias.
+
+## 5. Achado de compatibilidade
+
+Dois testes fora dos arquivos autorizados substituem o módulo `escala.alimentacao` por dublês que não oferecem `janela_folgas`. A nova importação indica falha de compatibilidade nesses testes. [nao verificado]
+
+- `app/escala/tests/test_dia_batida_c1.py:197-210`.
+- `app/ponto/tests/test_atela_pergunta_sem_par.py:247-276`.
+
+Execução [nao verificado]. A restrição literal dos seis arquivos impede a correção desses dublês nesta volta.
+
+## 6. Verificações
+
+- `py_compile` dos seis arquivos e `git diff --check` concluídos com rc 0.
+- `git apply --check` concluído com rc 0 nos quatro mutantes acima.
+- Instrumento AST mediu **9 pareadores e 45 derivações de dia**, conforme os números registrados em `app/core/tests/test_medida_turno_do_par.py:140-141`. Instrumento `app/core/medida_turno_do_par.py:447`.
+- Suíte Django, RED efetivo, verde efetivo, mutantes executados e tetos de consultas [nao verificado]. [nao verificado]
+
+HEAD conferido em `0d0750bbcee9408bf060698143540e7c10d5e5fd`.
+
+LEI-AKITA: origem=app/escala/alimentacao.py:83, testemunha=L-022 app/escala/models.py:1493-1513, RED=app/ponto/tests/test_resolver_f1a_grade.py:91-168 e app/ponto/tests/test_resolver_f1a.py:29, quem-mais-le=censo da seção 4, juizes novos=0, padrao=Identity Map (app/docs/GLOSSARIO.md:31).
 
 ## 23/12 22:57 · sessao f4c5b7f09b41 · O196 · construtor · origem=Code
 
@@ -935,50 +1070,4 @@ Reprodução integral do caso do laudo em produção [nao verificado]. Ausência
 - Editar dia cria célula imediatamente. Veredito tenta gerá-la quando há perguntas abertas. `app/ponto/portas/celula.py:754-800`, `app/ponto/services/veredito_celula.py:636-643`.
 - Exclusão de vínculo preserva células e elimina suas folgas. Exclusão do colaborador elimina ambos. `app/escala/models.py:1008`, `:1743-1745`, `:1839-1853`. Apagador direto de célula [nao verificado].
 
-## 23/12 18:58 · sessao fe23521e468b · O196 · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 4 | proximo: reter pouso | onde: app/ponto/management/commands/recalcular_fechamento.py:233
-
-**Bloqueio novo.** Ao continuar para a segunda empresa, a volta 2 pode sobrescrever silenciosamente o JSON da primeira. O nome contém competência e horário com precisão de segundos, e o arquivo é aberto em modo `w`. O próprio teste usa relógio congelado e diretório compartilhado, mas somente confere os recálculos e o carimbo final. Na volta 1, a exceção posterior preservava o primeiro arquivo ao interromper o laço. `recalcular_fechamento.py:233-239`, `test_o208_contador_do_recalculo.py:50,376-410`, `CLAUDE.md:166-171`. [nao verificado]
-
-**1. Bloqueios anteriores.** Resolvidos quanto à multiplicidade, soma e continuidade do laço. Os testes demonstram os dois ajustes e o recálculo das duas empresas. `recalcular_fechamento.py:173-182,224-230`, `test_o208_contador_do_recalculo.py:253-285,376-410`. [nao verificado]
-
-**2. Contrato.**
-
-- V-1 cumprida para valores finitos. `recalcular_fechamento.py:94-104,173-182`.
-- V-2 cumprida na chamada individual, comprometida pela sobrescrita no encadeamento. `recalcular_fechamento.py:224-239,265-268`.
-- V-3 cumprida. `recalcular_fechamento.py:200-218`.
-- V-4 cumprida conforme o diff fornecido. `x_2_diff_inteiro.patch`, `recalcular_fechamento.py:57-78`.
-
-**3. Emparelhamento.** Cardinalidade e soma conservam todas as linhas. Porém, `[2,10] → [10]` apresenta uma apagada e uma mudada, embora o valor 10 tenha sobrevivido intacto. É consequência do emparelhamento ordenado contratado. Inclusão e exclusão simultâneas na mesma chave podem aparecer como mudança. Os testes cobrem somente a exclusão do maior valor. `recalcular_fechamento.py:94-104,162-182`, `test_o208_contador_do_recalculo.py:276-285`. [nao verificado]
-
-A ordenação comporta os números finitos, booleanos, nulos e detalhes JSON. `NaN` impediria uma ordem total dos valores numéricos. Garantia de finitude no gravado e ocorrência em produção [nao verificado]. `models.py:331-385`.
-
-**4. Falhas.**
-
-- Antes do apply, tanto a leitura mensal quanto a diária impedem o escritor, o JSON e a tabela subsequente. A exceção interrompe o laço. `recalcular_fechamento.py:200-218`, `aplicar_janela_he_total.py:144-149`.
-- Depois do apply, a escrita permanece, o erro sai no stderr, o JSON recebe `dias_depois=null`, a tabela mensal sai, aparece o aviso diário e o laço continua, sujeito ao bloqueio acima. `recalcular_fechamento.py:218-268`.
-- Código numérico efetivo de saída do CLI [nao verificado].
-
-**5. Escritores, leitores e significados.**
-
-- **Mensal:** recálculo e porta de restauração escrevem as rubricas canônicas. Horas e banco em horas, grade em minutos, dias, turnos, semanas e inconsistências em contagens. Leem folha, relatórios, inteligência e a fotografia. `aplicar_09_corte_b.py:71-78`, `fechamento.py:1423-1452,1723-1784`, `relatorios/views.py:102-117`, `inteligencia/views.py:119-124`.
-- **Diário:** `lavrar` escreve identidade, dia publicado pelo motor, versão, rubricas, furo e detalhe. `retratar_exportada` especializa os minutos e ajustes; `apurar_furo_da_exportada` atualiza o furo. A grade fornece minutos por data da célula; DSR e banco pertencem ao ajuste mensal. Leem calendário, espelho, cartão, API, exportação e gestão HE. `dia_pago.py:113-119,301-382,537-616,748-750`, `calendario.py:26-27`, `espelho.py:464-466`, `cartao_pela_celula.py:133-135`, `api/views.py:1430`, `porta_export.py:398`, `gestao_he.py:256`.
-- **JSON e saída:** a porta escreve escopo, processados e fotografias. O serviço conta colaboradores processados; os testes consomem esse contador e os rótulos. Há uso humano para reversão. `fechamento.py:1573`, `recalcular_fechamento.py:235-239`, `test_feriado_guarda_c11n.py:213`, `test_guarda_10_b.py:94-111`, `PENDENTES_RONALD.json:2726`. [nao verificado]
-
-Nenhum novo juiz de domínio identificado. `recalcular_fechamento.py:80-104,143-191`.
-
-**6. Compatibilidade.** Sem repetição e com leituras bem-sucedidas, a comparação estática indica a mesma saída linha a linha. DRY retorna antes do escritor e da gravação do JSON. `x_1_delta_volta2.patch`, `recalcular_fechamento.py:147-191,205-211`, `test_o208_contador_do_recalculo.py:310-325`.
-
-**7. Mordida.** O placar fornecido registra 52 testes verdes, RED com quatro falhas/erros esperados e dez mutantes mortos. A sobrescrita do JSON escapa inclusive do novo teste encadeado. Patches efetivos dos mutantes e execução independente [nao verificado]. `test_o208_contador_do_recalculo.py:376-410`, `x_3_placar.txt:1-17`. [nao verificado]
-
-**8. Regressão.** A perda da primeira fotografia no cenário de falha posterior encadeada é o bloqueio desta volta. `recalcular_fechamento.py:224-239`.
-
-**Fila — ESMERIL**
-
-1. Semântica do emparelhamento de ajustes repetidos e leitores que escolhem somente o primeiro ajuste. O dado fornecido registra 5.613 grupos e zero repetidos. `recalcular_fechamento.py:162-173`, `dia_pago.py:575-576`, `x_6_contagem_producao.md:3`.
-2. Falha de gravação do JSON permite sucesso. `recalcular_fechamento.py:241-244`.
-3. Acesso e retenção das fotografias individualizadas [nao verificado]. `recalcular_fechamento.py:235-239`.
-4. Tratamento de valores desconhecidos e não finitos na fotografia. O mensal converte `None` em zero, embora o escritor use `None` para ausência de resposta. `recalcular_fechamento.py:72-75`, `fechamento.py:1370-1378`.
-
-_6914 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6915 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
