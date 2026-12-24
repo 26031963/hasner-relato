@@ -1,7 +1,228 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **24/12/2026 00:13** · publicado em **24/12/2026 00:13** (UTC-3)
+> Ultima resposta processada: **24/12/2026 00:15** · publicado em **24/12/2026 00:14** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 24/12 00:15 · sessao d95455fcdceb · - · - · origem=Ronald (tmux)
+
+RESUMO: achado | proximo: Code rodar test_ruff_zero na BASE e na cópia | onde: app/ponto/tests/test_resolver_f1a_grade.py:162
+
+A sintaxe passou no `ast.parse`, `git diff --check` passou e `find app -name __pycache__` retornou vazio. O diff tem uma remoção e uma adição. `app/ponto/tests/test_resolver_f1a_grade.py:162`
+
+**Mutante** — retirar o comentário `# noqa: B023` da linha 162. O RED esperado é `ContratoEsmerilTest.test_ruff_zero` acusar B023 nessa linha. RED na BASE, verde na cópia e resultado do cálculo [nao verificado]. `app/core/tests/test_contract_esmeril.py:22`
+
+LEI-AKITA: origem=app/ponto/tests/test_resolver_f1a_grade.py:162, testemunha=app/ponto/tests/test_resolver_f1a_grade.py:165-168, RED=app/core/tests/test_contract_esmeril.py:22, quem-mais-le=Ruff em app/core/tests/test_contract_esmeril.py:23, juizes novos=0, padrao=Identity Map (app/docs/GLOSSARIO.md:31)
+
+```diff
+diff --git a/app/ponto/tests/test_resolver_f1a_grade.py b/app/ponto/tests/test_resolver_f1a_grade.py
+index 0d3cb524f..b24ffc960 100644
+--- a/app/ponto/tests/test_resolver_f1a_grade.py
++++ b/app/ponto/tests/test_resolver_f1a_grade.py
+@@ -159,7 +159,7 @@ class FotoFolgasGradeTest(TestCase):
+                     def observar(*args, **kwargs):
+                         resultado = fatos(*args, **kwargs)
+                         if 'celulas_geradoras' in kwargs and kwargs.get('diagnosticar'):
+-                            respostas.append(resultado[dia]['era_dia_previsto'])
++                            respostas.append(resultado[dia]['era_dia_previsto'])  # noqa: B023 -- closure consumida na MESMA iteracao, late-binding inofensivo
+                         return resultado
+ 
+                     with patch.object(precedencia, 'fatos_do_periodo', side_effect=observar):
+```
+
+## 24/12 00:14 · sessao 81a09b48bcd9 · IA-LEITURAS-LENTAS · construtor · origem=Code
+
+RESUMO: achado | proximo: Code roda os RED na BASE, a suíte e os mutantes na cópia, depois opus verifica | onde: app/chamados/tests/test_fila_por_causa.py:305
+
+Volta 1 entregue na cópia. O [r.md](/tmp/tmp.qQIhsFLCOj/r.md) registra os casos e os sete patches. `r.md:1`
+
+### Diff resumido
+
+- `particionar()` carrega a célula junto, entrega a fila ao mesmo juiz de dias e elege as disputas em uma chamada em lote. A falha dessa chamada sobe. Cada disputa eleita é julgada uma vez por PK, com as mesmas instâncias de pergunta na tranca e no juiz. `_gaveta_de()` usa os resultados prontos e percorre a fila na ordem original. `app/chamados/services/fila_por_causa.py:139` `app/chamados/services/fila_por_causa.py:175` `app/chamados/services/fila_por_causa.py:222`
+- `toques()` usa os dias da partição e consulta o juiz quando o mapa falta. As três âncoras do registro foram conferidas literalmente. `app/chamados/services/fila_por_causa.py:242` `app/chamados/services/fila_por_causa.py:318` `app/chamados/services/fila_por_causa.py:365` `app/core/juizes.py:500` `app/core/juizes.py:806`
+- O contador carrega `colaborador_id` e a data da célula. A rota `fila-idade` omite `sem_dia_do_fato` por padrão e inclui o contador inteiro com `?sem_dia=1`. O padrão Python inclui o contador. `app/chamados/services/juizes_do_dia.py:92` `app/chamados/services/fila.py:88` `app/chamados/services/fila.py:134` `app/api/views_mensageria.py:686`
+
+### RED esperado
+
+| Caso | Asserção que deve falhar na BASE |
+|---|---|
+| R-1 | Igualdade do número de consultas entre um e seis chamados, com colaboradores e células distintos e a mesma competência. `app/chamados/tests/test_fila_por_causa.py:305` |
+| R-2 | Uma única chamada ao juiz pelo PK da disputa. Container e destino devem entrar em `respondido_a_decidir`. `app/chamados/tests/test_fila_por_causa.py:326` |
+| R-3 | Zero consultas em `toques(p=particao)`. O chamado sem âncora obriga o caminho antigo a consultar o banco. `app/chamados/tests/test_fila_por_causa.py:340` |
+| R-4 | Igualdade do número de consultas entre uma e seis células. O total sem dia esperado é zero e os universos esperados são um e seis. `app/chamados/tests/test_e0_juizes_contador.py:153` |
+| R-5 | Ausência de chamada ao contador na requisição padrão. O teste também exige a chave ausente no padrão e os quatro campos do contador com `sem_dia=1`. `app/api/tests/test_api_mensageria_fila.py:92` |
+
+Os controles cobrem competência trancada, disputa fechada, precedência do container, cortes distintos por empresa, suporte, batida fora do posto, fila vazia e os demais campos de idade. `app/chamados/tests/test_fila_por_causa.py:353` `app/chamados/tests/test_fila_por_causa.py:366` `app/chamados/tests/test_fila_por_causa.py:376` `app/chamados/tests/test_fila_por_causa.py:390` `app/chamados/tests/test_fila_por_causa.py:402` `app/api/tests/test_api_mensageria_fila.py:109`
+
+### Leitores e verificação
+
+- O assistente lê seis campos de idade. Os testes F9 também chamam a função Python. Causa e toques alimentam a API, a navbar, a pauta semanal e o placar do Code. `mensageria/nucleo/ferramentas.py:1166` `mensageria/nucleo/ferramentas.py:1181` `app/chamados/tests/test_f9_contador_bate_com_a_lista.py:187` `app/api/views_mensageria.py:1612` `app/core/management/commands/lavrar_badge_navbar.py:63` `app/escala/services/fase_12x36.py:268` `bin/placar_code.sh:218`
+- O comando `fila_por_causa` lê o quadro, `validar_classe_a` lê a gaveta de respostas e `pre_fechamento` lê os bloqueios. A escrita da navbar passa por `PlacarNavbar.objects.update_or_create`. `app/chamados/management/commands/fila_por_causa.py:13` `app/chamados/management/commands/validar_classe_a.py:60` `app/folha/management/commands/pre_fechamento.py:46` `app/core/management/commands/lavrar_badge_navbar.py:91`
+- `ast.parse` passou nos sete arquivos, `git diff --check` passou, os sete patches passaram individualmente em `git apply --check` e `find app -name __pycache__` saiu vazio. `r.md:29` [nao verificado]
+- Django e banco não foram executados nesta sessão. RED na BASE, suíte na cópia, morte dos mutantes e equivalência na sombra seguem [nao verificado]. O anexo registra 36.490 consultas e 124,97 s na leitura anterior e 57 consultas e 39,25 s no protótipo, para 5.664 chamados com gavetas, ordem e dias iguais. O desempenho desta volta segue [nao verificado]. `x_2_medida_prototipo.txt:30-33` [nao verificado]
+
+LEI-AKITA | origem=alimentação em lote | autoridade=juízes existentes | prova=RED-CERTO nos leitores reais | padrao=single source of truth. `CLAUDE.md:11` `CLAUDE.md:29` `CLAUDE.md:39` `app/docs/LEIS.md:146` `app/docs/PLANO-PADROES.md:55`
+
+### Mutantes
+
+**M1** remove a célula da carga da partição. R-1 deve acusar a consulta por chamado. `app/chamados/tests/test_fila_por_causa.py:305`
+
+```diff
+diff --git a/app/chamados/services/fila_por_causa.py b/app/chamados/services/fila_por_causa.py
+--- a/app/chamados/services/fila_por_causa.py
++++ b/app/chamados/services/fila_por_causa.py
+@@ -174,7 +174,7 @@
+     # Sem `colaborador__posto`/`__praca` no select_related (JUIZ-VARREDURA-1 volta 5, L-111): o lugar do feriado
+     # deixou de ler o posto do cadastro na volta 4 e nenhum leitor desta funcao le posto ou praca do colaborador.
+     fila = list((qs_na_fila() if base is None else base)
+-                .select_related('colaborador', 'celula'))
++                .select_related('colaborador'))
+     dias = dias_do_fato(fila)
+ 
+     dd = [d for d in dias.values() if d]
+```
+
+**M2** volta a julgar por chamado. R-2 deve acusar duas chamadas ao juiz para o PK compartilhado. `app/chamados/tests/test_fila_por_causa.py:326`
+
+```diff
+diff --git a/app/chamados/services/fila_por_causa.py b/app/chamados/services/fila_por_causa.py
+--- a/app/chamados/services/fila_por_causa.py
++++ b/app/chamados/services/fila_por_causa.py
+@@ -148,8 +148,8 @@
+     prefetch_related_objects(list(disputas.values()), 'colaborador__empresa', 'perguntas__decisoes')
+     perguntas = {pk: list(disputa.perguntas.all()) for pk, disputa in disputas.items()}
+     with tranca_da_consulta([p for grupo in perguntas.values() for p in grupo]):
+-        return {pk for pk, disputa in disputas.items()
+-                if disputa.respostas_sem_veredito(perguntas=perguntas[pk])}
++        return {pk for pk in (eleita.pk for eleita in eleicao.values())
++                if disputas[pk].respostas_sem_veredito(perguntas=perguntas[pk])}
+ 
+ 
+ def particionar(base=None):
+```
+
+**M3** elege só pelo container. R-2 deve acusar a falta do destino em `respondido_a_decidir`. `app/chamados/tests/test_fila_por_causa.py:326`
+
+```diff
+diff --git a/app/chamados/services/fila_por_causa.py b/app/chamados/services/fila_por_causa.py
+--- a/app/chamados/services/fila_por_causa.py
++++ b/app/chamados/services/fila_por_causa.py
+@@ -219,7 +219,7 @@
+                                         data__gte=ini).only('colaborador_id', 'data'):
+         previstos[cel.colaborador_id].add(cel.data)
+ 
+-    disputas = disputas_do_chamado_em_lote([ch.pk for ch in fila])
++    disputas = disputas_do_chamado_em_lote([ch.pk for ch in fila], perguntas=())
+     a_decidir = _disputas_com_resposta_a_decidir(disputas)
+     gavetas = {k: [] for k, _r, _d, _a in GAVETAS}
+     for ch in fila:
+```
+
+**M4** pergunta ao juiz fora de `tranca_da_consulta`. R-1 deve acusar as consultas de tranca dos colaboradores distintos. `app/chamados/tests/test_fila_por_causa.py:305` `app/chamados/juizes.py:1106`
+
+```diff
+diff --git a/app/chamados/services/fila_por_causa.py b/app/chamados/services/fila_por_causa.py
+--- a/app/chamados/services/fila_por_causa.py
++++ b/app/chamados/services/fila_por_causa.py
+@@ -139,17 +139,14 @@
+ def _disputas_com_resposta_a_decidir(eleicao):
+     from django.db.models import prefetch_related_objects
+ 
+-    from chamados.juizes import tranca_da_consulta
+-
+     # Container e destino podem eleger instancias diferentes do mesmo fio.
+     disputas = {disputa.pk: disputa for disputa in eleicao.values()}
+     if not disputas:
+         return set()
+     prefetch_related_objects(list(disputas.values()), 'colaborador__empresa', 'perguntas__decisoes')
+     perguntas = {pk: list(disputa.perguntas.all()) for pk, disputa in disputas.items()}
+-    with tranca_da_consulta([p for grupo in perguntas.values() for p in grupo]):
+-        return {pk for pk, disputa in disputas.items()
+-                if disputa.respostas_sem_veredito(perguntas=perguntas[pk])}
++    return {pk for pk, disputa in disputas.items()
++            if disputa.respostas_sem_veredito(perguntas=perguntas[pk])}
+ 
+ 
+ def particionar(base=None):
+```
+
+**M5** faz `toques()` recalcular os dias. R-3 deve acusar a nova consulta. `app/chamados/tests/test_fila_por_causa.py:340`
+
+```diff
+diff --git a/app/chamados/services/fila_por_causa.py b/app/chamados/services/fila_por_causa.py
+--- a/app/chamados/services/fila_por_causa.py
++++ b/app/chamados/services/fila_por_causa.py
+@@ -329,10 +329,8 @@
+     # um pareamento por colaborador sobre a fila inteira -- fazer duas vezes na
+     # mesma requisicao derrubou o worker da mensageria por timeout em 11/09.
+     p = p if p is not None else particionar(base)
+-    dias = p.get('dias')
+-    if dias is None:
+-        from chamados.juizes import dias_do_fato
+-        dias = dias_do_fato([c for chs in p['gavetas'].values() for c in chs])
++    from chamados.juizes import dias_do_fato
++    dias = dias_do_fato([c for chs in p['gavetas'].values() for c in chs])
+     fora, total, solicitacoes = [], 0, 0
+     for chave, rotulo, dono, acao in GAVETAS:
+         chs = p['gavetas'][chave]
+```
+
+**M6** calcula o contador em toda chamada da rota. R-5 deve acusar a execução sem pedido. `app/api/tests/test_api_mensageria_fila.py:92`
+
+```diff
+diff --git a/app/api/views_mensageria.py b/app/api/views_mensageria.py
+--- a/app/api/views_mensageria.py
++++ b/app/api/views_mensageria.py
+@@ -683,7 +683,7 @@
+     if not _token_ok(request):
+         return JsonResponse({'erro': 'nao autorizado'}, status=403)
+     from chamados.services import fila
+-    return JsonResponse(fila.idade_e_vazao(com_sem_dia=(request.GET.get('sem_dia') == '1')))
++    return JsonResponse(fila.idade_e_vazao(com_sem_dia=True))
+ 
+ 
+ @require_GET
+```
+
+**M7** remove a célula da carga do contador. R-4 deve acusar uma consulta de célula por chamado. `app/chamados/tests/test_e0_juizes_contador.py:153`
+
+```diff
+diff --git a/app/chamados/services/juizes_do_dia.py b/app/chamados/services/juizes_do_dia.py
+--- a/app/chamados/services/juizes_do_dia.py
++++ b/app/chamados/services/juizes_do_dia.py
+@@ -90,8 +90,7 @@
+     from chamados.models import ChamadoColaborador
+ 
+     qs = ChamadoColaborador.objects.filter(status_local__in=VIVOS)
+-    vivos = list(qs.select_related('celula').only(
+-        'id', 'colaborador_id', 'celula__data', 'contexto_json', 'modulo_origem'))
++    vivos = list(qs.only('id', 'colaborador_id', 'celula_id', 'contexto_json', 'modulo_origem'))
+     dias = dias_do_fato(vivos)
+     sem = [c for c in vivos if dias.get(c.pk) is None]
+     por_modulo = Counter(c.modulo_origem or '(sem modulo)' for c in sem)
+```
+
+## 24/12 00:13 · sessao d0ff37f40c4e · PIRAMIDE-DOS-JUIZES · leitura · origem=Code
+
+RESUMO: achado | falta teto escrito para a P3 | proximo: registrar o Laço e decidir o destino da fatia antes de abrir construtor | onde: CLAUDE.md:277
+
+**Mesma classe?** **x₃ × x₆: sim, em B1.** “O leitor do mapa produz ambas as referências” e “o selo do mapa publicado perde inscrições vivas” são divergências entre a projeção e o registro efetivo. B2–B4 tratam de identidade do corte, crescimento da base e colisão de nome simples. O falso juiz vindo do passivo foi curado. O Laço também dispara pelo mesmo arquivo e pela contagem de 3 para 4. `app/docs/RELATO.md:3504` `app/core/mapa/contrato.py:158` `bin/tests/test_mapa_juizes.sh:21` `bin/tests/test_juiz_novo_tem_corte.sh:31` `CLAUDE.md:216`
+
+**x₁: não.** Antes, “perguntas de juiz composto […] na camada 1”. Agora, “declarações sem leitura alcançável”. Nas quatro leituras de instância citadas, antes faltavam arestas reais e agora elas estão declaradas. **x₂: sim.** “Quatro arestas reais escapam da guarda e a incerteza se cala” reaparece como “composição 2→2 ausente e sem incerteza” e “leitor real […] indistinguível de homônimo”. Os quatro sítios anteriores foram curados. `app/docs/RELATO.md:3501` `app/docs/RELATO.md:3503` `app/core/tests/test_piramide_dos_juizes.py:112` `app/core/management/commands/gerar_diagrama.py:914` `app/ferias/services.py:330`
+
+**Origem e portão.** Para cada achado de x₁ e x₂, a origem exata frente à main é [nao verificado]. O x₄ traz o resumo do diff, sem o corpo anterior do censo nem das declarações. Os sete achados abaixo bloqueiam pela frase “a entrega obrigatória ou o PRONTO da fatia não cumpridos”. A guarda da P3 precisa conferir as composições e os leitores que o código efetivamente usa. `CLAUDE.md:166` `app/docs/ADR/0004-piramide-dos-juizes-camada-aberta.md:34` `app/core/tests/test_piramide_dos_juizes.py:51` `app/core/tests/test_piramide_dos_juizes.py:78`
+
+| Achado | Veredito e recorte da correção |
+|---|---|
+| x₁.1–5 | **Bloqueiam.** Corrigir as 11 declarações sem leitura: regeneração → vínculo e virada, abertura → virada e ata, C19 → Flip, C19 → F6, totais, tolerância e dia encerrado, e duas conversas → tranca. Conferir os argumentos fixos que fazem o censo aceitar esses pares. `app/core/juizes.py:1917` `app/core/juizes.py:1777` `app/core/juizes.py:1865` `app/core/juizes.py:1877` `app/core/juizes.py:1821` `app/core/juizes.py:1977` `app/core/management/commands/gerar_diagrama.py:938` |
+| x₂.1 | **Bloqueia.** Reconhecer a leitura de competência na reabertura e conferir o caminho do status pelo lote. A volta K6→K9 plantada em memória vai ao saldo. `app/chamados/models.py:1021` `app/chamados/models.py:1145` `app/ponto/status_dia.py:219` `app/core/management/commands/gerar_diagrama.py:914` `app/folha/export.py:670` |
+| x₂.2 | **Bloqueia.** Distinguir o `.clean()` da pré-validação de férias dos homônimos e conferir que o selo acusa a perda do leitor real. `app/ferias/services.py:330` `app/colaboradores/models.py:927` `app/core/management/commands/gerar_diagrama.py:914` `app/core/tests/test_piramide_dos_juizes.py:78` |
+| x₃.B1–B4 | **Saldo.** B1 **(ii)**, o selo do mapa é idêntico na main segundo x₄. B2 **(ii)**, o `grep` da main já busca pelo nome sem arquivo e por trecho. B3 **(ii)**, a main já subtrai a base corrente do registro. B4 **(iii)**, a condição de unicidade do nome simples é nova e a colisão depende de inscrição futura. Aplica-se “reprodução só em memória […] segue o destino do saldo”. O gerador usa o registro vivo, as 91 autoridades constam do mapa e os casos B2–B4 exigem alteração nos arquivos versionados. `bin/tests/test_mapa_juizes.sh:21` `bin/gerar_mapa_juizes.py:40` `bin/tests/test_juiz_novo_tem_corte.sh:47` `CLAUDE.md:169` |
+
+**Impacto e saída.** Nenhum juiz real passa sem corte por B2–B4. Conferi 56 autoridades na base, incluindo as duas históricas, e corte válido para cada uma das 35 restantes. Colabs, dias e minutos de folha por competência **[nao verificado]**. Nenhum caso fornecido cabe em lista ao DP, porta do admin, validação de cadastro ou bateria do motor. Cabe aviso técnico para o saldo de x₃. A cobertura semântica dos demais pares de x₁ fica [nao verificado]. `bin/tests/juizes_antes_da_trava.txt:39` `bin/tests/test_juiz_novo_tem_corte.sh:51` `app/docs/CORTES.md:530` `app/docs/CORTES.md:550` `CLAUDE.md:250` `CLAUDE.md:270`
+
+**Comboio.** PISTA-PESO e REGISTRO-LIMPO podem pousar separadas, com certificação própria [nao verificado]. O selo da PISTA cruza `pista.sh`, `pista_roda.sh` e `suite.sh`. REGISTRO cruza `gerar_backlog.py` com `core/juizes.py` pelo `PENDENTES` e o selo de prompts com `PROMPTS.md` e `BACKLOG.md`. O bloqueio comum é da bateria de host da junção. `bin/tests/test_pista_admissao.sh:177` `bin/tests/test_pista_admissao.sh:847` `bin/gerar_backlog.py:76` `bin/tests/test_prompt_virou_item.sh:17` `bin/suite_impacto_host.sh:20`
+
+**Destino.** O contrato fornecido não traz teto para a P3. O item (5) exige teto para abrir. O (6) manda rever as obras vivas **de produto** na colheita ou na próxima vaga e registrar teto e destino. A PIRÂMIDE está na raia Instrumento e o texto deixa em aberto o destino desta fatia já aberta sem teto. **B**, com teto escrito, custa uma volta nos sete achados acima e nova certificação. **D** encerra a junção com os achados registrados no RELATO e no BACKLOG. Poupa a volta e deixa a P4 fechada até haver guarda e medida. `CLAUDE.md:219` `CLAUDE.md:277` `app/docs/CORTES.md:894` `app/docs/CORTES.md:970`
 
 ## 24/12 00:13 · sessao e23903c049d2 · O121 · verificador · origem=Code
 
@@ -1998,154 +2219,4 @@ Conferido o caminho de cálculo em `app/ponto/motor_calculo_v2.py:2734-2827`, a 
 
 A identificação histórica dos 42 pares só é possível por pessoa, data e minuto. A identidade exata por PK está [nao verificado]. As âncoras e os trechos de integração foram enviados ao agente principal.
 
-## 23/12 22:55 · sessao 0106e7ce171f · - · - · origem=Ronald (tmux)
-
-- J01–J02: `app/chamados/services/disputa_emissao.py:810-812`. Medir o efeito na resposta de `motivo_fora_da_fabrica`, chamada em `:881`.
-- J03: `app/escala/utils.py:1994`. Comparar a grade retornada em `:2265`.
-- J04: `app/ponto/calculador/nucleo.py:220`. Comparar os campos do oráculo pela porta `app/ponto/management/commands/e6_oraculo.py:155-163`.
-- J05: `app/ponto/janelas.py:100-111`. A guarda considera também a competência civil quando recebe o dia julgado.
-- J20: `app/ponto/propositor.py:364`. O veto efetivo ocorre em `app/chamados/reconciliador.py:95-116`.
-- J21: `app/ponto/services/fechamento.py:255`. A segunda ocorrência, em `:257`, está classificada como P pela catraca atual, `app/ponto/tests/test_contract_no_batida_date.py:334-335`.
-- J22–J23: `app/ponto/services/fechamento.py:1048,1094`.
-
-A medição histórica dos vetos está [nao verificado]. A tabela materializada é reconstruída em `app/ponto/nucleo.py:44-68`. O relatório por ocorrência deve distinguir divergência sem efeito, resposta ausente e efeito conjunto de múltiplas ocorrências.
-
-Nenhuma sonda foi executada. Nenhum arquivo foi alterado.
-
-## 23/12 22:54 · sessao 39bf933d0616 · - · - · origem=Ronald (tmux)
-
-J06–J19 permanecem nas mesmas linhas da medida de 22/12 em `app/ponto/motor_calculo_v2.py`:635,743,744,1060,1470,1556,2441,2481,2506,2586,2588,2598,2798,2826.
-
-A herança mantém a atribuição em 2826, condicionada pelas guardas de cobertura do partido e virada de vínculo em 2764–2825. Os 42 históricos correspondem a `CASOS[:9] + CASOS[13:27] + CASOS[33:52]` do x_4, conforme a separação do x_5.
-
-Enviei ao leitor principal as âncoras AST, a seleção dos 42 pares, a resolução de identidade dos períodos e a captura das rubricas reais via `dia_pago.lavrar`, interrompida em memória antes das operações de escrita de `app/ponto/services/dia_pago.py:380–383`.
-
-Nenhuma sonda foi executada. Tempo de execução [nao verificado].
-
-## 23/12 22:51 · sessao 0739001f93b6 · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
-
-RESUMO: verde | proximo: medir pela funcao real, em memoria | onde: app/docs/CORTES.md:1221
-
-**Nenhuma divergência bloqueante encontrada.** O aval contém autorização expressa para a medida e preserva a exigência de `!` para construir no motor. (`x_1_aval.txt:1`; `CLAUDE.md:123`)
-
-As referências `x_1` a `x_5` usam a numeração dos anexos fornecidos na mensagem.
-
-## 1. Alcance do aval
-
-O aval libera a tabela, a simulação em memória, a classificação pela regra e o parecer. O trecho decisivo é **“aqui o minuto sai em memoria, sem gravar, em copia descartavel fora da arvore viva”**. (`x_1_aval.txt:1-8`)
-
-A medida do motor recebendo os turnos prontos do juiz fica dentro desse alcance, inclusive diante da zona inviolável do motor. A autorização termina na experimentação em memória. (`CLAUDE.md:123,195-196`; `x_1_aval.txt:1,6`)
-
-Continuam proibidos:
-
-- Construtor, juiz novo, alteração da catraca e reabertura das causas D, F, H e B. (`x_1_aval.txt:9`)
-- Alteração do gravado de qualquer competência, uso da sombra durante o ensaio e disputa de recursos com as baterias nomeadas. (`x_1_aval.txt:9`)
-- Construção no motor sem novo aval de Ronald. **“Este texto nao da ! para o motor e nao abre construtor.”** (`x_1_aval.txt:1`)
-
-A viabilidade técnica de executar toda a medida sem escrita persistente ainda é [nao verificado].
-
-## 2. Emenda e os três lugares retirados
-
-A emenda é precisa. O corte anterior dizia **“o minuto que muda so sai do DIFF de cada construcao”**. A exceção autoriza obter esse minuto em memória para esta medida específica. (`app/docs/CORTES.md:1221`; `x_1_aval.txt:1`)
-
-Os três lugares continuam com os donos estabelecidos pela V3.
-
-| Lugar | Dono da obra | Classe atual |
-|---|---|---|
-| Herança | VAO-DA-JORNADA-JUIZ | J — catraca:309 |
-| Propositor | Bateria do v3 | J — catraca:313 |
-| Oráculo | APOSENTA-ORACULO | J — catraca:254 |
-
-A V3 determina literalmente **“Ficam J na catraca, com o nome de cada um”**. O novo aval determina **“aqui so se medem e nao trocam de dono”**. (`app/docs/CORTES.md:1232`; `x_1_aval.txt:1`)
-
-O reconciliador efetivamente consome o propositor e veta quando todos os turnos abertos consultados apresentam completude posicional. (`app/chamados/reconciliador.py:113-116`)
-
-## 3. Quem mede e quem lê
-
-- **Codex:** censo, ancoragem e sonda pela função real, conferência do aval e verificação de volta. (`CLAUDE.md:327-329`; `app/docs/CORTES.md:1113,1221`)
-- **Opus verificador:** leitura dos laudos, classificação pela lei viva, interpretação dos resultados e parecer. O corte explicita **“so a leitura que nao alimenta portao”**. (`app/docs/CORTES.md:1114`)
-- **Opus final:** agente distinto, quando houver construção sujeita à certificação. (`app/docs/CORTES.md:1115`; `app/docs/LEIS.md:149`)
-
-A divisão vale até 26/12 às 18:58. (`app/docs/CORTES.md:1112,1116`)
-
-## 4. Referência e os 23 lugares
-
-As duas funções existem na cópia.
-
-- `turnos_do_colab` — **“Julga o histórico e apresenta os turnos cujo dia está em [ini, fim].”** (`app/ponto/turnos.py:1864-1884`)
-- `dia_das_batidas` — **“AUTORIDADE do DIA DE CADA BATIDA”**, com resposta por PK. (`app/ponto/turnos.py:3041-3068`)
-
-Ambas consultam `_carregar_dias_das_batidas`. Já `turnos_de_batidas` utiliza a receita de pareamento para batidas previamente carregadas. Portanto, a comparação separada solicitada pelo aval tem fundamento no código. (`app/ponto/turnos.py:1880,3065,1526-1543`)
-
-O motivo do aval também confere:
-
-- O motor alimenta `parear_turnos` com seus parâmetros `AUT_*`. (`app/ponto/motor_calculo_v2.py:559-563`)
-- Consulta separadamente os turnos e o mapa de dias. (`app/ponto/motor_calculo_v2.py:2736-2743`)
-- O mapa conserva batidas gravadas como entrada. (`app/ponto/motor_calculo_v2.py:993-1004`)
-- `periodos_de_turnos` devolve o par `(e_ts, s_ts)` sem o dia no par. (`app/ponto/adaptador_motor.py:79-82`)
-
-### Conferência da catraca
-
-Os 23 lugares de x_4 correspondem ao registro J da cópia, incluindo os cinco ordinais de `e.date()`. A chave do registro contém arquivo, função, expressão e ordinal. (`app/ponto/tests/test_contract_no_batida_date.py:387-406`)
-
-Na tabela abaixo, **catraca** significa `app/ponto/tests/test_contract_no_batida_date.py`. Os caminhos da última coluna são relativos a `app/`.
-
-| Nº x_4 | Expressão | Catraca | Código atual |
-|---|---|---|---|
-| 1 | Data da entrada | 173 | chamados/services/disputa_emissao.py:810 |
-| 2 | Data da saída | 174 | chamados/services/disputa_emissao.py:811 |
-| 3 | `locs[_k][0].date()` | 238 | escala/utils.py:1994 |
-| 4 | `tu[0].date()` | 254 | ponto/calculador/nucleo.py:220 |
-| 5 | Data de `timestamp` | 257 | ponto/janelas.py:100 |
-| 6 | `localizar(b.timestamp).date()` | 298 | ponto/motor_calculo_v2.py:635 |
-| 7 | `localizar(e).date()` | 299 | ponto/motor_calculo_v2.py:743 |
-| 8 | `localizar(k).date()` | 300 | ponto/motor_calculo_v2.py:744 |
-| 9 | `_ent.date()` | 301 | ponto/motor_calculo_v2.py:1060 |
-| 10 | `quando.date()` | 302 | ponto/motor_calculo_v2.py:1470 |
-| 11 | `quando.date()` | 303 | ponto/motor_calculo_v2.py:1556 |
-| 12–16 | `e.date()`, ordinais 1–5 | 304 | ponto/motor_calculo_v2.py:2441,2481,2506,2586,2588 |
-| 17 | `localizar(entrada).date()` | 305 | ponto/motor_calculo_v2.py:2598 |
-| 18 | `entrada_local.date()` | 306 | ponto/motor_calculo_v2.py:2798 |
-| 19 | `data_jornada = _prev_dj` | 309 | ponto/motor_calculo_v2.py:2826 |
-| 20 | `_tzp.localdate(b.timestamp)` | 313 | ponto/propositor.py:364 |
-| 21 | `_data_local(b.timestamp)` | 334 | ponto/services/fechamento.py:255 |
-| 22 | Data civil da batida | 338 | ponto/services/fechamento.py:1048 |
-| 23 | Data civil do período órfão | 339 | ponto/services/fechamento.py:1094 |
-
-### Deslocamentos e sentidos que a sonda deve respeitar
-
-- As antigas referências `:2663` e `:2691` do MOTOR-14-VOLTA correspondem hoje a `:2798` e `:2826`. (`app/docs/CORTES.md:980`; `app/ponto/motor_calculo_v2.py:2798,2826`)
-- A expressão da sobra aparece também em outra função, na linha 843. O lugar registrado é o da linha 1994. (`app/escala/utils.py:843,1409,1994`)
-- A segunda ocorrência de `entrada_local.date()` e a segunda de `_data_local(b.timestamp)` são P na catraca atual. (`app/ponto/tests/test_contract_no_batida_date.py:307,335`)
-- A herança atual contém condições de cobertura e de virada antes de aplicar `_prev_dj`. (`app/ponto/motor_calculo_v2.py:2800-2826`)
-- A guarda `competencia_fechada` considera também a competência civil quando recebe o dia do turno. Seu efeito precisa ser medido pela resposta completa da função. (`app/ponto/janelas.py:100-113`)
-
-A atribuição exata de cada alteração aos três pousos citados é [nao verificado]. A cópia disponível permite conferir o estado final, sem o histórico Git desses commits. [nao verificado]
-
-## 5. Compatibilidade com os cortes e a lei viva
-
-**A medida é compatível com as regras localizadas.**
-
-- **L-085:** “A JORNADA PERTENCE AO DIA DE INICIO”. (`app/docs/LEIS.md:119`)
-- **L-099:** “Divergencia tem DONO (ESTRUTURA / CADASTRO / BATIDA)”. (`app/docs/LEIS.md:124`)
-- **L-110:** a resposta correta vem da regra aplicada ao cadastro e às batidas, escrita antes da leitura do resultado do código. (`app/docs/LEIS.md:138`)
-- A sonda deve chamar a **“FUNCAO REAL (interceptando a escrita)”**. (`.claude/skills/cura-e-selos/SKILL.md:18`)
-- F e H continuam encerradas, e B fechada sem abrir. (`app/docs/CORTES.md:440,1484`; `x_5_causas_f_h_b.txt:1-3`)
-
-Quanto ao dado pessoal, a regra é explícita: **“Dado pessoal: nao exportar.”** (`CLAUDE.md:159`)
-
-A leitura por Codex tem via autorizada pelo envelope de sonda, com raspagem anterior à entrega. (`.claude/skills/codex-e-agentes/SKILL.md:16-20`; `bin/codex_pergunta.sh:21-26`)
-
-A saída solicitada por `colNNN`, sem nome nem CPF, é compatível com essa via. (`x_1_aval.txt:4,10`)
-
-As perguntas sem resposta ficam no parecer por determinação expressa deste aval. Continua vigente a moratória de criação de lei. (`x_1_aval.txt:5`; `app/docs/LEIS.md:140`)
-
-## Fila de conferência
-
-1. Autenticidade do hash da cópia e diferenças individuais dos três pousos — [nao verificado].
-2. Atualidade das medidas anteriores, os 31 indecidíveis, controle positivo, pessoas sem apuração e resultados das quatro competências — [nao verificado].
-3. Disponibilidade da sombra e dos recursos no instante da execução — [nao verificado].
-
-**Parecer sobre o aval: verde.** A medida pode prosseguir dentro dos limites expressos. A hipótese de zerar os 23 lugares permanece [nao verificado]. [nao verificado]
-
-_6929 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6932 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
