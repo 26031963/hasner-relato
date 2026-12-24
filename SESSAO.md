@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 24/12/2026 09:51:20.** Transcript: `bbd2896f-e3f5-42d8-a718-d53a008429c2.jsonl` (1.0 MB). Acoes na janela: **21**.
+**Medido em 24/12/2026 09:56:25.** Transcript: `bbd2896f-e3f5-42d8-a718-d53a008429c2.jsonl` (1.0 MB). Acoes na janela: **23**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 09:53:41 | Bash | Wait for the next result of any live work | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
+| 09:53:39 | Bash |  | `date +%H:%M:%S; grep -v 'Permission denied' /tmp/claude-1001/-home-ronald-saas-hasner/af21eb55-7084-4f5a-bb42-4c260fe26c41/tasks/bhovi050t.output \| tail -5; echo "== juiz"; python3 bin/rc_sem_colher.py; echo "rc=$?"; for d in logs/V3-BATERIA-DE-CASOS-PELA-REGRA/{host_l2b,pouso_l2} logs/LIMPEZA-3-ORIGEM-1212-2010/{host_j1,pouso_j1}; do echo "$d: $(cat $d/r.rc 2>/dev/null \|\| echo correndo)"; done ...` |
 | 09:48:54 | Bash |  | `echo "== espera antiga"; tail -c 600 /tmp/claude-1001/-home-ronald-saas-hasner/af21eb55-7084-4f5a-bb42-4c260fe26c41/tasks/bi8d24sza.output; sed -i '1s/ \| arquivo=.*$//' app/docs/RELATO.md; head -1 app/docs/RELATO.md; python3 -c " import sys; sys.path.insert(0,'bin'); import hook_stop_fila1 as h; print(h._esperando_com_prova(memoriza=False)[:2])"; echo "== juiz"; python3 bin/rc_sem_colher.py; echo ...` |
 | 09:48:48 | Bash |  | `grep -n 'def _prova_arquivo' bin/hook_stop_fila1.py && sed -n "$(grep -n 'def _prova_arquivo' bin/hook_stop_fila1.py \| cut -d: -f1),+48p" bin/hook_stop_fila1.py \| cut -c1-190; stat -c '%y %s' logs/V3-BATERIA-DE-CASOS-PELA-REGRA/host_l2b/carga.txt; date +%H:%M:%S` |
 | 09:48:44 | Bash |  | `python3 - <<'E' import os p='app/docs/RELATO.md'; t=open(p,encoding='utf-8').read(); m=os.stat(p).st_mode D='/home/ronald/saas-hasner/logs/V3-BATERIA-DE-CASOS-PELA-REGRA/host_l2b' n=f'ESPERANDO: {D}/lanca.sh \| pid=4027657 \| arquivo={D}/carga.txt\n' q=p+'.tmp_segue'; open(q,'w',encoding='utf-8').write(n+t); os.chmod(q,m); os.replace(q,p) E head -2 app/docs/RELATO.md \| cut -c1-220; python3 -c " i ...` |
