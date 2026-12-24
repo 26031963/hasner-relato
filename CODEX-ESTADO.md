@@ -1,7 +1,17 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 22:51** · publicado em **23/12/2026 22:52** (UTC-3)
+> Ultima resposta processada: **23/12/2026 22:54** · publicado em **23/12/2026 22:54** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 22:54 · sessao 39bf933d0616 · - · - · origem=Ronald (tmux)
+
+J06–J19 permanecem nas mesmas linhas da medida de 22/12 em `app/ponto/motor_calculo_v2.py`:635,743,744,1060,1470,1556,2441,2481,2506,2586,2588,2598,2798,2826.
+
+A herança mantém a atribuição em 2826, condicionada pelas guardas de cobertura do partido e virada de vínculo em 2764–2825. Os 42 históricos correspondem a `CASOS[:9] + CASOS[13:27] + CASOS[33:52]` do x_4, conforme a separação do x_5.
+
+Enviei ao leitor principal as âncoras AST, a seleção dos 42 pares, a resolução de identidade dos períodos e a captura das rubricas reais via `dia_pago.lavrar`, interrompida em memória antes das operações de escrita de `app/ponto/services/dia_pago.py:380–383`.
+
+Nenhuma sonda foi executada. Tempo de execução [nao verificado].
 
 ## 23/12 22:51 · sessao 0739001f93b6 · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
 
@@ -1144,45 +1154,4 @@ RESUMO: verde | 0 repetidos | proximo: encerrar sonda | onde: app/ponto/models.p
 
 **3. Alcance:** zero repetidos no universo lido. A cobertura integral da tabela, os ajustes ausentes, duplicidades de dias datados, correção dos valores e duplicidades históricas ou transitórias permanecem [nao verificado].
 
-## 23/12 18:43 · sessao e9553f0f6cc5 · ESMERIL-DA-FABRICA · leitura · origem=Code
-
-RESUMO: achado | nao abre | proximo: aplicar a saida existente e apurar os rc sem causa | onde: CLAUDE.md:270-283
-
-**1. Já faz?**
-
-| Item de x_1 | Entrega hoje |
-|---|---|
-| Jaula e insumos MUNDO | **Entrega.** Namespace, montagem somente leitura, conferência e coleta Docker externa. `bin/suite_impacto_host.sh:235-237,393-456` |
-| Montagem | **Em parte.** Caches descartáveis, staticfiles externo somente leitura. `bin/arvore_do_push.sh:50-81` |
-| Fotografia e cópia | **Em parte.** Archive por SHA e revalidação da candidata. Ruff ainda monta a WT gravável e usa `latest`. `bin/arvore_do_push.sh:94-99`; `bin/suite.sh:144-172`; `bin/volta_intermediaria.sh:61-64` |
-| Seleção e precedência | **Entrega.** Escopo de host, seleção conservadora e precedência do vermelho. `bin/suite_impacto.py:199-217,289-324`; `bin/volta_intermediaria.sh:88-103` |
-| Trava | **Em parte.** Reserva do banco compartilhado, com descritor herdado pelos filhos. `bin/trava_teste.sh:265-338` |
-| Pista por peso | **Entrega.** Admissão por núcleos, cópia e banco próprios por job. `bin/pista.sh:146-186`; `bin/pista_roda.sh:53-116` |
-| Identidade e recuperação integral da tentativa | **Não entrega.** Há marcador de fim local. A garantia de recuperação integral permanece [nao verificado]. `bin/volta_intermediaria.sh:105-110` |
-
-**2. Quanto afeta?**
-
-Contagem de `x_4_voltas_7dias.txt:1–fim`:
-
-- **63 recibos rc71** sem causa específica. Outro rc71 declara cancelamento pela ordem viva.
-- **4 impedimentos por Docker ausente na jaula**, registrados como rc75. `x_4_voltas_7dias.txt:24-25,71-72`.
-- **4 rodadas divididas**, expressamente excluídas da contagem de voltas. Três atingiram o teto do censo (420 s), uma o de vagas Codex (300 s). Todas tiveram recibo verde posterior. [nao verificado]
-- **7 rc9** de lançador sem veredito. Causa [nao verificado].
-
-Quantidade de tentativas únicas, minutos de ambiente, interferência e redução frente aos 341 minutos [nao verificado].
-
-**3. Cabe em saída existente?**
-
-Sim. Docker já é tratado pela coleta externa. Os timeouts têm diagnóstico próprio e a execução exclusiva da VM voltou a vigorar. `bin/suite_impacto_host.sh:16-67,393-448`; `app/docs/CORTES.md:433,1411-1420`.
-
-Há um ajuste localizado possível na estimativa de fila de `bin/suite.sh:501-547`, que ainda conta vagas de dois jobs, embora a pista informe peso em `bin/pista.sh:309-315`. Sua relação com os rc71 observados [nao verificado].
-
-**4. Depende de obra viva?**
-
-Cancelamento coordenado, retomada com nova identidade, recuperação após morte do supervisor e medição por tentativa dependiam do registro e do orquestrador. `x_1_contrato.md`, §2.3 e §2.6; `app/docs/CORTES.md:830-851`. O registro apresentou verde falso nas interrupções. `x_2_medida_registro.txt:3,5,7`.
-
-**5. Apetite**
-
-**Zero voltas de construção nova.** O saldo comprovado cabe nas portas existentes. O benefício de outra fatia de isolamento [nao verificado]. `CLAUDE.md:270-283`.
-
-_6910 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6911 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
