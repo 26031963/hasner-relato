@@ -1,7 +1,493 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **24/12/2026 00:02** · publicado em **24/12/2026 00:02** (UTC-3)
+> Ultima resposta processada: **24/12/2026 00:04** · publicado em **24/12/2026 00:04** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 24/12 00:04 · sessao 0f7d541c461c · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
+
+RESUMO: achado | a foto de produção e a duração das passadas estão [nao verificado] | proximo: rodar a sonda em cópia autorizada | onde: app/ponto/motor_calculo_v2.py:2827
+
+Sonda não executada. A parte dos 59 casos observa o motor pela porta de fechamento em memória e usa `turnos_do_colab` e `dia_das_batidas` como referência. A parte do propositor usa as linhas abertas materializadas das empresas 1 a 4 na foto e mede o veto pela chamada real do reconciliador. `app/ponto/services/fechamento.py:678`, `app/ponto/services/fechamento.py:1007`, `app/ponto/turnos.py:1864`, `app/ponto/turnos.py:3041`, `app/chamados/reconciliador.py:84`
+
+```python
+# Entrada por stdin, a partir de app/, com DJANGO_SETTINGS_MODULE da cópia:
+# python -B - --schema ESQUEMA_DA_COPIA
+# A sonda usa PostgreSQL, conforme app/config/settings/saas.py:84.
+import argparse
+import datetime as dt
+import functools
+import logging
+import multiprocessing as mp
+import re
+import signal
+import sys
+import time
+from collections import Counter, defaultdict
+from contextlib import contextmanager
+from unittest.mock import patch
+from zoneinfo import ZoneInfo
+
+sys.dont_write_bytecode = True
+
+from django.conf import settings
+from django.db import connection, connections, transaction
+from django.utils import timezone
+
+UM_DIA = dt.timedelta(days=1)
+LOTE = 16
+NUCLEOS = 4
+SEGUNDOS_POR_PESSOA = 8 * 60
+CONTROLE = (922, "2026-12-16", "07:09", "23:39")
+FONTE_MOTOR = "app/ponto/motor_calculo_v2.py:2798"
+FONTE_JUIZ = "app/ponto/turnos.py:3041"
+FONTE_POS = "app/ponto/propositor.py:341"
+FONTE_VETO = "app/chamados/reconciliador.py:114"
+
+# x_4_casos_m14_mede.py.txt:8. Dia civil, minuto local, dia usado no anexo,
+# dia do cabeçalho do anexo e minutos do anexo, na ordem das 59 linhas.
+DADO = """
+439  2026-10-11 02:22 2026-10-10 2026-10-11 81
+439  2026-10-11 07:28 2026-10-10 2026-10-11 0
+516  2026-09-23 07:04 2026-09-22 2026-09-23 0
+788  2026-09-26 03:54 2026-09-25 2026-09-26 59
+788  2026-09-26 06:00 2026-09-25 2026-09-26 0
+820  2026-10-06 00:11 2026-10-05 2026-10-06 0
+879  2026-10-17 08:00 2026-10-16 2026-10-17 0
+922  2026-09-27 12:09 2026-09-26 2026-09-27 0
+949  2026-10-17 01:32 2026-10-16 2026-10-17 0
+277  2026-10-03 06:56 2026-10-02 - 0
+277  2026-10-19 06:56 2026-10-18 - 0
+354  2026-09-24 07:01 2026-09-24 2026-09-23 475
+354  2026-09-25 07:01 2026-09-25 2026-09-24 476
+81   2026-11-12 00:05 2026-11-11 2026-11-12 0
+130  2026-10-30 07:06 2026-10-29 2026-10-30 0
+174  2026-11-15 05:30 2026-11-14 2026-11-15 62
+219  2026-11-14 07:03 2026-11-13 2026-11-14 1
+220  2026-11-11 06:00 2026-11-10 2026-11-11 0
+250  2026-11-07 08:00 2026-11-06 2026-11-07 0
+515  2026-10-28 07:10 2026-10-27 2026-10-28 0
+820  2026-10-29 00:43 2026-10-28 2026-10-29 0
+820  2026-11-04 00:32 2026-11-03 2026-11-04 0
+922  2026-10-26 07:00 2026-10-25 2026-10-26 970
+922  2026-10-27 03:35 2026-10-25 2026-10-27 65
+922  2026-10-28 07:02 2026-10-27 2026-10-28 964
+922  2026-10-29 04:07 2026-10-27 2026-10-29 174
+1011 2026-11-04 06:09 2026-11-03 2026-11-04 0
+37   2026-11-15 02:00 2026-11-15 2026-11-14 0
+200  2026-10-30 02:00 2026-10-30 2026-10-29 0
+727  2026-11-11 01:00 2026-11-11 2026-11-10 0
+841  2026-11-16 03:53 2026-11-16 2026-11-15 0
+999  2026-11-10 07:56 2026-11-10 2026-11-09 479
+999  2026-11-11 07:51 2026-11-11 2026-11-10 467
+220  2026-12-20 07:00 2026-12-19 2026-12-20 913
+250  2026-12-19 08:00 2026-12-18 2026-12-19 0
+382  2026-12-18 00:58 2026-12-17 2026-12-18 239
+382  2026-12-19 01:27 2026-12-18 2026-12-19 215
+382  2026-12-20 03:01 2026-12-19 2026-12-20 119
+474  2026-12-18 01:00 2026-12-17 2026-12-18 239
+474  2026-12-19 01:00 2026-12-18 2026-12-19 240
+474  2026-12-20 01:00 2026-12-19 2026-12-20 0
+474  2026-12-21 01:00 2026-12-20 2026-12-21 0
+627  2026-12-18 07:06 2026-12-17 2026-12-18 653
+865  2026-12-14 05:24 2026-12-13 2026-12-14 0
+922  2026-12-11 05:51 2026-12-10 2026-12-11 0
+922  2026-12-16 07:09 2026-12-15 2026-12-16 990
+922  2026-12-19 06:16 2026-12-18 2026-12-19 187
+1052 2026-12-10 06:11 2026-12-09 2026-12-10 0
+1052 2026-12-13 11:00 2026-12-12 2026-12-13 0
+1069 2026-12-09 01:05 2026-12-08 2026-12-09 292
+1102 2026-12-19 01:00 2026-12-18 2026-12-19 354
+1103 2026-12-21 00:22 2026-12-20 2026-12-21 0
+37   2026-12-15 02:00 2026-12-15 2026-12-14 0
+272  2026-12-04 00:42 2026-12-04 2026-12-03 0
+515  2026-12-07 01:51 2026-12-07 2026-12-06 0
+852  2026-12-16 01:00 2026-12-16 2026-12-15 0
+857  2026-12-06 00:59 2026-12-06 2026-12-05 0
+992  2026-12-18 00:00 2026-12-18 2026-12-17 0
+1105 2026-12-18 02:00 2026-12-18 2026-12-17 0
+"""
+CASOS = defaultdict(list)
+for ordem, linha in enumerate(DADO.strip().splitlines(), 1):
+    cid, dia, hora, usado, cabecalho, minutos = linha.split()
+    CASOS[int(cid)].append((ordem, dia, hora, usado, cabecalho, int(minutos)))
+
+MUDO = {*range(10, 14), *range(28, 34), *range(53, 60)}
+
+
+def col(cid):
+    return f"col{cid:03d}"
+
+
+def local(ts):
+    return timezone.localtime(ts) if timezone.is_aware(ts) else ts
+
+
+def instante(ts):
+    return local(ts).isoformat() if ts is not None else "-"
+
+
+def minuto(ts):
+    return local(ts).strftime("%Y-%m-%d %H:%M")
+
+
+def lista_datas(dias):
+    return ",".join(sorted(str(d) for d in set(dias) if d is not None)) or "-"
+
+
+def membros(t):
+    return {b.pk for b in (*t.batidas, t.entrada, t.saida) if b is not None}
+
+
+def linha_turno(prefixo, t):
+    ent = instante(t.entrada.timestamp) if t.entrada else "-"
+    sai = instante(t.saida.timestamp) if t.saida else "-"
+    return f"{prefixo} dia={t.data_turno} entrada={ent} saida={sai} aberto={int(t.aberto)}"
+
+
+def cabecalho_caso(cid, caso):
+    ordem, dia, hora, usado, cabecalho, minutos = caso
+    lugar = "MUDO" if ordem in MUDO else "HERANCA"
+    return (
+        f"CASO {ordem:02d} {col(cid)} {dia} {hora} lugar={lugar} "
+        f"dia_anexo={usado} juiz_cabecalho_anexo={cabecalho} min_anexo={minutos} "
+        "fonte=x_4_casos_m14_mede.py.txt:8"
+    )
+
+
+@contextmanager
+def foto_em_leitura(schema, snapshot=None):
+    if hasattr(connection, "set_schema"):
+        connection.set_schema(schema)
+    elif schema != "public":
+        raise RuntimeError("backend sem seleção de esquema")
+    with transaction.atomic():
+        with connection.cursor() as cursor:
+            cursor.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
+            if snapshot is not None:
+                if not re.fullmatch(r"[0-9A-Fa-f]+-[0-9A-Fa-f]+-[0-9]+", snapshot):
+                    raise ValueError("snapshot inválido")
+                cursor.execute(f"SET TRANSACTION SNAPSHOT '{snapshot}'")
+            cursor.execute("SET LOCAL statement_timeout = '90s'")
+        try:
+            yield
+        finally:
+            transaction.set_rollback(True)
+
+
+def contagens():
+    from escala.models import CelulaDia
+    from ponto.models import Batida, FechamentoMensal
+
+    return {
+        "batida": Batida.objects.count(),
+        "celula": CelulaDia.objects.count(),
+        "fechamento": FechamentoMensal.objects.count(),
+    }
+
+
+def observar_motor(c, fim, foto):
+    from ponto.motor_calculo_v2 import MotorBase
+    from ponto.services.fechamento import recalcular_fechamento_mes
+
+    funcao = MotorBase.calcular_mes
+    # Pontos de observação da cópia, sem executar novamente nenhum predicado.
+    esperadas = {
+        2791: "self._turnos_juiz_calc = _turnos_juiz or []",
+        2799: "_na_virada = False",
+        2827: "_prev_dj = data_jornada",
+        2877: "periodo = self.calcular_periodo(",
+    }
+    import inspect
+
+    fonte, primeira = inspect.getsourcelines(funcao)
+    if any(fonte[n - primeira].strip() != texto for n, texto in esperadas.items()):
+        raise RuntimeError("âncoras do motor mudaram")
+
+    pares, turnos = [], []
+    fatias = 0
+
+    def rastrear(frame, evento, valor):
+        nonlocal fatias
+        if evento != "call" or frame.f_code is not funcao.__code__:
+            return None
+        if frame.f_locals.get("colaborador_id") != c.pk:
+            return None
+        fatias += 1
+        base = registro = None
+
+        def linha(f, evento, valor):
+            nonlocal base, registro
+            if evento != "line" or f.f_lineno not in esperadas:
+                return linha
+            v = f.f_locals
+            if f.f_lineno == 2791:
+                turnos.extend(v["_turnos_juiz"] or ())
+            elif f.f_lineno == 2799:
+                base = v["data_jornada"]
+            elif f.f_lineno == 2827:
+                entrada, saida = v["_par"]
+                registro = [entrada, saida, base, v["data_jornada"], False]
+                pares.append(registro)
+            elif f.f_lineno == 2877:
+                registro[4] = True
+            return linha
+
+        return linha
+
+    anterior = sys.gettrace()
+    sys.settrace(rastrear)
+    try:
+        recalcular_fechamento_mes(
+            fim.month, fim.year, colaborador_ids=[c.pk],
+            somente_leitura=True, calcular_devido=True,
+            propagar_falha=True, agora=foto,
+        )
+    finally:
+        sys.settrace(anterior)
+    return pares, turnos, fatias
+
+
+def contar_dias(tabela, rotulo, totais):
+    for respostas in tabela.values():
+        totais[f"{rotulo}_vistos"] += 1
+        if any(ref is None for _, ref in respostas):
+            totais[f"{rotulo}_sem_referencia"] += 1
+        elif len(respostas) != 1:
+            totais[f"{rotulo}_ambiguos"] += 1
+        else:
+            usado, ref = next(iter(respostas))
+            totais[f"{rotulo}_comparaveis"] += 1
+            totais[f"{rotulo}_discordam"] += int(usado != ref)
+
+
+def apurar_casos(c, foto):
+    from ponto.janelas import janela_atual
+    from ponto.turnos import batidas_apuraveis, dia_das_batidas, turnos_do_colab
+
+    linhas, faltam = [], []
+    pares, secundarios = defaultdict(set), defaultdict(set)
+    saida_motor, carga = {}, {}
+    totais = Counter()
+    controle = False
+    for caso in CASOS[c.pk]:
+        ordem, iso, hora, usado, _, _ = caso
+        d = dt.date.fromisoformat(iso)
+        ini, fim = d - 2 * UM_DIA, d + UM_DIA
+        if d not in carga:
+            lo = timezone.make_aware(dt.datetime.combine(ini, dt.time.min))
+            hi = timezone.make_aware(dt.datetime.combine(fim + UM_DIA, dt.time.min))
+            bs = list(batidas_apuraveis(c, lo).filter(timestamp__lt=hi)
+                      .order_by("timestamp", "pk"))
+            carga[d] = (bs, turnos_do_colab(c, ini, fim), dia_das_batidas(c, ini, fim))
+        bs, juiz, dias = carga[d]
+        alvo = [b for b in bs if minuto(b.timestamp) == f"{iso} {hora}"]
+        alvo_pks = {b.pk for b in alvo}
+        por_instante = defaultdict(list)
+        for b in alvo:
+            por_instante[b.timestamp].append(b)
+
+        bloco = [cabecalho_caso(c.pk, caso)]
+        bloco.append(f"  JANELA {ini}..{fim} fonte={FONTE_JUIZ}")
+        for b in bs:
+            tipo = b.tipo if b.tipo in {"E", "S", "D"} else "outro"
+            reclamantes = lista_datas(t.data_turno for t in juiz if b.pk in membros(t))
+            bloco.append(
+                f"  B {instante(b.timestamp)} tipo={tipo} "
+                f"alvo={int(b.pk in alvo_pks)} dia_juiz={dias.get(b.pk, '-')} "
+                f"dias_turno_reclamante={reclamantes}"
+            )
+        bloco.extend(linha_turno("  T_JUIZ", t) for t in juiz)
+
+        janelas = {janela_atual(a, c.empresa) for a in (d, dt.date.fromisoformat(usado))}
+        achou_par = achou_fatia = False
+        for _, fim_comp in sorted(janelas):
+            if fim_comp not in saida_motor:
+                saida_motor[fim_comp] = observar_motor(c, fim_comp, foto)
+            pp, tt, fatias = saida_motor[fim_comp]
+            achou_fatia |= bool(fatias)
+            for en, sa, base, efetivo, apurado in pp:
+                candidatas = por_instante.get(en, ())
+                if not candidatas:
+                    continue
+                achou_par = True
+                ref = dias.get(candidatas[0].pk) if len(candidatas) == 1 else None
+                lugar = base if ordem in MUDO else efetivo
+                bloco.append(
+                    f"  PAR_MOTOR entrada={instante(en)} saida={instante(sa)} "
+                    f"fim_comp={fim_comp} dia_lugar={lugar} dia_antes_heranca={base} "
+                    f"dia_efetivo={efetivo} entrou_na_fatia={int(apurado)} "
+                    f"dia_juiz_entrada={ref or '-'} fonte={FONTE_MOTOR}"
+                )
+                if apurado:
+                    pares[en, sa].add((efetivo, ref))
+            for t in tt:
+                pks = membros(t)
+                if not alvo_pks.intersection(pks):
+                    continue
+                entrada = t.entrada.pk if t.entrada else None
+                saida = t.saida.pk if t.saida else None
+                ref = dias.get(entrada)
+                secundarios[entrada, saida, frozenset(pks)].add((t.data_turno, ref))
+                bloco.append(
+                    linha_turno("  T_TURNOS_DE_BATIDAS", t)
+                    + f" fim_comp={fim_comp} dia_juiz_entrada={ref or '-'} "
+                    "fonte=app/ponto/motor_calculo_v2.py:976"
+                )
+        if not achou_par:
+            bloco.append(f"  SEM_PAR_MOTOR_NA_MARCA fonte={FONTE_MOTOR}")
+        if not alvo or not achou_fatia or any(b.pk not in dias for b in alvo):
+            faltam.append(iso)
+            bloco.append("  SEM_APURACAO motivo=marca_fatia_ou_dia_de_referencia_ausente")
+        else:
+            totais["casos_apurados"] += 1
+
+        if (c.pk, iso, hora) == CONTROLE[:3]:
+            controle = any(
+                t.data_turno == d and t.entrada and t.saida and not t.aberto
+                and t.entrada.pk in alvo_pks and dias.get(t.entrada.pk) == d
+                and minuto(t.saida.timestamp) == f"{iso} {CONTROLE[3]}"
+                for t in juiz
+            )
+        linhas.append((ordem, bloco))
+
+    contar_dias(pares, "pares_motor", totais)
+    contar_dias(secundarios, "turnos_de_batidas", totais)
+    return linhas, totais, faltam, controle
+
+
+def abertos_materializados(hoje):
+    from ponto.models import TurnoMaterializado
+
+    # Censo das linhas de entrada sem saída que podem integrar as janelas
+    # até a foto. O veto é perguntado em app/chamados/reconciliador.py:84.
+    return TurnoMaterializado.objects.filter(
+        colaborador__empresa_id__in=(1, 2, 3, 4),
+        data_turno__lte=hoje, entrada__isnull=False, saida__isnull=True,
+    )
+
+
+def apurar_propositor(c, foto, esperado):
+    from chamados import reconciliador as rec
+    from chamados.catalogo import premissa
+    from chamados.models import ChamadoColaborador
+    from escala.alimentacao import celulas_do_periodo
+    from escala.servico_jornada import escala_vigente
+    from ponto import propositor
+    from ponto.juiz_batida import periodos_do_dia
+    from ponto.turnos import batidas_apuraveis, dias_encerrados, turnos_do_colab
+
+    hoje = timezone.localdate(foto)
+    mat = list(abertos_materializados(hoje).filter(colaborador=c)
+               .select_related("entrada").order_by("data_turno", "entrada__timestamp", "pk"))
+    if len(mat) != esperado:
+        raise RuntimeError("universo do núcleo divergente")
+    dias_mat = {t.data_turno for t in mat}
+    janelas = {hoje} | dias_mat | {d + UM_DIA for d in dias_mat if d < hoje}
+    turnos = turnos_do_colab(c, None, None, ate=foto)
+    por_entrada, por_dia = defaultdict(list), defaultdict(list)
+    for t in turnos:
+        por_dia[t.data_turno].append(t)
+        if t.entrada is not None:
+            por_entrada[t.entrada.pk].append(t)
+
+    celulas = celulas_do_periodo([c.pk], min(dias_mat), max(dias_mat))
+    por_minuto = defaultdict(list)
+    for b in batidas_apuraveis(c, fim=foto):
+        por_minuto[minuto(b.timestamp)].append(b)
+
+    @functools.cache
+    def saida_da_ata(dia, entrada_pk):
+        celula = celulas.get((c.pk, dia))
+        if celula is None:
+            return None
+        ec = escala_vigente(c, dia)
+        ata = periodos_do_dia(celula, ec.tipo_escala if ec else None)
+        if ata["entrada"] is None or ata["saida"] is None or ata["em_aberto"]:
+            return None
+        ee = por_minuto[minuto(ata["entrada"])]
+        ss = por_minuto[minuto(ata["saida"])]
+        if len(ee) == len(ss) == 1 and ee[0].pk == entrada_pk and ss[0].timestamp > ee[0].timestamp:
+            return ss[0].timestamp
+        return None
+
+    @functools.cache
+    def encerrado(dia):
+        return dias_encerrados(c, dia, dia, agora=foto, turnos=por_dia[dia])[dia]
+
+    posicional_real = propositor.dia_posicional_completo
+
+    @functools.cache
+    def completo(dia):
+        return posicional_real(c, dia)
+
+    def posicional_lido(colab, dia):
+        if colab.pk != c.pk:
+            return posicional_real(colab, dia)
+        return completo(dia)
+
+    chamados = [
+        ch for ch in ChamadoColaborador.objects.filter(colaborador=c, status_local__in=rec.VIVOS)
+        if premissa.fato_da_classe(ch.modulo_origem, ch.subcategoria) == premissa.FATO_TURNO_ABERTO
+    ]
+    with patch.object(propositor, "dia_posicional_completo", posicional_lido):
+        com = {dia: {t.pk for t in rec.turnos_abertos_de(c, dia)} for dia in janelas}
+        prem_com = {ch.pk: rec._veredito_premissa(ch) for ch in chamados}
+    with patch.object(propositor, "dia_posicional_completo", return_value=False):
+        sem = {dia: {t.pk for t in rec.turnos_abertos_de(c, dia)} for dia in janelas}
+        prem_sem = {ch.pk: rec._veredito_premissa(ch) for ch in chamados}
+    if set().union(*sem.values()) != {t.pk for t in mat}:
+        raise RuntimeError("universo do reconciliador divergente")
+
+    totais = Counter(abertos_apurados=len(mat))
+    linhas = []
+    for t in mat:
+        d = t.data_turno
+        candidatos = por_entrada[t.entrada_id]
+        fechados = {
+            (j.data_turno, j.saida.pk, j.saida.timestamp)
+            for j in candidatos if not j.aberto and j.saida is not None
+        }
+        juiz_sozinho = len(fechados) == 1 and not any(j.aberto for j in candidatos)
+        mesmo_dia = juiz_sozinho and next(iter(fechados))[0] == d and encerrado(d)
+        saida_ata = saida_da_ata(d, t.entrada_id)
+        saida_com_evidencia = bool(fechados) or saida_ata is not None
+        pos = completo(d)
+        vetos = {dia for dia in janelas if t.pk in sem[dia] - com[dia]}
+        retido = {dia for dia in janelas if t.pk in com[dia]}
+        medidas = {
+            "propositor_completo": pos,
+            "propositor_completo_e_mesmo_dia_encerrado_no_juiz": pos and mesmo_dia,
+            "escapa_propositor_com_saida": not pos and saida_com_evidencia,
+            "juiz_sozinho": juiz_sozinho,
+            "juiz_sozinho_entre_escapes": not pos and juiz_sozinho,
+            "veto_em_alguma_janela": bool(vetos),
+            "veto_na_janela_de_hoje": hoje in vetos,
+            "resta_aberto_na_janela_de_hoje": hoje in retido,
+            "resta_aberto_hoje_com_saida": hoje in retido and saida_com_evidencia,
+        }
+        totais.update({chave: int(v) for chave, v in medidas.items()})
+        campos = " ".join(f"{chave}={int(v)}" for chave, v in medidas.items())
+        saidas = ",".join(sorted(f"{dia}/{instante(ts)}" for dia, _, ts in fechados)) or "-"
+        linhas.append(
+            f"ABERTO {col(c.pk)} dia={d} entrada={instante(t.entrada.timestamp)} "
+            f"saidas_juiz={saidas} saida_ata={instante(saida_ata)} "
+            f"veto_janelas={lista_datas(vetos)} retido_janelas={lista_datas(retido)} "
+            f"{campos} fontes={FONTE_POS},{FONTE_VETO},app/ponto/juiz_batida.py:351"
+        )
+
+    vetos_chamado = Counter()
+    for ch in chamados:
+        antes, depois = prem_sem[ch.pk], prem_com[ch.pk]
+        if antes is not None and depois is not None and antes.viva and not depois.viva:
+            dia = rec._dia_do_fato(ch, estruturado=ch.modulo_origem in premissa.MODULOS_FANTASMAS)
+            vetos_chamado[dia] += 1
+    totais["chamados_vivos_com_premissa_vetada"] = sum(vetos_chamado.values())
+    for dia, n in sorted(vetos_chamado.items(), key=lambda item: str(item[0])):
+        linhas.append(
+            f"VETO_PREMISSA {col(c.pk)} dia={dia or '-'} chamados={n} "
+  
+
+[truncado em 20000 de 28482 caracteres]
 
 ## 24/12 00:02 · sessao 3c3ca9ff0eef · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
 
@@ -1308,43 +1794,4 @@ O teste de consultas deve aumentar chamados mantendo as chaves empresa/competên
 
 Há pendências anteriores envolvendo predicados próprios em fila-por-causa, feriado, toques e competência do fechamento. Preservar as regras existentes e limitar a obra à alimentação dos juízes. `app/docs/BACKLOG.md:1138,3053-3054,3332`. A correção da fase histórica foi encerrada em 11/12. `app/docs/BACKLOG.md:1081`.
 
-## 23/12 21:36 · sessao 81a703a7a3ab · O121 · verificador · origem=Code
-
-RESUMO: vermelho | proximo: devolver a divergencia do gabarito à sessao | onde: app/docs/LEIS.md:73
-
-### 1. Alcance do aval
-
-O aval libera exclusivamente uma volta adicional para igualar as janelas de folgas das duas leituras. A frase literal é “so as duas leituras na mesma janela de folgas; se cair, encerra e nao reabre” (anexo x_1_aval.txt:1).
-
-O pedido cabe nesse escopo quanto à finalidade. O aval não autoriza mudar a regra de paridade, o motor ou outras funcionalidades (CLAUDE.md:31-32, anexo x_3_brief.md:41).
-
-### 2. Decisões J-1 a J-6
-
-- **J-1 a J-4:** compatíveis com a unificação da alimentação. O carregador existente declara “A JANELA E ARREDONDADA PARA MESES INTEIROS” (app/escala/alimentacao.py:86).
-- **J-5:** cabe no escopo literal preservar a avulsa, mas o resultado exigido para R-1 conflita com a L-022.
-- **J-6:** preserva o trabalho anterior, conforme o limite do aval (anexo x_3_brief.md:16).
-
-**Bloqueio:** a L-022 determina que “Dia fora da foto herda a paridade da folga mais proxima” (app/docs/LEIS.md:73). O código explicita “distancia IMPAR de um dia de folga = trabalho, distancia PAR = folga” e admite a referência em qualquer direção (app/escala/models.py:1493-1496).
-
-No caso fornecido, 30/11 está a dois dias de 02/12 e 09/12 está a sete. Pela regra, a folga mais próxima determina **folga**, enquanto R-1 exige **trabalho** (anexo x_3_brief.md:6,19; app/escala/models.py:1503-1514).
-
-O aval permite igualar janelas, mas não contém exceção à L-022 (anexo x_1_aval.txt:1).
-
-### 3. Teto e saída
-
-Ambos estão escritos literalmente no pedido: “1 volta extra, a ultima” e “Se cair, a obra encerra e nao reabre” (anexo x_3_brief.md:3). Atende ao requisito de apetite escrito (CLAUDE.md:277-280).
-
-### 4. Lei viva
-
-A construção em cópia é permitida pela L-126 (app/docs/LEIS.md:149) e pelo corte CODEX-SO-CONSTROI-V2-2212-0800 (app/docs/CORTES.md:1113).
-
-O impedimento é o gabarito obrigatório do pedido. A L-110 estabelece que “o codigo de hoje nao e gabarito do codigo novo” (app/docs/LEIS.md:138). A LEI-AKITA 13 exige escrever a resposta pela regra antes do código (CLAUDE.md:39-43). O cumprimento literal de J-5 e R-1 consolidaria a resposta divergente da L-022.
-
-### Fila e limites da conferência
-
-- A cópia examinada ainda apresenta a consulta direta `folgas_do_periodo([e.pk for e in rows], _ini_al, ref)` (app/escala/utils.py:1586). A implementação de `CargaDaJanela.folgas_foto` na BASE indicada pelo pedido está [nao verificado].
-- As linhas dos três chamadores indicados no pedido diferem das encontradas nesta cópia (app/escala/utils.py:1586; app/colaboradores/services/calendario.py:730,743).
-- Os números de produção e os 21.571 testes verdes constam do anexo x_2_pergunta.txt:1. Verificação independente [nao verificado]. [nao verificado]
-- Admissão operacional de um construtor neste instante [nao verificado].
-
-_6921 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6922 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
