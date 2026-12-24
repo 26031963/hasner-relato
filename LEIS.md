@@ -674,6 +674,7 @@ Estavam no indice como vigentes e alguma clausula nao tem efeito. Gerada do ESTA
 - `ESCALADA-OPUS-SUSPENSA-2412-0009` (resposta de 24/12, conduta com prazo ate 30/12 18:00: suspende a escalada ao opus depois de 3 voltas, da skill `cura-e-selos` item 5 (d); a obra vai ao LACO no Codex; a leitura do opus antes de abrir a causa A, do `DIA-POR-CAUSA-V3-2212-1300`, continua valendo; sem lei nova)
 - `O121-LINHA-DO-RUFF-2412-0010` (aval de 24/12, obra O121: reabre so para a linha do ruff no teste novo da lentidao do calendario; vermelho de calculo ou bloqueio encerra de vez; sem lei nova)
 - `PIRAMIDE-P3-ULTIMA-VOLTA-2412-0022` (aval de 24/12, obra PIRAMIDE-DOS-JUIZES: teto de 1 volta para a P3, com o ponto cego do leitor do codigo escrito como limite conhecido; vermelho ou bloqueio encerra e a P4 nao abre; sem lei nova)
+- `ESMERIL-REGISTRO-COM-PAI-2412-0115` (aval de 24/12, obra ESMERIL-DA-FABRICA: o registro de tentativas volta por uma volta, com um pai que espera todos os filhos e OOMPolicy=stop; a semana de uma porta sai do pouso e vira portao do orquestrador; verde falso novo ou tamanho passado encerra; sem lei nova)
 
 ## CORTES que viraram lei
 
