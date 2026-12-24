@@ -1,7 +1,28 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **24/12/2026 01:01** · publicado em **24/12/2026 01:03** (UTC-3)
+> Ultima resposta processada: **24/12/2026 01:05** · publicado em **24/12/2026 01:06** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 24/12 01:05 · sessao 286474e03216 · ESMERIL-DA-FABRICA · verificador · origem=Code
+
+RESUMO: vermelho | proximo: devolver ao chat a divergência sobre a linha do RELATO | onde: anexo:x_1_aval.txt:7
+
+**1. Moratória e encerramento.** A prova cabe no corte. O aval diz “Este aval nao reabre a construcao: diz se vale reabrir” e reserva a volta do registro à decisão do Ronald. A moratória veda “nenhum instrumento novo”, a L-008 autoriza “medir, provar na sombra” e a ENTRADA-DE-OBRA incide quando “obra nova abre”. Com o teto estourado, a PARADA 3 limita a decisão a “reduzir ao que cabe no teto ou encerrar”. O laudo manda “encerrar pelo teto do desenho avalizado”, e o aval relata “encerrar sem pouso”. O literal “sem pergunta” da colheita das 18:40 está [nao verificado]. `anexo:x_1_aval.txt:1,7`, `anexo:x_2_verif_reg4.txt:1,5`, `anexo:x_4_avais_citados.txt:44–48`, `app/docs/PROMPTS.md:1640`, `app/docs/LEIS.md:66`, `CLAUDE.md:231–234,255–259,277–283`
+
+**2. Ordem.** A dependência confere. O orquestrador vem “logo depois do registro do job” e é proibido “comecar antes do registro do job pousar”. A cópia põe ESMERIL no `TEMPO2` e O121 no `TEMPO3`. O complemento resolve a precedência deste passo: a conferência abre “JA no Codex, primeira da fila”, sem esperar O196 ou O121, que o complemento declara encerrada. A prova na VM continua condicionada a “conferencia verde e sem bateria de host rodando” e preserva a vez da K1. A posição atual de K1 e O196 na fila completa está [nao verificado]. `app/docs/CORTES.md:828–830`, `app/docs/BACKLOG.md:8–10`, `CLAUDE.md:212–215`, `anexo:x_1_aval.txt:1`, `anexo:x_5_complemento.txt:2`
+
+**3. Fatos.** A medida mostra `MainPID=0 TasksCurrent=1` antes de cada parada e `lanca_rc=0 estado=verde` em `parada`, `term` e `kill`, sempre com `success/exited/0`. O controle `sozinho` deu `timeout/exited/0`, vermelho. Os comandos efetivamente usados e o tempo decorrido até cada parada estão [nao verificado]. No aval, B3 aparece pelo comportamento, sem a sigla. B1 “Teto excedido”, B2 “Verde sem prova da identidade do escritor”, B4 “Campo com dois significados” e B5 “Pronto pendente” ficaram sem nome sob “OS OUTROS BLOQUEIOS do verif_reg4”. Isso fica na fila de redação. `anexo:x_3_medida_b3.txt:2–9`, `anexo:x_1_aval.txt:2,5`, `anexo:x_2_verif_reg4.txt:5,7,9,11,13` [nao verificado]
+
+**4. Omitidos.**
+
+- **ESMERIL-ANDA:** confere. O corte diz “segura-se so o pouso” e “a troca so com aval meu”. A prova fica dentro desses limites. `anexo:x_4_avais_citados.txt:2`, `anexo:x_1_aval.txt:1,10` [nao verificado]
+- **FATIA-B-CONSTROI-JA:** o motivo serve para esta prova, com uma precisão na fila. O corte permite abrir o construtor com “volta e verificador verdes, sem esperar a inteira, a leitura final nem o pouso” da a16c. “A fatia b nao abre sem o registro” descreve o efeito do encerramento da a16c, registrado às 11:53. `anexo:x_4_avais_citados.txt:30–35`, `anexo:x_1_aval.txt:10`, `app/docs/RELATO.md:1596`
+- **RUNNER-FECHA-CONTRATO:** confere para a sequência da versão antiga, “a16c, fatia b, orquestrador”. O requisito geral continua valendo: “o orquestrador so comeca com o registro do job no ar”. O RELATO confirma que a fatia a “ENCERRA sem pouso” às 11:53. `anexo:x_4_avais_citados.txt:14–19`, `app/docs/RELATO.md:1596`
+- **Fora de PROCUREI e OMITI:** faltaram o aval do registro novo, que fixa “o teto, os casos vermelhos e o pronto”, o aval da bateria, que exige os 11 casos “em todo pouso que tocar o registro”, e os cortes de fila e exclusividade da VM. A prova avulsa preserva esses limites e o complemento explicita sua vez. A alteração do selo às 19:51 e o efeito da extensão do arquivo estão [nao verificado]. `anexo:x_1_aval.txt:9–12`, `anexo:x_4_avais_citados.txt:44–48`, `app/docs/CORTES.md:1411`, `app/docs/PROMPTS.md:4199`, `anexo:x_5_complemento.txt:2`
+
+**5. Proibido e pronto.** O vermelho está na entrega. O texto diz “nenhum arquivo de bin/ ou de app/ muda” e exige “uma linha no topo do RELATO”. O leitor abre `app/docs/RELATO.md`. Gravar a linha viola a proibição literal. Pela PARADA 1, a linha informativa “ha regra” ou “nao ha regra” cabe no topo sem estacionar a obra. O estacionamento lê `PAREI:` com `!` ou `lei:`. A unidade transitória é compatível com “unidade ou timer permanente” proibidos, e o texto permite expressamente “ler e rodar em copia descartavel”. A disponibilidade da referência guardada está [nao verificado]. `anexo:x_1_aval.txt:1,6–7`, `CLAUDE.md:31–32,191–192`, `bin/hook_stop_fila1.py:33,1760–1776`
+
+**6. Casos.** Os dez cobrem a distinção pedida no cenário medido: dois fins naturais elegíveis a verde, três paradas depois da saída zero com filho vivo, três com o principal ainda vivo, um teto e uma saída diferente de zero. Fica na fila a corrida entre o fim natural do filho e a parada externa. A tabela de cinco execuções por caso e a existência do fato que os separa estão [nao verificado]. `anexo:x_1_aval.txt:3–4,7`, `anexo:x_3_medida_b3.txt:2–9` [nao verificado]
 
 ## 24/12 01:01 · sessao 894554ad8966 · RECONCILIAR-SEM-GATILHO · censo · origem=Code
 
@@ -2342,16 +2363,4 @@ RESUMO: achado | falta teto escrito para a P3 | proximo: registrar o Laço e dec
 
 **Destino.** O contrato fornecido não traz teto para a P3. O item (5) exige teto para abrir. O (6) manda rever as obras vivas **de produto** na colheita ou na próxima vaga e registrar teto e destino. A PIRÂMIDE está na raia Instrumento e o texto deixa em aberto o destino desta fatia já aberta sem teto. **B**, com teto escrito, custa uma volta nos sete achados acima e nova certificação. **D** encerra a junção com os achados registrados no RELATO e no BACKLOG. Poupa a volta e deixa a P4 fechada até haver guarda e medida. `CLAUDE.md:219` `CLAUDE.md:277` `app/docs/CORTES.md:894` `app/docs/CORTES.md:970`
 
-## 24/12 00:13 · sessao e23903c049d2 · O121 · verificador · origem=Code
-
-RESUMO: verde | proximo: acrescentar o comentário B023 só na linha 162 do guardado e rodar a volta | onde: app/ponto/tests/test_resolver_f1a_grade.py:162
-
-1. **Reabertura.** O “se cair, encerra e nao reabre” era a ordem anterior da O121. O novo aval do Ronald substitui esse trecho e autoriza uma única linha sobre `refs/guardado/o121-janela`. O escopo literal continua valendo, conforme a LEI-AKITA 9 e a L-004. A leitura não encontrou conflito com lei viva. `anexo:x_1_aval.txt:1` · `anexo:x_2_fatos.txt:60` · `CLAUDE.md:31–34` · `app/docs/LEIS.md:62`
-
-2. **Cabe em uma linha.** `observar` captura `respostas`, criada em cada iteração. `contexto_calendario` importa e chama `fatos_do_periodo` de forma síncrona enquanto o `patch.object` está ativo. Ao sair do `with`, o patch é desfeito e o teste confere `respostas == [False]` antes de avançar o laço. O risco de *late binding* apontado pelo B023 não se concretiza nesse caminho. Acrescentar `# noqa: B023 -- observar é consumida na mesma iteração` na linha 162 segue o precedente da casa e atende à LEI-AKITA 1 e ao “curar na origem, nao no toml”. `anexo:x_2_fatos.txt:15–26` · `app/colaboradores/services/calendario.py:735–744` · `app/ponto/motor_calculo_v2.py:3469–3478` · `app/core/tests/test_contract_esmeril.py:22–24` · `app/docs/LEIS.md:59`
-
-3. **Rito.** O teste em `ponto/` é mão única. A ordem está certa, com estes passos obrigatórios dentro dela: censo e prova de RED/mutantes, verificador Codex da volta com triagem da sessão, inteira verde da árvore candidata, Opus final independente e pouso da árvore certificada sob o B3, com `OBRA: O121`, linha `LEI-AKITA` no commit e merge seguido de deploy. O anexo registra o RED de `test_ruff_zero` e o recorte com `controle=OK vivos=0`. Censo, cobertura dos mutantes, verde após a mudança e portões de pouso estão **[nao verificado]**. O trecho da linha 162 vem do anexo, pois essa linha na cópia contém outro código. `CLAUDE.md:62–68` · `CLAUDE.md:162–178` · `app/docs/CORTES.md:1113–1118` · `.claude/skills/cura-e-selos/SKILL.md:38–54` · `.claude/skills/paradas-e-avais/SKILL.md:20–23` · `.claude/skills/raias-e-pouso/SKILL.md:41–48` · `anexo:x_2_fatos.txt:1–7` · `app/ponto/tests/test_resolver_f1a_grade.py:162`
-
-4. **Saída.** Vermelho de cálculo, bloqueio confirmado pela sessão ou reprovação do Opus final encerram a O121 sem outra volta. Se o Ruff continuar vermelho, a exigência de suíte verde impede o pouso, e o aval limita a cura à mesma linha. **Fila:** a frase não explicita espera de vaga (`rc 75`) nem falha de infraestrutura (`rc 71`). Esses casos seguem o rito da pista, com o pouso pendente até haver resultado válido. A fila independente segue. `anexo:x_1_aval.txt:1` · `CLAUDE.md:166–178` · `app/docs/CORTES.md:1240–1243` · `.claude/skills/suite-e-pistas/SKILL.md:15–24`
-
-_6948 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6949 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
