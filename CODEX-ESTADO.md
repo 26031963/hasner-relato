@@ -1,7 +1,115 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 23:06** · publicado em **23/12/2026 23:06** (UTC-3)
+> Ultima resposta processada: **23/12/2026 23:12** · publicado em **23/12/2026 23:12** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 23:12 · sessao d14970b9e981 · FOLGA-TRABALHADA-RESOLVE · construtor · origem=Code
+
+RESUMO: verde | proximo: Code nas pistas e opus verificador | onde: app/ponto/services/veredito_celula.py:678
+
+[Relatório r.md completo](</tmp/tmp.b091nFtbmf/r.md>)
+
+## Nove itens
+
+| Item | Entrega e RED |
+|---|---|
+| V-1 | Guarda `hoje is None` restaurada como primeira. `app/ponto/portas/celula.py:1468` |
+| V-2 | Trava explícita de Batida, seguida da leitura por `batidas_apuraveis`. `app/ponto/services/veredito_celula.py:678-680` |
+| V-3 | Variável `erro_lavrada` corrigida. `app/ponto/services/veredito_celula.py:860-862` |
+| V-4 | Duas entradas de CLASSIFICAR registradas. `app/core/tests/test_medida_turno_do_par.py:320,431` |
+| V-5 | Dublê responde `dia_das_batidas` vazio. `app/chamados/tests/test_e3_r3_c5_sem_banco.py:313` |
+| V-6 | R11 relê o colaborador em cada caso e preserva as seis proteções. `app/ponto/tests/test_folga_trabalhada_resolve.py:330-367` |
+| V-7 | R9 usa 20/12/2026, com declaração real e prazos preservados. `app/ponto/tests/test_folga_trabalhada_resolve.py:503,534-553` |
+| V-8 | Caso de falta lançada em folga, oferta recusada e fotografia integral preservada no POST. `app/ponto/tests/test_folga_trabalhada_resolve.py:225-239,78-102` |
+| V-9 | DP condicionado às opções anteriores, com ambos os lados exercitados no R16. `app/templates/colaboradores/partials/_calendario_grade.html:157-163`, `app/ponto/tests/test_folga_trabalhada_resolve.py:441-475` |
+
+## Conferências executadas
+
+- Catraca de travas, varredura de 800 arquivos, zero achados. Os analisadores de ordem de trava, universo apurável e escrita de estados também retornaram zero no arquivo alterado. `app/chamados/tests/test_e1_v7_catracas.py:158`, `app/chamados/tests/test_selo_ordem_de_trava_disputa_colaborador.py:114`, `app/ponto/tests/test_tripwire_b5j_universo_de_apuracao.py:112`, `app/chamados/tests/test_selo_status_so_pelas_portas.py:320`.
+- Censo de dívida preservado em **9 pareadores, 45 derivações de dia, 95 ocorrências de derivação**. CLASSIFICAR e composição conferem. `app/core/medida_turno_do_par.py:447`, `app/core/tests/test_medida_turno_do_par.py:140,256,311`.
+- `py_compile` limpo nos cinco Python alterados, interceptada somente a gravação final do bytecode. `git diff --check` limpo.
+- Os três patches abaixo passaram em `git apply --check` contra a cópia final.
+
+## Mutantes
+
+**M11** — morte esperada pelo R6 falta em folga, na recusa do POST (`app/ponto/tests/test_folga_trabalhada_resolve.py:239,100-102`).
+
+```diff
+--- a/app/ponto/services/veredito_celula.py
++++ b/app/ponto/services/veredito_celula.py
+@@ -558,7 +558,7 @@
+     if erro:
+         return [], marcas, None, erro
+     fatos = fatos_do_dia(colaborador, data, diagnosticar=True)
+-    if fatos['faixa'] not in ('folga', 'feriado'):
++    if False:
+         return [], marcas, None, 'O dia não é uma folga efetiva.'
+     if data >= timezone.localdate(agora) or any(b.timestamp > agora for b in marcas):
+         return [], marcas, None, 'Aguarde o encerramento do dia.'
+```
+
+**M13** — morte esperada pelo R11 trancada, na asserção da oferta (`app/ponto/tests/test_folga_trabalhada_resolve.py:357-359`). A guarda genérica do POST ainda recusa a tranca, mas sua mensagem carece de competência e destino DP (`app/ponto/services/veredito_celula.py:656-657`).
+
+```diff
+--- a/app/ponto/services/veredito_celula.py
++++ b/app/ponto/services/veredito_celula.py
+@@ -510,8 +510,6 @@
+         if fonte:
+             motivo = 'entregue' if fonte == 'exportacao' else 'paga fora do sistema'
+             return f'Competência {mes:02d}/{ano} {motivo}. O caso é do DP.'
+-        if dia_da_pergunta_trancado(colaborador=colaborador, dia=dia):
+-            return f'Competência {mes:02d}/{ano} trancada. O caso é do DP.'
+     veto = motivo_que_barra_ato_humano(colaborador, data, outros_dias=datas, conferir_f6=True)
+     return f'{veto.rstrip(".")}. O caso é do DP.' if veto else ''
+ 
+```
+
+**M14** — morte esperada na asserção do DP do R16 com pergunta aberta (`app/ponto/tests/test_folga_trabalhada_resolve.py:474`).
+
+```diff
+--- a/app/templates/colaboradores/partials/_calendario_grade.html
++++ b/app/templates/colaboradores/partials/_calendario_grade.html
+@@ -159,7 +159,7 @@
+       {% endif %}
+       {% include 'ponto/partials/_veredito_dia.html' with colab_pk=colaborador.pk data=dia.data volta=volta_url opcoes_f1a=dia.resolver_f1a_opcoes trabalhou_impedimento=dia.trabalhou_impedimento folga_trabalhada=dia.folga_trabalhada outras_opcoes=dia.resolver_outras_opcoes %}
+       {% endif %}
+-      {% if not dia.folga_trabalhada or dia.resolver_outras_opcoes %}
++      {% if not dia.folga_trabalhada %}
+       <button type="button" title="Abrir Pauta DP sobre este dia (leva colaborador e data)" onclick="hxPautasAbrir('dp', {colab: {{ colaborador.pk }}, data: '{{ dia.data|date:'Y-m-d' }}'})" style="cursor:pointer;font-size:9px;padding:1px 3px;border-radius:999px;background:#eef2ff;color:#3730a3;border:1px solid #c7d2fe;font-weight:700;line-height:1.2;white-space:nowrap;">DP</button>
+       {% endif %}
+     </div>
+```
+
+## Pendências de certificação
+
+Suíte, recorte, REDs funcionais, morte dos mutantes, mypy, ruff e golden de col444 com 569 minutos pós-patch **[nao verificado]**. A certificação cabe ao Code e ao opus verificador. [nao verificado]
+
+LEI-AKITA: origem=app/ponto/services/veredito_celula.py:674-680, testemunha=app/ponto/turnos.py:2997 e app/ponto/precedencia.py:274, RED=app/ponto/tests/test_folga_trabalhada_resolve.py:225,330,441,538, quem-mais-le=app/colaboradores/services/calendario.py:202,275,1033 e app/chamados/services/tarefa_do_dia.py:775 e app/ponto/views.py:3587, juizes novos=0, padrao=Single Writer Principle.
+
+## 23/12 23:12 · sessao 39b797984016 · O121 · construtor · origem=Code
+
+RESUMO: verde | proximo: certificação pelo Code | onde: app/escala/tests/test_dia_batida_c1.py:203
+
+**Dublês corrigidos**
+
+- `app/escala/tests/test_dia_batida_c1.py:193,203` — função real carregada por `AmbienteDaFonte`. Corrige os dois vermelhos de x_1, nas linhas 160 e 218.
+- `app/ponto/tests/test_atela_pergunta_sem_par.py:248` — função real carregada por `funcao`. Corrige o vermelho de x_1 da linha 229.
+
+**Verificação**
+
+- Os três REDs da BASE apresentam o mesmo `ImportError`, conforme x_1 e `app/escala/utils.py:1582`.
+- `py_compile` passou nos dois arquivos, com gravação de bytecode suprimida. [nao verificado]
+- `git diff --check` limpo. Diff restrito aos dois dublês.
+- Os quatro mutantes de x_2 passaram em `git apply --check`:
+  - M1 — retira a margem da grade (`app/escala/utils.py:1593`).
+  - M2 — retira a margem final da carga (`app/ponto/turnos.py:3464`).
+  - M3 e M4 — retiram respectivamente as margens inicial e final (`app/escala/alimentacao.py:90`).
+
+Mutante do complemento: remover as chaves adicionadas restaura a ausência do import de x_1.
+
+VERDE dos testes, morte dos mutantes e caso de origem em execução nas pistas: [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=app/escala/tests/test_dia_batida_c1.py:203 e app/ponto/tests/test_atela_pergunta_sem_par.py:248, testemunha=app/escala/alimentacao.py:83, RED=x_1, quem-mais-le=app/escala/utils.py:1582 e app/ponto/turnos.py:3451 e app/colaboradores/services/calendario.py:735,758, juizes novos=0, padrao=Identity Map (app/docs/GLOSSARIO.md:31).
 
 ## 23/12 23:06 · sessao b70b30419d1b · O196 · verificador · origem=Code
 
@@ -1222,62 +1330,4 @@ RESUMO: bloqueia 1 | proximo: encerrar pelo teto | onde: app/ponto/management/co
 
 6. **Outro bloqueio? Não identificado.** O emparelhamento ordenado está contratado. Falhas anteriores ao apply também. Ocorrência de valores não finitos e problemas efetivos de acesso aos arquivos [nao verificado]. (`x_3_contrato_volta2.md:13-16`, `recalcular_fechamento.py:94-104,200-201`).
 
-## 23/12 19:01 · sessao a82c85b648c0 · O121 · leitura · origem=Code
-
-RESUMO: bloqueia 1 | proximo: encerrar a cura da lentidao sem pouso | onde: app/escala/utils.py:1594
-
-**1. Mesma classe? Sim.** Divergência de paridade causada pelo alargamento da leitura na carga.
-
-- Anterior: “A carga consulta inclusive vínculos antigos fora da janela” (`x_2_laudo_anterior.md:5`).
-- Novo: “A carga entrega até o fim da janela inteira e pode incluir meses adicionais” (`x_1_laudo_novo.md:16`).
-
-**2. O caso exige simultaneamente:**
-
-- Vínculo vigente no dia, 12x36 ou 24x48.
-- Folga cadastrada naquele mês, em data diferente da candidata.
-- Candidata sem `CelulaDia`.
-- Folga mais próxima em outro mês, alcançada somente pela carga, alterando a paridade.
-- Dia passado com oferta de Resolver dia.
-
-`app/escala/models.py:960,1237,1430,1502-1513`, `app/colaboradores/services/calendario.py:96-104`.
-
-**3. Medida x_4.** Dos 14.025 dias lidos, 1.331 pertencem aos dois ciclos pertinentes. Todos esses 1.331 têm célula. Os únicos 20 dias sem célula pertencem a outros ciclos (`x_4_medida.md:58-70`).
-
-A sonda usa o carregador e o cálculo reais, com os respectivos intervalos de foto. Examina diretamente cada vínculo, sem executar a seleção do vínculo, a precedência da célula ou a oferta. A leitura sem janela somente seria executada diante de divergência (`x_4_medida.md:28-45`, `app/escala/utils.py:1442-1453,1593-1594,1791`). Impacto em ofertas e minutos por competência [nao verificado].
-
-**4. Portas de produção.**
-
-| Porta | Quando cria a célula |
-|---|---|
-| Admissão e reativação da pessoa | Nunca nesse ato. Vínculo separado. `app/colaboradores/views.py:1347-1393`, `app/colaboradores/services/desligamento.py:315-337` |
-| Troca ou reativação do vínculo | No mesmo ato até hoje. Futuras ausentes aguardam geração. `app/colaboradores/services/vinculo.py:287-366` |
-| Reabertura de vigência e restauração de snapshot | Podem ampliar cobertura passada sem preencher ausentes. `app/colaboradores/services/vinculo.py:821-843,1124-1136` |
-| Alteração de vigência por signal | Tenta regenerar, mas tolera falha. `app/escala/signals.py:70-83` |
-| Plano de Folgas | Grava ou apaga foto. Relavra o passado pertinente e somente células futuras existentes. `app/escala/folgas.py:543-563,585-598` |
-| Cron | Foto às 05:47, células às 05:50, estas na competência corrente. `app/config/crons.py:466-467`, `app/ponto/management/commands/gerar_celulas.py:290-302` |
-| Importação | AEJ desabilitada. Efeito da sincronização externa Nexti [nao verificado]. `app/ponto/views.py:58-74` |
-| Exclusão | Apagar vínculo elimina suas folgas e preserva células. Apagar colaborador elimina ambas. `app/escala/models.py:1743-1749,1839-1854` |
-
-**A reabertura de vigência é uma porta relevante inclusive para dias passados.** A falta de célula também admite status `sem_certidao`, elegível à oferta conforme as demais condições (`app/ponto/status_dia.py:299-330`, `app/colaboradores/services/calendario.py:96-104`). Reprodução integral do caso [nao verificado].
-
-**5. A carga obedece à regra no contraexemplo.** Em 02/12, a folga de 30/11 dista dois dias e determina folga. A avulsa encontra 09/12, sete dias, e determina trabalho. A regra manda escolher a foto mais próxima em qualquer direção (`app/escala/models.py:1493-1513`).
-
-**6. O bloqueio fica.** “Reproducao so em memoria, com ausencia de produtor nas portas de producao pertinentes demonstrada, segue o destino do saldo. Duvida bloqueia.” (`CLAUDE.md:170-171`). A ausência de produtor permanece sem demonstração.
-
-**7. Encerrar.** O aval das 17:30 limita a reabertura à troca nominal. A troca foi realizada (`app/docs/PROMPTS.md:4326`, conforme x_5, `app/ponto/turnos.py:3457-3460`). O teto esgotado permite reduzir ao que cabe ou encerrar. Como a paridade da própria cura segue bloqueada, cabe encerrar a cura da lentidão sem pouso. A lei escrita responde (`CLAUDE.md:229-236,273-277`, `app/docs/BACKLOG.md:1415`).
-
-## 23/12 19:00 · sessao 8ec5f85a0e7a · - · - · origem=Ronald (tmux)
-
-**Há portas capazes de deixar dias cobertos sem célula.**
-
-- Admissão e reativação da pessoa não criam vínculo nem célula. O vínculo é cadastrado separadamente. `app/colaboradores/views.py:1347-1393`, `app/colaboradores/services/desligamento.py:315-337`.
-- Troca ou reativação do vínculo grava a foto padrão e regenera até hoje no mesmo ato. Dias futuros ausentes aguardam o cron. `app/colaboradores/services/vinculo.py:180-205,287-366`, `app/ponto/services/cadastro_futuro.py:23-34`.
-- Reparo de vigência impossível e restauração de snapshot podem ampliar cobertura passada sem criar células ausentes. `app/colaboradores/services/vinculo.py:821-843,1124-1136`.
-- Alteração de vigência por `save()` tenta regenerar, mas tolera falha no passado. `app/escala/signals.py:70-83`.
-- Ajuste automático cria ausentes no mesmo ato. `app/escala/services/escala_auto_executor.py:103-108,145-149`.
-- Exclusão do vínculo apaga suas folgas e desassocia suas células. `app/escala/models.py:1743-1745,1850-1854`.
-- Importação AEJ desabilitada. Sincronização externa Nexti por banco declarada. Seus efeitos [nao verificado]. `app/ponto/views.py:60-74`.
-
-Reprodução integral do caso do laudo em produção [nao verificado]. Ausência de produtor não demonstrada.
-
-_6917 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6919 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
