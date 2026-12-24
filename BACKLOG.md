@@ -3033,135 +3033,125 @@
 
 | portao | itens |
 |---|---|
-| livre | **223** |
-| smoke | **37** |
-| dinheiro-ate-export | **17** |
-| corte | **1** |
-| **total** | **278** |
+| livre | **202** |
+| smoke | **36** |
+| dinheiro-ate-export | **4** |
+| **total** | **242** |
 
-## tela (117)
+## tela (108)
 
 | id | portao | pergunta / juiz alvo | arquivo:impressao |
 |---|---|---|---|
 | TELA-01 | **livre** | quem esta em turno (turno aberto vivo) agora? | `colaboradores/painel_cell.py` :: `b = (Batida.objects.filter(colaborador_id=c.pk, timestamp__gte=corte)` |
 | TELA-02 | **livre** | o colaborador entra na folha (e por que nao)? | `colaboradores/services/situacional.py` :: `_just_pend = dict(_Just.objects.filter(status='pendente', colaborador_` |
-| TELA-03 | **livre** | quais sao os turnos do colaborador (pares de batida)? | `colaboradores/services/situacional.py` :: `'geo': _geo_status_pino(batida_coord.get(c.pk), c.posto),` |
-| TELA-04 | **livre** | o dia acusa (falta, furo, ok) -- o que a celula julgou? | `colaboradores/views.py` :: `cortados_painel = []` |
-| TELA-05 | **livre** | o chamado ou a pergunta esta vivo na fila? | `core/context_processors.py` :: `def _badge_registrados():` |
-| TELA-06 | **livre** | o colaborador entra na folha (e por que nao)? | `core/services/painel_op.py` :: `contadores = {` |
-| TELA-07 | **livre** | o dia acusa (falta, furo, ok) -- o que a celula julgou? | `core/views.py` :: `from escala.models import CelulaDia as _CelulaDia` |
-| TELA-08 | **livre** | o dia acusa (falta, furo, ok) -- o que a celula julgou? | `core/views.py` :: `postos_cobertos = sum(1 for p in postos_painel if p['cobertura'] == 'c` |
-| TELA-09 | **livre** | o chamado ou a pergunta esta vivo na fila? | `core/views.py` :: `questionarios_pendentes = DisputaSupervisao.pendentes_do_colaborador(c` |
-| TELA-10 | **livre** | o dia acusa (falta, furo, ok) -- o que a celula julgou? | `core/views.py` :: `alertas = sum(1 for c in em_turno_posto if c['status'] not in ('normal` |
-| TELA-11 | **smoke** | quem esta em turno (turno aberto vivo) agora? | `templates/colaboradores/partials/painel_situacional.html` :: `var _selEmp=document.querySelector("select[name='empresa_id']");var _e` |
-| TELA-12 | **smoke** | quem esta em turno (turno aberto vivo) agora? | `templates/core/_painel_card.html` :: `{% for c in p.colabs %}{% if c.status == 'turno_aberto' %}<span style=` |
-| TELA-13 | **smoke** | quem esta em turno (turno aberto vivo) agora? | `templates/core/_painel_card.html` :: `data-tem-aberto="{% for c in p.colabs %}{% if c.status == 'turno_abert` |
-| TELA-14 | **smoke** | quem esta em turno (turno aberto vivo) agora? | `templates/core/painel_operacional.html` :: `function _aplicarFiltroNodes(tipo) {` |
-| TELA-15 | **livre** | quais sao os turnos do colaborador (pares de batida)? | `chamados/services/fila_por_causa.py` :: `def toques(base=None, p=None):` |
-| TELA-16 | **livre** | qual competencia a tela mostra? | `chamados/services/fila_por_causa.py` :: `def bloqueios_para_fechar(p=None, hoje=None):` |
-| TELA-17 | **livre** | quantos minutos o dia realizou? | `chamados/services/painel.py` :: `sla_estourado = _sla.vencido(c, agora_sla, followups)` |
-| TELA-18 | **livre** | o dia acusa (falta, furo, ok) -- o que a celula julgou? | `colaboradores/views.py` :: `gaps, sem_class = coletar_gaps_dp()` |
-| TELA-19 | **livre** | o dia acusa (falta, furo, ok) -- o que a celula julgou? | `escala/services/furos_diarios.py` :: `def ranking_colabs(empresa, ini=None, fim=None, hoje=None, posto_id=No` |
-| TELA-20 | **livre** | quais sao os turnos do colaborador (pares de batida)? | `escala/services/furos_diarios.py` :: `_ult = {r['colaborador_id']: r['u'] for r in Batida.objects.filter(col` |
-| TELA-21 | **livre** | quem esta em turno (turno aberto vivo) agora? | `ponto/views.py` :: `_hoje = timezone.localdate()` |
-| TELA-22 | **livre** | o dia acusa (falta, furo, ok) -- o que a celula julgou? | `relatorios/furos.py` :: `def escalas_em_limbo(empresa=None):` |
-| TELA-23 | **livre** | o dia acusa (falta, furo, ok) -- o que a celula julgou? | `relatorios/views.py` :: `resp = _pdf_colaboradores(headers, rows)` |
-| TELA-24 | **smoke** | quais sao os turnos do colaborador (pares de batida)? | `templates/chamados/meu_atendimento.html` :: `var LIM_C = 300, LIM_AMPM = 660;` |
-| TELA-25 | **smoke** | o chamado ou a pergunta esta vivo na fila? | `templates/chamados/painel_gestao.html` :: `if (r.dataset.colaboradorId == id) {` |
-| TELA-26 | **smoke** | o chamado ou a pergunta esta vivo na fila? | `templates/chamados/partials/_busca_arquivados.html` :: `{% if c.silenciado_ate > agora %}` |
-| TELA-27 | **smoke** | o chamado ou a pergunta esta vivo na fila? | `templates/chamados/partials/_card_atendimento.html` :: `{% elif chamado.disputa_obj and chamado.reaberturas_colab >= 2 %}` |
-| TELA-28 | **smoke** | o dia acusa (falta, furo, ok) -- o que a celula julgou? | `templates/chamados/partials/_card_atendimento.html` :: `<p style="font-size:18px;font-weight:700;color:#92400e;margin:2px 0 0;` |
-| TELA-29 | **smoke** | o chamado ou a pergunta esta vivo na fila? | `templates/chamados/partials/_card_atendimento.html` :: `{% if fu.autor_tipo == 'dp_rh' and not fu.lido_colaborador_em %}<span ` |
-| TELA-30 | **smoke** | o chamado ou a pergunta esta vivo na fila? | `templates/chamados/partials/modal_fio.html` :: `{% if chamado.disputa_obj.reaberturas_admin %}({{ chamado.disputa_obj.` |
-| TELA-31 | **livre** | o colaborador entra na folha (e por que nao)? | `folha/previa.py` :: `def _cobre_a_retencao(colab, ini, fim, dias):` |
-| TELA-32 | **livre** | o dia acusa (falta, furo, ok) -- o que a celula julgou? | `folha/services/sem_furo.py` :: `def dias_com_furo(colab, ini, fim):` |
-| TELA-33 | **livre** | quantos minutos o dia realizou? | `folha/validacao_pdf.py` :: `def referencia_do_espelho(empresa, mes, ano):` |
-| TELA-34 | **livre** | o dia acusa (falta, furo, ok) -- o que a celula julgou? | `folha/views.py` :: `def raiox_export(request):` |
-| TELA-35 | **livre** | qual competencia a tela mostra? | `folha/views.py` :: `return render(request, 'folha/exportar.html', {` |
-| TELA-36 | **livre** | qual competencia a tela mostra? | `inteligencia/calculadores.py` :: `@metrica('prontidao_folha')` |
-| TELA-37 | **livre** | qual competencia a tela mostra? | `ponto/views.py` :: `justificativas = Justificativa.objects.filter(` |
-| TELA-38 | **livre** | quais os totais da competencia (horas, HE, noturno, faltas)? | `ponto/views.py` :: `'periodo_fechado': FechamentoMensal.objects.filter(` |
-| TELA-39 | **livre** | o colaborador entra na folha (e por que nao)? | `ponto/views.py` :: `_ids_anc_tela = set(_ECt.objects.filter(` |
-| TELA-40 | **smoke** | o colaborador entra na folha (e por que nao)? | `templates/holerite/confirmacao.html` :: `<div style="font-size:1.5rem;font-weight:700;color:#d97706;">{{ total\|` |
-| TELA-41 | **smoke** | quem esta em turno (turno aberto vivo) agora? | `templates/ponto/_fech_linha.html` :: `<td data-col="status">` |
-| TELA-42 | **smoke** | o colaborador entra na folha (e por que nao)? | `templates/ponto/_fech_linha.html` :: `<td data-col="pront" data-value="{{ r.pront.pct\|default:-1 }}">` |
-| TELA-43 | **smoke** | quantos minutos o dia realizou? | `templates/ponto/_fech_linha.html` :: `<tr class="fc-row" data-id="{{ r.fechamento.pk\|default:'' }}" data-col` |
-| TELA-44 | **smoke** | quem esta em turno (turno aberto vivo) agora? | `templates/ponto/fechamento.html` :: `function fcRows(){ return Array.from(document.querySelectorAll('tr.fc-` |
-| TELA-45 | **smoke** | quem esta em turno (turno aberto vivo) agora? | `templates/ponto/fechamento.html` :: `function fcFiltrar() {` |
-| TELA-46 | **smoke** | o colaborador entra na folha (e por que nao)? | `templates/ponto/fechamento.html` :: `function fcInc() {` |
-| TELA-47 | **smoke** | o colaborador entra na folha (e por que nao)? | `templates/ponto/partials/painel_fechamento.html` :: `<span class="badge {% if fechamento.status == 'aprovado' %}badge-ok{% ` |
-| TELA-48 | **smoke** | o dia acusa (falta, furo, ok) -- o que a celula julgou? | `templates/relatorios/atestados.html` :: `{% if r.dias_empresa >= 15 %}` |
-| TELA-49 | **smoke** | o periodo de ferias esta vencido ou vencendo? | `templates/relatorios/ferias_vencendo.html` :: `{% if p.data_limite_concessao <= hoje %}` |
-| TELA-50 | **smoke** | o dia acusa (falta, furo, ok) -- o que a celula julgou? | `templates/relatorios/ranking_furos.html` :: `window.qcFiltro=function(k,el){` |
-| TELA-51 | **livre** | o dia acusa (falta, furo, ok) -- o que a celula julgou? | `api/views.py` :: `_trab = esc.eh_dia_trabalho(_d, celulas=_cels_app, folgas=_folgas_app)` |
-| TELA-52 | **livre** | quantos minutos o dia realizou? | `api/views.py` :: `total_trabalhadas = round(_res['total_trabalhadas'], 1)` |
-| TELA-53 | **livre** | o colaborador entra na folha (e por que nao)? | `colaboradores/services/calendario.py` :: `def status_do_dia(colaborador, data):` |
-| TELA-54 | **livre** | o dia acusa (falta, furo, ok) -- o que a celula julgou? | `colaboradores/services/calendario.py` :: `mes_prox, ano_prox = mes + 1, ano` |
-| TELA-55 | **livre** | o dia acusa (falta, furo, ok) -- o que a celula julgou? | `colaboradores/services/drawer.py` :: `cal = contexto_calendario(colab, {'modo': 'custom', 'data_ini': _ini.i` |
-| TELA-56 | **livre** | quantos minutos o dia realizou? | `colaboradores/services/drawer.py` :: `for _t in _tdc(colab, _hoje - timedelta(days=7), _hoje):` |
-| TELA-57 | **livre** | qual competencia a tela mostra? | `colaboradores/views.py` :: `total_batidas = Batida.objects.filter(colaborador=colab).count()` |
-| TELA-58 | **livre** | numero de tela sem autoridade declarada (score, faixa de hor | `inteligencia/resumo.py` :: `s = ScoreColaborador.objects.filter(colaborador=colaborador).order_by(` |
-| TELA-59 | **livre** | o dia acusa (falta, furo, ok) -- o que a celula julgou? | `ponto/services/espelho.py` :: `def _status_dia(dia, hoje):` |
-| TELA-60 | **livre** | quais os totais da competencia (horas, HE, noturno, faltas)? | `ponto/services/espelho.py` :: `resultados_por_entrada[p.entrada] = p` |
-| TELA-61 | **livre** | o dia acusa (falta, furo, ok) -- o que a celula julgou? | `ponto/services/espelho.py` :: `if inconsistente and apur_ini <= data <= apur_fim:` |
-| TELA-62 | **livre** | o dia acusa (falta, furo, ok) -- o que a celula julgou? | `ponto/views.py` :: `'total_intra_indenizada': 0.0,` |
-| TELA-63 | **livre** | quais os totais da competencia (horas, HE, noturno, faltas)? | `relatorios/pdf_espelho.py` :: `def gerar_pdf_espelho_informacional_bytes(colab, data_ini, data_fim, p` |
-| TELA-64 | **livre** | qual competencia a tela mostra? | `relatorios/views.py` :: `mes = int(request.POST.get('mes')); ano = int(request.POST.get('ano'))` |
-| TELA-65 | **smoke** | numero de tela sem autoridade declarada (score, faixa de hor | `templates/chamados/fio_colaborador.html` :: `<strong style="font-size:18px;color:{% if resumo.score.total >= 80 %}#` |
-| TELA-66 | **smoke** | quem esta em turno (turno aberto vivo) agora? | `templates/colaboradores/partials/_calendario_grade.html` :: `{% if pode_veredito and dia.pode_ultimo_recurso and dia.eh_trabalho an` |
-| TELA-67 | **smoke** | o chamado ou a pergunta esta vivo na fila? | `templates/colaboradores/partials/agenda_edit_dia.html` :: `function _agdToMin(hhmm) { const [h, m] = hhmm.split(':').map(Number);` |
-| TELA-68 | **smoke** | o dia acusa (falta, furo, ok) -- o que a celula julgou? | `templates/colaboradores/partials/painel_vinculo.html` :: `{% if colab.posto and 'definir' not in colab.posto.nome\|lower %}` |
-| TELA-69 | **smoke** | o periodo de ferias esta vencido ou vencendo? | `templates/ferias/_secao_colab.html` :: `function feriasPrev(pk){` |
-| TELA-70 | **smoke** | o dia acusa (falta, furo, ok) -- o que a celula julgou? | `templates/ponto/ausencias.html` :: `<td data-col="duracao" data-value="{{ a.dias_corridos\|default:0 }}">` |
-| TELA-71 | **smoke** | quais sao os turnos do colaborador (pares de batida)? | `templates/ponto/bater_ponto_v2.html` :: `mkPosto=L.marker([POSTO.lat,POSTO.lng],{icon:L.icon({iconUrl:'/static/` |
-| TELA-72 | **smoke** | numero de tela sem autoridade declarada (score, faixa de hor | `templates/ponto/batidas_offline_pendentes.html` :: `{% if batida.timestamp_gap_ms > 300000 or batida.timestamp_gap_ms < -3` |
-| TELA-73 | **smoke** | o dia acusa (falta, furo, ok) -- o que a celula julgou? | `templates/ponto/espelho.html` :: `{% for d in sem.dias %}{% if d.tem_card %}<a class="hx-cal-cell st-{{ ` |
-| TELA-74 | **smoke** | o dia acusa (falta, furo, ok) -- o que a celula julgou? | `templates/ponto/espelho.html` :: `{% if dia.realizado_grade %}` |
-| TELA-75 | **smoke** | o dia acusa (falta, furo, ok) -- o que a celula julgou? | `templates/ponto/espelho.html` :: `{% if t.par.turno_aberto %}` |
-| TELA-76 | **smoke** | a ausencia vale no dia (e quanto)? | `templates/ponto/lancar_ausencia.html` :: `fim = new Date(ini.getTime() + (dias - 1) * 86400000);` |
-| TELA-77 | **smoke** | a ausencia vale no dia (e quanto)? | `templates/ponto/partials/painel_ausencia.html` :: `<input type="checkbox" name="indeterminado" {% if a.data_fim is None a` |
-| TELA-78 | **livre** | qual competencia a tela mostra? | `inteligencia/management/commands/calcular_scores.py` :: `"""40% — penaliza por ausências no período."""` |
-| TELA-79 | **livre** | qual competencia a tela mostra? | `inteligencia/views.py` :: `score_medio = qs_score.aggregate(m=Avg('score_total'))['m'] or 0` |
-| TELA-80 | **livre** | qual competencia a tela mostra? | `inteligencia/views.py` :: `if slug == 'jornada-inconsistencias':` |
-| TELA-81 | **livre** | qual competencia a tela mostra? | `inteligencia/views.py` :: `def exportar_pdf(request):` |
-| TELA-82 | **livre** | qual competencia a tela mostra? | `inteligencia/views.py` :: `postos_sem_colaborador = qs_postos.filter(colaboradores__isnull=True).` |
-| TELA-83 | **livre** | a ausencia vale no dia (e quanto)? | `inteligencia/views.py` :: `total_ativos      = qs_colab.filter(situacao='ativo').count()` |
-| TELA-84 | **livre** | o dia acusa (falta, furo, ok) -- o que a celula julgou? | `inteligencia/views.py` :: `ferias_30d_count = PeriodoAquisitivo.objects.filter(**f30_filter).dist` |
-| TELA-85 | **livre** | o chamado ou a pergunta esta vivo na fila? | `inteligencia/views.py` :: `from core.models import PlacarNavbar` |
-| TELA-86 | **livre** | a ausencia vale no dia (e quanto)? | `inteligencia/views.py` :: `if slug == 'top-faltosos':` |
-| TELA-87 | **livre** | o dia acusa (falta, furo, ok) -- o que a celula julgou? | `inteligencia/calculadores.py` :: `def preenchimento_marcos(data_ini, data_fim):` |
-| TELA-88 | **livre** | o dia acusa (falta, furo, ok) -- o que a celula julgou? | `api/views_mensageria.py` :: `def api_mensageria_pendencias_cadastro(request):` |
-| TELA-89 | **livre** | quantos minutos o dia realizou? | `api/views_mensageria.py` :: `def api_mensageria_meio_periodo(request):` |
-| TELA-90 | **livre** | a ausencia vale no dia (e quanto)? | `api/views_mensageria.py` :: `def api_mensageria_revisao_semanal_dp(request):` |
-| TELA-91 | **livre** | quais sao os turnos do colaborador (pares de batida)? | `api/views_mensageria.py` :: `def api_mensageria_fase_12x36(request):` |
-| TELA-92 | **livre** | o dia acusa (falta, furo, ok) -- o que a celula julgou? | `api/views_mensageria.py` :: `'como_usar': ('pergunte "como esta a semana do posto X" para ver '` |
-| TELA-93 | **livre** | o dia acusa (falta, furo, ok) -- o que a celula julgou? | `api/views_mensageria.py` :: `O caso que pede e o golden [nome] col911: em 10/09 as 23:47-23:52 ele` |
-| TELA-94 | **livre** | quais sao os turnos do colaborador (pares de batida)? | `api/views_mensageria.py` :: `'chamados_vivos': h['chamados_vivos'],` |
-| TELA-95 | **livre** | quais sao os turnos do colaborador (pares de batida)? | `api/views_mensageria.py` :: `def api_mensageria_validar(request):` |
-| TELA-96 | **livre** | qual competencia a tela mostra? | `api/views_mensageria.py` :: `def api_mensageria_ausencias(request):` |
-| TELA-97 | **livre** | o periodo de ferias esta vencido ou vencendo? | `api/views_mensageria.py` :: `def api_mensageria_ferias(request):` |
-| TELA-98 | **livre** | o chamado ou a pergunta esta vivo na fila? | `api/views_mensageria.py` :: `def api_mensageria_pessoa(request):` |
-| TELA-99 | **livre** | quais sao os turnos do colaborador (pares de batida)? | `api/views_mensageria.py` :: `'casa_hoje': p.get('casa_hoje'),` |
-| TELA-100 | **livre** | qual competencia a tela mostra? | `folha/services/ranking_he.py` :: `def apuracao_colab(termo, mes=None, ano=None):` |
-| TELA-101 | **livre** | qual competencia a tela mostra? | `folha/services/ranking_he.py` :: `def competencia_mais_recente():` |
-| TELA-102 | **livre** | o chamado ou a pergunta esta vivo na fila? | `chamados/templatetags/chamados_extras.py` :: `def pergunta_cega(perg):` |
-| TELA-103 | **livre** | o dia acusa (falta, furo, ok) -- o que a celula julgou? | `core/templatetags/hasner_filters.py` :: `def rotulo_escala(tipo, size='md'):` |
-| TELA-104 | **livre** | quais sao os turnos do colaborador (pares de batida)? | `escala/views.py` :: `def propostas_limbo_pdf(request):` |
-| TELA-105 | **livre** | qual competencia a tela mostra? | `holerite/matriz.py` :: `def competencias_recentes(hoje=None, n=6):` |
-| TELA-106 | **livre** | o dia acusa (falta, furo, ok) -- o que a celula julgou? | `ponto/views.py` :: `criado_em__date__lte=hoje - datetime.timedelta(days=7),` |
-| TELA-107 | **livre** | o periodo de ferias esta vencido ou vencendo? | `relatorios/services.py` :: `def gerar_pdf_ferias_gestao_bytes(empresa, user, request=None, situaca` |
-| TELA-108 | **livre** | qual competencia a tela mostra? | `relatorios/views.py` :: `def inconsistencias(request):` |
-| TELA-109 | **livre** | o periodo de ferias esta vencido ou vencendo? | `relatorios/views.py` :: `def ferias_vencendo(request):` |
-| TELA-110 | **livre** | qual competencia a tela mostra? | `relatorios/views.py` :: `def horas_mes(request):` |
-| TELA-111 | **livre** | qual competencia a tela mostra? | `relatorios/views.py` :: `def beneficios_consolidado(request):` |
-| TELA-112 | **livre** | qual competencia a tela mostra? | `relatorios/views.py` :: `def absenteismo(request):` |
-| TELA-113 | **livre** | a ausencia vale no dia (e quanto)? | `relatorios/views.py` :: `def atestados_acumulados(request):` |
-| TELA-114 | **livre** | a ausencia vale no dia (e quanto)? | `relatorios/views.py` :: `def afastados(request):` |
-| TELA-115 | **livre** | quais os totais da competencia (horas, HE, noturno, faltas)? | `relatorios/views.py` :: `def extrato_parcial(request):` |
-| TELA-116 | **smoke** | numero de tela sem autoridade declarada (score, faixa de hor | `static/js/hasner-filter.js` :: `function faixaHorario(q){` |
-| TELA-117 | **smoke** | o dia acusa (falta, furo, ok) -- o que a celula julgou? | `templates/escala/plano_folgas.html` :: `var NDIAS={{ cab\|length\|default:0 }};` |
+| TELA-03 | **livre** | o dia acusa (falta, furo, ok) -- o que a celula julgou? | `colaboradores/views.py` :: `cortados_painel = []` |
+| TELA-04 | **livre** | o chamado ou a pergunta esta vivo na fila? | `core/context_processors.py` :: `def _badge_registrados():` |
+| TELA-05 | **livre** | o colaborador entra na folha (e por que nao)? | `core/services/painel_op.py` :: `contadores = {` |
+| TELA-06 | **livre** | o dia acusa (falta, furo, ok) -- o que a celula julgou? | `core/views.py` :: `ausentes_hoje.append(c)` |
+| TELA-07 | **livre** | o dia acusa (falta, furo, ok) -- o que a celula julgou? | `core/views.py` :: `postos_cobertos = sum(1 for p in postos_painel if p['cobertura'] == 'c` |
+| TELA-08 | **livre** | o dia acusa (falta, furo, ok) -- o que a celula julgou? | `core/views.py` :: `alertas = sum(1 for c in em_turno_posto if c['status'] not in ('normal` |
+| TELA-09 | **smoke** | quem esta em turno (turno aberto vivo) agora? | `templates/colaboradores/partials/painel_situacional.html` :: `var _selEmp=document.querySelector("select[name='empresa_id']");var _e` |
+| TELA-10 | **smoke** | quem esta em turno (turno aberto vivo) agora? | `templates/core/_painel_card.html` :: `{% for c in p.colabs %}{% if c.status == 'turno_aberto' %}<span style=` |
+| TELA-11 | **smoke** | quem esta em turno (turno aberto vivo) agora? | `templates/core/_painel_card.html` :: `data-tem-aberto="{% for c in p.colabs %}{% if c.status == 'turno_abert` |
+| TELA-12 | **smoke** | quem esta em turno (turno aberto vivo) agora? | `templates/core/painel_operacional.html` :: `function _aplicarFiltroNodes(tipo) {` |
+| TELA-13 | **livre** | quais sao os turnos do colaborador (pares de batida)? | `chamados/services/fila_por_causa.py` :: `def toques(base=None, p=None):` |
+| TELA-14 | **livre** | qual competencia a tela mostra? | `chamados/services/fila_por_causa.py` :: `def bloqueios_para_fechar(p=None, hoje=None):` |
+| TELA-15 | **livre** | quantos minutos o dia realizou? | `chamados/services/painel.py` :: `sla_estourado = _sla.vencido(c, agora_sla, followups)` |
+| TELA-16 | **livre** | o dia acusa (falta, furo, ok) -- o que a celula julgou? | `colaboradores/views.py` :: `gaps, sem_class = coletar_gaps_dp()` |
+| TELA-17 | **livre** | o dia acusa (falta, furo, ok) -- o que a celula julgou? | `escala/services/furos_diarios.py` :: `def ranking_colabs(empresa, ini=None, fim=None, hoje=None, posto_id=No` |
+| TELA-18 | **livre** | quais sao os turnos do colaborador (pares de batida)? | `escala/services/furos_diarios.py` :: `_ult = {r['colaborador_id']: r['u'] for r in fisicas.values('colaborad` |
+| TELA-19 | **livre** | o dia acusa (falta, furo, ok) -- o que a celula julgou? | `relatorios/furos.py` :: `def escalas_em_limbo(empresa=None, *, hoje):` |
+| TELA-20 | **livre** | o dia acusa (falta, furo, ok) -- o que a celula julgou? | `relatorios/views.py` :: `resp = _pdf_colaboradores(headers, rows)` |
+| TELA-21 | **smoke** | quais sao os turnos do colaborador (pares de batida)? | `templates/chamados/meu_atendimento.html` :: `var LIM_C = 300, LIM_AMPM = 660;` |
+| TELA-22 | **smoke** | o chamado ou a pergunta esta vivo na fila? | `templates/chamados/painel_gestao.html` :: `if (r.dataset.colaboradorId == id) {` |
+| TELA-23 | **smoke** | o chamado ou a pergunta esta vivo na fila? | `templates/chamados/partials/_busca_arquivados.html` :: `{% if c.silenciado_ate > agora %}` |
+| TELA-24 | **smoke** | o chamado ou a pergunta esta vivo na fila? | `templates/chamados/partials/_card_atendimento.html` :: `{% elif chamado.disputa_obj and chamado.reaberturas_colab >= 2 %}` |
+| TELA-25 | **smoke** | o dia acusa (falta, furo, ok) -- o que a celula julgou? | `templates/chamados/partials/_card_atendimento.html` :: `<p style="font-size:18px;font-weight:700;color:#92400e;margin:2px 0 0;` |
+| TELA-26 | **smoke** | o chamado ou a pergunta esta vivo na fila? | `templates/chamados/partials/_card_atendimento.html` :: `{% if fu.autor_tipo == 'dp_rh' and not fu.lido_colaborador_em %}<span ` |
+| TELA-27 | **smoke** | o chamado ou a pergunta esta vivo na fila? | `templates/chamados/partials/modal_fio.html` :: `{% if chamado.disputa_obj.reaberturas_admin %}({{ chamado.disputa_obj.` |
+| TELA-28 | **livre** | o dia acusa (falta, furo, ok) -- o que a celula julgou? | `folha/services/sem_furo.py` :: `def dias_com_furo(colab, ini, fim):` |
+| TELA-29 | **livre** | quantos minutos o dia realizou? | `folha/validacao_pdf.py` :: `def referencia_do_espelho(empresa, mes, ano):` |
+| TELA-30 | **livre** | o dia acusa (falta, furo, ok) -- o que a celula julgou? | `folha/views.py` :: `def raiox_export(request):` |
+| TELA-31 | **livre** | qual competencia a tela mostra? | `folha/views.py` :: `mes, ano = agora.month, agora.year` |
+| TELA-32 | **livre** | qual competencia a tela mostra? | `inteligencia/calculadores.py` :: `@metrica('prontidao_folha')` |
+| TELA-33 | **livre** | qual competencia a tela mostra? | `ponto/views.py` :: `justificativas = Justificativa.objects.filter(` |
+| TELA-34 | **smoke** | o colaborador entra na folha (e por que nao)? | `templates/holerite/confirmacao.html` :: `<div style="font-size:1.5rem;font-weight:700;color:#d97706;">{{ total\|` |
+| TELA-35 | **smoke** | quem esta em turno (turno aberto vivo) agora? | `templates/ponto/_fech_linha.html` :: `<td data-col="status">` |
+| TELA-36 | **smoke** | o colaborador entra na folha (e por que nao)? | `templates/ponto/_fech_linha.html` :: `<td data-col="pront" data-value="{{ r.pront.pct\|default:-1 }}">` |
+| TELA-37 | **smoke** | quantos minutos o dia realizou? | `templates/ponto/_fech_linha.html` :: `<tr class="fc-row" data-id="{{ r.fechamento.pk\|default:'' }}" data-col` |
+| TELA-38 | **smoke** | quem esta em turno (turno aberto vivo) agora? | `templates/ponto/fechamento.html` :: `function fcRows(){ return Array.from(document.querySelectorAll('tr.fc-` |
+| TELA-39 | **smoke** | quem esta em turno (turno aberto vivo) agora? | `templates/ponto/fechamento.html` :: `function fcFiltrar() {` |
+| TELA-40 | **smoke** | o colaborador entra na folha (e por que nao)? | `templates/ponto/fechamento.html` :: `function fcInc() {` |
+| TELA-41 | **smoke** | o colaborador entra na folha (e por que nao)? | `templates/ponto/partials/painel_fechamento.html` :: `<span class="badge {% if fechamento.status == 'aprovado' %}badge-ok{% ` |
+| TELA-42 | **smoke** | o dia acusa (falta, furo, ok) -- o que a celula julgou? | `templates/relatorios/atestados.html` :: `{% if r.dias_empresa >= 15 %}` |
+| TELA-43 | **smoke** | o periodo de ferias esta vencido ou vencendo? | `templates/relatorios/ferias_vencendo.html` :: `{% if p.data_limite_concessao <= hoje %}` |
+| TELA-44 | **smoke** | o dia acusa (falta, furo, ok) -- o que a celula julgou? | `templates/relatorios/ranking_furos.html` :: `window.qcFiltro=function(k,el){` |
+| TELA-45 | **livre** | o dia acusa (falta, furo, ok) -- o que a celula julgou? | `api/views.py` :: `_trab = esc.eh_dia_trabalho(_d, celulas=_cels_app, folgas=_folgas_app)` |
+| TELA-46 | **livre** | quantos minutos o dia realizou? | `api/views.py` :: `total_trabalhadas = round(_res['total_trabalhadas'], 1)` |
+| TELA-47 | **livre** | o colaborador entra na folha (e por que nao)? | `colaboradores/services/calendario.py` :: `_status_d4 = status_dos_dias_lavrados(` |
+| TELA-48 | **livre** | o dia acusa (falta, furo, ok) -- o que a celula julgou? | `colaboradores/services/calendario.py` :: `mes_prox, ano_prox = mes + 1, ano` |
+| TELA-49 | **livre** | o dia acusa (falta, furo, ok) -- o que a celula julgou? | `colaboradores/services/drawer.py` :: `cal = contexto_calendario(colab, {'modo': 'custom', 'data_ini': _ini.i` |
+| TELA-50 | **livre** | quantos minutos o dia realizou? | `colaboradores/services/drawer.py` :: `for _t in _tdc(colab, _hoje - timedelta(days=7), _hoje):` |
+| TELA-51 | **livre** | qual competencia a tela mostra? | `colaboradores/views.py` :: `total_batidas = Batida.objects.filter(colaborador=colab).count()` |
+| TELA-52 | **livre** | numero de tela sem autoridade declarada (score, faixa de hor | `inteligencia/resumo.py` :: `s = ScoreColaborador.objects.filter(colaborador=colaborador).order_by(` |
+| TELA-53 | **livre** | o dia acusa (falta, furo, ok) -- o que a celula julgou? | `ponto/services/espelho.py` :: `_lido = status_dos_dias_lavrados(` |
+| TELA-54 | **livre** | quais os totais da competencia (horas, HE, noturno, faltas)? | `ponto/services/espelho.py` :: `for _k, _v in somar_periodos(resultado_v2, dentro=(apur_ini, apur_fim)` |
+| TELA-55 | **livre** | o dia acusa (falta, furo, ok) -- o que a celula julgou? | `ponto/services/espelho.py` :: `if inconsistente and apur_ini <= data <= apur_fim:` |
+| TELA-56 | **livre** | o dia acusa (falta, furo, ok) -- o que a celula julgou? | `ponto/views.py` :: `'total_intra_indenizada': 0.0,` |
+| TELA-57 | **livre** | quais os totais da competencia (horas, HE, noturno, faltas)? | `relatorios/pdf_espelho.py` :: `def gerar_pdf_espelho_informacional_bytes(colab, data_ini, data_fim, p` |
+| TELA-58 | **livre** | qual competencia a tela mostra? | `relatorios/views.py` :: `mes = int(request.POST.get('mes')); ano = int(request.POST.get('ano'))` |
+| TELA-59 | **smoke** | numero de tela sem autoridade declarada (score, faixa de hor | `templates/chamados/fio_colaborador.html` :: `<strong style="font-size:18px;color:{% if resumo.score.total >= 80 %}#` |
+| TELA-60 | **smoke** | o chamado ou a pergunta esta vivo na fila? | `templates/colaboradores/partials/agenda_edit_dia.html` :: `function _agdToMin(hhmm) { const [h, m] = hhmm.split(':').map(Number);` |
+| TELA-61 | **smoke** | o dia acusa (falta, furo, ok) -- o que a celula julgou? | `templates/colaboradores/partials/painel_vinculo.html` :: `{% if colab.posto and 'definir' not in colab.posto.nome\|lower %}` |
+| TELA-62 | **smoke** | o periodo de ferias esta vencido ou vencendo? | `templates/ferias/_secao_colab.html` :: `function feriasPrev(pk){` |
+| TELA-63 | **smoke** | o dia acusa (falta, furo, ok) -- o que a celula julgou? | `templates/ponto/ausencias.html` :: `<td data-col="duracao" data-value="{{ a.dias_corridos\|default:0 }}">` |
+| TELA-64 | **smoke** | quais sao os turnos do colaborador (pares de batida)? | `templates/ponto/bater_ponto_v2.html` :: `mkPosto=L.marker([POSTO.lat,POSTO.lng],{icon:L.icon({iconUrl:'/static/` |
+| TELA-65 | **smoke** | numero de tela sem autoridade declarada (score, faixa de hor | `templates/ponto/batidas_offline_pendentes.html` :: `{% if batida.timestamp_gap_ms > 300000 or batida.timestamp_gap_ms < -3` |
+| TELA-66 | **smoke** | o dia acusa (falta, furo, ok) -- o que a celula julgou? | `templates/ponto/espelho.html` :: `{% for d in sem.dias %}{% if d.tem_card %}` |
+| TELA-67 | **smoke** | o dia acusa (falta, furo, ok) -- o que a celula julgou? | `templates/ponto/espelho.html` :: `{% if dia.realizado_grade %}` |
+| TELA-68 | **smoke** | o dia acusa (falta, furo, ok) -- o que a celula julgou? | `templates/ponto/espelho.html` :: `          {% if t.alertas %}` |
+| TELA-69 | **smoke** | a ausencia vale no dia (e quanto)? | `templates/ponto/lancar_ausencia.html` :: `fim = new Date(ini.getTime() + (dias - 1) * 86400000);` |
+| TELA-70 | **smoke** | a ausencia vale no dia (e quanto)? | `templates/ponto/partials/painel_ausencia.html` :: `<input type="checkbox" name="indeterminado" {% if a.data_fim is None a` |
+| TELA-71 | **livre** | qual competencia a tela mostra? | `inteligencia/management/commands/calcular_scores.py` :: `"""40% — penaliza por ausências no período."""` |
+| TELA-72 | **livre** | qual competencia a tela mostra? | `inteligencia/views.py` :: `score_medio = qs_score.aggregate(m=Avg('score_total'))['m'] or 0` |
+| TELA-73 | **livre** | qual competencia a tela mostra? | `inteligencia/views.py` :: `if slug == 'jornada-inconsistencias':` |
+| TELA-74 | **livre** | qual competencia a tela mostra? | `inteligencia/views.py` :: `def exportar_pdf(request):` |
+| TELA-75 | **livre** | qual competencia a tela mostra? | `inteligencia/views.py` :: `postos_sem_colaborador = qs_postos.filter(colaboradores__isnull=True).` |
+| TELA-76 | **livre** | a ausencia vale no dia (e quanto)? | `inteligencia/views.py` :: `total_ativos      = qs_colab.filter(situacao='ativo').count()` |
+| TELA-77 | **livre** | o dia acusa (falta, furo, ok) -- o que a celula julgou? | `inteligencia/views.py` :: `ferias_30d_count = PeriodoAquisitivo.objects.filter(**f30_filter).dist` |
+| TELA-78 | **livre** | o chamado ou a pergunta esta vivo na fila? | `inteligencia/views.py` :: `from core.models import PlacarNavbar` |
+| TELA-79 | **livre** | a ausencia vale no dia (e quanto)? | `inteligencia/views.py` :: `if slug == 'top-faltosos':` |
+| TELA-80 | **livre** | o dia acusa (falta, furo, ok) -- o que a celula julgou? | `inteligencia/calculadores.py` :: `def preenchimento_marcos(data_ini, data_fim):` |
+| TELA-81 | **livre** | o dia acusa (falta, furo, ok) -- o que a celula julgou? | `api/views_mensageria.py` :: `def api_mensageria_pendencias_cadastro(request):` |
+| TELA-82 | **livre** | quantos minutos o dia realizou? | `api/views_mensageria.py` :: `def api_mensageria_meio_periodo(request):` |
+| TELA-83 | **livre** | a ausencia vale no dia (e quanto)? | `api/views_mensageria.py` :: `def api_mensageria_revisao_semanal_dp(request):` |
+| TELA-84 | **livre** | quais sao os turnos do colaborador (pares de batida)? | `api/views_mensageria.py` :: `def api_mensageria_fase_12x36(request):` |
+| TELA-85 | **livre** | o dia acusa (falta, furo, ok) -- o que a celula julgou? | `api/views_mensageria.py` :: `'como_usar': ('pergunte "como esta a semana do posto X" para ver '` |
+| TELA-86 | **livre** | o dia acusa (falta, furo, ok) -- o que a celula julgou? | `api/views_mensageria.py` :: `O caso que pede e o golden [nome] col911: em 10/09 as 23:47-23:52 ele` |
+| TELA-87 | **livre** | quais sao os turnos do colaborador (pares de batida)? | `api/views_mensageria.py` :: `'chamados_vivos': h['chamados_vivos'],` |
+| TELA-88 | **livre** | quais sao os turnos do colaborador (pares de batida)? | `api/views_mensageria.py` :: `def api_mensageria_validar(request):` |
+| TELA-89 | **livre** | qual competencia a tela mostra? | `api/views_mensageria.py` :: `def api_mensageria_ausencias(request):` |
+| TELA-90 | **livre** | o periodo de ferias esta vencido ou vencendo? | `api/views_mensageria.py` :: `def api_mensageria_ferias(request):` |
+| TELA-91 | **livre** | o chamado ou a pergunta esta vivo na fila? | `api/views_mensageria.py` :: `def api_mensageria_pessoa(request):` |
+| TELA-92 | **livre** | quais sao os turnos do colaborador (pares de batida)? | `api/views_mensageria.py` :: `'casa_hoje': p.get('casa_hoje'),` |
+| TELA-93 | **livre** | o chamado ou a pergunta esta vivo na fila? | `chamados/templatetags/chamados_extras.py` :: `def pergunta_cega(perg):` |
+| TELA-94 | **livre** | o dia acusa (falta, furo, ok) -- o que a celula julgou? | `core/templatetags/hasner_filters.py` :: `def rotulo_escala(tipo, size='md', linha=False):` |
+| TELA-95 | **livre** | quais sao os turnos do colaborador (pares de batida)? | `escala/views.py` :: `def propostas_limbo_pdf(request):` |
+| TELA-96 | **livre** | qual competencia a tela mostra? | `holerite/matriz.py` :: `def competencias_recentes(hoje=None, n=6):` |
+| TELA-97 | **livre** | o dia acusa (falta, furo, ok) -- o que a celula julgou? | `ponto/views.py` :: `criado_em__date__lte=hoje - datetime.timedelta(days=7),` |
+| TELA-98 | **livre** | o periodo de ferias esta vencido ou vencendo? | `relatorios/services.py` :: `def gerar_pdf_ferias_gestao_bytes(empresa, user, request=None, situaca` |
+| TELA-99 | **livre** | qual competencia a tela mostra? | `relatorios/views.py` :: `def inconsistencias(request):` |
+| TELA-100 | **livre** | o periodo de ferias esta vencido ou vencendo? | `relatorios/views.py` :: `def ferias_vencendo(request):` |
+| TELA-101 | **livre** | qual competencia a tela mostra? | `relatorios/views.py` :: `def horas_mes(request):` |
+| TELA-102 | **livre** | qual competencia a tela mostra? | `relatorios/views.py` :: `def beneficios_consolidado(request):` |
+| TELA-103 | **livre** | qual competencia a tela mostra? | `relatorios/views.py` :: `def absenteismo(request):` |
+| TELA-104 | **livre** | a ausencia vale no dia (e quanto)? | `relatorios/views.py` :: `def atestados_acumulados(request):` |
+| TELA-105 | **livre** | a ausencia vale no dia (e quanto)? | `relatorios/views.py` :: `def afastados(request):` |
+| TELA-106 | **livre** | quais os totais da competencia (horas, HE, noturno, faltas)? | `relatorios/views.py` :: `def extrato_parcial(request):` |
+| TELA-107 | **smoke** | numero de tela sem autoridade declarada (score, faixa de hor | `static/js/hasner-filter.js` :: `function faixaHorario(q){` |
+| TELA-108 | **smoke** | o dia acusa (falta, furo, ok) -- o que a celula julgou? | `templates/escala/plano_folgas.html` :: `var NDIAS={{ cab\|length\|default:0 }};` |
 
-## portas (124)
+## portas (123)
 
 | id | portao | pergunta / juiz alvo | arquivo:impressao |
 |---|---|---|---|
@@ -3233,129 +3223,77 @@
 | PORT-66 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `holerite/views.py` :: `def reenviar_filtro(` |
 | PORT-67 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `holerite/views.py` :: `def upload_lote_v2(` |
 | PORT-68 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `holerite/views.py` :: `def avisar_lote(` |
-| PORT-69 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `holerite/views.py` :: `def upload_lote(` |
-| PORT-70 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `holerite/views.py` :: `def upload_holerite(` |
-| PORT-71 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `ponto/views.py` :: `def aprovar_colaborador(` |
-| PORT-72 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `ponto/views.py` :: `def aprovar_fechamento(` |
-| PORT-73 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `ponto/views.py` :: `def reabrir_colaborador(` |
-| PORT-74 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `ponto/views.py` :: `def reabrir_periodo(` |
-| PORT-75 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `ponto/views.py` :: `def reavaliar_vazios(` |
-| PORT-76 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `ponto/views.py` :: `def recalcular_fechamento(` |
-| PORT-77 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `relatorios/views.py` :: `def espelho_pdf_avulso(` |
-| PORT-78 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `relatorios/views.py` :: `def anexar_espelho_chamado(` |
-| PORT-79 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `core/views.py` :: `def login_view(` |
-| PORT-80 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `colaboradores/views.py` :: `def admitir_colaborador(` |
-| PORT-81 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `colaboradores/views.py` :: `def editar_colaborador(` |
-| PORT-82 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `colaboradores/views.py` :: `def resetar_senha(` |
-| PORT-83 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `colaboradores/views.py` :: `def form_posto(` |
-| PORT-84 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `colaboradores/views.py` :: `def colab_regularizar(` |
-| PORT-85 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `colaboradores/views.py` :: `def desligar_colaborador(` |
-| PORT-86 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `colaboradores/views.py` :: `def reativar_colaborador(` |
-| PORT-87 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `core/views.py` :: `def trocar_senha(` |
-| PORT-88 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `colaboradores/views.py` :: `def conta_bancaria(` |
-| PORT-89 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `colaboradores/views.py` :: `def definir_senha_manual(` |
-| PORT-90 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `colaboradores/views.py` :: `def disparar_onboarding(` |
-| PORT-91 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `colaboradores/views.py` :: `def linhas_transporte(` |
-| PORT-92 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `colaboradores/views.py` :: `def alterar_perfil(` |
-| PORT-93 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `colaboradores/views.py` :: `def resetar_onboarding(` |
-| PORT-94 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `colaboradores/views.py` :: `def toggle_acesso(` |
-| PORT-95 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `colaboradores/views.py` :: `def transferir_posto(` |
-| PORT-96 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `colaboradores/views.py` :: `def cancelar_beneficio(` |
-| PORT-97 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `colaboradores/views.py` :: `def lancar_beneficio_lote(` |
-| PORT-98 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `colaboradores/views.py` :: `def lancar_beneficio(` |
-| PORT-99 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `colaboradores/views.py` :: `def avaliar_solicitacao_beneficio(` |
-| PORT-100 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `colaboradores/views.py` :: `def solicitar_beneficio(` |
-| PORT-101 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `colaboradores/views.py` :: `def configuracao_va(` |
-| PORT-102 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `colaboradores/views.py` :: `def disparar_onboarding_massa(` |
-| PORT-103 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `colaboradores/views.py` :: `def form_empresa(` |
-| PORT-104 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `colaboradores/views.py` :: `def passe_livre(` |
-| PORT-105 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `colaboradores/views.py` :: `def posto_add_colab(` |
-| PORT-106 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `colaboradores/views.py` :: `def posto_remove_colab(` |
-| PORT-107 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `colaboradores/views.py` :: `def toggle_posto(` |
-| PORT-108 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `colaboradores/views.py` :: `def form_praca(` |
-| PORT-109 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `core/views_config.py` :: `def importar_feriados_nacionais(` |
-| PORT-110 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `core/views_config.py` :: `def parametros_sistema(` |
-| PORT-111 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `core/views_config.py` :: `def form_sindicato(` |
-| PORT-112 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `inteligencia/views.py` :: `def marcar_alerta_lido(` |
-| PORT-113 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `inteligencia/views.py` :: `def marcar_todos_lidos(` |
-| PORT-114 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `core/views.py` :: `def onboarding_aceitar_termos(` |
-| PORT-115 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `core/views.py` :: `def concluir_onboarding(` |
-| PORT-116 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `core/views.py` :: `def onboarding_confirmar_contato(` |
-| PORT-117 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `core/views.py` :: `def onboarding_permissoes(` |
-| PORT-118 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `core/views.py` :: `def onboarding_salvar_selfie(` |
-| PORT-119 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `ponto/views.py` :: `def bater_ponto(` |
-| PORT-120 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `ponto/views.py` :: `def criar_cobertura(` |
-| PORT-121 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `ponto/views.py` :: `def salvar_foto_batida(` |
-| PORT-122 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `ponto/views.py` :: `def batidas_offline_pendentes(` |
-| PORT-123 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `ponto/views.py` :: `def notificacao_negada(` |
-| PORT-124 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `ponto/views.py` :: `def regularizar_retorno(` |
+| PORT-69 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `holerite/views.py` :: `def upload_holerite(` |
+| PORT-70 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `ponto/views.py` :: `def aprovar_colaborador(` |
+| PORT-71 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `ponto/views.py` :: `def aprovar_fechamento(` |
+| PORT-72 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `ponto/views.py` :: `def reabrir_colaborador(` |
+| PORT-73 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `ponto/views.py` :: `def reabrir_periodo(` |
+| PORT-74 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `ponto/views.py` :: `def reavaliar_vazios(` |
+| PORT-75 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `ponto/views.py` :: `def recalcular_fechamento(` |
+| PORT-76 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `relatorios/views.py` :: `def espelho_pdf_avulso(` |
+| PORT-77 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `relatorios/views.py` :: `def anexar_espelho_chamado(` |
+| PORT-78 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `core/views.py` :: `def login_view(` |
+| PORT-79 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `colaboradores/views.py` :: `def admitir_colaborador(` |
+| PORT-80 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `colaboradores/views.py` :: `def editar_colaborador(` |
+| PORT-81 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `colaboradores/views.py` :: `def resetar_senha(` |
+| PORT-82 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `colaboradores/views.py` :: `def form_posto(` |
+| PORT-83 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `colaboradores/views.py` :: `def colab_regularizar(` |
+| PORT-84 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `colaboradores/views.py` :: `def desligar_colaborador(` |
+| PORT-85 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `colaboradores/views.py` :: `def reativar_colaborador(` |
+| PORT-86 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `core/views.py` :: `def trocar_senha(` |
+| PORT-87 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `colaboradores/views.py` :: `def conta_bancaria(` |
+| PORT-88 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `colaboradores/views.py` :: `def definir_senha_manual(` |
+| PORT-89 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `colaboradores/views.py` :: `def disparar_onboarding(` |
+| PORT-90 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `colaboradores/views.py` :: `def linhas_transporte(` |
+| PORT-91 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `colaboradores/views.py` :: `def alterar_perfil(` |
+| PORT-92 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `colaboradores/views.py` :: `def resetar_onboarding(` |
+| PORT-93 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `colaboradores/views.py` :: `def toggle_acesso(` |
+| PORT-94 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `colaboradores/views.py` :: `def transferir_posto(` |
+| PORT-95 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `colaboradores/views.py` :: `def cancelar_beneficio(` |
+| PORT-96 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `colaboradores/views.py` :: `def lancar_beneficio_lote(` |
+| PORT-97 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `colaboradores/views.py` :: `def lancar_beneficio(` |
+| PORT-98 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `colaboradores/views.py` :: `def avaliar_solicitacao_beneficio(` |
+| PORT-99 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `colaboradores/views.py` :: `def solicitar_beneficio(` |
+| PORT-100 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `colaboradores/views.py` :: `def configuracao_va(` |
+| PORT-101 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `colaboradores/views.py` :: `def disparar_onboarding_massa(` |
+| PORT-102 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `colaboradores/views.py` :: `def form_empresa(` |
+| PORT-103 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `colaboradores/views.py` :: `def passe_livre(` |
+| PORT-104 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `colaboradores/views.py` :: `def posto_add_colab(` |
+| PORT-105 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `colaboradores/views.py` :: `def posto_remove_colab(` |
+| PORT-106 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `colaboradores/views.py` :: `def toggle_posto(` |
+| PORT-107 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `colaboradores/views.py` :: `def form_praca(` |
+| PORT-108 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `core/views_config.py` :: `def importar_feriados_nacionais(` |
+| PORT-109 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `core/views_config.py` :: `def parametros_sistema(` |
+| PORT-110 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `core/views_config.py` :: `def form_sindicato(` |
+| PORT-111 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `inteligencia/views.py` :: `def marcar_alerta_lido(` |
+| PORT-112 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `inteligencia/views.py` :: `def marcar_todos_lidos(` |
+| PORT-113 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `core/views.py` :: `def onboarding_aceitar_termos(` |
+| PORT-114 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `core/views.py` :: `def concluir_onboarding(` |
+| PORT-115 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `core/views.py` :: `def onboarding_confirmar_contato(` |
+| PORT-116 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `core/views.py` :: `def onboarding_permissoes(` |
+| PORT-117 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `core/views.py` :: `def onboarding_salvar_selfie(` |
+| PORT-118 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `ponto/views.py` :: `def bater_ponto(` |
+| PORT-119 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `ponto/views.py` :: `def criar_cobertura(` |
+| PORT-120 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `ponto/views.py` :: `def salvar_foto_batida(` |
+| PORT-121 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `ponto/views.py` :: `def batidas_offline_pendentes(` |
+| PORT-122 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `ponto/views.py` :: `def notificacao_negada(` |
+| PORT-123 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `ponto/views.py` :: `def regularizar_retorno(` |
 
-## ausencia/ferias (1)
-
-| id | portao | pergunta / juiz alvo | arquivo:impressao |
-|---|---|---|---|
-| AUSE-01 | **corte** | o colaborador esta afastado hoje? | `ponto/views.py` :: `_gravar_colab(colab, 'situacao', {'situacao': 'afastado'})` |
-
-## celula/precedencia (1)
-
-| id | portao | pergunta / juiz alvo | arquivo:impressao |
-|---|---|---|---|
-| CELU-01 | **dinheiro-ate-export** | quantos minutos o dia realizou? | `escala/utils.py` :: `real_por_data[d] = minutos_realizados_do_dia(` |
-
-## turno/marcos (1)
-
-| id | portao | pergunta / juiz alvo | arquivo:impressao |
-|---|---|---|---|
-| TURN-01 | **livre** | o vao entre batidas foi intervalo? | `escala/utils.py` :: `if prev is not None and m + base < prev:` |
-
-## fechamento (19)
-
-| id | portao | pergunta / juiz alvo | arquivo:impressao |
-|---|---|---|---|
-| FECH-01 | **dinheiro-ate-export** | a competencia pode ser aprovada/trancada (o que bloqueia)? | `ponto/views.py` :: `_vz = qs.filter(horas_trabalhadas=0)` |
-| FECH-02 | **dinheiro-ate-export** | a competencia pode ser aprovada/trancada (o que bloqueia)? | `ponto/views.py` :: `tipo_escala__tipo_ciclo='12x36',` |
-| FECH-03 | **dinheiro-ate-export** | a competencia pode ser aprovada/trancada (o que bloqueia)? | `ponto/views.py` :: `if fechamento.turnos_abertos > 0:` |
-| FECH-04 | **dinheiro-ate-export** | a competencia pode ser aprovada/trancada (o que bloqueia)? | `ponto/views.py` :: `if empresa_id and not _pulados:` |
-| FECH-05 | **dinheiro-ate-export** | a competencia pode ser aprovada/trancada (o que bloqueia)? | `folha/views.py` :: `_apv = FechamentoMensal.objects.filter(` |
-| FECH-06 | **livre** | a competencia pode ser aprovada/trancada (o que bloqueia)? | `ponto/views.py` :: `pode_aprovar = total_aprovados == 0 and all(` |
-| FECH-07 | **dinheiro-ate-export** | o que "fechado" quer dizer (qual fronteira barra a escrita)? | `ponto/services/fechamento.py` :: `if fechamento.status == 'aberto':` |
-| FECH-08 | **dinheiro-ate-export** | o que "fechado" quer dizer (qual fronteira barra a escrita)? | `folha/views.py` :: `status__in=('aberto', 'aprovado')  # lei 31/07: aprovar = gerar` |
-| FECH-09 | **livre** | o que "fechado" quer dizer (qual fronteira barra a escrita)? | `ponto/views.py` :: `colaborador=colab, mes=mes, ano=ano, status='aprovado'` |
-| FECH-10 | **livre** | o que "fechado" quer dizer (qual fronteira barra a escrita)? | `folha/services/ranking_he.py` :: `LAVRADOS = ('aprovado', 'exportado')` |
-| FECH-11 | **livre** | qual e a competencia encerrada (a anterior a de hoje)? | `holerite/matriz.py` :: `ini = datetime.date(ano, mes, 1)` |
-| FECH-12 | **livre** | qual e a competencia encerrada (a anterior a de hoje)? | `folha/services/ranking_he.py` :: `f = FechamentoMensal.objects.order_by('-ano', '-mes').values('mes', 'a` |
-| FECH-13 | **livre** | a competencia ja foi entregue (lavrada)? | `chamados/juizes.py` :: `for mes, ano in (ExportacaoDominio.objects.filter(empresa_id=empresa.p` |
-| FECH-14 | **dinheiro-ate-export** | que FechamentoMensal e o da competencia de hoje? | `ponto/views.py` :: `mes = mes_ou(request.POST.get('mes'), hoje.month)` |
-| FECH-15 | **livre** | que FechamentoMensal e o da competencia de hoje? | `ponto/views.py` :: `mes = mes_ou(request.GET.get('mes'), hoje.month)` |
-| FECH-16 | **livre** | que FechamentoMensal e o da competencia de hoje? | `ponto/views.py` :: `mes = mes_ou(request.GET.get('mes'), _hj.month)` |
-| FECH-17 | **livre** | que FechamentoMensal e o da competencia de hoje? | `ponto/views.py` :: `data_turno__month=mes,` |
-| FECH-18 | **livre** | que FechamentoMensal e o da competencia de hoje? | `ponto/views.py` :: `_u_ini = _pa_u(mes, ano, 2)[0]` |
-| FECH-19 | **dinheiro-ate-export** | que FechamentoMensal e o da competencia de hoje? | `ponto/services/fechamento.py` :: `_esc_ini = _pa_esc(mes, ano, 2)[0]` |
-
-## feriado/prazo (13)
+## feriado/prazo (11)
 
 | id | portao | pergunta / juiz alvo | arquivo:impressao |
 |---|---|---|---|
 | FERI-01 | **livre** | o feriado suprime o trabalho do dia? | `chamados/services/fila_por_causa.py` :: `if dia and dia in feriados:` |
-| FERI-02 | **livre** | o feriado suprime o trabalho do dia? | `colaboradores/services/calendario.py` :: `if faixa == 'feriado':` |
-| FERI-03 | **dinheiro-ate-export** | feriado trabalhado paga dobra ou hora simples? | `ponto/motor_calculo_v2.py` :: `self.feriados = set()` |
-| FERI-04 | **dinheiro-ate-export** | feriado trabalhado paga dobra ou hora simples? | `ponto/motor_calculo_v2.py` :: `if feriado and trab_dia > 0:` |
-| FERI-05 | **dinheiro-ate-export** | feriado trabalhado paga dobra ou hora simples? | `ponto/motor_calculo_v2.py` :: `# Feriado: Sumula 146 TST paga TODAS as horas em dobro.` |
-| FERI-06 | **dinheiro-ate-export** | feriado trabalhado paga dobra ou hora simples? | `folha/export.py` :: `_suprime_feriado = (tipo_ciclo == '12x36' and not feriado_12x36_em_dob` |
-| FERI-07 | **dinheiro-ate-export** | feriado trabalhado paga dobra ou hora simples? | `core/regua_cct.py` :: `if _ciclo == '12x36' and r.get('feriado_12x36_em_dobra'):` |
-| FERI-08 | **livre** | feriado trabalhado paga dobra ou hora simples? | `ponto/views.py` :: `hora_extra_100 = request.POST.get('hora_extra_100') == 'on'` |
-| FERI-09 | **livre** | a que competencia (corte a corte) pertence o dia? | `chamados/management/commands/arquivar_competencia_encerrada.py` :: `if data.day >= dia_corte:` |
-| FERI-10 | **livre** | a que competencia (corte a corte) pertence o dia? | `api/views_mensageria.py` :: `dia_inicio_competencia__isnull=True` |
-| FERI-11 | **livre** | a que competencia (corte a corte) pertence o dia? | `colaboradores/views.py` :: `dia_inicio_competencia = min(28, max(2, _dic))` |
-| FERI-12 | **livre** | qual o prazo do DP para responder a justificativa? | `ponto/views.py` :: `criado_em__date__lte=hoje - datetime.timedelta(days=7),` |
-| FERI-13 | **livre** | o que e dia util? | `ponto/management/commands/escalonar_chamados_supervisao.py` :: `return dt.weekday() < 5 and 8 <= dt.hour < 18` |
-
-## batida (2)
-
-| id | portao | pergunta / juiz alvo | arquivo:impressao |
-|---|---|---|---|
-| BATI-01 | **dinheiro-ate-export** | quantas horas este dia vale? | `ponto/motor_calculo_v2.py` :: `periodo.minutos_trabalhados = max(0, duracao)` |
-| BATI-02 | **dinheiro-ate-export** | o dia em aberto bloqueia a folha? | `folha/export.py` :: `classificar_export` |
+| FERI-02 | **dinheiro-ate-export** | feriado trabalhado paga dobra ou hora simples? | `ponto/motor_calculo_v2.py` :: `if feriado and trab_dia > 0:` |
+| FERI-03 | **dinheiro-ate-export** | feriado trabalhado paga dobra ou hora simples? | `ponto/motor_calculo_v2.py` :: `# Feriado: Sumula 146 TST paga TODAS as horas em dobro.` |
+| FERI-04 | **dinheiro-ate-export** | feriado trabalhado paga dobra ou hora simples? | `folha/export.py` :: `_suprime_feriado = (tipo_ciclo == '12x36' and not feriado_12x36_em_dob` |
+| FERI-05 | **dinheiro-ate-export** | feriado trabalhado paga dobra ou hora simples? | `core/regua_cct.py` :: `if _ciclo == '12x36' and r.get('feriado_12x36_em_dobra'):` |
+| FERI-06 | **livre** | feriado trabalhado paga dobra ou hora simples? | `ponto/views.py` :: `hora_extra_100 = request.POST.get('hora_extra_100') == 'on'` |
+| FERI-07 | **livre** | a que competencia (corte a corte) pertence o dia? | `chamados/management/commands/arquivar_competencia_encerrada.py` :: `if data.day >= dia_corte:` |
+| FERI-08 | **livre** | a que competencia (corte a corte) pertence o dia? | `api/views_mensageria.py` :: `dia_inicio_competencia__isnull=True` |
+| FERI-09 | **livre** | a que competencia (corte a corte) pertence o dia? | `colaboradores/views.py` :: `dia_inicio_competencia = min(28, max(2, _dic))` |
+| FERI-10 | **livre** | qual o prazo do DP para responder a justificativa? | `ponto/views.py` :: `criado_em__date__lte=hoje - datetime.timedelta(days=7),` |
+| FERI-11 | **livre** | o que e dia util? | `ponto/management/commands/escalonar_chamados_supervisao.py` :: `return dt.weekday() < 5 and 8 <= dt.hour < 18` |
 | SELO-MORDE-DO-PASSIVO-AFIRMA-MAIS-DO-QUE-MEDE | **O caso que MORDE de `materializar_passivo_validado` afirma mais do que a medicao sustenta** (achado MEDIDO 20/10 na espera da suite do comboio, pela ESMERIL-DO-MARCO; nao e pedido dele). O selo anti-vacuidade existe e passa, mas a asercao dele e mais larga que o fato que a sonda mediu: passa por ausencia de sinal em parte do que promete. PERGUNTA: qual par de valores diferentes faz o selo ficar VERMELHO se a costura sair do lugar, e ele esta no caso? | **FILA** -- nao medido, so nomeado. Nada curado, nada afirmado sobre o produto: o que se sabe e que a asercao e mais larga que a medida. | -- | ORIGEM provavel: o caso MORDE nasceu junto da porta e nunca foi reapertado depois que a porta mudou. Lei que manda: SELO ANTI-VACUIDADE E REGRA, NAO REMENDO. | 20/10 02:2x |
 | MARCO-DO-PAR-DE-1490-MIN-NAO-FOI-MEDIDO | **O par de 1490 min tem um marco em 13/10 09:50 que nunca foi MEDIDO** (achado 20/10 na espera da suite, lastro em `logs/o317/` e nas sondas `parceiro_1490_20-10*.out`; nao e pedido dele). O par foi lido na medicao da regua e o marco de 13/10 09:50 entrou como DADO sem que ninguem perguntasse de qual autoridade ele sai. PERGUNTA: o marco vem da celula, do template ou da aritmetica, e qual leitor o usa hoje? | **MEDIDO 20/10 09:2x: o `09:50` NAO e marco** -- e a batida que o lote planta (pergunta 43631, `orfao_14h`, 13/10), em `logs/o261/probe723_20-10.out`. Dia conferido: `MotorComercial` 6x1, teto do par 12h20. **FILA** com o resto: por que o motor contou 1490 min acima do teto de 14 h. | -- | Lei que manda: A GRADE e fonte unica de previsto, e TESTEMUNHA LE, NAO RECALCULA. Se o marco nao sai da celula, ha derivador paralelo. | 20/10 02:2x |
 | ORFAOS-L-111-NO-FECHAMENTO-E-NO-ESPELHO | **Tres funcoes de nivel de modulo sem chamador de producao** (censo por AST no esmeril do marco de 20/10, `app/` sem testes, main ate HEAD): `ponto/services/fechamento.py::marco_da_competencia`, `ponto/services/espelho.py::montar_semanas` e `ponto/services/espelho.py::resumo_escala`. Pela **L-111** funcao que perdeu o ultimo chamador NAO e divida quitada: e um SEGUNDO juiz da pergunta da familia esperando leitor novo, e se apaga no ato com lapide no sitio, levando os testes que a sustentavam. **NAO foram criadas por este marco** -- sao PRE-EXISTENTES, e por isso a ESMERIL-DO-MARCO manda virarem linha de fila em vez de trabalho agora. | **FILA** -- nomeadas, nao apagadas. O censo que as achou e de CODIGO (AST), nao de banco; antes de apagar, confirmar zero chamador na arvore inteira e nos templates. | nenhum aval pedido: achado de esmeril, destino decidido por mim pela AUTONOMIA-DE-CODIGO item 4 | as tres saem num pouso de instrumento ou junto da proxima fatia que tocar `fechamento.py`/`espelho.py`, nunca num commit so de limpeza | 20/10 03:4x |
