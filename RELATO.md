@@ -2318,6 +2318,8 @@ PUXA FURO-APURADO-FALSE-EM-VEZ-DE-NONE -> DIA-DA-BATIDA-JUIZ-UNICO causa E: divi
 - 17:40 superado GESTAO-DE-CAMPO-PAINEL p1/cadeia_v2.rc (17:40 rc=1) -- a cadeia antiga, no lugar dela a cadeia_v3
 - 17:43 colhido GESTAO-DE-CAMPO-PAINEL p1/r3/r.rc (17:42 rc=0) -- commit daa2af774: controle 173+85+27 verdes, RED com 36 falhas, ruff 0
 - 17:44 colhido GESTAO-DE-CAMPO-PAINEL p1/mr3/r.rc (17:43 rc=0) -- m20 e m24 mortos; com a mr2, os 31 mutantes da parte 1 mortos. Falta a volta_v2 para o opus verificador
+- 17:50 colhido GESTAO-DE-CAMPO-PAINEL p2/r1/r.rc (17:50 rc=1) -- 1a prova da parte 2: RED com 39 erros e 184 vizinhos verdes; 23 falhas dos testes novos porque gravavam fora de uma requisicao (a trilha se assina sistema:test), corrigido na r2
+- 17:54 GESTAO-DE-CAMPO-PAINEL parte 2 escrita e em commit na copia (66bf6ea4a): lista unica de atos, tres planilhas, gaveta do dia, PDF e o atalho na consulta situacional. RED com 58 erros na r3, 33 testes verdes, clique no Chromium nas duas cascas. A lista passou por 120 dias de trilha real, so leitura: 13.053 atos de 31 contas, nenhuma frase quebrada, 0,4 s (s_frases2.txt)
 - 16:24 PUXADA O196 -> dossie no Codex, teto 2 voltas: (1) o defeito existe, conferido em recalcular_fechamento.py:57-71 (a foto le so FechamentoMensal); (2) 597 colabs com linha diaria; (3) a unica saida existente e um script avulso da comp 10 em bin/, ao lado da porta; (4) so le o resultado da lavra; (5) 2 voltas. Mao unica: opus final antes do pouso
 - 16:24 colhido IA-RESPONDE-INDISPONIVEL inteira_f1/r.rc (16:23 rc=0) -- suite inteira do prazo com a frase: 21553 testes, 0 vermelhos. A trava do Enter, se autorizada, muda a arvore e pede suite nova
 - 16:26 colhido O121 mensal_fora/r.rc (16:25 rc=0) -- quem esta fora do universo NAO vai no TXT; o mensal gravado e sobra parada. So o desligado com demissao anterior a janela sai do universo. Falta medir o risco oposto: alguem fora do universo com batida na janela ficaria sem receber. Sonda conferida, com batidas e status somados por mim, largada na sombra (sonda_fora)
@@ -18958,6 +18960,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**24/12 17:52:44 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:61031e24f9 (805 car., na trilha privada)
 
 **24/12 17:26:17 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:e978a9c61f (535 car., na trilha privada)
 
