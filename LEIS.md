@@ -668,6 +668,8 @@ Estavam no indice como vigentes e alguma clausula nao tem efeito. Gerada do ESTA
 - `B3-FORMA-DO-PAREI-2312-2136` (resposta de 23/12, obra V3-BATERIA-DE-CASOS-PELA-REGRA: rearme da B3 feito no terminal dele; o pedido de B3 no topo do RELATO se escreve `PAREI: ! <OBRA> B3`, forma que o rearme marca sozinho; sem lei nova)
 - `GESTAO-DE-CAMPO-POSTOS-DO-SUPERVISOR-2312-2255` (corte de 23/12, obra GESTAO-DE-CAMPO-POSTOS: tela em Configuracoes onde a empresa diz os postos de cada supervisor, pelo cadastro que ja existe; um posto, um supervisor; a permissao do icone fica para a fatia em que o celular ler posto real; teto de 2 voltas, no fim da fila; excecao escrita ao item (2) da ENTRADA-DE-OBRA; sem lei nova)
 - `IA-RESPONDE-INDISPONIVEL-LARGA-O-ENTER-2312-2256` (resposta de 23/12, obra IA-RESPONDE-INDISPONIVEL: libera a largada do pouso da trava do Enter; clique errado volta a versao anterior na hora; sem lei nova)
+- `RUNNER-PROVA-DO-VERDE-FALSO-2312-2110` (corte de 23/12, obra ESMERIL-DA-FABRICA: so uma prova na VM, com true, false e sleep, para dizer se existe um fato que separa o fim de verdade da parada no meio; nao reabre a construcao do registro, que segue decisao do Ronald; sem lei nova)
+- `O196-LIBERA-POUSO-2312-2325` (resposta de 23/12, obra O196: libera a largada do pouso_1, que so faz o merge com a suite, a bateria de selos e o ensaio do dia verdes; prova vermelha encerra a obra; sem lei nova)
 
 ## CORTES que viraram lei
 
