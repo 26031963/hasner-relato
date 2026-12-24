@@ -2229,6 +2229,8 @@ PUXA FURO-APURADO-FALSE-EM-VEZ-DE-NONE -> DIA-DA-BATIDA-JUIZ-UNICO causa E: divi
   (3) o M3 morria porque o desligamento nem acontecia, nao pela ordem. Destino: mutante novo M3b (confere antes de gravar e so le depois) em recorte_postos3c; a conta vale 10 mais ele.
   (4) sem teste para "ja estao atualizados" e para o 409 no Chromium. Destino: BACKLOG, na linha da obra.
 - 11:36 colhido GESTAO-DE-CAMPO recorte_postos3c/r.rc (11:36 rc=0) -- mutante da ordem M3b morto pelo motivo certo: lote, transferir e desfazer dao "SupervisaoRecusada not raised" e a tela 200 em vez de 409; agora sao 11 mortos pela regra deles
+- 11:44 colhido GESTAO-DE-CAMPO inteira_p1/r.rc (11:44 rc=0) -- inteira do 1o pouso VERDE na pista3: 21698 testes, 0 vermelhos, 15 min 32 s, foto igual a 79d36a24c
+- 11:44 DESPACHO GESTAO-DE-CAMPO-POSTOS: leitura final do 1o pouso -> OUTRO opus (final_postos3; mesmo agente le o 2o quando a inteira_p2 fechar)
 - 18:54 colhido O121 volta_nome/r.rc (18:50 rc=0) -- 21.571 testes, 0 vermelhos, nas tres partes; verif_nome segue no Codex
 - 18:44 colhido ESMERIL-DA-FABRICA entrada_isolamento/r.rc (18:43 rc=0) -- NAO ABRE: jaula, montagem e pista por peso ja entregam a maior parte; o resto dependia do registro. Zero volta de construcao. Sobra apurar 63 recibos rc71 de volta sem causa escrita em 7 dias
 - 18:44 CORRECAO da linha de cima: a pista por peso tem o codigo na main (853f33cfc), mas nao esta instalada nas pistas (adiada pelo aval PISTA-PESO-INSTALA-DEPOIS-2312-1501); meu brief disse "pousada" e o laudo a contou como entregue. O NAO ABRE segue: ela e obra propria, ja construida, e os 63 rc71 se remedem depois da instalacao
@@ -18873,6 +18875,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**24/12 11:44:53 disjuntor (NEGOU B3-SEM-OBRA)** -- agente principal -- Agent verificador -- alvo sha1:622ca29f26 (38 car., na trilha privada)
 
 **24/12 11:23:07 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:fcc3b6acb8 (626 car., na trilha privada)
 
