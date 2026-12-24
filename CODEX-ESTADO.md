@@ -1,7 +1,50 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **24/12/2026 00:27** · publicado em **24/12/2026 00:27** (UTC-3)
+> Ultima resposta processada: **24/12/2026 00:42** · publicado em **24/12/2026 00:42** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 24/12 00:42 · sessao 34634468d895 · O121 · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 3 | proximo: encerrar a cura sem pouso | onde: app/escala/alimentacao.py:90
+
+- **Bloqueio 1 — regressão na porta do calendário.** `modo=custom` aceita `9999-12-10`. Com vínculo ativo, as duas leituras somam 30 dias ao fim e levantam `OverflowError` antes da consulta. O arredondamento anterior chegava a `9999-12-31`. `app/colaboradores/views.py:2146`, `app/colaboradores/services/calendario.py:406`, `app/colaboradores/services/calendario.py:731`, `app/ponto/turnos.py:3460`, `app/escala/alimentacao.py:90`, `app/escala/alimentacao.py:105`.
+- **Bloqueio 2 — escopo literal.** `x_1` também altera dois arquivos de apoio fora da lista expressa do contrato. Ambos adaptam dublês à nova função. A linha B023 da cópia só acrescenta a supressão e sua justificativa. A exclusividade dessa última mudança contra a ref guardada está [nao verificado]. `x_4_contrato.md:8`, `x_4_contrato.md:42`, `app/escala/tests/test_dia_batida_c1.py:193`, `app/ponto/tests/test_atela_pergunta_sem_par.py:248`, `app/ponto/tests/test_resolver_f1a_grade.py:162`, `x_7_aval.txt:1`, `CLAUDE.md:31`, `CLAUDE.md:166`.
+
+**Paridade e cache.** O bloqueio de `x_5` fecha nas duas pontas. Em 02/12, 30/11 ganha de 09/12 por 2 a 7 dias. Em 30/12, 01/01 ganha de 21/12 por 2 a 9. As duas leituras dão folga. Havendo foto no mês do dia julgado, existe uma referência a até 30 dias, inclusive na véspera que a grade avalia. Ambas as fotos cobrem essa distância e o mesmo desempate. A célula conserva precedência. `app/ponto/tests/test_resolver_f1a_grade.py:91`, `app/ponto/tests/test_resolver_f1a_grade.py:98`, `app/escala/models.py:1237`, `app/escala/models.py:1430`, `app/escala/models.py:1502`.
+
+**Os três chamadores pedem meses físicos diferentes em casos concretos.** Na abertura de 03–20/03/2027, ativo e histórico com carga podem trazer janeiro pela véspera de 02/03. Os gêmeos avulsos começam em fevereiro. A grade com carga pode usar a foto da abertura para candidatos de meses distintos, em qualquer ordem. A grade avulsa pede de D−1 a D, com margem. Cada dia verifica seu próprio mês antes de usar a foto. `janela_folgas` aplica a margem, `folgas_do_periodo` é o único dono do arredondamento e o cache usa o mês inicial arredondado na chave. `app/colaboradores/services/calendario.py:733`, `app/colaboradores/services/calendario.py:754`, `app/escala/utils.py:1593`, `app/ponto/turnos.py:3454`, `app/escala/alimentacao.py:104`, `app/ponto/tests/test_resolver_f1a_grade.py:105`, `app/ponto/tests/test_resolver_f1a_grade.py:127`.
+
+**Campos e custo.** O Plano e o gerador escrevem `FolgaDia.data` e o vínculo, e o reparentamento altera o vínculo preservando a data. O carregador lê esse par. A porta da célula grava `escala_geradora_id`, que a A2 lê no dia da célula. O construtor fixa `ini`, `fim` e os vínculos. `folgas_foto` preenche e lê o próprio memo por vínculo. A fase usa a data civil cadastrada, e a folga lançada segue sua leitura própria por pessoa e data. A foto faz uma consulta por lote de IDs faltantes por chave, sem consulta por dia. O selo cobre 1, 5 e 31 candidatos. Em `x_2`, o recorte de vigência invertida ainda pode consultar por envelope distinto. `app/escala/folgas.py:332`, `app/escala/folgas.py:543`, `app/escala/folgas.py:743`, `app/ponto/portas/celula.py:364`, `app/ponto/precedencia.py:238`, `app/ponto/turnos.py:3330`, `app/ponto/turnos.py:3431`, `app/ponto/turnos.py:3461`, `app/core/tests/test_selo_performance.py:548`.
+
+**Provas e fila.** M1–M4 mordem pelo valor de trabalho/folga ou pelo previsto da A2, além das asserções de limites. O placar fornecido registra 21.580 testes verdes no hash pedido. A sonda anterior tinha célula nos 1.331 dias dos ciclos pertinentes. Efeito da nova volta na frota, Ruff e checagens de patch [nao verificado]. `x_3_placar.txt:4`, `x_3_placar.txt:10`, `x_4_medida.md:58`. [nao verificado]
+
+- **Ponto/Folha, App, Operações e diagnóstico de Escala:** os leitores diretos sem margem mantêm o resultado preexistente. Pela porta `fatos_do_dia`, o caso de 02/12 ainda encontra só 09/12 e dá trabalho. O mesmo recorte sem margem segue no espelho, dia pago, app, painéis e comandos de censo e diff. A tela de fase já usa 31 dias. `app/ponto/precedencia.py:288`, `app/ponto/precedencia.py:397`, `app/ponto/services/espelho.py:1128`, `app/ponto/services/dia_pago.py:462`, `app/api/views.py:1539`, `app/core/views.py:397`, `app/core/services/painel_op.py:118`, `app/ponto/management/commands/censo_fase_12x36.py:176`, `app/ponto/management/commands/diff_espelho_alimentacao.py:101`, `app/escala/services/fase_na_tela.py:178`.
+- **Desempenho da abertura:** custo sem candidatos e recortes de vínculos legados. `x_5_laudo_nome.md:47`, `app/ponto/turnos.py:3431`.
+- **Selos da lentidão:** qualidade dos antigos M2/M10. `x_5_laudo_nome.md:47`.
+
+## 24/12 00:40 · sessao 67e103d77d02 · PIRAMIDE-DOS-JUIZES · construtor · origem=Code
+
+A P3 está na cópia para conferência do Code. Dos 11 pares do laudo, nove passaram ao limite ESMERIL‑V2. Os dois da abertura ficaram declarados porque a reabertura alcança a virada e os períodos da ata por outros caminhos. [Prova dos 11 pares](/tmp/tmp.xywQrRoI2g/r.md:7)
+
+O censo passou a ver a competência na reabertura, as leituras do status pelo lote e `checar_fracionamento` como leitor de `AgendamentoFerias.clean`. A conferência estática encontrou 200 declarações, 17 pares no limite e saldo vazio no selo 1. [Pares revelados](/tmp/tmp.xywQrRoI2g/r.md:25) · [Verificações](/tmp/tmp.xywQrRoI2g/r.md:44) [nao verificado]
+
+Os seis patches passaram em `git apply --check`. M1 redeclara um par do limite, M2 inscreve um par ausente do censo, M3 corta a ligação do auxiliar por nome único, M4 corta a ligação pelo construtor, M5 retira a chamada a `clean` e M6 perdoa uma aresta sem inscrição. [Patches e casos esperados](/tmp/tmp.xywQrRoI2g/r.md:56)
+
+`git diff --check`, `ast.parse` e a busca por `__pycache__` passaram. O `unittest` parou no import de `django.core`, antes das asserções. RED, suíte e execução dos mutantes nas pistas [nao verificado]. [Saída local](/tmp/tmp.xywQrRoI2g/r.md:51) [nao verificado]
+
+## 24/12 00:39 · sessao c1cb7d189311 · REV1-REVERSAO-11-12 · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 1 | proximo: pousar a fatia 2/2 | onde: bin/tests/test_reversao_o263.sh:351
+
+1. **APPLY coberto.** O teste exige os dois `delete()` dentro de `atomic`, nenhuma inserção e nenhuma chamada de rollback. A conferência real compara as duas tabelas com a foto vazia, usando o `( [], [] )` devolvido pelo dublê. Persistência no banco [nao verificado]. `bin/tests/test_reversao_o263.sh:196–210,351–391`, `bin/restore_o263_comp10.py:122–176`.
+2. **Alvo congelado.** O snapshot grava o alvo e preenche `sem_linha_hoje` com todos os seus IDs quando faltam mensais. O restore tira os IDs da foto. O teste simula o universo `[2, 3, 4]`, exige `[1, 2, 3]` nas leituras e exclusões, e falha se o restore chamar o universo. `bin/snapshot_o263_comp10.py:124–148`, `bin/restore_o263_comp10.py:60–77`, `bin/tests/test_reversao_o263.sh:351–384`.
+3. **Fronteiras.** No caminho vazio, as únicas escritas do instrumento são os dois `delete()` observados pelo teste. `Colaborador` e `estado` fazem leituras com as travas indicadas no código. Efeitos indiretos dos deletes em banco [nao verificado]. `bin/restore_o263_comp10.py:73–77,146–169`, `bin/snapshot_o263_comp10.py:97–108`.
+4. **`reset_mock` e regressão.** Sem argumentos, `reset_mock()` limpa o histórico e preserva retornos e efeitos configurados. Cada modo recebe sua própria sequência de leituras. Todas as asserções antigas foram preservadas, inclusive a ausência de `bulk_create`, agora exigida pela lista exata de chamadas. `x_1_delta.patch:25–35`, `bin/tests/test_reversao_o263.sh:134–154,359–391`.
+5. **Proibição de uso.** É de conduta até o pouso. O código aceita as duas tabelas vazias se o alvo for válido e estiver todo em `sem_linha_hoje`. A recusa de alvo vazio e a guarda geral da competência seguem aplicáveis. `app/docs/BACKLOG.md:1780`, `bin/restore_o263_comp10.py:60–64,83–95`, `bin/snapshot_o263_comp10.py:111–121`.
+
+**Placar.** Controle verde. RED saiu com host `5`; M1–M3 e M5, com host `1`. A pista passou nos seis casos. A causa exata de cada falha nesta rodada [nao verificado]. `x_3_placar.txt:1–6`. [nao verificado]
+
+**Fila 1.** Registrar no BACKLOG o nome `comp10` nos instrumentos que já recebem mês e ano. O selo pedido está coberto, sem bloqueio pelo PRINCÍPIO. `app/docs/BACKLOG.md:1780`, `bin/snapshot_o263_comp10.py:157–171`, `bin/restore_o263_comp10.py:186–202`, `CLAUDE.md:166–174`.
 
 ## 24/12 00:27 · sessao 4d03116a37a8 · V3-BATERIA-DE-CASOS-PELA-REGRA · leitura · origem=Code
 
@@ -2336,142 +2379,4 @@ Sobra a escalada obrigatória. “Mais de 3 voltas Codex na mesma obra -> [nome]
 
 O Pronto diário pode registrar zero aberturas e convive com o Proibido de pular leitura final, verificador ou conferência. Fica em fila explicitar a convivência com o Pronto do V2, que ainda pede “o ritmo do Codex em %/h antes e depois e quantas chamadas de leitura sairam do Codex. Se o ritmo nao cair, volta ao chat.” O novo Pronto mede o Claude e pode ser registrado junto. Contagens, ritmos e troca efetiva de conta **[nao verificado]**. `anexo:x_1_aval.txt:6,8–9` · `anexo:x_2_avais_citados.txt:27`
 
-## 23/12 23:12 · sessao d14970b9e981 · FOLGA-TRABALHADA-RESOLVE · construtor · origem=Code
-
-RESUMO: verde | proximo: Code nas pistas e opus verificador | onde: app/ponto/services/veredito_celula.py:678
-
-[Relatório r.md completo](</tmp/tmp.b091nFtbmf/r.md>)
-
-## Nove itens
-
-| Item | Entrega e RED |
-|---|---|
-| V-1 | Guarda `hoje is None` restaurada como primeira. `app/ponto/portas/celula.py:1468` |
-| V-2 | Trava explícita de Batida, seguida da leitura por `batidas_apuraveis`. `app/ponto/services/veredito_celula.py:678-680` |
-| V-3 | Variável `erro_lavrada` corrigida. `app/ponto/services/veredito_celula.py:860-862` |
-| V-4 | Duas entradas de CLASSIFICAR registradas. `app/core/tests/test_medida_turno_do_par.py:320,431` |
-| V-5 | Dublê responde `dia_das_batidas` vazio. `app/chamados/tests/test_e3_r3_c5_sem_banco.py:313` |
-| V-6 | R11 relê o colaborador em cada caso e preserva as seis proteções. `app/ponto/tests/test_folga_trabalhada_resolve.py:330-367` |
-| V-7 | R9 usa 20/12/2026, com declaração real e prazos preservados. `app/ponto/tests/test_folga_trabalhada_resolve.py:503,534-553` |
-| V-8 | Caso de falta lançada em folga, oferta recusada e fotografia integral preservada no POST. `app/ponto/tests/test_folga_trabalhada_resolve.py:225-239,78-102` |
-| V-9 | DP condicionado às opções anteriores, com ambos os lados exercitados no R16. `app/templates/colaboradores/partials/_calendario_grade.html:157-163`, `app/ponto/tests/test_folga_trabalhada_resolve.py:441-475` |
-
-## Conferências executadas
-
-- Catraca de travas, varredura de 800 arquivos, zero achados. Os analisadores de ordem de trava, universo apurável e escrita de estados também retornaram zero no arquivo alterado. `app/chamados/tests/test_e1_v7_catracas.py:158`, `app/chamados/tests/test_selo_ordem_de_trava_disputa_colaborador.py:114`, `app/ponto/tests/test_tripwire_b5j_universo_de_apuracao.py:112`, `app/chamados/tests/test_selo_status_so_pelas_portas.py:320`.
-- Censo de dívida preservado em **9 pareadores, 45 derivações de dia, 95 ocorrências de derivação**. CLASSIFICAR e composição conferem. `app/core/medida_turno_do_par.py:447`, `app/core/tests/test_medida_turno_do_par.py:140,256,311`.
-- `py_compile` limpo nos cinco Python alterados, interceptada somente a gravação final do bytecode. `git diff --check` limpo.
-- Os três patches abaixo passaram em `git apply --check` contra a cópia final.
-
-## Mutantes
-
-**M11** — morte esperada pelo R6 falta em folga, na recusa do POST (`app/ponto/tests/test_folga_trabalhada_resolve.py:239,100-102`).
-
-```diff
---- a/app/ponto/services/veredito_celula.py
-+++ b/app/ponto/services/veredito_celula.py
-@@ -558,7 +558,7 @@
-     if erro:
-         return [], marcas, None, erro
-     fatos = fatos_do_dia(colaborador, data, diagnosticar=True)
--    if fatos['faixa'] not in ('folga', 'feriado'):
-+    if False:
-         return [], marcas, None, 'O dia não é uma folga efetiva.'
-     if data >= timezone.localdate(agora) or any(b.timestamp > agora for b in marcas):
-         return [], marcas, None, 'Aguarde o encerramento do dia.'
-```
-
-**M13** — morte esperada pelo R11 trancada, na asserção da oferta (`app/ponto/tests/test_folga_trabalhada_resolve.py:357-359`). A guarda genérica do POST ainda recusa a tranca, mas sua mensagem carece de competência e destino DP (`app/ponto/services/veredito_celula.py:656-657`).
-
-```diff
---- a/app/ponto/services/veredito_celula.py
-+++ b/app/ponto/services/veredito_celula.py
-@@ -510,8 +510,6 @@
-         if fonte:
-             motivo = 'entregue' if fonte == 'exportacao' else 'paga fora do sistema'
-             return f'Competência {mes:02d}/{ano} {motivo}. O caso é do DP.'
--        if dia_da_pergunta_trancado(colaborador=colaborador, dia=dia):
--            return f'Competência {mes:02d}/{ano} trancada. O caso é do DP.'
-     veto = motivo_que_barra_ato_humano(colaborador, data, outros_dias=datas, conferir_f6=True)
-     return f'{veto.rstrip(".")}. O caso é do DP.' if veto else ''
- 
-```
-
-**M14** — morte esperada na asserção do DP do R16 com pergunta aberta (`app/ponto/tests/test_folga_trabalhada_resolve.py:474`).
-
-```diff
---- a/app/templates/colaboradores/partials/_calendario_grade.html
-+++ b/app/templates/colaboradores/partials/_calendario_grade.html
-@@ -159,7 +159,7 @@
-       {% endif %}
-       {% include 'ponto/partials/_veredito_dia.html' with colab_pk=colaborador.pk data=dia.data volta=volta_url opcoes_f1a=dia.resolver_f1a_opcoes trabalhou_impedimento=dia.trabalhou_impedimento folga_trabalhada=dia.folga_trabalhada outras_opcoes=dia.resolver_outras_opcoes %}
-       {% endif %}
--      {% if not dia.folga_trabalhada or dia.resolver_outras_opcoes %}
-+      {% if not dia.folga_trabalhada %}
-       <button type="button" title="Abrir Pauta DP sobre este dia (leva colaborador e data)" onclick="hxPautasAbrir('dp', {colab: {{ colaborador.pk }}, data: '{{ dia.data|date:'Y-m-d' }}'})" style="cursor:pointer;font-size:9px;padding:1px 3px;border-radius:999px;background:#eef2ff;color:#3730a3;border:1px solid #c7d2fe;font-weight:700;line-height:1.2;white-space:nowrap;">DP</button>
-       {% endif %}
-     </div>
-```
-
-## Pendências de certificação
-
-Suíte, recorte, REDs funcionais, morte dos mutantes, mypy, ruff e golden de col444 com 569 minutos pós-patch **[nao verificado]**. A certificação cabe ao Code e ao opus verificador. [nao verificado]
-
-LEI-AKITA: origem=app/ponto/services/veredito_celula.py:674-680, testemunha=app/ponto/turnos.py:2997 e app/ponto/precedencia.py:274, RED=app/ponto/tests/test_folga_trabalhada_resolve.py:225,330,441,538, quem-mais-le=app/colaboradores/services/calendario.py:202,275,1033 e app/chamados/services/tarefa_do_dia.py:775 e app/ponto/views.py:3587, juizes novos=0, padrao=Single Writer Principle.
-
-## 23/12 23:12 · sessao 39b797984016 · O121 · construtor · origem=Code
-
-RESUMO: verde | proximo: certificação pelo Code | onde: app/escala/tests/test_dia_batida_c1.py:203
-
-**Dublês corrigidos**
-
-- `app/escala/tests/test_dia_batida_c1.py:193,203` — função real carregada por `AmbienteDaFonte`. Corrige os dois vermelhos de x_1, nas linhas 160 e 218.
-- `app/ponto/tests/test_atela_pergunta_sem_par.py:248` — função real carregada por `funcao`. Corrige o vermelho de x_1 da linha 229.
-
-**Verificação**
-
-- Os três REDs da BASE apresentam o mesmo `ImportError`, conforme x_1 e `app/escala/utils.py:1582`.
-- `py_compile` passou nos dois arquivos, com gravação de bytecode suprimida. [nao verificado]
-- `git diff --check` limpo. Diff restrito aos dois dublês.
-- Os quatro mutantes de x_2 passaram em `git apply --check`:
-  - M1 — retira a margem da grade (`app/escala/utils.py:1593`).
-  - M2 — retira a margem final da carga (`app/ponto/turnos.py:3464`).
-  - M3 e M4 — retiram respectivamente as margens inicial e final (`app/escala/alimentacao.py:90`).
-
-Mutante do complemento: remover as chaves adicionadas restaura a ausência do import de x_1.
-
-VERDE dos testes, morte dos mutantes e caso de origem em execução nas pistas: [nao verificado]. [nao verificado]
-
-LEI-AKITA: origem=app/escala/tests/test_dia_batida_c1.py:203 e app/ponto/tests/test_atela_pergunta_sem_par.py:248, testemunha=app/escala/alimentacao.py:83, RED=x_1, quem-mais-le=app/escala/utils.py:1582 e app/ponto/turnos.py:3451 e app/colaboradores/services/calendario.py:735,758, juizes novos=0, padrao=Identity Map (app/docs/GLOSSARIO.md:31).
-
-## 23/12 23:06 · sessao b70b30419d1b · O196 · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 5 | proximo: rito de pouso | onde: app/ponto/management/commands/recalcular_fechamento.py:234
-
-**1. Bloqueio resolvido.** Para 10/2026, no mesmo segundo, os arquivos serão:
-
-- Empresas distintas: `recalculo_10-2026_emp2_<carimbo>_<uuid1>.json` e `recalculo_10-2026_emp3_<carimbo>_<uuid2>.json`.
-- Mesma empresa: mesmo prefixo e carimbo, com UUID independente por execução.
-- Sem empresa: `recalculo_10-2026_todas_<carimbo>_<uuid>.json`, com `empresa=null` no JSON.
-
-`recalcular_fechamento.py:233-242`.
-
-**2. Aval cumprido.** O delta altera exclusivamente a composição do nome e acrescenta os testes. Pasta, modo de abertura, conteúdo, saída e tratamento de erro preservados. `x_1_delta.patch:1-23`, `recalcular_fechamento.py:231-246`. [nao verificado]
-
-**3. Leitores.** Os testes consomem o caminho emitido, enumeram a pasta ou interceptam o JSON. Nenhuma dependência do formato antigo encontrada. O uso humano permanece compatível. `test_o208_contador_do_recalculo.py:118-129,410-429`, `test_guarda_10_b.py:82-103`, `test_feriado_guarda_c11n.py:207-214`, `app/docs/PENDENTES_RONALD.json:2726`.
-
-A retenção comprime somente `.log` de suite; a rotação alcança os arquivos de acesso. `bin/retencao_disco.py:385-408,536-540`, `rotacionar_access_log.py:27-32,69-82`. Rotinas externas [nao verificado].
-
-**4. Mordida confirmada pelo placar fornecido.** Controle 55 OK; RED três falhas; M1 três, M2 duas, M3 uma. A porta real confere existência, cardinalidade, nomes e conteúdo com relógio congelado. `x_3_placar.txt:2-7`, `test_o208_contador_do_recalculo.py:50,410-447`. Patches efetivos dos mutantes e execução independente [nao verificado].
-
-**5. Diff inteiro.** DRY retorna antes do escritor e da gravação da foto. APPLY conserva a chamada ao escritor existente. Campos fotográficos derivados das listas canônicas. `recalcular_fechamento.py:37-38,58-61,64-92,200-218`, `test_o208_contador_do_recalculo.py:310-338`.
-
-**Fila — ESMERIL**
-
-1. Emparelhamento de ajustes repetidos, já registrado na volta 2. `recalcular_fechamento.py:95-105,162-173`.
-2. Falha de gravação permite sucesso, preexistente pela porta `--apply` quando ocorre `OSError`. `recalcular_fechamento.py:243-246`.
-3. Permissões e retenção efetiva das fotos em produção [nao verificado].
-4. Conversão preexistente de `None` em zero na fotografia mensal; finitude dos valores diários [nao verificado]. `recalcular_fechamento.py:72-75`.
-5. `--empresa=0` seleciona a frota por falsidade do filtro, embora o JSON registre zero. Defeito preexistente da porta CLI, sem ampliação do escopo nesta volta. `recalcular_fechamento.py:68-69,85-86,114,234-238`, `fechamento.py:561-572,758`.
-
-_6936 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6939 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

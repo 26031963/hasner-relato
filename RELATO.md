@@ -2023,6 +2023,18 @@ PUXA FURO-APURADO-FALSE-EM-VEZ-DE-NONE -> DIA-DA-BATIDA-JUIZ-UNICO causa E: divi
 - 00:22 aval PIRAMIDE-P3-ULTIMA-VOLTA-2412-0022 recebido. DESPACHO PIRAMIDE-DOS-JUIZES: conferencia do aval -> Codex verificador | ultima volta -> Codex construtor_p10, abre com ela verde | prova -> pistas e bateria | verificador -> Codex | leitura final -> opus. O item (5) ja estava feito desde 00:15: as duas seguem em 1753bc8d3
 - 00:26 colhido PIRAMIDE-P3-ULTIMA-VOLTA-2412-0022 r.rc (00:25 rc=0) -- conferencia verde; construtor_p10 aberto na copia dele
 - 00:27 colhido V3-BATERIA-DE-CASOS-PELA-REGRA escreve_dados2/r.rc (00:27 rc=0) -- sonda dos 6 casos lida inteira: so leitura, sem nome nem CPF, texto livre so como tamanho; armada na sombra depois do ensaio e da bateria da O196. A escala do contrato assinado nao esta no banco: segue [nao verificado]
+- 00:38 PUXADA REV1-REVERSAO-11-12 fatia 2/2 -> entra na juncao da PISTA-PESO com a REGISTRO-LIMPO, que ainda nao tinha largado: so o selo do APPLY da foto vazia (5971bf18d, provado em 21/12 21:02: controle verde, RED vermelho, 4 defeitos plantados pegos). Juncao nova d717231e8, refs/guardado/pista-registro; o selo passa na copia (14 testes). Uma inteira e uma bateria servem as tres
+- 00:38 superado REGISTRO-LIMPO inteira_pr/r.rc (00:37 rc=9) -- parado por mim antes de largar, trocado por inteira_pr2 na juncao nova
+- 00:38 superado REGISTRO-LIMPO host_pr/r.rc (00:37 rc=9) -- parado por mim antes de largar, trocado por host_pr2 na juncao nova
+- 00:38 DESPACHO REV1-REVERSAO-11-12 fatia 2/2: leitura do selo -> Codex verificador (verif_rev5b) | inteira -> pista, atras da volta da O121 | bateria -> VM, atras da O196 | leitura final das tres -> opus, com as duas verdes
+- 00:39 colhido O121 volta_ruff/r.rc (00:37 rc=0) -- testes=21580 de 21580 vermelhos=0 00:37:54, em 99eca8e50; verif_ruff aberto no Codex
+- 00:39 DESPACHO IA-LEITURAS-LENTAS e GESTAO-DE-CAMPO: leitura da volta 1 de cada uma -> Codex verificador (verif_v1 e verif_postos1), armadas; abrem sozinhas com o recorte e a volta delas verdes
+- 00:40 DESPACHO ENTRADA-LOTE5-2412 e ENTRADA-LOTE6-2412: 24 linhas de produto do BACKLOG, 12 em cada -> Codex leitura (as 5 perguntas da entrada). A vaga 2 de construtor esta livre sem obra pronta; nenhum construtor abre antes da resposta
+- 00:40 BACKLOG corrigido: P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO e ROTULO-APLICADA-SEM-BATIDA estavam abertas na tabela e estao no ar desde 21/12
+- 00:42 colhido REV1-REVERSAO-11-12 verif_rev5b/r.rc (00:39 rc=0) -- bloqueia 0, fila 1 (o nome comp10 nos instrumentos, ja na lista dos 9 itens de 21/12 22:10). Na escrita em banco segue [nao verificado]: o selo usa dubles. Falta a inteira, a bateria e a leitura final da juncao d717231e8
+- 00:42 colhido IA-LEITURAS-LENTAS recorte_v1b/r.rc (00:38 rc=0) -- controle verde, RED vermelho, 7 de 7 defeitos plantados pegos; volta nas pistas
+- 00:42 GESTAO-DE-CAMPO, volta 1, antes do fecho: 3 vermelhos dela. Dois sao do teste (procura "Auditoria do sistema" e acha antes no menu lateral; procura "1 pessoa ativa" numa linha so). O terceiro e do codigo: trava o colaborador fora de trava_na_ordem (estrutura.py:215), pego pela catraca
+- 00:42 DECISAO TECNICA (PARADA 5, precedente DIA construtor_D3 e ORDEM-CADASTRO-CELULA construtor_oc1b): o complemento sai da mesma lista de vermelhos e fica na volta 1, sem abrir a 2 | contestavel. A trava do colaborador passa a ser a primeira do ato e a dos postos deixa passar quem so aponta para o posto, senao os dois se prendem. Reversao: descartar a copia. DESPACHO GESTAO-DE-CAMPO: complemento -> Codex construtor_postos1b, so abre se a volta fechar com esses tres e mais nenhum
 - 18:54 colhido O121 volta_nome/r.rc (18:50 rc=0) -- 21.571 testes, 0 vermelhos, nas tres partes; verif_nome segue no Codex
 - 18:44 colhido ESMERIL-DA-FABRICA entrada_isolamento/r.rc (18:43 rc=0) -- NAO ABRE: jaula, montagem e pista por peso ja entregam a maior parte; o resto dependia do registro. Zero volta de construcao. Sobra apurar 63 recibos rc71 de volta sem causa escrita em 7 dias
 - 18:44 CORRECAO da linha de cima: a pista por peso tem o codigo na main (853f33cfc), mas nao esta instalada nas pistas (adiada pelo aval PISTA-PESO-INSTALA-DEPOIS-2312-1501); meu brief disse "pousada" e o laudo a contou como entregue. O NAO ABRE segue: ela e obra propria, ja construida, e os 63 rc71 se remedem depois da instalacao
@@ -18667,6 +18679,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**24/12 00:38:53 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:cce36ae755 (400 car., na trilha privada)
 
 **24/12 00:19:08 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:85b4e2896d (390 car., na trilha privada)
 
