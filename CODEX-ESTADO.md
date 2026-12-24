@@ -1,7 +1,90 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **24/12/2026 01:05** · publicado em **24/12/2026 01:06** (UTC-3)
+> Ultima resposta processada: **24/12/2026 01:16** · publicado em **24/12/2026 01:16** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 24/12 01:16 · sessao 5a97217da3ce · ESMERIL-DA-FABRICA · verificador · origem=Code
+
+RESUMO: verde | proximo: registrar a leitura pela lei escrita e cumprir o portao de conferencia antes da vaga | onde: CLAUDE.md:238 [nao verificado]
+
+**1. Reabertura.** O corte literal pode reabrir esta fatia por uma volta. O desenho anterior dizia “Encerra sem nova pergunta”, e o novo corte diz “volta por UMA volta” e “Muda o encerramento das 18:40”. A PARADA 3 dá força de ordem a `corte Ronald` “nos seus limites”. Sem esse corte, o LAÇO com teto estourado só poderia “reduzir ao que cabe no teto ou encerrar”. O 2110 autorizou a prova e disse “Este aval nao reabre a construcao”. A autorização da volta vem do 0115. Anexo x_4_desenho_e_bloqueios.md:19–23, anexo x_1_aval.txt:1,6, anexo x_3_avais_citados.txt:15–16, CLAUDE.md:212–215,231–235.
+
+A ENTRADA-DE-OBRA exige resposta para obra nova. Aqui o texto retoma a mesma fatia. (1) “JA FAZ OU E PRODUCAO?” A prova mostra falha do registro de tentativas. (2) “QUANTO AFETA?” Há 12 cenários de VM. Colabs, dias e minutos por competência estão [nao verificado]. (3) “CABE EM SAIDA QUE JA EXISTE?” O texto reutiliza o registro e a bateria. Outra saída que resolva a falha está [nao verificado]. (4) “DEPENDE DE JUIZ EM OBRA?” O escopo declarado fica na fatia do registro. Dependência adicional está [nao verificado]. (5) “APETITE” está escrito em uma volta, com teto e encerramento. A moratória diz “nenhum instrumento novo ate 2 curas de produto no ar”. O 1305 traz “excecao a moratoria de ferramenta so para esta fatia”, que é a fatia retomada. CLAUDE.md:255–283, app/docs/PROMPTS.md:1640, anexo x_3_avais_citados.txt:6–7, anexo x_1_aval.txt:1–8, anexo x_2_prova.txt:3–16.
+
+**2. Pronto.** A semana era requisito do pouso e já segurava o orquestrador. O item (5) muda expressamente o primeiro requisito e mantém a semana antes do orquestrador. O 1345 proíbe “comecar antes do registro do job pousar”. A leitura conjunta exige pouso **e** semana antes de começar o orquestrador. O PRINCÍPIO ainda cobra “o PRONTO da fatia” e “suite verde antes de todo pouso”. A fila de redação é distinguir `r.rc` de pouso de instrumento **FEITO**. A regra “so e FEITA com o PRIMEIRO EFEITO REAL medido em producao” manda registrar `NO AR SEM EFEITO` até haver efeito real no RELATO, com arquivo e hora. A prova da VM não documenta esse efeito. Anexo x_4_desenho_e_bloqueios.md:23,30,48, anexo x_1_aval.txt:7,10–12, app/docs/CORTES.md:827–830, CLAUDE.md:166–177, .claude/skills/raias-e-pouso/SKILL.md:67–72, anexo x_2_prova.txt:1–21.
+
+**3. Teto e escopo.** “So em `bin/tentativa.py`”, “so em `bin/tests/test_tentativa.sh`” e “uma volta, 220 linhas de codigo e 290 de teste” são compatíveis como limites do trabalho novo. O teto anterior era 200/250, e o laudo anterior registrou 200/254. A leitura literal permite levar `bin/suite_impacto_host.sh` e `bin/tests/test_suite_impacto.py` como já vierem do guardado. Editá-los nesta volta excederia o escopo. O conteúdo de `refs/guardado/esmeril-tentativa-r4`, suas contagens e o diff de pouso estão [nao verificado]. A dispensa da bateria vale para os 11 casos **na bateria**. O corte diz que “os 11 rodam na prova da VM em todo pouso que tocar o registro”. Anexo x_1_aval.txt:1,4–6, anexo x_4_desenho_e_bloqueios.md:19–22,40, anexo x_3_avais_citados.txt:12–13, CLAUDE.md:31–32.
+
+**4. Pétrea e rito.** Os quatro caminhos nomeados estão fora da lista por nome. Para `bin/tests/`, a guarda também lê se o conteúdo da base ou da candidata “NOMEIA” um item da lista. O conteúdo final dos selos está [nao verificado]. Para o escopo descrito vale “`bin/` comum e migration sao do Codex construtor”. A guarda da escrita do construtor exclui `logs/`, e a prova é da sessão. CLAUDE.md:325–335,344–353, bin/codex_pergunta.sh:328–358, anexo x_3_avais_citados.txt:15–16.
+
+O rito inclui RED-CERTO, volta do meio com bateria de host, verificador Codex, inteira verde e **opus final**. O PRINCÍPIO torna o opus obrigatório em “concorrencia”, que é o comportamento de pai e filhos sob teste. Além disso, a L-126 exige para “todo MERGE que toca `bin/`” o `APROVA-DIFF <OBRA> guardado=<sha256>` do opus final, em `logs/<OBRA>/final/laudo_*.md`, sobre o diff que pousa, incluindo o que vier do guardado. O pouso de instrumento é próprio. Anexo x_1_aval.txt:4–7, CLAUDE.md:150–154,175–178, app/docs/LEIS.md:133,149, .claude/skills/cura-e-selos/SKILL.md:50–57, bin/disjuntor.py:2563–2574.
+
+**5. Prova.** A repetição das 01:11:12, `rc=0`, mostra 12 casos com cinco execuções cada. Em `stop`, `TERM` e `KILL` após a porta sair 0 com filho vivo, o verde caiu de 5/5 para 0/5 em cada caso. Com o pai, somente os dois casos que deviam dar verde deram 5/5. Isso sustenta “HA REGRA” para os cenários da tabela. Anexo x_2_prova.txt:1–17. [nao verificado]
+
+Para memória, o recorte mostra `oom-kill exited 0` e `DefaultOOMPolicy desta VM: continue`. “Estoura o teto” na tabela aparece como `timeout killed TERM`. Os dois resultados de 3/3 alegados, a política aplicada àquela unidade, a saída integral das 01:07, o ensaio intermitente sem guardar o objeto e as 100 portas instantâneas estão [nao verificado]. O trecho de `pai.py` mostra que o objeto é guardado. O anexo também não demonstra a conferência verde prévia nem a ausência de bateria de host rodando, condições do complemento do 2110. Portanto, “cumprido” fica [nao verificado] no alcance integral. A frase “nao precisa [...] reconferir” refere-se ao 2110 e não dispensa a conferência do 0115. Se o AVAL-CONFERIDO for exigível e houver correção, vale “reconferencia verde” com chamada real e recibo do escritor existente, ou dispensa literal. Anexo x_1_aval.txt:2–5,12, anexo x_2_prova.txt:12–13,19–30, anexo x_3_avais_citados.txt:25–27, CLAUDE.md:238–242. [nao verificado]
+
+**6. Omitidos.** O FECHA-CONTRATO consta como “cumprido 22/12 21:19” e confirma “o orquestrador so comeca com o registro do job no ar”. A cópia registra a versão antiga encerrada às **11:54**. As **11:53** do aval estão [nao verificado]. Os dois HOOK aparecem só como títulos em x_3. Na cópia, o 1705 “substitui [...] HOOK-VOLTA-A-FILA-1112-1700 inteiros” e foi por sua vez substituído pelo HOOK-9G-FINALIZA. O motivo da omissão confere quanto à configuração do gerenciador e dos hooks, embora os cortes também tratassem de fila e pouso. O 0115 limita `OOMPolicy=stop` à unidade da tentativa. Anexo x_1_aval.txt:4,14, anexo x_3_avais_citados.txt:18–23, app/docs/BACKLOG.md:3018, app/docs/PROMPTS.md:3771,3774,3790.
+
+Na cópia, o corte omitido que importa é **FATIA-B-CONSTROI-JA**. Ele diz “proibido de comecar antes de a fatia b estar no ar”. O portão da semana se soma a essa condição enquanto ela vigorar. Seu estado posterior está [nao verificado] em x_3. A “primeira vaga livre” é a primeira vaga elegível, com os portões atendidos. A retirada de 23/12 diz “Vale a regra de vaga que ja valia antes”. A troca de palavra em `LEITOR` não comprova dispensa de leitor independente. O enquadramento desse texto pela regra de aval pesado está [nao verificado]. App/docs/CORTES.md:1345–1352,1357,1471–1475, app/docs/LEIS.md:634, anexo x_3_avais_citados.txt:1–27, anexo x_1_aval.txt:9,15–16, CLAUDE.md:193–196,238–242.
+
+## 24/12 01:15 · sessao f925a802f6e9 · RECONCILIAR-SEM-GATILHO · leitura · origem=Code
+
+RESUMO: achado | proximo: confirmar a precedência entre cobrança de selfie e absolvição pelo C6 | onde: app/chamados/juizes.py:1664
+
+### 1. Quem abre e sobre que dia
+
+- O emissor retroativo da cópia é `marcar_foto_ausente_retro --apply`, agendado diariamente às **08:25**, depois de `flip_automatico`. Varre as últimas **72 horas** de batidas de aparelho ainda não retratadas. Consulta `selfie_ausente` com o canal gravado, a presença de `FotoBatida` ou `Batida.foto` e o tempo decorrido. O prazo é zero para PWA e 90 minutos para APK ou canal desconhecido. Os dois kernels de `api_bater_ponto` também podem abrir no ato pelo PWA. [app/config/crons.py:733] [app/ponto/management/commands/marcar_foto_ausente_retro.py:45] [app/ponto/management/commands/marcar_foto_ausente_retro.py:63] [app/ponto/registro_batida.py:101] [app/api/views.py:454] [app/api/views_core.py:438]
+- O retro passa `ultima_batida.id`, tipo e hora à porta de emissão, com origem `cron_foto_ausente`. A pergunta datada fica no **dia do turno da batida**, que pode ser a véspera da data civil. A porta busca a célula desse dia para ligar a FK. O veredito da célula e o C6 ficam fora do critério de nascimento de uma nova `foto_ausente`. [app/ponto/management/commands/marcar_foto_ausente_retro.py:94] [app/chamados/services/disputa_emissao.py:408] [app/chamados/services/disputa_emissao.py:768] [app/chamados/models.py:3525] [app/chamados/models.py:3557] [app/chamados/models.py:3674]
+- As 18 da amostra são do dia **22/12/2026**, competência `202701`. O emissor, o canal e a hora de abertura de cada PK estão **[nao verificado]**. A distribuição dos motivos nos PKs vizinhos também não identifica o emissor. [x_1_medida.txt:3] [x_1_medida.txt:23]
+
+### 2. Como o C6 julga
+
+**Morta no ramo geral do veredito da célula**, quando a pergunta está sem resposta e a célula tem veredito que não acusa, com a ata sem marcos pendentes. O C6 lê `celula.veredito`. O rótulo `status_dia='ok'`, sozinho, é insuficiente: `cobranca_indevida`, por exemplo, pode produzir `ok` e consta de `VEREDITOS_ACUSAM`. Se há marco pendente na ata, o ramo só absolve com prova do próprio marco. `foto_ausente` não está no mapa de marcos e não ganha um ramo próprio de selfie no C6. [app/chamados/juizes.py:1619] [app/chamados/juizes.py:1649] [app/chamados/juizes.py:996] [app/chamados/juizes.py:1020] [app/escala/models.py:1927] [app/ponto/status_dia.py:161]
+
+Para as 18 medidas, a evidência de morte é **causa 21, estado 1**. O seletor exige célula julgada com veredito que não acusa e pergunta sem carimbo de materialização. A função real exige C6 falso e exclui dia trancado. O valor literal de `veredito` e a ata de cada linha estão **[nao verificado]**. [x_1_medida.txt:39] [x_3_legenda_da_sonda.txt:11] [app/chamados/reconciliador.py:798] [app/chamados/reconciliador.py:829]
+
+### 3. O que aparece enquanto a disputa está aberta
+
+| Superfície | Efeito da pergunta morta pelo C6 e ainda sem carimbo |
+|---|---|
+| **App do colaborador e painel dele** | Fica fora do questionário pendente, do histórico servido por essa consulta e das perguntas do cartão nativo de chamados. Não soma em `questionarios_pendentes` nem no badge **Responder DP**. O chamado ainda pode aparecer pelo próprio estado e contar como não lido se tiver nota do DP nas condições do contador. O POST direto da pergunta devolve 404. [app/chamados/services/pergunta_no_app.py:46] [app/chamados/services/pergunta_no_app.py:116] [app/chamados/services/pergunta_no_app.py:131] [app/api/views.py:1008] [app/api/views.py:2471] [app/api/views.py:2577] |
+| **Web/PWA do colaborador** | O cartão só renderiza o formulário para `p.viva`, e o POST também consulta o C6. O espelho ainda pode exibir **Em revisão pela supervisão**, e a API do espelho ainda pode servir `em_disputa=true`, pois ambos leem a disputa aberta. A guarda do PDF também consulta a disputa aberta. [app/templates/chamados/partials/_card_atendimento.html:75] [app/chamados/models.py:4284] [app/chamados/views.py:1279] [app/templates/ponto/espelho.html:14] [app/api/views.py:1326] [app/api/views.py:1659] [app/relatorios/pdf_espelho.py:822] |
+| **Detalhe do chamado, ficha e calendário** | O detalhe do gestor filtra as perguntas pelo C6, mas conserva o cabeçalho e os motivos da disputa aberta. A ficha, o destaque de motivo no drawer, o calendário e a tarefa do dia usada pela folha também consultam o C6 para suas pendências. [app/chamados/services/acoes_chamado.py:353] [app/templates/chamados/detalhe_local.html:276] [app/colaboradores/services/ficha.py:166] [app/colaboradores/services/drawer.py:101] [app/colaboradores/services/calendario.py:700] [app/chamados/services/tarefa_do_dia.py:689] [app/folha/fora_da_folha.py:72] |
+| **Modal do fio e tela de disputas do admin** | O modal carrega todas as perguntas das disputas abertas. Pode mostrar **“Confirme a presença no posto”** e **“Aguardando resposta do colaborador”** na linha, sem botão de validar para a pergunta muda. O explicador pode dizer **“Tudo resolvido — a disputa pode fechar”** se o C7 liberar o conjunto. A tela de disputas do admin também lista a linha, com checkbox e estado **Pendente** enquanto está muda e sem carimbo. O POST por pergunta relê o C6 e recusa a seleção se nenhuma escolhida estiver viva. [app/chamados/services/fio.py:403] [app/chamados/catalogo/perguntas.py:94] [app/templates/chamados/partials/modal_fio.html:159] [app/templates/chamados/partials/modal_fio.html:360] [app/chamados/services/fio.py:476] [app/chamados/services/explicador.py:183] [app/templates/chamados/disputa_admin.html:20] [app/chamados/models.py:3714] [app/chamados/models.py:2342] |
+| **Fila do DP, cobrança e contadores** | Em **Pendências de disputas**, a linha não gera `AGUARDA_COLAB`. Se o resto da disputa permitir, ela entra em `PRONTA_FECHAR`, exibida como **Falta materializar**, e conta no total de disputas. A fila de respostas a validar, a validação inline e a cobrança de quem ainda deve resposta consultam C6. Já a Central e suas pílulas por verbo usam `creditos_perguntas` com `q_vivas()` em SQL, sem executar o C6 por linha. Para a muda com célula definitivamente absolutória, o próprio SQL exclui o crédito. Um chamado acionável ainda pode aparecer em **Decidir**, conforme seu estado e as demais perguntas. Os contadores de chamados ativos e de disputas abertas no modal usam o estado dos respectivos registros. [app/chamados/relatorios_disputa.py:11] [app/chamados/relatorios_disputa.py:48] [app/colaboradores/views.py:3217] [app/chamados/juizes.py:1971] [app/chamados/views_cobrar.py:184] [app/chamados/services/cobranca.py:237] [app/chamados/services/painel.py:229] [app/chamados/services/raiox.py:147] [app/chamados/models.py:4273] [app/chamados/catalogo/natureza.py:41] [app/chamados/views.py:939] |
+
+O emissor também pode pedir push **“Toque para responder”** ao abrir a disputa ou agregar motivo novo, sem filtrar pelo C6. Entrega efetiva do push, telas abertas e contadores vistos pelos 15 colaboradores ou pelo DP estão **[nao verificado]**. [app/chamados/services/disputa_emissao.py:779] [app/chamados/services/disputa_emissao.py:2054] [x_1_medida.txt:23] [nao verificado]
+
+### 4. Quem fecha e o que acontece com a foto tardia
+
+- **Pergunta.** O consumidor de `EventoCelula`, agendado a cada minuto, chama `retratar_perguntas_absolvidas_por_celula`. A mesma porta é alcançada pelo reconciliador do signal de batida e pelo evento do filho que morre. Ela grava `via_resolucao='celula_absolveu'`, `materializada_em` e `materializada_por` com o usuário de sistema, sem criar resposta ou validação. A porta relê o C6 e respeita o veto de competência. O receiver de outbox da pergunta pula `created=True`. `reconciliar_chamados --alarme` só conta. O que aconteceu com o evento de cada PK da amostra está **[nao verificado]**. [app/config/crons.py:429] [app/chamados/reconciliador.py:1783] [app/chamados/reconciliador.py:1864] [app/chamados/reconciliador.py:731] [app/chamados/reconciliador.py:748] [app/chamados/models.py:3854] [app/chamados/models.py:3918] [app/chamados/signals.py:279] [app/chamados/management/commands/reconciliar_chamados.py:105]
+- **Disputa.** Depois do carimbo, o reconciliador fecha pelo C7 se não houver pergunta viva nem resposta sem veredito. Grava autor de sistema, motivo `veredito` e a resolução de absolvição pela célula. O signal tenta reconciliar o chamado-pai pela própria porta. [app/chamados/reconciliador.py:758] [app/chamados/models.py:2137] [app/chamados/models.py:2301] [app/chamados/models.py:2390] [app/chamados/signals.py:35]
+- **Upload tardio.** Com a disputa ainda aberta, o motivo presente e a FK `batida_origem` casando, o upload ainda acha a pergunta mesmo após `celula_absolveu`. O seletor exclui `duplicata` e `motivo_retratado`, sem exigir C6 vivo ou materialização nula. Tenta gravar a resposta automática preservando texto existente e chama `validar_pergunta`. Se a disputa já fechou, perdeu o motivo ou a pergunta é legada sem o episódio, ela fica fora da seleção. A foto é anexada à batida antes dessa busca. [app/api/views.py:833] [app/api/views.py:849] [app/api/foto_recebida.py:28] [app/api/foto_recebida.py:64] [app/api/foto_recebida.py:86] [app/api/foto_recebida.py:102] [app/chamados/models.py:2992]
+
+### 5. O que está decidido pela lei
+
+**A abertura está decidida.** O corte de `x_2` diz **“foto ausente e COBRANCA (abre disputa, como hoje)”** para batida de aparelho sem as duas formas de foto depois do prazo do canal. O aval posterior confirma PWA no ato, APK em 90 minutos e os três chamadores. [x_2_cortes_selfie.txt:1] [app/docs/CORTES.md:561] [app/docs/LEIS.md:282] [app/docs/PROMPTS.md:1523]
+
+**A permanência da cobrança quando a célula absolve está [nao verificado].** A L-020 trata da soberania do dia e dos marcos. A L-061, o tabuleiro 4a e `FIO-MORTO-E-ESTRUTURAL` tratam do lastro da cobrança pelos marcos da ata, sem nomear selfie como marco. O C7 manda fechar com C6 vazio e nenhuma resposta sem veredito, sem decidir o que o C6 deve fazer nesse cruzamento. Os contratos vivos de juiz único, escritor único e delegação do prazo identificam as autoridades e as portas. `COMP11-SEM-TRAVA` trata de recálculo de competência. Nenhum desses textos fixa a precedência entre o corte específico de selfie e a absolvição geral da célula. [app/docs/LEIS.md:71] [app/docs/LEIS.md:97] [.claude/skills/crons-e-tabuleiro/SKILL.md:11] [app/docs/CORTES.md:531] [app/docs/CORTES.md:550] [app/core/contratos_estruturais.py:265] [app/core/contratos_estruturais.py:501] [app/config/crons.py:2297] [app/docs/CORTES.md:817]
+
+### 6. Testes que travam os comportamentos [nao verificado]
+
+- **Abre pelo retro.** `test_MORDE_batida_de_app_sem_selfie_passado_o_prazo_e_marcada` exige disputa, pergunta, FK da batida e dia do turno. `test_T1_retro_nasce_com_batida_e_dia_do_juiz_e_repete_sem_duplicar` fixa também a repetição sem duplicar. [app/ponto/tests/test_bug126_selfie_invisivel.py:65] [app/chamados/tests/test_cef_c1_episodios.py:56]
+- **Morre e recebe carimbo pelo ramo geral.** `test_3_celula_que_absolve_mata` fixa C6 falso com `concorde`. `test_morta_por_celula_ganha_via_propria` fixa `celula_absolveu` com uma fixture `orfao_14h`. `test_T3_foto_tardia_primeira_batida_nao_extingue_segunda` fixa o upload por episódio. Um teste que fixe especificamente **`foto_ausente` + `status_dia='ok'`** ou a precedência entre as duas regras está **[nao verificado]**. [app/chamados/tests/test_pergunta_viva.py:38] [app/chamados/tests/test_selo_celula_absolveu.py:60] [app/chamados/tests/test_selo_celula_absolveu.py:66] [app/chamados/tests/test_cef_c1_episodios.py:114] [nao verificado]
+
+### 7. ENTRADA-DE-OBRA
+
+1. **Já faz ou é produção?** A cópia já abre a pergunta e já tem porta para carimbar a absolvida. Em produção, a amostra confirma o estoque sem pendente no instante da leitura. A falha de gatilho por PK e a necessidade de mudar o comportamento dependem da atribuição do ato e da precedência acima. [CLAUDE.md:260] [x_1_medida.txt:1] [x_1_medida.txt:23] [app/chamados/reconciliador.py:748]
+2. **Quanto afeta?** **18 perguntas, 15 colaboradores e 15 dias-colab**, em `202701`, todos em 22/12. O limiar de dez se aplica aos afetados confirmados pela causa. Falta medir a classe no universo da competência e da anterior, quantos ficaram efetivamente expostos ou sem saída, minutos por competência e eventual valor errado já exportado. As funções reais são `qs_perguntas_absolviveis` e `perguntas_absolvidas_pela_celula` para o estoque, `consulta_do_app` para exposição acionável, `DisputaSupervisao.pode_fechar` para a saída e `recalcular_fechamento_mes(..., somente_leitura=True)` para os números da folha. Esses resultados estão **[nao verificado]**. [x_1_medida.txt:39] [CLAUDE.md:263] [app/chamados/reconciliador.py:798] [app/chamados/reconciliador.py:829] [app/chamados/services/pergunta_no_app.py:73] [app/chamados/models.py:2137] [app/ponto/services/fechamento.py:654]
+3. **Cabe em saída existente?** Sim, para tratar o estoque. A lista ao DP e a ação **Regularizar disputa** no chamado-pai já existem. A ação passa pela materialização e pelo C7. A tela de encerrar perguntas marcadas exige uma pergunta viva na seleção. O conjunto de disputas que o C7 liberaria hoje está **[nao verificado]**. [CLAUDE.md:270] [app/chamados/views.py:502] [app/chamados/services/acoes_disputa.py:160] [app/chamados/models.py:2342]
+4. **Depende de juiz em obra?** Se o recorte mexer na atribuição do dia da batida ou nos insumos de turno e célula, a dona viva é **DIA-DA-BATIDA-JUIZ-UNICO**, que absorveu **MOTOR-LE-O-TURNO**. A unificação do critério de prazo da selfie já está implementada. A atribuição de uma mudança só de precedência selfie/C6 a uma obra viva específica está **[nao verificado]**. [CLAUDE.md:273] [app/docs/BACKLOG.md:1943] [app/docs/BACKLOG.md:2574] [app/ponto/registro_batida.py:110]
+5. **Menor escopo e teto.** A entrada fica sem obra independente por ora. Se a precedência for decidida e a medida confirmar mudança necessária, o menor escopo é a interação já existente entre emissão, vitalidade e fecho da `foto_ausente` sem resposta, com célula absolutória. **Uma volta** é o teto sugerido para esse recorte, condicionado a contrato escrito. Teto aprovado **[nao verificado]**. [CLAUDE.md:273] [CLAUDE.md:277] [app/chamados/services/disputa_emissao.py:768] [app/chamados/juizes.py:1649] [app/chamados/reconciliador.py:748]
+
+### 8. Os quatro chamados da causa 20
+
+Os PKs **37191, 38034, 43342 e 47339** passam pela leitura `_absolvido_pela_celula`, ficam sem pendente na célula e recebem **estado 5**, porta seca recusada. `absolvidos_sem_evento` conta pelo predicado da célula e pela ausência de pendente. `reconciliaria()` vai além: exige transição `RECONCILIAR` permitida, premissa regularizada para a folha ou exceção de agrupamento/dedup, guarda de conversa do pai quando aplicável e possibilidade de fechar sem deixar pergunta viva ancorada sem reata. Por exemplo, a guarda da premissa lê a ata do dia forte e pode encontrar uma lâmpada apagada mesmo com o veredito aceito pelo primeiro predicado. O ramo que recusou **cada um dos quatro** está **[nao verificado]**. [x_1_medida.txt:35] [x_1_medida.txt:49] [x_3_legenda_da_sonda.txt:20] [app/chamados/reconciliador.py:1321] [app/chamados/reconciliador.py:1604] [app/chamados/models.py:712] [app/chamados/models.py:810] [app/chamados/models.py:1374] [app/chamados/juizes.py:562] [app/chamados/models.py:462]
+
+A saída existente é **lista ao DP para revisar a guarda de cada chamado** e usar a porta humana do chamado quando o fato permitir. Ela também tem guarda de furo. O outbox já tem `--semear`, mas a retratação automática que ele acorda passa pelo mesmo `reconciliar()`. Novos eventos, por si, não liberam uma recusa que persiste. Minutos e dinheiro errado já exportado desses quatro estão **[nao verificado]**. [CLAUDE.md:263] [CLAUDE.md:270] [app/chamados/services/acoes_chamado.py:325] [app/chamados/models.py:205] [app/chamados/management/commands/consumir_eventos_celula.py:14] [app/chamados/reconciliador.py:1304] [app/chamados/reconciliador.py:647]
 
 ## 24/12 01:05 · sessao 286474e03216 · ESMERIL-DA-FABRICA · verificador · origem=Code
 
@@ -2168,199 +2251,4 @@ index 0d3cb524f..b24ffc960 100644
                      with patch.object(precedencia, 'fatos_do_periodo', side_effect=observar):
 ```
 
-## 24/12 00:14 · sessao 81a09b48bcd9 · IA-LEITURAS-LENTAS · construtor · origem=Code
-
-RESUMO: achado | proximo: Code roda os RED na BASE, a suíte e os mutantes na cópia, depois opus verifica | onde: app/chamados/tests/test_fila_por_causa.py:305
-
-Volta 1 entregue na cópia. O [r.md](/tmp/tmp.qQIhsFLCOj/r.md) registra os casos e os sete patches. `r.md:1`
-
-### Diff resumido
-
-- `particionar()` carrega a célula junto, entrega a fila ao mesmo juiz de dias e elege as disputas em uma chamada em lote. A falha dessa chamada sobe. Cada disputa eleita é julgada uma vez por PK, com as mesmas instâncias de pergunta na tranca e no juiz. `_gaveta_de()` usa os resultados prontos e percorre a fila na ordem original. `app/chamados/services/fila_por_causa.py:139` `app/chamados/services/fila_por_causa.py:175` `app/chamados/services/fila_por_causa.py:222`
-- `toques()` usa os dias da partição e consulta o juiz quando o mapa falta. As três âncoras do registro foram conferidas literalmente. `app/chamados/services/fila_por_causa.py:242` `app/chamados/services/fila_por_causa.py:318` `app/chamados/services/fila_por_causa.py:365` `app/core/juizes.py:500` `app/core/juizes.py:806`
-- O contador carrega `colaborador_id` e a data da célula. A rota `fila-idade` omite `sem_dia_do_fato` por padrão e inclui o contador inteiro com `?sem_dia=1`. O padrão Python inclui o contador. `app/chamados/services/juizes_do_dia.py:92` `app/chamados/services/fila.py:88` `app/chamados/services/fila.py:134` `app/api/views_mensageria.py:686`
-
-### RED esperado
-
-| Caso | Asserção que deve falhar na BASE |
-|---|---|
-| R-1 | Igualdade do número de consultas entre um e seis chamados, com colaboradores e células distintos e a mesma competência. `app/chamados/tests/test_fila_por_causa.py:305` |
-| R-2 | Uma única chamada ao juiz pelo PK da disputa. Container e destino devem entrar em `respondido_a_decidir`. `app/chamados/tests/test_fila_por_causa.py:326` |
-| R-3 | Zero consultas em `toques(p=particao)`. O chamado sem âncora obriga o caminho antigo a consultar o banco. `app/chamados/tests/test_fila_por_causa.py:340` |
-| R-4 | Igualdade do número de consultas entre uma e seis células. O total sem dia esperado é zero e os universos esperados são um e seis. `app/chamados/tests/test_e0_juizes_contador.py:153` |
-| R-5 | Ausência de chamada ao contador na requisição padrão. O teste também exige a chave ausente no padrão e os quatro campos do contador com `sem_dia=1`. `app/api/tests/test_api_mensageria_fila.py:92` |
-
-Os controles cobrem competência trancada, disputa fechada, precedência do container, cortes distintos por empresa, suporte, batida fora do posto, fila vazia e os demais campos de idade. `app/chamados/tests/test_fila_por_causa.py:353` `app/chamados/tests/test_fila_por_causa.py:366` `app/chamados/tests/test_fila_por_causa.py:376` `app/chamados/tests/test_fila_por_causa.py:390` `app/chamados/tests/test_fila_por_causa.py:402` `app/api/tests/test_api_mensageria_fila.py:109`
-
-### Leitores e verificação
-
-- O assistente lê seis campos de idade. Os testes F9 também chamam a função Python. Causa e toques alimentam a API, a navbar, a pauta semanal e o placar do Code. `mensageria/nucleo/ferramentas.py:1166` `mensageria/nucleo/ferramentas.py:1181` `app/chamados/tests/test_f9_contador_bate_com_a_lista.py:187` `app/api/views_mensageria.py:1612` `app/core/management/commands/lavrar_badge_navbar.py:63` `app/escala/services/fase_12x36.py:268` `bin/placar_code.sh:218`
-- O comando `fila_por_causa` lê o quadro, `validar_classe_a` lê a gaveta de respostas e `pre_fechamento` lê os bloqueios. A escrita da navbar passa por `PlacarNavbar.objects.update_or_create`. `app/chamados/management/commands/fila_por_causa.py:13` `app/chamados/management/commands/validar_classe_a.py:60` `app/folha/management/commands/pre_fechamento.py:46` `app/core/management/commands/lavrar_badge_navbar.py:91`
-- `ast.parse` passou nos sete arquivos, `git diff --check` passou, os sete patches passaram individualmente em `git apply --check` e `find app -name __pycache__` saiu vazio. `r.md:29` [nao verificado]
-- Django e banco não foram executados nesta sessão. RED na BASE, suíte na cópia, morte dos mutantes e equivalência na sombra seguem [nao verificado]. O anexo registra 36.490 consultas e 124,97 s na leitura anterior e 57 consultas e 39,25 s no protótipo, para 5.664 chamados com gavetas, ordem e dias iguais. O desempenho desta volta segue [nao verificado]. `x_2_medida_prototipo.txt:30-33` [nao verificado]
-
-LEI-AKITA | origem=alimentação em lote | autoridade=juízes existentes | prova=RED-CERTO nos leitores reais | padrao=single source of truth. `CLAUDE.md:11` `CLAUDE.md:29` `CLAUDE.md:39` `app/docs/LEIS.md:146` `app/docs/PLANO-PADROES.md:55`
-
-### Mutantes
-
-**M1** remove a célula da carga da partição. R-1 deve acusar a consulta por chamado. `app/chamados/tests/test_fila_por_causa.py:305`
-
-```diff
-diff --git a/app/chamados/services/fila_por_causa.py b/app/chamados/services/fila_por_causa.py
---- a/app/chamados/services/fila_por_causa.py
-+++ b/app/chamados/services/fila_por_causa.py
-@@ -174,7 +174,7 @@
-     # Sem `colaborador__posto`/`__praca` no select_related (JUIZ-VARREDURA-1 volta 5, L-111): o lugar do feriado
-     # deixou de ler o posto do cadastro na volta 4 e nenhum leitor desta funcao le posto ou praca do colaborador.
-     fila = list((qs_na_fila() if base is None else base)
--                .select_related('colaborador', 'celula'))
-+                .select_related('colaborador'))
-     dias = dias_do_fato(fila)
- 
-     dd = [d for d in dias.values() if d]
-```
-
-**M2** volta a julgar por chamado. R-2 deve acusar duas chamadas ao juiz para o PK compartilhado. `app/chamados/tests/test_fila_por_causa.py:326`
-
-```diff
-diff --git a/app/chamados/services/fila_por_causa.py b/app/chamados/services/fila_por_causa.py
---- a/app/chamados/services/fila_por_causa.py
-+++ b/app/chamados/services/fila_por_causa.py
-@@ -148,8 +148,8 @@
-     prefetch_related_objects(list(disputas.values()), 'colaborador__empresa', 'perguntas__decisoes')
-     perguntas = {pk: list(disputa.perguntas.all()) for pk, disputa in disputas.items()}
-     with tranca_da_consulta([p for grupo in perguntas.values() for p in grupo]):
--        return {pk for pk, disputa in disputas.items()
--                if disputa.respostas_sem_veredito(perguntas=perguntas[pk])}
-+        return {pk for pk in (eleita.pk for eleita in eleicao.values())
-+                if disputas[pk].respostas_sem_veredito(perguntas=perguntas[pk])}
- 
- 
- def particionar(base=None):
-```
-
-**M3** elege só pelo container. R-2 deve acusar a falta do destino em `respondido_a_decidir`. `app/chamados/tests/test_fila_por_causa.py:326`
-
-```diff
-diff --git a/app/chamados/services/fila_por_causa.py b/app/chamados/services/fila_por_causa.py
---- a/app/chamados/services/fila_por_causa.py
-+++ b/app/chamados/services/fila_por_causa.py
-@@ -219,7 +219,7 @@
-                                         data__gte=ini).only('colaborador_id', 'data'):
-         previstos[cel.colaborador_id].add(cel.data)
- 
--    disputas = disputas_do_chamado_em_lote([ch.pk for ch in fila])
-+    disputas = disputas_do_chamado_em_lote([ch.pk for ch in fila], perguntas=())
-     a_decidir = _disputas_com_resposta_a_decidir(disputas)
-     gavetas = {k: [] for k, _r, _d, _a in GAVETAS}
-     for ch in fila:
-```
-
-**M4** pergunta ao juiz fora de `tranca_da_consulta`. R-1 deve acusar as consultas de tranca dos colaboradores distintos. `app/chamados/tests/test_fila_por_causa.py:305` `app/chamados/juizes.py:1106`
-
-```diff
-diff --git a/app/chamados/services/fila_por_causa.py b/app/chamados/services/fila_por_causa.py
---- a/app/chamados/services/fila_por_causa.py
-+++ b/app/chamados/services/fila_por_causa.py
-@@ -139,17 +139,14 @@
- def _disputas_com_resposta_a_decidir(eleicao):
-     from django.db.models import prefetch_related_objects
- 
--    from chamados.juizes import tranca_da_consulta
--
-     # Container e destino podem eleger instancias diferentes do mesmo fio.
-     disputas = {disputa.pk: disputa for disputa in eleicao.values()}
-     if not disputas:
-         return set()
-     prefetch_related_objects(list(disputas.values()), 'colaborador__empresa', 'perguntas__decisoes')
-     perguntas = {pk: list(disputa.perguntas.all()) for pk, disputa in disputas.items()}
--    with tranca_da_consulta([p for grupo in perguntas.values() for p in grupo]):
--        return {pk for pk, disputa in disputas.items()
--                if disputa.respostas_sem_veredito(perguntas=perguntas[pk])}
-+    return {pk for pk, disputa in disputas.items()
-+            if disputa.respostas_sem_veredito(perguntas=perguntas[pk])}
- 
- 
- def particionar(base=None):
-```
-
-**M5** faz `toques()` recalcular os dias. R-3 deve acusar a nova consulta. `app/chamados/tests/test_fila_por_causa.py:340`
-
-```diff
-diff --git a/app/chamados/services/fila_por_causa.py b/app/chamados/services/fila_por_causa.py
---- a/app/chamados/services/fila_por_causa.py
-+++ b/app/chamados/services/fila_por_causa.py
-@@ -329,10 +329,8 @@
-     # um pareamento por colaborador sobre a fila inteira -- fazer duas vezes na
-     # mesma requisicao derrubou o worker da mensageria por timeout em 11/09.
-     p = p if p is not None else particionar(base)
--    dias = p.get('dias')
--    if dias is None:
--        from chamados.juizes import dias_do_fato
--        dias = dias_do_fato([c for chs in p['gavetas'].values() for c in chs])
-+    from chamados.juizes import dias_do_fato
-+    dias = dias_do_fato([c for chs in p['gavetas'].values() for c in chs])
-     fora, total, solicitacoes = [], 0, 0
-     for chave, rotulo, dono, acao in GAVETAS:
-         chs = p['gavetas'][chave]
-```
-
-**M6** calcula o contador em toda chamada da rota. R-5 deve acusar a execução sem pedido. `app/api/tests/test_api_mensageria_fila.py:92`
-
-```diff
-diff --git a/app/api/views_mensageria.py b/app/api/views_mensageria.py
---- a/app/api/views_mensageria.py
-+++ b/app/api/views_mensageria.py
-@@ -683,7 +683,7 @@
-     if not _token_ok(request):
-         return JsonResponse({'erro': 'nao autorizado'}, status=403)
-     from chamados.services import fila
--    return JsonResponse(fila.idade_e_vazao(com_sem_dia=(request.GET.get('sem_dia') == '1')))
-+    return JsonResponse(fila.idade_e_vazao(com_sem_dia=True))
- 
- 
- @require_GET
-```
-
-**M7** remove a célula da carga do contador. R-4 deve acusar uma consulta de célula por chamado. `app/chamados/tests/test_e0_juizes_contador.py:153`
-
-```diff
-diff --git a/app/chamados/services/juizes_do_dia.py b/app/chamados/services/juizes_do_dia.py
---- a/app/chamados/services/juizes_do_dia.py
-+++ b/app/chamados/services/juizes_do_dia.py
-@@ -90,8 +90,7 @@
-     from chamados.models import ChamadoColaborador
- 
-     qs = ChamadoColaborador.objects.filter(status_local__in=VIVOS)
--    vivos = list(qs.select_related('celula').only(
--        'id', 'colaborador_id', 'celula__data', 'contexto_json', 'modulo_origem'))
-+    vivos = list(qs.only('id', 'colaborador_id', 'celula_id', 'contexto_json', 'modulo_origem'))
-     dias = dias_do_fato(vivos)
-     sem = [c for c in vivos if dias.get(c.pk) is None]
-     por_modulo = Counter(c.modulo_origem or '(sem modulo)' for c in sem)
-```
-
-## 24/12 00:13 · sessao d0ff37f40c4e · PIRAMIDE-DOS-JUIZES · leitura · origem=Code
-
-RESUMO: achado | falta teto escrito para a P3 | proximo: registrar o Laço e decidir o destino da fatia antes de abrir construtor | onde: CLAUDE.md:277
-
-**Mesma classe?** **x₃ × x₆: sim, em B1.** “O leitor do mapa produz ambas as referências” e “o selo do mapa publicado perde inscrições vivas” são divergências entre a projeção e o registro efetivo. B2–B4 tratam de identidade do corte, crescimento da base e colisão de nome simples. O falso juiz vindo do passivo foi curado. O Laço também dispara pelo mesmo arquivo e pela contagem de 3 para 4. `app/docs/RELATO.md:3504` `app/core/mapa/contrato.py:158` `bin/tests/test_mapa_juizes.sh:21` `bin/tests/test_juiz_novo_tem_corte.sh:31` `CLAUDE.md:216`
-
-**x₁: não.** Antes, “perguntas de juiz composto […] na camada 1”. Agora, “declarações sem leitura alcançável”. Nas quatro leituras de instância citadas, antes faltavam arestas reais e agora elas estão declaradas. **x₂: sim.** “Quatro arestas reais escapam da guarda e a incerteza se cala” reaparece como “composição 2→2 ausente e sem incerteza” e “leitor real […] indistinguível de homônimo”. Os quatro sítios anteriores foram curados. `app/docs/RELATO.md:3501` `app/docs/RELATO.md:3503` `app/core/tests/test_piramide_dos_juizes.py:112` `app/core/management/commands/gerar_diagrama.py:914` `app/ferias/services.py:330`
-
-**Origem e portão.** Para cada achado de x₁ e x₂, a origem exata frente à main é [nao verificado]. O x₄ traz o resumo do diff, sem o corpo anterior do censo nem das declarações. Os sete achados abaixo bloqueiam pela frase “a entrega obrigatória ou o PRONTO da fatia não cumpridos”. A guarda da P3 precisa conferir as composições e os leitores que o código efetivamente usa. `CLAUDE.md:166` `app/docs/ADR/0004-piramide-dos-juizes-camada-aberta.md:34` `app/core/tests/test_piramide_dos_juizes.py:51` `app/core/tests/test_piramide_dos_juizes.py:78`
-
-| Achado | Veredito e recorte da correção |
-|---|---|
-| x₁.1–5 | **Bloqueiam.** Corrigir as 11 declarações sem leitura: regeneração → vínculo e virada, abertura → virada e ata, C19 → Flip, C19 → F6, totais, tolerância e dia encerrado, e duas conversas → tranca. Conferir os argumentos fixos que fazem o censo aceitar esses pares. `app/core/juizes.py:1917` `app/core/juizes.py:1777` `app/core/juizes.py:1865` `app/core/juizes.py:1877` `app/core/juizes.py:1821` `app/core/juizes.py:1977` `app/core/management/commands/gerar_diagrama.py:938` |
-| x₂.1 | **Bloqueia.** Reconhecer a leitura de competência na reabertura e conferir o caminho do status pelo lote. A volta K6→K9 plantada em memória vai ao saldo. `app/chamados/models.py:1021` `app/chamados/models.py:1145` `app/ponto/status_dia.py:219` `app/core/management/commands/gerar_diagrama.py:914` `app/folha/export.py:670` |
-| x₂.2 | **Bloqueia.** Distinguir o `.clean()` da pré-validação de férias dos homônimos e conferir que o selo acusa a perda do leitor real. `app/ferias/services.py:330` `app/colaboradores/models.py:927` `app/core/management/commands/gerar_diagrama.py:914` `app/core/tests/test_piramide_dos_juizes.py:78` |
-| x₃.B1–B4 | **Saldo.** B1 **(ii)**, o selo do mapa é idêntico na main segundo x₄. B2 **(ii)**, o `grep` da main já busca pelo nome sem arquivo e por trecho. B3 **(ii)**, a main já subtrai a base corrente do registro. B4 **(iii)**, a condição de unicidade do nome simples é nova e a colisão depende de inscrição futura. Aplica-se “reprodução só em memória […] segue o destino do saldo”. O gerador usa o registro vivo, as 91 autoridades constam do mapa e os casos B2–B4 exigem alteração nos arquivos versionados. `bin/tests/test_mapa_juizes.sh:21` `bin/gerar_mapa_juizes.py:40` `bin/tests/test_juiz_novo_tem_corte.sh:47` `CLAUDE.md:169` |
-
-**Impacto e saída.** Nenhum juiz real passa sem corte por B2–B4. Conferi 56 autoridades na base, incluindo as duas históricas, e corte válido para cada uma das 35 restantes. Colabs, dias e minutos de folha por competência **[nao verificado]**. Nenhum caso fornecido cabe em lista ao DP, porta do admin, validação de cadastro ou bateria do motor. Cabe aviso técnico para o saldo de x₃. A cobertura semântica dos demais pares de x₁ fica [nao verificado]. `bin/tests/juizes_antes_da_trava.txt:39` `bin/tests/test_juiz_novo_tem_corte.sh:51` `app/docs/CORTES.md:530` `app/docs/CORTES.md:550` `CLAUDE.md:250` `CLAUDE.md:270`
-
-**Comboio.** PISTA-PESO e REGISTRO-LIMPO podem pousar separadas, com certificação própria [nao verificado]. O selo da PISTA cruza `pista.sh`, `pista_roda.sh` e `suite.sh`. REGISTRO cruza `gerar_backlog.py` com `core/juizes.py` pelo `PENDENTES` e o selo de prompts com `PROMPTS.md` e `BACKLOG.md`. O bloqueio comum é da bateria de host da junção. `bin/tests/test_pista_admissao.sh:177` `bin/tests/test_pista_admissao.sh:847` `bin/gerar_backlog.py:76` `bin/tests/test_prompt_virou_item.sh:17` `bin/suite_impacto_host.sh:20`
-
-**Destino.** O contrato fornecido não traz teto para a P3. O item (5) exige teto para abrir. O (6) manda rever as obras vivas **de produto** na colheita ou na próxima vaga e registrar teto e destino. A PIRÂMIDE está na raia Instrumento e o texto deixa em aberto o destino desta fatia já aberta sem teto. **B**, com teto escrito, custa uma volta nos sete achados acima e nova certificação. **D** encerra a junção com os achados registrados no RELATO e no BACKLOG. Poupa a volta e deixa a P4 fechada até haver guarda e medida. `CLAUDE.md:219` `CLAUDE.md:277` `app/docs/CORTES.md:894` `app/docs/CORTES.md:970`
-
-_6949 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6951 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
