@@ -1,5 +1,5 @@
 ESPERANDO: /home/ronald/saas-hasner/logs/O10-D-PERMUTA-RECIPROCA/fatia2/mr7/lanca.sh | pid=383004 | arquivo=/home/ronald/saas-hasner/logs/O10-D-PERMUTA-RECIPROCA/fatia2/mr7/r.rc
-AVISO: CLEAR devido desde 12:53
+AVISO: CLEAR devido desde 13:25
 PAREI: ! PISTA-PESO instalar nas duas pistas | RESPONDIDA por Ronald (11:18 24/12, instalada: srv-glpi 11:12, srv-pista3 11:18, provas verdes) | (10:51 24/12) AS DUAS PISTAS ESTAO VAZIAS desde 10:50, pode instalar. A ACORDA esta pausada e nenhum pedido novo sai daqui ate o aviso de que as duas terminaram. Um bloco por pista, pronto para colar, a pista 2 (srv-glpi) primeiro: logs/PISTA-PESO/instalacao/comandos.md. A prova do passo 8 ja passou hoje nas duas com o servidor atual
 PAREI: ! GESTAO-DE-CAMPO-POSTOS divergencia do aval PAGINA-SUPERVISAO-NO-CODE-2412-1035 | RESPONDIDA por Ronald (10:45 24/12, opcao (a), so para esta volta e ate 26/12 18:58) | (10:39 24/12) conferencia vermelha num ponto, conferido no texto: a sessao constroi, e para isso precisa ler a porta, a tela e os testes; o item (3) do LEITURA-VOLTA-AO-CODEX-2312-2335 (CORTES.md:1641), vivo ate 30/12, manda a sessao pedir essa leitura ao Codex, e o CODEX item 2 do CLAUDE.md deixa com o Codex a leitura de codigo, o quem-mais-le e os casos RED. O aval dispensou os itens (1) e (2) e a parte de quem constroi, nao estes. Opcoes: (a) uma linha dele: so para esta volta e ate 26/12 18:58, os dois trechos tambem nao valem (recomendo); (b) a volta espera o Codex em 26/12. O resto confere: 12 arquivos, juncao limpa, nenhum portao recusa. Ate a resposta nada se escreve; a PISTA-PESO segue
 RESPONDIDA por clear_auto (09:43 24/12, clear feito, retomada pelo HANDOFF-SESSAO.md): antes: clear pedido (09:31) PRONTO PARA CLEAR (CLEAR-RAPIDO armado pelo hook). Marco: IA-RESPONDE-INDISPONIVEL FECHADA (exame da madrugada limpo, 0 mortes em 30) e inteira_j1 da LIMPEZA-3 verde. Nenhum agente e nenhuma espera viva na sessao; o que roda esta destacado e grava r.rc. PRIMEIRO na retomada: religar a espera unica e colher logs/V3-BATERIA-DE-CASOS-PELA-REGRA/host_l2b/r.rc e pouso_l2/r.rc (a bateria corre desde 09:20; o vai sai sozinho), depois logs/LIMPEZA-3-ORIGEM-1212-2010/host_j1/r.rc e pouso_j1/r.rc; o passo de cada um esta no PROXIMO.md da obra. Codex no LIMITE ate 26/12 18:58. Esperam resposta do Ronald, feitas no chat: abrir a cura do juiz do dia (DIA-DA-BATIDA-JUIZ-UNICO, turnos.py, teto 2 voltas) e a PILHA-DA-BATIDA-RECALCULO-INLINE (tirar o mes da resposta da batida), as duas com o Codex de volta. Em 25/12, ver se o exame das 05:02 coube inteiro
@@ -2260,6 +2260,9 @@ PUXA FURO-APURADO-FALSE-EM-VEZ-DE-NONE -> DIA-DA-BATIDA-JUIZ-UNICO causa E: divi
 - 13:34 superado O10-D-PERMUTA-RECIPROCA fatia2/r4/r.rc (13:27 rc=1) -- so o ja visto no r3 e no r5 (montagem da cobranca; mapa do codigo)
 - 13:34 superado O10-D-PERMUTA-RECIPROCA fatia2/mr4/r.rc (13:27 rc=1) -- so o ja visto no r3 e no r5 (montagem da cobranca; mapa do codigo)
 - 13:34 superado O10-D-PERMUTA-RECIPROCA fatia2/r6/r.rc (13:33 rc=1) -- so o ja visto no r3 e no r5 (montagem da cobranca; mapa do codigo)
+- 13:40 colhido O10-D-PERMUTA-RECIPROCA fatia2/host_v1/r.rc (13:40 rc=71) -- sem veredito: larguei a bateria e a volta no mesmo segundo, as duas dividiram a VM e o selo test_censo_antes_da_vaga.sh passou de 420 s; nenhum selo vermelho. Refaco uma de cada vez
+- 13:40 colhido O10-D-PERMUTA-RECIPROCA fatia2/volta_v1/r.rc (13:40 rc=71) -- idem, os testes nem largaram
+- 13:43 colhido O10-D-PERMUTA-RECIPROCA fatia2/r7/r.rc (13:43 rc=0) -- arvore final da volta 1: controle 462 de 462 verdes, ruff limpo, RED com 50 falhas e 34 erros em 113 testes; 43 mutantes nas pistas
 - 18:54 colhido O121 volta_nome/r.rc (18:50 rc=0) -- 21.571 testes, 0 vermelhos, nas tres partes; verif_nome segue no Codex
 - 18:44 colhido ESMERIL-DA-FABRICA entrada_isolamento/r.rc (18:43 rc=0) -- NAO ABRE: jaula, montagem e pista por peso ja entregam a maior parte; o resto dependia do registro. Zero volta de construcao. Sobra apurar 63 recibos rc71 de volta sem causa escrita em 7 dias
 - 18:44 CORRECAO da linha de cima: a pista por peso tem o codigo na main (853f33cfc), mas nao esta instalada nas pistas (adiada pelo aval PISTA-PESO-INSTALA-DEPOIS-2312-1501); meu brief disse "pousada" e o laudo a contou como entregue. O NAO ABRE segue: ela e obra propria, ja construida, e os 63 rc71 se remedem depois da instalacao
@@ -18904,6 +18907,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**24/12 13:43:10 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:5b440c3b54 (355 car., na trilha privada)
 
 **24/12 13:27:19 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:31e3f7cc58 (605 car., na trilha privada)
 
