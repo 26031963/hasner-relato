@@ -1,7 +1,634 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **24/12/2026 05:44** · publicado em **24/12/2026 05:44** (UTC-3)
+> Ultima resposta processada: **24/12/2026 06:13** · publicado em **24/12/2026 06:13** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 24/12 06:13 · sessao 1d7aaa314720 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
+
+RESUMO: verde | proximo: colher as fichas em leitura | onde: app/escala/models.py:1793
+
+```python
+# Executar a partir de app/, com DJANGO_SETTINGS_MODULE da copia:
+# python -B - --schema ESQUEMA_DA_COPIA --casos casos.json
+#
+# Sonda nao executada. Dados e comportamento em execucao: [nao verificado].
+# Guarda: x_1_sonda_a2.py.txt e bin/sonda_leitura.sh:42.
+# Proximidade da admissao/desligamento: mais dois dias de cada lado da janela.
+# Os vinculos sao apresentados pelas vigencias gravadas e pela FK da celula.
+# Nenhum desempate entre vinculos e efetuado.
+# CLAUDE.md:31; app/docs/CORTES.md:1484; x_0_aval.txt.
+
+import sys
+sys.dont_write_bytecode = True
+
+import argparse
+import calendar
+import datetime as dt
+import json
+import logging
+import re
+import unicodedata
+from collections import defaultdict
+from contextlib import contextmanager
+from zoneinfo import ZoneInfo
+
+from django.conf import settings
+from django.db import connection, connections, transaction
+from django.db.models import Q
+from django.utils import timezone
+
+
+NV = "[nao verificado]"
+DIA = dt.timedelta(days=1)
+CHAVES_MARCOS = ("hi", "hii", "hfi", "hii2", "hfi2", "hf")
+
+
+def emitir(texto):
+    print(texto, flush=True)
+
+
+def col(cid):
+    return f"col{cid:03d}"
+
+
+def valor(v):
+    if v is None:
+        return "nulo"
+    if isinstance(v, bool):
+        return "sim" if v else "nao"
+    if isinstance(v, dt.datetime):
+        if timezone.is_aware(v):
+            v = timezone.localtime(v)
+        return v.isoformat(timespec="seconds")
+    if isinstance(v, dt.time):
+        return v.isoformat(timespec="seconds")
+    if isinstance(v, dt.date):
+        return v.isoformat()
+    if v == "":
+        return "vazio"
+    return str(v)
+
+
+def linha(rotulo, **campos):
+    return rotulo + " " + " ".join(
+        f"{k}={valor(v)}" for k, v in campos.items()
+    )
+
+
+def codigo(modelo, campo, v):
+    if v is None or v == "":
+        return v
+    permitidos = dict(modelo._meta.get_field(campo).flatchoices)
+    return v if v in permitidos else NV
+
+
+def data_iso(v):
+    if not isinstance(v, str):
+        return None
+    if not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", v):
+        return None
+    a, m, d = map(int, v.split("-"))
+    if not 1 <= a <= 9999 or not 1 <= m <= 12:
+        return None
+    if not 1 <= d <= calendar.monthrange(a, m)[1]:
+        return None
+    return dt.date(a, m, d)
+
+
+def marco(v):
+    if v is None:
+        return None
+    if not isinstance(v, str):
+        return NV
+    if not re.fullmatch(
+        r"(?:[01][0-9]|2[0-3]):[0-5][0-9](?::[0-5][0-9])?", v
+    ):
+        return NV
+    return dt.time.fromisoformat(v)
+
+
+def dia_local(v):
+    if v is None:
+        return None
+    return timezone.localtime(v).date() if timezone.is_aware(v) else v.date()
+
+
+def dentro(d, ini, fim):
+    return d is not None and ini <= d <= fim
+
+
+def intercepta(inicio, termino, ini, fim):
+    return inicio is not None and inicio <= fim and (
+        termino is None or termino >= ini
+    )
+
+
+def limites(ini, fim):
+    return (
+        timezone.make_aware(dt.datetime.combine(ini, dt.time.min)),
+        timezone.make_aware(dt.datetime.combine(fim + DIA, dt.time.min)),
+    )
+
+
+def datas_texto(datas):
+    return ",".join(str(d) for d in sorted(set(datas))) or "-"
+
+
+def norm(s):
+    s = unicodedata.normalize("NFKD", (s or "").strip())
+    return "".join(c for c in s if not unicodedata.combining(c)).lower()
+
+
+def ler_casos(caminho):
+    with open(caminho, encoding="utf-8") as arquivo:
+        bruto = json.load(arquivo)
+
+    if not isinstance(bruto, list) or len(bruto) > 400:
+        raise ValueError("universo invalido")
+
+    casos = []
+    for i, item in enumerate(bruto):
+        n = item["n"]
+        pessoa = item["pessoa"]
+        comp = item["comp"]
+        datas = item["datas"]
+
+        if type(n) is not int:
+            raise ValueError("numero invalido")
+        if not isinstance(pessoa, str) or not re.fullmatch(r"col[0-9]{3,}", pessoa):
+            raise ValueError("pessoa invalida")
+        cid = int(pessoa[3:])
+        if cid <= 0 or pessoa != col(cid):
+            raise ValueError("identificador invalido")
+        if not isinstance(comp, str) or not data_iso(comp + "-01"):
+            raise ValueError("competencia invalida")
+        if not isinstance(datas, list) or not datas:
+            raise ValueError("datas ausentes")
+
+        datas = [data_iso(d) for d in datas]
+        if any(d is None for d in datas) or datas != sorted(datas):
+            raise ValueError("datas invalidas")
+
+        casos.append({
+            "i": i, "n": n, "cid": cid, "comp": comp, "datas": datas,
+            "ini": min(datas) - 2 * DIA,
+            "fim": max(datas) + 2 * DIA,
+        })
+    return casos
+
+
+@contextmanager
+def foto_em_leitura(schema):
+    # app/config/settings/saas.py:83-93; bin/sonda_leitura.sh:42.
+    if connection.vendor != "postgresql":
+        raise RuntimeError("backend invalido")
+    if not hasattr(connection, "set_schema"):
+        raise RuntimeError("backend sem selecao de esquema")
+    if not re.fullmatch(r"[a-zA-Z_][a-zA-Z_0-9]*", schema):
+        raise ValueError("esquema invalido")
+
+    connection.set_schema(schema)
+
+    with transaction.atomic():
+        with connection.cursor() as cursor:
+            cursor.execute(
+                "SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY"
+            )
+            cursor.execute("SET LOCAL statement_timeout = '90s'")
+            cursor.execute("""
+                SELECT current_user, session_user, current_schema(),
+                       current_setting('transaction_read_only'),
+                       statement_timestamp()
+            """)
+            usuario, sessao, esquema, leitura, foto = cursor.fetchone()
+
+            if (usuario, sessao, esquema, leitura) != (
+                "leitor", "leitor", schema, "on"
+            ):
+                raise RuntimeError("guarda de leitura recusou")
+
+        try:
+            yield foto
+        finally:
+            transaction.set_rollback(True)
+
+
+def contagens():
+    from escala.models import CelulaDia
+    from ponto.models import Batida, FechamentoMensal
+
+    return {
+        "batida": Batida.objects.count(),
+        "celula": CelulaDia.objects.count(),
+        "fechamento": FechamentoMensal.objects.count(),
+    }
+
+
+def carregar(cid, ini, fim):
+    from colaboradores.models import Colaborador
+    from escala.models import CelulaDia, EscalaColaborador, FolgaDia
+    from ponto.models import Batida, Ausencia, Justificativa
+    from ferias.models import AgendamentoFerias, SolicitacaoFerias, Afastamento
+    from chamados.models import (
+        ChamadoColaborador, PerguntaDisputa, RegularizacaoItemBatida,
+    )
+
+    lo, hi = limites(ini, fim)
+
+    colaborador = Colaborador.objects.values(
+        "data_admissao", "data_demissao", "empresa__regime_trabalhista",
+    ).get(pk=cid)
+
+    batidas = list(Batida.objects.filter(
+        colaborador_id=cid, timestamp__gte=lo, timestamp__lt=hi,
+    ).order_by("timestamp", "pk").values(
+        "pk", "timestamp", "tipo", "origem", "canal", "is_intervalo",
+        "aprovada", "retratada_em", "criado_em",
+    ))
+
+    celulas = list(CelulaDia.objects.filter(
+        colaborador_id=cid, data__range=(ini, fim),
+    ).order_by("data", "pk").values(
+        "data", "trabalha", "origem", "dna", "escala_geradora_id",
+        "regenerada_em", "regeneracoes",
+    ))
+
+    geradoras = {
+        c["escala_geradora_id"] for c in celulas
+        if c["escala_geradora_id"] is not None
+    }
+
+    # Inclui geradoras nomeadas mesmo quando sua vigencia gravada
+    # nao intercepta a janela.
+    vinculos = list(EscalaColaborador.objects.filter(
+        Q(colaborador_id=cid) | Q(pk__in=geradoras)
+    ).order_by("data_inicio", "pk").values(
+        "pk", "colaborador_id", "data_inicio", "data_fim", "ativa",
+        "tipo_escala__tipo_ciclo", "tipo_escala__tipo_base",
+        "trabalha_em_feriado",
+        "posto__municipio__uf", "posto__municipio__nome",
+    ))
+
+    folgas = list(FolgaDia.objects.filter(
+        escala_colaborador_id__in=[v["pk"] for v in vinculos],
+        data__range=(ini, fim),
+    ).order_by("data", "pk").values(
+        "escala_colaborador_id", "data", "tipo",
+    ))
+
+    ausencias = list(Ausencia.objects.filter(
+        colaborador_id=cid, data__lte=fim,
+    ).filter(
+        Q(data_fim__gte=ini) | Q(data_fim__isnull=True)
+    ).order_by("data", "pk").values(
+        "tipo", "data", "data_fim", "status", "hora_ini", "hora_fim",
+        "chamado_origem_id",
+    ))
+
+    ferias = list(AgendamentoFerias.objects.filter(
+        periodo_aquisitivo__colaborador_id=cid,
+        data_inicio__lte=fim, data_fim__gte=ini,
+    ).order_by("data_inicio", "pk").values(
+        "data_inicio", "data_fim", "status",
+    ))
+
+    solicitacoes = list(SolicitacaoFerias.objects.filter(
+        colaborador_id=cid,
+        data_inicio_desejada__lte=fim, data_fim_desejada__gte=ini,
+    ).order_by("data_inicio_desejada", "pk").values(
+        "data_inicio_desejada", "data_fim_desejada", "status",
+    ))
+
+    afastamentos = list(Afastamento.objects.filter(
+        colaborador_id=cid, data_inicio__lte=fim,
+    ).filter(
+        Q(data_retorno_real__gte=ini) | Q(data_retorno_real__isnull=True)
+    ).order_by("data_inicio", "pk").values(
+        "motivo", "data_inicio", "data_retorno_real",
+        "data_retorno_estimada",
+    ))
+
+    justificativas = list(Justificativa.objects.filter(
+        colaborador_id=cid,
+    ).order_by("data_turno", "pk").values(
+        "pk", "tipo", "status", "data_turno", "chamado_origem_id",
+        "batida_entrada__timestamp", "batida_gerada__timestamp",
+        "saida_informada",
+    ))
+
+    chamados = list(ChamadoColaborador.objects.filter(
+        colaborador_id=cid,
+    ).order_by("criado_em", "pk").values(
+        "pk", "modulo_origem", "status_local", "contexto_json",
+        "celula__data", "criado_em",
+        "justificativa_relacionada__status",
+        "justificativa_relacionada__data_turno",
+    ))
+
+    perguntas = list(PerguntaDisputa.objects.filter(
+        colaborador_id=cid,
+    ).order_by("pk").values(
+        "disputa__chamado_id", "chamado_destino_id", "data_evento",
+        "celula__data", "batida_origem__timestamp",
+    ))
+
+    regularizacoes = list(RegularizacaoItemBatida.objects.filter(
+        regularizacao__colaborador_id=cid,
+        data__range=(ini, fim),
+    ).order_by("data", "pk").values(
+        "regularizacao__chamado_id", "data",
+    ))
+
+    return {
+        "colaborador": colaborador,
+        "batidas": batidas,
+        "celulas": celulas,
+        "vinculos": vinculos,
+        "folgas": folgas,
+        "ausencias": ausencias,
+        "ferias": ferias,
+        "solicitacoes": solicitacoes,
+        "afastamentos": afastamentos,
+        "justificativas": justificativas,
+        "chamados": chamados,
+        "perguntas": perguntas,
+        "regularizacoes": regularizacoes,
+    }
+
+
+def ausencia_toca(a, ini, fim, tipos):
+    if a["data_fim"] is not None:
+        return intercepta(a["data"], a["data_fim"], ini, fim)
+
+    # TipoAusencia.fim: app/ponto/models.py:606.
+    # Data final desconhecida permanece desconhecida.
+    if tipos.get(a["tipo"]) == "dia_unico":
+        return dentro(a["data"], ini, fim)
+
+    return a["data"] <= fim
+
+
+def ficha_chamados(carga, ini, fim, ausencias):
+    from chamados.models import ChamadoColaborador
+    from chamados.catalogo.modulos import MOTIVOS, MOTIVOS_APOSENTADOS
+    from ponto.models import Justificativa
+
+    catalogo = {**MOTIVOS_APOSENTADOS, **MOTIVOS}
+    alvos = defaultdict(set)
+    aprovacoes = defaultdict(set)
+    ligados = set()
+    batidas = {b["pk"]: b["timestamp"] for b in carga["batidas"]}
+    saida = []
+
+    def acrescentar(ch, fonte, data):
+        if ch is not None and data is not None:
+            alvos[ch].add((fonte, data))
+            if dentro(data, ini, fim):
+                ligados.add(ch)
+
+    for a in ausencias:
+        ch = a["chamado_origem_id"]
+        if ch is not None:
+            ligados.add(ch)
+            acrescentar(ch, "ausencia_inicio", a["data"])
+            acrescentar(ch, "ausencia_fim", a["data_fim"])
+
+    for j in carga["justificativas"]:
+        ch = j["chamado_origem_id"]
+        data = j["data_turno"]
+        aprovado = j["status"] == "aprovada"
+
+        acrescentar(ch, "justificativa_origem", data)
+        if ch is not None:
+            aprovacoes[ch].add(aprovado)
+
+        toca = dentro(data, ini, fim) or any(
+            dentro(dia_local(j[campo]), ini, fim)
+            for campo in (
+                "batida_entrada__timestamp",
+                "batida_gerada__timestamp",
+                "saida_informada",
+            )
+        )
+        if toca:
+            if ch is not None:
+                ligados.add(ch)
+            saida.append(linha(
+                "JUSTIFICATIVA",
+                tipo=codigo(Justificativa, "tipo", j["tipo"]),
+                situacao=codigo(Justificativa, "status", j["status"]),
+                data_alvo=data,
+                aprovada=aprovado,
+            ))
+
+    for p in carga["perguntas"]:
+        for ch in {p["disputa__chamado_id"], p["chamado_destino_id"]}:
+            acrescentar(ch, "pergunta_data_evento", p["data_evento"])
+            acrescentar(ch, "pergunta_celula", p["celula__data"])
+            acrescentar(
+                ch, "pergunta_batida",
+                dia_local(p["batida_origem__timestamp"]),
+            )
+
+    for r in carga["regularizacoes"]:
+        acrescentar(
+            r["regularizacao__chamado_id"], "regularizacao_data", r["data"]
+        )
+
+    sem_alvo = 0
+
+    for ch in carga["chamados"]:
+        pk = ch["pk"]
+        modulo = ch["modulo_origem"]
+        ctx = ch["contexto_json"]
+        ctx = ctx if isinstance(ctx, dict) else {}
+
+        acrescentar(pk, "celula", ch["celula__data"])
+        acrescentar(
+            pk, "justificativa_relacionada",
+            ch["justificativa_relacionada__data_turno"],
+        )
+
+        status_just = ch["justificativa_relacionada__status"]
+        if status_just is not None:
+            aprovacoes[pk].add(status_just == "aprovada")
+
+        # Somente campos de data estruturados.
+        chave = catalogo.get(modulo, {}).get("chave_data")
+        chaves = {
+            "data", "data_turno", "data_inicio", "data_fim",
+            "data_demissao", "data_exemplo",
+        }
+        if chave:
+            chaves.add(chave)
+
+        for k in chaves:
+            acrescentar(pk, "contexto." + k, data_iso(ctx.get(k)))
+
+        inicio = data_iso(ctx.get("data_inicio"))
+        termino = data_iso(ctx.get("data_fim"))
+        if inicio is not None and termino is not None:
+            if intercepta(inicio, termino, ini, fim):
+                ligados.add(pk)
+
+        # Identificador interno usado exclusivamente para associacao.
+        bid = ctx.get("batida_id")
+        if isinstance(bid, str) and re.fullmatch(r"[0-9]+", bid):
+            bid = int(bid)
+        if type(bid) is int and bid in batidas:
+            acrescentar(pk, "batida_referenciada", dia_local(batidas[bid]))
+
+        if not alvos[pk]:
+            sem_alvo += 1
+            # Chamado sem alvo conhecido, mas criado dentro da janela.
+            if dentro(dia_local(ch["criado_em"]), ini, fim):
+                ligados.add(pk)
+
+        if pk not in ligados:
+            continue
+
+        alvo = ",".join(
+            f"{fonte}/{data}" for fonte, data in sorted(alvos[pk])
+        ) or NV
+        aprovado = ",".join(
+            valor(a) for a in sorted(aprovacoes[pk])
+        ) or NV
+
+        saida.append(linha(
+            "CHAMADO",
+            tipo=modulo if modulo in catalogo else NV,
+            situacao=codigo(
+                ChamadoColaborador, "status_local", ch["status_local"]
+            ),
+            data_alvo=alvo,
+            aprovada_justificativa=aprovado,
+            criado_em=ch["criado_em"],
+        ))
+
+    saida.append(linha(
+        "CHAMADOS_SEM_ALVO_IDENTIFICADO",
+        quantidade=sem_alvo,
+        alcance_na_janela=NV,
+    ))
+    return saida
+
+
+def ficha(caso, carga, feriados, tipos):
+    from colaboradores.models import Empresa
+    from escala.models import CelulaDia, TipoEscala, FolgaDia
+    from ponto.models import Batida, Ausencia
+    from ferias.models import AgendamentoFerias, SolicitacaoFerias, Afastamento
+    from core.models import Feriado
+
+    ini, fim = caso["ini"], caso["fim"]
+    cid = caso["cid"]
+
+    out = [
+        f"CASO {caso['n']} {col(cid)} {caso['comp']} "
+        f"datas={datas_texto(caso['datas'])}",
+        linha("JANELA", inicio=ini, fim=fim),
+    ]
+
+    for b in carga["batidas"]:
+        if dentro(dia_local(b["timestamp"]), ini, fim):
+            out.append(linha(
+                "BATIDA",
+                timestamp=b["timestamp"],
+                tipo_gravado=codigo(Batida, "tipo", b["tipo"]),
+                origem=codigo(Batida, "origem", b["origem"]),
+                canal=codigo(Batida, "canal", b["canal"]),
+                intervalo_gravado=b["is_intervalo"],
+                aprovada=b["aprovada"],
+                retratada=b["retratada_em"] is not None,
+                retratada_em=b["retratada_em"],
+                criado_em=b["criado_em"],
+            ))
+
+    celulas = {
+        c["data"]: c for c in carga["celulas"]
+        if dentro(c["data"], ini, fim)
+    }
+    geradoras = defaultdict(list)
+    for data, c in celulas.items():
+        if c["escala_geradora_id"] is not None:
+            geradoras[c["escala_geradora_id"]].append(data)
+
+    vinculos = [
+        v for v in carga["vinculos"]
+        if v["pk"] in geradoras or (
+            v["colaborador_id"] == cid and
+            intercepta(v["data_inicio"], v["data_fim"], ini, fim)
+        )
+    ]
+    # Referencias locais da ficha. Nenhuma PK de vinculo e emitida.
+    refs = {v["pk"]: f"V{i}" for i, v in enumerate(vinculos, 1)}
+
+    d = ini
+    while d <= fim:
+        c = celulas.get(d)
+        if c is None:
+            out.append(f"CELULA dia={d} sem celula")
+        else:
+            dna = c["dna"] if isinstance(c["dna"], dict) else {}
+            marcos = dna.get("marcos")
+            campo_marcos = {}
+
+            if isinstance(marcos, dict):
+                campo_marcos = {k: marco(marcos.get(k)) for k in CHAVES_MARCOS}
+
+            out.append(linha(
+                "CELULA",
+                dia=d,
+                trabalha=c["trabalha"],
+                origem=codigo(CelulaDia, "origem", c["origem"]),
+                regenerada=bool(c["regenerada_em"] or c["regeneracoes"]),
+                regenerada_em=c["regenerada_em"],
+                regeneracoes=c["regeneracoes"],
+                geradora=refs.get(c["escala_geradora_id"], NV)
+                if c["escala_geradora_id"] is not None else None,
+                dna_tipo_ciclo=codigo(
+                    TipoEscala, "tipo_ciclo", dna.get("tipo_ciclo")
+                ),
+                marcos_gravados=isinstance(marcos, dict),
+                **campo_marcos,
+            ))
+        d += DIA
+
+    c = carga["colaborador"]
+    out.append(linha(
+        "CADASTRO",
+        regime=codigo(
+            Empresa, "regime_trabalhista", c["empresa__regime_trabalhista"]
+        ),
+    ))
+
+    if not vinculos:
+        out.append("VINCULO sem linha na janela")
+
+    for v in vinculos:
+        out.append(linha(
+            "VINCULO",
+            ref=refs[v["pk"]],
+            mesma_pessoa=v["colaborador_id"] == cid,
+            inicio=v["data_inicio"],
+            fim=v["data_fim"],
+            ativa=v["ativa"],
+            tipo_ciclo=codigo(
+                TipoEscala, "tipo_ciclo", v["tipo_escala__tipo_ciclo"]
+            ),
+            tipo_base=codigo(
+                TipoEscala, "tipo_base", v["tipo_escala__tipo_base"]
+            ),
+            trabalha_em_feriado=v["trabalha_em_feriado"],
+            geradora_em=datas_texto(geradoras[v["pk"]]),
+            municipio_cadastrado=bool(v["posto__municipio__nome"]),
+        ))
+
+    for campo in ("data_admissao", "data_demissao"):
+        data = c[campo]
+        if data is None or dentro(data, ini -
+
+[truncado em 20000 de 33411 caracteres]
 
 ## 24/12 05:44 · sessao 08b03482640c · V3-BATERIA-DE-CASOS-PELA-REGRA · verificador · origem=Code
 
@@ -675,12 +1302,4 @@ Reproduzi **217 pares, 200 declarações e 17 inscrições**, com saldo estátic
 
 **Escopo e provas.** O delta fornecido toca só registro, gerador e teste. Os três arquivos da cópia batem com os blobs do anexo. O diagrama bateu e a lista de selos por família deu a mesma saída. Mapa, diagrama e selos de host seguem pelas entradas anteriores. A regeneração integral do mapa fica [nao verificado]. Rodei 32 testes estáticos com substituto para `BaseCommand`; todos passaram. O placar fornecido registra o RED, `FAIL` de M1 a M6 nos selos esperados e 21.704 testes sem vermelhos. As alterações exatas dos seis mutantes ficam [nao verificado]. O verde cobre a contabilidade do censo e deixa passar os quatro caminhos acima. `x_1_delta.patch:1`, `app/core/management/commands/gerar_diagrama.py:1286`, `app/core/management/commands/gerar_diagrama.py:1485`, `bin/gerar_mapa_juizes.py:15`, `bin/censo_registro.py:35`, `app/core/tests/test_piramide_dos_juizes.py:51`, `x_3_provas.txt:3`, `x_3_provas.txt:10`
 
-## 24/12 01:30 · sessao 6402a5e3651d · IA-LEITURAS-LENTAS · construtor · origem=Code
-
-Os três arquivos antigos voltaram byte a byte a `f93cf25ca`. Os 11 testes movidos mantiveram todas as asserções, e os dois módulos novos congelam o relógio antes de criar as fixtures herdadas. [r.md:3](/tmp/tmp.uEpML4pB1J/r.md:3)
-
-A sintaxe e o `git diff --check` passaram. `find app -name __pycache__` saiu vazio. Suíte Django, RED e M1–M8 ficam para as pistas [nao verificado]. [r.md:47](/tmp/tmp.uEpML4pB1J/r.md:47) [nao verificado]
-
-O patch M8 acrescenta um `timezone.now()` solto a um teste antigo de chamados e troca a entrada desse arquivo na lista por um caminho inexistente. O selo deve acusar os dois caminhos. O patch passou em `git apply --check`. [r.md:27](/tmp/tmp.uEpML4pB1J/r.md:27) [nao verificado]
-
-_6974 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6975 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
