@@ -6,10 +6,13 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 24/12/2026 16:43:35.** Transcript: `ac9cfb59-6afb-433c-a90b-908208804dfb.jsonl` (2.7 MB). Acoes na janela: **110**.
+**Medido em 24/12/2026 16:48:34.** Transcript: `ac9cfb59-6afb-433c-a90b-908208804dfb.jsonl` (2.7 MB). Acoes na janela: **113**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 16:47:40 | Bash | Larga o pouso aprovado da troca de plantão: merge na main e deploy em produção | `F=$PWD/logs/O10-D-PERMUTA-RECIPROCA/fatia2/pouso_v1 && setsid bash $F/lanca.sh > $F/setsid.out 2>&1 < /dev/null & /usr/bin/sleep 5; pgrep -af 'pouso_v1/lanca.sh' \| cut -c1-140` |
+| 16:47:32 | Bash | Registra a bateria verde e o estado do pouso no topo do RELATO | `python3 - <<'EOF' import re,subprocess,os,tempfile h=subprocess.check_output(['date','+%H:%M'],text=True).strip() def grava(p,s): f=tempfile.NamedTemporaryFile('w',dir=os.path.dirname(p),delete=False,encoding='utf-8'); f.write(s); f.close() os.chmod(f.name,os.stat(p).st_mode); os.replace(f.name,p) p='app/docs/RELATO.md'; s=open(p,encoding='utf-8').read() L=s.split('\n',1); assert L[0].startswith(' ...` |
+| 16:47:19 | Bash |  | `cd /home/ronald/saas-hasner; date +%H:%M:%S; cat logs/O10-D-PERMUTA-RECIPROCA/fatia2/host_v1d/r.rc 2>/dev/null \|\| pgrep -af 'bin/tests/test_' \| grep -oE 'test_[a-z0-9_]+\.sh' \| sort -u; python3 bin/rc_sem_colher.py; echo "juiz rc=$?"` |
 | 16:42:41 | Bash | Atualiza o aviso de clear no topo e gera o handoff | `python3 - <<'EOF' import os,tempfile p='app/docs/RELATO.md'; s=open(p,encoding='utf-8').read() L=s.split('\n',2); assert L[1]=='AVISO: CLEAR devido desde 16:18',L[1] L[1]='AVISO: CLEAR devido desde 16:42' f=tempfile.NamedTemporaryFile('w',dir='app/docs',delete=False,encoding='utf-8'); f.write('\n'.join(L)); f.close() os.chmod(f.name,os.stat(p).st_mode); os.replace(f.name,p) EOF bash bin/handoff_se ...` |
 | 16:42:32 | Bash | Espera única da sessão | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 16:37:25 | Bash | Espera única da sessão | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; date +%H:%M:%S; [ $r = 0 -o $r = 3 ]` |
