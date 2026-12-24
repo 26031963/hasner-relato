@@ -676,6 +676,7 @@ Estavam no indice como vigentes e alguma clausula nao tem efeito. Gerada do ESTA
 - `PIRAMIDE-P3-ULTIMA-VOLTA-2412-0022` (aval de 24/12, obra PIRAMIDE-DOS-JUIZES: teto de 1 volta para a P3, com o ponto cego do leitor do codigo escrito como limite conhecido; vermelho ou bloqueio encerra e a P4 nao abre; sem lei nova)
 - `ESMERIL-REGISTRO-COM-PAI-2412-0115` (aval de 24/12, obra ESMERIL-DA-FABRICA: o registro de tentativas volta por uma volta, com um pai que espera todos os filhos e OOMPolicy=stop; a semana de uma porta sai do pouso e vira portao do orquestrador; verde falso novo ou tamanho passado encerra; sem lei nova)
 - `CODEX-NO-FIM-OPUS-VERIFICA-2412-0148` (aval de 24/12, conduta: com o Codex no LIMITE ate 26/12 18:58, tres leituras nomeadas vao ao opus verificador, uma por vez, e o resto espera; tira o item (4) do LEITURA-VOLTA-AO-CODEX-2312-2335; sem lei nova)
+- `CODEX-NO-FIM-V2-2412-0205` (aval de 24/12, conduta: substitui o CODEX-NO-FIM-OPUS-VERIFICA-2412-0148; com o Codex no LIMITE ate 26/12 18:58, o verificador da volta 2 da GESTAO-DE-CAMPO e a tabela da DIA vao ao opus verificador, uma por vez, e o resto espera; sem lei nova)
 
 ## CORTES que viraram lei
 
