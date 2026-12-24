@@ -1,7 +1,484 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **24/12/2026 06:13** · publicado em **24/12/2026 06:13** (UTC-3)
+> Ultima resposta processada: **24/12/2026 06:27** · publicado em **24/12/2026 06:27** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 24/12 06:27 · sessao 6084a1a50dc0 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
+
+RESUMO: verde | proximo: medir com a lista de casos | onde: app/ponto/turnos.py:3041
+
+```python
+# Executar a partir de app/, com DJANGO_SETTINGS_MODULE da copia:
+# python -B - --schema ESQUEMA_DA_COPIA --casos casos.json
+#
+# Sonda entregue sem execucao. Resultados e tempo: [nao verificado].
+#
+# Escopo conferido: CLAUDE.md:31-33,325-336;
+# app/docs/CORTES.md:1112-1119,1232-1234,1484.
+# Literal do aval fornecido em x_0; seu registro na copia [nao verificado].
+#
+# FOLGA: dois dias antes e um depois da janela de exibicao.
+# Da menor data do caso menos quatro ate a maior mais tres.
+# E a vizinhanca declarada pelo juiz em app/ponto/turnos.py:1848-1861.
+# A copia atual julga o historico apuravel inteiro e depois
+# recorta a resposta: app/ponto/turnos.py:3199-3246.
+# A folga amplia os turnos apresentados pelo juiz.
+#
+# ESTAVEL compara, por PK de cada batida das datas solicitadas,
+# dia_juiz e conjunto de dias_turno, contra a janela curta de x_2.
+# Sem batidas nessas datas, a igualdade e vazia.
+# Desempenho da carga historica nesta sonda [nao verificado].
+
+import sys
+
+sys.dont_write_bytecode = True
+
+import argparse
+import calendar
+import datetime as dt
+import json
+import logging
+import re
+from collections import defaultdict
+from contextlib import contextmanager
+from zoneinfo import ZoneInfo
+
+from django.conf import settings
+from django.db import connection, connections, transaction
+from django.utils import timezone
+
+
+NV = "[nao verificado]"
+DIA = dt.timedelta(days=1)
+
+
+def emitir(texto):
+    print(texto, flush=True)
+
+
+def col(cid):
+    return f"col{cid:03d}"
+
+
+def local(ts):
+    return timezone.localtime(ts) if timezone.is_aware(ts) else ts
+
+
+def instante(ts):
+    return local(ts).isoformat(timespec="seconds") if ts is not None else "-"
+
+
+def valor(v):
+    if isinstance(v, dt.datetime):
+        return instante(v)
+    return str(v)
+
+
+def linha(rotulo, **campos):
+    return rotulo + " " + " ".join(
+        f"{k}={valor(v)}" for k, v in campos.items()
+    )
+
+
+def datas_texto(datas):
+    return ",".join(sorted(str(d) for d in set(datas) if d is not None)) or "-"
+
+
+def data_iso(v):
+    if not isinstance(v, str):
+        return None
+    if not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", v):
+        return None
+    a, m, d = map(int, v.split("-"))
+    if not 1 <= a <= 9999 or not 1 <= m <= 12:
+        return None
+    if not 1 <= d <= calendar.monthrange(a, m)[1]:
+        return None
+    return dt.date(a, m, d)
+
+
+def ler_casos(caminho):
+    with open(caminho, encoding="utf-8") as arquivo:
+        bruto = json.load(arquivo)
+
+    if not isinstance(bruto, list) or len(bruto) > 400:
+        raise ValueError("universo invalido")
+
+    casos = []
+    for i, item in enumerate(bruto):
+        n = item["n"]
+        pessoa = item["pessoa"]
+        comp = item["comp"]
+        datas = item["datas"]
+
+        if type(n) is not int:
+            raise ValueError("numero invalido")
+        if not isinstance(pessoa, str) or not re.fullmatch(
+            r"col[0-9]{3,}", pessoa
+        ):
+            raise ValueError("pessoa invalida")
+
+        cid = int(pessoa[3:])
+        if cid <= 0 or pessoa != col(cid):
+            raise ValueError("identificador invalido")
+        if not isinstance(comp, str) or not data_iso(comp + "-01"):
+            raise ValueError("competencia invalida")
+        if not isinstance(datas, list) or not datas:
+            raise ValueError("datas ausentes")
+
+        datas = [data_iso(d) for d in datas]
+        if any(d is None for d in datas) or datas != sorted(datas):
+            raise ValueError("datas invalidas")
+
+        casos.append({
+            "i": i,
+            "n": n,
+            "cid": cid,
+            "comp": comp,
+            "datas": datas,
+            "ini": min(datas) - 2 * DIA,
+            "fim": max(datas) + 2 * DIA,
+        })
+
+    return casos
+
+
+def limites(ini, fim):
+    return (
+        timezone.make_aware(dt.datetime.combine(ini, dt.time.min)),
+        timezone.make_aware(dt.datetime.combine(fim + DIA, dt.time.min)),
+    )
+
+
+@contextmanager
+def foto_em_leitura(schema):
+    # app/config/settings/saas.py:83-93
+    # bin/sonda_leitura.sh:42
+    if connection.vendor != "postgresql":
+        raise RuntimeError("backend invalido")
+    if not hasattr(connection, "set_schema"):
+        raise RuntimeError("backend sem selecao de esquema")
+    if not re.fullmatch(r"[a-zA-Z_][a-zA-Z_0-9]*", schema):
+        raise ValueError("esquema invalido")
+
+    connection.set_schema(schema)
+
+    with transaction.atomic():
+        with connection.cursor() as cursor:
+            cursor.execute(
+                "SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY"
+            )
+            cursor.execute("SET LOCAL statement_timeout = '90s'")
+            cursor.execute("""
+                SELECT current_user, session_user, current_schema(),
+                       current_setting('transaction_read_only'),
+                       statement_timestamp()
+            """)
+            usuario, sessao, esquema, leitura, foto = cursor.fetchone()
+
+            if (usuario, sessao, esquema, leitura) != (
+                "leitor", "leitor", schema, "on"
+            ):
+                raise RuntimeError("guarda de leitura recusou")
+
+        try:
+            yield foto
+        finally:
+            transaction.set_rollback(True)
+
+
+def contagens():
+    from escala.models import CelulaDia
+    from ponto.models import Batida, FechamentoMensal
+
+    return {
+        "batida": Batida.objects.count(),
+        "celula": CelulaDia.objects.count(),
+        "fechamento": FechamentoMensal.objects.count(),
+    }
+
+
+def membros(t):
+    # app/ponto/turnos.py:43
+    # Mesma associacao por PK de x_2.
+    return {
+        b.pk for b in (*t.batidas, t.entrada, t.saida)
+        if b is not None
+    }
+
+
+def linha_turno(t):
+    ent = instante(t.entrada.timestamp) if t.entrada else "-"
+    sai = instante(t.saida.timestamp) if t.saida else "-"
+    return (
+        f"T dia={t.data_turno} entrada={ent} "
+        f"saida={sai} aberto={int(t.aberto)}"
+    )
+
+
+def carregar(cid, ini, fim):
+    from colaboradores.models import Colaborador
+    from ponto.turnos import batidas_apuraveis
+
+    # Uma carga das batidas de exibicao por pessoa.
+    c = Colaborador.objects.only(
+        Colaborador._meta.pk.name
+    ).get(pk=cid)
+
+    lo, hi = limites(ini, fim)
+
+    bs = list(
+        batidas_apuraveis(c, lo)
+        .filter(timestamp__lt=hi)
+        .order_by("timestamp", "pk")
+    )
+
+    # Cache das respostas por janela exata, dentro da mesma foto.
+    return c, bs, {}
+
+
+def consultar_juiz(c, ini, fim, cache):
+    from ponto.turnos import dia_das_batidas, turnos_do_colab
+
+    chave = (ini, fim)
+
+    if chave not in cache:
+        # As duas portas reais, chamadas como em x_2.
+        # app/ponto/turnos.py:1864,3041
+        turnos = turnos_do_colab(c, ini, fim)
+        dias = dia_das_batidas(c, ini, fim)
+
+        reclamantes = defaultdict(set)
+
+        for t in turnos:
+            for pk in membros(t):
+                reclamantes[pk].add(t.data_turno)
+
+        cache[chave] = (turnos, dias, reclamantes)
+
+    return cache[chave]
+
+
+def resposta(pk, consulta):
+    _, dias, reclamantes = consulta
+    return dias.get(pk), frozenset(reclamantes.get(pk, ()))
+
+
+def apurar_casos(caso, carga):
+    from ponto.turnos import janela_com_pad
+
+    c, bs, cache = carga
+    ini, fim = caso["ini"], caso["fim"]
+
+    # Janela de consulta ampliada pela vizinhanca canonica.
+    # app/ponto/turnos.py:1848-1861
+    ini_juiz, fim_juiz = janela_com_pad(ini, fim)
+
+    larga = consultar_juiz(c, ini_juiz, fim_juiz, cache)
+    juiz, dias, reclamantes = larga
+
+    bs_caso = [
+        b for b in bs
+        if ini <= local(b.timestamp).date() <= fim
+    ]
+
+    out = [
+        f"CASO {caso['n']} {col(c.pk)} {caso['comp']} "
+        f"datas={datas_texto(caso['datas'])}",
+        linha("JANELA", inicio=ini, fim=fim),
+    ]
+
+    for b in bs_caso:
+        tipo = b.tipo if b.tipo in {"E", "S", "D"} else "outro"
+
+        out.append(
+            f"B {local(b.timestamp):%d/%m %H:%M:%S} "
+            f"tipo={tipo} "
+            f"dia_juiz={dias.get(b.pk, '-')} "
+            f"dias_turno={datas_texto(reclamantes.get(b.pk, ()))}"
+        )
+
+    # Exibicao restrita aos dias de turno da janela do caso.
+    # As bordas continuam com os instantes devolvidos pelo juiz.
+    # app/ponto/turnos.py:1864-1867,3242
+    out.extend(
+        linha_turno(t)
+        for t in juiz
+        if ini <= t.data_turno <= fim
+    )
+
+    por_data = defaultdict(list)
+    for b in bs_caso:
+        por_data[local(b.timestamp).date()].append(b)
+
+    estavel = True
+
+    for d in sorted(set(caso["datas"])):
+        # Janela curta literal de x_2 para esta data.
+        curta = consultar_juiz(c, d - 2 * DIA, d + DIA, cache)
+
+        for b in por_data.get(d, ()):
+            if resposta(b.pk, larga) != resposta(b.pk, curta):
+                estavel = False
+
+    out.append("ESTAVEL " + ("sim" if estavel else "nao"))
+    return out
+
+
+[nome] = """
+CASO.n entrada --casos [nao verificado]
+CASO.pessoa app/colaboradores/models.py:283
+CASO.comp entrada --casos [nao verificado]
+CASO.datas entrada --casos [nao verificado]
+JANELA entrada --casos [nao verificado]
+B.universo app/ponto/turnos.py:2997-3030
+B.timestamp app/ponto/models.py:28
+B.tipo app/ponto/models.py:29
+B.dia_juiz app/ponto/turnos.py:3041-3066,3119-3127
+B.dias_turno app/ponto/turnos.py:43,1864-1885
+T.dia app/ponto/turnos.py:43
+T.entrada app/ponto/turnos.py:43; app/ponto/models.py:28
+T.saida app/ponto/turnos.py:43; app/ponto/models.py:28
+T.aberto app/ponto/turnos.py:43
+FOLGA app/ponto/turnos.py:1848-1861
+HISTORICO app/ponto/turnos.py:3154-3246
+ESTAVEL app/ponto/turnos.py:1864,3041; comparacao por PK
+ESTAVEL.janela_curta x_2 fornecido [nao verificado]
+FOTO_CONSULTA_LOCAL app/config/settings/base.py:94
+LINHAS_ANTES.batida app/ponto/models.py:12
+LINHAS_ANTES.celula app/escala/models.py:1793
+LINHAS_ANTES.fechamento app/ponto/models.py:403
+LINHAS_DEPOIS.batida app/ponto/models.py:12
+LINHAS_DEPOIS.celula app/escala/models.py:1793
+LINHAS_DEPOIS.fechamento app/ponto/models.py:403
+ERRO classe Python da excecao por caso [nao verificado]
+SEM_FICHA casos sem conclusao nesta execucao [nao verificado]
+CONCLUIU contagem da entrada e dos erros [nao verificado]
+"""
+
+
+def medir(args, casos, estado):
+    import django
+
+    estado["etapa"] = "guarda_configuracao"
+
+    if settings.DATABASES["default"]["USER"] != "leitor":
+        raise RuntimeError("usuario recusado")
+
+    # Guarda reaproveitada de x_1.
+    # app/config/settings/saas.py:138,162
+    settings.LOGGING_CONFIG = None
+    settings.CACHES = {
+        alias: {
+            "BACKEND": "django.core.cache.backends.locmem.LocMemCache",
+            "LOCATION": alias,
+        }
+        for alias in settings.CACHES
+    }
+
+    logging.disable(logging.CRITICAL)
+    django.setup()
+    timezone.activate(ZoneInfo(settings.TIME_ZONE))
+    connections.close_all()
+
+    grupos = defaultdict(list)
+    for caso in casos:
+        grupos[caso["cid"]].append(caso)
+
+    estado["etapa"] = "guarda_transacao"
+    blocos = {}
+
+    with foto_em_leitura(args.schema) as foto:
+        emitir(linha("FOTO_CONSULTA_LOCAL", instante=foto))
+
+        estado["etapa"] = "contagens_antes"
+        antes = contagens()
+        emitir(linha("LINHAS_ANTES", **antes))
+
+        try:
+            estado["etapa"] = "casos"
+
+            for cid, grupo in grupos.items():
+                ini = min(c["ini"] for c in grupo)
+                fim = max(c["fim"] for c in grupo)
+                carga = None
+
+                for caso in grupo:
+                    try:
+                        with transaction.atomic():
+                            if carga is None:
+                                carga = carregar(cid, ini, fim)
+
+                            bloco = apurar_casos(caso, carga)
+
+                        blocos[caso["i"]] = bloco
+
+                    except Exception as erro:
+                        emitir(
+                            f"ERRO caso={caso['n']} {col(cid)} "
+                            f"classe={type(erro).__name__} {NV}"
+                        )
+
+            # Preserva a ordem da entrada, inclusive numeros repetidos.
+            for caso in casos:
+                bloco = blocos.get(caso["i"])
+                if bloco is not None:
+                    for texto in bloco:
+                        emitir(texto)
+                    estado["concluidos"].add(caso["i"])
+
+        finally:
+            estado["etapa"] = "contagens_depois"
+            depois = contagens()
+            emitir(linha("LINHAS_DEPOIS", **depois))
+
+        estado["etapa"] = "rollback"
+
+    return (
+        antes == depois
+        and len(estado["concluidos"]) == len(casos)
+    )
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--schema", required=True)
+    parser.add_argument("--casos", required=True)
+
+    casos = []
+    estado = {"concluidos": set(), "etapa": "entrada"}
+    ok = False
+
+    sys.excepthook = lambda *_: None
+
+    try:
+        args = parser.parse_args()
+        casos = ler_casos(args.casos)
+        ok = medir(args, casos, estado)
+
+    finally:
+        connections.close_all()
+
+        for fonte in [nome].strip().splitlines():
+            emitir("FONTE " + fonte)
+
+        faltantes = [
+            c for c in casos if c["i"] not in estado["concluidos"]
+        ]
+
+        emitir("SEM_FICHA " + (
+            " ".join(
+                f"{c['n']}:{col(c['cid'])}" for c in faltantes
+            ) or "-"
+        ))
+
+        if not ok:
+            emitir(f"INCOMPLETA etapa={estado['etapa']} {NV}")
+
+        emitir(f"CONCLUIU universo={len(casos)} erros={len(faltantes)}")
+
+    raise SystemExit(0 if ok else 1)
+```
 
 ## 24/12 06:13 · sessao 1d7aaa314720 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
 
@@ -1272,34 +1749,4 @@ O código grava os rótulos, o caminho da evidência e os campos de encerramento
 4. **ESMERIL da exposição da porta.** Ambiente selecionado e diagnósticos de falha no diário e na tela. `bin/tentativa.py:154–162,214–216`, `bin/tests/test_tentativa.sh:216–229`.
 5. **RUNNER-ORQUESTRADOR-1812-1345.** Semana de uma porta como portão do orquestrador depois do pouso. `x_3_aval_0115.txt:7`, `app/docs/CORTES.md:827–831`.
 
-## 24/12 01:31 · sessao f190674bed2f · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
-
-RESUMO: bloqueia 4 | fila 0 | proximo: encerrar P3 com o código guardado e manter P4 fechada | onde: app/core/juizes.py:2101
-
-**Quatro pares inscritos no limite têm caminho de produção.** A ocorrência em produção fica [nao verificado].
-
-- `tarefa_do_dia → aplicar_tolerancia`. Um dia de competência anterior, sem rota, cai no calendário. O resumo de abertos roda o motor **antes** de passar `somente_abertos=True` à leitura da folha. Com um par de batidas e marcos comerciais, o motor consulta a tolerância. O teste novo exige justamente que esse par fique no passivo. `app/chamados/services/tarefa_do_dia.py:773`, `app/colaboradores/services/calendario.py:330`, `app/ponto/services/espelho.py:396`, `app/ponto/services/fechamento.py:419`, `app/ponto/motor_calculo_v2.py:3741`, `app/ponto/motor_calculo_v2.py:2605`, `app/core/tests/test_piramide_dos_juizes.py:77`
-- `reconciliar_por_ausencia → motivo_do_veto` e `→ fio_vivo`. O callback fecha pelo `save`, cujo sinal chama o cartório sincronicamente. Ao rejulgar uma célula de dia passado com batidas, o cartório consulta o veto para montar a impressão. Se sobrou outro chamado vivo no mesmo dia, consulta também `fio_vivo`. O retorno antecipado de `transicionar_com_pauta` deixa esse caminho aberto. `app/chamados/services/silencio_ausencia.py:105`, `app/chamados/models.py:709`, `app/chamados/models.py:337`, `app/chamados/signals.py:233`, `app/ponto/services/cartorio.py:1580`, `app/ponto/services/cartorio.py:1643`, `app/ponto/services/cartorio.py:1657`
-- `ChamadoColaborador.abrir → competencia_entregue`. A reabertura dispara o mesmo sinal. Em dia passado, com turno encerrado e uma ponta sem par recém-detectada, o cartório chama a guarda com `exigir_trava=False` quando a ata anterior ainda não tinha a marca. Nesse ramo, mesmo em ordem inversa, a consulta a K6 prossegue. `app/chamados/models.py:1021`, `app/chamados/models.py:1547`, `app/chamados/signals.py:233`, `app/ponto/services/cartorio.py:1063`, `app/ponto/services/cartorio.py:1426`, `app/ponto/services/cartorio.py:1674`, `app/chamados/services/vigia_fio.py:860`
-
-**Os sete bloqueios anteriores, um por um**
-
-| Bloqueio | Veredito |
-|---|---|
-| x₄.1 — vínculo e virada na órfã | Resolvido. `fortes=True` corta os dois. `app/escala/services/regeneracao.py:138`, `app/chamados/juizes.py:131`, `app/core/juizes.py:2080` |
-| x₄.2 — virada e períodos em `abrir` | Resolvido. O reaponte ao irmão vivo consulta a virada quando os dias são consecutivos e a grade precisa responder. A reabertura efetiva relavra a pergunta de pausa ainda sem validação. Uma resposta vigente que cai no marco oposto deixa o plantio sem slot e leva à leitura dos períodos da ata. `app/chamados/models.py:1520`, `app/chamados/juizes.py:2432`, `app/chamados/juizes.py:2605`, `app/chamados/models.py:357`, `app/chamados/services/materializacao.py:763`, `app/chamados/juizes.py:822`, `app/chamados/juizes.py:1069` |
-| x₄.3 — Flip | Resolvido. O calendário entra com a simulação desligada. `app/colaboradores/services/calendario.py:365`, `app/colaboradores/services/calendario.py:1005` |
-| x₄.4 — F6, totais, tolerância e dia encerrado | **Parcial.** F6 fica atrás de `conferir_f6`. Totais e `dia_encerrado` ficam no recálculo que `_ler_folha` não executa nesse ramo. Entre os três que forcei — F6, dia encerrado e tolerância — a tolerância tem a rota pelo motor descrita acima. `app/ponto/services/fechamento.py:2092`, `app/relatorios/cartao_pela_celula.py:351`, `app/ponto/services/fechamento.py:506`, `app/ponto/services/espelho.py:396` |
-| x₄.5 — tranca da pergunta | Resolvido nos caminhos inscritos. A conversa usa `ignorar_tranca=True` e o reaponte da ausência usa o padrão `religar_celula=False`. `app/ponto/supra_juiz.py:758`, `app/chamados/models.py:2133`, `app/chamados/models.py:489`, `app/chamados/services/fio.py:1193` |
-| x₅.1 — auxiliares da reabertura e do status | Resolvido. A reabertura chega à competência e o lote de status chega aos períodos pela carga. `app/chamados/models.py:1145`, `app/ponto/status_dia.py:283`, `app/ponto/turnos.py:1645`, `app/core/tests/test_piramide_dos_juizes.py:102` |
-| x₅.2 — pré-validação de férias | Resolvido. O censo aponta `checar_fracionamento:330` para `AgendamentoFerias.clean` e preserva os quatro receptores ambíguos. `app/ferias/services.py:330`, `app/core/tests/test_piramide_dos_juizes.py:148`, `app/core/juizes.py:2157` |
-
-**Pares novos.** Confirmei oito declarados de `abrir`: competência do chamado e tranca da competência pela guarda de renascimento, premissa morta, dia sem trabalho, fatos do dia e turnos pela guarda do furo, pergunta respondida e pergunta viva pela migração. Os demais declarados ficam [nao verificado]. Dos sete novos no limite, três têm os caminhos acima. Nos outros quatro, o reaponte corta a tranca da pergunta, a lista vazia corta `periodo_trancado` e os dois caminhos inscritos para `pode_agir_chamado` param antes da permissão. `app/chamados/models.py:1145`, `app/chamados/models.py:1385`, `app/chamados/models.py:1413`, `app/chamados/services/feriado_reavaliar.py:34`, `app/chamados/services/fio.py:2743`, `app/chamados/services/fio.py:2765`, `app/core/juizes.py:2121`, `app/core/juizes.py:2135`, `app/core/juizes.py:2143`
-
-**Leitor e catraca.** O nome único liga, na cópia, `os.environ.get` a `_SchedDerivado.get` e `DiaPago.objects.filter` a `LinhasLidas.filter`. A exceção protege as propriedades auxiliares `efeito` e `exige_documento` contra os campos homônimos, mas só reconhece `@property`, deixando de fora `@cached_property`. Classes de teste nos diretórios excluídos ficam fora. Classes aninhadas contam para a ambiguidade, mas ficam fora do índice de classes resolvíveis. Em `Classe(...).metodo()`, a reexportação pode resolver a classe; método herdado ou ausente vira incerteza se houver autoridade candidata. Uma fábrica que resolve para função cai na regra do nome único. Os dois limites estão junto ao passivo, com destino ESMERIL-V2. `app/sse_server.py:14`, `app/config/crons.py:101`, `app/folha/porta_export.py:74`, `app/chamados/services/carga_pergunta_viva.py:20`, `app/ponto/models.py:586`, `app/ponto/models.py:729`, `app/ponto/models.py:855`, `app/ponto/management/commands/e6_oraculo.py:154`, `app/core/management/commands/gerar_diagrama.py:436`, `app/core/management/commands/gerar_diagrama.py:777`, `app/core/management/commands/gerar_diagrama.py:881`, `app/core/management/commands/gerar_diagrama.py:934`, `app/core/management/commands/gerar_diagrama.py:1184`, `app/core/juizes.py:2072`
-
-Reproduzi **217 pares, 200 declarações e 17 inscrições**, com saldo estático vazio. A catraca acusa falta de inscrição, inscrição morta e sobreposição com declaração. Retirar do grafo a aresta antiga da órfã acusou a inscrição morta. Uma leitura ausente do grafo e do registro pode passar em silêncio. `app/core/management/commands/gerar_diagrama.py:957`, `app/core/management/commands/gerar_diagrama.py:1026`, `app/core/management/commands/gerar_diagrama.py:1034`, `app/core/juizes.py:2075`
-
-**Escopo e provas.** O delta fornecido toca só registro, gerador e teste. Os três arquivos da cópia batem com os blobs do anexo. O diagrama bateu e a lista de selos por família deu a mesma saída. Mapa, diagrama e selos de host seguem pelas entradas anteriores. A regeneração integral do mapa fica [nao verificado]. Rodei 32 testes estáticos com substituto para `BaseCommand`; todos passaram. O placar fornecido registra o RED, `FAIL` de M1 a M6 nos selos esperados e 21.704 testes sem vermelhos. As alterações exatas dos seis mutantes ficam [nao verificado]. O verde cobre a contabilidade do censo e deixa passar os quatro caminhos acima. `x_1_delta.patch:1`, `app/core/management/commands/gerar_diagrama.py:1286`, `app/core/management/commands/gerar_diagrama.py:1485`, `bin/gerar_mapa_juizes.py:15`, `bin/censo_registro.py:35`, `app/core/tests/test_piramide_dos_juizes.py:51`, `x_3_provas.txt:3`, `x_3_provas.txt:10`
-
-_6975 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6976 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
