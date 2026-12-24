@@ -2257,6 +2257,9 @@ PUXA FURO-APURADO-FALSE-EM-VEZ-DE-NONE -> DIA-DA-BATIDA-JUIZ-UNICO causa E: divi
 - 13:29 superado O10-D-PERMUTA-RECIPROCA fatia2/mr6/r.rc (13:27 rc=9) -- parado por mim: a arvore ganhou o mapa novo
 - 13:29 superado O10-D-PERMUTA-RECIPROCA fatia2/parados/host_v1a/r.rc (13:27 rc=9) -- parado por mim: a arvore ganhou o mapa novo
 - 13:29 superado O10-D-PERMUTA-RECIPROCA fatia2/parados/volta_v1a/r.rc (13:27 rc=9) -- parado por mim: a arvore ganhou o mapa novo
+- 13:34 superado O10-D-PERMUTA-RECIPROCA fatia2/r4/r.rc (13:27 rc=1) -- so o ja visto no r3 e no r5 (montagem da cobranca; mapa do codigo)
+- 13:34 superado O10-D-PERMUTA-RECIPROCA fatia2/mr4/r.rc (13:27 rc=1) -- so o ja visto no r3 e no r5 (montagem da cobranca; mapa do codigo)
+- 13:34 superado O10-D-PERMUTA-RECIPROCA fatia2/r6/r.rc (13:33 rc=1) -- so o ja visto no r3 e no r5 (montagem da cobranca; mapa do codigo)
 - 18:54 colhido O121 volta_nome/r.rc (18:50 rc=0) -- 21.571 testes, 0 vermelhos, nas tres partes; verif_nome segue no Codex
 - 18:44 colhido ESMERIL-DA-FABRICA entrada_isolamento/r.rc (18:43 rc=0) -- NAO ABRE: jaula, montagem e pista por peso ja entregam a maior parte; o resto dependia do registro. Zero volta de construcao. Sobra apurar 63 recibos rc71 de volta sem causa escrita em 7 dias
 - 18:44 CORRECAO da linha de cima: a pista por peso tem o codigo na main (853f33cfc), mas nao esta instalada nas pistas (adiada pelo aval PISTA-PESO-INSTALA-DEPOIS-2312-1501); meu brief disse "pousada" e o laudo a contou como entregue. O NAO ABRE segue: ela e obra propria, ja construida, e os 63 rc71 se remedem depois da instalacao
