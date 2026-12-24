@@ -6,10 +6,14 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 24/12/2026 14:20:34.** Transcript: `40005a1c-7491-474c-ba89-f0e14a1eacc8.jsonl` (1.6 MB). Acoes na janela: **30**.
+**Medido em 24/12/2026 14:29:40.** Transcript: `40005a1c-7491-474c-ba89-f0e14a1eacc8.jsonl` (1.7 MB). Acoes na janela: **34**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 14:25:38 | Bash | Espera única da sessão | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
+| 14:25:36 | Bash |  | `cd /home/ronald/saas-hasner; grep -ln "RETOMA-AUTO" ~/*.py ~/*.sh bin/*.py bin/*.sh 2>/dev/null; f=$(grep -ln "RETOMA-AUTO" ~/*.py ~/*.sh 2>/dev/null \| head -1); [ -n "$f" ] && grep -n "ESPERANDO\\|RELATO\\|RESPONDIDA\\|SUPERADO\\|\[:" $f \| cut -c1-220 \| head -20 python3 - <<'E' import datetime, pathlib h=datetime.datetime.now().strftime('%H:%M'); L='/home/ronald/saas-hasner/logs/O10-D-PERMUTA- ...` |
+| 14:25:18 | Bash |  | `cd /home/ronald/saas-hasner; date +%H:%M; grep -n "^ESPERANDO:" app/docs/RELATO.md \| cut -c1-330; echo == volta viva; pstree -ap 1321162 \| cut -c1-200 \| head -20; ls -la --time-style=+%H:%M:%S logs/O10-D-PERMUTA-RECIPROCA/fatia2/volta_v1c/ \| tail -n +4; ls -lat --time-style=+%H:%M:%S logs/O10-D-PERMUTA-RECIPROCA/fatia2/volta_v1b logs/O10-D-PERMUTA-RECIPROCA/fatia2/volta_v1 \| head -30; docker  ...` |
+| 14:25:08 | Bash |  | `cd /home/ronald/saas-hasner; date '+%d/%m %H:%M'; head -4 app/docs/RELATO.md \| cut -c1-260; echo == juiz; python3 bin/rc_sem_colher.py 2>/dev/null; echo "rc=$?"; echo "== pid 2121347"; ps -p 2121347 -o pid,etime,args \| tail -n +2; grep -rn --include=*.md --include=*.log --include=*.txt --include=*.tsv -l "2121347" logs/sessao logs/acorda app/docs logs/O10-D-PERMUTA-RECIPROCA 2>/dev/null \| head; ...` |
 | 14:13:59 | Bash |  | `cd /home/ronald/saas-hasner; python3 - <<'E' import datetime, pathlib h=datetime.datetime.now().strftime('%H:%M') p=pathlib.Path('app/docs/RELATO.md'); l=p.read_text(encoding='utf-8').split('\n') assert l[0].startswith('ESPERANDO: ') and 'volta_v1c' in l[0] and l[2].startswith('RESPONDIDA por clear_auto (14:13'), l[:3] l[0]=(f'PAREI: ! CLEAR \| espera Ronald -- clear pedido ({h}) PRONTO PARA CLEAR ...` |
 | 14:13:54 | TaskStop |  | `-` |
 | 14:13:42 | Bash | Espera única da sessão | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
