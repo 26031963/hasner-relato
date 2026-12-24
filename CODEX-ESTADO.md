@@ -1,7 +1,712 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **24/12/2026 00:04** · publicado em **24/12/2026 00:04** (UTC-3)
+> Ultima resposta processada: **24/12/2026 00:06** · publicado em **24/12/2026 00:06** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 24/12 00:06 · sessao 697b744d9d83 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
+
+RESUMO: achado | x_6 confirma divergências no J06, mas o trecho fornecido não identifica um caso por pessoa e dia | proximo: preencher o controle nominal de x_5 ou do detalhe de x_6 e rodar a sonda na cópia descartável | onde: x_6_medida_2212.md:36
+
+Sonda entregue sem execução. Cada chamada mede uma empresa, uma competência e uma faixa do universo ordenado por PK. A sonda troca uma passagem por vez e compara a saída da mesma porta. O J21 é localizado na primeira ocorrência de `_data_local(b.timestamp)` e o J22 e o J23 são reapurados na versão da cópia. `--conferir` valida a cobertura das competências de 2026, e `--conferir --janeiro` recebe a foto de 01/2027 separadamente. [app/ponto/services/fechamento.py:255] [app/ponto/tests/test_contract_no_batida_date.py:334] [app/ponto/services/fechamento.py:1045] [não verificado]
+
+```python
+import sys
+
+sys.dont_write_bytecode = True
+
+import argparse
+import ast
+import copy
+import inspect
+import io
+import json
+import logging
+import os
+import re
+import shlex
+import signal
+import textwrap
+import time
+from collections import Counter, defaultdict
+from contextlib import ExitStack, redirect_stderr, redirect_stdout
+from datetime import date, datetime, timedelta
+from types import FunctionType
+from unittest.mock import patch
+
+OUT = sys.stdout
+ANO_COMP = ("2026-10", "2026-11", "2026-12", "2027-01")
+J = tuple(f"J{i:02}" for i in range(1, 24))
+MOTOR = frozenset(J[5:19] + J[20:23])
+UM_DIA = timedelta(days=1)
+ESTADO = {"universo": 0, "erros": 0, "etapa": "argumentos"}
+
+
+class Incompleta(Exception):
+    pass
+
+
+class Prazo(BaseException):
+    pass
+
+
+class Silencio(io.TextIOBase):
+    def write(self, texto):
+        return len(texto)
+
+
+def emitir(tipo, **dados):
+    print(json.dumps(dict(tipo=tipo, **dados), default=lambda d: d.isoformat(),
+                     ensure_ascii=False, allow_nan=False), file=OUT, flush=True)
+
+
+def col(pk):
+    return f"col{pk:03d}"
+
+
+def exigir(condicao, motivo):
+    if not condicao:
+        raise Incompleta(motivo)
+
+
+def fonte(fn):
+    linhas, inicio = inspect.getsourcelines(fn)
+    return ast.parse(textwrap.dedent("".join(linhas))), inicio
+
+
+def forma(no):
+    return ast.dump(no, include_attributes=False)
+
+
+def achar(raiz, texto, *, total=1, ordem=1):
+    modelo = forma(ast.parse(texto).body[0])
+    encontrados = []
+    for no in ast.walk(raiz):
+        if isinstance(no, ast.expr):
+            candidato = ast.Expr(value=no)
+        elif isinstance(no, ast.stmt):
+            candidato = no
+        else:
+            continue
+        if forma(candidato) == modelo:
+            encontrados.append(no)
+    encontrados.sort(key=lambda n: (n.lineno, n.col_offset))
+    exigir(len(encontrados) == total and 1 <= ordem <= total, "ancora")
+    return encontrados[ordem - 1]
+
+
+def compilar(fn, arvore, inicio):
+    raiz = arvore.body[0]
+    raiz.decorator_list = []
+    raiz.returns = None
+    raiz.args.defaults = []
+    raiz.args.kw_defaults = [None] * len(raiz.args.kwonlyargs)
+    for no in ast.walk(raiz.args):
+        if isinstance(no, ast.arg):
+            no.annotation = None
+    ast.fix_missing_locations(arvore)
+    ast.increment_lineno(arvore, inicio - 1)
+    ns = {}
+    exec(compile(arvore, inspect.getsourcefile(fn), "exec"), fn.__globals__, ns)
+    codigo = ns[fn.__name__].__code__
+    exigir(codigo.co_freevars == fn.__code__.co_freevars, "closure")
+    return codigo
+
+
+def recortar(fn, transformar, **nomes):
+    arvore, inicio = fonte(fn)
+    transformar(arvore.body[0])
+    codigo = compilar(fn, arvore, inicio)
+    novo = FunctionType(codigo, dict(fn.__globals__, **nomes), fn.__name__,
+                        fn.__defaults__, fn.__closure__)
+    novo.__kwdefaults__ = fn.__kwdefaults__
+    return novo
+
+
+def expressao(texto):
+    return ast.parse(texto, mode="eval").body
+
+
+def chamada(nome, *args):
+    return ast.Call(func=ast.Name(id=nome, ctx=ast.Load()), args=list(args), keywords=[])
+
+
+def trocar_nos(arvore, trocas):
+    class Instrumentar(ast.NodeTransformer):
+        def visit(self, no):
+            novo = trocas.get(id(no))
+            return ast.copy_location(novo, no) if novo is not None else super().visit(no)
+    Instrumentar().visit(arvore)
+
+
+def instalar(pilha, fn, specs, ganchos, extra=None):
+    arvore, inicio = fonte(fn)
+    raiz = arvore.body[0]
+    trocas = {}
+    for j, texto, bruto, total, ordem, mascarada in specs:
+        no = achar(raiz, texto, total=total, ordem=ordem)
+        if isinstance(no, ast.Assign):
+            no = no.value
+        exigir(id(no) not in trocas, "ancora sobreposta")
+        trocas[id(no)] = chamada("_sonda_evento", ast.Constant(j), no,
+                                 expressao(bruto), expressao(mascarada))
+        caminho = "app/" + inspect.getsourcefile(fn).rsplit("/app/", 1)[-1]
+        emitir("ANCORA", lugar=j, onde=f"{caminho}:{inicio + no.lineno - 1}")
+    trocar_nos(arvore, trocas)
+    if extra is not None:
+        extra(raiz)
+    pilha.enter_context(patch.dict(fn.__globals__, ganchos))
+    pilha.enter_context(patch.object(fn, "__code__", compilar(fn, arvore, inicio)))
+
+
+def s(j, texto, bruto, total=1, ordem=1, mascara="False"):
+    return (f"J{j:02}", texto, bruto, total, ordem, mascara)
+
+
+def classe_erro(exc):
+    if isinstance(exc, Incompleta) and exc.args and exc.args[0] in {
+        "sem mensal", "sem rubricas", "alvo mudou", "alvo ausente", "erro interno",
+        "data hora invalida",
+    }:
+        return exc.args[0]
+    return type(exc).__name__
+
+
+def controle(texto):
+    if texto is None:
+        return None
+    m = re.fullmatch(
+        r"([1-4])/([0-9]{4}-[0-9]{2})/(col[0-9]{3,})/"
+        r"([0-9]{4}-[0-9]{2}-[0-9]{2})/(J[0-9]{2})", texto,
+    )
+    exigir(m is not None, "formato controle")
+    emp, comp, pessoa, dia, j = m.groups()
+    exigir(comp in ANO_COMP and j in J, "escopo controle")
+    return int(emp), comp, pessoa, date.fromisoformat(dia), j
+
+
+def conferir(janeiro, esperado):
+    ESTADO["etapa"] = "consolidacao"
+    comps = ("2027-01",) if janeiro else ANO_COMP[:3]
+    chaves = {(e, c) for e in range(1, 5) for c in comps}
+    lotes = defaultdict(list)
+    for linha in sys.stdin:
+        if linha.startswith('{"tipo": "LOTE",'):
+            r = json.loads(linha)
+            chave = r["empresa"], r["comp"]
+            if chave in chaves:
+                lotes[chave].append(r)
+
+    completo = set(lotes) == chaves
+    viu_controle = False
+    exposicao_j06 = Counter()
+    for chave, rs in sorted(lotes.items()):
+        rs.sort(key=lambda r: r["inicio"])
+        cursor = 0
+        total, foto = rs[0]["total"], rs[0]["foto"]
+        tabela = {j: Counter() for j in J}
+        pares = defaultdict(Counter)
+        for r in rs:
+            n = r["fim"] - r["inicio"]
+            certo = (
+                r["inicio"] == cursor and 0 < n <= total
+                and r["total"] == total and r["foto"] == foto
+                and n == r["universo"] and not r["erros"] and r["integro"]
+            )
+            completo &= certo
+            cursor = r["fim"]
+            ESTADO["universo"] += r["universo"]
+            ESTADO["erros"] += r["erros"]
+            if esperado is not None:
+                prova = [*esperado[:3], esperado[3].isoformat(), esperado[4]]
+                viu_controle |= r["controle"] == prova and r["controle_visto"]
+            for j, valores in r["lugares"].items():
+                tabela[j].update(valores)
+            for origem, valores in r["pares"].items():
+                pares[origem].update(valores)
+        completo &= cursor == total
+        exposicao_j06[chave[1]] += tabela["J06"]["divergencias"]
+        emitir("CONSOLIDADO", empresa=chave[0], comp=chave[1], foto=foto,
+               total=total, lugares=tabela, pares=pares)
+
+    exposicao_ok = all(exposicao_j06[c] > 0 for c in ("2026-11", "2026-12"))
+    # x_6_medida_2212.md:36-37 contém a exposição conjunta, sem o caso nominal.
+    controle_ok = (janeiro and esperado is None) or viu_controle
+    if not janeiro:
+        controle_ok &= exposicao_ok
+    emitir("VALIDACAO", universo_completo=completo, controle_nominal=viu_controle,
+           exposicao_J06=dict(exposicao_j06))
+    return 0 if completo and controle_ok and not ESTADO["erros"] else 2
+
+
+def executar(a, esperado):
+    from django.db import connection, transaction
+    from django.utils import timezone as tz
+
+    from chamados import reconciliador
+    from chamados.models import ChamadoColaborador, PerguntaDisputa
+    from chamados.services import disputa_emissao as de
+    from chamados.services import materializacao as mat
+    from colaboradores.models import Empresa
+    from escala import utils as grade
+    from escala.models import CelulaDia
+    from ponto import janelas, motor_calculo_v2 as motor, propositor, registro_batida, turnos
+    from ponto.calculador import nucleo
+    from ponto.management.commands.e6_oraculo import InsumosDoDono
+    from ponto.models import Batida, FechamentoMensal
+    from ponto.services import dia_pago as dp
+    from ponto.services import fechamento as fech
+
+    foto = datetime.fromisoformat(a.foto)
+    exigir(tz.is_aware(foto), "foto sem fuso")
+    foto = tz.localtime(foto)
+    inicio_execucao = tz.localtime(tz.now())
+    inicio_relogio = time.monotonic()
+    ano, mes = map(int, a.comp.split("-"))
+    meta = (a.empresa, a.comp)
+    estado = {}
+    lugares = {j: Counter() for j in J}
+    pares = {"motor": Counter(), "turnos_de_batidas": Counter()}
+    sem_apuracao = set()
+    sem_referencia = defaultdict(set)
+    vistos = set()
+    achou_controle = False
+    log_erros = []
+
+    def log_seguro(logger, registro):
+        if registro.levelno < logging.ERROR:
+            return
+        if (registro.msg == "best-effort falhou: operacao=%s %s causa=%r"
+                and registro.args and registro.args[0] == "tipo_marco_divergente"):
+            return
+        log_erros.append(registro.levelno)
+
+    def prazo(signum, frame):
+        raise Prazo()
+
+    def pk_de(bruto):
+        if isinstance(bruto, datetime):
+            candidatos = estado["instantes"].get(motor.localizar(bruto), ())
+            return next(iter(candidatos)) if len(candidatos) == 1 else None
+        return getattr(bruto, "pk", None)
+
+    def entrada_do_periodo(quando, frame):
+        # Mesma identificação de entrada crua usada em x_2, inclusive na saída de p_atual.
+        while frame:
+            loc = frame.f_locals
+            periodo = loc.get("p_atual")
+            if periodo is not None and periodo.saida is not None:
+                if motor.localizar(periodo.saida) == motor.localizar(quando):
+                    return periodo.entrada
+            if (frame.f_code.co_name == "calcular_periodo"
+                    and frame.f_code.co_filename.endswith("/ponto/motor_calculo_v2.py")):
+                return loc.get("entrada")
+            frame = frame.f_back
+        return quando
+
+    def dia_julgado(j, bruto):
+        mapa = estado["mapa"]
+        if j == "J04":
+            dias = {mapa.get(pk_de(ts)) for ts in bruto}
+            return next(iter(dias)) if len(dias) == 1 else None
+        if j == "J05":
+            return turnos.dia_do_turno_da_batida(estado["colab"], tentativa=(bruto, "E"))
+        if j in ("J10", "J11"):
+            bruto = entrada_do_periodo(bruto, sys._getframe(2).f_back)
+        return mapa.get(pk_de(bruto))
+
+    def evento(j, antigo, bruto, mascarada):
+        nonlocal achou_controle
+        if j not in estado.get("ativos", ()) or (j == "J05" and not estado.get("f6")):
+            return antigo
+        estado["ordem"][j] += 1
+        ordem = estado["ordem"][j]
+        alvo = estado["alvo"]
+        if alvo is not None:
+            if (j, ordem) == alvo[:2]:
+                exigir(antigo == alvo[2] and not mascarada, "alvo mudou")
+                estado["atingiu"] = True
+                return alvo[3]
+            return antigo
+
+        cr = lugares[j]
+        cr["passagens"] += 1
+        novo = dia_julgado(j, bruto)
+        if novo is None:
+            cr["sem_referencia"] += 1
+            sem_referencia[j].add(col(estado["colab"].pk))
+        elif novo != antigo:
+            cr["divergencias"] += 1
+            pessoa = col(estado["colab"].pk)
+            if esperado is not None and esperado[:3] == (*meta, pessoa):
+                if esperado[4] == j and esperado[3] in (antigo, novo):
+                    achou_controle = True
+            if mascarada:
+                cr["sem_efeito"] += 1
+            else:
+                estado["candidatos"].append((j, ordem, antigo, novo))
+        return antigo
+
+    def kwargs_do_motor(raiz):
+        calls = [
+            n for n in ast.walk(raiz)
+            if isinstance(n, ast.Call) and isinstance(n.func, ast.Name)
+            and n.func.id == "_lavrar_dia_pago"
+            and any(k.arg == "versao" and isinstance(k.value, ast.Constant)
+                    and k.value.value == "motor" for k in n.keywords)
+        ]
+        exigir(len(calls) == 1, "chamada lavrar")
+        n = copy.deepcopy(calls[0])
+        n.func.id = "_sonda_linhas"
+        return n
+
+    def linhas_em_memoria(raiz):
+        # app/ponto/services/dia_pago.py:354-384
+        ultimo = raiz.body[-2]
+        exigir(isinstance(ultimo, ast.With), "persistencia DiaPago")
+        achar(ultimo, "DiaPago.objects.bulk_create(novas)")
+        exigir(forma(raiz.body[-1]) == forma(ast.parse("return len(novas)").body[0]),
+               "retorno DiaPago")
+        raiz.body[-2:] = [ast.copy_location(ast.Return(value=expressao("novas")), ultimo)]
+
+    def fechamento_em_memoria(raiz):
+        no = achar(raiz, "leitura[colab.pk] = _forma_da_leitura(fechamento, retornar_objeto)")
+        no.value = chamada("_sonda_mensal", no.value, kwargs_do_motor(raiz))
+
+    def colher_mensal(obj, linhas):
+        estado["linhas"] = linhas
+        return obj
+
+    def colher_par(dia, entrada, saida, ini, fim):
+        if estado.get("base_motor") and saida is not None:
+            estado["pares_motor"].add(
+                (pk_de(entrada), pk_de(saida), dia, ini, fim, motor.localizar(entrada),
+                 motor.localizar(saida))
+            )
+        return dia
+
+    def gancho_par(raiz):
+        no = achar(raiz, "_prev_dj = data_jornada")
+        no.value = chamada("_sonda_par", no.value, *map(expressao, (
+            "entrada", "saida", "data_ini", "data_fim",
+        )))
+
+    def colher_turnos(resultado):
+        if estado.get("base_motor"):
+            for t in resultado:
+                e, s_ = pk_de(t.entrada), pk_de(t.saida)
+                pks = tuple(b.pk for b in t.batidas)
+                estado["turnos_fatia"].add((e, s_, t.data_turno, pks))
+        return resultado
+
+    def gancho_turnos(raiz):
+        retornos = [n for n in raiz.body if isinstance(n, ast.Return)]
+        exigir(len(retornos) == 1 and isinstance(retornos[0].value, ast.Call)
+               and isinstance(retornos[0].value.func, ast.Name)
+               and retornos[0].value.func.id == "parear_turnos", "retorno turnos")
+        retornos[0].value = chamada("_sonda_turnos", retornos[0].value)
+
+    def cortar_registro(raiz):
+        # Executa dedup, F6 e colisão. Para antes da primeira escrita.
+        corte = achar(raiz, "dia_do_evento = data_turno if data_turno is not None else timestamp")
+        raiz.body[raiz.body.index(corte):] = ast.parse("return None, conflito").body
+
+    registrar_em_memoria = recortar(registro_batida.registrar_batida, cortar_registro)
+
+    def registrar_f6(*args, **kw):
+        estado["f6"] = True
+        try:
+            return registrar_em_memoria(*args, **kw)
+        finally:
+            estado["f6"] = False
+
+    def cortar_ancora(raiz):
+        ns = [
+            n for n in raiz.body if isinstance(n, ast.Assign)
+            and isinstance(n.value, ast.Call) and isinstance(n.value.func, ast.Name)
+            and n.value.func.id == "registrar_batida"
+        ]
+        exigir(len(ns) == 1, "plantio ancora")
+        no = ns[0]
+        no.value.func.id = "_sonda_registrar"
+        raiz.body[raiz.body.index(no):] = [ast.copy_location(ast.Return(no.value), no)]
+
+    ancora_em_memoria = recortar(mat._materializar_resposta_data_hora, cortar_ancora,
+                                 _sonda_registrar=registrar_f6)
+
+    def cortar_porta(raiz):
+        alvo = achar(raiz, "_batida_ok = _materializar_resposta_data_hora("
+                           "disputa, p, request_user, erros)")
+        blocos = [n for n in raiz.body if isinstance(n, ast.Try) and alvo in ast.walk(n)]
+        exigir(len(blocos) == 1, "porta da ancora")
+        alvo.value.func.id = "_sonda_ancora"
+        raiz.body[raiz.body.index(blocos[0]):] = [
+            ast.copy_location(ast.Return(alvo.value), blocos[0])
+        ]
+
+    def sem_escrita(*args, **kwargs):
+        return None
+
+    porta_ancora = recortar(
+        mat._materializar_uma, cortar_porta, _sonda_ancora=ancora_em_memoria,
+        trilha_do_veto_k6=sem_escrita, _carimbar_recusa=sem_escrita,
+        _anotar_espera_163=sem_escrita,
+    )
+    lavra_em_memoria = recortar(dp.lavrar, linhas_em_memoria)
+    hooks = {"_sonda_evento": evento, "_sonda_par": colher_par,
+             "_sonda_turnos": colher_turnos, "_sonda_mensal": colher_mensal,
+             "_sonda_linhas": lavra_em_memoria}
+    M = motor.MotorBase
+    provas = [
+        (de._orfao_resolvido_cross_meianoite, [
+            s(1, "_tz.localtime(t.entrada.timestamp).date()", "t.entrada"),
+            s(2, "_tz.localtime(t.saida.timestamp).date()", "t.saida"),
+        ], None),
+        (grade.montar_grade_prevista_periodo_por_turno, [
+            s(3, "locs[_k][0].date()", "locs[_k][3]"),
+        ], None),
+        (nucleo.minutos_do_oraculo, [s(4, "tu[0].date()", "tu")], None),
+        (janelas.competencia_fechada, [
+            s(5, "_tz.localtime(timestamp).date()", "timestamp"),
+        ], None),
+        (motor._periodos_pelo_marco, [
+            s(6, "localizar(b.timestamp).date()", "b"),
+            s(7, "localizar(e).date()", "e", mascara="localizar(e) in _dmap"),
+            s(8, "localizar(k).date()", "k", mascara="localizar(k) in _dmap"),
+        ], None),
+        (M._dia_do_turno_do_par, [s(9, "_ent.date()", "_ent")], None),
+        (M._previsto_do_dia, [s(10, "quando.date()", "quando")], None),
+        (M._intervalo_descontado_no_dia, [s(11, "quando.date()", "quando")], None),
+        (M._julgar_pontualidade, [
+            *(s(j, "e.date()", "entrada", 5, j - 11) for j in range(12, 17)),
+            s(17, "localizar(entrada).date()", "entrada"),
+        ], None),
+        (M.calcular_mes, [
+            s(18, "entrada_local.date()", "entrada_local", 2, 1,
+              "entrada_local in _dia_turno_juiz"),
+            s(19, "data_jornada = _prev_dj", "entrada_local"),
+        ], gancho_par),
+        (propositor.dia_posicional_completo, [
+            s(20, "_tzp.localdate(b.timestamp)", "b"),
+        ], None),
+        (fech.apurar_por_fatia, [s(21, "_data_local(b.timestamp)", "b", 2, 1)], None),
+        (fech.recalcular_fechamento_mes, [
+            s(22, "timezone.localtime(b.timestamp).date()", "b"),
+            s(23, "timezone.localtime(_p_orf.entrada).date()", "_p_orf.entrada"),
+        ], fechamento_em_memoria),
+        (turnos.turnos_de_batidas, [], gancho_turnos),
+    ]
+
+    def contar_linhas():
+        return {m.__name__: m.objects.count()
+                for m in (Batida, CelulaDia, FechamentoMensal)}
+
+    def reducao_pares(ini, fim):
+        referencia = defaultdict(set)
+        for t in estado["juiz"]:
+            referencia[(pk_de(t.entrada), pk_de(t.saida))].add(t.data_turno)
+        mapa = estado["mapa"]
+        unicos = {"motor": {}, "turnos_de_batidas": {}}
+        for e, s_, dia, lo, hi, te, ts in estado["pares_motor"]:
+            ref = mapa.get(e)
+            if lo is None or hi is None or not any(
+                d is not None and lo <= d <= hi for d in (dia, ref)
+            ):
+                continue
+            unicos["motor"][(te, ts, dia)] = (e, s_, dia, ref)
+        for e, s_, dia, pks in estado["turnos_fatia"]:
+            ref = mapa.get(e if e is not None else s_)
+            if e
+
+[truncado em 20000 de 36397 caracteres]
+
+## 24/12 00:05 · sessao 40a43950669a · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
+
+[resposta retida: senha_atribuida -- nao se publica credencial nem caminho de segredo]
+
+## 24/12 00:05 · sessao 40283ecbdfe1 · IA-LEITURAS-LENTAS · construtor · origem=Code
+
+RESUMO: achado | proximo: Code roda RED-CERTO e suíte nas pistas, depois opus verifica o diff | onde: app/chamados/services/fila_por_causa.py:206
+
+## Diff resumido
+
+- `particionar()` carrega colaborador e célula, entrega a fila ao mesmo juiz do dia e faz uma chamada de eleição em lote. Erros da eleição sobem ao chamador. Cada disputa eleita é julgada uma vez por PK, com colaborador, empresa, perguntas e decisões carregados em lote. A tranca e o juiz recebem as mesmas instâncias de pergunta. A ordem da fila e a precedência das gavetas seguem pelo laço original. `app/chamados/services/fila_por_causa.py:160,206,216,231`
+- `toques()` lê o mapa de dias da partição e consulta o juiz quando recebe uma partição sem a chave `dias`. As três âncoras do registro foram conferidas contra a base. `app/chamados/services/fila_por_causa.py:240,316,329,364`, `app/core/juizes.py:500,806,808`
+- O contador de chamados sem dia carrega `colaborador_id` e a data da célula. A API inclui `sem_dia_do_fato` somente com `sem_dia=1`. Em Python, `idade_e_vazao()` continua entregando a resposta integral por padrão. `app/chamados/services/juizes_do_dia.py:92`, `app/chamados/services/fila.py:88,134`, `app/api/views_mensageria.py:687`
+
+## RED esperado
+
+| RED | Falha esperada na base | Mutantes que o caso deve matar |
+|---|---|---|
+| R-1 | Seis chamados de colaboradores distintos, na mesma empresa e competência, geram mais consultas que um. O teste também confere os dias e a ordem dos PKs na gaveta. `app/chamados/tests/test_fila_por_causa.py:294` | M1 volta a buscar a célula por chamado. M4 volta a consultar a tranca por pergunta. `app/chamados/juizes.py:104,1109,1197` |
+| R-2 | Container e destino entram na gaveta `respondido_a_decidir`, mas o juiz recebe duas chamadas para o mesmo PK. `app/chamados/tests/test_fila_por_causa.py:312` | M2 julga duas vezes. M3 deixa o destino fora da gaveta. `app/chamados/services/fila_por_causa.py:206,226,238` |
+| R-3 | Os dias vêm das perguntas das disputas. Recalculá-los na chamada a `toques(p=p)` quebra a asserção de zero consultas. `app/chamados/tests/test_fila_por_causa.py:327`, `app/chamados/juizes.py:204` | M5 recalcula os dias. `app/chamados/services/fila_por_causa.py:330` |
+| R-4 | O contador mantém total zero e universos de um e seis, mas a carga antiga acrescenta uma consulta por célula. `app/chamados/tests/test_e0_juizes_contador.py:144`, `app/chamados/juizes.py:104` | M7 retira a célula da carga. `app/chamados/services/juizes_do_dia.py:93` |
+| R-5 | O GET padrão traz `sem_dia_do_fato` e chama o contador. Com `sem_dia=1`, o teste exige o contador inteiro e confere a igualdade dos demais campos. `app/api/tests/test_api_mensageria_fila.py:91` | M6 calcula o contador em toda chamada da rota. `app/api/views_mensageria.py:687` |
+
+Os controles cobrem o dia trancado em uma empresa e aberto na outra, disputa fechada, precedência do container sobre o destino, suporte, batida fora do posto, fila vazia e equivalência da idade integral. `app/chamados/tests/test_fila_por_causa.py:336,355,367,382,393`, `app/api/tests/test_api_mensageria_fila.py:112`
+
+**Verificações executadas.** `py_compile` compilou os sete arquivos sem gravar bytecode. `git diff --check` passou e cada patch abaixo passou separadamente em `git apply --check` contra a cópia. `app/chamados/services/fila_por_causa.py:139`, `app/chamados/services/fila.py:88`, `app/chamados/services/juizes_do_dia.py:75`, `app/api/views_mensageria.py:669`, `app/chamados/tests/test_fila_por_causa.py:294`, `app/chamados/tests/test_e0_juizes_contador.py:144`, `app/api/tests/test_api_mensageria_fila.py:91`
+
+**Nas pistas.** A sessão está sem Django funcional ou banco. RED na base, verde na cópia, morte dos mutantes, suíte e equivalência de gavetas, ordem e dias no caso de 5.664 chamados ficam [nao verificado]. A igualdade de consultas pedida em R-1 cobre uma empresa e uma competência. A tranca consulta por empresa e competência distintas, e o degrau fraco por timestamp ainda pode pedir pareamento individual. `app/chamados/tests/test_fila_por_causa.py:294`, `app/chamados/juizes.py:144,1197`
+
+## Quem mais lê
+
+- O assistente lê seis campos de idade e recebe o quadro por causa com toques e alavanca. Os testes da fila também chamam `idade_e_vazao()` diretamente. `mensageria/nucleo/ferramentas.py:1166,1448`, `app/api/views_mensageria.py:1613`, `app/chamados/tests/test_f9_contador_bate_com_a_lista.py:187`
+- A navbar usa a mesma partição para toques e bloqueios e grava o placar. Os comandos de causa e classe A leem o quadro e a gaveta de respostas, respectivamente. O placar do Code lê a saída de causa e o total de toques. `app/core/management/commands/lavrar_badge_navbar.py:63,91`, `app/chamados/management/commands/fila_por_causa.py:13`, `app/chamados/management/commands/validar_classe_a.py:60`, `bin/placar_code.sh:218,223`
+- O pré-fechamento lê os bloqueios. A pauta semanal lê os toques e a gaveta de grade errada. `app/folha/management/commands/pre_fechamento.py:46`, `app/escala/services/fase_12x36.py:268`, `app/chamados/services/fila_por_causa.py:410`
+
+`LEI-AKITA: origem=app/chamados/services/fila_por_causa.py:160 e app/chamados/services/fila.py:88, testemunha=app/chamados/juizes.py:177,1308 e app/chamados/models.py:2082, RED=app/chamados/tests/test_fila_por_causa.py:294,312,327 e app/chamados/tests/test_e0_juizes_contador.py:144 e app/api/tests/test_api_mensageria_fila.py:91, quem-mais-le=app/api/views_mensageria.py:687,1613 e app/core/management/commands/lavrar_badge_navbar.py:63 e app/escala/services/fase_12x36.py:268, juizes novos=0, padrao=single source of truth`
+
+## Mutantes
+
+**M1 — tira a célula da carga da partição. Caso R-1.** `app/chamados/tests/test_fila_por_causa.py:294`
+
+```diff
+--- a/app/chamados/services/fila_por_causa.py
++++ b/app/chamados/services/fila_por_causa.py
+@@ -158,7 +158,7 @@
+     # Sem `colaborador__posto`/`__praca` no select_related (JUIZ-VARREDURA-1 volta 5, L-111): o lugar do feriado
+     # deixou de ler o posto do cadastro na volta 4 e nenhum leitor desta funcao le posto ou praca do colaborador.
+     fila = list((qs_na_fila() if base is None else base)
+-                .select_related('colaborador', 'celula'))
++                .select_related('colaborador'))
+     dias = dias_do_fato(fila)
+ 
+     dd = [d for d in dias.values() if d]
+```
+
+**M2 — volta a julgar por chamado. Caso R-2.** `app/chamados/tests/test_fila_por_causa.py:312`
+
+```diff
+--- a/app/chamados/services/fila_por_causa.py
++++ b/app/chamados/services/fila_por_causa.py
+@@ -204,12 +204,11 @@
+         previstos[cel.colaborador_id].add(cel.data)
+ 
+     eleitas = disputas_do_chamado_em_lote([ch.pk for ch in fila])
+-    a_decidir = _disputas_com_resposta_a_decidir(eleitas.values())
+     gavetas = {k: [] for k, _r, _d, _a in GAVETAS}
+     for ch in fila:
+         feriados = por_mun.get(getattr(munis[ch.pk], 'pk', None)) or set()
+         gavetas[_gaveta_de(ch, dias.get(ch.pk), turnos, previstos, feriados,
+-                           colabs_fase, eleitas.get(ch.pk), a_decidir)].append(ch)
++                           colabs_fase, eleitas.get(ch.pk))].append(ch)
+     return {'total': len(fila), 'gavetas': gavetas, 'lido_em': timezone.now(), 'dias': dias}
+ 
+ 
+@@ -228,14 +227,14 @@
+         return {pk for pk, d in disputas.items() if d.respostas_sem_veredito(perguntas=perguntas[pk])}
+ 
+ 
+-def _gaveta_de(ch, dia, turnos, previstos, feriados, colabs_fase, disp, a_decidir):
++def _gaveta_de(ch, dia, turnos, previstos, feriados, colabs_fase, disp):
+     """O degrau que este chamado ocupa. -> chave da gaveta"""
+     if eh_solicitacao(ch):
+         return 'suporte_outra_fila'
+     from chamados.catalogo.natureza import MODULOS_DO_ADMIN_VALIDAR
+     if ch.modulo_origem in MODULOS_DO_ADMIN_VALIDAR:
+         return 'batida_fora_do_posto'
+-    if disp is not None and disp.pk in a_decidir:
++    if disp is not None and _disputas_com_resposta_a_decidir([disp]):
+         return 'respondido_a_decidir'
+     if dia and dia in feriados:
+         return 'feriado_nao_lido'
+```
+
+**M3 — elege só pelo container. Caso R-2.** `app/chamados/tests/test_fila_por_causa.py:312`
+
+```diff
+--- a/app/chamados/services/fila_por_causa.py
++++ b/app/chamados/services/fila_por_causa.py
+@@ -203,7 +203,7 @@
+                                         data__gte=ini).only('colaborador_id', 'data'):
+         previstos[cel.colaborador_id].add(cel.data)
+ 
+-    eleitas = disputas_do_chamado_em_lote([ch.pk for ch in fila])
++    eleitas = disputas_do_chamado_em_lote([ch.pk for ch in fila], perguntas=())
+     a_decidir = _disputas_com_resposta_a_decidir(eleitas.values())
+     gavetas = {k: [] for k, _r, _d, _a in GAVETAS}
+     for ch in fila:
+```
+
+**M4 — pergunta fora de `tranca_da_consulta`. Caso R-1.** `app/chamados/tests/test_fila_por_causa.py:294`
+
+```diff
+--- a/app/chamados/services/fila_por_causa.py
++++ b/app/chamados/services/fila_por_causa.py
+@@ -216,16 +216,12 @@
+ def _disputas_com_resposta_a_decidir(eleitas):
+     from django.db.models import prefetch_related_objects
+ 
+-    from chamados.juizes import tranca_da_consulta
+-
+     disputas = {d.pk: d for d in eleitas}
+     if not disputas:
+         return set()
+     prefetch_related_objects(list(disputas.values()), 'colaborador__empresa', 'perguntas__decisoes')
+     perguntas = {pk: list(d.perguntas.all()) for pk, d in disputas.items()}
+-    # A tranca da consulta guarda o resultado pela identidade da pergunta.
+-    with tranca_da_consulta([p for grupo in perguntas.values() for p in grupo]):
+-        return {pk for pk, d in disputas.items() if d.respostas_sem_veredito(perguntas=perguntas[pk])}
++    return {pk for pk, d in disputas.items() if d.respostas_sem_veredito(perguntas=perguntas[pk])}
+ 
+ 
+ def _gaveta_de(ch, dia, turnos, previstos, feriados, colabs_fase, disp, a_decidir):
+```
+
+**M5 — `toques` recalcula os dias. Caso R-3.** `app/chamados/tests/test_fila_por_causa.py:327`
+
+```diff
+--- a/app/chamados/services/fila_por_causa.py
++++ b/app/chamados/services/fila_por_causa.py
+@@ -327,11 +327,8 @@
+     # um pareamento por colaborador sobre a fila inteira -- fazer duas vezes na
+     # mesma requisicao derrubou o worker da mensageria por timeout em 11/09.
+     p = p if p is not None else particionar(base)
+-    if 'dias' in p:
+-        dias = p['dias']
+-    else:
+-        from chamados.juizes import dias_do_fato
+-        dias = dias_do_fato([c for chs in p['gavetas'].values() for c in chs])
++    from chamados.juizes import dias_do_fato
++    dias = dias_do_fato([c for chs in p['gavetas'].values() for c in chs])
+     fora, total, solicitacoes = [], 0, 0
+     for chave, rotulo, dono, acao in GAVETAS:
+         chs = p['gavetas'][chave]
+```
+
+**M6 — a rota calcula o contador sempre. Caso R-5.** `app/api/tests/test_api_mensageria_fila.py:91`
+
+```diff
+--- a/app/api/views_mensageria.py
++++ b/app/api/views_mensageria.py
+@@ -684,7 +684,7 @@
+     if not _token_ok(request):
+         return JsonResponse({'erro': 'nao autorizado'}, status=403)
+     from chamados.services import fila
+-    return JsonResponse(fila.idade_e_vazao(com_sem_dia=(request.GET.get('sem_dia') == '1')))
++    return JsonResponse(fila.idade_e_vazao())
+ 
+ 
+ @require_GET
+```
+
+**M7 — tira a célula da carga do contador. Caso R-4.** `app/chamados/tests/test_e0_juizes_contador.py:144`
+
+```diff
+--- a/app/chamados/services/juizes_do_dia.py
++++ b/app/chamados/services/juizes_do_dia.py
+@@ -90,8 +90,7 @@
+     from chamados.models import ChamadoColaborador
+ 
+     qs = ChamadoColaborador.objects.filter(status_local__in=VIVOS)
+-    vivos = list(qs.select_related('celula').only(
+-        'id', 'colaborador_id', 'celula_id', 'celula__data', 'contexto_json', 'modulo_origem'))
++    vivos = list(qs.only('id', 'colaborador_id', 'celula_id', 'contexto_json', 'modulo_origem'))
+     dias = dias_do_fato(vivos)
+     sem = [c for c in vivos if dias.get(c.pk) is None]
+     por_modulo = Counter(c.modulo_origem or '(sem modulo)' for c in sem)
+```
 
 ## 24/12 00:04 · sessao 0f7d541c461c · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
 
@@ -1712,86 +2417,4 @@ A saída mais barata para idade já está identificada e deve vir primeiro.
 
 [truncado em 20000 de 20812 caracteres]
 
-## 23/12 21:38 · sessao 06179269c630 · - · - · origem=Ronald (tmux)
-
-## Fila por causa
-
-**A origem das consultas individuais** é o laço de `particionar`, que passa `_disputa_do_chamado` para `_gaveta_de`. O seletor executa uma busca em lote com apenas um chamado. A classificação também carrega as perguntas e decisões da disputa e consulta a tranca da competência. `app/chamados/services/fila_por_causa.py:206-227`, `app/chamados/services/fio.py:121-194`, `app/chamados/models.py:2082-2135`.
-
-O código já oferece a alimentação necessária:
-
-- `disputas_do_chamado_em_lote`, até duas consultas, preservando a precedência da disputa própria aberta e o desempate da pergunta de destino. `app/chamados/services/fio.py:165-194`.
-- `respostas_sem_veredito(perguntas=...)` e `sem_veredito_entre` aceitam perguntas previamente carregadas, com os atos em `Prefetch`. `app/chamados/models.py:2095-2135`.
-- `tranca_da_consulta` e `dias_trancados` fornecem o julgamento em lote da tranca, com escopo de uma leitura. `app/chamados/juizes.py:1126-1218,1308-1332`.
-- A partição já devolve `dias`, mas `toques` recalcula. `bloqueios_para_fechar` já usa o mapa pronto, com fallback quando ausente. `app/chamados/services/fila_por_causa.py:211,318-319,363-367`.
-
-A menor alteração concentra-se em `fila_por_causa.py`, usando esses carregadores e os mesmos juízes. A assinatura privada de `_gaveta_de` pode receber os vereditos das disputas preparados, preservando a eleição, os degraus e o universo de perguntas da disputa inteira. `app/chamados/services/fila_por_causa.py:209-275`, `app/chamados/models.py:2095-2135`.
-
-### Censo de leitores
-
-| Função | Leitores e campos |
-|---|---|
-| `particionar` | `quadro`: gavetas, nomes, total, lido_em; `toques`: gavetas, pk, colaborador_id, dias, total; `bloqueios_para_fechar`: dias, gavetas, pk, empresa_id. `app/chamados/services/fila_por_causa.py:278-337,363-386` |
-| `particionar` | Comando `validar_classe_a`: gaveta `respondido_a_decidir`, com releitura da disputa e perguntas. `app/chamados/management/commands/validar_classe_a.py:55-96` |
-| `quadro` | API repassa total, linhas, lido_em, incorpora toques/agrupamento/alavanca e ordena. Comando manual lê total, rótulo, n, colaboradores, dono, ação e top. `app/api/views_mensageria.py:1612-1633`, `app/chamados/management/commands/fila_por_causa.py:12-26` |
-| `toques` | API lê gavetas.chave/toques/agrupado_por, n/meta. Lavra da navbar lê n/chamados/solicitacoes. Pauta lê grade_errada.chamados/toques e n/meta. `app/api/views_mensageria.py:1616-1632`, `app/core/management/commands/lavrar_badge_navbar.py:63-78`, `app/chamados/services/fila_por_causa.py:395-411` |
-| `bloqueios_para_fechar` | Lavra da navbar lê n/por_empresa.*.n; pré-fechamento lê n/por_empresa.*.n/gavetas. `app/core/management/commands/lavrar_badge_navbar.py:65-67`, `app/folha/management/commands/pre_fechamento.py:42-63` |
-
-A revisão semanal também paga a partição por `linhas_para_a_pauta`, tanto pelo comando cronificado quanto pela ferramenta condicional da mensageria. `app/escala/services/fase_12x36.py:245-280`, `app/ponto/management/commands/vigiar_familia_escala.py:21-36`, `app/config/crons.py:795`, `app/api/views_mensageria.py:2231-2253`, `mensageria/nucleo/ferramentas.py:918-937`.
-
-### Limites da prova
-
-A sonda mede 36.490 consultas no quadro e 11,09 s para toques sobre partição pronta. As duas consultas destacadas somam 10.920 execuções e 2,95 s de SQL. O ganho final de parede permanece [nao verificado]. `x_4_sonda_leituras.txt` (anexo).
-
-Há ainda um ramo individual de recuperação do dia por tentativa, que chama o carregador de histórico de batidas para um colaborador e janela de três dias. A frequência desse ramo no acervo e uma porta de alimentação em lote para esse caso estão [nao verificado]. `app/chamados/juizes.py:144-174`, `app/ponto/turnos.py:3084-3110`.
-
-Um teto constante deve levar isso em conta e também os pares distintos empresa/competência, pois o lote existente consulta a tranca uma vez por par. `app/chamados/juizes.py:1197-1208`.
-
-Nenhum arquivo foi alterado.
-
-## 23/12 21:37 · sessao d191248fd2be · - · - · origem=Ronald (tmux)
-
-- A fila-idade é carregada somente nas perguntas em que não foi selecionado o contexto de estratégia. A estratégia substitui também fila-decidir. Ambos os caminhos montam o contexto antes de chamar o modelo. `mensageria/nucleo/ferramentas.py:372-402,1558-1566`, `mensageria/nucleo/views.py:100-102,145-147`.
-- O assistente consome `em_aberto`, `por_idade`, `mais_antigos_que_45_dias`, `vazao.ultimos_7_dias`, `por_categoria` e `por_verbo`. Descarta `sem_dia_do_fato`, `arquivados`, `registrados` e a vazão de 30 dias. `mensageria/nucleo/ferramentas.py:1155-1190`, `app/chamados/services/fila.py:123-142`.
-- Menor mudança proposta é dispensar `_sem_dia()` exclusivamente na chamada do assistente, preservando o contrato integral da API para as chamadas existentes. Economia estimada de 15,62 s, de 23,58 s para 7,96 s, e de 6.303 consultas das 6.320 medidas. Resultado posterior [nao verificado]. `x_4_sonda_leituras.txt:5-10`, `app/api/views_mensageria.py:669-686`, `app/chamados/services/fila.py:78-85,134`.
-- As consultas repetidas nascem do carregamento parcial dos chamados, seguido do laço de `dias_do_fato` que acessa `chamado.celula.data` e, no último degrau, `colaborador_id` deferido. `app/chamados/services/juizes_do_dia.py:92-100`, `app/chamados/juizes.py:102-103,144-174,177-238`.
-- O resultado de `por_verbo` já utiliza a partição comum, alimentada em lote e lendo veredito lavrado. Preservar inclusive o crédito da pergunta ao destino vivo, retornando ao pai quando o destino está morto. `app/chamados/services/fila.py:53-67`, `app/chamados/services/verbos.py:30-62`, `app/chamados/services/raiox.py:65-82,150-172`.
-- Provar igualdade do bloco completo `como_esta_a_fila` e da reconciliação dos alertas, no mesmo instante e fotografia de dados. Conservar também a igualdade integral do contrato padrão da API. `mensageria/nucleo/ferramentas.py:313-330,1166-1190`, `app/api/tests/test_api_mensageria_fila.py:56-88,159-190`, `app/chamados/tests/test_f9_contador_bate_com_a_lista.py:181-213`.
-
-Censo e detalhes adicionais foram encaminhados ao agente principal.
-
-## 23/12 21:37 · sessao b1086f36f3e1 · - · - · origem=Ronald (tmux)
-
-**Rito e parecer:** 0 perguntas de lei identificadas. O aval fixa a resposta e o teto de duas voltas. O construtor deve conservar as autoridades existentes, após a K1. `.claude/skills/fila-e-dossie/SKILL.md:32-35`, `CLAUDE.md:197-207,273-281`, `x_1_aval.txt:1`.
-
-**Leis herdadas**
-
-- L-001 / AKITA 1 — curar na origem da leitura. `app/docs/LEIS.md:59`, `CLAUDE.md:11-13`.
-- L-002 / AKITA 2 — entregar dados ao mesmo juiz, preservando a autoridade dos resultados. `app/docs/LEIS.md:60`, `CLAUDE.md:14-16`.
-- L-003 / AKITA 8 — medir pela função real, com universo e rótulos correspondentes. `app/docs/LEIS.md:61`, `CLAUDE.md:29-30`.
-- RED primeiro, com casos pela regra e censo de leitores. `CLAUDE.md:22-23,39-58`.
-- Tranca reversível por toque, competência pela janela da empresa e pergunta respondida por instante e texto. `app/docs/LEIS.md:94,125,153`.
-- Padrão `single source of truth / um juiz por pergunta`, já nomeado no plano. `app/docs/PLANO-PADROES.md:55-62`. Padrões complementares existentes `Clock Injection` e `Identity Map`. `app/docs/GLOSSARIO.md:20,31`.
-- Corte AKITA, corte de padrão, declaração dos juízes de tranca e veredito. `app/docs/CORTES.md:468,589,642,651`.
-
-**Reaproveitamento**
-
-`tranca_da_consulta(perguntas)` alimenta `dias_trancados` em lote para as mesmas instâncias de perguntas. O avulso consulta o resultado por identidade. O lote carrega empresas em conjunto e consulta tranca por empresa e competência distinta. `app/chamados/juizes.py:1092-1145,1177-1218,1307-1332`. A consulta remanescente vai a `PeriodoFechado` pela chave empresa, mês, ano e `reaberto_em` nulo. `app/ponto/services/fechamento.py:1848-1854`.
-
-O teste de consultas deve aumentar chamados mantendo as chaves empresa/competência constantes. O custo do lote existente ainda pode crescer com o número de chaves distintas. `app/chamados/juizes.py:1197-1203`.
-
-**Obras**
-
-| Obra | Relação |
-|---|---|
-| ORDEM-CADASTRO-CELULA | K1 reduzida a cobrança e marco. Dependência de `chamados/models.py` e `fio.py`. `app/docs/BACKLOG.md:2232`, `app/docs/CORTES.md:697,709,1486`. |
-| O121 | F2 trabalha lentidão de calendário/gaveta. Sobreposição de arquivos [nao verificado]. `app/docs/BACKLOG.md:1414-1415`. |
-| O196 | Fotografia da relavratura mensal e diária. `app/docs/BACKLOG.md:1663`. |
-| FOLGA-TRABALHADA-RESOLVE | Porta humana de folga, espera K1 e DIA. `app/docs/BACKLOG.md:1165`. |
-| PIRAMIDE-DOS-JUIZES | P4 espera P3, migra violações comprovadas por camada. `app/docs/BACKLOG.md:2421`, `app/docs/CORTES.md:970`. |
-| V3-BATERIA | Casos pela regra, pertencentes ao motor. `app/docs/BACKLOG.md:1779`. |
-| IA-RESPONDE-INDISPONIVEL | Arquivos em voo [nao verificado]. `x_2_linha_backlog.md:1`. |
-
-Há pendências anteriores envolvendo predicados próprios em fila-por-causa, feriado, toques e competência do fechamento. Preservar as regras existentes e limitar a obra à alimentação dos juízes. `app/docs/BACKLOG.md:1138,3053-3054,3332`. A correção da fase histórica foi encerrada em 11/12. `app/docs/BACKLOG.md:1081`.
-
-_6922 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6925 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
