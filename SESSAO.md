@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 23/12/2026 21:08:59.** Transcript: `65220b0e-bc59-455a-9d68-5fbce4cfbe77.jsonl` (2.0 MB). Acoes na janela: **56**.
+**Medido em 23/12/2026 21:14:30.** Transcript: `65220b0e-bc59-455a-9d68-5fbce4cfbe77.jsonl` (2.1 MB). Acoes na janela: **58**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 21:13:22 | Bash | Espera única pelo próximo resultado | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
+| 21:13:16 | Bash |  | `cd /home/ronald/saas-hasner; date; grep -v "Permission denied" /tmp/claude-1001/-home-ronald-saas-hasner/65220b0e-bc59-455a-9d68-5fbce4cfbe77/tasks/ba38ksf0e.output \| tail -8 \| cut -c1-400; echo "== rc desde 21:03"; find logs -mindepth 2 -name '*.rc' -newermt '2026-12-23 21:03:00' 2>/dev/null \| while read f; do echo "$f: $(head -c 220 $f)"; done; python3 bin/rc_sem_colher.py \| cut -c1-300; ech ...` |
 | 21:08:12 | Bash | Espera única pelo próximo resultado | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 21:08:10 | Bash | Declara a espera no topo do RELATO | `cd /home/ronald/saas-hasner; kill -0 874928 && python3 - <<'E' import datetime h=datetime.datetime.now().strftime('%H:%M'); p='app/docs/RELATO.md'; s=open(p,encoding='utf-8').read() open(p,'w',encoding='utf-8').write(f'ESPERANDO: /home/ronald/saas-hasner/logs/ORDEM-CADASTRO-CELULA/host_k1B/lanca.sh \| pid=874928 -- ({h}) bateria de selos do pouso B, largada 20:50, a do A levou 45 min; verde = vai  ...` |
 | 21:08:04 | Bash | Registra os dois avais e atualiza o topo do RELATO | `cd /home/ronald/saas-hasner; cat > /tmp/claude-1001/s/606410397818/scratchpad/reg2.py <<'PY' import datetime,json,os,re h=datetime.datetime.now().strftime('%H:%M'); hh=h.replace(':','') rd=lambda p: open(p,encoding='utf-8').read() def wr(p,s): open(p,'w',encoding='utf-8').write(s) A=[(f'V3-LIBERA-B3-2312-{hh}','V3-BATERIA-DE-CASOS-PELA-REGRA','aval Ronald: libera B3 V3-BATERIA-DE-CASOS-PELA-REGRA: ...` |
