@@ -1,3 +1,4 @@
+PAREI: ! CLEAR | espera Ronald | (21:02 23/12) marco: pouso A da K1 no ar em bdf65214a. Nenhum agente vivo, tudo colhido. Seguem sozinhos, com rc em arquivo: ORDEM-CADASTRO-CELULA host_k1B (bateria na VM, largada 20:50) e pouso_k1B2 esperando o vai; IA-RESPONDE inteira_v3enter2 na pista3; atras da bateria: conferencias dos avais da O196 e da O121 com construtor_6 e construtor_janela, FOLGA construtor_k1a, IA-LEITURAS dossie. PRIMEIRO na retomada: logs/ORDEM-CADASTRO-CELULA/PROXIMO.md (host_k1B verde = vai do pouso B, sem escrever em app/docs ate o r.rc). Prontos para largar: O196 recorte_v3 e verif_v3, O121 recorte_janela, volta_janela e verif_janela (faltam os mutantes em mut/ e os anexos x_1 e x_2), IA pouso_enter_v3 (faltam final/laudo_v6.md da V3 e as duas respostas do Ronald)
 RESPONDIDA por clear_auto (20:47 23/12, clear feito, retomada pelo HANDOFF-SESSAO.md): antes: clear pedido (20:47) nenhum agente vivo e nada rodando. Armados, parados pelo pouso A da K1, que espera a resposta do Ronald: pouso_k1A2 (sem vai.txt), host_k1B, FOLGA construtor_k1a, IA-LEITURAS dossie. IA-RESPONDE 2o pouso pronto (848d7ef23, inteira verde), atras da K1 e do clique. O196 e O121 paradas com pergunta. ESMERIL registro novo encerrado sem pouso.
 
 PAREI: ! V3-BATERIA-DE-CASOS-PELA-REGRA libera B3 | espera Ronald -- (20:59 23/12) tres arquivos so de teste (casos S1, S4 e sabado sem pausa, com a resposta da regra); nada de folha, tela ou dado muda. O verificador da versao de agora deu 0 bloqueios; a trava ficou armada pela reprovacao das 14:40, da versao anterior, que tinha dois defeitos ja tirados. (a) "libera B3 V3-BATERIA-DE-CASOS-PELA-REGRA": pousa junto da trava do Enter; (b) nao libera: fica guardada em refs/guardado/v3-bateria-v5. Recomendo (a)
@@ -18532,6 +18533,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**23/12 21:00:47 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:8dfb11dca7 (8865 car., na trilha privada)
 
 **23/12 18:41:11 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:477b5de9ae (3209 car., na trilha privada)
 
