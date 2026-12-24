@@ -1,7 +1,410 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **24/12/2026 00:25** · publicado em **24/12/2026 00:25** (UTC-3)
+> Ultima resposta processada: **24/12/2026 00:27** · publicado em **24/12/2026 00:27** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 24/12 00:27 · sessao 4d03116a37a8 · V3-BATERIA-DE-CASOS-PELA-REGRA · leitura · origem=Code
+
+RESUMO: achado | escala do contrato assinado [nao verificado] | proximo: conferir e rodar a sonda | onde: app/escala/models.py:1007
+
+```python
+import sys
+
+
+def sonda_lote_2():
+    import json
+    from collections import defaultdict
+    from datetime import date, datetime, time, timedelta
+    from decimal import Decimal
+    from pathlib import PurePath
+    from traceback import extract_tb
+
+    from django.db import connection, transaction
+    from django.db.models import Q
+    from django.db.models.functions import Length
+    from django.utils import timezone
+    from django_tenants.utils import schema_context
+
+    from colaboradores.models import Colaborador
+    from core.models import LogAuditoria, ParametroSistema
+    from core.regua_cct import REGUA_LEGAL, _aplicacao_vigente
+    from escala.alimentacao import celulas_do_periodo, vinculo_do_dia
+    from escala.models import EscalaColaborador, TipoEscala
+    from escala.utils import minutos_previstos_do_dia
+    from ponto.janelas import corte_da_empresa, janela_atual
+    from ponto.juiz_batida import periodos_do_dia
+    from ponto.models import Ausencia, Batida, DecisaoHE, DiaPago, FechamentoMensal, Justificativa
+    from ponto.motor_calculo_v2 import (
+        TOLERANCIA_CONFORMIDADE_DIA, TOLERANCIA_CONFORMIDADE_MIN,
+        TOLERANCIA_HE_MIN_DIA, TOLERANCIA_INTRA_MIN,
+    )
+    from ponto.services.dia_pago import CAMPOS
+    from ponto.services.he_pendente_lavrado import ler as ler_he_lavrada
+    from ponto.turnos import (
+        dia_das_batidas, dias_da_ausencia, dias_das_batidas_identificadas,
+        marcacoes_cruas_por_dia,
+    )
+
+    casos = (
+        (1023, "2026-11-06", "2026-11-06"),
+        (879, "2026-10-16", "2026-10-18"),
+        (211, "2026-09-03", "2026-09-04"),
+        (789, "2026-10-11", "2026-10-11"),
+        (428, "2026-09-25", "2026-09-25"),
+        (507, "2026-10-02", "2026-10-02"),
+    )
+    um_dia = timedelta(days=1)
+    tolerancias_cct = "tolerancia_marcacao_min tolerancia_dia_min"
+    tolerancias_v2 = {
+        "conformidade_por_ponta_min": TOLERANCIA_CONFORMIDADE_MIN,
+        "conformidade_por_dia_min": TOLERANCIA_CONFORMIDADE_DIA,
+        "he_por_dia_min": TOLERANCIA_HE_MIN_DIA,
+        "intra_min": TOLERANCIA_INTRA_MIN,
+    }
+
+    def campos(obj, nomes):
+        if obj is None:
+            return None
+        if isinstance(obj, dict):
+            return {k: obj[k] for k in nomes.split() if k in obj}
+        return {k: getattr(obj, k) for k in nomes.split()}
+
+    def tamanho(valor):
+        return len(valor) if isinstance(valor, str) else None
+
+    def serializar(valor):
+        if isinstance(valor, datetime):
+            if timezone.is_aware(valor):
+                valor = timezone.localtime(valor)
+            return valor.isoformat(sep=" ", timespec="microseconds")
+        if isinstance(valor, time):
+            return valor.isoformat(timespec="microseconds")
+        if isinstance(valor, date):
+            return valor.isoformat()
+        if isinstance(valor, Decimal):
+            return str(valor)
+        raise TypeError("Tipo nao previsto na saida da sonda")
+
+    def erro_seguro(rotulo, exc):
+        quadro = extract_tb(exc.__traceback__)[-1]
+        causa = exc.__cause__
+        sqlstate = getattr(causa, "sqlstate", None) or getattr(causa, "pgcode", None)
+        print(
+            f"ERRO {rotulo} {type(exc).__name__} "
+            f"em {PurePath(quadro.filename).name}:{quadro.lineno} "
+            f"sqlstate={sqlstate or '-'} mensagem_tamanho={len(str(exc))}"
+        )
+
+    def foto_auditoria(valor):
+        if not isinstance(valor, dict):
+            return None
+        foto = campos(
+            valor, "estado origem minutos revogada_em minutos_na_revogacao "
+            "tipo status data data_fim hora_ini hora_fim veredito via status_dia"
+        )
+        foto.update({
+            f"{k}_tamanho": tamanho(valor[k])
+            for k in ("motivo", "revogada_motivo") if k in valor
+        })
+        return foto
+
+    def trilha(modelo, ids):
+        por_objeto = defaultdict(list)
+        linhas = (LogAuditoria.objects.filter(modelo=modelo, objeto_id__in=ids)
+                  .annotate(descricao_tamanho=Length("descricao"))
+                  .order_by("criado_em", "pk")
+                  .values("pk", "objeto_id", "acao", "criado_em", "descricao_tamanho",
+                          "valor_antes", "valor_depois"))
+        for linha in linhas:
+            antes = linha.pop("valor_antes")
+            depois = linha.pop("valor_depois")
+            por_objeto[linha["objeto_id"]].append({
+                **linha, "antes": foto_auditoria(antes), "depois": foto_auditoria(depois)
+            })
+        return por_objeto
+
+    def foto_celula(celula, tipo):
+        if celula is None:
+            return None
+        dna = celula.dna
+        ata = celula.ata
+        resultado = campos(
+            celula, "pk trabalha origem escala_geradora_id ausencia_id julgada_em "
+            "status_dia veredito veredito_via veredito_em tem_entrada tem_saida insumos_em"
+        )
+        resultado["veredito_admin"] = celula.veredito if celula.veredito_via == "admin" else None
+        resultado["status_rotulo_tamanho"] = tamanho(celula.status_rotulo)
+        resultado["dna"] = None
+        if isinstance(dna, dict):
+            resultado["dna"] = {
+                **campos(dna, "dna_versao vinculo_id tipo_escala_id tipo_ciclo minutos_jornada intervalo_livre"),
+                "marcos": campos(dna.get("marcos"), "hi hf hii hfi hii2 hfi2"),
+                "extra_declarada": campos(dna.get("extra_declarada"), "antes depois"),
+                "lampadas": [
+                    campos(luz, "chave tipo hora instante") for luz in dna.get("lampadas") or ()
+                ],
+            }
+        resultado["ata"] = None
+        if isinstance(ata, dict):
+            periodos = periodos_do_dia(celula, tipo)
+            resultado["ata"] = {
+                **campos(ata, "tipo_dia minutos_previstos minutos_realizados sem_ancora "
+                         "n_orfas n_missing n_celulas orfas cobertura_parcial periodo_parcial ausencia_efeito"),
+                "lampadas": [
+                    campos(luz, "tipo hora acesa luz tipo_real isencao dispensada")
+                    for luz in ata.get("lampadas") or ()
+                ],
+                "razoes_orfas": [
+                    campos(sobra, "hora instante batida_id razao escala_nao_descreve")
+                    for sobra in ata.get("razoes_orfas") or ()
+                ],
+                "batida_sem_par": campos(ata.get("batida_sem_par"), "marco tipo motivo"),
+                "periodos": {
+                    **campos(periodos, "entrada saida em_aberto desalinhado nao_sei pausas_posicionais"),
+                    "intervalo": campos(periodos["intervalo"], "inicio fim pausas minutos fonte "
+                                       "cadastrado_min cadastrado_fonte indenizavel"),
+                    "papeis": [
+                        campos(papel, "chave tipo tipo_real instante_marco instante_luz "
+                               "borda_externa tipo_divergente acesa")
+                        for papel in periodos["papeis"]
+                    ],
+                    "porque_tamanho": tamanho(periodos.get("porque")),
+                    "perguntas_tamanhos": [tamanho(p) for p in periodos["perguntas"]],
+                },
+            }
+        return resultado
+
+    def foto_escala(colab, dia, ec, celula, celulas, vinculos):
+        if ec is None:
+            return None
+        tipo = ec.tipo_escala
+        pausas = ec.pausas_do_dia(dia, celulas=celulas)
+        dna = celula.dna if celula is not None and isinstance(celula.dna, dict) else {}
+        tipo_gravado = dna.get("tipo_escala_id")
+        return {
+            **campos(ec, "pk data_inicio data_fim ativa data_ancora_colaborador "
+                     "origem_ancora trabalha_em_feriado"),
+            "tipo": campos(tipo, "pk tipo_ciclo tipo_base minutos_jornada data_ancora noturno "
+                           "intervalo_modo intervalo_duracao_min intervalo_indenizavel permite_hora_extra "
+                           "he_extra_antes_min he_extra_depois_min"),
+            "marcos_cadastro_do_dia": tipo.marcos_do_dia(dia),
+            "pausas_cadastro_do_dia": tipo.pausas_do_dia(dia),
+            "pausas_declaradas_do_dia": pausas,
+            "pausa_fixa_candidata_a_pre_assinalacao": (
+                bool(pausas) and tipo.intervalo_modo == TipoEscala.INTERVALO_FIXO
+                and not tipo.intervalo_indenizavel
+            ),
+            "extra_declarada_antes_depois_min": ec.extra_declarada_do_dia(dia, celulas=celulas),
+            "previsto_da_jornada_min": minutos_previstos_do_dia(
+                colab, dia, celulas=celulas, escalas=vinculos
+            ),
+            "tipo_do_dna_igual_ao_do_vinculo_vigente": (
+                tipo_gravado == tipo.pk if tipo_gravado is not None else None
+            ),
+            "escala_do_contrato_assinado": "[nao verificado]",
+        }
+
+    def foto_cct(empresa, ec, dia, regua_ativa):
+        regime = (empresa.regime_trabalhista or "").strip()
+        sindicato, origem = None, "piso_legal"
+        if regime == "cct":
+            praca = ec.posto.praca if ec is not None else None
+            sindicato, origem = _aplicacao_vigente(empresa, praca, dia)
+        return {
+            "data_consultada": dia,
+            "origem_da_selecao": origem,
+            "convencao_cadastrada": campos(sindicato, "pk cct_vigencia_inicio cct_vigencia_fim"),
+            "convencao_pk_com_chave_atual_no_dia": (
+                sindicato.pk if regua_ativa and sindicato is not None else None
+            ),
+            "tolerancias_cct_ou_piso": campos(
+                sindicato if sindicato is not None else REGUA_LEGAL, tolerancias_cct
+            ),
+        }
+
+    def colher(cid, inicio_nominal, fim_nominal, regua_ativa):
+        ini, fim = inicio_nominal - um_dia, fim_nominal + um_dia
+        dias = [ini + timedelta(days=i) for i in range((fim - ini).days + 1)]
+        colab = Colaborador.objects.select_related("empresa").get(pk=cid)
+        empresa = colab.empresa
+        celulas = celulas_do_periodo([cid], ini, fim)
+        vinculos = list(EscalaColaborador.objects.filter(colaborador_id=cid)
+                        .select_related("tipo_escala", "posto__praca", "posto__municipio")
+                        .order_by("-ativa", "-data_inicio"))
+
+        justificativas = defaultdict(list)
+        ancoras = set()
+        for j in (Justificativa.objects.filter(colaborador_id=cid, data_turno__range=(ini, fim))
+                  .annotate(descricao_tamanho=Length("descricao"),
+                            motivo_rejeicao_tamanho=Length("motivo_rejeicao"))
+                  .order_by("data_turno", "criado_em", "pk")):
+            justificativas[j.data_turno].append(campos(
+                j, "pk tipo status data_turno batida_entrada_id batida_gerada_id chamado_origem_id "
+                "saida_informada aprovada_em criado_em atualizado_em "
+                "descricao_tamanho motivo_rejeicao_tamanho"
+            ))
+            ancoras.update(pk for pk in (j.batida_entrada_id, j.batida_gerada_id) if pk is not None)
+
+        dias_juiz = dia_das_batidas(cid, ini, fim)
+        dias_exibicao = {
+            b.pk: dia for dia, marcas in marcacoes_cruas_por_dia(cid, ini, fim).items() for b in marcas
+        }
+        limite_ini = timezone.make_aware(datetime.combine(ini, time.min))
+        limite_fim = timezone.make_aware(datetime.combine(fim + um_dia, time.min))
+        ids_de_borda = {pk for pk, dia in dias_juiz.items() if ini <= dia <= fim}
+        batidas = list(Batida.objects.filter(colaborador_id=cid).filter(
+            Q(timestamp__gte=limite_ini, timestamp__lt=limite_fim)
+            | Q(pk__in=ids_de_borda | dias_exibicao.keys() | ancoras)
+        ).annotate(justificativa_tamanho=Length("justificativa")).order_by("timestamp", "pk"))
+        extras = [b for b in batidas if b.pk not in dias_juiz and b.retratada_em is None]
+        if extras:
+            dias_juiz.update(dias_das_batidas_identificadas(extras))
+
+        universo_he = DecisaoHE.objects.filter(colaborador_id=cid, data__range=(ini, fim))
+        vigentes = set(DecisaoHE.objects.vigentes().filter(
+            colaborador_id=cid, data__range=(ini, fim)
+        ).values_list("pk", flat=True))
+        logs_he = trilha("DecisaoHE", universo_he.values_list("pk", flat=True))
+        decisoes = defaultdict(list)
+        for h in (universo_he.annotate(motivo_tamanho=Length("motivo"),
+                                        revogada_motivo_tamanho=Length("revogada_motivo"))
+                  .order_by("data", "pk")):
+            decisoes[h.data].append({
+                **campos(h, "pk estado origem minutos_na_decisao decidida_em atualizada_em "
+                         "revogada_em minutos_na_revogacao motivo_tamanho revogada_motivo_tamanho"),
+                "dia_alcance": h.data, "vigente": h.pk in vigentes,
+                "historico": logs_he[h.pk],
+            })
+
+        ausencias = defaultdict(list)
+        linhas_aus = (Ausencia.objects.filter(colaborador_id=cid, data__lte=fim)
+                      .filter(Q(data__gte=ini) | Q(data_fim__gte=ini) |
+                              Q(data_fim__isnull=True, tipo__in=Ausencia.TIPOS_EM_ABERTO))
+                      .annotate(descricao_tamanho=Length("descricao")).order_by("data", "pk"))
+        logs_aus = trilha("Ausencia", linhas_aus.values_list("pk", flat=True))
+        for a in linhas_aus:
+            foto = {
+                **campos(a, "pk tipo status data data_fim minutos dias_corridos hora_ini hora_fim "
+                         "hora_extra_100 chamado_origem_id criado_em atualizado_em aprovada_em descricao_tamanho"),
+                "historico": logs_aus[a.pk],
+            }
+            for dia in dias_da_ausencia(a.tipo, a.data, a.data_fim, ini, fim):
+                ausencias[dia].append(foto)
+
+        janelas = {dia: janela_atual(dia, empresa) for dia in dias}
+        competencias = {(final.year, final.month) for _, final in janelas.values()}
+        pagos = defaultdict(list)
+        for p in (DiaPago.objects.filter(colaborador_id=cid, data__range=(ini, fim))
+                  .annotate(evento_origem_tamanho=Length("evento_origem"))
+                  .order_by("data", "ano", "mes", "versao", "pk")):
+            competencias.add((p.ano, p.mes))
+            pagos[p.data].append({
+                **campos(p, "pk data ano mes tipo versao versao_motor versao_dna "
+                         "evento_origem_tamanho furo_apurado lavrado_em"),
+                "rubricas": campos(p, " ".join(CAMPOS)),
+                "detalhe_numerico": campos(p.detalhe, "falta_min credito_parcial_min "
+                                           "o85_dia_sem_vinculo_min folga_feriado_min folga_sem_escala_min"),
+            })
+
+        mensais = [
+            {
+                "ano": ano, "mes": mes,
+                "linhas": list(FechamentoMensal.objects.filter(colaborador_id=cid, ano=ano, mes=mes)
+                               .order_by("pk").values(
+                                   "pk", "status", *CAMPOS, "horas_extras", "dias_previstos",
+                                   "dias_incertos", "turnos_abertos", "inconsistencias",
+                                   "semanas_dsr_ok", "semanas_dsr_perdido", "previsto_em", "derivado_em"
+                               )),
+            }
+            for ano, mes in sorted(competencias)
+        ]
+        retrato_por_dia = {}
+        for inicio_comp, fim_comp in sorted(set(janelas.values())):
+            retrato, carimbo = ler_he_lavrada(empresa, fim_comp.month, fim_comp.year)
+            registros = {
+                date.fromisoformat(r["data"]): r
+                for pessoa in (retrato or {}).get("colabs", [])
+                if pessoa["colab"] == cid for r in pessoa["dias"]
+            }
+            for dia in dias:
+                if inicio_comp <= dia <= fim_comp:
+                    r = registros.get(dia)
+                    retrato_por_dia[dia] = {
+                        "calculado_em": carimbo,
+                        "linha": {
+                            **campos(r, "estado minutos"),
+                            "pontas": [
+                                campos(p, "hora marco minutos sentido") for p in r.get("pontas", [])
+                            ],
+                        } if r is not None else None,
+                    }
+
+        fotos_diarias = []
+        for dia in dias:
+            celula = celulas.get((cid, dia))
+            ec = vinculo_do_dia(cid, dia, vinculos, celulas=celulas)
+            tipo = ec.tipo_escala if ec is not None else None
+            inicio_comp, fim_comp = janelas[dia]
+            fotos_diarias.append({
+                "dia": dia, "alvo": inicio_nominal <= dia <= fim_nominal,
+                "competencia_atual": f"{fim_comp.year:04d}-{fim_comp.month:02d}",
+                "janela_competencia": [inicio_comp, fim_comp],
+                "janela_he_em_vigencia_no_dia": bool(
+                    empresa.janela_he_ativa and empresa.janela_he_desde and dia >= empresa.janela_he_desde
+                ),
+                "celula": foto_celula(celula, tipo),
+                "vinculo": foto_escala(colab, dia, ec, celula, celulas, vinculos),
+                "convencao": foto_cct(empresa, ec, dia, regua_ativa),
+                "he_decisoes": decisoes[dia], "he_retrato_gravado": retrato_por_dia[dia],
+                "ausencias": ausencias[dia], "justificativas": justificativas[dia],
+                "dias_pagos": pagos[dia],
+            })
+
+        return {
+            "pessoa": f"col{cid}", "alvo": [inicio_nominal, fim_nominal], "recorte": [ini, fim],
+            "empresa": {
+                **campos(empresa, "dia_inicio_competencia regime_trabalhista janela_he_ativa "
+                         "janela_he_desde janela_he_piso_min janela_he_teto_min janela_he_saida_ativa "
+                         "janela_he_saida_teto_min limite_decisao_he_min he_pendente_trava_export"),
+                "corte_efetivo": corte_da_empresa(empresa),
+                "regua_cct_ativa": regua_ativa,
+                "tolerancias_v2_min": tolerancias_v2,
+            },
+            "batidas": [{
+                **campos(b, "pk timestamp tipo origem retratada_em aprovada aprovada_em is_intervalo "
+                         "escala_id justificativa_tamanho"),
+                "retratada": b.retratada_em is not None,
+                "dia_apuracao": dias_juiz.get(b.pk),
+                "dia_exibicao_no_recorte": dias_exibicao.get(b.pk),
+            } for b in batidas],
+            "dias": fotos_diarias, "fechamentos_mensais": mensais,
+        }
+
+    tentados = erros = 0
+    try:
+        if connection.vendor != "postgresql" or connection.in_atomic_block or not connection.get_autocommit():
+            print("ERRO abertura requer PostgreSQL e shell fora de transacao")
+            erros += 1
+            return
+        with schema_context("juliani"), timezone.override(timezone.get_default_timezone()):
+            with transaction.atomic(durable=True):
+                with connection.cursor() as cursor:
+                    cursor.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
+                    cursor.execute("SELECT current_database(), current_schema()")
+                    if cursor.fetchone() != ("sombra", "juliani"):
+                        print("ERRO abertura requer banco sombra e schema juliani")
+                        erros += 1
+                        return
+
+                chave = ParametroSistema.objects.filter(chave="regua_cct_ativa", empresa__isnull=True).first()
+                regua_ativa = bool(chave and (chave.valor or "").strip() == "1")
+                for cid, inicio, fim in casos:
+                    tentados += 1
+                    try:
+                        with transaction.atomic():
+                            foto = colher(cid, date.fromisoformat(inicio), date.fromisoformat(fim),
+
+[truncado em 20000 de 24821 caracteres]
 
 ## 24/12 00:25 · sessao d13cfa03c6d4 · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
 
@@ -2071,199 +2474,4 @@ A retenção comprime somente `.log` de suite; a rotação alcança os arquivos 
 4. Conversão preexistente de `None` em zero na fotografia mensal; finitude dos valores diários [nao verificado]. `recalcular_fechamento.py:72-75`.
 5. `--empresa=0` seleciona a frota por falsidade do filtro, embora o JSON registre zero. Defeito preexistente da porta CLI, sem ampliação do escopo nesta volta. `recalcular_fechamento.py:68-69,85-86,114,234-238`, `fechamento.py:561-572,758`.
 
-## 23/12 23:05 · sessao 239a41b009bc · GESTAO-DE-CAMPO · verificador · origem=Code
-
-RESUMO: verde | proximo: construtor na ultima vaga da fila | onde: CLAUDE.md:255-283 [nao verificado]
-
-## A. Conferência do aval
-
-### 1. ENTRADA-DE-OBRA
-
-| Pergunta | Conferência |
-|---|---|
-| (1) Já faz ou é produção? | **Produto novo.** Existe o modelo, existe o leitor, falta a porta humana de cadastro. `app/colaboradores/models.py:646-667`, `app/core/portas.py:451-468`. A lei diz «Se o sistema ja calcula certo, nao e obra: vira aviso ou cadastro» (`CLAUDE.md:262`). Aqui falta justamente o cadastro pela UI. |
-| (2) Impacto | Exceção expressamente autorizada. São 216 postos ativos, 182 ocupados, 34 vazios e zero vínculos, segundo o dado fornecido. `x_1_aval.txt:1-3`, `x_4_medida_e_modelo.txt:3-5`. |
-| (3) Saída existente | A infraestrutura de cadastro pode ser reaproveitada. O Django admin não registra `PostoSupervisor`. A lei diz «Lista ao DP, porta do admin, validacao de cadastro, aviso simples [...] cabendo, e isso» (`CLAUDE.md:270-272`). A entidade ainda não tem porta de escrita inscrita (`app/core/portas.py:451-468`). |
-| (4) Juiz em obra | A ESCOPO-POR-BASE conserva expressamente `PostoSupervisor` para o recorte por posto (`x_3_escopo_por_base.txt:1`). O cadastro usa essa entrada existente, cuja definição permanece a mesma. A vedação de `CLAUDE.md:273-276` alcança a entrada que outra obra ainda está unificando. Pelo corte fornecido, esta entrada já está definida. |
-| (5) Apetite | «Teto: 2 voltas» (`x_1_aval.txt:1`). Cumpre «toda obra nasce com o teto escrito no contrato» (`CLAUDE.md:277-278`). |
-
-### 2. Acesso
-
-**Compatível com o aval nas condições medidas.**
-
-- O leitor já existente consulta `supervisor=user.colaborador, ativo=True` quando o perfil efetivo é `supervisor_posto` (`app/colaboradores/mixins.py:221-228`).
-- O dado fornecido registra zero usuários ativos julgados nesse perfil e zero colaboradores com esse perfil cadastrado (`x_4_medida_e_modelo.txt:3-5`).
-- Se posteriormente alguém passar a ser julgado `supervisor_posto`, os vínculos ativos previamente cadastrados determinarão imediatamente os postos que poderá ver. O recorte também alcança a leitura de colaboradores visíveis (`app/colaboradores/mixins.py:258-259`).
-
-Esse efeito futuro é consequência da concessão posterior do perfil. Nesta fatia, a autorização literal é cadastrar o vínculo conservando a vedação de «mudar perfil, permissao ou acesso de qualquer pessoa» (`x_1_aval.txt:7-9`).
-
-Existe outro leitor relevante, apontado no item 8.
-
-### 3. Modelo
-
-**Viável sem alteração de esquema.**
-
-- `limit_choices_to={'perfil': 'supervisor_posto'}` restringe as escolhas e a validação convencional do campo. A gravação direta pelo ORM pode usar o colaborador ativo selecionado pelo serviço. O modelo não declara `clean()` nem sobrescreve `save()` (`app/colaboradores/models.py:646-667`). A própria suíte documenta que `objects.create` não chama `full_clean` (`app/colaboradores/tests/test_aparelho_pessoal_ou_do_posto.py:77`).
-- Não encontrei formulário específico de `PostoSupervisor` ou selo específico exigindo aquele perfil. A execução efetiva da gravação permanece [nao verificado].
-- «`unique_together = [["supervisor", "posto"]]`» permite reaproveitar a mesma linha, reativando-a quando o posto retornar ao supervisor anterior. A unicidade de dono por posto depende da transação e da trava exigidas pelo aval (`app/colaboradores/models.py:664`, `x_1_aval.txt:7`).
-
-### 4. Leis de UI
-
-| Lei | Aplicação ao aval |
-|---|---|
-| L1 | «O numero exibido sai do MESMO queryset que produz a lista e a acao». Contagens, filtros, carga e lote precisam coincidir. `app/docs/LEIS-UI.md:12-21`. |
-| L2 | «Tela e acao consultam a MESMA funcao». A classificação dos postos da gaveta deve sustentar também os gestos de gravação. `app/docs/LEIS-UI.md:23-29`. |
-| L3 | «Nunca o primeiro achado». O estado mostrado deve refletir a última gravação efetiva. `app/docs/LEIS-UI.md:31-37`. |
-| L4 | «Sem acao, sem botao». Permite pílulas que gravam imediatamente. Sem alvo, o botão do lote não deve sair no HTML. `app/docs/LEIS-UI.md:39-54`. |
-| L5 | «Toda acao que passa de um segundo trava o proprio botao e diz o que esta fazendo». Abrange especialmente a praça inteira. `app/docs/LEIS-UI.md:56-66`. |
-| L6 | «Um filtro universal, um contrato de querystring, um aplicador server-side». Busca e praça cumulativas. `app/docs/LEIS-UI.md:68-75`. |
-| L7 | «Texto de ajuda vai em tooltip/componente». Os rótulos curtos pedidos são compatíveis. `app/docs/LEIS-UI.md:77-85`. |
-| L8 | «`confirm` / `alert` / `prompt` / `hx-confirm` proibidos». A escolha de supervisor e o aviso devem usar componentes da casa. `app/docs/LEIS-UI.md:87-93`. |
-| L9 | Trata do botão PDF, fora desta fatia. `app/docs/LEIS-UI.md:95-118`. |
-| L10 | «Nenhum render imprime emoji». O aval coincide com a lei. `app/docs/LEIS-UI.md:120-123`. |
-| L11 | Trata da dimensão dos ícones do espelho, fora desta fatia. `app/docs/LEIS-UI.md:174-190`. |
-
-A gravação sem Salvar, o aviso com Desfazer, as pílulas e a ocultação dos postos vazios cabem na gaveta existente. As duas bases já incluem `_drawer_generico.html` e disponibilizam `{% block scripts %}` (`app/templates/base.html:402-416`, `app/templates/base_app.html:142-154`).
-
-**FRONT SEM SMOKE:** a regra literal abrange «`static/js/`, service worker ou template base (base.html/base_app.html e o que eles incluem)» (`.claude/skills/front-ui/SKILL.md:15`). O corte registrado confirma esse alcance (`app/docs/CORTES.md:532`). Portanto, mantendo o JS no template próprio e usando os componentes existentes, o clique posterior ao deploy previsto no aval é compatível. Os selos de front continuam obrigados a provar as duas cascas (`.claude/skills/front-ui/SKILL.md:16-17`).
-
-### 5. Contradições e fila
-
-**Nenhuma divergência impeditiva identificada.**
-
-A obrigação anterior de marcar a permissão do ícone está expressamente adiada pelo novo corte Ronald (`app/docs/CORTES.md:1310`, `x_1_aval.txt:2`).
-
-Pontos de precisão para a construção:
-
-- Desfazer após outra transferência concorrente. O aval exige reversão e dono único, mas não especifica qual ato prevalece nessa situação (`x_1_aval.txt:6-7`).
-- Praça inicial de um supervisor sem postos e desempate entre praças com a mesma quantidade (`x_1_aval.txt:6`).
-- A classificação de supervisor afastado ou em férias deve seguir a definição de ativo do cadastro, distinguindo-a do juiz de desligamento (`app/colaboradores/models.py:295-323`, `app/colaboradores/services/desligamento.py:27-49`).
-- O aviso padrão da casa aceita apenas mensagem e tipo. O botão Desfazer precisará morar no conteúdo próprio da tela (`app/templates/core/_dialogo.html:26-45`).
-
-## B. Mapa para o construtor
-
-### 6. Configurações
-
-| Peça | Local |
-|---|---|
-| View | `hub_configuracoes`, `app/core/views_config.py:31-36` |
-| Rota | `configuracoes/`, nome `core:hub_configuracoes`, `app/core/urls.py:42` |
-| Template | `app/templates/core/config/hub.html:1-19` |
-| Entrada | Entre Passe livre, linha 14, e Auditoria do sistema, linha 16, no mesmo template. A auditoria está condicionada ao perfil administrativo. |
-| Decorator | `@login_required`, `app/core/views_config.py:31` |
-| Permissão | `_requer_admin(request)` chama `tem_acao(request.user, 'gerir_usuarios')`, `app/core/views_config.py:12-13` |
-
-A mesma ação deve guardar página, busca, gaveta e gravações. Existe também `acao_required` sobre o juiz `tem_acao` (`app/colaboradores/mixins.py:322-348`).
-
-### 7. Gaveta e aviso
-
-- Assinatura **`window.abrirDrawer(titulo, url, larg, onload)`**. Busca HTML com credenciais da sessão, rejeita redirect e erro HTTP, injeta o partial, processa HTMX e chama `onload(corpo)` (`app/templates/core/_drawer_generico.html:12-38`).
-- O endpoint de conteúdo deve responder um fragmento HTML. Scripts injetados pelo `innerHTML` não têm execução garantida (`app/templates/core/_drawer_generico.html:40-44`).
-- Exemplo diretamente vizinho: a tela de postos abre a gaveta e faz operações de adicionar e retirar colaboradores por POST, com CSRF e reinjeção do HTML (`app/templates/colaboradores/postos.html:65-102`, `:129-138`). As duas views devolvem novamente `painel_posto` após a gravação (`app/colaboradores/views.py:741-793`).
-- A casa já dispõe de `showToast(msg, tipo)` e do evento HTMX `showToast` (`app/templates/core/_dialogo.html:26-45`, `:72-82`). Há também aviso renderizado com `hx-alert` e `role="status"` no painel do posto (`app/colaboradores/views.py:711-718`), adequado ao botão Desfazer dentro do partial.
-
-Componente genérico de toast que aceite uma ação Desfazer [nao verificado].
-
-### 8. Escritor
-
-**Porta prevista:** `app/colaboradores/services/estrutura.py`.
-
-O módulo concentra as gravações de Empresa, Praça, Posto e Setor. As views julgam permissão e validam, a porta escreve (`app/colaboradores/services/estrutura.py:1-45`).
-
-Referências para a construção:
-
-- Atualização transacional com `update_fields`, evitando devolver valores antigos de outros campos (`app/colaboradores/services/estrutura.py:66-87`).
-- Trava efetiva da linha do posto dentro de `transaction.atomic()` (`app/colaboradores/services/feriado_do_posto.py:325-326`).
-- Trilha com autor e fotografias de antes/depois por `core.observ.evento`. A assinatura admite `estrito=True`, que propaga falha da auditoria (`app/core/observ.py:94-108`).
-- Declaração de `PostoSupervisor` na família `cadastro` já existente (`app/core/portas.py:85`). Falta associar a entidade ao módulo escritor em `PORTAS['cadastro']` (`app/core/portas.py:451-468`).
-
-A lei exige literalmente «campo de estado tem 1 escritor canonico + tripwire» (`app/docs/LEIS.md:65`, L-007). Também exige cadastro com leitor (`app/docs/LEIS.md:64`, L-006).
-
-**Universo encontrado de referências ao modelo:**
-
-| Papel | Sítio |
-|---|---|
-| Leitor de acesso | `app/colaboradores/mixins.py:221-228` |
-| Leitor de agregação de furos | `app/escala/services/furos_diarios.py:139-153` |
-| Definição | `app/colaboradores/models.py:646-667` |
-| Classificação de escrita | `app/core/portas.py:85` |
-| Esquema histórico | `app/colaboradores/migrations/0007_colaborador_perfil_postosupervisor.py:20-26`, `0013_posto_revisar.py:19` |
-
-Na busca pelo modelo e seus nomes reversos, nenhum escritor de aplicação, comando, teste ou registro próprio no admin apareceu [nao verificado quanto a acessos dinâmicos sem esses nomes]. [nao verificado]
-
-**Atenção ao segundo leitor:** a agregação de furos por supervisor filtra apenas `PostoSupervisor.ativo`. Ela inclui o supervisor independentemente da situação do colaborador. Cadastrar os vínculos produzirá efeito nessa agregação (`app/escala/services/furos_diarios.py:139-153`). Uso efetivo desse eixo em produção [nao verificado].
-
-### 9. Contagens e situação
-
-- Pessoas ativas por posto: `Posto.colaboradores_ativos()`, com `filter(situacao='ativo').count()` (`app/colaboradores/models.py:279-280`). A lista de postos exibe essa contagem (`app/templates/colaboradores/partials/_postos_tabela.html:29`).
-- Postos por praça: a lista existente usa `p.postos.count` (`app/templates/colaboradores/pracas.html:31`). Nesta fatia, o universo deverá respeitar `Posto.ativo=True`, como a listagem de postos (`app/colaboradores/views.py:797-811`).
-- Colaborador ativo para o cadastro: `situacao='ativo'`, incluindo administrativos. A busca de pessoas para lotação já usa esse critério (`app/colaboradores/queries.py:4-9`, `app/colaboradores/views.py:730`).
-- Afastado, férias e desligado são situações distintas de ativo (`app/colaboradores/models.py:295-300`). Para a pergunta específica de desligamento existe `esta_desligado`, que julga somente o estado gravado `desligado` (`app/colaboradores/services/desligamento.py:27-49`).
-
-As contagens devem ser agregadas em lote sobre esses mesmos critérios, em cumprimento à escala e à L1 (`x_1_aval.txt:8`, `app/docs/LEIS-UI.md:12-21`).
-
-### 10. Testes e selos alcançados [nao verificado]
-
-**Moldes vizinhos:**
-
-| Prova | Referência |
-|---|---|
-| Concorrência real em duas conexões, com espera de trava | `app/colaboradores/tests/test_feriado_matriz_p3_trava.py:65-122` |
-| GET e POST barrados a usuário comum | `app/colaboradores/tests/test_gate_postos.py:24-31` |
-| Mesma ação de Configurações, sem permissão não entra nem grava | `app/core/tests/test_o223_porta_humana_da_aplicacao.py:180-188` |
-| Consulta em lote com custo independente da quantidade de pessoas | `app/colaboradores/tests/test_situacional_pergunta_em_lote.py:83-104` |
-| Gravação com trilha e desativação sem exclusão | `app/core/tests/test_o223_porta_humana_da_aplicacao.py:109-138`, `:168-178` |
-
-**Selos e censos relevantes:**
-
-| Selo | O que alcança |
-|---|---|
-| `app/colaboradores/tests/test_chokepoint_cadastro_gate.py:52-72` | Escrita fora da porta e entidade escrita sem porta declarada. |
-| `app/core/tests/test_censo_escritas.py:298-360` | Existência e reconhecimento do escritor na árvore. |
-| `app/core/tests/test_contract_trilha.py:57-65` | Escritor único de auditoria. |
-| `app/core/tests/test_rota_pede_sessao.py:255-339` | Rotas novas, sessão e cobertura das cascas. |
-| `app/core/tests/test_contract_portas.py:32-50` | Censo de portas humanas, guarda, trilha e smoke. |
-| `app/core/tests/test_contract_juiz_tela.py:24-56` | Autoridades e pendências declaradas das telas. |
-| `app/core/tests/test_contract_configuracao_nao_mente.py:93-107` | Campos editáveis das telas inscritas. |
-| `app/core/tests/test_selo_mapa_contrato.py:41-58` | Módulo inscrito como porta ou juiz sem contrato de bolha. |
-| `app/core/tests/test_selo_diagrama_do_codigo.py:44-60` | Regeneração de `ARQUITETURA.mmd` e `MAPA.md`. |
-| `app/core/tests/test_todo_template_compila.py:44` | Compilação de todo template da árvore. |
-| `app/core/tests/test_contract_template_bem_formado.py:162-207` | HTML válido, comentários e escape de valores. |
-| `app/core/tests/test_contract_l8_dialogo.py:80-155` | Diálogo nativo proibido, voz única da casa. |
-| `app/core/tests/test_selo_js_por_posicao.py:14-31` | JS que identifica elementos pela posição. |
-| `app/core/tests/test_selo_leitores_de_desligamento.py:183-218` | Leitura de desligamento fora do juiz. |
-| `app/core/tests/test_smoke_chromium.py:172-191` | Overlay e console nas duas cascas. |
-
-Detalhe do censo: `_guarda` procura `tem_acao` ou `acao_required` literalmente na fonte da view. Uma guarda chamada apenas por `_requer_admin` pode aparecer como simples login no censo, embora use a autorização correta em execução (`app/core/portas_da_tela.py:85-94`). A trilha procurada pelo censo está igualmente sujeita à sua detecção estática (`app/core/portas_da_tela.py:130-154`).
-
-**Duas cascas:** `base.html` e `base_app.html`, ambas com a gaveta e o diálogo comum. Há prova existente de inclusão dos componentes nas duas (`app/core/tests/test_selo_modal_nao_nasce_vazio.py:115-121`, `app/core/tests/test_gestao_campo.py:118-140`).
-
-### 11. Arquivos previstos
-
-Estimativa de construção sobre os pontos existentes, com nomes novos a definir pelo construtor.
-
-| Categoria | Arquivo |
-|---|---|
-| Produção — 5 existentes | `app/core/views_config.py`, `app/core/urls.py`, `app/core/portas.py`, `app/colaboradores/services/estrutura.py`, `app/templates/core/config/hub.html` |
-| Produção — 2 novos | Template da página e partial da gaveta, sob `app/templates/core/config/` |
-| Testes — 2 novos previstos | Um módulo de operações, atomicidade e concorrência. Um módulo de tela, autorização, consultas e gestos | [nao verificado]
-| Documentação derivada — 2 | `app/docs/MAPA.md`, `app/docs/ARQUITETURA.mmd` |
-
-**Total estimado: 11 arquivos**, sendo 7 de produção, 2 de teste e 2 derivados. A regeneração dos dois documentos decorre do selo de igualdade com o código (`app/core/tests/test_selo_diagrama_do_codigo.py:44-60`, `app/core/management/commands/gerar_diagrama.py:803-911`). A contagem do diff futuro é [nao verificado].
-
-**Sobreposição com obras em voo:**
-
-| Obra | Evidência disponível |
-|---|---|
-| FOLGA-TRABALHADA-RESOLVE | Escopo de resolução de folga nas portas de ponto e calendário (`app/docs/BACKLOG.md:1165`). Interseção exata de arquivos [nao verificado]. |
-| IA-LEITURAS-LENTAS | Interseção [nao verificado]. |
-| O121 | Possui alteração declarada no selo de performance do calendário (`app/core/tests/test_selo_performance.py:283-287`, `app/docs/BACKLOG.md:1415`). Interseção exata do diff [nao verificado]. |
-| O196 | Escopo de fotografia das tabelas afetadas pela relavratura (`app/docs/BACKLOG.md:1663`). Interseção exata de arquivos [nao verificado]. |
-
-O confronto final com os diffs das quatro obras em voo permanece pendente [nao verificado].
-
-**Conclusão:** aval liberado para a última vaga, com teto de duas voltas. A construção tem uma porta existente para receber o escritor e componentes suficientes para realizar a UI conforme o corte (`x_1_aval.txt:1-10`, `app/colaboradores/services/estrutura.py:1-10`, `app/templates/core/_drawer_generico.html:12-38`).
-
-Conferência estática. Suite, concorrência executada, deploy e cliques de produção [nao verificado]. [nao verificado]
-
-_6935 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6936 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
