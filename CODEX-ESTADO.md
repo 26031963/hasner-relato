@@ -1,7 +1,45 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **24/12/2026 01:26** · publicado em **24/12/2026 01:25** (UTC-3)
+> Ultima resposta processada: **24/12/2026 01:31** · publicado em **24/12/2026 01:31** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 24/12 01:31 · sessao f190674bed2f · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
+
+RESUMO: bloqueia 4 | fila 0 | proximo: encerrar P3 com o código guardado e manter P4 fechada | onde: app/core/juizes.py:2101
+
+**Quatro pares inscritos no limite têm caminho de produção.** A ocorrência em produção fica [nao verificado].
+
+- `tarefa_do_dia → aplicar_tolerancia`. Um dia de competência anterior, sem rota, cai no calendário. O resumo de abertos roda o motor **antes** de passar `somente_abertos=True` à leitura da folha. Com um par de batidas e marcos comerciais, o motor consulta a tolerância. O teste novo exige justamente que esse par fique no passivo. `app/chamados/services/tarefa_do_dia.py:773`, `app/colaboradores/services/calendario.py:330`, `app/ponto/services/espelho.py:396`, `app/ponto/services/fechamento.py:419`, `app/ponto/motor_calculo_v2.py:3741`, `app/ponto/motor_calculo_v2.py:2605`, `app/core/tests/test_piramide_dos_juizes.py:77`
+- `reconciliar_por_ausencia → motivo_do_veto` e `→ fio_vivo`. O callback fecha pelo `save`, cujo sinal chama o cartório sincronicamente. Ao rejulgar uma célula de dia passado com batidas, o cartório consulta o veto para montar a impressão. Se sobrou outro chamado vivo no mesmo dia, consulta também `fio_vivo`. O retorno antecipado de `transicionar_com_pauta` deixa esse caminho aberto. `app/chamados/services/silencio_ausencia.py:105`, `app/chamados/models.py:709`, `app/chamados/models.py:337`, `app/chamados/signals.py:233`, `app/ponto/services/cartorio.py:1580`, `app/ponto/services/cartorio.py:1643`, `app/ponto/services/cartorio.py:1657`
+- `ChamadoColaborador.abrir → competencia_entregue`. A reabertura dispara o mesmo sinal. Em dia passado, com turno encerrado e uma ponta sem par recém-detectada, o cartório chama a guarda com `exigir_trava=False` quando a ata anterior ainda não tinha a marca. Nesse ramo, mesmo em ordem inversa, a consulta a K6 prossegue. `app/chamados/models.py:1021`, `app/chamados/models.py:1547`, `app/chamados/signals.py:233`, `app/ponto/services/cartorio.py:1063`, `app/ponto/services/cartorio.py:1426`, `app/ponto/services/cartorio.py:1674`, `app/chamados/services/vigia_fio.py:860`
+
+**Os sete bloqueios anteriores, um por um**
+
+| Bloqueio | Veredito |
+|---|---|
+| x₄.1 — vínculo e virada na órfã | Resolvido. `fortes=True` corta os dois. `app/escala/services/regeneracao.py:138`, `app/chamados/juizes.py:131`, `app/core/juizes.py:2080` |
+| x₄.2 — virada e períodos em `abrir` | Resolvido. O reaponte ao irmão vivo consulta a virada quando os dias são consecutivos e a grade precisa responder. A reabertura efetiva relavra a pergunta de pausa ainda sem validação. Uma resposta vigente que cai no marco oposto deixa o plantio sem slot e leva à leitura dos períodos da ata. `app/chamados/models.py:1520`, `app/chamados/juizes.py:2432`, `app/chamados/juizes.py:2605`, `app/chamados/models.py:357`, `app/chamados/services/materializacao.py:763`, `app/chamados/juizes.py:822`, `app/chamados/juizes.py:1069` |
+| x₄.3 — Flip | Resolvido. O calendário entra com a simulação desligada. `app/colaboradores/services/calendario.py:365`, `app/colaboradores/services/calendario.py:1005` |
+| x₄.4 — F6, totais, tolerância e dia encerrado | **Parcial.** F6 fica atrás de `conferir_f6`. Totais e `dia_encerrado` ficam no recálculo que `_ler_folha` não executa nesse ramo. Entre os três que forcei — F6, dia encerrado e tolerância — a tolerância tem a rota pelo motor descrita acima. `app/ponto/services/fechamento.py:2092`, `app/relatorios/cartao_pela_celula.py:351`, `app/ponto/services/fechamento.py:506`, `app/ponto/services/espelho.py:396` |
+| x₄.5 — tranca da pergunta | Resolvido nos caminhos inscritos. A conversa usa `ignorar_tranca=True` e o reaponte da ausência usa o padrão `religar_celula=False`. `app/ponto/supra_juiz.py:758`, `app/chamados/models.py:2133`, `app/chamados/models.py:489`, `app/chamados/services/fio.py:1193` |
+| x₅.1 — auxiliares da reabertura e do status | Resolvido. A reabertura chega à competência e o lote de status chega aos períodos pela carga. `app/chamados/models.py:1145`, `app/ponto/status_dia.py:283`, `app/ponto/turnos.py:1645`, `app/core/tests/test_piramide_dos_juizes.py:102` |
+| x₅.2 — pré-validação de férias | Resolvido. O censo aponta `checar_fracionamento:330` para `AgendamentoFerias.clean` e preserva os quatro receptores ambíguos. `app/ferias/services.py:330`, `app/core/tests/test_piramide_dos_juizes.py:148`, `app/core/juizes.py:2157` |
+
+**Pares novos.** Confirmei oito declarados de `abrir`: competência do chamado e tranca da competência pela guarda de renascimento, premissa morta, dia sem trabalho, fatos do dia e turnos pela guarda do furo, pergunta respondida e pergunta viva pela migração. Os demais declarados ficam [nao verificado]. Dos sete novos no limite, três têm os caminhos acima. Nos outros quatro, o reaponte corta a tranca da pergunta, a lista vazia corta `periodo_trancado` e os dois caminhos inscritos para `pode_agir_chamado` param antes da permissão. `app/chamados/models.py:1145`, `app/chamados/models.py:1385`, `app/chamados/models.py:1413`, `app/chamados/services/feriado_reavaliar.py:34`, `app/chamados/services/fio.py:2743`, `app/chamados/services/fio.py:2765`, `app/core/juizes.py:2121`, `app/core/juizes.py:2135`, `app/core/juizes.py:2143`
+
+**Leitor e catraca.** O nome único liga, na cópia, `os.environ.get` a `_SchedDerivado.get` e `DiaPago.objects.filter` a `LinhasLidas.filter`. A exceção protege as propriedades auxiliares `efeito` e `exige_documento` contra os campos homônimos, mas só reconhece `@property`, deixando de fora `@cached_property`. Classes de teste nos diretórios excluídos ficam fora. Classes aninhadas contam para a ambiguidade, mas ficam fora do índice de classes resolvíveis. Em `Classe(...).metodo()`, a reexportação pode resolver a classe; método herdado ou ausente vira incerteza se houver autoridade candidata. Uma fábrica que resolve para função cai na regra do nome único. Os dois limites estão junto ao passivo, com destino ESMERIL-V2. `app/sse_server.py:14`, `app/config/crons.py:101`, `app/folha/porta_export.py:74`, `app/chamados/services/carga_pergunta_viva.py:20`, `app/ponto/models.py:586`, `app/ponto/models.py:729`, `app/ponto/models.py:855`, `app/ponto/management/commands/e6_oraculo.py:154`, `app/core/management/commands/gerar_diagrama.py:436`, `app/core/management/commands/gerar_diagrama.py:777`, `app/core/management/commands/gerar_diagrama.py:881`, `app/core/management/commands/gerar_diagrama.py:934`, `app/core/management/commands/gerar_diagrama.py:1184`, `app/core/juizes.py:2072`
+
+Reproduzi **217 pares, 200 declarações e 17 inscrições**, com saldo estático vazio. A catraca acusa falta de inscrição, inscrição morta e sobreposição com declaração. Retirar do grafo a aresta antiga da órfã acusou a inscrição morta. Uma leitura ausente do grafo e do registro pode passar em silêncio. `app/core/management/commands/gerar_diagrama.py:957`, `app/core/management/commands/gerar_diagrama.py:1026`, `app/core/management/commands/gerar_diagrama.py:1034`, `app/core/juizes.py:2075`
+
+**Escopo e provas.** O delta fornecido toca só registro, gerador e teste. Os três arquivos da cópia batem com os blobs do anexo. O diagrama bateu e a lista de selos por família deu a mesma saída. Mapa, diagrama e selos de host seguem pelas entradas anteriores. A regeneração integral do mapa fica [nao verificado]. Rodei 32 testes estáticos com substituto para `BaseCommand`; todos passaram. O placar fornecido registra o RED, `FAIL` de M1 a M6 nos selos esperados e 21.704 testes sem vermelhos. As alterações exatas dos seis mutantes ficam [nao verificado]. O verde cobre a contabilidade do censo e deixa passar os quatro caminhos acima. `x_1_delta.patch:1`, `app/core/management/commands/gerar_diagrama.py:1286`, `app/core/management/commands/gerar_diagrama.py:1485`, `bin/gerar_mapa_juizes.py:15`, `bin/censo_registro.py:35`, `app/core/tests/test_piramide_dos_juizes.py:51`, `x_3_provas.txt:3`, `x_3_provas.txt:10`
+
+## 24/12 01:30 · sessao 6402a5e3651d · IA-LEITURAS-LENTAS · construtor · origem=Code
+
+Os três arquivos antigos voltaram byte a byte a `f93cf25ca`. Os 11 testes movidos mantiveram todas as asserções, e os dois módulos novos congelam o relógio antes de criar as fixtures herdadas. [r.md:3](/tmp/tmp.uEpML4pB1J/r.md:3)
+
+A sintaxe e o `git diff --check` passaram. `find app -name __pycache__` saiu vazio. Suíte Django, RED e M1–M8 ficam para as pistas [nao verificado]. [r.md:47](/tmp/tmp.uEpML4pB1J/r.md:47) [nao verificado]
+
+O patch M8 acrescenta um `timezone.now()` solto a um teste antigo de chamados e troca a entrada desse arquivo na lista por um caminho inexistente. O selo deve acusar os dois caminhos. O patch passou em `git apply --check`. [r.md:27](/tmp/tmp.uEpML4pB1J/r.md:27) [nao verificado]
 
 ## 24/12 01:26 · sessao 2b09ce934c66 · PILHA-DA-BATIDA-RECALCULO-INLINE · leitura · origem=Code
 
@@ -1922,423 +1960,4 @@ RESUMO: achado | bloqueia 0 | fila 1 | proximo: pousar a fatia 2/2 | onde: bin/t
 
 **Fila 1.** Registrar no BACKLOG o nome `comp10` nos instrumentos que já recebem mês e ano. O selo pedido está coberto, sem bloqueio pelo PRINCÍPIO. `app/docs/BACKLOG.md:1780`, `bin/snapshot_o263_comp10.py:157–171`, `bin/restore_o263_comp10.py:186–202`, `CLAUDE.md:166–174`.
 
-## 24/12 00:27 · sessao 4d03116a37a8 · V3-BATERIA-DE-CASOS-PELA-REGRA · leitura · origem=Code
-
-RESUMO: achado | escala do contrato assinado [nao verificado] | proximo: conferir e rodar a sonda | onde: app/escala/models.py:1007
-
-```python
-import sys
-
-
-def sonda_lote_2():
-    import json
-    from collections import defaultdict
-    from datetime import date, datetime, time, timedelta
-    from decimal import Decimal
-    from pathlib import PurePath
-    from traceback import extract_tb
-
-    from django.db import connection, transaction
-    from django.db.models import Q
-    from django.db.models.functions import Length
-    from django.utils import timezone
-    from django_tenants.utils import schema_context
-
-    from colaboradores.models import Colaborador
-    from core.models import LogAuditoria, ParametroSistema
-    from core.regua_cct import REGUA_LEGAL, _aplicacao_vigente
-    from escala.alimentacao import celulas_do_periodo, vinculo_do_dia
-    from escala.models import EscalaColaborador, TipoEscala
-    from escala.utils import minutos_previstos_do_dia
-    from ponto.janelas import corte_da_empresa, janela_atual
-    from ponto.juiz_batida import periodos_do_dia
-    from ponto.models import Ausencia, Batida, DecisaoHE, DiaPago, FechamentoMensal, Justificativa
-    from ponto.motor_calculo_v2 import (
-        TOLERANCIA_CONFORMIDADE_DIA, TOLERANCIA_CONFORMIDADE_MIN,
-        TOLERANCIA_HE_MIN_DIA, TOLERANCIA_INTRA_MIN,
-    )
-    from ponto.services.dia_pago import CAMPOS
-    from ponto.services.he_pendente_lavrado import ler as ler_he_lavrada
-    from ponto.turnos import (
-        dia_das_batidas, dias_da_ausencia, dias_das_batidas_identificadas,
-        marcacoes_cruas_por_dia,
-    )
-
-    casos = (
-        (1023, "2026-11-06", "2026-11-06"),
-        (879, "2026-10-16", "2026-10-18"),
-        (211, "2026-09-03", "2026-09-04"),
-        (789, "2026-10-11", "2026-10-11"),
-        (428, "2026-09-25", "2026-09-25"),
-        (507, "2026-10-02", "2026-10-02"),
-    )
-    um_dia = timedelta(days=1)
-    tolerancias_cct = "tolerancia_marcacao_min tolerancia_dia_min"
-    tolerancias_v2 = {
-        "conformidade_por_ponta_min": TOLERANCIA_CONFORMIDADE_MIN,
-        "conformidade_por_dia_min": TOLERANCIA_CONFORMIDADE_DIA,
-        "he_por_dia_min": TOLERANCIA_HE_MIN_DIA,
-        "intra_min": TOLERANCIA_INTRA_MIN,
-    }
-
-    def campos(obj, nomes):
-        if obj is None:
-            return None
-        if isinstance(obj, dict):
-            return {k: obj[k] for k in nomes.split() if k in obj}
-        return {k: getattr(obj, k) for k in nomes.split()}
-
-    def tamanho(valor):
-        return len(valor) if isinstance(valor, str) else None
-
-    def serializar(valor):
-        if isinstance(valor, datetime):
-            if timezone.is_aware(valor):
-                valor = timezone.localtime(valor)
-            return valor.isoformat(sep=" ", timespec="microseconds")
-        if isinstance(valor, time):
-            return valor.isoformat(timespec="microseconds")
-        if isinstance(valor, date):
-            return valor.isoformat()
-        if isinstance(valor, Decimal):
-            return str(valor)
-        raise TypeError("Tipo nao previsto na saida da sonda")
-
-    def erro_seguro(rotulo, exc):
-        quadro = extract_tb(exc.__traceback__)[-1]
-        causa = exc.__cause__
-        sqlstate = getattr(causa, "sqlstate", None) or getattr(causa, "pgcode", None)
-        print(
-            f"ERRO {rotulo} {type(exc).__name__} "
-            f"em {PurePath(quadro.filename).name}:{quadro.lineno} "
-            f"sqlstate={sqlstate or '-'} mensagem_tamanho={len(str(exc))}"
-        )
-
-    def foto_auditoria(valor):
-        if not isinstance(valor, dict):
-            return None
-        foto = campos(
-            valor, "estado origem minutos revogada_em minutos_na_revogacao "
-            "tipo status data data_fim hora_ini hora_fim veredito via status_dia"
-        )
-        foto.update({
-            f"{k}_tamanho": tamanho(valor[k])
-            for k in ("motivo", "revogada_motivo") if k in valor
-        })
-        return foto
-
-    def trilha(modelo, ids):
-        por_objeto = defaultdict(list)
-        linhas = (LogAuditoria.objects.filter(modelo=modelo, objeto_id__in=ids)
-                  .annotate(descricao_tamanho=Length("descricao"))
-                  .order_by("criado_em", "pk")
-                  .values("pk", "objeto_id", "acao", "criado_em", "descricao_tamanho",
-                          "valor_antes", "valor_depois"))
-        for linha in linhas:
-            antes = linha.pop("valor_antes")
-            depois = linha.pop("valor_depois")
-            por_objeto[linha["objeto_id"]].append({
-                **linha, "antes": foto_auditoria(antes), "depois": foto_auditoria(depois)
-            })
-        return por_objeto
-
-    def foto_celula(celula, tipo):
-        if celula is None:
-            return None
-        dna = celula.dna
-        ata = celula.ata
-        resultado = campos(
-            celula, "pk trabalha origem escala_geradora_id ausencia_id julgada_em "
-            "status_dia veredito veredito_via veredito_em tem_entrada tem_saida insumos_em"
-        )
-        resultado["veredito_admin"] = celula.veredito if celula.veredito_via == "admin" else None
-        resultado["status_rotulo_tamanho"] = tamanho(celula.status_rotulo)
-        resultado["dna"] = None
-        if isinstance(dna, dict):
-            resultado["dna"] = {
-                **campos(dna, "dna_versao vinculo_id tipo_escala_id tipo_ciclo minutos_jornada intervalo_livre"),
-                "marcos": campos(dna.get("marcos"), "hi hf hii hfi hii2 hfi2"),
-                "extra_declarada": campos(dna.get("extra_declarada"), "antes depois"),
-                "lampadas": [
-                    campos(luz, "chave tipo hora instante") for luz in dna.get("lampadas") or ()
-                ],
-            }
-        resultado["ata"] = None
-        if isinstance(ata, dict):
-            periodos = periodos_do_dia(celula, tipo)
-            resultado["ata"] = {
-                **campos(ata, "tipo_dia minutos_previstos minutos_realizados sem_ancora "
-                         "n_orfas n_missing n_celulas orfas cobertura_parcial periodo_parcial ausencia_efeito"),
-                "lampadas": [
-                    campos(luz, "tipo hora acesa luz tipo_real isencao dispensada")
-                    for luz in ata.get("lampadas") or ()
-                ],
-                "razoes_orfas": [
-                    campos(sobra, "hora instante batida_id razao escala_nao_descreve")
-                    for sobra in ata.get("razoes_orfas") or ()
-                ],
-                "batida_sem_par": campos(ata.get("batida_sem_par"), "marco tipo motivo"),
-                "periodos": {
-                    **campos(periodos, "entrada saida em_aberto desalinhado nao_sei pausas_posicionais"),
-                    "intervalo": campos(periodos["intervalo"], "inicio fim pausas minutos fonte "
-                                       "cadastrado_min cadastrado_fonte indenizavel"),
-                    "papeis": [
-                        campos(papel, "chave tipo tipo_real instante_marco instante_luz "
-                               "borda_externa tipo_divergente acesa")
-                        for papel in periodos["papeis"]
-                    ],
-                    "porque_tamanho": tamanho(periodos.get("porque")),
-                    "perguntas_tamanhos": [tamanho(p) for p in periodos["perguntas"]],
-                },
-            }
-        return resultado
-
-    def foto_escala(colab, dia, ec, celula, celulas, vinculos):
-        if ec is None:
-            return None
-        tipo = ec.tipo_escala
-        pausas = ec.pausas_do_dia(dia, celulas=celulas)
-        dna = celula.dna if celula is not None and isinstance(celula.dna, dict) else {}
-        tipo_gravado = dna.get("tipo_escala_id")
-        return {
-            **campos(ec, "pk data_inicio data_fim ativa data_ancora_colaborador "
-                     "origem_ancora trabalha_em_feriado"),
-            "tipo": campos(tipo, "pk tipo_ciclo tipo_base minutos_jornada data_ancora noturno "
-                           "intervalo_modo intervalo_duracao_min intervalo_indenizavel permite_hora_extra "
-                           "he_extra_antes_min he_extra_depois_min"),
-            "marcos_cadastro_do_dia": tipo.marcos_do_dia(dia),
-            "pausas_cadastro_do_dia": tipo.pausas_do_dia(dia),
-            "pausas_declaradas_do_dia": pausas,
-            "pausa_fixa_candidata_a_pre_assinalacao": (
-                bool(pausas) and tipo.intervalo_modo == TipoEscala.INTERVALO_FIXO
-                and not tipo.intervalo_indenizavel
-            ),
-            "extra_declarada_antes_depois_min": ec.extra_declarada_do_dia(dia, celulas=celulas),
-            "previsto_da_jornada_min": minutos_previstos_do_dia(
-                colab, dia, celulas=celulas, escalas=vinculos
-            ),
-            "tipo_do_dna_igual_ao_do_vinculo_vigente": (
-                tipo_gravado == tipo.pk if tipo_gravado is not None else None
-            ),
-            "escala_do_contrato_assinado": "[nao verificado]",
-        }
-
-    def foto_cct(empresa, ec, dia, regua_ativa):
-        regime = (empresa.regime_trabalhista or "").strip()
-        sindicato, origem = None, "piso_legal"
-        if regime == "cct":
-            praca = ec.posto.praca if ec is not None else None
-            sindicato, origem = _aplicacao_vigente(empresa, praca, dia)
-        return {
-            "data_consultada": dia,
-            "origem_da_selecao": origem,
-            "convencao_cadastrada": campos(sindicato, "pk cct_vigencia_inicio cct_vigencia_fim"),
-            "convencao_pk_com_chave_atual_no_dia": (
-                sindicato.pk if regua_ativa and sindicato is not None else None
-            ),
-            "tolerancias_cct_ou_piso": campos(
-                sindicato if sindicato is not None else REGUA_LEGAL, tolerancias_cct
-            ),
-        }
-
-    def colher(cid, inicio_nominal, fim_nominal, regua_ativa):
-        ini, fim = inicio_nominal - um_dia, fim_nominal + um_dia
-        dias = [ini + timedelta(days=i) for i in range((fim - ini).days + 1)]
-        colab = Colaborador.objects.select_related("empresa").get(pk=cid)
-        empresa = colab.empresa
-        celulas = celulas_do_periodo([cid], ini, fim)
-        vinculos = list(EscalaColaborador.objects.filter(colaborador_id=cid)
-                        .select_related("tipo_escala", "posto__praca", "posto__municipio")
-                        .order_by("-ativa", "-data_inicio"))
-
-        justificativas = defaultdict(list)
-        ancoras = set()
-        for j in (Justificativa.objects.filter(colaborador_id=cid, data_turno__range=(ini, fim))
-                  .annotate(descricao_tamanho=Length("descricao"),
-                            motivo_rejeicao_tamanho=Length("motivo_rejeicao"))
-                  .order_by("data_turno", "criado_em", "pk")):
-            justificativas[j.data_turno].append(campos(
-                j, "pk tipo status data_turno batida_entrada_id batida_gerada_id chamado_origem_id "
-                "saida_informada aprovada_em criado_em atualizado_em "
-                "descricao_tamanho motivo_rejeicao_tamanho"
-            ))
-            ancoras.update(pk for pk in (j.batida_entrada_id, j.batida_gerada_id) if pk is not None)
-
-        dias_juiz = dia_das_batidas(cid, ini, fim)
-        dias_exibicao = {
-            b.pk: dia for dia, marcas in marcacoes_cruas_por_dia(cid, ini, fim).items() for b in marcas
-        }
-        limite_ini = timezone.make_aware(datetime.combine(ini, time.min))
-        limite_fim = timezone.make_aware(datetime.combine(fim + um_dia, time.min))
-        ids_de_borda = {pk for pk, dia in dias_juiz.items() if ini <= dia <= fim}
-        batidas = list(Batida.objects.filter(colaborador_id=cid).filter(
-            Q(timestamp__gte=limite_ini, timestamp__lt=limite_fim)
-            | Q(pk__in=ids_de_borda | dias_exibicao.keys() | ancoras)
-        ).annotate(justificativa_tamanho=Length("justificativa")).order_by("timestamp", "pk"))
-        extras = [b for b in batidas if b.pk not in dias_juiz and b.retratada_em is None]
-        if extras:
-            dias_juiz.update(dias_das_batidas_identificadas(extras))
-
-        universo_he = DecisaoHE.objects.filter(colaborador_id=cid, data__range=(ini, fim))
-        vigentes = set(DecisaoHE.objects.vigentes().filter(
-            colaborador_id=cid, data__range=(ini, fim)
-        ).values_list("pk", flat=True))
-        logs_he = trilha("DecisaoHE", universo_he.values_list("pk", flat=True))
-        decisoes = defaultdict(list)
-        for h in (universo_he.annotate(motivo_tamanho=Length("motivo"),
-                                        revogada_motivo_tamanho=Length("revogada_motivo"))
-                  .order_by("data", "pk")):
-            decisoes[h.data].append({
-                **campos(h, "pk estado origem minutos_na_decisao decidida_em atualizada_em "
-                         "revogada_em minutos_na_revogacao motivo_tamanho revogada_motivo_tamanho"),
-                "dia_alcance": h.data, "vigente": h.pk in vigentes,
-                "historico": logs_he[h.pk],
-            })
-
-        ausencias = defaultdict(list)
-        linhas_aus = (Ausencia.objects.filter(colaborador_id=cid, data__lte=fim)
-                      .filter(Q(data__gte=ini) | Q(data_fim__gte=ini) |
-                              Q(data_fim__isnull=True, tipo__in=Ausencia.TIPOS_EM_ABERTO))
-                      .annotate(descricao_tamanho=Length("descricao")).order_by("data", "pk"))
-        logs_aus = trilha("Ausencia", linhas_aus.values_list("pk", flat=True))
-        for a in linhas_aus:
-            foto = {
-                **campos(a, "pk tipo status data data_fim minutos dias_corridos hora_ini hora_fim "
-                         "hora_extra_100 chamado_origem_id criado_em atualizado_em aprovada_em descricao_tamanho"),
-                "historico": logs_aus[a.pk],
-            }
-            for dia in dias_da_ausencia(a.tipo, a.data, a.data_fim, ini, fim):
-                ausencias[dia].append(foto)
-
-        janelas = {dia: janela_atual(dia, empresa) for dia in dias}
-        competencias = {(final.year, final.month) for _, final in janelas.values()}
-        pagos = defaultdict(list)
-        for p in (DiaPago.objects.filter(colaborador_id=cid, data__range=(ini, fim))
-                  .annotate(evento_origem_tamanho=Length("evento_origem"))
-                  .order_by("data", "ano", "mes", "versao", "pk")):
-            competencias.add((p.ano, p.mes))
-            pagos[p.data].append({
-                **campos(p, "pk data ano mes tipo versao versao_motor versao_dna "
-                         "evento_origem_tamanho furo_apurado lavrado_em"),
-                "rubricas": campos(p, " ".join(CAMPOS)),
-                "detalhe_numerico": campos(p.detalhe, "falta_min credito_parcial_min "
-                                           "o85_dia_sem_vinculo_min folga_feriado_min folga_sem_escala_min"),
-            })
-
-        mensais = [
-            {
-                "ano": ano, "mes": mes,
-                "linhas": list(FechamentoMensal.objects.filter(colaborador_id=cid, ano=ano, mes=mes)
-                               .order_by("pk").values(
-                                   "pk", "status", *CAMPOS, "horas_extras", "dias_previstos",
-                                   "dias_incertos", "turnos_abertos", "inconsistencias",
-                                   "semanas_dsr_ok", "semanas_dsr_perdido", "previsto_em", "derivado_em"
-                               )),
-            }
-            for ano, mes in sorted(competencias)
-        ]
-        retrato_por_dia = {}
-        for inicio_comp, fim_comp in sorted(set(janelas.values())):
-            retrato, carimbo = ler_he_lavrada(empresa, fim_comp.month, fim_comp.year)
-            registros = {
-                date.fromisoformat(r["data"]): r
-                for pessoa in (retrato or {}).get("colabs", [])
-                if pessoa["colab"] == cid for r in pessoa["dias"]
-            }
-            for dia in dias:
-                if inicio_comp <= dia <= fim_comp:
-                    r = registros.get(dia)
-                    retrato_por_dia[dia] = {
-                        "calculado_em": carimbo,
-                        "linha": {
-                            **campos(r, "estado minutos"),
-                            "pontas": [
-                                campos(p, "hora marco minutos sentido") for p in r.get("pontas", [])
-                            ],
-                        } if r is not None else None,
-                    }
-
-        fotos_diarias = []
-        for dia in dias:
-            celula = celulas.get((cid, dia))
-            ec = vinculo_do_dia(cid, dia, vinculos, celulas=celulas)
-            tipo = ec.tipo_escala if ec is not None else None
-            inicio_comp, fim_comp = janelas[dia]
-            fotos_diarias.append({
-                "dia": dia, "alvo": inicio_nominal <= dia <= fim_nominal,
-                "competencia_atual": f"{fim_comp.year:04d}-{fim_comp.month:02d}",
-                "janela_competencia": [inicio_comp, fim_comp],
-                "janela_he_em_vigencia_no_dia": bool(
-                    empresa.janela_he_ativa and empresa.janela_he_desde and dia >= empresa.janela_he_desde
-                ),
-                "celula": foto_celula(celula, tipo),
-                "vinculo": foto_escala(colab, dia, ec, celula, celulas, vinculos),
-                "convencao": foto_cct(empresa, ec, dia, regua_ativa),
-                "he_decisoes": decisoes[dia], "he_retrato_gravado": retrato_por_dia[dia],
-                "ausencias": ausencias[dia], "justificativas": justificativas[dia],
-                "dias_pagos": pagos[dia],
-            })
-
-        return {
-            "pessoa": f"col{cid}", "alvo": [inicio_nominal, fim_nominal], "recorte": [ini, fim],
-            "empresa": {
-                **campos(empresa, "dia_inicio_competencia regime_trabalhista janela_he_ativa "
-                         "janela_he_desde janela_he_piso_min janela_he_teto_min janela_he_saida_ativa "
-                         "janela_he_saida_teto_min limite_decisao_he_min he_pendente_trava_export"),
-                "corte_efetivo": corte_da_empresa(empresa),
-                "regua_cct_ativa": regua_ativa,
-                "tolerancias_v2_min": tolerancias_v2,
-            },
-            "batidas": [{
-                **campos(b, "pk timestamp tipo origem retratada_em aprovada aprovada_em is_intervalo "
-                         "escala_id justificativa_tamanho"),
-                "retratada": b.retratada_em is not None,
-                "dia_apuracao": dias_juiz.get(b.pk),
-                "dia_exibicao_no_recorte": dias_exibicao.get(b.pk),
-            } for b in batidas],
-            "dias": fotos_diarias, "fechamentos_mensais": mensais,
-        }
-
-    tentados = erros = 0
-    try:
-        if connection.vendor != "postgresql" or connection.in_atomic_block or not connection.get_autocommit():
-            print("ERRO abertura requer PostgreSQL e shell fora de transacao")
-            erros += 1
-            return
-        with schema_context("juliani"), timezone.override(timezone.get_default_timezone()):
-            with transaction.atomic(durable=True):
-                with connection.cursor() as cursor:
-                    cursor.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
-                    cursor.execute("SELECT current_database(), current_schema()")
-                    if cursor.fetchone() != ("sombra", "juliani"):
-                        print("ERRO abertura requer banco sombra e schema juliani")
-                        erros += 1
-                        return
-
-                chave = ParametroSistema.objects.filter(chave="regua_cct_ativa", empresa__isnull=True).first()
-                regua_ativa = bool(chave and (chave.valor or "").strip() == "1")
-                for cid, inicio, fim in casos:
-                    tentados += 1
-                    try:
-                        with transaction.atomic():
-                            foto = colher(cid, date.fromisoformat(inicio), date.fromisoformat(fim),
-
-[truncado em 20000 de 24821 caracteres]
-
-## 24/12 00:25 · sessao d13cfa03c6d4 · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
-
-RESUMO: verde | proximo: registrar o Laço e o aval, conferir a base e fechar o pedido antes do construtor | onde: CLAUDE.md:219 [nao verificado]
-
-**1. Teto e saída.** O Laço apontou “falta teto escrito para a P3”. Ronald respondeu “uma ultima volta, teto escrito de 1” e “Vermelho ou bloqueio = encerra, codigo guardado, e a P4 nao abre”. Isso cabe na regra de apetite. O rito ainda pede registrar a decisão do Laço antes de abrir construtor. A P4 segue condicionada ao pouso da P3 e à medida por camada. `anexo:x_2_laco_jp9.md:1` `anexo:x_2_laco_jp9.md:20` `anexo:x_1_aval.txt:1` `CLAUDE.md:219` `CLAUDE.md:277` `anexo:x_4_contrato.txt:11` [nao verificado]
-
-**2. Itens (1) e (2).** O V3 diz “PROIBIDO: mudar [...] os selos da P3”. O aval posterior autoriza o ajuste estritamente necessário para cumprir as duas ordens juntas: corrigir as declarações e os dois pontos do diagrama e inscrever o ponto cego como “limite conhecido, com destino ESMERIL-V2”. O P-2 preserva a cobrança sobre os demais pares e exige que o selo acuse inscrição obsoleta ou duplicada. A frase “Par novo que essa ligacao revelar”, no P-3, fica em fila de redação: vale para os caminhos autorizados de reabertura e status. Os quatro achados do selo do corte ficam em saldo. `anexo:x_4_contrato.txt:12` `anexo:x_1_aval.txt:1` `anexo:x_3_pedido.txt:3` `anexo:x_3_pedido.txt:11` `anexo:x_3_pedido.txt:15` `app/docs/LEIS.md:62`
-
-**3. Rito.** Continuam devidos o RED evidenciado na base, os seis mutantes executados na certificação final, o verificador Codex da volta com triagem da sessão, a suíte inteira, a bateria de host e a leitura final independente. A inteira verde precede a leitura final. O `PRONTO` de x₃ só pede `git apply --check` para os mutantes: falta explicitar o resultado de cada execução e o teste que a matou. Também faltam no pedido a etapa de pré-verificação e os recortes de código exigidos no anexo do construtor. São passos da esteira antes de declarar pronto ou pousar, conforme o caso. `CLAUDE.md:22` `anexo:x_3_pedido.txt:23` `anexo:x_3_pedido.txt:36` `app/docs/CORTES.md:812` `app/docs/CORTES.md:925` `app/docs/CORTES.md:1113` `.claude/skills/cura-e-selos/SKILL.md:38` `.claude/skills/cura-e-selos/SKILL.md:50` `.claude/skills/suite-e-pistas/SKILL.md:22`
-
-**4. Item (5).** Sim. REGISTRO-LIMPO e o acerto do selo da PISTA-PESO cumprem o aval em pousos próprios, com inteira, bateria de host e leitura final da árvore de cada pouso, além da prova específica de cada entrega. Se o merge tocar `bin/`, vale o recibo `APROVA-DIFF` da própria obra. A certificação efetiva de ambas fica [nao verificado]. `anexo:x_1_aval.txt:1` `anexo:x_2_laco_jp9.md:18` `.claude/skills/raias-e-pouso/SKILL.md:41` `.claude/skills/codex-e-agentes/SKILL.md:28`
-
-**5. Referências e os 11 pares.** Na cópia, `abrir` chama `_renascer_por_premissa_viva`, que passa por `_dia_em_competencia_trancada` antes de chegar a `competencia_do_chamado`. O status delega ao lote, e `checar_fracionamento` chama `AgendamentoFerias(...).clean()`. Essas referências conferem. `app/chamados/models.py:1021` `app/chamados/models.py:1111` `app/chamados/models.py:1145` `app/ponto/status_dia.py:219` `app/ferias/services.py:330`
-
-Na cópia, `gerar_diagrama.py:914` é comentário de saída. A leitura AST está em `:555`. As coordenadas do passivo, das composições e dos selos de x₃ na base `ad0b2387…` ficam [nao verificado]. O pedido exige a tabela que tornará os 11 pares auditáveis, mas ainda remete aos grupos do Laço. Antes do despacho, a fila é conferir na base os dois símbolos, o chamador e o argumento ou ramo de cada par, corrigir P-3/P-4 para apontar aos bloqueios de x₂ e P-5 para apontar ao saldo de x₂, e alinhar o RED do status e o R-1 à checagem prevista no P-1. A contagem de 180, a prova individual das 11 remoções e o impacto em produção ficam [nao verificado]. `app/core/management/commands/gerar_diagrama.py:555` `app/core/management/commands/gerar_diagrama.py:914` `anexo:x_2_laco_jp9.md:11` `anexo:x_2_laco_jp9.md:16` `anexo:x_3_pedido.txt:4` `anexo:x_3_pedido.txt:11` `anexo:x_3_pedido.txt:19` `anexo:x_3_pedido.txt:37`
-
-_6954 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6956 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
