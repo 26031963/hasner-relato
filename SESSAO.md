@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 24/12/2026 07:07:23.** Transcript: `c5966133-35cc-4e10-8319-fba0d45915df.jsonl` (12.0 MB). Acoes na janela: **378**.
+**Medido em 24/12/2026 07:13:10.** Transcript: `c5966133-35cc-4e10-8319-fba0d45915df.jsonl` (12.0 MB). Acoes na janela: **380**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 07:09:56 | Bash | Espera única em segundo plano: acorda no próximo resultado | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
+| 07:09:54 | Bash |  | `cd /home/ronald/saas-hasner; date; grep -v "Permission denied" /tmp/claude-1001/-home-ronald-saas-hasner/65220b0e-bc59-455a-9d68-5fbce4cfbe77/tasks/bxl0bbg5q.output; timeout 60 python3 bin/rc_sem_colher.py; echo "juiz rc=$?"; sed -n 2p app/docs/RELATO.md \| cut -c1-90; T=logs/DIA-DA-BATIDA-JUIZ-UNICO/tabela_par_com_dia; for k in causa14 item5; do echo "== $k rc=$(cat $T/$k/r.rc 2>/dev/null) \| $(h ...` |
 | 07:04:49 | Bash | Espera única em segundo plano: acorda no próximo resultado | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 07:04:47 | Bash |  | `cd /home/ronald/saas-hasner; date; grep -v "Permission denied" /tmp/claude-1001/-home-ronald-saas-hasner/65220b0e-bc59-455a-9d68-5fbce4cfbe77/tasks/bbjbt4tvb.output; timeout 60 python3 bin/rc_sem_colher.py; echo "juiz rc=$?"; uptime \| grep -o 'load.*'; sed -n 2p app/docs/RELATO.md \| cut -c1-90; T=logs/DIA-DA-BATIDA-JUIZ-UNICO/tabela_par_com_dia; for k in causa14 item5; do echo "$k rc=$(cat $T/$k ...` |
 | 07:02:13 | Bash | Atualiza o aviso do topo e confere o que chegou | `cd /home/ronald/saas-hasner; python3 - <<'EOF' import os p='/home/ronald/saas-hasner/app/docs/RELATO.md'; t=open(p,encoding='utf-8').read(); L=t.split('\n'); assert L[0].startswith('AVISO: CLEAR devido desde') L[0]='AVISO: CLEAR devido desde 07:01'; q=p+'.tmp_av'; open(q,'w',encoding='utf-8').write('\n'.join(L)); os.replace(q,p) EOF head -1 app/docs/RELATO.md; T=logs/DIA-DA-BATIDA-JUIZ-UNICO/tabel ...` |
