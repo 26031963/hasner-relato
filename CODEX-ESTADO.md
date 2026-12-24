@@ -1,7 +1,157 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **24/12/2026 00:47** · publicado em **24/12/2026 00:47** (UTC-3)
+> Ultima resposta processada: **24/12/2026 00:53** · publicado em **24/12/2026 00:53** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 24/12 00:53 · sessao d93381eed872 · GESTAO-DE-CAMPO · construtor · origem=Code
+
+RESUMO: achado | proximo: Code roda RED, mutantes e suite nas pistas, com verificacao final do opus | onde: app/colaboradores/services/estrutura.py:205
+
+## Diff
+
+- Atribuir trava o colaborador pela porta canônica e depois os postos em ordem de PK, com `FOR NO KEY UPDATE`. A situação do colaborador é lida depois da trava, por consulta simples. A precedência das recusas segue a mesma: posto inativo, colaborador inativo, posto que já ganhou supervisor. A trava do colaborador é exclusiva de atribuir. `app/colaboradores/services/estrutura.py:205`, `app/colaboradores/services/estrutura.py:212`, `app/colaboradores/services/estrutura.py:220`, `app/chamados/models.py:3239`.
+- A busca da gaveta usa `qs_colaborador` para nome sem acento e em qualquer ordem, matrícula ou CPF. Filtra ativos, ordena por nome e PK e lê até 31 pessoas para exibir até 30. A contagem de consultas em execução fica [nao verificado]. `app/core/busca.py:116`, `app/core/views_supervisao_campo.py:144`, `app/core/views_supervisao_campo.py:147`.
+- O teste do hub confere os três botões vizinhos do cartão. O teste do quadro junta os espaços antes de procurar `1 pessoa ativa`. `app/core/tests/test_supervisao_campo.py:63`, `app/core/tests/test_supervisao_campo.py:230`.
+
+## RED por teste [nao verificado]
+
+| Caso | Motivo do RED na base |
+| --- | --- |
+| `test_zero_trava_fora_de_trava_na_ordem` | O anexo registra a trava direta do colaborador em `_executar_supervisao`. `app/chamados/tests/test_e1_v7_catracas.py:387`. |
+| `test_atribuir_trava_colaborador_antes_dos_postos_e_rele_situacao` | A primeira trava esperada é a do colaborador. Na base, a primeira é a do posto. O caso captura o SQL do ato e usa a guarda de suporte a `FOR NO KEY UPDATE`. Execução [nao verificado]. `app/colaboradores/tests/test_porta_posto_supervisor.py:73`. |
+| `test_entrada_entre_passe_livre_e_auditoria_e_duas_cascas` | O anexo registra que a comparação encontrava Auditoria no menu lateral, antes do cartão. `app/core/tests/test_supervisao_campo.py:63`, `app/templates/base.html:210`, `app/templates/core/config/hub.html:14`. |
+| `test_quadro_e_gaveta_tem_consultas_fixas_e_pessoas_ativas` | O anexo registra a falha da comparação literal. O HTML quebra a linha entre o número e o rótulo. `app/core/tests/test_supervisao_campo.py:216`, `app/templates/core/config/supervisao_campo.html:51`. |
+| `test_MORDE_o_numero_de_buscas_a_mao_nao_cresce` | O anexo registra `0 -> 1` por causa de `nome__icontains` na view. A lista de referência do censo segue como na base. `app/core/tests/test_contract_busca.py:34`, `app/core/tests/test_contract_busca.py:66`, `app/core/views_supervisao_campo.py:144`. |
+| `test_busca_da_gaveta_acha_nome_sem_acento_e_fora_de_ordem_so_ativo` | A busca literal por `simoes lucia` não encontra `Lúcia Simões`. O caso exige que o único botão leve à pessoa ativa entre as duas homônimas. Execução [nao verificado]. `app/core/tests/test_supervisao_campo.py:121`. |
+
+O AST dos quatro arquivos passou, `git diff --check` saiu limpo e `find app -name __pycache__` voltou vazio. Os seis patches passaram em `git apply --check` na raiz da cópia. Django, banco e navegador ficaram sem execução local. O RED dos casos novos, o verde da suíte e as falhas sob mutação ficam [nao verificado]. `app/colaboradores/services/estrutura.py:205`, `app/colaboradores/tests/test_porta_posto_supervisor.py:74`, `app/core/views_supervisao_campo.py:144`, `app/core/tests/test_supervisao_campo.py:121`.
+
+## Quem mais lê
+
+- A parcial da gaveta lê `pessoas` e `mais_pessoas` para montar os botões e o aviso de refinamento. A tela abre a busca geral, por praça ou por posto. `app/templates/core/config/partials/_supervisao_campo_gaveta.html:23`, `app/templates/core/config/partials/_supervisao_campo_gaveta.html:42`, `app/templates/core/config/supervisao_campo.html:12`.
+- As três rotas chegam a `gravar`, que chama a porta de cada gesto. O quadro e a gaveta consultam os donos, e o escritor os relê para a trilha. A busca central também atende à busca formatada, à IA e à mensageria. `app/core/urls.py:48`, `app/core/views_supervisao_campo.py:156`, `app/core/views_supervisao_campo.py:25`, `app/core/views_supervisao_campo.py:138`, `app/colaboradores/services/estrutura.py:293`, `app/core/busca.py:152`, `app/core/views_ia.py:244`, `app/api/views_mensageria.py:813`.
+
+LEI-AKITA: origem=app/colaboradores/services/estrutura.py:182 e app/core/views_supervisao_campo.py:128, testemunha=app/chamados/models.py:3239 e app/core/busca.py:116, RED=app/colaboradores/tests/test_porta_posto_supervisor.py:74 e app/core/tests/test_supervisao_campo.py:121, quem-mais-le=app/core/urls.py:45 e app/templates/core/config/partials/_supervisao_campo_gaveta.html:23, juizes novos=0, padrao=single source of truth
+
+## Mutantes
+
+### M1
+
+`test_atribuir_trava_colaborador_antes_dos_postos_e_rele_situacao` deve acusar a falta da trava dos postos. `app/colaboradores/tests/test_porta_posto_supervisor.py:81`.
+
+```diff
+--- a/app/colaboradores/services/estrutura.py
++++ b/app/colaboradores/services/estrutura.py
+@@ -208,5 +208,5 @@
+ 
+         # Serializa os atos sobre o posto e permite que outras linhas o referenciem por FK.
+-        postos = dict(Posto.objects.select_for_update(no_key=True).filter(pk__in=ids)
++        postos = dict(Posto.objects.filter(pk__in=ids)
+                       .order_by('pk').values_list('pk', 'ativo'))
+         if len(postos) != len(ids) or not all(postos.values()):
+```
+
+### M10
+
+O mesmo caso deve acusar a primeira trava na tabela dos postos. `app/colaboradores/tests/test_porta_posto_supervisor.py:85`.
+
+```diff
+--- a/app/colaboradores/services/estrutura.py
++++ b/app/colaboradores/services/estrutura.py
+@@ -203,11 +203,11 @@
+         if not ids:
+             raise SupervisaoRecusada('Escolha pelo menos um posto.')
++        # Serializa os atos sobre o posto e permite que outras linhas o referenciem por FK.
++        postos = dict(Posto.objects.select_for_update(no_key=True).filter(pk__in=ids)
++                      .order_by('pk').values_list('pk', 'ativo'))
++
+         if acao == _POR_SUPERVISAO:
+             from chamados.models import PerguntaDisputa
+             PerguntaDisputa.trava_na_ordem(supervisor_id)
+-
+-        # Serializa os atos sobre o posto e permite que outras linhas o referenciem por FK.
+-        postos = dict(Posto.objects.select_for_update(no_key=True).filter(pk__in=ids)
+-                      .order_by('pk').values_list('pk', 'ativo'))
+         if len(postos) != len(ids) or not all(postos.values()):
+             motivo = _CONFLITO_DESFAZER if eventos else 'Um posto não está mais ativo.'
+```
+
+### M11
+
+O mesmo caso deve acusar `FOR UPDATE` na segunda trava. `app/colaboradores/tests/test_porta_posto_supervisor.py:87`.
+
+```diff
+--- a/app/colaboradores/services/estrutura.py
++++ b/app/colaboradores/services/estrutura.py
+@@ -208,5 +208,5 @@
+ 
+         # Serializa os atos sobre o posto e permite que outras linhas o referenciem por FK.
+-        postos = dict(Posto.objects.select_for_update(no_key=True).filter(pk__in=ids)
++        postos = dict(Posto.objects.select_for_update().filter(pk__in=ids)
+                       .order_by('pk').values_list('pk', 'ativo'))
+         if len(postos) != len(ids) or not all(postos.values()):
+```
+
+### M12
+
+O mesmo caso deve acusar a leitura de situação antes da primeira trava. `app/colaboradores/tests/test_porta_posto_supervisor.py:95`.
+
+```diff
+--- a/app/colaboradores/services/estrutura.py
++++ b/app/colaboradores/services/estrutura.py
+@@ -205,4 +205,5 @@
+         if acao == _POR_SUPERVISAO:
+             from chamados.models import PerguntaDisputa
++            recebedor_ativo = Colaborador.objects.filter(pk=supervisor_id, situacao='ativo').exists()
+             PerguntaDisputa.trava_na_ordem(supervisor_id)
+ 
+@@ -218,5 +219,5 @@
+             destinos = _destinos_do_desfazer(eventos, donos)
+         elif acao == _POR_SUPERVISAO:
+-            if not Colaborador.objects.filter(pk=supervisor_id, situacao='ativo').exists():
++            if not recebedor_ativo:
+                 raise SupervisaoRecusada('O colaborador precisa estar ativo para receber postos.')
+             if so_sem_supervisor and donos:
+```
+
+### M13
+
+`test_busca_da_gaveta_acha_nome_sem_acento_e_fora_de_ordem_so_ativo` deve receber também o botão da pessoa desligada. `app/core/tests/test_supervisao_campo.py:129`.
+
+```diff
+--- a/app/core/views_supervisao_campo.py
++++ b/app/core/views_supervisao_campo.py
+@@ -142,5 +142,5 @@
+     pessoas = ()
+     if q and not aviso:
+-        pessoas = list(qs_colaborador(q).filter(situacao='ativo').order_by('nome', 'pk')[:31])
++        pessoas = list(qs_colaborador(q).order_by('nome', 'pk')[:31])
+     return render(request, _GAVETA, {
+         'buscando': True, 'url_painel': request.get_full_path(),
+```
+
+### M14
+
+O mesmo caso deve perder o nome ativo com acento quando a consulta inverte as palavras. A catraca da busca também deve acusar `0 -> 1`. `app/core/tests/test_supervisao_campo.py:128`, `app/core/tests/test_contract_busca.py:66`.
+
+```diff
+--- a/app/core/views_supervisao_campo.py
++++ b/app/core/views_supervisao_campo.py
+@@ -14,5 +14,4 @@
+ from colaboradores.services import estrutura
+ from core import filtro
+-from core.busca import qs_colaborador
+ 
+ _TEMPLATE = 'core/config/supervisao_campo.html'
+@@ -142,5 +141,6 @@
+     pessoas = ()
+     if q and not aviso:
+-        pessoas = list(qs_colaborador(q).filter(situacao='ativo').order_by('nome', 'pk')[:31])
++        pessoas = list(Colaborador.objects.filter(situacao='ativo', nome__icontains=q)
++                       .select_related('empresa').order_by('nome', 'pk')[:31])
+     return render(request, _GAVETA, {
+         'buscando': True, 'url_painel': request.get_full_path(),
+```
 
 ## 24/12 00:47 · sessao 84488a2d5389 · ENTRADA-LOTE6-2412 · leitura · origem=Code
 
@@ -1326,520 +1476,4 @@ RESUMO: bloqueia 5 | fila 0 | proximo: corrigir o alcance do selo, revisar as 11
 
 **Cobertura restante.** Ficou [nao verificado] o juízo semântico par a par dos demais caminhos de pergunta viva, porta alcançável, fábrica, retenção, reconciliação, tarefa do dia, classificação da exportação, status lavrado, CSF e fechamentos de turno. O censo estático cobriu a tabela inteira. A identificação exata das seis alterações do commit `0fae1dd50` em relação à rodada anterior e o efeito em produção ficam [nao verificado]. `app/core/juizes.py:1653`, `app/core/juizes.py:1725`, `app/core/juizes.py:1751`, `app/core/juizes.py:1789`, `app/core/juizes.py:1833`, `app/core/juizes.py:1937`, `app/core/juizes.py:1969`, `app/core/juizes.py:1977`
 
-## 24/12 00:06 · sessao 697b744d9d83 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
-
-RESUMO: achado | x_6 confirma divergências no J06, mas o trecho fornecido não identifica um caso por pessoa e dia | proximo: preencher o controle nominal de x_5 ou do detalhe de x_6 e rodar a sonda na cópia descartável | onde: x_6_medida_2212.md:36
-
-Sonda entregue sem execução. Cada chamada mede uma empresa, uma competência e uma faixa do universo ordenado por PK. A sonda troca uma passagem por vez e compara a saída da mesma porta. O J21 é localizado na primeira ocorrência de `_data_local(b.timestamp)` e o J22 e o J23 são reapurados na versão da cópia. `--conferir` valida a cobertura das competências de 2026, e `--conferir --janeiro` recebe a foto de 01/2027 separadamente. [app/ponto/services/fechamento.py:255] [app/ponto/tests/test_contract_no_batida_date.py:334] [app/ponto/services/fechamento.py:1045] [não verificado]
-
-```python
-import sys
-
-sys.dont_write_bytecode = True
-
-import argparse
-import ast
-import copy
-import inspect
-import io
-import json
-import logging
-import os
-import re
-import shlex
-import signal
-import textwrap
-import time
-from collections import Counter, defaultdict
-from contextlib import ExitStack, redirect_stderr, redirect_stdout
-from datetime import date, datetime, timedelta
-from types import FunctionType
-from unittest.mock import patch
-
-OUT = sys.stdout
-ANO_COMP = ("2026-10", "2026-11", "2026-12", "2027-01")
-J = tuple(f"J{i:02}" for i in range(1, 24))
-MOTOR = frozenset(J[5:19] + J[20:23])
-UM_DIA = timedelta(days=1)
-ESTADO = {"universo": 0, "erros": 0, "etapa": "argumentos"}
-
-
-class Incompleta(Exception):
-    pass
-
-
-class Prazo(BaseException):
-    pass
-
-
-class Silencio(io.TextIOBase):
-    def write(self, texto):
-        return len(texto)
-
-
-def emitir(tipo, **dados):
-    print(json.dumps(dict(tipo=tipo, **dados), default=lambda d: d.isoformat(),
-                     ensure_ascii=False, allow_nan=False), file=OUT, flush=True)
-
-
-def col(pk):
-    return f"col{pk:03d}"
-
-
-def exigir(condicao, motivo):
-    if not condicao:
-        raise Incompleta(motivo)
-
-
-def fonte(fn):
-    linhas, inicio = inspect.getsourcelines(fn)
-    return ast.parse(textwrap.dedent("".join(linhas))), inicio
-
-
-def forma(no):
-    return ast.dump(no, include_attributes=False)
-
-
-def achar(raiz, texto, *, total=1, ordem=1):
-    modelo = forma(ast.parse(texto).body[0])
-    encontrados = []
-    for no in ast.walk(raiz):
-        if isinstance(no, ast.expr):
-            candidato = ast.Expr(value=no)
-        elif isinstance(no, ast.stmt):
-            candidato = no
-        else:
-            continue
-        if forma(candidato) == modelo:
-            encontrados.append(no)
-    encontrados.sort(key=lambda n: (n.lineno, n.col_offset))
-    exigir(len(encontrados) == total and 1 <= ordem <= total, "ancora")
-    return encontrados[ordem - 1]
-
-
-def compilar(fn, arvore, inicio):
-    raiz = arvore.body[0]
-    raiz.decorator_list = []
-    raiz.returns = None
-    raiz.args.defaults = []
-    raiz.args.kw_defaults = [None] * len(raiz.args.kwonlyargs)
-    for no in ast.walk(raiz.args):
-        if isinstance(no, ast.arg):
-            no.annotation = None
-    ast.fix_missing_locations(arvore)
-    ast.increment_lineno(arvore, inicio - 1)
-    ns = {}
-    exec(compile(arvore, inspect.getsourcefile(fn), "exec"), fn.__globals__, ns)
-    codigo = ns[fn.__name__].__code__
-    exigir(codigo.co_freevars == fn.__code__.co_freevars, "closure")
-    return codigo
-
-
-def recortar(fn, transformar, **nomes):
-    arvore, inicio = fonte(fn)
-    transformar(arvore.body[0])
-    codigo = compilar(fn, arvore, inicio)
-    novo = FunctionType(codigo, dict(fn.__globals__, **nomes), fn.__name__,
-                        fn.__defaults__, fn.__closure__)
-    novo.__kwdefaults__ = fn.__kwdefaults__
-    return novo
-
-
-def expressao(texto):
-    return ast.parse(texto, mode="eval").body
-
-
-def chamada(nome, *args):
-    return ast.Call(func=ast.Name(id=nome, ctx=ast.Load()), args=list(args), keywords=[])
-
-
-def trocar_nos(arvore, trocas):
-    class Instrumentar(ast.NodeTransformer):
-        def visit(self, no):
-            novo = trocas.get(id(no))
-            return ast.copy_location(novo, no) if novo is not None else super().visit(no)
-    Instrumentar().visit(arvore)
-
-
-def instalar(pilha, fn, specs, ganchos, extra=None):
-    arvore, inicio = fonte(fn)
-    raiz = arvore.body[0]
-    trocas = {}
-    for j, texto, bruto, total, ordem, mascarada in specs:
-        no = achar(raiz, texto, total=total, ordem=ordem)
-        if isinstance(no, ast.Assign):
-            no = no.value
-        exigir(id(no) not in trocas, "ancora sobreposta")
-        trocas[id(no)] = chamada("_sonda_evento", ast.Constant(j), no,
-                                 expressao(bruto), expressao(mascarada))
-        caminho = "app/" + inspect.getsourcefile(fn).rsplit("/app/", 1)[-1]
-        emitir("ANCORA", lugar=j, onde=f"{caminho}:{inicio + no.lineno - 1}")
-    trocar_nos(arvore, trocas)
-    if extra is not None:
-        extra(raiz)
-    pilha.enter_context(patch.dict(fn.__globals__, ganchos))
-    pilha.enter_context(patch.object(fn, "__code__", compilar(fn, arvore, inicio)))
-
-
-def s(j, texto, bruto, total=1, ordem=1, mascara="False"):
-    return (f"J{j:02}", texto, bruto, total, ordem, mascara)
-
-
-def classe_erro(exc):
-    if isinstance(exc, Incompleta) and exc.args and exc.args[0] in {
-        "sem mensal", "sem rubricas", "alvo mudou", "alvo ausente", "erro interno",
-        "data hora invalida",
-    }:
-        return exc.args[0]
-    return type(exc).__name__
-
-
-def controle(texto):
-    if texto is None:
-        return None
-    m = re.fullmatch(
-        r"([1-4])/([0-9]{4}-[0-9]{2})/(col[0-9]{3,})/"
-        r"([0-9]{4}-[0-9]{2}-[0-9]{2})/(J[0-9]{2})", texto,
-    )
-    exigir(m is not None, "formato controle")
-    emp, comp, pessoa, dia, j = m.groups()
-    exigir(comp in ANO_COMP and j in J, "escopo controle")
-    return int(emp), comp, pessoa, date.fromisoformat(dia), j
-
-
-def conferir(janeiro, esperado):
-    ESTADO["etapa"] = "consolidacao"
-    comps = ("2027-01",) if janeiro else ANO_COMP[:3]
-    chaves = {(e, c) for e in range(1, 5) for c in comps}
-    lotes = defaultdict(list)
-    for linha in sys.stdin:
-        if linha.startswith('{"tipo": "LOTE",'):
-            r = json.loads(linha)
-            chave = r["empresa"], r["comp"]
-            if chave in chaves:
-                lotes[chave].append(r)
-
-    completo = set(lotes) == chaves
-    viu_controle = False
-    exposicao_j06 = Counter()
-    for chave, rs in sorted(lotes.items()):
-        rs.sort(key=lambda r: r["inicio"])
-        cursor = 0
-        total, foto = rs[0]["total"], rs[0]["foto"]
-        tabela = {j: Counter() for j in J}
-        pares = defaultdict(Counter)
-        for r in rs:
-            n = r["fim"] - r["inicio"]
-            certo = (
-                r["inicio"] == cursor and 0 < n <= total
-                and r["total"] == total and r["foto"] == foto
-                and n == r["universo"] and not r["erros"] and r["integro"]
-            )
-            completo &= certo
-            cursor = r["fim"]
-            ESTADO["universo"] += r["universo"]
-            ESTADO["erros"] += r["erros"]
-            if esperado is not None:
-                prova = [*esperado[:3], esperado[3].isoformat(), esperado[4]]
-                viu_controle |= r["controle"] == prova and r["controle_visto"]
-            for j, valores in r["lugares"].items():
-                tabela[j].update(valores)
-            for origem, valores in r["pares"].items():
-                pares[origem].update(valores)
-        completo &= cursor == total
-        exposicao_j06[chave[1]] += tabela["J06"]["divergencias"]
-        emitir("CONSOLIDADO", empresa=chave[0], comp=chave[1], foto=foto,
-               total=total, lugares=tabela, pares=pares)
-
-    exposicao_ok = all(exposicao_j06[c] > 0 for c in ("2026-11", "2026-12"))
-    # x_6_medida_2212.md:36-37 contém a exposição conjunta, sem o caso nominal.
-    controle_ok = (janeiro and esperado is None) or viu_controle
-    if not janeiro:
-        controle_ok &= exposicao_ok
-    emitir("VALIDACAO", universo_completo=completo, controle_nominal=viu_controle,
-           exposicao_J06=dict(exposicao_j06))
-    return 0 if completo and controle_ok and not ESTADO["erros"] else 2
-
-
-def executar(a, esperado):
-    from django.db import connection, transaction
-    from django.utils import timezone as tz
-
-    from chamados import reconciliador
-    from chamados.models import ChamadoColaborador, PerguntaDisputa
-    from chamados.services import disputa_emissao as de
-    from chamados.services import materializacao as mat
-    from colaboradores.models import Empresa
-    from escala import utils as grade
-    from escala.models import CelulaDia
-    from ponto import janelas, motor_calculo_v2 as motor, propositor, registro_batida, turnos
-    from ponto.calculador import nucleo
-    from ponto.management.commands.e6_oraculo import InsumosDoDono
-    from ponto.models import Batida, FechamentoMensal
-    from ponto.services import dia_pago as dp
-    from ponto.services import fechamento as fech
-
-    foto = datetime.fromisoformat(a.foto)
-    exigir(tz.is_aware(foto), "foto sem fuso")
-    foto = tz.localtime(foto)
-    inicio_execucao = tz.localtime(tz.now())
-    inicio_relogio = time.monotonic()
-    ano, mes = map(int, a.comp.split("-"))
-    meta = (a.empresa, a.comp)
-    estado = {}
-    lugares = {j: Counter() for j in J}
-    pares = {"motor": Counter(), "turnos_de_batidas": Counter()}
-    sem_apuracao = set()
-    sem_referencia = defaultdict(set)
-    vistos = set()
-    achou_controle = False
-    log_erros = []
-
-    def log_seguro(logger, registro):
-        if registro.levelno < logging.ERROR:
-            return
-        if (registro.msg == "best-effort falhou: operacao=%s %s causa=%r"
-                and registro.args and registro.args[0] == "tipo_marco_divergente"):
-            return
-        log_erros.append(registro.levelno)
-
-    def prazo(signum, frame):
-        raise Prazo()
-
-    def pk_de(bruto):
-        if isinstance(bruto, datetime):
-            candidatos = estado["instantes"].get(motor.localizar(bruto), ())
-            return next(iter(candidatos)) if len(candidatos) == 1 else None
-        return getattr(bruto, "pk", None)
-
-    def entrada_do_periodo(quando, frame):
-        # Mesma identificação de entrada crua usada em x_2, inclusive na saída de p_atual.
-        while frame:
-            loc = frame.f_locals
-            periodo = loc.get("p_atual")
-            if periodo is not None and periodo.saida is not None:
-                if motor.localizar(periodo.saida) == motor.localizar(quando):
-                    return periodo.entrada
-            if (frame.f_code.co_name == "calcular_periodo"
-                    and frame.f_code.co_filename.endswith("/ponto/motor_calculo_v2.py")):
-                return loc.get("entrada")
-            frame = frame.f_back
-        return quando
-
-    def dia_julgado(j, bruto):
-        mapa = estado["mapa"]
-        if j == "J04":
-            dias = {mapa.get(pk_de(ts)) for ts in bruto}
-            return next(iter(dias)) if len(dias) == 1 else None
-        if j == "J05":
-            return turnos.dia_do_turno_da_batida(estado["colab"], tentativa=(bruto, "E"))
-        if j in ("J10", "J11"):
-            bruto = entrada_do_periodo(bruto, sys._getframe(2).f_back)
-        return mapa.get(pk_de(bruto))
-
-    def evento(j, antigo, bruto, mascarada):
-        nonlocal achou_controle
-        if j not in estado.get("ativos", ()) or (j == "J05" and not estado.get("f6")):
-            return antigo
-        estado["ordem"][j] += 1
-        ordem = estado["ordem"][j]
-        alvo = estado["alvo"]
-        if alvo is not None:
-            if (j, ordem) == alvo[:2]:
-                exigir(antigo == alvo[2] and not mascarada, "alvo mudou")
-                estado["atingiu"] = True
-                return alvo[3]
-            return antigo
-
-        cr = lugares[j]
-        cr["passagens"] += 1
-        novo = dia_julgado(j, bruto)
-        if novo is None:
-            cr["sem_referencia"] += 1
-            sem_referencia[j].add(col(estado["colab"].pk))
-        elif novo != antigo:
-            cr["divergencias"] += 1
-            pessoa = col(estado["colab"].pk)
-            if esperado is not None and esperado[:3] == (*meta, pessoa):
-                if esperado[4] == j and esperado[3] in (antigo, novo):
-                    achou_controle = True
-            if mascarada:
-                cr["sem_efeito"] += 1
-            else:
-                estado["candidatos"].append((j, ordem, antigo, novo))
-        return antigo
-
-    def kwargs_do_motor(raiz):
-        calls = [
-            n for n in ast.walk(raiz)
-            if isinstance(n, ast.Call) and isinstance(n.func, ast.Name)
-            and n.func.id == "_lavrar_dia_pago"
-            and any(k.arg == "versao" and isinstance(k.value, ast.Constant)
-                    and k.value.value == "motor" for k in n.keywords)
-        ]
-        exigir(len(calls) == 1, "chamada lavrar")
-        n = copy.deepcopy(calls[0])
-        n.func.id = "_sonda_linhas"
-        return n
-
-    def linhas_em_memoria(raiz):
-        # app/ponto/services/dia_pago.py:354-384
-        ultimo = raiz.body[-2]
-        exigir(isinstance(ultimo, ast.With), "persistencia DiaPago")
-        achar(ultimo, "DiaPago.objects.bulk_create(novas)")
-        exigir(forma(raiz.body[-1]) == forma(ast.parse("return len(novas)").body[0]),
-               "retorno DiaPago")
-        raiz.body[-2:] = [ast.copy_location(ast.Return(value=expressao("novas")), ultimo)]
-
-    def fechamento_em_memoria(raiz):
-        no = achar(raiz, "leitura[colab.pk] = _forma_da_leitura(fechamento, retornar_objeto)")
-        no.value = chamada("_sonda_mensal", no.value, kwargs_do_motor(raiz))
-
-    def colher_mensal(obj, linhas):
-        estado["linhas"] = linhas
-        return obj
-
-    def colher_par(dia, entrada, saida, ini, fim):
-        if estado.get("base_motor") and saida is not None:
-            estado["pares_motor"].add(
-                (pk_de(entrada), pk_de(saida), dia, ini, fim, motor.localizar(entrada),
-                 motor.localizar(saida))
-            )
-        return dia
-
-    def gancho_par(raiz):
-        no = achar(raiz, "_prev_dj = data_jornada")
-        no.value = chamada("_sonda_par", no.value, *map(expressao, (
-            "entrada", "saida", "data_ini", "data_fim",
-        )))
-
-    def colher_turnos(resultado):
-        if estado.get("base_motor"):
-            for t in resultado:
-                e, s_ = pk_de(t.entrada), pk_de(t.saida)
-                pks = tuple(b.pk for b in t.batidas)
-                estado["turnos_fatia"].add((e, s_, t.data_turno, pks))
-        return resultado
-
-    def gancho_turnos(raiz):
-        retornos = [n for n in raiz.body if isinstance(n, ast.Return)]
-        exigir(len(retornos) == 1 and isinstance(retornos[0].value, ast.Call)
-               and isinstance(retornos[0].value.func, ast.Name)
-               and retornos[0].value.func.id == "parear_turnos", "retorno turnos")
-        retornos[0].value = chamada("_sonda_turnos", retornos[0].value)
-
-    def cortar_registro(raiz):
-        # Executa dedup, F6 e colisão. Para antes da primeira escrita.
-        corte = achar(raiz, "dia_do_evento = data_turno if data_turno is not None else timestamp")
-        raiz.body[raiz.body.index(corte):] = ast.parse("return None, conflito").body
-
-    registrar_em_memoria = recortar(registro_batida.registrar_batida, cortar_registro)
-
-    def registrar_f6(*args, **kw):
-        estado["f6"] = True
-        try:
-            return registrar_em_memoria(*args, **kw)
-        finally:
-            estado["f6"] = False
-
-    def cortar_ancora(raiz):
-        ns = [
-            n for n in raiz.body if isinstance(n, ast.Assign)
-            and isinstance(n.value, ast.Call) and isinstance(n.value.func, ast.Name)
-            and n.value.func.id == "registrar_batida"
-        ]
-        exigir(len(ns) == 1, "plantio ancora")
-        no = ns[0]
-        no.value.func.id = "_sonda_registrar"
-        raiz.body[raiz.body.index(no):] = [ast.copy_location(ast.Return(no.value), no)]
-
-    ancora_em_memoria = recortar(mat._materializar_resposta_data_hora, cortar_ancora,
-                                 _sonda_registrar=registrar_f6)
-
-    def cortar_porta(raiz):
-        alvo = achar(raiz, "_batida_ok = _materializar_resposta_data_hora("
-                           "disputa, p, request_user, erros)")
-        blocos = [n for n in raiz.body if isinstance(n, ast.Try) and alvo in ast.walk(n)]
-        exigir(len(blocos) == 1, "porta da ancora")
-        alvo.value.func.id = "_sonda_ancora"
-        raiz.body[raiz.body.index(blocos[0]):] = [
-            ast.copy_location(ast.Return(alvo.value), blocos[0])
-        ]
-
-    def sem_escrita(*args, **kwargs):
-        return None
-
-    porta_ancora = recortar(
-        mat._materializar_uma, cortar_porta, _sonda_ancora=ancora_em_memoria,
-        trilha_do_veto_k6=sem_escrita, _carimbar_recusa=sem_escrita,
-        _anotar_espera_163=sem_escrita,
-    )
-    lavra_em_memoria = recortar(dp.lavrar, linhas_em_memoria)
-    hooks = {"_sonda_evento": evento, "_sonda_par": colher_par,
-             "_sonda_turnos": colher_turnos, "_sonda_mensal": colher_mensal,
-             "_sonda_linhas": lavra_em_memoria}
-    M = motor.MotorBase
-    provas = [
-        (de._orfao_resolvido_cross_meianoite, [
-            s(1, "_tz.localtime(t.entrada.timestamp).date()", "t.entrada"),
-            s(2, "_tz.localtime(t.saida.timestamp).date()", "t.saida"),
-        ], None),
-        (grade.montar_grade_prevista_periodo_por_turno, [
-            s(3, "locs[_k][0].date()", "locs[_k][3]"),
-        ], None),
-        (nucleo.minutos_do_oraculo, [s(4, "tu[0].date()", "tu")], None),
-        (janelas.competencia_fechada, [
-            s(5, "_tz.localtime(timestamp).date()", "timestamp"),
-        ], None),
-        (motor._periodos_pelo_marco, [
-            s(6, "localizar(b.timestamp).date()", "b"),
-            s(7, "localizar(e).date()", "e", mascara="localizar(e) in _dmap"),
-            s(8, "localizar(k).date()", "k", mascara="localizar(k) in _dmap"),
-        ], None),
-        (M._dia_do_turno_do_par, [s(9, "_ent.date()", "_ent")], None),
-        (M._previsto_do_dia, [s(10, "quando.date()", "quando")], None),
-        (M._intervalo_descontado_no_dia, [s(11, "quando.date()", "quando")], None),
-        (M._julgar_pontualidade, [
-            *(s(j, "e.date()", "entrada", 5, j - 11) for j in range(12, 17)),
-            s(17, "localizar(entrada).date()", "entrada"),
-        ], None),
-        (M.calcular_mes, [
-            s(18, "entrada_local.date()", "entrada_local", 2, 1,
-              "entrada_local in _dia_turno_juiz"),
-            s(19, "data_jornada = _prev_dj", "entrada_local"),
-        ], gancho_par),
-        (propositor.dia_posicional_completo, [
-            s(20, "_tzp.localdate(b.timestamp)", "b"),
-        ], None),
-        (fech.apurar_por_fatia, [s(21, "_data_local(b.timestamp)", "b", 2, 1)], None),
-        (fech.recalcular_fechamento_mes, [
-            s(22, "timezone.localtime(b.timestamp).date()", "b"),
-            s(23, "timezone.localtime(_p_orf.entrada).date()", "_p_orf.entrada"),
-        ], fechamento_em_memoria),
-        (turnos.turnos_de_batidas, [], gancho_turnos),
-    ]
-
-    def contar_linhas():
-        return {m.__name__: m.objects.count()
-                for m in (Batida, CelulaDia, FechamentoMensal)}
-
-    def reducao_pares(ini, fim):
-        referencia = defaultdict(set)
-        for t in estado["juiz"]:
-            referencia[(pk_de(t.entrada), pk_de(t.saida))].add(t.data_turno)
-        mapa = estado["mapa"]
-        unicos = {"motor": {}, "turnos_de_batidas": {}}
-        for e, s_, dia, lo, hi, te, ts in estado["pares_motor"]:
-            ref = mapa.get(e)
-            if lo is None or hi is None or not any(
-                d is not None and lo <= d <= hi for d in (dia, ref)
-            ):
-                continue
-            unicos["motor"][(te, ts, dia)] = (e, s_, dia, ref)
-        for e, s_, dia, pks in estado["turnos_fatia"]:
-            ref = mapa.get(e if e is not None else s_)
-            if e
-
-[truncado em 20000 de 36397 caracteres]
-
-_6944 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6945 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
