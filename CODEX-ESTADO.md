@@ -1,7 +1,108 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 22:55** · publicado em **23/12/2026 22:55** (UTC-3)
+> Ultima resposta processada: **23/12/2026 22:57** · publicado em **23/12/2026 22:57** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 22:57 · sessao f4c5b7f09b41 · O196 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code rodar RED, suite e mutantes nas pistas | onde: app/ponto/management/commands/recalcular_fechamento.py:235
+
+## O196 — construção entregue
+
+**CASO-DE-ORIGEM:** 05/10, competência 10/2026, empresas 2 e 3 → duas fotos preservadas em disco, mesmo segundo. Resultado nas pistas [nao verificado].
+
+### Diff resumido
+
+- O nome passa a incluir `emp<ID>` ou `todas`, seguido do carimbo e de `uuid4().hex`. `app/ponto/management/commands/recalcular_fechamento.py:31,234-236`.
+- Preservados pasta, modo de abertura, JSON, saída `foto=`, tratamento de erro e arquivos antigos. `app/ponto/management/commands/recalcular_fechamento.py:233-246`.
+- Três testes acrescentados, usando `call_command`, `apply=True`, relógio congelado e pasta temporária compartilhada. `app/ponto/tests/test_o208_contador_do_recalculo.py:50,410-447`.
+
+### RED esperado
+
+| Caso | Falha esperada na BASE | Referência |
+|---|---|---|
+| R-1 — empresas distintas | Esperados dois arquivos, encontrado um | `test_o208_contador_do_recalculo.py:425,431-438` |
+| R-2 — mesma empresa | Esperados dois arquivos, encontrado um | `test_o208_contador_do_recalculo.py:425,440-442` |
+| R-3 — sem empresa | Nome sem `todas` e sem sufixo | `test_o208_contador_do_recalculo.py:444-447` |
+
+R-1 e R-2 conferem também a existência dos caminhos impressos em `foto=`. `app/ponto/tests/test_o208_contador_do_recalculo.py:420-429`.
+
+### Mutantes
+
+Patches independentes contra a cópia desta volta. Os três passaram em `git apply --check`. Morte efetiva dos mutantes [nao verificado].
+
+**M1 — retira o sufixo.** R-2 deve falhar pela contagem de arquivos. R-1 e R-3 devem falhar pelo formato do nome. `test_o208_contador_do_recalculo.py:425,437,446`.
+
+```diff
+diff --git a/app/ponto/management/commands/recalcular_fechamento.py b/app/ponto/management/commands/recalcular_fechamento.py
+--- a/app/ponto/management/commands/recalcular_fechamento.py
++++ b/app/ponto/management/commands/recalcular_fechamento.py
+@@ -232,8 +232,8 @@
+         try:
+             os.makedirs(FOTO_DIR, exist_ok=True)
+             escopo = f'emp{emp}' if emp is not None else 'todas'
+-            nome = os.path.join(FOTO_DIR, 'recalculo_%02d-%d_%s_%s_%s.json' % (
+-                mes, ano, escopo, datetime.datetime.now().strftime('%Y%m%d_%H%M%S'), uuid4().hex))
++            nome = os.path.join(FOTO_DIR, 'recalculo_%02d-%d_%s_%s.json' % (
++                mes, ano, escopo, datetime.datetime.now().strftime('%Y%m%d_%H%M%S')))
+             with open(nome, 'w', encoding='utf-8') as fh:
+                 json.dump({'mes': mes, 'ano': ano, 'empresa': emp, 'processados': processados,
+                            'antes': {str(k): v for k, v in antes_c.items()},
+```
+
+**M2 — retira a empresa.** R-1 e R-3 devem falhar pela ausência do escopo no nome. `test_o208_contador_do_recalculo.py:437,446`.
+
+```diff
+diff --git a/app/ponto/management/commands/recalcular_fechamento.py b/app/ponto/management/commands/recalcular_fechamento.py
+--- a/app/ponto/management/commands/recalcular_fechamento.py
++++ b/app/ponto/management/commands/recalcular_fechamento.py
+@@ -231,9 +231,8 @@
+             self.stderr.write(f'ERRO na foto de DiaPago apos apply: {type(e).__name__}: {e}')
+         try:
+             os.makedirs(FOTO_DIR, exist_ok=True)
+-            escopo = f'emp{emp}' if emp is not None else 'todas'
+-            nome = os.path.join(FOTO_DIR, 'recalculo_%02d-%d_%s_%s_%s.json' % (
+-                mes, ano, escopo, datetime.datetime.now().strftime('%Y%m%d_%H%M%S'), uuid4().hex))
++            nome = os.path.join(FOTO_DIR, 'recalculo_%02d-%d_%s_%s.json' % (
++                mes, ano, datetime.datetime.now().strftime('%Y%m%d_%H%M%S'), uuid4().hex))
+             with open(nome, 'w', encoding='utf-8') as fh:
+                 json.dump({'mes': mes, 'ano': ano, 'empresa': emp, 'processados': processados,
+                            'antes': {str(k): v for k, v in antes_c.items()},
+```
+
+**M3 — substitui o sufixo por 32 zeros.** R-2 deve falhar pela contagem de arquivos. `test_o208_contador_do_recalculo.py:425,440-442`.
+
+```diff
+diff --git a/app/ponto/management/commands/recalcular_fechamento.py b/app/ponto/management/commands/recalcular_fechamento.py
+--- a/app/ponto/management/commands/recalcular_fechamento.py
++++ b/app/ponto/management/commands/recalcular_fechamento.py
+@@ -233,7 +233,7 @@
+             os.makedirs(FOTO_DIR, exist_ok=True)
+             escopo = f'emp{emp}' if emp is not None else 'todas'
+             nome = os.path.join(FOTO_DIR, 'recalculo_%02d-%d_%s_%s_%s.json' % (
+-                mes, ano, escopo, datetime.datetime.now().strftime('%Y%m%d_%H%M%S'), uuid4().hex))
++                mes, ano, escopo, datetime.datetime.now().strftime('%Y%m%d_%H%M%S'), '0' * 32))
+             with open(nome, 'w', encoding='utf-8') as fh:
+                 json.dump({'mes': mes, 'ano': ano, 'empresa': emp, 'processados': processados,
+                            'antes': {str(k): v for k, v in antes_c.items()},
+```
+
+### Quem mais lê
+
+- Testes do contador e das guardas, pela pasta, caminho impresso e conteúdo do JSON. `test_o208_contador_do_recalculo.py:123-128`, `test_guarda_10_b.py:82-103,123-132`, `test_feriado_guarda_c11n.py:207-214`. [nao verificado]
+- Uso humano para reversão individual. `app/docs/PENDENTES_RONALD.json:2726`.
+
+### Conferências
+
+- `py_compile` dos dois arquivos — rc 0.
+- `git diff --check` — rc 0.
+- `git apply --check` de M1, M2 e M3 — rc 0.
+
+Registro das conferências e patches completos em [r.md](/tmp/tmp.FgpoYNHa54/r.md:92).
+
+**Suite, RED observado e morte dos mutantes [nao verificado].** Execução reservada às pistas, conforme o brief. [nao verificado]
+
+LEI-AKITA: origem=app/ponto/management/commands/recalcular_fechamento.py:233-236, testemunha=app/docs/LEIS.md:160-161, RED=app/ponto/tests/test_o208_contador_do_recalculo.py:431-447, quem-mais-le=censo acima, juizes novos=0, padrao=CQRS com projecoes reconstruiveis
 
 ## 23/12 22:55 · sessao 67316ebd7409 · - · - · origem=Ronald (tmux)
 
@@ -880,54 +981,4 @@ Nenhum novo juiz de domínio identificado. `recalcular_fechamento.py:80-104,143-
 3. Acesso e retenção das fotografias individualizadas [nao verificado]. `recalcular_fechamento.py:235-239`.
 4. Tratamento de valores desconhecidos e não finitos na fotografia. O mensal converte `None` em zero, embora o escritor use `None` para ausência de resposta. `recalcular_fechamento.py:72-75`, `fechamento.py:1370-1378`.
 
-## 23/12 18:55 · sessao 58780d24304d · O121 · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 2 | proximo: verificar paridade da oferta na virada do mês | onde: app/escala/utils.py:1594
-
-**1. Contrato — quatro pontos curados no recorte solicitado.**
-
-- P1. A carga recebe o envelope calculado pelo carregador. Catraca mantida em 45. `app/ponto/turnos.py:3210`, `:3336`, `app/core/tests/test_medida_turno_do_par.py:140`.
-- P2. Recorte delegado à juíza, com tratamento das vigências invertidas pelo carregador original. `app/ponto/turnos.py:3428-3446`.
-- P3. Asserção corrigida para `historico_ensaio=None`. `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:117`.
-- P4. Consulta indevida da foto antiga eliminada da abertura. `app/colaboradores/services/calendario.py:731-753`.
-
-**2. Alargamento.** Preserva o universo solicitado e reaproveita envelopes repetidos. `_vinculos` já contém todos os vínculos. Os mapas entregues permanecem suficientes para seus respectivos recortes. `_geradoras` conserva o conteúdo inicial, consumido somente no construtor. `app/ponto/turnos.py:3217-3240`, `:3345-3409`, `app/ponto/tests/test_resolver_f1a.py:210-237`.
-
-**3. Foto mensal — BLOQUEIO de paridade do ensaio.**
-
-Os três chamadores são `calendario.py:733`, `:752` e `escala/utils.py:1594`. Os dois primeiros usam `data_ini`, o terceiro usa `data_ini−1`. Quando pertencem ao mesmo mês, o carregador arredonda ambos ao primeiro dia, preservando a foto. `app/escala/alimentacao.py:83-104`.
-
-Entretanto, a grade avulsa consulta até o mês do candidato. A carga entrega até o fim da janela inteira e pode incluir meses adicionais. O cálculo da fase procura a folga mais próxima **em toda a foto**. `app/ponto/turnos.py:3454-3461`, `app/escala/models.py:1502-1513`.
-
-Contraexemplo estático admissível: calendário de 01–20/12, candidato 02/12 sem célula, ciclo 12x36, folgas em 30/11 e 09/12. A avulsa encontra distância de sete dias (trabalho). A carga encontra distância de dois dias (folga), podendo vetar Trabalhou. `app/escala/models.py:1237-1243`, `:1502-1513`, `app/escala/utils.py:1593-1594`, `:1791`, `app/ponto/services/veredito_celula.py:413-414`.
-
-Execução pela porta e ocorrência na frota [nao verificado]. A dúvida de paridade bloqueia pelo `CLAUDE.md:166-171`.
-
-**4. Vigências.** Equivalência demonstrada para interseção inclusiva, fim vazio, desativado com ou sem fim, vigência invertida e geradora exterior. A ordenação das nomeadas acompanha a ordenação do modelo. `app/escala/alimentacao.py:151-161`, `:197-225`, `app/escala/models.py:1150`, `app/ponto/turnos.py:3424-3448`.
-
-**5. Escritores e leitores da carga.**
-
-| Campo | Escritor | Leitor |
-|---|---|---|
-| `_ensaio`, `_limites_ensaio` | construtor, alargamento | `celulas_de`, grade |
-| `_colabs`, `ini`, `fim` | construtor | carregadores e fotos |
-| `_cels`, `_cand`, `_vinculos_por_id` | construtor, alargamento | respectivos acessores e recorte histórico |
-| `_vinculos` | construtor | `vinculos_de`, turnos, foto |
-| `_vinculos_historicos_lidos` | `vinculos_historicos` | próprio método |
-| `_folgas_foto` | `folgas_foto` | próprio método |
-
-`app/ponto/turnos.py:3327-3461`, `app/escala/utils.py:1450`.
-
-A carga de ensaio nasce no calendário. Materialização, cartório e fechamento continuam chamando o simulador ou a grade sem essa carga. `app/colaboradores/services/calendario.py:442`, `app/ponto/services/veredito_celula.py:548`, `app/ponto/services/cartorio.py:1396`, `app/ponto/services/fechamento.py:606`.
-
-**6. Bloqueio anterior fechado.** Falha na consulta necessária continua propagada. O cache dispensa consultas repetidas após leitura bem-sucedida. Falha transitória numa consulta dispensada [nao verificado]. `app/ponto/turnos.py:3458-3461`, `app/colaboradores/services/calendario.py:733-763`.
-
-**7. Mutantes e RED.** MA, MB e MC morrem pelas asserções pretendidas. Os 14 erros do RED correspondem à API ausente na base original. As oito falhas por asserção dão mordida aos selos, mas não cobrem a divergência entre meses. `x_6_placar.txt:2-5`, `app/ponto/tests/test_resolver_f1a.py:202-206`, `:231`, `:250-251`, `app/ponto/tests/test_veredito_view.py:556-602`.
-
-**8. X7.** Troca nominal confirmada. As quatro referências usam `ids_faltantes`. O `faltam` restante pertence ao recorte histórico, em outra função. `app/ponto/turnos.py:3443`, `:3457-3460`.
-
-**Fila 2:** permanecem custo da janela sem candidatos e qualidade de M2/M10. `x_5_verificador_anterior.md:11`.
-
-Frota fornecida: 419 pessoas, zero diferenças, 16 acima de 3s. Tempo específico de col926 e Ruff [nao verificado]. `x_6_placar.txt:89`.
-
-_6913 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6914 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
