@@ -1,7 +1,395 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **24/12/2026 06:27** · publicado em **24/12/2026 06:27** (UTC-3)
+> Ultima resposta processada: **24/12/2026 06:56** · publicado em **24/12/2026 06:55** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 24/12 06:56 · sessao f34f7f196651 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
+
+RESUMO: achado | casos 69 de 69 | proximo: parte 3 de 5 | onde: app/docs/LEIS.md:119
+
+**DIA-DA-BATIDA-JUIZ-UNICO — Item (2), parte 2 de 5**
+
+Fonte dos fatos: anexo `x_1_ficha.md`, identificado pelo número de cada caso. Numeração das linhas do anexo [nao verificado]. As referências a `LEIS.md` e `CORTES.md` correspondem aos arquivos em `app/docs/`.
+
+A folga trabalhada pode constituir jornada própria. A divergência comprovada de cadastro recebe o balde CADASTRO. O tipo gravado da batida cede ao papel identificado pelos marcos declarados. (CORTES.md:807, CORTES.md:733, LEIS.md:124, LEIS.md:121)
+
+| n | batidas que decidem (DD/MM HH:MM) | jornada: DIA -> batidas dela | dia certo entre as datas em questão | lei (L-NNN ou corte, arquivo:linha) | balde | o que falta |
+|---|---|---|---|---|---|---|
+| 87 | 27/11 18:20, 28/11 01:00, 02:00, 06:28 | 27/11: 18:20 01:00 02:00 06:28; 28/11: nenhuma | 27/11 | L-085 LEIS.md:119; L-087 LEIS.md:121 | DECIDIDO | |
+| 88 | 08/11 18:57, 09/11 06:58 | 08/11: 18:57 06:58; 09/11: nenhuma | 08/11 | L-085 LEIS.md:119; CORTES.md:807 | DECIDIDO | |
+| 89 | 30/10 02:00, 03:00, 06:00 | 29/10 ou 30/10: 02:00 03:00 06:00, início indeterminado | 29/10 ou 30/10; marcos favorecem 29/10 | L-085 LEIS.md:119; L-088 LEIS.md:122 | BATIDA | Entrada de 29/10 |
+| 90 | 03/11 02:00 S, 02:00 E, 03:02 S, 06:00 S, 22:00 E; 04/11 02:00, 03:00, 06:00 | 02/11 ou 03/11: grupo da madrugada pendente; 03/11: 22:00 02:00 03:00 06:00 | 02/11 ou 03/11 para madrugada; 03/11 para turno das 22:00 | L-085 LEIS.md:119; L-087 LEIS.md:121; L-088 LEIS.md:122 | BATIDA | Entrada inicial e confirmação das marcas das 02:00 |
+| 91 | 24/10 15:22, 20:02, 21:02; 25/10 02:55, 14:50, 20:00, 21:00; 26/10 02:50 | 24/10: 15:22 20:02 21:02 02:55; 25/10: 14:50 20:00 21:00 02:50 | 24/10 para primeira jornada; 25/10 para segunda | L-085 LEIS.md:119; CORTES.md:807 | DECIDIDO | |
+| 92 | 16/10 02:15, 03:15, 05:00, 20:59; 17/10 02:15, 03:15, 05:00 | 15/10 ou 16/10: primeira madrugada sem início; 16/10: 20:59 02:15 03:15 05:00 | 15/10 ou 16/10 para primeira madrugada | L-085 LEIS.md:119; L-088 LEIS.md:122 | BATIDA | Entrada de 15/10 |
+| 93 | 22/11 02:22, 03:22, 05:00 | 21/11 ou 22/11: 02:22 03:22 05:00, início pendente | 21/11 ou 22/11; marcos favorecem 21/11 | L-085 LEIS.md:119; L-088 LEIS.md:122 | BATIDA | Entrada de 21/11 |
+| 94 | 01/12 02:29, 03:29, 05:00, 20:59; 02/12 02:20, 05:00 | 30/11 ou 01/12: 02:29 03:29 05:00; 01/12: 20:59 02:20 05:00, intervalo incompleto | 30/11 ou 01/12 para primeira madrugada | L-085 LEIS.md:119; L-088 LEIS.md:122; L-033 LEIS.md:83 | BATIDA | Entrada de 30/11 |
+| 95 | 13/11 19:07; 14/11 02:00, 04:11, 05:11, 07:03, 07:04 | 13/11: 19:07 02:00, demais marcas pendentes; 14/11: jornada própria indeterminada | 13/11 para início; 13/11 ou 14/11 para marcas excedentes | L-085 LEIS.md:119; L-087 LEIS.md:121 | BATIDA | Identificar retorno, saída e marcas excedentes |
+| 96 | 10/11 21:54; 11/11 03:35, 04:31, 06:00 | 10/11: 21:54 03:35 04:31 06:00; 11/11: nenhuma | 10/11 | L-085 LEIS.md:119; L-087 LEIS.md:121; L-032 LEIS.md:82 | DECIDIDO | |
+| 97 | 19/12 03:01, 04:00, 07:00, 21:30; 20/12 03:08, 04:30, 07:00 | 18/12 ou 19/12: primeira madrugada; 19/12: 21:30 03:08 04:30 07:00 | 18/12 ou 19/12 para primeira madrugada | L-085 LEIS.md:119; L-087 LEIS.md:121; L-088 LEIS.md:122 | BATIDA | Entrada de 18/12 |
+| 98 | 19/12 21:30; 20/12 03:08, 04:30, 07:00, 22:13; 21/12 03:00, 04:32, 07:00 | 19/12: 21:30 03:08 04:30 07:00; 20/12: 22:13 03:00 04:32 07:00 | 19/12 para primeira jornada; 20/12 para segunda | L-085 LEIS.md:119; L-087 LEIS.md:121; L-032 LEIS.md:82 | DECIDIDO | |
+| 99 | 17/12 18:50; 18/12 00:00, 01:00, 07:00 | 17/12: 18:50 00:00 01:00 07:00; 18/12: nenhuma | 17/12 | L-085 LEIS.md:119; L-089 LEIS.md:123; CORTES.md:807 | DECIDIDO | |
+| 100 | 04/12 21:04; 05/12 00:00, 01:00, 05:01, 21:02; 06/12 00:06, 01:00, 05:00 | 04/12: 21:04 00:00 01:00 05:01; 05/12: 21:02 00:06 01:00 05:00 | 04/12 para folga trabalhada; 05/12 para jornada seguinte | L-085 LEIS.md:119; END-L2 CORTES.md:733; L-099 LEIS.md:124 | CADASTRO | Folga materializada de 04/12 |
+| 101 | 11/12 21:02; 12/12 00:00, 01:00, 05:00, 21:01; 13/12 00:05, 01:00, 05:00 | 11/12: 21:02 00:00 01:00 05:00; 12/12: 21:01 00:05 01:00 05:00 | 11/12 para folga trabalhada; 12/12 para jornada seguinte | L-085 LEIS.md:119; END-L2 CORTES.md:733; L-099 LEIS.md:124 | CADASTRO | Folga materializada de 11/12 |
+| 102 | 18/12 20:26; 19/12 00:01, 01:02, 05:27, 20:20; 20/12 00:00, 01:01, 05:25 | 18/12: 20:26 00:01 01:02 05:27; 19/12: 20:20 00:00 01:01 05:25 | 18/12 para folga trabalhada; 19/12 para jornada seguinte | L-085 LEIS.md:119; END-L2 CORTES.md:733; L-099 LEIS.md:124 | CADASTRO | Folga materializada de 18/12 |
+| 103 | 20/12 20:42; 21/12 00:00, 01:00, 05:24, 20:28; 22/12 00:00, 01:00, 05:25 | 20/12: 20:42 00:00 01:00 05:24; 21/12: 20:28 00:00 01:00 05:25 | 20/12 para folga trabalhada; 21/12 para jornada seguinte | L-085 LEIS.md:119; END-L2 CORTES.md:733; L-099 LEIS.md:124 | CADASTRO | Folga declarada de 20/12 |
+| 104 | 16/12 18:53, 22:00; 17/12 06:57 | 16/12: 18:53 22:00 06:57, retorno do intervalo ausente; 17/12: nenhuma | 16/12 | L-085 LEIS.md:119; L-033 LEIS.md:83 | DECIDIDO | |
+| 105 | 09/11 18:46; 10/11 06:46, 18:57; 11/11 06:57 | 09/11: 18:46 06:46; 10/11: 18:57 06:57 | 09/11 para primeira jornada; 10/11 para segunda | L-085 LEIS.md:119; CORTES.md:807 | DECIDIDO | |
+| 106 | 22/09 01:00 S | 21/09 ou 22/09: marca isolada 01:00 | 21/09 ou 22/09 | L-085 LEIS.md:119; L-088 LEIS.md:122 | BATIDA | Entrada e demais marcos da jornada |
+| 107 | 06/11 18:00; 07/11 01:00, 02:00, 06:01, 08:00 | 06/11: 18:00 01:00 02:00 06:01; 07/11: 08:00 espúria, jornada anterior completa | 06/11 para jornada; 07/11 para espúria | L-085 LEIS.md:119; RESPOSTA-LEI-A-TELA CORTES.md:778; CORTES.md:463 | DECIDIDO | |
+| 108 | 14/12 18:00; 15/12 01:00, 02:00, 05:59 | 14/12: 18:00 01:00 02:00 05:59; 15/12: nenhuma | 14/12 | L-085 LEIS.md:119; L-087 LEIS.md:121 | DECIDIDO | |
+| 109 | 18/12 18:00; 19/12 01:00, 01:59, 06:00, 08:00 | 18/12: 18:00 01:00 01:59 06:00; 19/12: 08:00 espúria, jornada anterior completa | 18/12 para jornada; 19/12 para espúria | L-085 LEIS.md:119; RESPOSTA-LEI-A-TELA CORTES.md:778; CORTES.md:463 | DECIDIDO | |
+| 110 | 03/10 18:31, 23:02; 04/10 00:00, 08:04 | 03/10: 18:31 23:02 00:00 08:04; 04/10: nenhuma | 03/10 | L-085 LEIS.md:119; PAR-PELO-TURNO-V2 CORTES.md:773; CORTES.md:813 | DECIDIDO | |
+| 111 | 31/10 18:40, 22:32; 01/11 00:00, 06:37 | 31/10: 18:40 22:32 00:00 06:37; 01/11: nenhuma | 31/10 | L-085 LEIS.md:119; PAR-PELO-TURNO-V2 CORTES.md:773 | DECIDIDO | |
+| 112 | 04/12 00:42, 01:37, 05:54 | 03/12 ou 04/12: 00:42 01:37 05:54, início pendente | 03/12 ou 04/12; marcos favorecem 03/12 | L-085 LEIS.md:119; L-088 LEIS.md:122 | BATIDA | Entrada de 03/12 |
+| 113 | 10/12 00:22 E, 01:21 S, 05:57 S | 09/12 ou 10/12: 00:22 01:21 05:57, início pendente | 09/12 ou 10/12 | L-085 LEIS.md:119; L-087 LEIS.md:121; L-088 LEIS.md:122 | BATIDA | Entrada inicial e confirmação dos marcos |
+| 114 | 02/10 18:30; 03/10 01:01, 02:32, 06:34, 06:56 | 02/10: 18:30 01:01 02:32 06:34; 06:56 sem atribuição conclusiva | 02/10 para jornada; 02/10 ou 03/10 para 06:56 | L-085 LEIS.md:119; L-088 LEIS.md:122; CORTES.md:778 | BATIDA | Confirmar finalidade da marca 06:56 |
+| 115 | 18/10 18:30; 19/10 01:01, 02:02, 06:32, 06:56 | 18/10: 18:30 01:01 02:02 06:32; 19/10: 06:56 espúria, jornada anterior completa | 18/10 para jornada; 19/10 para espúria | L-085 LEIS.md:119; RESPOSTA-LEI-A-TELA CORTES.md:778; CORTES.md:463 | DECIDIDO | |
+| 116 | 08/11 18:55; 09/11 06:58, 18:57; 10/11 07:02 | 08/11: 18:55 06:58; 09/11: 18:57 07:02 | 08/11 para primeira jornada; 09/11 para segunda | L-085 LEIS.md:119; CORTES.md:807 | DECIDIDO | |
+| 117 | 14/12 18:59; 15/12 06:56, 18:56; 16/12 07:00 | 14/12: 18:59 06:56; 15/12: 18:56 07:00 | 14/12 para primeira jornada; 15/12 para segunda | L-085 LEIS.md:119; CORTES.md:807 | DECIDIDO | |
+| 118 | 02/10 19:09; 03/10 07:00, 19:01; 04/10 00:02, 01:10, 07:00 | 02/10: 19:09 07:00; 03/10: 19:01 00:02 01:10 07:00 | 02/10 para primeira jornada; 03/10 para segunda | L-085 LEIS.md:119; CORTES.md:807 | DECIDIDO | |
+| 119 | 01/11 18:59; 02/11 07:03, 19:00; 03/11 00:09, 01:09, 06:59 | 01/11: 18:59 07:03; 02/11: 19:00 00:09 01:09 06:59 | 01/11 para primeira jornada; 02/11 para segunda | L-085 LEIS.md:119; CORTES.md:807 | DECIDIDO | |
+| 120 | 03/11 00:15 E, 01:29 E, 07:00 S | 02/11 ou 03/11: 00:15 01:29 07:00, início pendente | 02/11 ou 03/11 | L-085 LEIS.md:119; L-087 LEIS.md:121; L-088 LEIS.md:122 | BATIDA | Entrada de 02/11 e confirmação da pausa |
+| 121 | 08/12 18:57; 09/12 00:00, 01:10, 06:59 | 08/12: 18:57 00:00 01:10 06:59; 09/12: nenhuma | 08/12 | L-085 LEIS.md:119; L-087 LEIS.md:121; L-032 LEIS.md:82 | DECIDIDO | |
+| 122 | 20/09 22:56 E; 21/09 02:26 E, 03:26 S, 06:56 E, 23:15 S; 22/09 01:56 E, 02:56 S | 20/09 ou 21/09: 22:56 02:26 03:26 06:56, papéis pendentes; 21/09: 23:15 01:56 02:56, jornada incompleta | 20/09 ou 21/09 para primeiro grupo | L-020 LEIS.md:71; L-087 LEIS.md:121; L-085 LEIS.md:119 | LEI NAO RESPONDE | Papel das marcas em folga sem marcos na troca de vínculo |
+| 123 | 20/09 22:56; 21/09 02:26, 03:26, 06:56; 22/09 23:28; 23/09 02:06, 03:06, 09:28 | 20/09: grupo 22:56 02:26 03:26 06:56 com papéis pendentes; 22/09: 23:28 02:06 03:06 09:28 | 22/09 para segunda jornada; atribuição do primeiro grupo indeterminada | L-020 LEIS.md:71; L-087 LEIS.md:121; L-085 LEIS.md:119 | LEI NAO RESPONDE | Atribuição das marcas sem marcos no vínculo anterior |
+| 124 | 22/09 23:28; 23/09 02:06, 03:06, 09:28, 23:00; 24/09 07:01 | 22/09: 23:28 02:06 03:06 09:28; 23/09: 23:00 07:01, intervalo sem batidas | 22/09 para primeira jornada; 23/09 para segunda | L-085 LEIS.md:119; L-087 LEIS.md:121; L-033 LEIS.md:83 | DECIDIDO | |
+| 125 | 30/09 00:24, 02:01, 03:01, 09:30, 23:09; 01/10 01:09, 02:09, 07:00 | 29/09: 00:24 02:01 03:01 09:30; 30/09: 23:09 01:09 02:09 07:00 | 29/09 para entrada atrasada após meia-noite; 30/09 para segunda jornada | COL200-DIA-DO-TURNO CORTES.md:464; L-085 LEIS.md:119; L-087 LEIS.md:121 | DECIDIDO | |
+| 126 | 20/11 02:09, 03:09, 07:00 | 19/11 ou 20/11: 02:09 03:09 07:00, início pendente | 19/11 ou 20/11; marcos favorecem 19/11 | L-085 LEIS.md:119; L-088 LEIS.md:122 | BATIDA | Entrada de 19/11 |
+| 127 | 07/12 22:51; 08/12 02:05, 03:05, 23:30; 09/12 02:00, 03:01 | 07/12: 22:51 02:05, 03:05 provável retorno; 08/12: 23:30 02:00 03:01, saída ausente | 07/12 para primeiro início; 08/12 para segundo; final da primeira jornada indeterminado | L-085 LEIS.md:119; L-088 LEIS.md:122; CORTES.md:807 | BATIDA | Saídas finais das duas jornadas |
+| 128 | 14/12 22:54; 15/12 01:07, 02:06, 06:56, 23:41; 16/12 02:00, 03:01, 08:59 | 14/12: 22:54 01:07 02:06 06:56; 15/12: 23:41 02:00 03:01 08:59 | 14/12 para folga trabalhada; 15/12 para segunda jornada | L-085 LEIS.md:119; END-L2 CORTES.md:733; L-099 LEIS.md:124 | CADASTRO | Folga materializada de 14/12 |
+| 129 | 22/09 18:00; 23/09 06:00 | 22/09: 18:00 06:00; 23/09: nenhuma | 22/09 | L-085 LEIS.md:119; L-020 LEIS.md:71; L-099 LEIS.md:124 | CADASTRO | Fase do 12x36 após mudança de vínculo |
+| 130 | 24/09 18:00; 25/09 06:00 | 24/09: 18:00 06:00; 25/09: nenhuma | 24/09 | L-085 LEIS.md:119; L-020 LEIS.md:71; L-099 LEIS.md:124 | CADASTRO | Fase do 12x36 regenerada |
+| 131 | 15/11 05:54 E, 18:21 E; 16/11 06:01 S | 14/11 ou 15/11: 05:54 sem par confirmado; 15/11: 18:21 06:01; 16/11: nenhuma confirmada | 15/11 para jornada noturna; marca 05:54 pendente | L-085 LEIS.md:119; L-088 LEIS.md:122 | BATIDA | Confirmar origem e par da marca 05:54 |
+| 132 | 21/11 01:04, 01:50, 06:00 | 20/11 ou 21/11: 01:04 01:50 06:00, início pendente | 20/11 ou 21/11; marcos favorecem 20/11 | L-085 LEIS.md:119; L-088 LEIS.md:122 | BATIDA | Entrada de 20/11 |
+| 133 | 21/11 01:04, 01:50, 06:00 | 20/11 ou 21/11: 01:04 01:50 06:00, início pendente | 20/11 ou 21/11; marcos favorecem 20/11 | L-085 LEIS.md:119; L-088 LEIS.md:122 | BATIDA | Entrada de 20/11 |
+| 134 | 04/12 16:20, 20:06, 21:08; 05/12 00:00, 15:06, 18:48, 19:48, 23:00 | 04/12: 16:20 20:06 21:08 00:00; 05/12: 15:06 18:48 19:48 23:00 | 04/12 para folga trabalhada; 05/12 para segunda jornada | L-085 LEIS.md:119; CORTES.md:807 | DECIDIDO | |
+| 135 | 11/12 15:55, 20:01, 21:00; 12/12 00:04, 15:19, 19:08, 20:08 | 11/12: 15:55 20:01 21:00 00:04; 12/12: 15:19 19:08 20:08, jornada aberta | 11/12 para saída 00:04; 12/12 para novo início | L-085 LEIS.md:119; L-088 LEIS.md:122 | DECIDIDO | |
+| 136 | 21/09 05:31 E | 20/09 ou 21/09: marca isolada 05:31 | 20/09 ou 21/09 | L-085 LEIS.md:119; L-087 LEIS.md:121; CORTES.md:693 | BATIDA | Entrada real e papel da marca 05:31 |
+| 137 | 05/10 00:07 S, 07:19 S | 04/10 ou 05/10: 00:07 07:19, início pendente | 04/10 ou 05/10 | L-085 LEIS.md:119; L-088 LEIS.md:122 | BATIDA | Entrada inicial e retorno do intervalo |
+| 138 | 24/10 18:40; 25/10 08:50 | 24/10: 18:40 08:50, intervalo sem batidas; 25/10: nenhuma | 24/10 | L-085 LEIS.md:119; L-033 LEIS.md:83; CORTES.md:813 | DECIDIDO | |
+| 139 | 07/11 18:28; 08/11 06:30 | 07/11: 18:28 06:30, intervalo sem batidas; 08/11: nenhuma | 07/11 | L-085 LEIS.md:119; L-033 LEIS.md:83 | DECIDIDO | |
+| 140 | 11/11 19:10; 12/11 07:04 | 11/11: 19:10 07:04, intervalo sem batidas; 12/11: nenhuma | 11/11 | L-085 LEIS.md:119; L-033 LEIS.md:83 | DECIDIDO | |
+| 141 | 08/12 06:20 E, 06:26 S | 07/12 ou 08/12: 06:20 06:26, natureza do par indeterminada | 07/12 ou 08/12 | L-085 LEIS.md:119; L-087 LEIS.md:121; L-088 LEIS.md:122 | BATIDA | Entrada de 07/12 ou confirmação de trabalho curto em 08/12 |
+| 142 | 23/09 06:59, 11:08, 12:00, 16:02; 24/09 07:01, 11:27, 12:30, 16:00 | 23/09: 06:59 11:08 12:00 16:02; 24/09: 07:01 11:27 12:30 16:00 | 23/09 para saída 16:02; 24/09 para entrada 07:01 | L-087 LEIS.md:121; L-020 LEIS.md:71; L-085 LEIS.md:119 | DECIDIDO | |
+| 143 | 24/09 07:01, 11:27, 12:30, 16:00; 25/09 07:01, 11:20, 12:22, 16:04 | 24/09: 07:01 11:27 12:30 16:00; 25/09: 07:01 11:20 12:22 16:04 | 24/09 para primeira jornada comercial; 25/09 para segunda | L-087 LEIS.md:121; L-020 LEIS.md:71; L-085 LEIS.md:119 | DECIDIDO | |
+| 144 | 03/10 19:00; 04/10 02:00, 03:00, 07:00 | 03/10: 19:00 02:00 03:00 07:00; 04/10: nenhuma | 03/10 | L-085 LEIS.md:119; L-020 LEIS.md:71; L-099 LEIS.md:124 | CADASTRO | Fase do 12x36 |
+| 145 | 07/10 19:00; 08/10 02:00, 03:00, 07:00 | 07/10: 19:00 02:00 03:00 07:00; 08/10: nenhuma | 07/10 | L-085 LEIS.md:119; L-020 LEIS.md:71; L-099 LEIS.md:124 | CADASTRO | Fase do 12x36 |
+| 146 | 11/10 19:00; 12/10 02:00, 03:00, 07:00 | 11/10: 19:00 02:00 03:00 07:00; 12/10: nenhuma | 11/10 | L-085 LEIS.md:119; L-020 LEIS.md:71; L-099 LEIS.md:124 | CADASTRO | Fase do 12x36 |
+| 147 | 13/10 19:00; 14/10 02:00, 03:00, 07:00 | 13/10: 19:00 02:00 03:00 07:00; 14/10: nenhuma | 13/10 | L-085 LEIS.md:119; L-020 LEIS.md:71; L-099 LEIS.md:124 | CADASTRO | Fase do 12x36 |
+| 148 | 19/10 19:00; 20/10 02:00, 03:00, 07:00 | 19/10: 19:00 02:00 03:00 07:00; 20/10: nenhuma | 19/10 | L-085 LEIS.md:119; L-020 LEIS.md:71; L-099 LEIS.md:124 | CADASTRO | Fase do 12x36 |
+| 149 | 27/10 19:00; 28/10 02:00, 03:00, 07:00 | 27/10: 19:00 02:00 03:00 07:00; 28/10: nenhuma | 27/10 | L-085 LEIS.md:119; L-020 LEIS.md:71; L-099 LEIS.md:124 | CADASTRO | Fase do 12x36 |
+| 150 | 29/10 19:00; 30/10 02:00, 03:00, 07:00 | 29/10: 19:00 02:00 03:00 07:00; 30/10: nenhuma | 29/10 | L-085 LEIS.md:119; L-020 LEIS.md:71; L-099 LEIS.md:124 | CADASTRO | Fase do 12x36 |
+| 151 | 02/11 19:00; 03/11 02:00, 03:00, 07:00 | 02/11: 19:00 02:00 03:00 07:00; 03/11: nenhuma | 02/11 | L-085 LEIS.md:119; L-020 LEIS.md:71; L-099 LEIS.md:124 | CADASTRO | Fase do 12x36 |
+| 152 | 04/11 19:00; 05/11 02:00, 03:00, 07:00 | 04/11: 19:00 02:00 03:00 07:00; 05/11: nenhuma | 04/11 | L-085 LEIS.md:119; L-020 LEIS.md:71; L-099 LEIS.md:124 | CADASTRO | Fase do 12x36 |
+| 153 | 08/11 19:00; 09/11 02:00, 03:00, 07:00 | 08/11: 19:00 02:00 03:00 07:00; 09/11: nenhuma | 08/11 | L-085 LEIS.md:119; L-020 LEIS.md:71; L-099 LEIS.md:124 | CADASTRO | Fase do 12x36 |
+| 154 | 18/11 19:09; 19/11 02:00, 03:00, 07:00 | 18/11: 19:09 02:00 03:00 07:00; 19/11: nenhuma | 18/11 | L-085 LEIS.md:119; L-020 LEIS.md:71; L-099 LEIS.md:124 | CADASTRO | Fase do 12x36 |
+| 155 | 24/11 19:00; 25/11 02:00, 03:00, 07:00 | 24/11: 19:00 02:00 03:00 07:00; 25/11: nenhuma | 24/11 | L-085 LEIS.md:119; L-020 LEIS.md:71; L-099 LEIS.md:124 | CADASTRO | Fase do 12x36 |
+
+### Contagem por balde
+
+Contagem das linhas desta tabela.
+
+| Balde | Casos |
+|---|---:|
+| DECIDIDO | 28 |
+| BATIDA | 20 |
+| CADASTRO | 19 |
+| LEI NAO RESPONDE | 2 |
+| **Total** | **69** |
+
+### Perguntas de lei
+
+1. Como determinar os papéis e o dia de um conjunto de batidas com tipos incompatíveis, iniciado em folga sem marcos declarados, na fronteira entre dois vínculos? Casos **122 e 123**, **1 pessoa**. L-020, L-085 e L-087 (LEIS.md:71, LEIS.md:119, LEIS.md:121).
+
+Resposta entregue no chat, respeitando a instrução de somente leitura. Nenhum arquivo criado ou alterado.
+
+## 24/12 06:55 · sessao c0b36118d988 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
+
+RESUMO: achado | casos 75 de 75 | proximo: consolidar partes 1 a 5 | onde: app/docs/LEIS.md:155
+
+**Parte 3 de 5 — DIA-DA-BATIDA-JUIZ-UNICO**
+
+Foto de 24/12/2026. Os fatos de cada linha correspondem ao respectivo caso do anexo `x_1_ficha.md`, fornecido sem numeração de linhas. Verificação independente em produção [nao verificado].
+
+Referências da tabela:
+
+- `LEIS.md` = `app/docs/LEIS.md`.
+- `CORTES.md` = `app/docs/CORTES.md`.
+
+A L-033 permite decidir o dia quando estão identificadas as pontas da jornada e falta somente batida de intervalo (LEIS.md:83). O símbolo `?` indica pertencimento ou papel de uma batida ainda indeterminado [nao verificado].
+
+| n | Batidas que decidem (DD/MM HH:MM) | Jornada: DIA → batidas dela | Dia certo entre as datas em questão | Lei | Balde | O que falta |
+|---:|---|---|---|---|---|---|
+| 156 | 21/09 00:00, 03:56, 05:18, 07:51, 23:45; 22/09 04:02, 05:24, 07:50 | 20/09: 00:00 03:56 05:18 07:51; 21/09: 23:45 04:02 05:24 07:50 | 20/09 para o primeiro turno; 21/09 para o segundo | L-085, LEIS.md:119; COL200, CORTES.md:464 | DECIDIDO | |
+| 157 | 01/10 01:01, 03:55, 04:40, 07:50 | 30/09: 01:01 03:55 04:40 07:50; 01/10: nenhuma | 30/09, marco de entrada 23:50 mais próximo | L-085, LEIS.md:119; COL200, CORTES.md:464 | DECIDIDO | |
+| 158 | 11/11 00:02, 04:10, 05:01, 07:51, 23:49; 12/11 03:59, 04:43, 07:50 | 10/11: 00:02 04:10 05:01 07:51; 11/11: 23:49 03:59 04:43 07:50 | 10/11 e 11/11, respectivamente | L-085, LEIS.md:119; COL200, CORTES.md:464 | DECIDIDO | |
+| 159 | 01/12 23:46; 02/12 03:52, 07:50, 23:53; 03/12 04:53, 07:50 | 01/12: 23:46 03:52 07:50; 02/12: 23:53 04:53 07:50 | 01/12, folga trabalhada; 02/12, jornada seguinte. Furos de intervalo | L-033, L-085, L-086, LEIS.md:83,119-120 | DECIDIDO | |
+| 160 | 08/12 23:53; 09/12 03:51, 07:50, 23:54; 10/12 04:48, 05:41, 07:52 | 08/12: 23:53 03:51 07:50; 09/12: 23:54 04:48 05:41 07:52 | 08/12, folga trabalhada; 09/12, jornada seguinte | L-033, L-085, L-086, LEIS.md:83,119-120 | DECIDIDO | |
+| 161 | 15/12 23:46; 16/12 07:48 | 15/12: 23:46 07:48; 16/12: nenhuma | 15/12, folga trabalhada | L-085, L-086, LEIS.md:119-120 | DECIDIDO | |
+| 162 | 17/12 19:24; 18/12 00:07, 00:58, 04:58, 19:25; 19/12 00:47, 01:27, 05:03 | 17/12: 19:24 00:07 00:58 04:58; 18/12: 19:25 00:47 01:27 05:03 | 17/12 e 18/12, respectivamente | L-085, L-086, LEIS.md:119-120 | DECIDIDO | |
+| 163 | 18/12 19:25; 19/12 00:47, 01:27, 05:03, 19:25; 20/12 01:37, 03:01, 05:01 | 18/12: 19:25 00:47 01:27 05:03; 19/12: 19:25 01:37 03:01 05:01 | 18/12 e 19/12 | L-084, L-085, LEIS.md:118-119 | DECIDIDO | |
+| 164 | 19/12 19:25; 20/12 01:37, 03:01, 05:01, 19:20; 21/12 00:57, 01:49, 04:53 | 19/12: 19:25 01:37 03:01 05:01; 20/12: 19:20 00:57 01:49 04:53 | 19/12 e 20/12 | L-084, L-085, LEIS.md:118-119 | DECIDIDO | |
+| 165 | 20/12 19:20; 21/12 00:57, 01:49, 04:53 | 20/12: 19:20 00:57 01:49 04:53; 21/12: nenhuma | 20/12 | L-085, LEIS.md:119 | DECIDIDO | |
+| 166 | 23/10 07:00, 19:00; 24/10 07:00 | 23/10: 19:00 07:00; 24/10: nenhuma; 23/10 07:00 solta | 23/10 para o par completo; saída anterior indeterminada | L-085, L-087, L-099, LEIS.md:119,121,124 | BATIDA | Origem da saída retroativa de 23/10 07:00 |
+| 167 | 30/10 07:00 S | 29/10: entrada? 07:00; 30/10: possível batida avulsa | 29/10 pelo marco de saída; início real indeterminado entre 29/10 e 30/10 | L-020, L-087, LEIS.md:71,121 | BATIDA | Entrada efetiva |
+| 168 | 20/11 08:10 E, 19:27 E; 21/11 06:50 S | 20/11: 19:27 06:50; 08:10?; 21/11: nenhuma jornada confirmada | 20/11 para o par noturno; pertencimento da primeira entrada incerto | L-087, L-099, LEIS.md:121,124; CORTES.md:1506 | BATIDA | Papel da entrada 08:10 e eventual saída intermediária |
+| 169 | 21/12 06:54 E, 20:01 E | 20/12: 06:54?; 21/12: 06:54? 20:01? | 20/12 ou 21/12 | L-085, L-087, L-099, LEIS.md:119,121,124 | BATIDA | Entrada do dia 20, saídas e papel da marca 06:54 |
+| 170 | 10/10 09:00, 16:00, 18:57, 21:00; 11/10 02:22, 03:43, 07:28 | 10/10: 09:00 16:00 18:57 21:00; 11/10: 02:22 03:43? 07:28? | 10/10 para o trecho diurno; 10/10 ou 11/10 para a madrugada | L-085, L-087, LEIS.md:119,121; PAR-PELO-TURNO, CORTES.md:773 | BATIDA | Confirmação das marcas manuais e do turno noturno |
+| 171 | 19/09 18:59; 20/09 19:00; 21/09 07:00, 19:00; 22/09 07:00 | 20/09: 19:00 07:00; 21/09: 19:00 07:00; entrada de 19/09 aberta | 20/09 e 21/09 para os respectivos pares | L-020, L-085, L-099, LEIS.md:71,119,124 | CADASTRO | Célula de 20/09 vinculada a V1 fora da vigência informada |
+| 172 | 23/09 07:00, 18:58; 24/09 06:45 | 23/09: 18:58 06:45; 24/09: nenhuma; 23/09 07:00 solta | 23/09 para o par completo | L-085, L-087, L-099, LEIS.md:119,121,124 | BATIDA | Entrada correspondente à saída retroativa 07:00 |
+| 173 | 25/09 07:02, 19:00; 26/09 06:45 | 25/09: 19:00 06:45; 26/09: nenhuma; 25/09 07:02 solta | 25/09 para o par completo | L-085, L-087, L-099, LEIS.md:119,121,124 | BATIDA | Origem da saída retroativa 07:02 |
+| 174 | 27/09 07:01, 18:57; 28/09 07:00 | 27/09: 18:57 07:00; 28/09: nenhuma; 27/09 07:01 solta | 27/09 para o par completo | L-085, L-087, LEIS.md:119,121 | BATIDA | Entrada correspondente à primeira saída |
+| 175 | 08/10 19:06; 09/10 06:52; 10/10 07:00 S | 08/10: 19:06 06:52; 09/10: entrada? 07:00 | 08/10 para o par real; 09/10 para o marco de saída retroativo | L-020, L-085, L-099, LEIS.md:71,119,124 | CADASTRO | Conferir fase declarada e entrada de 09/10 |
+| 176 | 10/10 19:10; 11/10 06:56; 12/10 07:00 S | 10/10: 19:10 06:56; 11/10: entrada? 07:00 | 10/10 para o par real | L-020, L-085, L-099, LEIS.md:71,119,124 | CADASTRO | Fase do 12x36 e entrada de 11/10 |
+| 177 | 12/10 18:51; 13/10 06:59; 14/10 07:00 S | 12/10: 18:51 06:59; 13/10: entrada? 07:00 | 12/10 para o par do feriado | L-085, L-086, L-099, LEIS.md:119-120,124 | CADASTRO | Fase declarada e entrada de 13/10 |
+| 178 | 13/10 06:59 S; 14/10 07:00 S | 13/10: entrada? 07:00 de 14/10; 14/10: pertencimento real indeterminado | 13/10 ou 14/10 para a saída retroativa | L-020, L-087, L-099, LEIS.md:71,121,124 | BATIDA | Entrada correspondente à saída de 14/10 |
+| 179 | 16/10 18:48; 17/10 06:50; 18/10 07:00 S | 16/10: 18:48 06:50; 17/10: entrada? 07:00 | 16/10 para o par real | L-020, L-085, L-099, LEIS.md:71,119,124 | CADASTRO | Fase declarada e entrada de 17/10 |
+| 180 | 18/10 18:59; 19/10 06:52; 20/10 07:00 S | 18/10: 18:59 06:52; 19/10: entrada? 07:00 | 18/10 para o par real | L-020, L-085, L-099, LEIS.md:71,119,124 | CADASTRO | Fase declarada e entrada de 19/10 |
+| 181 | 20/10 18:53; 21/10 06:55; 22/10 07:00 S | 20/10: 18:53 06:55; 21/10: entrada? 07:00 | 20/10 para o par real | L-020, L-085, L-099, LEIS.md:71,119,124 | CADASTRO | Fase declarada e entrada de 21/10 |
+| 182 | 20/10 18:53; 21/10 06:55; 22/10 07:00 S | 20/10: 18:53 06:55; 21/10: entrada? 07:00 | 20/10 para o par real | L-020, L-085, L-099, LEIS.md:71,119,124 | CADASTRO | Fase declarada e entrada de 21/10 |
+| 183 | 24/10 19:11; 25/10 06:58; 26/10 07:00 S | 24/10: 19:11 06:58; 25/10: entrada? 07:00 | 24/10 para o par real | L-020, L-085, L-099, LEIS.md:71,119,124 | CADASTRO | Fase declarada e entrada de 25/10 |
+| 184 | 26/10 19:03; 27/10 06:46; 28/10 07:00 S | 26/10: 19:03 06:46; 27/10: entrada? 07:00 | 26/10 para o par real | L-020, L-085, L-099, LEIS.md:71,119,124 | CADASTRO | Fase declarada e entrada de 27/10 |
+| 185 | 28/10 18:55; 29/10 06:58, 19:00; 30/10 07:00 | Par 18:55–06:58 atravessa a troca V1→V2; 29/10: 19:00 07:00 | 28/10 pela L-085; alcance da L-132 sobre o primeiro par indeterminado | L-085, L-132, LEIS.md:119,155 | LEI NAO RESPONDE | Alcance da proibição de atravessar vínculo sobre um par contínuo |
+| 186 | 29/10 19:00; 30/10 07:00 | 29/10: 19:00 07:00; 30/10: nenhuma | 29/10 | L-085, L-087, LEIS.md:119,121 | DECIDIDO | |
+| 187 | 01/11 18:53; 02/11 06:59, 19:00; 03/11 07:00 | 01/11: 18:53 06:59; 02/11: 19:00 07:00 | 01/11 e 02/11 | L-020, L-085, L-099, LEIS.md:71,119,124 | CADASTRO | Conferir fase e trabalho nas folgas intercaladas |
+| 188 | 03/11 18:57; 04/11 06:59, 19:00; 05/11 07:00 | 03/11: 18:57 06:59; 04/11: 19:00 07:00 | 03/11 e 04/11 | L-020, L-085, L-099, LEIS.md:71,119,124 | CADASTRO | Conferir fase e trabalho nas folgas intercaladas |
+| 189 | 05/11 18:52; 06/11 07:02, 19:00; 07/11 07:00 | 05/11: 18:52 07:02; 06/11: 19:00 07:00 | 05/11 e 06/11 | L-020, L-085, L-099, LEIS.md:71,119,124 | CADASTRO | Conferir fase e trabalho nas folgas intercaladas |
+| 190 | 07/11 19:07; 08/11 06:48, 19:00; 09/11 07:00 | 07/11: 19:07 06:48; 08/11: 19:00 07:00 | 07/11 e 08/11 | L-020, L-085, L-099, LEIS.md:71,119,124 | CADASTRO | Conferir fase e trabalho nas folgas intercaladas |
+| 191 | 09/11 19:00; 10/11 06:59, 19:00; 11/11 18:58 E | 09/11: 19:00 06:59; 10/11: 19:00 sem saída | 09/11 para o par fechado; 10/11 para a entrada aberta | L-085, L-088, LEIS.md:119,122 | BATIDA | Saída da jornada de 10/11 |
+| 192 | 11/11 18:58; 12/11 07:02, 19:00; 13/11 19:01 E | 11/11: 18:58 07:02; 12/11: 19:00 sem saída | 11/11 para o par fechado; 12/11 para a entrada aberta | L-085, L-088, LEIS.md:119,122 | BATIDA | Saída da jornada de 12/11 |
+| 193 | 13/11 19:01; 14/11 07:01, 19:00; 15/11 07:00 | 13/11: 19:01 07:01; 14/11: 19:00 07:00 | 13/11 e 14/11 | L-020, L-085, L-099, LEIS.md:71,119,124 | CADASTRO | Conferir fase e trabalho na folga |
+| 194 | 27/11 19:04; 28/11 07:00 | 27/11: 19:04 07:00; 28/11: nenhuma | 27/11 | L-020, L-085, L-099, LEIS.md:71,119,124 | CADASTRO | Fase do 12x36, sequência de plantões reais em folgas |
+| 195 | 29/11 18:53; 30/11 06:58 | 29/11: 18:53 06:58; 30/11: nenhuma | 29/11 | L-020, L-085, L-099, LEIS.md:71,119,124 | CADASTRO | Fase do 12x36 |
+| 196 | 05/12 19:24; 06/12 07:01 | 05/12: 19:24 07:01; 06/12: nenhuma | 05/12 | L-020, L-085, L-099, LEIS.md:71,119,124 | CADASTRO | Fase do 12x36 |
+| 197 | 07/12 18:57; 08/12 07:00 | 07/12: 18:57 07:00; 08/12: nenhuma | 07/12 | L-020, L-085, L-099, LEIS.md:71,119,124 | CADASTRO | Fase do 12x36 |
+| 198 | 09/12 19:01; 10/12 06:59 | 09/12: 19:01 06:59; 10/12: nenhuma | 09/12, inclusive a saída no dia civil do feriado | L-020, L-085, L-099, LEIS.md:71,119,124 | CADASTRO | Fase do 12x36 |
+| 199 | 11/12 18:58; 12/12 07:00 | 11/12: 18:58 07:00; 12/12: nenhuma | 11/12 | L-020, L-085, L-099, LEIS.md:71,119,124 | CADASTRO | Fase do 12x36 |
+| 200 | 15/12 19:08; 16/12 07:00 | 15/12: 19:08 07:00; 16/12: nenhuma | 15/12 | L-020, L-085, L-099, LEIS.md:71,119,124 | CADASTRO | Fase do 12x36 |
+| 201 | 25/11 05:27 E, 05:30 S | 24/11: 05:27? 05:30?; 25/11: possível par curto | 24/11 ou 25/11 | L-087, L-099, LEIS.md:121,124; CORTES.md:1506 | BATIDA | Entrada noturna e papel do par de menos de três minutos |
+| 202 | 24/10 10:11 S, 18:24 E; 25/10 10:10 S, 18:14 E, 18:20 S | 24/10: 18:24 10:10; 25/10: 18:14 18:20?; 24/10 10:11 solta | 24/10 para o par noturno; 24/10 ou 25/10 para o par curto, se válido | L-085, L-087, LEIS.md:119,121; CORTES.md:773,1506 | BATIDA | Origem da saída 10:11 e validade do par curto |
+| 203 | 17/12 19:35; 18/12 00:00, 01:00, 05:00, 19:34; 19/12 00:00, 01:00, 05:00 | 17/12: 19:35 00:00 01:00 05:00; 18/12: 19:34 00:00 01:00 05:00 | 17/12 e 18/12 | L-084, L-085, LEIS.md:118-119 | DECIDIDO | |
+| 204 | 18/12 19:34; 19/12 00:00, 01:00, 05:00, 19:31; 20/12 00:00, 01:00, 05:00 | 18/12: 19:34 00:00 01:00 05:00; 19/12: 19:31 00:00 01:00 05:00 | 18/12 e 19/12, este último folga trabalhada | L-085, L-086, LEIS.md:119-120 | DECIDIDO | |
+| 205 | 19/12 19:31; 20/12 00:00, 01:00, 05:00, 19:34; 21/12 00:00, 01:00, 05:00 | 19/12: 19:31 00:00 01:00 05:00; 20/12: 19:34 00:00 01:00 05:00 | 19/12 e 20/12 | L-085, L-086, LEIS.md:119-120 | DECIDIDO | |
+| 206 | 20/12 19:34; 21/12 00:00, 01:00, 05:00, 19:34; 22/12 00:00, 01:00, 05:00 | 20/12: 19:34 00:00 01:00 05:00; 21/12: 19:34 00:00 01:00 05:00 | 20/12 e 21/12 | L-084, L-085, LEIS.md:118-119 | DECIDIDO | |
+| 207 | 20/12 19:34; 21/12 00:00, 01:00, 05:00, 19:34; 22/12 00:00, 01:00, 05:00 | 20/12: 19:34 00:00 01:00 05:00; 21/12: 19:34 00:00 01:00 05:00 | 20/12 e 21/12 | L-084, L-085, LEIS.md:118-119 | DECIDIDO | |
+| 208 | 25/09 18:57 E, 19:04 E; 26/09 06:56 S | 25/09: 18:57 ou 19:04 → 06:56; 26/09: nenhuma | 25/09 para qualquer das entradas candidatas | L-085, L-087, L-099, LEIS.md:119,121,124 | BATIDA | Qual entrada é válida |
+| 209 | 29/09 08:13 E, 18:55 S; 30/09 06:55 E | 29/09: 08:13 18:55 ou 18:55 06:55; 30/09: 06:55? | 29/09 ou 30/09 para a última batida | L-087, L-099, LEIS.md:121,124 | BATIDA | Papéis reais das três marcas e conteúdo da justificativa aprovada |
+| 210 | 03/10 18:57; 04/10 09:35 | 03/10: 18:57 09:35; 04/10: nenhuma | 03/10 | L-084, L-085, LEIS.md:118-119; CORTES.md:773 | DECIDIDO | |
+| 211 | 13/12 06:57 E | 12/12: entrada? 06:57?; 13/12: 06:57? | 12/12 ou 13/12 | L-087, L-099, LEIS.md:121,124 | BATIDA | Papel de 06:57 e batida complementar |
+| 212 | 02/10 22:00; 03/10 02:00, 03:00, 06:00 | 02/10: 22:00 02:00 03:00 06:00; 03/10: nenhuma | 02/10 | L-020, L-085, L-099, LEIS.md:71,119,124 | CADASTRO | Conferir fase e trabalho na folga anterior à troca de escala |
+| 213 | 09/11 16:01, 20:00, 21:00; 10/11 00:00 | 09/11: 16:01 20:00 21:00 00:00; 10/11: nenhuma | 09/11 | L-020, L-085, L-099, LEIS.md:71,119,124 | CADASTRO | Folga declarada em 09/11 e jornada prevista de 10/11 |
+| 214 | 14/12 22:00; 15/12 02:00, 03:00, 06:00 | 14/12: 22:00 02:00 03:00 06:00; 15/12: nenhuma | 14/12, folga trabalhada. A cauda pertence ao dia anterior ao atestado | L-085, L-086, L-089, LEIS.md:119-120,123 | DECIDIDO | |
+| 215 | 24/10 19:24; 25/10 03:14, 04:13, 09:09 | 24/10: 19:24 03:14 04:13 09:09; 25/10: nenhuma | 24/10 | L-085, L-115, LEIS.md:119,158 | DECIDIDO | |
+| 216 | 25/10 22:50; 26/10 02:02, 03:02, 06:50, 22:52; 27/10 02:00, 03:00, 06:50 | 25/10: 22:50 02:02 03:02 06:50; 26/10: 22:52 02:00 03:00 06:50 | 25/10, folga trabalhada; 26/10, jornada seguinte | L-085, L-086, LEIS.md:119-120 | DECIDIDO | |
+| 217 | 01/12 22:50; 02/12 02:00, 03:00, 06:50, 22:50; 03/12 02:00, 03:00, 06:50 | 01/12: 22:50 02:00 03:00 06:50; 02/12: 22:50 02:00 03:00 06:50 | 01/12 e 02/12 | L-085, L-086, LEIS.md:119-120 | DECIDIDO | |
+| 218 | 08/12 22:50; 09/12 02:00, 03:00, 06:50, 22:50; 10/12 02:00, 03:00, 06:50 | 08/12: 22:50 02:00 03:00 06:50; 09/12: 22:50 02:00 03:00 06:50 | 08/12 e 09/12 | L-085, L-086, LEIS.md:119-120 | DECIDIDO | |
+| 219 | 15/12 22:50; 16/12 02:00, 03:00, 06:50 | 15/12: 22:50 02:00 03:00 06:50; 16/12: nenhuma | 15/12, folga trabalhada | L-085, L-086, LEIS.md:119-120 | DECIDIDO | |
+| 220 | 19/12 21:30; 20/12 01:58, 03:00, 06:50, 21:30; 21/12 21:30 E | 19/12: 21:30 01:58 03:00 06:50; 20/12: 21:30 sem saída | 19/12 para o turno fechado; 20/12 para a entrada aberta | L-085, L-088, LEIS.md:119,122 | BATIDA | Saída da jornada de 20/12 |
+| 221 | 11/10 06:59 S | 10/10: entrada? 06:59; 11/10: possível batida avulsa | 10/10 pelo marco previsto; início real 10/10 ou 11/10 | L-020, L-087, LEIS.md:71,121 | BATIDA | Entrada efetiva |
+| 222 | 19/10 07:00 S | 18/10: entrada? 07:00; 19/10: possível batida avulsa | 18/10 pelo marco previsto; início real 18/10 ou 19/10 | L-020, L-087, LEIS.md:71,121 | BATIDA | Entrada efetiva da saída retroativa |
+| 223 | 03/10 18:55; 04/10 09:49 | 03/10: 18:55 09:49; 04/10: nenhuma | 03/10, com intervalo não batido | L-033, L-085, LEIS.md:83,119; CORTES.md:773 | DECIDIDO | |
+| 224 | 10/10 02:00 S, 02:59 E, 07:03 S | 09/10: entrada? 02:00 02:59 07:03; 10/10: possível jornada própria do segundo par | 09/10 pelos marcos; 09/10 ou 10/10 quanto ao início real | L-020, L-085, L-087, LEIS.md:71,119,121 | BATIDA | Entrada anterior à primeira saída |
+| 225 | 12/10 01:50 S, 03:00 E, 07:05 S | 11/10: entrada? 01:50 03:00 07:05; 12/10: possível jornada própria do segundo par | 11/10 ou 12/10 | L-020, L-085, L-087, LEIS.md:71,119,121 | BATIDA | Entrada efetiva antes de 01:50 |
+| 226 | 27/10 18:52; 28/10 01:50, 02:48, 07:01, 07:10 E | 27/10: 18:52 01:50 02:48 07:01; 28/10: 07:10 como sobra após jornada completa | 27/10 para o turno; 28/10 para a sobra | L-085, L-087, LEIS.md:119,121; CORTES.md:463,778 | DECIDIDO | |
+| 227 | 07/12 01:51 S, 02:50 E, 06:59 S | 06/12: entrada? 01:51 02:50 06:59; 07/12: possível jornada própria do segundo par | 06/12 ou 07/12 | L-020, L-085, L-087, LEIS.md:71,119,121 | BATIDA | Entrada anterior a 01:51 |
+| 228 | 22/09 19:06, 22:14; 23/09 01:00, 07:04 S, 07:04 E | 22/09: 19:06 22:14 01:00 07:04 S; 23/09: 07:04 E solta? | 22/09 para os pares fechados; 22/09 ou 23/09 para a última marca | L-085, L-087, L-115, LEIS.md:119,121,158 | BATIDA | Papel da marca 07:04:42 e eventual saída correspondente |
+| 229 | 29/11 18:52, 22:57 S; 30/11 06:59 S | 29/11: 18:52 22:57 06:59; 30/11: nenhuma | 29/11, com retorno do intervalo ausente | L-033, L-085, LEIS.md:83,119 | DECIDIDO | |
+| 230 | 09/12 18:54; 10/12 00:12 | 09/12: 18:54 00:12, retorno? saída final?; 10/12: nenhuma jornada identificada | 09/12 para o par conhecido | L-085, L-088, LEIS.md:119,122; CONTRATO-20, CORTES.md:577 | BATIDA | Saber se saiu definitivamente à meia-noite ou deixou de bater o retorno e a saída |
+
+### Contagem por balde
+
+Contagem derivada das 75 linhas acima.
+
+| Balde | Casos |
+|---|---:|
+| DECIDIDO | 26 |
+| BATIDA | 24 |
+| CADASTRO | 24 |
+| LEI NAO RESPONDE | 1 |
+| **Total** | **75** |
+
+### Perguntas de lei distintas
+
+- Quando um único par começa antes da troca de vínculo e termina depois dela, como conciliar a atribuição integral ao dia de início da L-085 com a proibição de atravessar a troca da L-132, cujo exemplo trata de dois pares separados? **Caso 185 — 1 pessoa.** (LEIS.md:119,155).
+
+## 24/12 06:55 · sessao d975547fb58e · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
+
+RESUMO: achado | casos 73 de 73 | proximo: parte 5 | onde: app/docs/LEIS.md:119
+
+**DIA-DA-BATIDA-JUIZ-UNICO — item (2), parte 4 de 5**
+
+Referências abreviadas na tabela: `LEIS.md` e `CORTES.md` correspondem aos documentos em `app/docs/`.
+
+As batidas e os cadastros são os da ficha x_1, identificados pelo número do caso, sem confirmação independente de produção [nao verificado].
+
+A classificação considera que uma folga efetivamente trabalhada pode ter jornada própria, conforme L-085, L-086 e CORTES.md:807. O balde CADASTRO identifica incompatibilidades da escala, fase, vínculo ou ausência com o trabalho observado. A falta exclusivamente de intervalo permite decidir o dia quando entrada e saída estão identificadas (LEIS.md:83).
+
+| n | batidas que decidem (DD/MM HH:MM) | jornada: DIA -> batidas dela | dia certo entre as datas em questão | lei (arquivo:linha) | balde | o que falta |
+|---:|---|---|---|---|---|---|
+| 231 | 27/10 06:51, 18:50; 28/10 07:01 | 27/10: 18:50 07:01; 06:51 avulsa em 27/10 | 27/10 para o par fechado | L-085, L-088, LEIS.md:119,122 | BATIDA | Par ou identificação da marca 06:51 |
+| 232 | 29/11 04:03 | 28/11: 04:03 se pertence ao plantão previsto; 29/11: 04:03 se entrada autônoma | 28/11 ou 29/11 | L-020, L-085, L-087, LEIS.md:71,119,121 | BATIDA | Entrada ou saída que confirme o plantão |
+| 233 | 02/12 06:57 | 01/12: 06:57, compatível com saída prevista; 02/12: início próprio não demonstrado | 01/12 pelo marco declarado; início efetivo [nao verificado] | L-020, L-085, L-087, LEIS.md:71,119,121 | BATIDA | Entrada de 01/12 |
+| 234 | 12/12 18:55; 13/12 01:00, 02:01, 06:55, 20:16; 14/12 00:00, 01:00, 06:55 | 12/12: 18:55 01:00 02:01 06:55; 13/12: 20:16 00:00 01:00 06:55 | 12/12 e 13/12, jornadas distintas | L-085, L-086, LEIS.md:119,120 | DECIDIDO | |
+| 235 | 23/11 00:25, 02:01, 03:00, 11:00 | 22/11: 00:25 02:01 03:00 11:00; 23/11: sem outro plantão | 22/11, marco de início previsto às 23:00 | COL200-DIA-DO-TURNO, CORTES.md:464; L-085, LEIS.md:119 | DECIDIDO | |
+| 236 | 03/12 22:50; 04/12 02:05, 03:06, 22:54; 05/12 02:02, 03:00, 10:50 | 03/12: 22:50 02:05 03:06, incompleta; 04/12: 22:54 02:02 03:00 10:50 | 03/12 para a jornada incompleta; 04/12 para a seguinte | L-085, L-088, LEIS.md:119,122 | BATIDA | Saída final da jornada de 03/12 |
+| 237 | 29/10 06:49 | 28/10: 06:49 se saída do plantão; 29/10: 06:49 se entrada própria | 28/10 ou 29/10 | L-020, L-087, LEIS.md:71,121 | BATIDA | Marcas complementares e papel da marca retroativa |
+| 238 | 21/10 18:55; 22/10 02:00, 03:00, 07:00, 18:55; 23/10 02:00, 03:01, 07:00 | 21/10: 18:55 02:00 03:00 07:00; 22/10: 18:55 02:00 03:01 07:00 | 21/10 e 22/10, jornadas distintas | L-085, L-086, LEIS.md:119,120 | DECIDIDO | |
+| 239 | 17/12 18:56; 18/12 02:00, 03:00, 06:56, 07:06, 13:03, 14:03, 19:00 | Possibilidade A, 17/12: todas as oito marcas; possibilidade B, 17/12: 18:56 02:00 03:00 06:56; 18/12: 07:06 13:03 14:03 19:00 | 17/12 ou 17/12 e 18/12 | PAR-PELO-TURNO-V2, CORTES.md:773; L-085, LEIS.md:119 | LEI NAO RESPONDE | Limite cadastrado e regra para dois blocos acima do limite com vão inferior a 11 h |
+| 240 | 27/10 14:59, 20:07, 21:01; 28/10 03:22, 15:00; 29/10 03:00 | 27/10: 14:59 20:07 21:01 03:22; 28/10: 15:00 03:00 | 27/10 e 28/10, jornadas distintas | L-085, L-033, LEIS.md:119,83 | DECIDIDO | |
+| 241 | 21/10 18:04; 22/10 07:38 | 21/10: 18:04 07:38; 22/10: sem início | 21/10 | L-085, LEIS.md:119 | DECIDIDO | |
+| 242 | 15/12 06:53 | 14/12: 06:53 se saída esquecida e marcada como E; 15/12: 06:53 se entrada própria | 14/12 ou 15/12 | L-087, L-088, LEIS.md:121,122 | BATIDA | Marca complementar e papel de 06:53 |
+| 243 | 11/11 01:00, 02:00, 07:07 | 10/11: 01:00 02:00 07:07, conforme marcos declarados; 11/11: sem início próprio comprovado | 10/11 pelos marcos; início efetivo [nao verificado] | L-020, L-085, L-088, LEIS.md:71,119,122 | BATIDA | Entrada de 10/11 |
+| 244 | 03/12 06:57 | 02/12: 06:57 se saída; 03/12: 06:57 se entrada | 02/12 ou 03/12 | L-087, L-088, LEIS.md:121,122 | BATIDA | Par e papel da marca |
+| 245 | 24/09 23:11; 25/09 04:40, 05:26, 07:05, 21:55; 26/09 03:54, 04:53, 06:00 | 25/09: 07:05 21:55, par possível; 04:40 05:26 e marcas de 26/09 com pertencimento incerto | 25/09 ou 26/09 para as marcas incertas | L-087, L-099, LEIS.md:121,124 | BATIDA | Sequência real de entradas e saídas |
+| 246 | 05/10 20:14, 21:22; 06/10 00:11, 19:35, 20:40; 07/10 18:20 | 05/10: 20:14 21:22, possível 00:11; 06/10: 19:35 20:40, incompleta | 05/10 ou 06/10 para 00:11 | L-020, L-088, LEIS.md:71,122 | BATIDA | Saídas faltantes e papel de 00:11 |
+| 247 | 28/10 19:06, 23:28; 29/10 00:43, 18:24, 19:07, 22:01 | 28/10: 19:06 23:28; 29/10: 19:07 22:01; 00:43 e 18:24 sem associação segura | 28/10 ou 29/10 para o bloco duvidoso | L-088, L-099, LEIS.md:122,124; CORTES.md:1506 | BATIDA | Saída após 00:43 ou entrada antes de 18:24 |
+| 248 | 03/11 16:53, 21:20; 04/11 00:32; 05/11 06:14 | 03/11: 16:53 21:20, possível 00:32; 04/11: jornada sem fechamento comprovado | 03/11 ou 04/11 para 00:32 | L-085, L-088, LEIS.md:119,122 | BATIDA | Saída e identificação de 00:32 |
+| 249 | 20/09 12:55, 17:00, 18:00, 22:00; 21/09 01:01, 05:00 | 20/09: 12:55 17:00 18:00, com três saídas candidatas; 21/09: sem entrada própria comprovada | 20/09 para o início; 20/09 ou 21/09 para saídas excedentes | L-087, L-099, LEIS.md:121,124 | BATIDA | Qual saída encerrou o segundo bloco |
+| 250 | 01/12 19:04; 02/12 03:01, 04:01, 19:03; 03/12 03:01, 04:03, 07:07 | 01/12: 19:04 03:01 04:01, incompleta; 02/12: 19:03 03:01 04:03 07:07 | 01/12 e 02/12 para os respectivos inícios | L-085, L-088, LEIS.md:119,122 | BATIDA | Saída final de 01/12 |
+| 251 | 19/12 19:02; 20/12 07:03, 19:00; 21/12 03:06, 07:04 | 19/12: 19:02 07:03; 20/12: 19:00 03:06 07:04 | 19/12 e 20/12 | L-085, L-033, LEIS.md:119,83 | DECIDIDO | |
+| 252 | 10/10 18:56; 11/10 01:00, 02:00, 07:03, 18:57; 12/10 01:01, 02:00, 07:00 | 10/10: 18:56 01:00 02:00 07:03; 11/10: 18:57 01:01 02:00 07:00 | 10/10 e 11/10 | L-085, L-086, LEIS.md:119,120 | DECIDIDO | |
+| 253 | 29/11 18:57; 30/11 01:00, 02:00, 07:00, 19:01; 01/12 01:00, 02:00, 07:00 | 29/11: 18:57 01:00 02:00 07:00; 30/11: 19:01 01:00 02:00 07:00 | 29/11 e 30/11 | L-085, LEIS.md:119; TROCA-DE-PLANTAO, CORTES.md:465 | DECIDIDO | |
+| 254 | 05/12 18:59; 06/12 01:00, 07:02, 19:00; 07/12 01:02, 02:00, 07:01 | 05/12: 18:59 01:00 07:02; 06/12: 19:00 01:02 02:00 07:01 | 05/12 e 06/12 | L-085, L-033, LEIS.md:119,83 | DECIDIDO | |
+| 255 | 07/12 18:57; 08/12 01:00, 02:00, 07:00, 19:03; 09/12 01:00, 02:00, 07:00 | 07/12: 18:57 01:00 02:00 07:00; 08/12: 19:03 01:00 02:00 07:00 | 07/12 e 08/12 | L-085, L-086, LEIS.md:119,120 | DECIDIDO | |
+| 256 | 11/12 19:00; 12/12 01:00, 02:00, 07:00, 18:58; 13/12 01:02, 02:00, 07:00 | 11/12: 19:00 01:00 02:00 07:00; 12/12: 18:58 01:02 02:00 07:00 | 11/12 e 12/12 | L-085, L-086, LEIS.md:119,120 | DECIDIDO | |
+| 257 | 30/09 06:54, 19:01; 01/10 02:00, 02:50, 07:06 | 30/09: 19:01 02:00 02:50 07:06; 06:54 avulsa | 30/09 para a jornada fechada | L-085, L-088, LEIS.md:119,122 | BATIDA | Identificação da marca 06:54 |
+| 258 | 14/10 11:59, 18:51; 15/10 01:49, 02:32, 06:54 | 14/10: 18:51 01:49 02:32 06:54; 11:59 sem par comprovado | 14/10 para a jornada fechada | L-085, L-088, LEIS.md:119,122; CORTES.md:463 | BATIDA | Origem e par da saída retroativa 11:59 |
+| 259 | 17/10 18:51; 18/10 06:53, 18:48; 19/10 02:22, 03:09, 06:54 | 17/10: 18:51 06:53; 18/10: 18:48 02:22 03:09 06:54 | 17/10 e 18/10 | L-085, L-087, L-033, LEIS.md:119,121,83 | DECIDIDO | |
+| 260 | 20/10 11:00, 18:46, 21:44, 22:41; 21/10 07:04 | 20/10: 18:46 21:44 22:41 07:04; 11:00 sem par comprovado | 20/10 para a jornada fechada | L-085, L-088, LEIS.md:119,122 | BATIDA | Par da saída retroativa 11:00 |
+| 261 | 13/11 18:52; 14/11 05:02, 06:53, 07:05 | 13/11: 18:52 05:02 06:53 07:05; 14/11: sem novo início | 13/11 | L-032, L-085, LEIS.md:82,119 | DECIDIDO | |
+| 262 | 15/11 18:48; 16/11 03:53, 06:51 | 15/11: 18:48 03:53, possível retorno 06:51; 16/11: início autônomo não comprovado | 15/11 para o par confirmado; 15/11 ou 16/11 para 06:51 | L-085, L-088, L-115, LEIS.md:119,122,158 | BATIDA | Saída final ou identificação de 06:51 como saída com retorno faltante |
+| 263 | 22/11 18:50, 22:52, 23:50; 23/11 06:57, 18:51; 24/11 02:14, 03:07, 06:54 | 22/11: 18:50 22:52 23:50 06:57; 23/11: 18:51 02:14 03:07 06:54 | 22/11 e 23/11 | L-085, LEIS.md:119 | DECIDIDO | |
+| 264 | 07/11 18:56; 08/11 03:00, 04:03, 07:01, 18:57; 09/11 03:00, 04:00, 07:23 | 07/11: 18:56 03:00 04:03 07:01; 08/11: 18:57 03:00 04:00 07:23 | 07/11 e 08/11 | L-085, L-086, LEIS.md:119,120 | DECIDIDO | |
+| 265 | 25/11 18:58; 26/11 03:08, 04:08, 07:01, 18:57; 27/11 03:00, 04:00, 07:00 | 25/11: 18:58 03:08 04:08 07:01; 26/11: 18:57 03:00 04:00 07:00 | 25/11 e 26/11 | L-085, L-086, LEIS.md:119,120 | DECIDIDO | |
+| 266 | 03/12 18:55; 04/12 03:00, 04:00, 06:58, 18:55; 05/12 03:00, 04:00, 07:01 | 03/12: 18:55 03:00 04:00 06:58; 04/12: 18:55 03:00 04:00 07:01 | 03/12 e 04/12 | L-085, L-086, LEIS.md:119,120 | DECIDIDO | |
+| 267 | 05/12 18:57; 06/12 03:01, 04:01, 07:02, 18:59; 07/12 03:00, 04:00, 07:01 | 05/12: 18:57 03:01 04:01 07:02; 06/12: 18:59 03:00 04:00 07:01 | 05/12 e 06/12 | L-085, L-086, LEIS.md:119,120 | DECIDIDO | |
+| 268 | 09/12 18:56; 10/12 03:00, 04:00, 07:04, 18:55; 11/12 03:17, 04:17, 07:00 | 09/12: 18:56 03:00 04:00 07:04; 10/12: 18:55 03:17 04:17 07:00 | 09/12 e 10/12 | L-085, L-086, LEIS.md:119,120 | DECIDIDO | |
+| 269 | 16/12 01:00, 01:55, 06:57 | 15/12: 01:00 01:55 06:57 pelos marcos declarados; 16/12: sem início próprio comprovado | 15/12 pelos marcos; início efetivo [nao verificado] | L-020, L-085, L-088, LEIS.md:71,119,122 | BATIDA | Entrada de 15/12 |
+| 270 | 18/12 18:57; 19/12 01:00, 01:55, 06:58 | 18/12: 18:57 01:00 01:55 06:58; 19/12: sem novo início | 18/12 | L-085, LEIS.md:119; TROCA-DE-PLANTAO, CORTES.md:465 | CADASTRO | Decisão sobre a troca de plantão pendente |
+| 271 | 04/10 18:54, 19:01; 05/10 06:52 | 04/10: 19:01 06:52 pelos marcos mais próximos; 18:54 excedente; 05/10: sem novo início | 04/10 | L-087, LEIS.md:121; RESPOSTAS-1711-1950, CORTES.md:737 | BATIDA | Identificação da entrada duplicada |
+| 272 | 29/11 00:57, 07:00 | 28/11: 00:57 07:00, compatíveis com jornada prevista; 29/11: possível trabalho próprio | 28/11 ou 29/11 | L-020, L-085, L-087, LEIS.md:71,119,121 | BATIDA | Entrada do plantão e papel de 00:57 |
+| 273 | 06/12 00:59, 02:01, 06:57 | 05/12: 00:59 02:01 06:57 pelos marcos; 06/12: sem início próprio comprovado | 05/12 pelos marcos; início efetivo [nao verificado] | L-020, L-085, L-088, LEIS.md:71,119,122 | BATIDA | Entrada de 05/12 |
+| 274 | 10/12 00:50, 01:50, 07:09, 20:55; 11/12 01:02, 01:50, 07:06 | 09/12: 00:50 01:50 07:09, entrada ausente; 10/12: 20:55 01:02 01:50 07:06 | 09/12 pelos marcos da madrugada; 10/12 para o turno seguinte | L-020, L-085, L-088, LEIS.md:71,119,122 | BATIDA | Entrada de 09/12 |
+| 275 | 11/12 20:55; 12/12 01:09, 01:50, 07:00; 13/12 06:57 | 11/12: 20:55 01:09 01:50 07:00; 12/12: possível 06:57 de 13/12, sem par | 11/12 decidido; 12/12 condicionado à marca de 13/12 | L-085, L-088, LEIS.md:119,122 | BATIDA | Entrada de 12/12 ou confirmação de trabalho em 13/12 |
+| 276 | 13/12 06:57 | 12/12: 06:57 se saída esquecida; 13/12: 06:57 se entrada própria | 12/12 ou 13/12 | L-087, L-088, LEIS.md:121,122 | BATIDA | Par e papel de 06:57 |
+| 277 | 27/09 21:00; 28/09 00:00, 01:00, 05:00, 21:00; 29/09 00:00, 01:00, 05:00 | 27/09: 21:00 00:00 01:00 05:00; 28/09: 21:00 00:00 01:00 05:00 | 27/09 e 28/09 | L-085, LEIS.md:119; END-L2-1800, CORTES.md:733 | CADASTRO | Folga semanal desmentida pelas batidas |
+| 278 | 08/11 19:00; 09/11 07:00 | 08/11: 19:00 07:00; 09/11: sem novo início | 08/11 | L-085, L-099, LEIS.md:119,124 | CADASTRO | Fase do plantão, com recorrência em 10/11 |
+| 279 | 10/11 19:00; 11/11 07:00 | 10/11: 19:00 07:00; 11/11: sem novo início | 10/11 | L-085, L-099, LEIS.md:119,124 | CADASTRO | Fase da escala e folga materializada diante do plantão real |
+| 280 | 14/12 18:55; 15/12 07:35 | 14/12: 18:55 07:35; 15/12: sem início | 14/12 | L-033, L-085, LEIS.md:83,119 | DECIDIDO | |
+| 281 | 04/12 18:57; 05/12 06:58 | 04/12: 18:57 06:58; 05/12: sem início | 04/12 | L-033, L-085, LEIS.md:83,119 | DECIDIDO | |
+| 282 | 08/12 19:00; 09/12 06:59 | 08/12: 19:00 06:59; 09/12: sem início | 08/12 | L-033, L-085, LEIS.md:83,119 | DECIDIDO | |
+| 283 | 10/12 18:41; 11/12 06:41 | 10/12: 18:41 06:41; 11/12: sem início | 10/12 | L-033, L-085, LEIS.md:83,119 | DECIDIDO | |
+| 284 | 12/12 18:49; 13/12 06:49 | 12/12: 18:49 06:49; 13/12: sem início | 12/12 | L-033, L-085, LEIS.md:83,119 | DECIDIDO | |
+| 285 | 14/12 18:38; 15/12 06:43 | 14/12: 18:38 06:43; 15/12: sem início | 14/12 | L-033, L-085, LEIS.md:83,119 | DECIDIDO | |
+| 286 | 27/09 19:55, 23:00; 28/09 00:00, 05:03 | 27/09: 19:55 23:00 00:00 05:03; 28/09: sem novo início | 27/09 | L-085, LEIS.md:119; END-L2-1800, CORTES.md:733 | CADASTRO | Folga semanal declarada em 27/09, com jornada em seu lugar |
+| 287 | 05/10 22:50; 06/10 03:29, 04:29, 07:03 | 05/10: 22:50 03:29 04:29 07:03; 06/10: sem novo início | 05/10 | L-084, L-085, LEIS.md:118,119 | DECIDIDO | |
+| 288 | 07/10 22:51; 08/10 02:05, 03:05, 06:51, 22:49; 09/10 01:49, 02:49, 07:03 | 07/10: 22:51 02:05 03:05 06:51; 08/10: 22:49 01:49 02:49 07:03 | 07/10 e 08/10 | L-084, L-085, LEIS.md:118,119 | CADASTRO | Folga materializada e horário noturno efetivo de 08/10 |
+| 289 | 08/10 22:49; 09/10 01:49, 02:49, 07:03, 22:50; 10/10 02:01, 03:01, 07:02 | 08/10: 22:49 01:49 02:49 07:03; 09/10: 22:50 02:01 03:01 07:02 | 08/10 e 09/10 | L-084, L-085, LEIS.md:118,119 | CADASTRO | Horário efetivo noturno, divergente nas duas pontas |
+| 290 | 09/10 22:50; 10/10 02:01, 03:01, 07:02, 22:55; 11/10 02:06, 03:05, 07:09 | 09/10: 22:50 02:01 03:01 07:02; 10/10: 22:55 02:06 03:05 07:09 | 09/10 e 10/10 | L-084, L-085, LEIS.md:118,119 | CADASTRO | Horário efetivo noturno dos dois dias |
+| 291 | 10/10 22:55; 11/10 02:06, 03:05, 07:09, 23:24; 12/10 02:02, 03:02, 07:41 | 10/10: 22:55 02:06 03:05 07:09; 11/10: 23:24 02:02 03:02 07:41 | 10/10 e 11/10 | L-084, L-085, LEIS.md:118,119 | CADASTRO | Horários dos dois plantões noturnos |
+| 292 | 11/10 23:24; 12/10 02:02, 03:02, 07:41, 22:50; 13/10 02:07, 03:07, 07:04 | 11/10: 23:24 02:02 03:02 07:41; 12/10: 22:50 02:07 03:07 07:04 | 11/10 e 12/10; madrugada do feriado pertence a 11/10 | L-084, L-085, LEIS.md:118,119 | CADASTRO | Horário efetivo de 11/10 |
+| 293 | 12/10 22:50; 13/10 02:07, 03:07, 07:04 | 12/10: 22:50 02:07 03:07 07:04; 13/10: sem novo início | 12/10 | L-084, L-085, LEIS.md:118,119 | DECIDIDO | |
+| 294 | 08/11 19:51, 23:04; 09/11 00:04, 05:11, 19:52; 10/11 00:57, 01:57, 05:10 | 08/11: 19:51 23:04, possível 00:04 05:11; 09/11: associação das demais marcas incerta | 08/11 ou 09/11 para as marcas sem papel seguro | L-087, L-099, LEIS.md:121,124 | BATIDA | Papel de 05:11 e 19:52 e sequência real de saídas |
+| 295 | 13/12 19:51, 23:56; 14/12 00:56, 05:24, 20:00; 15/12 00:34, 01:34, 05:25 | 13/12: início 19:51, demais marcas sem fechamento seguro; 14/12: possível início 20:00, marcas seguintes de papel incerto | 13/12 ou 14/12 | L-087, L-088, L-099, LEIS.md:121,122,124 | BATIDA | Identificação das entradas e saídas invertidas |
+| 296 | 05/10 19:01; 06/10 01:50, 02:50, 07:00, todas E | 05/10: possível 19:01 01:50 02:50 07:00; 06/10: sem sequência própria comprovada | 05/10 ou 06/10 para as três marcas da madrugada | L-087, L-099, LEIS.md:121,124; CORTES.md:1506 | BATIDA | Papéis das quatro marcas e confirmação do plantão em folga |
+| 297 | 07/10 19:00; 08/10 02:04, 03:00, 06:50 | 07/10: 19:00 02:04 03:00 06:50; 08/10: sem novo início | 07/10 | L-085, L-099, LEIS.md:119,124 | CADASTRO | Fase invertida da escala declarada |
+| 298 | 11/10 19:01; 12/10 02:10, 03:05, 06:57 | 11/10: 19:01 02:10 03:05 06:57; 12/10: sem novo início | 11/10, inclusive a madrugada do feriado | L-085, L-099, LEIS.md:119,124 | CADASTRO | Fase invertida da escala declarada |
+| 299 | 13/10 19:05; 14/10 02:01, 02:53, 06:54 | 13/10: possível 19:05 02:01 02:53 06:54; 14/10: pertencimento da madrugada condicionado ao papel das marcas | 13/10 ou 14/10 | L-087, L-099, LEIS.md:121,124 | BATIDA | Papel de 02:01 e confirmação do plantão em folga |
+| 300 | 15/10 19:09; 16/10 01:52, 02:49, 06:53 | 15/10: 19:09 01:52 02:49 06:53; 16/10: sem novo início | 15/10 | L-085, L-099, LEIS.md:119,124 | CADASTRO | Fase efetiva do plantão |
+| 301 | 17/10 18:59; 18/10 02:15, 03:15, 06:55 | 17/10: possível 18:59 02:15 03:15 06:55; 18/10: pertencimento da madrugada incerto | 17/10 ou 18/10 | L-087, L-099, LEIS.md:121,124 | BATIDA | Papel de 02:15 e confirmação do plantão em folga |
+| 302 | 19/10 19:11; 20/10 01:45, 02:52, 06:55 | 19/10: possível 19:11 01:45; 20/10: 02:52 06:55, par posterior à troca de vínculo | 19/10 para o primeiro par, se confirmado; 20/10 para o segundo | L-085, L-132, LEIS.md:119,155 | CADASTRO | Célula de 20/10 vinculada a V1 fora da vigência; papel de 01:45 |
+| 303 | 24/11 19:06; 25/11 03:30, 04:33, 08:04 | 24/11: 19:06 03:30 04:33 08:04; 25/11: sem novo início | 24/11 | L-084, L-085, LEIS.md:118,119 | DECIDIDO | |
+
+## Contagem por balde
+
+Contagem das classificações da tabela acima, sobre os 73 casos fornecidos.
+
+| Balde | Casos |
+|---|---:|
+| DECIDIDO | 28 |
+| BATIDA | 30 |
+| CADASTRO | 14 |
+| LEI NAO RESPONDE | 1 |
+| **Total** | **73** |
+
+## Perguntas de lei distintas
+
+- **Caso 239 — 1 pessoa (col627).** Quando dois blocos completos têm descanso inferior a 11 horas e, juntos, ultrapassam o limite de jornada contínua, a qual dia pertence o segundo bloco? O corte PAR-PELO-TURNO-V2 estabelece as condições de união e separação, mas essa combinação permanece sem resposta. CORTES.md:773.
+
+## 24/12 06:55 · sessao 7a11f7ad1d18 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
+
+RESUMO: achado | casos 43 de 43 | proximo: consolidar as cinco partes | onde: app/docs/LEIS.md:119
+
+**DIA-DA-BATIDA-JUIZ-UNICO — Parte 5/5**
+
+Fonte dos fatos: anexo `x_1_ficha.md`, localizado pelo número de cada caso. Numeração das linhas do anexo e confirmação independente em produção [nao verificado].
+
+Na coluna jornada, `?` indica atribuição que depende de confirmação. As horas depois da meia-noite seguem o dia de início quando a jornada está identificada (L-085, `app/docs/LEIS.md:119`). Batidas retratadas são excluídas pela L-025 (`app/docs/LEIS.md:76`).
+
+| n | Batidas que decidem (DD/MM HH:MM) | Jornada: DIA -> batidas dela | Dia certo entre as datas em questão | Lei (arquivo:linha) | Balde | O que falta |
+|---:|---|---|---|---|---|---|
+| 304 | 31/10 07:41, 18:55; 01/11 02:00, 03:00, 07:05 | 31/10: 18:55 02:00 03:00 07:05; 07:41 isolada | 31/10 para a jornada completa | L-085, L-088, `app/docs/LEIS.md:119`, `:122` | BATIDA | Identificar a entrada isolada de 07:41 |
+| 305 | 09/11 03:00, 18:58; 10/11 02:00, 03:00, 06:55 | 08/11: marcas retratadas excluídas; 09/11: 18:58 02:00 03:00 06:55; 03:00 de 09/11 isolada | 08/11 ou 09/11 para a marca isolada; 09/11 para a jornada completa | L-025, L-085, L-132, `app/docs/LEIS.md:76`, `:119`, `:155` | BATIDA | Confirmar a origem da marca de 03:00 e o início da jornada correspondente |
+| 306 | 18/12 06:56 | 17/12: sem par; 18/12: 06:56 isolada | 17/12 ou 18/12 | L-085, L-087, L-088, `app/docs/LEIS.md:119`, `:121`, `:122` | BATIDA | Entrada anterior ou confirmação do papel da marca de 06:56 |
+| 307 | 27/09 22:58; 28/09 07:01, 22:00; 29/09 05:51 | 27/09: 22:58 07:01; 28/09: 22:00 05:51 | 27/09 para a saída de 28/09 | L-033, L-085, `app/docs/LEIS.md:83`, `:119` | DECIDIDO | |
+| 308 | 16/10 19:55; 17/10 00:00, 01:00, 05:00, 08:00; 18/10 05:27 | 16/10: 19:55 00:00 01:00 05:00; 16/10 ou 17/10?: 08:00 05:27 | 16/10 para a jornada expressamente decidida no corte; a identificação do bloco adicional permanece pendente | L-085, `app/docs/LEIS.md:119`; MOTOR-879-AO-DP, `app/docs/CORTES.md:869`; `:1506` | BATIDA | Confirmar o bloco adicional de 21h27 e sua correspondência com o caso do corte |
+| 309 | 07/10 19:01; 08/10 01:05 | 07/10: 19:01 01:05; 08/10: sem início observado | 07/10, início em folga trabalhada | L-085, L-086, `app/docs/LEIS.md:119`, `:120`; `app/docs/CORTES.md:807` | DECIDIDO | |
+| 310 | 09/12 06:47 | 08/12: sem par; 09/12: 06:47 isolada | 08/12 ou 09/12 | L-085, L-087, L-088, `app/docs/LEIS.md:119`, `:121`, `:122` | BATIDA | Entrada de 08/12 ou confirmação de entrada em 09/12 |
+| 311 | 18/12 12:35, 18:27, 19:25; 19/12 00:28 | 18/12: 12:35 18:27 19:25 00:28; 19/12: sem início | 18/12 | L-085, L-089, `app/docs/LEIS.md:119`, `:123` | DECIDIDO | |
+| 312 | 25/10 19:00; 26/10 01:00, 02:00, 07:01, 19:01; 27/10 01:00, 02:04, 07:02 | 25/10: 19:00 01:00 02:00 07:01; 26/10: 19:01 01:00 02:04 07:02 | 25/10 para as marcas da madrugada de 26/10 | L-085, L-086, `app/docs/LEIS.md:119`, `:120` | DECIDIDO | |
+| 313 | 05/12 19:00; 06/12 01:00 | 05/12: 19:00 01:00; 06/12: sem início observado | 05/12 para o trecho observado | L-085, L-088, `app/docs/LEIS.md:119`, `:122`; `app/docs/CORTES.md:577` | BATIDA | Confirmar saída antecipada ou retorno e saída esquecidos |
+| 314 | 26/09 23:09; 27/09 07:00, 12:09 | 26/09: 23:09 07:00; 27/09: 12:09 sem par | 26/09 para o par fechado; 26/09 ou 27/09 para 12:09 | L-085, L-088, `app/docs/LEIS.md:119`, `:122`; `app/docs/CORTES.md:773` | BATIDA | Saída correspondente à marca de 12:09 |
+| 315 | 24/10 23:08; 25/10 07:13, 23:06; 26/10 03:20 | 24/10: 23:08 07:13; 25/10: 23:06 03:20, jornada incompleta | 24/10 para a saída de 25/10 | L-085, L-086, `app/docs/LEIS.md:119`, `:120` | DECIDIDO | |
+| 316 | 25/10 23:06; 26/10 03:20, 07:00, 23:10; 27/10 03:35, 04:40 | 25/10: 23:06 03:20; 26/10 07:00 e 23:10 com atribuição incerta; 27/10 03:35 04:40 sem início confirmado | 25/10 ou 26/10 para 07:00 | L-085, L-087, `app/docs/LEIS.md:119`, `:121`; `app/docs/CORTES.md:1506` | BATIDA | Papel de 07:00 e 23:10; par aparente superior a 16h |
+| 317 | 25/10 23:06; 26/10 03:20, 07:00, 23:10; 27/10 03:35, 04:40, 23:07; 28/10 03:51 | 25/10: 23:06 03:20; 27/10: 23:07 03:51; bloco intermediário incerto | 25/10 e 27/10 têm inícios distintos; atribuição do bloco intermediário indeterminada, inclusive quanto a 26/10 | L-085, L-087, L-088, `app/docs/LEIS.md:119`, `:121`, `:122`; `app/docs/CORTES.md:1506` | BATIDA | Confirmar a sequência real entre 26/10 e 27/10 |
+| 318 | 27/10 23:07; 28/10 03:51, 07:02, 23:06; 29/10 04:07, 07:02 | 27/10: 23:07 03:51; 28/10: 07:02 23:06?; 29/10: 04:07 07:02 com dia de início incerto | 27/10 ou 28/10 para 07:02 | L-085, L-087, `app/docs/LEIS.md:119`, `:121`; `app/docs/CORTES.md:1506` | BATIDA | Papel de 07:02 e 23:06; par aparente superior a 16h |
+| 319 | 27/10 23:07; 28/10 03:51, 07:02, 23:06; 29/10 04:07, 07:02, 23:02; 30/10 02:02, 03:18, 07:00 | 27/10: 23:07 03:51; 29/10: 23:02 02:02 03:18 07:00; bloco intermediário incerto | 27/10 e 29/10 têm inícios distintos; atribuição do bloco intermediário indeterminada, inclusive quanto a 28/10 | L-085, L-087, L-088, `app/docs/LEIS.md:119`, `:121`, `:122` | BATIDA | Confirmar o início e o encerramento do bloco intermediário |
+| 320 | 31/10 23:04; 01/11 03:02, 07:00, 22:01, 23:09; 02/11 07:10 | 31/10: 23:04 03:02; 01/11: 23:09 07:10; bloco 07:00–22:01 incerto | 31/10 ou 01/11 para o bloco das 07:00 | L-085, L-087, `app/docs/LEIS.md:119`, `:121`; PAR-PELO-TURNO-V2, `app/docs/CORTES.md:773` | BATIDA | Confirmar se 07:00 encerra o plantão ou inicia outro |
+| 321 | 01/11 23:09; 02/11 07:10, 23:02; 03/11 03:44, 07:01 | 01/11: 23:09 07:10; 02/11: 23:02 03:44 07:01 | 01/11 para a saída de 02/11; 02/11 para o plantão seguinte | L-033, L-085, L-132, `app/docs/LEIS.md:83`, `:119`, `:155` | DECIDIDO | |
+| 322 | 25/11 04:00, 07:02, 23:04; 26/11 04:00, 07:02 | 24/11: 04:00 07:02 de 25/11?; 25/11: 23:04 04:00 07:02 com início posicional possível | 24/11 ou 25/11 para o primeiro par | L-085, L-087, L-088, `app/docs/LEIS.md:119`, `:121`, `:122` | BATIDA | Entrada noturna de 24/11 e confirmação do papel de 23:04 |
+| 323 | 10/12 23:09; 11/12 04:46, 05:51 | 10/12: 23:09 04:46 05:51, jornada incompleta; 11/12: sem início noturno observado | 10/12 para o plantão iniciado na folga | L-085, L-088, L-089, `app/docs/LEIS.md:119`, `:122`, `:123` | BATIDA | Saída após 05:51 ou confirmação de marca indevida |
+| 324 | 15/12 23:11; 16/12 05:12, 07:09, 23:39; 17/12 05:48, 07:02 | 15/12: 23:11 05:12; 16/12: 07:09 23:39?; madrugada de 17/12 sem início confirmado | 15/12 ou 16/12 para 07:09 | L-085, L-087, `app/docs/LEIS.md:119`, `:121`; `app/docs/CORTES.md:1506` | BATIDA | Papel de 07:09 e 23:39; par aparente superior a 16h |
+| 325 | 18/12 23:51; 19/12 05:16, 06:16, 09:23 | 18/12: 23:51 05:16 06:16 09:23; 19/12: sem início noturno observado | 18/12 | L-085, L-097, `app/docs/LEIS.md:119`, `:117` | DECIDIDO | |
+| 326 | 20/12 23:36; 21/12 06:05, 07:05, 09:21 | 20/12: 23:36 06:05 07:05 09:21; 21/12: sem início | 20/12 | L-085, L-097, `app/docs/LEIS.md:119`, `:117` | DECIDIDO | |
+| 327 | 14/10 23:33; 15/10 04:06, 05:14, 07:30, 09:33, 23:29; 16/10 04:06, 05:04, 09:30 | 14/10: 23:33 04:06 05:14, saída 07:30 ou 09:33; 15/10: 23:29 04:06 05:04 09:30 | 14/10 para a madrugada de 15/10 | L-085, L-115, `app/docs/LEIS.md:119`, `:158` | BATIDA | Confirmar a saída real diante das duas marcas após a pausa |
+| 328 | 13/11 18:50; 14/11 00:00, 01:00, 06:50, 18:50; 15/11 00:00, 01:00, 06:50 | 13/11: 18:50 00:00 01:00 06:50; 14/11: 18:50 00:00 01:00 06:50 | 13/11 para a primeira jornada | L-085, L-086, `app/docs/LEIS.md:119`, `:120` | DECIDIDO | |
+| 329 | 18/11 18:50, 21:30; 19/11 06:50 | 18/11: 18:50 21:30 06:50, sequência incompleta; 19/11: sem início | 18/11 para o plantão observado | L-085, L-088, `app/docs/LEIS.md:119`, `:122` | BATIDA | Confirmar retorno de pausa ou qual saída é efetiva |
+| 330 | 11/10 17:56; 12/10 00:02, 01:00, 05:59, 17:56; 13/10 00:34, 06:00 | 11/10: 17:56 00:02 01:00 05:59; 12/10: 17:56 00:34 06:00 | 11/10 para a primeira jornada, mesmo atravessando o feriado | L-033, L-085, L-086, `app/docs/LEIS.md:83`, `:119`, `:120` | DECIDIDO | |
+| 331 | 16/10 18:00; 17/10 00:26, 01:32, 06:00 | 16/10: 18:00 00:26 01:32 06:00; 17/10: sem novo início observado | 16/10 pela sequência noturna, divergente do horário diurno declarado | L-025, L-084, L-085, L-115, `app/docs/LEIS.md:76`, `:118`, `:119`, `:158` | CADASTRO | Confirmar o horário noturno efetivo frente à célula diurna |
+| 332 | 08/12 18:55; 09/12 07:32 | 08/12: 18:55 07:32; 09/12: sem início | 08/12 | L-033, L-085, `app/docs/LEIS.md:83`, `:119` | DECIDIDO | |
+| 333 | 15/12 20:58; 16/12 04:55, 21:00 | 15/12: 20:58 04:55; 16/12: 21:00, aberta | 15/12 para o par fechado em folga; 16/12 para a entrada seguinte | L-085, L-086, `app/docs/LEIS.md:119`, `:120`; `app/docs/CORTES.md:773` | DECIDIDO | |
+| 334 | 08/10 06:55, 07:00 | 07/10: 06:55 07:00?; 08/10: 06:55 07:00? | 07/10 ou 08/10 | L-085, L-087, L-088, `app/docs/LEIS.md:119`, `:121`, `:122` | BATIDA | Confirmar entrada anterior ou trabalho efetivo de cinco minutos |
+| 335 | 25/10 15:57, 22:11, 23:02; 26/10 05:58 | 25/10: 15:57 22:11 23:02 05:58; 26/10: sem início | 25/10 | L-085, L-087, `app/docs/LEIS.md:119`, `:121` | DECIDIDO | |
+| 336 | 18/12 05:56, 17:56; 19/12 05:57 | 18/12: 17:56 05:57; 05:56 de 18/12 isolada | 18/12 para o par completo | L-085, L-088, `app/docs/LEIS.md:119`, `:122` | BATIDA | Identificar a saída isolada da manhã de 18/12 |
+| 337 | 16/10 10:52, 18:57, 18:59; 17/10 02:00, 03:00, 06:56 | 16/10: bloco 10:52 18:57 e bloco 18:59 02:00 03:00 06:56; 17/10: sem início | 16/10 para ambos os blocos | L-025, L-085, `app/docs/LEIS.md:76`, `:119` | DECIDIDO | |
+| 338 | 21/11 22:50; 22/11 03:00, 04:00, 07:00, 22:51; 23/11 03:00, 04:00, 06:56 | 21/11: 22:50 03:00 04:00 07:00; 22/11: 22:51 03:00 04:00 06:56 | 21/11 para o plantão em folga | L-085, L-086, `app/docs/LEIS.md:119`, `:120` | DECIDIDO | |
+| 339 | 28/11 23:04; 29/11 02:00, 03:00, 07:00, 22:55; 30/11 03:00, 04:00, 07:00 | 28/11: 23:04 02:00 03:00 07:00; 29/11: 22:55 03:00 04:00 07:00 | 28/11 para o plantão em folga | L-085, L-086, `app/docs/LEIS.md:119`, `:120` | DECIDIDO | |
+| 340 | 05/12 22:52; 06/12 03:00, 04:00, 07:00, 23:01; 07/12 03:00, 04:00, 06:55 | 05/12: 22:52 03:00 04:00 07:00; 06/12: 23:01 03:00 04:00 06:55 | 05/12 para a primeira jornada | L-020, L-084, L-085, `app/docs/LEIS.md:71`, `:118`, `:119` | CADASTRO | Célula 17:00–01:00 divergente nas duas pontas em mais de 3h |
+| 341 | 12/12 22:50; 13/12 03:00, 04:00, 06:55 | 12/12: 22:50 03:00 04:00 06:55; 13/12: sem início noturno observado | 12/12 | L-020, L-084, L-085, `app/docs/LEIS.md:71`, `:118`, `:119` | CADASTRO | Célula 17:00–01:00 divergente nas duas pontas em mais de 3h |
+| 342 | 17/12 19:36; 18/12 00:00, 01:02, 03:00, 05:00, 19:36; 19/12 01:00, 02:00, 05:00 | 17/12: 19:36 00:00 01:02 03:00? 05:00; 18/12: 19:36 01:00 02:00? 05:00 | 17/12 para a primeira jornada; 18/12 para a seguinte | L-085, L-087, L-115, `app/docs/LEIS.md:119`, `:121`, `:158` | BATIDA | Confirmar as saídas excedentes e eventual retorno faltante |
+| 343 | 19/12 19:36; 20/12 01:00, 02:00, 05:00, 19:36; 21/12 02:00, 03:01, 05:00 | 19/12: 19:36 01:00 02:00 05:00; 20/12: 19:36 02:00 03:01 05:00 | 19/12 para a primeira jornada | L-084, L-085, `app/docs/LEIS.md:118`, `:119` | DECIDIDO | |
+| 344 | 22/10 12:00; 23/10 00:00 | 22/10: 12:00 00:00; 23/10: sem início | 22/10 | L-084, L-085, `app/docs/LEIS.md:118`, `:119` | CADASTRO | Confirmar horário trabalhado 12:00–00:00 frente ao declarado 07:00–19:00 |
+| 345 | 09/11 17:01; 10/11 07:56, 11:05, 12:02, 16:56 | 09/11: 17:01 isolada; 10/11: 07:56 11:05 12:02 16:56 pelos marcos | 10/11 para as quatro marcas diurnas; atribuição do par aparente de 09/11–10/11 pendente | L-020, L-087, L-088, L-115, `app/docs/LEIS.md:71`, `:121`, `:122`, `:158` | BATIDA | Confirmar o papel de 17:01 e eventual entrada ausente em 09/11 |
+| 346 | 10/11 07:56, 11:05, 12:02, 16:56; 11/11 07:51, 10:59, 12:11, 17:03 | 10/11: 07:56 11:05 12:02 16:56; 11/11: 07:51 10:59 12:11 17:03 | 10/11 e 11/11, cada jornada no próprio dia | L-020, L-085, L-087, L-115, `app/docs/LEIS.md:71`, `:119`, `:121`, `:158` | DECIDIDO | |
+
+### Contagem por balde
+
+| Balde | Casos |
+|---|---:|
+| DECIDIDO | 18 |
+| BATIDA | 21 |
+| CADASTRO | 4 |
+| LEI NAO RESPONDE | 0 |
+| **Total** | **43** |
+| Não respondidos | 0 |
+
+Contagem derivada das 43 linhas acima e dos fatos fornecidos no anexo.
+
+### Perguntas de lei
+
+Nenhuma lacuna de lei autônoma demonstrada nesta parte. Os casos pendentes dependem da confirmação das batidas ou do cadastro indicado em cada linha (L-088, L-099 e L-117, `app/docs/LEIS.md:122`, `:124`, `:140`).
+
+**Registro da leitura:** houve uma janela de 164 linhas em `app/docs/LEIS.md`, acima do limite solicitado. A entrega está no chat, conforme a restrição de somente leitura.
 
 ## 24/12 06:27 · sessao 6084a1a50dc0 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
 
@@ -1641,112 +2029,4 @@ diff --git a/app/colaboradores/services/estrutura.py b/app/colaboradores/service
          raise SupervisaoRecusada('O supervisor de antes não está mais na empresa; nada foi desfeito.')
 ```
 
-## 24/12 01:54 · sessao 6d996a9ac5d0 · IA-LEITURAS-LENTAS · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 1 | proximo: esclarecer a proteção de `sistema` no admin, conferir os patches M1–M7 e comparar a fila real na sombra com pico de RSS | onde: app/config/urls.py:24
-
-1. **Selo curado.** A API antiga, a partição antiga e a lista voltaram byte a byte à base `f93cf25ca`. O selo detecta 6 pontos de relógio solto na API e 1 na partição. O arquivo do contador conserva o R4 da volta 1. `app/core/tests/test_selo_teste_sem_relogio.py:28–45` `app/core/tests/testes_sem_relogio.txt:11,81` `app/chamados/tests/test_e0_juizes_contador.py:153–171`
-2. **Relógio.** As duas classes entram no patch antes de `super().setUpClass()`. `enterClassContext` registra a restauração mesmo se o setup falhar. O patch cobre `localdate()` sem argumento e os `auto_now_add` exercitados. O GET da fixture só envia o token. Relógio residual em metadados internos de `User`, sessão ou SQL [nao verificado]. `app/api/tests/test_api_mensageria_fila_idade.py:10–13` `app/chamados/tests/test_fila_por_causa_em_lote.py:17–20` `app/api/tests/test_api_mensageria_fila.py:27–49` `/usr/lib/python3.12/unittest/case.py:458–466`
-3. **Casos preservados.** Comparei os corpos por AST. Os 11 casos movidos mantêm as asserções, o R4 fica no lugar e as duas bases importadas só têm fixtures e auxiliares. `app/api/tests/test_api_mensageria_fila_idade.py:15–45` `app/chamados/tests/test_fila_por_causa_em_lote.py:77–180` `app/api/tests/test_api_mensageria_fila.py:23–49` `app/chamados/tests/test_fila_por_causa.py:90–121`
-4. **Produção idêntica à volta 1, byte a byte.** Segue o laudo sobre eleição, falha propagada, leitores, memória do Core e pré-fechamento. Paridade real e pico de RSS [nao verificado]. **Fila 1:** conferir ordem em empate e exemplos do contador na sombra, ambos preexistentes. `x_6_delta_da_volta_2.patch:1` `x_5_laudo_da_volta_1.md:10–16`
-5. **Bloqueio 2 mantido por dúvida.** `get_or_create` consulta mesmo com `sistema` presente e só insere na ausência. A sonda dá 1 usuário às 01:27. O ramo é preexistente, mas o lote ampliou seu alcance a perguntas datadas sem resposta em competência trancada. O Django admin é uma porta de produção para edição de usuários. A proteção contra renomear `sistema` nessa porta [nao verificado]. Outro caminho de gravação próprio da leitura [nao verificado]. A ausência de produtor ficou em aberto pelo PRINCÍPIO. `Caddyfile:8–10` `app/config/urls.py:24` `app/chamados/services/fila_por_causa.py:148–152` `app/chamados/juizes.py:1403–1406` `app/core/utils.py:6–18` `CLAUDE.md:166–171`
-6. **Mordida conferida.** Os cinco RED e M1–M7 falham nas asserções esperadas. M4 morde por consultas. M8 morde pelos dois lados da lista. M9 morde pela lista correta com os arquivos antigos ainda ocultando o relógio. Controle com 102 verdes e inteira com 21.651 verdes no hash. `x_3_provas.txt:3–13,35` `app/core/tests/test_selo_teste_sem_relogio.py:66–74`
-7. **PRONTO.** AST, `git diff --check` e ausência de `__pycache__` conferidos. Falta conferir os sete patches por extenso e o `git apply --check` de cada um [nao verificado]. `x_2_contrato.md:27,48–49`
-
-Uma janela de leitura excedeu o limite pedido. `app/chamados/juizes.py:1300–1459`
-
-## 24/12 01:50 · sessao 9ef7456eecd1 · CUSTO-DE-COORDENACAO-TURNOS-1012-0235 · verificador · origem=Code
-
-RESUMO: vermelho | proximo: devolver ao chat a divergência do item (1) | onde: app/docs/CORTES.md:1118
-
-**1. Despacho das três leituras.** O item (1) manda ao Opus dois verificadores de volta e uma leitura de tabela. O `CODEX-SO-CONSTROI-V2` ainda reserva ao Codex “o verificador de volta, cuja triagem o B3 conta pelo recibo do wrapper” e proíbe “verificador Opus no lugar do verificador Codex de volta”. O item 5 exige `CODEX_PAPEL=verificador` antes de declarar pronto e registra a triagem “por CHAMADA”. A guarda recusa a triagem “sem sidecar [...] do wrapper”. Isso impede a substituição de um verificador de volta. `anexo:x_1_aval.txt:3` · `anexo:x_2_avais_citados.txt:39–46` · [CORTES.md:1113](/home/ronald/codex_ws/f93cf25caef71e38da2415621b5b34903084b5bb/app/docs/CORTES.md:1113) · `.claude/skills/cura-e-selos/SKILL.md:38–50` · `bin/disjuntor.py:1701–1708`
-
-Para a tabela, o DESPACHO diz “CODEX (primeiro, sempre)” e permite “SONNET em subagente SO para leitura, censo ou sonda com rc LIMITE (75) ou falha do Codex”, com `model: sonnet`, papel, obra e despacho no RELATO citando o motivo. RAIAS 3 permite agente com `PAPEL: verificar`, no modelo da sessão, e diz “Leitura, censo, sonda e espera em subagente sao recusadas”, remetendo à exceção do item 2. Chamar a leitura da tabela de `verificar` deixa o trabalho pedido igual. O `CODEX-ASSUME` atribui a “verificacao FINAL pelo Codex verificador” à mão dupla e preserva o Opus final onde exigido. A ressalva do aval sobre as finais cabe nesse rito. `CLAUDE.md:293–300,325–338,357–358` · `.claude/skills/cura-e-selos/SKILL.md:55–57` · `anexo:x_1_aval.txt:3`
-
-**2. Espera e cura.** Os itens (2) e (3) convivem com as regras citadas. VAGA-NUNCA-OCIOSA manda puxar quando há “vaga de construtor Codex livre”. O `CODEX-ASSUME` manda preencher as vagas disponíveis antes de esperar. A leitura aplicável é preencher as vagas quando o Codex puder receber chamadas e, durante `LIMITE`, seguir com pista, bateria, pouso com prova e sonda já escrita nos ritos próprios. No estado medido, “nenhum rc LIMITE vivo”. `anexo:x_1_aval.txt:3–5` · `anexo:x_3_estado.md:5` · `.claude/skills/fila-e-dossie/SKILL.md:16–24` · `CLAUDE.md:175–178`
-
-A PARADA 3 exige “Codex leitura” nos gatilhos do LAÇO e deixa a obra “sem construtor novo” até a decisão. A ENTRADA (5) manda que, “Estourado o teto”, o LAÇO escolha “so entre reduzir ao que cabe no teto ou encerrar”. **Fila de redação:** “a cura espera” se lê como espera pela decisão do Codex, com nova cura somente quando o rito e o teto permitirem. “Laudo ja dado pelo opus nao se refaz” preserva o laudo entregue. A verificação Codex exigida pelo portão continua sendo uma entrega própria. `CLAUDE.md:216–233,277–281` · `anexo:x_1_aval.txt:5–6` · `anexo:x_2_avais_citados.txt:41–46`
-
-**3. Corte citado.** Sim, o item (4) é o da troca de conta. Ele diz “Uma linha no topo do RELATO me pede a troca da conta” e também manda a leitura esperar, afasta o Sonnet e prevê relançar só o que caiu. Ronald retirou o item (4) inteiro e escreveu “os outros itens seguem”. Sobram a devolução das leituras ao Codex no (1), o despacho e a colheita pela sessão no (3) e, no (2), “nao abre agente opus novo alem da leitura final onde ela e exigida e do que so o opus constroi”. O mesmo (2) deixa terminar o agente já aberto. A regra vale também para **um** agente novo por vez e impede o despacho do item (1), mesmo para trabalho que dispense o B3. `anexo:x_1_aval.txt:1,3` · `anexo:x_2_avais_citados.txt:56,59–65`
-
-**4. Omissões.**
-
-- **QUEIMA-OPUS:** confere a retirada de 23/12 às 23:33. O estado vivo é mais preciso que “o item de leitura [...] ja saiu”: o corte consta como “encerrado” pelo fim dos verificadores Opus em paralelo. A cópia ainda o mostra “em curso”. Vale o estado do anexo. `anexo:x_1_aval.txt:11` · `anexo:x_2_avais_citados.txt:3,60` · `app/docs/CORTES.md:1036–1037`
-- **CODEX-SO-CONSTROI-V2:** confere a retirada do item (2) às 23:33. O V2 segue “em curso ate 26/12 18:58, menos o item (2)”. O motivo do OMITI deixa de fora justamente a parte que muda o veredito: o item (1) e a proibição expressa de substituir o verificador de volta continuam vivos. `anexo:x_2_avais_citados.txt:39–46,59` · `app/docs/CORTES.md:1112–1118`
-- **CODEX-SO-CONSTROI original:** confere. Está “substituido inteiro” pelo V2. `anexo:x_2_avais_citados.txt:22,40` · `app/docs/CORTES.md:1087`
-- **ESCALADA-OPUS-SUSPENSA**, viva até 30/12 às 18:00, faltou no OMITI. Para a regra das três voltas, manda “a obra vai a decisao do LACO no Codex e o opus olha so na leitura final”. Preserva um agente para o **mapa da causa A**, “so se a causa A for abrir”. Essa autorização tem objeto próprio. A tabela nomeada no item (1) ainda aguardava medição, e a abertura da causa A está [nao verificado]. `anexo:x_1_aval.txt:3,11` · `anexo:x_2_avais_citados.txt:73–76` · `anexo:x_3_estado.md:4` · `app/docs/CORTES.md:1223,1231`
-
-**5. Alcance e estado medido.** O verificador da volta 2 de GESTAO-DE-CAMPO **espera o Codex** se houver `LIMITE`. O texto nomeia “o verificador da volta 1 [...] (verif_postos1d)” e condiciona o envio a “so se o Codex nao as tiver entregue”. Essa volta já foi entregue às 01:42, `rc=0`, com seis bloqueios apontados e quatro confirmados. O construtor da volta 2, última do teto, abriu às 01:45. Pela LEI-AKITA 9, “ESCOPO DO AVAL E' LITERAL”, a nova volta fica fora da lista. `verif_v2` da IA-LEITURAS-LENTAS estava armado e ainda não tinha aberto. A tabela da DIA ainda esperava a medida na sombra, depois das baterias. `anexo:x_1_aval.txt:3–4` · `anexo:x_3_estado.md:1–5` · `CLAUDE.md:31` · `app/docs/LEIS.md:62`
-
-**6. Pétrea.** Nenhum item pede alteração de código, hook, portão, skill ou `CLAUDE.md`. O texto diz “Conduta, sem obra e sem mudar codigo, hook, portao ou dial” e pede duas linhas no RELATO. A divergência é de despacho e de prova exigida. A conferência textual pelo Opus, prevista no aval em caso de limite, pode produzir um parecer. Onde o `AVAL-CONFERIDO` for exigível, o verde exige “prova da chamada real do Codex pelo wrapper e recibo valido” ou dispensa literal do Ronald. `anexo:x_1_aval.txt:1,7–9` · `CLAUDE.md:239–242,344–354` · `bin/disjuntor.py:3721–3726`
-
-## 24/12 01:42 · sessao 9428ca18f8d4 · GESTAO-DE-CAMPO · verificador · origem=Code
-
-RESUMO: bloqueia 6 | fila 1 | proximo: volta 2, pistas, pouso e cinco cliques de Ronald | onde: app/templates/core/config/supervisao_campo.html:212
-
-1. **Tela.** A entrada está no lugar, e o HTML traz cartões, barra, quadro de 0/12/216, grupos, filtros e lote. Nas duas cascas, porém, o script roda antes de existir `drawer-geral-corpo`. O clique da página pode abrir a gaveta, mas o registro dos eventos dela quebra. Busca, filtros e os cinco gestos ficam sem funcionar pelo navegador. `app/templates/core/config/hub.html:14–17`, `app/core/tests/test_supervisao_campo.py:81–102`, `app/templates/core/config/partials/_supervisao_campo_gaveta.html:50–88`, `app/templates/core/config/supervisao_campo.html:64–73,211–226`, `app/templates/base.html:402–416`, `app/templates/base_app.html:142–154`.
-2. **Deadlock novo com feriado.** Atribuir segura o colaborador e espera o posto. A propagação da marca de feriado segura esse posto e, se o vínculo do mesmo colaborador tem cobrança viva na janela, a regeneração pede a trava desse colaborador. `NO KEY UPDATE` permite a referência por FK nos caminhos de vínculo, batida e transferência, mas não evita esse ciclo entre duas travas de escrita. `app/colaboradores/services/estrutura.py:205–211`, `app/colaboradores/services/feriado_do_posto.py:321–326,364–372`, `app/colaboradores/services/vinculo.py:993–1009`, `app/ponto/portas/celula.py:286–298`.
-3. **Desfazer reativa vínculo de desligado em silêncio.** Se A perdeu o posto para B e depois foi desligado, desfazer pode reativar a linha de A e responder “Mudança desfeita”. O quadro mostra posto solto, mas o ranking passa a atribuir a A os furos existentes. O ranking já lia o `ativo` bruto. Esta volta passa a produzir o estado divergente. Emissão de cobrança nova [nao verificado]. `app/colaboradores/services/estrutura.py:150–156,246–251,270–296`, `app/core/views_supervisao_campo.py:162–164`, `app/escala/services/furos_diarios.py:139–153`.
-4. **O vínculo muda acesso efetivo.** Um `supervisor_posto` ganha ou perde os postos e seus colaboradores ao atribuir, tirar ou desfazer, mesmo sem alteração de perfil, grupo ou permissão. O teste fotografa esses cadastros e não mede o acesso resultante. A existência desse perfil em produção [nao verificado]. `x_4_aval.txt:9`, `app/colaboradores/mixins.py:221–226,258–260`, `app/colaboradores/tests/test_porta_posto_supervisor.py:188–217`.
-5. **Lote aceita posto que saiu da praça.** A trava rejeita posto inativado ou que ganhou dono, com recusa integral. O POST manda só os IDs e o supervisor. Um posto que mudou de praça e segue ativo e solto entra no lote, assim como um ID acrescentado que satisfaça essas duas condições. A gaveta também chama de vazio o posto que só tem pessoas em férias ou afastadas. `app/core/views_supervisao_campo.py:23–26,103–122,169–173`, `app/colaboradores/services/estrutura.py:210–224`, `x_4_aval.txt:6`.
-6. **Escopo e busca.** As seis rotas exigem `gerir_usuarios` na própria view, como o hub. As três escritas exigem POST e CSRF. A nova tela lê postos e pessoas sem cerca por empresa e aceita cruzar empresas na gravação. As listas de cadastro também são globais para quem tem suas ações próprias, e o seletor de empresa das Configurações omite inativas e diagnóstico. A busca geral já confirma CPF e matrícula para `staff`. A nova busca confirma a associação pelo resultado, sem devolver o CPF cadastrado, inclusive para não `staff` com `gerir_usuarios`. Quem reúne essas permissões em produção [nao verificado]. `app/core/views_config.py:12–13,31–36,483–488`, `app/core/views_supervisao_campo.py:22–38,81–86,128–173`, `app/colaboradores/views.py:797–813,1167–1185`, `app/colaboradores/queries.py:78–87`, `app/core/views.py:87–103`, `app/core/busca.py:129–149`.
-
-**Concorrência e trilha.** Os postos em ordem de PK serializam atribuir × tirar, atribuir × desfazer e dois desfazeres. Enquanto o desfazer espera, outro ato pode mudar o dono e acrescentar trilha. Depois da trava, ele relê dono e último evento e recusa o lote inteiro, inclusive uma segunda tentativa. Atribuir e desligar o destinatário se serializam pela trava do colaborador. Tirar e desfazer deixam a situação mudar entre a leitura e a escrita. O UUID permite a qualquer autorizado desfazer ato de outro usuário, sem prazo enquanto for o último. O navegador não escolhe subconjunto. Se faltarem linhas na trilha, o código não tem como detectar a falta. As três escritas reais passam pela porta registrada e gravam ator, posto e antes/depois via `evento(estrito=True)` no mesmo atomic. O MAPA conta chamadas literais na view. `app/colaboradores/services/estrutura.py:171–251,301–311`, `app/colaboradores/services/desligamento.py:155–185`, `app/core/portas.py:459`, `app/core/portas_da_tela.py:132–150`.
-
-**Leitura e apresentação.** Página, quadro, gaveta, contagens e escrita usam `donos_dos_postos`. Página e gaveta consultam em lote, a busca carrega empresa junto e a atribuição não consulta posto a posto fora da trilha. O JS prevê botão travado com texto de progresso, usa `data-*` e dispensa diálogos nativos. O “ja” sem acento é literal do contrato, não do aval. Celular estreito [nao verificado]. `app/core/views_supervisao_campo.py:22–58,85–122,132–148`, `app/core/busca.py:128`, `app/colaboradores/services/estrutura.py:263–297`, `app/templates/core/config/supervisao_campo.html:153–201`, `x_2_contrato.md:14`, `x_4_aval.txt:3–10`.
-
-**Provas e fila.** O anexo registra suite verde com 21.666 testes, dois RED no recorte e 13 mutantes com falhas. **M3 também morde**: o `refresh_from_db()` exige a mesma linha e o desfazer recusa porque ela sumiu. O erro no teste de perfis é consequência dessa recusa, não prova sobre permissões. **Fila 1, pistas:** corrigir o placar que marcou M3 vivo. Os casos básicos do aval têm teste de servidor. Faltam o gesto no navegador, a corrida com feriado e a mudança de praça entre exibição e POST. O RED das duas catracas, o pouso e os cinco cliques [nao verificado]. `x_3_provas.txt:2–18,51–67`, `app/colaboradores/tests/test_porta_posto_supervisor.py:115–163,216,235`, `app/core/tests/test_supervisao_campo.py:63–79,151–202`, `x_4_aval.txt:10`.
-
-## 24/12 01:33 · sessao c621c3f6b45f · ESMERIL-DA-FABRICA · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 5 | proximo: encerrar esta volta pelo caminho novo de verde falso | onde: bin/tentativa.py:134
-
-## Bloqueios
-
-1. **O pai pode trocar o código da porta pelo de outro processo.** A porta sai 1 e o pai a colhe, guardando 1. Um descendente mantém a tentativa viva. Se um processo criado depois herdar o PID já liberado da porta, tornar-se órfão, for adotado pelo pai e sair 0, o laço grava 0 por cima do 1. Quando `waitpid` enfim disser que acabaram os filhos, o pai devolve 0. Com `success/exited/0`, tanto `estado` quanto `lanca` dão verde. Segurar o `Popen` evita a coleta antecipada pelo Python, mas a comparação por PID continua valendo depois que o próprio pai colheu a porta. A base executava a porta diretamente, e nenhum dos buracos numerados cobre essa troca. Ocorrência na VM [nao verificado]. O caminho novo e a dúvida que ele abre acionam o encerramento do aval. `bin/tentativa.py:73–75,99–121,124–136,156–168`, `48cb5f056:bin/tentativa.py:141–146`, `bin/tests/test_suite_pouso_na_pista.sh:58–59`, `x_2_desenho.md:214–229`, `x_3_aval_0115.txt:4–6`, `CLAUDE.md:166–171`.
-2. **B5 ainda segura o pouso pelo pronto.** O anexo relata os 19 casos, os defeitos plantados, `impacto=0` e `mundo=0`. A inteira da árvore e o verde da bateria de host completa estão [nao verificado]. O anexo também traz a saída da prova preliminar. A guarda dos dois scripts pedida no item (1) está [nao verificado]. A semana de uma porta passou para depois do pouso e é portão do orquestrador. Este bloqueio é de pronto. A condição de encerramento vem do achado 1. `x_4_provas.txt:1–2,30–66`, `bin/suite_impacto_host.sh:38,89–90`, `x_3_aval_0115.txt:3,6–7`, `CLAUDE.md:166–175`.
-
-## Verde, sinais e memória [nao verificado]
-
-Na tabela, **vermelho** significa `estado=vermelho` quando há fechamento. Se a unidade cai e o gancho deixa apenas `abriu`, o estado é `sem fim` e `lanca` devolve 90. A coluna de escopo segue os buracos numerados do desenho. `bin/tentativa.py:83–121,163–168`, `x_2_desenho.md:214–229`.
-
-| Sequência | Veredito | Fora de escopo |
-|---|---|---|
-| Porta sai 0, filho continua e termina normalmente | **Verde** depois da espera. C17 exige filho vivo após a coleta da porta, uma linha antes de liberá-lo e fechamento após a marca do filho. `bin/tentativa.py:124–136`, `bin/tests/test_tentativa.sh:161–167,247–254`, `x_4_provas.txt:48,54`. | Nenhum. `x_2_desenho.md:214–229`. |
-| `stop`, TERM ou KILL antes de a porta nascer | Se atingir o pai já vivo, **vermelho** com fechamento `killed`. Se o lançamento for cancelado sem fechamento, `sem fim`. A ordem exata no nascimento, inclusive um sinal que chegue sem processo-alvo, está [nao verificado]. `bin/tentativa.py:73–75,99–121,124–127,143–162`. | Nenhum. `x_2_desenho.md:214–229`. |
-| `stop`, TERM ou KILL com a porta viva | **Vermelho** nas provas de principal vivo. TERM e `stop` podem dar `success/killed/TERM`, KILL deu `signal/killed/KILL`. Na cópia, C2/C3 esperam a unidade ativa, o que por si só não prova que o `Popen` já ocorreu. `bin/tests/test_tentativa.sh:52–63,169–181`, `x_4_provas.txt:37–38,58–60`. | Nenhum. `x_2_desenho.md:214–229`. |
-| Porta colhida em 0, filho vivo, `stop`, TERM ou KILL | **Vermelho** nos três ramos de C16. O teste espera o PID da porta desaparecer e o filho continuar vivo, depois exige `lanca=90`, estado vermelho e fim cru por sinal. `bin/tests/test_tentativa.sh:161–178,246`, `x_4_provas.txt:47,55–57`. | Nenhum. Matar deliberadamente **só** o filho é o nº 13. `x_3_aval_0115.txt:8`, `x_2_desenho.md:229`. |
-| `stop`, TERM ou KILL quando o pai já está saindo, após colher todos | **Vermelho** se o sinal determinar o fim do pai. **Verde legítimo** se todos já terminaram e o pai concluiu com 0 antes de a intervenção surtir efeito. O desempate exato na VM está [nao verificado]. `bin/tentativa.py:73–75,124–136,156–165`. | Nenhum. `x_2_desenho.md:214–229`. |
-| OOM mata o filho com o pai vivo e a porta já em 0 | **Vermelho** no caso medido. O aval relata três verdes falsos com `continue` e três `oom-kill` com `stop`. A cópia fixa `OOMPolicy=stop` na unidade e C18 exige `oom-kill`. `x_3_aval_0115.txt:2,4`, `bin/tentativa.py:156–157`, `bin/tests/test_tentativa.sh:256–259`, `x_4_provas.txt:25,49`. | Nenhum. `x_2_desenho.md:214–229`. |
-| OOM mata a porta ou o próprio pai | **Vermelho pela leitura**, com o fim registrado. Porta morta por KILL rende 137 ao pai se ele completar a coleta. Pai morto por KILL tem fim por sinal. `oom-kill` também basta para rejeitar verde. A vítima exata, o trio cru e a presença do gancho nesses dois ensaios estão [nao verificado]. `bin/tentativa.py:73–96,124–136,156–159`. | Nenhum. `x_2_desenho.md:214–229`. |
-| Filho troca de grupo de processos ou sessão, ou um neto fica órfão | **Verde** após término normal com porta 0. A espera usa qualquer filho adotado e independe de grupo ou sessão. Enquanto houver descendência viva, o pai espera. Ensaio específico com troca de sessão ou neto órfão [nao verificado]. `bin/tentativa.py:124–136,156–157`, `bin/tests/test_tentativa.sh:161–167,261–278`. | Nenhum para grupo, sessão ou orfandade. Trabalho na pista e contêiner que sobrevive ao cliente são os nº 4 e 5. `x_2_desenho.md:218–219`. |
-| Filho sai com código diferente de 0 depois da porta em 0 | **Verde** se o resultado da unidade for `success`. O pai descarta o status comum dos outros filhos. O aval manda esperar todos e devolver o código **da porta**. A base também podia fechar em verde nessa sequência. Se a porta engoliu uma falha que era dela, cabe o nº 9. A saída autônoma não zero de um filho não tem item próprio. Ensaio na VM [nao verificado]. `bin/tentativa.py:124–136,163–168`, `48cb5f056:bin/tentativa.py:141–150`, `x_3_aval_0115.txt:4`, `x_2_desenho.md:223,229`. |
-
-## Pai, fim cru e leitores
-
-- `prctl` com retorno de erro dá 90 antes de criar a porta. Se `Popen` levantar `OSError` ou `ValueError`, `main` imprime o erro e devolve 90. Na rota de `lanca`, o executável é `/bin/bash`. Se o Bash abrir e falhar ao ler o script, vale a saída do Bash. Pasta de trabalho inexistente é outra situação. C6 exige `sem fim`, uma linha e rc 90. Depois de `--`, argumentos com hífen seguem como elementos da lista até a porta. Sem o separador exigido, o parser rejeita a chamada. `bin/tentativa.py:124–128,150–162,198–216`, `bin/tests/test_tentativa.sh:194–197,261–275`.
-- Na saída normal do laço, o pai espera até `waitpid(-1)` indicar ausência de filhos. Um descendente que não termina pode segurar o verbo `pai` direto indefinidamente. Na unidade há `RuntimeMaxSec` e uma fase de parada configurada em 60 s. C9 mede o teto com descendente vivo. O caso novo de perda do código está no bloqueio 1. `bin/tentativa.py:124–136,156–157`, `bin/tests/test_tentativa.sh:211–214`.
-- O fim cru agora é o do pai. Uma porta morta isoladamente por KILL, com o pai sobrevivendo até concluir, passa de `killed/KILL` para `exited/137`. O mapeamento é `128+sinal`. Continua vermelho, mas `codigo_saida` passa de 90 para 137 nessa sequência. Quando o próprio pai é morto por sinal, o fim pode continuar `killed` e o rc fica 90. A regra do verde continua exigindo os três campos. A porta que sai 75 normalmente continua dando `sem vez`, rc 75 em `lanca` e rc 1 em `estado`. `codigo_saida` examina forma e código, inclusive quando `resultado` traz outra causa. `48cb5f056:bin/tentativa.py:82–95,141–146`, `bin/tentativa.py:73–121,124–136,156–168`, `bin/tests/test_tentativa.sh:199–202`, `x_4_provas.txt:42`.
-- **B2** segue possível pelo verbo público `fechou`. A invocação não é vinculada à unidade. É o nº **11**, fora do escopo literal do aval. **B3** está curado na sequência do laudo, pelos três ramos de C16 e pela prova preliminar. **B4** está fora pelo nº **12** para o 71. Para 2 e 3, a diferença de vocabulário persiste e fica com o leitor. A volta distingue uso e suíte não executada. `lanca` preserva os códigos e `estado` mostra vermelho. **B5** segue aberto quanto ao pronto do pouso, conforme o bloqueio 2. `x_5_laudo_anterior.txt:8–14`, `bin/tentativa.py:83–121,163–168,200–216`, `bin/volta_intermediaria.sh:8–13,88–110`, `bin/tests/test_tentativa.sh:161–178,246`, `x_2_desenho.md:227–229`, `x_3_aval_0115.txt:7–8`.
-
-## Teto, escopo e mordida dos selos
-
-- **220 linhas de código e 290 de teste**, contadas nas cópias, ante 200 e 254 na base. A volta usa o teto exato. Há compressão visível no `parser.error` em linha única e, no selo, na limpeza, em atribuições seguidas de comandos, em C10, C14 e nos dois `wait` de C13. A comparação de `fim_cru` passou de trio inteiro para prefixo para acomodar C18. Os casos antigos que passam três valores continuam conferindo três. `x_3_aval_0115.txt:6`, `bin/tentativa.py:205,220`, `bin/tests/test_tentativa.sh:18–24,57,70–75,99–100,117–119,231–238,259,290`, `48cb5f056:bin/tentativa.py:200`, `48cb5f056:bin/tests/test_tentativa.sh:21–27,74–77,254`.
-- **C2/C3** mantêm as verificações de rc 90, diagnóstico, vermelho e `success/killed/TERM`. Antes o principal era a própria porta. Agora a unidade ativa basta para mandar o sinal ao pai. **C9** mantém rc 90, vermelho e `timeout`, com fim cru mudando de `exited/0` para `killed/TERM`. Esse trio novo já não demonstra que a porta chegou a sair 0 antes do teto. C16 e C18 têm uma barreira explícita para a coleta da porta. `48cb5f056:bin/tests/test_tentativa.sh:165–178,208–212`, `bin/tests/test_tentativa.sh:161–181,211–214,246–259`.
-- **Escopo da volta.** A comparação entre `48cb5f056` e a cópia entregue encontrou diferenças de conteúdo só em `bin/tentativa.py` e `bin/tests/test_tentativa.sh`. O diff inteiro de pouso em x_1 leva também o coletor da dispensa e seu teste, ambos já presentes na base da volta. Nesta volta, a unidade criada pelo código é transitória. Não apareceu ligação em lançador, suíte, volta, ACORDA, sombra ou wrapper, unidade ou timer permanente, nem leitor operacional novo. O censo de C15 cobre a ocorrência literal em Python e shell sob `bin` e `app`. Histórico do ref guardado e leitores por caminhos indiretos [nao verificado]. `x_3_aval_0115.txt:4–5,10`, `bin/tentativa.py:16,154–162`, `bin/tests/test_tentativa.sh:123–145`, `bin/suite_impacto_host.sh:75–89`, `bin/tests/test_suite_impacto.py:761–789`.
-- **C16 a C19.** C16 morde a parada após a coleta da porta. C17 e C18 seguram o filho até `libera`, eliminando o término natural antes da liberação. C17 confere a marca e o mtime, mas a marca precede a saída do filho e `ExitType=cgroup` também pode atrasar o fechamento. Assim, C17 sozinho pode passar com o pai saindo cedo. Em C18, se o limite não pegar e a alocação terminar normalmente, o teste falha, pois exige rc 90, vermelho e `oom-kill`. O teste não identifica a vítima pelo PID. C19 faz 100 portas instantâneas, força uma porta já coletável e verifica o caso órfão diretamente no pai. Os 24 plantados relatados não exercitam um segundo status com o mesmo PID da porta. `bin/tentativa.py:131–136,156`, `bin/tests/test_tentativa.sh:161–178,246–278`, `x_4_provas.txt:2–29,47–49`.
-- **53 s sob carga [nao verificado].** O selo dispara TERM em 53 s e dá mais 3 s antes de KILL. O anexo relata passagem, sem duração do selo nem carga da VM. As esperas são sucessivas e o teto de parada da unidade, sozinho, pode durar 60 s. `bin/tests/test_tentativa.sh:4–5,18–25,52–65,162–176,223–227,281–289`, `bin/tentativa.py:157`, `x_4_provas.txt:2`.
-
-## Segredo
-
-O código grava os rótulos, o caminho da evidência e os campos de encerramento. A descrição da unidade leva obra, passo e tipo. Os argumentos chegam ao `argv` do novo pai e os valores de ambiente selecionados chegam ao processo antes do `Popen`. A saída da porta vai para a evidência, com stderr herdando esse destino. C11 confirmou a ausência de um argumento secreto no registro e no diário numa execução bem-sucedida. Valores de ambiente no diário, diagnósticos de falha do `systemd-run` na tela e exposição de argumentos em falhas de lançamento estão [nao verificado]. `bin/tentativa.py:19–23,83–88,127,143–162,167,214–216`, `bin/tests/test_tentativa.sh:216–229`, `x_4_provas.txt:20,45`.
-
-## Fila
-
-1. **Leitores do registro.** Vocabulário dos códigos 2 e 3, interpretação de `exited 137`, casos em que `resultado` e `codigo_saida` contam fatos diferentes e limite do censo literal. `bin/volta_intermediaria.sh:8–13`, `bin/tentativa.py:91–121,134–136`, `bin/tests/test_tentativa.sh:123–145`.
-2. **Selos do ESMERIL.** Margem de tempo sob carga, janela de nascimento em C2/C3, prova de saída da porta em C9 e distinção entre saída do pai e fim do cgroup em C17. `bin/tests/test_tentativa.sh:4–5,169–181,211–214,247–254`, `x_4_provas.txt:2`.
-3. **Isolamento da volta e da inteira.** Fase de parada, descendência fora da unidade e casos de pista e contêiner dos buracos 4 e 5. `bin/tentativa.py:156–157`, `x_2_desenho.md:218–219,248`.
-4. **ESMERIL da exposição da porta.** Ambiente selecionado e diagnósticos de falha no diário e na tela. `bin/tentativa.py:154–162,214–216`, `bin/tests/test_tentativa.sh:216–229`.
-5. **RUNNER-ORQUESTRADOR-1812-1345.** Semana de uma porta como portão do orquestrador depois do pouso. `x_3_aval_0115.txt:7`, `app/docs/CORTES.md:827–831`.
-
-_6976 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6980 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
