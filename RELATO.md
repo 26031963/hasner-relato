@@ -2115,6 +2115,11 @@ PUXA FURO-APURADO-FALSE-EM-VEZ-DE-NONE -> DIA-DA-BATIDA-JUIZ-UNICO causa E: divi
 - 02:09 aval CODEX-NO-FIM-TABELA-DA-DIA-2412-0208 recebido e registrado. Sem reconferencia: e a opcao (a) que a propria conferencia deixou em aberto, e ele manda o resto valer como foi conferido. Codex ainda responde (ultimo recibo rc=0 02:04): nada foi ao opus; a tabela da DIA so tem o que ler depois da sonda roda_a2, armada para depois do ensaio e da bateria de selos
 - 02:10 cota do Codex em 99% da semana (ultimo recibo, volta em 26/12 18:58): o que resta fica para o verificador da volta 2 da GESTAO-DE-CAMPO; o lote 7 da triagem do BACKLOG espera atras dele. O lancador do verif_postos2b tentava de novo por 4 h no LIMITE, sem avisar; relancado para gravar rc=75 na hora, que acorda a sessao e leva a leitura ao opus verificador
 - 02:11 colhido IA-LEITURAS-LENTAS recorte_red/r.rc (02:10 rc=0) -- controle 102 testes OK; sem a cura caem os 2 testes certos (consultas por celula e idade so com contador); os 2 defeitos plantados foram pegos. A inteira_ia abriu nas pistas
+- 02:12 colhido GESTAO-DE-CAMPO recorte_postos2/r.rc (02:11 rc=1) -- o unico vermelho do controle (105 testes) e o ruff ja curado em 8166f0c2d; sem a cura caem 22 testes; os 8 defeitos plantados foram pegos, o N2 tambem pela regra, nao so por erro. Falta a volta_postos2 para o verificador abrir
+- 02:12 superado GESTAO-DE-CAMPO verif_postos2/r.rc (02:11 rc=3) -- nao abriu por causa do ruff, como previsto; quem le a volta 2 e o verif_postos2b
+- 02:12 colhido GESTAO-DE-CAMPO recorte_postos2b/r.rc (02:11 rc=0) -- controle verde em 8166f0c2d, com o ruff curado: Ran 105 tests
+- 02:13 DESPACHO REGISTRO-LIMPO, PISTA-PESO e REV1-REVERSAO-11-12: leitura final de d717231e8 -> tres verificadores opus, um por obra (cada recibo so vale para a propria obra), em paralelo com a bateria host_pr2; achado aparece antes de gastar os 45 min dela. O merge segue exigindo a bateria verde. GESTAO e IA juntam sem conflito (merge-tree 8166f0c2d com cd1d983ca)
+- 02:14 roteiros dos dois pousos seguintes montados, sem largar: REGISTRO-LIMPO/pouso_d717 (as tres, espera a O196 no ar) e IA-LEITURAS-LENTAS/pouso_ia (espera as tres no ar). Cada um so larga com o vai da sessao, depois das provas
 - 18:54 colhido O121 volta_nome/r.rc (18:50 rc=0) -- 21.571 testes, 0 vermelhos, nas tres partes; verif_nome segue no Codex
 - 18:44 colhido ESMERIL-DA-FABRICA entrada_isolamento/r.rc (18:43 rc=0) -- NAO ABRE: jaula, montagem e pista por peso ja entregam a maior parte; o resto dependia do registro. Zero volta de construcao. Sobra apurar 63 recibos rc71 de volta sem causa escrita em 7 dias
 - 18:44 CORRECAO da linha de cima: a pista por peso tem o codigo na main (853f33cfc), mas nao esta instalada nas pistas (adiada pelo aval PISTA-PESO-INSTALA-DEPOIS-2312-1501); meu brief disse "pousada" e o laudo a contou como entregue. O NAO ABRE segue: ela e obra propria, ja construida, e os 63 rc71 se remedem depois da instalacao
@@ -18759,6 +18764,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**24/12 02:14:45 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:5dae26f9a0 (958 car., na trilha privada)
 
 **24/12 01:57:55 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:7217dd8289 (6725 car., na trilha privada)
 
