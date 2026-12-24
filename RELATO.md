@@ -2412,6 +2412,7 @@ PUXA FURO-APURADO-FALSE-EM-VEZ-DE-NONE -> DIA-DA-BATIDA-JUIZ-UNICO causa E: divi
 - 20:35 colhido GESTAO-DE-CAMPO-PAINEL p2/host_v4/r.rc (20:33 rc=0) -- 145 selos de host verdes na parte 2
 - 20:35 colhido GESTAO-DE-CAMPO-PAINEL p2/cadeia_v5.rc (20:33 rc=0) -- a cadeia da parte 2
 - 20:35 RETOMA-VAGA repetido: nada refeito; Codex no LIMITE ate 26/12 18:58. Vivo: a volta do meio da APP-RECEBE-A-TELA, largada 20:33
+- 20:42 (24/12) clear dado e "segue" do Ronald: retomada pelo HANDOFF-SESSAO.md, espera unica religada. O "segue" nao escolhe entre (a), (b) e (c): a GESTAO-DE-CAMPO-PAINEL continua no PAREI. Vivo: a volta do meio da APP-RECEBE-A-TELA (p1/volta_v1), suite inteira na pista3
 - 20:35 o /clear nao rodou as 19:01, as 20:05 e as 20:35 pela mesma causa: o texto do RETOMA-VAGA fica na caixa de digitacao sem ser enviado, e o clear_auto digita /clear em cima dele (clear_auto.py:22), saindo tudo como uma mensagem; a proxima tentativa dele so depois das 21:05 (trava de 1800 s, clear_auto.py:15). Nada mudado, a ferramenta e do Ronald
 - 20:36 clear nao dado, seguiu: espera unica religada; vivo so a volta do meio da APP-RECEBE-A-TELA (p1/volta_v1/r.rc); o painel segue no PAREI, sem resposta
 
