@@ -1892,6 +1892,9 @@ PUXA FURO-APURADO-FALSE-EM-VEZ-DE-NONE -> DIA-DA-BATIDA-JUIZ-UNICO causa E: divi
 - 20:59 DESPACHO IA-RESPONDE-INDISPONIVEL e V3-BATERIA-DE-CASOS-PELA-REGRA: juncao das duas sobre o pouso B da K1 (refs/guardado/enter-v3), suite inteira -> pista. O diff nao toca bin/ nem app/docs, entao nao pede bateria de selos (SELO-SO-QUANDO-MUDA-1212-0840). Duas perguntas no topo: trava B3 da V3 e a hora do clique do Enter
 - 21:08 dois avais do Ronald registrados (V3-LIBERA-B3-2312-2108 e IA-CLIQUE-DEPOIS-DE-SUBIR-2312-2108); a B3 da V3 so se rearma no terminal dele
 - 21:08 DESPACHO IA-RESPONDE-INDISPONIVEL e V3-BATERIA-DE-CASOS-PELA-REGRA: leitura final da juncao bbd3316c5 -> opus verificador, depois do rearme; pouso_enter_v3 atras do pouso B
+- 21:16 colhido IA-RESPONDE-INDISPONIVEL inteira_v3enter2/r.rc (21:15 rc=0) -- juncao Enter + V3-BATERIA bbd3316c5: 21.620 testes, 0 vermelhos, job 1223205952_bbd3316c, certifica_rc=0
+- 21:16 superado IA-RESPONDE-INDISPONIVEL inteira_v3enter/r.rc (20:59 rc=9) -- motivo recusado pelo suite.sh; refeita em inteira_v3enter2
+- 21:16 DESPACHO V3-BATERIA-DE-CASOS-PELA-REGRA: leitura final da juncao, em final/laudo_v6.md -> opus verificador
 - 18:54 colhido O121 volta_nome/r.rc (18:50 rc=0) -- 21.571 testes, 0 vermelhos, nas tres partes; verif_nome segue no Codex
 - 18:44 colhido ESMERIL-DA-FABRICA entrada_isolamento/r.rc (18:43 rc=0) -- NAO ABRE: jaula, montagem e pista por peso ja entregam a maior parte; o resto dependia do registro. Zero volta de construcao. Sobra apurar 63 recibos rc71 de volta sem causa escrita em 7 dias
 - 18:44 CORRECAO da linha de cima: a pista por peso tem o codigo na main (853f33cfc), mas nao esta instalada nas pistas (adiada pelo aval PISTA-PESO-INSTALA-DEPOIS-2312-1501); meu brief disse "pousada" e o laudo a contou como entregue. O NAO ABRE segue: ela e obra propria, ja construida, e os 63 rc71 se remedem depois da instalacao
