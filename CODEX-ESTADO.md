@@ -1,7 +1,142 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 22:03** · publicado em **23/12/2026 22:04** (UTC-3)
+> Ultima resposta processada: **23/12/2026 22:51** · publicado em **23/12/2026 22:51** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 22:51 · sessao 1b218d8e5a05 · PIRAMIDE-DOS-JUIZES · construtor · origem=Code
+
+RESUMO: verde | proximo: certificacao pelo Code e opus, com registro da sobrevivencia de M1 | onde: app/core/juizes.py:1617
+
+### Cura
+
+Seis declarações acrescentadas exclusivamente em `app/core/juizes.py`.
+
+- K10 na camada 2 (:1617).
+- `classificar_export` → K10 (:1684).
+- K10 → K6 (:1688).
+- C19 → flip (:1865).
+- C19 → K9 (:1873).
+- C19 → K10 (:1875).
+
+O passivo permanece idêntico (`app/core/juizes.py:2032`).
+
+### D4 — Autoridades conferidas
+
+| Composição | Chamada e consumo da autoridade |
+|---|---|
+| C19 → K9 | `ponto/services/fechamento.py:2074-2075` |
+| C19 → K10 | `ponto/services/fechamento.py:2089,1963,1902,1920-1928` |
+| C19 → flip | `ponto/services/veredito_celula.py:432-434` |
+| K1 → K10 | `folha/export.py:911,1195` e `ponto/services/fechamento.py:1920-1928` |
+| K10 → K6 | `folha/services/competencia_paga.py:27,58-62` |
+
+As cinco ligações foram confirmadas pelo percurso estático. A execução efetiva do ramo do flip depende de `com_resolver_f1a` (`app/colaboradores/services/calendario.py:1005`) [nao verificado em execução].
+
+### RED e medição
+
+Medidor x_2 executado localmente com Python `-B`, usando as funções reais do selo (`app/core/management/commands/gerar_diagrama.py:971`).
+
+| Medida | Base | Cura |
+|---|---:|---:|
+| ERROS | 1 | 0 |
+| NOVA | 5 | 0 |
+| PASSIVO | 1 | 1 |
+| Selo 1 (:51) | Falhou | Passou | [nao verificado]
+| Selo 2 (:63) | Passou | Passou | [nao verificado]
+
+Selos em `app/core/tests/test_piramide_dos_juizes.py`. A diferença do passivo retornou `([], [])`, conforme a asserção da linha 60. Suite integral [nao verificado].
+
+### Mutantes
+
+Executados isoladamente em memória.
+
+**M1 — Sobreviveu.** Nenhum dos selos examinados detectou a camada errada. A única saída da K10 é K6, da camada 1. A regra da matriz permite essa ligação (`app/core/management/commands/gerar_diagrama.py:1007-1012`).
+
+```diff
+--- a/app/core/juizes.py
++++ b/app/core/juizes.py
+@@ -1617 +1617 @@
+-    ('fechamento', 'a competencia ja foi paga (TXT vigente ou marca externa ativa)?', 2),
++    ('fechamento', 'a competencia ja foi paga (TXT vigente ou marca externa ativa)?', 1),
+```
+
+**M2 — Selo 1 falhou** por `aresta sem declaracao`, C19 → K10 (`app/core/tests/test_piramide_dos_juizes.py:60`).
+
+```diff
+--- a/app/core/juizes.py
++++ b/app/core/juizes.py
+@@ -1875,2 +1875,0 @@
+-    (('chamado', 'quais acoes ainda sao exigiveis para cada instancia de marco do dia, de quem e por quais portas?'),
+-     ('fechamento', 'a competencia ja foi paga (TXT vigente ou marca externa ativa)?')),
+```
+
+**M3 — Selo 1 falhou** por `aresta sem declaracao`, K10 → K6 (`app/core/tests/test_piramide_dos_juizes.py:60`).
+
+```diff
+--- a/app/core/juizes.py
++++ b/app/core/juizes.py
+@@ -1688,2 +1688,0 @@
+-    (('fechamento', 'a competencia ja foi paga (TXT vigente ou marca externa ativa)?'),
+-     ('fechamento', 'a competencia ja foi entregue (lavrada)?')),
+```
+
+**LEI-AKITA:** origem=app/core/juizes.py:1617, testemunha=autoridades dos cinco caminhos conferidos, RED=app/core/tests/test_piramide_dos_juizes.py:57, quem-mais-le=app/core/management/commands/gerar_diagrama.py:971, juizes novos=0, padrao=single source of truth / um juiz por pergunta.
+
+A certificação fica a cargo do Code e do opus verificador.
+
+## 23/12 22:51 · sessao 5bc4153973d2 · O121 · verificador · origem=Code
+
+RESUMO: verde | proximo: devolver a reconferencia à sessao | onde: app/docs/LEIS.md:73
+
+### 1. Alcance do aval
+
+O pedido corrigido cabe no aval literal: “uma volta a mais: opcao (a), so as duas leituras na mesma janela de folgas; se cair, encerra e nao reabre” (x_1_aval.txt:1).
+
+A autorização exclui nova volta, alteração da regra de negócio e ampliação para leitores independentes. O pedido preserva esses limites (x_3_brief.md:3,14-16,42; CLAUDE.md:31-32).
+
+### 2. Decisões e gabarito
+
+**A divergência de x_4 com a L-022 foi resolvida.** A lei determina que “Dia fora da foto herda a paridade da folga mais proxima” (app/docs/LEIS.md:73). O código confirma “distancia IMPAR de um dia de folga = trabalho, distancia PAR = folga” (app/escala/models.py:1493-1514).
+
+| Caso | Conferência pela regra |
+|---|---|
+| Origem e R-1 | 30/11 está a 2 dias de 02/12; 09/12, a 7. **Folga**, conforme o pedido corrigido (x_3_brief.md:6,19). |
+| R-2 | 01/01 está a 2 dias de 30/12; 21/12, a 9. **Folga** (x_3_brief.md:20). |
+| R-3 | A decisão por mês e por data é compatível com a regra, independentemente da ordem das perguntas (app/escala/models.py:1432-1433,1503-1514). Respostas concretas dos dois candidatos [nao verificado]. |
+
+**J-1 — A margem de 30 dias é suficiente.** Se o mês do candidato contém uma folga, existe pelo menos uma referência a uma distância máxima de 30 dias, pois nenhum mês possui mais de 31 dias. Qualquer referência mais próxima estará dentro dessa margem. O arredondamento posterior somente amplia a janela. A própria cópia registra essa propriedade: “Com folga no próprio mês, a mais próxima está a no máximo 30 dias” (app/escala/services/fase_na_tela.py:179; app/escala/alimentacao.py:94-102).
+
+Os dois exemplos de fevereiro de 2027 estão aritmeticamente corretos (x_3_brief.md:11,22).
+
+**J-2 a J-6 — Compatíveis com o aval.**
+
+- **J-2:** função pura junto ao carregador existente. Este já declara “A JANELA E ARREDONDADA PARA MESES INTEIROS” (app/escala/alimentacao.py:86).
+- **J-3:** a alimentação compartilhada e sua correspondente leitura avulsa pertencem ao mesmo calendário. A cópia mostra `_folgas_mes` alimentando `fatos_do_periodo` (app/colaboradores/services/calendario.py:730-744). Os dois chamadores na BASE indicada estão [nao verificado].
+- **J-4:** os demais leitores permanecem na fila, respeitando o escopo literal (x_3_brief.md:14; CLAUDE.md:31-32).
+- **J-5:** o carregador declara “1 query”. Ampliar suas pontas preserva essa consulta (app/escala/alimentacao.py:83-104). Contagem completa das duas leituras [nao verificado].
+- **J-6:** preserva a troca de nome e o restante da cura (x_3_brief.md:16).
+
+Os controles também respeitam a regra existente: `return cel.trabalha` quando há célula e decisão pela âncora ou ciclo quando inexiste foto no próprio mês (app/escala/models.py:1241-1243,1430-1446,1515-1516).
+
+### 3. Teto e saída
+
+Ambos estão escritos literalmente: “1 volta extra, a ultima” e “Se cair, a obra encerra e nao reabre” (x_3_brief.md:3). Atende à exigência de apetite escrito (CLAUDE.md:277-280).
+
+### 4. Leis e cortes vivos
+
+Nenhum impedimento de escopo identificado para a construção em cópia:
+
+- A L-126 autoriza “CONSTRUIR cura de negocio em COPIA PROPRIA” (app/docs/LEIS.md:149).
+- O corte vigente atribui ao Codex “tudo o que alimenta portao: construir; conferir aval” (app/docs/CORTES.md:1113).
+- A L-110 determina que “o codigo de hoje nao e gabarito do codigo novo”. O gabarito corrigido atende à regra (app/docs/LEIS.md:73,138).
+- A reconferência verde integra o portão anterior ao construtor (CLAUDE.md:239-241). [nao verificado]
+
+### Fila e limites
+
+- A cópia disponível apresenta a consulta avulsa em app/escala/utils.py:1586. A implementação de `CargaDaJanela.folgas_foto` na BASE `0d0750b` permanece [nao verificado].
+- R-3 ainda carece de datas e respostas concretas no enunciado (x_3_brief.md:21).
+- O leitor independente de `fatos_do_periodo` continua consultando sem margem (app/ponto/precedencia.py:397), abrangido pela fila de J-4.
+- RED efetivo, mutantes, resultados de produção e disponibilidade operacional para abertura imediata [nao verificado].
 
 ## 23/12 22:03 · sessao 030e3adb5220 · FOLGA-TRABALHADA-RESOLVE · construtor · origem=Code
 
@@ -932,56 +1067,4 @@ Cancelamento coordenado, retomada com nova identidade, recuperação após morte
 - **Ajuste localizado:** `_rp_estima` ainda declara vaga contando menos de dois jobs e estima espera dividindo por dois. Pode aproveitar os pesos já publicados no ping. Afeta a escolha inicial e o transbordo. (`bin/suite.sh:501–516,543–547,594–606,638–647`; `bin/pista.sh:309–315`). Quanto reduziria os rc71 [nao verificado].
 - **Timeouts:** os tetos 420/300 e rc71 já existem. A regra vigente voltou a exigir VM exclusiva para bateria de host. (`bin/suite_impacto_host.sh:20–29,49–67`; `app/docs/CORTES.md:1411–1418`). Economia adicional e apetite de obra de isolamento [nao verificado].
 
-## 23/12 18:43 · sessao b8bb8ce95c4f · - · - · origem=Ronald (tmux)
-
-- A falta de Docker na jaula já tem tratamento. O executor coleta os insumos fora do namespace e os monta somente para leitura dentro dele. `bin/suite_impacto_host.sh:235-237,393-448`.
-- Os estouros de 420 s e 300 s possuem diagnóstico específico. O censo também já dispõe de reaproveitamento de prova certificada na volta intermediária. `bin/suite_impacto_host.sh:20-29,49-67`; `bin/tests/test_censo_antes_da_vaga.sh:336-347,945-974,3055-3061`.
-- A regra de exclusividade da VM voltou a vigorar após três baterias caírem compartilhando recursos. Os quatro recibos `dividida.rc` de 23/12 informam que aquelas rodadas não contam como voltas. `app/docs/CORTES.md:1411,1414,1418`; anexo x_4.
-- O rc 9 do lançador permanece sem causa identificada [nao verificado]. A porta da volta tem composição própria de resultados e marcador de fim. `bin/volta_intermediaria.sh:88-110`.
-- Não sobra construção justificável pelos dados fornecidos. Apetite de zero voltas para nova obra. Aplicar a saída vigente e colher os diagnósticos faltantes conforme `CLAUDE.md:270-283`.
-
-## 23/12 18:43 · sessao b50746151a43 · O196 · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 2 | proximo: construtor volta 2 | onde: app/ponto/management/commands/recalcular_fechamento.py:140
-
-**Bloqueios** — `CLAUDE.md:166-171`
-
-1. **Perda silenciosa de linhas.** A constraint permite ajustes duplicados com `data=NULL`. O retrato consulta a existência do ajuste antes da transação, permitindo criação concorrente. A fotografia guarda ambas as linhas no JSON, mas o dicionário usado na tela descarta uma, falseando contagem e soma. Duplicatas em produção [nao verificado]. `app/ponto/models.py:324,390-393`, `app/ponto/services/dia_pago.py:574-616`, `recalcular_fechamento.py:140-156`.
-2. **Regressão no apply encadeado.** `aplicar_janela_he_total` salva o cadastro de todas as empresas antes do laço de recálculo. Uma falha da nova leitura na primeira empresa interrompe as demais e impede a conferência final. O contrato anterior desse chamador está explícito no teste da guarda. `aplicar_janela_he_total.py:116-149`, `recalcular_fechamento.py:172,237`, `test_guarda_10_b.py:114-133`. [nao verificado]
-
-**1. Contrato**
-
-| Decisão | Veredito | Prova |
-|---|---|---|
-| D-1 | Cumprida | Campos importados, recorte, versões e chave lógica. `recalcular_fechamento.py:35,78-90,140-141` |
-| D-2 | Descumprida | Cardinalidade e soma podem perder ajustes duplicados. `recalcular_fechamento.py:140-156` |
-| D-3 | Cumprida | JSON ampliado, data ISO. `recalcular_fechamento.py:87,207-210` |
-| D-4 | Cumprida | Retorno anterior ao escritor e arquivo. `recalcular_fechamento.py:176-181` |
-| D-5 | Cumprida | Limiar compartilhado, comparação de furo e detalhe. `recalcular_fechamento.py:58,145-149,220-231` |
-| D-6 | Cumprida na porta | Falhas propagadas, mensal preservado quando a leitura diária posterior falha. Bloqueio 2 no chamador. `recalcular_fechamento.py:172,195-215,236-237` |
-| D-7 | Cumprida | Interfaces preservadas e diff limitado aos dois arquivos. Anexo `x_1_diff.patch` |
-
-**2. Escritores, leitores e unidades.**
-
-- Data, tipo e versão: `lavrar`, usando o dia publicado pelo motor nas duas versões. Os minutos da grade usam a data da célula. Leitores de intervalo filtram a data gravada. `dia_pago.py:113-119,301-308,364-382,386-423,917-940`, `fechamento.py:1486,1546`. [nao verificado]
-- Horas e minutos: motor, calculador e grade alimentam `lavrar`. Retrato atualiza minutos e ajustes. Os rótulos estão corretos para as 17 rubricas, inclusive banco em horas e reflexo DSR. `dia_pago.py:33-43,188-204,301-308,348-375,574-616`, `motor_calculo_v2.py:3899`, `recalcular_fechamento.py:156`.
-- Furo e detalhe: lavra e portas de retrato/backfill. Furo tem três estados, detalhe contém fatos auxiliares. Leitores incluem calendário, espelho, cartão, API, exportação e gestão HE. `dia_pago.py:162-169,364-376,748-750,951-1021`, `calendario.py:509,872`, `espelho.py:464-466`, `cartao_pela_celula.py:134`, `app/api/views.py:1430`, `porta_export.py:498,604-629`, `gestao_he.py:256`.
-
-**3. Unicidade.** Data preenchida tem constraint por colaborador, competência e versão. Ajuste nulo depende do escritor. Bloqueio 1. `app/ponto/models.py:390-393`, `dia_pago.py:367-382,574-616`.
-
-**4. Escrita e falhas.** DRY permanece somente leitura. Apply conserva argumentos e transação do serviço. Falha posterior deixa JSON mensal e diário anterior, com posterior nulo, e propaga exceção. O chamador encadeado recebe a exceção e para. Código numérico efetivo do CLI [nao verificado]. `recalcular_fechamento.py:171-215,236-237`, `fechamento.py:1122-1123`, `aplicar_janela_he_total.py:144-149`.
-
-**5. Consumidores.** Testes procuram substrings e a chave JSON `processados`. Uso humano documentado para reversão. Script O263 imprime a instrução da porta. Parser posicional, por igualdade ou externo [nao verificado]. `test_guarda_10_b.py:94-111`, `test_feriado_guarda_c11n.py:213`, `app/docs/PENDENTES_RONALD.json:2726`, `bin/snapshot_o263_comp10.py:184-189`.
-
-**6. Custo.** Duas consultas de fotografia no DRY, quatro no apply integral, ou 16 para quatro applies por empresa, além do serviço e da guarda. Histórico de outubro corresponde a 38.403 linhas diárias nas duas fotos. Na escala da sombra, aproximadamente 44.576 diárias e 1.250 mensais. Até 68 linhas de rubricas diárias, seis de contagem e quatro listas de IDs. Tempo e memória em bytes [nao verificado]. `recalcular_fechamento.py:61-90,128-162,171-197`, `app/docs/BACKLOG.md:1663`, `app/docs/RELATO.md:8996`.
-
-**7. Juízes.** A soma e comparação operam sobre valores gravados, com limiar instrumental compartilhado. Nenhum novo julgamento de jornada ou pagamento identificado. A perda de multiplicidade invalida a testemunha. `recalcular_fechamento.py:140-156`, `dia_pago.py:621-640`.
-
-**8. Mordida.** O anexo `x_3_placar.txt:1-8` registra 49 verdes, 14 vermelhos na base e cinco mutantes mortos. Os casos verificam efeitos no gravado pela porta. Faltam duplicidade de ajuste e falha diária no apply encadeado. `test_o208_contador_do_recalculo.py:137-338`. Patches efetivos dos mutantes [nao verificado].
-
-**9. Fila**
-
-- ESMERIL, auditoria da porta — falha de gravação do JSON ainda pode terminar com sucesso, comportamento herdado. `recalcular_fechamento.py:212-215`.
-- ESMERIL, acesso aos artefatos — JSON passa a guardar IDs, datas, faltas, horas e detalhes individualizados. Permissões efetivas, leitores e retenção em `/app/logs` [nao verificado]. `recalcular_fechamento.py:39,85-88,203-210`.
-
-_6907 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6909 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
