@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 24/12/2026 03:08:26.** Transcript: `c5966133-35cc-4e10-8319-fba0d45915df.jsonl` (2.7 MB). Acoes na janela: **92**.
+**Medido em 24/12/2026 03:13:56.** Transcript: `c5966133-35cc-4e10-8319-fba0d45915df.jsonl` (2.7 MB). Acoes na janela: **94**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 03:11:56 | Bash | Espera única em segundo plano: acorda no próximo resultado | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
+| 03:11:54 | Bash |  | `cd /home/ronald/saas-hasner; date; grep -v "Permission denied" /tmp/claude-1001/-home-ronald-saas-hasner/65220b0e-bc59-455a-9d68-5fbce4cfbe77/tasks/baeentsug.output; python3 bin/rc_sem_colher.py; echo "juiz rc=$?"; pgrep -af 'volta_intermediaria' \| head -1 \| cut -c1-100; uptime \| grep -o 'load.*'` |
 | 03:06:50 | Bash | Espera única em segundo plano: acorda no próximo resultado | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 03:06:49 | Bash |  | `cd /home/ronald/saas-hasner; date; grep -v "Permission denied" /tmp/claude-1001/-home-ronald-saas-hasner/65220b0e-bc59-455a-9d68-5fbce4cfbe77/tasks/btkt2zxf2.output; python3 bin/rc_sem_colher.py; echo "juiz rc=$?"; pgrep -af 'volta_intermediaria' \| head -1 \| cut -c1-100; uptime \| grep -o 'load.*'; ps -eo pcpu,etime,args --sort=-pcpu \| head -6 \| cut -c1-150` |
 | 03:01:43 | Bash | Espera única em segundo plano: acorda no próximo resultado | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
