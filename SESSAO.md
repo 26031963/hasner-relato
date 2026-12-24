@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 24/12/2026 11:38:02.** Transcript: `28e1af9d-55cb-4414-8a5d-5ff75234b941.jsonl` (4.0 MB). Acoes na janela: **110**.
+**Medido em 24/12/2026 11:43:32.** Transcript: `28e1af9d-55cb-4414-8a5d-5ff75234b941.jsonl` (4.1 MB). Acoes na janela: **112**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 11:41:26 | Bash | Espera única da sessão | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
+| 11:41:24 | Bash |  | `cd /home/ronald/saas-hasner; grep -v "Permission denied" /tmp/claude-1001/-home-ronald-saas-hasner/af21eb55-7084-4f5a-bb42-4c260fe26c41/tasks/bzitrtzn4.output \| tail -4; G=logs/GESTAO-DE-CAMPO; for d in host_p1 inteira_p1 inteira_p2; do echo "$d: $(cat $G/$d/r.rc 2>/dev/null \|\| echo 'sem rc') vivo=$(pgrep -f $G/$d/lanca.sh \| wc -l)"; done; for h in pista pista3; do ( echo "$h $(timeout 25 ssh  ...` |
 | 11:36:19 | Bash | Espera única da sessão | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 11:36:17 | Bash | Registrar o mutante da ordem | `cd /home/ronald/saas-hasner; python3 - <<'E' import pathlib, datetime h = datetime.datetime.now().strftime('%H:%M'); p = pathlib.Path('app/docs/RELATO.md'); L = p.read_text().split('\n') k = [i for i, x in enumerate(L) if x.startswith(' (4) sem teste para "ja estao atualizados"')]; assert len(k) == 1 L.insert(k[0]+1, f'- {h} colhido GESTAO-DE-CAMPO recorte_postos3c/r.rc (11:36 rc=0) -- mutante da  ...` |
 | 11:36:10 | Bash |  | `cd /home/ronald/saas-hasner; grep -v "Permission denied" /tmp/claude-1001/-home-ronald-saas-hasner/af21eb55-7084-4f5a-bb42-4c260fe26c41/tasks/b8fkx9md9.output \| tail -6; G=logs/GESTAO-DE-CAMPO; for d in recorte_postos3c host_p1 inteira_p1 inteira_p2; do echo "$d: $(cat $G/$d/r.rc 2>/dev/null \|\| echo 'sem rc')"; done; tr -s ' ' ' ' < $G/recorte_postos3c/placar.txt \| cut -c1-900; grep -a "Assert ...` |
