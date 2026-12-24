@@ -1,7 +1,286 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **24/12/2026 00:53** · publicado em **24/12/2026 00:53** (UTC-3)
+> Ultima resposta processada: **24/12/2026 00:58** · publicado em **24/12/2026 00:58** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 24/12 00:58 · sessao 8a23ff390b36 · QUARENTENA-DO-COLAB · censo · origem=Code
+
+RESUMO: achado | proximo: rodar a sonda de leitura em producao | onde: app/chamados/services/painel.py:328
+
+Na cópia, o juiz aceita o silêncio vencido. A lista padrão exclui o chamado quando a partição lhe dá `HISTORICO`, e a janela do colaborador exige `silenciado_ate` nulo. O anexo registra 12 vencidos omitidos da lista e 34 ainda silenciados exibidos em 28/10. Os totais de hoje, depois da K1, são [nao verificado]. [app/chamados/services/painel.py:188] [app/chamados/services/painel.py:328] [app/chamados/services/verbos.py:47] [app/chamados/services/janela_colab.py:69] [x_1_linhas.md:1, anexo]
+
+```python
+from bisect import bisect_left
+from collections import defaultdict
+import signal
+import sys
+from unittest.mock import patch
+
+from django.db import connection, transaction
+from django.utils import timezone
+
+from chamados import juizes
+from chamados.catalogo.motor import COBRANCA
+from chamados.models import ChamadoColaborador
+from chamados.services import silencio_ausencia
+from chamados.services.cobranca_folha import dia_do_chamado, muda_a_folha
+from chamados.services.janela_colab import chamados_visiveis_colab
+from chamados.services.painel import qs_na_fila, qs_vivos
+from chamados.services.verbos import FORA_DA_LISTA_PADRAO, particionar_verbos
+from colaboradores.models import Empresa
+from colaboradores.services.desligamento import esta_desligado
+from folha.services.competencia_paga import competencias_ja_pagas
+from ponto import janelas, supra_juiz, turnos
+from ponto.models import Ausencia
+
+
+def cartoes(colaborador, pks, hoje, *, sem_silencio=False):
+    gerente = ChamadoColaborador.objects
+    recorte = gerente.filter(pk__in=pks)
+
+    def filtrar(*args, **kw):
+        if kw.get("colaborador") != colaborador or kw.get("silenciado_ate__isnull") is not True:
+            raise RuntimeError(90)
+        if sem_silencio:
+            del kw["silenciado_ate__isnull"]
+        return recorte.filter(*args, **kw)
+
+    with patch.object(gerente, "filter", new=filtrar):
+        ids = chamados_visiveis_colab(colaborador, hoje=hoje)
+        return set(ids.values_list("pk", flat=True))
+
+
+def ausencia_reconciliavel(chamados, dias, agora):
+    por_colab = defaultdict(set)
+    modulos = silencio_ausencia.universo()
+    for ch in chamados:
+        if dias[ch.pk] is not None and ch.modulo_origem in modulos:
+            por_colab[ch.colaborador_id].add(dias[ch.pk])
+    if not por_colab:
+        return set()
+
+    ini = min(min(ds) for ds in por_colab.values())
+    fim = max(max(ds) for ds in por_colab.values())
+    linhas = turnos._pelo_efeito(
+        Ausencia.objects.filter(colaborador_id__in=por_colab), "cobranca"
+    ).filter(turnos._q_cobertura(ini, fim)).order_by("colaborador_id", "data", "pk")
+    por_ausencia = defaultdict(list)
+    for ausencia in linhas:
+        por_ausencia[ausencia.colaborador_id].append(ausencia)
+    cobertura = {
+        cid: turnos._cobertura_pura(por_ausencia[cid], min(ds), max(ds))
+        for cid, ds in por_colab.items()
+    }
+    candidatos = {}
+    for ch in chamados:
+        if ch.modulo_origem in modulos:
+            a = cobertura.get(ch.colaborador_id, {}).get(dias[ch.pk])
+            if a is not None:
+                candidatos[ch.pk] = a
+
+    conversas = supra_juiz._carregar_conversas_csf(
+        [pk for pk, a in candidatos.items() if a.status == "aprovada"], agora=agora
+    )
+
+    def ausencia_lida(colab, dia, *, para):
+        if para != "cobranca":
+            raise RuntimeError(92)
+        return cobertura[colab.pk].get(dia)
+
+    def conversas_lidas(ch, *, agora):
+        return [p.pk for p in conversas[ch.pk]]
+
+    with patch.object(juizes, "dia_do_fato", new=lambda ch: dias[ch.pk]), \
+         patch.object(turnos, "ausencia_cobre", new=ausencia_lida), \
+         patch.object(supra_juiz, "perguntas_que_seguram_csf", new=conversas_lidas):
+        return {
+            ch.pk for ch in chamados if ch.pk in candidatos
+            and silencio_ausencia.reconciliar_por_ausencia(ch, aplicar=False, agora=agora)
+            in ("silenciou", "renovou", "fechou")
+        }
+
+
+def competencia(dia, empresa):
+    return int(janelas.janela_atual(dia, empresa)[1].strftime("%Y%m")) if dia else 0
+
+
+def tarja(_, pk, _valor):
+    print(91, pk, file=sys.stderr)
+
+
+def medir(agora):
+    hoje = agora.date()
+    empresas = Empresa.objects.only("pk", "dia_inicio_competencia").in_bulk()
+    universo = ChamadoColaborador.objects.filter(
+        status_local__in=COBRANCA, silenciado_ate__isnull=False
+    ).order_by()
+    dados = {
+        ch.pk: ch for ch in universo.select_related("colaborador", "celula").only(
+            "pk", "colaborador_id", "colaborador__empresa_id", "colaborador__situacao",
+            "colaborador__isento_ponto", "celula_id", "celula__data", "contexto_json",
+            "modulo_origem", "subcategoria", "status_local", "silenciado_ate",
+            "silenciado_motivo",
+        )
+    }
+    todos = set(dados)
+    fila = set(qs_na_fila(_base=universo, agora=agora).values_list("pk", flat=True))
+    mapa = particionar_verbos(qs_vivos(), agora=agora)["mapa"]
+    lista = {pk for pk in todos if mapa[pk] not in FORA_DA_LISTA_PADRAO}
+    vencidos = {pk for pk, ch in dados.items() if ch.silenciado_ate <= agora}
+    vigentes = todos - vencidos
+    vencidos_na_fila = fila & vencidos
+    b = vencidos_na_fila - lista
+    d = vigentes & lista
+
+    por_colab = defaultdict(set)
+    for pk in vencidos_na_fila:
+        por_colab[dados[pk].colaborador_id].add(pk)
+    visiveis = set()
+    fora_sem_silencio = set()
+    for pks in por_colab.values():
+        colab = dados[min(pks)].colaborador
+        vistos = cartoes(colab, pks, hoje)
+        visiveis.update(vistos)
+        ocultos = pks - vistos
+        if ocultos:
+            fora_sem_silencio.update(ocultos - cartoes(colab, ocultos, hoje, sem_silencio=True))
+    c = vencidos_na_fila - visiveis
+    divergentes = b | c
+
+    with patch.object(juizes.logger, "warning", new=tarja):
+        dias = juizes.dias_do_fato(dados.values())
+    afetados = [dados[pk] for pk in sorted(divergentes)]
+    desligados = esta_desligado(lote={ch.colaborador_id: ch.colaborador.situacao for ch in afetados})
+    por_ausencia = ausencia_reconciliavel(afetados, dias, agora)
+
+    janela_atual = janelas.janela_atual
+    triplas = set()
+    for ch in afetados:
+        dia = dia_do_chamado(ch)
+        if dia is not None:
+            emp = ch.colaborador.empresa_id
+            fim = janela_atual(dia, empresas[emp])[1]
+            triplas.add((emp, fim.month, fim.year))
+    pagas = competencias_ja_pagas(triplas, fontes=True)
+    causas = defaultdict(int)
+    with patch.object(janelas, "janela_atual", new=lambda dia, emp: janela_atual(dia, empresas[emp])):
+        for ch in afetados:
+            por_pagamento = {}
+            muda_a_folha(ch, contador=por_pagamento, cache=pagas)
+            causas[ch.pk] = (
+                1 * bool(por_pagamento.get("exportada"))
+                + 2 * bool(por_pagamento.get("paga_fora"))
+                + 4 * (ch.colaborador_id in desligados)
+                + 8 * ch.colaborador.isento_ponto
+                + 16 * (ch.pk in por_ausencia)
+                + 32 * (ch.pk in fora_sem_silencio)
+                + 64 * (dias[ch.pk] is None)
+                + 128 * bool(por_pagamento.get("sem_data"))
+            )
+
+    outra = {pk for pk in divergentes if causas[pk] & 31}
+    incertos = {pk for pk in divergentes if causas[pk] & 192}
+    saldo_b = b - outra
+    saldo_c = c - outra - fora_sem_silencio
+    metricas = (
+        todos, vencidos, vigentes, vencidos_na_fila, b, c, b & c, d,
+        b & outra, c & outra, saldo_b - incertos, saldo_b,
+        saldo_c - incertos, saldo_c, divergentes & outra,
+        {pk for pk in todos if dias[pk] is None},
+    )
+
+    idades = [set() for _ in range(5)]
+    for pk in vencidos:
+        idade = (hoje - timezone.localtime(dados[pk].silenciado_ate).date()).days
+        idades[bisect_left((0, 7, 30, 90), idade)].add(pk)
+
+    grupos = defaultdict(set)
+    correntes, anteriores = {}, {}
+    for emp, empresa in empresas.items():
+        fim_atual = janela_atual(hoje, empresa)[1]
+        fim_anterior = janelas.janela_anterior(hoje, empresa)[1]
+        correntes[emp] = int(fim_atual.strftime("%Y%m"))
+        anteriores[emp] = int(fim_anterior.strftime("%Y%m"))
+        grupos[emp, correntes[emp]] = set()
+        grupos[emp, anteriores[emp]] = set()
+    for pk, ch in dados.items():
+        emp = ch.colaborador.empresa_id
+        grupos[emp, competencia(dias[pk], empresas[emp])].add(pk)
+
+    def conta(pks):
+        colabs = {dados[pk].colaborador_id for pk in pks}
+        dias_colab = {(dados[pk].colaborador_id, dias[pk]) for pk in pks if dias[pk] is not None}
+        return len(colabs), len(dias_colab), len(pks)
+
+    def emitir(escopo, pks):
+        estratos = defaultdict(set)
+        for pk in pks:
+            porta = 1 * (pk in b) + 2 * (pk in c) + 4 * (pk in d)
+            estratos[(1 if pk in vencidos else 2), porta, causas[pk]].add(pk)
+        for i, ids in enumerate(metricas):
+            print(2, *escopo, i, *conta(ids & pks))
+        for chave, ids in sorted(estratos.items()):
+            print(3, *escopo, *chave, *conta(ids))
+        for i, ids in enumerate(idades):
+            for j in (1, 4, 5):
+                print(4, *escopo, i, j, *conta(ids & metricas[j] & pks))
+
+    print(1, int(agora.strftime("%Y%m%d%H%M%S")))
+    emitir((0, 0, 0), todos)
+    for (emp, comp), pks in sorted(grupos.items()):
+        emitir((1, emp, comp), pks)
+    for codigo, comps in ((2, correntes), (3, anteriores)):
+        pks = set().union(*(grupos[emp, comp] for emp, comp in comps.items()))
+        emitir((codigo, 0, 0), pks)
+        if codigo == 2:
+            possiveis = pks | metricas[15]
+            print(5, *conta(metricas[10] & pks), *conta(metricas[11] & possiveis),
+                  *conta(metricas[12] & pks), *conta(metricas[13] & possiveis))
+    return [n for ids in metricas for n in conta(ids)]
+
+
+def prazo_esgotado(_sinal, _quadro):
+    raise TimeoutError(93)
+
+
+tratador_anterior = signal.signal(signal.SIGALRM, prazo_esgotado)
+signal.setitimer(signal.ITIMER_REAL, 55)
+try:
+    with transaction.atomic():
+        with connection.cursor() as cursor:
+            cursor.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
+            cursor.execute("SET LOCAL statement_timeout = '12s'")
+        agora = timezone.localtime(timezone.now())
+        with patch.object(timezone, "now", return_value=agora):
+            totais = medir(agora)
+finally:
+    signal.setitimer(signal.ITIMER_REAL, 0)
+    signal.signal(signal.SIGALRM, tratador_anterior)
+print("FIM OK", *totais)
+```
+
+### Funções reais e alcance
+
+- **Fila e lista.** `qs_na_fila` dá o pertencimento à fila. `particionar_verbos(qs_vivos())` lê todo o universo vivo para preservar o crédito de perguntas entre chamados. A sonda usa o mapa e `FORA_DA_LISTA_PADRAO` no universo `COBRANCA`, como faz a lista padrão antes da paginação. [app/chamados/services/painel.py:135] [app/chamados/services/painel.py:188] [app/chamados/services/painel.py:230] [app/chamados/services/painel.py:316] [app/chamados/services/painel.py:328] [app/chamados/services/verbos.py:18] [app/chamados/services/verbos.py:30] [app/chamados/services/raiox.py:65]
+- **Cartões do app.** `chamados_visiveis_colab` é a leitura usada pelo GET. A sonda limita a consulta aos PKs em cobrança do colaborador e passa a data local do mesmo `agora`. Para os cartões ocultos, faz uma segunda leitura sem o predicado de silêncio para saber quais continuariam fora pela janela ou pelo módulo. Perguntas avulsas, drawer e acesso com credenciais já emitidas ficam [nao verificado]. [app/chamados/services/janela_colab.py:49] [app/chamados/services/janela_colab.py:66] [app/chamados/services/janela_colab.py:77] [app/api/views.py:994] [app/api/login_helpers.py:114]
+- **Pagamento, desligamento e isenção.** `dia_do_chamado` e `muda_a_folha` leem o dia e a decisão da porta **Cobrar**. `competencias_ja_pagas` alimenta essa decisão em lote e distingue TXT vigente de marca externa. `esta_desligado` julga o mapa de situações já carregado. A isenção vem de `isento_ponto`, a mesma flag lida por `silencio_isentos.alvos`. Essas marcas explicam por que dispensar a cobrança. A ocultação efetiva em cada tela vem das leituras acima. [app/chamados/views_cobrar.py:34] [app/chamados/views_cobrar.py:96] [app/chamados/services/cobranca_folha.py:29] [app/chamados/services/cobranca_folha.py:39] [app/folha/services/competencia_paga.py:30] [app/colaboradores/services/desligamento.py:27] [app/chamados/services/silencio_isentos.py:20]
+- **Ausência.** `silencio_ausencia.universo` limita os módulos. `_pelo_efeito`, `_q_cobertura` e `_cobertura_pura` carregam o mesmo resultado de `ausencia_cobre` em lote. `_carregar_conversas_csf` carrega os impedimentos ao fechamento. `reconciliar_por_ausencia(aplicar=False)` decide se suspenderia, renovaria ou fecharia. A leitura singular do veredito da célula fica restrita ao ramo aprovado que a função alcançar. [app/chamados/services/silencio_ausencia.py:22] [app/chamados/services/silencio_ausencia.py:29] [app/chamados/services/silencio_ausencia.py:52] [app/ponto/turnos.py:2604] [app/ponto/turnos.py:2631] [app/ponto/turnos.py:2898] [app/ponto/turnos.py:2906] [app/ponto/supra_juiz.py:753]
+- **Competência e limites.** `dias_do_fato` dá o dia em lote. `janela_atual` e `janela_anterior` usam o corte da empresa. A competência anterior é o controle sobre os registros atuais, com o mesmo relógio. A sonda deixa de fora minutos, dinheiro errado já exportado e contraprova histórica antes da K1. Essas medidas ficam [nao verificado]. [app/chamados/juizes.py:90] [app/chamados/juizes.py:177] [app/ponto/janelas.py:72] [app/ponto/janelas.py:78] [CLAUDE.md:263]
+
+### Leitura da saída
+
+Cada tripla contém **colabs distintos, dias-colab distintos e linhas**, nessa ordem. O escopo `0 0 0` é o total, `1 EMP AAAAMM` é empresa e competência, `2 0 0` reúne as correntes e `3 0 0` reúne as anteriores. Competência `0` indica dia do fato desconhecido. Os totais deduplicam colabs e dias-colab em cada recorte. [app/chamados/juizes.py:177] [app/ponto/janelas.py:72] [app/ponto/janelas.py:78]
+
+| Registro | Leitura |
+|---|---|
+| `2` | Métrica `0` é o universo marcado antes dos filtros. `1` e `2` são vencidos e vigentes. `3` é vencidos na fila. `4` é **(b)**, `5` é **(c)**, `6` é a interseção e `7` é **(d)**. `8`, `9` e `14` contam **(e)** em (b), em (c) e na união. `10`–`13` são os limites inferior e superior do saldo da lista e do app. `15` conta linhas sem dia do fato. [app/chamados/services/painel.py:188] [app/chamados/services/painel.py:328] [app/chamados/services/janela_colab.py:69] [app/chamados/juizes.py:177] |
+| `3` | Estratos exclusivos por prazo, telas e causas. Some **linhas** para fechar o universo. Os bits de tela `1`, `2` e `4` indicam (b), (c) e (d). Na causa, `1` é TXT, `2` é paga fora, `4` é desligado, `8` é isento, `16` é ausência, `32` é app ainda oculto sem o silêncio, `64` é dia do fato desconhecido e `128` é dia desconhecido na porta Cobrar. A soma dos bits preserva as sobreposições em uma única linha por estrato. [app/folha/services/competencia_paga.py:30] [app/chamados/services/cobranca_folha.py:64] [app/colaboradores/services/desligamento.py:27] [app/chamados/services/silencio_isentos.py:20] [app/chamados/services/silencio_ausencia.py:52] [app/chamados/services/janela_colab.py:69] |
+| `4` | Idade em dias civis locais nas faixas `0`, `1–7`, `8–30`, `31–90` e `91+`, para todos os vencidos, (b) e (c). Faixas escolhidas para esta sonda. [app/chamados/models.py:104] [app/chamados/services/painel.py:190] |
+| `5` e `FIM OK` | `5` imprime os limites inferior e superior da lista corrente e depois os do app corrente. O limite superior inclui os casos sem competência atribuível que ainda poderiam entrar. `FIM OK` traz as triplas globais das métricas `0` a `15`, na mesma ordem. [app/chamados/juizes.py:177] [app/chamados/services/cobranca_folha.py:64] |
+
+**Entrada de obra.** Use o número de **colabs distintos** nos dois primeiros trios do registro `5`, que medem o saldo da lista pedido em `x_1`. Com **10 ou mais no limite inferior**, o critério quantitativo é atingido. Com **menos de 10 no limite superior e pelo menos 1 confirmado**, cabe a saída reduzida prevista em 7b, condicionada à ausência de dinheiro errado já exportado. Com **zero no limite superior**, o saldo corrente da lista é zero. Se os limites atravessarem 10 ou deixarem a decisão entre zero e algum caso, a saída fica [nao verificado]. O app tem seus próprios dois trios, e o controle anterior sai com as mesmas métricas. [x_1_linhas.md:1, anexo] [CLAUDE.md:251] [CLAUDE.md:263] [CLAUDE.md:270]
+
+Conferi as 247 linhas com `ast.parse` em memória. A execução e a duração em produção ficam [nao verificado]. O preparo segue o `tenant_command shell` da porta e a transação somente leitura do anexo. A janela é chamada por colaborador porque o leitor aceita um colaborador por vez. A classificação de ausência roda apenas sobre as divergências cobertas. A sonda limita a execução a cerca de um minuto e propaga o erro se estourar o prazo. [bin/sonda_leitura.sh:235] [x_2_sonda_exemplo.txt:6, anexo] [app/chamados/services/janela_colab.py:49] [app/chamados/services/silencio_ausencia.py:52]
 
 ## 24/12 00:53 · sessao d93381eed872 · GESTAO-DE-CAMPO · construtor · origem=Code
 
@@ -1437,43 +1716,4 @@ Os nove morreram por `FAIL` no placar, sem erro de carga registrado. N1–N6 ati
 - **Por rodada de `test_piramide_dos_juizes`.** A coleta lê **800 Python + 288 HTML uma vez**, 1.088 leituras. O censo analisa os 800 Python e varre os 288 templates. O selo 3 repete as duas passagens sobre as fontes já em memória. Arestas, ciclos, leitores e incertezas reutilizam o censo. Na rodada local com cache frio, contei **2.227 chamadas a `ast.parse`** na classe viva, incluindo 623 reexports e quatro análises pontuais. Os ensaios de mutantes acrescentaram **sete leituras de arquivos e 137 chamadas a `ast.parse`**. `app/core/management/commands/gerar_diagrama.py:629`, `app/core/management/commands/gerar_diagrama.py:855`, `app/core/management/commands/gerar_diagrama.py:956`, `app/core/management/commands/gerar_diagrama.py:1066`, `app/core/tests/test_piramide_dos_juizes.py:42`, `app/core/tests/test_piramide_dos_juizes.py:147`, `app/core/tests/test_piramide_dos_juizes.py:183`, `app/core/tests/test_piramide_dos_juizes.py:220`, `app/core/tests/test_piramide_dos_juizes.py:236`, `app/core/tests/test_piramide_dos_juizes.py:261`
 - **Por `gerar_diagrama`.** O censo P3 roda **zero vezes**. O caminho antigo faz oito coletas para as portas e uma para a cobertura do mapa. São **9 passagens completas de Python com `--check` (7.200 leituras)** e **10 na geração normal (8.000)**. As oito chamadas de porta analisam 799 fontes cada, pulando o arquivo que define a porta. Em cada cobertura medi também 2.652 fontes de testes coletadas e 81 análises de pendentes. A cobertura com leitores acrescentou 800 ASTs de produção e 13 de reexports. Esses números são das passagens de cobertura e portas canônicas. O comando integral ainda consulta fontes pontuais, inspeciona rotas e lê smokes. O total dessas leituras e o tempo incremental na volta ficam [nao verificado]. `app/core/management/commands/gerar_diagrama.py:120`, `app/core/management/commands/gerar_diagrama.py:210`, `app/core/management/commands/gerar_diagrama.py:1262`, `app/core/management/commands/gerar_diagrama.py:1343`, `app/core/management/commands/gerar_diagrama.py:1455`, `app/core/portas_da_tela.py:130`
 
-## 24/12 00:08 · sessao ca1cc84dad01 · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
-
-RESUMO: bloqueia 5 | fila 0 | proximo: corrigir o alcance do selo, revisar as 11 declaracoes e concluir a leitura dos pares restantes | onde: app/core/management/commands/gerar_diagrama.py:938
-
-## 1. Os seis bloqueios de camada
-
-**Os seis estão curados na classificação.** Os corpos abaixo sustentam a camada 2, inclusive quando recebem um veredito já calculado pelo produtor. A unidade do ADR é a pergunta respondida pela função. `app/docs/ADR/0004-piramide-dos-juizes-camada-aberta.md:19`, `app/docs/ADR/0004-piramide-dos-juizes-camada-aberta.md:24`, `app/docs/ADR/0004-piramide-dos-juizes-camada-aberta.md:30`
-
-| Laudo | Resultado da leitura do corpo |
-|---|---|
-| x_4 nº 1 · Dia de trabalho | **Curado.** Com célula, lê `trabalha`. Sem célula, combina o ciclo com o veredito do feriado. Uma segunda-feira prevista vira folga quando o feriado alcança aquele vínculo. `app/core/juizes.py:1530`, `app/escala/models.py:1234`, `app/escala/models.py:1516`, `app/escala/models.py:1548` |
-| x_4 nº 11 · Dia do turno da batida | **Curado.** `turnos_do_colab` carrega o histórico, resolve o vínculo e entrega ao pareador os papéis que `periodos_do_dia` devolve. Uma batida gravada como `S` pode abrir o turno quando a ata lhe atribui `E`. `app/core/juizes.py:217`, `app/core/juizes.py:1541`, `app/ponto/turnos.py:1880`, `app/ponto/turnos.py:3238`, `app/ponto/turnos.py:1910`, `app/ponto/turnos.py:1931`, `app/ponto/turnos.py:1645`, `app/ponto/turnos.py:1389` |
-| x_4 nº 15 · Dia aberto descontada a sobra | **Curado.** Cruza os períodos que o motor julgou abertos com as sobras já vinculadas. Um período aberto às 08h sai da resposta se a sobra estiver vinculada à sua entrada. Uma sobra sem vínculo preserva o período. `app/core/juizes.py:1545`, `app/ponto/juiz_dia_aberto.py:12`, `app/ponto/services/fechamento.py:1290`, `app/ponto/services/fechamento.py:593`, `app/escala/services/leitor_celula.py:321` |
-| x_4 nº 16 · Marco ocupado pela batida | **Curado.** `_match_marcos` usa os papéis do turno, lê os pares de pausa e consulta o veredito de adequação do cadastro. Com jornada prevista das 08h às 17h e turno realizado das 14h às 23h, ambas as pontas distam mais de três horas e o alinhamento por papel cede ao alinhamento por custo. `app/core/juizes.py:1546`, `app/escala/utils.py:468`, `app/escala/utils.py:628`, `app/escala/utils.py:641`, `app/escala/utils.py:660`, `app/ponto/motor_calculo_v2.py:2319` |
-| x_4 nº 18 · Intervalo entre batidas | **Curado.** Lê pares marcados no turno pelo pareador e aplica o piso de 15 minutos. Um par já marcado de 10 minutos fica de fora e um de 20 minutos entra. A leitura do parecer anterior passa pelos carimbos que o pareador entrega no turno. `app/core/juizes.py:1548`, `app/ponto/turnos.py:482`, `app/ponto/turnos.py:527`, `app/ponto/turnos.py:781`, `app/ponto/turnos.py:1305` |
-| x_5 nº 84 · Pares de batida do colaborador | **Curado.** É a pergunta irmã da nº 11, no mesmo corpo. O teste fornece duas batidas gravadas como `S`, às 22h e às 06h. Com os papéis `E` e `S` da ata, exige um par fechado de 480 minutos, atribuído ao dia da entrada. `app/core/juizes.py:743`, `app/core/juizes.py:752`, `app/core/juizes.py:1620`, `app/ponto/turnos.py:1864`, `app/ponto/tests/test_premarcacao_sem_marcos.py:414`, `app/ponto/tests/test_premarcacao_sem_marcos.py:434` |
-
-## 2. Leituras reais conferidas
-
-- **Prontidão → `dia_sem_trabalho`.** A leitura existe e é 2→1. Sem o snapshot utilizável, com previsto zero e uma ausência parcial na grade, `prontidao` chama `classificar_causa`. O classificador consulta `dia_sem_trabalho` usando `trabalha` e a ata trazidos pelo produtor. Uma única parcial com zero minuto previsto e sem jornada positiva suprimida passa pela consulta e sai como `sem_escala`. O veredito seleciona o ramo do classificador, e a prontidão só aproveita da causa a distinção `afastado` / `sem_escala`. `app/core/juizes.py:1593`, `app/core/juizes.py:1610`, `app/core/juizes.py:1955`, `app/folha/export.py:1223`, `app/folha/export.py:1272`, `app/folha/causas.py:28`, `app/folha/causas.py:51`, `app/folha/causas.py:80`, `app/folha/causas.py:162`, `app/ponto/supra_juiz.py:85`, `app/chamados/juizes.py:515`, `app/escala/services/leitor_celula.py:562`
-- **As quatro leituras de instância apontadas em x_6 existem e estão declaradas.** `minutos_previstos_do_dia` consulta `eh_dia_trabalho` e `marcos_do_dia`. `classificar_falta` consulta `marcos_do_dia`. `veto_de_lancamento` consulta `eh_dia_trabalho`. Os carregadores delegam ao juiz do vínculo, que devolve `EscalaColaborador` ou `None`. São leituras de perguntas distintas. A classificação corrigida faz as duas leituras de `eh_dia_trabalho` serem 2→2. `app/core/juizes.py:1923`, `app/core/juizes.py:1933`, `app/core/juizes.py:1935`, `app/core/juizes.py:1967`, `app/escala/utils.py:2391`, `app/escala/utils.py:2457`, `app/escala/utils.py:2463`, `app/escala/utils.py:2466`, `app/escala/servico_jornada.py:63`, `app/escala/servico_jornada.py:439`, `app/ponto/precedencia.py:623`, `app/escala/alimentacao.py:240`
-- **Turno e precedência.** `turnos_do_colab` lê vínculo, virada e períodos da ata. `_match_marcos` lê o juiz do intervalo e o do status do marco. `fatos_do_dia` lê, pelo corpo de lote, vínculo, folga lançada e feriado. `periodos_do_dia` lê a virada pela montagem das lâmpadas sobre o DNA. Esses caminhos entregam o veredito de cada pergunta ao leitor. `app/core/juizes.py:1927`, `app/core/juizes.py:1957`, `app/core/juizes.py:1959`, `app/core/juizes.py:2009`, `app/ponto/turnos.py:298`, `app/ponto/turnos.py:1645`, `app/ponto/turnos.py:1931`, `app/escala/utils.py:328`, `app/escala/utils.py:468`, `app/ponto/precedencia.py:288`, `app/ponto/precedencia.py:417`, `app/ponto/precedencia.py:424`, `app/ponto/precedencia.py:445`, `app/escala/models.py:1553`, `app/ponto/juiz_batida.py:269`, `app/ponto/management/commands/gerar_celulas.py:55`
-- **Competência do chamado e respostas sem veredito.** `competencia_do_chamado` usa a data do catálogo, admite o degrau da batida com vínculo, virada e ata e incorpora dias de perguntas vivas. Na lista de respostas sem veredito, a forma avulsa delega ao lote, que consulta o juiz da resposta e, com `ignorar_tranca=False`, o juiz da tranca. `app/core/juizes.py:1711`, `app/core/juizes.py:1785`, `app/chamados/juizes.py:118`, `app/chamados/juizes.py:134`, `app/chamados/juizes.py:2646`, `app/chamados/juizes.py:2659`, `app/ponto/turnos.py:3074`, `app/ponto/turnos.py:3238`, `app/chamados/models.py:2098`, `app/chamados/models.py:2132`
-- **Competência paga.** K10 está na camada 2 e lê K6. Um TXT vigente produz a fonte `exportacao`. Sem TXT vigente, uma marca externa ativa produz `paga_fora_do_sistema`. K1 e C19 alcançam K10 pela guarda da competência, que consome a fonte `exportacao`. K9 lê K6 para a metade TXT e consulta a publicação do lote para a metade holerite. `app/core/juizes.py:1617`, `app/core/juizes.py:1684`, `app/core/juizes.py:1686`, `app/core/juizes.py:1688`, `app/core/juizes.py:1875`, `app/folha/services/competencia_paga.py:23`, `app/folha/services/competencia_paga.py:58`, `app/folha/export.py:732`, `app/folha/export.py:911`, `app/folha/export.py:1195`, `app/chamados/services/tarefa_do_dia.py:621`, `app/ponto/services/fechamento.py:2089`, `app/ponto/services/fechamento.py:1963`, `app/ponto/services/fechamento.py:1902`, `app/ponto/services/fechamento.py:1920`
-
-## 3. Declarações sem leitura alcançável
-
-| Achado | Declarações e contraexemplo |
-|---|---|
-| **BLOQUEIA 1 · Regeneração, 2 pares** | `cobranca_orfa` → vínculo e → virada. Com `marcos_faltantes` e apenas `batida_id` no contexto, o caminho chama `dia_do_fato(fortes=True)` e devolve `None` antes do degrau da batida. Se houver `data_turno` válido, devolve a data antes desse mesmo degrau. A leitura do catálogo permanece. O próprio passivo já documenta o corte para `periodos_do_dia`, que o censo alcança pelo mesmo ramo. `app/core/juizes.py:1915`, `app/core/juizes.py:1917`, `app/core/juizes.py:1919`, `app/core/juizes.py:2033`, `app/escala/services/regeneracao.py:138`, `app/escala/services/regeneracao.py:151`, `app/chamados/juizes.py:118`, `app/chamados/juizes.py:131` |
-| **BLOQUEIA 2 · Abertura de chamado, 2 pares** | `ChamadoColaborador.abrir` → virada e → períodos da ata. Na abertura sem célula e com contexto contendo apenas `batida_id`, `_celula_de` também fixa `fortes=True`. A junção devolve `None` antes do pareamento que o selo usa como testemunha das duas composições. `app/core/juizes.py:1777`, `app/core/juizes.py:1779`, `app/chamados/models.py:1057`, `app/chamados/models.py:1335`, `app/chamados/juizes.py:131`, `app/ponto/turnos.py:1645`, `app/ponto/turnos.py:298` |
-| **BLOQUEIA 3 · Tarefa do dia, 1 par** | C19 → Flip. Para um dia passado que cai no calendário por falta de oferta na carga corrente, `resolver_dia_oferecido_nas_datas` chama `contexto_calendario` com `com_resolver_f1a=False`, o padrão. A oferta é lida e a simulação que consultaria `decidir_tipo_estrito` fica atrás de `if com_resolver_f1a`. `app/core/juizes.py:1865`, `app/chamados/services/tarefa_do_dia.py:781`, `app/colaboradores/services/calendario.py:330`, `app/colaboradores/services/calendario.py:365`, `app/colaboradores/services/calendario.py:1005`, `app/colaboradores/services/calendario.py:207`, `app/ponto/services/veredito_celula.py:432` |
-| **BLOQUEIA 4 · Tarefa do dia, 4 pares** | C19 → F6, totais da competência, tolerância e dia encerrado. Para F6, a carga e o calendário consultam `motivo_que_barra_ato_humano` com `conferir_f6=False`. Mesmo um mensal aprovado sem TXT, que F6 reconheceria, fica fora dessa consulta. Para os outros três pares, o calendário pede o resumo de abertos, que chama `folha_manda(somente_abertos=True)`. Mesmo com mensal gravado, esse ramo lê `turnos_abertos` e pula `_ler_folha`, o caminho do censo para os totais e para o recálculo que lê tolerância e encerramento. `app/core/juizes.py:1877`, `app/core/juizes.py:1881`, `app/core/juizes.py:1891`, `app/core/juizes.py:1903`, `app/chamados/services/tarefa_do_dia.py:621`, `app/colaboradores/services/calendario.py:942`, `app/ponto/services/fechamento.py:2043`, `app/ponto/services/fechamento.py:2092`, `app/ponto/janelas.py:104`, `app/colaboradores/services/calendario.py:784`, `app/ponto/services/espelho.py:404`, `app/relatorios/cartao_pela_celula.py:351`, `app/relatorios/cartao_pela_celula.py:55` |
-| **BLOQUEIA 5 · Conversas que seguram o fecho, 2 pares** | `reconciliar_por_ausencia` e `pode_executar_csf` → tranca da pergunta. A consulta de conversas passa `ignorar_tranca=True` e o `or` pula o juiz da tranca. Uma resposta com instante e texto, sem validação nem materialização, segue segurando a conversa mesmo em dia trancado. A consulta à resposta existe nos dois caminhos. `app/core/juizes.py:1821`, `app/core/juizes.py:1977`, `app/chamados/services/silencio_ausencia.py:102`, `app/ponto/supra_juiz.py:713`, `app/ponto/supra_juiz.py:758`, `app/ponto/supra_juiz.py:789`, `app/chamados/models.py:2132` |
-
-**O selo fica verde nesses casos.** Reexecutei em memória o censo e a comparação do selo 1 sobre a cópia. Os 180 pares declarados ganharam testemunha estática, com zero `declaracao sem aresta`. A única violação bruta foi a aresta já inscrita no passivo de `cobranca_orfa` → `periodos_do_dia`. O selo acusa a declaração quando o par some do grafo, como no mutante que remove a chamada de K9 a K6. Nos casos acima, o grafo preserva a aresta porque percorre o corpo auxiliar sem levar os argumentos fixos do chamador. `app/core/juizes.py:1653`, `app/core/juizes.py:2032`, `app/core/management/commands/gerar_diagrama.py:938`, `app/core/management/commands/gerar_diagrama.py:1005`, `app/core/tests/test_piramide_dos_juizes.py:51`, `app/core/tests/test_piramide_dos_juizes.py:316`
-
-**Cobertura restante.** Ficou [nao verificado] o juízo semântico par a par dos demais caminhos de pergunta viva, porta alcançável, fábrica, retenção, reconciliação, tarefa do dia, classificação da exportação, status lavrado, CSF e fechamentos de turno. O censo estático cobriu a tabela inteira. A identificação exata das seis alterações do commit `0fae1dd50` em relação à rodada anterior e o efeito em produção ficam [nao verificado]. `app/core/juizes.py:1653`, `app/core/juizes.py:1725`, `app/core/juizes.py:1751`, `app/core/juizes.py:1789`, `app/core/juizes.py:1833`, `app/core/juizes.py:1937`, `app/core/juizes.py:1969`, `app/core/juizes.py:1977`
-
-_6945 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6946 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
