@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 24/12/2026 04:56:22.** Transcript: `c5966133-35cc-4e10-8319-fba0d45915df.jsonl` (5.5 MB). Acoes na janela: **190**.
+**Medido em 24/12/2026 05:01:38.** Transcript: `c5966133-35cc-4e10-8319-fba0d45915df.jsonl` (5.5 MB). Acoes na janela: **192**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 05:00:56 | Bash | Espera única em segundo plano: acorda no próximo resultado | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
+| 05:00:54 | Bash |  | `cd /home/ronald/saas-hasner; date; grep -v "Permission denied" /tmp/claude-1001/-home-ronald-saas-hasner/65220b0e-bc59-455a-9d68-5fbce4cfbe77/tasks/b1ti1j9v5.output; timeout 60 python3 bin/rc_sem_colher.py; echo "juiz rc=$?"; pgrep -af 'volta_intermediaria' \| head -1 \| cut -c1-90; uptime \| grep -o 'load.*'; for f in logs/IA-LEITURAS-LENTAS/host_ia/r.rc logs/IA-LEITURAS-LENTAS/host_ia/dividida.r ...` |
 | 04:55:48 | Bash | Espera única em segundo plano: acorda no próximo resultado | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 04:55:46 | Bash |  | `cd /home/ronald/saas-hasner; date; grep -v "Permission denied" /tmp/claude-1001/-home-ronald-saas-hasner/65220b0e-bc59-455a-9d68-5fbce4cfbe77/tasks/b6lg1h1my.output; timeout 60 python3 bin/rc_sem_colher.py; echo "juiz rc=$?"; pgrep -af 'volta_intermediaria' \| head -1 \| cut -c1-90; uptime \| grep -o 'load.*'; echo "a1 passos: $(grep -ac '^PASSO ' logs/DIA-DA-BATIDA-JUIZ-UNICO/tabela_par_com_dia/r ...` |
 | 04:50:39 | Bash | Espera única em segundo plano: acorda no próximo resultado | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
