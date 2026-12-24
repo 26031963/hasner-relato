@@ -6,10 +6,11 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 24/12/2026 16:11:13.** Transcript: `ac9cfb59-6afb-433c-a90b-908208804dfb.jsonl` (1.9 MB). Acoes na janela: **79**.
+**Medido em 24/12/2026 16:16:38.** Transcript: `ac9cfb59-6afb-433c-a90b-908208804dfb.jsonl` (1.9 MB). Acoes na janela: **80**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 16:14:01 | Bash | Espera única da sessão | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 16:08:57 | Bash | Espera única da sessão | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 16:08:55 | Bash | Registra a volta verde e o despacho no RELATO e no PROXIMO | `python3 - <<'EOF' import re,subprocess,os,tempfile h=subprocess.check_output(['date','+%H:%M'],text=True).strip() pid=subprocess.run(['pgrep','-f','fatia2/inteira_v1/lanca.sh'],capture_output=True,text=True).stdout.split()[0] def grava(p,s): f=tempfile.NamedTemporaryFile('w',dir=os.path.dirname(p),delete=False,encoding='utf-8'); f.write(s); f.close() os.chmod(f.name,os.stat(p).st_mode); os.replace ...` |
 | 16:08:34 | Agent | Verifica a volta 1 da O10-D | `obra O10-D-PERMUTA-RECIPROCA PAPEL: verificar Verificacao da volta 1 (de no maximo 2) da tela da troca de plantao. O pedido inteiro, com o que ler, as 12 perguntas e o formato da resposta, esta em /home/ronald/saas-hasner/logs/O10-D-PERMUTA-RECIPROCA/fatia2/verif_v1/q.md. Leia-o inteiro primeiro e siga-o ao pe da letra. Resumo do que vale: copia /home/ronald/wt-o10d-fatia2-t1, foto 08c41c945b79c58 ...` |
