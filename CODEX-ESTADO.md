@@ -1,7 +1,130 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **24/12/2026 06:56** · publicado em **24/12/2026 06:55** (UTC-3)
+> Ultima resposta processada: **24/12/2026 06:58** · publicado em **24/12/2026 07:00** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 24/12 06:58 · sessao 8af9bc09728d · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
+
+RESUMO: achado | casos 86 de 86 | proximo: confrontar as respostas pela regra com os resultados dos sistemas | onde: app/docs/LEIS.md:119
+
+**Critérios da leitura**
+
+- A jornada pertence ao dia de início, inclusive quando atravessa a meia-noite ou alcança feriado. L-085 — LEIS.md:119.
+- O dia e os marcos da célula são dados declarados. O papel da batida decorre dos marcos e do instante. L-020 e L-087 — LEIS.md:71,121.
+- Folga trabalhada é reconhecida pela lei. A inversão recorrente dos plantões constitui divergência de cadastro a esclarecer. CORTES.md:807; LEIS.md:124.
+- A falta exclusiva de intervalo permite reconhecer a jornada com entrada e saída batidas. L-033 — LEIS.md:83.
+- As horas abaixo reproduzem os minutos da ficha fornecida, identificada pelo número de cada caso. A confirmação independente dos dados de produção está [nao verificado].
+
+As referências abreviadas a LEIS.md e CORTES.md correspondem aos arquivos em `app/docs/`. Quando aparecem duas datas alternativas na coluna jornada, a atribuição das batidas permanece [nao verificado].
+
+| n | batidas que decidem (DD/MM HH:MM) | jornada: DIA → batidas dela | dia certo entre as datas em questão | lei (L-NNN ou corte, arquivo:linha) | balde | o que falta |
+|---:|---|---|---|---|---|---|
+| 1 | 03/10 18:55, 03/10 22:00, 03/10 23:00, 04/10 08:59 | 03/10: 18:55 22:00 23:00 08:59 | 03/10 | L-085, L-097 (LEIS.md:119,117) | DECIDIDO | — |
+| 2 | 06/10 02:00 S, 06/10 03:00 E, 06/10 07:01 S | 05/10 ou 06/10: 02:00 03:00 07:01 | 05/10 ou 06/10 | L-085, L-099 (LEIS.md:119,124) | BATIDA | Entrada inicial |
+| 3 | 10/10 02:00 S, 10/10 03:00 E, 10/10 07:01 S | 09/10 ou 10/10: 02:00 03:00 07:01 | 09/10 ou 10/10 | L-085, L-099 (LEIS.md:119,124) | BATIDA | Entrada inicial |
+| 4 | 15/11 02:00 S, 15/11 03:00 E, 15/11 07:01 S | 14/11 ou 15/11: 02:00 03:00 07:01 | 14/11 ou 15/11 | L-085, L-099 (LEIS.md:119,124) | BATIDA | Entrada inicial |
+| 5 | 15/12 02:00 S, 15/12 03:00 E, 15/12 07:01 S | 14/12 ou 15/12: 02:00 03:00 07:01 | 14/12 ou 15/12 | L-085, L-099 (LEIS.md:119,124) | BATIDA | Entrada inicial |
+| 6 | 21/09 07:00 S retroativa | 20/09 ou 21/09: 07:00 | 20/09 ou 21/09 | L-085, L-099 (LEIS.md:119,124) | BATIDA | Entrada e marcas intermediárias |
+| 7 | 03/10 18:55, 04/10 08:39 | 03/10: 18:55 08:39 | 03/10 | L-085, L-097 (LEIS.md:119,117) | DECIDIDO | — |
+| 8 | 11/11 15:58, 11/11 18:36, 11/11 19:37, 12/11 00:00 S, 12/11 00:05 E, 12/11 16:05 S, 12/11 18:45 E, 12/11 19:46 S, 13/11 00:00 E | 11/11: 15:58 18:36 19:37 00:00; 12/11: sequência 00:05 16:05 18:45 19:46 00:00 com atribuição pendente | 11/11 ou 12/11 para a sequência anômala | L-085, L-087, L-099 (LEIS.md:119,121,124) | BATIDA | Identificar a extra de 00:05 e os papéis das demais marcas |
+| 9 | 05/12 15:57, 05/12 18:39, 05/12 19:43, 06/12 00:02; 06/12 15:58, 06/12 18:45, 06/12 19:46, 07/12 00:00 | 05/12: 15:57 18:39 19:43 00:02; 06/12: 15:58 18:45 19:46 00:00 | 05/12 para a folga trabalhada; 06/12 para a jornada seguinte | L-085 (LEIS.md:119); NOTURNO-FOLGA-E-ENTRADA (CORTES.md:807) | DECIDIDO | — |
+| 10 | 12/12 15:55, 12/12 18:34, 12/12 19:35, 13/12 00:04; 13/12 15:56, 13/12 18:35, 13/12 19:37, 14/12 00:01 | 12/12: 15:55 18:34 19:35 00:04; 13/12: 15:56 18:35 19:37 00:01 | 12/12 e 13/12, respectivos inícios | L-085 (LEIS.md:119); CORTES.md:807 | DECIDIDO | — |
+| 11 | 19/12 15:55, 19/12 18:34, 19/12 19:35, 20/12 00:01 | 19/12: 15:55 18:34 19:35 00:01 | 19/12 | L-085 (LEIS.md:119); CORTES.md:807 | DECIDIDO | — |
+| 12 | 10/12 06:00 E retratada, 10/12 06:00 S apurável | 09/12 ou 10/12: 06:00 S | 09/12 ou 10/12 | L-025, L-085, L-099 (LEIS.md:76,119,124) | BATIDA | Entrada inicial apurável |
+| 13 | 28/10 18:54 E, 28/10 19:01 S, 29/10 07:00 S | 28/10: 18:54 19:01 07:00 com uma marca excedente ou saída órfã | 28/10 para o possível plantão; 29/10 se a saída for avulsa | L-087, L-085 (LEIS.md:121,119); CORTES.md:463 | BATIDA | Identificar a marca indevida e confirmar a saída efetiva |
+| 14 | 10/10 18:59, 11/10 01:00, 11/10 02:00, 11/10 06:55; 11/10 18:55, 12/10 01:00, 12/10 02:00, 12/10 06:55 | 10/10: 18:59 01:00 02:00 06:55; 11/10: 18:55 01:00 02:00 06:55 | 10/10 e 11/10, respectivos plantões | L-085 (LEIS.md:119); CORTES.md:807 | DECIDIDO | — |
+| 15 | 22/10 17:56, 23/10 05:58 | 22/10: 17:56 05:58 | 22/10 | L-020, L-085, L-099 (LEIS.md:71,119,124) | CADASTRO | Paridade do vínculo regenerado |
+| 16 | 03/11 18:07 E, 04/11 00:35 S, 04/11 06:09 E | 03/11: 18:07 00:35; 06:09 com atribuição pendente | 03/11 ou 04/11 para a última marca | L-087, L-085, L-099 (LEIS.md:121,119,124) | BATIDA | Papel e pertencimento de 06:09 |
+| 17 | 10/11 18:55, 10/11 23:01, 11/11 00:07, 11/11 06:52 | 10/11: 18:55 23:01 00:07 06:52 | 10/11 | L-085, L-020, L-099 (LEIS.md:119,71,124) | CADASTRO | Fase declarada do 12x36 |
+| 18 | 12/11 18:56, 13/11 06:52; 13/11 19:02, 13/11 23:00, 14/11 00:03 | 12/11: 18:56 06:52; 13/11: 19:02 23:00 00:03, aberta | 12/11 para o par fechado; 13/11 para a aberta | L-085, L-033, L-099 (LEIS.md:119,83,124) | BATIDA | Saída final da jornada de 13/11; fase da escala também divergente |
+| 19 | 14/11 18:54, 14/11 23:00, 15/11 00:01, 15/11 06:55 | 14/11: 18:54 23:00 00:01 06:55 | 14/11 | L-085, L-020, L-099 (LEIS.md:119,71,124) | CADASTRO | Fase do 12x36 |
+| 20 | 16/11 18:56, 17/11 06:55 | 16/11: 18:56 06:55 | 16/11 | L-085, L-033, L-099 (LEIS.md:119,83,124) | CADASTRO | Fase do 12x36 |
+| 21 | 18/11 18:56, 18/11 23:00, 19/11 00:01, 19/11 06:53 | 18/11: 18:56 23:00 00:01 06:53 | 18/11 | L-085, L-020, L-099 (LEIS.md:119,71,124) | CADASTRO | Fase do 12x36 |
+| 22 | 20/11 19:01, 20/11 23:02, 21/11 00:01, 21/11 06:51 | 20/11: 19:01 23:02 00:01 06:51 | 20/11 | L-085, L-020, L-099 (LEIS.md:119,71,124) | CADASTRO | Fase do 12x36 |
+| 23 | 20/11 19:01, 20/11 23:02, 21/11 00:01, 21/11 06:51 | 20/11: 19:01 23:02 00:01 06:51 | 20/11 | L-085, L-020, L-099 (LEIS.md:119,71,124) | CADASTRO | Fase do 12x36 |
+| 24 | 22/11 18:55, 22/11 23:00, 23/11 00:00, 23/11 06:48 | 22/11: 18:55 23:00 00:00 06:48 | 22/11 | L-085, L-020, L-099 (LEIS.md:119,71,124) | CADASTRO | Fase do 12x36 |
+| 25 | 24/11 18:54, 24/11 23:04, 25/11 00:10, 25/11 06:51 | 24/11: 18:54 23:04 00:10 06:51 | 24/11 | L-085, L-020, L-099 (LEIS.md:119,71,124) | CADASTRO | Fase do 12x36 |
+| 26 | 28/11 18:57, 29/11 07:10; 29/11 18:58, 30/11 01:10, 30/11 02:01, 30/11 07:03 | 28/11: 18:57 07:10; 29/11: 18:58 01:10 02:01 07:03 | 28/11 e 29/11, respectivos inícios | L-085, L-033 (LEIS.md:119,83); CORTES.md:807 | DECIDIDO | — |
+| 27 | 21/11 21:00, 22/11 02:02, 22/11 03:01, 22/11 05:00; 22/11 21:00, 23/11 02:00, 23/11 03:00, 23/11 05:00 | 21/11: 21:00 02:02 03:01 05:00; 22/11: 21:00 02:00 03:00 05:00 | 21/11 e 22/11, respectivos inícios | L-085, L-020, L-099 (LEIS.md:119,71,124) | CADASTRO | Ciclo e horário efetivos |
+| 28 | 23/11 20:59, 24/11 02:00, 24/11 03:00, 24/11 05:00; 24/11 21:00, 25/11 02:00, 25/11 03:00, 25/11 05:00 | 23/11: 20:59 02:00 03:00 05:00; 24/11: 21:00 02:00 03:00 05:00 | 23/11 e 24/11 | L-085, L-099 (LEIS.md:119,124) | CADASTRO | Ciclo e horário efetivos |
+| 29 | 25/11 21:00, 26/11 02:02, 26/11 03:03, 26/11 05:00 | 25/11: 21:00 02:02 03:03 05:00 | 25/11 | L-085, L-099 (LEIS.md:119,124) | CADASTRO | Ciclo e horário efetivos |
+| 30 | 27/11 21:00, 28/11 03:00 E, 28/11 05:03 S; 28/11 21:00, 29/11 02:00, 29/11 03:08, 29/11 05:00 | 27/11: 21:00 03:00 05:03, furo de pausa; 28/11: 21:00 02:00 03:08 05:00 | 27/11 e 28/11 | L-085, L-033, L-099 (LEIS.md:119,83,124) | CADASTRO | Ciclo e horário efetivos |
+| 31 | 01/12 21:00, 02/12 02:00, 02/12 03:00, 02/12 05:00; 02/12 21:00, 03/12 02:00, 03/12 03:00, 03/12 05:00 | 01/12: 21:00 02:00 03:00 05:00; 02/12: 21:00 02:00 03:00 05:00 | 01/12 e 02/12 | L-085, L-099 (LEIS.md:119,124) | CADASTRO | Ciclo e horário efetivos |
+| 32 | 05/12 21:14, 06/12 02:00, 06/12 03:00, 06/12 05:00; 06/12 21:00, 07/12 02:04, 07/12 05:01 | 05/12: 21:14 02:00 03:00 05:00; 06/12: 21:00 02:04 05:01, furo de pausa | 05/12 e 06/12 | L-085, L-033, L-099 (LEIS.md:119,83,124) | CADASTRO | Ciclo e horário efetivos |
+| 33 | 09/12 21:00, 10/12 02:01, 10/12 03:00, 10/12 05:00, 10/12 06:11 E | 09/12: 21:00 02:01 03:00 05:00; 06:11 sem par confirmado | 09/12 para a fechada; 09/12 ou 10/12 para 06:11 | L-085, L-099 (LEIS.md:119,124) | BATIDA | Saída correspondente ou validade da entrada 06:11 |
+| 34 | 12/12 19:13, 13/12 01:00, 13/12 02:00, 13/12 07:00, 13/12 11:00 E | 12/12: 19:13 01:00 02:00 07:00; 11:00 sem par confirmado | 12/12 para a fechada; 12/12 ou 13/12 para 11:00 | L-085, L-099 (LEIS.md:119,124) | BATIDA | Saída correspondente ou validade de 11:00 |
+| 35 | 23/11 18:49, 24/11 06:55, 24/11 18:50 E retroativa | 23/11: 18:49 06:55; 24/11: 18:50, aberta | 23/11 para a fechada; 24/11 para a aberta | L-085, L-099 (LEIS.md:119,124) | BATIDA | Saída do dia 24 e confirmação da entrada retroativa |
+| 36 | 24/11 18:50 E retroativa, 25/11 18:52 E, 26/11 07:01 S | 25/11: 18:52 07:01; 24/11: 18:50 sem fechamento | 25/11 para o par; 24/11 permanece aberto | L-085, L-099 (LEIS.md:119,124); CORTES.md:1506 | BATIDA | Saída da entrada retroativa ou sua validade |
+| 37 | 27/11 18:48, 28/11 07:01 | 27/11: 18:48 07:01 | 27/11 | L-085, L-020, L-099 (LEIS.md:119,71,124) | CADASTRO | Paridade do 12x36 |
+| 38 | 29/11 18:56, 30/11 06:55 | 29/11: 18:56 06:55 | 29/11 | L-085, L-099 (LEIS.md:119,124) | CADASTRO | Paridade do 12x36 |
+| 39 | 01/12 18:53, 02/12 06:58 | 01/12: 18:53 06:58 | 01/12 | L-085, L-099 (LEIS.md:119,124) | CADASTRO | Paridade do 12x36 |
+| 40 | 03/12 19:00, 04/12 07:00 | 03/12: 19:00 07:00 | 03/12 | L-085, L-099 (LEIS.md:119,124) | CADASTRO | Paridade do 12x36 |
+| 41 | 05/12 18:53, 06/12 07:00 | 05/12: 18:53 07:00 | 05/12 | L-085, L-099 (LEIS.md:119,124) | CADASTRO | Paridade do 12x36 |
+| 42 | 07/12 18:53, 08/12 07:02 | 07/12: 18:53 07:02 | 07/12 | L-085, L-099 (LEIS.md:119,124) | CADASTRO | Paridade do 12x36 |
+| 43 | 09/12 18:55, 10/12 07:02 | 09/12: 18:55 07:02 | 09/12 | L-085, L-099 (LEIS.md:119,124) | CADASTRO | Paridade do 12x36 |
+| 44 | 13/12 18:55, 14/12 07:02 | 13/12: 18:55 07:02 | 13/12 | L-085, L-099 (LEIS.md:119,124) | CADASTRO | Paridade do 12x36 |
+| 45 | 15/12 18:56, 16/12 06:59 | 15/12: 18:56 06:59 | 15/12 | L-085, L-099 (LEIS.md:119,124) | CADASTRO | Paridade do 12x36 |
+| 46 | 17/12 18:57, 18/12 06:57 | 17/12: 18:57 06:57 | 17/12 | L-085, L-099 (LEIS.md:119,124) | CADASTRO | Paridade do 12x36 |
+| 47 | 19/12 18:51, 20/12 06:59 | 19/12: 18:51 06:59 | 19/12 | L-085, L-099 (LEIS.md:119,124) | CADASTRO | Paridade do 12x36 |
+| 48 | 08/12 18:04, 08/12 23:54, 09/12 01:05, 09/12 05:58 | 08/12: 18:04 23:54 01:05 05:58 | 08/12 | L-084, L-085 (LEIS.md:118,119) | CADASTRO | Horário declarado das duas pontas |
+| 49 | 20/12 20:29, 20/12 21:29, 20/12 22:30, 21/12 02:01 | 20/12: 20:29 21:29 22:30 02:01 | 20/12 | L-085, L-020, L-099 (LEIS.md:119,71,124) | CADASTRO | Confirmar plantão excepcional na folga ou alteração da escala de 21/12 |
+| 50 | 17/12 18:57, 18/12 03:01, 18/12 04:01, 18/12 07:00 | 17/12: 18:57 03:01 04:01 07:00 | 17/12 | L-085, L-099 (LEIS.md:119,124) | CADASTRO | Fase do 12x36 |
+| 51 | 19/12 18:57, 20/12 02:15, 20/12 07:13 | 19/12: 18:57 02:15 07:13, furo de pausa | 19/12 | L-085, L-033, L-099 (LEIS.md:119,83,124) | CADASTRO | Fase do 12x36 |
+| 52 | 13/11 01:59 S retratada, 13/11 02:55 E retratada, 13/11 07:00 S apurável | 12/11 ou 13/11: 07:00 S | 12/11 ou 13/11 | L-025, L-085, L-099 (LEIS.md:76,119,124) | BATIDA | Entrada inicial apurável |
+| 53 | 18/12 10:35, 18/12 10:41; 18/12 18:56, 19/12 00:00, 19/12 01:00, 19/12 06:55 | 18/12: par 10:35 10:41; sequência noturna 18:56 00:00 01:00 06:55 | 18/12 | L-084, L-085 (LEIS.md:118,119) | CADASTRO | Horário real do plantão e natureza do par curto |
+| 54 | 18/12 10:40 E, 18/12 18:55 S, 18/12 23:05 E, 19/12 00:05 E, 19/12 06:54 S | 18/12: 10:40 18:55; sequência 23:05 00:05 06:54 com atribuição pendente | 18/12 ou 19/12 para a sequência noturna | L-087, L-085, L-099 (LEIS.md:121,119,124) | BATIDA | Determinar entrada e pausa efetivas |
+| 55 | 20/12 18:54, 20/12 23:21, 21/12 00:22, 21/12 06:55 | 20/12: 18:54 23:21 00:22 06:55 | 20/12 | L-085 (LEIS.md:119) | DECIDIDO | — |
+| 56 | 17/12 17:50, 18/12 02:00, 18/12 02:35, 18/12 02:59 S, 18/12 05:59 S, 18/12 17:57 E | 17/12: 17:50 02:00 02:35 02:59/05:59; 18/12: 17:57, aberta | 17/12 para o plantão iniciado; 18/12 para a entrada seguinte | L-085, L-087, L-099 (LEIS.md:119,121,124) | BATIDA | Identificar saída final, marca excedente e saída da jornada de 18/12 |
+| 57 | 17/12 19:02, 18/12 06:59 | 17/12: 19:02 06:59 | 17/12 | L-085, L-112, L-099 (LEIS.md:119,162,124) | CADASTRO | Admissão/vigência anterior ao início batido |
+| 58 | 18/12 10:40 E, 18/12 19:16 S, 19/12 00:55 E, 19/12 01:58 S, 19/12 07:08 S | 18/12: 10:40 19:16; 18/12 ou 19/12: 00:55 01:58 07:08 | 18/12 ou 19/12 para o trecho da madrugada | L-085, L-087, L-099 (LEIS.md:119,121,124); CORTES.md:810 | BATIDA | Saída/retorno efetivos; confirmar trabalho anterior à admissão |
+| 59 | 20/12 19:15 E, 21/12 00:18 E, 21/12 01:18 S, 21/12 06:53 S | 20/12: 19:15 00:18 01:18 06:53, papéis pendentes | 20/12 ou 21/12 para o trecho contestado | L-087, L-085, L-099 (LEIS.md:121,119,124) | BATIDA | Confirmar marcas invertidas; célula de início sem marcos por folga |
+| 60 | 31/10 02:00 S, 31/10 03:00 E, 31/10 07:02 S, todas retroativas | 30/10 ou 31/10: 02:00 03:00 07:02 | 30/10 ou 31/10 | L-085, L-099 (LEIS.md:119,124) | BATIDA | Entrada inicial |
+| 61 | 02/11 02:01 S, 02/11 03:00 E, 02/11 07:01 S, todas retroativas | 01/11 ou 02/11: 02:01 03:00 07:01 | 01/11 ou 02/11 | L-085, L-099 (LEIS.md:119,124) | BATIDA | Entrada inicial |
+| 62 | 06/10 18:50, 07/10 10:03 | 06/10: 18:50 10:03 | 06/10 | L-084, L-085, L-097 (LEIS.md:118,119,117) | DECIDIDO | — |
+| 63 | 31/10 21:34, 01/11 06:34; 01/11 17:30, 02/11 06:30 | 31/10: 21:34 06:34; 01/11: 17:30 06:30 se separada; alternativa de reunião em 31/10 | 31/10 ou 01/11 para o segundo par | L-085, L-132 (LEIS.md:119,155); CORTES.md:810,813 | LEI NAO RESPONDE | Alcance do corte de 11 h diante de dois plantões completos e do teto de 26 h |
+| 64 | 04/12 21:34, 05/12 06:34; 05/12 21:31, 06/12 06:31 | 04/12: 21:34 06:34; 05/12: 21:31 06:31 | 04/12 e 05/12 | L-085 (LEIS.md:119); CORTES.md:807 | DECIDIDO | — |
+| 65 | 06/12 17:34, 07/12 06:34; 07/12 21:32, 08/12 06:32 | 06/12: 17:34 06:34; 07/12: 21:32 06:32 | 06/12 e 07/12 | L-085 (LEIS.md:119); CORTES.md:807,810 | DECIDIDO | — |
+| 66 | 12/12 21:33, 13/12 06:33; 13/12 17:30, 14/12 06:32; 14/12 21:33, 15/12 06:33 | 13/12: 17:30 06:32 se separada; alternativa de reunião em 12/12; 14/12: 21:33 06:33 | 13/12 ou 12/12 para o primeiro trecho, sendo 12/12 fora das datas propostas; 14/12 para o seguinte | L-085 (LEIS.md:119); CORTES.md:810,813 | LEI NAO RESPONDE | Alcance do corte de 11 h diante de dois plantões completos e do teto de 26 h |
+| 67 | 29/10 18:56 E, 30/10 00:33 E, 30/10 01:31 S, 30/10 07:06 E | 29/10: 18:56; 00:33 01:31 07:06 com papéis pendentes | 29/10 ou 30/10 para as marcas da madrugada | L-032, L-087, L-115 (LEIS.md:82,121,158) | BATIDA | Identificar a pausa e a saída com tipos invertidos e marcas afastadas |
+| 68 | 12/12 21:26, 13/12 08:02; 13/12 18:26, 14/12 06:26 | 12/12: 21:26 08:02; 13/12: 18:26 06:26 se separada; alternativa de reunião em 12/12 | 12/12 ou 13/12 para o segundo par | L-085 (LEIS.md:119); CORTES.md:810,813 | LEI NAO RESPONDE | Alcance do corte de 11 h diante de dois plantões completos e do teto de 26 h |
+| 69 | 05/12 18:45 E, 08/12 06:56 E | 07/12 ou 08/12: 06:56 com papel pendente | 07/12 ou 08/12 | L-087, L-085, L-099 (LEIS.md:121,119,124) | BATIDA | Entrada e saída efetivas do plantão de 07/12 |
+| 70 | 17/10 18:53, 18/10 03:36, 18/10 04:35, 18/10 06:55; 18/10 18:53, 19/10 03:37, 19/10 04:37, 19/10 06:55 | 17/10: 18:53 03:36 04:35 06:55; 18/10: 18:53 03:37 04:37 06:55 | 17/10 e 18/10 | L-085 (LEIS.md:119); CORTES.md:807 | DECIDIDO | — |
+| 71 | 29/09 18:58, 30/09 02:02, 30/09 02:59, 30/09 07:06 | 29/09: 18:58 02:02 02:59 07:06 | 29/09 | L-085, L-020, L-099 (LEIS.md:119,71,124) | CADASTRO | Paridade do vínculo iniciado em 28/09 |
+| 72 | 01/10 18:58, 02/10 01:09, 02/10 02:02, 02/10 07:05 | 01/10: 18:58 01:09 02:02 07:05 | 01/10 | L-085, L-099 (LEIS.md:119,124) | CADASTRO | Paridade do vínculo |
+| 73 | 03/10 18:56, 04/10 01:14, 04/10 02:03, 04/10 07:11 | 03/10: 18:56 01:14 02:03 07:11 | 03/10 | L-085, L-099 (LEIS.md:119,124) | CADASTRO | Paridade do vínculo |
+| 74 | 05/10 19:05, 06/10 01:01, 06/10 01:50, 06/10 07:04 | 05/10: 19:05 01:01 01:50 07:04 | 05/10 | L-085, L-099 (LEIS.md:119,124) | CADASTRO | Paridade do vínculo |
+| 75 | 07/10 18:58, 08/10 02:01, 08/10 03:00, 08/10 07:02 | 07/10: 18:58 02:01 03:00 07:02 | 07/10 | L-085, L-099 (LEIS.md:119,124) | CADASTRO | Paridade do vínculo |
+| 76 | 09/10 18:58, 10/10 01:56, 10/10 02:55, 10/10 07:01 | 09/10: 18:58 01:56 02:55 07:01 | 09/10 | L-085, L-099 (LEIS.md:119,124) | CADASTRO | Paridade do vínculo |
+| 77 | 11/10 18:57, 12/10 02:09, 12/10 03:05, 12/10 07:05 | 11/10: 18:57 02:09 03:05 07:05 | 11/10 | L-085, L-099 (LEIS.md:119,124) | CADASTRO | Paridade do vínculo |
+| 78 | 13/10 18:47, 14/10 02:06, 14/10 03:04, 14/10 06:58 | 13/10: 18:47 02:06 03:04 06:58 | 13/10 | L-085, L-099 (LEIS.md:119,124) | CADASTRO | Paridade do vínculo |
+| 79 | 03/10 19:26, 04/10 07:30; 04/10 19:24, 05/10 07:32 | 03/10: 19:26 07:30; 04/10: 19:24 07:32 | 03/10 e 04/10 | L-085 (LEIS.md:119); CORTES.md:807 | DECIDIDO | — |
+| 80 | 26/09 06:02 S retroativa | 25/09 ou 26/09: 06:02 | 25/09 ou 26/09 | L-085, L-099 (LEIS.md:119,124) | BATIDA | Entrada inicial |
+| 81 | 24/09 02:32 E, 24/09 03:24 S, 24/09 05:00 S | 23/09 ou 24/09: 02:32 03:24 05:00 | 23/09 ou 24/09 | L-085, L-087, L-099 (LEIS.md:119,121,124) | BATIDA | Entrada inicial e papel das três marcas |
+| 82 | 24/10 03:00 S, 24/10 04:00 S, 24/10 05:12 E; 25/10 02:32 E, 25/10 03:31 S, 25/10 04:57 S | 23/10: início 21:12, cauda pendente; 24/10 ou 25/10: 02:32 03:31 04:57 | 24/10 ou 25/10 | L-085, L-087, L-099 (LEIS.md:119,121,124) | BATIDA | Entrada inicial e marcas invertidas das duas sequências |
+| 83 | 25/10 02:32 E, 25/10 03:31 S, 25/10 04:57 S, 26/10 02:27 E | 25/10 ou 26/10: 02:27 isolada; sequência de 25/10 com abertura pendente | 25/10 ou 26/10 | L-085, L-087, L-099 (LEIS.md:119,121,124) | BATIDA | Aberturas, saída e papéis das marcas |
+| 84 | 26/10 02:27 E, 27/10 02:39 E, 27/10 03:40 S, 27/10 05:01 S; 27/10 21:08, 28/10 02:40, 28/10 03:43, 28/10 05:00 | 26/10 ou 27/10: 02:39 03:40 05:01; 27/10: 21:08 02:40 03:43 05:00 | 26/10 ou 27/10 para a madrugada; 27/10 para a noite | L-085, L-087, L-099 (LEIS.md:119,121,124) | BATIDA | Entrada inicial da primeira sequência e destino de 02:27 |
+| 85 | 31/10 20:58 E, 31/10 21:00 E, 01/11 02:59 S, 01/11 04:01 S, 01/11 05:08 E; 02/11 02:47 E, 02/11 03:47 S, 02/11 05:09 S | 31/10: abertura duplicada e cauda de papéis pendentes; 01/11 ou 02/11: 02:47 03:47 05:09; 02/11: nova entrada às 21:15 | 01/11 ou 02/11 para a madrugada de 02/11 | L-085, L-087, L-099 (LEIS.md:119,121,124) | BATIDA | Entrada inicial de 01/11 e identificação das duplicadas/invertidas |
+| 86 | 14/11 18:31, 15/11 04:30, 15/11 05:30, 15/11 06:33 | 14/11: 18:31 04:30 05:30 06:33 | 14/11 | L-085, L-084 (LEIS.md:119,118); CORTES.md:813 | DECIDIDO | — |
+
+### Contagem por balde
+
+| Balde | Casos |
+|---|---:|
+| DECIDIDO | 14 |
+| BATIDA | 29 |
+| CADASTRO | 40 |
+| LEI NAO RESPONDE | 3 |
+| **Total** | **86** |
+
+Contagem da tabela, incluindo as ocorrências repetidas em competências diferentes.
+
+### Perguntas de lei distintas
+
+1. Quando dois plantões noturnos completos estão separados por descanso inferior a 11 horas, e sua reunião ultrapassaria 26 horas desde o primeiro início, prevalece o corte de separação pelo descanso ou o teto de duração? A L-085 depende da identificação da jornada. O corte de 26 horas está escrito, mas seu alcance nessa reunião de dois plantões permanece [nao verificado]. **Casos 63, 66 e 68 — 2 pessoas.** LEIS.md:119; CORTES.md:810,813.
+
+**Nota de execução.** Uma janela de 165 linhas em LEIS.md ultrapassou o limite de leitura solicitado. A resposta utili
+
+[truncado em 20000 de 20093 caracteres]
 
 ## 24/12 06:56 · sessao f34f7f196651 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
 
@@ -1775,258 +1898,4 @@ RESUMO: achado | o admin pode deixar `sistema` ausente e o lote pode recriá-lo 
 
 **DECIDIDO PELA LEI, §7b — B | contestável.** Com as duas voltas gastas, ficam só D-6 e D-7, com R4/R5: carga da célula no contador e `fila-idade` com `sem_dia_do_fato` sob pedido na API, mantendo o padrão integral em Python. D-1 a D-5 ficam fora. Sem volta nova. `CLAUDE.md:235–236,277–281` `x_3_contrato.md:3,11–25`
 
-## 24/12 01:56 · sessao 174f1121125d · GESTAO-DE-CAMPO · construtor · origem=Code
-
-RESUMO: achado | proximo: rodar RED na base, mutantes e suite nas pistas | onde: app/core/tests/test_smoke_supervisao_campo.py:172
-
-### Diff
-
-- A tela monta os eventos da gaveta uma vez, em `DOMContentLoaded`, nas duas cascas. O lote envia a praça exibida, inclusive quando a busca começou pela pílula de um posto. `app/templates/core/config/supervisao_campo.html:67`, `app/templates/core/config/supervisao_campo.html:164`, `app/templates/core/config/partials/_supervisao_campo_gaveta.html:29`, `app/templates/core/config/partials/_supervisao_campo_gaveta.html:66`.
-- A atribuição trava apenas os postos, em ordem de PK, com `FOR NO KEY UPDATE`. A situação do destinatário é lida depois. O lote recusa a operação inteira se a praça estiver ausente, for inválida ou divergir de algum posto. `estrutura.py` ficou com 23 inserções e 26 remoções. `app/colaboradores/services/estrutura.py:182`, `app/colaboradores/services/estrutura.py:206`, `app/colaboradores/services/estrutura.py:219`.
-- O Desfazer restaura `valor_antes['supervisor']`. Supervisor desligado provoca recusa integral, afastado pode voltar e posto antes solto volta a ficar solto. A chave `vinculo_ativo` saiu da escrita e da leitura da trilha. `app/colaboradores/services/estrutura.py:240`, `app/colaboradores/services/estrutura.py:275`, `app/colaboradores/services/estrutura.py:292`.
-- O ranking consulta `donos_dos_postos` uma vez para os postos das linhas do eixo supervisor. A gaveta conta quem está na empresa na mesma consulta que conta as pessoas ativas. Posto só com afastados aparece e entra no lote. `app/escala/services/furos_diarios.py:139`, `app/core/views_supervisao_campo.py:23`, `app/core/views_supervisao_campo.py:109`.
-
-### RED esperado
-
-| Caso | Falha esperada na BASE |
-|---|---|
-| R1 | Nas duas cascas, a inscrição dos eventos falha antes de existir o corpo da gaveta. O smoke verifica o console e a sequência de pedidos dos cinco gestos, servindo HTML das rotas reais. O último clique desfaz a retirada. O caso de desfazer o lote inteiro segue no teste da porta. `app/core/tests/test_smoke_supervisao_campo.py:126`, `app/core/tests/test_smoke_supervisao_campo.py:172`, `app/colaboradores/tests/test_porta_posto_supervisor.py:146`. |
-| R2 | `pg_blocking_pids` testemunha a atribuição à espera do posto. Quando a transação que segura o posto pede o colaborador, a ordem da BASE fecha o ciclo entre as duas conexões. `app/colaboradores/tests/test_porta_posto_supervisor.py:287`, `app/colaboradores/services/feriado_do_posto.py:364`, `app/chamados/models.py:3301`. |
-| R3 | A captura SQL da BASE contém a trava adicional do colaborador. O teste agora exige uma única trava de postos, por PK, e leitura simples da situação depois dela. `app/colaboradores/tests/test_porta_posto_supervisor.py:77`. |
-| R4 | A BASE aceita restaurar A desligado. No subcaso de A afastado, também reativa o vínculo de um desligado no outro posto, que a tela mostrava solto. A recusa exige a frase inteira e compara os vínculos e a trilha antes e depois. `app/colaboradores/tests/test_porta_posto_supervisor.py:166`. |
-| R5 | A BASE atribui três furos ao supervisor desligado. O teste espera esses furos em “(sem supervisor)”, um furo para o supervisor ativo e duas consultas. `app/colaboradores/tests/test_porta_posto_supervisor.py:259`. |
-| R6 | A BASE aceita o posto movido e o lote com praça ausente ou inválida. Na pílula de um posto, falta o marcador da praça. O teste exige esse marcador, recusa sem praça e atribuição com a praça exibida. `app/core/tests/test_supervisao_campo.py:206`, `app/core/tests/test_supervisao_campo.py:223`, `app/core/tests/test_supervisao_campo.py:233`. |
-| R7 | A BASE esconde o posto só com afastado e oferece um único posto no lote. O teste exige dois, mantendo escondido o posto só com desligado até pedir para mostrá-lo. `app/core/tests/test_supervisao_campo.py:249`. |
-
-O teste da trilha agora compara os dicionários completos para cobrar a retirada de `vinculo_ativo`. Os testes de lote existentes passaram a enviar a praça da fixture. O teste de mudança posterior continua usando o caso em que o dono voltou ao mesmo valor depois de outro ato, para cobrar a conferência da trilha em N8. `app/colaboradores/tests/test_porta_posto_supervisor.py:41`, `app/colaboradores/tests/test_porta_posto_supervisor.py:56`, `app/colaboradores/tests/test_porta_posto_supervisor.py:191`, `app/core/tests/test_supervisao_campo.py:184`.
-
-### Conferências e leitores
-
-- `ast.parse` passou nos seis arquivos Python da entrega. `git diff --check` passou, o smoke novo passou na checagem de whitespace avulsa e `find app -name __pycache__` saiu vazio. Os oito patches abaixo passaram individualmente em `git apply --check` contra a cópia. `app/colaboradores/services/estrutura.py:182`, `app/core/views_supervisao_campo.py:23`, `app/escala/services/furos_diarios.py:139`, `app/colaboradores/tests/test_porta_posto_supervisor.py:77`, `app/core/tests/test_supervisao_campo.py:206`, `app/core/tests/test_smoke_supervisao_campo.py:172`.
-- RED na BASE, verde da cópia, execução dos mutantes, suíte, cliques em produção e certificação pelo Code e pelo opus [nao verificado]. O smoke exige Chromium, conforme o molde vizinho. `app/core/tests/test_smoke_supervisao_campo.py:172`, `app/core/tests/test_smoke_chromium.py:143`.
-- Página e gaveta leem `_postos`, a busca consulta `donos_dos_postos` e o ranking passa a ler esse mesmo juiz. A regra de acesso do perfil `supervisor_posto` continua no leitor próprio. O Desfazer lê a trilha por ato e a escrita de `PostoSupervisor` segue pela porta registrada. `app/core/views_supervisao_campo.py:23`, `app/core/views_supervisao_campo.py:86`, `app/core/views_supervisao_campo.py:143`, `app/escala/services/furos_diarios.py:144`, `app/colaboradores/mixins.py:221`, `app/colaboradores/services/estrutura.py:194`, `app/core/portas.py:459`.
-
-LEI-AKITA: origem=app/colaboradores/services/estrutura.py:182 e app/templates/core/config/supervisao_campo.html:67, testemunha=app/colaboradores/services/estrutura.py:141 e app/colaboradores/services/desligamento.py:27, RED=R1–R7 nas linhas da tabela, quem-mais-le=app/core/views_supervisao_campo.py:23 e app/escala/services/furos_diarios.py:144 e app/colaboradores/mixins.py:221, juizes novos=0, padrao=single source of truth
-
-### Mutantes
-
-**N1 — Executa o script antes de o documento terminar.** R1 espera a falha no registro dos eventos da gaveta e acusa o erro de console. `app/core/tests/test_smoke_supervisao_campo.py:172`.
-
-```diff
-diff --git a/app/templates/core/config/supervisao_campo.html b/app/templates/core/config/supervisao_campo.html
---- a/app/templates/core/config/supervisao_campo.html
-+++ b/app/templates/core/config/supervisao_campo.html
-@@ -64,7 +64,7 @@
- {% block scripts %}
- {{ block.super }}
- <script>
--document.addEventListener('DOMContentLoaded', function () {
-+(function () {
-   const pagina = document.getElementById('supervisao-campo');
-   const corpo = document.getElementById('drawer-geral-corpo');
-   const aviso = pagina.querySelector('[data-supervisao-aviso]');
-@@ -225,6 +225,6 @@
-     }
-   });
-   document.getElementById('drawer-geral').addEventListener('drawer:fechou', cancelarFiltro);
--}, {once: true});
-+})();
- </script>
- {% endblock %}
-```
-
-**N2 — Restaura a trava do colaborador antes dos postos.** R2 testemunha a espera que dá origem ao ciclo, e R3 detecta a segunda trava. `app/colaboradores/tests/test_porta_posto_supervisor.py:287`, `app/colaboradores/tests/test_porta_posto_supervisor.py:77`.
-
-```diff
-diff --git a/app/colaboradores/services/estrutura.py b/app/colaboradores/services/estrutura.py
---- a/app/colaboradores/services/estrutura.py
-+++ b/app/colaboradores/services/estrutura.py
-@@ -202,6 +202,10 @@
-         ids = set(postos_ids)
-         if not ids:
-             raise SupervisaoRecusada('Escolha pelo menos um posto.')
-+        if acao == _POR_SUPERVISAO:
-+            from chamados.models import PerguntaDisputa
-+            PerguntaDisputa.trava_na_ordem(supervisor_id)
-+
-         # Serializa os atos sobre o posto e permite que outras linhas o referenciem por FK.
-         postos = list(Posto.objects.select_for_update(no_key=True).filter(pk__in=ids)
-                       .only('ativo', 'praca_id').order_by('pk'))
-```
-
-**N3 — Desfaz sem conferir se o supervisor anterior foi desligado.** R4 exige a recusa integral com a frase do contrato. `app/colaboradores/tests/test_porta_posto_supervisor.py:166`.
-
-```diff
-diff --git a/app/colaboradores/services/estrutura.py b/app/colaboradores/services/estrutura.py
---- a/app/colaboradores/services/estrutura.py
-+++ b/app/colaboradores/services/estrutura.py
-@@ -240,7 +240,6 @@
- def _destinos_do_desfazer(eventos, donos):
-     from django.db.models import Max
- 
--    from colaboradores.services.desligamento import esta_desligado
-     from core.models import LogAuditoria
- 
-     ultimos = dict(LogAuditoria.objects.filter(modelo='PostoSupervisor', objeto_id__in=eventos).order_by()
-@@ -248,10 +247,7 @@
-     if any(ultimos.get(pk) != evento.pk or donos.get(pk) != evento.valor_depois['supervisor']
-            for pk, evento in eventos.items()):
-         raise SupervisaoRecusada(_CONFLITO_DESFAZER)
--    destinos = {pk: evento.valor_antes['supervisor'] for pk, evento in eventos.items()}
--    if esta_desligado(lote=set(destinos.values()) - {None}):
--        raise SupervisaoRecusada('O supervisor de antes não está mais na empresa; nada foi desfeito.')
--    return destinos
-+    return {pk: evento.valor_antes['supervisor'] for pk, evento in eventos.items()}
- 
- 
- def _gravar_supervisao(destinos, donos, *, restaurando):
-```
-
-**N4 — Restaura a leitura do vínculo ativo bruto no ranking.** R5 cobra os furos de um vínculo com desligado em “(sem supervisor)”. `app/colaboradores/tests/test_porta_posto_supervisor.py:259`.
-
-```diff
-diff --git a/app/escala/services/furos_diarios.py b/app/escala/services/furos_diarios.py
---- a/app/escala/services/furos_diarios.py
-+++ b/app/escala/services/furos_diarios.py
-@@ -137,20 +137,17 @@
-                 'colabs': 1, 'dias': r['dias'], 'prev': r['prev'], 'fur': r['fur'], 'orf': r['orf'],
-                 'pct': round(100.0 * r['fur'] / r['prev'], 1) if r['prev'] else 0.0} for r in rows]
-     elif eixo == 'supervisor':
--        from colaboradores.services.estrutura import donos_dos_postos
--
--        rows = list(base.values('colaborador__posto_id').annotate(
--            prev=Sum('marcos_previstos'), fur=Sum('marcos_furados'), colabs=Count('colaborador_id', distinct=True)))
--        donos = donos_dos_postos({r['colaborador__posto_id'] for r in rows})
-+        from colaboradores.models import PostoSupervisor
-+        sup = {}
-+        for ps in PostoSupervisor.objects.filter(ativo=True).select_related('supervisor'):
-+            sup.setdefault(ps.posto_id, []).append(ps.supervisor)
-+        rows = base.values('colaborador__posto_id').annotate(prev=Sum('marcos_previstos'), fur=Sum('marcos_furados'), colabs=Count('colaborador_id', distinct=True))
-         agg = {}
-         for r in rows:
--            dono = donos.get(r['colaborador__posto_id'])
--            k = dono.pk if dono else 0
--            a = agg.setdefault(k, {'chave': k, 'nome': dono.nome if dono else '(sem supervisor)',
--                                   'colabs': 0, 'prev': 0, 'fur': 0})
--            a['colabs'] += r['colabs']
--            a['prev'] += r['prev'] or 0
--            a['fur'] += r['fur'] or 0
-+            for s in sup.get(r['colaborador__posto_id'], []) or [None]:
-+                k = s.id if s else 0
-+                a = agg.setdefault(k, {'chave': k, 'nome': s.nome if s else '(sem supervisor)', 'colabs': 0, 'prev': 0, 'fur': 0})
-+                a['colabs'] += r['colabs']; a['prev'] += r['prev'] or 0; a['fur'] += r['fur'] or 0
-         out = list(agg.values())
-         for a in out:
-             a['pct'] = round(100.0 * a['fur'] / a['prev'], 1) if a['prev'] else 0.0
-```
-
-**N5 — Aceita lote sem conferir a praça.** R6 cobra 409 para posto movido ou praça inválida ou ausente, inclusive na busca de um posto. `app/core/tests/test_supervisao_campo.py:206`, `app/core/tests/test_supervisao_campo.py:223`, `app/core/tests/test_supervisao_campo.py:233`.
-
-```diff
-diff --git a/app/colaboradores/services/estrutura.py b/app/colaboradores/services/estrutura.py
---- a/app/colaboradores/services/estrutura.py
-+++ b/app/colaboradores/services/estrutura.py
-@@ -205,8 +205,6 @@
-         # Serializa os atos sobre o posto e permite que outras linhas o referenciem por FK.
-         postos = list(Posto.objects.select_for_update(no_key=True).filter(pk__in=ids)
-                       .only('ativo', 'praca_id').order_by('pk'))
--        if so_sem_supervisor and (not praca_id or any(posto.praca_id != praca_id for posto in postos)):
--            raise SupervisaoRecusada('Um posto mudou de praça. Confira os postos novamente.')
-         if len(postos) != len(ids) or any(not posto.ativo for posto in postos):
-             motivo = _CONFLITO_DESFAZER if eventos else 'Um posto não está mais ativo.'
-             raise SupervisaoRecusada(motivo)
-```
-
-**N6 — Volta a usar apenas pessoas ativas para decidir se o posto está vazio.** R7 exige o posto só com afastado na gaveta e no lote. `app/core/tests/test_supervisao_campo.py:249`.
-
-```diff
-diff --git a/app/core/views_supervisao_campo.py b/app/core/views_supervisao_campo.py
---- a/app/core/views_supervisao_campo.py
-+++ b/app/core/views_supervisao_campo.py
-@@ -12,7 +12,6 @@
- from colaboradores.mixins import tem_acao
- from colaboradores.models import Colaborador, Posto
- from colaboradores.services import estrutura
--from colaboradores.services.desligamento import esta_desligado
- from core import filtro
- from core.busca import qs_colaborador
- 
-@@ -22,11 +21,7 @@
- 
- def _postos():
-     postos = list(Posto.objects.filter(ativo=True).select_related('empresa', 'praca')
--                 .annotate(
--                     pessoas=Count('colaboradores', filter=Q(colaboradores__situacao='ativo')),
--                     pessoas_na_empresa=Count('colaboradores', filter=~esta_desligado(
--                         filtro=True, relacao='colaboradores')),
--                 )
-+                 .annotate(pessoas=Count('colaboradores', filter=Q(colaboradores__situacao='ativo')))
-                  .order_by('praca__nome', 'praca_id', 'nome', 'empresa__razao_social', 'pk'))
-     donos = estrutura.donos_dos_postos([posto.pk for posto in postos])
-     nomes = Counter(posto.nome.casefold() for posto in postos)
-@@ -106,7 +101,7 @@
-         entradas.pop('praca', None)
-     praca = pracas.get(praca_id)
-     vazios = request.GET.get('vazios') == '1'
--    visiveis = [linha for linha in linhas if vazios or linha['posto'].pessoas_na_empresa]
-+    visiveis = [linha for linha in linhas if vazios or linha['posto'].pessoas]
-     leitor = {'nome': lambda linha: linha['posto'].nome}
-     por_nome = filtro.aplicar(visiveis, {k: v for k, v in entradas.items() if k != 'praca'}, leitor)
-     contagens = Counter(linha['praca'].pk for linha in por_nome)
-```
-
-**N7 — Retira `select_for_update` dos postos.** R3 exige `FOR NO KEY UPDATE`, e R2 exige que a atribuição espere a transação que segura o posto. `app/colaboradores/tests/test_porta_posto_supervisor.py:77`, `app/colaboradores/tests/test_porta_posto_supervisor.py:287`.
-
-```diff
-diff --git a/app/colaboradores/services/estrutura.py b/app/colaboradores/services/estrutura.py
---- a/app/colaboradores/services/estrutura.py
-+++ b/app/colaboradores/services/estrutura.py
-@@ -203,7 +203,7 @@
-         if not ids:
-             raise SupervisaoRecusada('Escolha pelo menos um posto.')
-         # Serializa os atos sobre o posto e permite que outras linhas o referenciem por FK.
--        postos = list(Posto.objects.select_for_update(no_key=True).filter(pk__in=ids)
-+        postos = list(Posto.objects.filter(pk__in=ids)
-                       .only('ativo', 'praca_id').order_by('pk'))
-         if so_sem_supervisor and (not praca_id or any(posto.praca_id != praca_id for posto in postos)):
-             raise SupervisaoRecusada('Um posto mudou de praça. Confira os postos novamente.')
-```
-
-**N8 — Ignora mudanças posteriores ao ato.** O teste de Desfazer antigo exige recusa integral mesmo quando o dono voltou ao valor anterior após outros atos. `app/colaboradores/tests/test_porta_posto_supervisor.py:191`.
-
-```diff
-diff --git a/app/colaboradores/services/estrutura.py b/app/colaboradores/services/estrutura.py
---- a/app/colaboradores/services/estrutura.py
-+++ b/app/colaboradores/services/estrutura.py
-@@ -214,7 +214,7 @@
-         postos_ids = [posto.pk for posto in postos]
-         donos = {pk: dono.pk for pk, dono in donos_dos_postos(postos_ids).items()}
-         if eventos:
--            destinos = _destinos_do_desfazer(eventos, donos)
-+            destinos = _destinos_do_desfazer(eventos)
-         elif acao == _POR_SUPERVISAO:
-             if not Colaborador.objects.filter(pk=supervisor_id, situacao='ativo').exists():
-                 raise SupervisaoRecusada('O colaborador precisa estar ativo para receber postos.')
-@@ -237,17 +237,9 @@
-     return ato
- 
- 
--def _destinos_do_desfazer(eventos, donos):
--    from django.db.models import Max
--
-+def _destinos_do_desfazer(eventos):
-     from colaboradores.services.desligamento import esta_desligado
--    from core.models import LogAuditoria
--
--    ultimos = dict(LogAuditoria.objects.filter(modelo='PostoSupervisor', objeto_id__in=eventos).order_by()
--                   .values('objeto_id').annotate(ultimo=Max('pk')).values_list('objeto_id', 'ultimo'))
--    if any(ultimos.get(pk) != evento.pk or donos.get(pk) != evento.valor_depois['supervisor']
--           for pk, evento in eventos.items()):
--        raise SupervisaoRecusada(_CONFLITO_DESFAZER)
-+
-     destinos = {pk: evento.valor_antes['supervisor'] for pk, evento in eventos.items()}
-     if esta_desligado(lote=set(destinos.values()) - {None}):
-         raise SupervisaoRecusada('O supervisor de antes não está mais na empresa; nada foi desfeito.')
-```
-
-_6980 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6981 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
