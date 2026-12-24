@@ -1,7 +1,52 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **24/12/2026 00:00** · publicado em **24/12/2026 00:01** (UTC-3)
+> Ultima resposta processada: **24/12/2026 00:02** · publicado em **24/12/2026 00:02** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 24/12 00:02 · sessao 3c3ca9ff0eef · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
+
+RESUMO: bloqueia 4 | fila 4 | proximo: conferir a autoridade completa na trava e ler o registro vivo no selo do mapa | onde: bin/tests/test_juiz_novo_tem_corte.sh:47
+
+## 1. Os seis itens de x_7
+
+| Item | Veredito na cópia |
+|---|---|
+| Bloqueio 1 — passivo confundido com juiz novo | **Curado.** O selo usa `referencias_juizes()`, que recolhe os valores de `JUIZES`. `PeriodoAquisitivo.pode_agendar` e `_filtrar_universal` ficam fora dessa leitura. `bin/tests/test_juiz_novo_tem_corte.sh:31-40`, `app/core/mapa/contrato.py:158-179`, `app/core/juizes.py:2018-2024`. |
+| Bloqueio 2 — família ou pergunta sobrescrita | **Curado no mapa de contratos.** Uma família primeiro apontada para `eh_feriado` e depois para `destino_volta` deixa só `destino_volta`. O teste de pergunta duplicada também exige o último valor. O selo do mapa publicado ainda perde escritas canônicas, conforme B1. `app/core/mapa/contrato.py:163-179`, `app/core/tests/test_selo_mapa_contrato.py:116-130`. |
+| Bloqueio 3 — `globals()` altera o registro em silêncio | **Curado no mapa de contratos.** A troca por `globals()['JUIZES']` é refletida no valor final. A admissão por `mao_unica` recusa essa forma, conforme F3. `app/core/mapa/contrato.py:163-179`, `app/core/tests/test_selo_mapa_contrato.py:131-137`, `bin/mao_unica.py:55-57,93-97`. |
+| Fila 1 — compatibilidade sem execução demonstrada | **FILA F1 na certificação.** Rodei isoladamente o corpo do teste de paridade na cópia completa e a igualdade passou. O cenário sem `bin/mao_unica.py` ainda pula o teste. A identidade do `skip` de x_2 é [nao verificado]. `app/core/tests/test_piramide_dos_juizes.py:147-154`, `bin/suite.sh:893-895`, `x_2_placar.txt:1`. |
+| Fila 2 — mutante `desempacota` | **Curada a lacuna apontada.** `JUIZES = {**{}}` agora é rejeitado pelo resultado vazio. Uma expansão que produz uma família válida é aceita e testada. `app/core/mapa/contrato.py:163-178`, `app/core/tests/test_selo_mapa_contrato.py:152-162,197-201`. |
+| Fila 3 — diagnóstico perdido no placar | **FILA F2 continua.** Com `JUIZES = {}`, a leitura lança `ValueError`. O placar descarta o stderr e imprime `mapa_sem_contrato= (de  juizes/portas declarados...)`. `app/core/mapa/contrato.py:177-178`, `bin/placar_code.sh:271-272`. |
+
+## 2. Leitores do registro
+
+Na cópia, `_registro` devolveu o mesmo dicionário que o import de `JUIZES`, com **104 perguntas e 91 autoridades distintas**. `referencias_juizes()` devolveu essas 91 referências. O mapa de contratos contou **43 arquivos de juiz, 40 de porta e 76 na união**, sem `holerite/views.py`. O gerador do mapa de juízes e a API leem o registro importado. `bin/mao_unica.py:84-142`, `app/core/mapa/contrato.py:158-199`, `bin/gerar_mapa_juizes.py:15-19,40-42`, `app/api/views_mensageria.py:1462-1475`.
+
+- **BLOQUEIA B1 — O selo do mapa publicado perde inscrições vivas.** Seu leitor AST coleta **79 das 91 referências** porque ignora as atribuições `JUIZES['família'] = {...}`. Retirei `core/respostas.py::destino_volta` do texto do mapa em memória. O leitor ficou verde. Como controle, retirar `ponto/turnos.py::turnos_do_colab` produziu `JUIZ_SEM_LINHA`. Os leitores de turno também divergem numa sobrescrita canônica de `JUIZES['turno/marcos']`: continuam lendo o literal inicial. `app/core/juizes.py:217,755-769`, `app/docs/MAPA-JUIZES.md:167`, `bin/tests/test_mapa_juizes.sh:21-53`, `app/core/medida_turno_do_par.py:246-258`, `bin/esmeril_turno_censo.py:200-224`.
+- **FILA F3 — As gramáticas aceitas divergem.** `.update()`, atribuição de pergunta, `|=` e `**` são aceitos e testados pelo mapa. `_registro` devolve `None` e a admissão cai em mão única com diagnóstico. No sentido inverso, uma referência Python válida como `x.py::é_feriado` passa pela gramática de `_registro`, mas levanta `ValueError` no mapa pela inicial ASCII obrigatória. Ocorrência dessas divergências no registro atual [nao verificado]. `app/core/tests/test_selo_mapa_contrato.py:139-178`, `bin/mao_unica.py:53-90,216-221,263-265`, `app/core/mapa/contrato.py:171-175`.
+
+## 3. Trava do juiz novo
+
+- **BLOQUEIA B2 — Um homônimo reaproveita corte alheio.** Acrescentei em memória a inscrição `core/respostas.py::DisputaSupervisao.pode_fechar`. A verificação aceitou a frase que já autoriza `chamados/models.py::DisputaSupervisao.pode_fechar`. O primeiro `grep` usa apenas `Classe.metodo` e ignora o arquivo. Por ser busca de trecho, também aceitaria `corte Ronald: juiz Nome nasce` dentro de `corte Ronald: juiz Nome nasceria`. `bin/tests/test_juiz_novo_tem_corte.sh:47-68`, `app/core/juizes.py:302`, `app/docs/CORTES.md:550`.
+- **BLOQUEIA B3 — Uma inscrição simultânea na base dispensa o corte.** Com `ponto/juiz_batida.py::juiz_novo_xyz` acrescentado só ao registro em memória, a verificação deu `rc=1`. Acrescentado também à base em memória, deu `rc=0`. A trava compara os dois arquivos atuais e deixa passar o crescimento da base quando a entrada também está no registro. `bin/tests/test_juiz_novo_tem_corte.sh:13-19,51-82`.
+- **BLOQUEIA B4 — Um corte simples válido pode ficar vermelho.** `MotorBase.calcular_periodo` passa hoje com a frase simples `calcular_periodo nasce`. Se o método existente `MotorComercial.calcular_periodo` ganhar uma inscrição e seu próprio corte qualificado, o selo reprova o **primeiro** método. A contagem do nome simples sobe para dois e o corte anterior deixa de valer. Reproduzi a decisão com o registro e o segundo corte em memória. `app/core/juizes.py:1224-1226`, `app/ponto/motor_calculo_v2.py:3622-3638`, `app/docs/CORTES.md:530`, `bin/tests/test_juiz_novo_tem_corte.sh:58-68`.
+
+**Base ausente** dá `rc=1` sem criar a base. **Saída deliberada** dá `rc=1` se a linha antiga ficar na base. Tirar essa linha junto com a inscrição satisfaz a regra de saída. **Nome simples de método** passa quando identifica uma única autoridade no registro inteiro. `bin/tests/test_juiz_novo_tem_corte.sh:13-16,42-45,61-82,109-115`.
+
+A **régua** chama o selo pelo laço de `bin/tests/test_*.sh` e encerra com `rc=1` antes da suíte se ele falhar. A **bateria de host** chama pelo mesmo padrão, retorna `1` para selo vermelho e `71` quando confirma timeout. Na volta inteira, o vermelho do host impede a chamada da suíte e vira `VOLTA_VERMELHA`. `bin/regua.sh:134-145`, `bin/suite_impacto_host.sh:16-26,53-67,450-457`, `bin/volta_intermediaria.sh:16-28,76-93`.
+
+## 4. As duas entradas históricas
+
+- **`CICLOS_FERIADO_SIMPLES`.** O registro inscreve a constante e seu próprio comentário data essa inscrição na fatia de **14/09**. O motor contém a definição. É anterior à trava de **24/09** pela documentação do próprio código. `app/core/juizes.py:64-66,321-324`, `app/ponto/motor_calculo_v2.py:4068-4075`, `bin/tests/test_juiz_novo_tem_corte.sh:2,17-19`, `bin/tests/juizes_antes_da_trava.txt:39`.
+- **`MotorBase.aplicar_tolerancia`.** A inscrição está no bloco de turno cuja primeira fatia é datada de **13/09**. O comentário do consumidor e o teste datado de **14/09** já nomeiam o método como autoridade, antes de **24/09**. O commit exato da primeira inscrição de cada uma é [nao verificado] na cópia sem histórico Git. `app/core/juizes.py:215-227`, `app/ponto/motor_calculo_v2.py:2339,2486-2490`, `app/ponto/tests/test_12x36_atraso_pela_autoridade.py:1,50-55`, `bin/tests/test_juiz_novo_tem_corte.sh:2`, `bin/tests/juizes_antes_da_trava.txt:40`.
+
+## 5. K1 a K7
+
+- **K1.** A falha registrada bate com a guarda de referência inválida. O teste exige `ValueError` com família e pergunta para entradas como `nova.py::`. Qual entrada e qual alteração mataram K1 [nao verificado]. `x_2_placar.txt:12`, `app/core/tests/test_selo_mapa_contrato.py:180-184`, `app/core/mapa/contrato.py:171-175`.
+- **K2.** As três falhas batem com as três formas de registro vazio, `{}`, `{'f': {}}` e `{**{}}`, todas sujeitas à mesma guarda. O patch e o traceback do mutante são [nao verificado]. `x_2_placar.txt:13`, `app/core/tests/test_selo_mapa_contrato.py:197-201`, `app/core/mapa/contrato.py:176-178`.
+- **FILA F4 — K3, K4, K5, K6 e K7.** Para cada um, x_2 informa `rc=1` e base intacta. O motivo individual é [nao verificado]. Por exemplo, o mesmo `rc=1` pode vir da guarda de base ausente antes de qualquer comparação, ou da detecção de juiz sem corte. O placar não traz a alteração nem a mensagem de cada execução para distinguir esses caminhos. `x_2_placar.txt:14`, `bin/tests/test_juiz_novo_tem_corte.sh:42-45,68,87-115`.
+
+Usei somente leitura. Os contraexemplos foram verificados em memória. A volta de três partes, o Ruff e os 144 selos verdes são os resultados fornecidos em x_3. Banco, logs de produção e repetição integral da volta [nao verificado]. `x_3_volta.txt:1-11`.
 
 ## 24/12 00:00 · sessao 534d597b39b9 · CUSTO-DE-COORDENACAO-TURNOS-1012-0235 · verificador · origem=Code
 
@@ -1302,41 +1347,4 @@ O impedimento é o gabarito obrigatório do pedido. A L-110 estabelece que “o 
 - Os números de produção e os 21.571 testes verdes constam do anexo x_2_pergunta.txt:1. Verificação independente [nao verificado]. [nao verificado]
 - Admissão operacional de um construtor neste instante [nao verificado].
 
-## 23/12 21:36 · sessao 446a03984a48 · O196 · verificador · origem=Code
-
-RESUMO: verde | proximo: devolver aval conferido à sessão | onde: app/ponto/management/commands/recalcular_fechamento.py:141
-
-**1. Escopo do aval — conforme.**
-
-Ronald autorizou expressamente «uma volta a mais: opcao (a), so a empresa e o sufixo unico no nome do arquivo; se cair, encerra» (x_1_aval.txt:1).
-
-O pedido respeita esse limite. Restringe os arquivos ao comando e seu teste e proíbe alterar serviço de relavratura, motor, `dia_pago.py` e `bin/` (x_3_brief.md:8,11-13,37). Não autoriza alteração de folha, conteúdo da foto ou produção. [nao verificado]
-
-**2. Decisões N-1 a N-3 — conformes.**
-
-- **N-1:** a colisão é demonstrável pelo código: `'recalculo_%02d-%d_%s.json'` seguido de `open(nome, 'w', encoding='utf-8')`. Empresa e sufixo resolvem a colisão descrita no aval (recalcular_fechamento.py:141-143; x_3_brief.md:11).
-- **N-2:** preserva o JSON, a saída e o tratamento de erro. O recálculo já ocorre antes da composição do nome (recalcular_fechamento.py:130-150; x_3_brief.md:12).
-- **N-3:** «ninguem os renomeia». Preserva os arquivos anteriores (x_3_brief.md:13).
-
-**3. Teto e saída — escritos.**
-
-«APETITE: 1 volta extra, a ultima» e «Se cair, a obra encerra» (x_3_brief.md:3). Correspondem literalmente à resposta de Ronald (x_1_aval.txt:1).
-
-**4. Lei viva — nenhum impedimento identificado para construir em cópia.**
-
-- CLAUDE.md:31-34 — «ESCOPO DO AVAL E' LITERAL» e «CONSTRUIR EM COPIA DO HEAD».
-- CLAUDE.md:277-280 — exige teto escrito. A volta adicional tem autorização expressa (x_1_aval.txt:1).
-- app/docs/CORTES.md:1113 — «O Codex fica com tudo o que alimenta portao: construir; conferir aval».
-- app/docs/LEIS.md:160 — a L-113 preserva «a versao anterior do TXT guardada intacta». A foto JSON do comando é outro artefato (recalcular_fechamento.py:141-146).
-- .claude/skills/dinheiro-e-exportacao/SKILL.md:46-48 — a exigência de nome canônico e arquivo único vigente refere-se ao TXT de exportação.
-- .claude/skills/raias-e-pouso/SKILL.md:36 — «CONSTRUIR EM COPIA (LEI-AKITA 10)».
-
-**Fila, sem bloqueio**
-
-- A cópia recebida tem o escritor nas linhas 140-150 e o teste O208 termina na linha 96. As referências à versão da volta 2 divergem da cópia disponível (x_3_brief.md:24,30). Identidade da BASE `9d6f897…` e seus leitores/dublês adicionais [nao verificado].
-- A descrição da colisão está em x_2_pergunta.txt:1. O pedido atribui-a a x_1 (x_3_brief.md:6).
-- Os 52 testes, os 10 mutantes anteriores e a ocorrência efetiva em produção constam do relato fornecido, sem comprovação independente [nao verificado]. [nao verificado]
-
-**Veredito:** o pedido cabe no aval literal. Nenhum vermelho demonstrado (x_1_aval.txt:1; x_3_brief.md:3,11-13).
-
-_6920 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6921 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
