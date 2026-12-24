@@ -672,6 +672,7 @@ Estavam no indice como vigentes e alguma clausula nao tem efeito. Gerada do ESTA
 - `O196-LIBERA-POUSO-2312-2325` (resposta de 23/12, obra O196: libera a largada do pouso_1, que so faz o merge com a suite, a bateria de selos e o ensaio do dia verdes; prova vermelha encerra a obra; sem lei nova)
 - `LEITURA-VOLTA-AO-CODEX-2312-2335` (corte de 23/12, conduta com prazo ate 30/12 18:00: leitura de laudo e log, ENTRADA-DE-OBRA, LACO, lei pela lei viva e pre-leitura de diff voltam ao Codex; agente opus novo so para a leitura final e para o que so o opus constroi; Codex no limite espera, sem sonnet; tira o item (2) do `CODEX-SO-CONSTROI-V2-2212-0800` e encerra o `QUEIMA-OPUS-2212-0140`; sem lei nova)
 - `ESCALADA-OPUS-SUSPENSA-2412-0009` (resposta de 24/12, conduta com prazo ate 30/12 18:00: suspende a escalada ao opus depois de 3 voltas, da skill `cura-e-selos` item 5 (d); a obra vai ao LACO no Codex; a leitura do opus antes de abrir a causa A, do `DIA-POR-CAUSA-V3-2212-1300`, continua valendo; sem lei nova)
+- `O121-LINHA-DO-RUFF-2412-0010` (aval de 24/12, obra O121: reabre so para a linha do ruff no teste novo da lentidao do calendario; vermelho de calculo ou bloqueio encerra de vez; sem lei nova)
 
 ## CORTES que viraram lei
 

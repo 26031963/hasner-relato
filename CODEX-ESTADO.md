@@ -1,7 +1,67 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **24/12/2026 00:10** · publicado em **24/12/2026 00:10** (UTC-3)
+> Ultima resposta processada: **24/12/2026 00:13** · publicado em **24/12/2026 00:13** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 24/12 00:13 · sessao e23903c049d2 · O121 · verificador · origem=Code
+
+RESUMO: verde | proximo: acrescentar o comentário B023 só na linha 162 do guardado e rodar a volta | onde: app/ponto/tests/test_resolver_f1a_grade.py:162
+
+1. **Reabertura.** O “se cair, encerra e nao reabre” era a ordem anterior da O121. O novo aval do Ronald substitui esse trecho e autoriza uma única linha sobre `refs/guardado/o121-janela`. O escopo literal continua valendo, conforme a LEI-AKITA 9 e a L-004. A leitura não encontrou conflito com lei viva. `anexo:x_1_aval.txt:1` · `anexo:x_2_fatos.txt:60` · `CLAUDE.md:31–34` · `app/docs/LEIS.md:62`
+
+2. **Cabe em uma linha.** `observar` captura `respostas`, criada em cada iteração. `contexto_calendario` importa e chama `fatos_do_periodo` de forma síncrona enquanto o `patch.object` está ativo. Ao sair do `with`, o patch é desfeito e o teste confere `respostas == [False]` antes de avançar o laço. O risco de *late binding* apontado pelo B023 não se concretiza nesse caminho. Acrescentar `# noqa: B023 -- observar é consumida na mesma iteração` na linha 162 segue o precedente da casa e atende à LEI-AKITA 1 e ao “curar na origem, nao no toml”. `anexo:x_2_fatos.txt:15–26` · `app/colaboradores/services/calendario.py:735–744` · `app/ponto/motor_calculo_v2.py:3469–3478` · `app/core/tests/test_contract_esmeril.py:22–24` · `app/docs/LEIS.md:59`
+
+3. **Rito.** O teste em `ponto/` é mão única. A ordem está certa, com estes passos obrigatórios dentro dela: censo e prova de RED/mutantes, verificador Codex da volta com triagem da sessão, inteira verde da árvore candidata, Opus final independente e pouso da árvore certificada sob o B3, com `OBRA: O121`, linha `LEI-AKITA` no commit e merge seguido de deploy. O anexo registra o RED de `test_ruff_zero` e o recorte com `controle=OK vivos=0`. Censo, cobertura dos mutantes, verde após a mudança e portões de pouso estão **[nao verificado]**. O trecho da linha 162 vem do anexo, pois essa linha na cópia contém outro código. `CLAUDE.md:62–68` · `CLAUDE.md:162–178` · `app/docs/CORTES.md:1113–1118` · `.claude/skills/cura-e-selos/SKILL.md:38–54` · `.claude/skills/paradas-e-avais/SKILL.md:20–23` · `.claude/skills/raias-e-pouso/SKILL.md:41–48` · `anexo:x_2_fatos.txt:1–7` · `app/ponto/tests/test_resolver_f1a_grade.py:162`
+
+4. **Saída.** Vermelho de cálculo, bloqueio confirmado pela sessão ou reprovação do Opus final encerram a O121 sem outra volta. Se o Ruff continuar vermelho, a exigência de suíte verde impede o pouso, e o aval limita a cura à mesma linha. **Fila:** a frase não explicita espera de vaga (`rc 75`) nem falha de infraestrutura (`rc 71`). Esses casos seguem o rito da pista, com o pouso pendente até haver resultado válido. A fila independente segue. `anexo:x_1_aval.txt:1` · `CLAUDE.md:166–178` · `app/docs/CORTES.md:1240–1243` · `.claude/skills/suite-e-pistas/SKILL.md:15–24`
+
+## 24/12 00:12 · sessao 6f4399a2d741 · FOLGA-TRABALHADA-RESOLVE · verificador · origem=Code
+
+RESUMO: bloqueia 5 | fila 3 | proximo: encerrar a volta e levar os bloqueios ao DP; suíte inteira e sombra de certificação pendentes | onde: app/ponto/services/veredito_celula.py:844
+
+## Bloqueios
+
+1. **Folga efetiva pode ser gravada como trabalho normal na folha. FT-1, FT-8, pergunta 10.** No cenário R6, uma `FolgaDia` válida prevalece sobre a célula editada `trabalha=True`. A grade oferece a ação e o POST aceita, ordena as batidas e lavra `trabalhou`. A lavratura conserva `trabalha=True`. O fechamento entrega essa célula ao motor, que lê `trabalha` e põe o período em `resultado.periodos`, fora de `periodos_ft`. Mesmo com escala certa, a hora cai em `horas_trabalhadas` no mensal e no `DiaPago`, sem a rubrica de 100% que a mesma folga receberia com a célula alinhada. **Cura mínima:** fazer a apuração financeira desse ato consumir a natureza efetiva já julgada e exigir, no R6, a rubrica gravada nas duas portas. Se o recorte impedir essa alimentação, recusar integralmente a divergência até a cura. `app/ponto/tests/test_folga_trabalhada_resolve.py:200-212`, `app/escala/utils.py:1228-1253`, `app/ponto/portas/celula.py:1753-1788`, `app/ponto/services/fechamento.py:1003-1007,1241-1268,1470-1474`, `app/escala/models.py:1232-1241`, `app/ponto/motor_calculo_v2.py:2864-2913`, `app/ponto/services/dia_pago.py:185-198,236-242`.
+
+2. **O ato regrava turno materializado de competência protegida. FT-5, FT-7, FT-12.** Com corte 21, use um par já em ordem numa folga de 21/12, ainda sem decisão, e um turno fechado em 20/12, na 12/2026 trancada. As batidas e o dia julgados pertencem à 01/2027 aberta. O ensaio conserva a geometria do vizinho e o POST passa. Mesmo sem flip, o serviço chama `recompute_turnos` de 20 a 22/12. A porta faz `DELETE` do recorte e `bulk_create`, trocando a linha materializada de 20/12. Com flip, o recorte explícito chega a ±2 dias, além do recorte do sinal da batida. **Cura mínima:** usar os vizinhos como leitura e limitar a materialização do ato ao dia autorizado, inclusive no sinal e no escritor de flip. `app/ponto/janelas.py:35-44`, `app/ponto/services/veredito_celula.py:550-559,583-605,696-710,782-799`, `app/ponto/services/flip_batida.py:95-104`, `app/ponto/signals.py:18-47,140-145`, `app/ponto/nucleo.py:40-87`, `app/ponto/models.py:1244-1261`.
+
+3. **O flip dispara reconciliação de todo o vínculo. FT-12.** Abra uma folga que exige flip para alguém com um chamado vivo de adesão de outro período que já tem batida apurável. O POST chega a `anotar`, cujo `save` dispara o reconciliador sem recorte por dia. O sinal também chama `fechar_adesao_com_batida`, que pode fechar aquele chamado e gravar uma ocorrência. `calado()` impede a reentrada do cartório, mas o reconciliador e o fechamento de adesão continuam rodando. **Cura mínima:** suprimir esses consumidores amplos durante os flips agrupados e deixar o fechamento explícito cuidar do dia julgado. O próprio fechamento explícito também passa por `transicionar_com_pauta`, cujo coletor pode gravar Pauta por recusa S143 de pergunta ancorada de outra competência. A ausência de Pauta no caminho de sucesso dessa ação precisa de prova específica. `app/ponto/services/veredito_celula.py:254-260,735-747,825-832`, `app/ponto/registro_batida.py:393-403`, `app/ponto/signals.py:98-112,245-275`, `app/ponto/services/cartorio.py:122-132`, `app/chamados/reconciliador.py:1848-1907`, `app/colaboradores/services/pos_vinculo.py:17-50`, `app/chamados/models.py:381-400`, `app/chamados/services/disputa_emissao.py:2310-2323`, `app/chamados/services/fecho_runtime.py:114-169`.
+
+4. **A oferta avulsa e a consulta plural divergem do ato. FT-2, FT-7, FT-11.** No cenário R8, com `S 23:00`, `S 23:00:30` e uma `S 06:00` atribuída ao dia seguinte, a grade vê duas marcas no alvo e mostra o botão. O clique recusa porque a ordenação absorveria a marca vizinha. A recusa é útil, mas só aparece depois do clique. Na plural, uma folga corrente com três marcas ou paga fora do sistema pode publicar `resolver_dia=True` como rota de admin, embora a grade mostre apenas impedimento e o POST recuse. **Cura mínima:** fazer a oferta acionável consultar o mesmo preparo completo sobre dados de leitura, publicar o impedimento onde hoje se anuncia a ação e repetir o ensaio sob trava no POST. `app/ponto/tests/test_folga_trabalhada_resolve.py:164-173,258-284,420-435`, `app/colaboradores/services/calendario.py:202-214,286-320,1032-1044`, `app/ponto/services/veredito_celula.py:557-605`, `app/templates/ponto/partials/_veredito_dia.html:59-65`, `app/chamados/services/tarefa_do_dia.py:773-789,867-875`.
+
+5. **O veto exclusivo da folga esconde ações antigas. FT-11, FT-12.** Use o segundo cenário do R16, com folga, batidas, pergunta aberta e status irregular, e marque a competência como paga fora entre duas visitas. A BASE oferecia as opções antigas nesse dia. Na versão final, `resolver_outras_opcoes` segue verdadeiro, mas o veto K10 preenche `resolver_f1a_impedimento` e retira o formulário inteiro. A porta antiga de horário continua com suas próprias guardas, sem K10. **Cura mínima:** aplicar o veto da ação nova só ao botão novo e conservar as opções antigas sob as guardas que já usavam. `app/colaboradores/services/calendario.py:199-215,1034-1040`, `app/colaboradores/services/calendario.py:195-229` na BASE, `app/templates/colaboradores/partials/_calendario_grade.html:151-163`, `app/ponto/services/veredito_celula.py:273-285`, `app/ponto/tests/test_folga_trabalhada_resolve.py:441-475`.
+
+## Respostas às perguntas
+
+**1. Ramo antigo.** No POST sem a ação nova, a view mantém o despacho F1A, a interpretação de `data` e `datas`, `ato_humano` para `trabalhou` de um dia, a trilha das recusas e a reconciliação pós-veredito. No serviço, os novos guardas e a trava ampla ficam fora desse ramo. `trabalhou` continua em `simular_trabalhou`, com o mesmo flip, motivo e trilha. `faltou` e `justificado` continuam em `criar_ausencia`, com o mesmo aviso de abono. O cartório e o mensal síncrono continuam condicionados à entrega, e o log final antigo segue em `registrar_log`. Os novos `except` preservam a propagação anterior para as exceções que o ramo antigo já deixava subir. Isso preserva as portas antigas de escrita. A apresentação das opções muda no caso do bloqueio 5. `app/ponto/views.py:3580-3690`, `app/ponto/services/veredito_celula.py:622-674,704-750,782-902`, `app/ponto/registro_batida.py:327-340,389-406`.
+
+**2. Atomicidade do dinheiro.** `flip_tipo` relê a marca e chama `anotar`. Com `mensal_no_ato`, o `save` e a trilha estrita entram na transação, e o agendamento normal sai. Retorno falso, `RuntimeError` ou `ValueError` no flip desfazem os flips anteriores. A recusa ao fechar o fio, o retorno ausente ou barrado de `julgar_celula` e a recusa do fechamento síncrono também desfazem o ato. Outras exceções que sobem do bloco desfazem a transação antes de qualquer sucesso da view. Se um mensal gravar e a próxima competência ou a trilha final falhar, o mesmo `atomic` desfaz ambos. `app/ponto/services/flip_batida.py:19-39,58-105`, `app/ponto/registro_batida.py:343-406`, `app/core/observ.py:94-140`, `app/ponto/services/veredito_celula.py:637-638,735-750,825-890`, `app/ponto/services/fechamento.py:2354-2376`.
+
+Há saídas silenciosas distintas de exceção. O rabo retorna quando o colaborador está fora do universo da competência, mesmo com zero mensais lavrados. A recusa `sem_dia_da_jornada` do `DiaPago` motor também pode preservar o mensal e contar como processado. Um alvo elegível do POST que alcance uma dessas saídas ficou **[nao verificado]**. Falta provar esse encaixe pela porta real. `app/ponto/services/fechamento.py:1507-1514,1572-1587,2354-2369`.
+
+**3. Competências protegidas.** Se a proteção já está gravada quando o POST a consulta, K10 barra TXT vigente e pagamento externo, C20 em modo acervo barra tranca, K9 barra holerite pessoal publicado e F6 barra mensal aprovado ou exportado. O ato confere a competência do dia julgado, a civil de cada marca e as do vizinho cujo pareamento mudaria. Se a marca de paga entrar entre oferta e clique, ela vence pela mesma trava de Empresa e o POST relê K10 antes de gravar. Se o Resolver tomar a trava primeiro, a marca aguarda o commit. A escrita de projeção no vizinho protegido está no bloqueio 2. Aprovação, tranca e publicação que ocorram depois da última leitura ainda têm a janela de concorrência do saldo O121 delimitado no brief. `app/ponto/services/veredito_celula.py:498-517,557-559,583-599,637-655,782-790,857-879`, `app/folha/services/competencia_paga.py:23-63,93-113`, `app/folha/export.py:601-619,711-742`, `app/chamados/juizes.py:1092-1107`, `app/ponto/janelas.py:87-113`, `app/ponto/services/fechamento.py:1646-1688,1784-1814,1421-1435`, `app/holerite/management/commands/processar_lote_holerite.py:125-132`.
+
+**4. `mensal_no_ato`.** O único chamador encontrado que ativa a chave é o ato novo, com o repasse `flip_tipo → anotar`. A API aceita uso fora dele. `gerar_celulas_periodo` valida apenas um colaborador e um dia. `anotar` aceita a chave sem exigir contexto. `flip_tipo` exige `ato_humano=True` e um conjunto de dias diferente de `None`, inclusive vazio. Esses três caminhos podem suprimir o agendamento sem que a função garanta a relavra. Fila de encapsulamento, sem outro chamador de produção encontrado. `app/ponto/portas/celula.py:1465-1472,1545-1548`, `app/ponto/registro_batida.py:343-358,393-405`, `app/ponto/services/flip_batida.py:10-22,84-104`, `app/ponto/services/veredito_celula.py:686-689,733-742,871-874`.
+
+**5. Oferta e POST.** O R8 dá um contraexemplo estável com botão exibido e recusa útil após o clique. A consulta plural fornece o contraexemplo sem explicação ao leitor: retorna a oferta para uma folga corrente ímpar ou protegida, sem carregar o motivo que a grade e o POST conhecem. Um caso estável da própria grade com botão exibido e POST sem texto útil ficou **[nao verificado]**. `app/ponto/tests/test_folga_trabalhada_resolve.py:258-284`, `app/colaboradores/services/calendario.py:202-214,286-320`, `app/ponto/services/veredito_celula.py:557-599`.
+
+**6. Custo e efeito nos demais.** `fatos_do_periodo` soma normalmente **6 SELECTs por pessoa com pelo menos um dia corrente com batida**: ausências, folgas lançadas, células, vínculos, foto de folgas e feriados. São 5 sem vínculo para carregar a foto, e pode haver uma consulta adicional para geradoras faltantes e consultas pontuais de feriado conforme o ciclo e o dia. Pagam também pessoas cujos dias acabam classificados como trabalho. Chamam essa carga o vigia do fio, o furo sem canal, a lista de retidos da folha e a leitura de cadastro. Sem falha na carga, o predicado antigo para trabalho continua igual. Se uma pessoa levantar exceção na montagem do mapa compartilhado, a plural devolve `None` para as datas pendentes do chamador, inclusive quando o erro veio de outra pessoa. O total em execução ficou **[nao verificado]**. `app/ponto/precedencia.py:348-399,428-445`, `app/escala/alimentacao.py:54-103,146-162`, `app/core/feriados.py:97-100,135-168`, `app/escala/models.py:1523-1552`, `app/colaboradores/services/calendario.py:286-320,343-352`, `app/chamados/services/vigia_fio.py:389-391,640-645`, `app/chamados/services/furo_sem_canal.py:93-98`, `app/folha/fora_da_folha.py:61-77,242`, `app/escala/services/cadastro_realidade.py:552-557`.
+
+**6b. `dia_das_batidas` no lote.** São **zero SELECTs por pessoa após a primeira chamada**. A carga sem corte julga o lote inteiro uma vez: um SELECT de batidas apuráveis e, se houver contexto e a carga estiver fria, um de células. Os vínculos já vêm em `_vinculos`. Essa carga pode repetir as leituras já feitas no corte `ate=agora`, pois o mapa sem corte tem cache separado. Cada chamada copia o mapa de PKs e a plural percorre todos os pares de `ofertas` para cada pessoa. Esse custo de CPU existe mesmo quando o mapa já está em memória. `app/ponto/turnos.py:3154-3233,3333-3349,3367-3382,3406-3409`, `app/ponto/status_dia.py:281-284`, `app/colaboradores/services/calendario.py:284-295`.
+
+**7. Botão Pauta DP.** Pelo predicado da BASE, nenhum dia perde especificamente esse botão. Se já oferecia o Resolver, ou continua pelo ramo sem folga, ou guarda a oferta antiga em `resolver_outras_opcoes` antes de ligar a ação nova. Isso mantém o DP mesmo com impedimento financeiro. O checkbox sai em toda folga marcada pela ação nova, inclusive quando havia opções antigas, como o R16 exige. `app/templates/colaboradores/partials/_calendario_grade.html:154-161` na BASE, `app/colaboradores/services/calendario.py:1032-1040`, `app/templates/colaboradores/partials/_calendario_grade.html:151-163`, `app/ponto/tests/test_folga_trabalhada_resolve.py:453-475`.
+
+**7b. Os nove itens.** A guarda de relógio, a forma da trava, `erro_lavrada`, as duas entradas de `CLASSIFICAR`, o dublê, a releitura no R11, a data do R9, o caso de falta lançada e o DP estão no retorno. A ordem de classes é Empresa → Colaborador → Batida. O conjunto de linhas é maior: a primeira construção travava as apuráveis em ordem de instante e PK, e o retorno trava todo o histórico cru, inclusive retratadas, por PK. O flip avulso trava uma marca e o par relâmpago trava as PKs selecionadas, em ordem de PK. A ampliação do conjunto de linhas faz parte do diff além da simples troca de forma da trava. `app/ponto/portas/celula.py:1468-1471`, `app/ponto/services/veredito_celula.py:637-649,674-680,857-862`, `app/core/tests/test_medida_turno_do_par.py:320,431`, `app/chamados/tests/test_e3_r3_c5_sem_banco.py:313`, `app/ponto/tests/test_folga_trabalhada_resolve.py:225-239,330-367,441-475,538-553`, `app/ponto/services/flip_batida.py:26-36`, `app/ponto/services/par_relampago_na_lista.py:183-193`, `x_5_decisao_da_volta.md:3-18`, `x_7_retorno.md:7-17`.
+
+**8. Provas.** R1 verifica pelo POST PKs, horários, tipos, minutos, intervalo e trilha. R12 fotografa os registros antes e depois da recusa. R10 usa duas sessões e prova a ordem entre o pagamento externo e o resultado gravado. Falta o teste da rubrica no R6: ele termina no sucesso do POST, e o R10 soma `horas_trabalhadas + horas_folga_trabalhada`, de modo que uma troca de rubrica passa. Também faltam o vizinho protegido com par já ordenado, a comparação negativa entre plural e botão e a falha após uma primeira competência já ter sido gravada. No placar anexado, **nenhum M1–M14 morreu por erro**. Os dois `ERROR` estão no RED da BASE, no R6 de falta lançada e no R16 de DP. `app/ponto/tests/test_folga_trabalhada_resolve.py:78-145,206-239,241-284,370-402,420-475,565-615`, `x_3_placar.txt:5-20`.
+
+**9. Texto para o admin.** Nas recusas financeiras antecipadas, sim. K10 e C20 formatam mês, ano e motivo. K9 e F6 fornecem a competência e o impedimento. O ato acrescenta “O caso é do DP” e a view devolve o toast com `recusas=()`. O col502 exemplifica o texto de holerite publicado. Isso cobre a recusa, enquanto o caminho de sucesso que pode acionar o coletor S143 está no bloqueio 3. `app/ponto/services/veredito_celula.py:498-517,652-655`, `app/ponto/services/fechamento.py:2072-2106`, `app/ponto/janelas.py:106-113`, `app/ponto/views.py:3646-3649,3672-3679`, `app/core/respostas.py:160-167`, `x_8_casos_na_sombra.txt:27-35`.
+
+**10. Rubrica e casos da sombra.** Para uma célula `trabalha=False` como as de col444 e col899, o `trabalhou/admin` muda o status exibido para `ok`. O motor continua classificando pelo dia da jornada e leva o período a `periodos_ft`. A mesma partição usada por uma folga bem batida destina a hora a `horas_folga_trabalhada` com escala certa, a `horas_trabalhadas` sem escala certa ou à rubrica de feriado quando cabe dobra. Noturno e intrajornada têm apuração própria. Além disso, completar o terceiro dia que satisfaz A8 pode mudar o juízo de escala certa para toda a competência e, assim, a rubrica de outras folgas. A foto de atribuição e minutos vizinhos do ato não mede essa troca. O caso da célula editada está no bloqueio 1. `app/ponto/status_dia.py:113-158`, `app/ponto/motor_calculo_v2.py:2864-2913`, `app/ponto/calculador/regras.py:390-398,418-474`, `app/ponto/services/fechamento.py:1241-1268`, `app/ponto/services/dia_pago.py:228-268`, `app/escala/services/escala_certa.py:19-51`, `app/ponto/services/esmeril_espelho.py:81-91,119-130`, `app/ponto/services/veredito_celula.py:528-541`.
+
+A sonda relata **217 → 569** para col444, **122 → 542** para col899, e recusa integral de col502 por holerite de 10/2026. Nos dois sucessos, mudou só o tipo da última marca do dia entre as PKs exibidas, a segunda execução foi idempotente e a sonda desfez os atos. O zero em `horas_folga_trabalhada` na sombra deixa a rubrica efetiva em produção **[nao verificado]**. Falta a leitura da classificação de escala certa e das rubricas do dia no mesmo cenário. A recusa do oráculo de col444 é o saldo O327 indicado no anexo. O alcance fornecido lista 18 dias de 13 pessoas, com 8 mudanças nos minutos do próprio dia. O efeito mensal desse censo ficou **[nao verificado]**. `x_8_casos_na_sombra.txt:4-38`, `x_4_alcance.txt:3-20`, `app/docs/BACKLOG.md:1557,1877`, `app/ponto/services/fechamento.py:1556-1570`.
+
+**Fila 3.** Medição SQL e isolamento da falha na consulta plural. Vincular `mensal_no_ato` à transação que assume o mensal e verificar as saídas sem lavra. Completar as provas de rubrica, proteção do vizinho e falha após escrita financeira. O placar anexado registra controle verde e 14 mutantes mortos, e os três casos fornecidos são a sonda. A suíte inteira e a sombra de certificação seguem pendentes para esta entrega **[nao verificado]**. `app/colaboradores/services/calendario.py:286-352`, `app/ponto/services/fechamento.py:2354-2369`, `app/ponto/tests/test_folga_trabalhada_resolve.py:206-212,370-402,565-615`, `x_3_placar.txt:1-20`, `x_8_casos_na_sombra.txt:37-38`.
 
 ## 24/12 00:10 · sessao 4de5907b0b53 · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
 
@@ -2088,139 +2148,4 @@ As perguntas sem resposta ficam no parecer por determinação expressa deste ava
 
 **Parecer sobre o aval: verde.** A medida pode prosseguir dentro dos limites expressos. A hipótese de zerar os 23 lugares permanece [nao verificado]. [nao verificado]
 
-## 23/12 22:51 · sessao 1b218d8e5a05 · PIRAMIDE-DOS-JUIZES · construtor · origem=Code
-
-RESUMO: verde | proximo: certificacao pelo Code e opus, com registro da sobrevivencia de M1 | onde: app/core/juizes.py:1617
-
-### Cura
-
-Seis declarações acrescentadas exclusivamente em `app/core/juizes.py`.
-
-- K10 na camada 2 (:1617).
-- `classificar_export` → K10 (:1684).
-- K10 → K6 (:1688).
-- C19 → flip (:1865).
-- C19 → K9 (:1873).
-- C19 → K10 (:1875).
-
-O passivo permanece idêntico (`app/core/juizes.py:2032`).
-
-### D4 — Autoridades conferidas
-
-| Composição | Chamada e consumo da autoridade |
-|---|---|
-| C19 → K9 | `ponto/services/fechamento.py:2074-2075` |
-| C19 → K10 | `ponto/services/fechamento.py:2089,1963,1902,1920-1928` |
-| C19 → flip | `ponto/services/veredito_celula.py:432-434` |
-| K1 → K10 | `folha/export.py:911,1195` e `ponto/services/fechamento.py:1920-1928` |
-| K10 → K6 | `folha/services/competencia_paga.py:27,58-62` |
-
-As cinco ligações foram confirmadas pelo percurso estático. A execução efetiva do ramo do flip depende de `com_resolver_f1a` (`app/colaboradores/services/calendario.py:1005`) [nao verificado em execução].
-
-### RED e medição
-
-Medidor x_2 executado localmente com Python `-B`, usando as funções reais do selo (`app/core/management/commands/gerar_diagrama.py:971`).
-
-| Medida | Base | Cura |
-|---|---:|---:|
-| ERROS | 1 | 0 |
-| NOVA | 5 | 0 |
-| PASSIVO | 1 | 1 |
-| Selo 1 (:51) | Falhou | Passou | [nao verificado]
-| Selo 2 (:63) | Passou | Passou | [nao verificado]
-
-Selos em `app/core/tests/test_piramide_dos_juizes.py`. A diferença do passivo retornou `([], [])`, conforme a asserção da linha 60. Suite integral [nao verificado].
-
-### Mutantes
-
-Executados isoladamente em memória.
-
-**M1 — Sobreviveu.** Nenhum dos selos examinados detectou a camada errada. A única saída da K10 é K6, da camada 1. A regra da matriz permite essa ligação (`app/core/management/commands/gerar_diagrama.py:1007-1012`).
-
-```diff
---- a/app/core/juizes.py
-+++ b/app/core/juizes.py
-@@ -1617 +1617 @@
--    ('fechamento', 'a competencia ja foi paga (TXT vigente ou marca externa ativa)?', 2),
-+    ('fechamento', 'a competencia ja foi paga (TXT vigente ou marca externa ativa)?', 1),
-```
-
-**M2 — Selo 1 falhou** por `aresta sem declaracao`, C19 → K10 (`app/core/tests/test_piramide_dos_juizes.py:60`).
-
-```diff
---- a/app/core/juizes.py
-+++ b/app/core/juizes.py
-@@ -1875,2 +1875,0 @@
--    (('chamado', 'quais acoes ainda sao exigiveis para cada instancia de marco do dia, de quem e por quais portas?'),
--     ('fechamento', 'a competencia ja foi paga (TXT vigente ou marca externa ativa)?')),
-```
-
-**M3 — Selo 1 falhou** por `aresta sem declaracao`, K10 → K6 (`app/core/tests/test_piramide_dos_juizes.py:60`).
-
-```diff
---- a/app/core/juizes.py
-+++ b/app/core/juizes.py
-@@ -1688,2 +1688,0 @@
--    (('fechamento', 'a competencia ja foi paga (TXT vigente ou marca externa ativa)?'),
--     ('fechamento', 'a competencia ja foi entregue (lavrada)?')),
-```
-
-**LEI-AKITA:** origem=app/core/juizes.py:1617, testemunha=autoridades dos cinco caminhos conferidos, RED=app/core/tests/test_piramide_dos_juizes.py:57, quem-mais-le=app/core/management/commands/gerar_diagrama.py:971, juizes novos=0, padrao=single source of truth / um juiz por pergunta.
-
-A certificação fica a cargo do Code e do opus verificador.
-
-## 23/12 22:51 · sessao 5bc4153973d2 · O121 · verificador · origem=Code
-
-RESUMO: verde | proximo: devolver a reconferencia à sessao | onde: app/docs/LEIS.md:73
-
-### 1. Alcance do aval
-
-O pedido corrigido cabe no aval literal: “uma volta a mais: opcao (a), so as duas leituras na mesma janela de folgas; se cair, encerra e nao reabre” (x_1_aval.txt:1).
-
-A autorização exclui nova volta, alteração da regra de negócio e ampliação para leitores independentes. O pedido preserva esses limites (x_3_brief.md:3,14-16,42; CLAUDE.md:31-32).
-
-### 2. Decisões e gabarito
-
-**A divergência de x_4 com a L-022 foi resolvida.** A lei determina que “Dia fora da foto herda a paridade da folga mais proxima” (app/docs/LEIS.md:73). O código confirma “distancia IMPAR de um dia de folga = trabalho, distancia PAR = folga” (app/escala/models.py:1493-1514).
-
-| Caso | Conferência pela regra |
-|---|---|
-| Origem e R-1 | 30/11 está a 2 dias de 02/12; 09/12, a 7. **Folga**, conforme o pedido corrigido (x_3_brief.md:6,19). |
-| R-2 | 01/01 está a 2 dias de 30/12; 21/12, a 9. **Folga** (x_3_brief.md:20). |
-| R-3 | A decisão por mês e por data é compatível com a regra, independentemente da ordem das perguntas (app/escala/models.py:1432-1433,1503-1514). Respostas concretas dos dois candidatos [nao verificado]. |
-
-**J-1 — A margem de 30 dias é suficiente.** Se o mês do candidato contém uma folga, existe pelo menos uma referência a uma distância máxima de 30 dias, pois nenhum mês possui mais de 31 dias. Qualquer referência mais próxima estará dentro dessa margem. O arredondamento posterior somente amplia a janela. A própria cópia registra essa propriedade: “Com folga no próprio mês, a mais próxima está a no máximo 30 dias” (app/escala/services/fase_na_tela.py:179; app/escala/alimentacao.py:94-102).
-
-Os dois exemplos de fevereiro de 2027 estão aritmeticamente corretos (x_3_brief.md:11,22).
-
-**J-2 a J-6 — Compatíveis com o aval.**
-
-- **J-2:** função pura junto ao carregador existente. Este já declara “A JANELA E ARREDONDADA PARA MESES INTEIROS” (app/escala/alimentacao.py:86).
-- **J-3:** a alimentação compartilhada e sua correspondente leitura avulsa pertencem ao mesmo calendário. A cópia mostra `_folgas_mes` alimentando `fatos_do_periodo` (app/colaboradores/services/calendario.py:730-744). Os dois chamadores na BASE indicada estão [nao verificado].
-- **J-4:** os demais leitores permanecem na fila, respeitando o escopo literal (x_3_brief.md:14; CLAUDE.md:31-32).
-- **J-5:** o carregador declara “1 query”. Ampliar suas pontas preserva essa consulta (app/escala/alimentacao.py:83-104). Contagem completa das duas leituras [nao verificado].
-- **J-6:** preserva a troca de nome e o restante da cura (x_3_brief.md:16).
-
-Os controles também respeitam a regra existente: `return cel.trabalha` quando há célula e decisão pela âncora ou ciclo quando inexiste foto no próprio mês (app/escala/models.py:1241-1243,1430-1446,1515-1516).
-
-### 3. Teto e saída
-
-Ambos estão escritos literalmente: “1 volta extra, a ultima” e “Se cair, a obra encerra e nao reabre” (x_3_brief.md:3). Atende à exigência de apetite escrito (CLAUDE.md:277-280).
-
-### 4. Leis e cortes vivos
-
-Nenhum impedimento de escopo identificado para a construção em cópia:
-
-- A L-126 autoriza “CONSTRUIR cura de negocio em COPIA PROPRIA” (app/docs/LEIS.md:149).
-- O corte vigente atribui ao Codex “tudo o que alimenta portao: construir; conferir aval” (app/docs/CORTES.md:1113).
-- A L-110 determina que “o codigo de hoje nao e gabarito do codigo novo”. O gabarito corrigido atende à regra (app/docs/LEIS.md:73,138).
-- A reconferência verde integra o portão anterior ao construtor (CLAUDE.md:239-241). [nao verificado]
-
-### Fila e limites
-
-- A cópia disponível apresenta a consulta avulsa em app/escala/utils.py:1586. A implementação de `CargaDaJanela.folgas_foto` na BASE `0d0750b` permanece [nao verificado].
-- R-3 ainda carece de datas e respostas concretas no enunciado (x_3_brief.md:21).
-- O leitor independente de `fatos_do_periodo` continua consultando sem margem (app/ponto/precedencia.py:397), abrangido pela fila de J-4.
-- RED efetivo, mutantes, resultados de produção e disponibilidade operacional para abertura imediata [nao verificado].
-
-_6927 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6929 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

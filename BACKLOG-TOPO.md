@@ -129,7 +129,7 @@ lista — ela e o que esta EM PE._
 | **O118** | A GRADE CASAVA A PRIMEIRA PAUSA, NAO TODAS | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O119** | O `intra_descontada` do motor oscila no MESMO cadastro e no MESMO padrao de batidas | espera `!` |
 | **O120** | COL221-VINCULO-DESDE-2107 | espera `!` |
-| **O121** | FECHADA | **ATRAS da remedicao e do O65** (ordem d |
+| **O121** | VINCULO-CORRIGE-O-PASSADO | **ATRAS da remedicao e do O65** (ordem d |
 | **O122** | UI PLANO DE ESCALAS, ETAPA 1 | espera corte |
 | **O123** | O-PENDENCIAS-DISPUTA-N+1 | espera aval |
 | **O124** | PARAMETROS-SEM-EFEITO-16-CAMPOS | espera `!` |
