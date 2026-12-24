@@ -1,4 +1,4 @@
-ESPERANDO: /home/ronald/saas-hasner/logs/O10-D-PERMUTA-RECIPROCA/fatia2/mr7/lanca.sh | pid=383004 | arquivo=/home/ronald/saas-hasner/logs/O10-D-PERMUTA-RECIPROCA/fatia2/mr7/r.rc
+ESPERANDO: /home/ronald/saas-hasner/logs/O10-D-PERMUTA-RECIPROCA/fatia2/mr8/lanca.sh | pid=1321159 | arquivo=/home/ronald/saas-hasner/logs/O10-D-PERMUTA-RECIPROCA/fatia2/mr8/r.rc
 AVISO: CLEAR devido desde 13:25
 PAREI: ! PISTA-PESO instalar nas duas pistas | RESPONDIDA por Ronald (11:18 24/12, instalada: srv-glpi 11:12, srv-pista3 11:18, provas verdes) | (10:51 24/12) AS DUAS PISTAS ESTAO VAZIAS desde 10:50, pode instalar. A ACORDA esta pausada e nenhum pedido novo sai daqui ate o aviso de que as duas terminaram. Um bloco por pista, pronto para colar, a pista 2 (srv-glpi) primeiro: logs/PISTA-PESO/instalacao/comandos.md. A prova do passo 8 ja passou hoje nas duas com o servidor atual
 PAREI: ! GESTAO-DE-CAMPO-POSTOS divergencia do aval PAGINA-SUPERVISAO-NO-CODE-2412-1035 | RESPONDIDA por Ronald (10:45 24/12, opcao (a), so para esta volta e ate 26/12 18:58) | (10:39 24/12) conferencia vermelha num ponto, conferido no texto: a sessao constroi, e para isso precisa ler a porta, a tela e os testes; o item (3) do LEITURA-VOLTA-AO-CODEX-2312-2335 (CORTES.md:1641), vivo ate 30/12, manda a sessao pedir essa leitura ao Codex, e o CODEX item 2 do CLAUDE.md deixa com o Codex a leitura de codigo, o quem-mais-le e os casos RED. O aval dispensou os itens (1) e (2) e a parte de quem constroi, nao estes. Opcoes: (a) uma linha dele: so para esta volta e ate 26/12 18:58, os dois trechos tambem nao valem (recomendo); (b) a volta espera o Codex em 26/12. O resto confere: 12 arquivos, juncao limpa, nenhum portao recusa. Ate a resposta nada se escreve; a PISTA-PESO segue
@@ -2264,6 +2264,9 @@ PUXA FURO-APURADO-FALSE-EM-VEZ-DE-NONE -> DIA-DA-BATIDA-JUIZ-UNICO causa E: divi
 - 13:40 colhido O10-D-PERMUTA-RECIPROCA fatia2/volta_v1/r.rc (13:40 rc=71) -- idem, os testes nem largaram
 - 13:43 colhido O10-D-PERMUTA-RECIPROCA fatia2/r7/r.rc (13:43 rc=0) -- arvore final da volta 1: controle 462 de 462 verdes, ruff limpo, RED com 50 falhas e 34 erros em 113 testes; 43 mutantes nas pistas
 - 13:53 O10-D-PERMUTA-RECIPROCA: o mutante m16 sobreviveu: o teste de que a foto nao se apaga depois do commit rodava em TestCase, onde o commit de verdade nao acontece. Passa para o arquivo de duas conexoes; host_v1b parada antes de largar, porque a arvore muda
+- 13:58 colhido O10-D-PERMUTA-RECIPROCA fatia2/mr7/r.rc (13:57 rc=1) -- 42 de 43 mutantes mortos pelo teste da regra deles; vivo so o m16 (a foto depois do commit), teste refeito com commit de verdade. Volta 1 regravada em b45acdfcb; r8 e mr8 nas pistas
+- 13:58 superado O10-D-PERMUTA-RECIPROCA fatia2/volta_v1b/r.rc (13:57 rc=9) -- parado por mim: a arvore mudou
+- 13:58 superado O10-D-PERMUTA-RECIPROCA fatia2/host_v1b/r.rc (13:53 rc=9) -- parado por mim: a arvore mudou
 - 18:54 colhido O121 volta_nome/r.rc (18:50 rc=0) -- 21.571 testes, 0 vermelhos, nas tres partes; verif_nome segue no Codex
 - 18:44 colhido ESMERIL-DA-FABRICA entrada_isolamento/r.rc (18:43 rc=0) -- NAO ABRE: jaula, montagem e pista por peso ja entregam a maior parte; o resto dependia do registro. Zero volta de construcao. Sobra apurar 63 recibos rc71 de volta sem causa escrita em 7 dias
 - 18:44 CORRECAO da linha de cima: a pista por peso tem o codigo na main (853f33cfc), mas nao esta instalada nas pistas (adiada pelo aval PISTA-PESO-INSTALA-DEPOIS-2312-1501); meu brief disse "pousada" e o laudo a contou como entregue. O NAO ABRE segue: ela e obra propria, ja construida, e os 63 rc71 se remedem depois da instalacao
@@ -18908,6 +18911,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**24/12 13:57:44 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:7759c33105 (3406 car., na trilha privada)
+
+**24/12 13:57:15 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:1558185991 (384 car., na trilha privada)
 
 **24/12 13:43:10 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:5b440c3b54 (355 car., na trilha privada)
 
