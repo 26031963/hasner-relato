@@ -1,7 +1,128 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 19:02** · publicado em **23/12/2026 19:02** (UTC-3)
+> Ultima resposta processada: **23/12/2026 21:37** · publicado em **23/12/2026 21:37** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 21:37 · sessao d191248fd2be · - · - · origem=Ronald (tmux)
+
+- A fila-idade é carregada somente nas perguntas em que não foi selecionado o contexto de estratégia. A estratégia substitui também fila-decidir. Ambos os caminhos montam o contexto antes de chamar o modelo. `mensageria/nucleo/ferramentas.py:372-402,1558-1566`, `mensageria/nucleo/views.py:100-102,145-147`.
+- O assistente consome `em_aberto`, `por_idade`, `mais_antigos_que_45_dias`, `vazao.ultimos_7_dias`, `por_categoria` e `por_verbo`. Descarta `sem_dia_do_fato`, `arquivados`, `registrados` e a vazão de 30 dias. `mensageria/nucleo/ferramentas.py:1155-1190`, `app/chamados/services/fila.py:123-142`.
+- Menor mudança proposta é dispensar `_sem_dia()` exclusivamente na chamada do assistente, preservando o contrato integral da API para as chamadas existentes. Economia estimada de 15,62 s, de 23,58 s para 7,96 s, e de 6.303 consultas das 6.320 medidas. Resultado posterior [nao verificado]. `x_4_sonda_leituras.txt:5-10`, `app/api/views_mensageria.py:669-686`, `app/chamados/services/fila.py:78-85,134`.
+- As consultas repetidas nascem do carregamento parcial dos chamados, seguido do laço de `dias_do_fato` que acessa `chamado.celula.data` e, no último degrau, `colaborador_id` deferido. `app/chamados/services/juizes_do_dia.py:92-100`, `app/chamados/juizes.py:102-103,144-174,177-238`.
+- O resultado de `por_verbo` já utiliza a partição comum, alimentada em lote e lendo veredito lavrado. Preservar inclusive o crédito da pergunta ao destino vivo, retornando ao pai quando o destino está morto. `app/chamados/services/fila.py:53-67`, `app/chamados/services/verbos.py:30-62`, `app/chamados/services/raiox.py:65-82,150-172`.
+- Provar igualdade do bloco completo `como_esta_a_fila` e da reconciliação dos alertas, no mesmo instante e fotografia de dados. Conservar também a igualdade integral do contrato padrão da API. `mensageria/nucleo/ferramentas.py:313-330,1166-1190`, `app/api/tests/test_api_mensageria_fila.py:56-88,159-190`, `app/chamados/tests/test_f9_contador_bate_com_a_lista.py:181-213`.
+
+Censo e detalhes adicionais foram encaminhados ao agente principal.
+
+## 23/12 21:37 · sessao b1086f36f3e1 · - · - · origem=Ronald (tmux)
+
+**Rito e parecer:** 0 perguntas de lei identificadas. O aval fixa a resposta e o teto de duas voltas. O construtor deve conservar as autoridades existentes, após a K1. `.claude/skills/fila-e-dossie/SKILL.md:32-35`, `CLAUDE.md:197-207,273-281`, `x_1_aval.txt:1`.
+
+**Leis herdadas**
+
+- L-001 / AKITA 1 — curar na origem da leitura. `app/docs/LEIS.md:59`, `CLAUDE.md:11-13`.
+- L-002 / AKITA 2 — entregar dados ao mesmo juiz, preservando a autoridade dos resultados. `app/docs/LEIS.md:60`, `CLAUDE.md:14-16`.
+- L-003 / AKITA 8 — medir pela função real, com universo e rótulos correspondentes. `app/docs/LEIS.md:61`, `CLAUDE.md:29-30`.
+- RED primeiro, com casos pela regra e censo de leitores. `CLAUDE.md:22-23,39-58`.
+- Tranca reversível por toque, competência pela janela da empresa e pergunta respondida por instante e texto. `app/docs/LEIS.md:94,125,153`.
+- Padrão `single source of truth / um juiz por pergunta`, já nomeado no plano. `app/docs/PLANO-PADROES.md:55-62`. Padrões complementares existentes `Clock Injection` e `Identity Map`. `app/docs/GLOSSARIO.md:20,31`.
+- Corte AKITA, corte de padrão, declaração dos juízes de tranca e veredito. `app/docs/CORTES.md:468,589,642,651`.
+
+**Reaproveitamento**
+
+`tranca_da_consulta(perguntas)` alimenta `dias_trancados` em lote para as mesmas instâncias de perguntas. O avulso consulta o resultado por identidade. O lote carrega empresas em conjunto e consulta tranca por empresa e competência distinta. `app/chamados/juizes.py:1092-1145,1177-1218,1307-1332`. A consulta remanescente vai a `PeriodoFechado` pela chave empresa, mês, ano e `reaberto_em` nulo. `app/ponto/services/fechamento.py:1848-1854`.
+
+O teste de consultas deve aumentar chamados mantendo as chaves empresa/competência constantes. O custo do lote existente ainda pode crescer com o número de chaves distintas. `app/chamados/juizes.py:1197-1203`.
+
+**Obras**
+
+| Obra | Relação |
+|---|---|
+| ORDEM-CADASTRO-CELULA | K1 reduzida a cobrança e marco. Dependência de `chamados/models.py` e `fio.py`. `app/docs/BACKLOG.md:2232`, `app/docs/CORTES.md:697,709,1486`. |
+| O121 | F2 trabalha lentidão de calendário/gaveta. Sobreposição de arquivos [nao verificado]. `app/docs/BACKLOG.md:1414-1415`. |
+| O196 | Fotografia da relavratura mensal e diária. `app/docs/BACKLOG.md:1663`. |
+| FOLGA-TRABALHADA-RESOLVE | Porta humana de folga, espera K1 e DIA. `app/docs/BACKLOG.md:1165`. |
+| PIRAMIDE-DOS-JUIZES | P4 espera P3, migra violações comprovadas por camada. `app/docs/BACKLOG.md:2421`, `app/docs/CORTES.md:970`. |
+| V3-BATERIA | Casos pela regra, pertencentes ao motor. `app/docs/BACKLOG.md:1779`. |
+| IA-RESPONDE-INDISPONIVEL | Arquivos em voo [nao verificado]. `x_2_linha_backlog.md:1`. |
+
+Há pendências anteriores envolvendo predicados próprios em fila-por-causa, feriado, toques e competência do fechamento. Preservar as regras existentes e limitar a obra à alimentação dos juízes. `app/docs/BACKLOG.md:1138,3053-3054,3332`. A correção da fase histórica foi encerrada em 11/12. `app/docs/BACKLOG.md:1081`.
+
+## 23/12 21:36 · sessao 81a703a7a3ab · O121 · verificador · origem=Code
+
+RESUMO: vermelho | proximo: devolver a divergencia do gabarito à sessao | onde: app/docs/LEIS.md:73
+
+### 1. Alcance do aval
+
+O aval libera exclusivamente uma volta adicional para igualar as janelas de folgas das duas leituras. A frase literal é “so as duas leituras na mesma janela de folgas; se cair, encerra e nao reabre” (anexo x_1_aval.txt:1).
+
+O pedido cabe nesse escopo quanto à finalidade. O aval não autoriza mudar a regra de paridade, o motor ou outras funcionalidades (CLAUDE.md:31-32, anexo x_3_brief.md:41).
+
+### 2. Decisões J-1 a J-6
+
+- **J-1 a J-4:** compatíveis com a unificação da alimentação. O carregador existente declara “A JANELA E ARREDONDADA PARA MESES INTEIROS” (app/escala/alimentacao.py:86).
+- **J-5:** cabe no escopo literal preservar a avulsa, mas o resultado exigido para R-1 conflita com a L-022.
+- **J-6:** preserva o trabalho anterior, conforme o limite do aval (anexo x_3_brief.md:16).
+
+**Bloqueio:** a L-022 determina que “Dia fora da foto herda a paridade da folga mais proxima” (app/docs/LEIS.md:73). O código explicita “distancia IMPAR de um dia de folga = trabalho, distancia PAR = folga” e admite a referência em qualquer direção (app/escala/models.py:1493-1496).
+
+No caso fornecido, 30/11 está a dois dias de 02/12 e 09/12 está a sete. Pela regra, a folga mais próxima determina **folga**, enquanto R-1 exige **trabalho** (anexo x_3_brief.md:6,19; app/escala/models.py:1503-1514).
+
+O aval permite igualar janelas, mas não contém exceção à L-022 (anexo x_1_aval.txt:1).
+
+### 3. Teto e saída
+
+Ambos estão escritos literalmente no pedido: “1 volta extra, a ultima” e “Se cair, a obra encerra e nao reabre” (anexo x_3_brief.md:3). Atende ao requisito de apetite escrito (CLAUDE.md:277-280).
+
+### 4. Lei viva
+
+A construção em cópia é permitida pela L-126 (app/docs/LEIS.md:149) e pelo corte CODEX-SO-CONSTROI-V2-2212-0800 (app/docs/CORTES.md:1113).
+
+O impedimento é o gabarito obrigatório do pedido. A L-110 estabelece que “o codigo de hoje nao e gabarito do codigo novo” (app/docs/LEIS.md:138). A LEI-AKITA 13 exige escrever a resposta pela regra antes do código (CLAUDE.md:39-43). O cumprimento literal de J-5 e R-1 consolidaria a resposta divergente da L-022.
+
+### Fila e limites da conferência
+
+- A cópia examinada ainda apresenta a consulta direta `folgas_do_periodo([e.pk for e in rows], _ini_al, ref)` (app/escala/utils.py:1586). A implementação de `CargaDaJanela.folgas_foto` na BASE indicada pelo pedido está [nao verificado].
+- As linhas dos três chamadores indicados no pedido diferem das encontradas nesta cópia (app/escala/utils.py:1586; app/colaboradores/services/calendario.py:730,743).
+- Os números de produção e os 21.571 testes verdes constam do anexo x_2_pergunta.txt:1. Verificação independente [nao verificado]. [nao verificado]
+- Admissão operacional de um construtor neste instante [nao verificado].
+
+## 23/12 21:36 · sessao 446a03984a48 · O196 · verificador · origem=Code
+
+RESUMO: verde | proximo: devolver aval conferido à sessão | onde: app/ponto/management/commands/recalcular_fechamento.py:141
+
+**1. Escopo do aval — conforme.**
+
+Ronald autorizou expressamente «uma volta a mais: opcao (a), so a empresa e o sufixo unico no nome do arquivo; se cair, encerra» (x_1_aval.txt:1).
+
+O pedido respeita esse limite. Restringe os arquivos ao comando e seu teste e proíbe alterar serviço de relavratura, motor, `dia_pago.py` e `bin/` (x_3_brief.md:8,11-13,37). Não autoriza alteração de folha, conteúdo da foto ou produção. [nao verificado]
+
+**2. Decisões N-1 a N-3 — conformes.**
+
+- **N-1:** a colisão é demonstrável pelo código: `'recalculo_%02d-%d_%s.json'` seguido de `open(nome, 'w', encoding='utf-8')`. Empresa e sufixo resolvem a colisão descrita no aval (recalcular_fechamento.py:141-143; x_3_brief.md:11).
+- **N-2:** preserva o JSON, a saída e o tratamento de erro. O recálculo já ocorre antes da composição do nome (recalcular_fechamento.py:130-150; x_3_brief.md:12).
+- **N-3:** «ninguem os renomeia». Preserva os arquivos anteriores (x_3_brief.md:13).
+
+**3. Teto e saída — escritos.**
+
+«APETITE: 1 volta extra, a ultima» e «Se cair, a obra encerra» (x_3_brief.md:3). Correspondem literalmente à resposta de Ronald (x_1_aval.txt:1).
+
+**4. Lei viva — nenhum impedimento identificado para construir em cópia.**
+
+- CLAUDE.md:31-34 — «ESCOPO DO AVAL E' LITERAL» e «CONSTRUIR EM COPIA DO HEAD».
+- CLAUDE.md:277-280 — exige teto escrito. A volta adicional tem autorização expressa (x_1_aval.txt:1).
+- app/docs/CORTES.md:1113 — «O Codex fica com tudo o que alimenta portao: construir; conferir aval».
+- app/docs/LEIS.md:160 — a L-113 preserva «a versao anterior do TXT guardada intacta». A foto JSON do comando é outro artefato (recalcular_fechamento.py:141-146).
+- .claude/skills/dinheiro-e-exportacao/SKILL.md:46-48 — a exigência de nome canônico e arquivo único vigente refere-se ao TXT de exportação.
+- .claude/skills/raias-e-pouso/SKILL.md:36 — «CONSTRUIR EM COPIA (LEI-AKITA 10)».
+
+**Fila, sem bloqueio**
+
+- A cópia recebida tem o escritor nas linhas 140-150 e o teste O208 termina na linha 96. As referências à versão da volta 2 divergem da cópia disponível (x_3_brief.md:24,30). Identidade da BASE `9d6f897…` e seus leitores/dublês adicionais [nao verificado].
+- A descrição da colisão está em x_2_pergunta.txt:1. O pedido atribui-a a x_1 (x_3_brief.md:6).
+- Os 52 testes, os 10 mutantes anteriores e a ocorrência efetiva em produção constam do relato fornecido, sem comprovação independente [nao verificado]. [nao verificado]
+
+**Veredito:** o pedido cabe no aval literal. Nenhum vermelho demonstrado (x_1_aval.txt:1; x_3_brief.md:3,11-13).
 
 ## 23/12 19:02 · sessao 38f4554ae6b7 · O196 · leitura · origem=Code
 
@@ -865,300 +986,4 @@ RESUMO: achado | bloqueia 0 | fila 4 | proximo: seguir rito de pouso | onde: app
 
 Execuções independentes e comportamento em produção [nao verificado].
 
-## 23/12 18:29 · sessao 84d2675caf67 · ESMERIL-DA-FABRICA · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir RED, mutantes e suite | onde: bin/suite_impacto_host.sh:75
-
-## Diff
-
-- `bin/suite_impacto_host.sh:19-90` — seis linhas acrescentadas. Guarda a linha `DISPENSADOS ` de `test_tentativa.sh` e publica-a antes do resumo final da bateria.
-- `bin/tests/test_suite_impacto.py:761-789` — 30 linhas acrescentadas, com quatro casos.
-
-## RED-CERTO
-
-| Caso | Base | Cópia | Prova |
-|---|---|---|---|
-| Dispensa | VERMELHO, linha ausente | Verde | `test_suite_impacto.py:781` | [nao verificado]
-| Outro selo | Verde | Verde | `test_suite_impacto.py:768` | [nao verificado]
-| Com barramento simulado | Verde | Verde | `test_suite_impacto.py:769` | [nao verificado]
-| Vermelho posterior | Verde | Verde | `test_suite_impacto.py:782-789` | [nao verificado]
-
-Execução local de `bin/tests/test_suite_impacto.py` — **90 testes, OK**.
-
-## Mutantes
-
-Os três foram aplicados individualmente com `git apply`, exercitados e revertidos. [nao verificado]
-
-**M1** — captura a dispensa de qualquer selo. Morto pelo controle `outro selo` em `bin/tests/test_suite_impacto.py:781`.
-
-```diff
---- a/bin/suite_impacto_host.sh
-+++ b/bin/suite_impacto_host.sh
-@@ -72,7 +72,8 @@
-           'censo_antes_da_vaga: origem='*) resumo_censo="$linha" ;;
-         esac
-       done <<< "$saida"
--    elif [ "${selo##*/}" = test_tentativa.sh ]; then
-+    fi
-+    if true; then
-       while IFS= read -r linha; do
-         if [[ "$linha" == 'DISPENSADOS '* ]]; then resumo_tentativa="${selo##*/}: $linha"; fi
-       done <<< "$saida"
-```
-
-**M2** — imprime imediatamente. Morto pelo vermelho posterior, cujo rc passou de 1 para 71 (`bin/tests/test_suite_impacto.py:787`).
-
-```diff
---- a/bin/suite_impacto_host.sh
-+++ b/bin/suite_impacto_host.sh
-@@ -74,7 +74,7 @@
-       done <<< "$saida"
-     elif [ "${selo##*/}" = test_tentativa.sh ]; then
-       while IFS= read -r linha; do
--        if [[ "$linha" == 'DISPENSADOS '* ]]; then resumo_tentativa="${selo##*/}: $linha"; fi
-+        if [[ "$linha" == 'DISPENSADOS '* ]]; then printf '%s\n' "${selo##*/}: $linha"; fi
-       done <<< "$saida"
-     fi
-     n=$((n + 1))
-```
-
-**M3** — imprime depois de `SELOS HOST`. Morto pela comparação da saída em `bin/tests/test_suite_impacto.py:781`.
-
-```diff
---- a/bin/suite_impacto_host.sh
-+++ b/bin/suite_impacto_host.sh
-@@ -86,8 +86,8 @@
-   # Devolve a prova junto do verde da bateria, preservando o diagnostico inicial [nao verificado]
-   # de um selo posterior que cair (a porta de volta classifica por esse inicio).
-   if [ -n "$resumo_censo" ]; then printf '%s\n' "$resumo_censo"; fi
-+  printf 'SELOS HOST: %d verde(s)\n' "$n" [nao verificado]
-   if [ -n "$resumo_tentativa" ]; then printf '%s\n' "$resumo_tentativa"; fi
--  printf 'SELOS HOST: %d verde(s)\n' "$n" [nao verificado]
- }
- 
- # Dado do MUNDO: somente comandos fixos do executor, nunca codigo da candidata.
-```
-
-## Quem mais lê
-
-- `bin/volta_intermediaria.sh:18-25` — encaminha a saída e classifica o vermelho pelo início.
-- `bin/suite_impacto.py:303-306` — propaga a saída e o rc.
-- `bin/tests/test_censo_antes_da_vaga.sh:249-256` — seleciona os prefixos do censo e do resumo final.
-- `bin/tests/test_suite_impacto_host_mundo.sh:454-498` — verifica os resumos existentes.
-
-LEI-AKITA: origem=bin/suite_impacto_host.sh:75, testemunha=bin/tests/test_tentativa.sh:248, RED=bin/tests/test_suite_impacto.py:761, quem-mais-le=bin/volta_intermediaria.sh:18, juizes novos=0, padrao=n/a (instrumento)
-
-Perguntas de lei: 0 (`CLAUDE.md:31`).
-
-Pendente de certificação pelo Code e opus. Bateria real, selo mundo, prova da VM e produção: [nao verificado].
-
-## 23/12 18:26 · sessao f93ff9555ba0 · IA-RESPONDE-INDISPONIVEL · construtor · origem=Code
-
-RESUMO: verde | proximo: executar RED-CERTO, controles e mutantes nas pistas | onde: app/templates/core/_copiloto.html:171
-
-## Diff
-
-- Uma linha de produto impede novo envio enquanto `env.disabled` estiver ativo, antes de limpar o campo ou desenhar a bolha. `app/templates/core/_copiloto.html:171`
-- A liberação continua no encerramento da cadeia de resposta e erro. `app/templates/core/_copiloto.html:188-190`
-- Smoke ampliado com dois Enter consecutivos enquanto o primeiro POST permanece pendente. `app/core/tests/test_smoke_clique_ia_perguntar.py:203-223`
-
-## RED esperado
-
-| Caso | Resultado esperado |
-|---|---|
-| BASE/M1 | Vermelho, dois POSTs durante a espera. Teste:213 | [nao verificado]
-| M2 | Vermelho, segunda pergunta apagada. Teste:214 | [nao verificado]
-| M3 | Vermelho, botão permanece travado após erro. Teste:221 | [nao verificado]
-| Resposta ou erro na cópia | Verde, Enter envia a pergunta preservada. Teste:222 | [nao verificado]
-| Clique e campo vazio | Verde, controles existentes. Teste:175,194 | [nao verificado]
-
-Execução desses casos [nao verificado]. A prova da outra casca está indicada no smoke (:18) e reside no grafo de includes de `app/core/tests/test_selo_copiloto_so_na_casca_admin.py:35-44`.
-
-## Mutantes
-
-Os três patches passaram em `git apply --check` sobre a cópia. A morte pelos testes permanece [nao verificado]. [nao verificado]
-
-**M1 — retirar a trava**
-
-```diff
-diff --git a/app/templates/core/_copiloto.html b/app/templates/core/_copiloto.html
---- a/app/templates/core/_copiloto.html
-+++ b/app/templates/core/_copiloto.html
-@@ -168,7 +168,6 @@
-           if(!mudo){guardar(quem,texto,cor);}
-         }
-         function enviar(){
--          if(env.disabled)return;
-           var q=(txt.value||'').trim(); if(!q)return;
-           bolha('Voce',q,'#f1f3f4'); txt.value=''; env.disabled=true;
-           var fd=new FormData(); fd.append('pergunta',q);
-```
-
-**M2 — travar depois de limpar**
-
-```diff
-diff --git a/app/templates/core/_copiloto.html b/app/templates/core/_copiloto.html
---- a/app/templates/core/_copiloto.html
-+++ b/app/templates/core/_copiloto.html
-@@ -168,9 +168,10 @@
-           if(!mudo){guardar(quem,texto,cor);}
-         }
-         function enviar(){
-+          var q=(txt.value||'').trim(); if(!q)return;
-+          txt.value='';
-           if(env.disabled)return;
--          var q=(txt.value||'').trim(); if(!q)return;
--          bolha('Voce',q,'#f1f3f4'); txt.value=''; env.disabled=true;
-+          bolha('Voce',q,'#f1f3f4'); env.disabled=true;
-           var fd=new FormData(); fd.append('pergunta',q);
-           try{
-             var hist=JSON.parse(localStorage.getItem(CHAVE)||'[]').slice(-6)
-```
-
-**M3 — liberar somente após sucesso**
-
-```diff
-diff --git a/app/templates/core/_copiloto.html b/app/templates/core/_copiloto.html
---- a/app/templates/core/_copiloto.html
-+++ b/app/templates/core/_copiloto.html
-@@ -185,9 +185,9 @@
-               if(!r.ok){throw new Error('http '+r.status);}
-               return r.json();
-             })
--            .then(function(d){bolha('IA-HASNER',d.resposta||'Sem resposta agora.','#e8f0fe');})
-+            .then(function(d){bolha('IA-HASNER',d.resposta||'Sem resposta agora.','#e8f0fe');env.disabled=false;})
-             .catch(function(e){bolha('IA-HASNER','Nao consegui falar com o assistente agora ('+e.message+').','#fee2e2');})
--            .then(function(){env.disabled=false;txt.focus();});
-+            .then(function(){txt.focus();});
-         }
-         function abrirPainel(){
-           p.style.display='flex'; b.classList.add('hx-ia-aberto');
-```
-
-## Censo de leitores e escritores
-
-- Clique e Enter chamam `enviar()` em `_copiloto.html:272-273`.
-- Escritores de `env.disabled` em `_copiloto.html:173,190`.
-- Leitores do template em `app/core/tests/test_ia_perguntar_rbac.py:187`, `test_contract_copiloto_dataset.py:83,163`, `test_selo_volta_ao_contexto.py:370,618`, `app/pautas/tests/test_selo_janela.py:42` e `test_selo_p2b_render.py:23`.
-
-## Conferência
-
-Sintaxe Python validada por AST e sintaxe JavaScript por V8, incluindo o stub e as sondas, sem execução. `git diff --check` passou nos dois arquivos autorizados. [nao verificado]
-
-Django, Chromium, RED, mutantes em execução e suite [nao verificado]. Certificação a cargo do Code e do opus verificador. [nao verificado]
-
-LEI-AKITA: origem=app/templates/core/_copiloto.html:170, testemunha=app/docs/LEIS-UI.md:56, RED=app/core/tests/test_smoke_clique_ia_perguntar.py:203, quem-mais-le=censo acima, juizes novos=0, padrao=Single Source of Truth / fonte unica (app/docs/GLOSSARIO.md:11, realizado pela leitura de env.disabled em _copiloto.html:171)
-
-## 23/12 18:26 · sessao 2567118bd337 · O196 · verificador · origem=Code
-
-RESUMO: verde | proximo: liberar o pouso A conforme os recibos | onde: app/docs/CORTES.md:1568
-
-### 1. Alcance do aval
-
-Libera o B3 da ORDEM-CADASTRO-CELULA para **ambos os pousos, A e B**. O literal é “opcao (a), pousos A e B”. O PAREI consta como RESPONDIDA. (`x_1_aval.txt:1`, `x_2_pergunta.txt:1`)
-
-A autorização não dispensa os demais selos, a suite verde ou o opus final exigido para B, nem estende a liberação do B3 à O196. (`CLAUDE.md:31-32,175-177`, `x_4_vivo.md:15-16`) [nao verificado]
-
-### 2. Ordem entre K1 e O196
-
-O trecho decisivo é “relanca a bateria de host do pouso A assim que a VM soltar, na frente do O196”. A precedência expressa recai sobre a bateria de A. (`x_1_aval.txt:1`) [nao verificado]
-
-- **Construir O196 em cópia depois da bateria A e antes da bateria B:** não contraria, por si só, o literal do aval. (`app/docs/CORTES.md:1568`, fornecido em `x_4_vivo.md`)
-- **Pousar O196 antes de B:** o literal do aval não determina expressamente essa relação. A ordem operacional registrada, porém, põe até o construtor da O196 atrás da bateria B. A L-105 também determina que a raia com suite verde pouse antes de abrir fatia nova na fila 1. (`x_4_vivo.md:4,13-16`, `app/docs/LEIS.md:133`)
-
-Às 18:24, A tinha `rc=0`, 144 selos verdes, mas aguardava liberação do pouso. B ainda dependia de A. (`x_4_vivo.md:33-34`) [nao verificado]
-
-### 3. Arquivos comuns e impedimentos vivos
-
-O pedido da O196 delimita dois arquivos. (`x_3_brief_o196.md:8`)
-
-- `app/ponto/management/commands/recalcular_fechamento.py`
-- `app/ponto/tests/test_o208_contador_do_recalculo.py`
-
-O recorte descreve A como cadastro da competência paga e B como pouso que inclui a V3. As listas completas dos arquivos modificados nesses dois pousos estão [nao verificado]. Portanto, a ausência de arquivos comuns está [nao verificado]. [nao verificado]
-
-A regra aplicável à construção paralela diz “Obra que nao cruza ARQUIVO com a que esta na raia anda em AGENTE PROPRIO ao lado”. (`.claude/skills/raias-e-pouso/SKILL.md:36-38`)
-
-Há duas restrições relevantes de ordem e disponibilidade:
-
-- **L-105:** “RAIA COM SUITE VERDE POUSA ANTES DE SE ABRIR FATIA NOVA NA FILA 1”. A ainda aguarda pouso. O enquadramento do relançamento da O196, já aberta às 16:24, como abertura de fatia nova está [nao verificado]. (`app/docs/LEIS.md:133`, `x_4_vivo.md:7,34`)
-- **Exclusividade da VM:** o CODEX-COM-BATERIA-V2 foi encerrado às 11:36 e restabeleceu a REGRA DO TETO DE HOST. A bateria B requer VM sem Codex. Isso impede concorrência com a bateria. A disponibilidade efetiva da VM no intervalo anterior a B está [nao verificado]. (`app/docs/CORTES.md:1411,1414,1418`, `x_4_vivo.md:34`)
-
-Quanto ao conteúdo da O196, a foto existente lê `FechamentoMensal`, enquanto o serviço também lavra `DiaPago`. O escopo declarado é compatível com a LEI-AKITA 1, 2, 8 e 10. (`app/ponto/management/commands/recalcular_fechamento.py:57-72`, `app/ponto/services/fechamento.py:1468-1478,1535-1555`, `CLAUDE.md:11-15,29-34`)
-
-### 4. ENTRADA-DE-OBRA
-
-**Teto escrito.** “APETITE: 2 voltas; esta e a 1a, e a 2a so existe para acerto do verificador.” Satisfaz o item (5), “sem teto escrito, nao abre”. (`x_3_brief_o196.md:3`, `CLAUDE.md:277-278`)
-
-### Fila
-
-- Divergência de minuto do rearme, 15:41 no literal e 15:40 no BACKLOG. (`x_1_aval.txt:1`, `app/docs/BACKLOG.md:2234`, fornecido em x_4)
-- A reserva da O196 atrás de B é uma decisão operacional registrada, mais restritiva que a precedência expressamente escrita no aval. (`x_4_vivo.md:4`, `x_1_aval.txt:1`)
-
-**Veredito verde.** A sequência registrada permite cumprir integralmente a resposta de Ronald e respeitar as restrições de pouso e bateria. (`x_4_vivo.md:4,13-16,33-34`) [nao verificado]
-
-## 23/12 18:26 · sessao fd527e0269eb · ESMERIL-DA-FABRICA · verificador · origem=Code
-
-RESUMO: verde | proximo: seguir pelo PEDIDO 2 | onde: bin/suite_impacto_host.sh:67-84
-
-### 1. Cortes e leis vivas
-
-- **Moratória:** cabe na exceção concedida ao registro. `app/docs/CORTES.md:821`: “excecao a moratoria de ferramenta so para esta fatia”.
-- **Duas voltas gastas:** Ronald respondeu sabendo que “as 2 voltas acabaram” (`x_2_pergunta.txt:1`). A opção (a) autoriza a intervenção adicional específica na bateria (`x_1_aval.txt:1`).
-- **Dispensa de testes:** `CLAUDE.md:194-196` exige aval para “qualquer atalho (fallback, pular teste, SKIP_TESTS)”. O aval autoriza os 11 casos mediante dispensa escrita e prova na VM (`app/docs/LEIS.md:658`, recorte x_4).
-- O corte anterior que proíbe alterações em `suite_impacto_host.sh` e `test_suite_impacto.py` se refere à bateria host_cb1c da obra SELOS-LENTOS-CENSO-300 (`app/docs/CORTES.md:1061-1068`).
-
-### 2. Escopo literal
-
-Os dois pedidos cabem na resposta. A regra decisiva é “ESCOPO DO AVAL E' LITERAL” (`CLAUDE.md:29-30`).
-
-O selo fornecido em x_7 executa C10, C12, C14 e C15 antes da dispensa, nomeia os 11 dispensados e tem o alvo `vm` que exige barramento (`x_7_test_tentativa.sh:244-254`). O PEDIDO 2 completa a obrigação de publicidade da dispensa (`x_3_brief.md:48-56`).
-
-A obrigação recorrente da prova na VM está escrita, com a lacuna operacional descrita no item 4 (`x_3_brief.md:14`).
-
-### 3. JUIZ-FECHADA
-
-**Nenhum dos 12 itens é nomeado** no conteúdo integral do selo fornecido (`x_7_test_tentativa.sh:1-254`).
-
-O critério literal é:
-
-> `return p.startswith("bin/tests/") and any(_NOME_RE.search(t) for t in ler(p))`
-
-`bin/codex_pergunta.sh:345-350`. A comparação considera a base e a candidata (`bin/codex_pergunta.sh:406-409`). O diff fornecido altera somente a seleção dos casos (`x_5_reg3.patch`).
-
-**Codex constrói. Opus dá a leitura final com APROVA-DIFF.** O recibo é exigido também para arquivos comuns de `bin/`, conforme `.claude/skills/codex-e-agentes/SKILL.md:24-31` e `bin/disjuntor.py:2576`.
-
-### 4. Garantia dos 11 casos na VM
-
-**Conduta escrita.** O brief diz “E o que o pouso chama” (`x_3_brief.md:14`). [nao verificado]
-
-A porta examinada chama `_roda_host "$WT"` (`bin/volta_intermediaria.sh:76`). A bateria inicializa `args=()` e executa os selos, reservando o argumento especial ao censo (`bin/suite_impacto_host.sh:48-55`).
-
-**Fila:** o brief deixa em aberto quem chama `vm` em cada pouso futuro que tocar o registro, onde guarda a prova e quem confere seu rc. Uma porta que imponha essa obrigação na BASE [nao verificado]. [nao verificado]
-
-### 5. Teto
-
-Está escrito:
-
-- “APETITE: 1 volta. So o arquivo de teste.” (`x_3_brief.md:4`). [nao verificado]
-- “esta e a 2a e ultima metade da volta unica do aval; nao ha outra. Ate 6 linhas em bin/suite_impacto_host.sh.” (`x_3_brief.md:40`).
-
-Atende à exigência de teto escrito de `CLAUDE.md:277-280`. O texto integral do aval anterior ESMERIL-REGISTRO-NOVO-2312-1458 [nao verificado].
-
-### 6. Reconferência
-
-**O PEDIDO 2 fecha a divergência anterior no contrato.**
-
-O anexo x_8 confirma que a BASE captura a saída dos selos verdes, preserva apenas `resumo_censo` e imprime o resumo final (`x_8_suite_impacto_host_base.sh:54-84`).
-
-D-1 a D-5 corrigem precisamente essa perda. O RED, os controles e os mutantes cobrem a identificação do selo, a posição da linha e a preservação do diagnóstico vermelho (`x_3_brief.md:48-56`).
-
-Acrescentar `bin/suite_impacto_host.sh` e seu teste cabe no literal “a bateria roda os 4 casos e escreve que dispensou os 11” (`x_1_aval.txt:1`). Trata-se do encaixe técnico previsto em `.claude/skills/paradas-e-avais/SKILL.md:41-46`.
-
-**Fila:** “construindo: so bin/tests/test_tentativa.sh” aparece na coluna **estado** do corte, enquanto a coluna **frase (literal)** contém o aval integral (`app/docs/CORTES.md:450` e `:1565`, recorte x_4). O estado registrado ficou desatualizado diante do PEDIDO 2.
-
-**Fila:** a porta usa `$RAIZ/bin/suite_impacto_host.sh` (`bin/volta_intermediaria.sh:18`). Qual versão dessa porta será executada na prova do primeiro pouso [nao verificado].
-
-A implementação do PEDIDO 2, seu RED/GREEN, os mutantes e a prova efetiva dos 15 casos na VM [nao verificado].
-
-_6900 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6904 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
