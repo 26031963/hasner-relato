@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 24/12/2026 15:34:28.** Transcript: `ac9cfb59-6afb-433c-a90b-908208804dfb.jsonl` (1.7 MB). Acoes na janela: **60**.
+**Medido em 24/12/2026 15:39:55.** Transcript: `ac9cfb59-6afb-433c-a90b-908208804dfb.jsonl` (1.7 MB). Acoes na janela: **62**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 15:37:40 | Bash | Espera única da sessão | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
+| 15:37:38 | Bash |  | `F=logs/O10-D-PERMUTA-RECIPROCA/fatia2; date +%H:%M:%S; cat $F/volta_v1d/r.rc $F/host_v1d/r.rc 2>/dev/null; pgrep -af 'bin/tests/test_' \| grep -oE 'test_[a-z0-9_]+\.sh' \| sort -u; python3 bin/rc_sem_colher.py; echo "juiz rc=$?"` |
 | 15:32:35 | Bash | Espera única da sessão | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 15:32:33 | Bash |  | `F=logs/O10-D-PERMUTA-RECIPROCA/fatia2; date +%H:%M:%S; cat $F/volta_v1d/r.rc $F/host_v1d/r.rc 2>/dev/null; pgrep -af 'bin/tests/test_' \| grep -oE 'test_[a-z0-9_]+\.sh' \| sort -u; python3 bin/rc_sem_colher.py; echo "juiz rc=$?"` |
 | 15:27:29 | Bash | Espera única da sessão | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
