@@ -1,7 +1,45 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **24/12/2026 05:20** · publicado em **24/12/2026 05:20** (UTC-3)
+> Ultima resposta processada: **24/12/2026 05:26** · publicado em **24/12/2026 05:26** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 24/12 05:26 · sessao 0d41c559378c · LIMPEZA-3-ORIGEM-1212-2010 · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 0 | proximo: comprovar a medida do LAÇO por competência | onde: CLAUDE.md:250
+
+### 1. Recomposição da s6
+
+A skill inteira e o selo inteiro são idênticos byte a byte nas cópias s6 e s7. A entrada `LIMPEZA-3-ORIGEM-1212-2010` também é idêntica no `.ref` de regras. Ela está na linha 122 da s6 e na 131 da s7. Frente à main `5df75c50c`, é a única entrada acrescentada nesse `.ref`. `app/docs/RELATO.md:3964` `.claude/skills/raias-e-pouso/SKILL.md:74-77` `bin/tests/test_copias_por_obra.sh:1-168` `bin/tests/claude_md_regras.ref:131`
+
+Recalculei em memória o inventário pelo algoritmo do selo. A main tem 934 hashes e a s7 tem 937, ambos idênticos ao inventário recalculado. Cada hash novo aparece uma vez. A linha 74 da skill gera o hash da linha 688 do `.ref`, a 75 gera o da 826 e a 76 gera o da 337. A linha vazia 77 fica fora do inventário. `bin/tests/test_claude_md_regras_preservadas.sh:93-97,122-129` `.claude/skills/raias-e-pouso/SKILL.md:74-77` `bin/tests/claude_md_linhas.ref:337,688,826`
+
+### 2. Compatibilidade com a main
+
+A skill `raias-e-pouso` da main difere da s6 só pela ausência da seção nova. A skill `codex-e-agentes`, o wrapper e o disjuntor são idênticos nas duas cópias. O `CLAUDE.md` ganhou texto sobre caso de origem, LAÇO e entrada de obra. Nos trechos comparados, nenhuma dessas mudanças contradiz ou duplica a regra de cópias. O histórico de commits desde o ancestral da s6 está [nao verificado]. `.claude/skills/raias-e-pouso/SKILL.md:67-79` `.claude/skills/codex-e-agentes/SKILL.md:43-47` `bin/codex_pergunta.sh:1193-1214` `bin/disjuntor.py:4196-4223` `CLAUDE.md:46-49,219-235,250-289`
+
+| Frase da seção nova | Correspondência na lei e no código vigentes |
+|---|---|
+| `LEASE_PERDIDA` impede remover a cópia. `raias-e-pouso/SKILL.md:76` | O wrapper prevê perda antes do `GO`, no inventário final e no fechamento. No fechamento, o motivo final pode virar `LEASE_PERDIDA` depois do inventário. `bin/codex_pergunta.sh:579-584,1151-1152,1203-1207` |
+| Recusa do inventário final com `rc 3` segue a `.recusa`. `raias-e-pouso/SKILL.md:76` | Com a lease confirmada e inventário recusado, a `.recusa` traz o comando específico com `flock -n` e `--force`. Esse é o descarte excepcional previsto no CODEX item 1. A limpeza ordinária usa `worktree remove` sem `--force`. `.claude/skills/codex-e-agentes/SKILL.md:44-47` `bin/codex_pergunta.sh:1205-1214` `.claude/skills/raias-e-pouso/SKILL.md:75` |
+| Recusa antes do início com `rc 2` segue a regra ordinária. `raias-e-pouso/SKILL.md:75-76` | Cópia suja, chamada já admitida na mesma cópia e falha de revalidação podem dar `rc 2`. O código de saída por si só não torna a cópia elegível à remoção. `bin/codex_pergunta.sh:761,796-801,1108-1118` |
+
+### 3. B1 — bloqueia a certificação do LAÇO
+
+**Estado que falha:** x_5 informa zero colaboradores, zero dias de folha e zero minutos em agregado. Também informa 403 cópias, disco a 67% e 159,85 GiB liberados em cinco atos. O dado fornecido não mostra a medição pela função real por competência, o universo e a estratificação usados, nem a situação das exportadas. A fonte primária citada como `x_4_medida.txt` está [nao verificado]. `x_5_medida_do_laco.md:5-19`
+
+A lei pede que toda decisão do LAÇO responda **antes da escolha**, pela função real, com colaboradores e minutos por competência. O item (2) inclui dias e estratificação. A saída reduzida exige menos de 10 colaboradores e ausência de dinheiro errado já exportado. A cópia do RELATO registra a decisão como fechada, mas o registro traz os totais e o inventário de disco, sem demonstrar a medição exigida. Mantive B1 pelo PRINCÍPIO 7b. `CLAUDE.md:166-171,228-229,250-268` `app/docs/CORTES.md:809,816` `app/docs/RELATO.md:1259,3978-3979`
+
+### 4. Leitores e corredores de host
+
+O selo novo e o de instrumento leem a skill diretamente. Conferi em memória o juiz textual novo e o juiz do instrumento. Ambos aceitaram a s7, e o segundo continuou rejeitando a remoção da própria seção. O selo de preservação lê os dois `.ref` e o texto composto. Nenhum nome congelado falta, e os 25 nomes informativos fora do `.ref` já estavam fora na main. Os outros leitores inspecionados procuram âncoras específicas de agentes, segredo, comando da suite ou teto de construtores. A seção nova fica fora desses trechos. `bin/tests/test_copias_por_obra.sh:12-62` `bin/tests/test_instrumento_so_com_efeito.sh:11-37` `bin/tests/test_claude_md_regras_preservadas.sh:44-68,93-150` `bin/tests/test_agente_no_modelo.sh:357-367,433-440` `bin/tests/test_segredo_fora_do_argv.sh:34-40` `bin/tests/test_suite_sh.sh:20-35` `bin/tests/test_teto_construtores_fonte_unica.sh:14-19,47-51`
+
+O wrapper e o disjuntor tratam os caminhos pelo inventário e pelo juiz da pétrea. Os hooks inspecionados delegam às portas existentes. O selo entra automaticamente em `bin/regua.sh` e na bateria da candidata por `test_*.sh`. A volta seleciona a bateria porque o diff toca `bin/` e `.claude/`. Nenhuma lista de inscrição precisa mudar. `bin/codex_pergunta.sh:342-358,1193-1201` `bin/disjuntor.py:4196-4223` `bin/hooks.sh:72-92` `.claude/settings.json:62-68` `bin/regua.sh:138-145` `bin/suite_impacto_host.sh:20-55,450-456` `bin/suite_impacto.py:199-216,296-305`
+
+### 5. Aval e destino
+
+O diff confere com a **regra na origem** do aval. Preserva a limpeza no mesmo ato da criação, as duas cópias mais novas, a limpeza no pouso, a ref prévia, a remoção ordinária sem `--force` e as seis proibições. A segunda linha explicita as guardas vigentes de lease e recusa. A comparação integral com a main encontrou só a seção, as duas referências e o selo novo. `bin/retencao_disco.py` é idêntico nas duas árvores. `x_2_aval.txt:1` `.claude/skills/raias-e-pouso/SKILL.md:74-77` `.claude/skills/codex-e-agentes/SKILL.md:43-47` `bin/tests/test_copias_por_obra.sh:4-7,22-29` `bin/retencao_disco.py:6-17`
+
+**Fila 0.** A divergência de atribuição do laudo s6 está sanada no BACKLOG, que nomeia o Codex construtor. O toque em `.claude/` exige mão única e opus final com `APROVA-DIFF`. A execução da bateria de host, dos 20 MORDE e da suite inteira, o `APROVA-DIFF`, o PROXIMO vivo, o primeiro efeito da regra na origem e o teto efetivo por obra estão [nao verificado]. O x_7 registra saídas alegadas. `app/docs/BACKLOG.md:3022` `CLAUDE.md:344-358` `.claude/skills/raias-e-pouso/SKILL.md:67-72` `x_7_selos.txt:1-26`
 
 ## 24/12 05:20 · sessao 0109701f5231 · V3-BATERIA-DE-CASOS-PELA-REGRA · verificador · origem=Code
 
@@ -988,25 +1026,4 @@ Os PKs **37191, 38034, 43342 e 47339** passam pela leitura `_absolvido_pela_celu
 
 A saída existente é **lista ao DP para revisar a guarda de cada chamado** e usar a porta humana do chamado quando o fato permitir. Ela também tem guarda de furo. O outbox já tem `--semear`, mas a retratação automática que ele acorda passa pelo mesmo `reconciliar()`. Novos eventos, por si, não liberam uma recusa que persiste. Minutos e dinheiro errado já exportado desses quatro estão **[nao verificado]**. [CLAUDE.md:263] [CLAUDE.md:270] [app/chamados/services/acoes_chamado.py:325] [app/chamados/models.py:205] [app/chamados/management/commands/consumir_eventos_celula.py:14] [app/chamados/reconciliador.py:1304] [app/chamados/reconciliador.py:647]
 
-## 24/12 01:05 · sessao 286474e03216 · ESMERIL-DA-FABRICA · verificador · origem=Code
-
-RESUMO: vermelho | proximo: devolver ao chat a divergência sobre a linha do RELATO | onde: anexo:x_1_aval.txt:7
-
-**1. Moratória e encerramento.** A prova cabe no corte. O aval diz “Este aval nao reabre a construcao: diz se vale reabrir” e reserva a volta do registro à decisão do Ronald. A moratória veda “nenhum instrumento novo”, a L-008 autoriza “medir, provar na sombra” e a ENTRADA-DE-OBRA incide quando “obra nova abre”. Com o teto estourado, a PARADA 3 limita a decisão a “reduzir ao que cabe no teto ou encerrar”. O laudo manda “encerrar pelo teto do desenho avalizado”, e o aval relata “encerrar sem pouso”. O literal “sem pergunta” da colheita das 18:40 está [nao verificado]. `anexo:x_1_aval.txt:1,7`, `anexo:x_2_verif_reg4.txt:1,5`, `anexo:x_4_avais_citados.txt:44–48`, `app/docs/PROMPTS.md:1640`, `app/docs/LEIS.md:66`, `CLAUDE.md:231–234,255–259,277–283`
-
-**2. Ordem.** A dependência confere. O orquestrador vem “logo depois do registro do job” e é proibido “comecar antes do registro do job pousar”. A cópia põe ESMERIL no `TEMPO2` e O121 no `TEMPO3`. O complemento resolve a precedência deste passo: a conferência abre “JA no Codex, primeira da fila”, sem esperar O196 ou O121, que o complemento declara encerrada. A prova na VM continua condicionada a “conferencia verde e sem bateria de host rodando” e preserva a vez da K1. A posição atual de K1 e O196 na fila completa está [nao verificado]. `app/docs/CORTES.md:828–830`, `app/docs/BACKLOG.md:8–10`, `CLAUDE.md:212–215`, `anexo:x_1_aval.txt:1`, `anexo:x_5_complemento.txt:2`
-
-**3. Fatos.** A medida mostra `MainPID=0 TasksCurrent=1` antes de cada parada e `lanca_rc=0 estado=verde` em `parada`, `term` e `kill`, sempre com `success/exited/0`. O controle `sozinho` deu `timeout/exited/0`, vermelho. Os comandos efetivamente usados e o tempo decorrido até cada parada estão [nao verificado]. No aval, B3 aparece pelo comportamento, sem a sigla. B1 “Teto excedido”, B2 “Verde sem prova da identidade do escritor”, B4 “Campo com dois significados” e B5 “Pronto pendente” ficaram sem nome sob “OS OUTROS BLOQUEIOS do verif_reg4”. Isso fica na fila de redação. `anexo:x_3_medida_b3.txt:2–9`, `anexo:x_1_aval.txt:2,5`, `anexo:x_2_verif_reg4.txt:5,7,9,11,13` [nao verificado]
-
-**4. Omitidos.**
-
-- **ESMERIL-ANDA:** confere. O corte diz “segura-se so o pouso” e “a troca so com aval meu”. A prova fica dentro desses limites. `anexo:x_4_avais_citados.txt:2`, `anexo:x_1_aval.txt:1,10` [nao verificado]
-- **FATIA-B-CONSTROI-JA:** o motivo serve para esta prova, com uma precisão na fila. O corte permite abrir o construtor com “volta e verificador verdes, sem esperar a inteira, a leitura final nem o pouso” da a16c. “A fatia b nao abre sem o registro” descreve o efeito do encerramento da a16c, registrado às 11:53. `anexo:x_4_avais_citados.txt:30–35`, `anexo:x_1_aval.txt:10`, `app/docs/RELATO.md:1596`
-- **RUNNER-FECHA-CONTRATO:** confere para a sequência da versão antiga, “a16c, fatia b, orquestrador”. O requisito geral continua valendo: “o orquestrador so comeca com o registro do job no ar”. O RELATO confirma que a fatia a “ENCERRA sem pouso” às 11:53. `anexo:x_4_avais_citados.txt:14–19`, `app/docs/RELATO.md:1596`
-- **Fora de PROCUREI e OMITI:** faltaram o aval do registro novo, que fixa “o teto, os casos vermelhos e o pronto”, o aval da bateria, que exige os 11 casos “em todo pouso que tocar o registro”, e os cortes de fila e exclusividade da VM. A prova avulsa preserva esses limites e o complemento explicita sua vez. A alteração do selo às 19:51 e o efeito da extensão do arquivo estão [nao verificado]. `anexo:x_1_aval.txt:9–12`, `anexo:x_4_avais_citados.txt:44–48`, `app/docs/CORTES.md:1411`, `app/docs/PROMPTS.md:4199`, `anexo:x_5_complemento.txt:2`
-
-**5. Proibido e pronto.** O vermelho está na entrega. O texto diz “nenhum arquivo de bin/ ou de app/ muda” e exige “uma linha no topo do RELATO”. O leitor abre `app/docs/RELATO.md`. Gravar a linha viola a proibição literal. Pela PARADA 1, a linha informativa “ha regra” ou “nao ha regra” cabe no topo sem estacionar a obra. O estacionamento lê `PAREI:` com `!` ou `lei:`. A unidade transitória é compatível com “unidade ou timer permanente” proibidos, e o texto permite expressamente “ler e rodar em copia descartavel”. A disponibilidade da referência guardada está [nao verificado]. `anexo:x_1_aval.txt:1,6–7`, `CLAUDE.md:31–32,191–192`, `bin/hook_stop_fila1.py:33,1760–1776`
-
-**6. Casos.** Os dez cobrem a distinção pedida no cenário medido: dois fins naturais elegíveis a verde, três paradas depois da saída zero com filho vivo, três com o principal ainda vivo, um teto e uma saída diferente de zero. Fica na fila a corrida entre o fim natural do filho e a parada externa. A tabela de cinco execuções por caso e a existência do fato que os separa estão [nao verificado]. `anexo:x_1_aval.txt:3–4,7`, `anexo:x_3_medida_b3.txt:2–9` [nao verificado]
-
-_6968 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6969 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
