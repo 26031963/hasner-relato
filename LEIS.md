@@ -678,6 +678,7 @@ Estavam no indice como vigentes e alguma clausula nao tem efeito. Gerada do ESTA
 - `CODEX-NO-FIM-OPUS-VERIFICA-2412-0148` (aval de 24/12, conduta: com o Codex no LIMITE ate 26/12 18:58, tres leituras nomeadas vao ao opus verificador, uma por vez, e o resto espera; tira o item (4) do LEITURA-VOLTA-AO-CODEX-2312-2335; sem lei nova)
 - `CODEX-NO-FIM-V2-2412-0205` (aval de 24/12, conduta: substitui o CODEX-NO-FIM-OPUS-VERIFICA-2412-0148; com o Codex no LIMITE ate 26/12 18:58, o verificador da volta 2 da GESTAO-DE-CAMPO e a tabela da DIA vao ao opus verificador, uma por vez, e o resto espera; sem lei nova)
 - `CODEX-NO-FIM-TABELA-DA-DIA-2412-0208` (resposta de 24/12, conduta com prazo ate 26/12 18:58: so para a tabela da DIA-DA-BATIDA-JUIZ-UNICO, o RAIAS item 3 nao vale, e com o Codex no LIMITE ela vai ao opus verificador; sem lei nova)
+- `LIMPEZA-3-LIBERA-B3-2412-0906` (resposta de 24/12, obra LIMPEZA-3-ORIGEM-1212-2010: libera a trava B3 da regra das copias; pousa depois da V3, com inteira e bateria verdes da versao que sobe; sem lei nova)
 
 ## CORTES que viraram lei
 
