@@ -2039,7 +2039,15 @@ PUXA FURO-APURADO-FALSE-EM-VEZ-DE-NONE -> DIA-DA-BATIDA-JUIZ-UNICO causa E: divi
 - 00:45 DESPACHO PIRAMIDE-DOS-JUIZES ultima volta: controle, RED e 6 defeitos plantados (recorte_p10) e volta em 3 partes (volta_p10), todos ao mesmo tempo -> pistas | verif_p10 -> Codex, so com as duas verdes | depois, juncao com a d717231e8, inteira, bateria e leitura final no opus. Vermelho ou bloqueio = ENCERRA, como o aval manda
 - 00:46 colhido O121 verif_ruff/r.rc (00:42 rc=0) -- bloqueia 2, fila 3; os dois conferidos no codigo e PROCEDEM. (1) regressao da volta: com o periodo livre em 10/12/9999, `app/escala/alimentacao.py:90` soma 30 dias e estoura; na main a mesma data abre. (2) dois testes de apoio mudaram fora da lista do contrato
 - 00:46 O121 ENCERRADA de vez, sem pouso (aval O121-LINHA-DO-RUFF-2412-0010, letra: bloqueio encerra). O caso so nasce de data digitada a mao na URL, e a suite deu 21.580 de 21.580; mesmo assim o aval e literal (LEI-AKITA 9) e a volta nao abre. Fica no ar a 1/3 (a2a2fc9e8); o codigo esta em refs/guardado/o121-ruff; a lentidao do calendario continua como esta hoje
-- 00:46 O121 fila, com destino: leitores da folga sem a margem de 30 dias (espelho, dia pago, app, paineis; em 02/12 acham so a folga de 09/12 e dao trabalho) -> entrada pela ENTRADA-DE-OBRA, medida em colabs e dias antes de virar obra; custo da abertura e qualidade de dois defeitos plantados -> encerram com a obra
+- 00:46 O121 fila, com destino: leitores da folga sem a margem de 30 dias (espelho, dia pago, app, paineis; em 02/12 acham so a folga de 09/12 e dao trabalho) -> entrada pela ENTRADA-DE-OBRA, ja tem linha no BACKLOG (FOLGAS-DO-PERIODO-MARGEM, 0 dias em 14.025 na frota: a celula responde antes), sem obra; custo da abertura e qualidade de dois defeitos plantados -> encerram com a obra
+- 00:48 colhido GESTAO-DE-CAMPO volta_postos1/r.rc (00:47 rc=1) -- 21.664 testes, 4 vermelhos: os 3 conhecidos e a catraca da busca (core/views_supervisao_campo.py procura pessoa por conta propria, fora de core/busca.py)
+- 00:48 superado GESTAO-DE-CAMPO construtor_postos1b/r.rc (00:47 rc=3) -- nao abriu por causa do quarto vermelho, como armado
+- 00:48 DESPACHO GESTAO-DE-CAMPO: complemento da mesma volta 1 com os 4 vermelhos -> Codex construtor_postos1c (PARADA 5, contestavel: a busca passa ao juiz unico, que acha sem acento e em qualquer ordem) | PUXADA GESTAO-DE-CAMPO -> vaga 1
+- 00:48 colhido ENTRADA-LOTE5-2412 r.rc (00:47 rc=0) -- 12 linhas: 5 fechadas (DESLIGAR-LIQUIDA-TUDO, RC1-3-FRACAO-14, E3-RESTO-R2, I3a, I3b), HJ-093 fechada como obra propria, 4 seguem como fatia da dona, FRAC5 segue guardada, 1 obra existente (ESCRITOR-UNICO-DE-CHAMADO) sem medida de hoje. 10 citacoes abertas, todas batem
+- 00:48 DESPACHO ENTRADA-LOTE5-2412: saldo dos chamados presos na regeneracao e silencio vencido fora da fila -> Codex censo escreve as duas sondas; eu leio antes de rodar em producao, so leitura
+- 00:49 colhido ENTRADA-LOTE6-2412 r.rc (00:47 rc=0) -- 12 linhas: 4 fechadas (COBPARC-ATA-DEFASADA-09, O261-COMPLEMENTO, as duas E4-CAL), 1 vai a lista do DP (CORTE-B2-MEIA-RESPOSTA), 3 viram fatia da dona, 3 seguem paradas por decisao dele, 1 candidata a obra (RECONCILIAR-SEM-GATILHO, falta medir). Nenhuma com dinheiro errado ja exportado. 8 citacoes abertas, batem
+- 00:49 DESPACHO RECONCILIAR-SEM-GATILHO: sonda dos tres vigias por causa -> Codex censo, junto das duas do lote 5
+- 00:49 superado REGISTRO-LIMPO inteira_pr2/r.rc (00:47 rc=2) -- erro meu: a porta so aceita um nome de obra no motivo e recusou as 20 tentativas; nenhum teste rodou, 10 min perdidos. Relancada como inteira_pr3 com a forma conferida em seco, e agora a recusa encerra o laco
 - 18:54 colhido O121 volta_nome/r.rc (18:50 rc=0) -- 21.571 testes, 0 vermelhos, nas tres partes; verif_nome segue no Codex
 - 18:44 colhido ESMERIL-DA-FABRICA entrada_isolamento/r.rc (18:43 rc=0) -- NAO ABRE: jaula, montagem e pista por peso ja entregam a maior parte; o resto dependia do registro. Zero volta de construcao. Sobra apurar 63 recibos rc71 de volta sem causa escrita em 7 dias
 - 18:44 CORRECAO da linha de cima: a pista por peso tem o codigo na main (853f33cfc), mas nao esta instalada nas pistas (adiada pelo aval PISTA-PESO-INSTALA-DEPOIS-2312-1501); meu brief disse "pousada" e o laudo a contou como entregue. O NAO ABRE segue: ela e obra propria, ja construida, e os 63 rc71 se remedem depois da instalacao
@@ -18684,6 +18692,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**24/12 00:49:21 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:0f5e3994ac (948 car., na trilha privada)
 
 **24/12 00:38:53 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:cce36ae755 (400 car., na trilha privada)
 
