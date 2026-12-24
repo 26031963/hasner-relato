@@ -662,6 +662,8 @@ Estavam no indice como vigentes e alguma clausula nao tem efeito. Gerada do ESTA
 - `K1-POUSO-A-LIBERA-2312-2049` (resposta de 23/12, obra ORDEM-CADASTRO-CELULA: libera a largada do pouso A e, com o A no ar, a do pouso B; se a permissao da ferramenta recusar, o comando exato vai ao topo do RELATO; sem lei nova)
 - `O196-NOME-DO-ARQUIVO-2312-2049` (resposta de 23/12, obra O196: uma volta extra so para a empresa e o sufixo unico no nome do arquivo da foto; se cair, encerra; sem lei nova)
 - `O121-JANELA-DAS-FOLGAS-2312-2049` (resposta de 23/12, obra O121: uma volta extra so para as duas leituras usarem a mesma janela de folgas; se cair, encerra e nao reabre; sem lei nova)
+- `V3-LIBERA-B3-2312-2108` (resposta de 23/12, obra V3-BATERIA-DE-CASOS-PELA-REGRA: libera a trava B3 da V3-BATERIA para pousar junto da trava do Enter; sem lei nova)
+- `IA-CLIQUE-DEPOIS-DE-SUBIR-2312-2108` (resposta de 23/12, obra IA-RESPONDE-INDISPONIVEL: a trava do Enter sobe depois do pouso B e o clique dele vem em seguida, no ar; clique errado volta a versao anterior na hora; vale so para este pouso; sem lei nova)
 
 ## CORTES que viraram lei
 
