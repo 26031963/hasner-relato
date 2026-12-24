@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 24/12/2026 02:46:17.** Transcript: `c5966133-35cc-4e10-8319-fba0d45915df.jsonl` (2.5 MB). Acoes na janela: **82**.
+**Medido em 24/12/2026 02:47:36.** Transcript: `c5966133-35cc-4e10-8319-fba0d45915df.jsonl` (2.6 MB). Acoes na janela: **84**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 02:46:25 | Bash | Espera única em segundo plano: acorda no próximo resultado | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
+| 02:46:23 | Bash | Troca a linha de clear pelo aviso, como o hook pede | `cd /home/ronald/saas-hasner; python3 - <<'EOF' import os, datetime H=datetime.datetime.now().strftime('%H:%M') p='app/docs/RELATO.md'; t=open(p,encoding='utf-8').read() a='PAREI: ! CLEAR \| espera Ronald -- (02:46 24/12) '; assert t.startswith(a) i=t.index('\n'); linha=t[len(a):i]; resto=t[i+1:] k=resto.index('RESPONDIDA pela sessao (23:53 23/12') resto=resto[:k]+'RESPONDIDA pela sessao (%s 24/12, ...` |
 | 02:46:07 | Bash | Escreve o pedido de clear no topo do RELATO e gera o handoff | `cd /home/ronald/saas-hasner; python3 - <<'EOF' import os, datetime H=datetime.datetime.now().strftime('%H:%M') p='app/docs/RELATO.md'; t=open(p,encoding='utf-8').read() l=('PAREI: ! CLEAR \| espera Ronald -- (%s 24/12) PRONTO PARA CLEAR (CLEAR-RAPIDO armado pelo hook). Marco: aval CODEX-NO-FIM-TABELA-DA-DIA-2412-0208 em vigor; as tres leituras finais de d717231e8 APROVADAS e o pouso_d717 largado;  ...` |
 | 02:46:00 | TaskStop |  | `-` |
 | 02:45:58 | Bash |  | `cd /home/ronald/saas-hasner; date; grep -n "PRONTO PARA CLEAR" app/docs/RELATO.md \| head -2 \| cut -c1-260; pgrep -af 'O196/(host_1\|pouso_1)/lanca\|REGISTRO-LIMPO/(host_pr2\|pouso_d717)/lanca\|IA-LEITURAS-LENTAS/(host_ia\|diff_v1b)/lanca\|roda_a2/lanca\|roda_dados2/lanca\|travas_07h/lanca\|porteiro_vm/lanca' \| awk '{print $1, $3}'; pgrep -af 'volta_intermediaria' \| head -1 \| cut -c1-120; upti ...` |
