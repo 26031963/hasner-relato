@@ -1,7 +1,19 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **24/12/2026 05:31** · publicado em **24/12/2026 05:30** (UTC-3)
+> Ultima resposta processada: **24/12/2026 05:32** · publicado em **24/12/2026 05:32** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 24/12 05:32 · sessao 1ec0cc9ec3b1 · LIMPEZA-3-ORIGEM-1212-2010 · verificador · origem=Code
+
+RESUMO: verde | fila 0 | proximo: registrar a nova decisão do LAÇO no RELATO | onde: CLAUDE.md:219 [nao verificado]
+
+**B1 fechado.** O estado que falhava era a decisão apoiada em um zero agregado, sem universo por competência. O x_4 identifica a foto da sombra de 24/12 às 04:00, com pessoas com fechamento em quatro empresas. Os universos são **704 na comp. 10, 660 na 11 e 608 na 12**. Em cada uma, a s7 afeta **0 colaboradores, 0 dias e 0 minutos**. A estratificação por causa fica vazia. O x_5 apresenta essa resposta na seção 2, antes de decidir «reduzir escopo» na seção 3. `CLAUDE.md:228-229,250-269` `x_4_medida_por_competencia.txt:20-25` `x_5_decisao_do_laco.md:10-28`
+
+**Conferência na cópia.** Os hashes recalculados de `app/` e das cinco subpastas coincidem com os valores que x_4 declara para s7 e main. Os hashes dos quatro arquivos alterados coincidem com os do diff fornecido. A busca em `app/`, fora de `app/docs/`, encontrou zero referências aos quatro arquivos. A comparação com a main usa os hashes do anexo. A repetição do `git diff` contra a main e a execução da sonda b ficam [nao verificado]. A s7 tem zero efeito atribuível sobre o gravado e o TXT. Quais competências já haviam sido exportadas e se havia erro anterior ficam [nao verificado]. `x_4_medida_por_competencia.txt:3-25` `x_5_decisao_do_laco.md:20-24`
+
+**Diff x_1 — nenhum outro bloqueio ou item novo de fila pelo 7b.** Mantenho os itens conferidos em x_3. A skill entrega a regra do aval, preserva as guardas de lease e recusa, e o selo cobre o texto vigente. A equivalência de títulos com outra formatação Markdown já está registrada como saldo do Code. `CLAUDE.md:166-178` `x_2_aval.txt:1` `.claude/skills/raias-e-pouso/SKILL.md:74-76` `bin/codex_pergunta.sh:1203-1214` `bin/tests/test_copias_por_obra.sh:4-7,41-61` `app/docs/RELATO.md:3955`
+
+A pétrea exige opus final com `APROVA-DIFF` antes do merge. O recibo, a suite inteira e a bateria de selos ficam [nao verificado]. O primeiro efeito da regra na origem e o teto de duas cópias por obra viva também ficam [nao verificado]. O total de 521 cópias não traz a distribuição por obra. `CLAUDE.md:175-178,344-355` `.claude/skills/raias-e-pouso/SKILL.md:67-75` `x_4_medida_por_competencia.txt:27` `app/docs/BACKLOG.md:3022`
 
 ## 24/12 05:31 · sessao 92c11916a816 · V3-BATERIA-DE-CASOS-PELA-REGRA · construtor · origem=Code
 
@@ -867,135 +879,4 @@ RESUMO: bloqueia 2 | fila 1 | proximo: sanar os bloqueios, comparar a fila real 
 
 **Fila 1 — ordem em empate.** A fila padrão e os exemplos do contador já podiam empatar sem desempate por PK. O RED usa ordem explícita por PK. Destino: conferir ordem e exemplos na comparação da sombra. `app/chamados/services/painel.py:109–115` `app/chamados/models.py:117–120` `app/chamados/services/juizes_do_dia.py:92–101` `app/chamados/tests/test_fila_por_causa.py:286–289`
 
-## 24/12 01:24 · sessao 6c44148528ad · ESMERIL-DA-FABRICA · construtor · origem=Code
-
-RESUMO: verde | proximo: Code roda a prova na VM e opus verifica o diff | onde: bin/tests/test_tentativa.sh:246
-
-### Diff e verificação local
-
-- `bin/tentativa.py` ficou com **220 linhas**. A unidade executa `pai -- /bin/bash …` com `OOMPolicy=stop`. O pai adota os órfãos, mantém o objeto `Popen` vivo, espera todos os descendentes e devolve o código da porta ou `128 + sinal`. A regra `verde` e a gravação do fechamento seguem nos mesmos pontos. `bin/tentativa.py:73`, `bin/tentativa.py:83`, `bin/tentativa.py:124`, `bin/tentativa.py:157`.
-- `bin/tests/test_tentativa.sh` ficou com **290 linhas**. C9 passou a exigir `timeout killed TERM`. O selo local passou em **6,49 s**, com rc 0 em C10, C12, C14, C15 e C19. O selo completo na VM, a inteira e a bateria de host completa ficam [nao verificado]. `bin/tests/test_tentativa.sh:5`, `bin/tests/test_tentativa.sh:214`, `bin/tests/test_tentativa.sh:282`.
-
-### RED por caso
-
-| Caso | Resultado |
-|---|---|
-| C16 | A prova fornecida registra falso verde na base para `stop`, `TERM` e `KILL`. O selo espera a porta sumir e comprova que o filho está vivo antes de parar a unidade. Confere rc 90, vermelho, duas linhas e o fim cru de cada parada. Execução na VM [nao verificado]. `x_2_prova.txt:6`, `bin/tests/test_tentativa.sh:162`, `bin/tests/test_tentativa.sh:169`, `bin/tests/test_tentativa.sh:246`. |
-| C17 | Controle positivo. O selo confere uma linha enquanto o filho está bloqueado e exige que o fechamento seja posterior à marca final do filho. Execução na VM [nao verificado]. `bin/tests/test_tentativa.sh:247`, `bin/tests/test_tentativa.sh:252`. |
-| C18 | O aval registra falso verde na base com `DefaultOOMPolicy=continue`. O selo aplica 64 MiB e swap zero pelo `systemd-run` de fachada e exige `oom-kill`, vermelho e rc 90. Execução na VM [nao verificado]. `x_1_aval.txt:2`, `bin/tests/test_tentativa.sh:256`. |
-| C19 | Na base, a primeira porta esperava rc 0 e recebeu rc 2 porque `pai` não existia. Na cópia, passaram as 100 portas instantâneas, a prova com a porta já coletável e a espera pelo filho tardio. `bin/tests/test_tentativa.sh:261`. |
-
-### Mutantes
-
-Os seis patches passaram em `git apply --check` sobre a cópia. P3, P4 e P6 foram executados em cópias temporárias. `bin/tentativa.py:124`, `bin/tentativa.py:157`, `bin/tests/test_tentativa.sh:261`.
-
-**P1 — A unidade executa a porta diretamente.** Deve derrubar C16 na VM [nao verificado]. `bin/tentativa.py:160`, `bin/tests/test_tentativa.sh:246`.
-
-```diff
---- a/bin/tentativa.py
-+++ b/bin/tentativa.py
-@@ -157,8 +157,7 @@
-         '-p', f'RuntimeMaxSec={args.teto}', '-p', 'TimeoutStopSec=60', '-p', 'OOMPolicy=stop',
-         '-p', f'StandardOutput=append:{RAIZ / evidencia}', '-p', 'StandardError=inherit',
-         '-p', f'ExecStopPost={gancho}', *[f'--setenv={nome}' for nome in args.env],
--        f'--setenv=PATH={caminho}', '--', '/usr/bin/python3', '-B', str(SCRIPT), 'pai', '--',
--        '/bin/bash', str(pasta / PORTAS[args.tipo]), *args.argumentos[1:],
-+        f'--setenv=PATH={caminho}', '--', '/bin/bash', str(pasta / PORTAS[args.tipo]), *args.argumentos[1:],
-     ], env=ambiente_systemd(), start_new_session=True)
-     _, fechamentos, integro = le(tentativa)
-     if verde(fechamentos, integro): [nao verificado]
-```
-
-**P2 — A unidade perde `OOMPolicy=stop`.** Deve derrubar C18 na VM [nao verificado]. `bin/tentativa.py:157`, `bin/tests/test_tentativa.sh:256`.
-
-```diff
---- a/bin/tentativa.py
-+++ b/bin/tentativa.py
-@@ -154,7 +154,7 @@
-         'systemd-run', '--user', '--wait', '--collect', '--quiet', '--expand-environment=no',
-         '--unit', unidade(tentativa), '--description', f'{args.obra} {args.passo} {args.tipo}',
-         '--working-directory', str(pasta), '-p', 'Type=exec', '-p', 'ExitType=cgroup',
--        '-p', f'RuntimeMaxSec={args.teto}', '-p', 'TimeoutStopSec=60', '-p', 'OOMPolicy=stop',
-+        '-p', f'RuntimeMaxSec={args.teto}', '-p', 'TimeoutStopSec=60',
-         '-p', f'StandardOutput=append:{RAIZ / evidencia}', '-p', 'StandardError=inherit',
-         '-p', f'ExecStopPost={gancho}', *[f'--setenv={nome}' for nome in args.env],
-         f'--setenv=PATH={caminho}', '--', '/usr/bin/python3', '-B', str(SCRIPT), 'pai', '--',
-```
-
-**P3 — O pai guarda só o PID e solta `Popen`.** C19 falhou com rc 90 onde esperava 0. `bin/tentativa.py:127`, `bin/tests/test_tentativa.sh:261`.
-
-```diff
---- a/bin/tentativa.py
-+++ b/bin/tentativa.py
-@@ -124,14 +124,14 @@
- def pai(comando):
-     if ctypes.CDLL(None).prctl(36, 1, 0, 0, 0):  # subreaper para adotar os descendentes orfaos
-         return 90
--    porta = subprocess.Popen(comando)  # manter Popen vivo para o Python nao colher a porta antes do waitpid
-+    porta_pid = subprocess.Popen(comando).pid
-     codigo = 90
-     while True:
-         try:
-             pid, status = os.waitpid(-1, 0)
-         except ChildProcessError:
-             return codigo  # so volta quando nenhum descendente sobrou
--        if pid == porta.pid:
-+        if pid == porta_pid:
-             codigo = os.waitstatus_to_exitcode(status)
-             codigo = codigo if codigo >= 0 else 128 - codigo
- 
-```
-
-**P4 — O pai retorna assim que colhe a porta.** C19 falhou com `pai voltou antes do filho`. C16 na VM [nao verificado]. `bin/tentativa.py:134`, `bin/tests/test_tentativa.sh:246`, `bin/tests/test_tentativa.sh:278`.
-
-```diff
---- a/bin/tentativa.py
-+++ b/bin/tentativa.py
-@@ -133,7 +133,7 @@
-             return codigo  # so volta quando nenhum descendente sobrou
-         if pid == porta.pid:
-             codigo = os.waitstatus_to_exitcode(status)
--            codigo = codigo if codigo >= 0 else 128 - codigo
-+            return codigo if codigo >= 0 else 128 - codigo
- 
- def lanca(args):
-     if (RAIZ / '.git').is_file():
-```
-
-**P5 — O pai deixa de adotar órfãos.** Deve derrubar C16 na VM [nao verificado]. `bin/tentativa.py:125`, `bin/tests/test_tentativa.sh:246`.
-
-```diff
---- a/bin/tentativa.py
-+++ b/bin/tentativa.py
-@@ -122,8 +122,6 @@
- 
- 
- def pai(comando):
--    if ctypes.CDLL(None).prctl(36, 1, 0, 0, 0):  # subreaper para adotar os descendentes orfaos
--        return 90
-     porta = subprocess.Popen(comando)  # manter Popen vivo para o Python nao colher a porta antes do waitpid
-     codigo = 90
-     while True:
-```
-
-**P6 — O pai devolve sempre zero ao terminar a espera.** C19 falhou com rc 0 onde esperava 1. `bin/tentativa.py:133`, `bin/tests/test_tentativa.sh:264`.
-
-```diff
---- a/bin/tentativa.py
-+++ b/bin/tentativa.py
-@@ -130,7 +130,7 @@
-         try:
-             pid, status = os.waitpid(-1, 0)
-         except ChildProcessError:
--            return codigo  # so volta quando nenhum descendente sobrou
-+            return 0  # so volta quando nenhum descendente sobrou
-         if pid == porta.pid:
-             codigo = os.waitstatus_to_exitcode(status)
-             codigo = codigo if codigo >= 0 else 128 - codigo
-```
-
-O selo continua como único leitor externo encontrado para o registro. `suite_impacto_host.sh` repassa a linha pelo prefixo `DISPENSADOS `, e seu teste usa um selo sintético. `bin/tests/test_tentativa.sh:34`, `bin/tests/test_tentativa.sh:123`, `bin/suite_impacto_host.sh:75`, `bin/tests/test_suite_impacto.py:761`.
-
-LEI-AKITA: origem=supervisão da unidade (`bin/tentativa.py:124`), testemunha=estado bruto do systemd (`bin/tentativa.py:83`), RED=C19 local e C16/C18 na VM [nao verificado] (`bin/tests/test_tentativa.sh:246`), quem-mais-le=selo e repasse de `DISPENSADOS` (`bin/tests/test_tentativa.sh:34`, `bin/suite_impacto_host.sh:75`), juizes novos=0 (`bin/tentativa.py:73`), padrao=n/a (instrumento).
-
-_6971 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6972 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
