@@ -732,6 +732,7 @@ Estavam no indice como vigentes e alguma clausula nao tem efeito. Gerada do ESTA
 - `CERTIFICADO-IMPACTO-TERMOMETRO` -> **L-114**
 - `R1-BALDE-A` -> **L-115**
 - `VINCULO-INICIO-DECLARADO` -> **L-112**
+- `PAGINA-SUPERVISAO-NO-CODE-2412-1035` (corte de 24/12, obra GESTAO-DE-CAMPO-POSTOS: a tela dos postos do supervisor reabre por uma volta, escrita pela sessao; depois de gravar a porta rele o dono de todos os postos pedidos e, se o supervisor foi desligado no meio, o ato inteiro volta; as dispensas valem so para esta volta e ate 26/12 18:58; sem lei nova)
 
 ## CCT escrita -- clausulas de ponto/folha por instrumento (aval CCT-EM-LEI-1112-0155; NAO sao L-NNN)
 
