@@ -1,7 +1,39 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **24/12/2026 02:02** · publicado em **24/12/2026 02:02** (UTC-3)
+> Ultima resposta processada: **24/12/2026 02:04** · publicado em **24/12/2026 02:04** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 24/12 02:04 · sessao ac397c60cf15 · CUSTO-DE-COORDENACAO-TURNOS-1012-0235 · verificador · origem=Code
+
+RESUMO: vermelho | proximo: devolver ao chat a divergência no despacho da tabela da DIA | onde: CLAUDE.md:299
+
+1. **Alcance do item (2).** Para as duas entregas, até 26/12 às 18:58, o texto afasta o trecho “nao abre agente opus novo” do LEITURA (2), os itens (1) e (5) e a proibição de substituir o verificador de volta do CODEX-SO-CONSTROI-V2, e o `CODEX_PAPEL=verificador` da cura-e-selos 5(a). Ainda vale o “O resto segue”. O CODEX item 2 mantém “CODEX (primeiro, sempre)” e limita a exceção de leitura ao Sonnet. No estado medido, “nenhum rc LIMITE vivo”. `anexo:x_1_aval.txt:3–4` · `anexo:x_2_avais_citados.txt:41–46,60` · `.claude/skills/cura-e-selos/SKILL.md:38–41` · `CLAUDE.md:325–338` · `anexo:x_3_estado.md:5`
+
+2. **Tabela da DIA.** A RAIAS 3 diz “Leitura, censo, sonda e espera em subagente sao recusadas” e remete ao CODEX item 2. Para a verificação da volta da GESTAO, cabe `subagent_type: verificador`, `PAPEL: verificar`, obra no pedido e modelo da sessão ou herdado. Para a tabela, o aval pede “a leitura da tabela”. O rótulo pode passar pela guarda, que extrai o papel do pedido, mas a conduta exige trabalho de verificação de fato. A dispensa do LEITURA (2) deixa essa divergência viva. `CLAUDE.md:293–300,335–337` · `bin/disjuntor.py:4167–4195` · `anexo:x_1_aval.txt:3–4` · `app/docs/LEIS.md:62`
+
+3. **B3.** Convive. A sessão confere os achados e registra classe, motivo, destino e linha no RELATO. **Fila de redação:** “contador do B3” se lê como o contador de *voltas Codex procedentes*. Ele exige recibo da chamada, com papel de verificador e SHA da resposta. A triagem do Opus no RELATO fica fora dessa contagem. O B3 também conta reprovações de leitura final em separado. `anexo:x_1_aval.txt:4` · `.claude/skills/cura-e-selos/SKILL.md:42–50` · `bin/disjuntor.py:1701–1708,1952–1966`
+
+4. **Troca de conta e V1.** Sim. O LEITURA (4) diz “Uma linha no topo do RELATO me pede a troca da conta”. O V2 retira o item inteiro, distribui a espera e a retomada nos itens (1), (3) e (5) e diz “Substitui o CODEX-NO-FIM-OPUS-VERIFICA-2412-0148 inteiro”. Nenhum item do V1 segue vigente por si. O inventário literal do V1 está [nao verificado]. `anexo:x_2_avais_citados.txt:62` · `anexo:x_1_aval.txt:1,3–7`
+
+5. **OMITI.** Os dois motivos conferem. O QUEIMA consta como “encerrado 23/12 23:33” no anexo, e o 0750 como “substituido inteiro”. A ESCALADA suspende a regra das três voltas e preserva um agente para o mapa da causa A “so se a causa A for abrir”. Isso deixa intacta a divergência da tabela, que esperava medição na sombra. A abertura da causa A está [nao verificado]. `anexo:x_1_aval.txt:12` · `anexo:x_2_avais_citados.txt:3,22,73–76` · `anexo:x_3_estado.md:4` · `app/docs/CORTES.md:1231`
+
+6. **Alterações.** Nenhum item pede mudança de código, hook, portão, skill ou `CLAUDE.md`. O texto é “Conduta, sem obra e sem mudar codigo, hook, portao ou dial”. **Fila de redação:** a conferência pelo Opus cabe como parecer textual. Onde o AVAL-CONFERIDO for exigível, vale “prova da chamada real do Codex pelo wrapper e recibo valido” ou “dispensa literal do Ronald”. `anexo:x_1_aval.txt:1,8–10` · `CLAUDE.md:239–242`
+
+## 24/12 02:03 · sessao 03d7f0b2d0fb · GESTAO-DE-CAMPO · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar test_ruff_zero | onde: app/core/tests/test_supervisao_campo.py:234
+
+```diff
+@@ app/core/tests/test_supervisao_campo.py:234 @@
+-        posto = self.posto('Centro', praca=self.londrina)
++        self.posto('Centro', praca=self.londrina)
+```
+
+LEI-AKITA: origem=app/core/tests/test_supervisao_campo.py:234, testemunha=app/core/tests/test_contract_esmeril.py:24, RED=test_ruff_zero, quem-mais-le=nenhum, juizes novos=0, padrao=single source of truth (app/docs/PLANO-PADROES.md:55).
+
+Ruff 0.17.4 executado diretamente mostrou F841 na base e passou na cópia. O contrato via Django e a versão fixada 0.16.4 ficam [nao verificado]. app/core/tests/test_contract_esmeril.py:23, app/requirements.txt:34.
+
+AST e `git diff --check` passaram. O diff tem uma linha trocada, `find app -name __pycache__` saiu vazio e há zero mutantes novos. app/core/tests/test_supervisao_campo.py:234.
 
 ## 24/12 02:02 · sessao 3ecec92d2556 · IA-LEITURAS-LENTAS · verificador · origem=Code
 
@@ -1950,225 +1982,4 @@ Cada tripla contém **colabs distintos, dias-colab distintos e linhas**, nessa o
 
 Conferi as 247 linhas com `ast.parse` em memória. A execução e a duração em produção ficam [nao verificado]. O preparo segue o `tenant_command shell` da porta e a transação somente leitura do anexo. A janela é chamada por colaborador porque o leitor aceita um colaborador por vez. A classificação de ausência roda apenas sobre as divergências cobertas. A sonda limita a execução a cerca de um minuto e propaga o erro se estourar o prazo. [bin/sonda_leitura.sh:235] [x_2_sonda_exemplo.txt:6, anexo] [app/chamados/services/janela_colab.py:49] [app/chamados/services/silencio_ausencia.py:52]
 
-## 24/12 00:53 · sessao d93381eed872 · GESTAO-DE-CAMPO · construtor · origem=Code
-
-RESUMO: achado | proximo: Code roda RED, mutantes e suite nas pistas, com verificacao final do opus | onde: app/colaboradores/services/estrutura.py:205
-
-## Diff
-
-- Atribuir trava o colaborador pela porta canônica e depois os postos em ordem de PK, com `FOR NO KEY UPDATE`. A situação do colaborador é lida depois da trava, por consulta simples. A precedência das recusas segue a mesma: posto inativo, colaborador inativo, posto que já ganhou supervisor. A trava do colaborador é exclusiva de atribuir. `app/colaboradores/services/estrutura.py:205`, `app/colaboradores/services/estrutura.py:212`, `app/colaboradores/services/estrutura.py:220`, `app/chamados/models.py:3239`.
-- A busca da gaveta usa `qs_colaborador` para nome sem acento e em qualquer ordem, matrícula ou CPF. Filtra ativos, ordena por nome e PK e lê até 31 pessoas para exibir até 30. A contagem de consultas em execução fica [nao verificado]. `app/core/busca.py:116`, `app/core/views_supervisao_campo.py:144`, `app/core/views_supervisao_campo.py:147`.
-- O teste do hub confere os três botões vizinhos do cartão. O teste do quadro junta os espaços antes de procurar `1 pessoa ativa`. `app/core/tests/test_supervisao_campo.py:63`, `app/core/tests/test_supervisao_campo.py:230`.
-
-## RED por teste [nao verificado]
-
-| Caso | Motivo do RED na base |
-| --- | --- |
-| `test_zero_trava_fora_de_trava_na_ordem` | O anexo registra a trava direta do colaborador em `_executar_supervisao`. `app/chamados/tests/test_e1_v7_catracas.py:387`. |
-| `test_atribuir_trava_colaborador_antes_dos_postos_e_rele_situacao` | A primeira trava esperada é a do colaborador. Na base, a primeira é a do posto. O caso captura o SQL do ato e usa a guarda de suporte a `FOR NO KEY UPDATE`. Execução [nao verificado]. `app/colaboradores/tests/test_porta_posto_supervisor.py:73`. |
-| `test_entrada_entre_passe_livre_e_auditoria_e_duas_cascas` | O anexo registra que a comparação encontrava Auditoria no menu lateral, antes do cartão. `app/core/tests/test_supervisao_campo.py:63`, `app/templates/base.html:210`, `app/templates/core/config/hub.html:14`. |
-| `test_quadro_e_gaveta_tem_consultas_fixas_e_pessoas_ativas` | O anexo registra a falha da comparação literal. O HTML quebra a linha entre o número e o rótulo. `app/core/tests/test_supervisao_campo.py:216`, `app/templates/core/config/supervisao_campo.html:51`. |
-| `test_MORDE_o_numero_de_buscas_a_mao_nao_cresce` | O anexo registra `0 -> 1` por causa de `nome__icontains` na view. A lista de referência do censo segue como na base. `app/core/tests/test_contract_busca.py:34`, `app/core/tests/test_contract_busca.py:66`, `app/core/views_supervisao_campo.py:144`. |
-| `test_busca_da_gaveta_acha_nome_sem_acento_e_fora_de_ordem_so_ativo` | A busca literal por `simoes lucia` não encontra `Lúcia Simões`. O caso exige que o único botão leve à pessoa ativa entre as duas homônimas. Execução [nao verificado]. `app/core/tests/test_supervisao_campo.py:121`. |
-
-O AST dos quatro arquivos passou, `git diff --check` saiu limpo e `find app -name __pycache__` voltou vazio. Os seis patches passaram em `git apply --check` na raiz da cópia. Django, banco e navegador ficaram sem execução local. O RED dos casos novos, o verde da suíte e as falhas sob mutação ficam [nao verificado]. `app/colaboradores/services/estrutura.py:205`, `app/colaboradores/tests/test_porta_posto_supervisor.py:74`, `app/core/views_supervisao_campo.py:144`, `app/core/tests/test_supervisao_campo.py:121`.
-
-## Quem mais lê
-
-- A parcial da gaveta lê `pessoas` e `mais_pessoas` para montar os botões e o aviso de refinamento. A tela abre a busca geral, por praça ou por posto. `app/templates/core/config/partials/_supervisao_campo_gaveta.html:23`, `app/templates/core/config/partials/_supervisao_campo_gaveta.html:42`, `app/templates/core/config/supervisao_campo.html:12`.
-- As três rotas chegam a `gravar`, que chama a porta de cada gesto. O quadro e a gaveta consultam os donos, e o escritor os relê para a trilha. A busca central também atende à busca formatada, à IA e à mensageria. `app/core/urls.py:48`, `app/core/views_supervisao_campo.py:156`, `app/core/views_supervisao_campo.py:25`, `app/core/views_supervisao_campo.py:138`, `app/colaboradores/services/estrutura.py:293`, `app/core/busca.py:152`, `app/core/views_ia.py:244`, `app/api/views_mensageria.py:813`.
-
-LEI-AKITA: origem=app/colaboradores/services/estrutura.py:182 e app/core/views_supervisao_campo.py:128, testemunha=app/chamados/models.py:3239 e app/core/busca.py:116, RED=app/colaboradores/tests/test_porta_posto_supervisor.py:74 e app/core/tests/test_supervisao_campo.py:121, quem-mais-le=app/core/urls.py:45 e app/templates/core/config/partials/_supervisao_campo_gaveta.html:23, juizes novos=0, padrao=single source of truth
-
-## Mutantes
-
-### M1
-
-`test_atribuir_trava_colaborador_antes_dos_postos_e_rele_situacao` deve acusar a falta da trava dos postos. `app/colaboradores/tests/test_porta_posto_supervisor.py:81`.
-
-```diff
---- a/app/colaboradores/services/estrutura.py
-+++ b/app/colaboradores/services/estrutura.py
-@@ -208,5 +208,5 @@
- 
-         # Serializa os atos sobre o posto e permite que outras linhas o referenciem por FK.
--        postos = dict(Posto.objects.select_for_update(no_key=True).filter(pk__in=ids)
-+        postos = dict(Posto.objects.filter(pk__in=ids)
-                       .order_by('pk').values_list('pk', 'ativo'))
-         if len(postos) != len(ids) or not all(postos.values()):
-```
-
-### M10
-
-O mesmo caso deve acusar a primeira trava na tabela dos postos. `app/colaboradores/tests/test_porta_posto_supervisor.py:85`.
-
-```diff
---- a/app/colaboradores/services/estrutura.py
-+++ b/app/colaboradores/services/estrutura.py
-@@ -203,11 +203,11 @@
-         if not ids:
-             raise SupervisaoRecusada('Escolha pelo menos um posto.')
-+        # Serializa os atos sobre o posto e permite que outras linhas o referenciem por FK.
-+        postos = dict(Posto.objects.select_for_update(no_key=True).filter(pk__in=ids)
-+                      .order_by('pk').values_list('pk', 'ativo'))
-+
-         if acao == _POR_SUPERVISAO:
-             from chamados.models import PerguntaDisputa
-             PerguntaDisputa.trava_na_ordem(supervisor_id)
--
--        # Serializa os atos sobre o posto e permite que outras linhas o referenciem por FK.
--        postos = dict(Posto.objects.select_for_update(no_key=True).filter(pk__in=ids)
--                      .order_by('pk').values_list('pk', 'ativo'))
-         if len(postos) != len(ids) or not all(postos.values()):
-             motivo = _CONFLITO_DESFAZER if eventos else 'Um posto não está mais ativo.'
-```
-
-### M11
-
-O mesmo caso deve acusar `FOR UPDATE` na segunda trava. `app/colaboradores/tests/test_porta_posto_supervisor.py:87`.
-
-```diff
---- a/app/colaboradores/services/estrutura.py
-+++ b/app/colaboradores/services/estrutura.py
-@@ -208,5 +208,5 @@
- 
-         # Serializa os atos sobre o posto e permite que outras linhas o referenciem por FK.
--        postos = dict(Posto.objects.select_for_update(no_key=True).filter(pk__in=ids)
-+        postos = dict(Posto.objects.select_for_update().filter(pk__in=ids)
-                       .order_by('pk').values_list('pk', 'ativo'))
-         if len(postos) != len(ids) or not all(postos.values()):
-```
-
-### M12
-
-O mesmo caso deve acusar a leitura de situação antes da primeira trava. `app/colaboradores/tests/test_porta_posto_supervisor.py:95`.
-
-```diff
---- a/app/colaboradores/services/estrutura.py
-+++ b/app/colaboradores/services/estrutura.py
-@@ -205,4 +205,5 @@
-         if acao == _POR_SUPERVISAO:
-             from chamados.models import PerguntaDisputa
-+            recebedor_ativo = Colaborador.objects.filter(pk=supervisor_id, situacao='ativo').exists()
-             PerguntaDisputa.trava_na_ordem(supervisor_id)
- 
-@@ -218,5 +219,5 @@
-             destinos = _destinos_do_desfazer(eventos, donos)
-         elif acao == _POR_SUPERVISAO:
--            if not Colaborador.objects.filter(pk=supervisor_id, situacao='ativo').exists():
-+            if not recebedor_ativo:
-                 raise SupervisaoRecusada('O colaborador precisa estar ativo para receber postos.')
-             if so_sem_supervisor and donos:
-```
-
-### M13
-
-`test_busca_da_gaveta_acha_nome_sem_acento_e_fora_de_ordem_so_ativo` deve receber também o botão da pessoa desligada. `app/core/tests/test_supervisao_campo.py:129`.
-
-```diff
---- a/app/core/views_supervisao_campo.py
-+++ b/app/core/views_supervisao_campo.py
-@@ -142,5 +142,5 @@
-     pessoas = ()
-     if q and not aviso:
--        pessoas = list(qs_colaborador(q).filter(situacao='ativo').order_by('nome', 'pk')[:31])
-+        pessoas = list(qs_colaborador(q).order_by('nome', 'pk')[:31])
-     return render(request, _GAVETA, {
-         'buscando': True, 'url_painel': request.get_full_path(),
-```
-
-### M14
-
-O mesmo caso deve perder o nome ativo com acento quando a consulta inverte as palavras. A catraca da busca também deve acusar `0 -> 1`. `app/core/tests/test_supervisao_campo.py:128`, `app/core/tests/test_contract_busca.py:66`.
-
-```diff
---- a/app/core/views_supervisao_campo.py
-+++ b/app/core/views_supervisao_campo.py
-@@ -14,5 +14,4 @@
- from colaboradores.services import estrutura
- from core import filtro
--from core.busca import qs_colaborador
- 
- _TEMPLATE = 'core/config/supervisao_campo.html'
-@@ -142,5 +141,6 @@
-     pessoas = ()
-     if q and not aviso:
--        pessoas = list(qs_colaborador(q).filter(situacao='ativo').order_by('nome', 'pk')[:31])
-+        pessoas = list(Colaborador.objects.filter(situacao='ativo', nome__icontains=q)
-+                       .select_related('empresa').order_by('nome', 'pk')[:31])
-     return render(request, _GAVETA, {
-         'buscando': True, 'url_painel': request.get_full_path(),
-```
-
-## 24/12 00:47 · sessao 84488a2d5389 · ENTRADA-LOTE6-2412 · leitura · origem=Code
-
-RESUMO: achado | proximo: RECONCILIAR-SEM-GATILHO — abrir a sonda de leitura dos três vigias por causa e nomear o produtor | onde: app/docs/BACKLOG.md:943
-
-A primeira abertura é de **leitura**. O número histórico de 112 chamados ainda precisa virar colabs, dias e minutos por competência. O caso com diferença monetária comprovada neste lote é col211 na 09/2026: 599 min no recálculo, 660 pela regra e 660 no gravado. O destino registrado em 23/12 é lista ao DP e caso na V3-BATERIA. [app/docs/RELATO-ARQUIVO.md:56771] [app/docs/RELATO.md:1529] [app/docs/BACKLOG.md:1779]
-
-**Base da leitura.** Usei a cópia indicada e o anexo `x_1_linhas.md`. A identidade Git da cópia e os arquivos brutos em `logs/` ficam [nao verificado]. As datas e números abaixo são os registrados no anexo ou na documentação da cópia. Onde a linha raspada de 23/12 acrescenta informação, indico a diferença. [x_1_linhas.md:943] [app/docs/BACKLOG.md:943]
-
-**Régua comum.** A sonda proposta em cada item usa a função real e agrupa por empresa e competência, com colabs distintos, dias-colab distintos e minutos por rubrica quando houver impacto apurável. O filtro é pela causa, confrontado com o universo inteiro e conferido na competência anterior. Os tetos abaixo são propostas para esta entrada, salvo quando há corte citado. Alterar `motor_calculo_v2.py`, o gravado de exportada ou dado de escala/vínculo exige `!` do Ronald. [CLAUDE.md:29] [CLAUDE.md:193] [CLAUDE.md:255] [app/docs/CORTES.md:816] [app/docs/CORTES.md:979] [app/docs/PROMPTS.md:4131]
-
-### 1. COBPARC-ATA-DEFASADA-09
-
-- **(0) Estado.** A linha antiga segue aberta no BACKLOG. O resíduo que ela nomeia, col211 ESTRUTURA, foi tratado em `PAR-NAO-ADJACENTE`, encerrada em 23/12 sem pouso. A cobertura parcial pousou em separado. O caso col926, dono BATIDA e dependente do bump, tem linha própria. Col638, col749 e col900 deixaram de reproduzir na árvore viva segundo o censo registrado. [app/docs/BACKLOG.md:931] [app/docs/BACKLOG.md:936] [app/docs/BACKLOG.md:1015] [app/docs/BACKLOG.md:1378] [nao verificado]
-- **(1) Hoje.** O pago de col211 está certo. A adjacência exigida por `_papeis_do_turno` ainda derruba o par com batida solta entre as pontas. A guarda da 09 protege o gravado. Valem L-085/L-087, o corte do par aninhado e a guarda L-092/L-113. [app/escala/utils.py:468] [app/escala/utils.py:480] [app/ponto/services/fechamento.py:39] [app/docs/LEIS.md:161] [app/docs/LEIS.md:183] [app/docs/LEIS.md:184] [app/docs/PROMPTS.md:2003]
-- **(2) Medida e sonda.** Controle de 01/11 13:48: FM09 íntegro. Em 23/12 08:34, abertas 10–01: 6 colabs, 7 dias, **0 min**. Na 09: 1 colab, 1 dia, **−61 min só no recálculo**. Na 08, 13 dos 14 dias careciam de valor diário gravado para a comparação. Para repetir, chamar `dono_da_divergencia` por dia, `apurar_por_fatia` para o realizado diário e `recalcular_fechamento_mes(somente_leitura=True, calcular_devido=True)` para as rubricas mensais, confrontando ata, `DiaPago` e mensal gravados. [app/docs/RELATO-ARQUIVO.md:55024] [app/docs/RELATO.md:1529] [app/ponto/management/commands/e6_oraculo.py:195] [app/ponto/services/fechamento.py:167] [app/ponto/services/fechamento.py:654]
-- **(3–5) Saída, dependência e teto.** **LISTA AO DP**, já registrada, e caso na V3-BATERIA. A pauta de pago x devido tem leitura seca. Zero voltas e zero arquivos de produto para a saída atual. Uma eventual cura de pareamento teria de passar pela DIA-DA-BATIDA-JUIZ-UNICO, com `escala/utils.py` e prova pela regra. Mudança no motor ou no gravado da 09 exige `!`. [app/docs/RELATO.md:1529] [app/docs/BACKLOG.md:1779] [app/docs/CORTES.md:1502] [app/pautas/management/commands/pauta_pago_x_devido_exportada.py:64] [CLAUDE.md:193] [CLAUDE.md:273]
-
-### 2. RECONCILIAR-SEM-GATILHO
-
-- **(0–1) Estado e caminho.** Viva como registro. O anexo acrescenta a ordem de 23/12 14:33 de sondar três vigias antes de nomear o dono. A cópia mantém o registro original de 27/11. O fluxo já trata a batida, a morte do filho e o consumidor de `EventoCelula` no evento. O vigia `reconciliar_chamados` ainda enumera premissa morta sem evento e distingue a retenção e a recusa de fechamento. [x_1_linhas.md:943] [app/docs/BACKLOG.md:943] [app/docs/RELATO-ARQUIVO.md:56771] [app/chamados/management/commands/reconciliar_chamados.py:5] [app/chamados/management/commands/reconciliar_chamados.py:71]
-- **(2) Medida e sonda.** **112 chamados** em 27/11, 17:22. Colabs, dias e minutos por competência [nao medido]. Os três candidatos na cópia são `reconciliar_chamados` pela sequência `_veredito_premissa` → retenção → `reconciliaria`, `reconciliar_perguntas_orfas` por `orfas_pela_lampada_sem_evento` e `fechar_becos_disputa --alarme` por `becos.classificar`. A identidade dos três citados na sonda raspada fica [nao verificado]. Colher PK e causa, deduplicar os resultados, separar evento pendente de falta de produtor e confrontar os dias com retenção e minutos da folha. [app/docs/RELATO-ARQUIVO.md:56771] [app/chamados/management/commands/reconciliar_chamados.py:69] [app/ponto/management/commands/reconciliar_perguntas_orfas.py:29] [app/chamados/management/commands/fechar_becos_disputa.py:27] [app/ponto/services/fechamento.py:654]
-- **(3–5) Saída, dependência e teto.** Primeira volta de leitura, zero arquivos tocados. Caso individual com ação cabe na porta alcançável do admin. A classe sem produtor continua candidata a **OBRA**, condicionada à medida. Se for premissa de turno, consome o juiz da DIA. Se for lâmpada ou âncora, conferir a dona O261/Contrato 20. **Lei falta**, se sobrar causa sem produtor: qual ato acorda a reconciliação nessa causa? Candidatas lidas: evento na origem pelo O-OUTBOX, escritor de estado único e vigia que conta. O arquivo de uma eventual cura depende dessa resposta: `chamados/signals.py`, `chamados/reconciliador.py` ou o emissor do evento são os pontos a conferir. Teto de construção [nao verificado]. [app/chamados/juizes.py:1913] [app/chamados/management/commands/reconciliar_chamados.py:5] [app/docs/BACKLOG.md:1040] [app/docs/BACKLOG.md:1943] [app/docs/CORTES.md:629] [CLAUDE.md:26] [CLAUDE.md:197] [CLAUDE.md:277]
-
-### 3. E1-ACERVO-5-GRUPOS-09
-
-- **(0–1) Estado e caminho.** Viva como passivo vetado. A E1 pousou com os limpos. A migração confere os dias velho, novo e dos membros datados do fato via `veto_de_competencia`, deixando o grupo inteiro fora e registrando o DIFF. Essa exclusão cumpre o aval de 08/11. [app/docs/BACKLOG.md:946] [app/docs/PROMPTS.md:1984] [app/docs/RELATO-ARQUIVO.md:47316] [app/chamados/management/commands/migrar_data_evento_dia_do_turno.py:315] [app/chamados/management/commands/migrar_data_evento_dia_do_turno.py:331] [nao verificado]
-- **(2) Medida e sonda.** Em 08/11, **5 grupos de 5 colabs** na empresa 2, 09/2026, confirmados fora no ensaio da E1. Dias e minutos [nao medido]. Usar `classificar`, o veto por grupo e `universo_do_fato` em leitura, com dias velho/novo e membros distintos; cruzar esses dias com `DiaPago` e a apuração seca. A descoberta da classe usa o veto, e os cinco IDs servem de controle. [app/docs/BACKLOG.md:946] [app/docs/RELATO-ARQUIVO.md:47354] [app/chamados/management/commands/migrar_data_evento_dia_do_turno.py:130] [app/chamados/management/commands/migrar_data_evento_dia_do_turno.py:315] [app/chamados/services/fio.py:2393] [app/ponto/services/fechamento.py:654]
-- **(3–5) Saída, dependência e teto.** **ESPERA !** para tratar o passivo pela REGEN-EM-EXPORTADA com DIFF. Pauta DP comporta eventual pago x devido. A data nova consome `dia_do_turno_da_batida`, portanto usa a resposta da DIA. Uma volta de levantamento sem edição. Se autorizado, o escopo a conferir é a migração, `chamados/services/fio.py` e a porta `ponto/portas/regen_exportada.py`. Teto de construção [nao verificado]. [app/docs/BACKLOG.md:946] [app/chamados/management/commands/migrar_data_evento_dia_do_turno.py:161] [app/ponto/portas/regen_exportada.py:186] [app/docs/LEIS.md:161] [CLAUDE.md:193] [CLAUDE.md:273]
-
-### 4. E1-A2-VAZIO-MEDIR
-
-- **(0–1) Estado e caminho.** Viva após o pouso da E1. A ponte A2 vazia ainda devolve a chave. A porta já distingue `origem_inexistente` e `origem_de_outro_colaborador`, mas o fecho e o universo ainda excluem por esse caminho só a origem retratada. A exclusão das duas outras causas já foi decidida no aval de 08/11. [app/docs/BACKLOG.md:949] [app/docs/PROMPTS.md:1987] [app/chamados/services/fio.py:2113] [app/chamados/services/fio.py:2135] [app/chamados/services/fio.py:2250] [app/chamados/services/fio.py:2352] [app/chamados/services/fio.py:2424] [nao verificado]
-- **(2) Medida e sonda.** [nao medido]. Instrumentar em memória `dia_do_turno_da_linha` para identificar o ramo A2 vazio, chamar `_episodio_sem_dia` para os dois motivos e comparar a participação em `fecho_do_fato` e `universo_do_fato`, inclusive na eleição da canônica. Reportar colabs, dias e minutos por competência, separando linhas sem dia comprovável. [app/chamados/services/fio.py:2090] [app/chamados/services/fio.py:2242] [app/chamados/services/fio.py:2317] [app/chamados/services/fio.py:2440] [app/ponto/services/fechamento.py:654]
-- **(3–5) Saída, dependência e teto.** O contador de recusa cabe no fluxo da E1. A exclusão da canônica é na origem. Fazer uma volta de leitura. O ramo que consome o dia da batida segue como **FATIA DE DIA-DA-BATIDA-JUIZ-UNICO**, com `chamados/services/fio.py` e selos E1 como escopo proposto. **Lei falta** para mudar a resposta da A2 vazia: o código admite a chave e o aval manda medir antes. Candidatas lidas: E1-FATO, regra vigente do fecho e recusa aprovada só para as duas origens inválidas. Teto de construção [nao verificado]. [app/docs/PROMPTS.md:1977] [app/docs/PROMPTS.md:1987] [app/docs/BACKLOG.md:949] [app/chamados/services/fio.py:2220] [app/chamados/tests/test_e1_v15c.py:133] [CLAUDE.md:11] [CLAUDE.md:273]
-
-### 5. JUIZ-DO-PAR-GRUPO-1
-
-- **(0–1) Estado e caminho.** Viva em parte. Pouso 1 `9ed75130` em 29/10. O detector já pede o dia e os turnos ao juiz, mas chama `_match_marcos(..., derivar=False)` na ocupação. `atribuir_global` também segue como resposta separada, com leitores no propositor, flip e reorganização. O corte exige RED e DIFF por migração. [app/docs/BACKLOG.md:958] [app/docs/RELATO-ARQUIVO.md:48962] [app/docs/PROMPTS.md:1598] [app/chamados/detector_anomalias.py:137] [app/chamados/detector_anomalias.py:196] [app/ponto/propositor.py:128] [app/ponto/services/flip_auto.py:243] [app/ponto/management/commands/propor_reorganizacao.py:107]
-- **(2) Medida e sonda.** Pouso 1 com DIFF zero. Em 29/10, o ensaio inicial do detector registrou **204 graves em 30 dias, 166 falsos**. É o resultado daquela tentativa. Frota atual em colabs, dias e minutos por competência [nao medido]. Comparar `detectar_batida_fora_escala`, `_match_marcos` e `atribuir_global` sobre as mesmas batidas, marcos e instante. Contar mudanças de ocupação, classe e emissão e medir as rubricas pela apuração seca. [app/docs/BACKLOG.md:958] [app/docs/RELATO-ARQUIVO.md:49122] [app/chamados/detector_anomalias.py:200] [app/escala/utils.py:617] [app/ponto/propositor.py:128] [app/ponto/services/fechamento.py:654] [nao verificado]
-- **(3–5) Saída, dependência e teto.** Aviso/lista ao DP para o caso isolado, como já decidido em 23/12. **FATIA DE DIA-DA-BATIDA-JUIZ-UNICO** para a entrada que usa o juiz do turno. A PIRAMIDE recebe eventual violação de registro e a V3-BATERIA recebe o caso pela regra. Proposta de uma volta inicial para o detector e seu RED, em `chamados/detector_anomalias.py` e no selo do grupo, com `escala/utils.py` apenas se a causa estiver no juiz. O corte exclui edição do motor e exige `!` para mudança na saída dele. [app/docs/RELATO.md:1591] [app/docs/BACKLOG.md:1223] [app/docs/BACKLOG.md:2421] [app/docs/CORTES.md:970] [app/docs/PROMPTS.md:1598] [CLAUDE.md:193]
-
-### 6. O261-COMPLEMENTO-[nome]
-
-- **(0–1) Estado e caminho.** Absorvida como obra independente pela `O261-E-CELULA-20-UM-DONO`. A e parte de D já têm `porta_alcancavel_do_dia`, que cruza a âncora na fila com a presença no app. B ganhou guarda em `lavrar_sem_turno_aberto` e escrita por `carimbar`, com F2 no ar em 01/11. O estoque segue distinguido no vigia. Para C, a abertura de contêiner novo pede chamado vivo, mas o reúso escolhe disputa aberta sem filtrar o estado do pai. A tentativa `1ae59d8c` ficou em cópia. [app/docs/PROMPTS.md:1685] [app/docs/BACKLOG.md:1040] [app/chamados/juizes.py:1913] [app/chamados/juizes.py:1950] [app/chamados/reconciliador.py:402] [app/chamados/services/vigia_fio.py:864] [app/chamados/services/disputa_emissao.py:580] [app/chamados/services/disputa_emissao.py:622] [app/docs/RELATO-ARQUIVO.md:48960]
-- **(2) Medida e sonda.** Em 29/10, dos 453 dias fio=colab, **159 tinham porta real, 290 estavam sob terminal e 4 sob vivo silenciado**. B: **2.970 perguntas em 227 colabs**. Para C, a contagem bruta de 5.740 e o recorte de 807 registrado no BACKLOG têm universos diferentes. O caso col292 preservava 254 min pagos. Em 01/11 o estoque F3 registrou 2.147 vivas com destino terminal, 719 em entregue. Minutos movidos por competência [nao medido]. Repetir com `censo_alcance`, `materializada_viva`, `chamado_que_lista`, `pergunta_viva`, `qs_na_fila` e `perguntas_do_app`; para C, separar na trilha o pai terminal no nascimento da âncora que terminou depois. [app/docs/RELATO-ARQUIVO.md:49052] [app/docs/BACKLOG.md:962] [app/docs/RELATO-ARQUIVO.md:55057] [app/chamados/services/vigia_fio.py:524] [app/chamados/services/vigia_fio.py:864] [app/chamados/services/fio.py:98] [app/chamados/juizes.py:936] [app/chamados/services/painel.py:158] [app/chamados/services/pergunta_no_app.py:46]
-- **(3–5) Saída, dependência e teto.** Porta do admin quando alcançável. Para o residual, **FATIA DE O261-E-CELULA-20-UM-DONO**, com o Contrato 20 e o O-OUTBOX como autoridades. `Resolver dia` da RESOLVER-F1 é caminho manual distinto da porta que o censo mede. Uma volta de leitura na dona; a sequência histórica é F0–F5. Eventual cura passa pelo emissor, `chamados/models.py` e vigia. Para o passivo F3 cuja célula acusa e cuja âncora já terminou, **lei falta** na escolha registrada entre reabrir e deixar morrer; candidatas lidas são a lâmpada/C6, o evento O-OUTBOX e a porta alcançável. Gravado de exportada exige `!`. [app/chamados/juizes.py:1939] [app/docs/BACKLOG.md:1040] [app/docs/BACKLOG.md:2586] [app/docs/CORTES.md:629] [app/docs/CORTES.md:636] [app/docs/RELATO-ARQUIVO.md:48084] [app/docs/RELATO-ARQUIVO.md:48085] [CLAUDE.md:193]
-
-### 7. E4-CAL-RETIDO-FOLHA-NO-LEITOR
-
-- **(0–1) Estado e caminho.** Absorvida pela E4-CALENDARIO-L1, no ar em 03/11, `c960973b`. `_classificar` saiu. A porta da célula lavra status e rótulo; `contexto_calendario` consome `status_dos_dias_lavrados`, conforme D4 e L-111. [app/docs/BACKLOG.md:1003] [app/docs/PROMPTS.md:1690] [app/docs/RELATO-ARQUIVO.md:48021] [app/colaboradores/services/calendario.py:77] [app/colaboradores/services/calendario.py:808] [app/ponto/portas/celula.py:1676] [app/docs/ADR/0002-celula-e-o-dia.md:21] [app/docs/LEIS.md:139]
-- **(2–5) Medida, saída e teto.** O pouso registrou catraca **5→3**; colabs, dias e minutos desta linha [nao medido]. Conferir por competência `contexto_calendario` contra o D4, com foco em dia sem certidão e falta, e verificar o valor na folha só nas divergências. **JA FAZ**. Zero voltas e zero arquivos para encerrar a linha. O121 trabalha o aceite e o alcance do calendário, enquanto este leitor já migrou. [app/docs/RELATO-ARQUIVO.md:48021] [app/ponto/status_dia.py:222] [app/ponto/status_dia.py:301] [app/docs/BACKLOG.md:1415] [app/docs/BACKLOG.md:1416] [CLAUDE.md:260] [nao verificado]
-
-### 8. E4-CAL-FALLBACK-STATUS-ROTULO
-
-- **(0–1) Estado e caminho.** Absorvida no mesmo pouso. A grade renderiza `dia.status_rotulo`, inclusive no `else` visual. O serviço recebe a frase do D4. Há um default para lavra sem frase, `ROTULO_STATUS[cel.status_dia]`, dentro do próprio D4. O segundo caminho de rótulo da grade saiu. [app/docs/BACKLOG.md:970] [app/docs/BACKLOG.md:1003] [app/docs/RELATO-ARQUIVO.md:48021] [app/colaboradores/services/calendario.py:952] [app/templates/colaboradores/partials/_calendario_grade.html:111] [app/ponto/status_dia.py:296] [app/docs/ADR/0002-celula-e-o-dia.md:8] [nao verificado]
-- **(2–5) Medida, saída e teto.** Colabs, dias e minutos [nao medido]. Sonda mínima: cruzar `status_dos_dias_lavrados`, o `status_rotulo` do contexto e o `title` renderizado; contar em separado a lavra sem frase que passa pelo default do núcleo. **JA FAZ** para a linha do leitor. Zero voltas e zero arquivos. O121 e RESOLVER-F1 tratam ações do calendário, com escopo distinto desse rótulo. [app/ponto/status_dia.py:222] [app/ponto/status_dia.py:299] [app/templates/colaboradores/partials/_calendario_grade.html:119] [app/docs/BACKLOG.md:1415] [app/docs/BACKLOG.md:2586] [CLAUDE.md:14]
-
-### 9. CORTE-B2-MEIA-RESPOSTA
-
-- **(0–1) Estado e caminho.** Viva como saldo, com desenho original superado: QUEIMA-UTIL de 17/11 manda usar a matriz K6/L-092 e DESLIGADO-NAO-TRAVA, sem porta nova. B2a pousou em 18/11; B2b ficou aberta. A L-130 já distingue instante sem texto de resposta válida, e a validação tem recusa de competência entregue. A existência de uma decisão auditada para todo o estoque [nao verificado]. [app/docs/BACKLOG.md:844] [app/docs/BACKLOG.md:846] [app/docs/BACKLOG.md:858] [app/docs/PROMPTS.md:2457] [app/docs/LEIS.md:153] [app/chamados/juizes.py:1731] [app/chamados/services/validacao.py:440] [nao verificado]
-- **(2) Medida e sonda.** 17/11 07:5x: **111 perguntas, 12 colabs e 14 chamados** na 09 entregue da empresa 2; **2 perguntas de 1 colab** na 10 aberta da empresa 3. Na cópia B2 o recorte segurava 0 chamados. Dias distintos e minutos [nao medido]. Usar `respondida_sem_texto`, `competencia_entregue` pelo dia do fato, `respostas_sem_veredito` e `retencao_da_retratacao`; medir os dias alcançados na apuração seca e manter a recontagem após decisão como medida pendente. [app/docs/RELATO-ARQUIVO.md:45325] [app/chamados/juizes.py:1731] [app/folha/export.py:670] [app/chamados/models.py:2082] [app/chamados/reconciliador.py:442] [app/ponto/services/fechamento.py:654]
-- **(3–5) Saída, dependência e teto.** **LISTA AO DP** para o estoque entregue. Uma volta de leitura da matriz existente, zero arquivos. Mudança estrutural de retenção ou validação segue a B2b e seus juízes; os pontos são `chamados/models.py`, `chamados/reconciliador.py` e `chamados/services/validacao.py`, sob o corte próprio da B2b. Escrita sobre gravado entregue exige `!`. [app/docs/LEIS.md:153] [app/docs/BACKLOG.md:846] [app/docs/BACKLOG.md:847] [app/docs/RELATO-ARQUIVO.md:45324] [CLAUDE.md:193]
-
-### 10. PAR-RELAMPAGO-RETROATIVO-27-11-A-10-12
-
-- **(0–1) Estado e caminho.** Viva, estacionada até palavra do Ronald. O cron atual usa `--dias 2 --apply`; o comando oferece dry e usa `par_completo_da_janela`/`par_completo` e `classificar_par_novo`. A janela corrente deixa de fora o intervalo histórico. O corte 13:38 citado no BACKLOG foi substituído na cadeia de avais do cron. [app/docs/BACKLOG.md:891] [app/config/crons.py:656] [app/ponto/management/commands/detectar_par_relampago.py:214] [app/ponto/management/commands/detectar_par_relampago.py:239] [app/docs/PROMPTS.md:3835] [app/docs/PROMPTS.md:3839]
-- **(2) Medida e sonda.** Em 12/12 13:46 foi registrado `exit 2` diário de 27/11 a 12/12 pelo argumento retirado. É medida de falha do cron. Colabs, dias e minutos afetados [nao medido]. Fixar o intervalo histórico e chamar `pares_relampago`, `varrer_pares_embutidos` e `classificar_par_novo(aplicar=False)` com o juiz do par. Agrupar pelo dia julgado, separar já listado, candidato e entregue, e cruzar eventual impacto com a apuração seca. [app/docs/RELATO.md:8213] [app/ponto/management/commands/detectar_par_relampago.py:18] [app/ponto/management/commands/detectar_par_relampago.py:153] [app/ponto/services/par_relampago_na_lista.py:225] [app/ponto/services/fechamento.py:654]
-- **(3–5) Saída, dependência e teto.** **ESPERA !** pelo retroativo. A saída existente é lista do admin, com Pauta DP no entregue. A
-
-[truncado em 20000 de 27961 caracteres]
-
-_6963 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6965 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
