@@ -1,7 +1,261 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **24/12/2026 01:54** · publicado em **24/12/2026 01:54** (UTC-3)
+> Ultima resposta processada: **24/12/2026 01:56** · publicado em **24/12/2026 01:57** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 24/12 01:56 · sessao 174f1121125d · GESTAO-DE-CAMPO · construtor · origem=Code
+
+RESUMO: achado | proximo: rodar RED na base, mutantes e suite nas pistas | onde: app/core/tests/test_smoke_supervisao_campo.py:172
+
+### Diff
+
+- A tela monta os eventos da gaveta uma vez, em `DOMContentLoaded`, nas duas cascas. O lote envia a praça exibida, inclusive quando a busca começou pela pílula de um posto. `app/templates/core/config/supervisao_campo.html:67`, `app/templates/core/config/supervisao_campo.html:164`, `app/templates/core/config/partials/_supervisao_campo_gaveta.html:29`, `app/templates/core/config/partials/_supervisao_campo_gaveta.html:66`.
+- A atribuição trava apenas os postos, em ordem de PK, com `FOR NO KEY UPDATE`. A situação do destinatário é lida depois. O lote recusa a operação inteira se a praça estiver ausente, for inválida ou divergir de algum posto. `estrutura.py` ficou com 23 inserções e 26 remoções. `app/colaboradores/services/estrutura.py:182`, `app/colaboradores/services/estrutura.py:206`, `app/colaboradores/services/estrutura.py:219`.
+- O Desfazer restaura `valor_antes['supervisor']`. Supervisor desligado provoca recusa integral, afastado pode voltar e posto antes solto volta a ficar solto. A chave `vinculo_ativo` saiu da escrita e da leitura da trilha. `app/colaboradores/services/estrutura.py:240`, `app/colaboradores/services/estrutura.py:275`, `app/colaboradores/services/estrutura.py:292`.
+- O ranking consulta `donos_dos_postos` uma vez para os postos das linhas do eixo supervisor. A gaveta conta quem está na empresa na mesma consulta que conta as pessoas ativas. Posto só com afastados aparece e entra no lote. `app/escala/services/furos_diarios.py:139`, `app/core/views_supervisao_campo.py:23`, `app/core/views_supervisao_campo.py:109`.
+
+### RED esperado
+
+| Caso | Falha esperada na BASE |
+|---|---|
+| R1 | Nas duas cascas, a inscrição dos eventos falha antes de existir o corpo da gaveta. O smoke verifica o console e a sequência de pedidos dos cinco gestos, servindo HTML das rotas reais. O último clique desfaz a retirada. O caso de desfazer o lote inteiro segue no teste da porta. `app/core/tests/test_smoke_supervisao_campo.py:126`, `app/core/tests/test_smoke_supervisao_campo.py:172`, `app/colaboradores/tests/test_porta_posto_supervisor.py:146`. |
+| R2 | `pg_blocking_pids` testemunha a atribuição à espera do posto. Quando a transação que segura o posto pede o colaborador, a ordem da BASE fecha o ciclo entre as duas conexões. `app/colaboradores/tests/test_porta_posto_supervisor.py:287`, `app/colaboradores/services/feriado_do_posto.py:364`, `app/chamados/models.py:3301`. |
+| R3 | A captura SQL da BASE contém a trava adicional do colaborador. O teste agora exige uma única trava de postos, por PK, e leitura simples da situação depois dela. `app/colaboradores/tests/test_porta_posto_supervisor.py:77`. |
+| R4 | A BASE aceita restaurar A desligado. No subcaso de A afastado, também reativa o vínculo de um desligado no outro posto, que a tela mostrava solto. A recusa exige a frase inteira e compara os vínculos e a trilha antes e depois. `app/colaboradores/tests/test_porta_posto_supervisor.py:166`. |
+| R5 | A BASE atribui três furos ao supervisor desligado. O teste espera esses furos em “(sem supervisor)”, um furo para o supervisor ativo e duas consultas. `app/colaboradores/tests/test_porta_posto_supervisor.py:259`. |
+| R6 | A BASE aceita o posto movido e o lote com praça ausente ou inválida. Na pílula de um posto, falta o marcador da praça. O teste exige esse marcador, recusa sem praça e atribuição com a praça exibida. `app/core/tests/test_supervisao_campo.py:206`, `app/core/tests/test_supervisao_campo.py:223`, `app/core/tests/test_supervisao_campo.py:233`. |
+| R7 | A BASE esconde o posto só com afastado e oferece um único posto no lote. O teste exige dois, mantendo escondido o posto só com desligado até pedir para mostrá-lo. `app/core/tests/test_supervisao_campo.py:249`. |
+
+O teste da trilha agora compara os dicionários completos para cobrar a retirada de `vinculo_ativo`. Os testes de lote existentes passaram a enviar a praça da fixture. O teste de mudança posterior continua usando o caso em que o dono voltou ao mesmo valor depois de outro ato, para cobrar a conferência da trilha em N8. `app/colaboradores/tests/test_porta_posto_supervisor.py:41`, `app/colaboradores/tests/test_porta_posto_supervisor.py:56`, `app/colaboradores/tests/test_porta_posto_supervisor.py:191`, `app/core/tests/test_supervisao_campo.py:184`.
+
+### Conferências e leitores
+
+- `ast.parse` passou nos seis arquivos Python da entrega. `git diff --check` passou, o smoke novo passou na checagem de whitespace avulsa e `find app -name __pycache__` saiu vazio. Os oito patches abaixo passaram individualmente em `git apply --check` contra a cópia. `app/colaboradores/services/estrutura.py:182`, `app/core/views_supervisao_campo.py:23`, `app/escala/services/furos_diarios.py:139`, `app/colaboradores/tests/test_porta_posto_supervisor.py:77`, `app/core/tests/test_supervisao_campo.py:206`, `app/core/tests/test_smoke_supervisao_campo.py:172`.
+- RED na BASE, verde da cópia, execução dos mutantes, suíte, cliques em produção e certificação pelo Code e pelo opus [nao verificado]. O smoke exige Chromium, conforme o molde vizinho. `app/core/tests/test_smoke_supervisao_campo.py:172`, `app/core/tests/test_smoke_chromium.py:143`.
+- Página e gaveta leem `_postos`, a busca consulta `donos_dos_postos` e o ranking passa a ler esse mesmo juiz. A regra de acesso do perfil `supervisor_posto` continua no leitor próprio. O Desfazer lê a trilha por ato e a escrita de `PostoSupervisor` segue pela porta registrada. `app/core/views_supervisao_campo.py:23`, `app/core/views_supervisao_campo.py:86`, `app/core/views_supervisao_campo.py:143`, `app/escala/services/furos_diarios.py:144`, `app/colaboradores/mixins.py:221`, `app/colaboradores/services/estrutura.py:194`, `app/core/portas.py:459`.
+
+LEI-AKITA: origem=app/colaboradores/services/estrutura.py:182 e app/templates/core/config/supervisao_campo.html:67, testemunha=app/colaboradores/services/estrutura.py:141 e app/colaboradores/services/desligamento.py:27, RED=R1–R7 nas linhas da tabela, quem-mais-le=app/core/views_supervisao_campo.py:23 e app/escala/services/furos_diarios.py:144 e app/colaboradores/mixins.py:221, juizes novos=0, padrao=single source of truth
+
+### Mutantes
+
+**N1 — Executa o script antes de o documento terminar.** R1 espera a falha no registro dos eventos da gaveta e acusa o erro de console. `app/core/tests/test_smoke_supervisao_campo.py:172`.
+
+```diff
+diff --git a/app/templates/core/config/supervisao_campo.html b/app/templates/core/config/supervisao_campo.html
+--- a/app/templates/core/config/supervisao_campo.html
++++ b/app/templates/core/config/supervisao_campo.html
+@@ -64,7 +64,7 @@
+ {% block scripts %}
+ {{ block.super }}
+ <script>
+-document.addEventListener('DOMContentLoaded', function () {
++(function () {
+   const pagina = document.getElementById('supervisao-campo');
+   const corpo = document.getElementById('drawer-geral-corpo');
+   const aviso = pagina.querySelector('[data-supervisao-aviso]');
+@@ -225,6 +225,6 @@
+     }
+   });
+   document.getElementById('drawer-geral').addEventListener('drawer:fechou', cancelarFiltro);
+-}, {once: true});
++})();
+ </script>
+ {% endblock %}
+```
+
+**N2 — Restaura a trava do colaborador antes dos postos.** R2 testemunha a espera que dá origem ao ciclo, e R3 detecta a segunda trava. `app/colaboradores/tests/test_porta_posto_supervisor.py:287`, `app/colaboradores/tests/test_porta_posto_supervisor.py:77`.
+
+```diff
+diff --git a/app/colaboradores/services/estrutura.py b/app/colaboradores/services/estrutura.py
+--- a/app/colaboradores/services/estrutura.py
++++ b/app/colaboradores/services/estrutura.py
+@@ -202,6 +202,10 @@
+         ids = set(postos_ids)
+         if not ids:
+             raise SupervisaoRecusada('Escolha pelo menos um posto.')
++        if acao == _POR_SUPERVISAO:
++            from chamados.models import PerguntaDisputa
++            PerguntaDisputa.trava_na_ordem(supervisor_id)
++
+         # Serializa os atos sobre o posto e permite que outras linhas o referenciem por FK.
+         postos = list(Posto.objects.select_for_update(no_key=True).filter(pk__in=ids)
+                       .only('ativo', 'praca_id').order_by('pk'))
+```
+
+**N3 — Desfaz sem conferir se o supervisor anterior foi desligado.** R4 exige a recusa integral com a frase do contrato. `app/colaboradores/tests/test_porta_posto_supervisor.py:166`.
+
+```diff
+diff --git a/app/colaboradores/services/estrutura.py b/app/colaboradores/services/estrutura.py
+--- a/app/colaboradores/services/estrutura.py
++++ b/app/colaboradores/services/estrutura.py
+@@ -240,7 +240,6 @@
+ def _destinos_do_desfazer(eventos, donos):
+     from django.db.models import Max
+ 
+-    from colaboradores.services.desligamento import esta_desligado
+     from core.models import LogAuditoria
+ 
+     ultimos = dict(LogAuditoria.objects.filter(modelo='PostoSupervisor', objeto_id__in=eventos).order_by()
+@@ -248,10 +247,7 @@
+     if any(ultimos.get(pk) != evento.pk or donos.get(pk) != evento.valor_depois['supervisor']
+            for pk, evento in eventos.items()):
+         raise SupervisaoRecusada(_CONFLITO_DESFAZER)
+-    destinos = {pk: evento.valor_antes['supervisor'] for pk, evento in eventos.items()}
+-    if esta_desligado(lote=set(destinos.values()) - {None}):
+-        raise SupervisaoRecusada('O supervisor de antes não está mais na empresa; nada foi desfeito.')
+-    return destinos
++    return {pk: evento.valor_antes['supervisor'] for pk, evento in eventos.items()}
+ 
+ 
+ def _gravar_supervisao(destinos, donos, *, restaurando):
+```
+
+**N4 — Restaura a leitura do vínculo ativo bruto no ranking.** R5 cobra os furos de um vínculo com desligado em “(sem supervisor)”. `app/colaboradores/tests/test_porta_posto_supervisor.py:259`.
+
+```diff
+diff --git a/app/escala/services/furos_diarios.py b/app/escala/services/furos_diarios.py
+--- a/app/escala/services/furos_diarios.py
++++ b/app/escala/services/furos_diarios.py
+@@ -137,20 +137,17 @@
+                 'colabs': 1, 'dias': r['dias'], 'prev': r['prev'], 'fur': r['fur'], 'orf': r['orf'],
+                 'pct': round(100.0 * r['fur'] / r['prev'], 1) if r['prev'] else 0.0} for r in rows]
+     elif eixo == 'supervisor':
+-        from colaboradores.services.estrutura import donos_dos_postos
+-
+-        rows = list(base.values('colaborador__posto_id').annotate(
+-            prev=Sum('marcos_previstos'), fur=Sum('marcos_furados'), colabs=Count('colaborador_id', distinct=True)))
+-        donos = donos_dos_postos({r['colaborador__posto_id'] for r in rows})
++        from colaboradores.models import PostoSupervisor
++        sup = {}
++        for ps in PostoSupervisor.objects.filter(ativo=True).select_related('supervisor'):
++            sup.setdefault(ps.posto_id, []).append(ps.supervisor)
++        rows = base.values('colaborador__posto_id').annotate(prev=Sum('marcos_previstos'), fur=Sum('marcos_furados'), colabs=Count('colaborador_id', distinct=True))
+         agg = {}
+         for r in rows:
+-            dono = donos.get(r['colaborador__posto_id'])
+-            k = dono.pk if dono else 0
+-            a = agg.setdefault(k, {'chave': k, 'nome': dono.nome if dono else '(sem supervisor)',
+-                                   'colabs': 0, 'prev': 0, 'fur': 0})
+-            a['colabs'] += r['colabs']
+-            a['prev'] += r['prev'] or 0
+-            a['fur'] += r['fur'] or 0
++            for s in sup.get(r['colaborador__posto_id'], []) or [None]:
++                k = s.id if s else 0
++                a = agg.setdefault(k, {'chave': k, 'nome': s.nome if s else '(sem supervisor)', 'colabs': 0, 'prev': 0, 'fur': 0})
++                a['colabs'] += r['colabs']; a['prev'] += r['prev'] or 0; a['fur'] += r['fur'] or 0
+         out = list(agg.values())
+         for a in out:
+             a['pct'] = round(100.0 * a['fur'] / a['prev'], 1) if a['prev'] else 0.0
+```
+
+**N5 — Aceita lote sem conferir a praça.** R6 cobra 409 para posto movido ou praça inválida ou ausente, inclusive na busca de um posto. `app/core/tests/test_supervisao_campo.py:206`, `app/core/tests/test_supervisao_campo.py:223`, `app/core/tests/test_supervisao_campo.py:233`.
+
+```diff
+diff --git a/app/colaboradores/services/estrutura.py b/app/colaboradores/services/estrutura.py
+--- a/app/colaboradores/services/estrutura.py
++++ b/app/colaboradores/services/estrutura.py
+@@ -205,8 +205,6 @@
+         # Serializa os atos sobre o posto e permite que outras linhas o referenciem por FK.
+         postos = list(Posto.objects.select_for_update(no_key=True).filter(pk__in=ids)
+                       .only('ativo', 'praca_id').order_by('pk'))
+-        if so_sem_supervisor and (not praca_id or any(posto.praca_id != praca_id for posto in postos)):
+-            raise SupervisaoRecusada('Um posto mudou de praça. Confira os postos novamente.')
+         if len(postos) != len(ids) or any(not posto.ativo for posto in postos):
+             motivo = _CONFLITO_DESFAZER if eventos else 'Um posto não está mais ativo.'
+             raise SupervisaoRecusada(motivo)
+```
+
+**N6 — Volta a usar apenas pessoas ativas para decidir se o posto está vazio.** R7 exige o posto só com afastado na gaveta e no lote. `app/core/tests/test_supervisao_campo.py:249`.
+
+```diff
+diff --git a/app/core/views_supervisao_campo.py b/app/core/views_supervisao_campo.py
+--- a/app/core/views_supervisao_campo.py
++++ b/app/core/views_supervisao_campo.py
+@@ -12,7 +12,6 @@
+ from colaboradores.mixins import tem_acao
+ from colaboradores.models import Colaborador, Posto
+ from colaboradores.services import estrutura
+-from colaboradores.services.desligamento import esta_desligado
+ from core import filtro
+ from core.busca import qs_colaborador
+ 
+@@ -22,11 +21,7 @@
+ 
+ def _postos():
+     postos = list(Posto.objects.filter(ativo=True).select_related('empresa', 'praca')
+-                 .annotate(
+-                     pessoas=Count('colaboradores', filter=Q(colaboradores__situacao='ativo')),
+-                     pessoas_na_empresa=Count('colaboradores', filter=~esta_desligado(
+-                         filtro=True, relacao='colaboradores')),
+-                 )
++                 .annotate(pessoas=Count('colaboradores', filter=Q(colaboradores__situacao='ativo')))
+                  .order_by('praca__nome', 'praca_id', 'nome', 'empresa__razao_social', 'pk'))
+     donos = estrutura.donos_dos_postos([posto.pk for posto in postos])
+     nomes = Counter(posto.nome.casefold() for posto in postos)
+@@ -106,7 +101,7 @@
+         entradas.pop('praca', None)
+     praca = pracas.get(praca_id)
+     vazios = request.GET.get('vazios') == '1'
+-    visiveis = [linha for linha in linhas if vazios or linha['posto'].pessoas_na_empresa]
++    visiveis = [linha for linha in linhas if vazios or linha['posto'].pessoas]
+     leitor = {'nome': lambda linha: linha['posto'].nome}
+     por_nome = filtro.aplicar(visiveis, {k: v for k, v in entradas.items() if k != 'praca'}, leitor)
+     contagens = Counter(linha['praca'].pk for linha in por_nome)
+```
+
+**N7 — Retira `select_for_update` dos postos.** R3 exige `FOR NO KEY UPDATE`, e R2 exige que a atribuição espere a transação que segura o posto. `app/colaboradores/tests/test_porta_posto_supervisor.py:77`, `app/colaboradores/tests/test_porta_posto_supervisor.py:287`.
+
+```diff
+diff --git a/app/colaboradores/services/estrutura.py b/app/colaboradores/services/estrutura.py
+--- a/app/colaboradores/services/estrutura.py
++++ b/app/colaboradores/services/estrutura.py
+@@ -203,7 +203,7 @@
+         if not ids:
+             raise SupervisaoRecusada('Escolha pelo menos um posto.')
+         # Serializa os atos sobre o posto e permite que outras linhas o referenciem por FK.
+-        postos = list(Posto.objects.select_for_update(no_key=True).filter(pk__in=ids)
++        postos = list(Posto.objects.filter(pk__in=ids)
+                       .only('ativo', 'praca_id').order_by('pk'))
+         if so_sem_supervisor and (not praca_id or any(posto.praca_id != praca_id for posto in postos)):
+             raise SupervisaoRecusada('Um posto mudou de praça. Confira os postos novamente.')
+```
+
+**N8 — Ignora mudanças posteriores ao ato.** O teste de Desfazer antigo exige recusa integral mesmo quando o dono voltou ao valor anterior após outros atos. `app/colaboradores/tests/test_porta_posto_supervisor.py:191`.
+
+```diff
+diff --git a/app/colaboradores/services/estrutura.py b/app/colaboradores/services/estrutura.py
+--- a/app/colaboradores/services/estrutura.py
++++ b/app/colaboradores/services/estrutura.py
+@@ -214,7 +214,7 @@
+         postos_ids = [posto.pk for posto in postos]
+         donos = {pk: dono.pk for pk, dono in donos_dos_postos(postos_ids).items()}
+         if eventos:
+-            destinos = _destinos_do_desfazer(eventos, donos)
++            destinos = _destinos_do_desfazer(eventos)
+         elif acao == _POR_SUPERVISAO:
+             if not Colaborador.objects.filter(pk=supervisor_id, situacao='ativo').exists():
+                 raise SupervisaoRecusada('O colaborador precisa estar ativo para receber postos.')
+@@ -237,17 +237,9 @@
+     return ato
+ 
+ 
+-def _destinos_do_desfazer(eventos, donos):
+-    from django.db.models import Max
+-
++def _destinos_do_desfazer(eventos):
+     from colaboradores.services.desligamento import esta_desligado
+-    from core.models import LogAuditoria
+-
+-    ultimos = dict(LogAuditoria.objects.filter(modelo='PostoSupervisor', objeto_id__in=eventos).order_by()
+-                   .values('objeto_id').annotate(ultimo=Max('pk')).values_list('objeto_id', 'ultimo'))
+-    if any(ultimos.get(pk) != evento.pk or donos.get(pk) != evento.valor_depois['supervisor']
+-           for pk, evento in eventos.items()):
+-        raise SupervisaoRecusada(_CONFLITO_DESFAZER)
++
+     destinos = {pk: evento.valor_antes['supervisor'] for pk, evento in eventos.items()}
+     if esta_desligado(lote=set(destinos.values()) - {None}):
+         raise SupervisaoRecusada('O supervisor de antes não está mais na empresa; nada foi desfeito.')
+```
 
 ## 24/12 01:54 · sessao 6d996a9ac5d0 · IA-LEITURAS-LENTAS · verificador · origem=Code
 
@@ -1986,29 +2240,4 @@ Nas sondas abaixo, a unidade é **colab distinto, colab-dia distinto e minutos p
 - **(2–3)** Seis chamados registrados em 26/11, sem somar aos seis de 24/11. Colabs, dias e minutos por competência [nao medido]. Sonda a mesma classe usando C6, K6, ata, decisões, batidas materializadas e `DiaPago`, confrontando a promessa da porta com o fato persistido. Para 40588, a sonda de 28/11 individualiza regeneração que suprimiu o intervalo e deixou perguntas anteriores à troca. Destinos já cortados da mesa/classe, sem repasse à supervisão antes da cura. `app/docs/BACKLOG.md:855`, `app/docs/BACKLOG.md:2930`, `app/docs/PROMPTS.md:2881`, `app/chamados/juizes.py:1595`, `app/folha/export.py:670`, `app/ponto/services/dia_pago.py:621`.
 - **(4–5)** Juntar uma volta curta de saldo à volta 2 da dona. Se o saldo de Resolver persistir, a alteração da porta é da RESOLVER-F1 por compartilhar simulação e escrita do veredito. Conferir `acoes_disputa.py`, `validacao.py`, `veredito_celula.py` e o caminho E2 já citado. O escopo proposto usa somente os leitores e as portas existentes, com a proibição do corte para exportada e juiz novo. `app/docs/BACKLOG.md:854`, `app/docs/BACKLOG.md:2586`, `app/docs/PROMPTS.md:2877`, `app/chamados/services/acoes_disputa.py:465`, `app/ponto/services/veredito_celula.py:545`.
 
-## 24/12 00:44 · sessao 8879eed30465 · - · - · origem=Ronald (tmux)
-
-### DESLIGAR-LIQUIDA-TUDO — viva não, JA FAZ
-
-- **(0)** O item (d) da O50 foi absorvido por DESLIGADO-PORTA-DO-CHAMADO. A fatia 1/2 está no ar desde 18/12, em `b4ba47a7c`. O passivo ficou na fatia 2/2, só registrada. `app/docs/BACKLOG.md:748,1524,2385`, `app/docs/PROMPTS.md:2223,3163,3994`, `app/docs/RELATO.md:14881`
-- **(1)** A tela e o cron chamam `executar_desligamento`. A cascata seleciona perguntas vivas e respostas sem veredito, usa `VIA_DESLIGAMENTO` e fecha disputas e chamados alcançados. O corte posterior trocou o chamado novo de revisão pelo histórico informativo. O DP recebe aviso com link para o histórico, que mostra dia, pergunta e resposta. `app/colaboradores/views.py:369,1623`, `app/colaboradores/management/commands/efetivar_desligamentos_agendados.py:45`, `app/colaboradores/services/desligamento.py:225,237,251,266,274`, `app/chamados/models.py:3744`, `app/templates/colaboradores/partials/painel_vinculo.html:66`, `app/docs/PROMPTS.md:3163`, `app/colaboradores/tests/test_desligamento_liquida_fio.py:54,280`
-- **(2)** Em 18/12 11:47, o RELATO registrou 415 chamados vivos de 202 desligados, sendo 244 abertos/em análise de 63 colabs e 171 registros de revisão. Os 48 chamados de 10 colabs eram o recorte emp2, comp. 11. Em 20/12 00:22, registrou 0 nascidos vivos para desligados desde o pouso, em controle de 409 chamados. Dias e minutos por competência [nao medido]. A sonda mínima usa o dry de `reparar_passivo_desligamento` e `universo_da_liquidacao`. Cruza data do fato da pergunta/âncora com `janela_atual` da empresa, separa registro informativo e dia ausente, conta colabs e colab-dias e cruza minutos lavrados com a lista de retenção, sem executar a cascata. `app/docs/RELATO.md:14883,2700,2708`, `app/chamados/management/commands/reparar_passivo_desligamento.py:24,37,48`, `app/ponto/janelas.py:72`, `app/folha/fora_da_folha.py:129`
-- **(3)–(5)** Saída já existente no histórico/aviso do DP. O passivo permanece dry, com `--apply` recusado. Zero voltas de construção para esta entrada. A porta atual toca vínculo, portanto uma expansão que mude o dado exige `!`; o aval posterior também veda tocar exportação, motor e batida. Sem dependência de um novo juiz das obras listadas para consultar o passivo. `app/colaboradores/services/desligamento.py:233,267,269,274`, `app/chamados/management/commands/reparar_passivo_desligamento.py:24`, `app/docs/PROMPTS.md:3994`, `CLAUDE.md:123,130,275`
-
-### RC1-3-FRACAO-14 — viva não, FECHAR
-
-- **(0)–(1)** Baixada em 12/12 às 21:32. O texto atual diz até três frações, uma com 14 dias ou mais. `AgendamentoFerias.clean` chama `violacoes_de_fracionamento`; a porta de agendar lê esse `clean` e o teste verifica texto e fronteira. O piso de cinco segue na FRAC5. `app/docs/BACKLOG.md:778`, `app/docs/RELATO.md:9223`, `app/templates/ferias/agendar.html:10`, `app/ferias/models.py:264,357`, `app/ferias/services.py:321`, `app/ferias/views.py:246,315`, `app/ferias/test_frac5_texto_agendar.py:35,41,49`, `app/docs/LEIS.md:407,415`, `app/docs/CORTES.md:655,663`, `app/docs/PROMPTS.md:2290`
-- **(2)–(5)** O corte de 14/11 registra 5 agendamentos e 0 fração abaixo de cinco, outra pergunta. Exposição ao texto antigo por competência [nao medido]. Para quantificar a classe, comparar `checar_fracionamento` com o critério da frase antiga em memórias de agendamentos, tomando `20+10` como fronteira demonstrada; contar colabs e dias por competência em `janela_atual` e conferir minutos lavrados via `DiaPago` quando disponíveis. O aviso já existe na tela. Zero voltas, nenhum arquivo a tocar e nenhum juiz compartilhado exigido pela baixa textual. `app/docs/CORTES.md:663`, `app/ferias/services.py:321`, `app/ferias/test_frac5_texto_agendar.py:41`, `app/ponto/janelas.py:72`, `app/ponto/models.py:286`, `app/docs/RELATO.md:9223`
-
-### CAL09-FILA — viva sim, FATIA DE DIA-DA-BATIDA-JUIZ-UNICO
-
-- **(0)–(1)** CAL09 pousou. Este saldo continua para a próxima obra do serviço de calendário. As chaves ainda são produzidas em `calendario.py:966–967`; o partial hoje usa `dia.batidas`/`dia.retratadas` e o teste cobre saída isolada. O comentário ainda generaliza “cauda do turno da véspera”: `_data_do_turno` mantém a data local sem turno anterior que cruza a meia-noite, ou se a saída órfã fica fora do envelope. `app/docs/BACKLOG.md:803`, `app/docs/RELATO-ARQUIVO.md:46101`, `app/colaboradores/services/calendario.py:874,955,966`, `app/templates/colaboradores/partials/_calendario_grade.html:131,136`, `app/ponto/turnos.py:292,300,319`, `app/colaboradores/tests/test_cal09_dia_so_com_saidas.py:43`
-- **(2)–(5)** [nao medido] em frota. Sonda `contexto_calendario` e sua `CargaDaJanela` em janelas da empresa, por classe só `S` e sem retratadas, separando dia civil e dia atribuído pelo juiz. Contar colabs e colab-dias por competência e confrontar o mesmo gravado via `rubricas_do_dia`, sinalizando ausência de lavratura. Saída visual já coberta. Proposta de uma volta junto da dona do juiz, coordenada com O121, que mexe no carregamento de turnos, e RESOLVER-F1, que usa a mesma carga. Censo de leitores e retirada pela L-111, com `calendario.py`, partial e teste de caracterização; sem necessidade de alterar `turnos.py`, motor, exportado, escala ou vínculo. `app/colaboradores/services/calendario.py:365,425,432,446,867`, `app/ponto/janelas.py:72`, `app/ponto/services/dia_pago.py:994`, `app/docs/RELATO.md:6`, `app/docs/LEIS.md:139`, `app/colaboradores/tests/test_calendario_caracterizacao.py:28`, `CLAUDE.md:275,278`
-
-### FRAC5-MINIMO-5 — viva sim, ESPERA !
-
-- **(0)–(1)** Correção guardada em `b7d6b6aed`, sem aval de pouso, confirmada na GRADE. O juiz atual aceita `[14,2]`; a remarcação passa pelo escritor sem `clean`, e aprovação chama `full_clean` com aviso se a materialização falhar. A correção humana de datas tem aviso para não congelar lançamento errado. `app/docs/BACKLOG.md:804,806`, `app/docs/GRADE-MESTRA.md:1817`, `app/docs/CORTES.md:663`, `app/ferias/models.py:264,374`, `app/ferias/test_frac5_texto_agendar.py:49`, `app/ferias/services.py:758,765,802`, `app/ferias/views.py:519`
-- **(2)** O corte de 14/11 registra 5 agendamentos e 0 fração <5. FRAC5-FILA registrou 40 colabs e 0 fração irregular no recorte em 13/12 23:42. Estoque histórico, dias e minutos por competência [nao medido]. Sonda lê períodos e agendamentos agendados/em gozo/concluídos, inclui histórico e compara `violacoes_de_fracionamento` com a classe aceita hoje que tem fração abaixo de cinco. Separa erro de quantidade ou ausência de fração >=14. Intersecta dias de cada fração com janelas da empresa e cruza a ausência pela FK e os minutos abonados em `DiaPago`. Sem política nova decidida, isso mede exposição do gravado; delta da mudança [nao medido]. `app/docs/CORTES.md:663`, `app/docs/BACKLOG.md:805–806`, `app/ferias/models.py:357,388,429`, `app/ferias/situacao.py:115`, `app/ponto/janelas.py:72`, `app/ponto/models.py:354`
-- **(3)–(5)** Cabe aviso e lista ao DP no fluxo existente. O mínimo está registrado na lei material; **lei falta** para decidir o novo pouso e o efeito operacional nas portas. Candidatas registradas: manter aviso e correção guardada ou autorizar recusa ao criar/remarcar e aviso de aprovação sem agendamento. Zero voltas autorizadas. Se houver corte após a medida, teto proposto de duas voltas, primeiro concentrando juiz, portas, aviso e testes em `ferias/models.py`, `services.py`, `situacao.py` e telas; segunda para histórico e DIFF. Sem dependência direta identificada das vivas citadas e sem mudança direta em motor, escala ou vínculo. A ausência materializada alimenta folha, portanto qualquer intervenção no gravado/exportado exigiria aval próprio. `app/docs/LEIS.md:852`, `app/docs/RELATO.md:17456–17462`, `app/docs/BACKLOG.md:805–806`, `app/ferias/models.py:388`, `CLAUDE.md:123,130,271,278`
-
-_6960 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6961 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
