@@ -6,10 +6,13 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 24/12/2026 13:48:34.** Transcript: `28e1af9d-55cb-4414-8a5d-5ff75234b941.jsonl` (12.4 MB). Acoes na janela: **351**.
+**Medido em 24/12/2026 13:53:37.** Transcript: `28e1af9d-55cb-4414-8a5d-5ff75234b941.jsonl` (12.5 MB). Acoes na janela: **354**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 13:53:34 | Bash |  | `cd /home/ronald/saas-hasner; cat logs/O10-D-PERMUTA-RECIPROCA/fatia2/mut/m16*.patch; cd /home/ronald/wt-o10d-fatia2-t1/app; sed -n '/def test_R05/,/def test_R08/p' ponto/tests/test_o10d_troca_na_tela.py; sed -n '/^def _apagar_anexo_escrito_agora/,/^def /p' ponto/services/ausencia.py; sed -n '/^def _rabo_no_commit/,/^def /p' ponto/portas/celula.py \| head -60; date +%H:%M:%S` |
+| 13:53:32 | Bash | Espera única da sessão | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
+| 13:53:30 | Bash |  | `cd /home/ronald/saas-hasner; grep -v Permission /tmp/claude-1001/-home-ronald-saas-hasner/af21eb55-7084-4f5a-bb42-4c260fe26c41/tasks/bkge5dvs3.output \| tail -4; F=logs/O10-D-PERMUTA-RECIPROCA/fatia2; ls $F/mr7/*.v \| wc -l; cat $F/mr7/*.v \| grep -v " FAILED (" \| cut -c1-200; tail -4 $F/volta_v1b/volta.log \| cut -c1-200; date +%H:%M:%S` |
 | 13:48:26 | Bash | Espera única da sessão | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 13:48:24 | Bash |  | `cd /home/ronald/saas-hasner; grep -v Permission /tmp/claude-1001/-home-ronald-saas-hasner/af21eb55-7084-4f5a-bb42-4c260fe26c41/tasks/bn0cjocsx.output \| tail -4; F=logs/O10-D-PERMUTA-RECIPROCA/fatia2; cat $F/mr7/*.v 2>/dev/null \| cut -c1-260; tail -3 $F/volta_v1b/volta.log \| cut -c1-200; date +%H:%M:%S` |
 | 13:43:20 | Bash | Espera única da sessão | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
