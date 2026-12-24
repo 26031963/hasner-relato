@@ -1934,6 +1934,10 @@ PUXA FURO-APURADO-FALSE-EM-VEZ-DE-NONE -> DIA-DA-BATIDA-JUIZ-UNICO causa E: divi
 - 22:43 retomada pelo HANDOFF depois do clear: o opus verificador da FOLGA segue vivo na sessao; bateria da juncao Enter + V3 na VM desde 22:03, sem veredito ainda
 - 22:43 colhido FOLGA-TRABALHADA-RESOLVE volta_v1/r.rc (22:42 rc=1) -- 21.622 testes, 6 vermelhos, todos da obra: aos 4 ja lidos somam dois, mypy_zero (veredito_celula.py:857, variavel 'erro' reusada fora do except) e a catraca do turno do par (funcao nova sem a linha em CLASSIFICAR). Com o R9, que so cai no recorte, sao 7
 - 22:43 superado FOLGA-TRABALHADA-RESOLVE verif_v1/r.rc (22:42 rc=3) -- so abriria com a volta verde; os dois vermelhos novos foram ao verificador que decide o LACO
+- 22:49 DECIDIDO PELA LEI CLAUDE.md:153 (vermelho volta ao construtor sem gastar verificador), pelo opus verificador do LACO: FOLGA-TRABALHADA-RESOLVE corrige na mesma volta, com UM retorno e lista fechada; novo vermelho da obra ou bloqueio encerra com a lista ao DP | contestavel. Laudo em logs/FOLGA-TRABALHADA-RESOLVE/laco_v1/r.md; precedente de hoje, ORDEM-CADASTRO K1
+- 22:49 conferido por mim: comp 11 aberta para os 8 dias da obra na medida de 07:36 (sem TXT, sem tranca, sem marca de paga); 18 dias, 13 pessoas, 11 com minuto que muda no dia ou no mes. CORRECAO da linha das 22:41: o R9 estourou a trava em 3 das 13 rodadas, nao em 4; no M10 ele caiu por assercao
+- 22:49 DECIDIDO (PARADA 5) FOLGA-TRABALHADA-RESOLVE: o botao DP da grade fica nos dias em que ja aparecia antes da obra; a construcao o tirava de toda folga trabalhada, o que o contrato nao pediu | contestavel
+- 22:49 DESPACHO FOLGA-TRABALHADA-RESOLVE: construtor_k1b (retorno unico, 9 itens e 3 mutantes) -> Codex construtor, armado atras de O196 e O121
 - 18:54 colhido O121 volta_nome/r.rc (18:50 rc=0) -- 21.571 testes, 0 vermelhos, nas tres partes; verif_nome segue no Codex
 - 18:44 colhido ESMERIL-DA-FABRICA entrada_isolamento/r.rc (18:43 rc=0) -- NAO ABRE: jaula, montagem e pista por peso ja entregam a maior parte; o resto dependia do registro. Zero volta de construcao. Sobra apurar 63 recibos rc71 de volta sem causa escrita em 7 dias
 - 18:44 CORRECAO da linha de cima: a pista por peso tem o codigo na main (853f33cfc), mas nao esta instalada nas pistas (adiada pelo aval PISTA-PESO-INSTALA-DEPOIS-2312-1501); meu brief disse "pousada" e o laudo a contou como entregue. O NAO ABRE segue: ela e obra propria, ja construida, e os 63 rc71 se remedem depois da instalacao
@@ -18578,6 +18582,14 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**23/12 22:49:57 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:41c3020ab5 (2666 car., na trilha privada)
+
+**23/12 22:49:20 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:c7eb8fce58 (488 car., na trilha privada)
+
+**23/12 22:48:19 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:c0b12348f9 (30 car., na trilha privada)
+
+**23/12 22:47:42 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:d4f5786816 (311 car., na trilha privada)
 
 **23/12 21:50:36 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:3586b1e765 (654 car., na trilha privada)
 
