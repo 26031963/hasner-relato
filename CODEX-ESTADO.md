@@ -1,7 +1,138 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **24/12/2026 01:16** · publicado em **24/12/2026 01:16** (UTC-3)
+> Ultima resposta processada: **24/12/2026 01:24** · publicado em **24/12/2026 01:24** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 24/12 01:24 · sessao 6c44148528ad · ESMERIL-DA-FABRICA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code roda a prova na VM e opus verifica o diff | onde: bin/tests/test_tentativa.sh:246
+
+### Diff e verificação local
+
+- `bin/tentativa.py` ficou com **220 linhas**. A unidade executa `pai -- /bin/bash …` com `OOMPolicy=stop`. O pai adota os órfãos, mantém o objeto `Popen` vivo, espera todos os descendentes e devolve o código da porta ou `128 + sinal`. A regra `verde` e a gravação do fechamento seguem nos mesmos pontos. `bin/tentativa.py:73`, `bin/tentativa.py:83`, `bin/tentativa.py:124`, `bin/tentativa.py:157`.
+- `bin/tests/test_tentativa.sh` ficou com **290 linhas**. C9 passou a exigir `timeout killed TERM`. O selo local passou em **6,49 s**, com rc 0 em C10, C12, C14, C15 e C19. O selo completo na VM, a inteira e a bateria de host completa ficam [nao verificado]. `bin/tests/test_tentativa.sh:5`, `bin/tests/test_tentativa.sh:214`, `bin/tests/test_tentativa.sh:282`.
+
+### RED por caso
+
+| Caso | Resultado |
+|---|---|
+| C16 | A prova fornecida registra falso verde na base para `stop`, `TERM` e `KILL`. O selo espera a porta sumir e comprova que o filho está vivo antes de parar a unidade. Confere rc 90, vermelho, duas linhas e o fim cru de cada parada. Execução na VM [nao verificado]. `x_2_prova.txt:6`, `bin/tests/test_tentativa.sh:162`, `bin/tests/test_tentativa.sh:169`, `bin/tests/test_tentativa.sh:246`. |
+| C17 | Controle positivo. O selo confere uma linha enquanto o filho está bloqueado e exige que o fechamento seja posterior à marca final do filho. Execução na VM [nao verificado]. `bin/tests/test_tentativa.sh:247`, `bin/tests/test_tentativa.sh:252`. |
+| C18 | O aval registra falso verde na base com `DefaultOOMPolicy=continue`. O selo aplica 64 MiB e swap zero pelo `systemd-run` de fachada e exige `oom-kill`, vermelho e rc 90. Execução na VM [nao verificado]. `x_1_aval.txt:2`, `bin/tests/test_tentativa.sh:256`. |
+| C19 | Na base, a primeira porta esperava rc 0 e recebeu rc 2 porque `pai` não existia. Na cópia, passaram as 100 portas instantâneas, a prova com a porta já coletável e a espera pelo filho tardio. `bin/tests/test_tentativa.sh:261`. |
+
+### Mutantes
+
+Os seis patches passaram em `git apply --check` sobre a cópia. P3, P4 e P6 foram executados em cópias temporárias. `bin/tentativa.py:124`, `bin/tentativa.py:157`, `bin/tests/test_tentativa.sh:261`.
+
+**P1 — A unidade executa a porta diretamente.** Deve derrubar C16 na VM [nao verificado]. `bin/tentativa.py:160`, `bin/tests/test_tentativa.sh:246`.
+
+```diff
+--- a/bin/tentativa.py
++++ b/bin/tentativa.py
+@@ -157,8 +157,7 @@
+         '-p', f'RuntimeMaxSec={args.teto}', '-p', 'TimeoutStopSec=60', '-p', 'OOMPolicy=stop',
+         '-p', f'StandardOutput=append:{RAIZ / evidencia}', '-p', 'StandardError=inherit',
+         '-p', f'ExecStopPost={gancho}', *[f'--setenv={nome}' for nome in args.env],
+-        f'--setenv=PATH={caminho}', '--', '/usr/bin/python3', '-B', str(SCRIPT), 'pai', '--',
+-        '/bin/bash', str(pasta / PORTAS[args.tipo]), *args.argumentos[1:],
++        f'--setenv=PATH={caminho}', '--', '/bin/bash', str(pasta / PORTAS[args.tipo]), *args.argumentos[1:],
+     ], env=ambiente_systemd(), start_new_session=True)
+     _, fechamentos, integro = le(tentativa)
+     if verde(fechamentos, integro): [nao verificado]
+```
+
+**P2 — A unidade perde `OOMPolicy=stop`.** Deve derrubar C18 na VM [nao verificado]. `bin/tentativa.py:157`, `bin/tests/test_tentativa.sh:256`.
+
+```diff
+--- a/bin/tentativa.py
++++ b/bin/tentativa.py
+@@ -154,7 +154,7 @@
+         'systemd-run', '--user', '--wait', '--collect', '--quiet', '--expand-environment=no',
+         '--unit', unidade(tentativa), '--description', f'{args.obra} {args.passo} {args.tipo}',
+         '--working-directory', str(pasta), '-p', 'Type=exec', '-p', 'ExitType=cgroup',
+-        '-p', f'RuntimeMaxSec={args.teto}', '-p', 'TimeoutStopSec=60', '-p', 'OOMPolicy=stop',
++        '-p', f'RuntimeMaxSec={args.teto}', '-p', 'TimeoutStopSec=60',
+         '-p', f'StandardOutput=append:{RAIZ / evidencia}', '-p', 'StandardError=inherit',
+         '-p', f'ExecStopPost={gancho}', *[f'--setenv={nome}' for nome in args.env],
+         f'--setenv=PATH={caminho}', '--', '/usr/bin/python3', '-B', str(SCRIPT), 'pai', '--',
+```
+
+**P3 — O pai guarda só o PID e solta `Popen`.** C19 falhou com rc 90 onde esperava 0. `bin/tentativa.py:127`, `bin/tests/test_tentativa.sh:261`.
+
+```diff
+--- a/bin/tentativa.py
++++ b/bin/tentativa.py
+@@ -124,14 +124,14 @@
+ def pai(comando):
+     if ctypes.CDLL(None).prctl(36, 1, 0, 0, 0):  # subreaper para adotar os descendentes orfaos
+         return 90
+-    porta = subprocess.Popen(comando)  # manter Popen vivo para o Python nao colher a porta antes do waitpid
++    porta_pid = subprocess.Popen(comando).pid
+     codigo = 90
+     while True:
+         try:
+             pid, status = os.waitpid(-1, 0)
+         except ChildProcessError:
+             return codigo  # so volta quando nenhum descendente sobrou
+-        if pid == porta.pid:
++        if pid == porta_pid:
+             codigo = os.waitstatus_to_exitcode(status)
+             codigo = codigo if codigo >= 0 else 128 - codigo
+ 
+```
+
+**P4 — O pai retorna assim que colhe a porta.** C19 falhou com `pai voltou antes do filho`. C16 na VM [nao verificado]. `bin/tentativa.py:134`, `bin/tests/test_tentativa.sh:246`, `bin/tests/test_tentativa.sh:278`.
+
+```diff
+--- a/bin/tentativa.py
++++ b/bin/tentativa.py
+@@ -133,7 +133,7 @@
+             return codigo  # so volta quando nenhum descendente sobrou
+         if pid == porta.pid:
+             codigo = os.waitstatus_to_exitcode(status)
+-            codigo = codigo if codigo >= 0 else 128 - codigo
++            return codigo if codigo >= 0 else 128 - codigo
+ 
+ def lanca(args):
+     if (RAIZ / '.git').is_file():
+```
+
+**P5 — O pai deixa de adotar órfãos.** Deve derrubar C16 na VM [nao verificado]. `bin/tentativa.py:125`, `bin/tests/test_tentativa.sh:246`.
+
+```diff
+--- a/bin/tentativa.py
++++ b/bin/tentativa.py
+@@ -122,8 +122,6 @@
+ 
+ 
+ def pai(comando):
+-    if ctypes.CDLL(None).prctl(36, 1, 0, 0, 0):  # subreaper para adotar os descendentes orfaos
+-        return 90
+     porta = subprocess.Popen(comando)  # manter Popen vivo para o Python nao colher a porta antes do waitpid
+     codigo = 90
+     while True:
+```
+
+**P6 — O pai devolve sempre zero ao terminar a espera.** C19 falhou com rc 0 onde esperava 1. `bin/tentativa.py:133`, `bin/tests/test_tentativa.sh:264`.
+
+```diff
+--- a/bin/tentativa.py
++++ b/bin/tentativa.py
+@@ -130,7 +130,7 @@
+         try:
+             pid, status = os.waitpid(-1, 0)
+         except ChildProcessError:
+-            return codigo  # so volta quando nenhum descendente sobrou
++            return 0  # so volta quando nenhum descendente sobrou
+         if pid == porta.pid:
+             codigo = os.waitstatus_to_exitcode(status)
+             codigo = codigo if codigo >= 0 else 128 - codigo
+```
+
+O selo continua como único leitor externo encontrado para o registro. `suite_impacto_host.sh` repassa a linha pelo prefixo `DISPENSADOS `, e seu teste usa um selo sintético. `bin/tests/test_tentativa.sh:34`, `bin/tests/test_tentativa.sh:123`, `bin/suite_impacto_host.sh:75`, `bin/tests/test_suite_impacto.py:761`.
+
+LEI-AKITA: origem=supervisão da unidade (`bin/tentativa.py:124`), testemunha=estado bruto do systemd (`bin/tentativa.py:83`), RED=C19 local e C16/C18 na VM [nao verificado] (`bin/tests/test_tentativa.sh:246`), quem-mais-le=selo e repasse de `DISPENSADOS` (`bin/tests/test_tentativa.sh:34`, `bin/suite_impacto_host.sh:75`), juizes novos=0 (`bin/tentativa.py:73`), padrao=n/a (instrumento).
 
 ## 24/12 01:16 · sessao 5a97217da3ce · ESMERIL-DA-FABRICA · verificador · origem=Code
 
@@ -2225,30 +2356,4 @@ A porta das três fichas é `julgar_celula` → `grade_da_celula` → `recalcula
 
 **CASO-DE-ORIGEM:** S2 sintético, comp. 10 → **60/100 min de intra**. col1023, 06/11, comp. 11 → **500 trabalhados, desconto cadastral zero**. col879, 16/10, comp. 10 → **HE paga zero, 747 pendentes em 16/10**. col211, 03/09, comp. 09 → **660 realizados**. col789, 11/10, col428, 25/09, e col507, 02/10, comp. 10 → **440, 71 e 528 min de abono**, respectivamente. `app/docs/PROMPTS.md:299`, `app/docs/PROMPTS.md:3996`, `app/docs/CORTES.md:869`, `app/docs/BACKLOG.md:1378`, `app/docs/CORTES.md:693`, `x_8_linhas_do_backlog.txt:1781`
 
-## 24/12 00:15 · sessao d95455fcdceb · O121 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code rodar test_ruff_zero na BASE e na cópia | onde: app/ponto/tests/test_resolver_f1a_grade.py:162
-
-A sintaxe passou no `ast.parse`, `git diff --check` passou e `find app -name __pycache__` retornou vazio. O diff tem uma remoção e uma adição. `app/ponto/tests/test_resolver_f1a_grade.py:162`
-
-**Mutante** — retirar o comentário `# noqa: B023` da linha 162. O RED esperado é `ContratoEsmerilTest.test_ruff_zero` acusar B023 nessa linha. RED na BASE, verde na cópia e resultado do cálculo [nao verificado]. `app/core/tests/test_contract_esmeril.py:22`
-
-LEI-AKITA: origem=app/ponto/tests/test_resolver_f1a_grade.py:162, testemunha=app/ponto/tests/test_resolver_f1a_grade.py:165-168, RED=app/core/tests/test_contract_esmeril.py:22, quem-mais-le=Ruff em app/core/tests/test_contract_esmeril.py:23, juizes novos=0, padrao=Identity Map (app/docs/GLOSSARIO.md:31)
-
-```diff
-diff --git a/app/ponto/tests/test_resolver_f1a_grade.py b/app/ponto/tests/test_resolver_f1a_grade.py
-index 0d3cb524f..b24ffc960 100644
---- a/app/ponto/tests/test_resolver_f1a_grade.py
-+++ b/app/ponto/tests/test_resolver_f1a_grade.py
-@@ -159,7 +159,7 @@ class FotoFolgasGradeTest(TestCase):
-                     def observar(*args, **kwargs):
-                         resultado = fatos(*args, **kwargs)
-                         if 'celulas_geradoras' in kwargs and kwargs.get('diagnosticar'):
--                            respostas.append(resultado[dia]['era_dia_previsto'])
-+                            respostas.append(resultado[dia]['era_dia_previsto'])  # noqa: B023 -- closure consumida na MESMA iteracao, late-binding inofensivo
-                         return resultado
- 
-                     with patch.object(precedencia, 'fatos_do_periodo', side_effect=observar):
-```
-
-_6951 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6952 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
