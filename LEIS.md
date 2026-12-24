@@ -677,6 +677,7 @@ Estavam no indice como vigentes e alguma clausula nao tem efeito. Gerada do ESTA
 - `ESMERIL-REGISTRO-COM-PAI-2412-0115` (aval de 24/12, obra ESMERIL-DA-FABRICA: o registro de tentativas volta por uma volta, com um pai que espera todos os filhos e OOMPolicy=stop; a semana de uma porta sai do pouso e vira portao do orquestrador; verde falso novo ou tamanho passado encerra; sem lei nova)
 - `CODEX-NO-FIM-OPUS-VERIFICA-2412-0148` (aval de 24/12, conduta: com o Codex no LIMITE ate 26/12 18:58, tres leituras nomeadas vao ao opus verificador, uma por vez, e o resto espera; tira o item (4) do LEITURA-VOLTA-AO-CODEX-2312-2335; sem lei nova)
 - `CODEX-NO-FIM-V2-2412-0205` (aval de 24/12, conduta: substitui o CODEX-NO-FIM-OPUS-VERIFICA-2412-0148; com o Codex no LIMITE ate 26/12 18:58, o verificador da volta 2 da GESTAO-DE-CAMPO e a tabela da DIA vao ao opus verificador, uma por vez, e o resto espera; sem lei nova)
+- `CODEX-NO-FIM-TABELA-DA-DIA-2412-0208` (resposta de 24/12, conduta com prazo ate 26/12 18:58: so para a tabela da DIA-DA-BATIDA-JUIZ-UNICO, o RAIAS item 3 nao vale, e com o Codex no LIMITE ela vai ao opus verificador; sem lei nova)
 
 ## CORTES que viraram lei
 
