@@ -2233,6 +2233,8 @@ PUXA FURO-APURADO-FALSE-EM-VEZ-DE-NONE -> DIA-DA-BATIDA-JUIZ-UNICO causa E: divi
 - 11:44 DESPACHO GESTAO-DE-CAMPO-POSTOS: leitura final do 1o pouso -> OUTRO opus (final_postos3; mesmo agente le o 2o quando a inteira_p2 fechar)
 - 11:52 GESTAO-DE-CAMPO-POSTOS leitura final do 1o pouso: APROVADO (laudo_p1.md, arvore 072d985f1), bloqueia 0, fila 6. Triagem: (1) M7 e M8 so valem no 2o pouso, 9 mutantes nesta arvore; (2) a frase "o ato inteiro volta" so vale para quem recebe; (3) faltava o leitor mixins.py:223 -- os tres corrigidos na mensagem do merge; (4) hub.html, rito do pouso; (5) docstring de estrutura.py:7 perdeu uma frase verdadeira -> BACKLOG; (6) as duas lacunas de teste, ja no BACKLOG
 - 11:52 GESTAO-DE-CAMPO-POSTOS: pouso_p1 largado, sobe sozinho com a host_p1 verde
+- 12:00 colhido GESTAO-DE-CAMPO inteira_p2/r.rc (11:59 rc=0) -- inteira do 2o pouso VERDE na pista3: 21701 testes, 0 vermelhos, foto igual a d1c30c49a
+- 12:00 DESPACHO GESTAO-DE-CAMPO-POSTOS: leitura final do 2o pouso -> o mesmo opus do laudo_p1 (q_p2.md)
 - 18:54 colhido O121 volta_nome/r.rc (18:50 rc=0) -- 21.571 testes, 0 vermelhos, nas tres partes; verif_nome segue no Codex
 - 18:44 colhido ESMERIL-DA-FABRICA entrada_isolamento/r.rc (18:43 rc=0) -- NAO ABRE: jaula, montagem e pista por peso ja entregam a maior parte; o resto dependia do registro. Zero volta de construcao. Sobra apurar 63 recibos rc71 de volta sem causa escrita em 7 dias
 - 18:44 CORRECAO da linha de cima: a pista por peso tem o codigo na main (853f33cfc), mas nao esta instalada nas pistas (adiada pelo aval PISTA-PESO-INSTALA-DEPOIS-2312-1501); meu brief disse "pousada" e o laudo a contou como entregue. O NAO ABRE segue: ela e obra propria, ja construida, e os 63 rc71 se remedem depois da instalacao
