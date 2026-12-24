@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 24/12/2026 12:32:35.** Transcript: `28e1af9d-55cb-4414-8a5d-5ff75234b941.jsonl` (4.8 MB). Acoes na janela: **150**.
+**Medido em 24/12/2026 12:38:04.** Transcript: `28e1af9d-55cb-4414-8a5d-5ff75234b941.jsonl` (4.8 MB). Acoes na janela: **152**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 12:35:33 | Bash | Espera única da sessão | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
+| 12:35:31 | Bash |  | `cd /home/ronald/saas-hasner; grep -v "Permission denied" /tmp/claude-1001/-home-ronald-saas-hasner/af21eb55-7084-4f5a-bb42-4c260fe26c41/tasks/bfi50xt33.output \| tail -3; pgrep -f "host_p2/lanca.sh\|pouso_p2/lanca.sh\|medida_2h_2412/lanca.sh" \| wc -l; git log --oneline -1 \| cat \| cut -c1-80; date` |
 | 12:30:28 | Bash | Espera única da sessão | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 12:30:26 | Bash |  | `cd /home/ronald/saas-hasner; grep -v "Permission denied" /tmp/claude-1001/-home-ronald-saas-hasner/af21eb55-7084-4f5a-bb42-4c260fe26c41/tasks/bus3ihhd1.output \| tail -3; pgrep -f "host_p2/lanca.sh\|pouso_p2/lanca.sh\|medida_2h_2412/lanca.sh" \| wc -l; git log --oneline -1 \| cat \| cut -c1-80; date` |
 | 12:25:23 | Bash | Espera única da sessão | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
