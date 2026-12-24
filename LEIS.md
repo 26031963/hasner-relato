@@ -664,6 +664,7 @@ Estavam no indice como vigentes e alguma clausula nao tem efeito. Gerada do ESTA
 - `O121-JANELA-DAS-FOLGAS-2312-2049` (resposta de 23/12, obra O121: uma volta extra so para as duas leituras usarem a mesma janela de folgas; se cair, encerra e nao reabre; sem lei nova)
 - `V3-LIBERA-B3-2312-2108` (resposta de 23/12, obra V3-BATERIA-DE-CASOS-PELA-REGRA: libera a trava B3 da V3-BATERIA para pousar junto da trava do Enter; sem lei nova)
 - `IA-CLIQUE-DEPOIS-DE-SUBIR-2312-2108` (resposta de 23/12, obra IA-RESPONDE-INDISPONIVEL: a trava do Enter sobe depois do pouso B e o clique dele vem em seguida, no ar; clique errado volta a versao anterior na hora; vale so para este pouso; sem lei nova)
+- `DIA-TABELA-PAR-COM-DIA-2312-2215` (corte de 23/12, so leitura, obra DIA-DA-BATIDA-JUIZ-UNICO: tabela dos 23 lugares J contra o dia do juiz, resposta pela regra caso a caso, motor sem parear medido em memoria, propositor e parecer; emenda o DIA-POR-CAUSA-V3-2212-1300 so nesta medida, no lugar de onde sai o minuto; obra e ! do motor seguem decisao do Ronald; sem lei nova)
 - `B3-FORMA-DO-PAREI-2312-2136` (resposta de 23/12, obra V3-BATERIA-DE-CASOS-PELA-REGRA: rearme da B3 feito no terminal dele; o pedido de B3 no topo do RELATO se escreve `PAREI: ! <OBRA> B3`, forma que o rearme marca sozinho; sem lei nova)
 
 ## CORTES que viraram lei
