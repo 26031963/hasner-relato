@@ -670,6 +670,7 @@ Estavam no indice como vigentes e alguma clausula nao tem efeito. Gerada do ESTA
 - `IA-RESPONDE-INDISPONIVEL-LARGA-O-ENTER-2312-2256` (resposta de 23/12, obra IA-RESPONDE-INDISPONIVEL: libera a largada do pouso da trava do Enter; clique errado volta a versao anterior na hora; sem lei nova)
 - `RUNNER-PROVA-DO-VERDE-FALSO-2312-2110` (corte de 23/12, obra ESMERIL-DA-FABRICA: so uma prova na VM, com true, false e sleep, para dizer se existe um fato que separa o fim de verdade da parada no meio; nao reabre a construcao do registro, que segue decisao do Ronald; sem lei nova)
 - `O196-LIBERA-POUSO-2312-2325` (resposta de 23/12, obra O196: libera a largada do pouso_1, que so faz o merge com a suite, a bateria de selos e o ensaio do dia verdes; prova vermelha encerra a obra; sem lei nova)
+- `LEITURA-VOLTA-AO-CODEX-2312-2335` (corte de 23/12, conduta com prazo ate 30/12 18:00: leitura de laudo e log, ENTRADA-DE-OBRA, LACO, lei pela lei viva e pre-leitura de diff voltam ao Codex; agente opus novo so para a leitura final e para o que so o opus constroi; Codex no limite espera, sem sonnet; tira o item (2) do `CODEX-SO-CONSTROI-V2-2212-0800` e encerra o `QUEIMA-OPUS-2212-0140`; sem lei nova)
 
 ## CORTES que viraram lei
 
