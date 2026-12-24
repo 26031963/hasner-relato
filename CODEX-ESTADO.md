@@ -1,7 +1,65 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **24/12/2026 00:08** · publicado em **24/12/2026 00:08** (UTC-3)
+> Ultima resposta processada: **24/12/2026 00:10** · publicado em **24/12/2026 00:10** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 24/12 00:10 · sessao 4de5907b0b53 · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 6 | proximo: reconhecer auxiliares por instancia e conferir o leitor real antes de fechar a catraca | onde: app/core/management/commands/gerar_diagrama.py:914
+
+A volta anexada registra 21.680 testes nas três partes, zero vermelhos, Ruff verde e 144 selos de host verdes. Na cópia, rodei os 28 testes de `test_piramide_dos_juizes` em memória, com um substituto para `BaseCommand` porque o Django não estava disponível. Os 28 passaram, inclusive a comparação com o leitor do host. A execução integral local da volta, a identidade Git da cópia e o impacto em produção ficam [nao verificado]. `x_3_volta.txt:1-11`, `app/core/management/commands/gerar_diagrama.py:1487`, `app/core/tests/test_piramide_dos_juizes.py:147`
+
+## 1. Os oito itens de x_6
+
+| Item | Veredito |
+|---|---|
+| Bloqueio 1 — quatro arestas diretas | **Curado nos quatro sítios.** `minutos_previstos_do_dia` chega a `eh_dia_trabalho` e `marcos_do_dia`; `classificar_falta` chega a `marcos_do_dia`; `veto_de_lancamento` chega a `eh_dia_trabalho`. Medi os quatro caminhos com um salto. O teste exige esse comprimento e o selo 1 confere as declarações. `app/escala/utils.py:2463`, `app/escala/utils.py:2466`, `app/escala/servico_jornada.py:439`, `app/ponto/precedencia.py:623`, `app/core/tests/test_piramide_dos_juizes.py:112` |
+| Bloqueio 2 — sem chamador e desconhecimento | **Parcial. BLOQUEIA 2.** Expressões soltas deixaram de contar. `getattr(obj, nome)` direto ganha coordenada e a catraca acusa incerteza nova em corpo inscrito, mesmo com outro leitor. Ainda há leitor comprovável que sai como ambíguo, e incerteza de auxiliar fica fora da catraca. O caso de férias está abaixo. `app/core/management/commands/gerar_diagrama.py:682`, `app/core/management/commands/gerar_diagrama.py:774`, `app/core/management/commands/gerar_diagrama.py:1092`, `app/core/management/commands/gerar_diagrama.py:1116` |
+| Fila 1 — auxiliares | **Curada nos exemplos de x_6.** Os caminhos por `_esc_vigente_do_dia`, `fatos_do_periodo` e `sem_veredito_entre` aparecem com testemunha. O de turno por `_turnos_do_colab_puro` também aparece. A omissão que sobra em outro caminho é o **BLOQUEIA 1** abaixo. `app/core/tests/test_piramide_dos_juizes.py:120`, `app/escala/utils.py:2391`, `app/ponto/precedencia.py:424`, `app/chamados/models.py:2132`, `app/ponto/turnos.py:3238` |
+| Fila 2 — alcance do recálculo | **FILA 1, aberta.** Um segundo FE05 com `dias_saldo >= 1` escapa. Um segundo HL31 com `chip in ('todos', estado)`, recebendo `estado = x['estado']`, escapa e continua excluindo `lido` de `sem_ciencia`. A linha também sai da identidade da exceção, então deslocar uma impressão idêntica no mesmo escopo preserva a baixa. `app/ferias/models.py:219`, `app/holerite/views.py:1079`, `app/holerite/matriz.py:379`, `app/core/management/commands/gerar_diagrama.py:1035`, `app/core/tests/test_piramide_dos_juizes.py:70` |
+| Fila 3 — crescimento das não classificadas | **FILA 2, aberta.** Movi K9 para as não classificadas com motivo arbitrário e a saída da guarda ficou idêntica. K10 também passa se declarado camada 1, embora combine o veredito de K6 com a marca externa. Reproduzi os dois casos em memória. `app/core/juizes.py:1616`, `app/core/juizes.py:1688`, `app/folha/services/competencia_paga.py:58`, `app/core/management/commands/gerar_diagrama.py:987`, `x_2_placar.txt:16` |
+| Fila 4 — avulso do status | **FILA 3, aberta.** `status_do_dia_lavrado` segue inscrito e no passivo. Seu corpo delega ao lote, que a API e o espelho usam diretamente. Chamador dinâmico exclusivo do avulso [nao verificado]. `app/core/juizes.py:208`, `app/core/juizes.py:2027`, `app/ponto/status_dia.py:219`, `app/api/views.py:1467`, `app/ponto/services/espelho.py:180`, `app/docs/LEIS.md:139` |
+| Fila 5 — certificação do RED | **FILA 4, aberta.** O RED chegou a asserções e ainda registrou 10 `ERROR`, todos listados em testes do mapa. As rodadas N1–N9 têm `FAIL` e zero `ERROR` registrados. O motivo exato das falhas históricas está limitado pelo placar resumido. `x_2_placar.txt:2-11` | [nao verificado]
+| Fila 6 — `desempacota` | **Curada pelo contrato atual.** O mapa lê o valor final de `JUIZES`. Uma expansão com família válida entra pelo resultado e `{**{}}` falha por registro vazio. Existem testes para ambas as bordas. `app/core/mapa/contrato.py:158`, `app/core/mapa/contrato.py:177`, `app/core/tests/test_selo_mapa_contrato.py:152`, `app/core/tests/test_selo_mapa_contrato.py:197` |
+
+## 2. Leituras que somem no código vivo
+
+**BLOQUEIA 1 — composição 2→2 ausente e sem incerteza.** Ao reencontrar um chamado encerrado, `ChamadoColaborador.abrir` chama `existente._renascer_por_premissa_viva`. Para colaborador ativo, fora de cascata e com módulo sujeito à tranca, o auxiliar consulta `_dia_em_competencia_trancada`, que chama `competencia_do_chamado`. Um `batida_ausente` com célula ligada em competência trancada é o caso concreto do teste do produtor. O censo perde o método no receptor retornado pelo ORM. O fallback só liga o método por nome único quando ele próprio é autoridade candidata. Medi o par ausente e zero incerteza nos dois saltos. Os selos 1 e 2 se calam. `app/chamados/models.py:1006`, `app/chamados/models.py:1021`, `app/chamados/models.py:1111`, `app/chamados/models.py:1145`, `app/chamados/tests/test_decidir642.py:35`, `app/core/juizes.py:303`, `app/core/juizes.py:309`, `app/core/management/commands/gerar_diagrama.py:914`
+
+A mesma omissão ocorre no caminho do status inscrito. O avulso delega ao lote usado pela API. O lote consulta a `CargaDaJanela`, cujo pareamento chega a `periodos_do_dia` quando lê os papéis da ata. `_carga.turnos` e `_carga.dias_encerrados` ficam sem ligação e sem incerteza no censo medido. `app/core/juizes.py:208`, `app/api/views.py:1467`, `app/ponto/status_dia.py:219`, `app/ponto/status_dia.py:283`, `app/ponto/turnos.py:3371`, `app/ponto/turnos.py:3384`, `app/ponto/turnos.py:3238`, `app/ponto/turnos.py:1645`
+
+**BLOQUEIA 2 — leitor real fica indistinguível de homônimo.** A tela de férias chama `checar_fracionamento`, que constrói `AgendamentoFerias(...)` e chama `.clean()` na mesma expressão. O censo deu zero leitores demonstrados para esse juiz e registrou como ambíguos tanto o construtor explícito quanto `super().clean()` de `DeviceColaborador`. Removi em memória a chamada de `checar_fracionamento`. A pré-validação passou a devolver lista vazia até para uma quarta fração, e a catraca do selo 4 continuou verde. A dúvida é nomeada no censo, mas o teste aceita qualquer motivo em `nao_sei`. `app/ferias/views.py:260`, `app/ferias/services.py:321`, `app/ferias/services.py:330`, `app/ferias/models.py:357`, `app/colaboradores/models.py:927`, `app/core/tests/test_piramide_dos_juizes.py:78`
+
+## 3. O que passa errado e o que reprova certo
+
+| Selo | Errado que passa | Certo que fica vermelho |
+|---|---|---|
+| 1 — camadas e arestas | **BLOQUEIA 1.** O par `ChamadoColaborador.abrir → competencia_do_chamado` fica invisível. A troca de camada de K10 também conserva o verde (**FILA 2**). `app/chamados/models.py:1021`, `app/chamados/models.py:1145`, `app/core/juizes.py:1617` | Declarar esse par real dá `declaracao sem aresta`. **FILA 5:** o inverso também ocorre. `cobranca_orfa` chama com `fortes=True`, que retorna antes da batida. Retirar a exceção faz o selo acusar `1 le 2` pelo ramo inalcançável. `app/core/management/commands/gerar_diagrama.py:1007`, `app/escala/services/regeneracao.py:138`, `app/chamados/juizes.py:131`, `app/core/juizes.py:2032` |
+| 2 — ciclos | **BLOQUEIA 1.** K9 já chama K6. Plantei em K6 a chamada de volta `_juizes["k9"](...)`, com K9 na tabela do módulo. O ciclo executável fica com uma única aresta no grafo. `app/folha/export.py:670`, `app/folha/export.py:732`, `app/core/management/commands/gerar_diagrama.py:622`, `app/core/management/commands/gerar_diagrama.py:1015` | **FILA 5.** Em K6, `if TYPE_CHECKING: assinatura = competencia_fechada_para_celula` gera a volta fictícia e fecha o ciclo com a chamada real de K9. Conferi os dois grafos em memória. `app/folha/export.py:670`, `app/folha/export.py:732`, `app/core/management/commands/gerar_diagrama.py:769`, `app/core/management/commands/gerar_diagrama.py:1015` |
+| 3 — recálculo | **FILA 1.** Os segundos sítios FE05 e HL31 acima passam com o passivo atual. `app/core/management/commands/gerar_diagrama.py:1035`, `app/core/management/commands/gerar_diagrama.py:1043` | **FILA 1.** Acrescentar o predicado de `pode_agendar` como exemplo dentro de `{% comment %}` em `saldo.html` produz uma ocorrência excedente. Conferi que o detector passa de um para dois sítios. `app/templates/ferias/saldo.html:46`, `app/ferias/models.py:233`, `app/core/management/commands/gerar_diagrama.py:1074` |
+| 4 — sem chamador | **BLOQUEIA 2.** Retirar a chamada da pré-validação de férias passa. Uma simples coincidência no template também pode manter um órfão em `nao_sei`. `app/ferias/services.py:330`, `app/core/management/commands/gerar_diagrama.py:844`, `app/core/tests/test_piramide_dos_juizes.py:84` | Um consumidor correto do avulso com `ler = getattr; ler(status_dia, "status_do_dia_lavrado")(colab, dia)` deixa o juiz em `sem`. Ao dar baixa no passivo devido ao novo consumidor, o selo reprova. Reproduzi a classificação em memória. `app/ponto/status_dia.py:201`, `app/core/management/commands/gerar_diagrama.py:774`, `app/core/juizes.py:2027` |
+| Catraca de incertezas | **FILA 6.** Trocar o fallback de `marcos_do_dia` para consultar `data + timedelta(days=1)` preserva a mesma impressão aceita, apesar de pedir o dia errado. A catraca ficou verde em memória. `app/escala/models.py:1280`, `app/core/juizes.py:2042`, `app/core/management/commands/gerar_diagrama.py:1116` | **FILA 6.** Em K9, usar `getattr(juizes, "competencia_entregue")` com `juizes` importado de `folha.export` preserva a chamada. O resolvedor descarta a identidade do módulo e acusa despacho literal novo. Reproduzi em memória. `app/folha/export.py:732`, `app/core/management/commands/gerar_diagrama.py:756`, `app/core/management/commands/gerar_diagrama.py:776` |
+
+## 4. N1 a N9
+
+Os nove morreram por `FAIL` no placar, sem erro de carga registrado. N1–N6 atingiram testes específicos coerentes com o defeito. Para N7–N9, o placar identifica o selo atingido, mas a asserção exata e a alteração aplicada ficam [nao verificado]. Nenhum traceback histórico foi fornecido. `x_2_placar.txt:3-11` [nao verificado]
+
+| Mutante | O que a falha sustenta |
+|---|---|
+| N1 | Travessia recursiva de auxiliares até a primeira autoridade e origem em inicializador de constante. `x_2_placar.txt:3`, `app/core/tests/test_piramide_dos_juizes.py:373`, `app/core/tests/test_piramide_dos_juizes.py:387` |
+| N2 | Resolução por instância, distinção de homônimo e consequência na matriz. `x_2_placar.txt:4`, `app/core/tests/test_piramide_dos_juizes.py:395` |
+| N3 | Incerteza nova, repetida ou morta, mesmo havendo leitor demonstrado. `x_2_placar.txt:5`, `app/core/tests/test_piramide_dos_juizes.py:414` |
+| N4 | Cadeia de apelidos de módulo, aresta ascendente e ciclo no ensaio. `x_2_placar.txt:6`, `app/core/tests/test_piramide_dos_juizes.py:440` |
+| N5 | Reexportação renomeada e encadeada, com controle contra reexportação local fictícia. `x_2_placar.txt:7`, `app/core/tests/test_piramide_dos_juizes.py:452`, `app/core/tests/test_piramide_dos_juizes.py:464` |
+| N6 | Dois casos de expressão solta, separados das entregas efetivas de valor no mesmo teste. `x_2_placar.txt:8`, `app/core/tests/test_piramide_dos_juizes.py:478` |
+| N7 | Teste de camadas e caminhos dos laudos. Qual camada, aresta ou testemunha falhou [nao verificado]. `x_2_placar.txt:9`, `app/core/tests/test_piramide_dos_juizes.py:97` |
+| N8 | Falharam a forma do passivo e a sua comparação com o recálculo. Campo alterado [nao verificado]. `x_2_placar.txt:10`, `app/core/tests/test_piramide_dos_juizes.py:70`, `app/core/tests/test_piramide_dos_juizes.py:134` |
+| N9 | Falhou o selo 1. Qual asserção de universo, declaração, matriz ou passivo falhou [nao verificado]. `x_2_placar.txt:11`, `app/core/tests/test_piramide_dos_juizes.py:51` |
+
+## 5. Custo
+
+- **Por rodada de `test_piramide_dos_juizes`.** A coleta lê **800 Python + 288 HTML uma vez**, 1.088 leituras. O censo analisa os 800 Python e varre os 288 templates. O selo 3 repete as duas passagens sobre as fontes já em memória. Arestas, ciclos, leitores e incertezas reutilizam o censo. Na rodada local com cache frio, contei **2.227 chamadas a `ast.parse`** na classe viva, incluindo 623 reexports e quatro análises pontuais. Os ensaios de mutantes acrescentaram **sete leituras de arquivos e 137 chamadas a `ast.parse`**. `app/core/management/commands/gerar_diagrama.py:629`, `app/core/management/commands/gerar_diagrama.py:855`, `app/core/management/commands/gerar_diagrama.py:956`, `app/core/management/commands/gerar_diagrama.py:1066`, `app/core/tests/test_piramide_dos_juizes.py:42`, `app/core/tests/test_piramide_dos_juizes.py:147`, `app/core/tests/test_piramide_dos_juizes.py:183`, `app/core/tests/test_piramide_dos_juizes.py:220`, `app/core/tests/test_piramide_dos_juizes.py:236`, `app/core/tests/test_piramide_dos_juizes.py:261`
+- **Por `gerar_diagrama`.** O censo P3 roda **zero vezes**. O caminho antigo faz oito coletas para as portas e uma para a cobertura do mapa. São **9 passagens completas de Python com `--check` (7.200 leituras)** e **10 na geração normal (8.000)**. As oito chamadas de porta analisam 799 fontes cada, pulando o arquivo que define a porta. Em cada cobertura medi também 2.652 fontes de testes coletadas e 81 análises de pendentes. A cobertura com leitores acrescentou 800 ASTs de produção e 13 de reexports. Esses números são das passagens de cobertura e portas canônicas. O comando integral ainda consulta fontes pontuais, inspeciona rotas e lê smokes. O total dessas leituras e o tempo incremental na volta ficam [nao verificado]. `app/core/management/commands/gerar_diagrama.py:120`, `app/core/management/commands/gerar_diagrama.py:210`, `app/core/management/commands/gerar_diagrama.py:1262`, `app/core/management/commands/gerar_diagrama.py:1343`, `app/core/management/commands/gerar_diagrama.py:1455`, `app/core/portas_da_tela.py:130`
 
 ## 24/12 00:08 · sessao ca1cc84dad01 · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
 
@@ -2165,71 +2223,4 @@ Nenhum impedimento de escopo identificado para a construção em cópia:
 - O leitor independente de `fatos_do_periodo` continua consultando sem margem (app/ponto/precedencia.py:397), abrangido pela fila de J-4.
 - RED efetivo, mutantes, resultados de produção e disponibilidade operacional para abertura imediata [nao verificado].
 
-## 23/12 22:03 · sessao 030e3adb5220 · FOLGA-TRABALHADA-RESOLVE · construtor · origem=Code
-
-RESUMO: achado | proximo: sessão executar RED na BASE, bateria, mutantes e sombra | onde: app/ponto/tests/test_folga_trabalhada_resolve.py:110
-
-## Construção
-
-- **Ato avulso:** ordenação E,S,E,S pelo histórico apurável, com proteção dos turnos vizinhos e lavratura de `trabalhou`. `app/ponto/services/veredito_celula.py:544,608`
-- **Guardas financeiras:** K10, C20 e composição existente de K9/F6, com recusa textual e destino DP. `app/ponto/services/veredito_celula.py:498`
-- **Oferta comum:** calendário corrente, customizado e consulta plural. Exclusão da seleção coletiva. `app/colaboradores/services/calendario.py:96,275,1033`, `app/templates/colaboradores/partials/_calendario_grade.html:157`
-- **Atomicidade financeira:** recálculo síncrono, propagação da falha e releitura após a lavratura. `app/ponto/services/veredito_celula.py:833-878`
-
-### Arquivos adicionais necessários
-
-| Arquivo | Motivo |
-|---|---|
-| `app/ponto/services/flip_batida.py:10` | Permitir que o ato agrupado assuma o recálculo síncrono. |
-| `app/ponto/registro_batida.py:343` | Evitar recálculo posterior duplicado e exigir trilha estrita nesse ato. |
-| `app/ponto/portas/celula.py:1466` | Permitir geração da célula ausente dentro da mesma unidade financeira. |
-
-## REDs e mutantes
-
-Foram escritos **25 métodos de teste**, com validação sintática por AST. Execução, vermelho na BASE e morte dos mutantes [nao verificado]. [nao verificado]
-
-Na tabela, as linhas de teste pertencem a `app/ponto/tests/test_folga_trabalhada_resolve.py`.
-
-| Caso | Asserção prevista para o RED | Mutante a executar |
-|---|---|---|
-| R1 | 124, 128-144 | Suprimir a oferta, inverter incorretamente ou alterar PK/horário. |
-| R2 | 106-108, 150-162 | Exigir inversão para lavrar ou omitir a decisão humana. |
-| R3 | 168-177 | Contar apenas marcas exibidas ou aceitar quantidade ímpar/zero. |
-| R4 | 184-188 | Incluir retratada no universo apurável. |
-| R5 | 197 | Remover a guarda de marca intocável. |
-| R6 | 211-223 | Substituir a natureza efetiva por `CelulaDia.trabalha`. |
-| R7 | 234-239, 268 | Atribuir pelo dia civil ou omitir proteção da outra competência. |
-| R8 | 252-256 | Suprimir a comparação das atribuições e assinaturas vizinhas. |
-| R9 | 297-298, 496-497 | Dispensar releitura da natureza ou da empresa sob trava. |
-| R10 | 312, 499-559 | Dispensar a trava comum ou deixar o mensal para depois do commit. | [nao verificado]
-| R11 | 340-346 | Substituir K10 por K6, retirar uma guarda ou registrar encaminhamento. |
-| R12 | 102, 364-384 | Retirar o rollback após falha no flip, lavratura ou mensal. |
-| R13 | 154-155, 344-346 | Retirar o retorno idempotente ou registrar repetidamente a recusa. |
-| R14 | 391 | Identificar lote apenas por `len(datas)`. |
-| R15 | 398-399 | Alterar o ramo de trabalho incompleto. Controle esperado verde na BASE. | [nao verificado]
-| R16 | 411-421 | Omitir o atalho corrente, a consulta plural ou a exclusão do checkbox. |
-
-## Censo
-
-- Atribuição e geometria continuam consumindo o juiz de turnos. `app/ponto/turnos.py:2997,3041,3154`
-- Os leitores do Resolver incluem o perfil, drawer e tarefa do dia. `app/colaboradores/views.py:2146`, `app/colaboradores/services/drawer.py:142`, `app/chamados/services/tarefa_do_dia.py:781`
-- O escritor da decisão permanece `lavrar_veredito`, e o escritor financeiro permanece `recalcular_por_evento`. `app/ponto/portas/celula.py:1700`, `app/ponto/services/fechamento.py:2312`
-
-## Caso de origem
-
-| Caso | Resultado exigido | Evidência |
-|---|---:|---|
-| col444, 20/12/2026 | 217 → 569 min | `x_1_alcance.txt:16` |
-| col899, 01/11/2026 | 122 → 542 min | `x_1_alcance.txt:3` |
-| col502, 10/10/2026 | Recusa pela competência protegida, destino DP | Fonte específica da proteção [nao verificado] |
-
-PKs antes/depois, lavratura e resultados na sombra [nao verificado].
-
-## Saldo com dono
-
-- **Code e opus:** execução dos REDs, bateria, mutantes, inteira e certificação dos três casos de origem [nao verificado].
-- **O121-GERAR-TXT-F2:** serialização da aprovação individual, coletiva, tranca e publicação, conforme o recorte do brief. `app/ponto/services/fechamento.py:1646,1658,1784`
-
-`LEI-AKITA: origem=veredito_celula/resolver_dia_oferecido, testemunha=grade_dia/A2/D4/dia_das_batidas/batidas_apuraveis/K10/F6/C20/K9, RED=app/ponto/tests/test_folga_trabalhada_resolve.py, quem-mais-le=calendario/atalho_corrente/consulta_plural/tarefa_do_dia/Resolver_avulso_e_lote, juizes novos=0, padrao=Single Writer Principle`
-
-_6926 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6927 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
