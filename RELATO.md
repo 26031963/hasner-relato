@@ -2239,6 +2239,7 @@ PUXA FURO-APURADO-FALSE-EM-VEZ-DE-NONE -> DIA-DA-BATIDA-JUIZ-UNICO causa E: divi
 - 12:09 colhido GESTAO-DE-CAMPO host_p1/r.rc (12:08 rc=0) -- bateria de selos de host do 1o pouso com 145 verdes, 45 min
 - 12:09 colhido GESTAO-DE-CAMPO pouso_p1/r.rc (12:08 rc=0) -- 1o pouso NO AR c93dbd721, 11 arquivos, commit 12:08:19, deploy ok 12:08:35 (16 s), 0 ImportError
 - 12:09 GESTAO-DE-CAMPO-POSTOS no ar, conferido so com leitura (sonda_leitura, views reais): Configuracoes 200 com o botao, pagina 200; 0 resposta 5xx nas duas cascas de 12:08:15 a 12:09:21; 216 postos ativos, 0 vinculos ativos. host_p2 na VM desde 12:09; faltam os cinco cliques do Ronald
+- 12:15 GESTAO-DE-CAMPO-POSTOS: pouso_p2 (ranking) largado, sobe sozinho com a host_p2 verde
 - 18:54 colhido O121 volta_nome/r.rc (18:50 rc=0) -- 21.571 testes, 0 vermelhos, nas tres partes; verif_nome segue no Codex
 - 18:44 colhido ESMERIL-DA-FABRICA entrada_isolamento/r.rc (18:43 rc=0) -- NAO ABRE: jaula, montagem e pista por peso ja entregam a maior parte; o resto dependia do registro. Zero volta de construcao. Sobra apurar 63 recibos rc71 de volta sem causa escrita em 7 dias
 - 18:44 CORRECAO da linha de cima: a pista por peso tem o codigo na main (853f33cfc), mas nao esta instalada nas pistas (adiada pelo aval PISTA-PESO-INSTALA-DEPOIS-2312-1501); meu brief disse "pousada" e o laudo a contou como entregue. O NAO ABRE segue: ela e obra propria, ja construida, e os 63 rc71 se remedem depois da instalacao

@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 24/12/2026 12:10:29.** Transcript: `28e1af9d-55cb-4414-8a5d-5ff75234b941.jsonl` (4.7 MB). Acoes na janela: **142**.
+**Medido em 24/12/2026 12:20:00.** Transcript: `28e1af9d-55cb-4414-8a5d-5ff75234b941.jsonl` (4.7 MB). Acoes na janela: **144**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 12:14:58 | Bash | Espera única da sessão | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
+| 12:14:56 | Bash | Armar o 2º pouso atrás da bateria | `cd /home/ronald/saas-hasner; grep -v "Permission denied" /tmp/claude-1001/-home-ronald-saas-hasner/af21eb55-7084-4f5a-bb42-4c260fe26c41/tasks/bgf7igm90.output \| tail -3; G=logs/GESTAO-DE-CAMPO; B=$(sed -nE 's/^rc=0 pouso ([0-9a-f]{40}) .*/\1/p' $G/pouso_p1/r.rc); echo "base=$B HEAD=$(git rev-parse HEAD) arvore_do_merge=$(git merge-tree --write-tree $B refs/guardado/gestao-postos3-j2) certificada= ...` |
 | 12:09:48 | Bash |  | `cd /home/ronald/saas-hasner; sed -n 75,132p app/core/views_supervisao_campo.py; sed -n 160,187p app/core/views_supervisao_campo.py; sed -n 85,230p app/templates/core/config/supervisao_campo.html \| grep -nE "confirm\|textContent\|Desfazer\|desfazer" \| cut -c1-200; date` |
 | 12:09:43 | Bash | Espera única da sessão | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 12:09:41 | Bash | Registrar o 1º pouso no ar | `cd /home/ronald/saas-hasner; python3 - <<'E' import pathlib, datetime, json h = datetime.datetime.now().strftime('%H:%M'); R = pathlib.Path('app/docs'); p = R/'RELATO.md'; L = p.read_text().split('\n') pid = __import__('subprocess').run(['pgrep', '-f', 'GESTAO-DE-CAMPO/host_p2/lanca.sh'], capture_output=True, text=True).stdout.split()[0] L[0] = f'ESPERANDO: /home/ronald/saas-hasner/logs/GESTAO-DE- ...` |
