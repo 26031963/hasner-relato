@@ -1,7 +1,27 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 22:54** · publicado em **23/12/2026 22:54** (UTC-3)
+> Ultima resposta processada: **23/12/2026 22:55** · publicado em **23/12/2026 22:55** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 23/12 22:55 · sessao 67316ebd7409 · - · - · origem=Ronald (tmux)
+
+Conferido o caminho de cálculo em `app/ponto/motor_calculo_v2.py:2734-2827`, a adaptação em `app/ponto/adaptador_motor.py:36-82` e a captura das rubricas em `app/ponto/services/dia_pago.py:354-383`.
+
+A identificação histórica dos 42 pares só é possível por pessoa, data e minuto. A identidade exata por PK está [nao verificado]. As âncoras e os trechos de integração foram enviados ao agente principal.
+
+## 23/12 22:55 · sessao 0106e7ce171f · - · - · origem=Ronald (tmux)
+
+- J01–J02: `app/chamados/services/disputa_emissao.py:810-812`. Medir o efeito na resposta de `motivo_fora_da_fabrica`, chamada em `:881`.
+- J03: `app/escala/utils.py:1994`. Comparar a grade retornada em `:2265`.
+- J04: `app/ponto/calculador/nucleo.py:220`. Comparar os campos do oráculo pela porta `app/ponto/management/commands/e6_oraculo.py:155-163`.
+- J05: `app/ponto/janelas.py:100-111`. A guarda considera também a competência civil quando recebe o dia julgado.
+- J20: `app/ponto/propositor.py:364`. O veto efetivo ocorre em `app/chamados/reconciliador.py:95-116`.
+- J21: `app/ponto/services/fechamento.py:255`. A segunda ocorrência, em `:257`, está classificada como P pela catraca atual, `app/ponto/tests/test_contract_no_batida_date.py:334-335`.
+- J22–J23: `app/ponto/services/fechamento.py:1048,1094`.
+
+A medição histórica dos vetos está [nao verificado]. A tabela materializada é reconstruída em `app/ponto/nucleo.py:44-68`. O relatório por ocorrência deve distinguir divergência sem efeito, resposta ausente e efeito conjunto de múltiplas ocorrências.
+
+Nenhuma sonda foi executada. Nenhum arquivo foi alterado.
 
 ## 23/12 22:54 · sessao 39bf933d0616 · - · - · origem=Ronald (tmux)
 
@@ -910,248 +930,4 @@ A carga de ensaio nasce no calendário. Materialização, cartório e fechamento
 
 Frota fornecida: 419 pessoas, zero diferenças, 16 acima de 3s. Tempo específico de col926 e Ruff [nao verificado]. `x_6_placar.txt:89`.
 
-## 23/12 18:50 · sessao 131143c12def · O196 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code roda RED-CERTO, mutantes e suite | onde: app/ponto/management/commands/recalcular_fechamento.py:94
-
-## Entrega O196 — volta 2
-
-Os dois bloqueios receberam correção na cópia.
-
-- **V-1.** Contagem e soma utilizam as listas de linhas gravadas. Chaves repetidas são emparelhadas por valor, com diagnóstico por versão, tipo e instante. `app/ponto/management/commands/recalcular_fechamento.py:94,143-191`
-- **V-2.** Falha da leitura posterior ao apply mantém a foto mensal, registra o erro no stderr, grava `dias_depois=null` e imprime o aviso no stdout. `app/ponto/management/commands/recalcular_fechamento.py:224-268`
-- **V-3.** A leitura anterior continua precedendo o escritor. `app/ponto/management/commands/recalcular_fechamento.py:201-215`
-
-O diff contém somente os dois arquivos autorizados, com 126 inserções e 26 exclusões.
-
-## RED esperado
-
-| Teste | Motivo esperado do RED na BASE | [nao verificado]
-|---|---|
-| `test_RED_o196_ajustes_repetidos_contam_e_somam_as_duas_linhas` | A contagem acusa uma linha quando existem duas. Soma exigida de 12 para 14 horas. `app/ponto/tests/test_o208_contador_do_recalculo.py:253` |
-| `test_RED_o196_um_dos_ajustes_repetidos_some` | A chave sobrevivente oculta a exclusão. Exigido `apagadas=1` e soma de 12 para 2 horas. `app/ponto/tests/test_o208_contador_do_recalculo.py:276` |
-| `test_RED_o196_aplicar_janela_he_total_continua_apos_foto_diaria_falhar` | A exceção interrompe o laço após a primeira empresa. O teste exige as duas escritas controladas e o carimbo posterior da segunda. `app/ponto/tests/test_o208_contador_do_recalculo.py:376` |
-| `test_MORDE_o196_foto_diaria_depois_falha_e_preserva_mensal` | A BASE relança a exceção. O teste ajustado exige retorno normal, stdout, stderr e JSON. `app/ponto/tests/test_o208_contador_do_recalculo.py:353` |
-
-Controles de ausência de repetição e impedimento do apply quando falha a leitura anterior em `app/ponto/tests/test_o208_contador_do_recalculo.py:251,323,341`.
-
-## Conferências executadas
-
-- `py_compile` dos dois arquivos — rc 0.
-- `git diff --check` — rc 0.
-- `git apply --check` — **8/8 mutantes aplicáveis individualmente**.
-- RED, GREEN, execução dos mutantes e suite Django [nao verificado]. A certificação fica com o Code e o opus verificador. [nao verificado]
-
-## Quem mais lê
-
-- `RUBRICAS` e `foto()` — `app/ponto/tests/test_o208_contador_do_recalculo.py:36,60-107`.
-- JSON `processados` — `app/ponto/tests/test_feriado_guarda_c11n.py:213`.
-- Rótulos, caminho da foto e DRY — `app/ponto/tests/test_guarda_10_b.py:94-111`.
-- Apply encadeado — `app/ponto/management/commands/aplicar_janela_he_total.py:145-148`.
-- Conferência humana para reversão — `app/docs/PENDENTES_RONALD.json:3043-3050`.
-
-`LEI-AKITA: origem=recalcular_fechamento.py::foto_dia e _mostrar_dia, testemunha=DiaPago e FechamentoMensal gravados, RED=test_o208_contador_do_recalculo.py:253,276,353,376, quem-mais-le=aplicar_janela_he_total e consumidores do JSON, juizes novos=0, padrao=CQRS com projecoes reconstruiveis`
-
-`app/docs/GLOSSARIO.md:25`
-
-## Mutantes
-
-O laudo x_2 menciona cinco mutantes mortos na volta 1, mas seus patches e sua numeração original estão [nao verificado]. M1–M5 foram reconstruídos a partir dos contratos e testes daquela volta. M6–M8 seguem o brief literal. [nao verificado]
-
-Cada patch abaixo foi conferido separadamente contra a cópia curada.
-
-### M1 — omitir oráculo
-
-Morte esperada em `test_RED_o196_so_oraculo_muda`, `app/ponto/tests/test_o208_contador_do_recalculo.py:160`.
-
-```diff
---- a/app/ponto/management/commands/recalcular_fechamento.py
-+++ b/app/ponto/management/commands/recalcular_fechamento.py
-@@ -56,7 +56,7 @@
- # `mes` e `ano` saem porque sao a CHAVE da competencia, nao valor que se compara.
- RUBRICAS = tuple(c for c in _CAMPOS_CANONICO if c not in ('mes', 'ano'))
- RUBRICAS_DIA = CAMPOS_DIA + CAMPOS_AJUSTE
--VERSOES = ('motor', 'oraculo')
-+VERSOES = ('motor',)
- LIMIAR = 0.005
- 
- 
-```
-
-### M2 — comparar pela PK recriada
-
-Morte esperada em `test_MORDE_o196_relavra_igual_mesmo_com_pk_nova`, `app/ponto/tests/test_o208_contador_do_recalculo.py:188`.
-
-```diff
---- a/app/ponto/management/commands/recalcular_fechamento.py
-+++ b/app/ponto/management/commands/recalcular_fechamento.py
-@@ -85,7 +85,7 @@
-         qs = qs.filter(colaborador__empresa_id=empresa_id)
-     grupos = {v: {DiaPago.TIPO_DIA: [], DiaPago.TIPO_AJUSTE: []} for v in VERSOES}
-     for linha in qs.order_by('colaborador_id', 'data').values(
--            'colaborador_id', 'data', 'tipo', 'versao', *RUBRICAS_DIA, 'furo_apurado', 'detalhe'):
-+            'pk', 'colaborador_id', 'data', 'tipo', 'versao', *RUBRICAS_DIA, 'furo_apurado', 'detalhe'):
-         linha['data'] = linha['data'].isoformat() if linha['data'] is not None else None
-         grupos[linha['versao']][linha['tipo']].append(linha)
-     return grupos
-@@ -94,7 +94,7 @@
- def _linhas_por_chave(linhas):
-     grupos = defaultdict(list)
-     for linha in linhas:
--        grupos[linha['colaborador_id'], linha['data']].append(linha)
-+        grupos[linha['colaborador_id'], linha['pk']].append(linha)
-     # A constraint permite ajustes com a mesma chave e data nula. Emparelhar
-     # pelos valores gravados, com desempate pelo furo e detalhe, sem usar PK.
-     for grupo in grupos.values():
-```
-
-### M3 — omitir recorte por empresa
-
-Morte esperada em `test_MORDE_o196_empresa_recorta_as_duas_fotos`, `app/ponto/tests/test_o208_contador_do_recalculo.py:213`.
-
-```diff
---- a/app/ponto/management/commands/recalcular_fechamento.py
-+++ b/app/ponto/management/commands/recalcular_fechamento.py
-@@ -81,8 +81,6 @@
-     """DiaPago gravado por versao e tipo, inclusive os ajustes sem data."""
-     from ponto.models import DiaPago
-     qs = DiaPago.objects.filter(mes=mes, ano=ano, versao__in=VERSOES)
--    if empresa_id:
--        qs = qs.filter(colaborador__empresa_id=empresa_id)
-     grupos = {v: {DiaPago.TIPO_DIA: [], DiaPago.TIPO_AJUSTE: []} for v in VERSOES}
-     for linha in qs.order_by('colaborador_id', 'data').values(
-             'colaborador_id', 'data', 'tipo', 'versao', *RUBRICAS_DIA, 'furo_apurado', 'detalhe'):
-```
-
-### M4 — restringir a comparação diária aos colabs nomeados
-
-Morte esperada em `test_MORDE_o196_colabs_nao_recorta_a_foto`, `app/ponto/tests/test_o208_contador_do_recalculo.py:224`.
-
-```diff
---- a/app/ponto/management/commands/recalcular_fechamento.py
-+++ b/app/ponto/management/commands/recalcular_fechamento.py
-@@ -148,6 +148,8 @@
-                 self.stdout.write(f'{rotulo} (linhas): atuais={sum(map(len, grupos.values()))}')
-             totais = [0] * 5
-             for tipo, linhas in grupos.items():
-+                if colabs:
-+                    linhas = [l for l in linhas if l['colaborador_id'] in colabs]
-                 a = _linhas_por_chave(linhas)
-                 repetidas_a = sum(len(g) > 1 for g in a.values())
-                 if depois is None:
-@@ -156,6 +158,8 @@
-                         self.stdout.write(f'{rotulo} {tipo} (chaves repetidas): atuais={repetidas_a}')
-                     continue
-                 linhas_depois = depois[versao][tipo]
-+                if colabs:
-+                    linhas_depois = [l for l in linhas_depois if l['colaborador_id'] in colabs]
-                 b = _linhas_por_chave(linhas_depois)
-                 repetidas_b = sum(len(g) > 1 for g in b.values())
-                 incluidas = apagadas = mudadas = 0
-```
-
-### M5 — ignorar mudanças de furo e detalhe
-
-Morte esperada em `test_MORDE_o196_furo_detalhe_e_limiar`, `app/ponto/tests/test_o208_contador_do_recalculo.py:287`.
-
-```diff
---- a/app/ponto/management/commands/recalcular_fechamento.py
-+++ b/app/ponto/management/commands/recalcular_fechamento.py
-@@ -168,7 +168,7 @@
-                             incluidas += 1
-                         elif not lb:
-                             apagadas += 1
--                        elif rubricas or any(la[c] != lb[c] for c in ('furo_apurado', 'detalhe')):
-+                        elif rubricas:
-                             mudadas += 1
-                         else:
-                             continue
-```
-
-### M6 — contar chaves do dicionário
-
-Morte esperada nos dois RED de ajustes repetidos, `app/ponto/tests/test_o208_contador_do_recalculo.py:253,276`.
-
-```diff
---- a/app/ponto/management/commands/recalcular_fechamento.py
-+++ b/app/ponto/management/commands/recalcular_fechamento.py
-@@ -173,7 +173,7 @@
-                         else:
-                             continue
-                         chaves_mexidas.add(chave)
--                numeros = (len(linhas), len(linhas_depois), incluidas, apagadas, mudadas)
-+                numeros = (len(a), len(b), incluidas, apagadas, mudadas)
-                 totais = [x + y for x, y in zip(totais, numeros)]
-                 self.stdout.write(f'{rotulo} {tipo} (linhas): ' + contagem % numeros)
-                 if repetidas_a or repetidas_b:
-```
-
-### M7 — somar uma linha por chave do dicionário
-
-Morte esperada nos assertos das somas de ajustes repetidos, `app/ponto/tests/test_o208_contador_do_recalculo.py:266,282`.
-
-```diff
---- a/app/ponto/management/commands/recalcular_fechamento.py
-+++ b/app/ponto/management/commands/recalcular_fechamento.py
-@@ -179,7 +179,7 @@
-                 if repetidas_a or repetidas_b:
-                     self.stdout.write(f'{rotulo} {tipo} (chaves repetidas): antes={repetidas_a} depois={repetidas_b}')
-                 for r in RUBRICAS_DIA:
--                    x, y = (sum(l[r] for l in registros) for registros in (linhas, linhas_depois))
-+                    x, y = (sum(g[-1][r] for g in registros.values()) for registros in (a, b))
-                     if r in rubricas_mexidas or abs(y - x) >= LIMIAR:
-                         unidade = 'minutos' if r.startswith('minutos_') else 'horas'
-                         self.stdout.write(f'  {r} ({unidade}): antes={x:.2f} depois={y:.2f} delta={y - x:.2f}')
-```
-
-### M8 — relançar o erro da foto posterior
-
-Morte esperada nos testes de recuperação da foto posterior e do apply encadeado, `app/ponto/tests/test_o208_contador_do_recalculo.py:353,376`.
-
-```diff
---- a/app/ponto/management/commands/recalcular_fechamento.py
-+++ b/app/ponto/management/commands/recalcular_fechamento.py
-@@ -221,12 +221,13 @@
-         if (mes, ano) in GUARDA_COMPETENCIA:
-             self.stdout.write('GUARDA_COMPETENCIA %02d/%d: recalculo barrado pela guarda (acumulado)=%d -- saida: %s' % (
-                 mes, ano, barrados_pela_guarda(mes, ano), GUARDA_COMPETENCIA[(mes, ano)]['saida']))
--        dias_depois = None
-+        dias_depois, erro_dia = None, None
-         try:
-             dias_depois = foto_dia(mes, ano, emp)
-         except Exception as e:
-             # O apply ja aconteceu. A foto mensal precisa sair e o laco de
-             # aplicar_janela_he_total nao pode parar entre empresas (ver _vigia_guarda).
-+            erro_dia = e
-             self.stderr.write(f'ERRO na foto de DiaPago apos apply: {type(e).__name__}: {e}')
-         try:
-             os.makedirs(FOTO_DIR, exist_ok=True)
-@@ -264,5 +265,6 @@
-             self.stdout.write('  ... e mais %d' % (len(mexidos) - 40))
-         if dias_depois is None:
-             self.stdout.write('DiaPago: depois nao foi lido')
-+            raise erro_dia
-         else:
-             self._mostrar_dia(dias_antes, dias_depois, _ids)
-```
-
-**Pronto para o rito RED-CERTO nas pistas.** Diff entregue sem commit. Certificação funcional [nao verificado]. [nao verificado]
-
-## 23/12 18:45 · sessao 87a85db1e57e · O196 · sonda · origem=Code
-
-RESUMO: verde | 0 repetidos | proximo: encerrar sonda | onde: app/ponto/models.py:390-393
-
-**1. Resultado:** 5.613 linhas com data nula, todas de ajuste, em 5.613 grupos. Zero repetidos em qualquer competência ou versão, zero com valores diferentes e zero ajustes com data preenchida. Dado fornecido em `sonda/anexos`, conferência independente [nao verificado].
-
-**2. Leitores diante de duas linhas de ajuste:**
-
-- `soma_da_competencia` soma ambas, inclusive DSR e banco. `app/ponto/services/dia_pago.py:631-640`.
-- Contador do fechamento e totais do cartão sem fechamento herdam essa soma. `app/folha/porta_export.py:456`, `app/relatorios/cartao_pela_celula.py:135`.
-- `retratar_exportada` pega a primeira. `app/ponto/services/dia_pago.py:575-576`.
-- `soma_do_periodo` exclui ambas. `app/ponto/services/dia_pago.py:869-874`.
-- O teste que usa `.get()` estouraria `MultipleObjectsReturned`. `app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:175-176`.
-- A foto de idempotência sobrescreve a anterior pela última encontrada. `bin/r5_idempotencia_frota.py:64-69`.
-
-**3. Alcance:** zero repetidos no universo lido. A cobertura integral da tabela, os ajustes ausentes, duplicidades de dias datados, correção dos valores e duplicidades históricas ou transitórias permanecem [nao verificado].
-
-_6911 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6913 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
