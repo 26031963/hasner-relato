@@ -1,7 +1,280 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **24/12/2026 00:15** · publicado em **24/12/2026 00:16** (UTC-3)
+> Ultima resposta processada: **24/12/2026 00:18** · publicado em **24/12/2026 00:18** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 24/12 00:18 · sessao 4d3b850b9390 · GESTAO-DE-CAMPO · construtor · origem=Code
+
+RESUMO: verde | proximo: Code rodar a suíte e conferir os REDs e mutantes | onde: app/colaboradores/services/estrutura.py:182
+
+## Diferença entregue
+
+- A entrada **Supervisão de campo** fica entre **Passe livre** e **Auditoria do sistema**. A página usa a casca escolhida pela aplicação. O quadro mostra pílulas por posto até 12 e por praça acima disso. Os cartões mostram postos, pessoas ativas e uma barra de carga. [app/templates/core/config/hub.html:14] [app/templates/core/config/supervisao_campo.html:1] [app/core/views_supervisao_campo.py:36]
+- A gaveta abre pelo componente da casa. Busca, praça e visibilidade dos postos vazios definem a lista exibida e os IDs do botão de lote. O servidor confere esses IDs com os postos travados. Os avisos da página e da gaveta oferecem **Desfazer** pelo ID do ato. [app/templates/core/config/supervisao_campo.html:89] [app/core/views_supervisao_campo.py:97] [app/templates/core/config/partials/_supervisao_campo_gaveta.html:63] [app/colaboradores/services/estrutura.py:205]
+- A porta de cadastro concentra atribuição, retirada e desfazer. Trava os postos em ordem de PK, reaproveita vínculos, grava a trilha estrita na transação e recusa a reversão inteira quando um posto do ato já mudou. Página, busca, gaveta e gravação usam `gerir_usuarios`. As três rotas de escrita aceitam POST com CSRF. [app/core/portas.py:459] [app/colaboradores/services/estrutura.py:159] [app/colaboradores/services/estrutura.py:239] [app/colaboradores/services/estrutura.py:298] [app/core/views_supervisao_campo.py:36] [app/core/views_supervisao_campo.py:80] [app/core/views_supervisao_campo.py:127] [app/core/views_supervisao_campo.py:151]
+- Para o caso legado de vários vínculos ativos no mesmo posto, a leitura elege o elegível de maior PK. Quando uma gravação regulariza esse posto, a trilha registra o supervisor efetivo e o vínculo anterior eleito para restauração. A ocorrência desse estado em produção está [nao verificado]. [app/colaboradores/services/estrutura.py:141] [app/colaboradores/services/estrutura.py:267]
+- **Caso de origem, 23/12 às 22h51.** Os 216 postos sem vínculo vão para o quadro por praça, inclusive os 34 sem pessoas. Depois de escolher o supervisor, o lote toma os postos soltos que os filtros deixam visíveis. O teste do quadro exige 20 praças com soma de 216. [x_1_aval.txt:3] [app/core/views_supervisao_campo.py:36] [app/core/views_supervisao_campo.py:97] [app/core/tests/test_supervisao_campo.py:72] [nao verificado]
+
+## Verificação desta volta
+
+`py_compile` passou nos seis arquivos Python alterados ou novos, com a saída do compilador recebida em memória. `git diff --check` passou para os arquivos rastreados e foi conferido também nos cinco novos. Os nove patches abaixo passaram individualmente em `git apply --check`, sobre a cópia desta volta. [app/colaboradores/services/estrutura.py:131] [app/core/views_supervisao_campo.py:1] [app/core/portas.py:459] [app/core/urls.py:44] [app/colaboradores/tests/test_porta_posto_supervisor.py:48] [app/core/tests/test_supervisao_campo.py:30] [nao verificado]
+
+A execução dos 25 testes, os REDs e as mortes dos mutantes, as consultas efetivas, a espera entre conexões, a compilação Django dos templates e o comportamento no navegador estão [nao verificado]. A sessão ainda precisa regenerar `MAPA.md` e `ARQUITETURA.mmd`. [app/core/tests/test_selo_diagrama_do_codigo.py:44] [nao verificado]
+
+## RED esperado por teste [nao verificado]
+
+Cada linha descreve a alteração que deve fazer o teste falhar. Os IDs M1–M9 remetem aos patches completos abaixo. A execução está [nao verificado]. [nao verificado]
+
+| Caso | Alteração que deve provocar o RED |
+|---|---|
+| Atribuir e repetir | Retirar a saída antecipada quando o vínculo ativo já é o esperado. A repetição passa a gerar trilha. [app/colaboradores/tests/test_porta_posto_supervisor.py:52] |
+| Atribuir a praça | Gerar um ID de ato por linha de auditoria. As duas linhas deixam de compartilhar o ID devolvido. [app/colaboradores/tests/test_porta_posto_supervisor.py:65] |
+| Lote que perdeu a validade | Retirar a recusa do lote quando a leitura encontra dono. O ato passa a gravar apesar da seleção vencida. [app/colaboradores/tests/test_porta_posto_supervisor.py:73] |
+| Posto e colaborador inativos | Retirar a validação de posto ativo ou a de recebedor ativo. A respectiva recusa deixa de ocorrer. [app/colaboradores/tests/test_porta_posto_supervisor.py:80] |
+| Tirar e repetir | M3 apaga a linha que o teste exige encontrar inativa. [app/colaboradores/tests/test_porta_posto_supervisor.py:91] | [nao verificado]
+| Transferir e voltar | M2 deixa o dono antigo ativo. A tentativa de criar uma nova linha na volta também viola a exigência do PK original. [app/colaboradores/tests/test_porta_posto_supervisor.py:101] |
+| Desfazer atribuição | Suprimir a aplicação do estado anterior. O posto continua atribuído. [app/colaboradores/tests/test_porta_posto_supervisor.py:111] |
+| Desfazer lote | Restaurar só a primeira linha do ato. Sobra um posto atribuído. [app/colaboradores/tests/test_porta_posto_supervisor.py:119] |
+| Desfazer retirada | Suprimir a reativação do vínculo anterior. O teste deixa de encontrar o PK original ativo. [app/colaboradores/tests/test_porta_posto_supervisor.py:126] | [nao verificado]
+| Desfazer transferência | Restaurar sempre posto solto. O supervisor anterior deixa de voltar. [app/colaboradores/tests/test_porta_posto_supervisor.py:133] |
+| Desfazer após mudança, mesmo com retorno ao dono | M5 ignora o ato posterior. A reversão antiga é aceita. [app/colaboradores/tests/test_porta_posto_supervisor.py:139] |
+| Falha na segunda linha de trilha | M9 deixa a gravação fora da fronteira de rollback da trilha. Os vínculos e a primeira linha permanecem após a falha. [app/colaboradores/tests/test_porta_posto_supervisor.py:149] |
+| Perfis, grupos e permissões | Acoplar uma alteração de perfil, grupo ou permissão a qualquer gesto. O retrato conferido após esse gesto difere. [app/colaboradores/tests/test_porta_posto_supervisor.py:164] |
+| Consultas do lote | Substituir o `bulk_create` por uma gravação por vínculo. O total de consultas fora da trilha aumenta de 1 para 60 postos. [app/colaboradores/tests/test_porta_posto_supervisor.py:195] |
+| Dois toques concorrentes | M1 retira a trava do posto. O teste exige observar a segunda conexão esperando pela primeira e encontrar um único dono ao final. [app/colaboradores/tests/test_porta_posto_supervisor.py:211] | [nao verificado]
+| Entrada e duas cascas | Retirar o link ou fixar `base.html` na página. Falham respectivamente a posição no hub ou o render na casca do app. [app/core/tests/test_supervisao_campo.py:63] |
+| 216 em 20 praças | Agrupar as pílulas por posto acima de 12. A distribuição esperada por praça deixa de aparecer. [app/core/tests/test_supervisao_campo.py:72] |
+| Limiar de 12 e quadro vazio | Agrupar já com 12 ou renderizar o quadro vazio. Falha a condição correspondente. [app/core/tests/test_supervisao_campo.py:86] |
+| Desligamento, férias e afastamento | M4 conserva o desligado como dono. Tratar férias ou afastamento como desligamento também falha no respectivo subcaso. [app/core/tests/test_supervisao_campo.py:95] |
+| Permissão de leitura e escrita | M6 abre a escrita. Retirar a guarda de qualquer leitura também derruba o redirecionamento esperado. [app/core/tests/test_supervisao_campo.py:112] |
+| POST, CSRF e desfazer pelo ID | Suprimir a restrição de método ou a proteção CSRF efetiva, ou exigir dados além do ID para desfazer. Falha a resposta esperada do respectivo gesto. [app/core/tests/test_supervisao_campo.py:129] |
+| Nomes repetidos, vazios e filtros cumulativos | Suprimir a empresa, incluir vazios por padrão ou descartar busca ou praça. As pílulas exibidas deixam de coincidir com o recorte esperado. [app/core/tests/test_supervisao_campo.py:147] |
+| Lote limitado ao recorte mostrado | M7 inclui alvos fora da busca ou com posto vazio escondido. O teste confere os IDs do HTML, os vínculos gravados e a ausência do botão quando acabam os alvos. [app/core/tests/test_supervisao_campo.py:162] | [nao verificado]
+| Praça inicial | Ignorar a praça recebida, a maior carga ou o desempate alfabético. Falha a seleção correspondente. [app/core/tests/test_supervisao_campo.py:182] |
+| Consultas da página e gaveta | M8 faz uma consulta por posto. Contar pessoas afastadas também altera a contagem esperada no cartão. [app/core/tests/test_supervisao_campo.py:194] |
+
+## Mutantes conferidos com `git apply --check`
+
+Aplique cada patch independentemente a partir da raiz da cópia.
+
+**M1 · Retira `select_for_update` dos postos.** Caso que deve matar o mutante [app/colaboradores/tests/test_porta_posto_supervisor.py:211].
+
+```diff
+--- a/app/colaboradores/services/estrutura.py
++++ b/app/colaboradores/services/estrutura.py
+@@ -203,5 +203,5 @@
+         if not ids:
+             raise SupervisaoRecusada('Escolha pelo menos um posto.')
+-        postos = dict(Posto.objects.select_for_update().filter(pk__in=ids)
++        postos = dict(Posto.objects.filter(pk__in=ids)
+                       .order_by('pk').values_list('pk', 'ativo'))
+         if len(postos) != len(ids) or not all(postos.values()):
+```
+
+**M2 · Preserva o dono anterior na atribuição.** Caso que deve matar o mutante [app/colaboradores/tests/test_porta_posto_supervisor.py:101].
+
+```diff
+--- a/app/colaboradores/services/estrutura.py
++++ b/app/colaboradores/services/estrutura.py
+@@ -275,5 +275,5 @@
+             ativo = vinculo.supervisor_id == destino
+             existe = existe or ativo
+-            if vinculo.ativo != ativo:
++            if vinculo.ativo != ativo and (restaurando or ativo or destino is None):
+                 vinculo.ativo = ativo
+                 atualizar.append(vinculo)
+```
+
+**M3 · Apaga a linha na retirada.** Caso que deve matar o mutante [app/colaboradores/tests/test_porta_posto_supervisor.py:91].
+
+```diff
+--- a/app/colaboradores/services/estrutura.py
++++ b/app/colaboradores/services/estrutura.py
+@@ -232,4 +232,7 @@
+         if not mudancas:
+             return None
++        if acao == _TIRAR_SUPERVISAO:
++            from colaboradores.models import PostoSupervisor
++            PostoSupervisor.objects.filter(posto_id__in=destinos, supervisor_id=supervisor_id).delete()
+         ato = uuid4().hex
+         _trilhar_supervisao(acao, ato, ato_anterior, ator, mudancas)
+```
+
+**M4 · Mantém o desligado como dono.** Caso que deve matar o mutante [app/core/tests/test_supervisao_campo.py:95].
+
+```diff
+--- a/app/colaboradores/services/estrutura.py
++++ b/app/colaboradores/services/estrutura.py
+@@ -149,5 +149,4 @@
+ 
+     vinculos = (PostoSupervisor.objects.filter(posto_id__in=postos_ids, posto__ativo=True, ativo=True)
+-                .exclude(esta_desligado(filtro=True, relacao='supervisor'))
+                 .select_related('supervisor').order_by('posto_id', '-pk'))
+     donos = {}
+```
+
+**M5 · Ignora mudança posterior ao desfazer.** Caso que deve matar o mutante [app/colaboradores/tests/test_porta_posto_supervisor.py:139].
+
+```diff
+--- a/app/colaboradores/services/estrutura.py
++++ b/app/colaboradores/services/estrutura.py
+@@ -238,13 +238,4 @@
+ 
+ def _destinos_do_desfazer(eventos, donos):
+-    from django.db.models import Max
+-
+-    from core.models import LogAuditoria
+-
+-    ultimos = dict(LogAuditoria.objects.filter(modelo='PostoSupervisor', objeto_id__in=eventos).order_by()
+-                   .values('objeto_id').annotate(ultimo=Max('pk')).values_list('objeto_id', 'ultimo'))
+-    if any(ultimos.get(pk) != evento.pk or donos.get(pk) != evento.valor_depois['supervisor']
+-           for pk, evento in eventos.items()):
+-        raise SupervisaoRecusada(_CONFLITO_DESFAZER)
+     return {pk: evento.valor_antes['vinculo_ativo'] for pk, evento in eventos.items()}
+ 
+```
+
+**M6 · Retira a permissão da gravação.** Caso que deve matar o mutante [app/core/tests/test_supervisao_campo.py:112].
+
+```diff
+--- a/app/core/views_supervisao_campo.py
++++ b/app/core/views_supervisao_campo.py
+@@ -155,7 +155,4 @@
+ @never_cache
+ def gravar(request, operacao):
+-    if not tem_acao(request.user, 'gerir_usuarios'):
+-        return HttpResponseForbidden()
+-
+     dados = request.POST
+     try:
+```
+
+**M7 · Envia todos os postos sem supervisor da praça, ignorando busca e visibilidade dos vazios.** Caso que deve matar o mutante [app/core/tests/test_supervisao_campo.py:162].
+
+```diff
+--- a/app/core/views_supervisao_campo.py
++++ b/app/core/views_supervisao_campo.py
+@@ -119,5 +119,6 @@
+                    ('Sem supervisor', 'por', grupos['soltos']),
+                    ('Com outro supervisor', 'por', grupos['outros'])],
+-        'alvos_lote': [linha['posto'].pk for linha in grupos['soltos']] if praca else [],
++        'alvos_lote': [linha['posto'].pk for linha in linhas
++                       if linha['praca'] == praca and linha['dono'] is None] if praca else [],
+     })
+ 
+```
+
+**M8 · Consulta pessoas ativas posto a posto.** Caso que deve matar o mutante [app/core/tests/test_supervisao_campo.py:194].
+
+```diff
+--- a/app/core/views_supervisao_campo.py
++++ b/app/core/views_supervisao_campo.py
+@@ -21,6 +21,7 @@
+ def _postos():
+     postos = list(Posto.objects.filter(ativo=True).select_related('empresa', 'praca')
+-                 .annotate(pessoas=Count('colaboradores', filter=Q(colaboradores__situacao='ativo')))
+                  .order_by('praca__nome', 'praca_id', 'nome', 'empresa__razao_social', 'pk'))
++    for posto in postos:
++        posto.pessoas = posto.colaboradores_ativos()
+     donos = estrutura.donos_dos_postos([posto.pk for posto in postos])
+     nomes = Counter(posto.nome.casefold() for posto in postos)
+```
+
+**M9 · Grava a trilha depois da transação do ato.** Caso que deve matar o mutante [app/colaboradores/tests/test_porta_posto_supervisor.py:149].
+
+```diff
+--- a/app/colaboradores/services/estrutura.py
++++ b/app/colaboradores/services/estrutura.py
+@@ -233,5 +233,5 @@
+             return None
+         ato = uuid4().hex
+-        _trilhar_supervisao(acao, ato, ato_anterior, ator, mudancas)
++    _trilhar_supervisao(acao, ato, ato_anterior, ator, mudancas)
+     return ato
+ 
+```
+
+## Quem mais lê
+
+- O escopo de `supervisor_posto` consulta os vínculos ativos para decidir os postos visíveis. A agregação de furos por supervisor consulta os vínculos ativos para agrupar os resultados. [app/colaboradores/mixins.py:221] [app/escala/services/furos_diarios.py:139]
+- A Auditoria do sistema lê os eventos gravados. O censo de portas reconhece `tem_acao` na própria view. Seu detector de trilha procura `registrar_log` no fonte da view, enquanto estes atos auditam na porta de serviço via `core.observ.evento`. [app/core/views.py:704] [app/core/portas_da_tela.py:85] [app/core/portas_da_tela.py:149] [app/colaboradores/services/estrutura.py:298]
+
+## Textos novos da tela
+
+- **Supervisão de campo**, **Novo supervisor**, **Escolher supervisor · {posto ou praça}**, **{N} postos sem supervisor**, **Nenhum supervisor com postos**, **{N} postos · {N} pessoas ativas** e **Carga em postos de {supervisor}**. As contagens têm singular. [app/templates/core/config/hub.html:15] [app/templates/core/config/supervisao_campo.html:9]
+- **Buscar colaborador ativo**, **Digite mais letras para refinar a busca.**, **Nenhum colaborador ativo encontrado.** [app/templates/core/config/partials/_supervisao_campo_gaveta.html:15]
+- **Buscar posto**, **Praça**, **Todas as praças**, **Mostrar também postos sem ninguém**, **Dele**, **Sem supervisor**, **Com outro supervisor**, **Pôr o posto de {praça}**, **Pôr os {N} de {praça}**, **Tirar de {supervisor}**, **Pôr com {supervisor}**. [app/templates/core/config/partials/_supervisao_campo_gaveta.html:48] [app/core/views_supervisao_campo.py:118]
+- **Atribuindo…**, **Atribuindo postos…**, **Retirando…**, **Desfazer**, **Desfazendo…**, **Posto atribuído.**, **Postos atribuídos.**, **Posto retirado.**, **Mudança desfeita.**, **Os postos já estão atualizados.** [app/templates/core/config/partials/_supervisao_campo_gaveta.html:6] [app/templates/core/config/partials/_supervisao_campo_gaveta.html:32] [app/templates/core/config/partials/_supervisao_campo_gaveta.html:67] [app/templates/core/config/partials/_supervisao_campo_gaveta.html:82] [app/core/views_supervisao_campo.py:162]
+- **Escolha pelo menos um posto.**, **Um posto não está mais ativo.**, **O colaborador precisa estar ativo para receber postos.**, **Um posto já ganhou supervisor. Confira os postos novamente.**, **Este posto mudou de supervisor. Confira os postos novamente.**, **A mudança para desfazer não foi encontrada.**, **Este posto ja mudou de novo; nada foi desfeito**. [app/colaboradores/services/estrutura.py:138] [app/colaboradores/services/estrutura.py:171] [app/colaboradores/services/estrutura.py:201]
+- **Este supervisor não está disponível.**, **Este posto mudou. Confira os postos novamente.**, **Não foi possível atualizar a gaveta.**, **Não foi possível atualizar os postos.** [app/core/views_supervisao_campo.py:87] [app/core/views_supervisao_campo.py:135] [app/templates/core/config/supervisao_campo.html:145] [app/templates/core/config/supervisao_campo.html:195]
+
+LEI-AKITA: origem=app/colaboradores/services/estrutura.py:159, testemunha=app/colaboradores/services/estrutura.py:141 e app/colaboradores/services/desligamento.py:27, RED=app/colaboradores/tests/test_porta_posto_supervisor.py:48 e app/core/tests/test_supervisao_campo.py:30, quem-mais-le=app/colaboradores/mixins.py:221 e app/escala/services/furos_diarios.py:139, juizes novos=leitura de dono de posto ativo pedida em D-3 (app/colaboradores/services/estrutura.py:141), padrao=single source of truth
+
+## 24/12 00:18 · sessao 24ed585516e8 · V3-BATERIA-DE-CASOS-PELA-REGRA · leitura · origem=Code
+
+RESUMO: achado | faltam insumos para reproduzir col879 e col211 e medir os gêmeos das fixtures corrigidas | proximo: construir os casos sustentados e colher as sondas nominais | onde: app/docs/BACKLOG.md:1779
+
+O lote 2 tem sete fichas. Os valores da regra são o gabarito. Cada vermelho conhecido entra com `@unittest.expectedFailure`, dono escrito e gêmeo verde medido **pela mesma porta e com a mesma montagem**. O gêmeo precisa provar que a execução chegou ao número. Quando a regra passar, o `unexpectedSuccess` cobra a retirada do pino. Os números dos gêmeos das montagens novas estão [nao verificado]. [LEIS.md:138](/home/ronald/codex_ws/f93cf25caef71e38da2415621b5b34903084b5bb/app/docs/LEIS.md:138), [test_o280_bateria_da_lei.py:50](/home/ronald/codex_ws/f93cf25caef71e38da2415621b5b34903084b5bb/app/ponto/tests/test_o280_bateria_da_lei.py:50)
+
+## 1. S2 · intra normal mais intra de folga trabalhada
+
+- **Registro.** FALTA DADO da pessoa, data, vínculo e classificação originais. Com a identificação `colNNN` e a data da ocorrência, a sonda lê `CelulaDia` com DNA e ata, `EscalaColaborador` e `Batida` no dia e nas bordas da jornada. Para o teste de composição, fixture **sintética** em 06/10/2026, com corte 21: normal E07 S14, pausa fixa 11–12 pré-assinalada, previsto de 360, e FT já classificada E15 S22 sem gozo. Variante normal com E07 S11 E11:20 S14. A identidade e a geometria de origem estão [nao verificado]. `x_4_dossie_lote1.md:42`, `app/ponto/janelas.py:22`, `app/escala/models.py:1793`, `app/ponto/models.py:12`
+- **Regra.** Pausa normal integral: zero mais 60 suprimidos na FT dá **60 min**. Pausa normal de 20: dos 60 devidos sobram 40, mais os 60 da FT dá **100 min**. Vale da competência 10 pelo item 2 de `FOLGA-TRABALHADA-NAO-APAGA-RUBRICA`, com L-031 e CLT art. 71 § 4º. A tolerância posterior de dez minutos mantém ambos os números. A L-131 disciplina o lançamento por período e o teste cobra o total do dia. `app/docs/PROMPTS.md:299`, `app/docs/LEIS.md:79`, `app/docs/LEIS.md:80`, `app/docs/LEIS.md:154`
+- **Queda, vizinho e porta.** A versão anterior usou 01/09 e injetou normal e FT como se o mesmo vínculo já produzisse as duas classes pelas batidas. O motor pergunta ao vínculo pelo dia da jornada. Em `test_v3_intra_dia_misto.py`, declarar a fronteira pós-classificação e chamar `insumos_do_calculador` → `rubricas_por_dia` com a partição de FT, como faz o fechamento. O vizinho `test_dia_pago_soma.py` já prova normal e FT na mesma linha e pode orientar o controle pela porta `lavrar`. `x_1_bloqueios_s2_col1023_col879.md:15`, `app/ponto/motor_calculo_v2.py:2864`, `app/ponto/services/fechamento.py:1524`, `app/ponto/tests/test_dia_pago_soma.py:271`
+- **Hoje e mutante.** Vermelho conhecido no **calculador V3**, dono **ESTRUTURA · V3/O280**. A partição do dia misto agrega trabalho e HE, e a intra segue pela conta comum sem somar a parcela FT. O gêmeo antigo deu `0/0` na montagem descartada. Medir de novo. Mutantes: descartar a intra FT, ou usar só a intra FT e perder os 40 do normal. A segunda variante distingue soma de sobrescrita. `app/ponto/calculador/alimentacao.py:390`, `app/ponto/calculador/regras.py:885`, `app/ponto/calculador/regras.py:1006`, `x_1_bloqueios_s2_col1023_col879.md:68`
+
+## 2. col1023 · 06/11/2026 · competência 11
+
+- **Registro.** Escala 14:40–23:00, pausa fixa pré-assinalada 18:00–19:00, previsto 440, E10:00 S18:20, sem batidas de pausa no relato. **FALTA DADO** dos segundos, da ata integral, do vínculo gerador e da configuração efetiva da janela HE. Sonda de `Batida`, `CelulaDia`, `EscalaColaborador`, `TipoEscala` e `Empresa`, col1023, 06/11, incluindo as bordas do turno. `app/docs/RELATO.md:326`, `app/docs/RELATO.md:14774`, `x_3_lei_col1023.md:75`
+- **Regra.** Das 10:00 às 18:20 são 500 minutos. A entrada fica 280 minutos antes de 14:40 e a saída 280 antes de 23:00. As duas distâncias excedem 180. Pela L-084 e pelo aval nominal das 11:42, o desconto cadastral é zero, o trabalhado é **500** e o dia vai a **Cadastro x Realidade**. O aval das 16:15 mantém col1023 no contrato. Os avais gerais posteriores retomam pausa parcial e intra zero na sua classe. Revogação da exceção nominal e valores exatos de HE e intra do caso real [nao verificado]. `app/docs/LEIS.md:118`, `app/docs/PROMPTS.md:3990`, `app/docs/PROMPTS.md:3996`, `app/docs/CORTES.md:859`, `app/docs/PROMPTS.md:4175`, `app/docs/PROMPTS.md:4201`
+- **Queda, vizinho e porta.** A versão anterior cobrou 480 pelo corte geral e usou janela HE desligada. Em `test_v3_pausa_l084.py`, usar a geometria nominal, chamar `calcular_mes` → `insumos_do_calculador` → `rubricas_por_dia`, conferir desconto, trabalhado e publicação, e cobrir janela ligada e desligada. O vizinho `test_RED_pausa_fixa_parcialmente_alcancada` fornece o controle em que as duas pontas ficam perto dos marcos e os 20 minutos saem uma vez. `x_1_bloqueios_s2_col1023_col879.md:23`, `app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:105`, `app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:408`, `app/ponto/services/cxr_na_lista.py:79`
+- **Hoje e mutante.** Vermelho conhecido, dono **ESTRUTURA · pausa pré-assinalada/L-084**. Satisfeitas as guardas, o ramo desconta a interseção 18:00–18:20 e chega a **480**. Esse é o gêmeo da montagem histórica. A execução do ramo no dia real está [nao verificado]. Mutante: aplicar a interseção também quando as duas pontas disparam L-084. O desconto duplicado pode ser um segundo mutante, com 460 na montagem histórica. `app/ponto/motor_calculo_v2.py:2157`, `app/ponto/motor_calculo_v2.py:2200`, `app/ponto/motor_calculo_v2.py:3674`, `x_1_bloqueios_s2_col1023_col879.md:31`
+
+## 3. col879 · 16/10/2026 · competência 10
+
+- **Registro.** O vizinho histórico registra E16/10 19:55, E17/10 08:00 e S18/10 05:27, com 6x1 20–05 e pausa 00–01. A fixture reprovada usou 12x36, pausa 01–02, seis batidas e previsto 480. **FALTA DADO** da sequência apurável completa, DNA e atas de D e D+1, regime/CCT, janela e trilha das decisões. Sonda de `Batida` de 16 a 18/10, `CelulaDia`, vínculo e tipo de escala de 16 e 17/10, aplicação de CCT e `DecisaoHE` vigente e histórica de 16 e 17/10, col879. `app/ponto/tests/test_h_portao_teto_do_dia.py:6`, `x_4_dossie_lote1.md:40`, `app/ponto/models.py:1322`, `app/escala/models.py:1793`
+- **Regra.** Pelo corte nominal e L-085/L-097, a cauda pertence a **16/10**, a autorização registrada em **17/10** tem alcance naquele dia, e no dia 16 são **zero HE paga e 747 min pendentes de decisão**. A fixture antiga tinha vão de três horas entre 05:00 e 08:00, dentro das seis horas da herança, mas sua cauda de 08:00 até 05:27 do dia seguinte soma **1.287**, ou 540 a mais que os 747 do corte. A decomposição dos **747** pelas batidas reais é **FALTA DADO**. O corte de 19/12 transferiu o caso para a DIA-DA-BATIDA-JUIZ-UNICO e manteve o caso no portão. `app/docs/LEIS.md:117`, `app/docs/LEIS.md:119`, `app/docs/CORTES.md:869`, `app/docs/CORTES.md:907`, `app/ponto/motor_calculo_v2.py:2800`, `x_1_bloqueios_s2_col1023_col879.md:33`
+- **Queda, vizinhos e porta.** O teste antigo passou 747 como fotografia à porta, fabricou ata com quatro de seis batidas e fez um controle que ignorava HE paga. Em `test_v3_cauda_he_por_dia.py`, lavrar e reler a ata real, apurar a cauda pelas batidas, registrar a decisão em D+1 com `decidir_he` e ler `autoridade_do_periodo` e `he_pendente_lavrado.apurar`. Cobrar o dia em cada perna, HE paga e pendência nos dois dias, com e sem a autorização de D+1. Uma geometria **sintética** candidata é fechar o primeiro bloco às 05:00 e fazer E08:00 S20:27 em D+1: vão de 180 e cauda de 747. A montagem precisa provar que chega ao ramo. A recusa administrativa de D merece controle próprio: o retrato a lê como `nao` e a revogação automática é exclusiva do sistema. Os vizinhos cobrem o fecho do par e a cauda da véspera. `x_1_bloqueios_s2_col1023_col879.md:39`, `app/ponto/services/cartorio.py:778`, `app/ponto/portas/he.py:178`, `app/ponto/portas/he.py:520`, `app/ponto/services/he_pendente_lavrado.py:98`, `app/ponto/tests/test_h_portao_teto_do_dia.py:32`, `app/ponto/tests/test_filtro_do_marco_pelo_dia_da_jornada.py:69`
+- **Hoje e mutante.** Vermelho conhecido na atribuição da cauda e da pendência, dono **ESTRUTURA · DIA-DA-BATIDA-JUIZ-UNICO**. A redecisão é do **ADMIN**, com o caso na lista do DP. O aval descreve pagamento pela autorização do dia 17, enquanto a leitura registrada da main encontrou **480 trabalhados e HE zero** em 16/10, com 747 na decisão do dia 17. O gêmeo da montagem de 1.287 é de outro cenário. O retrato completo atual de D e D+1 está [nao verificado]. Mutante: buscar autorização pela data civil da entrada da cauda e transferir a HE de D+1 para D. `app/docs/CORTES.md:869`, `app/docs/CORTES.md:908`, `app/docs/RELATO.md:3966`, `app/docs/RELATO.md:3981`, `x_1_bloqueios_s2_col1023_col879.md:71`
+
+## 4. col211 · 03/09/2026 · competência 09
+
+- **Registro.** Há marca às 20:00:20, duas marcas de tipo oposto às 21:01:59.219 e 21:02:07.573, e marca retroativa às 22:00. O juiz do par reconhece a pausa de 21:01 a 22:00 e a marca entre as pontas. **FALTA DADO** das bordas reais, dos tipos gravados de cada marca, do DNA/vínculo e do previsto. Sonda de `Batida` apurável, `CelulaDia`, `EscalaColaborador` e `TipoEscala` para col211, de 03 a 04/09. `x_2_bloqueio_col211.md:56`, `x_4_dossie_lote1.md:46`, `app/docs/RELATO-ARQUIVO.md:47279`, `app/docs/RELATO-ARQUIVO.md:47284`
+- **Regra.** **660 min realizados**, somando o trecho anterior à ida e o posterior à volta, com a pausa externa descontada uma vez. A conta nominal por segundos depende das bordas faltantes. Um exemplo **sintético**, em minutos, é E19:00, marca concorrente às 20:00, pausa julgada 21:01–22:00 com solta às 21:02, S06:59: são 121 antes da pausa mais 539 depois, total **660**. L-085 e L-087 regem dia e papel. `RESPOSTAS-1711-1950` item 1 sustenta a preferência pela marca mais próxima no casador. A `LEI-PAR-ANINHADO` responde à figura distinta de um **par interno completo**. O registro de 23/12 confirma 660 e encaminha o caso à bateria. `app/docs/LEIS.md:119`, `app/docs/LEIS.md:121`, `app/docs/CORTES.md:737`, `app/docs/PROMPTS.md:2003`, `app/docs/BACKLOG.md:1378`
+- **Queda, vizinhos e porta.** O teste anterior omitiu a marca das 20:00 e fez duas saídas tão próximas que a deduplicação removia a segunda antes do alinhamento. Em `test_v3_par_nao_adjacente.py`, chamar `turnos_do_colab` e `montar_grade_prevista_periodo` → cartório → releitura da ata. Provar que as duas pontas e a solta chegam ao alinhamento e conferir o papel de cada marca e `minutos_realizados`. Os vizinhos cobrem marca solta e duas pausas adjacentes. `x_2_bloqueio_col211.md:50`, `app/escala/utils.py:450`, `app/escala/utils.py:1470`, `app/escala/tests/test_juiz_do_par_ata_casa_pelo_turno.py:127`, `app/ponto/tests/test_bateria_lavratura.py:964`
+- **Hoje e mutante.** Vermelho conhecido, **599 no recálculo contra 660 pela regra e no gravado**, diferença de 61. Dono **ESTRUTURA · PAR-NAO-ADJACENTE**, no alinhador. O gêmeo nominal é 599 quando a montagem recuperar o dia. Mutante: reintroduzir `_iz == _i + 1` e perder a pausa reconhecida pela presença da solta. O MA antigo, que só trocava a deduplicação, cobre outra falha. `app/escala/utils.py:480`, `app/docs/BACKLOG.md:1378`, `x_2_bloqueio_col211.md:59`
+
+## 5–7. Justificativas · competência 10
+
+A porta das três fichas é `julgar_celula` → `grade_da_celula` → `recalcular_fechamento_mes` → releitura de `DiaPago` e `FechamentoMensal`, em `test_v3_justificativa_ate_previsto.py`. O teste deve produzir a ata a partir da justificativa e dos fatos. Hoje, o mapa financeiro abona `ausencia` elegível e exclui `falta` do seu universo. O motor tem um caminho distinto que abona o previsto inteiro em dia justificado sem período normal. O corte de **14/11** manda completar o previsto com todo o trabalhado do dia, com piso zero e sem converter excedente em abono. O aval posterior reafirma a fórmula. Dono dos três pinos: **ESTRUTURA · JUSTIFICATIVA-PAGA-O-PERIODO**. `app/ponto/services/cartorio.py:2423`, `app/folha/export.py:329`, `app/ponto/services/fechamento.py:1338`, `app/ponto/services/fechamento.py:1469`, `app/ponto/services/dia_pago.py:386`, `app/ponto/motor_calculo_v2.py:3034`, `app/docs/CORTES.md:693`, `app/docs/PROMPTS.md:2312`, `app/docs/BACKLOG.md:2570`
+
+| Caso | Registro e sonda | Regra, queda, controle e mutante |
+|---|---|---|
+| **col789 · 11/10** | RT-04. Dia `trabalho`, previsto 440, realizado zero, três marcos dispensados, abono diário zero e desconto zero. O motor mensal da sonda registra **440**. **FALTA DADO** dos marcos, batidas, âncora, vínculo e ata integral. Sonda de `CelulaDia`, `EscalaColaborador`/`TipoEscala`, `Batida` e `Justificativa`, col789, 11/10 e bordas do turno. `x_6_medida_justificativa.txt:67`, `x_6_medida_justificativa.txt:68`, `app/docs/CORTES.md:599` | **440 menos zero = 440 min de abono.** Vermelho conhecido na lavra diária, gêmeo **zero** no `DiaPago`. A justificativa dispensa marcos, mas o dia segue `trabalho` e o mapa perde o crédito. O vizinho da COBPARC já prova o dia justificado sem furo. Cobrar o crédito diário e a mesma soma no fechamento, além de conservar o controle de furo. Mutante: tratar `trabalho` justificado como abono zero quando o realizado é zero. `app/docs/CORTES.md:693`, `app/escala/utils.py:1386`, `app/ponto/services/dia_pago.py:408`, `app/ponto/tests/test_cobparc8_leitor_transporta_justificado.py:87` |
+| **col428 · 25/09** | Dia `trabalho`, previsto 660, realizado da grade **589**, motor bruto 588,0212, zero marcos dispensados, abono zero e atraso 71,93. **FALTA DADO** da geometria das batidas, dos marcos, da âncora e da ata. Sonda de `Batida`, `CelulaDia`, `EscalaColaborador`/`TipoEscala` e `Justificativa`, col428, 25/09 e bordas do turno. `x_6_medida_justificativa.txt:65`, `x_6_medida_justificativa.txt:66` | **660 menos 589 = 71 min de abono.** Vermelho conhecido, gêmeo **zero**. Com trabalho parcial, o abono binário do motor pula o dia e a grade `trabalho` também deixa o mapa sem crédito. O vizinho da O121 cobre aprovação e relavra de justificativa ancorada. Aqui a montagem precisa comprovar os 589 da grade e aprovação sem saída informada. Mutante: exigir realizado zero para pagar abono. Efeito da cura sobre os 71,93 de atraso [nao verificado]. `app/docs/CORTES.md:693`, `app/ponto/motor_calculo_v2.py:3034`, `app/ponto/services/dia_pago.py:413`, `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:953`, `app/folha/export.py:463` |
+| **col507 · 02/10** | Dia `falta`, previsto de origem 528, realizado zero, abono zero e falta decidida 528. A lavra reporta previsto zero. **FALTA DADO** da célula e seu vínculo, das batidas, da justificativa e da cronologia da decisão de falta. Sonda de `CelulaDia`, `EscalaColaborador`/`TipoEscala`, `Batida`, `Justificativa`, `Ausencia` e `DiaPago`, col507, 02/10 e bordas do turno. `x_6_medida_justificativa.txt:69`, `x_6_medida_justificativa.txt:70` | **528 menos zero = 528 min de abono pela justificativa.** Vermelho conhecido, gêmeo **zero de abono e 528 de falta decidida**. O rótulo `falta` expulsa o dia do mapa e oculta o previsto de origem. O vizinho de fechamento já prova que a ordem das decisões de ausência importa. Cobrar o crédito contra o previsto da jornada e observar a falta decidida em asserção própria. O cancelamento da falta e o efeito na 8792 dependem da conferência da decisão pelo DP. Mutante: usar o previsto lavrado de zero como base do abono. `app/docs/CORTES.md:693`, `app/ponto/services/dia_pago.py:400`, `app/ponto/tests/test_fechamento_ausencia_pela_autoridade.py:57`, `app/folha/export.py:125`, `app/folha/export.py:215` |
+
+## Ordem, teto e cruzamentos
+
+1. **Uma volta proposta, só de testes.** Começar por col1023, pelo S2 na fronteira pós-classificação e pelas três justificativas na mesma porta. Para col211 e col879, fechar as premissas geométricas antes de pôr o nome do caso real no teste. Uma fixture sintética pode provar o mecanismo com seus próprios números e seu próprio gêmeo. No recorte, cobrar pino, gêmeo e mutante por caso, e rodar a suíte e o selo do inventário na mesma volta. O saldo que depender de dado fica explícito ao fim da volta. `CLAUDE.md:277`, `app/docs/BACKLOG.md:1779`, `app/ponto/tests/test_o280_bateria_da_lei.py:50`, `bin/gerar_inventario.py:225`
+2. **Cruzamento de escrita nos testes: zero pelo desenho proposto.** Os cinco arquivos são novos. FOLGA-TRABALHADA-RESOLVE cruza o tema de S2 pela porta humana do veredito. O121 cruza a aprovação da justificativa e a relavra, já exercitadas em `test_o121_gerar_txt_nao_fecha.py`. O196 cruza as duas tabelas que as justificativas conferem, pela função `foto` do comando. Os arquivos de teste de candidatas em voo fora da cópia estão [nao verificado]. `app/docs/BACKLOG.md:1165`, `app/docs/BACKLOG.md:1415`, `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:970`, `app/docs/BACKLOG.md:1663`, `app/ponto/management/commands/recalcular_fechamento.py:57`
+3. **Fora do lote:** S1, S4 e sábado, já no lote 1 pelo registro fornecido, e S3, cuja pergunta sobre incluir FT no trabalhado do teto L-093 segue sem resposta. Ficam fora também a certificação do par inteiro aninhado, a conferência financeira da 8069/8792, a cura de produção e a certificação geral das quatro pontas. O gerador julga `test_inventario_*.py` pelas etiquetas, por isso os arquivos deste lote ficam fora desse padrão. `x_8_linhas_do_backlog.txt:1781`, `app/docs/PROMPTS.md:4215`, `app/docs/PROMPTS.md:2003`, `app/docs/BACKLOG.md:1779`, `app/docs/LEIS.md:138`, `bin/gerar_inventario.py:235`
+
+**Não feito** — sondas, execução dos testes e mutantes, conferência do hash via Git e medição dos gêmeos novos [nao verificado]. [nao verificado]
+
+## Pedido ao construtor
+
+**ARQUIVOS:** cinco novos em `app/ponto/tests/` — `test_v3_intra_dia_misto.py`, `test_v3_pausa_l084.py`, `test_v3_cauda_he_por_dia.py`, `test_v3_par_nao_adjacente.py`, `test_v3_justificativa_ate_previsto.py`. Escopo exclusivo desses testes. `app/docs/BACKLOG.md:1779`, `bin/gerar_inventario.py:235`
+
+**DECISÕES:** uma volta. S2 na competência 10 e pós-classificação. Col1023 com exceção L-084. Col879 com 747 derivados da geometria, decisão datada e ata produzida pela porta. Col211 com concorrente das 20:00 e par não adjacente. Justificativas calculadas pelo previsto da jornada e realizado do dia. Todo pino vem com gêmeo medido e dono. `app/docs/PROMPTS.md:299`, `app/docs/PROMPTS.md:3996`, `app/docs/CORTES.md:869`, `app/docs/BACKLOG.md:1378`, `app/docs/CORTES.md:693`, `app/ponto/tests/test_o280_bateria_da_lei.py:50`
+
+**LEITORES:** calculador por dia, apuração da janela HE, grade e releitura da ata, fechamento e `DiaPago`. `app/ponto/calculador/alimentacao.py:436`, `app/ponto/services/he_pendente_lavrado.py:125`, `app/folha/export.py:329`, `app/ponto/services/fechamento.py:1338`
+
+**ESCRITORES:** somente os cinco arquivos de teste. No banco isolado de teste, chamar o cartório, a porta de HE e a lavratura já existentes. Zero alterações em produção, inclusive `ponto/motor_calculo_v2.py`. `app/ponto/services/cartorio.py:2423`, `app/ponto/portas/he.py:178`, `app/ponto/services/dia_pago.py:147`, `app/docs/BACKLOG.md:1779`
+
+**PERGUNTAS DE LEI:** **0 novas neste lote**. S3 é uma pergunta fora do lote. Para col879 e col507, a trilha das decisões é insumo da sonda. `app/docs/PROMPTS.md:4215`, `app/docs/CORTES.md:869`, `app/docs/CORTES.md:693`, `app/escala/utils.py:1335`
+
+**CASO-DE-ORIGEM:** S2 sintético, comp. 10 → **60/100 min de intra**. col1023, 06/11, comp. 11 → **500 trabalhados, desconto cadastral zero**. col879, 16/10, comp. 10 → **HE paga zero, 747 pendentes em 16/10**. col211, 03/09, comp. 09 → **660 realizados**. col789, 11/10, col428, 25/09, e col507, 02/10, comp. 10 → **440, 71 e 528 min de abono**, respectivamente. `app/docs/PROMPTS.md:299`, `app/docs/PROMPTS.md:3996`, `app/docs/CORTES.md:869`, `app/docs/BACKLOG.md:1378`, `app/docs/CORTES.md:693`, `x_8_linhas_do_backlog.txt:1781`
 
 ## 24/12 00:15 · sessao d95455fcdceb · O121 · construtor · origem=Code
 
@@ -2112,111 +2385,4 @@ HEAD conferido em `0d0750bbcee9408bf060698143540e7c10d5e5fd`.
 
 LEI-AKITA: origem=app/escala/alimentacao.py:83, testemunha=L-022 app/escala/models.py:1493-1513, RED=app/ponto/tests/test_resolver_f1a_grade.py:91-168 e app/ponto/tests/test_resolver_f1a.py:29, quem-mais-le=censo da seção 4, juizes novos=0, padrao=Identity Map (app/docs/GLOSSARIO.md:31).
 
-## 23/12 22:57 · sessao f4c5b7f09b41 · O196 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code rodar RED, suite e mutantes nas pistas | onde: app/ponto/management/commands/recalcular_fechamento.py:235
-
-## O196 — construção entregue
-
-**CASO-DE-ORIGEM:** 05/10, competência 10/2026, empresas 2 e 3 → duas fotos preservadas em disco, mesmo segundo. Resultado nas pistas [nao verificado].
-
-### Diff resumido
-
-- O nome passa a incluir `emp<ID>` ou `todas`, seguido do carimbo e de `uuid4().hex`. `app/ponto/management/commands/recalcular_fechamento.py:31,234-236`.
-- Preservados pasta, modo de abertura, JSON, saída `foto=`, tratamento de erro e arquivos antigos. `app/ponto/management/commands/recalcular_fechamento.py:233-246`.
-- Três testes acrescentados, usando `call_command`, `apply=True`, relógio congelado e pasta temporária compartilhada. `app/ponto/tests/test_o208_contador_do_recalculo.py:50,410-447`.
-
-### RED esperado
-
-| Caso | Falha esperada na BASE | Referência |
-|---|---|---|
-| R-1 — empresas distintas | Esperados dois arquivos, encontrado um | `test_o208_contador_do_recalculo.py:425,431-438` |
-| R-2 — mesma empresa | Esperados dois arquivos, encontrado um | `test_o208_contador_do_recalculo.py:425,440-442` |
-| R-3 — sem empresa | Nome sem `todas` e sem sufixo | `test_o208_contador_do_recalculo.py:444-447` |
-
-R-1 e R-2 conferem também a existência dos caminhos impressos em `foto=`. `app/ponto/tests/test_o208_contador_do_recalculo.py:420-429`.
-
-### Mutantes
-
-Patches independentes contra a cópia desta volta. Os três passaram em `git apply --check`. Morte efetiva dos mutantes [nao verificado].
-
-**M1 — retira o sufixo.** R-2 deve falhar pela contagem de arquivos. R-1 e R-3 devem falhar pelo formato do nome. `test_o208_contador_do_recalculo.py:425,437,446`.
-
-```diff
-diff --git a/app/ponto/management/commands/recalcular_fechamento.py b/app/ponto/management/commands/recalcular_fechamento.py
---- a/app/ponto/management/commands/recalcular_fechamento.py
-+++ b/app/ponto/management/commands/recalcular_fechamento.py
-@@ -232,8 +232,8 @@
-         try:
-             os.makedirs(FOTO_DIR, exist_ok=True)
-             escopo = f'emp{emp}' if emp is not None else 'todas'
--            nome = os.path.join(FOTO_DIR, 'recalculo_%02d-%d_%s_%s_%s.json' % (
--                mes, ano, escopo, datetime.datetime.now().strftime('%Y%m%d_%H%M%S'), uuid4().hex))
-+            nome = os.path.join(FOTO_DIR, 'recalculo_%02d-%d_%s_%s.json' % (
-+                mes, ano, escopo, datetime.datetime.now().strftime('%Y%m%d_%H%M%S')))
-             with open(nome, 'w', encoding='utf-8') as fh:
-                 json.dump({'mes': mes, 'ano': ano, 'empresa': emp, 'processados': processados,
-                            'antes': {str(k): v for k, v in antes_c.items()},
-```
-
-**M2 — retira a empresa.** R-1 e R-3 devem falhar pela ausência do escopo no nome. `test_o208_contador_do_recalculo.py:437,446`.
-
-```diff
-diff --git a/app/ponto/management/commands/recalcular_fechamento.py b/app/ponto/management/commands/recalcular_fechamento.py
---- a/app/ponto/management/commands/recalcular_fechamento.py
-+++ b/app/ponto/management/commands/recalcular_fechamento.py
-@@ -231,9 +231,8 @@
-             self.stderr.write(f'ERRO na foto de DiaPago apos apply: {type(e).__name__}: {e}')
-         try:
-             os.makedirs(FOTO_DIR, exist_ok=True)
--            escopo = f'emp{emp}' if emp is not None else 'todas'
--            nome = os.path.join(FOTO_DIR, 'recalculo_%02d-%d_%s_%s_%s.json' % (
--                mes, ano, escopo, datetime.datetime.now().strftime('%Y%m%d_%H%M%S'), uuid4().hex))
-+            nome = os.path.join(FOTO_DIR, 'recalculo_%02d-%d_%s_%s.json' % (
-+                mes, ano, datetime.datetime.now().strftime('%Y%m%d_%H%M%S'), uuid4().hex))
-             with open(nome, 'w', encoding='utf-8') as fh:
-                 json.dump({'mes': mes, 'ano': ano, 'empresa': emp, 'processados': processados,
-                            'antes': {str(k): v for k, v in antes_c.items()},
-```
-
-**M3 — substitui o sufixo por 32 zeros.** R-2 deve falhar pela contagem de arquivos. `test_o208_contador_do_recalculo.py:425,440-442`.
-
-```diff
-diff --git a/app/ponto/management/commands/recalcular_fechamento.py b/app/ponto/management/commands/recalcular_fechamento.py
---- a/app/ponto/management/commands/recalcular_fechamento.py
-+++ b/app/ponto/management/commands/recalcular_fechamento.py
-@@ -233,7 +233,7 @@
-             os.makedirs(FOTO_DIR, exist_ok=True)
-             escopo = f'emp{emp}' if emp is not None else 'todas'
-             nome = os.path.join(FOTO_DIR, 'recalculo_%02d-%d_%s_%s_%s.json' % (
--                mes, ano, escopo, datetime.datetime.now().strftime('%Y%m%d_%H%M%S'), uuid4().hex))
-+                mes, ano, escopo, datetime.datetime.now().strftime('%Y%m%d_%H%M%S'), '0' * 32))
-             with open(nome, 'w', encoding='utf-8') as fh:
-                 json.dump({'mes': mes, 'ano': ano, 'empresa': emp, 'processados': processados,
-                            'antes': {str(k): v for k, v in antes_c.items()},
-```
-
-### Quem mais lê
-
-- Testes do contador e das guardas, pela pasta, caminho impresso e conteúdo do JSON. `test_o208_contador_do_recalculo.py:123-128`, `test_guarda_10_b.py:82-103,123-132`, `test_feriado_guarda_c11n.py:207-214`. [nao verificado]
-- Uso humano para reversão individual. `app/docs/PENDENTES_RONALD.json:2726`.
-
-### Conferências
-
-- `py_compile` dos dois arquivos — rc 0.
-- `git diff --check` — rc 0.
-- `git apply --check` de M1, M2 e M3 — rc 0.
-
-Registro das conferências e patches completos em [r.md](/tmp/tmp.FgpoYNHa54/r.md:92).
-
-**Suite, RED observado e morte dos mutantes [nao verificado].** Execução reservada às pistas, conforme o brief. [nao verificado]
-
-LEI-AKITA: origem=app/ponto/management/commands/recalcular_fechamento.py:233-236, testemunha=app/docs/LEIS.md:160-161, RED=app/ponto/tests/test_o208_contador_do_recalculo.py:431-447, quem-mais-le=censo acima, juizes novos=0, padrao=CQRS com projecoes reconstruiveis
-
-## 23/12 22:55 · sessao 67316ebd7409 · - · - · origem=Ronald (tmux)
-
-Conferido o caminho de cálculo em `app/ponto/motor_calculo_v2.py:2734-2827`, a adaptação em `app/ponto/adaptador_motor.py:36-82` e a captura das rubricas em `app/ponto/services/dia_pago.py:354-383`.
-
-A identificação histórica dos 42 pares só é possível por pessoa, data e minuto. A identidade exata por PK está [nao verificado]. As âncoras e os trechos de integração foram enviados ao agente principal.
-
-_6932 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6934 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
