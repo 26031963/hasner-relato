@@ -1,7 +1,46 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **24/12/2026 00:06** · publicado em **24/12/2026 00:06** (UTC-3)
+> Ultima resposta processada: **24/12/2026 00:08** · publicado em **24/12/2026 00:08** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 24/12 00:08 · sessao ca1cc84dad01 · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
+
+RESUMO: bloqueia 5 | fila 0 | proximo: corrigir o alcance do selo, revisar as 11 declaracoes e concluir a leitura dos pares restantes | onde: app/core/management/commands/gerar_diagrama.py:938
+
+## 1. Os seis bloqueios de camada
+
+**Os seis estão curados na classificação.** Os corpos abaixo sustentam a camada 2, inclusive quando recebem um veredito já calculado pelo produtor. A unidade do ADR é a pergunta respondida pela função. `app/docs/ADR/0004-piramide-dos-juizes-camada-aberta.md:19`, `app/docs/ADR/0004-piramide-dos-juizes-camada-aberta.md:24`, `app/docs/ADR/0004-piramide-dos-juizes-camada-aberta.md:30`
+
+| Laudo | Resultado da leitura do corpo |
+|---|---|
+| x_4 nº 1 · Dia de trabalho | **Curado.** Com célula, lê `trabalha`. Sem célula, combina o ciclo com o veredito do feriado. Uma segunda-feira prevista vira folga quando o feriado alcança aquele vínculo. `app/core/juizes.py:1530`, `app/escala/models.py:1234`, `app/escala/models.py:1516`, `app/escala/models.py:1548` |
+| x_4 nº 11 · Dia do turno da batida | **Curado.** `turnos_do_colab` carrega o histórico, resolve o vínculo e entrega ao pareador os papéis que `periodos_do_dia` devolve. Uma batida gravada como `S` pode abrir o turno quando a ata lhe atribui `E`. `app/core/juizes.py:217`, `app/core/juizes.py:1541`, `app/ponto/turnos.py:1880`, `app/ponto/turnos.py:3238`, `app/ponto/turnos.py:1910`, `app/ponto/turnos.py:1931`, `app/ponto/turnos.py:1645`, `app/ponto/turnos.py:1389` |
+| x_4 nº 15 · Dia aberto descontada a sobra | **Curado.** Cruza os períodos que o motor julgou abertos com as sobras já vinculadas. Um período aberto às 08h sai da resposta se a sobra estiver vinculada à sua entrada. Uma sobra sem vínculo preserva o período. `app/core/juizes.py:1545`, `app/ponto/juiz_dia_aberto.py:12`, `app/ponto/services/fechamento.py:1290`, `app/ponto/services/fechamento.py:593`, `app/escala/services/leitor_celula.py:321` |
+| x_4 nº 16 · Marco ocupado pela batida | **Curado.** `_match_marcos` usa os papéis do turno, lê os pares de pausa e consulta o veredito de adequação do cadastro. Com jornada prevista das 08h às 17h e turno realizado das 14h às 23h, ambas as pontas distam mais de três horas e o alinhamento por papel cede ao alinhamento por custo. `app/core/juizes.py:1546`, `app/escala/utils.py:468`, `app/escala/utils.py:628`, `app/escala/utils.py:641`, `app/escala/utils.py:660`, `app/ponto/motor_calculo_v2.py:2319` |
+| x_4 nº 18 · Intervalo entre batidas | **Curado.** Lê pares marcados no turno pelo pareador e aplica o piso de 15 minutos. Um par já marcado de 10 minutos fica de fora e um de 20 minutos entra. A leitura do parecer anterior passa pelos carimbos que o pareador entrega no turno. `app/core/juizes.py:1548`, `app/ponto/turnos.py:482`, `app/ponto/turnos.py:527`, `app/ponto/turnos.py:781`, `app/ponto/turnos.py:1305` |
+| x_5 nº 84 · Pares de batida do colaborador | **Curado.** É a pergunta irmã da nº 11, no mesmo corpo. O teste fornece duas batidas gravadas como `S`, às 22h e às 06h. Com os papéis `E` e `S` da ata, exige um par fechado de 480 minutos, atribuído ao dia da entrada. `app/core/juizes.py:743`, `app/core/juizes.py:752`, `app/core/juizes.py:1620`, `app/ponto/turnos.py:1864`, `app/ponto/tests/test_premarcacao_sem_marcos.py:414`, `app/ponto/tests/test_premarcacao_sem_marcos.py:434` |
+
+## 2. Leituras reais conferidas
+
+- **Prontidão → `dia_sem_trabalho`.** A leitura existe e é 2→1. Sem o snapshot utilizável, com previsto zero e uma ausência parcial na grade, `prontidao` chama `classificar_causa`. O classificador consulta `dia_sem_trabalho` usando `trabalha` e a ata trazidos pelo produtor. Uma única parcial com zero minuto previsto e sem jornada positiva suprimida passa pela consulta e sai como `sem_escala`. O veredito seleciona o ramo do classificador, e a prontidão só aproveita da causa a distinção `afastado` / `sem_escala`. `app/core/juizes.py:1593`, `app/core/juizes.py:1610`, `app/core/juizes.py:1955`, `app/folha/export.py:1223`, `app/folha/export.py:1272`, `app/folha/causas.py:28`, `app/folha/causas.py:51`, `app/folha/causas.py:80`, `app/folha/causas.py:162`, `app/ponto/supra_juiz.py:85`, `app/chamados/juizes.py:515`, `app/escala/services/leitor_celula.py:562`
+- **As quatro leituras de instância apontadas em x_6 existem e estão declaradas.** `minutos_previstos_do_dia` consulta `eh_dia_trabalho` e `marcos_do_dia`. `classificar_falta` consulta `marcos_do_dia`. `veto_de_lancamento` consulta `eh_dia_trabalho`. Os carregadores delegam ao juiz do vínculo, que devolve `EscalaColaborador` ou `None`. São leituras de perguntas distintas. A classificação corrigida faz as duas leituras de `eh_dia_trabalho` serem 2→2. `app/core/juizes.py:1923`, `app/core/juizes.py:1933`, `app/core/juizes.py:1935`, `app/core/juizes.py:1967`, `app/escala/utils.py:2391`, `app/escala/utils.py:2457`, `app/escala/utils.py:2463`, `app/escala/utils.py:2466`, `app/escala/servico_jornada.py:63`, `app/escala/servico_jornada.py:439`, `app/ponto/precedencia.py:623`, `app/escala/alimentacao.py:240`
+- **Turno e precedência.** `turnos_do_colab` lê vínculo, virada e períodos da ata. `_match_marcos` lê o juiz do intervalo e o do status do marco. `fatos_do_dia` lê, pelo corpo de lote, vínculo, folga lançada e feriado. `periodos_do_dia` lê a virada pela montagem das lâmpadas sobre o DNA. Esses caminhos entregam o veredito de cada pergunta ao leitor. `app/core/juizes.py:1927`, `app/core/juizes.py:1957`, `app/core/juizes.py:1959`, `app/core/juizes.py:2009`, `app/ponto/turnos.py:298`, `app/ponto/turnos.py:1645`, `app/ponto/turnos.py:1931`, `app/escala/utils.py:328`, `app/escala/utils.py:468`, `app/ponto/precedencia.py:288`, `app/ponto/precedencia.py:417`, `app/ponto/precedencia.py:424`, `app/ponto/precedencia.py:445`, `app/escala/models.py:1553`, `app/ponto/juiz_batida.py:269`, `app/ponto/management/commands/gerar_celulas.py:55`
+- **Competência do chamado e respostas sem veredito.** `competencia_do_chamado` usa a data do catálogo, admite o degrau da batida com vínculo, virada e ata e incorpora dias de perguntas vivas. Na lista de respostas sem veredito, a forma avulsa delega ao lote, que consulta o juiz da resposta e, com `ignorar_tranca=False`, o juiz da tranca. `app/core/juizes.py:1711`, `app/core/juizes.py:1785`, `app/chamados/juizes.py:118`, `app/chamados/juizes.py:134`, `app/chamados/juizes.py:2646`, `app/chamados/juizes.py:2659`, `app/ponto/turnos.py:3074`, `app/ponto/turnos.py:3238`, `app/chamados/models.py:2098`, `app/chamados/models.py:2132`
+- **Competência paga.** K10 está na camada 2 e lê K6. Um TXT vigente produz a fonte `exportacao`. Sem TXT vigente, uma marca externa ativa produz `paga_fora_do_sistema`. K1 e C19 alcançam K10 pela guarda da competência, que consome a fonte `exportacao`. K9 lê K6 para a metade TXT e consulta a publicação do lote para a metade holerite. `app/core/juizes.py:1617`, `app/core/juizes.py:1684`, `app/core/juizes.py:1686`, `app/core/juizes.py:1688`, `app/core/juizes.py:1875`, `app/folha/services/competencia_paga.py:23`, `app/folha/services/competencia_paga.py:58`, `app/folha/export.py:732`, `app/folha/export.py:911`, `app/folha/export.py:1195`, `app/chamados/services/tarefa_do_dia.py:621`, `app/ponto/services/fechamento.py:2089`, `app/ponto/services/fechamento.py:1963`, `app/ponto/services/fechamento.py:1902`, `app/ponto/services/fechamento.py:1920`
+
+## 3. Declarações sem leitura alcançável
+
+| Achado | Declarações e contraexemplo |
+|---|---|
+| **BLOQUEIA 1 · Regeneração, 2 pares** | `cobranca_orfa` → vínculo e → virada. Com `marcos_faltantes` e apenas `batida_id` no contexto, o caminho chama `dia_do_fato(fortes=True)` e devolve `None` antes do degrau da batida. Se houver `data_turno` válido, devolve a data antes desse mesmo degrau. A leitura do catálogo permanece. O próprio passivo já documenta o corte para `periodos_do_dia`, que o censo alcança pelo mesmo ramo. `app/core/juizes.py:1915`, `app/core/juizes.py:1917`, `app/core/juizes.py:1919`, `app/core/juizes.py:2033`, `app/escala/services/regeneracao.py:138`, `app/escala/services/regeneracao.py:151`, `app/chamados/juizes.py:118`, `app/chamados/juizes.py:131` |
+| **BLOQUEIA 2 · Abertura de chamado, 2 pares** | `ChamadoColaborador.abrir` → virada e → períodos da ata. Na abertura sem célula e com contexto contendo apenas `batida_id`, `_celula_de` também fixa `fortes=True`. A junção devolve `None` antes do pareamento que o selo usa como testemunha das duas composições. `app/core/juizes.py:1777`, `app/core/juizes.py:1779`, `app/chamados/models.py:1057`, `app/chamados/models.py:1335`, `app/chamados/juizes.py:131`, `app/ponto/turnos.py:1645`, `app/ponto/turnos.py:298` |
+| **BLOQUEIA 3 · Tarefa do dia, 1 par** | C19 → Flip. Para um dia passado que cai no calendário por falta de oferta na carga corrente, `resolver_dia_oferecido_nas_datas` chama `contexto_calendario` com `com_resolver_f1a=False`, o padrão. A oferta é lida e a simulação que consultaria `decidir_tipo_estrito` fica atrás de `if com_resolver_f1a`. `app/core/juizes.py:1865`, `app/chamados/services/tarefa_do_dia.py:781`, `app/colaboradores/services/calendario.py:330`, `app/colaboradores/services/calendario.py:365`, `app/colaboradores/services/calendario.py:1005`, `app/colaboradores/services/calendario.py:207`, `app/ponto/services/veredito_celula.py:432` |
+| **BLOQUEIA 4 · Tarefa do dia, 4 pares** | C19 → F6, totais da competência, tolerância e dia encerrado. Para F6, a carga e o calendário consultam `motivo_que_barra_ato_humano` com `conferir_f6=False`. Mesmo um mensal aprovado sem TXT, que F6 reconheceria, fica fora dessa consulta. Para os outros três pares, o calendário pede o resumo de abertos, que chama `folha_manda(somente_abertos=True)`. Mesmo com mensal gravado, esse ramo lê `turnos_abertos` e pula `_ler_folha`, o caminho do censo para os totais e para o recálculo que lê tolerância e encerramento. `app/core/juizes.py:1877`, `app/core/juizes.py:1881`, `app/core/juizes.py:1891`, `app/core/juizes.py:1903`, `app/chamados/services/tarefa_do_dia.py:621`, `app/colaboradores/services/calendario.py:942`, `app/ponto/services/fechamento.py:2043`, `app/ponto/services/fechamento.py:2092`, `app/ponto/janelas.py:104`, `app/colaboradores/services/calendario.py:784`, `app/ponto/services/espelho.py:404`, `app/relatorios/cartao_pela_celula.py:351`, `app/relatorios/cartao_pela_celula.py:55` |
+| **BLOQUEIA 5 · Conversas que seguram o fecho, 2 pares** | `reconciliar_por_ausencia` e `pode_executar_csf` → tranca da pergunta. A consulta de conversas passa `ignorar_tranca=True` e o `or` pula o juiz da tranca. Uma resposta com instante e texto, sem validação nem materialização, segue segurando a conversa mesmo em dia trancado. A consulta à resposta existe nos dois caminhos. `app/core/juizes.py:1821`, `app/core/juizes.py:1977`, `app/chamados/services/silencio_ausencia.py:102`, `app/ponto/supra_juiz.py:713`, `app/ponto/supra_juiz.py:758`, `app/ponto/supra_juiz.py:789`, `app/chamados/models.py:2132` |
+
+**O selo fica verde nesses casos.** Reexecutei em memória o censo e a comparação do selo 1 sobre a cópia. Os 180 pares declarados ganharam testemunha estática, com zero `declaracao sem aresta`. A única violação bruta foi a aresta já inscrita no passivo de `cobranca_orfa` → `periodos_do_dia`. O selo acusa a declaração quando o par some do grafo, como no mutante que remove a chamada de K9 a K6. Nos casos acima, o grafo preserva a aresta porque percorre o corpo auxiliar sem levar os argumentos fixos do chamador. `app/core/juizes.py:1653`, `app/core/juizes.py:2032`, `app/core/management/commands/gerar_diagrama.py:938`, `app/core/management/commands/gerar_diagrama.py:1005`, `app/core/tests/test_piramide_dos_juizes.py:51`, `app/core/tests/test_piramide_dos_juizes.py:316`
+
+**Cobertura restante.** Ficou [nao verificado] o juízo semântico par a par dos demais caminhos de pergunta viva, porta alcançável, fábrica, retenção, reconciliação, tarefa do dia, classificação da exportação, status lavrado, CSF e fechamentos de turno. O censo estático cobriu a tabela inteira. A identificação exata das seis alterações do commit `0fae1dd50` em relação à rodada anterior e o efeito em produção ficam [nao verificado]. `app/core/juizes.py:1653`, `app/core/juizes.py:1725`, `app/core/juizes.py:1751`, `app/core/juizes.py:1789`, `app/core/juizes.py:1833`, `app/core/juizes.py:1937`, `app/core/juizes.py:1969`, `app/core/juizes.py:1977`
 
 ## 24/12 00:06 · sessao 697b744d9d83 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
 
@@ -2193,228 +2232,4 @@ PKs antes/depois, lavratura e resultados na sombra [nao verificado].
 
 `LEI-AKITA: origem=veredito_celula/resolver_dia_oferecido, testemunha=grade_dia/A2/D4/dia_das_batidas/batidas_apuraveis/K10/F6/C20/K9, RED=app/ponto/tests/test_folga_trabalhada_resolve.py, quem-mais-le=calendario/atalho_corrente/consulta_plural/tarefa_do_dia/Resolver_avulso_e_lote, juizes novos=0, padrao=Single Writer Principle`
 
-## 23/12 21:41 · sessao d61be85dfe50 · IA-LEITURAS-LENTAS · leitura · origem=Code
-
-RESUMO: achado | proximo: após K1, RED de equivalência e teto de consultas | onde: app/chamados/services/fila.py:134
-
-# DOSSIE — IA-LEITURAS-LENTAS
-
-**Aval:** abrir atrás da K1, teto de duas voltas, mesma resposta. Dossiê anterior ao construtor. `x_1_aval.txt:1`, `x_2_linha_backlog.md:1`, `.claude/skills/fila-e-dossie/SKILL.md:32-35`.
-
-**Parecer:** vale a obra. Em idade, basta dispensar um cálculo que o assistente descarta. Em causa, existe alimentação em lote para os principais pontos de repetição. `mensageria/nucleo/ferramentas.py:1166-1190`, `app/chamados/services/fio.py:165-194`, `app/chamados/juizes.py:1308-1332`.
-
-## 1. Mapa das leituras
-
-O chat e a API do assistente montam o contexto antes de chamar `copiloto.responder()`. `mensageria/nucleo/views.py:100-102,145-147`.
-
-| Quando | Leitura |
-|---|---|
-| Toda pergunta | Operação, saúde, prontidão da folha, fábrica, fonte da jornada, telas, ausências, férias, desvios de escala e pendências de cadastro. `mensageria/nucleo/ferramentas.py:379-402` |
-| Pergunta comum | Fila-idade, fila-gestão e fila-decidir. `mensageria/nucleo/ferramentas.py:384-390,1155-1157` |
-| Pergunta de estratégia | Fila-por-causa substitui o bloco de fila por idade e verbo. Possui cache existente de 300 segundos por cliente. `mensageria/nucleo/ferramentas.py:1448-1472,1558-1566` |
-| Perguntas específicas | Lote, escala, revisão semanal, histórico, pessoa, dia, frota do dia, diagnóstico, horas extras e demais ferramentas condicionais. `mensageria/nucleo/ferramentas.py:391-434` |
-
-A participação das demais leituras no tempo total está [nao verificado].
-
-### Caminhos das duas leituras da obra
-
-| Leitor | Caminho |
-|---|---|
-| Assistente — idade | `como_esta_a_fila` → `core_client.fila_idade` → GET `/api/mensageria/fila-idade/` → `idade_e_vazao` → `qs_na_fila`, `qs_vivos`, `ChamadoColaborador`, juízes do dia e partição por verbo. `mensageria/nucleo/ferramentas.py:1155-1157`, `mensageria/nucleo/core_client.py:397-399`, `app/api/views_mensageria.py:669-686`, `app/chamados/services/fila.py:88-142` |
-| Assistente — causa | `estrategia_da_pergunta` → `fila_por_causa` → GET `/api/mensageria/fila-por-causa/` → `quadro(top=3)` → `particionar` → `toques(p=...)`. `mensageria/nucleo/ferramentas.py:1558-1566`, `mensageria/nucleo/core_client.py:249-251`, `app/api/views_mensageria.py:1611-1633` |
-| Tela da Central | Compartilha a fonte da fila e a partição por verbo. `app/chamados/views.py:865-940`, `app/chamados/services/painel.py:212-232` |
-| Cron da navbar | `lavrar_badge_navbar` → `particionar` → `toques` e `bloqueios_para_fechar` → `PlacarNavbar.payload_placar`. A cada cinco minutos. `app/core/management/commands/lavrar_badge_navbar.py:58-93`, `app/config/crons.py:411-412` |
-| Revisão semanal | API e cron → `revisao_semanal_supervisao` → `linhas_para_a_pauta` → `toques`. `app/api/views_mensageria.py:2231-2253`, `app/ponto/management/commands/vigiar_familia_escala.py:21-36`, `app/escala/services/fase_12x36.py:267-278` |
-| Comandos | `fila_por_causa` → `quadro`; `validar_classe_a` → `particionar`; `pre_fechamento` → `bloqueios_para_fechar`. `app/chamados/management/commands/fila_por_causa.py:12-26`, `app/chamados/management/commands/validar_classe_a.py:55-96`, `app/folha/management/commands/pre_fechamento.py:42-63` |
-
-## 2. Onde nasce o custo
-
-### Fila-idade
-
-A sonda fornecida mede:
-
-| Trecho | Tempo total | Consultas |
-|---|---:|---:|
-| Idade inteira | 23,58 s | 6.320 |
-| `_sem_dia()` | 15,62 s | 6.303 |
-| `por_verbo()` | 0,92 s | 3 |
-
-`x_4_sonda_leituras.txt:5-11`.
-
-O caminho das consultas repetidas é:
-
-1. `idade_e_vazao()` chama `_sem_dia()`. `app/chamados/services/fila.py:134`.
-2. `chamados_sem_dia_do_fato()` carrega somente `id`, `celula_id`, `contexto_json` e `modulo_origem`. `app/chamados/services/juizes_do_dia.py:92-94`.
-3. `dias_do_fato()` percorre os chamados e chama `dia_do_fato(c, fortes=True)`. `app/chamados/juizes.py:177-194`.
-4. O acesso a `chamado.celula.data` busca individualmente a célula pelo PK. O degrau de contexto fraco também pode buscar `colaborador_id`, omitido da carga inicial. `app/chamados/juizes.py:102-105,144-174`.
-
-A sonda confirma 5.967 consultas unitárias de `CelulaDia` e 323 consultas de `ChamadoColaborador`. `x_4_sonda_leituras.txt:6-10`.
-
-**O assistente usa:** `em_aberto`, `por_idade`, `mais_antigos_que_45_dias`, `vazao.ultimos_7_dias`, `por_categoria` e `por_verbo`. `mensageria/nucleo/ferramentas.py:1166-1181`.
-
-**São calculados e descartados:** `sem_dia_do_fato`, `arquivados`, `registrados` e a vazão de 30 dias. `app/chamados/services/fila.py:104-142`, `mensageria/nucleo/ferramentas.py:1166-1190`.
-
-### Fila-por-causa
-
-| Trecho | Tempo total | Consultas |
-|---|---:|---:|
-| `quadro(top=3)` | 121,13 s | 36.490 |
-| `particionar()` isolado | 129,12 s | 36.490 |
-| `toques()` com partição pronta | 11,09 s | 12 |
-
-`x_4_sonda_leituras.txt:12-18`. São medições separadas.
-
-As repetições nascem em quatro lugares.
-
-- `particionar()` carrega a fila e chama `dias_do_fato()`, sem carregar conjuntamente a relação `celula`. `app/chamados/services/fila_por_causa.py:160-162`, `app/chamados/juizes.py:104-105`.
-- No laço por chamado, `_gaveta_de()` chama `_disputa_do_chamado()`. Este executa `disputas_do_chamado_em_lote()` com um único PK, buscando disputa aberta pelo container ou pelo destino da pergunta. `app/chamados/services/fila_por_causa.py:206-227`, `app/chamados/services/fio.py:121-194`.
-- Havendo disputa aberta, `respostas_sem_veredito()` carrega perguntas, decisões e consulta a tranca da competência pelo juiz existente. O caminho avulso chega a `PeriodoFechado`, pela empresa, mês e ano, com `reaberto_em` nulo. `app/chamados/models.py:2082-2135`, `app/chamados/juizes.py:1092-1114,1197-1203`, `app/ponto/services/fechamento.py:1848-1854`.
-- `toques()` recebe a partição com o mapa `dias` pronto e volta a executar `dias_do_fato()` sobre os chamados. `app/chamados/services/fila_por_causa.py:211,318-319`.
-
-A sonda confirma 5.708 consultas repetidas de `PeriodoFechado` e 5.212 de `DisputaSupervisao`. Juntas, são 10.920 consultas. O SQL inteiro de `quadro` consumiu 22,90 s, com 98,23 s fora do SQL. A parcela do custo de materialização ORM e cálculo atribuível a cada repetição está [nao verificado]. `x_4_sonda_leituras.txt:12-14`.
-
-O assistente recebe as gavetas completas, nomes, donos, ações, quantidades, toques, alavancas e data da leitura. O piso determinístico também consome esses resultados. `app/api/views_mensageria.py:1612-1633`, `mensageria/nucleo/ferramentas.py:1465-1472`, `mensageria/nucleo/copiloto.py:701-720`.
-
-## 3. Censo fechado dos leitores
-
-Censo dos chamadores produtivos encontrados para as funções candidatas à mudança na cópia.
-
-| Função | Leitor e campos consumidos |
-|---|---|
-| `_sem_dia` | `idade_e_vazao`, campo `sem_dia_do_fato` inteiro. `app/chamados/services/fila.py:134` |
-| `idade_e_vazao` | `api_mensageria_fila_idade`, resposta integral. `app/api/views_mensageria.py:686` |
-| `core_client.fila_idade` | `como_esta_a_fila`, os seis campos discriminados no item 2. `mensageria/nucleo/ferramentas.py:1156-1190` |
-| `_gaveta_de` | `particionar`, chave da gaveta na qual deposita o chamado. `app/chamados/services/fila_por_causa.py:206-211` |
-| `particionar` | `quadro`, campos `total`, `gavetas`, `lido_em`; `toques`, `total`, `gavetas`; `bloqueios_para_fechar`, `gavetas`, `dias`; `validar_classe_a`, gaveta `respondido_a_decidir`. `app/chamados/services/fila_por_causa.py:278-337,349-386`, `app/chamados/management/commands/validar_classe_a.py:55-96` |
-| `particionar` | Cron da navbar, que entrega a partição inteira a `toques` e `bloqueios_para_fechar`. `app/core/management/commands/lavrar_badge_navbar.py:58-65` |
-| `quadro` | API da mensageria, todos os campos e `_particao`; comando manual, `total`, linhas, rótulos, donos, ações, colaboradores e nomes mais frequentes. `app/api/views_mensageria.py:1612-1633`, `app/chamados/management/commands/fila_por_causa.py:12-26` |
-| `toques` | API, `gavetas.chave`, `toques`, `agrupado_por`, `n`, `meta`; navbar, `n`, `chamados`, `solicitacoes`; pauta semanal, `n`, `meta`, `grade_errada.chamados` e `grade_errada.toques`. `app/api/views_mensageria.py:1616-1633`, `app/core/management/commands/lavrar_badge_navbar.py:63-78`, `app/chamados/services/fila_por_causa.py:389-411` |
-
-O oráculo de avaliação usa `como_esta_a_fila` e `fila_por_causa`. A reconciliação dos alertas usa `o_que_a_fila_pede.verbo` e `total`. `eval/oraculo.py:20,32`, `mensageria/nucleo/ferramentas.py:313-330`.
-
-Há testes consumidores do contrato integral de idade, da equivalência com a lista e da exclusividade das gavetas. `app/api/tests/test_api_mensageria_fila.py:56-88,159-190`, `app/chamados/tests/test_f9_contador_bate_com_a_lista.py:181-213`, `app/chamados/tests/test_fila_por_causa.py:124-171`.
-
-Consumidores externos à cópia estão [nao verificado].
-
-## 4. Leis herdadas
-
-| Lei | Consequência para a obra |
-|---|---|
-| L-001 / LEI-AKITA 1 | Curar a alimentação na origem das consultas repetidas. `app/docs/LEIS.md:59`, `CLAUDE.md:11-13` |
-| L-002 / LEI-AKITA 2 | Entregar os fatos aos mesmos juízes, preservando a autoridade. `app/docs/LEIS.md:60`, `CLAUDE.md:14-16` |
-| L-003 / LEI-AKITA 8 | Medir pela função real, com o universo correspondente. `app/docs/LEIS.md:61`, `CLAUDE.md:29-30` |
-| L-004 | Respeitar literalmente o aval e o teto de duas voltas. `app/docs/LEIS.md:62` |
-| L-061 | Ler a célula e a ata pela autoridade existente. `app/docs/LEIS.md:97` |
-| L-090 | Competência determinada pela janela da empresa. `app/docs/LEIS.md:125` |
-| L-110 | RED escrito pela regra. O DIFF desta obra comprova preservação do resultado. `app/docs/LEIS.md:138`, `CLAUDE.md:39-58` |
-| L-123 e L-128 | Padrão declarado; relógio fornecido à prova. `app/docs/LEIS.md:146,152` |
-| L-130 | Pergunta respondida exige instante e texto. `app/docs/LEIS.md:153` |
-
-Cortes aplicáveis: LEI-AKITA, padrão na cura, autoridade de tranca e autoridade de resposta sem veredito. `app/docs/CORTES.md:468,589,642,651`.
-
-## 5. Contrato de entrada
-
-| Grandeza | Fonte, unidade e universo |
-|---|---|
-| Estoque e idade | Um `ChamadoColaborador` em cobrança: `aberto` ou `em_analise`, excluído silêncio futuro. Idade desde `criado_em`. `app/chamados/catalogo/motor.py:24-32`, `app/chamados/services/painel.py:135-190`, `app/chamados/services/fila.py:91-101` |
-| Vivos | Inclui `registrado`. É o universo de `por_verbo` e do contador de chamados sem dia. `app/chamados/services/fila.py:117-142`, `app/chamados/services/juizes_do_dia.py:92-100` |
-| Vazão | Toda a tabela, por `criado_em` e `resolvido_em` nos últimos 7 e 30 dias. `app/chamados/services/fila.py:104-110` |
-| Dia do fato | Célula, data declarada, batida identificada, disputa e contexto fraco, pela ordem do juiz existente. `app/chamados/juizes.py:90-238` |
-| Causa | Uma gaveta por chamado em cobrança. Batidas apuráveis, células de trabalho, vínculo do dia, feriado, fase lavrada e disputa eleita. `app/chamados/services/fila_por_causa.py:139-275` |
-| Toque | Dependendo da gaveta, um chamado, um colaborador ou um colaborador por semana ISO. `app/chamados/services/fila_por_causa.py:68-90,295-337` |
-
-**Escala medida na sombra:** 6.881 vivos, dos quais 5.664 na fila. `x_4_sonda_leituras.txt:4`.
-
-O relógio participa da idade, vazão, vencimento do silêncio, horizonte da fase, competência e `lido_em`. `app/chamados/services/fila.py:91-141`, `app/chamados/services/painel.py:158-190`, `app/chamados/services/fila_por_causa.py:157-211,362-377`.
-
-Entre duas leituras podem mudar o estado do chamado, o silêncio, a disputa, a célula, as respostas, a tranca e os atos humanos posteriores a ela. `app/chamados/models.py:66-107,2082-2135`, `app/chamados/juizes.py:1140-1145,1197-1218`.
-
-## 6. Desenho mínimo
-
-### Idade — dispensar o cálculo descartado
-
-Permitir que a chamada feita por `como_esta_a_fila()` solicite a resposta sem executar `_sem_dia()`. Preservar a resposta integral como padrão de `idade_e_vazao()` e da API para os demais leitores. `app/chamados/services/fila.py:78-142`, `app/api/views_mensageria.py:669-686`, `mensageria/nucleo/ferramentas.py:1155-1190`.
-
-**Ganho estimado pela sonda:** 23,58 − 15,62 = **7,96 s restantes**, economia aproximada de 66% do tempo e 6.303 consultas. Resultado posterior à mudança [nao verificado]. `x_4_sonda_leituras.txt:5-10`.
-
-### Causa — alimentar os mesmos juízes
-
-1. Carregar a célula junto com os chamados entregues a `dias_do_fato()`. O juiz já recebe a lista de chamados e possui os degraus em lote para batidas identificadas e disputas. `app/chamados/services/fila_por_causa.py:160-162`, `app/chamados/juizes.py:177-238`.
-2. Chamar `disputas_do_chamado_em_lote()` uma vez para os PKs da fila. A busca existente elege a disputa com até duas consultas. `app/chamados/services/fio.py:165-194`.
-3. Carregar todas as perguntas das disputas eleitas e suas decisões. `respostas_sem_veredito(perguntas=...)` já aceita a carga pronta e delega ao corpo único `sem_veredito_entre`. `app/chamados/models.py:2082-2135`.
-4. Alimentar a tranca pela porta existente `tranca_da_consulta(perguntas)`, usando as mesmas instâncias. Ela chama `dias_trancados()` em lote. `app/chamados/juizes.py:1308-1332`.
-5. Entregar o resultado dos juízes à `_gaveta_de()`, preservando a precedência atual de suas gavetas. Reaproveitar `p['dias']` em `toques()`, como `bloqueios_para_fechar()` já faz. `app/chamados/services/fila_por_causa.py:214-275,318-319,364-367`.
-
-**Assinaturas:** `_gaveta_de` já recebe dias, turnos, previstos, feriados, fase e a função de eleição de disputa. A alteração privada mais direta é receber também o resultado pronto do juiz de respostas sem veredito. Os juízes de eleição, respostas e tranca possuem entradas existentes em lote. `app/chamados/services/fila_por_causa.py:214-227`, `app/chamados/models.py:2095-2135`, `app/chamados/services/fio.py:165-194`.
-
-**Limite encontrado:** `dias_trancados()` ainda consulta por empresa × competência distinta. O degrau fraco de `dias_do_fato()` também pode carregar histórico individualmente para uma tentativa por timestamp. Uma porta em lote para várias tentativas está [nao verificado]. `app/chamados/juizes.py:144-174,1197-1203`, `app/ponto/turnos.py:3084-3110`.
-
-Eliminar a releitura de dias em `toques()` pode economizar parte dos 11,09 s medidos. O ganho final de causa está [nao verificado]. `x_4_sonda_leituras.txt:15`.
-
-## 7. Prova da mesma resposta
-
-**Proposta de prova na sombra, execução [nao verificado].**
-
-1. Fixar uma fotografia consistente do banco e um único `agora`, incluindo `localdate`. Executar a versão anterior e a candidata com instâncias ORM novas, evitando que a primeira leitura aqueça a segunda. `app/docs/GLOSSARIO.md:20,31`, `app/chamados/juizes.py:1269-1332`.
-2. Percorrer a frota inteira pelas funções reais `idade_e_vazao`, `particionar`, `quadro` e `toques`. `app/chamados/services/fila.py:88-142`, `app/chamados/services/fila_por_causa.py:139-337`.
-3. Comparar campo a campo:
-
-| Saída | Igualdade exigida |
-|---|---|
-| API padrão de idade | JSON integral, inclusive `sem_dia_do_fato`. `app/chamados/services/fila.py:123-142` |
-| Contexto do assistente | `como_esta_a_fila` integral e alertas reconciliados. `mensageria/nucleo/ferramentas.py:313-330,1166-1190` |
-| Partição de causa | PK de cada chamado na mesma gaveta, mapa de dias, total e ordem. `app/chamados/services/fila_por_causa.py:206-211` |
-| Quadro e toques | Todos os campos, nomes, ordem, meta, alavanca, arredondamento e `lido_em`. `app/chamados/services/fila_por_causa.py:278-337`, `app/api/views_mensageria.py:1616-1633` |
-| Leitores derivados | Bloqueios por empresa, linhas da pauta e piso determinístico da estratégia. `app/chamados/services/fila_por_causa.py:349-411`, `mensageria/nucleo/copiloto.py:701-720` |
-
-**Teto de consultas:** escrever RED com `CaptureQueriesContext`, comparando um chamado com muitos chamados, incluindo colaboradores distintos sob as mesmas chaves de empresa e competência. Contar a execução integral e exigir que o número de consultas permaneça constante nesse crescimento. Já existe teste desse padrão para o juiz da tranca. `app/chamados/tests/test_e2_tarefa_do_dia.py:1197-1210`.
-
-Repetir com os casos de contexto fraco e empresas/competências distintas. A constância universal do custo ainda está [nao verificado].
-
-## 8. Matriz RED
-
-| Caso | Resposta da regra |
-|---|---|
-| Chamado sem dono atribuído | Permanece na fila, contabilizado como fila geral sem responsável. O colaborador é FK obrigatória. `app/chamados/models.py:52,78-80`, `app/chamados/services/fila.py:145-182` |
-| Sem data | O contador completo declara ausência de dia. Em causa, preservar a precedência das gavetas e a distinção entre revisão de cadastro, sem dia por natureza e sem dia apurável. Semana desconhecida agrupa por PK. `app/chamados/services/juizes_do_dia.py:94-100`, `app/chamados/services/fila_por_causa.py:214-275,295-301` |
-| Encerrado no meio | Encerrado antes da seleção fica fora. Depois da materialização da lista, permanece naquela fotografia carregada. Comparar ambas as versões no mesmo corte. `app/chamados/services/painel.py:158-190`, `app/chamados/services/fila_por_causa.py:160-162,206-211`. Equivalência sob alterações concorrentes entre consultas [nao verificado]. |
-| Com pergunta filha | Eleger primeiro a disputa aberta do container. Na ausência, eleger a disputa aberta da pergunta de maior PK destinada ao chamado. Julgar todas as perguntas da disputa eleita. `app/chamados/services/fio.py:165-194`, `app/chamados/models.py:2095-2135` |
-| Colaborador desligado | Se o chamado permanece no universo de cobrança, conta. A seleção da fila utiliza estado e silêncio do chamado. `app/chamados/services/painel.py:135-190` |
-| Duas empresas | Manter a competência de cada empresa, o vínculo do dia e a identidade do colaborador no toque. `app/chamados/services/fila_por_causa.py:168-182,295-301,370-386`, `app/chamados/juizes.py:1197-1203` |
-| Lista vazia | Totais e faixas zerados; partição por verbo vazia; gavetas de causa zeradas, toques zero e meta 100. `app/chamados/services/fila.py:53-67,94-142`, `app/chamados/services/fila_por_causa.py:206-211,278-337` |
-
-## 9. Arquivos candidatos e obras vivas
-
-Arquivos candidatos à intervenção mínima, conforme os caminhos identificados:
-
-- `mensageria/nucleo/ferramentas.py:1156` e `mensageria/nucleo/core_client.py:397-399`.
-- `app/api/views_mensageria.py:669-686`.
-- `app/chamados/services/fila.py:88-142`.
-- `app/chamados/services/fila_por_causa.py:139-337`.
-- Testes de idade, causa e equivalência em `app/api/tests/test_api_mensageria_fila.py:52-88` e `app/chamados/tests/test_fila_por_causa.py:124-237`.
-
-| Obra viva | Relação |
-|---|---|
-| ORDEM-CADASTRO-CELULA | K1 reduzida a cobrança e marco, prioridade anterior a esta obra. `app/docs/BACKLOG.md:2232`, `x_1_aval.txt:1` |
-| IA-RESPONDE-INDISPONIVEL | Obra que originou a medição. Arquivos em voo [nao verificado]. `x_2_linha_backlog.md:1` |
-| O121 | Fatia sobre lentidão de calendário e gaveta. Sobreposição direta [nao verificado]. `app/docs/BACKLOG.md:1414-1415` |
-| O196 | Relavratura de fechamento mensal e diário. Sobreposição direta [nao verificado]. `app/docs/BACKLOG.md:1663` |
-| FOLGA-TRABALHADA-RESOLVE | Dependente da K1 e do juiz do dia. `app/docs/BACKLOG.md:1165` |
-| PIRAMIDE-DOS-JUIZES | Migração por camada após P3. Preservar as autoridades registradas. `app/docs/BACKLOG.md:2421`, `app/docs/CORTES.md:970` |
-| V3-BATERIA | Casos do motor pela regra. Sobreposição direta [nao verificado]. `app/docs/BACKLOG.md:1779` |
-
-Reconfirmar o censo no código após o pouso da K1. `x_1_aval.txt:1`, `.claude/skills/fila-e-dossie/SKILL.md:35`.
-
-## 10. Perguntas de lei
-
-**0 — abre após K1.** A mudança está restrita à alimentação e ao trabalho de leitura necessário, conforme o aval. `x_1_aval.txt:1`, `CLAUDE.md:197-207`.
-
-**Padrão:** `single source of truth / um juiz por pergunta`. `app/docs/PLANO-PADROES.md:55-62`.
-
-## 11. Contra e teto
-
-A saída mais barata para idade já está identificada e deve vir primeiro.
-
-[truncado em 20000 de 20812 caracteres]
-
-_6925 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6926 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
