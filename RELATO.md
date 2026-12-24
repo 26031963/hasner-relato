@@ -1,3 +1,4 @@
+ESPERANDO: cadeia das provas da GESTAO-DE-CAMPO-PAINEL parte 1 (controle, 31 mutantes, volta e suite inteira) | pid=4157656
 RESPONDIDA por clear_auto (17:18 24/12, retomada pelo HANDOFF-SESSAO.md): antes: clear pedido (17:16) PRONTO PARA CLEAR (CLEAR-RAPIDO armado pelo hook). Marco: O10-D-PERMUTA-RECIPROCA fatia 2 NO AR (d2b4870d7), docs em 378f18c07; aval APP-RECEBE-A-TELA conferido, verde. Nenhum agente, espera ou job vivo. PRIMEIRO na retomada: GESTAO-DE-CAMPO-PAINEL, dossie pela sessao, pelo logs/GESTAO-DE-CAMPO-PAINEL/PROXIMO.md (aval em logs/avais/PAINEL-GESTAO-DE-CAMPO-2412-1400/x_1_aval.txt, laudo em r.md); prazo das dispensas 26/12 18:58; depois do pouso dela, APP-RECEBE-A-TELA. Falta o clique do Ronald na troca de plantao, com o pedido 6423 rejeitado antes. Codex no LIMITE ate 26/12 18:58
 PAREI: ! O10-D-PERMUTA-RECIPROCA pouso da tela da troca de plantao | RESPONDIDA por Ronald (17:06 24/12: autorizado, condicoes conferidas, pousado d2b4870d7) | (16:47 24/12) tudo verde na arvore 08c41c945: suite inteira com 21.737 testes, 145 selos de host, verificador e leitura final sem bloqueio, ensaio de hoje com diverge=0. A permissao da ferramenta recusou o comando que larga o pouso; nada subiu, a main segue em 4ecf0a595. Lancador pronto: logs/O10-D-PERMUTA-RECIPROCA/fatia2/pouso_v1/lanca.sh. A GESTAO-DE-CAMPO-PAINEL entra depois deste pouso
 AVISO: CLEAR devido desde 16:42
@@ -2301,6 +2302,11 @@ PUXA FURO-APURADO-FALSE-EM-VEZ-DE-NONE -> DIA-DA-BATIDA-JUIZ-UNICO causa E: divi
 - 18:44 colhido ESMERIL-DA-FABRICA entrada_isolamento/r.rc (18:43 rc=0) -- NAO ABRE: jaula, montagem e pista por peso ja entregam a maior parte; o resto dependia do registro. Zero volta de construcao. Sobra apurar 63 recibos rc71 de volta sem causa escrita em 7 dias
 - 18:44 CORRECAO da linha de cima: a pista por peso tem o codigo na main (853f33cfc), mas nao esta instalada nas pistas (adiada pelo aval PISTA-PESO-INSTALA-DEPOIS-2312-1501); meu brief disse "pousada" e o laudo a contou como entregue. O NAO ABRE segue: ela e obra propria, ja construida, e os 63 rc71 se remedem depois da instalacao
 - 17:45 DESPACHO IA-LEITURAS-LENTAS: dossie -> Codex leitura, armado atras da bateria do pouso B da K1 (logs/IA-LEITURAS-LENTAS/dossie)
+- 17:24 retomada pelo HANDOFF (clear_auto); CLEAR do topo marcado RESPONDIDA; juiz rc=0, nada por colher
+- 17:24 DESPACHO GESTAO-DE-CAMPO-PAINEL: dossie, ENTRADA-DE-OBRA, RED e construcao -> sessao (item (7) do aval); verificador e leitura final -> opus. Dossie: logs/GESTAO-DE-CAMPO-PAINEL/dossie.md
+- 17:24 ENTRADA-DE-OBRA GESTAO-DE-CAMPO-PAINEL: (1) nao faz, produto novo por corte; (2) 27 contas de gestao, 0 min de folha, nao barra pelo item (7); (3) nao cabe em saida que existe; (4) nenhum juiz em obra; (5) teto 2 voltas na fatia inteira, lido do jeito mais apertado: uma volta de construcao e uma de correcao para as duas partes
+- 17:24 GESTAO-DE-CAMPO-PAINEL parte 1 de 2, a ligacao da conta: escrita na copia wt-gcp-p1 sobre a main 378f18c07; RED, controle com vizinhos e ruff na pista (logs/GESTAO-DE-CAMPO-PAINEL/p1/r1)
+- 17:26 GESTAO-DE-CAMPO-PAINEL parte 1: RED 27 testes, 36 falhas, todas pela porta que nao existe; commit 3e6e84c7d na copia (arvore igual a da foto r1); cadeia destacada: controle, 31 mutantes, volta, suite inteira (p1/cadeia_v1.rc); lista de atos da parte 2 rascunhada no dossie com 60 dias de trilha
 - 16:24 PUXADA O196 -> dossie no Codex, teto 2 voltas: (1) o defeito existe, conferido em recalcular_fechamento.py:57-71 (a foto le so FechamentoMensal); (2) 597 colabs com linha diaria; (3) a unica saida existente e um script avulso da comp 10 em bin/, ao lado da porta; (4) so le o resultado da lavra; (5) 2 voltas. Mao unica: opus final antes do pouso
 - 16:24 colhido IA-RESPONDE-INDISPONIVEL inteira_f1/r.rc (16:23 rc=0) -- suite inteira do prazo com a frase: 21553 testes, 0 vermelhos. A trava do Enter, se autorizada, muda a arvore e pede suite nova
 - 16:26 colhido O121 mensal_fora/r.rc (16:25 rc=0) -- quem esta fora do universo NAO vai no TXT; o mensal gravado e sobra parada. So o desligado com demissao anterior a janela sai do universo. Falta medir o risco oposto: alguem fora do universo com batida na janela ficaria sem receber. Sonda conferida, com batidas e status somados por mim, largada na sombra (sonda_fora)
@@ -18941,6 +18947,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**24/12 17:26:17 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:e978a9c61f (535 car., na trilha privada)
+
+**24/12 17:25:21 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:14c4cee014 (418 car., na trilha privada)
 
 **24/12 16:37:21 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:243de81f4b (210 car., na trilha privada)
 
