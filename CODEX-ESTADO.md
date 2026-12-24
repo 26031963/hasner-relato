@@ -1,7 +1,34 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **23/12/2026 23:12** · publicado em **23/12/2026 23:12** (UTC-3)
+> Ultima resposta processada: **24/12/2026 00:00** · publicado em **24/12/2026 00:01** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 24/12 00:00 · sessao 534d597b39b9 · CUSTO-DE-COORDENACAO-TURNOS-1012-0235 · verificador · origem=Code
+
+RESUMO: vermelho | proximo: devolver ao chat a divergencia sobre a escalada obrigatoria ao Opus | onde: .claude/skills/cura-e-selos/SKILL.md:52
+
+**1. As leituras que voltam são as mesmas.** Os dois textos enumeram “leitura de laudo e de log, as perguntas da ENTRADA-DE-OBRA, a decisao do LACO, a resposta de lei pela lei viva e a pre-leitura de diff”. O CODEX item 2 atribui ao Codex “conferencia de laudo), pre-verificacao de diff, leitura de LOG”. A ENTRADA exige “sem o Codex responder, com arquivo:linha”. Para lei viva e LAÇO, o Code “despacha Codex leitura” e “despacha ali mesmo Codex leitura pelo mesmo rito”. `anexo:x_1_aval.txt:3` · `anexo:x_2_avais_citados.txt:21` · `CLAUDE.md:209–211,218–220,258–259,325–329`
+
+Os itens (1), (3) e (5) do V2 são compatíveis com o retorno das leituras. O Codex fica com “construir; conferir aval; o verificador de volta […] e o censo”; “o opus final continua sendo outro agente”; volta que só teve verificador Opus no intervalo do 0750 refaz o verificador Codex antes do pouso. O item (4) fixa “26/12 18:58” para o regime antigo, cujo teto de “ate 5 […] carga acima de 8 cai para 3” era dos verificadores do QUEIMA. A ordem de abrir e reabrir esses verificadores cessa pelo novo (2). O novo “Vale ate 30/12 18:00” rege a conduta deste aval. Os prazos são compatíveis. `anexo:x_2_avais_citados.txt:3,11,18–25` · `anexo:x_1_aval.txt:3–4,7` [nao verificado]
+
+**2. Vermelho.** As duas exceções cobrem o Opus final obrigatório “em mao unica, concorrencia, schema ou multi-tenant”, o final completo da pétrea e o recibo `APROVA-DIFF`, que “so o verificador final da propria obra […] grava”. Também cobrem a construção reservada ao Opus pelo CODEX item 2 e pela pétrea, inclusive obra antiga que “termina no rito antigo (opus constroi)”. `anexo:x_1_aval.txt:4,8` · `CLAUDE.md:175–178,330–335,348–357` · `.claude/skills/codex-e-agentes/SKILL.md:28–32` · `app/docs/LEIS.md:149`
+
+Sobra a escalada obrigatória. “Mais de 3 voltas Codex na mesma obra -> [nome] ao opus sem esperar (nao e o opus final; vale quando o PRINCIPIO exige opus).” Quando esse gatilho dispara e exige nova abertura, o “nao abre agente opus novo alem” impede cumprir o rito. `anexo:x_1_aval.txt:4` · `.claude/skills/cura-e-selos/SKILL.md:50–54`
+
+**3. A colheita tem exceções à leitura curta.** O rito manda abrir “o r.md inteiro” quando a linha disser “achado, bloqueia ou vermelho”, ou a decisão for “de lei, `!` ou pouso”. Aplicar “a sessao nao le inteiro” também a esses retornos contradiz o rito. A conferência das referências da LEI-PELO-CODEX cabe expressamente no item (3): o Code “confere as referencias citadas e aplica a resposta”. A sessão também conserva a “leitura do diff” e “confere TODO achado recebido”. A pré-verificação formal do diff continua em `CODEX_PAPEL=verificador`. `anexo:x_1_aval.txt:5,8` · `.claude/skills/codex-e-agentes/SKILL.md:68–71` · `CLAUDE.md:209–211,218–220` · `.claude/skills/cura-e-selos/SKILL.md:35–43`
+
+**4. O item (4) cabe no CODEX item 2 e na PARADA 1.** “SONNET em subagente SO para leitura, censo ou sonda com rc LIMITE (75) ou falha do Codex” delimita a exceção. O aval escolhe esperar. Fica em fila a mensagem do wrapper, “siga pelo caminho anterior (sonnet), sem esperar nem repetir”. Nesse ramo o wrapper imprime a orientação e sai com `MOTIVO=LIMITE`. O pedido de troca cabe como aviso no topo, onde “fila pendente so AVISA”. A forma `PAREI: ! COTA` tem porta própria. Já há uma obrigação compatível de registrar “o que fechou, o que ficou no meio e em que passo” quando a cota zerar. `anexo:x_1_aval.txt:6` · `CLAUDE.md:191–192,335–338` · `bin/codex_pergunta.sh:1230–1232` · `app/docs/CORTES.md:1474`
+
+**5. Outros cortes.**
+
+- `DIA-POR-CAUSA-V3-2212-1300` exige que o aval de abertura de A ou B venha “com a medida e com a leitura do opus sobre o mapa na mao”. É leitura anterior à abertura da construção, com atribuição própria. Se a condição ocorrer durante o novo aval e exigir agente novo, há conflito com o item (2). `app/docs/CORTES.md:1218,1231` · `anexo:x_1_aval.txt:4`
+- `DIA-LISTA-UNICA-AO-DP-V3-2312-0935` também tem atribuição própria, “Quem le e agente opus verificador, com PAPEL: verificar”. Apesar do “em execucao” no CORTES, a cópia do RELATO registra “Largados 2 agentes opus verificador” às 09:10 e “PRONTO” às 12:00. A execução registrada é anterior ao novo aval. `app/docs/CORTES.md:1502` · `app/docs/RELATO.md:1569,1603` · `anexo:x_1_aval.txt:4`
+- `CODEX-COM-BATERIA-V2-2312-0100` remete ao que o V2 “ja deixa com ele”, mas consta “encerrado 23/12 11:36”. O dossiê `TXT-A-QUALQUER-MOMENTO-DOSSIE-2212-1800` remete a “Codex papel censo” pelo item (1) do V2 e consta cumprido. `app/docs/CORTES.md:1268,1272,1411,1413`
+- `DIA-TABELA-PAR-COM-DIA-2312-2215` consta da pergunta, sem linha própria na cópia ou nos anexos. O trecho citado sugere que a atribuição acompanha o V2. Texto integral, vigência e papel exato da medida **[nao verificado]**.
+
+**6. Omitidos e Pronto.** Os dois motivos conferem. O 0750 foi “substituido inteiro pelo” V2. `VERIFICADOR-EM-FABLE` consta como “saiu da GRADE -- POUSADA” em 11/12, e o agente está configurado com `model: inherit`. A dispensa do leitor independente tem precedente para ordem que “so retira uma ordem de conduta e devolve a regra que ja valia”. O gatilho exato do selo para a palavra trocada **[nao verificado]**. `anexo:x_1_aval.txt:12–14` · `app/docs/LEIS.md:615` · `app/docs/GRADE-MESTRA.md:1559` · `.claude/agents/verificador.md:5` · `app/docs/CORTES.md:1480–1481`
+
+O Pronto diário pode registrar zero aberturas e convive com o Proibido de pular leitura final, verificador ou conferência. Fica em fila explicitar a convivência com o Pronto do V2, que ainda pede “o ritmo do Codex em %/h antes e depois e quantas chamadas de leitura sairam do Codex. Se o ritmo nao cair, volta ao chat.” O novo Pronto mede o Claude e pode ser registrado junto. Contagens, ritmos e troca efetiva de conta **[nao verificado]**. `anexo:x_1_aval.txt:6,8–9` · `anexo:x_2_avais_citados.txt:27`
 
 ## 23/12 23:12 · sessao d14970b9e981 · FOLGA-TRABALHADA-RESOLVE · construtor · origem=Code
 
@@ -1312,22 +1339,4 @@ O pedido respeita esse limite. Restringe os arquivos ao comando e seu teste e pr
 
 **Veredito:** o pedido cabe no aval literal. Nenhum vermelho demonstrado (x_1_aval.txt:1; x_3_brief.md:3,11-13).
 
-## 23/12 19:02 · sessao 38f4554ae6b7 · O196 · leitura · origem=Code
-
-RESUMO: bloqueia 1 | proximo: encerrar pelo teto | onde: app/ponto/management/commands/recalcular_fechamento.py:233
-
-1. **Mesma classe? Não.** X_2 bloqueou por “perda silenciosa de linhas” na contagem e interrupção do laço. X_1 bloqueou por “sobrescrever silenciosamente o JSON da primeira”. (`x_2_laudo_v1.md:5-6`, `x_1_laudo_v2.md:3`).
-
-2. **Comparação:**
-   - **Com o ar:** a colisão já era possível pelo nome com segundos e abertura em `w`. A cópia conserva esse risco, perde informação diária adicional quando colide e melhora a cobertura da auditoria quando os nomes diferem. (`x_4_evidencia.txt:2-29`).
-   - **Com a volta 1:** melhora a continuidade do apply, mas piora a preservação da primeira fotografia quando a leitura posterior falha e a segunda empresa grava no mesmo segundo. (`x_2_laudo_v1.md:6`, `recalcular_fechamento.py:224-239`).
-
-3. **Dado real:** há dois arquivos às 18:54:47 de 22/12, porém de competências diferentes. Há também empresas separadas por quatro segundos. A lista não demonstra ausência de sobrescritas. (`x_4_evidencia.txt:39-40,89-90,101`). Entre duas gravações há saída da primeira empresa, fotografias, recálculo por colaborador e lavratura da segunda. Escopo vazio ou guardado pode abreviar o trabalho. Duração mínima [nao verificado]. (`recalcular_fechamento.py:200-268`, `fechamento.py:757-786,864-867,1459-1476`).
-
-4. **Bloqueia.** O PRINCIPIO inclui “corrompe ou mistura dado em silencio” e “o bug provado no caminho da fatia”. A prova admitida é “reproducao por porta de producao ou por dado real”. (`CLAUDE.md:166-171`, `CLAUDE.md:24-25`). O teste usa a porta real de gravação, diretório compartilhado e relógio congelado, embora simule o serviço de recálculo. A colisão decorre diretamente do escritor. Inspeção independente do arquivo resultante e ocorrência em produção [nao verificado]. (`test_o208_contador_do_recalculo.py:50,387-408`, `recalcular_fechamento.py:233-239`). [nao verificado]
-
-5. **DECIDIDO PELA LEI CLAUDE.md:231-235,277-283: encerrar | contestavel.** O teto permite reduzir ao que cabe ou encerrar pela saída do item (3). Uma redução ao DRY deixaria incompleta a entrega obrigatória da fotografia do apply. Redução válida demonstrada [nao verificado]. Achados fora do marco seguem ao ESMERIL (`CLAUDE.md:172-174`).
-
-6. **Outro bloqueio? Não identificado.** O emparelhamento ordenado está contratado. Falhas anteriores ao apply também. Ocorrência de valores não finitos e problemas efetivos de acesso aos arquivos [nao verificado]. (`x_3_contrato_volta2.md:13-16`, `recalcular_fechamento.py:94-104,200-201`).
-
-_6919 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6920 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
