@@ -1,7 +1,322 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **24/12/2026 00:58** · publicado em **24/12/2026 00:58** (UTC-3)
+> Ultima resposta processada: **24/12/2026 01:00** · publicado em **24/12/2026 01:01** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 24/12 01:00 · sessao aba4fa110181 · ESCRITOR-UNICO-DE-CHAMADO · censo · origem=Code
+
+RESUMO: achado | proximo: medir o estoque com a sonda de leitura | onde: app/ponto/services/lastro.py:100
+
+O anexo registra seis chamados de cinco colaboradores na amostra de 24/11. O total atual da frota, a causa atual de cada um dos seis e o tempo de execução em produção ficam [nao verificado]. O bloco é o conteúdo de `r.md`, entregue aqui em respeito à regra de só leitura. `ast.parse` aceitou o bloco em memória.
+
+```python
+from collections import defaultdict
+from functools import cache
+from types import SimpleNamespace
+
+from django.contrib.auth import get_user_model
+from django.db import connection, transaction
+from django.utils import timezone
+
+from chamados.catalogo.furo_modulos import FURO_MODULES
+from chamados.catalogo.motor import COBRANCA
+from chamados.juizes import (
+    alimentar_fila, dias_do_fato, fio_vivo, q_respondida_com_texto, tranca_em_lote,
+)
+from chamados.models import ChamadoColaborador, PerguntaDisputa
+from chamados.reconciliador import eventos_pendentes, retencao_da_retratacao
+from chamados.services.carga_pergunta_viva import carga_da_vida
+from chamados.services.painel import qs_na_fila
+from chamados.services.tarefa_do_dia import carga_da_tarefa, porta_da_tarefa, tarefa_do_dia
+from chamados.services.verbos import VERBOS_DO_ADMIN
+from colaboradores.models import Empresa
+from escala.alimentacao import celulas_do_periodo
+from escala.services.regeneracao import cobranca_orfa, janelas_de_regeneracao
+from folha.export import competencia_entregue
+from folha.models import ExportacaoDominio, anotar_vigencia
+from ponto.janelas import janela_anterior, janela_atual
+from ponto.services.lastro import _marcos_cobrados, marcos_acesos, marcos_inexistentes
+from ponto.supra_juiz import _carregar_conversas_csf, pode_executar_csf
+from ponto.turnos import CargaDaJanela
+
+
+SEIS = (40589, 40588, 37336, 36687, 35243, 34070)
+ESTADO = {v: n for n, (v, _) in enumerate(ChamadoColaborador.STATUS_CHOICES, 1)}
+IMPEDIMENTOS = {
+    'CSF_SEM_LAVRA_DO_CARTORIO': 1,
+    'CSF_LAVRA_SEM_CODIGO': 2,
+    'CSF_MARCO_PENDENTE': 4,
+    'CSF_AGUARDA_RELOGIO': 8,
+    'CSF_DIA_NAO_ENCERRADO': 16,
+    'COBRANCA_ORFA_REGENERACAO': 32,
+    'CSF_COM_CONVERSA_PRESERVADO': 64,
+}
+
+
+def medidas(linhas, dias):
+    return (len({ch.colaborador_id for ch in linhas}),
+            len({(ch.colaborador_id, dias[ch.pk]) for ch in linhas if dias[ch.pk] is not None}),
+            len(linhas))
+
+def fios_da_marca(casos, marca, agora):
+    por_mes = defaultdict(list)
+    perguntas_da_marca = (PerguntaDisputa.objects
+                          .filter(q_respondida_com_texto(), chamado_destino_id__in=casos.keys() & marca)
+                          .select_related('disputa__colaborador__empresa', 'celula', 'chamado_destino')
+                          .prefetch_related('decisoes').order_by('pk'))
+    for p in perguntas_da_marca:
+        dia = p.data_evento
+        por_mes[(dia.year, dia.month) if dia else (0, 0)].append(p)
+    vivos = set()
+    for (ano, _), perguntas in por_mes.items():
+        corte = {'agora': agora}
+        if ano:
+            colabs = {p.disputa.colaborador_id: p.disputa.colaborador for p in perguntas}
+            datas = [p.data_evento for p in perguntas]
+            lote = carga_da_tarefa(colabs.values(), min(datas), max(datas), agora)
+            corte['carga'] = carga_da_vida(lote, perguntas)
+        for p in perguntas:
+            pk = p.chamado_destino_id
+            if pk not in vivos and fio_vivo((p,), **corte):
+                vivos.add(pk)
+    return vivos
+
+
+def contar(agora):
+    hoje = timezone.localtime(agora).date()
+    estados = ChamadoColaborador.objects.filter(pk__in=SEIS).values_list('pk', 'status_local')
+    seis = {pk: ESTADO[status] for pk, status in estados}
+    base = ChamadoColaborador.objects.filter(modulo_origem__in=FURO_MODULES)
+    abertos = list(base.filter(status_local__in=COBRANCA)
+                   .select_related('colaborador__empresa', 'celula', 'justificativa_relacionada')
+                   .order_by('pk'))
+    dias = dias_do_fato(abertos)
+    fila = set(qs_na_fila(_base=base, agora=agora).values_list('pk', flat=True))
+    janelas_atuais, por_comp, chaves = {}, defaultdict(list), {}
+    referencias = []
+    por_mes_civil = defaultdict(set)
+    for empresa in Empresa.objects.only('dia_inicio_competencia'):
+        janelas_atuais[empresa.pk] = janela_atual(hoje, empresa)
+        for ref, (_, fim) in enumerate(
+                (janelas_atuais[empresa.pk], janela_anterior(hoje, empresa)), 1):
+            chave = (empresa.pk, fim.year, fim.month)
+            por_comp[chave] = []
+            referencias.append((*chave, ref))
+
+    for ch in abertos:
+        dia, empresa = dias[ch.pk], ch.colaborador.empresa
+        if dia is None:
+            chave = (empresa.pk, 0, 0)
+        else:
+            _, fim = janela_atual(dia, empresa)
+            chave = (empresa.pk, fim.year, fim.month)
+            por_mes_civil[(dia.year, dia.month)].add((ch.colaborador_id, dia))
+        por_comp[chave].append(ch)
+        chaves[ch.pk] = chave
+
+    celulas = {}
+    for pares in por_mes_civil.values():
+        datas = [d for _, d in pares]
+        lote = celulas_do_periodo({cid for cid, _ in pares}, min(datas), max(datas))
+        celulas.update((par, cel) for par, cel in lote.items() if par in pares)
+
+    grupos = defaultdict(list)
+    casos, extincao, marca = {}, {}, set()
+    for ch in abertos:
+        dia = dias[ch.pk]
+        cel = celulas.get((ch.colaborador_id, dia))
+        contexto = ch.contexto_json or {}
+        if contexto.get('orfa_regeneracao'):
+            marca.add(ch.pk)
+        if dia is None:
+            extincao[ch.pk] = -3
+        elif cel is None:
+            extincao[ch.pk] = -2
+        elif marcos_inexistentes(ch, cel):
+            extincao[ch.pk] = 2
+        elif any(marcos_inexistentes(SimpleNamespace(contexto_json={'marcos_faltantes': [mk]}), cel)
+                 for mk in (contexto.get('marcos_faltantes') or ())):
+            extincao[ch.pk] = 1
+        elif not (cel.ata or {}).get('lampadas') or not any(
+                tipo for _, tipo in _marcos_cobrados(contexto)):
+            extincao[ch.pk] = -1
+        else:
+            extincao[ch.pk] = 0
+        if extincao[ch.pk] > 0:
+            casos[ch.pk] = (ch, cel)
+            grupos[chaves[ch.pk]].append(ch)
+
+    triplas = {(e, m, a) for (e, a, m) in grupos}
+    exportacoes = defaultdict(list)
+    if triplas:
+        registros = list(ExportacaoDominio.objects.filter(
+            empresa_id__in={e for e, _, _ in triplas},
+            mes__in={m for _, m, _ in triplas}, ano__in={a for _, _, a in triplas}
+        ).only('empresa_id', 'mes', 'ano', 'gerado_em', 'invalidada_em'))
+        for reg in anotar_vigencia(registros, acervo_completo=True):
+            exportacoes[reg.empresa_id, reg.mes, reg.ano].append(reg)
+    entregues = {k: competencia_entregue(*k, exportacoes=exportacoes[k]) for k in triplas}
+
+    @cache
+    def janelas(cid):
+        return janelas_de_regeneracao(cid)
+
+    def janelas_se_precisar(cid):
+        yield from janelas(cid)
+
+    sistema_pk = get_user_model().objects.values_list('pk', flat=True).get(username='sistema')
+    admin_painel, admin_tarefa = set(), {}
+    detalhe = {}
+    eventos = set(eventos_pendentes().filter(colaborador_id__in={
+        ch.colaborador_id for ch, _ in casos.values()
+    }).values_list('colaborador_id', 'data'))
+    colabs_com_evento = {cid for cid, _ in eventos}
+    with tranca_em_lote(sistema_pk=sistema_pk):
+        if casos:
+            portas = alimentar_fila({cel.pk for _, cel in casos.values()}, agora=agora,
+                                    colab_ids={ch.colaborador_id for ch, _ in casos.values()})
+            admin_painel = {pk for pk in casos if pk in portas['fila_ids']
+                            and portas['verbo'].get(pk) in VERBOS_DO_ADMIN}
+        conversas = _carregar_conversas_csf(tuple(casos), agora=agora) if casos else {}
+        fio_da_marca = fios_da_marca(casos, marca, agora) if casos.keys() & marca else set()
+
+        for (emp, ano, mes), linhas in sorted(grupos.items()):
+            colabs = {ch.colaborador_id: ch.colaborador for ch in linhas}
+            datas = [dias[ch.pk] for ch in linhas]
+            ini, fim = min(datas), max(datas)
+            entregue = entregues[emp, mes, ano]
+
+            @cache
+            def carga_turno():
+                return CargaDaJanela(colabs.values(), ini, fim)
+
+            @cache
+            def encerramento(cid):
+                return carga_turno().dias_encerrados(colabs[cid], agora, motivos=True)
+
+            atual_ini, atual_fim = janelas_atuais[emp]
+            carga_admin = (carga_da_tarefa(colabs.values(), ini, fim, agora)
+                           if atual_ini <= ini <= fim <= atual_fim else None)
+
+            for ch in linhas:
+                _, cel = casos[ch.pk]
+                acesos = marcos_acesos(ch, cel)
+                bloqueios = pode_executar_csf(
+                    ch, cel, agora=agora, quando_aplicavel=True, motivos=True,
+                    janelas_regen=lambda: janelas(ch.colaborador_id),
+                    motivo_dia_encerrado=lambda dia: encerramento(ch.colaborador_id)[dia],
+                )
+                mascara = -1 if bloqueios is None else sum(IMPEDIMENTOS[b] for b in bloqueios)
+                resposta = bool(conversas[ch.pk])
+                k6_sem_par = entregue and bool((cel.ata or {}).get('batida_sem_par'))
+                orfa = bool(cobranca_orfa(
+                    janelas_se_precisar(ch.colaborador_id), ch,
+                    regenerada_em=cel.regenerada_em, editada_em=cel.editada_em,
+                ))
+                gate = -1
+                retencao = (retencao_da_retratacao(ch, via_reconciliar=True, agora=agora)
+                            if bloqueios == [] else None)
+                tentar_gate = (bloqueios == [] and retencao is None) or (
+                    bloqueios is None and ((ch.pk in fila and acesos is True) or extincao[ch.pk] == 2)
+                )
+                if not resposta and tentar_gate:
+                    gate = int(ch.reconciliaria(agora=agora))
+
+                if bloqueios is None and ch.pk in fila and acesos is True and gate == 1:
+                    causa = 1
+                elif k6_sem_par:
+                    causa = 3
+                elif (retencao and retencao[0] == 'irma_orfa') or (
+                        resposta and (bloqueios is None or 'CSF_COM_CONVERSA_PRESERVADO' in bloqueios)):
+                    causa = 4
+                elif bloqueios is None and acesos is not True and extincao[ch.pk] == 1:
+                    causa = 2
+                else:
+                    causa = 5
+                detalhe[ch.pk] = (
+                    causa, -1 if acesos is None else int(acesos), mascara, int(entregue),
+                    int(resposta), int(ch.pk in fila), gate, int(orfa), int(ch.pk in marca), int(k6_sem_par),
+                    int(ch.pk in fio_da_marca), int(ch.colaborador_id in colabs_com_evento),
+                    int((ch.colaborador_id, cel.data) in eventos),
+                )
+
+                if carga_admin is not None:
+                    tarefa = tarefa_do_dia(ch.colaborador, dias[ch.pk], agora, carga=carga_admin)
+                    porta = porta_da_tarefa(tarefa)
+                    admin_publicado = bool(porta and porta['rota'] and porta['fio'] == 'admin')
+                    admin_tarefa[ch.pk] = -1 if not admin_publicado and tarefa['nao_sei'] else int(admin_publicado)
+
+    for ref in sorted(referencias):
+        print(14, *ref)
+
+    globais = None
+    for chave, universo in [((0, 0, 0), abertos), *sorted(por_comp.items())]:
+        recorte = [ch for ch in universo if ch.pk in casos]
+        admin = [ch for ch in recorte if ch.pk in admin_painel or admin_tarefa.get(ch.pk) == 1]
+        admin_ids = {ch.pk for ch in admin}
+        causas = {n: [] for n in range(1, 6)}
+        for ch in recorte:
+            causas[detalhe[ch.pk][0]].append(ch)
+        if sum(map(len, causas.values())) != len(recorte):
+            raise RuntimeError('10')
+
+        print(10, *chave, 0, *medidas(universo, dias))
+        print(10, *chave, 1, *medidas(recorte, dias))
+        print(10, *chave, 2, *medidas([ch for ch in recorte if extincao[ch.pk] == 2], dias))
+        print(10, *chave, 3, *medidas([ch for ch in universo if extincao[ch.pk] == -3], dias))
+        print(10, *chave, 4, *medidas([ch for ch in universo if extincao[ch.pk] == -2], dias))
+        print(10, *chave, 5, *medidas([ch for ch in universo if ch.pk in marca], dias))
+        print(10, *chave, 6, *medidas(admin, dias))
+        print(10, *chave, 7, *medidas([ch for ch in recorte if detalhe[ch.pk][3]], dias))
+        print(10, *chave, 8, *medidas([ch for ch in recorte if detalhe[ch.pk][7]], dias))
+        print(10, *chave, 9, *medidas([ch for ch in universo if extincao[ch.pk] == -1], dias))
+        print(10, *chave, 10, *medidas([ch for ch in recorte if detalhe[ch.pk][10]], dias))
+        print(10, *chave, 11, *medidas([ch for ch in recorte if detalhe[ch.pk][2] == 0], dias))
+        print(10, *chave, 12, *medidas([ch for ch in recorte
+                                      if ch.pk not in admin_ids and admin_tarefa.get(ch.pk, -1) == -1], dias))
+        for n, linhas in causas.items():
+            print(11, *chave, n, *medidas(linhas, dias))
+        if chave == (0, 0, 0):
+            globais = (*medidas(universo, dias), *medidas(recorte, dias), len(admin),
+                       *(len(causas[n]) for n in range(1, 6)))
+
+    for pk, (ch, cel) in casos.items():
+        print(12, pk, ch.colaborador_id, cel.pk, *chaves[pk], extincao[pk], *detalhe[pk],
+              int(pk in admin_painel), admin_tarefa.get(pk, -1))
+    for pk in SEIS:
+        print(13, pk, seis.get(pk, 0), int(pk in extincao), extincao.get(pk, -4),
+              detalhe[pk][0] if pk in detalhe else 0, int(pk in admin_painel), admin_tarefa.get(pk, -1))
+    abertos_dos_seis = sum(seis.get(pk) in {ESTADO[v] for v in COBRANCA} for pk in SEIS)
+    return (*globais, abertos_dos_seis)
+
+
+with transaction.atomic():
+    with connection.cursor() as cursor:
+        cursor.execute('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY')
+    totais = contar(timezone.now())
+print('FIM OK', *totais)
+```
+
+O bloco acima usa o shell Django e a conexão que `bin/sonda_leitura.sh` já prepara, como no `x_2`. A transação acrescenta `REPEATABLE READ` ao modo somente leitura para manter a mesma fotografia nas consultas sucessivas. A validação de sintaxe foi feita em memória. Execução em produção [nao verificado]. [bin/sonda_leitura.sh:235] [bin/sonda_leitura.sh:239]
+
+### Como ler a saída
+
+- **`10 empresa ano mês rubrica colabs dias-colab linhas`**. Rubricas `0` universo de abertos de furo antes do filtro, `1` algum marco extinto, `2` todos extintos pelo juiz original, `3` sem dia, `4` sem célula, `5` marca `orfa_regeneracao` ainda gravada, `6` porta de admin confirmada pelas leituras feitas, `7` competência entregue no recorte, `8` órfã pelo juiz da regeneração no recorte, `9` sem lâmpadas ou sem marco tipado demonstrável, `10` fio respondido e vivo sob a marca do E2, `11` CSF sem impedimentos declarados e `12` sem porta de admin confirmada e com a tarefa indisponível ou indeterminada. `0 0 0` na chave é a frota. `14 empresa ano mês referência` marca a competência corrente (`1`) e a anterior (`2`). [app/chamados/catalogo/motor.py:29] [app/ponto/janelas.py:72] [app/ponto/janelas.py:78] [app/ponto/services/lastro.py:100] [app/escala/services/regeneracao.py:141] [app/ponto/management/commands/reconciliar_grade.py:444] [app/chamados/services/tarefa_do_dia.py:1213]
+- **`11 empresa ano mês causa colabs dias-colab linhas`**. Os cinco totais de **linhas** somam a rubrica `1`. Um colaborador ou dia-colab com mais de um chamado pode aparecer em mais de uma causa. `FIM OK` traz as três medidas do universo, as três do recorte, as linhas com porta confirmada, as linhas das causas `1` a `5` e quantos dos seis seguem em estado de cobrança. [app/chamados/catalogo/motor.py:29] [app/ponto/services/lastro.py:100]
+- **`12`** detalha cada chamado do recorte na ordem `chamado colaborador célula empresa ano mês extinção causa acesos CSF entregue resposta_sem_veredito na_fila gate órfã marca K6_sem_par fio_da_marca evento_do_colab evento_do_dia admin_painel admin_tarefa`. Extinção `2` é o `True` do juiz para o chamado inteiro e `1` é pelo menos um marco extinto sem esse `True` global. `acesos` usa `-1` para `None`. CSF usa `-1` para inaplicável, `0` para sem impedimentos e soma dos valores no bloco para os impedimentos presentes. `gate` e `admin_tarefa` usam `-1` quando a leitura correspondente ficou sem resposta. [app/ponto/services/lastro.py:100] [app/ponto/services/lastro.py:180] [app/ponto/supra_juiz.py:678] [app/ponto/supra_juiz.py:807] [app/chamados/models.py:712] [app/chamados/services/tarefa_do_dia.py:1213]
+- **`13 chamado estado no_universo extinção causa admin_painel admin_tarefa`** sempre traz os seis PKs. Estado `0` é PK ausente, `1` aberto, `2` em análise, `3` resolvido, `4` fechado, `5` cancelado, `6` registrado e `7` superado. Extinção `-4` é fora do universo, `-3` sem dia, `-2` sem célula, `-1` sem base para o teste e `0` sem extinção demonstrada. Causa `0` é fora do recorte. O estado atual de cada PK fica [nao verificado]. [app/chamados/models.py:41] [app/docs/BACKLOG.md:854] [app/docs/BACKLOG.md:855] [nao verificado]
+
+### Causas e funções reais
+
+| Causa | O que a leitura demonstra |
+|---|---|
+| **1 — Fecharia pelo lastro comum** | `qs_na_fila`, `marcos_acesos`, `pode_executar_csf`, `_carregar_conversas_csf` e `reconciliaria()` dão os resultados necessários ao fecho comum sobre a célula gravada. `eventos_pendentes()` mostra se há evento habilitado para o colaborador ou o dia nessa fotografia. A execução efetiva do consumidor fica [nao verificado]. [app/ponto/services/lastro.py:482] [app/ponto/services/lastro.py:489] [app/ponto/services/lastro.py:499] [app/chamados/models.py:712] [app/chamados/reconciliador.py:1579] [app/chamados/reconciliador.py:1802] |
+| **2 — `marcos_acesos` diferente de `True`** | Há pelo menos um extinto, o juiz do chamado inteiro ficou sem confirmar que todos sumiram, o CSF é inaplicável e o lastro comum para no primeiro teste. O resultado se refere a esse caminho. [app/ponto/services/lastro.py:100] [app/ponto/services/lastro.py:180] [app/ponto/services/lastro.py:489] | [nao verificado]
+| **3 — Competência entregue** | `anotar_vigencia` e `competencia_entregue` confirmam a entrega. A ata gravada também traz `batida_sem_par`, entrada do veto explícito do cartório. A rubrica `7` conta a entrega separadamente, inclusive quando o veto específico ficou [nao verificado]. A cerca do CSF julga a competência da pergunta que o ato chegaria a escrever. [app/folha/models.py:233] [app/folha/export.py:670] [app/ponto/services/cartorio.py:1674] [app/chamados/services/fio.py:1737] |
+| **4 — Resposta do colaborador preservada** | `_carregar_conversas_csf` usa o juiz `sem_veredito_entre` nas perguntas de origem e destino. No CSF liberado, `retencao_da_retratacao` também lê a retenção por irmã respondida sem consumo. O fio da re-lavra do E2 tem universo próprio, lido por `q_respondida_com_texto` e `fio_vivo` sobre o destino, com `carga_da_vida`. [app/ponto/supra_juiz.py:735] [app/ponto/supra_juiz.py:753] [app/chamados/models.py:2102] [app/chamados/reconciliador.py:442] [app/ponto/management/commands/reconciliar_grade.py:455] [app/chamados/juizes.py:1707] [app/chamados/juizes.py:1777] [app/chamados/services/carga_pergunta_viva.py:67] |
+| **5 — Outra guarda ou caminho sem conclusão pela fotografia** | A linha `12` conserva o impedimento do CSF e o resultado do gate quando consultado. Com todos os marcos extintos e `gate=1`, o gate aceitou o chamado na ata gravada. A entrada efetiva no ramo do cartório depende da ata e da classificação da própria passada. CSF sem impedimentos também é uma permissão do juiz, anterior à baixa das perguntas e à cerca do ato. [app/ponto/supra_juiz.p
+
+[truncado em 20000 de 24066 caracteres]
 
 ## 24/12 00:58 · sessao 8a23ff390b36 · QUARENTENA-DO-COLAB · censo · origem=Code
 
@@ -1658,62 +1973,4 @@ A sonda relata **217 → 569** para col444, **122 → 542** para col899, e recus
 
 **Fila 3.** Medição SQL e isolamento da falha na consulta plural. Vincular `mensal_no_ato` à transação que assume o mensal e verificar as saídas sem lavra. Completar as provas de rubrica, proteção do vizinho e falha após escrita financeira. O placar anexado registra controle verde e 14 mutantes mortos, e os três casos fornecidos são a sonda. A suíte inteira e a sombra de certificação seguem pendentes para esta entrega **[nao verificado]**. `app/colaboradores/services/calendario.py:286-352`, `app/ponto/services/fechamento.py:2354-2369`, `app/ponto/tests/test_folga_trabalhada_resolve.py:206-212,370-402,565-615`, `x_3_placar.txt:1-20`, `x_8_casos_na_sombra.txt:37-38`.
 
-## 24/12 00:10 · sessao 4de5907b0b53 · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 6 | proximo: reconhecer auxiliares por instancia e conferir o leitor real antes de fechar a catraca | onde: app/core/management/commands/gerar_diagrama.py:914
-
-A volta anexada registra 21.680 testes nas três partes, zero vermelhos, Ruff verde e 144 selos de host verdes. Na cópia, rodei os 28 testes de `test_piramide_dos_juizes` em memória, com um substituto para `BaseCommand` porque o Django não estava disponível. Os 28 passaram, inclusive a comparação com o leitor do host. A execução integral local da volta, a identidade Git da cópia e o impacto em produção ficam [nao verificado]. `x_3_volta.txt:1-11`, `app/core/management/commands/gerar_diagrama.py:1487`, `app/core/tests/test_piramide_dos_juizes.py:147`
-
-## 1. Os oito itens de x_6
-
-| Item | Veredito |
-|---|---|
-| Bloqueio 1 — quatro arestas diretas | **Curado nos quatro sítios.** `minutos_previstos_do_dia` chega a `eh_dia_trabalho` e `marcos_do_dia`; `classificar_falta` chega a `marcos_do_dia`; `veto_de_lancamento` chega a `eh_dia_trabalho`. Medi os quatro caminhos com um salto. O teste exige esse comprimento e o selo 1 confere as declarações. `app/escala/utils.py:2463`, `app/escala/utils.py:2466`, `app/escala/servico_jornada.py:439`, `app/ponto/precedencia.py:623`, `app/core/tests/test_piramide_dos_juizes.py:112` |
-| Bloqueio 2 — sem chamador e desconhecimento | **Parcial. BLOQUEIA 2.** Expressões soltas deixaram de contar. `getattr(obj, nome)` direto ganha coordenada e a catraca acusa incerteza nova em corpo inscrito, mesmo com outro leitor. Ainda há leitor comprovável que sai como ambíguo, e incerteza de auxiliar fica fora da catraca. O caso de férias está abaixo. `app/core/management/commands/gerar_diagrama.py:682`, `app/core/management/commands/gerar_diagrama.py:774`, `app/core/management/commands/gerar_diagrama.py:1092`, `app/core/management/commands/gerar_diagrama.py:1116` |
-| Fila 1 — auxiliares | **Curada nos exemplos de x_6.** Os caminhos por `_esc_vigente_do_dia`, `fatos_do_periodo` e `sem_veredito_entre` aparecem com testemunha. O de turno por `_turnos_do_colab_puro` também aparece. A omissão que sobra em outro caminho é o **BLOQUEIA 1** abaixo. `app/core/tests/test_piramide_dos_juizes.py:120`, `app/escala/utils.py:2391`, `app/ponto/precedencia.py:424`, `app/chamados/models.py:2132`, `app/ponto/turnos.py:3238` |
-| Fila 2 — alcance do recálculo | **FILA 1, aberta.** Um segundo FE05 com `dias_saldo >= 1` escapa. Um segundo HL31 com `chip in ('todos', estado)`, recebendo `estado = x['estado']`, escapa e continua excluindo `lido` de `sem_ciencia`. A linha também sai da identidade da exceção, então deslocar uma impressão idêntica no mesmo escopo preserva a baixa. `app/ferias/models.py:219`, `app/holerite/views.py:1079`, `app/holerite/matriz.py:379`, `app/core/management/commands/gerar_diagrama.py:1035`, `app/core/tests/test_piramide_dos_juizes.py:70` |
-| Fila 3 — crescimento das não classificadas | **FILA 2, aberta.** Movi K9 para as não classificadas com motivo arbitrário e a saída da guarda ficou idêntica. K10 também passa se declarado camada 1, embora combine o veredito de K6 com a marca externa. Reproduzi os dois casos em memória. `app/core/juizes.py:1616`, `app/core/juizes.py:1688`, `app/folha/services/competencia_paga.py:58`, `app/core/management/commands/gerar_diagrama.py:987`, `x_2_placar.txt:16` |
-| Fila 4 — avulso do status | **FILA 3, aberta.** `status_do_dia_lavrado` segue inscrito e no passivo. Seu corpo delega ao lote, que a API e o espelho usam diretamente. Chamador dinâmico exclusivo do avulso [nao verificado]. `app/core/juizes.py:208`, `app/core/juizes.py:2027`, `app/ponto/status_dia.py:219`, `app/api/views.py:1467`, `app/ponto/services/espelho.py:180`, `app/docs/LEIS.md:139` |
-| Fila 5 — certificação do RED | **FILA 4, aberta.** O RED chegou a asserções e ainda registrou 10 `ERROR`, todos listados em testes do mapa. As rodadas N1–N9 têm `FAIL` e zero `ERROR` registrados. O motivo exato das falhas históricas está limitado pelo placar resumido. `x_2_placar.txt:2-11` | [nao verificado]
-| Fila 6 — `desempacota` | **Curada pelo contrato atual.** O mapa lê o valor final de `JUIZES`. Uma expansão com família válida entra pelo resultado e `{**{}}` falha por registro vazio. Existem testes para ambas as bordas. `app/core/mapa/contrato.py:158`, `app/core/mapa/contrato.py:177`, `app/core/tests/test_selo_mapa_contrato.py:152`, `app/core/tests/test_selo_mapa_contrato.py:197` |
-
-## 2. Leituras que somem no código vivo
-
-**BLOQUEIA 1 — composição 2→2 ausente e sem incerteza.** Ao reencontrar um chamado encerrado, `ChamadoColaborador.abrir` chama `existente._renascer_por_premissa_viva`. Para colaborador ativo, fora de cascata e com módulo sujeito à tranca, o auxiliar consulta `_dia_em_competencia_trancada`, que chama `competencia_do_chamado`. Um `batida_ausente` com célula ligada em competência trancada é o caso concreto do teste do produtor. O censo perde o método no receptor retornado pelo ORM. O fallback só liga o método por nome único quando ele próprio é autoridade candidata. Medi o par ausente e zero incerteza nos dois saltos. Os selos 1 e 2 se calam. `app/chamados/models.py:1006`, `app/chamados/models.py:1021`, `app/chamados/models.py:1111`, `app/chamados/models.py:1145`, `app/chamados/tests/test_decidir642.py:35`, `app/core/juizes.py:303`, `app/core/juizes.py:309`, `app/core/management/commands/gerar_diagrama.py:914`
-
-A mesma omissão ocorre no caminho do status inscrito. O avulso delega ao lote usado pela API. O lote consulta a `CargaDaJanela`, cujo pareamento chega a `periodos_do_dia` quando lê os papéis da ata. `_carga.turnos` e `_carga.dias_encerrados` ficam sem ligação e sem incerteza no censo medido. `app/core/juizes.py:208`, `app/api/views.py:1467`, `app/ponto/status_dia.py:219`, `app/ponto/status_dia.py:283`, `app/ponto/turnos.py:3371`, `app/ponto/turnos.py:3384`, `app/ponto/turnos.py:3238`, `app/ponto/turnos.py:1645`
-
-**BLOQUEIA 2 — leitor real fica indistinguível de homônimo.** A tela de férias chama `checar_fracionamento`, que constrói `AgendamentoFerias(...)` e chama `.clean()` na mesma expressão. O censo deu zero leitores demonstrados para esse juiz e registrou como ambíguos tanto o construtor explícito quanto `super().clean()` de `DeviceColaborador`. Removi em memória a chamada de `checar_fracionamento`. A pré-validação passou a devolver lista vazia até para uma quarta fração, e a catraca do selo 4 continuou verde. A dúvida é nomeada no censo, mas o teste aceita qualquer motivo em `nao_sei`. `app/ferias/views.py:260`, `app/ferias/services.py:321`, `app/ferias/services.py:330`, `app/ferias/models.py:357`, `app/colaboradores/models.py:927`, `app/core/tests/test_piramide_dos_juizes.py:78`
-
-## 3. O que passa errado e o que reprova certo
-
-| Selo | Errado que passa | Certo que fica vermelho |
-|---|---|---|
-| 1 — camadas e arestas | **BLOQUEIA 1.** O par `ChamadoColaborador.abrir → competencia_do_chamado` fica invisível. A troca de camada de K10 também conserva o verde (**FILA 2**). `app/chamados/models.py:1021`, `app/chamados/models.py:1145`, `app/core/juizes.py:1617` | Declarar esse par real dá `declaracao sem aresta`. **FILA 5:** o inverso também ocorre. `cobranca_orfa` chama com `fortes=True`, que retorna antes da batida. Retirar a exceção faz o selo acusar `1 le 2` pelo ramo inalcançável. `app/core/management/commands/gerar_diagrama.py:1007`, `app/escala/services/regeneracao.py:138`, `app/chamados/juizes.py:131`, `app/core/juizes.py:2032` |
-| 2 — ciclos | **BLOQUEIA 1.** K9 já chama K6. Plantei em K6 a chamada de volta `_juizes["k9"](...)`, com K9 na tabela do módulo. O ciclo executável fica com uma única aresta no grafo. `app/folha/export.py:670`, `app/folha/export.py:732`, `app/core/management/commands/gerar_diagrama.py:622`, `app/core/management/commands/gerar_diagrama.py:1015` | **FILA 5.** Em K6, `if TYPE_CHECKING: assinatura = competencia_fechada_para_celula` gera a volta fictícia e fecha o ciclo com a chamada real de K9. Conferi os dois grafos em memória. `app/folha/export.py:670`, `app/folha/export.py:732`, `app/core/management/commands/gerar_diagrama.py:769`, `app/core/management/commands/gerar_diagrama.py:1015` |
-| 3 — recálculo | **FILA 1.** Os segundos sítios FE05 e HL31 acima passam com o passivo atual. `app/core/management/commands/gerar_diagrama.py:1035`, `app/core/management/commands/gerar_diagrama.py:1043` | **FILA 1.** Acrescentar o predicado de `pode_agendar` como exemplo dentro de `{% comment %}` em `saldo.html` produz uma ocorrência excedente. Conferi que o detector passa de um para dois sítios. `app/templates/ferias/saldo.html:46`, `app/ferias/models.py:233`, `app/core/management/commands/gerar_diagrama.py:1074` |
-| 4 — sem chamador | **BLOQUEIA 2.** Retirar a chamada da pré-validação de férias passa. Uma simples coincidência no template também pode manter um órfão em `nao_sei`. `app/ferias/services.py:330`, `app/core/management/commands/gerar_diagrama.py:844`, `app/core/tests/test_piramide_dos_juizes.py:84` | Um consumidor correto do avulso com `ler = getattr; ler(status_dia, "status_do_dia_lavrado")(colab, dia)` deixa o juiz em `sem`. Ao dar baixa no passivo devido ao novo consumidor, o selo reprova. Reproduzi a classificação em memória. `app/ponto/status_dia.py:201`, `app/core/management/commands/gerar_diagrama.py:774`, `app/core/juizes.py:2027` |
-| Catraca de incertezas | **FILA 6.** Trocar o fallback de `marcos_do_dia` para consultar `data + timedelta(days=1)` preserva a mesma impressão aceita, apesar de pedir o dia errado. A catraca ficou verde em memória. `app/escala/models.py:1280`, `app/core/juizes.py:2042`, `app/core/management/commands/gerar_diagrama.py:1116` | **FILA 6.** Em K9, usar `getattr(juizes, "competencia_entregue")` com `juizes` importado de `folha.export` preserva a chamada. O resolvedor descarta a identidade do módulo e acusa despacho literal novo. Reproduzi em memória. `app/folha/export.py:732`, `app/core/management/commands/gerar_diagrama.py:756`, `app/core/management/commands/gerar_diagrama.py:776` |
-
-## 4. N1 a N9
-
-Os nove morreram por `FAIL` no placar, sem erro de carga registrado. N1–N6 atingiram testes específicos coerentes com o defeito. Para N7–N9, o placar identifica o selo atingido, mas a asserção exata e a alteração aplicada ficam [nao verificado]. Nenhum traceback histórico foi fornecido. `x_2_placar.txt:3-11` [nao verificado]
-
-| Mutante | O que a falha sustenta |
-|---|---|
-| N1 | Travessia recursiva de auxiliares até a primeira autoridade e origem em inicializador de constante. `x_2_placar.txt:3`, `app/core/tests/test_piramide_dos_juizes.py:373`, `app/core/tests/test_piramide_dos_juizes.py:387` |
-| N2 | Resolução por instância, distinção de homônimo e consequência na matriz. `x_2_placar.txt:4`, `app/core/tests/test_piramide_dos_juizes.py:395` |
-| N3 | Incerteza nova, repetida ou morta, mesmo havendo leitor demonstrado. `x_2_placar.txt:5`, `app/core/tests/test_piramide_dos_juizes.py:414` |
-| N4 | Cadeia de apelidos de módulo, aresta ascendente e ciclo no ensaio. `x_2_placar.txt:6`, `app/core/tests/test_piramide_dos_juizes.py:440` |
-| N5 | Reexportação renomeada e encadeada, com controle contra reexportação local fictícia. `x_2_placar.txt:7`, `app/core/tests/test_piramide_dos_juizes.py:452`, `app/core/tests/test_piramide_dos_juizes.py:464` |
-| N6 | Dois casos de expressão solta, separados das entregas efetivas de valor no mesmo teste. `x_2_placar.txt:8`, `app/core/tests/test_piramide_dos_juizes.py:478` |
-| N7 | Teste de camadas e caminhos dos laudos. Qual camada, aresta ou testemunha falhou [nao verificado]. `x_2_placar.txt:9`, `app/core/tests/test_piramide_dos_juizes.py:97` |
-| N8 | Falharam a forma do passivo e a sua comparação com o recálculo. Campo alterado [nao verificado]. `x_2_placar.txt:10`, `app/core/tests/test_piramide_dos_juizes.py:70`, `app/core/tests/test_piramide_dos_juizes.py:134` |
-| N9 | Falhou o selo 1. Qual asserção de universo, declaração, matriz ou passivo falhou [nao verificado]. `x_2_placar.txt:11`, `app/core/tests/test_piramide_dos_juizes.py:51` |
-
-## 5. Custo
-
-- **Por rodada de `test_piramide_dos_juizes`.** A coleta lê **800 Python + 288 HTML uma vez**, 1.088 leituras. O censo analisa os 800 Python e varre os 288 templates. O selo 3 repete as duas passagens sobre as fontes já em memória. Arestas, ciclos, leitores e incertezas reutilizam o censo. Na rodada local com cache frio, contei **2.227 chamadas a `ast.parse`** na classe viva, incluindo 623 reexports e quatro análises pontuais. Os ensaios de mutantes acrescentaram **sete leituras de arquivos e 137 chamadas a `ast.parse`**. `app/core/management/commands/gerar_diagrama.py:629`, `app/core/management/commands/gerar_diagrama.py:855`, `app/core/management/commands/gerar_diagrama.py:956`, `app/core/management/commands/gerar_diagrama.py:1066`, `app/core/tests/test_piramide_dos_juizes.py:42`, `app/core/tests/test_piramide_dos_juizes.py:147`, `app/core/tests/test_piramide_dos_juizes.py:183`, `app/core/tests/test_piramide_dos_juizes.py:220`, `app/core/tests/test_piramide_dos_juizes.py:236`, `app/core/tests/test_piramide_dos_juizes.py:261`
-- **Por `gerar_diagrama`.** O censo P3 roda **zero vezes**. O caminho antigo faz oito coletas para as portas e uma para a cobertura do mapa. São **9 passagens completas de Python com `--check` (7.200 leituras)** e **10 na geração normal (8.000)**. As oito chamadas de porta analisam 799 fontes cada, pulando o arquivo que define a porta. Em cada cobertura medi também 2.652 fontes de testes coletadas e 81 análises de pendentes. A cobertura com leitores acrescentou 800 ASTs de produção e 13 de reexports. Esses números são das passagens de cobertura e portas canônicas. O comando integral ainda consulta fontes pontuais, inspeciona rotas e lê smokes. O total dessas leituras e o tempo incremental na volta ficam [nao verificado]. `app/core/management/commands/gerar_diagrama.py:120`, `app/core/management/commands/gerar_diagrama.py:210`, `app/core/management/commands/gerar_diagrama.py:1262`, `app/core/management/commands/gerar_diagrama.py:1343`, `app/core/management/commands/gerar_diagrama.py:1455`, `app/core/portas_da_tela.py:130`
-
-_6946 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_6947 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
