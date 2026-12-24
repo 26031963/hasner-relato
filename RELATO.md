@@ -2100,6 +2100,11 @@ PUXA FURO-APURADO-FALSE-EM-VEZ-DE-NONE -> DIA-DA-BATIDA-JUIZ-UNICO causa E: divi
 - 01:50 colhido CODEX-NO-FIM-OPUS-VERIFICA-2412-0148 r.rc (01:50 rc=1) -- conferencia VERMELHA num ponto: item (1) contra LEITURA-VOLTA-AO-CODEX-2312-2335 item (2) e o Proibido do CODEX-SO-CONSTROI-V2-2212-0800; volta ao chat, como o aval manda. De acordo no resto: pedir troca de conta saiu; o verificador da volta 2 da GESTAO-DE-CAMPO fica fora da lista e espera o Codex
 - 01:55 colhido IA-LEITURAS-LENTAS verif_v2/r.rc (01:54 rc=0) -- BLOQUEIA 1 (duvida), fila 1. Curado o selo do relogio. Sobrou um ponto da volta 1, que o verificador manteve por duvida: a leitura grava o usuario sistema se ele faltar, e ele nao conferiu quem poderia apaga-lo ou renomea-lo. Medido: 10 contas podem editar usuario no admin, 0 edicoes desse usuario em toda a historia, e a main de hoje ja passa pelo mesmo ponto nas perguntas respondidas. Os 9 defeitos plantados aplicam na copia
 - 01:56 DESPACHO IA-LEITURAS-LENTAS: LACO (mesma classe da volta 1, teto de 2 voltas gasto) -> Codex leitura (logs/IA-LEITURAS-LENTAS/laco_v2); a comparacao da fila na sombra passa a imprimir tambem o pico de memoria das duas versoes
+- 01:57 colhido GESTAO-DE-CAMPO construtor_postos2/r.rc (01:56 rc=0) -- volta 2, a ultima, em ddf981ad7 (refs/guardado/gestao-postos2). Diff conferido contra as seis decisoes: sai a trava do colaborador, o Desfazer volta ao que a tela mostrava, o ranking le o mesmo dono da tela, e nasce o teste no navegador com os cinco gestos nas duas cascas. Nas pistas ao mesmo tempo: recorte_postos2 (RED e 8 defeitos plantados) e volta_postos2; verif_postos2 armado atras das duas
+- 01:58 COTA do Codex em 99% da semana, volta 26/12 18:58: nenhuma triagem nova de BACKLOG vai ao Codex; o que resta fica para o LACO da IA-LEITURAS e o verificador da GESTAO
+- 02:00 colhido IA-LEITURAS-LENTAS laco_v2/r.rc (01:59 rc=0) -- DECIDIDO PELA LEI CLAUDE.md 7b (PRINCIPIO e ENTRADA-DE-OBRA item (5)): reduzir aos itens D-6 e D-7, sem volta nova. O admin permite renomear o usuario sistema, e a leitura ampliada poderia recria-lo antes dos outros caminhos: duvida bloqueia. Correcao do Codex a mim: nao e so volume, o lote pode chegar la quando a main nem tentaria. Contestavel
+- 02:00 IA-LEITURAS-LENTAS reduzida em 07477e86b (refs/guardado/ia-leituras-reduzida): fila_por_causa.py igual a main, os outros 5 arquivos byte a byte da volta 2. Fica fora a fila por causa (125 s para 39 s na sombra), guardada em refs/guardado/ia-leituras-v2; volta so com teto novo do Ronald
+- 02:00 DESPACHO IA-LEITURAS-LENTAS: recorte_red (controle, RED, 2 defeitos plantados) -> pistas | verif_red, leitura curta da reducao -> Codex verificador
 - 18:54 colhido O121 volta_nome/r.rc (18:50 rc=0) -- 21.571 testes, 0 vermelhos, nas tres partes; verif_nome segue no Codex
 - 18:44 colhido ESMERIL-DA-FABRICA entrada_isolamento/r.rc (18:43 rc=0) -- NAO ABRE: jaula, montagem e pista por peso ja entregam a maior parte; o resto dependia do registro. Zero volta de construcao. Sobra apurar 63 recibos rc71 de volta sem causa escrita em 7 dias
 - 18:44 CORRECAO da linha de cima: a pista por peso tem o codigo na main (853f33cfc), mas nao esta instalada nas pistas (adiada pelo aval PISTA-PESO-INSTALA-DEPOIS-2312-1501); meu brief disse "pousada" e o laudo a contou como entregue. O NAO ABRE segue: ela e obra propria, ja construida, e os 63 rc71 se remedem depois da instalacao
@@ -18744,6 +18749,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**24/12 01:57:55 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:7217dd8289 (6725 car., na trilha privada)
 
 **24/12 01:22:17 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:4711d8ba81 (2307 car., na trilha privada)
 
