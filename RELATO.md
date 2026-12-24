@@ -1958,6 +1958,15 @@ PUXA FURO-APURADO-FALSE-EM-VEZ-DE-NONE -> DIA-DA-BATIDA-JUIZ-UNICO causa E: divi
 - 23:01 IA-RESPONDE-INDISPONIVEL: smoke do Ronald nos dois Enter OK, no ar f93cf25ca; resta so conferir o exame da madrugada de 24/12, depois das 05:02
 - 23:02 PUXADA FOLGA-TRABALHADA-RESOLVE construtor_k1b -> vaga 1: estava livre desde 22:57; esperava a O121 sem arquivo em comum com ela
 - 23:03 DESPACHO PIRAMIDE-DOS-JUIZES e REGISTRO-LIMPO em comboio: juncao 1f0214424 (refs/guardado/piramide-comboio) com o acerto do selo da PISTA-PESO; inteira_c -> pista, atras da volta_jp9; host_c -> VM, atras dos tres verificadores | leitura final -> opus verificador, com os verificadores verdes. A 1b6ce441e destravou com o pouso das 22:57 e mescla limpa
+- 23:05 colhido O196 recorte_v3/r.rc (23:04 rc=0) -- controle 55 testes verdes, RED com 3 falhas pela regra, M1 a M3 mortos por assercao; verif_v3 abriu no Codex
+- 23:05 colhido O121 construtor_janela2/r.rc (23:04 rc=0) -- diff lido por mim: uma funcao de janela com 30 dias de margem, chamada pelas duas leituras da grade e pelas irmas do calendario; carregador intocado. Commit 9a2195051 (refs/guardado/o121-janela-x1). Achado do construtor: dubles de escala.alimentacao em testes vizinhos nao tem a funcao nova
+- 23:05 DESPACHO O121: previa_dubles (vizinhos na pista, so para listar os dubles que quebram) -> pista | construtor_dubles (so esses testes, na mesma volta) -> Codex construtor. DECIDIDO (PARADA 5): completar duble de teste e parte da mesma construcao, antes de qualquer verificador; nao e volta nova | contestavel
+- 23:05 colhido IA-LEITURAS-LENTAS construtor_v1/r.rc (23:04 rc=2) -- Codex nao chamado: o brief dizia escritores nenhum, sem arquivo:linha. Censo corrigido com o escritor real (app/core/management/commands/lavrar_badge_navbar.py:91), base trocada para a main f93cf25ca; rearmado atras do complemento da O121
+- 23:05 colhido GESTAO-DE-CAMPO-POSTOS-DO-SUPERVISOR-2312-2255 r.rc (23:05 rc=0) -- conferencia verde com recibo; o mapa vira o brief do construtor, ultimo da fila
+- 23:07 colhido O196 verif_v3/r.rc (23:06 rc=0) -- leitura final do Codex; o veredito e o passo seguinte na linha DESPACHO dela
+- 23:08 DESPACHO O196: verif_v3 com 0 bloqueios e 5 itens de fila, os cinco de antes desta volta (destino ESMERIL). Juncao ba2757531 sobre a main; inteira_1 -> pista | host_1 -> VM, depois da host_jp9 | leitura final -> opus verificador (mao unica por ponto/)
+- 23:08 DECIDIDO (PARADA 5) ordem dos pousos: O196 primeiro, sozinha por ser produto; depois o comboio PIRAMIDE + PISTA-PESO (selo) + REGISTRO-LIMPO, refeito em cima dela (5732beeb2). Depois da meia-noite os dois esperam o ensaio do dia, e a ordem poupa uma inteira | contestavel
+- 23:08 colhido GESTAO-DE-CAMPO: brief do construtor_postos1 escrito (10 arquivos, 9 mutantes), armado depois da IA-LEITURAS-LENTAS. DECIDIDO (PARADA 5): nao esta mais ativo = desligado pelo juiz esta_desligado, ferias nao tiram posto de ninguem; Desfazer recusa o ato inteiro se algum posto mudou depois; praca ao abrir = onde ele tem mais postos, empate por ordem alfabetica | contestavel
 - 18:54 colhido O121 volta_nome/r.rc (18:50 rc=0) -- 21.571 testes, 0 vermelhos, nas tres partes; verif_nome segue no Codex
 - 18:44 colhido ESMERIL-DA-FABRICA entrada_isolamento/r.rc (18:43 rc=0) -- NAO ABRE: jaula, montagem e pista por peso ja entregam a maior parte; o resto dependia do registro. Zero volta de construcao. Sobra apurar 63 recibos rc71 de volta sem causa escrita em 7 dias
 - 18:44 CORRECAO da linha de cima: a pista por peso tem o codigo na main (853f33cfc), mas nao esta instalada nas pistas (adiada pelo aval PISTA-PESO-INSTALA-DEPOIS-2312-1501); meu brief disse "pousada" e o laudo a contou como entregue. O NAO ABRE segue: ela e obra propria, ja construida, e os 63 rc71 se remedem depois da instalacao
@@ -18602,6 +18611,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**23/12 23:06:47 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:e1ae900192 (822 car., na trilha privada)
 
 **23/12 23:05:07 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:c6f63c0e05 (44 car., na trilha privada)
 
