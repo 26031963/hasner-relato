@@ -1,6 +1,6 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **24/12/2026 06:58** · publicado em **25/12/2026 06:27** (UTC-3)
+> Ultima resposta processada: **24/12/2026 06:58** · publicado em **25/12/2026 06:56** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
 
 ## 24/12 06:58 · sessao 8af9bc09728d · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
@@ -126,7 +126,7 @@ Contagem da tabela, incluindo as ocorrências repetidas em competências diferen
 
 [truncado em 20000 de 20093 caracteres]
 
-## 24/12 06:56 · sessao f34f7f196651 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
+## 24/12 06:56 -- HISTORICO (mais de 24 h) · sessao f34f7f196651 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
 
 RESUMO: achado | casos 69 de 69 | proximo: parte 3 de 5 | onde: app/docs/LEIS.md:119
 
@@ -226,7 +226,7 @@ Contagem das linhas desta tabela.
 
 Resposta entregue no chat, respeitando a instrução de somente leitura. Nenhum arquivo criado ou alterado.
 
-## 24/12 06:55 · sessao c0b36118d988 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
+## 24/12 06:55 -- HISTORICO (mais de 24 h) · sessao c0b36118d988 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
 
 RESUMO: achado | casos 75 de 75 | proximo: consolidar partes 1 a 5 | onde: app/docs/LEIS.md:155
 
@@ -335,7 +335,7 @@ Contagem derivada das 75 linhas acima.
 
 - Quando um único par começa antes da troca de vínculo e termina depois dela, como conciliar a atribuição integral ao dia de início da L-085 com a proibição de atravessar a troca da L-132, cujo exemplo trata de dois pares separados? **Caso 185 — 1 pessoa.** (LEIS.md:119,155).
 
-## 24/12 06:55 · sessao d975547fb58e · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
+## 24/12 06:55 -- HISTORICO (mais de 24 h) · sessao d975547fb58e · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
 
 RESUMO: achado | casos 73 de 73 | proximo: parte 5 | onde: app/docs/LEIS.md:119
 
@@ -439,7 +439,7 @@ Contagem das classificações da tabela acima, sobre os 73 casos fornecidos.
 
 - **Caso 239 — 1 pessoa (col627).** Quando dois blocos completos têm descanso inferior a 11 horas e, juntos, ultrapassam o limite de jornada contínua, a qual dia pertence o segundo bloco? O corte PAR-PELO-TURNO-V2 estabelece as condições de união e separação, mas essa combinação permanece sem resposta. CORTES.md:773.
 
-## 24/12 06:55 · sessao 7a11f7ad1d18 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
+## 24/12 06:55 -- HISTORICO (mais de 24 h) · sessao 7a11f7ad1d18 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
 
 RESUMO: achado | casos 43 de 43 | proximo: consolidar as cinco partes | onde: app/docs/LEIS.md:119
 
