@@ -6,7 +6,7 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 25/12/2026 11:13:34.** Transcript: `9276658e-cd14-4935-b268-5468a670e41a.jsonl` (22.3 MB). Acoes na janela: **490**.
+**Medido em 25/12/2026 11:18:32.** Transcript: `9276658e-cd14-4935-b268-5468a670e41a.jsonl` (22.3 MB). Acoes na janela: **487**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
@@ -497,6 +497,3 @@ porque comando do Code ja carregou nome real numa sonda._
 | 01:49:53 | Bash |  | `cd /home/ronald/wt-gcp-p2; git status --porcelain \| head; git log --oneline -3; echo "== laudo"; cat /home/ronald/saas-hasner/logs/GESTAO-DE-CAMPO-PAINEL/final/laudo_p2.md \| head -120; echo "== partial"; cat app/templates/core/partials/_painel_campo_dia.html; echo "== views"; cat app/core/views_painel_campo.py` |
 | 01:49:51 | Bash |  | `cd /home/ronald/saas-hasner; date; echo "== avais anteriores: frase do verificador"; grep -rhoE "Um agente opus verificador confere.{0,400}" logs/avais/*/x_1_aval.txt logs/AVAIS-* 2>/dev/null \| sort \| uniq -c \| sort -rn \| head -5; echo "== pasta avais"; ls logs/avais \| tail -5; ls logs/avais/PAINEL-FERIAS-E-APP-NA-FRENTE-2412-2050; echo "== PROMPTS cauda"; tail -4 app/docs/PROMPTS.md \| cut - ...` |
 | 23:20:36 | Bash |  | `date '+%H:%M'; grep -v 'Permission denied' /tmp/claude-1001/-home-ronald-saas-hasner/af21eb55-7084-4f5a-bb42-4c260fe26c41/tasks/bwhkksv4d.output; python3 bin/rc_sem_colher.py; echo "juiz=$?"; pgrep -af 'lanca.sh\|codex exec' \| cut -c1-110` |
-| 23:15:28 | Bash | Espera única pelo próximo veredito das obras vivas | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
-| 23:15:26 | Bash | Escrever o próximo passo do painel e registrar os recados | `python3 - <<'EOF' import subprocess h=subprocess.run(['date','+%H:%M'],capture_output=True,text=True).stdout.strip() p='logs/GESTAO-DE-CAMPO-PAINEL/PROXIMO.md'; t=open(p,encoding='utf-8').read() open(p,'w',encoding='utf-8').write(f'- 24/12 {h}: host_v5 VERDE (145 selos, 22:53) na arvore 437956e67; nada roda. Tudo parado na pergunta (a)/(b)/(c) do topo do RELATO; os RETOMA-VAGA e COLHE-AUTO das {h} ...` |
-| 23:15:09 | Bash |  | `date '+%d/%m %H:%M'; echo "== juiz"; python3 bin/rc_sem_colher.py; echo "juiz=$?"; echo "== topo"; sed -n 1,3p app/docs/RELATO.md \| cut -c1-130; echo "== codex"; f=$(ls -t logs/codex/*.jsonl 2>/dev/null \| head -1); echo "$f $(date -r "$f" '+%d/%m %H:%M') $(grep -oE 'try again at [^"\\]{0,40}' "$f" \| tail -1)"; echo "== raias"; for o in INTERVALO-PRE-ASSINALADO-CONTRATO SELOS-LENTOS-CENSO-300 EN ...` |
