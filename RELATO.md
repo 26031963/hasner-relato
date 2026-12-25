@@ -2660,6 +2660,12 @@ PUXA FURO-APURADO-FALSE-EM-VEZ-DE-NONE -> DIA-DA-BATIDA-JUIZ-UNICO causa E: divi
 - 19:26 DESPACHO FOLHA-GESTAO: conferencia do aval -> opus (verificador; dispensa do Codex no proprio aval) | leitura do codigo, dossie, RED e cura -> sessao
 - 19:27 colhido UI-PILULA-HE-CENTRAL-UMA-SO p2/inteira_v3/r.rc (19:24 rc=0) -- suite inteira 21.962 testes, 0 falhas, na arvore eda6ace39; leitura final chamada em outro opus
 - 19:29 clear nao dado, seguiu
+- 19:31 colhido UI-PILULA-HE-CENTRAL-UMA-SO p2/mr1/r.rc (19:31 rc=0) -- 34 mutantes, 34 mortos (p2/mr1/placar.txt)
+- 19:31 colhido GESTAO-DE-CAMPO-POSTO-GAVETA p2/mr1/r.rc (19:26 rc=0) -- 70 mutantes, 70 mortos
+- 19:33 UI-PILULA-HE-CENTRAL-UMA-SO: pouso_v1 largado destacado; espera a bateria de selos, faz o merge e o deploy
+- 19:33 colhido UI-PILULA-HE-CENTRAL-UMA-SO leitura final em outro opus: APROVADO arvore=eda6ace39, 0 bloqueio, 7 itens de saldo (final/laudo_v1.md)
+- 19:35 colhido FOLHA-GESTAO conferencia do aval FOLHA-GESTAO-LEITURA-2512-1920: VERDE, 0 divergencia, 21 observacoes (logs/avais/FOLHA-GESTAO-LEITURA-2512-1920/r.md)
+- 19:35 FOLHA-GESTAO, decisoes tecnicas (PARADA 5, contestaveis): o PDF do recorte passa a dizer o motivo aceso, sem mudar o papel do Fechamento sem tipo na URL (views_retrato.py:418); a aba de rescisoes le registros() so da origem rescisao, porque a lista de hoje mistura espelho avulso e lote (rescisao.py:54); pilula acesa que chega a zero continua a vista; a pilula de varios tipos so fica acesa com todos os tipos dela na URL; Gerar TXT so aparece para quem tem editar_folha (LEIS-UI L4). A decidir no dossie: se a aba dos TXT filtra pela empresa e competencia
 
 - 23:56 colhido DIA-DA-BATIDA-JUIZ-UNICO verif_D3c/r.rc (23:54 rc=0): bloqueia 3, fila 4. (1) a mesma jornada admitida em dois vinculos na borda; (2) o mapa do dia e as marcas lidos em momentos diferentes; (3) o teste da heranca guarda resposta contraria a L-132. O (1) e deduzido do codigo: provo com teste nas pistas antes de aplicar o teto de 1 volta
 - 23:20 colhido DIA-DA-BATIDA-JUIZ-UNICO recorte_D3/r.rc (23:19 rc=0): controle 59 verdes, RED com 6 falhas na base, 4 de 4 mutantes mortos, hash 7af479ddf
