@@ -1,6 +1,6 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **24/12/2026 06:58** · publicado em **25/12/2026 06:13** (UTC-3)
+> Ultima resposta processada: **24/12/2026 06:58** · publicado em **25/12/2026 06:27** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
 
 ## 24/12 06:58 · sessao 8af9bc09728d · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
@@ -514,7 +514,7 @@ Nenhuma lacuna de lei autônoma demonstrada nesta parte. Os casos pendentes depe
 
 **Registro da leitura:** houve uma janela de 164 linhas em `app/docs/LEIS.md`, acima do limite solicitado. A entrega está no chat, conforme a restrição de somente leitura.
 
-## 24/12 06:27 · sessao 6084a1a50dc0 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
+## 24/12 06:27 -- HISTORICO (mais de 24 h) · sessao 6084a1a50dc0 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
 
 RESUMO: verde | proximo: medir com a lista de casos | onde: app/ponto/turnos.py:3041
 
