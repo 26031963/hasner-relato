@@ -6,10 +6,13 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 25/12/2026 03:16:21.** Transcript: `9276658e-cd14-4935-b268-5468a670e41a.jsonl` (13.4 MB). Acoes na janela: **338**.
+**Medido em 25/12/2026 03:17:50.** Transcript: `9276658e-cd14-4935-b268-5468a670e41a.jsonl` (13.4 MB). Acoes na janela: **341**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 03:17:30 | Bash |  | `cd /home/ronald/saas-hasner; sed -n 1,200p logs/PAINEL-SITUACIONAL-UM-MONTADOR/p1/mutantes.py \| cut -c1-260` |
+| 03:17:24 | Bash |  | `cd /home/ronald/wt-ama-p1/app; python3 - <<'E' P='/home/ronald/wt-ama-p1/app/core/tests/test_tela_do_colab_navegador_chromium.py'; s=open(P,encoding='utf-8').read() def troca(s,a,b,n=1): assert s.count(a)==n,(s.count(a),a[:90]); return s.replace(a,b) s=troca(s," def _atendimento(self, *, respondida=False):\n"," def _atendimento(self, *, respondida=False, avisos=False):\n \"\"\"As mesmas perguntas  ...` |
+| 03:17:06 | Bash |  | `cd /home/ronald/wt-ama-p1/app; python3 - <<'E' P='/home/ronald/wt-ama-p1/app/core/tests/test_tela_do_colab_navegador_chromium.py'; s=open(P,encoding='utf-8').read() def troca(s,a,b,n=1): assert s.count(a)==n,(s.count(a),a[:90]); return s.replace(a,b) s=troca(s," def _atendimento(self, *, respondida=False):\n"," def _atendimento(self, *, respondida=False, avisos=False):\n \"\"\"As mesmas perguntas  ...` |
 | 03:15:53 | Bash |  | `cd /home/ronald/saas-hasner; W=/home/ronald/wt-ama-p1; . bin/recursos.sh; docker run --rm $TESTE_DOCKER -v $W/app:/app $(bin/arvore_do_push.sh --montagem $W) saas-hasner-core:latest python manage.py gerar_diagrama --settings=config.settings.ci 2>&1 \| tail -3; git -C $W status --short \| grep -v tests \| cut -c1-90; git -C $W diff --stat -- docs; cat logs/GESTAO-DE-CAMPO-PAINEL/p2/host_v6/r.rc log ...` |
 | 03:15:51 | Bash |  | `cd /home/ronald/wt-ama-p1/app; sed -n 90,230p core/tests/test_tela_do_colab_navegador_chromium.py; grep -n "_atendimento(" core/tests/test_tela_do_colab_navegador_chromium.py; grep -rlE "meu_atendimento\|meu-atendimento\|responder_pergunta_disputa\|painel_do_app\|tela_do_app\|dashboard_colaborador_v2\|montar_chamados_fio\|solicitacoes_no_app\|_card_atendimento\|api_me\b\|fio_aberto\|placar_aceite" ...` |
 | 03:15:44 | Bash |  | `cd /home/ronald/wt-ama-p1/app; cat > chamados/tests/test_avisos.py <<'E' """AVISOS (corte AVISOS-ENTRA-JUSTIFICAR-SAI-V2-2512-0245): um lugar so para o que a empresa perguntou ao colaborador. CASO-DE-ORIGEM: uma pergunta pendente e, noutro dia, uma cobranca viva sem pergunta -> a tela principal mostra Avisos com o numero 1; a pagina mostra a pergunta e o link Explicar outro dia; ele responde ali m ...` |
