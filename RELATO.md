@@ -2551,6 +2551,7 @@ PUXA FURO-APURADO-FALSE-EM-VEZ-DE-NONE -> DIA-DA-BATIDA-JUIZ-UNICO causa E: divi
 - 13:24 superado PWA-TELA-PRINCIPAL-COMO-A-35 p1/volta_v1/r.rc (13:23 rc=70) -- rodou sobre a main sem a obra: o commit na copia tinha sido recusado pela forma da linha LEI-AKITA (padrao fora do GLOSSARIO); corrigido para fonte unica
 - 13:24 PWA-TELA-PRINCIPAL-COMO-A-35: commit eefd3309f na copia (arvore do r3); volta do meio (volta_v2) e mutantes (mr3) na pista
 - 13:40 PWA-TELA-PRINCIPAL-COMO-A-35: bateria de selos de host (host_v1) na VM, em paralelo com a volta; lancadores do pouso e da leitura final montados
+- 13:47 colhido PWA-TELA-PRINCIPAL-COMO-A-35 p1/volta_v2/r.rc (13:42 rc=0) -- suite inteira verde na arvore do commit eefd3309f: 21.902 testes, 0 vermelhos; o verificador espera os mutantes (mr3)
 - 06:06 DESPACHO APP-MENSAGENS-AVISOS: verificacao da obra inteira, volta 1 -> opus (verificador; dispensa do Codex ate 26/12 18:58)
 - 21:13 ferias, medida da lista nova nos dados reais (s_frases3.txt, producao, so leitura, 120 dias, 31 contas): 12.985 atos, 0 frases quebradas, 202 linhas fora e nenhuma de ferias contada como efeito; em cliques, ficam 20 lancamentos de ferias dos 85 (o resto e quase todo de antes de 14/11). Ultima atividade das 31 contas: 402 ms, eram 309
 - 20:35 o /clear nao rodou as 19:01, as 20:05 e as 20:35 pela mesma causa: o texto do RETOMA-VAGA fica na caixa de digitacao sem ser enviado, e o clear_auto digita /clear em cima dele (clear_auto.py:22), saindo tudo como uma mensagem; a proxima tentativa dele so depois das 21:05 (trava de 1800 s, clear_auto.py:15). Nada mudado, a ferramenta e do Ronald
@@ -19183,6 +19184,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**25/12 13:42:07 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:a637989cb0 (269 car., na trilha privada)
 
 **25/12 10:04:04 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:33736160d0 (250 car., na trilha privada)
 
