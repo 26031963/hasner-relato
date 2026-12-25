@@ -2681,6 +2681,9 @@ PUXA FURO-APURADO-FALSE-EM-VEZ-DE-NONE -> DIA-DA-BATIDA-JUIZ-UNICO causa E: divi
 - 19:56 CORRECAO da linha das 19:43: dos 241 casos de Resolver sem dia, 219 sao Pedido, que usa o dia em que foi aberto; sem dia de verdade sao 22
 - 19:57 FOLHA-GESTAO, dossie escrito (logs/FOLHA-GESTAO/DOSSIE/dossie.md), 0 pergunta de lei. Medido em producao, so leitura, comp 01/2027: todas as empresas 312 a resolver, 260 entram, 27 rescisao; os seis motivos somam os 312 e fecham em cada empresa (Ausencia 167, Escala 91, HE 46, Cadastro 6, Sem causa 2, Batida 0); o recorte abre em 0,07 a 0,14 s. Decidido: a aba dos TXT nao filtra pela empresa e competencia, e a mesma lista do Historico de hoje
 - 20:01 CENTRAL-DE-ACAO destravada pelo pouso da pilula: proximo e a copia e o RED; FOLHA-GESTAO com o RED escrito na copia wt-folha-gestao-p1 (test_gestao_folha.py, ainda nao rodado)
+- 20:19 colhido FOLHA-GESTAO p1/red1/r.rc (20:12 rc=1) -- 0 testes, erro de molde (Colaborador nao tem ativo=); corrigido e refeito
+- 20:19 colhido FOLHA-GESTAO p1/red2/r.rc (20:14 rc=1) -- 18 testes rodam e falham na falta da tela; e o RED da obra
+- 20:20 colhido CENTRAL-DE-ACAO p1/s1/r.rc (20:19 rc=1) -- 1o run da tela na copia: 24 de 29 verdes; 3 erros de molde, 1 da gaveta (caso de HE sem chamado), 1 teto a medir
 
 - 23:56 colhido DIA-DA-BATIDA-JUIZ-UNICO verif_D3c/r.rc (23:54 rc=0): bloqueia 3, fila 4. (1) a mesma jornada admitida em dois vinculos na borda; (2) o mapa do dia e as marcas lidos em momentos diferentes; (3) o teste da heranca guarda resposta contraria a L-132. O (1) e deduzido do codigo: provo com teste nas pistas antes de aplicar o teto de 1 volta
 - 23:20 colhido DIA-DA-BATIDA-JUIZ-UNICO recorte_D3/r.rc (23:19 rc=0): controle 59 verdes, RED com 6 falhas na base, 4 de 4 mutantes mortos, hash 7af479ddf
