@@ -1,6 +1,6 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **24/12/2026 06:58** · publicado em **25/12/2026 02:03** (UTC-3)
+> Ultima resposta processada: **24/12/2026 06:58** · publicado em **25/12/2026 02:12** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
 
 ## 24/12 06:58 · sessao 8af9bc09728d · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
@@ -1835,7 +1835,7 @@ RESUMO: bloqueia 1 | fila 1 | proximo: conferir e sanar a corrida nas pistas, su
 - **Ranking, lote e consultas.** O ranking também muda para posto inativo, que vai a “sem supervisor”, e para dois vínculos ativos, em que só o maior PK elegível recebe os totais. A sonda de 23/12 mediu zero vínculos. Só encontrei chamada desse eixo no teste. O lote confere praça sob trava e continua recusando posto inativo, inexistente ou com dono. Praça inválida ou divergente fala primeiro. O avulso da gaveta dispensa praça. Afastados aparecem sem marcar “Mostrar também” e a contagem de ativos continua própria. Página, gaveta, busca, ranking e lote consultam em conjunto, com trilha por posto. `app/escala/services/furos_diarios.py:139–156`, `app/colaboradores/services/estrutura.py:150–155,205–223,264–308`, `app/core/views_supervisao_campo.py:23–31,108–127,137–178`, `app/core/busca.py:128`, `app/colaboradores/tests/test_porta_posto_supervisor.py:247–280`, `x_4_aval.txt:3`.
 - **Provas e fila.** N1 morde na busca, N2 na contagem de travas e no deadlock, N3–N6 em recusa, totais ou HTML, N7 na trava e na espera, N8 na recusa. O RED agregado também tem erros de assinatura do lote. **Fila nas pistas:** cobertura direta de ID inexistente no lote e dos casos adicionais do ranking. Patches integrais dos mutantes e verde da junção [nao verificado]. Pelo delta fornecido, não achei alteração fora do escopo nem leitor órfão de `vinculo_ativo`. `x_3_provas.txt:3–13,19–72,88–105`, `app/colaboradores/tests/test_porta_posto_supervisor.py:100–116,259–281`, `app/colaboradores/services/estrutura.py:240–254,270–308`.
 
-## 24/12 02:04 · sessao ac397c60cf15 · CUSTO-DE-COORDENACAO-TURNOS-1012-0235 · verificador · origem=Code
+## 24/12 02:04 -- HISTORICO (mais de 24 h) · sessao ac397c60cf15 · CUSTO-DE-COORDENACAO-TURNOS-1012-0235 · verificador · origem=Code
 
 RESUMO: vermelho | proximo: devolver ao chat a divergência no despacho da tabela da DIA | onde: CLAUDE.md:299
 
@@ -1851,7 +1851,7 @@ RESUMO: vermelho | proximo: devolver ao chat a divergência no despacho da tabel
 
 6. **Alterações.** Nenhum item pede mudança de código, hook, portão, skill ou `CLAUDE.md`. O texto é “Conduta, sem obra e sem mudar codigo, hook, portao ou dial”. **Fila de redação:** a conferência pelo Opus cabe como parecer textual. Onde o AVAL-CONFERIDO for exigível, vale “prova da chamada real do Codex pelo wrapper e recibo valido” ou “dispensa literal do Ronald”. `anexo:x_1_aval.txt:1,8–10` · `CLAUDE.md:239–242`
 
-## 24/12 02:03 · sessao 03d7f0b2d0fb · GESTAO-DE-CAMPO · construtor · origem=Code
+## 24/12 02:03 -- HISTORICO (mais de 24 h) · sessao 03d7f0b2d0fb · GESTAO-DE-CAMPO · construtor · origem=Code
 
 RESUMO: verde | proximo: Code executar test_ruff_zero | onde: app/core/tests/test_supervisao_campo.py:234
 
