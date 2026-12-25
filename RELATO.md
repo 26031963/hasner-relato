@@ -2691,6 +2691,7 @@ PUXA FURO-APURADO-FALSE-EM-VEZ-DE-NONE -> DIA-DA-BATIDA-JUIZ-UNICO causa E: divi
 - 20:43 CENTRAL-DE-ACAO colheita r1 (20:39 rc=1) e mr1 (20:39 rc=2, espera o r1): RED certo (391 testes, 50 erros da falta da tela); controle com 2 falhas, nenhuma no codigo da tela: o teste do Previsto gravava a celula antes do chamado, e o nascimento do chamado julga o dia de novo; e a lista de sitios do test_medida_turno_do_par pede o registro de casos_de_chamado. Curadas (d2 e d3 rc=0, 104 e 43 testes); commit 63b2318ce; largados r2, mr2, inteira_v2 e host_v2. superado CENTRAL-DE-ACAO p1/inteira_v1/r.rc e p1/host_v1/r.rc
 - 20:43 FOLHA-GESTAO colheita red2 (20:14 rc=1), RED certo: 18 testes, 34 falhas pela falta da tela; c1 (20:40 rc=0): 185 testes com a cura e os do retrato sem mudar
 - 20:44 DESPACHO CENTRAL-DE-ACAO verif_v1: primeira leitura -> opus verificador (dispensa do item (7) do PAINEL-GESTAO-DE-CAMPO-2412-1400), commit 63b2318ce, pergunta em p1/verif_v1/q.md
+- 20:49 pista 2: job orfao meu 1225190007_287f688c (pilula inteira_v1, abandonado 19:06, sem uso: a inteira_v3 deu verde 19:24) cancelado pelo verbo cancela; ele segurava o controle do r2 da CENTRAL-DE-ACAO
 
 - 23:56 colhido DIA-DA-BATIDA-JUIZ-UNICO verif_D3c/r.rc (23:54 rc=0): bloqueia 3, fila 4. (1) a mesma jornada admitida em dois vinculos na borda; (2) o mapa do dia e as marcas lidos em momentos diferentes; (3) o teste da heranca guarda resposta contraria a L-132. O (1) e deduzido do codigo: provo com teste nas pistas antes de aplicar o teto de 1 volta
 - 23:20 colhido DIA-DA-BATIDA-JUIZ-UNICO recorte_D3/r.rc (23:19 rc=0): controle 59 verdes, RED com 6 falhas na base, 4 de 4 mutantes mortos, hash 7af479ddf
@@ -19319,6 +19320,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**25/12 20:48:05 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:2d89b8ea04 (285 car., na trilha privada)
 
 **25/12 20:38:40 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:faac943874 (375 car., na trilha privada)
 
