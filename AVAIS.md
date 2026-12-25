@@ -1,4 +1,4 @@
-# AVAIS NA MESA — 16
+# AVAIS NA MESA — 17
 
 > Gerado por `bin/gerar_avais.py` a partir de `app/docs/PENDENTES_RONALD.json`.
 > **So itens ABERTOS.** Item respondido SOME daqui na proxima geracao -- a historia dele fica
@@ -22,10 +22,11 @@
 | 14 | `SMOKE-LIGAR-CONTA-DE-GESTAO` | **smoke** | 2026-12-24T21:48 | 27 contas de gestao, nenhuma ligada pela obra; suite inteira 21.764 testes, 0 vermelhos; 145 selos de host verdes. | `ligar conta de gestao OK   OU   FALHOU: <o que apareceu>` |
 | 15 | `SMOKE-PAINEL-GESTAO-DE-CAMPO` | **smoke** | 2026-12-25T03:38 | Suite inteira 21.838 testes, 0 vermelhos; 145 selos de host verdes; em producao, so leitura: tres abas, 31 gavetas de 8 dias e um PDF abriram. | `smoke do painel OK   OU   FALHOU: <o que apareceu>` |
 | 16 | `SMOKE-LINHA-QUE-MUDA-SOZINHA` | **smoke** | 2026-12-25T05:44 | Em producao, so leitura: 551 de 551 linhas iguais entre a tela e a atualizacao de 45 segundos; APP 499 (antes 29), iOS 40 (antes 1), 12 que nunca instalaram. Suite inteira 21.854 testes, 0 vermelhos; 145 selos de host ve | `smoke da linha OK   OU   FALHOU: <o que apareceu>` |
+| 17 | `SMOKE-PAGINA-AVISOS` | **smoke** | 2026-12-25T10:04 | Em producao, so leitura: numero do app, numero da PWA e perguntas da pagina iguais em 518 de 518 pessoas, 14009 perguntas. Suite inteira 21.871 testes, 0 vermelhos; 145 selos de host verdes. | `smoke dos Avisos OK   OU   FALHOU: <o que apareceu>` |
 
 ---
 
-Total no JSON: **293** · aberto **16** · respondido **118** · sem-motivo **159**.
+Total no JSON: **294** · aberto **17** · respondido **118** · sem-motivo **159**.
 
 > `sem-motivo` nao e "resolvido": e *"ninguem julgou este item"*. A ordem de 18:4x proibe
 > triar os 163 antigos, entao eles ficam ai, nomeados, em vez de serem chutados para um lado.
