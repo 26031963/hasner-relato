@@ -1,6 +1,6 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **24/12/2026 06:58** · publicado em **25/12/2026 02:30** (UTC-3)
+> Ultima resposta processada: **24/12/2026 06:58** · publicado em **25/12/2026 05:24** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
 
 ## 24/12 06:58 · sessao 8af9bc09728d · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
@@ -1785,7 +1785,7 @@ O diff confere com a **regra na origem** do aval. Preserva a limpeza no mesmo at
 
 **Fila 0.** A divergência de atribuição do laudo s6 está sanada no BACKLOG, que nomeia o Codex construtor. O toque em `.claude/` exige mão única e opus final com `APROVA-DIFF`. A execução da bateria de host, dos 20 MORDE e da suite inteira, o `APROVA-DIFF`, o PROXIMO vivo, o primeiro efeito da regra na origem e o teto efetivo por obra estão [nao verificado]. O x_7 registra saídas alegadas. `app/docs/BACKLOG.md:3022` `CLAUDE.md:344-358` `.claude/skills/raias-e-pouso/SKILL.md:67-72` `x_7_selos.txt:1-26`
 
-## 24/12 05:20 · sessao 0109701f5231 · V3-BATERIA-DE-CASOS-PELA-REGRA · verificador · origem=Code
+## 24/12 05:20 -- HISTORICO (mais de 24 h) · sessao 0109701f5231 · V3-BATERIA-DE-CASOS-PELA-REGRA · verificador · origem=Code
 
 RESUMO: verde | proximo: recibo da conferência e depois o mesmo construtor | onde: CLAUDE.md:239 [nao verificado]
 
