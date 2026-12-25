@@ -1,6 +1,6 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **24/12/2026 06:58** · publicado em **25/12/2026 02:12** (UTC-3)
+> Ultima resposta processada: **24/12/2026 06:58** · publicado em **25/12/2026 02:25** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
 
 ## 24/12 06:58 · sessao 8af9bc09728d · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
@@ -1824,7 +1824,7 @@ RESUMO: achado | classe igual: sim | decisao: encerrar | proximo: registrar o en
 
 **5. MENOS-E-MAIS.** A decisão permanece. O aviso simples cabe como saída do encerramento. A exigência de trilha continua sendo parte do aval. `CLAUDE.md:168,179–183,270–272`, `x_4_aval.txt:7`
 
-## 24/12 02:24 · sessao e8ce304ad99c · GESTAO-DE-CAMPO · verificador · origem=Code
+## 24/12 02:24 -- HISTORICO (mais de 24 h) · sessao e8ce304ad99c · GESTAO-DE-CAMPO · verificador · origem=Code
 
 RESUMO: bloqueia 1 | fila 1 | proximo: conferir e sanar a corrida nas pistas, suíte da junção, pouso e cinco cliques de Ronald | onde: app/colaboradores/services/estrutura.py:219
 
