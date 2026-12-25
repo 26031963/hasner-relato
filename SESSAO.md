@@ -6,10 +6,15 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 25/12/2026 20:09:50.** Transcript: `aa820a16-8938-4181-9bb2-106a5512d40c.jsonl` (0.9 MB). Acoes na janela: **19**.
+**Medido em 25/12/2026 20:11:55.** Transcript: `aa820a16-8938-4181-9bb2-106a5512d40c.jsonl` (1.2 MB). Acoes na janela: **24**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 20:11:35 | Bash |  | `cat logs/CENTRAL-DE-ACAO/lote/s_lote4.py; tail -12 logs/CENTRAL-DE-ACAO/lote/s_lote4.txt \| cut -c1-600; cat logs/CENTRAL-DE-ACAO/lote/s_sobra.py logs/CENTRAL-DE-ACAO/lote/s_sobra.txt logs/CENTRAL-DE-ACAO/lote/s_semdia.txt` |
+| 20:11:34 | Bash |  | `cd /home/ronald/wt-central-acao-p1/app && wc -l chamados/views.py chamados/urls.py chamados/services/painel.py chamados/services/verbos.py chamados/juizes.py chamados/catalogo/*.py chamados/services/tarefa_do_dia.py chamados/services/carga_pergunta_viva.py core/filtro.py && cat chamados/urls.py chamados/services/verbos.py` |
+| 20:11:33 | Bash |  | `for w in wt-he-uma-p1 wt-he-uma-p2 wt-gaveta-p1 wt-gaveta-p2; do h=$(git -C ~/$w rev-parse HEAD); v=$(ls -d /proc/[0-9]*/cwd 2>/dev/null \| xargs -r -n1 readlink 2>/dev/null \| grep -c "^/home/ronald/$w"); [ "$v" = 0 ] \|\| { echo "$w vivo"; continue; }; git update-ref refs/rescaldo/${w#wt-} $h && git worktree remove /home/ronald/$w && echo "$w removida, ref refs/rescaldo/${w#wt-}=$(git rev-parse  ...` |
+| 20:11:23 | Bash |  | `cat /home/ronald/wt-folha-gestao-p1/app/folha/tests/test_gestao_folha.py` |
+| 20:11:22 | Bash |  | `python3 - <<'E' import os,tempfile p='app/docs/RELATO.md'; s=open(p,encoding='utf-8').read(); L=s.split('\n') assert L[0].startswith('PAREI: ! CLEAR \| espera Ronald \| (20:01 25/12) PRONTO PARA CLEAR. ') L[0]='RESPONDIDA por Ronald (20:08 25/12, "segue" depois do /clear, retomada pelo HANDOFF-SESSAO.md): antes: clear pedido (20:01) '+L[0].split('PRONTO PARA CLEAR. ',1)[1] fd,t=tempfile.mkstemp(di ...` |
 | 20:09:11 | Bash |  | `sed -n 2655,2700p app/docs/RELATO.md \| cut -c1-900; crontab -l 2>/dev/null \| grep -v '^#' \| head -5; bin/trava_teste.sh --quem` |
 | 20:09:11 | Bash |  | `cd /home/ronald/wt-folha-gestao-p1 && git status --short \| head; git log -1 --oneline; wc -l app/folha/tests/test_gestao_folha.py; ls -d /home/ronald/wt-he-uma* /home/ronald/wt-gaveta* /home/ronald/wt-central* 2>/dev/null; df -h /home \| tail -1; ssh -o BatchMode=yes pista estado 2>&1 \| head -20` |
 | 20:09:09 | Bash |  | `cd /home/ronald/saas-hasner/logs/UI-PILULA-HE-CENTRAL-UMA-SO && cat rel.py; echo; echo ==monta; cat p2/monta.sh; echo ==rapido; cat p2/rapido.sh; echo ==lanca.molde; cat p2/lanca.molde; echo ==registro; cat registro.py \| head -60; echo; cat PROXIMO.md \| head -30` |
