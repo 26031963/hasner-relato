@@ -2567,6 +2567,7 @@ PUXA FURO-APURADO-FALSE-EM-VEZ-DE-NONE -> DIA-DA-BATIDA-JUIZ-UNICO causa E: divi
 - 14:13 superado PWA-TELA-PRINCIPAL-COMO-A-35 p1/volta_v3/r.rc (14:10 rc=70) -- 21.902 testes verdes na arvore da volta 1; rc 70 porque a copia ja estava sendo editada
 - 14:13 PWA-TELA-PRINCIPAL-COMO-A-35: volta 2 no commit cd55b8334 (mesma arvore do q3); r4 (fatia, RED, ruff), mr5 (38 mutantes, 4 novos), volta_v4 e host_v3 em paralelo
 - 14:17 colhido PWA-TELA-PRINCIPAL-COMO-A-35 p1/r4/r.rc (14:16 rc=0) -- 143 testes da fatia verdes; RED na main com 102 falhas e 10 erros; ruff limpo
+- 14:30 colhido PWA-TELA-PRINCIPAL-COMO-A-35 p1/volta_v4/r.rc (14:30 rc=0) -- suite inteira verde na arvore do commit cd55b8334 (volta 2): 21.902 testes, 0 vermelhos
 - 14:17 PWA-TELA-PRINCIPAL-COMO-A-35: em producao, so leitura, com o codigo da volta 2 (s_smoke_copia_v2.txt): 57 de 57 pessoas com o texto certo na tela de bater, 2 saem de "Bater saida" para "Volta do intervalo", icone igual ao total em 560 de 560
 - 06:06 DESPACHO APP-MENSAGENS-AVISOS: verificacao da obra inteira, volta 1 -> opus (verificador; dispensa do Codex ate 26/12 18:58)
 - 21:13 ferias, medida da lista nova nos dados reais (s_frases3.txt, producao, so leitura, 120 dias, 31 contas): 12.985 atos, 0 frases quebradas, 202 linhas fora e nenhuma de ferias contada como efeito; em cliques, ficam 20 lancamentos de ferias dos 85 (o resto e quase todo de antes de 14/11). Ultima atividade das 31 contas: 402 ms, eram 309
