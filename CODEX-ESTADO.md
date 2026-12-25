@@ -1,6 +1,6 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **24/12/2026 06:58** · publicado em **25/12/2026 02:25** (UTC-3)
+> Ultima resposta processada: **24/12/2026 06:58** · publicado em **25/12/2026 02:30** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
 
 ## 24/12 06:58 · sessao 8af9bc09728d · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
@@ -1797,7 +1797,7 @@ RESUMO: verde | proximo: recibo da conferência e depois o mesmo construtor | on
 
 4. **Sem divergência bloqueante.** A leitura de fila é pôr `B3` logo após o ID no pedido do topo, como já aceita o rearme. O corte preserva `A liberacao segue so pela mao dele`, e a skill diz que o rearme `marca o PAREI dela RESPONDIDA no mesmo ato`. Pelo escopo literal, `Daqui para frente escreve esse pedido` é instrução de conduta. O texto não pede mudança de código, hook, portão, skill ou CLAUDE.md (app/docs/CORTES.md:764, .claude/skills/paradas-e-avais/SKILL.md:27, app/docs/LEIS.md:62, CLAUDE.md:206, anexo:x_3_avais_citados.md:7).
 
-## 24/12 02:28 · sessao 215a54cb6c09 · GESTAO-DE-CAMPO · leitura · origem=Code
+## 24/12 02:28 -- HISTORICO (mais de 24 h) · sessao 215a54cb6c09 · GESTAO-DE-CAMPO · leitura · origem=Code
 
 RESUMO: achado | classe igual: sim | decisao: encerrar | proximo: registrar o encerramento no RELATO e no BACKLOG com aviso simples | onde: app/colaboradores/services/estrutura.py:292
 
