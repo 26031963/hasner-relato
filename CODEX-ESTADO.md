@@ -1,6 +1,6 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **24/12/2026 06:58** · publicado em **25/12/2026 05:24** (UTC-3)
+> Ultima resposta processada: **24/12/2026 06:58** · publicado em **25/12/2026 05:31** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
 
 ## 24/12 06:58 · sessao 8af9bc09728d · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
@@ -1692,7 +1692,7 @@ RESUMO: verde | fila 0 | proximo: registrar a nova decisão do LAÇO no RELATO |
 
 A pétrea exige opus final com `APROVA-DIFF` antes do merge. O recibo, a suite inteira e a bateria de selos ficam [nao verificado]. O primeiro efeito da regra na origem e o teto de duas cópias por obra viva também ficam [nao verificado]. O total de 521 cópias não traz a distribuição por obra. `CLAUDE.md:175-178,344-355` `.claude/skills/raias-e-pouso/SKILL.md:67-75` `x_4_medida_por_competencia.txt:27` `app/docs/BACKLOG.md:3022`
 
-## 24/12 05:31 · sessao 92c11916a816 · V3-BATERIA-DE-CASOS-PELA-REGRA · construtor · origem=Code
+## 24/12 05:31 -- HISTORICO (mais de 24 h) · sessao 92c11916a816 · V3-BATERIA-DE-CASOS-PELA-REGRA · construtor · origem=Code
 
 RESUMO: achado | proximo: medir os gêmeos, confirmar os REDs sem pino e rodar os mutantes na sessão | onde: app/ponto/tests/test_v3_intra_dia_misto.py:67
 
@@ -1710,7 +1710,7 @@ A conferência estática passou nos quatro arquivos da tabela. São 14 testes, c
 
 Col879 ficou fora porque o dado fornecido não permite derivar os 747 min, e o dia do par pertence à DIA-DA-BATIDA-JUIZ-UNICO. `app/docs/CORTES.md:869`, `:907`. Col507 ficou fora porque o brief atribui ao DP a decisão sobre a falta e a justificativa no mesmo dia. A resolução desse caso está [nao verificado].
 
-## 24/12 05:30 · sessao 7586a17b3396 · LIMPEZA-3-ORIGEM-1212-2010 · leitura · origem=Code
+## 24/12 05:30 -- HISTORICO (mais de 24 h) · sessao 7586a17b3396 · LIMPEZA-3-ORIGEM-1212-2010 · leitura · origem=Code
 
 RESUMO: verde | proximo: registrar a medida do LAÇO e seguir os portões da s7 | onde: CLAUDE.md:219 [nao verificado]
 
@@ -1747,7 +1747,7 @@ Neste caso, a lista ao DP é vazia. O aviso é operacional, no RELATO existente,
 
 **O contrato fornecido não fixa apetite em fatias ou voltas.** Nesse sentido, teto gasto fica **[nao verificado]**. O limite escrito de **duas cópias por obra viva** é um critério do PRONTO. O total de 521 cópias não informa a distribuição por obra, então o cumprimento atual desse limite também fica **[nao verificado]**. `CLAUDE.md:277-289` `anexo:x_5_aval.txt:1` `app/docs/BACKLOG.md:3022` `anexo:x_4_medida_por_competencia.txt:27`
 
-## 24/12 05:26 · sessao 0d41c559378c · LIMPEZA-3-ORIGEM-1212-2010 · verificador · origem=Code
+## 24/12 05:26 -- HISTORICO (mais de 24 h) · sessao 0d41c559378c · LIMPEZA-3-ORIGEM-1212-2010 · verificador · origem=Code
 
 RESUMO: bloqueia 1 | fila 0 | proximo: comprovar a medida do LAÇO por competência | onde: CLAUDE.md:250
 
