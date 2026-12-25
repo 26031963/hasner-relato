@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 25/12/2026 05:31:14.** Transcript: `9276658e-cd14-4935-b268-5468a670e41a.jsonl` (18.4 MB). Acoes na janela: **502**.
+**Medido em 25/12/2026 05:36:17.** Transcript: `9276658e-cd14-4935-b268-5468a670e41a.jsonl` (18.5 MB). Acoes na janela: **504**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 05:32:35 | Bash | Espera única: acorda no primeiro resultado sem colher | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
+| 05:32:33 | Bash |  | `cd /home/ronald/saas-hasner; echo "== espera"; grep -v 'Permission denied' /tmp/claude-1001/-home-ronald-saas-hasner/af21eb55-7084-4f5a-bb42-4c260fe26c41/tasks/byawqcpg5.output \| head -4 echo "== juiz"; python3 bin/rc_sem_colher.py; echo "juiz=$?"; echo "inteira: $(cat logs/PAINEL-SITUACIONAL-UM-MONTADOR/p2/inteira_v3/r.rc 2>/dev/null)"; date` |
 | 05:27:30 | Bash | Espera única: acorda no primeiro resultado sem colher | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 05:27:28 | Bash |  | `cd /home/ronald/saas-hasner; echo "== espera"; grep -v 'Permission denied' /tmp/claude-1001/-home-ronald-saas-hasner/af21eb55-7084-4f5a-bb42-4c260fe26c41/tasks/bj1811db3.output \| head -4 echo "== juiz"; python3 bin/rc_sem_colher.py; echo "juiz=$?"; echo "inteira: $(cat logs/PAINEL-SITUACIONAL-UM-MONTADOR/p2/inteira_v3/r.rc 2>/dev/null)"; date` |
 | 05:22:45 | Bash |  | `cd /home/ronald/saas-hasner; python3 - <<'E' B='/home/ronald/saas-hasner/logs/PAINEL-SITUACIONAL-UM-MONTADOR/p2/'; ANT='7bd7d9b2fd09707acd7abe41d7737260f8817242'; C='3c9d319af09562c7d1897a29fbd2b43dbc6c285d' P=B+'pouso_v1/lanca.sh'; p=open(P,encoding='utf-8').read().split('\n') def acha(t): i=[k for k,x in enumerate(p) if t in x]; assert len(i)==1,(t,i); return i[0] p[acha('CX=7bd7')]=f'CX={C}; TX ...` |

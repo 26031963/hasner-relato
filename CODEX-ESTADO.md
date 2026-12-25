@@ -1,6 +1,6 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **24/12/2026 06:58** · publicado em **25/12/2026 05:31** (UTC-3)
+> Ultima resposta processada: **24/12/2026 06:58** · publicado em **25/12/2026 05:36** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
 
 ## 24/12 06:58 · sessao 8af9bc09728d · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
@@ -1680,7 +1680,7 @@ Uma falha qualquer no corpo pode ser absorvida por `expectedFailure`. Um erro na
 
 O recorte fornecido registra **246 testes**, com **18 falhas esperadas**. A execução dos selos e o resultado da suíte inteira estão [nao verificado]. `x_6_recorte.txt:2` [nao verificado]
 
-## 24/12 05:32 · sessao 1ec0cc9ec3b1 · LIMPEZA-3-ORIGEM-1212-2010 · verificador · origem=Code
+## 24/12 05:32 -- HISTORICO (mais de 24 h) · sessao 1ec0cc9ec3b1 · LIMPEZA-3-ORIGEM-1212-2010 · verificador · origem=Code
 
 RESUMO: verde | fila 0 | proximo: registrar a nova decisão do LAÇO no RELATO | onde: CLAUDE.md:219 [nao verificado]
 
