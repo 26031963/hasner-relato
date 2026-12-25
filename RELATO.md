@@ -2624,6 +2624,7 @@ PUXA FURO-APURADO-FALSE-EM-VEZ-DE-NONE -> DIA-DA-BATIDA-JUIZ-UNICO causa E: divi
 - 18:26 colhido GESTAO-DE-CAMPO-POSTO-GAVETA p2/ctl2/r.rc (18:24 rc=0) -- 67 testes verdes na copia
 - 18:26 GESTAO-DE-CAMPO-POSTO-GAVETA volta 2 commitada na copia wt-gaveta-p2: 1b53ae880, arvore 24b4c4d7b, um commit sobre a main 5681cee19. Largados: r1 (RED, controle, ruff), mr1 (70 mutantes), host_v1 (selos), volta_v1 (a inteira, so depois de r1 verde)
 - 18:31 colhido UI-PILULA-HE-CENTRAL-UMA-SO p1/ctl1/r.rc (18:30 rc=0) -- 94 testes verdes na copia wt-he-uma-p1; r1 (RED, controle, ruff) largado 18:30
+- 18:32 colhido GESTAO-DE-CAMPO-POSTO-GAVETA p2/r1/r.rc (18:31 rc=0) -- controle 345 testes verdes, RED na main com 32 falhas e 18 erros, ruff limpo; verificador da volta 2 chamado
 
 - 23:56 colhido DIA-DA-BATIDA-JUIZ-UNICO verif_D3c/r.rc (23:54 rc=0): bloqueia 3, fila 4. (1) a mesma jornada admitida em dois vinculos na borda; (2) o mapa do dia e as marcas lidos em momentos diferentes; (3) o teste da heranca guarda resposta contraria a L-132. O (1) e deduzido do codigo: provo com teste nas pistas antes de aplicar o teto de 1 volta
 - 23:20 colhido DIA-DA-BATIDA-JUIZ-UNICO recorte_D3/r.rc (23:19 rc=0): controle 59 verdes, RED com 6 falhas na base, 4 de 4 mutantes mortos, hash 7af479ddf
