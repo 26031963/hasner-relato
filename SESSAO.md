@@ -6,7 +6,7 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 25/12/2026 11:18:32.** Transcript: `9276658e-cd14-4935-b268-5468a670e41a.jsonl` (22.3 MB). Acoes na janela: **487**.
+**Medido em 25/12/2026 11:24:04.** Transcript: `9276658e-cd14-4935-b268-5468a670e41a.jsonl` (22.3 MB). Acoes na janela: **486**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
@@ -496,4 +496,3 @@ porque comando do Code ja carregou nome real numa sonda._
 | 01:49:53 | Bash |  | `cd /home/ronald/wt-gcp-p2; wc -l app/core/atos_de_gestao.py app/core/tests/test_painel_campo.py; cat app/core/atos_de_gestao.py` |
 | 01:49:53 | Bash |  | `cd /home/ronald/wt-gcp-p2; git status --porcelain \| head; git log --oneline -3; echo "== laudo"; cat /home/ronald/saas-hasner/logs/GESTAO-DE-CAMPO-PAINEL/final/laudo_p2.md \| head -120; echo "== partial"; cat app/templates/core/partials/_painel_campo_dia.html; echo "== views"; cat app/core/views_painel_campo.py` |
 | 01:49:51 | Bash |  | `cd /home/ronald/saas-hasner; date; echo "== avais anteriores: frase do verificador"; grep -rhoE "Um agente opus verificador confere.{0,400}" logs/avais/*/x_1_aval.txt logs/AVAIS-* 2>/dev/null \| sort \| uniq -c \| sort -rn \| head -5; echo "== pasta avais"; ls logs/avais \| tail -5; ls logs/avais/PAINEL-FERIAS-E-APP-NA-FRENTE-2412-2050; echo "== PROMPTS cauda"; tail -4 app/docs/PROMPTS.md \| cut - ...` |
-| 23:20:36 | Bash |  | `date '+%H:%M'; grep -v 'Permission denied' /tmp/claude-1001/-home-ronald-saas-hasner/af21eb55-7084-4f5a-bb42-4c260fe26c41/tasks/bwhkksv4d.output; python3 bin/rc_sem_colher.py; echo "juiz=$?"; pgrep -af 'lanca.sh\|codex exec' \| cut -c1-110` |
