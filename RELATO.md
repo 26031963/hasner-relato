@@ -2573,6 +2573,8 @@ PUXA FURO-APURADO-FALSE-EM-VEZ-DE-NONE -> DIA-DA-BATIDA-JUIZ-UNICO causa E: divi
 - 14:38 colhido PWA-TELA-PRINCIPAL-COMO-A-35 p1/q4/r.rc (14:38 rc=0) -- 53 testes dos dois arquivos mexidos, das telas e das cascas, verdes no commit 5b8964ab3
 - 14:54 colhido PWA-TELA-PRINCIPAL-COMO-A-35 p1/mr6/r.rc (14:50 rc=0) -- os 5 mutantes de core/views.py e triagem_batida.py morrem na arvore final
 - 14:55 colhido PWA-TELA-PRINCIPAL-COMO-A-35 p1/volta_v5/r.rc (14:55 rc=0) -- suite inteira verde no commit 5b8964ab3: 21.902 testes, 0 vermelhos
+- 15:01 colhido PWA-TELA-PRINCIPAL-COMO-A-35 p1/mr5/r.rc (15:00 rc=0) -- 38 de 38 mutantes mortos (4 novos da volta 2)
+- 15:01 DESPACHO PWA-TELA-PRINCIPAL-COMO-A-35: verificacao da obra, volta 2 de 2 (q_verif_v2.md) -> opus verificador novo; host_v4 ainda roda
 - 14:17 PWA-TELA-PRINCIPAL-COMO-A-35: em producao, so leitura, com o codigo da volta 2 (s_smoke_copia_v2.txt): 57 de 57 pessoas com o texto certo na tela de bater, 2 saem de "Bater saida" para "Volta do intervalo", icone igual ao total em 560 de 560
 - 06:06 DESPACHO APP-MENSAGENS-AVISOS: verificacao da obra inteira, volta 1 -> opus (verificador; dispensa do Codex ate 26/12 18:58)
 - 21:13 ferias, medida da lista nova nos dados reais (s_frases3.txt, producao, so leitura, 120 dias, 31 contas): 12.985 atos, 0 frases quebradas, 202 linhas fora e nenhuma de ferias contada como efeito; em cliques, ficam 20 lancamentos de ferias dos 85 (o resto e quase todo de antes de 14/11). Ultima atividade das 31 contas: 402 ms, eram 309
