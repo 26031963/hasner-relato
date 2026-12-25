@@ -1,6 +1,6 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **24/12/2026 06:58** · publicado em **25/12/2026 05:46** (UTC-3)
+> Ultima resposta processada: **24/12/2026 06:58** · publicado em **25/12/2026 06:13** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
 
 ## 24/12 06:58 · sessao 8af9bc09728d · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
@@ -991,7 +991,7 @@ if __name__ == "__main__":
     raise SystemExit(0 if ok else 1)
 ```
 
-## 24/12 06:13 · sessao 1d7aaa314720 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
+## 24/12 06:13 -- HISTORICO (mais de 24 h) · sessao 1d7aaa314720 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
 
 RESUMO: verde | proximo: colher as fichas em leitura | onde: app/escala/models.py:1793
 
