@@ -1,4 +1,4 @@
-AVISO: CLEAR devido desde 18:28
+AVISO: CLEAR devido desde 19:00
 RESPONDIDA por Ronald (18:14 25/12, "segue" depois do /clear, retomada pelo HANDOFF-SESSAO.md): antes: clear pedido (18:12). Marco: GESTAO-DE-CAMPO-POSTO-GAVETA no commit 0d5d2652c da copia, nada no ar; verificador da volta 1, 58 mutantes, volta do meio e selos de host em curso
 RESPONDIDA por clear_auto (18:11 25/12, retomada pelo HANDOFF-SESSAO.md; o /clear veio colado no RETOMA-VAGA e nao rodou, o contexto segue): antes: clear pedido (18:08). Marco: GESTAO-DE-CAMPO-POSTO-GAVETA escrita, commit 0d5d2652c na copia; nada no ar
 PAREI: ! APP-MENSAGENS-AVISOS pergunta pendente sem cartao em Chamados | RESPONDIDA por Ronald (03:00 25/12, aval AVISOS-ENTRA-JUSTIFICAR-SAI-V2-2512-0245: nenhuma das saidas A a D; a pergunta se responde na pagina Avisos, e Chamados fica como esta) | (02:27 25/12) a conferencia do aval AVISOS-ENTRA-JUSTIFICAR-SAI-2512-0210 achou uma divergencia, e a medida pelas funcoes reais confirma: das 13.936 perguntas que o numero conta (396 pessoas), 4.774 (238 pessoas) nao tem cartao na tela de Chamados. 4.547 porque o chamado delas nasceu antes de 21/12; 170 porque o chamado esta arquivado; 57 porque e chamado interno do admin. O Pronto do aval exige um cartao para cada uma. Saidas: A (recomendada) pergunta pendente sempre tem cartao; B so a pagina web mostra; C o Pronto isenta essas; D espera a ORFAS-VOLTOU. Junto: 272 dos 430 chamados com mensagem nao lida tambem nao aparecem na tela (194 pessoas), entao o numero de Chamados nao zera; e o teste test_dashboard_badge.py precisa mudar e nao esta na lista. Nada da fatia comeca; as outras obras seguem. Medidas: logs/APP-MENSAGENS-AVISOS/s_sem_cartao.txt e s_cartoes_a_mais.txt
@@ -2636,6 +2636,17 @@ PUXA FURO-APURADO-FALSE-EM-VEZ-DE-NONE -> DIA-DA-BATIDA-JUIZ-UNICO causa E: divi
 - 18:50 superado UI-PILULA-HE-CENTRAL-UMA-SO p1/foto1/r.rc (18:49 rc=9) -- parei: a arvore mudou
 - 18:50 superado UI-PILULA-HE-CENTRAL-UMA-SO p1/mr1/r.rc (18:49 rc=9) -- parei: a arvore mudou
 - 18:50 superado UI-PILULA-HE-CENTRAL-UMA-SO p1/inteira_v1/r.rc (18:50 rc=9) -- cancelei na fila da pista: a arvore mudou
+- 18:57 colhido UI-PILULA-HE-CENTRAL-UMA-SO p2/ctl1/r.rc (18:57 rc=1) -- 1 de 48: o teste media a gaveta pela animacao, que nao corre no navegador sem janela; passa a olhar a ordem de abrir e a tabela caber na gaveta
+- 18:58 UI-PILULA-HE-CENTRAL-UMA-SO volta unica commitada na juncao com a gaveta: 287f688c4, arvore eda6ace39, sobre 1b53ae880. Producao, so leitura, com esse codigo: 1686 na pilula e na soma das linhas (p2/s_copia.txt). Largados: r1, foto1, mr1 (34 mutantes), host_v1 na vez da bateria, inteira_v1 depois da inteira da gaveta, e o verificador
+- 19:00 colhido GESTAO-DE-CAMPO-POSTO-GAVETA p2/inteira_v1/r.rc (18:59 rc=0) -- suite inteira 21.952 testes, 0 falhas, na arvore que sobe; leitura final chamada em outro opus; o pouso espera selos verdes e os 70 mutantes mortos
+- 19:00 superado GESTAO-DE-CAMPO-POSTO-GAVETA p2/volta_v1/r.rc (18:42 rc=9) -- parei a volta em serie; a suite rodou direto em inteira_v1
+- 19:03 colhido UI-PILULA-HE-CENTRAL-UMA-SO verificador da volta unica: ACHADO, bloqueia 0, fila 4 (p2/verif_v2/r.md); F1, F2 e F5 curados, F3 curado sem teste que morda, F4 tres de quatro
+- 19:03 UI-PILULA-HE-CENTRAL-UMA-SO, triagem da segunda leitura: nenhum bloqueio, e a volta unica ja foi gasta; ao saldo: N1 o teste nao morde o nome cortado, N2 em celular o cabecalho da tabela pode cobrir a barra da gaveta e titulos de coluna saem cortados (nao visto em tela), N3 a frase do rodape sem teste. N4 e ordem de pouso: a juncao so sobe depois da gaveta; se a leitura final dela reprovar, a pilula ganha copia nova sobre a main, com suite e selos de novo, e isso nao e volta
+- 19:03 colhido UI-PILULA-HE-CENTRAL-UMA-SO p2/ctl1/r.rc (18:57 rc=1) -- superado pelo controle do r1, 321 testes verdes na arvore da volta
+- 19:04 colhido UI-PILULA-HE-CENTRAL-UMA-SO p2/r1/r.rc (19:03 rc=0) -- RED vermelho na juncao sem a obra, controle 321 verdes, ruff limpo
+- 19:06 RETOMA-VAGA e COLHE-AUTO (repetidos): juiz sem nada parado; zero construtor Codex e o LIMITE ate 26/12 18:58; nenhuma obra da ORDEM VIVA anda sem ele; vagas da pista3 e da bateria com a gaveta e a pilula
+- 19:06 superado UI-PILULA-HE-CENTRAL-UMA-SO p2/inteira_v1/r.rc (19:05 rc=9) -- parei: a rota mandou para a pista 2, que tem dois jobs presos desde 18:31 e nao anda
+- 19:06 superado UI-PILULA-HE-CENTRAL-UMA-SO p2/inteira_v2/r.rc (19:06 rc=9) -- parei pelo mesmo motivo; a inteira_v3 so pede com vaga na pista3
 
 - 23:56 colhido DIA-DA-BATIDA-JUIZ-UNICO verif_D3c/r.rc (23:54 rc=0): bloqueia 3, fila 4. (1) a mesma jornada admitida em dois vinculos na borda; (2) o mapa do dia e as marcas lidos em momentos diferentes; (3) o teste da heranca guarda resposta contraria a L-132. O (1) e deduzido do codigo: provo com teste nas pistas antes de aplicar o teto de 1 volta
 - 23:20 colhido DIA-DA-BATIDA-JUIZ-UNICO recorte_D3/r.rc (23:19 rc=0): controle 59 verdes, RED com 6 falhas na base, 4 de 4 mutantes mortos, hash 7af479ddf
@@ -19264,6 +19275,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**25/12 19:05:18 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:922d357aa1 (678 car., na trilha privada)
 
 **25/12 18:56:04 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:a06e8b3f4f (447 car., na trilha privada)
 
