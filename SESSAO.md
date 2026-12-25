@@ -6,7 +6,7 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 25/12/2026 16:06:56.** Transcript: `9276658e-cd14-4935-b268-5468a670e41a.jsonl` (28.3 MB). Acoes na janela: **420**.
+**Medido em 25/12/2026 16:12:26.** Transcript: `9276658e-cd14-4935-b268-5468a670e41a.jsonl` (28.3 MB). Acoes na janela: **418**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
@@ -428,5 +428,3 @@ porque comando do Code ja carregou nome real numa sonda._
 | 04:17:15 | Bash |  | `cd /home/ronald/saas-hasner; echo "== arvore de processos"; pstree -aps 2533392 2>/dev/null \| cut -c1-200 \| tail -25; echo "== o que o diff toca"; git -C /home/ronald/wt-pum-p1 diff --name-only 85f208a8a HEAD; echo "== parte de host"; grep -n 'somente-host\\|SELO-SO-QUANDO\\|bateria' bin/volta_intermediaria.sh \| head -20 \| cut -c1-220; echo "== logs recentes da volta"; ls -t logs/PAINEL-SITUAC ...` |
 | 04:17:10 | Bash |  | `cd /home/ronald/saas-hasner; D=logs/PAINEL-SITUACIONAL-UM-MONTADOR/p2/volta_v1; echo "== processos da volta"; ps -eo pid,ppid,etime,stat,args \| grep -E 'UM-MONTADOR\|volta_intermediaria\|suite.sh\|pista (espera\|pede)\|manage.py test' \| grep -v grep \| cut -c1-210 echo "== volta.out"; tail -5 $D/volta.out \| cut -c1-300; echo "== pista"; timeout 20 ssh pista estado 2>&1 \| tail -14 \| cut -c1-22 ...` |
 | 04:17:04 | Bash |  | `cd /home/ronald/saas-hasner; echo "== espera"; grep -v 'Permission denied' /tmp/claude-1001/-home-ronald-saas-hasner/af21eb55-7084-4f5a-bb42-4c260fe26c41/tasks/bju1ck05d.output \| head -4 echo "== juiz"; python3 bin/rc_sem_colher.py; echo "juiz=$?"; echo "== volta"; D=logs/PAINEL-SITUACIONAL-UM-MONTADOR/p2/volta_v1; cat $D/r.rc 2>/dev/null \|\| echo "sem rc"; grep -aE '^(FAIL\|ERROR): ' $D/volta.l ...` |
-| 04:11:55 | Bash | Espera única: acorda no primeiro resultado sem colher | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
-| 04:11:53 | Bash |  | `cd /home/ronald/saas-hasner; echo "== espera"; grep -v 'Permission denied' /tmp/claude-1001/-home-ronald-saas-hasner/af21eb55-7084-4f5a-bb42-4c260fe26c41/tasks/bldiag0q5.output \| head -4 echo "== juiz"; python3 bin/rc_sem_colher.py; echo "juiz=$?"; echo "== volta"; D=logs/PAINEL-SITUACIONAL-UM-MONTADOR/p2/volta_v1; cat $D/r.rc 2>/dev/null \|\| { echo "sem rc"; ls -la --time-sync=x $D 2>/dev/null; ...` |
