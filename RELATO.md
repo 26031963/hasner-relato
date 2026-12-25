@@ -2497,6 +2497,8 @@ PUXA FURO-APURADO-FALSE-EM-VEZ-DE-NONE -> DIA-DA-BATIDA-JUIZ-UNICO causa E: divi
 - 04:20 superado PAINEL-SITUACIONAL-UM-MONTADOR p2/inteira_v1/r.rc (04:18 rc=2) -- nao rodou: esperava a volta_v1 verde
 - 04:20 PAINEL-SITUACIONAL-UM-MONTADOR: commit emendado 7bd7d9b2f; volta_v2, r2, mr2 e inteira_v2 (atras da volta) largadas
 - 04:23 colhido PAINEL-SITUACIONAL-UM-MONTADOR p2/r2/r.rc (04:23 rc=0) -- 385 testes verdes e ruff limpo com os imports no topo; RED no item (1); mutantes (mr2) correndo
+- 04:30 colhido PAINEL-SITUACIONAL-UM-MONTADOR p2/mr2/r.rc (04:28 rc=0) -- 29 de 29 mutantes mortos na arvore do commit 7bd7d9b2f; falta a volta_v2
+- 04:30 APP-MENSAGENS-AVISOS: o checador do import tardio, rodado antes na copia, acusa 1 (chamados/views.py pede prepara_formulario_da_pergunta dentro da funcao); cura igual, import ao topo, antes do verificador
 - 21:13 ferias, medida da lista nova nos dados reais (s_frases3.txt, producao, so leitura, 120 dias, 31 contas): 12.985 atos, 0 frases quebradas, 202 linhas fora e nenhuma de ferias contada como efeito; em cliques, ficam 20 lancamentos de ferias dos 85 (o resto e quase todo de antes de 14/11). Ultima atividade das 31 contas: 402 ms, eram 309
 - 20:35 o /clear nao rodou as 19:01, as 20:05 e as 20:35 pela mesma causa: o texto do RETOMA-VAGA fica na caixa de digitacao sem ser enviado, e o clear_auto digita /clear em cima dele (clear_auto.py:22), saindo tudo como uma mensagem; a proxima tentativa dele so depois das 21:05 (trava de 1800 s, clear_auto.py:15). Nada mudado, a ferramenta e do Ronald
 - 20:36 clear nao dado, seguiu: espera unica religada; vivo so a volta do meio da APP-RECEBE-A-TELA (p1/volta_v1/r.rc); o painel segue no PAREI, sem resposta
