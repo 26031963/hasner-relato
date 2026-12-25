@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 25/12/2026 02:41:12.** Transcript: `9276658e-cd14-4935-b268-5468a670e41a.jsonl` (10.7 MB). Acoes na janela: **278**.
+**Medido em 25/12/2026 02:46:13.** Transcript: `9276658e-cd14-4935-b268-5468a670e41a.jsonl` (10.8 MB). Acoes na janela: **280**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 02:42:54 | Bash | Espera única: acorda no primeiro resultado sem colher | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
+| 02:42:52 | Bash |  | `cd /home/ronald/saas-hasner; grep -v 'Permission denied' /tmp/claude-1001/-home-ronald-saas-hasner/af21eb55-7084-4f5a-bb42-4c260fe26c41/tasks/bk7kdrd5t.output \| head -5; F=logs/GESTAO-DE-CAMPO-PAINEL/p2; P=logs/PAINEL-SITUACIONAL-UM-MONTADOR/p1; for e in $F/volta_v8 $P/r3 $P/mr3 $P/r4 $P/mr4; do echo "$e: $(cat $e/r.rc 2>/dev/null)"; done; cat $P/r4/*.v 2>/dev/null; for l in $P/r4/controle_*.log; ...` |
 | 02:40:00 | Bash |  | `cd /home/ronald/saas-hasner; python3 - <<'E' R='app/docs/RELATO.md'; t=open(R,encoding='utf-8').read().split('\n'); assert t[0].startswith('AVISO: CLEAR devido desde ') t[0]='AVISO: CLEAR devido desde 02:39'; open(R,'w',encoding='utf-8').write('\n'.join(t)) E head -2 app/docs/RELATO.md \| cut -c1-160; grep -n "ORDEM-VIVA-TOPO" app/docs/BACKLOG.md \| head -3 \| cut -c1-300; N=$(grep -n "ORDEM-VIVA- ...` |
 | 02:39:45 | Bash |  | `cd /home/ronald/wt-pum-p1; git add -- app/docs/ARQUITETURA.mmd app/docs/MAPA.md && git commit -q --amend --no-edit; echo "rc=$?"; cd /home/ronald/saas-hasner; P=$PWD/logs/PAINEL-SITUACIONAL-UM-MONTADOR/p1; bash $P/monta.sh r4; S=$(sed -nE 's/^S=([0-9a-f]{40}).*/\1/p' $P/r4/shas.txt); S1=$(sed -nE 's/^S=([0-9a-f]{40}).*/\1/p' $P/r3/shas.txt) python3 $P/mutantes.py $P/mr4; sed -e "s#mr3#mr4#g; s#F/r ...` |
 | 02:38:45 | Bash |  | `cd /home/ronald/saas-hasner; . bin/recursos.sh; W=/home/ronald/wt-pum-p1; grep -rn "gerar_diagrama" logs/GESTAO-DE-CAMPO-PAINEL/*.sh logs/GESTAO-DE-CAMPO-PAINEL/p*/*.sh logs/APP-RECEBE-A-TELA -r 2>/dev/null \| head -4 \| cut -c1-300; echo "montagem: $(bin/arvore_do_push.sh --montagem $W)"; docker run --rm $TESTE_DOCKER -v $W/app:/app $(bin/arvore_do_push.sh --montagem $W) saas-hasner-core:latest p ...` |
