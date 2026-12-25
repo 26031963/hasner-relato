@@ -89,7 +89,7 @@ core/tests/test_selo_diagrama_do_codigo.py regenera os dois e compara.
 | chamado | 24/0 | 0 | 0 | 0 | 0 | 3 | 13 |
 | feriado/prazo | 6/2 | 11 | 8 | 2 | 1 | 4 | 1 |
 | fechamento | 10/0 | 0 | 0 | 0 | 0 | 5 | 1 |
-| tela | 12/1 | 108 + sitio novo: nao sei (sem varredor) | 66 | 5 | 37 + sitio novo: nao sei (sem varredor) | 0 | 2 |
+| tela | 12/1 | 107 + sitio novo: nao sei (sem varredor) | 66 | 4 | 37 + sitio novo: nao sei (sem varredor) | 0 | 2 |
 | portas | 1/0 | 123 + sitio novo: nao sei (sem varredor) | 0 | 0 | 123 + sitio novo: nao sei (sem varredor) | 0 | 25 |
 | batida | 5/2 | 0 + sitio novo: nao sei (sem varredor) | 0 | 0 | 0 + sitio novo: nao sei (sem varredor) | 0 | 2 |
 | escala | 3/0 | 0 + sitio novo: nao sei (sem varredor) | 0 | 0 | 0 + sitio novo: nao sei (sem varredor) | 0 | 1 |
@@ -215,12 +215,12 @@ core/tests/test_selo_diagrama_do_codigo.py regenera os dois e compara.
   - a competencia esta fechada para a celula deste colaborador (TXT vigente ou holerite publicado)? -> `folha/export.py::competencia_fechada_para_celula` · registro 0
   - a competencia ja foi paga (TXT vigente ou marca externa ativa)? -> `folha/services/competencia_paga.py::competencia_ja_paga` · registro 0
 
-### tela -- fora_de_autoridade('tela') = 108
-- pendentes: sem chamar 66 · chama e deriva 5 · nao sei 37 + sitio novo: nao sei (sem varredor) · [nao e python (template/js): 36] · [pergunta sem juiz declarado (nao ha quem chamar): 1]
+### tela -- fora_de_autoridade('tela') = 107
+- pendentes: sem chamar 66 · chama e deriva 4 · nao sei 37 + sitio novo: nao sei (sem varredor) · [nao e python (template/js): 36] · [pergunta sem juiz declarado (nao ha quem chamar): 1]
 - padroes proibidos: 0 -- sem varredor de sitio novo: nao sei
 - selos: core/tests/test_badge_navbar_consome_particao.py, core/tests/test_contract_juiz_tela.py
 - perguntas:
-  - quem esta em turno (turno aberto vivo) agora? -> `ponto/turnos.py::turno_aberto_de` · registro 8 (sem chamar 0, chama e deriva 1, nao sei 7)
+  - quem esta em turno (turno aberto vivo) agora? -> `ponto/turnos.py::turno_aberto_de` · registro 7 (sem chamar 0, chama e deriva 0, nao sei 7)
   - quais sao os turnos do colaborador (pares de batida)? -> `ponto/turnos.py::turnos_do_colab` · registro 9 (sem chamar 7, chama e deriva 0, nao sei 2)
   - o dia acusa (falta, furo, ok) -- o que a celula julgou? -> `escala/servico_jornada.py::classificar_falta` · registro 32 (sem chamar 23, chama e deriva 0, nao sei 9)
   - quantos minutos o dia realizou? -> `ponto/turnos.py::realizado_do_dia` · registro 6 (sem chamar 5, chama e deriva 0, nao sei 1)

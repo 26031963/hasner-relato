@@ -1,6 +1,6 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **24/12/2026 06:58** · publicado em **25/12/2026 05:36** (UTC-3)
+> Ultima resposta processada: **24/12/2026 06:58** · publicado em **25/12/2026 05:46** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
 
 ## 24/12 06:58 · sessao 8af9bc09728d · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
@@ -1618,7 +1618,7 @@ def ficha(caso, carga, feriados, tipos):
 
 [truncado em 20000 de 33411 caracteres]
 
-## 24/12 05:44 · sessao 08b03482640c · V3-BATERIA-DE-CASOS-PELA-REGRA · verificador · origem=Code
+## 24/12 05:44 -- HISTORICO (mais de 24 h) · sessao 08b03482640c · V3-BATERIA-DE-CASOS-PELA-REGRA · verificador · origem=Code
 
 RESUMO: achado | bloqueia 0 | fila 1 | proximo: acrescentar a contraprova do col428 sem aprovação na fila | onde: app/ponto/tests/test_v3_justificativa_ate_previsto.py:114
 
@@ -1630,7 +1630,7 @@ RESUMO: achado | bloqueia 0 | fila 1 | proximo: acrescentar a contraprova do col
 
 Comparação direta com os commits `5df75c50c` e `d82a1d0a9`, reexecução dos mutantes, suíte inteira e recálculo do mês real completo do col789: [nao verificado].
 
-## 24/12 05:41 · sessao bcd94eeddfb5 · V3-BATERIA-DE-CASOS-PELA-REGRA · verificador · origem=Code
+## 24/12 05:41 -- HISTORICO (mais de 24 h) · sessao bcd94eeddfb5 · V3-BATERIA-DE-CASOS-PELA-REGRA · verificador · origem=Code
 
 RESUMO: bloqueia 1 | fila 2 | proximo: alinhar S2 à fronteira de produção ou retirar o caso do lote | onde: app/ponto/tests/test_v3_intra_dia_misto.py:58
 
