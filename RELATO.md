@@ -2557,6 +2557,8 @@ PUXA FURO-APURADO-FALSE-EM-VEZ-DE-NONE -> DIA-DA-BATIDA-JUIZ-UNICO causa E: divi
 - 13:53 PWA-TELA-PRINCIPAL-COMO-A-35: q2 (os dois modulos), mr4 (m09 e m42), volta_v3 e host_v2 em paralelo
 - 13:54 colhido PWA-TELA-PRINCIPAL-COMO-A-35 p1/q2/r.rc (13:54 rc=0) -- os dois modulos de teste apertados, verdes no commit que pousa
 - 13:55 colhido PWA-TELA-PRINCIPAL-COMO-A-35 p1/mr4/r.rc (13:55 rc=0) -- m09 e m42 agora morrem nos testes apertados
+- 14:01 DESPACHO PWA-TELA-PRINCIPAL-COMO-A-35: verificacao da obra, volta 1 de 2 (q_verif_v1.md) -> opus verificador; Codex dispensado ate 26/12 18:58 pelo aval PAINEL-GESTAO-DE-CAMPO-2412-1400
+- 14:01 colhido PWA-TELA-PRINCIPAL-COMO-A-35 p1/mr3/r.rc (14:01 rc=1) -- 49 de 51 mutantes mortos; os 2 vivos (m09, m42) morrem no mr4 com os testes apertados: 51 de 51
 - 06:06 DESPACHO APP-MENSAGENS-AVISOS: verificacao da obra inteira, volta 1 -> opus (verificador; dispensa do Codex ate 26/12 18:58)
 - 21:13 ferias, medida da lista nova nos dados reais (s_frases3.txt, producao, so leitura, 120 dias, 31 contas): 12.985 atos, 0 frases quebradas, 202 linhas fora e nenhuma de ferias contada como efeito; em cliques, ficam 20 lancamentos de ferias dos 85 (o resto e quase todo de antes de 14/11). Ultima atividade das 31 contas: 402 ms, eram 309
 - 20:35 o /clear nao rodou as 19:01, as 20:05 e as 20:35 pela mesma causa: o texto do RETOMA-VAGA fica na caixa de digitacao sem ser enviado, e o clear_auto digita /clear em cima dele (clear_auto.py:22), saindo tudo como uma mensagem; a proxima tentativa dele so depois das 21:05 (trava de 1800 s, clear_auto.py:15). Nada mudado, a ferramenta e do Ronald
