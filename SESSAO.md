@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 25/12/2026 07:06:12.** Transcript: `9276658e-cd14-4935-b268-5468a670e41a.jsonl` (21.4 MB). Acoes na janela: **600**.
+**Medido em 25/12/2026 07:11:26.** Transcript: `9276658e-cd14-4935-b268-5468a670e41a.jsonl` (21.4 MB). Acoes na janela: **602**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 07:06:28 | Bash | Espera única: acorda no primeiro resultado sem colher | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
+| 07:06:26 | Bash |  | `cd /home/ronald/saas-hasner; cat > logs/APP-MENSAGENS-AVISOS/docs_do_marco.py <<'E' """Documentos do marco da APP-MENSAGENS-AVISOS. Uso: docs_do_marco.py <sha do merge, 9> <HH:MM do pouso>. So depois do pouso rc=0 e do s_smoke.txt.""" import json, re, subprocess, sys M, HP = sys.argv[1], sys.argv[2]; H = subprocess.check_output(['date', '+%H:%M'], text=True).strip(); OB = 'APP-MENSAGENS-AVISOS' de ...` |
 | 07:05:58 | Bash |  | `cd /home/ronald/saas-hasner; I=AVISOS-ENTRA-JUSTIFICAR-SAI-V2-2512-0245; grep -n "$I" app/docs/LEIS.md app/docs/PROMPTS.md \| cut -c1-220; python3 - <<'E' import json c=json.load(open('app/docs/CORTES.json',encoding='utf-8')); L=c if isinstance(c,list) else c.get('cortes',c) print([ (x['id'],x['estado']) for x in L if 'AVISOS-ENTRA' in x['id']]) p=json.load(open('app/docs/PENDENTES_RONALD.json',en ...` |
 | 07:05:03 | Bash |  | `cd /home/ronald/saas-hasner; A=logs/APP-MENSAGENS-AVISOS; W=/home/ronald/wt-ama-p1; python3 - <<'E' p='logs/APP-MENSAGENS-AVISOS/s_smoke.py'; s=open(p,encoding='utf-8').read() a="'questionarios_pendentes': numero, 'alertas_ativos': []})"; assert s.count(a)==1 s=s.replace(a,"'questionarios_pendentes': numero, 'alertas_ativos': [], 'request': pedido(c.usuario)})") a=" print('rota', reverse('chamados ...` |
 | 07:04:54 | Bash |  | `cd /home/ronald/saas-hasner; A=logs/APP-MENSAGENS-AVISOS; W=/home/ronald/wt-ama-p1; mkdir -p $W/app/logs $W/app/media $W/app/staticfiles; SONDA_ARVORE=$W/app timeout 900 bash bin/sonda_leitura.sh $A/s_smoke.py > $A/s_smoke_copia.txt 2>&1; echo rc=$?; tail -5 $A/s_smoke_copia.txt \| cut -c1-700; rmdir $W/app/staticfiles $W/app/logs $W/app/media; ls -d $W/app/staticfiles $W/app/logs $W/app/media 2>& ...` |
