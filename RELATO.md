@@ -2620,6 +2620,10 @@ PUXA FURO-APURADO-FALSE-EM-VEZ-DE-NONE -> DIA-DA-BATIDA-JUIZ-UNICO causa E: divi
 - 18:25 colhido UI-PILULA-HE-CENTRAL-UMA-SO conferencia do aval: VERDE, 0 divergencias, 20 observacoes (logs/avais/HE-NA-CENTRAL-UMA-PILULA-2512-1830/r.md)
 - 18:25 ENTRADA-DE-OBRA UI-PILULA-HE-CENTRAL-UMA-SO: (1) JA FAZ? nao: a Central desenha uma pilula por empresa e competencia (painel_gestao.html:115) e nao ha tela so com essa lista; (2) 581 colabs, 0 min (aval); em producao 1686 dias em seis linhas, 26 contas veem a pilula (s_custo.txt); (3) CABE EM SAIDA QUE EXISTE? sim: a mesma funcao e a gaveta da casa, sem conta nova; (4) JUIZ EM OBRA? nao: so le pendentes_na_central; nenhuma obra viva em painel_gestao.html, chamados/views.py ou gestao_he.py; (5) teto: 1 volta depois da primeira leitura. Abre. Copia wt-he-uma-p1 da main 5681cee19
 - 18:25 UI-PILULA-HE-CENTRAL-UMA-SO, decisoes tecnicas (PARADA 5): (a) lista vazia de atalhos decide primeiro e mostra Gestao de HE, como hoje: vale para todas entregues, nenhuma empresa ativa e corrente entregue com a anterior zerada; (b) com atalhos, sem retrato nenhum mostra travessao, senao o numero; a dica diz empresa e competencia que faltam; (c) a gaveta diz o total da propria leitura e que empresa sem dia a decidir nao aparece; (d) contador que falha na gaveta sobe como erro, e a gaveta da casa mostra; (e) rota nova so com url as, porque o molde vai ao ar antes do recarregamento; (f) Abrir na mesma aba, com o endereco que a funcao devolve
+- 18:26 superado GESTAO-DE-CAMPO-POSTO-GAVETA p1/host_v1/r.rc (18:26 rc=9) -- parei os selos da volta 1: rodavam sobre codigo ja trocado e seguravam a trava da volta 2
+- 18:26 colhido GESTAO-DE-CAMPO-POSTO-GAVETA p2/ctl2/r.rc (18:24 rc=0) -- 67 testes verdes na copia
+- 18:26 GESTAO-DE-CAMPO-POSTO-GAVETA volta 2 commitada na copia wt-gaveta-p2: 1b53ae880, arvore 24b4c4d7b, um commit sobre a main 5681cee19. Largados: r1 (RED, controle, ruff), mr1 (70 mutantes), host_v1 (selos), volta_v1 (a inteira, so depois de r1 verde)
+- 18:31 colhido UI-PILULA-HE-CENTRAL-UMA-SO p1/ctl1/r.rc (18:30 rc=0) -- 94 testes verdes na copia wt-he-uma-p1; r1 (RED, controle, ruff) largado 18:30
 
 - 23:56 colhido DIA-DA-BATIDA-JUIZ-UNICO verif_D3c/r.rc (23:54 rc=0): bloqueia 3, fila 4. (1) a mesma jornada admitida em dois vinculos na borda; (2) o mapa do dia e as marcas lidos em momentos diferentes; (3) o teste da heranca guarda resposta contraria a L-132. O (1) e deduzido do codigo: provo com teste nas pistas antes de aplicar o teto de 1 volta
 - 23:20 colhido DIA-DA-BATIDA-JUIZ-UNICO recorte_D3/r.rc (23:19 rc=0): controle 59 verdes, RED com 6 falhas na base, 4 de 4 mutantes mortos, hash 7af479ddf
@@ -19248,6 +19252,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**25/12 18:29:14 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:96df14dba5 (3282 car., na trilha privada)
 
 **25/12 18:22:34 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:541cbe8947 (3419 car., na trilha privada)
 
