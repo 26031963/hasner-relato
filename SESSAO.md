@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 25/12/2026 04:06:10.** Transcript: `9276658e-cd14-4935-b268-5468a670e41a.jsonl` (17.2 MB). Acoes na janela: **430**.
+**Medido em 25/12/2026 04:11:26.** Transcript: `9276658e-cd14-4935-b268-5468a670e41a.jsonl` (17.2 MB). Acoes na janela: **432**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 04:06:49 | Bash | Espera única: acorda no primeiro resultado sem colher | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
+| 04:06:47 | Bash |  | `cd /home/ronald/saas-hasner; echo "== espera"; grep -v 'Permission denied' /tmp/claude-1001/-home-ronald-saas-hasner/af21eb55-7084-4f5a-bb42-4c260fe26c41/tasks/bzdqmm0y9.output \| head -4 echo "== juiz"; python3 bin/rc_sem_colher.py; echo "juiz=$?"; echo "== volta"; D=logs/PAINEL-SITUACIONAL-UM-MONTADOR/p2/volta_v1; cat $D/r.rc 2>/dev/null \|\| echo "sem rc"; date` |
 | 04:01:42 | Bash | Espera única: acorda no primeiro resultado sem colher | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 04:01:40 | Bash |  | `cd /home/ronald/saas-hasner; echo "== espera"; grep -v 'Permission denied' /tmp/claude-1001/-home-ronald-saas-hasner/af21eb55-7084-4f5a-bb42-4c260fe26c41/tasks/bfsc2h2df.output \| head -4 echo "== juiz"; python3 bin/rc_sem_colher.py; echo "juiz=$?"; echo "== volta"; D=logs/PAINEL-SITUACIONAL-UM-MONTADOR/p2/volta_v1; cat $D/r.rc 2>/dev/null \|\| { echo "sem rc"; tail -c 300 $D/volta.out; }; date` |
 | 03:56:41 | Bash |  | `cd /home/ronald/saas-hasner; echo "== espera antiga"; grep -v 'Permission denied' /tmp/claude-1001/-home-ronald-saas-hasner/af21eb55-7084-4f5a-bb42-4c260fe26c41/tasks/bow4ilkrm.output \| head -4 echo "== juiz"; python3 bin/rc_sem_colher.py; echo "juiz=$?"; echo "== volta"; ls logs/PAINEL-SITUACIONAL-UM-MONTADOR/p2/volta_v1 \| tr '\n' ' '; date` |
