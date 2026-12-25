@@ -2428,6 +2428,11 @@ PUXA FURO-APURADO-FALSE-EM-VEZ-DE-NONE -> DIA-DA-BATIDA-JUIZ-UNICO causa E: divi
 - 21:01 ferias (parte 2, volta extra) escritas na wt-gcp-p2, sem commit: RED, controle e 64 mutantes na pista (p2/r9 e p2/mr4)
 - 21:06 RETOMA-VAGA e clear_auto (repetidos): zero construtor Codex e o esperado, a cota dele volta 26/12 18:58 (logs/codex/DIA-DA-BATIDA-JUIZ-UNICO_20261224_072542_55922.jsonl); so andam sem Codex as obras com dispensa escrita dele: APP-RECEBE-A-TELA e GESTAO-DE-CAMPO-PAINEL. As demais da ORDEM VIVA esperam vaga de Codex
 - 21:07 ferias, controle r9 VERMELHO por erro da sessao (66 erros, um so motivo): a consulta nova juntava numero inteiro com chave estrangeira sem dizer o tipo (FieldError em atos_de_gestao.py::_com_agendamento). Curado na copia com output_field; relargados p2/r10 (RED, controle, ruff) e p2/mr5 (64 mutantes). r9 e mr4 estao superados e saem com rc != 0
+- 21:13 colhido APP-RECEBE-A-TELA p1/inteira_v1/r.rc (21:12 rc=0) -- suite inteira VERDE na arvore que pousa (92ada25db, 76530346): 21.784 testes, 0 vermelhos. DESPACHO APP-RECEBE-A-TELA: leitura final -> outro opus (p1/final_v1/q.md, laudo em final/laudo_p1.md); a bateria de selos segue na VM (p1/host_v1) e o lancador do pouso espera por ela
+- 21:13 superado GESTAO-DE-CAMPO-PAINEL p2/r9/r.rc (21:13 rc=1) -- o controle com o FieldError, trocado pelo p2/r10; o p2/mr4 cai com ele
+- 21:13 superado GESTAO-DE-CAMPO-PAINEL p2/mr4/r.rc (21:13 rc=2) -- mutantes do r9, que nao rodaram; valem os do p2/mr5
+- 21:14 colhido GESTAO-DE-CAMPO-PAINEL p2/r10/r.rc (21:13 rc=0) -- ferias: RED com 12 falhas pelo motivo certo sobre o 0d7452e27, controle e ruff verdes. Commit da volta extra na wt-gcp-p2: 89f051afa, arvore 24432b8d8. volta_v6 largada: espera os 64 mutantes (p2/mr5) e a bateria do app sair da VM
+- 21:13 ferias, medida da lista nova nos dados reais (s_frases3.txt, producao, so leitura, 120 dias, 31 contas): 12.985 atos, 0 frases quebradas, 202 linhas fora e nenhuma de ferias contada como efeito; em cliques, ficam 20 lancamentos de ferias dos 85 (o resto e quase todo de antes de 14/11). Ultima atividade das 31 contas: 402 ms, eram 309
 - 20:35 o /clear nao rodou as 19:01, as 20:05 e as 20:35 pela mesma causa: o texto do RETOMA-VAGA fica na caixa de digitacao sem ser enviado, e o clear_auto digita /clear em cima dele (clear_auto.py:22), saindo tudo como uma mensagem; a proxima tentativa dele so depois das 21:05 (trava de 1800 s, clear_auto.py:15). Nada mudado, a ferramenta e do Ronald
 - 20:36 clear nao dado, seguiu: espera unica religada; vivo so a volta do meio da APP-RECEBE-A-TELA (p1/volta_v1/r.rc); o painel segue no PAREI, sem resposta
 
@@ -19058,6 +19063,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**24/12 21:12:51 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:b6a09a0c00 (1806 car., na trilha privada)
 
 **24/12 20:56:47 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:45b76b932a (9330 car., na trilha privada)
 
