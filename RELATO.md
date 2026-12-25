@@ -2419,6 +2419,10 @@ PUXA FURO-APURADO-FALSE-EM-VEZ-DE-NONE -> DIA-DA-BATIDA-JUIZ-UNICO causa E: divi
 - 20:50 DESPACHO APP-RECEBE-A-TELA: a verificacao da volta 1 -> opus verificador (p1/verif_v1/q.md), pelo item (2) do ADIANTA-NAS-ESPERAS-2412-1740: o painel so espera a conferencia do aval
 - 20:53 conferencia do PAINEL-FERIAS-E-APP-NA-FRENTE-2412-2050 verde, 0 divergencias, 14 observacoes (logs/avais/PAINEL-FERIAS-E-APP-NA-FRENTE-2412-2050/r.md). A que manda na escrita: o desenho antigo das ferias contava a linha nao provada como efeito do sistema, e o aval manda ela sumir; corrigido no PROXIMO.md
 - 20:53 DESPACHO GESTAO-DE-CAMPO-PAINEL: a leitura final da parte 1 -> outro opus (p1/final_v1/q.md) | b sonda das linhas de ferias sem a chave, RED e cura -> a sessao, na copia wt-gcp-p2
+- 20:58 colhido APP-RECEBE-A-TELA p1/verif_v1 (20:55, laudo em r.md): bloqueia 0, fila 5; volta 1 de 2. Triagem, conferida no codigo: F1 procede (o mutante m06 trocou as duas pontas por padrao_hora_inicio e morreu pelo erro de montagem; "horario de hoje, nao o padrao" esta certo em painel_do_app.py:36 e sem teste) -> BACKLOG, sem gastar a ultima volta por um teste; F2 (o voltar da pagina Gestao cai em Chamados) e F3 (Responder DP abre a aba Justificativas) -> clique do Ronald com a 35; F4 (o icone Escala le a hora do modelo e a pagina le a celula, de antes da obra) e F5 (textos que dizem que o app nao baixa PDF) -> BACKLOG
+- 20:58 DECISAO TECNICA (PARADA 5, contestavel): a copia da APP-RECEBE-A-TELA foi refeita ja sobre o 0ce237c47, a arvore que a main tera fora de app/docs quando a parte 1 pousar: 92ada25db, sem conflito, diff identico ao que o verificador leu. A suite inteira largou 20:57 na pista3 (p1/inteira_v1); a bateria de selos larga sozinha depois do pouso da parte 1 (p1/host_v1). O lancador do pouso recusa se a main nao for essa arvore
+- 20:58 medida das ferias (s_ferias2.txt, producao, so leitura, 120 dias): 751 linhas, 549 se provam do agendamento original; as 202 que somem sao quase todas de antes de 14/11, quando a linha ainda nao guardava o agendamento (110 com a ausencia ja apagada, 59 com ela viva e sem ligacao, 33 nascidas depois). O lancamento mais lento levou 7,2 s e a remarcacao mais proxima veio 1.234 s depois: limite de 30 s
+- 20:59 leitura final da GESTAO-DE-CAMPO-PAINEL parte 1 APROVADA (outro opus, final/laudo_p1.md, arvore ef0831ebe, recibo APROVA-DIFF 72b2fef3), 0 bloqueios. Registros dela -> BACKLOG no marco: N1, se o merge for revertido com linhas ja gravadas, retirar a tabela por migration; N2, a migration espera transacao aberta em usuario ou colaborador, pousar em hora calma. Pouso largado agora, pelo item (1) do PAINEL-FERIAS-E-APP-NA-FRENTE-2412-2050 (p1/pouso_v1/r.rc)
 - 20:35 o /clear nao rodou as 19:01, as 20:05 e as 20:35 pela mesma causa: o texto do RETOMA-VAGA fica na caixa de digitacao sem ser enviado, e o clear_auto digita /clear em cima dele (clear_auto.py:22), saindo tudo como uma mensagem; a proxima tentativa dele so depois das 21:05 (trava de 1800 s, clear_auto.py:15). Nada mudado, a ferramenta e do Ronald
 - 20:36 clear nao dado, seguiu: espera unica religada; vivo so a volta do meio da APP-RECEBE-A-TELA (p1/volta_v1/r.rc); o painel segue no PAREI, sem resposta
 
@@ -19049,6 +19053,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**24/12 20:56:47 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:45b76b932a (9330 car., na trilha privada)
 
 **24/12 20:50:18 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:3371c66abc (276 car., na trilha privada)
 
