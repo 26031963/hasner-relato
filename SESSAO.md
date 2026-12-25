@@ -6,10 +6,11 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 25/12/2026 08:36:35.** Transcript: `9276658e-cd14-4935-b268-5468a670e41a.jsonl` (21.8 MB). Acoes na janela: **623**.
+**Medido em 25/12/2026 08:42:03.** Transcript: `9276658e-cd14-4935-b268-5468a670e41a.jsonl` (21.8 MB). Acoes na janela: **624**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 08:37:41 | Bash | Espera única: acorda no primeiro resultado sem colher | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 08:32:38 | Bash |  | `cd /home/ronald/saas-hasner; pgrep -af 'AVISOS/p1/(host_v1\|pouso_v1)' \| cut -c1-110; git log --oneline -1; uptime \| sed 's/.*load/load/'; date` |
 | 08:32:37 | Bash | Espera única: acorda no primeiro resultado sem colher | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 08:27:33 | Bash | Espera única: acorda no primeiro resultado sem colher | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
