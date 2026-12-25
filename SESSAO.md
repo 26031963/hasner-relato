@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 25/12/2026 05:52:03.** Transcript: `9276658e-cd14-4935-b268-5468a670e41a.jsonl` (19.0 MB). Acoes na janela: **527**.
+**Medido em 25/12/2026 05:57:34.** Transcript: `9276658e-cd14-4935-b268-5468a670e41a.jsonl` (19.0 MB). Acoes na janela: **529**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 05:54:32 | Bash | Espera única: acorda no primeiro resultado sem colher | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
+| 05:54:30 | Bash |  | `cd /home/ronald/saas-hasner; echo "== espera"; grep -v 'Permission denied' /tmp/claude-1001/-home-ronald-saas-hasner/af21eb55-7084-4f5a-bb42-4c260fe26c41/tasks/bfgqk2gkz.output \| head -3 echo "== juiz"; python3 bin/rc_sem_colher.py; echo "juiz=$?" python3 /tmp/claude-1001/s/515440564023/scratchpad/colhe.py APP-MENSAGENS-AVISOS/p1/r5 \| grep -v '^ ERROR\\|^ FAIL.*test_avisos'; echo "volta: $(cat l ...` |
 | 05:49:13 | Bash | Espera única: acorda no primeiro resultado sem colher | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 05:49:11 | Bash |  | `cd /home/ronald/saas-hasner; O=/home/ronald/saas-hasner/logs/APP-MENSAGENS-AVISOS/p1; S=ae4e12d4c8d4d1794533c326e02e47ea519adb56; sed -e "s#\$F/mr3#\$F/mr5#g; s#d12084fde3e822fb5572c4de905c30e6280b37c7#$S#g; s#\$F/r3/r.rc#\$F/r5/r.rc#; s#rc=2 r3 nao#rc=2 r5 nao#" $O/mr3/lanca.sh > $O/mr5/lanca.sh; grep -c 'mr3\\|/r3/' $O/mr5/lanca.sh; bash -n $O/mr5/lanca.sh && { setsid nohup bash $O/mr5/lanca.sh  ...` |
 | 05:49:00 | Bash |  | `cd /home/ronald/saas-hasner; O=/home/ronald/saas-hasner/logs/APP-MENSAGENS-AVISOS/p1; C=f7b0780ea973377082cd75e7065748861ea2b79d; B=$(git rev-parse 363902ef4); git update-ref refs/rescaldo/ama-p1-v3 $C sed -i 's/B=$(git rev-parse d55412910)/B=$(git rev-parse 363902ef4)/' $O/monta.sh; grep -c 'rev-parse 363902ef4' $O/monta.sh; bash $O/monta.sh r5; S=$(sed -nE 's/^S=([0-9a-f]{40}).*/\1/p' $O/r5/shas ...` |
