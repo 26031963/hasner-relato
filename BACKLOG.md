@@ -2984,7 +2984,7 @@
 | CURA-DE-FASE-REVERSAO-POR-MINUTO | ESMERIL (achado do construtor CURA-DE-FASE): nome da reversao de _curar tem precisao de minuto e abre em 'w' antes do NO_OP (censo_fase_12x36.py:397) -- duas corridas no mesmo minuto sobrescrevem a 1a reversao | registrada | 17/11 20:4x |
 | DISJUNTOR-CENSO-SO-BRIEF-VIVO | INSTRUMENTO, aval CLEAR-BRIEF-ARQUIVA-2611 (26/11 10:0x), REGISTRAR sem construir: o DISJUNTOR CENSO (bin/disjuntor.py::censo_do_brief e o varredor de logs/<OBRA>/brief*.md) le todo brief da pasta e recusa por brief superado -- passa a ler so o brief VIVO; CONTRATO de 5 linhas antes | REGISTRADA 10:0x; caso: brief_v1.md do CLEAR recusou a volta 2 (arquivado em logs/CLEAR-NAO-PARA-A-NOITE/v1/) | -- | 26/11 |
 | FERIADO-12X36-PASSADA-POR-DIA | ESMERIL (opus final FERIADO-SEM-LIMITE c6, bloqueante 4): test_o280_bateria_da_lei.py:6207 e :6236 (FN2/FD6) @expectedFailure -- o 12x36 tira o suprimido par a par, contra C1 (2)(6) 'passada por dia'; motor = zona inviolavel, cura so com aval proprio; prazo: pergunta no topo ate 05/12 | ABERTA 28/11 15:4x (c7 cita esta linha no expectedFailure) | -- | 28/11 |
-| FECHAMENTO-ONDE-RESOLVER | UI, aval REGISTRA-UI-GESTAO-FOLHA-0612-1525 fatia (1), SO REGISTRAR (congelada ate a cobranca): tela de fechamento com "onde resolver" por linha (link ao dia do espelho ou ao fio do chamado, so quando ha acao, L4), pilulas que filtram, bloco de atalhos padrao, filtro universal (L6), ritmo de bloqueados por dia so se o retrato diario ja e guardado; "onde resolver" candidato a entrar antes da cobranca | REGISTRADA 15:25, congelada | -- | 06/12 |
+| FECHAMENTO-ONDE-RESOLVER | UI, aval REGISTRA-UI-GESTAO-FOLHA-0612-1525 fatia (1), SO REGISTRAR (congelada ate a cobranca): tela de fechamento com "onde resolver" por linha (link ao dia do espelho ou ao fio do chamado, so quando ha acao, L4), pilulas que filtram, bloco de atalhos padrao, filtro universal (L6), ritmo de bloqueados por dia so se o retrato diario ja e guardado; "onde resolver" candidato a entrar antes da cobranca | DESCONGELADA 25/12 19:26 pelo corte FOLHA-GESTAO-LEITURA-2512-1920: fecha com a FOLHA-GESTAO; o link por linha fica na gaveta do colaborador e o ritmo por dia nao se faz | -- | 06/12 |
 | UI-RESCISAO-V2 | UI, aval REGISTRA-UI-GESTAO-FOLHA-0612-1525 fatia (2), SO REGISTRAR (congelada ate a cobranca): historico das rescisoes com estado pelo fato mais adiantado (L3), prazo de pagamento (CLT art. 477 par. 6, confirmar com o DP), guarda de demissao antes da admissao (col510); depois da UI-RESCISAO | REGISTRADA 15:25, congelada | -- | 06/12 |
 | LISTA-DE-GESTAO-TEM-PDF | REGRA de UI, aval REGISTRA-UI-GESTAO-FOLHA-0612-1525 fatia (3), SO REGISTRAR (congelada ate a cobranca): toda lista de gestao tem PDF da visao filtrada, mesma fonte da tela (L1), mesmo filtro (L6), botao PDF padrao (L9), sem regra propria (L-038); modelo = relatorio de atestados com imagem, pedido do DP | REGISTRADA 15:25, congelada | -- | 06/12 |
 | VIGIA-OCIOSA-LE-SO-A-1A-LINHA | INSTRUMENTO, aval TRES-DECISOES-0712-0800 item 3, LINHA DE FILA sem obra agora: bin/rc_sem_colher.py::_pareis_do_topo (:551-556) cala OBRA OCIOSA so pela faixa + janela[:1] do topo; PAREI legitimo na 2a linha util nao cala (ORACULO 07/12 07:36) | registrada | 07/12 08:0x |
@@ -3039,19 +3039,24 @@
 | CHAMADOS-NAO-LIDO-FORA-DA-TELA | **Mensagem nao lida em chamado que a tela Chamados nao mostra**: em 25/12 eram 272 dos 430 chamados com mensagem nao lida, 194 pessoas (logs/APP-MENSAGENS-AVISOS/s_sem_cartao.txt); e a condicao para o icone Chamados voltar a ter numero | REGISTRADA 25/12, sem construir (o aval manda so registrar); entra pelas perguntas da ENTRADA-DE-OBRA | corte AVISOS-ENTRA-JUSTIFICAR-SAI-V2-2512-0245 | &mdash; | 25/12 |
 | PWA-TELA-PRINCIPAL-COMO-A-35 | **A tela principal da PWA faz como a do app 35**: o botao diz "Volta do intervalo" quando for a volta, a tela mostra a ultima batida e a tela de bater pergunta antes da batida repetida, sem nunca bloquear; e a pagina Avisos abre de 20 em 20 (F8 da APP-MENSAGENS-AVISOS-SALDO) | FECHADA 25/12 15:23: NO AR em 9fca33527; suite inteira 21.902, 145 selos, verificador em 2 voltas e leitura final; em producao o texto do botao certo em 57 de 57 pessoas da PWA; a medida de 24 h sai em 26/12; falta o clique do Ronald (SMOKE-PWA-COMO-A-35) | corte PWA-COMO-A-35-2512-1255 | &mdash; | 25/12 |
 | PWA-TELA-PRINCIPAL-COMO-A-35-SALDO | **Saldo da PWA-TELA-PRINCIPAL-COMO-A-35, no ar em 9fca33527**: (1a fatia, G1) "Volta do intervalo" encosta na borda do circulo da tela principal, 125 px contra uns 112 (dashboard_colaborador_v2.html:38, s_geometria.txt); (M24) medida de 24 h depois do pouso contra as 24 h de antes (s_medida.py); (S1) o selo da L-030 aceita leitura escondida em aspas e (S2) confirm em onclick ou por colchete, sem produtor na tela (test_l030_forma_js.py); (T1) /ponto/bater/ (triagem/apto.html), aberta pela notificacao, segue sem o texto novo e sem a pergunta, fora do aval; (C1) Sim e Nao da caixa da casa sao alvos pequenos, o smoke do Ronald decide; (N1) em navegador sem a propriedade inset a caixa ficaria fora da vista e o botao preso: 0 casos nas 51 pessoas de 18 a 25/12, cura de uma linha junto do G1 (bater_ponto_v2.html:361) | ABERTA 25/12; entra pelas perguntas da ENTRADA-DE-OBRA | logs/PWA-TELA-PRINCIPAL-COMO-A-35/p1/verif_v1/r.md, verif_v2/r.md e final/laudo_v1.md | &mdash; | 25/12 |
-| GESTAO-DE-CAMPO-POSTO-GAVETA | **Clicar no posto da Gestao de campo abre a gaveta dele, a mesma da pagina de Postos**: Equipe, Adicionar colaborador (varias pessoas num clique, todas ou nenhuma), Semana e Dados do posto; a tabela ganha Empresa, Equipe e Em turno agora, e a busca acha o posto pelo nome do colaborador | ABERTA 25/12 17:39; aval em conferencia no opus verificador; mao unica, teto 2 voltas; dispensa do Codex ate 26/12 18:58 | corte GESTAO-POSTO-ABRE-A-GAVETA-2512-1750 | &mdash; | 25/12 |
+| GESTAO-DE-CAMPO-POSTO-GAVETA | **Clicar no posto da Gestao de campo abre a gaveta dele, a mesma da pagina de Postos**: Equipe, Adicionar colaborador (varias pessoas num clique, todas ou nenhuma), Semana e Dados do posto; a tabela ganha Empresa, Equipe e Em turno agora, e a busca acha o posto pelo nome do colaborador | FECHADA 25/12 19:27: NO AR em 602c5ed3e; suite inteira 21.952, 145 selos, verificador em 2 volta(s) e leitura final; em producao 216 postos e 553 pessoas, equipe igual ao cadastro em todos; falta o clique do Ronald (SMOKE-GAVETA-DO-POSTO) | corte GESTAO-POSTO-ABRE-A-GAVETA-2512-1750 | &mdash; | 25/12 |
+| GESTAO-DE-CAMPO-POSTO-GAVETA-SALDO | **Saldo da GESTAO-DE-CAMPO-POSTO-GAVETA, no ar em 602c5ed3e**: (1) posto inativo aceita gente, como nas outras portas (0 casos em producao); (2) quem fecha a gaveta antes da resposta nao ve a recusa, que fica so no log; (3) duas releituras da tabela muito proximas podem chegar trocadas, e o numero velho fica ate o F5; (4) buscar so "da" ou "de" responde Ninguem encontrado sem ter buscado; (5) o texto da Semana nao explica o dia de escala indeterminada (1 pessoa, posto 527); (6) quem troca de escala no meio da semana aparece nos dois postos (grade_do_posto); (7) a busca da tabela nao ignora acento; (8) GPS com duas regras de exibicao; (9) sem teste de clique: fechar durante a gravacao e o Abrir da equipe | ABERTA 25/12; entra pelas perguntas da ENTRADA-DE-OBRA | logs/GESTAO-DE-CAMPO-POSTO-GAVETA/p*/verif_v*/r.md e final/laudo_v1.md | &mdash; | 25/12 |
 | GESTAO-DE-CAMPO-POSTO-GAVETA-DEPOIS | **O que a gaveta do posto ainda nao faz, so registrado**: por so um dia ou por periodo, mudar a escala junto, desfazer, casos do posto, historico do posto e as mesmas telas no celular | REGISTRADA 25/12; nao se constroi: depende do desenho e de resposta do Ronald (corte GESTAO-POSTO-ABRE-A-GAVETA-2512-1750) | aval novo do Ronald | &mdash; | 25/12 |
 | UI-PILULA-HE-CENTRAL-UMA-SO | **A Central mostra uma pilula de HE so, com o total; o clique abre a gaveta com uma linha por empresa e competencia e o Abrir de cada uma**: nao cresce com empresa nem com competencia nova; sem retrato e travessao, nunca zero; a conta de HE nao muda | ABERTA 25/12 18:18; aval em conferencia no opus verificador; mao unica, 1 volta depois da primeira leitura; dispensa do Codex ate 26/12 18:58; anda nas esperas da GESTAO-DE-CAMPO-POSTO-GAVETA | corte HE-NA-CENTRAL-UMA-PILULA-2512-1830 | &mdash; | 25/12 |
+| CENTRAL-DE-ACAO | **A tela Resolver, etapa 1 de 3, em sombra e so leitura**: /chamados/resolver/ diz o que resolver por dia e por motivo, com a fila da Central mais a HE sem decisao, a lista por pessoa e a gaveta com previsto, batido, resposta e de quem e a vez; a Central nao muda | ABERTA 25/12 19:26; aval em conferencia no opus verificador; entra depois da gaveta do posto e da pilula de HE; 2 voltas depois da primeira leitura; dispensa do Codex ate 26/12 18:58 | corte CENTRAL-DE-ACAO-LEITURA-2512-1915 | &mdash; | 25/12 |
+| CENTRAL-DE-ACAO-DEPOIS | **O que a tela Resolver ainda nao faz, so registrado**: etapa 2, os botoes, pelas portas de hoje do fio, da HE e das ausencias; os casos Decidir sem acao dita pelo juiz do dia (315 em 25/12); os que a Central chama de Decidir e o juiz do dia diz que esperam o colaborador (156); etapa 3, a troca no menu e a saida do Raio-X | REGISTRADA 25/12 19:26, sem construir | corte CENTRAL-DE-ACAO-LEITURA-2512-1915 | &mdash; | 25/12 |
+| FOLHA-GESTAO | **A tela Folha nova, etapa 1 de 3, em sombra**: /folha/gestao/ junta num lugar quem falta resolver, por motivo e responsavel, a lista, o TXT, a rescisao e o historico, lendo so o retrato gravado; o Fechamento nao muda | ABERTA 25/12 19:26; aval em conferencia no opus verificador; entra depois da CENTRAL-DE-ACAO, adianta nas esperas dela em copia propria; mao unica, 1 volta depois da primeira leitura; dispensa do Codex ate 26/12 18:58 | corte FOLHA-GESTAO-LEITURA-2512-1920 | &mdash; | 25/12 |
+| FOLHA-GESTAO-DEPOIS | **O que a tela Folha ainda nao faz, so registrado**: etapa 2, a rescisao inteira na gaveta, os pendentes com prazo e o tipo de aviso (com a UI-RESCISAO-V2), fechar e reabrir o mes, gerar o TXT na gaveta e a conferencia contra o mes anterior; etapa 3, a troca com o Fechamento no menu | REGISTRADA 25/12 19:26, sem construir | corte FOLHA-GESTAO-LEITURA-2512-1920 | &mdash; | 25/12 |
 <!-- OBRAS:FIM -->
 
 ## Contagem por portao
 
 | portao | itens |
 |---|---|
-| livre | **201** |
+| livre | **200** |
 | smoke | **36** |
 | dinheiro-ate-export | **4** |
-| **total** | **241** |
+| **total** | **240** |
 
 ## tela (107)
 
@@ -3165,7 +3170,7 @@
 | TELA-106 | **smoke** | numero de tela sem autoridade declarada (score, faixa de hor | `static/js/hasner-filter.js` :: `function faixaHorario(q){` |
 | TELA-107 | **smoke** | o dia acusa (falta, furo, ok) -- o que a celula julgou? | `templates/escala/plano_folgas.html` :: `var NDIAS={{ cab\|length\|default:0 }};` |
 
-## portas (123)
+## portas (122)
 
 | id | portao | pergunta / juiz alvo | arquivo:impressao |
 |---|---|---|---|
@@ -3272,26 +3277,25 @@
 | PORT-101 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `colaboradores/views.py` :: `def disparar_onboarding_massa(` |
 | PORT-102 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `colaboradores/views.py` :: `def form_empresa(` |
 | PORT-103 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `colaboradores/views.py` :: `def passe_livre(` |
-| PORT-104 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `colaboradores/views.py` :: `def posto_add_colab(` |
-| PORT-105 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `colaboradores/views.py` :: `def posto_remove_colab(` |
-| PORT-106 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `colaboradores/views.py` :: `def toggle_posto(` |
-| PORT-107 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `colaboradores/views.py` :: `def form_praca(` |
-| PORT-108 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `core/views_config.py` :: `def importar_feriados_nacionais(` |
-| PORT-109 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `core/views_config.py` :: `def parametros_sistema(` |
-| PORT-110 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `core/views_config.py` :: `def form_sindicato(` |
-| PORT-111 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `inteligencia/views.py` :: `def marcar_alerta_lido(` |
-| PORT-112 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `inteligencia/views.py` :: `def marcar_todos_lidos(` |
-| PORT-113 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `core/views.py` :: `def onboarding_aceitar_termos(` |
-| PORT-114 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `core/views.py` :: `def concluir_onboarding(` |
-| PORT-115 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `core/views.py` :: `def onboarding_confirmar_contato(` |
-| PORT-116 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `core/views.py` :: `def onboarding_permissoes(` |
-| PORT-117 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `core/views.py` :: `def onboarding_salvar_selfie(` |
-| PORT-118 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `ponto/views.py` :: `def bater_ponto(` |
-| PORT-119 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `ponto/views.py` :: `def criar_cobertura(` |
-| PORT-120 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `ponto/views.py` :: `def salvar_foto_batida(` |
-| PORT-121 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `ponto/views.py` :: `def batidas_offline_pendentes(` |
-| PORT-122 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `ponto/views.py` :: `def notificacao_negada(` |
-| PORT-123 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `ponto/views.py` :: `def regularizar_retorno(` |
+| PORT-104 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `colaboradores/views.py` :: `def posto_remove_colab(` |
+| PORT-105 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `colaboradores/views.py` :: `def toggle_posto(` |
+| PORT-106 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `colaboradores/views.py` :: `def form_praca(` |
+| PORT-107 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `core/views_config.py` :: `def importar_feriados_nacionais(` |
+| PORT-108 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `core/views_config.py` :: `def parametros_sistema(` |
+| PORT-109 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `core/views_config.py` :: `def form_sindicato(` |
+| PORT-110 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `inteligencia/views.py` :: `def marcar_alerta_lido(` |
+| PORT-111 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `inteligencia/views.py` :: `def marcar_todos_lidos(` |
+| PORT-112 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `core/views.py` :: `def onboarding_aceitar_termos(` |
+| PORT-113 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `core/views.py` :: `def concluir_onboarding(` |
+| PORT-114 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `core/views.py` :: `def onboarding_confirmar_contato(` |
+| PORT-115 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `core/views.py` :: `def onboarding_permissoes(` |
+| PORT-116 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `core/views.py` :: `def onboarding_salvar_selfie(` |
+| PORT-117 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `ponto/views.py` :: `def bater_ponto(` |
+| PORT-118 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `ponto/views.py` :: `def criar_cobertura(` |
+| PORT-119 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `ponto/views.py` :: `def salvar_foto_batida(` |
+| PORT-120 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `ponto/views.py` :: `def batidas_offline_pendentes(` |
+| PORT-121 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `ponto/views.py` :: `def notificacao_negada(` |
+| PORT-122 | **livre** | a porta de escrita tem uso humano e smoke de clique? | `ponto/views.py` :: `def regularizar_retorno(` |
 
 ## feriado/prazo (11)
 
