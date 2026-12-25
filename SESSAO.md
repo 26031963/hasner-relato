@@ -6,10 +6,13 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 25/12/2026 12:49:32.** Transcript: `9276658e-cd14-4935-b268-5468a670e41a.jsonl` (22.3 MB). Acoes na janela: **486**.
+**Medido em 25/12/2026 12:51:25.** Transcript: `9276658e-cd14-4935-b268-5468a670e41a.jsonl` (22.3 MB). Acoes na janela: **489**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 12:51:21 | Skill |  | `ponto-e-escala` |
+| 12:51:21 | Skill |  | `front-ui` |
+| 12:51:21 | Bash |  | `cd /home/ronald/saas-hasner; date; ls logs/avais/AVISOS-ENTRA-JUSTIFICAR-SAI-V2-2512-0245/; cat logs/avais/AVISOS-ENTRA-JUSTIFICAR-SAI-V2-2512-0245/q.md 2>/dev/null \| cut -c1-900; echo "== PROMPTS"; tail -2 app/docs/PROMPTS.md \| cut -c1-500; echo "== LEIS"; sed -n 740,746p app/docs/LEIS.md \| cut -c1-420; echo "== CORTES"; tail -14 app/docs/CORTES.json \| cut -c1-260; echo "== BACKLOG"; grep -n  ...` |
 | 10:05:50 | Bash |  | `cd /home/ronald/saas-hasner; python3 bin/gerar_backlog.py 2>&1 \| tail -2 \| cut -c1-200; git diff --stat -- app/docs/BACKLOG.md \| cat; python3 /tmp/claude-1001/s/515440564023/scratchpad/vocab.py $PWD/app; bash bin/handoff_sessao.sh > /dev/null; wc -l < app/docs/HANDOFF-SESSAO.md git add app/docs/AVAIS.md app/docs/BACKLOG.md app/docs/CORTES.json app/docs/CORTES.md app/docs/HANDOFF-SESSAO.md app/d ...` |
 | 10:05:29 | Bash |  | `cd /home/ronald/saas-hasner; sed -i 's/@POUSOS@/9 pousos na main, 8 de produto/; s/@PAREI@/4 h 52 min, os mesmos quatro do marco das 03:39/' app/docs/RELATO.md; python3 bin/gerar_avais.py --escrever 2>&1 \| tail -1; python3 bin/gerar_cortes.py 2>&1 \| tail -1; python3 /tmp/claude-1001/s/515440564023/scratchpad/vocab.py $PWD/app; git diff --stat -- app/docs \| cat; git diff app/docs/BACKLOG.md app/ ...` |
 | 10:05:20 | Bash |  | `cd /home/ronald/saas-hasner; A=logs/APP-MENSAGENS-AVISOS; for u in /chamados/avisos/ /chamados/meu-atendimento/ /ponto/justificativa/abrir/ /chamados/nao-existe-xyz/; do curl -s -o /dev/null -m 10 -w "$u %{http_code} %{redirect_url}\n" https://juliani.hasner.com.br$u; done \| tee $A/s_rotas.txt echo "== pousos 24h"; git log --first-parent --merges --since='24 hours ago' --format='%h %cd %s' --date ...` |
