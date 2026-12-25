@@ -1,4 +1,4 @@
-# AVAIS NA MESA — 12
+# AVAIS NA MESA — 14
 
 > Gerado por `bin/gerar_avais.py` a partir de `app/docs/PENDENTES_RONALD.json`.
 > **So itens ABERTOS.** Item respondido SOME daqui na proxima geracao -- a historia dele fica
@@ -18,10 +18,12 @@
 | 10 | `POUSO-REGRAVA-11-12-01-APLICADO-REVISE` | **!** | 2026-12-22T19:45 | APLICADO, revise (aval POUSO-REGRAVA-2212-1900). Regravadas em producao as comps 11, 12 e 01/2027, quatro empresas, nenhuma com TXT vigente. Comp 11: mudam 10 pessoas; HE 100 de feriado +446,4 min em 2 pessoas, atraso -3 | `revisado, fica   OU   volta a foto (bin/restore_o263_comp10.py com a foto da competencia, logs/POUSO-REGRAVA/regrava/c11, c12 ou c1/foto.json, primeiro em --dry, depois --apply)` |
 | 11 | `SMOKE-TELA-DO-COLAB-NAVEGADOR-V2` | **smoke** | 2026-12-22T20:02 | 7 envios do testador, 7 gravacoes, um por envio; nenhum reenvio sozinho (confirmado por ele 23:54). Suite inteira do pouso: 21.468 testes, 0 vermelhos. | `passos 1 a 3 da tela do colaborador OK   OU   FALHOU no passo <n>: <o que apareceu>` |
 | 12 | `SMOKE-TROCA-DE-PLANTAO-COL99-COL60` | **smoke** | 2026-12-24T17:08 | Suite inteira 21.737 testes, 0 vermelhos; 145 selos de host verdes; 0 cartas gravadas ate aqui. | `smoke da troca de plantao OK   OU   FALHOU: <o que apareceu>` |
+| 13 | `SMOKE-APP-35-TELA-PRINCIPAL` | **smoke** | 2026-12-24T21:48 | Suite inteira 21.784 testes, 0 vermelhos; 145 selos de host verdes; o app 35 nao foi testado pela sessao. | `smoke do app 35 OK   OU   FALHOU: <o que apareceu>` |
+| 14 | `SMOKE-LIGAR-CONTA-DE-GESTAO` | **smoke** | 2026-12-24T21:48 | 27 contas de gestao, nenhuma ligada pela obra; suite inteira 21.764 testes, 0 vermelhos; 145 selos de host verdes. | `ligar conta de gestao OK   OU   FALHOU: <o que apareceu>` |
 
 ---
 
-Total no JSON: **289** · aberto **12** · respondido **117** · sem-motivo **160**.
+Total no JSON: **291** · aberto **14** · respondido **117** · sem-motivo **160**.
 
 > `sem-motivo` nao e "resolvido": e *"ninguem julgou este item"*. A ordem de 18:4x proibe
 > triar os 163 antigos, entao eles ficam ai, nomeados, em vez de serem chutados para um lado.
