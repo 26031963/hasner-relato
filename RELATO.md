@@ -2650,6 +2650,7 @@ PUXA FURO-APURADO-FALSE-EM-VEZ-DE-NONE -> DIA-DA-BATIDA-JUIZ-UNICO causa E: divi
 - 19:07 GESTAO-DE-CAMPO-POSTO-GAVETA: pouso_v1 largado destacado; espera a bateria de selos e os 70 mutantes, faz o merge e o deploy
 - 19:07 colhido GESTAO-DE-CAMPO-POSTO-GAVETA leitura final em outro opus: APROVADO arvore=24b4c4d7b, 0 bloqueio, 8 itens de saldo (final/laudo_v1.md); no marco, rodar bin/gerar_backlog.py pela baixa da PORT-104
 - 19:11 colhido UI-PILULA-HE-CENTRAL-UMA-SO p2/foto1/r.rc (19:04 rc=0) -- tres fotos: a Central, a gaveta e a gaveta em tela de 500 px
+- 19:16 colhido GESTAO-DE-CAMPO-POSTO-GAVETA p2/host_v1/r.rc (19:16 rc=0) -- 145 selos de host verdes na arvore que sobe; o pouso espera so os mutantes
 
 - 23:56 colhido DIA-DA-BATIDA-JUIZ-UNICO verif_D3c/r.rc (23:54 rc=0): bloqueia 3, fila 4. (1) a mesma jornada admitida em dois vinculos na borda; (2) o mapa do dia e as marcas lidos em momentos diferentes; (3) o teste da heranca guarda resposta contraria a L-132. O (1) e deduzido do codigo: provo com teste nas pistas antes de aplicar o teto de 1 volta
 - 23:20 colhido DIA-DA-BATIDA-JUIZ-UNICO recorte_D3/r.rc (23:19 rc=0): controle 59 verdes, RED com 6 falhas na base, 4 de 4 mutantes mortos, hash 7af479ddf
