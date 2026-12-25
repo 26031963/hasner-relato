@@ -6,7 +6,7 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 25/12/2026 16:44:57.** Transcript: `9276658e-cd14-4935-b268-5468a670e41a.jsonl` (28.5 MB). Acoes na janela: **379**.
+**Medido em 25/12/2026 16:50:29.** Transcript: `9276658e-cd14-4935-b268-5468a670e41a.jsonl` (28.5 MB). Acoes na janela: **377**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
@@ -387,5 +387,3 @@ porque comando do Code ja carregou nome real numa sonda._
 | 04:58:20 | Bash |  | `cd /home/ronald/saas-hasner; echo "== espera"; grep -v 'Permission denied' /tmp/claude-1001/-home-ronald-saas-hasner/af21eb55-7084-4f5a-bb42-4c260fe26c41/tasks/bagjur31p.output \| head -4 echo "== juiz"; python3 bin/rc_sem_colher.py; echo "juiz=$?"; echo "volta: $(cat logs/PAINEL-SITUACIONAL-UM-MONTADOR/p2/volta_v2/r.rc 2>/dev/null)"; date` |
 | 04:53:17 | Bash | Espera única: acorda no primeiro resultado sem colher | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 04:53:15 | Bash |  | `cd /home/ronald/saas-hasner; echo "== espera"; grep -v 'Permission denied' /tmp/claude-1001/-home-ronald-saas-hasner/af21eb55-7084-4f5a-bb42-4c260fe26c41/tasks/bwls8x80f.output \| head -4 echo "== juiz"; python3 bin/rc_sem_colher.py; echo "juiz=$?"; echo "volta: $(cat logs/PAINEL-SITUACIONAL-UM-MONTADOR/p2/volta_v2/r.rc 2>/dev/null)"; tail -c 300 logs/PAINEL-SITUACIONAL-UM-MONTADOR/p2/volta_v2/vol ...` |
-| 04:48:10 | Bash | Espera única: acorda no primeiro resultado sem colher | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
-| 04:48:08 | Bash |  | `cd /home/ronald/saas-hasner; echo "== espera"; grep -v 'Permission denied' /tmp/claude-1001/-home-ronald-saas-hasner/af21eb55-7084-4f5a-bb42-4c260fe26c41/tasks/bo2hxxkn2.output \| head -4 echo "== juiz"; python3 bin/rc_sem_colher.py; echo "juiz=$?"; echo "volta: $(cat logs/PAINEL-SITUACIONAL-UM-MONTADOR/p2/volta_v2/r.rc 2>/dev/null)"; date` |
