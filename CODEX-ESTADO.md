@@ -1,6 +1,6 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **24/12/2026 06:58** · publicado em **24/12/2026 07:00** (UTC-3)
+> Ultima resposta processada: **24/12/2026 06:58** · publicado em **25/12/2026 02:03** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
 
 ## 24/12 06:58 · sessao 8af9bc09728d · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
@@ -1867,7 +1867,7 @@ Ruff 0.17.4 executado diretamente mostrou F841 na base e passou na cópia. O con
 
 AST e `git diff --check` passaram. O diff tem uma linha trocada, `find app -name __pycache__` saiu vazio e há zero mutantes novos. app/core/tests/test_supervisao_campo.py:234.
 
-## 24/12 02:02 · sessao 3ecec92d2556 · IA-LEITURAS-LENTAS · verificador · origem=Code
+## 24/12 02:02 -- HISTORICO (mais de 24 h) · sessao 3ecec92d2556 · IA-LEITURAS-LENTAS · verificador · origem=Code
 
 RESUMO: achado | bloqueia 0 | fila 1 | proximo: rodar recorte com M6/M7, suíte inteira e comparação na sombra | onde: CLAUDE.md:175 [nao verificado]
 
@@ -1877,7 +1877,7 @@ RESUMO: achado | bloqueia 0 | fila 1 | proximo: rodar recorte com M6/M7, suíte 
 4. **Escrita.** Nenhum caminho novo para `get_user_sistema()`. O caminho antigo por `respostas_sem_veredito()` permanece na fila por causa. `app/chamados/services/juizes_do_dia.py:95` `app/chamados/services/fila_por_causa.py:225` `app/chamados/juizes.py:1405`
 5. **Provas.** Nos mesmos bytes, R4 e R5 falham no RED. M6 cai em R5 pela chamada indevida e M7 cai em R4 por `7 != 2` consultas. Execução na cópia reduzida [nao verificado]. `x_2_provas.txt:3` `x_2_provas.txt:4` `x_2_provas.txt:5`
 
-## 24/12 01:59 · sessao 17467e4ca7ee · IA-LEITURAS-LENTAS · leitura · origem=Code
+## 24/12 01:59 -- HISTORICO (mais de 24 h) · sessao 17467e4ca7ee · IA-LEITURAS-LENTAS · leitura · origem=Code
 
 RESUMO: achado | o admin pode deixar `sistema` ausente e o lote pode recriá-lo pela leitura | proximo: reduzir a D-6 e D-7 | onde: app/chamados/services/fila_por_causa.py:150
 
