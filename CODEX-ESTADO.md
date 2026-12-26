@@ -1,7 +1,105 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 08:07** · publicado em **26/12/2026 08:07** (UTC-3)
+> Ultima resposta processada: **26/12/2026 08:08** · publicado em **26/12/2026 08:12** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 08:08 · sessao ade8b170bc9b · CENTRAL-DE-ACAO-GAVETA · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 8 | proximo: seguir a volta 1 da GAVETA e preparar a prova do item (3) | onde: app/docs/CORTES.md:2059
+
+## DIVERGENCIA
+
+Nenhuma contradição comprovada com regra vigente que o aval não dispense. Os quatro itens podem seguir, cada qual nos limites autorizados. (`CLAUDE.md:31`, `CLAUDE.md:212-215`; `x_1_aval.txt:2-11`).
+
+## OBSERVACAO
+
+**O1 — Item (1): GPS ausente.** A decisão confirma o comportamento da cópia.
+
+- `gps_ausente` pertence aos módulos de auditoria e recebe verbo `None`. A Resolver seleciona somente chamados com verbo. (`app/chamados/catalogo/natureza.py:18-23`, `:57-75`; `app/chamados/services/resolver.py:35-38`).
+- O detalhe oferece autorização com e sem advertência. A recusa é reservada ao GPS fora do geofence. (`app/templates/chamados/detalhe_local.html:255-268`).
+- Há um corte adicional que merece atualização no registro. O CENTRAL-DE-ACAO-LISTA-5000-2612-0110, item (2), previa a frase sobre batida sem localização na lista. A decisão mais recente de deixá-la fora esclarece também esse trecho. (`app/docs/CORTES.md:2120`; `x_1_aval.txt:2`).
+
+**O2 — Item (1): L-111.** A expressão *“fica, por este aval, se nao custar volta”* constitui autorização literal e restrita ao código já escrito para esse caso. (`x_1_aval.txt:2`; `CLAUDE.md:212-215`).
+
+A L-111 continua exigindo a remoção de funções órfãs, seus testes e pendentes no mesmo commit. Se a intenção for conservar especificamente uma função comprovadamente sem chamador de produção, convém explicitar a dispensa da L-111. O esmeril da volta deve identificar essa situação. (`app/docs/LEIS.md:139`; `CLAUDE.md:172`; `.claude/skills/cura-e-selos/SKILL.md:23-25`).
+
+A existência desse órfão na cópia da gaveta é [nao verificado].
+
+**O3 — Item (2): encerramento da construção antes do TXT.** Cabe nas regras da ENTRADA-DE-OBRA e da L-099. Lista ao DP, aproveitamento de porta existente e registro de casos na bateria V3 são saídas expressamente previstas. (`CLAUDE.md:260-283`; `app/docs/LEIS.md:124`).
+
+O registro dos 28 dias da pausa e dos 21 dias da leitura das horas cabe na L-110. A construção da bateria fica para o momento autorizado. (`CLAUDE.md:39-57`; `x_1_aval.txt:3`).
+
+**O4 — Item (3): autorização e porta Vincular escala.** Cabe na PARADA 2. O aval reserva a gravação em produção ao Ronald ou ao admin. Existe precedente expresso desse mesmo procedimento no COMPLEMENTO-1-CORTES-F2-F9-1611. (`CLAUDE.md:193-196`; `app/docs/CORTES.md:751`).
+
+A porta existente percorre estes sítios.
+
+| Sítio | Responsabilidade |
+|---|---|
+| `app/templates/colaboradores/partials/painel_vinculo.html:151-188` | Formulário POST com template, início e âncora. |
+| `app/colaboradores/urls.py:13` | Rota `vincular/escala/`. |
+| `app/colaboradores/views.py:485-535` | Permissão `editar_escalas`, juiz e executor. |
+| `app/colaboradores/services/vinculo.py:90-176` | Validação e julgamento da operação. |
+| `app/colaboradores/services/vinculo.py:241-330` | Fechamento das vigências anteriores, absorção das posteriores, criação ou atualização do vínculo. |
+| `app/colaboradores/services/vinculo.py:339-409` | Regeneração das células, reconciliação, histórico e auditoria. |
+
+**O5 — Item (3): condições da prova na sombra.**
+
+O smoke deve passar pela porta HTTP real, em banco lateral `juliani_ref_*` dentro do `sombra_db`, com `atomic()` e exceção para desfazer a transação, contagem antes/depois e inicialmente um único caso. São condições cumulativas. (`CLAUDE.md:158-159`; `app/docs/LEIS.md:106`).
+
+A prova da col990 precisa mostrar:
+
+- **Célula-dia:** correção efetiva do cadastro errado, preservação das células editadas e denúncia da regeneração em `dna_anterior`, `regenerada_em` e `regeneracoes`. (`CLAUDE.md:130-136`; `app/ponto/portas/celula.py:148-162`, `:371-379`).
+- **Dia vizinho:** previsto, DNA, vigências, atribuição das batidas, veredito e minutos antes/depois. Salvar uma escala a partir de D reescreve a linha do tempo de D em diante e absorve vigências posteriores. Esse é um risco concreto para a proposta de dois salvamentos consecutivos. (`app/docs/BACKLOG.md:1295`; `app/colaboradores/services/vinculo.py:278-287`, `:355-374`).
+- **Dinheiro:** pausa, trabalhado, noturno e HE pela regra aplicada ao cadastro e às batidas. (`CLAUDE.md:39-45`; `app/docs/LEIS.md:80`, `:117-119`).
+- **TXT:** classificação antes/depois pelo juiz existente, incluindo motivo de eventual retenção e HE pendente. (`app/folha/export.py:881-898`, `:1111-1153`).
+
+O próprio aval determina parar se qualquer dessas condições falhar. Portanto, o risco da porta é objeto do ensaio autorizado, sem constituir divergência do aval. (`x_1_aval.txt:4`).
+
+**O6 — Item (4): contrato conjunto depois do TXT.** Compatível.
+
+O BACKLOG confirma o encerramento da NOTURNO-NAO-APURADO em 21/12 pela opção (b). O ENTRADA-IGUAL-SAIDA-V2 permanece como referência para o alcance da regra. (`app/docs/BACKLOG.md:2161`; `app/docs/CORTES.md:865`).
+
+O contrato deve herdar literalmente:
+
+- Turnos que cruzam a meia-noite, nos regimes 12x36 e Comercial, excluído o Partido.
+- Entrada antecipada computada no trabalhado e no noturno, com a pontualidade preservada.
+- Uma regra para as duas pontas e aplicação da HE conforme sua janela. (`app/docs/CORTES.md:865`).
+
+A assimetria permanece na cópia. A entrada devolve `marco, fora`, enquanto a saída possui o ramo que preserva a batida no turno que cruza. (`app/ponto/motor_calculo_v2.py:1969`, `:2015-2019`).
+
+A submissão do contrato ao Ronald antes de construir atende à zona inviolável. A futura construção exige aval explícito para o motor e teto escrito. (`CLAUDE.md:123`, `:193-196`, `:277-281`).
+
+**O7 — ORDEM, Proibido e Pronto.** Compatíveis.
+
+- A prova do item (3) entra depois da medida da PILHA, respeitando a prioridade absoluta do ensaio de pouso e a possibilidade de informar a prova pendente no prazo. (`app/docs/CORTES.md:2062-2063`; `x_1_aval.txt:5,8`).
+- O rito da GAVETA permanece com verificador Codex e leitura final opus, conforme a emenda do CODEX-VOLTOU. (`app/docs/CORTES.md:2059`).
+- Permanecem os portões do aval original da GAVETA, incluindo RED, permissões, suite inteira e bateria. (`app/docs/CORTES.md:2050-2051`).
+- As proibições de mudar o motor, gravar em produção, incluir registros sem verbo e alterar a Central são coerentes com as regras citadas. (`CLAUDE.md:123`, `:158`, `:193-196`; `app/docs/CORTES.md:2022`; `x_1_aval.txt:9`).
+
+**O8 — IMPACTO e conferência dos dias.**
+
+| Número do aval | Conferência |
+|---|---|
+| 17 colabs, 1.573 min | Confere por arredondamento: 1.585 − 12,4 = 1.572,6 min pagos a mais. (`x_5_resultado.md:35`) |
+| Comp. 09 a 01/2027 | Confere. (`x_5_resultado.md:7-33`) |
+| Comp. 12, 7 colabs, 540 min | Confere: nove dias de 60 min pagos indevidamente. (`x_5_resultado.md:24-32`) |
+| Cinco dias candidatos à tela | Conferem pessoas, datas e pausa devida zero. São 300 min em três pessoas. (`x_5_resultado.md:24-32`) |
+| Quatro dias restantes | Conferem pessoas, datas e pausa devida zero. São 240 min em quatro pessoas. (`x_5_resultado.md:25-31`) |
+| Col788, 19/12 | Confere: 12min27s devidos, aproximadamente 12,4 min, contra zero pago. (`x_5_resultado.md:36`) |
+
+Os 1.573 min representam o excesso dos 27 dias. O caso contrário da col788 deve permanecer discriminado, como faz o aval. (`x_5_resultado.md:35-36`).
+
+A leitura das horas contém efetivamente 21 dias, dos quais cinco somente A certa. São col502 em 01/12 e col923 em 16, 17, 18 e 19/12. O col502 apresenta perda da segunda perna da jornada, causa distinta do recorte da entrada noturna. (`x_6_leitura_das_horas.md:28-33`, `:45-50`).
+
+## NAO VERIFICADO
+
+- A classificação dos cinco dias como cadastro incorreto. Os anexos não demonstram os marcos cadastrados e as duas pontas afastadas mais de três horas, exigidos pela L-084. (`app/docs/LEIS.md:118`). [nao verificado].
+- A atribuição causal dos cinco dias piorados à cura isolada da pausa. O placar de cinco dias confere, mas a identificação integral dos candidatos A/B permanece ausente. [nao verificado].
+- A eficácia dos dois salvamentos da escala, a preservação dos dias vizinhos e a elegibilidade posterior no TXT. [nao verificado].
+- O valor integral do noturno nos casos, dependente do cadastro contratual e sindical. [nao verificado].
+- Os avais de 26/12 posteriores ao CENTRAL-DE-ACAO-LISTA-5000-2612-0110 ainda não constam no CORTES desta cópia, cujo registro termina em `app/docs/CORTES.md:2138`. Foram considerados pelos anexos fornecidos. Sua incorporação ao registro oficial é [nao verificado].
+
+**Destino:** a GAVETA segue. O item (3) segue para a prova condicionada na sombra. O item (4) aguarda a confirmação da entrega do TXT e a posterior autorização do Ronald. (`x_1_aval.txt:2-6`).
 
 ## 26/12 08:07 · sessao 90269ca73d82 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
 
@@ -1053,102 +1151,4 @@ RESUMO: verde | fila 0 | commit 6830497063cbc0b0ff4a645042cd9598430d1361 | proxi
 
 **Portões pendentes:** RED executado, vizinhos, ruff, mutantes, suite inteira, selos de host e leitura final [nao verificado]. O verde deste laudo é da leitura estática da volta. [nao verificado]
 
-## 26/12 06:51 · sessao 65c19bb96b83 · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 9 | proximo: fechar o portao do candidato | onde: x_1_aval.txt:7 [nao verificado]
-
-## DIVERGENCIA
-
-Nenhuma regra viva contrariada sem dispensa. O aval autoriza uma fatia específica da DIA, preservando as demais restrições da obra. (x_1_aval.txt:1; CLAUDE.md:208-215)
-
-## OBSERVACAO
-
-**1. Item (1) — ORDEM. Conforme.**
-
-- A prioridade cabe no marcador existente `ORDEM-VIVA-1912-1012`. Continua valendo a precedência das obras que essa ordem põe na frente. (app/docs/BACKLOG.md:8-10; app/docs/CORTES.md:938-947)
-- A próxima vaga é a próxima vaga elegível. A sombra continua reservada ao pouso que aguarda ensaio, conforme o item (6) expressamente preservado. (app/docs/CORTES.md:2066; x_1_aval.txt:1)
-
-**2. Item (2) — Conta do dia reunido. Conforme.**
-
-- L-031 determina que o suprimido de até 10 minutos não indeniza. Acima disso, indeniza-se o suprimido inteiro. O motor já implementa essa conta. (app/docs/LEIS.md:80; app/ponto/motor_calculo_v2.py:3214-3223)
-- L-084 continua julgando as duas pontas externas do turno. A reunião correta do turno pode mudar legitimamente o resultado dessa avaliação. (app/docs/LEIS.md:118; app/ponto/motor_calculo_v2.py:2321-2338)
-- O TETO-PAUSA-BATIDA já contempla o dia com turno único e pausa batida descontada. Reunir corretamente o turno permite que a regra existente o alcance. (app/ponto/motor_calculo_v2.py:1155-1180)
-- As perguntas pendentes sobre trabalhado e pontualidade recebem dispensa expressa de segurar esta cura. Continua proibido criar regra para respondê-las. (x_1_aval.txt:6,10; app/docs/LEIS.md:140)
-
-**3. Item (3) — Portão. Conforme, mensurável sem gravação.**
-
-O pareador é puro. A porta mensal permite calcular inclusive o devido das competências guardadas em memória, com `somente_leitura=True`, `calcular_devido=True` e `lavrar_dias_pagos=False`. (app/ponto/turnos.py:1177-1201; app/ponto/services/fechamento.py:654-681,755)
-
-Para cumprir integralmente L-110 e L-114, o contrato deve explicitar as propriedades fixas:
-
-- Partes somam o total.
-- Idempotência.
-- Previsto independente do realizado.
-- Todos os leitores concordam.
-
-A certificação final exige também a bateria de casos pela regra em banco de teste. O portão do candidato definido pelo aval permanece válido. (app/docs/LEIS.md:138,159; CLAUDE.md:39-45)
-
-**4. Item (3) — Zona inviolável. Conforme.**
-
-`app/ponto/turnos.py` pode receber a cura. A alteração do motor exige aval explícito do Ronald, exatamente como o texto determina. O universo de batidas apuráveis e a catraca permanecem obrigatórios. (x_1_aval.txt:7; CLAUDE.md:123,137-143,193-196)
-
-**5. Item (4) — Construção. Conforme.**
-
-RED prévio, censo de leitores, verificador Codex, suite inteira, selos, mutantes e opus final atendem ao rito de mão única. O dossiê completo continua exigível antes do construtor. (CLAUDE.md:163-178; .claude/skills/fila-e-dossie/SKILL.md:32-34; .claude/skills/cura-e-selos/SKILL.md:38-56)
-
-O teto de duas voltas está expressamente fixado para esta fatia. (x_1_aval.txt:8; CLAUDE.md:277-281)
-
-**6. Item (4) — Regravação. Conforme.**
-
-O POUSO-REGRAVA exige regravar, no mesmo marco, as competências afetadas que estejam sem TXT vigente, sem tranca, fora da guarda e sem holerite publicado. (app/docs/CORTES.md:1342; .claude/skills/dinheiro-e-exportacao/SKILL.md:32-37)
-
-| Competência | Tratamento | Base |
-|---|---|---|
-| 09 | Intocada, com hash antes/depois | app/ponto/services/fechamento.py:39-44 |
-| 10 | Fora da regravação pelo holerite publicado | app/docs/CORTES.md:1346-1347 |
-| 11, 12 e 01/2027 | Regravar as afetadas que satisfaçam todas as condições de elegibilidade | app/docs/CORTES.md:1342 |
-
-Antes de regravar, gerar a foto de reversão por colaborador e conferir as condições de elegibilidade. O DIFF antecipado não é portão adicional para competência aberta pelo ESPELHO-ONLINE. No ato, gerar a lista dos alterados. Depois, provar a frota, medir a porta, registrar os retidos e o resultado de emissão. (​.claude/skills/dinheiro-e-exportacao/SKILL.md:22-37; app/docs/CORTES.md:1343-1348)
-
-**7. Item (5) — Prazo. Conforme.**
-
-O aviso de 29/12 às 18h preserva a continuidade da obra e permite ao Ronald decidir sobre os nove dias antes do TXT. (x_1_aval.txt:9; CLAUDE.md:197-202)
-
-**8. Proibido e cortes anteriores. Conforme.**
-
-Encontrei cortes pertinentes que permanecem aplicáveis:
-
-- **PAUSA-DESLOCADA:** preservar jornadas genuinamente separadas, a exigência de saída posterior e a autoridade da ata. (app/ponto/tests/test_pausa_deslocada.py:28-60; app/docs/BACKLOG.md:1276)
-- **TOLERANCIA-INTRA-10:** continua vigente a tolerância de 10 minutos. (app/docs/CORTES.md:1059)
-- **TETO-PAUSA-BATIDA:** seus controles continuam válidos. O BACKLOG confirma o pouso da cura anterior. (app/docs/CORTES.md:1071-1074; app/docs/BACKLOG.md:2961)
-- **DIA-CAUSAS-F-H-B:** as causas encerradas continuam fora desta autorização. (app/docs/CORTES.md:1531,2061)
-
-Nenhum desses cortes exige impedir a cura específica autorizada pelo novo aval. (x_1_aval.txt:1,6-10)
-
-**9. IMPACTO, CASO-DE-ORIGEM e PRONTO. Conferem, com complemento de contabilização.**
-
-| Número | Conferência |
-|---|---|
-| 27 dias de pagamento excessivo | Confere |
-| 17 pessoas | Confere para esses 27 dias |
-| 1.573 min pagos a mais | Confere por arredondamento de 1.572,6 |
-| Comp. 12 — 7 pessoas, 9 dias, 540 min | Confere |
-| col450, 06/12 — pausa de 66,5 min, paga 60, devido zero | Confere |
-| col788, 19/12 — devido 12min27s | Confere com 12,4 min na precisão do aval |
-
-Fonte dos números: x_4_resultado.md:7-36.
-
-Incluindo o caso contrário da col788, o universo do portão soma **28 dias e 18 pessoas**. Convém explicitar esse total no contrato. (x_4_resultado.md:35-36)
-
-O Pronto de produção cabe como confirmação operacional do resultado após pouso. A certificação pela bateria de casos e pelas propriedades fixas continua obrigatória. (app/docs/LEIS.md:138,159; CLAUDE.md:46-49)
-
-## NAO VERIFICADO
-
-- Registro dos avais PAUSA-ANTES-DO-TXT e QUATRO-RESPOSTAS na cópia. Conferência feita pelos anexos fornecidos. [nao verificado]
-- Resultado individual dos 23 acertos do candidato, col444, col859 e os demais dias da `ficha_mudadas`. [nao verificado]
-- Cadastro integral, batidas e leitura independente dos 12 dias restantes. [nao verificado]
-- Situação atual dos TXT, trancas, holerites, portas e disponibilidade da sombra em produção. [nao verificado]
-
-**Conclusão:** todos os itens podem seguir nos limites do aval. A construção fica condicionada ao fechamento integral do portão do item (3). (x_1_aval.txt:7)
-
-_7079 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7080 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
