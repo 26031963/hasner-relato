@@ -1,7 +1,438 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 20:29** · publicado em **26/12/2026 20:31** (UTC-3)
+> Ultima resposta processada: **26/12/2026 20:38** · publicado em **26/12/2026 20:40** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 20:38 · sessao 10fe30cf9989 · CRON-NAO-CABE-SOMBRA-155-MIN · leitura · origem=Code
+
+RESUMO: verde | subida explicada 82,5% | ganho da recomendada 15,4 min (projeção anterior; ganho após a guarda [nao verificado]) | teto 2 voltas | proximo: medir o recorte protegido na DIA | onde: app/ponto/services/espelho.py:1307
+
+PERGUNTA: Ronald, autoriza duas voltas na DIA para recuperar os 15,4 minutos da economia de HE e CXR, conservando o cálculo antigo nos casos de risco e exigindo igualdade da frota inteira, ou prefere estudar primeiro o selo dos leitores (até 11,7 min se recuperar o tempo de 15/12), o paralelismo das máscaras (3,9 min em condições ideais), o paralelismo interno com mais CPU (até 47,9 min em condições ideais) ou duas sombras independentes (até 65,3 min, com perda de prova)? (x_2, x_3, x_5, x_9; `app/docs/RELATO.md:1694`).
+
+## 1. A tabela
+
+Todos os valores estão em segundos. As diferenças são sempre 26/12 menos 15/12.
+
+### Etapas anteriores e posteriores ao bloco
+
+| Etapa | 15/12 | 26/12 | Diferença | Fonte |
+|---|---:|---:|---:|---|
+| Espera da trava | 0 | 0 | 0 | x_1 |
+| Dump isolado | Não medido | Não medido | — | x_1, x_3 |
+| Restauração isolada | Não medido | Não medido | — | x_1, x_3 |
+| Máscara 1 isolada | Não medido | Não medido | — | x_1, x_3 |
+| Máscara 2 | 313 | 355 | +42 | x_1 |
+| Selo pessoal isolado | Não medido | Não medido | — | x_1, x_3 |
+| Divergência | Não medido | Não medido | — | x_1, x_3 |
+| Lavra inicial | Não medido | Não medido | — | x_1, x_3 |
+| Reposição da lavra por comando | Não medido | Não medido | — | `bin/sombra.sh:504-511` |
+
+As fronteiras de 26/12 permitem a seguinte decomposição adicional por intervalo de relógio. Elas incluem operações auxiliares entre arquivos.
+
+| Fronteira | Hora | Intervalo desde a anterior |
+|---|---|---:|
+| Largada | 00:13:01 | — |
+| Os dois dumps concluídos | 00:13:13 | 12 |
+| Restore, captura e máscara 1 concluídos | 00:14:00 | 47 |
+| Máscara 2 concluída | 00:19:56 | 356 |
+| Selo pessoal concluído | 00:21:54 | 118 |
+| Aquisição da trava do bloco | 00:21:56 | 2 |
+| Arquivo `bloco.txt` | 00:22:01 | 5 |
+| Último comando concluído | 02:44:46 | 8.565 |
+| Fim do envelope | 02:44:47 | 1 |
+
+Fonte de todas as fronteiras: x_1 e x_3. O registro próprio da máscara 2 mede 355 s. O `lavra_prod.json` tem horário de 17:03:47, portanto sua duração na madrugada está **[nao verificado]**.
+
+### Cada comando do bloco
+
+Fonte de todas as linhas: x_2, colunas 20261215 e 20261226. Variantes por empresa e modo são discriminadas. A ordem abaixo é a de x_6.
+
+| Comando | 15/12 | 26/12 | Δ |
+|---|---:|---:|---:|
+| calcular_metricas | 20 | 23 | +3 |
+| calcular_scores | 210 | 246 | +36 |
+| pre_fechamento --apply | 102 | 140 | +38 |
+| health_crawl | 2 | 3 | +1 |
+| lavrar_foto_folgas --apply | 3 | 3 | 0 |
+| gerar_celulas | 28 | 39 | +11 |
+| termometro_regua | 99 | 106 | +7 |
+| tripwire_celulas | 9 | 18 | +9 |
+| efetivar_desligamentos_agendados | 2 | 2 | 0 |
+| tripwire_vinculo_orfao | 1 | 2 | +1 |
+| sincronizar_status_ferias | 2 | 1 | −1 |
+| reverter_situacao_afastado | 2 | 1 | −1 |
+| tripwire_status_ferias | 2 | 2 | 0 |
+| tripwire_situacao_afastado | 1 | 2 | +1 |
+| reconciliar_grade | 188 | 256 | +68 |
+| detectar_cluster_espurio | 4 | 4 | 0 |
+| detectar_par_relampago | 41 | 44 | +3 |
+| processar_cartorio empresa 2 | 745 | 796 | +51 |
+| processar_cartorio empresa 3 | 151 | 161 | +10 |
+| processar_cartorio empresa 4 | 30 | 33 | +3 |
+| apurar_furos_diarios | 44 | 30 | −14 |
+| reconciliar_geofence empresa 2 | 2 | 1 | −1 |
+| disparar_perguntas_competencia | 50 | 30 | −20 |
+| reconciliar_geofence empresa 3 | 2 | 1 | −1 |
+| reconciliar_perguntas_orfas | 4 | 5 | +1 |
+| reconciliar_geofence empresa 4 | 2 | 2 | 0 |
+| lavrar_deslogados | 6 | 8 | +2 |
+| verificar_nucleo | 24 | 26 | +2 |
+| **lavrar_he_pendente** | **1.562** | **1.647** | **+85** |
+| recusar_ponta_pequena | 61 | 96 | +35 |
+| reconciliar_vinculo | 2 | 3 | +1 |
+| vigiar_txt_dominio | 19 | 17 | −2 |
+| detectar_intervalo_ausente | 4 | 5 | +1 |
+| lavrar_retrato_folha | 91 | 86 | −5 |
+| supra_juiz empresa 2 executar | 66 | 65 | −1 |
+| vigiar_pausa_export | 13 | 14 | +1 |
+| vigiar_retido_calado | 1 | 2 | +1 |
+| vigiar_fio_morto | 336 | 368 | +32 |
+| vigiar_carimbo_sem_registro | 50 | 49 | −1 |
+| supra_juiz empresa 3 executar | 17 | 17 | 0 |
+| vigiar_ausencia_x_veredito | 8 | 10 | +2 |
+| supra_juiz empresa 4 executar | 5 | 4 | −1 |
+| vigia_pareador_celula | 10 | 7 | −3 |
+| **lavrar_cxr_do_motor** | **874** | **956** | **+82** |
+| reavaliar_ausencias_feriado empresa 2 | 30 | 37 | +7 |
+| **selo_leitores_no_mesmo_numero** | **629** | **1.330** | **+701** |
+| reavaliar_ausencias_feriado empresa 3 | 7 | 9 | +2 |
+| reavaliar_ausencias_feriado empresa 4 | 3 | 4 | +1 |
+| silenciar_chamados_isentos | 2 | 1 | −1 |
+| mapa_divergencia | 166 | 206 | +40 |
+| fechar_becos_disputa | 24 | 28 | +4 |
+| flip_automatico | 84 | 15 | −69 |
+| vigia_b5_ausencia | 19 | 20 | +1 |
+| lavrar_fase_conflitante | 2 | 2 | 0 |
+| lavrar_vigencia_sem_trilha | 2 | 2 | 0 |
+| **auditar_invariantes_chamados** | **454** | **496** | **+42** |
+| vigia_plantio_overnight | 56 | 36 | −20 |
+| supra_juiz empresa 2 encerrada | 62 | 68 | +6 |
+| supra_juiz empresa 3 encerrada | 17 | 17 | 0 |
+| supra_juiz empresa 4 encerrada | 5 | 5 | 0 |
+| lavrar_vigencia_impossivel | 2 | 2 | 0 |
+| tripwire_tipo_batida | 59 | 66 | +7 |
+| supra_juiz empresa 2 alarme | 64 | 67 | +3 |
+| supra_juiz empresa 3 alarme | 18 | 17 | −1 |
+| supra_juiz empresa 4 alarme | 5 | 5 | 0 |
+| marcar_foto_ausente_retro | 18 | 37 | +19 |
+| lavrar_teto_do_dia | 26 | 27 | +1 |
+| lavrar_jornada_lixo | 3 | 3 | 0 |
+| lavrar_previsto_cego | 28 | 31 | +3 |
+| lavrar_furo_sem_canal | 26 | 33 | +7 |
+| censo_fase_12x36 | 37 | 37 | 0 |
+| pipeline_placar (pulado) | 0 | 0 | 0 |
+| escalonar_documentos_ausencia | 2 | 5 | +3 |
+| vigia_entrada_faltante | 2 | 3 | +1 |
+| alertar_justificativas_sla | 2 | 2 | 0 |
+| alertar_retornos | 3 | 3 | 0 |
+| alertar_ferias_vencendo | 3 | 3 | 0 |
+| pautas_de_ferias | 2 | 1 | −1 |
+| suporte_hasner | 2 | 2 | 0 |
+| alertar_disputas_pendentes | 3 | 3 | 0 |
+| **esmeril_espelho** | **447** | **525** | **+78** |
+| pautas_do_esmeril | 2 | 2 | 0 |
+
+### Fechamento da conta
+
+| Parte | 15/12 | 26/12 | Δ |
+|---|---:|---:|---:|
+| Bloco, total informado em x_1 | 7.209 | 8.481 | +1.272 |
+| Máscara 2 | 313 | 355 | +42 |
+| Trava | 0 | 0 | 0 |
+| Resto | 226 | 270 | +44 |
+| **Corrida inteira** | **7.748** | **9.106** | **+1.358** |
+
+Fonte: x_1.
+
+Na conferência linha a linha de x_2, obtenho 7.211 s em 15/12, diferença de 2 s diante do agregado de x_1. O resto correspondente seria 224 s, com aumento de 46 s. A origem da diferença está [nao verificado]. Ambos os fechamentos alcançam os mesmos totais de duração.
+
+Em 26/12, os 270 s restantes se dividem em 180 s anteriores à aquisição da trava do bloco, descontada a máscara 2, e 90 s de sobrecusto durante o bloco. O custo individual de cada reposição da lavra continua não medido. (x_1, x_3; `bin/sombra.sh:504-511`).
+
+## 2. Quem cresce e por quê
+
+Os comandos respondem por **93,7% da subida total**. Sete famílias explicam **82,5%**, ou 1.120 dos 1.358 segundos adicionais. (x_1, x_2).
+
+| Comando | Subida | 30/11 → 01/12 | Cresce com quê |
+|---|---:|---:|---|
+| Selo dos leitores | +701 s | 1.035 → 1.025 | Consumidores, empresas, competências, pessoas exportáveis e leituras repetidas da competência inteira. `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:91-95,187-215,298-303` |
+| HE pendente | +85 s | 1.249 → 1.216 | Pessoas e dias do espelho, inclusive anteriores à competência. `app/ponto/services/he_pendente_lavrado.py:76-87,156-183` |
+| CXR | +82 s | 658 → 661 | Pessoas com batidas, duas competências e resultados históricos do motor. `app/ponto/services/cxr_na_lista.py:62-111` |
+| Esmeril | +78 s | 359 → 357 | Pessoas, células, turnos, chamados vivos e competências abertas. `app/ponto/services/esmeril_espelho.py:57-79,122-125,227-232,269-301` |
+| Reconciliação da grade | +68 s | 104 → 93 | Pessoas e histórico das batidas, embora a janela de saída seja de 31 dias. `app/ponto/management/commands/reconciliar_grade.py:78,104-117` |
+| Cartório, três empresas | +64 s | 662 → 657 | Pessoas e estoque de células anteriores a hoje. `app/ponto/management/commands/processar_cartorio.py:51-69` |
+| Auditoria de chamados | +42 s | 335 → 336 | Acervo de chamados, perguntas e células. x_4, `app/chamados/management/commands/auditar_invariantes_chamados.py:1079-1088,1186-1194` |
+| **Total** | **+1.120 s** | | |
+
+Fonte dos números: x_2.
+
+**O selo sozinho explica 51,6% da subida.** Seu tempo estava em 549 s em 20/12, passou a 1.395 s em 22/12 e permanece acima de 1.300 s até 26/12. É um degrau, além do crescimento gradual dos demais comandos. A causa concreta desse degrau está [nao verificado]. (x_2). [nao verificado]
+
+### O fechamento da competência resolve?
+
+| Comando | Resposta pelo código |
+|---|---|
+| Selo dos leitores | A entrega retira a competência anterior dos alvos. Continua o custo das atuais, inclusive a leitura global por alvo. `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:91-95,298-303` |
+| HE | A entrega pode retirar a competência anterior. O piso visual e o carregamento histórico continuam crescendo. `app/ponto/services/he_pendente_lavrado.py:330-346`, `app/ponto/services/espelho.py:1307` |
+| CXR | Continua percorrendo duas competências. `app/ponto/services/cxr_na_lista.py:27,34-40` |
+| Esmeril | A janela pode encolher com a entrega. Ainda utiliza o juiz histórico. `app/ponto/services/esmeril_espelho.py:57-79,122-125` |
+| Grade | A janela de saída é limitada, a carga histórica continua. `app/ponto/management/commands/reconciliar_grade.py:104-117` |
+| Cartório | Continua percorrendo células históricas. `app/ponto/management/commands/processar_cartorio.py:51-69` |
+| Auditoria | Continua lendo o acervo histórico nos invariantes correspondentes. x_4 |
+
+Na virada civil de novembro para dezembro houve pequenas quedas e pequenas altas, sem redução persistente. A competência tem corte próprio por empresa. As datas efetivas de entrega de cada empresa estão [nao verificado]. (`app/ponto/janelas.py:22-33`; x_2).
+
+O caminho de menor custo comprovável no código continua sendo eliminar o trabalho excedente na origem, conforme o corte de outubro. O selo agora merece medição prioritária pelo crescimento observado. (`app/docs/CORTES.md:687`; x_2, x_9).
+
+## 3. O que pode rodar lado a lado
+
+### Antes do bloco
+
+| Etapas | Possibilidade | Condição para preservar o carimbo |
+|---|---|---|
+| Dumps de `public` e `juliani` | Candidata | Preservar a consistência dos dados extraídos de produção. `bin/sombra.sh:327-336` |
+| Restore e SHA | Já ocorre | Os mesmos bytes alimentam o restore e o SHA. `bin/sombra.sh:353-365` |
+| Restauração dos schemas | Condicional | Dependências entre schemas [nao verificado]. `bin/sombra.sh:347-379` |
+| Máscaras 1 e 2 simultâneas | Não | Compartilham modelos escritos. A captura anterior à máscara também depende dos dados originais. x_5, `bin/sombra.sh:375-398` |
+| Máscara 2 dividida por tabelas | Candidata | Todas as partes precisam terminar com sucesso antes do selo. `bin/sombra_mascara_pessoal.py:16-65` |
+| Selo pessoal dividido por tabela | Candidata | Reunir todo o inventário e todas as verificações antes de aceitar. `bin/sombra_selo_pessoal.py:26-97` |
+| Divergência de catálogos | Candidata | Preservar os resultados e o instante das consultas. `bin/sombra.sh:411-431` |
+| Importação da lavra e início do bloco | Dependência serial | Primeiro importa a lavra, depois ensaia. `bin/sombra.sh:455-474` |
+
+### Dentro do bloco
+
+A ordem dos comandos é parte explícita da prova. A lista vem da agenda, incluindo empresas e encadeamentos. (`app/config/crons.py:2049-2092`).
+
+| Comando ou grupo | Lê da sombra | Escreve na sombra | Ordem relevante |
+|---|---|---|---|
+| `gerar_celulas`, cadastro, férias | Vínculos, escalas, ausências, pessoas | Células e cadastro | Antes da reconciliação de grade e cartório. x_5 |
+| Cartório | Células, batidas, vínculos, chamados | Células, chamados e perguntas | Depois da geração e dos cadastros. `app/ponto/management/commands/processar_cartorio.py:51-71` |
+| Apuração de furos | Pessoas, células e previsto | Furos e chamados | Depois dos três cartórios. x_5 |
+| HE | Batidas, células, decisões, folha | Retrato HE, revogações e recálculo | Depois do cartório e apuração. `app/ponto/services/he_pendente_lavrado.py:125-257` |
+| Supra executor | Células, batidas, chamados | Chamados, perguntas, justificativas | Depois do cartório. x_5 |
+| Vigia do fio | Células, chamados, perguntas, alcance da folha | Saída e carimbo | Depois dos atos que precisa verificar. x_5 |
+| CXR | Espelho, vínculos, batidas, dono da divergência | Snapshot da frota | Depois dos produtores anteriores. `app/ponto/services/cxr_na_lista.py:62-148` |
+| Selo dos leitores | HE, células, fechamento, exportação | Snapshot e eventual relavra HE | Depois de HE e CXR. x_5 |
+| Flip | Batidas, escalas, células | Batidas e trilha | Antes dos vigias que examinam seu resultado. x_5 |
+| Auditoria | Chamados, perguntas, células, decisões | Relatório HTML | Observa os atos anteriores. x_5 |
+| Esmeril | Batidas, células, vínculos, chamados | Lavra global e JSON | Observa o estado acumulado. `app/ponto/services/esmeril_espelho.py:269-301,367-401` |
+
+### A reposição da lavra impede outra forma de paralelismo
+
+São 82 entradas, 81 executadas. Há uma importação inicial e 81 reposições antes das execuções. Cada comando precisa receber a lavra de produção, mesmo que seu antecessor tenha escrito outra lavra. (`bin/sombra.sh:125,465-485,490-511`; x_6).
+
+Repor a lavra enquanto outro comando a consome ou escreve pode alterar o resultado observado. O código documenta uma ocorrência anterior em que a lavra da própria sombra produziu divergência de três colaboradores. (`bin/sombra.sh:490-497`).
+
+A trava é um `flock`, com espera máxima padrão de 1.800 s. Refazer e bloco adquirem a trava em invocações distintas. (`bin/sombra_trava.sh:18-35`, `bin/sombra.sh:573-586`).
+
+**Nenhum par de comandos inteiros teve independência demonstrada para manter a prova atual.** A oportunidade está em dividir o trabalho dentro de um comando, com consolidação antes da publicação e preservação da ordem externa. (x_5; `app/config/crons.py:2077-2092`).
+
+Os primeiros candidatos internos são CXR por colaborador, Esmeril por colaborador e invariantes de leitura da auditoria. Cartório sofre a trava da Empresa, HE exige preservar decisões e recálculos e o selo preserva contadores observados em momentos distintos. (x_5).
+
+## 4. A VM
+
+### Capacidade medida
+
+| Recurso | Informação disponível | Fonte |
+|---|---|---|
+| CPU total | 8 vCPU, 4 núcleos físicos | `bin/recursos.sh:2,30-35`; x_8 |
+| CPU reservada à produção | Threads 0–3 | `bin/recursos.sh:40-41` |
+| CPU compartilhada pelos testes | Threads 4–7, dois núcleos físicos | `bin/recursos.sh:30-41`; x_7 |
+| Teto do processo do ensaio | 1 vCPU | `bin/sombra.sh:183`; x_7 |
+| CPU do processo, amostras | 80,47%–84,29% | x_7 |
+| CPU do banco, amostras | 16,39%–20,65% | x_7 |
+| Consumo conjunto instantâneo | Aproximadamente 1 vCPU | x_7 |
+| RAM do processo | 101,6 MiB | x_7 |
+| RAM do banco | 422,3 MiB, teto de 3 GiB | x_7 |
+| RAM disponível na madrugada | 12.650 MiB | x_7 |
+| RAM disponível às 19:38 | 12.317 MiB | x_8 |
+| Swap em uso às 19:38 | 1.461 MiB | x_8 |
+
+A amostra da madrugada soma 523,9 MiB para ensaio e banco. Ela não estabelece o pico dos comandos pesados. A memória disponível exclusivamente para duas execuções durante a madrugada está [nao verificado]. (x_7).
+
+Existe ainda a cerca declarada da sessão de desenvolvimento, `MemoryHigh=10G`, `MemoryMax=11G`, e afinidade 4–7. Sua alteração exige aval. (`.claude/skills/infra-operacional/SKILL.md:14`).
+
+### Custo de cada arranjo
+
+| Arranjo | CPU | Memória |
+|---|---|---|
+| Cura na origem | Mantém teto de 1 vCPU do ensaio | Pico após a cura [nao verificado] |
+| Dois trabalhadores dentro do mesmo container | Continuam limitados, juntos, a 1 vCPU | Pico [nao verificado] |
+| Dois trabalhadores com teto ampliado | Até 2 vCPU de aplicação, mais PostgreSQL, competindo no mesmo cpuset | Pico [nao verificado] |
+| Duas sombras independentes | Dois processos de aplicação e dois bancos concorrentes | Teto nominal dos dois bancos de 6 GiB. Consumo real [nao verificado] |
+
+Fontes dos limites atuais: `bin/sombra.sh:183-190`, `bin/recursos.sh:40-41,61-81`; x_7.
+
+Há concorrência com suites, baterias e Codex no cpuset de testes. O cron também declara rotinas contínuas de alertas, ausências, vigias, escalonamento e reconciliação a cada 5, 10, 15 ou 30 minutos. (`app/config/crons.py:397-432`; x_7).
+
+### Medição necessária, em uma noite autorizada
+
+- Amostrar por segundo CPU, memória, throttling e pico de cada container, com `docker stats` e os contadores do cgroup.
+- Registrar tempo de CPU, espera por consultas e travas PostgreSQL por comando.
+- Registrar separadamente a reposição da lavra, inicialização do Django e execução do comando.
+- Registrar suites, baterias e crons simultâneos, pressão de memória e espera de disco.
+- Comparar os arranjos sobre a mesma árvore e o mesmo estado inicial da sombra.
+
+São propostas de medição. Os valores correspondentes estão [nao verificado]. O cronômetro atualmente existente começa depois da reposição e antes do `manage.py`. (`bin/sombra.sh:504-511`).
+
+## 5. A volta 2 de 23/12
+
+**A volta 2 pode ser reconsiderada com redução de alcance. A segurança e a economia dessa redução ainda precisam ser provadas.** (`app/docs/RELATO.md:1694`; x_9).
+
+A proposta original introduzia uma opção para começar a apuração do espelho no início da competência, usada por HE e CXR. Hoje o espelho pode começar antes, pelo piso visual. (`app/ponto/services/espelho.py:1267-1309`).
+
+A medição anterior encontrou:
+
+- 15,4 min/noite de economia projetada.
+- Faixa de 14,5 a 16,2 min/noite.
+- 456 de 456 comparações com lavra igual.
+- Comparação incompleta quanto ao ciclo real de revogação, recálculo e publicação.
+
+Fonte: x_9, `app/docs/RELATO.md:1592`.
+
+### O caso raro
+
+Dois vínculos abrangem o mesmo dia e a competência recortada fica sem células. Quando `_julgados` está vazio, a apuração admite a faixa inteira de cada vínculo. O mesmo par pode ser processado duas vezes. (`app/ponto/services/fechamento.py:281-335`).
+
+| Situação | HE |
+|---|---:|
+| Resposta correta para o contraexemplo | 240 min |
+| Resposta duplicada que a volta exporia | 480 min |
+
+Fonte: x_9, `app/docs/RELATO.md:1692-1694`.
+
+A consequência alcança dinheiro porque HE soma os minutos das pontas e a decisão pode gravar esse total, com recálculo. (`app/ponto/services/he_pendente_lavrado.py:60-74,98-117`, `app/ponto/portas/he.py:228-250,542-550`).
+
+A sonda anterior encontrou 98 dias sobrepostos, todos com célula, e zero pessoas no caso raro. A ausência absoluta do caso futuro está [nao verificado]. (x_9).
+
+### Como retirar apenas a parte perigosa
+
+A redução proposta para uma nova volta é:
+
+1. Preservar a janela antiga sempre que houver sobreposição de vínculos no período relevante, usando a autoridade existente de vigência.
+2. Aplicar o recorte apenas onde for demonstrada a equivalência da apuração.
+3. Preservar a alimentação histórica necessária às folgas, CCT, bordas de turno e itens CXR sem dia.
+4. Conservar todos os atos reais de revogação e publicação.
+
+Pontos de mudança candidatos: `app/ponto/services/espelho.py:1267-1309`, `app/ponto/services/he_pendente_lavrado.py:76-95`, `app/ponto/services/cxr_na_lista.py:62-111`. A possibilidade de implementar essa guarda sem ampliar o escopo está [nao verificado].
+
+Retirar somente o recorte de HE e conservar o de CXR também é possível como redução conceitual. O ganho individual de CXR está [nao verificado], e o encerramento anterior já registrou que essa metade ficaria abaixo do mínimo de 15 minutos. (`app/docs/RELATO.md:1694`).
+
+A O69 segue latente e sem autorização de construtor pelo corte de 17/12. A nova proposta deve proteger a resposta existente, sem reabrir A1. (`app/docs/CORTES.md:874`, `app/docs/BA
+
+[truncado em 20000 de 29951 caracteres]
+
+## 26/12 20:37 · sessao 50e26e8c9dd2 · CHAMADO-INTERNO-NA-GAVETA-DO-COLAB · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 4 | commit 177f345b447c2a6b13d03de886271328d359d910 | proximo: bateria de selos na juncao, leitura final opus com APROVA-DIFF | onde: app/chamados/tests/test_chamado_interno_fatia2.py:328
+
+## 1. Universo das portas
+
+Nenhuma porta obrigatória da seção 2 de x_2 ficou aberta, pela leitura estática. A autoridade continua sendo `chamados_do_colab`, definida na fatia 1, com os seis módulos da lista original. `app/chamados/services/janela_colab.py:30-53`
+
+| Porta | Autoridade consultada |
+|---|---|
+| Responder pela tela | `app/chamados/views.py:1151` |
+| Responder pelo app | `app/api/views.py:981` |
+| Marcar lido individualmente | `app/chamados/views.py:1238` |
+| Marcar lidos em lote | `app/chamados/views.py:1255` |
+| Carimbo do GET nativo | `app/api/views.py:1032` |
+| Contadores | `app/chamados/services/pergunta_no_app.py:146` |
+| Correção pelo cartão | `app/chamados/models.py:2720` |
+| Push pelo detalhe | `app/chamados/services/acoes_chamado.py:311` |
+| Push pelo fio | `app/chamados/services/fio.py:1096` |
+
+## 2. Avisos
+
+- Detalhe e fio consultam a autoridade antes de ambos os transportes. No comum, permanecem os títulos, os primeiros 80 caracteres, a URL do Web Push e o tipo FCM anteriores. `app/chamados/services/acoes_chamado.py:311-325`, `app/chamados/services/fio.py:1096-1109`
+- Há um terceiro produtor de mensagem livre do DP, `abrir_chamado_rapido`. Ele trabalha exclusivamente com `mensagem_dp`. O dedup conserva esse módulo no filtro, impedindo reaproveitar um interno. `app/chamados/views.py:1076-1098`, `app/chamados/models.py:1005-1032`
+- Os avisos de regularização, recusa e reabertura comunicam atos relativos à disputa. `app/chamados/services/acoes_disputa.py:131-155,329-335`, `app/chamados/services/validacao.py:1102-1106`
+- Cobrança individual e em massa conservam o texto próprio autorizado pelo aval. `app/chamados/views_cobrar.py:52,137`, `app/comunicados/services.py:85-96`, `app/docs/CORTES.md:2259`
+
+Nenhum produtor identificado ainda envia trecho da conversa de um chamado interno ao titular.
+
+## 3. Contadores
+
+**Item 2 da fila de x_7 respondido.** Uma única contagem sobre chamados acessíveis, vivos e com nota DP não lida alimenta as duas chaves. Responder DP conserva a precedência, a cor e o formato. Ambos os kernels de `/api/me/` consomem essa projeção. `app/chamados/services/pergunta_no_app.py:146-161`, `app/api/views.py:324-327`, `app/api/views_core.py:310-313`
+
+O `_badge_colab` remanescente tem consumidores administrativos. A navbar o utiliza dentro do ramo staff e o painel exige gestor. `app/core/context_processors.py:185-189`, `app/templates/base.html:126,173`, `app/templates/chamados/painel_gestao.html:207`, `app/chamados/views.py:812-816`
+
+A quantidade de comuns antigos ou arquivados continua sob a regra anterior, conforme x_3. `app/docs/CORTES.md:2271`, `app/chamados/services/pergunta_no_app.py:146-150`
+
+## 4. A3 — perguntas
+
+Avisos e API continuam consultando as perguntas pelo universo próprio. Ambas as portas de resposta verificam titularidade e vitalidade da pergunta e chegam ao mesmo escritor. `app/chamados/views.py:640-650,1353-1393`, `app/api/views.py:2480,2585-2615`
+
+O título, a descrição e a conversa do chamado não integram o formulário nem a serialização da pergunta. A API conserva os identificadores de destino. O formulário também conserva o horário previsto usado para orientar a resposta. `app/templates/chamados/partials/_formulario_pergunta.html:6-35,68`, `app/api/views.py:2497-2515`, `app/chamados/services/fio.py:545-574`
+
+A resposta ainda grava sua trilha no chamado vinculado, quando existente, pelo escritor original. `app/chamados/services/disputa_emissao.py:1756-1788`
+
+Há teste pelas duas portas para os seis módulos, com resposta efetivamente gravada. `app/chamados/tests/test_chamado_interno_fatia2.py:221-247`
+
+## 5. Correção pelo cartão
+
+Uma disputa vinculada exclusivamente a internos perde a solicitação de reabertura pelo cartão. A resposta direta à pergunta conserva sua porta própria. Se houver cartão comum elegível, a correção permanece disponível, inclusive quando o chamado-pai é interno. `app/chamados/models.py:2712-2728`, `app/chamados/views.py:1390`, `app/chamados/tests/test_chamado_interno_fatia2.py:250-282`
+
+Os únicos chamadores de produção encontrados de `reabrir_por_colab` são as duas portas do titular. A disponibilidade exibida pelo fio administrativo usa `permite_correcao_no_cartao`, que permanece intacta. `app/chamados/views.py:1448`, `app/api/views.py:2669`, `app/chamados/services/fio.py:268-270,704`
+
+## 6. Gestor que é titular
+
+Conserva acesso e atuação pelo detalhe e pelo fio administrativos. As portas pessoais aplicam o universo do titular. A supressão de push também vale quando o destinatário acumula a função de gestor, conforme o sigilo exigido. `app/chamados/views.py:382-391,750-766,1151`, `app/chamados/tests/test_chamado_interno_fatia2.py:287-311`
+
+## 7. Carimbos
+
+O GET continua carimbando comuns antigos, arquivados e encerrados, inclusive fora da resposta entregue. Exclui os internos. O escritor atualiza exclusivamente carimbos nulos, preservando os anteriores. `app/api/views.py:1032`, `app/chamados/services/nota.py:126-132`, `app/chamados/tests/test_chamado_interno_fatia2.py:136-185`
+
+## 8. Gravação administrativa
+
+- **Detalhe:** grava ocorrência e auditoria antes de consultar a visibilidade. A transição de status e o retorno permanecem fora da guarda do push. `app/chamados/services/acoes_chamado.py:295-342`
+- **Fio:** grava ocorrência, executa a transição existente e conserva o envelope de sucesso ou erro. A guarda envolve exclusivamente os avisos. `app/chamados/services/fio.py:1076-1111`
+
+## 9. Custo
+
+O contador continua sendo um `COUNT` com subconsulta. O carimbo em lote continua sendo um `UPDATE` único. As consultas adicionais de existência acontecem por envio administrativo, e a seleção de cartões corrigíveis acontece por solicitação de correção. Nenhuma consulta nova por linha identificada. `app/chamados/services/pergunta_no_app.py:146-150`, `app/chamados/services/nota.py:126-132`, `app/chamados/services/fio.py:1096`, `app/chamados/models.py:2720`
+
+Tetos declarados continuam em 36 para placar, 54 para painel, 92 para modal, 29 para detalhe de colaborador e 3/12 para navbar. `app/core/tests/test_selo_performance.py:118,145,153,158,278-279`
+
+Medição independente dos tetos [nao verificado].
+
+## 10. Imports
+
+Os imports tardios acrescentados apontam para `chamados_do_colab`, já entregue pela fatia 1 segundo x_7 e o aval fornecido. O módulo importa apenas `timezone` no topo e resolve o modelo dentro da função. Nenhum ciclo novo identificado. `app/chamados/services/janela_colab.py:15,49-53`
+
+A cópia não contém `.git`. A identidade do commit-base e o selo contra o código no ar estão [nao verificado]. [nao verificado]
+
+## 11. Testes e defeitos plantados [nao verificado]
+
+Os nove defeitos de x_8 têm testemunhas comportamentais pelas portas reais.
+
+| Defeito | Teste que acusa | [nao verificado]
+|---|---|
+| `m_api_views_1` | `app/chamados/tests/test_chamado_interno_fatia2.py:126` |
+| `m_api_views_2` | `app/chamados/tests/test_chamado_interno_fatia2.py:169` |
+| `m_chamados_models_1` | `app/chamados/tests/test_chamado_interno_fatia2.py:250` |
+| `m_chamados_services_acoes_chamado_0` | `app/chamados/tests/test_chamado_interno_fatia2.py:287` |
+| `m_chamados_services_fio_0` | `app/chamados/tests/test_chamado_interno_fatia2.py:328` |
+| `m_chamados_services_pergunta_no_app_0` | `app/chamados/tests/test_chamado_interno_fatia2.py:197` |
+| `m_chamados_views_0` | `app/chamados/tests/test_chamado_interno_fatia2.py:122` |
+| `m_chamados_views_1` | `app/chamados/tests/test_chamado_interno_fatia2.py:149` |
+| `m_chamados_views_2` | `app/chamados/tests/test_chamado_interno_fatia2.py:157` |
+
+Nenhum trecho funcional alterado ficou sem mutante correspondente. Os dois testes antigos adaptados preservam as asserções anteriores e acrescentam a conferência da nova dependência. `app/chamados/tests/test_e4b_c6_memoria.py:159-177`, `app/colaboradores/tests/test_ui_painel_mostra_o_app.py:74-113`
+
+A lista x_8, contudo, não inclui os mutantes individuais por canal e por subordinação da gravação propostos em x_6. Execução destes mutantes adicionais [nao verificado].
+
+## 12. Sobra e fila
+
+Nenhum órfão, parâmetro abandonado ou comentário enganoso introduzido identificado nos sítios alterados. `app/chamados/models.py:2708-2728`, `app/chamados/services/acoes_chamado.py:295-342`, `app/chamados/services/pergunta_no_app.py:131-162`
+
+**Fila consolidada — três itens anteriores e um novo:**
+
+1. **CHAMADO-INTERNO-NA-GAVETA-DO-COLAB, fatia 1.** Comparar integralmente as respostas de chamado interno e inexistente. `app/chamados/tests/test_chamado_interno_colab.py:139-168,229-265`
+2. **CHAMADOS-NAO-LIDO-FORA-DA-TELA.** Destino da gaveta para comuns com ticket. `app/templates/chamados/partials/_meus_arquivados.html:29`, `app/chamados/views.py:389-391`
+3. **CHAMADO-INTERNO-NA-GAVETA-DO-COLAB.** Investigar tickets compartilhados. `app/chamados/models.py:53`, `app/chamados/views.py:260-282`. Ocorrência em produção [nao verificado].
+4. **CHAMADO-INTERNO-NA-GAVETA-DO-COLAB, cobertura.** Completar os mutantes individuais de push e gravação propostos em x_6 e conferir explicitamente a trilha administrativa. Os testes atuais verificam mensagem, retorno, canais e status pelo fio. `app/chamados/tests/test_chamado_interno_fatia2.py:287-351`
+
+**Fecho:** leitura estática sem bloqueio. Recorte, mutantes de x_8 e suíte inteira verdes conforme informado. Certificação independente, bateria de selos e caso 4389 pelas portas após o pouso [nao verificado]. [nao verificado]
 
 ## 26/12 20:29 · sessao 97d90eef9515 · EXAME-NOTURNO-SEM-VEREDITO · verificador · origem=Code
 
@@ -1422,108 +1853,4 @@ DIETA-CODEX-1212-0055 | inteira_p1/r.rc | 12/12 | VENCIDA | pouso d3b518723 (app
 DISJUNTOR-B3-TARDIO | ACORDA e V6-FURO-OUTPUT | 04/12 | ARQUIVO | bin/disjuntor.py, V6 fechada sem vez, DISJUNTOR congelada; rever destino (app/docs/BACKLOG.md:2483,2589).
 E2-PAI-FECHADO-COM-DISPUTA-VIVA | lei E2 | 30/11 | LEI | quatro perguntas do dossiê e registro sem construir (app/docs/RELATO.md:13212; app/docs/BACKLOG.md:2388).
 
-## 26/12 19:13 · sessao d19c4709589f · - · - · origem=Ronald (tmux)
-
-44 entradas. VENCIDA 24 | ARQUIVO 1 | LEI 0 | PALAVRA 5 | OBRA 8 | PROVA 4 | SO-ORDEM 2.
-
-EC141-JORNADA-42H-1012-1110 | construtor_txt12_l1 | 26/12 17:33 | VENCIDA | rc=0 às 19:07:11 (logs/EC141-JORNADA-42H-1012-1110/construtor_txt12_l1/r.rc:1); colher o cadastro conforme app/docs/BACKLOG.md:2044.
-
-EMENDA-V3-1212-1845 | conferência | 12/12 18:42 | PROVA | Falta rc; excluível por substituição expressa (app/docs/BACKLOG.md:3397).
-
-EMENDA-V3-1212-1850 | conferência | 12/12 18:45 | VENCIDA | logs/EMENDA-V3-1212-1850/confere/r.rc:1, rc=0; superada (app/docs/BACKLOG.md:3396).
-
-EMENDA-V3-1212-1950 | conferência | 12/12 19:56 | VENCIDA | logs/EMENDA-V3-1212-1950/confere/r.rc:1, rc=0; superada (app/docs/BACKLOG.md:3394).
-
-EMENDA-V3-1212-2015 | inteira_k1 | 13/12 13:26 | VENCIDA | logs/SELOS-DE-HOST-VERMELHOS-NO-MAIN/inteira_k1/r.rc:1, rc=0; pouso 9a9ce8eb9 (app/docs/BACKLOG.md:3393).
-
-ENTRADA-COM-APETITE | construtor_ea1 | 20/12 19:21 | VENCIDA | logs/ENTRADA-DE-OBRA-1112-1620/construtor_ea1/r.rc:1, rc=0 às 19:26:15.
-
-ENTRADA-LOTE-2312 | lote 2 | 23/12 14:09 | VENCIDA | logs/ENTRADA-LOTE2-2312/r.rc:1, rc=0 às 14:29:33.
-
-ENTRADA-LOTE2-2312 | resultado da leitura | 23/12 14:09 | VENCIDA | logs/ENTRADA-LOTE2-2312/r.rc:1, rc=0 às 14:29:33.
-
-ESCADA-PELA-COTA-1312-1825 | LIMPEZA-3-ORIGEM | 18/12 23:32 | VENCIDA | Pouso f1be46164 em 24/12 (app/docs/BACKLOG.md:3029).
-
-ESCOPO-POR-BASE | contrato_2612 | 26/12 19:06 | OBRA | Falta resultado do contrato de recorte dos leitores de escala, logs/ESCOPO-POR-BASE/contrato_2612/r.rc ausente (app/docs/BACKLOG.md:2946).
-
-ESCREVER-CORTA-PAUTA-EM-SILENCIO | censo_1 | 17/12 14:26 | VENCIDA | logs/ESCREVER-CORTA-PAUTA-EM-SILENCIO/censo_1/r.rc:1, rc=0; fechada sem obra (app/docs/BACKLOG.md:1854).
-
-ESMERIL-DA-FABRICA | inteira_reg6 | 26/12 18:57 | OBRA | Falta inteira do registro para certificar a árvore antes do pouso, logs/ESMERIL-DA-FABRICA/inteira_reg6/r.rc ausente (app/docs/BACKLOG.md:3025).
-
-EXAME-NOTURNO-SEM-VEREDITO | HAIKU-OPERADOR-PERGUNTA | 26/12 04:56 | ARQUIVO | eval/harness.py e eval/juiz.py em comum; extensão da parte (f) (app/docs/RELATO.md:23773).
-
-FANTASMAS-CRONICOS-1212-1312 | sonda | 12/12 13:15 | VENCIDA | logs/FANTASMAS-CRONICOS-1212-1312/sonda/r.rc:1, rc=0; tabela colhida (app/docs/RELATO.md:9536).
-
-FERIADO-L097-HERANCA-D1 | DIFF na sombra | 06/12 14:47 | PROVA | Falta DIFF próprio da comp 10; herança afeta HE100 no motor (app/docs/BACKLOG.md:2375).
-
-FILA-LIVRE | entrada_hj068 | 20/12 20:05 | VENCIDA | logs/FILA-LIVRE/entrada_hj068/r.rc:1, rc=0 às 20:05:07.
-
-FIO-DUP | ! B3 | 04/12 00:00 | PALAVRA | Protegida pelo aval desta leitura; resposta e pouso be537f593 registrados (app/docs/RELATO.md:12135,13497).
-
-FOLHA-GESTAO-ETAPA-2 | vez atrás da PILHA | 26/12 13:49 | SO-ORDEM | Deixar na vez, tela de consulta independente do escritor da batida (app/folha/views_gestao.py:55; app/ponto/registro_batida.py:276).
-
-GESTAO-DE-CAMPO-PAGINA-UNICA | construtor_l2 | 26/12 19:06 | OBRA | rc=2 em logs/GESTAO-DE-CAMPO-PAGINA-UNICA/construtor_l2/r.rc:1; falta resultado válido do lote 2 (app/docs/BACKLOG.md:3063).
-
-GRADE-FOLGA-GERADOR | lista do DP | 19/12 17:56 | PROVA | Fora da entrada, depende de nova evidência do defeito no gerador (app/docs/BACKLOG.md:1134; [nao verificado: retorno do DP]).
-
-HAIKU-OPERADOR-PERGUNTA | construtor_v3b | 26/12 18:36 | OBRA | Falta resultado da cura e suas provas antes de juntar (app/docs/BACKLOG.md:3066; logs/HAIKU-OPERADOR-PERGUNTA/construtor_v3b/r.rc ausente).
-
-HAIKU-OPERADOR | HAIKU-OPERADOR-PERGUNTA | 26/12 02:01 | OBRA | A etapa de perguntas implementa os leitores oficiais que compõem os olhos da obra maior (app/docs/CORTES.md:928,2106).
-
-HOLERITE-SHARE-WEBVIEW | verif_c1 | 13/12 07:45 | VENCIDA | logs/HOLERITE-SHARE-WEBVIEW/verif_c1/r.rc:1, rc=0; pouso ffbefbfed (app/docs/BACKLOG.md:2009).
-
-HOOK-STOP-9G-1012-1335 | vaga depois dos produtos | 13/12 05:26 | SO-ORDEM | Soltar pouso quando pronto, mantendo a fila; nenhum conflito específico provado (app/docs/BACKLOG.md:3021; [nao verificado: diffs pendentes]).
-
-INSTRUMENTO-SO-COM-EFEITO | inteira_pouso3_p2 | 03/12 17:32 | VENCIDA | logs/INSTRUMENTO-SO-COM-EFEITO/inteira_pouso3_p2/r.rc:1, rc=0 cert=0; pouso 0dc008ed3, x_2.
-
-INTERVALO-ABAIXO-DO-MINIMO-1112-0912 | pouso_comboio7 | 13/12 09:47 | OBRA | logs/INTERVALO-ABAIXO-DO-MINIMO-1112-0912/pouso_comboio7/r.rc:1, rc=3; falta recibo do comboio completo; pouso próprio 149a38f6d consta (app/docs/BACKLOG.md:3008).
-
-INTERVALO-SEM-PREVISTO | E4B e SMOKE | 04/12 08:07 | VENCIDA | E4B dd003c450 e SMOKE 557110fab pousadas (app/docs/RELATO.md:6708,6830).
-
-JUIZ-VE-AVAIS-1112-2245 | censo do disjuntor | 11/12 22:47 | VENCIDA | Censo rc=0 (app/docs/RELATO.md:8453); pouso 40e30c8b8, x_2.
-
-JULGA-B3-INCREMENTAL | pouso SELO-LE-O-RELATO-ROTACIONADO | 06/12 20:02 | VENCIDA | Pouso próprio 6f2df8585 e efeito medido (app/docs/BACKLOG.md:2429).
-
-JUSTIFICATIVA-ADMIN-FORA-DA-PORTA | pouso_j1 | 16/12 19:23 | VENCIDA | logs/JUSTIFICATIVA-ADMIN-FORA-DA-PORTA/pouso_j1/r.rc:1, rc=0, 076f44eb1.
-
-JUSTIFICATIVA-PAGA-O-PERIODO | dossie_2312 | 23/12 14:48 | VENCIDA | logs/JUSTIFICATIVA-PAGA-O-PERIODO/dossie_2312/r.rc:1, rc=0; entrada concluída (app/docs/BACKLOG.md:2576).
-
-LACO-SUITE-1112-0820 | pouso | 11/12 08:37 | VENCIDA | f02977b26 no ar (app/docs/BACKLOG.md:2998).
-
-LEI-PELO-CODEX-1112-0120 | pouso | 11/12 08:37 | VENCIDA | 0844e7bab no ar (app/docs/RELATO.md:7889); a trava é o recibo, não uma decisão de lei.
-
-LEIS-NA-VOLTA | ! B3-NAO-SEI-TRIAGEM | 04/12 13:21 | PALAVRA | Inteira verde, pouso sujeito ao B3 (app/docs/RELATO.md:23079,23111).
-
-LIMPEZA-1-1212-0850 | inteira_k1 | 13/12 13:26 | VENCIDA | rc=0, pouso 9a9ce8eb9 (app/docs/BACKLOG.md:3361).
-
-LIMPEZA-2-ALARME-1212-0850 | inteira_k1 | 13/12 13:26 | VENCIDA | rc=0, pouso 9a9ce8eb9 (app/docs/BACKLOG.md:3362).
-
-LIMPEZA-3-DISCO-1212-0935 | censo | 12/12 09:33 | VENCIDA | logs/LIMPEZA-3-DISCO-1212-0935/censo/r.rc:1, rc=0; substituída (app/docs/BACKLOG.md:3402).
-
-LIMPEZA-3-DISCO-1212-1318 | passada da retenção | 13/12 18:29 | PROVA | Falta comprovar baixa das 101 cópias após pouso e136489d6 (app/docs/BACKLOG.md:3401; [nao verificado: efeito da retenção]).
-
-LISTA-DE-QUARENTENA | ordem | 30/11 00:51 | OBRA | Depende do juiz colab_em_quarentena que deve nascer na QUARENTENA-DO-COLAB (app/docs/BACKLOG.md:837,929).
-
-LOST-UPDATE-AUSENCIA | ! Ronald B3 | 14/12 03:09 | PALAVRA | Protegida pelo aval desta leitura; Ronald respondeu e o pouso 1b3b1f618 consta (app/docs/RELATO.md:637,11702).
-
-MAIN-ESCALA | resposta ao ! | 04/12 10:47 | PALAVRA | Protegida pelo aval desta leitura; resposta E4B-NAMEERROR corrigiu a premissa (app/docs/PROMPTS.md:3487).
-
-MAPA-TRAVAS | corte de ordem | 20/12 18:31 | PALAVRA | Entrada concluída, as filhas dependem de corte para entrar na ordem (app/docs/BACKLOG.md:2234,2239).
-
-MENOS-E-MAIS-1112-1615 | confere_pousam_ja | 11/12 17:36 | VENCIDA | logs/MENOS-E-MAIS-1112-1615/confere_pousam_ja/r.rc:1, rc=0; pouso 50a0afb51, x_2.
-
-MOTOR-PASSA-O-TURNO-A-VOLTA | INTERVALO-PRE-ASSINALADO-CONTRATO | 20/12 03:52 | OBRA | INTERVALO pousada d45c06645 (app/docs/BACKLOG.md:2962); fatia da DIA, requer medida residual da volta do intervalo (app/docs/BACKLOG.md:959; app/escala/regua_defesa.py:454).
-
-## 26/12 19:12 · sessao c646377c4d47 · - · - · origem=Ronald (tmux)
-
-Conferidas as 12 portas de escala, todas ainda sem recorte por ator. A fatia está registrada expressamente em `app/docs/BACKLOG.md:2946` e ratificada em `app/docs/CORTES.md:2242`.
-
-Há três condicionantes para o contrato:
-
-- A conta de gestão ligada ao colaborador pelo campo não é reconhecida hoje como `supervisor_posto`. A UI de usuários não oferece esse perfil. `app/colaboradores/models.py:668-687`, `app/colaboradores/mixins.py:154-179,221-229`, `app/core/views_usuarios.py:35-59`.
-- O juiz de pessoas usa posto cadastral, enquanto as telas mostram posto do vínculo de escala. O RED precisa cobrir a divergência entre eles. `app/colaboradores/mixins.py:258-260`, `app/escala/views.py:166-189`, `app/escala/views_plano_folgas.py:61-76`.
-- `ver_escalas` também abre o Copiloto, cuja autorização atual permite ferramentas sem recorte individual. A obra própria está registrada. O isolamento dessa porta é condição adicional de entrega. `app/core/ia_acoes.py:11-15,34-37,63-69`, `app/core/views_ia.py:882-886`, `app/docs/BACKLOG.md:832`.
-
-A lista detalhada das 12 portas e respectivos RED foi encaminhada ao agente principal. Contagem de escala para o censo ampliado, 15 entradas: as 12 portas, o contador semanal já em x2, Cadastro x Realidade HTML/PDF e a leitura de vínculo no Django admin. `app/escala/urls.py:8-39`, `app/escala/services/semana_do_posto.py:232-259`, `app/escala/views.py:746-772`, `app/escala/admin.py:30-44`.
-
-_7229 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7231 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

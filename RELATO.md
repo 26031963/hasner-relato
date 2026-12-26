@@ -1,4 +1,6 @@
-PAREI: ! CLEAR | espera Ronald
+PAREI: censo-CRON-NAO-CABE-SOMBRA-155-MIN | espera Codex
+
+RESPONDIDA por Ronald (20:35 26/12, avais RETOMA-VAGA e COLHE-AUTO: colher, despachar e rearmar; o contexto segue): antes: PAREI: ! CLEAR | espera Ronald
 
 RESPONDIDA por clear_auto (20:15 26/12, clear feito, fila retomada pelo HANDOFF-SESSAO.md): antes: PAREI: ! CLEAR | espera Ronald
 
@@ -19647,6 +19649,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**26/12 20:36:22 disjuntor (NEGOU CENSO)** -- agente principal -- Agent general-purpose -- alvo sha1:d0c40722d5 (46 car., na trilha privada)
+
 **26/12 19:52:13 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:b08458a9f5 (54 car., na trilha privada)
 
 **26/12 19:27:04 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:708d3e921f (2068 car., na trilha privada)
@@ -24492,3 +24496,15 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 20:21 DESPACHO EXAME-NOTURNO-SEM-VEREDITO: releitura da cura -> Codex verificador (v1/verif)
 - 20:21 ACHADO, fila da EXAME-NOTURNO-SEM-VEREDITO: eval/gerador.py nao abre (41 medidores sem descricao; regra de um corte de 08/09), e runs/geradas_hoje.json e de 09/09; ninguem via porque o noturno engolia o erro
 - 20:21 pronto para clear: nenhum agente vivo, tudo destacado com r.rc. No ar: CHAMADO-INTERNO e1 (recorte, volta, releitura), GAVETA p19, GESTAO l2/r2 e construtor_l3, EC141 txt12_l1 e construtor_txt12_l2, EXAME-NOTURNO v1/verif, reconferencia da GRADE e contrato_b. Esperam o Ronald: ESMERIL-DA-FABRICA e a conta de gestao da ESCOPO-POR-BASE
+- 20:40 avais RETOMA-VAGA e COLHE-AUTO repetidos (20:35); o contexto segue; colhido e despachado abaixo
+- 20:40 colhido GRADE-DA-MADRUGADA-25-MIN-2612-1940 r.rc (20:29 rc=0): conferencia verde, 0 divergencias, recibo gravado; a D1 foi retirada pelo Codex
+- 20:40 DESPACHO CRON-NAO-CABE-SOMBRA-155-MIN: a grade dos cinco horarios, em copia nova -> opus construtor (crons.py); o contrato de encurtar o ensaio -> Codex leitura, no ar
+- 20:40 colhido EXAME-NOTURNO-SEM-VEREDITO v1/verif/r.rc (20:29 rc=0): bloqueia 4, fila 9. Curados na volta 2, e83a5b418: noite que cai na abertura tem relatorio, relatorio sai antes da investigacao, numero dentro de outro nao absolve (3 de 301 absolvicoes das 94 noites guardadas). O quarto, as perguntas do exame no diario do chat, e de antes da obra: fila
+- 20:40 DESPACHO EXAME-NOTURNO-SEM-VEREDITO: releitura da volta 2 de 2 -> Codex verificador (v2/verif)
+- 20:40 colhido EC141-JORNADA-42H-1012-1110 txt12_l1/volta/r.rc (20:26 rc=1): 1 selo de host vermelho, inventario de dado pessoal sem o motivo da carga semanal
+- 20:40 DESPACHO EC141-JORNADA-42H-1012-1110: uma linha em bin/sombra_regras_pessoais.py -> Codex construtor (construtor_txt12_l1c)
+- 20:40 colhido CHAMADO-INTERNO-NA-GAVETA-DO-COLAB e1/r1/r.rc (20:32 rc=0), e1/volta/r.rc (20:32 rc=0) e e1/verif/r.rc (20:37 rc=0): suite inteira 22107 verde, 9 defeitos pegos, releitura sem bloqueio, fila 4
+- 20:40 DESPACHO CHAMADO-INTERNO-NA-GAVETA-DO-COLAB: bateria de selos (e1/host_v1) -> VM | leitura final -> opus verificador
+- 20:40 colhido CENTRAL-DE-ACAO-GAVETA p19/r1/r.rc (20:22 rc=0), p19/defeitos/r.rc (20:35 rc=1) e p19/verif/r.rc (20:35 rc=3): 251 testes verdes, 18 de 20 defeitos pegos; faltam testes para v_sem_porta_libera e v_aviso_escondido
+- 20:40 DESPACHO CENTRAL-DE-ACAO-GAVETA: so os dois testes -> Codex construtor (construtor_v3c)
+- 20:40 colhido GESTAO-DE-CAMPO-PAGINA-UNICA l2/r2/r.rc (20:35 rc=0): os quatro defeitos caem; o construtor do lote 3 abriu
