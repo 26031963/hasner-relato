@@ -1,7 +1,78 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 07:04** · publicado em **26/12/2026 07:03** (UTC-3)
+> Ultima resposta processada: **26/12/2026 07:07** · publicado em **26/12/2026 07:08** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 07:07 · sessao 907e340b56a6 · CENTRAL-DE-ACAO-GAVETA · sonda · origem=Code
+
+RESUMO: achado | proximo: conferir a sonda.py e apurar os fechados | onde: app/chamados/catalogo/motor.py:30
+
+## 1. Estoque de `gps_ausente`
+
+| Estado | Chamados |
+|---|---:|
+| registrado | 12 |
+| fechado | 21 |
+| resolvido | 17 |
+| **Total** | **50** |
+
+Confere: 12 + 21 + 17 = 50. O catálogo considera `registrado` um estado vivo. `(app/chamados/catalogo/motor.py:24)`
+
+- Vivos: **12 chamados, 12 pessoas**. `(app/chamados/models.py:52)`
+- Vivos com verbo: **0**. `(app/chamados/catalogo/natureza.py:21)`
+- Pessoas sem nenhum outro caso com verbo: **0**, conforme a saída fornecida. O filtro utilizado pela sonda está [nao verificado].
+
+## 2. Vivos por mês do fato
+
+| Mês | Vivos | Entregue ou paga | Fora dela |
+|---|---:|---:|---:|
+| 2026-11 | 5 | 0 | 5 |
+| 2026-12 | 6 | 0 | 6 |
+| None | 1 | 0 | 1 |
+| **Total** | **12** | **0** | **12** |
+
+O cruzamento acima decorre do total entregue ou pago ser 0. As 12 pessoas estão fora desse conjunto. A soma mensal confere: 5 + 6 + 1 = 12. `(app/chamados/juizes.py:177,2676)`
+
+- Com `batida_id` no contexto: 12.
+- Com célula: 0.
+- Causa do dia `None`: [nao verificado].
+
+O juiz determina a competência pelo fato datado mais recente. A ausência de fato datado fica fora do conjunto pago. A marca de pagamento externo também conta como competência paga. `(app/chamados/juizes.py:2651,2676; app/folha/services/competencia_paga.py:30)`
+
+## 3. Criados e resolvidos por mês
+
+| Mês | Criados | Resolvidos |
+|---|---:|---:|
+| 2026-05 | 6 | 2 |
+| 2026-06 | 20 | 10 |
+| 2026-07 | 8 | 4 |
+| 2026-08 | 3 | 1 |
+| 2026-10 | 1 | [nao verificado] |
+| 2026-11 | 6 | [nao verificado] |
+| 2026-12 | 6 | [nao verificado] |
+| **Total** | **50** | **17** |
+
+As duas séries conferem com os respectivos totais. Os campos de referência são `criado_em` e `resolvido_em`. `(app/chamados/models.py:74,81)`
+
+| Via dos resolvidos | Chamados |
+|---|---:|
+| admin | 12 |
+| legado | 5 |
+| **Total** | **17** |
+
+Confere: 12 + 5 = 17. A via `legado` identifica encerramentos cuja via original não pôde ser derivada na migração. `(app/chamados/migrations/0039_a3_via_backfill.py:9,28)`
+
+Via discriminada por mês: [nao verificado].
+
+**Achado:** existem também 21 `fechado`. O código considera tanto `resolvido` quanto `fechado` encerramentos. A distribuição mensal e as vias desses 21 estão [nao verificado]. `(app/chamados/catalogo/motor.py:30)`
+
+## 4. Conferência dos critérios
+
+- **Verbos:** a partição consulta os créditos das perguntas e aplica o catálogo, que classifica `gps_ausente` como auditoria, com verbo `None`. `(app/chamados/services/raiox.py:65; app/chamados/services/verbos.py:34,47; app/chamados/catalogo/natureza.py:72)`
+- **Outros casos com verbo:** o mapa também pode conter `arquivado` e `historico`. É necessário conferir como a sonda tratou essas categorias e qual universo de chamados consultou. `(app/chamados/services/verbos.py:48)`
+- **Universo:** a saída informa `CONCLUIU universo=50 erros=0`. Todas as somas apresentadas fecham.
+
+A `sonda.py` não foi localizada na cópia disponibilizada. As definições do código foram conferidas. A correspondência integral entre essas definições e os filtros efetivamente executados em produção permanece [nao verificado].
 
 ## 26/12 07:04 · sessao f63ef39cb65a · CENTRAL-DE-ACAO-GAVETA · leitura · origem=Code
 
@@ -1489,85 +1560,4 @@ São **29 dias de 21 pessoas** no universo fornecido. A autorização de HE e os
 
 **29 casos respondidos, com as condições e lacunas acima.** Somente leitura dos documentos autorizados e cálculo sobre x_1. Nenhum arquivo criado, editado ou apagado.
 
-## 26/12 04:38 · sessao da9605969e49 · V3-BATERIA-DE-CASOS-PELA-REGRA · verificador · origem=Code
-
-RESUMO: verde | fila 0 | commit a1175d306c687d71f3aa333b23d6c60b5b353f20 | proximo: selos de host, suite inteira da árvore de pouso e opus final | onde: CLAUDE.md:175-178
-
-**O motivo que retirou o col1023 do lote anterior foi corrigido.** O teste reproduz o turno fechado e certifica a resposta da regra nas fronteiras contratadas. `app/ponto/tests/test_v3_col1023_particao_calculador.py:38-114`.
-
-## 1. Fidelidade da montagem
-
-- A entrada de 12/11 está gravada no banco de teste e permanece fora do recorte entregue ao motor. O teste confere explicitamente as batidas desse recorte. `app/ponto/tests/test_v3_col1023_particao_calculador.py:45-53`.
-- O provedor `ultima_batida` consulta a mesma autoridade usada pelo fechamento, sem corte temporal. `app/ponto/turnos.py:3032-3038`, `app/ponto/services/fechamento.py:345-348,869-872,1007-1010`.
-- O pareador usa o fato posterior para fechar o turno na saída de 06/11. O teto de fechamento é **500 + 240 = 740 minutos**, suficiente para o par de 500,8402 minutos. Isso também corrige a referência a 680 minutos no laudo anterior. `app/ponto/turnos.py:73-89,1141-1173`.
-- O teste exige turno fechado, as duas pontas reais e efetivas e exatamente um período pertencente ao dia 06/11. A geometria coincide com a sonda fornecida. `app/ponto/tests/test_v3_col1023_particao_calculador.py:63-75`, `x_2_dia_real_do_motor.txt:6-7`.
-
-Os elementos fictícios e as simplificações da montagem estão declarados no cabeçalho. `app/ponto/tests/test_v3_col1023_particao_calculador.py:7-10`.
-
-## 2. Gabaritos pela regra
-
-| Conta | Resultado |
-|---|---:|
-| Distância da entrada ao marco | 279,8769167 min |
-| Distância da saída ao marco | 279,0367167 min |
-| Duração real | 8h20min50,412s |
-| 30.050,412 segundos ÷ 60 | **500,8402 min** |
-| Previsto (500 − 60) | 440 min |
-
-Fonte das entradas da conta: `app/ponto/tests/test_v3_pausa_l084.py:73-80`, `app/ponto/tests/test_v3_col1023_particao_calculador.py:39-41`.
-
-- **Pausa zero.** As duas pontas excedem 180 minutos de distância dos respectivos marcos. A L-084 recusa o cadastro como descrição desse turno, inclusive para desconto da pausa pré-assinalada. `app/docs/LEIS.md:118`, `app/docs/PROMPTS.md:3996`.
-- **Pontualidade zero.** A L-084 determina a dispensa. A L-093 também limita o desconto a zero, pois o trabalhado supera o previsto em 60,8402 minutos. `app/docs/LEIS.md:113,118`.
-- **Janela HE.** A L-084 precede a janela e preserva as pontas reais. `app/docs/PROMPTS.md:250`.
-- **Partição.** Um par fechado, carimbado, crescente, identificado e único exige o censo `(1, 0, 0, 0, 0, 0)`. `app/docs/LEIS.md:119`, `app/ponto/calculador/periodo.py:661-667,751-766,822`.
-- **Publicação.** Os mesmos 500,8402 minutos são exigidos no calculador e no `DiaPago` do oráculo, pelas portas usadas pelo fechamento. `app/ponto/tests/test_v3_col1023_particao_calculador.py:78-114`, `app/ponto/services/fechamento.py:1526-1555`.
-
-Os gabaritos atendem à L-110 e ao item 13 da LEI-AKITA. `app/docs/LEIS.md:138`, `CLAUDE.md:40-48`.
-
-## 3. Pino, gêmeo e mutantes
-
-O pino cobra a acusação de Cadastro x Realidade com o dia, as duas pontas reais e os respectivos marcos cadastrados. A resposta decorre da L-084 e do corte que exige a identidade do dia. `app/docs/LEIS.md:118`, `app/docs/PROMPTS.md:1482`, `app/ponto/tests/test_v3_col1023_particao_calculador.py:116-124`.
-
-A causa da ausência é demonstrável pelo código. A saída próxima das 18:00 faz o calculador retirar o marco de saída. A comparação das duas pontas deixa de produzir a acusação. `app/ponto/calculador/regras.py:284-289`, `app/ponto/motor_calculo_v2.py:2334-2337,2360-2376`.
-
-O gêmeo primeiro confirma a existência do dia, o trabalhado e os descontos. Somente então exige a ausência da chave CxR. Quando a acusação aparecer, o gêmeo falhará. Quando aparecer integralmente correta, o pino também sinalizará sucesso inesperado. `app/ponto/tests/test_v3_col1023_particao_calculador.py:78-88,116-128`.
-
-| Mutante de x_5 | Guarda que o combate |
-|---|---|
-| M1 — ignorar fato posterior | Identidade do par e turno fechado, teste:63-69 | [nao verificado]
-| M2 — fechado classificado como aberto | Censo da releitura, teste:99-100 | [nao verificado]
-| M3 — descartar par fechado | Presença do dia e trabalhado, teste:83-85 | [nao verificado]
-
-As mortes dos três mutantes e o vermelho sem o pino foram informados no pedido. Seus resultados de execução e respectivas linhas de falha estão [nao verificado]. As guardas acima estão no arquivo `app/ponto/tests/test_v3_col1023_particao_calculador.py:63-100`.
-
-## 4. Limites declarados
-
-A intra indenizada e a HE estão expressamente fora do caso. Nenhuma asserção fixa valores para essas rubricas. Os mapas vazios da lavratura também estão declarados como simplificação. `app/ponto/tests/test_v3_col1023_particao_calculador.py:9-10,78-114`.
-
-## 5. Mensagem do commit [nao verificado]
-
-Cada afirmação do anexo x_4 confere com o código e o contrato.
-
-| Afirmação | Prova |
-|---|---|
-| Turno fechado como no dado real | `turnos.py:1151-1173`, `x_2_dia_real_do_motor.txt:6` |
-| Fato posterior pelo provedor do fechamento | `fechamento.py:869-872` |
-| 500,8402 minutos e descontos zero | `LEIS.md:113,118`, `PROMPTS.md:3996` |
-| Um relido, zero abertos | `test_v3_col1023_particao_calculador.py:99-100` |
-| Dia publicado nas duas fronteiras | `test_v3_col1023_particao_calculador.py:83-85,107-114` | [nao verificado]
-| CxR pinada com gêmeo | `test_v3_col1023_particao_calculador.py:116-128` |
-| Só teste | `x_4_commit.diff`, arquivo de teste novo de 128 linhas | [nao verificado]
-
-A cópia está sem metadados Git. A comparação independente do commit com `07a8a4017` está [nao verificado].
-
-## 6. Triagem pelo PRINCÍPIO 7b
-
-**Bloqueios novos: 0. Achados novos de fila: 0.**
-
-A pendência de CxR já identificada tem dono ESTRUTURA e destino na cura correspondente da v3. As perguntas de intra e HE permanecem registradas para resolução posterior. `app/ponto/tests/test_v3_col1023_particao_calculador.py:10,116-128`.
-
-**Parecer favorável à continuidade do rito de pouso**, condicionado aos portões ainda pendentes. `CLAUDE.md:166-178`, `.claude/skills/cura-e-selos/SKILL.md:50-57`.
-
-Suite inteira, selos de host, opus final e ensaio do dia estão [nao verificado]. [nao verificado]
-
-_7064 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7065 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

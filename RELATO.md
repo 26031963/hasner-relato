@@ -19543,6 +19543,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**26/12 07:08:17 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:81cf9a83ea (430 car., na trilha privada)
+
 **26/12 07:02:56 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:a154e5181e (4635 car., na trilha privada)
 
 **26/12 06:54:50 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:e9f4954644 (456 car., na trilha privada)
@@ -23658,6 +23660,10 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 07:01 DESPACHO CENTRAL-DE-ACAO-GAVETA: B1 a B5 (atos no servidor) -> Codex construtor_v1a | B6, B8 a B11 e B13 (gaveta, lista, calendario) -> Codex construtor_v1b | B7, alcance do gps_ausente no item (4) do aval -> Codex leitura lei_b7 | B12, casos de origem no navegador contra as portas de teste -> Codex construtor, depois de juntar os dois lotes
 - 07:01 PUXADA CENTRAL-DE-ACAO-GAVETA -> vaga 1 (construtor_v1a); construtor_v1b espera o portao das 07:30 ou a vaga 1
 - 07:02 colhido CENTRAL-DE-ACAO-LISTA dossie_c1/r.rc (06:59 rc=0): dossie pronto, 11 secoes. A unica pergunta e encaixe tecnico (PARADA 5), decidida | contestavel: com varias perguntas pendentes no chamado, a coluna Chegou e viu mostra a da pergunta que a gaveta abre por padrao; se essa nao espera o colaborador, fica vazia. Construtor so depois do pouso da CENTRAL-DE-ACAO-GAVETA
+- 07:06 colhido CENTRAL-DE-ACAO-GAVETA lei_b7/r.rc (07:04 rc=0): lacuna real no item (4) do aval. O gps_ausente e registro, sem verbo, e a lista so traz caso com verbo; a gaveta sabe mostra-lo e nada leva ate ele. Lidas CORTES 2037, 2040, 2044 e 2050, L-001, L-002, L-004, L-007, L-081 e REGISTRADO-NAO-E-VIVO: nenhuma diz por onde ele entra. DESPACHO CENTRAL-DE-ACAO-GAVETA: contagem em producao, so leitura -> Codex sonda lei_b7_n; com o numero a pergunta sobe ao topo
+- 07:06 colhido PERGUNTA-CHEGOU-E-VIU p8/r1/r.rc (07:03 rc=0): controle 410 testes OK, ruff limpo; sem a cura caem 3, as da regra da hora (apareceu antes de chegou)
+- 07:07 colhido PERGUNTA-CHEGOU-E-VIU p8/inteira_v1/r.rc (07:06 rc=0): suite inteira verde em 683049706, 22086 testes
+- 07:07 DESPACHO PERGUNTA-CHEGOU-E-VIU: leitura final -> opus verificador, pedido em final/q_p8.md, laudo em final/laudo_p8.md; pouso montado em p8/pouso_v1 e ainda nao largado (espera laudo; o lancador confere mutantes, selos e o saldo da V3)
 - 04:21 CENTRAL-DE-ACAO-GAVETA: 8 dos 18 primeiros mutantes sobrevivem (a02, a04, a06, a07, a09, a10, b01, b03), a maioria de permissao: o codigo recusa, falta teste que prove, e o pronto do aval cobra a prova. A primeira leitura do verificador foi segurada antes de largar (superado CENTRAL-DE-ACAO-GAVETA p4/verif_v3/r.rc (04:21 rc=9)); com o placar dos 80, uma parte (k) so de testes no Codex, e so entao a leitura. Nao gasta volta do teto: a primeira leitura ainda nao houve.
 - 00:52 (26/12) DESPACHO CHEGOU-E-VIU-DOIS-PONTOS-2612-0055: conferencia -> Codex verificador (andando) | volta -> Codex construtor, em copia nova sobre a SUPERVISORES 0da974207 | verificador -> Codex | leitura final -> outro opus
 - 00:52 (26/12) DESPACHO PISTA-PESO: dossie do pouso B -> Codex (dossie_pouso_b, andando)
