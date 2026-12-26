@@ -19597,6 +19597,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**26/12 16:56:48 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:7fd1071cc6 (2596 car., na trilha privada)
+
 **26/12 16:49:10 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:fc5a03f3b9 (656 car., na trilha privada)
 
 **26/12 16:11:04 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:2292846433 (48 car., na trilha privada)
@@ -24136,6 +24138,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 16:48 CHAMADO-INTERNO-NA-GAVETA-DO-COLAB fatia 1: o commit passa a ser efae3ebb2 (arvore ccc5fb92c). Dois testes novos cairiam pelo motivo errado: a resposta falsa do GLPI tinha um campo que o GLPI de verdade nao devolve. Agora ela sai do formatador real; o codigo de producao nao mudou. Parei as provas do 3dd60c8d0 (a1_parado_1) e larguei todas de novo. Nenhum verificador tinha lido, a volta segue sendo a primeira
 - 16:52 HAIKU-OPERADOR-PERGUNTA: provas da volta 3 armadas (recorte, testes novos no codigo anterior, 66 defeitos plantados com 19 novos, volta do meio, releitura do Codex pelo item (8) do aval). Mensageria e exame verdes (553 testes; 46 do exame). Tudo atras do recorte da fatia 1 do CHAMADO-INTERNO
 - 16:52 CENTRAL-DE-ACAO-GAVETA: juncao p18 armada sobre a fatia 1; ela larga a suite inteira sozinha quando os dois verificadores liberarem, e a bateria so depois da fatia 1 no ar. A LISTA passou a esperar o pouso da p18
+- 16:55 colhido CHAMADO-INTERNO-NA-GAVETA-DO-COLAB a1/r1/r.rc (16:55 rc=9): parado por mim. O recorte derrubou dois testes vizinhos, os dois de forma: um le a ordem das linhas de detalhe_chamado, o outro usa um chamado de mentira sem .objects. As portas respondem certo. PUXADA CHAMADO-INTERNO-NA-GAVETA-DO-COLAB -> vaga 1: construtor_b1 acerta a forma sem mexer nos testes vizinhos. A suite inteira do efae3ebb2 segue, para mostrar todos os vizinhos de uma vez
+- 16:55 CHAMADO-INTERNO-NA-GAVETA-DO-COLAB: caso de origem repetido na sombra pelas portas de verdade, com o codigo de hoje: a gaveta mostra o 4389 e o endereco abre (logs/sigilo_portas_1_antes.out). A mesma medida nas 514 pessoas, sem e com a cura, esta rodando. O pedido da fatia 2 esta escrito; ela espera a resposta sobre a bolinha do menu
 - 16:10 colhido, no ar: os selos sairam da VM as 16:09 e cinco pedidos ao Codex largaram: as duas conferencias, brief_v3a, o construtor da PWA e a sonda dos nao lidos
 - 04:21 CENTRAL-DE-ACAO-GAVETA: 8 dos 18 primeiros mutantes sobrevivem (a02, a04, a06, a07, a09, a10, b01, b03), a maioria de permissao: o codigo recusa, falta teste que prove, e o pronto do aval cobra a prova. A primeira leitura do verificador foi segurada antes de largar (superado CENTRAL-DE-ACAO-GAVETA p4/verif_v3/r.rc (04:21 rc=9)); com o placar dos 80, uma parte (k) so de testes no Codex, e so entao a leitura. Nao gasta volta do teto: a primeira leitura ainda nao houve.
 - 00:52 (26/12) DESPACHO CHEGOU-E-VIU-DOIS-PONTOS-2612-0055: conferencia -> Codex verificador (andando) | volta -> Codex construtor, em copia nova sobre a SUPERVISORES 0da974207 | verificador -> Codex | leitura final -> outro opus

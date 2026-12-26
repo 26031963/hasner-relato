@@ -1,7 +1,20 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 16:45** · publicado em **26/12/2026 16:46** (UTC-3)
+> Ultima resposta processada: **26/12/2026 16:57** · publicado em **26/12/2026 16:57** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 16:57 · sessao c7341a67e07c · CHAMADO-INTERNO-NA-GAVETA-DO-COLAB · construtor · origem=Code
+
+RESUMO: verde | bloqueia 0 | proximo: Code certificar recorte e mutantes | onde: app/chamados/views.py:248
+
+- Detalhe por ticket volta a ter o redirecionamento local como primeiro `if`, preservando a recusa 404. `app/chamados/views.py:253`.
+- Detalhe local passa a classe ao `get_object_or_404` para gestores e o universo do titular para os demais. `app/chamados/views.py:389`.
+- Teste novo cobre os seis módulos internos e chamados comuns, exigindo 404, ausência de gravação e nenhuma chamada ao GLPI. `app/chamados/tests/test_chamado_interno_colab.py:185`.
+- Mutantes propostos: substituir o universo filtrado pelo queryset irrestrito no detalhe por ticket e pela classe irrestrita no detalhe local. A morte dos mutantes está [nao verificado].
+- Os dois testes vizinhos permanecem intactos. `app/core/tests/test_selo_volta_ao_contexto.py:608`, `app/ponto/tests/test_saida_noturna_c48_sem_banco.py:243`.
+- Sintaxe conferida em memória e diff restrito aos dois arquivos autorizados. Suíte e caso 4389 pela porta real [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=app/chamados/services/janela_colab.py:49, testemunha=universo acessível ao titular, RED=app/chamados/tests/test_chamado_interno_colab.py:185, quem-mais-le=app/chamados/views.py:251,390, juizes novos=0, padrao=juiz unico.
 
 ## 26/12 16:45 · sessao 72b43bb89b8c · PWA-CIRCULO-TEXTO-INTERVALO · verificador · origem=Code
 
@@ -1459,82 +1472,4 @@ RESUMO: bloqueia 1 | proximo: Code executar RED, verde e mutante no Chromium | o
 
 LEI-AKITA: origem=app/templates/core/dashboard_colaborador_v2.html:38, testemunha=app/ponto/services/tela_de_bater.py:29, RED=app/core/tests/test_circulo_de_bater_geometria.py:84, quem-mais-le=app/templates/ponto/bater_ponto_v2.html:116, juizes novos=0, padrao=Single Source of Truth.
 
-## 26/12 16:12 · sessao 0fe507c91d39 · CHAMADOS-NAO-LIDO-FORA-DA-TELA · sonda · origem=Code
-
-RESUMO: achado | proximo: decisão do Ronald | onde: app/chamados/services/pergunta_no_app.py:145
-
-## 1. Motivos
-
-Dados da sonda fornecida de 26/12 às 16:09, sem verificação independente em produção.
-
-| Motivo | Chamados | Pessoas |
-|---|---:|---:|
-| Aberto antes do período corrente | 173 | 135 |
-| Arquivado | 59 | 48 |
-| Interno do admin | 41 | 40 |
-| Outro | 0 | 0 |
-| **Total** | **273** | **194** |
-
-- A soma fecha: 173 + 59 + 41 = 273.
-- As pessoas aparecem em mais de um grupo. São 223 participações e 194 pessoas distintas.
-- Dos 428 chamados não lidos, 155 aparecem na tela e 273 ficam fora.
-- A contagem bateu com o juiz em **220 de 220 colaboradores**, sem erros. O juiz conta chamados vivos com pelo menos uma mensagem do DP não lida. `app/chamados/services/pergunta_no_app.py:145`
-
-## 2. O colaborador deveria ler?
-
-- **Interno do admin:** não. A regra escrita atribui esses chamados ao admin e exclui seus módulos da lista do colaborador. O aval também determina que nada do chamado interno seja mostrado. O erro está na contagem. `app/chamados/services/janela_colab.py:18-37`, `app/docs/CORTES.md:1882`
-- **Arquivado:** sim, para consultar a conversa. O arquivamento pode ser feito pelo gestor ou automaticamente pelo sistema. Quem arquivou os 59 casos da sonda é [nao verificado]. `app/chamados/views_arquivar.py:26-49`, `app/chamados/management/commands/arquivar_prescritos.py:85-101`
-- **Antigo:** sim. A regra preserva a lista principal do período corrente e destina os demais chamados à gaveta de consulta. `app/chamados/services/janela_colab.py:49-72`
-
-**A gaveta Arquivados já permite encontrar os antigos e arquivados.** Mostra os 50 mais recentes, permite busca por datas e leva ao detalhe, onde aparece a conversa. Porém, esse caminho não carimba as mensagens como lidas. `app/chamados/views_arquivar.py:197-220`, `app/templates/chamados/partials/_meus_arquivados.html:9-39`, `app/chamados/views.py:586-589`, `app/templates/chamados/detalhe_local.html:93-122`
-
-**Achado adicional:** a gaveta também pode expor chamados internos do admin, pois consulta todos os chamados que ficaram fora da lista principal. O detalhe verifica a titularidade, sem excluir os módulos internos. `app/chamados/views_arquivar.py:207-209`, `app/chamados/views.py:396-405`
-
-## 3. Pessoa do DP × sistema
-
-| Motivo | Classificados como pessoa do DP | Classificados como sistema |
-|---|---:|---:|
-| Antigo | 172 | 1 |
-| Arquivado | 59 | 0 |
-| Interno | 41 | 0 |
-| **Total da sonda** | **272** | **1** |
-
-O critério da sonda é insuficiente para distinguir autoria humana de texto automático:
-
-- O arquivamento gera texto automático assinado pelo usuário que executou a ação, sem chave de evento. `app/chamados/views_arquivar.py:44-49`
-- Comandos de arquivamento também gravam mensagens dessa forma. `app/chamados/management/commands/arquivar_sem_dia_irrecuperavel.py:101-103`
-- Mensagens históricas podem não ter chave, e usuários removidos podem deixar a autoria vazia. `app/chamados/services/nota.py:11-24`, `app/chamados/models.py:1896`
-
-Portanto, **272 e 1 são as classificações dos chamados pela sonda**. Quantas mensagens foram efetivamente escritas por uma pessoa é [nao verificado].
-
-## 4. Menor cura na origem
-
-1. **Internos:** excluí-los da contagem, da gaveta e do acesso ao detalhe pelo colaborador, reutilizando a regra existente. `app/chamados/services/janela_colab.py:30-37`
-2. **Arquivados e antigos:** preservar o período atual e destacar os não lidos na gaveta existente, usando o mesmo juiz de visibilidade. `app/chamados/views_arquivar.py:207-218`
-3. Carimbar a leitura ao abrir a conversa da gaveta, pela porta existente. `app/chamados/services/nota.py:126`
-4. Corrigir também a leitura do aplicativo nativo, que hoje carimba inclusive mensagens de chamados que não entregou à tela. `app/api/views.py:1006,1031`
-5. Devolver o número ao ícone após provar que o colaborador consegue zerá-lo. `app/docs/CORTES.md:1874,1880`
-6. Estimativa de **1 volta para a correção restrita ou até 2 voltas para a solução completa**. [nao verificado]
-
-Só corrigir a contagem é insuficiente para devolver o número com segurança. Existe também o problema do registro de leitura. `app/templates/chamados/meu_atendimento.html:161-178`, `app/api/views.py:1031`
-
-## 5. Obra viva no caminho
-
-A CENTRAL-DE-ACAO-LISTA altera a Resolver, que já consome funções de `fio.py`. `app/chamados/views_resolver.py:94-99`, `app/chamados/services/resolver.py:143`
-
-A CENTRAL-DE-ACAO-GAVETA também tem alteração registrada em `fio.py`. `app/docs/RELATO.md:23807`
-
-Alterações diretas da LISTA em `janela_colab.py`, `pergunta_no_app.py` ou `views_arquivar.py` são [nao verificado].
-
-**Ordem:** PERGUNTA-CHEGOU-E-VIU → CENTRAL-DE-ACAO-GAVETA → CENTRAL-DE-ACAO-LISTA → fatia 1 da velocidade → esta cura, mediante aval. `app/docs/CORTES.md:2167`, `app/docs/BACKLOG.md:3040,3060`
-
-## 6. Pergunta para o Ronald
-
-Ronald, hoje há 273 chamados com mensagens não lidas fora da lista principal, envolvendo 194 pessoas, pela sonda fornecida.
-
-- **A —** Contar somente os chamados da lista principal. Corrige o número para 194 pessoas. Custo estimado de 1 volta. [nao verificado]
-- **B —** Corrigir os chamados internos e facilitar a leitura das mensagens antigas e arquivadas pela gaveta que já existe. São 194 pessoas afetadas, das quais entre 154 e 183 têm mensagens nesses dois grupos, pelos totais da sonda. Custo estimado de até 2 voltas. [nao verificado]
-
-**Recomendo B.** Preserva o acesso às mensagens que o colaborador pode precisar ler e permite que ele próprio zere o número de Chamados. `app/docs/CORTES.md:1874,1880`
-
-_7178 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7179 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
