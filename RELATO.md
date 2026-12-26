@@ -19553,6 +19553,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**26/12 12:58:50 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:9421443202 (3592 car., na trilha privada)
+
 **26/12 10:39:52 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:6b9c1253dc (608 car., na trilha privada)
 
 **26/12 10:36:32 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:750a28357c (1022 car., na trilha privada)
@@ -23851,6 +23853,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 12:49 colhido TRES-RESPOSTAS-2612-1245 r.rc (12:48 rc=0): conferencia do aval verde, divergencias 0, observacoes 12; a 7 vai ao contrato da rescisao: gerado o mensal, o K10 da a competencia como paga para a empresa inteira, e o desligado que ficou fora do mensal nao teria por onde sair
 - 12:49 DIA-DA-BATIDA-JUIZ-UNICO item (1) do aval: medida de hoje feita, 8 de 8 lidas, nenhuma sai no TXT da 12 (linha PODE-EMITIR acima); nada gravado
 - 12:50 colhido CENTRAL-DE-ACAO-GAVETA construtor_v2b/r.rc (12:48 rc=0): lista, numeros e paginas (B9, B10) curados na copia, com varredura da classe e 9 testes novos ou invertidos; diff lido inteiro pela sessao; vai a commit e espera o construtor_v2a para juntar
+- 12:52 DESPACHO HAIKU-OPERADOR-PERGUNTA volta 2 de 2: app/ -> Codex construtor (construtor_v2a) | mensageria/ e eval/ -> sessao, RED antes. PUXADA HAIKU-OPERADOR-PERGUNTA -> vaga 1
+- 12:58 colhido CENTRAL-DE-ACAO-GAVETA construtor_v2a/r.rc (12:50 rc=0): lote A lido inteiro; conferencia corrigiu tres pontos (caso com ticket no GLPI nao se responde pela gaveta, como no fio; minutos da HE lidos antes da trava; campo de tela que so teste lia) e juntou com o lote B em 34f7b8def, sem conflito. Largados: testes (p14/r1), 38 defeitos de proposito (p14/mr1), 53 das voltas anteriores (p14/mr2) e os testes novos no codigo da volta 1 (p14/red)
 - 04:21 CENTRAL-DE-ACAO-GAVETA: 8 dos 18 primeiros mutantes sobrevivem (a02, a04, a06, a07, a09, a10, b01, b03), a maioria de permissao: o codigo recusa, falta teste que prove, e o pronto do aval cobra a prova. A primeira leitura do verificador foi segurada antes de largar (superado CENTRAL-DE-ACAO-GAVETA p4/verif_v3/r.rc (04:21 rc=9)); com o placar dos 80, uma parte (k) so de testes no Codex, e so entao a leitura. Nao gasta volta do teto: a primeira leitura ainda nao houve.
 - 00:52 (26/12) DESPACHO CHEGOU-E-VIU-DOIS-PONTOS-2612-0055: conferencia -> Codex verificador (andando) | volta -> Codex construtor, em copia nova sobre a SUPERVISORES 0da974207 | verificador -> Codex | leitura final -> outro opus
 - 00:52 (26/12) DESPACHO PISTA-PESO: dossie do pouso B -> Codex (dossie_pouso_b, andando)
