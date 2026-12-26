@@ -1,7 +1,61 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 04:56** · publicado em **26/12/2026 04:56** (UTC-3)
+> Ultima resposta processada: **26/12/2026 05:32** · publicado em **26/12/2026 05:33** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 05:32 · sessao 65df614a751b · CENTRAL-DE-ACAO-GAVETA · construtor · origem=Code
+
+RESUMO: achado | proximo: Code certificar os REDs e sessão decidir os achados | onde: app/ponto/views.py:2786
+
+### Achados D-6
+
+- **Ausência:** sem permissão, as duas portas devolvem 302 sem mensagem de recusa. `app/ponto/views.py:2786`, `:2891`.
+- **GPS ausente:** o catálogo exclui esse motivo da fila, embora o aval preveja sua decisão na gaveta. `app/chamados/catalogo/natureza.py:21`, `:44`, `:63`.
+- **Régua:** os POSTs de corroborar e realocar não conferem o estado de cobrança do chamado. `app/chamados/views.py:477`, `:488`. Efeito em execução [nao verificado].
+
+### D-0 — Prazo
+
+Cura aplicada em [smoke_processo.py](core/tests/smoke_processo.py:15), preservando `monotonic()`.
+
+RED proposto em `app/core/tests/test_smoke_processo_prazo.py:12`. O mutante remove `freezegun.configure`. O teste exige estouro do prazo antes da escrita da marca de conclusão.
+
+**Imports tardios sob congelamento encontrados:**
+
+- `app/chamados/tests/test_resolver_decide.py:1232`, `:1339`.
+- `app/chamados/tests/test_atalho_he_na_central.py:581`.
+
+Se ocorrerem como primeiro import do módulo, a configuração chega depois do início do congelamento. Ordem efetiva na suíte [nao verificado]. [nao verificado]
+
+### Os 16 mutantes
+
+| Mutante | Equivalente? | Teste destinado a matar o mutante ou guarda anterior | [nao verificado]
+|---|---|---|
+| a02 | Não | `test_resolver_decide.py::HoraExtraTest.test_he_exige_o_acesso_a_resolver_e_a_acao_de_autorizar` — linha 640. |
+| a04 | Não | `test_resolver_decide.py::ExcecaoTest.test_aprovar_excecao_exige_a_pessoa_do_endereco_e_o_papel` — linha 366. |
+| a06 | Não | Mesmo teste de a04, pela retirada da guarda do papel. | [nao verificado]
+| a07 | Não | Mesmo teste de a02, pela exibição indevida do botão ao leitor da folha. | [nao verificado]
+| a09 | Sim | `app/chamados/services/painel.py:155` limita a consulta a VIVOS, conforme `app/chamados/catalogo/motor.py:24`. |
+| a10 | Não | `test_resolver_decide.py::PortasDaGavetaTest.test_ausencia_exige_editar_ausencias_na_gaveta_e_nas_duas_portas` — linha 825. |
+| b01 | Não | `test_resolver_decide.py::TelaDoCasoTest.test_abre_primeiro_a_respondida_e_so_oferece_correcao_para_hora` — linha 440. |
+| b03 | Não | `test_resolver_decide.py::TelaDoCasoTest.test_horario_implausivel_pede_motivo_na_gaveta_e_na_porta` — linha 460. |
+| b06 | Não | Mesmo teste de b01, pela abertura indevida da pergunta sem resposta. | [nao verificado]
+| b90 | Sim | `app/chamados/services/resolver_caso.py:54` e `app/chamados/juizes.py:1601` excluem perguntas validadas. |
+| c01 | Sim | `app/chamados/catalogo/natureza.py:21`, `:44`, `:63` excluem GPS ausente da fila. |
+| c02 | Não | `test_resolver_decide.py::GpsTest.test_batida_alheia_nao_aparece_nem_pode_ser_retratada` — linha 94. |
+| d01 | Não | `test_resolver_decide.py::PortasDaGavetaTest.test_referencia_a_dia_alheio_nao_oferece_decisao_da_ausencia` — linha 855. |
+| d07 | Não | `test_resolver_decide.py::PortasDaGavetaTest.test_regua_registrada_nao_oferece_as_acoes_da_regua_em_cobranca` — linha 905. |
+| f06 | Não | `test_resolver_decide.py::HoraExtraTest.test_dia_decidido_fora_do_periodo_nao_abre` — linha 671. |
+| f07 | Não | `test_resolver_decide.py::HoraExtraTest.test_retrato_de_outra_pessoa_nao_pode_alimentar_a_decisao` — linha 682. |
+
+No d01, a guarda da raiz protege o caso comum. O teste cobre também um dia alheio cujo documento referencia uma raiz da própria pessoa, relação permitida pelo FK. `app/ponto/models.py:806`, `app/chamados/services/resolver_caso.py:134`, `:141`. Existência desse caso em produção [nao verificado].
+
+### Entrega ao Code
+
+- [smoke_processo.py](core/tests/smoke_processo.py:15)
+- [test_smoke_processo_prazo.py](core/tests/test_smoke_processo_prazo.py:12)
+- [test_resolver_decide.py](chamados/tests/test_resolver_decide.py:94)
+
+Sintaxe AST e `git diff --check` conferidos. Suíte, REDs e execução dos mutantes [nao verificado], conforme o rito solicitado. Nenhuma alteração em código de produção. [nao verificado]
 
 ## 26/12 04:56 · sessao d2cf20a9060b · EXAME-NOTURNO-SEM-VEREDITO · leitura · origem=Code
 
@@ -1729,12 +1783,4 @@ CxR deve identificar o dia e as pontas reais pela L-084 e `PROMPTS.md:1482`. A i
 
 Não executei a montagem e não escrevi arquivos. Na leitura inicial, uma janela de 149 linhas extrapolou a dieta solicitada. [nao verificado]
 
-## 26/12 04:04 · sessao 9a7c09db5bc6 · - · - · origem=Ronald (tmux)
-
-Item 2 tem defeito estrutural confirmado. A sonda proposta chama o fechamento em modo de leitura, recolhe os insumos reais sem nova apuração do motor e executa as mesmas portas do calculador utilizadas na lavratura. `app/ponto/services/fechamento.py:1389-1395,1526-1535`.
-
-A ausência de rubrica de um dia creditado também pode provocar a recusa da lavratura integral do oráculo, preservando os dados anteriores. A incidência e os minutos afetados permanecem [nao verificado]. `app/ponto/services/dia_pago.py:331-340,381-384`.
-
-Enviei ao agente principal o script completo, a extensão para medir a classe L-084 fechada e as referências. Nenhum arquivo foi escrito.
-
-_7047 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7048 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
