@@ -23531,6 +23531,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 03:41 colhido V3-BATERIA-DE-CASOS-PELA-REGRA laco_l3/r.rc (03:36 rc=0): DECIDIDO PELA LEI ENTRADA-DE-OBRA (5): reduzir aos tres arquivos aprovados e registrar o saldo | contestavel. Sai o col1023, que montava aberto um turno que o dia real tem fechado.
 - 03:41 V3-BATERIA-DE-CASOS-PELA-REGRA: copia reduzida 461c19bfe (arvore 02625e219, 3 commits em linha sobre a main 07a8a4017, os 3 arquivos identicos aos aprovados). Largados inteira_k, host_k e pouso_k; o B3 solta so com o laudo novo de outro opus.
 - 03:41 colhido CENTRAL-DE-ACAO-GAVETA construtor_i/r.rc (03:39 rc=0): entrega dos 12 contratos, em conferencia.
+- 03:46 CENTRAL-DE-ACAO-GAVETA: parte (i) conferida e guardada em d44bdbad8 (refs/rescaldo/gaveta-i): os 12 contratos curados no codigo, nenhum contrato tocado, ruff limpo; o MAPA conta 2 portas novas. Largados p3/volta_v2, p3/r1, p3/mr1 (80 mutantes) e p3/verif_v2 (primeira leitura do Codex, so com r1 e volta). A volta aceita um unico vermelho, o test_os6 da base.
+- 03:46 CENTRAL-DE-ACAO-GAVETA: achado meu no lancador da p2: as listas NF e NV nao estavam definidas, e os dois controles rodavam a suite sem recorte na pista 2; na p3 elas estao definidas.
 - 00:52 (26/12) DESPACHO CHEGOU-E-VIU-DOIS-PONTOS-2612-0055: conferencia -> Codex verificador (andando) | volta -> Codex construtor, em copia nova sobre a SUPERVISORES 0da974207 | verificador -> Codex | leitura final -> outro opus
 - 00:52 (26/12) DESPACHO PISTA-PESO: dossie do pouso B -> Codex (dossie_pouso_b, andando)
 - 00:57 colhido HAIKU-OPERADOR-PERGUNTA-2612-0020 r.rc (00:51 rc=1): vermelho, 6 divergencias, voltou ao chat (PAREI no topo)

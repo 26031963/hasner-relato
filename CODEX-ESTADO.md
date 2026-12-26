@@ -1,7 +1,349 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 03:39** · publicado em **26/12/2026 03:39** (UTC-3)
+> Ultima resposta processada: **26/12/2026 03:47** · publicado em **26/12/2026 03:46** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 03:47 · sessao 90c0a49f54f4 · HAIKU-OPERADOR-PERGUNTA · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar RED-CERTO e conferir o custo residual de D-11 | onde: app/ponto/precedencia.py:434
+
+## Entrega por arquivo
+
+| Arquivo | Alteração |
+|---|---|
+| `app/core/ia_catalogo.py:580` | Descritor do catálogo, rótulos das colunas, apresentação textual, escolhas resolvidas e retoques de datas e saldo. |
+| `app/core/views_ia.py:886` | Entrada do catálogo pelo chat, precedência, desempate, continuidade e proteção do histórico enviado ao serviço. |
+| `app/core/intake.py:208` | Reconhecimento dos pedidos de relatório, lista e arquivo. |
+| `app/ferias/situacao.py:323` | Avisos de agendamento em lote, com a função singular delegando à plural. |
+| `app/core/tests/test_ia_catalogo_chat.py:22` | 23 testes pela rota real, com o serviço em duble. |
+| `app/core/tests/test_ia_catalogo.py:1016` | Testes do descritor e custo por janela. Atualização das expectativas diretamente modificadas por D-10, D-11 e D-15. |
+| `app/core/tests/test_ia_demora_nao_e_indisponivel.py:24` | Duble do descritor e atualização do corpo esperado. |
+| `app/ferias/test_a3_situacao_de_ferias.py:750` | Comparação dos avisos em lote com a implementação singular anterior. |
+
+Os oito arquivos passaram por `ast.parse` e `git diff --check`. RED executado, Ruff, mutantes e suíte [nao verificado]. [nao verificado]
+
+## Achado de D-11
+
+A plural executa uma chamada de `fatos_do_periodo` para a janela inteira e carrega as colisões uma vez. A parada antecipada foi retirada. `app/ferias/situacao.py:323`, `app/core/ia_catalogo.py:550`.
+
+Contudo, a autoridade existente ainda possui chamadas internas que podem fazer o número de consultas crescer:
+
+- Cálculo do dia sem célula previamente gerada. `app/ponto/precedencia.py:434`.
+- Consulta individual de feriado por vínculo. `app/escala/models.py:1518`, `app/escala/models.py:1550`.
+- Consulta do nome de cada feriado encontrado. `app/ponto/precedencia.py:495`, `app/core/feriados.py:108`.
+
+O teste de 30 e 300 dias cobre a montagem sem escala. A constância para todos os cadastros permanece [nao verificado]. Os sítios que precisam ser examinados para completar essa garantia estão fora dos arquivos autorizados nesta parte. [nao verificado]
+
+## Contrato D-1 para a sessão
+
+O core envia `cliente`, `pergunta`, `historico`, `catalogo` e, quando presente, `pedido_anterior`. O descritor nasce em `app/core/ia_catalogo.py:637`. O transporte está em `app/core/views_ia.py:1001`.
+
+Exemplo completo de corpo, com nomes inventados e cadastro ilustrativo contendo dois tipos médicos [nao verificado].
+
+```json
+{
+  "cliente": "juliani",
+  "pergunta": "agora só do posto Jardim",
+  "historico": [],
+  "pedido_anterior": {
+    "assunto": ["ausencia"],
+    "pessoas": ["Maria Silva", "João Reis"],
+    "recorte": {"tipo": "medico"},
+    "periodo": {"inicio_dia": 13, "fim_dia": 22},
+    "saida": ["resposta", "pdf"]
+  },
+  "catalogo": {
+    "versao": 1,
+    "hoje": "2026-12-26",
+    "saidas": ["resposta", "lista", "pdf", "csv"],
+    "assuntos": {
+      "ausencia": {
+        "rotulo": "ausência",
+        "descricao": "Lançamentos de ausências e atestados, total de lançamentos e dias, por tipo.",
+        "filtros": {
+          "empresa": null,
+          "praca": null,
+          "posto": null,
+          "tipo": {
+            "medico": "Todos os tipos médicos (atestados e declarações)",
+            "atestado": "Atestado médico",
+            "declaracao": "Declaração de comparecimento"
+          },
+          "situacao": {
+            "aguardando_documento": "Aguardando documento do colaborador",
+            "aguardando_decisao": "Aguardando decisao do DP",
+            "aprovada": "Aprovada"
+          }
+        },
+        "colunas": {
+          "pessoa": "Pessoa",
+          "tipo": "Tipo",
+          "data": "Data",
+          "data_fim": "Data final",
+          "dias": "Dias",
+          "dias_no_periodo": "Dias no período",
+          "situacao": "Situação",
+          "documento": "Documento"
+        },
+        "uma_pessoa": false,
+        "colunas_com_periodo": ["dias_no_periodo"],
+        "sentido_periodo": "recente"
+      },
+      "ferias": {
+        "rotulo": "férias",
+        "descricao": "Agendamentos de férias e saldo atual por pessoa ou posto.",
+        "filtros": {
+          "empresa": null,
+          "praca": null,
+          "posto": null,
+          "situacao_ferias": {
+            "agendado": "Agendado",
+            "em_gozo": "Em gozo",
+            "concluido": "Concluído"
+          }
+        },
+        "colunas": {
+          "pessoa": "Pessoa",
+          "inicio": "Início",
+          "fim": "Fim",
+          "dias": "Dias",
+          "dias_no_periodo": "Dias no período",
+          "situacao": "Situação",
+          "aviso_emitido": "Aviso emitido",
+          "periodo_aquisitivo": "Período aquisitivo"
+        },
+        "uma_pessoa": false,
+        "colunas_com_periodo": ["dias_no_periodo"],
+        "sentido_periodo": "recente"
+      },
+      "escala": {
+        "rotulo": "escala",
+        "descricao": "Escala vigente e histórico de vínculos de escala.",
+        "filtros": {"empresa": null, "praca": null, "posto": null},
+        "colunas": {
+          "pessoa": "Pessoa",
+          "escala": "Escala",
+          "horario": "Horário",
+          "posto": "Posto",
+          "de": "De",
+          "ate": "Até"
+        },
+        "uma_pessoa": false,
+        "colunas_com_periodo": [],
+        "sentido_periodo": "recente"
+      },
+      "cadastro": {
+        "rotulo": "cadastro",
+        "descricao": "Cadastro atual e situação das pessoas.",
+        "filtros": {
+          "empresa": null,
+          "praca": null,
+          "posto": null,
+          "situacao_cadastro": {
+            "ativo": "Ativo",
+            "afastado": "Afastado",
+            "ferias": "Em ferias",
+            "desligado": "Desligado"
+          }
+        },
+        "colunas": {
+          "matricula": "Matrícula",
+          "nome": "Nome",
+          "empresa": "Empresa",
+          "posto": "Posto",
+          "escala": "Escala",
+          "sistema": "Plataforma",
+          "situacao": "Situação",
+          "admissao": "Admissão"
+        },
+        "uma_pessoa": false,
+        "colunas_com_periodo": [],
+        "sentido_periodo": "recente"
+      },
+      "conselho_escala": {
+        "rotulo": "conselho de escala",
+        "descricao": "Qual escala se aplica melhor à pessoa segundo as batidas e propostas abertas.",
+        "filtros": {"empresa": null, "praca": null, "posto": null},
+        "colunas": {"pessoa": "Pessoa", "conselho": "Conselho"},
+        "uma_pessoa": true,
+        "colunas_com_periodo": [],
+        "sentido_periodo": "recente"
+      },
+      "conselho_ferias": {
+        "rotulo": "conselho de férias",
+        "descricao": "Até três datas para dar férias, com avisos e colegas fora.",
+        "filtros": {
+          "empresa": null,
+          "praca": null,
+          "posto": null,
+          "dias": [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30]
+        },
+        "colunas": {
+          "pessoa": "Pessoa",
+          "inicio": "Início",
+          "fim": "Fim",
+          "dias": "Dias",
+          "avisos": "Avisos",
+          "fora": "Colegas fora"
+        },
+        "uma_pessoa": true,
+        "colunas_com_periodo": [],
+        "sentido_periodo": "proximo"
+      }
+    },
+    "periodos": [
+      null,
+      {"inicio": "2026-12-13"},
+      {"inicio": "2026-12-13", "fim": "2026-12-22"},
+      {"inicio_dia": 13},
+      {"inicio_dia": 13, "fim_dia": 22},
+      {"mes": 12},
+      {"ano": 2026},
+      {"mes": 12, "ano": 2026},
+      {"mes": 12, "inicio_dia": 13},
+      {"mes": 12, "ano": 2026, "inicio_dia": 13, "fim_dia": 22}
+    ],
+    "regra_periodo": "Os períodos são exemplos de forma. Use as datas pedidas; sem período, use null. Sem mês, vale o início mais recente ou o próximo, conforme o assunto. O intervalo de datas é inclusivo.",
+    "periodo_por_assunto": {
+      "por_assunto": {
+        "ausencia": {"inicio_dia": 13},
+        "conselho_ferias": {"inicio_dia": 13}
+      }
+    },
+    "recortes_pessoa": "Empresa, praça e posto aceitam ID ou nome cadastral exato."
+  }
+}
+```
+
+Exemplo de corpo devolvido pelo serviço para a continuidade ilustrada. `app/core/views_ia.py:1017`.
+
+```json
+{
+  "pedido": {
+    "assunto": ["ausencia"],
+    "pessoas": ["Maria Silva", "João Reis"],
+    "recorte": {
+      "tipo": "medico",
+      "posto": "Jardim"
+    },
+    "periodo": {
+      "inicio_dia": 13,
+      "fim_dia": 22
+    },
+    "saida": ["resposta", "pdf"]
+  }
+}
+```
+
+Os filtros são cumulativos. As duas pessoas continuam sujeitas ao recorte solicitado e à visibilidade do usuário. `app/core/ia_catalogo.py:798`.
+
+Retornos compatíveis com o serviço anterior e com a recusa nova, respectivamente. `app/core/views_ia.py:1024`.
+
+```json
+{"resposta": "A fila tem 3.", "motivo": "ok"}
+```
+
+```json
+{"motivo": "fora_do_catalogo"}
+```
+
+A compatibilidade do serviço novo recebendo o corpo antigo está representada no duble. A implementação real desse lado pertence à sessão. `app/core/tests/test_ia_catalogo_chat.py:339`.
+
+## Testes e RED esperado [nao verificado]
+
+A tabela descreve o motivo esperado de cada RED. A execução fica para o Code [nao verificado].
+
+| Teste | O que acusa sem a cura | [nao verificado]
+|---|---|
+| `test_ia_catalogo_chat.py:73` | Resposta do modelo em vez da contagem oficial, ausência de auditoria ou escrita indevida. |
+| `:96` | Perda de pessoa, período, duração ou seleção de colunas. |
+| `:110` | Conselho ausente ou repetição textual das linhas. |
+| `:127` | Relatório, lista ou arquivo interceptado pelo intake. |
+| `:139` | Ação legítima com menção a lista ou arquivo desviada ao serviço. |
+| `:155` | Homônimo escolhido automaticamente ou desempate inválido. |
+| `:174` | Perda da segunda ambiguidade ou ampliação dos candidatos. |
+| `:191` | Pendência sobrevivendo a pergunta nova. |
+| `:201` | Seleção de pessoa cuja visibilidade foi revogada. |
+| `:210` | Perda da continuidade após recusa ou reaproveitamento indevido depois de trocar pessoas. |
+| `:226` | Novo desempate apesar da mesma lista de pessoas. |
+| `:236` | Continuidade indevida após resposta convencional. |
+| `:246` | Relatório preenchendo a data de uma ação em andamento. |
+| `:258` | Confirmação de proposta anterior à consulta. |
+| `:272` | Permissão concedida pela união das ações. |
+| `:283` | Pedido torto ou assunto desconhecido sem recusa apropriada. |
+| `:293` | Regressão do serviço antigo ou indisponibilidade. |
+| `:301` | Resultado longo voltando ao modelo, inclusive com lembrete e sessão nova. |
+| `:326` | Entrega de dado diante de falha na auditoria. |
+| `:333` | Pessoa inexistente sem sugestão de nomes semelhantes. |
+| `:339` | Texto ou proposta do modelo prevalecendo sobre o pedido estruturado. |
+| `:362` | Fala parcialmente cortada, com marca preservada, chegando ao serviço. |
+| `:373` | Resultado guardado na sessão ou perda dos parâmetros de desempate. |
+| `test_ia_catalogo.py:1016` | Divergência entre descritor e validação, ou ausência de novo tipo médico cadastrado. |
+| `test_ia_catalogo.py:1040` | Crescimento de consultas entre janelas de 30 e 300 dias na montagem sem escala. |
+| `ferias/test_a3_situacao_de_ferias.py:815` | Divergência dos avisos oficiais em 60 dias, inclusive recusa, folga, feriado e colisões. |
+
+## Casos de origem
+
+Exemplos ilustrativos, derivados das montagens dos testes, sem prova de execução [nao verificado]. [nao verificado]
+
+**(b) Quantos atestados tem Maria Silva?** (`app/core/tests/test_ia_catalogo_chat.py:73`)
+
+> Maria Silva tem 1 lançamento médico, 14 dias, desde 10/02/2026, no histórico inteiro. Por tipo: Atestado médico: 1 lançamento, 14 dias. Aguardando documento: 0. Aguardando decisão: 0. Férias e rejeitadas ficam fora.
+>
+> Pessoa: Maria Silva — Jardim | Tipo: Atestado médico | Data: 10/02/2026 | Data final: 23/02/2026 | Dias: 14 | Situação: Aprovada | Documento: Não
+>
+> Consultado no sistema em 26/12/2026 às 12:30.
+
+**(c) Relatório de atestados da Maria e do João, dias 13 a 22.** (`app/core/tests/test_ia_catalogo_chat.py:96`)
+
+> Maria Silva, João Reis têm 2 lançamentos médicos, 11 dias, no período de 13/12/2026 a 22/12/2026. Por tipo: Atestado médico: 2 lançamentos, 11 dias. Aguardando documento: 0. Aguardando decisão: 0. Férias e rejeitadas ficam fora.
+>
+> Pessoa: Maria Silva — Jardim | Data: 13/12/2026 | Dias no período: 10  
+> Pessoa: João Reis — Lago | Data: 22/12/2026 | Dias no período: 1
+>
+> Consultado no sistema em 26/12/2026 às 12:30.
+
+## Mutantes para certificação
+
+Trechos atuais e respectivas substituições propostas. Morte dos mutantes [nao verificado].
+
+| Nº | Sítio | Antes → depois |
+|---|---|---|
+| 1 | `views_ia.py:1001` | `'catalogo': descritor(agora.date())` → retirar a chave. |
+| 2 | `views_ia.py:1017` | `if 'pedido' in dados:` → `if False:`. |
+| 3 | `ia_catalogo.py:575` | Tipos provenientes de `CAT.choices_vigentes()` → lista fixa. |
+| 4 | `intake.py:234` | `or pede_relatorio(t)` → retirar essa condição. |
+| 5 | `intake.py:213` | Verificação do verbo explícito de ação → `return True`. |
+| 6 | `views_ia.py:991` | `not _ik.pede_relatorio(pergunta) and _completar_intake(...)` → `_completar_intake(...)`. |
+| 7 | `views_ia.py:897` | Guardar refs dos candidatos na ordem apresentada → `refs = []`. |
+| 8 | `views_ia.py:925` | `refs[n - 1]` → `refs[0]`. |
+| 9 | `views_ia.py:927` | Busca limitada por `pk__in=refs` → busca em todos os colaboradores. |
+| 10 | `ia_catalogo.py:822` | Restringir candidatos aos achados no desempate → retirar a interseção. |
+| 11 | `ia_catalogo.py:827` | Conferir escolha entre candidatos visíveis → aceitar diretamente a referência fornecida. |
+| 12 | `views_ia.py:918` | `session.pop(PENDENCIA_CATALOGO_NA_SESSAO, None)` → `session.get(...)`. |
+| 13 | `views_ia.py:1019` | Comparação da lista ordenada de pessoas → reaproveitar escolhas sempre. |
+| 14 | `views_ia.py:1027` | Retirar o `pop` do último pedido após resposta convencional. |
+| 15 | `views_ia.py:1003` | Retirar o envio de `pedido_anterior`. |
+| 16 | `views_ia.py:973` | Retirar o descarte da proposta anterior. |
+| 17 | `views_ia.py:88` | Retirar a exclusão da fala marcada antes do corte do histórico. |
+| 18 | `ia_catalogo.py:670` | `restantes = 10` → `restantes = 1000`. |
+| 19 | `ia_catalogo.py:672` | Condição `frase_completa` → `if False:`. |
+| 20 | `ia_catalogo.py:754` | `estrito=True` → `estrito=False`. |
+| 21 | `ia_catalogo.py:550` | Chamada plural → chamadas singulares por candidata. |
+| 22 | `ferias/situacao.py:101` | Retirar `not f.get('recusa')` da identificação de descanso. |
+| 23 | `ferias/situacao.py:381` | `if colisoes == 3:` → `if False:`. |
+| 24 | `ia_catalogo.py:317` | `abs(s["saldo_negativo"])` → `s["saldo_negativo"]`. |
+| 25 | `ia_catalogo.py:462` | Formatação de data de aplicação → exibir diretamente `p["aplicar_desde"]`. |
+
+## Escopo restante
+
+- PDF, CSV, download autenticado e clique pertencem à parte seguinte. `x_1_aval.txt`, item (6).
+- Interpretação da frase, precedência na mensageria, diário e golden pertencem à sessão. `x_1_aval.txt`, itens (10) e (11).
+- O navegador atualmente corta a quantidade de turnos. O teste também cobre um texto cortado que conserva a marca. A identificação de um texto arbitrariamente truncado que perdeu a marca, em sessão nova, permanece [nao verificado]. `app/templates/core/_copiloto.html:176`, `app/core/views_ia.py:84`.
+- Garantia integral do custo de D-11 permanece pendente pelo achado acima.
+- Certificação do RED-CERTO, mutantes, suíte inteira e prova em produção [nao verificado]. [nao verificado]
+
+**LEI-AKITA:** origem=`app/core/ia_catalogo.py:580`, `app/ferias/situacao.py:323`; testemunha=`app/ponto/precedencia.py:333`, `app/core/observ.py:94`; RED=`app/core/tests/test_ia_catalogo_chat.py:73`, `app/ferias/test_a3_situacao_de_ferias.py:815`; quem-mais-le=`app/ferias/views.py:528`, `app/api/views_mensageria.py:840`; juízes novos=0; padrão=Single Source of Truth / Clock Injection / Policy Enforcement Point (`app/docs/GLOSSARIO.md:11,20,33`).
 
 ## 26/12 03:39 · sessao 7dbc442a1300 · CENTRAL-DE-ACAO-GAVETA · construtor · origem=Code
 
@@ -2071,14 +2413,4 @@ A Central compartilha a partição dos chamados, mas inclui pagamentos, distingu
 
 A latência e a vazão com 5.000 pessoas e 46 mil casos continuam [nao verificado].
 
-## 26/12 01:13 · sessao 423d9fe97c1e · - · - · origem=Ronald (tmux)
-
-Mapa dos atos enviado à consolidação, com os seguintes pontos determinantes:
-
-- A mudança de lado depende da vitalidade e do crédito das perguntas ao chamado de destino ou ao pai. `app/chamados/catalogo/natureza.py:41-70`, `app/chamados/services/raiox.py:153-176`.
-- O `EventoCelula` existente cobre mudanças do dia, mas omite perguntas recém-criadas e perguntas sem célula. `app/chamados/signals.py:279-291`, `app/chamados/models.py:4044-4063`.
-- A folha paga pode retirar ou devolver casos pelo TXT vigente ou pela marca externa. `app/folha/services/competencia_paga.py:30-59,94-138`.
-- A HE também sofre alterações por virada de competência, novo retrato, limite da empresa e decisões vigentes. `app/ponto/services/gestao_he.py:428-435,459-493`.
-- Cobertura integral dos avisos pela futura projeção e latência real em produção [nao verificado].
-
-_7024 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7025 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
