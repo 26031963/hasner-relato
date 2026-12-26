@@ -1,7 +1,87 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 16:37** · publicado em **26/12/2026 16:41** (UTC-3)
+> Ultima resposta processada: **26/12/2026 16:45** · publicado em **26/12/2026 16:46** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 16:45 · sessao 72b43bb89b8c · PWA-CIRCULO-TEXTO-INTERVALO · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 2 | commit d641278ccefdd3a7bf6d86e991a7a67357b1b9d0 | proximo: conferir fonte ampliada | onde: app/core/tests/test_circulo_de_bater_geometria.py:22
+
+**1. Caso de origem**
+
+- A cura limita o texto a 104 px, centraliza e preserva a fonte de 15 px e o círculo de 132 px. `app/templates/core/dashboard_colaborador_v2.html:32-38`
+- As três frases possíveis estão cobertas nas larguras de 360 e 412 px, nas duas telas. A execução fornecida passou. `app/ponto/services/tela_de_bater.py:29-33` · `x_4_testes_e_defeitos.txt:1`
+
+**2. Regressões**
+
+- O diff preserva destino do clique, nome acessível, cores e autoridade do texto. `app/templates/core/dashboard_colaborador_v2.html:31-38`
+- A aparência no aplicativo nativo permanece [nao verificado].
+
+**3. Qualidade do teste** [nao verificado]
+
+- Mede geometria real no Chromium, com os quatro cantos de cada linha dentro do raio útil. `app/core/tests/test_circulo_de_bater_geometria.py:27-43,121-131`
+- RED e mutantes de centralização, fonte menor e linha única falharam. As mensagens individuais das falhas estão [nao verificado]. `x_4_testes_e_defeitos.txt:2-7`
+- O relógio das views está fixado. `app/core/tests/test_circulo_de_bater_geometria.py:98-103`
+- **Fila 1:** a sonda varia a família tipográfica, mas não amplia a fonte nem confirma qual fonte foi efetivamente utilizada. Também não verifica visibilidade ou recorte por ancestrais. `app/core/tests/test_circulo_de_bater_geometria.py:22-55`
+
+**4. Leis e demais leitores**
+
+- Nenhuma nova infração às LEIS-UI identificada no diff. A autoridade única do texto continua preservada. `app/docs/LEIS-UI.md:23-29` · `app/ponto/services/tela_de_bater.py:29-33`
+- O segundo template foi medido e passou. Ambos estendem literalmente `base.html`. `app/templates/ponto/bater_ponto_v2.html:1,116` · `app/templates/core/dashboard_colaborador_v2.html:1` · `x_4_testes_e_defeitos.txt:1`
+- **Fila 2:** infração preexistente à L10 pelos emojis de câmera e localização, fora do círculo. `app/docs/LEIS-UI.md:120-121` · `app/templates/ponto/bater_ponto_v2.html:90,98`
+
+Hash conferido independentemente [nao verificado]. A cópia não contém metadados Git acessíveis. Nenhum teste foi reexecutado. [nao verificado]
+
+## 26/12 16:44 · sessao 3f70af30fe67 · CHAMADO-INTERNO-NA-GAVETA-DO-COLAB · construtor · origem=Code
+
+RESUMO: achado | bloqueia 0 | proximo: Code executar RED-CERTO, mutantes e suite | onde: app/chamados/services/janela_colab.py:49
+
+**Decisões implementadas**
+
+- Autoridade única `chamados_do_colab`, reutilizando `MODULOS_INTERNOS`, inclusive na lista de trabalho. `app/chamados/services/janela_colab.py:49`
+- Gaveta, total e filtros de datas respeitam o universo permitido, inclusive para titular gestor. `app/chamados/views_arquivar.py:208`
+- Detalhes local e por ticket recusam internos com 404, antes do redirecionamento ou da gravação. `app/chamados/views.py:253,393`
+- Mensagem por ticket e lista parcial respeitam o mesmo filtro. `app/chamados/views.py:310,346`
+- Anexo exige acesso ao chamado pelo titular comum, preservando a autorização administrativa `ver_relatorios`. `app/relatorios/views.py:1093`
+- Dez testes novos com relógio fixo, os seis módulos, controles comuns antigos e arquivados. Os três testes anteriores foram preservados. `app/chamados/tests/test_chamado_interno_colab.py:47,69`
+
+**Mutantes para o Code**
+
+| Mutante | Teste que deve rejeitá-lo | [nao verificado]
+|---|---|
+| Remover a exclusão em `chamados_do_colab` | `test_lista_de_trabalho_preserva_janela_silencio_ordem_e_consultas_e_gaveta_so_comuns` — linha 328 |
+| Restaurar consulta crua na gaveta | `test_gaveta_html_total_e_datas_so_comuns_tambem_para_titular_gestor` — linha 131 |
+| Restaurar consulta crua no detalhe local | `test_detalhe_local_get_e_post_404_sem_mensagem_nem_estado_gravado` — linha 138 |
+| Restaurar consulta crua no detalhe por ticket | Testes das linhas 155 e 183 | [nao verificado]
+| Restaurar consulta crua na mensagem por ticket | Teste da linha 196 | [nao verificado]
+| Restaurar consulta crua na lista parcial | Teste da linha 215 | [nao verificado]
+| Restaurar consulta crua no anexo | Teste da linha 235 | [nao verificado]
+
+Todos os testes citados estão em `app/chamados/tests/test_chamado_interno_colab.py`. RED, mutantes e controles administrativos em execução [nao verificado].
+
+**Censo adicional**
+
+- A verificação pública de autenticidade por hash apresenta metadados do PDF. O alcance por titulares de chamados internos está [nao verificado]. `app/chamados/views.py:1293`, `app/templates/chamados/verificar_pdf.html:37`
+
+**Entrega**
+
+Sintaxe Python e `git diff --check` conferidos. Ruff indisponível localmente. Suíte, caso 4389 e resultado em produção [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=app/chamados/services/janela_colab.py:49, testemunha=chamados_do_colab, RED=app/chamados/tests/test_chamado_interno_colab.py:69, quem-mais-le=x_2 seção 2, juizes novos=0, padrao=juiz unico.
+
+## 26/12 16:43 · sessao 66a6c7dcea68 · HAIKU-OPERADOR-PERGUNTA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir RED, mutantes e suíte; leitura final do Opus | onde: app/core/views_ia.py:947
+
+- **B01:** Desempate limitado aos candidatos oferecidos, com visibilidade revalidada e prioridade da ação explícita. RED em `app/core/tests/test_ia_catalogo_chat.py:258,288,733`. Mutantes propostos: retornar `None` na recusa, remover o limite das referências ou inverter a prioridade da ação.
+- **B02:** Histórico restaurado ao envio, com retirada individual das perguntas do catálogo. RED em `app/core/tests/test_smoke_clique_ia_perguntar.py:218,284,327,384,406`. Mutantes propostos: atrasar a gravação, remover perguntas pelo texto ou descartar erros gerais.
+- **B04:** Parâmetros canônicos preservados na recusa parcial do arquivo. RED em `app/core/tests/test_ia_catalogo_arquivo.py:552`. Mutante proposto: retirar `guardado=True`.
+- **B05:** Ausências calculadas pelo dia da resposta, inclusive com período explícito. RED em `app/core/tests/test_ia_catalogo_arquivo.py:144`. Mutante proposto: voltar a usar o dia do clique.
+- **B07:** As quatro menções de anexo preservam as ações. Pedidos efetivos de relatório mantêm a precedência. Matriz integral em `app/core/tests/test_ia_catalogo_chat.py:616`. Mutantes propostos: retirar a exclusão das menções ou eliminar a exceção do relatório.
+
+As tabelas de verbos e gatilhos conferem com x_4, inclusive na ordem. `app/core/intake.py:145,167`.
+
+**Resultado após a cura:** sintaxe Python conferida por AST. RED, verde funcional, mutantes e suíte [nao verificado], conforme o rito reservado ao Code e ao Opus. [nao verificado]
 
 ## 26/12 16:37 · sessao ba2efb229854 · CHAMADOS-NAO-LIDO-FORA-DA-TELA · leitura · origem=Code
 
@@ -1457,490 +1537,4 @@ Ronald, hoje há 273 chamados com mensagens não lidas fora da lista principal, 
 
 **Recomendo B.** Preserva o acesso às mensagens que o colaborador pode precisar ler e permite que ele próprio zere o número de Chamados. `app/docs/CORTES.md:1874,1880`
 
-## 26/12 15:51 · sessao e24e8d5863f2 · ENTRADA-LOTE8-2612 · leitura · origem=Code
-
-RESUMO: achado | proximo: PWA-CIRCULO-TEXTO-INTERVALO G1, construtor com RED de geometria | onde: app/templates/core/dashboard_colaborador_v2.html:38
-
-**Rito aplicado.** ENTRADA-DE-OBRA, perguntas (1) a (5), MENOS-E-MAIS, L-099 e escopo literal do aval. CLAUDE.md:179-184,255-283; app/docs/LEIS.md:62,124.
-
-As medidas de produção abaixo vêm dos anexos fornecidos. A confirmação independente no banco, nos logs e pelo histórico Git está [nao verificado].
-
-## 1. PWA-TELA-PRINCIPAL-COMO-A-35-SALDO
-
-Obra-mãe fechada em 25/12. Saldo registrado aberto, com smoke do Ronald pendente. app/docs/BACKLOG.md:3041-3042; app/docs/CORTES.md:1888-1898.
-
-**G1 — OBRA.**
-
-- (0–1) Vivo. O servidor fornece o texto certo. O círculo de 132 px não delimita adequadamente o texto. app/core/views.py:250-252; app/templates/core/dashboard_colaborador_v2.html:31-38.
-- (2) 25/12: texto de 125 px contra aproximadamente 112 px disponíveis. Pessoas afetadas [nao medido]. Sonda mínima: aberturas durante intervalo e geometria do texto nas duas cascas. app/docs/BACKLOG.md:3042.
-- (3–5) Cura local no molde. Sem cruzamento com os arquivos das obras vivas indicadas. Uma volta de teto, sem tocar juiz do turno ou dados protegidos. app/templates/core/dashboard_colaborador_v2.html:38; CLAUDE.md:193-195.
-
-**M24 — JA FAZ.**
-
-- (0–2) Feita em 26/12 pelo anexo x_1: 69 batidas, 35 pessoas, zero sem foto, zero atrasadas. Comparativo anterior e pares inferiores a 20 minutos [nao verificado]. O corte pede também esses números. app/docs/CORTES.md:1898.
-- (3–5) Completar o registro da medida existente. Zero voltas de construção, sem cruzamento ou `!`. app/docs/BACKLOG.md:3042.
-
-**S1 — FECHAR.**
-
-- (0–1) Lacuna presente no selo. `so_le` permite que identificadores entre aspas escapem da conferência. O produtor atual utiliza última batida, tipo e tempo. app/ponto/tests/test_l030_forma_js.py:42-49; app/templates/ponto/bater_ponto_v2.html:349-366.
-- (2) Sem produtor informado em 25/12. Dano [nao medido]. Sonda mínima: handlers reais com leitura por nome literal. app/docs/BACKLOG.md:3042.
-- (3–5) Fecha a entrada. Zero voltas. A eventual prova cabe no selo existente, coordenada com a PILHA se alcançar o fluxo da batida. app/ponto/tests/test_l030_forma_js.py:42-49.
-
-**S2 — FECHAR.**
-
-- (0–1) O selo ainda pode deixar escapar `confirm` por colchetes ou `onclick`. Possui mutantes para outras formas de confirmação. app/ponto/tests/test_l030_forma_js.py:12-18,94-100,181-225.
-- (2) Sem produtor informado em 25/12. Dano [nao medido]. Sonda mínima: procurar essas duas formas nos handlers das portas reais. app/docs/BACKLOG.md:3042.
-- (3–5) Zero voltas. Reutilizar o selo existente caso apareça produtor. Aplica-se a mesma fronteira da PILHA. app/docs/LEIS.md:78.
-
-**T1 — FECHAR.**
-
-- (0–1) Vivo e fora do aval original. A notificação abre a rota de triagem. O serviço fornece `botao` e `pergunta_antes`, mas o molde utiliza `turno_aberto` e envia sem a pergunta. app/static/sw.js:125; app/ponto/urls.py:12; app/ponto/services/triagem_batida.py:197-208; app/templates/ponto/triagem/apto.html:88-104,210-238.
-- (2) [nao medido]. Sonda mínima: acessos pela notificação, voltas de intervalo e toques repetidos nessa porta.
-- (3–5) Fecha sem caso medido. Se reaparecer, coordenação com DIA e PILHA. Alterar tipo ou envio exige ampliar o aval literal. Zero voltas agora. app/docs/CORTES.md:1892-1897; CLAUDE.md:193-195.
-
-**C1 — ESPERA !.**
-
-- (0–1) Decisão reservada ao smoke do Ronald. Os botões usam fonte de 11 px e padding de 3 × 8 px. app/templates/core/_dialogo.html:130-135; app/static/css/hasner-ponto.css:389.
-- (2) Alvos efetivos e dificuldade de clique [nao medido]. Sonda mínima: Sim e Não no celular.
-- (3–5) O smoke existente decide. A caixa é compartilhada, portanto eventual ajuste geral cruza as gavetas vivas. Zero voltas antes do clique. app/docs/CORTES.md:1898.
-
-**N1 — FECHAR.**
-
-- (0–1) Condição ainda possível. A caixa utiliza `inset` e a conferência por `getClientRects()` não verifica sua posição na tela. A promessa pode manter o botão desabilitado. app/templates/core/_dialogo.html:112-114; app/templates/ponto/bater_ponto_v2.html:359-381.
-- (2) Zero casos entre 51 pessoas, de 18 a 25/12. Dano efetivo [nao verificado]. Sonda mínima: navegador sem `inset`, posição da caixa e possibilidade de prosseguir. app/docs/BACKLOG.md:3042.
-- (3–5) Fecha pela medida disponível. Eventual cura alcança a caixa da casa e a porta da batida, cruzando a PILHA. Zero voltas. app/docs/LEIS.md:78.
-
-## 2. GESTAO-DE-CAMPO-POSTO-GAVETA-SALDO
-
-Obra-mãe fechada em 25/12, às 19:27. Saldo aberto. O corte determina uma gaveta, uma porta de gravação e reutilização da grade. app/docs/BACKLOG.md:3043-3044; app/docs/CORTES.md:1904-1916.
-
-Os destinos em fatia abaixo consideram a GESTAO-DE-CAMPO-PAGINA-UNICA como viva, conforme o pedido. O registro desse nome exato na cópia está [nao verificado].
-
-**1 — FECHAR.**
-
-- (0–1) A porta ainda admite posto inativo. app/colaboradores/views.py:796,824,1626.
-- (2) Zero casos em produção, 25/12. app/docs/BACKLOG.md:3044.
-- (3–5) Reabre pela validação de cadastro existente se surgir caso. Cruza Gestão e `colaboradores/views.py` da Central. Zero voltas. app/docs/CORTES.md:1914-1916.
-
-**2 — FATIA DE GESTAO-DE-CAMPO-PAGINA-UNICA.**
-
-- (0–1) A recusa é correta no servidor. O aviso fica na gaveta fechada e, portanto, invisível. app/colaboradores/views.py:776-780; app/templates/core/_drawer_generico.html:74-78; app/templates/colaboradores/partials/_gaveta_posto_script.html:150-183.
-- (2) [nao medido]. Sonda mínima: respostas 409 que chegam depois do fechamento.
-- (3–5) Cabe no aviso da casa, dentro da dona. A mensagem precisa alcançar quem iniciou a gravação. Uma volta conjunta com 3 e o RED correspondente do 9. app/docs/LEIS-UI.md:56-66.
-
-**3 — FATIA DE GESTAO-DE-CAMPO-PAGINA-UNICA.**
-
-- (0–1) O defeito permanece. A busca descarta respostas antigas por série, mas a releitura aplica qualquer resposta recebida. app/templates/colaboradores/partials/_gaveta_posto_script.html:70-83,241-269.
-- (2) [nao medido]. Sonda mínima: releituras concorrentes que terminam em ordem inversa.
-- (3–5) Reutilizar a proteção existente na própria releitura da tabela. Uma volta conjunta com 2 e 9, pela dona. Mesmo arquivo da gaveta. app/templates/colaboradores/partials/_gaveta_posto_script.html:241-269.
-
-**4 — FATIA DE GESTAO-DE-CAMPO-PAGINA-UNICA.**
-
-- (0–1) Conectivos são retirados da busca por nome. Resta a consulta de matrícula numérica, e a tela mostra “Ninguém encontrado”. app/core/busca.py:56-64,137-147; app/colaboradores/models.py:302; app/templates/colaboradores/partials/_gaveta_posto_script.html:77-80.
-- (2) [nao medido]. Sonda mínima: buscas compostas exclusivamente por conectivos.
-- (3–5) Cabe aviso de termo insuficiente na porta existente. Dentro da mesma volta de interface da dona. Preserva o juiz de busca compartilhado com o chat. app/colaboradores/views.py:745-756.
-
-**5 — LISTA AO DP.**
-
-- (0–1) A célula já distingue escala indeterminada. O texto explicativo da Semana trata do horizonte de geração. app/colaboradores/services/gaveta_posto.py:82-95; app/templates/colaboradores/partials/_posto_semana.html:17.
-- (2) Uma pessoa, posto 527, em 25/12. Dias e minutos [nao medido]. app/docs/BACKLOG.md:3044.
-- (3–5) Caso individual para a lista ao DP, com aviso simples pela tela existente. Cruza a Gestão de campo. Zero voltas independentes. Alterar escala ou vínculo exige `!`. app/docs/LEIS.md:124; CLAUDE.md:193-195.
-
-**6 — JA FAZ.**
-
-- (0–1) A presença nos dois postos é correta pela pergunta semanal: entra quem pertenceu ao posto em algum dia. A grade percorre todas as células da pessoa, o que pode produzir atribuição indevida de dias aos postos. app/escala/services/semana_do_posto.py:58-86,137-167.
-- (2) Duplicação indevida de dias [nao medido]. Sonda mínima: trocas intrassemanais e células, buracos e extras exibidos fora da vigência do posto.
-- (3–5) Fecha o item literal sobre presença nos dois postos. Se comprovada atribuição errada de dias, será fatia da Gestão, coordenada com DIA e HAIKU, pois a grade alimenta outros consumidores. Zero voltas agora. app/escala/services/semana_do_posto.py:109-124,201-257; app/api/views_mensageria.py:2136-2153.
-
-**7 — FECHAR.**
-
-- (0–1) A busca ainda preserva acentos. O filtro comum transforma o texto em maiúsculas. app/core/views_painel_campo.py:77-105; app/core/filtro.py:84-85,200-204.
-- (2) [nao medido]. Sonda mínima: buscas reais com falso negativo exclusivamente por diacrítico.
-- (3–5) Sem caso demonstrado, fecha. Se reaparecer, cura pelo filtro existente, coordenada com a Gestão. Zero voltas. CLAUDE.md:261-276.
-
-**8 — FECHAR.**
-
-- (0–1) A divergência existe no código. A tabela verifica latitude, enquanto a gaveta verifica latitude e longitude. app/templates/colaboradores/partials/_postos_tabela.html:23; app/templates/colaboradores/partials/painel_posto.html:110.
-- (2) [nao medido]. Sonda mínima: postos com coordenadas parciais ou zero que recebem exibições diferentes. app/colaboradores/models.py:264-265.
-- (3–5) Sem dano demonstrado, fecha. Eventual cura pertence à Gestão de campo. Zero voltas.
-
-**9 — FATIA DE GESTAO-DE-CAMPO-PAGINA-UNICA.**
-
-- (0–1) Existe teste de fechamento durante gravação seguido de abertura de outro posto. Falta provar a resposta com a gaveta permanecendo fechada e o clique Abrir da equipe. app/core/tests/test_smoke_gaveta_do_posto.py:155-175,271-283; app/templates/colaboradores/partials/painel_posto.html:61.
-- (2) [nao medido]. Sonda mínima: fechamentos durante POST e falhas de abertura da ficha.
-- (3–5) O teste da resposta tardia acompanha a cura do 2. Abrir já está ligado à porta existente. Sem obra separada de cobertura. Uma volta conjunta. app/templates/core/_drawer_generico.html:95.
-
-**Teto da dona:** uma volta proposta para 2, 3, 4 e o RED pertinente do 9. Sem mudança de motor, gravado exportado ou dados de escala e vínculo. CLAUDE.md:193-195,277-283.
-
-## 3. UI-PILULA-HE-CENTRAL-UMA-SO-SALDO
-
-Obra-mãe fechada em 25/12 às 20:00. Saldo aberto. Na medida original, as seis linhas somavam os 1.686 dias da pílula. Esse número prova a soma da obra-mãe. app/docs/BACKLOG.md:3046-3047.
-
-**1 — JA FAZ.**
-
-- (0–1) O nome da empresa já utiliza `white-space:normal` e `overflow-wrap:anywhere`. O teste existente não comprova especificamente a quebra. app/templates/chamados/partials/_he_da_central.html:17; app/chamados/tests/test_atalho_he_na_central.py:611-612.
-- (2) [nao medido]. Sonda mínima: nome longo em largura de 500 px.
-- (3–5) Funcionalidade existente. Fecha a sobra de cobertura sem dano demonstrado. Zero voltas, sem cruzamento necessário.
-
-**2 — FATIA DE CENTRAL-DE-ACAO-GAVETA.**
-
-- (0–1) O cabeçalho sticky da tabela possui `z-index:2`, acima do topo da gaveta. A sobreposição registrada tem origem no componente comum. app/static/css/hasner-ponto.css:433-436; app/templates/core/_drawer_generico.html:4-7.
-- (2) Incidência [nao medido]. Sonda mínima: gaveta rolada em viewport baixa, com teste de clique no X. [nao verificado]
-- (3–5) Cruza Resolver e Gestão de campo pela gaveta compartilhada. Uma volta proposta na dona, condicionada ao recorte que autorize essa alteração comum. app/templates/chamados/resolver.html:48; app/templates/colaboradores/partials/_gaveta_posto_script.html:28; app/docs/CORTES.md:2054.
-
-**3 — OBRA.**
-
-- (0–1) O título continua sujeito a `table-layout:fixed`, `nowrap` e reticências. app/templates/chamados/partials/_he_da_central.html:9; app/static/css/hasner-ponto.css:411-428.
-- (2) Recorte demonstrado a 500 px no saldo de 25/12. Pessoas afetadas [nao medido]. Sonda mínima: geometria e visibilidade do título nessa largura. app/docs/BACKLOG.md:3047.
-- (3–5) Cura local no cabeçalho da própria gaveta HE. Uma volta, sem alterar CSS comum, contador ou juiz da Resolver. app/templates/chamados/partials/_he_da_central.html:9,17.
-
-**4 — FECHAR.**
-
-- (0–1) A frase existe no rodapé. Os testes já verificam total e travessão. Falta a prova específica da frase. app/templates/chamados/partials/_he_da_central.html:24; app/chamados/tests/test_atalho_he_na_central.py:350-377.
-- (2) Dano [nao medido]. Sonda mínima: render com retrato ausente e empresa zerada.
-- (3–5) Fecha a dívida de cobertura. Zero voltas, sem cruzamento necessário.
-
-**5 — FECHAR.**
-
-- (0–1) Ocultar a pílula quando o contador falha é expressamente autorizado. A exceção não é registrada nesse caminho, embora exista logger no módulo. app/docs/CORTES.md:1929; app/chamados/views.py:28,848-855.
-- (2) [nao medido]. Sonda mínima: frequência das exceções do contador da Central.
-- (3–5) Fecha sem falha real demonstrada. Uma futura alteração do leitor comum cruzaria Resolver. Zero voltas. app/chamados/views_resolver.py:15,93,116.
-
-**6 — FECHAR.**
-
-- (0–1) Comentário impreciso permanece. O fallback para rota ainda indisponível existe e possui teste. app/templates/chamados/painel_gestao.html:108-126; app/chamados/tests/test_atalho_he_na_central.py:388-400.
-- (2) [nao medido]. Sonda mínima: processo com rota antiga e molde novo.
-- (3–5) Fecha o comentário sem consequência funcional demonstrada. Zero voltas.
-
-**7 — FECHAR.**
-
-- (0–1) A pílula é calculada na renderização da Central. A gaveta consulta o leitor novamente ao abrir. app/chamados/views.py:843-855,875-881.
-- (2) [nao medido]. Sonda mínima: comparar pílula e gaveta reaberta após decisão, antes do F5.
-- (3–5) Existe releitura pela gaveta. O leitor é compartilhado com Resolver e a GAVETA viva já contempla atualização dos seus próprios números. Zero voltas para a Central. app/chamados/views_resolver.py:93,116; app/docs/CORTES.md:2049,2054.
-
-## 4. REGISTRO-LIMPO — exclusivamente o saldo
-
-O gerador que preserva texto manual consta no ar desde 24/12, em bb028cc27. O saldo permanece registrado em obra em curso. app/docs/BACKLOG.md:2949.
-
-**B1 — FECHAR.**
-
-- (0–1) Campo com quebra pode gerar linha técnica inválida e provocar recusa na geração seguinte. O gerador recusa fronteira inconclusiva antes de gravar. bin/gerar_backlog.py:167-170,192-196.
-- (2) Laudo de 24/12: zero campos com quebra em 67.175 itens de 255 versões do registro. Referência em app/docs/BACKLOG.md:2949.
-- (3–5) A recusa existente protege o documento. Zero voltas e sem cruzamento com as obras de produto.
-
-**B2 — FECHAR.**
-
-- (0–1) Uma linha manual que imite exatamente um sítio pode ser tomada como parte da região técnica. O gerador valida forma, identidade e contagem, sem conhecer a autoria da linha. bin/gerar_backlog.py:107,125-134.
-- (2) Laudo de 24/12: 1.310 commits, 560 linhas técnicas distintas, zero produtor manual. Referência em app/docs/BACKLOG.md:2949.
-- (3–5) Contraexemplo apenas em memória segundo o laudo. Fecha, zero voltas. Instrumento sem cruzamento de produto.
-
-**B3 — FECHAR.**
-
-- (0–1) A guarda rejeita cabeçalho ou sítio técnico excedente na cauda. O diagnóstico geral não informa a linha. bin/gerar_backlog.py:136-137,194-196.
-- (2) Laudo de 24/12: zero linhas com forma de sítio ou cabeçalho técnico fora da região. Referência em app/docs/BACKLOG.md:2949.
-- (3–5) Recusa existente suficiente para o saldo medido. Zero voltas, sem cruzamento de produto.
-
-**F1 — FECHAR.**
-
-- (0–1) Famílias diferentes com as mesmas quatro letras iniciais podem gerar IDs iguais. A fórmula continua presente. bin/gerar_backlog.py:127,166.
-- (2) Laudo de 24/12: zero prefixos repetidos. Referência em app/docs/BACKLOG.md:2949.
-- (3–5) Fecha sem ocorrência. Zero voltas, sem cruzamento de produto.
-
-**F2 — FECHAR.**
-
-- (0–1) Impressão e pergunta escapam barra vertical, mas o arquivo é interpolado diretamente e a crase permanece sem tratamento específico. bin/gerar_backlog.py:167-170.
-- (2) Laudo de 24/12: zero ocorrências. Referência em app/docs/BACKLOG.md:2949.
-- (3–5) Fecha sem dano demonstrado. Zero voltas, sem cruzamento de produto.
-
-**F3 — FECHAR.**
-
-- (0–1) Leitores ainda encontram marcadores por trecho de texto. Na cópia, os marcadores estruturais estão nas linhas esperadas. bin/hook_stop_fila1.py:270-274,389-390; bin/gerar_backlog_topo.py:13-16; app/docs/BACKLOG.md:729,3063.
-- (2) Dano histórico [nao medido]. Sonda mínima: ocorrências não estruturais e diferença de veredito dos leitores.
-- (3–5) Fecha pela ausência de conflito demonstrado. Se reaparecer, seguirá o rito próprio da pétrea, pois alcança `hook_stop_fila1.py`. Zero voltas. CLAUDE.md:344-358; bin/codex_pergunta.sh:345.
-
-**N1 — JA FAZ.**
-
-- (0–1) As quatro guardas existem: marcador único, soma do total, ID do sítio e contagem por portão. bin/gerar_backlog.py:81,97,128,133.
-- (2) Laudo de 24/12: quatro mutantes sobreviveram aos cinco casos. Dano ao registro [nao verificado]. Referência em app/docs/BACKLOG.md:2949.
-- (3–5) Código correto, saldo de cobertura. Fecha a abertura independente. Zero voltas. Os casos futuros cabem no selo existente. bin/tests/test_prompt_virou_item.sh:167-238.
-
-**N2 — FECHAR.**
-
-- (0–1) O atualizador aceita ID técnico. As seis posições resultantes do `split('|')` passam pela guarda e a posição 3 é sobrescrita. O gerador seguinte restaura a linha proveniente do registro. bin/backlog_estado.py:33-59; bin/gerar_backlog.py:162-170.
-- (2) Laudo de 24/12: zero uso histórico. Referência em app/docs/BACKLOG.md:2949.
-- (3–5) Fecha sem produtor real demonstrado. Eventual cura seria recusar ID técnico na própria porta. Zero voltas, sem cruzamento de produto.
-
-Nenhum item deste saldo exige tocar motor, competência exportada, escala ou vínculo. Os sítios examinados são os instrumentos de publicação e leitura do BACKLOG. bin/gerar_backlog.py:141-204; bin/backlog_estado.py:25-68.
-
-## Fecho
-
-| Linha do BACKLOG | Item | Saída | Motivo | Arquivo:linha |
-|---|---|---|---|---|
-| PWA · 3042 | G1 | **OBRA** | Texto excede espaço útil medido. | app/templates/core/dashboard_colaborador_v2.html:38 |
-| PWA · 3042 | M24 | JA FAZ | Medida registrada em 26/12. | app/docs/CORTES.md:1898 |
-| PWA · 3042 | S1 | FECHAR | Lacuna de selo sem produtor. | app/ponto/tests/test_l030_forma_js.py:42 |
-| PWA · 3042 | S2 | FECHAR | Confirmação alternativa sem produtor. | app/ponto/tests/test_l030_forma_js.py:94 |
-| PWA · 3042 | T1 | FECHAR | Porta fora do aval, sem dano medido. | app/templates/ponto/triagem/apto.html:88 |
-| PWA · 3042 | C1 | ESPERA ! | Smoke reservado ao Ronald. | app/docs/CORTES.md:1898 |
-| PWA · 3042 | N1 | FECHAR | Zero casos nas 51 pessoas. | app/docs/BACKLOG.md:3042 |
-| CAMPO · 3044 | 1 | FECHAR | Posto inativo, zero casos. | app/colaboradores/views.py:796 |
-| CAMPO · 3044 | 2 | FATIA DE GESTAO-DE-CAMPO-PAGINA-UNICA | Recusa fica invisível após fechamento. | app/templates/colaboradores/partials/_gaveta_posto_script.html:170 |
-| CAMPO · 3044 | 3 | FATIA DE GESTAO-DE-CAMPO-PAGINA-UNICA | Resposta antiga pode sobrescrever tabela. | app/templates/colaboradores/partials/_gaveta_posto_script.html:241 |
-| CAMPO · 3044 | 4 | FATIA DE GESTAO-DE-CAMPO-PAGINA-UNICA | Aviso existente comporta termo insuficiente. | app/core/busca.py:56 |
-| CAMPO · 3044 | 5 | LISTA AO DP | Uma pessoa com escala indeterminada. | app/docs/BACKLOG.md:3044 |
-| CAMPO · 3044 | 6 | JA FAZ | Grade semanal inclui os postos vigentes. | app/escala/services/semana_do_posto.py:58 |
-| CAMPO · 3044 | 7 | FECHAR | Falso negativo por acento sem caso medido. | app/core/filtro.py:200 |
-| CAMPO · 3044 | 8 | FECHAR | GPS parcial sem dano demonstrado. | app/templates/colaboradores/partials/_postos_tabela.html:23 |
-| CAMPO · 3044 | 9 | FATIA DE GESTAO-DE-CAMPO-PAGINA-UNICA | RED acompanha correção da resposta tardia. | app/core/tests/test_smoke_gaveta_do_posto.py:155 |
-| HE · 3047 | 1 | JA FAZ | Quebra do nome já implementada. | app/templates/chamados/partials/_he_da_central.html:17 |
-| HE · 3047 | 2 | FATIA DE CENTRAL-DE-ACAO-GAVETA | Cabeçalho sobrepõe topo compartilhado. | app/static/css/hasner-ponto.css:433 |
-| HE · 3047 | 3 | **OBRA** | Título truncado a 500 px. | app/templates/chamados/partials/_he_da_central.html:9 |
-| HE · 3047 | 4 | FECHAR | Rodapé existente, lacuna de cobertura. | app/templates/chamados/partials/_he_da_central.html:24 |
-| HE · 3047 | 5 | FECHAR | Ocultaç
-
-[truncado em 20000 de 23282 caracteres]
-
-## 26/12 15:50 · sessao 1a1995234ac0 · ENTRADA-LOTE7-2612 · leitura · origem=Code
-
-RESUMO: achado | proximo: CHAMADOS-NAO-LIDO-FORA-DA-TELA, estratificar os 272 chamados e preparar RED | onde: app/docs/BACKLOG.md:3040
-
-## 1. FERIAS-REMARCA-EM-NOME-DE-QUEM-AGENDOU
-
-### Remarcação
-
-- **(0)** Viva desde 24/12. O painel deixou de apresentar atos cuja autoria não consegue comprovar. O escritor continua errado. `app/docs/BACKLOG.md:3037`, `app/core/atos_de_gestao.py:491-505`.
-- **(1)** Não faz certo. A view não passa o usuário que remarcou. O espelhamento usa `agendado_por` como autor das novas ausências e da auditoria. `app/ferias/views.py:744`, `app/ferias/services.py:711-762`, `app/ponto/services/ausencia.py:759-767,1649`. Contraria L-007. `app/docs/LEIS.md:65`.
-- **(2)** Em 24/12, 33 linhas posteriores ao agendamento em 120 dias, duas em 12/2026. Autores efetivamente divergentes, pessoas distintas e minutos [nao medido]. Sonda mínima: confrontar os dias derivados com atos contemporâneos de remarcação e contar pessoas por competência. `app/docs/BACKLOG.md:3037`.
-- **(3)** LISTA AO DP para conferir os 33 registros. A medida disponível ainda não caracteriza o alcance do defeito por pessoa. `CLAUDE.md:264-272`.
-- **(4)** HAIKU usa os leitores de férias. A cura da autoria pode preservar esses leitores. O painel já protege sua apresentação. `app/docs/CORTES.md:1813-1817,2101,2111`.
-- **(5)** Teto atual zero. Se a medida justificar construção, uma volta exclusivamente para autoria prospectiva. Motor, escala, vínculo e gravado exportado fora do escopo. `CLAUDE.md:193-196,277-284`.
-
-### Cancelamento comum
-
-- **(0)-(1)** Vivo. A view chama o cancelamento sem passar o autor e o serviço cancela sem trilha equivalente à das outras ações administrativas. `app/ferias/views.py:357`, `app/ferias/services.py:661-674`.
-- **(2)** [nao medido]. Sonda mínima: contar cancelamentos sem registro de ator e identificar pessoas afetadas. `app/ferias/services.py:661-674`.
-- **(3)** FECHAR esta entrada por ausência de caso produtivo demonstrado. `CLAUDE.md:260-272`.
-- **(4)-(5)** Nenhuma edição necessária nesta entrada. Teto zero, sem `!`. `CLAUDE.md:193-196,273-284`.
-
-### Cancelamento em lote
-
-- **(0)-(1)** JA FAZ autoria. A view passa `request.user`, o serviço registra o usuário e o lote em `obs`, e a rejeição das ausências registra o ator da operação. `app/ferias/views.py:618`, `app/ferias/services.py:701-706`, `app/ponto/services/ausencia.py:1764-1772`.
-- **(2)** [nao medido]. Sonda mínima: conferir a correspondência entre usuário, lote e trilha das ausências canceladas.
-- **(3)** JA FAZ o registro de quem cancelou. Dano decorrente da ausência de um ato agregado de férias [nao verificado].
-- **(4)-(5)** Teto zero, sem edição ou `!`. `CLAUDE.md:260-284`.
-
-O corte das 20:50 proibiu tocar o escritor naquela volta do painel. `app/docs/CORTES.md:1817`.
-
-## 2. APP-MENSAGENS-AVISOS-SALDO
-
-### V1 — Pergunta sem dia
-
-- **(0)-(1)** Saldo aberto, comportamento deliberado. O juiz retorna dia nulo para conversa e o formulário apresenta a data quando existente. Há teste desse percurso. `app/docs/BACKLOG.md:3039`, `app/chamados/juizes.py:346-350`, `app/templates/chamados/partials/_formulario_pergunta.html:17-22`, `app/chamados/tests/test_avisos.py:154-164`.
-- **(2)** Zero casos em 25/12. `app/docs/BACKLOG.md:3039`.
-- **(3)** JA FAZ.
-- **(4)-(5)** Alterar a preparação do formulário cruzaria `fio.py`, da CENTRAL-DE-ACAO-GAVETA/LISTA. Teto zero, sem `!`. `app/chamados/services/fio.py:545-558`, `CLAUDE.md:273-284`.
-
-### F2 — Férias recusadas aparecem como marcadas
-
-- **(0)-(1)** Saldo aberto. A recusa altera a confirmação, mantendo o agendamento. O DP recebe aviso para revisão e dispõe de porta administrativa. `app/ferias/models.py:296-327`, `app/ferias/services.py:912-930`, `app/ferias/views.py:983-1016`.
-- **(2)** Zero casos em 25/12. `app/docs/BACKLOG.md:3039`.
-- **(3)** FECHAR pela saída administrativa existente. Avisos lê os agendamentos. `app/chamados/views.py:665-668`.
-- **(4)-(5)** Teto zero, sem alteração do escritor ou juiz de férias, sem `!`. `CLAUDE.md:260-284`.
-
-### F7 — Projeção adicional em Chamados
-
-- **(0)-(1)** Vivo. Chamados monta o fio e depois consulta `projecao_do_app` para mostrar quantos Avisos aguardam resposta. A projeção também calcula outros dados. `app/chamados/views.py:688,715-716`, `app/chamados/services/pergunta_no_app.py:131-162`.
-- **(2)** Mediana de 26 ms em 25/12. Pessoas afetadas e latência total [nao medido]. Sonda mínima: medir p50 e p95 da projeção e da requisição completa. `app/docs/BACKLOG.md:3039`.
-- **(3)** FECHAR. O contador é exigido pelo corte e o custo medido veio sem dano demonstrado. `app/docs/CORTES.md:1873-1875`.
-- **(4)-(5)** Uma consolidação dentro de `fio.py` cruzaria a CENTRAL-DE-ACAO-GAVETA/LISTA. Teto zero, sem `!`. `CLAUDE.md:273-284`.
-
-### F8 — Paginação de Avisos
-
-- **(0)** Absorvido pela PWA-TELA-PRINCIPAL-COMO-A-35, entregue em 25/12, `9fca33527`. `app/docs/BACKLOG.md:3041`.
-- **(1)** Abre de 20 em 20 e preserva a quantidade aberta ao responder. `app/chamados/views.py:625-664,1357-1360`, `app/chamados/tests/test_avisos_em_partes.py:34-49`.
-- **(2)** Em 25/12, maior página passou de 1.791 KB para 174 KB. `app/docs/BACKLOG.md:3039`.
-- **(3)-(5)** JA FAZ. Teto zero, sem cruzamento necessário ou `!`. `app/docs/CORTES.md:1895`, `CLAUDE.md:260-284`.
-
-### N1 — Sessão expirada
-
-- **(0)-(1)** Vivo. O formulário envia a origem pelo POST. O retorno por GET leva a Chamados. O percurso completo de sessão expirada no dispositivo [nao verificado]. `app/templates/chamados/partials/_formulario_pergunta.html:12`, `app/chamados/views.py:1348-1358`.
-- **(2)** [nao medido]. Sonda mínima: contar respostas iniciadas em Avisos com sessão expirada e destinos após autenticação.
-- **(3)** FECHAR esta entrada sem dano produtivo comprovado. Chamados oferece acesso a Avisos. `app/templates/chamados/meu_atendimento.html:53-54`.
-- **(4)-(5)** Uma correção localizada no destino HTTP dispensaria mudança de juiz. Teto atual zero, sem `!`. `CLAUDE.md:260-284`.
-
-### V3 — Dublê do navegador
-
-- **(0)-(1)** Vivo no teste. O dublê fornece `data_evento`, enquanto o formulário consome `dia_da_pergunta`. A produção prepara o atributo correto. `app/core/tests/test_tela_do_colab_navegador_chromium.py:43-50`, `app/chamados/services/fio.py:545-558`.
-- **(2)** [nao medido]. Sonda mínima: comparar o HTML do dublê com o renderizado pela rota real.
-- **(3)** FECHAR como obra independente. O percurso real possui teste de dia e conversa. `app/chamados/tests/test_avisos.py:154-164`.
-- **(4)-(5)** Uma correção do dublê dispensa editar `fio.py`. Teto zero, sem `!`. `CLAUDE.md:260-284`.
-
-### V4 — Usuário sem colaborador e cache
-
-- **(0)-(1)** Saldo de cobertura. Usuário sem colaborador volta ao dashboard, e página de Avisos renderizada recebe `no-store` e `Pragma: no-cache`. `app/chamados/views.py:642-645,670-671`.
-- **(2)** [nao medido]. Sonda mínima: GET com e sem colaborador, conferindo destino e cabeçalhos.
-- **(3)-(5)** JA FAZ. Teto zero, sem cruzamento necessário ou `!`. `CLAUDE.md:260-284`.
-
-### O18 — Correção de resposta sem cartão
-
-- **(0)-(1)** Lacuna viva de interface. Avisos apresenta pendentes, enquanto respostas ainda vivas seguem ao histórico. A porta existente aceita corrigir pergunta própria viva. `app/chamados/views.py:652,1350-1394`, `app/chamados/services/pergunta_no_app.py:116-128`.
-- **(2)** [nao medido]. Sonda mínima: contar respostas por Avisos sem cartão, ainda corrigíveis, com tentativa de correção ou pedido ao DP.
-- **(3)** FECHAR esta entrada. Existe porta administrativa sujeita às guardas atuais. Ocorrência produtiva [nao verificado]. `app/chamados/services/acoes_disputa.py:367-450`.
-- **(4)-(5)** Alterar `fio.py` ou `acoes_disputa.py` cruzaria a CENTRAL-DE-ACAO-GAVETA/LISTA. Teto atual zero. `CLAUDE.md:273-284`.
-
-### Cinco consultas adicionais por pergunta
-
-- **(0)-(1)** Saldo vivo. O C6 consulta `classificar_falta` quando falta veredito conclusivo. Existe alimentação opcional em lote. A atribuição exata das cinco consultas [nao verificado]. `app/chamados/juizes.py:1650-1676`, `app/escala/servico_jornada.py:280-290`.
-- **(2)** Em 25/12, cinco consultas adicionais por pergunta, oito pessoas. Latência e minutos [nao medido]. Sonda mínima: perfil SQL de perguntas com e sem veredito, preservando a identidade das decisões. `app/docs/BACKLOG.md:3039`.
-- **(3)** FECHAR a otimização independente pelo alcance inferior a dez pessoas e ausência de dinheiro errado exportado demonstrado. `CLAUDE.md:265-272`.
-- **(4)-(5)** Mudança no julgamento da jornada cruzaria a DIA-DA-BATIDA-JUIZ-UNICO. Teto zero, sem tocar o juiz. `app/chamados/juizes.py:1668-1676`, `CLAUDE.md:273-284`.
-
-## 3. CHAMADOS-NAO-LIDO-FORA-DA-TELA
-
-- **(0)** Vivo, registrado em 25/12. O corte deixou o ícone sem número expressamente por esse defeito. `app/docs/BACKLOG.md:3040`, `app/docs/CORTES.md:1874,1880`.
-- **(1)** Há duas populações diferentes. `projecao_do_app` conta chamados vivos com mensagem não lida do DP. A lista do colaborador passa pelo juiz que recorta competência, arquivados e módulos internos. `app/chamados/services/pergunta_no_app.py:145-150`, `app/chamados/services/janela_colab.py:49-76`, `app/chamados/services/fio.py:574-592`.
-- **(2)** Em 25/12, 272 dos 430 chamados com mensagem não lida estavam fora da tela, afetando 194 pessoas. Distribuição por causa da exclusão [nao medido]. `app/docs/BACKLOG.md:3040`.
-- **(3)** OBRA aproveitando a gaveta Arquivados. Ela já permite buscar chamados fora da lista, mas apresenta até 50 registros, sem filtro de não lidos. A porta de marcar leitura já existe. `app/chamados/views_arquivar.py:197-220`, `app/templates/chamados/partials/_meus_arquivados.html:19-38`, `app/chamados/views.py:1245-1267`.
-- **(4)** A cura proposta utiliza o juiz atual da visibilidade e a gaveta existente. Dispensa editar `fio.py`, a Resolver e `colaboradores/views.py`. Este último consome a projeção, cujo contrato deve ser preservado. `app/chamados/services/fio.py:586-592`, `app/colaboradores/views.py:1169-1170`.
-- **(5)** Teto proposto de duas voltas. Escopo de leitura, apresentação e carimbo de mensagem lida. Sem motor, escala, vínculo ou competência exportada. `CLAUDE.md:193-196,277-284`, `app/chamados/services/nota.py:126-133`.
-
-## Fecho
-
-| Linha do BACKLOG | Item | Saída | Motivo | Arquivo:linha |
-|---|---|---|---|---|
-| FERIAS-REMARCA-EM-NOME-DE-QUEM-AGENDOU | Remarcar | LISTA AO DP | Autor incorreto, alcance por pessoa ainda desconhecido | `app/ponto/services/ausencia.py:1649` |
-| FERIAS-REMARCA-EM-NOME-DE-QUEM-AGENDOU | Cancelar comum | FECHAR | Lacuna de trilha sem caso produtivo medido | `app/ferias/services.py:661` |
-| FERIAS-REMARCA-EM-NOME-DE-QUEM-AGENDOU | Cancelar lote | JA FAZ | Usuário e lote registrados | `app/ferias/services.py:701` |
-| APP-MENSAGENS-AVISOS-SALDO | V1 | JA FAZ | Conversa pode não ter dia do turno | `app/chamados/juizes.py:346` |
-| APP-MENSAGENS-AVISOS-SALDO | F2 | FECHAR | Recusa volta ao DP, zero casos | `app/ferias/views.py:1010` |
-| APP-MENSAGENS-AVISOS-SALDO | F7 | FECHAR | Custo medido sem dano demonstrado | `app/docs/BACKLOG.md:3039` |
-| APP-MENSAGENS-AVISOS-SALDO | F8 | JA FAZ | Paginação entregue em 25/12 | `app/docs/BACKLOG.md:3041` |
-| APP-MENSAGENS-AVISOS-SALDO | N1 | FECHAR | Ocorrência produtiva não demonstrada | `app/chamados/views.py:1355` |
-| APP-MENSAGENS-AVISOS-SALDO | V3 | FECHAR | Divergência restrita ao dublê do teste | `app/core/tests/test_tela_do_colab_navegador_chromium.py:43` |
-| APP-MENSAGENS-AVISOS-SALDO | V4 | JA FAZ | Redirecionamento e proteção de cache implementados | `app/chamados/views.py:642,670` |
-| APP-MENSAGENS-AVISOS-SALDO | O18 | FECHAR | Lacuna de interface sem ocorrência produtiva medida | `app/chamados/views.py:1350` |
-| APP-MENSAGENS-AVISOS-SALDO | +5 consultas | FECHAR | Oito pessoas, dano financeiro não demonstrado | `app/docs/BACKLOG.md:3039` |
-| CHAMADOS-NAO-LIDO-FORA-DA-TELA | Não lidos | OBRA | 194 pessoas, gaveta existente permite cura localizada | `app/docs/BACKLOG.md:3040` |
-
-## Pedido do construtor — CHAMADOS-NAO-LIDO-FORA-DA-TELA
-
-**CASO-DE-ORIGEM**
-
-Em 25/12, 272 chamados com mensagem não lida estavam fora da lista, afetando 194 pessoas. Pessoa e chamado individual de origem [nao verificado]. `app/docs/BACKLOG.md:3040`.
-
-**ARQUIVOS**
-
-- `app/chamados/services/pergunta_no_app.py:131-162`
-- `app/chamados/views.py:677-748,1245-1267`
-- `app/chamados/views_arquivar.py:197-220`
-- `app/templates/chamados/meu_atendimento.html:45`
-- `app/templates/chamados/partials/_meus_arquivados.html:19-38`
-- `app/api/painel_do_app.py:50`
-- `app/templates/core/dashboard_colaborador_v2.html:82`
-
-**decisoes**
-
-1. Estratificar os não lidos pela fonte atual e pelo juiz de visibilidade. Separar competência, arquivamento e módulos internos. `app/chamados/services/pergunta_no_app.py:145-150`, `app/chamados/services/janela_colab.py:49-76`.
-2. Dar acesso direto às mensagens não lidas elegíveis pela gaveta existente, reutilizando o critério da projeção. L-001 e L-002. `app/docs/LEIS.md:59-60`.
-3. Registrar leitura pela porta existente quando a mensagem for apresentada ao colaborador. `app/chamados/services/nota.py:126-133`.
-4. Restabelecer o número de Chamados somente após provar que todos os chamados contabilizados têm saída de leitura e que o número pode chegar a zero. `app/docs/CORTES.md:1874,1880`.
-
-**RED**
-
-Criar teste com colaborador que possua chamado vivo de competência anterior, fora da lista principal, com mensagem não lida do DP. Exigir acesso direto pela gaveta, leitura efetiva e redução da contagem. [nao verificado]
-
-Cai hoje porque a gaveta não oferece seleção por não lidos e o ícone não apresenta a contagem. `app/chamados/views_arquivar.py:207-219`, `app/api/painel_do_app.py:50`. Teste executado [nao verificado].
-
-**leitores**
-
-`projecao_do_app`, `chamados_visiveis_colab`, `meus_arquivados`. Preservar o contrato consumido pelo painel do colaborador. `app/chamados/services/pergunta_no_app.py:131`, `app/chamados/services/janela_colab.py:49`, `app/chamados/views_arquivar.py:197`, `app/colaboradores/views.py:1169`.
-
-**escritores**
-
-Exclusivamente a porta existente de leitura de mensagens, `nota.marcar_lidas`. `app/chamados/services/nota.py:126`.
-
-**perguntas de lei (numero)**
-
-1. L-002 — Mesma autoridade para contador e acesso às mensagens. Respondida. `app/docs/LEIS.md:60`.
-2. L-007 — Preservar escritor único do carimbo de leitura. Respondida. `app/docs/LEIS.md:65`.
-3. L-117 — Se a estratificação revelar mensagens internas cuja inclinação à leitura pelo colaborador exija mudar a regra vigente, formular pergunta específica antes de construir essa parte. Alcance dessa classe [nao verificado]. `app/chamados/services/janela_colab.py:16-37`, `app/docs/LEIS.md:140`.
-
-**PROIBIDO**
-
-Criar contador paralelo, marcar mensagens invisíveis como lidas, ampliar permissões, alterar as chaves legadas de `/api/me/`, modificar o juiz da janela, tocar os arquivos das obras vivas ou modificar motor, folha exportada, escala e vínculo. `app/docs/CORTES.md:1881`, `app/docs/LEIS.md:59-65`, `CLAUDE.md:193-196`.
-
-**TETO**
-
-Duas voltas propostas. A primeira começa pelo dossiê da estratificação e pelo RED. Se a segunda não provar acesso e contagem coerentes, encerra pela entrada de obra. `CLAUDE.md:277-284`.
-
----
-
-Leitura limitada à cópia e ao dado fornecido. Conferência independente do hash, logs integrais e estado atual de produção [nao verificado].
-
-## 26/12 15:49 · sessao e05896067b1c · - · - · origem=Ronald (tmux)
-
-**PWA-TELA-PRINCIPAL-COMO-A-35-SALDO** — obra-mãe pousada em 25/12, saldo aberto. [BACKLOG.md:3041-3042]. Regem o saldo CLAUDE.md:255-283, LEIS.md:78 e CORTES.md:1888-1898.
-
-| Item | Saída | Motivo |
-|---|---|---|
-| G1 | OBRA | Texto medido excede espaço útil do círculo. |
-| M24 | JA FAZ | Anexo registra medida concluída em 26/12. |
-| S1 | FECHAR | Lacuna de selo sem produtor demonstrado na tela. |
-| S2 | FECHAR | Lacuna de selo sem produtor demonstrado na tela. |
-| T1 | FECHAR | Terceira tela fora do aval, sem dano medido. |
-| C1 | ESPERA ! | Ronald decide pelo smoke ainda pendente. |
-| N1 | FECHAR | Zero casos em produção, incompatibilidade hipotética. |
-
-**G1.** Continua vivo. O texto vem corretamente do servidor (`app/core/views.py:250-252`, `app/ponto/services/tela_de_bater.py:29-33`), mas o círculo de 132 px tem texto de 15 px sem largura máxima (`app/templates/core/dashboard_colaborador_v2.html:31-38`). Medida de 25/12: 125 px contra aproximadamente 112; pessoas afetadas [nao medido]. Sonda mínima: aberturas durante intervalo e geometria nas duas cascas. Cura CSS local, sem juiz novo ou cruzamento de arquivos das obras vivas. Teto proposto: uma volta, sem motor, competência exportada, escala ou vínculo.
-
-**M24.** Dado x_1 registra 26/12, 69 batidas de 35 pessoas, zero sem foto e zero atrasadas. Comparativo anterior e pares abaixo de 20 minutos [nao verificado]. O rito original pede esses dados (`CORTES.md:1898`), e o BACKLOG da cópia ainda registra saldo (`app/docs/BACKLOG.md:3042`). Nenhuma construção, zero voltas.
-
-**S1.** `so_le` descarta nomes iniciados por aspas do conjunto de identificadores e só proíbe crase/escape (`app/ponto/tests/test_l030_forma_js.py:42-49`), deixando a leitura por aspas escapar. O fluxo atual lê última batida, tipo e tempo (`app/templates/ponto/bater_ponto_v2.html:349-366`). Nenhum produtor segundo o saldo (`BACKLOG.md:3042`), dano [nao medido]. Sonda mínima: ler handlers e verificar mutante de acesso por nome literal. Zero voltas.
-
-**S2.** O tokenizador extrai scripts e descarta aspas na conferência de confirmações (`app/ponto/tests/test_l030_forma_js.py:12-18,94-100`), deixando escapar acesso por colchetes e onclick. Mutantes diretos existentes `:181-225`. Dano [nao medido], sonda mínima por mutante e busca de handlers reais. Sem mudança de juiz ou obra viva, zero voltas.
-
-**T1.** Rota e notificação reais no código (`app/ponto/urls.py:12`, `app/static/sw.js:125`). A triagem fornece `botao` e `pergunta_antes` pelos juízes oficiais (`app/ponto/services/triagem_batida.py:197-208`), porém o molde usa `turno_aberto` para escolher o tipo e rótulo (`app/templates/ponto/triagem/apto.html:88-104`), e `handleBatida` vai ao GPS/POST ou fila sem a pergunta (`:210-238`). Dano [nao medido]. Sonda mínima: acessos da notificação e casos de intervalo/repetição. Eventual alteração do tipo ou POST depende das obras DIA/PILHA se alcançar seus juízes e porta, e o corte anterior proíbe modificar tipo/envio (`CORTES.md:1897`). Fecha a presente entrada, zero voltas.
-
-**C1.** Alvos usam `hx-btn-sm` (`app/templates/core/_dialogo.html:130-135`), cuja classe tem padding de 3 px por 8 px e fonte de 11 px (`app/static/css/hasner-ponto.css:389`). Dimensões reais e dano [nao medido]. Sonda mínima: clique Sim/Não no celular conforme o smoke reservado a Ronald (`CORTES.md:1898`, `BACKLOG.md:3041`). Zero voltas antes dessa decisão.
-
-**N1.** Zero casos entre 51 pessoas de 18 a 25/12 (`BACKLOG.md:3042`). Caixa usa `inset:0` (`app/templates/core/_dialogo.html:112-114`). `getClientRects().length` confere existência da caixa, não a posição visível, e o botão fica desabilitado durante a promessa (`app/templates/ponto/bater_ponto_v2.html:359-381`). O mecanismo da falha é demonstrável pelo código, dano em produção [nao verificado]. Sonda mínima: navegador simulando ausência de inset, posição da caixa, clique e botão destravado; identificar a ocorrência em UA reais. Se o risco lógico for aceito como dano provado pela L-030, cabe uma linha CSS na mesma fatia G1, com teste no navegador. Minha classificação, pelo requisito de fechar sem caso e dano efetivo provado, é FECHAR.
-
-### Pedido de construtor G1
-
-**CASO-DE-ORIGEM**
-
-Na PWA, durante o intervalo, “Volta do intervalo” ocupa 125 px onde a corda disponível do círculo mede aproximadamente 112 px (`app/docs/BACKLOG.md:3042`).
-
-**ARQUIVOS**
-
-`app/templates/core/dashboard_colaborador_v2.html:31-38`, teste de geometria em navegador usando infraestrutura `app/core/tests/test_smoke_chromium.py:76,80,104`.
-
-**decisoes**
-
-Restringir e centralizar o texto dentro do círculo. Preservar o rótulo fornecido por `botao_de_bater` (`app/ponto/services/tela_de_bater.py:29-33`).
-
-**RED**
-
-Renderizar as duas cascas no Chromium, com as três frases do botão, medir cada linha e exigir que fique dentro da corda do círculo com folga. Hoje o caso de intervalo excede o espaço medido, 125 contra ~112 px (`BACKLOG.md:3042`). Testes existentes verificam texto/cor, não geometria (`app/core/tests/test_botao_de_bater_pwa.py:191-206`).
-
-**leitores**
-
-`app/core/views.py:250-252`, interface do colaborador.
-
-**escritores**
-
-Nenhum escritor de domínio.
-
-**perguntas de lei (numero)**
-
-ENTRADA-DE-OBRA (1)-(5), L-030 e corte PWA-COMO-A-35-2512-1255 (`CLAUDE.md:255-283`, `LEIS.md:78`, `CORTES.md:1892-1898`).
-
-**PROIBIDO**
-
-Modificar tipo, juiz de turno, envio, foto, GPS, escala, vínculo, folha, motor ou competência exportada.
-
-**TETO**
-
-Uma volta, só geometria do texto e teste. [nao verificado]
-
-_7175 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7178 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
