@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 26/12/2026 05:16:59.** Transcript: `32ac0bc5-64ea-4de5-997b-cbb588be88e7.jsonl` (46.8 MB). Acoes na janela: **1071**.
+**Medido em 26/12/2026 05:22:36.** Transcript: `32ac0bc5-64ea-4de5-997b-cbb588be88e7.jsonl` (46.8 MB). Acoes na janela: **1073**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 05:20:12 | Bash | Espera única das obras vivas | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
+| 05:20:10 | Bash |  | `cd /home/ronald/saas-hasner; date +%H:%M:%S; python3 bin/rc_sem_colher.py 2>/dev/null; echo juiz=$?; M=logs/CENTRAL-DE-ACAO-GAVETA/p4/mr1; K=logs/CENTRAL-DE-ACAO-GAVETA/construtor_k; H=logs/HAIKU-OPERADOR-PERGUNTA/mh1; for f in $M/r2.rc $K/r.rc $H/r.rc logs/DIA-DA-BATIDA-JUIZ-UNICO/pausa_mesmo_dia/r.rc; do echo "$f: $(cat $f 2>/dev/null \| cut -c1-500)"; done; cat $M/presos.txt $H/presos.txt 2>/de ...` |
 | 05:15:13 | Bash |  | `cd /home/ronald/saas-hasner; H=$(date -r logs/CENTRAL-DE-ACAO-GAVETA/p4/mr1/r.rc +%H:%M); test ! -e .git/MERGE_HEAD && python3 - $H <<'EOF' import os,datetime,sys h=datetime.datetime.now().strftime('%H:%M') p='app/docs/RELATO.md'; t=open(p).read() b=next(l for l in t.split('\n') if 'DESPACHO CENTRAL-DE-ACAO-GAVETA: a cura e o RED entram como 1o item da parte (k)' in l); assert t.count(b)==1 t=t.re ...` |
 | 05:15:04 | Bash | Espera única das obras vivas | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 05:15:03 | Bash |  | `cd /home/ronald/saas-hasner; date +%H:%M:%S; python3 bin/rc_sem_colher.py 2>/dev/null; echo juiz=$?; M=logs/CENTRAL-DE-ACAO-GAVETA/p4/mr1; for f in $M/r.rc $M/r2.rc logs/CENTRAL-DE-ACAO-GAVETA/construtor_k/r.rc logs/HAIKU-OPERADOR-PERGUNTA/mh1/r.rc logs/DIA-DA-BATIDA-JUIZ-UNICO/pausa_mesmo_dia/r.rc; do echo "$f: $(cat $f 2>/dev/null \| cut -c1-400)"; done; cat $M/presos.txt 2>/dev/null; ls $M/*.v  ...` |
