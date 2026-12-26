@@ -23679,6 +23679,9 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 07:32 superado HAIKU-OPERADOR-PERGUNTA p1/verif/r.rc (07:31 rc=3): o verificador nao largou, porque a volta do meio saiu vermelha; larga de novo com a parte (h)
 - 07:32 DESPACHO HAIKU-OPERADOR-PERGUNTA: parte (h), os sete contratos -> Codex construtor
 - 07:32 PUXADA HAIKU-OPERADOR-PERGUNTA -> vaga 2 (construtor_h)
+- 07:36 colhido CENTRAL-DE-ACAO-GAVETA construtor_v1b/r.rc (07:35 rc=0): B6, B8 a B11 e B13, diff lido, ruff limpo, bd2afff9d; juntado ao lote A em 642ebd652. Saldo: a lista de HE faz uma consulta a mais por pessoa (ponto/services/gestao_he.py:66), que ja existia e e de ponto/, fora do aval
+- 07:36 PUXADA CENTRAL-DE-ACAO-GAVETA -> vaga 1 (construtor_v1c: a costura dos lotes e os percursos no navegador); p6/r_ab na pista: testes da juncao e o RED da volta
+- 07:37 colhido HAIKU-OPERADOR-PERGUNTA construtor_h/r.rc (07:36 rc=0): os sete contratos curados, diff lido, ruff limpo, a447a259e; em 26/12/2026 o descritor fica igual. Largada a p2: recorte com o RED da parte (h), mensageria e eval, volta do meio e a primeira leitura do verificador, em ordem
 - 04:21 CENTRAL-DE-ACAO-GAVETA: 8 dos 18 primeiros mutantes sobrevivem (a02, a04, a06, a07, a09, a10, b01, b03), a maioria de permissao: o codigo recusa, falta teste que prove, e o pronto do aval cobra a prova. A primeira leitura do verificador foi segurada antes de largar (superado CENTRAL-DE-ACAO-GAVETA p4/verif_v3/r.rc (04:21 rc=9)); com o placar dos 80, uma parte (k) so de testes no Codex, e so entao a leitura. Nao gasta volta do teto: a primeira leitura ainda nao houve.
 - 00:52 (26/12) DESPACHO CHEGOU-E-VIU-DOIS-PONTOS-2612-0055: conferencia -> Codex verificador (andando) | volta -> Codex construtor, em copia nova sobre a SUPERVISORES 0da974207 | verificador -> Codex | leitura final -> outro opus
 - 00:52 (26/12) DESPACHO PISTA-PESO: dossie do pouso B -> Codex (dossie_pouso_b, andando)
