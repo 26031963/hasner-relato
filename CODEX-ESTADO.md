@@ -1,7 +1,521 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 01:06** · publicado em **26/12/2026 01:06** (UTC-3)
+> Ultima resposta processada: **26/12/2026 01:11** · publicado em **26/12/2026 01:11** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 01:11 · sessao 14fea2f7242c · V3-BATERIA-DE-CASOS-PELA-REGRA · construtor · origem=Code
+
+RESUMO: achado | proximo: Code medir os gemeos, executar RED-CERTO, mutantes e suite | onde: app/ponto/tests/test_v3_intra_dia_misto.py:77
+
+Os quatro itens foram construídos. Nenhum caso precisou sair por divergência no gabarito da lei.
+
+### Bateria entregue
+
+| Caso | Teste | Resposta da regra (min) | Lei | Espera hoje | Gêmeo | Mutante | [nao verificado]
+|---|---|---|---|---|---|---|
+| S2, pausa pré-assinalada | [intra_dia_misto.py:77](ponto/tests/test_v3_intra_dia_misto.py#L77) | Intra 60 | LEIS.md:79, PROMPTS.md:299 | Vermelho pinado, alimentacao.py:390 | Linha 81, intra 0 | M1 |
+| S2, pausa batida de 20 | intra_dia_misto.py:85 | Intra 100 | LEIS.md:80, PROMPTS.md:299 | Vermelho pinado, nucleo.py:135 | Linha 89, intra 0 | M1, M2 |
+| col428 pendente | justificativa_sem_aprovacao.py:71 | Abonos 0/0/0, previsto 660, realizado 589 | CORTES.md:735 | Verde, dia_pago.py:413 | — | M3 | [nao verificado]
+| col428 rejeitada | justificativa_sem_aprovacao.py:74 | Abonos 0/0/0, previsto 660, realizado 589 | BACKLOG.md:2575 | Verde, dia_pago.py:413 | — | M3 | [nao verificado]
+| col1023, partição, ambas as janelas | col1023_particao_calculador.py:85 e :88 | Abertos 1, demais contadores 0, trabalho 500,8402 | PROMPTS.md:1244,1356 | Verde, periodo.py:662 | — | M4, M5 | [nao verificado]
+| col1023, calculador, janela ligada | col1023_particao_calculador.py:114 | Dia publicado, trabalho 500,8402, descontos 0, CxR | PROMPTS.md:250,3996 | Vermelho pinado, nucleo.py:122 | Linha 118, dia ausente | M5, M6 | [nao verificado]
+| col1023, calculador, janela desligada | col1023_particao_calculador.py:122 | Mesma resposta | PROMPTS.md:3996 | Vermelho pinado, alimentacao.py:558 | Linha 126, dia ausente | M5, M6 |
+| L-084 fechado | l084_turno_fechado.py:96 | Trabalho 300, descontos 0, HE 0, intra 0, CxR | LEIS.md:118, PROMPTS.md:3996 | Verde, motor_calculo_v2.py:2376 | — | M7 | [nao verificado]
+| Controle, dia cheio | l084_turno_fechado.py:108 | Trabalho 660, pausa descontada 60 | LEIS.md:82 | Verde, motor_calculo_v2.py:3210 | — | M8 | [nao verificado]
+| Controle, uma ponta longe | l084_turno_fechado.py:114 | Trabalho 450, antecipada 210, CxR vazio | LEIS.md:113,118 | Verde, motor_calculo_v2.py:2337 | — | M9 | [nao verificado]
+| L-084 em `realizado_do_dia` | l084_turno_fechado.py:125 | Realizado 300, desconto 0 | PROMPTS.md:3996 | Vermelho pinado, turnos.py:743 | Linha 130, realizado 240, desconto 60 | M10 |
+
+Todos os resultados da coluna **Espera hoje** e dos gêmeos são previsões por leitura. Execução [nao verificado].
+
+### Mutantes propostos
+
+| Mutante | Onde | Antes → depois |
+|---|---|---|
+| M1 | calculador/alimentacao.py:390 | Na futura composição da intra, `intra_normal + intra_ft` → `intra_normal`. |
+| M2 | calculador/regras.py:885 | Na futura composição, `intra_normal + intra_ft` → `intra_ft`. Também cobrar a inclusão indevida do vão de 60 minutos na pausa normal, conforme nucleo.py:135. |
+| M3 | services/dia_pago.py:413 | `elif _d.get('tipo_dia') == 'ausencia' and (...)` → `elif _d.get('tipo_dia') == 'trabalho' or (_d.get('tipo_dia') == 'ausencia' and (...))`. |
+| M4 | calculador/periodo.py:662 | `censo.abertos += 1` → `censo.abertos += 0`. |
+| M5 | motor_calculo_v2.py:2982 | `_abs[0].minutos_trabalhados = float(_cred_a)` → `_abs[0].minutos_trabalhados = 0.0`. |
+| M6 | calculador/nucleo.py:122 | Após a futura publicação do crédito R3, reintroduzir o descarte atual `if _s is None: ... continue` para o período creditado. |
+| M7 | motor_calculo_v2.py:2337 | `return bool(_longe_e and _longe_s)` → `return False`. |
+| M8 | motor_calculo_v2.py:3210 | `intra_real = self._intra_real(intervalos)` → `intra_real = 0.0`. |
+| M9 | motor_calculo_v2.py:2337 | `return bool(_longe_e and _longe_s)` → `return bool(_longe_e or _longe_s)`. |
+| M10 | turnos.py:743 | Após a futura correção, retirar a condição de isenção da L-084 e restaurar `elif not livre and _janela_declarada(ini_m, intervalo):`. |
+
+M1, M2, M6 e M10 descrevem mutantes da regra ainda ausente. O RED atual deve ser observado com a asserção legal intacta e sem o decorador, conforme `test_o280_bateria_da_lei.py:50`.
+
+### Estado da entrega
+
+- **17 testes, 5 pinos e 5 gêmeos**, com sintaxe conferida por AST nos quatro arquivos. [nao verificado]
+- Pinos com dono ESTRUTURA e montagem compartilhada com seus respectivos gêmeos, conforme `test_v3_intra_dia_misto.py:77`, `test_v3_col1023_particao_calculador.py:114` e `test_v3_l084_turno_fechado.py:125`.
+- Auxiliares do lote 2 reutilizados por import.
+- Alterações restritas aos quatro arquivos autorizados. HEAD permanece na BASE.
+- Suíte, RED, mutantes e selo do inventário [nao verificado]. [nao verificado]
+
+**Perguntas de lei bloqueantes: 0.** HE e intra indenizada do col1023 permanecem fora do julgamento, conforme o docstring de `test_v3_col1023_particao_calculador.py:1`.
+
+## 26/12 01:09 · sessao e8328ef67393 · PERGUNTA-CHEGOU-E-VIU · verificador · origem=Code
+
+RESUMO: bloqueia 3 | fila 1 | commit 04b756d3ec940a451b806cf783f046b954832cc9 | proximo: colher RED, controle dos quatro arquivos e vizinhos, 51 mutantes, suite inteira e selos de host | onde: app/api/views.py:2544
+
+## Achados bloqueantes
+
+**B1. Dois testes existentes perderam o acesso ao nome `transaction`.** [nao verificado]
+
+- **Prova:** a volta acrescentou `transaction.atomic()` à função extraída pelos testes em memória. O extrator compila somente a função, sem os imports do módulo. Os dois ambientes fornecem `registrar_exibicao`, mas não fornecem `transaction`. O resultado esperado é `NameError`. `app/api/views.py:2544`, `app/chamados/tests/e4_apoio.py:8`, `app/chamados/tests/test_ordem_historico_resolver.py:43`, `app/ponto/tests/test_resolver_passa_na_frente.py:237`.
+- **Classe:** bloqueio por regressão da volta e descumprimento do PRONTO. `CLAUDE.md:167-171`.
+- **Destino:** corrigir os ambientes dos testes, preservando suas afirmações. Execução [nao verificado]. [nao verificado]
+
+**B2. Dois aparelhos podem produzir uma hora de exibição anterior à de chegada.**
+
+- **Prova pela porta de produção:** `/api/disputa/perguntas/` captura `agora` às 07:02. Antes de sua gravação, outro aparelho abre `/api/me/` às 07:03 e grava a chegada. A primeira requisição prossegue e grava `viu_em=07:02`, conservando `chegou_em=07:03`. A tela administrativa apresenta essa inversão. `app/api/views.py:2479`, `app/api/views.py:302`, `app/api/views.py:386`, `app/chamados/services/pergunta_no_aparelho.py:49-54`, `app/chamados/services/pergunta_no_aparelho.py:77`.
+- O teste concorrente usa o mesmo instante nos quatro escritores. Assim, não distingue qual deles forneceu a primeira hora. `app/chamados/tests/test_pergunta_chegou_e_viu.py:409-414`.
+- **Classe:** bloqueio por possibilidade de gravação silenciosa de informação incorreta. Reprodução no PostgreSQL [nao verificado]. `CLAUDE.md:167-171`.
+- **Destino:** comprovar a ordenação das duas horas com requisições concorrentes de instantes diferentes.
+
+**B3. O novo ponto de volta está parcialmente fora da proteção contra falhas.**
+
+- **Prova pela porta de produção:** a entrada e a saída do `atomic()` exterior podem levantar exceção fora do `engolir()` do serviço. Uma falha nesse limite pode derrubar `/api/disputa/perguntas/`. O teste de falha injeta erro apenas em `bulk_create`. `app/api/views.py:2544-2556`, `app/chamados/services/pergunta_no_aparelho.py:32-35`, `app/core/observ.py:86-92`, `app/chamados/tests/test_pergunta_chegou_e_viu.py:246-267`.
+- A transação exterior também existe quando não há perguntas. A medição de custo conserva essa transação nos dois lados da comparação, portanto não mede seu custo adicional. `app/chamados/tests/test_pergunta_chegou_e_viu.py:307-316`.
+- **Classe:** bloqueio por dúvida sobre a garantia obrigatória de nunca atrapalhar a resposta. `CLAUDE.md:169-171`.
+- **Destino:** comprovar o isolamento da falha nos limites da transação. Custo efetivo em produção [nao verificado].
+
+## Respostas às dez perguntas
+
+### 1. Travas
+
+A trava explícita da `PerguntaDisputa` saiu. A migration também retirou a restrição referencial. `app/chamados/services/pergunta_no_aparelho.py:43-54`, `app/chamados/migrations/0062_pergunta_no_aparelho.py:17`.
+
+| Comando | Trava esperada no PostgreSQL |
+|---|---|
+| `SELECT` com `Exists` | `ACCESS SHARE` nas tabelas consultadas, sem trava de linha da pergunta. `app/chamados/services/pergunta_no_aparelho.py:47-48` |
+| `bulk_create` | `ROW EXCLUSIVE` na tabela nova, com possível espera por conflito de unicidade. `app/chamados/services/pergunta_no_aparelho.py:51` |
+| `UPDATE` | `ROW EXCLUSIVE` na tabela nova e trava das linhas atualizadas. `app/chamados/services/pergunta_no_aparelho.py:53-54` |
+
+O `UPDATE` usa IDs materializados em Python. O esquema declarado dispensa a verificação de chave estrangeira na pergunta. Gatilhos instalados no banco real e SQL efetivamente executado [nao verificado]. `app/chamados/migrations/0062_pergunta_no_aparelho.py:8-21`.
+
+### 2. Órfãos
+
+**F1 — Fila, sem produtor de produção localizado.**
+
+Existe uma corrida possível. A leitura encontra a pergunta, outra transação a apaga e, em seguida, o serviço insere a linha de acompanhamento. A ausência da restrição permite que ela sobreviva órfã. `app/chamados/services/pergunta_no_aparelho.py:47-51`, `app/chamados/models.py:5607`.
+
+- O `CASCADE` do Django permanece no modelo. O teste cobre exclusão sequencial por queryset. `app/chamados/tests/test_pergunta_chegou_e_viu.py:341-346`.
+- A disputa possui exclusão em cascata até suas perguntas. O vínculo direto da pergunta com o colaborador e as decisões possuem `PROTECT`. Chamado e célula usam `SET_NULL`. `app/chamados/models.py:1970-1974`, `app/chamados/models.py:3013-3036`, `app/chamados/models.py:4303-4308`, `app/chamados/models.py:4852-4862`.
+- A limpeza operacional é restrita a ensaio. A sombra completa recria o banco e a incremental não substitui perguntas. `app/ponto/registro_batida.py:480-492`, `bin/sombra.sh:348-359`, `bin/sombra_incremental.sh:33-39`.
+
+O leitor administrativo consulta as linhas pelas perguntas existentes que está exibindo. Uma órfã fica fora desse universo. `app/chamados/services/pergunta_no_aparelho.py:63-69`.
+
+**Destino:** registrar o risco residual de integridade. Exclusões externas ao código e ocorrência efetiva em produção [nao verificado]. `CLAUDE.md:169-173`.
+
+### 3. Migration
+
+Modelo e migration apresentam os mesmos campos, nulabilidade, `CASCADE`, `related_name` e `db_constraint=False`. O `BigAutoField` corresponde ao padrão do aplicativo. `app/chamados/models.py:5603-5609`, `app/chamados/migrations/0062_pergunta_no_aparelho.py:10-18`, `app/chamados/apps.py:5`.
+
+A cadeia disponível é 0060 → 0061 → 0062. `app/chamados/migrations/0061_via_desligamento.py:5`, `app/chamados/migrations/0062_pergunta_no_aparelho.py:6`.
+
+Resultado de `makemigrations --check` [nao verificado].
+
+### 4. Concorrência
+
+A unicidade impede linhas duplicadas. `ignore_conflicts=True` preserva a chegada gravada e `viu_em__isnull=True` protege a exibição já registrada. `app/chamados/models.py:5607`, `app/chamados/services/pergunta_no_aparelho.py:49-54`.
+
+Permanece o bloqueio B2. Além disso, o `order_by('pk')` ordena as inserções, mas não determina a ordem de aquisição das travas no `UPDATE`. Ausência de deadlock em lotes parcialmente sobrepostos [nao verificado]. `app/chamados/services/pergunta_no_aparelho.py:48-54`.
+
+### 5. Retorno direto
+
+O anexo x_2 mostra as mesmas seis chaves e expressões do retorno anterior. O retorno direto foi restaurado. `app/api/views.py:2546-2556`.
+
+As duas catracas examinam a árvore completa da função, reconhecendo legitimamente o `Return` dentro do `with`. `app/chamados/tests/test_contract_pergunta_viva.py:66-76`, `app/chamados/tests/test_pergunta_no_app.py:69-79`.
+
+O comportamento em erro e o custo adicional continuam sujeitos ao B3.
+
+### 6. Texto do serviço
+
+O texto acompanha a retirada da trava. A busca no serviço e no teste da obra não encontrou a frase sobre registrar no próximo acesso. `app/chamados/services/pergunta_no_aparelho.py:11-12`, `app/chamados/tests/test_pergunta_chegou_e_viu.py:418-438`.
+
+### 7. Testes e mutantes [nao verificado]
+
+O teste da pergunta presa mantém `select_for_update()` dentro da transação principal enquanto aguarda o término das threads. Verifica as horas antes de liberar a trava, exige resposta HTTP 200 e zero erros engolidos nas três portas. O desenho é adequado para provar o item (1). `app/chamados/tests/test_pergunta_chegou_e_viu.py:79-81`, `app/chamados/tests/test_pergunta_chegou_e_viu.py:421-438`.
+
+Dois pontos na bateria de mutantes do anexo x_6:
+
+- A falha B1 pode contaminar a atribuição das mortes dos mutantes. `app/chamados/tests/test_ordem_historico_resolver.py:43`.
+- O `n04_sem_pergunta_paga` pode sobreviver porque o ORM pode eliminar a consulta com `pk__in=[]` e a medição desconsidera savepoints. `app/chamados/services/pergunta_no_aparelho.py:40-48`, `app/chamados/tests/test_pergunta_chegou_e_viu.py:310`.
+
+Compilação individual e motivo efetivo da morte dos 51 mutantes [nao verificado].
+
+### 8. Entre merge e recarregamento
+
+O serviço importa o módulo de modelos. A resolução de `PerguntaNoAparelho` acontece dentro da proteção, permitindo absorver a ausência do modelo novo em memória. `app/chamados/services/pergunta_no_aparelho.py:20-21`, `app/chamados/services/pergunta_no_aparelho.py:26-45`.
+
+O teste simula essa ausência nas cinco portas e nas duas telas administrativas. `app/chamados/tests/test_pergunta_chegou_e_viu.py:280-292`.
+
+A ressalva é B3. Comportamento dos workers vivos e selo de import tardio [nao verificado].
+
+### 9. Proibidos do aval
+
+O anexo x_1 não apresenta alteração em allowlists, `trava_na_ordem`, selos, templates, textos de tela ou conjunto de perguntas que contam como vistas. Os pontos modificados estão em `app/api/views.py:2544`, `app/chamados/models.py:5607` e `app/chamados/services/pergunta_no_aparelho.py:47-54`.
+
+A medição prévia de acessos automáticos a `/api/disputa/perguntas/`, exigida pelo aval original, não consta do dado fornecido [nao verificado].
+
+### 10. Defeito novo e ciclo de importação
+
+B1 e B3 foram introduzidos pela volta. O risco de órfã resulta da retirada da restrição, conforme F1. `app/api/views.py:2544`, `app/chamados/services/pergunta_no_aparelho.py:47-54`.
+
+Não identifiquei ciclo novo de importação. O serviço importa o módulo de modelos e só importa `fio` dentro da leitura administrativa. `app/chamados/services/pergunta_no_aparelho.py:20`, `app/chamados/services/pergunta_no_aparelho.py:61-62`, `app/chamados/services/fio.py:234`.
+
+## Encaminhamento
+
+Sem liberar o pouso nesta leitura. Aplicam-se os bloqueios do PRINCÍPIO 7b. `CLAUDE.md:167-173`. [nao verificado]
+
+A cópia não contém metadados Git acessíveis para confirmar o hash e seus pais [nao verificado]. Nenhum arquivo foi alterado e nenhuma suíte foi executada. [nao verificado]
+
+## 26/12 01:09 · sessao 7ed3fd8bdbc9 · HAIKU-OPERADOR · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 13 | proximo: registrar o aval e fechar o dossie, respeitando o QUANDO | onde: CLAUDE.md:255 [nao verificado]
+
+## DIVERGENCIA
+
+Nenhuma das seis divergências anteriores permanece. As dispensas expressas e as alterações de escopo respondem às regras que motivaram a devolução. — `CLAUDE.md:212-215,255-283`; `x_1_aval.txt:7-19`.
+
+### Conferência das seis divergências anteriores
+
+| Divergência | Trecho do novo aval | Veredito e fundamento |
+|---|---|---|
+| D1 — Entrada de obra | “Pergunta (2): e produto novo, de leitura” | **Respondida.** Dispensa expressa, custo e teto escritos. `CLAUDE.md:263-269`; `app/docs/CORTES.md:1349`. |
+| D2 — Universo de ausências | “O universo de ausencia e a mesa do DP” | **Respondida.** Universo, exclusões e unidade de lançamento definidos. `app/ponto/turnos.py:3473-3497`; `app/docs/LEIS-UI.md:12-15`. |
+| D3 — Tipos médicos | “TIPOS_MEDICOS [...] nenhuma lista fixa” | **Respondida.** Consome o cadastro conforme a O124. `app/docs/PROMPTS.md:358`; `app/ponto/catalogo/ausencias.py:371-392,472`. |
+| D4 — Juiz em obra | “Pergunta (4): so para LER o juiz do turno no conselho de escala” | **Respondida por dispensa expressa.** Limitada à leitura. `CLAUDE.md:273-276`; `app/docs/CORTES.md:1606-1615`. |
+| D5 — Precedência | “Depois o procedimento [...] Pergunta que hoje tem caso em eval/golden.py mantem o destino de hoje” | **Respondida.** Preserva procedimentos e casos anteriores, com ordem explícita. `mensageria/nucleo/ferramentas.py:2164-2180`; `eval/golden.py:72-80`. |
+| D6 — Limite do construtor | “mensageria/ e eval/ [...] a sessao escreve” | **Respondida.** O trabalho externo é atribuído à sessão pelo próprio corte. `bin/codex_pergunta.sh:335`; `.claude/skills/codex-e-agentes/SKILL.md:38-44`. |
+
+## OBSERVACAO
+
+### O1 — Conferência item por item
+
+| Item | Veredito | Fundamento |
+|---|---|---|
+| (1) Catálogo | Conforme | Fonte única e declaração central de permissões. `app/core/ia_acoes.py:1-19`. |
+| (2) Assuntos | Conforme, com O3 e O5 | Leitores existentes e universo médico cadastrado. `app/ponto/catalogo/ausencias.py:472`. |
+| (3) Quem faz o quê | Conforme, com O3 e O4 | Visibilidade, autorização e projeção de dados. `app/colaboradores/mixins.py:238-266,322-332`. |
+| (4) Roteamento | Conforme, com O6 | Preservação expressa do golden. `eval/golden.py:72-80,176-178`. |
+| (5) Pessoa e período | Conforme, com O7 | Autoridade de busca existente. `app/core/busca.py:116-149`. |
+| (6) Resposta e arquivo | Conforme, com O8 | Mesmo universo para número e lista. `app/docs/LEIS-UI.md:12-15`. |
+| (7) Escala | Conforme pela dispensa, com O9 | Propositor existente e proposta recalculada. `app/docs/LEIS.md:91-92`. |
+| (8) Férias | Conforme, com O10 | Sugestão pela autoridade existente. `app/ferias/situacao.py:309-355`. |
+| (9) Saúde | Conforme, com O11 | Escritor único da auditoria. `app/core/observ.py:94-152`. |
+| (10) Diário | Conforme, com O12 | Escritor existente. `mensageria/nucleo/diario.py:128-149`. |
+| (11) Rito | Conforme, com O13 | RED, revisão independente, teto e autoria expressos. `CLAUDE.md:175-178,277-281`. |
+| QUANDO | Emenda válida | `app/docs/CORTES.md:904`; `CLAUDE.md:212-215`. |
+| DISPENSA | Válida nos limites escritos | `CLAUDE.md:263-276`. |
+| Proibido | Conforme | Escopo literal e escritores existentes. `CLAUDE.md:26-32`. |
+| Pronto | Conforme como contrato de entrega | Permanecem os portões gerais da casa. `CLAUDE.md:166-178`. |
+
+### O2 — Cortes antecedentes, MEDIDA, IMPACTO, PROCUREI e OMITI
+
+Os registros citados conferem nos seguintes pontos.
+
+| Registro | Conferência |
+|---|---|
+| HAIKU-OPERADOR-1812-1735 | Texto correspondente nos dois formatos. `app/docs/CORTES.md:904`; `app/docs/CORTES.json:2843`. |
+| IA-DOMINIO-POR-FERRAMENTA | Registrada para depois do 20/20. `app/docs/CORTES.md:615`; `app/docs/BACKLOG.md:832`. |
+| HAIKU-INSUMO-WKGOV-V2 | Registro existente. `app/docs/PROMPTS.md:4069`. |
+| ESMERIL-V2 | Segue vinculada ao estrutural. `app/docs/BACKLOG.md:1961`. |
+| O-HAIKU-INVESTIGA | Fechada em 11/12. `app/docs/BACKLOG.md:1298`. |
+| BUILDER-POR-POSTO | Fechada. Posto significa lotação cadastral. `app/docs/BACKLOG.md:1909`. |
+| POSICAO-FERIAS-ATE-A-DATA | Fechada. Trata do saldo em data histórica. `app/docs/BACKLOG.md:1218`. |
+| PARAMETROS-SEM-EFEITO-16-CAMPOS | O124 efetivamente manda consumir o campo médico. `app/docs/BACKLOG.md:1425`. |
+
+O motivo do aval é parcialmente confirmado. O contexto atual contém blocos gerais incondicionais e funções selecionadas conforme a pergunta. — `mensageria/nucleo/ferramentas.py:372-434`.
+
+As três primeiras esperas estão registradas como obras abertas na cópia. — `app/docs/BACKLOG.md:3050,3052,3054`.
+
+A CENTRAL-DE-ACAO aparece com a etapa de leitura pousada e o mapa das etapas seguintes registrado. A abertura específica da CENTRAL-DE-ACAO-GAVETA permanece [nao verificado]. — `app/docs/BACKLOG.md:3047-3048`; `app/docs/CORTES.md:2007`.
+
+Os números da MEDIDA e do IMPACTO em produção permanecem [nao verificado].
+
+### O3 — Ausências, raiz e dias
+
+`ausencias_do_dp` efetivamente usa o juiz de vigência e exclui férias e rejeitadas. A divergência histórica com a tela permanece documentada no próprio código. — `app/ponto/turnos.py:3473-3522`.
+
+`linha_do_tempo` devolve uma linha por raiz, incluindo sua duração, documento e situação. Existe teste do lançamento de 14 dias representado por raiz e filhas. — `app/ponto/services/dia_decidido.py:625-685`; `app/ponto/tests/test_linha_do_tempo.py:49-61`.
+
+**Atenção ao construtor.** A representação legada pode ter uma filha dentro do período e a raiz fora dele. O catálogo precisa identificar a raiz pelas linhas alcançadas por `ausencias_do_dp`, conforme o item (3), reaproveitando a autoridade do histórico para os dados do lançamento. O próprio relatório em lote atualmente recorta pelas datas da raiz. — `app/ponto/models.py:806-810`; `app/ponto/services/atestados_lote.py:46-65`.
+
+O corte AUSENCIAS-DRAWER-E-LOTE continua proibindo montagem própria de janela, efeito e dias. A contagem autorizada pelo aval deve permanecer uma agregação da fonte existente. — `app/docs/CORTES.md:526`; `app/docs/LEIS.md:60`.
+
+### O4 — As quatro permissões existem
+
+| Ação | Declaração existente |
+|---|---|
+| `ver_ausencias` | `app/core/ia_acoes.py:32` |
+| `ver_ferias` | `app/core/ia_acoes.py:30-31` |
+| `ver_escalas` | `app/core/ia_acoes.py:34-37` |
+| `ver_cadastro` | `app/core/ia_acoes.py:47-50` |
+
+As quatro também constam nas migrations do catálogo de permissões. Nenhuma ação nova é necessária. Se outra surgir, a sua nomeação exige decisão do Ronald. — `app/colaboradores/migrations/0034_catalogo_acoes_rbac.py:8`; `0037_acoes_folha_ferias_comunicados.py:8`; `0038_acoes_classe2_residuais.py:8-12`; `app/core/ia_acoes.py:11-17`.
+
+`tem_acao` com várias ações significa OU. Cada assunto combinado precisa da sua própria autorização. O recorte de `get_colaboradores_visiveis` também é obrigatório. — `app/colaboradores/mixins.py:238-266,322-332`.
+
+A autorização do arquivo do catálogo deve seguir a ação do assunto prevista no aval. O Gerador e o lote de atestados possuem portas próprias, com permissões diferentes. — `app/relatorios/views.py:21-24,349-354`.
+
+### O5 — Nomes e alcance dos leitores
+
+Todos os nomes indicados no aval existem.
+
+| Função ou conjunto | Alcance efetivo |
+|---|---|
+| `ausencias_do_dp` | Janela e pessoa opcional. `app/ponto/turnos.py:3473`. |
+| `ferias_na_janela` | Agendamentos que cruzam a janela, excluindo cancelados. `app/ferias/services.py:49-56`. |
+| `situacao_de_ferias` | Saldo atual, períodos, agendamentos e avisos. `app/ferias/situacao.py:138-171,299-305`. |
+| `vinculo_do_dia` | Vínculo pela célula geradora e vigência. `app/escala/alimentacao.py:240-298`. |
+| `TIPOS_MEDICOS` | Conjunto vivo derivado do cadastro. `app/ponto/catalogo/ausencias.py:371-392,472`. |
+| `diagnostico_escala` | Uma pessoa, com janela configurável. `app/ponto/services/diagnostico_escala.py:115-145`. |
+| `propostas` | Uma ou várias pessoas, proposta por vínculo. `app/escala/services/propositor.py:382-441`. |
+| `avisos_de_agendamento` | Avisos para uma data e duração propostas. `app/ferias/situacao.py:309-355`. |
+| `evento` | Auditoria, com propagação de erro quando `estrito=True`. `app/core/observ.py:94-152`. |
+
+O cadastro do Gerador representa o cadastro atual. A posição histórica de saldo de férias também continua indisponível. O período solicitado precisa respeitar a semântica de cada assunto. — `app/relatorios/views.py:1392-1403`; `app/docs/BACKLOG.md:1218`.
+
+### O6 — Ordem do item (4) e golden
+
+A última frase do item (4) estabelece a exceção necessária à ordem geral. Ela preserva, entre outros, estes destinos.
+
+- Procedimento de vínculo e atestado parcial. — `eval/golden.py:72-80`.
+- Ficha com escala e posto. — `eval/golden.py:176-178`.
+- Avisos de férias. — `eval/golden.py:208-211`.
+- HE em 12x36. — `eval/golden.py:285-287`.
+- Homônimo e diagnóstico de escala. — `eval/golden.py:309-327`.
+
+A preservação precisa valer pela intenção da pergunta, incluindo suas variações em português.
+
+Também permanece o comportamento da ação em andamento. Outra pergunta recebe resposta, mantém a ação aberta e apresenta o lembrete. — `app/core/views_ia.py:908-936`.
+
+### O7 — Pessoa e período
+
+A busca atual admite matrícula e referência interna. O catálogo precisa limitar sua entrada aos identificadores autorizados no aval, reutilizando o mecanismo de busca com o universo visível previamente delimitado. — `app/core/busca.py:116-149`; `CLAUDE.md:126`.
+
+A regra escrita de dia ou faixa sem mês pode ser implementada para os períodos livres pedidos pelo administrador. Competência continua sendo a janela definida pela empresa. — `app/docs/LEIS.md:125,132`.
+
+### O8 — Arquivo, segurança e front
+
+O Gerador produz CSV e PDF como attachment. O título do PDF e os nomes dos arquivos estão fixados em colaboradores. A seleção vazia atualmente retorna todas as colunas. — `app/relatorios/views.py:1474-1500,1535-1561`.
+
+A lista permitida deve ser aplicada antes da montagem do documento e a permissão deve ser novamente julgada na porta do download. [nao verificado]
+
+Há um portão adicional de front a cumprir. O copiloto atualmente insere a resposta com `textContent`, e o arquivo exigirá uma saída clicável. O partial integra a casca base. — `app/templates/core/_copiloto.html:157-188`; `app/templates/base.html:418`.
+
+Continuam exigidos o botão PDF padrão e o smoke de clique aplicável antes do pouso. A prova de produção posterior do Ronald pode coexistir com esse rito. — `app/docs/LEIS-UI.md:95-115`; `.claude/skills/front-ui/SKILL.md:15-17`.
+
+### O9 — Conselho de escala
+
+A porcentagem já é calculada por `_casamento`. O propositor devolve `casa_hoje`, `casaria`, `dias_batidos`, motivo e identificação do vínculo. A recusa cala a assinatura da mesma proposta por 30 dias. — `app/escala/services/propositor.py:235-242,308-377,539-590,653`.
+
+A proposta existente é recalculada no preview e no sim. O estado em andamento pode guardar a assinatura, conforme a L-042. — `app/core/views_ia.py:579-601,637-654`; `app/docs/LEIS.md:92`.
+
+Uma ressalva à justificativa da dispensa. A DIA ainda distingue `parear_turnos` e `turnos_de_batidas` da referência do juiz. A completude do propositor foi atribuída à bateria do v3. A melhora automática de ambos após a DIA permanece [nao verificado]. — `app/docs/CORTES.md:1231,1606-1612`.
+
+### O10 — Conselho de férias e limites do aval
+
+Os padrões da ação atual conferem. Período mais antigo com saldo e até 30 dias. — `app/core/views_ia.py:502-521`.
+
+`avisos_de_agendamento` devolve avisos, inclusive de colisão. A decisão definitiva permanece na porta de escrita. — `app/ferias/situacao.py:309-355`; `app/ferias/services.py:337-357`.
+
+A ordenação por avisos, colegas ausentes e proximidade é uma preferência de apresentação expressamente autorizada. Deve contar pessoas distintas e preservar a decisão da porta existente. — `x_1_aval.txt:16`; `CLAUDE.md:14-16`.
+
+O corte **FRAC5-SO-O-QUE-O-CORTE-MANDOU** continua vigente. A cura da recusa de frações menores de cinco dias permanece guardada e exige outro corte. — `app/docs/CORTES.md:705`; `app/docs/BACKLOG.md:806`.
+
+### O11 — Consistência interna e auditoria
+
+Os quatro pontos de possível contradição interna conferem.
+
+- A exceção do golden resolve a precedência do item (4). — `x_1_aval.txt:12`; `eval/golden.py:72-80,176-178`.
+- Os quatro casos de origem cabem em contagens, datas, descrição e porcentagens, dentro dos limites de informação pedidos. — `x_1_aval.txt:8,21`; `app/escala/services/propositor.py:235-242`.
+- O conselho de férias permanece sugestão, sujeito às regras existentes. — `app/ferias/situacao.py:309-315`.
+- A escrita de auditoria, diário e pedido em andamento está expressamente autorizada como exceção à leitura de negócio. — `x_1_aval.txt:17,21`; `app/core/observ.py:94-152`.
+
+A auditoria estrita precisa estar efetivamente gravada antes da entrega do arquivo. Também cabe projetar os dados de saúde antes da serialização, pois o histórico contém a descrição livre e a instância completa da ausência. — `app/ponto/services/dia_decidido.py:678-685`.
+
+### O12 — Diário, madrugada e chamadores
+
+`contexto_do_chat` tem como chamadores as duas portas da mensageria, o harness e o investigador. — `mensageria/nucleo/views.py:101,146`; `eval/harness.py:38`; `eval/investigador.py:35,61,128`.
+
+O diário deriva as ferramentas das chaves do contexto. Registrar o assunto evita a falha `sem_ferramenta`. Os demais critérios legítimos de falha continuam aplicáveis. — `mensageria/nucleo/diario.py:105-149`.
+
+O harness atual mede oráculo, endpoint e contexto real. Os quatro novos casos precisam de um percurso de avaliação que termine no pedido estruturado, conforme o aval. — `eval/harness.py:64-86`.
+
+### O13 — Cruzamento de arquivos e rito
+
+Além das obras já nomeadas pelo aval, encontrei estas candidatas à conferência de arquivo em comum.
+
+| Obra | Cruzamento |
+|---|---|
+| **IA-DOMINIO-POR-FERRAMENTA** | `app/core/ia_acoes.py`. Segue registrada para depois do 20/20. `app/docs/BACKLOG.md:832`. |
+| **EXAME-NOTURNO-SEM-VEREDITO** | `eval/noturno.py` e percurso do harness. Registrada sem abrir. `app/docs/BACKLOG.md:1419`. |
+| **SUITE-DO-NUCLEO-ENTRA-NA-REGUA** | Testes da mensageria e sua certificação. Registro de entrega em raia. `app/docs/BACKLOG.md:1348`. |
+
+A CONTADOR-ELEGIVEIS-DA-11 e a O30-F3-CONSTRUIR estão corretamente incluídas no item (11). — `app/docs/BACKLOG.md:2451,2712`.
+
+IA-LEITURAS-LENTAS e IA-RESPONDE-INDISPONIVEL constam fechadas. Convém preservar os comportamentos entregues. — `app/docs/BACKLOG.md:1418,2773`.
+
+O dossiê precisa fechar o censo pelos arquivos efetivamente previstos, incluindo as raias em andamento, antes da abertura do construtor. A regra exige arquivo em comum, independentemente da família do código. — `.claude/skills/raias-e-pouso/SKILL.md:36-40`; `.claude/skills/fila-e-dossie/SKILL.md:29-34`.
+
+A suite precisa cobrir também a mensageria. O registro de dívida da SUITE-DO-NUCLEO documenta essa fronteira. — `app/docs/BACKLOG.md:1348`.
+
+## NAO VERIFICADO
+
+- As 1.256 conversas, as 117 automáticas e as três humanas. [nao verificado]
+- O impacto real de zero colaboradores, minutos e competências. [nao verificado]
+- O corte CENTRAL-DE-ACAO-GAVETA-RESOLVE-2512-2355 e seu estado atual. [nao verificado]
+- O conteúdo do pacote Haiku_WK_GOV_v1_2. [nao verificado]
+- A relação definitiva de arquivos das cópias em voo. [nao verificado]
+- Os tempos das quatro perguntas de origem e o comportamento do modelo em produção. [nao verificado]
+
+**Destino:** aval conferido para registro. A abertura do construtor depende do dossiê e das condições de QUANDO. — `CLAUDE.md:255-283`; `.claude/skills/fila-e-dossie/SKILL.md:29-34`.
+
+## 26/12 01:09 · sessao abab92b6ea1c · CENTRAL-DE-ACAO · verificador · origem=Code
+
+RESUMO: vermelho | divergencias 3 | observacoes 12 | proximo: devolver os tres pontos ao chat e seguir os itens sem divergencia | onde: app/docs/LEIS-UI.md:56
+
+## DIVERGENCIA
+
+### D1 — Item (4), aviso de espera
+
+- **Aval:** incorpora somente a parte da data digitada do item (8) da CENTRAL-DE-ACAO-AJUSTES. [nao verificado — literal do anexo fornecido]
+- **Regra viva:** “Toda acao que passa de um segundo trava o proprio botao e diz o que esta fazendo”. `app/docs/LEIS-UI.md:56-60`.
+- **Conflito:** a troca de filtro sem aviso de espera já é um defeito registrado. A leitura atual leva entre 23,4 e 24,8 segundos sem filtro. O aval modifica justamente essa operação, sem dispensar a L5. `app/docs/BACKLOG.md:3049`, `app/docs/RELATO.md:2740`.
+- **Saída:** incorporar também o aviso de espera do item (8), ou dispensar expressamente a L5 nesta fatia.
+
+### D2 — Item (7), leitura final
+
+- **Aval:** “a leitura final so se o diff cair em mao unica”. [nao verificado — literal do anexo fornecido]
+- **Regra viva:** “obra MAO DUPLA [...] tem a verificacao FINAL pelo Codex verificador [...] no lugar do opus final”. Concorrência, schema e multi-tenant também exigem opus final. `.claude/skills/cura-e-selos/SKILL.md:55-57`.
+- **Conflito:** a leitura literal elimina a verificação final da mão dupla, embora o rito normal a exija.
+- **Saída:** explicitar que o **opus final** segue o PRINCIPIO e que a verificação final da mão dupla continua pelo Codex. `CLAUDE.md:175-178`.
+
+### D3 — Pronto, soma das linhas
+
+- **Aval:** “a soma dos casos das linhas, o caso mais os Outros casos, igual a pilula do lado e do motivo no periodo”. [nao verificado — literal do anexo fornecido]
+- **Regra viva:** “O numero exibido sai do MESMO queryset que produz a lista e a acao”. `app/docs/LEIS-UI.md:12-15`.
+- **Conflito:** com GPS escolhido, a lista contém somente GPS, enquanto a pílula Resolver continua contando todos os motivos. A paginação também limita as linhas visíveis a 50 pessoas. A igualdade simultânea exigida pelo Pronto é incompatível com o Proibido de mudar essas contas. `app/chamados/views_resolver.py:61-74`, `app/chamados/views_resolver.py:95-97`, `app/chamados/tests/test_resolver.py:174-178`.
+- **Saída:** somar todas as páginas do lado para conferir a pílula do lado. Com motivo escolhido, conferir a soma contra a pílula desse motivo.
+
+## OBSERVACAO
+
+**1. Largura.** `hx-view-full` existe e é utilizado pela Central. A Resolver e a Gestão de campo usam `hx-view-lg`. A troca pedida é compatível com o padrão existente. `app/static/css/hasner-ponto.css:292-293`, `app/templates/chamados/painel_gestao.html:7`, `app/templates/chamados/resolver.html:6`, `app/templates/core/painel_campo.html:6`.
+
+**2. Supervisor e praça.** `donos_dos_postos` já recebe IDs em lote, devolve o supervisor por posto ativo e exclui supervisores desligados. É efetivamente o leitor da Gestão de campo. Praça e posto já estão carregados nos casos da lista. `app/colaboradores/services/estrutura.py:145-160`, `app/core/views_supervisao_campo.py:24-38`, `app/core/views_painel_campo.py:91-98`, `app/chamados/services/resolver.py:41-50`.
+
+**3. Folha — a principal dificuldade técnica do item (2).**
+
+- `competencia_do_chamado` existe e devolve dia, mês, ano e fonte pelo fato datado mais recente, incluindo perguntas vivas e ausência. `app/chamados/juizes.py:2651-2673`.
+- A forma em lote existente, `chamados_de_folha_paga`, devolve somente os IDs dos chamados pagos. Ela inclusive dispensa o julgamento de perguntas que poderiam mudar a competência sem mudar a condição de folha paga. `app/chamados/juizes.py:2676-2715`.
+- Portanto, a nova coluna exige ampliar a leitura da autoridade existente. O retorno atual não basta para preencher Folha. O teste de equivalência existente confirma a condição de pagamento por competência. `app/chamados/tests/test_resolver.py:234-255`.
+- Outros leitores do juiz singular são a porta de renascimento do chamado e o serviço de tranca de competência. `app/chamados/models.py:1141-1145`, `app/chamados/services/competencia_trancada.py:81-105`.
+- Na HE, o mês e o ano estão disponíveis no recorte original, antes da montagem do caso. Devem viajar com o caso. `app/chamados/services/resolver.py:61-73`.
+
+**4. Demais colunas e custo.** A última resposta já é selecionada em lote. Seu instante vem da mesma pergunta selecionada. A abertura do chamado e o dia da HE também já estão disponíveis. Esperando há pode ser uma apresentação desses fatos, respeitando o dia local e a L-130. `app/chamados/services/resolver.py:47-73`, `app/chamados/services/resolver.py:136-156`, `app/docs/LEIS.md:153`.
+
+A leitura exata da competência merece atenção especial no teste de consultas. `_dias_com_pergunta_viva` hoje carrega por blocos do calendário, e o número de blocos pode crescer com a diversidade de datas. O teste de 1 e 50 pessoas deve incluir datas e competências diferentes. `app/chamados/juizes.py:2718-2753`.
+
+**5. Frases de O que falta e Chegou e viu.** A gaveta desta cópia ainda usa resposta ou título na lista de casos, assunto e descrição no detalhe, e `_gps` para exibir o alerta. A função da gaveta nova não está disponível para conferência. `app/templates/chamados/partials/_resolver_pessoa.html:9-11`, `app/templates/chamados/partials/_resolver_pessoa.html:27`, `app/chamados/services/resolver.py:199-203`.
+
+O corte CHEGOU-E-VIU existe. Determina frases específicas para ausência de registro, chegada e aparecimento na tela. Sua unidade é **pergunta**, enquanto a Resolver apresenta caso. Falta determinar qual pergunta representa um chamado com várias perguntas pendentes, reutilizando a autoridade dessa obra. O sinal colorido por pessoa permanece registrado para depois. `app/docs/CORTES.md:1991-1992`, `app/docs/CORTES.md:1997-2000`.
+
+**6. Período de abertura.** `janela_anterior(data, empresa)` existe e respeita o corte cadastrado da empresa. Com corte 21, em 26/12/2026, o início da competência anterior é 21/11/2026. Os cortes efetivos das empresas em produção estão [nao verificado]. `app/ponto/janelas.py:22-45`, `app/ponto/janelas.py:48-84`.
+
+O leitor oficial das empresas para a UI é `empresas_visiveis()`, que retorna empresas ativas e exclui as de diagnóstico. A função não recebe usuário. Não encontrei autoridade específica para o menor início das competências anteriores desse universo. A composição do menor início é uma escolha de apresentação dada pelo aval, apoiada nos juízes existentes. `app/colaboradores/queries.py:78-87`, `app/ponto/janelas.py:78-84`.
+
+Com cortes diferentes por empresa, um piso global pode incluir dias de uma competência mais antiga de alguma delas. É consequência do recorte global solicitado. `app/ponto/janelas.py:22-45`.
+
+**7. Quem mais lê os números.** A Central, o placar e o badge da navegação possuem caminhos próprios de leitura de `qs_vivos` e `particionar_verbos`. O período aplicado na Resolver pode mudar seus totais locais sem mudar esses leitores. `app/chamados/services/resolver.py:35-38`, `app/chamados/services/resolver.py:85-113`, `app/chamados/services/painel.py:229-231`, `app/core/context_processors.py:90`, `app/core/management/commands/lavrar_badge_navbar.py:39`.
+
+A igualdade com a Central em **ver todos** precisa continuar separando chamados, folhas entregues e HE, conforme o contrato original. `app/docs/CORTES.md:1935-1937`.
+
+**8. Filtro universal.** A casa já possui `de_data` e `ate_data`, inclusive para limites isolados. Exclui casos sem dia quando há período informado. Também usa `de` e `ate` para iniciais de nomes. O parâmetro antigo `dia` precisa continuar aceito nos links existentes. `app/core/filtro.py:34-42`, `app/core/filtro.py:68-101`, `app/core/filtro.py:193-199`, `app/chamados/views_resolver.py:86-88`.
+
+**9. CENTRAL-DE-ACAO-AJUSTES.** A numeração confere integralmente no registro de 25/12.
+
+| Item | Registro |
+|---|---|
+| (1) | Consulta por pessoa da HE |
+| (2) | Nove segundos do juiz do dia |
+| (3) | Cinco segundos da vida das perguntas |
+| (4) | Posto ou praça perde o último caso |
+| (5) | Distância GPS sem dizer que é do posto |
+| (6) | HE 0 sem folha lida |
+| (7) | Teste da dica Aberto em | [nao verificado]
+| (8) | Aviso de espera e data digitada |
+| (9) | Falha por arrasto no teste de folha paga | [nao verificado]
+
+Fonte de todos os itens: `app/docs/BACKLOG.md:3049`. O registro também confirma que os itens 4 a 6 tiveram código guardado em `refs/rescaldo/central-volta2-larga`. A existência atual da ref está [nao verificado].
+
+**10. Contrato de velocidade.** O item (6) respeita o desenho de projeção reconstruível, com fonte, escritor único, versão do juiz e reconstrução. A obra dona do programa é O-PROJECOES. Como o pedido atual é somente contrato, pode ser estudado antes da decisão de encaixe. `app/docs/PLANO-PADROES.md:10-11`, `app/docs/PLANO-PADROES.md:28-34`, `app/docs/BACKLOG.md:829`.
+
+O contrato deve incluir a fonte de cada campo, idempotência, invalidadores, eventos de prazo e tratamento do atraso da projeção. Deve respeitar a L-121 e preservar o contrato do filtro universal ao migrar o recorte para SQL. `app/docs/LEIS.md:144`, `app/docs/LEIS-UI.md:68-75`, `.claude/skills/crons-e-tabuleiro/SKILL.md:11-15`.
+
+A projeção de 46 mil casos em teste é uma exigência futura do aval. O desempenho de uma tabela ainda não construída está [nao verificado]. [nao verificado]
+
+**11. Obras que cruzam arquivos.**
+
+- **E4D-PUREZA-CONSTANTE-DE-MODULO** tem saldo registrado especificamente em `app/chamados/juizes.py`, arquivo provável da ampliação da competência em lote. `app/docs/BACKLOG.md:2456`.
+- **E4C-F5-FILA-OPUS-B0935-COMENTARIO** tem uma correção documental destinada ao próximo marco que tocar esse mesmo arquivo. `app/docs/BACKLOG.md:2508`.
+- **E4CAL-P3-LEITURA-ESCREVE** registra defeito anterior também alcançado pela abertura da Resolver. O sítio identificado é `chamados/services/materializacao.py`. É uma dependência de comportamento, sem cruzamento de arquivo de construção demonstrado. `app/docs/BACKLOG.md:1024`.
+- FOLHA-GESTAO, SUPERVISORES e PERGUNTA estavam em andamento na cópia de 25/12. O registro das quatro obras dizia que não havia arquivo em comum naquela configuração. Isso precisa ser reconferido para o novo diff. `app/docs/RELATO.md:2822`, `app/docs/RELATO.md:2842`.
+
+O cruzamento exato das cópias atualmente vivas está [nao verificado]. A regra de raia julga arquivo em comum. `.claude/skills/raias-e-pouso/SKILL.md:36-40`.
+
+**12. Pronto e portões.** Devem ser nomeadas as mudanças dos testes existentes: [nao verificado]
+
+- Soma com Central — `app/chamados/tests/test_resolver.py:161`.
+- Resposta da HE — `app/chamados/tests/test_resolver.py:261`.
+- Resposta do Pedido — `app/chamados/tests/test_resolver.py:353`.
+- Posto ou praça sem casos — `app/chamados/tests/test_resolver.py:323`.
+- Alcance da gaveta e propagação do período — `app/chamados/tests/test_resolver.py:335-343`.
+
+Se a ampliação da competência tocar o arquivo do juiz registrado, o rito deve considerar a classificação de mão única. `app/core/juizes.py:309`, `bin/mao_unica.py:263-284`.
+
+A dispensa do smoke do Ronald é compatível com a etapa anterior para alteração localizada na tela. Caso a implementação toque JavaScript compartilhado, service worker ou template base, permanece o portão específico das duas cascas. `app/docs/CORTES.md:1944`, `.claude/skills/front-ui/SKILL.md:15-16`.
+
+## ITENS QUE SEGUEM
+
+| Item | Parecer | Fundamento |
+|---|---|---|
+| (1) Largura | **Sem divergencia** | `app/templates/chamados/painel_gestao.html:7` |
+| (2) Colunas | **Sem divergencia** | `CLAUDE.md:14-16`, `app/chamados/juizes.py:2651-2673` |
+| (3) Período | **Sem divergencia** | `app/core/filtro.py:193-199`, `app/docs/LEIS.md:77` |
+| (4) Ajustes | Divergência parcial D1. Os demais ajustes seguem. | `app/docs/BACKLOG.md:3049` |
+| (5) Desenho | **Sem divergencia** | `.claude/skills/front-ui/SKILL.md:11-12` |
+| (6) Contrato | **Sem divergencia** | `app/docs/PLANO-PADROES.md:11` |
+| (7) Rito | Divergência parcial D2. | `.claude/skills/cura-e-selos/SKILL.md:55-57` |
+| Registrar | **Sem divergencia** | `CLAUDE.md:212-215` |
+| Proibido | **Sem divergencia** | `app/docs/CORTES.md:1943`, `CLAUDE.md:14-16` |
+| Pronto | Divergência parcial D3. | `app/chamados/tests/test_resolver.py:174-178` |
+
+A exceção da consulta por pessoa da HE havia sido concedida somente à etapa anterior. O novo aval volta a autorizá-la expressamente até a lista pronta. `app/docs/PROMPTS.md:4401-4403`, `app/docs/RELATO.md:2721`.
+
+## ENTRADA-DE-OBRA
+
+| Pergunta | Resposta |
+|---|---|
+| (1) Já faz? | **Parcialmente.** A tela existe, mas ainda não oferece as colunas e o período pedidos. `app/templates/chamados/resolver.html:16-16`, `app/templates/chamados/resolver.html:40-53`. |
+| (2) Quanto afeta? | Declarados no anexo 581 colaboradores, 5.337 casos, 0 minutos e nenhuma competência financeira. A etapa anterior também registrou 581 colaboradores e 0 minutos. `app/docs/CORTES.md:1932`. Universo atualizado, dias afetados e medida independente [nao verificado]. |
+| (3) Cabe em saída existente? | **Não.** A Resolver existente é a própria tela que recebe os ajustes. O objetivo é melhorar sua leitura e navegação. `app/chamados/views_resolver.py:84-104`. |
+| (4) Depende de juiz em obra? | **Sim, como leitora do dia.** A entrada anterior já admitiu a leitura da autoridade publicada enquanto a DIA-DA-BATIDA-JUIZ-UNICO permanecia viva. O mesmo fundamento vale enquanto esta fatia preservar o juiz e sua regra. `app/docs/RELATO.md:2684`, `app/chamados/juizes.py:177-205`. |
+| (5) Apetite | **Tem teto escrito.** Duas voltas depois da primeira leitura, com uma correção adicional expressa para erro de regra da casa apanhado exclusivamente pela suite. Compatível com o teto definido pelo próprio Ronald. `CLAUDE.md:277-283`. | [nao verificado]
+
+## NAO VERIFICADO
+
+- O literal do aval anterior CENTRAL-DE-ACAO-GAVETA-RESOLVE-2512-2355, incluindo seu item (10) a).
+- O commit `1a1e9fd03ec031abe805a8a1e1d70f7c00972df5` e as duas refs de rescaldo. A cópia não possui metadados Git.
+- A função da frase da gaveta nova e sua compatibilidade literal com o Proibido.
+- A implementação pousada da PERGUNTA-CHEGOU-E-VIU.
+- A prioridade escrita no CODEX-VOLTOU-2612-0045.
+- Os números da sonda de 25/12 às 23:30, os cortes efetivos das empresas e a primeira linha resultante do período.
+- Os diffs das obras em andamento depois do registro de 25/12.
+
+**Destino:** os três pontos divergentes voltam ao chat. Os demais itens podem seguir nos limites do aval, após os respectivos pré-requisitos e a conferência da entrada pela árvore atualizada. `CLAUDE.md:31-32`, `.claude/skills/fila-e-dossie/SKILL.md:32-35`.
 
 ## 26/12 01:06 · sessao 57a80a4d0056 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
 
@@ -963,720 +1477,4 @@ O anexo x_6 mostra imports no topo de `app/api/views.py`, `app/api/views_core.py
 
 **Conclusão:** o aval pode seguir para a volta. O verde desta conferência é do desenho autorizado, condicionado à preservação das provas e dos portões vigentes. (`CLAUDE.md:167-178`) [nao verificado]
 
-## 26/12 00:55 · sessao c5f0141195a8 · PISTA-PESO · leitura · origem=Code
-
-RESUMO: achado | bloqueia 0 | proximo: medir a espera evitavel antes de abrir o pouso B | onde: bin/suite.sh:514
-
-## 1. Escolha da pista hoje
-
-O cliente `_rp_estima` funciona assim:
-
-- Consulta `ping` e `estado`, cada um com prazo de 30 segundos. `bin/suite.sh:496-505`
-- Conta pedidos rodando e na fila. Se a soma for menor que dois, declara vaga imediata. `bin/suite.sh:506-517`
-- Caso contrário, calcula a espera pela fórmula `(restante em voo + fila × duração máxima) / 2`. Usa até cinco recibos terminados. `bin/suite.sh:519-547`
-- Prefere `pista3`, depois `pista`. Sem vaga imediata, escolhe a menor estimativa admissível. `bin/suite.sh:551-606`
-
-**O erro do F3 é procedente.** O servidor novo admite por peso, enquanto o cliente continua contando dois pedidos como capacidade. `bin/pista.sh:178-186`, `bin/suite.sh:514-517`, `x_1_laudo_pouso.md:41`
-
-Exemplo deduzido da regra:
-
-| Pista | Núcleos | Peso em voo | Novo pedido | Cabe? |
-|---|---:|---:|---:|---|
-| pista3 | 10 | 8 | 8 | Não |
-| pista 2 | 16 | 0 | 8 | Sim |
-
-Hoje o cliente pode escolher a pista3 e esperar pela inteira anterior. O servidor impede que o peso ultrapasse dez núcleos. `bin/suite.sh:514-517,595-599`, `bin/pista.sh:178-186`
-
-## 2. Menor mudança no cliente e G1
-
-### Cliente
-
-O servidor já publica os campos necessários no `ping`. `bin/pista.sh:310-315`
-
-```text
-nucleos=N peso_voo=V peso_fila=F
-```
-
-Proposta de mudança em `_rp_estima`:
-
-- Peso do pedido = `${PARALELO_DADO:-8}`. O default remoto é oito, embora o default local seja quatro. `bin/suite.sh:191,204,665`, `bin/pista.sh:135-141`
-- Pista elegível quando `peso <= nucleos`. `bin/pista.sh:149-150`
-- Vaga imediata quando `peso_fila == 0` e `peso_voo + peso <= nucleos`. A fila tem precedência pela ordem de chegada. `bin/pista.sh:178-186`
-- Campos ausentes, inválidos ou duplicados exigem diagnóstico de leitura inconclusiva. Proposta baseada no formato de `bin/pista.sh:313-314`.
-- Aplicar a mesma conta na primeira escolha e na tentativa da outra pista. `bin/suite.sh:596,641`
-
-Para duas pistas ocupadas, proponho conservar o histórico de duração e estimar:
-
-\[
-T=\frac{V\times R+F\times D}{N}
-\]
-
-`R` seria o maior tempo restante estimado dos pedidos em voo e `D` a duração máxima histórica já calculada. É uma aproximação para ordenar pistas. O `estado` não informa o peso individual dos pedidos, portanto uma previsão exata da admissão FIFO exigiria informação adicional. `bin/suite.sh:519-547`, `bin/pista.sh:189-216`
-
-### Dependência encontrada
-
-O BACKLOG determina que B nasça sobre a fatia SEM-TRANSBORDO-VM. Entretanto, nesta cópia, a ausência de estimativa admissível ainda encaminha pedidos à VM. `app/docs/BACKLOG.md:2949`, `bin/suite.sh:547,606`
-
-O corte dessa fatia determina que recortes e pre-opus esperem na pista viva, inclusive com fila cheia ou sem medida. `app/docs/PROMPTS.md:4070`, `app/docs/RELATO.md:940-945`
-
-A incorporação da fatia deve ser conferida antes da construção de B. Sua situação fora desta cópia é [nao verificado].
-
-### G1
-
-Em `le()`, tratar também `ProcessLookupError` resolve o caso descrito pelo laudo d717. Uma leitura de `/proc/<pid>/stat` pode perder o processo durante a leitura. `bin/pista.sh:44-48,57-66`
-
-Hoje a exceção pode derrubar o diagnóstico inteiro com rc 71. `bin/pista.sh:201-204,336-338`
-
-A resposta correta é dono ausente, mantendo a reserva contabilizada.
-
-**O cliente por peso pode pousar sem ação do Ronald. O G1 em produção exige nova instalação de `pista.sh` nas duas pistas.** Essa necessidade já está registrada na decisão de 24/12. `app/docs/RELATO.md:2237`
-
-O fecho integral da obra depende dessa instalação. `app/docs/BACKLOG.md:2949`
-
-## 3. Painéis
-
-O contrato dos dois painéis exige:
-
-- Consultar `pista3` e `pista` simultaneamente.
-- Aplicar prazo independente à consulta de cada pista.
-- Mostrar `sem resposta` para timeout, falha ou leitura inconclusiva.
-- Mostrar zero somente quando a própria pista responder com zero.
-- Se exibirem ocupação, usar peso em voo, capacidade e peso da fila. `app/docs/BACKLOG.md:2949`, `bin/pista.sh:310-315`
-
-A construção pertence ao Code da sessão, com cópia da versão anterior de cada painel. `x_3_medida.txt:16483`
-
-O `vercodex.py` já recebeu uma versão com consultas simultâneas e prazo de 35 segundos em 18/12. `x_3_medida.txt:16516`
-
-Estado atual dos dois arquivos, implementação do NOC e permanência dessa cura no vercodex: [nao verificado].
-
-## 4. Fecho de arquivos e pétrea
-
-A classificação é literal pelo `JUIZ-FECHADA`, inclusive para selos que mencionem algum dos doze arquivos da lista. `bin/codex_pergunta.sh:338-359`
-
-| Arquivo | Pétrea | Construtor |
-|---|---|---|
-| `bin/suite.sh` | Não | Codex |
-| `bin/pista.sh` | Não | Codex |
-| `bin/tests/test_pista_admissao.sh` | Não | Codex |
-| `bin/tests/test_suite_rota_pista.sh` | Sim | Codex |
-| `bin/tests/test_acorda.sh` | Sim | Codex |
-| `bin/tests/test_suite_pouso_na_pista.sh` | Não | Codex |
-| `bin/tests/test_suite_pista_c16.sh` | Não | Codex |
-| `bin/pista_certifica.sh` | Sim | Codex, se necessário |
-| `.claude/skills/suite-e-pistas/SKILL.md` | Sim | Codex |
-| `bin/tests/claude_md_linhas.ref` | Não | Codex |
-
-Fundamento: `CLAUDE.md:344-358`, `bin/codex_pergunta.sh:345-358`, `bin/tests/test_suite_rota_pista.sh:44`, `bin/tests/test_acorda.sh:60-61`, `bin/tests/test_suite_pouso_na_pista.sh:111`, `bin/tests/test_suite_pista_c16.sh:16`.
-
-O certificador já é independente do host e recebe o log e o recibo colhidos pelo cliente. Pode ficar fora do diff. `bin/pista_certifica.sh:2-25`, `bin/suite.sh:792`
-
-### Selos atingidos
-
-| Selo | Ponto atingido |
-|---|---|
-| `test_suite_rota_pista.sh` | Dois pings antigos e cenários de duas vagas. Linhas 59, 477-488, 655-663. |
-| `test_suite_pouso_na_pista.sh` | Ping antigo e cálculo de fila. Linhas 229-244, 710-733. |
-| `test_suite_pista_c16.sh` | Ping antigo, amostras históricas e fronteira de tempo. Linhas 89-107, 213-231. |
-| `test_acorda.sh` | Ping simulado antigo. Linha 386. |
-| `test_pista_admissao.sh` | Chamada direta de `_rp_estima` e casos 17 e 24. Linhas 845-869, 1079-1108. |
-| `test_claude_md_regras_preservadas.sh` | Alteração da documentação operativa, caso incorporada a SEM-TRANSBORDO-VM. Linhas 118-138. |
-
-Os quatro primeiros simulam pings sem os campos de peso. Precisam representar estados fisicamente coerentes com o servidor novo.
-
-O diff que tocar a pétrea exige MÃO ÚNICA e opus final com `APROVA-DIFF`. `CLAUDE.md:352-358`
-
-Execução e resultado efetivo dos selos: [nao verificado].
-
-## 5. RED e mutantes propostos
-
-Casos a escrever antes da cura, derivados da regra de admissão de `bin/pista.sh:178-186` e da escolha de `bin/suite.sh:496-606`.
-
-| RED | Resposta certa | Mutante |
-|---|---|---|
-| Pista3 com 8/10, pedido 8, pista 2 vazia | Escolhe pista 2 | Restaurar contagem de dois pedidos |
-| Pista3 com 8/10, pedido 2 | Escolhe pista3 | Usar sempre peso 8 |
-| Pista3 com 3 pedidos de peso 2, novo peso 2 | Há vaga | Contar quantidade de pedidos |
-| Peso em voo mais pedido igual à capacidade | Há vaga, sem fila anterior | Trocar `<=` por `<` |
-| Pedido anterior na fila | Respeitar a fila | Ignorar `peso_fila` |
-| Peso pedido superior à capacidade | Pista inelegível | Omitir a comparação de capacidade |
-| Ping sem peso, inválido ou duplicado | Leitura inconclusiva | Converter peso ausente em zero |
-| Duas pistas ocupadas | Menor estimativa ponderada | Restaurar divisor fixo 2 |
-| Pedido sem `--parallel` | Estimar peso 8 | Usar default local 4 |
-| Primeira pista recusa pedido sem id | Reavaliar outra pista por peso | Restaurar estimativa antiga na segunda tentativa |
-
-Controles de regressão obrigatórios:
-
-- Pouso certificado e vermelho real sem repetição. `bin/suite.sh:791-805`
-- Recibo ambíguo descartado na estimação. `bin/suite.sh:522-539`
-- Recusa de rota do pouso continua rc 71. `bin/suite.sh:401-409`
-- Quando incorporada a SEM-TRANSBORDO-VM, recorte com pista viva e fila cheia espera na pista. `app/docs/PROMPTS.md:4070`
-
-**G1 RED.** Injetar `ProcessLookupError` somente na leitura do `stat` de um executor. O diagnóstico deve retornar dono ausente, sem publicar rc nem liberar peso. Controle com executor vivo deve reconhecê-lo como vivo. Mutante remove o tratamento de `ProcessLookupError`. `bin/pista.sh:44-66,99-101,201-206`, modelo de injeção em `bin/tests/test_pista_admissao.sh:1079-1108`.
-
-**Painéis RED.** Uma pista responde e a outra excede o prazo. A primeira aparece com seus números e a segunda como `sem resposta`. Mutantes serializam as consultas, compartilham o prazo ou substituem a falha por zero. `app/docs/BACKLOG.md:2949`
-
-## 6. ENTRADA-DE-OBRA
-
-Pelo rito de `CLAUDE.md:255-283`:
-
-1. **Já faz?** A admissão por peso já existe. A seleção do cliente ainda usa a regra antiga. `bin/pista.sh:178-186`, `bin/suite.sh:514-517`
-2. **Quanto afeta?** É perda de tempo de fábrica. Quantidade de pedidos mal direcionados e minutos perdidos em produção: [nao verificado].
-3. **Cabe em saída existente?** Sim. Se a perda for pequena, registrar no RELATO e fechar a entrada de B como construção adicional. `CLAUDE.md:270-272,282-283`
-4. **Depende de juiz em obra?** O B depende da fatia SEM-TRANSBORDO-VM, da própria PISTA-PESO. `app/docs/BACKLOG.md:2949`
-5. **Apetite.** Proponho uma volta de construção e uma volta de cura, teto de **duas voltas**. A proposta segue o mecanismo de teto de `CLAUDE.md:277-283`.
-
-### Medir a perda antes de construir
-
-Para cada pedido após 24/12, recuperar:
-
-- Peso e ordem gravados na pasta do pedido. `bin/pista.sh:160-165`
-- Hora do início da reserva. `bin/pista.sh:186`
-- Hora de publicação do término e rc. `bin/pista.sh:123-129`
-- Host escolhido, id e sha da linha `ROTA PISTA`. `bin/suite.sh:678`
-
-Calcular a espera entre chegada e início. Cruzar a chegada com os intervalos de ocupação da outra pista e verificar se ela tinha capacidade e fila compatíveis com o pedido.
-
-O id pode avançar segundos em caso de colisão. A ordem usa `time_ns`, com incremento para manter monotonicidade. Logo, a hora codificada no id isoladamente é uma aproximação. `bin/pista.sh:151-165`
-
-Registrar número de escolhas erradas, espera evitável total, média e máximo em minutos. O histórico está distribuído entre `runs` e `runs_antigos`. `bin/pista.sh:20-21,78-82,113-120`
-
-**Perda atual medida: [nao verificado].** Os anexos não fornecem os registros individuais necessários.
-
-Como critério técnico proposto, se a amostra carregada mostrar perda desprezível diante do custo de outra volta, registrar e fechar o escopo adicional do cliente. Os itens expressos do corte ficam sujeitos ao seu PRONTO. `CLAUDE.md:270-283`, `app/docs/BACKLOG.md:2949`
-
-## 7. Medida de duas horas
-
-O registro de 24/12 aponta:
-
-- 120 pings e 39 sondas por pista.
-- Zero falhas e zero OOM.
-- Pistas vazias de 12:00 a 13:14.
-
-`app/docs/RELATO.md:2281`
-
-A medida iniciou às 11:19:46, com ping por minuto e carga e memória a cada dez minutos. `app/docs/RELATO.md:2249`
-
-A repetição deve utilizar o coletor original de `logs/PISTA-PESO/medida_2h_2412`, em nova janela de duas horas com demanda nas duas pistas. O comando literal daquele coletor está [nao verificado]. O texto fornecido e a cópia registram sua execução, mas não trazem a linha de lançamento. `app/docs/RELATO.md:2249,2281`
-
-Cabe à sessão recuperar o comando original e repetir a coleta, preservando os resultados anteriores.
-
-A janela começa a valer quando as duas pistas estiverem efetivamente sob carga representativa. A hora concreta é [nao verificado].
-
-O fecho deve comparar, por pista, suites/hora, duração média, tempo de `estado`, carga, memória e OOM. `app/docs/BACKLOG.md:2949`, `app/docs/RELATO.md:2281`
-
----
-
-## Pedido ao construtor
-
-**ARQUIVOS**
-
-`bin/suite.sh`, `bin/pista.sh`, `bin/tests/test_pista_admissao.sh`, `bin/tests/test_suite_rota_pista.sh`, `bin/tests/test_suite_pouso_na_pista.sh`, `bin/tests/test_suite_pista_c16.sh`, `bin/tests/test_acorda.sh`. Se incorporada a SEM-TRANSBORDO-VM, incluir a skill `suite-e-pistas` e sua referência de linhas. Fundamento em `bin/suite.sh:496-606,641`, `bin/pista.sh:44-48`, `app/docs/BACKLOG.md:2949`.
-
-**DECISOES**
-
-- Usar os pesos publicados pelo servidor. [nao verificado]
-- Conservar a admissão FIFO como autoridade.
-- Conferir a dependência SEM-TRANSBORDO-VM.
-- Curar G1 no servidor versionado e entregar o bloco de instalação ao Ronald.
-- Teto proposto de duas voltas.
-
-`bin/pista.sh:178-186,310-315`, `app/docs/PROMPTS.md:4070`, `app/docs/RELATO.md:2237`, `CLAUDE.md:277-283`
-
-**LEITORES**
-
-`_rp_estima`, `_rota_pista`, `_rp_executa`, `pista_certifica.sh`, selos de rota, ACORDA e os dois painéis. `bin/suite.sh:496,551,660,792`, `bin/tests/test_acorda.sh:386`, `app/docs/BACKLOG.md:2949`
-
-**ESCRITORES**
-
-- `pista.sh` grava peso, ordem e início e publica a medida. `bin/pista.sh:160-165,178-186,310-315`
-- `pista_roda.sh` publica resumo e término pelo escritor compartilhado. `bin/pista_roda.sh:135-140`
-- Codex constrói os arquivos autorizados da cópia. Code mantém os painéis. Ronald instala a porta corrigida. `CLAUDE.md:329-358`, `x_3_medida.txt:16483`, `app/docs/RELATO.md:2237`
-
-**PERGUNTAS DE LEI**
-
-Nenhuma lacuna de lei identificada. A fórmula de estimativa e o teto proposto são decisões técnicas registráveis pela PARADA 5. `CLAUDE.md:203-205,235-239`
-
-**CASO-DE-ORIGEM**
-
-`pista3, F3 do laudo de 23/12, inteira de peso 8 em voo sobre 10 núcleos, novo pedido de peso 8 e pista 2 livre -> cliente escolhe pista 2.` `x_1_laudo_pouso.md:41`, `bin/pista.sh:178-186`, `bin/suite.sh:514-517`
-
-Nenhum arquivo foi alterado. Nenhum selo, suite, SSH ou sonda foi executado. [nao verificado]
-
-## 26/12 00:55 · sessao 5a0fedf1cc60 · CUSTO-DE-COORDENACAO-TURNOS-1012-0235 · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 7 | proximo: colher Haiku e respeitar precedencia da PISTA-PESO | onde: app/docs/BACKLOG.md:2949
-
-## DIVERGENCIA
-
-Nenhuma confirmada. O aval contém cortes expressos de conduta e limita DIA e PILHA à investigação, preservando a decisão posterior sobre construção. (`CLAUDE.md:209-214`, `app/docs/CORTES.md:1614-1615`).
-
-## OBSERVACAO
-
-**1. Itens (1) e (2) — retorno do Codex.**
-
-Compatíveis com as dispensas encontradas.
-
-- O CODEX-NO-FIM-V2-2412-0205 determina no item (5) que, com o Codex de volta, leitura e verificação retornam a ele no mesmo turno, preservando os laudos entregues pelo opus. (`app/docs/CORTES.md:1707`)
-- O PAINEL-GESTAO-DE-CAMPO permite aproveitar no pouso o que foi certificado dentro do prazo. O novo aval amplia expressamente essa condição para as provas em curso das três obras nomeadas. (`app/docs/CORTES.md:1761-1762`)
-- FOLHA-GESTAO, SUPERVISORES e CHEGOU-E-VIU realmente herdaram essas dispensas. (`app/docs/CORTES.md:1959`, `:1980`, `:1998`)
-- Registrar também a linha do retorno bem-sucedido no RELATO, exigida pelo aval anterior. (`app/docs/CORTES.md:1709`)
-
-**2. Item (3) — ordem e vagas.**
-
-Cabe na ordem vigente. O marcador continua sendo ORDEM-VIVA-1912-1012, com os três tempos registrados em `app/docs/BACKLOG.md:8-9`.
-
-A **PISTA-PESO tem precedência sobre a DIA**. Sua linha registra trabalho restante no pouso B, no G1 e nos painéis, esperando o retorno do Codex. (`app/docs/BACKLOG.md:2949`)
-
-A precedência também consta do corte original, que manda essas obras pegarem a primeira vaga com passo andável. (`app/docs/CORTES.md:937`)
-
-A disposição do aval deve ser executada depois das prioridades vigentes, preservando as vagas das obras em voo e a exclusividade da VM durante baterias de host. A dispensa dessa exclusividade caducou. (`app/docs/CORTES.md:1453`, `app/docs/PROMPTS.md:4193`, `.claude/skills/fila-e-dossie/SKILL.md:35`)
-
-O dial da cópia registra **2 vagas construtoras**. (`bin/codex_vagas.conf:1`)
-
-**3. Item (4) — contrato da DIA.**
-
-Cabe nas regras, sob o escopo literal da medida.
-
-- A origem da cura deve ser o juiz existente. O DIA-TABELA já autorizava calcular minutos em memória, sem gravação, em cópia descartável. (`app/docs/CORTES.md:1606-1607`)
-- A porta de sonda admite código de uma cópia com banco e permissões de leitura preservados. (`bin/sonda_leitura.sh:225-237`)
-- Continuam valendo a restrição do motor e a proibição de juiz novo. (`CLAUDE.md:74-76`, `:123`, `app/docs/CORTES.md:1614`)
-- O contrato deve responder também à estratificação por causa, com falsos positivos e negativos zerados, conforme FOLHA-ESTRATIFICA. Essa regra permanece viva. (`CLAUDE.md:264-269`, `app/docs/CORTES.md:858`)
-- Os 14 casos de juiz errado correspondem a **5 pessoas**, segundo o RELATO. A aplicação do limite de 10 exige medir também os demais casos pertinentes e verificar se houve dinheiro errado exportado. (`app/docs/RELATO.md:2215-2222`, `app/docs/CORTES.md:851`)
-
-**4. Item (5) — medida da PILHA.**
-
-O commit real no banco lateral é compatível com uma medida isolada da função real. O cálculo mensal atualmente usa `on_commit`, justamente o comportamento que precisa ser medido. (`app/ponto/services/fechamento.py:2428-2430`, `app/docs/BACKLOG.md:826`)
-
-Cuidados obrigatórios:
-
-- Banco descartável `juliani_ref_*`, dentro de `sombra_db`, separado do banco do ensaio diário.
-- Contagem antes e depois, começando por um caso.
-- Settings de sombra, isolamento de rede e vCPU de teste 4–7. [nao verificado]
-
-(`CLAUDE.md:158-159`, `.claude/skills/infra-operacional/SKILL.md:14-16`)
-
-A medida pode chamar a função real diretamente. Caso utilize smoke HTTP, permanece a exigência de `atomic()` com `raise`. Para realizar commits reais especificamente nesse smoke, é necessária dispensa expressa dessa condição. (`app/docs/LEIS.md:106`)
-
-**5. Item (6) — disponibilidade da sombra.**
-
-A fonte da disponibilidade é o `flock` de `logs/sombra.lock`, pela função `trancar_sombra`. (`bin/sombra_trava.sh:4-37`)
-
-O carimbo verde do ensaio diário é conferido por `bin/sombra.sh --conferir`. (`bin/sombra.sh:12`, `bin/deploy.sh:224-237`)
-
-São duas condições distintas. A sessão deve conferir também os pousos armados e seus respectivos portões antes de liberar a medida. Há precedente registrado de pouso armado esperando o carimbo. (`app/docs/RELATO.md:1336`)
-
-**6. IMPACTO.**
-
-Os três números citados conferem literalmente:
-
-| Competência | Pessoas com minuto alterado |
-|---|---:|
-| 10 | 31 |
-| 11 | 46 |
-| 12 | 59 |
-
-Fonte: `app/docs/BACKLOG.md:1945`, corroborada por `app/docs/RELATO.md:2222`.
-
-Os 0 colaboradores e 0 minutos são coerentes com o escopo autorizado de leitura e ensaio isolado. O resultado efetivo ainda depende da execução. (`CLAUDE.md:158-159`)
-
-**7. Proibido, Pronto e cortes adicionais.**
-
-O escopo é compatível com as restrições da DIA e com o teto da PILHA. (`app/docs/CORTES.md:1614-1615`, `app/docs/BACKLOG.md:826`)
-
-Permanecem aplicáveis os cortes que o aval não cita:
-
-- **LEITURA-VOLTA-AO-CODEX-2312-2335** e **ESCALADA-OPUS-SUSPENSA-2412-0009**, vigentes até 30/12 às 18:00. (`app/docs/CORTES.md:1652-1667`)
-- **DIA-POR-CAUSA-V3-2212-1300**, preservando os limites do motor e os donos dos três lugares retirados da DIA. (`app/docs/CORTES.md:1261-1278`)
-- **CENTRAL-DE-ACAO-MAPA-DA-TROCA-2512-2325**, que exige aval próprio antes da construção da etapa 2 e validação dos botões antes da etapa 3. A elaboração do dossiê cabe nessa condição. (`app/docs/CORTES.md:2017-2020`)
-- **V3-BATERIA-DE-CASOS-PELA-REGRA**, cujo saldo espera o Codex e segue certificado pela regra. (`app/docs/BACKLOG.md:1781`, `app/docs/LEIS.md:138`)
-
-A omissão de RECONCILIAR-SEM-GATILHO está justificada. A obra consta encerrada sem obra nova em 24/12. (`app/docs/BACKLOG.md:943`)
-
-## NAO VERIFICADO
-
-| Dado | Conferência |
-|---|---|
-| 14 de 346 casos | Confirmado em `app/docs/RELATO.md:2215`. O BACKLOG registra somente os 14 casos. |
-| 13 de 162 dias | Total de 162 e saldo de 13 confirmados em `app/docs/RELATO.md:2217` e `:2222`. |
-| 4 motor, 5 nenhum, 4 misto | [nao verificado] |
-| Retorno efetivo do Codex e agendamento do Haiku | [nao verificado] |
-| SUPERVISORES-UMA-LINHA-2612-0020 e CENTRAL-DE-ACAO-GAVETA | [nao verificado] |
-| Provas em curso das telas em 26/12 | [nao verificado] |
-| Sombra atualmente livre e existência de pousos esperando ensaio | [nao verificado] |
-
-Os fatos ainda não verificados não constituem divergência com regra viva. Os itens independentes seguem após a condição do item (1).
-
-## 26/12 00:51 · sessao e9847df9f9c0 · HAIKU-OPERADOR · verificador · origem=Code
-
-RESUMO: vermelho | divergencias 6 | observacoes 11 | proximo: devolver o aval ao chat para emenda | onde: CLAUDE.md:268
-
-## DIVERGENCIA
-
-### D1 — ENTRADA-DE-OBRA sem dispensa do item (2)
-
-**Aval:** “IMPACTO: 0 colabs, 0 min, comp nenhuma”.
-
-**Regra viva:** “Abaixo de 10 colabs e sem dinheiro errado ja exportado, vira correcao de cadastro ou lista ao DP, nao obra.” — `CLAUDE.md:268-269`.
-
-Existe precedente de dispensa expressa para produto novo, na GESTAO-DE-CAMPO-ESQUELETO-2212-1930 — `app/docs/CORTES.md:1349`.
-
-**Saída:** declarar a mesma exceção para a HAIKU-OPERADOR, com o custo e o teto já escolhido.
-
-### D2 — O universo de Ausências é diferente do universo prometido
-
-**Aval, itens (2), (3), (9) e Pronto:** uso de `ausencias_do_dp`, universo igual ao da tela e rejeitadas excluídas.
-
-**Regra viva:** “O numero exibido sai do MESMO queryset que produz a lista e a acao.” — `app/docs/LEIS-UI.md:12-15`.
-
-O próprio leitor documenta a divergência. `ausencias_do_dp` exclui férias e rejeitadas. A tela usa `ausencias_vigentes` e dispõe de filtro específico para rejeitadas. Além disso, o histórico distingue um lançamento de suas linhas filhas. — `app/ponto/turnos.py:3473-3497`, `app/ponto/views.py:2219-2261`, `app/ponto/services/dia_decidido.py:625-651`.
-
-**Saída:** declarar explicitamente o universo do catálogo como a mesa do DP, com os recortes previstos no aval, e definir a unidade de contagem de lançamentos conforme a autoridade existente.
-
-### D3 — Lista fixa de tipos de atestado
-
-**Aval, item (2):** “Atestado e o tipo atestado e o atestado do INSS; declaracao so entra se pedirem”.
-
-**Corte vivo:** PARAMETROS-SEM-EFEITO-16-CAMPOS, O124 — “o alerta e o relatorio de atestados LEEM o campo e a lista fixa `TIPOS_ATESTADO` morre”. — `app/docs/BACKLOG.md:1425`, `app/docs/PROMPTS.md:358`.
-
-O Gerador de atestados consulta `TIPOS_MEDICOS`, derivado do cadastro. A regra contempla tipos médicos cadastrados pelo administrador. — `app/relatorios/views.py:287-291`, `app/ponto/catalogo/ausencias.py:371-392`.
-
-**Saídas:** consumir o catálogo médico vigente ou declarar expressamente a exceção de universo para esta consulta, preservando o significado dos relatórios existentes.
-
-### D4 — Dependência do juiz do turno ainda em obra
-
-**Aval, itens (2), (7) e QUANDO:** oferece diagnóstico e conselho de escala antes do 20/20.
-
-**Regra viva:** se a obra consome juiz ou entrada de juiz que outra obra viva está unificando, “nao abre: vira fatia k/N da dona”. — `CLAUDE.md:273-276`.
-
-`diagnostico_escala` consome `parear_turnos`. O propositor consome `turnos_de_batidas`. A DIA-DA-BATIDA-JUIZ-UNICO está justamente investigando divergências entre os pareamentos e o dia do juiz. — `app/ponto/services/diagnostico_escala.py:127-145`, `app/escala/services/propositor.py:106-117`, `app/docs/CORTES.md:1606-1615`, `app/docs/BACKLOG.md:1945`.
-
-**Saídas:** condicionar o conselho de escala à autoridade estabilizada ou dispensar expressamente a ENTRADA-DE-OBRA (4) para este consumo.
-
-### D5 — Precedência das perguntas de procedimento
-
-**Aval, item (4):** o catálogo atende quando a frase traz pessoa, período ou pedido de lista em um dos quatro assuntos.
-
-**Corte vivo registrado no código:** “quando o assunto esta nomeado, o procedimento vem PRIMEIRO”. — `mensageria/nucleo/ferramentas.py:2164-2180`.
-
-O golden `proc_vincular_escala` contém exatamente uma pergunta sobre escala de pessoa cujo destino obrigatório é o procedimento. — `eval/golden.py:72-74`.
-
-**Saída:** explicitar a precedência dos procedimentos existentes e das intenções de ação, mantendo a precedência especial do catálogo para pedidos genuínos de relatório.
-
-### D6 — Rito de construção fora das raízes permitidas
-
-**Aval, itens (10), (11) e Pronto:** alteração do diário e do golden pelo rito normal com o Codex.
-
-**Regra viva:** a escrita do construtor fica restrita a `app/`, `bin/`, `.claude/` e `CLAUDE.md`. O inventário recusa os demais caminhos. — `.claude/skills/codex-e-agentes/SKILL.md:38-44`, `bin/codex_pergunta.sh:335`.
-
-O diário reside em `mensageria/nucleo/diario.py:128` e a definição dos casos em `eval/golden.py:5`.
-
-**Saída:** declarar quem constrói os arquivos externos à guarda do wrapper, mantendo o verificador independente.
-
-## OBSERVACAO
-
-### O1 — A emenda da vez é válida
-
-A espera específica vinha do HAIKU-OPERADOR-1812-1735, registrado literalmente nos dois formatos e no BACKLOG. — `app/docs/CORTES.md:904`, `app/docs/CORTES.json:2843`, `app/docs/BACKLOG.md:2947`.
-
-O Ronald pode emendar essa ordem por corte literal. A moratória L-117 regula o nascimento de leis novas e a prioridade estrutural nas vagas continua exigida. — `CLAUDE.md:212-215`, `app/docs/LEIS.md:140`, `.claude/skills/paradas-e-avais/SKILL.md:54-56`.
-
-### O2 — Existência e alcance dos leitores
-
-| Assunto | Leitor existente | Alcance efetivo |
-|---|---|---|
-| Ausência | `ausencias_do_dp` | Janela e uma pessoa opcional. Devolve queryset filtrável. `app/ponto/turnos.py:3473-3522` |
-| Férias | `ferias_na_janela` | Janela e múltiplos IDs. Exclui canceladas. `app/ferias/services.py:49-56` |
-| Saldo de férias | `situacao_de_ferias` | Uma pessoa e data de referência. O saldo é o atual. `app/ferias/situacao.py:138-171`, `:299-305` |
-| Escala | `diagnostico_escala` | Uma pessoa, início e fim opcionais, janela padrão de 28 dias. `app/ponto/services/diagnostico_escala.py:115-145` |
-| Vínculo | `vinculo_do_dia` | Autoridade de vínculo por pessoa e dia. `app/escala/alimentacao.py:240` |
-| Cadastro | `_COLS_COLAB` | Gerador com filtros de empresa, praça e múltiplos postos. Cadastro atual, sem histórico temporal. `app/relatorios/views.py:1392-1403`, `:1492-1520` |
-
-Os leitores existem, mas a afirmação de que são todos os mesmos das telas precisa de ajuste. A tela de férias tem lentes e filtros próprios. O drawer de diagnóstico chama `contexto_drawer`, enquanto a API do Haiku chama `diagnostico_escala`. — `app/ferias/views.py:24-103`, `app/colaboradores/views.py:3220-3228`, `app/api/views_mensageria.py:2021-2025`.
-
-### O3 — Permissões
-
-`core/ia_acoes.py` é o sítio único da declaração ferramenta → ação. A autoridade que julga a permissão é `tem_acao`. — `app/core/ia_acoes.py:1-19`, `app/colaboradores/mixins.py:322-332`.
-
-| Assunto | Ação existente |
-|---|---|
-| Ausência | `ver_ausencias` — `app/ponto/views.py:2075` |
-| Férias | `ver_ferias` — `app/ferias/views.py:25` |
-| Escala | `ver_escalas` no mapa atual — `app/core/ia_acoes.py:34-37` |
-| Cadastro | `ver_cadastro` no mapa atual — `app/core/ia_acoes.py:47-50` |
-| Gerador | `ver_relatorios` — `app/relatorios/views.py:21-24` |
-| Atestados Lote | `ver_relatorios`, `ver_folha` **e** `ver_ausencias` — `app/relatorios/views.py:349-354` |
-
-A equivalência com as telas requer escolher a porta correspondente a cada consulta. `tem_acao` com argumentos múltiplos significa **OU**. O lote exige três permissões cumulativas. O recorte por usuário também precisa passar pela autoridade de visibilidade de pessoas. — `app/colaboradores/mixins.py:238-266`, `:322-332`.
-
-Há ainda a ação singular `ver_escala` usada em Cadastro x Realidade, cuja correspondência com o catálogo precisa ser conferida antes de adotá-la. — `app/escala/views.py:23`, `:758`.
-
-Nenhuma ação nova é evidentemente necessária para os quatro assuntos. A ação ausente exige nomeação do Ronald, conforme `app/core/ia_acoes.py:11-17`.
-
-### O4 — Dados pessoais, saúde e auditoria
-
-| Exposição atual | Evidência |
-|---|---|
-| CPF e telefone no Gerador | `app/relatorios/views.py:1395`, `:1402` |
-| Descrição livre e objeto completo da ausência | `app/ponto/services/dia_decidido.py:678-685` |
-| Documento original nos downloads | `app/ponto/services/atestados_lote.py:135-167` |
-| Minutos no CSV de atestados | `app/ponto/services/atestados_lote.py:119-129` |
-| Documento no registro principal | `app/templates/ponto/ausencias.html:171-174` |
-
-A inclusão futura de médico, CRM e CID está registrada no ATESTADO-DADOS-NO-FORM. — `app/docs/BACKLOG.md:1505`, `:2712`, `app/docs/PROMPTS.md:2180`.
-
-O catálogo precisa projetar somente as colunas autorizadas antes da serialização. O Gerador atual, quando recebe seleção vazia ou inválida, volta a todas as colunas. — `app/relatorios/views.py:1497-1500`.
-
-A auditoria tem escritor único, `core.observ.evento`, e campos suficientes para usuário, ação, descrição e instante. A opção `estrito=True` permite exigir a gravação. — `app/core/observ.py:94-152`, `app/core/models.py:285-309`.
-
-### O5 — Perguntas antigas ameaçadas pelo roteamento do item (4)
-
-| Golden atual | Destino a preservar ou conferir |
-|---|---|
-| `proc_vincular_escala` | Procedimento — `eval/golden.py:72-74` |
-| `ficha_escala_posto` | Ficha da pessoa — `eval/golden.py:176-178` |
-| `copiloto_homonimo` | Escolha de pessoa — `eval/golden.py:309-310` |
-| `argumenta_troca_de_ritmo` | Diagnóstico — `eval/golden.py:318-319` |
-| `argumenta_sem_folga` | Diagnóstico e Plano de Folgas — `eval/golden.py:322-325` |
-| `argumenta_turno_diferente` | Dia individual — `eval/golden.py:320-321` |
-| `ferias_pode_dia_20` | Avisos, com decisão humana — `eval/golden.py:208-211` |
-| `he_12x36` | HE, mesmo contendo a palavra escala — `eval/golden.py:285-287` |
-
-O contexto atual combina blocos gerais com blocos escolhidos por palavras. Ponto, folga, batida, HE e pausa também disparam diagnóstico de escala. — `mensageria/nucleo/ferramentas.py:372-434`, `:1014-1083`.
-
-Os chamadores são as duas portas do chat, o harness e o investigador. — `mensageria/nucleo/views.py:100-102`, `:145-147`, `eval/harness.py:35-38`, `eval/investigador.py:32-35`.
-
-### O6 — Pessoa, período e estado da conversa
-
-Há lugar existente para o pedido em andamento sem migration no core. A sessão Django usa banco e já guarda `intake_ia` e `proposta_ia`. — `app/config/settings/base.py:143`, `app/core/views_ia.py:93`, `:225-233`.
-
-A busca existente resolve nome parcial e CPF, mas admite também matrícula e possui apenas empresa como filtro opcional. O recorte autorizado precisa preceder a escolha de candidatos. — `app/core/busca.py:116-149`, `CLAUDE.md:126`.
-
-O próximo dia para férias já tem autoridade em `proximo_dia`. A faixa retrospectiva sem mês precisa do recorte declarado no aval. — `app/core/intake.py:280-325`.
-
-### O7 — Arquivos
-
-O Gerador existente produz CSV e PDF como attachment. O título e o nome do PDF estão fixados em colaboradores. Cabe parametrizá-los reutilizando o mesmo gerador. — `app/relatorios/views.py:1428`, `:1474-1488`, `:1535-1561`.
-
-O PRONTO deve comparar o mesmo recorte, unidade e conjunto de linhas entre conversa e arquivo. — `app/docs/LEIS-UI.md:12-15`.
-
-A regra do botão PDF e a conferência da permissão também permanecem aplicáveis. — `app/docs/LEIS-UI.md:39-47`, `:95-115`.
-
-### O8 — Conselhos de escala e férias
-
-**Escala:** o propositor já devolve `casa_hoje`, `casaria`, `dias_batidos`, vínculo e motivo. Aceita uma pessoa ou várias. A recusa cala a mesma assinatura durante 30 dias. — `app/escala/services/propositor.py:308-377`, `:382-441`, `:539-590`, `:653`.
-
-A proposta pode permanecer representada pela assinatura na sessão. O preview e o sim já recalculam a proposta viva, cumprindo a L-042. — `app/core/views_ia.py:579-601`, `:637-654`, `app/docs/LEIS.md:92`.
-
-**Férias:**
-
-- Saldo — `PeriodoAquisitivo.dias_saldo`, `app/ferias/models.py:219-220`.
-- Aviso prévio — `DIAS_AVISO_PREVIO`, `app/ferias/situacao.py:56`.
-- Limite de concessão — `data_limite_concessao`, `app/ferias/models.py:124`.
-- Padrões da ação atual — período mais antigo com saldo e até 30 dias, `app/core/views_ia.py:502-521`.
-- Avisos por data — `avisos_de_agendamento`, `app/ferias/situacao.py:309-355`.
-
-A ordenação por colegas fora é agregação nova expressamente pedida. Precisa contar pessoas distintas lendo férias e ausências pelas autoridades existentes. A viabilidade da confirmação continua sendo julgada pelo dry-run da porta de férias. — `app/ferias/services.py:337-357`, `app/ferias/views.py:246-277`.
-
-### O9 — Diário e madrugada
-
-O diário tem escritor único em `diario.gravar`, chamado por `copiloto.responder`. Grava ferramentas, pergunta mascarada e texto da resposta. — `mensageria/nucleo/diario.py:128-149`, `mensageria/nucleo/copiloto.py:637-639`.
-
-Registrar o assunto elimina a classificação de falta de ferramenta. Permanecem os demais critérios legítimos de falha. — `mensageria/nucleo/diario.py:105-125`.
-
-O cron roda `eval/noturno.py`, que chama o harness. O harness atualmente consulta oráculo, endpoint e contexto real. Portanto, os quatro casos de interpretação precisarão de um percurso específico que termine no pedido estruturado. — `app/config/crons.py:640`, `eval/noturno.py:36`, `eval/harness.py:64-86`.
-
-### O10 — MEDIDA, PROCUREI e OMITI
-
-| Registro | Conferência |
-|---|---|
-| HAIKU-OPERADOR | Confere — `app/docs/CORTES.md:904` |
-| IA-DOMINIO-POR-FERRAMENTA | Continua pós-20/20 — `app/docs/CORTES.md:615`, `app/docs/BACKLOG.md:832` |
-| HAIKU-INSUMO-WKGOV-V2 | Registro localizado — `app/docs/PROMPTS.md:4069` |
-| ESMERIL-V2 | Registrada para o 20/20 — `app/docs/BACKLOG.md:1961` |
-| O-HAIKU-INVESTIGA | Encerrada em 11/12 — `app/docs/BACKLOG.md:1298` |
-| BUILDER-POR-POSTO | Fechada — `app/docs/BACKLOG.md:1909` |
-| POSICAO-FERIAS-ATE-A-DATA | Fechada, e trata de outra pergunta — `app/docs/BACKLOG.md:1218` |
-
-A IA-DOMINIO pode continuar esperando se o catálogo novo tiver a decisão de permissão no core e a migração das ferramentas antigas ficar no escopo daquela obra. O mapa compartilhado exige coordenação. — `app/core/ia_acoes.py:9-19`, `app/docs/BACKLOG.md:832`.
-
-O corte O124 e a obra CONTADOR-ELEGIVEIS-DA-11 deveriam constar da conferência de antecedentes. — `app/docs/BACKLOG.md:1425`, `:2451`.
-
-### O11 — Cruzamento de ARQUIVO
-
-Além das quatro esperas declaradas, há dois cruzamentos identificáveis pelo registro:
-
-- **CONTADOR-ELEGIVEIS-DA-11**, aberta, com alteração explícita em `eval/golden.py`. — `app/docs/BACKLOG.md:2451`.
-- **IA-DOMINIO-POR-FERRAMENTA**, viva, cujo problema e mapa ficam em `core/ia_acoes.py`. — `app/docs/BACKLOG.md:832`.
-
-A O30-F3-CONSTRUIR também consta aberta e trabalha sobre o relatório de atestados. Deve entrar no censo de arquivos antes de alterar `relatorios/views.py`. — `app/docs/BACKLOG.md:2712`, `app/relatorios/views.py:349-403`.
-
-A regra de raias exige conferir arquivo em comum antes de construir em paralelo. — `.claude/skills/raias-e-pouso/SKILL.md:36-40`.
-
-## CONFERENCIA ITEM POR ITEM
-
-| Item | Veredito | Fundamento |
-|---|---|---|
-| (1) Catálogo | Conforme, condicionado à D4 | Fonte única e juiz antes do sítio. `CLAUDE.md:14-16`, `.claude/skills/paradas-e-avais/SKILL.md:61-63` |
-| (2) Assuntos | Diverge | D2, D3 e D4. |
-| (3) Quem faz o quê | Diverge quanto ao universo | D2. Permissões conforme O3. |
-| (4) Quem responde | Diverge | D5. |
-| (5) Pessoa e período | Conforme, com observação | O6. `app/core/views_ia.py:313-346` |
-| (6) Resposta e arquivo | Conforme, com observação | O7. `app/docs/LEIS-UI.md:12-15` |
-| (7) Escala | Diverge quanto à dependência | D4. |
-| (8) Férias | Conforme como sugestão | O8. `app/ferias/situacao.py:309-315` |
-| (9) Saúde | Conforme na restrição de dados | D2 para o universo. O4 para a auditoria. |
-| (10) Diário | Condicionado ao rito | D6 e O9. |
-| (11) Quem e como | Diverge quanto à construção externa | D6. RED e revisão independente conformes a `CLAUDE.md:22-23`, `:175-178`. |
-| QUANDO | Emenda válida, com dependência pendente | O1 e D4. |
-| Proibido | Conforme | Escritor único, escopo literal e dado de colaborador como dado. `CLAUDE.md:26-32`, `app/docs/CORTES.md:904`. |
-| Pronto | Condicionado às divergências | Suite verde, mesmas fontes e preservação dos casos existentes. `CLAUDE.md:166-178`, `app/docs/LEIS-UI.md:12-15`. |
-
-Se houver alteração do copiloto nas cascas, o smoke de front exigido pela casa também integra o rito. — `.claude/skills/front-ui/SKILL.md:15-17`.
-
-## ENTRADA-DE-OBRA
-
-| Pergunta | Resposta |
-|---|---|
-| (1) Já faz ou é produção? | Produto novo sobre leitores existentes. O catálogo combinável e a resposta determinística pedida não fazem parte do fluxo atual. `mensageria/nucleo/ferramentas.py:372-434` |
-| (2) Quanto afeta? | A alteração proposta é de leitura, sem mudança de cálculo solicitada. Impacto real em produção [nao verificado]. **Falta a dispensa expressa indicada na D1.** `CLAUDE.md:263-269` |
-| (3) Cabe em saída existente? | Parcialmente. Existem Gerador, propositor, histórico de ausências e ações do chat. A composição conversacional é entrega nova. `app/relatorios/views.py:1492`, `app/core/views_ia.py:579-654`, `app/ponto/services/dia_decidido.py:625` |
-| (4) Depende de juiz em obra? | Sim, para o conselho de escala. D4. `app/docs/CORTES.md:1606-1615` |
-| (5) Apetite | Duas voltas depois da primeira leitura, conforme o anexo. Atende à exigência de teto escrito. `CLAUDE.md:277-281` |
-
-O encerramento ao atingir o teto está expressamente definido no aval. A dispensa do LAÇO está limitada à HAIKU-OPERADOR e consta do item (11).
-
-## NAO VERIFICADO
-
-- As 1.256 conversas, as 117 perguntas automáticas e as três humanas. [nao verificado]
-- Impacto de zero colaboradores e zero minutos em produção. [nao verificado]
-- O registro do CENTRAL-DE-ACAO-GAVETA-RESOLVE-2512-2355, citado no anexo, e seu estado atual. [nao verificado]
-- O conteúdo do pacote Haiku_WK_GOV_v1_2. [nao verificado]
-- Presença ou quantidade de CID e texto médico nos documentos reais. [nao verificado]
-- Estado das cópias em voo e lista definitiva de arquivos que cada obra escreverá. [nao verificado]
-
-**Destino:** devolver ao Ronald as seis divergências antes da abertura do construtor, conforme a condição expressa de conferência do aval e a ENTRADA-DE-OBRA em `CLAUDE.md:255-283`.
-
-## 24/12 06:58 -- HISTORICO (mais de 24 h) · sessao 8af9bc09728d · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
-
-RESUMO: achado | casos 86 de 86 | proximo: confrontar as respostas pela regra com os resultados dos sistemas | onde: app/docs/LEIS.md:119
-
-**Critérios da leitura**
-
-- A jornada pertence ao dia de início, inclusive quando atravessa a meia-noite ou alcança feriado. L-085 — LEIS.md:119.
-- O dia e os marcos da célula são dados declarados. O papel da batida decorre dos marcos e do instante. L-020 e L-087 — LEIS.md:71,121.
-- Folga trabalhada é reconhecida pela lei. A inversão recorrente dos plantões constitui divergência de cadastro a esclarecer. CORTES.md:807; LEIS.md:124.
-- A falta exclusiva de intervalo permite reconhecer a jornada com entrada e saída batidas. L-033 — LEIS.md:83.
-- As horas abaixo reproduzem os minutos da ficha fornecida, identificada pelo número de cada caso. A confirmação independente dos dados de produção está [nao verificado].
-
-As referências abreviadas a LEIS.md e CORTES.md correspondem aos arquivos em `app/docs/`. Quando aparecem duas datas alternativas na coluna jornada, a atribuição das batidas permanece [nao verificado].
-
-| n | batidas que decidem (DD/MM HH:MM) | jornada: DIA → batidas dela | dia certo entre as datas em questão | lei (L-NNN ou corte, arquivo:linha) | balde | o que falta |
-|---:|---|---|---|---|---|---|
-| 1 | 03/10 18:55, 03/10 22:00, 03/10 23:00, 04/10 08:59 | 03/10: 18:55 22:00 23:00 08:59 | 03/10 | L-085, L-097 (LEIS.md:119,117) | DECIDIDO | — |
-| 2 | 06/10 02:00 S, 06/10 03:00 E, 06/10 07:01 S | 05/10 ou 06/10: 02:00 03:00 07:01 | 05/10 ou 06/10 | L-085, L-099 (LEIS.md:119,124) | BATIDA | Entrada inicial |
-| 3 | 10/10 02:00 S, 10/10 03:00 E, 10/10 07:01 S | 09/10 ou 10/10: 02:00 03:00 07:01 | 09/10 ou 10/10 | L-085, L-099 (LEIS.md:119,124) | BATIDA | Entrada inicial |
-| 4 | 15/11 02:00 S, 15/11 03:00 E, 15/11 07:01 S | 14/11 ou 15/11: 02:00 03:00 07:01 | 14/11 ou 15/11 | L-085, L-099 (LEIS.md:119,124) | BATIDA | Entrada inicial |
-| 5 | 15/12 02:00 S, 15/12 03:00 E, 15/12 07:01 S | 14/12 ou 15/12: 02:00 03:00 07:01 | 14/12 ou 15/12 | L-085, L-099 (LEIS.md:119,124) | BATIDA | Entrada inicial |
-| 6 | 21/09 07:00 S retroativa | 20/09 ou 21/09: 07:00 | 20/09 ou 21/09 | L-085, L-099 (LEIS.md:119,124) | BATIDA | Entrada e marcas intermediárias |
-| 7 | 03/10 18:55, 04/10 08:39 | 03/10: 18:55 08:39 | 03/10 | L-085, L-097 (LEIS.md:119,117) | DECIDIDO | — |
-| 8 | 11/11 15:58, 11/11 18:36, 11/11 19:37, 12/11 00:00 S, 12/11 00:05 E, 12/11 16:05 S, 12/11 18:45 E, 12/11 19:46 S, 13/11 00:00 E | 11/11: 15:58 18:36 19:37 00:00; 12/11: sequência 00:05 16:05 18:45 19:46 00:00 com atribuição pendente | 11/11 ou 12/11 para a sequência anômala | L-085, L-087, L-099 (LEIS.md:119,121,124) | BATIDA | Identificar a extra de 00:05 e os papéis das demais marcas |
-| 9 | 05/12 15:57, 05/12 18:39, 05/12 19:43, 06/12 00:02; 06/12 15:58, 06/12 18:45, 06/12 19:46, 07/12 00:00 | 05/12: 15:57 18:39 19:43 00:02; 06/12: 15:58 18:45 19:46 00:00 | 05/12 para a folga trabalhada; 06/12 para a jornada seguinte | L-085 (LEIS.md:119); NOTURNO-FOLGA-E-ENTRADA (CORTES.md:807) | DECIDIDO | — |
-| 10 | 12/12 15:55, 12/12 18:34, 12/12 19:35, 13/12 00:04; 13/12 15:56, 13/12 18:35, 13/12 19:37, 14/12 00:01 | 12/12: 15:55 18:34 19:35 00:04; 13/12: 15:56 18:35 19:37 00:01 | 12/12 e 13/12, respectivos inícios | L-085 (LEIS.md:119); CORTES.md:807 | DECIDIDO | — |
-| 11 | 19/12 15:55, 19/12 18:34, 19/12 19:35, 20/12 00:01 | 19/12: 15:55 18:34 19:35 00:01 | 19/12 | L-085 (LEIS.md:119); CORTES.md:807 | DECIDIDO | — |
-| 12 | 10/12 06:00 E retratada, 10/12 06:00 S apurável | 09/12 ou 10/12: 06:00 S | 09/12 ou 10/12 | L-025, L-085, L-099 (LEIS.md:76,119,124) | BATIDA | Entrada inicial apurável |
-| 13 | 28/10 18:54 E, 28/10 19:01 S, 29/10 07:00 S | 28/10: 18:54 19:01 07:00 com uma marca excedente ou saída órfã | 28/10 para o possível plantão; 29/10 se a saída for avulsa | L-087, L-085 (LEIS.md:121,119); CORTES.md:463 | BATIDA | Identificar a marca indevida e confirmar a saída efetiva |
-| 14 | 10/10 18:59, 11/10 01:00, 11/10 02:00, 11/10 06:55; 11/10 18:55, 12/10 01:00, 12/10 02:00, 12/10 06:55 | 10/10: 18:59 01:00 02:00 06:55; 11/10: 18:55 01:00 02:00 06:55 | 10/10 e 11/10, respectivos plantões | L-085 (LEIS.md:119); CORTES.md:807 | DECIDIDO | — |
-| 15 | 22/10 17:56, 23/10 05:58 | 22/10: 17:56 05:58 | 22/10 | L-020, L-085, L-099 (LEIS.md:71,119,124) | CADASTRO | Paridade do vínculo regenerado |
-| 16 | 03/11 18:07 E, 04/11 00:35 S, 04/11 06:09 E | 03/11: 18:07 00:35; 06:09 com atribuição pendente | 03/11 ou 04/11 para a última marca | L-087, L-085, L-099 (LEIS.md:121,119,124) | BATIDA | Papel e pertencimento de 06:09 |
-| 17 | 10/11 18:55, 10/11 23:01, 11/11 00:07, 11/11 06:52 | 10/11: 18:55 23:01 00:07 06:52 | 10/11 | L-085, L-020, L-099 (LEIS.md:119,71,124) | CADASTRO | Fase declarada do 12x36 |
-| 18 | 12/11 18:56, 13/11 06:52; 13/11 19:02, 13/11 23:00, 14/11 00:03 | 12/11: 18:56 06:52; 13/11: 19:02 23:00 00:03, aberta | 12/11 para o par fechado; 13/11 para a aberta | L-085, L-033, L-099 (LEIS.md:119,83,124) | BATIDA | Saída final da jornada de 13/11; fase da escala também divergente |
-| 19 | 14/11 18:54, 14/11 23:00, 15/11 00:01, 15/11 06:55 | 14/11: 18:54 23:00 00:01 06:55 | 14/11 | L-085, L-020, L-099 (LEIS.md:119,71,124) | CADASTRO | Fase do 12x36 |
-| 20 | 16/11 18:56, 17/11 06:55 | 16/11: 18:56 06:55 | 16/11 | L-085, L-033, L-099 (LEIS.md:119,83,124) | CADASTRO | Fase do 12x36 |
-| 21 | 18/11 18:56, 18/11 23:00, 19/11 00:01, 19/11 06:53 | 18/11: 18:56 23:00 00:01 06:53 | 18/11 | L-085, L-020, L-099 (LEIS.md:119,71,124) | CADASTRO | Fase do 12x36 |
-| 22 | 20/11 19:01, 20/11 23:02, 21/11 00:01, 21/11 06:51 | 20/11: 19:01 23:02 00:01 06:51 | 20/11 | L-085, L-020, L-099 (LEIS.md:119,71,124) | CADASTRO | Fase do 12x36 |
-| 23 | 20/11 19:01, 20/11 23:02, 21/11 00:01, 21/11 06:51 | 20/11: 19:01 23:02 00:01 06:51 | 20/11 | L-085, L-020, L-099 (LEIS.md:119,71,124) | CADASTRO | Fase do 12x36 |
-| 24 | 22/11 18:55, 22/11 23:00, 23/11 00:00, 23/11 06:48 | 22/11: 18:55 23:00 00:00 06:48 | 22/11 | L-085, L-020, L-099 (LEIS.md:119,71,124) | CADASTRO | Fase do 12x36 |
-| 25 | 24/11 18:54, 24/11 23:04, 25/11 00:10, 25/11 06:51 | 24/11: 18:54 23:04 00:10 06:51 | 24/11 | L-085, L-020, L-099 (LEIS.md:119,71,124) | CADASTRO | Fase do 12x36 |
-| 26 | 28/11 18:57, 29/11 07:10; 29/11 18:58, 30/11 01:10, 30/11 02:01, 30/11 07:03 | 28/11: 18:57 07:10; 29/11: 18:58 01:10 02:01 07:03 | 28/11 e 29/11, respectivos inícios | L-085, L-033 (LEIS.md:119,83); CORTES.md:807 | DECIDIDO | — |
-| 27 | 21/11 21:00, 22/11 02:02, 22/11 03:01, 22/11 05:00; 22/11 21:00, 23/11 02:00, 23/11 03:00, 23/11 05:00 | 21/11: 21:00 02:02 03:01 05:00; 22/11: 21:00 02:00 03:00 05:00 | 21/11 e 22/11, respectivos inícios | L-085, L-020, L-099 (LEIS.md:119,71,124) | CADASTRO | Ciclo e horário efetivos |
-| 28 | 23/11 20:59, 24/11 02:00, 24/11 03:00, 24/11 05:00; 24/11 21:00, 25/11 02:00, 25/11 03:00, 25/11 05:00 | 23/11: 20:59 02:00 03:00 05:00; 24/11: 21:00 02:00 03:00 05:00 | 23/11 e 24/11 | L-085, L-099 (LEIS.md:119,124) | CADASTRO | Ciclo e horário efetivos |
-| 29 | 25/11 21:00, 26/11 02:02, 26/11 03:03, 26/11 05:00 | 25/11: 21:00 02:02 03:03 05:00 | 25/11 | L-085, L-099 (LEIS.md:119,124) | CADASTRO | Ciclo e horário efetivos |
-| 30 | 27/11 21:00, 28/11 03:00 E, 28/11 05:03 S; 28/11 21:00, 29/11 02:00, 29/11 03:08, 29/11 05:00 | 27/11: 21:00 03:00 05:03, furo de pausa; 28/11: 21:00 02:00 03:08 05:00 | 27/11 e 28/11 | L-085, L-033, L-099 (LEIS.md:119,83,124) | CADASTRO | Ciclo e horário efetivos |
-| 31 | 01/12 21:00, 02/12 02:00, 02/12 03:00, 02/12 05:00; 02/12 21:00, 03/12 02:00, 03/12 03:00, 03/12 05:00 | 01/12: 21:00 02:00 03:00 05:00; 02/12: 21:00 02:00 03:00 05:00 | 01/12 e 02/12 | L-085, L-099 (LEIS.md:119,124) | CADASTRO | Ciclo e horário efetivos |
-| 32 | 05/12 21:14, 06/12 02:00, 06/12 03:00, 06/12 05:00; 06/12 21:00, 07/12 02:04, 07/12 05:01 | 05/12: 21:14 02:00 03:00 05:00; 06/12: 21:00 02:04 05:01, furo de pausa | 05/12 e 06/12 | L-085, L-033, L-099 (LEIS.md:119,83,124) | CADASTRO | Ciclo e horário efetivos |
-| 33 | 09/12 21:00, 10/12 02:01, 10/12 03:00, 10/12 05:00, 10/12 06:11 E | 09/12: 21:00 02:01 03:00 05:00; 06:11 sem par confirmado | 09/12 para a fechada; 09/12 ou 10/12 para 06:11 | L-085, L-099 (LEIS.md:119,124) | BATIDA | Saída correspondente ou validade da entrada 06:11 |
-| 34 | 12/12 19:13, 13/12 01:00, 13/12 02:00, 13/12 07:00, 13/12 11:00 E | 12/12: 19:13 01:00 02:00 07:00; 11:00 sem par confirmado | 12/12 para a fechada; 12/12 ou 13/12 para 11:00 | L-085, L-099 (LEIS.md:119,124) | BATIDA | Saída correspondente ou validade de 11:00 |
-| 35 | 23/11 18:49, 24/11 06:55, 24/11 18:50 E retroativa | 23/11: 18:49 06:55; 24/11: 18:50, aberta | 23/11 para a fechada; 24/11 para a aberta | L-085, L-099 (LEIS.md:119,124) | BATIDA | Saída do dia 24 e confirmação da entrada retroativa |
-| 36 | 24/11 18:50 E retroativa, 25/11 18:52 E, 26/11 07:01 S | 25/11: 18:52 07:01; 24/11: 18:50 sem fechamento | 25/11 para o par; 24/11 permanece aberto | L-085, L-099 (LEIS.md:119,124); CORTES.md:1506 | BATIDA | Saída da entrada retroativa ou sua validade |
-| 37 | 27/11 18:48, 28/11 07:01 | 27/11: 18:48 07:01 | 27/11 | L-085, L-020, L-099 (LEIS.md:119,71,124) | CADASTRO | Paridade do 12x36 |
-| 38 | 29/11 18:56, 30/11 06:55 | 29/11: 18:56 06:55 | 29/11 | L-085, L-099 (LEIS.md:119,124) | CADASTRO | Paridade do 12x36 |
-| 39 | 01/12 18:53, 02/12 06:58 | 01/12: 18:53 06:58 | 01/12 | L-085, L-099 (LEIS.md:119,124) | CADASTRO | Paridade do 12x36 |
-| 40 | 03/12 19:00, 04/12 07:00 | 03/12: 19:00 07:00 | 03/12 | L-085, L-099 (LEIS.md:119,124) | CADASTRO | Paridade do 12x36 |
-| 41 | 05/12 18:53, 06/12 07:00 | 05/12: 18:53 07:00 | 05/12 | L-085, L-099 (LEIS.md:119,124) | CADASTRO | Paridade do 12x36 |
-| 42 | 07/12 18:53, 08/12 07:02 | 07/12: 18:53 07:02 | 07/12 | L-085, L-099 (LEIS.md:119,124) | CADASTRO | Paridade do 12x36 |
-| 43 | 09/12 18:55, 10/12 07:02 | 09/12: 18:55 07:02 | 09/12 | L-085, L-099 (LEIS.md:119,124) | CADASTRO | Paridade do 12x36 |
-| 44 | 13/12 18:55, 14/12 07:02 | 13/12: 18:55 07:02 | 13/12 | L-085, L-099 (LEIS.md:119,124) | CADASTRO | Paridade do 12x36 |
-| 45 | 15/12 18:56, 16/12 06:59 | 15/12: 18:56 06:59 | 15/12 | L-085, L-099 (LEIS.md:119,124) | CADASTRO | Paridade do 12x36 |
-| 46 | 17/12 18:57, 18/12 06:57 | 17/12: 18:57 06:57 | 17/12 | L-085, L-099 (LEIS.md:119,124) | CADASTRO | Paridade do 12x36 |
-| 47 | 19/12 18:51, 20/12 06:59 | 19/12: 18:51 06:59 | 19/12 | L-085, L-099 (LEIS.md:119,124) | CADASTRO | Paridade do 12x36 |
-| 48 | 08/12 18:04, 08/12 23:54, 09/12 01:05, 09/12 05:58 | 08/12: 18:04 23:54 01:05 05:58 | 08/12 | L-084, L-085 (LEIS.md:118,119) | CADASTRO | Horário declarado das duas pontas |
-| 49 | 20/12 20:29, 20/12 21:29, 20/12 22:30, 21/12 02:01 | 20/12: 20:29 21:29 22:30 02:01 | 20/12 | L-085, L-020, L-099 (LEIS.md:119,71,124) | CADASTRO | Confirmar plantão excepcional na folga ou alteração da escala de 21/12 |
-| 50 | 17/12 18:57, 18/12 03:01, 18/12 04:01, 18/12 07:00 | 17/12: 18:57 03:01 04:01 07:00 | 17/12 | L-085, L-099 (LEIS.md:119,124) | CADASTRO | Fase do 12x36 |
-| 51 | 19/12 18:57, 20/12 02:15, 20/12 07:13 | 19/12: 18:57 02:15 07:13, furo de pausa | 19/12 | L-085, L-033, L-099 (LEIS.md:119,83,124) | CADASTRO | Fase do 12x36 |
-| 52 | 13/11 01:59 S retratada, 13/11 02:55 E retratada, 13/11 07:00 S apurável | 12/11 ou 13/11: 07:00 S | 12/11 ou 13/11 | L-025, L-085, L-099 (LEIS.md:76,119,124) | BATIDA | Entrada inicial apurável |
-| 53 | 18/12 10:35, 18/12 10:41; 18/12 18:56, 19/12 00:00, 19/12 01:00, 19/12 06:55 | 18/12: par 10:35 10:41; sequência noturna 18:56 00:00 01:00 06:55 | 18/12 | L-084, L-085 (LEIS.md:118,119) | CADASTRO | Horário real do plantão e natureza do par curto |
-| 54 | 18/12 10:40 E, 18/12 18:55 S, 18/12 23:05 E, 19/12 00:05 E, 19/12 06:54 S | 18/12: 10:40 18:55; sequência 23:05 00:05 06:54 com atribuição pendente | 18/12 ou 19/12 para a sequência noturna | L-087, L-085, L-099 (LEIS.md:121,119,124) | BATIDA | Determinar entrada e pausa efetivas |
-| 55 | 20/12 18:54, 20/12 23:21, 21/12 00:22, 21/12 06:55 | 20/12: 18:54 23:21 00:22 06:55 | 20/12 | L-085 (LEIS.md:119) | DECIDIDO | — |
-| 56 | 17/12 17:50, 18/12 02:00, 18/12 02:35, 18/12 02:59 S, 18/12 05:59 S, 18/12 17:57 E | 17/12: 17:50 02:00 02:35 02:59/05:59; 18/12: 17:57, aberta | 17/12 para o plantão iniciado; 18/12 para a entrada seguinte | L-085, L-087, L-099 (LEIS.md:119,121,124) | BATIDA | Identificar saída final, marca excedente e saída da jornada de 18/12 |
-| 57 | 17/12 19:02, 18/12 06:59 | 17/12: 19:02 06:59 | 17/12 | L-085, L-112, L-099 (LEIS.md:119,162,124) | CADASTRO | Admissão/vigência anterior ao início batido |
-| 58 | 18/12 10:40 E, 18/12 19:16 S, 19/12 00:55 E, 19/12 01:58 S, 19/12 07:08 S | 18/12: 10:40 19:16; 18/12 ou 19/12: 00:55 01:58 07:08 | 18/12 ou 19/12 para o trecho da madrugada | L-085, L-087, L-099 (LEIS.md:119,121,124); CORTES.md:810 | BATIDA | Saída/retorno efetivos; confirmar trabalho anterior à admissão |
-| 59 | 20/12 19:15 E, 21/12 00:18 E, 21/12 01:18 S, 21/12 06:53 S | 20/12: 19:15 00:18 01:18 06:53, papéis pendentes | 20/12 ou 21/12 para o trecho contestado | L-087, L-085, L-099 (LEIS.md:121,119,124) | BATIDA | Confirmar marcas invertidas; célula de início sem marcos por folga |
-| 60 | 31/10 02:00 S, 31/10 03:00 E, 31/10 07:02 S, todas retroativas | 30/10 ou 31/10: 02:00 03:00 07:02 | 30/10 ou 31/10 | L-085, L-099 (LEIS.md:119,124) | BATIDA | Entrada inicial |
-| 61 | 02/11 02:01 S, 02/11 03:00 E, 02/11 07:01 S, todas retroativas | 01/11 ou 02/11: 02:01 03:00 07:01 | 01/11 ou 02/11 | L-085, L-099 (LEIS.md:119,124) | BATIDA | Entrada inicial |
-| 62 | 06/10 18:50, 07/10 10:03 | 06/10: 18:50 10:03 | 06/10 | L-084, L-085, L-097 (LEIS.md:118,119,117) | DECIDIDO | — |
-| 63 | 31/10 21:34, 01/11 06:34; 01/11 17:30, 02/11 06:30 | 31/10: 21:34 06:34; 01/11: 17:30 06:30 se separada; alternativa de reunião em 31/10 | 31/10 ou 01/11 para o segundo par | L-085, L-132 (LEIS.md:119,155); CORTES.md:810,813 | LEI NAO RESPONDE | Alcance do corte de 11 h diante de dois plantões completos e do teto de 26 h |
-| 64 | 04/12 21:34, 05/12 06:34; 05/12 21:31, 06/12 06:31 | 04/12: 21:34 06:34; 05/12: 21:31 06:31 | 04/12 e 05/12 | L-085 (LEIS.md:119); CORTES.md:807 | DECIDIDO | — |
-| 65 | 06/12 17:34, 07/12 06:34; 07/12 21:32, 08/12 06:32 | 06/12: 17:34 06:34; 07/12: 21:32 06:32 | 06/12 e 07/12 | L-085 (LEIS.md:119); CORTES.md:807,810 | DECIDIDO | — |
-| 66 | 12/12 21:33, 13/12 06:33; 13/12 17:30, 14/12 06:32; 14/12 21:33, 15/12 06:33 | 13/12: 17:30 06:32 se separada; alternativa de reunião em 12/12; 14/12: 21:33 06:33 | 13/12 ou 12/12 para o primeiro trecho, sendo 12/12 fora das datas propostas; 14/12 para o seguinte | L-085 (LEIS.md:119); CORTES.md:810,813 | LEI NAO RESPONDE | Alcance do corte de 11 h diante de dois plantões completos e do teto de 26 h |
-| 67 | 29/10 18:56 E, 30/10 00:33 E, 30/10 01:31 S, 30/10 07:06 E | 29/10: 18:56; 00:33 01:31 07:06 com papéis pendentes | 29/10 ou 30/10 para as marcas da madrugada | L-032, L-087, L-115 (LEIS.md:82,121,158) | BATIDA | Identificar a pausa e a saída com tipos invertidos e marcas afastadas |
-| 68 | 12/12 21:26, 13/12 08:02; 13/12 18:26, 14/12 06:26 | 12/12: 21:26 08:02; 13/12: 18:26 06:26 se separada; alternativa de reunião em 12/12 | 12/12 ou 13/12 para o segundo par | L-085 (LEIS.md:119); CORTES.md:810,813 | LEI NAO RESPONDE | Alcance do corte de 11 h diante de dois plantões completos e do teto de 26 h |
-| 69 | 05/12 18:45 E, 08/12 06:56 E | 07/12 ou 08/12: 06:56 com papel pendente | 07/12 ou 08/12 | L-087, L-085, L-099 (LEIS.md:121,119,124) | BATIDA | Entrada e saída efetivas do plantão de 07/12 |
-| 70 | 17/10 18:53, 18/10 03:36, 18/10 04:35, 18/10 06:55; 18/10 18:53, 19/10 03:37, 19/10 04:37, 19/10 06:55 | 17/10: 18:53 03:36 04:35 06:55; 18/10: 18:53 03:37 04:37 06:55 | 17/10 e 18/10 | L-085 (LEIS.md:119); CORTES.md:807 | DECIDIDO | — |
-| 71 | 29/09 18:58, 30/09 02:02, 30/09 02:59, 30/09 07:06 | 29/09: 18:58 02:02 02:59 07:06 | 29/09 | L-085, L-020, L-099 (LEIS.md:119,71,124) | CADASTRO | Paridade do vínculo iniciado em 28/09 |
-| 72 | 01/10 18:58, 02/10 01:09, 02/10 02:02, 02/10 07:05 | 01/10: 18:58 01:09 02:02 07:05 | 01/10 | L-085, L-099 (LEIS.md:119,124) | CADASTRO | Paridade do vínculo |
-| 73 | 03/10 18:56, 04/10 01:14, 04/10 02:03, 04/10 07:11 | 03/10: 18:56 01:14 02:03 07:11 | 03/10 | L-085, L-099 (LEIS.md:119,124) | CADASTRO | Paridade do vínculo |
-| 74 | 05/10 19:05, 06/10 01:01, 06/10 01:50, 06/10 07:04 | 05/10: 19:05 01:01 01:50 07:04 | 05/10 | L-085, L-099 (LEIS.md:119,124) | CADASTRO | Paridade do vínculo |
-| 75 | 07/10 18:58, 08/10 02:01, 08/10 03:00, 08/10 07:02 | 07/10: 18:58 02:01 03:00 07:02 | 07/10 | L-085, L-099 (LEIS.md:119,124) | CADASTRO | Paridade do vínculo |
-| 76 | 09/10 18:58, 10/10 01:56, 10/10 02:55, 10/10 07:01 | 09/10: 18:58 01:56 02:55 07:01 | 09/10 | L-085, L-099 (LEIS.md:119,124) | CADASTRO | Paridade do vínculo |
-| 77 | 11/10 18:57, 12/10 02:09, 12/10 03:05, 12/10 07:05 | 11/10: 18:57 02:09 03:05 07:05 | 11/10 | L-085, L-099 (LEIS.md:119,124) | CADASTRO | Paridade do vínculo |
-| 78 | 13/10 18:47, 14/10 02:06, 14/10 03:04, 14/10 06:58 | 13/10: 18:47 02:06 03:04 06:58 | 13/10 | L-085, L-099 (LEIS.md:119,124) | CADASTRO | Paridade do vínculo |
-| 79 | 03/10 19:26, 04/10 07:30; 04/10 19:24, 05/10 07:32 | 03/10: 19:26 07:30; 04/10: 19:24 07:32 | 03/10 e 04/10 | L-085 (LEIS.md:119); CORTES.md:807 | DECIDIDO | — |
-| 80 | 26/09 06:02 S retroativa | 25/09 ou 26/09: 06:02 | 25/09 ou 26/09 | L-085, L-099 (LEIS.md:119,124) | BATIDA | Entrada inicial |
-| 81 | 24/09 02:32 E, 24/09 03:24 S, 24/09 05:00 S | 23/09 ou 24/09: 02:32 03:24 05:00 | 23/09 ou 24/09 | L-085, L-087, L-099 (LEIS.md:119,121,124) | BATIDA | Entrada inicial e papel das três marcas |
-| 82 | 24/10 03:00 S, 24/10 04:00 S, 24/10 05:12 E; 25/10 02:32 E, 25/10 03:31 S, 25/10 04:57 S | 23/10: início 21:12, cauda pendente; 24/10 ou 25/10: 02:32 03:31 04:57 | 24/10 ou 25/10 | L-085, L-087, L-099 (LEIS.md:119,121,124) | BATIDA | Entrada inicial e marcas invertidas das duas sequências |
-| 83 | 25/10 02:32 E, 25/10 03:31 S, 25/10 04:57 S, 26/10 02:27 E | 25/10 ou 26/10: 02:27 isolada; sequência de 25/10 com abertura pendente | 25/10 ou 26/10 | L-085, L-087, L-099 (LEIS.md:119,121,124) | BATIDA | Aberturas, saída e papéis das marcas |
-| 84 | 26/10 02:27 E, 27/10 02:39 E, 27/10 03:40 S, 27/10 05:01 S; 27/10 21:08, 28/10 02:40, 28/10 03:43, 28/10 05:00 | 26/10 ou 27/10: 02:39 03:40 05:01; 27/10: 21:08 02:40 03:43 05:00 | 26/10 ou 27/10 para a madrugada; 27/10 para a noite | L-085, L-087, L-099 (LEIS.md:119,121,124) | BATIDA | Entrada inicial da primeira sequência e destino de 02:27 |
-| 85 | 31/10 20:58 E, 31/10 21:00 E, 01/11 02:59 S, 01/11 04:01 S, 01/11 05:08 E; 02/11 02:47 E, 02/11 03:47 S, 02/11 05:09 S | 31/10: abertura duplicada e cauda de papéis pendentes; 01/11 ou 02/11: 02:47 03:47 05:09; 02/11: nova entrada às 21:15 | 01/11 ou 02/11 para a madrugada de 02/11 | L-085, L-087, L-099 (LEIS.md:119,121,124) | BATIDA | Entrada inicial de 01/11 e identificação das duplicadas/invertidas |
-| 86 | 14/11 18:31, 15/11 04:30, 15/11 05:30, 15/11 06:33 | 14/11: 18:31 04:30 05:30 06:33 | 14/11 | L-085, L-084 (LEIS.md:119,118); CORTES.md:813 | DECIDIDO | — |
-
-### Contagem por balde
-
-| Balde | Casos |
-|---|---:|
-| DECIDIDO | 14 |
-| BATIDA | 29 |
-| CADASTRO | 40 |
-| LEI NAO RESPONDE | 3 |
-| **Total** | **86** |
-
-Contagem da tabela, incluindo as ocorrências repetidas em competências diferentes.
-
-### Perguntas de lei distintas
-
-1. Quando dois plantões noturnos completos estão separados por descanso inferior a 11 horas, e sua reunião ultrapassaria 26 horas desde o primeiro início, prevalece o corte de separação pelo descanso ou o teto de duração? A L-085 depende da identificação da jornada. O corte de 26 horas está escrito, mas seu alcance nessa reunião de dois plantões permanece [nao verificado]. **Casos 63, 66 e 68 — 2 pessoas.** LEIS.md:119; CORTES.md:810,813.
-
-**Nota de execução.** Uma janela de 165 linhas em LEIS.md ultrapassou o limite de leitura solicitado. A resposta utili
-
-[truncado em 20000 de 20093 caracteres]
-
-_7000 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7004 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
