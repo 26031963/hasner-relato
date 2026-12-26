@@ -1,7 +1,173 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 02:10** · publicado em **26/12/2026 02:09** (UTC-3)
+> Ultima resposta processada: **26/12/2026 02:15** · publicado em **26/12/2026 02:15** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 02:15 · sessao a072b7ab6b9f · HAIKU-OPERADOR-PERGUNTA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED-CERTO, mutantes e encaminhar ao verificador | onde: app/core/tests/test_ia_catalogo.py:63
+
+## Entrega por arquivo
+
+| Arquivo | Alteração |
+|---|---|
+| `app/core/ia_catalogo.py:198` | Catálogo extensível com o assunto ausência. Validação, autorização, resolução de pessoas e períodos, leitura em lote, projeção e auditoria. |
+| `app/core/ia_acoes.py:53` | Declaração de `ausencia → ver_ausencias`, preservando o MAPA e suas uniões. |
+| `app/core/busca.py:119` | Parâmetro `visiveis` para busca restrita por nome ou CPF. Os chamadores anteriores conservam o comportamento padrão. |
+| `app/core/tests/test_ia_catalogo.py:63` | 19 testes de contrato e comportamento. |
+
+O arquivo inicial de testes foi escrito antes da implementação e ampliado durante a revisão. Os quatro arquivos passaram pela análise sintática com `ast.parse`. A execução do RED, dos mutantes e da suíte permanece [nao verificado]. [nao verificado]
+
+## Decisões de construção
+
+- A janela seleciona as raízes mediante `ausencias_do_dp`. Outra expressão do mesmo leitor fornece o histórico das raízes selecionadas, compondo uma única consulta SQL para todas as pessoas. A quantidade efetivamente executada será conferida pelo teste. `app/core/ia_catalogo.py:108-131`.
+- A raiz rejeitada com filha viva conserva sua identidade para agrupamento. A primeira linha viva fornece os dados do lançamento, excluindo os dados da raiz rejeitada. `app/core/ia_catalogo.py:132-156`.
+- Como a extração de `linha_do_tempo` exigiria alteração fora dos arquivos autorizados, a projeção utiliza `cartao_do_dia`, `veredito_do_lancamento` e a regra de duração indicada no aval. `app/core/ia_catalogo.py:91-105,144-158`.
+- Para afastamento sem data final, a duração utiliza os dias registrados, conforme a linha do tempo. `app/core/ia_catalogo.py:155-158`.
+- A continuação preserva as pessoas resolvidas, as escolhas e o período já convertido em datas, inclusive quando a resposta chega em outro mês. `app/core/ia_catalogo.py:322-350`.
+- Empresa, praça e posto aceitam ID ou nome cadastral exato, independentemente de maiúsculas. Essa foi a forma escolhida para o contrato do recorte. `app/core/ia_catalogo.py:19-23,307-315`.
+- A recusa por falta de ação registra os filtros conhecidos sem consultar o cadastro. Valores que dependeriam dessa consulta ficam sem confirmação na auditoria. `app/core/ia_catalogo.py:294-300`.
+
+## Testes e RED esperado [nao verificado]
+
+Todos os resultados abaixo são expectativas para certificação pelo Code [nao verificado].
+
+| Teste | O que acusa sem a regra | [nao verificado]
+|---|---|
+| `catalogo_todo_assunto_tem_leitor_e_acao` | Declaração incompleta ou ação órfã. `test_ia_catalogo.py:63` |
+| `origem_atestados_historico` | Contagem de filhas como lançamentos, perda de dias ou mistura de declarações e atestados. `:76` |
+| `origem_relatorio_duas_pessoas` | Inclusão de terceira pessoa ou de dias fora do período. `:97` |
+| `nome_repetido_preserva_pedido` | Escolha automática, perda de pessoa resolvida ou alteração do período na continuação. `:113` |
+| `homonimo_fora_do_recorte` | Exposição de homônimo invisível, inclusive como semelhante. `:133` |
+| `recorte_sem_pessoa` | Inclusão de pessoas fora do posto, praça ou empresa solicitados. `:147` |
+| `sem_acao_assunto` | Consulta de ausência por usuário autorizado somente a cadastro. `:157` |
+| `assuntos_combinados_acao_parcial` | Permissão concedida pela união OU das ações. `:170` |
+| `tipo_medico_novo_no_cadastro` | Tipo médico cadastrado ignorado por lista fixa. `:183` |
+| `raiz_fora_filha_dentro` | Perda da raiz anterior ao período ou divergência entre lançamento antigo e novo. `:192` |
+| `mesmas_raizes_do_leitor` | Divergência da mesa do DP, inclusive na presença de rejeições e esperas. `:207` |
+| `saude_projecao_antes_da_saida` | Exposição de descrição, documento, CPF, telefone ou avaliação de coluna não solicitada. `:226` |
+| `auditoria_falha` | Resposta entregue sem auditoria estrita. `:245` |
+| `auditoria_pedido_sem_resultado` | Auditoria sem autoria, referência ou pedido saneado. `:253` |
+| `colunas_vazias_e_pedido_desconhecido` | Aceitação de campo, filtro, assunto, saída ou coluna desconhecida. `:263` |
+| `periodos` | Datas erradas em faixas, viradas de mês e ano ou dias inexistentes. `:275` |
+| `matricula_e_ref_so_na_busca_anterior` | Matrícula ou `colNNN` aceitos pelo catálogo, ou regressão na busca anterior. `:295` |
+| `zero_explicito` | Ausência de frase explicativa quando não há lançamentos. `:302` |
+| `consultas_constantes_uma_e_nove_pessoas` | Consultas que crescem com o número de pessoas. `:308` |
+
+## Contrato
+
+Entrada pública `consultar(user, pedido, hoje=hoje, escolhas=None)`. `app/core/ia_catalogo.py:288`.
+
+Exemplo de pedido:
+
+```json
+{
+  "assunto": ["ausencia"],
+  "pessoas": ["Maria Silva", "João Reis"],
+  "recorte": {"tipo": "medico"},
+  "periodo": {"inicio_dia": 13, "fim_dia": 22},
+  "saida": ["resposta", "pdf"]
+}
+```
+
+Exemplo ilustrativo de resposta, considerando dois lançamentos fictícios e hoje em 26/12/2026. Estrutura definida em `app/core/ia_catalogo.py:133-195,356-367`.
+
+```json
+{
+  "ok": true,
+  "status": "respondido",
+  "frase": "Maria Silva, João Reis têm 2 lançamentos médicos, 4 dias, no período de 13/12/2026 a 22/12/2026.",
+  "pessoas": [
+    {"ref": 101, "nome": "Maria Silva", "posto": "Jardim"},
+    {"ref": 102, "nome": "João Reis", "posto": "Lago"}
+  ],
+  "periodo": {
+    "inicio": "2026-12-13",
+    "fim": "2026-12-22"
+  },
+  "saida": ["resposta", "pdf"],
+  "resultados": {
+    "ausencia": {
+      "frase": "Maria Silva, João Reis têm 2 lançamentos médicos, 4 dias, no período de 13/12/2026 a 22/12/2026.",
+      "totais": {
+        "lancamentos": 2,
+        "dias": 4,
+        "desde": "2026-12-13",
+        "aguardando_documento": 1,
+        "aguardando_decisao": 0,
+        "por_tipo": [
+          {"tipo": "Atestado médico", "lancamentos": 1, "dias": 3},
+          {"tipo": "Declaração de comparecimento", "lancamentos": 1, "dias": 1}
+        ]
+      },
+      "colunas": [
+        "pessoa", "tipo", "data", "data_fim", "dias",
+        "dias_no_periodo", "situacao", "documento"
+      ],
+      "linhas": [
+        {
+          "pessoa": {"nome": "João Reis", "posto": "Lago"},
+          "tipo": "Declaração de comparecimento",
+          "data": "2026-12-18",
+          "data_fim": null,
+          "dias": 1,
+          "dias_no_periodo": 1,
+          "situacao": "Aguardando documento",
+          "documento": "Não"
+        },
+        {
+          "pessoa": {"nome": "Maria Silva", "posto": "Jardim"},
+          "tipo": "Atestado médico",
+          "data": "2026-12-13",
+          "data_fim": "2026-12-15",
+          "dias": 3,
+          "dias_no_periodo": 3,
+          "situacao": "Aprovada",
+          "documento": "Sim"
+        }
+      ],
+      "exclui": ["Férias", "Rejeitadas"]
+    }
+  }
+}
+```
+
+Na ambiguidade, a resposta contém `status="escolher_pessoa"`, `indice`, `candidatos` e `pendencia`. Após a escolha humana, o chamador reapresenta `pendencia.pedido` com `pendencia.escolhas` acrescida da referência escolhida no índice correspondente. A visibilidade é conferida novamente. `app/core/ia_catalogo.py:316-350`.
+
+## Mutantes para certificação
+
+Trechos atuais e substituições propostas. A morte dos mutantes permanece [nao verificado].
+
+| Nº | Sítio | Antes → depois |
+|---|---|---|
+| 1 | `ia_catalogo.py:198` | `'leitor': _ler_ausencias` → `'leitor': None` |
+| 2 | `ia_catalogo.py:198` | Declaração de `filtros` → `'filtros': {}` |
+| 3 | `ia_catalogo.py:198` | Declaração de `colunas` → `'colunas': ()` |
+| 4 | `ia_acoes.py:53` | `'ausencia': 'ver_ausencias'` → `'fantasma': 'ver_ausencias'` |
+| 5 | `ia_catalogo.py:294` | Julgamento individual → `faltam = [] if tem_acao(user, *(ACOES_CATALOGO[a] for a in assuntos)) else list(ACOES_CATALOGO.values())` |
+| 6 | `ia_catalogo.py:294` | Compreensão de ações faltantes → `faltam = []` |
+| 7 | `ia_catalogo.py:305` | `get_colaboradores_visiveis(user)` → `get_colaboradores_visiveis(user).model.objects.all()` |
+| 8 | `ia_catalogo.py:340` | `parecidos(termos[ausentes[0]], visiveis=visiveis)` → `parecidos(termos[ausentes[0]])` |
+| 9 | `ia_catalogo.py:308` | `if chave in recorte:` → `if False:` |
+| 10 | `ia_catalogo.py:350` | `'escolhas': {k: p.pk for k, p in resolvidas.items()}` → `'escolhas': {}` |
+| 11 | `ia_catalogo.py:80` | `inicio <= hoje` → `fim <= hoje` |
+| 12 | `ia_catalogo.py:111` | `set(CAT.TIPOS_MEDICOS)` → `{'atestado', 'atestado_inss', 'declaracao'}` |
+| 13 | `ia_catalogo.py:121` | `Coalesce('documento_referencia_id', 'pk', ...)` → `Coalesce('pk', 'documento_referencia_id', ...)` |
+| 14 | `ia_catalogo.py:123` | `ausencias_do_dp(date.min, date.max)` → `Ausencia.objects.all()` |
+| 15 | `ia_catalogo.py:105` | `return {c: valores[c]() for c in colunas}` → `return {c: valores[c]() for c in valores}` |
+| 16 | `ia_catalogo.py:268` | `ator=user, estrito=True` → `ator=None, estrito=False` |
+| 17 | `ia_catalogo.py:251` | Retirar `or not colunas` e a verificação de interseção; em `:360`, selecionar `colunas or item['colunas']` |
+| 18 | `ia_catalogo.py:278` | `qs_colaborador(termo.strip(), visiveis=visiveis)` → `qs_colaborador(termo.strip())` |
+| 19 | `ia_catalogo.py:194` | `'frase': frase` → `'frase': frase if n else ''` |
+| 20 | `ia_catalogo.py:130` | `for a in historico:` → `for a in (a for p in pessoas for a in historico.filter(colaborador_id=p.pk)):` |
+
+## Fora desta parte
+
+- Férias, escala e cadastro ficam para as partes seguintes do aval. `app/core/ia_catalogo.py:198`.
+- Interpretação da pergunta, armazenamento da continuação, diário, PDF, CSV e reautorização no download pertencem à integração posterior. O contrato já recebe a intenção de saída. `app/core/ia_catalogo.py:24,288`.
+- Certificação do RED, mutantes, suíte inteira, medição de consultas e prova em produção [nao verificado]. [nao verificado]
+
+**LEI-AKITA:** origem=`core/ia_catalogo.py:198`; testemunha=`ponto/turnos.py:3473`; RED=`core/tests/test_ia_catalogo.py:63`; quem-mais-le=`core/busca.py:163`, `api/views_mensageria.py:1029`, `core/views_ia.py:244`; juizes novos=0; padrao=Policy Enforcement Point / Clock Injection / Single Source of Truth (`docs/GLOSSARIO.md:11,19,32`).
 
 ## 26/12 02:10 · sessao 784aef53abf0 · CENTRAL-DE-ACAO-GAVETA · construtor · origem=Code
 
@@ -2191,8 +2357,4 @@ Censo textual das chamadas diretas em código de produto e comandos de administr
 
 [truncado em 20000 de 51852 caracteres]
 
-## 26/12 01:04 · sessao 956748604ef2 · PILHA-DA-BATIDA-RECALCULO-INLINE · leitura · origem=Code
-
-[resposta retida: senha_atribuida -- nao se publica credencial nem caminho de segredo]
-
-_7018 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7019 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
