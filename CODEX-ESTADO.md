@@ -1,7 +1,197 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 01:26** · publicado em **26/12/2026 01:30** (UTC-3)
+> Ultima resposta processada: **26/12/2026 01:36** · publicado em **26/12/2026 01:37** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 01:36 · sessao a37d05295f03 · CENTRAL-DE-ACAO-GAVETA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir RED, mutantes e suite | onde: app/chamados/views_resolver.py:157
+
+Construção da parte (e) entregue na cópia, sobre a BASE `8714a7f8825810a4a1eafbe2289054e26c28524f`.
+
+**[r.md — relato completo](/tmp/tmp.8XVkcXZaRv/r.md)**
+
+### O que mudou
+
+| Arquivo | Entrega |
+|---|---|
+| `resolver_caso.py:214` | Acertos D-0, resposta livre, aviso, anuência e proposta. |
+| `views_resolver.py:157` | Endereço do espelho pela competência ou semana. |
+| `colaboradores/views.py:2240` | Parâmetro `na_gaveta`. |
+| `_resolver_pessoa.html:47` | Mapa, espelho, dia marcado e Resolver dia. |
+| `_calendario_grade.html:110` | Chip da ausência e abertura de chamados dentro da gaveta. |
+| `_js_resolver.html:70` | Envio pelas portas existentes e releitura do mesmo caso. |
+| `geo-colab-map.js:112` | Desenho do GPS com posto, raio, batida, seta e distância. |
+| `test_resolver_decide.py:696` | Selos das decisões, espelho, mapa e gestos. |
+| `test_calendario_na_gaveta.py:45` | Selos da ficha legada e navegação do espelho. |
+
+### Mutantes para o Code
+
+| Nº | Trecho da cura → mutante | Local |
+|---|---|---|
+| 1 | `if not porta` → excluir Batida, Escala e Ausência da resposta livre | `resolver_caso.py:252` |
+| 2 | `return False` → `return True` na ausência inexistente ou decidida | `resolver_caso.py:139` |
+| 3 | Disponibilidade pela porta → disponibilidade pelos atos permitidos | `resolver_caso.py:211` |
+| 4 | Aviso único da pergunta pendente → concatenar o aviso antigo | `resolver_caso.py:80` |
+| 5 | `anuencia :=` → `motivo :=` | `resolver_caso.py:244` |
+| 6 | `ancora_br` → `ancora` | `_resolver_pessoa.html:82` |
+| 7 | `modulo_origem != 'ausencia_colab'` → `motivo != 'Ausência'` | `_resolver_pessoa.html:47` |
+| 8 | `ato.mesmo_caso` → `ato.rotulo == 'Cobrar'` | `_resolver_pessoa.html:132` |
+| 9 | `janela_atual(dia, colab.empresa)` → mês civil | `views_resolver.py:162` |
+| 10 | Guarda `ACAO_ABRIR_CALENDARIO` → `True` | `views_resolver.py:158` |
+| 11 | HE `modo='semana'` → `modo='competencia'` | `views_resolver.py:160` |
+| 12 | `hx-vals="{{ espelho_vals }}"` → apagar atributo | `_resolver_pessoa.html:141` |
+| 13 | Leitura de `na_gaveta` → `False` | `colaboradores/views.py:2240` |
+| 14 | `chave in casos_gaveta` → `chave` | `_calendario_grade.html:121` |
+| 15 | Contorno do dia → remover regra CSS | `_resolver_pessoa.html:143` |
+| 16 | `painel?.popoverOrigem \|\| form` → `form` | `_js_resolver.html:72` |
+| 17 | `formaction \|\| form.action` → `form.action` | `_js_resolver.html:46` |
+| 18 | Interceptação de `form.submit()` → apagar atribuição | `_js_resolver.html:124` |
+| 19 | `reler(secao, aviso, true)` → `reler(secao, aviso, false)` | `_js_resolver.html:98` |
+| 20 | `google.maps.Polyline` → remover a seta | `geo-colab-map.js:135` |
+
+### Conferências e limites
+
+- Pauta DP ocultada no espelho porque seu painel fica atrás da gaveta. `templates/core/_copiloto.html:19` e `templates/core/_drawer_generico.html:4`.
+- As três portas consultadas devolvem mensagem pelo `HX-Trigger`. `core/respostas.py:176`, `ponto/views.py:3683`, `ponto/views.py:3740`, `chamados/views_cobrar.py:363`.
+- `git diff --check` e análise sintática dos cinco arquivos Python concluídos. As sondas de navegador e o teste do rótulo do ato foram acrescentados durante a revisão da primeira implementação. A cronologia está registrada no [r.md](/tmp/tmp.8XVkcXZaRv/r.md). [nao verificado]
+
+**RED executado, morte dos mutantes, igualdade do HTML renderizado, suíte e smoke real ficam [nao verificado].** A certificação cabe ao Code e ao verificador. [nao verificado]
+
+## 26/12 01:36 · sessao 7cc1f6279964 · V3-BATERIA-DE-CASOS-PELA-REGRA · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 2 | commit d80338b29dbedd8e2bc12d61b40f6c6f50b89dfb | proximo: completar o selo de CxR e apresentar as provas de pouso | onde: app/ponto/tests/test_v3_l084_turno_fechado.py:101
+
+## 1. Gabaritos refeitos pela regra
+
+| Caso | Conta independente | Veredito |
+|---|---|---|
+| S2 pré-assinalada | 420 − 60 = 360 trabalhados. Intra normal 0 + FT 60 = **60**. | Correto. `app/docs/LEIS.md:79`, `app/docs/PROMPTS.md:299` |
+| S2 pausa batida | 420 − 20 = 400 trabalhados. Intra normal 60 − 20 = 40. Somada à FT = **100**. | Correto. `app/docs/LEIS.md:80`, `app/docs/PROMPTS.md:299` |
+| col428 | Previsto 720 − 60 = **660**. Pelas marcas HH:MM, 229 + 360 = **589**. Déficit 71. Sem aprovação, abono **0**. | Correto. `app/docs/CORTES.md:735`, `app/docs/BACKLOG.md:2575`, `app/ponto/turnos.py:588` |
+| col1023 | 8h20min50,412s = **500,8402 min**. Ambas as pontas distam mais de 180 minutos dos marcos. Desconto cadastral zero, crédito conservado. | Correto. `app/docs/LEIS.md:118`, `app/docs/PROMPTS.md:3996`, `app/docs/PROMPTS.md:1356` |
+| L-084 fechada | 15:30 − 10:30 = **300**. Ambas as pontas distam 210 minutos dos marcos. Desconto cadastral zero. | Correto. `app/docs/LEIS.md:118`, `app/docs/PROMPTS.md:1265`, `app/docs/PROMPTS.md:3996` |
+| Controles L-084 | 720 − 60 = **660**. No segundo, 300 + 150 = **450**, antecipada 19:00 − 15:30 = **210**. | Correto. `app/docs/LEIS.md:82`, `app/docs/LEIS.md:118` |
+
+A ressalva do col428 é que o corte citado estabelece a condição de aprovação. Os 589 minutos dependem da convenção HH:MM da grade. Com segundos integrais, seriam aproximadamente 588,0212 minutos. A convenção está documentada em `app/ponto/turnos.py:567` e implementada em `app/ponto/turnos.py:588`.
+
+O contador `abertos=1` do col1023 corresponde à montagem de um único período aberto, cuja contribuição financeira vem do par fechado. `app/ponto/tests/test_v3_col1023_particao_calculador.py:53`, `app/ponto/calculador/periodo.py:661`, `app/docs/PROMPTS.md:1244`
+
+## 2. Achados bloqueantes
+
+### B1. Cadastro x Realidade publicado sem identidade do dia [nao verificado]
+
+**Prova:** o teste L-084 fechado confere os quatro horários da acusação, mas não confere `cxr['dia']`. O teste col1023 tem a mesma omissão. `app/ponto/tests/test_v3_l084_turno_fechado.py:101`, `app/ponto/tests/test_v3_col1023_particao_calculador.py:107`
+
+O problema é concreto. `_ContextoPontualidade` não alimenta `_dia_turno_juiz_calc`, mapa que `aplicar_tolerancia` utiliza para preencher o dia. Pela leitura, a acusação pode sair com `dia=None` e satisfazer todas as asserções atuais, inclusive as do censo. `app/ponto/calculador/regras.py:124`, `app/ponto/motor_calculo_v2.py:2385`, `app/ponto/calculador/periodo.py:839`
+
+O aval determina expressamente que a V3 herde esse campo. O contrato x_1 também exige a identificação pelo dia e pelos horários. `app/docs/PROMPTS.md:1482`
+
+**Classe:** bloqueio por entrega obrigatória incompleta. `CLAUDE.md:166`
+
+**Destino:** nesta bateria, acrescentar a asserção de identidade do dia e medir o eventual vermelho com pino e gêmeo próprios. A medição dessa divergência está [nao verificado].
+
+### B2. Provas de pouso incompletas no material entregue [nao verificado]
+
+O anexo x_3 comprova, conforme o relato fornecido, controle de 25 testes, cinco vermelhos sem pino e seis mutantes mortos. `x_3_provas.txt:2-21` [nao verificado]
+
+A execução da suíte integral e o selo do inventário exigidos pelo contrato estão [nao verificado]. A suíte verde é condição expressa de pouso. `CLAUDE.md:175` [nao verificado]
+
+**Classe:** bloqueio de certificação até apresentação das provas.
+
+**Destino:** apresentar as saídas correspondentes ao hash verificado.
+
+## 3. Achados de fila
+
+### F1. Limite da cobertura do S2
+
+A montagem introduz manualmente três respostas intermediárias:
+
+- Trabalhado normal de 360 ou 400.
+- Intra normal de 0 ou 40.
+- Intra FT de 60.
+
+`app/ponto/tests/test_v3_intra_dia_misto.py:52-60`
+
+São insumos legítimos para o teste de **composição posterior à classificação**, conforme contratado. O total 60 ou 100 ainda precisa ser produzido pelo calculador. Entretanto, essa montagem não certifica a geração dessas parcelas pelo motor. `app/ponto/calculador/alimentacao.py:390-433`
+
+Também não há asserção isolada de que o vão 14–15 foi excluído da pausa intrajornada. O núcleo agrega esse vão e o teste consulta somente a rubrica indenizada ao final. `app/ponto/calculador/nucleo.py:135`, `app/ponto/tests/test_v3_intra_dia_misto.py:71-74`
+
+**Classe:** fila ESTRUTURA.
+
+**Destino:** completar a cobertura da geometria e da origem das parcelas quando houver produtor do dia misto demonstrado. A ocorrência dessa montagem completa em produção está [nao verificado].
+
+### F2. Cobertura adversarial parcial
+
+Os seis mutantes fornecidos têm correspondência com as falhas relatadas:
+
+| Mutante | O que prova |
+|---|---|
+| M3 | Abono indevido nos dois estados sem aprovação. |
+| M4 | Contagem obrigatória do período aberto. |
+| M5 | Conservação do crédito R3. |
+| M7 | Aplicação da L-084. |
+| M8 | Conservação do desconto das pausas nos controles. |
+| M9 | Necessidade das duas pontas distantes. |
+
+`x_3_provas.txt:3-8`
+
+Ficaram sem mutante executado a composição da intra do S2, a publicação do crédito pelo calculador, a isenção da pausa em `realizado_do_dia` e a alteração específica do filtro de aprovação. `app/ponto/calculador/alimentacao.py:390`, `app/ponto/calculador/nucleo.py:122`, `app/ponto/turnos.py:743`, `app/ponto/services/fechamento.py:913`
+
+**Classe:** fila ESTRUTURA.
+
+**Destino:** executar os mutantes das respectivas regras durante suas curas. Os vermelhos atuais já estão demonstrados no anexo x_3.
+
+## 4. Pinos e gêmeos
+
+| Pino | Gêmeo | Resultado atual fornecido |
+|---|---|---|
+| S2 pré-assinalada, 60 | Linha 81 | 0 |
+| S2 pausa batida, 100 | Linha 89 | 0 |
+| Col1023, janela ligada | Linha 118 | Dia ausente |
+| Col1023, janela desligada | Linha 126 | Dia ausente |
+| L-084 realizado, 300/0 | Linha 130 | 240/60 |
+
+`app/ponto/tests/test_v3_intra_dia_misto.py:76-90`, `app/ponto/tests/test_v3_col1023_particao_calculador.py:113-127`, `app/ponto/tests/test_v3_l084_turno_fechado.py:124-132`, `x_3_provas.txt:11-21`
+
+Os cinco donos ESTRUTURA são coerentes com a L-099. A inadequação cadastral do col1023 tem dono CADASTRO, enquanto a perda do crédito pelo calculador tem dono ESTRUTURA. `app/docs/LEIS.md:124`, `app/docs/PROMPTS.md:1356`
+
+Todos compartilham a montagem com seus gêmeos. Um erro comum de montagem também derrubaria o gêmeo. O sucesso integral da asserção legal produz sucesso inesperado e deixa o gêmeo vermelho, conforme o contrato dos pinos. `app/ponto/tests/test_o280_bateria_da_lei.py:50-62`
+
+O anexo SEM_PINO confirma que os cinco vermelhos reportados ocorreram nas divergências pretendidas. `x_3_provas.txt:11-21`
+
+## 5. Portas e competências
+
+- **S2:** utiliza a fronteira real `insumos_do_calculador → rubricas_por_dia`, com a partição FT consumida pelo fechamento a partir da competência 11. `app/ponto/tests/test_v3_intra_dia_misto.py:65-70`, `app/ponto/services/fechamento.py:1525-1534`, `app/folha/export.py:385`
+- **Col428:** atravessa julgamento, grade, fechamento efetivo da competência 10 e releitura diária e mensal. `app/ponto/tests/test_v3_justificativa_sem_aprovacao.py:47-69`
+- **Col1023:** utiliza motor, lavra, releitura e calculador, cobrindo as duas configurações da janela. `app/ponto/tests/test_v3_col1023_particao_calculador.py:48-97`
+- **L-084 fechada:** utiliza o juiz de turno, o motor, a releitura, o calculador e a lavra, na sequência contratada para a V3. `app/ponto/tests/test_v3_l084_turno_fechado.py:47-93`
+
+O lote corrige o problema de competência do S2. O fechamento usa corte 21, e 06/11 pertence à competência 11. `app/ponto/tests/test_v3_pausa_l084.py:35`, `app/ponto/janelas.py:22-34`
+
+## 6. Isolamento e auxiliares
+
+Os quatro arquivos congelam o relógio e utilizam `TestCase`. Os auxiliares criam cadastro, célula e batidas para cada cenário. Seus parâmetros contemplam ciclo, jornada, âncora e configuração da janela. `app/ponto/tests/test_v3_pausa_l084.py:29-68`
+
+Não identifiquei dependência de execução prévia ou ordem entre testes nas montagens examinadas. Há dependência de importação dos auxiliares do lote 2, prevista pelo contrato. `app/ponto/tests/test_v3_intra_dia_misto.py:19`, `app/ponto/tests/test_v3_justificativa_sem_aprovacao.py:18`, `app/ponto/tests/test_v3_col1023_particao_calculador.py:24`, `app/ponto/tests/test_v3_l084_turno_fechado.py:24`
+
+A correspondência dos nomes e identificadores documentais das fixtures com pessoas reais está [nao verificado].
+
+## 7. Escopo do contrato
+
+Os quatro casos estão representados. A lacuna obrigatória identificada é a identidade do dia na publicação de CxR, descrita em B1. `app/docs/BACKLOG.md:1781`, `app/ponto/tests/test_v3_l084_turno_fechado.py:101-106`
+
+HE e intra indenizada do col1023 ficaram expressamente fora do julgamento, no lugar correto, antes da montagem. `app/ponto/tests/test_v3_col1023_particao_calculador.py:7`
+
+## 8. Mensagem do commit [nao verificado]
+
+A mensagem fornecida em x_4 descreve corretamente os gabaritos, os três grupos de divergências pinadas e seus respectivos gêmeos. `x_4_commit.txt:1-9`, `x_3_provas.txt:11-21`
+
+A expressão “com Cadastro x Realidade” precisa da ressalva de B1 para representar uma certificação completa. `app/ponto/tests/test_v3_l084_turno_fechado.py:101-106`
+
+A cópia disponível não contém metadados Git acessíveis. O hash, o pai e a exclusividade do diff aos quatro arquivos de teste estão [nao verificado]. [nao verificado]
+
+**Laudo final:** os números da bateria são defensáveis pela regra. O pouso fica condicionado ao selo da identidade do dia em CxR e à apresentação das provas integrais exigidas. `CLAUDE.md:40-58`, `CLAUDE.md:166-176`, `app/docs/PROMPTS.md:1482`
 
 ## 26/12 01:26 · sessao 70d5de14b09a · CENTRAL-DE-ACAO · leitura · origem=Code
 
@@ -2226,31 +2416,4 @@ Para certificação oficial de pouso, permanece exigida a passagem pelo `bin/sui
 
 A recomendação é fechar a entrada da ampliação do cliente por peso e cumprir o saldo expresso do contrato. `CLAUDE.md:282-283`, `app/docs/BACKLOG.md:2949`
 
-## 26/12 01:00 · sessao f4e9a2430bd3 · - · - · origem=Ronald (tmux)
-
-Conferi os pontos do anexo em `app/ponto/turnos.py:1389`, `1474`, `1480`, `1482` e `1697`. Enviei o candidato de alteração, com `git apply --check` aprovado em leitura. Sua eficácia na frota permanece [nao verificado].
-
-Os controles essenciais são:
-
-- `test_pausa_deslocada.py:46-52` — preserva duas jornadas separadas por 12h ou 5h30.
-- `test_pausa_deslocada.py:54-57` — exige uma saída posterior.
-- `test_pausa_deslocada.py:59-66` — preserva o primeiro trecho fechado do col301.
-- `test_o280_bateria_da_lei.py:3858-3877` — fixa o comportamento errado atual.
-- `test_o280_bateria_da_lei.py:3879-3904` — contém a resposta correta já escrita como `expectedFailure`.
-
-A inversão S-S seguida de E exige carimbar a pausa pela posição sem atribuir falsamente esse julgamento à ata, porque `_pares_marcados` rejeita normalmente o par de tipos iguais (`app/ponto/turnos.py:858-865`).
-
-A preservação universal de duas jornadas genuínas com intervalo inferior a três horas depende de distinguir sua figura de uma jornada contínua. Essa distinção permanece [nao verificado].
-
-## 26/12 00:59 · sessao 7e1a24c1623f · - · - · origem=Ronald (tmux)
-
-**Item 3 permanece no saldo.** O lote 2 prova o desconto zero e os 500 minutos inteiros na lavra do motor. As rubricas do calculador são descartadas na asserção nominal. `app/ponto/tests/test_v3_pausa_l084.py:112-133`
-
-- **Regra:** previsto 440, E10:00:07.385 e S18:20:57.797, trabalho de **500,8402 min**, desconto cadastral zero, pontualidade zero e Cadastro x Realidade. O par fechado contribui mesmo em turno aberto. `app/docs/LEIS.md:118`, `app/docs/PROMPTS.md:3996`, `app/ponto/motor_calculo_v2.py:2920`
-- **Porta:** aproveitar a montagem do lote 2, chamar `insumos_do_calculador`, `rubricas_por_dia` e `periodo.reler`. A partição do censo deve somar `relidos + abertos + sem_carimbo + sem_dia + efetivo_invertido + par_duplicado` e corresponder ao universo de períodos. Vizinho `app/ponto/tests/test_o280_bateria_da_lei.py:5453-5459`.
-- **Defeito identificado por leitura:** sem batida posterior, a saída próxima da pausa mantém o turno aberto. O motor credita os pares fechados, mas o calculador recebe entrada sem saída efetiva, exclui o par da soma e não publica a rubrica do dia. Pino esperado para 500,8402 min no calculador, dono ESTRUTURA/V3-O280, com gêmeo verificando ausência da chave do dia e 500,8402 min lavrados pelo motor na mesma montagem. Execução e gêmeo [nao verificado]. `app/ponto/turnos.py:1172`, `app/ponto/motor_calculo_v2.py:2982`, `app/ponto/calculador/alimentacao.py:96`, `app/ponto/calculador/nucleo.py:118`, `app/ponto/calculador/alimentacao.py:569`
-- **Partição:** `reler` pula o período aberto, registra `abertos=1, relidos=0, dias=0` e conserva seu trabalho previamente creditado. Cobrar a partição e o valor conservado. Mutantes que omitem o contador de abertos, perdem o crédito dos pares fechados ou aplicam a pausa cadastral indevidamente. `app/ponto/calculador/periodo.py:660`, `app/ponto/calculador/periodo.py:865`
-- **Pergunta de lei:** a exceção nominal mantém 60 minutos de intra e limite de HE de 500, ou prevalece o corte geral de intra zero, deixando 60,8402 minutos excedentes contra o previsto de 440? Nesta segunda hipótese, a classificação do excedente como pendência também precisa de resposta, pois o cadastro não descreve o dia. `app/docs/PROMPTS.md:3996`, `app/docs/PROMPTS.md:4175`, `app/docs/PROMPTS.md:4201`, `app/docs/LEIS.md:79`, `app/docs/LEIS.md:117`
-- **Sonda:** col1023, `Batida` de 07/11 até a primeira marca posterior à saída de 06/11, com aprovação e dia da jornada. Essa informação decide se incide o fechamento da pausa sem volta. A fotografia nominal fornecida apresenta intra de 60 minutos, enquanto o ramo de crédito do período aberto transporta somente trabalhadas e fora da janela. O estado do pareador na fotografia está [nao verificado]. `app/ponto/turnos.py:1172`, `app/ponto/motor_calculo_v2.py:2928`
-
-_7012 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7014 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
