@@ -1,7 +1,62 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 16:29** · publicado em **26/12/2026 16:31** (UTC-3)
+> Ultima resposta processada: **26/12/2026 16:35** · publicado em **26/12/2026 16:36** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 16:35 · sessao 4d9b5fa8332b · CHAMADO-INTERNO-NA-GAVETA-DO-COLAB · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 5 | proximo: registrar reconferencia e ABRE A1; B so contrato | onde: CLAUDE.md:239 [nao verificado]
+ITENS: A1 verde | A2 fechada | A3 verde | A4 verde | A5 verde | B verde [nao verificado]
+
+**DIVERGENCIA**
+
+Nenhuma no escopo aberto. A divergencia de A2 permanece estacionada (anexo x_5_como_se_cumpre.txt:3-9).
+
+**OBSERVACAO**
+
+1. A1, isoladamente, preserva todas as chaves de `/api/me/`. A contagem e o badge independem de `janela_colab.py` (`app/chamados/services/pergunta_no_app.py:143-162`, `app/api/views.py:323-384`, `app/api/views_core.py:309-368`).
+2. O corte anterior proibe mudar `chamados_visiveis_colab`. A1 autoriza expressamente sua refatoracao, preservando o universo da lista de trabalho (`app/docs/CORTES.md:1881`, anexo `x_1_aval.txt:5`, `CLAUDE.md:211-215`).
+3. A frase ”o item sem divergencia segue” autoriza a separacao, mas o portao AVAL-CONFERIDO continua exigindo recibo valido desta reconferencia antes do construtor (`CLAUDE.md:239-242`, `bin/disjuntor.py:3395-3397`).
+4. A3 e A4 seguem verdes. Preservam Avisos e os portoes de verificacao (`app/docs/CORTES.md:1882`, `CLAUDE.md:175-178`).
+5. A5 e B seguem verdes. A prioridade foi expressamente alterada e o contrato de B permanece em leitura (anexo `x_1_aval.txt:9-10`, `CLAUDE.md:211-215`).
+
+**NAO VERIFICADO**
+
+- Recibo efetivamente gravado, vagas, diffs das outras copias e producao [nao verificado].
+
+## 26/12 16:32 · sessao 7ec05afb18e8 · CHAMADO-INTERNO-NA-GAVETA-DO-COLAB · verificador · origem=Code
+
+RESUMO: vermelho | divergencias 1 | observacoes 7 | proximo: ABRE fatia 1; devolver A2 ao Ronald | onde: app/chamados/services/pergunta_no_app.py:151
+ITENS: A1 verde | A2 vermelho | A3 verde | A4 verde | A5 verde | B verde [nao verificado]
+
+## DIVERGENCIA
+
+- **A2 — A emenda de `/api/me/` precisa abranger também `chamados_badge`.** O aval diz “emenda so nisso o item (4)”. A regra vigente exige que as demais chaves conservem seus valores (`app/docs/CORTES.md:1875,1881`). Entretanto, `chamados_badge` deriva de `chamados_nao_lidos` e necessariamente muda quando a contagem diminui e não há perguntas pendentes (`app/chamados/services/pergunta_no_app.py:151-156`). O painel administrativo também lê essa projeção (`app/colaboradores/views.py:1169`). Preservar a contagem antiga ali contrariaria o juiz único (`CLAUDE.md:14-16`). A emenda precisa autorizar expressamente esse efeito.
+
+## OBSERVACAO
+
+1. **A1 pode começar imediatamente.** O corte tem autoridade para alterar escopo e ordem (`CLAUDE.md:211-215`). A dependência com a GAVETA está no tratamento administrativo de `processar_post_fio` (`app/docs/CORTES.md:2042,2047`).
+
+2. **As portas de A1 existem.** Gaveta, detalhe local, detalhe por ticket, lista parcial, mensagem por ticket e anexo. A lista principal e o GET nativo já excluem internos. Na conferência das rotas, nenhuma porta adicional de leitura pelo titular foi localizada (`app/chamados/urls.py:13-38`, `app/relatorios/urls.py:27`, `app/api/views.py:1006`).
+
+3. **A1 — cuidado com a fronteira.** O universo-base deve incluir os arquivados comuns. O filtro de silêncio pertence à lista de trabalho. A guarda por ticket deve anteceder também o redirecionamento local. Preserve a permissão específica do anexo, `ver_relatorios` (`app/chamados/services/janela_colab.py:69-72`, `app/chamados/views.py:248-267`, `app/relatorios/views.py:21-24,1090-1097`).
+
+4. **A3 — a resposta permanece disponível.** Avisos consulta as perguntas independentemente dos chamados. As portas HTML e API respondem pela identidade e vitalidade da pergunta. A proteção dos chamados pode ser aplicada sem fechar essas portas (`app/chamados/views.py:652-658,1366-1402`, `app/api/views.py:2586-2604`). É exatamente o exigido pelo corte anterior (`app/docs/CORTES.md:1882`). A cobrança recebe texto de cadastro sem consultar o conteúdo da conversa (`app/comunicados/services.py:85-100`).
+
+5. **A4 — APROVA-DIFF.** Sem `bin/`, migration ou pétrea, o juiz retorna `guardado=nenhum` e dispensa mecanicamente o recibo. A leitura final pelo opus continua exigida pelo novo aval, com a inteira verde e o caso de origem conferido (`bin/disjuntor.py:2601-2605,2664-2666,4937-4942`, `CLAUDE.md:46-49`).
+
+6. **A5 — prioridade válida, respeitadas as travas.** O corte altera a ordem anterior. Continuam aplicáveis o teto de vagas, um run por banco, a exclusividade da bateria de host e a certificação da árvore que pousa (`CLAUDE.md:146-154,211-215`, `app/docs/CORTES.md:1462`, `.claude/skills/raias-e-pouso/SKILL.md:41-49`). Pouso próprio é compatível com o rito.
+
+7. **B — o contrato é necessário.** A gaveta atualmente limita a 50 e aponta todos os registros ao detalhe local. `chamLidos` guarda IDs de chamados, e notas automáticas podem ter autoria `dp_rh`. São precisamente os pontos que o contrato precisa resolver antes de construir (`app/chamados/views_arquivar.py:218`, `app/templates/chamados/partials/_meus_arquivados.html:29`, `app/templates/chamados/meu_atendimento.html:164-177`, `app/chamados/views_arquivar.py:46-49`). A devolução do número está autorizada quando o colaborador puder zerá-lo (`app/docs/CORTES.md:1874,1880`).
+
+## NAO VERIFICADO
+
+- Diff das cópias vivas, disponibilidade efetiva das vagas e baterias.
+- Percurso nativo da versão 34 e do iPhone.
+- Medidas de produção e conteúdo individual dos chamados.
+- Registros posteriores de 26/12 ausentes desta cópia, considerados conforme os anexos fornecidos.
+
+Todos [nao verificado] independentemente.
 
 ## 26/12 16:29 · sessao e14125b33853 · CENTRAL-DE-ACAO-GAVETA · construtor · origem=Code
 
@@ -1769,66 +1824,4 @@ Teto sugerido de uma volta conjunta para ajustes de interface e respectivos test
 
 Nenhuma obra independente abre deste saldo.
 
-## 26/12 15:48 · sessao 35ec8d681d36 · - · - · origem=Ronald (tmux)
-
-### APP-MENSAGENS-AVISOS-SALDO
-
-**V3 — FECHAR.**
-
-- (0) Saldo registrado em 25/12. `app/docs/BACKLOG.md:3039`.
-- (1) A produção prepara `dia_da_pergunta` pelo juiz. O dublê fornece `data_evento`, atributo diferente do consumido pelo formulário. `app/chamados/services/fio.py:545`, `app/templates/chamados/partials/_formulario_pergunta.html:15`, `app/core/tests/test_tela_do_colab_navegador_chromium.py:43`. O percurso real tem teste de dia e conversa. `app/chamados/tests/test_avisos.py:154`.
-- (2) [nao medido]. Sonda mínima: comparar o cabeçalho renderizado pelo dublê com o da rota real.
-- (3) Falta de fidelidade do dublê, corrigível quando o teste for tocado. Dano produtivo [nao verificado]. [nao verificado]
-- (4) A correção isolada do dublê não exige mudança no juiz nem em `fio.py`.
-- (5) Teto zero para obra independente. Sem `!` para corrigir exclusivamente o teste. `CLAUDE.md:193`, `CLAUDE.md:272`. [nao verificado]
-
-**V4 — JA FAZ.**
-
-- (0) Cobertura de teste pendente em 25/12. `app/docs/BACKLOG.md:3039`.
-- (1) Usuário sem colaborador recebe redirecionamento ao dashboard. A resposta renderizada de Avisos recebe `Cache-Control: no-store` e `Pragma: no-cache`. `app/chamados/views.py:642`, `app/chamados/views.py:670`. O caminho sem colaborador retorna antes desses cabeçalhos.
-- (2) [nao medido]. Sonda mínima: GET autenticado com e sem colaborador, conferindo status, destino e cabeçalhos.
-- (3) Cobertura pode acompanhar futura manutenção da página. Dano produtivo [nao verificado].
-- (4) O teste isolado de Avisos não exige mudança nas obras vivas. [nao verificado]
-- (5) Teto zero. Sem `!`. `CLAUDE.md:193`, `CLAUDE.md:260`.
-
-**O18 — FECHAR como entrada independente.**
-
-- (0) Registrado em 25/12. `app/docs/BACKLOG.md:3039`.
-- (1) Há lacuna na interface. Avisos usa apenas as pendentes, enquanto a partição remete as respondidas vivas ao histórico. A porta existente aceita corrigir pergunta própria viva, inclusive sem cartão. `app/chamados/views.py:652`, `app/chamados/services/pergunta_no_app.py:116`, `app/chamados/views.py:1350`. O teste atual exige que os formulários desapareçam depois do envio. `app/chamados/tests/test_avisos.py:106`.
-- (2) [nao medido]. Sonda mínima: respondidas por Avisos sem cartão, ainda vivas, com tentativa de corrigir ou pedido ao DP.
-- (3) A porta de correção existe. O admin pode atuar pelos mecanismos existentes, sujeitos às respectivas guardas. `app/chamados/services/acoes_disputa.py:367`. Nenhum caso produtivo dessa impossibilidade foi medido.
-- (4) Eventual mudança em `fio.py` ou `acoes_disputa.py` cruzaria CENTRAL-DE-ACAO-GAVETA/LISTA. Uma alteração só na apresentação de Avisos pode ler o histórico existente.
-- (5) Teto zero nesta entrada. Se houver caso medido, proposta de duas voltas exclusivamente na apresentação, reutilizando a escrita existente. `app/docs/CORTES.md:1872`, `app/chamados/services/disputa_emissao.py:1636`.
-
-**+5 consultas — FECHAR a otimização independente.**
-
-- (0) Saldo registrado. `app/docs/BACKLOG.md:3039`.
-- (1) O caminho já agrupa a consulta de perguntas. Na ausência do veredito conclusivo da célula, C6 chama `classificar_falta`, que dispõe de alimentação opcional em lote. `app/chamados/services/pergunta_no_app.py:46`, `app/chamados/juizes.py:1650`, `app/escala/servico_jornada.py:280`. A atribuição exata das cinco consultas [nao verificado].
-- (2) Em 25/12, +5 consultas por pergunta, oito pessoas. `app/docs/BACKLOG.md:3039`. Latência, dias e minutos [nao verificado]. Sonda mínima: perfil SQL de uma e cinco perguntas em dias sem veredito, pela rota real, conferindo igualdade das decisões. O teste existente cobre dias julgados. `app/chamados/tests/test_avisos.py:227`.
-- (3) A otimização independente fica abaixo de dez colaboradores, sem dinheiro errado exportado demonstrado. `CLAUDE.md:265`. Se a sondagem revelar dias que demandam decisão do DP, lista ao DP pela saída existente.
-- (4) Mudança no juiz da jornada cruza potencialmente DIA-DA-BATIDA-JUIZ-UNICO. `app/chamados/juizes.py:1668`, `app/escala/servico_jornada.py:280`.
-- (5) Teto zero. Alimentar a autoridade em lote pode ser uma otimização posterior, preservando o julgamento. `app/docs/LEIS.md:60`, `CLAUDE.md:272`.
-
-| Item | Saída | Motivo | Onde |
-|---|---|---|---|
-| V3 | FECHAR | Dublê incorreto, percurso real coberto, dano produtivo não provado | `app/chamados/tests/test_avisos.py:154` |
-| V4 | JA FAZ | Redirecionamento e cabeçalhos já implementados | `app/chamados/views.py:642`, `app/chamados/views.py:670` |
-| O18 | FECHAR | Porta existente, ausência de correção na interface sem impacto medido | `app/chamados/views.py:1350` |
-| +5 consultas | FECHAR | Oito pessoas, abaixo do limiar, dano financeiro não demonstrado | `app/docs/BACKLOG.md:3039`, `CLAUDE.md:265` |
-
-Nenhuma obra independente abre entre estes quatro itens.
-
-## 26/12 15:48 · sessao fe8401c2c9af · - · - · origem=Ronald (tmux)
-
-**FERIAS-REMARCA-EM-NOME-DE-QUEM-AGENDOU**
-
-- (0) Aberta desde 24/12. O painel protege a exibição dos atos, mas o escritor permanece incorreto. `app/docs/BACKLOG.md:3037`, `app/core/atos_de_gestao.py:308`, `app/docs/CORTES.md:1813-1817`.
-- (1) Remarcar atribui os novos dias a quem agendou, inclusive na auditoria. Cancelar normalmente não registra ato. O cancelamento em lote já registra usuário e identificação do lote em `obs`, além da trilha de rejeição de cada ausência. `app/ferias/views.py:357,618,744`, `app/ferias/services.py:661-674,701-706,711-762`, `app/ponto/services/ausencia.py:767,1649,1764-1772`.
-- (2) Em 24/12, 33 linhas posteriores ao agendamento em 120 dias, duas em 12/2026. Pessoas distintas, divergências efetivas de autoria, minutos, cancelamentos sem autoria e exportadas [nao medido]. Sonda mínima: confrontar agendamento, dias derivados e atos contemporâneos comprovados, contar pessoas e dias distintos por competência. `app/docs/BACKLOG.md:3037`.
-- (3) LISTA AO DP para conferir os casos de remarcação e medir os cancelamentos comuns. A autoria divergente efetiva e o limiar de abertura ainda [nao verificado]. Lote JA FAZ autoria. `CLAUDE.md:264-272`, `app/ferias/services.py:701-706`.
-- (4) HAIKU usa os leitores de férias, mas a autoria pode ser corrigida nas portas existentes sem mudar esses leitores. Gestão de campo já protege sua testemunha. Nenhuma colisão de escritor demonstrada. `app/docs/CORTES.md:1813-1817,2101,2107,2111`.
-- (5) Teto proposto de uma volta, se a medida justificar abertura. Apenas autoria prospectiva e trilha. A invalidação atual consulta o juiz dos dias e a guarda da competência, ambos fora da cura. Proibido modificar motor, competências exportadas, escala ou vínculo. `CLAUDE.md:276-281`, `app/docs/LEIS.md:65`, `app/ponto/services/ausencia.py:255-272`, `app/ponto/services/fechamento.py:2173-2180`.
-
-O aval das 20:50 limitava expressamente aquela volta do painel. `app/docs/CORTES.md:1817`.
-
-_7172 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7174 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
