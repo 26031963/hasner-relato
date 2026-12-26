@@ -2738,6 +2738,9 @@ PUXA FURO-APURADO-FALSE-EM-VEZ-DE-NONE -> DIA-DA-BATIDA-JUIZ-UNICO causa E: divi
 - 21:59 CENTRAL-DE-ACAO: pouso largado (p2/pouso_v1), espera mr4 e host_v3 e so entao abre o merge
 - 21:59 colhido FOLHA-GESTAO p1/host_v2/r.rc (21:53 rc=1): um selo vermelho, import tardio de folha.services.exportacoes em folha/views.py; curado na origem, importacao no topo, commit 4fc57a355 dentro da unica volta; r3 e mr3 largados na pista 2
 - 21:59 GESTAO-DE-CAMPO-SUPERVISORES: commit e6924f1f3 na copia; r1 (RED, controle, ruff) e 74 mutantes largados; inteira e selos de host saem com o r1 verde
+- 22:03 colhido GESTAO-DE-CAMPO-SUPERVISORES p1/r1/r.rc (22:02 rc=1): RED pelo motivo certo; no controle, um elemento achado por posicao no script, um teste que nao contava com a chave mensagem que o middleware poe e duas do ruff; curados, commit c606c0ed8, r2 e mr2 largados
+- 22:03 colhido GESTAO-DE-CAMPO-SUPERVISORES p1/mr1/r.rc (22:02 rc=2): so porque o r1 nao fechou
+- 22:03 erro meu as 22:03: apaguei a pasta vazia ruff.toml da raiz (root, de 10/12, fora do git) achando que eu a tinha criado; recriada igual na hora, vazia. Nada dentro se perdeu; se ela nao serve para nada, quem manda tirar e o Ronald
 
 - 23:56 colhido DIA-DA-BATIDA-JUIZ-UNICO verif_D3c/r.rc (23:54 rc=0): bloqueia 3, fila 4. (1) a mesma jornada admitida em dois vinculos na borda; (2) o mapa do dia e as marcas lidos em momentos diferentes; (3) o teste da heranca guarda resposta contraria a L-132. O (1) e deduzido do codigo: provo com teste nas pistas antes de aplicar o teto de 1 volta
 - 23:20 colhido DIA-DA-BATIDA-JUIZ-UNICO recorte_D3/r.rc (23:19 rc=0): controle 59 verdes, RED com 6 falhas na base, 4 de 4 mutantes mortos, hash 7af479ddf
