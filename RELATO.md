@@ -19579,6 +19579,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**26/12 15:10:05 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:7673adac85 (618 car., na trilha privada)
+
 **26/12 14:59:50 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:8bcb65d893 (573 car., na trilha privada)
 
 **26/12 14:57:37 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:dcd993c6f3 (483 car., na trilha privada)
@@ -24009,6 +24011,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 15:05 colhido HAIKU-OPERADOR-PERGUNTA p6/verif/r.rc (15:04 rc=9): cancelado por mim, a arvore mudou
 - 15:05 DESPACHO HAIKU-OPERADOR-PERGUNTA: recorte, os dois defeitos, mensageria e suite inteira em e12e24cc8, ao mesmo tempo (p7); releitura -> Codex verificador, atras dos quatro
 - 15:05 ESMERIL-DA-FABRICA item (8): medida guardada e rodada em 72 h: vigiar, colher, despachar e registrar = 29,9% do peso (o aval mediu 30,1% mais cedo); logs/ESMERIL-DA-FABRICA/medida_mecanico/saida_72h_2612.txt
+- 15:07 colhido HAIKU-OPERADOR-PERGUNTA p7/mr/r.rc (15:07 rc=0): os dois defeitos caem, cada um so no teste feito para ele; com os 46 de antes, 48 de 48
+- 15:10 colhido HAIKU-OPERADOR-PERGUNTA p7/r1/r.rc (15:09 rc=0): recorte verde em e12e24cc8, com os dois testes novos; faltam a mensageria, a suite inteira e a releitura
 - 04:21 CENTRAL-DE-ACAO-GAVETA: 8 dos 18 primeiros mutantes sobrevivem (a02, a04, a06, a07, a09, a10, b01, b03), a maioria de permissao: o codigo recusa, falta teste que prove, e o pronto do aval cobra a prova. A primeira leitura do verificador foi segurada antes de largar (superado CENTRAL-DE-ACAO-GAVETA p4/verif_v3/r.rc (04:21 rc=9)); com o placar dos 80, uma parte (k) so de testes no Codex, e so entao a leitura. Nao gasta volta do teto: a primeira leitura ainda nao houve.
 - 00:52 (26/12) DESPACHO CHEGOU-E-VIU-DOIS-PONTOS-2612-0055: conferencia -> Codex verificador (andando) | volta -> Codex construtor, em copia nova sobre a SUPERVISORES 0da974207 | verificador -> Codex | leitura final -> outro opus
 - 00:52 (26/12) DESPACHO PISTA-PESO: dossie do pouso B -> Codex (dossie_pouso_b, andando)
