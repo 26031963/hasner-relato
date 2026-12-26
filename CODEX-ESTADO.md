@@ -1,7 +1,26 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 14:05** · publicado em **26/12/2026 14:05** (UTC-3)
+> Ultima resposta processada: **26/12/2026 14:07** · publicado em **26/12/2026 14:10** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 14:07 · sessao 139cf1d6e100 · TXT-RESCISAO-DOMINIO · sonda · origem=Code
+
+RESUMO: verde | proximo: seguir análise da rescisão | onde: app/colaboradores/views.py:1642
+
+1. **Trocas de empresa**, segundo a sonda:
+   - Maio/2026: 1 troca.
+   - Junho/2026: 2 trocas.
+   - Total: 3 trocas, 2 pessoas distintas.
+   - Desligados após a troca: 0.
+   - Desligados na mesma competência: 0.
+
+   A transferência registra a mudança de CNPJ em `app/colaboradores/views.py:1642-1652`. A edição direta do cadastro altera a empresa sem gravar esse histórico (`app/colaboradores/views.py:1555` e `:1584`). Quantas trocas ocorreram por essa via e quantas pessoas distintas trocaram em cada mês: [nao verificado].
+
+2. **Não.** As sete empresas apresentam a mesma janela, de 21/12/2026 a 20/01/2027, segundo a sonda. O corte é configurável por empresa (`app/colaboradores/models.py:46`).
+
+3. **Não.** A sonda retornou `marcas de paga fora []`. O registro é definido por empresa, mês e ano (`app/folha/models.py:77-81`).
+
+Implementação da sonda `s.py`: [nao verificado].
 
 ## 26/12 14:05 · sessao 8085c6b2dc39 · GESTAO-DE-CAMPO-PAGINA-UNICA · censo · origem=Code
 
@@ -2352,51 +2371,4 @@ O percurso HE do smoke autorizado já exige os campos efetivamente enviados pelo
 
 **Verificação local:** análise sintática dos nove arquivos modificados e `git diff --check` concluídos. Suíte, execução dos REDs, mutantes e certificação pelo opus **[nao verificado]**. [nao verificado]
 
-## 26/12 12:48 · sessao f43a0fc28c19 · CENTRAL-DE-ACAO-GAVETA · construtor · origem=Code
-
-RESUMO: verde | proximo: Code certificar os REDs, mutantes e suíte | onde: app/templates/chamados/partials/_js_resolver.html:33
-
-Construção de B9 e B10 concluída. A sintaxe Python e JavaScript foi conferida. REDs, mutantes e suíte **[nao verificado]**, conforme o rito solicitado. [nao verificado]
-
-## Decisões
-
-| Decisão | Cura | Teste | [nao verificado]
-|---|---|---|
-| B-1 | Atualização coletiva pela URL aberta, em segundo plano, com descarte de resposta vencida. `app/templates/chamados/partials/_js_resolver.html:33` | `app/core/tests/test_smoke_resolver_portas.py:379`, `:430`, `:479` |
-| B-2 | Conclusão da troca pelo `loadend` do próprio XHR, inclusive com a gaveta destacada. `app/templates/chamados/partials/_js_resolver.html:514` | `app/core/tests/test_smoke_resolver_portas.py:653` |
-| B-3 | Resposta incerta exige releitura. Se falhar, mantém as decisões travadas e oferece Tentar de novo. `app/templates/chamados/partials/_js_resolver.html:268` | `app/core/tests/test_smoke_resolver_portas.py:554`, `:557`, `:560`, `:563` |
-| B-4 | Marcador assinado por filtro e IDs visitados. Próxima seleciona os vivos ainda não mostrados. `app/chamados/views_resolver.py:152` | `app/chamados/tests/test_resolver_gaveta.py:160` |
-| B-5 | Anterior retira os IDs da última página visitada. Numeração considera páginas percorridas e restantes. Saiu a paginação numérica por parâmetro `pagina=`. `app/chamados/views_resolver.py:159`, `app/templates/chamados/resolver.html:67` | `app/chamados/tests/test_resolver_gaveta.py:179`, `app/chamados/tests/test_resolver.py:337` |
-| B-6 | Varredura das contagens, travas e navegação concluída na fonte. `app/templates/chamados/partials/_js_resolver.html:15`, `:334`, `app/chamados/views_resolver.py:157` | Certificação integral **[nao verificado]**. |
-
-## Varredura
-
-| Classe | Resultado na fonte |
-|---|---|
-| `listaMudou()` | Espera coletiva visível, com atualização manual disponível em caso de falha. `app/templates/chamados/partials/_js_resolver.html:15`, `:33` |
-| Reconciliação individual | Pílulas recebem a diferença do servidor. Remoção, mudança de ordenação e fotografia incompatível levantam aviso sobre lista, números e páginas. `app/templates/chamados/partials/_js_resolver.html:183`, `:216`, `:246` |
-| Gravação | Conclusão libera a pessoa. Resposta incerta mantém a oferta antiga protegida até a releitura. `app/templates/chamados/partials/_js_resolver.html:334`, `:356`, `:423`, `:523` |
-| Próxima página | Cada GET seleciona o universo vivo do filtro excluindo os IDs visitados. `app/chamados/views_resolver.py:157` |
-| Fim da página | Link da gaveta acompanha a paginação atualizada. `app/templates/chamados/partials/_js_resolver.html:169` |
-
-## RED-CERTO
-
-| Teste | Por que falha na BASE | Mutante a aplicar | [nao verificado]
-|---|---|---|
-| Folga coletiva, `test_smoke_resolver_portas.py:379` | O percurso anterior exigia expressamente os números velhos e o clique manual. BASE `app/core/tests/test_smoke_resolver_portas.py:409` | Retirar a chamada de atualização coletiva. |
-| Decisão durante a busca, `test_smoke_resolver_portas.py:430` | A BASE não inicia a busca automática. BASE `app/templates/chamados/partials/_js_resolver.html:245` | Retirar a espera pelo POST concorrente ou a comparação de revisão. |
-| Falha da busca coletiva, `test_smoke_resolver_portas.py:479` | A BASE não realiza o GET coletivo. BASE `app/templates/chamados/partials/_js_resolver.html:245` | Ocultar o aviso e o link quando a busca falhar. |
-| Troca com resposta perdida, `test_smoke_resolver_portas.py:653` | O evento de conclusão depende do documento e pode deixar a pessoa em `gravando`. BASE `app/templates/chamados/partials/_js_resolver.html:381` | Recolocar a conclusão exclusiva no `htmx:afterRequest` do documento. |
-| Resposta perdida, `test_smoke_resolver_portas.py:554` | Libera os botões sobre a fotografia antiga. BASE `app/templates/chamados/partials/_js_resolver.html:232` | Tratar resposta incerta como recusa definitiva. |
-| Releitura perdida, `test_smoke_resolver_portas.py:557` | A BASE não oferece nova tentativa de releitura com a decisão protegida. BASE `app/templates/chamados/partials/_js_resolver.html:179` | Retirar `oferecerReleitura()`. |
-| Resposta 5xx, `test_smoke_resolver_portas.py:560` | JSON de erro pode liberar a oferta antiga. BASE `app/templates/chamados/partials/_js_resolver.html:194` | Retirar a classificação antecipada de 5xx como resposta incerta. |
-| Resposta ilegível, `test_smoke_resolver_portas.py:563` | A BASE identifica a incerteza e libera os botões. BASE `app/templates/chamados/partials/_js_resolver.html:232` | Retirar a releitura obrigatória da resposta incerta. |
-| Troca bem-sucedida, `test_smoke_resolver_portas.py:571` | A BASE apresenta aviso e conserva a lista antiga. BASE `app/templates/chamados/partials/_js_resolver.html:397` | Desativar a atualização coletiva da troca. |
-| Pessoa nunca visitada, `app/chamados/tests/test_resolver_gaveta.py:160` | A comparação de posição exclui quem passou para antes do marcador. BASE `app/chamados/views_resolver.py:157` | Restaurar o corte pela posição anterior. |
-| Anterior após saídas, `app/chamados/tests/test_resolver_gaveta.py:179` | Anterior utiliza paginação numérica sobre a lista remanescente. BASE `app/chamados/views_resolver.py:188` | Restaurar o retorno por posição numérica. |
-
-A verificação dos mutantes e dos motivos efetivos dos REDs permanece **[nao verificado]** até a execução pelo Code.
-
-Não executei suíte, migration, commit ou operação de produção. Alterações restritas aos oito arquivos autorizados acima. [nao verificado]
-
-_7130 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7131 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
