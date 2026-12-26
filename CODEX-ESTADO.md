@@ -1,7 +1,64 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 09:12** · publicado em **26/12/2026 09:17** (UTC-3)
+> Ultima resposta processada: **26/12/2026 09:22** · publicado em **26/12/2026 09:22** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 09:22 · sessao fc7f625d9510 · CENTRAL-DE-ACAO-GAVETA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir os três mutantes e executar a suite | onde: app/chamados/tests/test_resolver_atos.py:120
+- **v06** — Exige o prefixo correto e exclui “Corrigi a resposta”. Remover `desfaz_na_recusa=True` viola essas afirmações (app/chamados/services/fio.py:1030).
+- **v18** — Exige somente DIA e DIA+2. Remover o filtro de dias cobertos inclui o dia intermediário (app/chamados/tests/test_resolver_gaveta.py:102; app/chamados/services/resolver_caso.py:165).
+- **v28** — Guarda a visibilidade real e confere na página seguinte. Remover a exibição do aviso produz `false` e falha (app/core/tests/test_smoke_resolver_portas.py:398–404).
+- A outra conferência antecede o clique de navegação, portanto sua falha impede a saída (app/core/tests/test_smoke_resolver_portas.py:410–413).
+- RED, mutantes e suite em execução [nao verificado]. [nao verificado]
+
+## 26/12 09:20 · sessao f5a69076845d · HAIKU-OPERADOR-PERGUNTA · construtor · origem=Code
+
+RESUMO: verde | proximo: integrar lote P e conferir RED-CERTO pelo Code | onde: app/core/ia_catalogo.py:966
+
+Construção entregue nos quatro arquivos autorizados. Sintaxe conferida por AST e `git diff --check` sem apontamentos. Execução dos REDs, mutantes e suite [nao verificado]. [nao verificado]
+
+A relação abaixo descreve os REDs esperados na BASE e os respectivos mutantes.
+
+| Decisão | Cura | RED e mutante |
+|---|---|---|
+| A-1 | Auditoria estrita das recusas e esclarecimentos, parâmetros saneados e porta pública `recusar`. `app/core/ia_catalogo.py:862-1050` | Testes em `app/core/tests/test_ia_catalogo.py:1104-1176`. Mutantes: suprimir cada auditoria, retirar `estrito=True`, omitir quantidade ou motivo, gravar termo livre. |
+| A-2 | Exigência dos cinco campos obrigatórios. `app/core/ia_catalogo.py:803` | `test_pedido_exige_os_cinco_campos_e_tipos`, linha 1177. Mutante: restaurar os defaults dos campos omitidos. |
+| A-3 | Pedido canônico compartilhado pela pendência e resposta. `app/core/ia_catalogo.py:943,1040,1072` | `test_pedido_canonico_no_resultado_e_na_pendencia`, linha 1190. Mutantes: conservar CPF resolvido ou período relativo. |
+| A-4 | Duração indeterminada pelo leitor `dias_da_ausencia`. `app/core/ia_catalogo.py:229` | `test_ausencia_em_aberto_dias_da_janela_e_transcorridos`, linha 1207. Mutantes: usar `dias_corridos` para INSS aberto ou considerar todo fim nulo indeterminado. |
+| A-5 | Histórico coletivo desde o primeiro vínculo, com intervalo declarado. `app/core/ia_catalogo.py:345-424` | `test_escala_trechos_iguais_ao_vinculo_do_dia`, linha 455. Mutante: restaurar `and citadas`. |
+| A-6 | Horários congelados, agrupamento por vínculo e horário, carga por bloco. `app/core/ia_catalogo.py:361-399` | `test_escala_horario_congelado_e_carga_por_bloco`, linha 1228. Mutantes: ler template atual, agrupar apenas pelo vínculo, carregar células novamente ou por pessoa/dia. |
+| A-7 | Saldo de toda seleção, projeção na conversa e tabela de arquivo, respeitando colunas explícitas. `app/core/ia_catalogo.py:312-334,731-791` | Testes nas linhas 407, 430, 1265 e 1277. Mutantes: limitar recortes, descartar saldos, exceder dez linhas ou calcular saldo com colunas explícitas. |
+| A-8 | Formatos explícitos atendidos, inclusive conselhos e resultados vazios. Teto retirado. `app/core/ia_catalogo.py:765,1063` | `test_formatos_explicitos_conselhos_vazios_e_pdf_grande`, linha 1295. Mutantes: bloquear conselhos, exigir linhas ou restaurar teto de 3.000. |
+| A-9 | Contagem dos colegas e convite ao lançamento condicionados às ações correspondentes. `app/core/ia_catalogo.py:562,604,624` | `test_conselho_ferias_gate_colegas_e_convite`, linha 1316. Mutantes: retirar os gates ou ordenar pela contagem indisponível. |
+| A-10 | Recusa de quantidade superior ao saldo do PA escolhido. `app/core/ia_catalogo.py:575` | `test_conselho_ferias_quantidade_maior_que_saldo`, linha 1338. Mutante: eliminar a comparação com o saldo. |
+| A-11 | Escala vigente pelo vínculo de hoje, no conselho sem proposta. `app/core/ia_catalogo.py:523` | `test_conselho_escala_sem_proposta_le_so_achados`, linha 807. Mutante: restaurar o template do diagnóstico como escala vigente. |
+| A-12 | Link GET autorizado para o modelo analisado ou lista filtrada. `app/core/ia_catalogo.py:483-493` | `test_conselho_grade_link_get_do_vinculo_analisado`, linha 1349. Mutantes: omitir link, usar vínculo atual ou ignorar permissão/editabilidade. |
+| A-13 | Recuperação da leitura singular quando falha a carga em lote. `app/ferias/situacao.py:333-351` | `test_falha_do_lote_preserva_descanso_singular_e_outros_avisos`, `app/ferias/test_a3_situacao_de_ferias.py:848`. Mutantes: propagar falha coletiva ou eliminar todos os avisos de descanso. |
+| A-14 | Retirada da projeção redundante `rotulos`. `app/core/ia_catalogo.py:427-451` | `test_cadastro_escala_do_dia_e_colunas_do_gerador`, linha 523. Mutante: reintroduzir `rotulos` no resultado. |
+| A-15 | C1, C2 e C3 montados com os pedidos JSON e números do contrato. | `app/core/tests/test_ia_catalogo.py:1371,1406,1427`. Mutantes: ignorar recorte de praça, misturar filtros próprios, perder períodos canônicos ou omitir tabela de saldo. |
+| A-16 | Testes anteriores ajustados aos contratos corrigidos. | Alterações detalhadas abaixo. Resultados executados [nao verificado]. | [nao verificado]
+
+As linhas dos testes abreviadas na tabela pertencem a `app/core/tests/test_ia_catalogo.py`.
+
+**Custo do saldo por pessoa.** Pela leitura, são três consultas de base, uma por PA, uma por agendamento não cancelado e duas leituras singulares dos fatos por agendamento vivo, com custo interno variável. Uma pessoa com um PA e sem agendamentos custa quatro consultas adicionais. `app/ferias/situacao.py:166,226,249,274-285`. A medição comparativa está no teste da linha 1277 e permanece [nao verificado].
+
+**Testes anteriores alterados — A-16** [nao verificado]
+
+- Saldo restrito a pessoa/posto, substituído pela comprovação de todos os recortes. Linha 407.
+- Histórico coletivo somente de hoje, corrigido para histórico inteiro. Linha 455.
+- Instrumentação da janela longa transferida para a carga de células. Linha 493.
+- Asserção da projeção redundante de cadastro substituída pela conferência das colunas do arquivo. Linha 523.
+- Custo constante de férias medido com colunas explícitas, devido ao cálculo individual do saldo. Linha 637.
+- Escala de hoje no conselho conferida com vínculo encerrado. Linha 807.
+
+Todos em `app/core/tests/test_ia_catalogo.py`.
+
+A integração do lote P continua devida para consumir a nova interface de formatos, pedidos e links. `app/core/views_ia.py:888-925`, `app/relatorios/views.py:1531-1563`.
+
+LEI-AKITA: origem=app/core/ia_catalogo.py:966, testemunha=ponto/turnos.py:2927, escala/alimentacao.py:240, ferias/situacao.py:141, RED=app/core/tests/test_ia_catalogo.py:1104-1445, quem-mais-le=core/views_ia.py:888 e relatorios/views.py:1531, juizes novos=0, padrao=Single Source of Truth.
+
+Certificação pelo Code e pelo opus verificador [nao verificado].
 
 ## 26/12 09:12 · sessao 25cf54adbf7d · FOLHA-GESTAO-ETAPA-2 · leitura · origem=Code
 
@@ -2256,166 +2313,4 @@ Desde 28/09, o recálculo também acontece automaticamente conforme os fatos mud
 O uso em outras semanas e a cobertura do fechamento efetivo de todas as empresas estão [nao verificado].  
 **Você quer trazer os dois atalhos para a Folha nova, trazer apenas um ou manter ambos na tela antiga?**
 
-## 26/12 08:20 · sessao 334e7fe84d5b · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
-
-[resposta retida: senha_atribuida -- nao se publica credencial nem caminho de segredo]
-
-## 26/12 08:17 · sessao 8e9bd17b4b87 · FOLHA-GESTAO-ETAPA-2 · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 10 | proximo: registrar o aval e preparar o dossie na vez | onde: app/docs/BACKLOG.md:3053
-
-## DIVERGENCIA
-
-**Nenhuma confirmada.** O aval preserva as autoridades existentes, mantém o rito de mão única e condiciona a construção da parte B a uma aprovação posterior. Os limites são compatíveis com `CLAUDE.md:14`, `CLAUDE.md:32` e `CLAUDE.md:163-178`.
-
-## OBSERVACAO
-
-### 1. A1 — Cada pessoa conta uma vez
-
-O pedido é possível com a classificação atual.
-
-- Cada linha tem um único tipo principal. A tabela `MOTIVOS_DA_GESTAO` distribui os tipos entre seis motivos exclusivos. `app/folha/retrato_folha.py:542-549`, `app/folha/retrato_folha.py:1034-1044`.
-- O número da pílula sai de `recortar`. A própria ajuda explica que uma pessoa com vários motivos conta pelo de maior precedência no retrato. `app/folha/retrato_folha.py:1042-1044`, `app/folha/retrato_folha.py:1077-1082`.
-- Já existe teste que exige a soma dos motivos igual a Falta resolver e o número de pessoas igual ao da pílula clicada. `app/folha/tests/test_gestao_folha.py:125-144`.
-
-A paginação deve preservar essa unidade. A quantidade total corresponde ao motivo inteiro, conforme a L1. `app/docs/LEIS-UI.md:12-15`.
-
-### 2. A1 — Fonte gravada e carregamento
-
-O retrato guarda motivo, datas, dias, fio do responsável, tipo e saldo. Os detalhes diários também são lidos do retrato. `app/folha/retrato_folha.py:103-123`, `app/folha/retrato_folha.py:1439-1460`.
-
-Há duas particularidades da leitura atual:
-
-- O responsável **Hoje** depende da comparação das datas gravadas com o dia recebido pela view. `app/folha/retrato_folha.py:511-540`.
-- Com período selecionado, o leitor conta as datas gravadas dentro da janela e ajusta o saldo pelo derivador existente. `app/folha/retrato_folha.py:1516-1565`.
-
-Essas duas operações devem ser preservadas.
-
-Hoje a view carrega todos os retratos do recorte e projeta todas as pessoas visíveis. A1 precisa adiar a projeção das linhas e dos detalhes para a abertura paginada do motivo. `app/folha/views_retrato.py:200-237`, `app/folha/views_gestao.py:55-71`.
-
-O PDF deve continuar lendo o recorte completo pela mesma autoridade, independentemente da página aberta. `app/folha/views_retrato.py:418-429`, `app/docs/LEIS-UI.md:12-15`.
-
-### 3. A2 — Escala, Raio-X e Saldo
-
-Os três já têm fontes utilizáveis.
-
-- **Escala:** `_cadastro` fornece `_escala`, que a tela do retrato já apresenta. `app/folha/views_retrato.py:106-122`, `app/folha/views_retrato.py:330`.
-- **Raio-X:** a porta adequada é `folha:retrato_raiox`, que lê `_recorte_da_barra`, agrupa por tipo e usa a mesma gaveta. Existe também o Raio-X da exportação, com finalidade diferente. `app/folha/urls.py:30-39`, `app/folha/views_retrato.py:517-565`.
-- **Saldo:** existem as faixas 1 dia, 2 a 5, 6 ou mais e Cadastro. A última é necessária para incluir pessoas cujo motivo não tem forma de dia. `app/folha/retrato_folha.py:312-313`, `app/docs/CORTES.md:574`.
-
-O corte O256-RAIO-X-DO-RETRATO e o corte do Saldo continuam atendidos mediante reutilização. `app/docs/CORTES.md:574`, `app/docs/CORTES.md:583`.
-
-### 4. A2 — Horas gravadas e limite de `ponto/`
-
-O `FechamentoMensal` possui os campos pedidos:
-
-| Dado | Fonte |
-|---|---|
-| Horas trabalhadas | `app/ponto/models.py:417` |
-| Horas noturnas | `app/ponto/models.py:418` |
-| Horas extras e suas rubricas | `app/ponto/models.py:419-424` |
-| Semanas de DSR e horas de reflexo | `app/ponto/models.py:470-472` |
-
-A leitura por pessoa pode acontecer em `folha/` ao abrir a linha. A ausência de fechamento deve ser distinguida de horas gravadas iguais a zero. `app/ponto/models.py:403-424`, `CLAUDE.md:14-16`.
-
-**A parte A altera código Python em `folha/`, além dos templates.** A paginação, o contexto dos quadros, o PDF e o retorno da exportação passam pelas views desse aplicativo. `app/folha/views_gestao.py:55-71`, `app/folha/views_retrato.py:375-505`, `app/folha/views.py:128-319`.
-
-Nenhum dos pedidos identificados exige alterar `ponto/`. O menu Fechamento já aponta para o retrato em `folha/`, com acesso à tela anterior por atalho. `app/templates/base.html:153`, `app/templates/folha/_retrato_barra.html:93`.
-
-### 5. A2 — Gerar TXT na gaveta
-
-É possível reutilizar as portas atuais.
-
-| Operação | Porta existente |
-|---|---|
-| Prévia de elegíveis e retidos | `app/folha/views.py:340-474` |
-| Estado da porta | `app/folha/views.py:322-336` |
-| Geração por POST | `app/folha/views.py:128-319` |
-| Montagem das linhas | `app/folha/export.py:804-859` |
-
-O atalho atual exige empresa selecionada e `editar_folha`. A tela Folha exige também `ver_folha` e `ver_saude_sistema`. Essas permissões devem ser preservadas na gaveta. `app/folha/views_gestao.py:21-24`, `app/folha/views_gestao.py:40-49`.
-
-**Retorno atual:**
-
-- **Gerado:** resposta de download com `Content-Disposition: attachment`, registro da exportação, auditoria e cookies de aviso. `app/folha/views.py:286-319`.
-- **Recusado:** normalmente retorna à página Exportar, com empresa e competência. `app/folha/views.py:141-154`.
-- **Recusa especial por HE:** devolve uma página HTML com os casos e o link de volta à exportação. `app/folha/views.py:263-275`.
-- O envelope comum trata redirecionamento HTTP e HTMX. `app/core/respostas.py:173-193`.
-
-A construção precisa contemplar também a recusa especial por HE para cumprir o retorno à Folha.
-
-### 6. A2 — As três afirmações sobre o código
-
-| Afirmação do aval | Conferência |
-|---|---|
-| Gerar TXT aprova quem entra sem turno aberto | **Confere com ressalva.** Também permanece a trava `sem_ancora_12x36`. `conta_vazia` não impede o carimbo. A aprovação alcança fechamentos gravados em aberto. `app/folha/export.py:875`, `app/folha/export.py:949-955`, `app/folha/views.py:213-247`. |
-| Os botões de fechar e reabrir estão escondidos | **Confere.** O bloco começa com `display:none` e contém ambos os formulários. `app/templates/ponto/fechamento.html:167`, `app/templates/ponto/fechamento.html:222-249`. |
-| A rescisão sai antes de o código Domínio ser olhado | **Confere.** A exclusão por rescisão precede as verificações de código ausente e inválido. `app/folha/export.py:985-1001`. |
-
-O corte LEITURA-LITERAL-DO-CARIMBO, de 12/10, confirma que turno aberto continua impedindo a aprovação. `app/docs/CORTES.md:575`.
-
-### 7. A2 — Recalcular, Reavaliar vazios e Quem cobrar
-
-- **Recalcular:** a view chama o serviço real sem registrar uma ação própria na auditoria. `app/ponto/views.py:1254-1281`.
-- **Reavaliar vazios:** só registra a ação de auditoria quando encontra fechamentos aprovados vazios e os reabre. Uma tentativa sem resultado retorna antes desse registro. `app/ponto/views.py:1440-1456`.
-- **Access log:** a retenção configurada é de sete dias. A contagem deve distinguir chamadas HTTP de reaberturas efetivamente realizadas. `app/core/management/commands/rotacionar_access_log.py:31-32`, `app/ponto/views.py:1445-1456`.
-- **Quem cobrar:** o corte CENTRAL-DE-ACAO-MAPA-DA-TROCA manda levar as ações de cobrança para a Resolver. A tela anterior ainda contém o atalho para a auditoria de espelhos, que pode permanecer conforme o aval. `app/docs/CORTES.md:2015`, `app/templates/ponto/fechamento.html:90`.
-
-A retirada definitiva dos controles do Fechamento pode aguardar a etapa 3, conforme a separação de etapas registrada em `app/docs/BACKLOG.md:3053`.
-
-### 8. Parte B — Emendas necessárias no contrato
-
-A dispensa expressa da ENTRADA-DE-OBRA item (2) vale para B. Os demais itens continuam aplicáveis. `CLAUDE.md:259-281`.
-
-| Regra viva | O que o contrato precisa estabelecer |
-|---|---|
-| CRON15-E-RESCISAO-0512-0050: “v1 SEM TXT” e “PROIBIDO porta nova de export”. `app/docs/PROMPTS.md:3524` | A exigência de confirmação do layout pelo contador fica dispensada. A autorização da nova porta depende da aprovação do contrato. |
-| DINHEIRO item 3: “UM arquivo VIGENTE por empresa/competencia, gerar de novo SUBSTITUI”. `.claude/skills/dinheiro-e-exportacao/SKILL.md:46-50` | Delimitar a exceção para arquivos de rescisão, inclusive de várias empresas, com armazenamento, trilha e controle de duplicidade próprios. |
-| Nota de 31/07: “desligado com demissao na janela NAO trafega no TXT mensal” e “Emitir aqui DUPLICA o acerto”. `app/folha/export.py:975-980` | Autorizar expressamente o arquivo destinado ao módulo de rescisão. Preservar a exclusão do mensal. |
-| H12: “Demissao DEPOIS do fim da janela nao e rescisao DESTA competencia”. `app/folha/export.py:54-60`, `app/docs/PROMPTS.md:1860` | Preservar H12. Definir como tratar competências anteriores ainda não pagas sem duplicar eventos que já integraram o mensal. |
-| LEI-DESLIGADO-NAO-TRAVA: “desligado nao retem a folha em nenhum dia; dias sem batida = INFORMATIVO ao DP”. `app/docs/BACKLOG.md:747` | Definir se HE pendente impede o novo arquivo de rescisão. A regra vigente resolve a retenção da folha e os dias sem decisão, mas não explicita essa condição para a nova emissão. |
-| MARCA-QUATRO-RESCISAO: “v1 nao calcula avos de ferias, projecao do aviso nem reflexo de DSR/baixa do banco”. `app/docs/PROMPTS.md:3561` | Preservar a entrega de horas e fatos ao Domínio. Qualquer cálculo rescisório adicional exige emenda expressa. |
-| POUSA-E-RESPONDE, item (3): “PROIBIDO calcular saldo ate a data e juiz novo”. `app/docs/PROMPTS.md:3527` | Caso o novo TXT pretenda levar saldo bancário calculado na data do desligamento, será necessária outra emenda. |
-
-Há base técnica para a montagem: o layout contém código da pessoa, competência, rubrica, valor e código da empresa. O montador mensal, porém, recebe uma empresa por chamada e resolve suas rubricas e integração. `app/folha/export.py:23-45`, `app/folha/export.py:826-859`.
-
-O validador atual confere a estrutura das linhas e os blocos de faltas. A prevenção de dupla emissão exige contrato próprio. `app/folha/export.py:266-309`.
-
-### 9. QUEM E COMO, TETO, Proibido e Pronto
-
-O rito normal do Codex, RED, verificador, suite inteira, mutantes e opus final corresponde à mão única. O corte CODEX-VOLTOU encerrou as dispensas anteriores para voltas novas. `CLAUDE.md:163-178`, `app/docs/CORTES.md:2059`.
-
-Antes da construção:
-
-- Continua devido o dossiê técnico de mão única, com censo, contrato de entrada, matriz RED e arquivos em comum. `.claude/skills/fila-e-dossie/SKILL.md:32-35`.
-- A dispensa do LACO no teto está expressa no próprio aval. As obrigações de suite e B3 continuam vigentes. `CLAUDE.md:230-235`, `.claude/skills/paradas-e-avais/SKILL.md:20-31`.
-- O carregamento lento deve usar o feedback obrigatório da casa. `app/docs/LEIS-UI.md:56-66`.
-- O smoke humano posterior é compatível com alterações locais de templates e views. Caso a implementação toque `static/js/`, service worker ou template base, a regra de smoke humano nas duas cascas passa a ser portão. `.claude/skills/front-ui/SKILL.md:15-17`.
-- O ajuste de 500 px também integra o aceite, além das larguras 1920 e 1366. `app/docs/BACKLOG.md:3054`.
-
-### 10. ORDEM
-
-O marcador vigente da cópia é ORDEM-VIVA-1912-1012. As precedências estruturais continuam valendo. `app/docs/BACKLOG.md:8-10`, `app/docs/BACKLOG.md:2042`.
-
-Pelos anexos x_1, x_4 e x_5, a precedência adicional da Folha fica:
-
-1. PERGUNTA-CHEGOU-E-VIU.
-2. CENTRAL-DE-ACAO-GAVETA.
-3. CENTRAL-DE-ACAO-LISTA.
-4. Fatia 1 da velocidade.
-5. Fatia 1 do Haiku.
-6. FOLHA-GESTAO-ETAPA-2.
-
-Os registros anteriores confirmam as dependências da Lista e do Haiku. `app/docs/CORTES.md:2089`, `app/docs/BACKLOG.md:3049`, `app/docs/BACKLOG.md:3059`.
-
-Uma predecessora encerrada sem pouso deixa de segurar a etapa pela exceção expressa do aval. Isso não altera as dependências efetivas de código nem a prioridade estrutural. A leitura antecipada cabe em vaga ociosa. `.claude/skills/fila-e-dossie/SKILL.md:16-29`, `.claude/skills/fila-e-dossie/SKILL.md:35`.
-
-## NAO VERIFICADO
-
-- Registro literal do aval FOLHA-GESTAO-ETAPA-2-2612-0815 e do QUATRO-RESPOSTAS-2612-0620 na cópia. Foram considerados os anexos fornecidos. [nao verificado]
-- Os 581 colaboradores, impacto em produção e tempos de abertura atuais e futuros. [nao verificado]
-- Quantidade de usos de Recalcular e Reavaliar vazios, cobertura efetiva de 30 dias da auditoria e quantidade de desligados sem código Domínio válido. [nao verificado]
-- Se a lavratura mensal de todos os desligados termina exatamente na demissão. O fechamento recebe a janela da competência, enquanto a posição de rescisão já utiliza o período até a demissão. `app/ponto/services/fechamento.py:875-892`, `app/folha/services/rescisao.py:103-108`. A paridade dos valores depende da medida solicitada em B. [nao verificado]
-- Aceitação pelo Domínio de arquivos de rescisão envolvendo múltiplas empresas e o estado atual dos pousos das predecessoras. [nao verificado]
-
-_7101 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7103 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

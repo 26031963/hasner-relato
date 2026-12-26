@@ -19550,6 +19550,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**26/12 09:19:27 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:cd1a252748 (583 car., na trilha privada)
+
 **26/12 08:44:37 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:2c2823c991 (4299 car., na trilha privada)
 
 **26/12 08:09:46 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:7bac5557ce (2020 car., na trilha privada)
@@ -23780,6 +23782,7 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 09:09 HAIKU-OPERADOR-PERGUNTA: lote do teste da madrugada escrito na copia (cinco campos do pedido, sem julgamento nao e acerto, arquivos proprios por rodada). RED: 11 falhas e 25 erros em 39, os do noturno porque a funcao do nome da rodada ainda nao existia; depois 39 de 39 (lote_e/red.log e green.log). Os dois construtores e o contrato da rescisao sairam da fila 09:08
 - 09:11 HAIKU-OPERADOR-PERGUNTA: os lotes da mensageria e da madrugada gravados na copia em ca3d35616 (tres commits). 38 mutantes: 36 pegos na primeira rodada, os 2 que passaram eram falta de teste e cairam com duas frases novas (lote_e/mut.txt e mut2.txt). Faltam o core e a tela, com o Codex
 - 09:14 colhido FOLHA-GESTAO-ETAPA-2 contrato_b/r.rc (09:12 rc=0): contrato do TXT de rescisao no topo, com 2 perguntas. O Codex trouxe 4; as outras duas a sessao fechou pelo proprio aval: alcance = competencias sem TXT (138, nao os 363), e quem nao tem conta lavrada aparece sem gerar, porque o aval proibe ponto/. A segunda se baseava em 235 pessoas; conferido por competencia, 229 sao anteriores a 10/2026 e so 6 estao na janela
+- 09:21 colhido HAIKU-OPERADOR-PERGUNTA construtor_v1a/r.rc (09:20 rc=0): o nucleo das consultas curado nas 16 decisoes, gravado em 21d1995cd e lido pela sessao. O ruff acusa 4 avisos de forma na leitura das escalas, que voltam ao Codex no lote de juncao. RED e cura largados na pista (lote_a). A vaga que abriu foi para os testes da gaveta (09:21)
 - 04:21 CENTRAL-DE-ACAO-GAVETA: 8 dos 18 primeiros mutantes sobrevivem (a02, a04, a06, a07, a09, a10, b01, b03), a maioria de permissao: o codigo recusa, falta teste que prove, e o pronto do aval cobra a prova. A primeira leitura do verificador foi segurada antes de largar (superado CENTRAL-DE-ACAO-GAVETA p4/verif_v3/r.rc (04:21 rc=9)); com o placar dos 80, uma parte (k) so de testes no Codex, e so entao a leitura. Nao gasta volta do teto: a primeira leitura ainda nao houve.
 - 00:52 (26/12) DESPACHO CHEGOU-E-VIU-DOIS-PONTOS-2612-0055: conferencia -> Codex verificador (andando) | volta -> Codex construtor, em copia nova sobre a SUPERVISORES 0da974207 | verificador -> Codex | leitura final -> outro opus
 - 00:52 (26/12) DESPACHO PISTA-PESO: dossie do pouso B -> Codex (dossie_pouso_b, andando)
