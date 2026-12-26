@@ -1,3 +1,5 @@
+RESPONDIDA por clear_auto (18:52 26/12, clear feito, fila retomada pelo HANDOFF-SESSAO.md): antes: PAREI: ! CLEAR | espera Ronald
+
 RESPONDIDA por Ronald (18:33 26/12, /clear feito e "segue", retomada pelo HANDOFF-SESSAO.md): antes: PAREI: ! CLEAR | espera Ronald
 
 RESPONDIDA por Ronald (18:22 26/12, /clear feito e "segue", retomada pelo HANDOFF-SESSAO.md): antes: PAREI: ! CLEAR | espera Ronald
@@ -19615,6 +19617,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**26/12 18:53:30 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:077bc019f7 (274 car., na trilha privada)
+
 **26/12 18:41:50 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:f2a0f47d70 (765 car., na trilha privada)
 
 **26/12 18:03:54 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:112d99eeaf (49 car., na trilha privada)
@@ -24260,6 +24264,16 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 18:33 colhido CHAMADO-INTERNO-NA-GAVETA-DO-COLAB c2/r1/r.rc (18:33 rc=0): recorte verde em 40d837635, 624 testes, e os oito defeitos plantados caem, cada um pelo teste da sua porta. Do pouso faltam a suite inteira e a bateria de selos
 - 18:33 colhido CHAMADO-INTERNO-NA-GAVETA-DO-COLAB c2/volta/r.rc (18:33 rc=0): suite inteira verde no commit que pousa, 40d837635, 22098 testes. Falta so a bateria de selos, no 84 de 145 as 18:33; o pouso abre sozinho com ela verde
 - 18:36 colhido HAIKU-OPERADOR-PERGUNTA p9/mr/r.rc (18:36 rc=0): os 66 defeitos plantados em a753c1198 foram pegos, nenhum vivo. Os 25 que tocam views_ia.py e relatorios/views.py rodam de novo no commit do conserto dos imports; o construtor dele espera a bateria
+- 18:51 colhido CHAMADO-INTERNO-NA-GAVETA-DO-COLAB c2/host_v1/r.rc (18:49 rc=0): 145 selos verdes em 40d837635
+- 18:51 colhido CHAMADO-INTERNO-NA-GAVETA-DO-COLAB c2/pouso_v1/r.rc (18:50 rc=0): fatia 1 NO AR em d1c7eb650, 5 arquivos, deploy ok
+- 18:51 colhido CHAMADO-INTERNO-NA-GAVETA-DO-COLAB c2/depois/r.rc (18:50 rc=0): sonda em producao depois do pouso, chamando as portas de verdade: 513 colaboradores ativos com chamado interno, 0 com interno na gaveta, e nenhum dos 2558 internos abre pelo detalhe nem pelo endereco; os 17442 comuns seguem na gaveta; 0 erros (c2/depois/s.out)
+- 18:51 MARCO: o colaborador nao ve nem abre chamado interno do admin. Medida: 7 pousos de produto nas ultimas 24 h; as seis perguntas feitas ao Ronald entre 13:57 e 17:15 de 26/12 esperaram de 12 a 14 min cada. A fatia 2 (responder, marcar lido, contadores e aviso no celular) segue no Codex, em construtor_e2
+- 18:51 PUXADA ESMERIL-DA-FABRICA: com estes documentos gravados, crio vez_do_registro e a janela do registro abre (juncao, prova, suite e bateria); ate o pouso dele a main so recebe app/docs
+- 18:55 retomada pelo HANDOFF-SESSAO.md; CLEAR do topo marcado RESPONDIDA por clear_auto
+- 18:55 colhido ESMERIL-DA-FABRICA junta_reg6/r.rc (18:51 rc=5): o portao do merge recusou a juncao em copia, porque a leitura final ainda nao existe; a main nao foi tocada
+- 18:55 DECIDIDO PELA LEI LEIS-DA-TARDE-2911-1450 item (1) e COBPARC-ARVORE-ENSAIO-1712-0057: commit de ensaio de um pai so, com a mesma arvore da juncao, pelo gancho normal; a guarda da main segue inteira no pouso | contestavel
+- 18:55 ESMERIL-DA-FABRICA: ensaio f7c3fd234 (arvore e69055b7c, 4 arquivos, so a obra) sobre a main 018be09f4; a janela de 3 horas conta das 18:54. No ar: prova na VM (prova_reg7) e suite inteira na pista3 (inteira_reg6); a bateria larga com as duas verdes. A primeira chamada da suite saiu com rc=3 em 1 s, sem rodar teste, por eu chamar o bin/suite.sh da raiz e nao o da copia
+- 18:55 colhido ESMERIL-DA-FABRICA junta_reg7/r.rc (18:54 rc=0): a juncao de cima
 - 16:10 colhido, no ar: os selos sairam da VM as 16:09 e cinco pedidos ao Codex largaram: as duas conferencias, brief_v3a, o construtor da PWA e a sonda dos nao lidos
 - 04:21 CENTRAL-DE-ACAO-GAVETA: 8 dos 18 primeiros mutantes sobrevivem (a02, a04, a06, a07, a09, a10, b01, b03), a maioria de permissao: o codigo recusa, falta teste que prove, e o pronto do aval cobra a prova. A primeira leitura do verificador foi segurada antes de largar (superado CENTRAL-DE-ACAO-GAVETA p4/verif_v3/r.rc (04:21 rc=9)); com o placar dos 80, uma parte (k) so de testes no Codex, e so entao a leitura. Nao gasta volta do teto: a primeira leitura ainda nao houve.
 - 00:52 (26/12) DESPACHO CHEGOU-E-VIU-DOIS-PONTOS-2612-0055: conferencia -> Codex verificador (andando) | volta -> Codex construtor, em copia nova sobre a SUPERVISORES 0da974207 | verificador -> Codex | leitura final -> outro opus

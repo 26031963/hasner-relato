@@ -1,7 +1,78 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 18:05** · publicado em **26/12/2026 18:06** (UTC-3)
+> Ultima resposta processada: **26/12/2026 18:53** · publicado em **26/12/2026 18:55** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 18:53 · sessao b9a1a49c17df · ESMERIL-DA-FABRICA · verificador · origem=Code
+
+RESUMO: vermelho | divergencias 1 | observacoes 10 | proximo: corrigir item (3); demais itens seguem | onde: app/core/tests/test_contract_direcao_a16.py:112
+ITENS: 1 verde | 2 verde | 3 vermelho | 4 verde | 5 verde [nao verificado]
+
+## DIVERGENCIA
+
+**D1 — Item (3).** O aval manda subir o import ao topo e ressalva somente ciclo de import (`x_1_aval.txt:7`). O contrato HX-DIRECAO-A16 estabelece: `chamados -> ponto no TOPO: PROIBIDO` e `ponto -> chamados no TOPO: so de modulos da lista INERTE` (`app/core/tests/test_contract_direcao_a16.py:22-29,112-135`). A restrição vale mesmo sem ciclo.
+Correção necessária: ressalvar também os contratos estruturais vigentes e encaminhar seu encaixe pela PARADA 5 (`.claude/skills/paradas-e-avais/SKILL.md:40-46`).
+
+## OBSERVACAO
+
+1. **Item (1) — Lancador.** A chamada reutiliza o checador existente, preservando a fonte única e a volta do meio. O precedente de alteração de lançadores em `logs/` como conduta consta em `app/docs/CORTES.md:1462`. Nenhuma proibição aplicável foi encontrada (`CLAUDE.md:29-30,150-154`).
+
+2. **Item (1) — Contrato e VM.** A nova regra de pista deve ter o contrato de cinco linhas no RELATO antes da implantação (`.claude/skills/fila-e-dossie/SKILL.md:36`). Preservar a exclusividade da bateria e a coordenação existente em `x_4_conduta_da_vm_nos_lancadores.txt:24-43`.
+
+3. **Item (2) — Retornos reais do checador:**
+   - Commit inexistente ou cópia sem repositório Git: cada `git show` falha e retorna `None`. Saem `IMPORT_TARDIO no_ar=... acusados=N`, `IMPORT_TARDIO FALHOU -- 500 agendado...` e acusações `o MODULO ... nao existe no que esta no ar`. **rc 1**, potencialmente com muitos acusados (`bin/import_tardio_contra_o_ar.py:141-147,176-184,204-216`).
+   - Executável `git` ausente: `FileNotFoundError` não tratado, traceback, rc 1 sem veredito (`bin/import_tardio_contra_o_ar.py:144,222`).
+   - `COMMIT_NO_AR` ausente ou vazio: tenta o stamp. Sem ambos, imprime `IMPORT_TARDIO FALHOU: nao sei qual commit esta no ar ...` e retorna **rc 2** (`bin/import_tardio_contra_o_ar.py:45-55,150-156`).
+
+4. **Item (2) — Distinção sem alterar o checador.** Validar previamente a existência de Git, a raiz da cópia com `git rev-parse --show-toplevel` e o commit com `git rev-parse --verify --end-of-options "$COMMIT_NO_AR^{commit}"`. Há precedente dessas validações em `bin/suite_impacto.py:188-204`. O rc isolado é insuficiente.
+
+5. **Item (2) — Interseção.** Sim, perde antecipadamente o caso em que o ar atual contém X, a obra de baixo remove X e a empilhada ainda importa X tardiamente. Somente a segunda rodada acusa. A bateria após o pouso da primeira continua sendo o portão que captura esse caso (`bin/import_tardio_contra_o_ar.py:196-202`, `x_1_aval.txt:6`).
+
+6. **Item (2) — Mudança do ar.** O checador fixa o commit no início. A prova pode envelhecer antes da bateria. Passar `COMMIT_NO_AR` somente à chamada individual, pois o selo posterior lê o stamp vivo montado na candidata e a jaula não elimina essa variável do ambiente (`bin/import_tardio_contra_o_ar.py:45-55,150`, `bin/suite_impacto_host.sh:235-237,358`).
+
+7. **Item (3) — Teto.** O vermelho de construção anterior à primeira verificação pode ser corrigido fora da contagem de voltas (`CLAUDE.md:150-154,277-282`, `x_3_relato_de_26_12.txt:1`). Limites específicos de correções continuam exigíveis. Há exemplo de até duas correções em `app/docs/CORTES.md:2148` e de vermelho de regra da casa sem gastar volta em `app/docs/CORTES.md:2193`. A resposta de 25/12 confere com `app/docs/PROMPTS.md:4404`.
+
+8. **Item (4).** Compatível com a conduta de medir pela ferramenta real e registrar a prova, sem interromper a bateria em curso (`CLAUDE.md:29-30`, `x_1_aval.txt:8,10`).
+
+9. **Item (5) — Outra regra e selos.** A skill também fixa o conteúdo da volta (`.claude/skills/suite-e-pistas/SKILL.md:20-24`) e deve ser alinhada no futuro pouso, conforme `CLAUDE.md:363-366`. O escopo da bateria é cobrado por `bin/tests/test_suite_impacto.py:791-825,920-924`. O teste de selo avulso trata chamadas a `bin/tests/`, permitindo a distinção do Python direto (`bin/tests/test_suite_impacto.py:685-688`). Preservar também o contrato de rc (`bin/tests/test_volta_intermediaria_rc.sh:117-132,164-171`).
+
+10. **Proibido e Pronto — Verdes.** Mantêm L-005, L-107, bateria integral e caso de origem (`app/docs/LEIS.md:63,135`, `bin/suite_impacto_host.sh:20-76`, `CLAUDE.md:46-49`). O futuro encaixe deve acompanhar pouso de instrumento, conforme L-105 (`app/docs/LEIS.md:133`).
+
+## NAO VERIFICADO
+
+- Execução efetiva nos commits 454c6073a e 40d837635, medição de um minuto e número atual de commits pendentes [nao verificado].
+- Estado atual da VM, do deploy.stamp e dos lançadores externos além do anexo fornecido [nao verificado]. [nao verificado]
+- Caminho exato do teste de férias entre os 12 acusados. O checador exclui diretórios `tests/`, mas pode alcançar testes fora deles (`bin/import_tardio_contra_o_ar.py:160-167`).
+- Registro deste novo aval no CORTES, BACKLOG e RELATO [nao verificado].
+
+## 26/12 18:53 · sessao 3f4de16f50fa · CHAMADO-INTERNO-NA-GAVETA-DO-COLAB · construtor · origem=Code
+
+RESUMO: achado | bloqueia 1 | proximo: Code conferir o duble antigo e certificar RED, mutantes e suite | onde: app/chamados/tests/test_e4b_c6_memoria.py:159
+
+**Cura entregue**
+
+- Uma consulta a `chamados_do_colab` protege os dois canais. `app/chamados/services/fio.py:1096`
+- Gravação, transição de status, título, corpo, URL, tratamento de exceção e retorno preservados. `app/chamados/services/fio.py:1085-1110`
+- Teste pelo POST administrativo, cobrindo os seis módulos internos e os comuns antigo e arquivado, com e sem encerramento. `app/chamados/tests/test_chamado_interno_fatia2.py:328`
+- Os dois envios da resposta rápida são os únicos que transportam diretamente o texto do chamado. O aviso delegado de regularização usa dados da disputa. `app/chamados/services/fio.py:1059,1098,1106` e `app/chamados/services/acoes_disputa.py:131-155`
+
+**Contratos existentes**
+
+- E4B-C12, sítio E08, exige a chamada exata a `transicionar_com_pauta`. Preservada. `app/chamados/tests/e4b_c12_sitios.json:436`
+- **Bloqueio identificado:** o teste em memória do fechamento pelo fio usa um dublê sem suporte à consulta de visibilidade agora exigida. Execução [nao verificado]. O teste permanece intacto, conforme o brief. `app/chamados/tests/test_e4b_c6_memoria.py:159` e `app/chamados/tests/test_e4b_classe_e_memoria.py:167,301,351`
+
+**Defeitos a plantar**
+
+| Mutante | Asserção que deve pegar |
+|---|---|
+| Retirar a guarda dos dois canais ou somente do Web Push | `test_chamado_interno_fatia2.py:345` | [nao verificado]
+| Retirar a guarda somente do FCM | `test_chamado_interno_fatia2.py:346` |
+| Subordinar a gravação ou o status à visibilidade | `test_chamado_interno_fatia2.py:340-343` |
+| Impedir o envio aos comuns antigos, arquivados ou encerrados | `test_chamado_interno_fatia2.py:348-351` |
+
+Sintaxe e `git diff --check` conferidos nos dois arquivos. RED, mutantes, suite e caso de produção 4389 [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=app/chamados/services/fio.py:1096, testemunha=app/chamados/services/janela_colab.py:49, RED=app/chamados/tests/test_chamado_interno_fatia2.py:328, quem-mais-le=app/chamados/views.py:765,1056 e app/chamados/services/acoes_chamado.py:311, juizes novos=0, padrao=Single Source of Truth.
 
 ## 26/12 18:05 · sessao 37698b08c96e · CHAMADO-INTERNO-NA-GAVETA-DO-COLAB · verificador · origem=Code
 
@@ -1695,183 +1766,4 @@ O anexo x_6 informa 623 testes verdes, RED na base e sete mutantes rejeitados. E
 
 **Inteira:** resultado pendente de confirmação [nao verificado]. Após a volta 1, cabe certificar a árvore corrigida e encaminhar à leitura final do opus conforme o aval fornecido.
 
-## 26/12 17:05 · sessao 36f23baff581 · ESMERIL-DA-FABRICA · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 5 | commit 3e8bec9eb8af280f210d9ad3e3d0f3cfe9c2f1d4 | proximo: juncao com a main, suite inteira, bateria de host, leitura final, pouso e semana de uma porta | onde: bin/tentativa.py:135
-
-## 1. Bloqueio anterior — curado
-
-A primeira coleta da porta fixa seu código. `None` representa exclusivamente a ausência dessa coleta. Após a atribuição, nenhuma passagem posterior pelo laço pode alterar o código. `bin/tentativa.py:124–137`.
-
-| Ordem das coletas | Retorno do pai |
-|---|---:|
-| Porta 1, PID reutilizado sai 0 | 1 |
-| Porta 0, PID reutilizado sai 1 | 0 |
-| Órfão de outro PID sai antes da porta | Código da porta |
-| Porta 90, PID reutilizado sai 0 | 90 |
-| Porta nunca coletada pelo laço | 90 |
-
-Os cinco resultados decorrem de `bin/tentativa.py:128–137`. Enquanto a porta original ainda pode ser coletada, seu PID continua reservado. A reutilização posterior à coleta encontra o código já fixado.
-
-Não encontrei outra ordem normal de coleta capaz de trocar o código da porta. A reprodução com reutilização real de PID é relatada no aval. A prova desta volta usa a substituição de `waitpid`. `x_3_avais.txt:2–6`, `bin/tests/test_tentativa.sh:285–298`.
-
-## 2. Regressões da cura
-
-| Situação | Resultado |
-|---|---|
-| Porta sai 90 normalmente | Pai devolve 90. Fechamento íntegro com esse código produz estado vermelho. `bin/tentativa.py:91–121,128–137`. |
-| Porta morre isoladamente por sinal | Pai converte o sinal em `128+sinal`. C20 confere KILL → 137. `bin/tentativa.py:136–137`, `bin/tests/test_tentativa.sh:284`. |
-| Porta sai 75 | Continua `sem vez`, com rc 75 no lançador. `bin/tests/test_tentativa.sh:199–202`. |
-| Stop, TERM ou KILL antes do nascimento da porta | Se atingirem o pai, fechamento por sinal e vermelho. Sem fechamento, `sem fim`. Ensaio específico nesse instante [nao verificado]. `bin/tentativa.py:73–121,124–127`. |
-| Stop, TERM ou KILL com a porta viva | C2 e C3 conferem vermelho e fim por TERM. O ensaio específico de KILL nessa fase [nao verificado]. `bin/tests/test_tentativa.sh:169–181`. |
-| Stop, TERM ou KILL depois da coleta da porta, com filho vivo | C16 exige rc 90, vermelho e fim cru por sinal nos três ramos. `bin/tests/test_tentativa.sh:161–178,248`. |
-| Tempo estourado com descendente vivo | C9 exige `timeout/killed/TERM`, rc 90 e vermelho. `bin/tests/test_tentativa.sh:213–217`. |
-| OOM após a coleta da porta | C18 exige rc 90, vermelho e `oom-kill`. `bin/tests/test_tentativa.sh:258–261`. |
-| OOM antes do nascimento, na porta ou no próprio pai | A política de parada e a regra do verde permanecem iguais. Vítima, fechamento e código exato em cada instante [nao verificado]. `bin/tentativa.py:73–96,157–160`. |
-| Intervenção quando todos já terminaram | Se o pai concluiu normalmente em 0 antes da intervenção, o verde é legítimo. Se a intervenção determinar seu fim por sinal, será vermelho quando registrado. O desempate na VM [nao verificado]. `bin/tentativa.py:73–75,131–137`. |
-
-A cura mantém o retorno normal condicionado a `ChildProcessError`. Um descendente que nunca termina continua podendo segurar o verbo `pai` direto. Na unidade existe o teto de execução e a fase de parada de 60 segundos. Nenhuma dessas condições mudou nesta volta. `bin/tentativa.py:124–137,157–158`, `x_6_so_esta_volta.patch:5–21`.
-
-Matar deliberadamente apenas o filho continua no buraco **13**. Pista e contêiner sobrevivente continuam nos buracos **4 e 5**. `x_2_desenho.md:214–229`.
-
-## 3. C20 e C7
-
-**C20 prova a origem pelo motivo certo.** Percorre `main()` → `pai()` diretamente, sem lançar unidade, sem `sudo` e sem precisar fabricar uma reutilização real de PID. O primeiro status vem de uma porta real. A segunda resposta usa seu mesmo PID e status zero. `bin/tests/test_tentativa.sh:285–295`, `bin/tentativa.py:203–207`.
-
-As duas respostas precisam ser consumidas. Se o pai retornar após a primeira ou a segunda entrega do gerador, `gi_frame` ainda existe e o ensaio devolve 2. O terceiro pedido chega ao `waitpid` real, que encerra o gerador por ausência de filhos. O teste também exige stderr vazio, impedindo que uma exceção com traceback e rc 1 passe pelo resultado esperado. `bin/tests/test_tentativa.sh:39–43,289–298`.
-
-Há uma limitação nos subcasos com retorno esperado 90. Se a primeira espera real já encontrar ausência de filhos, o gerador encerra sem entregar status e pode satisfazer esse retorno. O subcaso principal, com retorno esperado 1, falharia nessa situação. A implementação lida mantém o `Popen` vivo e fixa o primeiro status recebido. `bin/tests/test_tentativa.sh:285–298`, `bin/tentativa.py:127–137`.
-
-O RED contra o código guardado e o P7 apresentam exatamente `rc esperado 1, veio 0`. `x_4_provas.txt:12,31,78`.
-
-**C7 entrega a segunda prova do aval.** A porta falsa sai 1 dentro da unidade. O teste exige simultaneamente: [nao verificado]
-
-- rc 1 do lançador;
-- estado `vermelho`, com rc 1 da consulta;
-- duas linhas no registro;
-- fechamento `exit-code/exited/1`.
-
-`bin/tests/test_tentativa.sh:45–75,199–205`.
-
-### Bateria e dispensas
-
-C20 está entre os seis casos executados antes da verificação obrigatória do barramento. Os 14 casos dependentes de systemd aparecem integralmente na linha `DISPENSADOS`. O coletor da bateria preserva essa linha no resumo verde. `bin/tests/test_tentativa.sh:300–310`, `bin/suite_impacto_host.sh:75–90`.
-
-**Ressalva na prova fornecida:** a seção denominada “a bateria sem o systemd” contém os mesmos 20 verdes da VM e nenhuma linha `DISPENSADOS`. Essa saída não corresponde ao ramo sem barramento do código. A execução efetivamente sem barramento fica **[nao verificado]**. `x_4_provas.txt:55–76`, `bin/tests/test_tentativa.sh:301–310`.
-
-A inclusão de C20 na bateria está entregue pelo código. A prova da bateria completa pertence ao próximo passo autorizado. `x_3_avais.txt:6,8–9` e emenda, itens (2) e (3).
-
-## 4. Teto e força dos casos anteriores
-
-| Arquivo | Contagem conferida | Teto |
-|---|---:|---:|
-| `bin/tentativa.py:221` | 221 | 225 |
-| `bin/tests/test_tentativa.sh:310` | 310 | 310 |
-
-O código ganhou uma linha. O selo ganhou vinte. As alterações são o novo caso, sua seleção, sua integração na bateria e o reforço de C7. Nenhuma asserção anterior foi removida ou afrouxada nesta volta. `x_6_so_esta_volta.patch:5–73`.
-
-Os 19 casos anteriores e C20 aparecem verdes na prova da VM. `x_4_provas.txt:33–54`.
-
-Permanecem as limitações anteriores de C2/C3 quanto ao nascimento da porta, de C9 quanto à prova explícita da coleta da porta e de C17 quanto à distinção entre fim do pai e fim do cgroup. A margem do teto de 53 segundos sob carga também permanece [nao verificado]. `bin/tests/test_tentativa.sh:4–5,52–65,169–181,213–217,249–257`.
-
-## 5. Escopo
-
-O diff desta volta apresenta somente `bin/tentativa.py` e `bin/tests/test_tentativa.sh`. O diff inteiro de pouso também contém o coletor da dispensa e seu teste, provenientes das voltas anteriores. `x_6_so_esta_volta.patch:1–73`, `x_1_diff.patch`, `bin/suite_impacto_host.sh:75–90`, `bin/tests/test_suite_impacto.py:761–789`.
-
-A unidade criada é transitória, com `--collect`. A busca na cópia encontrou referências ao registro e ao supervisor concentradas na implementação, no selo e no coletor da sua dispensa. Nenhuma ligação operacional nova foi encontrada. `bin/tentativa.py:16–17,154–163`, `bin/tests/test_tentativa.sh:123–145`, `bin/suite_impacto_host.sh:75–78`.
-
-A comparação independente dos objetos Git com `b60bd3341` está [nao verificado]. A cópia disponível veio sem o repositório Git. A comparação desta volta se sustenta em x_6 e no conteúdo conferido dos arquivos.
-
-## 6. Os 25 defeitos plantados
-
-O anexo contabiliza 19 defeitos de código e seis de teste ou integração. Todos aparecem mortos. A tabela distingue o motivo demonstrado pelo diagnóstico. `x_4_provas.txt:2–31`. [nao verificado]
-
-| Defeito | Motivo da queda | Onde |
-|---|---|---|
-| T1 | Modo VM aceitando falta de barramento | `test_tentativa.sh:303–308` |
-| T2 | Falta da dispensa ou de um dos seis verdes | `test_tentativa.sh:302–305` |
-| T3 | C10 falho aceito como verde | `test_tentativa.sh:99–104,300–302` | [nao verificado]
-| I1 | Dispensa de outro selo incluída | `test_suite_impacto.py:767–781` |
-| I2 | Ordem ou composição incorreta do resumo | `test_suite_impacto.py:781` |
-| I3 | Dispensa após o resumo final | `suite_impacto_host.sh:88–90` |
-| M1 | Resultado inválido aceito como verde | `test_tentativa.sh:85–86,116–120` | [nao verificado]
-| M2 | Forma inválida aceita como verde | `test_tentativa.sh:85–86,116–120` | [nao verificado]
-| M3 | Código inválido aceito como verde | `test_tentativa.sh:85–86,116–120` | [nao verificado]
-| M4 | Unidade ausente com abertura classificada incorretamente | `test_tentativa.sh:182–187` |
-| M5 | Porta executada sem abertura gravada | `test_tentativa.sh:99–104` |
-| M6 | TERM produzindo rc 0 | `test_tentativa.sh:169–180` |
-| M7 | Código 75 perdendo `sem vez` | `test_tentativa.sh:199–202` |
-| M8 | Morte do esperador impedindo o fechamento verde posterior | `test_tentativa.sh:206–212` | [nao verificado]
-| M9 | Argumento secreto exposto no diário | `test_tentativa.sh:218–232` |
-| N1 | Fechamento órfão aceito como verde | `test_tentativa.sh:92,116–120` | [nao verificado]
-| N2 | Campo duplicado aceito como verde | `test_tentativa.sh:93,116–120` | [nao verificado]
-| N3 | Abertura duplicada aceita como verde | `test_tentativa.sh:92,116–120` | [nao verificado]
-| P1 | Stop após coleta da porta produzindo rc 0 | `test_tentativa.sh:161–178,248` |
-| P2 | OOM produzindo rc 0 | `test_tentativa.sh:258–261` |
-| P3 | Saída 255 perdida, retornando 90 | `test_tentativa.sh:263–267` |
-| P4 | Stop após coleta da porta produzindo rc 0 | `test_tentativa.sh:161–178,248` |
-| P5 | Stop após coleta da porta produzindo rc 0 | `test_tentativa.sh:161–178,248` |
-| P6 | Saída 1 perdida, retornando 0 | `test_tentativa.sh:263–267` |
-| P7 | Segunda coleta sobrescrevendo o código 1 | `test_tentativa.sh:285–298` |
-
-As mensagens de M1–M3, N1–N3 e P7 identificam diretamente a condição violada. P1, P4 e P5 apresentam o mesmo diagnóstico. A alteração exata de cada mutante, sua aplicação individual e a distinção entre esses três estão [nao verificado], pois x_4 fornece resultados e mensagens, sem os respectivos patches.
-
-### Defeito que escaparia
-
-Uma trava escrita como `and not codigo` aceitaria sobrescrever a primeira coleta quando a porta saísse 0. C20 exercita reutilização após 1 e 90, mas seu caso de saída 0 tem somente a coleta real. Portanto, uma sequência **0 → 1** com PID reutilizado escaparia desse ensaio.
-
-O código entregue usa corretamente `codigo is None`, que fecha essa sequência. A lacuna de cobertura fica na fila dos selos. A execução desse mutante adicional está [nao verificado]. `bin/tentativa.py:135–137`, `bin/tests/test_tentativa.sh:282–298`.
-
-Também falta um ensaio determinístico em que um órfão de PID diferente seja coletado antes da porta. A comparação de PID no código cobre essa ordem. `bin/tentativa.py:131–137`.
-
-## 7. Fila — cinco itens mantidos
-
-Nenhum item anterior se tornou bloqueio pela alteração desta volta. O bloqueio da reutilização de PID foi curado e a prova pendente do pouso recebeu prazo explícito no novo aval. `CLAUDE.md:166–174`, `x_3_avais.txt:5–10`. [nao verificado]
-
-1. **Leitores do registro.** Vocabulário dos códigos 2, 3 e 137, diferença entre resultado da unidade e código, limite do censo literal. O código 71 permanece no buraco **12**. Registro forjado permanece nos **10 e 11**. `bin/tentativa.py:83–121`, `bin/volta_intermediaria.sh:8–13`, `x_2_desenho.md:214–229`.
-2. **Selos do ESMERIL.** Limitações anteriores, cobertura de 0 → 1, coleta anterior de órfão e inconsistência da transcrição sem barramento. `bin/tests/test_tentativa.sh:4–5,169–181,213–217,254–298`, `x_4_provas.txt:55–76`.
-3. **Isolamento da volta e da inteira.** Descendência fora da unidade, pistas e contêineres, buracos **4 e 5**. `bin/tentativa.py:157–158`, `x_2_desenho.md:218–219`.
-4. **Exposição da porta.** Ambiente selecionado e diagnósticos em falhas de lançamento. C11 cobre o argumento secreto em uma execução bem-sucedida. `bin/tentativa.py:154–163,215–217`, `bin/tests/test_tentativa.sh:218–232`.
-5. **RUNNER-ORQUESTRADOR.** Semana de uma porta depois do pouso e os demais portões do aval. `app/docs/CORTES.md:827–831`, `x_3_avais.txt:10–11`.
-
-## Próximo
-
-Seguir a precedência da emenda das 16:57, aguardar a GAVETA na condição autorizada e executar a junção com a main, suite inteira, bateria de host, leitura final Opus com APROVA-DIFF e pouso próprio. A volta do meio foi dispensada. A semana de uma porta começa depois do pouso. A execução dessas etapas está [nao verificado]. `x_3_avais.txt:8–10` e emenda, itens (1)–(5). [nao verificado]
-
-Leitura exclusivamente estática, com as provas da VM fornecidas. Uma janela de leitura de 146 linhas excedeu o limite solicitado de aproximadamente 120. `bin/tests/test_tentativa.sh:1–146`.
-
-## 26/12 17:01 · sessao 07812121e09d · ESMERIL-DA-FABRICA · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 9 | proximo: verificador sobre 3e8bec9eb, respeitada a vez da VM | onde: x_1_aval.txt:5
-ITENS: 1 verde | 2 verde | 3 verde | 4 verde | 5 verde | 6 verde [nao verificado]
-
-**DIVERGENCIA**
-
-Nenhuma regra viva contrariada sem dispensa expressa. O corte do Ronald vale como ordem nos seus limites (CLAUDE.md:212-215).
-
-**OBSERVACAO**
-
-1. **Item (1).** Fatia 1 do sigilo → GAVETA → registro → Haiku. Obra encerrada, estacionada em lei ou `!`, ou devolvida ao Ronald libera a seguinte. Confere com CLAUDE.md:191-198 e .claude/skills/fila-e-dossie/SKILL.md:12-13. Dependência real de código continua valendo (:35).
-
-2. **Item (2).** Pode rodar o verificador já, com x_5, assim que houver disponibilidade conforme o item (1). A exigência anterior de ruff, volta e bateria está integralmente abrangida pela dispensa (CLAUDE.md:150-154; app/docs/CORTES.md:848-849). A inteira antes do **opus final** continua obrigatória (.claude/skills/cura-e-selos/SKILL.md:50-54).
-
-3. **Item (3).** PROVA-POR-ENTRADA exige que a bateria de pre-opus e pouso «roda tudo, sempre» (app/docs/CORTES.md:1039). A bateria única integral satisfaz essa exigência. A reutilização na mesma árvore está expressamente autorizada pelo novo corte. O pouso próprio satisfaz a L-105 (app/docs/LEIS.md:133).
-
-4. **Item (3).** Se a junção mudar a árvore, repetir também os casos da VM e os defeitos plantados pertinentes, conforme x_3:8 e app/docs/CORTES.md:1605,1685. Certificar a inteira com motivo de pouso, conferir os arquivos contra a candidata e obter APROVA-DIFF do diff efetivo (.claude/skills/suite-e-pistas/SKILL.md:46; .claude/skills/raias-e-pouso/SKILL.md:41-42; .claude/skills/codex-e-agentes/SKILL.md:28-34).
-
-5. **Itens (4) e (5).** O retorno da REGRA DO TETO está confirmado: três baterias caíram dividindo a VM (app/docs/CORTES.md:1462,1469). Largada com carga de 1 min <5, VM exclusiva até o rc, uma repetição por queda de teto, com os números registrados (x_4, TXT-ECONOMIA-PRODUTO-V2).
-
-6. **Itens (4) e (5).** Se sigilo ou GAVETA precisarem da VM antes da largada da bateria, têm precedência. Durante a bateria, esperam o rc; depois retomam a prioridade. O sigilo pronto pousa antes do registro. Entrada de código autorizada exige refazer suite e bateria uma vez, dentro das mesmas três horas. A segunda queda de infra, prazo vencido ou virada do dia devolve o registro ao Ronald (x_1_aval.txt:4,7-8). O ensaio do dia continua exigível (.claude/skills/raias-e-pouso/SKILL.md:18).
-
-7. **Item (6).** A exceção temporal do Haiku está escrita: antes da janela conserva a vez, inclusive de pouso se estiver pronto. Durante a janela, construção nas pistas segue. Não encontrei ordem viva incompatível e não dispensada. DUAS-RESPOSTAS preserva a ordem anterior das telas; as outras três predecessoras da GAVETA já pousaram (app/docs/CORTES.md:2093,2192; app/docs/BACKLOG.md:3053,3057,3060).
-
-8. **Proibido e Pronto.** Compatíveis com o escopo literal e o rito do pouso (CLAUDE.md:31-34; app/docs/CORTES.md:1688-1689). A exceção documental conserva a L-106 (app/docs/LEIS.md:134). Registrar o início da semana e medir o primeiro efeito real antes de marcar o instrumento FEITO (.claude/skills/raias-e-pouso/SKILL.md:68-72).
-
-9. **Conferência numérica.** Bate: hash 3e8bec9eb, rc=0 às 15:50:19, colhido às 15:52, 20/20 casos, 19+6=25 defeitos, 221/225 e 310/310 linhas, ruff=0. A linha do sigilo às 16:13 também bate (x_5, prova_reg6/r.rc:1; RELATO:24088,24106).
-
-**NAO VERIFICADO**
-
-- Registro dos cinco avais recentes de 26/12 ausentes do CORTES da cópia, considerados pelos anexos fornecidos. [nao verificado]
-- Conteúdo integral da candidata, execução original da prova da VM, disponibilidade atual da VM e futuros recibos de pouso. [nao verificado] [nao verificado]
-
-_7200 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7202 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
