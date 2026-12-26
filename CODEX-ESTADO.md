@@ -1,7 +1,228 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 06:58** · publicado em **26/12/2026 06:57** (UTC-3)
+> Ultima resposta processada: **26/12/2026 07:04** · publicado em **26/12/2026 07:03** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 07:04 · sessao f63ef39cb65a · CENTRAL-DE-ACAO-GAVETA · leitura · origem=Code
+
+RESUMO: D | proximo: perguntar ao Ronald o alcance do item (4) | onde: app/docs/CORTES.md:2037,2040,2044,2050
+
+**B7 procede.** Existe uma lacuna de autorização sobre como alcançar o `gps_ausente` mantendo-o como auditoria sem verbo.
+
+| Opção | Veredito |
+|---|---|
+| A | Insuficiente. O item (4) exige ações utilizáveis. O teste chama diretamente a função de apresentação. `CORTES.md:2040`, `app/chamados/tests/test_resolver_decide.py:489-498` |
+| B | O caminho pelo espelho inexiste na cópia. Sua implementação exigiria tratar um caso fora do lado de trabalho estabelecido pelo item (1). `CORTES.md:2037`, `app/chamados/views_resolver.py:184-212` |
+| C | Fere a partição aprovada e o Proibido. `CORTES.md:1940,2050` |
+| D | Cabe ao Ronald esclarecer o alcance da entrega. `CLAUDE.md:197-207` |
+
+### Produtor e encerramento
+
+**Um produtor automático dedicado**, `verificar_geofence`, com três sítios chamadores (`app/ponto/services/geofence.py:254,344`, `app/api/views.py:782`, `app/api/views_core.py:771`, `app/ponto/services/triagem_batida.py:771`).
+
+- Nasce quando existe posto e pelo menos uma coordenada da batida é ausente ou falsa, inclusive zero. `app/ponto/services/geofence.py:126-146,269-280`
+- Havendo chamado vivo da mesma subcategoria, agrega a ocorrência. Caso contrário, cria o chamado, sujeito à guarda de nascimento. `app/ponto/services/geofence.py:357-403`
+- Nasce como `registrado`, sem verbo. `app/chamados/models.py:1149-1172`, `app/chamados/catalogo/natureza.py:58-64`
+- A abertura manual genérica também aceita o módulo cadastrado recebido no POST. Seu uso efetivo para `gps_ausente` em produção é [nao verificado]. `app/chamados/views.py:171-179`, `app/chamados/services/abertura.py:49-64`
+
+Quem o resolve hoje é o gestor pelo detalhe do chamado, autorizando com ou sem advertência. A porta transiciona `registrado` para `em_analise` e depois para `resolvido`. `app/chamados/views.py:577-578`, `app/chamados/services/acoes_chamado.py:189-244`
+
+### B tem caminho real pelo calendário?
+
+**Não. Há dois impedimentos independentes.**
+
+1. O produtor grava `batida_id`, sem `data_turno`. O catálogo declara a chave de data como `None`. A associação automática à célula consulta somente os degraus fortes do juiz, que excluem `batida_id`. Portanto, o chamado nasce sem célula vinculada. `app/ponto/services/geofence.py:383-401`, `app/chamados/catalogo/modulos.py:162`, `app/chamados/models.py:1325-1342`, `app/chamados/juizes.py:131-136`
+2. O calendário indexa chamados por `data_turno` ou célula vinculada. Mesmo que encontre um registro legado por essas vias, na gaveta o botão somente aparece se sua chave pertencer aos casos carregados pela fila. `app/colaboradores/services/calendario.py:638-662`, `app/templates/colaboradores/partials/_calendario_grade.html:121`, `app/chamados/views_resolver.py:212`
+
+O juiz existente consegue procurar o dia pelo `batida_id`. Isso possibilita uma implementação técnica de B, mas permanece a questão do alcance dos registros sem lado de trabalho. `app/chamados/juizes.py:133-136`, `app/docs/CORTES.md:2037`
+
+### Lei viva consultada
+
+| Lei ou corte | Aplicação |
+|---|---|
+| L-001 e L-002 — `app/docs/LEIS.md:59-60` | Exigem consumir os juízes existentes de dia e verbo. |
+| L-003 — `app/docs/LEIS.md:61` | Exige medir na fonte. O total específico de `gps_ausente` em produção é [nao verificado]. |
+| L-004 — `app/docs/LEIS.md:62` | Impede ampliar o escopo literal do aval. |
+| L-007 — `app/docs/LEIS.md:65` | Determina reutilizar a porta de decisão existente. |
+| L-070 — `app/docs/LEIS.md:99` | O teste isolado da apresentação não comprova a chegada ao caso pela tela. |
+| L-081 — `app/docs/LEIS.md:110` | A cura mais restritiva pressupõe uma alternativa que cumpra o contrato. A e B ainda não demonstram isso. |
+| L-117 — `app/docs/LEIS.md:140` | Veda propor lei nova. |
+| CENTRAL-DE-ACAO-LEITURA — `app/docs/LEIS.md:748` | Preserva o universo e a partição da Central. |
+| CENTRAL-DE-ACAO-MAPA-DA-TROCA — `app/docs/LEIS.md:749` | Estabelece a divisão entre ação e auditoria. |
+| CENTRAL-DE-ACAO-GAVETA-RESOLVE — `app/docs/LEIS.md:750` | Exige decisão dentro da gaveta pelas portas atuais. |
+| REGISTRADO-NAO-E-VIVO — `app/docs/BACKLOG.md:925` | Confirma que auditoria registrada permanece viva, sem ação devida. |
+| CENTRAL-DE-ACAO-GAVETA e DEPOIS — `app/docs/BACKLOG.md:3048,3050` | Registram o escopo da fatia sem definir a entrada da auditoria na gaveta. |
+| LEI-SO-QUANDO-NOVA — `CLAUDE.md:203-207` | Autoriza perguntar diante da lacuna real após conferir as leis candidatas. |
+
+**Pergunta ao Ronald:** o item (4) autoriza abrir o `gps_ausente` pelo espelho como caso avulso, fora da fila e das pílulas, inclusive quando ele é o único chamado da pessoa? `app/docs/CORTES.md:2037,2040,2044`
+
+O dado raspado não informa quantos colaboradores estão nessa condição. [nao verificado]
+
+## 26/12 06:59 · sessao e268cb065ed4 · CENTRAL-DE-ACAO-LISTA · censo · origem=Code
+
+RESUMO: achado | perguntas de lei 1 | proximo: RED da lista e extracao da frase comum, respondida a pergunta 1 para Chegou e viu | onde: app/chamados/services/resolver_caso.py:216
+
+# Dossiê — CENTRAL-DE-ACAO-LISTA
+
+Hash declarado: `7877f8a54a7fca4b11c8ed0682be56004d32871d`. [nao verificado]
+
+O censo considera o código da cópia atual. A gaveta de decisão e o serviço Chegou e viu estão presentes. A situação dos respectivos pousos em produção permanece [nao verificado]. `app/chamados/views_resolver.py:173-226`, `app/chamados/services/pergunta_no_aparelho.py:26-81`.
+
+## 1. MAPA
+
+### Formação da lista
+
+| Função | O que faz hoje | Consultas |
+|---|---|---|
+| `_exige_acesso` | Exige gestão e `ver_saude_sistema`. | Gestão por `is_staff` ou consulta de grupos. RBAC usa permissões da conta. `app/chamados/views_resolver.py:41-44`, `app/chamados/views.py:41-44`, `app/colaboradores/mixins.py:322-332`. |
+| `_leitura` | Normaliza `q`, posto, praça e datas. Confere empresa, lado e motivo. | Uma leitura das empresas visíveis. `app/chamados/views_resolver.py:55-62`. |
+| `_pendencia_de_he` | Confere permissão e solicita à Gestão de HE os recortes da Central. | Uma leitura de empresas, mais consultas por empresa e competência. `app/chamados/views.py:858-870`, `app/ponto/services/gestao_he.py:459-527`. |
+| `chamados_por_lado` | Usa `qs_vivos` e `particionar_verbos`. Validar e Decidir entram em Resolver. Cobrar entra em Cobrar. | Três leituras principais da partição, em lote. `app/chamados/services/resolver.py:26-40`, `app/chamados/services/raiox.py:65-73,150-175`, `app/chamados/services/verbos.py:30-62`. |
+| `casos_de_chamado` | Cria um caso por chamado, trazendo colaborador, empresa, posto, praça e célula. | Uma consulta em lote, quando existem IDs. `app/chamados/services/resolver.py:43-54`. |
+| `casos_de_he` | Cria um caso por pessoa e dia pendente acima do limite. Usa os recortes de HE da Central. | Até duas cargas cadastrais, mais `itens_sem_decisao` por recorte. Este último conserva o custo existente por pessoa. `app/chamados/services/resolver.py:57-75`, `app/ponto/services/gestao_he.py:397-434`. |
+| `_com_dia` | Pergunta ao juiz `dias_do_fato`. Pedido mostra a abertura. | Custo dependente dos ramos do juiz. Dia forte já carregado custa zero consultas adicionais. `app/chamados/services/resolver.py:78-84`, `app/chamados/juizes.py:90-141,177-238`. |
+| `no_recorte` | Filtra empresa e chama o filtro universal sobre casos carregados. | Zero. `app/chamados/services/resolver.py:87-91`, `app/core/filtro.py:159-205`. |
+| `fila` | Recorta cadastro antes do juiz do dia, período antes da folha paga, separa entregues e acrescenta HE. Também monta opções de praça e posto. | Soma dos leitores anteriores e da leitura de folha paga. `app/chamados/services/resolver.py:99-120`. |
+| `do_quadro` | Recorta pelo lado e, se escolhido, pelo motivo. | Zero. `app/chamados/services/resolver.py:94-96`. |
+| `por_pessoa` | Seleciona o caso mais antigo de cada pessoa e conta os demais. Ordena por dia ou abertura e nome. | Zero. `app/chamados/services/resolver.py:123-135`. |
+| `Paginator` | Pagina a lista de pessoas já montada, 50 por página. | Zero consultas próprias. `app/chamados/views_resolver.py:148-150`. |
+| `com_resposta` | Lê a última pergunta respondida, pela âncora do fio, para os casos principais da página. | Uma consulta de perguntas e outra de decisões, quando existem resultados. `app/chamados/services/resolver.py:143-163`, `app/chamados/models.py:5032-5046`. |
+| `_quadros` | Monta pílulas Casos, Motivo e Folha já entregue. | Zero. `app/chamados/views_resolver.py:106-136`. |
+| `_busca`, `_contados` | Reconstroem o endereço e assinam a fotografia das chaves contadas para cada pessoa da página. | Zero. `app/chamados/views_resolver.py:65-84,153-160`. |
+
+### O custo que merece atenção
+
+- **Dia do fato.** Célula e contexto declarado já vêm carregados. Batidas identificadas são julgadas em lote. O ramo de disputas usa carga de disputas, perguntas e células. O legado que conserva somente o instante da batida pode chamar o juiz individualmente. `app/chamados/juizes.py:90-174,177-238`.
+
+- **Folha paga.** `chamados_de_folha_paga` lê ausências e perguntas candidatas em lote, consulta o K10 em duas leituras e julga vitalidade apenas quando ela pode mudar a condição de pagamento. A carga de vitalidade varia conforme os blocos do calendário. `app/chamados/juizes.py:2676-2753`, `app/folha/services/competencia_paga.py:30-63`.
+
+- **HE.** A consulta por pessoa está documentada no teste existente. A diferença observada pelo próprio teste entre três e doze pessoas deve ser nove consultas. O aval autoriza manter esse custo até a fatia posterior. `app/chamados/tests/test_resolver.py:567-575`.
+
+- **Casca.** A página completa também avalia o contexto da navegação. Existe leitura do placar lavrado e caminho alternativo pela partição da Central. `app/core/context_processors.py:80-109`.
+
+O total SQL efetivo da página, discriminado por ramo, permanece [nao verificado]. O censo fornece as consultas identificáveis estaticamente e os contratos dos testes existentes. [nao verificado]
+
+### Pílulas
+
+`_quadros` usa `dados['vivos']`, que já passou pelos filtros de empresa, pessoa, data e pela exclusão da folha paga. A pílula do lado conta todos os motivos daquele lado. A pílula de motivo conta os casos daquele motivo dentro do lado escolhido. A escolha de motivo recorta as linhas posteriormente. `app/chamados/views_resolver.py:116-136`, `app/chamados/views_resolver.py:148-150`.
+
+A pílula Folha já entregue usa `dados['entregues']`, que já vem separada por lado. O clique leva à Central. A HE permanece submetida à regra própria da Gestão de HE. `app/chamados/services/resolver.py:115-120`, `app/chamados/views_resolver.py:33-35,131-133`.
+
+### Filtros, período e endereço
+
+- A rota da lista aceita `lado`, `motivo`, `empresa`, `praca`, `posto`, `q`, `de_data`, `ate_data` e `pagina`. O parâmetro antigo `dia` alimenta ambos os limites. `app/chamados/views_resolver.py:55-68,142-150`.
+- Hoje, ausência dos dois limites significa ausência de recorte temporal. Com qualquer limite, os casos sem dia saem. O filtro inclui os extremos e corrige limites invertidos. `app/core/filtro.py:68-101,193-199`.
+- `_busca` devolve a querystring dos filtros, lado e motivo. Os links de página acrescentam `pagina`. Limpar conserva somente o lado. As pílulas são construídas por outra composição, a função interna `ir`. `app/chamados/views_resolver.py:65-68,106-114,152-166`, `app/templates/chamados/resolver.html:64-69`.
+- A lista usa hoje um formulário GET nativo com `requestSubmit()` em qualquer `change`. O parágrafo `data-espera` aparece no `submit`. As pílulas navegam por `location.href`; a paginação usa links normais. `app/templates/chamados/resolver.html:13-36,64-69`, `app/templates/core/_barra_gestao.html:67`.
+
+### O que a gaveta herda
+
+`pessoa` chama `_leitura`, `resolver.da_pessoa` e `_busca`. `da_pessoa` refaz o recorte para uma pessoa, com os mesmos `dias_do_fato`, `no_recorte`, folha paga, lado e motivo. A gaveta recebe a lista de casos do quadro e as chaves dos casos de ambos os lados dentro dos filtros. `app/chamados/views_resolver.py:173-189`, `app/chamados/services/resolver.py:166-187`.
+
+A abertura do caso seleciona `caso`, `proximo` e `dia`. O detalhe consulta o dia escolhido, monta o relógio, batidas, alertas e respostas. Depois chama `resolver_caso.do_caso` ou `resolver_he.do_caso`. `app/chamados/views_resolver.py:184-200`, `app/chamados/services/resolver.py:219-236`.
+
+Após decisão, a gaveta relê a mesma pessoa, calcula os deltas das pílulas e atualiza ou retira a linha. Se a pessoa perdeu os casos, abre a próxima. `app/templates/chamados/partials/_js_resolver.html:58-143`, `app/chamados/services/resolver.py:190-203`.
+
+**Consequência para a fatia:** as colunas novas precisam chegar também nessa releitura. O JS atual só atualiza Outros casos, endereço, Motivo, Resposta e Dia. `app/templates/chamados/partials/_js_resolver.html:105-116`.
+
+## 2. LEITORES
+
+Lista dos leitores diretos das interfaces que esta fatia altera.
+
+| Interface | Leitores e chamadores |
+|---|---|
+| `fila`, `por_pessoa`, `do_quadro` | `views_resolver.pagina`, chamada por `chamados:resolver`. `app/chamados/views_resolver.py:142-150`, `app/chamados/urls.py:31`. |
+| `no_recorte`, `_com_dia`, `chamados_de_folha_paga` | `fila` e `da_pessoa`. `app/chamados/services/resolver.py:99-120,166-177`. |
+| `com_resposta` | `pagina` para os casos principais e `da_pessoa` para os casos da gaveta. `app/chamados/views_resolver.py:151`, `app/chamados/services/resolver.py:187`. |
+| Frase do caso | `resolver_caso.do_caso`, `resolver_he.do_caso` e o cabeçalho `aberto.frase`. `app/chamados/views_resolver.py:194-200`, `app/templates/chamados/partials/_resolver_pessoa.html:51`. |
+| `competencia_do_chamado` | Renascimento do chamado, serviço de competência trancada, testes do juiz e da folha paga em lote. `app/chamados/models.py:1145`, `app/chamados/services/competencia_trancada.py:105`, `app/chamados/tests/test_decidir642.py:40-59`, `app/chamados/tests/test_resolver.py:234-255`. |
+| `donos_dos_postos` | Gestão de campo, supervisão, detalhe de posto, furos diários e a própria porta de troca de supervisor. `app/core/views_supervisao_campo.py:25-35,184`, `app/colaboradores/views.py:718`, `app/escala/services/furos_diarios.py:144`, `app/colaboradores/services/estrutura.py:214,286`. |
+| Frase Chegou e viu | `anotar_para_o_admin`, chamada pelo fio, detalhe do chamado e view de pergunta. Os moldes leem `perg.no_aparelho`. `app/chamados/services/fio.py:712`, `app/chamados/services/acoes_chamado.py:374`, `app/chamados/views.py:441`, `app/templates/chamados/partials/modal_fio.html:165`, `app/templates/chamados/partials/_pergunta_card.html:34`. |
+| Contexto da lista | `resolver.html`, `core/_barra_gestao.html` e `_js_resolver.html`. `app/chamados/views_resolver.py:162-167`, `app/templates/chamados/resolver.html:9-72`. |
+| Contexto da gaveta | `_resolver_pessoa.html` e `_js_resolver.html`, inclusive os atributos `data-primeiro-*`, `data-contados`, `data-diferenca`. `app/chamados/views_resolver.py:217-226`, `app/templates/chamados/partials/_resolver_pessoa.html:4-8`, `app/templates/chamados/partials/_js_resolver.html:78-143`. |
+| Endereço | Formulário, pílulas, paginação, Limpar, botão da pessoa, links de casos/dias/perguntas, calendário de HE e releitura depois de atos. `app/templates/chamados/resolver.html:13-69`, `app/templates/chamados/partials/_resolver_pessoa.html:4-46,91-95`. |
+| Largura | Resolver, Gestão de campo e a regra da casca `.hx-shell:has(.hx-view-full)`. `app/templates/chamados/resolver.html:6`, `app/templates/core/painel_campo.html:6`, `app/static/css/hasner-ponto.css:291-293`. |
+
+A Central, a navegação e o comando de lavra do badge continuam leitores da partição geral. As pílulas da Resolver ganham apenas o recorte temporal local. `app/chamados/services/verbos.py:30-62`, `app/core/context_processors.py:88-93`, `app/chamados/views_resolver.py:116-136`.
+
+## 3. ESCRITORES
+
+A fatia altera escritores de **dados de apresentação**, contexto, HTML e endereço. A abertura da tela tem um teste que recusa INSERT, UPDATE e DELETE. `app/chamados/tests/test_resolver.py:535-541`.
+
+| Escritor atual ou previsto | Responsabilidade |
+|---|---|
+| `_caso`, `casos_de_chamado`, `casos_de_he` | Produzem o registro em memória do caso, inclusive posto, praça, abertura, motivo e minutos. HE deve passar a carregar a competência do recorte. `app/chamados/services/resolver.py:43-75`. |
+| `_com_dia` | Preenche `caso['dia']`. Conserva o retorno original do juiz para folha paga. `app/chamados/services/resolver.py:78-84`. |
+| `com_resposta` | Preenche `resposta`. Deve fornecer também a identidade e o instante da pergunta escolhida. `app/chamados/services/resolver.py:148-163`. |
+| Leitura comum da frase, a extrair | Produz `o_que_falta` para a linha e `aberto.frase` para a gaveta. Parte das frases existentes nos dois serviços. `app/chamados/services/resolver_caso.py:57-67,104-119,127-144,216-249`, `app/chamados/services/resolver_he.py:62-73`. |
+| `_leitura` | Deve ser a fonte do período efetivo e da marca de ver todos. `app/chamados/views_resolver.py:55-62`. |
+| `fila` | Normaliza opções de posto e praça, produz vivos, entregues e filtros efetivos. `app/chamados/services/resolver.py:99-120`. |
+| `_busca`, `_quadros.ir`, `pagina` | Produzem endereços, pílulas, contexto, Limpar e fotografia assinada. `app/chamados/views_resolver.py:65-84,106-167`. |
+| `pessoa` | Publica a releitura e o primeiro caso sobrevivente. Deve incluir os valores das novas colunas desse caso. `app/chamados/views_resolver.py:217-226`. |
+| `resolver.html` | Escreve controles, cabeçalho, células, links, estado vazio e paginação. `app/templates/chamados/resolver.html:6-72`. |
+| `_js_resolver.html::atualizarLista` | Aplica os deltas e substitui os valores da linha após o ato da gaveta. `app/templates/chamados/partials/_js_resolver.html:78-118`. |
+| `_barra_gestao.html` | Renderiza as pílulas comuns, hoje como `span` clicável para o ramo em uso. `app/templates/core/_barra_gestao.html:62-71`. |
+
+Os produtores dos fatos continuam os existentes. Chamado guarda abertura, assunto, módulo e contexto. A pergunta guarda a resposta e seu instante, com leitura vigente pela sequência de decisões. O vínculo de supervisor tem sua porta própria. Chegou e viu tem seu escritor único. `app/chamados/models.py:52-82,3053-3060,5032-5063,5611-5617`, `app/colaboradores/services/estrutura.py:164-185,259-286`, `app/chamados/services/pergunta_no_aparelho.py:26-54`.
+
+As portas `decidir` e `decidir_he` continuam sendo os chamadores das operações de negócio existentes. `app/chamados/views_resolver.py:243-284`.
+
+## 4. ITEM A ITEM DO AVAL
+
+### (1) Largura
+
+- Trocar `hx-view-lg` por `hx-view-full` em `resolver.html` e `core/painel_campo.html`. A Central já usa essa classe. `app/templates/chamados/resolver.html:6`, `app/templates/core/painel_campo.html:6`, `app/templates/chamados/painel_gestao.html:7`.
+- A regra existente dá largura máxima de 100%, margem zero e reduz as margens internas da casca. `app/static/css/hasner-ponto.css:275-293`.
+- A caixa da tabela Resolver já tem `overflow:auto`. Acrescentar altura limitada em função da viewport e cabeçalho sticky, com fundo opaco. A Central já contém caixa com altura calculada pela viewport. `app/templates/chamados/resolver.html:40-47`, `app/templates/chamados/painel_gestao.html:260-265`.
+- Conferir quebra de textos longos, largura da barra de pílulas e `colspan` do estado vazio, atualmente seis. `app/templates/chamados/resolver.html:40-59`, `app/templates/core/_barra_gestao.html:62-67`.
+
+A altura exata é decisão visual delegada pelo aval x_1, item (5). [nao verificado]
+
+### (2) Colunas
+
+A ordem pedida é Colaborador, Posto, Praça, Supervisor, Motivo, O que falta, Resposta, Dia, Esperando há, Folha e Outros casos. Cobrar recebe Chegou e viu. [nao verificado — literal de x_1]
+
+| Coluna | Fonte e alteração |
+|---|---|
+| Colaborador | `caso.colab.nome`, já carregado. `app/chamados/services/resolver.py:43-54`. |
+| Posto | `caso.posto`, já carregado. `app/chamados/services/resolver.py:43-54`. |
+| Praça | `caso.praca`, já carregada. `app/chamados/services/resolver.py:43-54,72-75`. |
+| Supervisor | Lote único de IDs de postos da página por `donos_dos_postos`. Ausência do dono significa “sem supervisor”. `app/colaboradores/services/estrutura.py:146-161`, `app/templates/core/painel_campo.html:61`. |
+| Motivo | `motivo_do_modulo` e HE como motivo próprio. `app/chamados/catalogo/modulos.py:204-221`, `app/chamados/services/resolver.py:28`. |
+| O que falta | Função comum extraída das frases da gaveta. Ver abaixo. `app/chamados/services/resolver_caso.py:216-249`, `app/chamados/services/resolver_he.py:69`. |
+| Resposta | Última resposta da pergunta escolhida, com `ESCOLHA` para dropdowns. HE e Pedido recebem traço na lista. `app/chamados/services/resolver.py:29,148-163`. |
+| Dia | O campo existente, incluindo a dica `Aberto em` quando não existe dia. `app/templates/chamados/resolver.html:55`. |
+| Esperando há | Abertura, a pergunta da Resposta ou dia da HE, conforme o lado. `app/chamados/services/resolver.py:53-54,73-74,148-163`. |
+| Folha | Competência exata do juiz C14 para chamados e competência do recorte original para HE. `app/chamados/juizes.py:2651-2673`, `app/chamados/services/resolver.py:63-75`. |
+| Outros casos | `por_pessoa` já entrega o valor correto. `app/chamados/services/resolver.py:128-135`. |
+
+#### 4.a. A função única de O que falta
+
+A função pública comum pode nascer em `resolver_caso.py`, alimentada com fatos previamente carregados. A montagem dos formulários e avisos permanece em `do_caso`. `app/chamados/services/resolver_caso.py:216-272`.
+
+| Motivo | Frase atual da gaveta | Aproveitamento |
+|---|---|---|
+| Batida | `_o_que_falta` lê `MARCO_DA_PERGUNTA` e combina os marcos. Produz “Falta o dia inteiro”, “Falta o intervalo”, “Falta a entrada” etc. | Reutilizar integralmente. `app/chamados/services/resolver_caso.py:24-29,57-67`, `app/chamados/juizes.py:996-1001`. |
+| HE | `Fez {horas(minutos)} a mais do que a escala`. | Extrair a formatação da frase de `resolver_he.do_caso` e usar na função comum. `app/chamados/services/resolver.py:32-34`, `app/chamados/services/resolver_he.py:62-73`. |
+| GPS | `Bateu às HH:MM, a N m do posto`, `Bateu, fora do posto` ou `Bateu, sem localização`. | Extrair a frase de `_do_gps`; deixar os atos nesse serviço. `app/chamados/services/resolver_caso.py:104-119`. |
+| Ausência | `Ausência` ou `a.get_tipo_display()`, após identificar a ausência da pessoa e conferir a referência. | Extrair a identificação e o rótulo, sem carregar documento, gate e atos na lista. `app/chamados/services/resolver_caso.py:127-174`. |
+| Escala e Pedido | `chamado.assunto or chamado.titulo`. | Aproveitar a expressão e conservar o ramo já existente de perguntas para a gaveta. `app/chamados/services/resolver_caso.py:225-238,250-257`. |
+| Outros | Assunto ou título. | Conservar o tratamento residual. `app/chamados/catalogo/modulos.py:219-221`, `app/chamados/services/resolver_caso.py:225-226`. |
+
+**O detalhe determinante da Batida.** A gaveta escolhe perguntas vivas ancoradas no chamado, usa as do dia aberto quando existem e, para dizer “Falta o dia inteiro”, verifica que nenhuma batida não retratada aparece naquele dia. `app/chamados/services/resolver_caso.py:48-67,228-239`.
+
+Para a lista, carregar em lote:
+
+1. Perguntas dos chamados representados na página, incluindo destino ou container da disputa, com decisões e relações necessárias ao C6. Agrupar pela mesma `chamado_que_lista`. `app/chamados/services/resolver_caso.py:48-54`, `app/chamados/services/fio.py:98-118`.
+2. Vitalidade por `pergunta_viva` alimentada com a carga existente. O juiz aceita `carga` expressamente. `app/chamados/juizes.py:936-963`, `app/chamados/services/carga_pergunta_viva.py:67-109`.
+3. Presença de batida não retratada, consultando o universo de `batidas_apuraveis` e o juiz `dias_das_batidas_identificadas`, ambos com leitura coletiva. Agrupar o resultado por pessoa e dia julgado. `app/ponto/turnos.py:2997-3029,3071-3075`.
+4. Batidas GPS de todos os IDs de contexto da página e ausências referenciadas, cada família em uma carga. Conferir que pertencem à pessoa, como faz a gaveta. `app/chamados/services/resolver_caso.py:104-112,132-144`.
+
+A função de frase deve receber esses fatos, sem consulta no seu corpo. A gaveta fornece os fatos que já leu e continua produzindo suas frases literais, inclusive a de exceção de batida fora do horário, a escolha de perguntas e os tratamentos residuais. `app/chamados/services/resolver_caso.py:225-249`, `app/chamados/tests/test_resolver_decide.py:404-456,483-510`.
+
+**Não perder a Resposta da gaveta ao mudar a lista.** Hoje a lista esquerda da gaveta usa `c.resposta` ou título. Separar o valor de apresentação da lista do texto antigo da gaveta. HE e Pedido passam a mostrar traço somente na coluna nova. `app/t
+
+[truncado em 20000 de 59138 caracteres]
 
 ## 26/12 06:58 · sessao 0a03537e1649 · CENTRAL-DE-ACAO-GAVETA · verificador · origem=Code
 
@@ -1349,205 +1570,4 @@ A pendência de CxR já identificada tem dono ESTRUTURA e destino na cura corres
 
 Suite inteira, selos de host, opus final e ensaio do dia estão [nao verificado]. [nao verificado]
 
-## 26/12 04:36 · sessao 9a5d7419dd07 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
-
-RESUMO: achado | casos 62 de 62 | proximo: conferir os dados classificados | onde: app/docs/LEIS.md:124
-
-Fonte factual: anexo `x_1_ficha.md`, identificado pelo número de cada caso abaixo. Numeração de linhas do anexo [nao verificado]. Leitura restrita aos documentos de lei.
-
-Critérios aplicados: [nao verificado]
-
-- A jornada pertence ao dia de início. L-085, app/docs/LEIS.md:119.
-- O vão de 11 horas ou mais separa jornadas, conforme a redação literal do corte HJ026-DOMINGO-1712-1705, app/docs/CORTES.md:857.
-- A divergência superior a três horas nas duas pontas caracteriza cadastro incompatível. A regra também alcança as duas pontas da pausa pelo corte ATA-PAUSA-NO-MOTOR. app/docs/LEIS.md:118, app/docs/CORTES.md:629.
-
-## Tabela
-
-| n | Quantas jornadas começam | Batidas que decidem | Jornada: DIA → batidas dela | Dia certo | Lei | Balde | O que falta |
-|---|---:|---|---|---|---|---|---|
-| 1064 | 1 | 28/11 07:56, 28/11 16:22 | 28/11: 07:56 12:17 13:16 16:22 | 28/11 | L-084/085, app/docs/LEIS.md:118-119 | CADASTRO | Horário real diurno |
-| 1065 | 1 | 30/11 07:59, 30/11 16:19 | 30/11: 07:59 12:46 13:43 16:19 | 30/11 | L-084/085, app/docs/LEIS.md:118-119 | CADASTRO | Horário real diurno |
-| 1066 | 1 | 02/12 07:58, 02/12 16:21 | 02/12: 07:58 12:09 13:10 16:21 | 02/12 | L-084/085, app/docs/LEIS.md:118-119 | CADASTRO | Horário real diurno |
-| 1067 | 1 | 04/12 08:00, 04/12 16:23 | 04/12: 08:00 12:22 13:23 16:23 | 04/12 | L-084/085, app/docs/LEIS.md:118-119 | CADASTRO | Horário real diurno |
-| 1068 | 1 | 05/12 07:57, 05/12 16:22 | 05/12: 07:57 13:41 14:41 16:22 | 05/12 | L-084/085, app/docs/LEIS.md:118-119 | CADASTRO | Horário real diurno |
-| 1069 | 1 | 07/12 08:01, 07/12 16:25 | 07/12: 08:01 12:41 13:42 16:25 | 07/12 | L-084/085, app/docs/LEIS.md:118-119 | CADASTRO | Horário real diurno |
-| 1070 | 1 | 08/12 07:58, 08/12 16:24 | 08/12: 07:58 12:26 13:22 16:24 | 08/12 | L-084/085, app/docs/LEIS.md:118-119 | CADASTRO | Horário real diurno |
-| 1071 | 1 | 11/12 08:03, 11/12 16:23 | 11/12: 08:03 12:12 13:12 16:23 | 11/12 | L-084/085, app/docs/LEIS.md:118-119 | CADASTRO | Horário real diurno |
-| 1072 | 1 | 17/12 12:00, 18/12 00:02 | 17/12: 12:00 15:02 16:02 00:02 | 17/12 | L-032/085, app/docs/LEIS.md:82,119 | DECIDIDO | — |
-| 1073 | 1 | 21/12 11:58, 22/12 00:02 | 21/12: 11:58 15:15 16:13 00:02 | 21/12 | L-032/085, app/docs/LEIS.md:82,119 | DECIDIDO | — |
-| 1074 | 1 | 03/10 10:00, 03/10 22:07, 04/10 09:56 | 03/10: 10:00 12:02 13:03 22:07 | 03/10, folga trabalhada | L-085/097, app/docs/LEIS.md:119,117; app/docs/CORTES.md:854 | DECIDIDO | — |
-| 1075 | 1 | 08/09 06:54, 08/09 18:58 | 08/09: 06:54 10:20 11:16 18:58 | 08/09 | L-084/085, app/docs/LEIS.md:118-119 | CADASTRO | Marcos 07h–19h |
-| 1076 | 1 | 10/09 07:10, 10/09 19:03 | 10/09: 07:10 10:14 11:13 19:03 | 10/09 | L-084/085, app/docs/LEIS.md:118-119 | DECIDIDO | — |
-| 1077 | 1 | 18/09 07:02, 18/09 19:05 | 18/09: 07:02 10:12 11:06 19:05 | 18/09 | L-084/085, app/docs/LEIS.md:118-119 | DECIDIDO | — |
-| 1078 | 1 | 28/09 07:00, 28/09 15:00 | 28/09: 07:00 12:46 13:43 15:00 | 28/09 | L-084/085, app/docs/LEIS.md:118-119 | CADASTRO | Marcos 07h–15h |
-| 1079 | 1 | 19/12 13:11, 19/12 22:17 | 19/12: 13:11 18:52 19:40 22:17 | 19/12 | L-032/085, app/docs/LEIS.md:82,119 | DECIDIDO | — |
-| 1080 | 1 | 23/12 19:19, 23/12 20:07 | 23/12: 13:27 19:19 20:07 22:24 | 23/12 | L-085, app/docs/LEIS.md:119; app/docs/CORTES.md:629 | CADASTRO | Marcos da pausa |
-| 1081 | 1 | 05/09 07:30, 05/09 15:44, 05/09 15:51 | 05/09: 07:30 14:44 15:44 15:51 | 05/09 | L-085/115, app/docs/LEIS.md:119,158 | DECIDIDO | — |
-| 1082 | 1 | 06/09 07:59, 06/09 19:22 | 06/09: 07:59 15:16 16:17 19:22 | 06/09 | L-085/115, app/docs/LEIS.md:119,158 | DECIDIDO | — |
-| 1083 | 1 | 09/09 07:30, 09/09 16:00 | 09/09: 07:30 14:54 15:54 16:00 | 09/09 | L-085/132, app/docs/LEIS.md:119,155 | DECIDIDO | — |
-| 1084 | 1 identificável | 30/08 22:00 E, 31/08 16:01 E, 01/09 00:01 S | 30/08: 14:00 16:31 22:00 [aberta]; 31/08: 16:01 20:07 21:07 00:01 | 31/08 para a jornada identificável; fronteira 30/08–31/08 incerta | L-085/087/088, app/docs/LEIS.md:119,121-122; app/docs/CORTES.md:1553 | BATIDA | Saída do dia 30 e confirmação da entrada do dia 31 |
-| 1085 | 1 | 01/09 00:01, 01/09 16:19, 02/09 00:19 | 31/08: 16:01 20:07 21:07 00:01; 01/09: 16:19 18:38 19:39 00:19 | 01/09 para a jornada iniciada nesse dia | L-085, app/docs/LEIS.md:119; app/docs/CORTES.md:857 | DECIDIDO | — |
-| 1086 | 1 | 06/09 16:19, 07/09 00:09 | 06/09: 16:19 18:44 19:46 00:09 | 06/09, folga trabalhada | L-085/097, app/docs/LEIS.md:119,117 | DECIDIDO | — |
-| 1087 | 1 | 18/09 19:00, 19/09 07:02, 19/09 17:00 | 19/09: 07:02 13:34 14:34 17:00 | 19/09 | L-084/085, app/docs/LEIS.md:118-119; app/docs/CORTES.md:857 | DECIDIDO | — |
-| 1088 | 1 | 13/11 18:52, 14/11 05:02, 14/11 06:53, 14/11 07:05 | 13/11: 18:52 05:02 06:53 07:05 | 13/11 | L-085, app/docs/LEIS.md:119; app/docs/CORTES.md:629,857 | CADASTRO | Marcos reais da pausa |
-| 1089 | 1 | 25/08 17:00, 26/08 03:13, 26/08 07:09 | 25/08: 17:00 03:13 04:13 05:00 05:10 07:09 | 25/08, folga declarada | L-020/022/085, app/docs/LEIS.md:71,73,119 | CADASTRO | Fase real do 12x36 |
-| 1090 | 0 | 25/08 17:00, 26/08 07:09, 27/08 18:02 | 25/08: 17:00 03:13 04:13 05:00 05:10 07:09; 26/08: nenhuma jornada nova | 25/08 | L-022/085, app/docs/LEIS.md:73,119 | CADASTRO | Fase real do 12x36 |
-| 1091 | 1 | 16/11 19:16, 17/11 06:49 | 16/11: 19:16 03:39 04:35 06:49 | 16/11 | L-032/085, app/docs/LEIS.md:82,119 | DECIDIDO | — |
-| 1092 | 1 | 24/11 19:06, 25/11 08:04 | 24/11: 19:06 03:30 04:33 08:04 | 24/11 | L-032/085, app/docs/LEIS.md:82,119 | DECIDIDO | — |
-| 1093 | 1 | 14/09 09:58, 14/09 18:31 | 14/09: 09:58 13:08 14:09 18:31 | 14/09 | L-084/085, app/docs/LEIS.md:118-119 | DECIDIDO | — |
-| 1094 | 1 | 15/11 10:06, 15/11 20:00 | 15/11: 10:06 13:00 14:00 20:00 | 15/11, folga em feriado trabalhada | L-025/085/097, app/docs/LEIS.md:76,119,117 | DECIDIDO | — |
-| 1095 | 1 | 08/09 09:58, 08/09 22:05 | 08/09: 09:58 12:41 13:38 22:05 | 08/09 | L-085/115, app/docs/LEIS.md:119,158 | DECIDIDO | — |
-| 1096 | 1 | 12/10 13:03, 12/10 21:23 | 12/10: 13:03 15:01 15:57 21:23 | 12/10 | L-085/088, app/docs/LEIS.md:119,122 | DECIDIDO | — |
-| 1097 | 1 | 15/10 08:04, 15/10 16:23 | 15/10: 08:04 12:15 13:10 16:23 | 15/10 | L-084/085, app/docs/LEIS.md:118-119 | CADASTRO | Horário real diurno |
-| 1098 | 1 ou 2 | 17/12 23:52, 18/12 06:02, 18/12 09:24, 18/12 23:51 | 17/12 ou 18/12: trecho 06:02–09:24 incerto; 18/12: 23:51 05:16 06:16 09:23 | 17/12 ou 18/12 para o trecho da manhã; 18/12 para o noturno | L-085/087/088, app/docs/LEIS.md:119,121-122; app/docs/CORTES.md:1553,1555 | BATIDA | Papel de 23:52 e 06:02, confirmação das saídas |
-| 1099 | 0 | 18/12 23:51, 19/12 09:23, 20/12 23:36 | 18/12: 23:51 05:16 06:16 09:23; 19/12: nenhuma jornada nova | 18/12 | L-085, app/docs/LEIS.md:119; app/docs/CORTES.md:857 | DECIDIDO | — |
-| 1100 | 1 | 16/12 19:34, 17/12 00:00, 17/12 01:03, 17/12 06:42 | 16/12: 19:34 00:00 01:03 06:42 | 16/12 | L-085, app/docs/LEIS.md:119; app/docs/CORTES.md:629 | CADASTRO | Marcos reais da pausa |
-| 1101 | 1 | 17/12 19:33, 18/12 00:00, 18/12 00:59, 18/12 05:01 | 17/12: 19:33 00:00 00:59 05:01 | 17/12 | L-085, app/docs/LEIS.md:119; app/docs/CORTES.md:629 | CADASTRO | Marcos reais da pausa |
-| 1102 | 1 | 18/12 19:32, 19/12 00:07, 19/12 01:29, 19/12 05:10 | 18/12: 19:32 00:07 01:29 05:10 | 18/12 | L-085, app/docs/LEIS.md:119; app/docs/CORTES.md:629 | CADASTRO | Marcos reais da pausa |
-| 1103 | 1 | 19/12 19:25, 20/12 05:07 | 19/12: 19:25 01:15 02:14 05:07 | 19/12 | L-032/085, app/docs/LEIS.md:82,119 | DECIDIDO | — |
-| 1104 | 1 | 24/12 19:34, 25/12 05:06 | 24/12: 19:34 01:01 02:00 05:06 | 24/12 | L-085/088, app/docs/LEIS.md:119,122 | DECIDIDO | — |
-| 1105 | 1 | 03/09 13:01, 03/09 21:24 | 03/09: 13:01 15:56 16:57 21:24 | 03/09 | L-020/085, app/docs/LEIS.md:71,119 | CADASTRO | Célula e marcos declarados |
-| 1106 | 0 ou 1 | 13/09 23:01 E, 14/09 12:59 S, 14/09 13:25 E | Pelos pares gravados, 13/09: 17:07 18:04 23:01 12:59 13:25 16:08 17:06 21:23; separação em 14/09 dependente dos marcos ausentes | 13/09 ou 14/09 | L-020/085/087, app/docs/LEIS.md:71,119,121; app/docs/CORTES.md:857 | CADASTRO | Células dos dois dias e papéis das batidas na virada |
-| 1107 | 1 | 14/09 21:23, 15/09 13:14, 15/09 21:19 | 15/09: 13:14 16:09 17:08 21:19 | 15/09 | L-020/085, app/docs/LEIS.md:71,119 | CADASTRO | Célula e marcos declarados |
-| 1108 | 1 | 05/09 11:01, 05/09 20:01, 06/09 09:00 | 05/09: 11:01 12:06 12:59 20:01 | 05/09, folga trabalhada | L-085/097, app/docs/LEIS.md:119,117 | DECIDIDO | — |
-| 1109 | 1 | 01/10 14:09, 01/10 15:11 | 01/10: 07:42 14:09 15:11 17:00 | 01/10 | L-085, app/docs/LEIS.md:119; app/docs/CORTES.md:629 | CADASTRO | Marcos reais da pausa |
-| 1110 | 1 | 27/09 06:57, 27/09 15:10 | 27/09: 06:57 12:31 13:31 15:10 | 27/09 | L-084/085, app/docs/LEIS.md:118-119 | CADASTRO | Horário real diurno |
-| 1111 | 1 | 25/10 06:50, 25/10 15:03 | 25/10: 06:50 12:02 13:01 15:03 | 25/10 | L-084/085, app/docs/LEIS.md:118-119 | CADASTRO | Horário real diurno |
-| 1112 | 0 | 26/10 20:58, 27/10 07:11 (vão 10h13) | 26/10: 13:57 20:58 07:11 12:54 13:54 15:21 | 26/10 | L-033/085, app/docs/LEIS.md:83,119; app/docs/CORTES.md:857 | DECIDIDO | — |
-| 1113 | 1 | 06/10 17:36, 06/10 18:47 | 06/10: 12:57 17:36 18:47 21:23 | 06/10 | L-085, app/docs/LEIS.md:119; app/docs/CORTES.md:629 | CADASTRO | Marcos reais da pausa |
-| 1114 | 0 | 26/09 21:01, 27/09 07:18 (vão 10h17) | 26/09: 12:42 17:00 18:00 21:01 07:18 12:50 13:51 15:23 | 26/09 | L-085, app/docs/LEIS.md:119; app/docs/CORTES.md:857 | DECIDIDO | — |
-| 1115 | 0 | 21/11 21:00, 22/11 07:53 (vão 10h53) | 21/11: 12:46 17:01 18:01 21:00 07:53 13:01 14:00 15:28 | 21/11 | L-085, app/docs/LEIS.md:119; app/docs/CORTES.md:857 | DECIDIDO | — |
-| 1116 | 0 | 05/12 21:02, 06/12 07:55 (vão 10h52) | 05/12: 12:53 17:13 21:02 07:55 13:04 14:06 15:20 | 05/12 | L-033/085/087, app/docs/LEIS.md:83,119,121; app/docs/CORTES.md:857 | DECIDIDO | — |
-| 1117 | 1 | 01/10 11:59, 01/10 20:36 | 01/10: 11:59 15:29 16:28 20:36 | 01/10 | L-084/085, app/docs/LEIS.md:118-119 | DECIDIDO | — |
-| 1118 | 1 | 07/10 12:00, 07/10 20:30 | 07/10: 12:00 15:44 16:48 20:30 | 07/10 | L-084/085, app/docs/LEIS.md:118-119 | DECIDIDO | — |
-| 1119 | 1 | 26/11 09:28, 26/11 16:53 | 26/11: 09:28 14:02 15:04 16:53 | 26/11 | L-084/085, app/docs/LEIS.md:118-119 | CADASTRO | Horário real diurno |
-| 1120 | 1 | 17/12 13:31, 17/12 22:47 | 17/12: 13:31 16:00 16:59 22:47 | 17/12 | L-084/085, app/docs/LEIS.md:118-119 | DECIDIDO | — |
-| 1121 | 0 | 24/10 21:00, 25/10 07:00 (vão 10h) | 24/10: 12:40 17:04 18:01 21:00 07:00 12:00 13:03 14:00 | 24/10 | L-085, app/docs/LEIS.md:119; app/docs/CORTES.md:857 | DECIDIDO | — |
-| 1122 | 0 | 07/11 21:00, 08/11 07:00 (vão inferior a 10h) | 07/11: 12:40 17:11 18:11 21:00 07:00 11:38 12:38 14:00 | 07/11 | L-085, app/docs/LEIS.md:119; app/docs/CORTES.md:857 | DECIDIDO | — |
-| 1123 | 0 | 21/11 21:01, 22/11 07:00 (vão 9h58) | 21/11: 12:40 17:30 18:30 21:01 07:00 11:17 12:16 14:00 | 21/11 | L-085, app/docs/LEIS.md:119; app/docs/CORTES.md:857 | DECIDIDO | — |
-| 1124 | 0 | 10/12 21:00, 11/12 07:00 (vão 10h) | 10/12: 12:40 17:43 18:43 21:00 07:00 13:19 14:19 15:20 | 10/12 | L-085, app/docs/LEIS.md:119; app/docs/CORTES.md:857 | DECIDIDO | — |
-| 1125 | 0 | 19/12 21:01, 20/12 07:00 (vão inferior a 10h) | 19/12: 12:40 17:01 18:00 21:01 07:00 11:00 12:00 14:02 | 19/12 | L-085, app/docs/LEIS.md:119; app/docs/CORTES.md:857 | DECIDIDO | — |
-
-## Contagem por balde
-
-| Balde | Casos |
-|---|---:|
-| DECIDIDO | 34 |
-| BATIDA | 2 |
-| CADASTRO | 26 |
-| LEI NAO RESPONDE | 0 |
-| **Total** | **62** |
-
-## Perguntas de lei
-
-Nenhuma lacuna de lei identificada nesta leitura.
-
-A contagem de DECIDIDO inclui nove casos de três pessoas (1112, 1114, 1115, 1116, 1121, 1122, 1123, 1124, 1125), pela aplicação literal do critério de 11 horas inclusive entre blocos fechados em datas com células distintas. app/docs/CORTES.md:857.
-
-A entrega está integralmente acima. Nenhum arquivo foi criado ou alterado.
-
-## 26/12 04:36 · sessao b94167486895 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
-
-RESUMO: achado | casos 63 de 63 | proximo: parte 2 | onde: app/docs/LEIS.md:119
-
-**DIA-DA-BATIDA-JUIZ-UNICO — Parecer pela lei, parte 1 de 2**
-
-As batidas e os cadastros são os apresentados no anexo `x_1_ficha.md`, identificados pelo número de cada caso. A conferência independente dos dados de produção fica [nao verificado].
-
-Referências da tabela:
-
-- **LEIS.md** corresponde a `app/docs/LEIS.md`.
-- **CORTES.md** corresponde a `app/docs/CORTES.md`.
-- `/` entre blocos indica que a união em uma jornada permanece indeterminada. `+1` indica horário ocorrido na data seguinte.
-- O corte PAR-PELO-TURNO-V2 determina jornada separada quando o descanso é de pelo menos 11 horas. A união exige uma ponta a até 180 minutos do marco e duração dentro do limite estipulado. CORTES.md:820.
-- Onde ambas as pontas distam mais de três horas, o cadastro não descreve a jornada. L-084, LEIS.md:118.
-
-| n | Quantas jornadas começam no dia em questão | Batidas que decidem | Jornada: DIA → batidas dela | Dia certo | Lei | Balde | O que falta |
-|---:|---|---|---|---|---|---|---|
-| 1001 | 1 ou 2 | 02/11 10:05 15:20 16:20 22:01 | 02/11: 10:05 15:20 / 16:20 22:01 | 02/11 | L-084/085, LEIS.md:118–119; CORTES.md:820 | CADASTRO | Marcos reais |
-| 1002 | 1 | 08/12 18:04 23:54; 09/12 01:05 05:58 | 08/12: 18:04 23:54; 08 ou 09/12: 01:05 05:58 | 08/12; retorno 08 ou 09/12 | L-084/085, LEIS.md:118–119; CORTES.md:820 | CADASTRO | Marcos reais |
-| 1003 | 0 ou 1 | 08/12 18:04 23:54; 09/12 01:05 05:58 | 08/12: 18:04 23:54; 08 ou 09/12: 01:05 05:58 | 08 ou 09/12 | L-084/085, LEIS.md:118–119; CORTES.md:820 | CADASTRO | Marcos reais |
-| 1004 | 1 ou 2 | 18/12 10:35 10:41 18:56; 19/12 00:00 01:00 06:55 | 18/12: 10:35 10:41 (a confirmar); 18/12: 18:56 00:00+1; 18 ou 19/12: 01:00 06:55 | 18/12; retorno 18 ou 19/12 | L-030/084/085, LEIS.md:78,118–119; CORTES.md:820 | BATIDA | Confirmar se o par de seis minutos foi trabalho; marcos da noite |
-| 1005 | 0 ou 1 | 18/12 18:56; 19/12 00:00 01:00 06:55 | 18/12: 18:56 00:00+1; 18 ou 19/12: 01:00 06:55 | 18 ou 19/12 | L-084/085, LEIS.md:118–119; CORTES.md:820 | CADASTRO | Marcos reais |
-| 1006 | 1 | 20/12 18:57; 21/12 01:01 02:01 06:51 | 20/12: 18:57 01:01+1; 20 ou 21/12: 02:01 06:51 | 20/12; retorno 20 ou 21/12 | L-084/085, LEIS.md:118–119; CORTES.md:820 | CADASTRO | Marcos reais |
-| 1007 | 1 | 22/12 18:55; 23/12 00:00 01:01 06:50 | 22/12: 18:55 00:00+1; 22 ou 23/12: 01:01 06:50 | 22/12; retorno 22 ou 23/12 | L-084/085, LEIS.md:118–119; CORTES.md:820 | CADASTRO | Marcos reais |
-| 1008 | 1 | 04/11 12:50 17:00 18:00 21:11 | 04/11: 12:50 17:00 18:00 21:11 | 04/11 | L-032/085, LEIS.md:82,119; CORTES.md:820 | DECIDIDO | |
-| 1009 | 1 | 23/08 09:58 14:58 15:53 18:04 | 23/08: 09:58 14:58 15:53 18:04 | 23/08 | L-032/084/085, LEIS.md:82,118–119; CORTES.md:820 | DECIDIDO | |
-| 1010 | 1 | 24/08 08:50 16:12 17:12 19:00 | 24/08: 08:50 16:12 17:12 19:00 | 24/08 | L-032/085, LEIS.md:82,119; CORTES.md:820 | DECIDIDO | |
-| 1011 | 1 | 06/11 07:44 14:41 15:41 15:50 | 06/11: 07:44 14:41 15:41 15:50 | 06/11 | L-032/085/087/115, LEIS.md:82,119,121,158; CORTES.md:820 | DECIDIDO | |
-| 1012 | 1 ou 2 | 05/12 17:00 21:31 22:31; 06/12 00:56 16:48 21:08 22:06; 07/12 00:52 | 05/12: 17:00 21:31 22:31 00:56+1; 06/12: 16:48 21:08 / 22:06 00:52+1 | 06/12 para os blocos da noite; 05/12 para 00:56 | L-084/085, LEIS.md:118–119; CORTES.md:820 | CADASTRO | Marcos reais de 06/12 |
-| 1013 | 1 | 17/12 19:24; 18/12 00:07 00:58 04:58 | 17/12: 19:24 00:07+1; 17 ou 18/12: 00:58 04:58 | 17/12; retorno 17 ou 18/12 | L-085/086/097, LEIS.md:117,119–120; CORTES.md:820,854 | LEI NAO RESPONDE | Critério de união em folga sem marcos |
-| 1014 | 1 ou 2 | 17/12 19:24; 18/12 00:07 00:58 04:58 19:25; 19/12 00:47 01:27 05:03 | 17/12: 19:24 00:07+1; 17 ou 18/12: 00:58 04:58; 18/12: 19:25 00:47+1 01:27+1 05:03+1 | 18/12 à noite; 17 ou 18/12 para o retorno da madrugada | L-085/086/097, LEIS.md:117,119–120; CORTES.md:820,854 | LEI NAO RESPONDE | Critério de união em folga sem marcos |
-| 1015 | 1 | 18/12 19:25; 19/12 00:47 01:27 05:03 19:25; 20/12 01:37 03:01 05:01 | 18/12: 19:25 00:47+1 01:27+1 05:03+1; 19/12: 19:25 01:37+1 03:01+1 05:01+1 | 19/12 à noite; madrugada pertence a 18/12 | L-084/085, LEIS.md:118–119; CORTES.md:820 | DECIDIDO | |
-| 1016 | 1 | 19/12 19:25; 20/12 01:37 03:01 05:01 19:20; 21/12 00:57 01:49 04:53 | 19/12: 19:25 01:37+1 03:01+1 05:01+1; 20/12: 19:20 00:57+1 01:49+1 04:53+1 | 20/12 à noite; madrugada pertence a 19/12 | L-084/085, LEIS.md:118–119; CORTES.md:820 | DECIDIDO | |
-| 1017 | 0 | 20/12 19:20; 21/12 00:57 01:49 04:53 | 20/12: 19:20 00:57+1 01:49+1 04:53+1; 21/12: nenhuma iniciada | 20/12 | L-030/085, LEIS.md:78,119; CORTES.md:820 | DECIDIDO | |
-| 1018 | 1 ou 2 | 09/09 07:01 12:01 13:00 19:00 | 09/09: 07:01 12:01 / 13:00 19:00 | 09/09 | L-085/086/097, LEIS.md:117,119–120; CORTES.md:820,854 | LEI NAO RESPONDE | Critério de união em folga sem marcos |
-| 1019 | 1 ou 2 | 06/12 09:15 15:02 15:50 19:59 | 06/12: 09:15 15:02 / 15:50 19:59 | 06/12 | L-085/086/097, LEIS.md:117,119–120; CORTES.md:820,854 | LEI NAO RESPONDE | Critério de união em folga sem marcos |
-| 1020 | 1 ou 2 | 08/11 12:55 17:00 18:00; 09/11 01:01 | 08/11: 12:55 17:00 / 18:00 01:01+1 | 08/11 | L-084/085, LEIS.md:118–119; CORTES.md:820 | CADASTRO | Marcos reais |
-| 1021 | 1 ou 2 | 22/11 12:55 17:00 18:00; 23/11 01:02 | 22/11: 12:55 17:00 / 18:00 01:02+1 | 22/11 | L-084/085, LEIS.md:118–119; CORTES.md:820 | CADASTRO | Marcos reais |
-| 1022 | 1 ou 2 | 06/12 12:55 17:00 18:06; 07/12 01:02 | 06/12: 12:55 17:00 / 18:06 01:02+1 | 06/12 | L-084/085, LEIS.md:118–119; CORTES.md:820 | CADASTRO | Marcos reais |
-| 1023 | 1 ou 2 | 20/12 12:55 17:00 18:00; 21/12 01:01 | 20/12: 12:55 17:00 / 18:00 01:01+1 | 20/12 | L-084/085, LEIS.md:118–119; CORTES.md:820 | CADASTRO | Marcos reais |
-| 1024 | 1 ou 2 | 18/11 13:20 14:18 18:07 19:07 22:38 | 18/11: [entrada?] 13:20 14:18 18:07 / 19:07 22:38 | 18/11 | L-030/087, LEIS.md:78,121; ENTRADA-ESQUECIDA, LEIS.md:652; CORTES.md:820 | BATIDA | Entrada anterior a 13:20 ou esclarecer saída retroativa; marcos reais |
-| 1025 | 1 ou 2 | 19/11 14:11 17:37 18:37 22:32 | 19/11: 14:11 17:37 / 18:37 22:32 | 19/11 | L-084/085, LEIS.md:118–119; CORTES.md:820 | CADASTRO | Marcos reais |
-| 1026 | 1 | 17/12 19:35; 18/12 00:00 01:00 05:00 19:34; 19/12 00:00 01:00 05:00 | 17/12: 19:35 00:00+1 01:00+1 05:00+1; 18/12: 19:34 00:00+1 01:00+1 05:00+1 | 18/12 à noite; madrugada pertence a 17/12 | L-032/085, LEIS.md:82,119; CORTES.md:820 | DECIDIDO | |
-| 1027 | 1 | 18/12 19:34; 19/12 00:00 01:00 05:00 19:31; 20/12 00:00 01:00 05:00 | 18/12: 19:34 00:00+1 01:00+1 05:00+1; 19/12: 19:31 00:00+1; 19 ou 20/12: 01:00 05:00 | 19/12; retorno 19 ou 20/12 | L-085/086/097, LEIS.md:117,119–120; CORTES.md:820,854 | LEI NAO RESPONDE | Critério de união em folga sem marcos |
-| 1028 | 1 ou 2 | 19/12 19:31; 20/12 00:00 01:00 05:00 19:34; 21/12 00:00 01:00 05:00 | 19/12: 19:31 00:00+1; 19 ou 20/12: 01:00 05:00; 20/12: 19:34 00:00+1 01:00+1 05:00+1 | 20/12 à noite; 19 ou 20/12 para o retorno da madrugada | L-085/086/097, LEIS.md:117,119–120; CORTES.md:820,854 | LEI NAO RESPONDE | Critério de união em folga sem marcos |
-| 1029 | 1 | 20/12 19:34; 21/12 00:00 01:00 05:00 19:34; 22/12 00:00 01:00 05:00 | 20/12: 19:34 00:00+1 01:00+1 05:00+1; 21/12: 19:34 00:00+1 01:00+1 05:00+1 | 21/12 à noite; madrugada pertence a 20/12 | L-032/085, LEIS.md:82,119; CORTES.md:820 | DECIDIDO | |
-| 1030 | 0 | 21/12 19:34; 22/12 00:00 01:00 05:00 | 21/12: 19:34 00:00+1 01:00+1 05:00+1; 22/12: nenhuma iniciada | 21/12 | L-085, LEIS.md:119; CORTES.md:820 | DECIDIDO | |
-| 1031 | 2, se unidos os pares da manhã | 28/08 00:00 05:00 06:00 08:00 22:00; 29/08 02:00 03:00 06:00 | 28/08: 00:00 05:00 / 06:00 08:00; 28/08: 22:00 02:00+1 03:00+1 06:00+1 | 28/08 para ambos os conjuntos, pela troca de vínculo e descanso de 14h | L-132/084/085, LEIS.md:155,118–119; CORTES.md:820 | CADASTRO | Marcos da jornada da manhã no V2 para confirmar sua unidade |
-| 1032 | 1 | 01/12 06:02 16:53 17:53 18:00 | 01/12: 06:02 16:53 17:53 18:00 | 01/12 | L-032/085/115, LEIS.md:82,119,158; CORTES.md:820 | DECIDIDO | |
-| 1033 | 1 ou 2 | 23/08 08:57 13:05 13:58 17:18 | 23/08: 08:57 13:05 / 13:58 17:18 | 23/08 | L-084/085, LEIS.md:118–119; CORTES.md:511,820 | CADASTRO | Marcos reais |
-| 1034 | 1 ou 2 | 06/09 08:59 13:01 13:57 17:20 | 06/09: 08:59 13:01 / 13:57 17:20 | 06/09 | L-084/085, LEIS.md:118–119; CORTES.md:511,820 | CADASTRO | Marcos reais |
-| 1035 | 1 ou 2 | 20/09 09:08 13:00 13:59 17:21 | 20/09: 09:08 13:00 / 13:59 17:21 | 20/09 | L-084/085, LEIS.md:118–119; CORTES.md:511,820 | CADASTRO | Marcos reais |
-| 1036 | 1 ou 2 | 04/10 06:58 12:00 12:57 14:59 19:00 | 04/10: 06:58 12:00 12:57 14:59 ou 19:00; papel da outra batida indeterminado | 04/10 | L-030/085/087/115, LEIS.md:78,119,121,158 | BATIDA | Qual saída fecha a jornada; confirmar batida extra ou entrada faltante |
-| 1037 | 1 ou 2 | 18/10 09:01 12:59 13:59 17:17 | 18/10: 09:01 12:59 / 13:59 17:17 | 18/10 | L-084/085, LEIS.md:118–119; CORTES.md:511,820 | CADASTRO | Marcos reais |
-| 1038 | 1 ou 2 | 01/11 08:56 13:01 14:01 17:23 | 01/11: 08:56 13:01 / 14:01 17:23 | 01/11 | L-084/085, LEIS.md:118–119; CORTES.md:511,820 | CADASTRO | Marcos reais |
-| 1039 | 1 ou 2 | 15/11 08:57 13:02 13:58 17:20 | 15/11: 08:57 13:02 / 13:58 17:20 | 15/11 | L-084/085, LEIS.md:118–119; CORTES.md:511,820 | CADASTRO | Marcos reais |
-| 1040 | 1 ou 2 | 29/11 08:59 13:01 13:59 17:22 | 29/11: 08:59 13:01 / 13:59 17:22 | 29/11 | L-084/085, LEIS.md:118–119; CORTES.md:511,820 | CADASTRO | Marcos reais |
-| 1041 | 1 ou 2 | 13/12 08:58 13:00 13:58 17:20 | 13/12: 08:58 13:00 / 13:58 17:20 | 13/12 | L-084/085, LEIS.md:118–119; CORTES.md:511,820 | CADASTRO | Marcos reais |
-| 1042 | 1 ou 2 | 19/12 21:58; 20/12 08:59 12:59 14:29 17:25 | 20/12: 08:59 12:59 / 14:29 17:25 | 20/12 | L-084/085, LEIS.md:118–119; CORTES.md:511,820 | CADASTRO | Marcos reais |
-| 1043 | 1 ou 2 | 16/09 08:00 12:22 13:22 16:21 | 16/09: 08:00 12:22 / 13:22 16:21 | 16/09 | L-084/085, LEIS.md:118–119; CORTES.md:511,820 | CADASTRO | Marcos reais |
-| 1044 | 1 ou 2 | 17/09 07:57 12:20 13:20 16:20 | 17/09: 07:57 12:20 / 13:20 16:20 | 17/09 | L-084/085, LEIS.md:118–119; CORTES.md:511,820 | CADASTRO | Marcos reais |
-| 1045 | 1 ou 2 | 22/09 07:59 12:16 13:16 16:20 | 22/09: 07:59 12:16 / 13:16 16:20 | 22/09 | L-084/085, LEIS.md:118–119; CORTES.md:511,820 | CADASTRO | Marcos reais |
-| 1046 | 1 ou 2 | 23/09 08:00 12:31 13:27 16:25 | 23/09: 08:00 12:31 / 13:27 16:25 | 23/09 | L-084/085, LEIS.md:118–119; CORTES.md:511,820 | CADASTRO | Marcos reais |
-| 1047 | 1 ou 2 | 25/09 07:57 12:28 13:28 16:22 | 25/09: 07:57 12:28 / 13:28 16:22 | 25/09 | L-084/085, LEIS.md:118–119; CORTES.md:511,820 | CADASTRO | Marcos reais |
-| 1048 | 1 ou 2 | 28/09 07:57 12:13 13:14 16:23 | 28/09: 07:57 12:13 / 13:14 16:23 | 28/09 | L-084/085, LEIS.md:118–119; CORTES.md:511,820 | CADASTRO | Marcos reais |
-| 1049 | 1 ou 2 | 29/09 07:59 12:37 13:37 16:25 | 29/09: 07:59 12:37 / 13:37 16:25 | 29/09 | L-084/085, LEIS.md:118–119; CORTES.md:511,820 | CADASTRO | Marcos reais |
-| 1050 | 1 ou 2 | 04/10 08:59 13:06 14:08 16:26 | 04/10: 08:59 13:06 / 14:08 16:26 | 04/10 | L-084/085, LEIS.md:118–119; CORTES.md:511,820 | CADASTRO | Marcos reais |
-| 1051 | 1 ou 2 | 05/10 07:59 12:17 13:17 16:21 | 05/10: 07:59 12:17 / 13:17 16:21 | 05/10 | L-084/085, LEIS.md:118–119; CORTES.md:511,820 | CADASTRO | Marcos reais |
-| 1052 | 1 ou 2 | 06/10 08:02 12:13 13:13 16:21 | 06/10: 08:02 12:13 / 13:13 16:21 | 06/10 | L-084/085, LEIS.md:118–119; CORTES.md:511,820 | CADASTRO | Marcos reais |
-| 1053 | 1 ou 2 | 08/10 07:58 12:10 13:11 16:21 | 08/10: 07:58 12:10 / 13:11 16:21 | 08/10 | L-084/085, LEIS.md:118–119; CORTES.md:511,820 | CADASTRO | Marcos reais |
-| 1054 | 1 ou 2 | 14/10 08:01 12:23 13:25 16:23 | 14/10: 08:01 12:23 / 13:25 16:23 | 14/10 | L-084/085, LEIS.md:118–119; CORTES.md:511,820 | CADASTRO | Marcos reais |
-| 1055 | 1 ou 2 | 17/10 07:59 12:40 13:40 16:24 | 17/10: 07:59 12:40 / 13:40 16:24 | 17/10 | L-084/085, LEIS.md:118–119; CORTES.md:511,820 | CADASTRO | Marcos reais |
-| 1056 | 1 ou 2 | 22/10 08:05 13:21 14:20 16:22 | 22/10: 08:05 13:21 / 14:20 16:22 | 22/10 | L-084/085, LEIS.md:118–119; CORTES.md:511,820 | CADASTRO | Marcos reais |
-| 1057 | 1 ou 2 | 24/10 07:56 12:24 13:22 16:20 | 24/10: 07:56 12:24 / 13:22 16:20 | 24/10 | L-084/085, LEIS.md:118–119; CORTES.md:511,820 | CADASTRO | Marcos reais |
-| 1058 | 1 ou 2 | 28/10 07:59 12:26 13:26 16:20 | 28/10: 07:59 12:26 / 13:26 16:20 | 28/10 | L-084/085, LEIS.md:118–119; CORTES.md:511,820 | CADASTRO | Marcos reais |
-| 1059 | 1 ou 2 | 30/10 07:57 12:26 13:25 16:25 | 30/10: 07:57 12:26 / 13:25 16:25 | 30/10 | L-084/085, LEIS.md:118–119; CORTES.md:511,820 | CADASTRO | Marcos reais |
-| 1060 | 1 ou 2 | 31/10 05:55 12:38 13:35 14:27 | 31/10: 05:55 12:38 / 13:35 14:27 | 31/10 | L-084/085, LEIS.md:118–119; CORTES.md:511,820 | CADASTRO | Marcos reais |
-| 1061 | 1 ou 2 | 09/11 07:58 12:16 13:17 16:23 | 09/11: 07:58 12:16 / 13:17 16:23 | 09/11 | L-084/085, LEIS.md:118–119; CORTES.md:511,820 | CADASTRO | Marcos reais |
-| 1062 | 1 ou 2 | 18/11 07:58 12:55 13:54 16:23 | 18/11: 07:58 12:55 / 13:54 16:23 | 18/11 | L-084/085, LEIS.md:118–119; CORTES.md:511,820 | CADASTRO | Marcos reais |
-| 1063 | 1 ou 2 | 27/11 08:05 12:10 13:13 16:27 | 27/11: 08:05 12:10 / 13:13 16:27 | 27/11 | L-084/085, LEIS.md:118–119; CORTES.md:511,820 | CADASTRO | Marcos reais |
-
-### Contagem por balde
-
-Contagem derivada da tabela e dos identificadores anonimizados de `x_1_ficha.md`.
-
-| Balde | Casos | Pessoas distintas |
-|---|---:|---:|
-| DECIDIDO | 11 | 7 |
-| BATIDA | 3 | 3 |
-| CADASTRO | 43 | 9 |
-| LEI NAO RESPONDE | 6 | 4 |
-| **Total** | **63** | **18** |
-
-Uma pessoa pode aparecer em mais de um balde.
-
-### Perguntas de lei
-
-1. **Folga trabalhada sem marcos:** qual critério determina se dois pares com vão inferior a 11 horas compõem uma única jornada? Casos 1013, 1014, 1018, 1019, 1027 e 1028 — **4 pessoas**. LEIS.md:119–120; CORTES.md:820.
-2. **Cadastro divergente:** enquanto ambas as pontas estiverem afastadas dos marcos, qual critério permite decidir a união dos blocos? Casos 1001–1003, 1005–1007, 1012, 1020–1023, 1025, 1031, 1033–1035 e 1037–1063 — **9 pessoas**. LEIS.md:118; CORTES.md:820.
-3. **Par curto antes do plantão:** se confirmado como trabalho, como contar o par separado por descanso inferior a 11 horas quando a jornada conjunta excede o limite? Caso 1004 — **1 pessoa**. CORTES.md:820.
-
-**Cobertura:** 63 de 63 casos respondidos. Nenhum arquivo criado, editado ou apagado. O parecer está entregue no chat em formato de `r.md`.
-
-_7062 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7064 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

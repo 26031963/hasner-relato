@@ -3,7 +3,6 @@ RESPONDIDA pela sessao (05:25 26/12, linha automatica da negativa de vaga da par
 RESPONDIDA pela sessao (02:41 26/12, linha automatica da negativa de vaga da p7, sem Codex vivo: a obra espera o Ronald, na linha PAREI abaixo): antes: censo da PERGUNTA-CHEGOU-E-VIU
 
 RESPONDIDA por clear_auto (22:46 25/12, clear feito, retomada pelo HANDOFF-SESSAO.md; o verificador da leitura final da CENTRAL-DE-ACAO seguiu vivo): antes: clear pedido (22:43) os testes das quatro obras seguem destacados, com rc em arquivo; o passo de cada uma esta no logs/<OBRA>/PROXIMO.md; a leitura final da CENTRAL-DE-ACAO roda dentro da sessao: se o clear a cortar, chamar de novo com logs/CENTRAL-DE-ACAO/final/q_v2.md
-ESPERANDO: CENTRAL-DE-ACAO-GAVETA primeira leitura do verificador | pid=3608487 | arquivo=logs/CENTRAL-DE-ACAO-GAVETA/p5/verif/r.rc
 ESPERANDO: DIA-DA-BATIDA-JUIZ-UNICO frota do segundo candidato | pid=3641558 | arquivo=logs/DIA-DA-BATIDA-JUIZ-UNICO/pausa_12/medida_c2/r.rc
 RESPONDIDA pela sessao (02:47 26/12, janela sem operador, segue a fila): antes: clear pedido (02:47) PRONTO PARA CLEAR (CLEAR-RAPIDO armado pelo hook). Marco: FOLHA-GESTAO NO AR em 6cea42d80, em sombra e so leitura, 52 recortes de 52 iguais ao Fechamento. Nenhum agente e nenhuma espera viva na sessao; o que roda esta destacado e grava rc em arquivo: HAIKU-OPERADOR-PERGUNTA construtor_c; CENTRAL-DE-ACAO-GAVETA p2/volta_v1, p2/r1, p2/mr1 e p2/verif_v1; V3-BATERIA inteira_j3 e host_j3; GESTAO-DE-CAMPO-SUPERVISORES p4/host_v1 e p4/pouso_v1 (pousa sozinho); PISTA-PESO medida_2h_2612; DIA medida_juiz_2612 e PILHA medida_ab atras do pouso dos supervisores. O passo de cada uma esta no logs/<OBRA>/PROXIMO.md; tres perguntas abertas nas linhas abaixo
 AVISO: CLEAR devido desde 06:51
@@ -19544,6 +19543,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**26/12 07:02:56 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:a154e5181e (4635 car., na trilha privada)
+
 **26/12 06:54:50 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:e9f4954644 (456 car., na trilha privada)
 
 **26/12 06:36:45 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:ac57479888 (1017 car., na trilha privada)
@@ -23652,7 +23653,11 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 06:52 colhido HAIKU-OPERADOR-PERGUNTA p1/mens/r.rc (06:49 rc=0): 543 testes, 0 vermelho novo
 - 06:57 DIA-DA-BATIDA-JUIZ-UNICO segundo candidato (pausa_12/medida_c2/candidato2.patch), so app/ponto/turnos.py, copia de medida wt-dia-pausa12, nada construido: o da madrugada mais (a) ata cuja luz de pausa nao e batida nenhuma passa a ser recusada (os dois dias da col868) e (b) a jornada nao acaba na terceira marca se a pessoa volta logo depois (a col859, que o primeiro piorava). Medido na sombra pela conta real: 25 de 28 dias pela lei e a col444 com 11,7; os 9 dias da comp 12 dao zero; nos 125 dias da ficha_mudadas, 0 piora. Faltam col263 24/08, col911 08/09 e col788 19/12, os tres no motor. Frota 09 a 01/2027 rodando em pausa_12/medida_c2
 - 06:58 colhido PERGUNTA-CHEGOU-E-VIU p8/verif_v1/r.rc (06:52 rc=0): verificador Codex verde, bloqueia 0, fila 0, sobre 683049706. Faltam recorte com mutantes, inteira e selos, rodando; depois a leitura final por outro opus
-- 06:59 DIA-DA-BATIDA-JUIZ-UNICO nao tem passo de construtor ate a resposta do motor: devolvo o Codex a fila (pausa_12/codex_devolvido) e a volta do HAIKU-OPERADOR-PERGUNTA anda; a sombra so se devolve quando a frota terminar
+- 06:59 DIA-DA-BATIDA-JUIZ-UNICO nao tem passo de construtor ate a resposta do motor; a vez no Codex passa a CENTRAL-DE-ACAO-GAVETA, que vem na frente do HAIKU-OPERADOR-PERGUNTA na ordem do aval
+- 07:01 colhido CENTRAL-DE-ACAO-GAVETA p5/verif/r.rc (06:58 rc=0): primeira leitura do verificador, bloqueia 13, fila 2 (F1 e F2, das portas antigas). Volta 1 de 2. Juncao 076ad5e49 (refs/rescaldo/gaveta-j1) sobre a PERGUNTA 683049706, merge-tree sem conflito e mesmas linhas da obra
+- 07:01 DESPACHO CENTRAL-DE-ACAO-GAVETA: B1 a B5 (atos no servidor) -> Codex construtor_v1a | B6, B8 a B11 e B13 (gaveta, lista, calendario) -> Codex construtor_v1b | B7, alcance do gps_ausente no item (4) do aval -> Codex leitura lei_b7 | B12, casos de origem no navegador contra as portas de teste -> Codex construtor, depois de juntar os dois lotes
+- 07:01 PUXADA CENTRAL-DE-ACAO-GAVETA -> vaga 1 (construtor_v1a); construtor_v1b espera o portao das 07:30 ou a vaga 1
+- 07:02 colhido CENTRAL-DE-ACAO-LISTA dossie_c1/r.rc (06:59 rc=0): dossie pronto, 11 secoes. A unica pergunta e encaixe tecnico (PARADA 5), decidida | contestavel: com varias perguntas pendentes no chamado, a coluna Chegou e viu mostra a da pergunta que a gaveta abre por padrao; se essa nao espera o colaborador, fica vazia. Construtor so depois do pouso da CENTRAL-DE-ACAO-GAVETA
 - 04:21 CENTRAL-DE-ACAO-GAVETA: 8 dos 18 primeiros mutantes sobrevivem (a02, a04, a06, a07, a09, a10, b01, b03), a maioria de permissao: o codigo recusa, falta teste que prove, e o pronto do aval cobra a prova. A primeira leitura do verificador foi segurada antes de largar (superado CENTRAL-DE-ACAO-GAVETA p4/verif_v3/r.rc (04:21 rc=9)); com o placar dos 80, uma parte (k) so de testes no Codex, e so entao a leitura. Nao gasta volta do teto: a primeira leitura ainda nao houve.
 - 00:52 (26/12) DESPACHO CHEGOU-E-VIU-DOIS-PONTOS-2612-0055: conferencia -> Codex verificador (andando) | volta -> Codex construtor, em copia nova sobre a SUPERVISORES 0da974207 | verificador -> Codex | leitura final -> outro opus
 - 00:52 (26/12) DESPACHO PISTA-PESO: dossie do pouso B -> Codex (dossie_pouso_b, andando)
