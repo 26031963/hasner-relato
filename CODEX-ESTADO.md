@@ -1,7 +1,20 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 09:22** · publicado em **26/12/2026 09:27** (UTC-3)
+> Ultima resposta processada: **26/12/2026 10:17** · publicado em **26/12/2026 10:21** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 10:17 · sessao c42458fe4eb2 · HAIKU-OPERADOR-PERGUNTA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code rodar REDs, mutantes, Ruff e suite integrada | onde: app/core/ia_catalogo.py:142
+
+- **J-1:** Preservados `int`, `float` e `Decimal` nas tabelas, incluindo saldos. Booleanos continuam como texto. O PDF usa `str()`, preservando a representação decimal anterior. REDs em `app/core/tests/test_ia_catalogo_arquivo.py:350,383`. Mutante: restaurar `_texto_valor` na projeção das tabelas. `app/core/ia_catalogo.py:142,738,783`; `app/relatorios/views.py:1443,1515`.
+- **J-2:** As quatro variáveis de `chave_trecho` foram vinculadas na definição. Mutante: retirar os parâmetros vinculados, reintroduzindo B023. `app/core/ia_catalogo.py:387`; `app/ruff.toml:6`.
+- **J-3:** Ajustadas as asserções de saldo numérico e da frase de recusa. Os contratos de pedido canônico, formatos e links já estavam alinhados. `app/core/tests/test_ia_catalogo.py:424,1190,1295`; `app/core/tests/test_ia_catalogo_chat.py:432,568`. Mutantes correspondentes a J-1 e J-4.
+- **J-4:** Todas as respostas do catálogo recebem a marca usada para sanear o histórico. RED cobre sucesso, desempate, recusa e CPF sem correspondência. Mutante: restaurar a marca somente nas respostas resolvidas e nos desempates. `app/core/views_ia.py:100,933`; `app/core/tests/test_ia_catalogo_chat.py:347`.
+- **J-5:** Diff restrito a cinco arquivos autorizados.
+- **J-6:** O teste avança 12 horas, atravessa a meia-noite e demonstra que a continuação conserva novembro mesmo quando a faixa relativa já apontaria dezembro. Mutante: guardar o período relativo. `app/core/tests/test_ia_catalogo_chat.py:278`; `app/config/settings/saas.py:108`.
+
+AST e `git diff --check` conferidos. Ruff indisponível no ambiente. Execução dos testes, REDs, mutantes e certificação [nao verificado]. [nao verificado]
 
 ## 26/12 09:22 · sessao d39d508bee5b · HAIKU-OPERADOR-PERGUNTA · construtor · origem=Code
 
@@ -2239,18 +2252,4 @@ Os resultados quantitativos de produção e a paridade por rescisão permanecem 
 
 A leitura sem motor pode consultar `he_pendente_lavrado.ler` (`app/ponto/services/he_pendente_lavrado.py:313-319`), cruzando a decisão viva por `estado_por_dia` (`app/ponto/services/gestao_he.py:69-107`). A foto completa é apurada somente para ativos (`he_pendente_lavrado.py:155-159`). Uma linha individual pode sobreviver ou ser atualizada pela relavra (`:287-311`). Ausência do desligado na foto não significa ausência de HE. A sonda deve contar separadamente pendências comprovadas e pessoas sem foto disponível. A medida completa fica para a sombra, mediante `dias_na_janela` (`:76-89`), que utiliza o espelho existente e o motor.
 
-## 26/12 08:25 · sessao 5319d3fa8c5f · - · - · origem=Ronald (tmux)
-
-Itens 2, 4, 5, 6 e 7 conferidos e enviados ao agente principal, com trechos e referências.
-
-Achados críticos:
-
-- A entrega mensal é da empresa/competência e pode ser parcial. A presença da pessoa exige conferir o conteúdo do arquivo. `app/folha/export.py:670-708,1119-1128`.
-- A montagem aceita fechamentos em memória, mas as faltas continuam consultadas pela competência inteira. `app/folha/export.py:804-859`.
-- O layout comporta código da empresa por registro 10. O validador aceita empresas diferentes, enquanto os leitores de diff agregam apenas matrícula e rubrica. `app/folha/export.py:34-45,266-320`.
-- Misturar rescisão no `ExportacaoDominio` atual pode substituir o mensal vigente, afetando os juízes de entrega, pagamento e fechamento da célula. `app/folha/models.py:105-259`, `app/folha/export.py:670-742`, `app/folha/services/competencia_paga.py:23-65`.
-- A readmissão limpa a data de demissão da mesma pessoa. Existe registro histórico do episódio efetivo, que constitui candidato a lastro da chave de emissão. `app/colaboradores/services/desligamento.py:260-266,315-341`.
-
-Aceitação pelo Domínio e dados efetivos de produção [nao verificado].
-
-_7104 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7105 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
