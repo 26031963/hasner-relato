@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 26/12/2026 11:56:09.** Transcript: `9c726ba4-4b6d-4a5e-8468-8bd58ba281d2.jsonl` (29.4 MB). Acoes na janela: **798**.
+**Medido em 26/12/2026 12:01:28.** Transcript: `9c726ba4-4b6d-4a5e-8468-8bd58ba281d2.jsonl` (29.4 MB). Acoes na janela: **800**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 12:00:08 | Bash | Espera única por veredito das obras vivas | `cd /home/ronald/saas-hasner; M=$(mktemp); touch $M; sleep 5; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]; date` |
+| 12:00:06 | Bash |  | `cd /home/ronald/saas-hasner; cat /tmp/claude-1001/-home-ronald-saas-hasner/af21eb55-7084-4f5a-bb42-4c260fe26c41/tasks/b5l70kajw.output; python3 bin/rc_sem_colher.py; echo "juiz=$?"; find logs -mindepth 2 -name 'r.rc' -newermt '2026-12-26 11:54:30' -printf '%TH:%TM %p ' -exec head -c 700 {} \; 2>/dev/null \| sort; date` |
 | 11:54:56 | Bash | Espera única por veredito das obras vivas | `cd /home/ronald/saas-hasner; M=$(mktemp); touch $M; sleep 5; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]; date` |
 | 11:54:54 | Bash |  | `cd /home/ronald/saas-hasner; cat /tmp/claude-1001/-home-ronald-saas-hasner/af21eb55-7084-4f5a-bb42-4c260fe26c41/tasks/b4fk7imxz.output; python3 bin/rc_sem_colher.py; echo "juiz=$?"; find logs -mindepth 2 -name 'r.rc' -newermt '2026-12-26 11:49:30' -printf '%TH:%TM %p ' -exec head -c 700 {} \; 2>/dev/null \| sort; date` |
 | 11:49:44 | Bash | Espera única por veredito das obras vivas | `cd /home/ronald/saas-hasner; M=$(mktemp); touch $M; sleep 5; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]; date` |
