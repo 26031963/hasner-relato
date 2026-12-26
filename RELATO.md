@@ -19552,6 +19552,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**26/12 10:39:52 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:6b9c1253dc (608 car., na trilha privada)
+
 **26/12 10:36:32 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:750a28357c (1022 car., na trilha privada)
 
 **26/12 09:25:15 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:120df0d18d (1965 car., na trilha privada)
@@ -23802,6 +23804,13 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 10:14 HAIKU-OPERADOR-PERGUNTA construtor_v1j no ar com o Codex desde 10:13; CENTRAL-DE-ACAO-GAVETA p12/volta recomecou 10:13 ao lado dele; a bateria da PERGUNTA (p8/host_v1) larga quando os dois soltarem a VM
 - 10:19 colhido HAIKU-OPERADOR-PERGUNTA construtor_v1j/r.rc (10:17 rc=0): as quatro partes juntas; numero sai como numero no CSV, o CPF sai do historico em todo desfecho, a leitura das escalas sem o aviso do ruff. Diff lido inteiro pela sessao (5 arquivos, ruff limpo), gravado como parte (o) em a20f7f50b; largados junta_j (testes contra o codigo de antes e com a cura) e mr_v1 (55 mutantes, so depois dela verde)
 - 10:22 colhido HAIKU-OPERADOR-PERGUNTA junta_j/r.rc (10:22 rc=0): contra o codigo de antes os testes da juncao caem em 8 pontos de 4 testes (numero no arquivo, saldo, CPF no historico); com a cura, 201 verdes. Os 55 mutantes largaram; a medida de custo na sombra espera os selos da gaveta
+- 10:39 colhido CENTRAL-DE-ACAO-GAVETA p12/volta/r.rc (10:35 rc=1), p12/verif/r.rc (10:35 rc=3) e p12/inteira/r.rc (10:36 rc=3): um vermelho so, test_import_tardio_contra_o_ar. fio.py, resolver_caso.py e views_resolver.py importavam dentro da funcao nomes que o ar nao tem (500 entre o merge e a recarga). Cura na origem, a mesma do painel e da PWA: os imports foram ao topo, em c62c7bcd4; checador na copia 0 acusados (antes 3), ruff limpo. Vermelho de construcao, antes do verificador: nao gasta volta. Cadeia refeita no p13 (r1, volta, verif, inteira); a volta larga depois do pouso da PERGUNTA
+- 10:39 CENTRAL-DE-ACAO-GAVETA mr2: dois mutantes antigos vivem, e07 (transacao de dentro do fio) e f06 (conferencia de periodo do dia decidido): a volta pos outra protecao um passo acima. Foram a pergunta 12 do verificador
+- 10:39 colhido HAIKU-OPERADOR-PERGUNTA custo_v1/r.rc (10:35 rc=125): a sonda nao abriu, faltavam as pastas logs, media e staticfiles na copia; refeita em custo_v2
+- 10:41 colhido CENTRAL-DE-ACAO-GAVETA p13/r1/r.rc (10:40 rc=0): 177 testes da Resolver e da gaveta verdes em c62c7bcd4
+- 10:41 colhido CENTRAL-DE-ACAO-GAVETA p12/mr2/r.rc (10:39 rc=1): 75 dos 77 mutantes antigos pegos; vivem e07 e f06, na pergunta 12 do verificador
+- 10:41 colhido HAIKU-OPERADOR-PERGUNTA custo_v2/r.rc (10:39 rc=0), na sombra, 1023 pessoas, so leitura: cadastro 0,5 s; ausencia do ano 0,2 s (2095 linhas, PDF 1,9 s); ferias com saldo 4,6 s e 4309 consultas; escala sem periodo 16,3 s e 1283 MB de memoria (3863 linhas, PDF 3,1 s); escala do ano 10,4 s. Dois defeitos da volta, achados antes do verificador: a memoria da escala e a consulta por pessoa do saldo
+- 10:41 colhido HAIKU-OPERADOR-PERGUNTA custo_v3/r.rc (10:41 rc=0): a mesma escala lida em lotes de 50 pessoas da as mesmas 3863 linhas com 176 MB, em 13,9 s; quatro quintos do tempo sao a carga das celulas. Vai ao Codex como parte (p), na volta 1, sem gastar volta
 - 04:21 CENTRAL-DE-ACAO-GAVETA: 8 dos 18 primeiros mutantes sobrevivem (a02, a04, a06, a07, a09, a10, b01, b03), a maioria de permissao: o codigo recusa, falta teste que prove, e o pronto do aval cobra a prova. A primeira leitura do verificador foi segurada antes de largar (superado CENTRAL-DE-ACAO-GAVETA p4/verif_v3/r.rc (04:21 rc=9)); com o placar dos 80, uma parte (k) so de testes no Codex, e so entao a leitura. Nao gasta volta do teto: a primeira leitura ainda nao houve.
 - 00:52 (26/12) DESPACHO CHEGOU-E-VIU-DOIS-PONTOS-2612-0055: conferencia -> Codex verificador (andando) | volta -> Codex construtor, em copia nova sobre a SUPERVISORES 0da974207 | verificador -> Codex | leitura final -> outro opus
 - 00:52 (26/12) DESPACHO PISTA-PESO: dossie do pouso B -> Codex (dossie_pouso_b, andando)
