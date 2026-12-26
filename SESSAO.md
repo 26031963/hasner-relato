@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 26/12/2026 11:35:47.** Transcript: `9c726ba4-4b6d-4a5e-8468-8bd58ba281d2.jsonl` (29.2 MB). Acoes na janela: **781**.
+**Medido em 26/12/2026 11:41:08.** Transcript: `9c726ba4-4b6d-4a5e-8468-8bd58ba281d2.jsonl` (29.2 MB). Acoes na janela: **783**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 11:37:00 | Bash | Espera única por veredito das obras vivas | `cd /home/ronald/saas-hasner; M=$(mktemp); touch $M; sleep 5; timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; date` |
+| 11:36:59 | Bash |  | `cd /home/ronald/saas-hasner; cat /tmp/claude-1001/-home-ronald-saas-hasner/af21eb55-7084-4f5a-bb42-4c260fe26c41/tasks/bkc2k2irg.output; python3 bin/rc_sem_colher.py; echo "juiz=$?"; find logs -mindepth 2 -name 'r.rc' -newermt '2026-12-26 11:31:45' -printf '%TH:%TM %p ' -exec head -c 600 {} \; 2>/dev/null \| sort; date` |
 | 11:31:50 | Bash | Espera única por veredito das obras vivas | `cd /home/ronald/saas-hasner; M=$(mktemp); touch $M; sleep 5; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]; date` |
 | 11:31:47 | Bash | Registra a medida nova e olha os vereditos | `cd /home/ronald/saas-hasner; H=logs/HAIKU-OPERADOR-PERGUNTA; python3 - <<'E' import os,datetime R='/home/ronald/saas-hasner/'; h=datetime.datetime.now().strftime('%H:%M'); K='HAIKU-OPERADOR-PERGUNTA' p=R+'app/docs/RELATO.md'; ls=open(p,encoding='utf-8').read().split('\n') d=max(i for i,l in enumerate(ls) if f'colhido {K} construtor_v1q/r.rc (11:29 rc=0)' in l) ls[d+1:d+1]=[f"- {h} colhido {K} cust ...` |
 | 11:31:31 | Bash | Prepara a releitura com os novos erros plantados e lê a medida | `cd /home/ronald/saas-hasner; H=logs/HAIKU-OPERADOR-PERGUNTA; python3 - <<'E' p='/home/ronald/saas-hasner/logs/HAIKU-OPERADOR-PERGUNTA/verif_2/monta.py'; s=open(p,encoding='utf-8').read() def tr(s,a,b): assert s.count(a)==1,(a,s.count(a)); return s.replace(a,b) s=tr(s,"for p in sorted((O / 'mr_v1/mut').glob('*.patch')):","for p in sorted((O / 'mr_v1/mut').glob('*.patch')) + sorted((O / 'mr_vp/mut') ...` |
