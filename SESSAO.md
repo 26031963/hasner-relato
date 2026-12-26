@@ -6,10 +6,13 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 26/12/2026 13:48:37.** Transcript: `9c726ba4-4b6d-4a5e-8468-8bd58ba281d2.jsonl` (43.8 MB). Acoes na janela: **1116**.
+**Medido em 26/12/2026 13:54:02.** Transcript: `9c726ba4-4b6d-4a5e-8468-8bd58ba281d2.jsonl` (43.9 MB). Acoes na janela: **1119**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 13:49:24 | TaskStop |  | `-` |
+| 13:49:23 | Bash | Grava o resumo de passagem e pede o clear no topo do RELATO | `cd /home/ronald/saas-hasner; H=$(date +%H:%M); bash bin/handoff_sessao.sh 2>&1 \| tail -1 \| cut -c1-160; python3 - $H <<'E' import os,sys h=sys.argv[1]; R='/home/ronald/saas-hasner/' def grava(p,s): open(p+'.n','w',encoding='utf-8').write(s); os.replace(p+'.n',p) p=R+'logs/CENTRAL-DE-ACAO-GAVETA/PROXIMO.md'; s=open(p,encoding='utf-8').read() grava(p,f'- {h} volta 2 de 2: arvore com os testes novo ...` |
+| 13:49:01 | Bash | Registra os três avais nos documentos da casa | `cd /home/ronald/saas-hasner; H=$(date +%H:%M); python3 - $H <<'E' import json,os,re,sys from collections import Counter h=sys.argv[1]; R='/home/ronald/saas-hasner/' def ler(p): return open(R+p,encoding='utf-8').read() def grava(p,s): open(R+p+'.n','w',encoding='utf-8').write(s); os.replace(R+p+'.n',R+p) IDS={'RESCISAO-GUARDA-QUEM-SAIU-2612-1350':'TXT-RESCISAO-DOMINIO','BATIDA-RESPONDE-ANTES-2612-1 ...` |
 | 13:48:20 | Bash |  | `cd /home/ronald/saas-hasner; sed -i '1s/TRES-RESPOSTAS-2612-1245 do RESCISAO/TRES-RESPOSTAS-2612-1245, do RESCISAO/' logs/FOLHA-GESTAO-ETAPA-2/CONTRATO-TXT-RESCISAO.md; sed -n 3056,3064p app/docs/BACKLOG.md \| cut -c1-1500; awk 'NR>=3056&&NR<=3062{n=gsub(/\\|/,"\|");print NR,n}' app/docs/BACKLOG.md; sed -n 762,766p app/docs/LEIS.md \| cut -c1-120; tail -c 300 app/docs/CORTES.json; sed -n 2,4p app/ ...` |
 | 13:48:13 | Bash | Põe as mudanças dos avais nos dois contratos | `cd /home/ronald/saas-hasner; python3 - <<'E' import os,re R='/home/ronald/saas-hasner/' def grava(p,s): open(p+'.n','w',encoding='utf-8').write(s); os.replace(p+'.n',p) def sec(s,tit,novo): i=s.index('## '+tit+'\n'); j=s.find('\n## ',i+3); j=len(s) if j<0 else j+1 return s[:i]+novo.strip('\n')+'\n\n'+s[j:] p=R+'logs/FOLHA-GESTAO-ETAPA-2/CONTRATO-TXT-RESCISAO.md'; s=open(p,encoding='utf-8').read()  ...` |
 | 13:47:19 | Bash | Espera única por veredito das obras vivas | `cd /home/ronald/saas-hasner; M=$(mktemp); touch $M; sleep 60; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]; date` |
