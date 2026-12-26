@@ -1,7 +1,231 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 13:37** · publicado em **26/12/2026 13:38** (UTC-3)
+> Ultima resposta processada: **26/12/2026 13:40** · publicado em **26/12/2026 13:43** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 13:40 · sessao f67441185279 · FOLHA-GESTAO-ETAPA-2 · censo · origem=Code
+
+RESUMO: achado | perguntas de lei 0 | proximo: aguardar os tres pre-requisitos e abrir os RED da A1 | onde: app/docs/BACKLOG.md:3056
+
+# Dossiê — FOLHA-GESTAO-ETAPA-2, parte A
+
+A construção pode aproveitar o retrato existente, sua autoridade de recorte, os componentes da casa e as portas atuais do TXT. O principal trabalho da A1 é separar a leitura necessária aos contadores da montagem das linhas e dos detalhes individuais. A A2 aproveita leitores e operações que já existem. (app/folha/views_gestao.py:55, app/folha/views_retrato.py:132, app/folha/views.py:128)
+
+O dossiê considera o impacto declarado de 581 colaboradores e a capacidade pretendida de 5.000. Tempos reais, distribuição atual dos motivos e resultados de execução dos testes estão [nao verificado]. (app/docs/CORTES.md:2193)
+
+## 1. Mapa do aval
+
+### A1 — Recolher e abrir
+
+| Pedido | Existe hoje | Falta |
+|---|---|---|
+| Motivos com número, fechados | Seis motivos, com contagem e links | Apresentação recolhida com carregamento sob demanda. app/folha/retrato_folha.py:1034 |
+| Pessoa numa linha | Nome, posto, motivo, responsável e dias | Seta de expansão e escala na linha. app/templates/folha/_gestao_lista.html:6 |
+| Dias ao abrir a pessoa | Motivos diários com datas gravadas e alternativa textual | Carregar e apresentar somente quando a pessoa for expandida. app/folha/views_gestao.py:27 |
+| Abrir até a pessoa com motivo escolhido ou busca | Recorte por `tipo` e busca universal `q` | Abrir automaticamente o nível das pessoas. app/folha/views_retrato.py:224 |
+| Entram e Rescisão diretamente por pessoa | Baldes próprios e lista de pessoas | Paginação e apresentação direta desses baldes. app/folha/retrato_folha.py:126 |
+| Paginação | Central pagina colaboradores em 25 e Resolver em 50 | A Folha materializa todas as linhas. app/chamados/services/painel.py:497, app/chamados/views_resolver.py:96, app/folha/views_gestao.py:65 |
+| Igualdade entre motivo e pílula | Ambos usam o eixo `tipo` e o mapa de motivos da gestão | A apresentação agrupada precisa consumir essa mesma lista. app/folha/retrato_folha.py:1060 |
+| Nome abre a gaveta atual | Já implementado, levando mês e ano | Preservar o clique independente da seta. app/templates/folha/_gestao_lista.html:10 |
+| PDF completo do recorte | Já implementado | Manter independente da paginação e das expansões. app/folha/views_retrato.py:416 |
+
+### A2 — O que falta do Fechamento
+
+| Pedido | Situação da cópia |
+|---|---|
+| Escala | Já carregada em `_cadastro`, inclusive para o filtro e PDF. Falta expor na linha da Folha. app/folha/views_retrato.py:89 |
+| Raio-X | Existe a rota `retrato_raiox`, que usa o mesmo recorte. Falta seu atalho na Folha. app/folha/views_retrato.py:517 |
+| Legenda | Existe `legenda_dos_leds()` e seu partial. Falta incluir na Folha. app/folha/retrato_folha.py:1330, app/templates/folha/_retrato_barra.html:132 |
+| Dias/Saldo | O parâmetro funciona. Falta o quadro que mostra e permite desligar a seleção. app/folha/retrato_folha.py:714, app/folha/retrato_folha.py:1095 |
+| Trabalhadas, noturnas, extras e DSR | Os quatro campos existem no fechamento gravado e são apresentados na antiga. app/templates/ponto/_fech_linha.html:49 |
+| Gerar TXT na gaveta | Atalho atual navega ao Exportar. Prévia, retidos, conferência e geração existem. app/folha/views_gestao.py:40, app/folha/views.py:340 |
+| Recalcular e Reavaliar vazios | Existem como POST no Fechamento anterior. Permanecem lá. app/templates/ponto/fechamento.html:91 |
+| Fechar e reabrir | Os formulários estão dentro de um bloco escondido. app/templates/ponto/fechamento.html:167, app/templates/ponto/fechamento.html:224 |
+
+Há duas referências antigas distintas. O Fechamento do menu abre o Retrato. A tela anterior, em `ponto/fechamento.html`, contém os comandos de escrita e as colunas de horas. A Folha reaproveita principalmente o primeiro para leitura e a segunda como referência das horas gravadas. (app/templates/base.html:153, app/templates/folha/_retrato_barra.html:95, app/templates/ponto/_fech_linha.html:49)
+
+## 2. Leitores, escritores e autoridades
+
+### Dados
+
+| Campo | Autoridade e escritor | Leitores relevantes |
+|---|---|---|
+| Universo mensal, `status`, `motivo` | `classificar_export`, publicado por `fora_da_folha` e `montar_linhas` | Retrato, Folha, PDF e Raio-X através de `_recorte_da_barra`. app/folha/export.py:881, app/folha/retrato_folha.py:1380, app/folha/views_retrato.py:132 |
+| JSON do retrato | `lavrar_retrato_folha`, por empresa/mês/ano | `linhas_do_retrato`. app/folha/management/commands/lavrar_retrato_folha.py:77, app/folha/retrato_folha.py:135 |
+| `tipo` | `_tipo_cru`, usando motivo e causa gravada | `tipo_da_linha`, `recortar`, `motivo_da_gestao`. app/folha/retrato_folha.py:422, app/folha/retrato_folha.py:542, app/folha/retrato_folha.py:1060 |
+| `causa_espelho` | Escritor do fechamento, lido em lote pelo lavrador | `_causas_gravadas`. app/folha/retrato_folha.py:1348 |
+| `dono` | Fio publicado pela fonte e gravado pelo lavrador | `fio_da_linha`, `dono_da_linha`, `responsavel_da_gestao`. app/folha/retrato_folha.py:1430, app/folha/retrato_folha.py:479, app/folha/retrato_folha.py:511 |
+| `datas`, `dias`, `motivos_por_dia` | Dias publicados pelos retentores da folha | `no_periodo`, `motivos_diarios`, lista, PDF e gaveta. app/folha/retrato_folha.py:1380, app/folha/retrato_folha.py:1516, app/folha/retrato_folha.py:103 |
+| `saldo` | `_saldo_cru`, gravado pelo lavrador e recortado por `no_periodo` | `saldo_da_linha` e `recortar`. app/folha/retrato_folha.py:436, app/folha/retrato_folha.py:552 |
+| Nome, CPF, posto, praça | Cadastro do colaborador e posto do vínculo ativo | `_cadastro` e filtro universal. app/colaboradores/views.py:1551, app/colaboradores/views.py:1638, app/folha/views_retrato.py:89 |
+| Escala | `EscalaColaborador`, incluindo escrita pela porta de vínculo | `_cadastro`, que escolhe vínculo ativo mais recente. app/colaboradores/services/vinculo.py:317, app/folha/views_retrato.py:104 |
+| Horas e DSR | `FechamentoMensal`, escrito pelo serviço de fechamento | Tela anterior e seu painel individual. app/ponto/services/fechamento.py:1233, app/ponto/services/fechamento.py:1382, app/ponto/services/fechamento.py:1403, app/templates/ponto/partials/painel_fechamento.html:32 |
+
+### Endereço e filtros
+
+| Parâmetro | Quem escreve e quem lê |
+|---|---|
+| `empresa` | Seletor, links da barra e preferência do usuário. `_recorte_da_barra` lê e chama `PreferenciaUI.set_pref`. app/templates/folha/gestao.html:14, app/folha/views_retrato.py:156, app/colaboradores/models.py:212 |
+| `mes`, `ano` | Seletor, setas e campos ocultos. Leitura sanitizada pelo recorte, com competência corrente dada por `janela_atual`. app/folha/views_retrato.py:179, app/templates/folha/gestao.html:21 |
+| `f` | Pílulas dos três baldes, via `_pilula` e `_alterna`. Leitura por `ler_grupos` e `recortar`. app/folha/retrato_folha.py:899, app/folha/retrato_folha.py:930 |
+| `tipo` | Pílulas de Motivo. Um motivo pode representar vários tipos. app/folha/retrato_folha.py:1034, app/folha/retrato_folha.py:1077 |
+| `dono` | Pílulas de Responsável. Leitura por `dono_da_linha`. app/folha/retrato_folha.py:702, app/folha/retrato_folha.py:1089 |
+| `saldo` | Links do quadro Dias no Fechamento, ou endereço digitado. Leitura atual já funciona na Folha. app/folha/retrato_folha.py:1020, app/folha/retrato_folha.py:714 |
+| `q`, `de`, `ate`, `praca`, `posto`, `escala`, `estado`, `comp` | Contrato universal de filtros. `ler` normaliza, `aplicar` consome os campos pertinentes. app/core/filtro.py:34, app/core/filtro.py:68, app/core/filtro.py:159 |
+| `de_data`, `ate_data` | Calendário universal. Na Folha são entregues a `no_periodo` para contar dias. app/templates/core/_filtro_campos.html:49, app/folha/views_retrato.py:225 |
+| `parcial` | Pedido HTMX da lista. A view escolhe o template parcial e devolve a barra e os chips por OOB. app/folha/views_retrato.py:281, app/folha/views_gestao.py:61, app/templates/folha/_gestao_parcial.html:1 |
+
+Paginação e identificação do fragmento a expandir serão parâmetros de apresentação. O conjunto filtrado continuará vindo de `_recorte_da_barra`. O precedente é `Paginator.get_page` na Resolver. (app/chamados/views_resolver.py:96, app/folha/views_retrato.py:132)
+
+## 3. Contratos de entrada dos números
+
+| Número exibido | Fonte | Unidade, universo e exclusões |
+|---|---|---|
+| Total Folha | `len(universo)` | Pessoas do retrato após empresa, competência e filtro universal. app/folha/retrato_folha.py:1091 |
+| Falta resolver | `_balde == 'bloqueado'` | Pessoas retidas, excluídas Entram e Rescisão. app/folha/retrato_folha.py:126 |
+| Entram | `_balde == 'entram'` | Pessoas cujo status gravado é `entra`. app/folha/retrato_folha.py:128 |
+| Rescisão | `_balde == 'modulo_proprio'` | Pessoas com motivo `rescisao_modulo_proprio`. app/folha/retrato_folha.py:35, app/folha/retrato_folha.py:130 |
+| Número do motivo | `len(recortar(...))` | Pessoas bloqueadas classificadas em um motivo, com a precedência do retrato. app/folha/retrato_folha.py:1042, app/folha/retrato_folha.py:1081 |
+| Dias da pessoa | `dias` e `datas` gravados | Dias que retêm na competência ou período escolhido. Vazio quando a fonte carece de dias ou quando nenhum está na janela. app/folha/retrato_folha.py:1516 |
+| Dias/Saldo | `saldo_da_linha` | Contagem de pessoas por faixa de 1, 2–5, 6 ou mais dias e Cadastro. Exclui Entram e Rescisão. app/folha/retrato_folha.py:312, app/folha/retrato_folha.py:465 |
+| Trabalhadas | `FechamentoMensal.horas_trabalhadas` | Horas decimais da pessoa e competência. app/ponto/models.py:417 |
+| Noturnas | `horas_noturnas` | Horas decimais gravadas. app/ponto/models.py:418 |
+| Extras | `horas_extras` | Total gravado de horas extras. app/ponto/models.py:419 |
+| DSR | `horas_reflexo_dsr` | Horas de reflexo DSR, campo usado pela antiga. app/ponto/models.py:472, app/templates/ponto/_fech_linha.html:52 |
+| Entram e retidos da gaveta TXT | `dias_que_seguram` | Pessoas da empresa e competência, pelo veredito atual do Exportar. Aqui os retidos incluem rescisão. app/folha/views.py:358, app/folha/fora_da_folha.py:129 |
+
+As quatro horas devem ser lidas da competência inteira, mesmo com o período de Dias selecionado. Ausência de `FechamentoMensal` deve aparecer como ausência de dado. Zero gravado é apresentado como zero. O modelo tem unicidade por colaborador/mês/ano. (app/ponto/models.py:417, app/ponto/models.py:490, app/docs/LEIS.md:95)
+
+## 4. A1 — Custo e carregamento
+
+### O que acontece hoje
+
+1. `_recorte_da_barra` carrega os retratos completos da competência.
+2. `_cadastro` enriquece todas as linhas.
+3. O filtro universal e `no_periodo` constroem o universo.
+4. `recortar` e `ordenar` produzem a lista.
+5. `quadros_da_gestao` faz os recortes das pílulas.
+6. `_linha` é chamada para cada pessoa visível e monta motivos diários, LED, responsável e detalhes.
+7. O template renderiza todas as pessoas e datas.
+
+(app/folha/views_retrato.py:198, app/folha/views_retrato.py:224, app/folha/views_gestao.py:27, app/folha/views_gestao.py:55, app/templates/folha/_gestao_lista.html:8)
+
+### Consultas pela leitura estática
+
+Sejam `E` o número de empresas visíveis e `C` o total de competências corrente/anterior dessas empresas, com `C ≤ 2E`.
+
+| Operação | Consultas explícitas |
+|---|---:|
+| Empresas visíveis | 1 |
+| Preferência | Variável conforme leitura, criação ou atualização |
+| Empresa específica | Até 1 |
+| Retratos da competência | 1 |
+| Cadastro e escalas | 2 com pessoas, 0 sem pessoas |
+| Frescor, nova leitura de empresas | 1 |
+| Frescor, retrato e máximo de atualização do fechamento | 2 por empresa/competência |
+
+(app/folha/views_retrato.py:89, app/folha/views_retrato.py:156, app/folha/views_retrato.py:198, app/folha/retrato_folha.py:1606, app/colaboradores/models.py:205)
+
+Com pessoas, o subtotal do caminho explícito é `5 + 2C + consulta da empresa específica + operações da preferência`. Autenticação, permissões, contexto do template e infraestrutura podem acrescentar consultas. Total SQL da requisição medido em execução [nao verificado].
+
+O teste existente compara o número de consultas com retrato cheio e reduzido. Ele cobra estabilidade por quantidade de pessoas, sem fixar um total absoluto. (app/folha/tests/test_gestao_folha.py:345)
+
+### O que cresce com 5.000 pessoas
+
+- Tamanho dos JSON recuperados, objetos de cadastro e vínculos carregados. (app/folha/models.py:383, app/folha/views_retrato.py:89)
+- As passadas em memória dos filtros e dos contadores, e a ordenação da lista. (app/core/filtro.py:159, app/folha/retrato_folha.py:749, app/folha/retrato_folha.py:881)
+- Leitura das datas para o período, quando ativo, e das tarefas publicadas ao desenhar responsáveis. (app/folha/retrato_folha.py:1516, app/folha/retrato_folha.py:612)
+- Até 5.000 chamadas a `_linha`, com todos os motivos diários e respectivas datas indo para o HTML inicial. (app/folha/views_gestao.py:65, app/folha/retrato_folha.py:103)
+
+### Carregamento mínimo
+
+| Abertura | Trabalho necessário |
+|---|---|
+| Tela | Ler retrato, cadastro necessário aos filtros, recorte e contadores. Renderizar os cabeçalhos dos motivos. |
+| Motivo | Ler o mesmo recorte com o eixo `tipo` correspondente, paginar e projetar somente as pessoas da página. |
+| Pessoa, pela seta | Ler a linha pertencente ao recorte, os pares diários gravados e a alternativa textual. A A2 acrescenta uma consulta ao fechamento gravado. |
+| Pessoa, pelo nome | Abrir a gaveta atual. |
+
+Proposta baseada nos leitores existentes e na paginação da Resolver. (app/folha/views_retrato.py:132, app/folha/retrato_folha.py:1060, app/chamados/views_resolver.py:96, app/templates/folha/_gestao_lista.html:10)
+
+A paginação pode ocorrer em memória, pois `RetratoFolha.linhas` é JSON. Com páginas de 50, um motivo de 5.000 pessoas teria 100 páginas e até 50 linhas projetadas por abertura. O universo necessário aos filtros continua sendo lido integralmente. A contagem de 50 é uma escolha técnica apoiada no precedente da Resolver. (app/folha/models.py:383, app/chamados/views_resolver.py:96)
+
+### Molde da Central e do Exportar
+
+A Central reúne chamados previamente filtrados por colaborador, pagina pessoas e busca objetos apenas para a página. A seta alterna o atributo `hidden`, portanto os detalhes da página já vieram no HTML. A Folha pode aproveitar o desenho visual e postergar também a obtenção dos detalhes. (app/chamados/services/painel.py:449, app/templates/chamados/partials/_lista_resumo.html:84)
+
+O Exportar usa `<details>` e `<summary>`, com número igual ao tamanho da lista de retidos do motivo. Também monta os detalhes antecipadamente. (app/folha/views.py:421)
+
+### Pílula, motivo e soma
+
+Cada motivo corresponde a uma partição dos tipos gravados:
+
+- Batida — `nao_bate`.
+- Escala — `escala`, `folga`, `sem_escala`.
+- Ausência — `falta`, `ferias`.
+- HE — `hora_extra`.
+- Cadastro — `cadastro`.
+- Sem causa — `sem_causa`.
+
+(app/folha/retrato_folha.py:1034)
+
+O cabeçalho e a pílula devem consumir o mesmo resultado de `recortar` para o motivo. Cada pessoa bloqueada pertence a um único grupo. A soma desses grupos reproduz Falta resolver antes da paginação. (app/folha/retrato_folha.py:1042, app/folha/retrato_folha.py:1081, app/folha/tests/test_gestao_folha.py:131)
+
+**Achado de borda:** com Entram ou Rescisão selecionado, o código atual conserva `f` ao contar os motivos. Isso zera e esconde essas pílulas, embora Falta resolver ainda tenha seu próprio número. Para cumprir literalmente a igualdade solicitada, inclusive nesses estados, as pílulas de motivo podem apontar para o recorte correspondente de bloqueados, enquanto a lista principal apresenta diretamente o balde selecionado. O filtro e a contagem continuam compartilhados. (app/folha/retrato_folha.py:899, app/folha/retrato_folha.py:1077)
+
+Outro caso a preservar é `?tipo=escala`, que seleciona somente um tipo dentro do motivo Escala. Existe teste específico para esse endereço. A expansão automática deve respeitar o subconjunto selecionado. (app/folha/tests/test_gestao_folha.py:146)
+
+## 5. A2 — Gerar TXT pela gaveta
+
+### As portas existentes
+
+| Porta | Permissão e função |
+|---|---|
+| `GET /folha/exportar/` | `editar_folha`. Desenha os seletores. app/folha/views.py:118 |
+| `/folha/exportar/preview/` | `ver_folha`. Calcula a prévia atual e os retidos. app/folha/views.py:340 |
+| `GET /folha/exportar/estado/` | `ver_folha`. Lê o estado da conferência. app/folha/views.py:322 |
+| `POST /folha/exportar/gerar/` | `editar_folha`. Executa a geração real. app/folha/views.py:128 |
+| Atalho da Folha | Tela exige `ver_folha` e `ver_saude_sistema`, atalho exige ainda empresa específica e `editar_folha`. app/folha/views_gestao.py:21, app/folha/views_gestao.py:47 |
+
+Endereços registrados em `app/folha/urls.py:23`.
+
+A gaveta do TXT deve reaproveitar a prévia existente, com a condição do atalho aplicada também no servidor ao abrir o fragmento. O componente `abrirDrawer` já faz a requisição ao ser chamado. (app/folha/views.py:340, app/templates/core/_drawer_generico.html:12)
+
+### Onde está a conta pesada
+
+A prévia chama `dias_que_seguram`, que chama `classificar_export` e reúne os dias de quem está retido. Depois agrupa todos os retidos e monta a tabela. É esse caminho que deve ficar atrás da abertura da gaveta. (app/folha/views.py:358, app/folha/fora_da_folha.py:129)
+
+Existe ainda a atualização do estado da porta. Quando pronta e com a trava de HE habilitada, `bloco_do_estado` pode chamar `classificar_export` caso os itens estejam ausentes. Esse pedido também pertence ao conteúdo da gaveta. (app/folha/porta_export.py:1430)
+
+### Sequência da geração que precisa ser conservada
+
+| Passo | Verificação ou operação |
+|---|---|
+| 1 | Permissão, POST e sanitização da empresa/competência. app/folha/views.py:128 |
+| 2 | Trava de entrega e conferência do carimbo. app/folha/views.py:163 |
+| 3 | Carimbo verde vigente do dia e da tentativa correspondente. Estados restantes recusam ou aguardam medição. app/folha/porta_export.py:1377 |
+| 4 | Configuração da integração Domínio. app/folha/views.py:169 |
+| 5 | Existência de fechamento aberto ou aprovado. app/folha/views.py:180 |
+| 6 | Recalcular em memória, com `somente_leitura=True`, e classificar pelo juiz atual. app/folha/views.py:204 |
+| 7 | Aprovar os elegíveis que satisfazem as travas de aprovação. `conta_vazia` está dispensada do carimbo automático. app/folha/views.py:217, app/folha/export.py:875 |
+| 8 | Montar linhas com os mesmos itens e fechamentos que produziram o veredito. app/folha/views.py:255 |
+| 9 | Recusar arquivo vazio ou layout inválido. app/folha/views.py:259 |
+| 10 | Montar conteúdo, nome canônico, auditoria, registro vigente e avisos. app/folha/views.py:281 |
+
+O próprio comando de geração executa a apuração em memória. A restrição de cálculo ao abrir a tela é atendida ao manter essa operação no POST autorizado. (app/folha/views.py:204, app/docs/CORTES.md:2193)
+
+### O destino da resposta
+
+Há quatro saídas que a construção precisa considerar.
+
+- Sucesso retorna arquivo `attachment` em resposta HTTP normal. O formulário convencional de download pode ser aproveitado dentro da gaveta. (app/folha/views.py:286, app/folha/views.py:301)
+- Recusas comuns usam `recusou`, que aponta para Exportar com empresa, mês e ano. A origem Folha deve mudar esse destino para o recorte integral da Folha. (app/folha/views.py:148)
+- Parâmetros inválidos têm retorno anterior à construção de `volta`. Precisam do destino apropriado quando a origem válida for Folha. (app/folha/views.py:142)
+- A recusa especial quando todos estão retidos por HE devolve HTML com a lista de casos e link de volta. Deve conservar a mensagem e os links de HE na experiência da Folha, aproveitando o bloco atual da gaveta. Trocar apenas a variável `volta` seria insuficiente nesse ramo. (app/folha/views.py:262)
+
+O envelope `contexto_volta` e `destino_volta` oferecem a base existente para preservar e validar a origem. O formulário da prévia hoje envia somente CSRF, empresa, mês e ano. A origem Folha precisa viaj
+
+[truncado em 20000 de 36397 caracteres]
 
 ## 26/12 13:37 · sessao 439c0e4f8b90 · TXT-RESCISAO-DOMINIO · verificador · origem=Code
 
@@ -1696,31 +1920,4 @@ RESUMO: verde | proximo: Code rodar REDs, mutantes, Ruff e suite integrada | ond
 
 AST e `git diff --check` conferidos. Ruff indisponível no ambiente. Execução dos testes, REDs, mutantes e certificação [nao verificado]. [nao verificado]
 
-## 26/12 09:22 · sessao d39d508bee5b · HAIKU-OPERADOR-PERGUNTA · construtor · origem=Code
-
-RESUMO: achado | proximo: integrar lote A e mensageria, executar REDs e mutantes pelo Code | onde: app/core/ia_catalogo.py:119
-
-| Decisão | Cura, RED e mutante |
-|---|---|
-| P-1 | Pedido canônico e continuidade explícita. `app/core/views_ia.py:903,1051`. RED: `test_continuidade_das_mesmas_pessoas_sem_novo_desempate`, linha 278. Mutante: reutilizar escolhas em pergunta independente ou guardar período relativo. |
-| P-2 | CPF resolvido retirado dos novos parâmetros e do histórico da consulta. `app/core/views_ia.py:73,921,1032`. RED: `test_cpf_resolvido_no_pedido_canonico_e_no_arquivo`, linha 299. Mutante: restaurar pedido cru ou CPF no histórico. |
-| P-3 | Recusa auditada e preservação da resposta de capacidade ausente. `app/core/views_ia.py:1057,1062`. REDs: `test_pedido_torto_e_fora_catalogo`, linha 383, e `test_capacidade_ausente_preserva_texto_e_motivo_do_chat`, linha 506. Mutante: retirar auditoria ou substituir texto antigo. |
-| P-4 | Envelope inválido recebe `servico_fora`. `app/core/views_ia.py:1045`. RED: `test_envelope_invalido_e_pedido_vazio`, linha 491. Mutante: retirar validação ou ignorar `{}`. |
-| P-5 | Reconhecimento de relatório lê os verbos do intake. `app/core/intake.py:167,212`. RED: `test_todos_os_verbos_de_acao_com_anexo`, linha 515. Mutante: restaurar a expressão regular anterior. |
-| P-6 | Recusas antecipadas de arquivo auditadas. `app/relatorios/views.py:1548`. REDs: `test_acao_retirada_antes_do_clique`, linha 180, e `test_chave_de_outro_usuario_anonimo_e_metodo`, linha 223. Mutante: suprimir `recusar`. |
-| P-7 | Conselho e PDF acima de 3.000 linhas entregues pelo gerador existente. `app/relatorios/views.py:1570`. REDs: linhas 295 e 318 de `test_ia_catalogo_arquivo.py`. Mutante: restaurar bloqueio de conselho ou teto. |
-| P-8 | Neutralização textual na fronteira CSV do catálogo. `app/relatorios/views.py:1515`. REDs: linhas 340 e 350 de `test_ia_catalogo_arquivo.py`. Mutante: passar células diretamente ao gerador ou transformar número negativo em texto. |
-| P-9 | Histórico do catálogo em memória, descarte do legado com botão e restauração das respostas anteriores. `app/templates/core/_copiloto.html:144,155,214`. REDs: linhas 266 e 369 de `test_smoke_clique_ia_perguntar.py`. Mutante: persistir pergunta, resposta ou botão do catálogo. |
-| P-10 | Links entregues pelo JSON e renderizados com validação local e rótulo textual. `app/core/views_ia.py:937`, `app/templates/core/_copiloto.html:198`. REDs: `test_ia_catalogo_chat.py:529`, `test_smoke_clique_ia_perguntar.py:232`. Mutante: omitir links ou aceitar URL externa. |
-| P-11 | C1, C2 e C3 montados pela porta real de arquivo. `app/core/tests/test_ia_catalogo_arquivo.py:428,467,487`. Mutante: omitir uma tabela, perder o período próprio ou ignorar o filtro. |
-| P-12 | Revisados os testes que exigiam restaurar botão, reutilizar escolha implicitamente e recusar PDF grande ou conselho. `app/core/tests/test_smoke_clique_ia_perguntar.py:369`, `app/core/tests/test_ia_catalogo_chat.py:278`, `app/core/tests/test_ia_catalogo_arquivo.py:295,318`. Mutantes correspondentes acima. |
-
-**Achado de integração P-8:** a BASE converte números em texto em `app/core/ia_catalogo.py:119,706`. O lote A precisa conservar o tipo numérico na projeção das tabelas para distinguir `-5` numérico de `"-5"` textual. Dependência comunicada.
-
-**Pendência P-2:** sessões gravadas antes da implantação podem conter pedidos crus. O transporte do estado anterior está em `app/core/views_ia.py:1032`. A migração dessas sessões permanece pendente.
-
-**LEI-AKITA:** origem=portas do chat, arquivo e navegador; testemunha=catálogo; RED=testes acima; quem-mais-le=mensageria e Gerador; juízes novos=0; padrão=Single Source of Truth. [nao verificado]
-
-Alterações restritas aos oito arquivos autorizados. Sintaxe Python e `git diff --check` conferidos. REDs, mutantes, Chromium e suite [nao verificado], conforme o rito determinado. [nao verificado]
-
-_7123 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7124 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
