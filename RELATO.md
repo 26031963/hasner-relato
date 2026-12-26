@@ -2843,6 +2843,14 @@ PUXA FURO-APURADO-FALSE-EM-VEZ-DE-NONE -> DIA-DA-BATIDA-JUIZ-UNICO causa E: divi
 - 23:28 GESTAO-DE-CAMPO-SUPERVISORES: p2/r1 (RED no codigo da volta 1, controle, ruff), p2/mr1 (103 mutantes, atras do r1), p2/inteira_v1 e p2/host_v1 (atras das da FOLHA) largados destacados
 - 23:29 colhida a conferencia do aval CENTRAL-DE-ACAO-MAPA-DA-TROCA-2512-2325: verde, divergencias 0, 30 observacoes (laudo em logs/avais/CENTRAL-DE-ACAO-MAPA-DA-TROCA-2512-2325/r.md)
 - 23:29 registrado o mapa da troca: texto inteiro no CORTES, linha no LEIS, CENTRAL-DE-ACAO-DEPOIS apontando para ele. Nada construido. Antes da etapa 2 ha oito perguntas para o Ronald (folha entregue, quem acessa, os 315 Decidir sem acao, encerrar, filtros do cobrar todos, lote por pessoa, GPS ausente, os 23 s) e antes da etapa 3 mais seis
+- 23:38 commit de documentos do marco da CENTRAL-DE-ACAO: 813da5f7b
+- 23:38 colhido FOLHA-GESTAO p2/inteira_v3/r.rc (23:37 rc=0): 22.028 testes, INTEIRA_VERDE no 488c3275f; faltam os mutantes (p2/mr5) e os selos (p2/host_v3)
+- 23:38 GESTAO-DE-CAMPO-SUPERVISORES: o RED do p2/r1 mostrou erro no roteiro do teste novo (o posto seguia marcado depois do 502, e o clique o desmarcava). So o teste mudou: c70618a00 no lugar do a61bc446d; nao e volta, a obra ainda nao foi ao verificador. Largados p2/r2, p2/mr2 (103), p2/inteira_v2 e p2/host_v2
+- 23:38 superado GESTAO-DE-CAMPO-SUPERVISORES p2/r1/r.rc (23:37 rc=9): parado por mim, o commit mudou
+- 23:38 superado GESTAO-DE-CAMPO-SUPERVISORES p2/mr1/r.rc (23:37 rc=9): parado por mim, o commit mudou
+- 23:38 superado GESTAO-DE-CAMPO-SUPERVISORES p2/inteira_v1/r.rc (23:37 rc=9): parado por mim, o commit mudou
+- 23:38 superado GESTAO-DE-CAMPO-SUPERVISORES p2/host_v1/r.rc (23:37 rc=9): parado por mim, o commit mudou
+- 23:38 PERGUNTA-CHEGOU-E-VIU: no p2/mr2 o l08 e o l10 nao compilavam (tiravam a unica linha do if), logo nada provavam; refeitos com pass no p2/mr3. Varridos os mutantes das tres obras: so esses dois
 
 - 23:56 colhido DIA-DA-BATIDA-JUIZ-UNICO verif_D3c/r.rc (23:54 rc=0): bloqueia 3, fila 4. (1) a mesma jornada admitida em dois vinculos na borda; (2) o mapa do dia e as marcas lidos em momentos diferentes; (3) o teste da heranca guarda resposta contraria a L-132. O (1) e deduzido do codigo: provo com teste nas pistas antes de aplicar o teto de 1 volta
 - 23:20 colhido DIA-DA-BATIDA-JUIZ-UNICO recorte_D3/r.rc (23:19 rc=0): controle 59 verdes, RED com 6 falhas na base, 4 de 4 mutantes mortos, hash 7af479ddf
