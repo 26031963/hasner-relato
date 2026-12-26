@@ -1,7 +1,192 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 07:07** · publicado em **26/12/2026 07:08** (UTC-3)
+> Ultima resposta processada: **26/12/2026 07:13** · publicado em **26/12/2026 07:13** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 07:13 · sessao 54089f427603 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
+
+RESUMO: achado | proximo: separar os defeitos de pareamento dos defeitos de janela e conferir as entradas esquecidas | onde: app/ponto/turnos.py:1464, app/ponto/motor_calculo_v2.py:1931, app/docs/LEIS.md:652
+
+## Julgamento pela regra
+
+Adotei a lei escrita mais recente para os turnos noturnos contínuos. A emenda RAMO2 preserva o trabalhado nas pontas da jornada, enquanto a janela classifica a HE. O regime geométrico foi inferido pelos marcos, conforme L-091. O cadastro efetivo do regime contratual é [nao verificado]. `app/docs/LEIS.md:117`, `app/docs/LEIS.md:126`, `app/docs/CORTES.md:865`.
+
+Os valores abaixo estão em **minutos:segundos**, preservando a precisão das batidas. A comparação considera a precisão decimal apresentada em x_2. D+1 indica a manhã seguinte.
+
+Os horários e valores de A/B são os dos anexos fornecidos. Sua correspondência com arquivos locais é [nao verificado].
+
+| Dia | Jornada pela regra e atribuição das marcas | Trabalhado pela regra | Pausa indenizada | A certa? | B certa? | Motivo |
+|---|---|---:|---:|---|---|---|
+| col243 23/08 | 09:58:47–18:04:38. Pausa 14:58:21–15:53:35 (55:14). E de 24/08 07:00 pertence ao dia seguinte. | **299:34** | 0 | Não | Sim | Corte às 15:00. Suprimido de 4:46 dentro da tolerância. L-097 e L-031, `app/docs/LEIS.md:117`, `:80`. |
+| col789 06/09 | 07:59:17–19:22:02. Pausa 15:16:28–16:17:11 (60:43). Todas do dia 06. | **439:17** | 0 | Não | Sim | Conta desde 08:00 até 16:20, retirando a pausa dentro desse período. A conta minutos exteriores e indeniza pausa cumprida. `app/docs/LEIS.md:117`, `:80`. |
+| col820 01/09 | 16:19:38–D+1 00:19:51. Pausa 18:38:57–19:39:12 (60:15). Marcas de 31/08 até 01/09 00:01 são do grupo anterior, cuja entrada completa é [nao verificado]. Par de 02/09 14:00–17:39 é outra jornada. | **419:58** | 0 | Não | Não | A perde a pausa e recorta a entrada. B preserva a pausa, mas corta a entrada antecipada do turno noturno. `app/docs/LEIS.md:119`, `:80`, `app/docs/CORTES.md:865`. |
+| col840 19/09 | 07:02:09–17:00:06. Pausa 13:34:50–14:34:20 (59:30). S de 18/09 19:00 pertence à véspera. | **180:36** | 0 | Não | Sim | Entrada efetiva às 13:00. Somente uma ponta distante, portanto L-084 não afasta a janela. `app/docs/LEIS.md:117`, `:118`, `:80`. |
+| col174 24/10 | Quatro marcas de 23/10 até 24/10 05:12 pertencem a 23/10. As três de 25/10 pertencem à jornada de 24/10. Possível entrada esquecida, pausa 02:32:15–03:31:49 e saída 04:57:35. | [nao verificado] | 0 | Não | [nao verificado] | A regra das três batidas depende da limpeza pelo DP. Se aplicável, há 85:46 comprováveis após a pausa. `app/docs/LEIS.md:119`, `:652`, `app/docs/CORTES.md:1567`. |
+| col174 25/10 | Três marcas da manhã de 25/10 pertencem a 24/10. E de 26/10 02:27:46 pertence à jornada de 25/10, aberta, sem pausa ou saída comprovada. | **0 de pares fechados** | 0 | Não | Sim¹ | A transfere a jornada anterior. B conserva a entrada aberta. `app/docs/LEIS.md:119`, `:122`, `:131`. |
+| col174 26/10 | E de 26/10 02:27 pertence a 25/10. As três marcas de 27/10 pertencem a 26/10. Possível pausa 02:39:56–03:40:39 e saída 05:01:23, com entrada esquecida. | [nao verificado] | 0 | [nao verificado] | Não | Se aplicada a regra da entrada esquecida, há 80:44 após o retorno. B usa a entrada da jornada anterior. `app/docs/LEIS.md:119`, `:652`, `app/docs/CORTES.md:1567`. |
+| col174 01/11 | Cinco marcas de 31/10 até 01/11 05:08 pertencem a 31/10. Papel das duas E iniciais [nao verificado]. Três marcas de 02/11 pertencem a 01/11, possível pausa 02:47:25–03:47:24 e saída 05:09:11. | [nao verificado] | 0 | [nao verificado] | Não | Possível entrada esquecida, com 81:47 comprováveis após retorno. `app/docs/LEIS.md:119`, `:652`, `app/docs/CORTES.md:1567`. |
+| col220 10/11 | 21:54:21–D+1 06:00:25. Pausa 03:35:40–04:31:18 (55:38). Todas da jornada de 10/11. | **430:26** | 0 | Não | Não | Última E é saída posicional. Pausa menor em 4:22, dentro da tolerância. `app/docs/LEIS.md:158`, `:80`, `app/docs/CORTES.md:865`. |
+| col220 12/11 | 21:59:11–D+1 06:00:20. Pausa 04:01:01–05:00:48 (59:47). Todas da jornada de 12/11. | **421:22** | 0 | Não | Não | Ambas encerram na segunda marca da pausa e perdem a saída posicional. `app/docs/LEIS.md:158`, `:80`. |
+| col220 19/12 | Três marcas da manhã de 19/12 pertencem a 18/12. Jornada de 19/12 começa 21:30:36 e termina D+1 07:00:15. Pausa 03:08:25–04:30:08 (81:43). | **487:56** | 0 | Não | Não | Saída posicional e pausa integralmente cumprida. Ambas perdem o trecho após o retorno. `app/docs/LEIS.md:158`, `:80`, `app/docs/CORTES.md:865`. |
+| col382 18/12 | Quatro primeiras marcas pertencem a 17/12. Jornada de 18/12 começa 19:25:15 e termina D+1 05:03:05. Pausa 00:47:37–01:27:32 (39:55). | **537:55** | **20:05** | Não | Não | A acerta trabalhado e erra indenização. B também perde pausa e antecipação. `app/docs/LEIS.md:80`, `:118`, `app/docs/CORTES.md:865`. |
+| col382 19/12 | Quatro primeiras marcas pertencem a 18/12. Jornada 19:25:06–D+1 05:01:21. Pausa 01:37:13–03:01:50 (84:37). | **491:38** | 0 | Não | Não | A indeniza 60 minutos de pausa cumprida. B perde trabalhado. `app/docs/LEIS.md:80`, `:82`, `app/docs/CORTES.md:865`. |
+| col382 20/12 | Quatro primeiras marcas pertencem a 19/12. Jornada 19:20:00–D+1 04:53:58. Pausa 00:57:48–01:49:36 (51:48). | **522:10** | 0 | Não | Sim | B preserva as duas pernas. Suprimido de 8:12 dentro da tolerância. `app/docs/LEIS.md:80`, `app/docs/CORTES.md:865`. |
+| col474 17/12 | 19:35:06–D+1 05:00:04. Pausa 00:00:04–01:00:06 (60:02). Todas pertencem a 17/12. | **504:56** | 0 | Não | Não | A retira 60 minutos adicionais. B omite a segunda perna. RAMO2 preserva a cauda. `app/docs/CORTES.md:860`, `:865`, `app/docs/LEIS.md:82`. |
+| col502 01/12 | 06:02:48–18:00:06. Pausa 16:53:01–17:53:26 (60:25). Todas do dia 01. | **599:41** | 0 | Sim | Não | Conta desde 07:00. Pausa deslocada e cumprida. B omite a segunda perna e indeniza 60. `app/docs/LEIS.md:117`, `:80`, `:82`. |
+| col922 20/12 | 23:36:18–D+1 09:21:02. Pausa 06:05:33–07:05:05 (59:32). Todas da jornada de 20/12. | **525:12** | 0 | Não | Não | A perde a segunda perna e indeniza 60. B desconta 60 adicionais. `app/docs/LEIS.md:80`, `:117`, `app/docs/CORTES.md:865`. |
+| col923 16/12 | 19:34:48–D+1 06:42:46. Pausa 00:00:28–01:03:28 (63:00). Todas da jornada de 16/12. | **604:58** | 0 | Sim | Não | B corta a entrada antecipada de turno noturno contínuo. `app/docs/LEIS.md:126`, `app/docs/CORTES.md:865`. |
+| col923 17/12 | Quatro primeiras marcas pertencem a 16/12. Jornada 19:33:40–D+1 05:01:09. Pausa 00:00:22–00:59:15 (58:53). | **508:36** | 0 | Sim | Não | Pausa deslocada cumprida dentro da tolerância. B perde antecipação e a geometria da pausa. `app/docs/LEIS.md:80`, `app/docs/CORTES.md:865`. |
+| col923 18/12 | Quatro primeiras marcas pertencem a 17/12. Jornada 19:32:50–D+1 05:10:05. Pausa 00:07:24–01:29:50 (82:26). | **494:49** | 0 | Sim | Não | B perde antecipação e pausa efetiva. `app/docs/LEIS.md:82`, `app/docs/CORTES.md:865`. |
+| col923 19/12 | Quatro primeiras marcas pertencem a 18/12. Jornada 19:25:23–D+1 05:07:26. Pausa 01:15:44–02:14:08 (58:24). | **523:39** | 0 | Sim | Não | Pausa dentro da tolerância. B perde antecipação e pausa efetiva. `app/docs/LEIS.md:80`, `app/docs/CORTES.md:865`. |
+
+¹ Correta quanto aos pares fechados e à atribuição da entrada aberta. O total efetivamente trabalhado em 25/10 é [nao verificado]. A L-088 exige que o furo permaneça em aberto. `app/docs/LEIS.md:122`.
+
+Nos três dias de col220, a posição também resolve as duas marcas intermediárias gravadas como S. Há precedente expresso dessa figura na bateria da L-115. `app/ponto/tests/test_bateria_lavratura.py:1316`, `:1328`.
+
+## Placar dos 21 dias
+
+Pela interpretação geométrica da L-091, conjugada com a emenda de `app/docs/CORTES.md:865`:
+
+| Veredito | Dias |
+|---|---:|
+| Somente A certa | **5** |
+| Somente B certa | **5** |
+| Ambas certas | **0** |
+| Nenhuma certa | **8** |
+| Sem resposta conclusiva | **3** |
+| **Total** | **21** |
+
+Há uma ressalva material. A extensão da RAMO2 à entrada ainda não consta no texto consolidado da L-097 e está registrada como corte em construção. Se prevalecer o recorte antigo da entrada, col820 passa a ter 280:39 trabalhados, tornando B correta. Os casos de col382 e col923 também mudam. `app/docs/LEIS.md:117`, `app/docs/CORTES.md:854`, `:865`.
+
+O adicional noturno em unidade reduzida e sua prorrogação após 05:00 dependem do cadastro contratual e sindical, ausente no anexo. A validação integral da rubrica `noturnos` é [nao verificado]. `app/docs/LEIS.md:85`, `:86`.
+
+## Separação das causas
+
+| Causa | Casos identificados | Sítio no código da cópia |
+|---|---|---|
+| **Junção e fechamento de turnos** | col174, col220, col474, col502 e col922. Perda de marcas, atribuição à jornada vizinha ou encerramento antes da saída verdadeira. | `app/ponto/turnos.py:255`, `:621`, `:928`, `:1464`. |
+| **Corte da janela no motor** | col243 A, col789 A, col840 A. Nos noturnos, col820, col382 e col923 apresentam recortes incompatíveis com a extensão da RAMO2 à entrada. | `app/ponto/motor_calculo_v2.py:1931`, `:1969`, `:2016`, `:2021`. |
+| **Valoração da pausa** | col789 A, col840 A, col220, col382 18 e 19/12, col474 A, col502 B e col922. Indenização indevida, suprimido omitido ou desconto adicional. | `app/ponto/motor_calculo_v2.py:2157`, `:3197`, `:3213`, `:3673`. |
+| **Batida indeterminada** | col174 24/10, 26/10 e 01/11. A entrada esquecida necessita do tratamento previsto no corte de 23/12. | `app/docs/LEIS.md:652`, `app/docs/CORTES.md:1567`. |
+
+**Achado estrutural na cópia:** `_entrada_efetiva` ainda devolve o marco da entrada quando há minutos exteriores sem autorização. A saída já possui o tratamento específico da RAMO2. Há, portanto, uma assimetria verificável entre as duas pontas diante da lei de 17/12. `app/ponto/motor_calculo_v2.py:1969`, `:2016`, `app/docs/CORTES.md:865`.
+
+A execução específica desses ramos em cada caso e a identidade da conta atualmente utilizada em produção são [nao verificado].
+
+Nenhum arquivo foi criado, editado ou apagado durante esta leitura.
+
+## 26/12 07:12 · sessao bd08af16e717 · CENTRAL-DE-ACAO-GAVETA · construtor · origem=Code
+
+RESUMO: achado | proximo: integrar lotes A e B, executar REDs, mutantes e suite pelo Code | onde: app/chamados/views_resolver.py:185
+
+**Lote A construído.** Os seis arquivos autorizados passaram pela análise sintática. REDs, mutantes e suíte [nao verificado]. [nao verificado]
+
+### B1 — Guarda da exceção
+
+- A aprovação confere pessoa, vínculo GLPI, papel, área e módulo de origem. `app/chamados/views_resolver.py:226`.
+- REDs: chamado GLPI pela abertura da casa e chamado GPS. Mutantes: retirar a guarda GLPI e retirar `eh_pedido_de_excecao`, respectivamente. `app/chamados/tests/test_resolver_atos.py:32` e `:47`.
+- **Junção com B:** usar `eh_pedido_de_excecao(chamado)` no ramo de apresentação da exceção, aproveitando a função de `app/chamados/services/acoes_chamado.py:22` em `app/chamados/services/resolver_caso.py:243`.
+
+### B2 — Recusa sem gravação parcial
+
+- Toda ação da Resolver passa pelo atomic com rollback em `erro`. A resposta `aviso` conserva o ato registrado. A trilha de recusa sai pelo envelope após a transação. `app/chamados/views_resolver.py:247`, `core/respostas.py:164`.
+- A correção e a regularização preparam as travas do plantio antes da escrita compartilhada. `app/chamados/services/acoes_disputa.py:434`, `app/chamados/services/fio.py:1035`.
+- RED: materialização recusa após a correção efetivamente gravada. Mutante: retirar o rollback em `erro`. O mesmo teste verifica a preservação da validação em `aviso`. `app/chamados/tests/test_resolver_atos.py:91`.
+- Chamadores anteriores: fio, modal e detalhe. O teste anterior que exige conservar a correção na porta antiga permanece intacto. `app/chamados/views.py:562`, `:777`, `:1068`, `app/chamados/tests/test_e4c_f5_validacao_plantio.py:208`.
+
+### B3 — Foto e aviso
+
+- A Resolver registra a limpeza da foto recém-gravada e agenda o aviso após o commit. A porta original conserva o comportamento padrão. `app/chamados/services/acoes_chamado.py:35`, `:89`, `:103`.
+- REDs: recusa após anexar foto e aviso antes do commit. Mutantes: retirar a limpeza do storage e executar o aviso imediatamente. `app/chamados/tests/test_resolver_atos.py:51`, `:72`.
+
+**Achado:** o push do cartório pode sair sincronamente dentro da transação da gaveta, pelo caminho `app/ponto/signals.py:168` → `:114` → `app/ponto/services/cartorio.py:2136` → `app/ponto/management/commands/detectar_ausencias.py:792`. Ocorrência concreta numa recusa da Resolver [nao verificado].
+
+### B4 — Concorrência
+
+- Resposta, GPS e exceção releem o chamado sob a trava da casa, respeitando a ordem Colaborador → Disputa → Chamado → Pergunta. `app/chamados/services/acoes_chamado.py:26`, `app/chamados/models.py:3247`.
+- Quatro REDs com `TransactionTestCase` e duas conexões, abrangendo fechamento, cancelamento, GPS e exceção. Mutantes: retirar a releitura sob trava do respectivo ato. `app/chamados/tests/test_resolver_atos.py:203`, `:207`, `:211`, `:215`.
+
+### B5 — Ciência de HE
+
+- Cada dia do lote passa pela conferência do período e da decisão vigente sob a trava da porta. Entradas inválidas e dias já decididos voltam nomeados. `app/chamados/services/resolver_he.py:90`, `:116`.
+- REDs: autorização de outro admin entre tela e POST, data inválida e dia fora do período. Mutantes: retirar a guarda de decisão vigente, retirar a guarda do período ou descartar entradas inválidas. `app/chamados/tests/test_resolver_atos.py:231`, `:253`.
+- Campos enviados pelo formulário do lote: `de_data` e `ate_data`, já incluídos nos ocultos. `app/chamados/services/resolver_he.py:86`.
+- Permanece o escritor da Gestão de HE. `app/ponto/portas/he.py:178`, `:254`.
+
+### B6 — Quarto ponto
+
+- `dia_decidido` recebe e confere lado e motivo. `app/chamados/services/resolver_he.py:45`.
+- **Junção com B:** em `app/chamados/views_resolver.py:185`, acrescentar `lado=leitura['lado'], motivo=leitura['motivo']` à chamada.
+- RED: decidir HE pelo POST e tentar reabrir o dia com filtro incompatível. Mutante: retirar a guarda de lado e motivo. `app/chamados/tests/test_resolver_atos.py:263`.
+
+**Certificação pendente pelo Code e pelo opus verificador.** [nao verificado]
+
+LEI-AKITA: origem=app/chamados/views_resolver.py:226, testemunha=app/chamados/models.py:3247 e app/ponto/portas/he.py:178, RED=app/chamados/tests/test_resolver_atos.py:32, quem-mais-le=app/chamados/views.py:465,777,1068, juizes novos=0, padrao=fonte unica (app/docs/GLOSSARIO.md:11)
+
+## 26/12 07:12 · sessao 33b95000c633 · - · - · origem=Ronald (tmux)
+
+Pela leitura da L-097 literal, com o recorte da entrada e a emenda RAMO2 aplicada à saída do turno noturno: [nao verificado]
+
+| Dia | Trabalhado (min) | Pausa real | Indenizada (min) | A | B |
+|---|---:|---:|---:|---|---|
+| col243 23/08 | 299,5667 | 55m14s | 0 | Não | Sim |
+| col789 06/09 | 439,2833 | 60m43s | 0 | Não | Sim |
+| col820 01/09 | 280,65 | 60m15s | 0 | Não | Sim |
+| col840 19/09 | 180,6 | 59m30s | 0 | Não | Sim |
+| col174 24/10 | [nao verificado] | [nao verificado] | 0 | Não | [nao verificado] |
+| col174 25/10 | 0 de pares fechados | Ausente | 0 | Não | Sim |
+| col174 26/10 | [nao verificado] | [nao verificado] | 0 | [nao verificado] | Não |
+
+Fundamento: `app/docs/LEIS.md:79-82`, `:117-122`, `:158`, `app/docs/CORTES.md:860`.
+
+Nos dias 24 e 26/10 de col174, a regra da entrada esquecida pode reconhecer a primeira batida como início da pausa e a segunda como retorno, resultando respectivamente em 85m46s e 80m44s de trabalho comprovável. A condição de aplicação e a expressão «em cima» dos marcos não estão resolvidas pelo dado raspado. `app/docs/LEIS.md:652`, `app/docs/CORTES.md:1567`.
+
+A extensão da RAMO2 à entrada antecipada, prevista em `app/docs/CORTES.md:865`, mudaria col820 para 419m58s e ambas as contas seriam incorretas. O corte consta como em construção, e `app/docs/LEIS.md:117` ainda mantém o recorte da entrada.
+
+## 26/12 07:11 · sessao 70653e340ade · - · - · origem=Ronald (tmux)
+
+Subtotal dos sete dias, pela lei escrita incluindo CORTES:854 e :865, que estendem RAMO2 à entrada do turno noturno.
+
+| Dia | Jornada e pausa | Trabalho (min) | Indeniza | A | B |
+|---|---|---:|---:|---|---|
+| col474 17/12 | 19:35:06–05:00:04, pausa 60m02s | 504m56s | 0 | Não | Não |
+| col502 01/12 | 06:02:48–18:00:06, computada desde 07:00, pausa 60m25s | 599m41s | 0 | Sim | Não |
+| col922 20/12 | 23:36:18–09:21:02, pausa 59m32s | 525m12s | 0 | Não | Não |
+| col923 16/12 | 19:34:48–06:42:46, pausa 63m | 604m58s | 0 | Sim | Não |
+| col923 17/12 | 19:33:40–05:01:09, pausa 58m53s | 508m36s | 0 | Sim | Não |
+| col923 18/12 | 19:32:50–05:10:05, pausa 82m26s | 494m49s | 0 | Sim | Não |
+| col923 19/12 | 19:25:23–05:07:26, pausa 58m24s | 523m39s | 0 | Sim | Não |
+
+As quatro batidas de cada jornada pertencem ao seu dia de início. Em col923, os quatro registros anteriores ao início pertencem à véspera. Fontes L-085, L-087 (LEIS:119,121), PAR (CORTES:820,857,860) e L-115 (LEIS:158). Pausa indenizada pela L-031 complemento (LEIS:80; CORTES:1059).
+
+**Contagem:** cinco somente A, duas nenhuma. Col474 A e col922 B descontam 60 minutos adicionais. Seus pares contrários perdem o segundo bloco. Col502 B perde o segundo bloco e indeniza indevidamente. Em col923 B recorta a entrada ao marco, comportamento encontrado em `app/ponto/motor_calculo_v2.py:1931–1969`, contrariando CORTES:865. Nos últimos três dias também perde a pausa efetiva.
+
+Sítios candidatos para junção de pausas e fecho `app/ponto/turnos.py:1440–1487`. Pré-assinalação artificial adicional pode nascer em `app/ponto/motor_calculo_v2.py:3197–3227` ou `:3662–3688`. A execução específica de cada ramo é [nao verificado].
+
+## 26/12 07:11 · sessao ce61b7510ac5 · - · - · origem=Ronald (tmux)
+
+### Dias 8–14
+
+Todos os minutos abaixo foram calculados pelas marcações de x_1, preservando os segundos. A aplicação integral da RAMO2 é condicional à escala 12x36 ou Comercial que cruza meia-noite. O tipo de escala está ausente no dado (app/docs/CORTES.md:865).
+
+| Dia | Jornada, pausa e atribuição das marcas | Trabalhado integral / com corte | Pausa indenizada | A certa? | B certa? |
+|---|---|---:|---:|---|---|
+| col174 01/11 | Marcas da noite 31/10 e manhã 01/11 pertencem a 31/10. Em 02/11, 02:47:25 é saída da pausa, 03:47:24 retorno e 05:09:11 saída. Entrada esquecida. Pausa 59m59s | Total [nao verificado]. Trecho final 81m47s / 72m36s | 0 | Não responde | Não responde |
+| col220 10/11 | 21:54:21–06:00:25. Pausa 03:35:40–04:31:18, 55m38s | 430,433… / 424,366… | 0 | Não | Não |
+| col220 12/11 | 21:59:11–06:00:20. Pausa 04:01:01–05:00:48, 59m47s | 421,366… / 420,216… | 0 | Não | Não |
+| col220 19/12 | Marcas da manhã pertencem a 18/12. Jornada 21:30:36–07:00:15, pausa 03:08:25–04:30:08, 81m43s | 487,933… / 398,283… | 0 | Não | Não |
+| col382 18/12 | Primeiro bloco pertence a 17/12. Jornada 19:25:15–05:03:05, pausa 00:47:37–01:27:32, 39m55s | 537,916… / 273,166… | 20,083… | Não | Não |
+| col382 19/12 | Primeiro bloco pertence a 18/12. Jornada 19:25:06–05:01:21, pausa 01:37:13–03:01:50, 84m37s | 491,633… / 226,733… | 0 | Não | Não |
+| col382 20/12 | Primeiro bloco pertence a 19/12. Jornada 19:20:00–04:53:58, pausa 00:57:48–01:49:36, 51m48s | 522,166… / 252,166… | 0 | Não | Sim, se RAMO2 aplicável |
+
+**Fundamentação**
+
+- col174: entrada esquecida, pergunta e retenção da folha, app/docs/LEIS.md:652 e app/docs/CORTES.md:1567.
+- col220: saída posicional após único intervalo interior, inclusive S/S, app/docs/LEIS.md:158 e app/ponto/tests/test_bateria_lavratura.py:1310–1326. As duas contas perdem a saída posicional.
+- col382: pausa efetivamente batida e tolerância de dez minutos, app/docs/LEIS.md:80 e app/docs/CORTES.md:1059. A conta que reduz a jornada ao marco está condicionada ao alcance da emenda (app/docs/CORTES.md:865).
+- Atribuição à véspera pela L-085, app/docs/LEIS.md:119. O adicional noturno reduzido exige informações sobre regime e escala ausentes no dado (app/docs/LEIS.md:85–86).
+
+Placar deste grupo, assumindo a RAMO2 aplicável: cinco nenhuma, uma somente B, uma sem resposta. Sem presumir a escala, são cinco nenhuma e duas sem resposta.
 
 ## 26/12 07:07 · sessao 907e340b56a6 · CENTRAL-DE-ACAO-GAVETA · sonda · origem=Code
 
@@ -1255,309 +1440,4 @@ RESUMO: verde | proximo: Code conferir RED e mutantes | onde: app/core/tests/tes
 - Resposta nova e ausência de pendência provadas nas linhas 216–217. Escolha válida pelo nome provada nas linhas 219–224.
 - RED, mutantes e suíte aguardam execução pelo Code [nao verificado]. [nao verificado]
 
-## 26/12 05:39 · sessao b4539e602414 · CENTRAL-DE-ACAO-GAVETA · construtor · origem=Code
-
-RESUMO: verde | proximo: Code verificar RED e suíte | onde: app/chamados/tests/test_resolver_decide.py:493
-
-Acrescentado GPS ausente com batida da própria pessoa, preservando o caso sem batida (linhas 489–497).
-Mutante `if batida:` em resolver_caso.py:116 acrescentaria um terceiro botão, contrariando a asserção da linha 497.
-RED e suíte [nao verificado], conforme instrução. [nao verificado]
-
-## 26/12 05:36 · sessao e7f352a5fd50 · CENTRAL-DE-ACAO-GAVETA · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar RED-CERTO e suite | onde: app/core/runner_quarentena.py:75
-
-- **K-1/K-2:** configuração antecipada para o runner. `smoke_processo.py` restaurado byte a byte à versão anterior.
-- **K-3:** acrescentado teste de importação tardia, preservando o existente. `app/core/tests/test_smoke_processo_prazo.py:13`
-- **RED e mutante:** executar isoladamente `SmokeProcessoCargaTardiaTest`. Apagar a configuração do runner deve deixar o comando ultrapassar o prazo. Resultado [nao verificado].
-- **K-4/K-5:** selos conferidos, sem alteração. Nenhum fixa o número de linhas dos arquivos envolvidos.
-
-  - `app/core/tests/test_selo_smoke_processo.py:1678`
-  - `app/core/tests/test_quarentena.py:158`
-  - `app/core/tests/test_esteira_status_verdade.py:28`
-  - `app/chamados/tests/test_e4c_f5_validacao_plantio.py:55`
-
-Suite e mutante não executados nesta máquina, conforme o brief. [nao verificado]
-
-## 26/12 05:32 · sessao 65df614a751b · CENTRAL-DE-ACAO-GAVETA · construtor · origem=Code
-
-RESUMO: achado | proximo: Code certificar os REDs e sessão decidir os achados | onde: app/ponto/views.py:2786
-
-### Achados D-6
-
-- **Ausência:** sem permissão, as duas portas devolvem 302 sem mensagem de recusa. `app/ponto/views.py:2786`, `:2891`.
-- **GPS ausente:** o catálogo exclui esse motivo da fila, embora o aval preveja sua decisão na gaveta. `app/chamados/catalogo/natureza.py:21`, `:44`, `:63`.
-- **Régua:** os POSTs de corroborar e realocar não conferem o estado de cobrança do chamado. `app/chamados/views.py:477`, `:488`. Efeito em execução [nao verificado].
-
-### D-0 — Prazo
-
-Cura aplicada em [smoke_processo.py](core/tests/smoke_processo.py:15), preservando `monotonic()`.
-
-RED proposto em `app/core/tests/test_smoke_processo_prazo.py:12`. O mutante remove `freezegun.configure`. O teste exige estouro do prazo antes da escrita da marca de conclusão.
-
-**Imports tardios sob congelamento encontrados:**
-
-- `app/chamados/tests/test_resolver_decide.py:1232`, `:1339`.
-- `app/chamados/tests/test_atalho_he_na_central.py:581`.
-
-Se ocorrerem como primeiro import do módulo, a configuração chega depois do início do congelamento. Ordem efetiva na suíte [nao verificado]. [nao verificado]
-
-### Os 16 mutantes
-
-| Mutante | Equivalente? | Teste destinado a matar o mutante ou guarda anterior | [nao verificado]
-|---|---|---|
-| a02 | Não | `test_resolver_decide.py::HoraExtraTest.test_he_exige_o_acesso_a_resolver_e_a_acao_de_autorizar` — linha 640. |
-| a04 | Não | `test_resolver_decide.py::ExcecaoTest.test_aprovar_excecao_exige_a_pessoa_do_endereco_e_o_papel` — linha 366. |
-| a06 | Não | Mesmo teste de a04, pela retirada da guarda do papel. | [nao verificado]
-| a07 | Não | Mesmo teste de a02, pela exibição indevida do botão ao leitor da folha. | [nao verificado]
-| a09 | Sim | `app/chamados/services/painel.py:155` limita a consulta a VIVOS, conforme `app/chamados/catalogo/motor.py:24`. |
-| a10 | Não | `test_resolver_decide.py::PortasDaGavetaTest.test_ausencia_exige_editar_ausencias_na_gaveta_e_nas_duas_portas` — linha 825. |
-| b01 | Não | `test_resolver_decide.py::TelaDoCasoTest.test_abre_primeiro_a_respondida_e_so_oferece_correcao_para_hora` — linha 440. |
-| b03 | Não | `test_resolver_decide.py::TelaDoCasoTest.test_horario_implausivel_pede_motivo_na_gaveta_e_na_porta` — linha 460. |
-| b06 | Não | Mesmo teste de b01, pela abertura indevida da pergunta sem resposta. | [nao verificado]
-| b90 | Sim | `app/chamados/services/resolver_caso.py:54` e `app/chamados/juizes.py:1601` excluem perguntas validadas. |
-| c01 | Sim | `app/chamados/catalogo/natureza.py:21`, `:44`, `:63` excluem GPS ausente da fila. |
-| c02 | Não | `test_resolver_decide.py::GpsTest.test_batida_alheia_nao_aparece_nem_pode_ser_retratada` — linha 94. |
-| d01 | Não | `test_resolver_decide.py::PortasDaGavetaTest.test_referencia_a_dia_alheio_nao_oferece_decisao_da_ausencia` — linha 855. |
-| d07 | Não | `test_resolver_decide.py::PortasDaGavetaTest.test_regua_registrada_nao_oferece_as_acoes_da_regua_em_cobranca` — linha 905. |
-| f06 | Não | `test_resolver_decide.py::HoraExtraTest.test_dia_decidido_fora_do_periodo_nao_abre` — linha 671. |
-| f07 | Não | `test_resolver_decide.py::HoraExtraTest.test_retrato_de_outra_pessoa_nao_pode_alimentar_a_decisao` — linha 682. |
-
-No d01, a guarda da raiz protege o caso comum. O teste cobre também um dia alheio cujo documento referencia uma raiz da própria pessoa, relação permitida pelo FK. `app/ponto/models.py:806`, `app/chamados/services/resolver_caso.py:134`, `:141`. Existência desse caso em produção [nao verificado].
-
-### Entrega ao Code
-
-- [smoke_processo.py](core/tests/smoke_processo.py:15)
-- [test_smoke_processo_prazo.py](core/tests/test_smoke_processo_prazo.py:12)
-- [test_resolver_decide.py](chamados/tests/test_resolver_decide.py:94)
-
-Sintaxe AST e `git diff --check` conferidos. Suíte, REDs e execução dos mutantes [nao verificado], conforme o rito solicitado. Nenhuma alteração em código de produção. [nao verificado]
-
-## 26/12 04:56 · sessao d2cf20a9060b · EXAME-NOTURNO-SEM-VEREDITO · leitura · origem=Code
-
-RESUMO: achado | proximo: incorporar o fechamento por prazo à fatia (f) do Haiku | onde: eval/noturno.py:36-49
-
-## 1. A causa
-
-O harness executa três operações em série por pergunta.
-
-| Operação | Onde | Custo |
-|---|---|---|
-| Oráculo | `eval/harness.py:75`, `eval/oraculo.py:107-124` | Docker exec e shell Django quando há medidor, com teto de 120 s. |
-| Tiro | `eval/harness.py:14-29,52-61` | Requisição ao copiloto, com teto HTTP de 90 s. |
-| Contexto real | `eval/harness.py:33-51,82` | Outro Docker exec, outro shell Django e nova obtenção do contexto, com teto de 120 s. |
-
-O tempo `seg` mede somente o tiro HTTP. O custo individual do oráculo e do contexto real em produção é [nao verificado]. `eval/harness.py:22-29`.
-
-**Conta pelo x_1:**
-
-| Noite | Gravadas | Tiro médio | Tempo restante por pergunta* | Teto |
-|---|---:|---:|---:|---:|
-| 13/12 | 27 | 21,9 s | 22,5 s | 1.200 s |
-| 23/12 | 23 | 25,4 s | 26,7 s | 1.200 s |
-| 24/12 | 30 | 20,4 s | 19,6 s | 1.200 s |
-| 25/12 | 50 | 11,4 s | 12,6 s | 1.200 s |
-
-\* Aproximação calculada por `(1200 − soma dos tiros) / gravadas`. Inclui o entorno e eventual pergunta interrompida. `x_1_noites.txt:2-15`.
-
-Hoje, pela última noite medida, cabem **50 de 72 perguntas**. Faltaram 22. Mantido o ritmo global de 24 s por pergunta, as 72 consumiriam aproximadamente 1.728 s, somente no harness. `x_1_noites.txt:14-15`.
-
-O descarte é lógico. O bruto já gravado permanece disponível, mas:
-
-- O harness só imprime `gravado:` depois de percorrer toda a lista. `eval/harness.py:73-87`.
-- O `TimeoutExpired` em `noturno.py:36-37` fica sem tratamento. A execução termina antes de chamar o juiz e antes de produzir o relatório. `eval/noturno.py:38-49,113-114`.
-- A escrita por linha não tem `flush` explícito. O corte também pode perder linhas ainda no buffer. `eval/harness.py:73-84`.
-
-O juiz existente consegue julgar um arquivo parcial de JSONL válido. `eval/juiz.py:199-204,320-321`.
-
-## 2. Entrada de obra
-
-**(1) Já faz ou é produção?** É defeito do exame automático. O julgamento existe, mas o orquestrador impede sua execução quando vence o prazo. Cadastro e decisão do DP não resolvem a causa. `eval/noturno.py:36-49`.
-
-**(2) Quanto afeta?** Treze noites consecutivas sem veredito no anexo fornecido. Na última, 22 perguntas ficaram sem execução completa. O backlog registra ausência de veredito desde 18/11. Colabs, dias e minutos por competência efetivamente afetados são [nao verificado]. `x_1_noites.txt:2-15`, `x_2_linha_do_backlog.txt:1`.
-
-**(3) Cabe em saída existente?** Sim. O juiz e o relatório atuais podem aproveitar o bruto parcial e declarar sua cobertura. Isso resolve a perda do veredito e torna explícita a incompletude. `eval/juiz.py:199-204`, `eval/noturno.py:60-62,113-117`.
-
-Colocar os quatro casos do Haiku no início também permite priorizá-los, pois hoje o diff os insere perto do fim do golden. Ainda faltaria demonstrar a ausência de regressão nos casos antigos. `eval/golden.py:345-356` (x_4), `eval/harness.py:67-74`.
-
-**(4) Depende de juiz em obra?** Sim. Há cruzamento direto em `eval/harness.py` e `eval/juiz.py`.
-
-O Haiku já acrescenta o descritor, dispensa `contexto_real` nos quatro pedidos e introduz o julgamento determinístico `pedido_confere`. `eval/harness.py:52-113` e `eval/juiz.py:200-243` (x_4).
-
-Deve entrar como extensão da fatia **(f) do Haiku**, na mesma cópia, conforme a ENTRADA-DE-OBRA (4). `CLAUDE.md:273-276`.
-
-**(5) Apetite.** Proponho uma entrega incorporada à fatia (f), com o teto compartilhado de duas voltas depois da primeira leitura do verificador. `CLAUDE.md:277-283`, `x_3_aval_do_haiku.txt:19`.
-
-## 3. A menor cura na origem
-
-| Arquivo e linha atual | Mudança proposta |
-|---|---|
-| `eval/harness.py:64-87` | Prazo cooperativo, encerramento limpo do arquivo, `flush` por linha e declaração do universo previsto, gravado e faltante. |
-| `eval/harness.py:41-56`, `eval/oraculo.py:107-124` | Respeitar o tempo restante nas operações da pergunta. |
-| `eval/noturno.py:36-49` | Tratar o limite e encaminhar ao juiz o arquivo exato da rodada, inclusive quando parcial. |
-| `eval/noturno.py:60-62,90-114` | Relatar cobertura, ausência de veredito e estouros do juiz e do investigador. Gravar o relatório antes da investigação opcional. |
-| `eval/estatisticas.py:14-35` | Explicitar a cobertura quando apresentar resultados parciais. |
-
-O denominador deve ser a lista efetivamente carregada pelo harness, incluindo as exploratórias aceitas. O gerador pede quatro, mas o número aceito pode variar. `eval/gerador.py:15,101-129`, `eval/harness.py:67-72`.
-
-Exemplo de resultado esperado para uma rodada como a de 25/12:
-
-> INCOMPLETO — 50/72 perguntas gravadas. 22 não concluídas.  
-> Julgamento das 50 gravadas — resultado a apurar.
-
-O placar continua usando `VEREDITOS_OK`, e a comparação preserva a referência anterior de cada caso, mesmo quando ele falta numa noite parcial. `eval/noturno.py:26-27,51-62`, `eval/juiz.py:29`.
-
-Há ainda um ajuste na mesma fatia do Haiku: o investigador atualmente ignora apenas `ok`. Ele pode investigar um `pedido_certo` e refazer sondas dos quatro casos. Deve respeitar os acertos e o julgamento exclusivamente do pedido. `eval/investigador.py:227-244`, `eval/juiz.py:29` (x_4).
-
-A cura corrige a origem da perda, no próprio fechamento da rodada, consumindo os dados existentes e o juiz existente. É a aplicação da LEI-AKITA 1 e 2. `CLAUDE.md:11-16`.
-
-### Horário
-
-A declaração atual deriva o horário pelo vizinho das 05:35 e pelo piso das 04:06. A duração registrada na cópia é 1.802 s. Arredondando para 31 minutos, com dois minutos de folga, resulta **05:02**, com término orçado às 05:33. `app/config/crons.py:191,291-305,639-640`, `app/config/crons_duracao.json:56`.
-
-Durante a execução rodam também o consumidor de eventos a cada minuto, alertas, detecção de ausências e lavras periódicas. `app/config/crons.py:397-433`.
-
-Depois vêm pre-fechamento às 05:35, health crawl às 05:38 e geração das células às 05:50. Seguem os trabalhos da manhã, incluindo termômetro, reconciliação e cartório. `app/config/crons.py:443-503,671`.
-
-O pico das 06:00 às 07:30 informado pelo Ronald tem intensidade em produção [nao verificado].
-
-Aumentar isoladamente o teto do harness pode invadir esses trabalhos. O limite precisa considerar gerador, harness, juiz e investigador. `eval/noturno.py:29-44,92-94`.
-
-### Quem recebe o aviso
-
-O cron já passa pelo envelope `cron_run.sh`. Ele encaminha falhas à Pauta de sistema da **TI**, no tenant juliani, e encerra a pauta quando o cron se recupera. `app/config/crons.py:1600-1607,2020-2023`, `bin/cron_run.sh:27-38`, `app/core/services/crons_quebrados.py:57-82`.
-
-Quando faltar veredito, o relatório deve registrar a falha e a execução deve terminar com código de erro, preservando essa porta de aviso. O recebimento efetivo dos avisos nas noites anteriores é [nao verificado].
-
-## 4. Quem constrói
-
-- **Sessão:** alterações em `eval/`, RED antes e Codex verificador. `x_3_aval_do_haiku.txt:19`, `CLAUDE.md:325-335`.
-- **Opus:** eventual alteração em `app/config/crons.py`. `CLAUDE.md:330-331`.
-
-**A cura inicialmente dispensa edição do cron.** O horário já é derivado da duração medida. Uma eventual mudança de duração deve passar pela derivação existente. `app/config/crons.py:269-305,639-640`.
-
-Nenhum cron declara dependência do noturno na cópia examinada. Ele é classificado como infraestrutura. `app/config/crons.py:639-640,2442`.
-
-## 5. Casos RED, descritos, sem rede
-
-| Caso | Prova esperada |
-|---|---|
-| Prazo após dois de cinco casos | Fecha o arquivo válido, chama o juiz sobre os dois e relata três faltantes. `eval/harness.py:73-87` |
-| Prazo antes do primeiro caso | Relatório com zero gravados, cinco faltantes, sem veredito e saída de erro. `eval/noturno.py:36-49` |
-| Prazo durante o contexto | Preserva os casos anteriores e registra a pergunta interrompida como incompleta. `eval/harness.py:75-84` |
-| Rodada antiga ao lado da atual | Julga exclusivamente o caminho da rodada atual. `eval/noturno.py:38-43` |
-| Juiz demora ou falha | Relatório da cobertura permanece, com falha explícita do julgamento. `eval/noturno.py:43-49` |
-| Investigador demora ou falha | O relatório e o veredito já obtido sobrevivem. `eval/noturno.py:92-114` |
-| Quatro pedidos do Haiku | Pedido correto recebe `pedido_certo`, errado recebe `pedido_errado`, sem julgamento pelo LLM. `eval/juiz.py:236-243` (x_4) |
-| Caso antigo ausente numa parcial | A ausência fica explícita e seu resultado anterior permanece disponível para a comparação seguinte. `eval/noturno.py:54-58` |
-
-Todos executáveis com relógio, subprocessos e arquivos simulados. RED ainda não executado [nao verificado].
-
-## 6. Teto e prova de conclusão
-
-**Duas voltas compartilhadas com a fatia (f)**, conforme o aval do Haiku. `x_3_aval_do_haiku.txt:19`.
-
-Na primeira madrugada após o pouso, a prova é: [nao verificado]
-
-- **72/72 Golden julgadas**, sendo 68 antigas e quatro novas. `eval/golden.py:5-347`, x_4.
-- **4/4 `pedido_certo`**. `eval/juiz.py:236-243` (x_4).
-- **Zero regressões nos casos antigos**, comparadas por ID com a referência válida anterior. `eval/noturno.py:51-58`.
-- **76/76 perguntas julgadas**, caso o gerador aceite as quatro exploratórias, e zero faltantes. `eval/gerador.py:101-129`.
-- Relatório emitido dentro do corredor previsto. `app/config/crons.py:639-640`.
-
-A noite-alvo é **26/12 às 05:02**, se o pouso ocorrer antes dela. Caso contrário, a primeira madrugada posterior ao pouso. Resultado dessas noites [nao verificado]. [nao verificado]
-
-A entrada independente deve ser encerrada em favor da fatia (f), com o achado e o teto registrados, conforme `CLAUDE.md:273-283`.
-
-## 26/12 04:50 · sessao e6fd3e7e5dca · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
-
-RESUMO: achado | casos 29 de 29 | proximo: conferir as lacunas de cadastro e de lei | onde: app/docs/LEIS.md:80
-
-## Critérios da leitura
-
-- A pausa batida a menor só indeniza quando a supressão supera 10 minutos. Nesse caso, indeniza-se o déficit inteiro, com adicional de 50%. A flag `intervalo_indenizavel` decide exclusivamente a pausa não batida. Nenhum dos 29 casos exige essa flag para decidir a indenização decorrente da pausa efetivamente batida. L-031, `app/docs/LEIS.md:79`, `app/docs/LEIS.md:80`, `app/docs/CORTES.md:1059`.
-- A referência do intervalo é o cadastro. Nos dias com marcos declarados, considerei a diferença entre os dois marcos internos. Nas folgas, indiquei a referência dos dias vizinhos do mesmo vínculo e a condição cadastral. `app/docs/LEIS.md:80`.
-- O trabalhado real é a extensão da jornada menos a pausa efetivamente gozada. Quando esta é inferior à cadastrada, mostro também o líquido decorrente da retirada integral do intervalo cadastrado pela redação da L-032. A articulação dessas duas grandezas para a pausa parcialmente suprimida merece confirmação de lei. `app/docs/LEIS.md:82`, `app/docs/PROMPTS.md:215`, `app/docs/PROMPTS.md:14`.
-- Para HE, **P** é o previsto líquido pelos marcos do dia. O excedente apresentado é o candidato à HE diária, condicionado ao limite aplicável, à janela, à autorização e à tolerância. A supressão indenizada sai desse excedente. `app/docs/PROMPTS.md:3148`, `app/docs/PROMPTS.md:215`, `app/docs/LEIS.md:117`.
-- Na CLT, a referência registrada é HE50. Na CCT, o percentual depende da régua cadastrada. Quando indico divisão em 50% e 100%, ela é condicionada à régua com degrau de 120 minutos exemplificada na lei. `app/docs/PROMPTS.md:1360`, `app/docs/LEIS.md:84`.
-- O teto de atraso e saída antecipada usa o trabalhado real antes da janela de HE. Em folga, o teto é zero. `app/docs/LEIS.md:113`, `app/docs/PROMPTS.md:14`.
-
-**Notação:** os valores de duração estão em minutos:segundos. Todas as batidas e marcos provêm do bloco identificado na primeira coluna de `x_1_ficha.md`, fornecido na mensagem. A ficha não tem linhas numeradas disponíveis nesta leitura. As referências `LEIS.md`, `PROMPTS.md` e `CORTES.md` da tabela correspondem aos arquivos em `app/docs/`.
-
-## Os 29 dias
-
-| n | Jornada | Intervalo batido (min) | Intervalo devido (min) e origem | Intrajornada a indenizar (min) | Trabalhado do dia (min) | HE do dia (min) e percentual | Atraso / saída antecipada (min) | Lei, arquivo:linha | O que falta |
-|---|---|---:|---|---:|---|---|---|---|---|
-| 1 — 1008, col114 | 04/11 12:50:55 · 04/11 17:00:05 · 04/11 18:00:47 · 04/11 21:11:16 | 60:42 | 60 — 14h–15h | 0 | 500:21 − 60:42 = **439:39** | 0 para P=440 | 170:55 / 0 brutos. Teto: **0:21 / 0** | L-031/032/093/097, LEIS.md:80,82,113,117 | Janela, tolerância e autorização [nao verificado] |
-| 2 — 1009, col243 | 23/08 09:58:47 · 23/08 14:58:21 · 23/08 15:53:35 · 23/08 18:04:38 | 55:14 | 60 — 11h–12h | 0 | 485:51 − 55:14 = **430:37**. Retirada integral de 60: 425:51 | 0 sem autorização, com janela ativa. Candidato 10:37 ou 5:51, P=420, percentual CCT | 178:47 / 0 brutos. Teto **0 / 0** | L-031/032/084/093/097, LEIS.md:80,82,118,113,117 | CCT, tolerância, janela e autorização [nao verificado] |
-| 3 — 1010, col263 | 24/08 08:50:54 · 24/08 16:12:34 · 24/08 17:12:22 · 24/08 19:00:39 | 59:48 | 60 — 14h–15h | 0 | 609:45 − 59:48 = **549:57**. Retirada de 60: 549:45 | 0 sem autorização, com janela ativa. Candidato 129:57 ou 129:45, P=420. Se degrau aplicável: 120 a 50% + 9:57 ou 9:45 a 100% | **0 / 0** | L-031/032/093/097, LEIS.md:80,82,113,117; PROMPTS.md:1360 | CCT, tolerância, janela e autorização [nao verificado] |
-| 4 — 1011, col278 | 06/11 07:44:08 · 06/11 14:41:17 · 06/11 15:41:16 · 06/11 15:50:30 | 59:59 | 60 — 12h–13h | 0 | 486:22 − 59:59 = **426:23**. Retirada de 60: 426:22 | 0 se bloqueada ou tolerada. Candidato 6:23 ou 6:22, P=420, percentual CCT | 0 / 9:30 brutos. Teto **0 / 0** | L-031/032/093/097, LEIS.md:80,82,113,117 | CCT, tolerância, janela e autorização [nao verificado] |
-| 5 — 1032, col502 | 01/12 06:02:48 · 01/12 16:53:01 · 01/12 17:53:26 · 01/12 18:00:06 | 60:25 | 60 — 14h–15h | 0 | 717:18 − 60:25 = **656:53** | 0 para P=660 | 0 / 59:54 brutos pelas pontas externas. Teto **3:07** para a soma | L-031/032/084/093, LEIS.md:80,82,118,113 | Rateio se a volta da pausa compõe o atraso; limite contratual [nao verificado] |
-| 6 — 1072, col592 | 17/12 12:00:09 · 17/12 15:02:02 · 17/12 16:02:27 · 18/12 00:02:12 | 60:25 | 60 — 18h–19h | 0 | 722:03 − 60:25 = **661:38** | 0 sem autorização, com janela ativa. Candidato 221:38, P=440. Se degrau aplicável: 120 a 50% + 101:38 a 100% | **0 / 0** | L-031/032/085/093/097, LEIS.md:80,82,119,113,117 | CCT, tolerância, janela e autorização [nao verificado] |
-| 7 — 1073, col592 | 21/12 11:58:30 · 21/12 15:15:50 · 21/12 16:13:50 · 22/12 00:02:43 | 58:00 | 60 — 18h–19h | 0 | 724:13 − 58:00 = **666:13**. Retirada de 60: 664:13 | 0 sem autorização, com janela ativa. Candidato 226:13 ou 224:13, P=440. Se degrau aplicável: 120 a 50% + 106:13 ou 104:13 a 100% | **0 / 0** | L-031/032/085/093/097, LEIS.md:80,82,119,113,117 | CCT, tolerância, janela e autorização [nao verificado] |
-| 8 — 1074, col707 | 03/10 10:00:40 · 03/10 12:02:50 · 03/10 13:03:07 · 03/10 22:07:43 | 60:17 | 60 nos dias vizinhos de V1; folga sem marcos próprios | 0 para devido de 30 ou 60 | 727:03 − 60:17 = **666:46** | Folga comum: 0 se bloqueada; 666:46 a 100% se autorizada como folga trabalhada | **0 / 0** | L-031/093/097, LEIS.md:80,113,117; PROMPTS.md:299 | Intervalo cadastrado aplicável à folga e decisão de HE [nao verificado] |
-| 9 — 1076, col769 | 10/09 07:10:00 · 10/09 10:14:38 · 10/09 11:13:38 · 10/09 19:03:53 | 59:00 | 60 — 13h–14h | 0 | 713:53 − 59:00 = **654:53**. Retirada de 60: 653:53 | 0 para P=660 | 0 / 176:07 brutos. Teto **0 / 5:07** | L-031/032/084/093, LEIS.md:80,82,118,113 | Limite contratual e janela [nao verificado] |
-| 10 — 1077, col769 | 18/09 07:02:55 · 18/09 10:12:21 · 18/09 11:06:27 · 18/09 19:05:22 | 54:06 | 60 — 13h–14h | 0 | 722:27 − 54:06 = **668:21**. Retirada de 60: 662:27 | 0 se bloqueada ou tolerada. Candidato 8:21 ou 2:27 a 50%, P=660 | 0 / 174:38 brutos. Teto **0 / 0** | L-031/032/084/093/097, LEIS.md:80,82,118,113,117 | Jornada contratada, tolerância e autorização [nao verificado] |
-| 11 — 1079, col788 | 19/12 13:11:11 · 19/12 18:52:36 · 19/12 19:40:09 · 19/12 22:17:52 | 47:33 | 60 — 16h–17h | **12:27 a 50%** | 546:41 − 47:33 = **499:08**. Retirada de 60: 486:41 | 0 sem autorização, com janela ativa. Candidato 499:08 − 420 − 12:27 = **66:41**, percentual CCT | 86:11 / 0 brutos. Teto **0 / 0** | L-031/032/093/097, LEIS.md:80,82,113,117; PROMPTS.md:215 | CCT, limite do turno partido, tolerância e autorização [nao verificado] |
-| 12 — 1081, col789 | 05/09 07:30:58 · 05/09 14:44:55 · 05/09 15:44:16 · 05/09 15:51:26 | 59:21 | 60 — 12h–13h | 0 | 500:28 − 59:21 = **441:07**. Retirada de 60: 440:28 | 0 se bloqueada ou tolerada. Candidato 1:07 ou 0:28, P=440, percentual CCT | 0 / 28:34 brutos. Teto **0 / 0** | L-031/032/093/097, LEIS.md:80,82,113,117 | CCT, tolerância, janela e autorização [nao verificado] |
-| 13 — 1082, col789 | 06/09 07:59:17 · 06/09 15:16:28 · 06/09 16:17:11 · 06/09 19:22:02 | 60:43 | 60 — 12h–13h | 0 | 682:45 − 60:43 = **622:02** | 0 sem autorização, com janela ativa. Candidato 182:02, P=440. Se degrau aplicável: 120 a 50% + 62:02 a 100% | **0 / 0** | L-031/032/086/093/097, LEIS.md:80,82,120,113,117 | CCT, tolerância e autorização [nao verificado] |
-| 14 — 1083, col789 | 09/09 07:30:20 · 09/09 14:54:40 · 09/09 15:54:25 · 09/09 16:00:31 | 59:45 | 60 — 12h–13h, V1 | 0 | 510:11 − 59:45 = **450:26**. Retirada de 60: 450:11 | 0 sem autorização, com janela ativa. Candidato 10:26 ou 10:11, P=440, percentual CCT | 0 / 19:29 brutos. Teto **0 / 0** | L-031/032/093/097, LEIS.md:80,82,113,117 | CCT, tolerância e autorização desse dia [nao verificado] |
-| 15 — 1085, col820 | 01/09 16:19:38 · 01/09 18:38:57 · 01/09 19:39:12 · 02/09 00:19:51 | 60:15 | 60 — 22h–23h, dia declarado V1 | 0 | 480:13 − 60:15 = **419:58** | 0 para P=660 de V1 | 0 / 400:09 brutos. Teto **0 / 240:02** em V1 | L-031/032/084/085/093, LEIS.md:80,82,118,119,113 | Aplicação do vínculo V2 sobreposto, caso altere o dia declarado [nao verificado] |
-| 16 — 1086, col820 | 06/09 16:19:33 · 06/09 18:44:44 · 06/09 19:46:04 · 07/09 00:09:03 | 61:20 | 60 nos dias vizinhos de V1; folga materializada | 0 para devido de 30 ou 60 | 469:30 − 61:20 = **408:10** | 0 se bloqueada; 408:10 a 100% se autorizada como folga trabalhada. O feriado de 07/09 pertence à jornada iniciada naquele dia | **0 / 0** considerando V1 | L-031/085/093/097, LEIS.md:80,119,113,117; PROMPTS.md:299 | Intervalo da folga, eventual efeito de V2 e autorização [nao verificado] |
-| 17 — 1087, col840 | 19/09 07:02:09 · 19/09 13:34:50 · 19/09 14:34:20 · 19/09 17:00:06 | 59:30 | 15 pelos marcos 15:15–15:30; 60 pelo piso se aferido pela jornada efetiva superior a 6h | 0 em ambos os valores devidos | 597:57 − 59:30 = **538:27**. Retirada de 60: 537:57 | 0 sem autorização, com janela ativa. Candidato 193:27 ou 192:57 para P=345. Se degrau aplicável: 120 a 50% + 73:27 ou 72:57 a 100% | 0 / 119:54 brutos. Teto **0 / 0** | L-031/032/084/093/097, LEIS.md:80,82,118,113,117; PROMPTS.md:3744,3758 | Limite contratual, CCT e incidência do piso no alongamento de jornada curta [nao verificado] |
-| 18 — 1091, col868 | 16/11 19:16:15 · 17/11 03:39:16 · 17/11 04:35:52 · 17/11 06:49:36 | 56:36 | 60 — 01h–02h | 0 | 693:21 − 56:36 = **636:45**. Retirada de 60: 633:21 | 0 para P=660 | 76:15 / 0 brutos. Teto **23:15 / 0** | L-031/032/085/093, LEIS.md:80,82,119,113 | Jornada contratada e janela [nao verificado] |
-| 19 — 1092, col868 | 24/11 19:06:38 · 25/11 03:30:46 · 25/11 04:33:22 · 25/11 08:04:34 | 62:36 | 60 — 01h–02h | 0 | 777:56 − 62:36 = **715:20** | 0 sem autorização, com janela ativa. Candidato **55:20 a 50%**, P=660 | 66:38 / 0 brutos. Teto **0 / 0** | L-031/032/085/093/097, LEIS.md:80,82,119,113,117 | Jornada contratada, tolerância e autorização [nao verificado] |
-| 20 — 1093, col872 | 14/09 09:58:51 · 14/09 13:08:15 · 14/09 14:09:28 · 14/09 18:31:06 | 61:13 | 60 — 16h–17h | 0 | 512:15 − 61:13 = **451:02** | 0 sem autorização, com janela ativa. Candidato 11:02, P=440, percentual CCT | 0 / 108:54 brutos. Teto **0 / 0** | L-031/032/093/097, LEIS.md:80,82,113,117 | CCT, tolerância e autorização [nao verificado] |
-| 21 — 1094, col899 | 15/11 10:06:32 · 15/11 13:00:04 · 15/11 14:00:05 · 15/11 20:00:04 | 60:01 | 60 nos dias vizinhos de V2; feriado sem marcos próprios | 0 para devido de 30 ou 60 | 593:32 − 60:01 = **533:31** | **533:31 a 100%**, feriado trabalhado em dia declarado folga de V2, pagamento direto pelo ciclo | **0 / 0** | L-031/086/093/097, LEIS.md:80,120,113,117; PROMPTS.md:1370,3176 | Intervalo cadastrado no feriado [nao verificado] |
-| 22 — 1095, col911 | 08/09 09:58:19 · 08/09 12:41:11 · 08/09 13:38:49 · 08/09 22:05:13 | 57:38 | 70 — 14:40–15:50 | **12:22 a 50%**, se os 70 declarados são o devido; 0 se devido de 60 | 726:54 − 57:38 = **669:16**. Retirada de 70: 656:54 | 0 sem autorização, com janela ativa. Candidato **216:54 a 50%**, P=440, considerando indenização de 12:22 | **0 / 0** | L-031/032/034/093/097, LEIS.md:80,82,84,113,117; PROMPTS.md:215 | Confirmação do devido de 70, janela e autorização [nao verificado] |
-| 23 — 1096, col915 | 12/10 13:03:53 · 12/10 15:01:10 · 12/10 15:57:49 · 12/10 21:23:53 | 56:39 | 60 — 18h–19h | 0 | 500:00 − 56:39 = **443:21**. Retirada de 60: 440:00 | HE100 por feriado = **0**, pois o plantão é previsto e o vínculo trabalha em feriado. Candidato de HE diária 3:21 ou 0, condicionado à régua CCT | 0 / 96:07 brutos. Teto **0 / 0** | L-031/032/086/093/097, LEIS.md:80,82,120,113,117 | CCT, tolerância e critério da HE diária [nao verificado] |
-| 24 — 1103, col923 | 19/12 19:25:23 · 20/12 01:15:44 · 20/12 02:14:08 · 20/12 05:07:26 | 58:24 | 60 — 04h–05h | 0 | 582:03 − 58:24 = **523:39**. Retirada de 60: 522:03 | 0 sem autorização, com janela ativa. Candidato 103:39 ou 102:03, P=420, percentual CCT | 0 / 142:34 brutos. Teto **0 / 0** | L-031/032/084/085/093/097, LEIS.md:80,82,118,119,113,117 | Limite do turno partido, CCT, janela e autorização [nao verificado] |
-| 25 — 1104, col923 | 24/12 19:34:08 · 25/12 01:01:14 · 25/12 02:00:46 · 25/12 05:06:58 | 59:32 | 60 — 04h–05h | 0 | 572:50 − 59:32 = **513:18**. Retirada de 60: 512:50 | HE100 do feriado de 25/12 = **0** pela L-085. Candidato 93:18 ou 92:50, P=420, condicionado à autorização e à CCT | 0 / 143:02 brutos. Teto **0 / 0** | L-031/032/085/093/097, LEIS.md:80,82,119,113,117 | Limite do turno partido, CCT, janela e autorização [nao verificado] |
-| 26 — 1108, col926 | 05/09 11:01:41 · 05/09 12:06:59 · 05/09 12:59:02 · 05/09 20:01:51 | 52:03 | 60 nos dias vizinhos de V1; folga sem marcos próprios | 0 para devido de 30 ou 60 | 540:10 − 52:03 = **488:07**. Retirada de 60: 480:10 | 0 se bloqueada. 488:07 ou 480:10 a 100% se autorizada e aplicável a regra de folga trabalhada | **0 / 0** | L-031/032/093/097, LEIS.md:80,82,113,117; PROMPTS.md:299 | Intervalo cadastrado da folga, autorização e vigência do percentual na comp. 09 [nao verificado] |
-| 27 — 1117, col967 | 01/10 11:59:47 · 01/10 15:29:59 · 01/10 16:28:17 · 01/10 20:36:38 | 58:18 | 60 — 18h–19h | 0 | 516:51 − 58:18 = **458:33**. Retirada de 60: 456:51 | 0 sem autorização, com janela ativa. Candidato 18:33 ou 16:51, P=440, percentual CCT | 0 / 143:22 brutos. Teto **0 / 0** | L-031/032/093/097, LEIS.md:80,82,113,117 | CCT, tolerância e autorização [nao verificado] |
-| 28 — 1118, col967 | 07/10 12:00:34 · 07/10 15:44:12 · 07/10 16:48:42 · 07/10 20:30:54 | 64:30 | 60 — 18h–19h | 0 | 510:20 − 64:30 = **445:50** | 0 se bloqueada ou tolerada. Candidato 5:50, P=440, percentual CCT | 0 / 149:06 brutos. Teto **0 / 0** | L-031/032/093/097, LEIS.md:80,82,113,117 | CCT, tolerância e autorização [nao verificado] |
-| 29 — 1120, col988 | 17/12 13:31:46 · 17/12 16:00:40 · 17/12 16:59:37 · 17/12 22:47:53 | 58:57 | 60 — 19h–20h | 0 | 556:07 − 58:57 = **497:10**. Retirada de 60: 496:07 | 0 sem autorização, com janela ativa. Candidato 77:10 ou 76:07, P=420, percentual CCT | 0 / 72:07 brutos. Teto **0 / 0** | L-031/032/093/097, LEIS.md:80,82,113,117 | Limite do turno partido, CCT, tolerância e autorização [nao verificado] |
-
-## Consolidação
-
-### 1. Intrajornada igual a zero pela lei
-
-**27 dias de 19 pessoas**, considerando o intervalo devido pelos marcos declarados e, nas quatro folgas sem marcos, o devido de 30 ou 60 minutos. Todos esses casos têm pausa suficiente ou supressão dentro da tolerância de 10 minutos. L-031, `app/docs/LEIS.md:80`, `app/docs/CORTES.md:1059`, aplicada às 29 fichas de x_1.
-
-### 2. Intrajornada indenizável
-
-| Caso | Pessoa | Devido | Batido | Indenização |
-|---|---|---:|---:|---:|
-| 11 — 1079 | col788 | 60:00 | 47:33 | 12:27 |
-| 22 — 1095 | col911 | 70:00, conforme marcos | 57:38 | 12:22, condicionada ao devido de 70 |
-| **Total** | **2 pessoas** | | | **24:49** |
-
-Adicional de 50% sobre ambos os déficits. Se o devido cadastral do caso 22 for de 60 minutos, o total passa a **12:27**, em uma pessoa, e os dias com indenização zero passam a 28, de 20 pessoas. `app/docs/LEIS.md:80`.
-
-### 3. Dependência de cadastro
-
-| Informação | Dias |
-|---|---:|
-| Flag `intervalo_indenizavel` necessária para decidir a pausa batida | **0** |
-| Intervalo a confirmar em folga sem marcos próprios, com indenização zero tanto para 30 como para 60 minutos | **4** |
-| Confirmação do devido de 70 minutos que pode alterar a indenização | **1** |
-| Excedente diário positivo candidato a HE, condicionado à régua, tolerância e decisão aplicáveis | **20** |
-| Folga comum trabalhada condicionada à decisão de HE | **3** |
-
-São **29 dias de 21 pessoas** no universo fornecido. A autorização de HE e os cadastros necessários para fechar os valores condicionais estão [nao verificado]. `app/docs/LEIS.md:79`, `app/docs/LEIS.md:80`, `app/docs/LEIS.md:117`, `app/docs/PROMPTS.md:1360`, `app/docs/PROMPTS.md:3636`.
-
-### 4. Perguntas distintas de lei
-
-1. **Pausa parcialmente suprimida.** Qual valor deve constar como trabalhado remunerável do dia, quando o real pela batida e o líquido pela retirada integral do intervalo cadastrado divergem? Casos **2, 3, 4, 7, 9, 10, 11, 12, 14, 17, 18, 22, 23, 24, 25, 26, 27 e 29**. A L-032 manda retirar o cadastrado e o corte BUG-HE-INTRA-DOBRADA prevê trabalhado efetivo com supressão indenizada. A articulação para todos esses casos não está explicitada. `app/docs/LEIS.md:82`, `app/docs/PROMPTS.md:215`.
-
-2. **Intervalo superior a 60 minutos.** No caso **22**, a L-031 enumera 30 ou 60 minutos, mas os marcos declaram 70. A indenização de 12:22 decorre dos 70 minutos. A hipótese de prevalência de 60 precisa de confirmação. `app/docs/LEIS.md:80`.
-
-3. **Jornada curta alongada além de seis horas.** No caso **17**, o dia declarado prevê 15 minutos de pausa e foram efetivamente trabalhadas mais de seis horas. O corte do mínimo legal não explicita se a aferição da duração é pelo contratado ou realizado nesse caso. A resposta não altera a indenização, que é zero em ambas as hipóteses. `app/docs/PROMPTS.md:3744`, `app/docs/PROMPTS.md:3758`.
-
-4. **Rateio da pontualidade com intervalo deslocado.** No caso **5**, o teto da soma é de 3:07. Pelas pontas externas, todo esse valor corresponde à saída antecipada. A lei não responde expressamente como a volta da pausa deslocada participa do rateio. `app/docs/LEIS.md:82`, `app/docs/LEIS.md:113`, `app/docs/PROMPTS.md:3672`.
-
-5. **Folga trabalhada na competência 09.** Casos **16 e 26**. A janela de HE alcança a competência 09, mas o corte específico da folga trabalhada declara vigência a partir da competência 10. A incidência histórica dessa regra de pagamento exige esclarecimento. `app/docs/LEIS.md:117`, `app/docs/PROMPTS.md:299`.
-
-**29 casos respondidos, com as condições e lacunas acima.** Somente leitura dos documentos autorizados e cálculo sobre x_1. Nenhum arquivo criado, editado ou apagado.
-
-_7065 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7070 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
