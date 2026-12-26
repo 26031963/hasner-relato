@@ -1,7 +1,146 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 16:35** · publicado em **26/12/2026 16:36** (UTC-3)
+> Ultima resposta processada: **26/12/2026 16:37** · publicado em **26/12/2026 16:41** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 16:37 · sessao ba2efb229854 · CHAMADOS-NAO-LIDO-FORA-DA-TELA · leitura · origem=Code
+
+RESUMO: verde | proximo: construir depois da A2, da LISTA e da fatia 1 da velocidade, teto de 2 voltas | onde: app/chamados/services/pergunta_no_app.py:145
+
+# CONTRATO — CHAMADOS-NAO-LIDO-FORA-DA-TELA
+
+## 1. RESULTADO
+
+- A gaveta Arquivados mostra primeiro os chamados com mensagem nova escrita pelo DP, de qualquer data. `app/chamados/views_arquivar.py:197` — x_1_aval.txt, item B.
+- Abrir a conversa marca suas mensagens como lidas. `app/chamados/services/nota.py:126`
+- O ícone Chamados no aplicativo e na PWA mostra quantas conversas ainda precisam ser lidas. `app/api/painel_do_app.py:50`, `app/templates/core/dashboard_colaborador_v2.html:82`
+- Cada conversa lida reduz o número até zero. Mensagens automáticas e históricos de autoria indeterminada ficam disponíveis para consulta. `app/chamados/models.py:1887` — x_1_aval.txt, item B.
+
+## 2. O NÚMERO
+
+**Fonte única:** ampliar a conta existente em `projecao_do_app`, reutilizando o universo do titular entregue pela A1. Unidade de contagem = chamado distinto com pelo menos uma mensagem humana do DP, escrita após o pouso, ainda não lida. `app/chamados/services/pergunta_no_app.py:131-161`, `app/chamados/services/janela_colab.py:49`
+
+Hoje exige `VIVOS`. Pelo aval B, retirar essa restrição: encerrados, arquivados e antigos acessíveis também contam quando satisfazem o predicado. Encerrar uma conversa não equivale a lê-la. `app/chamados/catalogo/motor.py:24-31`, `app/chamados/services/pergunta_no_app.py:145`
+
+| Leitor | Hoje | Contrato |
+|---|---|---|
+| App 34 e iPhone | Chaves antigas de `/api/me/` | Exposição condicionada ao caminho comprovado até a gaveta. `app/docs/CORTES.md:1875` |
+| App 35 | Chamados com número zero | Número único em `painel`. `app/api/painel_do_app.py:50` |
+| PWA | Ícone sem número | Mesmo número recebido pela view. `app/core/views.py:253`, `app/templates/core/dashboard_colaborador_v2.html:82` |
+| `/api/me/` | Projeção comum | Mesma autoridade nos dois kernels. `app/api/views.py:323`, `app/api/views_core.py:309` |
+| Painel do colaborador | Badge com prioridade para perguntas | Preserva apresentação e prioridade, lendo a conta corrigida. `app/colaboradores/views.py:1169`, `app/templates/colaboradores/partials/painel_colaborador.html:195` |
+| Abas de Chamados | Contagem própria | Leem subconjuntos da mesma seleção de não lidos. `app/chamados/views.py:698-745` |
+
+O badge administrativo é de outra finalidade, alimentado pela fila de decisão. `app/core/context_processors.py:185`, `app/templates/base.html:173`
+
+**Gaveta:** seção superior com todos os não lidos elegíveis, inclusive os da lista corrente. A busca por datas e o limite atual de 50 aplicam-se ao histórico de consulta, garantindo acesso a todos os marcados. `app/chamados/views_arquivar.py:207-220`
+
+**Com ticket:** conta pelas mensagens locais de `FollowupChamado`. Corrigir o link da gaveta, que hoje aponta sempre para `detalhe_local`, cuja consulta exige ausência de ticket. Abrir pelo detalhe GLPI e apresentar as mensagens locais do titular, pois hoje esse detalhe carrega os followups do GLPI. `app/templates/chamados/partials/_meus_arquivados.html:29`, `app/chamados/views.py:270-297,396`
+
+**Encerrado:** abre no detalhe correspondente, local ou GLPI, e pode ser lido sem reabertura. `app/chamados/views.py:247,392,586`
+
+Impacto informado em x_2: 273 chamados fora da lista, 194 pessoas, sendo 173 antigos, 59 arquivados e 41 internos. Quantidade efetiva de mensagens humanas e número após o pouso [nao verificado]. [nao verificado]
+
+## 3. CARIMBO DE LIDO
+
+O GET `/api/chamados/v2/` seleciona os chamados da janela, mas carimba todas as mensagens do colaborador antes de montar a resposta. `app/api/views.py:1006,1031,1113`
+
+Contrato:
+
+- Materializar a resposta e recolher os IDs das mensagens efetivamente serializadas.
+- Carimbar exclusivamente esses IDs, pelo escritor `nota.marcar_lidas`, com a guarda do titular herdada da A2.
+- Devolver na mesma resposta `chamados_nao_lidos` calculado após o carimbo. Os campos por cartão conservam a informação de novidade da fotografia entregue.
+- Mensagem gravada concorrentemente após a fotografia permanece não lida. `app/api/views.py:1113-1175`, `app/chamados/services/nota.py:126-133`
+
+**Versões e caminho até a gaveta:**
+
+- Android 35 entra pela página `/chamados/meu-atendimento/`, cujo botão Arquivados abre a gaveta. `app/api/painel_do_app.py:50`, `app/templates/chamados/meu_atendimento.html:45`
+- A API atende uma tela nativa de Chamados. A versão 34 efetivamente chamar `/api/chamados/v2/`, e o iPhone chamar essa mesma porta, estão [nao verificado]. `app/api/views.py:1033`
+- Existe a ponte autenticada para ambos chegarem à página web: `/api/webview/token/`, com `next=/chamados/meu-atendimento/`, seguida de `/webview/entrar/`. `app/api/views.py:2996-3022`, `app/core/views.py:1241-1259`
+- A existência de botão ou navegação utilizável nessa direção nos dois binários antigos está [nao verificado].
+- Para cliente legado sem percurso comprovado, suprimir o número de mensagens nas chaves de apresentação legadas, usando zero no campo numérico e preservando o badge de perguntas. É supressão de apresentação da conta única. O app 35 recebe a conta pelo `painel`. `app/docs/CORTES.md:1781,1874-1877`, `app/api/views.py:368-383`
+
+A supressão precisa ser comprovada nas chaves efetivamente consumidas pelos clientes antigos. O código dos binários está fora desta cópia. `app/docs/CORTES.md:1781`
+
+## 4. MENSAGEM NOVA DE CHAMADO JÁ VISTO
+
+`chamLidos` guarda o ID do chamado permanentemente no navegador. Uma mensagem nova no mesmo chamado não produz ID novo. Além disso, o navegador registra o chamado como visto sem esperar o sucesso do POST. `app/templates/chamados/meu_atendimento.html:161-177`
+
+Cura: retirar essa autoridade do `localStorage`. A fotografia das mensagens novas vem do servidor; a aba visível confirma os IDs das mensagens apresentadas. Repetição é idempotente. As portas unitária e em lote devem aceitar a fotografia de mensagens, restringida ao universo do titular, evitando carimbar mensagens que chegaram depois dela. `app/chamados/views.py:1245-1269`, `app/chamados/services/nota.py:126`
+
+O cartão já apresenta mensagens novas fora da conversa recolhida. Seu marcador passa a ler o mesmo predicado da conta. `app/templates/chamados/partials/_card_atendimento.html:53-65`
+
+## 5. ESCRITORES DE MENSAGEM DP/RH
+
+Censo dos 18 sítios encontrados no código de produção:
+
+| Escritor | Natureza |
+|---|---|
+| `app/chamados/views.py:1103` — mensagem rápida | Pessoa |
+| `app/chamados/services/fio.py:1085` — resposta DP | Pessoa |
+| `app/chamados/services/acoes_chamado.py:304` — resposta livre do gestor | Pessoa |
+| `app/colaboradores/views.py:2355` — benefício avaliado | Pessoa quando há resposta digitada; sistema quando usa texto automático |
+| `app/chamados/views_arquivar.py:49` — arquivamento | Sistema |
+| `app/chamados/views_arquivar.py:100` — resgate | Sistema |
+| `app/chamados/views.py:1588` — questionário reaberto | Sistema |
+| `app/chamados/services/acoes_chamado.py:72` — exceção aprovada | Sistema |
+| `app/chamados/services/acoes_chamado.py:229` — geofence autorizado | Sistema |
+| `app/chamados/services/acoes_chamado.py:286` — geofence recusado | Sistema |
+| `app/chamados/services/acoes_disputa.py:449` — horário corrigido | Sistema |
+| `app/chamados/services/validacao.py:1090` — resposta recusada | Sistema |
+| `app/chamados/services/disputa_emissao.py:2021` — recobrança | Sistema |
+| `app/chamados/services/cobranca.py:185` — cobrança | Sistema |
+| `app/chamados/views_cobrar.py:63` — cobrança push | Sistema |
+| `app/chamados/views_cobrar.py:146` — cobrança push em massa | Sistema |
+| `app/chamados/management/commands/arquivar_sem_dia_irrecuperavel.py:103` — arquivo em lote | Sistema |
+| `app/chamados/management/commands/arquivar_competencia_encerrada.py:299` — arquivo em lote | Sistema |
+
+Textos de registro automático continuam classificados como sistema mesmo quando incluem motivo informado pelo operador. A classificação deve nascer em cada chamada da porta única de escrita. `app/chamados/services/nota.py:75-103`
+
+## 6. ESTADO E MARCA DO POUSO [nao verificado]
+
+**Sim, uma migration.** Proposta de campo `origem_mensagem_dp` em `FollowupChamado`, com valores fechados `pessoa`, `sistema` e `NULL` para legado. `app/chamados/models.py:1887-1928`
+
+- A migration deixa todos os registros históricos com `NULL`. Essa é a marca persistida da fronteira do pouso, sem data literal nem reescrita de mensagens. [nao verificado]
+- A porta `anexar_ocorrencia` exige classificação explícita para toda nova nota `dp_rh`. O número entra em serviço quando os escritores atualizados estiverem ativos. `app/chamados/services/nota.py:75-103`
+- Legado permanece consultável na gaveta, sem entrar no número, inclusive quando o chamado ainda estiver na lista corrente. `app/chamados/views_arquivar.py:207`
+- `autor_user` pode ser nulo ou identificar quem disparou ação automática. `evento_chave` identifica deduplicação e pode faltar em notas automáticas. O argumento `tipo` hoje não é persistido. Nenhum deles resolve sozinho a autoria. `app/chamados/models.py:1896,1911`, `app/chamados/services/nota.py:86-101`
+- Reutilizar `lido_colaborador_em` e o escritor existente. Zero estado adicional de leitura. `app/chamados/models.py:1899`, `app/chamados/services/nota.py:126`
+
+## 7. RED PELAS PORTAS REAIS
+
+| Porta e caso | Defeito a plantar |
+|---|---|
+| Gaveta → detalhe → dashboard: antigo com mais de 50 recentes, número 1 → 0 | Aplicar limite ou datas antes dos marcados. `app/chamados/views_arquivar.py:207-219` |
+| `/api/me/` nos dois kernels, painel e PWA: duas mensagens no mesmo chamado, encerrado, arquivado e interno | Contar mensagens, restaurar `VIVOS` ou usar universo cru. `app/chamados/services/pergunta_no_app.py:145` |
+| Detalhe de chamado com ticket, inclusive colisão entre PK local e ticket | Link local indevido ou carimbo de mensagem ausente da conversa. `app/chamados/views.py:247-297` |
+| GET nativo: mensagem entregue, antiga fora da resposta e mensagem concorrente | Restaurar carimbo global ou carimbar por chamado inteiro. `app/api/views.py:1031,1113` |
+| Navegador: ver chamado, receber segunda mensagem e abrir novamente; simular falha do POST | Restaurar `chamLidos` ou confirmar antes do sucesso. `app/templates/chamados/meu_atendimento.html:164-178` |
+| Cada uma das 18 portas escritoras, com usuário DP autenticado | Classificar toda nota `dp_rh` como humana ou deduzir pelo texto. `app/chamados/services/nota.py:86-103` |
+| Migration sobre histórico misto, seguida de nova resposta humana | Preencher legado como humano ou aceitar nova nota DP sem classificação. `app/chamados/models.py:1895-1917` |
+| App legado sem caminho à gaveta e app 35 com caminho | Exibir número inalcançável ou perder o número do 35. `app/api/painel_do_app.py:50`, `app/docs/CORTES.md:1874` |
+
+Controles obrigatórios: os seis módulos internos, outro titular, pergunta de Avisos ligada a interno e operação administrativa. `app/chamados/services/janela_colab.py:30-37`, `app/docs/CORTES.md:1882`
+
+## 8. ARQUIVOS, DEPENDÊNCIAS E APETITE
+
+- `janela_colab.py`, `views_arquivar.py`, `views.py`, `api/views.py`, `pergunta_no_app.py` e `acoes_chamado.py` cruzam A1/A2. Construir sobre a base já integrada, conforme x_1. `app/chamados/services/janela_colab.py:49`
+- `fio.py` cruza a CENTRAL-DE-ACAO-GAVETA e é consumido pela LISTA. Alterar a declaração de autoria na porta de mensagem sobre a versão integrada. `app/docs/CORTES.md:2042-2047,2133`, `app/chamados/services/fio.py:1085`
+- `models.py`, migration, `nota.py` e os escritores da seção 5 formam a alteração de estado. `app/core/portas.py:243`
+- Os dois kernels da API, `painel_do_app.py`, `core/views.py`, templates dos ícones, gaveta, cartões e detalhe são os leitores a ajustar. `app/docs/CORTES.md:1874-1876`
+- Interseção efetiva com diffs das demais cópias [nao verificado].
+
+**Cabe em até duas voltas, como estimativa [nao verificado].** Uma fatia integrada. A primeira exclusão de escopo é habilitar o badge nos clientes legados sem navegação comprovada. O restante constitui o aceite obrigatório do B. Bloqueio na segunda volta retorna ao Ronald, conforme x_1.
+
+Migration torna a obra mão única: RED antecedente, mutantes mortos, suite inteira, verificador Codex, opus final e APROVA-DIFF. `CLAUDE.md:163-177`, `.claude/skills/codex-e-agentes/SKILL.md:23-31`
+
+**LEI-AKITA:** origem=`pergunta_no_app.py:145`, testemunha=universo A1, RED=seção 7, quem-mais-le=seções 2 e 8, juízes novos=0, padrão=juiz único/escritor único. `CLAUDE.md:63`, `app/docs/GLOSSARIO.md:12`
+
+## 9. PERGUNTAS DE LEI PARA RONALD
+
+**Zero.** O aval B resolve o alcance, a autoria e a condição de zerar. A migration e o tratamento compatível dos clientes são decisões técnicas. `.claude/skills/paradas-e-avais/SKILL.md:41-46`
+
+Conferência do contrato contra as leis consultadas sem divergência identificada. A restauração do número emenda expressamente a suspensão anterior. `app/docs/CORTES.md:1874-1882`, `CLAUDE.md:203-208`
 
 ## 26/12 16:35 · sessao 4d9b5fa8332b · CHAMADO-INTERNO-NA-GAVETA-DO-COLAB · verificador · origem=Code
 
@@ -1804,24 +1943,4 @@ Modificar tipo, juiz de turno, envio, foto, GPS, escala, vínculo, folha, motor 
 
 Uma volta, só geometria do texto e teste. [nao verificado]
 
-## 26/12 15:48 · sessao ecbb3a89924b · - · - · origem=Ronald (tmux)
-
-Todos os itens da GESTAO-DE-CAMPO-POSTO-GAVETA-SALDO seguem registrados como abertos. A obra original pousou em 25/12, às 19:27, em 602c5ed3e. A ordem é manter uma gaveta, uma porta de gravação e a grade semanal existente. `app/docs/BACKLOG.md:3043-3044`, `app/docs/LEIS.md:746`, `app/docs/CORTES.md:1904-1916`.
-
-| Item | Julgamento e saída | Prova |
-|---|---|---|
-| 1 | **FECHAR.** Posto inativo é aceito pela porta atual e pela transferência. Zero casos em produção em 25/12. Se surgir caso, cabe validação de cadastro na porta existente. Cruza também arquivo da Central. Teto zero. | `app/colaboradores/views.py:796`, `:824`, `:1626`; `app/docs/BACKLOG.md:3044` |
-| 2 | **FATIA DE GESTAO-DE-CAMPO-PAGINA-UNICA.** Recusa corretamente o POST e registra o motivo, mas a resposta fica invisível após fechar a gaveta. [nao medido]. Sonda mínima: respostas 409 recebidas após fechamento. Reusar o toast existente. | `app/colaboradores/views.py:776-780`; `app/templates/core/_drawer_generico.html:74-78`; `app/templates/colaboradores/partials/_gaveta_posto_script.html:150-183` |
-| 3 | **FATIA DE GESTAO-DE-CAMPO-PAGINA-UNICA.** A busca descarta resposta antiga por número de série, mas a releitura da tabela aplica qualquer resposta. [nao medido]. Sonda: refrescos concorrentes respondidos fora de ordem. | `app/templates/colaboradores/partials/_gaveta_posto_script.html:70-83`, `:241-269` |
-| 4 | **FATIA DE GESTAO-DE-CAMPO-PAGINA-UNICA.** Cabe aviso simples de termo insuficiente. A busca elimina conectivos e, sem palavras, resta apenas busca de matrícula, que é numérica. [nao medido]. Sonda: buscas compostas exclusivamente por conectivos. Preservar o juiz compartilhado com o chat. | `app/core/busca.py:56-64`, `:137-147`; `app/colaboradores/models.py:302`; `app/colaboradores/views.py:745-756`; `app/templates/colaboradores/partials/_gaveta_posto_script.html:79` |
-| 5 | **LISTA AO DP.** Um colaborador, posto 527, em 25/12. A célula indeterminada já recebe “sem escala definida”. O texto explica somente o limite de geração da competência. Cabe aviso na tela existente, sem alterar dados. | `app/docs/BACKLOG.md:3044`; `app/colaboradores/services/gaveta_posto.py:82-95`; `app/templates/colaboradores/partials/_posto_semana.html:17`; `app/docs/LEIS.md:124` |
-| 6 | **FATIA DE GESTAO-DE-CAMPO-PAGINA-UNICA**, com medição antes de construir. Pertencer aos dois postos durante a semana é correto. O erro potencial é exibir em ambos todas as células, inclusive dias sem vigência naquele posto, contaminando buracos e extras. [nao medido]. Sonda: trocas intrassemanais e células/buracos/extras atribuídos a posto sem vigência naquele dia. A fonte também alimenta chat e propostas. Cruzamento adicional com juiz do turno. | `app/escala/services/semana_do_posto.py:58-86`, `:109-124`, `:137-167`, `:201-224`, `:247-257`; `app/api/views_mensageria.py:2136-2153` |
-| 7 | **FATIA DE GESTAO-DE-CAMPO-PAGINA-UNICA.** O filtro universal compara texto em maiúsculas e conserva acentos. [nao medido]. Sonda: buscas com falso negativo exclusivamente por diacrítico. Cura no aplicador existente. | `app/core/views_painel_campo.py:77-105`; `app/core/filtro.py:84-85`, `:200-204` |
-| 8 | **FECHAR** até caso medido. Tabela testa somente latitude, a gaveta testa latitude e longitude. Ambas são anuláveis. [nao medido]. Sonda: postos com coordenadas parciais ou zero que recebem estados visuais divergentes. | `app/templates/colaboradores/partials/_postos_tabela.html:23`; `app/templates/colaboradores/partials/painel_posto.html:110`; `app/colaboradores/models.py:264-265` |
-| 9 | **FATIA DE GESTAO-DE-CAMPO-PAGINA-UNICA.** Já existe teste de fechamento durante gravação seguido de abertura de outro posto. Falta a resposta com a gaveta permanecendo fechada e o clique Abrir da equipe. [nao medido]. Sonda: fechamentos durante POST e falhas ao abrir ficha. Completar os testes junto aos itens 2 e 3. | `app/core/tests/test_smoke_gaveta_do_posto.py:155-175`, `:271-283`; `app/templates/colaboradores/partials/painel_posto.html:61`; `app/templates/core/_drawer_generico.html:95` |
-
-Teto sugerido de uma volta conjunta para ajustes de interface e respectivos testes. Todos cruzam a tela ou gaveta da obra viva Gestão de campo informada no pedido. O item 6 depende de medição e da coordenação dos consumidores da grade. Nenhum ajuste proposto exige escrever dado de escala, vínculo, motor ou competência exportada. Havendo essa necessidade, espera `!` conforme `CLAUDE.md:193-195`, `:255-280` e `app/docs/CORTES.md:1914-1916`.
-
-Nenhuma obra independente abre deste saldo.
-
-_7174 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7175 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
