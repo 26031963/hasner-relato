@@ -1,7 +1,22 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 08:44** · publicado em **26/12/2026 08:44** (UTC-3)
+> Ultima resposta processada: **26/12/2026 08:45** · publicado em **26/12/2026 08:49** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 08:45 · sessao 4487bad44102 · - · - · origem=Ronald (tmux)
+
+B05, B08, B09 e B10 têm bloqueios confirmados, com ressalvas sobre a oferta de lançamento de férias, cuja escrita já está protegida pelo gate `editar_ferias` (app/core/intake.py:33-42).
+
+- B05 — usar `dias_da_ausencia(tipo, data, data_fim, ini, fim)` e declarar lançamentos em aberto, preservando a contagem pela raiz (app/ponto/turnos.py:2927-2944,3473-3522).
+- B08 — completar histórico coletivo, marcos congelados, projeção de saldo nos recortes previstos e arquivos explicitamente pedidos. Remover o teto de PDF introduzido pela obra (app/core/ia_catalogo.py:303-389,696-720,907-908).
+- B09 — conferir `ver_ausencias` antes da contagem dos colegas e `editar_ferias` antes da oferta de lançamento (app/core/ia_catalogo.py:496-508,553-572).
+- B10 — ler `PeriodoAquisitivo.dias_saldo`, consultar o vínculo vigente pelo carregador oficial e fornecer link GET autorizado para a tela de escala (app/ferias/models.py:219-220; app/escala/alimentacao.py:332-370; app/escala/views.py:267-305).
+
+Confirmada também a regressão excepcional dos avisos em lote nas portas antigas (app/ferias/situacao.py:92-99,312-344).
+
+C1 precisa explicitar os trechos da segunda pessoa. C2 precisa formular separadamente os dois conjuntos solicitados, ou restringir também as férias aos ativos. C3 está coerente com a regra dos períodos por assunto (app/core/ia_catalogo.py:334-389,393-418,769-778,842-906).
+
+As respectivas curas, REDs, mutantes e assinaturas foram enviados ao agente principal. Nenhuma pergunta de lei necessária. Nenhum arquivo alterado.
 
 ## 26/12 08:44 · sessao 6bc413c310f1 · - · - · origem=Ronald (tmux)
 
@@ -1944,13 +1959,4 @@ As portas existentes têm outros efeitos.
 
 **Critério de parada:** o anexo x_2 informa 60 minutos pagos em 11/12, com alvo zero. Se houver mudança nos vizinhos, retenção nova ou pergunta de lei, parar conforme x_1. A correção de col990 e dos outros quatro candidatos permanece [nao verificado].
 
-## 26/12 08:06 · sessao 1631d4e79680 · - · - · origem=Ronald (tmux)
-
-**Achado principal**. O procedimento com dois vínculos reescreve as células geradas dos dias a partir de 12/12, mesmo que os horários anteriores voltem, porque o DNA inclui o identificador do vínculo. A regeneração também altera `regenerada_em`, `regeneracoes` e `dna_anterior`. `app/ponto/portas/celula.py:371-386`, `app/ponto/management/commands/gerar_celulas.py:104-113`.
-
-- **1. Porta:** POST `/colaboradores/<cid>/vincular/escala/`, com `editar_escalas`, `template_id`, `data_inicio`, `data_ancora`, `modo` e `confirm_txt`. Retroatividade até o início da competência anterior. Sem campo de fim. A tranca da competência deixou de impedir o cadastro. A regeneração respeita TXT válido e holerite publicado. `app/colaboradores/urls.py:13`, `app/colaboradores/views.py:484-535`, `app/colaboradores/services/vinculo.py:64-177`, `app/ponto/management/commands/gerar_celulas.py:135-189`.
-- **2. Vínculos:** dois gestos. Fecha o anterior em 10/12, abre o novo em 11/12, fecha-o em 11/12 e abre outro vínculo em 12/12. Reutiliza linha de mesma data se existir. Vigências posteriores ativas podem ser absorvidas. Novo vínculo recebe calendário padrão, e as folgas manuais sem cobertura podem migrar. A opção de data declarada do ciclo força início e âncora iguais, podendo trocar a fase na volta. `app/colaboradores/services/vinculo.py:180-195`, `:241-330`, `app/escala/signals.py:189-211`, `app/escala/folgas.py:699-769`, `app/colaboradores/views_fase.py:82-95`.
-- **3. Células:** fechamento anterior via `update` possui alcance passado vazio. A regeneração explícita alcança da data escolhida até hoje, mais futuras geradas existentes sem teto. O segundo vínculo reescreve novamente as células geradas desde dia 12. A célula editada manualmente sobrevive. O cron `gerar_celulas_periodo` não substitui a regeneração da view. `app/colaboradores/services/vinculo.py:347-374`, `:729-755`, `app/ponto/services/cadastro_futuro.py:8-67`, `app/ponto/portas/celula.py:371-386`, `:1690-1717`.
-- **7. Alternativa:** existe “Editar o dia da agenda”, mas grava `AgendaDia` e `AgendaBloco` informativos, não normativos. Existe edição pontual de folga, feriado vira trabalho e troca de plantão. Essas portas recompõem o DNA pelo template do vínculo e mudam a natureza trabalho/folga, sem receber novos marcos arbitrários. A tela apropriada para editar somente marcos de jornada [nao verificado]. `app/colaboradores/urls.py:19-22`, `app/escala/services/agenda.py:11-22`, `app/escala/models.py:1557-1569`, `app/ponto/portas/celula.py:776-805`, `:866-876`, `:1262-1282`.
-
-_7097 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7098 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
