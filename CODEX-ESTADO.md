@@ -1,7 +1,98 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 04:38** · publicado em **26/12/2026 04:43** (UTC-3)
+> Ultima resposta processada: **26/12/2026 04:50** · publicado em **26/12/2026 04:51** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 04:50 · sessao e6fd3e7e5dca · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
+
+RESUMO: achado | casos 29 de 29 | proximo: conferir as lacunas de cadastro e de lei | onde: app/docs/LEIS.md:80
+
+## Critérios da leitura
+
+- A pausa batida a menor só indeniza quando a supressão supera 10 minutos. Nesse caso, indeniza-se o déficit inteiro, com adicional de 50%. A flag `intervalo_indenizavel` decide exclusivamente a pausa não batida. Nenhum dos 29 casos exige essa flag para decidir a indenização decorrente da pausa efetivamente batida. L-031, `app/docs/LEIS.md:79`, `app/docs/LEIS.md:80`, `app/docs/CORTES.md:1059`.
+- A referência do intervalo é o cadastro. Nos dias com marcos declarados, considerei a diferença entre os dois marcos internos. Nas folgas, indiquei a referência dos dias vizinhos do mesmo vínculo e a condição cadastral. `app/docs/LEIS.md:80`.
+- O trabalhado real é a extensão da jornada menos a pausa efetivamente gozada. Quando esta é inferior à cadastrada, mostro também o líquido decorrente da retirada integral do intervalo cadastrado pela redação da L-032. A articulação dessas duas grandezas para a pausa parcialmente suprimida merece confirmação de lei. `app/docs/LEIS.md:82`, `app/docs/PROMPTS.md:215`, `app/docs/PROMPTS.md:14`.
+- Para HE, **P** é o previsto líquido pelos marcos do dia. O excedente apresentado é o candidato à HE diária, condicionado ao limite aplicável, à janela, à autorização e à tolerância. A supressão indenizada sai desse excedente. `app/docs/PROMPTS.md:3148`, `app/docs/PROMPTS.md:215`, `app/docs/LEIS.md:117`.
+- Na CLT, a referência registrada é HE50. Na CCT, o percentual depende da régua cadastrada. Quando indico divisão em 50% e 100%, ela é condicionada à régua com degrau de 120 minutos exemplificada na lei. `app/docs/PROMPTS.md:1360`, `app/docs/LEIS.md:84`.
+- O teto de atraso e saída antecipada usa o trabalhado real antes da janela de HE. Em folga, o teto é zero. `app/docs/LEIS.md:113`, `app/docs/PROMPTS.md:14`.
+
+**Notação:** os valores de duração estão em minutos:segundos. Todas as batidas e marcos provêm do bloco identificado na primeira coluna de `x_1_ficha.md`, fornecido na mensagem. A ficha não tem linhas numeradas disponíveis nesta leitura. As referências `LEIS.md`, `PROMPTS.md` e `CORTES.md` da tabela correspondem aos arquivos em `app/docs/`.
+
+## Os 29 dias
+
+| n | Jornada | Intervalo batido (min) | Intervalo devido (min) e origem | Intrajornada a indenizar (min) | Trabalhado do dia (min) | HE do dia (min) e percentual | Atraso / saída antecipada (min) | Lei, arquivo:linha | O que falta |
+|---|---|---:|---|---:|---|---|---|---|---|
+| 1 — 1008, col114 | 04/11 12:50:55 · 04/11 17:00:05 · 04/11 18:00:47 · 04/11 21:11:16 | 60:42 | 60 — 14h–15h | 0 | 500:21 − 60:42 = **439:39** | 0 para P=440 | 170:55 / 0 brutos. Teto: **0:21 / 0** | L-031/032/093/097, LEIS.md:80,82,113,117 | Janela, tolerância e autorização [nao verificado] |
+| 2 — 1009, col243 | 23/08 09:58:47 · 23/08 14:58:21 · 23/08 15:53:35 · 23/08 18:04:38 | 55:14 | 60 — 11h–12h | 0 | 485:51 − 55:14 = **430:37**. Retirada integral de 60: 425:51 | 0 sem autorização, com janela ativa. Candidato 10:37 ou 5:51, P=420, percentual CCT | 178:47 / 0 brutos. Teto **0 / 0** | L-031/032/084/093/097, LEIS.md:80,82,118,113,117 | CCT, tolerância, janela e autorização [nao verificado] |
+| 3 — 1010, col263 | 24/08 08:50:54 · 24/08 16:12:34 · 24/08 17:12:22 · 24/08 19:00:39 | 59:48 | 60 — 14h–15h | 0 | 609:45 − 59:48 = **549:57**. Retirada de 60: 549:45 | 0 sem autorização, com janela ativa. Candidato 129:57 ou 129:45, P=420. Se degrau aplicável: 120 a 50% + 9:57 ou 9:45 a 100% | **0 / 0** | L-031/032/093/097, LEIS.md:80,82,113,117; PROMPTS.md:1360 | CCT, tolerância, janela e autorização [nao verificado] |
+| 4 — 1011, col278 | 06/11 07:44:08 · 06/11 14:41:17 · 06/11 15:41:16 · 06/11 15:50:30 | 59:59 | 60 — 12h–13h | 0 | 486:22 − 59:59 = **426:23**. Retirada de 60: 426:22 | 0 se bloqueada ou tolerada. Candidato 6:23 ou 6:22, P=420, percentual CCT | 0 / 9:30 brutos. Teto **0 / 0** | L-031/032/093/097, LEIS.md:80,82,113,117 | CCT, tolerância, janela e autorização [nao verificado] |
+| 5 — 1032, col502 | 01/12 06:02:48 · 01/12 16:53:01 · 01/12 17:53:26 · 01/12 18:00:06 | 60:25 | 60 — 14h–15h | 0 | 717:18 − 60:25 = **656:53** | 0 para P=660 | 0 / 59:54 brutos pelas pontas externas. Teto **3:07** para a soma | L-031/032/084/093, LEIS.md:80,82,118,113 | Rateio se a volta da pausa compõe o atraso; limite contratual [nao verificado] |
+| 6 — 1072, col592 | 17/12 12:00:09 · 17/12 15:02:02 · 17/12 16:02:27 · 18/12 00:02:12 | 60:25 | 60 — 18h–19h | 0 | 722:03 − 60:25 = **661:38** | 0 sem autorização, com janela ativa. Candidato 221:38, P=440. Se degrau aplicável: 120 a 50% + 101:38 a 100% | **0 / 0** | L-031/032/085/093/097, LEIS.md:80,82,119,113,117 | CCT, tolerância, janela e autorização [nao verificado] |
+| 7 — 1073, col592 | 21/12 11:58:30 · 21/12 15:15:50 · 21/12 16:13:50 · 22/12 00:02:43 | 58:00 | 60 — 18h–19h | 0 | 724:13 − 58:00 = **666:13**. Retirada de 60: 664:13 | 0 sem autorização, com janela ativa. Candidato 226:13 ou 224:13, P=440. Se degrau aplicável: 120 a 50% + 106:13 ou 104:13 a 100% | **0 / 0** | L-031/032/085/093/097, LEIS.md:80,82,119,113,117 | CCT, tolerância, janela e autorização [nao verificado] |
+| 8 — 1074, col707 | 03/10 10:00:40 · 03/10 12:02:50 · 03/10 13:03:07 · 03/10 22:07:43 | 60:17 | 60 nos dias vizinhos de V1; folga sem marcos próprios | 0 para devido de 30 ou 60 | 727:03 − 60:17 = **666:46** | Folga comum: 0 se bloqueada; 666:46 a 100% se autorizada como folga trabalhada | **0 / 0** | L-031/093/097, LEIS.md:80,113,117; PROMPTS.md:299 | Intervalo cadastrado aplicável à folga e decisão de HE [nao verificado] |
+| 9 — 1076, col769 | 10/09 07:10:00 · 10/09 10:14:38 · 10/09 11:13:38 · 10/09 19:03:53 | 59:00 | 60 — 13h–14h | 0 | 713:53 − 59:00 = **654:53**. Retirada de 60: 653:53 | 0 para P=660 | 0 / 176:07 brutos. Teto **0 / 5:07** | L-031/032/084/093, LEIS.md:80,82,118,113 | Limite contratual e janela [nao verificado] |
+| 10 — 1077, col769 | 18/09 07:02:55 · 18/09 10:12:21 · 18/09 11:06:27 · 18/09 19:05:22 | 54:06 | 60 — 13h–14h | 0 | 722:27 − 54:06 = **668:21**. Retirada de 60: 662:27 | 0 se bloqueada ou tolerada. Candidato 8:21 ou 2:27 a 50%, P=660 | 0 / 174:38 brutos. Teto **0 / 0** | L-031/032/084/093/097, LEIS.md:80,82,118,113,117 | Jornada contratada, tolerância e autorização [nao verificado] |
+| 11 — 1079, col788 | 19/12 13:11:11 · 19/12 18:52:36 · 19/12 19:40:09 · 19/12 22:17:52 | 47:33 | 60 — 16h–17h | **12:27 a 50%** | 546:41 − 47:33 = **499:08**. Retirada de 60: 486:41 | 0 sem autorização, com janela ativa. Candidato 499:08 − 420 − 12:27 = **66:41**, percentual CCT | 86:11 / 0 brutos. Teto **0 / 0** | L-031/032/093/097, LEIS.md:80,82,113,117; PROMPTS.md:215 | CCT, limite do turno partido, tolerância e autorização [nao verificado] |
+| 12 — 1081, col789 | 05/09 07:30:58 · 05/09 14:44:55 · 05/09 15:44:16 · 05/09 15:51:26 | 59:21 | 60 — 12h–13h | 0 | 500:28 − 59:21 = **441:07**. Retirada de 60: 440:28 | 0 se bloqueada ou tolerada. Candidato 1:07 ou 0:28, P=440, percentual CCT | 0 / 28:34 brutos. Teto **0 / 0** | L-031/032/093/097, LEIS.md:80,82,113,117 | CCT, tolerância, janela e autorização [nao verificado] |
+| 13 — 1082, col789 | 06/09 07:59:17 · 06/09 15:16:28 · 06/09 16:17:11 · 06/09 19:22:02 | 60:43 | 60 — 12h–13h | 0 | 682:45 − 60:43 = **622:02** | 0 sem autorização, com janela ativa. Candidato 182:02, P=440. Se degrau aplicável: 120 a 50% + 62:02 a 100% | **0 / 0** | L-031/032/086/093/097, LEIS.md:80,82,120,113,117 | CCT, tolerância e autorização [nao verificado] |
+| 14 — 1083, col789 | 09/09 07:30:20 · 09/09 14:54:40 · 09/09 15:54:25 · 09/09 16:00:31 | 59:45 | 60 — 12h–13h, V1 | 0 | 510:11 − 59:45 = **450:26**. Retirada de 60: 450:11 | 0 sem autorização, com janela ativa. Candidato 10:26 ou 10:11, P=440, percentual CCT | 0 / 19:29 brutos. Teto **0 / 0** | L-031/032/093/097, LEIS.md:80,82,113,117 | CCT, tolerância e autorização desse dia [nao verificado] |
+| 15 — 1085, col820 | 01/09 16:19:38 · 01/09 18:38:57 · 01/09 19:39:12 · 02/09 00:19:51 | 60:15 | 60 — 22h–23h, dia declarado V1 | 0 | 480:13 − 60:15 = **419:58** | 0 para P=660 de V1 | 0 / 400:09 brutos. Teto **0 / 240:02** em V1 | L-031/032/084/085/093, LEIS.md:80,82,118,119,113 | Aplicação do vínculo V2 sobreposto, caso altere o dia declarado [nao verificado] |
+| 16 — 1086, col820 | 06/09 16:19:33 · 06/09 18:44:44 · 06/09 19:46:04 · 07/09 00:09:03 | 61:20 | 60 nos dias vizinhos de V1; folga materializada | 0 para devido de 30 ou 60 | 469:30 − 61:20 = **408:10** | 0 se bloqueada; 408:10 a 100% se autorizada como folga trabalhada. O feriado de 07/09 pertence à jornada iniciada naquele dia | **0 / 0** considerando V1 | L-031/085/093/097, LEIS.md:80,119,113,117; PROMPTS.md:299 | Intervalo da folga, eventual efeito de V2 e autorização [nao verificado] |
+| 17 — 1087, col840 | 19/09 07:02:09 · 19/09 13:34:50 · 19/09 14:34:20 · 19/09 17:00:06 | 59:30 | 15 pelos marcos 15:15–15:30; 60 pelo piso se aferido pela jornada efetiva superior a 6h | 0 em ambos os valores devidos | 597:57 − 59:30 = **538:27**. Retirada de 60: 537:57 | 0 sem autorização, com janela ativa. Candidato 193:27 ou 192:57 para P=345. Se degrau aplicável: 120 a 50% + 73:27 ou 72:57 a 100% | 0 / 119:54 brutos. Teto **0 / 0** | L-031/032/084/093/097, LEIS.md:80,82,118,113,117; PROMPTS.md:3744,3758 | Limite contratual, CCT e incidência do piso no alongamento de jornada curta [nao verificado] |
+| 18 — 1091, col868 | 16/11 19:16:15 · 17/11 03:39:16 · 17/11 04:35:52 · 17/11 06:49:36 | 56:36 | 60 — 01h–02h | 0 | 693:21 − 56:36 = **636:45**. Retirada de 60: 633:21 | 0 para P=660 | 76:15 / 0 brutos. Teto **23:15 / 0** | L-031/032/085/093, LEIS.md:80,82,119,113 | Jornada contratada e janela [nao verificado] |
+| 19 — 1092, col868 | 24/11 19:06:38 · 25/11 03:30:46 · 25/11 04:33:22 · 25/11 08:04:34 | 62:36 | 60 — 01h–02h | 0 | 777:56 − 62:36 = **715:20** | 0 sem autorização, com janela ativa. Candidato **55:20 a 50%**, P=660 | 66:38 / 0 brutos. Teto **0 / 0** | L-031/032/085/093/097, LEIS.md:80,82,119,113,117 | Jornada contratada, tolerância e autorização [nao verificado] |
+| 20 — 1093, col872 | 14/09 09:58:51 · 14/09 13:08:15 · 14/09 14:09:28 · 14/09 18:31:06 | 61:13 | 60 — 16h–17h | 0 | 512:15 − 61:13 = **451:02** | 0 sem autorização, com janela ativa. Candidato 11:02, P=440, percentual CCT | 0 / 108:54 brutos. Teto **0 / 0** | L-031/032/093/097, LEIS.md:80,82,113,117 | CCT, tolerância e autorização [nao verificado] |
+| 21 — 1094, col899 | 15/11 10:06:32 · 15/11 13:00:04 · 15/11 14:00:05 · 15/11 20:00:04 | 60:01 | 60 nos dias vizinhos de V2; feriado sem marcos próprios | 0 para devido de 30 ou 60 | 593:32 − 60:01 = **533:31** | **533:31 a 100%**, feriado trabalhado em dia declarado folga de V2, pagamento direto pelo ciclo | **0 / 0** | L-031/086/093/097, LEIS.md:80,120,113,117; PROMPTS.md:1370,3176 | Intervalo cadastrado no feriado [nao verificado] |
+| 22 — 1095, col911 | 08/09 09:58:19 · 08/09 12:41:11 · 08/09 13:38:49 · 08/09 22:05:13 | 57:38 | 70 — 14:40–15:50 | **12:22 a 50%**, se os 70 declarados são o devido; 0 se devido de 60 | 726:54 − 57:38 = **669:16**. Retirada de 70: 656:54 | 0 sem autorização, com janela ativa. Candidato **216:54 a 50%**, P=440, considerando indenização de 12:22 | **0 / 0** | L-031/032/034/093/097, LEIS.md:80,82,84,113,117; PROMPTS.md:215 | Confirmação do devido de 70, janela e autorização [nao verificado] |
+| 23 — 1096, col915 | 12/10 13:03:53 · 12/10 15:01:10 · 12/10 15:57:49 · 12/10 21:23:53 | 56:39 | 60 — 18h–19h | 0 | 500:00 − 56:39 = **443:21**. Retirada de 60: 440:00 | HE100 por feriado = **0**, pois o plantão é previsto e o vínculo trabalha em feriado. Candidato de HE diária 3:21 ou 0, condicionado à régua CCT | 0 / 96:07 brutos. Teto **0 / 0** | L-031/032/086/093/097, LEIS.md:80,82,120,113,117 | CCT, tolerância e critério da HE diária [nao verificado] |
+| 24 — 1103, col923 | 19/12 19:25:23 · 20/12 01:15:44 · 20/12 02:14:08 · 20/12 05:07:26 | 58:24 | 60 — 04h–05h | 0 | 582:03 − 58:24 = **523:39**. Retirada de 60: 522:03 | 0 sem autorização, com janela ativa. Candidato 103:39 ou 102:03, P=420, percentual CCT | 0 / 142:34 brutos. Teto **0 / 0** | L-031/032/084/085/093/097, LEIS.md:80,82,118,119,113,117 | Limite do turno partido, CCT, janela e autorização [nao verificado] |
+| 25 — 1104, col923 | 24/12 19:34:08 · 25/12 01:01:14 · 25/12 02:00:46 · 25/12 05:06:58 | 59:32 | 60 — 04h–05h | 0 | 572:50 − 59:32 = **513:18**. Retirada de 60: 512:50 | HE100 do feriado de 25/12 = **0** pela L-085. Candidato 93:18 ou 92:50, P=420, condicionado à autorização e à CCT | 0 / 143:02 brutos. Teto **0 / 0** | L-031/032/085/093/097, LEIS.md:80,82,119,113,117 | Limite do turno partido, CCT, janela e autorização [nao verificado] |
+| 26 — 1108, col926 | 05/09 11:01:41 · 05/09 12:06:59 · 05/09 12:59:02 · 05/09 20:01:51 | 52:03 | 60 nos dias vizinhos de V1; folga sem marcos próprios | 0 para devido de 30 ou 60 | 540:10 − 52:03 = **488:07**. Retirada de 60: 480:10 | 0 se bloqueada. 488:07 ou 480:10 a 100% se autorizada e aplicável a regra de folga trabalhada | **0 / 0** | L-031/032/093/097, LEIS.md:80,82,113,117; PROMPTS.md:299 | Intervalo cadastrado da folga, autorização e vigência do percentual na comp. 09 [nao verificado] |
+| 27 — 1117, col967 | 01/10 11:59:47 · 01/10 15:29:59 · 01/10 16:28:17 · 01/10 20:36:38 | 58:18 | 60 — 18h–19h | 0 | 516:51 − 58:18 = **458:33**. Retirada de 60: 456:51 | 0 sem autorização, com janela ativa. Candidato 18:33 ou 16:51, P=440, percentual CCT | 0 / 143:22 brutos. Teto **0 / 0** | L-031/032/093/097, LEIS.md:80,82,113,117 | CCT, tolerância e autorização [nao verificado] |
+| 28 — 1118, col967 | 07/10 12:00:34 · 07/10 15:44:12 · 07/10 16:48:42 · 07/10 20:30:54 | 64:30 | 60 — 18h–19h | 0 | 510:20 − 64:30 = **445:50** | 0 se bloqueada ou tolerada. Candidato 5:50, P=440, percentual CCT | 0 / 149:06 brutos. Teto **0 / 0** | L-031/032/093/097, LEIS.md:80,82,113,117 | CCT, tolerância e autorização [nao verificado] |
+| 29 — 1120, col988 | 17/12 13:31:46 · 17/12 16:00:40 · 17/12 16:59:37 · 17/12 22:47:53 | 58:57 | 60 — 19h–20h | 0 | 556:07 − 58:57 = **497:10**. Retirada de 60: 496:07 | 0 sem autorização, com janela ativa. Candidato 77:10 ou 76:07, P=420, percentual CCT | 0 / 72:07 brutos. Teto **0 / 0** | L-031/032/093/097, LEIS.md:80,82,113,117 | Limite do turno partido, CCT, tolerância e autorização [nao verificado] |
+
+## Consolidação
+
+### 1. Intrajornada igual a zero pela lei
+
+**27 dias de 19 pessoas**, considerando o intervalo devido pelos marcos declarados e, nas quatro folgas sem marcos, o devido de 30 ou 60 minutos. Todos esses casos têm pausa suficiente ou supressão dentro da tolerância de 10 minutos. L-031, `app/docs/LEIS.md:80`, `app/docs/CORTES.md:1059`, aplicada às 29 fichas de x_1.
+
+### 2. Intrajornada indenizável
+
+| Caso | Pessoa | Devido | Batido | Indenização |
+|---|---|---:|---:|---:|
+| 11 — 1079 | col788 | 60:00 | 47:33 | 12:27 |
+| 22 — 1095 | col911 | 70:00, conforme marcos | 57:38 | 12:22, condicionada ao devido de 70 |
+| **Total** | **2 pessoas** | | | **24:49** |
+
+Adicional de 50% sobre ambos os déficits. Se o devido cadastral do caso 22 for de 60 minutos, o total passa a **12:27**, em uma pessoa, e os dias com indenização zero passam a 28, de 20 pessoas. `app/docs/LEIS.md:80`.
+
+### 3. Dependência de cadastro
+
+| Informação | Dias |
+|---|---:|
+| Flag `intervalo_indenizavel` necessária para decidir a pausa batida | **0** |
+| Intervalo a confirmar em folga sem marcos próprios, com indenização zero tanto para 30 como para 60 minutos | **4** |
+| Confirmação do devido de 70 minutos que pode alterar a indenização | **1** |
+| Excedente diário positivo candidato a HE, condicionado à régua, tolerância e decisão aplicáveis | **20** |
+| Folga comum trabalhada condicionada à decisão de HE | **3** |
+
+São **29 dias de 21 pessoas** no universo fornecido. A autorização de HE e os cadastros necessários para fechar os valores condicionais estão [nao verificado]. `app/docs/LEIS.md:79`, `app/docs/LEIS.md:80`, `app/docs/LEIS.md:117`, `app/docs/PROMPTS.md:1360`, `app/docs/PROMPTS.md:3636`.
+
+### 4. Perguntas distintas de lei
+
+1. **Pausa parcialmente suprimida.** Qual valor deve constar como trabalhado remunerável do dia, quando o real pela batida e o líquido pela retirada integral do intervalo cadastrado divergem? Casos **2, 3, 4, 7, 9, 10, 11, 12, 14, 17, 18, 22, 23, 24, 25, 26, 27 e 29**. A L-032 manda retirar o cadastrado e o corte BUG-HE-INTRA-DOBRADA prevê trabalhado efetivo com supressão indenizada. A articulação para todos esses casos não está explicitada. `app/docs/LEIS.md:82`, `app/docs/PROMPTS.md:215`.
+
+2. **Intervalo superior a 60 minutos.** No caso **22**, a L-031 enumera 30 ou 60 minutos, mas os marcos declaram 70. A indenização de 12:22 decorre dos 70 minutos. A hipótese de prevalência de 60 precisa de confirmação. `app/docs/LEIS.md:80`.
+
+3. **Jornada curta alongada além de seis horas.** No caso **17**, o dia declarado prevê 15 minutos de pausa e foram efetivamente trabalhadas mais de seis horas. O corte do mínimo legal não explicita se a aferição da duração é pelo contratado ou realizado nesse caso. A resposta não altera a indenização, que é zero em ambas as hipóteses. `app/docs/PROMPTS.md:3744`, `app/docs/PROMPTS.md:3758`.
+
+4. **Rateio da pontualidade com intervalo deslocado.** No caso **5**, o teto da soma é de 3:07. Pelas pontas externas, todo esse valor corresponde à saída antecipada. A lei não responde expressamente como a volta da pausa deslocada participa do rateio. `app/docs/LEIS.md:82`, `app/docs/LEIS.md:113`, `app/docs/PROMPTS.md:3672`.
+
+5. **Folga trabalhada na competência 09.** Casos **16 e 26**. A janela de HE alcança a competência 09, mas o corte específico da folga trabalhada declara vigência a partir da competência 10. A incidência histórica dessa regra de pagamento exige esclarecimento. `app/docs/LEIS.md:117`, `app/docs/PROMPTS.md:299`.
+
+**29 casos respondidos, com as condições e lacunas acima.** Somente leitura dos documentos autorizados e cálculo sobre x_1. Nenhum arquivo criado, editado ou apagado.
 
 ## 26/12 04:38 · sessao da9605969e49 · V3-BATERIA-DE-CASOS-PELA-REGRA · verificador · origem=Code
 
@@ -1548,35 +1639,4 @@ Não pré-selecionar desconto zero nem `pausa_pre_assinalada_min` preenchida. O 
 
 O identificador literal `V3-BATERIA-DE-CASOS-PELA-REGRA-SALDO` não foi localizado na cópia. O saldo está na linha `app/docs/BACKLOG.md:1781`. A identidade Git do lote reduzido permanece [nao verificado]. Nenhum arquivo foi alterado.
 
-## 26/12 03:59 · sessao b189ac284c3c · CENTRAL-DE-ACAO-GAVETA · construtor · origem=Code
-
-RESUMO: verde | proximo: suite e verificador | onde: app/chamados/models.py:1936
-
-**J-1/J-2.** `FuroAindaAberto` foi movida integralmente para antes de `RecusaDaPorta`. `ChamadoColaborador` recuperou as linhas 41–1884 da base anterior. O `raise` foi preservado (app/chamados/models.py:224).
-
-**J-3.** As nove tuplas de `CORPO` conferem por AST em Python. Todas pertencem a `chamados/models.py::ChamadoColaborador`.
-
-| Método | Linha | Chamada | Resultado |
-|---|---:|---|---|
-| transicionar | 231 | _aplicar | OK |
-| _gravar_estado | 337 | save | OK |
-| _aplicar | 502 | _gravar_estado | OK |
-| reconciliar | 709 | _gravar_estado | OK |
-| cancelar | 881 | _gravar_estado | OK |
-| analisar | 901 | _gravar_estado | OK |
-| reabrir | 1547 | _gravar_estado | OK |
-| encerrar | 1845 | _gravar_estado | OK |
-| encerrar_por_competencia_trancada | 1865 | _gravar_estado | OK |
-
-Mutante em memória que devolve a classe à posição original produziu as nove divergências de oito linhas (app/chamados/tests/e4b_c12_ast.py:20–28).
-
-**J-4.** Nenhum outro selo dependente das linhas deslocadas foi encontrado no censo estático. Conferidos:
-
-- `e4b_c12_selo.py:22` e `test_e4b_c12_base_sitio_mudou.py:54`, cobertos pelo mesmo `CORPO`.
-- `e4b_c12_sitios.json:382` e `e4b_c12_verificar.py:157`, identidade atual obtida dinamicamente.
-- `test_e1_v7_catracas.py:421`, linha de fonte sintética.
-- `bin/tests/test_esmeril_chamado_censo.sh:38` e `bin/tests/test_esmeril_batida_censo.sh:29`, comparação por contadores.
-
-Suite e casos de origem em execução **[nao verificado]**. [nao verificado]
-
-_7045 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7046 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

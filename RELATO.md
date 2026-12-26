@@ -19539,6 +19539,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**26/12 04:51:46 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:a89fdd0dd1 (1227 car., na trilha privada)
+
 **26/12 04:23:31 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:4ab9a139cf (229 car., na trilha privada)
 
 **26/12 04:08:13 disjuntor (NEGOU CHAVE)** -- agente principal -- Bash -- alvo sha1:46936752d5 (3730 car., na trilha privada)
@@ -23578,6 +23580,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 04:42 colhido DIA-DA-BATIDA-JUIZ-UNICO ficha_mudadas/lei_p1 e lei_p2 (04:36 rc=0), 125 de 125 casos pela lei, comparados com o juiz de hoje e o candidato (ficha_mudadas/comparacao2.txt): o dia da batida muda em 20 dias; nos outros 105 o candidato so junta dois turnos do mesmo dia. Com o diagnostico, o dia esta errado hoje em 5 pessoas (col174, col220, col382, col474, col922). Em col859 o candidato troca o dia certo pelo errado. 9 casos de vao de cerca de 10 h, lidos como uma jornada, seguem duas pelo CORTES.md:820 (a soma nao cabe no teto).
 - 04:42 DECIDIDO PELA LEI aval CODEX-VOLTOU-2612-0045 item (4): lista ao DP, nao o contrato | contestavel. Conta: 5 pessoas, abaixo de 10; so a 09 tem TXT gravado e nenhuma das 5 nem das 11 mudadas da 09 esta nos 8 TXT dela (sonda de producao, so leitura, entregue_09/prod2 e prod3). Lista: logs/DIA-DA-BATIDA-JUIZ-UNICO/lista_dp/lista.md. O contrato nao se constroi.
 - 04:42 DESPACHO DIA-DA-BATIDA-JUIZ-UNICO: quanto vale pela lei cada um dos 29 dias (21 pessoas) de uma jornada com pausa que hoje saem como dois turnos -> Codex leitura, as cegas | valor de hoje e do candidato por dia -> sonda na sombra, depois da PILHA. E outra causa (pausa, nao dia): vai como pergunta ao Ronald, com numero, sem abrir obra.
+- 04:50 colhido PILHA-DA-BATIDA-RECALCULO-INLINE medida_ab/r.rc (04:49 rc=2): esvaziar a fila ate zero nao cabe em 15 min, e pela leitura do consumidor nao chega a zero: ele adia eventos de proposito e eles ficam pendentes (a producao tem pedido parado desde 07/12). Agora o preparo passa ate a fila parar de baixar, e o ensaio curto e a rajada usam a mesma base. lanca7 larga depois de 07:45, com a copia livre e sem bateria viva; cerca de 90 min.
+- 04:51 colhido HAIKU-OPERADOR-PERGUNTA r_e2/r.rc (04:50 rc=0): 938 testes OK, 1 pulado, em 95eaec0fe; o botao do PDF esta curado. Os 99 mutantes do app largam depois dos da gaveta.
 - 04:21 CENTRAL-DE-ACAO-GAVETA: 8 dos 18 primeiros mutantes sobrevivem (a02, a04, a06, a07, a09, a10, b01, b03), a maioria de permissao: o codigo recusa, falta teste que prove, e o pronto do aval cobra a prova. A primeira leitura do verificador foi segurada antes de largar (superado CENTRAL-DE-ACAO-GAVETA p4/verif_v3/r.rc (04:21 rc=9)); com o placar dos 80, uma parte (k) so de testes no Codex, e so entao a leitura. Nao gasta volta do teto: a primeira leitura ainda nao houve.
 - 00:52 (26/12) DESPACHO CHEGOU-E-VIU-DOIS-PONTOS-2612-0055: conferencia -> Codex verificador (andando) | volta -> Codex construtor, em copia nova sobre a SUPERVISORES 0da974207 | verificador -> Codex | leitura final -> outro opus
 - 00:52 (26/12) DESPACHO PISTA-PESO: dossie do pouso B -> Codex (dossie_pouso_b, andando)
