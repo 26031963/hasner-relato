@@ -1,7 +1,152 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 19:20** · publicado em **26/12/2026 19:21** (UTC-3)
+> Ultima resposta processada: **26/12/2026 20:03** · publicado em **26/12/2026 20:03** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 20:03 · sessao 15ab75803fee · CENTRAL-DE-ACAO-GAVETA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code rodar recorte de 251 testes e mutantes | onde: app/core/tests/test_smoke_resolver_portas.py:526
+
+- Folga coletiva: renomeado `fim` para `fimLista`, preservando as asserções (app/core/tests/test_smoke_resolver_portas.py:526).
+- Responder e encerrar: publica o veredito antes do retorno (app/core/tests/test_smoke_resolver_portas.py:714).
+- Cobrar: simula push aceito na fronteira da view e exige um envio aceito por casca (app/core/tests/test_smoke_resolver_portas.py:762).
+- Varredura: o outro `const fim` está protegido pelo escopo do laço (:486). O `return` da :428 pertence à navegação entre páginas.
+- Nenhuma das três armadilhas encontrada em app/core/tests/test_smoke_drawer_resposta_atrasada.py:16.
+- Sintaxe validada e as duas falhas JavaScript reproduzidas e corrigidas com DOM simulado (:526, :714). Recorte Chromium [nao verificado].
+- Mutantes para o Code: remover `preencherFim(fim)` em app/templates/chamados/partials/_js_resolver.html:26, apagar o registro de reenvio incerto na :408 e retirar a recusa diária em app/chamados/views_cobrar.py:49. Execução [nao verificado].
+
+LEI-AKITA: origem=app/core/tests/test_smoke_resolver_portas.py:526,714,762; testemunha=app/chamados/views_cobrar.py:49; RED=pista x_2; quem-mais-le=app/core/tests/test_smoke_drawer_resposta_atrasada.py:12; juizes novos=0; padrao=n/a (instrumento).
+
+## 26/12 20:03 · sessao 69a454801720 · CRON-NAO-CABE-SOMBRA-155-MIN · verificador · origem=Code
+
+RESUMO: vermelho | divergencias 1 | observacoes 16 | proximo: Ronald decidir a colisao pre_fechamento/health_crawl; leitura da (b) segue | onde: app/chamados/tests/test_contract_crons.py:372
+ITENS: 1 vermelho | 2 verde | 3 verde | 4 verde | 5 verde [nao verificado]
+
+### DIVERGENCIA
+
+- **D1 — Item (1) e Pronto.** O aval manda que “o pre_fechamento e tudo o que vem depois ficam onde estao”. Pela duração de x_2, `pre_fechamento` começa 05:35 e termina 05:38:34, invadindo `health_crawl` em 34 segundos. O B6 exige `assertEqual(len(viol), 0)`, sem tolerância de sobreposição. A colisão precede a mudança proposta, mas impede cumprir a suite verde. Requer decisão do Ronald sobre o vizinho. `app/config/crons.py:443,447`; `app/chamados/tests/test_contract_crons.py:354-373`.
+
+### OBSERVACAO
+
+1. **Conta da sombra:** 13.708 s = 229 min arredondados. 00:13 + 229 + 2 = 04:04. Com backup às 04:25, sobram 21 min e o corredor útil passa a 250 min. A derivação aceita. `app/config/crons.py:269-305`.
+
+2. **Os cinco horários cabem entre si**, pelas durações fornecidas em x_2.
+
+   | Cron | Início | Fim orçado |
+   |---|---|---|
+   | Backup | 04:25 | 04:25:32 |
+   | Check | 04:30 | 04:30:30 |
+   | Métricas | 04:32 | 04:32:30 |
+   | Scores | 04:34 | 04:40:10 |
+   | Reload | 04:41 | 04:41:30 |
+
+   A simulação em memória, com as demais durações da cópia, encontrou somente D1. `app/config/orcamento_cron.py:67-112`.
+
+3. **Crons recorrentes:** backup coincide com `fabrica_estado` e */5; check com */5, */10, */15 e */30; scores atravessam 04:40, inclusive `fechar_cobranca_com_lastro`. Os crons de minuto correm durante todos eles. O B6 exclui horários com asterisco ou passos no minuto/hora. Essas coincidências não reprovam o selo. `app/config/orcamento_cron.py:67-81`; `app/config/crons.py:397-433,781`.
+
+4. **Ordem e dependências:** backup, check e reload são `infra`; métricas, scores e exame são `madrugada`. O estágio permanece anterior à grade. Nenhuma entrada declara dependência dos seis processos remanejados. `app/config/crons.py:309-359,435-467,639`; `app/chamados/tests/test_contract_crons.py:87-100,288-309`.
+
+5. **Exame noturno:** piso mínimo 04:42, pois o reload termina orçado 04:41:30. O corredor útil é 51 min. A derivação continua dando 05:02, com término 05:32:02 e tolerância até 05:34:02. Portanto cabe e, com a medida atual, sua linha instalada continua igual. `app/config/crons.py:291-305,636-640`.
+
+6. **PISO_DEPOIS_DO_DUMP:** 04:05 é argumento padrão ainda usado pelos testes; os dois derivados reais informam piso próprio. Acertar sua semântica e preservar as janelas fabricadas dos testes. `app/config/crons.py:190,269,385,639`; `app/chamados/tests/test_cron_longo_sai_da_medida.py:144-169`.
+
+7. **Carimbos e corrente:** `cron_run.sh` carimba por nome, empresa e dia em rc 0/2. A corrente espera o arquivo do cartório, com prazo derivado da raiz às 06:27/07:10/07:22. Métricas e scores conservam sua ordem no bloco da sombra. `bin/cron_run.sh:15-26`; `bin/encadeado.sh:85-107`; `app/config/crons.py:671,2049-2093`.
+
+8. **Travas e scripts:** `bin/trava.sh:28-36` fecha inclusive 04:45, reabrindo às 04:46. O reload cabe antes disso. `bin/deploy.sh:127-149,193-196` dispensa a antiga janela de auth e mantém os demais portões. `bin/sombra.sh:327-343` faz dump próprio no cron; o `--refazer` avulso passa a encontrar o backup do dia mais tarde.
+
+9. **Medidor:** `bin/crons_duracao.py:43-64,98-118` lê os horários instalados. Após a troca, as amostras dos cinco horários antigos saem do filtro; a medida anterior permanece até haver amostra válida nova. Nenhuma alteração funcional em `bin/` foi demonstrada necessária por esse deslocamento.
+
+10. **Vigias:** o placar das 08:40 lê a grade declarada e cobra ausência após 30 min; seus prazos acompanham os horários novos. O vigia de quebra lê rc e janela de 26 h. Hoje, a falha de render também derruba `pipeline_placar`; `placar_code.sh` pode contar zero divergências porque procura somente linhas `>`/`<`. `app/core/management/commands/pipeline_placar.py:16,40-53,112-145`; `app/core/services/crons_quebrados.py:24-48`; `bin/placar_code.sh:37-39`.
+
+11. **Item (2):** atualizar também os selos com literais de check e reload, além dos documentos e testes do derivador. O selo B6 atual exige zero invasões; os dois minutos pertencem à derivação. `app/core/tests/test_cron_mede_as_0405.py:15-20`; `app/core/tests/test_contract_reciclagem.py:74-80`; `app/core/tests/test_crons_na_documentacao.py:53-85`.
+
+12. **Item (3):** `install --seco` imprime o diff e sai antes da instalação. O install efetivo salva o crontab anterior e substitui-o integralmente pelo render; recusa falha de render, leitura ou instalação. A conferência das linhas adicionais é responsabilidade da sessão que instala após o deploy. `bin/crons.sh:18-40`; `.claude/skills/raias-e-pouso/SKILL.md:46-49`.
+
+13. **Janela da ESMERIL:** da largada da suite até o pouso, somente `app/docs/` entra na main, por até três horas; não abre depois de 20:30. A grade deve aguardar sua janela terminar, conforme o aval. O deploy agendado avulso usa `/etc/cron.d` e arquivo `.done`, independentemente do crontab do usuário. `app/docs/CORTES.md:2288-2292`; `bin/deploy_agendado.sh:49-81`.
+
+14. **QUEM E COMO — carona:** corte literal para diff restrito a `app/`, sem arquivo em comum. Uma árvore reunindo os dois diffs antes da suite, uma inteira e bateria sobre essa árvore, leitura final de cada obra, comparação antes do merge e separação se vermelho. Teto de espera de 30 min. Classificar mão única pelo diff conjunto; APROVA-DIFF de cada obra quando o portão exigir. Instrumento em `bin/` conserva pouso próprio. `.claude/skills/raias-e-pouso/SKILL.md:36-49`; `.claude/skills/codex-e-agentes/SKILL.md:28-34`; `bin/mao_unica.py:254-293`.
+
+15. **Item (4):** pelos números fornecidos, crescimento de 1.358 s em 11 noites = 123 s/noite. O teto antes da folga é 166min40s: aproximadamente sete dias restantes. A leitura cabe em vaga sem passo da precedência, respeitando as cotas e a janela da ESMERIL; construção futura exige decisão e teto. `app/docs/CORTES.md:999-1004,1678-1683,2289-2291`; `CLAUDE.md:255-283`.
+
+16. **Item (5), Proibido e Pronto:** estimativa do Haiku é permitida, sem abrir obra nem propor lei. RED, volta intermediária, verificador, inteira, bateria e leitura final continuam devidos, inclusive o checador de import tardio. A primeira madrugada medida satisfaz a exigência de efeito real do cron. `app/docs/LEIS.md:140`; `CLAUDE.md:22,150-154,331`; `app/docs/CORTES.md:2342-2347`; `.claude/skills/raias-e-pouso/SKILL.md:67-72`.
+
+### NAO VERIFICADO
+
+- Cópia externa do backup, horários de serviços externos e durações vigentes dos demais crons. Os scripts encontrados fazem backup e retenção locais. `scripts/backup_all.sh:5-8`; `scripts/backup_tenant.sh:7-18`.
+- Diff integral do crontab instalado, impacto efetivo de 0 colabs/0 min, capacidade simultânea da VM, tempos por etapa do ensaio e estimativa numérica dos casos adicionais do Haiku. [nao verificado]
+- Registro do aval das 19:40 e BACKLOG atualizado às 19:37 na cópia. A linha anterior existe em `app/docs/BACKLOG.md:890`; a atualização está no anexo fornecido. [nao verificado]
+
+## 26/12 20:02 · sessao faa39c7376e5 · ESCOPO-POR-BASE · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 12 | proximo: registrar conferencia e ler contrato da fatia 2 em vaga livre | onde: app/docs/BACKLOG.md:2946
+ITENS: 1 verde | 2 verde | 3 verde | 4 verde | 5 verde [nao verificado]
+
+### DIVERGENCIA
+
+Nenhuma regra viva encontrada que seja contrariada sem dispensa expressa. A decisão de escopo e ordem tem força de corte Ronald (CLAUDE.md:211-215).
+
+### OBSERVACAO
+
+1. **Item (1).** As 12 portas de escala pertencem à ESCOPO-POR-BASE. A 13ª fecha a consulta geral da IA, cujo acesso hoje é concedido pela união das ações. Preservar o catálogo recortado do Haiku e a responsabilidade da IA-DOMINIO-POR-FERRAMENTA. (app/docs/BACKLOG.md:2946,3067,832; app/core/ia_acoes.py:63-69; app/docs/CORTES.md:2116)
+
+2. **Item (2).** Perfil próprio e proibição de juiz novo são compatíveis. O perfil limitado deve ter precedência no `get_perfil`, o `get_postos_visiveis` deve consumir a ligação viva e os postos efetivos da pessoa, e `get_colaboradores_visiveis` deve consumir esse mesmo universo. A autorização por ação continua em `tem_acao`. (app/colaboradores/mixins.py:154-179,200-265,322-332)
+
+3. **Item (2) × Gestão de Campo.** Compatível com o corte que exige conta válida para receber posto, recusa desligamento de conta enquanto houver postos e permite troca atômica. A troca deve fazer a conta limitada antiga perder o alcance e a nova ler os postos atuais, conforme seu próprio perfil. (app/docs/CORTES.md:2213; app/colaboradores/models.py:670-690)
+
+4. **Item (3), fatos do código.**
+   - **(a) Confere.** Conta de gestão sem colaborador recebe recusa no app com `X-Hasner-Client` e no navegador com UA móvel. (app/api/login_helpers.py:153-163)
+   - **(b) Confere**, para staff sem setor ativo, sem perfil de colaborador e sem superusuário. Cai em `dp_rh`. (app/colaboradores/mixins.py:154-179)
+   - **(c) Confere parcialmente.** Setor DP, RH e outras competências amplas abrem todo o universo; setor de supervisão abre as empresas vinculadas. A competência de maior prioridade vence. (app/colaboradores/mixins.py:59-71,110-123,209-220,247-257)
+   - **(d) Confere.** O perfil é escolhido na criação. A ficha existente permite alterar setores, dados, senha e situação. (app/core/views_usuarios.py:119,191-212,262-305,324-353)
+   - **(e) Confere.** `alterar_perfil` marca `supervisor_posto` como staff, e o login móvel recusa staff. (app/core/credenciais.py:126-146; app/api/login_helpers.py:88-99,169-173)
+
+5. **Item (3), contrato da fatia 2.** Deve incluir também os caminhos que aceitam staff independentemente das permissões RBAC. As três portas laterais de escala já identificadas no contrato ilustram o risco. (app/chamados/views.py:42-45; app/escala/views.py:675-744)
+
+6. **Item (4).** Registrar a fatia 3 preserva o produto originalmente aprovado: bases com várias praças, entrada automática de posto e vínculo pela UI. (app/docs/PROMPTS.md:3417; app/docs/BACKLOG.md:2946)
+
+7. **Item (5).** A ordem coincide com o RELATO e os três PROXIMO fornecidos em x_4. A trava antiga da ACORDA está superada pelo corte fornecido em x_2. Nenhuma outra posição específica da ESCOPO-POR-BASE foi encontrada na ordem registrada da cópia. (app/docs/BACKLOG.md:8,2946; anexo x_4, RELATO:24410-24435)
+
+8. **Leitura em vaga livre.** Permitida, respeitada a precedência das obras com passo andável e a condição de ausência de bateria de host na VM. As moratórias de ferramenta e lei não impedem este contrato de produto em leitura. (app/docs/CORTES.md:961,1001; app/docs/PROMPTS.md:3502,3870; app/docs/LEIS.md:140)
+
+9. **QUEM E COMO.** Codex construtor, RED, mutante, verificador, inteira e opus final são compatíveis com o rito. O censo de leitores e escritores e a volta intermediária também continuam exigíveis. (CLAUDE.md:150-154,175-178,326-332; .claude/skills/cura-e-selos/SKILL.md:31-57)
+
+10. **Proibido.** Preservar os perfis amplos, reutilizar os juízes e manter motor, folha e batida fora do escopo respeita as zonas invioláveis. O problema do login móvel fica registrado, conforme solicitado. (CLAUDE.md:11-15,74-76,122-136; app/docs/BACKLOG.md:3061)
+
+11. **Pronto.** Além da medida antes/depois e do navegador real, a casa exige RED pela asserção correta, fronteiras adversariais, censo de consumidores, commit com LEI-AKITA e suite verde na árvore que pousa. Ações de gravação críticas exigem trilha. (CLAUDE.md:22-30,62-70,175-178; app/docs/PROMPTS.md:3225; .claude/skills/raias-e-pouso/SKILL.md:41-49)
+
+12. **Prova de permissão.** Conferir identidade, ausência de vínculo, posto retirado, endereço direto, gravação forjada, busca e contagens. O contador e a lista devem consumir o mesmo universo, e tela e ação devem consultar a mesma autoridade. (app/docs/LEIS-UI.md:12-29,39-49)
+
+### NAO VERIFICADO
+
+- Registro dos avais das 19:10 e 19:30 na cópia, recibo da conferência e marcação efetiva do PAREI como RESPONDIDA. [nao verificado]
+- A medida registrada de 26 contas e zero exposição excedente vale para `ver_escalas`; exposição nas demais portas, os 594 colaboradores e os demais números de produção não foram aferidos independentemente. (app/docs/BACKLOG.md:3067) [nao verificado]
+- Existência de vínculos duplicados, desligados ou inválidos em produção que possam alterar o universo dos juízes ao adotar o dono efetivo. (app/colaboradores/services/estrutura.py:146-161) [nao verificado]
+
+## 26/12 20:01 · sessao cb8f7c794fcf · EC141-JORNADA-42H-1012-1110 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED-CERTO, mutantes e suite | onde: app/core/services/carga_semanal.py:86
+
+- Recadastro considera apenas duplicatas ativas (`app/core/services/carga_semanal.py:86`). Nova vigência recebe trilha própria.
+- Cinco imports tardios subiram ao topo (`app/core/regua_cct.py:41`, `app/core/views_config.py:12`).
+- Selo de imports contra `252703fe`: 5 acusações antes, 0 depois (`bin/import_tardio_contra_o_ar.py:150`).
+- Mutante 1 — retirar `ativo=True`. RED esperado na comparação dos IDs e na contagem das linhas pela tela (`app/core/tests/test_carga_semanal.py:421`, `:455`).
+- Mutante 2 — restaurar individualmente cada import tardio. O selo acima acusa o símbolo novo.
+- Ciclo direto descartado por leitura (`app/core/models.py:1-5`). Inicialização Django, RED funcional, mutantes e suite [nao verificado].
+
+LEI-AKITA: origem=cadastrar, testemunha=regua_para e lista_cargas_semanais, RED=app/core/tests/test_carga_semanal.py:413,441, quem-mais-le=app/core/regua_cct.py:390 e app/core/views_config.py:475, juizes novos=0, padrao=idempotencia pela chave do fato (app/docs/GLOSSARIO.md:30).
+
+## 26/12 20:00 · sessao f93cbc2d1780 · CHAMADO-INTERNO-NA-GAVETA-DO-COLAB · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir RED, mutantes e suite | onde: app/colaboradores/tests/test_ui_painel_mostra_o_app.py:74
+
+- `test_RED_projecao_preserva_listas_e_contrato_nos_tres_casos`: dublê corrigido, chamadas ao universo e ao filtro conferidas, demais asserções preservadas. app/colaboradores/tests/test_ui_painel_mostra_o_app.py:94
+- `test_E3_alvos_movidos_continuam_morrendo_por_assertion`: mantido integralmente. O alvo `vermelho_autor_errado` permanece em app/chamados/services/pergunta_no_app.py:149. Morte dos três mutantes por asserção [nao verificado].
+
+Mutante: trocar `autor_tipo='dp_rh'` por `autor_tipo='colaborador'`. A asserção da linha 108 deve pegá-lo. app/chamados/tests/e3_mutantes.py:89
+
+Sintaxe conferida em memória. Somente o arquivo autorizado foi alterado. Suite pendente [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=app/chamados/services/janela_colab.py:49, testemunha=app/chamados/services/pergunta_no_app.py:146, RED=app/colaboradores/tests/test_ui_painel_mostra_o_app.py:74, quem-mais-le=app/api/views.py:324+app/api/views_core.py:310+app/core/views.py:254+app/colaboradores/views.py:1170, juizes novos=0, padrao=Single Source of Truth.
 
 ## 26/12 19:20 · sessao 29cdc5ac9c10 · GESTAO-DE-CAMPO-PAGINA-UNICA · construtor · origem=Code
 
@@ -983,284 +1128,4 @@ Correção necessária: ressalvar também os contratos estruturais vigentes e en
 - Caminho exato do teste de férias entre os 12 acusados. O checador exclui diretórios `tests/`, mas pode alcançar testes fora deles (`bin/import_tardio_contra_o_ar.py:160-167`).
 - Registro deste novo aval no CORTES, BACKLOG e RELATO [nao verificado].
 
-## 26/12 18:53 · sessao 3f4de16f50fa · CHAMADO-INTERNO-NA-GAVETA-DO-COLAB · construtor · origem=Code
-
-RESUMO: achado | bloqueia 1 | proximo: Code conferir o duble antigo e certificar RED, mutantes e suite | onde: app/chamados/tests/test_e4b_c6_memoria.py:159
-
-**Cura entregue**
-
-- Uma consulta a `chamados_do_colab` protege os dois canais. `app/chamados/services/fio.py:1096`
-- Gravação, transição de status, título, corpo, URL, tratamento de exceção e retorno preservados. `app/chamados/services/fio.py:1085-1110`
-- Teste pelo POST administrativo, cobrindo os seis módulos internos e os comuns antigo e arquivado, com e sem encerramento. `app/chamados/tests/test_chamado_interno_fatia2.py:328`
-- Os dois envios da resposta rápida são os únicos que transportam diretamente o texto do chamado. O aviso delegado de regularização usa dados da disputa. `app/chamados/services/fio.py:1059,1098,1106` e `app/chamados/services/acoes_disputa.py:131-155`
-
-**Contratos existentes**
-
-- E4B-C12, sítio E08, exige a chamada exata a `transicionar_com_pauta`. Preservada. `app/chamados/tests/e4b_c12_sitios.json:436`
-- **Bloqueio identificado:** o teste em memória do fechamento pelo fio usa um dublê sem suporte à consulta de visibilidade agora exigida. Execução [nao verificado]. O teste permanece intacto, conforme o brief. `app/chamados/tests/test_e4b_c6_memoria.py:159` e `app/chamados/tests/test_e4b_classe_e_memoria.py:167,301,351`
-
-**Defeitos a plantar**
-
-| Mutante | Asserção que deve pegar |
-|---|---|
-| Retirar a guarda dos dois canais ou somente do Web Push | `test_chamado_interno_fatia2.py:345` | [nao verificado]
-| Retirar a guarda somente do FCM | `test_chamado_interno_fatia2.py:346` |
-| Subordinar a gravação ou o status à visibilidade | `test_chamado_interno_fatia2.py:340-343` |
-| Impedir o envio aos comuns antigos, arquivados ou encerrados | `test_chamado_interno_fatia2.py:348-351` |
-
-Sintaxe e `git diff --check` conferidos nos dois arquivos. RED, mutantes, suite e caso de produção 4389 [nao verificado]. [nao verificado]
-
-LEI-AKITA: origem=app/chamados/services/fio.py:1096, testemunha=app/chamados/services/janela_colab.py:49, RED=app/chamados/tests/test_chamado_interno_fatia2.py:328, quem-mais-le=app/chamados/views.py:765,1056 e app/chamados/services/acoes_chamado.py:311, juizes novos=0, padrao=Single Source of Truth.
-
-## 26/12 18:05 · sessao 37698b08c96e · CHAMADO-INTERNO-NA-GAVETA-DO-COLAB · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 4 | commit 40d8376357048f091f49a96034ce730d0978d70b | proximo: repetir selo host, certificar recorte, defeitos plantados e suite inteira; leitura final opus | onde: app/chamados/views_arquivar.py:20
-
-**1. Conserto de forma.** Confirmado. Os hashes dos dois arquivos coincidem com os do x_9. Invertendo exclusivamente o deslocamento dos imports, reproduzi os dois hashes anteriores declarados no anexo. Mesmos nomes, mesmas funções, nenhuma outra linha nesses arquivos. `app/chamados/views_arquivar.py:20,203-208`, `app/relatorios/views.py:17,1083-1099`
-
-Nenhuma mudança no resultado das portas pela leitura estática. Execução nesta árvore [nao verificado].
-
-**2. Ciclo.** O caminho de carregamento termina em `janela_colab.py`, cujo único import de topo é `django.utils.timezone`. As dependências de modelos, fio e ponto permanecem dentro das funções. Nenhum ciclo introduzido pelas duas novas arestas. `app/config/urls.py:28-30`, `app/chamados/urls.py:2-4`, `app/relatorios/urls.py:3`, `app/chamados/services/janela_colab.py:15,40-71`
-
-**3. Import tardio.** O outro import acrescentado pela fatia, `_is_gestor`, aponta para função preexistente. O import de `ChamadoColaborador` aponta para modelo preexistente. O x_10 registra somente as duas ocorrências agora deslocadas. O checador examina imports dentro de funções. `app/relatorios/views.py:1084-1085`, `app/chamados/views.py:42`, `app/chamados/models.py:41`, `bin/import_tardio_contra_o_ar.py:64-81`
-
-Nenhuma terceira ocorrência identificada. Conferência independente contra o commit no ar [nao verificado]. [nao verificado]
-
-**4. Contratos da casa.** Nenhuma quebra identificada nos contratos examinados.
-
-- A16 conserva as fronteiras entre ponto e chamados. `app/core/tests/test_contract_direcao_a16.py:112-136`
-- Resolução dos imports examina tanto o topo quanto o interior das funções. `app/core/tests/test_contract_import_local_resolve.py:26-59`
-- Censo de buscas conserva uma ocorrência na gaveta e quatro em relatórios. `app/core/tests/test_contract_busca.py:39-43`, `app/chamados/views_arquivar.py:184`, `app/relatorios/views.py:785,853,901,960`
-- Censo de escrita do silêncio conserva o mesmo conjunto de operações. `app/chamados/tests/test_porta_arquivo_silencio.py:417-430`
-- Diagrama identifica consumidores pelo símbolo importado ou utilizado. `app/core/management/commands/gerar_diagrama.py:63-103`
-
-**5. Laudo x_8.** O julgamento permanece. O GET da mensagem conserva o redirecionamento inicial, o POST mantém a guarda e a gaveta e o anexo continuam usando o universo autorizado. `app/chamados/views.py:301-313`, `app/chamados/views_arquivar.py:207-219`, `app/relatorios/views.py:1093-1102`
-
-**Fila mantida, quatro itens**
-
-1. **Fatia 1:** comparação integral das respostas de interno e inexistente. `app/chamados/tests/test_chamado_interno_colab.py:139-168,229-265`
-2. **Fatia 2:** resolver a divergência de `chamados_badge`. `app/chamados/services/pergunta_no_app.py:145-161`
-3. **CHAMADOS-NAO-LIDO-FORA-DA-TELA:** destino da gaveta para comuns com ticket. `app/templates/chamados/partials/_meus_arquivados.html:29`, `app/chamados/views.py:389-391`
-4. **CHAMADO-INTERNO-NA-GAVETA-DO-COLAB:** investigar tickets compartilhados. `app/chamados/models.py:53,121`, `app/chamados/views.py:260-272`. Existência em produção [nao verificado].
-
-Certificação dos três verdes e repetição do selo host [nao verificado].
-
-## 26/12 18:03 · sessao e754f2f8ee51 · CENTRAL-DE-ACAO-GAVETA · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 12 | proximo: construir a ultima volta depois da fatia 2 do sigilo | onde: CLAUDE.md:214 [nao verificado]
-ITENS: i verde | ii verde | iii verde | iv verde | v verde | vi verde | ORDEM verde [nao verificado]
-
-## DIVERGENCIA
-
-Nenhuma regra viva não dispensada foi contrariada pelo aval. CLAUDE.md:31,214.
-
-## OBSERVACAO
-
-**1. (i) HE.** `recusar_he_em_lote` aceita cada item como `colab:data:minutos` e repassa os três valores à porta. Entretanto, os botões coletivos atuais da Gestão de HE usam `todos_sem_decisao=1`, que relê o retrato no POST. A afirmação do aval é correta quanto ao contrato da porta. app/ponto/views.py:567,581,623; app/templates/ponto/gestao_he.html:78,146.
-A cura cabe inteiramente na gaveta. Transportar os minutos apresentados por dia, conferir contra o retrato vigente e recusar individualmente as diferenças, preservando `recusar_em_lote` e seu escritor único. app/chamados/services/resolver_he.py:88,126 (x_6); app/ponto/portas/he.py:183,254,282.
-
-**2. (ii) Paginação.** Sim. As linhas `data-pessoa` permitem contar as pessoas restantes e os links `data-anterior` e `data-proxima` informam as páginas vizinhas da fotografia apresentada. app/templates/chamados/resolver.html:47,63,65.
-O item (9) conserva releitura individual, próximo caso, retirada da linha resolvida, pilulas pelo delta do servidor, próxima pessoa e oferta da página seguinte quando existir. Acrescentar a volta ao começo conforme a emenda. app/docs/CORTES.md:2049; x_1_aval.txt:6.
-A contagem das pessoas desta página respeita a unidade anunciada pela tela. app/docs/LEIS-UI.md:12-14.
-
-**3. (iii) Repetição.** A aceitação expressa da pessoa ainda com caso aberto resolve a exigência do B10. A pessoa efetivamente resolvida continua fora do universo vivo. x_1_aval.txt:7; app/chamados/services/resolver.py:37,55.
-
-**4. (iv) Componente.** Ambas as cascas incluem `_drawer_generico.html`. A dispensa do smoke manual antes do pouso nomeia expressamente a L-072. Permanecem os testes de navegador nas duas cascas e o selo de front. app/templates/base.html:416; app/templates/base_app.html:154; app/docs/LEIS.md:101; .claude/skills/front-ui/SKILL.md:15-16; x_1_aval.txt:8.
-
-**5. (iv) Censo dos chamadores produtivos na árvore disponível e nos anexos.**
-
-- Lista e casos da Resolver, abertura simples: app/templates/chamados/resolver.html:48; app/templates/chamados/partials/_resolver_pessoa.html:7,23 (árvore disponível).
-- Resolver da obra: `abrirPessoa` usa onload para atualizar lista, avisar e eventualmente abrir outra pessoa imediatamente. O clique do caso no espelho reabre diretamente. x_5_js_resolver_da_copia.html:117,133,436.
-- Ficha: `abrirPainelColab` consome a promessa para abrir a aba Espelho no retorno ao calendário. app/templates/core/_drawer_generico.html:114-120.
-- Raio-X da Central: ambos passam `__raiox_onload`, que instala cliques para fechar a gaveta e abrir o fio. app/templates/chamados/painel_gestao.html:654-667; app/templates/chamados/partials/_raiox_lente.html:5.
-- Editor da Folha: onload executa o script do editor contido no HTML recebido. app/templates/folha/_retrato_o_que_fazer.html:79-85.
-- Central e Arquivados, abertura simples: app/templates/chamados/painel_gestao.html:17,118,442; app/templates/chamados/meu_atendimento.html:45.
-- Holerite, abertura simples: app/templates/holerite/historico_lotes.html:7; app/templates/holerite/lista_dp.html:12; app/templates/holerite/_quadrinho_celula.html:17.
-- Supervisão, abertura e troca de dia sem callback: app/templates/core/partials/_supervisores_script.html:279; app/templates/core/partials/_painel_campo_abrir.html:1; app/templates/core/partials/_painel_campo_dia.html:6.
-- Férias, ausências, benefícios e troca, abertura simples: app/templates/ferias/lista.html:81; app/templates/ponto/ausencias.html:235; app/templates/colaboradores/beneficios_lista.html:86; app/templates/ponto/partials/_troca_de_plantao_botao.html:3.
-- Posto, abertura simples, inclusive troca direta para ficha da pessoa: app/templates/colaboradores/partials/_gaveta_posto_script.html:28; app/templates/colaboradores/partials/painel_posto.html:61.
-- Diagnósticos, abertura simples: app/templates/colaboradores/partials/_ps_linha.html:4; app/templates/colaboradores/partials/pendencias_disputa.html:10.
-- Folha, abertura simples: app/templates/folha/index.html:16,37; app/templates/folha/_retrato_barra.html:74; app/templates/folha/_retrato_lista.html:61; app/templates/folha/_retrato_raiox.html:70; app/templates/folha/_gestao_lista.html:10; app/folha/views_gestao.py:42.
-- Fechamento produtivo: backdrop, X, Escape e Raio-X antes do fio. Preservar o evento `drawer:fechou`, consumido pelo posto e pelo popover. app/templates/core/_drawer_generico.html:3,7,78,86; app/templates/chamados/painel_gestao.html:658; app/templates/colaboradores/partials/_gaveta_posto_script.html:266; app/static/js/popover-acao.js:174.
-
-Chamadores de teste: [nao verificado]
-- Abertura com espera: app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:252; app/ponto/tests/test_o10d_troca_no_navegador.py:76; app/colaboradores/tests/test_ui_vinculo_mostra_calendario.py:359; app/colaboradores/tests/test_volta_calendario_drawer.py:60.
-- Fechamentos e reaberturas: app/core/tests/test_smoke_supervisao_campo.py:156,172,295; app/core/tests/test_smoke_gaveta_do_posto.py:98,112,136,149,165,171; app/core/tests/test_smoke_resolver.py:58; app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:253,493; app/folha/tests/test_smoke_gestao_folha.py:82,85,110,114.
-
-**6. (iv) Cuidado na cura.** Nenhum chamador produtivo identificado precisa que uma abertura invalidada termine. A Resolver, entretanto, escreve aviso no corpo global pelo `.then`; precisa distinguir descarte de falha real. x_5_js_resolver_da_copia.html:117-134.
-Existem aberturas por fora do componente: os mapas escrevem título e corpo diretamente. A guarda deve reconhecer também a substituição do conteúdo de espera. app/static/js/geo-colab-map.js:35-42; app/templates/chamados/fio_colaborador.html:313-318; app/templates/chamados/painel_gestao.html:614-619.
-Outras escritas externas são Arquivados, posto e swaps HTMX. app/templates/chamados/partials/_busca_arquivados.html:70; app/templates/chamados/partials/_meus_arquivados.html:50; app/templates/colaboradores/partials/_gaveta_posto_script.html:143,180,231; app/templates/holerite/_lote_drawer.html:19; app/templates/ponto/partials/_troca_de_plantao.html:46.
-É necessário testar descarte tanto de sucesso quanto de erro atrasado e preservar o efeito do fechamento. app/templates/core/_drawer_generico.html:27-39,74-78.
-
-**7. (v) Resposta perdida.** Responder e Responder e encerrar passam por `processar_post_fio`; Cobrar passa por `cobrar_chamado`. app/docs/CORTES.md:2045,2047; app/chamados/services/fio.py:1080-1106; app/chamados/views_cobrar.py:24-64.
-Hoje timeout de 60 s, falha de conexão ou 5xx produzem resultado incerto; a releitura pode substituir o formulário por outro utilizável antes de o POST original terminar. x_5_js_resolver_da_copia.html:259,289,334.
-Cabe guardar a incerteza no navegador por pessoa, caso e ato, inclusive nas reaberturas, exigindo confirmação pelo diálogo da casa. app/templates/core/_dialogo.html:172; app/docs/LEIS-UI.md:90-91.
-A cobrança consulta a nota anterior, envia o push e depois grava a nota, sem trava que cubra o conjunto. O encaminhamento dessa porta para a obra posterior está expressamente autorizado. app/chamados/views_cobrar.py:43-64; x_1_aval.txt:9.
-
-**8. (vi) Registro confirmado.** A obrigação da batida sem localização já consta na CENTRAL-DE-ACAO-DEPOIS. app/docs/BACKLOG.md:3051; app/docs/CORTES.md:2192.
-
-**9. O QUE BLOQUEIA.** Compatível com os bloqueios de corrupção silenciosa, regressão, bug provado e entrega obrigatória. A dúvida material continua bloqueando. CLAUDE.md:166-175.
-
-**10. QUEM E COMO.** Codex construtor e verificador, RED, mutantes, inteira, bateria e opus final são compatíveis com o rito. A volta intermediária continua exigível. CLAUDE.md:150-154,175-178; app/docs/CORTES.md:2063; .claude/skills/cura-e-selos/SKILL.md:50-54.
-
-**11. ORDEM.** A regra permite juntar sequencialmente a gaveta sobre a main que recebeu o sigilo. Evitar construção simultânea no mesmo arquivo e certificar a árvore resultante. .claude/skills/raias-e-pouso/SKILL.md:34-45.
-Registro e Haiku deixam de esperar a gaveta por corte literal. Respeitar a janela do registro, seus pousos próprios e a exclusividade da bateria. CLAUDE.md:212-215; app/docs/LEIS.md:133,135; app/docs/CORTES.md:1462,1469; x_1_aval.txt:13.
-
-**12. Proibido e Pronto.** Compatíveis com origem, escritor único, escopo literal e preservação das permissões. Permanecem os casos de origem anteriores, os testes das portas e as recusas por permissão. CLAUDE.md:11-31,46-49; app/docs/CORTES.md:2054-2055.
-
-## NAO VERIFICADO
-
-- A árvore disponível contém a Resolver anterior. A identidade integral de f90b9637c, o censo de seus arquivos fora dos três anexos e o HTML exato da sua paginação anterior são [nao verificado].
-- O registro local dos três avais da tarde de 26/12, além do conteúdo fornecido em x_2, é [nao verificado].
-- Estado da fila, conclusão dos pousos precedentes, abertura da janela, conflitos efetivos da junção, execução dos testes e validação em produção são [nao verificado]. [nao verificado]
-
-## 26/12 18:02 · sessao 27bb8dc05daf · CHAMADO-INTERNO-NA-GAVETA-DO-COLAB · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir diff e repetir selo | onde: app/chamados/views_arquivar.py:20
-
-- Import de `meus_arquivados` movido para o topo. app/chamados/views_arquivar.py:20.
-- Import de `baixar_espelho_followup` movido para o topo. app/relatorios/views.py:17.
-- Ciclo de import descartado por leitura estática. Os carregadores estão em app/chamados/urls.py:4 e app/relatorios/urls.py:3. A dependência importa somente `django.utils.timezone` no topo, em app/chamados/services/janela_colab.py:15.
-- Diff conferido byte a byte, exclusivamente duas linhas removidas e duas inseridas. Sintaxe válida nos dois arquivos. app/chamados/views_arquivar.py:20, app/relatorios/views.py:17.
-- RED fornecido em x_2. Mutantes: devolver cada import à respectiva função. Selo e suíte aguardam certificação pelo Code [nao verificado]. bin/tests/test_import_tardio_contra_o_ar.sh:2.
-
-LEI-AKITA: origem=app/chamados/services/janela_colab.py:49, testemunha=app/docs/LEIS.md:60, RED=bin/tests/test_import_tardio_contra_o_ar.sh, quem-mais-le=app/chamados/views.py:26, juizes novos=0, padrao=Single Source of Truth
-
-## 26/12 17:35 · sessao 82109cbab222 · GESTAO-DE-CAMPO-PAGINA-UNICA · construtor · origem=Code
-
-RESUMO: verde | bloqueia 0 | proximo: Code certificar RED-CERTO, mutantes e volta intermediaria | onde: app/colaboradores/services/estrutura.py:188
-
-## Lote 1 de 5 — A porta
-
-- Atribuição e Desfazer conferem a conta dos destinatários dentro da transação, sob trava. `app/colaboradores/services/estrutura.py:188`
-- Uma função fornece os cinco motivos de inelegibilidade, reutilizando `contas_de_gestao`. `app/colaboradores/services/estrutura.py:340`
-- O proprietário legado conserva seu posto e pode receber novos postos depois de ligar uma conta válida. `app/colaboradores/tests/test_porta_posto_supervisor.py:80`
-- Tirar posto continua permitido sem conta. Desfazer conserva a regra anterior de restauração do afastado que permanece na empresa, exigindo conta válida. `app/colaboradores/services/estrutura.py:248`
-- Desligamento com postos recusa e orienta a trocar a conta ou Excluir. A substituição ocorre atomicamente pela própria porta. `app/colaboradores/services/estrutura.py:431`
-- Postos e ligações são travados em ordem crescente de PK. Uma ligação substituída durante a espera é relida e protegida antes da atribuição. `app/colaboradores/services/estrutura.py:207`, `:369`
-- Excluir protege as ligações do excluído e do destinatário antes da movimentação. `app/core/views_supervisao_campo.py:181`
-- A leitura dos supervisores fornece `motivo` em lote. A lista da gaveta fornece os destinos elegíveis e os motivos dos indisponíveis. `app/core/views_supervisao_campo.py:38`, `:93`
-
-## RED-CERTO — defeitos a plantar
-
-Resultados esperados dos testes abaixo. Execução do RED, dos mutantes e da suíte **[nao verificado]**. [nao verificado]
-
-| Mutante | Teste que deve reprová-lo | [nao verificado]
-|---|---|
-| Permitir nova atribuição sem conta | `app/colaboradores/tests/test_porta_posto_supervisor.py:80` |
-| Permitir conta desativada | `app/colaboradores/tests/test_porta_posto_supervisor.py:94` |
-| Permitir conta sem perfil de gestão | `app/colaboradores/tests/test_porta_posto_supervisor.py:94` |
-| Permitir conta usada como login de colaborador | `app/colaboradores/tests/test_porta_posto_supervisor.py:94` |
-| Ignorar a situação do colaborador na atribuição | `app/core/tests/test_supervisao_campo.py:169` |
-| Excluir o dono legado da leitura de postos | `app/colaboradores/tests/test_porta_posto_supervisor.py:80` |
-| Exigir conta para retirar posto | `app/colaboradores/tests/test_porta_posto_supervisor.py:120` |
-| Dispensar a elegibilidade no Desfazer | `app/colaboradores/tests/test_porta_posto_supervisor.py:94`, `:120` |
-| Permitir desligamento definitivo com posto | `app/colaboradores/tests/test_ligacao_conta.py:115` |
-| Dispensar a ligação da substituta ou retirar a atomicidade da troca | `app/colaboradores/tests/test_ligacao_conta.py:115`, `:614` |
-| Retirar `no_key` ou inverter a ordem das travas | `app/colaboradores/tests/test_porta_posto_supervisor.py:150` |
-| Retirar a trava compartilhada na atribuição ou no desligamento | `app/colaboradores/tests/test_ligacao_conta.py:335`, `:343` |
-| Consultar os postos remanescentes antes de travar a ligação | `app/colaboradores/tests/test_ligacao_conta.py:115` |
-| Aceitar ligação encerrada durante a espera | `app/colaboradores/tests/test_ligacao_conta.py:343` |
-| Dispensar a trava da nova ligação após uma troca | `app/colaboradores/tests/test_ligacao_conta.py:351` |
-| Retirar a proteção contra aquisição fora da ordem de PK | `app/colaboradores/tests/test_ligacao_conta.py:470` |
-| Impedir troca válida de quem recebeu posto | `app/colaboradores/tests/test_ligacao_conta.py:369` |
-| Perder a conta antiga quando a troca falha | `app/colaboradores/tests/test_ligacao_conta.py:376`, `:384` |
-| Dispensar a elegibilidade do destino de Excluir | `app/core/tests/test_supervisao_campo.py:357` |
-| Retirar a trava do excluído antes de transferir | `app/colaboradores/tests/test_ligacao_conta.py:444`, `:457` |
-| Retirar a trava no Excluir sem postos apresentados | `app/colaboradores/tests/test_ligacao_conta.py:394` |
-| Dispensar a conferência de postos remanescentes | `app/colaboradores/tests/test_ligacao_conta.py:402` |
-| Aceitar a conta anterior depois de uma troca ou exclusão concorrente | `app/colaboradores/tests/test_ligacao_conta.py:487`, `:506` |
-| Dispensar a trava da ligação no Desfazer | `app/colaboradores/tests/test_ligacao_conta.py:522`, `:529` |
-| Divergir o motivo da lista, da linha e do escritor | `app/core/tests/test_supervisao_campo.py:169` |
-
-A sincronização dos testes concorrentes usa duas conexões, eventos e `pg_blocking_pids`. As verificações incluem donos, ligações vivas, quantidade de registros históricos e trilha. `app/colaboradores/tests/test_ligacao_conta.py:237`, `:328`
-
-## Testes existentes adaptados [nao verificado]
-
-**`app/colaboradores/tests/test_porta_posto_supervisor.py`**
-
-Preparo compartilhado com contas válidas nas linhas 28 e 43.
-
-- 129 — `test_por_devolve_ato_e_repetir_nao_grava_nem_audita`
-- 141 — `test_varios_postos_num_ato_so_com_id_comum`
-- 150 — `test_atribuir_trava_postos_antes_das_ligacoes_em_ordem_e_entao_le_situacao`
-- 178 — `test_um_posto_que_mudou_de_dono_recusa_todos`
-- 193 — `test_num_ato_so_os_postos_vem_de_varios_donos_e_pracas_e_cada_um_volta_ao_seu`
-- 212 — `test_lote_com_posto_inexistente_recusa_todos`
-- 219 — `test_posto_e_colaborador_inativos_recusam_sem_gravar`
-- 230 — `test_tirar_desativa_a_mesma_linha_e_repetir_recusa_sem_gravar`
-- 242 — `test_transferir_expulsa_o_dono_anterior_e_reativa_a_linha_na_volta`
-- 252 — `test_desfazer_por_restaura_posto_solto`
-- 260 — `test_desfazer_lote_restaura_todos`
-- 267 — `test_desfazer_tirar_reativa_a_linha`
-- 274 — `test_desfazer_transferencia_restaura_supervisor_anterior`
-- 280 — `test_desfazer_restaura_o_dono_que_a_tela_mostrava_se_ainda_na_empresa`
-- 305 — `test_desfazer_recusa_lote_inteiro_ate_se_dono_voltou`
-- 315 — `test_falha_na_segunda_linha_da_trilha_desfaz_escritas_e_primeira_linha`
-- 330 — `test_perfis_grupos_e_permissoes_sao_os_mesmos_apos_cada_gesto`
-- 361 — `test_consultas_do_ato_independem_do_numero_de_postos_fora_a_trilha`
-- 387 — `test_ranking_supervisor_agrega_os_furos_apenas_para_o_dono_visivel`
-- 399 — `test_ranking_poe_posto_inativo_em_sem_supervisor`
-- 422 — `test_atribuicao_espera_posto_sem_travar_colaborador_do_feriado`
-- 461 — `test_dois_toques_esperam_o_posto_e_o_segundo_recusa_porque_a_tela_dele_venceu`
-- 575 — `test_por_volta_inteiro`
-- 579 — `test_lote_volta_inteiro_mesmo_com_os_vinculos_ja_gravados`
-- 583 — `test_transferir_deixa_o_posto_com_quem_estava`
-- 588 — `test_posto_que_o_ato_nao_muda_tambem_e_relido`
-- 592 — `test_desfazer_transferencia_volta_inteiro`
-- 599 — `test_desfazer_retirada_volta_inteiro`
-- 606 — `test_desfazer_para_posto_sem_supervisor_vale`
-- 613 — `test_tirar_e_perder_o_posto_valem`
-- 624 — `test_desligamento_depois_da_releitura_e_posterior_ao_ato`
-- 631 — `test_tela_avisa_e_o_quadro_fica_como_antes`
-
-**`app/core/tests/test_supervisao_campo.py`**
-
-Preparo compartilhado nas linhas 64–77.
-
-- 111 — `test_todo_posto_ativo_esta_num_dos_tres_lados_tambem_o_vazio`
-- 130 — `test_quem_foi_desligado_solta_o_posto_e_quem_se_afastou_fica_com_o_aviso`
-- 144 — `test_colaboradores_so_ativo_que_nao_e_supervisor_trinta_por_vez`
-- 159 — `test_a_busca_acha_sem_acento_fora_de_ordem_e_por_cpf_e_nunca_um_supervisor`
-- 214 — `test_o_posto_do_link_enche_a_busca_sem_filtrar_nada`
-- 249 — `test_as_consultas_da_tela_nao_crescem_por_posto_nem_por_supervisor`
-- 269 — `test_por_tirar_e_desfazer_de_varias_pracas_e_donos_num_ato`
-- 285 — `test_o_aviso_conta_so_o_posto_que_mudou_de_mao`
-- 292 — `test_um_posto_que_mudou_de_dono_com_a_tela_aberta_recusa_tudo`
-- 301 — `test_pedido_ausente_ou_torto_recusa_sem_gravar`
-- 329 — `test_quem_nao_esta_ativo_nao_recebe_mas_perde_e_se_exclui`
-- 340 — `test_excluir_passa_os_postos_a_outro_e_o_desfazer_recusa_sem_conta`
-- 369 — `test_excluir_quem_so_tem_posto_ou_so_tem_conta`
-- 379 — `test_excluir_com_a_tela_vencida_nao_muda_posto_nem_conta`
-- 395 — `test_erro_no_meio_do_excluir_nao_muda_posto_nem_conta`
-- 404 — `test_ao_gravar_so_a_trilha_cresce_uma_linha_por_posto`
-- 417 — `test_sem_gerir_usuarios_nem_a_tela_nem_a_gravacao`
-- 434 — `test_so_post_com_csrf`
-
-**`app/core/tests/test_smoke_supervisao_campo.py`**
-
-- 386 — `test_o_caso_de_origem_arrastando`
-- 397 — `test_o_mesmo_caminho_so_com_os_botoes`
-- 404 — `test_passar_tirar_trocar_a_conta_e_excluir`
-- 424 — `test_a_gaveta_do_posto_muda_a_equipe_e_o_supervisor_sem_perder_a_escolha`
-- 450 — `test_o_botao_e_a_praca_so_alcancam_o_que_a_busca_mostra`
-- 464 — `test_quando_a_releitura_ou_a_gravacao_falha_a_tela_diz_qual`
-- 488 — `test_quem_nao_esta_ativo_fica_com_o_aviso_e_nao_recebe`
-- 510 — `test_buscar_pessoa_devolver_e_abrir_o_dia_a_dia`
-- 520 — `test_a_gaveta_nao_tira_sem_querer_o_posto_de_quem_nao_esta_ativo`
-
-**Demais adaptações**
-
-- `app/core/tests/test_painel_campo.py:330` — `test_a_ultima_atividade_so_conta_o_periodo_ligado`, preparo como posto legado.
-- `app/colaboradores/tests/test_gaveta_do_posto.py:112` — `test_a_lista_de_supervisores_so_vem_no_clique_e_so_com_quem_esta_ativo`, conta válida e contrato da resposta.
-- `app/colaboradores/tests/test_ligacao_conta.py:290` — `test_dois_cliques_na_mesma_conta`, `test_dois_cliques_na_mesma_pessoa`, `test_o_mesmo_clique_duas_vezes` e `test_dois_cliques_em_desligar_guardam_o_primeiro_fim`, pelo auxiliar concorrente compartilhado.
-
-## Entrega ao Code
-
-Análise sintática por AST concluída nos oito arquivos Python editados. RED, mutantes, ausência de impasse em execução, suíte e quantidade atual de contas livres por perfil **[nao verificado]**. [nao verificado]
-
-O verde deste resumo indica a conclusão da construção. A certificação fica com o Code e o opus verificador. [nao verificado]
-
-LEI-AKITA: origem=app/colaboradores/services/estrutura.py:188, testemunha=app/colaboradores/services/estrutura.py:325, RED=app/colaboradores/tests/test_porta_posto_supervisor.py:80 e app/colaboradores/tests/test_ligacao_conta.py:335, quem-mais-le=app/core/views_supervisao_campo.py:38 e :93, juizes novos=0, padrao=Single Source of Truth.
-
-_7216 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7221 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
