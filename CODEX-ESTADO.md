@@ -1,7 +1,23 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 05:32** · publicado em **26/12/2026 05:33** (UTC-3)
+> Ultima resposta processada: **26/12/2026 05:36** · publicado em **26/12/2026 05:39** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 05:36 · sessao e7f352a5fd50 · CENTRAL-DE-ACAO-GAVETA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED-CERTO e suite | onde: app/core/runner_quarentena.py:75
+
+- **K-1/K-2:** configuração antecipada para o runner. `smoke_processo.py` restaurado byte a byte à versão anterior.
+- **K-3:** acrescentado teste de importação tardia, preservando o existente. `app/core/tests/test_smoke_processo_prazo.py:13`
+- **RED e mutante:** executar isoladamente `SmokeProcessoCargaTardiaTest`. Apagar a configuração do runner deve deixar o comando ultrapassar o prazo. Resultado [nao verificado].
+- **K-4/K-5:** selos conferidos, sem alteração. Nenhum fixa o número de linhas dos arquivos envolvidos.
+
+  - `app/core/tests/test_selo_smoke_processo.py:1678`
+  - `app/core/tests/test_quarentena.py:158`
+  - `app/core/tests/test_esteira_status_verdade.py:28`
+  - `app/chamados/tests/test_e4c_f5_validacao_plantio.py:55`
+
+Suite e mutante não executados nesta máquina, conforme o brief. [nao verificado]
 
 ## 26/12 05:32 · sessao 65df614a751b · CENTRAL-DE-ACAO-GAVETA · construtor · origem=Code
 
@@ -1743,44 +1759,4 @@ O anexo x_4 também apresenta período de 12/11 com saída às 18:22:04.148. Se 
 
 [truncado em 20000 de 27440 caracteres]
 
-## 26/12 04:04 · sessao c3962e4b5c77 · - · - · origem=Ronald (tmux)
-
-**Item 1 abre como caso da bateria nominal, com uma volta e um arquivo de teste novo.** O saldo está explicitamente registrado em `app/docs/BACKLOG.md:1781`. A produção fornecida confirma o resultado financeiro de 500,8402 minutos, enquanto a certificação da nova montagem permanece [nao verificado].
-
-### Contrato
-
-**CASO-DE-ORIGEM:** col1023, 06/11/2026, competência 11 → turno fechado, 500,8402 minutos trabalhados, pausa descontada zero, pontualidade zero, partição com um período relido e nenhum aberto, dia publicado pelo calculador. `app/docs/LEIS.md:113,118-119,138`, `app/docs/PROMPTS.md:3996`, `CLAUDE.md:39-53`. Estado produtivo conforme dado fornecido x_3 e x_4, comprovação independente [nao verificado].
-
-Reutilizar as fixtures de `app/ponto/tests/test_v3_pausa_l084.py:25-80,87-119`, incluindo as quatro batidas anteriores e do alvo. Acrescentar a entrada posterior de 12/11 às 10:00:05.982 e fornecer o último fato ao motor por `ultimas_batidas_apuraveis`, como faz o fechamento. `app/ponto/turnos.py:3032-3038`, `app/ponto/services/fechamento.py:345-348,869-872,1007-1010`.
-
-A S reconhecida como ida ao intervalo fecha retroativamente com o fato posterior. O teto implementado é 500+240=740 minutos. `app/ponto/turnos.py:73-89,1141-1173`. Limitar `calcular_mes` ao dia 06/11, preservando os fatos externos à janela. O motor já exclui as jornadas externas após o pareamento. `app/ponto/motor_calculo_v2.py:2734-2740,2794-2798,2842-2851`.
-
-Asserir um único período do alvo, nenhuma FT, ambas as pontas reais e efetivas, turno fechado, pausa pré-assinalada ausente, desconto zero. O contador da releitura deve apresentar `(1,0,0,0,0,0)` na ordem relidos, abertos, sem_carimbo, sem_dia, efetivo_invertido, par_duplicado. `app/ponto/calculador/periodo.py:227-245,661-667,751-766,822`.
-
-Chamar `insumos_do_calculador`, `rubricas_por_dia` e `reler` com cópia e remapeamento das identidades, conforme testes existentes. `app/ponto/tests/test_teto_pausa_batida.py:156-163,188-192`, `app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:178-203`. A publicação usa as mesmas portas do fechamento. `app/ponto/services/fechamento.py:1524-1555`.
-
-Mutantes propostos: ignorar fato posterior no pareador, classificar fechado como aberto na releitura e descartar o carimbo fechado na alimentação. `app/ponto/turnos.py:1141-1159`, `app/ponto/calculador/periodo.py:661-663`, `app/ponto/calculador/alimentacao.py:99-108,558-571`. Mortes [nao verificado]. Para o primeiro mutante, manter a batida de 12/11 fora do recorte de entrada e disponibilizá-la pelo provedor global.
-
-CxR deve identificar o dia e as pontas reais pela L-084 e `PROMPTS.md:1482`. A implementação do calculador pode retirar o marco de saída pela proximidade da pausa. `app/ponto/calculador/regras.py:274-289,985-998`. A eventual divergência exige medição própria antes de criar pino. Resultado atual [nao verificado].
-
-### Perguntas de lei
-
-- L-084 e corte de 18/12 respondem desconto da pausa e trabalhado. `app/docs/LEIS.md:118`, `app/docs/PROMPTS.md:3996`.
-- L-085 fixa dia da jornada. `app/docs/LEIS.md:119`.
-- L-093 responde o teto de pontualidade. `app/docs/LEIS.md:113`.
-- L-097 e a L-084 retiram o par da janela. `app/docs/LEIS.md:117-118`, `app/ponto/motor_calculo_v2.py:1809-1829`.
-- L-031 disciplina intra, com texto parcialmente superado. A divergência da intra observada e a HE ficam fora do contrato de trabalhado e desconto. `app/docs/LEIS.md:79`, `app/docs/PROMPTS.md:3996`. Resposta integral dessas rubricas [nao verificado].
-- R3 aplica-se ao dia genuinamente aberto. `app/docs/PROMPTS.md:1356-1358`.
-- L-099 atribui o deslocamento da escala a CADASTRO. `app/docs/LEIS.md:124`.
-- O corte de refatoração da pausa encaminha o col1023 à bateria, usando os juízes existentes. `app/docs/CORTES.md:906,387,1024`.
-- L-110 exige a resposta da regra antes do código. `app/docs/LEIS.md:138`.
-
-**ARQUIVOS:** um novo `app/ponto/tests/test_v3_col1023_particao_calculador.py`, conforme a restrição expressa em `app/docs/BACKLOG.md:1781`.
-
-**LEITORES:** teste, releitura da bateria e portas existentes do calculador. **ESCRITORES:** fixtures e cartório exclusivamente no banco de teste, releitura na cópia em memória e eventual lavratura pela porta existente no teste. `app/ponto/tests/test_v3_pausa_l084.py:25-68,98-121`, `app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:181-188`, `app/ponto/services/fechamento.py:1536-1555`.
-
-**Teto:** uma volta, um novo arquivo de teste, zero juiz novo. Se não demonstrar o estado do caso nominal e a morte dos mutantes, reduzir ou encerrar. `CLAUDE.md:231-235`. [nao verificado]
-
-Não executei a montagem e não escrevi arquivos. Na leitura inicial, uma janela de 149 linhas extrapolou a dieta solicitada. [nao verificado]
-
-_7048 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7049 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
