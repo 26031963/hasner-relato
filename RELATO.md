@@ -2818,6 +2818,13 @@ PUXA FURO-APURADO-FALSE-EM-VEZ-DE-NONE -> DIA-DA-BATIDA-JUIZ-UNICO causa E: divi
 - 23:04 colhido PERGUNTA-CHEGOU-E-VIU p2/r2/r.rc (23:04 rc=0): controle 295 verdes, RED com 4 falhas e 5 erros no codigo da 1a leitura, ruff 0, na arvore do 8152bdfdc; seguem os 47 mutantes
 - 23:04 DESPACHO PERGUNTA-CHEGOU-E-VIU: leitura da volta 1 -> opus verificador (dispensa ate 26/12 18:58), pergunta em p2/verif_v2/q.md; adiantada em relacao a empilhar, porque as quatro obras nao tem arquivo em comum e o patch nao muda
 - 23:06 colhido CENTRAL-DE-ACAO p3/t2/r.rc (23:05 rc=0): 8 mutantes, 0 vivos, controle com 39 testes verdes no 13b8e2db0; o pouso espera so p2/mr4 e a bateria de selos
+- 23:10 colhido CENTRAL-DE-ACAO p3/host_v1/r.rc (23:10 rc=0): 145 selos de host verdes no 13b8e2db0; o pouso espera so o p2/mr4. A bateria da FOLHA-GESTAO (p2/host_v3) toma a vaga da VM
+- 23:11 os mutantes da PERGUNTA-CHEGOU-E-VIU (p2/mr2) e da GESTAO-DE-CAMPO-SUPERVISORES (p1/mr5) passam para tras do p2/mr4 da CENTRAL-DE-ACAO, que tem 54 de 77: com o ensaio de hoje valendo ate meia-noite, o pouso autorizado sai ainda hoje se ele fechar antes. O que ja morreu e aproveitado
+- 23:11 colhido FOLHA-GESTAO p2/r5/r.rc (23:11 rc=0): controle verde, RED falha no codigo da base, ruff 0, no 488c3275f
+- 23:11 DESPACHO FOLHA-GESTAO: leitura final da arvore 91a7310ae -> outro opus verificador, pergunta em final/q_v1.md, laudo em final/laudo_v1.md; mutantes, suite inteira e bateria correm ao lado, e o p2/pouso_v1 nao abre o merge sem os tres
+- 23:12 colhido PERGUNTA-CHEGOU-E-VIU p2/verif_v2/r.md (23:15): leitura da volta unica no 8152bdfdc, bloqueia 0, fila 5. A1 o desfazer tem de estar no lancador; A2 o mutante n04 deve ficar vivo por ser equivalente (pk__in vazio nem vai ao banco); A3 v01, v02 e v08 sao a unica prova de tres curas; A4 esta linha do F8 faltava; A5 vai para a PERGUNTA-CHEGOU-E-VIU-DEPOIS
+- 23:12 PERGUNTA-CHEGOU-E-VIU, F8: a linha nova no fio do admin leva o modal a 1238 consultas, o teto do test_selo_teto_modal.py (TETO = 1238, sem folga; sem a leitura eram 1235). A proxima obra que puser uma consulta no fio quebra esse teste
+- 23:12 PERGUNTA-CHEGOU-E-VIU, desfazer (F5 e A1): falha antes do migrate = revert simples; depois do migrate = migrar chamados para 0061 ANTES do revert, ou reverter mantendo a linha de bin/sombra_regras_pessoais.py. O revert automatico dos lancadores sem migration nao serve para ela
 
 - 23:56 colhido DIA-DA-BATIDA-JUIZ-UNICO verif_D3c/r.rc (23:54 rc=0): bloqueia 3, fila 4. (1) a mesma jornada admitida em dois vinculos na borda; (2) o mapa do dia e as marcas lidos em momentos diferentes; (3) o teste da heranca guarda resposta contraria a L-132. O (1) e deduzido do codigo: provo com teste nas pistas antes de aplicar o teto de 1 volta
 - 23:20 colhido DIA-DA-BATIDA-JUIZ-UNICO recorte_D3/r.rc (23:19 rc=0): controle 59 verdes, RED com 6 falhas na base, 4 de 4 mutantes mortos, hash 7af479ddf
@@ -19446,6 +19453,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**25/12 23:11:36 disjuntor (NEGOU B3-SEM-OBRA)** -- agente principal -- Agent verificador -- alvo sha1:eed4aea177 (42 car., na trilha privada)
 
 **25/12 23:02:29 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:78055f5c3a (675 car., na trilha privada)
 
