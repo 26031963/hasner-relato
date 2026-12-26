@@ -1,7 +1,183 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 20:41** · publicado em **26/12/2026 20:41** (UTC-3)
+> Ultima resposta processada: **26/12/2026 20:46** · publicado em **26/12/2026 20:46** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 20:46 · sessao 7bda4ed70605 · EC141-JORNADA-42H-1012-1110 · construtor · origem=Code
+
+RESUMO: achado | bloqueia 0 | proximo: Code rodar o selo e avaliar fonte | onde: app/core/models.py:201
+
+- **Cura:** adicionada somente a entrada `('core', 'CargaSemanal'): ('motivo',)` em `bin/sombra_regras_pessoais.py:100`.
+- **RED local:** falhou pela ausência de `motivo` em `TEXTO`. Verde após a inclusão. Mutante morto ao remover essa entrada em memória (`bin/sombra_regras_pessoais.py:100`).
+- **Achado:** `fonte` também é texto livre sem inventário e seu nome escapa de `PADRAO_PESSOAL`. Mantida a alteração de uma linha conforme o brief (`app/core/models.py:201`, `app/core/views_config.py:466`, `bin/sombra_regras_pessoais.py:164`).
+- Os três leitores percorrem o inventário dinamicamente (`bin/sombra_mascara_pessoal.py:44`, `bin/sombra_selo_pessoal.py:26`, `bin/inventario_pessoal_dos_modelos.py:53`).
+
+Selo integral e certificação pelo Code: [nao verificado].
+
+LEI-AKITA: origem=bin/sombra_regras_pessoais.py:100, testemunha=bin/inventario_pessoal_dos_modelos.py:53, RED=bin/tests/test_inventario_pessoal_no_commit.sh:43, quem-mais-le=máscara e selo pessoal, juizes novos=0, padrao=n/a (instrumento).
+
+## 26/12 20:46 · sessao b04e17e2291e · EXAME-NOTURNO-SEM-VEREDITO · leitura · origem=Code
+
+RESUMO: bloqueia 2 | decisao: ENCERRAR | proximo: aviso simples no RELATO e BACKLOG, sem pouso | onde: eval/noturno.py:14
+
+## 1. MESMA CLASSE? SIM
+
+- **Volta 1, B1:** “Nos três casos, o relatório fica por publicar.” (`x_1_laudo_volta_1.md:9`)
+- **Volta 2, bloqueio A:** “derruba o processo antes da proteção acrescentada.” (`x_2_laudo_volta_2.md:7`)
+- **Volta 2, bloqueio B:** “antes da primeira publicação.” (`x_2_laudo_volta_2.md:25`)
+
+A classe comum é a madrugada terminar sem relatório por falha anterior à publicação. Dispara o laço por classe, conforme `CLAUDE.md:222-228`.
+
+## 2. QUANTO AFETA
+
+| Medida | Impacto direto da fatia |
+|---|---|
+| Colabs no cálculo da folha | 0 |
+| Minutos por competência | 0 |
+| Dinheiro da folha | R$ 0 |
+
+O escopo examinado é o instrumento de avaliação das respostas do chat (`eval/harness.py:16-63`, `eval/noturno.py:51-159`). Medição efetiva desses números na frota [nao verificado].
+
+Existe escrita preexistente no diário do chat. Sua repercussão efetiva em produção permanece [nao verificado]. (`mensageria/nucleo/copiloto.py:637-640`, `mensageria/nucleo/diario.py:128-147`)
+
+**Impacto nas noites**
+
+| Caso | Main no ar, segundo x_3 | Volta 2 |
+|---|---|---|
+| A — Falha persistente de importação do oráculo | Harness falha no subprocesso. Sem julgamento e sem relatório. | O próprio noturno cai antes de `main()`. Sem julgamento e sem relatório. |
+| B — Corte no meio de UTF-8 pelo timeout | Timeout do harness encerra o noturno antes do juiz. Sem relatório. | A leitura direta levanta exceção antes do juiz e do relatório. |
+| Corte com linhas válidas | Sem relatório. | Julga o material disponível, publica relatório e identifica faltantes. |
+
+Referências: `x_3_noturno_na_main_de_hoje.txt:24-51`, `eval/noturno.py:14-15,28-37,63-75,92-96,128`.
+
+O registro fornecido informa 72 perguntas, corte após 23 a 26 e ausência de julgamento. A cópia contém 68 entradas no Golden. (`x_5_teto_e_registro.txt:1419`, `eval/golden.py:5-347`)
+
+**Alguma noite fica pior?** Nos dois cenários comparados, o resultado final continua sendo ausência de relatório. A introduz, contudo, uma falha anterior até à tentativa de gerar perguntas. Ocorrência de uma noite efetivamente pior [nao verificado]. (`x_3_noturno_na_main_de_hoje.txt:31-41`, `eval/noturno.py:14,51-63`)
+
+## 3. A E B BLOQUEIAM?
+
+**A — SIM, por dúvida.**
+
+Confirmado: o noturno no ar importa somente biblioteca padrão no topo. A obra acrescentou a dependência direta do harness, que importa Golden e oráculo. (`x_3_noturno_na_main_de_hoje.txt:6-11`, `eval/noturno.py:14`, `eval/harness.py:13-14`)
+
+O oráculo importa biblioteca padrão. O teste existente simula `ImportError` no subprocesso, sem exercitar a importação do próprio noturno. (`eval/oraculo.py:5-6`, `eval/test_noturno.py:151-168`)
+
+Produtor real de `ImportError` em produção [nao verificado]. A ausência desse produtor também carece de demonstração. Aplica-se a cláusula **“Dúvida bloqueia”**. (`CLAUDE.md:166-171`)
+
+**B — SIM.**
+
+O produtor do corte existe. O cron executa o noturno, que impõe 1.200 segundos ao harness. O harness permite abrir perguntas até 1.080 segundos e grava JSONL com `ensure_ascii=False`. (`app/config/crons.py:639-640`, `eval/noturno.py:63`, `eval/harness.py:67,90-109`)
+
+Um `write` seguido de `flush` não estabelece atomicidade da linha inteira perante a interrupção do processo. O leitor em texto pode falhar durante a decodificação, antes de examinar a terminação da linha. (`eval/harness.py:108-109`, `eval/juiz.py:250-253`)
+
+A interrupção exatamente dentro de um caractere multibyte em produção [nao verificado]. O teste cobre apenas corte ASCII. (`eval/test_noturno.py:170-177`)
+
+Bloqueia pelo caminho novo de falha da fatia e pela dúvida residual quanto à sua reprodução real. (`CLAUDE.md:167-171`)
+
+## 4. DECISÃO
+
+**DECIDIDO PELA LEI — ENTRADA-DE-OBRA (3) e (5): ENCERRAR por aviso simples | contestável.** (`CLAUDE.md:270-283`)
+
+O teto de duas voltas está consumido. A lei permite o encerramento pela saída existente, considerando a ausência de impacto direto na folha e os bloqueios restantes. (`x_5_teto_e_registro.txt:2`, `CLAUDE.md:251-253,277-283`)
+
+**Aviso:** exame noturno sem veredito, cura bloqueada e teto consumido. Registrar no RELATO e BACKLOG. (`CLAUDE.md:282-283`)
+
+**O que se perde ao encerrar:**
+
+- Julgamento das perguntas já gravadas quando a madrugada é interrompida. (`eval/noturno.py:63-75`)
+- Relatório parcial com identificação das perguntas faltantes. (`eval/noturno.py:92-96`)
+- Publicação anterior à investigação e às estatísticas. (`eval/noturno.py:126-149`)
+- O PRONTO contratado de uma madrugada com as 68 perguntas fixas julgadas. (`x_5_teto_e_registro.txt:1419`)
+
+Há divergência entre o BACKLOG da cópia, que menciona 72 perguntas como PRONTO, e o registro fornecido, que exige 68 fixas. Adotei o registro fornecido para esta decisão. (`app/docs/BACKLOG.md:1419`, `x_5_teto_e_registro.txt:1419`)
+
+A lei escrita responde ao destino da obra. Não há necessidade de uma terceira volta ou de um novo corte do Ronald. (`CLAUDE.md:231-236,277-283`)
+
+## 26/12 20:45 · sessao 9e16478af3d9 · EC141-JORNADA-42H-1012-1110 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code certificar RED-CERTO, mutantes e suíte | onde: app/escala/models.py:1003
+
+Construção do lote 2 entregue. Conferência sintática por AST em 14 arquivos Python e `git diff --check` concluídas. Certificação pela esteira [nao verificado].
+
+### Decisões implementadas
+
+- Soma nominal centralizada em `TipoEscala.carga_nominal`, com pausas, horários próprios, folgas e projeção mensal dos plantões. `app/escala/models.py:1003`
+- Julgamento único pela carga vigente e pelos repousos gerais. `app/escala/models.py:55`
+- Trava acionada exclusivamente pelos argumentos de autoria e data fornecidos pelo wizard. `app/escala/services/cadastro_tipo.py:358`
+- Comparação normalizada das alterações cadastrais. `app/escala/services/cadastro_tipo.py:330`
+- Motivo obrigatório e trilha estrita na mesma transação. `app/escala/services/cadastro_tipo.py:381`
+- Recusa com reexibição dos campos preenchidos e abertura do motivo. `app/escala/views_wizard.py:133`
+- Preview pela mesma preparação do cadastro e pelo mesmo julgamento. `app/escala/views_wizard.py:242`
+- Filtro de carga e folgas, contagem de ativos, avaliação por posto e preservação da hierarquia. `app/escala/views.py:169,190,284,312`
+- Aviso ao vincular pela data inicial e pelo posto de destino. `app/colaboradores/services/vinculo.py:91,183,420`
+- Aviso apresentado também na conversa do Haiku. `app/core/views_ia.py:993`
+
+### Defeitos a plantar
+
+Os testes abaixo estão escritos. A execução dos RED e a morte dos mutantes permanecem [nao verificado]. [nao verificado]
+
+| Defeito a plantar | Teste que deve pegar | [nao verificado]
+|---|---|
+| Desligar a trava na criação | `app/escala/tests/test_carga_do_tipo.py:115` |
+| Usar `>=` no teto | `app/escala/tests/test_carga_do_tipo.py:119` |
+| Ignorar excesso de minutos | `app/escala/tests/test_carga_do_tipo.py:123` |
+| Ignorar repousos | `app/escala/tests/test_carga_do_tipo.py:127` |
+| Aceitar motivo composto por espaços | `app/escala/tests/test_carga_do_tipo.py:131` |
+| Omitir autoria, motivo, números ou fotos | `app/escala/tests/test_carga_do_tipo.py:135` |
+| Retirar `estrito=True` ou a transação | `app/escala/tests/test_carga_do_tipo.py:148` |
+| Tramar motivo em toda edição | `app/escala/tests/test_carga_do_tipo.py:163` |
+| Comparar somente a soma semanal | `app/escala/tests/test_carga_do_tipo.py:169` |
+| Omitir campos da grade da comparação | `app/escala/tests/test_carga_do_tipo.py:174` |
+| Comparar representações sem normalizar | `app/escala/tests/test_carga_do_tipo.py:194` |
+| Ativar a trava nas demais portas | `app/escala/tests/test_carga_do_tipo.py:201,210` |
+| Ignorar duração declarada da pausa | `app/escala/tests/test_carga_do_tipo.py:31` |
+| Descontar somente a primeira pausa ou ignorar HPD | `app/escala/tests/test_carga_do_tipo.py:35` |
+| Fixar uma folga mesmo quando há duas marcadas | `app/escala/tests/test_carga_do_tipo.py:42` |
+| Inventar dia de folga em grade desigual | `app/escala/tests/test_carga_do_tipo.py:48` |
+| Medir intermitente ou horário ausente | `app/escala/tests/test_carga_do_tipo.py:56` |
+| Interpretar CSV semanal sem normalizar | `app/escala/tests/test_carga_do_tipo.py:62` |
+| Julgar plantões pela semana máxima | `app/escala/tests/test_carga_do_tipo.py:66` |
+| Suprimir aviso mensal | `app/escala/tests/test_carga_do_tipo.py:72,243` |
+| Ignorar horários próprios nos plantões | `app/escala/tests/test_carga_do_tipo.py:82` |
+| Contar dez plantões no ciclo 24x48 ou exigir motivo | `app/escala/tests/test_carga_do_tipo.py:88,249` |
+| Inventar teto quando falta vigência | `app/escala/tests/test_carga_do_tipo.py:94,258` |
+| Tornar exclusivos os fins das vigências | `app/escala/tests/test_carga_do_tipo.py:224,234` |
+| Deslocar os inícios das vigências | `app/escala/tests/test_carga_do_tipo.py:230,239` |
+| Usar a exceção de posto para reduzir repousos | `app/escala/tests/test_carga_do_tipo.py:298` |
+| Consultar a lotação atual sem vínculo vigente | `app/escala/tests/test_carga_do_tipo.py:308` |
+| Transformar aviso de vínculo em recusa | `app/escala/tests/test_carga_do_tipo.py:286` |
+| Descartar campos na recusa ou omitir motivo no wizard | `app/escala/tests/test_wizard_views.py:114` |
+| Apagar campos omitidos ao renomear tipo antigo | `app/escala/tests/test_wizard_views.py:133` |
+| Contar desligados ou consultar carga individualmente | `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:906` |
+| Excluir raiz necessária ou filha irregular sem uso | `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:939` |
+| Omitir aviso no chat | `app/core/tests/test_haiku_cirurgico.py:221` |
+
+### Consultas adicionais
+
+Contagem estática pelo caminho do código. Desempenho efetivo [nao verificado].
+
+| Caminho | Consultas adicionais |
+|---|---:|
+| Wizard, criação | +1 |
+| Wizard, edição | +2, incluindo trava da linha |
+| Preview do wizard | +1, outra quando há pai |
+| Lista completa ou HTMX | +1 por lote |
+| JSON textual ou com filtro de carga | +1 por lote |
+| JSON comum | 0 |
+| Preview do vínculo | +1 |
+| Julgamento do vínculo | +1 |
+| Execução do vínculo após julgamento | 0 |
+
+Referências: `app/escala/services/cadastro_tipo.py:358`, `app/escala/views_wizard.py:242`, `app/escala/views.py:169,190`, `app/colaboradores/services/vinculo.py:91,420`.
+
+### Testes anteriores alterados [nao verificado]
+
+- `test_wizard_salvar_leva_padrao` — acrescentado motivo para o cadastro 6x1 irregular. `app/escala/tests/test_wizard_folga_padrao.py:29`
+- `test_consultas_de_dados_constantes_com_frota_maior` — acrescentada verificação da consulta de carga em lote, com os tetos anteriores preservados. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:785`
+
+Pendente da sessão: RED-CERTO, mutantes, suíte, prova de sombra, regeneração do MAPA e APROVA-DIFF. [nao verificado] [nao verificado]
+
+LEI-AKITA: origem=app/escala/services/cadastro_tipo.py:358, testemunha=app/escala/models.py:1003, RED=app/escala/tests/test_carga_do_tipo.py:115, quem-mais-le=app/escala/views_wizard.py:242 e app/escala/views.py:169 e app/colaboradores/services/vinculo.py:91, juizes novos=1 (julgamento cadastral autorizado pelo aval, item 2), padrao=Single Source of Truth.
 
 ## 26/12 20:41 · sessao 79107f8a9524 · EXAME-NOTURNO-SEM-VEREDITO · verificador · origem=Code
 
@@ -1387,468 +1563,4 @@ Quantidade atual de contas livres por perfil **[nao verificado]**.
 
 LEI-AKITA: origem=app/core/views_supervisao_campo.py:43, testemunha=app/colaboradores/services/gaveta_posto.py:28 e app/colaboradores/mixins.py:110, RED=app/core/tests/test_painel_campo_postos.py:56 e app/core/tests/test_supervisao_campo.py:235, quem-mais-le=app/core/views_painel_campo.py:78 e app/chamados/utils.py:54, juizes novos=0, padrao=Single Source of Truth.
 
-## 26/12 19:18 · sessao 46129347aefc · ESMERIL-DA-FABRICA · leitura · origem=Code
-
-RESUMO: verde | obras 144 | vencidas 79 | so ordem 6 | proximo: corrigir travas vencidas na vez de cada obra e submeter as 6 de so ordem ao Ronald | onde: app/docs/PROMPTS.md:3677
-TIPOS: VENCIDA 79 | ARQUIVO 6 | LEI 2 | PALAVRA 16 | OBRA 20 | PROVA 15 | SO-ORDEM 6
-
-## 1. Travas das 144 obras
-
-Datas conforme x_2, usando a data de escrita do PROXIMO quando a origem da trava é anterior ou indeterminada. [nao verificado: histórico integral dos PROXIMO e dos arquivos em logs/]
-
-A-TELA-PARTE-2 | pouso da FOLGA-TRABALHADA-RESOLVE | 21/12 08:34 | OBRA | juiz do botão Resolver dia em comum; FOLGA encerrou sem pouso. Rever destino (app/docs/RELATO.md:6399; app/docs/BACKLOG.md:1165).  
-A4-PUSH-E-BOTAO-DA-ESPERA | inteira_cb2/r.rc da UI-PILULA | 20/12 02:23 | VENCIDA | rc=0, 20991 testes verdes (app/docs/RELATO.md:4249).  
-A4-PUSH-FILA-DO-VERIF-PB2 | verif_g3/r.rc do AVISO-ABONO | 20/12 07:56 | VENCIDA | rc=0, verificador colhido (app/docs/RELATO.md:4592).  
-ABONO-X-SAIDA-ANTECIPADA | red_c2b/r.rc e pouso SMOKE | 04/12 00:23 | VENCIDA | rc=0 no x_2 e SMOKE pousada em 557110fab (app/docs/BACKLOG.md:860).  
-ABRANGENCIA-DOS-QUATRO-INSTRUMENTOS-SEM-PDF | leitura_c1 e chegada dos PDFs | 11/12 02:02 | LEI | leitura concluída; faltam PR000655 e RS000041 (app/docs/RELATO.md:7715,7734).  
-ABSOLVIDA-PELA-FOLGA | aval novo | 23/12 04:46 | PALAVRA | encerrada sem construir; candidata à exclusão da lista de vivas (app/docs/BACKLOG.md:2771).  
-ANEXO-CORTADO | aval novo do Ronald | 14/12 00:15 | PALAVRA | espera expressamente determinada (app/docs/BACKLOG.md:3385).  
-API-RETIDOS-ROTULO | laco_c8/r.rc | 16/12 21:44 | VENCIDA | rc=0, parte 2 encerrada sem pouso (app/docs/RELATO.md:11860).  
-APP-LE-PROXIMA-BATIDA | nova versão nativa | 17/12 03:09 | PROVA | contrato Android e iOS (app/docs/BACKLOG.md:2549); [nao verificado: distribuição da versão com a cura].  
-APP-MENSAGENS | E4C D05 e RAIZ F1 | 20/12 03:26 | OBRA | etapas de mensagem dependem da porta única; [nao verificado: estado atual dos dois pré-requisitos] (app/docs/RELATO.md:4272,4273).  
-ATELA-PERGUNTA-PROPRIA-SEM-PAR | limite Codex até 10/12 04:27 | 10/12 | VENCIDA | prazo passou e pousou em effbd15e4 (app/docs/BACKLOG.md:2314).  
-ATOMICIDADE-PORTA-NO-MAIN | construtor_c1a/r.rc | 12/12 01:29 | VENCIDA | pouso c3f1a165d (app/docs/BACKLOG.md:2716).  
-AUDITA-REGISTROS | aval Ronald | 18/12 18:23 | PALAVRA | limpeza e reorganização exigem aval [nao verificado: linha original do PROXIMO fornecido em x_2].  
-AVAIS-1712 | sombra_1/r.rc | 17/12 12:19 | VENCIDA | quatro sondas colhidas rc=0 (app/docs/RELATO.md:15009).  
-BECO-FATIA-3-EXPORT-FORA | aval novo | 23/12 04:39 | PALAVRA | encerrada com lista ao DP (app/docs/BACKLOG.md:1563).  
-BECO-FIO-FECHADO-CELULA-ABERTA | dinheiro_r2331/r.rc | 06/12 23:32 | VENCIDA | DINHEIRO 1 rc=0 e repouso 703fa07b3 após revert (app/docs/RELATO.md:7032,7058).  
-BLOQUEIO-POR-ACHADO-1212-1840 | confere/r.rc | 12/12 18:40 | VENCIDA | rc=0 e aval retirado sem execução (app/docs/RELATO.md:10736; app/docs/BACKLOG.md:3398).  
-BO-[nome]-719 | três dias sem retenção até 03/12 | 30/11 15:05 | PROVA | prazo passou; [nao verificado: ausência de retenção nos três dias].   [nao verificado]
-BO-ROTULO-FILA-DO-LAUDO-J1 | pouso_rd5b/r.rc | 20/12 23:21 | VENCIDA | rc=0, merge 86c488ede (app/docs/RELATO.md:3716).  
-BO-ROTULO-TERCEIRO-VOCABULARIO | próxima lavra do Retrato | 19/12 09:35 | PROVA | pousada; falta conferir os dois dias após lavra (app/docs/BACKLOG.md:2759); [nao verificado: conferência].  
-CANARIO-MODELO | confere_aval/r.rc | 11/12 18:57 | VENCIDA | rc=0 e decisão da via registrada (app/docs/RELATO.md:8288).  
-CASO-DE-ORIGEM-1812-0825 | PETREA e lista | 18/12 08:29 | VENCIDA | PETREA 4ea9994d6, lista rc=0 (app/docs/BACKLOG.md:3028; app/docs/RELATO.md:16064).  
-CENTRAL-DE-ACAO-GAVETA | p19/verif/r.rc | 26/12 19:08 | OBRA | resultado da última volta decide junção ou encerramento (app/docs/BACKLOG.md:3052); rc ausente no x_2.  
-CENTRAL-DE-ACAO-LISTA | pouso da GAVETA | 26/12 19:06 | ARQUIVO | app/chamados/views_resolver.py:84,110; lista e gaveta compartilham o juiz do caso (app/docs/CORTES.md:2139).  
-CERCA-DO-DEV-0612 | janela até 07/12 14:33 | 06/12 14:47 | VENCIDA | data passou (app/docs/BACKLOG.md:2431); [nao verificado: medição posterior].  
-CHAMADO-INTERNO-NA-GAVETA-DO-COLAB | construtor_e3/r.rc | 26/12 19:08 | VENCIDA | rc=0 às 19:08:33 (logs/CHAMADO-INTERNO-NA-GAVETA-DO-COLAB/construtor_e3/r.rc:1).  
-CHAMADOS-NAO-LIDO-FORA-DA-TELA | fatia 2 CHAMADO-INTERNO e LISTA | 26/12 16:38 | ARQUIVO | app/api/views_core.py:311,313; contador e universo visível compartilhados (app/docs/CORTES.md:2258).  
-[nome]-NA-IMPRESSAO | RAZAO-DA-SOBRA e simulação item 1 | 12/12 15:45 | PROVA | RAZAO pousada c45e9d33a; obra fechada pela medida (app/docs/RELATO.md:6657,10976); [nao verificado: simulação original].  
-CODEX-CUSTO-POR-OBRA | ordem/vaga | 30/11 00:51 | SO-ORDEM | Soltar pouso quando pronto, pois o pré-requisito CLAUDE-MD-ENXUTO pousou (app/docs/BACKLOG.md:1001,1123).  
-CODEX-FAZ-TUDO-WRAPPER-2 | célula velha | 30/11 01:11 | VENCIDA | pouso c8fe9d364 (app/docs/BACKLOG.md:2078).  
-CODEX-UPDATE-1212-0750 | pouso do comboio PAR+INTERVALO | 17/12 00:36 | SO-ORDEM | Deixar até Ronald revisar a sequência de troca; PAR encerrou sem pouso (app/docs/CORTES.md:862; app/docs/BACKLOG.md:2198).  
-CONFERENCIA-MAO-DUPLA-1312-1940 | pouso da PETREA | 13/12 20:08 | VENCIDA | wrapper e disjuntor pousados em 4ea9994d6 (app/docs/BACKLOG.md:3028).  
-COPIAR-TIPO-PERDE-HORARIO | entrada_c1/r.rc | 12/12 21:32 | VENCIDA | rc=0; entrada concluiu que obra própria não abre (app/docs/RELATO.md:10593; app/docs/BACKLOG.md:835).  
-CRON-MORTO-APARECE-1212-1226 | entrada/r.rc | 12/12 12:25 | VENCIDA | rc=0 (app/docs/RELATO.md:9491).  
-CRON-NAO-CABE-SOMBRA-155-MIN | data 25/12 04:05 | 23/12 08:13 | VENCIDA | prazo passou (app/docs/BACKLOG.md:890); [nao verificado: resultado do crons.sh check].  
-CRON-NAO-CABE-SOMBRA-87-MIN | inteira_c22/r.rc | 12/12 13:15 | VENCIDA | rc=0 e pouso 8efc5be9a (app/docs/RELATO.md:9592; app/docs/BACKLOG.md:886).  
-CURA-DE-FASE-NO-OP-APOS-FALHA | pouso SELO-LE-O-RELATO-ROTACIONADO | 06/12 19:59 | VENCIDA | própria obra pousada e8b7816b9 (app/docs/BACKLOG.md:2983; x_2).  
-CUSTO-DE-COORDENACAO-TURNOS-0912-1830 | limite Codex até 10/12 04:27 | 09/12 18:31 | VENCIDA | prazo passou; aval substituído (app/docs/BACKLOG.md:3015).  
-CUSTO-DE-COORDENACAO-TURNOS-1012-0235 | primeiro efeito real de B1 | 18/12 17:06 | PROVA | aguarda comprovação do efeito (app/docs/CORTES.md:926); [nao verificado: agente poupado com filho vivo].  
-CUSTO-DE-COORDENACAO | os dois rc | 02/12 18:52 | VENCIDA | pouso ba5074c67 (app/docs/RELATO.md:14160).  
-DESLIGADO-PORTA-DO-CHAMADO | caso real | 20/12 00:56 | PROVA | fatia 2 registrada (app/docs/BACKLOG.md:2391); [nao verificado: novo caso real].  
-DIA-DA-BATIDA-JUIZ-UNICO | palavra do Ronald sobre TXT 12 | 26/12 12:49 | PALAVRA | medir antes da geração e curar após entrega declarada (app/docs/BACKLOG.md:1946).  
-DIETA-CODEX-1212-0055 | inteira_p1/r.rc | 12/12 12:28 | VENCIDA | pouso d3b518723 (app/docs/RELATO.md:9609).  
-DISJUNTOR-B3-TARDIO | ACORDA e V6-FURO-OUTPUT | 04/12 08:25 | ARQUIVO | bin/disjuntor.py; V6 fechada sem vez, obra congelada. Rever destino (app/docs/BACKLOG.md:2483,2589).  
-E2-PAI-FECHADO-COM-DISPUTA-VIVA | lei E2 | 30/11 00:51 | LEI | perguntas do dossiê e registro sem construir (app/docs/RELATO.md:13212; app/docs/BACKLOG.md:2388).  
-EC141-JORNADA-42H-1012-1110 | construtor_txt12_l1/r.rc | 26/12 17:33 | VENCIDA | rc=0 às 19:07:11 (logs/EC141-JORNADA-42H-1012-1110/construtor_txt12_l1/r.rc:1).  
-EMENDA-V3-1212-1845 | conferência | 12/12 18:42 | PROVA | rc ausente; substituir o registro por encerramento conforme aval posterior (app/docs/BACKLOG.md:3397).  
-EMENDA-V3-1212-1850 | conferência | 12/12 18:45 | VENCIDA | rc=0 (logs/EMENDA-V3-1212-1850/confere/r.rc:1); superada (app/docs/BACKLOG.md:3396).  
-EMENDA-V3-1212-1950 | conferência | 12/12 19:56 | VENCIDA | rc=0 (logs/EMENDA-V3-1212-1950/confere/r.rc:1); superada (app/docs/BACKLOG.md:3394).  
-EMENDA-V3-1212-2015 | inteira_k1 | 13/12 13:26 | VENCIDA | rc=0 e pouso 9a9ce8eb9 (app/docs/BACKLOG.md:3393).  
-ENTRADA-COM-APETITE | construtor_ea1 | 20/12 19:21 | VENCIDA | rc=0 às 19:26:15 (logs/ENTRADA-DE-OBRA-1112-1620/construtor_ea1/r.rc:1).  
-ENTRADA-LOTE-2312 | resultado do lote 2 | 23/12 14:09 | VENCIDA | rc=0 às 14:29:33 (logs/ENTRADA-LOTE2-2312/r.rc:1).  
-ENTRADA-LOTE2-2312 | resultado da leitura | 23/12 14:09 | VENCIDA | rc=0 às 14:29:33 (logs/ENTRADA-LOTE2-2312/r.rc:1).  
-ESCADA-PELA-COTA-1312-1825 | LIMPEZA-3-ORIGEM | 18/12 23:32 | VENCIDA | pouso f1be46164 em 24/12 (app/docs/BACKLOG.md:3029).  
-ESCOPO-POR-BASE | contrato_2612/r.rc | 26/12 19:06 | OBRA | falta resultado do contrato de recorte dos leitores de escala (app/docs/BACKLOG.md:2946); rc ausente no x_2.  
-ESCREVER-CORTA-PAUTA-EM-SILENCIO | censo_1 | 17/12 14:26 | VENCIDA | rc=0, fechada sem obra (app/docs/BACKLOG.md:1854).  
-ESMERIL-DA-FABRICA | inteira_reg6 | 26/12 18:57 | OBRA | falta certificar a árvore do registro antes do pouso (app/docs/BACKLOG.md:3025); rc ausente no x_2.  
-EXAME-NOTURNO-SEM-VEREDITO | HAIKU-OPERADOR-PERGUNTA | 26/12 04:56 | ARQUIVO | eval/harness.py e eval/juiz.py em comum; extensão da parte (f) (app/docs/RELATO.md:23773).  
-FANTASMAS-CRONICOS-1212-1312 | sonda | 12/12 13:15 | VENCIDA | rc=0, tabela colhida (app/docs/RELATO.md:9536).  
-FERIADO-L097-HERANCA-D1 | DIFF na sombra | 06/12 14:47 | PROVA | falta DIFF próprio da comp 10 sobre herança de HE100 (app/docs/BACKLOG.md:2375).  
-FILA-LIVRE | entrada_hj068 | 20/12 20:05 | VENCIDA | rc=0 às 20:05:07 (logs/FILA-LIVRE/entrada_hj068/r.rc:1).  
-FIO-DUP | ! B3 | 04/12 00:00 | PALAVRA | resposta e pouso be537f593 registrados; trava protegida pelo aval desta leitura (app/docs/RELATO.md:12135,13497).  
-FOLHA-GESTAO-ETAPA-2 | vez atrás da PILHA | 26/12 13:49 | SO-ORDEM | Deixar na vez; sem urgência e consulta independente do escritor da batida (app/folha/views_gestao.py:55; app/ponto/registro_batida.py:276).  
-GESTAO-DE-CAMPO-PAGINA-UNICA | construtor_l2 | 26/12 19:06 | OBRA | rc=2, falta resultado válido do lote 2 (logs/GESTAO-DE-CAMPO-PAGINA-UNICA/construtor_l2/r.rc:1; app/docs/BACKLOG.md:3063).  
-GRADE-FOLGA-GERADOR | lista do DP | 19/12 17:56 | PROVA | fora da entrada, depende de nova evidência (app/docs/BACKLOG.md:1134); [nao verificado: retorno do DP].  
-HAIKU-OPERADOR-PERGUNTA | construtor_v3b | 26/12 18:36 | OBRA | falta resultado das curas e provas antes da junção (app/docs/BACKLOG.md:3066); rc ausente no x_2.  
-HAIKU-OPERADOR | HAIKU-OPERADOR-PERGUNTA | 26/12 02:01 | OBRA | etapa de perguntas fornece os leitores oficiais da obra maior (app/docs/CORTES.md:928,2106).  
-HOLERITE-SHARE-WEBVIEW | verif_c1 | 13/12 07:45 | VENCIDA | rc=0 e pouso ffbefbfed (app/docs/BACKLOG.md:2009).  
-HOOK-STOP-9G-1012-1335 | vaga depois dos produtos | 13/12 05:26 | SO-ORDEM | Soltar pouso quando pronto; [nao verificado: conflito específico nos diffs pendentes] (app/docs/BACKLOG.md:3021).  
-INSTRUMENTO-SO-COM-EFEITO | inteira_pouso3_p2 | 03/12 17:32 | VENCIDA | rc=0 cert=0 (logs/INSTRUMENTO-SO-COM-EFEITO/inteira_pouso3_p2/r.rc:1); pouso 0dc008ed3 no x_2.  
-INTERVALO-ABAIXO-DO-MINIMO-1112-0912 | pouso_comboio7 | 13/12 09:47 | OBRA | rc=3; falta recibo integral do comboio apesar do pouso próprio 149a38f6d (logs/INTERVALO-ABAIXO-DO-MINIMO-1112-0912/pouso_comboio7/r.rc:1; app/docs/BACKLOG.md:3008).  
-INTERVALO-SEM-PREVISTO | E4B e SMOKE | 04/12 08:07 | VENCIDA | E4B dd003c450 e SMOKE 557110fab pousadas (app/docs/RELATO.md:6708,6830).  
-JUIZ-VE-AVAIS-1112-2245 | censo do disjuntor | 11/12 22:47 | VENCIDA | censo rc=0 (app/docs/RELATO.md:8453), pouso 40e30c8b8 no x_2.  
-JULGA-B3-INCREMENTAL | pouso SELO-LE-O-RELATO-ROTACIONADO | 06/12 20:02 | VENCIDA | pouso próprio 6f2df8585 e efeito medido (app/docs/BACKLOG.md:2429).  
-JUSTIFICATIVA-ADMIN-FORA-DA-PORTA | pouso_j1 | 16/12 19:23 | VENCIDA | rc=0, 076f44eb1 (logs/JUSTIFICATIVA-ADMIN-FORA-DA-PORTA/pouso_j1/r.rc:1).  
-JUSTIFICATIVA-PAGA-O-PERIODO | dossie_2312 | 23/12 14:48 | VENCIDA | rc=0, entrada concluída (logs/JUSTIFICATIVA-PAGA-O-PERIODO/dossie_2312/r.rc:1; app/docs/BACKLOG.md:2576).  
-LACO-SUITE-1112-0820 | pouso | 11/12 08:37 | VENCIDA | f02977b26 no ar (app/docs/BACKLOG.md:2998).  
-LEI-PELO-CODEX-1112-0120 | recibo de pouso | 11/12 08:37 | VENCIDA | 0844e7bab no ar (app/docs/RELATO.md:7889).  
-LEIS-NA-VOLTA | ! B3-NAO-SEI-TRIAGEM | 04/12 13:21 | PALAVRA | inteira verde, pouso sujeito à autorização do B3 (app/docs/RELATO.md:23079,23111).  
-LIMPEZA-1-1212-0850 | inteira_k1 | 13/12 13:26 | VENCIDA | rc=0, pouso 9a9ce8eb9 (app/docs/BACKLOG.md:3361).  
-LIMPEZA-2-ALARME-1212-0850 | inteira_k1 | 13/12 13:26 | VENCIDA | rc=0, pouso 9a9ce8eb9 (app/docs/BACKLOG.md:3362).  
-LIMPEZA-3-DISCO-1212-0935 | censo | 12/12 09:33 | VENCIDA | rc=0 e obra substituída (logs/LIMPEZA-3-DISCO-1212-0935/censo/r.rc:1; app/docs/BACKLOG.md:3402).  
-LIMPEZA-3-DISCO-1212-1318 | passada da retenção | 13/12 18:29 | PROVA | falta comprovar a baixa das 101 cópias após e136489d6 (app/docs/BACKLOG.md:3401); [nao verificado: efeito].  
-LISTA-DE-QUARENTENA | ordem | 30/11 00:51 | OBRA | falta o juiz colab_em_quarentena da QUARENTENA-DO-COLAB (app/docs/BACKLOG.md:837,929).  
-LOST-UPDATE-AUSENCIA | ! Ronald B3 | 14/12 03:09 | PALAVRA | Ronald respondeu e pousou 1b3b1f618; trava protegida pelo aval desta leitura (app/docs/RELATO.md:637,11702).  
-MAIN-ESCALA | resposta ao ! | 04/12 10:47 | PALAVRA | E4B-NAMEERROR respondeu à premissa; trava protegida pelo aval desta leitura (app/docs/PROMPTS.md:3487).  
-MAPA-TRAVAS | corte de ordem | 20/12 18:31 | PALAVRA | obras resultantes dependem de corte para ingressar na ordem (app/docs/BACKLOG.md:2234,2239).  
-MENOS-E-MAIS-1112-1615 | confere_pousam_ja | 11/12 17:36 | VENCIDA | rc=0 (logs/MENOS-E-MAIS-1112-1615/confere_pousam_ja/r.rc:1); pouso 50a0afb51 no x_2.  
-MOTOR-PASSA-O-TURNO-A-VOLTA | INTERVALO-PRE-ASSINALADO-CONTRATO | 20/12 03:52 | OBRA | INTERVALO pousada d45c06645; fatia da DIA que exige medir o resíduo (app/docs/BACKLOG.md:2962,959; app/escala/regua_defesa.py:454).  
-NOTURNO-NAO-APURADO | DIFF e5c | 21/12 11:35 | VENCIDA | rc=0 às 11:50:04 (logs/NOTURNO-NAO-APURADO/sonda_diff_e5c/r.rc:1).  
-O-OUTBOX-PUSH-ANTES-DO-COMMIT | prova de alcance do push | 19/12 19:27 | PROVA | [nao verificado: ato desfeito acompanhado de push].   [nao verificado]
-O155 | gerador da O50 e passivo com ! próprio | 17/12 11:19 | PALAVRA | O50 encerrada sem construir; tratamento do passivo exige ! (app/docs/BACKLOG.md:1527,1622).  
-O175 | verif_c3 | 13/12 07:45 | VENCIDA | rc=0 às 07:48:32 (logs/O175/verif_c3/r.rc:1); pouso 62519ac61 no x_2.  
-ORACULO-E6-43-DEFEITOS | limite Codex até 10/12 04:27 | 10/12 | VENCIDA | data passou, aposentada em 12/12 conforme x_2 [nao verificado: linha original do PROXIMO].   [nao verificado]
-ORFAS-VOLTOU | O38 e REABRIR-QUESTIONARIO-DESTRUTIVO | 20/12 12:29 | ARQUIVO | app/chamados/services/fio.py e modal_fio.html em comum; O38 pousou, REABRIR encerrou sem pouso (app/docs/RELATO.md:4640).  
-ORIGEM-DISPUTA-S84-RETRO | pouso_k1 | 13/12 16:56 | VENCIDA | rc=0, pouso 23528f0b5 (logs/ORIGEM-DISPUTA-S84-RETRO/pouso_k1/r.rc:1).  
-PAR-PELO-TURNO | resposta do Ronald | 17/12 14:49 | PALAVRA | encerrada sem pouso pelo PAR-ENCERRA; retirar da lista de vivas (app/docs/BACKLOG.md:3377; app/docs/RELATO.md:15241).  
-PECA-E-PISTA-1312-2100 | PETREA wrapper e disjuntor | 13/12 21:02 | VENCIDA | pouso 4ea9994d6 em 18/12 20:07 (app/docs/BACKLOG.md:3028).  
-PETREA-WRAPPER-SALDO | entrada de obra | 19/12 23:09 | VENCIDA | rc=0, fechada sem obra (logs/PETREA-WRAPPER-SALDO/entrada/r.rc:1; app/docs/BACKLOG.md:3403).  
-PILHA-DA-BATIDA-RECALCULO-INLINE | LISTA e CAMPO | 26/12 19:06 | SO-ORDEM | Deixar na vez expressamente determinada pelo aval de hoje (x_1, item 1; app/docs/CORTES.md:2212,2213).  
-PORTA-DO-EXPORT-SEM-BECO | pouso_e1 | 18/12 08:37 | VENCIDA | rc=0, pouso b488a493a (logs/PORTA-DO-EXPORT-SEM-BECO/pouso_e1/r.rc:1).  
-PORTA-MEDE-A-QUE-VAI-SAIR | carimbo da porta de 23/12 | 22/12 19:45 | PROVA | carimbo anterior com uma divergência (app/docs/RELATO.md:259); [nao verificado: carimbo de 23/12].  
-POUSO-REGRAVA | pouso da frase na skill | 22/12 19:45 | VENCIDA | rc=0, a34ccafb6 no ar às 22:07 (logs/POUSO-REGRAVA-NA-SKILL/pouso_1/r.rc:1; app/docs/BACKLOG.md:1420).  
-PUBLICADOR-NUMA-PASSADA | inteira cj2 dos SELOS-LENTOS | 20/12 10:06 | OBRA | rc=9, falta prova exitosa do comboio; PISTA-PESO posteriormente fechada (logs/SELOS-LENTOS-CENSO-300/inteira_cj2/r.rc:1; app/docs/BACKLOG.md:2950).  
-PWA-CIRCULO-TEXTO-INTERVALO | pouso_reg6 da ESMERIL | 26/12 17:15 | OBRA | janela exclusiva do registro impede junção na main (app/docs/BACKLOG.md:3044); rc ausente no x_2.  
-Q-VIVAS-LEITORES-SEM-JUIZ | pouso_ja14 | 20/12 18:13 | VENCIDA | rc=0, pouso 02f8a79ea (logs/Q-VIVAS-LEITORES-SEM-JUIZ/pouso_ja14/r.rc:1).  
-RC1-2-VENCENDO-EXCLUI-VENCIDO | entrada_c1 | 12/12 21:23 | VENCIDA | rc=0 colhido às 21:25; zero afetados (app/docs/RELATO.md:10600). O x_2 já contém a declaração de trava nada.  
-RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER | ordem dos escritores de ausência | 30/11 00:51 | VENCIDA | LOST-UPDATE 1b3b1f618 e DP-LOTE d0c687aea no ar; virou saída simples (app/docs/BACKLOG.md:833,2537,2715).  
-REGUA-DO-PERIODO | construtor_c1 da dona | 17/12 12:12 | VENCIDA | rc=0 às 12:23:00 (logs/REGUA-DO-PERIODO-VEM-DA-ESCALA-DE-HOJE/construtor_c1/r.rc:1).  
-RELATO-ENXUTO-1212-1305 | pouso CRON | 12/12 13:15 | VENCIDA | CRON pousada 8efc5be9a em 12/12 (app/docs/BACKLOG.md:886), embora o rc antigo esteja ausente no x_2.  
-REMEDE-FIM-DE-FESTA-0412 | pouso da E4B | 04/12 23:16 | VENCIDA | dd003c450, rc=0 e deploy OK; conferir célula de contrato (app/docs/RELATO.md:6708; app/docs/BACKLOG.md:850).  
-RESOLVER-F1 | smoke do Ronald | 22/12 12:18 | PALAVRA | falta smoke nominal (app/docs/BACKLOG.md:2592).  
-ROTULO-APLICADA-SEM-BATIDA | pouso O38 | 20/12 12:47 | VENCIDA | O38 pousada a682f237e em 21/12; saldo deve passar pela entrada (app/docs/BACKLOG.md:2547).  
-SAIDA-NOTURNA-NO-DIA-CERTO | K1 ORDEM-CADASTRO-CELULA | 21/12 07:50 | VENCIDA | K1 no ar em bdf65214a e 2f0783f3f, 23/12 21:38 (app/docs/BACKLOG.md:2235).  
-SELO-ALARME-NO-BWRAP-1212-0058 | construtor_c1 | 12/12 00:59 | VENCIDA | rc=0 (logs/SELO-ALARME-NO-BWRAP-1212-0058/construtor_c1/r.rc:1), absorvida pela LIMPEZA-2 conforme x_2.  
-SELO-LE-O-RELATO-ROTACIONADO | volta_c2 | 06/12 19:54 | OBRA | rc=1 pelo selo de alarme, c3 também rc=1 pelo host; falta prova exitosa (app/docs/RELATO.md:6892,6903,6928).  
-SELO-PERFORMANCE-RESPOSTA-NO-FUTURO | inteira_c49b da SAIDA | 13/12 05:13 | VENCIDA | rc=0, pouso a4ef445af (logs/SAIDA-NOTURNA-NO-DIA-CERTO/inteira_c49b/r.rc:1; app/docs/BACKLOG.md:3011).  
-SELO-SO-QUANDO-MUDA-1212-0840 | construtor_c2 | 12/12 09:34 | VENCIDA | rc=0 (logs/SELO-SO-QUANDO-MUDA-1212-0840/construtor_c2/r.rc:1); pouso e2132d093 no x_2.  
-SELOS-DE-HOST-VERMELHOS-NO-MAIN | volta_o1 dos SELOS-LENTOS | 18/12 02:15 | OBRA | rc=1, falta prova verde dessa volta (logs/SELOS-LENTOS-CENSO-300/volta_o1/r.rc:1).  
-SELOS-LENTOS | inteira_k1 do comboio de host | 13/12 13:26 | VENCIDA | rc=0, pouso 9a9ce8eb9 (logs/SELOS-DE-HOST-VERMELHOS-NO-MAIN/inteira_k1/r.rc:1; app/docs/BACKLOG.md:1544).  
-SITUACAO-LEITOR-CRU | inteira_pouso_c11_p2 | 03/12 19:21 | VENCIDA | rc=0 cert=0 (logs/SITUACAO-LEITOR-CRU/inteira_pouso_c11_p2/r.rc:1); pouso c06ed46c7 no x_2.  
-SMOKE-NAVEGADOR-NAO-FECHA | pouso da LISTA | 26/12 16:04 | OBRA | leitura do veredito e encerramento do navegador; arquivo da GAVETA em comum registrado (app/docs/RELATO.md:24138,24217); [nao verificado: arquivo exato em comum com a LISTA].  
-SMOKE-PRAZO-CURTO-DEMAIS | inteira_comboio4 | 13/12 07:19 | VENCIDA | rc=0, pouso 67bf17b71 (logs/INTERVALO-ABAIXO-DO-MINIMO-1112-0912/inteira_comboio4/r.rc:1; app/docs/BACKLOG.md:3012).  
-SUITE-POR-IMPACTO | decisão do Ronald | 05/12 10:52 | PALAVRA | congelada pelo CORRIGE-NOITE-0512-1050; [nao verificado: novo aval].   [nao verificado]
-
-
-[truncado em 20000 de 24989 caracteres]
-
-## 26/12 19:16 · sessao 556d62adb3b5 · ESCOPO-POR-BASE · leitura · origem=Code
-
-RESUMO: verde | leitores 69 | portas da fatia 1 13 | cadastro de base sim | teto 2 voltas | proximo: aval do Ronald ao contrato | onde: app/docs/BACKLOG.md:2946
-PERGUNTA: Ronald, aprova (A, recomendada) proteger as 12 portas de escala e fechar a consulta geral da IA para o perfil de posto que já existe, usando os postos cadastrados, em até 2 voltas; ou (B) incluir também a própria conta de gestão do supervisor, com um perfil de alcance limitado e revisão dos seus acessos, em duas fatias de até 2 voltas cada?
-
-## 1. ENTRADA-DE-OBRA
-
-1. **Já faz ou é produção?** É obra de autorização. O juiz de visibilidade existe, mas as portas de escala consultam pessoas e vínculos sem aplicá-lo. `app/colaboradores/mixins.py:200-265`, `app/escala/views_plano_folgas.py:61-76`, `CLAUDE.md:261-262`
-
-2. **Quanto afeta?** A sonda fornecida de 26/12 registra 26 contas com `ver_escalas`, 594 colaboradores em quatro empresas e zero contas com exposição excedente. O BACKLOG confirma as 26 contas e a ausência de exposição excedente. Dias, minutos, exposição nas demais portas e quantidade de futuros supervisores [nao verificado]. A trava quantitativa foi dispensada expressamente pelo item (2) de x_1. `app/docs/BACKLOG.md:3067`, `CLAUDE.md:263-269`
-
-3. **Cabe em saída existente?** A autoridade existente deve ser reaproveitada, mas cadastro, aviso ou lista ao DP não corrigem a consulta que entrega pessoas de outros postos. `app/colaboradores/mixins.py:238-265`, `app/escala/views.py:357-369`, `CLAUDE.md:270-272`
-
-4. **Depende de juiz em obra?**
-
-   - ESCOPO-POR-BASE é a dona do juiz de visibilidade por posto. A PLANO-DE-FOLGAS-RECORTE já foi incorporada a ela. `app/docs/BACKLOG.md:2946,3067`
-   - HAIKU-OPERADOR-PERGUNTA consome o juiz de colaboradores existente. Está em curso, mas seu contrato não manda substituí-lo. `app/docs/CORTES.md:2116,2242`, `app/docs/BACKLOG.md:3066`
-   - GESTAO-DE-CAMPO-PAGINA-UNICA está em curso e altera as condições de escrita do vínculo de supervisão, que será entrada do juiz. Exige conferência conjunta dessa entrada. `app/docs/BACKLOG.md:3063`, `app/docs/LEIS.md:766`
-   - IA-DOMINIO-POR-FERRAMENTA tem a responsabilidade pelo recorte das consultas da IA. Existe uma dependência de autorização que deve ser resolvida antes de qualquer habilitação de escala ao perfil restrito. `app/docs/BACKLOG.md:832`, `app/core/ia_acoes.py:11-15,34-37`
-   - Outra obra viva unificando diretamente os dois juízes de visibilidade [nao verificado].
-
-5. **Apetite.** Uma primeira fatia, com teto proposto de duas voltas, abrangendo as 12 portas registradas e uma porta adicional de isolamento da IA. Construção condicionada à resposta do Ronald. `CLAUDE.md:277-282`, `app/docs/BACKLOG.md:2946`, `app/core/views_ia.py:881-889`
-
-O aval original e a incorporação das 12 portas conferem com a finalidade da leitura. O registro literal do novo aval x_1 na cópia [nao verificado]. `app/docs/PROMPTS.md:3417`, `app/docs/BACKLOG.md:2946`, `app/docs/CORTES.md:2242`
-
-## 2. LISTA DE HOJE
-
-**69 leitores e portas confirmados na cópia**, contando as saídas agrupadas conforme x_2 e incluindo as seis portas de gravação de x_3. O universo completo de todas as rotas individuais por ID [nao verificado].
-
-Na coluna de autorização, as ações são permissões RBAC efetivas, com passe de superusuário. A IA usa a união das ações e token do cliente. `app/colaboradores/mixins.py:322-349`, `app/core/ia_acoes.py:63-69`, `app/core/views_ia.py:881-936`
-
-### Core — 12
-
-| Arquivo:linha | Rota | O que mostra | Permissão | Outro recorte |
-|---|---|---|---|---|
-| `app/core/views.py:627-656` | `/painel/` | KPI global de postos e cobertura | ver_painel_situacional | Não |
-| `app/core/views.py:762-764,845-877` | `/painel/tv/` | Postos, equipe e cobertura | ver_painel_situacional | Empresa opcional |
-| `app/core/services/painel_op.py:246-278`, `app/core/views.py:595-640` | `/painel/`, `/painel/lote/` | Grade, cobertura, pessoas e alertas | ver_painel_situacional | Empresa e situação opcionais |
-| `app/core/busca.py:116-177,207-216`, `app/core/views.py:90-106` | `/buscar/` | Busca de posto, pessoa e chamado | Staff; também IA | Empresa opcional |
-| `app/core/views_config.py:512-540` | `/configuracoes/saude/` | Total de postos e pessoas ativos | ver_saude_sistema | Não |
-| `app/core/views_painel_campo.py:66-114`, `app/core/views_supervisao_campo.py:25-54` | `/gestao-de-campo/?aba=postos` ou `supervisores` | Postos, donos, equipe e turno | gerir_usuarios | Praça, estado e busca |
-| `app/core/views_supervisao_campo.py:80-105` | `/configuracoes/supervisao-campo/busca/` | Candidatos a supervisor | gerir_usuarios | Ativos e ainda não supervisores |
-| `app/core/views_supervisao_campo.py:89-96` | `/configuracoes/supervisao-campo/supervisores/` | Supervisores elegíveis | gerir_usuarios | Ativos |
-| `app/core/views_painel_campo.py:48-64,105-114` | `/gestao-de-campo/?aba=historico` | Pessoas, contas e atividade | gerir_usuarios | Dia e busca |
-| `app/core/views_painel_campo.py:116-160` | `/gestao-de-campo/<tipo>/<pk>/` e PDF | Atos de gestão por pessoa | gerir_usuarios | Alvo e dia solicitados |
-| `app/core/views.py:182-220,1152-1195` | `/`, `/dashboard/dados/` | Pessoas, postos, batidas e alertas | ver_dashboard_gestao | Data e fila |
-| `app/core/views.py:971-1015` | `/api/batida/<id>/detalhe/` | Nome, matrícula, posto e histórico | ver_dashboard_gestao | ID solicitado |
-
-### Colaboradores — 22
-
-Rotas relativas a `/colaboradores/`, salvo admin e API. `app/config/urls.py:24-26,37`
-
-| Arquivo:linha | Rota | O que mostra | Permissão | Outro recorte |
-|---|---|---|---|---|
-| `app/colaboradores/views.py:316-325,379-393` | `vincular/<cid>/painel/` | Pessoa e seletor de postos | ver_cadastro | Ativos |
-| `app/colaboradores/views.py:871-902` | `postos/` | Postos e quantidade de pessoas | ver_postos | Empresa, praça, situação |
-| `app/colaboradores/views.py:707-725`, `app/colaboradores/services/gaveta_posto.py:28-68` | `postos/<pid>/painel/` | Equipe e grade semanal | ver_postos + ver_cadastro | Posto solicitado |
-| `app/colaboradores/views.py:1334-1338` | `novo/` | Seletor de postos | editar_cadastro | Ativos |
-| `app/colaboradores/views.py:1476-1481` | `<cid>/editar/` | Pessoa e postos | editar_cadastro | Ativos |
-| `app/colaboradores/views.py:1929-1965,2017-2032` | `beneficios/` | Pessoas e postos | ver_beneficios | Filtros opcionais |
-| `app/templates/colaboradores/empresas.html:40`, `app/colaboradores/views.py:589-594` | `empresas/` | Total de postos por empresa | ver_cadastro | Empresas da UI |
-| `app/templates/colaboradores/pracas.html:31`, `app/colaboradores/views.py:662-666` | `pracas/` | Total de postos por praça | ver_cadastro | Não |
-| `app/colaboradores/admin.py:33-36` | `/admin/colaboradores/posto/` | Cadastro de postos | Admin Django | Filtros opcionais |
-| `app/colaboradores/admin.py:75-93` | `/admin/colaboradores/devicecolaborador/`, `/admin/autocomplete/` | Aparelho, pessoa e posto | Admin Django | Busca |
-| `app/colaboradores/services/geofence_raios.py:35-101` | `/api/mensageria/revisao-semanal/` | Postos com problemas de cerca | Token/IA | Critério do diagnóstico |
-| `app/colaboradores/views.py:33-66,125-150` | `vincular/` | Pessoas e postos | editar_cadastro | Empresa e busca |
-| `app/colaboradores/views.py:1241-1312` | `/colaboradores/` | Cadastro nominal e posto | ver_cadastro | Filtros opcionais |
-| `app/colaboradores/views.py:738-759` | `postos/<pid>/colabs/buscar/` | Candidatos, matrícula e posto atual | ver_postos + ver_cadastro | Ativos fora do posto solicitado |
-| `app/colaboradores/admin.py:48-51` | `/admin/colaboradores/colaborador/` | Pessoas e postos | Admin Django | Filtros opcionais |
-| `app/colaboradores/views.py:1713-1724` | `usuarios/` | Pessoas, postos e logins | gerir_usuarios | Situação |
-| `app/colaboradores/views.py:2845-2938,3027-3095` | `painel-situacional/` e `linhas/` | Pessoas, postos e contadores | ver_painel_situacional | Operação e filtros |
-| `app/colaboradores/views.py:3098-3156,3175-3219` | `disponibilidade/` | Pessoas disponíveis e postos | ver_inconsistencias | Data e empresa |
-| `app/colaboradores/views.py:3284-3302` | `pendencias-disputa/` | Pessoas na fila de disputas | ver_painel_situacional | Situação da disputa |
-| `app/colaboradores/views.py:2037-2083` | `beneficios/novo/` | Seletor nominal | editar_beneficios | Ativos |
-| `app/colaboradores/views.py:2159-2187` | `beneficios/exportar/` | CSV de pessoas | ver_beneficios | Competência e situação |
-| `app/colaboradores/views.py:2295-2315` | `beneficios/solicitacoes/` | Pessoas e pedidos | ver_beneficios | Situação |
-
-### Escala — 15
-
-As primeiras 12 linhas são as portas registradas em x_3. Rotas relativas a `/escala/`. `app/escala/urls.py:8-39`, `app/docs/BACKLOG.md:2946`
-
-| Arquivo:linha | Rota | O que mostra ou altera | Permissão | Outro recorte |
-|---|---|---|---|---|
-| `app/escala/views_plano_folgas.py:25-76` | `plano-folgas/` | Pessoas, postos e folgas | ver_escalas | Empresa e posto solicitados |
-| `app/escala/views.py:166-189,267-319` | `tipos/` | Pessoas, contagens e busca | ver_escalas | Filtros opcionais |
-| `app/escala/views.py:357-369` | `tipos/<tid>/colaboradores/` | Nome, matrícula, empresa e posto | ver_escalas | Tipo solicitado |
-| `app/escala/views.py:465-486` | `tipos/<tid>/colaboradores/buscar/` | Pessoas candidatas | ver_escalas | Ativos e disponíveis |
-| `app/escala/views.py:518-546` | `folgas/` | Pessoas e contagens por calendário | ver_escalas | Vínculos do calendário |
-| `app/escala/views.py:390-410` | `tipos/<tid>/excluir/` | Contagens ativas e históricas na recusa | editar_escalas | Tipo solicitado |
-| `app/escala/views_plano_folgas.py:132-176` | `plano-folgas/toggle/` | Prévia e alteração de folga | editar_escalas | ID do vínculo |
-| `app/escala/views_plano_folgas.py:179-252` | `plano-folgas/aplicar/` | Prévia e gravação em lote | editar_escalas | IDs solicitados |
-| `app/escala/views.py:488-514` | `tipos/<tid>/colaboradores/remove/` | Encerra vínculo de pessoa | editar_escalas | Tipo e pessoa solicitados |
-| `app/escala/views.py:609-659` | `folgas/<cid>/aplicar/` | Altera vínculos e células | editar_escalas | Tipo solicitado |
-| `app/escala/views.py:549-605` | `folgas/<cid>/editar/` | Calendário compartilhado e vínculos | editar_escalas | Calendário solicitado |
-| `app/escala/views_wizard.py:95-125` | `tipos/<tid>/wizard/salvar/` | Altera template e vínculos | editar_escalas | Tipo solicitado |
-| `app/escala/services/semana_do_posto.py:232-259` | `/api/mensageria/semana-do-posto/` | Ranking semanal dos postos | Token/IA | Semana |
-| `app/escala/views.py:746-772` | `cadastro-x-realidade/` e `?formato=pdf` | Lista nominal e PDF | ver_escala, singular | Juiz aplicado somente ao botão de revisão |
-| `app/escala/admin.py:30-44` | `/admin/escala/escalacolaborador/` | Pessoas, postos, tipos e datas | Admin Django | Filtros do admin |
-
-### Ponto — 2
-
-| Arquivo:linha | Rota | O que mostra | Permissão | Outro recorte |
-|---|---|---|---|---|
-| `app/ponto/worklist.py:38-99`, `app/colaboradores/views.py:3306-3322` | `/colaboradores/painel-inconsistencias-posto/` | Pessoas e lacunas por posto | ver_inconsistencias | Chamados vivos e escalas ativas |
-| `app/ponto/views.py:3284-3330` | `/ponto/cobertura/disponiveis/` | Pessoas, matrículas e postos de origem | editar_cobertura | Disponibilidade |
-
-### Demais apps — 18
-
-| Arquivo:linha | Rota | O que mostra | Permissão | Outro recorte |
-|---|---|---|---|---|
-| `app/comunicados/views.py:88-135` | `/comunicados/console/` | Seletores de pessoas e postos | gerir_comunicados | Pessoas ativas |
-| `app/ferias/views.py:23-75` | `/ferias/` | Pessoas, saldos e postos | ver_ferias | Empresa e posto opcionais |
-| `app/inteligencia/views.py:25-70,108-110` | `/inteligencia/` | KPIs de postos | ver_dashboard_gestao | Empresa opcional |
-| `app/inteligencia/views.py:201-230,301-316` | `/inteligencia/api/<slug>/` | Listas de postos e pessoas | ver_dashboard_gestao | Empresa opcional |
-| `app/relatorios/views.py:865-921` | `/relatorios/filtro-search/` | Busca de postos e contagens | ver_relatorios | Termo e IDs |
-| `app/relatorios/views.py:1494-1497,1565-1567` | `/relatorios/builder/` | Seletor de postos | ver_relatorios | Empresas da UI |
-| `app/relatorios/views.py:1427,1484-1488,1504-1562` | `/relatorios/builder/?formato=csv/pdf` | Pessoas agrupadas por posto | ver_relatorios | Filtros solicitados |
-| `app/relatorios/views.py:1637-1678,1705-1710` | `/relatorios/ranking-furos/` | Postos, contagens e percentuais | Staff | Empresa |
-| `app/relatorios/views.py:840-863` | `/relatorios/colab-search/` | Busca nominal | ver_relatorios | Termo |
-| `app/folha/views_retrato.py:104-121,258-264,297-303` | `/folha/exportar/retrato/` e `retrato.pdf` | Pessoas e postos do retrato | ver_folha | Empresa e competência |
-| `app/folha/views_gestao.py:21-32,55-69` | `/folha/gestao/` | Pessoas e postos | ver_folha + ver_saude_sistema | Empresa e competência |
-| `app/holerite/views.py:414-463` | `/holerite/celula/<empresa>/<ano>/<mes>/` | Pessoas e postos | ver_folha | Empresa e competência |
-| `app/chamados/services/disputa_emissao.py:351-359,466-476` | `/chamados/meu-atendimento/`, `/api/disputa/perguntas/` | Opções de postos | Colaborador autenticado | Empresa da pergunta |
-| `app/chamados/views_resolver.py:28-31,84-105` | `/chamados/resolver/` | Pessoas, postos e praças da fila | Gestor + ver_saude_sistema | Empresa e filtros |
-| `app/chamados/views_resolver.py:110-124` | `/chamados/resolver/<id>/` | Gaveta nominal | Gestor + ver_saude_sistema | ID solicitado |
-| `app/api/views_mensageria.py:596-638` | `/api/mensageria/saude/` | Ranking de postos | Token/IA | Retrato global |
-| `app/api/views_mensageria.py:1221-1229,1285-1325` | `/api/mensageria/pendencias-cadastro/` | Postos e pessoas com pendências | Token/IA | Cadastro ativo |
-| `app/api/views_mensageria.py:2119-2153` | `/api/mensageria/semana-do-posto/?posto=...` | Pessoas e pendências do posto | Token/IA | Posto escolhido |
-
-### Fechamento do censo
-
-| App | Confirmados |
-|---|---:|
-| Core | 12 |
-| Colaboradores | 22 |
-| Escala | 15 |
-| Ponto | 2 |
-| Comunicados | 1 |
-| Férias | 1 |
-| Inteligência | 2 |
-| Relatórios | 5 |
-| Folha | 2 |
-| Holerite | 1 |
-| Chamados | 3 |
-| API | 3 |
-| **Total** | **69** |
-
-Dos 33 leitores de x_2, todos continuam presentes na classe investigada. A tabela acrescenta 11 portas de x_3 sem duplicar o Plano de Folgas, 17 leitores de core e colaboradores, o detalhe de batida, dois leitores adicionais de escala e cinco dos demais apps. Referências nas linhas acima.
-
-**Já recortados, fora da contagem:**
-
-- Dashboard do supervisor. `app/core/views.py:341-358`
-- Diagnóstico da gaveta do colaborador. `app/colaboradores/views.py:3222-3227`
-- Rescisões e histórico de rescisões. `app/folha/views_rescisao.py:29-109`, `app/folha/views_gestao.py:84-88`
-- Seleção de pessoas para troca de plantão. `app/ponto/views_troca_de_plantao.py:15,49`, `app/ponto/services/troca_de_plantao.py:47-55`
-
-Os leitores novos comprovados incluem Gestão de Campo, Resolver e Folha Gestão. A data de nascimento das demais omissões do mapa anterior [nao verificado]. `app/docs/BACKLOG.md:3051,3056,3060`
-
-## 3. O CADASTRO DE BASE AINDA É PRECISO?
-
-**Sim, para cumprir o produto de 03/12. A primeira fatia pode usar o cadastro de postos já existente.** `app/docs/BACKLOG.md:2946`, `app/colaboradores/models.py:646-664`
-
-| Questão | Resposta |
-|---|---|
-| Onde se guarda supervisor → posto? | `PostoSupervisor.supervisor`, `posto` e `ativo`. O par é único. `app/colaboradores/models.py:646-664` |
-| Tem vigência por data? | Tem `criado_em` e estado ativo/inativo, sem intervalo de vigência da atribuição. `app/colaboradores/models.py:646-664` |
-| Onde se guarda conta → supervisor? | `LigacaoConta.usuario`, `colaborador`, `inicio` e `fim`. Essa ligação identifica quem usa a conta. `app/colaboradores/models.py:670-687` |
-| Quem escreve? | Gestão de Campo, pela porta protegida por `gerir_usuarios`, usando o escritor de estrutura. `app/core/views_supervisao_campo.py:140-208`, `app/colaboradores/services/estrutura.py:250-301,325-375` |
-| O juiz pode ler dali? | Sim. Já lê `PostoSupervisor` no ramo `supervisor_posto`. Precisa respeitar o dono efetivo que a Gestão de Campo reconhece, inclusive vínculos antigos duplicados e desligamentos. `app/colaboradores/mixins.py:221-229`, `app/colaboradores/services/estrutura.py:146-162` |
-
-**O cuidado decisivo:** a conta de gestão ligada pela Gestão de Campo é diferente do login cadastral do colaborador. A ligação exige conta sem `user.colaborador`, enquanto o juiz de supervisor de posto procura justamente `user.colaborador`. `app/colaboradores/services/estrutura.py:310-322`, `app/colaboradores/mixins.py:154-179,221-229`
-
-O cadastro de usuários oferece Supervisão, DP, Chefe e [nome]. O perfil Supervisor de Posto existe no cadastro de colaboradores. `app/core/views_usuarios.py:35-59`, `app/colaboradores/models.py:283-290`
-
-Portanto, o cadastro de campo já resolve a atribuição individual de postos. O cadastro de base continua necessário para representar:
-
-- Uma base com nome e várias praças.
-- Uma conta responsável por várias bases.
-- A entrada automática de um posto novo pela sua praça.
-- O aviso de supervisão sem base e o tratamento gerencial de praças indefinidas.
-
-`app/docs/PROMPTS.md:3417`, `app/docs/BACKLOG.md:2946`, `app/colaboradores/models.py:177-190,221-237`
-
-Sem o cadastro de base, perderíamos essas quatro capacidades previstas no aval original.
-
-## 4. CONTRATO DA MENOR PRIMEIRA FATIA
-
-**13 portas, teto de duas voltas, com isolamento do perfil de posto existente.** A ampliação para contas de gestão vinculadas pelo campo depende da escolha de Ronald sobre o perfil limitado. `app/docs/BACKLOG.md:2946`, `app/core/views_usuarios.py:35-59`, `app/core/ia_acoes.py:34-69`
-
-### Origem única
-
-O universo de pessoas vem de `get_colaboradores_visiveis`, e o de postos de `get_postos_visiveis`. Ambos já existem. A origem da atribuição individual é o cadastro de supervisão existente, com a semântica do dono efetivo. `app/colaboradores/mixins.py:200-265`, `app/colaboradores/services/estrutura.py:146-162`
-
-É indispensável conferir também o posto do vínculo de escala. Hoje o juiz de pessoas lê o posto cadastral, enquanto o vínculo de escala guarda seu próprio posto. O RED inclui uma pessoa cadastrada no posto A, mas escalada no B. `app/colaboradores/mixins.py:258-260`, `app/escala/models.py:1007-1009`, `app/escala/views_plano_folgas.py:68-76`
-
-### Portas e RED contratados
-
-| Porta | RED obrigatório proposto |
-|---|---|
-| 1. GET `plano-folgas/` | Supervisor de A recebe somente pessoas, postos e folgas permitidos. Forçar B no endereço retorna recusa sem dados de B. `app/escala/views_plano_folgas.py:37-76` |
-| 2. GET `tipos/` | HTML, HTMX, pesquisa nominal, contagens e opção de escala em uso respeitam o recorte. `app/escala/views.py:166-189,267-319` |
-| 3. GET `tipos/<tid>/colaboradores/` | JSON contém somente pessoas autorizadas. `app/escala/views.py:357-369` |
-| 4. GET `tipos/<tid>/colaboradores/buscar/` | Buscar nome de pessoa de B devolve zero resultados. `app/escala/views.py:465-486` |
-| 5. GET `folgas/` | Nomes e contagens por calendário respeitam o recorte. `app/escala/views.py:518-546` |
-| 6. POST `tipos/<tid>/excluir/` | Recusa de exclusão sem revelar contagens de vínculos alheios e sem excluir definição compartilhada. `app/escala/views.py:390-410` |
-| 7. POST `plano-folgas/toggle/` | ID de B recusado na prévia e na confirmação, sem gravação. `app/escala/views_plano_folgas.py:132-176` |
-| 8. POST `plano-folgas/aplicar/` | Lote contendo A e B é recusado integralmente. `app/escala/views_plano_folgas.py:179-252` |
-| 9. POST `tipos/<tid>/colaboradores/remove/` | ID forjado de pessoa de B não encerra vínculo. `app/escala/views.py:488-514` |
-| 10. POST `folgas/<cid>/aplicar/` | Calendário aplicado a tipo compartilhado com B é recusado antes de qualquer escrita. `app/escala/views.py:609-659` |
-| 11. GET/POST `folgas/<cid>/edita
-
-[truncado em 20000 de 24449 caracteres]
-
-## 26/12 19:15 · sessao 889345d2e0fb · - · - · origem=Ronald (tmux)
-
-55 entradas. VENCIDA 31 | ARQUIVO 2 | LEI 0 | PALAVRA 6 | OBRA 9 | PROVA 5 | SO-ORDEM 2.
-
-NOTURNO-NAO-APURADO | DIFF e5c | 21/12 11:35 | VENCIDA | logs/NOTURNO-NAO-APURADO/sonda_diff_e5c/r.rc:1 rc=0 às 11:50:04; colher o mérito.
-
-O-OUTBOX-PUSH-ANTES-DO-COMMIT | prova de ato desfeito com push | 19/12 19:27 | PROVA | alcance inicial zero; [nao verificado: prova de ato desfeito]. [nao verificado]
-
-O155 | gerador da O50 e passivo com ! próprio | 17/12 11:19 | PALAVRA | O50 fechada sem construir, 214 células na lista DP; o contador depende de retirar células pós-demissão, passivo requer ! (app/docs/BACKLOG.md:1527,1622).
-
-O175 | verif_c3 | 13/12 07:45 | VENCIDA | logs/O175/verif_c3/r.rc:1 rc=0 07:48:32; pouso 62519ac61.
-
-ORACULO-E6-43-DEFEITOS | limite Codex até 10/12 04:27 | 10/12 04:27 (prazo) | VENCIDA | data passou; PROXIMO de 12/12 já registra aposentadoria; [nao verificado: linha do PROXIMO]. [nao verificado]
-
-ORFAS-VOLTOU | O38 e REABRIR-QUESTIONARIO-DESTRUTIVO | 20/12 12:29 | ARQUIVO | app/chamados/services/fio.py e modal_fio.html em comum (app/docs/RELATO.md:4640); O38 pousou, REABRIR encerrou sem pouso; [nao verificado: resolução da condição de pouso da REABRIR].
-
-ORIGEM-DISPUTA-S84-RETRO | pouso_k1 | 13/12 16:56 | VENCIDA | logs/ORIGEM-DISPUTA-S84-RETRO/pouso_k1/r.rc:1 rc=0, pouso 23528f0b5.
-
-PAR-PELO-TURNO | resposta Ronald | 17/12 14:49 | PALAVRA | PAR encerrada sem pouso por aval PAR-ENCERRA-1712-1430, donas definidas (app/docs/BACKLOG.md:3377, app/docs/RELATO.md:15241); retirar da lista de vivas.
-
-PECA-E-PISTA-1312-2100 | PETREA wrapper e disjuntor | 13/12 21:02 | VENCIDA | fatia wrapper/disjuntor/selo pousada 4ea9994d6 em 18/12 20:07 (app/docs/BACKLOG.md:3028).
-
-PETREA-WRAPPER-SALDO | entrada de obra | 19/12 23:09 | VENCIDA | logs/PETREA-WRAPPER-SALDO/entrada/r.rc:1 rc=0; fechada sem obra (app/docs/BACKLOG.md:3403).
-
-PILHA-DA-BATIDA-RECALCULO-INLINE | LISTA e CAMPO | 26/12 19:06 | SO-ORDEM | deixar a vez expressa no aval; chave segue subordinada a Ronald (app/docs/CORTES.md:2212-2213).
-
-PORTA-DO-EXPORT-SEM-BECO | pouso_e1 | 18/12 08:37 | VENCIDA | logs/PORTA-DO-EXPORT-SEM-BECO/pouso_e1/r.rc:1 rc=0, pouso b488a493a.
-
-PORTA-MEDE-A-QUE-VAI-SAIR | carimbo da porta de 23/12 | 22/12 19:45 | PROVA | carimbo de 22/12 tinha uma divergência; [nao verificado: carimbo de 23/12] (app/docs/RELATO.md:259).
-
-POUSO-REGRAVA | pouso da frase na skill | 22/12 19:45 | VENCIDA | logs/POUSO-REGRAVA-NA-SKILL/pouso_1/r.rc:1 rc=0, a34ccafb6 no ar em 22/12 22:07 (app/docs/BACKLOG.md:1420).
-
-PUBLICADOR-NUMA-PASSADA | inteira cj2 dos SELOS-LENTOS | 20/12 10:06 | OBRA | logs/SELOS-LENTOS-CENSO-300/inteira_cj2/r.rc:1 rc=9; falta prova exitosa do comboio; PISTA-PESO fechada posteriormente (app/docs/BACKLOG.md:2950).
-
-PWA-CIRCULO-TEXTO-INTERVALO | pouso_reg6 da ESMERIL | 26/12 17:15 | OBRA | janela exclusiva do registro impede junção na main; falta rc do pouso (app/docs/BACKLOG.md:3044; [nao verificado: pouso_reg6]).
-
-Q-VIVAS-LEITORES-SEM-JUIZ | pouso_ja14 | 20/12 18:13 | VENCIDA | logs/Q-VIVAS-LEITORES-SEM-JUIZ/pouso_ja14/r.rc:1 rc=0, pouso 02f8a79ea (app/docs/BACKLOG.md:1736).
-
-RC1-2-VENCENDO-EXCLUI-VENCIDO | entrada_c1 | 12/12 21:23 | VENCIDA | rc=0 colhido 21:25, 0 afetados (app/docs/RELATO.md:10600); a última linha do PROXIMO diz nada.
-
-RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER | ordem dos escritores de ausência | 30/11 00:51 | VENCIDA | LOST-UPDATE 1b3b1f618 e DP-LOTE d0c687aea no ar; passou a saída simples sem obra própria (app/docs/BACKLOG.md:833,2537,2715).
-
-REGUA-DO-PERIODO | construtor_c1 da dona | 17/12 12:12 | VENCIDA | logs/REGUA-DO-PERIODO-VEM-DA-ESCALA-DE-HOJE/construtor_c1/r.rc:1 rc=0 às 12:23:00.
-
-RELATO-ENXUTO-1212-1305 | pouso CRON | 12/12 13:15 | VENCIDA | CRON pousada 8efc5be9a em 12/12 (app/docs/BACKLOG.md:886), embora o r.rc antigo não exista.
-
-REMEDE-FIM-DE-FESTA-0412 | pouso da E4B | 04/12 23:16 | VENCIDA | dd003c450 pousado, r.rc=0, deploy OK (app/docs/RELATO.md:6708); ainda conferir a célula de contrato (app/docs/BACKLOG.md:850).
-
-RESOLVER-F1 | smoke do Ronald | 22/12 12:18 | PALAVRA | smoke nominal falta demonstrar (app/docs/BACKLOG.md:2592).
-
-ROTULO-APLICADA-SEM-BATIDA | pouso O38 | 20/12 12:47 | VENCIDA | a682f237e em 21/12, obra fechada com O38 (app/docs/BACKLOG.md:2547).
-
-SAIDA-NOTURNA-NO-DIA-CERTO | K1 ORDEM-CADASTRO-CELULA | 21/12 07:50 | VENCIDA | K1 no ar em bdf65214a e 2f0783f3f, 23/12 21:38 (app/docs/BACKLOG.md:2235).
-
-SELO-ALARME-NO-BWRAP-1212-0058 | construtor_c1 | 12/12 00:59 | VENCIDA | logs/SELO-ALARME-NO-BWRAP-1212-0058/construtor_c1/r.rc:1 rc=0, absorvida pela LIMPEZA-2 [nao verificado: linha PROXIMO].
-
-SELO-LE-O-RELATO-ROTACIONADO | volta_c2 | 06/12 19:54 | OBRA | rc=1 por selo de alarme; c3 depois também rc=1 por host, espera cura dos selos (app/docs/RELATO.md:6892,6903,6928). Falta prova exitosa da volta.
-
-SELO-PERFORMANCE-RESPOSTA-NO-FUTURO | inteira_c49b da SAIDA | 13/12 05:13 | VENCIDA | logs/SAIDA-NOTURNA-NO-DIA-CERTO/inteira_c49b/r.rc:1 rc=0; pouso a4ef445af (app/docs/BACKLOG.md:3011).
-
-SELO-SO-QUANDO-MUDA-1212-0840 | construtor_c2 | 12/12 09:34 | VENCIDA | logs/SELO-SO-QUANDO-MUDA-1212-0840/construtor_c2/r.rc:1 rc=0; e2132d093.
-
-SELOS-DE-HOST-VERMELHOS-NO-MAIN | volta_o1 dos SELOS-LENTOS | 18/12 02:15 | OBRA | logs/SELOS-LENTOS-CENSO-300/volta_o1/r.rc:1 rc=1; falta prova verde dessa volta.
-
-SELOS-LENTOS | inteira_k1 do comboio de host | 13/12 13:26 | VENCIDA | logs/SELOS-DE-HOST-VERMELHOS-NO-MAIN/inteira_k1/r.rc:1 rc=0; pouso 9a9ce8eb9 (app/docs/BACKLOG.md:1544).
-
-SITUACAO-LEITOR-CRU | inteira_pouso_c11_p2 | 03/12 19:21 | VENCIDA | logs/SITUACAO-LEITOR-CRU/inteira_pouso_c11_p2/r.rc:1 rc=0 cert=0; pouso c06ed46c7.
-
-SMOKE-NAVEGADOR-NAO-FECHA | pouso da LISTA | 26/12 16:04 | OBRA | leitura do veredito e encerramento do navegador; RELATO registra arquivo da GAVETA em comum (app/docs/RELATO.md:24138,24217); [nao verificado: nome exato do arquivo].
-
-SMOKE-PRAZO-CURTO-DEMAIS | inteira_comboio4 | 13/12 07:19 | VENCIDA | logs/INTERVALO-ABAIXO-DO-MINIMO-1112-0912/inteira_comboio4/r.rc:1 rc=0; pouso 67bf17b71 (app/docs/BACKLOG.md:3012).
-
-SUITE-POR-IMPACTO | decisão Ronald | 05/12 10:52 | PALAVRA | tentativa congelada no CORRIGE-NOITE-0512-1050; [nao verificado: novo aval]. [nao verificado]
-
-TELA-DO-COLAB-NAVEGADOR-V2 | aval novo | 23/12 02:27 | PALAVRA | volta encerrada, bloqueios permanecem; [nao verificado: novo aval].
-
-TELA-VOLTA-AO-CONTEXTO | final_c6d | 04/12 02:50 | VENCIDA | logs/TELA-VOLTA-AO-CONTEXTO/final_c6d/r.rc:1 rc=0 APROVADO; pouso 7869d27e3.
-
-TESTE-RETRATADA-INTERMITENTE | inteira_p1b da ORFAOS | 17/12 00:05 | VENCIDA | logs/ORFAOS-DOS-CENSOS-DE-HOST/inteira_p1b/r.rc:1 rc=0; pouso 242458ef5 (app/docs/BACKLOG.md:3389).
-
-TIPO-NA-FONTE | pouso ATELA e RED item 3 | 06/12 17:03 | PROVA | ATELA pousada effbd15e4 (app/docs/BACKLOG.md:2314); falta provar o RED específico que lê a porta da ata (app/docs/RELATO.md:6744; [nao verificado: RED]).
-
-TOLERANCIA-SEM-LEITOR | INTERVALO na valoração da pausa | 17/12 14:35 (topo 20/12) | VENCIDA | teto da pausa batida no ar d45c06645 em 22/12; INTERVALO fechada (app/docs/BACKLOG.md:1867,2962).
-
-TRAVA-DA-VM-POR-CHEGADA | construtor_t2 ESMERIL | 20/12 21:58 | VENCIDA | logs/ESMERIL-DA-FABRICA/construtor_t2/r.rc:1 rc=0 22:07:44.
-
-TRIAGEM-DAS-PENDURADAS | Codex leitura | 30/11 01:03 | VENCIDA | r.rc=0 01:13, aplicada em b6d106c7d (app/docs/RELATO-ARQUIVO.md:58192,58219).
-
-TRIAGEM-TOPO-1212-1820 | aval corrigido Ronald | 12/12 18:21 | PALAVRA | substituído pelo 1826; nada marcado pelo próprio aval (app/docs/BACKLOG.md:3400).
-
-TRIAGEM-TOPO-1212-1826 | confere/r.rc | 12/12 18:28 | VENCIDA | logs/TRIAGEM-TOPO-1212-1826/confere/r.rc:1 rc=0; aval superado (app/docs/BACKLOG.md:3399).
-
-TRIAGEM-TOPO-1212-1951 | confere/r.rc | 12/12 19:56 | VENCIDA | logs/TRIAGEM-TOPO-1212-1951/confere/r.rc:1 rc=0; fechada com 10 marcas (app/docs/BACKLOG.md:3395).
-
-TXT-RESCISAO-DOMINIO | parte A da FOLHA-GESTAO-ETAPA-2 | 26/12 14:15 | OBRA | usa a lista/gaveta da mesma tela, reorganizada pela parte A; app/folha/views_gestao.py:41-45,84-88 e app/docs/CORTES.md:2208-2209.
-
-UI-GAVETA-ESCRITOR-UNICO | caso real | 18/12 22:38 | PROVA | 1 candidato em 90 dias; falta caso de erro demonstrado (app/docs/BACKLOG.md:3418).
-
-UI-PILULA-HE-CENTRAL-COMPETENCIA-EM-FECHAMENTO | main congelada por COBPARC e O10-D | 17/12 06:40 | VENCIDA | prazo alternativo de 17/12 08:00 passou; 103884bac no ar (app/docs/BACKLOG.md:2316).
-
-UI-RESCISAO | SMOKE e fila de pousos vazia | 06/12 18:16 | SO-ORDEM | deixar até conferir a fila; SMOKE pousou 557110fab (app/docs/BACKLOG.md:860); [nao verificado: fila vazia].
-
-V3-BATERIA-DE-CASOS-PELA-REGRA | O280 | 26/12 11:23 | OBRA | turno aberto com crédito depende da cura O280, motor de cálculo e produtor do período (app/docs/BACKLOG.md:1780,1782).
-
-VAO-DA-JORNADA-JUIZ | contratos estruturais 20/20 | 05/12 18:30 | PROVA | a fatia restante da ESMERIL-V2 ainda requer 20/20 e ! motor (app/docs/BACKLOG.md:2437).
-
-VIGIA-ORFAS-NO-ESTADO | ordem dos instrumentos | 30/11 00:51 | ARQUIVO | bin/relato.sh em comum com PUBLICADOR-NUMA-PASSADA (app/docs/BACKLOG.md:2225,3392; bin/relato.sh:50-53).
-
-VINCULO-DE-HOJE-FORA-DO-CENSO | host_t3 ESMERIL | 21/12 06:22 | OBRA | logs/ESMERIL-DA-FABRICA/host_t3/r.rc:1 rc=9; falta cura do censo no teto e volta verde.
-
-VOLTA-DO-MEIO-1212-0032 | volta_c80 da FOLHA | 12/12 00:36 | OBRA | logs/FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO/volta_c80/r.rc:1 rc=1; falta resultado esperado apesar do próprio pouso 6d4b3f393.
-
-WIZARD-FASE-ALCANCA-A-NAO-EXPORTADA | pouso_e2 | 18/12 03:20 | VENCIDA | logs/WIZARD-FASE-ALCANCA-A-NAO-EXPORTADA/pouso_e2/r.rc:1 rc=0; pouso 283c6f0a1.
-
-_7232 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7235 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

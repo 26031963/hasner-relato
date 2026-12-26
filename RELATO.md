@@ -1,4 +1,4 @@
-PAREI: censo-CRON-NAO-CABE-SOMBRA-155-MIN | espera Codex
+PAREI: ! CRON-NAO-CABE-SOMBRA-155-MIN encurtar o ensaio da madrugada | espera Ronald | (20:43 26/12, item (4) do GRADE-DA-MADRUGADA-25-MIN-2612-1940; leitura em logs/CRON-NAO-CABE-SOMBRA-155-MIN/contrato_b/r.md; a grade dos cinco horarios segue em construcao e nao espera esta resposta) O ensaio subiu 1.358 s entre 15 e 26/12 (7.748 -> 9.106). Mais da metade, 701 s, e um comando so: o selo que compara tela, PDF, fechamento e TXT, de 629 para 1.330 s. Ele mede toda competencia ainda nao entregue; em 26/12 mediu a 12 e a 01 nas tres empresas. O degrau apareceu em 22/12, logo depois da virada; antes, ele ja tinha caido de 1.199 s em 03/12 para 677 em 05/12 (o dia da entrega da 11 nao foi conferido). Entao parte da subida deve sair sozinha com o TXT da 12. Com a ponte cabe ensaio de ate 10.000 s e a pior noite recente foi 9.139: no ritmo dos ultimos 11 dias dura cerca de 7 noites; sem o degrau, cerca de 14. PERGUNTA: espero o TXT da 12 e meco de novo, ou abro ja a economia de HE e CXR? (a) ESPERAR e medir na noite seguinte ao TXT da 12, sem construir nada; se a conta recusar antes, o crontab instalado segue valendo e so cron novo espera [recomendado: nao toca a folha]. (b) ABRIR JA duas voltas em HE e CXR: 15,4 min por noite na medida de 23/12, conservando o calculo antigo onde ha dois vinculos no mesmo dia; mexe em codigo que decide hora extra, e o ganho depois dessa protecao nao foi medido (a recomendada do Codex). As outras saidas e os numeros estao na secao 6 do contrato
 
 RESPONDIDA por Ronald (20:35 26/12, avais RETOMA-VAGA e COLHE-AUTO: colher, despachar e rearmar; o contexto segue): antes: PAREI: ! CLEAR | espera Ronald
 
@@ -19649,6 +19649,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**26/12 20:43:03 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:ce59f249ab (7287 car., na trilha privada)
+
 **26/12 20:36:22 disjuntor (NEGOU CENSO)** -- agente principal -- Agent general-purpose -- alvo sha1:d0c40722d5 (46 car., na trilha privada)
 
 **26/12 19:52:13 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:b08458a9f5 (54 car., na trilha privada)
@@ -24508,3 +24510,13 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 20:40 colhido CENTRAL-DE-ACAO-GAVETA p19/r1/r.rc (20:22 rc=0), p19/defeitos/r.rc (20:35 rc=1) e p19/verif/r.rc (20:35 rc=3): 251 testes verdes, 18 de 20 defeitos pegos; faltam testes para v_sem_porta_libera e v_aviso_escondido
 - 20:40 DESPACHO CENTRAL-DE-ACAO-GAVETA: so os dois testes -> Codex construtor (construtor_v3c)
 - 20:40 colhido GESTAO-DE-CAMPO-PAGINA-UNICA l2/r2/r.rc (20:35 rc=0): os quatro defeitos caem; o construtor do lote 3 abriu
+- 20:43 colhido CRON-NAO-CABE-SOMBRA-155-MIN contrato_b/r.rc (20:38 rc=0): os sete comandos que mais crescem explicam 82,5% da subida; o selo dos leitores, sozinho, 51,6%, em degrau de 22/12. A sessao achou no codigo o motivo provavel que o Codex deixou em aberto: ele mede a competencia anterior enquanto ela nao e entregue (he_pendente_lavrado.py, competencias_a_lavrar), e hoje mede duas. Pergunta no topo
+- 20:43 colhido EC141-JORNADA-42H-1012-1110 txt12_l1/r1/r.rc (20:37 rc=0): 1166 testes verdes e os 43 defeitos caem
+- 20:43 colhido EXAME-NOTURNO-SEM-VEREDITO v2/verif/r.rc (20:41 rc=0): bloqueia 2, fila 11. A noite ainda morre sem relatorio se o import do harness falhar, ou se a ultima linha for cortada no meio de um acento. Teto de 2 voltas consumido
+- 20:43 LACO EXAME-NOTURNO-SEM-VEREDITO: dois verificadores seguidos com bloqueio e teto estourado -> Codex leitura decide entre reduzir e encerrar (v2/laco); sem construcao ate la
+- 20:45 CHAMADO-INTERNO-NA-GAVETA-DO-COLAB fatia 2: leitura final APROVADA (final/laudo_e1.md), sem bloqueio. Pouso armado atras da bateria de selos (e1/pouso_v1) e a sonda de leitura atras dele (e1/depois). Corrigido antes de largar, sem tocar a arvore: a mensagem agora diz que a linha "No app dele agora: Chamados" do painel do colaborador tambem cai, e o lancador confere de novo se ha merge aberto depois de esperar
+- 20:45 FILA (achado da leitura final, anterior a obra, dona CHAMADO-INTERNO-NA-GAVETA-DO-COLAB (B)): app/api/views.py:1032 carimba as mensagens como lidas antes de rele-las em :1114-1118, e por isso o "novo" e o nao lido por chamado do app saem sempre zerados. Lido no codigo, nao executado
+- 20:47 colhido EXAME-NOTURNO-SEM-VEREDITO v2/laco/r.rc (20:46 rc=0): ENCERRAR
+- 20:47 DECIDIDO PELA LEI ENTRADA-DE-OBRA (3) e (5): EXAME-NOTURNO-SEM-VEREDITO encerra por aviso, sem pouso: teto de 2 voltas consumido e 2 bloqueios de pe | contestavel. O que fica como esta: a noite segue sem relatorio quando o exame passa do prazo, e nada disso toca folha. O codigo esta em refs/rescaldo/exame-noturno-v2 (e83a5b418), 35 testes e 37 defeitos pegos. Para reabrir faltam dois consertos pequenos: o noturno nao depender do harness para abrir, e ler a ultima linha sem quebrar num acento cortado
+- 20:47 colhido EC141-JORNADA-42H-1012-1110 construtor_txt12_l2/r.rc (20:45 rc=0): lote 2 gravado em dbfeb7313. Lido o diff: a soma, o julgamento, a trava e o aviso como o aval pede. Um desvio: a tela de tipos passou a mostrar so situacao ativo, e perderia 16 das 570 pessoas de hoje (11 afastadas, 5 desligadas com vinculo no dia), medido em producao so leitura
+- 20:47 DESPACHO EC141-JORNADA-42H-1012-1110: a tela volta a mostrar todas, e so o filtro novo conta ativas -> Codex construtor (construtor_txt12_l2b)
