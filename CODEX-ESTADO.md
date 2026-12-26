@@ -1,7 +1,70 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 12:48** · publicado em **26/12/2026 12:49** (UTC-3)
+> Ultima resposta processada: **26/12/2026 12:50** · publicado em **26/12/2026 12:54** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 12:50 · sessao bc15105bfc1e · CENTRAL-DE-ACAO-GAVETA · construtor · origem=Code
+
+RESUMO: achado | proximo: devolver ao Ronald os saldos fora do lote e encaminhar os REDs ao Code | onde: app/core/tests/test_smoke_resolver.py:305
+
+## Decisões
+
+- **A-1 — B1:** predicado único exige módulo, ausência de GLPI, tipo e hora da tentativa. Oferta e POST compartilham o critério. `app/chamados/services/acoes_chamado.py:27`, `app/chamados/services/resolver_caso.py:247`, `app/chamados/views_resolver.py:272`. Testes em `app/chamados/tests/test_resolver_atos.py:39` e `:57`.
+- **A-2 — B5:** HE avulsa reconfere estado e minutos vistos dentro da transação, após a trava do colaborador. Preserva decisões concorrentes. Invertida a expectativa defeituosa nas últimas linhas do teste do lote antigo. `app/chamados/services/resolver_he.py:85`, `app/chamados/services/resolver_he.py:144`, `app/chamados/tests/test_resolver_atos.py:391`.
+- **A-3 — B13:** retirado `ausencia.dias`. O teste confere as datas abrangidas pelo documento. `app/chamados/services/resolver_caso.py:172`, `app/chamados/tests/test_resolver_decide.py:748`.
+- **A-4:** retirados o atomic redundante do fio e a conferência duplicada do período. Os testes existentes cobrem rollback, fio legado e período da gaveta. `app/chamados/services/fio.py:1137`, `app/chamados/views_resolver.py:217`, `app/chamados/tests/test_resolver_decide.py:141`, `:183` e `:693`.
+- **A-5:** primeiro callback da transação desarma a limpeza da foto após o commit. Acrescentado teste com `TransactionTestCase`. `app/chamados/views_resolver.py:295`, `app/chamados/tests/test_resolver_atos.py:132`.
+- **A-6:** acrescentada a conferência do conteúdo visto nas decisões de pergunta, GPS e exceção. Retirados também os minutos sem leitor do conjunto de dias oferecidos para ciência em lote. `app/chamados/services/fio.py:922`, `:1007` e `:1036`, `app/chamados/services/resolver_he.py:42`. Testes em `app/chamados/tests/test_resolver_atos.py:166`, `:179`, `:195` e `:212`.
+
+## Varredura dos atos
+
+| Ato | Conferência no POST |
+|---|---|
+| Responder e encerrar | Chamado vivo, área e transição. `app/chamados/services/fio.py:1138` |
+| Confirmar, corrigir e recusar pergunta | Alvo, resposta vigente e conteúdo visto. `app/chamados/services/fio.py:1007`, `:1036` |
+| Aceitar GPS, advertir e recusar | Módulo, contexto visto e vínculo da batida. `app/chamados/services/fio.py:919`, `app/chamados/services/acoes_chamado.py:321` |
+| Aprovar exceção | Predicado compartilhado e contexto visto. `app/chamados/views_resolver.py:272` |
+| HE avulsa | Estado e minutos reconferidos sob trava. `app/chamados/services/resolver_he.py:144` |
+| Ciência em lote | Período, universo e estado vigente, conforme o contrato existente. `app/chamados/services/resolver_he.py:106` |
+| Aplicar ou recusar proposta | Assinatura e vínculo recalculados. `app/chamados/services/proposta_no_fio.py:96` |
+| Troca de plantão | Conferência recalculada no POST. `app/ponto/views_troca_de_plantao.py:92` |
+| Aprovar ou rejeitar ausência | A porta reconfere status e permissão. Os dias abrangidos podem mudar desde a abertura da gaveta. Saldo fora do lote. `app/ponto/views.py:2777`, `:2885` |
+| Aceitar folga, corroborar e realocar | As portas antigas leem a sugestão ou o destino vigente. Falta vinculá-los ao que foi mostrado. Saldo fora do lote. `app/chamados/views.py:470`, `app/chamados/services/limbo_folgas.py:74` |
+| Cobrar | Área, competência e limite diário conferidos. Falta reconferir o lado e a vigência do chamado. Saldo fora do lote. `app/chamados/views_cobrar.py:24` |
+
+### Contexto e parâmetros
+
+Os novos campos vistos têm leitores nos POSTs. Os campos genéricos dos formulários são consumidos pelo template. `app/chamados/views_resolver.py:274`, `:325`, `app/chamados/services/fio.py:1007`, `app/templates/chamados/partials/_resolver_pessoa.html:128`.
+
+**Achado residual:** `diferenca` possui consumidores exclusivamente de teste. A produção consome `diferenca_json`. Sua retirada exige ajustar também um teste fora dos arquivos autorizados. `app/chamados/views_resolver.py:250`, `app/templates/chamados/partials/_resolver_pessoa.html:5`, `app/core/tests/test_smoke_resolver.py:379`.
+
+## REDs e mutantes
+
+Motivos previstos pela leitura da BASE. Execução dos REDs e mutantes **[nao verificado]**.
+
+| Teste | Por que falha na BASE | Mutante a eliminar | [nao verificado]
+|---|---|---|
+| `app/chamados/tests/test_resolver_atos.py:39` | A oferta aceita o módulo com GLPI. | Retirar GLPI do predicado. |
+| `app/chamados/tests/test_resolver_atos.py:57` | A abertura normal sem GLPI pode entrar na aprovação de batida. | Retirar a exigência de tipo ou hora. |
+| `app/chamados/tests/test_resolver_atos.py:391` | Ciência avulsa substitui a autorização de outro admin. | Retirar a comparação do estado vigente. |
+| `app/chamados/tests/test_resolver_atos.py:418` | Autorização avulsa substitui ciência ainda não vista. | Retirar a comparação do estado vigente. |
+| `app/chamados/tests/test_resolver_atos.py:431` | A decisão grava os novos minutos sem que o admin os tenha visto. | Retirar a comparação dos minutos. |
+| `app/chamados/tests/test_resolver_atos.py:444` | O formulário sem os campos vistos é aceito. | Retirar a guarda de página desatualizada. |
+| `app/chamados/tests/test_resolver_atos.py:456` | O último dia decidido pode desaparecer do universo antes do clique repetido. | Retirar o retorno idempotente anterior à leitura dos minutos. |
+| `app/chamados/tests/test_resolver_atos.py:475` | A autorização legítima funciona, mas o formulário não transporta o estado e os minutos vistos. | Retirar os campos ou impedir a autorização sobre ciência vista. |
+| `app/chamados/tests/test_resolver_atos.py:132` | A exceção posterior ao commit executa a limpeza da foto gravada. | Retirar o primeiro callback de commit. |
+| `app/chamados/tests/test_resolver_atos.py:166` | A aprovação utiliza a tentativa alterada após a leitura. | Retirar a comparação do contexto da exceção. |
+| `app/chamados/tests/test_resolver_atos.py:179` | O GPS pode ser decidido sobre contexto alterado. | Retirar a comparação do contexto de GPS. |
+| `app/chamados/tests/test_resolver_atos.py:195` | O despachante admite decisão de GPS em módulo incompatível. | Retirar a guarda de módulo. |
+| `app/chamados/tests/test_resolver_atos.py:212` | O administrador decide sobre a nova resposta do colaborador usando o formulário anterior. | Retirar as comparações da resposta vista. |
+
+## Bloqueio de integração
+
+O smoke legado envia POSTs montados manualmente, sem copiar os campos ocultos da gaveta. A autorização de HE passará a ser recusada nessa condição, assim como as decisões de pergunta sem o conteúdo visto. Esse arquivo está fora da lista autorizada. `app/core/tests/test_smoke_resolver.py:305`, `:339`, `:373`, `:427`.
+
+O percurso HE do smoke autorizado já exige os campos efetivamente enviados pelo navegador. `app/core/tests/test_smoke_resolver_portas.py:161`.
+
+**Verificação local:** análise sintática dos nove arquivos modificados e `git diff --check` concluídos. Suíte, execução dos REDs, mutantes e certificação pelo opus **[nao verificado]**. [nao verificado]
 
 ## 26/12 12:48 · sessao f43a0fc28c19 · CENTRAL-DE-ACAO-GAVETA · construtor · origem=Code
 
@@ -2377,44 +2440,4 @@ Pela leitura, a igualdade é esperada nas duas aberturas (views_resolver.py:218-
 Mutante proposto: acrescentar uma consulta por caso em `da_pessoa` (services/resolver.py:191).  
 G-3: somente o teste indicado mudou. Suite e mutante [nao verificado]. [nao verificado]
 
-## 26/12 08:36 · sessao ffd0a80c5179 · - · - · origem=Ronald (tmux)
-
-D pode medir desligados pela função `dias_na_janela(colaborador, ini, fim, ano, agora)`, passando a demissão como fim do período. O mensal e essa função utilizam o mesmo montador de HE. `app/ponto/services/he_pendente_lavrado.py:76-89`, `app/folha/porta_export.py:537-548`.
-
-```python
-dias = dias_na_janela(c, ini, demissao, ano, agora)  # app/ponto/services/he_pendente_lavrado.py:76
-
-pendencias = pendencias_he_da_janela(
-    [d for _, d in dias], ini, demissao, c.pk
-)  # app/folha/porta_export.py:157
-
-estados = estado_por_dia(
-    [c.pk], ini, demissao
-)  # app/ponto/services/gestao_he.py:69
-
-sem = {
-    p["dia"]: p["minutos_do_dia"]
-    for p in pendencias
-    if estado_do_dia(estados, c.pk, p["dia"]) == "sem_decisao"
-}  # app/ponto/services/gestao_he.py:98
-
-acima = dias_acima_do_limite_sem_decisao(
-    pendencias, int(c.empresa.limite_decisao_he_min or 0), estados
-)  # app/folha/porta_export.py:207
-
-medida = {
-    "pessoas": int(bool(sem)),
-    "dias": len(sem),
-    "minutos": sum(sem.values()),
-    "pessoas_acima": int(bool(acima)),
-    "dias_acima": len(acima),
-}
-```
-
-Usar o fim visual na data da demissão é relevante porque o espelho escolhe o vínculo pela data final e depende desse vínculo para construir a grade de HE. `app/ponto/services/espelho.py:1126, 1307, 516-519`.
-
-Falha da grade pode ser capturada internamente e resultar em espelho sem grade. Convém registrar os respectivos avisos por arquivo e linha, mantendo o texto privado e a medição como indisponível. `app/ponto/services/espelho.py:587-588`.
-
-A execução sob a role `leitor` permanece [nao verificado]. As chamadas examinadas usam leitura e memória. `app/ponto/services/espelho.py:1031-1265`, `app/ponto/services/fechamento.py:2277-2285`.
-
-_7111 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7112 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
