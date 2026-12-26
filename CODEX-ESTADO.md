@@ -1,7 +1,17 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 11:29** · publicado em **26/12/2026 11:30** (UTC-3)
+> Ultima resposta processada: **26/12/2026 12:05** · publicado em **26/12/2026 12:10** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 12:05 · sessao 208b501ec6f3 · HAIKU-OPERADOR-PERGUNTA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code verificar BASE e mutante x_2 | onde: app/ferias/test_a3_situacao_de_ferias.py:423
+
+P3-1. Teste acrescentado com os dois horários, âncora do agendamento e conferência pelas duas portas (app/ferias/test_a3_situacao_de_ferias.py:423-457).
+
+P3-2. RED esperado ao substituir `_instante(fim + datetime.timedelta(days=1))` por `_instante(fim)`, eliminando o aviso das 23:59 (app/ferias/situacao.py:196). Execução BASE e mutante [nao verificado].
+
+P3-3. Somente o arquivo autorizado foi alterado. Nenhuma função captura variável do laço (app/ferias/test_a3_situacao_de_ferias.py:440-457). Ruff [nao verificado].
 
 ## 26/12 11:29 · sessao c6ecec6bc454 · HAIKU-OPERADOR-PERGUNTA · construtor · origem=Code
 
@@ -2222,18 +2232,4 @@ RESUMO: verde | proximo: Code certificar RED e mutante | onde: app/chamados/serv
 - Nenhuma outra ordenação pela chave textual encontrada (resolver.py:136,193,261).
 - RED, mutante e suíte aguardam certificação do Code. [nao verificado] [nao verificado]
 
-## 26/12 08:26 · sessao 4ad5ad01fa11 · - · - · origem=Ronald (tmux)
-
-**Achado** — a apuração mensal não possui um corte global pela data da demissão. O fechamento normal limita a fatia pela vigência da escala, mas ainda recebe a janela inteira da competência, inclusive para batidas órfãs e faltas decididas. `app/ponto/services/fechamento.py:282`, `:875-892`, `:1007`, `:1050`, `:1182`.
-
-- O desligamento encerra vínculos ativos e regenera células futuras elegíveis. A grade declara dias posteriores como `fora_vinculo`, enquanto o mensal pode preservar valores de fatos posteriores. `app/colaboradores/services/desligamento.py:230-232`, `app/colaboradores/services/vinculo.py:728-755`, `app/ponto/portas/celula.py:308-349`, `app/escala/services/leitor_celula.py:520-533`.
-- Turnos que atravessam meia-noite pertencem ao dia de início da jornada, e sua saída posterior pode completar a jornada. `app/docs/LEIS.md:119`, `app/ponto/motor_calculo_v2.py:2845-2851`.
-- O cálculo de DSR pertence à apuração, mas o TXT mensal não possui evento de importação de DSR. O Domínio calcula o reflexo. `app/ponto/services/fechamento.py:1382`, `app/folha/export.py:466-474`.
-- A UI de rescisão lê o intervalo de `DiaPago` até o último dia encerrado. Essa soma exclui o ajuste mensal de DSR e banco. `app/folha/services/rescisao.py:103-108`, `app/relatorios/cartao_pela_celula.py:326-346`, `app/ponto/services/dia_pago.py:836-844`.
-- O desligado não é retido por HE, inclusive na competência anterior em que H12 permite o mensal. Há teste específico para essa condição. `app/folha/export.py:1111-1154`, `app/folha/tests/test_he_retem_so_o_colab.py:339-351`.
-- A sonda sem motor só pode contar HE pendente presente no retrato gravado, consultando a decisão vigente. A lavra em lote filtra os ativos, embora a relavra individual possa incluir desligados. Ausência de linha não comprova ausência de pendência. `app/ponto/services/he_pendente_lavrado.py:125-158`, `:287-319`, `app/ponto/services/gestao_he.py:69-106`.
-- A sombra pode chamar `fechamento_lido` e `montar_linhas_export` com objetos destacados, sem persistência. Essas portas apuram a competência inteira, e o montador consulta as faltas da janela inteira. O recorte rescisório integral ainda precisa de contrato na autoridade existente. `app/ponto/services/fechamento.py:654-684`, `:753-758`, `:2277-2285`, `app/folha/export.py:804-859`.
-
-Os resultados quantitativos de produção e a paridade por rescisão permanecem [nao verificado].
-
-_7106 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7107 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
