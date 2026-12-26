@@ -1,7 +1,319 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 12:50** · publicado em **26/12/2026 12:54** (UTC-3)
+> Ultima resposta processada: **26/12/2026 13:05** · publicado em **26/12/2026 13:05** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 13:05 · sessao 5f12f09655ae · PILHA-DA-BATIDA-RECALCULO-INLINE · leitura · origem=Code
+
+RESUMO: achado | proximo: Ronald aprovar contrato e emenda da retenção individual | onde: app/ponto/registro_batida.py:229
+
+## 1. HOJE
+
+O caminho da batida possui cinco etapas.
+
+| Etapa | Natureza e transação | Onde |
+|---|---|---|
+| Receber o toque | API valida e interpreta a marcação. | `app/api/views_core.py:386,654` |
+| Gravar a batida | Fato. `registrar_batida` grava pelo escritor único, hoje sem atomic externo próprio. | `app/ponto/registro_batida.py:171,229` |
+| Julgar turno e célula | Cálculo síncrono pelo núcleo e cartório, com transações próprias e travas de Empresa e Colaborador. | `app/ponto/signals.py:19,167,245` · `app/ponto/services/cartorio.py:1072,1090` |
+| Calcular dinheiro do dia e mês | `on_commit` executado inline em autocommit. Mensal e rubricas diárias são lavrados pelo mesmo escritor, em transação própria. | `app/ponto/services/fechamento.py:1122,1465,2430,2457` |
+| Foto e resposta | Foto é fato, anexado posteriormente à batida. Ainda há tratamento de anomalias, geofence e cobranças antes da resposta. O APK também pode enviar foto em POST separado. | `app/api/views_core.py:738-828` · `app/ponto/registro_batida.py:460` |
+
+As duas cascas da API têm acesso ao escritor de batida. A porta web também delega o registro ao serviço existente. `app/api/urls.py:67` · `app/api/urls_core.py:14` · `app/ponto/views.py:366`
+
+**Tempos disponíveis:**
+
+- Medida histórica do mensal, por colaborador isolado: P50 de 122 ms e P95 de 243 ms, em 12 amostras. `app/ponto/services/fechamento.py:2311`
+- Medida posterior do callback: 234–258 consultas e aproximadamente 250–320 ms por batida. `app/docs/BACKLOG.md:826`
+- Medida da rajada de 26/12, conforme o aval fornecido: P95 da porta de registro de 11 s no jeito atual e 5 s no jeito fila. `x_1_aval.txt:10` (anexo).
+- Tempos separados da gravação, cartório, foto e mensal nessa rajada [nao verificado].
+
+**Lacuna do insumo:** o x_2 fornecido contém o roteiro prospectivo, o diff experimental e o programa de medida. Os resultados das seis rodadas estão ausentes do anexo. [nao verificado]
+
+## 2. JUNTOS
+
+Hoje existe uma janela de perda entre `Batida.objects.create` e o agendamento de `_fechamento_por_evento`. Uma queda nesse intervalo deixa a batida gravada. Mesmo depois do agendamento, o callback reside na memória do processo. Um reenvio pode encontrar a batida existente e retornar pelo dedup sem agendar novamente. `app/ponto/registro_batida.py:189,229,235,251,274` · `app/ponto/services/fechamento.py:2430`
+
+O próprio experimento B do x_2 conserva uma janela entre os dois commits. [nao verificado] [nao verificado]
+
+**Proposta de contrato:**
+
+- A criação da batida e todos os pedidos das competências atingidas entram no mesmo atomic.
+- Cada pedido guarda batida, pessoa, empresa, competência, dias atingidos, motivo e autoria.
+- O INSERT passa exclusivamente por `emitir_evento_celula`.
+- A baixa financeira ocorre no mesmo atomic da lavra completa ou do veto definitivo devidamente identificado.
+
+Há precedente dessa atomicidade em `salvar_e_emitir` e `baixar_pedido_recalculo`. `app/ponto/portas/celula.py:1726-1745,1771-1789` · `app/docs/CORTES.md:680`
+
+A nova transação precisa preservar a ordem Empresa → Colaborador e tratar falhas dos signals com savepoints adequados. Hoje esses signals são defensivos e alguns engolem exceções. `app/ponto/services/fechamento.py:2457-2475` · `app/ponto/signals.py:95-122`
+
+A falha financeira, ausência de célula ou fila parada jamais deve recusar uma batida. Uma falha técnica do próprio INSERT do pedido exige retry da transação inteira. A capacidade de persistir durante indisponibilidade do banco está [nao verificado]. `app/docs/LEIS.md:78`
+
+## 3. DIA SEM CÉLULA
+
+O pedido financeiro existente nasce na regeneração. `_emitir_pedido_recalculo` escolhe o primeiro dia atingido de cada competência e busca uma `CelulaDia` naquela data. Sem a célula, o laço deixa de emitir o pedido, mesmo que outro dia da competência tenha célula. `app/ponto/portas/celula.py:429-446,1748-1768`
+
+O modelo exige `celula_id`. O núcleo declara expressamente que dia sem célula não emite evento. `app/escala/models.py:2020` · `app/ponto/nucleo.py:87-94`
+
+| Opção | Custo e limite |
+|---|---|
+| Procurar célula representante na competência | Sem migration. Resolve parte dos casos. |
+| Manter inline quando faltar representante | Conserva a demora e a janela atual de perda do pedido. |
+| **Permitir pedido financeiro sem célula no EventoCelula** | Uma migration para tornar `celula_id` anulável, adaptação do escritor e do consumidor. |
+
+Viabilidade proposta a partir de `app/escala/models.py:2006-2035` · `app/ponto/portas/celula.py:1726-1768`.
+
+**Recomendo a terceira opção.** O pedido financeiro usa pessoa, data e competência, e o consumidor identifica que não houve evento de lavra da célula. A célula verdadeira continua sendo o dado soberano da escala. `CLAUDE.md:127-134` · `app/chamados/reconciliador.py:1744-1769`
+
+## 4. FILA PARADA OU ATRASADA
+
+| Característica | Hoje |
+|---|---|
+| Consumidor | `app/chamados/reconciliador.py:1654` |
+| Ritmo | A cada minuto. `app/config/crons.py:429` |
+| Exclusividade | Advisory lock por schema. `app/chamados/reconciliador.py:1552-1577` |
+| Lote | Até 500 eventos, ordenados por criação e PK. `app/chamados/reconciliador.py:1681` |
+| Prazo | 45 s, verificados entre lotes. `app/chamados/reconciliador.py:1544,1738` |
+| Falha | Até cinco tentativas. Depois, o evento sai da fila de vivos. `app/chamados/reconciliador.py:1542,1582,1724` |
+
+Se o consumidor cair antes da confirmação financeira, o pedido permanece gravado. Se cair depois dela, a etapa seguinte pode retomar sem repetir essa lavra. `app/chamados/reconciliador.py:1699-1724,1753-1765`
+
+O consumidor informa idade, quantidade pendente e mortos. O vigia de 15 minutos alarma mortos e outros resíduos. A idade hoje é apenas medida. `app/chamados/management/commands/consumir_eventos_celula.py:36-37` · `app/chamados/management/commands/reconciliar_chamados.py:128-143` · `app/config/crons.py:430`
+
+**Proposta:** pedido financeiro sem baixa continua pendente para os leitores, inclusive quando esgota as tentativas. O vigia ganha idade financeira, quantidade, pessoas atingidas e possibilidade de rearmar pela porta auditada. `app/escala/models.py:2027-2028` · `app/chamados/reconciliador.py:1580-1599`
+
+**Pior atraso financeiro medido:** [nao verificado]. A cadência de um minuto e o prazo de 45 s entre lotes não constituem garantia de prazo individual.
+
+## 5. QUEM TEM DE ESPERAR
+
+Proponho uma única consulta à pendência financeira por empresa, pessoa e competência, derivada dos pedidos duráveis sem conclusão. A verificação precisa acontecer sob a mesma ordem de travas que protege o ato financeiro. `app/escala/models.py:2027-2028` · `app/ponto/services/fechamento.py:2457-2475`
+
+| Leitor | Risco da leitura antecipada | Proposta |
+|---|---|---|
+| Aprovação coletiva | Aprova pelo mensal antigo. | Pular somente as pessoas pendentes e aprovar as aptas. `app/ponto/views.py:1298-1395` |
+| Aprovação individual | Deriva valor ao vivo, mas carimba o gravado. | Aguardar a lavra da pessoa. `app/ponto/views.py:1498-1544` |
+| Escritor da aprovação | Pode gravar após uma checagem já vencida. | Revalidar sob trava no próprio escritor. `app/ponto/services/fechamento.py:1646-1687` |
+| Classificador do TXT | Horas e turnos abertos podem estar defasados. | Retenção nominal temporária, inclusive pessoa ainda sem mensal. `app/folha/export.py:881,950,1015` |
+| Gerar TXT | A rubrica deriva ao vivo, mas o carimbo usa também o gravado. | Exportar somente o conjunto apto e efetivamente conferido. `app/folha/views.py:179-260` |
+| Medir porta do TXT | Mistura testemunhas diárias e mensais de instantes diferentes. | Medir o mesmo conjunto que sairá, registrar pessoas pendentes e cobertura por pessoa. `app/folha/porta_export.py:537,622,681,804` |
+| Estado da porta | Hoje um carimbo por empresa/competência decide a liberação. | Preservar a validade da conferência dos aptos e identificar as pessoas ainda sem conferência válida. `app/folha/porta_export.py:1377-1417,1458` |
+| Retrato da folha | Publica classificação e causas antigas. Seu frescor pode ignorar a fila. | Publicar pendência nominal e atualizar após a baixa. `app/folha/retrato_folha.py:1348-1467,1626-1648` |
+| Reavaliar contas vazias | Pode reabrir por um zero antigo. | Esperar a pessoa. `app/ponto/views.py:1437-1452` |
+| Trancar competência | Pode consolidar período ainda incompleto. | Aprovar as demais pessoas e deixar a tranca final para depois das pendências. `app/ponto/services/fechamento.py:1784-1814` |
+| HE e pauta DP | Pode usar valor pago ou pendência de HE defasados. | Aguardar as testemunhas da pessoa. `app/folha/export.py:1118-1153` · `app/ponto/services/autorizacao_he_periodo.py:174` |
+| Validação do PDF | Pode comparar contra valores antigos. | Identificar pessoa em apuração. `app/folha/validacao_pdf.py:29,61` |
+| Rescisão | Pode ler saldo de banco anterior. | Esperar a lavra quando a competência afetada for a fonte do saldo. `app/folha/services/rescisao.py:74` |
+| Alertas e scores | Pode produzir alerta ou classificação prematura. | Adiar apenas a pessoa. `app/inteligencia/management/commands/gerar_alertas.py:132` · `app/inteligencia/management/commands/calcular_scores.py:88` |
+| Ausência e correção manual | O teto de invalidação pode ignorar competência nova pendente. | Incluir as competências enfileiradas e permitir o ato humano. `app/ponto/services/ausencia.py:220-247` |
+
+Reabertura e correção continuam disponíveis para resolver o fato. `app/ponto/registro_batida.py:399-429` · `app/ponto/views.py:1469-1481`
+
+**O corte precisa ser emendado.**
+
+O POUSO-REGRAVA-2212-1900 revogou a retenção individual por divergência do desenho anterior e autorizou somente uma nova proposta de contrato. A retenção de HE continua vigente como regra específica. `app/docs/CORTES.md:1344-1351,857` · `app/docs/LEIS.md:117`
+
+A emenda proposta deve autorizar expressamente a retenção temporária da pessoa por pedido financeiro pendente, incluindo o alcance da medição da porta. Deve nomear também a O1 COERENCIA-PORTAO e o PORTA-MEDE-O-MES-QUE-FECHA. `app/docs/BACKLOG.md:1448` · `app/docs/CORTES.md:1125-1134`
+
+**Atenção ao TXT vigente.** Gerar novamente substitui o arquivo vigente da empresa. Omitir uma pessoa que constava do anterior pode retirar seus lançamentos do substituto. Esse é um ponto de decisão do Ronald. `app/folha/views.py:296-319`
+
+## 6. O QUE CADA TELA MOSTRA
+
+Regra proposta: fatos já gravados aparecem imediatamente. Valores financeiros em apuração recebem indicação explícita e ficam indisponíveis até a lavra correspondente, respeitando a L-095. `app/docs/LEIS.md:115`
+
+| Tela | O que lê hoje e onde | Frase proposta |
+|---|---|---|
+| Bater ponto no app | Confirmação com horário. `app/api/views_core.py:802` | “Batida registrada. Horas em apuração.” |
+| Espelho no app | Batidas, rubricas diárias e resumo. `app/api/views.py:1427,1504,1574,1647` | “Horas em apuração.” |
+| Calendário | Horas e rubricas diárias. `app/colaboradores/services/calendario.py:509,871` | “Apuração do dia pendente.” |
+| Espelho e cartão | DiaPago e mensal. `app/ponto/services/espelho.py:464,841,1372` · `app/relatorios/cartao_pela_celula.py:338,375` | “Dia em apuração.” |
+| PDF e ficha | Números do espelho. `app/relatorios/pdf_espelho.py:538,565,615` · `app/colaboradores/services/ficha.py:200` | “Apuração pendente na emissão.” |
+| Fechamento mensal | Resumos, números e situação. `app/ponto/views.py:1106,1163` · `app/ponto/services/fechamento_lista.py:89` | “Aguardando cálculo.” |
+| Supervisão | Indicadores mensais. `app/core/views.py:421` | “N pessoas em apuração.” |
+| Detalhe 360 | Fechamento. `app/colaboradores/services/detalhe.py:115` | “Fechamento em atualização.” |
+| Inteligência e relatórios | Agregados, históricos e CSV. `app/inteligencia/views.py:113,360,521` · `app/relatorios/views.py:76,147,559` | “Total parcial. N pessoas em apuração.” |
+| Gestão e ranking de HE | HE lavrada. `app/ponto/services/gestao_he.py:278` · `app/folha/services/ranking_he.py:111,209` | “HE em apuração.” |
+| Prévia e gestão da folha | Classificação e pendências. `app/folha/previa.py:45` · `app/folha/fora_da_folha.py:151,335` | “Aguardando cálculo.” |
+| Retrato da folha | Fotografia lavrada. `app/folha/views_retrato.py:202-222` | “Retrato de HH:mm. N pessoas em apuração.” |
+| Conferência e geração do TXT | Estado da porta. `app/folha/porta_export.py:1377,1458` | “Conferido para N pessoas. M aguardam cálculo.” |
+| Mensageria | Classificação financeira. `app/api/views_mensageria.py:292` | “Conta pendente do sistema.” |
+
+Holerite publicado e PDF de exportação anterior continuam exibindo suas fotografias históricas. `app/holerite/views.py:1226,1396` · `app/folha/pdf_export.py:54`
+
+**Impedimento a provar no app instalado:** o código diz que o app antigo ignora campos aditivos, incluindo o rótulo da fonte dos totais. A pendência APP-MOSTRA-MOTOR-SEM-ROTULO registra essa dificuldade. `app/api/views.py:1659-1664` · `app/docs/PENDENTES_RONALD.json:252-258`
+
+A frase da confirmação pode usar o campo `mensagem` já existente. A apresentação e ocultação dos valores no espelho precisam ser demonstradas no cliente instalado. A compatibilidade com uma resposta temporária no GET do espelho, incluindo o comportamento do cache, está [nao verificado].
+
+## 7. GANHO
+
+| Métrica | Resultado disponível |
+|---|---|
+| P95 antes | 11 s |
+| P95 com fila | 5 s |
+| Redução do P95 | **6 s, aproximadamente 54,5%** |
+| Redução do pior caso de 77 s | [nao verificado] |
+| Pior tempo da fila | [nao verificado] |
+
+Os valores de P95 constam no aval fornecido. `x_1_aval.txt:10` (anexo).
+
+O BACKLOG registra 643 fotos perdidas, 223 colaboradores atingidos e 99% sem foto quando a resposta passou de 30 s. `app/docs/BACKLOG.md:826`
+
+Ainda ficam na resposta a gravação, recomposição dos turnos, cartório, sinais, emissão durável e trabalhos posteriores da API. Outros saves, inclusive o da foto, também podem chamar o cartório. `app/ponto/signals.py:45,167,245` · `app/api/views_core.py:738-802` · `app/ponto/registro_batida.py:460`
+
+O ganho integral do POST e o ganho após introduzir a atomicidade definitiva estão [nao verificado].
+
+## 8. MESMO NÚMERO
+
+A base da equivalência é conservar o escritor da batida, o juiz dos dias atingidos e o escritor financeiro `recalcular_fechamento_mes`. `app/ponto/registro_batida.py:229,274` · `app/ponto/turnos.py:3260-3306` · `app/ponto/services/fechamento.py:654`
+
+| Risco | Condição proposta para equivalência |
+|---|---|
+| Ordem dos eventos | Recalcular pelos fatos vivos, preservando serialização e baixa individual. `app/chamados/reconciliador.py:1681,1744` |
+| Duas batidas seguidas | Pedido novo permanece pendente mesmo que o anterior já esteja em processamento. `app/escala/models.py:2009-2011` |
+| Retratação | Recalcular pelo universo apurável, que exclui a marca retratada. `app/ponto/turnos.py:2997` |
+| Correção manual | Preservar a relavra no atomic da revisão e impedir baixa de pedido antigo sobre fato novo. `app/ponto/registro_batida.py:411-429` |
+| Virada de competência | Registrar todas as competências dos dias julgados, incluindo jornadas que cruzam a borda. `app/ponto/services/fechamento.py:2010,2481` |
+| Mudança de empresa ou cadastro | Relê-los sob travas e tratar a chave original do pedido. `app/ponto/services/fechamento.py:2457-2475` |
+| Recusa da lavra diária | A contagem de mensais processados pode incluir recusa do DiaPago. A baixa precisa distinguir esse caso. `app/ponto/services/fechamento.py:1509,1574-1578` |
+| Chamados e HE produzidos pelo consumidor | Conferir novamente os efeitos posteriores à etapa financeira. `app/chamados/reconciliador.py:1700-1718` |
+| Passivo e exportada | Preservar motivo, trilha e guardas financeiras vigentes. `app/ponto/services/fechamento.py:1571,2405` · `app/docs/LEIS.md:160-161` |
+
+A prova exige igualdade de `Batida`, `FechamentoMensal`, `DiaPago` por rubrica, estados de aprovação e efeitos financeiros após o dreno, além de casos concorrentes pela porta real. `app/docs/LEIS.md:159`
+
+A igualdade efetiva das seis rodadas [nao verificado].
+
+## 9. VOLTA
+
+Proponho uma chave operacional por empresa em `ParametroSistema`, desligada por padrão e consultada em runtime. A casa já possui esse modelo e um precedente de switch consultado a cada chamada. `app/core/models.py:187-234` · `app/chamados/services/solicitacoes_no_app.py:10-21`
+
+Ao desligar, novos registros retomam o cálculo inline de hoje. Os pedidos anteriores continuam sendo consumidos e protegendo as decisões financeiras até sua conclusão. A alteração fica auditada pela porta operacional. O modelo existente comporta a chave sem migration adicional. A implementação está [nao verificado].
+
+## 10. TAMANHO E TETO
+
+**Proposta: três fatias, duas voltas por fatia, seis voltas no máximo.** A exigência de teto consta em `CLAUDE.md:277-281`.
+
+| Fatia | Arquivos principais previstos | Prova |
+|---|---|---|
+| 1. Fato e fila | `app/ponto/registro_batida.py`, `app/ponto/portas/celula.py`, `app/escala/models.py`, migration de escala, `app/chamados/reconciliador.py`, `app/ponto/services/fechamento.py`, signals e vigia existentes. | Queda entre operações, rollback, dedup, dia sem célula, retry, duas batidas concorrentes, switch OFF e dreno. |
+| 2. Guardas financeiras | `app/ponto/views.py`, `app/folha/export.py`, `app/folha/views.py`, `app/folha/porta_export.py`, `app/folha/retrato_folha.py`, escritor do retrato e demais portas decisórias do item 5. | Uma pessoa pendente e outra pronta. Aprovação, medida, TXT e retrato coerentes. Teste da corrida entre batida, conferência e geração. |
+| 3. Telas e ensaio | `app/api/views.py`, `app/api/views_core.py`, adaptadores e templates das telas do item 6. | Cliente instalado, nenhum valor antigo apresentado como atual, ensaio A/B, igualdade financeira e reversão em runtime. |
+
+Lista e teto propostos [nao verificado]. O total exato de arquivos depende do censo dos adaptadores de apresentação.
+
+- **Migration:** uma, na opção recomendada para pedido sem célula. `app/escala/models.py:2020`
+- **Motor:** fora do escopo autorizado. `CLAUDE.md:123`
+- **Padrão:** outbox. `app/docs/BACKLOG.md:826`
+- **Construção:** a porta `ponto/portas/celula.py` está entre os arquivos vedados ao Codex construtor pelo rito vigente. A futura fatia precisa respeitar essa raia. `app/docs/LEIS.md:149`
+
+A chave só pode ser ligada após a prova conjunta das três fatias. [nao verificado]
+
+## 11. PERGUNTAS QUE SÓ O RONALD RESPONDE
+
+**1. Aprova a emenda para retenção individual por cálculo pendente?**
+
+- **(a) Recomendada:** reter temporariamente a pessoa, medir e emitir para as aptas.
+- (b) Aguardar a conclusão da pessoa antes de gerar o arquivo, com possível demora para toda a empresa.
+- (c) Calcular sincronamente no clique, com retorno da disputa de trava e latência financeira.
+
+A opção (a) exige a emenda estreita dos cortes identificados no item 5. `app/docs/CORTES.md:1344-1348` · `app/docs/BACKLOG.md:1448`
+
+**2. E quando a pessoa pendente já constava no TXT vigente?**
+
+- **(a) Recomendada:** permitir a emissão conscientemente parcial, indicando pessoas omitidas e exigindo reemissão integral após a conclusão.
+- (b) Aguardar a conta dessa pessoa antes de substituir o TXT vigente.
+
+A opção (a) libera as demais pessoas, mas precisa de indicação inequívoca ao DP devido ao caráter substitutivo do arquivo. `app/folha/views.py:296-319`
+
+**3. Se o app instalado não conseguir representar a pendência financeira?**
+
+- **(a) Recomendada:** manter a ativação desligada até provar uma apresentação compatível com o cliente atual.
+- (b) Fazer o GET dos números aguardar a lavra, transferindo parte da espera para o espelho.
+
+A viabilidade das duas alternativas depende da prova no cliente instalado. [nao verificado] `app/api/views.py:1659-1664`
+
+---
+
+**Conclusão:** o desenho da fila existente comporta a separação. Os pontos determinantes do contrato são a atomicidade do pedido, a ausência
+
+[truncado em 20000 de 20247 caracteres]
+
+## 26/12 13:03 · sessao 832426d39f17 · - · - · origem=Ronald (tmux)
+
+## Leitores financeiros e telas
+
+A retenção proposta precisa ser apresentada como emenda expressa ao POUSO-REGRAVA-2212-1900. Ele revogou o desenho anterior de retenção individual por divergência e autorizou somente a elaboração de outro contrato. A retenção por cálculo pendente é uma condição distinta, que deve ter autorização explícita. `app/docs/CORTES.md:1344-1357`
+
+| Leitor | Risco e proposta |
+|---|---|
+| Aprovação coletiva | Lê fechamento gravado e pode aprovar e trancar período com cálculo atrasado. Pular somente pessoas pendentes, inclusive as sem mensal gravado, e conservar a aprovação parcial. `app/ponto/views.py:1298-1393` |
+| Aprovação individual | A guarda usa cálculo ao vivo em competências elegíveis, mas carimba a linha gravada. Esperar a lavra dessa pessoa. `app/ponto/views.py:1498-1544` |
+| Reavaliar vazios | Pode reabrir por conta vazia antiga. Esperar a pessoa. `app/ponto/views.py:1437-1452` |
+| Reabertura e correção | Leem estado do ato. Continuar permitindo correção e reabertura. `app/ponto/views.py:1469-1481,1548-1575` |
+| TXT | Rubricas vêm de cálculo ao vivo, porém aprovação automática depende dos turnos abertos gravados. O conjunto efetivamente calculado, medido e exportado deve coincidir. `app/folha/views.py:179-260` |
+| Medição do TXT | Compara mensal, diário, espelho, PDF e cartão. Excluir nominalmente pendentes de todas as testemunhas pertinentes, registrar cobertura e verificar sob mesma trava antes da emissão. A pessoa pendente precisa aparecer como não medida. `app/folha/porta_export.py:537-550,622-631,681-703,793-832,1377-1417` |
+| Retrato da folha | Usa classificação e causas gravadas. A comparação de frescor pelo carimbo do mensal não detecta cálculo ainda na fila. Publicar estado pendente por pessoa e atualizar após o cálculo. `app/folha/retrato_folha.py:1348-1467,1626-1648`; `app/folha/management/commands/lavrar_retrato_folha.py:65-80` |
+| HE | Classificação lê retrato de HE e decisões vigentes. Verificar também atualização desse retrato antes de quitar a pendência financeira. `app/folha/export.py:1118-1153`; `app/ponto/services/he_pendente_lavrado.py:287-321` |
+| Pauta DP de HE | Usa lavratura para representar valor pago. Esperar valor coerente e preservar valor histórico entregue. `app/ponto/services/autorizacao_he_periodo.py:174-186` |
+| Invalidação por ausência | Usa última competência derivada como teto. Incluir competências já enfileiradas, preservando o ato da ausência. `app/ponto/services/ausencia.py:220-247` |
+
+As verificações de aprovação precisam alcançar o escritor real e a tranca comum, evitando a corrida entre consulta da pendência e gravação. `app/ponto/services/fechamento.py:1646-1687,1784-1814`
+
+**App: bloqueio de desenho.** A API entrega batidas, rubricas lavradas e `fonte_dos_totais`; o próprio código declara que o app velho ignora o campo aditivo. A pendência registrada APP-MOSTRA-MOTOR-SEM-ROTULO confirma o problema histórico. A capacidade do cliente atualmente instalado de exibir a frase proposta **“Batida registrada. Horas em apuração.”** precisa ser demonstrada. Talvez seja possível usar uma resposta já compreendida pelo GET do espelho, sem tocar no POST da batida; a renderização e o comportamento do cache estão [nao verificado]. `app/api/views.py:1427-1438,1504-1529,1574-1593,1659-1664`; `app/docs/PENDENTES_RONALD.json:252-258`
+
+**TXT vigente.** Gerar novamente substitui o arquivo anterior da empresa, conservando sua versão histórica. Reter temporariamente alguém que já constava do vigente pode retirar seus lançamentos do substituto. Ronald precisa autorizar o procedimento de reemissão integral após destravar a pessoa, com indicação inequívoca da cobertura parcial. `.claude/skills/dinheiro-e-exportacao/SKILL.md:45-48`; `app/folha/views.py:296-319`
+
+## 26/12 13:03 · sessao 02140a89679d · - · - · origem=Ronald (tmux)
+
+Lavratura e mensal compartilham o mesmo resultado do motor e os mapas por dia. D conserva valores completos e M arredonda campos mensais separadamente. A composição de atraso e saída antecipada pode produzir diferença de 0,60 minuto sem divergência nos insumos diários. `app/ponto/services/dia_pago.py:185-196,279-311,866-872`, `app/ponto/services/fechamento.py:1283-1289`, `app/folha/export.py:400-416`.
+
+A sonda pode capturar os insumos da passada de M na linha 1389 e utilizar `lavrar()` em memória, interceptando exclusivamente os métodos de persistência das linhas. O cálculo diário permanece o original do sistema. `app/ponto/services/fechamento.py:1389-1395,1470-1506`, `app/ponto/services/dia_pago.py:353-383`.
+
+A criação de feriado não possui carimbo no modelo. Existe trilha da criação pela porta manual, quando disponível. `app/core/models.py:5-30,285-306`, `app/core/views_config.py:83-96`. A causa dos 441 minutos permanece [a medir].
+
+As demais referências, campos seguros da sonda e condições de recorrência foram encaminhados ao agente principal. Nenhum arquivo foi alterado.
+
+## 26/12 13:03 · sessao 37489842d04c · - · - · origem=Ronald (tmux)
+
+**2. Juntos.** Emissão pelo escritor único `emitir_evento_celula` no mesmo atomic do `Batida.objects.create`, incluindo os dias julgados pelo salvamento e o dia do turno. A batida hoje é criada antes de agendar o cálculo por `on_commit`, cujo callback não é durável. A duplicata retorna antes do agendamento, portanto o reenvio não recupera necessariamente o pedido perdido. `app/ponto/registro_batida.py:189-198,229-235,251-259,274-284`, `app/ponto/services/fechamento.py:2384-2431`, `app/ponto/portas/celula.py:1726-1737`.
+
+**3. Sem célula.** A regeneração escolhe o primeiro dia de cada competência, buscando depois a célula desse dia. A ausência dessa célula faz o emissor omitir o pedido, inclusive quando existe outra célula na competência. `app/ponto/portas/celula.py:429-446,1748-1768`. A limitação está explícita em `app/ponto/nucleo.py:87-94`.
+
+- Escolher representante real da mesma competência ajuda quando há outra célula, sem resolver a ausência total.
+- Manter inline nesses casos preserva a latência atual e a fragilidade do callback.
+- Recomendo permitir pedido financeiro puro na mesma fila, com `celula_id` anulável, migration e consumidor distinguindo pedido financeiro de lavra da célula. O ID atualmente é inteiro sem FK, mas obrigatório. `app/escala/models.py:2006-2035`. Proposta [nao verificado].
+
+**4. Fila parada.** Cron de minuto, advisory lock por schema, lote 500 ordenado por criação/PK, 45 s conferidos entre lotes, até cinco tentativas. O corte da rodada reserva eventos posteriores. A baixa financeira ocorre em atomic durável com a lavra ou veto definitivo. Uma morte depois dessa baixa e antes da etapa de chamados permite retomar sem repetir a lavra. `app/config/crons.py:429`, `app/chamados/reconciliador.py:1542-1599,1654-1769`. O consumidor imprime pendentes, idade e mortos. O vigia de 15 minutos alarma mortos e resíduos, mas idade é somente medida. `app/chamados/management/commands/consumir_eventos_celula.py:36-37`, `app/chamados/management/commands/reconciliar_chamados.py:115-143`, `app/config/crons.py:430`. Proposta de guarda financeira inclui mortos com pedido sem `recalculado_em`, pois o filtro atual os exclui. Pior atraso medido [nao verificado].
+
+**8. Mesmo número.** Reusar a rotina de cálculo, os dias do salvamento e o universo de apuração. Preservar a ordem Empresa → Colaborador antes da leitura dos insumos, usada pelo TXT e pela batida. `app/ponto/services/fechamento.py:2384-2418,2457-2475`, `app/ponto/turnos.py:3260-3306`. Capturar competência e empresa do pedido para tratar cadastro que mude enquanto espera. A rotina pode contar uma lavra apesar de recusa do motor por ausência de dia, pelo que a baixa não pode depender apenas desse contador. `app/ponto/services/fechamento.py:1509,1574-1578`. Testar também a recusa do oráculo e as etapas posteriores à baixa, inclusive ponta pequena. `app/chamados/reconciliador.py:1700-1718`, `app/ponto/services/ponta_pequena.py:110-119`.
+
+**9. Volta.** Há padrão de configuração persistente com `ParametroSistema`, e switch já consumido sem modificar settings de processo. A tela atual é somente leitura. Proposta de porta autorizada e auditada para a nova chave, que retorna novos registros ao inline preservando consulta, guarda e dreno de pedidos anteriores. `app/core/models.py:187-213`, `app/core/regua_cct.py:430-448`, `app/core/views_config.py:483-504`. Implementação [nao verificado].
+
+## 26/12 13:03 · sessao ad75bfeb9008 · - · - · origem=Ronald (tmux)
+
+- A origem dos cinco deltas de +0,60 minuto na rubrica de atraso inclui uma diferença comprovável na ordem do arredondamento. D conserva a soma bruta das horas de atraso e saída antecipada, enquanto M arredonda cada componente antes de compor o evento. Os componentes arredondados concordam nas cinco linhas individuais de x_1. A existência de mudanças nos minutos brutos por dia ainda está [a medir]. `app/ponto/services/dia_pago.py:23-24,278-283,836-872`, `app/ponto/services/fechamento.py:1286-1287`, `app/folha/export.py:401-417,465-466`.
+- A decomposição diária dos insumos de M pode ser obtida em memória usando `sys.settrace` para capturar as variáveis do fechamento na linha 1395 e interromper `lavrar()` na linha 380, antes da transação persistente, com acesso aos objetos diários ainda não gravados em `novas`. Essa projeção usa a distribuição real e deve ser reconciliada com o M mensal, expondo separadamente eventual resíduo de arredondamento. `app/ponto/services/fechamento.py:1395,1469-1506`, `app/ponto/services/dia_pago.py:350-380`.
+- O caminho histórico da competência 10 e o caminho de 11 em diante têm tratamentos distintos do feriado. A célula conserva o estado `trabalha`, enquanto a natureza do feriado é consultada no cadastro corrente. Mudanças retroativas podem modificar uma jornada inteira, inclusive 441 minutos. A causa de col951 permanece [a medir]. `app/ponto/calculador/regras.py:418-450`, `app/escala/models.py:1529-1554`, `app/ponto/services/cadastro_futuro.py:70-96`.
+- O feriado não possui carimbo próprio de criação. Pode-se obter a data do registro de auditoria quando disponível. `app/core/models.py:5-27,285-316`, `app/core/views_config.py:75-94`.
+
+## 26/12 13:03 · sessao fbda91bf691d · - · - · origem=Ronald (tmux)
+
+- Batidas apuráveis e seu dia de jornada vêm de `batidas_apuraveis()` e `dia_das_batidas()`. A consulta por PK conserva a cauda do turno e permite exibir `timezone.localtime(timestamp)`. `app/ponto/turnos.py:2997-3028,3041-3069`; `CLAUDE.md:127-128`.
+- Célula fornece `trabalha`, marcos pelo método `CelulaDia.marcos_presentes()`, `gerada_em`, `regenerada_em`, `editada_em` e `dna_anterior`. O DNA anterior representa somente a última versão substituída. `app/escala/models.py:1816-1889`.
+- O cadastro `Feriado` carece de campo de criação. A data pode estar em `LogAuditoria`, filtrando por modelo, PK e ação `criar`, mas a importação automática usa `get_or_create()` sem essa trilha. Se ausente, a criação fica [nao verificado]. `app/core/models.py:5-30,285-315`; `app/core/views_config.py:83-95,135-153`.
+- A alteração de feriado regenera somente células estritamente futuras, com `recalculo=False`. O recálculo de competência passada pode, portanto, consumir calendário atual junto a uma célula anterior. `app/core/signals.py:29-43`; `app/ponto/services/cadastro_futuro.py:70-96`; `app/core/feriados.py:135-169`.
+- Ausências da folha vêm de `ausencias_do_periodo(c,dia,dia,para='folha')`. Datas, estado, minutos e intervalo podem ser impressos sem descrição. `app/ponto/turnos.py:2604-2630`; `app/ponto/models.py:749-778,815-829`.
+- Decisões HE podem ser consultadas com suas datas de decisão, atualização e revogação. Atos da pergunta vinculada ao dia podem ser consultados por `pergunta__colaborador` e `pergunta__data_evento`, imprimindo `ato` e `ato_em`. `app/ponto/models.py:1352-1398`; `app/chamados/models.py:3026-3036,4816-4855`.
+- D carrega a data da última lavratura, pois a operação exclui e recria suas linhas. G fornece `derivado_em`, `criado_em`, `atualizado_em`, `aprovado_em`. `derivado_em` é o carimbo específico do cálculo, podendo tornar-se nulo após invalidação. `app/ponto/services/dia_pago.py:379-381`; `app/ponto/models.py:385,459-484`.
+- O mesmo envelope de x_2 usa role `leitor`, tenant `juliani`, montagem somente leitura e configuração da sombra. As proteções incluem GRANT SELECT e `default_transaction_read_only`. `bin/sonda_leitura.sh:142-180,235-240`.
+
+## 26/12 13:02 · sessao e516b8f68a2c · - · - · origem=Ronald (tmux)
+
+- **Retenção individual precisa de emenda expressa.** POUSO-REGRAVA revogou o desenho C e a retenção por divergência real, deixando somente a proposta de contrato autorizada. A retenção por HE permanece vigente. `app/docs/CORTES.md:1344,1348,857`; `app/docs/LEIS.md:117`.
+- **Emendas necessárias:** POUSO-REGRAVA item 3, O1 COERENCIA-PORTAO e PORTA-MEDE-O-MES-QUE-FECHA, limitadas à pessoa com pedido financeiro durável pendente. A porta hoje deve recusar divergências de cartão/TXT e conservar seu veredito. `app/docs/BACKLOG.md:1448`; `app/docs/CORTES.md:1127-1130`.
+- **Reversão proposta:** chave operacional no `ParametroSistema` existente, desligada por padrão, consultada em runtime. Desligar retoma o cálculo inline e mantém o consumidor responsável pelo estoque pendente. Escrita por comando auditado. Sem migration para a chave. `app/core/models.py:187-234`; `app/chamados/services/solicitacoes_no_app.py:10-21`; `app/chamados/management/commands/marcar_corte_sla.py:14-34`.
+- **Teto proposto:** três fatias, duas voltas cada. Outbox e reversão; leitores financeiros e retenção; telas e ensaio integral. Abertura somente após aval. Prova por bateria, concorrência, falhas intermediárias, idempotência, igualdade dos leitores e DIFF de impacto. `CLAUDE.md:277-281`; `app/docs/LEIS.md:159`; `.claude/skills/fila-e-dossie/SKILL.md:34`.
+- **Medição:** x_1 afirma P95 de 11 s para 5 s, ganho de 6 s ou 54,5%. x_2 contém roteiro prospectivo sem resultados, portanto pior atraso da fila, decomposição e redução dos 77 s ficam [nao verificado]. O histórico confirma 234–258 consultas e 250–320 ms por batida em medida anterior, além de 99% sem foto quando a resposta passa de 30 s. `app/docs/BACKLOG.md:826`.
+
+A decisão exclusiva de Ronald é aprovar o alcance da emenda para conta pendente. Recomendo reter somente a pessoa identificada pelo pedido durável, com retorno automático ao conjunto elegível após lavra, mantendo as regras vigentes para divergência efetiva e os demais motivos de retenção. `app/docs/CORTES.md:857,1344-1348`; `app/docs/LEIS.md:140`.
 
 ## 26/12 12:50 · sessao bc15105bfc1e · CENTRAL-DE-ACAO-GAVETA · construtor · origem=Code
 
@@ -1297,1147 +1609,4 @@ Arquivo novo proposto `app/chamados/tests/test_resolver_lista.py`. [nao verifica
 
 [truncado em 20000 de 45499 caracteres]
 
-## 26/12 08:51 · sessao c48f15b296da · HAIKU-OPERADOR-PERGUNTA · leitura · origem=Code
-
-RESUMO: achado | proximo: construir a volta 1 pelos lotes abaixo, com RED antes | onde: mensageria/nucleo/views.py:145
-
-| Bloqueio | Veredito | Lote | Mudança |
-|---|---|---|---|
-| B01 | CONFIRMADO, com limite | A2, M | Eleger a rota do catálogo antes da busca global e fechar sua porta de autorização. `mensageria/nucleo/views.py:145-154` |
-| B02 | CONFIRMADO, quanto aos dados acrescentados | A4 | Retirar os resultados do catálogo da persistência no navegador. `app/templates/core/_copiloto.html:142-159` |
-| B03 | PARCIALMENTE CONFIRMADO | A1, A2, M | Eliminar a persistência e o transporte redundantes do pedido com CPF, conservando a busca e o diário previstos no aval. `app/core/views_ia.py:895-914` |
-| B04 | CONFIRMADO | A1, A2, A3 | Completar a auditoria estrita das consultas e emissões recusadas. `app/core/ia_catalogo.py:819-869` |
-| B05 | CONFIRMADO | A1 | Ler os dias da ausência pela autoridade existente e declarar a duração indeterminada. `app/ponto/turnos.py:2927-2944` |
-| B06 | CONFIRMADO | A2, M | Conservar o período resolvido e distinguir continuação de pergunta independente. `app/core/views_ia.py:895-904,1033-1037` |
-| B07 | CONFIRMADO | A2, M | Restaurar a precedência autorizada das ações, procedimentos, catálogo e chat anterior. `app/core/intake.py:208-243` |
-| B08 | CONFIRMADO | A1, A3 | Completar históricos, saldos, projeções e arquivos pedidos. `app/core/ia_catalogo.py:276-389,696-720` |
-| B09 | CONFIRMADO | A1 | Julgar a ação de ausência antes de ler colegas e a ação de edição antes de oferecer lançamento. `app/core/ia_catalogo.py:496-508,572` |
-| B10 | CONFIRMADO | A1, A2, A4 | Ler saldo e vínculo vigente nas autoridades existentes e oferecer o acesso autorizado à tela. `app/core/ia_catalogo.py:444-481,514-572` |
-| B11 | CONFIRMADO na nova exportação | A3 | Entregar células textuais seguras no CSV do catálogo. `app/relatorios/views.py:1495-1512` |
-| B12 | CONFIRMADO | A1, A2, M | Exigir os campos do pedido e validar o envelope antes de consultar. `app/core/ia_catalogo.py:731-785` |
-| B13 | CONFIRMADO | E | Conferir os pedidos completos e distinguir julgamento ausente de julgamento efetivo. `eval/juiz.py:200-223,353-381` |
-| B14 | CONFIRMADO quanto à regressão introduzida | E | Isolar as rodadas, incluindo a publicação parcial agora permitida. `eval/noturno.py:39-62,129-135` |
-
-## 1. Conferência e contrato das curas
-
-O aval vigente está reproduzido em `app/docs/CORTES.md:2087-2112`. Os critérios aplicáveis são os itens 1, 2, 4, 5, 6 e 9 da LEI-AKITA (`CLAUDE.md:11-35`). Cada RED abaixo é uma especificação para o construtor, com montagem sintética. Sua falha atualmente e seu resultado em execução estão [nao verificado].
-
-### B01 — Roteamento e permissão
-
-**B01.1 — CONFIRMADO.** Caminho pela porta de produção:
-
-1. `ia_perguntar` admite o usuário pela união das ações da IA e envia a pergunta ao serviço. `app/core/views_ia.py:958-965,1016-1021`.
-2. `api_perguntar` executa `pergunta_de_rota` antes de `catalogo.atender`. `mensageria/nucleo/views.py:145-147`.
-3. `_resolver_caixa_alta` procura pessoas por `core_client.pessoa`, usando a credencial do serviço. `mensageria/nucleo/ferramentas.py:628-669`; `mensageria/nucleo/core_client.py:377-393`.
-4. A API chama `qs_colaborador(termo)` sem `visiveis`. O recorte do usuário ainda não aconteceu. `app/api/views_mensageria.py:1028`; `app/core/busca.py:119-136`.
-
-A busca global já existia no chat anterior. A regressão consiste em executá-la também para perguntas cuja autorização e identificação de pessoas passaram a pertencer ao catálogo. O diff x3 situa a mudança em `mensageria/nucleo/views.py:145-147`.
-
-**B01.2 — CONFIRMADO.** Quando o catálogo foi eleito e o Haiku devolve `pedido:null`, `atender` executa `return None`. A porta então chama `contexto_do_chat`, que pode carregar ausência e dados pessoais pelas ferramentas antigas. O core entrega o texto sem passar por `consultar`. `mensageria/nucleo/catalogo.py:145-146`; `mensageria/nucleo/views.py:153-154`; `mensageria/nucleo/ferramentas.py:372-432,676-697`; `app/core/views_ia.py:1033-1049`.
-
-O teste `test_modelo_diz_que_nao_cabe_e_o_chat_de_hoje_responde` confirma que essa passagem foi deliberadamente incorporada. `mensageria/nucleo/tests/test_catalogo.py:174-181`.
-
-**FORA DO AVAL:** refazer o RBAC de todas as ferramentas do chat anterior. O item (4) manda conservar os destinos e as respostas antigas de operação, fila, folha, HE, ficha e dia. Uma pergunta efetivamente atendida por essas portas deve continuar nelas. A recusa com os assuntos disponíveis cabe ao pedido que não encontra atendimento válido. `app/docs/CORTES.md:2097-2098,2107`.
-
-**Decisão 01 — Cura.** Em `api_perguntar` e `catalogo.atender`, eleger a rota por texto, intenção e termos sintáticos, antes de resolver pessoa no cadastro. Uma vez eleita a consulta do catálogo, `pedido:null` encerra essa consulta com a recusa apropriada. A passagem ao chat antigo continua disponível pela precedência escrita no aval. `mensageria/nucleo/ferramentas.py:450-514,542-607`; `mensageria/nucleo/catalogo.py:76-91`.
-
-**RED:** usuário com `ver_cadastro`, sem `ver_ausencias`, pergunta “quantos atestados tem maria?”, havendo homônima fora da visibilidade. Com pedido válido, recusa por falta de ação. Com `null`, recusa do catálogo. Em ambos, zero chamadas à busca global e aos blocos gerais. Controle com pergunta antiga atendida, mantendo resposta e motivo. Testes em `mensageria/nucleo/tests/test_catalogo.py:128-181` e `app/core/tests/test_ia_catalogo_chat.py:324-352`.
-
-**Mutantes:** antecipar novamente `pergunta_de_rota`, devolver `None` ao receber `pedido:null` e permitir contexto geral após eleição do catálogo. Leitores afetados são `contexto_do_chat`, `copiloto.responder` e `ia_perguntar`. `mensageria/nucleo/views.py:145-160`; `app/core/views_ia.py:1033-1049`.
-
-### B02 — Persistência no navegador
-
-**CONFIRMADO quanto à ampliação introduzida.** A função `guardar` grava texto e links em `localStorage`, sob a chave `hxIaFio`. `restaurar` reproduz essas bolhas diretamente. O logout encerra a sessão Django e o histórico permanece acessível ao JavaScript na próxima abertura. `app/templates/core/_copiloto.html:142-159,185-199,225-226`; `app/core/views.py:81-86`.
-
-O armazenamento de texto já existia. A obra acrescentou listas pessoais estruturadas e URLs de arquivos a esse armazenamento. O clique no arquivo exige outra verificação de permissão, mas a leitura do texto restaurado dispensa o servidor. `app/relatorios/views.py:1537-1555`.
-
-**Decisão 02 — Cura.** Renderizar pergunta e resposta do catálogo na conversa aberta, conservando a continuidade pelo pedido da sessão do core. Excluir esse par de turnos da gravação e restauração em `localStorage`, inclusive candidatos de desempate e links. A resposta antiga conserva seu comportamento. `app/core/views_ia.py:895-914`; `app/templates/core/_copiloto.html:143-199`.
-
-**RED:** administrador A consulta atestados de uma pessoa e baixa CSV. Recarrega a página após perder `ver_ausencias`, e depois administrador B entra no mesmo navegador. Nenhum dos dois restaura o resultado pessoal anterior. A sessão ainda autorizada aceita “em PDF” e refaz a consulta. Revisar o teste atual que exige restaurar o botão, `app/core/tests/test_smoke_clique_ia_perguntar.py:297-388`.
-
-**Mutante:** recolocar pergunta, resposta ou links do catálogo na chave persistente. Leitores são `restaurar` e a montagem de `historico` em `enviar`. `app/templates/core/_copiloto.html:156-159,197-199`.
-
-### B03 — CPF, texto médico e diário
-
-O laudo reúne comportamentos de alcance diferente.
-
-| Item | Veredito e prova |
-|---|---|
-| Pergunta original, inclusive CPF, chega ao modelo | **FORA DO AVAL como cura geral.** O chat anterior já encaminhava a pergunta original ao modelo. O aval exige busca por CPF. `mensageria/nucleo/copiloto.py:349-381,652-659`; `mensageria/nucleo/ia.py:79-94`; `app/docs/CORTES.md:2099` |
-| Diário guarda a pergunta com eventual telefone, CID ou texto digitado pelo administrador | **FORA DO AVAL como sanitização universal.** A máscara anterior trata CPF, e o aval expressamente manda gravar a pergunta como qualquer outra. `mensageria/nucleo/diario.py:35-38,68-77,129-145`; `app/docs/CORTES.md:2104` |
-| Pedido anterior cru com CPF retorna ao modelo | **CONFIRMADO.** A obra acrescenta a serialização de `pedido_anterior` ao prompt e conserva o pedido original após a busca. `mensageria/nucleo/catalogo.py:94-102`; `app/core/views_ia.py:895-904,1018-1019` |
-| Sessão guarda CPF já resolvido | **CONFIRMADO.** Além do pedido da continuidade, há o pedido para arquivo e, na escolha, `pedido_original`. `app/core/views_ia.py:895-914,952` |
-| Rótulos do diário e conteúdo do pedido antes da validação | **CONFIRMADO.** `catalogo.atender` deriva nomes de ferramentas do texto devolvido pelo modelo e grava o JSON completo como resposta do diário. `mensageria/nucleo/catalogo.py:147-150` |
-| CID, documento ou texto médico proveniente dos lançamentos chega ao interpretador estruturado | **NÃO CONFIRMADO.** A projeção da ausência contém tipo, datas, dias, situação e existência de documento. O interpretador recebe pergunta e descritor. `app/core/ia_catalogo.py:169-176`; `mensageria/nucleo/catalogo.py:94-102` |
-
-**Decisão 03 — Cura.** Depois de resolver CPF pelo `qs_colaborador` autorizado, conservar a identidade internamente pela referência escolhida e o pedido canônico, eliminando a duplicação `pedido_original`. Para a continuação enviada ao modelo, usar representação sem CPF já resolvido. O diário conserva sua máscara atual, aceita ferramentas somente dentre os assuntos declarados no descritor e dispensa a cópia integral do JSON do pedido. `app/core/busca.py:119-157`; `app/core/views_ia.py:895-914`; `mensageria/nucleo/diario.py:68-77`.
-
-O pedido do modelo continua aceitando nome completo, parcial e CPF. As referências internas da escolha ficam na sessão e são revalidadas pelo core. `app/docs/CORTES.md:2099`; `app/core/ia_catalogo.py:854-878`.
-
-**RED:** CPF sintético cru e mascarado localiza a mesma pessoa visível, com posterior “em PDF”. O CPF integral já resolvido fica ausente do estado de continuidade, da mensagem seguinte ao modelo e dos parâmetros do arquivo. Um pedido malformado contendo rótulo de assunto livre e texto médico em campo indevido recebe recusa, sem esses valores na lista de ferramentas ou na cópia do pedido no diário. `app/core/tests/test_ia_catalogo_chat.py:179-198,425`; `mensageria/nucleo/tests/test_catalogo.py:149-167`.
-
-**Mutantes:** conservar o CPF em `pedido_original`, transportar novamente o identificador resolvido e aceitar rótulo arbitrário como ferramenta. Leitores do estado alterado são `_escolher_pessoa_catalogo`, `ia_perguntar` e `ia_arquivo`. `app/core/views_ia.py:928-952,1019`; `app/relatorios/views.py:1552-1553`.
-
-### B04 — Auditoria
-
-**CONFIRMADO item a item.** A origem é `consultar` e a porta de arquivo.
-
-| Percurso | Trecho que comprova |
-|---|---|
-| Pedido, assunto ou coluna inválidos | `_validar` levanta `ValueError` e `consultar` retorna `_recusa` antes de `_auditar`. `app/core/ia_catalogo.py:819-822` |
-| Tipo desconhecido ou férias em ausência | Retornos antecipados após a validação do filtro vivo. `app/core/ia_catalogo.py:836-840` |
-| Escolha inválida ou visibilidade perdida | Os três caminhos de recusa retornam diretamente. `app/core/ia_catalogo.py:854-869` |
-| Arquivo após perda de todas as ações | `ia_arquivo` retorna HTTP 403 antes de chamar `consultar`. `app/relatorios/views.py:1537-1543` |
-| Pedido barrado perde identificação do solicitado | `_auditar(user, assuntos, [], ...)`. `app/core/ia_catalogo.py:825-834` |
-
-**NÃO CONFIRMADO quanto a emissão bem-sucedida sem auditoria.** Existe a chamada `observ.evento(..., ator=user, estrito=True)` antes de montar o arquivo. O escritor propaga a falha quando estrito. `app/core/ia_catalogo.py:788-798,909`; `app/relatorios/views.py:1553-1563`; `app/core/observ.py:94-110`.
-
-**Decisão 04 — Cura.** Completar os retornos do catálogo com uma auditoria única por tentativa, inclusive recusa e esclarecimento. Em pedido inválido, registrar os parâmetros reconhecíveis e o motivo, descartando valores arbitrários desconhecidos. Em consulta barrada conservar a identidade saneada dos termos solicitados, sem procurar pessoas para confirmar a recusa. `app/core/ia_catalogo.py:788-798,819-890`.
-
-Na porta de arquivo, auditar a tentativa autenticada recusada antes do retorno antecipado. Quando não há chave reconhecida, registrar a tentativa sem inventar o pedido correspondente. Não copiar o resultado, documentos ou CPF integral. `app/docs/CORTES.md:2103`; `app/relatorios/views.py:1535-1555`.
-
-**RED:** para cada linha da tabela, executar a porta, encontrar uma auditoria com ator correto, parâmetros seguros e motivo, e verificar ausência de resposta pessoal ou arquivo. Forçar falha do escritor em consulta e arquivo e provar que nenhum dado é entregue. `app/core/tests/test_ia_catalogo.py:245-275`; `app/core/tests/test_ia_catalogo_arquivo.py:162-210,289-321`; `app/core/tests/test_ia_catalogo_chat.py:335-342`.
-
-**Mutantes:** suprimir auditoria em cada saída antecipada, trocar `estrito=True` por `False` e escrever a resposta na descrição. O escritor permanece `core.observ.evento(acao, modelo, objeto_id, *, descricao='', antes=None, depois=None, ator=None, ip=None, unica=False, estrito=False)`. `app/core/observ.py:94-142`.
-
-### B05 — Ausência em aberto
-
-**CONFIRMADO.** Caminho pela consulta de produção:
-
-1. O produtor admite a duração indeterminada para os tipos correspondentes e grava `data_fim=None`. `app/ponto/services/ausencia.py:276-286,462,656-663`.
-2. O leitor oficial mantém a ausência em aberto na janela posterior. `app/ponto/turnos.py:3473-3522`.
-3. `_ler_ausencias` recupera a raiz e, sendo uma linha única sem fim, usa `primeira.dias_corridos or 1`. A interseção em dezembro de uma ausência iniciada em novembro resulta em zero dias. `app/core/ia_catalogo.py:185-229`.
-
-O leitor já existente é:
-
-- `ausencias_do_dp(de, ate, colaborador=None)`. `app/ponto/turnos.py:3500-3522`.
-- `dias_da_ausencia(tipo, data, data_fim, ini, fim)`. `app/ponto/turnos.py:2927-2944`.
-- `em_aberto_permitido(tipo)`, com o conjunto vivo `EM_ABERTO_VIVOS`. `app/ponto/catalogo/ausencias.py:198-205,469`.
-
-**Decisão 05 — Cura.** Manter a seleção e o agrupamento pela raiz. Ler os dias de ocupação pela função `dias_da_ausencia` dentro da janela finita. Para lançamento indeterminado, informar que a duração definitiva está em aberto e contabilizar no histórico os dias transcorridos até hoje. Preservar a união das datas das raízes legadas. `app/core/ia_catalogo.py:185-242`; `app/ponto/turnos.py:2927-2944`.
-
-**RED:** INSS indeterminado iniciado em 15/11/2026, uma linha, `dias_corridos=1`. Em 26/12, perguntar pelas ausências de 01 a 26/12. Esperado um lançamento, 26 dias no recorte e duração final indeterminada. Sem período, 42 dias transcorridos inclusive. PDF, CSV e chat conferem com o leitor oficial. `app/core/tests/test_ia_catalogo.py:192-225`; `app/core/tests/test_ia_catalogo_arquivo.py:82-141`.
-
-**Mutantes:** voltar a usar `dias_corridos` para a vigência aberta, tratar todo `data_fim=None` como aberto ou usar `date.max` na contagem transcorrida. Leitores da projeção são `texto_da_consulta` e `tabelas_da_consulta`. `app/core/ia_catalogo.py:678-720`.
-
-### B06 — Continuidade
-
-**B06.1 — CONFIRMADO.** `consultar` resolve o período e guarda o absoluto na pendência. `_responder_catalogo` guarda o período absoluto no arquivo, mas conserva o relativo na continuidade, inclusive após resolver homônimo por `pedido_original`. A próxima pergunta volta a resolver com a data corrente. `app/core/ia_catalogo.py:885-890,910-914`; `app/core/views_ia.py:895-904,952,1019,1033-1037`.
-
-**B06.2 — CONFIRMADO.** A igualdade de `pedido['pessoas']` decide a reutilização de `escolhas`. Uma pergunta completa, com o mesmo nome ambíguo, pode herdar a escolha anterior. `app/core/views_ia.py:1033-1037`. A instrução ao modelo já prevê que pergunta completa não herda o pedido. `mensageria/nucleo/catalogo.py:68-70`.
-
-**Decisão 06 — Cura.** Guardar o período resolvido no pedido canônico da continuidade e da pendência. Reutilizar escolhas somente numa continuação explicitamente reconhecida, para as mesmas pessoas, revalidando a visibilidade. Pergunta independente reinicia o desempate. `app/core/views_ia.py:895-952,1033-1037`.
-
-**RED:** duas pessoas homônimas, consulta em 26/12 pelos dias 13–22, escolha da segunda, passagem para 26/01 e pedido “em PDF”. Esperado dezembro e a segunda pessoa. Em seguida, “quantos atestados tem Maria em janeiro?” deve voltar a perguntar qual Maria. `app/core/tests/test_ia_catalogo_chat.py:262-289`; `mensageria/nucleo/tests/test_catalogo.py:224-242`.
-
-**Mutantes:** salvar período relativo e reutilizar escolha pela igualdade textual em pergunta independente. Consumidores são a pendência, o arquivo e o interpretador da continuação. `app/core/views_ia.py:895-952,1018-1019`; `app/relatorios/views.py:1552-1553`.
-
-### B07 — Precedência
-
-Os quatro itens são confirmados, com a seguinte extensão.
-
-| Percurso | Comprovação |
-|---|---|
-| “Relatório de atestados corrigidos” | `_SEGUE_COMO_HOJE` encontra `corrig` antes do reconhecimento de lista ou relatório. `mensageria/nucleo/catalogo.py:36-38,81-91` |
-| “Troque a escala, o arquivo está anexado” | A intenção antiga reconhece `troque`, enquanto `pede_relatorio` não reconhece esse verbo antes de `arquivo`. `app/core/intake.py:150-174,208-243` |
-| Palavra isolada “escala” ativa procedimento | O seletor de procedimentos casa palavras dos cards, inclusive `escala`. A obra não retirou esse percurso, embora o item (4) determine sua precedência nova. `mensageria/nucleo/ferramentas.py:429-434,2164-2198`; `mensageria/nucleo/cards/procedimento_vincular_escala.md:2` |
-| `passou_de_44h` muda resposta | A mensageria converte `capacidade_ausente` em `fora_do_catalogo`, e o core substitui o texto. O caso já existia no golden. `eval/golden.py:307-308`; `mensageria/nucleo/views.py:155-157`; `app/core/views_ia.py:1038-1040` |
-
-**Decisão 07 — Cura.** Reutilizar os verbos reconhecidos pela intenção existente para distinguir uma ação com anexo de um pedido de arquivo. Exigir intenção explícita para procedimento. Aplicar a precedência do item (4) antes dos termos genéricos e retirar a conversão indiscriminada de `capacidade_ausente`. `app/docs/CORTES.md:2098`; `app/core/intake.py:208-243`.
-
-REDs:
-
-| Cadastro e pergunta | Esperado | Teste e mutante | [nao verificado]
-|---|---|---|
-| Atendimentos de Maria, “relatório de atestados corrigidos” | Catálogo. Caso o filtro não tenha representação autorizada, recusa explícita | `mensageria/nucleo/tests/test_catalogo.py:76-91,174-181`. Mutante prioridade de `corrig` |
-| Escala de Maria, “troque a escala, o arquivo está anexado” | Intenção de correção existente | `app/core/tests/test_ia_catalogo_chat.py:139-178`. Mutante retirar reconhecimento de `troque` |
-| Maria com escala, “qual a escala da Maria?” e “não consigo vincular a escala” | Respectivamente ficha existente e procedimento solicitado | `mensageria/nucleo/tests/test_procedimento_responde_primeiro.py:32-69`. Mutante palavra solta do card |
-| Perguntas antigas do golden, incluindo 44h | Mesmo destino e contrato de resposta de antes. Pergunta nova fora dos assuntos atendidos recebe a recusa com catálogo | `eval/test_catalogo.py:31-37`; `mensageria/nucleo/tests/test_catalogo.py:182-189`. Mutante remapeamento universal de motivo |
-
-A prova precisa passar pela porta da mensageria, além do teste isolado do roteador. `mensageria/nucleo/views.py:145-160`.
-
-### B08 — Combinações e saídas incompletas
-
-#### B08.1 — Escala coletiva sem período
-
-**CONFIRMADO.** `_ler_escalas` procura o primeiro vínculo somente sob `if not periodo and citadas`. O coletivo sem período começa hoje, contrariando o histórico inteiro. `app/core/ia_catalogo.py:334-342,384-389`; `app/docs/CORTES.md:2099`.
-
-**Decisão 08.1 — Cura.** Retirar a condição `citadas` da descoberta do pri
-
-[truncado em 20000 de 54291 caracteres]
-
-## 26/12 08:45 · sessao 4487bad44102 · - · - · origem=Ronald (tmux)
-
-B05, B08, B09 e B10 têm bloqueios confirmados, com ressalvas sobre a oferta de lançamento de férias, cuja escrita já está protegida pelo gate `editar_ferias` (app/core/intake.py:33-42).
-
-- B05 — usar `dias_da_ausencia(tipo, data, data_fim, ini, fim)` e declarar lançamentos em aberto, preservando a contagem pela raiz (app/ponto/turnos.py:2927-2944,3473-3522).
-- B08 — completar histórico coletivo, marcos congelados, projeção de saldo nos recortes previstos e arquivos explicitamente pedidos. Remover o teto de PDF introduzido pela obra (app/core/ia_catalogo.py:303-389,696-720,907-908).
-- B09 — conferir `ver_ausencias` antes da contagem dos colegas e `editar_ferias` antes da oferta de lançamento (app/core/ia_catalogo.py:496-508,553-572).
-- B10 — ler `PeriodoAquisitivo.dias_saldo`, consultar o vínculo vigente pelo carregador oficial e fornecer link GET autorizado para a tela de escala (app/ferias/models.py:219-220; app/escala/alimentacao.py:332-370; app/escala/views.py:267-305).
-
-Confirmada também a regressão excepcional dos avisos em lote nas portas antigas (app/ferias/situacao.py:92-99,312-344).
-
-C1 precisa explicitar os trechos da segunda pessoa. C2 precisa formular separadamente os dois conjuntos solicitados, ou restringir também as férias aos ativos. C3 está coerente com a regra dos períodos por assunto (app/core/ia_catalogo.py:334-389,393-418,769-778,842-906).
-
-As respectivas curas, REDs, mutantes e assinaturas foram enviados ao agente principal. Nenhuma pergunta de lei necessária. Nenhum arquivo alterado.
-
-## 26/12 08:44 · sessao 6bc413c310f1 · - · - · origem=Ronald (tmux)
-
-**B01, B06, B07 e B12 confirmados. B03 parcialmente confirmado.** As ampliações introduzidas pela obra devem ser curadas. O tratamento universal das perguntas originais e a permissão do chat legado ficam fora do aval. `app/core/views_ia.py:895-904,958-965,1016-1049`, `mensageria/nucleo/catalogo.py:94-150`, `mensageria/nucleo/views.py:145-157`.
-
-Curas e REDs detalhados encaminhados ao agente principal, incluindo o contrato de continuidade, a compatibilidade das versões e os controles dos destinos antigos. Nenhum arquivo alterado ou teste executado [nao verificado]. [nao verificado]
-
-## 26/12 08:44 · sessao 58c658c1a76b · FOLHA-GESTAO-ETAPA-2 · leitura · origem=Code
-
-RESUMO: achado | proximo: executar a sonda na sombra e devolver os quatro placares | onde: app/ponto/services/fechamento.py:2277
-
-Três observações para a execução.
-
-- O recálculo em memória apura a competência inteira. A sonda confronta esse resultado com a lavratura recortada até a demissão. `app/ponto/services/fechamento.py:2277-2285`.
-- O montador mensal serve diretamente quando as faltas da competência coincidem com as do recorte e o status permite a montagem. Nos demais casos, a sonda chama suas peças constituintes. `app/folha/export.py:826-859`.
-- Dos 138 desligados do anexo x_3, 89 pertencem às competências 11 e 12. O script percorre os desligados de todas as competências sem TXT vigente, pelo K6. `x_3_medida_producao.txt:12-34`, `app/folha/export.py:670-708`.
-
-O funcionamento sob a role `leitor` e os resultados da execução permanecem [nao verificado].
-
-```python
-import contextlib
-import logging
-import multiprocessing as mp
-import signal
-import sys
-import time
-from collections import Counter
-from datetime import timedelta
-from decimal import Decimal
-from types import SimpleNamespace
-
-from django.db import connection, transaction
-from django.utils import timezone
-
-from colaboradores.models import Colaborador
-from colaboradores.services.cadastro import codigo_dominio_e_numerico
-from colaboradores.services.desligamento import esta_desligado
-from escala.services.leitor_celula import grade_da_celula
-from folha.export import (
-    STATUS_NO_TXT,
-    _rubricas_map,
-    classificar_export,
-    codigo_no_sistema_dominio,
-    competencia_entregue,
-    datas_falta,
-    datas_falta_janela,
-    eventos_do_fechamento_da_competencia,
-    minutos_de_falta_por_dia,
-    montar_bloco_falta,
-    montar_linha_10,
-    montar_linhas_export,
-    validar_layout_dominio,
-)
-from folha.porta_export import (
-    dias_acima_do_limite_sem_decisao,
-    pendencias_he_da_janela,
-)
-from folha.services.rescisao import periodo_da_rescisao
-from ponto.janelas import janela_anterior
-from ponto.models import Batida, DiaPago, FechamentoMensal
-from ponto.services.dia_pago import (
-    CAMPOS_DIA,
-    CAMPOS_AJUSTE,
-    CAMPOS_GRADE,
-    linhas_do_periodo,
-    por_dia_da_grade,
-    soma_do_periodo,
-)
-from ponto.services.espelho import espelho_do_colab
-from ponto.services.fechamento import (
-    fechamento_lido,
-    recalcular_fechamento_mes,
-)
-from ponto.services.gestao_he import estado_por_dia, estado_do_dia
-from ponto.services.he_pendente_lavrado import data_do_dia
-from ponto.turnos import (
-    batidas_apuraveis,
-    dia_das_batidas,
-    turnos_do_colab,
-)
-
-
-AGORA = timezone.now()
-HOJE = timezone.localdate(AGORA)
-DIA = timedelta(days=1)
-LIMITE_TOTAL = time.monotonic() + 90 * 60
-LIMITE_PESSOA = 20
-
-# app/ponto/services/dia_pago.py:33-46
-CAMPOS = CAMPOS_DIA + CAMPOS_AJUSTE + ("horas_extras",)
-
-# Nomes dos eventos, sem códigos do Domínio.
-# app/folha/export.py:447-477
-EVENTOS = (
-    "hora_extra_diurna",
-    "hora_extra_100_diurna",
-    "hora_extra_feriado_diurna",
-    "folga_trabalhada_diurna",
-    "adicional_noturno",
-    "intrajornada_diurna",
-    "atraso_diurno",
-)
-
-METRICAS = CAMPOS + tuple("evento." + e for e in EVENTOS)
-PARES = (("D", "G"), ("D", "M"), ("G", "M"))
-
-# app/folha/export.py:266-309
-TIPOS_LAYOUT = (
-    "reg10 len",
-    "reg10 const",
-    "reg10 campo matric",
-    "reg10 campo comp",
-    "reg10 campo rubrica",
-    "reg10 campo valor",
-    "reg10 campo cod_sistema",
-    "reg11 soma",
-    "reg11 len",
-    "reg11 malformado",
-    "reg11 data invalida",
-    "linha desconhecida",
-)
-
-# app/folha/export.py:985-1154
-MOTIVOS_C = {
-    "rescisao_modulo_proprio",
-    "sem_codigo_dominio",
-    "codigo_dominio_invalido",
-    "ferias_com_batida",
-    "cadastro_zero",
-    "furo_espelho",
-    "nao_homologado",
-    "he_sem_decisao",
-}
-
-
-# Proteção de saída. Os logs do recálculo podem conter nome.
-# app/ponto/services/fechamento.py:1583-1595
-class Sumidouro:
-    def write(self, texto):
-        return len(texto)
-
-    def flush(self):
-        pass
-
-
-def referencia(arquivo, linha):
-    if arquivo.startswith("/app/"):
-        arquivo = "app/" + arquivo[len("/app/"):]
-    elif arquivo.startswith("<"):
-        arquivo = "sonda.py"
-    elif not arquivo.startswith("app/"):
-        arquivo = arquivo.rsplit("/", 1)[-1]
-    return f"{arquivo}:{linha}"
-
-
-def local_erro(exc):
-    while exc.__cause__ is not None:
-        exc = exc.__cause__
-
-    tb = exc.__traceback__
-    ultimo = "sonda.py:0"
-    ultimo_app = None
-
-    while tb is not None:
-        arquivo = tb.tb_frame.f_code.co_filename
-        ultimo = referencia(arquivo, tb.tb_lineno)
-        if ultimo.startswith("app/"):
-            ultimo_app = ultimo
-        tb = tb.tb_next
-
-    return f"{type(exc).__name__}@{ultimo_app or ultimo}"
-
-
-class RegistroSeguro(logging.Handler):
-    def __init__(self):
-        super().__init__()
-        self.locais = []
-
-    def emit(self, registro):
-        if registro.exc_info or registro.levelno >= logging.ERROR:
-            self.locais.append(
-                referencia(registro.pathname, registro.lineno)
-            )
-
-
-# Os handlers normais incluem arquivos.
-# app/config/settings/saas.py:119-183
-REGISTRO = RegistroSeguro()
-for logger in logging.Logger.manager.loggerDict.values():
-    if isinstance(logger, logging.Logger):
-        logger.handlers.clear()
-        logger.propagate = True
-
-raiz = logging.getLogger()
-raiz.handlers.clear()
-raiz.addHandler(REGISTRO)
-raiz.setLevel(logging.WARNING)
-
-
-def etapa(erros, nome, funcao):
-    """Savepoint próprio e recuperação de erro por fonte."""
-    inicio_logs = len(REGISTRO.locais)
-    try:
-        with transaction.atomic():
-            resultado = funcao()
-            transaction.set_rollback(True)
-        return resultado
-    except Exception as exc:
-        erros.append(f"{nome}@{local_erro(exc)}")
-        return None
-    finally:
-        erros.extend(
-            f"{nome}@falha_interna@{local}"
-            for local in REGISTRO.locais[inicio_logs:]
-        )
-
-
-class Prazo(BaseException):
-    pass
-
-
-def estourou_prazo(*_args):
-    raise Prazo()
-
-
-def filho(recebe, envia, funcao, argumentos):
-    recebe.close()
-
-    with contextlib.redirect_stdout(Sumidouro()), \
-            contextlib.redirect_stderr(Sumidouro()):
-        try:
-            with transaction.atomic():
-                resposta = funcao(*argumentos)
-                transaction.set_rollback(True)
-            retorno = ("ok", resposta)
-        except BaseException as exc:
-            retorno = ("erro", local_erro(exc))
-        finally:
-            connection.close()
-
-    try:
-        envia.send(retorno)
-    except (BrokenPipeError, EOFError, OSError):
-        pass
-    finally:
-        envia.close()
-
-
-def executar(funcao, argumentos, segundos):
-    """
-    Processo descartável, pipe anônimo e prazo externo.
-    Permite interromper inclusive uma consulta bloqueada.
-    """
-    segundos = min(segundos, LIMITE_TOTAL - time.monotonic())
-    if segundos <= 0:
-        return ("prazo_total", referencia(__file__, sys._getframe().f_lineno)
-                if "__file__" in globals() else "sonda.py:0")
-
-    contexto = mp.get_context("fork")
-    recebe, envia = contexto.Pipe(duplex=False)
-    processo = contexto.Process(
-        target=filho,
-        args=(recebe, envia, funcao, argumentos),
-    )
-
-    try:
-        signal.setitimer(signal.ITIMER_REAL, segundos)
-        processo.start()
-        envia.close()
-        return recebe.recv()
-    except Prazo as exc:
-        return ("prazo", local_erro(exc))
-    except Exception as exc:
-        return ("erro", local_erro(exc))
-    finally:
-        signal.setitimer(signal.ITIMER_REAL, 0)
-        recebe.close()
-        envia.close()
-
-        if processo.pid is not None:
-            processo.join(timeout=0.05)
-            if processo.is_alive():
-                processo.kill()
-                processo.join(timeout=0.1)
-
-
-def descobrir_universo():
-    # app/colaboradores/services/desligamento.py:27-53
-    base = Colaborador.objects.filter(
-        esta_desligado(filtro=True)
-    )
-
-    sem_data = base.filter(data_demissao__isnull=True).count()
-    futura = base.filter(data_demissao__gt=HOJE).count()
-
-    pessoas = []
-    falhas = []
-    entregues = 0
-    entregas = {}
-
-    for c in base.filter(
-        data_demissao__lte=HOJE
-    ).select_related("empresa").order_by("pk"):
-
-        erros = []
-
-        def consultar():
-            # app/folha/services/rescisao.py:12-16
-            ini, dem, fim = periodo_da_rescisao(c)
-
-            # app/ponto/janelas.py:78-84
-            ini_ant, fim_ant = janela_anterior(dem, c.empresa)
-
-            chave = (c.empresa_id, fim.month, fim.year)
-            if chave not in entregas:
-                # app/folha/export.py:670-708
-                entregas[chave] = competencia_entregue(*chave)
-
-            return (
-                entregas[chave],
-                (c.pk, c.empresa_id, ini, dem, fim, ini_ant, fim_ant),
-            )
-
-        dados = etapa(erros, "universo", consultar)
-
-        if dados is None:
-            falhas.append((c.pk, erros))
-        elif dados[0]:
-            entregues += 1
-        else:
-            pessoas.append(dados[1])
-
-    return pessoas, falhas, sem_data, futura, entregues
-
-
-# A -----------------------------------------------------------------
-
-def ler_gravado(c, mes, ano):
-    # app/ponto/models.py:403-490
-    return FechamentoMensal.objects.filter(
-        colaborador=c, mes=mes, ano=ano
-    ).first()
-
-
-def ler_memoria(c, mes, ano, erros, rotulo):
-    # app/ponto/services/fechamento.py:2277-2285
-    f = etapa(
-        erros, rotulo,
-        lambda: fechamento_lido(c, mes, ano, agora=AGORA),
-    )
-
-    if f is not None:
-        return f, "fechamento_lido"
-
-    # Mesma autoridade, com propagação da exceção eventualmente
-    # engolida pela primeira chamada.
-    # app/ponto/services/fechamento.py:654-660,755,1583-1595
-    f = etapa(
-        erros,
-        rotulo + "_diagnostico",
-        lambda: recalcular_fechamento_mes(
-            mes, ano,
-            colaborador_ids=[c.pk],
-            somente_leitura=True,
-            retornar_objeto=True,
-            propagar_falha=True,
-            agora=AGORA,
-        ).get(c.pk),
-    )
-
-    return f, "recalculo_diagnostico" if f is not None else "sem_memoria"
-
-
-def ler_diario(c, ini, dem):
-    # app/ponto/services/dia_pago.py:836-914
-    somas, sem_lavra, sem_apuracao = soma_do_periodo([c], ini, dem)
-
-    if c.pk in sem_lavra:
-        return None, "sem_lavratura"
-
-    if c.pk in sem_apuracao:
-        return None, "sem_apuracao"
-
-    if c.pk not in somas:
-        return None, "sem_linha_diaria"
-
-    # A cobertura mínima de soma_do_periodo é uma linha no recorte.
-    # Conferir também os dias esperados pelas autoridades existentes.
-    # app/escala/services/leitor_celula.py:494-533
-    grade = grade_da_celula(c, ini, dem)
-
-    # app/ponto/services/dia_pago.py:386-422
-    mapas = por_dia_da_grade(grade)
-    esperados = set().union(*(set(mapa) for mapa in mapas))
-
-    # app/folha/export.py:169-183
-    esperados.update(datas_falta_janela(c, ini, dem))
-
-    # app/ponto/turnos.py:1864-1886
-    turnos = turnos_do_colab(c, ini, dem, ate=AGORA)
-    esperados.update(
-        t.data_turno for t in turnos
-        if t.entrada is not None and t.saida is not None
-        and not t.aberto
-    )
-
-    # app/ponto/services/dia_pago.py:916-940
-    presentes = set(linhas_do_periodo(c, ini, dem))
-
-    if esperados - presentes:
-        return None, "dia_esperado_sem_lavra"
-
-    return somas[c.pk], None
-
-
-def em_minutos(campo, valor):
-    if valor is None:
-        return None
-
-    if campo in CAMPOS_GRADE:
-        return Decimal(str(round(float(valor), 2)))
-
-    # Precisão da conferência mensal e do reflexo.
-    # app/ponto/services/dia_pago.py:621-640
-    # app/ponto/services/fechamento.py:1384-1385
-    casas = 4 if campo == "horas_reflexo_dsr" else 2
-    return Decimal(str(round(float(valor), casas))) * 60
-
-
-def projetar_diario(c, mes, ano, soma):
-    if soma is None:
-        return None
-
-    # Objeto apenas para fornecer os campos à função real dos eventos.
-    return SimpleNamespace(
-        colaborador=c,
-        mes=mes,
-        ano=ano,
-        **soma,
-    )
-
-
-def valores_da_fonte(f, erros, fonte):
-    if f is None:
-        return {}
-
-    valores = {
-        campo: em_minutos(campo, getattr(f, campo, None))
-        for campo in CAMPOS
-    }
-
-    # Calcula as rubricas compostas pela autoridade do TXT.
-    # app/folha/export.py:388-397,419-477
-    eventos = etapa(
-        erros,
-        "eventos_" + fonte,
-        lambda: eventos_do_fechamento_da_competencia(f),
-    )
-
-    if eventos is not None:
-        por_evento = dict(eventos)
-        for evento in EVENTOS:
-            # Evento ausente de uma resposta válida significa
-            # que aquela função não o emite.
-            valores["evento." + evento] = em_minutos(
-                evento, por_evento.get(evento, 0)
-            )
-
-    return valores
-
-
-def fatos_posteriores(c, ini, dem, fim):
-    n = Counter()
-    valores_pos = None
-
-    # A linha de ajuste tem identidade mensal e não tem dia.
-    # app/ponto/models.py:316-330
-    ajuste = DiaPago.objects.filter(
-        colaborador=c,
-        mes=fim.month,
-        ano=fim.year,
-        versao="motor",
-        tipo=DiaPago.TIPO_AJUSTE,
-        data__isnull=True,
-    ).first()
-
-    n["com_ajuste"] = int(ajuste is not None)
-    n["sem_linha_ajuste"] = int(ajuste is None)
-
-    if ajuste is not None:
-        for campo in CAMPOS_AJUSTE:
-            n["ajuste_" + campo + "_min"] = em_minutos(
-                campo, getattr(ajuste, campo)
-            )
-
-    if dem == fim:
-        return n, None
-
-    pos = dem + DIA
-
-    filtro = {
-        "timestamp__date__gte": pos,
-        "timestamp__date__lte": fim,
-    }
-
-    # app/ponto/models.py:28
-    cruas = Batida.objects.filter(
-        colaborador=c, **filtro
-    ).count()
-
-    n["batida_civil_crua_marcas"] = cruas
-    n["batida_civil_crua_pessoas"] = int(bool(cruas))
-
-    # app/ponto/turnos.py:2997-3028
-    marcas = list(
-        batidas_apuraveis(c).filter(
-            **filtro
-        ).values_list("pk", flat=True)
-    )
-
-    n["batida_civil_apuravel_marcas"] = len(marcas)
-    n["batida_civil_apuravel_pessoas"] = int(bool(marcas))
-
-    if marcas:
-        # App atribui a data do turno ou o dia civil da órfã.
-        # app/ponto/turnos.py:3041-3069
-        por_batida = dia_das_batidas(c, ini, fim)
-
-        for pk in marcas:
-            data = por_batida.get(pk)
-            if data is None:
-                n["batida_sem_dia_julgado"] += 1
-            elif data > dem:
-                n["batida_dia_pos_marcas"] += 1
-            else:
-                n["batida_atribuida_ate_dem_marcas"] += 1
-
-    n["batida_dia_pos_pessoas"] = int(
-        n["batida_dia_pos_marcas"] > 0
-    )
-    n["cauda_ate_dem_pessoas"] = int(
-        n["batida_atribuida_ate_dem_marcas"] > 0
-    )
-
-    # São faltas referentes a dias posteriores à demissão.
-    # app/folha/export.py:169-183
-    faltas = datas_falta_janela(c, pos, fim)
-    n["falta_decidida_dia_pos_dias"] = len(faltas)
-    n["falta_decidida_dia_pos_pessoas"] = int(bool(faltas))
-
-    # A mesma autoridade que alimenta o fechamento.
-    # app/folha/export.py:125-142
-    # app/ponto/services/fechamento.py:1182-1183
-    minutos = minutos_de_falta_por_dia(c, pos, fim)
-    n["falta_decidida_dia_pos_min"] = sum(minutos.values())
-
-    # app/ponto/services/dia_pago.py:916-940
-    linhas = linhas_do_periodo(c, pos, fim)
-    n["dia_lavrado_pos_dias"] = len(linhas)
-    n["dia_lavrado_pos_pessoas"] = int(bool(linhas))
-
-    # Contribuição efetivamente registrada pelo caminho O85.
-    # app/ponto/services/dia_pago.py:287-290
-    n["o85_lavrado_pos_min"] = sum(
-        (linha.detalhe or {}).get("o85_dia_sem_vinculo_min", 0)
-        for linha in linhas.values()
-    )
-
-    if linhas:
-        # app/ponto/services/dia_pago.py:836-914
-        somas, _, _ = soma_do_periodo([c], pos, fim)
-        valores_pos = somas.get(c.pk)
-
-    return n, valores_pos
-
-
-def causas_observadas(par, campo, delta, fatos, pos):
-    if campo in CAMPOS_AJUSTE:
-        return ("ajuste_competencia_sem_dia",)
-
-    if fatos is None:
-        return ("evidencia_pos_indisponivel",)
-
-    causas = []
-
-    if fatos["batida_dia_pos_pessoas"]:
-        causas.append("coexiste_batida_dia_pos")
-
-    if fatos["falta_decidida_dia_pos_pessoas"]:
-        causas.append("coexiste_falta_dia_pos")
-
-    if fatos["dia_lavrado_pos_pessoas"]:
-        causas.append("coexiste_lavra_pos")
-
-    valor_pos = pos.get(campo)
-    if valor_pos is not None and valor_pos != 0:
-        causas.append("rubrica_lavrada_pos")
-
-        if par.startswith("D") and delta == valor_pos:
-            causas.append("delta_coincide_com_lavra_pos")
-
-    if campo == "horas_falta" and fatos["falta_decidida_dia_pos_min"]:
-        valor_falta = em_minutos(
-            campo, fatos["falta_decidida_dia_pos_min"] / 60
-        )
-
-        if par == "DM" and delta == valor_falta:
-            causas.append("delta_coincide_com_falta_decidida_pos")
-
-    return tuple(causas or ["causa_nao_demonstrada"])
-
-
-def comparar(fontes, motivos, fatos, pos):
-    comparados = []
-    sem = []
-
-    for a, b in PARES:
-        par = a + b
-
-        for campo in METRICAS:
-            va = fontes[a].get(campo)
-            vb = fontes[b].get(campo)
-
-            ausencias = []
-
-            for fonte, valor in ((a, va), (b, vb)):
-                if valor is not None:
-                    continue
-
-                if fonte == "D" and campo in CAMPOS_AJUSTE:
-                    motivo = "ajuste_sem_dia"
-                elif fonte == "D" and campo == "horas_extras":
-                    motivo = "total_sem_campo_diario"
-                else:
-                    motivo = motivos.get(fonte) or "campo_sem_resposta"
-
-                ausencias.append(f"{fonte}.{motivo}")
-
-            if ausencias:
-                sem.append((par, campo, "+".join(ausencias)))
-                continue
-
-            delta = vb - va
-
-            causas = (
-                causas_observadas(par, campo, delta, fatos, pos)
-                if delta else ()
-            )
-
-            comparados.append((par, campo, delta, causas))
-
-    return comparados, sem
-
-
-# B -----------------------------------------------------------------
-
-def tipo_layout(mensagem):
-    # app/folha/export.py:266-309
-    for prefixo in TIPOS_LAYOUT:
-        if mensagem.startswith(prefixo):
-            return prefixo.replace(" ", "_")
-    return "tipo_desconhecido"
-
-
-def montar_candidato(c, f, ini, dem, fim, erros):
-    n = Counter()
-    recusas = []
-
-    codigo = (c.codigo_dominio or "").strip()
-
-    # app/colaboradores/services/cadastro.py:53-60
-    if not codigo:
-        recusas.append("sem_codigo")
-    elif not codigo_dominio_e_numerico(codigo):
-        recusas.append("codigo_invalido")
-
-    # app/folha/export.py:34-45,273-282
-    if len(codigo) > 10:
-        recusas.append("codigo_largo")
-
-    for motivo in recusas:
-        n["cadastro_" + motivo] += 1
-
-    if f is None:
-        n["sem_memoria"] = 1
-        return n, [], recusas + ["sem_memoria"], Counter()
-
-    mes, ano = fim.month, fim.year
-
-    # app/folha/export.py:169-185
-    recorte = datas_falta_janela(c, ini, dem)
-    mensal = datas_falta(c, c.empresa, mes, ano)
-
-    n["faltas_recorte_dias"] = len(recorte)
-    n["faltas_fora_recorte_dias"] = len(set(mensal) - set(recorte))
-    n["faltas_fora_recorte_pessoas"] = int(mensal != recorte)
-
-    # app/folha/export.py:1156-1164
-    rubricas = _rubricas_map(c.empresa)
-
-    # app/folha/export.py:388-397
-    eventos = eventos_do_fechamento_da_competencia(f)
-
-    for evento, valor in eventos:
-        if valor and evento not in rubricas:
-            n["sem_mapa_" + evento] += 1
-            recusas.append("sem_mapa_" + evento)
-
-    if recorte and "falta_diurna" not in rubricas:
-        n["sem_mapa_falta_diurna"] += 1
-        recusas.append("sem_mapa_falta_diurna")
-
-    try:
-        # app/folha/export.py:23-32
-        cod_sistema = codigo_no_sistema_dominio(c.empresa)
-    except ValueError as 
-
-[truncado em 20000 de 40243 caracteres]
-
-## 26/12 08:43 · sessao 65ea3d88541a · - · - · origem=Ronald (tmux)
-
-**B13 confirmado.** Os conselhos omitem campos obrigatórios e `pedido_confere` permite pedidos estruturalmente inválidos, inclusive por campos ausentes e comparação de valores falsos com `None`. Saída contendo objeto provoca `TypeError`. A madrugada também conta IDs sem julgamento e pode declarar ausência de buracos em rodada incompleta. `eval/golden.py:8-19`, `eval/juiz.py:200-223,353-381`, `eval/noturno.py:17-21,39-40,62-79,107-108`.
-
-Cura no juiz existente e no noturno, conforme REDs encaminhados. `eval/test_catalogo.py:45-82`, `eval/test_noturno.py:121-169`.
-
-**B14 confirmado quanto à regressão introduzida pela publicação parcial.** Os nomes compartilhados são anteriores à obra, mas agora uma execução incompleta pode publicar e substituir resultado completo no mesmo nome. O novo histórico por caso aumenta a consequência dessa perda. `eval/harness.py:94-105`, `eval/noturno.py:39-62,129-135`, x_3_diff_producao.patch [linha não verificada].
-
-Isolar cada rodada, inclusive a entrada compartilhada com o gerador. O paralelismo interno da `Future` está correto. `eval/gerador.py:78-86`, `eval/juiz.py:78,269-276`, `eval/harness.py:112-127`, `eval/test_noturno.py:69-83`.
-
-Lote único da sessão em `eval/`, dependente do contrato de pedido acordado entre core e mensageria. Nenhuma pergunta de lei. A execução real e a incidência produtiva permanecem [nao verificado].
-
-## 26/12 08:40 · sessao 208bfebce924 · HAIKU-OPERADOR-PERGUNTA · verificador · origem=Code
-
-RESUMO: bloqueia 14 | fila 1 | commit 9d3929d219a7df71a26eb774bd4450290cb6b4e2 | proximo: volta 1, corrigir os bloqueios e escrever os três REDs adicionais, depois suite inteira, selos de host e madrugada real | onde: mensageria/nucleo/views.py:145
-
-## 1. Bloqueios
-
-### B01 — Permissão contornada pelo roteamento
-
-**Classe:** bloqueio de permissão.
-
-A mensageria resolve pessoas antes de decidir se a pergunta pertence ao catálogo. Esse caminho consulta o cadastro global pela credencial do serviço, sem o usuário que perguntou. `mensageria/nucleo/views.py:145-147`; `mensageria/nucleo/ferramentas.py:628-669`; `app/api/views_mensageria.py:1028`.
-
-Além disso, quando o modelo devolve `{"pedido": null}`, a consulta volta ao chat antigo, que carrega os blocos gerais e pode devolver ausências de pessoas sem o recorte autorizado. O core entrega essa resposta sem julgamento individual da ação do assunto. `mensageria/nucleo/catalogo.py:145-146`; `mensageria/nucleo/views.py:153-154`; `app/core/views_ia.py:1038-1049`.
-
-O próprio teste admite esse percurso para uma pergunta de atestados com filtro desconhecido. `mensageria/nucleo/tests/test_catalogo.py::test_modelo_diz_que_nao_cabe_e_o_chat_de_hoje_responde`.
-
-**Destino:** decidir a entrada no catálogo sem consultar pessoas globalmente. Uma consulta identificada como do catálogo precisa terminar pela sua porta autorizada, inclusive quando o pedido não couber.
-
-### B02 — Respostas pessoais sobrevivem à troca de usuário
-
-**Classe:** bloqueio de permissão.
-
-O histórico do navegador usa a chave fixa `hxIaFio`. Guarda a resposta completa, inclusive os lançamentos e nomes, e a restaura sem consultar o servidor. O logout encerra a sessão Django, mas esse histórico permanece no navegador. `app/templates/core/_copiloto.html:142-159,185-186,225`; `app/core/views.py:81-86`.
-
-Um segundo administrador no mesmo navegador pode receber a lista consultada pelo primeiro. A revogação de uma ação também não impede a restauração das respostas anteriores. `app/templates/core/_copiloto.html:156-159`.
-
-**Destino:** proteger o histórico do catálogo pela identidade e pela autorização vigente, incluindo troca de usuário e perda de permissão.
-
-### B03 — CPF e texto médico chegam ao modelo e ao diário
-
-**Classe:** bloqueio de dado pessoal e de saúde.
-
-A pergunta original entra literalmente no prompt enviado ao Haiku. O pedido anterior também entra literalmente e pode conter CPF. `mensageria/nucleo/catalogo.py:94-102`; `mensageria/nucleo/ia.py:79-94`; `app/core/views_ia.py:1016-1019`.
-
-O diário mascara CPF por expressão regular, mas conserva eventual CID, telefone ou texto médico escrito na pergunta. Também utiliza os nomes de assuntos devolvidos pelo modelo antes da validação do core. `mensageria/nucleo/diario.py:38,68-77,129-145`; `mensageria/nucleo/catalogo.py:147-150`.
-
-O pedido original com CPF permanece na sessão e pode voltar ao modelo na continuidade. `app/core/views_ia.py:895-904,1019`.
-
-**Destino:** tratar os identificadores e dados sensíveis antes do transporte, da persistência e do diário. O CPF deve continuar funcionando para localizar a pessoa, com a resolução dentro do core.
-
-### B04 — Há consultas e tentativas de emissão sem auditoria
-
-**Classe:** bloqueio de entrega obrigatória.
-
-A auditoria das consultas bem-sucedidas usa corretamente `estrito=True`, ator explícito e parâmetros do pedido. Contudo, várias recusas retornam antes da auditoria:
-
-- Assunto, coluna ou pedido inválido. `app/core/ia_catalogo.py:819-822`.
-- Tipo desconhecido ou férias pedidas pelo assunto ausência. `app/core/ia_catalogo.py:836-840`.
-- Escolha inválida ou pessoa cuja visibilidade mudou. `app/core/ia_catalogo.py:854-869`.
-- Download recusado quando o usuário perdeu todas as ações da IA. `app/relatorios/views.py:1537-1543`.
-
-A auditoria de pedido barrado também perde as pessoas solicitadas, gravando `pessoas=[]`. `app/core/ia_catalogo.py:825-834`.
-
-**Destino:** completar a trilha de consulta e emissão, inclusive nas recusas, com parâmetros saneados e autoria. A emissão bem-sucedida já possui a barreira estrita exigida. `app/core/ia_catalogo.py:788-798,909-910`; `app/relatorios/views.py:1553-1563`.
-
-### B05 — Ausência indeterminada entra na conta com zero dias
-
-**Classe:** bloqueio de conta e de segunda regra.
-
-O leitor oficial admite ausência sem data final que permanece vigente durante a janela. O leitor de dias também conhece essa semântica. `app/ponto/turnos.py:2927-2944,3500-3522`.
-
-O catálogo, entretanto, trata uma raiz única sem fim por `dias_corridos or 1` e calcula a interseção a partir desse número. `app/core/ia_catalogo.py:215-229`.
-
-Contraexemplo pela porta existente: afastamento INSS indeterminado iniciado em novembro, com duração cadastrada de um dia, consultado em dezembro. O lançamento pertence à mesa do DP em dezembro, mas o catálogo devolve um lançamento e zero dias. O produtor aceita a ausência indeterminada. `app/ponto/services/ausencia.py:276-286,462,656`; `app/ponto/catalogo/ausencias.py:93`.
-
-**Destino:** ler a duração na janela pela autoridade existente e representar explicitamente o lançamento que ainda está em aberto. O total definitivo de um lançamento indeterminado continua desconhecido.
-
-A conta das faixas fechadas e das raízes legadas homogêneas está coberta pelos casos existentes. `app/core/tests/test_ia_catalogo.py:76-112,192-225`.
-
-### B06 — Continuidade muda período ou escolhe pessoa silenciosamente
-
-**Classe:** bloqueio de mistura silenciosa.
-
-O período resolvido vai para a pendência de escolha e para o arquivo. O pedido guardado para continuidade, porém, conserva o período relativo original. `app/core/ia_catalogo.py:885-890`; `app/core/views_ia.py:895-904,952`.
-
-Exemplo: perguntar pelos dias 13 a 22 em dezembro, resolver o homônimo, atravessar janeiro e pedir «em PDF». O novo pedido pode recalcular janeiro, embora fosse uma continuação da consulta de dezembro. `app/core/views_ia.py:1019,1033-1037`; `app/core/ia_catalogo.py:44-99`.
-
-Há também reutilização automática das escolhas quando a lista textual de pessoas coincide com a anterior, independentemente de a nova frase ser uma pergunta completa. Uma consulta nova pelo mesmo nome ambíguo pode herdar o homônimo escolhido anteriormente. `app/core/views_ia.py:1033-1037`.
-
-**Destino:** conservar a identidade do pedido e seu período resolvido nas continuações. Exigir novo esclarecimento quando a pergunta for independente.
-
-### B07 — A precedência ainda quebra consultas e ações existentes
-
-**Classe:** bloqueio de regressão e entrega obrigatória.
-
-Três percursos concretos:
-
-- «Relatório de atestados corrigidos da Maria» encontra `corrig` em `_SEGUE_COMO_HOJE` e vai ao chat antigo antes de o roteador considerar o pedido de relatório. `mensageria/nucleo/catalogo.py:36-38,76-91`.
-- «Troque a escala do João, o arquivo está anexado» correspondia à intenção existente. O novo reconhecimento de relatórios não contempla `troque` como verbo anterior a `arquivo`, podendo retirar a ação do intake. `app/core/intake.py:150-174,208-243`.
-- O procedimento antigo continua selecionado pelas palavras declaradas no card, inclusive a palavra isolada `escala`. A entrada do catálogo não alterou essa seleção no caminho antigo. `mensageria/nucleo/ferramentas.py:429-434,2164-2198`; `mensageria/nucleo/cards/procedimento_vincular_escala.md:2`.
-
-Existe ainda alteração expressamente testada de resposta antiga: `passou_de_44h` passa de `capacidade_ausente` para `fora_do_catalogo`, com substituição do texto pelo core. `eval/golden.py:307`; `mensageria/nucleo/views.py:155-157`; `app/core/views_ia.py:1038-1040`.
-
-**Destino:** corrigir a precedência nas origens do roteamento e conservar o contrato dos casos antigos, conforme item (4).
-
-### B08 — Há combinações obrigatórias que não chegam à saída
-
-**Classe:** bloqueio de entrega.
-
-- Escala coletiva sem período consulta somente hoje. O histórico inteiro é carregado exclusivamente quando há pessoas citadas nominalmente. Isso contraria o item (5). `app/core/ia_catalogo.py:334-342,384-389`.
-- O histórico de escala agrupa pelo vínculo e imprime o horário atual do template. Se o horário mudou, o passado pode aparecer reescrito, ignorando os marcos congelados da célula. `app/core/ia_catalogo.py:346-369`; `app/escala/models.py:1245-1272`; `CLAUDE.md:129-136`.
-- Férias por posto calculam `saldos`, mas os valores ficam fora da frase, das linhas e dos arquivos. A resposta anuncia saldo por pessoa sem entregá-lo. `app/core/ia_catalogo.py:303-324,678-720`.
-- Férias por empresa ou praça nem sequer calculam o saldo, embora o aval aceite esses recortes. `app/core/ia_catalogo.py:304-323`.
-- Conselho de férias ou escala pedido isoladamente em PDF ou CSV nunca recebe arquivo. O download também recusa expressamente essa combinação. `app/core/ia_catalogo.py:696-704`; `app/relatorios/views.py:1549-1551`.
-- Acima de 3.000 linhas, um pedido explícito de PDF vira CSV. O aval fornecido não estabelece esse limite. `app/core/ia_catalogo.py:37-38,696-704,907-908`; `x_1_aval.txt:14`.
-
-**Destino:** completar a saída conforme os leitores autorizados, incluindo a projeção do saldo e o período histórico efetivamente solicitado. Resolver o limite do PDF dentro do contrato aprovado.
-
-### B09 — Conselho de férias ultrapassa ações autorizadas
-
-**Classe:** bloqueio de permissão.
-
-O conselho exige `ver_ferias`, mas consulta ausências dos colegas sem conferir `ver_ausencias`. A quantidade de pessoas fora permite inferir a ausência de outro colaborador quando o posto tem poucas pessoas. `app/core/ia_acoes.py:53-60`; `app/core/ia_catalogo.py:496-508,553-568`.
-
-Além disso, oferece o lançamento de férias mesmo ao usuário que possui somente a ação de leitura. A ação de lançamento exige `editar_ferias`. `app/core/ia_catalogo.py:572`; `app/core/intake.py:33-42`.
-
-**Destino:** aplicar as ações correspondentes às informações adicionais e à oferta de escrita. Informar explicitamente a limitação quando a ação faltar.
-
-### B10 — Conselhos fazem afirmações que o leitor não sustenta
-
-**Classe:** bloqueio de resposta incorreta.
-
-**Férias:** com saldo de cinco dias e pedido de quinze, o catálogo sugere quinze e pode dizer «sem avisos de agendamento». O leitor de avisos não verifica saldo, enquanto a porta existente recusa quantidade superior ao saldo. `app/core/ia_catalogo.py:514,525-527,560-572`; `app/ferias/situacao.py:323-378`; `app/ferias/views.py:246-253`.
-
-**Escala:** na ausência de proposta, o texto chama o template do diagnóstico de «escala de hoje». O diagnóstico escolhe `vinculos[0]` da janela, que pode ser um vínculo já encerrado. Uma pessoa cujo último vínculo encerrou ontem pode receber uma escala vigente inexistente. `app/core/ia_catalogo.py:475-481`; `app/ponto/services/diagnostico_escala.py:191-205`.
-
-**Escala sem template:** a resposta orienta conferir a tela, mas não fornece o acesso solicitado pelo item (7). `app/core/ia_catalogo.py:444-449`.
-
-**Destino:** conferir o saldo pelo leitor existente, obter a escala vigente por `vinculo_do_dia` e entregar o acesso autorizado à tela nas propostas sem aplicação automática.
-
-### B11 — CSV permite fórmula no Excel
-
-**Classe:** bloqueio de segurança do arquivo.
-
-`gerar_csv` escreve diretamente os valores recebidos através de `csv.writer`. O escape estrutural do CSV não impede uma célula iniciada por `=`, `+`, `-` ou `@` de ser interpretada como fórmula. `app/relatorios/views.py:1495-1512`.
-
-Um nome de posto é texto de cadastro e chega diretamente à coluna selecionada. `app/colaboradores/views.py:904-916`; `app/relatorios/views.py:1394-1405`.
-
-**Destino:** neutralizar fórmulas na exportação do catálogo e testar nomes e rótulos com caracteres iniciadores de fórmula. A existência de tal valor em produção está [nao verificado].
-
-### B12 — Pedido incompleto e falhas não possuem contrato fechado
-
-**Classe:** bloqueio de mistura silenciosa e falha de resposta.
-
-O contrato do modelo estabelece os campos `pessoas`, `recorte` e `periodo`, mas o core admite sua omissão. Um pedido incompleto contendo apenas assunto e saída ganha automaticamente todas as pessoas visíveis, sem filtro e com histórico inteiro. `mensageria/nucleo/catalogo.py:48-63`; `app/core/ia_catalogo.py:731-768,893-896`.
-
-Um JSON válido com `{"pedido": {}}` recebe motivo `pedido_catalogo`, mas desaparece do retorno por teste de valor verdadeiro. Assim, nem passa pela validação do core. `mensageria/nucleo/catalogo.py:105-127`; `mensageria/nucleo/views.py:149-152`.
-
-O core também aceita o JSON retornado pelo serviço sem conferir se o objeto externo é um dicionário. Uma resposta JSON como lista pode chegar ao `.get()` e produzir erro. `app/core/views_ia.py:40-50,1021-1049`.
-
-**Destino:** validar o envelope e exigir os campos obrigatórios antes de qualquer ampliação de universo. Responder de forma determinada aos pedidos malformados.
-
-### B13 — A madrugada pode declarar julgamento que não aconteceu
-
-**Classe:** bloqueio de integridade do veredito.
-
-O juiz confere somente os campos presentes no esperado. Nos dois conselhos de origem, faltam validações de campos essenciais, inclusive saída. Um pedido inválido para o core pode ganhar `pedido_certo`. `eval/golden.py:8-19`; `eval/juiz.py:200-223`; `app/core/ia_catalogo.py:731-785`.
-
-Uma saída com objetos dentro da lista `saida` também pode provocar `TypeError` no `set(veio)`. `eval/juiz.py:215-216`.
-
-No julgamento antigo, um ID devolvido sem campo `veredito` é carregado como `?`. O noturno considera o caso presente e deixa de incluí-lo em `faltaram`. Uma rodada parcial com todos os casos restantes verdes ainda escreve «Nenhum buraco. Nada a fazer». `eval/juiz.py:353-354,378-381`; `eval/noturno.py:17-21,62,76-79,107-108`.
-
-**Destino:** exigir pedido estruturalmente válido, distinguir ausência de veredito e acerto, e impedir conclusão de rodada completa quando houver perguntas sem julgamento.
-
-### B14 — Rodadas simultâneas podem compartilhar arquivos
-
-**Classe:** bloqueio de concorrência e mistura de dados.
-
-Dentro de uma execução do harness, a `Future` pertence à pergunta corrente e o resultado é recolhido antes da gravação. Esse percurso está correto. `eval/harness.py:110-127`; `eval/test_noturno.py:69-83`.
-
-Entre duas execuções simultâneas, existem três colisões:
-
-- Nome do JSONL com precisão de minuto e abertura em modo `w`. `eval/harness.py:94,105`.
-- Arquivo fixo `/tmp/juiz_entrada.json`, tanto no host como no contêiner. `eval/juiz.py:78,269-276`.
-- Relatório com nome correspondente somente à data. `eval/noturno.py:129-130`.
-
-Uma rodada pode sobrescrever o material ou o veredito da outra. Isso também compromete a conservação do último julgamento válido. `eval/noturno.py:39-40,55-62`.
-
-**Destino:** identificar e isolar os arquivos de cada rodada, inclusive a entrada do juiz, e publicar os resultados completos sem sobrescrever o último veredito válido.
-
-## 2. Fila
-
-**F01 — Projeções redundantes.** O catálogo monta `rotulos` no retorno de cadastro, mas tanto a resposta quanto os arquivos leem os rótulos diretamente de `CATALOGO`. O valor adicional é conferido pelo teste sem utilização na saída de produção. Simplificar depois dos bloqueios, na própria obra. `app/core/ia_catalogo.py:398,418,685,710`; `app/core/tests/test_ia_catalogo.py:504-520`.
-
-## 3. Respostas complementares às perguntas do verificador
-
-| Pergunta | Veredito da leitura |
-|---|---|
-| 1. Permissão | O caminho interno de `consultar` julga todas as ações antes dos leitores, aplica visibilidade e restringe candidatos e parecidos. Os escapes estão em B01, B02 e B09. `app/core/ia_catalogo.py:823-878` |
-| 2. Saúde | A projeção de ausência contém tipo, datas, dias, situação e presença de documento. CPF e telefone ficam fora das colunas de cadastro. A entrada e o diário permanecem vulneráveis conforme B03. `app/core/ia_catalogo.py:169-176,617-619` |
-| 3. Auditoria | Emissões bem-sucedidas passam pela auditoria estrita antes do gerador. Recusas incompletamente auditadas em B04. `app/core/ia_catalogo.py:788-798,909`; `app/relatorios/views.py:1553-1563` |
-| 4. Conta | Faixas fechadas usam interseção inclusiva; raízes legadas são agrupadas. Rejeitadas e férias ficam fora pelo leitor oficial. Esperas aparecem separadamente. Ausência aberta falha conforme B05. `app/core/ia_catalogo.py:185-242,270-274` |
-| 5. Segunda regra | Tipos médicos são vivos, por `CAT.TIPOS_MEDICOS`. Os problemas de duração e marcos históricos estão em B05 e B08. `app/core/ia_catalogo.py:182,367`; `app/ponto/catalogo/ausencias.py:472` |
-| 6. Ordem | B07. O teste das 68 perguntas antigas verifica o roteador isolado. O comportamento real das respostas permanece [nao verificado]. `eval/test_catalogo.py:31-37` |
-| 7. Pessoa e período | Busca direta aceita nome parcial e CPF, recusando matrícula e referência interna. As viradas de mês e ano têm testes. A continuidade falha em B06. `app/core/busca.py:119-157`; `app/core/tests/test_ia_catalogo.py:275-300` |
-| 8. Conselhos | A ordenação normal de férias usa menos avisos, menos pessoas fora e data mais próxima. Limite vencido usa ordem de calendário. A escala sem proposta declara nenhuma sugestão aberta. Restam B09 e B10. `app/core/ia_catalogo.py:488,535-568` |
-| 9. Arquivo | O clique refaz os leitores e confere ação e visibilidade. Uma sessão diferente não possui a chave. Com dados estáveis, os testes comparam as raízes das três saídas. Alterações posteriores são refletidas no download. B11 continua aberto. `app/relatorios/views.py:1531-1563`; `app/core/tests/test_ia_catalogo_arquivo.py:82-141,181-210` |
-| 10. Texto de colaborador | O caminho estruturado não envia descrições, documentos ou linhas ao interpretador. A validação limita o pedido aos leitores declarados. O caminho antigo reaberto em B01 permanece fora dessa garantia. `mensageria/nucleo/catalogo.py:94-102,140-150`; `app/core/ia_catalogo.py:169-176,731-785` |
-| 11. Falha | Erro de transporte possui resposta própria. JSON ilegível tem duas tentativas. A compatibilidade das versões existe pelo descritor opcional. Restam os formatos incompletos de B12. `app/core/views_ia.py:1021-1031`; `mensageria/nucleo/catalogo.py:116-137` |
-| 12. Tela | Texto por `textContent`, links locais validados e rótulo PDF fixo. A casca admin possui o copiloto. A casca de colaborador, deliberadamente, não o possui. `app/templates/core/_copiloto.html:166-184`; `app/core/tests/test_selo_copiloto_so_na_casca_admin.py:35-39` |
-| 13. Madrugada | O paralelismo reduz o tempo do harness, mas os 72 vereditos no prazo permanecem [nao verificado]. O oráculo ainda pode gastar 120 segundos antes do tiro; o juiz faz chamadas sequenciais. B13 e B14 impede certificar a cura. `eval/oraculo.py:107-118`; `eval/harness.py:107-116`; `eval/juiz.py:78-98` |
-| 14. Alcance | Ver abaixo. |
-| 17. Código simples | F01. Nenhum outro órfão de função foi comprovado nesta leitura. [nao verificado] |
-
-### Alcance dos leitores existentes
-
-- **Férias:** a função singular virou casca da função em lote. Os consumidores continuam sendo a remarcação e a API de situação de férias. O teste compara os avisos em 60 datas. A equivalência em execução está [nao verificado]. `app/ferias/situacao.py:312-378`; `app/ferias/views.py:528`; `app/api/views_mensageria.py:840`; `app/ferias/test_a3_situacao_de_ferias.py::AvisosEmLoteTest`.
-- O tratamento de falha mudou. `_dia_de_descanso` absorve exceções do leitor singular; o novo caminho chama `fatos_do_periodo` diretamente. A preservação desse comportamento nas duas portas antigas precisa entrar na volta. `app/ferias/situacao.py:92-99,333-344`.
-- **Gerador:** preserva a montagem das colunas e reutiliza PDF e CSV com o título, rodapé e amostra anteriores. Existe teste de equivalência dos bytes do CSV e do texto do PDF, agrupado e simples. `app/relatorios/views.py:1515-1526,1610-1623`; `app/relatorios/tests/test_builder_por_posto.py::test_gerador_compartilhado_preserva_bytes_csv_e_texto_pdf`. Resultado executado [nao verificado].
-
-## 4. Proibido e Pronto do aval
-
-### Proibido
-
-| Item | Situação |
-|---|---|
-| Escritas além das autorizada
-
-[truncado em 20000 de 25970 caracteres]
-
-## 26/12 08:40 · sessao 68416bc0a4f9 · CENTRAL-DE-ACAO-GAVETA · construtor · origem=Code
-
-RESUMO: verde | proximo: Code certificar igualdade e RED | onde: app/chamados/tests/test_resolver.py:589
-
-G-1/G-2: ambas as aberturas com 1 e 9 casos exigem igualdade exata, teto de 75, caso correto e resposta renderizada (test_resolver.py:590-614).  
-Pela leitura, a igualdade é esperada nas duas aberturas (views_resolver.py:218-221, services/resolver.py:193,238-240).  
-Mutante proposto: acrescentar uma consulta por caso em `da_pessoa` (services/resolver.py:191).  
-G-3: somente o teste indicado mudou. Suite e mutante [nao verificado]. [nao verificado]
-
-_7112 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7119 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
