@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 26/12/2026 09:33:14.** Transcript: `9c726ba4-4b6d-4a5e-8468-8bd58ba281d2.jsonl` (24.3 MB). Acoes na janela: **617**.
+**Medido em 26/12/2026 09:38:43.** Transcript: `9c726ba4-4b6d-4a5e-8468-8bd58ba281d2.jsonl` (24.3 MB). Acoes na janela: **619**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 09:38:02 | Bash | Espera única por veredito das obras vivas | `cd /home/ronald/saas-hasner; M=$(mktemp); touch $M; sleep 5; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]; date` |
+| 09:38:00 | Bash |  | `cd /home/ronald/saas-hasner; cat /tmp/claude-1001/-home-ronald-saas-hasner/af21eb55-7084-4f5a-bb42-4c260fe26c41/tasks/bk3fiv0x2.output; python3 bin/rc_sem_colher.py; echo "juiz=$?"; find logs -mindepth 2 -name 'r.rc' -newermt '2026-12-26 09:32:40' -printf '%TH:%TM %p ' -exec head -c 420 {} \; 2>/dev/null \| sort; pgrep -af "suite_impacto_host\.sh\|deploy\.sh" \| cut -c1-140 \| sort -u -k3 \| head  ...` |
 | 09:32:47 | Bash | Espera única por veredito das obras vivas | `cd /home/ronald/saas-hasner; M=$(mktemp); touch $M; sleep 5; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]; date` |
 | 09:32:45 | Bash | Registra os mutantes da gaveta | `cd /home/ronald/saas-hasner; cut -c1-260 logs/CENTRAL-DE-ACAO-GAVETA/p12/mr1/placar.txt; python3 - <<'E' import os,datetime R='/home/ronald/saas-hasner/'; h=datetime.datetime.now().strftime('%H:%M'); O='CENTRAL-DE-ACAO-GAVETA' def grava(p,s): open(p+'.n','w',encoding='utf-8').write(s); os.replace(p+'.n',p) p=R+'app/docs/RELATO.md'; ls=open(p,encoding='utf-8').read().split('\n') d=max(i for i,l in  ...` |
 | 09:32:37 | Bash |  | `cd /home/ronald/saas-hasner; cat /tmp/claude-1001/-home-ronald-saas-hasner/af21eb55-7084-4f5a-bb42-4c260fe26c41/tasks/bd9ziqtq0.output; python3 bin/rc_sem_colher.py; echo "juiz=$?"; find logs -mindepth 2 -name 'r.rc' -newermt '2026-12-26 09:27:10' -printf '%TH:%TM %p ' -exec head -c 420 {} \; 2>/dev/null \| sort; ls logs/HAIKU-OPERADOR-PERGUNTA/construtor_v1j \| grep -c codex.out; date` |
