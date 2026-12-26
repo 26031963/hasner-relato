@@ -1,7 +1,236 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 02:48** · publicado em **26/12/2026 02:53** (UTC-3)
+> Ultima resposta processada: **26/12/2026 03:39** · publicado em **26/12/2026 03:39** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 03:39 · sessao 7dbc442a1300 · CENTRAL-DE-ACAO-GAVETA · construtor · origem=Code
+
+RESUMO: verde | proximo: sessao regenerar diagrama e conferir RED, mutantes e suite | onde: app/chamados/services/fio.py:1123
+
+## Alterações por arquivo
+
+| Arquivo | Alteração |
+|---|---|
+| `app/chamados/services/fio.py:1114` | Um único sítio de transição atende as duas ordens de resposta. |
+| `app/chamados/services/apresentacao_resposta.py:27` | Propriedade `validada` delega à autoridade existente. |
+| `app/chamados/services/resolver_caso.py:75` | Leitura da validação, status do catálogo e quatro imports locais. |
+| `app/chamados/views_resolver.py:175` | Dois imports de `ponto` deslocados para `pessoa`. |
+| `app/templates/chamados/partials/_js_resolver.html:39` | Uma função encontra a próxima pessoa por `data-pessoa`. |
+| `app/chamados/tests/test_resolver_decide.py:144` | Dois testes de falha na gravação da nota. |
+| `app/core/tests/test_smoke_resolver.py:392` | Teste da retirada da pessoa do meio nas duas cascas. |
+
+### Decisões
+
+- **I-1.** Comparado com `56517eafc:app/chamados/services/fio.py:1084`. O fio mantém nota, estado e aviso. A gaveta usa transação, guarda da decisão, estado, nota e aviso após commit. A chamada E08 conserva inclusive o texto literal exigido pelo manifesto. `app/chamados/services/fio.py:1114`, `app/chamados/tests/e4b_c12_sitios.json:436`.
+- **I-2.** Escolhida `_resposta_validada`, cuja finalidade declarada inclui servir aos leitores da tela. Ela consulta `DecisaoPergunta.composta`, considerando a validação vigente pelos atos. A propriedade em `RespostaParaTela` reutiliza essa autoridade. `app/chamados/services/declaracao_texto.py:217`, `app/chamados/models.py:5158`, `app/chamados/services/apresentacao_resposta.py:27`.
+- **I-3.** Escolhido `COBRANCA`, que representa os estados em que alguém deve agir, exatamente o caso dos botões da régua. `app/chamados/catalogo/motor.py:25`, `app/chamados/services/resolver_caso.py:185`.
+- **I-4.** O anexo aponta seis imports, todos deslocados para as funções consumidoras. `app/chamados/services/resolver_caso.py:128`, `app/chamados/services/resolver_caso.py:178`, `app/chamados/views_resolver.py:175`.
+- **I-5.** A próxima pessoa é encontrada entre os elementos identificados por `data-pessoa`, na ordem da lista. A releitura guarda a próxima antes de retirar a linha atual. `app/templates/chamados/partials/_js_resolver.html:39`, `app/templates/chamados/partials/_js_resolver.html:124`.
+
+## Os 12 vermelhos
+
+O resultado esperado de cada cura decorre da leitura estática. A execução permanece [nao verificado].
+
+| Nº | Contrato e localização | Acusação do anexo | Cura |
+|---|---|---|---|
+| 1 | `test_ninguem_julga_vitalidade_por_carimbo_cru` — `app/chamados/tests/test_contract_leitores_vitalidade.py:364` | Leitura de `validada_em` | Autoridade existente pela projeção. |
+| 2 | `test_nenhuma_tupla_literal_de_status_fora_do_catalogo` — `app/chamados/tests/test_contract_status_literal.py:50` | Tupla literal | Uso de `COBRANCA`. |
+| 3 | `test_MORDE_7o_fechador_de_sistema` — `app/chamados/tests/test_o168_fechadores_fora_do_gate.py:221` | Fechador adicional | Chamada restaurada em `processar_post_fio`. |
+| 4 | `test_lista_fechada_bate_com_o_codigo` — `app/chamados/tests/test_o168_fechadores_fora_do_gate.py:171` | Sítio não listado | Identidade nominal restaurada. |
+| 5 | `test_chamados_NAO_importa_ponto_no_topo` — `app/core/tests/test_contract_direcao_a16.py:112` | Seis imports de topo | Imports locais. |
+| 6 | `test_MORDE_nenhum_js_novo_acha_elemento_por_posicao` — `app/core/tests/test_selo_js_por_posicao.py:14` | Três `nextElementSibling` | Busca compartilhada por atributo. |
+| 7 | `test_MORDE_o_mmd_commitado_bate_com_o_codigo` — `app/core/tests/test_selo_diagrama_do_codigo.py:44` | MAPA divergente | Regeneração pela sessão, pendente conforme I-6. |
+| 8 | `test_MORDE_uma_aresta_a_mais_no_mmd_derruba_o_selo` — `app/core/tests/test_selo_diagrama_do_codigo.py:85` | MAPA divergente após restauração | Mesma regeneração pendente. |
+| 9 | `test_RED_um_subTest_por_sitio` — `app/chamados/tests/test_e4b_c12_selo.py:22` | E08 com zero chamadas | Uma chamada literal restaurada. |
+| 10 | `test_RED_base_acusa_cada_sitio_S_pelo_id` — `app/chamados/tests/test_e4b_c12_base_sitio_mudou.py:36` | E08 perdido | Identidade E08 recuperada. |
+| 11 | `test_base_nao_acusa_como_escritor_novo_o_arquivo_de_onde_um_sitio_saiu` — `app/chamados/tests/test_e4b_c12_base_sitio_mudou.py:46` | E08 perdido | Sítio nominal recuperado. |
+| 12 | `test_fora_da_base_a_identidade_segue_a_arvore_de_hoje` — `app/chamados/tests/test_e4b_c12_base_sitio_mudou.py:54` | E08 perdido | Chamada direta recuperada. |
+
+## REDs acrescentados
+
+- `test_erro_da_nota_no_fio_sobe_antes_de_mudar_estado_ou_avisar` — exige propagação da exceção, estado aberto, ausência de nota e dos dois avisos. `app/chamados/tests/test_resolver_decide.py:144`.
+- `test_erro_da_nota_na_gaveta_desfaz_estado_e_nota_sem_aviso` — simula erro após gravar a nota, comprova a ordem pelo estado observado e exige rollback da nota e do encerramento. `app/chamados/tests/test_resolver_decide.py:154`.
+- `test_encerrar_pessoa_do_meio_abre_a_seguinte_por_identidade` — três pessoas e uma linha intermediária sem `data-pessoa`. Exercita o botão Próxima pessoa, o encerramento da pessoa do meio, a abertura automática da seguinte e as pilulas. A busca anterior pelo irmão imediato falharia nesse cenário. `app/core/tests/test_smoke_resolver.py:166`, `app/core/tests/test_smoke_resolver.py:392`.
+
+As duas recusas de estado já estavam cobertas pelos testes existentes em `app/chamados/tests/test_resolver_decide.py:102` e `app/chamados/tests/test_resolver_decide.py:112`. Os novos testes de erro na nota protegem comportamento preexistente, com RED esperado pelos mutantes abaixo. Execução [nao verificado].
+
+## Nove mutantes para o Code
+
+Trechos indicados no sentido **cura → mutante**.
+
+| Nº | Antes | Depois | RED esperado |
+|---|---|---|---|
+| M1 | `transicionar_com_pauta(...)` no corpo de `processar_post_fio` | Reintroduzir a função interna `_mudar_o_estado` | Os seis contratos E08/O168. `app/chamados/services/fio.py:1123`. |
+| M2 | `'' if tela.validada else SEM_RESPOSTA` | `'' if tela.validada_em else SEM_RESPOSTA` | Vitalidade. `app/chamados/services/resolver_caso.py:76`. |
+| M3 | `status_local in COBRANCA` | `status_local in ('aberto', 'em_analise')` | Status literal. `app/chamados/services/resolver_caso.py:185`. |
+| M4 | Import dentro de `pessoa` | Mover `from ponto.janelas import janela_atual` para o topo | A16. `app/chamados/views_resolver.py:176`. |
+| M5 | Corpo de `proximaPessoa` seleciona por `data-pessoa` | Substituí-lo por `return linha?.nextElementSibling` | Selo JS e smoke da pessoa do meio. `app/templates/chamados/partials/_js_resolver.html:39`. |
+| M6 | `_anotar()` legado antes do `try` | Mover a anotação para dentro do `try` | Erro da nota do fio deixa de propagar. `app/chamados/tests/test_resolver_decide.py:144`. |
+| M7 | `with transaction.atomic() if estado_primeiro else nullcontext():` | `with nullcontext():` | Falha da nota deixa estado e nota gravados. `app/chamados/tests/test_resolver_decide.py:154`. |
+| M8 | `transaction.on_commit(_avisar)` | `_avisar()` | Aviso antecipado. `app/chamados/tests/test_resolver_decide.py:136`. |
+| M9 | Estado antes de `_anotar()` na gaveta | Mover a nota da gaveta para antes da transição | Estado ainda aberto quando a nota é gravada. `app/chamados/tests/test_resolver_decide.py:154`. |
+
+Mutantes descritos para execução pelo Code **[nao verificado]**.
+
+## Conferência da entrega
+
+- Sintaxe Python conferida nos seis arquivos Python alterados.
+- E08 conferido por AST, com uma chamada no corpo nominal e correspondência literal ao manifesto. `app/chamados/services/fio.py:1123`.
+- Ausência dos padrões proibidos no trecho JavaScript conferida com as expressões de `app/core/selo_js.py:13`.
+- `git diff --check` sem ocorrências. Alterações restritas aos sete arquivos acima.
+- Node indisponível. Sintaxe JavaScript, navegador, REDs, mutantes e suíte inteira **[nao verificado]**. [nao verificado]
+
+A regeneração do diagrama e a certificação ficam pendentes para a sessão.
+
+## 26/12 03:36 · sessao 80a33a6e8110 · V3-BATERIA-DE-CASOS-PELA-REGRA · leitura · origem=Code
+
+RESUMO: achado | decisao: reduzir | proximo: retirar o arquivo do col1023 e certificar o lote reduzido | onde: CLAUDE.md:277-283
+
+## 1. O achado procede?
+
+**Sim.** O teste afirma que o turno está aberto. A sonda fornecida demonstra que o período real tem saída. `app/ponto/tests/test_v3_col1023_particao_calculador.py:58`, `contraprova_l084/n.out:6`.
+
+As quatro batidas gravadas pelo teste são: [nao verificado]
+
+| Dia | Entrada | Saída |
+|---|---|---|
+| 05/11 | 12:00:10.856 | 20:22:03.639 |
+| 06/11 | 10:00:07.385 | 18:20:57.797 |
+
+Fonte: `app/ponto/tests/test_v3_pausa_l084.py:73-80`.
+
+O percurso de `_fechar_aberto_na_pausa_sem_volta` é o seguinte:
+
+- Em 05/11, a saída das 20:22 tem batidas posteriores. Caso absorvida como intervalo, pode ser recuperada como saída definitiva. `app/ponto/turnos.py:1151-1173`.
+- Em 06/11, a saída das 18:20 está a aproximadamente 21 minutos do marco da pausa. O pareador pode absorvê-la e carimbá-la com `_intra_dur=True`. `app/ponto/turnos.py:1363-1384`.
+- Com somente quatro batidas, `_ult_fato()` devolve 06/11 às 18:20:57.797. A condição `_last.timestamp >= _ult_fato()` conserva o turno aberto. `app/ponto/turnos.py:1141-1160`.
+- Com a entrada posterior de 12/11 às 10:00:05.982, essa condição deixa de valer. A duração de 500,8402 minutos passa pelas guardas de duração e o turno recebe `saida=_last, aberto=False`. `app/ponto/turnos.py:1161-1173`.
+
+Uma correção numérica ao laudo x_1: o teto implementado é **500 + 240 = 740 minutos**, pois `_teto_da_jornada` calcula a distância entre os marcos 14:40 e 23:00. Os 500,8402 minutos cabem nesse teto. `app/ponto/turnos.py:74-90`, `app/escala/utils.py:85-109`.
+
+| Resultado em 06/11 | Quatro batidas | Com o fato posterior |
+|---|---:|---:|
+| Turno aberto | Sim | Não |
+| Trabalhado | 500,8402 min | 500,8402 min |
+| Desconto cadastral | 0 | 0 |
+| Relidos | 0 | 1 |
+| Abertos | 1 | 0 |
+| Dia publicado pelo calculador | Não | Sim | [nao verificado]
+
+Fontes: `app/ponto/tests/test_v3_col1023_particao_calculador.py:58-128`, `app/ponto/calculador/periodo.py:661-667`, `app/ponto/calculador/periodo.py:822`, `contraprova_l084/n.out:6`, `roda_dados2/sombra.log:770-790`, conforme x_1. A execução da fixture com a quinta batida está [nao verificado].
+
+O fechamento de produção fornece a última batida apurável, inclusive fora da janela. O teste omite essa alimentação. `app/ponto/services/fechamento.py:869-872`, `app/ponto/services/fechamento.py:345-348`, `app/ponto/services/fechamento.py:1010`, `app/ponto/turnos.py:3032-3038`.
+
+## 2. É da mesma classe do bloqueio anterior?
+
+**Não.**
+
+- **x_2, B1:** «bloqueio por entrega obrigatória incompleta». Faltava cobrar a identidade do dia na acusação de CxR. A versão atual passou a cobrá-la com pino e gêmeo próprios. `app/ponto/tests/test_v3_l084_turno_fechado.py:109-125`, `app/docs/PROMPTS.md:1482`.
+- **x_1, B1:** «O caso de origem do lote já sai certo no calculador [...]. O lote registra o contrário». A montagem atribui ao caso nominal um estado diferente daquele demonstrado pela sonda. `app/ponto/tests/test_v3_col1023_particao_calculador.py:53-79`, `contraprova_l084/n.out:6-7`.
+
+São causas distintas. O teto gasto continua determinando o rito aplicável. `CLAUDE.md:222-235`.
+
+## 3. Decisão pelo teto
+
+**Reduzir aos três arquivos aprovados.** A ENTRADA-DE-OBRA item (5) autoriza expressamente reduzir ao que cabe no teto. A própria obra já teve essa saída aplicada em 23/12. `CLAUDE.md:277-283`, `app/docs/RELATO.md:1743`.
+
+Tirar integralmente o arquivo do col1023 é uma redução de escopo. A construção realizada dentro do teto permanece aproveitável nos outros três arquivos. `CLAUDE.md:231-235`.
+
+| Arquivo que permanece | Cobertura preservada |
+|---|---|
+| `test_v3_intra_dia_misto.py` | Intra de 60/100 min, dois pinos e dois gêmeos. `app/ponto/tests/test_v3_intra_dia_misto.py:76-90` |
+| `test_v3_justificativa_sem_aprovacao.py` | Justificativas pendente e rejeitada, abono zero no dia e no mês. `app/ponto/tests/test_v3_justificativa_sem_aprovacao.py:66-75` |
+| `test_v3_l084_turno_fechado.py` | Turno fechado, 300 minutos, CxR, identidade do dia, controles e dois pinos com gêmeos. `app/ponto/tests/test_v3_l084_turno_fechado.py:48-151` |
+
+Nenhum dos três importa o arquivo retirado. Seus auxiliares vêm dos testes do lote 2. Cada classe possui sua própria montagem. `app/ponto/tests/test_v3_intra_dia_misto.py:19-42`, `app/ponto/tests/test_v3_justificativa_sem_aprovacao.py:18-41`, `app/ponto/tests/test_v3_l084_turno_fechado.py:25-45`.
+
+Os três satisfazem seus respectivos itens do contrato x_3. A leitura final x_1 aprova expressamente a alternativa de preservá-los. O limite de cobertura do dia misto continua declarado no próprio teste. `app/ponto/tests/test_v3_intra_dia_misto.py:1-8`.
+
+A redução retira somente testes. Seu impacto financeiro direto é zero. A quantidade de pessoas atualmente afetadas pelas divergências registradas nos pinos permanece [nao verificado]. `CLAUDE.md:249-253`, `app/docs/BACKLOG.md:1781`.
+
+A junção reduzida deve passar pelos portões de certificação correspondentes à sua árvore. A inteira verde de 22.062 pertence à junção anterior. `CLAUDE.md:175-178`, x_4, registro de 26/12 às 02:52. Nova certificação [nao verificado]. [nao verificado]
+
+## 4. Destino do saldo
+
+### Col1023 com turno fechado
+
+Registro no saldo da **V3-BATERIA-DE-CASOS-PELA-REGRA**, dono ESTRUTURA/V3 para a cobertura pendente da partição e publicação. O deslocamento da jornada tem dono CADASTRO, pela L-099. `app/docs/BACKLOG.md:1781`, `app/docs/LEIS.md:124`.
+
+Os testes do lote 2 continuam cobrindo os 500 minutos inteiros e o desconto zero, com e sem janela. `app/ponto/tests/test_v3_pausa_l084.py:124-134`.
+
+A questão residual de intra e HE permanece registrada como questão de LEI, conforme x_1, fila 4, e x_3, perguntas de lei. `app/docs/LEIS.md:79`, `app/docs/PROMPTS.md:3996`.
+
+### Dia efetivamente aberto com par fechado
+
+Destino: **O280/V3, dono ESTRUTURA**, como saldo da bateria pela regra R3. `app/docs/BACKLOG.md:1780-1781`, `app/docs/PROMPTS.md:1356-1358`.
+
+**Existe produtor em código de produção.** O próprio motor:
+
+1. Cria um período aberto com saída `None`. `app/ponto/motor_calculo_v2.py:3640-3643`.
+2. Recupera os pares fechados pelo juiz de turno. `app/ponto/turnos.py:592-605`.
+3. Credita seus minutos ao período aberto, preservando a ausência da saída. `app/ponto/motor_calculo_v2.py:2931-2989`.
+
+O fechamento chama esse motor e entrega seu resultado ao calculador. `app/ponto/services/fechamento.py:419-424`, `app/ponto/services/fechamento.py:1526-1549`.
+
+Há inclusive o precedente do col349, 07/10, com 357 minutos creditados e o turno efetivamente aberto. `app/ponto/tests/test_bob_dia_pago_se_contradiz.py:131-141`, `app/docs/PROMPTS.md:1358`.
+
+**O defeito estrutural existe no código atual.** A alimentação entrega o período como par sem saída. O núcleo descarta esse par antes da soma. Se for o único período do dia, o dia pode desaparecer do universo de rubricas. `app/ponto/calculador/alimentacao.py:96-106`, `app/ponto/calculador/nucleo.py:118-127`, `app/ponto/calculador/alimentacao.py:558-565`.
+
+A incidência atual em produção e seu impacto em colaboradores e minutos por competência estão [nao verificado].
+
+Os dois saldos ficam registrados no BACKLOG e no RELATO, conforme a ENTRADA-DE-OBRA, sem abrir obra. `CLAUDE.md:282-283`.
+
+## 5. Aval CODEX-VOLTOU-2612-0045
+
+**Sim.** A redução entrega três dos quatro itens do saldo solicitado no BACKLOG, respeitando o teto da obra. O aval pede o saldo «em curso», conforme x_4, item (3) e PRONTO. `app/docs/BACKLOG.md:1781`, `CLAUDE.md:277-283`.
+
+Ficam devendo a certificação nominal da partição e publicação do col1023 fechado e a cobertura própria do crédito R3 no calculador para um dia realmente aberto. `app/ponto/calculador/periodo.py:661`, `app/ponto/calculador/nucleo.py:121-124`.
+
+## 6. Mensagem de merge corrigida
+
+Os seguintes trechos de x_4 precisam mudar.
+
+**Título**
+
+> Merge V3-BATERIA terceiro lote (@HASH_REDUZIDO@): três casos do saldo e o dia da acusação, pela resposta da regra
+
+O hash reduzido está [nao verificado].
+
+**Descrição dos casos**
+
+Retirar integralmente a frase sobre o col1023. Os três casos restantes constam em `app/ponto/tests/test_v3_intra_dia_misto.py:1-8`, `app/ponto/tests/test_v3_justificativa_sem_aprovacao.py:1-6` e `app/ponto/tests/test_v3_l084_turno_fechado.py:1-9`.
+
+**Descrição dos pinos**
+
+> O que o código de hoje não cumpre fica pinado em quatro casos, com o gêmeo medido ao lado: a intra do dia misto sai zero nos dois cenários, realizado_do_dia desconta 60 na L-084 fechada e a acusação sai sem o dia. Só testes. Nenhuma linha de produção muda. [nao verificado]
+
+`app/ponto/tests/test_v3_intra_dia_misto.py:76-90`, `app/ponto/tests/test_v3_l084_turno_fechado.py:109-125`, `app/ponto/tests/test_v3_l084_turno_fechado.py:143-151`.
+
+**Leituras e certificação**
+
+> Verificador Codex: achado de identidade do dia curado. Leitura final da junção original reprovada pela montagem do col1023. Escopo reduzido pelo rito do teto. Suíte inteira @NUMEROS@. Leitura final da árvore reduzida @LAUDO@. Bateria de selos de host @SELOS@. [nao verificado]
+
+Fontes: x_1, x_2 e x_4. Os novos resultados estão [nao verificado].
+
+A conta esperada da redução é 22.062 − 6 = **22.056 testes**, com 40 − 2 = **38 falhas esperadas**. A execução está [nao verificado]. `app/ponto/tests/test_v3_col1023_particao_calculador.py:85-128`, x_1, pergunta 4.
+
+**CASO-DE-ORIGEM**
+
+> CASO-DE-ORIGEM: col428, 25/09, comp 10, variantes de justificativa pendente e rejeitada -> previsto 660 min, realizado 589 min, abono sem aprovação zero no dia e no mês.
+
+`app/ponto/tests/test_v3_justificativa_sem_aprovacao.py:1-6`, `app/ponto/tests/test_v3_justificativa_sem_aprovacao.py:66-75`, `app/docs/CORTES.md:735`, `CLAUDE.md:46-48`.
+
+**LEI-AKITA**
+
+> LEI-AKITA: origem=app/ponto/tests, testemunha=as portas reais do ponto e da folha, RED=os quatro casos com expectedFailure e os mutantes certificados no recorte reduzido, quem-mais-le=nenhum codigo de producao, juizes novos=0, padrao=n/a (medida)
+
+Os mutantes M4 e M5 pertenciam ao arquivo retirado, conforme x_2, F2. A conta dos mutantes remanescentes é cinco. Sua certificação na árvore reduzida está [nao verificado].
+
+---
+
+Leitura realizada sobre os arquivos da cópia, sem escrita. A identidade Git do conteúdo entregue está [nao verificado], pois a cópia não disponibiliza os metadados Git.
+
+DECIDIDO PELA LEI ENTRADA-DE-OBRA (5), CLAUDE.md:277-283: reduzir aos tres arquivos aprovados, registrar o saldo e certificar a reducao | contestavel
 
 ## 26/12 02:48 · sessao de1ae87bbc78 · HAIKU-OPERADOR-PERGUNTA · construtor · origem=Code
 
@@ -1852,172 +2081,4 @@ Mapa dos atos enviado à consolidação, com os seguintes pontos determinantes:
 - A HE também sofre alterações por virada de competência, novo retrato, limite da empresa e decisões vigentes. `app/ponto/services/gestao_he.py:428-435,459-493`.
 - Cobertura integral dos avisos pela futura projeção e latência real em produção [nao verificado].
 
-## 26/12 01:11 · sessao 14fea2f7242c · V3-BATERIA-DE-CASOS-PELA-REGRA · construtor · origem=Code
-
-RESUMO: achado | proximo: Code medir os gemeos, executar RED-CERTO, mutantes e suite | onde: app/ponto/tests/test_v3_intra_dia_misto.py:77
-
-Os quatro itens foram construídos. Nenhum caso precisou sair por divergência no gabarito da lei.
-
-### Bateria entregue
-
-| Caso | Teste | Resposta da regra (min) | Lei | Espera hoje | Gêmeo | Mutante | [nao verificado]
-|---|---|---|---|---|---|---|
-| S2, pausa pré-assinalada | [intra_dia_misto.py:77](ponto/tests/test_v3_intra_dia_misto.py#L77) | Intra 60 | LEIS.md:79, PROMPTS.md:299 | Vermelho pinado, alimentacao.py:390 | Linha 81, intra 0 | M1 |
-| S2, pausa batida de 20 | intra_dia_misto.py:85 | Intra 100 | LEIS.md:80, PROMPTS.md:299 | Vermelho pinado, nucleo.py:135 | Linha 89, intra 0 | M1, M2 |
-| col428 pendente | justificativa_sem_aprovacao.py:71 | Abonos 0/0/0, previsto 660, realizado 589 | CORTES.md:735 | Verde, dia_pago.py:413 | — | M3 | [nao verificado]
-| col428 rejeitada | justificativa_sem_aprovacao.py:74 | Abonos 0/0/0, previsto 660, realizado 589 | BACKLOG.md:2575 | Verde, dia_pago.py:413 | — | M3 | [nao verificado]
-| col1023, partição, ambas as janelas | col1023_particao_calculador.py:85 e :88 | Abertos 1, demais contadores 0, trabalho 500,8402 | PROMPTS.md:1244,1356 | Verde, periodo.py:662 | — | M4, M5 | [nao verificado]
-| col1023, calculador, janela ligada | col1023_particao_calculador.py:114 | Dia publicado, trabalho 500,8402, descontos 0, CxR | PROMPTS.md:250,3996 | Vermelho pinado, nucleo.py:122 | Linha 118, dia ausente | M5, M6 | [nao verificado]
-| col1023, calculador, janela desligada | col1023_particao_calculador.py:122 | Mesma resposta | PROMPTS.md:3996 | Vermelho pinado, alimentacao.py:558 | Linha 126, dia ausente | M5, M6 |
-| L-084 fechado | l084_turno_fechado.py:96 | Trabalho 300, descontos 0, HE 0, intra 0, CxR | LEIS.md:118, PROMPTS.md:3996 | Verde, motor_calculo_v2.py:2376 | — | M7 | [nao verificado]
-| Controle, dia cheio | l084_turno_fechado.py:108 | Trabalho 660, pausa descontada 60 | LEIS.md:82 | Verde, motor_calculo_v2.py:3210 | — | M8 | [nao verificado]
-| Controle, uma ponta longe | l084_turno_fechado.py:114 | Trabalho 450, antecipada 210, CxR vazio | LEIS.md:113,118 | Verde, motor_calculo_v2.py:2337 | — | M9 | [nao verificado]
-| L-084 em `realizado_do_dia` | l084_turno_fechado.py:125 | Realizado 300, desconto 0 | PROMPTS.md:3996 | Vermelho pinado, turnos.py:743 | Linha 130, realizado 240, desconto 60 | M10 |
-
-Todos os resultados da coluna **Espera hoje** e dos gêmeos são previsões por leitura. Execução [nao verificado].
-
-### Mutantes propostos
-
-| Mutante | Onde | Antes → depois |
-|---|---|---|
-| M1 | calculador/alimentacao.py:390 | Na futura composição da intra, `intra_normal + intra_ft` → `intra_normal`. |
-| M2 | calculador/regras.py:885 | Na futura composição, `intra_normal + intra_ft` → `intra_ft`. Também cobrar a inclusão indevida do vão de 60 minutos na pausa normal, conforme nucleo.py:135. |
-| M3 | services/dia_pago.py:413 | `elif _d.get('tipo_dia') == 'ausencia' and (...)` → `elif _d.get('tipo_dia') == 'trabalho' or (_d.get('tipo_dia') == 'ausencia' and (...))`. |
-| M4 | calculador/periodo.py:662 | `censo.abertos += 1` → `censo.abertos += 0`. |
-| M5 | motor_calculo_v2.py:2982 | `_abs[0].minutos_trabalhados = float(_cred_a)` → `_abs[0].minutos_trabalhados = 0.0`. |
-| M6 | calculador/nucleo.py:122 | Após a futura publicação do crédito R3, reintroduzir o descarte atual `if _s is None: ... continue` para o período creditado. |
-| M7 | motor_calculo_v2.py:2337 | `return bool(_longe_e and _longe_s)` → `return False`. |
-| M8 | motor_calculo_v2.py:3210 | `intra_real = self._intra_real(intervalos)` → `intra_real = 0.0`. |
-| M9 | motor_calculo_v2.py:2337 | `return bool(_longe_e and _longe_s)` → `return bool(_longe_e or _longe_s)`. |
-| M10 | turnos.py:743 | Após a futura correção, retirar a condição de isenção da L-084 e restaurar `elif not livre and _janela_declarada(ini_m, intervalo):`. |
-
-M1, M2, M6 e M10 descrevem mutantes da regra ainda ausente. O RED atual deve ser observado com a asserção legal intacta e sem o decorador, conforme `test_o280_bateria_da_lei.py:50`.
-
-### Estado da entrega
-
-- **17 testes, 5 pinos e 5 gêmeos**, com sintaxe conferida por AST nos quatro arquivos. [nao verificado]
-- Pinos com dono ESTRUTURA e montagem compartilhada com seus respectivos gêmeos, conforme `test_v3_intra_dia_misto.py:77`, `test_v3_col1023_particao_calculador.py:114` e `test_v3_l084_turno_fechado.py:125`.
-- Auxiliares do lote 2 reutilizados por import.
-- Alterações restritas aos quatro arquivos autorizados. HEAD permanece na BASE.
-- Suíte, RED, mutantes e selo do inventário [nao verificado]. [nao verificado]
-
-**Perguntas de lei bloqueantes: 0.** HE e intra indenizada do col1023 permanecem fora do julgamento, conforme o docstring de `test_v3_col1023_particao_calculador.py:1`.
-
-## 26/12 01:09 · sessao e8328ef67393 · PERGUNTA-CHEGOU-E-VIU · verificador · origem=Code
-
-RESUMO: bloqueia 3 | fila 1 | commit 04b756d3ec940a451b806cf783f046b954832cc9 | proximo: colher RED, controle dos quatro arquivos e vizinhos, 51 mutantes, suite inteira e selos de host | onde: app/api/views.py:2544
-
-## Achados bloqueantes
-
-**B1. Dois testes existentes perderam o acesso ao nome `transaction`.** [nao verificado]
-
-- **Prova:** a volta acrescentou `transaction.atomic()` à função extraída pelos testes em memória. O extrator compila somente a função, sem os imports do módulo. Os dois ambientes fornecem `registrar_exibicao`, mas não fornecem `transaction`. O resultado esperado é `NameError`. `app/api/views.py:2544`, `app/chamados/tests/e4_apoio.py:8`, `app/chamados/tests/test_ordem_historico_resolver.py:43`, `app/ponto/tests/test_resolver_passa_na_frente.py:237`.
-- **Classe:** bloqueio por regressão da volta e descumprimento do PRONTO. `CLAUDE.md:167-171`.
-- **Destino:** corrigir os ambientes dos testes, preservando suas afirmações. Execução [nao verificado]. [nao verificado]
-
-**B2. Dois aparelhos podem produzir uma hora de exibição anterior à de chegada.**
-
-- **Prova pela porta de produção:** `/api/disputa/perguntas/` captura `agora` às 07:02. Antes de sua gravação, outro aparelho abre `/api/me/` às 07:03 e grava a chegada. A primeira requisição prossegue e grava `viu_em=07:02`, conservando `chegou_em=07:03`. A tela administrativa apresenta essa inversão. `app/api/views.py:2479`, `app/api/views.py:302`, `app/api/views.py:386`, `app/chamados/services/pergunta_no_aparelho.py:49-54`, `app/chamados/services/pergunta_no_aparelho.py:77`.
-- O teste concorrente usa o mesmo instante nos quatro escritores. Assim, não distingue qual deles forneceu a primeira hora. `app/chamados/tests/test_pergunta_chegou_e_viu.py:409-414`.
-- **Classe:** bloqueio por possibilidade de gravação silenciosa de informação incorreta. Reprodução no PostgreSQL [nao verificado]. `CLAUDE.md:167-171`.
-- **Destino:** comprovar a ordenação das duas horas com requisições concorrentes de instantes diferentes.
-
-**B3. O novo ponto de volta está parcialmente fora da proteção contra falhas.**
-
-- **Prova pela porta de produção:** a entrada e a saída do `atomic()` exterior podem levantar exceção fora do `engolir()` do serviço. Uma falha nesse limite pode derrubar `/api/disputa/perguntas/`. O teste de falha injeta erro apenas em `bulk_create`. `app/api/views.py:2544-2556`, `app/chamados/services/pergunta_no_aparelho.py:32-35`, `app/core/observ.py:86-92`, `app/chamados/tests/test_pergunta_chegou_e_viu.py:246-267`.
-- A transação exterior também existe quando não há perguntas. A medição de custo conserva essa transação nos dois lados da comparação, portanto não mede seu custo adicional. `app/chamados/tests/test_pergunta_chegou_e_viu.py:307-316`.
-- **Classe:** bloqueio por dúvida sobre a garantia obrigatória de nunca atrapalhar a resposta. `CLAUDE.md:169-171`.
-- **Destino:** comprovar o isolamento da falha nos limites da transação. Custo efetivo em produção [nao verificado].
-
-## Respostas às dez perguntas
-
-### 1. Travas
-
-A trava explícita da `PerguntaDisputa` saiu. A migration também retirou a restrição referencial. `app/chamados/services/pergunta_no_aparelho.py:43-54`, `app/chamados/migrations/0062_pergunta_no_aparelho.py:17`.
-
-| Comando | Trava esperada no PostgreSQL |
-|---|---|
-| `SELECT` com `Exists` | `ACCESS SHARE` nas tabelas consultadas, sem trava de linha da pergunta. `app/chamados/services/pergunta_no_aparelho.py:47-48` |
-| `bulk_create` | `ROW EXCLUSIVE` na tabela nova, com possível espera por conflito de unicidade. `app/chamados/services/pergunta_no_aparelho.py:51` |
-| `UPDATE` | `ROW EXCLUSIVE` na tabela nova e trava das linhas atualizadas. `app/chamados/services/pergunta_no_aparelho.py:53-54` |
-
-O `UPDATE` usa IDs materializados em Python. O esquema declarado dispensa a verificação de chave estrangeira na pergunta. Gatilhos instalados no banco real e SQL efetivamente executado [nao verificado]. `app/chamados/migrations/0062_pergunta_no_aparelho.py:8-21`.
-
-### 2. Órfãos
-
-**F1 — Fila, sem produtor de produção localizado.**
-
-Existe uma corrida possível. A leitura encontra a pergunta, outra transação a apaga e, em seguida, o serviço insere a linha de acompanhamento. A ausência da restrição permite que ela sobreviva órfã. `app/chamados/services/pergunta_no_aparelho.py:47-51`, `app/chamados/models.py:5607`.
-
-- O `CASCADE` do Django permanece no modelo. O teste cobre exclusão sequencial por queryset. `app/chamados/tests/test_pergunta_chegou_e_viu.py:341-346`.
-- A disputa possui exclusão em cascata até suas perguntas. O vínculo direto da pergunta com o colaborador e as decisões possuem `PROTECT`. Chamado e célula usam `SET_NULL`. `app/chamados/models.py:1970-1974`, `app/chamados/models.py:3013-3036`, `app/chamados/models.py:4303-4308`, `app/chamados/models.py:4852-4862`.
-- A limpeza operacional é restrita a ensaio. A sombra completa recria o banco e a incremental não substitui perguntas. `app/ponto/registro_batida.py:480-492`, `bin/sombra.sh:348-359`, `bin/sombra_incremental.sh:33-39`.
-
-O leitor administrativo consulta as linhas pelas perguntas existentes que está exibindo. Uma órfã fica fora desse universo. `app/chamados/services/pergunta_no_aparelho.py:63-69`.
-
-**Destino:** registrar o risco residual de integridade. Exclusões externas ao código e ocorrência efetiva em produção [nao verificado]. `CLAUDE.md:169-173`.
-
-### 3. Migration
-
-Modelo e migration apresentam os mesmos campos, nulabilidade, `CASCADE`, `related_name` e `db_constraint=False`. O `BigAutoField` corresponde ao padrão do aplicativo. `app/chamados/models.py:5603-5609`, `app/chamados/migrations/0062_pergunta_no_aparelho.py:10-18`, `app/chamados/apps.py:5`.
-
-A cadeia disponível é 0060 → 0061 → 0062. `app/chamados/migrations/0061_via_desligamento.py:5`, `app/chamados/migrations/0062_pergunta_no_aparelho.py:6`.
-
-Resultado de `makemigrations --check` [nao verificado].
-
-### 4. Concorrência
-
-A unicidade impede linhas duplicadas. `ignore_conflicts=True` preserva a chegada gravada e `viu_em__isnull=True` protege a exibição já registrada. `app/chamados/models.py:5607`, `app/chamados/services/pergunta_no_aparelho.py:49-54`.
-
-Permanece o bloqueio B2. Além disso, o `order_by('pk')` ordena as inserções, mas não determina a ordem de aquisição das travas no `UPDATE`. Ausência de deadlock em lotes parcialmente sobrepostos [nao verificado]. `app/chamados/services/pergunta_no_aparelho.py:48-54`.
-
-### 5. Retorno direto
-
-O anexo x_2 mostra as mesmas seis chaves e expressões do retorno anterior. O retorno direto foi restaurado. `app/api/views.py:2546-2556`.
-
-As duas catracas examinam a árvore completa da função, reconhecendo legitimamente o `Return` dentro do `with`. `app/chamados/tests/test_contract_pergunta_viva.py:66-76`, `app/chamados/tests/test_pergunta_no_app.py:69-79`.
-
-O comportamento em erro e o custo adicional continuam sujeitos ao B3.
-
-### 6. Texto do serviço
-
-O texto acompanha a retirada da trava. A busca no serviço e no teste da obra não encontrou a frase sobre registrar no próximo acesso. `app/chamados/services/pergunta_no_aparelho.py:11-12`, `app/chamados/tests/test_pergunta_chegou_e_viu.py:418-438`.
-
-### 7. Testes e mutantes [nao verificado]
-
-O teste da pergunta presa mantém `select_for_update()` dentro da transação principal enquanto aguarda o término das threads. Verifica as horas antes de liberar a trava, exige resposta HTTP 200 e zero erros engolidos nas três portas. O desenho é adequado para provar o item (1). `app/chamados/tests/test_pergunta_chegou_e_viu.py:79-81`, `app/chamados/tests/test_pergunta_chegou_e_viu.py:421-438`.
-
-Dois pontos na bateria de mutantes do anexo x_6:
-
-- A falha B1 pode contaminar a atribuição das mortes dos mutantes. `app/chamados/tests/test_ordem_historico_resolver.py:43`.
-- O `n04_sem_pergunta_paga` pode sobreviver porque o ORM pode eliminar a consulta com `pk__in=[]` e a medição desconsidera savepoints. `app/chamados/services/pergunta_no_aparelho.py:40-48`, `app/chamados/tests/test_pergunta_chegou_e_viu.py:310`.
-
-Compilação individual e motivo efetivo da morte dos 51 mutantes [nao verificado].
-
-### 8. Entre merge e recarregamento
-
-O serviço importa o módulo de modelos. A resolução de `PerguntaNoAparelho` acontece dentro da proteção, permitindo absorver a ausência do modelo novo em memória. `app/chamados/services/pergunta_no_aparelho.py:20-21`, `app/chamados/services/pergunta_no_aparelho.py:26-45`.
-
-O teste simula essa ausência nas cinco portas e nas duas telas administrativas. `app/chamados/tests/test_pergunta_chegou_e_viu.py:280-292`.
-
-A ressalva é B3. Comportamento dos workers vivos e selo de import tardio [nao verificado].
-
-### 9. Proibidos do aval
-
-O anexo x_1 não apresenta alteração em allowlists, `trava_na_ordem`, selos, templates, textos de tela ou conjunto de perguntas que contam como vistas. Os pontos modificados estão em `app/api/views.py:2544`, `app/chamados/models.py:5607` e `app/chamados/services/pergunta_no_aparelho.py:47-54`.
-
-A medição prévia de acessos automáticos a `/api/disputa/perguntas/`, exigida pelo aval original, não consta do dado fornecido [nao verificado].
-
-### 10. Defeito novo e ciclo de importação
-
-B1 e B3 foram introduzidos pela volta. O risco de órfã resulta da retirada da restrição, conforme F1. `app/api/views.py:2544`, `app/chamados/services/pergunta_no_aparelho.py:47-54`.
-
-Não identifiquei ciclo novo de importação. O serviço importa o módulo de modelos e só importa `fio` dentro da leitura administrativa. `app/chamados/services/pergunta_no_aparelho.py:20`, `app/chamados/services/pergunta_no_aparelho.py:61-62`, `app/chamados/services/fio.py:234`.
-
-## Encaminhamento
-
-Sem liberar o pouso nesta leitura. Aplicam-se os bloqueios do PRINCÍPIO 7b. `CLAUDE.md:167-173`. [nao verificado]
-
-A cópia não contém metadados Git acessíveis para confirmar o hash e seus pais [nao verificado]. Nenhum arquivo foi alterado e nenhuma suíte foi executada. [nao verificado]
-
-_7022 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7024 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
