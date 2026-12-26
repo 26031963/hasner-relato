@@ -23697,6 +23697,10 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 07:52 colhido HAIKU-OPERADOR-PERGUNTA construtor_i/r.rc (07:51 rc=0): uma linha, diff lido, 9d3929d21. Largada a p3: recorte curto (o resto da arvore ja passou na p2, 1012 de 1013), volta do meio e a primeira leitura do verificador, em ordem
 - 07:54 colhido CENTRAL-DE-ACAO-GAVETA construtor_v1c/r.rc (07:52 rc=0): costura e oito percursos de navegador, diff lido, ruff limpo. Volta 1 inteira (lotes A, B, C e D) em 34812eb2f (refs/rescaldo/gaveta-v1), sobre a PERGUNTA 683049706; largado p7/r1: RED do lote C e recorte de 446 modulos em 3 partes
 - 07:54 CENTRAL-DE-ACAO-GAVETA, saldo de ponto/, fora do aval: a escrita da batida pode chegar ao aviso do cartorio (detectar_ausencias.py:790) antes de a gaveta gravar tudo; regularizar e reabrir disputa nao sao atos da gaveta
+- 08:01 colhido HAIKU-OPERADOR-PERGUNTA p3/r1/r.rc (07:54 rc=0): 58 testes verdes; volta do meio rodando
+- 08:01 CENTRAL-DE-ACAO-GAVETA p7/r1 parte1 sem veredito: o percurso do GPS falhou porque o servidor do teste entrega o JavaScript publicado, de setembro, e a falha derrubou o corredor. Defeito do apoio de teste, nao da tela
+- 08:01 DESPACHO CENTRAL-DE-ACAO-GAVETA: lote E, apoio de teste -> Codex construtor
+- 08:01 PUXADA CENTRAL-DE-ACAO-GAVETA -> vaga 1 (construtor_v1e)
 - 04:21 CENTRAL-DE-ACAO-GAVETA: 8 dos 18 primeiros mutantes sobrevivem (a02, a04, a06, a07, a09, a10, b01, b03), a maioria de permissao: o codigo recusa, falta teste que prove, e o pronto do aval cobra a prova. A primeira leitura do verificador foi segurada antes de largar (superado CENTRAL-DE-ACAO-GAVETA p4/verif_v3/r.rc (04:21 rc=9)); com o placar dos 80, uma parte (k) so de testes no Codex, e so entao a leitura. Nao gasta volta do teto: a primeira leitura ainda nao houve.
 - 00:52 (26/12) DESPACHO CHEGOU-E-VIU-DOIS-PONTOS-2612-0055: conferencia -> Codex verificador (andando) | volta -> Codex construtor, em copia nova sobre a SUPERVISORES 0da974207 | verificador -> Codex | leitura final -> outro opus
 - 00:52 (26/12) DESPACHO PISTA-PESO: dossie do pouso B -> Codex (dossie_pouso_b, andando)
