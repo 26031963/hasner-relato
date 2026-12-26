@@ -19605,6 +19605,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**26/12 17:32:23 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:d25fa278c9 (7870 car., na trilha privada)
+
 **26/12 17:13:28 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:f4b1df59d7 (230 car., na trilha privada)
 
 **26/12 17:12:42 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:adcbdf6129 (464 car., na trilha privada)
@@ -24204,6 +24206,9 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 17:29 colhido EC141-JORNADA-42H-1012-1110 lista_dp_txt12/sondas.rc (17:26 rc=0): as duas medidas da comp 12 em 110 s, 0 erros; 606 pessoas na (a) (43 completas, 304 incompletas, 259 em outro regime ou isentas); 13 das 14 pessoas de 21/12 continuam na lista, 1 zerou e 2 que eram parciais completaram; numeros no topo
 - 17:29 superado CHAMADO-INTERNO-NA-GAVETA-DO-COLAB d1/r1/r.rc (17:28 rc=9): parado por mim antes de largar; provava so o passo 1, e o passo 2 anda agora. As provas saem do commit com os dois passos
 - 17:29 PUXADA CHAMADO-INTERNO-NA-GAVETA-DO-COLAB -> vaga 1: fatia 2, passo 2 (fio.py) sobre a main, em construtor_e2; larga com a conferencia do aval verde
+- 17:30 leitura final da fatia 1 do CHAMADO-INTERNO-NA-GAVETA-DO-COLAB: APROVADO, com APROVA-DIFF (final/laudo_c1.md), nenhum bloqueio. Corrigi uma frase da mensagem do pouso (11 dos 12 testes novos caem no codigo velho, nao os 12). O pouso esta armado e espera a suite inteira e os selos de host. Dois defeitos de antes da obra foram para a linha da CHAMADOS-NAO-LIDO-FORA-DA-TELA
+- 17:33 DESPACHO CENTRAL-DE-ACAO-GAVETA: volta 3 de 3, as quatro curas do aval das 17:30 -> Codex construtor (construtor_v3) | provas, releitura e leitura final -> sessao, Codex e opus
+- 17:33 DESPACHO EC141-JORNADA-42H-1012-1110: lote 1, o cadastro da carga semanal com vigencia -> Codex construtor (construtor_txt12_l1), atras da GAVETA | provas e sombra das comps 12 e 01 -> sessao. Conferido em prod que os logins do DP tem a permissao da tela
 - 16:10 colhido, no ar: os selos sairam da VM as 16:09 e cinco pedidos ao Codex largaram: as duas conferencias, brief_v3a, o construtor da PWA e a sonda dos nao lidos
 - 04:21 CENTRAL-DE-ACAO-GAVETA: 8 dos 18 primeiros mutantes sobrevivem (a02, a04, a06, a07, a09, a10, b01, b03), a maioria de permissao: o codigo recusa, falta teste que prove, e o pronto do aval cobra a prova. A primeira leitura do verificador foi segurada antes de largar (superado CENTRAL-DE-ACAO-GAVETA p4/verif_v3/r.rc (04:21 rc=9)); com o placar dos 80, uma parte (k) so de testes no Codex, e so entao a leitura. Nao gasta volta do teto: a primeira leitura ainda nao houve.
 - 00:52 (26/12) DESPACHO CHEGOU-E-VIU-DOIS-PONTOS-2612-0055: conferencia -> Codex verificador (andando) | volta -> Codex construtor, em copia nova sobre a SUPERVISORES 0da974207 | verificador -> Codex | leitura final -> outro opus
