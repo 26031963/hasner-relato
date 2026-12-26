@@ -1,4 +1,4 @@
-PAREI: ! CLEAR | espera Ronald
+RESPONDIDA por Ronald (16:25 26/12, aval COLHE-AUTO: colher, despachar e rearmar; o contexto segue): antes: PAREI: ! CLEAR | espera Ronald
 
 PAREI: ! CHAMADOS-NAO-LIDO-FORA-DA-TELA o numero no icone Chamados | espera Ronald | (16:13 26/12, medido em producao as 16:09, laudo em logs/CHAMADOS-NAO-LIDO-FORA-DA-TELA/motivos/r.md; nada construido) Hoje 273 chamados com mensagem do DP nao lida nao aparecem na tela Chamados, de 194 pessoas; outros 155 aparecem. Por motivo: 173 sao de meses anteriores (135 pessoas), 59 estao arquivados (48 pessoas) e 41 sao internos do admin (40 pessoas), que o colaborador nem deveria ver. Os antigos e os arquivados ele so acha se abrir a gaveta Arquivados, e ler por ali nao marca como lido. Qual? (a) contar so o que aparece na tela: 1 volta; o numero volta ao icone, e as mensagens antigas continuam escondidas na gaveta; (b) a gaveta Arquivados mostra o que nao foi lido e marca ao abrir, e o icone volta com o numero certo: ate 2 voltas [recomendo: a pessoa consegue ler e zerar]. Nos dois casos entra depois da GAVETA e da LISTA. A fila segue sem isto
 

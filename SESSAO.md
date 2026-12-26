@@ -6,10 +6,13 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 26/12/2026 16:24:13.** Transcript: `518fe803-e0f2-40f0-92b2-3c4d15c98b41.jsonl` (2.0 MB). Acoes na janela: **63**.
+**Medido em 26/12/2026 16:25:44.** Transcript: `518fe803-e0f2-40f0-92b2-3c4d15c98b41.jsonl` (2.1 MB). Acoes na janela: **66**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 16:25:18 | Bash |  | `cd /home/ronald/saas-hasner; cut -c1-1300 logs/CHAMADO-INTERNO-NA-GAVETA-DO-COLAB/entrada/r.md; date` |
+| 16:25:18 | Bash |  | `cd /home/ronald/saas-hasner; A=logs/avais/HAIKU-OPERADOR-ULTIMA-VOLTA-2612-1555; cut -c1-1600 $A/r.md \| head -40; echo "== V2 item do historico"; grep -nE "historico" $A/x_3_aval_que_este_emenda.txt \| cut -c1-500 \| head -6; echo "== mens codigo"; sed -n 990,1000p app/core/views_ia.py \| cut -c1-200; date` |
+| 16:25:10 | Bash | Marca o clear como respondido e lista os resultados novos | `cd /home/ronald/saas-hasner; date; python3 - <<'E' import datetime h=datetime.datetime.now().strftime('%H:%M') p='app/docs/RELATO.md'; s=open(p,encoding='utf-8').read(); a='PAREI: ! CLEAR \| espera Ronald\n'; assert s.startswith(a) open(p,'w',encoding='utf-8').write(f'RESPONDIDA por Ronald ({h} 26/12, aval COLHE-AUTO: colher, despachar e rearmar; o contexto segue): antes: PAREI: ! CLEAR \| espera  ...` |
 | 16:16:06 | Bash | Gera o handoff e põe o clear no topo do RELATO | `cd /home/ronald/saas-hasner; python3 - <<'E' p='app/docs/RELATO.md'; s=open(p,encoding='utf-8').read() assert not s.startswith('PAREI: ! CLEAR') open(p,'w',encoding='utf-8').write('PAREI: ! CLEAR \| espera Ronald\n\n'+s) E bash bin/handoff_sessao.sh 2>&1 \| tail -3; echo "rc=${PIPESTATUS[0]}"; head -c 420 app/docs/RELATO.md; echo; sed -n '/^## PAREI/,/^## AVAIS/p' app/docs/HANDOFF-SESSAO.md \| cut ...` |
 | 16:16:04 | TaskStop |  | `-` |
 | 16:15:59 | Bash | Registra a colheita do pedido do HAIKU e da PWA | `cd /home/ronald/saas-hasner; python3 - <<'E' import datetime h=datetime.datetime.now().strftime('%H:%M') p='app/docs/RELATO.md'; L=open(p,encoding='utf-8').read().split('\n') i=max(k for k,l in enumerate(L) if 'colhido HAIKU-OPERADOR-ULTIMA-VOLTA-2612-1555 r.rc (16:14 rc=1)' in l) L[i+1:i+1]=[f'- {h} colhido HAIKU-OPERADOR-PERGUNTA brief_v3a/r.rc (16:15 rc=0): pedido do construtor de app/ e lista  ...` |
