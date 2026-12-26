@@ -1,7 +1,144 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 17:25** · publicado em **26/12/2026 17:28** (UTC-3)
+> Ultima resposta processada: **26/12/2026 17:35** · publicado em **26/12/2026 17:40** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 17:35 · sessao 82109cbab222 · GESTAO-DE-CAMPO-PAGINA-UNICA · construtor · origem=Code
+
+RESUMO: verde | bloqueia 0 | proximo: Code certificar RED-CERTO, mutantes e volta intermediaria | onde: app/colaboradores/services/estrutura.py:188
+
+## Lote 1 de 5 — A porta
+
+- Atribuição e Desfazer conferem a conta dos destinatários dentro da transação, sob trava. `app/colaboradores/services/estrutura.py:188`
+- Uma função fornece os cinco motivos de inelegibilidade, reutilizando `contas_de_gestao`. `app/colaboradores/services/estrutura.py:340`
+- O proprietário legado conserva seu posto e pode receber novos postos depois de ligar uma conta válida. `app/colaboradores/tests/test_porta_posto_supervisor.py:80`
+- Tirar posto continua permitido sem conta. Desfazer conserva a regra anterior de restauração do afastado que permanece na empresa, exigindo conta válida. `app/colaboradores/services/estrutura.py:248`
+- Desligamento com postos recusa e orienta a trocar a conta ou Excluir. A substituição ocorre atomicamente pela própria porta. `app/colaboradores/services/estrutura.py:431`
+- Postos e ligações são travados em ordem crescente de PK. Uma ligação substituída durante a espera é relida e protegida antes da atribuição. `app/colaboradores/services/estrutura.py:207`, `:369`
+- Excluir protege as ligações do excluído e do destinatário antes da movimentação. `app/core/views_supervisao_campo.py:181`
+- A leitura dos supervisores fornece `motivo` em lote. A lista da gaveta fornece os destinos elegíveis e os motivos dos indisponíveis. `app/core/views_supervisao_campo.py:38`, `:93`
+
+## RED-CERTO — defeitos a plantar
+
+Resultados esperados dos testes abaixo. Execução do RED, dos mutantes e da suíte **[nao verificado]**. [nao verificado]
+
+| Mutante | Teste que deve reprová-lo | [nao verificado]
+|---|---|
+| Permitir nova atribuição sem conta | `app/colaboradores/tests/test_porta_posto_supervisor.py:80` |
+| Permitir conta desativada | `app/colaboradores/tests/test_porta_posto_supervisor.py:94` |
+| Permitir conta sem perfil de gestão | `app/colaboradores/tests/test_porta_posto_supervisor.py:94` |
+| Permitir conta usada como login de colaborador | `app/colaboradores/tests/test_porta_posto_supervisor.py:94` |
+| Ignorar a situação do colaborador na atribuição | `app/core/tests/test_supervisao_campo.py:169` |
+| Excluir o dono legado da leitura de postos | `app/colaboradores/tests/test_porta_posto_supervisor.py:80` |
+| Exigir conta para retirar posto | `app/colaboradores/tests/test_porta_posto_supervisor.py:120` |
+| Dispensar a elegibilidade no Desfazer | `app/colaboradores/tests/test_porta_posto_supervisor.py:94`, `:120` |
+| Permitir desligamento definitivo com posto | `app/colaboradores/tests/test_ligacao_conta.py:115` |
+| Dispensar a ligação da substituta ou retirar a atomicidade da troca | `app/colaboradores/tests/test_ligacao_conta.py:115`, `:614` |
+| Retirar `no_key` ou inverter a ordem das travas | `app/colaboradores/tests/test_porta_posto_supervisor.py:150` |
+| Retirar a trava compartilhada na atribuição ou no desligamento | `app/colaboradores/tests/test_ligacao_conta.py:335`, `:343` |
+| Consultar os postos remanescentes antes de travar a ligação | `app/colaboradores/tests/test_ligacao_conta.py:115` |
+| Aceitar ligação encerrada durante a espera | `app/colaboradores/tests/test_ligacao_conta.py:343` |
+| Dispensar a trava da nova ligação após uma troca | `app/colaboradores/tests/test_ligacao_conta.py:351` |
+| Retirar a proteção contra aquisição fora da ordem de PK | `app/colaboradores/tests/test_ligacao_conta.py:470` |
+| Impedir troca válida de quem recebeu posto | `app/colaboradores/tests/test_ligacao_conta.py:369` |
+| Perder a conta antiga quando a troca falha | `app/colaboradores/tests/test_ligacao_conta.py:376`, `:384` |
+| Dispensar a elegibilidade do destino de Excluir | `app/core/tests/test_supervisao_campo.py:357` |
+| Retirar a trava do excluído antes de transferir | `app/colaboradores/tests/test_ligacao_conta.py:444`, `:457` |
+| Retirar a trava no Excluir sem postos apresentados | `app/colaboradores/tests/test_ligacao_conta.py:394` |
+| Dispensar a conferência de postos remanescentes | `app/colaboradores/tests/test_ligacao_conta.py:402` |
+| Aceitar a conta anterior depois de uma troca ou exclusão concorrente | `app/colaboradores/tests/test_ligacao_conta.py:487`, `:506` |
+| Dispensar a trava da ligação no Desfazer | `app/colaboradores/tests/test_ligacao_conta.py:522`, `:529` |
+| Divergir o motivo da lista, da linha e do escritor | `app/core/tests/test_supervisao_campo.py:169` |
+
+A sincronização dos testes concorrentes usa duas conexões, eventos e `pg_blocking_pids`. As verificações incluem donos, ligações vivas, quantidade de registros históricos e trilha. `app/colaboradores/tests/test_ligacao_conta.py:237`, `:328`
+
+## Testes existentes adaptados [nao verificado]
+
+**`app/colaboradores/tests/test_porta_posto_supervisor.py`**
+
+Preparo compartilhado com contas válidas nas linhas 28 e 43.
+
+- 129 — `test_por_devolve_ato_e_repetir_nao_grava_nem_audita`
+- 141 — `test_varios_postos_num_ato_so_com_id_comum`
+- 150 — `test_atribuir_trava_postos_antes_das_ligacoes_em_ordem_e_entao_le_situacao`
+- 178 — `test_um_posto_que_mudou_de_dono_recusa_todos`
+- 193 — `test_num_ato_so_os_postos_vem_de_varios_donos_e_pracas_e_cada_um_volta_ao_seu`
+- 212 — `test_lote_com_posto_inexistente_recusa_todos`
+- 219 — `test_posto_e_colaborador_inativos_recusam_sem_gravar`
+- 230 — `test_tirar_desativa_a_mesma_linha_e_repetir_recusa_sem_gravar`
+- 242 — `test_transferir_expulsa_o_dono_anterior_e_reativa_a_linha_na_volta`
+- 252 — `test_desfazer_por_restaura_posto_solto`
+- 260 — `test_desfazer_lote_restaura_todos`
+- 267 — `test_desfazer_tirar_reativa_a_linha`
+- 274 — `test_desfazer_transferencia_restaura_supervisor_anterior`
+- 280 — `test_desfazer_restaura_o_dono_que_a_tela_mostrava_se_ainda_na_empresa`
+- 305 — `test_desfazer_recusa_lote_inteiro_ate_se_dono_voltou`
+- 315 — `test_falha_na_segunda_linha_da_trilha_desfaz_escritas_e_primeira_linha`
+- 330 — `test_perfis_grupos_e_permissoes_sao_os_mesmos_apos_cada_gesto`
+- 361 — `test_consultas_do_ato_independem_do_numero_de_postos_fora_a_trilha`
+- 387 — `test_ranking_supervisor_agrega_os_furos_apenas_para_o_dono_visivel`
+- 399 — `test_ranking_poe_posto_inativo_em_sem_supervisor`
+- 422 — `test_atribuicao_espera_posto_sem_travar_colaborador_do_feriado`
+- 461 — `test_dois_toques_esperam_o_posto_e_o_segundo_recusa_porque_a_tela_dele_venceu`
+- 575 — `test_por_volta_inteiro`
+- 579 — `test_lote_volta_inteiro_mesmo_com_os_vinculos_ja_gravados`
+- 583 — `test_transferir_deixa_o_posto_com_quem_estava`
+- 588 — `test_posto_que_o_ato_nao_muda_tambem_e_relido`
+- 592 — `test_desfazer_transferencia_volta_inteiro`
+- 599 — `test_desfazer_retirada_volta_inteiro`
+- 606 — `test_desfazer_para_posto_sem_supervisor_vale`
+- 613 — `test_tirar_e_perder_o_posto_valem`
+- 624 — `test_desligamento_depois_da_releitura_e_posterior_ao_ato`
+- 631 — `test_tela_avisa_e_o_quadro_fica_como_antes`
+
+**`app/core/tests/test_supervisao_campo.py`**
+
+Preparo compartilhado nas linhas 64–77.
+
+- 111 — `test_todo_posto_ativo_esta_num_dos_tres_lados_tambem_o_vazio`
+- 130 — `test_quem_foi_desligado_solta_o_posto_e_quem_se_afastou_fica_com_o_aviso`
+- 144 — `test_colaboradores_so_ativo_que_nao_e_supervisor_trinta_por_vez`
+- 159 — `test_a_busca_acha_sem_acento_fora_de_ordem_e_por_cpf_e_nunca_um_supervisor`
+- 214 — `test_o_posto_do_link_enche_a_busca_sem_filtrar_nada`
+- 249 — `test_as_consultas_da_tela_nao_crescem_por_posto_nem_por_supervisor`
+- 269 — `test_por_tirar_e_desfazer_de_varias_pracas_e_donos_num_ato`
+- 285 — `test_o_aviso_conta_so_o_posto_que_mudou_de_mao`
+- 292 — `test_um_posto_que_mudou_de_dono_com_a_tela_aberta_recusa_tudo`
+- 301 — `test_pedido_ausente_ou_torto_recusa_sem_gravar`
+- 329 — `test_quem_nao_esta_ativo_nao_recebe_mas_perde_e_se_exclui`
+- 340 — `test_excluir_passa_os_postos_a_outro_e_o_desfazer_recusa_sem_conta`
+- 369 — `test_excluir_quem_so_tem_posto_ou_so_tem_conta`
+- 379 — `test_excluir_com_a_tela_vencida_nao_muda_posto_nem_conta`
+- 395 — `test_erro_no_meio_do_excluir_nao_muda_posto_nem_conta`
+- 404 — `test_ao_gravar_so_a_trilha_cresce_uma_linha_por_posto`
+- 417 — `test_sem_gerir_usuarios_nem_a_tela_nem_a_gravacao`
+- 434 — `test_so_post_com_csrf`
+
+**`app/core/tests/test_smoke_supervisao_campo.py`**
+
+- 386 — `test_o_caso_de_origem_arrastando`
+- 397 — `test_o_mesmo_caminho_so_com_os_botoes`
+- 404 — `test_passar_tirar_trocar_a_conta_e_excluir`
+- 424 — `test_a_gaveta_do_posto_muda_a_equipe_e_o_supervisor_sem_perder_a_escolha`
+- 450 — `test_o_botao_e_a_praca_so_alcancam_o_que_a_busca_mostra`
+- 464 — `test_quando_a_releitura_ou_a_gravacao_falha_a_tela_diz_qual`
+- 488 — `test_quem_nao_esta_ativo_fica_com_o_aviso_e_nao_recebe`
+- 510 — `test_buscar_pessoa_devolver_e_abrir_o_dia_a_dia`
+- 520 — `test_a_gaveta_nao_tira_sem_querer_o_posto_de_quem_nao_esta_ativo`
+
+**Demais adaptações**
+
+- `app/core/tests/test_painel_campo.py:330` — `test_a_ultima_atividade_so_conta_o_periodo_ligado`, preparo como posto legado.
+- `app/colaboradores/tests/test_gaveta_do_posto.py:112` — `test_a_lista_de_supervisores_so_vem_no_clique_e_so_com_quem_esta_ativo`, conta válida e contrato da resposta.
+- `app/colaboradores/tests/test_ligacao_conta.py:290` — `test_dois_cliques_na_mesma_conta`, `test_dois_cliques_na_mesma_pessoa`, `test_o_mesmo_clique_duas_vezes` e `test_dois_cliques_em_desligar_guardam_o_primeiro_fim`, pelo auxiliar concorrente compartilhado.
+
+## Entrega ao Code
+
+Análise sintática por AST concluída nos oito arquivos Python editados. RED, mutantes, ausência de impasse em execução, suíte e quantidade atual de contas livres por perfil **[nao verificado]**. [nao verificado]
+
+O verde deste resumo indica a conclusão da construção. A certificação fica com o Code e o opus verificador. [nao verificado]
+
+LEI-AKITA: origem=app/colaboradores/services/estrutura.py:188, testemunha=app/colaboradores/services/estrutura.py:325, RED=app/colaboradores/tests/test_porta_posto_supervisor.py:80 e app/colaboradores/tests/test_ligacao_conta.py:335, quem-mais-le=app/core/views_supervisao_campo.py:38 e :93, juizes novos=0, padrao=Single Source of Truth.
 
 ## 26/12 17:25 · sessao d7fca67e62f5 · EC141-JORNADA-42H-1012-1110 · leitura · origem=Code
 
@@ -1690,41 +1827,4 @@ RESUMO: achado | bloqueia 0 | fila 2 | commit d641278ccefdd3a7bf6d86e991a7a67357
 
 Hash conferido independentemente [nao verificado]. A cópia não contém metadados Git acessíveis. Nenhum teste foi reexecutado. [nao verificado]
 
-## 26/12 16:44 · sessao 3f70af30fe67 · CHAMADO-INTERNO-NA-GAVETA-DO-COLAB · construtor · origem=Code
-
-RESUMO: achado | bloqueia 0 | proximo: Code executar RED-CERTO, mutantes e suite | onde: app/chamados/services/janela_colab.py:49
-
-**Decisões implementadas**
-
-- Autoridade única `chamados_do_colab`, reutilizando `MODULOS_INTERNOS`, inclusive na lista de trabalho. `app/chamados/services/janela_colab.py:49`
-- Gaveta, total e filtros de datas respeitam o universo permitido, inclusive para titular gestor. `app/chamados/views_arquivar.py:208`
-- Detalhes local e por ticket recusam internos com 404, antes do redirecionamento ou da gravação. `app/chamados/views.py:253,393`
-- Mensagem por ticket e lista parcial respeitam o mesmo filtro. `app/chamados/views.py:310,346`
-- Anexo exige acesso ao chamado pelo titular comum, preservando a autorização administrativa `ver_relatorios`. `app/relatorios/views.py:1093`
-- Dez testes novos com relógio fixo, os seis módulos, controles comuns antigos e arquivados. Os três testes anteriores foram preservados. `app/chamados/tests/test_chamado_interno_colab.py:47,69`
-
-**Mutantes para o Code**
-
-| Mutante | Teste que deve rejeitá-lo | [nao verificado]
-|---|---|
-| Remover a exclusão em `chamados_do_colab` | `test_lista_de_trabalho_preserva_janela_silencio_ordem_e_consultas_e_gaveta_so_comuns` — linha 328 |
-| Restaurar consulta crua na gaveta | `test_gaveta_html_total_e_datas_so_comuns_tambem_para_titular_gestor` — linha 131 |
-| Restaurar consulta crua no detalhe local | `test_detalhe_local_get_e_post_404_sem_mensagem_nem_estado_gravado` — linha 138 |
-| Restaurar consulta crua no detalhe por ticket | Testes das linhas 155 e 183 | [nao verificado]
-| Restaurar consulta crua na mensagem por ticket | Teste da linha 196 | [nao verificado]
-| Restaurar consulta crua na lista parcial | Teste da linha 215 | [nao verificado]
-| Restaurar consulta crua no anexo | Teste da linha 235 | [nao verificado]
-
-Todos os testes citados estão em `app/chamados/tests/test_chamado_interno_colab.py`. RED, mutantes e controles administrativos em execução [nao verificado].
-
-**Censo adicional**
-
-- A verificação pública de autenticidade por hash apresenta metadados do PDF. O alcance por titulares de chamados internos está [nao verificado]. `app/chamados/views.py:1293`, `app/templates/chamados/verificar_pdf.html:37`
-
-**Entrega**
-
-Sintaxe Python e `git diff --check` conferidos. Ruff indisponível localmente. Suíte, caso 4389 e resultado em produção [nao verificado]. [nao verificado]
-
-LEI-AKITA: origem=app/chamados/services/janela_colab.py:49, testemunha=chamados_do_colab, RED=app/chamados/tests/test_chamado_interno_colab.py:69, quem-mais-le=x_2 seção 2, juizes novos=0, padrao=juiz unico.
-
-_7196 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7197 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
