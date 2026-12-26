@@ -19533,6 +19533,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**26/12 01:17:40 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:d2fa2fa12a (3433 car., na trilha privada)
+
 **26/12 01:14:11 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:31d7cd202e (47 car., na trilha privada)
 
 **26/12 01:12:55 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:31d7cd202e (47 car., na trilha privada)
@@ -23538,3 +23540,11 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 01:13 colhido V3-BATERIA-DE-CASOS-PELA-REGRA construtor_l3/r.rc (01:11 rc=0): os quatro casos que faltavam, 17 testes, 5 pinos com gemeo; lidos pela sessao, commit d80338b29 na copia (refs/rescaldo/v3-l3); recorte_l3 largado na pista: controle, os cinco casos sem o pino e seis mutantes
 - 01:14 colhido PERGUNTA-CHEGOU-E-VIU p7/construtor/r.rc (01:12 rc=2): o Codex nao foi chamado; o portao do censo so procura o brief ate um nivel abaixo da pasta da obra e o meu estava dois; mesmo brief em construtor_p7, censo aprovado, largado
 - 01:14 colhido GESTAO-DE-CAMPO-SUPERVISORES p4/inteira_v1/r.rc (01:13 rc=0): 22043 testes, OK, 95 pulados, 34 falhas esperadas, sobre 0da974207; faltam os mutantes e os selos de host para o pouso largar
+- 01:19 colhido CENTRAL-DE-ACAO-GAVETA construtor_d/r.rc (01:15 rc=0): ausencia, escala e cobrar pela porta de hoje; lido pela sessao, commit 8714a7f88 (refs/rescaldo/gaveta-g2). Cinco acertos meus vao como primeiro item da parte (e), que largou: caso sem outra porta volta a ter Responder, a frase Sem resposta ainda so quando espera a pessoa, variavel reescrita, data em dd/mm/aaaa, descricao de ferias
+- 01:19 colhido PERGUNTA-CHEGOU-E-VIU construtor_p7/r.rc (01:16 rc=0): saiu o bloco de transacao, o return e byte a byte o de antes; commit unico 56517eafc sobre a base dos supervisores (refs/rescaldo/pergunta-p7); r1 e mr1 (50 mutantes) andando; a suite inteira e os selos entram depois do pouso dos supervisores
+- 01:19 superado PERGUNTA-CHEGOU-E-VIU p6/r1/r.rc, p6/mr1/r.rc, p6/inteira_v1/r.rc e p6/host_v1/r.rc (volta trocada pela p7; os dois jobs da pista cancelados pela sessao)
+- 01:19 colhido HAIKU-OPERADOR DOSSIE/r.rc (01:15 rc=0): dossie de 12 secoes, 0 pergunta de lei; amostra conferida (8 leitores nas linhas citadas); cruzamento com as copias vivas: so app/core/urls.py, com as telas que pousam antes; constroi depois dos quatro pousos
+- 01:19 DESPACHO CENTRAL-DE-ACAO-GAVETA: parte (e), espelho, mapa e Resolver dia, mais os cinco acertos -> Codex construtor
+- 01:20 colhido CENTRAL-DE-ACAO-LISTA sonda_abertura/r.rc (01:18 rc=0): mapa das 16 etapas da abertura, 31 atos que mudam a lista e 14 leitores; sonda lida pela sessao e largada em producao, so leitura (medida_abertura)
+- 01:22 colhido CENTRAL-DE-ACAO-LISTA medida_abertura/r.rc (01:21 rc=0): producao, so leitura. Abertura sem filtro 25,0 s e 1809 consultas; com um dia 15,5 s; gaveta 3,0 s e 993 consultas. 10,4 s sao _carregar_dias_das_batidas (0,9 s de SQL), que le 88862 linhas para o dia de 237 batidas, antes do filtro; folha paga 6,4 s; HE 2,3 s. Contrato final da lista pronta no Codex (contrato_lista)
+- 01:22 colhido CENTRAL-DE-ACAO-GAVETA r_d/r.rc (01:19 rc=0): 98 testes, OK, na parte (d) 8714a7f88
