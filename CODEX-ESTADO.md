@@ -1,7 +1,20 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 20:46** · publicado em **26/12/2026 20:46** (UTC-3)
+> Ultima resposta processada: **26/12/2026 20:51** · publicado em **26/12/2026 20:52** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 20:51 · sessao e3f9ac1be4e0 · CENTRAL-DE-ACAO-GAVETA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code certificar RED, mutantes e suite | onde: app/core/tests/test_smoke_resolver_portas.py:754
+
+- `semPorta` ocorre no redirecionamento por sessão expirada. `app/chamados/views_resolver.py:275`, `app/templates/chamados/partials/_js_resolver.html:316`.
+- Teste novo nas duas cascas, preservando os anteriores. `app/core/tests/test_smoke_resolver_portas.py:789`.
+- Aviso oculto antes da perda, visível com risco explícito de repetição após a perda e oculto após resposta boa. Linhas 808, 811 e 831.
+- `v_aviso_escondido`: trocar `hidden = !incerto` por `hidden = true`. RED esperado na linha 811.
+- `v_sem_porta_libera`: retirar a condição `!aviso.semPorta`. RED esperado na linha 819.
+- Sintaxe Python conferida. Execução no navegador, suite e mutantes [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=_js_resolver.html:387-411, testemunha=test_smoke_resolver_portas.py:754, RED=811/819 [nao verificado], quem-mais-le=duas cascas:92-94, juizes novos=0, padrao=n/a (instrumento).
 
 ## 26/12 20:46 · sessao 7bda4ed70605 · EC141-JORNADA-42H-1012-1110 · construtor · origem=Code
 
@@ -1487,80 +1500,4 @@ Sintaxe conferida em memória. Somente o arquivo autorizado foi alterado. Suite 
 
 LEI-AKITA: origem=app/chamados/services/janela_colab.py:49, testemunha=app/chamados/services/pergunta_no_app.py:146, RED=app/colaboradores/tests/test_ui_painel_mostra_o_app.py:74, quem-mais-le=app/api/views.py:324+app/api/views_core.py:310+app/core/views.py:254+app/colaboradores/views.py:1170, juizes novos=0, padrao=Single Source of Truth.
 
-## 26/12 19:20 · sessao 29cdc5ac9c10 · GESTAO-DE-CAMPO-PAGINA-UNICA · construtor · origem=Code
-
-RESUMO: verde | bloqueia 0 | proximo: Code certificar RED-CERTO, mutantes e suite | onde: app/core/views_supervisao_campo.py:43
-
-## Lote 2 de 5 — Decisões
-
-- Corrigidas as duas provas de ordenação das travas com um auxiliar compartilhado que aceita a ordenação nominal e a posicional pelo ID. `app/colaboradores/tests/test_ligacao_conta.py:26,445` e `app/colaboradores/tests/test_porta_posto_supervisor.py:164`.
-- Carga única de postos, empresas, donos, equipe, turno e nomes. Retirada a anotação independente de pessoas. `app/core/views_supervisao_campo.py:24-51`.
-- Totais por praça e supervisor derivados da mesma equipe. `app/core/views_supervisao_campo.py:55,85`.
-- Lista da gaveta e busca de colaboradores mantêm a leitura leve. `app/core/views_supervisao_campo.py:140,153`.
-- Competências dos setores ativos consultadas em lote, preservando aliases e cache por request. `app/colaboradores/mixins.py:110,132`.
-- Contas livres e vinculadas recebem perfil pela mesma função. `app/core/views_supervisao_campo.py:64,101,121`.
-- Busca inclui a praça e preserva os nomes dos colaboradores em linhas separadas. `app/core/views_supervisao_campo.py:37`.
-- Exibição atual da empresa no quadro Supervisores preservada pelo template. `app/templates/core/partials/_supervisores_quadros.html:65`.
-
-## RED-CERTO — Defeitos a plantar
-
-| Mutante | Teste que deve reprová-lo | [nao verificado]
-|---|---|
-| Reintroduzir o `Count` independente | `app/core/tests/test_painel_campo_postos.py:56` |
-| Carregar a equipe duas vezes | Mesmo teste, linha 68 | [nao verificado]
-| Excluir posto vazio | Mesmo teste, linha 75 | [nao verificado]
-| Incluir afastado ou desligado | Mesmo teste, linha 75 | [nao verificado]
-| Contar toda equipe como em turno | Mesmo teste, linha 75 | [nao verificado]
-| Calcular incorretamente o total por praça | Mesmo teste, linha 90 | [nao verificado]
-| Calcular incorretamente a carga do supervisor | Mesmo teste, linha 94 | [nao verificado]
-| Omitir empresa de posto com nome único | `app/core/tests/test_supervisao_campo.py:224` |
-| Exibir empresa em todos os postos dos quadros atuais | Mesmo teste, linha 232 | [nao verificado]
-| Omitir o supervisor legado sem conta | `app/core/tests/test_supervisao_campo.py:235` |
-| Omitir supervisor com conta sem posto | Mesmo teste | [nao verificado]
-| Ignorar superusuário | Mesmo teste | [nao verificado]
-| Repetir competência | Mesmo teste | [nao verificado]
-| Incluir setor inativo | Mesmo teste | [nao verificado]
-| Ignorar prioridade das competências | Mesmo teste | [nao verificado]
-| Alterar aliases ou invalidar cache por request | Mesmo teste | [nao verificado]
-| Omitir praça da busca | `app/core/tests/test_painel_campo_postos.py:105` |
-| Juntar nomes de colaboradores | `app/core/tests/test_painel_campo_postos.py:114` |
-| Carregar equipe na lista ou busca | `app/core/tests/test_supervisao_campo.py:287` |
-| Consultar individualmente postos, pessoas ou contas | `app/core/tests/test_supervisao_campo.py:322` e `app/core/tests/test_painel_campo_postos.py:120` |
-
-Execução do RED e dos mutantes **[nao verificado]**.
-
-## Consultas por aba
-
-Contagem por leitura estática do código, considerando postos, equipe e contas presentes.
-
-| Aba | Antes | Depois |
-|---|---:|---:|
-| Postos | 9 | 10 |
-| Supervisores | 7 | 14 |
-| Histórico | 4 + H | 4 + H |
-| Postos + Supervisores | 16 | 24 |
-
-A abertura de Supervisores passa a carregar os dados completos em 14 consultas previstas, diante das 16 necessárias anteriormente para abrir as duas abas.
-
-A equipe representa 5 consultas, com uma adicional quando houver geradora fora da janela carregada. H representa as consultas do Histórico, dependentes dos tipos de atos encontrados. `app/colaboradores/services/gaveta_posto.py:28`, `app/ponto/turnos.py:2408`, `app/escala/alimentacao.py:158`, `app/core/atos_de_gestao.py:599`.
-
-Custos da autenticação, casca, execução SQL e latência **[nao verificado]**.
-
-## Testes alterados [nao verificado]
-
-- `app/colaboradores/tests/test_ligacao_conta.py:445`
-- `app/colaboradores/tests/test_porta_posto_supervisor.py:164`
-- `app/core/tests/test_supervisao_campo.py:224,235,287,322`
-- `app/core/tests/test_painel_campo_postos.py:56,105,114`
-
-Análise sintática por AST dos sete arquivos Python editados concluída. O auxiliar de ordenação foi conferido isoladamente com sete casos de aceitação e recusa. Certificação da suíte **[nao verificado]**. [nao verificado]
-
-## Entrega ao lote 3
-
-O contexto da página disponibiliza `postos`, `cargas`, `totais_pracas` e, na aba Supervisores, `contas` com seus perfis. Cada posto contém também `busca`, `equipe`, `em_turno` e `nomes`. `app/core/views_painel_campo.py:78-89`, `app/core/views_supervisao_campo.py:43`.
-
-Quantidade atual de contas livres por perfil **[nao verificado]**.
-
-LEI-AKITA: origem=app/core/views_supervisao_campo.py:43, testemunha=app/colaboradores/services/gaveta_posto.py:28 e app/colaboradores/mixins.py:110, RED=app/core/tests/test_painel_campo_postos.py:56 e app/core/tests/test_supervisao_campo.py:235, quem-mais-le=app/core/views_painel_campo.py:78 e app/chamados/utils.py:54, juizes novos=0, padrao=Single Source of Truth.
-
-_7235 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7236 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
