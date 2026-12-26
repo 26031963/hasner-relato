@@ -1,7 +1,57 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 02:32** · publicado em **26/12/2026 02:35** (UTC-3)
+> Ultima resposta processada: **26/12/2026 02:43** · publicado em **26/12/2026 02:47** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 02:43 · sessao 4d2924b3b13c · CENTRAL-DE-ACAO-GAVETA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir contrato, mutante e suíte na pista | onde: app/templates/ponto/partials/_troca_de_plantao_botao.html:3
+
+## Antes e depois
+
+Trecho alterado da linha 3, antes:
+
+```django
+{% if na_gaveta %}data-troca-url="{% else %}onclick="abrirDrawer('Troca de plantão', '{% endif %}{{ troca_url }}?{% if troca_chamado %}chamado={{ troca_chamado|stringformat:'d' }}{% else %}colab={{ troca_colab|stringformat:'d' }}&amp;dia={{ troca_dia|date:'Y-m-d' }}{% endif %}{% if not na_gaveta %}'){% endif %}"
+```
+
+Depois:
+
+```django
+{% if na_gaveta %} data-troca-url="{{ troca_endereco }}"{% else %} onclick="abrirDrawer('Troca de plantão', '{{ troca_endereco }}')"{% endif %}
+```
+
+O endereço é montado uma vez com `firstof`, `add` e `force_escape`, recursos nativos do Django. Os espaços e o `&amp;` do HTML renderizado foram preservados por construção. `app/templates/ponto/partials/_troca_de_plantao_botao.html:3`
+
+## Limpeza manual do contrato
+
+O que sobra após `_so_html`:
+
+```html
+<button type="button" data-troca-de-plantao data-troca-url="X" onclick="abrirDrawer('Troca de plantão', 'X')" title="Registrar ou desfazer uma troca de plantão neste dia" style="cursor:pointer;font-size:9px;padding:1px 6px;border-radius:999px;background:#eef2ff;color:#3730a3;border:1px solid #c7d2fe;font-weight:700;line-height:1.2;white-space:nowrap;">Trocar</button>
+```
+
+Os seis nomes de atributos satisfazem `_NOME_OK`. Resultado esperado de `_Leitor.nomes_ruins`: `[]`. `app/core/tests/test_contract_template_bem_formado.py:49-70`
+
+## Outros moldes conferidos
+
+| Molde | Leitura manual |
+|---|---|
+| `app/templates/chamados/partials/_js_resolver.html:3` | Conteúdo dentro de `script`. |
+| `app/templates/chamados/partials/_resolver_celula_he.html:2-5` | Aspas completas. |
+| `app/templates/chamados/partials/_resolver_pessoa.html:4-156` | Atributos completos ou condições internas ao valor. |
+| `app/templates/chamados/resolver.html:13-68` | Atributos completos. |
+| `app/templates/colaboradores/partials/_calendario_grade.html:110-161` | A limpeza concatena `span` e `a` em `spana` na linha 110, porém os nomes dos atributos continuam válidos. |
+
+Nenhuma outra ocorrência do mesmo defeito encontrada na leitura manual.
+
+## Mutante
+
+Restaurar a abertura condicional das aspas de `data-troca-url` e `onclick`, com fechamento compartilhado, na linha 3. O contrato deverá acusar novamente os atributos-lixo do RED fornecido. `app/core/tests/test_contract_template_bem_formado.py:162-167`
+
+## Verificação
+
+`git diff --check` passou. Somente o partial autorizado foi alterado. Renderização byte a byte, RED, mutante e suíte aguardam certificação do Code [nao verificado]. [nao verificado]
 
 ## 26/12 02:32 · sessao 0b13cbd7fb4a · HAIKU-OPERADOR-PERGUNTA · construtor · origem=Code
 
@@ -2009,147 +2059,4 @@ A suite precisa cobrir também a mensageria. O registro de dívida da SUITE-DO-N
 
 **Destino:** aval conferido para registro. A abertura do construtor depende do dossiê e das condições de QUANDO. — `CLAUDE.md:255-283`; `.claude/skills/fila-e-dossie/SKILL.md:29-34`.
 
-## 26/12 01:09 · sessao abab92b6ea1c · CENTRAL-DE-ACAO · verificador · origem=Code
-
-RESUMO: vermelho | divergencias 3 | observacoes 12 | proximo: devolver os tres pontos ao chat e seguir os itens sem divergencia | onde: app/docs/LEIS-UI.md:56
-
-## DIVERGENCIA
-
-### D1 — Item (4), aviso de espera
-
-- **Aval:** incorpora somente a parte da data digitada do item (8) da CENTRAL-DE-ACAO-AJUSTES. [nao verificado — literal do anexo fornecido]
-- **Regra viva:** “Toda acao que passa de um segundo trava o proprio botao e diz o que esta fazendo”. `app/docs/LEIS-UI.md:56-60`.
-- **Conflito:** a troca de filtro sem aviso de espera já é um defeito registrado. A leitura atual leva entre 23,4 e 24,8 segundos sem filtro. O aval modifica justamente essa operação, sem dispensar a L5. `app/docs/BACKLOG.md:3049`, `app/docs/RELATO.md:2740`.
-- **Saída:** incorporar também o aviso de espera do item (8), ou dispensar expressamente a L5 nesta fatia.
-
-### D2 — Item (7), leitura final
-
-- **Aval:** “a leitura final so se o diff cair em mao unica”. [nao verificado — literal do anexo fornecido]
-- **Regra viva:** “obra MAO DUPLA [...] tem a verificacao FINAL pelo Codex verificador [...] no lugar do opus final”. Concorrência, schema e multi-tenant também exigem opus final. `.claude/skills/cura-e-selos/SKILL.md:55-57`.
-- **Conflito:** a leitura literal elimina a verificação final da mão dupla, embora o rito normal a exija.
-- **Saída:** explicitar que o **opus final** segue o PRINCIPIO e que a verificação final da mão dupla continua pelo Codex. `CLAUDE.md:175-178`.
-
-### D3 — Pronto, soma das linhas
-
-- **Aval:** “a soma dos casos das linhas, o caso mais os Outros casos, igual a pilula do lado e do motivo no periodo”. [nao verificado — literal do anexo fornecido]
-- **Regra viva:** “O numero exibido sai do MESMO queryset que produz a lista e a acao”. `app/docs/LEIS-UI.md:12-15`.
-- **Conflito:** com GPS escolhido, a lista contém somente GPS, enquanto a pílula Resolver continua contando todos os motivos. A paginação também limita as linhas visíveis a 50 pessoas. A igualdade simultânea exigida pelo Pronto é incompatível com o Proibido de mudar essas contas. `app/chamados/views_resolver.py:61-74`, `app/chamados/views_resolver.py:95-97`, `app/chamados/tests/test_resolver.py:174-178`.
-- **Saída:** somar todas as páginas do lado para conferir a pílula do lado. Com motivo escolhido, conferir a soma contra a pílula desse motivo.
-
-## OBSERVACAO
-
-**1. Largura.** `hx-view-full` existe e é utilizado pela Central. A Resolver e a Gestão de campo usam `hx-view-lg`. A troca pedida é compatível com o padrão existente. `app/static/css/hasner-ponto.css:292-293`, `app/templates/chamados/painel_gestao.html:7`, `app/templates/chamados/resolver.html:6`, `app/templates/core/painel_campo.html:6`.
-
-**2. Supervisor e praça.** `donos_dos_postos` já recebe IDs em lote, devolve o supervisor por posto ativo e exclui supervisores desligados. É efetivamente o leitor da Gestão de campo. Praça e posto já estão carregados nos casos da lista. `app/colaboradores/services/estrutura.py:145-160`, `app/core/views_supervisao_campo.py:24-38`, `app/core/views_painel_campo.py:91-98`, `app/chamados/services/resolver.py:41-50`.
-
-**3. Folha — a principal dificuldade técnica do item (2).**
-
-- `competencia_do_chamado` existe e devolve dia, mês, ano e fonte pelo fato datado mais recente, incluindo perguntas vivas e ausência. `app/chamados/juizes.py:2651-2673`.
-- A forma em lote existente, `chamados_de_folha_paga`, devolve somente os IDs dos chamados pagos. Ela inclusive dispensa o julgamento de perguntas que poderiam mudar a competência sem mudar a condição de folha paga. `app/chamados/juizes.py:2676-2715`.
-- Portanto, a nova coluna exige ampliar a leitura da autoridade existente. O retorno atual não basta para preencher Folha. O teste de equivalência existente confirma a condição de pagamento por competência. `app/chamados/tests/test_resolver.py:234-255`.
-- Outros leitores do juiz singular são a porta de renascimento do chamado e o serviço de tranca de competência. `app/chamados/models.py:1141-1145`, `app/chamados/services/competencia_trancada.py:81-105`.
-- Na HE, o mês e o ano estão disponíveis no recorte original, antes da montagem do caso. Devem viajar com o caso. `app/chamados/services/resolver.py:61-73`.
-
-**4. Demais colunas e custo.** A última resposta já é selecionada em lote. Seu instante vem da mesma pergunta selecionada. A abertura do chamado e o dia da HE também já estão disponíveis. Esperando há pode ser uma apresentação desses fatos, respeitando o dia local e a L-130. `app/chamados/services/resolver.py:47-73`, `app/chamados/services/resolver.py:136-156`, `app/docs/LEIS.md:153`.
-
-A leitura exata da competência merece atenção especial no teste de consultas. `_dias_com_pergunta_viva` hoje carrega por blocos do calendário, e o número de blocos pode crescer com a diversidade de datas. O teste de 1 e 50 pessoas deve incluir datas e competências diferentes. `app/chamados/juizes.py:2718-2753`.
-
-**5. Frases de O que falta e Chegou e viu.** A gaveta desta cópia ainda usa resposta ou título na lista de casos, assunto e descrição no detalhe, e `_gps` para exibir o alerta. A função da gaveta nova não está disponível para conferência. `app/templates/chamados/partials/_resolver_pessoa.html:9-11`, `app/templates/chamados/partials/_resolver_pessoa.html:27`, `app/chamados/services/resolver.py:199-203`.
-
-O corte CHEGOU-E-VIU existe. Determina frases específicas para ausência de registro, chegada e aparecimento na tela. Sua unidade é **pergunta**, enquanto a Resolver apresenta caso. Falta determinar qual pergunta representa um chamado com várias perguntas pendentes, reutilizando a autoridade dessa obra. O sinal colorido por pessoa permanece registrado para depois. `app/docs/CORTES.md:1991-1992`, `app/docs/CORTES.md:1997-2000`.
-
-**6. Período de abertura.** `janela_anterior(data, empresa)` existe e respeita o corte cadastrado da empresa. Com corte 21, em 26/12/2026, o início da competência anterior é 21/11/2026. Os cortes efetivos das empresas em produção estão [nao verificado]. `app/ponto/janelas.py:22-45`, `app/ponto/janelas.py:48-84`.
-
-O leitor oficial das empresas para a UI é `empresas_visiveis()`, que retorna empresas ativas e exclui as de diagnóstico. A função não recebe usuário. Não encontrei autoridade específica para o menor início das competências anteriores desse universo. A composição do menor início é uma escolha de apresentação dada pelo aval, apoiada nos juízes existentes. `app/colaboradores/queries.py:78-87`, `app/ponto/janelas.py:78-84`.
-
-Com cortes diferentes por empresa, um piso global pode incluir dias de uma competência mais antiga de alguma delas. É consequência do recorte global solicitado. `app/ponto/janelas.py:22-45`.
-
-**7. Quem mais lê os números.** A Central, o placar e o badge da navegação possuem caminhos próprios de leitura de `qs_vivos` e `particionar_verbos`. O período aplicado na Resolver pode mudar seus totais locais sem mudar esses leitores. `app/chamados/services/resolver.py:35-38`, `app/chamados/services/resolver.py:85-113`, `app/chamados/services/painel.py:229-231`, `app/core/context_processors.py:90`, `app/core/management/commands/lavrar_badge_navbar.py:39`.
-
-A igualdade com a Central em **ver todos** precisa continuar separando chamados, folhas entregues e HE, conforme o contrato original. `app/docs/CORTES.md:1935-1937`.
-
-**8. Filtro universal.** A casa já possui `de_data` e `ate_data`, inclusive para limites isolados. Exclui casos sem dia quando há período informado. Também usa `de` e `ate` para iniciais de nomes. O parâmetro antigo `dia` precisa continuar aceito nos links existentes. `app/core/filtro.py:34-42`, `app/core/filtro.py:68-101`, `app/core/filtro.py:193-199`, `app/chamados/views_resolver.py:86-88`.
-
-**9. CENTRAL-DE-ACAO-AJUSTES.** A numeração confere integralmente no registro de 25/12.
-
-| Item | Registro |
-|---|---|
-| (1) | Consulta por pessoa da HE |
-| (2) | Nove segundos do juiz do dia |
-| (3) | Cinco segundos da vida das perguntas |
-| (4) | Posto ou praça perde o último caso |
-| (5) | Distância GPS sem dizer que é do posto |
-| (6) | HE 0 sem folha lida |
-| (7) | Teste da dica Aberto em | [nao verificado]
-| (8) | Aviso de espera e data digitada |
-| (9) | Falha por arrasto no teste de folha paga | [nao verificado]
-
-Fonte de todos os itens: `app/docs/BACKLOG.md:3049`. O registro também confirma que os itens 4 a 6 tiveram código guardado em `refs/rescaldo/central-volta2-larga`. A existência atual da ref está [nao verificado].
-
-**10. Contrato de velocidade.** O item (6) respeita o desenho de projeção reconstruível, com fonte, escritor único, versão do juiz e reconstrução. A obra dona do programa é O-PROJECOES. Como o pedido atual é somente contrato, pode ser estudado antes da decisão de encaixe. `app/docs/PLANO-PADROES.md:10-11`, `app/docs/PLANO-PADROES.md:28-34`, `app/docs/BACKLOG.md:829`.
-
-O contrato deve incluir a fonte de cada campo, idempotência, invalidadores, eventos de prazo e tratamento do atraso da projeção. Deve respeitar a L-121 e preservar o contrato do filtro universal ao migrar o recorte para SQL. `app/docs/LEIS.md:144`, `app/docs/LEIS-UI.md:68-75`, `.claude/skills/crons-e-tabuleiro/SKILL.md:11-15`.
-
-A projeção de 46 mil casos em teste é uma exigência futura do aval. O desempenho de uma tabela ainda não construída está [nao verificado]. [nao verificado]
-
-**11. Obras que cruzam arquivos.**
-
-- **E4D-PUREZA-CONSTANTE-DE-MODULO** tem saldo registrado especificamente em `app/chamados/juizes.py`, arquivo provável da ampliação da competência em lote. `app/docs/BACKLOG.md:2456`.
-- **E4C-F5-FILA-OPUS-B0935-COMENTARIO** tem uma correção documental destinada ao próximo marco que tocar esse mesmo arquivo. `app/docs/BACKLOG.md:2508`.
-- **E4CAL-P3-LEITURA-ESCREVE** registra defeito anterior também alcançado pela abertura da Resolver. O sítio identificado é `chamados/services/materializacao.py`. É uma dependência de comportamento, sem cruzamento de arquivo de construção demonstrado. `app/docs/BACKLOG.md:1024`.
-- FOLHA-GESTAO, SUPERVISORES e PERGUNTA estavam em andamento na cópia de 25/12. O registro das quatro obras dizia que não havia arquivo em comum naquela configuração. Isso precisa ser reconferido para o novo diff. `app/docs/RELATO.md:2822`, `app/docs/RELATO.md:2842`.
-
-O cruzamento exato das cópias atualmente vivas está [nao verificado]. A regra de raia julga arquivo em comum. `.claude/skills/raias-e-pouso/SKILL.md:36-40`.
-
-**12. Pronto e portões.** Devem ser nomeadas as mudanças dos testes existentes: [nao verificado]
-
-- Soma com Central — `app/chamados/tests/test_resolver.py:161`.
-- Resposta da HE — `app/chamados/tests/test_resolver.py:261`.
-- Resposta do Pedido — `app/chamados/tests/test_resolver.py:353`.
-- Posto ou praça sem casos — `app/chamados/tests/test_resolver.py:323`.
-- Alcance da gaveta e propagação do período — `app/chamados/tests/test_resolver.py:335-343`.
-
-Se a ampliação da competência tocar o arquivo do juiz registrado, o rito deve considerar a classificação de mão única. `app/core/juizes.py:309`, `bin/mao_unica.py:263-284`.
-
-A dispensa do smoke do Ronald é compatível com a etapa anterior para alteração localizada na tela. Caso a implementação toque JavaScript compartilhado, service worker ou template base, permanece o portão específico das duas cascas. `app/docs/CORTES.md:1944`, `.claude/skills/front-ui/SKILL.md:15-16`.
-
-## ITENS QUE SEGUEM
-
-| Item | Parecer | Fundamento |
-|---|---|---|
-| (1) Largura | **Sem divergencia** | `app/templates/chamados/painel_gestao.html:7` |
-| (2) Colunas | **Sem divergencia** | `CLAUDE.md:14-16`, `app/chamados/juizes.py:2651-2673` |
-| (3) Período | **Sem divergencia** | `app/core/filtro.py:193-199`, `app/docs/LEIS.md:77` |
-| (4) Ajustes | Divergência parcial D1. Os demais ajustes seguem. | `app/docs/BACKLOG.md:3049` |
-| (5) Desenho | **Sem divergencia** | `.claude/skills/front-ui/SKILL.md:11-12` |
-| (6) Contrato | **Sem divergencia** | `app/docs/PLANO-PADROES.md:11` |
-| (7) Rito | Divergência parcial D2. | `.claude/skills/cura-e-selos/SKILL.md:55-57` |
-| Registrar | **Sem divergencia** | `CLAUDE.md:212-215` |
-| Proibido | **Sem divergencia** | `app/docs/CORTES.md:1943`, `CLAUDE.md:14-16` |
-| Pronto | Divergência parcial D3. | `app/chamados/tests/test_resolver.py:174-178` |
-
-A exceção da consulta por pessoa da HE havia sido concedida somente à etapa anterior. O novo aval volta a autorizá-la expressamente até a lista pronta. `app/docs/PROMPTS.md:4401-4403`, `app/docs/RELATO.md:2721`.
-
-## ENTRADA-DE-OBRA
-
-| Pergunta | Resposta |
-|---|---|
-| (1) Já faz? | **Parcialmente.** A tela existe, mas ainda não oferece as colunas e o período pedidos. `app/templates/chamados/resolver.html:16-16`, `app/templates/chamados/resolver.html:40-53`. |
-| (2) Quanto afeta? | Declarados no anexo 581 colaboradores, 5.337 casos, 0 minutos e nenhuma competência financeira. A etapa anterior também registrou 581 colaboradores e 0 minutos. `app/docs/CORTES.md:1932`. Universo atualizado, dias afetados e medida independente [nao verificado]. |
-| (3) Cabe em saída existente? | **Não.** A Resolver existente é a própria tela que recebe os ajustes. O objetivo é melhorar sua leitura e navegação. `app/chamados/views_resolver.py:84-104`. |
-| (4) Depende de juiz em obra? | **Sim, como leitora do dia.** A entrada anterior já admitiu a leitura da autoridade publicada enquanto a DIA-DA-BATIDA-JUIZ-UNICO permanecia viva. O mesmo fundamento vale enquanto esta fatia preservar o juiz e sua regra. `app/docs/RELATO.md:2684`, `app/chamados/juizes.py:177-205`. |
-| (5) Apetite | **Tem teto escrito.** Duas voltas depois da primeira leitura, com uma correção adicional expressa para erro de regra da casa apanhado exclusivamente pela suite. Compatível com o teto definido pelo próprio Ronald. `CLAUDE.md:277-283`. | [nao verificado]
-
-## NAO VERIFICADO
-
-- O literal do aval anterior CENTRAL-DE-ACAO-GAVETA-RESOLVE-2512-2355, incluindo seu item (10) a).
-- O commit `1a1e9fd03ec031abe805a8a1e1d70f7c00972df5` e as duas refs de rescaldo. A cópia não possui metadados Git.
-- A função da frase da gaveta nova e sua compatibilidade literal com o Proibido.
-- A implementação pousada da PERGUNTA-CHEGOU-E-VIU.
-- A prioridade escrita no CODEX-VOLTOU-2612-0045.
-- Os números da sonda de 25/12 às 23:30, os cortes efetivos das empresas e a primeira linha resultante do período.
-- Os diffs das obras em andamento depois do registro de 25/12.
-
-**Destino:** os três pontos divergentes voltam ao chat. Os demais itens podem seguir nos limites do aval, após os respectivos pré-requisitos e a conferência da entrada pela árvore atualizada. `CLAUDE.md:31-32`, `.claude/skills/fila-e-dossie/SKILL.md:32-35`.
-
-_7020 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7021 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

@@ -1,4 +1,4 @@
-# AVAIS NA MESA — 21
+# AVAIS NA MESA — 22
 
 > Gerado por `bin/gerar_avais.py` a partir de `app/docs/PENDENTES_RONALD.json`.
 > **So itens ABERTOS.** Item respondido SOME daqui na proxima geracao -- a historia dele fica
@@ -27,10 +27,11 @@
 | 19 | `SMOKE-GAVETA-DO-POSTO` | **smoke** | 2026-12-25T19:27 | Suite inteira 21.952 testes, 0 vermelhos; 145 selos de host verdes; em producao, so leitura: 216 postos, 553 pessoas, 118 em turno, equipe igual ao cadastro em todos os postos. | `smoke da gaveta OK   OU   FALHOU: <o que apareceu>` |
 | 20 | `SMOKE-PILULA-HE-UMA-SO` | **smoke** | 2026-12-25T20:00 | Suite inteira 21.962 testes, 0 vermelhos; 145 selos de host verdes; em producao, so leitura: pilula 1686, 6 linhas que somam 1686, cada Abrir com o mesmo numero da tela. | `smoke da pilula de HE OK   OU   FALHOU: <o que apareceu>` |
 | 21 | `SMOKE-TELA-RESOLVER` | **smoke** | 2026-12-25T23:20 | Suite inteira 22.001 testes, 0 vermelhos; 145 selos de host verdes; em producao, so leitura: 2449 para resolver e 3596 para cobrar, os mesmos da Central. | `smoke da tela Resolver OK   OU   FALHOU: <o que apareceu>` |
+| 22 | `SMOKE-TELA-FOLHA` | **smoke** | 2026-12-26T02:45 | Suite inteira 22.028 testes, 0 vermelhos; 145 selos de host verdes; em producao, so leitura: 52 recortes de 52 com os tres numeros do Fechamento. | `smoke da tela Folha OK   OU   FALHOU: <o que apareceu>` |
 
 ---
 
-Total no JSON: **298** · aberto **21** · respondido **118** · sem-motivo **159**.
+Total no JSON: **299** · aberto **22** · respondido **118** · sem-motivo **159**.
 
 > `sem-motivo` nao e "resolvido": e *"ninguem julgou este item"*. A ordem de 18:4x proibe
 > triar os 163 antigos, entao eles ficam ai, nomeados, em vez de serem chutados para um lado.
