@@ -1,7 +1,246 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 14:32** · publicado em **26/12/2026 14:32** (UTC-3)
+> Ultima resposta processada: **26/12/2026 14:38** · publicado em **26/12/2026 14:38** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 14:38 · sessao f9d168355a5e · PILHA-DA-BATIDA-RECALCULO-INLINE · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 8 | proximo: registrar os cortes e concluir o brief na vez aprovada | onde: CLAUDE.md:46 [nao verificado]
+
+## DIVERGENCIA
+
+Nenhuma divergência remanescente.
+
+| Divergência anterior (x_9) | Resposta recebida | Reconferência |
+|---|---|---|
+| 1. Caso de origem incompleto | x_8, item (CASO-DE-ORIGEM), manda escolher pessoa e dia reais da rajada. x_7 identifica col707, 24/12/2026, competência 01/2027, entrada às 07:00:07, com resultado esperado. | **Respondida.** Cumpre a forma exigida em `CLAUDE.md:46-49` e `app/docs/CORTES.md:871`. A ocorrência em produção está [nao verificado]. |
+| 2. Recalcular na tela dia já lavrado | x_8, item (2), determina «mostra o gravado ate a conta chegar», com indicação de pendência no dia, total, PDF e cartão. | **Respondida.** Preserva a L-095 e o tratamento existente do dia sem lavratura. `app/docs/LEIS.md:115`; `app/ponto/services/espelho.py:122-138`; `.claude/skills/dinheiro-e-exportacao/SKILL.md:12-14`. |
+
+A parada pelos cinco leitores também foi respondida. O item (1) de x_8 diz «opcao (a), segue» e estabelece expressamente as condições da prova e da próxima parada. As duas divergências de x_9 e aquela condição de parada estão superadas no desenho aprovado. (`x_8_resposta_do_ronald.txt:3-5`)
+
+## OBSERVACAO
+
+### 1. Caminho do TXT
+
+Censo confirmado em x_9, aproveitado nesta reconferência conforme solicitado.
+
+| Leitor | Campo decisório | Fonte atual | Efeito com conta na fila |
+|---|---|---|---|
+| `index.html:87` → `app/folha/urls.py:24` | Empresa, mês e ano | POST | Define o universo. |
+| `app/folha/porta_export.py:1377-1417` | Liberação da porta | Carimbo gravado | Pode liberar ou recusar a emissão. |
+| `app/folha/views.py:179-197` | Existência de mensal aberto/aprovado | Mensal gravado | Pode recusar toda a emissão. |
+| `app/ponto/services/fechamento.py:758-814` | Universo da apuração | Cadastro e fatos atuais | Recalcula em memória. |
+| `app/ponto/services/fechamento.py:1198-1201` | Estado do mensal | Gravado, ou aberto quando inexistente | Conserva estado anterior. |
+| `app/folha/export.py:903-912,978-1015` | Rescisão, código Domínio, férias | Cadastro e fatos | Aplica exclusões ordinárias. |
+| `app/folha/export.py:1030-1097` | Cadastro zero | Recálculo e cadastro | Pode excluir por falta de jornada cadastrada. |
+| `app/folha/export.py:1430-1495` | Veredito, furo, protesto | Célula gravada | Pode reter pela situação lavrada. |
+| `app/folha/export.py:1104,1166-1189` | Rubricas homologadas | Recálculo e catálogo | Pode excluir por rubrica. |
+| `app/folha/export.py:1121-1127` | Matrículas entregues | TXT vigente | Preserva inclusão quanto ao crivo de HE. |
+| `app/folha/export.py:1129-1149` | HE sem decisão | Retrato gravado | Pode determinar retenção. |
+| `app/folha/export.py:832-840` | Estado permitido no TXT | Estado herdado do mensal | Pode excluir da montagem. |
+| `app/folha/export.py:419-475,842-849` | Quantidade das rubricas | Recálculo em memória | Apura o valor no clique. |
+| `app/folha/export.py:169-185,850-855` | Faltas | Ausências decididas | Acrescenta os lançamentos correspondentes. |
+| `app/folha/export.py:34-44` → `app/folha/models.py:204-219` | Linha e conteúdo definitivo | Resultado dos leitores anteriores | Grava o arquivo. |
+
+Os cinco leitores devolvidos na conferência anterior foram expressamente autorizados pelo item (1) de x_8:
+
+- `estado_da_porta`;
+- `gerar_dominio_txt`, na guarda `fechamentos.exists()`;
+- `_dias_sem_decisao`;
+- `he_pendente_lavrado.ler`;
+- `montar_linhas_export`.
+
+A autorização exige igualdade linha a linha, inclusão dos casos de HE nova e mudança de veredito, mesmo carimbo da porta e nenhuma medição intermediária. Se a pendência alterar a composição ou o conteúdo do arquivo, a parada volta a valer. (`x_8_resposta_do_ronald.txt:4`)
+
+**Cuidados adicionais da prova:**
+
+- O primeiro TXT altera `matriculas_entregues`. As duas execuções precisam partir do mesmo estado inicial. (`app/folha/export.py:1121-1129`)
+- Dois arquivos iguais podem carregar o mesmo erro de HE. A prova pela L-097 continua obrigatória. (`app/docs/LEIS.md:117`)
+- O consumo completo também executa a fábrica de perguntas e decisões de HE. A igualdade deve alcançar esses efeitos. (`app/chamados/reconciliador.py:1700-1718`)
+- A empresa sem mensal tem prova própria de recusa seguida de emissão, conforme a exceção expressa de x_8. (`app/folha/views.py:179-197`; `x_8_resposta_do_ronald.txt:4`)
+
+### 2. Carimbo, medição e aprovação
+
+| Porta | Situação atual | Entrada de `conta_pendente` |
+|---|---|---|
+| Gerar TXT | Turno aberto integra `travas_aprovacao`, impedindo o carimbo. | Acrescentar a trava, preservando a classificação para emissão. `app/folha/export.py:950-960`; `app/folha/views.py:236-244`. |
+| Aprovação individual | Turno aberto impede aprovação antes do escritor. | Consultar a mesma autoridade. `app/ponto/views.py:1534-1543`. |
+| Aprovação em lote | Pula pessoas com trava e aprova as aptas. | Integrar classificação, ordem das travas e mensagem de pulados. `app/ponto/views.py:43-55,1327-1357,1385-1399`. |
+| Escritor da aprovação | Grava sem consultar pendência financeira. | Revalidar sob trava, evitando corrida entre consulta e escrita. `app/ponto/services/fechamento.py:1646-1687`. |
+| Medição da porta | Mede em dois universos. | Excluir pendentes de ambos os laços e declarar a quantidade excluída. `app/folha/porta_export.py:537-551,681-697,738-804`. |
+| Cartão × TXT | Possui universo próprio. | Aplicar a mesma pergunta. `app/relatorios/management/commands/cartao_x_txt_divergentes.py:51-68`. |
+
+Após cinco falhas, a pessoa volta ao universo da medição, mas permanece pendente para aprovação, conforme a distinção expressa do aval. (`x_1_aval.txt:5`)
+
+O carimbo no clique seguinte depende de mensal existente, estado aberto e ausência das demais travas. (`app/folha/views.py:238-240`)
+
+### 3. Cortes vivos
+
+| Corte | Conferência |
+|---|---|
+| HE-RETEM-SO-O-COLAB-1712-1445 | Preservado. A pendência financeira deixa de ser motivo adicional de retenção. `app/docs/CORTES.md:857`. |
+| RESPOSTAS-COERENCIA-1.6 | Continua devido: «o filtro mora DENTRO do juiz». x_7 declara expressamente essa dívida. `app/docs/CORTES.md:709`. |
+| COERENCIA-PORTAO | A divergência efetivamente medida continua sujeita à recusa existente. `app/docs/BACKLOG.md:1448`. |
+| PORTA-MEDE-O-MES-QUE-FECHA | Preservar medição da competência anterior, validade diária e cartão × TXT por competência. `app/docs/CORTES.md:1064,1125-1134`. |
+| POUSO-REGRAVA | Continua integralmente vigente. `app/docs/CORTES.md:1344-1351`. |
+| O-OUTBOX-CONTRATO-DE-ENTRADA | Compatível com pedido durável emitido pela porta única, no mesmo atomic do fato. `app/docs/CORTES.md:680`. |
+| PORTA-DO-DINHEIRO-JA-EXISTE | Preservar a autoridade financeira existente e a deduplicação por competência. `app/docs/CORTES.md:558`. |
+
+A busca por obra e funções não revelou outro corte contrário às emendas recebidas. Os cortes encontrados no `app/docs/CORTES.md:2064-2074,2167-2180` tratam da ordem e da autorização anterior de medir, posteriormente complementadas pelos anexos x_3, x_1 e x_8.
+
+### 4. Trava JUIZ-NOVO
+
+A frase literal de `x_1_aval.txt:1` contém a autorização exigida para `conta_pendente`. Para satisfazer o selo, precisa constar do `CORTES.md`, que é o arquivo consultado pelo teste. (`CLAUDE.md:74-76`; `bin/tests/test_juiz_novo_tem_corte.sh:27-44`)
+
+A busca pelo identificador `conta_pendente` na cópia não encontrou colisão. A pergunta autorizada é distinta das travas existentes em `app/core/juizes.py:331-340` e `app/folha/export.py:950-960`.
+
+### 5. Chave no cadastro
+
+`ParametroSistema` comporta a chave por empresa sem migration. Existe precedente de leitura operacional com chave ausente significando desligado. (`app/core/models.py:187-212`; `app/chamados/services/solicitacoes_no_app.py:14-21`)
+
+O cadastro pela UI continua obrigatório. A tela atual de parâmetros é somente leitura. O cadastro da empresa possui escritor próprio. (`app/docs/LEIS.md:64`; `app/core/views_config.py:483-497`; `app/colaboradores/services/estrutura.py:20-24`)
+
+Leitores existentes no caminho da batida:
+
+- Cascas da API, entregando colaborador e origem ao chokepoint. (`app/api/views.py:667`; `app/api/views_core.py:656`)
+- Apuração, lendo o corte da empresa. (`app/ponto/services/fechamento.py:875`; `app/ponto/janelas.py:48-75`)
+- Escritor financeiro, relendo colaborador e empresa sob trava. (`app/ponto/services/fechamento.py:2457-2475`)
+- Consumidor, resolvendo a competência pelo cadastro atual e data do evento. (`app/chamados/reconciliador.py:1753-1761`)
+
+### 6. Percursos da batida com a chave ligada
+
+| Caminho | Dono da conta e cuidado |
+|---|---|
+| Normal | Pedido durável junto da batida, com baixa pelo escritor existente. `app/ponto/registro_batida.py:229-283`; `app/ponto/portas/celula.py:1726-1789`. |
+| Pedido dá erro | Conta síncrona prevista pelo aval. Se também falhar, o código atual registra aviso e existe risco de ficar sem pedido durável. `app/ponto/services/fechamento.py:2420-2433`. |
+| Dia sem célula | Outra célula da competência serve como representante. Sem nenhuma, conta síncrona, sujeita ao risco anterior. `app/escala/models.py:2020-2028`; `app/ponto/portas/celula.py:1748-1768`. |
+| Batida retirada antes do consumo | Retração pelo escritor existente e recálculo pelos fatos apuráveis atuais. `app/ponto/registro_batida.py:399-408`; `app/ponto/turnos.py:2997`. |
+| Competência guardada | Veto definitivo com baixa identificada, preservando a guarda. `app/ponto/services/fechamento.py:1608-1625`; `app/chamados/reconciliador.py:1760-1765`. |
+| Cinco falhas | Pedido gravado, fora da fila viva, com alarme. Continua pendente até recuperação. `app/chamados/reconciliador.py:1580-1599,1724-1742`. |
+
+Três cuidados sobre as conclusões novas de x_7:
+
+- A recusa `sem_dia_da_jornada` permite processar o mensal, mas preserva eventual lavra diária anterior. A afirmação de que o dia fica sempre sem linha só vale quando não havia linha. (`app/ponto/services/fechamento.py:1465-1467,1507-1514,1573-1578`)
+- A ordem de travas proposta precisa ser implantada também no consumidor. Hoje ele trava primeiro o evento financeiro. (`app/chamados/reconciliador.py:1753-1761`)
+- Troca de empresa ou corte precisa manter identificável o pedido pendente durante a transição, considerando que o consumidor resolve a competência pelo cadastro relido. (`app/chamados/reconciliador.py:1758-1761`)
+
+A execução deve provar principalmente a falha combinada do pedido e da conta síncrona. O alarme de cinco tentativas cobre pedidos existentes. (`app/chamados/management/commands/reconciliar_chamados.py:116-143`)
+
+### 7. Apresentação do dinheiro
+
+A solução de x_8, item (2), preserva a autoridade do `DiaPago`, incluindo valores zero. O dia sem lavratura conserva o caminho atual e o rótulo «sem apuração ainda». (`app/ponto/services/espelho.py:122-138`; `.claude/skills/dinheiro-e-exportacao/SKILL.md:12-14`)
+
+A marca na página servida dentro do app está expressamente autorizada no Proibido de x_8. A exceção para o restante do aplicativo também está escrita no item (2). (`x_8_resposta_do_ronald.txt:5,16`)
+
+A prova precisa alcançar o dia, o total mensal correspondente, PDF e cartão. Todos são leitores da mesma autoridade financeira. (`app/docs/LEIS.md:115`)
+
+### 8. Proibido, Pronto, rito e números
+
+- **Proibido:** motor, migration fora da exceção, segundo cálculo mensal, alteração da competência guardada e nova barreira à batida são compatíveis com `CLAUDE.md:123-134` e `app/docs/LEIS.md:78,115`.
+- **Pronto:** igualdade entre os dois caminhos é prova de regressão pertinente. Permanecem os casos pela regra e propriedades fixas. (`CLAUDE.md:39-49`; `app/docs/LEIS.md:159`)
+- **Rito:** mão única, RED, verificador, inteira, mutantes, opus final e teto de duas voltas por fatia são compatíveis com `CLAUDE.md:163-178,277-283`.
+- **Escopo do brief:** incluir consumidor, vigia, cadastro e leitores da API. (`app/chamados/reconciliador.py:1654`; `app/colaboradores/services/estrutura.py:20-24`; `app/api/views.py:1439`)
+- **Dependência:** conferir no brief o consumo do juiz do dia ainda em unificação pela DIA-DA-BATIDA-JUIZ-UNICO. A regra de dependência continua vigente. (`CLAUDE.md:273-276`; `app/docs/BACKLOG.md:1946`)
+- **Alarme:** a cadência de um minuto, cinco tentativas e vigia de quinze minutos estão confirmados no código. O alarme novo de dez minutos é requisito de construção. (`app/config/crons.py:429-430`; `app/chamados/reconciliador.py:1542-1544`; `app/chamados/management/commands/reconciliar_chamados.py:128-143`)
+
+## NAO VERIFICADO
+
+- Impacto final de 0 colaboradores e 0 minutos e igualdade das rodadas da sombra. [nao verificado]
+- P95 de 11 s contra 5 s, atraso de 77 s, estimativa de 20 s, 14 pedidos em sete dias e máximo de 30 s. [nao verificado]
+- As 3 batidas sem célula entre 5.645, as 27 batidas da rajada, o caso de origem, as reservas, as trocas de empresa e o alcance por empresa declarados em x_7. [nao verificado]
+- Compatibilidade efetiva das marcas com o aplicativo instalado. [nao verificado]
+- Entrega do TXT da competência 12 e estado operacional das obras precedentes. [nao verificado]
+- Registro dos avais de 26/12 posteriores à cópia e execução efetiva das provas previstas. [nao verificado]
+
+O encaminhamento é verde para o brief, respeitada a vez aprovada. O portão específico dos cinco leitores permanece como condição de aceitação da obra. (`x_8_resposta_do_ronald.txt:4`; `.claude/skills/fila-e-dossie/SKILL.md:32-35`)
+
+## 26/12 14:38 · sessao 48a99c228473 · GESTAO-DE-CAMPO-PAGINA-UNICA · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 12 | proximo: registrar a resposta de x_8 e seguir a fila, com medicao previa das contas livres | onde: app/core/views_supervisao_campo.py:89
+
+## DIVERGENCIA
+
+**D1 de x_9 — RESPONDIDA integralmente.**
+
+O Proibido de x_1 mandava dizer que o supervisor ausente da lista estava sem conta.
+
+O item (3) de x_8 determina expressamente:
+
+> A gaveta diz o motivo de verdade, pela mesma funcao do quadro Supervisores do CAMPO-PAGINA-UNICA-2612-1340, que passa a cobrir tambem a pessoa que nao esta ativa, com a situacao dela.
+
+A resposta satisfaz as duas regras que fundamentavam D1.
+
+- L2 — “Tela e acao consultam a MESMA funcao.” `app/docs/LEIS-UI.md:23-25`.
+- L7 — o texto explicativo “sai do MESMO mapa que o juiz usa”. `app/docs/LEIS-UI.md:77-80`.
+
+O Proibido de x_8 também autoriza expressamente essa alteração na gaveta. A função compartilhada pode distinguir a situação cadastral da pessoa e a validade da conta, preservando `contas_de_gestao` como autoridade. `app/colaboradores/services/estrutura.py:310-316`, `app/templates/core/partials/_supervisores_linha.html:4`.
+
+**Nenhuma divergência nova decorrente da resposta.** A alteração cabe na rota existente, no momento em que a gaveta carrega a lista de supervisores. `app/core/views_supervisao_campo.py:89-95`, `app/templates/colaboradores/partials/_gaveta_posto_script.html:188-204`.
+
+## OBSERVACAO
+
+As 12 observações de x_9 permanecem aplicáveis. As confirmações anteriores sobre o código foram aproveitadas nesta reconferência.
+
+**O1. Entrada e cortes vivos.** A exceção à pergunta (2) da ENTRADA-DE-OBRA está expressa. As demais perguntas continuam devidas. Preservar a precedência da LISTA e das outras obras já priorizadas, considerando também QUATRO-RESPOSTAS-2612-0620. Nenhum outro corte contrário foi identificado na busca por obra e função. `CLAUDE.md:255-283`, `app/docs/CORTES.md:1984-1991`, `:2150-2156`, `:2193`.
+
+**O2. Impacto.** O registro confirma 216 postos, dos quais 211 estavam sem supervisor, na medição anterior. O item (3) modifica a aceitação de gravações concorrentes e exige o rito correspondente. `app/docs/BACKLOG.md:3057`, `CLAUDE.md:175-178`.
+
+**O3. Endereços antigos.** Preservar os chamadores identificados em x_9.
+
+| Chamador | Referência |
+|---|---|
+| Pílulas e atalhos | `app/core/views_painel_campo.py:38-44` |
+| Formulário e link Sem supervisor | `app/templates/core/painel_campo.html:14-34`, `:61` |
+| Configurações | `app/templates/core/config/hub.html:15` |
+| Redirecionamento antigo, com `modo_app` | `app/core/views_supervisao_campo.py:58-61` |
+| Consulta situacional | `app/colaboradores/views.py:2800` |
+
+Preservar os significados dos parâmetros `posto`, `q`, `praca`, `estado` e `dia`. `app/core/views_painel_campo.py:88-112`.
+
+**O4. Números e busca.** Equipe e turno devem continuar vindo de `gaveta_posto.equipes`. Os contadores, os filtros e as marcações precisam representar o mesmo universo. A busca por pessoa deve preservar a prova contra a combinação indevida de nomes de pessoas diferentes. `app/colaboradores/services/gaveta_posto.py:28-36`, `app/core/tests/test_painel_campo_postos.py:46`, `:70-72`, `app/docs/LEIS-UI.md:12-25`.
+
+**O5. Elegibilidade e a emenda de x_8.** A lista da gaveta hoje devolve somente `pk` e `nome` dos supervisores ativos. O script deduz a causa da ausência e imprime “não está ativo”. Para cumprir x_8, a resposta dessa mesma rota deve disponibilizar também o motivo real pelo leitor compartilhado, inclusive para o supervisor indisponível que a gaveta já mostrava. O identificador dele já está disponível em `data-dono`. Isso cabe nas permissões expressas dos dois avais. `app/core/views_supervisao_campo.py:89-95`, `app/templates/colaboradores/partials/_gaveta_posto_script.html:192-204`, `app/templates/colaboradores/partials/painel_posto.html:10`.
+
+**O6. Escritores atuais, conforme o censo de x_9.**
+
+| Estado | Escritor | Trava atual |
+|---|---|---|
+| Supervisor do posto | `por_postos_supervisor` e executor comum | Postos por PK, `no_key=True`. `app/colaboradores/services/estrutura.py:164-166`, `:207-225` |
+| Retirada e Desfazer | Mesmo executor | Mesma trava. `app/colaboradores/services/estrutura.py:169-182` |
+| Ligação de conta | `ligar_conta` | Transação e unicidade. `app/colaboradores/services/estrutura.py:325-348` |
+| Desligamento de conta | `desligar_conta` | Trava da ligação. `app/colaboradores/services/estrutura.py:364-374` |
+| Perfil, grupos e ativação | Portas atuais de credenciais e usuários | Sem trava compartilhada com a supervisão. `app/core/credenciais.py:126-141`, `:199-204`, `app/core/views_usuarios.py:70-88`, `:191-212`, `:347-352` |
+
+O Desfazer atribui o dono anterior pelo executor comum, por fora de `por_postos_supervisor`, e também precisa da recusa prevista. `app/colaboradores/services/estrutura.py:174-182`, `:215-225`.
+
+**O7. Ordem das travas.** A recusa cabe nas portas existentes, mantendo a ordem postos → ligações. O desligamento deve proteger a ligação antes de verificar postos, sem adquirir suas travas em ordem inversa. A troca de conta mantém a transação externa, e o Excluir precisa conferir os postos remanescentes com a ligação protegida. A prova concorrente continua devida, inclusive contra a gravação de feriado. `app/colaboradores/services/estrutura.py:207-225`, `:364-374`, `app/core/views_supervisao_campo.py:163-191`, `app/colaboradores/tests/test_porta_posto_supervisor.py:355-389`.
+
+**O8. Excluir e conta.** O Excluir da linha envia destino vazio pela rota existente. O quadro inferior conserva seu destino escolhido. Retira-se somente a oferta de Desfazer após Excluir. A correção da seleção por teclado deve impedir a gravação pelo simples evento `change`. `app/core/views_supervisao_campo.py:174-191`, `app/templates/core/partials/_supervisores_script.html:246-259`, `:290-295`.
+
+**O9. Histórico.** Reaproveitar `_historico`, `_dia_de`, a rota do detalhe, o PDF e a gaveta da casa. A troca de dia precisa carregar a origem da abertura e manter a volta quando veio da lista. A etapa 3 da Central permanece apenas registrada, conforme x_8. `app/core/views_painel_campo.py:56-63`, `:116-170`, `app/templates/core/partials/_painel_campo_dia.html:5-9`.
+
+**O10. O que sai pela L-111.**
+
+- Estrutura de abas, `_ABAS`, `_ICONES` e tabela antiga de Postos, preservados os leitores necessários. `app/core/views_painel_campo.py:21-22`, `:66-107`, `app/templates/core/painel_campo.html:46-64`.
+- Ramo de atualização exclusivo da tabela antiga. O ramo compartilhado com a página cadastral permanece necessário. `app/templates/colaboradores/partials/_gaveta_posto_script.html:239-263`.
+- Quadro Colaboradores, inclusão provisória, estado `novos` e arrastar pessoas. A busca existente continua com chamador na escolha de colaborador. `app/templates/core/partials/_supervisores_quadros.html:26-30`, `app/templates/core/partials/_supervisores_script.html:27-70`, `:262-281`, `:312-330`, `app/core/views_supervisao_campo.py:80-104`.
+- Oferta de Desfazer após Excluir. A rota e o escritor continuam necessários aos movimentos de postos e à gaveta. `app/core/urls.py:55-56`, `app/templates/colaboradores/partials/_gaveta_posto_script.html:282-283`.
+
+Código e testes exclusivos que perderem o último chamador saem no mesmo pouso. `app/docs/LEIS.md:139`.
+
+**O11. Testes atingidos.** Mantém-se o censo de x_9, especialmente os testes de abas, inclusão provisória, Excluir seguido de Desfazer, filtros, histórico, gaveta e a prova da trava única antiga. A nova prova da causa real deve cobrir também a situação cadastral da pessoa, conforme x_8. `app/core/tests/test_supervisao_campo.py:133-176`, `:282`, `app/core/tests/test_smoke_supervisao_campo.py:384-420`, `:483-515`, `app/core/tests/test_painel_campo_postos.py:32-119`, `app/colaboradores/tests/test_porta_posto_supervisor.py:89-110`, `app/colaboradores/tests/test_ligacao_conta.py:308-343`.
+
+**O12. Proibido, Pronto e rito.** Com D1 respondida, nenhuma impossibilidade de cumprimento foi identificada. Permanecem RED, volta intermediária, suite inteira, verificação do Codex, mutantes, censo e opus final pela concorrência. Se o diff exigir apagar arquivo usado em produção, a classificação passa pelo juiz de mão única e permanece a exigência de `!`. Os selos de interface abrangem as duas cascas. `CLAUDE.md:150-178`, `:193-196`, `bin/mao_unica.py:285-286`, `.claude/skills/ front-ui/SKILL.md:15-17`, `.claude/skills/cura-e-selos/SKILL.md:50-57`.
+
+## NAO VERIFICADO
+
+- Quantidade atual de contas de gestão livres por perfil, exigida antes da construção. **[nao verificado]**
+- Impacto atual de zero colaboradores e zero minutos, quantidade de supervisores sem conta e distribuição dos motivos de inelegibilidade. **[nao verificado]**
+- Teste manual de 26/12, uso real dos endereços antigos em produção, desempenho e apresentação nas duas larguras. **[nao verificado]** [nao verificado]
+- Registro integral de CAMPO-PAGINA-UNICA-2612-1340 e TARDE-TRES-ITENS-2612-1415 na cópia. A reconferência utiliza os textos literais fornecidos nos anexos. **[nao verificado]**
+- Estado atual dos pousos da fila. **[nao verificado]**
+
+A pendência de medição das contas livres deve ser cumprida pela função real, considerando as ligações vivas, antes do construtor. `app/colaboradores/services/estrutura.py:310-316`, `app/core/views_supervisao_campo.py:72-77`.
 
 ## 26/12 14:32 · sessao a2515e4a5f1a · PILHA-DA-BATIDA-RECALCULO-INLINE · sonda · origem=Code
 
@@ -2692,30 +2931,4 @@ As verificações de aprovação precisam alcançar o escritor real e a tranca c
 
 **TXT vigente.** Gerar novamente substitui o arquivo anterior da empresa, conservando sua versão histórica. Reter temporariamente alguém que já constava do vigente pode retirar seus lançamentos do substituto. Ronald precisa autorizar o procedimento de reemissão integral após destravar a pessoa, com indicação inequívoca da cobertura parcial. `.claude/skills/dinheiro-e-exportacao/SKILL.md:45-48`; `app/folha/views.py:296-319`
 
-## 26/12 13:03 · sessao 02140a89679d · - · - · origem=Ronald (tmux)
-
-Lavratura e mensal compartilham o mesmo resultado do motor e os mapas por dia. D conserva valores completos e M arredonda campos mensais separadamente. A composição de atraso e saída antecipada pode produzir diferença de 0,60 minuto sem divergência nos insumos diários. `app/ponto/services/dia_pago.py:185-196,279-311,866-872`, `app/ponto/services/fechamento.py:1283-1289`, `app/folha/export.py:400-416`.
-
-A sonda pode capturar os insumos da passada de M na linha 1389 e utilizar `lavrar()` em memória, interceptando exclusivamente os métodos de persistência das linhas. O cálculo diário permanece o original do sistema. `app/ponto/services/fechamento.py:1389-1395,1470-1506`, `app/ponto/services/dia_pago.py:353-383`.
-
-A criação de feriado não possui carimbo no modelo. Existe trilha da criação pela porta manual, quando disponível. `app/core/models.py:5-30,285-306`, `app/core/views_config.py:83-96`. A causa dos 441 minutos permanece [a medir].
-
-As demais referências, campos seguros da sonda e condições de recorrência foram encaminhados ao agente principal. Nenhum arquivo foi alterado.
-
-## 26/12 13:03 · sessao 37489842d04c · - · - · origem=Ronald (tmux)
-
-**2. Juntos.** Emissão pelo escritor único `emitir_evento_celula` no mesmo atomic do `Batida.objects.create`, incluindo os dias julgados pelo salvamento e o dia do turno. A batida hoje é criada antes de agendar o cálculo por `on_commit`, cujo callback não é durável. A duplicata retorna antes do agendamento, portanto o reenvio não recupera necessariamente o pedido perdido. `app/ponto/registro_batida.py:189-198,229-235,251-259,274-284`, `app/ponto/services/fechamento.py:2384-2431`, `app/ponto/portas/celula.py:1726-1737`.
-
-**3. Sem célula.** A regeneração escolhe o primeiro dia de cada competência, buscando depois a célula desse dia. A ausência dessa célula faz o emissor omitir o pedido, inclusive quando existe outra célula na competência. `app/ponto/portas/celula.py:429-446,1748-1768`. A limitação está explícita em `app/ponto/nucleo.py:87-94`.
-
-- Escolher representante real da mesma competência ajuda quando há outra célula, sem resolver a ausência total.
-- Manter inline nesses casos preserva a latência atual e a fragilidade do callback.
-- Recomendo permitir pedido financeiro puro na mesma fila, com `celula_id` anulável, migration e consumidor distinguindo pedido financeiro de lavra da célula. O ID atualmente é inteiro sem FK, mas obrigatório. `app/escala/models.py:2006-2035`. Proposta [nao verificado].
-
-**4. Fila parada.** Cron de minuto, advisory lock por schema, lote 500 ordenado por criação/PK, 45 s conferidos entre lotes, até cinco tentativas. O corte da rodada reserva eventos posteriores. A baixa financeira ocorre em atomic durável com a lavra ou veto definitivo. Uma morte depois dessa baixa e antes da etapa de chamados permite retomar sem repetir a lavra. `app/config/crons.py:429`, `app/chamados/reconciliador.py:1542-1599,1654-1769`. O consumidor imprime pendentes, idade e mortos. O vigia de 15 minutos alarma mortos e resíduos, mas idade é somente medida. `app/chamados/management/commands/consumir_eventos_celula.py:36-37`, `app/chamados/management/commands/reconciliar_chamados.py:115-143`, `app/config/crons.py:430`. Proposta de guarda financeira inclui mortos com pedido sem `recalculado_em`, pois o filtro atual os exclui. Pior atraso medido [nao verificado].
-
-**8. Mesmo número.** Reusar a rotina de cálculo, os dias do salvamento e o universo de apuração. Preservar a ordem Empresa → Colaborador antes da leitura dos insumos, usada pelo TXT e pela batida. `app/ponto/services/fechamento.py:2384-2418,2457-2475`, `app/ponto/turnos.py:3260-3306`. Capturar competência e empresa do pedido para tratar cadastro que mude enquanto espera. A rotina pode contar uma lavra apesar de recusa do motor por ausência de dia, pelo que a baixa não pode depender apenas desse contador. `app/ponto/services/fechamento.py:1509,1574-1578`. Testar também a recusa do oráculo e as etapas posteriores à baixa, inclusive ponta pequena. `app/chamados/reconciliador.py:1700-1718`, `app/ponto/services/ponta_pequena.py:110-119`.
-
-**9. Volta.** Há padrão de configuração persistente com `ParametroSistema`, e switch já consumido sem modificar settings de processo. A tela atual é somente leitura. Proposta de porta autorizada e auditada para a nova chave, que retorna novos registros ao inline preservando consulta, guarda e dreno de pedidos anteriores. `app/core/models.py:187-213`, `app/core/regua_cct.py:430-448`, `app/core/views_config.py:483-504`. Implementação [nao verificado].
-
-_7135 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7137 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
