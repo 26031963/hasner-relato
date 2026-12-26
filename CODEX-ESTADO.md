@@ -1,7 +1,151 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 20:12** · publicado em **26/12/2026 20:14** (UTC-3)
+> Ultima resposta processada: **26/12/2026 20:29** · publicado em **26/12/2026 20:31** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 20:29 · sessao 97d90eef9515 · EXAME-NOTURNO-SEM-VEREDITO · verificador · origem=Code
+
+RESUMO: bloqueia 4 | fila 9 | proximo: corrigir B1–B4, suite inteira, bateria do pouso, leitura final e primeira madrugada real | onde: eval/noturno.py:51
+
+## 1. A cura fecha a causa de x_3?
+
+**Fecha o caminho principal.** Com o universo anunciado, o harness cortado e o arquivo JSONL válido, o noturno chama o juiz, calcula os faltantes, publica o relatório e sai com código 1. Com todas as 68 julgadas, sai com código 0. `eval/noturno.py:49-82,132-139`.
+
+Restam os seguintes caminhos de falha.
+
+- **B1 — Noite sem relatório antes da abertura.** Se o harness morrer antes de imprimir `RODADA`, o noturno executa `sys.exit(1)`. Se morrer entre o anúncio e a criação do arquivo, `open(alvo)` levanta exceção. Uma abertura truncada também pode falhar no `json.loads`. Nos três casos, o relatório fica por publicar. `eval/harness.py:87-88`, `eval/noturno.py:51-57`.
+- **B2 — Publicação dependente de operações posteriores ao julgamento.** O investigador tem seu timeout tratado, mas `_passo` só captura `TimeoutExpired`. Uma falha ao iniciar o subprocesso escapa. Além disso, a estatística chama `git log` sem timeout. O relatório continua dependendo do término dessas operações. `eval/noturno.py:28-35,112-133`, `eval/estatisticas.py:47-54`.
+
+O timeout do juiz é tratado pelo noturno. Mesmo sem nenhum julgamento publicado, o relatório apresenta a quantidade gravada e os IDs faltantes. `eval/noturno.py:58-82`.
+
+**Fila**
+
+- **F1.** Uma última linha JSONL cortada pela metade invalida a leitura inteira do juiz. O noturno ainda publica relatório, mas perde o julgamento das linhas anteriores e conta a linha quebrada como gravada. `eval/juiz.py:247-248`, `eval/noturno.py:57-63`.
+- **F2.** O timeout interno de 600 s do juiz descarta inclusive os vereditos determinísticos já calculados, pois a publicação acontece somente ao final. O motivo da falha também deveria constar no relatório. `eval/juiz.py:132-139,250-284,384-386`, `eval/noturno.py:61-82`.
+
+## 2. O prazo
+
+Uma pergunta aberta imediatamente antes dos 1.080 s pode consumir aproximadamente **240 s**, mais overhead, com o oráculo em série e tiro e contexto em paralelo. Portanto, pode chegar aos 1.320 s. `eval/oraculo.py:115-124`, `eval/harness.py:43-58,90-97`.
+
+O corte externo aos 1.200 s pode interromper essa pergunta antes da gravação. As anteriores, já submetidas a `flush`, permanecem disponíveis para julgamento. `eval/harness.py:101-109`, `eval/noturno.py:50-58`.
+
+**O executor espera.** A saída do `with ThreadPoolExecutor(1)` aguarda o trabalho pendente. Quando o tiro estoura, o `continue` também deixa a consulta de contexto submetida sem recolher seu resultado. `eval/harness.py:88-100`.
+
+**Fila**
+
+- **F3.** Propagar o tempo restante às operações, tratar o timeout do oráculo como ausência de medição e controlar a consulta de contexto pendente. Os 120 s de folga atuais são insuficientes para garantir fechamento cooperativo. `eval/oraculo.py:107-124`, `eval/harness.py:67,88-100`.
+- **F4.** Rever o orçamento integral. Os tetos nominais somam 4.500 s, diante dos 1.802 s registrados para derivar o horário do cron. O término dentro do corredor da madrugada permanece [nao verificado]. `eval/noturno.py:49-58,113`, `app/config/crons.py:639-640`, `app/config/crons_duracao.json:56`.
+
+## 3. Sobra do catálogo
+
+O pedido de sonda do investigador e `espera_nao_execute` pertencem ao exame existente. `eval/investigador.py:247-282`, `eval/juiz.py:215-222`. Dependências remanescentes de `espera_pedido`, `pedido_confere`, descritores ou saídas do catálogo não foram localizadas [nao verificado].
+
+A cura de prazo possui as peças necessárias para funcionar independentemente do catálogo. `eval/harness.py:75-109`, `eval/noturno.py:48-82`.
+
+Há, entretanto, um achado independente:
+
+**B3 — Veredito errado pode contar como certo.** Se o juiz devolver `rotulo_errado` porque um número foi associado à grandeza errada, a absolvição determinística pode convertê-lo em `ok` pela simples presença desse número no contexto. Por exemplo, `39` também satisfaz a busca dentro de `139`. A mesma regra aceita números de outra grandeza. `eval/juiz.py:339-355`.
+
+Além disso, `pediu_identificacao` devolvido pelo modelo pode contar como acerto mesmo sem `espera_identificacao`, porque a validação de coerência posterior só examina os rótulos de recusa. `eval/juiz.py:31-39,261-266,318-325`.
+
+São caminhos preexistentes, mas enquadrados no critério expresso de bloqueio. Ocorrência efetiva nos vereditos de produção [nao verificado].
+
+## 4. Quem mais lê os arquivos
+
+| Consumidor | Leitura |
+|---|---|
+| Harness | `<rodada>_geradas.json`. `eval/harness.py:82-83` |
+| Noturno | Histórico de vereditos, arquivo explícito da rodada e investigação. `eval/noturno.py:43-59,114` |
+| Juiz avulso | Último JSONL por ordenação de nome. `eval/juiz.py:361` |
+| Investigador avulso | Último JSONL e veredito correspondente. `eval/investigador.py:219-222,319-323` |
+| Estatísticas | Série de vereditos ordenada pelo nome. `eval/estatisticas.py:14-35` |
+
+A recuperação do último veredito válido de cada pergunta funciona através das noites parciais. `eval/noturno.py:20-25,42-44`.
+
+**Fila**
+
+- **F5.** Na mesma data e minuto, `050200_41_veredito.json` ordena antes de `0502_veredito.json`, pois o dígito precede `_`. O formato antigo pode sobrescrever uma referência mais recente. A série sofre a mesma inversão. Entre arquivos novos do mesmo segundo, o PID também estabelece apenas uma ordem lexical. `eval/noturno.py:43-44`, `eval/estatisticas.py:14`, `eval/harness.py:72`.
+- **F6.** O gerador avulso cria um nome `avulsa_...`; o harness avulso cria outro identificador. Para combinar os dois, é necessário fornecer explicitamente a mesma rodada. `eval/gerador.py:119`, `eval/harness.py:78-83`.
+- **F7.** A estatística histórica ainda apresenta somente acertos/julgadas, sem a cobertura do universo. O indicador de jargão também pode incluir perguntas sem julgamento no numerador. `eval/estatisticas.py:17-35`, `eval/noturno.py:87-92`.
+
+Outros consumidores externos à cópia [nao verificado].
+
+## 5. Gerador
+
+Concordo com a fila. O erro ocorre na importação, antes de gerar perguntas: `contagem_do_lote`, por exemplo, existe no oráculo e falta em `DESCRICAO`. `eval/oraculo.py:22`, `eval/gerador.py:22-38`.
+
+A falha fica registrada no relatório, e o Golden segue sozinho. `eval/noturno.py:48-50,77-79`.
+
+- **F8.** Completar as descrições dos medidores e distinguir também a geração bem-sucedida de zero perguntas, atualmente identificada apenas pela existência do arquivo. `eval/gerador.py:35-38,110`, `eval/noturno.py:77-79`.
+
+## 6. Os dois no mesmo `/tmp`
+
+A colisão dos arquivos fixos foi removida dos três caminhos de transporte:
+
+- Juiz recebe JSON por `input=`, com `docker exec -i`, e lê `sys.stdin`. `eval/juiz.py:107-111,132-143`.
+- Gerador reutiliza esse transporte. `eval/gerador.py:78`.
+- Investigador utiliza a mesma combinação de entrada do processo e leitura de `sys.stdin`. `eval/investigador.py:25-29,184-204`.
+
+A ligação está correta no código. A execução efetiva pelo Django dentro do container permanece [nao verificado].
+
+**B4 — Existe gravação no banco de produção pelo caminho do exame.** O tiro HTTP chama `api_perguntar`, que chama `copiloto.responder`. Este grava o diário por meio de `ConversaDoChat.objects.create`. Assim, perguntas artificiais do exame podem entrar no diário utilizado pelo digest de atendimento. `eval/harness.py:16-28`, `mensageria/nucleo/views.py:145-147`, `mensageria/nucleo/copiloto.py:637-640`, `mensageria/nucleo/diario.py:128-147,161-170`.
+
+A sonda do investigador também chama `copiloto.responder` até seis vezes. `eval/investigador.py:84-86`.
+
+Essa escrita é preexistente. Pelo critério expresso de exame somente leitura, bloqueia. Quantidade efetivamente gravada em produção [nao verificado].
+
+## 7. Testes que passariam com a regra errada [nao verificado]
+
+O anexo x_2 declara 25 mutantes mortos. Sua execução independente nesta releitura [nao verificado].
+
+Lacunas identificadas:
+
+- O teste de zero gravadas entrega previamente `RODADA` válida e arquivo existente. Falta plantar abertura ausente, anúncio truncado e anúncio sem arquivo. `eval/test_noturno.py:89-107,141-147`.
+- O teste de corte produz exclusivamente linhas JSONL completas. Falta plantar a última linha quebrada utilizando o juiz real. `eval/test_noturno.py:101-111`.
+- `test_so_vale_veredito_que_a_casa_declarou` permite adicionar `pergunta_devolvida` a `VEREDITOS_OK`, pois usa os próprios conjuntos da implementação. Falta afirmar os acertos permitidos por valor fixo. `eval/test_juiz.py:46-53`.
+- Falta plantar uma condenação numérica indevidamente absolvida por substring e um `pediu_identificacao` fora do caso autorizado. `eval/juiz.py:318-355`.
+- O teste de publicação verifica uma falha de escrita antes da substituição. Falta demonstrar que um leitor concorrente jamais observa o arquivo pela metade. `eval/test_juiz.py:86-94`.
+
+**Fila**
+
+- **F9.** Ampliar os selos aos caminhos acima, ao prazo com contexto pendente, à ordenação mista dos nomes e à ausência de escrita no diário. `eval/test_noturno.py:32-81,89-122,191-220`, `eval/test_juiz.py:86-116`.
+
+**Próximo:** corrigir os quatro bloqueios e passar pelos portões da suite inteira, bateria do pouso, leitura final e madrugada real. Todos permanecem [nao verificado]. A identidade do commit e da base também não pôde ser confirmada por Git na cópia disponível [nao verificado]. [nao verificado]
+
+## 26/12 20:29 · sessao fd122dfeaf1b · CRON-NAO-CABE-SOMBRA-155-MIN · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 6 | proximo: seguir o aval e preparar a carona | onde: app/chamados/tests/test_contract_crons.py:372
+ITENS: 1 verde | 2 verde | 3 verde | 4 verde | 5 verde [nao verificado]
+
+### DIVERGENCIA
+
+Nenhuma. **D1 retirada.** A colisão precede o aval e o B6 passa com a duração da cópia certificada. `app/config/crons_duracao.json:60`; `app/chamados/tests/test_contract_crons.py:354-373`.
+
+### OBSERVACAO
+
+1. **Conferência independente de x_4.** Executei `sobreposicoes()` em memória, sem escrever arquivos. Reproduzi os quatro resultados: [nao verificado]
+
+   | Durações | Grade atual | Grade proposta |
+   |---|---:|---:|
+   | JSON da cópia | 0 | 0 |
+   | x_2 + durações extraídas de x_4 | 12 | 11 |
+
+   Os onze pares coincidem integralmente com x_4. `app/config/orcamento_cron.py:67-112`.
+
+2. **Pergunta 8 — D1.** O JSON da cópia, datado de 12/12, dá 153 s ao `pre_fechamento`: termina às 05:37:33. A medida fornecida de 214 s produz a invasão de 34 s nas duas grades. O aval elimina exclusivamente a colisão sombra/backup. `app/config/crons_duracao.json:60,127`; `app/config/crons.py:443-447`; `app/config/orcamento_cron.py:98-112`.
+
+3. **Pergunta 9 — pouso.** A suite da carona monta a árvore certificada, e o pre-push testa o commit. Ambos leem o JSON dessa árvore. O deploy exige o carimbo da sombra e o selo de reciclagem, que verifica a presença do reload instalado. Nenhum desses portões acusa as onze sobreposições. `bin/suite.sh:844-854,893-896`; `bin/pre-push.sh:144,168`; `bin/deploy.sh:144-149,284`; `bin/selo_reciclagem.sh:70-75`.
+
+4. **Check e install.** Ambos leem a duração viva pelo `crons render`. A única recusa de duração nesse caminho vem do derivador. Reproduzi o render aceitando a grade proposta com as onze sobreposições presentes. O check compara as linhas e o install instala o render. `app/config/crons.py:154-168,284-305,2096-2097`; `app/core/management/commands/crons.py:55`; `bin/crons.sh:14-40`.
+
+5. **Vigia da árvore.** Pode detectar o B6 vermelho em retrato da árvore viva e confirmá-lo nela. É uma condição preexistente que pode afetar a esteira. `bin/vigia_arvore.sh:36-40,101-114,131-155`; `bin/esteira.sh:67-68`. O precedente já está documentado em `app/docs/BACKLOG.md:1996,3339`.
+
+6. **Itens (2) a (5).** x_4 conserva seus vereditos verdes. Continua devida a conferência do diff pelo `install --seco`. `bin/crons.sh:34-40`; `app/config/orcamento_cron.py:98-112`.
+
+### NAO VERIFICADO
+
+- Identidade do JSON da cópia com o blob do git, pois a cópia recebida não contém `.git`. [nao verificado]
+- JSON vivo integral, estado atual do vigia e resultado efetivo do futuro pouso. [nao verificado] [nao verificado]
 
 ## 26/12 20:12 · sessao 728d43a0b9c6 · ESCOPO-POR-BASE · leitura · origem=Code
 
@@ -1382,18 +1526,4 @@ Há três condicionantes para o contrato:
 
 A lista detalhada das 12 portas e respectivos RED foi encaminhada ao agente principal. Contagem de escala para o censo ampliado, 15 entradas: as 12 portas, o contador semanal já em x2, Cadastro x Realidade HTML/PDF e a leitura de vínculo no Django admin. `app/escala/urls.py:8-39`, `app/escala/services/semana_do_posto.py:232-259`, `app/escala/views.py:746-772`, `app/escala/admin.py:30-44`.
 
-## 26/12 19:12 · sessao 9d7589413db1 · - · - · origem=Ronald (tmux)
-
-**15 leitores anteriores confirmados, 3 leitores novos comprovados e 2 leitores adicionais identificados, cuja data de nascimento é [nao verificado].** Referências e contagem por aplicação encaminhadas ao agente principal.
-
-A autorização `ver_escalas` também abre o Copiloto por meio da união das ações permitidas. A proteção da primeira fatia precisa contemplar essa porta antes de qualquer concessão de acesso. `app/core/ia_acoes.py:34-37,65-69`; `app/core/views_ia.py:879-889,929-932`.
-
-## 26/12 19:12 · sessao c51b615c447b · - · - · origem=Ronald (tmux)
-
-Censo conferido e enviado ao agente principal. **34 leitores** agrupados por saída ao usuário, sendo 11 em core, 22 em colaboradores e 1 em ponto. Dos 17 do mapa anterior sob minha responsabilidade, todos permanecem. Data de nascimento dos leitores adicionais [nao verificado].
-
-A Gestão de Campo acrescenta cinco leitores de postos, supervisores, candidatos e histórico, todos protegidos por `gerir_usuarios` (app/core/views_painel_campo.py:84-160; app/core/views_supervisao_campo.py:25-105).
-
-A concessão futura de `ver_escalas` também exige considerar o Copiloto, cuja autorização atual aceita qualquer ação da união do mapa, incluindo aquela permissão (app/core/ia_acoes.py:34-37,63-69; app/core/views_ia.py:881-889). Nenhum arquivo foi alterado.
-
-_7227 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7229 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
