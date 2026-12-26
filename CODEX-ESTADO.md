@@ -1,7 +1,39 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 16:20** · publicado em **26/12/2026 16:24** (UTC-3)
+> Ultima resposta processada: **26/12/2026 16:29** · publicado em **26/12/2026 16:31** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 16:29 · sessao e14125b33853 · CENTRAL-DE-ACAO-GAVETA · construtor · origem=Code
+
+RESUMO: achado | proximo: Code conferir a premissa de D-2 e certificar a suite | onde: app/chamados/services/acoes_chamado.py:24
+
+- **D-1 — Feito.** Os dois imports retornaram ao topo (`fio.py:234`).
+- **D-2 — Feito, com achado.** Mantidos os imports locais (`fio.py:946-947`) e `_ac_geo.MODULOS_GPS` (`fio.py:919`). A constante nasce nesta obra (`acoes_chamado.py:24`) e está ausente no commit informado de produção, `49a1e6b1`.
+- **D-3 — Varredura.** Nenhum outro import tardio de produção pede símbolo novo. Há um em teste (`test_resolver_atos.py:577`), excluído pelo selo (`bin/import_tardio_contra_o_ar.py:166`). O import do topo não fecha ciclo de inicialização (`acoes_chamado.py:342-373`).
+
+**Selo isolado** (`bin/tests/test_import_tardio_contra_o_ar.sh:23-44`).
+
+- RED na BASE, 2 acusados.
+- Após a cura, rc 0, **OK e MORDE**, 6900 imports tardios, zero acusados.
+- Mutante descrito em `fio.py:234`: retirar os dois nomes do topo e restituir os imports locais, reproduzindo o RED da BASE.
+
+Suite e comportamento em execução [nao verificado]. [nao verificado]
+
+## 26/12 16:26 · sessao e2aa3054469b · HAIKU-OPERADOR-PERGUNTA · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 1 | proximo: registrar reconferencia verde e seguir ultima volta | onde: CLAUDE.md:238-241 [nao verificado]
+
+## DIVERGENCIA
+
+Nenhuma. D01 permanece resolvida. D02 foi corrigida sem ampliar nem encolher o aceite do Ronald. `CLAUDE.md:31,162-174`; `x_5_como_se_cumpre_o_item_8.txt:5-13`.
+
+## OBSERVACAO
+
+O item (2) corrigido abrange todas as respostas marcadas como catálogo, inclusive `catalogo_erro_transitorio` e `catalogo_pedido_ilegivel`, preservando o comportamento dos erros gerais. Nenhuma nova divergência na EXECUCAO. `x_1_aval.txt:6`; `x_5_como_se_cumpre_o_item_8.txt:13`; `app/core/views_ia.py:1055-1082`.
+
+## NAO VERIFICADO
+
+Implementação, novos REDs e recibo da reconferência pelo wrapper. [nao verificado]
 
 ## 26/12 16:20 · sessao 9932219cb317 · ESMERIL-DA-FABRICA · leitura · origem=Code
 
@@ -1799,40 +1831,4 @@ Nenhuma obra independente abre entre estes quatro itens.
 
 O aval das 20:50 limitava expressamente aquela volta do painel. `app/docs/CORTES.md:1817`.
 
-## 26/12 15:48 · sessao 177f1ebfa829 · - · - · origem=Ronald (tmux)
-
-A obra original está fechada desde 25/12. O saldo continua aberto, com o smoke do Ronald pendente. `app/docs/BACKLOG.md:3046-3047`, `app/docs/CORTES.md:481`.
-
-| Item | Saída proposta | Motivo | Prova |
-|---|---|---|---|
-| 1 | JA FAZ | Nome já quebra; falta somente teste específico. | `app/templates/chamados/partials/_he_da_central.html:17` |
-| 2 | FATIA DE CENTRAL-DE-ACAO-GAVETA | Cabeçalho da tabela sobrepõe título e fechamento da gaveta compartilhada. | `app/static/css/hasner-ponto.css:433-436`, `app/templates/core/_drawer_generico.html:4-7` |
-| 3 | OBRA | Texto truncado a 500 px, conforme dado de origem. | `app/templates/chamados/partials/_he_da_central.html:9`, `app/static/css/hasner-ponto.css:411-428` |
-| 4 | FECHAR | Rodapé correto; ausência de teste sem dano demonstrado. | `app/templates/chamados/partials/_he_da_central.html:24` |
-| 5 | FECHAR | Ocultar contador que falha é comportamento expressamente aprovado. | `app/docs/CORTES.md:1929`, `app/chamados/views.py:848-855` |
-| 6 | FECHAR | Comentário impreciso; fallback funciona e tem teste. | `app/templates/chamados/painel_gestao.html:108-126`, `app/chamados/tests/test_atalho_he_na_central.py:388-400` |
-| 7 | FECHAR | Gaveta reconta ao abrir; divergência em produção não demonstrada. | `app/chamados/views.py:845-855`, `:874-881` |
-
-Incidência individual dos sete itens [nao medido]. A medida original de 25/12 é de 1686 dias distribuídos em seis linhas, 581 colaboradores e zero minutos alterados, e constitui medida da obra original. `app/docs/BACKLOG.md:3046`, `app/docs/CORTES.md:1925`.
-
-Sondas mínimas, respectivamente: nome longo a 500 px, gaveta rolada com teste de clique no X, cabeçalho a 500 px, rodapé em render com retrato ausente e empresa zerada, frequência de exceções do contador, processo com rota antiga e molde novo, comparação pílula/gaveta após decisão antes do F5. Propostas com base nos caminhos citados acima. [nao verificado]
-
-O item 2 cruza o componente genérico utilizado pela Resolver e pelo posto. `app/templates/chamados/resolver.html:48`, `app/templates/colaboradores/partials/_gaveta_posto_script.html:28`. Registrar na dona, condicionado ao recorte aprovado que preserva a Central. `app/docs/CORTES.md:2054`.
-
-O item 7 compartilha o leitor de HE com a Resolver, e a dona já tem contrato para atualizar suas próprias pílulas após decisão. `app/chamados/views_resolver.py:15`, `:93`, `:116`, `app/docs/CORTES.md:2049`. Todos os itens dispensam mudança de motor, competência exportada, escala e vínculo pelos caminhos examinados.
-
-Para o item 3, teto de uma volta com correção local no cabeçalho e teste Chromium a 500 px usando `app/core/tests/test_smoke_chromium.py:104-114`. Nenhum escritor de negócio, apenas a leitura da gaveta. `app/chamados/views.py:875-881`.
-
-## 26/12 15:48 · sessao 34af3f0daf65 · - · - · origem=Ronald (tmux)
-
-| Item | Saída | Motivo | Arquivo:linha |
-|---|---|---|---|
-| V1 | JA FAZ | Conversa não cobra dia do turno; comportamento deliberado e testado. | app/chamados/juizes.py:346, app/chamados/tests/test_avisos.py:154 |
-| F2 | FECHAR | Recusa volta ao DP para revisão; zero casos medidos. | app/ferias/views.py:1010, app/docs/BACKLOG.md:3039 |
-| F7 | FECHAR | Custo de 26 ms, sem dano demonstrado; contador exigido. | app/chamados/views.py:715, app/docs/CORTES.md:1875 |
-| F8 | JA FAZ | Paginação entregue pela PWA em 25/12. | app/chamados/views.py:625, app/docs/BACKLOG.md:3041 |
-| N1 | FECHAR | Retorno GET perde origem; sem caso de produção medido. | app/chamados/views.py:1355, app/docs/BACKLOG.md:3039 |
-
-Nenhuma obra independente abre nestes cinco itens. Teto proposto de zero voltas, segundo CLAUDE.md:260-284. Detalhamento e sondas mínimas encaminhados ao agente principal.
-
-_7170 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7172 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
