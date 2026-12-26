@@ -19573,6 +19573,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**26/12 14:43:49 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:02cd95f11e (6231 car., na trilha privada)
+
 **26/12 14:36:04 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:7ec84dc2e1 (664 car., na trilha privada)
 
 **26/12 14:34:44 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:8954245776 (413 car., na trilha privada)
@@ -23970,6 +23972,12 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 14:36 colhido CENTRAL-DE-ACAO-GAVETA p15/r1/r.rc (14:35 rc=0): recorte verde em 998d29997, 201 testes, com os cliques no navegador
 - 14:36 CENTRAL-DE-ACAO-GAVETA: ponta final montada em 998d29997: p15/volta (suite inteira), p15/defeitos (107 ja provados, 8 a provar nesta arvore) e p15/verif (releitura) em cadeia. A prova dos defeitos usa o recorte como verde, porque job repetido do mesmo sha derruba o anterior na pista
 - 14:36 DESPACHO CAMPO-PAGINA-UNICA-2612-1340 e BATIDA-RESPONDE-ANTES-2612-1355: reconferencia com a resposta do Ronald -> Codex verificador, para o recibo existir antes dos construtores; a conferencia de antes esta em conferencia_1
+- 14:39 retomada depois do clear. No ar: GAVETA (p15/volta, p15/defeitos, p15/verif e p15/trava) e HAIKU (p5/mr, depois p5/verif)
+- 14:39 colhido CAMPO-PAGINA-UNICA-2612-1340 r.rc (14:38 rc=0): reconferencia verde, 0 divergencias, 12 observacoes, recibo gravado. A contagem de contas livres que ela pede ja existe (contas/s.out)
+- 14:39 colhido BATIDA-RESPONDE-ANTES-2612-1355 r.rc (14:38 rc=0): reconferencia verde, 0 divergencias, 8 observacoes, recibo gravado. Entraram no contrato: a falha dupla sem dono, a ordem das travas na tarefa, a troca de empresa, a aprovacao refeita sob trava e a igualdade das perguntas de HE
+- 14:43 retomada depois do clear. No ar: GAVETA (p15/volta, p15/defeitos, p15/verif) e HAIKU (p5/mr, depois p5/verif)
+- 14:43 colhido CENTRAL-DE-ACAO-GAVETA p15/trava/r.rc (14:42 rc=0): sem o prazo de 60 s dos pedidos, 606 aberturas e 19 paradas; em 6 delas a tela ja tinha terminado todos os passos e o navegador nao fechou. Confirma as 14:28: quem para e o navegador de teste. Parte b cancelada por mim com a prova na mao, para soltar a pista (registro em p15/trava/b_parcial.log). As paradas antigas com maquina conhecida: 6 na pista3 e 2 na pista, entao nao e de uma maquina so
+- 14:44 DESPACHO SMOKE-NAVEGADOR-NAO-FECHA: perguntas da ENTRADA-DE-OBRA, causa e cura na origem -> Codex leitura (entrada), em vaga sem passo; nada se constroi antes da GAVETA, do HAIKU e da LISTA
 - 04:21 CENTRAL-DE-ACAO-GAVETA: 8 dos 18 primeiros mutantes sobrevivem (a02, a04, a06, a07, a09, a10, b01, b03), a maioria de permissao: o codigo recusa, falta teste que prove, e o pronto do aval cobra a prova. A primeira leitura do verificador foi segurada antes de largar (superado CENTRAL-DE-ACAO-GAVETA p4/verif_v3/r.rc (04:21 rc=9)); com o placar dos 80, uma parte (k) so de testes no Codex, e so entao a leitura. Nao gasta volta do teto: a primeira leitura ainda nao houve.
 - 00:52 (26/12) DESPACHO CHEGOU-E-VIU-DOIS-PONTOS-2612-0055: conferencia -> Codex verificador (andando) | volta -> Codex construtor, em copia nova sobre a SUPERVISORES 0da974207 | verificador -> Codex | leitura final -> outro opus
 - 00:52 (26/12) DESPACHO PISTA-PESO: dossie do pouso B -> Codex (dossie_pouso_b, andando)
