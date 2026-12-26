@@ -1,3 +1,5 @@
+RESPONDIDA por clear_auto (13:32 26/12, o /clear veio colado no RETOMA-VAGA e nao rodou, o contexto segue; fila retomada): antes: clear pedido (13:31) PRONTO PARA CLEAR (CLEAR-RAPIDO armado pelo hook). Nenhum agente vivo; tudo destacado, com r.rc. GAVETA volta 2 de 2: p14/mr3 (tres testes novos em 4f423992c), p14/mr1 e mr2 (defeitos de proposito), p14/volta (vale so como aviso: a arvore mudou); com eles, refazer a inteira em 4f423992c, releitura, leitura final e pouso (p14/pouso_v1 e final/q_p14.md ainda citam bceee493a: trocar o sha, a arvore e os placares). HAIKU volta 2 de 2: construtor_v2b espera a bateria; depois mr_v3/monta_mut.py e p5/*.modelo (trocar __S__ e __W__). RESCISAO: conferencia do aval em logs/avais/RESCISAO-TRAVA-POR-PESSOA-2612-1315; contrato ja mudado, sem construir. PILHA: espera o Ronald, linha abaixo
+
 RESPONDIDA pela sessao (05:25 26/12, linha automatica da negativa de vaga da parte (k): faltava o rotulo das decisoes no pedido; refeito, construtor no ar): antes: censo da CENTRAL-DE-ACAO-GAVETA
 
 RESPONDIDA pela sessao (02:41 26/12, linha automatica da negativa de vaga da p7, sem Codex vivo: a obra espera o Ronald, na linha PAREI abaixo): antes: censo da PERGUNTA-CHEGOU-E-VIU
@@ -19557,6 +19559,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**26/12 13:32:10 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:8fb6c0df8b (1558 car., na trilha privada)
+
 **26/12 13:04:16 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:221acae7df (268 car., na trilha privada)
 
 **26/12 12:58:50 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:9421443202 (3592 car., na trilha privada)
@@ -23881,6 +23885,7 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 13:20 PERGUNTA-CHEGOU-E-VIU, tempo de /api/me/ no ar desde 11:22 (medida/me.py): 393 chamadas, mediana 152 ms e p95 571 ms; hoje antes do pouso, 1530 chamadas, 158 e 723; os quatro dias anteriores, mediana 140 a 149 e p95 571 a 587. Nao ficou mais lento. Amanha mede o dia inteiro
 - 13:22 colhido HAIKU-OPERADOR-PERGUNTA r_v2j/r.rc (13:20 rc=1): 768 testes, 12 falhas, todas de teste antigo: 11 da demora, ja no pedido, e 1 que esperava o nome guardado como foi digitado; as duas vao no construtor_v2b, que ainda nao largou
 - 13:23 colhido CENTRAL-DE-ACAO-GAVETA p14/red/r.rc (13:22 rc=0): os testes novos reprovam o codigo da volta 1, como devem; os defeitos de proposito seguem, 15 de 38 prontos e nenhum vivo
+- 13:31 CENTRAL-DE-ACAO-GAVETA p14/mr1: 3 defeitos de proposito passavam sem teste (a trava antes de ler a HE, a trava antes de ler a resposta, a foto quando o servidor encerra o processo no meio). Tres testes escritos em 4f423992c, so teste; prova em p14/mr3. A arvore muda, entao a suite inteira se refaz depois dos defeitos que faltam; a que roda agora vale como aviso
 - 04:21 CENTRAL-DE-ACAO-GAVETA: 8 dos 18 primeiros mutantes sobrevivem (a02, a04, a06, a07, a09, a10, b01, b03), a maioria de permissao: o codigo recusa, falta teste que prove, e o pronto do aval cobra a prova. A primeira leitura do verificador foi segurada antes de largar (superado CENTRAL-DE-ACAO-GAVETA p4/verif_v3/r.rc (04:21 rc=9)); com o placar dos 80, uma parte (k) so de testes no Codex, e so entao a leitura. Nao gasta volta do teto: a primeira leitura ainda nao houve.
 - 00:52 (26/12) DESPACHO CHEGOU-E-VIU-DOIS-PONTOS-2612-0055: conferencia -> Codex verificador (andando) | volta -> Codex construtor, em copia nova sobre a SUPERVISORES 0da974207 | verificador -> Codex | leitura final -> outro opus
 - 00:52 (26/12) DESPACHO PISTA-PESO: dossie do pouso B -> Codex (dossie_pouso_b, andando)
