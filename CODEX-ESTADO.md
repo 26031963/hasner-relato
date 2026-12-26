@@ -1,7 +1,327 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 04:30** · publicado em **26/12/2026 04:29** (UTC-3)
+> Ultima resposta processada: **26/12/2026 04:33** · publicado em **26/12/2026 04:34** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 04:33 · sessao 7d0d7b4d19ba · - · - · origem=Ronald (tmux)
+
+Casos 1001–1025 analisados e enviados ao agente principal, com referência às leis e aos cortes aplicáveis.
+
+| Balde | Casos |
+|---|---:|
+| DECIDIDO | 7 |
+| BATIDA | 2 |
+| CADASTRO | 12 |
+| LEI NAO RESPONDE | 4 |
+| Total | 25 |
+
+A lacuna de lei identificada é a união de dois blocos em folga trabalhada sem marcos declarados, nos casos 1013, 1014, 1018 e 1019, envolvendo três pessoas (app/docs/CORTES.md:820; app/docs/LEIS.md:119–120; anexo x_1).
+
+## 26/12 04:33 · sessao 8a1339d2c95e · - · - · origem=Ronald (tmux)
+
+Casos 1026–1042 analisados e enviados ao agente principal.
+
+- DECIDIDO: 4
+- BATIDA: 1
+- CADASTRO: 10
+- LEI NAO RESPONDE: 2
+
+A pergunta de lei envolve a união de dois pares em folga sem marcos, nos casos 1027 e 1028, referentes à mesma pessoa (app/docs/CORTES.md:820, app/docs/LEIS.md:119–120).
+
+## 26/12 04:33 · sessao fffb807c6032 · - · - · origem=Ronald (tmux)
+
+**1043–1063:** todos CADASTRO. São 21 casos da mesma pessoa, col592. As duas pontas do trabalho observado estão a mais de 180 minutos dos marcos declarados, 14:40 e 23:00. A L-084 identifica o cadastro divergente. O dia civil é identificável pelo início previsto mais próximo, mas a quantidade de jornadas depende dos marcos efetivos. O corte exige uma ponta ancorada para reconhecer a unidade dos dois blocos. [app/docs/LEIS.md:118; app/docs/CORTES.md:511; app/docs/CORTES.md:820]
+
+Na tabela, `/` entre blocos indica que a junção em uma jornada ou separação em duas ficou indeterminada.
+
+| n | quantas jornadas começam | batidas que decidem | jornada | dia certo | lei | balde | o que falta |
+|---|---|---|---|---|---|---|---|
+| 1043 | 1 ou 2 | 16/09 08:00, 12:22, 13:22, 16:21 | 16/09: 08:00 12:22 / 13:22 16:21 | 16/09 | L-084/085, app/docs/LEIS.md:118–119; app/docs/CORTES.md:511,820 | CADASTRO | Marcos efetivos |
+| 1044 | 1 ou 2 | 17/09 07:57, 12:20, 13:20, 16:20 | 17/09: 07:57 12:20 / 13:20 16:20 | 17/09 | L-084/085, app/docs/LEIS.md:118–119; app/docs/CORTES.md:511,820 | CADASTRO | Marcos efetivos |
+| 1045 | 1 ou 2 | 22/09 07:59, 12:16, 13:16, 16:20 | 22/09: 07:59 12:16 / 13:16 16:20 | 22/09 | L-084/085, app/docs/LEIS.md:118–119; app/docs/CORTES.md:511,820 | CADASTRO | Marcos efetivos |
+| 1046 | 1 ou 2 | 23/09 08:00, 12:31, 13:27, 16:25 | 23/09: 08:00 12:31 / 13:27 16:25 | 23/09 | L-084/085, app/docs/LEIS.md:118–119; app/docs/CORTES.md:511,820 | CADASTRO | Marcos efetivos |
+| 1047 | 1 ou 2 | 25/09 07:57, 12:28, 13:28, 16:22 | 25/09: 07:57 12:28 / 13:28 16:22 | 25/09 | L-084/085, app/docs/LEIS.md:118–119; app/docs/CORTES.md:511,820 | CADASTRO | Marcos efetivos |
+| 1048 | 1 ou 2 | 28/09 07:57, 12:13, 13:14, 16:23 | 28/09: 07:57 12:13 / 13:14 16:23 | 28/09 | L-084/085, app/docs/LEIS.md:118–119; app/docs/CORTES.md:511,820 | CADASTRO | Marcos efetivos |
+| 1049 | 1 ou 2 | 29/09 07:59, 12:37, 13:37, 16:25 | 29/09: 07:59 12:37 / 13:37 16:25 | 29/09 | L-084/085, app/docs/LEIS.md:118–119; app/docs/CORTES.md:511,820 | CADASTRO | Marcos efetivos |
+| 1050 | 1 ou 2 | 04/10 08:59, 13:06, 14:08, 16:26 | 04/10: 08:59 13:06 / 14:08 16:26 | 04/10 | L-084/085, app/docs/LEIS.md:118–119; app/docs/CORTES.md:511,820 | CADASTRO | Marcos efetivos |
+| 1051 | 1 ou 2 | 05/10 07:59, 12:17, 13:17, 16:21 | 05/10: 07:59 12:17 / 13:17 16:21 | 05/10 | L-084/085, app/docs/LEIS.md:118–119; app/docs/CORTES.md:511,820 | CADASTRO | Marcos efetivos |
+| 1052 | 1 ou 2 | 06/10 08:02, 12:13, 13:13, 16:21 | 06/10: 08:02 12:13 / 13:13 16:21 | 06/10 | L-084/085, app/docs/LEIS.md:118–119; app/docs/CORTES.md:511,820 | CADASTRO | Marcos efetivos |
+| 1053 | 1 ou 2 | 08/10 07:58, 12:10, 13:11, 16:21 | 08/10: 07:58 12:10 / 13:11 16:21 | 08/10 | L-084/085, app/docs/LEIS.md:118–119; app/docs/CORTES.md:511,820 | CADASTRO | Marcos efetivos |
+| 1054 | 1 ou 2 | 14/10 08:01, 12:23, 13:25, 16:23 | 14/10: 08:01 12:23 / 13:25 16:23 | 14/10 | L-084/085, app/docs/LEIS.md:118–119; app/docs/CORTES.md:511,820 | CADASTRO | Marcos efetivos |
+| 1055 | 1 ou 2 | 17/10 07:59, 12:40, 13:40, 16:24 | 17/10: 07:59 12:40 / 13:40 16:24 | 17/10 | L-084/085, app/docs/LEIS.md:118–119; app/docs/CORTES.md:511,820 | CADASTRO | Marcos efetivos |
+| 1056 | 1 ou 2 | 22/10 08:05, 13:21, 14:20, 16:22 | 22/10: 08:05 13:21 / 14:20 16:22 | 22/10 | L-084/085, app/docs/LEIS.md:118–119; app/docs/CORTES.md:511,820 | CADASTRO | Marcos efetivos |
+| 1057 | 1 ou 2 | 24/10 07:56, 12:24, 13:22, 16:20 | 24/10: 07:56 12:24 / 13:22 16:20 | 24/10 | L-084/085, app/docs/LEIS.md:118–119; app/docs/CORTES.md:511,820 | CADASTRO | Marcos efetivos |
+| 1058 | 1 ou 2 | 28/10 07:59, 12:26, 13:26, 16:20 | 28/10: 07:59 12:26 / 13:26 16:20 | 28/10 | L-084/085, app/docs/LEIS.md:118–119; app/docs/CORTES.md:511,820 | CADASTRO | Marcos efetivos |
+| 1059 | 1 ou 2 | 30/10 07:57, 12:26, 13:25, 16:25 | 30/10: 07:57 12:26 / 13:25 16:25 | 30/10 | L-084/085, app/docs/LEIS.md:118–119; app/docs/CORTES.md:511,820 | CADASTRO | Marcos efetivos |
+| 1060 | 1 ou 2 | 31/10 05:55, 12:38, 13:35, 14:27 | 31/10: 05:55 12:38 / 13:35 14:27 | 31/10 | L-084/085, app/docs/LEIS.md:118–119; app/docs/CORTES.md:511,820 | CADASTRO | Marcos efetivos |
+| 1061 | 1 ou 2 | 09/11 07:58, 12:16, 13:17, 16:23 | 09/11: 07:58 12:16 / 13:17 16:23 | 09/11 | L-084/085, app/docs/LEIS.md:118–119; app/docs/CORTES.md:511,820 | CADASTRO | Marcos efetivos |
+| 1062 | 1 ou 2 | 18/11 07:58, 12:55, 13:54, 16:23 | 18/11: 07:58 12:55 / 13:54 16:23 | 18/11 | L-084/085, app/docs/LEIS.md:118–119; app/docs/CORTES.md:511,820 | CADASTRO | Marcos efetivos |
+| 1063 | 1 ou 2 | 27/11 08:05, 12:10, 13:13, 16:27 | 27/11: 08:05 12:10 / 13:13 16:27 | 27/11 | L-084/085, app/docs/LEIS.md:118–119; app/docs/CORTES.md:511,820 | CADASTRO | Marcos efetivos |
+
+**Pergunta comum:** quando ambas as pontas estão afastadas dos marcos e o vão entre os blocos é inferior a 11h, qual é a regra de reconhecimento da jornada com pausa enquanto o cadastro permanece divergente? Casos 1043–1063, uma pessoa. app/docs/LEIS.md:118; app/docs/CORTES.md:820.
+
+## 26/12 04:32 · sessao db6a1ec69907 · PILHA-DA-BATIDA-RECALCULO-INLINE · sonda · origem=Code
+
+RESUMO: achado | proximo: drenar a base lateral e repetir canario AB com janela de 166 s | onde: app/chamados/reconciliador.py:1737
+
+Sonda `d539674b780a47f5`, de 26/12/2026 às 04:25:19, e anexos x_1 a x_4.
+
+## 1. Por que sobra a thread
+
+**Os dois fatores contribuem.**
+
+- O consumidor recebe lotes de até 500 eventos. O prazo de 45 s somente é consultado **depois de processar todos os colaboradores do lote**. Uma passada pode ultrapassar 130 s. (`app/chamados/reconciliador.py:1654,1691-1741`)
+- O `parar.set()` impede novas passadas. A chamada em curso continua, e o `join(timeout=.2)` concede apenas 200 ms para seu encerramento. (`x_1_roteiro.py.txt:395-423,504-516`)
+- O canário apresentou `cron: {}`, 986 pendentes iniciais e uma thread residual. Nenhuma passada concluída foi contabilizada. A etapa exata em que o consumidor estava ocupado é [nao verificado]. (`x_2_canario.txt:2`)
+
+Na janela de 130 s, a programação do consumidor comporta:
+
+| Disparo | Prazo nominal | Tempo disponível |
+|---|---:|---:|
+| 0 s | 45 s | 45 s |
+| 60 s | 45 s | 45 s |
+| 120 s | 45 s | 10 s |
+
+Cabem dois prazos completos e 22,2% do terceiro. Faltam 35 s para completar o prazo nominal da terceira passada. Disparos atrasados podem ser pulados. (`x_1_roteiro.py.txt:395-417`, `app/chamados/reconciliador.py:1544`)
+
+## 2. De onde vêm os 986
+
+- A sombra está programada para nascer do dump da virada, às **00:13**, desde 04/12. A hora efetiva da fotografia utilizada no canário é [nao verificado]. (`app/config/crons.py:227-242,383-387`, `bin/sombra.sh:330-337`)
+- O consumidor roda a cada minuto na produção. Seu estágio `continuo` o exclui do bloco da sombra, que executa outros comandos capazes de emitir eventos. Existe, portanto, um mecanismo de acumulação próprio da sombra. (`app/config/crons.py:429,467,2053-2068`, `app/ponto/portas/celula.py:1780-1789`)
+- As máscaras operam sobre campos pessoais mediante atualizações diretas. O inventário não inclui os campos de controle da fila. Uma alteração indireta da carga causada pela máscara é [nao verificado]. (`bin/sombra_mascara.py:52-90`, `bin/sombra_mascara_pessoal.py:16-65`, `bin/sombra_regras_pessoais.py:49-155`)
+- Falhas aumentam `tentativas`, e eventos com cinco tentativas saem da fila viva. A distribuição das tentativas entre os 986 é [nao verificado]. (`app/chamados/reconciliador.py:1542,1579-1588,1724-1732`)
+
+**Produção às 07:00**, pela sonda `d539674b780a47f5`:
+
+| Data | Pendentes | Atraso p95 |
+|---|---:|---:|
+| 25/12 | 50 | 111,8 s |
+| 24/12 | 81 | 111,4 s |
+| 23/12 | 106 | 116,1 s |
+| 22/12 | 131 | 106,5 s |
+| 21/12 | 140 | 61,1 s |
+| 20/12 | 170 | 97,6 s |
+| 19/12 | 147 | 97,4 s |
+
+Faixa de **50 a 170 pendentes**, mediana de **131**. Os 986 do canário representam 7,5 vezes essa mediana. (`sonda d539674b780a47f5`, `x_2_canario.txt:2`)
+
+Às 04:25 de 26/12 havia 552 pendentes, sendo 516 sem tentativa e 36 com uma tentativa. O mais velho vinha de 07/12. A sonda não demonstra falha repetida como causa dominante. (`sonda d539674b780a47f5`)
+
+A decomposição exata dos 986 entre eventos herdados do dump e eventos emitidos pelo bloco é [nao verificado].
+
+## 3. Estado inicial
+
+O estado fiel à rajada observada contém entre 50 e 170 pendentes. A composição desses eventos por colaborador, espécie de pedido e antiguidade às 07:00 é [nao verificado]. (`sonda d539674b780a47f5`)
+
+**Escolho esvaziar com o consumidor real**, uma única vez na base lateral, antes de cloná-la para A e B.
+
+A baixa manual em `processado_em` descartaria etapas de reconciliação, pedidos financeiros e seus efeitos de negócio. O consumidor real executa essas etapas antes de baixar os eventos. (`app/chamados/reconciliador.py:1699-1732`)
+
+A medida resultante será uma comparação A/B com fila inicial vazia e idêntica. Ela mede a rajada reproduzida e deixa de medir a concorrência com os 50–170 pendentes preexistentes típicos da produção. A equivalência exata ao estado produtivo das 07:00 permanece [nao verificado].
+
+## 4. Correção proposta do roteiro
+
+Preparação única de até 180 s na base lateral. Espera adicional do consumidor limitada a 60 s após o encerramento da janela. As threads de batida continuam avaliadas no prazo original. (`x_1_roteiro.py.txt:504-516,843-935`)
+
+Diff proposto contra o anexo x_1, sem aplicação ou execução [nao verificado].
+
+```diff
+--- a/x_1_roteiro.py.txt
++++ b/x_1_roteiro.py.txt
+@@ -16,6 +16,8 @@
+ from zoneinfo import ZoneInfo
+ 
+ TETO = 2400
++PRAZO_PREPARO = 180
++PRAZO_PARADA_CRON = 60
+ JANELA = int(os.environ.get("PILHA_JANELA", "240"))
+ RODADAS = os.environ.get("PILHA_RODADAS", "ABABAB")
+ REDE = "pilha_ensaio"
+@@ -52,10 +54,11 @@
+     # app/config/settings/sombra.py:29,47-65
+     import logging
+ 
+-    exigir(re.fullmatch(r"juliani_ref_pilha_[0-9a-f]+_r\d+", banco),
++    exigir(jeito in ("P", "A", "B"), "jeito invalido")
++    sufixo = "base" if jeito == "P" else r"r\d+"
++    exigir(re.fullmatch(r"juliani_ref_pilha_[0-9a-f]+_" + sufixo, banco),
+            "nome lateral invalido")
+     exigir(re.fullmatch(r"\d+(\.\d+){3}", endereco), "endereco do banco de ensaio invalido")
+-    exigir(jeito in ("A", "B"), "jeito invalido")
+ 
+     os.environ["DJANGO_SETTINGS_MODULE"] = "config.settings.sombra"
+     from config.settings import sombra as s
+@@ -193,6 +196,30 @@
+     db = abrir("observador")
+     verificar_sessoes(db)
+ 
++    if jeito == "P":
++        antes = reconciliador.eventos_pendentes().count()
++        mortos = reconciliador.eventos_mortos()
++        t0 = time.monotonic()
++        with reconciliador.consumidor_exclusivo() as pegou:
++            exigir(pegou, "trava do preparo ocupada")
++            while reconciliador.eventos_pendentes().exists():
++                r = reconciliador.consumir_eventos_celula()
++                exigir(not r["falhas"] and not erros, "falha no preparo")
++                verificar_sessoes(db)
++        restantes = reconciliador.eventos_pendentes().count()
++        exigir(restantes == 0 and reconciliador.eventos_mortos() == mortos,
++               "preparo incompleto")
++        exigir(not erros, "erro operacional no preparo")
++        verificar_sessoes(db)
++        db.close()
++        print("RESULTADO " + json.dumps({
++            "pendentes_antes": antes,
++            "pendentes_iniciais": restantes,
++            "preparo_s": time.monotonic() - t0,
++            "erros": 0,
++        }), flush=True)
++        return
++
+     # app/ponto/models.py:26-113
+     fuso = ZoneInfo("America/Sao_Paulo")
+     ini = datetime.fromisoformat(dia + "T07:00:00").replace(tzinfo=fuso)
+@@ -251,6 +278,7 @@
+         maior=Max("pk")
+     )["maior"] or 0
+     pendentes_iniciais = reconciliador.eventos_pendentes().count()
++    exigir(pendentes_iniciais == 0, "base sem preparo")
+ 
+     # Captura os dias entregues pela porta em ambos os jeitos.
+     # app/ponto/registro_batida.py:274
+@@ -502,6 +530,7 @@
+         errar("instrumento")
+     finally:
+         parar.set()
++        ate_cron = time.monotonic() + PRAZO_PARADA_CRON
+         partida.set()
+         for t in threads:
+             t.join(timeout=.2)
+@@ -511,7 +540,9 @@
+             except Empty:
+                 break
+ 
+-    vivas = sum(t.is_alive() for t in threads)
++    vivas_batidas = sum(t.is_alive() for t in threads[:-1])
++    threads[-1].join(timeout=max(0, ate_cron - time.monotonic()))
++    vivas = vivas_batidas + int(threads[-1].is_alive())
+     if vivas:
+         erros["threads_residuais"] += vivas
+ 
+@@ -796,6 +827,7 @@
+ 
+     try:
+         exigir(raiz != copia, "copia igual a raiz viva")
++        exigir(re.fullmatch(r"[AB]+", RODADAS), "rodadas invalidas")
+         datetime.fromisoformat(dia)
+ 
+         # bin/sombra_trava.sh:15-39
+@@ -841,7 +873,6 @@
+         endereco = executar(["docker", "inspect", "-f", '{{(index .NetworkSettings.Networks "' + REDE + '").IPAddress}}', PG])
+ 
+         tempo_base = criar(base, "sombra")
+-        pg(f'ALTER DATABASE "{base}" ALLOW_CONNECTIONS false')
+ 
+         print(json.dumps({
+             "base": base,
+@@ -852,13 +883,15 @@
+             "oid_fonte": fonte_oid,
+         }), flush=True)
+ 
+-        for numero, jeito in enumerate(RODADAS, 1):
+-            banco = f"{PREFIXO}{token}_r{numero:02d}"
++        for numero, jeito in enumerate("P" + RODADAS):
++            preparo = numero == 0
++            banco = base if preparo else f"{PREFIXO}{token}_r{numero:02d}"
+             nome = f"pilha_{token}_r{numero:02d}"
+             rodada = {"jeito": jeito, "rodada": numero}
+ 
+             try:
+-                rodada["criacao_s"] = criar(banco, base)
++                if not preparo:
++                    rodada["criacao_s"] = criar(banco, base)
+                 banco_oid = oid(banco)
+                 exigir(sessoes(banco) == 0, "clone ocupado")
+ 
+@@ -897,7 +930,7 @@
+                     stdout=subprocess.PIPE,
+                     stderr=subprocess.PIPE,
+                     text=True,
+-                    timeout=prazo(310),
++                    timeout=prazo(PRAZO_PREPARO if preparo else max(310, JANELA + 100)),
+                 )
+                 linhas = [
+                     linha[len("RESULTADO "):]
+@@ -914,9 +947,10 @@
+                     rodada["erros"] += 1
+ 
+                 erros += rodada["erros"]
+-                universo = universo or dado["universo"]
+-                exigir(dado["universo"] == universo, "universo mudou")
+-                rodadas.append(dado)
++                if not preparo:
++                    universo = universo or dado["universo"]
++                    exigir(dado["universo"] == universo, "universo mudou")
++                    rodadas.append(dado)
+ 
+             except Exception as exc:
+                 erros += 1
+@@ -924,7 +958,8 @@
+             finally:
+                 try:
+                     remover_runner(nome)
+-                    rodada["remocao_s"] = apagar(banco)
++                    if not preparo:
++                        rodada["remocao_s"] = apagar(banco)
+                 except Exception:
+                     erros += 1
+                     rodada["limpeza_falhou"] = True
+@@ -933,6 +968,13 @@
+ 
+             exigir(not runners, "runner residual")
+             exigir(bancos == {base}, "lateral residual")
++            if preparo:
++                exigir(rodada.get("erros") == 0
++                       and rodada.get("pendentes_iniciais") == 0
++                       and "falha" not in rodada and "limpeza_falhou" not in rodada,
++                       "preparo falhou")
++                exigir(sessoes(base) == 0, "base ocupada")
++                pg(f'ALTER DATABASE "{base}" ALLOW_CONNECTIONS false')
+ 
+         exigir(len(rodadas) == len(RODADAS), "rodadas incompletas")
+```
+
+### Orçamento
+
+| | Canário proposto | Rajada inteira |
+|---|---:|---:|
+| Janela medida | 166 s | 240 s |
+| Espera adicional máxima | 60 s | 60 s |
+| Janela + espera | 226 s | 300 s |
+| Teto do processo worker | 310 s | 340 s |
+
+Para seis rodadas completas, `6 × 340 + 180 = 2220 s`, deixando 180 s para as demais operações, dos quais 60 s são reservados à limpeza. O teto global continua em 2400 s, imposto por `prazo()`. O tempo real para drenar os 986 e completar todas as rodadas é [nao verificado]. (`x_1_roteiro.py.txt:18-20,701-705`, diff acima)
+
+## 5. A janela de 130 s prova B?
+
+**Ainda não.** O anexo x_2 contém somente resultado de A, com zero passadas concluídas contabilizadas. (`x_2_canario.txt:2`)
+
+Para o canário:
+
+- Se o pedido estiver disponível no disparo de 60 s, a baixa pode ser observada nominalmente até 106 s.
+- Para comportar também o disparo de 120 s, são necessários **166 s** — 120 + 45 + 1 s nominal de observação.
+- Para a rajada inteira de dois minutos, incluindo pedidos que percam o disparo de 120 s, são necessários nominalmente 226 s. A janela padrão de 240 s comporta esse cenário. (`x_1_roteiro.py.txt:198-199,395-417,470-500`)
+
+**166 s é a menor janela nominal proposta para o próximo canário.** Uma janela mínima garantida é [nao verificado], pois o prazo de 45 s é verificado entre lotes, e a sonda registra atrasos superiores a 130 s em seis dos sete dias. (`app/chamados/reconciliador.py:1737-1741`, `sonda d539674b780a47f5`)
+
+O verde de B exige verificar o pedido da batida, sua cobertura por competência, a baixa financeira visível após commit com `resultado_medida="lavra"`, e zero censuradas e erros. A espera adicional serve exclusivamente para encerrar a thread. Uma baixa fora da janela continua censurada. (`x_3_medida.patch.txt`, `x_1_roteiro.py.txt:425-443,578-608`) [nao verificado]
+
+Nenhum arquivo foi criado, editado ou apagado.
+
+## 26/12 04:30 · sessao 6b5c7bf9fc6e · - · - · origem=Ronald (tmux)
+
+Partes c e d concluídas e encaminhadas ao agente principal. Os 44 mutantes têm trechos únicos e compilam individualmente em memória. O c19 não tem mais o sítio proposto (`app/core/ia_catalogo.py:556`). Nenhum arquivo foi alterado.
 
 ## 26/12 04:30 · sessao fb2b8e81d7b3 · - · - · origem=Ronald (tmux)
 
@@ -1683,441 +2003,4 @@ Restaurar a abertura condicional das aspas de `data-troca-url` e `onclick`, com 
 
 `git diff --check` passou. Somente o partial autorizado foi alterado. Renderização byte a byte, RED, mutante e suíte aguardam certificação do Code [nao verificado]. [nao verificado]
 
-## 26/12 02:32 · sessao 0b13cbd7fb4a · HAIKU-OPERADOR-PERGUNTA · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar RED-CERTO, conferir consultas e encaminhar ao verificador | onde: app/core/tests/test_ia_catalogo.py:326
-
-## Entrega por arquivo
-
-| Arquivo | Alteração |
-|---|---|
-| `app/core/ia_catalogo.py:108` | Projeção e identificação das pessoas compartilhadas pelos quatro assuntos. |
-| `app/core/ia_catalogo.py:239` | Férias, com agendamentos, situação, saldo atual, limite de concessão e avisos oficiais. |
-| `app/core/ia_catalogo.py:293` | Escalas agrupadas em trechos consecutivos segundo o vínculo oficial de cada dia. |
-| `app/core/ia_catalogo.py:352` | Cadastro pelas colunas do Gerador, com escala vigente e contagem por situação. |
-| `app/core/ia_catalogo.py:380` | Três assuntos novos e recusa do tipo férias em ausência. |
-| `app/core/ia_acoes.py:53` | Ações individuais dos três assuntos novos. |
-| `app/core/tests/test_ia_catalogo.py:326` | 17 testes novos, preservados os 19 da parte (a). |
-
-Os três arquivos passaram por `ast.parse` e `git diff --check`. Os REDs iniciais foram escritos antes da implementação. Execução do RED-CERTO, suíte e mutantes [nao verificado]. [nao verificado]
-
-## Testes e RED esperado [nao verificado]
-
-As falhas abaixo são expectativas para certificação pelo Code [nao verificado]. Na base, os três novos assuntos ainda eram desconhecidos pelo catálogo.
-
-| Teste em `app/core/tests/test_ia_catalogo.py` | O que acusa sem a cura |
-|---|---|
-| `:326` ausência recusa férias | Zero falso para férias. |
-| `:333` frase por recorte | Enumeração de nomes sem pedido individual. |
-| `:362` férias, janela e situação | Agendamentos fora do período, cancelados e duração incorreta na janela. |
-| `:389` saldo atual | Perda do saldo negativo, do limite mais antigo ou dos avisos oficiais. |
-| `:406` saldo por pessoa ou posto | Consultas individuais de saldo em empresa, praça ou cadastro inteiro. |
-| `:437` escala por vínculo diário | Escolha da escala ativa em lugar da geradora, com trechos incorretos. |
-| `:472` janela longa | Carga integral da janela ou divisão indevida de um trecho entre lotes. |
-| `:492` dia sem vínculo | Desaparecimento dos dias sem escala ou fusão de vínculos distintos do mesmo modelo. |
-| `:503` cadastro e Gerador | Escala vigente diferente da primeira ativa, ou divergência das colunas oficiais. |
-| `:521` situações cadastrais | Desligados omitidos ou filtro ignorado. |
-| `:537` privacidade e projeção | CPF, telefone, acessores copiados ou leitura de coluna omitida. |
-| `:557` decisão sobre cada coluna | Coluna nova no Gerador sem decisão de inclusão ou exclusão. |
-| `:565` ações individuais | Acesso por permissão de outro assunto. |
-| `:580` assuntos combinados | Filtro próprio interferindo nos demais resultados. |
-| `:596` homônimo invisível | Dados de pessoa fora do recorte autorizado. |
-| `:616` consultas constantes | Aumento das consultas entre uma e nove pessoas. |
-| `:636` projeção de férias e escala | Avaliação de colunas que ficaram fora da seleção. |
-
-## Custo dos leitores
-
-Leitura estática. Quantidades efetivamente executadas [nao verificado].
-
-- **Escala:** `celulas_do_periodo` carrega a célula inteira, inclusive DNA, junto com o vínculo gerador. A unicidade é por pessoa e dia. `app/escala/alimentacao.py:54-86`, `app/escala/models.py:1994`.
-- A consulta histórica usa lotes de até 366 dias. Para nove pessoas, cada lote pode carregar até **3.294 linhas de células**. Para N pessoas e D dias inclusivos, o pior caso total é N × D células, além dos vínculos candidatos. `app/core/ia_catalogo.py:293-330`.
-- Cada lote utiliza as duas ou três consultas do carregador oficial. A busca do primeiro vínculo acrescenta uma consulta quando há pessoas citadas e nenhum período. `app/escala/alimentacao.py:346-370`, `app/core/ia_catalogo.py:295-309`.
-- **Férias:** uma consulta para os agendamentos de todas as pessoas. Cada saldo individual custa três consultas principais, mais uma por período aquisitivo, uma por agendamento não cancelado e duas leituras de `fatos_do_dia` por agendamento vivo. Sem períodos, são três consultas. Com um período e um agendamento concluído, são cinco. `app/ferias/situacao.py:72-123,159-171,226-305`.
-- **Cadastro:** reaproveita as pessoas carregadas pelo recorte. A coluna escala acrescenta duas ou três consultas em lote quando selecionada. `app/core/ia_catalogo.py:352-361`, `app/escala/alimentacao.py:332-370`.
-
-## Exemplos ilustrativos
-
-Nomes e valores inventados [nao verificado].
-
-**Férias** — `app/core/ia_catalogo.py:239-284`
-
-> Marcelo Dias: 2 agendamentos de férias, no histórico inteiro. Saldo de hoje (26/12/2026), por pessoa. Marcelo Dias: 20 dias de saldo, saldo negativo de -5 dias.
-
-A resposta estruturada inclui os agendamentos, o limite de concessão e os avisos.
-
-**Escala** — `app/core/ia_catalogo.py:293-350`
-
-> Escala de hoje (26/12/2026): João Alves: Noturna. Consulta do primeiro vínculo de cada pessoa, quando houver, até hoje (26/12/2026).
-
-| Pessoa | Escala | Horário | Posto | De | Até |
-|---|---|---|---|---|---|
-| João Alves | Diurna | 07:00–19:00 | Jardim | 20/12/2026 | 23/12/2026 |
-| João Alves | Noturna | 19:00–07:00 | Jardim | 24/12/2026 | 26/12/2026 |
-
-**Cadastro** — `app/core/ia_catalogo.py:352-377`
-
-> 40 pessoas do posto Jardim: cadastro de hoje (26/12/2026): 28 ativas, 12 desligadas.
-
-Os nomes ficam em `pessoas` e nas linhas das colunas selecionadas.
-
-## Mutantes para certificação
-
-Trechos atuais → substituições propostas. A morte dos 20 mutantes permanece [nao verificado].
-
-| Nº | Sítio | Antes → depois |
-|---|---|---|
-| 1 | `ia_catalogo.py:384` | Predicado que exclui `ferias` → aceitar explicitamente esse tipo. |
-| 2 | `ia_catalogo.py:116` | `_quem` respeita `citadas` → retornar sempre a lista de nomes. |
-| 3 | `ia_catalogo.py:242` | `ferias_na_janela(de, ate, por_pessoa)` → queryset de agendamentos das mesmas pessoas, omitindo janela e exclusão dos cancelados. |
-| 4 | `ia_catalogo.py:247` | Aplicar `situacao_ferias` → retirar o filtro. |
-| 5 | `ia_catalogo.py:272` | `s['saldo_negativo']` → `0`. |
-| 6 | `ia_catalogo.py:270` | Percorrer `s['periodos']` → percorrer `reversed(s['periodos'])`. |
-| 7 | `ia_catalogo.py:267` | `if citadas or 'posto' in recorte` → `if True`. |
-| 8 | `ia_catalogo.py:309` | Consultar cada par pessoa/dia → preencher todos os dias com o vínculo de hoje. |
-| 9 | `ia_catalogo.py:318` | Unir trechos consecutivos entre lotes → desativar essa união. |
-| 10 | `ia_catalogo.py:318` | Comparar a identidade do vínculo → comparar somente o modelo de escala. |
-| 11 | `ia_catalogo.py:358` | Substituir o acessor de escala pelo vínculo vigente → conservar `_acc_escala` do Gerador. |
-| 12 | `ia_catalogo.py:355` | Selecionar pela situação cadastral → `selecionadas = pessoas`. |
-| 13 | `ia_catalogo.py:406` | Lista autorizada de colunas → acrescentar `cpf` e `telefone`. |
-| 14 | `ia_catalogo.py:356` | Acessor oficial de nome → sobrescrever com `lambda p: p.nome`. |
-| 15 | `ia_catalogo.py:495` | Julgar cada ação → `faltam = []`. |
-| 16 | `ia_catalogo.py:445` | `.get(k)` → `.get(k, ())`, recusando filtros próprios de outro assunto. |
-| 17 | `ia_catalogo.py:509` | `get_colaboradores_visiveis(user)` → `Colaborador.objects.all()`. |
-| 18 | `ia_catalogo.py:482,559` | `select_related('empresa', 'posto__praca')` → retirar o carregamento conjunto, introduzindo consultas por pessoa. |
-| 19 | `ia_catalogo.py:109` | Projetar somente `colunas` → avaliar todas as chaves de `valores`. |
-| 20 | `test_ia_catalogo.py:557` | Colunas oficiais do Gerador → injetar em memória uma coluna fictícia `nova_coluna` sem decisão no catálogo. |
-
-## Escopo restante
-
-Conselhos de férias e escala, integração com o chat, PDF, CSV e modelo pertencem às partes seguintes do aval fornecido, itens (4), (6), (7) e (8).
-
-A certificação da suíte, dos mutantes e a prova em produção permanecem [nao verificado]. [nao verificado]
-
-**LEI-AKITA:** origem=`app/core/ia_catalogo.py:380`; testemunha=`app/ferias/services.py:49`, `app/ferias/situacao.py:138`, `app/escala/alimentacao.py:346`, `app/relatorios/views.py:1392`; RED=`app/core/tests/test_ia_catalogo.py:326`; quem-mais-le=`app/api/views_mensageria.py:828`, `app/relatorios/views.py:1492`; juízes novos=0; padrão=Single Source of Truth / Clock Injection / Policy Enforcement Point (`app/docs/GLOSSARIO.md:11,20,33`).
-
-## 26/12 02:15 · sessao a072b7ab6b9f · HAIKU-OPERADOR-PERGUNTA · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar RED-CERTO, mutantes e encaminhar ao verificador | onde: app/core/tests/test_ia_catalogo.py:63
-
-## Entrega por arquivo
-
-| Arquivo | Alteração |
-|---|---|
-| `app/core/ia_catalogo.py:198` | Catálogo extensível com o assunto ausência. Validação, autorização, resolução de pessoas e períodos, leitura em lote, projeção e auditoria. |
-| `app/core/ia_acoes.py:53` | Declaração de `ausencia → ver_ausencias`, preservando o MAPA e suas uniões. |
-| `app/core/busca.py:119` | Parâmetro `visiveis` para busca restrita por nome ou CPF. Os chamadores anteriores conservam o comportamento padrão. |
-| `app/core/tests/test_ia_catalogo.py:63` | 19 testes de contrato e comportamento. |
-
-O arquivo inicial de testes foi escrito antes da implementação e ampliado durante a revisão. Os quatro arquivos passaram pela análise sintática com `ast.parse`. A execução do RED, dos mutantes e da suíte permanece [nao verificado]. [nao verificado]
-
-## Decisões de construção
-
-- A janela seleciona as raízes mediante `ausencias_do_dp`. Outra expressão do mesmo leitor fornece o histórico das raízes selecionadas, compondo uma única consulta SQL para todas as pessoas. A quantidade efetivamente executada será conferida pelo teste. `app/core/ia_catalogo.py:108-131`.
-- A raiz rejeitada com filha viva conserva sua identidade para agrupamento. A primeira linha viva fornece os dados do lançamento, excluindo os dados da raiz rejeitada. `app/core/ia_catalogo.py:132-156`.
-- Como a extração de `linha_do_tempo` exigiria alteração fora dos arquivos autorizados, a projeção utiliza `cartao_do_dia`, `veredito_do_lancamento` e a regra de duração indicada no aval. `app/core/ia_catalogo.py:91-105,144-158`.
-- Para afastamento sem data final, a duração utiliza os dias registrados, conforme a linha do tempo. `app/core/ia_catalogo.py:155-158`.
-- A continuação preserva as pessoas resolvidas, as escolhas e o período já convertido em datas, inclusive quando a resposta chega em outro mês. `app/core/ia_catalogo.py:322-350`.
-- Empresa, praça e posto aceitam ID ou nome cadastral exato, independentemente de maiúsculas. Essa foi a forma escolhida para o contrato do recorte. `app/core/ia_catalogo.py:19-23,307-315`.
-- A recusa por falta de ação registra os filtros conhecidos sem consultar o cadastro. Valores que dependeriam dessa consulta ficam sem confirmação na auditoria. `app/core/ia_catalogo.py:294-300`.
-
-## Testes e RED esperado [nao verificado]
-
-Todos os resultados abaixo são expectativas para certificação pelo Code [nao verificado].
-
-| Teste | O que acusa sem a regra | [nao verificado]
-|---|---|
-| `catalogo_todo_assunto_tem_leitor_e_acao` | Declaração incompleta ou ação órfã. `test_ia_catalogo.py:63` |
-| `origem_atestados_historico` | Contagem de filhas como lançamentos, perda de dias ou mistura de declarações e atestados. `:76` |
-| `origem_relatorio_duas_pessoas` | Inclusão de terceira pessoa ou de dias fora do período. `:97` |
-| `nome_repetido_preserva_pedido` | Escolha automática, perda de pessoa resolvida ou alteração do período na continuação. `:113` |
-| `homonimo_fora_do_recorte` | Exposição de homônimo invisível, inclusive como semelhante. `:133` |
-| `recorte_sem_pessoa` | Inclusão de pessoas fora do posto, praça ou empresa solicitados. `:147` |
-| `sem_acao_assunto` | Consulta de ausência por usuário autorizado somente a cadastro. `:157` |
-| `assuntos_combinados_acao_parcial` | Permissão concedida pela união OU das ações. `:170` |
-| `tipo_medico_novo_no_cadastro` | Tipo médico cadastrado ignorado por lista fixa. `:183` |
-| `raiz_fora_filha_dentro` | Perda da raiz anterior ao período ou divergência entre lançamento antigo e novo. `:192` |
-| `mesmas_raizes_do_leitor` | Divergência da mesa do DP, inclusive na presença de rejeições e esperas. `:207` |
-| `saude_projecao_antes_da_saida` | Exposição de descrição, documento, CPF, telefone ou avaliação de coluna não solicitada. `:226` |
-| `auditoria_falha` | Resposta entregue sem auditoria estrita. `:245` |
-| `auditoria_pedido_sem_resultado` | Auditoria sem autoria, referência ou pedido saneado. `:253` |
-| `colunas_vazias_e_pedido_desconhecido` | Aceitação de campo, filtro, assunto, saída ou coluna desconhecida. `:263` |
-| `periodos` | Datas erradas em faixas, viradas de mês e ano ou dias inexistentes. `:275` |
-| `matricula_e_ref_so_na_busca_anterior` | Matrícula ou `colNNN` aceitos pelo catálogo, ou regressão na busca anterior. `:295` |
-| `zero_explicito` | Ausência de frase explicativa quando não há lançamentos. `:302` |
-| `consultas_constantes_uma_e_nove_pessoas` | Consultas que crescem com o número de pessoas. `:308` |
-
-## Contrato
-
-Entrada pública `consultar(user, pedido, hoje=hoje, escolhas=None)`. `app/core/ia_catalogo.py:288`.
-
-Exemplo de pedido:
-
-```json
-{
-  "assunto": ["ausencia"],
-  "pessoas": ["Maria Silva", "João Reis"],
-  "recorte": {"tipo": "medico"},
-  "periodo": {"inicio_dia": 13, "fim_dia": 22},
-  "saida": ["resposta", "pdf"]
-}
-```
-
-Exemplo ilustrativo de resposta, considerando dois lançamentos fictícios e hoje em 26/12/2026. Estrutura definida em `app/core/ia_catalogo.py:133-195,356-367`.
-
-```json
-{
-  "ok": true,
-  "status": "respondido",
-  "frase": "Maria Silva, João Reis têm 2 lançamentos médicos, 4 dias, no período de 13/12/2026 a 22/12/2026.",
-  "pessoas": [
-    {"ref": 101, "nome": "Maria Silva", "posto": "Jardim"},
-    {"ref": 102, "nome": "João Reis", "posto": "Lago"}
-  ],
-  "periodo": {
-    "inicio": "2026-12-13",
-    "fim": "2026-12-22"
-  },
-  "saida": ["resposta", "pdf"],
-  "resultados": {
-    "ausencia": {
-      "frase": "Maria Silva, João Reis têm 2 lançamentos médicos, 4 dias, no período de 13/12/2026 a 22/12/2026.",
-      "totais": {
-        "lancamentos": 2,
-        "dias": 4,
-        "desde": "2026-12-13",
-        "aguardando_documento": 1,
-        "aguardando_decisao": 0,
-        "por_tipo": [
-          {"tipo": "Atestado médico", "lancamentos": 1, "dias": 3},
-          {"tipo": "Declaração de comparecimento", "lancamentos": 1, "dias": 1}
-        ]
-      },
-      "colunas": [
-        "pessoa", "tipo", "data", "data_fim", "dias",
-        "dias_no_periodo", "situacao", "documento"
-      ],
-      "linhas": [
-        {
-          "pessoa": {"nome": "João Reis", "posto": "Lago"},
-          "tipo": "Declaração de comparecimento",
-          "data": "2026-12-18",
-          "data_fim": null,
-          "dias": 1,
-          "dias_no_periodo": 1,
-          "situacao": "Aguardando documento",
-          "documento": "Não"
-        },
-        {
-          "pessoa": {"nome": "Maria Silva", "posto": "Jardim"},
-          "tipo": "Atestado médico",
-          "data": "2026-12-13",
-          "data_fim": "2026-12-15",
-          "dias": 3,
-          "dias_no_periodo": 3,
-          "situacao": "Aprovada",
-          "documento": "Sim"
-        }
-      ],
-      "exclui": ["Férias", "Rejeitadas"]
-    }
-  }
-}
-```
-
-Na ambiguidade, a resposta contém `status="escolher_pessoa"`, `indice`, `candidatos` e `pendencia`. Após a escolha humana, o chamador reapresenta `pendencia.pedido` com `pendencia.escolhas` acrescida da referência escolhida no índice correspondente. A visibilidade é conferida novamente. `app/core/ia_catalogo.py:316-350`.
-
-## Mutantes para certificação
-
-Trechos atuais e substituições propostas. A morte dos mutantes permanece [nao verificado].
-
-| Nº | Sítio | Antes → depois |
-|---|---|---|
-| 1 | `ia_catalogo.py:198` | `'leitor': _ler_ausencias` → `'leitor': None` |
-| 2 | `ia_catalogo.py:198` | Declaração de `filtros` → `'filtros': {}` |
-| 3 | `ia_catalogo.py:198` | Declaração de `colunas` → `'colunas': ()` |
-| 4 | `ia_acoes.py:53` | `'ausencia': 'ver_ausencias'` → `'fantasma': 'ver_ausencias'` |
-| 5 | `ia_catalogo.py:294` | Julgamento individual → `faltam = [] if tem_acao(user, *(ACOES_CATALOGO[a] for a in assuntos)) else list(ACOES_CATALOGO.values())` |
-| 6 | `ia_catalogo.py:294` | Compreensão de ações faltantes → `faltam = []` |
-| 7 | `ia_catalogo.py:305` | `get_colaboradores_visiveis(user)` → `get_colaboradores_visiveis(user).model.objects.all()` |
-| 8 | `ia_catalogo.py:340` | `parecidos(termos[ausentes[0]], visiveis=visiveis)` → `parecidos(termos[ausentes[0]])` |
-| 9 | `ia_catalogo.py:308` | `if chave in recorte:` → `if False:` |
-| 10 | `ia_catalogo.py:350` | `'escolhas': {k: p.pk for k, p in resolvidas.items()}` → `'escolhas': {}` |
-| 11 | `ia_catalogo.py:80` | `inicio <= hoje` → `fim <= hoje` |
-| 12 | `ia_catalogo.py:111` | `set(CAT.TIPOS_MEDICOS)` → `{'atestado', 'atestado_inss', 'declaracao'}` |
-| 13 | `ia_catalogo.py:121` | `Coalesce('documento_referencia_id', 'pk', ...)` → `Coalesce('pk', 'documento_referencia_id', ...)` |
-| 14 | `ia_catalogo.py:123` | `ausencias_do_dp(date.min, date.max)` → `Ausencia.objects.all()` |
-| 15 | `ia_catalogo.py:105` | `return {c: valores[c]() for c in colunas}` → `return {c: valores[c]() for c in valores}` |
-| 16 | `ia_catalogo.py:268` | `ator=user, estrito=True` → `ator=None, estrito=False` |
-| 17 | `ia_catalogo.py:251` | Retirar `or not colunas` e a verificação de interseção; em `:360`, selecionar `colunas or item['colunas']` |
-| 18 | `ia_catalogo.py:278` | `qs_colaborador(termo.strip(), visiveis=visiveis)` → `qs_colaborador(termo.strip())` |
-| 19 | `ia_catalogo.py:194` | `'frase': frase` → `'frase': frase if n else ''` |
-| 20 | `ia_catalogo.py:130` | `for a in historico:` → `for a in (a for p in pessoas for a in historico.filter(colaborador_id=p.pk)):` |
-
-## Fora desta parte
-
-- Férias, escala e cadastro ficam para as partes seguintes do aval. `app/core/ia_catalogo.py:198`.
-- Interpretação da pergunta, armazenamento da continuação, diário, PDF, CSV e reautorização no download pertencem à integração posterior. O contrato já recebe a intenção de saída. `app/core/ia_catalogo.py:24,288`.
-- Certificação do RED, mutantes, suíte inteira, medição de consultas e prova em produção [nao verificado]. [nao verificado]
-
-**LEI-AKITA:** origem=`core/ia_catalogo.py:198`; testemunha=`ponto/turnos.py:3473`; RED=`core/tests/test_ia_catalogo.py:63`; quem-mais-le=`core/busca.py:163`, `api/views_mensageria.py:1029`, `core/views_ia.py:244`; juizes novos=0; padrao=Policy Enforcement Point / Clock Injection / Single Source of Truth (`docs/GLOSSARIO.md:11,19,32`).
-
-## 26/12 02:10 · sessao 784aef53abf0 · CENTRAL-DE-ACAO-GAVETA · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir REDs, mutantes e suíte na pista | onde: app/core/tests/test_smoke_resolver.py:325
-
-## Entrega
-
-- **D-1.** Após rejeitar a ausência, o teste exige exclusivamente Responder, com os dois botões previstos no aval. A segunda rejeição continua recusada. `app/chamados/tests/test_resolver_decide.py:620`
-- **D-2.** O teste usa a gaveta real e confirma assunto, descrição e título das férias, preservando o sigilo do título médico. `app/chamados/tests/test_resolver_decide.py:958`
-- **D-3.** Cobrar e Aceitar a batida exercitam os dois comportamentos de `data-mesmo-caso` pela gaveta real. `app/chamados/tests/test_resolver_decide.py:972`
-- **D-4.** O dublê devolve os três campos de `da_pessoa`. As verificações da virada de competência foram preservadas. `app/chamados/tests/test_resolver_decide.py:836`
-- **D-5.** O smoke recupera a pergunta emitida pelo cartório e registra a resposta pela porta existente. A contagem inicial considera também o chamado-pai, quando distinto. Continua exigindo batida gravada, redução exata das pílulas, retirada da linha e abertura da próxima pessoa nas duas cascas. `app/core/tests/test_smoke_resolver.py:325`
-- **D-6.** Retirados `casos_contados_json` e `data-casos-contados`. O teste confere o contexto e o conteúdo do retrato assinado. `app/chamados/views_resolver.py:219`, `app/templates/chamados/partials/_resolver_pessoa.html:5`, `app/chamados/tests/test_resolver_decide.py:198`
-
-O smoke aproveita os atributos existentes da barra compartilhada. `app/templates/core/_barra_gestao.html:67`
-
-## Mutantes para o Code
-
-| Ponto | Mutante proposto |
-|---|---|
-| D-1 | Suprimir `_responder()`. `app/chamados/services/resolver_caso.py:255` |
-| D-2 | Retirar `com_resposta` do retorno de `da_pessoa`. `app/chamados/services/resolver.py:187` |
-| D-3 | Retirar a condição que escreve `data-mesmo-caso`. `app/templates/chamados/partials/_resolver_pessoa.html:136` |
-| D-4 | Usar o mês civil no lugar da competência da empresa. `app/chamados/views_resolver.py:205` |
-| D-5 | Suprimir a aplicação do delta na pílula. `app/templates/chamados/partials/_js_resolver.html:97` |
-| D-6 | Restaurar `data-casos-contados`. `app/templates/chamados/partials/_resolver_pessoa.html:5` |
-
-## Verificação
-
-AST e `git diff --check` passaram nos arquivos alterados. A suíte, os REDs, os mutantes e o Chromium permanecem [nao verificado], conforme o rito solicitado. [nao verificado]
-
-## 26/12 01:57 · sessao 5d083d86b1cc · V3-BATERIA-DE-CASOS-PELA-REGRA · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 2 | commit 8fc304590c79b181eec4e03957dc4f7851ee42ff | proximo: colher suíte inteira e selos de host, incluindo inventário, para pouso | onde: CLAUDE.md:175
-
-## 1. B1 curado
-
-**Sim.** O caso novo cobra `(DIA, DIA)` nas acusações da releitura e do calculador. Seu gêmeo exige exatamente uma acusação em cada lista, confere a entrada real e somente então cobra `(None, None)`. `app/ponto/tests/test_v3_l084_turno_fechado.py:109-125`
-
-A montagem comprova que o dia pertence ao turno efetivamente fechado. O gabarito decorre diretamente do aval de 26/10, que manda a V3 herdar o campo. `app/ponto/tests/test_v3_l084_turno_fechado.py:50-71`, `app/docs/PROMPTS.md:1482`
-
-**Classe:** bloqueio anterior resolvido. **Destino:** liberar a revisão desta volta. `CLAUDE.md:166-169`
-
-## 2. O vermelho é pela regra
-
-A causa está demonstrada no código:
-
-- `MotorBase.aplicar_tolerancia` busca o dia no mapa `_dia_turno_juiz_calc`. `app/ponto/motor_calculo_v2.py:2385`
-- `_ContextoPontualidade` não recebe esse mapa. `app/ponto/calculador/regras.py:118-124`
-- A releitura e o calculador consomem a resposta desse mesmo contexto. `app/ponto/calculador/periodo.py:472-475`, `app/ponto/calculador/regras.py:988-998`
-
-Quando ambas as listas receberem o dia correto, o pino produzirá sucesso inesperado e o gêmeo falhará. Uma correção parcial também derruba o gêmeo. `app/ponto/tests/test_v3_l084_turno_fechado.py:109-125`
-
-O mutante novo de x_6 demonstra precisamente essa transição ao preencher `dia` na resposta compartilhada. Sua morte foi informada no pedido. A saída individual da execução está [nao verificado]. `app/ponto/calculador/regras.py:305`
-
-## 3. Preservação do lote
-
-A volta fornecida acrescenta dois testes, uma linha ao docstring e uma asserção compartilhada pelos dois pinos do col1023. Os casos anteriores foram preservados. `app/ponto/tests/test_v3_l084_turno_fechado.py:97-151`, `app/ponto/tests/test_v3_col1023_particao_calculador.py:100-128`
-
-No col1023, a cobrança do dia será alcançada quando o calculador voltar a publicar a rubrica, tanto com janela ligada quanto desligada. `app/ponto/tests/test_v3_col1023_particao_calculador.py:102-125`
-
-## 4. Gabaritos do lote inteiro
-
-| Caso | Gabarito conferido | Fonte |
-|---|---|---|
-| S2 | Intra de **60/100 min** | `app/docs/LEIS.md:79-80`, `app/docs/PROMPTS.md:299` |
-| col428 | 660 previstos, 589 realizados, abono sem aprovação **0** | `app/docs/CORTES.md:735`, `app/docs/BACKLOG.md:2575`, `app/ponto/turnos.py:588` |
-| col1023 | Um período aberto, **500,8402 min** creditados, desconto cadastral zero | `app/docs/PROMPTS.md:1356`, `app/docs/PROMPTS.md:3996` |
-| L-084 fechada | **300 min**, duas pontas distantes 210 min, desconto zero, CxR datado | `app/docs/LEIS.md:118`, `app/docs/PROMPTS.md:1265`, `app/docs/PROMPTS.md:1482` |
-
-Os quatro gabaritos permanecem corretos pela regra. Nenhum defeito novo identificado nas asserções examinadas. `CLAUDE.md:39-45`, `app/ponto/tests/test_v3_intra_dia_misto.py:76-90`, `app/ponto/tests/test_v3_justificativa_sem_aprovacao.py:59-75`, `app/ponto/tests/test_v3_col1023_particao_calculador.py:75-128`, `app/ponto/tests/test_v3_l084_turno_fechado.py:97-151`
-
-### Filas remanescentes
-
-**F1 — Fila ESTRUTURA.** O S2 certifica a composição posterior à classificação. A origem das parcelas e a exclusão do vão 14–15 da pausa continuam sem cobertura direta. **Destino:** complementar na cura do S2, conforme o contrato original. `app/ponto/tests/test_v3_intra_dia_misto.py:52-74`, `app/ponto/calculador/nucleo.py:132-136`
-
-**F2 — Fila ESTRUTURA.** Permanecem os mutantes específicos da composição da intra, publicação do crédito, desconto em `realizado_do_dia` e filtro de aprovação. **Destino:** executá-los nas respectivas curas, conforme o PRINCÍPIO 7b. `app/ponto/calculador/alimentacao.py:390-433`, `app/ponto/calculador/nucleo.py:122-128`, `app/ponto/turnos.py:743-750`, `app/ponto/services/fechamento.py:913-917`, `CLAUDE.md:172-174`
-
-Os sete mutantes fornecidos têm correspondência com as asserções do lote. A execução foi informada como verde no controle, com seis vermelhos sem pino e sete mutantes mortos. Conferência independente das saídas [nao verificado]. [nao verificado]
-
-## 5. Mensagens dos commits [nao verificado]
-
-**Ambas são fiéis aos diffs fornecidos.** A primeira descreve os quatro casos e os cinco pinos originais. A segunda descreve corretamente a lacuna do dia, o sexto pino, seu gêmeo e o reforço do col1023. `app/ponto/tests/test_v3_intra_dia_misto.py:76-90`, `app/ponto/tests/test_v3_col1023_particao_calculador.py:112-128`, `app/ponto/tests/test_v3_l084_turno_fechado.py:109-151`
-
-A exclusividade a testes está demonstrada pelos diffs fornecidos. A identidade e a ancestralidade dos commits pelos metadados Git estão [nao verificado]. [nao verificado]
-
-**Laudo final:** revisão liberada, B1 resolvido, zero bloqueios e duas filas anteriores preservadas. A suíte integral e os selos de host permanecem como próximos portões de pouso, com resultado [nao verificado]. `CLAUDE.md:166-178` [nao verificado]
-
-## 26/12 01:56 · sessao 8006d5f7196d · CENTRAL-DE-ACAO-GAVETA · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir REDs, mutantes, suíte e navegador | onde: app/chamados/tests/test_resolver_decide.py:169
-
-## Cura entregue
-
-| Arquivo | Alteração |
-|---|---|
-| `app/chamados/services/resolver.py:166` | Leitura única dos casos da pessoa, abrangendo ambos os lados e todos os motivos do período. |
-| `app/chamados/views_resolver.py:73` | Retrato assinado dos casos contados, vinculado à pessoa e ao filtro. Diferença calculada pelo servidor. |
-| `app/templates/chamados/resolver.html:50` | Cada linha conserva o retrato usado na contagem da lista. |
-| `app/templates/chamados/partials/_resolver_pessoa.html:5` | A gaveta entrega as chaves, a diferença e a quantidade de casos restantes. |
-| `app/templates/chamados/partials/_js_resolver.html:72` | Atualização das pílulas, dos outros casos e do total de pessoas. |
-| `app/templates/chamados/partials/_js_resolver.html:52` | Próxima pessoa, fim da página, mensagem da porta e paginação. |
-| `app/core/tests/test_smoke_resolver.py:251` | Roteiros de decisão nas duas cascas, com POSTs reais pelo cliente de teste. |
-
-A barra compartilhada foi aproveitada pelo atributo `attrs` existente em `app/templates/core/_barra_gestao.html:69`.
-
-## Testes e RED esperado [nao verificado]
-
-Os REDs abaixo são os resultados esperados pela leitura do código. A execução permanece [nao verificado].
-
-| Teste | O que acusa sem a cura | [nao verificado]
-|---|---|
-| `test_resolver_decide.py:184` | Faltam os casos dos outros motivos e do lado Cobrar no retrato da gaveta. |
-| `test_resolver_decide.py:202` | A decisão não devolve a redução de Pedido. |
-| `test_resolver_decide.py:212` | A transferência de Resolver para Cobrar não é contabilizada. |
-| `test_resolver_decide.py:222` | Falta demonstrar a diferença zero após recusa ou resposta sem encerramento. |
-| `test_resolver_decide.py:236` | O caso encerrado por outro admin não entra na diferença. |
-| `test_resolver_decide.py:254` | Falta validar a origem do retrato recebido na URL. |
-| `test_resolver_decide.py:265` | A contagem original da lista se perde quando há uma decisão antes da abertura da gaveta. |
-| `test_resolver_decide.py:278` | Falta o retrato relido necessário para conferir o custo e a leitura única. |
-| `test_smoke_resolver.py:91` | O roteiro tenta clicar no botão retirado da gaveta. |
-| `test_smoke_resolver.py:308` | A autorização de HE não reduz a pílula nem atualiza os outros casos. |
-| `test_smoke_resolver.py:322` | A validação não retira a linha, não abre a pessoa seguinte e não oferece a próxima página. |
-| `test_smoke_resolver.py:351` | Falta verificar que responder conserva a pessoa e os números. |
-| `test_smoke_resolver.py:364` | A mudança de lado e o novo motivo não aparecem nas pílulas. |
-
-## Mutantes para o Code
-
-Trechos da cura e respectivas substituições propostas. A morte dos mutantes permanece [nao verificado].
-
-| # | Arquivo e linha | Antes → Depois do mutante | Testemunha |
-|---|---|---|---|
-| 1 | `resolver.py:177` | `for c in vivos` → `for c in do_quadro(vivos, lado, motivo)` | Retrato de todos os motivos. |
-| 2 | `resolver.py:175` | `no_recorte(casos_de_he(...), entradas, empresa)` → `casos_de_he(...)` | HE fora do período. |
-| 3 | `views_resolver.py:84` | `pessoa != colab_id or filtro_anterior != busca` → `filtro_anterior != busca` | Retrato alheio. |
-| 4 | `views_resolver.py:84` | Mesma condição → `pessoa != colab_id` | Retrato de outro período. |
-| 5 | `resolver.py:195` | `variacao[tuple(par)] -= 1` → `variacao[tuple(par)] += 0` | Decisão que retira caso. |
-| 6 | `resolver.py:198` | `variacao[tuple(par)] += 1` → `variacao[tuple(par)] += 0` | Troca de lado. |
-| 7 | `resolver.py:171` | Uma chamada de `casos_de_chamado` → duas chamadas | Leitura única e custo. |
-| 8 | `views_resolver.py:187` | Dia solicitado condicionado à chave → `_dia(request.GET.get('dia'))` | Caso encerrado durante a releitura. |
-| 9 | `_js_resolver.html:79` | `Number(numero.textContent) + delta` → `Number(numero.textContent)` | Pílulas de Resolver e Cobrar. |
-| 10 | `_js_resolver.html:92` | Criação da pílula ausente → `continue` | Novo motivo GPS. |
-| 11 | `_js_resolver.html:100` | `nova.dataset.totalCasos === '0'` → `true` | HE com dia restante. |
-| 12 | `_js_resolver.html:103` | `Number(total.textContent) - 1` → `Number(total.textContent)` | Total de pessoas após validar. |
-| 13 | `_js_resolver.html:106` | Atribuição de `nova.dataset.outros` → remoção da atribuição | Outros casos de HE. |
-| 14 | `_js_resolver.html:130` | `avancar(proxima, aviso)` → remoção da chamada | Próxima pessoa automática. |
-| 15 | `_js_resolver.html:128` | Condição `nova.dataset.totalCasos === '0'` → remoção da condição | Responder sem encerrar. |
-| 16 | `_js_resolver.html:134` | `avisarFalha(...)` → remoção da chamada | Falha da releitura após gravação. |
-| 17 | `_js_resolver.html:64` | `pagina.cloneNode()` → link com outro endereço | Próxima página. |
-| 18 | `_js_resolver.html:250` | Pular diretamente → retirar a linha antes de pular | Pular conserva os números. |
-
-## Verificação pendente
-
-- AST dos quatro arquivos Python e `git diff --check` passaram.
-- O teto de 75 consultas foi preservado no teste de custo. A medida efetiva permanece [nao verificado]. `app/chamados/tests/test_resolver_decide.py:278`
-- RED, mutantes, suíte, execução JavaScript e Chromium permanecem [nao verificado]. [nao verificado]
-- As portas de decisão continuam sob a implementação existente. A fatia de cobrança coletiva, seleção múltipla e velocidade permanece fora deste corte. `app/chamados/views_resolver.py:244`
-
-O próximo passo pertence ao Code e ao verificador, conforme o rito solicitado.
-
-_7035 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7040 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
