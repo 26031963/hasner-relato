@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 26/12/2026 04:43:55.** Transcript: `32ac0bc5-64ea-4de5-997b-cbb588be88e7.jsonl` (44.5 MB). Acoes na janela: **1006**.
+**Medido em 26/12/2026 04:45:32.** Transcript: `32ac0bc5-64ea-4de5-997b-cbb588be88e7.jsonl` (44.5 MB). Acoes na janela: **1008**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 04:44:24 | Bash | Espera única das obras vivas | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
+| 04:44:23 | Bash |  | `cd /home/ronald/saas-hasner; date +%H:%M:%S; python3 bin/rc_sem_colher.py 2>/dev/null; echo juiz=$?; for x in DIA-DA-BATIDA-JUIZ-UNICO/pausa_mesmo_dia/lei DIA-DA-BATIDA-JUIZ-UNICO/pausa_mesmo_dia HAIKU-OPERADOR-PERGUNTA/r_e2 HAIKU-OPERADOR-PERGUNTA/mh1 PILHA-DA-BATIDA-RECALCULO-INLINE/medida_ab CENTRAL-DE-ACAO-GAVETA/p4/mr1 CENTRAL-DE-ACAO-GAVETA/construtor_k; do [ -s logs/$x/r.rc ] && { echo "$x: ...` |
 | 04:42:59 | Bash |  | `cd /home/ronald/saas-hasner; date +%H:%M:%S; for W in /home/ronald/wt-codex-haiku-operador-pergunta-025136 /home/ronald/wt-codex-haiku-operador-pergunta-035013; do H=$(git -C $W rev-parse HEAD); [ -z "$(git -C $W status --porcelain)" ] && [ -n "$(git for-each-ref --contains $H refs/rescaldo --format=x \| head -1)" ] && ! lsof +D $W >/dev/null 2>&1 && git worktree remove $W && echo "removida $W"; d ...` |
 | 04:42:54 | Bash |  | `cd /home/ronald/saas-hasner; date +%H:%M:%S; git worktree list \| grep -iE 'haiku\|v3\|gaveta\|dia-\|pilha' \| cut -c1-150; W=/home/ronald/wt-codex-haiku-operador-pergunta-035013; H=$(git -C $W rev-parse HEAD); git -C $W status --porcelain \| wc -l; git for-each-ref --contains $H refs/rescaldo --format='%(refname)' \| head -3; pgrep -af "$W" \| head -2 \| cut -c1-120` |
 | 04:42:48 | Bash |  | `cd /home/ronald/saas-hasner; date +%H:%M:%S; test ! -e .git/MERGE_HEAD && python3 - <<'EOF' import os,datetime h=datetime.datetime.now().strftime('%H:%M') def grava(p,t): open(p+'.n','w').write(t); os.replace(p+'.n',p) p='app/docs/RELATO.md'; t=open(p).read() b=next(l for l in t.split('\n') if 'colhido V3-BATERIA-DE-CASOS-PELA-REGRA verif_saldo/r.rc (04:38 rc=0)' in l); assert t.count(b)==1 n=(f"- ...` |
