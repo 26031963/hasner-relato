@@ -1,7 +1,171 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 02:43** · publicado em **26/12/2026 02:47** (UTC-3)
+> Ultima resposta processada: **26/12/2026 02:48** · publicado em **26/12/2026 02:53** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 02:48 · sessao de1ae87bbc78 · HAIKU-OPERADOR-PERGUNTA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED-CERTO, mutantes, Ruff e suíte | onde: app/core/tests/test_ia_catalogo.py:680
+
+## Entrega por arquivo
+
+| Arquivo | Alteração |
+|---|---|
+| `app/core/ia_catalogo.py:393` | Conselho de escala com percentuais, evidências, proposta e permissão de correção. |
+| `app/core/ia_catalogo.py:467` | Contagem de colegas distintos do mesmo posto, respeitando a visibilidade. |
+| `app/core/ia_catalogo.py:482` | Conselho de férias, ordenação das datas e parada antecipada. |
+| `app/core/ia_catalogo.py:282,328` | Retoques da parte (b) no saldo de férias e no consumo do `groupby`. |
+| `app/core/ia_acoes.py:53` | Ações individuais dos dois assuntos novos. |
+| `app/core/intake.py:191` | Fonte compartilhada dos padrões de férias. |
+| `app/core/views_ia.py:502` | A ação de férias passa a consultar a fonte compartilhada. |
+| `app/core/tests/test_ia_catalogo.py:616,680` | Correção dos nomes ambíguos do teste anterior e 20 testes novos. |
+
+Os cinco arquivos passaram por `ast.parse` e `git diff --check`. Os testes iniciais foram escritos antes da cura, com complementos durante a revisão. Execução do RED-CERTO, mutantes, Ruff e suíte [nao verificado]. [nao verificado]
+
+## Testes e RED esperado [nao verificado]
+
+As falhas abaixo são expectativas para certificação pelo Code [nao verificado]. Todos os caminhos da tabela referem-se a `app/core/tests/test_ia_catalogo.py`.
+
+| Teste | O que acusa sem a cura | [nao verificado]
+|---|---|
+| `:680` origem escala | Ausência do conselho ou divergência dos percentuais, dias, mudança e vigência do propositor. |
+| `:695` escala sem permissão de corrigir | Oferta de correção a quem possui somente leitura. |
+| `:705` grade por dia | Caminho incorreto da tela ou oferta indevida de aplicação. |
+| `:717` horário discordante com batidas | Perda da proposta de horário errado no dia certo. |
+| `:747` mais de uma proposta | Escolha diferente da primeira proposta ou omissão da existência da outra. |
+| `:757` recusa recente | Reapresentação da proposta recusada ou afirmação de que a escala atual é a melhor. |
+| `:779` diagnóstico | Omissão da janela, paridade, troca de ritmo, folga ou pausa sem cadastro. |
+| `:793` origem férias | Ordenação incorreta, colega invisível contado ou exposição de informação médica. |
+| `:838` pessoa distinta | Contagem repetida do mesmo colega em dias diferentes, da própria pessoa ou de outro posto. |
+| `:851` quantidade e período | Período mais recente escolhido, quantidade pedida ignorada ou duração inválida aceita. |
+| `:871` padrões compartilhados | Divergência entre os padrões do chat e do conselho. |
+| `:888` pontas inclusivas | Perda da única data admissível na janela. |
+| `:897` sem saldo | Sugestão de datas sem saldo positivo ou saldo negativo omitido. |
+| `:911` limites | Falta de distinção entre vencimento e prazo anterior ao aviso, ou ordenação indevida das primeiras datas. |
+| `:931` sem posto | Apresentação de uma contagem de colegas sem posto conhecido. |
+| `:940` períodos combinados | Resolução de janeiro e dezembro no mesmo sentido ou perda das datas na continuação. |
+| `:960` parada antecipada | Resultado diferente da varredura completa ou consultas desnecessárias após três candidatas sem avisos. |
+| `:974` pessoa e autorização | Leitura sem permissão, sem pessoa ou com duas pessoas. |
+| `:990` somente auditoria | Escrita de negócio ou inclusão de resultado na trilha. |
+| `:1003` frase de férias | Saldo negativo zero apresentado ou limite de concessão omitido. |
+
+O teste anterior de consultas constantes conserva a comparação original. Os nomes agora usam números de dois algarismos, seguindo a montagem do teste irmão. `app/core/tests/test_ia_catalogo.py:308,616`.
+
+## Exemplos ilustrativos de resposta
+
+Nomes, datas e valores inventados [nao verificado].
+
+### Conselho de escala
+
+**Com proposta e permissão** — `app/core/ia_catalogo.py:422`
+
+> Helena Duarte. Escala de hoje: Plantão diurno. A escala atual coincide com 20% dos dias batidos. A sugerida coincide com 100%, em cinco dias batidos. Mudar o dia em que o ciclo começa de 09/01/2027 para 24/12/2026. A sugestão valeria desde 01/12/2026. Se quiser corrigir, peça “corrigir a escala de Helena Duarte” para conferir e confirmar.
+
+**Sem permissão de corrigir** — `app/core/ia_catalogo.py:438`
+
+> A correção fica com quem tem permissão para editar escalas.
+
+**Horário errado no dia certo** — `app/core/ia_catalogo.py:416`
+
+> Os dias batidos coincidem com a escala, mas os horários divergem. Confira o horário do vínculo na tela de escala.
+
+**Grade por dia** — `app/core/ia_catalogo.py:416`
+
+> Nenhum modelo existente cobre os dias batidos. Confira a grade dia a dia no assistente de escala.
+
+**Sem proposta aberta** — `app/core/ia_catalogo.py:446`
+
+> Helena Duarte. Escala de hoje: Diurna. De 29/11/2026 a 26/12/2026, dias trabalhados: 3 em dias de trabalho e 8 em dias de folga. Houve troca de ritmo desde 10/12/2026. Nenhuma sugestão está aberta para esta pessoa.
+
+### Conselho de férias
+
+**Com saldo e datas sugeridas** — `app/core/ia_catalogo.py:496,544`
+
+> Marcelo Nunes. Período aquisitivo mais antigo com saldo de 01/01/2026 a 31/12/2026, 14 dias de saldo. Sugestões para 14 dias (quantidade padrão).
+
+| Início | Fim | Avisos | Colegas fora |
+|---|---|---|---:|
+| 28/01/2027 | 10/02/2027 | Sem avisos | 0 |
+| 27/01/2027 | 09/02/2027 | Sem avisos | 1 |
+| 29/01/2027 | 11/02/2027 | Sem avisos | 1 |
+
+**Sem saldo** — `app/core/ia_catalogo.py:490`
+
+> Marcelo Nunes. Sem saldo positivo para agendar férias. Saldo negativo de -5 dias.
+
+**Prazo vencido** — `app/core/ia_catalogo.py:507`
+
+> Limite de concessão vencido. Primeiras datas depois do aviso prévio, em ordem de calendário.
+
+**Prazo anterior ao aviso prévio** — `app/core/ia_catalogo.py:509`
+
+> Limite de concessão antes do primeiro início que o aviso prévio permite.
+
+Nos dois últimos casos, são apresentadas até três datas com os respectivos avisos oficiais.
+
+**Sem posto** — `app/core/ia_catalogo.py:500`
+
+> Sem posto cadastrado, não dá para contar quem estará fora.
+
+**Período pedido sem início disponível** — `app/core/ia_catalogo.py:520`
+
+> Inícios solicitados em 13/01/2027. Nenhum início na janela solicitada.
+
+## Custo por leitura
+
+Contagem estática pelas chamadas dos leitores. Consultas SQL efetivamente executadas [nao verificado].
+
+| Leitura | Custo identificado |
+|---|---|
+| Propostas de escala | Uma chamada restrita à pessoa. `app/core/ia_catalogo.py:395` |
+| Escala vigente | Duas a três consultas adicionais para identificar a escala de hoje, inclusive quando a proposta pertence a um vínculo anterior. `app/escala/alimentacao.py:332` |
+| Diagnóstico sem proposta | Uma chamada singular. Custo interno variável. `app/core/ia_catalogo.py:446` |
+| Situação de férias | Três consultas principais, acrescidas das leituras por período e agendamento. `app/ferias/situacao.py:159,226,264` |
+| Colegas fora | Até três consultas principais para IDs visíveis, férias e ausências da janela inteira. `app/core/ia_catalogo.py:467` |
+| Avisos por candidata | Uma consulta de colisão e duas chamadas de `fatos_do_dia`. `app/ferias/situacao.py:99,309` |
+
+**Caso comum:** três candidatas sem avisos exigem três chamadas de `avisos_de_agendamento`. Pela composição direta de `fatos_do_dia`, são aproximadamente 33 a 39 consultas nessa etapa, além das leituras iniciais. `app/ponto/precedencia.py:333-403`, `app/core/ia_catalogo.py:534`.
+
+**Pior caso de 330 candidatas:** aproximadamente 3.630 a 4.290 consultas principais, acrescidas das consultas condicionais dos leitores. Ultrapassa 1.000. `app/ferias/situacao.py:309`, `app/ponto/precedencia.py:333-403`.
+
+Proposta para trabalho posterior: acrescentar uma porta em lote na própria autoridade `avisos_de_agendamento`, reaproveitando a alimentação de `fatos_do_periodo` e a leitura de colisões da janela. A regra dos avisos continuaria na fonte oficial.
+
+## Mutantes para certificação
+
+Trechos atuais → substituições propostas. A morte dos mutantes permanece [nao verificado].
+
+| Nº | Sítio | Mutação |
+|---|---|---|
+| 1 | `ia_catalogo.py:701` | `if faltam or (uma_pessoa and len(termos) != 1)` → `if False` |
+| 2 | `ia_catalogo.py:395` | `propostas(hoje=hoje, colaborador_id=pessoa.pk)` → `propostas(hoje=hoje)` |
+| 3 | `ia_catalogo.py:426` | Percentual `p["casa_hoje"]` → `p["casaria"]` |
+| 4 | `ia_catalogo.py:438` | Julgamento da ação em `INTENCOES` → `if True` |
+| 5 | `ia_catalogo.py:416` | Ramo `grade_por_dia` → acrescentar `resultado['acao'] = 'aplicar_proposta_escala'` |
+| 6 | `ia_catalogo.py:399` | `p = abertas[0]` → `p = abertas[-1]` |
+| 7 | `ia_catalogo.py:459` | Frase de nenhuma sugestão aberta → afirmar que a escala atual é a melhor |
+| 8 | `ia_catalogo.py:453` | Suprimir os três achados de ritmo, folga e pausa |
+| 9 | `intake.py:200` | `pa = pas[0] if pas else None` → `pa = pas[-1] if pas else None` |
+| 10 | `intake.py:205` | `dias or (min(30, pa.dias_saldo) if pa else 30)` → somente a quantidade padrão |
+| 11 | `ia_catalogo.py:468` | `get_colaboradores_visiveis(user)` → `Colaborador.objects.all()` |
+| 12 | `ia_catalogo.py:474` | Suprimir a contribuição de férias na contagem de colegas |
+| 13 | `ia_catalogo.py:529` | `len(set().union(...))` → soma das contagens diárias |
+| 14 | `ia_catalogo.py:526` | `fim.toordinal() + 1` → `fim.toordinal()` |
+| 15 | `ia_catalogo.py:493,289` | Condições de saldo negativo → `if True` |
+| 16 | `ia_catalogo.py:542` | `if not atrasado` → `if True`, ordenando por avisos também no prazo vencido |
+| 17 | `ia_catalogo.py:529` | `else None` → `else 0` para pessoa sem posto |
+| 18 | `ia_catalogo.py:654` | Sentido declarado no assunto → `sentido='recente'` |
+| 19 | `ia_catalogo.py:540` | Suprimir o `break` após três candidatas sem avisos |
+| 20 | `ia_catalogo.py:767` | Acrescentar uma segunda chamada de auditoria após a chamada existente |
+
+## Escopo e decisões de construção
+
+- Em pedidos com sentidos de período diferentes, `periodo.por_assunto` preserva as datas normalizadas na continuação. Pedidos com período comum conservam o formato anterior. `app/core/ia_catalogo.py:104,648`.
+- A identificação da escala vigente usa o carregador oficial quando existe proposta aplicável, pois uma proposta pode pertencer a um vínculo anterior. `app/core/ia_catalogo.py:424`.
+- A correção de escala continua passando pelo preview e pela confirmação existentes. `app/core/views_ia.py:603`.
+- Rota, modelo, tela, diário e arquivos para download pertencem à parte seguinte, conforme o aval fornecido.
+- Certificação pelo Code, verificador e prova em produção [nao verificado].
+
+**LEI-AKITA:** origem=`app/core/ia_catalogo.py:393,482`, testemunha=`app/escala/services/propositor.py:382`, `app/ponto/services/diagnostico_escala.py:115`, `app/ferias/situacao.py:138,309`, RED=`app/core/tests/test_ia_catalogo.py:680,793`, quem-mais-le=`app/core/views_ia.py:502,579`, juízes novos=0, padrão=Single Source of Truth / Clock Injection / Policy Enforcement Point (`app/docs/GLOSSARIO.md:11,20,33`).
 
 ## 26/12 02:43 · sessao 4d2924b3b13c · CENTRAL-DE-ACAO-GAVETA · construtor · origem=Code
 
@@ -1856,207 +2020,4 @@ Sem liberar o pouso nesta leitura. Aplicam-se os bloqueios do PRINCÍPIO 7b. `CL
 
 A cópia não contém metadados Git acessíveis para confirmar o hash e seus pais [nao verificado]. Nenhum arquivo foi alterado e nenhuma suíte foi executada. [nao verificado]
 
-## 26/12 01:09 · sessao 7ed3fd8bdbc9 · HAIKU-OPERADOR · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 13 | proximo: registrar o aval e fechar o dossie, respeitando o QUANDO | onde: CLAUDE.md:255 [nao verificado]
-
-## DIVERGENCIA
-
-Nenhuma das seis divergências anteriores permanece. As dispensas expressas e as alterações de escopo respondem às regras que motivaram a devolução. — `CLAUDE.md:212-215,255-283`; `x_1_aval.txt:7-19`.
-
-### Conferência das seis divergências anteriores
-
-| Divergência | Trecho do novo aval | Veredito e fundamento |
-|---|---|---|
-| D1 — Entrada de obra | “Pergunta (2): e produto novo, de leitura” | **Respondida.** Dispensa expressa, custo e teto escritos. `CLAUDE.md:263-269`; `app/docs/CORTES.md:1349`. |
-| D2 — Universo de ausências | “O universo de ausencia e a mesa do DP” | **Respondida.** Universo, exclusões e unidade de lançamento definidos. `app/ponto/turnos.py:3473-3497`; `app/docs/LEIS-UI.md:12-15`. |
-| D3 — Tipos médicos | “TIPOS_MEDICOS [...] nenhuma lista fixa” | **Respondida.** Consome o cadastro conforme a O124. `app/docs/PROMPTS.md:358`; `app/ponto/catalogo/ausencias.py:371-392,472`. |
-| D4 — Juiz em obra | “Pergunta (4): so para LER o juiz do turno no conselho de escala” | **Respondida por dispensa expressa.** Limitada à leitura. `CLAUDE.md:273-276`; `app/docs/CORTES.md:1606-1615`. |
-| D5 — Precedência | “Depois o procedimento [...] Pergunta que hoje tem caso em eval/golden.py mantem o destino de hoje” | **Respondida.** Preserva procedimentos e casos anteriores, com ordem explícita. `mensageria/nucleo/ferramentas.py:2164-2180`; `eval/golden.py:72-80`. |
-| D6 — Limite do construtor | “mensageria/ e eval/ [...] a sessao escreve” | **Respondida.** O trabalho externo é atribuído à sessão pelo próprio corte. `bin/codex_pergunta.sh:335`; `.claude/skills/codex-e-agentes/SKILL.md:38-44`. |
-
-## OBSERVACAO
-
-### O1 — Conferência item por item
-
-| Item | Veredito | Fundamento |
-|---|---|---|
-| (1) Catálogo | Conforme | Fonte única e declaração central de permissões. `app/core/ia_acoes.py:1-19`. |
-| (2) Assuntos | Conforme, com O3 e O5 | Leitores existentes e universo médico cadastrado. `app/ponto/catalogo/ausencias.py:472`. |
-| (3) Quem faz o quê | Conforme, com O3 e O4 | Visibilidade, autorização e projeção de dados. `app/colaboradores/mixins.py:238-266,322-332`. |
-| (4) Roteamento | Conforme, com O6 | Preservação expressa do golden. `eval/golden.py:72-80,176-178`. |
-| (5) Pessoa e período | Conforme, com O7 | Autoridade de busca existente. `app/core/busca.py:116-149`. |
-| (6) Resposta e arquivo | Conforme, com O8 | Mesmo universo para número e lista. `app/docs/LEIS-UI.md:12-15`. |
-| (7) Escala | Conforme pela dispensa, com O9 | Propositor existente e proposta recalculada. `app/docs/LEIS.md:91-92`. |
-| (8) Férias | Conforme, com O10 | Sugestão pela autoridade existente. `app/ferias/situacao.py:309-355`. |
-| (9) Saúde | Conforme, com O11 | Escritor único da auditoria. `app/core/observ.py:94-152`. |
-| (10) Diário | Conforme, com O12 | Escritor existente. `mensageria/nucleo/diario.py:128-149`. |
-| (11) Rito | Conforme, com O13 | RED, revisão independente, teto e autoria expressos. `CLAUDE.md:175-178,277-281`. |
-| QUANDO | Emenda válida | `app/docs/CORTES.md:904`; `CLAUDE.md:212-215`. |
-| DISPENSA | Válida nos limites escritos | `CLAUDE.md:263-276`. |
-| Proibido | Conforme | Escopo literal e escritores existentes. `CLAUDE.md:26-32`. |
-| Pronto | Conforme como contrato de entrega | Permanecem os portões gerais da casa. `CLAUDE.md:166-178`. |
-
-### O2 — Cortes antecedentes, MEDIDA, IMPACTO, PROCUREI e OMITI
-
-Os registros citados conferem nos seguintes pontos.
-
-| Registro | Conferência |
-|---|---|
-| HAIKU-OPERADOR-1812-1735 | Texto correspondente nos dois formatos. `app/docs/CORTES.md:904`; `app/docs/CORTES.json:2843`. |
-| IA-DOMINIO-POR-FERRAMENTA | Registrada para depois do 20/20. `app/docs/CORTES.md:615`; `app/docs/BACKLOG.md:832`. |
-| HAIKU-INSUMO-WKGOV-V2 | Registro existente. `app/docs/PROMPTS.md:4069`. |
-| ESMERIL-V2 | Segue vinculada ao estrutural. `app/docs/BACKLOG.md:1961`. |
-| O-HAIKU-INVESTIGA | Fechada em 11/12. `app/docs/BACKLOG.md:1298`. |
-| BUILDER-POR-POSTO | Fechada. Posto significa lotação cadastral. `app/docs/BACKLOG.md:1909`. |
-| POSICAO-FERIAS-ATE-A-DATA | Fechada. Trata do saldo em data histórica. `app/docs/BACKLOG.md:1218`. |
-| PARAMETROS-SEM-EFEITO-16-CAMPOS | O124 efetivamente manda consumir o campo médico. `app/docs/BACKLOG.md:1425`. |
-
-O motivo do aval é parcialmente confirmado. O contexto atual contém blocos gerais incondicionais e funções selecionadas conforme a pergunta. — `mensageria/nucleo/ferramentas.py:372-434`.
-
-As três primeiras esperas estão registradas como obras abertas na cópia. — `app/docs/BACKLOG.md:3050,3052,3054`.
-
-A CENTRAL-DE-ACAO aparece com a etapa de leitura pousada e o mapa das etapas seguintes registrado. A abertura específica da CENTRAL-DE-ACAO-GAVETA permanece [nao verificado]. — `app/docs/BACKLOG.md:3047-3048`; `app/docs/CORTES.md:2007`.
-
-Os números da MEDIDA e do IMPACTO em produção permanecem [nao verificado].
-
-### O3 — Ausências, raiz e dias
-
-`ausencias_do_dp` efetivamente usa o juiz de vigência e exclui férias e rejeitadas. A divergência histórica com a tela permanece documentada no próprio código. — `app/ponto/turnos.py:3473-3522`.
-
-`linha_do_tempo` devolve uma linha por raiz, incluindo sua duração, documento e situação. Existe teste do lançamento de 14 dias representado por raiz e filhas. — `app/ponto/services/dia_decidido.py:625-685`; `app/ponto/tests/test_linha_do_tempo.py:49-61`.
-
-**Atenção ao construtor.** A representação legada pode ter uma filha dentro do período e a raiz fora dele. O catálogo precisa identificar a raiz pelas linhas alcançadas por `ausencias_do_dp`, conforme o item (3), reaproveitando a autoridade do histórico para os dados do lançamento. O próprio relatório em lote atualmente recorta pelas datas da raiz. — `app/ponto/models.py:806-810`; `app/ponto/services/atestados_lote.py:46-65`.
-
-O corte AUSENCIAS-DRAWER-E-LOTE continua proibindo montagem própria de janela, efeito e dias. A contagem autorizada pelo aval deve permanecer uma agregação da fonte existente. — `app/docs/CORTES.md:526`; `app/docs/LEIS.md:60`.
-
-### O4 — As quatro permissões existem
-
-| Ação | Declaração existente |
-|---|---|
-| `ver_ausencias` | `app/core/ia_acoes.py:32` |
-| `ver_ferias` | `app/core/ia_acoes.py:30-31` |
-| `ver_escalas` | `app/core/ia_acoes.py:34-37` |
-| `ver_cadastro` | `app/core/ia_acoes.py:47-50` |
-
-As quatro também constam nas migrations do catálogo de permissões. Nenhuma ação nova é necessária. Se outra surgir, a sua nomeação exige decisão do Ronald. — `app/colaboradores/migrations/0034_catalogo_acoes_rbac.py:8`; `0037_acoes_folha_ferias_comunicados.py:8`; `0038_acoes_classe2_residuais.py:8-12`; `app/core/ia_acoes.py:11-17`.
-
-`tem_acao` com várias ações significa OU. Cada assunto combinado precisa da sua própria autorização. O recorte de `get_colaboradores_visiveis` também é obrigatório. — `app/colaboradores/mixins.py:238-266,322-332`.
-
-A autorização do arquivo do catálogo deve seguir a ação do assunto prevista no aval. O Gerador e o lote de atestados possuem portas próprias, com permissões diferentes. — `app/relatorios/views.py:21-24,349-354`.
-
-### O5 — Nomes e alcance dos leitores
-
-Todos os nomes indicados no aval existem.
-
-| Função ou conjunto | Alcance efetivo |
-|---|---|
-| `ausencias_do_dp` | Janela e pessoa opcional. `app/ponto/turnos.py:3473`. |
-| `ferias_na_janela` | Agendamentos que cruzam a janela, excluindo cancelados. `app/ferias/services.py:49-56`. |
-| `situacao_de_ferias` | Saldo atual, períodos, agendamentos e avisos. `app/ferias/situacao.py:138-171,299-305`. |
-| `vinculo_do_dia` | Vínculo pela célula geradora e vigência. `app/escala/alimentacao.py:240-298`. |
-| `TIPOS_MEDICOS` | Conjunto vivo derivado do cadastro. `app/ponto/catalogo/ausencias.py:371-392,472`. |
-| `diagnostico_escala` | Uma pessoa, com janela configurável. `app/ponto/services/diagnostico_escala.py:115-145`. |
-| `propostas` | Uma ou várias pessoas, proposta por vínculo. `app/escala/services/propositor.py:382-441`. |
-| `avisos_de_agendamento` | Avisos para uma data e duração propostas. `app/ferias/situacao.py:309-355`. |
-| `evento` | Auditoria, com propagação de erro quando `estrito=True`. `app/core/observ.py:94-152`. |
-
-O cadastro do Gerador representa o cadastro atual. A posição histórica de saldo de férias também continua indisponível. O período solicitado precisa respeitar a semântica de cada assunto. — `app/relatorios/views.py:1392-1403`; `app/docs/BACKLOG.md:1218`.
-
-### O6 — Ordem do item (4) e golden
-
-A última frase do item (4) estabelece a exceção necessária à ordem geral. Ela preserva, entre outros, estes destinos.
-
-- Procedimento de vínculo e atestado parcial. — `eval/golden.py:72-80`.
-- Ficha com escala e posto. — `eval/golden.py:176-178`.
-- Avisos de férias. — `eval/golden.py:208-211`.
-- HE em 12x36. — `eval/golden.py:285-287`.
-- Homônimo e diagnóstico de escala. — `eval/golden.py:309-327`.
-
-A preservação precisa valer pela intenção da pergunta, incluindo suas variações em português.
-
-Também permanece o comportamento da ação em andamento. Outra pergunta recebe resposta, mantém a ação aberta e apresenta o lembrete. — `app/core/views_ia.py:908-936`.
-
-### O7 — Pessoa e período
-
-A busca atual admite matrícula e referência interna. O catálogo precisa limitar sua entrada aos identificadores autorizados no aval, reutilizando o mecanismo de busca com o universo visível previamente delimitado. — `app/core/busca.py:116-149`; `CLAUDE.md:126`.
-
-A regra escrita de dia ou faixa sem mês pode ser implementada para os períodos livres pedidos pelo administrador. Competência continua sendo a janela definida pela empresa. — `app/docs/LEIS.md:125,132`.
-
-### O8 — Arquivo, segurança e front
-
-O Gerador produz CSV e PDF como attachment. O título do PDF e os nomes dos arquivos estão fixados em colaboradores. A seleção vazia atualmente retorna todas as colunas. — `app/relatorios/views.py:1474-1500,1535-1561`.
-
-A lista permitida deve ser aplicada antes da montagem do documento e a permissão deve ser novamente julgada na porta do download. [nao verificado]
-
-Há um portão adicional de front a cumprir. O copiloto atualmente insere a resposta com `textContent`, e o arquivo exigirá uma saída clicável. O partial integra a casca base. — `app/templates/core/_copiloto.html:157-188`; `app/templates/base.html:418`.
-
-Continuam exigidos o botão PDF padrão e o smoke de clique aplicável antes do pouso. A prova de produção posterior do Ronald pode coexistir com esse rito. — `app/docs/LEIS-UI.md:95-115`; `.claude/skills/front-ui/SKILL.md:15-17`.
-
-### O9 — Conselho de escala
-
-A porcentagem já é calculada por `_casamento`. O propositor devolve `casa_hoje`, `casaria`, `dias_batidos`, motivo e identificação do vínculo. A recusa cala a assinatura da mesma proposta por 30 dias. — `app/escala/services/propositor.py:235-242,308-377,539-590,653`.
-
-A proposta existente é recalculada no preview e no sim. O estado em andamento pode guardar a assinatura, conforme a L-042. — `app/core/views_ia.py:579-601,637-654`; `app/docs/LEIS.md:92`.
-
-Uma ressalva à justificativa da dispensa. A DIA ainda distingue `parear_turnos` e `turnos_de_batidas` da referência do juiz. A completude do propositor foi atribuída à bateria do v3. A melhora automática de ambos após a DIA permanece [nao verificado]. — `app/docs/CORTES.md:1231,1606-1612`.
-
-### O10 — Conselho de férias e limites do aval
-
-Os padrões da ação atual conferem. Período mais antigo com saldo e até 30 dias. — `app/core/views_ia.py:502-521`.
-
-`avisos_de_agendamento` devolve avisos, inclusive de colisão. A decisão definitiva permanece na porta de escrita. — `app/ferias/situacao.py:309-355`; `app/ferias/services.py:337-357`.
-
-A ordenação por avisos, colegas ausentes e proximidade é uma preferência de apresentação expressamente autorizada. Deve contar pessoas distintas e preservar a decisão da porta existente. — `x_1_aval.txt:16`; `CLAUDE.md:14-16`.
-
-O corte **FRAC5-SO-O-QUE-O-CORTE-MANDOU** continua vigente. A cura da recusa de frações menores de cinco dias permanece guardada e exige outro corte. — `app/docs/CORTES.md:705`; `app/docs/BACKLOG.md:806`.
-
-### O11 — Consistência interna e auditoria
-
-Os quatro pontos de possível contradição interna conferem.
-
-- A exceção do golden resolve a precedência do item (4). — `x_1_aval.txt:12`; `eval/golden.py:72-80,176-178`.
-- Os quatro casos de origem cabem em contagens, datas, descrição e porcentagens, dentro dos limites de informação pedidos. — `x_1_aval.txt:8,21`; `app/escala/services/propositor.py:235-242`.
-- O conselho de férias permanece sugestão, sujeito às regras existentes. — `app/ferias/situacao.py:309-315`.
-- A escrita de auditoria, diário e pedido em andamento está expressamente autorizada como exceção à leitura de negócio. — `x_1_aval.txt:17,21`; `app/core/observ.py:94-152`.
-
-A auditoria estrita precisa estar efetivamente gravada antes da entrega do arquivo. Também cabe projetar os dados de saúde antes da serialização, pois o histórico contém a descrição livre e a instância completa da ausência. — `app/ponto/services/dia_decidido.py:678-685`.
-
-### O12 — Diário, madrugada e chamadores
-
-`contexto_do_chat` tem como chamadores as duas portas da mensageria, o harness e o investigador. — `mensageria/nucleo/views.py:101,146`; `eval/harness.py:38`; `eval/investigador.py:35,61,128`.
-
-O diário deriva as ferramentas das chaves do contexto. Registrar o assunto evita a falha `sem_ferramenta`. Os demais critérios legítimos de falha continuam aplicáveis. — `mensageria/nucleo/diario.py:105-149`.
-
-O harness atual mede oráculo, endpoint e contexto real. Os quatro novos casos precisam de um percurso de avaliação que termine no pedido estruturado, conforme o aval. — `eval/harness.py:64-86`.
-
-### O13 — Cruzamento de arquivos e rito
-
-Além das obras já nomeadas pelo aval, encontrei estas candidatas à conferência de arquivo em comum.
-
-| Obra | Cruzamento |
-|---|---|
-| **IA-DOMINIO-POR-FERRAMENTA** | `app/core/ia_acoes.py`. Segue registrada para depois do 20/20. `app/docs/BACKLOG.md:832`. |
-| **EXAME-NOTURNO-SEM-VEREDITO** | `eval/noturno.py` e percurso do harness. Registrada sem abrir. `app/docs/BACKLOG.md:1419`. |
-| **SUITE-DO-NUCLEO-ENTRA-NA-REGUA** | Testes da mensageria e sua certificação. Registro de entrega em raia. `app/docs/BACKLOG.md:1348`. |
-
-A CONTADOR-ELEGIVEIS-DA-11 e a O30-F3-CONSTRUIR estão corretamente incluídas no item (11). — `app/docs/BACKLOG.md:2451,2712`.
-
-IA-LEITURAS-LENTAS e IA-RESPONDE-INDISPONIVEL constam fechadas. Convém preservar os comportamentos entregues. — `app/docs/BACKLOG.md:1418,2773`.
-
-O dossiê precisa fechar o censo pelos arquivos efetivamente previstos, incluindo as raias em andamento, antes da abertura do construtor. A regra exige arquivo em comum, independentemente da família do código. — `.claude/skills/raias-e-pouso/SKILL.md:36-40`; `.claude/skills/fila-e-dossie/SKILL.md:29-34`.
-
-A suite precisa cobrir também a mensageria. O registro de dívida da SUITE-DO-NUCLEO documenta essa fronteira. — `app/docs/BACKLOG.md:1348`.
-
-## NAO VERIFICADO
-
-- As 1.256 conversas, as 117 automáticas e as três humanas. [nao verificado]
-- O impacto real de zero colaboradores, minutos e competências. [nao verificado]
-- O corte CENTRAL-DE-ACAO-GAVETA-RESOLVE-2512-2355 e seu estado atual. [nao verificado]
-- O conteúdo do pacote Haiku_WK_GOV_v1_2. [nao verificado]
-- A relação definitiva de arquivos das cópias em voo. [nao verificado]
-- Os tempos das quatro perguntas de origem e o comportamento do modelo em produção. [nao verificado]
-
-**Destino:** aval conferido para registro. A abertura do construtor depende do dossiê e das condições de QUANDO. — `CLAUDE.md:255-283`; `.claude/skills/fila-e-dossie/SKILL.md:29-34`.
-
-_7021 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7022 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

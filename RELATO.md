@@ -19538,6 +19538,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**26/12 02:53:56 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:6b1adc32be (721 car., na trilha privada)
+
 **26/12 02:01:22 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:a5b695b3f3 (604 car., na trilha privada)
 
 **26/12 01:17:40 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:d2fa2fa12a (3433 car., na trilha privada)
@@ -23594,6 +23596,9 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 02:41 superado CENTRAL-DE-ACAO-GAVETA p2/verif_v1_g/r.rc (02:40 rc=9): idem, nao leu nada
 - 02:41 DESPACHO RETOMA-VAGA (02:41, avais RETOMA-VAGA e COLHE-AUTO do Ronald): as 2 vagas de construtor ocupadas: HAIKU-OPERADOR-PERGUNTA parte (c), desde 02:36, e CENTRAL-DE-ACAO-GAVETA parte (h), desde 02:40; juiz rc_sem_colher = 0. Ordem viva, travada por: PISTA-PESO -> medida de 2 h, fecha perto de 03:05 | DIA e PILHA -> sombra e pousos (aval CODEX-VOLTOU item (6)) | CUSTO-DE-COORDENACAO -> primeiro efeito real | RESOLVER-F1 -> smoke do Ronald | REGISTRO-LIMPO -> nada a construir: o saldo do laudo_d717 tem zero ocorrencia medida | V3-BATERIA -> suite inteira andando | FOLHA-GESTAO e GESTAO-DE-CAMPO-SUPERVISORES -> ensaio do dia | PERGUNTA e CENTRAL-DE-ACAO-LISTA -> Ronald. As demais da ordem estao no ar ou encerradas
 - 02:44 colhido CENTRAL-DE-ACAO-GAVETA construtor_h/r.rc (02:43 rc=0): uma linha, o HTML que sai e o mesmo; commit f109d2c83 (refs/rescaldo/gaveta-g6). DESPACHO CENTRAL-DE-ACAO-GAVETA: volta do meio, RED em duas fotos, controle em duas partes e 75 mutantes -> pista | primeira leitura (p2/verif_v1) -> Codex verificador, larga com a volta e o recorte verdes. A vaga 2 fica livre: nenhuma obra da ordem com passo de construtor pronto
+- 02:49 colhido HAIKU-OPERADOR-PERGUNTA construtor_c/r.rc (02:48 rc=0): os dois conselhos, lidos, ruff limpo; commit fd7852d36 (refs/rescaldo/haiku-c), teste rapido r_c na pista. Vao na parte (d): datas em dd/mm/aaaa e leitura unica dos avisos de ferias (menos de 14 dias custava perto de 4 mil consultas)
+- 02:51 PUXADA HAIKU-OPERADOR-PERGUNTA -> vaga livre: parte (d), a entrada do chat, a continuidade, a precedencia e os avisos de ferias em lote (/home/ronald/wt-codex-haiku-operador-pergunta-025136). DESPACHO HAIKU-OPERADOR-PERGUNTA: app/ -> Codex construtor | mensageria/ e eval/ -> sessao, pelo contrato que a parte (d) devolver
+- 02:52 colhido V3-BATERIA-DE-CASOS-PELA-REGRA inteira_j3/r.rc (02:52 rc=0): suite inteira verde na arvore que pousa, 22062 testes, 0 vermelhos (708f00907). DESPACHO V3-BATERIA-DE-CASOS-PELA-REGRA: leitura final -> opus verificador (final/laudo_l3b.md)
 - 02:33 GESTAO-DE-CAMPO-SUPERVISORES p4/mr1: terceiro job preso na pista, agora na pista 3 (w13, 9 testes, 22 min sem nenhum resultado; o normal e 1 a 2). Refeito igual em p4/w13_denovo; o preso so se cancela com o resultado na mao, e log dele em p4/w13_denovo/preso.log. Sao 2 na pista 2 e 1 na pista 3: corrige a linha das 01:56, que dizia nenhum na pista 3
 - 02:35 colhido GESTAO-DE-CAMPO-SUPERVISORES p4/w13_denovo/r.rc (02:34 rc=0): o w13 cai em 48 s com 2 falhas, como devia; entrou no placar e o job preso foi cancelado
 - 02:35 colhido GESTAO-DE-CAMPO-SUPERVISORES p4/mr1/r.rc (02:35 rc=0): 104 mutantes, 0 vivos (3 refeitos por job preso na pista, com o mesmo commit, patch e testes). Faltam os selos de host, que esperam o ensaio do dia, e o pouso, atras da FOLHA-GESTAO
