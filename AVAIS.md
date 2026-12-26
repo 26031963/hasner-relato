@@ -1,4 +1,4 @@
-# AVAIS NA MESA — 20
+# AVAIS NA MESA — 21
 
 > Gerado por `bin/gerar_avais.py` a partir de `app/docs/PENDENTES_RONALD.json`.
 > **So itens ABERTOS.** Item respondido SOME daqui na proxima geracao -- a historia dele fica
@@ -26,10 +26,11 @@
 | 18 | `SMOKE-PWA-COMO-A-35` | **smoke** | 2026-12-25T15:23 | Em producao, so leitura: texto do botao certo em 57 de 57 pessoas da PWA; numero do icone igual ao total em 560 de 560; 182 pessoas com mais de 20 perguntas. Suite inteira 21.902 testes, 0 vermelhos; 145 selos de host ve | `smoke da PWA OK   OU   FALHOU: <o que apareceu>` |
 | 19 | `SMOKE-GAVETA-DO-POSTO` | **smoke** | 2026-12-25T19:27 | Suite inteira 21.952 testes, 0 vermelhos; 145 selos de host verdes; em producao, so leitura: 216 postos, 553 pessoas, 118 em turno, equipe igual ao cadastro em todos os postos. | `smoke da gaveta OK   OU   FALHOU: <o que apareceu>` |
 | 20 | `SMOKE-PILULA-HE-UMA-SO` | **smoke** | 2026-12-25T20:00 | Suite inteira 21.962 testes, 0 vermelhos; 145 selos de host verdes; em producao, so leitura: pilula 1686, 6 linhas que somam 1686, cada Abrir com o mesmo numero da tela. | `smoke da pilula de HE OK   OU   FALHOU: <o que apareceu>` |
+| 21 | `SMOKE-TELA-RESOLVER` | **smoke** | 2026-12-25T23:20 | Suite inteira 22.001 testes, 0 vermelhos; 145 selos de host verdes; em producao, so leitura: 2449 para resolver e 3596 para cobrar, os mesmos da Central. | `smoke da tela Resolver OK   OU   FALHOU: <o que apareceu>` |
 
 ---
 
-Total no JSON: **297** · aberto **20** · respondido **118** · sem-motivo **159**.
+Total no JSON: **298** · aberto **21** · respondido **118** · sem-motivo **159**.
 
 > `sem-motivo` nao e "resolvido": e *"ninguem julgou este item"*. A ordem de 18:4x proibe
 > triar os 163 antigos, entao eles ficam ai, nomeados, em vez de serem chutados para um lado.
