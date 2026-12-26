@@ -1,4 +1,4 @@
-PAREI: ! CLEAR | espera Ronald
+RESPONDIDA por clear_auto (20:15 26/12, clear feito, fila retomada pelo HANDOFF-SESSAO.md): antes: PAREI: ! CLEAR | espera Ronald
 
 PAREI: ! ESMERIL-DA-FABRICA o registro caiu na bateria de selos | espera Ronald | (20:03 26/12, item (4) do ESMERIL-REGISTRO-FECHA-2612-1500: vermelho do codigo daqui para e volta a voce; nada no ar) Suite inteira verde (22098 testes), prova na VM verde (20 casos, 25 defeitos) e leitura final aprovada. A bateria deu 1 vermelho: o teste do registro apaga a pasta temporaria dele sem a guarda que a casa exige (bin/tests/test_tentativa.sh:26). Reproduzido: sim, vermelho de novo numa copia a parte; com essa linha trocada o mesmo selo fica verde, e o arquivo segue em 310 linhas, no teto. PERGUNTA: (a) mais uma volta, so com essa linha: prova, suite inteira (17 min), bateria (37 min), leitura final e pouso, numa janela nova de 3 horas; pelo seu aval ela nao abre depois das 20:30, entao fica para amanha, depois do ensaio [recomendo]; (b) encerra, e o orquestrador perde a base dele. Esperam por isto a semana de uma porta e o orquestrador. Os produtos nao esperam: a main esta solta desde ja.
 
