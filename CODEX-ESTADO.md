@@ -1,7 +1,23 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 10:17** · publicado em **26/12/2026 10:21** (UTC-3)
+> Ultima resposta processada: **26/12/2026 11:29** · publicado em **26/12/2026 11:30** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 11:29 · sessao c6ecec6bc454 · HAIKU-OPERADOR-PERGUNTA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir RED-CERTO e encaminhar ao verificador | onde: app/core/ia_catalogo.py:354
+
+- **P2-1** — Lotes de 50 pessoas por bloco de 366 dias, com liberação das células ao terminar cada lote. `app/core/ia_catalogo.py:368`. RED `test_escala_lotes_de_pessoas_preservam_linhas_frase_e_soltam_celulas`. Na BASE, a carga reúne as três pessoas. Mutante: eliminar o lote de pessoas. `app/core/tests/test_ia_catalogo.py:1267`.
+- **P2-2** — Parâmetro opcional `campos`, preservando a carga original por padrão. RED `test_escala_horario_congelado_e_carga_por_bloco`. Na BASE, a consulta inclui a geradora. Mutantes: restaurar o JOIN ou omitir o DNA, provocando consultas adicionais. `app/escala/alimentacao.py:54`, `app/core/tests/test_ia_catalogo.py:1228`.
+- **P2-3** — Forma plural de férias e singular delegando à mesma autoridade. Batidas consultadas por lote de janelas de instante. RED `test_situacoes_em_lote_preservam_saldos_avisos_e_ancoras`. A BASE carece da porta plural. Mutantes: consultar batidas por agendamento, incluir retratadas ou canceladas, cruzar pessoas ou perder a tolerância a falhas na véspera. `app/ferias/situacao.py:133`, `app/ferias/test_a3_situacao_de_ferias.py:453`.
+- **P2-4** — Catálogo chama a plural. RED `test_ferias_custo_do_saldo_sem_agendamentos` exige quatro consultas adicionais tanto para uma quanto para três pessoas, contra quatro e doze na BASE. Mutante: restaurar a chamada singular no laço. O teste de exclusão de saldo intercepta a nova porta. `app/core/ia_catalogo.py:321`, `app/core/tests/test_ia_catalogo.py:1310`, `app/core/tests/test_ia_catalogo.py:1322`.
+- **P2-5** — Testes com 5.000 IDs, incluindo um registro real na última posição. Na BASE faltam as novas interfaces. Mutante: truncar a lista antes do último ID. `app/escala/tests/test_carregadores_contrato.py:114`, `app/ferias/test_a3_situacao_de_ferias.py:558`.
+
+**Caminho sem horário:** carrega até 18.300 células completas por lote, com suas geradoras. A projeção poderia trazer somente `escala_geradora_id`, mas exigiria adaptar mocks fora dos arquivos autorizados. `app/escala/alimentacao.py:371`, `app/escala/models.py:1994`, `app/ponto/tests/test_juiz_unico_eventos.py:168`.
+
+LEI-AKITA: origem=carregadores existentes, testemunha=vinculo_do_dia/marcos_do_dia/situacao_de_ferias, RED=P2-1 a P2-5, quem-mais-le=conselho e API de férias, juizes novos=0, padrao=Single Source of Truth. `app/core/ia_catalogo.py:573`, `app/api/views_mensageria.py:828`, `app/docs/GLOSSARIO.md:11`.
+
+Checagem AST e `git diff --check` concluídas nos seis arquivos autorizados. Execução dos REDs, mutantes, suite e desempenho pós-cura [nao verificado]. [nao verificado]
 
 ## 26/12 10:17 · sessao c42458fe4eb2 · HAIKU-OPERADOR-PERGUNTA · construtor · origem=Code
 
@@ -2220,36 +2236,4 @@ RESUMO: verde | proximo: Code certificar RED e mutante | onde: app/chamados/serv
 
 Os resultados quantitativos de produção e a paridade por rescisão permanecem [nao verificado].
 
-## 26/12 08:25 · sessao c914abaa0480 · - · - · origem=Ronald (tmux)
-
-### Regras a emendar
-
-- **CRON15-E-RESCISAO-0512-0050**, `app/docs/PROMPTS.md:3524`: “v1 SEM TXT, drawer entrega Preview PDF e resumo das horas ate a data com saldo de banco na data; TXT de rescisao REGISTRADO como obra propria apos layout do contador. PROIBIDO porta nova de export”. O aval x_1 dispensa a espera pelo layout e condiciona a nova porta à aprovação do contrato.
-- **DINHEIRO 3**, `.claude/skills/dinheiro-e-exportacao/SKILL.md:46-50`: “O TXT E FOTOGRAFIA, nao pagamento: UM arquivo VIGENTE por empresa/competencia, gerar de novo SUBSTITUI”. A mesma regra mantém versões anteriores, invalidação pela porta própria, preservação de conteúdo/hash e importação/pagamento sob responsabilidade do Domínio. O TXT rescisório exige exceção expressa à unidade de armazenamento vigente.
-- **H12**, `app/docs/PROMPTS.md:1860`: “demissao DEPOIS do fim da janela_competencia nao sai como rescisao_modulo_proprio”. Preservar.
-- **Retenção**, `app/folha/export.py:1372-1374`: “colaborador desligado NAO retem a folha em NENHUM dia da competencia -- nem antes nem depois da saida. Dias sem batida antes da saida nao travam: aparecem como INFORMATIVO para o DP (rescisao), nunca como trava nem na lista do supervisor”.
-- **MARCA-QUATRO**, `app/docs/PROMPTS.md:3561`: “verba e do Dominio, o Hasner entrega horas e fatos” e “v1 nao calcula avos de ferias, projecao do aviso nem reflexo de DSR/baixa do banco”.
-- **POUSA-E-RESPONDE**, `app/docs/PROMPTS.md:3527`: “drawer le saldo_banco_horas GRAVADO do ultimo FechamentoMensal fechado”, rotulado pelo fim da competência. “PROIBIDO calcular saldo ate a data e juiz novo.”
-- **L-002**, `app/docs/LEIS.md:60`: “TESTEMUNHA LE, NAO RECALCULA: tela, PDF, TXT, badge e contador leem a MESMA autoridade; leitor com funcao propria de derivacao = vermelho”.
-- **GRADE-E-O66**, `app/docs/PROMPTS.md:3551`: “Desligado COM batida depois da demissao e cadastro errado, nao codigo”. Encaminhamento ao DP para readmissão, sem barrar batida ou alterar vínculo/demissão por código.
-- **TRES-RESPOSTAS**, `app/docs/PROMPTS.md:3552`: “dia da propria demissao sem batida nao trava (pagamento do dia e da rescisao); dia antes da admissao nao tem contrato, nao e exigivel”.
-- **L-097**, `app/docs/LEIS.md:117`: HE de ponta depende de autorização, recusa constitui decisão, feriado devido pelo ciclo paga diretamente. A emenda de 17/12 retém somente o colaborador com HE acima do limite sem decisão. A nova emissão rescisória necessita decisão sobre esperar a autorização ou emitir as rubricas decididas e informar a pendência ao DP.
-
-### UI rescisória e fontes
-
-- `app/folha/services/rescisao.py:12-16` determina início pelo corte cadastrado da empresa e fim pela demissão. `:19-70` implementa busca, paginação de 20, lista de datas registradas e histórico dos PDFs. `app/colaboradores/services/desligamento.py:104-112` distingue efetivado, agendado e data registrada.
-- `app/folha/views_rescisao.py:27-57` abre a gaveta e a posição com escopo de colaboradores visíveis. `app/templates/folha/_rescisao_posicao.html:8-100` mostra posição, horas, saldo, espelho diário, faltas decididas, ausências, informativos, férias e aviso.
-- `app/folha/services/rescisao.py:103-108` chama `_coletar_dados_espelho`. `app/relatorios/pdf_espelho.py:176-240` chama `espelho_do_colab(periodo_exato=True, lavratura_parcial=True)`. A autoridade do espelho utiliza apuração para a evidência diária (`app/ponto/services/espelho.py:1304-1313`), mas o resumo passa por `folha_manda` (`:1373-1379`).
-- `app/relatorios/cartao_pela_celula.py:326-380` lê `soma_do_periodo` para recorte parcial. Para competência completa, lê `fechamento_lido`, com fallback para lavratura. `app/ponto/services/dia_pago.py:836-865` soma exclusivamente linhas diárias no intervalo e exclui o ajuste mensal de DSR/banco, indivisível por dia.
-- `app/folha/services/rescisao.py:73-88` lê saldo do último fechamento aprovado/exportado, ordenado por ano/mês, e rotula pelo fim da competência. A consulta não limita o saldo pela data de demissão.
-- `app/folha/views_rescisao.py:90-102` emite Preview PDF mediante POST, recusando período terminado hoje ou no futuro (`app/relatorios/services.py:15-48`). `app/relatorios/services.py:101-115` registra PDF, período, origem e usuário, sem hash. `app/relatorios/models.py:31-63` guarda autor, data, conteúdo e filtros.
-- Há risco demonstrável de fontes diferentes. `app/folha/tests/test_rescisao.py:667-705` testa 7,25 h trabalhadas e 1,50 h HE no drawer e no PDF rescisório, exclui valores posteriores e banco mensal, enquanto o PDF avulso do mesmo recorte resulta em 0 h. Divergência real em produção entre futuro TXT e UI [nao verificado]. O contrato precisa estabelecer fonte comum e verificar a paridade antes de construir.
-- A ausência de fechamento e lavratura pode deixar valores de motor sob o rótulo “sem apuracao ainda”. A ausência de lavratura com fechamento limpa as rubricas e usa rótulo “sem lavratura”, conforme `app/relatorios/cartao_pela_celula.py:326-380`.
-
-### HE e limitação relevante à sonda
-
-`app/folha/tests/test_he_retem_so_o_colab.py:339-351` prova com foto de 27 minutos de HE anterior ao desligamento que o desligado cuja demissão é posterior à competência entra no mensal e aquele cuja demissão cai na janela segue `rescisao_modulo_proprio`. `app/folha/export.py:1111-1149` exclui explicitamente desligados da retenção por HE.
-
-A leitura sem motor pode consultar `he_pendente_lavrado.ler` (`app/ponto/services/he_pendente_lavrado.py:313-319`), cruzando a decisão viva por `estado_por_dia` (`app/ponto/services/gestao_he.py:69-107`). A foto completa é apurada somente para ativos (`he_pendente_lavrado.py:155-159`). Uma linha individual pode sobreviver ou ser atualizada pela relavra (`:287-311`). Ausência do desligado na foto não significa ausência de HE. A sonda deve contar separadamente pendências comprovadas e pessoas sem foto disponível. A medida completa fica para a sombra, mediante `dias_na_janela` (`:76-89`), que utiliza o espelho existente e o motor.
-
-_7105 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7106 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
