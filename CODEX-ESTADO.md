@@ -1,7 +1,223 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 14:07** · publicado em **26/12/2026 14:10** (UTC-3)
+> Ultima resposta processada: **26/12/2026 14:18** · publicado em **26/12/2026 14:19** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 14:18 · sessao 1c2da1ff3d62 · PILHA-DA-BATIDA-RECALCULO-INLINE · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 10 | proximo: completar o caso de origem e corrigir os registros x_7 e x_8 antes do construtor | onde: CLAUDE.md:46 [nao verificado]
+
+## DIVERGENCIA
+
+Nenhuma confirmada no aval literal. As duas respostas da Batida respeitam a autoridade do gravado, condicionam a construção à prova e preservam as proibições anteriores. A etapa 3 da Central continua sendo exclusivamente registro. (`CLAUDE.md:31-49`, `app/docs/LEIS.md:115`, `x_1_aval.txt:4-13`)
+
+## OBSERVACAO
+
+### 1. Conferência das cláusulas, inclusive Proibido e Pronto
+
+| Trecho do aval | Conferência |
+|---|---|
+| Nada muda na ordem | Compatível com a ordem anteriormente aprovada nos anexos. O corte anterior da DIA já a retirava da frente. `app/docs/CORTES.md:2192` |
+| Impacto 0 colabs e 0 min | Declara o efeito imediato do registro. O impacto da construção ainda exige medida pela função real. `CLAUDE.md:259-268` |
+| Caso de origem escrito antes do construtor | Compatível. Falta materializar pessoa por id, dia, competência e resultado esperado pela regra. `CLAUDE.md:46-49` |
+| Item (1), igualdade dos TXT e parada se divergirem | Compatível com o escopo literal e a preservação do resultado financeiro. `CLAUDE.md:31-32,42-49` |
+| Item (2), gravado com marca | Cumpre a L-095. A apresentação provisória não autoriza uma segunda conta diária. `app/docs/LEIS.md:115` |
+| Item (3), mesma função dos Supervisores | Compatível com juiz único e com a exceção expressa para a frase da gaveta. `CLAUDE.md:35-37`, `x_1_aval.txt:6,12` |
+| Item (4), registro da etapa 3 | Compatível com o mapa. Permanecem a validação da etapa 2, CHEGOU-E-VIU no ar e a solução da batida sem localização. `app/docs/CORTES.md:2023-2027,2192` |
+| Proibido | Preserva motor, competência guardada, versão do app, escritor único, permissões atuais e as fronteiras das obras. `CLAUDE.md:123-134,201-203`, `x_3_aval_batida.txt`, `x_4_aval_campo.txt` |
+| Pronto | É o pronto do registro deste aval. Continuam exigíveis as provas de construção dos avais anteriores. `CLAUDE.md:31-32,169-180`, `x_1_aval.txt:13` |
+| Conferência, PROCUREI, OMITI e ATALHO | A conferência é compatível com o rito. A busca declarada pelo autor está [nao verificado]. `CLAUDE.md:239-242` |
+
+### 2. Cortes vivos encontrados por função e por obra
+
+| Corte | O que permanece obrigatório |
+|---|---|
+| RESPOSTAS-COERENCIA-1.6 | O filtro `STATUS_NO_TXT` deve morar dentro de `classificar_export`. **O código atual ainda filtra em `montar_linhas_export`.** O aval novo não dispensa aquele corte. `app/docs/CORTES.md:709`, `app/folha/export.py:832-840` |
+| HE-RETEM-SO-O-COLAB-1712-1445 | HE acima do limite e sem decisão continua sendo motivo de retenção individual. `app/docs/CORTES.md:857` |
+| PORTA-MEDE-O-MES-QUE-FECHA-2212-0230 | Continua a medição diária da competência anterior até a entrega, com cartão × TXT por competência. `app/docs/CORTES.md:1125-1133` |
+| POUSO-REGRAVA-2212-1900 | Continua o dever de regravar e medir as competências abertas cuja conta mudou por pouso. `app/docs/CORTES.md:1344-1351` |
+| O-OUTBOX-CONTRATO-DE-ENTRADA | Emissão pela porta única e no mesmo atomic do fato. `app/docs/CORTES.md:680` |
+| ESPELHO-TELA-LE-A-FOLHA | Tela e cartão compartilham a autoridade dos totais. `app/docs/CORTES.md:521` |
+| O256-RAIO-X-DO-RETRATO | O Raio-X da Folha conserva a função de aceite das cobranças. `app/docs/CORTES.md:587` |
+| GESTAO-POSTO-ABRE-A-GAVETA-2512-1750 | A gaveta do posto é compartilhada pelas duas páginas e pelas portas existentes. `app/docs/CORTES.md:1908-1916` |
+| FOLHA-GESTAO-ETAPA-2-2612-0815 | O encaminhamento da pessoa retida à Resolver pertence à futura troca. `app/docs/CORTES.md:2193` |
+
+O corte RESPOSTAS-COERENCIA-1.6 merece atenção especial no brief. Seguir com a prova dos cinco leitores não constitui dispensa para conservar o filtro de estado fora do juiz. (`CLAUDE.md:14-20`, `app/docs/CORTES.md:709`)
+
+### 3. Dois TXT sob o mesmo carimbo da porta
+
+**Sim, o código atual permite.** Uma tentativa concluída, verde e do mesmo dia libera sucessivos cliques. Gerar o TXT aprova os elegíveis e registra uma exportação, sem solicitar automaticamente outra medição. (`app/folha/porta_export.py:1377-1417,1458-1473`, `app/folha/views.py:238-244,298-299`)
+
+O que pode disparar medida nova entre os dois:
+
+- Clique com estado `SEM_MEDICAO` ou `FALHA`. (`app/folha/porta_export.py:1468-1473`)
+- Virada do dia ou carimbo antigo que ainda contabilizava a HE como falha da empresa. (`app/folha/porta_export.py:1366-1417`)
+- Execução do comando de medição pelo cron ou manualmente. (`app/config/crons.py:1933`, `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:21-26,244-268`)
+- Regravação e medição exigidas por pouso que mudou conta. (`app/docs/CORTES.md:1346`)
+
+A prova deve conferir a identidade da tentativa e do carimbo, além do conteúdo dos dois arquivos. (`app/folha/porta_export.py:1406-1417`)
+
+### 4. Os cinco leitores e os cuidados na prova
+
+| Leitor | Confirmação |
+|---|---|
+| `he_pendente_lavrado.ler` | Lê o retrato gravado da HE. `app/ponto/services/he_pendente_lavrado.py:313-320` |
+| `_dias_sem_decisao` | Lê veredito e protestos da célula gravada. `app/folha/export.py:1428-1487` |
+| `montar_linhas_export` | Filtra pelo estado do mensal. `app/folha/export.py:832-840` |
+| `estado_da_porta` | Lê pedido e carimbo da medição. `app/folha/porta_export.py:1377-1417` |
+| `fechamentos.exists()` | Exige algum mensal aberto ou aprovado. `app/folha/views.py:179-197` |
+
+Três cuidados indispensáveis:
+
+- A primeira geração registra um TXT vigente. A segunda passa a considerar suas matrículas no crivo de HE. A prova precisa distinguir esse efeito da chegada da conta. (`app/folha/models.py:204-219`, `app/folha/export.py:1121-1129`)
+- O retrato da HE é atualizado também pela medição. Os dois TXT podem concordar lendo o mesmo retrato anterior. A pessoa com HE nova precisa ter seu resultado conferido também pela L-097. (`app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:30-61,267-268`, `app/docs/LEIS.md:117`)
+- O cartório julga a célula no sinal da própria batida. O caso de mudança de veredito deve demonstrar essa mudança efetivamente. (`app/ponto/signals.py:97-114,167-171`)
+
+**Empresa sem mensal:** a recusa atual está em `app/folha/views.py:196-197`:
+
+> Nenhum fechamento calculado para %s em %02d/%d — recalcule a competencia.
+
+A mesma recusa alcança uma empresa cujos mensais existentes estejam todos fora dos estados admitidos. A frase nova precisa distinguir a pendência financeira dessa outra situação. (`app/folha/views.py:179-197`)
+
+### 5. Censo dos leitores do dia e dos totais
+
+**Número gravado por dia**
+
+| Lugar | Arquivo:linha |
+|---|---|
+| Espelho individual, colaborador e gestor | `app/ponto/views.py:163-166`, `app/templates/ponto/espelho.html:290-314` |
+| Calendário individual | `app/colaboradores/services/calendario.py:871-906`, `app/templates/colaboradores/partials/_calendario_grade.html:165` |
+| Calendário na gaveta | `app/colaboradores/services/drawer.py:141-142` |
+| Relatório de furos com calendário | `app/templates/relatorios/furos.html:44` |
+| Espelho PDF e cartão-ponto | `app/relatorios/pdf_espelho.py:615-618,693` |
+| Rescisão, rubricas diárias | `app/templates/folha/_rescisao_posicao.html:53-54` |
+| API do espelho, dias com e sem batidas | `app/api/views.py:1507-1524,1577-1592` |
+
+**Totais do período ou competência**
+
+| Lugar | Arquivo:linha |
+|---|---|
+| Espelho web, badges e rubricas mensais | `app/templates/ponto/espelho.html:40-88` |
+| Espelho, total das linhas | `app/ponto/services/espelho.py:937-950` |
+| Cartão e PDF, badges e total das linhas | `app/relatorios/pdf_espelho.py:448,615-618` |
+| Fechamento mensal e paginação | `app/ponto/views.py:1106-1113,1166-1182`, `app/templates/ponto/_fech_linha.html:49-51` |
+| Painel lateral do fechamento | `app/ponto/views.py:1016-1032`, `app/templates/ponto/partials/painel_fechamento.html:32-34` |
+| Relatório Horas do mês e CSV | `app/relatorios/views.py:76-120`, `app/templates/relatorios/horas_mes.html:33,67-69` |
+| Extrato parcial, individual e agregado | `app/relatorios/views.py:554-587`, `app/templates/relatorios/extrato_parcial.html:71-91` |
+| Gestão de HE, tela e PDF | `app/ponto/services/gestao_he.py:278,321`, `app/templates/ponto/gestao_he.html:223`, `app/ponto/views.py:860` |
+| Prévia de autorização de HE | `app/ponto/services/autorizacao_he_periodo.py:172-175` |
+| Ranking HE e consulta individual | `app/folha/services/ranking_he.py:111-157,209-235`, `app/api/views_mensageria.py:1637-1675` |
+| Ficha 360 | `app/colaboradores/services/detalhe.py:115`, `app/templates/colaboradores/detalhe.html:48-58` |
+| Ficha do copiloto | `app/colaboradores/services/ficha.py:200-211` |
+| Fio do colaborador, histórico mensal | `app/inteligencia/resumo.py:36-38`, `app/templates/chamados/fio_colaborador.html:42-52` |
+| Inteligência, agregado, lista de HE e PDF | `app/inteligencia/views.py:116-126,388-399,538` |
+| Rescisão, totais | `app/templates/folha/_rescisao_posicao.html:29-32` |
+| API do espelho, resumo mensal | `app/api/views.py:1640-1668` |
+
+Os totais hoje têm fontes diferentes conforme o recorte. `folha_manda` pode ler a lavratura diária ou o fechamento calculado em memória. Portanto, a presença de um pedido pendente precisa acompanhar os leitores antes de chegar ao desenho da marca. (`app/relatorios/cartao_pela_celula.py:54-65,330-381`, `app/ponto/services/fechamento.py:2277-2285`)
+
+A Folha nova também deverá herdar a marca quando incorporar as horas gravadas previstas na parte A2. (`app/docs/CORTES.md:2193`)
+
+### 6. App, PDF legal e documentos já emitidos
+
+- **Página do app servida pelo sistema:** o painel do app 35 abre Espelho em `/ponto/espelho/`. Essa página usa o mesmo template do sistema, inclusive a casca do app. (`app/api/painel_do_app.py:41-46`, `app/templates/ponto/espelho.html:1`, `app/core/context_processors.py:210`)
+- **API nativa:** o gravado prevalece inclusive quando vale zero. Sem lavratura, existe a leitura calculada e identificada como tal. (`app/ponto/services/espelho.py:122-138`, `app/api/views.py:1490-1507`)
+- **Batida recente:** o servidor devolve imediatamente os dados da batida registrada e dispõe da leitura da última marcação. (`app/api/views_core.py:800-810`, `app/api/painel_do_app.py:64-72`)
+- **Espelho legal:** não encontrei proibição escrita de acrescentar a marca de pendência ao PDF novo. Permanecem a exibição das marcações cruas, o limite até ontem, a recusa por disputa aberta e o procedimento de hash. (`app/docs/LEIS.md:76`, `app/relatorios/services.py:15-48`, `app/relatorios/pdf_espelho.py:812-851`)
+- **PDF já emitido:** a marca deve integrar uma nova geração, preservando a autenticidade e o artefato anterior. (`app/relatorios/pdf_base.py:149-180`, `app/relatorios/models.py:12-58`)
+- **TXT já gerado:** conteúdo e hash são imutáveis. (`.claude/skills/dinheiro-e-exportacao/SKILL.md:46-50`)
+- **Holerite publicado:** continua fora da mudança conforme o contrato. Seu universo e sua fonte são próprios. (`app/docs/LEIS.md:132`, `x_7_contrato_batida_depois.md:35`)
+
+### 7. A função da frase dos Supervisores
+
+O produtor do quadro já existe: `supervisores(linhas)` reúne donos dos postos, contas ligadas e respectivas cargas. (`app/core/views_supervisao_campo.py:38-53`)
+
+A autoridade para determinar se uma conta é de gestão também existe: `contas_de_gestao()`. (`app/colaboradores/services/estrutura.py:310-316`)
+
+A função compartilhada que explica **sem conta, conta desativada, sem perfil de gestão, conta presa ao login de colaborador ou pessoa inativa** ainda precisa nascer na obra de Gestão de campo. Hoje a linha dos Supervisores desenha diretamente a situação do colaborador. (`app/templates/core/partials/_supervisores_linha.html:2-10`)
+
+A frase atual da gaveta é decidida no JavaScript. Quando o dono atual fica fora da lista devolvida pelo servidor, acrescenta-se literalmente **«não está ativo»**. (`app/templates/colaboradores/partials/_gaveta_posto_script.html:195-203`)
+
+### 8. Afirmações sobre a Central
+
+| Afirmação | Veredito |
+|---|---|
+| Existe quadro Equipe | Confirma. `app/templates/chamados/painel_gestao.html:130` |
+| Hoje, 48h, 72h e 7 dias | Confirma, com último rótulo `7d`. `app/templates/chamados/painel_gestao.html:132-135` |
+| Contador do sistema sozinho | Confirma. Hoje conta encerramentos sem `respondido_por`. `app/chamados/services/painel.py:276`, `app/templates/chamados/painel_gestao.html:136` |
+| Raio-X da Folha usa `placar_aceite` | Confirma, quando o dono Colab está aceso. `app/folha/views_retrato.py:571-574` |
+| Raio-X leva o filtro aceso | Confirma para verbo e empresa. Praça, busca e urgência ficam fora desse transporte atual. `app/templates/chamados/painel_gestao.html:665-667`, `app/chamados/views.py:1620-1628` |
+| Raio-X está junto de Resumo e Colunas | Confirma. `app/templates/chamados/painel_gestao.html:218-254` |
+| Histórico usa `atos_de_gestao.py` | Confirma. `app/core/views_painel_campo.py:56-63` |
+| Histórico pede `gerir_usuarios` | Confirma na página, no dia a dia e no PDF. `app/core/views_painel_campo.py:84-86,142-152` |
+| Resolver pede `ver_saude_sistema` | Confirma, cumulativamente com a condição de gestor. `app/chamados/views_resolver.py:28-31` |
+
+A leitura do Histórico hoje é diária. Ela entrega instante, grupo, cor e frase, embora a trilha original carregue antes e depois. A etapa 3 terá de ampliar essa mesma leitura para cumprir integralmente o mapa. (`app/core/atos_de_gestao.py:519-535,599-644`)
+
+### 9. Fidelidade de x_7 aos itens (1) e (2)
+
+**Item (1):** foram preservados a igualdade linha a linha, os dois casos adicionais, o mesmo carimbo, a ausência de nova medida, a condição de parada e a prova própria da empresa sem mensal. (`x_1_aval.txt:4`, `x_7_contrato_batida_depois.md:59-66`)
+
+Há uma afirmação acrescentada:
+
+> A conta do mês não escreve os quatro primeiros.
+
+Precisa ser qualificada. A conta cria mensal quando ele falta, e o estado desse mensal é justamente um dos cinco insumos identificados. O objeto calculado em memória também nasce aberto nesse caso. (`app/ponto/services/fechamento.py:1198-1218`)
+
+**Item (2):** preservou gravado, marca diária, marca no total, PDF, cartão e limite das páginas servidas pelo sistema. (`x_7_contrato_batida_depois.md:30-35`)
+
+Dois ajustes de redação:
+
+- O dia sem gravado deve conservar a identificação **sem apuração ainda**, conforme a S3, no caminho autorizado. (`.claude/skills/dinheiro-e-exportacao/SKILL.md:11-13`)
+- A frase inicial «Nada no botão nem no app» precisa refletir a exceção expressa para a página servida pelo sistema. (`x_7_contrato_batida_depois.md:6,33`)
+
+A prova adicional de desaparecimento da marca quando a conta chega é consequência do item (2). (`x_1_aval.txt:5`, `x_7_contrato_batida_depois.md:76`)
+
+### 10. Fidelidade de x_8 ao item (4)
+
+A linha preserva a abertura da Resolver pela Central, os filtros, a volta, a condição do número, o acesso pela pessoa retida na Folha e a preservação do Raio-X da Folha. (`x_1_aval.txt:8-10`, `x_8_linha_do_backlog.md:1`)
+
+Faltaram estes trechos do quadro Equipe:
+
+| Trecho do aval | Situação em x_8 |
+|---|---|
+| «sem nascer um segundo Equipe em Atalhos» | Ausente. |
+| «os ultimos 7 dias ao lado do dia» | Os sete dias estão presentes. Falta manter expressamente o dia ao lado. |
+| «nas cores de hoje» | Ausente. |
+| «o placar do Raio-X morre com ele» | Implícito na substituição do placar. Convém registrar literalmente. |
+| «hoje o Historico pede gerir_usuarios e a Resolver pede ver_saude_sistema» | Ausente. Ficou somente a decisão futura das permissões. |
+
+Referência dos cinco trechos: `x_1_aval.txt:11` e `x_8_linha_do_backlog.md:1`.
+
+## NAO VERIFICADO
+
+- Pessoa por id, dia, competência e resultado concreto da rajada de origem das 07:00. [nao verificado]
+- Igualdade efetiva dos TXT, impacto financeiro após o dreno, tempos da sombra e atraso da fila. [nao verificado]
+- Comportamento visual do aplicativo instalado e disponibilidade efetiva da versão 35. [nao verificado]
+- Registro dos avais posteriores às 08:15 de 26/12, das duas paradas respondidas e da nova linha do BACKLOG na árvore viva. [nao verificado]
+- Entrega efetiva do TXT da competência 12 e estado operacional das obras precedentes. [nao verificado]
+- Exaustividade dos leitores fora dos caminhos de código identificados nesta conferência. [nao verificado]
+
+O aval pode seguir para registro. A abertura do construtor continua condicionada ao caso de origem completo, ao dossiê e à conferência das dependências. (`CLAUDE.md:46-49,273-283`, `.claude/skills/fila-e-dossie/SKILL.md:32-35`)
+
+## 26/12 14:11 · sessao 2fbe8239d5b4 · PILHA-DA-BATIDA-RECALCULO-INLINE · sonda · origem=Code
+
+RESUMO: verde | proximo: validar contrato da batida assincrona | onde: col707, 24/12 [nao verificado]
+
+**CASO-DE-ORIGEM: col707, 24/12/2026, 07:00:07, 01/2027 -> a tela responde sem esperar a conta do mes; a conta chega pela fila com o mesmo numero de hoje; o TXT gerado nesse meio tempo ja traz a pessoa com o numero certo.** [nao verificado]
+
+**Escolha:** col707 é a primeira entrada da rajada, com mensal aberto e somente o dia 24/12 lavrado pelo motor e pelo oráculo. A classificação como batida normal é [nao verificado]. (`sonda/anexos:8`)
+
+**Reservas:**
+
+- col953 — 24/12, 07:00:11, comp 01/2027. (`sonda/anexos:11`)
+- col974 — 24/12, 07:00:20, comp 01/2027. (`sonda/anexos:16`)
+
+Ambas atendem aos mesmos critérios observáveis.
+
+**Rajada:** 27 batidas, 27 pessoas distintas. Coincide com as 27 informadas na medida de 26/12. (`sonda/anexos:3`) A medida independente é [nao verificado].
+
+Referências numeradas a partir da linha `sonda_leitura` do dado raspado.
 
 ## 26/12 14:07 · sessao 139cf1d6e100 · TXT-RESCISAO-DOMINIO · sonda · origem=Code
 
@@ -2298,77 +2514,4 @@ As demais referências, campos seguros da sonda e condições de recorrência fo
 - D carrega a data da última lavratura, pois a operação exclui e recria suas linhas. G fornece `derivado_em`, `criado_em`, `atualizado_em`, `aprovado_em`. `derivado_em` é o carimbo específico do cálculo, podendo tornar-se nulo após invalidação. `app/ponto/services/dia_pago.py:379-381`; `app/ponto/models.py:385,459-484`.
 - O mesmo envelope de x_2 usa role `leitor`, tenant `juliani`, montagem somente leitura e configuração da sombra. As proteções incluem GRANT SELECT e `default_transaction_read_only`. `bin/sonda_leitura.sh:142-180,235-240`.
 
-## 26/12 13:02 · sessao e516b8f68a2c · - · - · origem=Ronald (tmux)
-
-- **Retenção individual precisa de emenda expressa.** POUSO-REGRAVA revogou o desenho C e a retenção por divergência real, deixando somente a proposta de contrato autorizada. A retenção por HE permanece vigente. `app/docs/CORTES.md:1344,1348,857`; `app/docs/LEIS.md:117`.
-- **Emendas necessárias:** POUSO-REGRAVA item 3, O1 COERENCIA-PORTAO e PORTA-MEDE-O-MES-QUE-FECHA, limitadas à pessoa com pedido financeiro durável pendente. A porta hoje deve recusar divergências de cartão/TXT e conservar seu veredito. `app/docs/BACKLOG.md:1448`; `app/docs/CORTES.md:1127-1130`.
-- **Reversão proposta:** chave operacional no `ParametroSistema` existente, desligada por padrão, consultada em runtime. Desligar retoma o cálculo inline e mantém o consumidor responsável pelo estoque pendente. Escrita por comando auditado. Sem migration para a chave. `app/core/models.py:187-234`; `app/chamados/services/solicitacoes_no_app.py:10-21`; `app/chamados/management/commands/marcar_corte_sla.py:14-34`.
-- **Teto proposto:** três fatias, duas voltas cada. Outbox e reversão; leitores financeiros e retenção; telas e ensaio integral. Abertura somente após aval. Prova por bateria, concorrência, falhas intermediárias, idempotência, igualdade dos leitores e DIFF de impacto. `CLAUDE.md:277-281`; `app/docs/LEIS.md:159`; `.claude/skills/fila-e-dossie/SKILL.md:34`.
-- **Medição:** x_1 afirma P95 de 11 s para 5 s, ganho de 6 s ou 54,5%. x_2 contém roteiro prospectivo sem resultados, portanto pior atraso da fila, decomposição e redução dos 77 s ficam [nao verificado]. O histórico confirma 234–258 consultas e 250–320 ms por batida em medida anterior, além de 99% sem foto quando a resposta passa de 30 s. `app/docs/BACKLOG.md:826`.
-
-A decisão exclusiva de Ronald é aprovar o alcance da emenda para conta pendente. Recomendo reter somente a pessoa identificada pelo pedido durável, com retorno automático ao conjunto elegível após lavra, mantendo as regras vigentes para divergência efetiva e os demais motivos de retenção. `app/docs/CORTES.md:857,1344-1348`; `app/docs/LEIS.md:140`.
-
-## 26/12 12:50 · sessao bc15105bfc1e · CENTRAL-DE-ACAO-GAVETA · construtor · origem=Code
-
-RESUMO: achado | proximo: devolver ao Ronald os saldos fora do lote e encaminhar os REDs ao Code | onde: app/core/tests/test_smoke_resolver.py:305
-
-## Decisões
-
-- **A-1 — B1:** predicado único exige módulo, ausência de GLPI, tipo e hora da tentativa. Oferta e POST compartilham o critério. `app/chamados/services/acoes_chamado.py:27`, `app/chamados/services/resolver_caso.py:247`, `app/chamados/views_resolver.py:272`. Testes em `app/chamados/tests/test_resolver_atos.py:39` e `:57`.
-- **A-2 — B5:** HE avulsa reconfere estado e minutos vistos dentro da transação, após a trava do colaborador. Preserva decisões concorrentes. Invertida a expectativa defeituosa nas últimas linhas do teste do lote antigo. `app/chamados/services/resolver_he.py:85`, `app/chamados/services/resolver_he.py:144`, `app/chamados/tests/test_resolver_atos.py:391`.
-- **A-3 — B13:** retirado `ausencia.dias`. O teste confere as datas abrangidas pelo documento. `app/chamados/services/resolver_caso.py:172`, `app/chamados/tests/test_resolver_decide.py:748`.
-- **A-4:** retirados o atomic redundante do fio e a conferência duplicada do período. Os testes existentes cobrem rollback, fio legado e período da gaveta. `app/chamados/services/fio.py:1137`, `app/chamados/views_resolver.py:217`, `app/chamados/tests/test_resolver_decide.py:141`, `:183` e `:693`.
-- **A-5:** primeiro callback da transação desarma a limpeza da foto após o commit. Acrescentado teste com `TransactionTestCase`. `app/chamados/views_resolver.py:295`, `app/chamados/tests/test_resolver_atos.py:132`.
-- **A-6:** acrescentada a conferência do conteúdo visto nas decisões de pergunta, GPS e exceção. Retirados também os minutos sem leitor do conjunto de dias oferecidos para ciência em lote. `app/chamados/services/fio.py:922`, `:1007` e `:1036`, `app/chamados/services/resolver_he.py:42`. Testes em `app/chamados/tests/test_resolver_atos.py:166`, `:179`, `:195` e `:212`.
-
-## Varredura dos atos
-
-| Ato | Conferência no POST |
-|---|---|
-| Responder e encerrar | Chamado vivo, área e transição. `app/chamados/services/fio.py:1138` |
-| Confirmar, corrigir e recusar pergunta | Alvo, resposta vigente e conteúdo visto. `app/chamados/services/fio.py:1007`, `:1036` |
-| Aceitar GPS, advertir e recusar | Módulo, contexto visto e vínculo da batida. `app/chamados/services/fio.py:919`, `app/chamados/services/acoes_chamado.py:321` |
-| Aprovar exceção | Predicado compartilhado e contexto visto. `app/chamados/views_resolver.py:272` |
-| HE avulsa | Estado e minutos reconferidos sob trava. `app/chamados/services/resolver_he.py:144` |
-| Ciência em lote | Período, universo e estado vigente, conforme o contrato existente. `app/chamados/services/resolver_he.py:106` |
-| Aplicar ou recusar proposta | Assinatura e vínculo recalculados. `app/chamados/services/proposta_no_fio.py:96` |
-| Troca de plantão | Conferência recalculada no POST. `app/ponto/views_troca_de_plantao.py:92` |
-| Aprovar ou rejeitar ausência | A porta reconfere status e permissão. Os dias abrangidos podem mudar desde a abertura da gaveta. Saldo fora do lote. `app/ponto/views.py:2777`, `:2885` |
-| Aceitar folga, corroborar e realocar | As portas antigas leem a sugestão ou o destino vigente. Falta vinculá-los ao que foi mostrado. Saldo fora do lote. `app/chamados/views.py:470`, `app/chamados/services/limbo_folgas.py:74` |
-| Cobrar | Área, competência e limite diário conferidos. Falta reconferir o lado e a vigência do chamado. Saldo fora do lote. `app/chamados/views_cobrar.py:24` |
-
-### Contexto e parâmetros
-
-Os novos campos vistos têm leitores nos POSTs. Os campos genéricos dos formulários são consumidos pelo template. `app/chamados/views_resolver.py:274`, `:325`, `app/chamados/services/fio.py:1007`, `app/templates/chamados/partials/_resolver_pessoa.html:128`.
-
-**Achado residual:** `diferenca` possui consumidores exclusivamente de teste. A produção consome `diferenca_json`. Sua retirada exige ajustar também um teste fora dos arquivos autorizados. `app/chamados/views_resolver.py:250`, `app/templates/chamados/partials/_resolver_pessoa.html:5`, `app/core/tests/test_smoke_resolver.py:379`.
-
-## REDs e mutantes
-
-Motivos previstos pela leitura da BASE. Execução dos REDs e mutantes **[nao verificado]**.
-
-| Teste | Por que falha na BASE | Mutante a eliminar | [nao verificado]
-|---|---|---|
-| `app/chamados/tests/test_resolver_atos.py:39` | A oferta aceita o módulo com GLPI. | Retirar GLPI do predicado. |
-| `app/chamados/tests/test_resolver_atos.py:57` | A abertura normal sem GLPI pode entrar na aprovação de batida. | Retirar a exigência de tipo ou hora. |
-| `app/chamados/tests/test_resolver_atos.py:391` | Ciência avulsa substitui a autorização de outro admin. | Retirar a comparação do estado vigente. |
-| `app/chamados/tests/test_resolver_atos.py:418` | Autorização avulsa substitui ciência ainda não vista. | Retirar a comparação do estado vigente. |
-| `app/chamados/tests/test_resolver_atos.py:431` | A decisão grava os novos minutos sem que o admin os tenha visto. | Retirar a comparação dos minutos. |
-| `app/chamados/tests/test_resolver_atos.py:444` | O formulário sem os campos vistos é aceito. | Retirar a guarda de página desatualizada. |
-| `app/chamados/tests/test_resolver_atos.py:456` | O último dia decidido pode desaparecer do universo antes do clique repetido. | Retirar o retorno idempotente anterior à leitura dos minutos. |
-| `app/chamados/tests/test_resolver_atos.py:475` | A autorização legítima funciona, mas o formulário não transporta o estado e os minutos vistos. | Retirar os campos ou impedir a autorização sobre ciência vista. |
-| `app/chamados/tests/test_resolver_atos.py:132` | A exceção posterior ao commit executa a limpeza da foto gravada. | Retirar o primeiro callback de commit. |
-| `app/chamados/tests/test_resolver_atos.py:166` | A aprovação utiliza a tentativa alterada após a leitura. | Retirar a comparação do contexto da exceção. |
-| `app/chamados/tests/test_resolver_atos.py:179` | O GPS pode ser decidido sobre contexto alterado. | Retirar a comparação do contexto de GPS. |
-| `app/chamados/tests/test_resolver_atos.py:195` | O despachante admite decisão de GPS em módulo incompatível. | Retirar a guarda de módulo. |
-| `app/chamados/tests/test_resolver_atos.py:212` | O administrador decide sobre a nova resposta do colaborador usando o formulário anterior. | Retirar as comparações da resposta vista. |
-
-## Bloqueio de integração
-
-O smoke legado envia POSTs montados manualmente, sem copiar os campos ocultos da gaveta. A autorização de HE passará a ser recusada nessa condição, assim como as decisões de pergunta sem o conteúdo visto. Esse arquivo está fora da lista autorizada. `app/core/tests/test_smoke_resolver.py:305`, `:339`, `:373`, `:427`.
-
-O percurso HE do smoke autorizado já exige os campos efetivamente enviados pelo navegador. `app/core/tests/test_smoke_resolver_portas.py:161`.
-
-**Verificação local:** análise sintática dos nove arquivos modificados e `git diff --check` concluídos. Suíte, execução dos REDs, mutantes e certificação pelo opus **[nao verificado]**. [nao verificado]
-
-_7131 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7133 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
