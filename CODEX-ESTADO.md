@@ -1,7 +1,168 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 17:05** · publicado em **26/12/2026 17:08** (UTC-3)
+> Ultima resposta processada: **26/12/2026 17:13** · publicado em **26/12/2026 17:13** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 17:13 · sessao 37b7ec12a81f · CHAMADO-INTERNO-NA-GAVETA-DO-COLAB · construtor · origem=Code
+
+RESUMO: verde | proximo: Code certificar RED, mutantes e suite inteira; verificador e opus final | onde: app/chamados/views.py:301
+
+- GET redireciona imediatamente ao detalhe. A guarda do POST permanece intacta. `app/chamados/views.py:302-313`
+- Internos com ticket, sem ticket e número inexistente têm o mesmo percurso 302 → 404, com POST 404 e sem chamada ao GLPI. `app/chamados/tests/test_chamado_interno_colab.py:229-243`
+- Controles positivos existentes preservados. `app/chamados/tests/test_chamado_interno_colab.py:244-252`
+- Novo RED cobre os chamados comuns antigo e arquivado sem ticket, seguindo até o detalhe local e conferindo o título. `app/chamados/tests/test_chamado_interno_colab.py:255-265`
+- **Mutante:** recolocar o redirecionamento depois da guarda do POST. O novo teste deve falhar na asserção de conteúdo, recebendo 404 em vez de 200. Execução [nao verificado]. [nao verificado]
+- Sintaxe dos dois arquivos conferida por AST. RED, mutantes e suite pendentes de certificação [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=app/chamados/views.py:301, testemunha=app/chamados/services/janela_colab.py:49, RED=app/chamados/tests/test_chamado_interno_colab.py:255, quem-mais-le=detalhe app/chamados/views.py:248, juizes novos=0, padrao=juiz unico.
+
+## 26/12 17:13 · sessao 0812b5d19b7e · EC141-JORNADA-42H-1012-1110 · verificador · origem=Code
+
+RESUMO: vermelho | divergencias 1 | observacoes 16 | proximo: corrigir o criterio do item 5(a); demais itens seguem | onde: app/docs/CORTES.md:1032
+ITENS: 1 verde | 2 verde | 3 verde | 4 verde | 5 vermelho | 6 verde | 7 verde | ORDEM verde [nao verificado]
+
+**DIVERGENCIA**
+
+- **D1 — Item (5a).** O aval manda "repetir a sonda lista_dp" para determinar minutos a pagar. Essa sonda usou 42 h (`app/docs/RELATO.md:3814`). O EC141-SOLTA-E-MEDE determina expressamente o teto de **42h34 na semana mista de 14 a 20/12** (`app/docs/CORTES.md:1032`). A regra anterior permanece vigente. Repetir pelo teto de 2554 minutos. O item (5b) pode seguir.
+
+**OBSERVACAO**
+
+1. **Item (1).** O cadastro de 17/12 cabe na estrutura atual. A última migration de core continua sendo `app/core/migrations/0017_aplicacaoconvencao.py:10`; a 0018 está disponível. Colaboradores avançou até 0059 (`app/colaboradores/migrations/0059_ligacao_conta.py:8`). A dependência 0057 continua existente.
+
+2. O campo `repousos_semana` já existe no patch, mas ainda precisa entrar na main. As três vigências e seus valores estão corretos. A migration nova semeia dados, conforme a exigência de vigência do `app/docs/BACKLOG.md:2044`. Fonte: x_5, migration proposta `0018_carga_semanal.py:14`.
+
+3. Uma adaptação necessária no patch é impedir que a exceção de carga por posto reduza os repousos gerais. O formulário antigo permite informar ambos livremente, enquanto o novo aval determina os repousos para todos os postos (`x_1_aval.txt:5`; x_5, `app/core/views_config.py:438`).
+
+4. Reancorar as URLs e telas sobre as configurações atuais, que ganharam supervisão de campo. Regenerar o MAPA, cujo censo passou de 199/174 para 206/181 portas/trilhas. `app/core/urls.py:48`, `app/templates/core/config/hub.html:45`, `app/docs/MAPA.md:240`.
+
+5. **Item (2).** Criação e edição pelo wizard convergem em `salvar_tipo`. A origem pode ser passada explicitamente em `wizard_salvar`, preservando os demais chamadores. `app/escala/urls.py:26`, `app/escala/views_wizard.py:98`, `app/escala/services/cadastro_tipo.py:143`.
+
+6. O ciclo atualmente é imutável na edição. A tela declara isso e o payload só recebe ciclo na criação. Considerar a mudança de ciclo na trava sem abrir uma capacidade nova de edição. `app/templates/escala/wizard_tipo_escala.html:62`, `app/escala/views_wizard.py:49`.
+
+7. A soma nominal do cadastro pode morar em TipoEscala, reutilizando `eh_dia_trabalho`, `marcos_do_dia`, `pausas_do_dia`, a geometria da jornada e `intervalo_cadastrado`. Evitar duplicação da autoridade do previsto efetivo por pessoa e dia. `app/escala/models.py:290,335,713,952`, `app/ponto/juiz_batida.py:136`, `app/core/juizes.py:194`, `CLAUDE.md:14`.
+
+8. `evento(estrito=True)` comporta ator, tipo, identificador, motivo, números e instante. Gravar também antes/depois, exigidos pela LEI-AKITA 7, e incluir a gravação do tipo e da trilha na mesma transação. `app/core/observ.py:94-153`, `app/core/models.py:285-305`, `CLAUDE.md:24`.
+
+9. **Item (3).** Aceitar folga pelo chamado utiliza o próprio `salvar_tipo`, portanto seria atingido por uma trava indiscriminada. Copiar, admin e derivar possuem portas distintas. `app/chamados/services/limbo_folgas.py:84`, `app/escala/services/cadastro_tipo.py:376,391,425`.
+
+10. O 6x1 sem dia marcado exige atualmente calendário na criação. Contar uma folga nominal para a validação não deve alterar o julgamento efetivo, que mantém o dia ligado quando falta cadastro. `app/escala/services/cadastro_tipo.py:154`, `app/escala/models.py:971-987`.
+
+11. A conta mensal do 12x36 confere pela proporcionalidade dias × teto semanal ÷ 7. Em 31 dias, 16 × 11h = 176h, abaixo de 186h (42h) e 177h08min34s (40h). Com 12h, são 192h, excedendo **6h** na fase de 42h e **14h51min26s** na de 40h. A fase de 11h cabe também nos meses de 28, 29 e 30 dias. `x_1_aval.txt:7`.
+
+12. **Item (4).** Reutilizar o catálogo e a resolução dos vínculos do dia, explicitando o universo de pessoas ativas, o posto da eventual exceção e os tipos indeterminados. O vínculo já tem porta própria onde cabe o aviso. `app/escala/views.py:126,166,269`, `app/colaboradores/views.py:485`.
+
+13. **Item (5a).** Funções reais: `autoridade_do_periodo` (`app/ponto/services/espelho.py:1031`), `apurar_por_fatia` (`app/ponto/services/fechamento.py:167`) e, para os valores lavrados, `linhas_do_periodo`, `folga_paga_do_dia` e `rubricas_do_dia` (`app/ponto/services/dia_pago.py:917,951,994`). Evitar descontar duas vezes HE de feriado ou subconjuntos noturnos.
+
+14. **Item (5b).** A afirmação confere no ramo citado: MotorComercial desconta do limite somente a pausa com marcos, embora retire a pausa batida do trabalhado. O turno partido noturno herda a apuração diária que consulta `_jornada_do_dia`; o juiz do previsto ignora `intervalo_duracao_min`. A fábrica decide pela geometria. `app/ponto/motor_calculo_v2.py:3674-3678,3817-3856,3551,4009,4112`, `app/escala/utils.py:2427`.
+
+15. A sonda (b) deve partir de `autoridade_do_periodo`, ler os períodos e `dia_da_jornada` reais, a marca `intra_descontada` e a duração por `intervalo_cadastrado`. A cura anterior fornece o predicado de elegibilidade da pausa batida, restrito à pontualidade. `app/ponto/services/espelho.py:1031`, `app/ponto/motor_calculo_v2.py:1155-1204,3743`, `app/ponto/juiz_batida.py:136`, `app/docs/CORTES.md:1072-1077`.
+
+16. **Item (7).** O portão de zero mudança é coerente com o patch. `get_motor_cct` injeta parâmetros convencionais específicos; os três campos novos não entram nessa injeção. O banco de horas permanece com 2640 minutos. As datas são consultadas no início da fatia, sem necessidade de mudar essa fronteira nesta obra. `app/core/regua_cct.py:458-490`, `app/ponto/motor_calculo_v2.py:3631,3895`, `app/ponto/services/fechamento.py:977-1007`.
+
+**DEMAIS CONFERENCIAS**
+
+- Item (6) preserva a medida de 05/01 e o retorno dos resíduos ao Ronald. `app/docs/CORTES.md:1034`.
+- ORDEM: compatível com a precedência expressa, a preservação do voo e o estacionamento só da obra bloqueada. `app/docs/CORTES.md:2167,2192`, `CLAUDE.md:191-202`.
+- Proibido e Pronto: compatíveis com MENOS-E-MAIS, zonas invioláveis e escopo literal. Continuam exigidos dossiê atualizado, volta intermediária, censo de leitores/escritores e recibo APROVA-DIFF. `CLAUDE.md:124-136,150-183`, `.claude/skills/fila-e-dossie/SKILL.md:32`, `.claude/skills/codex-e-agentes/SKILL.md:27`.
+- IMPACTO: 14 completos/3434 min e 15 parciais/1193 min conferem. Também conferem 186 ativos/111 tipos semanais, 346 ativos de outros ciclos e 91 acima da referência. `x_6_numeros_das_sondas.txt:1,8,9`.
+- CASO-DE-ORIGEM: 6 × 440 = 2640 min; 5 × 504 = 2520 min; 5 × 528 = 2640 min. Corretos para jornadas líquidas, com os demais requisitos válidos. `x_1_aval.txt:4`, `app/escala/models.py:356`.
+
+**NAO VERIFICADO**
+
+- DOSSIE_v2/v3 integrais, PA2 literal, existência atual do commit e migrations efetivamente aplicadas em produção. A cópia é um arquivo de leitura sem histórico Git. [nao verificado] [nao verificado]
+- O número de 102 sem medida consta no registro `app/docs/RELATO.md:3814`, mas o contador correspondente ficou truncado em x_6. Confirmação na fonte [nao verificado].
+- A alegação de que a maior parte do excedente nasce da escala irregular exige cruzamento por pessoa, semana e causa. Os agregados fornecidos não demonstram essa proporção. [nao verificado]
+- Posição atual da CHAMADO-INTERNO-NA-GAVETA-DO-COLAB na fila, minutos perdidos por HE no item (5b) e DIFF zero nas comps 12 e 01. [nao verificado]
+
+## 26/12 17:10 · sessao d3b1e8f89988 · CHAMADO-INTERNO-NA-GAVETA-DO-COLAB · construtor · origem=Code
+
+RESUMO: verde | bloqueia 0 | proximo: Code conferir RED-CERTO, mutantes e suite | onde: app/chamados/tests/test_chamado_interno_fatia2.py:122
+
+**Fatia 2, passo 1 construído** na cópia da base `ba7660249f984636b0d3ab027fe473203022d156`.
+
+### Decisões
+
+- Resposta pela tela e pelo app exige acesso ao chamado pelo universo do titular. `app/chamados/views.py:1151`, `app/api/views.py:981`.
+- Leitura unitária, lote misto e GET do app respeitam esse universo. `app/chamados/views.py:1238,1255`, `app/api/views.py:1032`.
+- A conta única alimenta `chamados_nao_lidos` e `chamados_badge`, preservando a precedência de Responder DP. `app/chamados/services/pergunta_no_app.py:146-156`.
+- A seleção dos cartões corrigíveis consulta a autoridade existente. `app/chamados/models.py:2728`.
+- A mensagem do DP grava e ambos os canais de aviso consultam a visibilidade do chamado. `app/chamados/services/acoes_chamado.py:351-369`.
+- `_badge_colab` preservado. Seus únicos consumidores em templates estão na navbar de staff e no painel protegido de gestão. `app/core/context_processors.py:185`, `app/templates/base.html:126,173`, `app/templates/chamados/painel_gestao.html:207`, `app/chamados/views.py:814`.
+- Avisos, cobrança e gestor titular têm controles de preservação nos testes novos. `app/chamados/tests/test_chamado_interno_fatia2.py:197,287`.
+- Passo 2 permanece pendente, em `app/chamados/services/fio.py:1129`.
+
+### RED e mutantes propostos
+
+Todos os testes usam os módulos de `MODULOS_INTERNOS` e controles comuns antigo e arquivado. `app/chamados/tests/test_chamado_interno_fatia2.py:38-44`.
+
+| Mutante a plantar | Teste que deve acusar o RED | [nao verificado]
+|---|---|
+| Restaurar busca crua na resposta web | `test_chamado_interno_fatia2.py:122` — aceita interno |
+| Restaurar busca crua no POST do app | `test_chamado_interno_fatia2.py:126` — aceita interno |
+| Restaurar busca crua no lido unitário | `test_chamado_interno_fatia2.py:149` — carimba interno |
+| Restaurar filtro de titularidade no lote | `test_chamado_interno_fatia2.py:157` — `n` inclui internos |
+| Restaurar carimbo global no GET | `test_chamado_interno_fatia2.py:169` — carimba interno |
+| Restaurar queryset cru no contador | `test_chamado_interno_fatia2.py:197` — conta e bolinha indevidas |
+| Restaurar seleção crua dos cartões | `test_chamado_interno_fatia2.py:250` — permite correção interna |
+| Retirar a guarda de visibilidade no push do detalhe | `test_chamado_interno_fatia2.py:287` — envia Web Push ou FCM interno | [nao verificado]
+
+**Conferência estática:** `git diff --check` e análise sintática dos seis arquivos concluídos. RED, mutantes, suíte e produção [nao verificado], conforme atribuição ao Code. [nao verificado]
+
+LEI-AKITA: origem=app/chamados/services/janela_colab.py:49, testemunha=chamados_do_colab, RED=app/chamados/tests/test_chamado_interno_fatia2.py:122, quem-mais-le=app/api/views_core.py:309 e app/colaboradores/views.py:1170, juizes novos=0, padrao=juiz unico.
+
+## 26/12 17:10 · sessao 455acf77f87c · CHAMADO-INTERNO-NA-GAVETA-DO-COLAB · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 4 | commit a9925a53a2f607c82091c1cb1d001f64232d9e7d | proximo: volta 1, corrigir GET da mensagem por ticket e certificar a inteira | onde: app/chamados/views.py:308
+
+## Bloqueio
+
+**1. A porta de mensagem fechou demais para chamados comuns sem ticket.**
+
+- Antes, `GET /chamados/<pk>/followup/` redirecionava ao detalhe por ticket, que redirecionava ao detalhe local e abria o chamado comum do titular. (`x_4_diff.patch` fornecido, `app/chamados/views.py:252`)
+- Agora, a guarda exige `ticket_id_glpi=<pk>` antes de permitir o redirecionamento. Um chamado comum sem ticket recebe 404. (`app/chamados/views.py:308-313`)
+- O controle positivo dessa porta usa exclusivamente chamados com ticket. Os comuns sem ticket são abertos pela outra porta, deixando essa regressão escapar. (`app/chamados/tests/test_chamado_interno_colab.py:229-245`)
+
+## Conferência das sete perguntas
+
+**1. Caso 4389.** A exclusão precede a contagem e o limite de 50. O detalhe local usa a mesma consulta para interno e inexistente. O endereço por ticket recusa ambos antes de chamar o GLPI. (`app/chamados/views_arquivar.py:208-218`, `app/chamados/views.py:251-262,389-391`)
+
+A sombra fornecida registra ausência na gaveta e 404 nos dois endereços, com zero colaboradores alcançando internos. Comparação integral dos cabeçalhos, corpo e tempos [nao verificado].
+
+**2. Portas de leitura.**
+
+| Porta | Resultado |
+|---|---|
+| Gaveta | Filtrada antes do total. `app/chamados/views_arquivar.py:208-218` |
+| Detalhe local GET e POST | Guarda antes das mensagens e ações. `app/chamados/views.py:389-395` |
+| Detalhe por ticket | Guarda antes do redirecionamento e do GLPI, inclusive na recuperação local. `app/chamados/views.py:251-285` |
+| Mensagem por ticket | Internos recusados. Regressão descrita no bloqueio. `app/chamados/views.py:308-313` |
+| Lista parcial | Consulta ao GLPI limitada aos tickets permitidos. `app/chamados/views.py:344-357` |
+| Anexo | 403 antes da leitura do PDF. `app/relatorios/views.py:1093-1102` |
+
+O acesso direto ao arquivo também está protegido para o colaborador comum. (`app/core/media_protegida.py:33-42`)
+
+Outra porta de tela que exponha a conversa interna ao titular comum [nao verificado].
+
+**3. Gestores.** Detalhe e mensagem preservam `is_staff` ou os grupos `dp_rh`, `gestor` e `admin_ti`. O anexo preserva `ver_relatorios` e o acesso do titular gestor. A gaveta pessoal exclui internos de todos. (`app/chamados/views.py:31-45,251,305-310,389-391`, `app/relatorios/views.py:21-24,1093-1102`, `app/chamados/views_arquivar.py:207-218`)
+
+**4. Preservação.** A lista de trabalho conserva janela, silêncio, critérios de exceção e ordenação. Avisos mantém sua consulta independente e o teste responde à pergunta vinculada a cada interno. O fio administrativo conserva seu universo. (`app/chamados/services/janela_colab.py:73-134`, `app/chamados/views.py:624-658`, `app/chamados/tests/test_chamado_interno_colab.py:335-357`, `app/chamados/services/fio.py:574-598`)
+
+**5. Regra única.** Os seis módulos estão na lista original, consumida por um único `exclude`. O campo admite vazio, tem valor padrão vazio e é não anulável. O vazio permanece acessível. (`app/chamados/services/janela_colab.py:30-53`, `app/chamados/models.py:60`)
+
+**6. Testes.** Exercitam as rotas reais, os seis módulos da lista, controles comuns, gestores, usuário sem vínculo e duas consultas na lista de trabalho. A lacuna concreta é o GET descrito no bloqueio. (`app/chamados/tests/test_chamado_interno_colab.py:89-106,185-295,300-371`)
+
+O anexo x_6 informa 623 testes verdes, RED na base e sete mutantes rejeitados. Execução independente [nao verificado]. [nao verificado]
+
+**7. Escopo.** O diff fornecido contém os cinco arquivos autorizados. Alterações em ponto, folha, motor ou nas portas reservadas à fatia 2 não constam dele. Conferência independente do diff integral [nao verificado], pois a cópia não contém `.git`.
+
+## Fila
+
+1. **CHAMADO-INTERNO-NA-GAVETA-DO-COLAB, fatia 1.** Comparar a resposta completa de interno e inexistente. O teste atual verifica status e, no alias, ausência de `Location`. (`app/chamados/tests/test_chamado_interno_colab.py:139-167`)
+2. **CHAMADO-INTERNO-NA-GAVETA-DO-COLAB, fatia 2.** Resolver a divergência de `chamados_badge` apontada em x_3. (`app/chamados/services/pergunta_no_app.py:145-161`)
+3. **CHAMADOS-NAO-LIDO-FORA-DA-TELA.** A gaveta ainda encaminha chamados com ticket ao detalhe exclusivo de chamados sem ticket. É condição anterior à cura. (`app/templates/chamados/partials/_meus_arquivados.html:29`, `app/chamados/views.py:389-391`)
+4. **CHAMADO-INTERNO-NA-GAVETA-DO-COLAB.** Investigar eventual compartilhamento de `ticket_id_glpi` entre comum e interno. O campo admite duplicidade e a autorização por ticket é existencial. Ocorrência efetiva [nao verificado]. (`app/chamados/models.py:53`, `app/chamados/views.py:260-272`)
+
+**Inteira:** resultado pendente de confirmação [nao verificado]. Após a volta 1, cabe certificar a árvore corrigida e encaminhar à leitura final do opus conforme o aval fornecido.
 
 ## 26/12 17:05 · sessao 36f23baff581 · ESMERIL-DA-FABRICA · verificador · origem=Code
 
@@ -1204,244 +1365,4 @@ A correção é restringir a exceção aos erros gerais do chat e às interrupç
 
 Implementação futura do x_5, novos REDs e recibo da reconferência pelo wrapper. [nao verificado]
 
-## 26/12 16:17 · sessao 0cacf0524e3e · - · - · origem=Ronald (tmux)
-
-A porta do Codex pode preservar o Stop e o disjuntor mediante supervisão externa e manutenção das provas atuais.
-
-- **Espera e censo:** o Stop reconhece o wrapper vivo pela raiz, UID, obra, papel `leitura|censo` e identidade do processo. A unidade transitória deve preservar essas condições. Depois do término, o juiz da espera precisa reconhecer o consumo registrado. `bin/hook_stop_fila1.py:863-922,965-1020`.
-- **Sinal de conclusão:** sem publicação de `*.rc`, o fechamento no JSONL não desperta imediatamente a espera atual. Ela consulta o juiz inicialmente, após alterações de `*.rc` ou retorna à sessão pelo teto de 300 segundos. `bin/disjuntor.py:4025-4038`.
-- **Anexo enxuto:** a ACORDA pode reutilizar `codex_decide(cmd, agora, transcript_path=None)` antes do lançamento. A função verifica a invocação textual sem estado próprio. É necessário comprovar que reconheceu efetivamente a chamada, pois nenhuma invocação reconhecida também resulta em `None`. A identidade e o consumo único ficam na ACORDA. `bin/disjuntor.py:2978-2986,3066-3105`.
-- **Construtor:** o juiz de censo permanece `disjuntor.py --censo`, executado pelo wrapper antes da vaga. Aprovação do brief e lançamento efetivo são fatos distintos. `bin/disjuntor.py:4850-4894,4631-4644`.
-- **Verificador:** a sessão confirma achados e registra triagem pelo escritor existente. `--grava-confere` julga a primeira linha e verifica autoria, identidade, hash e chamada quando se trata de conferência de aval. `bin/disjuntor.py:1678-1729,3595-3683,3686-3741`; `.claude/skills/cura-e-selos/SKILL.md:38-57`.
-- **Veredito:** verde permite o passo mecânico previamente autorizado, satisfeitos seus aceites. Achado, bloqueia, vermelho e decisões de lei, `!` ou pouso exigem a sessão. Portão pendente não equivale a vermelho. `.claude/skills/codex-e-agentes/SKILL.md:61-71`.
-- **Cota:** não existe freio geral automático por percentual. As condutas de limite e troca de conta têm cortes temporários, portanto devem permanecer sob decisão da sessão. `bin/disjuntor.py:160-162,2815-2834,2925-2932`; `app/docs/CORTES.md:1661-1668,1710-1718,2061-2064`.
-
-Nenhum teste, selo ou sonda executado. Efetividade do desenho em produção [nao verificado]. [nao verificado]
-
-## 26/12 16:17 · sessao ae4f1ccae7b2 · - · - · origem=Ronald (tmux)
-
-**A fatia 2 precisa separar admissão, resultado da execução e aceite do próximo passo.** Hoje a ACORDA reserva vaga para todo lançador e descarta o RC recebido do titular. Para Codex, a proposta é o registro supervisionar diretamente o wrapper, cuja admissão permanece própria. (`bin/acorda.py:147-212,215-245`; `x_3_registro_em_prova.py:153-162`)
-
-### Pontos de construção
-
-- Aproveitar trava, pausa e geração da ACORDA. Identificar cada tentativa antes do lançamento, eliminando a possibilidade de repetir apenas pelo vencimento dos 180 segundos. (`bin/acorda.py:215-245`; `bin/rc_sem_colher.py:351-410`)
-- Separar SHA de entrada e SHA de saída. O plano atual tem um SHA único. A troca automática após o commit existe na porta `--encadeia`, vedada pelo aval. O construtor precisa de aceite do SHA produzido antes que um dependente seja autorizado. (`bin/acorda.py:44-78,233-245`; `bin/codex_pergunta.sh:677-697,1260-1265`; `x_1_aval.txt`)
-- Estender o juiz da espera para consumir resultados associados à identidade da tentativa e ao veredito autorizado. Hoje o consumo aceita exclusivamente RC zero, inclusive por promessa de lançamento. (`bin/rc_sem_colher.py:386-410`)
-- Preservar publicação atômica, recusa de substituir plano utilizável e idempotência da colheita. (`bin/colher_rc.py:66-84,104-168`)
-- Proposta de aviso de tentativa encerrada sem `r.rc` em `logs/acorda/aviso.rc`. O arquivo sinalizaria mudança ao laço existente, e o juiz consultaria a pendência durável. Essa pasta fica fora do universo de obras. (`bin/disjuntor.py:4035-4037`; `bin/rc_sem_colher.py:159,242,345`). A solução depende de prova [nao verificado].
-
-### Provas reaproveitáveis
-
-- Queda durante GO e concorrência. `bin/tests/test_acorda.sh:123-270`.
-- Pausa e transporte do SHA. `bin/tests/test_acorda.sh:417-519`.
-- Cadeias, verificador e recibo alheio. `bin/tests/test_acorda.sh:723-811`.
-- Reserva antiga, recibo tardio e colheita interrompida. `bin/tests/test_colher_rc.sh:315-454,501-522`.
-- Espera com consumo, falha e pendência vencida. `bin/tests/test_rc_sem_colher.sh:951-961,1060-1118`.
-
-Estimativa após a fatia 1, com identidade e ponte de espera generalizadas desde o início, de 250–400 linhas de código e 300–500 de testes [nao verificado]. [nao verificado]
-
-Nenhum arquivo alterado e nenhuma prova executada.
-
-## 26/12 16:16 · sessao 4b03c3cdd1ad · - · - · origem=Ronald (tmux)
-
-**Supervisão externa viável**, com chamada ao wrapper da árvore viva. Para distinguir uniformemente todos os motivos de saída, será necessária alteração do wrapper caso não se aceite devolver os casos ambíguos à sessão. (`bin/codex_pergunta.sh:111-148,522-535,873-889,1218-1242`)
-
-- Os quatro papéis leitores usam a cópia por hash, criada com `git archive`, protegida contra escrita e executada em sandbox `read-only`. O construtor usa worktree autenticada, inventariada e revalidada, com sandbox `workspace-write`. (`bin/codex_pergunta.sh:703-722,794-799,914-939,1097-1160`)
-- O construtor conserva a lease da vaga e da worktree por descritores herdados pelo executor. Todos os papéis usam os slots do Codex. A parada da unidade deve alcançar todos os descendentes e a vaga somente fica livre quando fechar a última descrição. Prova na VM dessa composição [nao verificado]. (`bin/codex_admissao.py:224-271,295-306`; `bin/codex_pergunta.sh:1000-1060`; `x_3_registro_em_prova.py:155-162`)
-- Os tetos do CLI são 1.929 s para construtor, 657 s para verificador e 1.179 s para leitura, censo e sonda. Esperas anteriores têm orçamento separado. O teto total da unidade requer definição própria. (`bin/codex_pergunta.sh:151-165,1002-1060,1140-1158`)
-- A invocação usa `codex` no PATH, sem selecionar explicitamente conta ou credencial. A identidade efetiva da conta no systemd [nao verificado]. (`bin/codex_pergunta.sh:1145-1159`)
-- O registro deve vincular sua identidade à resposta, ao hash, ao papel e à identidade da chamada do wrapper. A resposta promovida possui `.id` com obra, papel, hash, PID, fim e SHA do conteúdo. Apenas o construtor publica `.rc`. (`bin/codex_pergunta.sh:865-880,1163-1177,1246-1259`)
-- `75 SEM_VAGA`, `META_OCUPADA`, `PAUSADO` e `ESPERA_SLOT` preservam a vez do construtor. `75 LIMITE` encaminha ao caminho anterior, sem repetição. Todos os papéis detectam limite, mas somente o construtor emite o motivo estruturado e normaliza o 75 bruto sem evidência para 1. Os leitores podem retornar 75 sem motivo comprovado. (`bin/codex_pergunta.sh:522-535,873-889,1218-1242`)
-- Recusas iniciais precedem o trap que emite `CODEX_RESULTADO`. O fechamento do supervisor precisa prevalecer sobre a trilha anterior, pois a escrita do `.rc` pode alterar o retorno após a publicação da linha `fim` no log. (`bin/codex_pergunta.sh:118-191,606-607,871-884`)
-- O wrapper garante a proveniência da resposta, mas não interpreta `RESUMO`. O `--encadeia` pode armar o passo com RC zero independentemente do veredito textual e deve ficar fora desta construção. (`bin/codex_pergunta.sh:1246-1269`)
-
-Nenhuma prova foi executada e nenhum arquivo foi alterado.
-
-## 26/12 16:15 · sessao 3b946eeb1fac · HAIKU-OPERADOR-PERGUNTA · leitura · origem=Code
-
-RESUMO: bloqueia 6 | proximo: despachar o construtor app/ e a lista da sessao | onde: app/core/views_ia.py:950
-
-# A. PEDIDO DO CONSTRUTOR
-
-PAPEL: construir  
-OBRA: HAIKU-OPERADOR-PERGUNTA, etapa 1, fatia 1 de 2, volta 3 de 3, a ULTIMA.  
-APETITE: 1 passada, curta.  
-BASE: @H@. COPIA: @W@ (HEAD = BASE, limpa).  
-LEIA: x_1_aval.txt, x_4_intake_da_base.py e x_5_tela_e_intake_desde_a_base.patch.
-
-ARQUIVOS: app/core/views_ia.py, app/core/ia_catalogo.py, app/core/intake.py, app/templates/core/_copiloto.html, app/core/tests/test_ia_catalogo_chat.py, app/core/tests/test_ia_catalogo_arquivo.py, app/core/tests/test_smoke_clique_ia_perguntar.py
-
-CASO-DE-ORIGEM: o admin recebe dois candidatos, um deles sai do universo que pode ver, e ele responde com o nome completo dessa pessoa. O catálogo recusa a escolha e encerra o turno sem chamar o serviço geral. Hoje esse percurso pode chegar à chamada de `/api/perguntar/`. `app/core/views_ia.py:928-979,1019-1054`.
-
-decisoes:
-
-- **X-1. (1) B01 — Limite do desempate.** A sessão `pendencia_ia_catalogo_v2` guarda `pedido`, `escolhas`, `indice`, `refs` e, quando necessário, `refs_pessoas`. Faltam os nomes dos candidatos efetivamente oferecidos. Guarde, na mesma pendência do servidor, o nome cadastral associado a cada referência oferecida, na ordem em que apareceu. A sessão é mantida no banco. Não acrescente esses nomes ao histórico persistente do navegador, ao pedido do modelo ou à auditoria. `app/core/views_ia.py:905,928-935`; `app/core/ia_catalogo.py:1100-1115`; `app/config/settings/base.py:143`.
-
-  A classificação da resposta à escolha deve acontecer antes da busca. Use estas regras:
-
-  | Resposta com escolha aberta | Comportamento exigido |
-  |---|---|
-  | Número correspondente a candidato ainda visível | Resolve o candidato oferecido naquela posição. |
-  | Número fora da lista, inclusive zero | Recusa no catálogo. |
-  | CPF cru ou formatado | Busca exclusivamente entre as referências oferecidas ainda visíveis. Se não encontrar, recusa. |
-  | Nome de candidato oferecido, completo ou parcial, sem outro assunto | Resolve exclusivamente entre os candidatos oferecidos, revalidando a visibilidade. |
-  | Nome oferecido acompanhado de expressão de escolha, como «É a Maria Souza, por favor» | Mesmo comportamento da escolha nominal. |
-  | Nome oferecido acompanhado de assunto novo, como «Como está a fila da Maria Souza?» | Encerra a pendência e segue o percurso anterior da pergunta nova. |
-  | Nome de pessoa que nunca foi oferecida, sem CPF | Pergunta nova, conforme o aval. |
-
-  A comparação nominal usa as palavras do nome, sem caixa, acento ou conectivos, preservando o desempate parcial existente. Identifique o nome pelas palavras dos candidatos guardados e examine o restante da frase para distinguir uma expressão de escolha de um pedido sobre outro assunto. A comparação deve funcionar mesmo que o candidato tenha desaparecido da visibilidade atual. Nome de duas letras sozinho, como `Vi`, fica fora desta volta. `app/core/busca.py:59-67,119-158`; `app/core/tests/test_ia_catalogo_chat.py:205-246`.
-
-  Para candidato nominal oferecido que deixou de estar visível, use a frase **«Não encontrei ninguém com esse nome entre as pessoas que você pode ver.»** Para número inválido ou CPF sem candidato visível entre os oferecidos, use **«A pessoa escolhida não está entre os candidatos visíveis.»** Ambas passam por `recusar` e `_responder_catalogo`, retornando `motivo=catalogo_recusado` e `transitorio=True`. A primeira frase é a redação proposta para realizar o caso de origem do aval. `app/core/ia_catalogo.py:824-826,937-948`; `app/core/views_ia.py:942-943,964-974`.
-
-  Reconfira `faltam_acoes` antes de consultar pessoas e mantenha `get_colaboradores_visiveis(...).filter(pk__in=refs)` como limite da resolução. Ao chamar `consultar`, mantenha o índice em desempate restrito às referências oferecidas. Preserve os filtros, o período e os demais nomes do pedido. `app/core/views_ia.py:953-979`; `app/core/ia_catalogo.py:993-1009,1060-1089`.
-
-  **RED pela porta:** ampliar `test_escolha_revalida_visibilidade` e `test_desempate_busca_so_nas_refs_ainda_visiveis`. Obter os dois candidatos por POST real, retirar um da visibilidade do supervisor e, em pendências renovadas, responder pelo nome completo, nome com expressão de escolha, número e CPF. Incluir CPF de uma terceira pessoa que continua visível, mas nunca foi candidata, e número fora da lista. Usar `svc.assert_not_called()` sobre `_chamar_servico` em cada escolha e conferir a recusa, a auditoria e a ausência de dados da pessoa retirada. Manter os testes de escolha válida, ambiguidade parcial e pergunta nova. Ajustar a lista de chaves esperadas em `test_sessao_so_parametros_e_escolhas` para conferir o novo campo exclusivamente na sessão. `app/core/tests/test_ia_catalogo_chat.py:63-75,186-265,519-529,615-643`.
-
-- **X-2. (2) B02 — Histórico.** Voltar a registrar a pergunta no `hxIaFio` imediatamente ao enviar. Depois, tratar o resultado do POST conforme a tabela.
-
-  | Instante | Conteúdo de `hxIaFio` |
-  |---|---|
-  | Enviar | Histórico anterior mais a pergunta recém-enviada. |
-  | Resposta marcada `transitorio` | Retirar exatamente aquela pergunta guardada. A resposta fica apenas no fio aberto. |
-  | Resposta normal | Pergunta já guardada mais a resposta, uma vez cada. |
-  | Erro de conexão do navegador | Pergunta já guardada mais a bolha de erro. |
-
-  A remoção precisa identificar a ocorrência enviada, inclusive se houver pergunta anterior com texto igual. Conservar o formato `{q,t,c}`, o limite de 40 turnos guardados, o fio em memória de seis turnos e a restauração imediata. A saída da página antes da resposta conserva a pergunta enviada. O contrato `transitorio` existente também continua valendo para a falha do interpretador devolvida em JSON pelo servidor. `app/templates/core/_copiloto.html:140-172,214-235`; `app/core/views_ia.py:1055-1082`.
-
-  **RED pelo navegador:** em `test_restaura_conversa_imediatamente_com_fetch_pendente`, inverter a asserção de `pendente` para exigir a pergunta nova guardada. Em `test_transitorio_fica_no_fio_e_nao_no_navegador`, exigir a pergunta durante a espera, sua retirada ao concluir e a persistência única do turno normal seguinte. Estender `test_MORDE_enter_aguarda_resposta_ou_erro_preservando_a_proxima_pergunta` para conferir `hxIaFio` após erro real do fetch e após resposta normal. Incluir pergunta repetida. Preservar `test_falha_do_interpretador_nao_grava_pergunta_pessoal` e o smoke de baixar e recarregar. `app/core/tests/test_smoke_clique_ia_perguntar.py:215-234,272-382,426-541`.
-
-- **X-3. (3) B04 — Parâmetros da recusa parcial.** A menor alteração está na chamada de `_recorte_auditavel` em `consultar`. Para pedido recuperado da sessão no clique de arquivo, habilitar `guardado=True`, como já ocorre na recusa inicial de arquivo conhecido. O nome canônico de posto, praça ou empresa deve sobreviver à falta de uma ação. A condição pode usar conjuntamente `formato_arquivo is not None` e `dia_da_resposta is not None`, parâmetros fornecidos pela porta do arquivo a partir da sessão. Conservar a proteção contra texto arbitrário vindo de pedidos externos. Usar o escritor `_auditar` existente. `app/core/ia_catalogo.py:916-941,1012-1034`; `app/relatorios/views.py:1553-1577`.
-
-  **RED pela porta:** ampliar `test_recusa_arquivo_conhecido_mantem_parametros_sem_nome`. Primeiro obter a URL por uma consulta autorizada com pessoa, tipo, posto nominal, período e colunas. Retirar `ver_ausencias`, mantendo `ver_cadastro`, e baixar. Depois retirar as demais ações e repetir. Ambas as recusas devem ser HTTP 403, sem arquivo, com uma linha de auditoria por tentativa e os mesmos parâmetros, inclusive posto canônico, quantidade de pessoas, período, formato efetivo, colunas, dia da resposta e ação faltante. Conferir ausência de nomes de pessoas e CPF. Manter a prova de que o leitor não é chamado. `app/core/tests/test_ia_catalogo_arquivo.py:181-201,534-560`; `app/core/ia_catalogo.py:891-907`.
-
-  É particularmente importante preservar `test_recusas_auditam_uma_vez_com_motivo_e_parametros_seguros`, que fornece `formato_arquivo` diretamente junto de um pedido com texto arbitrário. O formato sozinho não prova a origem canônica do pedido. `app/core/tests/test_ia_catalogo.py:1123-1143`.
-
-- **X-4. (4) B05 — Dia da conta de ausência.** Em `consultar`, estender a escolha de `dia_leitura` para usar `dia_da_resposta` também no assunto `ausencia`, inclusive quando existe período explícito. Preservar a condição atual da escala sem período. O parâmetro já é guardado na resposta e recuperado no clique, portanto basta alterar a seleção do dia entregue ao leitor. `app/core/views_ia.py:920-926`; `app/relatorios/views.py:1554-1557,1574-1575`; `app/core/ia_catalogo.py:1128-1131`.
-
-  **RED pela porta:** montar afastamento aberto iniciado em 15/11/2026 e responder em 26/12/2026. Sem período, conferir 42 dias. Baixar PDF e CSV em 27/12 e exigir os mesmos 42 dias. Repetir para período de 01/12 a 31/12, exigindo 26 dias dentro da janela e a declaração até 26/12. Conferir também período encerrado em 20/12. Comparar resposta, abertura e linhas dos arquivos. A marca de consulta do arquivo continua indicando o dia do clique. A permissão, a visibilidade e os registros continuam sendo relidos naquele clique. `app/core/ia_catalogo.py:238-242,283-287`; `app/core/tests/test_ia_catalogo_arquivo.py:144-163,203-222,430-447,573-587`.
-
-- **X-5. (5) B07 — Ação com anexo.** Corrigir `pede_relatorio` para que as quatro formas abaixo não contem como pedido de arquivo.
-
-  - `o arquivo esta anexado`
-  - `segue o arquivo`
-  - `arquivo em anexo`
-  - `com o arquivo anexado`
-
-  A comparação deve reconhecer também a escrita acentuada e em maiúsculas. Desconsiderar a menção ao anexo apenas para decidir se há pedido de relatório. Preservar a frase original para a leitura dos campos da ação. Uma frase da base que abre uma ação continua abrindo a mesma intenção. `app/core/intake.py:212-241`; x_4 e x_5 fornecidos.
-
-  **Tabela inteira para o teste.** Ler por código `_PEDE_ACAO` e `_GATILHOS` de x_4. O patch x_5 mostra que os dois conjuntos originais foram preservados. A matriz deve percorrer todos os verbos e todos os gatilhos individuais das sete intenções, na ordem declarada. `app/core/intake.py:145-172`.
-
-  A extração da tabela de referência pode ser feita diretamente sobre o texto Python de x_4:
-
-  ```python
-  arvore = ast.parse(texto_da_base)
-  tabela = {
-      no.targets[0].id: ast.literal_eval(no.value)
-      for no in arvore.body
-      if isinstance(no, ast.Assign)
-      and isinstance(no.targets[0], ast.Name)
-      and no.targets[0].id in {"_PEDE_ACAO", "_GATILHOS"}
-  }
-  ```
-
-  Conferir os valores extraídos contra as tabelas importadas de `core.intake`. Gerar a matriz do teste por iteração sobre essas tabelas, sem transcrever verbos ou gatilhos e sem introduzir dependência de Git na execução do teste. [nao verificado]
-
-  Para cada verbo e cada gatilho, calcular a intenção esperada pela ordem e pelas guardas da base, antes de acrescentar as quatro formas. Há combinações em que a primeira intenção encontrada difere da chave do gatilho usado para montar a frase. A prova deve exigir a intenção que a base efetivamente escolheria. `app/core/intake.py:145-172,177-191,224-241`; x_4, função `intencao_da_frase`.
-
-  **Exceção:** havendo pedido efetivo de relatório, lista ou arquivo de um dos quatro assuntos, prevalece o catálogo, inclusive quando a frase contém verbo de ação e uma das quatro menções de anexo. Preservar também os pedidos de formato e as continuações já atendidas. Exemplos de controle são «me passa o relatório de atestados da Maria» e «troque a escala do João e me dê um relatório de escalas». O segundo deve ir ao catálogo pela exceção. `app/docs/CORTES.md:2098`; `app/core/tests/test_ia_catalogo_chat.py:132-185,387-399`.
-
-  **RED pela porta:** substituir a expectativa invertida de `test_todos_os_verbos_de_acao_com_anexo`. Cruzar a tabela integral com as quatro formas, verificar `intencao_da_frase` e realizar o POST autenticado para cada combinação reconhecida pela base. Começar cada caso com ação e proposta limpas. Montar frases com dados faltantes para conferir a intenção registrada na sessão, a resposta `intake_*` e `svc.assert_not_called()`. Incluir o caso de origem «passa para a escala 12x36 do João, o arquivo está anexado». Para a exceção, exigir chamada ao serviço e resposta do catálogo, preservando uma ação anterior aberta. `app/core/tests/test_ia_catalogo_chat.py:557-569`; `app/core/views_ia.py:317-336,463-502,1026-1054`.
-
-leitores:
-
-- `app/core/views_ia.py:950-979` lê a pendência de escolha, incluindo o novo nome associado à referência oferecida.
-- `app/core/views_ia.py:1035-1046` lê a classificação de ação e de pedido de relatório.
-- `app/templates/core/_copiloto.html:140-172,214-235` lê `hxIaFio` e o JSON de `ia_perguntar`.
-- `app/relatorios/views.py:1553-1575` lê o pedido canônico e o dia da resposta guardados na sessão.
-- `app/core/ia_catalogo.py:1020-1034,1128-1131` lê os parâmetros de auditoria e a referência temporal da consulta.
-
-escritores:
-
-- `app/core/views_ia.py:908-935` continua sendo o escritor do pedido, pendência e parâmetros do arquivo na sessão.
-- `app/templates/core/_copiloto.html:144-172,214-235` grava e retira turnos de `hxIaFio`.
-- `app/core/ia_catalogo.py:891-907` continua sendo o escritor único da auditoria, com `estrito=True`.
-
-RED
-
-- X-1: `test_escolha_revalida_visibilidade` ampliado e nova cobertura de número inválido, CPF externo e nome com assunto novo. `app/core/tests/test_ia_catalogo_chat.py:258,630`.
-- X-2: restauração com fetch pendente, transitoriedade e conclusão por erro. `app/core/tests/test_smoke_clique_ia_perguntar.py:215,272,313`.
-- X-3: recusa parcial comparada à total. `app/core/tests/test_ia_catalogo_arquivo.py:181,534`.
-- X-4: ausência aberta baixada no dia seguinte, com e sem período. `app/core/tests/test_ia_catalogo_arquivo.py:144,430,573`.
-- X-5: matriz integral de ações da base com as quatro formas e exceção de relatório. `app/core/tests/test_ia_catalogo_chat.py:132,146,557`.
-
-ENTREGA
-
-Primeira linha do r.md: `RESUMO: verde|vermelho|achado|bloqueia N | proximo: <passo> | onde: arquivo:linha`. Depois, uma linha por decisão, identificando arquivo, teste RED, resultado após a cura e defeito plantado que o teste pegou. Se uma decisão estiver errada diante do código, registrar a divergência com arquivo e linha. `.claude/skills/codex-e-agentes/SKILL.md:61-69`.
-
-perguntas de lei: 0
-
-PROIBIDO: arquivo fora de ARQUIVOS; outro ponto além dos cinco de app/ desta volta; alterar o chat geral, sua busca, o modelo, ponto/, folha/, migration ou o mecanismo de confirmação das ações; guardar CPF na pendência; aceitar dado médico livre na auditoria; executar suite, selo ou sonda; criar `__pycache__`; usar `py_compile`; commit; except genérico novo. Datas fixas nos testes. Texto de tela em português simples, com acento. Preservar o Proibido do V2. `app/docs/CORTES.md:2097-2108`.
-
-# B. LISTA DA SESSÃO
-
-## (1) B01 — Relatório de escala
-
-**Alteração.** `mensageria/nucleo/catalogo.py:25-29,165-186`.
-
-Na precedência de pedido de relatório, lista ou arquivo, considerar `_ASSUNTO`, que inclui escala e cadastro por termos gerais de colaborador. Hoje a comparação anterior a `_SEGUE_COMO_HOJE` usa `_ASSUNTO_DA_PESSOA`, que exclui esses termos.
-
-Aplicar a ampliação somente à precedência do pedido de relatório. Preservar as restrições de procedimento e de assunto do chat anterior.
-
-**RED:**
-
-- Acrescentar «Relatório de escalas do Ponto Azul» a `test_vai_ao_catalogo`. `mensageria/nucleo/tests/test_catalogo.py:119`.
-- Pela API real usada por `ApiTests._post`, exigir `catalogo=True`, um pedido de escala e nenhuma chamada a `pergunta_de_rota` ou `contexto_do_chat`. `mensageria/nucleo/tests/test_catalogo.py:182-199`; `mensageria/nucleo/views.py:145-153`.
-- Preservar «relatório de HE de quem voltou de férias» no chat anterior. `mensageria/nucleo/tests/test_catalogo.py:87`.
-
-**Frase antiga do golden ameaçada:** «qual a escala do Thiago?», caso `copiloto_homonimo`. Uma ampliação indiscriminada de `_ASSUNTO_DA_PESSOA` faria essa pergunta mudar de destino. O teste que conserva os 68 casos antigos deve continuar passando. `eval/golden.py:325-326`; `eval/test_catalogo.py:38-44`; `mensageria/nucleo/catalogo.py:184-186`.
-
-## (5) B07 — Menção de anexo na mensageria
-
-**Alteração.** `mensageria/nucleo/catalogo.py:27-29,170-186`.
-
-Existe um lado da mensageria: `_LISTA` reconhece `arquiv` independentemente de ser pedido ou menção ao anexo. Desconsiderar as quatro expressões de X-5 ao avaliar a presença de pedido de arquivo. Conservar a frase original no prompt e no diário.
-
-A proteção integral das ações da base pertence ao intake do core, que atua antes da chamada à mensageria. `app/core/views_ia.py:1035-1054`.
-
-**RED:**
-
-- Em `test_segue_como_hoje`, cruzar «qual a escala do Thiago?» com as quatro formas. Exigir o destino que a frase tinha sem o anexo.
-- Em `test_vai_ao_catalogo`, cruzar um pedido explícito de relatório de escala com as mesmas quatro formas. Exigir catálogo.
-- Repetir os controles pela API real, conferindo os respectivos caminhos com e sem carregamento de contexto geral. `mensageria/nucleo/tests/test_catalogo.py:119-127,182-199,299-303`.
-
-## X-6. (7) B13 — Exame
-
-**Alteração 1.** `eval/juiz.py:248-286`.
-
-Na comparação de `periodo`, exigir `type(v) is int` para `inicio_dia`, `fim_dia`, `mes` e `ano`, inclusive nos períodos dentro de `por_assunto`, quando presentes. Preservar os formatos absolutos e `None`. O core já exige inteiros para os campos numéricos. `app/core/ia_catalogo.py:47-72,868-877`.
-
-**RED:** ampliar `test_forma_errada_e_erro_e_nao_queda` com um período esperado de dias 13 a 22 e os valores devolvidos `13.0` e `22.0`. Exigir erro identificado por `periodo`. Conferir também `mes` e `ano` decimais equivalentes aos inteiros esperados. Confirmar que o período inteiro correto continua aceito. `eval/test_catalogo.py:89-96`; `eval/golden.py:14-18`.
-
-**Alteração 2.** `eval/juiz.py:303-309`.
-
-O julgamento determinístico de mudança de destino deve ocorrer quando existe `pedido` **ou** `catalogo is True`. Uma pergunta antiga marcada como catálogo sem pedido recebe `pedido_errado`, inclusive na falha do interpretador. Perguntas novas sem pedido continuam sendo erro.
-
-**RED:** ampliar `test_pedido_vazio_tambem_mudou_de_destino` com pergunta antiga recebendo `{"catalogo": true, "motivo": "pedido_ilegivel"}`, sem chave `pedido`. Repetir com `erro_transitorio`. Exigir `pedido_errado` e que o juiz externo não seja chamado. Preservar a cobertura existente de pedido vazio. `eval/test_catalogo.py:111-125`; `mensageria/nucleo/catalogo.py:264-267`.
-
-# C. CONTRATO ENTRE OS DOIS LADOS
-
-Nenhum campo novo precisa atravessar a fronteira entre app/ e mensageria/. As alterações dependem destes contratos existentes.
-
-| Campo ou comportamento | Escritor e leitor |
-|---|---|
-| `catalogo`, descritor dos assuntos | Core envia e mensageria lê. `app/core/views_ia.py:1050-1051`; `mensageria/nucleo/catalogo.py:241-256`. |
-| `catalogo=True`, inclusive sem pedido | Mensageria devolve. Core audita e produz a resposta transitória. Eval julga o destino. `mensageria/nucleo/catalogo.py:264-267`; `app/core/views_ia.py:1068-1082`; `eval/juiz.py:303-309`. |
-| `pedido.periodo` | Mensageria devolve o período. Core exige a forma válida e valores inteiros. Eval deve conferir a mesma forma. `app/core/ia_catalogo.py:47-72`; `eval/juiz.py:270-286`. |
-| Menção de anexo e pedido de relatório | O significado das quatro formas deve coincidir nos dois classificadores. A ação reconhecida é resolvida pelo core e um pedido efetivo segue à mensageria. `app/core/intake.py:212-241`; `mensageria/nucleo/catalogo.py:165-186`. |
-| `transitorio=True` | Contrato interno de app/, entre o servidor e o navegador. `app/core/views_ia.py:942-943`; `app/templates/core/_copiloto.html:227-234`. |
-
-O novo campo com os nomes dos candidatos, os parâ
-
-[truncado em 20000 de 25148 caracteres]
-
-_7182 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7186 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
