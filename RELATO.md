@@ -19546,6 +19546,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**26/12 08:44:37 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:2c2823c991 (4299 car., na trilha privada)
+
 **26/12 08:09:46 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:7bac5557ce (2020 car., na trilha privada)
 
 **26/12 08:04:17 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:2292846433 (48 car., na trilha privada)
@@ -23746,6 +23748,13 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 08:33 superado CENTRAL-DE-ACAO-GAVETA p8/verif/r.rc (08:33 rc=3), p8 e p9 inteiros: a rodada vale no p10; do p8 aproveita a parte0, 752 testes OK
 - 08:37 colhido CENTRAL-DE-ACAO-GAVETA p10/r1/r.rc (08:36 rc=1): RED do lote F certo; 1031 testes, os de clique todos verdes, 1 vermelho em test_a_gaveta_custa_o_mesmo_com_1_e_com_9_casos (37 consultas com 1 caso, 36 com 9). Diagnostico no ar em p10/custo
 - 08:37 superado CENTRAL-DE-ACAO-GAVETA p10/verif/r.rc (08:36 rc=3), mr1, mr2, volta e inteira do p10: r1 nao verde, nao largaram
+- 08:40 colhido CENTRAL-DE-ACAO-GAVETA p10/custo_vence/r.rc (08:39 rc=0): a falha do custo e do teste e se repete sozinha. Com 1 caso ele abre o caso do dia pedido, com 9 abre o mais antigo, que nao tem resposta naquele dia; o custo nao cresce. Lote G, so teste, no Codex (construtor_v1g). test_resolver.py nao estava nas rodadas p7 a p9, por lista minha; esta no p10
+- 08:40 colhido V3-BATERIA-DE-CASOS-PELA-REGRA sonda_saldo/r.rc (08:39 rc=0): alcance medido na sombra, 0 falhas. L-084 com turno fechado: 54 dias nas competencias 10, 11 e 12, v3 igual ao motor em todos. Turno aberto com credito: a v3 ainda da 0 onde o motor paga, em 50 pessoas e 67 dias na 10, 65 e 91 na 11, 110 e 174 na 12; e o que os casos com pino ja registram, e a v3 nao paga ninguem hoje
+- 08:40 DIA-DA-BATIDA-JUIZ-UNICO prova da col990: 2a queda antes de medir, um import errado no script do Codex; os 45 imports conferidos, corrigido, no ar de novo. Clone e rede removidos, sombra intacta
+- 08:41 colhido CENTRAL-DE-ACAO-GAVETA construtor_v1g/r.rc (08:40 rc=0): lote G, o teste do custo mede a mesma gaveta com 1 e com 9 casos. Commit d00ccb13a (ref rescaldo/gaveta-v1g), ruff limpo. p11 no ar: 55 modulos, 34 mutantes da volta e os 77 antigos, volta do meio, releitura e suite inteira encadeadas
+- 08:41 colhido HAIKU-OPERADOR-PERGUNTA p3/verif2/r.rc (08:40 rc=0): primeira leitura, bloqueia 14, fila 1, tres combinacoes novas. Abre a volta 1 de 2. DESPACHO HAIKU-OPERADOR-PERGUNTA: conferir cada bloqueio contra o aval e escrever o contrato da volta, em lotes -> Codex leitura (contrato_v1)
+- 08:41 DIA-DA-BATIDA-JUIZ-UNICO prova da col990: 3a queda antes de medir, nome de campo errado no script; o erro agora diz a linha. Rodando de novo
+- 08:44 DESPACHO CENTRAL-DE-ACAO-LISTA: atualizar o dossie sobre a gaveta com a volta 1 (d00ccb13a) e escrever o brief em lotes -> Codex censo (brief_c2). So leitura; construir segue depois do pouso da gaveta
 - 04:21 CENTRAL-DE-ACAO-GAVETA: 8 dos 18 primeiros mutantes sobrevivem (a02, a04, a06, a07, a09, a10, b01, b03), a maioria de permissao: o codigo recusa, falta teste que prove, e o pronto do aval cobra a prova. A primeira leitura do verificador foi segurada antes de largar (superado CENTRAL-DE-ACAO-GAVETA p4/verif_v3/r.rc (04:21 rc=9)); com o placar dos 80, uma parte (k) so de testes no Codex, e so entao a leitura. Nao gasta volta do teto: a primeira leitura ainda nao houve.
 - 00:52 (26/12) DESPACHO CHEGOU-E-VIU-DOIS-PONTOS-2612-0055: conferencia -> Codex verificador (andando) | volta -> Codex construtor, em copia nova sobre a SUPERVISORES 0da974207 | verificador -> Codex | leitura final -> outro opus
 - 00:52 (26/12) DESPACHO PISTA-PESO: dossie do pouso B -> Codex (dossie_pouso_b, andando)
