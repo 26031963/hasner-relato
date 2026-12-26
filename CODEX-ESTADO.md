@@ -1,7 +1,368 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 04:33** · publicado em **26/12/2026 04:34** (UTC-3)
+> Ultima resposta processada: **26/12/2026 04:38** · publicado em **26/12/2026 04:43** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 04:38 · sessao da9605969e49 · V3-BATERIA-DE-CASOS-PELA-REGRA · verificador · origem=Code
+
+RESUMO: verde | fila 0 | commit a1175d306c687d71f3aa333b23d6c60b5b353f20 | proximo: selos de host, suite inteira da árvore de pouso e opus final | onde: CLAUDE.md:175-178
+
+**O motivo que retirou o col1023 do lote anterior foi corrigido.** O teste reproduz o turno fechado e certifica a resposta da regra nas fronteiras contratadas. `app/ponto/tests/test_v3_col1023_particao_calculador.py:38-114`.
+
+## 1. Fidelidade da montagem
+
+- A entrada de 12/11 está gravada no banco de teste e permanece fora do recorte entregue ao motor. O teste confere explicitamente as batidas desse recorte. `app/ponto/tests/test_v3_col1023_particao_calculador.py:45-53`.
+- O provedor `ultima_batida` consulta a mesma autoridade usada pelo fechamento, sem corte temporal. `app/ponto/turnos.py:3032-3038`, `app/ponto/services/fechamento.py:345-348,869-872,1007-1010`.
+- O pareador usa o fato posterior para fechar o turno na saída de 06/11. O teto de fechamento é **500 + 240 = 740 minutos**, suficiente para o par de 500,8402 minutos. Isso também corrige a referência a 680 minutos no laudo anterior. `app/ponto/turnos.py:73-89,1141-1173`.
+- O teste exige turno fechado, as duas pontas reais e efetivas e exatamente um período pertencente ao dia 06/11. A geometria coincide com a sonda fornecida. `app/ponto/tests/test_v3_col1023_particao_calculador.py:63-75`, `x_2_dia_real_do_motor.txt:6-7`.
+
+Os elementos fictícios e as simplificações da montagem estão declarados no cabeçalho. `app/ponto/tests/test_v3_col1023_particao_calculador.py:7-10`.
+
+## 2. Gabaritos pela regra
+
+| Conta | Resultado |
+|---|---:|
+| Distância da entrada ao marco | 279,8769167 min |
+| Distância da saída ao marco | 279,0367167 min |
+| Duração real | 8h20min50,412s |
+| 30.050,412 segundos ÷ 60 | **500,8402 min** |
+| Previsto (500 − 60) | 440 min |
+
+Fonte das entradas da conta: `app/ponto/tests/test_v3_pausa_l084.py:73-80`, `app/ponto/tests/test_v3_col1023_particao_calculador.py:39-41`.
+
+- **Pausa zero.** As duas pontas excedem 180 minutos de distância dos respectivos marcos. A L-084 recusa o cadastro como descrição desse turno, inclusive para desconto da pausa pré-assinalada. `app/docs/LEIS.md:118`, `app/docs/PROMPTS.md:3996`.
+- **Pontualidade zero.** A L-084 determina a dispensa. A L-093 também limita o desconto a zero, pois o trabalhado supera o previsto em 60,8402 minutos. `app/docs/LEIS.md:113,118`.
+- **Janela HE.** A L-084 precede a janela e preserva as pontas reais. `app/docs/PROMPTS.md:250`.
+- **Partição.** Um par fechado, carimbado, crescente, identificado e único exige o censo `(1, 0, 0, 0, 0, 0)`. `app/docs/LEIS.md:119`, `app/ponto/calculador/periodo.py:661-667,751-766,822`.
+- **Publicação.** Os mesmos 500,8402 minutos são exigidos no calculador e no `DiaPago` do oráculo, pelas portas usadas pelo fechamento. `app/ponto/tests/test_v3_col1023_particao_calculador.py:78-114`, `app/ponto/services/fechamento.py:1526-1555`.
+
+Os gabaritos atendem à L-110 e ao item 13 da LEI-AKITA. `app/docs/LEIS.md:138`, `CLAUDE.md:40-48`.
+
+## 3. Pino, gêmeo e mutantes
+
+O pino cobra a acusação de Cadastro x Realidade com o dia, as duas pontas reais e os respectivos marcos cadastrados. A resposta decorre da L-084 e do corte que exige a identidade do dia. `app/docs/LEIS.md:118`, `app/docs/PROMPTS.md:1482`, `app/ponto/tests/test_v3_col1023_particao_calculador.py:116-124`.
+
+A causa da ausência é demonstrável pelo código. A saída próxima das 18:00 faz o calculador retirar o marco de saída. A comparação das duas pontas deixa de produzir a acusação. `app/ponto/calculador/regras.py:284-289`, `app/ponto/motor_calculo_v2.py:2334-2337,2360-2376`.
+
+O gêmeo primeiro confirma a existência do dia, o trabalhado e os descontos. Somente então exige a ausência da chave CxR. Quando a acusação aparecer, o gêmeo falhará. Quando aparecer integralmente correta, o pino também sinalizará sucesso inesperado. `app/ponto/tests/test_v3_col1023_particao_calculador.py:78-88,116-128`.
+
+| Mutante de x_5 | Guarda que o combate |
+|---|---|
+| M1 — ignorar fato posterior | Identidade do par e turno fechado, teste:63-69 | [nao verificado]
+| M2 — fechado classificado como aberto | Censo da releitura, teste:99-100 | [nao verificado]
+| M3 — descartar par fechado | Presença do dia e trabalhado, teste:83-85 | [nao verificado]
+
+As mortes dos três mutantes e o vermelho sem o pino foram informados no pedido. Seus resultados de execução e respectivas linhas de falha estão [nao verificado]. As guardas acima estão no arquivo `app/ponto/tests/test_v3_col1023_particao_calculador.py:63-100`.
+
+## 4. Limites declarados
+
+A intra indenizada e a HE estão expressamente fora do caso. Nenhuma asserção fixa valores para essas rubricas. Os mapas vazios da lavratura também estão declarados como simplificação. `app/ponto/tests/test_v3_col1023_particao_calculador.py:9-10,78-114`.
+
+## 5. Mensagem do commit [nao verificado]
+
+Cada afirmação do anexo x_4 confere com o código e o contrato.
+
+| Afirmação | Prova |
+|---|---|
+| Turno fechado como no dado real | `turnos.py:1151-1173`, `x_2_dia_real_do_motor.txt:6` |
+| Fato posterior pelo provedor do fechamento | `fechamento.py:869-872` |
+| 500,8402 minutos e descontos zero | `LEIS.md:113,118`, `PROMPTS.md:3996` |
+| Um relido, zero abertos | `test_v3_col1023_particao_calculador.py:99-100` |
+| Dia publicado nas duas fronteiras | `test_v3_col1023_particao_calculador.py:83-85,107-114` | [nao verificado]
+| CxR pinada com gêmeo | `test_v3_col1023_particao_calculador.py:116-128` |
+| Só teste | `x_4_commit.diff`, arquivo de teste novo de 128 linhas | [nao verificado]
+
+A cópia está sem metadados Git. A comparação independente do commit com `07a8a4017` está [nao verificado].
+
+## 6. Triagem pelo PRINCÍPIO 7b
+
+**Bloqueios novos: 0. Achados novos de fila: 0.**
+
+A pendência de CxR já identificada tem dono ESTRUTURA e destino na cura correspondente da v3. As perguntas de intra e HE permanecem registradas para resolução posterior. `app/ponto/tests/test_v3_col1023_particao_calculador.py:10,116-128`.
+
+**Parecer favorável à continuidade do rito de pouso**, condicionado aos portões ainda pendentes. `CLAUDE.md:166-178`, `.claude/skills/cura-e-selos/SKILL.md:50-57`.
+
+Suite inteira, selos de host, opus final e ensaio do dia estão [nao verificado]. [nao verificado]
+
+## 26/12 04:36 · sessao 9a5d7419dd07 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
+
+RESUMO: achado | casos 62 de 62 | proximo: conferir os dados classificados | onde: app/docs/LEIS.md:124
+
+Fonte factual: anexo `x_1_ficha.md`, identificado pelo número de cada caso abaixo. Numeração de linhas do anexo [nao verificado]. Leitura restrita aos documentos de lei.
+
+Critérios aplicados: [nao verificado]
+
+- A jornada pertence ao dia de início. L-085, app/docs/LEIS.md:119.
+- O vão de 11 horas ou mais separa jornadas, conforme a redação literal do corte HJ026-DOMINGO-1712-1705, app/docs/CORTES.md:857.
+- A divergência superior a três horas nas duas pontas caracteriza cadastro incompatível. A regra também alcança as duas pontas da pausa pelo corte ATA-PAUSA-NO-MOTOR. app/docs/LEIS.md:118, app/docs/CORTES.md:629.
+
+## Tabela
+
+| n | Quantas jornadas começam | Batidas que decidem | Jornada: DIA → batidas dela | Dia certo | Lei | Balde | O que falta |
+|---|---:|---|---|---|---|---|---|
+| 1064 | 1 | 28/11 07:56, 28/11 16:22 | 28/11: 07:56 12:17 13:16 16:22 | 28/11 | L-084/085, app/docs/LEIS.md:118-119 | CADASTRO | Horário real diurno |
+| 1065 | 1 | 30/11 07:59, 30/11 16:19 | 30/11: 07:59 12:46 13:43 16:19 | 30/11 | L-084/085, app/docs/LEIS.md:118-119 | CADASTRO | Horário real diurno |
+| 1066 | 1 | 02/12 07:58, 02/12 16:21 | 02/12: 07:58 12:09 13:10 16:21 | 02/12 | L-084/085, app/docs/LEIS.md:118-119 | CADASTRO | Horário real diurno |
+| 1067 | 1 | 04/12 08:00, 04/12 16:23 | 04/12: 08:00 12:22 13:23 16:23 | 04/12 | L-084/085, app/docs/LEIS.md:118-119 | CADASTRO | Horário real diurno |
+| 1068 | 1 | 05/12 07:57, 05/12 16:22 | 05/12: 07:57 13:41 14:41 16:22 | 05/12 | L-084/085, app/docs/LEIS.md:118-119 | CADASTRO | Horário real diurno |
+| 1069 | 1 | 07/12 08:01, 07/12 16:25 | 07/12: 08:01 12:41 13:42 16:25 | 07/12 | L-084/085, app/docs/LEIS.md:118-119 | CADASTRO | Horário real diurno |
+| 1070 | 1 | 08/12 07:58, 08/12 16:24 | 08/12: 07:58 12:26 13:22 16:24 | 08/12 | L-084/085, app/docs/LEIS.md:118-119 | CADASTRO | Horário real diurno |
+| 1071 | 1 | 11/12 08:03, 11/12 16:23 | 11/12: 08:03 12:12 13:12 16:23 | 11/12 | L-084/085, app/docs/LEIS.md:118-119 | CADASTRO | Horário real diurno |
+| 1072 | 1 | 17/12 12:00, 18/12 00:02 | 17/12: 12:00 15:02 16:02 00:02 | 17/12 | L-032/085, app/docs/LEIS.md:82,119 | DECIDIDO | — |
+| 1073 | 1 | 21/12 11:58, 22/12 00:02 | 21/12: 11:58 15:15 16:13 00:02 | 21/12 | L-032/085, app/docs/LEIS.md:82,119 | DECIDIDO | — |
+| 1074 | 1 | 03/10 10:00, 03/10 22:07, 04/10 09:56 | 03/10: 10:00 12:02 13:03 22:07 | 03/10, folga trabalhada | L-085/097, app/docs/LEIS.md:119,117; app/docs/CORTES.md:854 | DECIDIDO | — |
+| 1075 | 1 | 08/09 06:54, 08/09 18:58 | 08/09: 06:54 10:20 11:16 18:58 | 08/09 | L-084/085, app/docs/LEIS.md:118-119 | CADASTRO | Marcos 07h–19h |
+| 1076 | 1 | 10/09 07:10, 10/09 19:03 | 10/09: 07:10 10:14 11:13 19:03 | 10/09 | L-084/085, app/docs/LEIS.md:118-119 | DECIDIDO | — |
+| 1077 | 1 | 18/09 07:02, 18/09 19:05 | 18/09: 07:02 10:12 11:06 19:05 | 18/09 | L-084/085, app/docs/LEIS.md:118-119 | DECIDIDO | — |
+| 1078 | 1 | 28/09 07:00, 28/09 15:00 | 28/09: 07:00 12:46 13:43 15:00 | 28/09 | L-084/085, app/docs/LEIS.md:118-119 | CADASTRO | Marcos 07h–15h |
+| 1079 | 1 | 19/12 13:11, 19/12 22:17 | 19/12: 13:11 18:52 19:40 22:17 | 19/12 | L-032/085, app/docs/LEIS.md:82,119 | DECIDIDO | — |
+| 1080 | 1 | 23/12 19:19, 23/12 20:07 | 23/12: 13:27 19:19 20:07 22:24 | 23/12 | L-085, app/docs/LEIS.md:119; app/docs/CORTES.md:629 | CADASTRO | Marcos da pausa |
+| 1081 | 1 | 05/09 07:30, 05/09 15:44, 05/09 15:51 | 05/09: 07:30 14:44 15:44 15:51 | 05/09 | L-085/115, app/docs/LEIS.md:119,158 | DECIDIDO | — |
+| 1082 | 1 | 06/09 07:59, 06/09 19:22 | 06/09: 07:59 15:16 16:17 19:22 | 06/09 | L-085/115, app/docs/LEIS.md:119,158 | DECIDIDO | — |
+| 1083 | 1 | 09/09 07:30, 09/09 16:00 | 09/09: 07:30 14:54 15:54 16:00 | 09/09 | L-085/132, app/docs/LEIS.md:119,155 | DECIDIDO | — |
+| 1084 | 1 identificável | 30/08 22:00 E, 31/08 16:01 E, 01/09 00:01 S | 30/08: 14:00 16:31 22:00 [aberta]; 31/08: 16:01 20:07 21:07 00:01 | 31/08 para a jornada identificável; fronteira 30/08–31/08 incerta | L-085/087/088, app/docs/LEIS.md:119,121-122; app/docs/CORTES.md:1553 | BATIDA | Saída do dia 30 e confirmação da entrada do dia 31 |
+| 1085 | 1 | 01/09 00:01, 01/09 16:19, 02/09 00:19 | 31/08: 16:01 20:07 21:07 00:01; 01/09: 16:19 18:38 19:39 00:19 | 01/09 para a jornada iniciada nesse dia | L-085, app/docs/LEIS.md:119; app/docs/CORTES.md:857 | DECIDIDO | — |
+| 1086 | 1 | 06/09 16:19, 07/09 00:09 | 06/09: 16:19 18:44 19:46 00:09 | 06/09, folga trabalhada | L-085/097, app/docs/LEIS.md:119,117 | DECIDIDO | — |
+| 1087 | 1 | 18/09 19:00, 19/09 07:02, 19/09 17:00 | 19/09: 07:02 13:34 14:34 17:00 | 19/09 | L-084/085, app/docs/LEIS.md:118-119; app/docs/CORTES.md:857 | DECIDIDO | — |
+| 1088 | 1 | 13/11 18:52, 14/11 05:02, 14/11 06:53, 14/11 07:05 | 13/11: 18:52 05:02 06:53 07:05 | 13/11 | L-085, app/docs/LEIS.md:119; app/docs/CORTES.md:629,857 | CADASTRO | Marcos reais da pausa |
+| 1089 | 1 | 25/08 17:00, 26/08 03:13, 26/08 07:09 | 25/08: 17:00 03:13 04:13 05:00 05:10 07:09 | 25/08, folga declarada | L-020/022/085, app/docs/LEIS.md:71,73,119 | CADASTRO | Fase real do 12x36 |
+| 1090 | 0 | 25/08 17:00, 26/08 07:09, 27/08 18:02 | 25/08: 17:00 03:13 04:13 05:00 05:10 07:09; 26/08: nenhuma jornada nova | 25/08 | L-022/085, app/docs/LEIS.md:73,119 | CADASTRO | Fase real do 12x36 |
+| 1091 | 1 | 16/11 19:16, 17/11 06:49 | 16/11: 19:16 03:39 04:35 06:49 | 16/11 | L-032/085, app/docs/LEIS.md:82,119 | DECIDIDO | — |
+| 1092 | 1 | 24/11 19:06, 25/11 08:04 | 24/11: 19:06 03:30 04:33 08:04 | 24/11 | L-032/085, app/docs/LEIS.md:82,119 | DECIDIDO | — |
+| 1093 | 1 | 14/09 09:58, 14/09 18:31 | 14/09: 09:58 13:08 14:09 18:31 | 14/09 | L-084/085, app/docs/LEIS.md:118-119 | DECIDIDO | — |
+| 1094 | 1 | 15/11 10:06, 15/11 20:00 | 15/11: 10:06 13:00 14:00 20:00 | 15/11, folga em feriado trabalhada | L-025/085/097, app/docs/LEIS.md:76,119,117 | DECIDIDO | — |
+| 1095 | 1 | 08/09 09:58, 08/09 22:05 | 08/09: 09:58 12:41 13:38 22:05 | 08/09 | L-085/115, app/docs/LEIS.md:119,158 | DECIDIDO | — |
+| 1096 | 1 | 12/10 13:03, 12/10 21:23 | 12/10: 13:03 15:01 15:57 21:23 | 12/10 | L-085/088, app/docs/LEIS.md:119,122 | DECIDIDO | — |
+| 1097 | 1 | 15/10 08:04, 15/10 16:23 | 15/10: 08:04 12:15 13:10 16:23 | 15/10 | L-084/085, app/docs/LEIS.md:118-119 | CADASTRO | Horário real diurno |
+| 1098 | 1 ou 2 | 17/12 23:52, 18/12 06:02, 18/12 09:24, 18/12 23:51 | 17/12 ou 18/12: trecho 06:02–09:24 incerto; 18/12: 23:51 05:16 06:16 09:23 | 17/12 ou 18/12 para o trecho da manhã; 18/12 para o noturno | L-085/087/088, app/docs/LEIS.md:119,121-122; app/docs/CORTES.md:1553,1555 | BATIDA | Papel de 23:52 e 06:02, confirmação das saídas |
+| 1099 | 0 | 18/12 23:51, 19/12 09:23, 20/12 23:36 | 18/12: 23:51 05:16 06:16 09:23; 19/12: nenhuma jornada nova | 18/12 | L-085, app/docs/LEIS.md:119; app/docs/CORTES.md:857 | DECIDIDO | — |
+| 1100 | 1 | 16/12 19:34, 17/12 00:00, 17/12 01:03, 17/12 06:42 | 16/12: 19:34 00:00 01:03 06:42 | 16/12 | L-085, app/docs/LEIS.md:119; app/docs/CORTES.md:629 | CADASTRO | Marcos reais da pausa |
+| 1101 | 1 | 17/12 19:33, 18/12 00:00, 18/12 00:59, 18/12 05:01 | 17/12: 19:33 00:00 00:59 05:01 | 17/12 | L-085, app/docs/LEIS.md:119; app/docs/CORTES.md:629 | CADASTRO | Marcos reais da pausa |
+| 1102 | 1 | 18/12 19:32, 19/12 00:07, 19/12 01:29, 19/12 05:10 | 18/12: 19:32 00:07 01:29 05:10 | 18/12 | L-085, app/docs/LEIS.md:119; app/docs/CORTES.md:629 | CADASTRO | Marcos reais da pausa |
+| 1103 | 1 | 19/12 19:25, 20/12 05:07 | 19/12: 19:25 01:15 02:14 05:07 | 19/12 | L-032/085, app/docs/LEIS.md:82,119 | DECIDIDO | — |
+| 1104 | 1 | 24/12 19:34, 25/12 05:06 | 24/12: 19:34 01:01 02:00 05:06 | 24/12 | L-085/088, app/docs/LEIS.md:119,122 | DECIDIDO | — |
+| 1105 | 1 | 03/09 13:01, 03/09 21:24 | 03/09: 13:01 15:56 16:57 21:24 | 03/09 | L-020/085, app/docs/LEIS.md:71,119 | CADASTRO | Célula e marcos declarados |
+| 1106 | 0 ou 1 | 13/09 23:01 E, 14/09 12:59 S, 14/09 13:25 E | Pelos pares gravados, 13/09: 17:07 18:04 23:01 12:59 13:25 16:08 17:06 21:23; separação em 14/09 dependente dos marcos ausentes | 13/09 ou 14/09 | L-020/085/087, app/docs/LEIS.md:71,119,121; app/docs/CORTES.md:857 | CADASTRO | Células dos dois dias e papéis das batidas na virada |
+| 1107 | 1 | 14/09 21:23, 15/09 13:14, 15/09 21:19 | 15/09: 13:14 16:09 17:08 21:19 | 15/09 | L-020/085, app/docs/LEIS.md:71,119 | CADASTRO | Célula e marcos declarados |
+| 1108 | 1 | 05/09 11:01, 05/09 20:01, 06/09 09:00 | 05/09: 11:01 12:06 12:59 20:01 | 05/09, folga trabalhada | L-085/097, app/docs/LEIS.md:119,117 | DECIDIDO | — |
+| 1109 | 1 | 01/10 14:09, 01/10 15:11 | 01/10: 07:42 14:09 15:11 17:00 | 01/10 | L-085, app/docs/LEIS.md:119; app/docs/CORTES.md:629 | CADASTRO | Marcos reais da pausa |
+| 1110 | 1 | 27/09 06:57, 27/09 15:10 | 27/09: 06:57 12:31 13:31 15:10 | 27/09 | L-084/085, app/docs/LEIS.md:118-119 | CADASTRO | Horário real diurno |
+| 1111 | 1 | 25/10 06:50, 25/10 15:03 | 25/10: 06:50 12:02 13:01 15:03 | 25/10 | L-084/085, app/docs/LEIS.md:118-119 | CADASTRO | Horário real diurno |
+| 1112 | 0 | 26/10 20:58, 27/10 07:11 (vão 10h13) | 26/10: 13:57 20:58 07:11 12:54 13:54 15:21 | 26/10 | L-033/085, app/docs/LEIS.md:83,119; app/docs/CORTES.md:857 | DECIDIDO | — |
+| 1113 | 1 | 06/10 17:36, 06/10 18:47 | 06/10: 12:57 17:36 18:47 21:23 | 06/10 | L-085, app/docs/LEIS.md:119; app/docs/CORTES.md:629 | CADASTRO | Marcos reais da pausa |
+| 1114 | 0 | 26/09 21:01, 27/09 07:18 (vão 10h17) | 26/09: 12:42 17:00 18:00 21:01 07:18 12:50 13:51 15:23 | 26/09 | L-085, app/docs/LEIS.md:119; app/docs/CORTES.md:857 | DECIDIDO | — |
+| 1115 | 0 | 21/11 21:00, 22/11 07:53 (vão 10h53) | 21/11: 12:46 17:01 18:01 21:00 07:53 13:01 14:00 15:28 | 21/11 | L-085, app/docs/LEIS.md:119; app/docs/CORTES.md:857 | DECIDIDO | — |
+| 1116 | 0 | 05/12 21:02, 06/12 07:55 (vão 10h52) | 05/12: 12:53 17:13 21:02 07:55 13:04 14:06 15:20 | 05/12 | L-033/085/087, app/docs/LEIS.md:83,119,121; app/docs/CORTES.md:857 | DECIDIDO | — |
+| 1117 | 1 | 01/10 11:59, 01/10 20:36 | 01/10: 11:59 15:29 16:28 20:36 | 01/10 | L-084/085, app/docs/LEIS.md:118-119 | DECIDIDO | — |
+| 1118 | 1 | 07/10 12:00, 07/10 20:30 | 07/10: 12:00 15:44 16:48 20:30 | 07/10 | L-084/085, app/docs/LEIS.md:118-119 | DECIDIDO | — |
+| 1119 | 1 | 26/11 09:28, 26/11 16:53 | 26/11: 09:28 14:02 15:04 16:53 | 26/11 | L-084/085, app/docs/LEIS.md:118-119 | CADASTRO | Horário real diurno |
+| 1120 | 1 | 17/12 13:31, 17/12 22:47 | 17/12: 13:31 16:00 16:59 22:47 | 17/12 | L-084/085, app/docs/LEIS.md:118-119 | DECIDIDO | — |
+| 1121 | 0 | 24/10 21:00, 25/10 07:00 (vão 10h) | 24/10: 12:40 17:04 18:01 21:00 07:00 12:00 13:03 14:00 | 24/10 | L-085, app/docs/LEIS.md:119; app/docs/CORTES.md:857 | DECIDIDO | — |
+| 1122 | 0 | 07/11 21:00, 08/11 07:00 (vão inferior a 10h) | 07/11: 12:40 17:11 18:11 21:00 07:00 11:38 12:38 14:00 | 07/11 | L-085, app/docs/LEIS.md:119; app/docs/CORTES.md:857 | DECIDIDO | — |
+| 1123 | 0 | 21/11 21:01, 22/11 07:00 (vão 9h58) | 21/11: 12:40 17:30 18:30 21:01 07:00 11:17 12:16 14:00 | 21/11 | L-085, app/docs/LEIS.md:119; app/docs/CORTES.md:857 | DECIDIDO | — |
+| 1124 | 0 | 10/12 21:00, 11/12 07:00 (vão 10h) | 10/12: 12:40 17:43 18:43 21:00 07:00 13:19 14:19 15:20 | 10/12 | L-085, app/docs/LEIS.md:119; app/docs/CORTES.md:857 | DECIDIDO | — |
+| 1125 | 0 | 19/12 21:01, 20/12 07:00 (vão inferior a 10h) | 19/12: 12:40 17:01 18:00 21:01 07:00 11:00 12:00 14:02 | 19/12 | L-085, app/docs/LEIS.md:119; app/docs/CORTES.md:857 | DECIDIDO | — |
+
+## Contagem por balde
+
+| Balde | Casos |
+|---|---:|
+| DECIDIDO | 34 |
+| BATIDA | 2 |
+| CADASTRO | 26 |
+| LEI NAO RESPONDE | 0 |
+| **Total** | **62** |
+
+## Perguntas de lei
+
+Nenhuma lacuna de lei identificada nesta leitura.
+
+A contagem de DECIDIDO inclui nove casos de três pessoas (1112, 1114, 1115, 1116, 1121, 1122, 1123, 1124, 1125), pela aplicação literal do critério de 11 horas inclusive entre blocos fechados em datas com células distintas. app/docs/CORTES.md:857.
+
+A entrega está integralmente acima. Nenhum arquivo foi criado ou alterado.
+
+## 26/12 04:36 · sessao b94167486895 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
+
+RESUMO: achado | casos 63 de 63 | proximo: parte 2 | onde: app/docs/LEIS.md:119
+
+**DIA-DA-BATIDA-JUIZ-UNICO — Parecer pela lei, parte 1 de 2**
+
+As batidas e os cadastros são os apresentados no anexo `x_1_ficha.md`, identificados pelo número de cada caso. A conferência independente dos dados de produção fica [nao verificado].
+
+Referências da tabela:
+
+- **LEIS.md** corresponde a `app/docs/LEIS.md`.
+- **CORTES.md** corresponde a `app/docs/CORTES.md`.
+- `/` entre blocos indica que a união em uma jornada permanece indeterminada. `+1` indica horário ocorrido na data seguinte.
+- O corte PAR-PELO-TURNO-V2 determina jornada separada quando o descanso é de pelo menos 11 horas. A união exige uma ponta a até 180 minutos do marco e duração dentro do limite estipulado. CORTES.md:820.
+- Onde ambas as pontas distam mais de três horas, o cadastro não descreve a jornada. L-084, LEIS.md:118.
+
+| n | Quantas jornadas começam no dia em questão | Batidas que decidem | Jornada: DIA → batidas dela | Dia certo | Lei | Balde | O que falta |
+|---:|---|---|---|---|---|---|---|
+| 1001 | 1 ou 2 | 02/11 10:05 15:20 16:20 22:01 | 02/11: 10:05 15:20 / 16:20 22:01 | 02/11 | L-084/085, LEIS.md:118–119; CORTES.md:820 | CADASTRO | Marcos reais |
+| 1002 | 1 | 08/12 18:04 23:54; 09/12 01:05 05:58 | 08/12: 18:04 23:54; 08 ou 09/12: 01:05 05:58 | 08/12; retorno 08 ou 09/12 | L-084/085, LEIS.md:118–119; CORTES.md:820 | CADASTRO | Marcos reais |
+| 1003 | 0 ou 1 | 08/12 18:04 23:54; 09/12 01:05 05:58 | 08/12: 18:04 23:54; 08 ou 09/12: 01:05 05:58 | 08 ou 09/12 | L-084/085, LEIS.md:118–119; CORTES.md:820 | CADASTRO | Marcos reais |
+| 1004 | 1 ou 2 | 18/12 10:35 10:41 18:56; 19/12 00:00 01:00 06:55 | 18/12: 10:35 10:41 (a confirmar); 18/12: 18:56 00:00+1; 18 ou 19/12: 01:00 06:55 | 18/12; retorno 18 ou 19/12 | L-030/084/085, LEIS.md:78,118–119; CORTES.md:820 | BATIDA | Confirmar se o par de seis minutos foi trabalho; marcos da noite |
+| 1005 | 0 ou 1 | 18/12 18:56; 19/12 00:00 01:00 06:55 | 18/12: 18:56 00:00+1; 18 ou 19/12: 01:00 06:55 | 18 ou 19/12 | L-084/085, LEIS.md:118–119; CORTES.md:820 | CADASTRO | Marcos reais |
+| 1006 | 1 | 20/12 18:57; 21/12 01:01 02:01 06:51 | 20/12: 18:57 01:01+1; 20 ou 21/12: 02:01 06:51 | 20/12; retorno 20 ou 21/12 | L-084/085, LEIS.md:118–119; CORTES.md:820 | CADASTRO | Marcos reais |
+| 1007 | 1 | 22/12 18:55; 23/12 00:00 01:01 06:50 | 22/12: 18:55 00:00+1; 22 ou 23/12: 01:01 06:50 | 22/12; retorno 22 ou 23/12 | L-084/085, LEIS.md:118–119; CORTES.md:820 | CADASTRO | Marcos reais |
+| 1008 | 1 | 04/11 12:50 17:00 18:00 21:11 | 04/11: 12:50 17:00 18:00 21:11 | 04/11 | L-032/085, LEIS.md:82,119; CORTES.md:820 | DECIDIDO | |
+| 1009 | 1 | 23/08 09:58 14:58 15:53 18:04 | 23/08: 09:58 14:58 15:53 18:04 | 23/08 | L-032/084/085, LEIS.md:82,118–119; CORTES.md:820 | DECIDIDO | |
+| 1010 | 1 | 24/08 08:50 16:12 17:12 19:00 | 24/08: 08:50 16:12 17:12 19:00 | 24/08 | L-032/085, LEIS.md:82,119; CORTES.md:820 | DECIDIDO | |
+| 1011 | 1 | 06/11 07:44 14:41 15:41 15:50 | 06/11: 07:44 14:41 15:41 15:50 | 06/11 | L-032/085/087/115, LEIS.md:82,119,121,158; CORTES.md:820 | DECIDIDO | |
+| 1012 | 1 ou 2 | 05/12 17:00 21:31 22:31; 06/12 00:56 16:48 21:08 22:06; 07/12 00:52 | 05/12: 17:00 21:31 22:31 00:56+1; 06/12: 16:48 21:08 / 22:06 00:52+1 | 06/12 para os blocos da noite; 05/12 para 00:56 | L-084/085, LEIS.md:118–119; CORTES.md:820 | CADASTRO | Marcos reais de 06/12 |
+| 1013 | 1 | 17/12 19:24; 18/12 00:07 00:58 04:58 | 17/12: 19:24 00:07+1; 17 ou 18/12: 00:58 04:58 | 17/12; retorno 17 ou 18/12 | L-085/086/097, LEIS.md:117,119–120; CORTES.md:820,854 | LEI NAO RESPONDE | Critério de união em folga sem marcos |
+| 1014 | 1 ou 2 | 17/12 19:24; 18/12 00:07 00:58 04:58 19:25; 19/12 00:47 01:27 05:03 | 17/12: 19:24 00:07+1; 17 ou 18/12: 00:58 04:58; 18/12: 19:25 00:47+1 01:27+1 05:03+1 | 18/12 à noite; 17 ou 18/12 para o retorno da madrugada | L-085/086/097, LEIS.md:117,119–120; CORTES.md:820,854 | LEI NAO RESPONDE | Critério de união em folga sem marcos |
+| 1015 | 1 | 18/12 19:25; 19/12 00:47 01:27 05:03 19:25; 20/12 01:37 03:01 05:01 | 18/12: 19:25 00:47+1 01:27+1 05:03+1; 19/12: 19:25 01:37+1 03:01+1 05:01+1 | 19/12 à noite; madrugada pertence a 18/12 | L-084/085, LEIS.md:118–119; CORTES.md:820 | DECIDIDO | |
+| 1016 | 1 | 19/12 19:25; 20/12 01:37 03:01 05:01 19:20; 21/12 00:57 01:49 04:53 | 19/12: 19:25 01:37+1 03:01+1 05:01+1; 20/12: 19:20 00:57+1 01:49+1 04:53+1 | 20/12 à noite; madrugada pertence a 19/12 | L-084/085, LEIS.md:118–119; CORTES.md:820 | DECIDIDO | |
+| 1017 | 0 | 20/12 19:20; 21/12 00:57 01:49 04:53 | 20/12: 19:20 00:57+1 01:49+1 04:53+1; 21/12: nenhuma iniciada | 20/12 | L-030/085, LEIS.md:78,119; CORTES.md:820 | DECIDIDO | |
+| 1018 | 1 ou 2 | 09/09 07:01 12:01 13:00 19:00 | 09/09: 07:01 12:01 / 13:00 19:00 | 09/09 | L-085/086/097, LEIS.md:117,119–120; CORTES.md:820,854 | LEI NAO RESPONDE | Critério de união em folga sem marcos |
+| 1019 | 1 ou 2 | 06/12 09:15 15:02 15:50 19:59 | 06/12: 09:15 15:02 / 15:50 19:59 | 06/12 | L-085/086/097, LEIS.md:117,119–120; CORTES.md:820,854 | LEI NAO RESPONDE | Critério de união em folga sem marcos |
+| 1020 | 1 ou 2 | 08/11 12:55 17:00 18:00; 09/11 01:01 | 08/11: 12:55 17:00 / 18:00 01:01+1 | 08/11 | L-084/085, LEIS.md:118–119; CORTES.md:820 | CADASTRO | Marcos reais |
+| 1021 | 1 ou 2 | 22/11 12:55 17:00 18:00; 23/11 01:02 | 22/11: 12:55 17:00 / 18:00 01:02+1 | 22/11 | L-084/085, LEIS.md:118–119; CORTES.md:820 | CADASTRO | Marcos reais |
+| 1022 | 1 ou 2 | 06/12 12:55 17:00 18:06; 07/12 01:02 | 06/12: 12:55 17:00 / 18:06 01:02+1 | 06/12 | L-084/085, LEIS.md:118–119; CORTES.md:820 | CADASTRO | Marcos reais |
+| 1023 | 1 ou 2 | 20/12 12:55 17:00 18:00; 21/12 01:01 | 20/12: 12:55 17:00 / 18:00 01:01+1 | 20/12 | L-084/085, LEIS.md:118–119; CORTES.md:820 | CADASTRO | Marcos reais |
+| 1024 | 1 ou 2 | 18/11 13:20 14:18 18:07 19:07 22:38 | 18/11: [entrada?] 13:20 14:18 18:07 / 19:07 22:38 | 18/11 | L-030/087, LEIS.md:78,121; ENTRADA-ESQUECIDA, LEIS.md:652; CORTES.md:820 | BATIDA | Entrada anterior a 13:20 ou esclarecer saída retroativa; marcos reais |
+| 1025 | 1 ou 2 | 19/11 14:11 17:37 18:37 22:32 | 19/11: 14:11 17:37 / 18:37 22:32 | 19/11 | L-084/085, LEIS.md:118–119; CORTES.md:820 | CADASTRO | Marcos reais |
+| 1026 | 1 | 17/12 19:35; 18/12 00:00 01:00 05:00 19:34; 19/12 00:00 01:00 05:00 | 17/12: 19:35 00:00+1 01:00+1 05:00+1; 18/12: 19:34 00:00+1 01:00+1 05:00+1 | 18/12 à noite; madrugada pertence a 17/12 | L-032/085, LEIS.md:82,119; CORTES.md:820 | DECIDIDO | |
+| 1027 | 1 | 18/12 19:34; 19/12 00:00 01:00 05:00 19:31; 20/12 00:00 01:00 05:00 | 18/12: 19:34 00:00+1 01:00+1 05:00+1; 19/12: 19:31 00:00+1; 19 ou 20/12: 01:00 05:00 | 19/12; retorno 19 ou 20/12 | L-085/086/097, LEIS.md:117,119–120; CORTES.md:820,854 | LEI NAO RESPONDE | Critério de união em folga sem marcos |
+| 1028 | 1 ou 2 | 19/12 19:31; 20/12 00:00 01:00 05:00 19:34; 21/12 00:00 01:00 05:00 | 19/12: 19:31 00:00+1; 19 ou 20/12: 01:00 05:00; 20/12: 19:34 00:00+1 01:00+1 05:00+1 | 20/12 à noite; 19 ou 20/12 para o retorno da madrugada | L-085/086/097, LEIS.md:117,119–120; CORTES.md:820,854 | LEI NAO RESPONDE | Critério de união em folga sem marcos |
+| 1029 | 1 | 20/12 19:34; 21/12 00:00 01:00 05:00 19:34; 22/12 00:00 01:00 05:00 | 20/12: 19:34 00:00+1 01:00+1 05:00+1; 21/12: 19:34 00:00+1 01:00+1 05:00+1 | 21/12 à noite; madrugada pertence a 20/12 | L-032/085, LEIS.md:82,119; CORTES.md:820 | DECIDIDO | |
+| 1030 | 0 | 21/12 19:34; 22/12 00:00 01:00 05:00 | 21/12: 19:34 00:00+1 01:00+1 05:00+1; 22/12: nenhuma iniciada | 21/12 | L-085, LEIS.md:119; CORTES.md:820 | DECIDIDO | |
+| 1031 | 2, se unidos os pares da manhã | 28/08 00:00 05:00 06:00 08:00 22:00; 29/08 02:00 03:00 06:00 | 28/08: 00:00 05:00 / 06:00 08:00; 28/08: 22:00 02:00+1 03:00+1 06:00+1 | 28/08 para ambos os conjuntos, pela troca de vínculo e descanso de 14h | L-132/084/085, LEIS.md:155,118–119; CORTES.md:820 | CADASTRO | Marcos da jornada da manhã no V2 para confirmar sua unidade |
+| 1032 | 1 | 01/12 06:02 16:53 17:53 18:00 | 01/12: 06:02 16:53 17:53 18:00 | 01/12 | L-032/085/115, LEIS.md:82,119,158; CORTES.md:820 | DECIDIDO | |
+| 1033 | 1 ou 2 | 23/08 08:57 13:05 13:58 17:18 | 23/08: 08:57 13:05 / 13:58 17:18 | 23/08 | L-084/085, LEIS.md:118–119; CORTES.md:511,820 | CADASTRO | Marcos reais |
+| 1034 | 1 ou 2 | 06/09 08:59 13:01 13:57 17:20 | 06/09: 08:59 13:01 / 13:57 17:20 | 06/09 | L-084/085, LEIS.md:118–119; CORTES.md:511,820 | CADASTRO | Marcos reais |
+| 1035 | 1 ou 2 | 20/09 09:08 13:00 13:59 17:21 | 20/09: 09:08 13:00 / 13:59 17:21 | 20/09 | L-084/085, LEIS.md:118–119; CORTES.md:511,820 | CADASTRO | Marcos reais |
+| 1036 | 1 ou 2 | 04/10 06:58 12:00 12:57 14:59 19:00 | 04/10: 06:58 12:00 12:57 14:59 ou 19:00; papel da outra batida indeterminado | 04/10 | L-030/085/087/115, LEIS.md:78,119,121,158 | BATIDA | Qual saída fecha a jornada; confirmar batida extra ou entrada faltante |
+| 1037 | 1 ou 2 | 18/10 09:01 12:59 13:59 17:17 | 18/10: 09:01 12:59 / 13:59 17:17 | 18/10 | L-084/085, LEIS.md:118–119; CORTES.md:511,820 | CADASTRO | Marcos reais |
+| 1038 | 1 ou 2 | 01/11 08:56 13:01 14:01 17:23 | 01/11: 08:56 13:01 / 14:01 17:23 | 01/11 | L-084/085, LEIS.md:118–119; CORTES.md:511,820 | CADASTRO | Marcos reais |
+| 1039 | 1 ou 2 | 15/11 08:57 13:02 13:58 17:20 | 15/11: 08:57 13:02 / 13:58 17:20 | 15/11 | L-084/085, LEIS.md:118–119; CORTES.md:511,820 | CADASTRO | Marcos reais |
+| 1040 | 1 ou 2 | 29/11 08:59 13:01 13:59 17:22 | 29/11: 08:59 13:01 / 13:59 17:22 | 29/11 | L-084/085, LEIS.md:118–119; CORTES.md:511,820 | CADASTRO | Marcos reais |
+| 1041 | 1 ou 2 | 13/12 08:58 13:00 13:58 17:20 | 13/12: 08:58 13:00 / 13:58 17:20 | 13/12 | L-084/085, LEIS.md:118–119; CORTES.md:511,820 | CADASTRO | Marcos reais |
+| 1042 | 1 ou 2 | 19/12 21:58; 20/12 08:59 12:59 14:29 17:25 | 20/12: 08:59 12:59 / 14:29 17:25 | 20/12 | L-084/085, LEIS.md:118–119; CORTES.md:511,820 | CADASTRO | Marcos reais |
+| 1043 | 1 ou 2 | 16/09 08:00 12:22 13:22 16:21 | 16/09: 08:00 12:22 / 13:22 16:21 | 16/09 | L-084/085, LEIS.md:118–119; CORTES.md:511,820 | CADASTRO | Marcos reais |
+| 1044 | 1 ou 2 | 17/09 07:57 12:20 13:20 16:20 | 17/09: 07:57 12:20 / 13:20 16:20 | 17/09 | L-084/085, LEIS.md:118–119; CORTES.md:511,820 | CADASTRO | Marcos reais |
+| 1045 | 1 ou 2 | 22/09 07:59 12:16 13:16 16:20 | 22/09: 07:59 12:16 / 13:16 16:20 | 22/09 | L-084/085, LEIS.md:118–119; CORTES.md:511,820 | CADASTRO | Marcos reais |
+| 1046 | 1 ou 2 | 23/09 08:00 12:31 13:27 16:25 | 23/09: 08:00 12:31 / 13:27 16:25 | 23/09 | L-084/085, LEIS.md:118–119; CORTES.md:511,820 | CADASTRO | Marcos reais |
+| 1047 | 1 ou 2 | 25/09 07:57 12:28 13:28 16:22 | 25/09: 07:57 12:28 / 13:28 16:22 | 25/09 | L-084/085, LEIS.md:118–119; CORTES.md:511,820 | CADASTRO | Marcos reais |
+| 1048 | 1 ou 2 | 28/09 07:57 12:13 13:14 16:23 | 28/09: 07:57 12:13 / 13:14 16:23 | 28/09 | L-084/085, LEIS.md:118–119; CORTES.md:511,820 | CADASTRO | Marcos reais |
+| 1049 | 1 ou 2 | 29/09 07:59 12:37 13:37 16:25 | 29/09: 07:59 12:37 / 13:37 16:25 | 29/09 | L-084/085, LEIS.md:118–119; CORTES.md:511,820 | CADASTRO | Marcos reais |
+| 1050 | 1 ou 2 | 04/10 08:59 13:06 14:08 16:26 | 04/10: 08:59 13:06 / 14:08 16:26 | 04/10 | L-084/085, LEIS.md:118–119; CORTES.md:511,820 | CADASTRO | Marcos reais |
+| 1051 | 1 ou 2 | 05/10 07:59 12:17 13:17 16:21 | 05/10: 07:59 12:17 / 13:17 16:21 | 05/10 | L-084/085, LEIS.md:118–119; CORTES.md:511,820 | CADASTRO | Marcos reais |
+| 1052 | 1 ou 2 | 06/10 08:02 12:13 13:13 16:21 | 06/10: 08:02 12:13 / 13:13 16:21 | 06/10 | L-084/085, LEIS.md:118–119; CORTES.md:511,820 | CADASTRO | Marcos reais |
+| 1053 | 1 ou 2 | 08/10 07:58 12:10 13:11 16:21 | 08/10: 07:58 12:10 / 13:11 16:21 | 08/10 | L-084/085, LEIS.md:118–119; CORTES.md:511,820 | CADASTRO | Marcos reais |
+| 1054 | 1 ou 2 | 14/10 08:01 12:23 13:25 16:23 | 14/10: 08:01 12:23 / 13:25 16:23 | 14/10 | L-084/085, LEIS.md:118–119; CORTES.md:511,820 | CADASTRO | Marcos reais |
+| 1055 | 1 ou 2 | 17/10 07:59 12:40 13:40 16:24 | 17/10: 07:59 12:40 / 13:40 16:24 | 17/10 | L-084/085, LEIS.md:118–119; CORTES.md:511,820 | CADASTRO | Marcos reais |
+| 1056 | 1 ou 2 | 22/10 08:05 13:21 14:20 16:22 | 22/10: 08:05 13:21 / 14:20 16:22 | 22/10 | L-084/085, LEIS.md:118–119; CORTES.md:511,820 | CADASTRO | Marcos reais |
+| 1057 | 1 ou 2 | 24/10 07:56 12:24 13:22 16:20 | 24/10: 07:56 12:24 / 13:22 16:20 | 24/10 | L-084/085, LEIS.md:118–119; CORTES.md:511,820 | CADASTRO | Marcos reais |
+| 1058 | 1 ou 2 | 28/10 07:59 12:26 13:26 16:20 | 28/10: 07:59 12:26 / 13:26 16:20 | 28/10 | L-084/085, LEIS.md:118–119; CORTES.md:511,820 | CADASTRO | Marcos reais |
+| 1059 | 1 ou 2 | 30/10 07:57 12:26 13:25 16:25 | 30/10: 07:57 12:26 / 13:25 16:25 | 30/10 | L-084/085, LEIS.md:118–119; CORTES.md:511,820 | CADASTRO | Marcos reais |
+| 1060 | 1 ou 2 | 31/10 05:55 12:38 13:35 14:27 | 31/10: 05:55 12:38 / 13:35 14:27 | 31/10 | L-084/085, LEIS.md:118–119; CORTES.md:511,820 | CADASTRO | Marcos reais |
+| 1061 | 1 ou 2 | 09/11 07:58 12:16 13:17 16:23 | 09/11: 07:58 12:16 / 13:17 16:23 | 09/11 | L-084/085, LEIS.md:118–119; CORTES.md:511,820 | CADASTRO | Marcos reais |
+| 1062 | 1 ou 2 | 18/11 07:58 12:55 13:54 16:23 | 18/11: 07:58 12:55 / 13:54 16:23 | 18/11 | L-084/085, LEIS.md:118–119; CORTES.md:511,820 | CADASTRO | Marcos reais |
+| 1063 | 1 ou 2 | 27/11 08:05 12:10 13:13 16:27 | 27/11: 08:05 12:10 / 13:13 16:27 | 27/11 | L-084/085, LEIS.md:118–119; CORTES.md:511,820 | CADASTRO | Marcos reais |
+
+### Contagem por balde
+
+Contagem derivada da tabela e dos identificadores anonimizados de `x_1_ficha.md`.
+
+| Balde | Casos | Pessoas distintas |
+|---|---:|---:|
+| DECIDIDO | 11 | 7 |
+| BATIDA | 3 | 3 |
+| CADASTRO | 43 | 9 |
+| LEI NAO RESPONDE | 6 | 4 |
+| **Total** | **63** | **18** |
+
+Uma pessoa pode aparecer em mais de um balde.
+
+### Perguntas de lei
+
+1. **Folga trabalhada sem marcos:** qual critério determina se dois pares com vão inferior a 11 horas compõem uma única jornada? Casos 1013, 1014, 1018, 1019, 1027 e 1028 — **4 pessoas**. LEIS.md:119–120; CORTES.md:820.
+2. **Cadastro divergente:** enquanto ambas as pontas estiverem afastadas dos marcos, qual critério permite decidir a união dos blocos? Casos 1001–1003, 1005–1007, 1012, 1020–1023, 1025, 1031, 1033–1035 e 1037–1063 — **9 pessoas**. LEIS.md:118; CORTES.md:820.
+3. **Par curto antes do plantão:** se confirmado como trabalho, como contar o par separado por descanso inferior a 11 horas quando a jornada conjunta excede o limite? Caso 1004 — **1 pessoa**. CORTES.md:820.
+
+**Cobertura:** 63 de 63 casos respondidos. Nenhum arquivo criado, editado ou apagado. O parecer está entregue no chat em formato de `r.md`.
+
+## 26/12 04:36 · sessao 1b4a32267157 · HAIKU-OPERADOR-PERGUNTA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir RED, mutante e suite | onde: app/templates/core/_copiloto.html:181
+
+**Antes**
+```javascript
+link.prepend(document.getElementById('hx-ia-icone-pdf').content.cloneNode(true));
+```
+
+**Depois**
+```javascript
+link.prepend(document.getElementById('hx-ia-icone-pdf').content.firstElementChild.cloneNode(true));
+```
+
+A clonagem agora insere somente o SVG, excluindo a quebra de linha presente após `</svg>`. O `textContent` fica exatamente `PDF` (app/templates/core/_icone_pdf.html:4 e app/templates/core/_copiloto.html:176-181).
+
+**E2-3:** nenhuma outra clonagem de conteúdo de template com include na casca (app/templates/core/_copiloto.html:35,57,181).
+
+**Mutante:** retirar `.firstElementChild` da linha 181 restaura `'\nPDF'`, contrariando a igualdade exigida em app/core/tests/test_smoke_clique_ia_perguntar.py:250-251.
+
+Diff restrito a uma linha. GREEN e execução do mutante [nao verificado].
+
+## 26/12 04:35 · sessao 915c73999b6e · HAIKU-OPERADOR-PERGUNTA · leitura · origem=Code
+
+RESUMO: achado | proximo: executar os mutantes individualmente | onde: app/core/ia_catalogo.py:556
+
+```json
+[
+{"n":"a01_leitor_nulo","arquivo":"app/core/ia_catalogo.py","de":"        'leitor': _ler_ausencias,","para":"        'leitor': None,","testes":["core.tests.test_ia_catalogo"],"por_que_muda":"O assunto ausência fica sem leitor executável (app/core/ia_catalogo.py:585)."},
+{"n":"a02_sem_filtros","arquivo":"app/core/ia_catalogo.py","de":"        'filtros': {**dict.fromkeys(RECORTES_PESSOA), 'tipo': _tipos_de_ausencia,\n                    'situacao': SITUACOES_AUSENCIA},","para":"        'filtros': {},","testes":["core.tests.test_ia_catalogo"],"por_que_muda":"O assunto ausência perde todos os filtros declarados (app/core/ia_catalogo.py:589)."},
+{"n":"a03_sem_colunas","arquivo":"app/core/ia_catalogo.py","de":"        'colunas': {'pessoa': 'Pessoa', 'tipo': 'Tipo', 'data': 'Data', 'data_fim': 'Data final',\n                    'dias': 'Dias', 'dias_no_periodo': 'Dias no período', 'situacao': 'Situação', 'documento': 'Documento'},","para":"        'colunas': (),","testes":["core.tests.test_ia_catalogo"],"por_que_muda":"O assunto ausência perde as colunas declaradas (app/core/ia_catalogo.py:591)."},
+{"n":"a04_acao_fantasma","arquivo":"app/core/ia_acoes.py","de":"    'ausencia': 'ver_ausencias',","para":"    'fantasma': 'ver_ausencias',","testes":["core.tests.test_ia_catalogo"],"por_que_muda":"O assunto ausência perde a ação correspondente (app/core/ia_acoes.py:54)."},
+{"n":"a05_acao_qualquer","arquivo":"app/core/ia_catalogo.py","de":"    faltam = [ACOES_CATALOGO[a] for a in assuntos if not tem_acao(user, ACOES_CATALOGO[a])]","para":"    faltam = [] if tem_acao(user, *(ACOES_CATALOGO[a] for a in assuntos)) else list(ACOES_CATALOGO.values())","testes":["core.tests.test_ia_catalogo","core.tests.test_ia_catalogo_chat"],"por_que_muda":"Uma única ação autorizada permite consultar assuntos combinados (app/core/ia_catalogo.py:822)."},
+{"n":"a06_sem_acao","arquivo":"app/core/ia_catalogo.py","de":"    faltam = [ACOES_CATALOGO[a] for a in assuntos if not tem_acao(user, ACOES_CATALOGO[a])]","para":"    faltam = []","testes":["core.tests.test_ia_catalogo","core.tests.test_ia_catalogo_chat","core.tests.test_ia_catalogo_arquivo"],"por_que_muda":"A consulta ignora as ações exigidas por assunto (app/core/ia_catalogo.py:822)."},
+{"n":"a07_todos_visiveis","arquivo":"app/core/ia_catalogo.py","de":"    visiveis = get_colaboradores_visiveis(user)","para":"    visiveis = get_colaboradores_visiveis(user).model.objects.all()","testes":["core.tests.test_ia_catalogo","core.tests.test_ia_catalogo_chat","core.tests.test_ia_catalogo_arquivo"],"por_que_muda":"A consulta inclui colaboradores fora do universo autorizado (app/core/ia_catalogo.py:840)."},
+{"n":"a08_parecidos_globais","arquivo":"app/core/ia_catalogo.py","de":"            semelhantes = parecidos(termos[ausentes[0]], visiveis=visiveis)","para":"            semelhantes = parecidos(termos[ausentes[0]])","testes":["core.tests.test_ia_catalogo","core.tests.test_ia_catalogo_chat"],"por_que_muda":"A busca de nomes semelhantes perde a restrição de visibilidade (app/core/ia_catalogo.py:879)."},
+{"n":"a09_sem_recorte","arquivo":"app/core/ia_catalogo.py","de":"        if chave in recorte:","para":"        if False:","testes":["core.tests.test_ia_catalogo"],"por_que_muda":"Empresa, praça e posto deixam de limitar a consulta (app/core/ia_catalogo.py:843)."},
+{"n":"a10_escolhas_perdidas","arquivo":"app/core/ia_catalogo.py","de":"                'pendencia': {'pedido': guardado, 'escolhas': {k: p.pk for k, p in resolvidas.items()}}}","para":"                'pendencia': {'pedido': guardado, 'escolhas': {}}}","testes":["core.tests.test_ia_catalogo","core.tests.test_ia_catalogo_chat"],"por_que_muda":"O desempate perde as pessoas já resolvidas no pedido pendente (app/core/ia_catalogo.py:890)."},
+{"n":"a11_fim_recente","arquivo":"app/core/ia_catalogo.py","de":"            if mes or (sentido == 'recente' and inicio <= hoje) or (sentido == 'proximo' and inicio >= hoje):","para":"            if mes or (sentido == 'recente' and fim <= hoje) or (sentido == 'proximo' and inicio >= hoje):","testes":["core.tests.test_ia_catalogo"],"por_que_muda":"Um período relativo em curso passa a ser deslocado para trás (app/core/ia_catalogo.py:98)."},
+{"n":"a12_medicos_fixos","arquivo":"app/core/ia_catalogo.py","de":"    tipos_medicos = set(CAT.TIPOS_MEDICOS)","para":"    tipos_medicos = {'atestado', 'atestado_inss', 'declaracao'}","testes":["core.tests.test_ia_catalogo","core.tests.test_ia_catalogo_arquivo"],"por_que_muda":"Novos tipos médicos cadastrados ficam fora da consulta agregada (app/core/ia_catalogo.py:184)."},
+{"n":"a13_raiz_pk","arquivo":"app/core/ia_catalogo.py","de":"    raiz_id = Coalesce('documento_referencia_id', 'pk', output_field=BigIntegerField())","para":"    raiz_id = Coalesce('pk', 'documento_referencia_id', output_field=BigIntegerField())","testes":["core.tests.test_ia_catalogo","core.tests.test_ia_catalogo_arquivo"],"por_que_muda":"Cada registro ganha a própria raiz, desfazendo o agrupamento de registros filhos (app/core/ia_catalogo.py:194)."},
+{"n":"a14_historico_bruto","arquivo":"app/core/ia_catalogo.py","de":"    historico = (ausencias_do_dp(date.min, date.max).filter(colaborador_id__in=ids)","para":"    historico = (Ausencia.objects.all().filter(colaborador_id__in=ids)","testes":["core.tests.test_ia_catalogo","core.tests.test_ia_catalogo_arquivo"],"por_que_muda":"O histórico das raízes inclui registros que o DP exclui (app/core/ia_catalogo.py:196)."},
+{"n":"a15_projecao_total","arquivo":"app/core/ia_catalogo.py","de":"    return {c: valores[c]() for c in colunas}","para":"    return {c: valores[c]() for c in valores}","testes":["core.tests.test_ia_catalogo","core.tests.test_ia_catalogo_arquivo","core.tests.test_ia_catalogo_chat"],"por_que_muda":"A projeção avalia e devolve todas as chaves disponíveis nos leitores (app/core/ia_catalogo.py:141)."},
+{"n":"a16_auditoria_frouxa","arquivo":"app/core/ia_catalogo.py","de":"                  ator=user, estrito=True)","para":"                  ator=None, estrito=False)","testes":["core.tests.test_ia_catalogo","core.tests.test_ia_catalogo_chat","core.tests.test_ia_catalogo_arquivo"],"por_que_muda":"A auditoria perde o ator e a exigência estrita (app/core/ia_catalogo.py:796)."},
+{"n":"a17_colunas_opcionais","trocas":[{"arquivo":"app/core/ia_catalogo.py","de":"        if not _lista_de_textos(colunas) or not colunas or len(colunas) != len(set(colunas)):","para":"        if not _lista_de_textos(colunas) or len(colunas) != len(set(colunas)):"},{"arquivo":"app/core/ia_catalogo.py","de":"        if set(colunas) - set.union(*disponiveis) or any(not set(colunas).intersection(c) for c in disponiveis):","para":"        if set(colunas) - set.union(*disponiveis):"},{"arquivo":"app/core/ia_catalogo.py","de":"        selecionadas = [c for c in (colunas if colunas is not None else item['colunas']) if c in item['colunas']","para":"        selecionadas = [c for c in (colunas or item['colunas']) if c in item['colunas']"}],"testes":["core.tests.test_ia_catalogo","core.tests.test_ia_catalogo_arquivo"],"por_que_muda":"A consulta aceita lista vazia ou assunto sem coluna solicitada (app/core/ia_catalogo.py:778,782,899)."},
+{"n":"a18_busca_ampla","arquivo":"app/core/ia_catalogo.py","de":"        marcadores[marca] = Exists(qs_colaborador(termo.strip(), visiveis=visiveis).filter(pk=OuterRef('pk')))","para":"        marcadores[marca] = Exists(qs_colaborador(termo.strip()).filter(pk=OuterRef('pk')))","testes":["core.tests.test_ia_catalogo"],"por_que_muda":"A busca passa a aceitar matrícula e referência além de nome ou CPF (app/core/ia_catalogo.py:806; app/core/busca.py:133)."},
+{"n":"a19_zero_mudo","arquivo":"app/core/ia_catalogo.py","de":"    return {'frase': frase, 'totais': totais, 'linhas': linhas, 'colunas': colunas,","para":"    return {'frase': frase if n else '', 'totais': totais, 'linhas': linhas, 'colunas': colunas,","testes":["core.tests.test_ia_catalogo"],"por_que_muda":"O resultado de zero lançamentos omite a frase explicativa (app/core/ia_catalogo.py:274)."},
+{"n":"a20_historico_por_pessoa","arquivo":"app/core/ia_catalogo.py","de":"    for a in historico:","para":"    for a in (a for p in pessoas for a in historico.filter(colaborador_id=p.pk)):","testes":["core.tests.test_ia_catalogo"],"por_que_muda":"O histórico passa a ser consultado individualmente por pessoa (app/core/ia_catalogo.py:202)."},
+{"n":"b01_ferias_tipo","arquivo":"app/core/ia_catalogo.py","de":"            **{codigo: rotulo for codigo, rotulo in CAT.choices_vigentes() if codigo != 'ferias'}}","para":"            **{codigo: rotulo for codigo, rotulo in CAT.choices_vigentes()}}","testes":["core.tests.test_ia_catalogo"],"por_que_muda":"Férias passa a ser aceito como tipo de ausência (app/core/ia_catalogo.py:580)."},
+{"n":"b02_nomes_no_recorte","arquivo":"app/core/ia_catalogo.py","de":"def _quem(pessoas, recorte, citadas, *, quantidade=None):\n    if citadas:\n        return ', '.join(p.nome for p in pessoas)","para":"def _quem(pessoas, recorte, citadas, *, quantidade=None):\n    if True:\n        return ', '.join(p.nome for p in pessoas)","testes":["core.tests.test_ia_catalogo"],"por_que_muda":"Recortes coletivos passam a enumerar nomes na frase (app/core/ia_catalogo.py:148)."},
+{"n":"b03_ferias_sem_janela","arquivo":"app/core/ia_catalogo.py","de":"    agendamentos = ferias_na_janela(de, ate, por_pessoa)","para":"    agendamentos = AgendamentoFerias.objects.filter(periodo_aquisitivo__colaborador_id__in=por_pessoa)","testes":["core.tests.test_ia_catalogo"],"por_que_muda":"Agendamentos fora da janela ou cancelados passam a ser lidos (app/core/ia_catalogo.py:281)."},
+{"n":"b04_sem_situacao_ferias","arquivo":"app/core/ia_catalogo.py","de":"    if 'situacao_ferias' in recorte:\n        agendamentos = agendamentos.filter(status=recorte['situacao_ferias'])\n","para":"","testes":["core.tests.test_ia_catalogo"],"por_que_muda":"O filtro de situação de férias deixa de selecionar os agendamentos (app/core/ia_catalogo.py:285)."},
+{"n":"b05_saldo_zero","arquivo":"app/core/ia_catalogo.py","de":"                           'saldo_negativo': s['saldo_negativo'],","para":"                           'saldo_negativo': 0,","testes":["core.tests.test_ia_catalogo"],"por_que_muda":"A consulta apresenta saldo negativo sempre zerado (app/core/ia_catalogo.py:311)."},
+{"n":"b06_periodo_mais_novo","arquivo":"app/core/ia_catalogo.py","de":"            antigo, _, _, _ = defaults_ferias(p, periodos=s['periodos'])","para":"            antigo = next((pa for pa in reversed(s['periodos']) if pa.dias_saldo > 0), None)","testes":["core.tests.test_ia_catalogo"],"por_que_muda":"O saldo de férias passa a priorizar o período positivo mais novo (app/core/ia_catalogo.py:309; app/ferias/situacao.py:151)."},
+{"n":"b07_saldo_coletivo","arquivo":"app/core/ia_catalogo.py","de":"    if citadas or 'posto' in recorte:","para":"    if True:","testes":["core.tests.test_ia_catalogo"],"por_que_muda":"O saldo individual é calculado para qualquer recorte coletivo (app/core/ia_catalogo.py:306)."},
+{"n":"b08_escala_hoje","arquivo":"app/core/ia_catalogo.py","de":"        vinculos = vinculos_dos_dias((cid, date.fromordinal(d)) for cid, dias in dias_bloco.items() for d in dias)","para":"        vigentes = vinculos_do_dia_carregado(dias_bloco, hoje)\n        vinculos = {(cid, date.fromordinal(d)): vigentes[cid] for cid, dias in dias_bloco.items() for d in dias}","testes":["core.tests.test_ia_catalogo","core.tests.test_ia_catalogo_arquivo"],"por_que_muda":"Todos os dias do histórico recebem o vínculo vigente hoje (app/core/ia_catalogo.py:352)."},
+{"n":"b09_sem_uniao_trechos","arquivo":"app/core/ia_catalogo.py","de":"                if anteriores and anteriores[-1][0] == ec:","para":"                if False:","testes":["core.tests.test_ia_catalogo"],"por_que_muda":"Trechos contínuos são separados na fronteira entre lotes (app/core/ia_catalogo.py:361)."},
+{"n":"b10_uniao_por_modelo","arquivo":"app/core/ia_catalogo.py","de":"                if anteriores and anteriores[-1][0] == ec:","para":"                if anteriores and getattr(anteriores[-1][0], 'tipo_escala_id', None) == getattr(ec, 'tipo_escala_id', None):","testes":["core.tests.test_ia_catalogo"],"por_que_muda":"Vínculos diferentes com o mesmo modelo passam a formar um único trecho (app/core/ia_catalogo.py:361)."},
+{"n":"b11_escala_gerador","arquivo":"app/core/ia_catalogo.py","de":"    if 'escala' in colunas:\n        vinculos = vinculos_do_dia_carregado([p.pk for p in selecionadas], hoje)\n        acessores['escala'] = lambda p: _nome_escala(vinculos[p.pk])\n","para":"","testes":["core.tests.test_ia_catalogo"],"por_que_muda":"A escala cadastral volta ao acessor padrão do Gerador (app/core/ia_catalogo.py:401)."},
+{"n":"b12_sem_situacao_cadastro","arquivo":"app/core/ia_catalogo.py","de":"    selecionadas = [p for p in pessoas if 'situacao_cadastro' not in recorte or p.situacao == recorte['situacao_cadastro']]","para":"    selecionadas = pessoas","testes":["core.tests.test_ia_catalogo"],"por_que_muda":"A situação de cadastro deixa de filtrar as pessoas (app/core/ia_catalogo.py:398)."},
+{"n":"b13_colunas_privadas","arquivo":"app/core/ia_catalogo.py","de":"        'colunas': {'matricula': 'Matrícula', 'nome': 'Nome', 'empresa': 'Empresa', 'posto': 'Posto',\n                    'escala': 'Escala', 'sistema': 'Plataforma', 'situacao': 'Situação', 'admissao': 'Admissão'},","para":"        'colunas': {'matricula': 'Matrícula', 'nome': 'Nome', 'empresa': 'Empresa', 'posto': 'Posto',\n                    'escala': 'Escala', 'sistema': 'Plataforma', 'situacao': 'Situação', 'admissao': 'Admissão', 'cpf': 'CPF', 'telefone': 'Telefone'},","testes":["core.tests.test_ia_catalogo","core.tests.test_ia_catalogo_arquivo"],"por_que_muda":"CPF e telefone passam a ser colunas autorizadas (app/core/ia_catalogo.py:619)."},
+{"n":"b14_nome_direto","arquivo":"app/core/ia_catalogo.py","de":"    acessores = {k: a for k, _, a in _COLS_COLAB if k in colunas}","para":"    acessores = {k: a for k, _, a in _COLS_COLAB if k in colunas}\n    if 'nome' in colunas:\n        acessores['nome'] = lambda p: p.nome","testes":["core.tests.test_ia_catalogo"],"por_que_muda":"A leitura de nome ignora o acessor fornecido pelo Gerador, inclusive quando substituído (app/core/ia_catalogo.py:399; app/core/tests/test_ia_catalogo.py:538)."},
+{"n":"b15_sem_acao","arquivo":"app/core/ia_catalogo.py","de":"    faltam = [ACOES_CATALOGO[a] for a in assuntos if not tem_acao(user, ACOES_CATALOGO[a])]","para":"    faltam = []","testes":["core.tests.test_ia_catalogo","core.tests.test_ia_catalogo_chat","core.tests.test_ia_catalogo_arquivo"],"por_que_muda":"A consulta composta ignora a checagem das ações (app/core/ia_catalogo.py:822)."},
+{"n":"b16_filtro_outro_assunto","arquivo":"app/core/ia_catalogo.py","de":"            regra = CATALOGO[assunto]['filtros'].get(k)","para":"            regra = CATALOGO[assunto]['filtros'].get(k, ())","testes":["core.tests.test_ia_catalogo"],"por_que_muda":"Filtros válidos para apenas um assunto passam a impedir pedidos combinados (app/core/ia_catalogo.py:761)."},
+{"n":"b17_todos_colaboradores","arquivo":"app/core/ia_catalogo.py","de":"    visiveis = get_colaboradores_visiveis(user)","para":"    visiveis = Colaborador.objects.all()","testes":["core.tests.test_ia_catalogo","core.tests.test_ia_catalogo_chat","core.tests.test_ia_catalogo_arquivo"],"por_que_muda":"A consulta inclui colaboradores fora do universo visível (app/core/ia_catalogo.py:840)."},
+{"n":"b18_sem_select_related","trocas":[{"arquivo":"app/core/ia_catalogo.py","de":"    for p in visiveis.select_related('empresa', 'posto__praca').annotate(**marcadores).filter(algum).order_by('nome', 'pk'):","para":"    for p in visiveis.annotate(**marcadores).filter(algum).order_by('nome', 'pk'):"},{"arquivo":"app/core/ia_catalogo.py","de":"        pessoas = list(visiveis.select_related('empresa', 'posto__praca').order_by('nome', 'pk'))","para":"        pessoas = list(visiveis.order_by('nome', 'pk'))"}],"testes":["core.tests.test_ia_catalogo"],"por_que_muda":"A busca deixa de carregar empresa, posto e praça em conjunto (app/core/ia_catalogo.py:809,894)."},
+{"n":"b19_todas_chaves","arquivo":"app/core/ia_catalogo.py","de":"    return {c: valores[c]() for c in colunas}","para":"    return {c: valores[c]() for c in valores}","testes":["core.tests.test_ia_catalogo","core.tests.test_ia_catalogo_chat","core.tests.test_ia_catalogo_arquivo"],"por_que_muda":"O leitor avalia e devolve colunas que não foram pedidas (app/core/ia_catalogo.py:141)."},
+{"n":"b20_nova_coluna","arquivo":"app/relatorios/views.py","de":"_COLS_COLAB = [","para":"_COLS_COLAB = [\n    ('nova_coluna', 'Nova coluna', lambda c: c.nome),","testes":["core.tests.test_ia_catalogo"],"por_que_muda":"O Gerador passa a ter uma coluna sem decisão correspondente no catálogo (app/relatorios/views.py:1394)."},
+{"n":"c01_sem_gate_conselho","arquivo":"app/core/ia_catalogo.py","de":"    if faltam or (uma_pessoa and len(termos) != 1):\n","para":"    if False:\n","testes":["core.tests.test_ia_catalogo","core.tests.test_ia_catalogo_chat","core.tests.test_ia_catalogo_arquivo"],"por_que_muda":"Permite executar assuntos sem autorização ou com quantidade inválida de pessoas (app/core/ia_catalogo.py:824)."},
+{"n":"c02_propostas_da_frota","arquivo":"app/core/ia_catalogo.py","de":"    leitura = propostas(hoje=hoje, colaborador_id=pessoa.pk)\n","para":"    leitura = propostas(hoje=hoje)\n","testes":["core.tests.test_ia_catalogo"],"por_que_muda":"Calcula as propostas de toda a frota antes de filtrar a pessoa (app/core/ia_catalogo.py:425)."},
+{"n":"c03_percentual_trocado","arquivo":"app/core/ia_catalogo.py","de":"            frase += (f'Escala atual do vínculo analisado: {atual}, {p[\"casa_hoje\"]}% dos dias batidos coincidem. '\n","para":"            frase += (f'Escala atual do vínculo analisado: {atual}, {p[\"casaria\"]}% dos dias batidos coincidem. '\n","testes":["core.tests.test_ia_catalogo"],"por_que_muda":"Exibe o percentual simulado como se fosse o atual (app/core/ia_catalogo.py:457)."},
+{"n":"c04_acao_sem_gate","arquivo":"app/core/ia_catalogo.py","de":"            if tem_acao(user, INTENCOES['aplicar_proposta_escala']['gate']):\n","para":"            if True:\n","testes":["core.tests.test_ia_catalogo"],"por_que_muda":"Oferece a correção da escala sem exigir a permissão de escrita (app/core/ia_catalogo.py:469)."},
+{"n":"c05_acao_grade","arquivo":"app/core/ia_catalogo.py","de":"        if p['tipo'] == 'grade_por_dia':\n","para":"        if p['tipo'] == 'grade_por_dia':\n            resultado['acao'] = 'aplicar_proposta_escala'\n","testes":["core.tests.test_ia_catalogo"],"por_que_muda":"Oferece aplicação automática para proposta cuja grade exige conferência (app/core/ia_catalogo.py:446)."},
+{"n":"c06_ultima_proposta","arquivo":"app/core/ia_catalogo.py","de":"        p = abertas[0]\n","para":"        p = abertas[-1]\n","testes":["core.tests.test_ia_catalogo"],"por_que_muda":"Escolhe a última proposta aberta (app/core/ia_catalogo.py:429)."},
+{"n":"c07_escala_melhor","arquivo":"app/core/ia_catalogo.py","de":"        frase += ' Nenhuma sugestão está aberta para esta pessoa.'\n","para":"        frase += ' A escala atual é a melhor para esta pessoa.'\n","testes":["core.tests.test_ia_catalogo","core.tests.test_ia_catalogo_chat"],"por_que_muda":"Converte a ausência de proposta aberta em afirmação de que a escala atual é a melhor (app/core/ia_catalogo.py:490)."},
+{"n":"c08_sem_achados","arquivo":"app/core/ia_catalogo.py","de":"        if d['troca_de_ritmo']:\n            frase += f' Houve troca de ritmo desde {_texto_valor(d[\"troca_de_ritmo\"][\"data\"])}.'\n        if template and template['sem_folga_cadastrada']:\n            frase += ' Escala sem folga cadastrada.'\n        if d['pausa_nao_cadastrada']:\n            frase += ' Escala sem pausa cadastrada.'\n","para":"","t
+
+[truncado em 20000 de 52734 caracteres]
 
 ## 26/12 04:33 · sessao 7d0d7b4d19ba · - · - · origem=Ronald (tmux)
 
@@ -1218,789 +1579,4 @@ Mutante em memória que devolve a classe à posição original produziu as nove 
 
 Suite e casos de origem em execução **[nao verificado]**. [nao verificado]
 
-## 26/12 03:47 · sessao 90c0a49f54f4 · HAIKU-OPERADOR-PERGUNTA · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar RED-CERTO e conferir o custo residual de D-11 | onde: app/ponto/precedencia.py:434
-
-## Entrega por arquivo
-
-| Arquivo | Alteração |
-|---|---|
-| `app/core/ia_catalogo.py:580` | Descritor do catálogo, rótulos das colunas, apresentação textual, escolhas resolvidas e retoques de datas e saldo. |
-| `app/core/views_ia.py:886` | Entrada do catálogo pelo chat, precedência, desempate, continuidade e proteção do histórico enviado ao serviço. |
-| `app/core/intake.py:208` | Reconhecimento dos pedidos de relatório, lista e arquivo. |
-| `app/ferias/situacao.py:323` | Avisos de agendamento em lote, com a função singular delegando à plural. |
-| `app/core/tests/test_ia_catalogo_chat.py:22` | 23 testes pela rota real, com o serviço em duble. |
-| `app/core/tests/test_ia_catalogo.py:1016` | Testes do descritor e custo por janela. Atualização das expectativas diretamente modificadas por D-10, D-11 e D-15. |
-| `app/core/tests/test_ia_demora_nao_e_indisponivel.py:24` | Duble do descritor e atualização do corpo esperado. |
-| `app/ferias/test_a3_situacao_de_ferias.py:750` | Comparação dos avisos em lote com a implementação singular anterior. |
-
-Os oito arquivos passaram por `ast.parse` e `git diff --check`. RED executado, Ruff, mutantes e suíte [nao verificado]. [nao verificado]
-
-## Achado de D-11
-
-A plural executa uma chamada de `fatos_do_periodo` para a janela inteira e carrega as colisões uma vez. A parada antecipada foi retirada. `app/ferias/situacao.py:323`, `app/core/ia_catalogo.py:550`.
-
-Contudo, a autoridade existente ainda possui chamadas internas que podem fazer o número de consultas crescer:
-
-- Cálculo do dia sem célula previamente gerada. `app/ponto/precedencia.py:434`.
-- Consulta individual de feriado por vínculo. `app/escala/models.py:1518`, `app/escala/models.py:1550`.
-- Consulta do nome de cada feriado encontrado. `app/ponto/precedencia.py:495`, `app/core/feriados.py:108`.
-
-O teste de 30 e 300 dias cobre a montagem sem escala. A constância para todos os cadastros permanece [nao verificado]. Os sítios que precisam ser examinados para completar essa garantia estão fora dos arquivos autorizados nesta parte. [nao verificado]
-
-## Contrato D-1 para a sessão
-
-O core envia `cliente`, `pergunta`, `historico`, `catalogo` e, quando presente, `pedido_anterior`. O descritor nasce em `app/core/ia_catalogo.py:637`. O transporte está em `app/core/views_ia.py:1001`.
-
-Exemplo completo de corpo, com nomes inventados e cadastro ilustrativo contendo dois tipos médicos [nao verificado].
-
-```json
-{
-  "cliente": "juliani",
-  "pergunta": "agora só do posto Jardim",
-  "historico": [],
-  "pedido_anterior": {
-    "assunto": ["ausencia"],
-    "pessoas": ["Maria Silva", "João Reis"],
-    "recorte": {"tipo": "medico"},
-    "periodo": {"inicio_dia": 13, "fim_dia": 22},
-    "saida": ["resposta", "pdf"]
-  },
-  "catalogo": {
-    "versao": 1,
-    "hoje": "2026-12-26",
-    "saidas": ["resposta", "lista", "pdf", "csv"],
-    "assuntos": {
-      "ausencia": {
-        "rotulo": "ausência",
-        "descricao": "Lançamentos de ausências e atestados, total de lançamentos e dias, por tipo.",
-        "filtros": {
-          "empresa": null,
-          "praca": null,
-          "posto": null,
-          "tipo": {
-            "medico": "Todos os tipos médicos (atestados e declarações)",
-            "atestado": "Atestado médico",
-            "declaracao": "Declaração de comparecimento"
-          },
-          "situacao": {
-            "aguardando_documento": "Aguardando documento do colaborador",
-            "aguardando_decisao": "Aguardando decisao do DP",
-            "aprovada": "Aprovada"
-          }
-        },
-        "colunas": {
-          "pessoa": "Pessoa",
-          "tipo": "Tipo",
-          "data": "Data",
-          "data_fim": "Data final",
-          "dias": "Dias",
-          "dias_no_periodo": "Dias no período",
-          "situacao": "Situação",
-          "documento": "Documento"
-        },
-        "uma_pessoa": false,
-        "colunas_com_periodo": ["dias_no_periodo"],
-        "sentido_periodo": "recente"
-      },
-      "ferias": {
-        "rotulo": "férias",
-        "descricao": "Agendamentos de férias e saldo atual por pessoa ou posto.",
-        "filtros": {
-          "empresa": null,
-          "praca": null,
-          "posto": null,
-          "situacao_ferias": {
-            "agendado": "Agendado",
-            "em_gozo": "Em gozo",
-            "concluido": "Concluído"
-          }
-        },
-        "colunas": {
-          "pessoa": "Pessoa",
-          "inicio": "Início",
-          "fim": "Fim",
-          "dias": "Dias",
-          "dias_no_periodo": "Dias no período",
-          "situacao": "Situação",
-          "aviso_emitido": "Aviso emitido",
-          "periodo_aquisitivo": "Período aquisitivo"
-        },
-        "uma_pessoa": false,
-        "colunas_com_periodo": ["dias_no_periodo"],
-        "sentido_periodo": "recente"
-      },
-      "escala": {
-        "rotulo": "escala",
-        "descricao": "Escala vigente e histórico de vínculos de escala.",
-        "filtros": {"empresa": null, "praca": null, "posto": null},
-        "colunas": {
-          "pessoa": "Pessoa",
-          "escala": "Escala",
-          "horario": "Horário",
-          "posto": "Posto",
-          "de": "De",
-          "ate": "Até"
-        },
-        "uma_pessoa": false,
-        "colunas_com_periodo": [],
-        "sentido_periodo": "recente"
-      },
-      "cadastro": {
-        "rotulo": "cadastro",
-        "descricao": "Cadastro atual e situação das pessoas.",
-        "filtros": {
-          "empresa": null,
-          "praca": null,
-          "posto": null,
-          "situacao_cadastro": {
-            "ativo": "Ativo",
-            "afastado": "Afastado",
-            "ferias": "Em ferias",
-            "desligado": "Desligado"
-          }
-        },
-        "colunas": {
-          "matricula": "Matrícula",
-          "nome": "Nome",
-          "empresa": "Empresa",
-          "posto": "Posto",
-          "escala": "Escala",
-          "sistema": "Plataforma",
-          "situacao": "Situação",
-          "admissao": "Admissão"
-        },
-        "uma_pessoa": false,
-        "colunas_com_periodo": [],
-        "sentido_periodo": "recente"
-      },
-      "conselho_escala": {
-        "rotulo": "conselho de escala",
-        "descricao": "Qual escala se aplica melhor à pessoa segundo as batidas e propostas abertas.",
-        "filtros": {"empresa": null, "praca": null, "posto": null},
-        "colunas": {"pessoa": "Pessoa", "conselho": "Conselho"},
-        "uma_pessoa": true,
-        "colunas_com_periodo": [],
-        "sentido_periodo": "recente"
-      },
-      "conselho_ferias": {
-        "rotulo": "conselho de férias",
-        "descricao": "Até três datas para dar férias, com avisos e colegas fora.",
-        "filtros": {
-          "empresa": null,
-          "praca": null,
-          "posto": null,
-          "dias": [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30]
-        },
-        "colunas": {
-          "pessoa": "Pessoa",
-          "inicio": "Início",
-          "fim": "Fim",
-          "dias": "Dias",
-          "avisos": "Avisos",
-          "fora": "Colegas fora"
-        },
-        "uma_pessoa": true,
-        "colunas_com_periodo": [],
-        "sentido_periodo": "proximo"
-      }
-    },
-    "periodos": [
-      null,
-      {"inicio": "2026-12-13"},
-      {"inicio": "2026-12-13", "fim": "2026-12-22"},
-      {"inicio_dia": 13},
-      {"inicio_dia": 13, "fim_dia": 22},
-      {"mes": 12},
-      {"ano": 2026},
-      {"mes": 12, "ano": 2026},
-      {"mes": 12, "inicio_dia": 13},
-      {"mes": 12, "ano": 2026, "inicio_dia": 13, "fim_dia": 22}
-    ],
-    "regra_periodo": "Os períodos são exemplos de forma. Use as datas pedidas; sem período, use null. Sem mês, vale o início mais recente ou o próximo, conforme o assunto. O intervalo de datas é inclusivo.",
-    "periodo_por_assunto": {
-      "por_assunto": {
-        "ausencia": {"inicio_dia": 13},
-        "conselho_ferias": {"inicio_dia": 13}
-      }
-    },
-    "recortes_pessoa": "Empresa, praça e posto aceitam ID ou nome cadastral exato."
-  }
-}
-```
-
-Exemplo de corpo devolvido pelo serviço para a continuidade ilustrada. `app/core/views_ia.py:1017`.
-
-```json
-{
-  "pedido": {
-    "assunto": ["ausencia"],
-    "pessoas": ["Maria Silva", "João Reis"],
-    "recorte": {
-      "tipo": "medico",
-      "posto": "Jardim"
-    },
-    "periodo": {
-      "inicio_dia": 13,
-      "fim_dia": 22
-    },
-    "saida": ["resposta", "pdf"]
-  }
-}
-```
-
-Os filtros são cumulativos. As duas pessoas continuam sujeitas ao recorte solicitado e à visibilidade do usuário. `app/core/ia_catalogo.py:798`.
-
-Retornos compatíveis com o serviço anterior e com a recusa nova, respectivamente. `app/core/views_ia.py:1024`.
-
-```json
-{"resposta": "A fila tem 3.", "motivo": "ok"}
-```
-
-```json
-{"motivo": "fora_do_catalogo"}
-```
-
-A compatibilidade do serviço novo recebendo o corpo antigo está representada no duble. A implementação real desse lado pertence à sessão. `app/core/tests/test_ia_catalogo_chat.py:339`.
-
-## Testes e RED esperado [nao verificado]
-
-A tabela descreve o motivo esperado de cada RED. A execução fica para o Code [nao verificado].
-
-| Teste | O que acusa sem a cura | [nao verificado]
-|---|---|
-| `test_ia_catalogo_chat.py:73` | Resposta do modelo em vez da contagem oficial, ausência de auditoria ou escrita indevida. |
-| `:96` | Perda de pessoa, período, duração ou seleção de colunas. |
-| `:110` | Conselho ausente ou repetição textual das linhas. |
-| `:127` | Relatório, lista ou arquivo interceptado pelo intake. |
-| `:139` | Ação legítima com menção a lista ou arquivo desviada ao serviço. |
-| `:155` | Homônimo escolhido automaticamente ou desempate inválido. |
-| `:174` | Perda da segunda ambiguidade ou ampliação dos candidatos. |
-| `:191` | Pendência sobrevivendo a pergunta nova. |
-| `:201` | Seleção de pessoa cuja visibilidade foi revogada. |
-| `:210` | Perda da continuidade após recusa ou reaproveitamento indevido depois de trocar pessoas. |
-| `:226` | Novo desempate apesar da mesma lista de pessoas. |
-| `:236` | Continuidade indevida após resposta convencional. |
-| `:246` | Relatório preenchendo a data de uma ação em andamento. |
-| `:258` | Confirmação de proposta anterior à consulta. |
-| `:272` | Permissão concedida pela união das ações. |
-| `:283` | Pedido torto ou assunto desconhecido sem recusa apropriada. |
-| `:293` | Regressão do serviço antigo ou indisponibilidade. |
-| `:301` | Resultado longo voltando ao modelo, inclusive com lembrete e sessão nova. |
-| `:326` | Entrega de dado diante de falha na auditoria. |
-| `:333` | Pessoa inexistente sem sugestão de nomes semelhantes. |
-| `:339` | Texto ou proposta do modelo prevalecendo sobre o pedido estruturado. |
-| `:362` | Fala parcialmente cortada, com marca preservada, chegando ao serviço. |
-| `:373` | Resultado guardado na sessão ou perda dos parâmetros de desempate. |
-| `test_ia_catalogo.py:1016` | Divergência entre descritor e validação, ou ausência de novo tipo médico cadastrado. |
-| `test_ia_catalogo.py:1040` | Crescimento de consultas entre janelas de 30 e 300 dias na montagem sem escala. |
-| `ferias/test_a3_situacao_de_ferias.py:815` | Divergência dos avisos oficiais em 60 dias, inclusive recusa, folga, feriado e colisões. |
-
-## Casos de origem
-
-Exemplos ilustrativos, derivados das montagens dos testes, sem prova de execução [nao verificado]. [nao verificado]
-
-**(b) Quantos atestados tem Maria Silva?** (`app/core/tests/test_ia_catalogo_chat.py:73`)
-
-> Maria Silva tem 1 lançamento médico, 14 dias, desde 10/02/2026, no histórico inteiro. Por tipo: Atestado médico: 1 lançamento, 14 dias. Aguardando documento: 0. Aguardando decisão: 0. Férias e rejeitadas ficam fora.
->
-> Pessoa: Maria Silva — Jardim | Tipo: Atestado médico | Data: 10/02/2026 | Data final: 23/02/2026 | Dias: 14 | Situação: Aprovada | Documento: Não
->
-> Consultado no sistema em 26/12/2026 às 12:30.
-
-**(c) Relatório de atestados da Maria e do João, dias 13 a 22.** (`app/core/tests/test_ia_catalogo_chat.py:96`)
-
-> Maria Silva, João Reis têm 2 lançamentos médicos, 11 dias, no período de 13/12/2026 a 22/12/2026. Por tipo: Atestado médico: 2 lançamentos, 11 dias. Aguardando documento: 0. Aguardando decisão: 0. Férias e rejeitadas ficam fora.
->
-> Pessoa: Maria Silva — Jardim | Data: 13/12/2026 | Dias no período: 10  
-> Pessoa: João Reis — Lago | Data: 22/12/2026 | Dias no período: 1
->
-> Consultado no sistema em 26/12/2026 às 12:30.
-
-## Mutantes para certificação
-
-Trechos atuais e respectivas substituições propostas. Morte dos mutantes [nao verificado].
-
-| Nº | Sítio | Antes → depois |
-|---|---|---|
-| 1 | `views_ia.py:1001` | `'catalogo': descritor(agora.date())` → retirar a chave. |
-| 2 | `views_ia.py:1017` | `if 'pedido' in dados:` → `if False:`. |
-| 3 | `ia_catalogo.py:575` | Tipos provenientes de `CAT.choices_vigentes()` → lista fixa. |
-| 4 | `intake.py:234` | `or pede_relatorio(t)` → retirar essa condição. |
-| 5 | `intake.py:213` | Verificação do verbo explícito de ação → `return True`. |
-| 6 | `views_ia.py:991` | `not _ik.pede_relatorio(pergunta) and _completar_intake(...)` → `_completar_intake(...)`. |
-| 7 | `views_ia.py:897` | Guardar refs dos candidatos na ordem apresentada → `refs = []`. |
-| 8 | `views_ia.py:925` | `refs[n - 1]` → `refs[0]`. |
-| 9 | `views_ia.py:927` | Busca limitada por `pk__in=refs` → busca em todos os colaboradores. |
-| 10 | `ia_catalogo.py:822` | Restringir candidatos aos achados no desempate → retirar a interseção. |
-| 11 | `ia_catalogo.py:827` | Conferir escolha entre candidatos visíveis → aceitar diretamente a referência fornecida. |
-| 12 | `views_ia.py:918` | `session.pop(PENDENCIA_CATALOGO_NA_SESSAO, None)` → `session.get(...)`. |
-| 13 | `views_ia.py:1019` | Comparação da lista ordenada de pessoas → reaproveitar escolhas sempre. |
-| 14 | `views_ia.py:1027` | Retirar o `pop` do último pedido após resposta convencional. |
-| 15 | `views_ia.py:1003` | Retirar o envio de `pedido_anterior`. |
-| 16 | `views_ia.py:973` | Retirar o descarte da proposta anterior. |
-| 17 | `views_ia.py:88` | Retirar a exclusão da fala marcada antes do corte do histórico. |
-| 18 | `ia_catalogo.py:670` | `restantes = 10` → `restantes = 1000`. |
-| 19 | `ia_catalogo.py:672` | Condição `frase_completa` → `if False:`. |
-| 20 | `ia_catalogo.py:754` | `estrito=True` → `estrito=False`. |
-| 21 | `ia_catalogo.py:550` | Chamada plural → chamadas singulares por candidata. |
-| 22 | `ferias/situacao.py:101` | Retirar `not f.get('recusa')` da identificação de descanso. |
-| 23 | `ferias/situacao.py:381` | `if colisoes == 3:` → `if False:`. |
-| 24 | `ia_catalogo.py:317` | `abs(s["saldo_negativo"])` → `s["saldo_negativo"]`. |
-| 25 | `ia_catalogo.py:462` | Formatação de data de aplicação → exibir diretamente `p["aplicar_desde"]`. |
-
-## Escopo restante
-
-- PDF, CSV, download autenticado e clique pertencem à parte seguinte. `x_1_aval.txt`, item (6).
-- Interpretação da frase, precedência na mensageria, diário e golden pertencem à sessão. `x_1_aval.txt`, itens (10) e (11).
-- O navegador atualmente corta a quantidade de turnos. O teste também cobre um texto cortado que conserva a marca. A identificação de um texto arbitrariamente truncado que perdeu a marca, em sessão nova, permanece [nao verificado]. `app/templates/core/_copiloto.html:176`, `app/core/views_ia.py:84`.
-- Garantia integral do custo de D-11 permanece pendente pelo achado acima.
-- Certificação do RED-CERTO, mutantes, suíte inteira e prova em produção [nao verificado]. [nao verificado]
-
-**LEI-AKITA:** origem=`app/core/ia_catalogo.py:580`, `app/ferias/situacao.py:323`; testemunha=`app/ponto/precedencia.py:333`, `app/core/observ.py:94`; RED=`app/core/tests/test_ia_catalogo_chat.py:73`, `app/ferias/test_a3_situacao_de_ferias.py:815`; quem-mais-le=`app/ferias/views.py:528`, `app/api/views_mensageria.py:840`; juízes novos=0; padrão=Single Source of Truth / Clock Injection / Policy Enforcement Point (`app/docs/GLOSSARIO.md:11,20,33`).
-
-## 26/12 03:39 · sessao 7dbc442a1300 · CENTRAL-DE-ACAO-GAVETA · construtor · origem=Code
-
-RESUMO: verde | proximo: sessao regenerar diagrama e conferir RED, mutantes e suite | onde: app/chamados/services/fio.py:1123
-
-## Alterações por arquivo
-
-| Arquivo | Alteração |
-|---|---|
-| `app/chamados/services/fio.py:1114` | Um único sítio de transição atende as duas ordens de resposta. |
-| `app/chamados/services/apresentacao_resposta.py:27` | Propriedade `validada` delega à autoridade existente. |
-| `app/chamados/services/resolver_caso.py:75` | Leitura da validação, status do catálogo e quatro imports locais. |
-| `app/chamados/views_resolver.py:175` | Dois imports de `ponto` deslocados para `pessoa`. |
-| `app/templates/chamados/partials/_js_resolver.html:39` | Uma função encontra a próxima pessoa por `data-pessoa`. |
-| `app/chamados/tests/test_resolver_decide.py:144` | Dois testes de falha na gravação da nota. |
-| `app/core/tests/test_smoke_resolver.py:392` | Teste da retirada da pessoa do meio nas duas cascas. |
-
-### Decisões
-
-- **I-1.** Comparado com `56517eafc:app/chamados/services/fio.py:1084`. O fio mantém nota, estado e aviso. A gaveta usa transação, guarda da decisão, estado, nota e aviso após commit. A chamada E08 conserva inclusive o texto literal exigido pelo manifesto. `app/chamados/services/fio.py:1114`, `app/chamados/tests/e4b_c12_sitios.json:436`.
-- **I-2.** Escolhida `_resposta_validada`, cuja finalidade declarada inclui servir aos leitores da tela. Ela consulta `DecisaoPergunta.composta`, considerando a validação vigente pelos atos. A propriedade em `RespostaParaTela` reutiliza essa autoridade. `app/chamados/services/declaracao_texto.py:217`, `app/chamados/models.py:5158`, `app/chamados/services/apresentacao_resposta.py:27`.
-- **I-3.** Escolhido `COBRANCA`, que representa os estados em que alguém deve agir, exatamente o caso dos botões da régua. `app/chamados/catalogo/motor.py:25`, `app/chamados/services/resolver_caso.py:185`.
-- **I-4.** O anexo aponta seis imports, todos deslocados para as funções consumidoras. `app/chamados/services/resolver_caso.py:128`, `app/chamados/services/resolver_caso.py:178`, `app/chamados/views_resolver.py:175`.
-- **I-5.** A próxima pessoa é encontrada entre os elementos identificados por `data-pessoa`, na ordem da lista. A releitura guarda a próxima antes de retirar a linha atual. `app/templates/chamados/partials/_js_resolver.html:39`, `app/templates/chamados/partials/_js_resolver.html:124`.
-
-## Os 12 vermelhos
-
-O resultado esperado de cada cura decorre da leitura estática. A execução permanece [nao verificado].
-
-| Nº | Contrato e localização | Acusação do anexo | Cura |
-|---|---|---|---|
-| 1 | `test_ninguem_julga_vitalidade_por_carimbo_cru` — `app/chamados/tests/test_contract_leitores_vitalidade.py:364` | Leitura de `validada_em` | Autoridade existente pela projeção. |
-| 2 | `test_nenhuma_tupla_literal_de_status_fora_do_catalogo` — `app/chamados/tests/test_contract_status_literal.py:50` | Tupla literal | Uso de `COBRANCA`. |
-| 3 | `test_MORDE_7o_fechador_de_sistema` — `app/chamados/tests/test_o168_fechadores_fora_do_gate.py:221` | Fechador adicional | Chamada restaurada em `processar_post_fio`. |
-| 4 | `test_lista_fechada_bate_com_o_codigo` — `app/chamados/tests/test_o168_fechadores_fora_do_gate.py:171` | Sítio não listado | Identidade nominal restaurada. |
-| 5 | `test_chamados_NAO_importa_ponto_no_topo` — `app/core/tests/test_contract_direcao_a16.py:112` | Seis imports de topo | Imports locais. |
-| 6 | `test_MORDE_nenhum_js_novo_acha_elemento_por_posicao` — `app/core/tests/test_selo_js_por_posicao.py:14` | Três `nextElementSibling` | Busca compartilhada por atributo. |
-| 7 | `test_MORDE_o_mmd_commitado_bate_com_o_codigo` — `app/core/tests/test_selo_diagrama_do_codigo.py:44` | MAPA divergente | Regeneração pela sessão, pendente conforme I-6. |
-| 8 | `test_MORDE_uma_aresta_a_mais_no_mmd_derruba_o_selo` — `app/core/tests/test_selo_diagrama_do_codigo.py:85` | MAPA divergente após restauração | Mesma regeneração pendente. |
-| 9 | `test_RED_um_subTest_por_sitio` — `app/chamados/tests/test_e4b_c12_selo.py:22` | E08 com zero chamadas | Uma chamada literal restaurada. |
-| 10 | `test_RED_base_acusa_cada_sitio_S_pelo_id` — `app/chamados/tests/test_e4b_c12_base_sitio_mudou.py:36` | E08 perdido | Identidade E08 recuperada. |
-| 11 | `test_base_nao_acusa_como_escritor_novo_o_arquivo_de_onde_um_sitio_saiu` — `app/chamados/tests/test_e4b_c12_base_sitio_mudou.py:46` | E08 perdido | Sítio nominal recuperado. |
-| 12 | `test_fora_da_base_a_identidade_segue_a_arvore_de_hoje` — `app/chamados/tests/test_e4b_c12_base_sitio_mudou.py:54` | E08 perdido | Chamada direta recuperada. |
-
-## REDs acrescentados
-
-- `test_erro_da_nota_no_fio_sobe_antes_de_mudar_estado_ou_avisar` — exige propagação da exceção, estado aberto, ausência de nota e dos dois avisos. `app/chamados/tests/test_resolver_decide.py:144`.
-- `test_erro_da_nota_na_gaveta_desfaz_estado_e_nota_sem_aviso` — simula erro após gravar a nota, comprova a ordem pelo estado observado e exige rollback da nota e do encerramento. `app/chamados/tests/test_resolver_decide.py:154`.
-- `test_encerrar_pessoa_do_meio_abre_a_seguinte_por_identidade` — três pessoas e uma linha intermediária sem `data-pessoa`. Exercita o botão Próxima pessoa, o encerramento da pessoa do meio, a abertura automática da seguinte e as pilulas. A busca anterior pelo irmão imediato falharia nesse cenário. `app/core/tests/test_smoke_resolver.py:166`, `app/core/tests/test_smoke_resolver.py:392`.
-
-As duas recusas de estado já estavam cobertas pelos testes existentes em `app/chamados/tests/test_resolver_decide.py:102` e `app/chamados/tests/test_resolver_decide.py:112`. Os novos testes de erro na nota protegem comportamento preexistente, com RED esperado pelos mutantes abaixo. Execução [nao verificado].
-
-## Nove mutantes para o Code
-
-Trechos indicados no sentido **cura → mutante**.
-
-| Nº | Antes | Depois | RED esperado |
-|---|---|---|---|
-| M1 | `transicionar_com_pauta(...)` no corpo de `processar_post_fio` | Reintroduzir a função interna `_mudar_o_estado` | Os seis contratos E08/O168. `app/chamados/services/fio.py:1123`. |
-| M2 | `'' if tela.validada else SEM_RESPOSTA` | `'' if tela.validada_em else SEM_RESPOSTA` | Vitalidade. `app/chamados/services/resolver_caso.py:76`. |
-| M3 | `status_local in COBRANCA` | `status_local in ('aberto', 'em_analise')` | Status literal. `app/chamados/services/resolver_caso.py:185`. |
-| M4 | Import dentro de `pessoa` | Mover `from ponto.janelas import janela_atual` para o topo | A16. `app/chamados/views_resolver.py:176`. |
-| M5 | Corpo de `proximaPessoa` seleciona por `data-pessoa` | Substituí-lo por `return linha?.nextElementSibling` | Selo JS e smoke da pessoa do meio. `app/templates/chamados/partials/_js_resolver.html:39`. |
-| M6 | `_anotar()` legado antes do `try` | Mover a anotação para dentro do `try` | Erro da nota do fio deixa de propagar. `app/chamados/tests/test_resolver_decide.py:144`. |
-| M7 | `with transaction.atomic() if estado_primeiro else nullcontext():` | `with nullcontext():` | Falha da nota deixa estado e nota gravados. `app/chamados/tests/test_resolver_decide.py:154`. |
-| M8 | `transaction.on_commit(_avisar)` | `_avisar()` | Aviso antecipado. `app/chamados/tests/test_resolver_decide.py:136`. |
-| M9 | Estado antes de `_anotar()` na gaveta | Mover a nota da gaveta para antes da transição | Estado ainda aberto quando a nota é gravada. `app/chamados/tests/test_resolver_decide.py:154`. |
-
-Mutantes descritos para execução pelo Code **[nao verificado]**.
-
-## Conferência da entrega
-
-- Sintaxe Python conferida nos seis arquivos Python alterados.
-- E08 conferido por AST, com uma chamada no corpo nominal e correspondência literal ao manifesto. `app/chamados/services/fio.py:1123`.
-- Ausência dos padrões proibidos no trecho JavaScript conferida com as expressões de `app/core/selo_js.py:13`.
-- `git diff --check` sem ocorrências. Alterações restritas aos sete arquivos acima.
-- Node indisponível. Sintaxe JavaScript, navegador, REDs, mutantes e suíte inteira **[nao verificado]**. [nao verificado]
-
-A regeneração do diagrama e a certificação ficam pendentes para a sessão.
-
-## 26/12 03:36 · sessao 80a33a6e8110 · V3-BATERIA-DE-CASOS-PELA-REGRA · leitura · origem=Code
-
-RESUMO: achado | decisao: reduzir | proximo: retirar o arquivo do col1023 e certificar o lote reduzido | onde: CLAUDE.md:277-283
-
-## 1. O achado procede?
-
-**Sim.** O teste afirma que o turno está aberto. A sonda fornecida demonstra que o período real tem saída. `app/ponto/tests/test_v3_col1023_particao_calculador.py:58`, `contraprova_l084/n.out:6`.
-
-As quatro batidas gravadas pelo teste são: [nao verificado]
-
-| Dia | Entrada | Saída |
-|---|---|---|
-| 05/11 | 12:00:10.856 | 20:22:03.639 |
-| 06/11 | 10:00:07.385 | 18:20:57.797 |
-
-Fonte: `app/ponto/tests/test_v3_pausa_l084.py:73-80`.
-
-O percurso de `_fechar_aberto_na_pausa_sem_volta` é o seguinte:
-
-- Em 05/11, a saída das 20:22 tem batidas posteriores. Caso absorvida como intervalo, pode ser recuperada como saída definitiva. `app/ponto/turnos.py:1151-1173`.
-- Em 06/11, a saída das 18:20 está a aproximadamente 21 minutos do marco da pausa. O pareador pode absorvê-la e carimbá-la com `_intra_dur=True`. `app/ponto/turnos.py:1363-1384`.
-- Com somente quatro batidas, `_ult_fato()` devolve 06/11 às 18:20:57.797. A condição `_last.timestamp >= _ult_fato()` conserva o turno aberto. `app/ponto/turnos.py:1141-1160`.
-- Com a entrada posterior de 12/11 às 10:00:05.982, essa condição deixa de valer. A duração de 500,8402 minutos passa pelas guardas de duração e o turno recebe `saida=_last, aberto=False`. `app/ponto/turnos.py:1161-1173`.
-
-Uma correção numérica ao laudo x_1: o teto implementado é **500 + 240 = 740 minutos**, pois `_teto_da_jornada` calcula a distância entre os marcos 14:40 e 23:00. Os 500,8402 minutos cabem nesse teto. `app/ponto/turnos.py:74-90`, `app/escala/utils.py:85-109`.
-
-| Resultado em 06/11 | Quatro batidas | Com o fato posterior |
-|---|---:|---:|
-| Turno aberto | Sim | Não |
-| Trabalhado | 500,8402 min | 500,8402 min |
-| Desconto cadastral | 0 | 0 |
-| Relidos | 0 | 1 |
-| Abertos | 1 | 0 |
-| Dia publicado pelo calculador | Não | Sim | [nao verificado]
-
-Fontes: `app/ponto/tests/test_v3_col1023_particao_calculador.py:58-128`, `app/ponto/calculador/periodo.py:661-667`, `app/ponto/calculador/periodo.py:822`, `contraprova_l084/n.out:6`, `roda_dados2/sombra.log:770-790`, conforme x_1. A execução da fixture com a quinta batida está [nao verificado].
-
-O fechamento de produção fornece a última batida apurável, inclusive fora da janela. O teste omite essa alimentação. `app/ponto/services/fechamento.py:869-872`, `app/ponto/services/fechamento.py:345-348`, `app/ponto/services/fechamento.py:1010`, `app/ponto/turnos.py:3032-3038`.
-
-## 2. É da mesma classe do bloqueio anterior?
-
-**Não.**
-
-- **x_2, B1:** «bloqueio por entrega obrigatória incompleta». Faltava cobrar a identidade do dia na acusação de CxR. A versão atual passou a cobrá-la com pino e gêmeo próprios. `app/ponto/tests/test_v3_l084_turno_fechado.py:109-125`, `app/docs/PROMPTS.md:1482`.
-- **x_1, B1:** «O caso de origem do lote já sai certo no calculador [...]. O lote registra o contrário». A montagem atribui ao caso nominal um estado diferente daquele demonstrado pela sonda. `app/ponto/tests/test_v3_col1023_particao_calculador.py:53-79`, `contraprova_l084/n.out:6-7`.
-
-São causas distintas. O teto gasto continua determinando o rito aplicável. `CLAUDE.md:222-235`.
-
-## 3. Decisão pelo teto
-
-**Reduzir aos três arquivos aprovados.** A ENTRADA-DE-OBRA item (5) autoriza expressamente reduzir ao que cabe no teto. A própria obra já teve essa saída aplicada em 23/12. `CLAUDE.md:277-283`, `app/docs/RELATO.md:1743`.
-
-Tirar integralmente o arquivo do col1023 é uma redução de escopo. A construção realizada dentro do teto permanece aproveitável nos outros três arquivos. `CLAUDE.md:231-235`.
-
-| Arquivo que permanece | Cobertura preservada |
-|---|---|
-| `test_v3_intra_dia_misto.py` | Intra de 60/100 min, dois pinos e dois gêmeos. `app/ponto/tests/test_v3_intra_dia_misto.py:76-90` |
-| `test_v3_justificativa_sem_aprovacao.py` | Justificativas pendente e rejeitada, abono zero no dia e no mês. `app/ponto/tests/test_v3_justificativa_sem_aprovacao.py:66-75` |
-| `test_v3_l084_turno_fechado.py` | Turno fechado, 300 minutos, CxR, identidade do dia, controles e dois pinos com gêmeos. `app/ponto/tests/test_v3_l084_turno_fechado.py:48-151` |
-
-Nenhum dos três importa o arquivo retirado. Seus auxiliares vêm dos testes do lote 2. Cada classe possui sua própria montagem. `app/ponto/tests/test_v3_intra_dia_misto.py:19-42`, `app/ponto/tests/test_v3_justificativa_sem_aprovacao.py:18-41`, `app/ponto/tests/test_v3_l084_turno_fechado.py:25-45`.
-
-Os três satisfazem seus respectivos itens do contrato x_3. A leitura final x_1 aprova expressamente a alternativa de preservá-los. O limite de cobertura do dia misto continua declarado no próprio teste. `app/ponto/tests/test_v3_intra_dia_misto.py:1-8`.
-
-A redução retira somente testes. Seu impacto financeiro direto é zero. A quantidade de pessoas atualmente afetadas pelas divergências registradas nos pinos permanece [nao verificado]. `CLAUDE.md:249-253`, `app/docs/BACKLOG.md:1781`.
-
-A junção reduzida deve passar pelos portões de certificação correspondentes à sua árvore. A inteira verde de 22.062 pertence à junção anterior. `CLAUDE.md:175-178`, x_4, registro de 26/12 às 02:52. Nova certificação [nao verificado]. [nao verificado]
-
-## 4. Destino do saldo
-
-### Col1023 com turno fechado
-
-Registro no saldo da **V3-BATERIA-DE-CASOS-PELA-REGRA**, dono ESTRUTURA/V3 para a cobertura pendente da partição e publicação. O deslocamento da jornada tem dono CADASTRO, pela L-099. `app/docs/BACKLOG.md:1781`, `app/docs/LEIS.md:124`.
-
-Os testes do lote 2 continuam cobrindo os 500 minutos inteiros e o desconto zero, com e sem janela. `app/ponto/tests/test_v3_pausa_l084.py:124-134`.
-
-A questão residual de intra e HE permanece registrada como questão de LEI, conforme x_1, fila 4, e x_3, perguntas de lei. `app/docs/LEIS.md:79`, `app/docs/PROMPTS.md:3996`.
-
-### Dia efetivamente aberto com par fechado
-
-Destino: **O280/V3, dono ESTRUTURA**, como saldo da bateria pela regra R3. `app/docs/BACKLOG.md:1780-1781`, `app/docs/PROMPTS.md:1356-1358`.
-
-**Existe produtor em código de produção.** O próprio motor:
-
-1. Cria um período aberto com saída `None`. `app/ponto/motor_calculo_v2.py:3640-3643`.
-2. Recupera os pares fechados pelo juiz de turno. `app/ponto/turnos.py:592-605`.
-3. Credita seus minutos ao período aberto, preservando a ausência da saída. `app/ponto/motor_calculo_v2.py:2931-2989`.
-
-O fechamento chama esse motor e entrega seu resultado ao calculador. `app/ponto/services/fechamento.py:419-424`, `app/ponto/services/fechamento.py:1526-1549`.
-
-Há inclusive o precedente do col349, 07/10, com 357 minutos creditados e o turno efetivamente aberto. `app/ponto/tests/test_bob_dia_pago_se_contradiz.py:131-141`, `app/docs/PROMPTS.md:1358`.
-
-**O defeito estrutural existe no código atual.** A alimentação entrega o período como par sem saída. O núcleo descarta esse par antes da soma. Se for o único período do dia, o dia pode desaparecer do universo de rubricas. `app/ponto/calculador/alimentacao.py:96-106`, `app/ponto/calculador/nucleo.py:118-127`, `app/ponto/calculador/alimentacao.py:558-565`.
-
-A incidência atual em produção e seu impacto em colaboradores e minutos por competência estão [nao verificado].
-
-Os dois saldos ficam registrados no BACKLOG e no RELATO, conforme a ENTRADA-DE-OBRA, sem abrir obra. `CLAUDE.md:282-283`.
-
-## 5. Aval CODEX-VOLTOU-2612-0045
-
-**Sim.** A redução entrega três dos quatro itens do saldo solicitado no BACKLOG, respeitando o teto da obra. O aval pede o saldo «em curso», conforme x_4, item (3) e PRONTO. `app/docs/BACKLOG.md:1781`, `CLAUDE.md:277-283`.
-
-Ficam devendo a certificação nominal da partição e publicação do col1023 fechado e a cobertura própria do crédito R3 no calculador para um dia realmente aberto. `app/ponto/calculador/periodo.py:661`, `app/ponto/calculador/nucleo.py:121-124`.
-
-## 6. Mensagem de merge corrigida
-
-Os seguintes trechos de x_4 precisam mudar.
-
-**Título**
-
-> Merge V3-BATERIA terceiro lote (@HASH_REDUZIDO@): três casos do saldo e o dia da acusação, pela resposta da regra
-
-O hash reduzido está [nao verificado].
-
-**Descrição dos casos**
-
-Retirar integralmente a frase sobre o col1023. Os três casos restantes constam em `app/ponto/tests/test_v3_intra_dia_misto.py:1-8`, `app/ponto/tests/test_v3_justificativa_sem_aprovacao.py:1-6` e `app/ponto/tests/test_v3_l084_turno_fechado.py:1-9`.
-
-**Descrição dos pinos**
-
-> O que o código de hoje não cumpre fica pinado em quatro casos, com o gêmeo medido ao lado: a intra do dia misto sai zero nos dois cenários, realizado_do_dia desconta 60 na L-084 fechada e a acusação sai sem o dia. Só testes. Nenhuma linha de produção muda. [nao verificado]
-
-`app/ponto/tests/test_v3_intra_dia_misto.py:76-90`, `app/ponto/tests/test_v3_l084_turno_fechado.py:109-125`, `app/ponto/tests/test_v3_l084_turno_fechado.py:143-151`.
-
-**Leituras e certificação**
-
-> Verificador Codex: achado de identidade do dia curado. Leitura final da junção original reprovada pela montagem do col1023. Escopo reduzido pelo rito do teto. Suíte inteira @NUMEROS@. Leitura final da árvore reduzida @LAUDO@. Bateria de selos de host @SELOS@. [nao verificado]
-
-Fontes: x_1, x_2 e x_4. Os novos resultados estão [nao verificado].
-
-A conta esperada da redução é 22.062 − 6 = **22.056 testes**, com 40 − 2 = **38 falhas esperadas**. A execução está [nao verificado]. `app/ponto/tests/test_v3_col1023_particao_calculador.py:85-128`, x_1, pergunta 4.
-
-**CASO-DE-ORIGEM**
-
-> CASO-DE-ORIGEM: col428, 25/09, comp 10, variantes de justificativa pendente e rejeitada -> previsto 660 min, realizado 589 min, abono sem aprovação zero no dia e no mês.
-
-`app/ponto/tests/test_v3_justificativa_sem_aprovacao.py:1-6`, `app/ponto/tests/test_v3_justificativa_sem_aprovacao.py:66-75`, `app/docs/CORTES.md:735`, `CLAUDE.md:46-48`.
-
-**LEI-AKITA**
-
-> LEI-AKITA: origem=app/ponto/tests, testemunha=as portas reais do ponto e da folha, RED=os quatro casos com expectedFailure e os mutantes certificados no recorte reduzido, quem-mais-le=nenhum codigo de producao, juizes novos=0, padrao=n/a (medida)
-
-Os mutantes M4 e M5 pertenciam ao arquivo retirado, conforme x_2, F2. A conta dos mutantes remanescentes é cinco. Sua certificação na árvore reduzida está [nao verificado].
-
----
-
-Leitura realizada sobre os arquivos da cópia, sem escrita. A identidade Git do conteúdo entregue está [nao verificado], pois a cópia não disponibiliza os metadados Git.
-
-DECIDIDO PELA LEI ENTRADA-DE-OBRA (5), CLAUDE.md:277-283: reduzir aos tres arquivos aprovados, registrar o saldo e certificar a reducao | contestavel
-
-## 26/12 02:48 · sessao de1ae87bbc78 · HAIKU-OPERADOR-PERGUNTA · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar RED-CERTO, mutantes, Ruff e suíte | onde: app/core/tests/test_ia_catalogo.py:680
-
-## Entrega por arquivo
-
-| Arquivo | Alteração |
-|---|---|
-| `app/core/ia_catalogo.py:393` | Conselho de escala com percentuais, evidências, proposta e permissão de correção. |
-| `app/core/ia_catalogo.py:467` | Contagem de colegas distintos do mesmo posto, respeitando a visibilidade. |
-| `app/core/ia_catalogo.py:482` | Conselho de férias, ordenação das datas e parada antecipada. |
-| `app/core/ia_catalogo.py:282,328` | Retoques da parte (b) no saldo de férias e no consumo do `groupby`. |
-| `app/core/ia_acoes.py:53` | Ações individuais dos dois assuntos novos. |
-| `app/core/intake.py:191` | Fonte compartilhada dos padrões de férias. |
-| `app/core/views_ia.py:502` | A ação de férias passa a consultar a fonte compartilhada. |
-| `app/core/tests/test_ia_catalogo.py:616,680` | Correção dos nomes ambíguos do teste anterior e 20 testes novos. |
-
-Os cinco arquivos passaram por `ast.parse` e `git diff --check`. Os testes iniciais foram escritos antes da cura, com complementos durante a revisão. Execução do RED-CERTO, mutantes, Ruff e suíte [nao verificado]. [nao verificado]
-
-## Testes e RED esperado [nao verificado]
-
-As falhas abaixo são expectativas para certificação pelo Code [nao verificado]. Todos os caminhos da tabela referem-se a `app/core/tests/test_ia_catalogo.py`.
-
-| Teste | O que acusa sem a cura | [nao verificado]
-|---|---|
-| `:680` origem escala | Ausência do conselho ou divergência dos percentuais, dias, mudança e vigência do propositor. |
-| `:695` escala sem permissão de corrigir | Oferta de correção a quem possui somente leitura. |
-| `:705` grade por dia | Caminho incorreto da tela ou oferta indevida de aplicação. |
-| `:717` horário discordante com batidas | Perda da proposta de horário errado no dia certo. |
-| `:747` mais de uma proposta | Escolha diferente da primeira proposta ou omissão da existência da outra. |
-| `:757` recusa recente | Reapresentação da proposta recusada ou afirmação de que a escala atual é a melhor. |
-| `:779` diagnóstico | Omissão da janela, paridade, troca de ritmo, folga ou pausa sem cadastro. |
-| `:793` origem férias | Ordenação incorreta, colega invisível contado ou exposição de informação médica. |
-| `:838` pessoa distinta | Contagem repetida do mesmo colega em dias diferentes, da própria pessoa ou de outro posto. |
-| `:851` quantidade e período | Período mais recente escolhido, quantidade pedida ignorada ou duração inválida aceita. |
-| `:871` padrões compartilhados | Divergência entre os padrões do chat e do conselho. |
-| `:888` pontas inclusivas | Perda da única data admissível na janela. |
-| `:897` sem saldo | Sugestão de datas sem saldo positivo ou saldo negativo omitido. |
-| `:911` limites | Falta de distinção entre vencimento e prazo anterior ao aviso, ou ordenação indevida das primeiras datas. |
-| `:931` sem posto | Apresentação de uma contagem de colegas sem posto conhecido. |
-| `:940` períodos combinados | Resolução de janeiro e dezembro no mesmo sentido ou perda das datas na continuação. |
-| `:960` parada antecipada | Resultado diferente da varredura completa ou consultas desnecessárias após três candidatas sem avisos. |
-| `:974` pessoa e autorização | Leitura sem permissão, sem pessoa ou com duas pessoas. |
-| `:990` somente auditoria | Escrita de negócio ou inclusão de resultado na trilha. |
-| `:1003` frase de férias | Saldo negativo zero apresentado ou limite de concessão omitido. |
-
-O teste anterior de consultas constantes conserva a comparação original. Os nomes agora usam números de dois algarismos, seguindo a montagem do teste irmão. `app/core/tests/test_ia_catalogo.py:308,616`.
-
-## Exemplos ilustrativos de resposta
-
-Nomes, datas e valores inventados [nao verificado].
-
-### Conselho de escala
-
-**Com proposta e permissão** — `app/core/ia_catalogo.py:422`
-
-> Helena Duarte. Escala de hoje: Plantão diurno. A escala atual coincide com 20% dos dias batidos. A sugerida coincide com 100%, em cinco dias batidos. Mudar o dia em que o ciclo começa de 09/01/2027 para 24/12/2026. A sugestão valeria desde 01/12/2026. Se quiser corrigir, peça “corrigir a escala de Helena Duarte” para conferir e confirmar.
-
-**Sem permissão de corrigir** — `app/core/ia_catalogo.py:438`
-
-> A correção fica com quem tem permissão para editar escalas.
-
-**Horário errado no dia certo** — `app/core/ia_catalogo.py:416`
-
-> Os dias batidos coincidem com a escala, mas os horários divergem. Confira o horário do vínculo na tela de escala.
-
-**Grade por dia** — `app/core/ia_catalogo.py:416`
-
-> Nenhum modelo existente cobre os dias batidos. Confira a grade dia a dia no assistente de escala.
-
-**Sem proposta aberta** — `app/core/ia_catalogo.py:446`
-
-> Helena Duarte. Escala de hoje: Diurna. De 29/11/2026 a 26/12/2026, dias trabalhados: 3 em dias de trabalho e 8 em dias de folga. Houve troca de ritmo desde 10/12/2026. Nenhuma sugestão está aberta para esta pessoa.
-
-### Conselho de férias
-
-**Com saldo e datas sugeridas** — `app/core/ia_catalogo.py:496,544`
-
-> Marcelo Nunes. Período aquisitivo mais antigo com saldo de 01/01/2026 a 31/12/2026, 14 dias de saldo. Sugestões para 14 dias (quantidade padrão).
-
-| Início | Fim | Avisos | Colegas fora |
-|---|---|---|---:|
-| 28/01/2027 | 10/02/2027 | Sem avisos | 0 |
-| 27/01/2027 | 09/02/2027 | Sem avisos | 1 |
-| 29/01/2027 | 11/02/2027 | Sem avisos | 1 |
-
-**Sem saldo** — `app/core/ia_catalogo.py:490`
-
-> Marcelo Nunes. Sem saldo positivo para agendar férias. Saldo negativo de -5 dias.
-
-**Prazo vencido** — `app/core/ia_catalogo.py:507`
-
-> Limite de concessão vencido. Primeiras datas depois do aviso prévio, em ordem de calendário.
-
-**Prazo anterior ao aviso prévio** — `app/core/ia_catalogo.py:509`
-
-> Limite de concessão antes do primeiro início que o aviso prévio permite.
-
-Nos dois últimos casos, são apresentadas até três datas com os respectivos avisos oficiais.
-
-**Sem posto** — `app/core/ia_catalogo.py:500`
-
-> Sem posto cadastrado, não dá para contar quem estará fora.
-
-**Período pedido sem início disponível** — `app/core/ia_catalogo.py:520`
-
-> Inícios solicitados em 13/01/2027. Nenhum início na janela solicitada.
-
-## Custo por leitura
-
-Contagem estática pelas chamadas dos leitores. Consultas SQL efetivamente executadas [nao verificado].
-
-| Leitura | Custo identificado |
-|---|---|
-| Propostas de escala | Uma chamada restrita à pessoa. `app/core/ia_catalogo.py:395` |
-| Escala vigente | Duas a três consultas adicionais para identificar a escala de hoje, inclusive quando a proposta pertence a um vínculo anterior. `app/escala/alimentacao.py:332` |
-| Diagnóstico sem proposta | Uma chamada singular. Custo interno variável. `app/core/ia_catalogo.py:446` |
-| Situação de férias | Três consultas principais, acrescidas das leituras por período e agendamento. `app/ferias/situacao.py:159,226,264` |
-| Colegas fora | Até três consultas principais para IDs visíveis, férias e ausências da janela inteira. `app/core/ia_catalogo.py:467` |
-| Avisos por candidata | Uma consulta de colisão e duas chamadas de `fatos_do_dia`. `app/ferias/situacao.py:99,309` |
-
-**Caso comum:** três candidatas sem avisos exigem três chamadas de `avisos_de_agendamento`. Pela composição direta de `fatos_do_dia`, são aproximadamente 33 a 39 consultas nessa etapa, além das leituras iniciais. `app/ponto/precedencia.py:333-403`, `app/core/ia_catalogo.py:534`.
-
-**Pior caso de 330 candidatas:** aproximadamente 3.630 a 4.290 consultas principais, acrescidas das consultas condicionais dos leitores. Ultrapassa 1.000. `app/ferias/situacao.py:309`, `app/ponto/precedencia.py:333-403`.
-
-Proposta para trabalho posterior: acrescentar uma porta em lote na própria autoridade `avisos_de_agendamento`, reaproveitando a alimentação de `fatos_do_periodo` e a leitura de colisões da janela. A regra dos avisos continuaria na fonte oficial.
-
-## Mutantes para certificação
-
-Trechos atuais → substituições propostas. A morte dos mutantes permanece [nao verificado].
-
-| Nº | Sítio | Mutação |
-|---|---|---|
-| 1 | `ia_catalogo.py:701` | `if faltam or (uma_pessoa and len(termos) != 1)` → `if False` |
-| 2 | `ia_catalogo.py:395` | `propostas(hoje=hoje, colaborador_id=pessoa.pk)` → `propostas(hoje=hoje)` |
-| 3 | `ia_catalogo.py:426` | Percentual `p["casa_hoje"]` → `p["casaria"]` |
-| 4 | `ia_catalogo.py:438` | Julgamento da ação em `INTENCOES` → `if True` |
-| 5 | `ia_catalogo.py:416` | Ramo `grade_por_dia` → acrescentar `resultado['acao'] = 'aplicar_proposta_escala'` |
-| 6 | `ia_catalogo.py:399` | `p = abertas[0]` → `p = abertas[-1]` |
-| 7 | `ia_catalogo.py:459` | Frase de nenhuma sugestão aberta → afirmar que a escala atual é a melhor |
-| 8 | `ia_catalogo.py:453` | Suprimir os três achados de ritmo, folga e pausa |
-| 9 | `intake.py:200` | `pa = pas[0] if pas else None` → `pa = pas[-1] if pas else None` |
-| 10 | `intake.py:205` | `dias or (min(30, pa.dias_saldo) if pa else 30)` → somente a quantidade padrão |
-| 11 | `ia_catalogo.py:468` | `get_colaboradores_visiveis(user)` → `Colaborador.objects.all()` |
-| 12 | `ia_catalogo.py:474` | Suprimir a contribuição de férias na contagem de colegas |
-| 13 | `ia_catalogo.py:529` | `len(set().union(...))` → soma das contagens diárias |
-| 14 | `ia_catalogo.py:526` | `fim.toordinal() + 1` → `fim.toordinal()` |
-| 15 | `ia_catalogo.py:493,289` | Condições de saldo negativo → `if True` |
-| 16 | `ia_catalogo.py:542` | `if not atrasado` → `if True`, ordenando por avisos também no prazo vencido |
-| 17 | `ia_catalogo.py:529` | `else None` → `else 0` para pessoa sem posto |
-| 18 | `ia_catalogo.py:654` | Sentido declarado no assunto → `sentido='recente'` |
-| 19 | `ia_catalogo.py:540` | Suprimir o `break` após três candidatas sem avisos |
-| 20 | `ia_catalogo.py:767` | Acrescentar uma segunda chamada de auditoria após a chamada existente |
-
-## Escopo e decisões de construção
-
-- Em pedidos com sentidos de período diferentes, `periodo.por_assunto` preserva as datas normalizadas na continuação. Pedidos com período comum conservam o formato anterior. `app/core/ia_catalogo.py:104,648`.
-- A identificação da escala vigente usa o carregador oficial quando existe proposta aplicável, pois uma proposta pode pertencer a um vínculo anterior. `app/core/ia_catalogo.py:424`.
-- A correção de escala continua passando pelo preview e pela confirmação existentes. `app/core/views_ia.py:603`.
-- Rota, modelo, tela, diário e arquivos para download pertencem à parte seguinte, conforme o aval fornecido.
-- Certificação pelo Code, verificador e prova em produção [nao verificado].
-
-**LEI-AKITA:** origem=`app/core/ia_catalogo.py:393,482`, testemunha=`app/escala/services/propositor.py:382`, `app/ponto/services/diagnostico_escala.py:115`, `app/ferias/situacao.py:138,309`, RED=`app/core/tests/test_ia_catalogo.py:680,793`, quem-mais-le=`app/core/views_ia.py:502,579`, juízes novos=0, padrão=Single Source of Truth / Clock Injection / Policy Enforcement Point (`app/docs/GLOSSARIO.md:11,20,33`).
-
-## 26/12 02:43 · sessao 4d2924b3b13c · CENTRAL-DE-ACAO-GAVETA · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir contrato, mutante e suíte na pista | onde: app/templates/ponto/partials/_troca_de_plantao_botao.html:3
-
-## Antes e depois
-
-Trecho alterado da linha 3, antes:
-
-```django
-{% if na_gaveta %}data-troca-url="{% else %}onclick="abrirDrawer('Troca de plantão', '{% endif %}{{ troca_url }}?{% if troca_chamado %}chamado={{ troca_chamado|stringformat:'d' }}{% else %}colab={{ troca_colab|stringformat:'d' }}&amp;dia={{ troca_dia|date:'Y-m-d' }}{% endif %}{% if not na_gaveta %}'){% endif %}"
-```
-
-Depois:
-
-```django
-{% if na_gaveta %} data-troca-url="{{ troca_endereco }}"{% else %} onclick="abrirDrawer('Troca de plantão', '{{ troca_endereco }}')"{% endif %}
-```
-
-O endereço é montado uma vez com `firstof`, `add` e `force_escape`, recursos nativos do Django. Os espaços e o `&amp;` do HTML renderizado foram preservados por construção. `app/templates/ponto/partials/_troca_de_plantao_botao.html:3`
-
-## Limpeza manual do contrato
-
-O que sobra após `_so_html`:
-
-```html
-<button type="button" data-troca-de-plantao data-troca-url="X" onclick="abrirDrawer('Troca de plantão', 'X')" title="Registrar ou desfazer uma troca de plantão neste dia" style="cursor:pointer;font-size:9px;padding:1px 6px;border-radius:999px;background:#eef2ff;color:#3730a3;border:1px solid #c7d2fe;font-weight:700;line-height:1.2;white-space:nowrap;">Trocar</button>
-```
-
-Os seis nomes de atributos satisfazem `_NOME_OK`. Resultado esperado de `_Leitor.nomes_ruins`: `[]`. `app/core/tests/test_contract_template_bem_formado.py:49-70`
-
-## Outros moldes conferidos
-
-| Molde | Leitura manual |
-|---|---|
-| `app/templates/chamados/partials/_js_resolver.html:3` | Conteúdo dentro de `script`. |
-| `app/templates/chamados/partials/_resolver_celula_he.html:2-5` | Aspas completas. |
-| `app/templates/chamados/partials/_resolver_pessoa.html:4-156` | Atributos completos ou condições internas ao valor. |
-| `app/templates/chamados/resolver.html:13-68` | Atributos completos. |
-| `app/templates/colaboradores/partials/_calendario_grade.html:110-161` | A limpeza concatena `span` e `a` em `spana` na linha 110, porém os nomes dos atributos continuam válidos. |
-
-Nenhuma outra ocorrência do mesmo defeito encontrada na leitura manual.
-
-## Mutante
-
-Restaurar a abertura condicional das aspas de `data-troca-url` e `onclick`, com fechamento compartilhado, na linha 3. O contrato deverá acusar novamente os atributos-lixo do RED fornecido. `app/core/tests/test_contract_template_bem_formado.py:162-167`
-
-## Verificação
-
-`git diff --check` passou. Somente o partial autorizado foi alterado. Renderização byte a byte, RED, mutante e suíte aguardam certificação do Code [nao verificado]. [nao verificado]
-
-_7040 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7045 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
