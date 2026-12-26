@@ -2743,6 +2743,17 @@ PUXA FURO-APURADO-FALSE-EM-VEZ-DE-NONE -> DIA-DA-BATIDA-JUIZ-UNICO causa E: divi
 - 22:03 erro meu as 22:03: apaguei a pasta vazia ruff.toml da raiz (root, de 10/12, fora do git) achando que eu a tinha criado; recriada igual na hora, vazia. Nada dentro se perdeu; se ela nao serve para nada, quem manda tirar e o Ronald
 - 22:05 colhido PERGUNTA-CHEGOU-E-VIU p1/n1/r.rc (22:04 rc=1): copia wt-chegou-e-viu-p1 com modelo, migration, porta unica, cinco rotas e a linha do admin; 61 de 63 verdes, os dois vermelhos sao do proprio teste de duas conexoes (herdava TestCase), curado; n2 com os vizinhos na fila
 - 22:06 PERGUNTA-CHEGOU-E-VIU RESPONDIDA por Ronald, opcao (a): a sessao escreve so a linha da tabela nova em bin/sombra_regras_pessoais.py, no mesmo commit da migration; nada mais em bin/ abre por isso. Escrita na copia (literal em logs/avais/CHEGOU-E-VIU-2512-2130/resposta_do_ronald.txt)
+- 22:16 colhido GESTAO-DE-CAMPO-SUPERVISORES p1/r2/r.rc (22:14 rc=0): RED 34 falhas e 37 erros, controle 389 verdes, ruff limpo; 74 mutantes, suite inteira e selos de host largados
+- 22:16 colhido PERGUNTA-CHEGOU-E-VIU p1/n2/r.rc (22:11 rc=0): 291 testes verdes com os vizinhos; commit 897077f9e na copia; RED, controle e 39 mutantes na pista3
+- 22:16 CENTRAL-DE-ACAO: dois mutantes vivos na rodada (j05 toda pergunta vale, j06 so a primeira passada). Falta de caso no teste, nenhuma linha do sistema muda: commit 13b8e2db0 na copia wt-central-acao-p3 com a pergunta que so o juiz sabe morta. Lancador do pouso parado por mim as 22:12; suite inteira e selos de host refeitos na arvore nova; delta vai ao verificador
+- 22:16 superado FOLHA-GESTAO p1/mr2/r.rc (22:00 rc=9): mutantes parados por mim, refeitos no mr3 sobre o commit novo
+- 22:17 a pista 2 nao responde nem ao ping (docker ou disco de la presos); tudo que a esperava foi para a pista3, em fila pela ordem viva
+- 22:17 superado FOLHA-GESTAO p1/mr3/r.rc (22:17 rc=9): parado por mim, refeito no mr4 na pista3
+- 22:17 superado FOLHA-GESTAO p1/r3/r.rc (22:17 rc=9): esperava a pista 2, refeito no r4 na pista3
+- 22:17 superado FOLHA-GESTAO p1/inteira_v2/r.rc (22:17 rc=9): a pista 2 prendeu o job, sem veredito
+- 22:17 superado GESTAO-DE-CAMPO-SUPERVISORES p1/mr2/r.rc (22:17 rc=9): parado por mim, refeito no mr3 em fila
+- 22:17 superado PERGUNTA-CHEGOU-E-VIU p1/mr1/r.rc (22:17 rc=9): parado por mim, refeito no mr2 em fila
+- 22:18 DESPACHO GESTAO-DE-CAMPO-SUPERVISORES: 1a leitura do verificador -> opus (dispensa (7) e (8) ate 26/12 18:58), pergunta em p1/verif_v1/q.md
 
 - 23:56 colhido DIA-DA-BATIDA-JUIZ-UNICO verif_D3c/r.rc (23:54 rc=0): bloqueia 3, fila 4. (1) a mesma jornada admitida em dois vinculos na borda; (2) o mapa do dia e as marcas lidos em momentos diferentes; (3) o teste da heranca guarda resposta contraria a L-132. O (1) e deduzido do codigo: provo com teste nas pistas antes de aplicar o teto de 1 volta
 - 23:20 colhido DIA-DA-BATIDA-JUIZ-UNICO recorte_D3/r.rc (23:19 rc=0): controle 59 verdes, RED com 6 falhas na base, 4 de 4 mutantes mortos, hash 7af479ddf
@@ -19371,6 +19382,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**25/12 22:17:01 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:1d0167a0f6 (974 car., na trilha privada)
 
 **25/12 21:58:12 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:5f4a7186f7 (3524 car., na trilha privada)
 
