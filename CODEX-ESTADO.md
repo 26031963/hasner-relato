@@ -1,7 +1,43 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 01:36** · publicado em **26/12/2026 01:37** (UTC-3)
+> Ultima resposta processada: **26/12/2026 01:38** · publicado em **26/12/2026 01:42** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 01:38 · sessao 7c2a16143da1 · V3-BATERIA-DE-CASOS-PELA-REGRA · construtor · origem=Code
+
+RESUMO: achado | proximo: Code medir RED, gêmeo e mutante | onde: app/ponto/tests/test_v3_l084_turno_fechado.py:117
+
+### B1 — Cobertura acrescentada
+
+- **LEI:** exige `dia == date(2026, 11, 6)` nas duas acusações, com `expectedFailure` e dono ESTRUTURA. `app/ponto/tests/test_v3_l084_turno_fechado.py:109`
+- **Gêmeo:** exige exatamente uma acusação em cada lista, com entrada real às 10:30, antes de conferir `(None, None)`. `app/ponto/tests/test_v3_l084_turno_fechado.py:119`
+- **Col1023:** os dois pinos existentes passam a cobrar também o dia da acusação. `app/ponto/tests/test_v3_col1023_particao_calculador.py:112`
+
+### Regra e resultado esperado
+
+A V3 deve publicar a acusação com o dia do juiz do turno, conforme `app/docs/PROMPTS.md:1482`.
+
+Espera-se RED na LEI e verde no gêmeo, pois o contexto não alimenta o mapa consultado pelo motor. `app/ponto/calculador/regras.py:124`, `app/ponto/motor_calculo_v2.py:2385` [nao verificado].
+
+### Mutante proposto
+
+Em `app/ponto/calculador/regras.py:305`, substituir uma linha.
+
+**Antes**
+
+```python
+return _atraso, _antecipada, list(getattr(_ctx, '_cadastro_x_realidade', None) or [])
+```
+
+**Depois**
+
+```python
+return _atraso, _antecipada, [dict(cxr, dia=dia) for cxr in (getattr(_ctx, '_cadastro_x_realidade', None) or [])]
+```
+
+Espera-se que o gêmeo caia na asserção dos dois `None`. `app/ponto/tests/test_v3_l084_turno_fechado.py:125` [nao verificado].
+
+Sintaxe conferida. Diff restrito aos dois testes autorizados. Suíte e mutante sem execução, conforme o brief. [nao verificado]
 
 ## 26/12 01:36 · sessao a37d05295f03 · CENTRAL-DE-ACAO-GAVETA · construtor · origem=Code
 
@@ -2321,99 +2357,4 @@ Para o Haiku, a autorização de dossiê deve ser conferida contra o corte de 26
 
 **Destino:** nenhuma divergência segura os itens do aval. Permanecem devidos a prova do item (1) e os portões expressos dos itens (4) a (6).
 
-## 26/12 01:00 · sessao e5e692942a27 · PISTA-PESO · leitura · origem=Code
-
-RESUMO: achado | proximo: reduzir o pouso B e fechar G1, paineis e medida | onde: bin/suite.sh:514
-
-## 1. Pedidos e espera
-
-| Data | Pedidos | Com resumo |
-|---|---:|---:|
-| 24/12 | 18 | 15 |
-| 25/12 | 31 | 20 |
-| 26/12 | 5 | 1 |
-| **Total** | **54** | **36** |
-
-Fonte: `x_1_pedidos.tsv:2-55`.
-
-- **pista3:** 49 pedidos, 36 com resumo.
-- **pista:** 5 pedidos, nenhum com resumo.
-- Sem resumo: 54 − 36 = 18 pedidos. `x_1_pedidos.tsv:2-55`
-
-**Custo fixo observado:** 28,551 segundos, medido no pedido `1224195025`: 986 − 957,449 = 28,551 s. `x_1_pedidos.tsv:14`
-
-Apliquei a fórmula solicitada aos pedidos com resumo. Estes ultrapassaram dois minutos. [nao verificado]
-
-| Pedido | Conta da espera em segundos | Minutos | Ocupante provável da pista3 | Outra pista |
-|---|---|---:|---|---|
-| `1224112844_d1c30c49` | 1857 − 895,803 − 28,551 | **15,54** | `1224112844_79d36a24` | Sem pedido registrado |
-| `1224195710_0d7452e2` | 1561 − 951,123 − 28,551 | **9,69** | `1224195025_0ce237c4` | Sem intervalo de ocupação conhecido |
-| `1225023407_64b12993` | 1087 − 924,620 − 28,551 | **2,23** | Identidade [nao verificado] | Ocupada segundo ROTA |
-| `1225212804_98331bb5` | 1237 − 998,406 − 28,551 | **3,50** | Possivelmente `1225212309_e0d97740` | Ocupada segundo ROTA |
-
-Fontes, respectivamente: `x_1_pedidos.tsv:2-3`, `x_1_pedidos.tsv:14-15`, `x_1_pedidos.tsv:20`, `x_1_pedidos.tsv:40-43`.
-
-Os dois primeiros casos têm forte evidência de serialização: a espera calculada coincide aproximadamente com o fechamento do pedido anterior. A disponibilidade real da outra pista permanece [nao verificado]. `x_1_pedidos.tsv:2-3,14-15`
-
-## 2. Perda evitável estimada
-
-| Medida | Conta | Resultado |
-|---|---|---:|
-| Espera dos casos acima de dois minutos | 15,54 + 9,69 + 2,23 + 3,50 | 30,96 min |
-| Potencialmente evitável pela ocupação visível | 15,54 + 9,69 | **25,23 min** |
-| Média por data observada | 25,23 ÷ 3 | **8,41 min/dia** |
-| Maior caso | 932,646 ÷ 60 | **15,54 min** |
-
-Fonte: `x_1_pedidos.tsv:2-3,14-15,20,43`.
-
-A média inclui o dia 26 parcial. Normalizando pelo intervalo observado de 37h27min34s, obtém-se 25,23 ÷ (37,4594 ÷ 24) = **16,17 minutos por 24 horas**. `x_1_pedidos.tsv:2,55`
-
-O total efetivamente evitável em produção permanece [nao verificado].
-
-## 3. O que falta na tabela
-
-- **Mutantes e recortes por outros caminhos:** podem acrescentar esperas omitidas, fazendo a estimativa total ficar para menos. Também podem ocupar a pista aparentemente vazia, fazendo a estimativa evitável ficar para mais. [nao verificado]
-- **Pedidos sem resumo:** são 54 − 36 = 18. Podem esconder esperas, cancelamentos e trocas de pista. O efeito líquido é [nao verificado]. `x_1_pedidos.tsv:2-55`
-- **Custo fixo variável:** usar o menor custo observado atribui ao tempo de espera eventuais atrasos adicionais de preparação e coleta, podendo superestimá-lo. `bin/pista_roda.sh:49-62`, `bin/suite.sh:758-766`.
-
-## 4. ENTRADA-DE-OBRA — reduzir
-
-| Pergunta | Veredito | Fundamento |
-|---|---|---|
-| 1. Já faz? | Servidor já admite por peso. Cliente ainda conta pedidos. | `bin/pista.sh:178-186`, `bin/suite.sh:514-517` |
-| 2. Quanto afeta? | Potencial de 25,23 minutos na amostra. | `x_1_pedidos.tsv:2-3,14-15` |
-| 3. Cabe em saída existente? | Existe a porta manual de pedido por host. | `bin/suite.sh:374-376,417-429` |
-| 5. Apetite | O ganho observado é pequeno diante do teto proposto. | `CLAUDE.md:277-283` |
-
-Como referência, duas das suites observadas consumiram somente em testes: [nao verificado]
-
-(900,682 + 957,449) ÷ 60 = **30,97 minutos**, antes de selos, construção e leitura final. `x_1_pedidos.tsv:2,14`
-
-**Recomendo reduzir o pouso B.** A perda observada ainda não sustenta economicamente duas voltas completas. O prazo de retorno futuro é [nao verificado]. `CLAUDE.md:270-283` [nao verificado]
-
-### Menor saída existente
-
-O `bin/suite.sh` tem a ordem `hosts=(pista3 pista)` fixa, sem opção ou variável para escolher o host. `bin/suite.sh:191-214,553,595-605`
-
-A porta manual já permite direcionar o pedido grande à pista 2:
-
-```bash
-ssh pista pede "$sha" --parallel 8
-```
-
-Exige a referência `refs/pista/$sha` publicada e conferência prévia da capacidade pelo `ping`. `bin/pista_roda.sh:55-61`, `bin/pista.sh:310-317`
-
-Para certificação oficial de pouso, permanece exigida a passagem pelo `bin/suite.sh` da própria cópia. O uso manual como substituto desse rito é [nao verificado]. `bin/suite.sh:817-825`
-
-## 5. Saldo da obra
-
-| Item | O que ainda exige |
-|---|---|
-| G1 | Tratar `ProcessLookupError`, RED, controle e mutante; reinstalar `pista.sh` nas pistas por Ronald. `bin/pista.sh:44-66`, `bin/tests/test_pista_admissao.sh:1079-1108`, `app/docs/RELATO.md:2237` |
-| Painéis | Conferir NOC e vercodex, consultas paralelas, prazos independentes e exibição de `sem resposta`. `app/docs/BACKLOG.md:2949` |
-| Medida de duas horas | Repetir sob carga representativa nas duas pistas e registrar suites/hora, duração, estado, carga, memória e OOM. `app/docs/RELATO.md:2249,2281` |
-| SEM-TRANSBORDO-VM | Conferir a incorporação da fatia. A cópia ainda contém o transbordo. `app/docs/PROMPTS.md:4070`, `bin/suite.sh:606` |
-
-A recomendação é fechar a entrada da ampliação do cliente por peso e cumprir o saldo expresso do contrato. `CLAUDE.md:282-283`, `app/docs/BACKLOG.md:2949`
-
-_7014 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7015 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
