@@ -2724,6 +2724,10 @@ PUXA FURO-APURADO-FALSE-EM-VEZ-DE-NONE -> DIA-DA-BATIDA-JUIZ-UNICO causa E: divi
 - 21:35 colhido CENTRAL-DE-ACAO p2/verif_v4/r.rc (21:34 rc=0)
 - 21:37 Ronald responde ao texto das 21:23 do PAREI da CENTRAL-DE-ACAO: opcao (b), com a leitura final na arvore da volta 2. A volta 2 fica aceita, e o contestavel das 21:34 acabou. A arvore e a 98331bb55, so com as quatro curas de contrato, como o texto das 21:23 dizia; os numeros ja estao em CENTRAL-DE-ACAO-AJUSTES
 - 21:37 superado GESTAO-DE-CAMPO-SUPERVISORES p1/n1/r.rc (21:37 rc=9)
+- 21:43 PERGUNTA-CHEGOU-E-VIU conferencia do aval no opus verificador: VERDE, 0 divergencias, 22 observacoes (logs/avais/CHEGOU-E-VIU-2512-2130/r.md). Falta uma palavra do Ronald, que nao segura a construcao em app/: a tabela nova pede uma linha em bin/sombra_regras_pessoais.py, e a dispensa do item (8) do 1400 so cobre app/. (a) a sessao escreve essa linha; (b) o Codex escreve depois de 26/12 18:58 e o pouso espera. Recomendo (a)
+- 21:43 ENTRADA-DE-OBRA PERGUNTA-CHEGOU-E-VIU: (1) nao faz hoje, corte Ronald; (2) 553 pessoas, 0 min, 0 dinheiro; (3) nao cabe em lista, aviso ou cadastro; (4) nenhum juiz em obra, nenhum arquivo em comum; (5) teto 1 volta depois da 1a leitura. Destino: obra, dossie em logs/PERGUNTA-CHEGOU-E-VIU/DOSSIE
+- 21:44 colhido GESTAO-DE-CAMPO-SUPERVISORES p1/n2/r.rc (21:43 rc=1): o smoke achou botao escondido que aparece, porque o display do .hx-btn vence o hidden; curado na aba e na gaveta, e o teste agora olha o que aparece cedo
+- 21:47 colhido FOLHA-GESTAO p1/r2/r.rc (21:47 rc=0): RED vermelho pelo codigo da main, controle verde com os vizinhos, ruff limpo; mr2 comeca
 
 - 23:56 colhido DIA-DA-BATIDA-JUIZ-UNICO verif_D3c/r.rc (23:54 rc=0): bloqueia 3, fila 4. (1) a mesma jornada admitida em dois vinculos na borda; (2) o mapa do dia e as marcas lidos em momentos diferentes; (3) o teste da heranca guarda resposta contraria a L-132. O (1) e deduzido do codigo: provo com teste nas pistas antes de aplicar o teto de 1 volta
 - 23:20 colhido DIA-DA-BATIDA-JUIZ-UNICO recorte_D3/r.rc (23:19 rc=0): controle 59 verdes, RED com 6 falhas na base, 4 de 4 mutantes mortos, hash 7af479ddf
