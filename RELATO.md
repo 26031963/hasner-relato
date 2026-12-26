@@ -19538,6 +19538,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**26/12 02:55:04 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:34dd2a8459 (578 car., na trilha privada)
+
 **26/12 02:53:56 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:6b1adc32be (721 car., na trilha privada)
 
 **26/12 02:01:22 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:a5b695b3f3 (604 car., na trilha privada)
@@ -23599,6 +23601,10 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 02:49 colhido HAIKU-OPERADOR-PERGUNTA construtor_c/r.rc (02:48 rc=0): os dois conselhos, lidos, ruff limpo; commit fd7852d36 (refs/rescaldo/haiku-c), teste rapido r_c na pista. Vao na parte (d): datas em dd/mm/aaaa e leitura unica dos avisos de ferias (menos de 14 dias custava perto de 4 mil consultas)
 - 02:51 PUXADA HAIKU-OPERADOR-PERGUNTA -> vaga livre: parte (d), a entrada do chat, a continuidade, a precedencia e os avisos de ferias em lote (/home/ronald/wt-codex-haiku-operador-pergunta-025136). DESPACHO HAIKU-OPERADOR-PERGUNTA: app/ -> Codex construtor | mensageria/ e eval/ -> sessao, pelo contrato que a parte (d) devolver
 - 02:52 colhido V3-BATERIA-DE-CASOS-PELA-REGRA inteira_j3/r.rc (02:52 rc=0): suite inteira verde na arvore que pousa, 22062 testes, 0 vermelhos (708f00907). DESPACHO V3-BATERIA-DE-CASOS-PELA-REGRA: leitura final -> opus verificador (final/laudo_l3b.md)
+- 02:58 colhido HAIKU-OPERADOR-PERGUNTA r_c/r.rc (02:54 rc=1): 875 de 876; o que caiu e so o teste, que procura a frase com minuscula (test_ia_catalogo.py:903); entrou no pedido da parte (d) como D-15, antes de o Codex comecar
+- 02:58 HAIKU-OPERADOR-PERGUNTA, conferencia do item (11): CONTADOR-ELEGIVEIS-DA-11 (arquivo comum eval/golden.py) sem copia, sem logs e sem raia viva; O30-F3-CONSTRUIR (comum app/relatorios/views.py) sem copia viva, ultima escrita em logs de 04/12. Nada em paralelo. A parte (f), mensageria/ e eval/, aberta pela sessao em wt-haiku-operador-f sobre fd7852d36
+- 02:58 V3-BATERIA-DE-CASOS-PELA-REGRA lote 3: leitura final REPROVOU (final/laudo_l3b.md, bloqueia 1, classe ACHADO): o caso do col1023 e montado com o turno aberto e o dia real dele esta fechado, saida 18:20:57 (contraprova_l084/n.out:6, conferi). Os outros tres arquivos conferem. Teto gasto: sem construtor; reduzir ou encerrar -> DESPACHO V3-BATERIA-DE-CASOS-PELA-REGRA: laco_l3 -> Codex leitura. Impacto: 0 colabs, 0 min, so testes
+- 02:58 superado V3-BATERIA-DE-CASOS-PELA-REGRA host_j3/r.rc (02:58 rc=9): cancelei os selos, armados para a arvore que nao pousa
 - 02:33 GESTAO-DE-CAMPO-SUPERVISORES p4/mr1: terceiro job preso na pista, agora na pista 3 (w13, 9 testes, 22 min sem nenhum resultado; o normal e 1 a 2). Refeito igual em p4/w13_denovo; o preso so se cancela com o resultado na mao, e log dele em p4/w13_denovo/preso.log. Sao 2 na pista 2 e 1 na pista 3: corrige a linha das 01:56, que dizia nenhum na pista 3
 - 02:35 colhido GESTAO-DE-CAMPO-SUPERVISORES p4/w13_denovo/r.rc (02:34 rc=0): o w13 cai em 48 s com 2 falhas, como devia; entrou no placar e o job preso foi cancelado
 - 02:35 colhido GESTAO-DE-CAMPO-SUPERVISORES p4/mr1/r.rc (02:35 rc=0): 104 mutantes, 0 vivos (3 refeitos por job preso na pista, com o mesmo commit, patch e testes). Faltam os selos de host, que esperam o ensaio do dia, e o pouso, atras da FOLHA-GESTAO
