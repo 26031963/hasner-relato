@@ -1,7 +1,502 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 19:09** · publicado em **26/12/2026 19:11** (UTC-3)
+> Ultima resposta processada: **26/12/2026 19:16** · publicado em **26/12/2026 19:16** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 19:16 · sessao 556d62adb3b5 · ESCOPO-POR-BASE · leitura · origem=Code
+
+RESUMO: verde | leitores 69 | portas da fatia 1 13 | cadastro de base sim | teto 2 voltas | proximo: aval do Ronald ao contrato | onde: app/docs/BACKLOG.md:2946
+PERGUNTA: Ronald, aprova (A, recomendada) proteger as 12 portas de escala e fechar a consulta geral da IA para o perfil de posto que já existe, usando os postos cadastrados, em até 2 voltas; ou (B) incluir também a própria conta de gestão do supervisor, com um perfil de alcance limitado e revisão dos seus acessos, em duas fatias de até 2 voltas cada?
+
+## 1. ENTRADA-DE-OBRA
+
+1. **Já faz ou é produção?** É obra de autorização. O juiz de visibilidade existe, mas as portas de escala consultam pessoas e vínculos sem aplicá-lo. `app/colaboradores/mixins.py:200-265`, `app/escala/views_plano_folgas.py:61-76`, `CLAUDE.md:261-262`
+
+2. **Quanto afeta?** A sonda fornecida de 26/12 registra 26 contas com `ver_escalas`, 594 colaboradores em quatro empresas e zero contas com exposição excedente. O BACKLOG confirma as 26 contas e a ausência de exposição excedente. Dias, minutos, exposição nas demais portas e quantidade de futuros supervisores [nao verificado]. A trava quantitativa foi dispensada expressamente pelo item (2) de x_1. `app/docs/BACKLOG.md:3067`, `CLAUDE.md:263-269`
+
+3. **Cabe em saída existente?** A autoridade existente deve ser reaproveitada, mas cadastro, aviso ou lista ao DP não corrigem a consulta que entrega pessoas de outros postos. `app/colaboradores/mixins.py:238-265`, `app/escala/views.py:357-369`, `CLAUDE.md:270-272`
+
+4. **Depende de juiz em obra?**
+
+   - ESCOPO-POR-BASE é a dona do juiz de visibilidade por posto. A PLANO-DE-FOLGAS-RECORTE já foi incorporada a ela. `app/docs/BACKLOG.md:2946,3067`
+   - HAIKU-OPERADOR-PERGUNTA consome o juiz de colaboradores existente. Está em curso, mas seu contrato não manda substituí-lo. `app/docs/CORTES.md:2116,2242`, `app/docs/BACKLOG.md:3066`
+   - GESTAO-DE-CAMPO-PAGINA-UNICA está em curso e altera as condições de escrita do vínculo de supervisão, que será entrada do juiz. Exige conferência conjunta dessa entrada. `app/docs/BACKLOG.md:3063`, `app/docs/LEIS.md:766`
+   - IA-DOMINIO-POR-FERRAMENTA tem a responsabilidade pelo recorte das consultas da IA. Existe uma dependência de autorização que deve ser resolvida antes de qualquer habilitação de escala ao perfil restrito. `app/docs/BACKLOG.md:832`, `app/core/ia_acoes.py:11-15,34-37`
+   - Outra obra viva unificando diretamente os dois juízes de visibilidade [nao verificado].
+
+5. **Apetite.** Uma primeira fatia, com teto proposto de duas voltas, abrangendo as 12 portas registradas e uma porta adicional de isolamento da IA. Construção condicionada à resposta do Ronald. `CLAUDE.md:277-282`, `app/docs/BACKLOG.md:2946`, `app/core/views_ia.py:881-889`
+
+O aval original e a incorporação das 12 portas conferem com a finalidade da leitura. O registro literal do novo aval x_1 na cópia [nao verificado]. `app/docs/PROMPTS.md:3417`, `app/docs/BACKLOG.md:2946`, `app/docs/CORTES.md:2242`
+
+## 2. LISTA DE HOJE
+
+**69 leitores e portas confirmados na cópia**, contando as saídas agrupadas conforme x_2 e incluindo as seis portas de gravação de x_3. O universo completo de todas as rotas individuais por ID [nao verificado].
+
+Na coluna de autorização, as ações são permissões RBAC efetivas, com passe de superusuário. A IA usa a união das ações e token do cliente. `app/colaboradores/mixins.py:322-349`, `app/core/ia_acoes.py:63-69`, `app/core/views_ia.py:881-936`
+
+### Core — 12
+
+| Arquivo:linha | Rota | O que mostra | Permissão | Outro recorte |
+|---|---|---|---|---|
+| `app/core/views.py:627-656` | `/painel/` | KPI global de postos e cobertura | ver_painel_situacional | Não |
+| `app/core/views.py:762-764,845-877` | `/painel/tv/` | Postos, equipe e cobertura | ver_painel_situacional | Empresa opcional |
+| `app/core/services/painel_op.py:246-278`, `app/core/views.py:595-640` | `/painel/`, `/painel/lote/` | Grade, cobertura, pessoas e alertas | ver_painel_situacional | Empresa e situação opcionais |
+| `app/core/busca.py:116-177,207-216`, `app/core/views.py:90-106` | `/buscar/` | Busca de posto, pessoa e chamado | Staff; também IA | Empresa opcional |
+| `app/core/views_config.py:512-540` | `/configuracoes/saude/` | Total de postos e pessoas ativos | ver_saude_sistema | Não |
+| `app/core/views_painel_campo.py:66-114`, `app/core/views_supervisao_campo.py:25-54` | `/gestao-de-campo/?aba=postos` ou `supervisores` | Postos, donos, equipe e turno | gerir_usuarios | Praça, estado e busca |
+| `app/core/views_supervisao_campo.py:80-105` | `/configuracoes/supervisao-campo/busca/` | Candidatos a supervisor | gerir_usuarios | Ativos e ainda não supervisores |
+| `app/core/views_supervisao_campo.py:89-96` | `/configuracoes/supervisao-campo/supervisores/` | Supervisores elegíveis | gerir_usuarios | Ativos |
+| `app/core/views_painel_campo.py:48-64,105-114` | `/gestao-de-campo/?aba=historico` | Pessoas, contas e atividade | gerir_usuarios | Dia e busca |
+| `app/core/views_painel_campo.py:116-160` | `/gestao-de-campo/<tipo>/<pk>/` e PDF | Atos de gestão por pessoa | gerir_usuarios | Alvo e dia solicitados |
+| `app/core/views.py:182-220,1152-1195` | `/`, `/dashboard/dados/` | Pessoas, postos, batidas e alertas | ver_dashboard_gestao | Data e fila |
+| `app/core/views.py:971-1015` | `/api/batida/<id>/detalhe/` | Nome, matrícula, posto e histórico | ver_dashboard_gestao | ID solicitado |
+
+### Colaboradores — 22
+
+Rotas relativas a `/colaboradores/`, salvo admin e API. `app/config/urls.py:24-26,37`
+
+| Arquivo:linha | Rota | O que mostra | Permissão | Outro recorte |
+|---|---|---|---|---|
+| `app/colaboradores/views.py:316-325,379-393` | `vincular/<cid>/painel/` | Pessoa e seletor de postos | ver_cadastro | Ativos |
+| `app/colaboradores/views.py:871-902` | `postos/` | Postos e quantidade de pessoas | ver_postos | Empresa, praça, situação |
+| `app/colaboradores/views.py:707-725`, `app/colaboradores/services/gaveta_posto.py:28-68` | `postos/<pid>/painel/` | Equipe e grade semanal | ver_postos + ver_cadastro | Posto solicitado |
+| `app/colaboradores/views.py:1334-1338` | `novo/` | Seletor de postos | editar_cadastro | Ativos |
+| `app/colaboradores/views.py:1476-1481` | `<cid>/editar/` | Pessoa e postos | editar_cadastro | Ativos |
+| `app/colaboradores/views.py:1929-1965,2017-2032` | `beneficios/` | Pessoas e postos | ver_beneficios | Filtros opcionais |
+| `app/templates/colaboradores/empresas.html:40`, `app/colaboradores/views.py:589-594` | `empresas/` | Total de postos por empresa | ver_cadastro | Empresas da UI |
+| `app/templates/colaboradores/pracas.html:31`, `app/colaboradores/views.py:662-666` | `pracas/` | Total de postos por praça | ver_cadastro | Não |
+| `app/colaboradores/admin.py:33-36` | `/admin/colaboradores/posto/` | Cadastro de postos | Admin Django | Filtros opcionais |
+| `app/colaboradores/admin.py:75-93` | `/admin/colaboradores/devicecolaborador/`, `/admin/autocomplete/` | Aparelho, pessoa e posto | Admin Django | Busca |
+| `app/colaboradores/services/geofence_raios.py:35-101` | `/api/mensageria/revisao-semanal/` | Postos com problemas de cerca | Token/IA | Critério do diagnóstico |
+| `app/colaboradores/views.py:33-66,125-150` | `vincular/` | Pessoas e postos | editar_cadastro | Empresa e busca |
+| `app/colaboradores/views.py:1241-1312` | `/colaboradores/` | Cadastro nominal e posto | ver_cadastro | Filtros opcionais |
+| `app/colaboradores/views.py:738-759` | `postos/<pid>/colabs/buscar/` | Candidatos, matrícula e posto atual | ver_postos + ver_cadastro | Ativos fora do posto solicitado |
+| `app/colaboradores/admin.py:48-51` | `/admin/colaboradores/colaborador/` | Pessoas e postos | Admin Django | Filtros opcionais |
+| `app/colaboradores/views.py:1713-1724` | `usuarios/` | Pessoas, postos e logins | gerir_usuarios | Situação |
+| `app/colaboradores/views.py:2845-2938,3027-3095` | `painel-situacional/` e `linhas/` | Pessoas, postos e contadores | ver_painel_situacional | Operação e filtros |
+| `app/colaboradores/views.py:3098-3156,3175-3219` | `disponibilidade/` | Pessoas disponíveis e postos | ver_inconsistencias | Data e empresa |
+| `app/colaboradores/views.py:3284-3302` | `pendencias-disputa/` | Pessoas na fila de disputas | ver_painel_situacional | Situação da disputa |
+| `app/colaboradores/views.py:2037-2083` | `beneficios/novo/` | Seletor nominal | editar_beneficios | Ativos |
+| `app/colaboradores/views.py:2159-2187` | `beneficios/exportar/` | CSV de pessoas | ver_beneficios | Competência e situação |
+| `app/colaboradores/views.py:2295-2315` | `beneficios/solicitacoes/` | Pessoas e pedidos | ver_beneficios | Situação |
+
+### Escala — 15
+
+As primeiras 12 linhas são as portas registradas em x_3. Rotas relativas a `/escala/`. `app/escala/urls.py:8-39`, `app/docs/BACKLOG.md:2946`
+
+| Arquivo:linha | Rota | O que mostra ou altera | Permissão | Outro recorte |
+|---|---|---|---|---|
+| `app/escala/views_plano_folgas.py:25-76` | `plano-folgas/` | Pessoas, postos e folgas | ver_escalas | Empresa e posto solicitados |
+| `app/escala/views.py:166-189,267-319` | `tipos/` | Pessoas, contagens e busca | ver_escalas | Filtros opcionais |
+| `app/escala/views.py:357-369` | `tipos/<tid>/colaboradores/` | Nome, matrícula, empresa e posto | ver_escalas | Tipo solicitado |
+| `app/escala/views.py:465-486` | `tipos/<tid>/colaboradores/buscar/` | Pessoas candidatas | ver_escalas | Ativos e disponíveis |
+| `app/escala/views.py:518-546` | `folgas/` | Pessoas e contagens por calendário | ver_escalas | Vínculos do calendário |
+| `app/escala/views.py:390-410` | `tipos/<tid>/excluir/` | Contagens ativas e históricas na recusa | editar_escalas | Tipo solicitado |
+| `app/escala/views_plano_folgas.py:132-176` | `plano-folgas/toggle/` | Prévia e alteração de folga | editar_escalas | ID do vínculo |
+| `app/escala/views_plano_folgas.py:179-252` | `plano-folgas/aplicar/` | Prévia e gravação em lote | editar_escalas | IDs solicitados |
+| `app/escala/views.py:488-514` | `tipos/<tid>/colaboradores/remove/` | Encerra vínculo de pessoa | editar_escalas | Tipo e pessoa solicitados |
+| `app/escala/views.py:609-659` | `folgas/<cid>/aplicar/` | Altera vínculos e células | editar_escalas | Tipo solicitado |
+| `app/escala/views.py:549-605` | `folgas/<cid>/editar/` | Calendário compartilhado e vínculos | editar_escalas | Calendário solicitado |
+| `app/escala/views_wizard.py:95-125` | `tipos/<tid>/wizard/salvar/` | Altera template e vínculos | editar_escalas | Tipo solicitado |
+| `app/escala/services/semana_do_posto.py:232-259` | `/api/mensageria/semana-do-posto/` | Ranking semanal dos postos | Token/IA | Semana |
+| `app/escala/views.py:746-772` | `cadastro-x-realidade/` e `?formato=pdf` | Lista nominal e PDF | ver_escala, singular | Juiz aplicado somente ao botão de revisão |
+| `app/escala/admin.py:30-44` | `/admin/escala/escalacolaborador/` | Pessoas, postos, tipos e datas | Admin Django | Filtros do admin |
+
+### Ponto — 2
+
+| Arquivo:linha | Rota | O que mostra | Permissão | Outro recorte |
+|---|---|---|---|---|
+| `app/ponto/worklist.py:38-99`, `app/colaboradores/views.py:3306-3322` | `/colaboradores/painel-inconsistencias-posto/` | Pessoas e lacunas por posto | ver_inconsistencias | Chamados vivos e escalas ativas |
+| `app/ponto/views.py:3284-3330` | `/ponto/cobertura/disponiveis/` | Pessoas, matrículas e postos de origem | editar_cobertura | Disponibilidade |
+
+### Demais apps — 18
+
+| Arquivo:linha | Rota | O que mostra | Permissão | Outro recorte |
+|---|---|---|---|---|
+| `app/comunicados/views.py:88-135` | `/comunicados/console/` | Seletores de pessoas e postos | gerir_comunicados | Pessoas ativas |
+| `app/ferias/views.py:23-75` | `/ferias/` | Pessoas, saldos e postos | ver_ferias | Empresa e posto opcionais |
+| `app/inteligencia/views.py:25-70,108-110` | `/inteligencia/` | KPIs de postos | ver_dashboard_gestao | Empresa opcional |
+| `app/inteligencia/views.py:201-230,301-316` | `/inteligencia/api/<slug>/` | Listas de postos e pessoas | ver_dashboard_gestao | Empresa opcional |
+| `app/relatorios/views.py:865-921` | `/relatorios/filtro-search/` | Busca de postos e contagens | ver_relatorios | Termo e IDs |
+| `app/relatorios/views.py:1494-1497,1565-1567` | `/relatorios/builder/` | Seletor de postos | ver_relatorios | Empresas da UI |
+| `app/relatorios/views.py:1427,1484-1488,1504-1562` | `/relatorios/builder/?formato=csv/pdf` | Pessoas agrupadas por posto | ver_relatorios | Filtros solicitados |
+| `app/relatorios/views.py:1637-1678,1705-1710` | `/relatorios/ranking-furos/` | Postos, contagens e percentuais | Staff | Empresa |
+| `app/relatorios/views.py:840-863` | `/relatorios/colab-search/` | Busca nominal | ver_relatorios | Termo |
+| `app/folha/views_retrato.py:104-121,258-264,297-303` | `/folha/exportar/retrato/` e `retrato.pdf` | Pessoas e postos do retrato | ver_folha | Empresa e competência |
+| `app/folha/views_gestao.py:21-32,55-69` | `/folha/gestao/` | Pessoas e postos | ver_folha + ver_saude_sistema | Empresa e competência |
+| `app/holerite/views.py:414-463` | `/holerite/celula/<empresa>/<ano>/<mes>/` | Pessoas e postos | ver_folha | Empresa e competência |
+| `app/chamados/services/disputa_emissao.py:351-359,466-476` | `/chamados/meu-atendimento/`, `/api/disputa/perguntas/` | Opções de postos | Colaborador autenticado | Empresa da pergunta |
+| `app/chamados/views_resolver.py:28-31,84-105` | `/chamados/resolver/` | Pessoas, postos e praças da fila | Gestor + ver_saude_sistema | Empresa e filtros |
+| `app/chamados/views_resolver.py:110-124` | `/chamados/resolver/<id>/` | Gaveta nominal | Gestor + ver_saude_sistema | ID solicitado |
+| `app/api/views_mensageria.py:596-638` | `/api/mensageria/saude/` | Ranking de postos | Token/IA | Retrato global |
+| `app/api/views_mensageria.py:1221-1229,1285-1325` | `/api/mensageria/pendencias-cadastro/` | Postos e pessoas com pendências | Token/IA | Cadastro ativo |
+| `app/api/views_mensageria.py:2119-2153` | `/api/mensageria/semana-do-posto/?posto=...` | Pessoas e pendências do posto | Token/IA | Posto escolhido |
+
+### Fechamento do censo
+
+| App | Confirmados |
+|---|---:|
+| Core | 12 |
+| Colaboradores | 22 |
+| Escala | 15 |
+| Ponto | 2 |
+| Comunicados | 1 |
+| Férias | 1 |
+| Inteligência | 2 |
+| Relatórios | 5 |
+| Folha | 2 |
+| Holerite | 1 |
+| Chamados | 3 |
+| API | 3 |
+| **Total** | **69** |
+
+Dos 33 leitores de x_2, todos continuam presentes na classe investigada. A tabela acrescenta 11 portas de x_3 sem duplicar o Plano de Folgas, 17 leitores de core e colaboradores, o detalhe de batida, dois leitores adicionais de escala e cinco dos demais apps. Referências nas linhas acima.
+
+**Já recortados, fora da contagem:**
+
+- Dashboard do supervisor. `app/core/views.py:341-358`
+- Diagnóstico da gaveta do colaborador. `app/colaboradores/views.py:3222-3227`
+- Rescisões e histórico de rescisões. `app/folha/views_rescisao.py:29-109`, `app/folha/views_gestao.py:84-88`
+- Seleção de pessoas para troca de plantão. `app/ponto/views_troca_de_plantao.py:15,49`, `app/ponto/services/troca_de_plantao.py:47-55`
+
+Os leitores novos comprovados incluem Gestão de Campo, Resolver e Folha Gestão. A data de nascimento das demais omissões do mapa anterior [nao verificado]. `app/docs/BACKLOG.md:3051,3056,3060`
+
+## 3. O CADASTRO DE BASE AINDA É PRECISO?
+
+**Sim, para cumprir o produto de 03/12. A primeira fatia pode usar o cadastro de postos já existente.** `app/docs/BACKLOG.md:2946`, `app/colaboradores/models.py:646-664`
+
+| Questão | Resposta |
+|---|---|
+| Onde se guarda supervisor → posto? | `PostoSupervisor.supervisor`, `posto` e `ativo`. O par é único. `app/colaboradores/models.py:646-664` |
+| Tem vigência por data? | Tem `criado_em` e estado ativo/inativo, sem intervalo de vigência da atribuição. `app/colaboradores/models.py:646-664` |
+| Onde se guarda conta → supervisor? | `LigacaoConta.usuario`, `colaborador`, `inicio` e `fim`. Essa ligação identifica quem usa a conta. `app/colaboradores/models.py:670-687` |
+| Quem escreve? | Gestão de Campo, pela porta protegida por `gerir_usuarios`, usando o escritor de estrutura. `app/core/views_supervisao_campo.py:140-208`, `app/colaboradores/services/estrutura.py:250-301,325-375` |
+| O juiz pode ler dali? | Sim. Já lê `PostoSupervisor` no ramo `supervisor_posto`. Precisa respeitar o dono efetivo que a Gestão de Campo reconhece, inclusive vínculos antigos duplicados e desligamentos. `app/colaboradores/mixins.py:221-229`, `app/colaboradores/services/estrutura.py:146-162` |
+
+**O cuidado decisivo:** a conta de gestão ligada pela Gestão de Campo é diferente do login cadastral do colaborador. A ligação exige conta sem `user.colaborador`, enquanto o juiz de supervisor de posto procura justamente `user.colaborador`. `app/colaboradores/services/estrutura.py:310-322`, `app/colaboradores/mixins.py:154-179,221-229`
+
+O cadastro de usuários oferece Supervisão, DP, Chefe e [nome]. O perfil Supervisor de Posto existe no cadastro de colaboradores. `app/core/views_usuarios.py:35-59`, `app/colaboradores/models.py:283-290`
+
+Portanto, o cadastro de campo já resolve a atribuição individual de postos. O cadastro de base continua necessário para representar:
+
+- Uma base com nome e várias praças.
+- Uma conta responsável por várias bases.
+- A entrada automática de um posto novo pela sua praça.
+- O aviso de supervisão sem base e o tratamento gerencial de praças indefinidas.
+
+`app/docs/PROMPTS.md:3417`, `app/docs/BACKLOG.md:2946`, `app/colaboradores/models.py:177-190,221-237`
+
+Sem o cadastro de base, perderíamos essas quatro capacidades previstas no aval original.
+
+## 4. CONTRATO DA MENOR PRIMEIRA FATIA
+
+**13 portas, teto de duas voltas, com isolamento do perfil de posto existente.** A ampliação para contas de gestão vinculadas pelo campo depende da escolha de Ronald sobre o perfil limitado. `app/docs/BACKLOG.md:2946`, `app/core/views_usuarios.py:35-59`, `app/core/ia_acoes.py:34-69`
+
+### Origem única
+
+O universo de pessoas vem de `get_colaboradores_visiveis`, e o de postos de `get_postos_visiveis`. Ambos já existem. A origem da atribuição individual é o cadastro de supervisão existente, com a semântica do dono efetivo. `app/colaboradores/mixins.py:200-265`, `app/colaboradores/services/estrutura.py:146-162`
+
+É indispensável conferir também o posto do vínculo de escala. Hoje o juiz de pessoas lê o posto cadastral, enquanto o vínculo de escala guarda seu próprio posto. O RED inclui uma pessoa cadastrada no posto A, mas escalada no B. `app/colaboradores/mixins.py:258-260`, `app/escala/models.py:1007-1009`, `app/escala/views_plano_folgas.py:68-76`
+
+### Portas e RED contratados
+
+| Porta | RED obrigatório proposto |
+|---|---|
+| 1. GET `plano-folgas/` | Supervisor de A recebe somente pessoas, postos e folgas permitidos. Forçar B no endereço retorna recusa sem dados de B. `app/escala/views_plano_folgas.py:37-76` |
+| 2. GET `tipos/` | HTML, HTMX, pesquisa nominal, contagens e opção de escala em uso respeitam o recorte. `app/escala/views.py:166-189,267-319` |
+| 3. GET `tipos/<tid>/colaboradores/` | JSON contém somente pessoas autorizadas. `app/escala/views.py:357-369` |
+| 4. GET `tipos/<tid>/colaboradores/buscar/` | Buscar nome de pessoa de B devolve zero resultados. `app/escala/views.py:465-486` |
+| 5. GET `folgas/` | Nomes e contagens por calendário respeitam o recorte. `app/escala/views.py:518-546` |
+| 6. POST `tipos/<tid>/excluir/` | Recusa de exclusão sem revelar contagens de vínculos alheios e sem excluir definição compartilhada. `app/escala/views.py:390-410` |
+| 7. POST `plano-folgas/toggle/` | ID de B recusado na prévia e na confirmação, sem gravação. `app/escala/views_plano_folgas.py:132-176` |
+| 8. POST `plano-folgas/aplicar/` | Lote contendo A e B é recusado integralmente. `app/escala/views_plano_folgas.py:179-252` |
+| 9. POST `tipos/<tid>/colaboradores/remove/` | ID forjado de pessoa de B não encerra vínculo. `app/escala/views.py:488-514` |
+| 10. POST `folgas/<cid>/aplicar/` | Calendário aplicado a tipo compartilhado com B é recusado antes de qualquer escrita. `app/escala/views.py:609-659` |
+| 11. GET/POST `folgas/<cid>/edita
+
+[truncado em 20000 de 24449 caracteres]
+
+## 26/12 19:15 · sessao 889345d2e0fb · - · - · origem=Ronald (tmux)
+
+55 entradas. VENCIDA 31 | ARQUIVO 2 | LEI 0 | PALAVRA 6 | OBRA 9 | PROVA 5 | SO-ORDEM 2.
+
+NOTURNO-NAO-APURADO | DIFF e5c | 21/12 11:35 | VENCIDA | logs/NOTURNO-NAO-APURADO/sonda_diff_e5c/r.rc:1 rc=0 às 11:50:04; colher o mérito.
+
+O-OUTBOX-PUSH-ANTES-DO-COMMIT | prova de ato desfeito com push | 19/12 19:27 | PROVA | alcance inicial zero; [nao verificado: prova de ato desfeito]. [nao verificado]
+
+O155 | gerador da O50 e passivo com ! próprio | 17/12 11:19 | PALAVRA | O50 fechada sem construir, 214 células na lista DP; o contador depende de retirar células pós-demissão, passivo requer ! (app/docs/BACKLOG.md:1527,1622).
+
+O175 | verif_c3 | 13/12 07:45 | VENCIDA | logs/O175/verif_c3/r.rc:1 rc=0 07:48:32; pouso 62519ac61.
+
+ORACULO-E6-43-DEFEITOS | limite Codex até 10/12 04:27 | 10/12 04:27 (prazo) | VENCIDA | data passou; PROXIMO de 12/12 já registra aposentadoria; [nao verificado: linha do PROXIMO]. [nao verificado]
+
+ORFAS-VOLTOU | O38 e REABRIR-QUESTIONARIO-DESTRUTIVO | 20/12 12:29 | ARQUIVO | app/chamados/services/fio.py e modal_fio.html em comum (app/docs/RELATO.md:4640); O38 pousou, REABRIR encerrou sem pouso; [nao verificado: resolução da condição de pouso da REABRIR].
+
+ORIGEM-DISPUTA-S84-RETRO | pouso_k1 | 13/12 16:56 | VENCIDA | logs/ORIGEM-DISPUTA-S84-RETRO/pouso_k1/r.rc:1 rc=0, pouso 23528f0b5.
+
+PAR-PELO-TURNO | resposta Ronald | 17/12 14:49 | PALAVRA | PAR encerrada sem pouso por aval PAR-ENCERRA-1712-1430, donas definidas (app/docs/BACKLOG.md:3377, app/docs/RELATO.md:15241); retirar da lista de vivas.
+
+PECA-E-PISTA-1312-2100 | PETREA wrapper e disjuntor | 13/12 21:02 | VENCIDA | fatia wrapper/disjuntor/selo pousada 4ea9994d6 em 18/12 20:07 (app/docs/BACKLOG.md:3028).
+
+PETREA-WRAPPER-SALDO | entrada de obra | 19/12 23:09 | VENCIDA | logs/PETREA-WRAPPER-SALDO/entrada/r.rc:1 rc=0; fechada sem obra (app/docs/BACKLOG.md:3403).
+
+PILHA-DA-BATIDA-RECALCULO-INLINE | LISTA e CAMPO | 26/12 19:06 | SO-ORDEM | deixar a vez expressa no aval; chave segue subordinada a Ronald (app/docs/CORTES.md:2212-2213).
+
+PORTA-DO-EXPORT-SEM-BECO | pouso_e1 | 18/12 08:37 | VENCIDA | logs/PORTA-DO-EXPORT-SEM-BECO/pouso_e1/r.rc:1 rc=0, pouso b488a493a.
+
+PORTA-MEDE-A-QUE-VAI-SAIR | carimbo da porta de 23/12 | 22/12 19:45 | PROVA | carimbo de 22/12 tinha uma divergência; [nao verificado: carimbo de 23/12] (app/docs/RELATO.md:259).
+
+POUSO-REGRAVA | pouso da frase na skill | 22/12 19:45 | VENCIDA | logs/POUSO-REGRAVA-NA-SKILL/pouso_1/r.rc:1 rc=0, a34ccafb6 no ar em 22/12 22:07 (app/docs/BACKLOG.md:1420).
+
+PUBLICADOR-NUMA-PASSADA | inteira cj2 dos SELOS-LENTOS | 20/12 10:06 | OBRA | logs/SELOS-LENTOS-CENSO-300/inteira_cj2/r.rc:1 rc=9; falta prova exitosa do comboio; PISTA-PESO fechada posteriormente (app/docs/BACKLOG.md:2950).
+
+PWA-CIRCULO-TEXTO-INTERVALO | pouso_reg6 da ESMERIL | 26/12 17:15 | OBRA | janela exclusiva do registro impede junção na main; falta rc do pouso (app/docs/BACKLOG.md:3044; [nao verificado: pouso_reg6]).
+
+Q-VIVAS-LEITORES-SEM-JUIZ | pouso_ja14 | 20/12 18:13 | VENCIDA | logs/Q-VIVAS-LEITORES-SEM-JUIZ/pouso_ja14/r.rc:1 rc=0, pouso 02f8a79ea (app/docs/BACKLOG.md:1736).
+
+RC1-2-VENCENDO-EXCLUI-VENCIDO | entrada_c1 | 12/12 21:23 | VENCIDA | rc=0 colhido 21:25, 0 afetados (app/docs/RELATO.md:10600); a última linha do PROXIMO diz nada.
+
+RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER | ordem dos escritores de ausência | 30/11 00:51 | VENCIDA | LOST-UPDATE 1b3b1f618 e DP-LOTE d0c687aea no ar; passou a saída simples sem obra própria (app/docs/BACKLOG.md:833,2537,2715).
+
+REGUA-DO-PERIODO | construtor_c1 da dona | 17/12 12:12 | VENCIDA | logs/REGUA-DO-PERIODO-VEM-DA-ESCALA-DE-HOJE/construtor_c1/r.rc:1 rc=0 às 12:23:00.
+
+RELATO-ENXUTO-1212-1305 | pouso CRON | 12/12 13:15 | VENCIDA | CRON pousada 8efc5be9a em 12/12 (app/docs/BACKLOG.md:886), embora o r.rc antigo não exista.
+
+REMEDE-FIM-DE-FESTA-0412 | pouso da E4B | 04/12 23:16 | VENCIDA | dd003c450 pousado, r.rc=0, deploy OK (app/docs/RELATO.md:6708); ainda conferir a célula de contrato (app/docs/BACKLOG.md:850).
+
+RESOLVER-F1 | smoke do Ronald | 22/12 12:18 | PALAVRA | smoke nominal falta demonstrar (app/docs/BACKLOG.md:2592).
+
+ROTULO-APLICADA-SEM-BATIDA | pouso O38 | 20/12 12:47 | VENCIDA | a682f237e em 21/12, obra fechada com O38 (app/docs/BACKLOG.md:2547).
+
+SAIDA-NOTURNA-NO-DIA-CERTO | K1 ORDEM-CADASTRO-CELULA | 21/12 07:50 | VENCIDA | K1 no ar em bdf65214a e 2f0783f3f, 23/12 21:38 (app/docs/BACKLOG.md:2235).
+
+SELO-ALARME-NO-BWRAP-1212-0058 | construtor_c1 | 12/12 00:59 | VENCIDA | logs/SELO-ALARME-NO-BWRAP-1212-0058/construtor_c1/r.rc:1 rc=0, absorvida pela LIMPEZA-2 [nao verificado: linha PROXIMO].
+
+SELO-LE-O-RELATO-ROTACIONADO | volta_c2 | 06/12 19:54 | OBRA | rc=1 por selo de alarme; c3 depois também rc=1 por host, espera cura dos selos (app/docs/RELATO.md:6892,6903,6928). Falta prova exitosa da volta.
+
+SELO-PERFORMANCE-RESPOSTA-NO-FUTURO | inteira_c49b da SAIDA | 13/12 05:13 | VENCIDA | logs/SAIDA-NOTURNA-NO-DIA-CERTO/inteira_c49b/r.rc:1 rc=0; pouso a4ef445af (app/docs/BACKLOG.md:3011).
+
+SELO-SO-QUANDO-MUDA-1212-0840 | construtor_c2 | 12/12 09:34 | VENCIDA | logs/SELO-SO-QUANDO-MUDA-1212-0840/construtor_c2/r.rc:1 rc=0; e2132d093.
+
+SELOS-DE-HOST-VERMELHOS-NO-MAIN | volta_o1 dos SELOS-LENTOS | 18/12 02:15 | OBRA | logs/SELOS-LENTOS-CENSO-300/volta_o1/r.rc:1 rc=1; falta prova verde dessa volta.
+
+SELOS-LENTOS | inteira_k1 do comboio de host | 13/12 13:26 | VENCIDA | logs/SELOS-DE-HOST-VERMELHOS-NO-MAIN/inteira_k1/r.rc:1 rc=0; pouso 9a9ce8eb9 (app/docs/BACKLOG.md:1544).
+
+SITUACAO-LEITOR-CRU | inteira_pouso_c11_p2 | 03/12 19:21 | VENCIDA | logs/SITUACAO-LEITOR-CRU/inteira_pouso_c11_p2/r.rc:1 rc=0 cert=0; pouso c06ed46c7.
+
+SMOKE-NAVEGADOR-NAO-FECHA | pouso da LISTA | 26/12 16:04 | OBRA | leitura do veredito e encerramento do navegador; RELATO registra arquivo da GAVETA em comum (app/docs/RELATO.md:24138,24217); [nao verificado: nome exato do arquivo].
+
+SMOKE-PRAZO-CURTO-DEMAIS | inteira_comboio4 | 13/12 07:19 | VENCIDA | logs/INTERVALO-ABAIXO-DO-MINIMO-1112-0912/inteira_comboio4/r.rc:1 rc=0; pouso 67bf17b71 (app/docs/BACKLOG.md:3012).
+
+SUITE-POR-IMPACTO | decisão Ronald | 05/12 10:52 | PALAVRA | tentativa congelada no CORRIGE-NOITE-0512-1050; [nao verificado: novo aval]. [nao verificado]
+
+TELA-DO-COLAB-NAVEGADOR-V2 | aval novo | 23/12 02:27 | PALAVRA | volta encerrada, bloqueios permanecem; [nao verificado: novo aval].
+
+TELA-VOLTA-AO-CONTEXTO | final_c6d | 04/12 02:50 | VENCIDA | logs/TELA-VOLTA-AO-CONTEXTO/final_c6d/r.rc:1 rc=0 APROVADO; pouso 7869d27e3.
+
+TESTE-RETRATADA-INTERMITENTE | inteira_p1b da ORFAOS | 17/12 00:05 | VENCIDA | logs/ORFAOS-DOS-CENSOS-DE-HOST/inteira_p1b/r.rc:1 rc=0; pouso 242458ef5 (app/docs/BACKLOG.md:3389).
+
+TIPO-NA-FONTE | pouso ATELA e RED item 3 | 06/12 17:03 | PROVA | ATELA pousada effbd15e4 (app/docs/BACKLOG.md:2314); falta provar o RED específico que lê a porta da ata (app/docs/RELATO.md:6744; [nao verificado: RED]).
+
+TOLERANCIA-SEM-LEITOR | INTERVALO na valoração da pausa | 17/12 14:35 (topo 20/12) | VENCIDA | teto da pausa batida no ar d45c06645 em 22/12; INTERVALO fechada (app/docs/BACKLOG.md:1867,2962).
+
+TRAVA-DA-VM-POR-CHEGADA | construtor_t2 ESMERIL | 20/12 21:58 | VENCIDA | logs/ESMERIL-DA-FABRICA/construtor_t2/r.rc:1 rc=0 22:07:44.
+
+TRIAGEM-DAS-PENDURADAS | Codex leitura | 30/11 01:03 | VENCIDA | r.rc=0 01:13, aplicada em b6d106c7d (app/docs/RELATO-ARQUIVO.md:58192,58219).
+
+TRIAGEM-TOPO-1212-1820 | aval corrigido Ronald | 12/12 18:21 | PALAVRA | substituído pelo 1826; nada marcado pelo próprio aval (app/docs/BACKLOG.md:3400).
+
+TRIAGEM-TOPO-1212-1826 | confere/r.rc | 12/12 18:28 | VENCIDA | logs/TRIAGEM-TOPO-1212-1826/confere/r.rc:1 rc=0; aval superado (app/docs/BACKLOG.md:3399).
+
+TRIAGEM-TOPO-1212-1951 | confere/r.rc | 12/12 19:56 | VENCIDA | logs/TRIAGEM-TOPO-1212-1951/confere/r.rc:1 rc=0; fechada com 10 marcas (app/docs/BACKLOG.md:3395).
+
+TXT-RESCISAO-DOMINIO | parte A da FOLHA-GESTAO-ETAPA-2 | 26/12 14:15 | OBRA | usa a lista/gaveta da mesma tela, reorganizada pela parte A; app/folha/views_gestao.py:41-45,84-88 e app/docs/CORTES.md:2208-2209.
+
+UI-GAVETA-ESCRITOR-UNICO | caso real | 18/12 22:38 | PROVA | 1 candidato em 90 dias; falta caso de erro demonstrado (app/docs/BACKLOG.md:3418).
+
+UI-PILULA-HE-CENTRAL-COMPETENCIA-EM-FECHAMENTO | main congelada por COBPARC e O10-D | 17/12 06:40 | VENCIDA | prazo alternativo de 17/12 08:00 passou; 103884bac no ar (app/docs/BACKLOG.md:2316).
+
+UI-RESCISAO | SMOKE e fila de pousos vazia | 06/12 18:16 | SO-ORDEM | deixar até conferir a fila; SMOKE pousou 557110fab (app/docs/BACKLOG.md:860); [nao verificado: fila vazia].
+
+V3-BATERIA-DE-CASOS-PELA-REGRA | O280 | 26/12 11:23 | OBRA | turno aberto com crédito depende da cura O280, motor de cálculo e produtor do período (app/docs/BACKLOG.md:1780,1782).
+
+VAO-DA-JORNADA-JUIZ | contratos estruturais 20/20 | 05/12 18:30 | PROVA | a fatia restante da ESMERIL-V2 ainda requer 20/20 e ! motor (app/docs/BACKLOG.md:2437).
+
+VIGIA-ORFAS-NO-ESTADO | ordem dos instrumentos | 30/11 00:51 | ARQUIVO | bin/relato.sh em comum com PUBLICADOR-NUMA-PASSADA (app/docs/BACKLOG.md:2225,3392; bin/relato.sh:50-53).
+
+VINCULO-DE-HOJE-FORA-DO-CENSO | host_t3 ESMERIL | 21/12 06:22 | OBRA | logs/ESMERIL-DA-FABRICA/host_t3/r.rc:1 rc=9; falta cura do censo no teto e volta verde.
+
+VOLTA-DO-MEIO-1212-0032 | volta_c80 da FOLHA | 12/12 00:36 | OBRA | logs/FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO/volta_c80/r.rc:1 rc=1; falta resultado esperado apesar do próprio pouso 6d4b3f393.
+
+WIZARD-FASE-ALCANCA-A-NAO-EXPORTADA | pouso_e2 | 18/12 03:20 | VENCIDA | logs/WIZARD-FASE-ALCANCA-A-NAO-EXPORTADA/pouso_e2/r.rc:1 rc=0; pouso 283c6f0a1.
+
+## 26/12 19:13 · sessao b375a2750a16 · - · - · origem=Ronald (tmux)
+
+45 obras, VENCIDA 24 | ARQUIVO 3 | LEI 2 | PALAVRA 5 | OBRA 3 | PROVA 6 | SO-ORDEM 2.
+
+A-TELA-PARTE-2 | pouso da FOLGA-TRABALHADA-RESOLVE | 21/12 | OBRA | ambas usam o juiz do botão Resolver dia; FOLGA encerrou sem pouso, redefinir destino (app/docs/RELATO.md:6399; app/docs/BACKLOG.md:1165).
+A4-PUSH-E-BOTAO-DA-ESPERA | inteira_cb2/r.rc da UI-PILULA | 20/12 | VENCIDA | rc=0, 20991 testes verdes (app/docs/RELATO.md:4249).
+A4-PUSH-FILA-DO-VERIF-PB2 | verif_g3/r.rc do AVISO-ABONO | 20/12 | VENCIDA | rc=0, verificador colhido com um bloqueio próprio do AVISO (app/docs/RELATO.md:4592).
+ABONO-X-SAIDA-ANTECIPADA | red_c2b/r.rc e pouso SMOKE | 04/12 | VENCIDA | rc=0 no x_2; SMOKE pousada 557110fab em 06/12 (app/docs/BACKLOG.md:860).
+ABRANGENCIA-DOS-QUATRO-INSTRUMENTOS-SEM-PDF | leitura_c1 e chegada dos PDFs | 11/12 | LEI | leitura_c1 rc=0; PR000573 recebido, faltam PR000655 e RS000041 (app/docs/RELATO.md:7715,7734).
+ABSOLVIDA-PELA-FOLGA | aval novo | 23/12 | PALAVRA | encerrada sem construir (app/docs/BACKLOG.md:2771).
+ANEXO-CORTADO | aval novo do Ronald | 14/12 | PALAVRA | espera expressamente registrada (app/docs/BACKLOG.md:3385).
+API-RETIDOS-ROTULO | laco_c8/r.rc | 16/12 | VENCIDA | rc=0, parte 2 fechada sem pouso (app/docs/RELATO.md:11860).
+APP-LE-PROXIMA-BATIDA | nova versão nativa | 17/12 | PROVA | contrato para Android e iOS, [nao verificado: versão distribuída com cura] (app/docs/BACKLOG.md:2549).
+APP-MENSAGENS | E4C D05 e RAIZ F1 | 20/12 | OBRA | MSG-2 usa porta única criada pela MSG-1 (app/docs/RELATO.md:4272-4273).
+ATELA-PERGUNTA-PROPRIA-SEM-PAR | limite Codex até 10/12 04:27 | 10/12 | VENCIDA | pousada em effbd15e4 (app/docs/BACKLOG.md:2314).
+ATOMICIDADE-PORTA-NO-MAIN | construtor_c1a/r.rc | 12/12 | VENCIDA | pousada em c3f1a165d (app/docs/BACKLOG.md:2716).
+AUDITA-REGISTROS | aval Ronald | 18/12 | PALAVRA | limpeza/reorganização exige aval, [nao verificado: linha do PROXIMO, x_2].
+AVAIS-1712 | sombra_1/r.rc | 17/12 | VENCIDA | quatro sondas colhidas rc=0 (app/docs/RELATO.md:15009).
+BECO-FATIA-3-EXPORT-FORA | aval novo | 23/12 | PALAVRA | fechada com lista ao DP, apenas nova autorização reabre (app/docs/BACKLOG.md:1563).
+BECO-FIO-FECHADO-CELULA-ABERTA | dinheiro_r2331/r.rc | 06/12 23:32 | VENCIDA | DINHEIRO 1 rc=0; pouso efetivo 703fa07b3 após revert (app/docs/RELATO.md:7032,7058).
+BLOQUEIO-POR-ACHADO-1212-1840 | confere/r.rc e decisão | 12/12 | VENCIDA | conferência rc=0, aval retirado sem executar; não aplicar texto (app/docs/RELATO.md:10736; app/docs/BACKLOG.md:3398).
+BO-[nome]-719 | três dias sem retenção até 03/12 | 30/11 | PROVA | prazo passou, [nao verificado: ausência de retenção nos três dias, x_2]. [nao verificado]
+BO-ROTULO-FILA-DO-LAUDO-J1 | pouso_rd5b/r.rc | 20/12 | VENCIDA | rc=0, merge 86c488ede (app/docs/RELATO.md:3716).
+BO-ROTULO-TERCEIRO-VOCABULARIO | próxima lavra do Retrato | 19/12 | PROVA | pousada, [nao verificado: conferência dos dias 13 e 16 após lavra] (app/docs/BACKLOG.md:2759).
+CANARIO-MODELO | confere_aval/r.rc | 11/12 | VENCIDA | rc=0 e decisão da via registrada (app/docs/RELATO.md:8288).
+CASO-DE-ORIGEM-1812-0825 | PETREA e lista | 18/12 | VENCIDA | PETREA 4ea9994d6, lista rc=0 (app/docs/BACKLOG.md:3028; app/docs/RELATO.md:16064).
+CENTRAL-DE-ACAO-GAVETA | p19/verif/r.rc | 26/12 19:08 | OBRA | última volta, resultado decide junção ou encerramento (app/docs/BACKLOG.md:3052; x_2, r.rc ausente).
+CENTRAL-DE-ACAO-LISTA | pouso da GAVETA | 26/12 19:06 | ARQUIVO | app/chamados/views_resolver.py:84,110; lista e gaveta compartilham frase/juiz de caso (app/docs/CORTES.md:2139).
+CERCA-DO-DEV-0612 | janela até 07/12 14:33 | 06/12 | VENCIDA | data ultrapassada, falta verificar medição (app/docs/BACKLOG.md:2431).
+CHAMADO-INTERNO-NA-GAVETA-DO-COLAB | construtor_e3/r.rc | 26/12 19:08 | VENCIDA | rc=0 às 19:08:33 no x_2, [nao verificado: linha do rc fora da cópia]; fatia 2 segue em prova.
+CHAMADOS-NAO-LIDO-FORA-DA-TELA | fatia 2 CHAMADO-INTERNO e LISTA | 26/12 | ARQUIVO | app/api/views_core.py:311,313; contador compartilhado e universo visível fornecido pela fatia anterior (app/docs/CORTES.md:2258-2263).
+[nome]-NA-IMPRESSAO | RAZAO-DA-SOBRA e simulação item 1 | 12/12 | PROVA | RAZAO pousada c45e9d33a, obra fechada pela medida; [nao verificado: simulação original] (app/docs/RELATO.md:6657,10976-10977).
+CODEX-CUSTO-POR-OBRA | ordem/vaga | 30/11 | SO-ORDEM | Soltar pouso na vez, pré-requisito CLAUDE-MD-ENXUTO já pousado (app/docs/BACKLOG.md:1001,1123).
+CODEX-FAZ-TUDO-WRAPPER-2 | célula velha | 30/11 | VENCIDA | pousada c8fe9d364 (app/docs/BACKLOG.md:2078).
+CODEX-UPDATE-1212-0750 | pouso do comboio PAR+INTERVALO | 17/12 | SO-ORDEM | Deixar até Ronald revisar sequência de troca, PAR encerrou sem pouso (app/docs/CORTES.md:862; app/docs/BACKLOG.md:2198).
+CONFERENCIA-MAO-DUPLA-1312-1940 | pouso da PETREA | 13/12 | VENCIDA | wrapper e disjuntor pousados 4ea9994d6 (app/docs/BACKLOG.md:3028).
+COPIAR-TIPO-PERDE-HORARIO | entrada_c1/r.rc | 12/12 | VENCIDA | rc=0, obra própria não abre (app/docs/RELATO.md:10593; app/docs/BACKLOG.md:835).
+CRON-MORTO-APARECE-1212-1226 | entrada/r.rc | 12/12 | VENCIDA | rc=0 (app/docs/RELATO.md:9491).
+CRON-NAO-CABE-SOMBRA-155-MIN | data 25/12 04:05 | 23/12 | VENCIDA | prazo passou, [nao verificado: resultado do crons.sh check] (app/docs/BACKLOG.md:890).
+CRON-NAO-CABE-SOMBRA-87-MIN | inteira_c22/r.rc | 12/12 | VENCIDA | rc=0, pouso 8efc5be9a (app/docs/RELATO.md:9592; app/docs/BACKLOG.md:886).
+CURA-DE-FASE-NO-OP-APOS-FALHA | pouso SELO-LE-O-RELATO-ROTACIONADO | 06/12 | VENCIDA | própria obra pousada e8b7816b9, fechada pela entrada posterior (app/docs/BACKLOG.md:2983; commit no x_2).
+CUSTO-DE-COORDENACAO-TURNOS-0912-1830 | limite Codex até 10/12 | 09/12 | VENCIDA | prazo passou, aval substituído (app/docs/BACKLOG.md:3015).
+CUSTO-DE-COORDENACAO-TURNOS-1012-0235 | primeiro efeito real de B1 | 18/12 | PROVA | [nao verificado: registro de agente poupado com filho vivo] (app/docs/CORTES.md:926).
+CUSTO-DE-COORDENACAO | os dois rc | 02/12 | VENCIDA | pousada ba5074c67 (app/docs/RELATO.md:14160).
+DESLIGADO-PORTA-DO-CHAMADO | caso real | 20/12 | PROVA | fatia 2 apenas registrada, [nao verificado: novo caso real] (app/docs/BACKLOG.md:2391).
+DIA-DA-BATIDA-JUIZ-UNICO | palavra de Ronald sobre TXT 12 | 26/12 | PALAVRA | medir novamente antes de gerar, cura após entrega declarada (app/docs/BACKLOG.md:1946).
+DIETA-CODEX-1212-0055 | inteira_p1/r.rc | 12/12 | VENCIDA | pouso d3b518723 (app/docs/RELATO.md:9609).
+DISJUNTOR-B3-TARDIO | ACORDA e V6-FURO-OUTPUT | 04/12 | ARQUIVO | bin/disjuntor.py, V6 fechada sem vez, DISJUNTOR congelada; rever destino (app/docs/BACKLOG.md:2483,2589).
+E2-PAI-FECHADO-COM-DISPUTA-VIVA | lei E2 | 30/11 | LEI | quatro perguntas do dossiê e registro sem construir (app/docs/RELATO.md:13212; app/docs/BACKLOG.md:2388).
+
+## 26/12 19:13 · sessao d19c4709589f · - · - · origem=Ronald (tmux)
+
+44 entradas. VENCIDA 24 | ARQUIVO 1 | LEI 0 | PALAVRA 5 | OBRA 8 | PROVA 4 | SO-ORDEM 2.
+
+EC141-JORNADA-42H-1012-1110 | construtor_txt12_l1 | 26/12 17:33 | VENCIDA | rc=0 às 19:07:11 (logs/EC141-JORNADA-42H-1012-1110/construtor_txt12_l1/r.rc:1); colher o cadastro conforme app/docs/BACKLOG.md:2044.
+
+EMENDA-V3-1212-1845 | conferência | 12/12 18:42 | PROVA | Falta rc; excluível por substituição expressa (app/docs/BACKLOG.md:3397).
+
+EMENDA-V3-1212-1850 | conferência | 12/12 18:45 | VENCIDA | logs/EMENDA-V3-1212-1850/confere/r.rc:1, rc=0; superada (app/docs/BACKLOG.md:3396).
+
+EMENDA-V3-1212-1950 | conferência | 12/12 19:56 | VENCIDA | logs/EMENDA-V3-1212-1950/confere/r.rc:1, rc=0; superada (app/docs/BACKLOG.md:3394).
+
+EMENDA-V3-1212-2015 | inteira_k1 | 13/12 13:26 | VENCIDA | logs/SELOS-DE-HOST-VERMELHOS-NO-MAIN/inteira_k1/r.rc:1, rc=0; pouso 9a9ce8eb9 (app/docs/BACKLOG.md:3393).
+
+ENTRADA-COM-APETITE | construtor_ea1 | 20/12 19:21 | VENCIDA | logs/ENTRADA-DE-OBRA-1112-1620/construtor_ea1/r.rc:1, rc=0 às 19:26:15.
+
+ENTRADA-LOTE-2312 | lote 2 | 23/12 14:09 | VENCIDA | logs/ENTRADA-LOTE2-2312/r.rc:1, rc=0 às 14:29:33.
+
+ENTRADA-LOTE2-2312 | resultado da leitura | 23/12 14:09 | VENCIDA | logs/ENTRADA-LOTE2-2312/r.rc:1, rc=0 às 14:29:33.
+
+ESCADA-PELA-COTA-1312-1825 | LIMPEZA-3-ORIGEM | 18/12 23:32 | VENCIDA | Pouso f1be46164 em 24/12 (app/docs/BACKLOG.md:3029).
+
+ESCOPO-POR-BASE | contrato_2612 | 26/12 19:06 | OBRA | Falta resultado do contrato de recorte dos leitores de escala, logs/ESCOPO-POR-BASE/contrato_2612/r.rc ausente (app/docs/BACKLOG.md:2946).
+
+ESCREVER-CORTA-PAUTA-EM-SILENCIO | censo_1 | 17/12 14:26 | VENCIDA | logs/ESCREVER-CORTA-PAUTA-EM-SILENCIO/censo_1/r.rc:1, rc=0; fechada sem obra (app/docs/BACKLOG.md:1854).
+
+ESMERIL-DA-FABRICA | inteira_reg6 | 26/12 18:57 | OBRA | Falta inteira do registro para certificar a árvore antes do pouso, logs/ESMERIL-DA-FABRICA/inteira_reg6/r.rc ausente (app/docs/BACKLOG.md:3025).
+
+EXAME-NOTURNO-SEM-VEREDITO | HAIKU-OPERADOR-PERGUNTA | 26/12 04:56 | ARQUIVO | eval/harness.py e eval/juiz.py em comum; extensão da parte (f) (app/docs/RELATO.md:23773).
+
+FANTASMAS-CRONICOS-1212-1312 | sonda | 12/12 13:15 | VENCIDA | logs/FANTASMAS-CRONICOS-1212-1312/sonda/r.rc:1, rc=0; tabela colhida (app/docs/RELATO.md:9536).
+
+FERIADO-L097-HERANCA-D1 | DIFF na sombra | 06/12 14:47 | PROVA | Falta DIFF próprio da comp 10; herança afeta HE100 no motor (app/docs/BACKLOG.md:2375).
+
+FILA-LIVRE | entrada_hj068 | 20/12 20:05 | VENCIDA | logs/FILA-LIVRE/entrada_hj068/r.rc:1, rc=0 às 20:05:07.
+
+FIO-DUP | ! B3 | 04/12 00:00 | PALAVRA | Protegida pelo aval desta leitura; resposta e pouso be537f593 registrados (app/docs/RELATO.md:12135,13497).
+
+FOLHA-GESTAO-ETAPA-2 | vez atrás da PILHA | 26/12 13:49 | SO-ORDEM | Deixar na vez, tela de consulta independente do escritor da batida (app/folha/views_gestao.py:55; app/ponto/registro_batida.py:276).
+
+GESTAO-DE-CAMPO-PAGINA-UNICA | construtor_l2 | 26/12 19:06 | OBRA | rc=2 em logs/GESTAO-DE-CAMPO-PAGINA-UNICA/construtor_l2/r.rc:1; falta resultado válido do lote 2 (app/docs/BACKLOG.md:3063).
+
+GRADE-FOLGA-GERADOR | lista do DP | 19/12 17:56 | PROVA | Fora da entrada, depende de nova evidência do defeito no gerador (app/docs/BACKLOG.md:1134; [nao verificado: retorno do DP]).
+
+HAIKU-OPERADOR-PERGUNTA | construtor_v3b | 26/12 18:36 | OBRA | Falta resultado da cura e suas provas antes de juntar (app/docs/BACKLOG.md:3066; logs/HAIKU-OPERADOR-PERGUNTA/construtor_v3b/r.rc ausente).
+
+HAIKU-OPERADOR | HAIKU-OPERADOR-PERGUNTA | 26/12 02:01 | OBRA | A etapa de perguntas implementa os leitores oficiais que compõem os olhos da obra maior (app/docs/CORTES.md:928,2106).
+
+HOLERITE-SHARE-WEBVIEW | verif_c1 | 13/12 07:45 | VENCIDA | logs/HOLERITE-SHARE-WEBVIEW/verif_c1/r.rc:1, rc=0; pouso ffbefbfed (app/docs/BACKLOG.md:2009).
+
+HOOK-STOP-9G-1012-1335 | vaga depois dos produtos | 13/12 05:26 | SO-ORDEM | Soltar pouso quando pronto, mantendo a fila; nenhum conflito específico provado (app/docs/BACKLOG.md:3021; [nao verificado: diffs pendentes]).
+
+INSTRUMENTO-SO-COM-EFEITO | inteira_pouso3_p2 | 03/12 17:32 | VENCIDA | logs/INSTRUMENTO-SO-COM-EFEITO/inteira_pouso3_p2/r.rc:1, rc=0 cert=0; pouso 0dc008ed3, x_2.
+
+INTERVALO-ABAIXO-DO-MINIMO-1112-0912 | pouso_comboio7 | 13/12 09:47 | OBRA | logs/INTERVALO-ABAIXO-DO-MINIMO-1112-0912/pouso_comboio7/r.rc:1, rc=3; falta recibo do comboio completo; pouso próprio 149a38f6d consta (app/docs/BACKLOG.md:3008).
+
+INTERVALO-SEM-PREVISTO | E4B e SMOKE | 04/12 08:07 | VENCIDA | E4B dd003c450 e SMOKE 557110fab pousadas (app/docs/RELATO.md:6708,6830).
+
+JUIZ-VE-AVAIS-1112-2245 | censo do disjuntor | 11/12 22:47 | VENCIDA | Censo rc=0 (app/docs/RELATO.md:8453); pouso 40e30c8b8, x_2.
+
+JULGA-B3-INCREMENTAL | pouso SELO-LE-O-RELATO-ROTACIONADO | 06/12 20:02 | VENCIDA | Pouso próprio 6f2df8585 e efeito medido (app/docs/BACKLOG.md:2429).
+
+JUSTIFICATIVA-ADMIN-FORA-DA-PORTA | pouso_j1 | 16/12 19:23 | VENCIDA | logs/JUSTIFICATIVA-ADMIN-FORA-DA-PORTA/pouso_j1/r.rc:1, rc=0, 076f44eb1.
+
+JUSTIFICATIVA-PAGA-O-PERIODO | dossie_2312 | 23/12 14:48 | VENCIDA | logs/JUSTIFICATIVA-PAGA-O-PERIODO/dossie_2312/r.rc:1, rc=0; entrada concluída (app/docs/BACKLOG.md:2576).
+
+LACO-SUITE-1112-0820 | pouso | 11/12 08:37 | VENCIDA | f02977b26 no ar (app/docs/BACKLOG.md:2998).
+
+LEI-PELO-CODEX-1112-0120 | pouso | 11/12 08:37 | VENCIDA | 0844e7bab no ar (app/docs/RELATO.md:7889); a trava é o recibo, não uma decisão de lei.
+
+LEIS-NA-VOLTA | ! B3-NAO-SEI-TRIAGEM | 04/12 13:21 | PALAVRA | Inteira verde, pouso sujeito ao B3 (app/docs/RELATO.md:23079,23111).
+
+LIMPEZA-1-1212-0850 | inteira_k1 | 13/12 13:26 | VENCIDA | rc=0, pouso 9a9ce8eb9 (app/docs/BACKLOG.md:3361).
+
+LIMPEZA-2-ALARME-1212-0850 | inteira_k1 | 13/12 13:26 | VENCIDA | rc=0, pouso 9a9ce8eb9 (app/docs/BACKLOG.md:3362).
+
+LIMPEZA-3-DISCO-1212-0935 | censo | 12/12 09:33 | VENCIDA | logs/LIMPEZA-3-DISCO-1212-0935/censo/r.rc:1, rc=0; substituída (app/docs/BACKLOG.md:3402).
+
+LIMPEZA-3-DISCO-1212-1318 | passada da retenção | 13/12 18:29 | PROVA | Falta comprovar baixa das 101 cópias após pouso e136489d6 (app/docs/BACKLOG.md:3401; [nao verificado: efeito da retenção]).
+
+LISTA-DE-QUARENTENA | ordem | 30/11 00:51 | OBRA | Depende do juiz colab_em_quarentena que deve nascer na QUARENTENA-DO-COLAB (app/docs/BACKLOG.md:837,929).
+
+LOST-UPDATE-AUSENCIA | ! Ronald B3 | 14/12 03:09 | PALAVRA | Protegida pelo aval desta leitura; Ronald respondeu e o pouso 1b3b1f618 consta (app/docs/RELATO.md:637,11702).
+
+MAIN-ESCALA | resposta ao ! | 04/12 10:47 | PALAVRA | Protegida pelo aval desta leitura; resposta E4B-NAMEERROR corrigiu a premissa (app/docs/PROMPTS.md:3487).
+
+MAPA-TRAVAS | corte de ordem | 20/12 18:31 | PALAVRA | Entrada concluída, as filhas dependem de corte para entrar na ordem (app/docs/BACKLOG.md:2234,2239).
+
+MENOS-E-MAIS-1112-1615 | confere_pousam_ja | 11/12 17:36 | VENCIDA | logs/MENOS-E-MAIS-1112-1615/confere_pousam_ja/r.rc:1, rc=0; pouso 50a0afb51, x_2.
+
+MOTOR-PASSA-O-TURNO-A-VOLTA | INTERVALO-PRE-ASSINALADO-CONTRATO | 20/12 03:52 | OBRA | INTERVALO pousada d45c06645 (app/docs/BACKLOG.md:2962); fatia da DIA, requer medida residual da volta do intervalo (app/docs/BACKLOG.md:959; app/escala/regua_defesa.py:454).
+
+## 26/12 19:12 · sessao c646377c4d47 · - · - · origem=Ronald (tmux)
+
+Conferidas as 12 portas de escala, todas ainda sem recorte por ator. A fatia está registrada expressamente em `app/docs/BACKLOG.md:2946` e ratificada em `app/docs/CORTES.md:2242`.
+
+Há três condicionantes para o contrato:
+
+- A conta de gestão ligada ao colaborador pelo campo não é reconhecida hoje como `supervisor_posto`. A UI de usuários não oferece esse perfil. `app/colaboradores/models.py:668-687`, `app/colaboradores/mixins.py:154-179,221-229`, `app/core/views_usuarios.py:35-59`.
+- O juiz de pessoas usa posto cadastral, enquanto as telas mostram posto do vínculo de escala. O RED precisa cobrir a divergência entre eles. `app/colaboradores/mixins.py:258-260`, `app/escala/views.py:166-189`, `app/escala/views_plano_folgas.py:61-76`.
+- `ver_escalas` também abre o Copiloto, cuja autorização atual permite ferramentas sem recorte individual. A obra própria está registrada. O isolamento dessa porta é condição adicional de entrega. `app/core/ia_acoes.py:11-15,34-37,63-69`, `app/core/views_ia.py:882-886`, `app/docs/BACKLOG.md:832`.
+
+A lista detalhada das 12 portas e respectivos RED foi encaminhada ao agente principal. Contagem de escala para o censo ampliado, 15 entradas: as 12 portas, o contador semanal já em x2, Cadastro x Realidade HTML/PDF e a leitura de vínculo no Django admin. `app/escala/urls.py:8-39`, `app/escala/services/semana_do_posto.py:232-259`, `app/escala/views.py:746-772`, `app/escala/admin.py:30-44`.
+
+## 26/12 19:12 · sessao 9d7589413db1 · - · - · origem=Ronald (tmux)
+
+**15 leitores anteriores confirmados, 3 leitores novos comprovados e 2 leitores adicionais identificados, cuja data de nascimento é [nao verificado].** Referências e contagem por aplicação encaminhadas ao agente principal.
+
+A autorização `ver_escalas` também abre o Copiloto por meio da união das ações permitidas. A proteção da primeira fatia precisa contemplar essa porta antes de qualquer concessão de acesso. `app/core/ia_acoes.py:34-37,65-69`; `app/core/views_ia.py:879-889,929-932`.
+
+## 26/12 19:12 · sessao c51b615c447b · - · - · origem=Ronald (tmux)
+
+Censo conferido e enviado ao agente principal. **34 leitores** agrupados por saída ao usuário, sendo 11 em core, 22 em colaboradores e 1 em ponto. Dos 17 do mapa anterior sob minha responsabilidade, todos permanecem. Data de nascimento dos leitores adicionais [nao verificado].
+
+A Gestão de Campo acrescenta cinco leitores de postos, supervisores, candidatos e histórico, todos protegidos por `gerir_usuarios` (app/core/views_painel_campo.py:84-160; app/core/views_supervisao_campo.py:25-105).
+
+A concessão futura de `ver_escalas` também exige considerar o Copiloto, cuja autorização atual aceita qualquer ação da união do mapa, incluindo aquela permissão (app/core/ia_acoes.py:34-37,63-69; app/core/views_ia.py:881-889). Nenhum arquivo foi alterado.
 
 ## 26/12 19:09 · sessao c107e27a98a6 · GESTAO-DE-CAMPO-PAGINA-UNICA · verificador · origem=Code
 
@@ -897,706 +1392,4 @@ Conferência independente do diff integral contra a base [nao verificado], pois 
 
 **Inteira:** resultado pendente [nao verificado]. Segue para certificação e leitura final do opus conforme o aval fornecido.
 
-## 26/12 17:23 · sessao d5c5b4406ead · EC141-JORNADA-42H-1012-1110 · leitura · origem=Code
-
-RESUMO: achado | proximo: conferir e executar as duas sondas pelo leitor | onde: app/ponto/motor_calculo_v2.py:3309
-
-## Conferência
-
-**Sonda A**
-
-- Teto de pagamento de 2.554 minutos e segunda medida informativa de 2.520 minutos. O x_2 empregava a fração `17880/7`. Adotei o inteiro solicitado neste roteiro. `app/docs/CORTES.md:1032`
-- A apuração utiliza `autoridade_do_periodo`, que chama `apurar_por_fatia`. `app/ponto/services/espelho.py:1031`, `app/ponto/services/fechamento.py:167`
-- As deduções utilizam `linhas_do_periodo`, `folga_paga_do_dia` e `rubricas_do_dia`. Os totais de HE50 e HE100 já incorporam suas parcelas noturnas e de feriado. A folga trabalhada própria é acrescentada uma única vez à dedução. `app/ponto/services/dia_pago.py:240-273,917,951,994`
-- Minutos a pagar representam o residual perante as rubricas lavradas. Pagamento bancário, emissão do TXT e equivalência entre minutos remuneratórios noturnos e minutos físicos de relógio permanecem [nao verificado].
-
-**Sonda B**
-
-- O limite diário do comercial recebe a pausa cadastrada dentro da jornada. A sonda entrega o limite líquido ao mesmo motor e compara suas duas respostas. `app/ponto/motor_calculo_v2.py:3817-3856`
-- O previsto noturno semanal também é medido, inclusive quando a fábrica escolhe a classe pela geometria da jornada. `app/ponto/motor_calculo_v2.py:3284,3551,4009,4095-4144`
-- **Achado:** o `MotorTurnoPartidoNoturno` não preenche `intra_descontada`. Nesse ramo, a comprovação vem dos pares efetivamente trabalhados e do intervalo reconhecido pelo juiz. Exigir a marca isoladamente eliminaria esses casos da medida. `app/ponto/motor_calculo_v2.py:3309-3347,3391-3422`, `app/ponto/turnos.py:485-527`
-- A duração cadastrada vem de `intervalo_cadastrado`. O histórico dessa duração, caso o tipo tenha sido editado posteriormente, permanece [nao verificado]. `app/ponto/juiz_batida.py:136-159,407-420`
-- A diferença é contrafactual de HE. Os 1.470 minutos do aval anterior pertencem à pontualidade, rubrica 8069. `app/docs/CORTES.md:1072-1077`
-
-**Execução**
-
-- Recorte original das empresas 2, 3 e 4, no tenant `juliani`. A troca de schema é feita via `django_tenants`. Outros tenants são identificados como fora do recorte. O envelope concede acesso aos schemas `public` e `juliani`. `app/docs/CORTES.md:1032`, `app/tenants/cron.py:25`, `bin/sonda_leitura.sh:45`
-- Comp 01 recebe `SEM_DIAS_ENCERRADOS` caso a autoridade ainda não reconheça nenhum dia encerrado. A competência começa em 21/12 e fecha em 20/01. Sua quantidade efetiva de dias apuráveis permanece [nao verificado]. `app/docs/CORTES.md:1034`, `app/ponto/turnos.py:2099`
-- Estimativa (a) de 2–5 minutos. Estimativa (b) de 5–15 minutos, em execução serial. A corrida anterior da lista DP levou aproximadamente três minutos. Os tempos das novas sondas são [nao verificado]. `app/docs/RELATO.md:3814`
-
-Ambos os roteiros foram preparados por leitura estática. Execução e resultados [nao verificado].
-
-## `sonda_a.py`
-
-```python
-import logging
-from collections import Counter
-from datetime import date, timedelta
-from math import fsum, isclose
-from time import perf_counter
-
-from django.conf import settings
-from django.db import connection, transaction
-from django.utils import timezone
-from django_tenants.utils import schema_context
-
-from colaboradores.models import Empresa
-from core.constants import isento_ponto
-from core.identifiers import normalizar_cpf
-from escala.alimentacao import vinculo_do_dia, folgas_do_periodo
-from escala.utils import minutos_previstos_do_dia
-from ponto.calculador.regras import intermitente_do_tipo
-from ponto.janelas import janela_fechamento
-from ponto.models import DiaPago
-from ponto.motor_calculo_v2 import (
-    ResultadoMes,
-    _trabalhado_da_base_da_he,
-)
-from ponto.services.dia_pago import (
-    linhas_do_periodo,
-    folga_paga_do_dia,
-    rubricas_do_dia,
-)
-from ponto.services.espelho import (
-    autoridade_do_periodo,
-    datas_anomalia_janela,
-    somar_periodos,
-    _realizado_do_dia_tela,
-)
-from ponto.services.fechamento import universo_da_competencia
-from ponto.turnos import turnos_do_colab, dias_encerrados
-from tenants.models import Cliente
-
-
-COMP = (2026, 12)
-SEG = date(2026, 12, 14)
-DOM = date(2026, 12, 20)
-SEMANA = tuple(SEG + timedelta(days=i) for i in range(7))
-
-# app/docs/CORTES.md:1032
-TETO = 2554
-TETO_INFORMATIVO = 2520
-RECORTE = {"juliani": (2, 3, 4)}
-
-FIXAS = {"5x2", "6x1", "semanal", "personalizado"}
-OUTROS = {"12x36", "24x48", "intermitente"}
-
-
-def emitir(*campos):
-    print(
-        "\t".join(
-            str(c).replace("\t", " ").replace("\n", " ").replace("\r", " ")
-            for c in campos
-        ),
-        flush=True,
-    )
-
-
-def numero(v):
-    return f"{v:.6f}".rstrip("0").rstrip(".")
-
-
-def medir_a(pessoa, ini, fim, agora):
-    if not (ini <= SEG and DOM <= fim):
-        return "INCOMPLETA", None, None, "semana_fora_competencia"
-
-    # app/ponto/services/espelho.py:1031
-    aut = autoridade_do_periodo(
-        pessoa, ini, fim, competencia=COMP,
-    )
-
-    r = aut.resultado
-    celulas = aut.celulas
-    escalas = list(pessoa.escalas.select_related("tipo_escala"))
-
-    folgas = folgas_do_periodo(
-        [v.pk for v in escalas], SEG, DOM,
-    )
-
-    turnos = turnos_do_colab(
-        pessoa, SEG, DOM, ate=agora,
-    )
-
-    encerrados = dias_encerrados(
-        pessoa, SEG, DOM,
-        agora=agora,
-        celulas=celulas,
-        turnos=turnos,
-        motivos=True,
-    )
-
-    cobertos = set().union(
-        aut.efeitos["justificadas"],
-        aut.efeitos["suprimidas"],
-        aut.efeitos["dia_inteiro"],
-    )
-
-    anomalias = datas_anomalia_janela(
-        r.anomalias, SEG, DOM,
-    )
-
-    normal = {
-        d: [p for p in r.periodos if r.dia_da_jornada[id(p)] == d]
-        for d in SEMANA
-    }
-    ft = {
-        d: [p for p in r.periodos_ft if r.dia_da_jornada[id(p)] == d]
-        for d in SEMANA
-    }
-
-    dias_teto = []
-    fora = []
-    motivos = []
-    isento = isento_ponto(pessoa)
-
-    # Critério de completude da x_2, com as portas reais.
-    for d in SEMANA:
-        v = vinculo_do_dia(pessoa.pk, d, escalas, celulas)
-        ciclo = None
-        trabalho = None
-
-        if v is not None and v.tipo_escala is not None:
-            tipo = v.tipo_escala
-            ciclo = (
-                "intermitente"
-                if intermitente_do_tipo(tipo)
-                else tipo.tipo_ciclo
-            )
-
-            if ciclo != "intermitente":
-                trabalho = v.eh_dia_trabalho(
-                    d, celulas=celulas, folgas=folgas,
-                )
-
-        if ciclo in FIXAS:
-            dias_teto.append(d)
-
-            if not isento and (
-                trabalho is None
-                or (
-                    trabalho is True
-                    and not minutos_previstos_do_dia(
-                        pessoa, d,
-                        celulas=celulas,
-                        folgas=folgas,
-                        escalas=escalas,
-                    )
-                )
-            ):
-                motivos.append((d, "grade_sem_resposta"))
-
-        elif ciclo in OUTROS:
-            fora.append(d)
-
-        elif not isento:
-            motivos.append((d, "regime_sem_resposta"))
-
-        # app/ponto/services/espelho.py:262
-        real = _realizado_do_dia_tela(
-            pessoa, d, turnos, escalas, celulas,
-        )
-
-        ps = normal[d] + ft[d]
-
-        tem_trabalho = (
-            any(
-                p.minutos_trabalhados > 0
-                or p.minutos_fora_janela > 0
-                for p in ps
-            )
-            or (real.minutos is not None and real.minutos > 0)
-        )
-
-        previsto = (
-            trabalho is True
-            or (trabalho is None and d in aut.previstas)
-        )
-
-        if real.aberto or any(p.turno_aberto for p in ps):
-            motivos.append((d, "turno_aberto"))
-
-        if d in anomalias:
-            motivos.append((d, "anomalia_motor"))
-
-        if encerrados[d] is not None and (
-            previsto or not real.sem_turno
-        ):
-            motivos.append((d, encerrados[d]))
-
-        if (
-            previsto and not tem_trabalho
-            and d not in cobertos and not isento
-        ):
-            motivos.append((d, "previsto_sem_trabalho_apuravel"))
-
-        if not tem_trabalho and not real.sem_turno and not real.aberto:
-            motivos.append((d, "turno_sem_minutos_positivos"))
-
-        if real.minutos and real.minutos > 0 and not ps:
-            motivos.append((d, "trabalho_sem_periodo_motor"))
-
-    if motivos:
-        return (
-            "INCOMPLETA", None, None,
-            ",".join(f"{d}:{m}" for d, m in motivos),
-        )
-
-    if isento or not dias_teto:
-        return "FORA_TETO", None, None, "outro_regime_ou_isento"
-
-    if fora:
-        return "INCOMPLETA", None, None, "regime_misto"
-
-    # Evita resolver arbitrariamente duas lavraturas do mesmo dia.
-    # app/ponto/models.py:391
-    datas_lavradas = Counter(
-        DiaPago.objects.filter(
-            colaborador=pessoa,
-            versao="motor",
-            tipo=DiaPago.TIPO_DIA,
-            data__range=(SEG, DOM),
-        ).values_list("data", flat=True)
-    )
-
-    if any(n > 1 for n in datas_lavradas.values()):
-        return "LAVRATURA_DIVERGENTE", None, None, "dia_duplicado"
-
-    linhas = linhas_do_periodo(pessoa, SEG, DOM)
-    bases = []
-    deducoes = []
-
-    for d in dias_teto:
-        # Base real da HE utilizada pela x_2.
-        # app/ponto/motor_calculo_v2.py:289-294,324-328
-        bases.append(
-            fsum(_trabalhado_da_base_da_he(p) for p in normal[d])
-            + 60 * ResultadoMes(periodos=ft[d]).horas_trabalhadas
-        )
-
-        trabalhado = 60 * somar_periodos(
-            r, dentro=(d, d),
-        )["total_trabalhadas"]
-
-        linha = linhas.get(d)
-        rub = rubricas_do_dia(linha)
-
-        if not rub["lavrada"]:
-            if trabalhado > 0:
-                return "SEM_LAVRATURA", None, None, str(d)
-            continue
-
-        if (linha.ano, linha.mes) != COMP:
-            return "LAVRATURA_DIVERGENTE", None, None, str(d)
-
-        # Confere a correspondência da lavratura com a apuração.
-        trabalhado_lavrado = 60 * folga_paga_do_dia(
-            linha, horas_normais=rub["trabalhadas"],
-        )
-
-        tolerancia = 0.005 * max(1, len(ft[d])) + 1e-6
-
-        if not isclose(
-            trabalhado, trabalhado_lavrado,
-            rel_tol=0, abs_tol=tolerancia,
-        ):
-            return "LAVRATURA_DIVERGENTE", None, None, str(d)
-
-        # HE50 + HE100 já contêm os respectivos subconjuntos.
-        # A FT própria tem rubrica separada.
-        # app/ponto/services/dia_pago.py:240-273,994
-        folga_propria = 60 * float(
-            linha.horas_folga_trabalhada or 0
-        )
-
-        deducoes.append(rub["minutos_extra"] + folga_propria)
-
-    liquido = fsum(bases) - fsum(deducoes)
-
-    return (
-        "COMPLETA",
-        max(0.0, liquido - TETO),
-        max(0.0, liquido - TETO_INFORMATIVO),
-        "",
-    )
-
-
-def trava_leitor():
-    banco = connection.settings_dict
-
-    if (
-        getattr(settings, "HASNER_SOMBRA", False)
-        or banco.get("HOST") != "saas_db"
-        or banco.get("NAME") != "saas_hasner"
-        or banco.get("USER") != "leitor"
-        or connection.vendor != "postgresql"
-        or connection.in_atomic_block
-    ):
-        raise RuntimeError("trava_leitor")
-
-
-def executar():
-    inicio = perf_counter()
-    agora = timezone.localtime()
-    contagem = Counter()
-    erros = 0
-    soma_teto = []
-    soma_info = []
-
-    emitir(
-        "LISTA_A", "CPF", "NOME", "EMPRESA",
-        "MIN_2554", "MIN_2520", "SITUACAO", "MOTIVO", "TENANT",
-    )
-
-    try:
-        trava_leitor()
-
-        if agora.date() <= DOM:
-            raise RuntimeError("semana_ainda_aberta")
-
-        with transaction.atomic():
-            with connection.cursor() as cursor:
-                cursor.execute(
-                    "SET TRANSACTION ISOLATION LEVEL "
-                    "REPEATABLE READ, READ ONLY"
-                )
-                cursor.execute(
-                    "SELECT current_database(), current_user, "
-                    "session_user, current_setting('transaction_read_only')"
-                )
-
-                if cursor.fetchone() != (
-                    "saas_hasner", "leitor", "leitor", "on",
-                ):
-                    raise RuntimeError("trava_sql")
-
-            with schema_context("public"):
-                clientes = list(
-                    Cliente.objects.exclude(
-                        schema_name="public",
-                    ).order_by("schema_name")
-                )
-
-            if not RECORTE.keys() <= {c.schema_name for c in clientes}:
-                raise RuntimeError("tenant_ausente")
-
-            for cliente in clientes:
-                schema = cliente.schema_name
-
-                if schema not in RECORTE:
-                    emitir("CONTAGEM", schema, "FORA_RECORTE")
-                    continue
-
-                with schema_context(schema), transaction.atomic():
-                    empresas = {
-                        e.pk: e for e in Empresa.objects.filter(
-                            pk__in=RECORTE[schema],
-                        )
-                    }
-
-                    if set(empresas) != set(RECORTE[schema]):
-                        raise RuntimeError("empresa_ausente")
-
-                    janelas = {
-                        pk: janela_fechamento(
-                            COMP[1], COMP[0], empresa,
-                        )
-                        for pk, empresa in empresas.items()
-                    }
-
-                    pessoas = list(
-                        universo_da_competencia(COMP[1], COMP[0])
-                        .filter(empresa_id__in=empresas)
-                        .select_related("empresa")
-                        .order_by("pk")
-                    )
-
-                    vistos = set()
-
-                    for pessoa in pessoas:
-                        contagem["universo"] += 1
-
-                        try:
-                            with transaction.atomic():
-                                cpf = normalizar_cpf(pessoa.cpf)
-
-                                if cpf in vistos:
-                                    raise ValueError("cpf_duplicado")
-
-                                vistos.add(cpf)
-                                ini, fim = janelas[pessoa.empresa_id]
-
-                                estado, a, b, motivo = medir_a(
-                                    pessoa, ini, fim, agora,
-                                )
-
-                        except Exception as exc:
-                            erros += 1
-                            emitir("ERRO", pessoa.pk, type(exc).__name__)
-                            continue
-
-                        contagem[estado] += 1
-
-                        if estado == "COMPLETA":
-                            soma_teto.append(a)
-                            soma_info.append(b)
-                            contagem["acima_2554"] += int(a > 0)
-                            contagem["acima_2520"] += int(b > 0)
-
-                        emitir(
-                            "LISTA_A", cpf, pessoa.nome,
-                            pessoa.empresa.nome,
-                            numero(a) if a is not None else estado,
-                            numero(b) if b is not None else estado,
-                            estado, motivo, schema,
-                        )
-
-    except Exception as exc:
-        erros += 1
-        emitir("ERRO", "-", type(exc).__name__)
-
-    finally:
-        for chave in (
-            "universo", "COMPLETA", "INCOMPLETA", "FORA_TETO",
-            "SEM_LAVRATURA", "LAVRATURA_DIVERGENTE",
-            "acima_2554", "acima_2520",
-        ):
-            emitir("CONTAGEM", chave, contagem[chave])
-
-        emitir("CONTAGEM", "minutos_2554", numero(fsum(soma_teto)))
-        emitir("CONTAGEM", "minutos_2520", numero(fsum(soma_info)))
-        emitir("CONTAGEM", "segundos", numero(perf_counter() - inicio))
-        emitir("CONTAGEM", "erros", erros)
-        emitir("FIM")
-
-
-logging.disable(logging.CRITICAL)
-executar()
-```
-
-## `sonda_b.py`
-
-O contrafactual intercepta temporariamente a entrada da função real apenas nos chamadores relevantes. Confere que os pares, o dia atribuído, o trabalhado, os intervalos, o noturno, a pontualidade e as folgas permanecem equivalentes entre as duas apurações. Caso contrário, emite `DIA_SEM_MEDIDA`. `app/ponto/motor_calculo_v2.py:208-263,3284,3551,3851`
-
-```python
-import logging
-from collections import Counter, defaultdict
-from datetime import datetime, timedelta
-from math import fsum, isclose
-from sys import _getframe
-from time import perf_counter
-from unittest.mock import patch
-
-from django.conf import settings
-from django.db import connection, transaction
-from django.utils import timezone
-from django_tenants.utils import schema_context
-
-from colaboradores.models import Empresa
-from core import regua_cct
-from core.constants import isento_ponto
-from core.identifiers import normalizar_cpf
-from escala.alimentacao import vinculo_do_dia
-from escala.servico_jornada import turno_cruza_meia_noite
-from ponto.janelas import janela_fechamento
-from ponto.juiz_batida import intervalo_cadastrado
-from ponto.motor_calculo_v2 import (
-    MotorComercial,
-    Motor12x36,
-    MotorTurnoPartido,
-)
-from ponto.services.espelho import (
-    autoridade_do_periodo,
-    datas_anomalia_janela,
-)
-from ponto.services.fechamento import universo_da_competencia
-from ponto.turnos import (
-    dias_encerrados,
-    turnos_do_colab,
-    intervalos_do_turno,
-)
-from tenants.models import Cliente
-
-
-COMPS = ((2026, 11), (2026, 12), (2027, 1))
-RECORTE = {"juliani": (2, 3, 4)}
-
-COMERCIAL = "COMERCIAL"
-NOTURNO = "NOTURNO_SEMANAL"
-INDETERMINADO = "INDETERMINADO"
-
-
-def emitir(*campos):
-    print(
-        "\t".join(
-            str(c).replace("\t", " ").replace("\n", " ").replace("\r", " ")
-            for c in campos
-        ),
-        flush=True,
-    )
-
-
-def numero(v):
-    return f"{v:.6f}".rstrip("0").rstrip(".")
-
-
-def rotulo(comp):
-    ano, mes = comp
-    return f"{mes:02d}/{ano}"
-
-
-def dias(ini, fim):
-    return (
-        ini + timedelta(days=i)
-        for i in range((fim - ini).days + 1)
-    )
-
-
-def dia_local(quando):
-    if isinstance(quando, datetime):
-        return timezone.localtime(quando).date()
-    return quando
-
-
-def iguais(a, b):
-    return isclose(a, b, rel_tol=0, abs_tol=1e-8)
-
-
-def roda(pessoa, ini, fim, comp, corrigir):
-    # Preserva a fábrica e a apuração reais por fatia.
-    # app/core/regua_cct.py:428-459
-    # app/ponto/services/espelho.py:1161-1248
-    fabrica_real = regua_cct.get_motor_cct
-
-    chamadas = defaultdict(list)
-    motores_dia = defaultdict(list)
-    motor_periodo = {}
-
-    def fabrica(*args, **kwargs):
-        motor = fabrica_real(*args, **kwargs)
-
-        limite_real = motor._limite_com_suprimido
-        jornada_real = motor._jornada_do_dia
-        mes_real = motor.calcular_mes
-
-        def registrar(quando, valor, ps=()):
-            chave = (type(motor), dia_local(quando))
-
-            chamadas[chave].append(
-                (valor, tuple(id(p) for p in ps))
-            )
-
-            if chave in corrigir:
-                anterior, duracao = corrigir[chave]
-
-                if not iguais(valor, anterior):
-                    raise ValueError("entrada_divergente")
-
-                return valor - duracao
-
-            return valor
-
-        def limite(valor, ps, quando):
-            chamador = _getframe(1).f_code
-
-            # app/ponto/motor_calculo_v2.py:3851
-            if (
-                isinstance(motor, MotorComercial)
-                and chamador is MotorComercial.calcular_mes.__code__
-                and all(
-                    p.pausa_pre_assinalada_min is None
-                    for p in ps
-                )
-            ):
-                valor = registrar(quando, valor, ps)
-
-            # app/ponto/motor_calculo_v2.py:3284-3289
-            elif (
-                isinstance(motor, Motor12x36)
-                and chamador is Mo
-
-[truncado em 20000 de 38408 caracteres]
-
-## 26/12 17:23 · sessao 21ee3c037f2a · - · - · origem=Ronald (tmux)
-
-**Filtro e aviso conferidos.** O catálogo e a resolução em lote existentes são reaproveitáveis. A lista atual inclui todas as situações de colaborador, portanto o censo novo precisa recortar explicitamente `situacao='ativo'`. `app/escala/views.py:126,166-245` · `app/colaboradores/models.py:295-323`.
-
-A mesma verificação deve alimentar o filtro, o preview de vínculo e o veredito da porta. A carga aplicável ao novo vínculo é a do posto candidato e da data de início escolhida. `app/colaboradores/views_fase.py:36-54,95-130` · `app/colaboradores/services/vinculo.py:90-179,305-331`.
-
-O aviso do executor chega à realocação por chamado e à confirmação pelo Haiku pelo texto de retorno existente. O preview do Haiku precisa receber o aviso explicitamente. `app/escala/regua_defesa.py:314-317` · `app/colaboradores/services/troca_pelo_chat.py:49-75` · `app/core/views_ia.py:972-994,1033-1051`.
-
-Os arquivos da Gestão de Campo gravam estrutura, supervisores e ligações de contas. A nova carga pode permanecer no cadastro próprio de core. `app/colaboradores/services/estrutura.py:1-9,45-93` · `app/core/views_supervisao_campo.py:25-55,140-208`.
-
-A posição real das obras concorrentes e os respectivos diffs ainda em construção estão [nao verificado].
-
-## 26/12 17:22 · sessao d1948244dd68 · - · - · origem=Ronald (tmux)
-
-- `app/core/regua_cct.py:297-380` — a régua consulta o vínculo do dia, resolve os quatro retornos convencionais e deve acrescentar os três campos em todos eles. A linha particular determina carga e fonte, enquanto o repouso vem da regra geral.
-- `app/core/regua_cct.py:458-490` e `app/folha/export.py:363-380` — dois leitores diretos existentes. Nenhum consome os campos novos para cálculo financeiro.
-- `app/ponto/services/fechamento.py:988,1072`, `app/ponto/services/espelho.py:1172`, `app/ponto/calculador/alimentacao.py:479`, `app/ponto/services/esmeril_espelho.py:193`, `app/chamados/juizes.py:2233` — seis usos da fábrica em produção. Rubricas continuam pelas flags antigas, conforme `app/ponto/calculador/nucleo.py:303-334`. O banco continua com 2640 minutos (`app/ponto/motor_calculo_v2.py:3631,3895`).
-- `app/folha/export.py:388-397,1192-1197` — competências abertas 12 e 01 usam classificação mensal do feriado. A guardada usa o ramo histórico, que consulta somente a dobra convencional. Ambas preservam a regra financeira.
-- `app/core/migrations/0017_aplicacaoconvencao.py:10`, `app/colaboradores/migrations/0057_empresa_limite_decisao_he_min.py:8`, `app/colaboradores/migrations/0059_ligacao_conta.py:8` — 0018 disponível e dependência 0057 existente.
-- `app/core/urls.py:48-73`, `app/templates/core/config/hub.html:45`, `app/core/views_config.py:373-437` — reancorar telas e quatro URLs preservando supervisão de campo. `app/docs/MAPA.md:240` dita 206/181, com projeção 209/184 após patch, sujeita ao regenerador (`app/core/tests/test_selo_diagrama_do_codigo.py:43-60`).
-- `app/core/configuracao_efeito.py:234-251`, `app/core/tests/test_contract_configuracao_nao_mente.py:253-254` — incorporar campos, adaptar a origem dos repousos, revisar contadores 39/64 para 45/72. Os testes integrais da régua a modificar estão em `app/core/tests/test_regua_para.py:38` e `app/core/tests/test_regua_valida_tipo.py:74`.
-- `app/ponto/services/fechamento.py:654-678,2277-2285` — prova de sombra pela função real, com competência explícita, mesmos dados, instante congelado, objetos destacados e `calcular_devido=True` para guardadas. Comparar todos os campos por pessoa e competência. A prova diária deve usar a lavra real em cópia descartável ou capturar suas linhas antes da persistência (`app/ponto/services/dia_pago.py:147-194,327-384`), incluindo ajuste de DSR/banco e todas as rubricas (:33-43). Comparar TXT pela porta real, sem compensar deltas entre pessoas. DIFF efetivo [nao verificado].
-
-## 26/12 17:22 · sessao b0951d4417da · - · - · origem=Ronald (tmux)
-
-- **Soma nominal** — `TipoEscala.eh_dia_trabalho`, `marcos_do_dia`, `pausas_do_dia`, `_jornada_bruta_cadastro`; desconto via `intervalo_cadastrado(cadastro=True, pausas=...)`, passando `None` para duração, `()` para ausência de pausa fixa. Esse ramo preserva HPD e dois intervalos. `app/escala/models.py:290,335,713,952-1004`; `app/ponto/juiz_batida.py:136-163`.
-- Usar a geometria com virada de meia-noite, inclusive saída igual à entrada representando 24h. O previsto efetivo continua exclusivo de `minutos_previstos_do_dia`. `app/escala/servico_jornada.py:104`; `app/escala/utils.py:2427`; `app/docs/LEIS.md:75,82,126`.
-- **6x1** — contar as folgas marcadas, ou uma nominal sem marca. A criação continua exigindo folga fixa ou calendário. Com HPD desigual e folga móvel, a soma exata depende do dia usufruído, podendo apresentar faixa ou indeterminação sem inventar dia. `app/escala/models.py:971-987`; `app/escala/services/cadastro_tipo.py:161-166`; x1 item 2.
-- **Cíclicas** — ausência de fase no tipo é deliberada. Projetar fases possíveis no mês, máximo de 16 plantões na 12x36 e 11 na 24x48 em 31 dias. Intermitente ou cadastro indeterminado recebe indicação de impossibilidade de medir. `app/escala/models.py:952-965,998-1004`; x1 item 3.
-- **Censo** — `salvar_tipo` tem dois chamadores produtivos, wizard e LIMBO. Cópia, admin e derivação usam portas próprias. `app/escala/views_wizard.py:98-111`; `app/chamados/services/limbo_folgas.py:67-91`; `app/escala/views.py:382-383`; `app/escala/admin.py:25-28`; `app/escala/services/escala_auto_executor.py:63-84`; `app/escala/services/cadastro_tipo.py:376,391,425`.
-- **Trava** — origem explícita pela view, com ator e data. Comparar estado normalizado anterior e posterior de marcos, pausas, duração, modo, HPD, dias, folgas, calendário e ciclo. Nome, apelido e autorização de HE fora dos marcos não alteram o previsto nominal. Ciclo permanece imutável no wizard. `app/escala/services/cadastro_tipo.py:14,182-270`; `app/escala/views_wizard.py:19-59`; `app/escala/models.py:67-81`; `app/templates/escala/wizard_tipo_escala.html:62`.
-- Serviço já é atômico. Validar e gravar trilha estrita após persistência normalizada, antes da propagação, garantindo rollback de tipo e trilha. Não inserir auditoria dentro do tratamento best-effort da regeneração. `app/escala/services/cadastro_tipo.py:142,309-331`; `app/escala/models.py:899-935`; `app/core/observ.py:94-153`.
-- Tela deve mostrar números e conservar formulário/motivo na recusa. Preview atual não aplica todos os campos ao objeto em memória, devendo alinhar a leitura antes de expor números. `app/escala/views_wizard.py:110-112,226-266`; `app/core/respostas.py:169-179`; `app/templates/escala/wizard_tipo_escala.html:15,199-204`.
-- RED pelo POST real e serviço, com controles de nome-only, motivo vazio, motivo válido, reversão por falha de auditoria, pausa por duração, duas pausas, HPD, alteração de desenho com total igual e chamadas automáticas. Mutantes correspondentes devem ser mortos pelas asserções. `app/escala/tests/test_wizard_views.py:29-104`; `app/escala/tests/test_gate_6x1_folga.py:22-33`; `app/escala/tests/test_jm_derivado.py:39-43`; x1 itens 2–3 e 7.
-- Perguntas de lei bloqueantes do lote 1: **0**. x1 itens 1–4, `app/docs/CORTES.md:1032-1034`. Nenhuma execução ou escrita realizada.
-
-## 26/12 17:19 · sessao 4fef81a726aa · - · - · origem=Ronald (tmux)
-
-Núcleo da sonda B entregue ao agente principal, com a apuração contrafactual pela autoridade real e a validação dos resultados por dia da jornada.
-
-O `MotorTurnoPartidoNoturno` exige comprovar a pausa pelos pares e pelo intervalo reconhecido pelo juiz, pois esse ramo não atribui `intra_descontada`. `app/ponto/motor_calculo_v2.py:3309-3347,3391-3422`
-
-A régua `semanal_44` não consulta o previsto diário para calcular HE. `app/ponto/motor_calculo_v2.py:3547,3584-3617`
-
-Nenhuma sonda executada ou arquivo alterado. Resultado em produção [nao verificado].
-
-## 26/12 17:17 · sessao e89118df7ecd · - · - · origem=Ronald (tmux)
-
-Sonda A entregue ao agente principal. A base vem do motor real e o desconto usa as rubricas lavradas HE50, HE100 e folga trabalhada própria, computadas uma única vez. Folga-feriado e adicionais noturnos já integram seus respectivos totais de HE. `app/ponto/services/dia_pago.py:240,253,260,951,994`
-
-Ausência de lavratura, divergência entre trabalho apurado e lavrado e semana incompleta produzem estados explícitos, sem residual numérico. A remuneração efetivamente liquidada e os resultados em produção permanecem [nao verificado].
-
-## 26/12 17:17 · sessao e1392e4d25ec · EC141-JORNADA-42H-1012-1110 · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 5 | proximo: registrar conferencia verde e executar item (5) | onde: app/docs/CORTES.md:1032
-ITENS: 1 verde | 2 verde | 3 verde | 4 verde | 5 verde | 6 verde | 7 verde | ORDEM verde [nao verificado]
-
-### DIVERGENCIA
-
-Nenhuma restante. **D1 da primeira conferencia resolvida.** O x_7 aplica literalmente o corte vigente: “minutos acima do teto da semana mista (42h34 [...] ) que a conta diaria nao pegou”. (app/docs/CORTES.md:1032)
-
-### OBSERVACAO
-
-1. **Item (5)(a).** O teto devido é 2554 minutos. A coluna de 2520 minutos é informativa. Permanecem os descontos das parcelas já pagas e a marcação das batidas incompletas, conforme o aval e app/docs/CORTES.md:1032.
-
-2. **Item (5), funções reais.**
-   - (a) `fechamento_lido` chama `recalcular_fechamento_mes` em modo somente leitura. Para discriminar os dias, usar `apurar_por_fatia` e `rubricas_por_dia`. (app/ponto/services/fechamento.py:2277, :167; app/ponto/calculador/alimentacao.py:436)
-   - (b) Reutilizar a apuração efetiva e o juiz `intervalo_cadastrado`, preservando a fronteira da pausa batida. (app/ponto/juiz_batida.py:136; app/ponto/motor_calculo_v2.py:1155)
-   - A frase sobre o MotorComercial confere no ramo dos marcos. O turno partido noturno herda o cálculo que consulta o previsto diário, cujo contrato exclui `intervalo_duracao_min`. (app/ponto/motor_calculo_v2.py:3845, :3551, :4009; app/escala/utils.py:2427)
-
-3. **IMPACTO.** O anexo confirma 14 pessoas e 3434 minutos em `listas_comp12`, além de 15 parciais com 1193 minutos. A contagem posterior de `lista_dp` apresenta 15 completos e 3562,462797 minutos. Preservar a identificação de cada medição. (x_6_numeros_das_sondas.txt:1, :6)
-
-4. **Itens (1) a (4).** O x_7 não altera seus contratos. A carga permanece no cadastro, e a trava específica da tela pode distinguir o wizard do chamado, que também utiliza `salvar_tipo`. As demais portas têm funções próprias. (CLAUDE.md:179; app/escala/views_wizard.py:108; app/chamados/services/limbo_folgas.py:84; app/escala/services/cadastro_tipo.py:376, :391, :425)
-
-5. **Item (7).** Continua compatível com o portão de zero alteração monetária. `get_motor_cct` injeta parâmetros específicos e a carga semanal acrescentada pelo x_5 não integra esses argumentos. O banco de horas continua utilizando sua constante de 44 h. (app/core/regua_cct.py:458-484; app/ponto/motor_calculo_v2.py:3631, :3895)
-
-**Demais verdes preservados**, inclusive item (6), ORDEM, Proibido e Pronto. O corte mantém a medida de 05/01, a validação na origem e a autorização literal de ordem. (app/docs/CORTES.md:1034, :2168; CLAUDE.md:179-183, :212-215)
-
-### NAO VERIFICADO
-
-- Os 102 sem medida não aparecem integralmente na saída truncada do x_6. [nao verificado]
-- Estado atual da fila, migrations efetivamente aplicadas, entrega das listas e prova de sombra das competências 12 e 01. [nao verificado] [nao verificado]
-
-_7207 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7214 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
