@@ -23528,6 +23528,9 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 03:39 superado DIA-DA-BATIDA-JUIZ-UNICO medida_juiz_2612/r.rc (03:35 rc=125): faltava tambem app/staticfiles; criada, relargada 03:36 e rodando.
 - 03:39 superado PILHA-DA-BATIDA-RECALCULO-INLINE medida_ab/r.rc (03:35 rc=2): o Docker nao monta o soquete de dentro do sombra_db; o roteiro passa a usar a rede interna pilha_ensaio, sem saida, so com o sombra_db dentro (o lancador cria e remove). Segunda queda (03:38): a trava da sombra e da DIA; o canario agora espera a DIA (lanca4.sh). Nada gravado fora dos bancos laterais, que o roteiro apaga.
 - 03:39 HAIKU-OPERADOR-PERGUNTA parte (f): os 2 vermelhos antigos da mensageria curados em 79fd21604 (refs/rescaldo/haiku-f): 542 testes, 0 vermelho; o mutante do teste mudado cai.
+- 03:41 colhido V3-BATERIA-DE-CASOS-PELA-REGRA laco_l3/r.rc (03:36 rc=0): DECIDIDO PELA LEI ENTRADA-DE-OBRA (5): reduzir aos tres arquivos aprovados e registrar o saldo | contestavel. Sai o col1023, que montava aberto um turno que o dia real tem fechado.
+- 03:41 V3-BATERIA-DE-CASOS-PELA-REGRA: copia reduzida 461c19bfe (arvore 02625e219, 3 commits em linha sobre a main 07a8a4017, os 3 arquivos identicos aos aprovados). Largados inteira_k, host_k e pouso_k; o B3 solta so com o laudo novo de outro opus.
+- 03:41 colhido CENTRAL-DE-ACAO-GAVETA construtor_i/r.rc (03:39 rc=0): entrega dos 12 contratos, em conferencia.
 - 00:52 (26/12) DESPACHO CHEGOU-E-VIU-DOIS-PONTOS-2612-0055: conferencia -> Codex verificador (andando) | volta -> Codex construtor, em copia nova sobre a SUPERVISORES 0da974207 | verificador -> Codex | leitura final -> outro opus
 - 00:52 (26/12) DESPACHO PISTA-PESO: dossie do pouso B -> Codex (dossie_pouso_b, andando)
 - 00:57 colhido HAIKU-OPERADOR-PERGUNTA-2612-0020 r.rc (00:51 rc=1): vermelho, 6 divergencias, voltou ao chat (PAREI no topo)
