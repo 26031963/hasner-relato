@@ -1,7 +1,214 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 06:52** · publicado em **26/12/2026 06:52** (UTC-3)
+> Ultima resposta processada: **26/12/2026 06:58** · publicado em **26/12/2026 06:57** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 06:58 · sessao 0a03537e1649 · CENTRAL-DE-ACAO-GAVETA · verificador · origem=Code
+
+RESUMO: bloqueia 13 | fila 2 | commit 7877f8a54a7fca4b11c8ed0682be56004d32871d | proximo: primeira volta de cura dos bloqueios, seguida de releitura, suite inteira, bateria e selos de host | onde: app/chamados/views_resolver.py:229
+
+## 1. Bloqueios
+
+### B1 — A porta nova de exceção é mais permissiva que a original
+
+**Classe:** bloqueio de permissão.
+
+**Prova:** o detalhe original exige `ticket_id_glpi__isnull=True`. A gaveta procura o chamado somente pelo PK e pelo colaborador, confere o papel e a área, e chama a aprovação de exceção. Pode, portanto, aprovar uma batida usando um chamado vinculado ao GLPI, que a porta original recusaria. Existe produtor de chamados com esse vínculo. `app/chamados/views.py:392`, `app/chamados/views_resolver.py:229`, `app/chamados/services/abertura.py:116`.
+
+A consequência pode ser uma batida criada com dados de um chamado que sequer é pedido de exceção. O serviço usa valores padrão quando faltam o tipo e a hora da tentativa. `app/chamados/services/acoes_chamado.py:30`.
+
+**Destino:** reproduzir a guarda integral da porta original e testar o POST com um chamado GLPI produzido pela abertura da casa.
+
+### B2 — Há recusas que deixam alterações gravadas
+
+**Classe:** bloqueio por gravação parcial.
+
+**Prova:** `corrigir_resposta` grava a nota de contraditório, a nova resposta e a trilha antes de tentar materializá-la. Se a materialização recusar, devolve `erro`, mas conserva a correção. Essa ação não pertence a `DESFAZ_NA_RECUSA`. A gaveta apresenta o erro e mantém o conteúdo anterior, inclusive a hora que já foi substituída. `app/chamados/services/acoes_disputa.py:427`, `app/chamados/services/acoes_disputa.py:456`, `app/chamados/services/acoes_disputa.py:471`, `app/chamados/views_resolver.py:38`, `app/templates/chamados/partials/_js_resolver.html:194`.
+
+Também existe uma modalidade de validação que devolve `aviso` informando que a validação ficou registrada, mas o ponto não foi gravado. A hipótese do dossiê de que as demais portas são tudo ou nada é falsa. `app/chamados/services/acoes_disputa.py:46`, `app/chamados/services/validacao.py:929`.
+
+**Destino:** acertar a fronteira do ato da Resolver, preservando o comportamento dos chamadores antigos e a trilha legítima da recusa. Testar a falha depois da correção efetivamente gravada.
+
+### B3 — O rollback da exceção alcança o banco, mas deixa efeitos externos possíveis
+
+**Classe:** bloqueio por efeito sem volta.
+
+**Prova:** a aprovação pode anexar uma selfie antes de tentar encerrar o chamado. Esse anexo é um `ImageField` e passa por `save()`. A transação externa desfaz a referência no banco, sem desfazer automaticamente o arquivo armazenado. Há produtor real do contexto com a foto. `app/ponto/services/triagem_batida.py:379`, `app/chamados/services/acoes_chamado.py:59`, `app/ponto/registro_batida.py:460`, `app/ponto/registro_batida.py:387`, `app/ponto/models.py:83`.
+
+A mesma aprovação chama `push_colaborador` dentro da transação da gaveta. O envio percorre as assinaturas individualmente, antes do commit. Uma falha posterior não desfaz aviso já entregue. `app/chamados/services/acoes_chamado.py:75`, `app/chamados/push_utils.py:34`, `app/chamados/views_resolver.py:264`.
+
+Há ainda caminho síncrono da escrita da batida até emissão de cobrança pelo cartório, que pode enviar push. A ocorrência concreta desse efeito numa recusa da gaveta permanece [nao verificado]. `app/ponto/signals.py:168`, `app/ponto/services/cartorio.py:2136`, `app/ponto/management/commands/detectar_ausencias.py:790`.
+
+O teste atual de rollback da exceção verifica batida, estado e notas. Não cobre a selfie nem os efeitos externos. `app/chamados/tests/test_resolver_decide.py:358`.
+
+**Destino:** garantir que a recusa desfaça também os efeitos externos sob responsabilidade do ato.
+
+### B4 — Estado primeiro ainda permite decidir sobre uma fotografia vencida do chamado
+
+**Classe:** bloqueio de concorrência.
+
+**Prova:** a resposta livre carrega o chamado antes do atomic. Na transição para estado encerrado, `transicionar()` julga o estado da instância carregada. A releitura sob trava existente nesse método destina-se às transições para estados vivos. A trava de escrita é adquirida mais tarde. `app/chamados/services/fio.py:1084`, `app/chamados/services/fio.py:1118`, `app/chamados/models.py:143`, `app/chamados/models.py:325`.
+
+Sequência possível pelo código: A lê um chamado aberto. B encerra ou cancela o chamado. A prossegue usando o estado aberto que leu, podendo sobrescrever o desfecho e registrar a resposta como sucesso. O catálogo considera `cancelado` e `superado` terminais absolutos. `app/chamados/catalogo/motor.py:98`, `app/chamados/catalogo/motor.py:139`.
+
+A captura de `UniversoMudouSobATrava` funciona quando a exceção é levantada. Ela não detecta por si só essa mudança de estado. `app/chamados/services/fio.py:1130`.
+
+**Destino:** conferir a vigência do estado pela trava da casa antes do encerramento, com teste de duas operações concorrentes. [nao verificado]
+
+### B5 — A ciência da HE alcança dias que o botão já não deveria decidir
+
+**Classe:** bloqueio por alteração de decisão com impacto financeiro.
+
+**Prova:** o formulário de ciência em lote é montado com os dias pendentes dentro do período. O POST, porém, reconstrói um mapa de minutos de **todos** os dias de HE presentes nos calendários, incluindo os decididos. O período apresentado não participa da validação do POST. `app/chamados/services/resolver_he.py:80`, `app/chamados/services/resolver_he.py:93`, `app/chamados/views_resolver.py:280`.
+
+Se outro admin autorizar um dos dias enquanto ainda houver pendência na competência, o lote antigo pode substituí-lo por `nao`. A porta admite a troca entre estados e grava a nova decisão. `app/ponto/portas/he.py:218`, `app/ponto/portas/he.py:228`, `app/ponto/portas/he.py:280`.
+
+Além disso, datas inválidas são descartadas antes de chegarem ao serviço. Um lote contendo uma data válida e outra inválida pode retornar sucesso sem nomear a inválida. `app/chamados/views_resolver.py:47`, `app/chamados/views_resolver.py:280`.
+
+Os minutos vêm efetivamente do retrato. O defeito está na elegibilidade do ato e no silêncio sobre entradas descartadas. `app/chamados/services/resolver_he.py:93`, `app/chamados/services/resolver_he.py:111`.
+
+**Destino:** prender a ciência ao universo apresentado e reconferir os dias sob a autoridade da decisão. Nomear cada entrada recusada.
+
+### B6 — A gaveta ainda mistura conteúdo de casos e omite a fala necessária
+
+**Classe:** bloqueio dos itens 1, 4 e 5 do aval.
+
+**Prova:**
+
+- A seção `Resposta` lê todas as perguntas respondidas daquele colaborador na data, independentemente do chamado aberto. Assim, abrir GPS ou HE pode exibir respostas de outro problema do mesmo dia. `app/chamados/services/resolver.py:235`, `app/templates/chamados/partials/_resolver_pessoa.html:112`.
+- O ramo GPS monta frase e atos, sem carregar a conversa do chamado. A fala do colaborador que justifica a localização, prevista no desenho, pode ficar invisível. `app/chamados/services/resolver_caso.py:240`, `app/chamados/services/resolver_caso.py:254`.
+- A proposta de escala é a primeira proposta viva da pessoa. O serviço fornece `chamados_resolvidos`, mas a gaveta não verifica se o chamado aberto está entre eles. `app/chamados/services/proposta_no_fio.py:72`, `app/chamados/services/resolver_caso.py:198`.
+- No GET com `olhar`, um dia decidido de HE pode ser escolhido mesmo quando o lado ou motivo recebido é outro. A seleção especial verifica somente chave, estado e período. `app/chamados/views_resolver.py:186`, `app/chamados/services/resolver_he.py:45`.
+- A distância e a batida principal são mostradas, mas a quantidade de ocorrências agrupadas prometida no dossiê não aparece. O produtor agrega ocorrências no mesmo chamado. `app/ponto/services/geofence.py:367`, `app/chamados/services/resolver_caso.py:104`.
+
+**Destino:** completar a apresentação pelo caso selecionado, usando a identidade e as autoridades já existentes.
+
+### B7 — `gps_ausente` foi desenhado e testado fora da rota que deveria entregá-lo
+
+**Classe:** bloqueio de entrega obrigatória, item 4.
+
+**Prova:** `gps_ausente` permanece módulo de auditoria. Seu verbo é `None`, e a lista da Resolver descarta tudo que não possui lado de trabalho. A gaveta contém a apresentação, mas não consegue chegar a ela pela lista. `app/chamados/catalogo/natureza.py:21`, `app/chamados/catalogo/natureza.py:43`, `app/chamados/catalogo/natureza.py:64`, `app/chamados/services/resolver.py:37`.
+
+O teste reconhece expressamente essa condição e chama `do_caso()` diretamente, tanto sem batida quanto com batida. `app/chamados/tests/test_resolver_decide.py:489`.
+
+**Destino:** resolver a incompatibilidade entre a entrega literal do item 4 e a proibição de mudar a regra de verbo da Central. Se a intenção for manter o registro fora da fila, é necessária a confirmação do alcance do item 4 pelo Ronald.
+
+### B8 — A troca de plantão oferece uma saída pela ficha antiga
+
+**Classe:** bloqueio dos itens 8 e Proibido.
+
+**Prova:** dentro da troca aberta pela Resolver existe o botão **Ver o calendário**. Ele carrega `calendario_ponto` sem `na_gaveta`, mirando o corpo do drawer. O JS redireciona a troca desse conteúdo para `data-troca-lugar`, mas esse lugar fica fora de `[data-espelho]`. `app/templates/ponto/partials/_troca_de_plantao.html:46`, `app/templates/chamados/partials/_js_resolver.html:298`, `app/templates/chamados/partials/_js_resolver.html:304`, `app/templates/chamados/partials/_resolver_pessoa.html:143`.
+
+O calendário resultante conserva os links legados do chamado e da ausência. Seus formulários também ficam fora da interceptação que deveria fazer o retorno à Resolver. `app/colaboradores/views.py:2240`, `app/templates/colaboradores/partials/_calendario_grade.html:110`, `app/templates/colaboradores/partials/_calendario_grade.html:121`, `app/templates/chamados/partials/_js_resolver.html:205`.
+
+**Destino:** o calendário acessado pela troca deve conservar a origem da Resolver e usar o mesmo mecanismo de retorno do espelho.
+
+### B9 — O retrato assinado acerta a diferença individual, mas a lista pode ficar mentindo
+
+**Classe:** bloqueio de contador e universo, LEIS-UI L1.
+
+**Prova:** há três sequências distintas.
+
+1. A lista é montada, outro admin resolve o único caso de uma pessoa, e o primeiro admin abre essa pessoa. `abrirPessoa()` não envia o retrato contado pela lista nem chama `atualizarLista()`. A gaveta abre vazia, e a linha e as pílulas permanecem antigas. `app/templates/chamados/partials/_js_resolver.html:50`, `app/templates/chamados/partials/_js_resolver.html:121`.
+2. Uma decisão afeta várias pessoas. Aceitar folga de um template reconcilia chamados de todos os colaboradores daquele template. A diferença da gaveta abrange apenas a pessoa aberta. As outras linhas e pílulas permanecem antigas. `app/chamados/services/limbo_folgas.py:90`, `app/chamados/services/resolver.py:166`, `app/chamados/views_resolver.py:181`.
+3. O admin fecha a gaveta durante um POST e abre outra pessoa. Quando a resposta chega, `reler()` abandona a atualização se a seção anterior já saiu do DOM. A escrita pode ter ocorrido sem atualizar a lista. `app/templates/core/_drawer_generico.html:22`, `app/templates/chamados/partials/_js_resolver.html:121`, `app/templates/chamados/partials/_js_resolver.html:188`.
+
+Uma pessoa que saiu também pode ganhar novo caso posteriormente. O cliente removeu sua linha e não possui caminho para reinseri-la mediante a diferença de outra pessoa. `app/templates/chamados/partials/_js_resolver.html:106`.
+
+**Destino:** garantir a atualização do universo atingido pelo ato e reconciliar o primeiro acesso com o retrato contado, sem recarregar a lista a cada decisão.
+
+### B10 — A próxima página pode pular pessoas vivas
+
+**Classe:** bloqueio do item 9.
+
+**Prova:** a paginação usa números de página sobre a lista corrente. Ao resolver pessoas, o navegador retira linhas, mas o link seguinte continua sendo o número calculado antes das decisões. `app/chamados/views_resolver.py:150`, `app/templates/chamados/resolver.html:68`, `app/templates/chamados/partials/_js_resolver.html:65`.
+
+Exemplo derivado desse caminho. Com 101 pessoas, resolver as 50 da primeira página deixa 51. O link antigo para a página 2 abre somente a última das 51, pulando as 50 primeiras remanescentes.
+
+O teste atual confirma apenas que o endereço antigo foi copiado corretamente. `app/core/tests/test_smoke_resolver.py:228`.
+
+**Destino:** testar a passagem real entre páginas depois da retirada de linhas e preservar a próxima pessoa da ordem original.
+
+### B11 — A entrega visual está incompleta, inclusive a espera obrigatória
+
+**Classe:** bloqueio dos itens 1, 3, 8 e 10h.
+
+**Prova:**
+
+- A espera aparece no submit do formulário de filtros. As pílulas navegam diretamente por `location.href` e não acionam essa espera. `app/templates/chamados/resolver.html:13`, `app/templates/core/_barra_gestao.html:70`.
+- O desenho aprovado traz quantidade de casos, posto, escala e período no cabeçalho da pessoa. A gaveta não desenha esse quadro. Seu cabeçalho genérico contém apenas o título da pessoa. `app/templates/core/_drawer_generico.html:6`, `app/templates/chamados/partials/_resolver_pessoa.html:4`.
+- Nos casos de GPS, Batida, Ausência e Escala, o espelho aprovado está ao lado da decisão. O código coloca o espelho depois dos atos, dentro da mesma coluna. `app/templates/chamados/partials/_resolver_pessoa.html:141`.
+- As decisões desabilitam os botões e marcam `aria-busy`, mas não apresentam indicação visual de processamento durante a espera. `app/templates/chamados/partials/_js_resolver.html:179`, `app/docs/LEIS-UI.md:56`.
+
+**Destino:** aderir ao desenho aprovado e completar a indicação de espera, sem redesenhar a ficha existente.
+
+### B12 — Os testes não cumprem integralmente o PRONTO do navegador [nao verificado]
+
+**Classe:** bloqueio de certificação.
+
+**Prova:** o teste de HE executa o POST pelo cliente Django antes de abrir Chromium. No navegador, substitui `window.fetch` e devolve as respostas previamente coletadas. O clique testa o JS e os campos enviados, mas não executa aquele POST no servidor. `app/core/tests/test_smoke_resolver.py:140`, `app/core/tests/test_smoke_resolver.py:299`, `app/core/tests/test_smoke_resolver.py:324`.
+
+Para GPS há três verificações independentes:
+
+- Aceitar pela porta Django. `app/chamados/tests/test_resolver_decide.py:64`.
+- Coordenadas e distância no HTML. `app/chamados/tests/test_resolver_decide.py:1126`.
+- Desenho do mapa com um objeto Google Maps simulado. `app/chamados/tests/test_resolver_decide.py:1342`.
+
+Falta o percurso completo de aceitar o GPS de 405 m e abrir a próxima pessoa pelo clique real. O percurso de finalização no navegador usa Batida. `app/core/tests/test_smoke_resolver.py:338`.
+
+Também faltam o POST de troca efetivamente executado a partir da gaveta e a decisão pelo espelho real. O teste do espelho monta manualmente os formulários e simula `fetch` e `abrirDrawer`. `app/chamados/tests/test_resolver_decide.py:1029`, `app/chamados/tests/test_resolver_decide.py:1235`.
+
+**Destino:** completar os casos de origem no navegador conectado às portas de teste, incluindo as decisões e recusas obrigatórias. Manter os testes unitários existentes como cobertura complementar. [nao verificado]
+
+### B13 — Restaram campos e um componente sem uso produtivo
+
+**Classe:** bloqueio de limpeza no mesmo commit, pelo PRINCÍPIO 7b e L-111. [nao verificado]
+
+**Prova:**
+
+- O campo `url` dos casos preserva o endereço da Gestão de HE que era consumido pelo antigo `onde_resolver`. O novo caminho gera o endereço de decisão separadamente. `app/chamados/services/resolver.py:43`, `app/chamados/services/resolver.py:74`, `app/chamados/views_resolver.py:224`.
+- `casos_contados` é entregue como contexto adicional, embora a gaveta utilize o retrato assinado `contados`. Os consumidores encontrados do campo adicional são testes. `app/chamados/views_resolver.py:220`, `app/chamados/tests/test_resolver_decide.py:244`.
+- O ramo de campo `caixa` do formulário existe somente para o teste que fabrica esse formulário. Nenhum dos atos produtivos construídos por `resolver_caso` ou `resolver_he` o utiliza. `app/templates/chamados/partials/_resolver_pessoa.html:124`, `app/chamados/tests/test_resolver_decide.py:1074`.
+- A docstring ainda descreve a tela como sombra e só leitura, embora o arquivo possua as duas rotas POST. `app/chamados/views_resolver.py:1`, `app/chamados/views_resolver.py:245`, `app/chamados/views_resolver.py:276`.
+
+**Destino:** retirar os resíduos da implementação substituída e atualizar a documentação local.
+
+---
+
+## 2. Fila — comportamentos anteriores
+
+| Classe | Achado e prova | Destino |
+|---|---|---|
+| F1 — fila | Perda de permissão de ausência. A porta devolve 302 sem mensagem. A gaveta mostra “Sessão expirada ou página velha. Recarregue (F5)” e conserva o caso. O POST foi recusado pela permissão original. `app/ponto/views.py:2786`, `app/ponto/views.py:2891`, `app/templates/chamados/partials/_js_resolver.html:154`. | Esmero da mensagem da porta antiga. |
+| F2 — fila | Corroborar e realocar não exigem que o chamado permaneça no estado em que o botão apareceu. As portas originais decidem pelo vínculo e pelo destino. A gaveta usa essas mesmas portas. `app/chamados/views.py:477`, `app/chamados/views.py:488`, `app/escala/regua_defesa.py:321`, `app/escala/regua_defesa.py:645`. | Esmero das portas antigas, por escopo próprio. |
+
+Os dois comportamentos estavam nas portas existentes, cuja regra o aval manda conservar. O terceiro ponto levantado, `gps_ausente`, é B7 porque há entrega expressa e ainda inalcançável. `app/chamados/catalogo/natureza.py:21`, `app/chamados/tests/test_resolver_decide.py:489`.
+
+---
+
+## 3. Conferência das permissões
+
+| Ato | Verificação na fonte |
+|---|---|
+| Acesso às duas rotas novas | Exigem POST, login, gestor e `ver_saude_sistema`. `app/chamados/views_resolver.py:41`, `app/chamados/views_resolver.py:245`, `app/chamados/views_resolver.py:276`. |
+| GPS, pergunta e resposta livre | O fio confere área e chamado da pessoa do endereço. `app/chamados/services/fio.py:908`, `app/chamados/services/fio.py:934`, `app/chamados/services/fio.py:1084`. |
+| Proposta | Permissão original da intenção `editar_escalas`, recálculo da assinatura e vínculo. `app/chamados/services/proposta_no_fio.py:124`, `app/chamados/services/proposta_no_fio.py:158`. |
+| HE | A permissão `autorizar_he` é conferida na própria porta, inclusive para ciência. `app/ponto/portas/he.py:194`, `app/ponto/portas/he.py:280`. Ressalva B5. |
+| Ausência | As portas conferem `editar_ausencias`. A gaveta procura a ausência e a raiz pelo colaborador do chamado. `app/ponto/views.py:2079`, `app/ponto/views.py:2786`, `app/chamados/services/resolver_caso.py:134`. |
+| Detalhe | Gestor e área são conferidos na porta de hoje. `app/chamados/views.py:396`, `app/chamados/views.py:457`. Ressalvas B1 e F2. |
+| Cobrar | Guarda `gerir_chamados`, área, competência entregue e throttle diário. `app/chamados/views_cobrar.py:24`. |
+| Troca | Exige as ações de escala e ausência, e verifica a visibilidade tanto do colaborador quanto da contraparte. `app/ponto/views_troca_de_plantao.py:38`, `app/ponto/views_troca_de_plantao.py:96`. |
+| Resolver dia | A porta confere `regularizar_batida` e o alvo. `app/ponto/views.py:3580`. |
+
+Há ainda botões herdados do espelho cuja visibilidade é mais ampla que a autorização final. `Cobrar este dia` exige a área de supervisão na porta. Algumas opções F1A exigem permissões adicionais. O partial original as exibe pelo contexto do calendário. Integrar a guarda de cada ato na gaveta faz parte da cura de B1. `app/templates/ponto/partials/_veredito_dia.html:15`, `app/templates/ponto/partials/_veredito_dia.html:62`, `app/chamados/views_cobrar.py:349`, `app/ponto/views.py:3603`.
+
+## 4. Dado de saúde
+
+Não encontrei ampliação de acesso ao documento, CID ou texto médico para a mesma conta que já abre o fio e o detalhe.
+
+- O documento é oferecido somente com `
+
+[truncado em 20000 de 35704 caracteres]
 
 ## 26/12 06:52 · sessao 7de900d2a3cc · PERGUNTA-CHEGOU-E-VIU · verificador · origem=Code
 
@@ -1343,26 +1550,4 @@ Uma pessoa pode aparecer em mais de um balde.
 
 **Cobertura:** 63 de 63 casos respondidos. Nenhum arquivo criado, editado ou apagado. O parecer está entregue no chat em formato de `r.md`.
 
-## 26/12 04:36 · sessao 1b4a32267157 · HAIKU-OPERADOR-PERGUNTA · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir RED, mutante e suite | onde: app/templates/core/_copiloto.html:181
-
-**Antes**
-```javascript
-link.prepend(document.getElementById('hx-ia-icone-pdf').content.cloneNode(true));
-```
-
-**Depois**
-```javascript
-link.prepend(document.getElementById('hx-ia-icone-pdf').content.firstElementChild.cloneNode(true));
-```
-
-A clonagem agora insere somente o SVG, excluindo a quebra de linha presente após `</svg>`. O `textContent` fica exatamente `PDF` (app/templates/core/_icone_pdf.html:4 e app/templates/core/_copiloto.html:176-181).
-
-**E2-3:** nenhuma outra clonagem de conteúdo de template com include na casca (app/templates/core/_copiloto.html:35,57,181).
-
-**Mutante:** retirar `.firstElementChild` da linha 181 restaura `'\nPDF'`, contrariando a igualdade exigida em app/core/tests/test_smoke_clique_ia_perguntar.py:250-251.
-
-Diff restrito a uma linha. GREEN e execução do mutante [nao verificado].
-
-_7061 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7062 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
