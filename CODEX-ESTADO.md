@@ -1,7 +1,119 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 02:15** · publicado em **26/12/2026 02:15** (UTC-3)
+> Ultima resposta processada: **26/12/2026 02:32** · publicado em **26/12/2026 02:35** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 02:32 · sessao 0b13cbd7fb4a · HAIKU-OPERADOR-PERGUNTA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED-CERTO, conferir consultas e encaminhar ao verificador | onde: app/core/tests/test_ia_catalogo.py:326
+
+## Entrega por arquivo
+
+| Arquivo | Alteração |
+|---|---|
+| `app/core/ia_catalogo.py:108` | Projeção e identificação das pessoas compartilhadas pelos quatro assuntos. |
+| `app/core/ia_catalogo.py:239` | Férias, com agendamentos, situação, saldo atual, limite de concessão e avisos oficiais. |
+| `app/core/ia_catalogo.py:293` | Escalas agrupadas em trechos consecutivos segundo o vínculo oficial de cada dia. |
+| `app/core/ia_catalogo.py:352` | Cadastro pelas colunas do Gerador, com escala vigente e contagem por situação. |
+| `app/core/ia_catalogo.py:380` | Três assuntos novos e recusa do tipo férias em ausência. |
+| `app/core/ia_acoes.py:53` | Ações individuais dos três assuntos novos. |
+| `app/core/tests/test_ia_catalogo.py:326` | 17 testes novos, preservados os 19 da parte (a). |
+
+Os três arquivos passaram por `ast.parse` e `git diff --check`. Os REDs iniciais foram escritos antes da implementação. Execução do RED-CERTO, suíte e mutantes [nao verificado]. [nao verificado]
+
+## Testes e RED esperado [nao verificado]
+
+As falhas abaixo são expectativas para certificação pelo Code [nao verificado]. Na base, os três novos assuntos ainda eram desconhecidos pelo catálogo.
+
+| Teste em `app/core/tests/test_ia_catalogo.py` | O que acusa sem a cura |
+|---|---|
+| `:326` ausência recusa férias | Zero falso para férias. |
+| `:333` frase por recorte | Enumeração de nomes sem pedido individual. |
+| `:362` férias, janela e situação | Agendamentos fora do período, cancelados e duração incorreta na janela. |
+| `:389` saldo atual | Perda do saldo negativo, do limite mais antigo ou dos avisos oficiais. |
+| `:406` saldo por pessoa ou posto | Consultas individuais de saldo em empresa, praça ou cadastro inteiro. |
+| `:437` escala por vínculo diário | Escolha da escala ativa em lugar da geradora, com trechos incorretos. |
+| `:472` janela longa | Carga integral da janela ou divisão indevida de um trecho entre lotes. |
+| `:492` dia sem vínculo | Desaparecimento dos dias sem escala ou fusão de vínculos distintos do mesmo modelo. |
+| `:503` cadastro e Gerador | Escala vigente diferente da primeira ativa, ou divergência das colunas oficiais. |
+| `:521` situações cadastrais | Desligados omitidos ou filtro ignorado. |
+| `:537` privacidade e projeção | CPF, telefone, acessores copiados ou leitura de coluna omitida. |
+| `:557` decisão sobre cada coluna | Coluna nova no Gerador sem decisão de inclusão ou exclusão. |
+| `:565` ações individuais | Acesso por permissão de outro assunto. |
+| `:580` assuntos combinados | Filtro próprio interferindo nos demais resultados. |
+| `:596` homônimo invisível | Dados de pessoa fora do recorte autorizado. |
+| `:616` consultas constantes | Aumento das consultas entre uma e nove pessoas. |
+| `:636` projeção de férias e escala | Avaliação de colunas que ficaram fora da seleção. |
+
+## Custo dos leitores
+
+Leitura estática. Quantidades efetivamente executadas [nao verificado].
+
+- **Escala:** `celulas_do_periodo` carrega a célula inteira, inclusive DNA, junto com o vínculo gerador. A unicidade é por pessoa e dia. `app/escala/alimentacao.py:54-86`, `app/escala/models.py:1994`.
+- A consulta histórica usa lotes de até 366 dias. Para nove pessoas, cada lote pode carregar até **3.294 linhas de células**. Para N pessoas e D dias inclusivos, o pior caso total é N × D células, além dos vínculos candidatos. `app/core/ia_catalogo.py:293-330`.
+- Cada lote utiliza as duas ou três consultas do carregador oficial. A busca do primeiro vínculo acrescenta uma consulta quando há pessoas citadas e nenhum período. `app/escala/alimentacao.py:346-370`, `app/core/ia_catalogo.py:295-309`.
+- **Férias:** uma consulta para os agendamentos de todas as pessoas. Cada saldo individual custa três consultas principais, mais uma por período aquisitivo, uma por agendamento não cancelado e duas leituras de `fatos_do_dia` por agendamento vivo. Sem períodos, são três consultas. Com um período e um agendamento concluído, são cinco. `app/ferias/situacao.py:72-123,159-171,226-305`.
+- **Cadastro:** reaproveita as pessoas carregadas pelo recorte. A coluna escala acrescenta duas ou três consultas em lote quando selecionada. `app/core/ia_catalogo.py:352-361`, `app/escala/alimentacao.py:332-370`.
+
+## Exemplos ilustrativos
+
+Nomes e valores inventados [nao verificado].
+
+**Férias** — `app/core/ia_catalogo.py:239-284`
+
+> Marcelo Dias: 2 agendamentos de férias, no histórico inteiro. Saldo de hoje (26/12/2026), por pessoa. Marcelo Dias: 20 dias de saldo, saldo negativo de -5 dias.
+
+A resposta estruturada inclui os agendamentos, o limite de concessão e os avisos.
+
+**Escala** — `app/core/ia_catalogo.py:293-350`
+
+> Escala de hoje (26/12/2026): João Alves: Noturna. Consulta do primeiro vínculo de cada pessoa, quando houver, até hoje (26/12/2026).
+
+| Pessoa | Escala | Horário | Posto | De | Até |
+|---|---|---|---|---|---|
+| João Alves | Diurna | 07:00–19:00 | Jardim | 20/12/2026 | 23/12/2026 |
+| João Alves | Noturna | 19:00–07:00 | Jardim | 24/12/2026 | 26/12/2026 |
+
+**Cadastro** — `app/core/ia_catalogo.py:352-377`
+
+> 40 pessoas do posto Jardim: cadastro de hoje (26/12/2026): 28 ativas, 12 desligadas.
+
+Os nomes ficam em `pessoas` e nas linhas das colunas selecionadas.
+
+## Mutantes para certificação
+
+Trechos atuais → substituições propostas. A morte dos 20 mutantes permanece [nao verificado].
+
+| Nº | Sítio | Antes → depois |
+|---|---|---|
+| 1 | `ia_catalogo.py:384` | Predicado que exclui `ferias` → aceitar explicitamente esse tipo. |
+| 2 | `ia_catalogo.py:116` | `_quem` respeita `citadas` → retornar sempre a lista de nomes. |
+| 3 | `ia_catalogo.py:242` | `ferias_na_janela(de, ate, por_pessoa)` → queryset de agendamentos das mesmas pessoas, omitindo janela e exclusão dos cancelados. |
+| 4 | `ia_catalogo.py:247` | Aplicar `situacao_ferias` → retirar o filtro. |
+| 5 | `ia_catalogo.py:272` | `s['saldo_negativo']` → `0`. |
+| 6 | `ia_catalogo.py:270` | Percorrer `s['periodos']` → percorrer `reversed(s['periodos'])`. |
+| 7 | `ia_catalogo.py:267` | `if citadas or 'posto' in recorte` → `if True`. |
+| 8 | `ia_catalogo.py:309` | Consultar cada par pessoa/dia → preencher todos os dias com o vínculo de hoje. |
+| 9 | `ia_catalogo.py:318` | Unir trechos consecutivos entre lotes → desativar essa união. |
+| 10 | `ia_catalogo.py:318` | Comparar a identidade do vínculo → comparar somente o modelo de escala. |
+| 11 | `ia_catalogo.py:358` | Substituir o acessor de escala pelo vínculo vigente → conservar `_acc_escala` do Gerador. |
+| 12 | `ia_catalogo.py:355` | Selecionar pela situação cadastral → `selecionadas = pessoas`. |
+| 13 | `ia_catalogo.py:406` | Lista autorizada de colunas → acrescentar `cpf` e `telefone`. |
+| 14 | `ia_catalogo.py:356` | Acessor oficial de nome → sobrescrever com `lambda p: p.nome`. |
+| 15 | `ia_catalogo.py:495` | Julgar cada ação → `faltam = []`. |
+| 16 | `ia_catalogo.py:445` | `.get(k)` → `.get(k, ())`, recusando filtros próprios de outro assunto. |
+| 17 | `ia_catalogo.py:509` | `get_colaboradores_visiveis(user)` → `Colaborador.objects.all()`. |
+| 18 | `ia_catalogo.py:482,559` | `select_related('empresa', 'posto__praca')` → retirar o carregamento conjunto, introduzindo consultas por pessoa. |
+| 19 | `ia_catalogo.py:109` | Projetar somente `colunas` → avaliar todas as chaves de `valores`. |
+| 20 | `test_ia_catalogo.py:557` | Colunas oficiais do Gerador → injetar em memória uma coluna fictícia `nova_coluna` sem decisão no catálogo. |
+
+## Escopo restante
+
+Conselhos de férias e escala, integração com o chat, PDF, CSV e modelo pertencem às partes seguintes do aval fornecido, itens (4), (6), (7) e (8).
+
+A certificação da suíte, dos mutantes e a prova em produção permanecem [nao verificado]. [nao verificado]
+
+**LEI-AKITA:** origem=`app/core/ia_catalogo.py:380`; testemunha=`app/ferias/services.py:49`, `app/ferias/situacao.py:138`, `app/escala/alimentacao.py:346`, `app/relatorios/views.py:1392`; RED=`app/core/tests/test_ia_catalogo.py:326`; quem-mais-le=`app/api/views_mensageria.py:828`, `app/relatorios/views.py:1492`; juízes novos=0; padrão=Single Source of Truth / Clock Injection / Policy Enforcement Point (`app/docs/GLOSSARIO.md:11,20,33`).
 
 ## 26/12 02:15 · sessao a072b7ab6b9f · HAIKU-OPERADOR-PERGUNTA · construtor · origem=Code
 
@@ -2040,321 +2152,4 @@ A exceção da consulta por pessoa da HE havia sido concedida somente à etapa a
 
 **Destino:** os três pontos divergentes voltam ao chat. Os demais itens podem seguir nos limites do aval, após os respectivos pré-requisitos e a conferência da entrada pela árvore atualizada. `CLAUDE.md:31-32`, `.claude/skills/fila-e-dossie/SKILL.md:32-35`.
 
-## 26/12 01:06 · sessao 57a80a4d0056 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
-
-RESUMO: bloqueia 2 | proximo: medir o candidato na sombra e decidir o alcance da cura | onde: app/ponto/turnos.py:1474
-
-# DIA-DA-BATIDA-JUIZ-UNICO — Contrato da cura do juiz
-
-## 1. Pessoas e limite de impacto
-
-São **17 pessoas distintas nos 27 casos**, pela união dos identificadores de `x_2_item2.md` e `x_3_compara2.md`. A conferência independente em produção está [nao verificado].
-
-| Pessoa | Dia da jornada em 2026 | Casos |
-|---|---|---|
-| col174 | 14/11 | 86 |
-| col220 | 10/11, 19/12 | 96, 98 |
-| col382 | 17 a 20/12 | 162–165 |
-| col474 | 17 a 21/12 | 203–207 |
-| col922 | 18 e 20/12 | 325, 326 |
-| col087 | 25/10 | 359 |
-| col202 | 26/11 | 384 |
-| col217 | 29/09 | 385 |
-| col263 | 02/12 | 394 |
-| col297 | 24/10 | 397 |
-| col502 | 01/10 | 418 |
-| col532 | 26/09 | 421 |
-| col788 | 12/10, 09/11 | 444, 446 |
-| col849 | 13/12 | 455 |
-| col868 | 16/11 | 461 |
-| col924 | 08/10 | 476 |
-| col988 | 25/10 | 502 |
-
-Fonte da tabela: anexos fornecidos x_2, x_3 e x_5, por número de caso. [nao verificado] em banco.
-
-Considerando as competências dos casos, inclusive as explicitadas em x_6:
-
-| Competência | Pessoas distintas dos 27 |
-|---|---:|
-| 09/2026 | 0 |
-| 10/2026 | 5 |
-| 11/2026 | 7 |
-| 12/2026 | 7 |
-| 01/2027 | 1 |
-
-Há **cinco pessoas com erro do juiz demonstrado batida a batida**. As demais ainda precisam da separação entre erro de geometria e erro de cálculo. [nao verificado] para a classe estrutural completa dos 13.
-
-A contagem de 17, sozinha, não satisfaz a ENTRADA-DE-OBRA. É necessário medir os afetados pela causa, por competência, pela função real. Abaixo de dez pessoas, sem dinheiro errado exportado, cabe lista ao DP. `CLAUDE.md:250-269`, `app/docs/CORTES.md:851`.
-
-### O que falta medir no dinheiro exportado
-
-Quatro respostas por pessoa e competência:
-
-- Gravado em `FechamentoMensal`. `app/ponto/models.py:403-435,479-480`.
-- Recálculo com o juiz atual.
-- Recálculo com o juiz candidato. Ambos pela porta real `app/ponto/services/fechamento.py:654-693`.
-- Rubricas e valores do TXT efetivamente entregue. `app/folha/models.py:105-116`, `app/folha/export.py:310-320`.
-
-O juiz da exportada é **`folha.export.competencia_entregue(empresa_id, mes, ano, registro=True)`**. Ele devolve a exportação vigente. `app/folha/export.py:670-710`, `app/core/juizes.py:345-353`.
-
-Medir as cinco competências, de setembro a janeiro, para cada empresa de 1 a 4. O estado atual de exportação de cada uma e os valores efetivamente exportados estão [nao verificado].
-
----
-
-## 2. Causa dos 14 casos
-
-Os endereços principais do anexo continuam nos mesmos números de linha na cópia disponível. A identificação Git do HEAD em si está [nao verificado], pois a cópia não contém `.git`.
-
-| Causa | Casos | Condição atual |
-|---|---|---|
-| C1 — ida da pausa próxima da borda | 86, 162, 163, 164, 165, 203, 204, 205, 206, 207, 326 | `_ds_pd > 90`, `app/ponto/turnos.py:1474` |
-| C2 — volta da pausa próxima da borda | 325 | `_dn > 90`, `app/ponto/turnos.py:1480` |
-| C3 — saída posterior absorvível pelo marco da pausa | 163, 164, especificamente a jornada de 19/12 | `not _absorvivel(_nx2)`, `app/ponto/turnos.py:1234-1239,1482` |
-| C4 — volta gravada S, saída gravada E, ata abstida | 96, 98 | Retorno ao tipo gravado, `app/ponto/turnos.py:1389,1697` |
-
-C1 e C3 aparecem nos mesmos números de caso porque alguns casos contêm duas jornadas. A competência de janeiro repete parte dos casos de dezembro. Fonte dos agrupamentos: x_4, P1 e P2. [nao verificado] em banco.
-
-Depois de conhecida a causa da separação, a atribuição errada dos fragmentos decorre de três condições:
-
-- Entrada do fragmento após o fim previsto. `app/ponto/turnos.py:308`.
-- Véspera já ocupada por outro fragmento. `app/ponto/turnos.py:1283-1286`.
-- Véspera de folga sem marcos no DNA. `app/ponto/turnos.py:1287-1289`.
-
-**A cura deve acontecer antes dessas três condições**, reunindo as marcas que pertencem à mesma jornada. O gabarito do dia é L-085, `app/docs/LEIS.md:119`.
-
-As proteções do dia da véspera têm finalidade própria e continuam necessárias. `app/ponto/tests/test_turno_da_madrugada_pertence_a_vespera.py:33,42`, `app/ponto/tests/test_o195_dia_do_turno_por_envelope.py:65,149,160`.
-
----
-
-## 3. Os 13 dias, um a um
-
-Os anexos x_3 e x_5 oferecem os valores e o gabarito, mas omitem, para esses 13 dias, o conjunto completo de turnos efetivamente devolvidos pelo juiz. Isso impede atribuir todas as causas com certeza.
-
-| Caso | Pessoa e dia | Gabarito em minutos | Classificação e causa provável |
-|---|---|---|---|
-| 359 | col087 25/10 | Atraso 23, antecipada 0 | **Conta.** Investigar tolerância e teto da pontualidade. `motor_calculo_v2.py:1205,2400`. |
-| 384 | col202 26/11 | Trabalho 529, pausa 12 | **Valoração.** Piso de 15 minutos elimina a pausa da conta. `turnos.py:480-529`. |
-| 385 | col217 29/09 | Trabalho 475, pausa 7 | **Valoração.** Mesmo piso, conferir também que a madrugada de 29/09 pertence a 28/09. `turnos.py:485-529,308`. |
-| 394 | col263 02/12 | Trabalho 605, pausa 7 | **Valoração.** Mesmo piso. `turnos.py:485-529`. |
-| 397 | col297 24/10 | Trabalho 421 | **Dia ou papel, a confirmar.** Investigar atribuição da madrugada anterior e fechamento da jornada com entrada do supervisor. `turnos.py:308,1389,1697`. |
-| 418 | col502 01/10 | Atraso 5, antecipada 0 | **Conta.** Teto da pontualidade. `motor_calculo_v2.py:1205`. |
-| 421 | col532 26/09 | Trabalho 285 | **Papel, a confirmar.** Saída registrada E, possivelmente dentro do raio da ata. `turnos.py:1389,1562`. |
-| 444 | col788 12/10 | Trabalho 282, atraso 138 | **Dia, a confirmar.** Excesso compatível com cauda da jornada de 11/10 atribuída ao dia 12. `turnos.py:308,1283-1289`. |
-| 446 | col788 09/11 | Trabalho 347, antecipada 61 | **Dia, a confirmar.** Investigar inclusão da madrugada pertencente a 08/11. `turnos.py:308,1283-1289`. |
-| 455 | col849 13/12 | Trabalho 263, antecipada 157 | **Papel ou conta, a confirmar.** Investigar ausência da saída posicional e corte da conta. `turnos.py:1389,928`, `motor_calculo_v2.py:1205`. |
-| 461 | col868 16/11 | Trabalho 637, atraso 23, antecipada 0 | **Conta.** O trabalhado do juiz coincide com a lei. Investigar distribuição da pontualidade. `motor_calculo_v2.py:1205,2400`. |
-| 476 | col924 08/10 | Trabalho 559, atraso 0, antecipada 0 | **Papel, a confirmar.** Os 60,44 minutos do juiz correspondem aproximadamente ao vão da pausa. `turnos.py:1389,1480-1487,781-865`. |
-| 502 | col988 25/10 | Trabalho 531 | **Papel, a confirmar.** Mesma suspeita: 61,92 minutos correspondem aproximadamente ao vão da pausa. `turnos.py:1389,1480-1487,781-865`. |
-
-Todos os arquivos abreviados nessa tabela estão em `app/ponto/`. A passagem efetiva de cada caso pelos ramos indicados está [nao verificado].
-
-Há uma distinção importante nos casos 384, 385 e 394. O próprio código declara que a pausa curta conserva a geometria e perde efeito na valoração. Alterar o pareamento para resolver esses minutos misturaria duas perguntas. `app/ponto/turnos.py:480-529`, `app/docs/LEIS.md:80`.
-
-O caso 421 exige cuidado adicional. L-115 mantém expressamente a última E solta sem pausa fechada. L-087 pode decidir o papel pela ata. É preciso ver a resposta efetiva da ata nesse dia. `app/docs/LEIS.md:121,158`.
-
-**Contrato de inclusão:** entram na cura os casos cuja sonda mostrar dia errado ou papel errado. Os seis dias classificados como conta ou valoração só entram se essa hipótese for derrubada pela leitura do turno real.
-
----
-
-## 4. Menor mudança candidata
-
-O candidato atua em duas funções de `app/ponto/turnos.py`:
-
-| Função | Alteração |
-|---|---|
-| `parear_turnos`, linha 1177 | Reconhecer quatro marcas consecutivas de uma jornada contínua antes da absorção e da separação por proximidade de borda. |
-| `_pares_marcados`, linha 781 | Reconhecer o par de pausa carimbado pela posição quando a volta foi registrada com tipo invertido. |
-
-Para C1 e C2, a continuidade exige pausa dentro do limite existente e jornada inteira dentro do envelope existente. `app/ponto/turnos.py:65-92,1474-1487`.
-
-Para C3, a saída posterior absorvível só ganha a exceção experimental quando a jornada cruza a meia-noite. Isso preserva a situação diurna de col301. `app/ponto/tests/test_pausa_deslocada.py:59-66`.
-
-Para C4, a hipótese exige a figura E–S–S–E, ata abstida, começo de pausa reconhecível e saída próxima do fim previsto. O tipo gravado permanece como testemunho. O papel efetivo passa pela borda do turno. `app/ponto/turnos.py:43,873-895`, `app/docs/LEIS.md:121,158`.
-
-O candidato abaixo passou por `git apply --check` na cópia. Aplicação efetiva, testes e resultado na frota estão [nao verificado]. [nao verificado]
-
-```diff
-diff --git a/app/ponto/turnos.py b/app/ponto/turnos.py
---- a/app/ponto/turnos.py
-+++ b/app/ponto/turnos.py
-@@ -862,4 +862,6 @@
-         _par_misto = _marcado_nx and _ata_abriu_saindo
-+        _par_posicional = (getattr(b, '_intra_posicional', False)
-+                           and getattr(nx, '_intra_posicional', False))
-         if (marcado and id(b) not in _bordas and id(nx) not in _bordas
--                and (_par_da_ata or _par_misto or (_tb == 'S' and _tnx == 'E'))
-+                and (_par_da_ata or _par_misto or _par_posicional or (_tb == 'S' and _tnx == 'E'))
-                 and nx.timestamp >= b.timestamp):
-@@ -1291,3 +1293,4 @@
-     _ult_iv_s = None  # S163: ultima S absorvida como intervalo do turno corrente
-     papeis = [_papel_da_ata(b, papel_por_minuto) for b in bs]
-+    saidas_continuas = set()
-     for _i, b in enumerate(bs):
-@@ -1331,4 +1334,41 @@
-                 b._intra_dur = True
-                 volta._intra_dur = True
--        _iv = getattr(b, "is_intervalo", False) or getattr(b, "_intra_dur", False)
-+        # Pausa de uma jornada continua, com as quatro marcas presentes.
-+        if (len(_ivm) == 2 and intra_max_s > 0 and cur is not None
-+                and len(cur["batidas"]) == 1 and _i + 2 < len(bs)
-+                and not borda_ata and not papeis[_i + 1][1]):
-+            volta, fim = bs[_i + 1], bs[_i + 2]
-+            ent = cur["entrada"]
-+            bm = _bm_de(ent)
-+            tipos = tuple((getattr(x, "tipo", "") or "").upper()[:1]
-+                          for x in (b, volta, fim))
-+            m = (marcos_por_dia or {}).get(data_local(ent.timestamp)) or bm
-+            teto = min(cont_max_s, _teto_da_jornada(m, cont_max_s)[0])
-+            gap = (volta.timestamp - b.timestamp).total_seconds()
-+            total = (fim.timestamp - ent.timestamp).total_seconds()
-+            if (len(bm) == 2 and ent.timestamp < b.timestamp < volta.timestamp < fim.timestamp
-+                    and not _par_degenerado((b.timestamp - ent.timestamp).total_seconds())
-+                    and not _par_degenerado((fim.timestamp - volta.timestamp).total_seconds())
-+                    and 0 < gap <= intra_max_s and total <= teto
-+                    and papeis[_i + 2] in ((None, False), ("S", True))
-+                    and not _carimbada_como_miolo(fim)
-+                    and not any(getattr(x, "_eco_flush", False) for x in (b, volta, fim))):
-+                hi, hf = bm
-+                noite = hi > hf and data_local(ent.timestamp) != data_local(fim.timestamp)
-+                inversa = (noite and tipos == ("S", "S", "E")
-+                           and _pa_b is None and papeis[_i + 1][0] is None
-+                           and papeis[_i + 2][0] is None and _absorvivel(b)
-+                           and gap >= PISO_INTERVALO_SEGUNDOS
-+                           and _dist_marco(fim.timestamp, [hf]) <= 90
-+                           and _dist_marco(fim.timestamp, [hf]) < _dist_marco(fim.timestamp, [hi]))
-+                if ((tipos == ("S", "E", "S") and _pa_b in (None, "S", "X", "Xi")
-+                     and papeis[_i + 1][0] in (None, "E", "X", "Xi")
-+                     and (not _absorvivel(fim) or noite))
-+                        or inversa):
-+                    b._intra_dur = volta._intra_dur = True
-+                    if inversa:
-+                        b._intra_posicional = volta._intra_posicional = True
-+                    saidas_continuas.add(_i + 2)
-+        saida_continua = _i in saidas_continuas
-+        _iv = not saida_continua and (getattr(b, "is_intervalo", False) or getattr(b, "_intra_dur", False))
-         _ivm_b = _ivm_de(b)
-@@ -1362,3 +1402,3 @@
-                 _ult_iv_s = None
--        if not _iv and _ivm_b and cur is not None:
-+        if not saida_continua and not _iv and _ivm_b and cur is not None:
-             _di = _dist_marco(b.timestamp, _ivm_b)
-@@ -1388,3 +1428,4 @@
-         # `Xi` nem chega aqui -- o carimbo acima ja poe `_intra_dur` e o `_iv` a consome.)
--        t = ('X' if _pa_b == 'Xi' else _pa_b) or (getattr(b, "tipo", "") or "").upper()[:1]
-+        t = ('S' if saida_continua else
-+             (('X' if _pa_b == 'Xi' else _pa_b) or (getattr(b, "tipo", "") or "").upper()[:1]))
-         if t == "X":
-@@ -1473,3 +1514,3 @@
-                 _ds_pd = _dist_marco(b.timestamp, _bm_pd) if _bm_pd else None
--                if _ivm and _i + 2 < len(bs) and (_ds_pd is None or _ds_pd > 90):
-+                if not saida_continua and _ivm and _i + 2 < len(bs) and (_ds_pd is None or _ds_pd > 90):
-                     _nx, _nx2 = bs[_i + 1], bs[_i + 2]
-```
-
-### Proteções
-
-| Teste | Resposta esperada com o candidato | [nao verificado]
-|---|---|
-| `test_pausa_deslocada.py:46-52` | Continuam dois turnos. Os vãos são de 12h e 5h30, superiores ao teto de pausa. |
-| `test_pausa_deslocada.py:54-57` | Continua exigindo saída posterior como prova de continuidade. |
-| `test_pausa_deslocada.py:59-66` | Continua preservando o primeiro trecho fechado de col301. |
-| `test_o280_bateria_da_lei.py:3858-3877` | A caracterização de dois turnos deve mudar. |
-| `test_o280_bateria_da_lei.py:3879-3904` | O pino pela lei deve passar. |
-
-Os resultados acima são previstos pela leitura do candidato. Execução dos testes [nao verificado]. [nao verificado]
-
----
-
-## 5. Contraexemplo fora dos 27
-
-Considere escala de 08:00 a 17:00, pausa declarada de 12:00 a 13:00, com marcas:
-
-| Entrada | Saída | Entrada | Saída |
-|---|---|---|---|
-| 08:00 | 16:00 | 16:40 | 19:00 |
-
-Se os dois períodos forem jornadas realmente distintas, o candidato poderá uni-los. A figura temporal satisfaz as condições de continuidade propostas. `app/ponto/turnos.py:65-92,1474-1487`.
-
-Essa é uma limitação estrutural da informação disponível. Uma jornada com pausa e duas jornadas com descanso curto podem apresentar as mesmas quatro marcas. A existência de duas jornadas verdadeiras nesse exemplo é hipotética. [nao verificado].
-
-A frota contém ainda um caso concreto adicional informado em x_4, col220, jornada de 12/11, com retorno S e saída E às 06:00 de 13/11. [nao verificado] em banco.
-
-A medida deve listar todos os dias em que dois turnos passam a um, inclusive os dias sem mudança de minutos. Para cada um, conferir se há continuidade real ou duas jornadas. L-085, L-132 e L-099, `app/docs/LEIS.md:119,155,124`.
-
-**Este é o primeiro bloqueio do contrato de construção.** O candidato é adequado para medir a classe. A preservação universal das duas jornadas ainda depende dessa classificação.
-
----
-
-## 6. Testes RED [nao verificado]
-
-| RED a escrever | Resposta da regra |
-|---|---|
-| 86, 325, 326 | Um turno fechado no dia de início, pausa reconhecida mesmo próxima da borda. L-085, `LEIS.md:119`. |
-| 162–165 | Uma jornada por noite, inclusive a iniciada em folga e a de 19/12 cuja saída coincide com a região da pausa declarada. L-085, `LEIS.md:119`. |
-| 203–207 | Cinco jornadas, cada madrugada pertencendo ao início correspondente, inclusive na virada de competência. L-085, `LEIS.md:119`. |
-| 96 e 98 | E–S–S–E, pausa fechada e última E fazendo papel de saída. L-087 e L-115, `LEIS.md:121,158`. |
-| 397, 421, 444, 446, 455, 476, 502 | RED individual após capturar o papel e o dia que o juiz efetivamente devolveu. [nao verificado]. |
-| Contraexemplo de duas jornadas reais | Conservar os dois turnos quando a fonte permite distinguir a separação. L-132, `LEIS.md:155`, na hipótese de troca de vínculo. |
-
-Os REDs dos casos reais devem usar a sequência completa de marcas, DNA e resposta da ata coletados pela sonda. Os anexos não contêm todos esses insumos. [nao verificado].
-
-### Testes que já fixam comportamento errado [nao verificado]
-
-- `app/ponto/tests/test_o280_bateria_da_lei.py:3853-3877` fixa o gêmeo F7e com dois pares, 630 minutos trabalhados, zero de pausa descontada, 60 de intrajornada indenizada e 90 de extra.
-- `app/ponto/tests/test_o280_bateria_da_lei.py:3879-3904` contém o gabarito como `expectedFailure`. Um turno, 630 trabalhados, 30 de pausa descontada, 30 indenizados, 120 de extra.
-- `app/ponto/tests/test_bug100_intra_da_autoridade.py:87-103` fixa o piso monetário da pausa curta. Esse comportamento pertence à discussão dos casos 384, 385 e 394, fora da alteração de geometria. L-031 complemento, `app/docs/LEIS.md:80`.
-
-Proteções adicionais obrigatórias:
-
-- Última E solta sem pausa fechada, ata dizendo E, saída fora do envelope e nenhuma batida perdida. `app/ponto/tests/test_saida_pela_posicao_entre_turnos.py:260-324`.
-- Pares declarados pela ata e veto ao desconto de trecho de trabalho. `app/ponto/tests/test_r1_pausa_de_autoridade_mista.py:116,191,214,292,309,354`.
-
----
-
-## 7. Censo dos leitores
-
-Censo textual das chamadas diretas em código de produto e comandos de administração, excluindo testes. [nao verificado]
-
-### `turnos_do_colab`
-
-47 pontos de chamada encontrados, com seis internos e 41 externos.
-
-| Leitor | Resposta que poderá mudar |
-|---|---|
-| `app/chamados/juizes.py:459,2420` | Turno com saída e turno que cruza meia-noite. |
-| `app/chamados/models.py:1413` | Premissa de falta ou turno aberto. |
-| `app/chamados/services/disputa_emissao.py:803` | Órfão resolvido. |
-| `app/chamados/materializacao.py:416,515` | Origem e total de abertos e órfãos. |
-| `app/chamados/management/commands/migrar_data_evento_dia_do_turno.py:146` | Dia do fato. |
-| `app/escala/servico_jornada.py:249,403` | Jornada completa e universo para falta. |
-| `app/escala/regua_defesa.py:353` | Suspeita de deslocamento. |
-| `app/escala/utils.py:1141,1608,1611` | Sobras, grade e ata. |
-| `app/escala/detector_proposta.py:65` | Padrão de turnos completos. |
-| `app/escala/services/impacto_troca.py:18` | Dias trabalhados. |
-| `app/escala/services/escala_auto.py:87` | Mediana e pausa observadas. |
-| `app/ponto/views.py:1610,3410` | Justificativa e regularização. |
-| `app/ponto/nucleo.py:48` | Turno materializado, dia e bordas. |
-| `app/ponto/turno_leitura.py:89,95` | Invariância de janela. |
-| `app/relatorios/pdf_espelho.py:252` | Total de turnos. |
-| `app/relatorios/management/commands/vinculo_do_dia_divergentes.py:124` | Divergências por vínculo. |
-| `app/colaboradores/services/drawer.py:50` | Presença recente. |
-| `app/colaboradores/services/feriado_do_posto.py:474` | Jornada completa em feriado. |
-| `app/ponto/services/passivo_s84.py:82` | Classe do dia. |
-| `app/ponto/services/esmeril_espelho.py:125` | Assinatura dia/par. |
-| `app/ponto/services/vigia_pareador_celula.py:99` | Divergência de bordas. |
-| `app/ponto/services/teto_na_lista.py:68` | Pares separados pelo teto. |
-| `app/ponto/services/bordas_realizado.py:66` | Realizado e aberto. |
-| `app/ponto/services/justificativa.py:81` | Turno aberto a justificar. |
-| `app/ponto/services/espelho.py:634` | Abertos publicados. |
-| `app/ponto/management/commands/censo_fase_12x36.py:180` | Fase do ciclo. |
-| `app/ponto/management/commands/e6_oraculo.py:172` | Insumos do oráculo. |
-| `app/ponto/management/commands/verificar_nucleo.py:29` | Comparação vivo/gravado. |
-| `app/ponto/management/commands/vigia_plantio_overnight.py:38` | Turnos materializados em folga. |
-| `app/ponto/management/commands/emitir_turno_aberto_retroativo.py:88` | Emissão de cobrança. |
-| `app/ponto/management/commands/marcar_abandono_provisorio.py:54` | Abandono. |
-| `app/ponto/management/commands/dna_x_batida_real.py:69` | Comparação de marcos. |
-| `app/ponto/management/commands/detectar_par_re
-
-[truncado em 20000 de 51852 caracteres]
-
-_7019 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7020 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
