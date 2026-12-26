@@ -1,7 +1,464 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 08:21** · publicado em **26/12/2026 08:23** (UTC-3)
+> Ultima resposta processada: **26/12/2026 08:29** · publicado em **26/12/2026 08:28** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 08:29 · sessao 65d50336dc5b · FOLHA-GESTAO-ETAPA-2 · leitura · origem=Code
+
+RESUMO: achado | proximo: medir na producao, conferir na sombra e devolver o contrato para aval | onde: app/ponto/services/fechamento.py:875
+
+# TXT-RESCISAO-DOMINIO — Dossiê da parte B
+
+**Há quatro achados que precisam entrar no contrato.**
+
+- O fechamento mensal recebe a competência inteira. O fim do vínculo limita parte da apuração, mas existem caminhos de dinheiro que continuam lendo a janela completa. `app/ponto/services/fechamento.py:875-892, 1048-1055, 1182`.
+- O desligado com HE pendente está expressamente dispensado da retenção por HE no mensal. `app/folha/export.py:1119-1134`.
+- Guardar o TXT de rescisão no acervo mensal atual interferiria na vigência do mensal e nos juízes que consultam a entrega. `app/folha/models.py:150-169`, `app/folha/export.py:670-742`.
+- A gaveta de rescisão já lê horas até a data pelo acervo diário. O montador mensal lê o fechamento mensal e consulta as faltas da competência inteira. A igualdade dos valores exige prova. `app/relatorios/cartao_pela_celula.py:326-378`, `app/folha/export.py:826-859`.
+
+**Medida de produção:** os anexos fornecidos contêm avais, conferências e registros de obras. As quantidades de desligados, códigos inválidos, fechamentos, fatos posteriores à demissão e HE pendentes estão [nao verificado].
+
+## 1. De onde sai o número
+
+### Fechamento gravado
+
+O fechamento recebe a janela da empresa.
+
+`app/ponto/services/fechamento.py:875-892`
+
+> `_data_ini, _data_fim = janela_fechamento(mes, ano, colab.empresa...)`
+
+A apuração por fatia recebe o intervalo da competência, e cada vínculo limita sua própria fatia.
+
+`app/ponto/services/fechamento.py:282-286, 1007`
+
+> `min(fim, esc.data_fim)`
+
+No desligamento, o executor grava a demissão e encerra os vínculos ativos.
+
+`app/colaboradores/services/desligamento.py:230-232`
+
+> `fechar_vinculos_ativos(colaborador, dia, ...)`
+
+Portanto, há um corte indireto pelo vínculo. A garantia de que **todas as rubricas** do fechamento estejam cortadas na demissão ainda falta. `app/ponto/services/fechamento.py:1048-1055, 1182`.
+
+| Componente | Comportamento encontrado |
+|---|---|
+| Apuração do vínculo | A fatia termina na vigência final da escala. `app/ponto/services/fechamento.py:282-316` |
+| Célula de trabalho | A leitura da grade trata o período posterior à demissão como `fora_vinculo`. `app/escala/services/leitor_celula.py:39-68, 520-533` |
+| Células futuras | O encerramento alcança a regeneração futura. Células geradas sem vínculo podem perder os marcos e passar a `trabalha=False`. Há guardas para células humanas e exportadas. `app/colaboradores/services/vinculo.py:746-755`, `app/ponto/portas/celula.py:308-349` |
+| Batida posterior | A coleta de batidas órfãs ainda usa a janela inteira. Seus minutos podem integrar horas trabalhadas. `app/ponto/services/fechamento.py:1048-1055, 1086-1093` |
+| Falta decidida | `_faltas_por_dia` consulta o início e o fim da competência. Uma falta aprovada posterior à demissão pode alcançar o cálculo. `app/ponto/services/fechamento.py:1182`, `app/folha/export.py:125-142` |
+| DSR | O motor considera previsto, dias e HE na semana. O resultado mensal contém o reflexo. `app/ponto/motor_calculo_v2.py:3000-3084`, `app/ponto/services/fechamento.py:1382-1386` |
+| Feriado | Os feriados são carregados para a janela e julgados nas fatias. A exportação aplica a regra de rubrica conforme a competência. `app/ponto/services/fechamento.py:828-839, 895-907`, `app/folha/export.py:342-397` |
+
+Há ainda uma diferença entre o furo apurado e a falta decidida. O primeiro pertence ao julgamento do dia. A segunda vem de ausência com efeito de desconto. `app/ponto/models.py:354-375`.
+
+### Turno que cruza a demissão
+
+Respondido pela **L-085**.
+
+`app/docs/LEIS.md:119`
+
+> A JORNADA PERTENCE AO DIA DE INICIO, inclusive para domingo, feriado, contagem de semana e DSR: hora depois da meia-noite herda o dia em que o plantao COMECOU, e nunca cria trabalho no dia seguinte.
+
+Assim, um turno pertencente ao dia da demissão conserva sua saída na madrugada seguinte. O motor filtra pelo dia da jornada e calcula o par entrada-saída. `app/ponto/motor_calculo_v2.py:2845-2851, 2880-2884`.
+
+Uma batida em data posterior à demissão, isoladamente, ainda não prova trabalho indevido nem dinheiro indevido. `app/ponto/turnos.py:3045-3059`, `app/docs/LEIS.md:119`.
+
+### Autoridade para o TXT
+
+Existem três funções relevantes.
+
+- `periodo_da_rescisao()` determina o recorte correto, do início da competência à demissão inclusive. `app/folha/services/rescisao.py:12-16`.
+- `soma_do_periodo()` lê as horas diárias lavradas dentro de um intervalo. `app/ponto/services/dia_pago.py:836-872`.
+- `fechamento_lido()` obtém um fechamento pela mesma apuração mensal, em memória. Atualmente recebe mês e ano, sem argumento para um fim de período arbitrário. `app/ponto/services/fechamento.py:2277-2285`.
+
+**Base do contrato:** conferir primeiro se a lavratura diária já contém todas as rubricas necessárias ao TXT no recorte correto. Onde houver divergência da fonte, a cura pertence à autoridade da apuração. `CLAUDE.md:11-16`, `app/docs/LEIS.md:115`.
+
+O montador também precisa receber a janela de rescisão na consulta das faltas. Já existe `datas_falta_janela(colaborador, ini, fim)`, mas o montador chama `datas_falta(colaborador, empresa, mes, ano)`. `app/folha/export.py:169-185, 852`.
+
+O DSR requer conferência no fechamento. A regra mensal já exclui sua emissão como evento de importação.
+
+`app/folha/export.py:466-474`
+
+> DSR NAO E EVENTO DE IMPORT: e REFLEXO, a folha calcula [...] o Dominio reflete sozinho a partir da HE e do adicional noturno.
+
+Respondido por **MARCA-QUATRO-RESCISAO** e pela regra do montador mensal.
+
+## 2. Duas competências ainda não pagas
+
+H12 responde expressamente o destino da competência anterior.
+
+`app/folha/export.py:54-60`
+
+> Demissao DEPOIS do fim nao e rescisao desta competencia.
+
+`app/folha/export.py:981-984`
+
+> o mes trabalhado sai no TXT mensal como o de qualquer ativo
+
+Exemplo para uma empresa com corte no dia 21 e demissão em 26/12:
+
+| Período trabalhado | Competência da linha | Destino pela regra atual |
+|---|---|---|
+| 21/11 a 20/12 | `202612` | Mensal |
+| 21/12 a 26/12 | `202701` | Rescisão |
+
+As competências são determinadas pelo fim da janela, e o montador representa esse fim em `YYYYMM`. `app/ponto/janelas.py:22-45`, `app/folha/export.py:838`.
+
+Se o Ronald decidir reunir as duas competências numa rescisão, cada evento precisa conservar sua competência de origem. Transferir também a anterior exige decidir o que acontece com sua elegibilidade no mensal pela H12. A interpretação desse arquivo pelo Domínio está [nao verificado].
+
+### Como saber se a anterior já saiu
+
+`app/folha/export.py:670-708`
+
+> predicado = existe ExportacaoDominio vigente para empresa+competencia
+
+Esse é o juiz K6. Com `registro=True`, devolve o próprio registro vigente.
+
+Existe uma ressalva expressa no código.
+
+`app/folha/export.py:1119-1128`
+
+> A entrega pode ter sido parcial. Preserva quem consta do TXT vigente
+
+Para conferir se a pessoa saiu, consulta-se `ExportacaoDominio.conteudo` usando `partes_da_linha()`, pela empresa, competência e matrícula normalizada. A cópia do arquivo permite comprovar a presença dos eventos emitidos. `app/folha/export.py:224-256, 1119-1128`, `app/folha/models.py:116`.
+
+Também existe o juiz K10, que considera o TXT vigente ou a marca de pagamento externo.
+
+`app/folha/services/competencia_paga.py:23-65`
+
+> TXT vigente (K6) ou marca externa ativa.
+
+A importação efetiva, o pagamento efetivo e a presença no arquivo antigo sem conteúdo disponível estão [nao verificado].
+
+## 3. HE pendente
+
+### O que o código faz hoje
+
+**O desligado não é retido por HE sem decisão no mensal**, inclusive quando H12 permite sua entrada na competência anterior.
+
+`app/folha/export.py:1126-1134`
+
+> `if linha['colab'] in aptos and linha['colab'] not in desligados`
+
+A porta também exclui o desligado da coleta dessa pendência.
+
+`app/folha/porta_export.py:537-548`
+
+> `if not esta_desligado(c)`
+
+Existe teste específico para o desligado com 27 minutos de HE pendente. O da competência anterior entra e o da competência da demissão sai por `rescisao_modulo_proprio`. `app/folha/tests/test_he_retem_so_o_colab.py:339-351`.
+
+### O que a lei decide sobre dinheiro
+
+`app/docs/LEIS.md:117`, L-097:
+
+> nenhuma HE nasce sozinha.
+
+> Autorizar e porta propria [...] e so ai os minutos passam a contar
+
+> "Nao" tem o mesmo efeito do padrao e grava CIENCIA com trilha.
+
+A mesma lei recebeu três emendas relevantes:
+
+- A cauda após o marco de saída conta como trabalhado e noturno. A classificação em HE permanece sujeita à decisão.
+- Feriado trabalhado com escala correta paga pelo ciclo.
+- HE fora da janela, acima do limite e sem decisão retém somente a pessoa no mensal.
+
+`app/docs/LEIS.md:117`.
+
+**Respondido pela L-097:** HE de ponta sem autorização permanece fora da rubrica de HE.
+
+**Ainda há decisão de produto:** o TXT de rescisão pode sair com as horas já decididas e o informativo da HE pendente, ou aguardar a decisão individual quando houver pendência relevante. A nova porta precisa dessa definição. `app/folha/export.py:1111-1154`, `app/docs/LEIS.md:117`.
+
+Pagar a HE pendente automaticamente exigiria emenda da L-097.
+
+## 4. Código Domínio
+
+A função real é `codigo_dominio_e_numerico()`.
+
+`app/colaboradores/services/cadastro.py:53-60`
+
+```python
+return codigo.isascii() and codigo.isdigit()
+```
+
+O chamador remove os espaços das extremidades. A função aceita um ou mais dígitos ASCII. O cadastro comporta até 20 caracteres, enquanto o layout reserva dez posições à matrícula. `app/colaboradores/models.py:311-315`, `app/folha/export.py:34-45`.
+
+O desligado sem código recebe primeiro o motivo da rescisão.
+
+`app/folha/export.py:985-1001`
+
+```python
+if sai_pela_rescisao(colab, _fim_cj):
+    ...
+    out.append(item); continue
+if not item['codigo_dominio']:
+    ...
+if not codigo_dominio_e_numerico(item['codigo_dominio']):
+    ...
+```
+
+Por isso o problema do código fica encoberto quando a pessoa sai por rescisão na classificação mensal.
+
+A nova porta deverá conferir código ausente, código inválido pela função existente e validade da linha produzida pelo montador. `app/colaboradores/services/cadastro.py:53-60`, `app/folha/export.py:266-309`.
+
+A quantidade hoje afetada está [nao verificado].
+
+## 5. Onde guardar cada TXT gerado
+
+O modelo atual é `ExportacaoDominio`.
+
+`app/folha/models.py:105-138`
+
+```python
+empresa
+mes
+ano
+gerado_em
+gerado_por
+nome_arquivo
+hash_sha256
+total_linhas
+reexportacao
+conteudo
+invalidada_em
+invalidada_motivo
+substituida_por
+```
+
+A identidade da vigência é a tripla empresa, mês e ano. As versões são linhas distintas, e a vigente é determinada pela maior combinação de `gerado_em` e `pk`. `app/folha/models.py:150-169, 201-259`.
+
+### Quem lê esse acervo
+
+| Leitor | Efeito de uma rescisão inserida no acervo atual |
+|---|---|
+| Vigia do TXT | Compararia o recorte rescisório com o cálculo mensal. `app/folha/services/vigia_txt.py:200-251` |
+| Diff e Haiku Export | Interpretariam a rescisão como outra versão mensal. `app/folha/haiku_export.py:60-139` |
+| Regeneração e retificação | Poderiam selecionar a rescisão como registro vigente ou invalidá-la. `app/folha/management/commands/regerar_txt_dominio.py:72-128` |
+| Tela Exportar | Apresentaria uma emissão rescisória como exportação da empresa. `app/folha/views.py:380-395, 549-585` |
+| Histórico mensal | Misturaria finalidades de arquivo. `app/folha/services/exportacoes.py:6-25` |
+| Juiz de entrega K6 | Passaria a considerar entregue a tripla da rescisão. `app/folha/export.py:670-708` |
+| Juiz de pagamento K10 e marcos do fechamento | Poderia considerar a competência paga por sua emissão. `app/folha/services/competencia_paga.py:23-65`, `app/ponto/services/fechamento.py:1905-1943` |
+| Guarda da célula e portas dependentes da entrega | Receberiam o marco alterado. `app/folha/export.py:711-742`, `app/ponto/portas/he.py:390-400` |
+
+### Alternativas de armazenamento
+
+Proposta de desenho para aprovação, com custo estrutural baseado no modelo atual. `app/folha/models.py:105-259`.
+
+| Alternativa | Custo |
+|---|---|
+| Campo ou tipo novo no modelo atual | Migration, adaptação do escritor, separação obrigatória em todos os leitores de vigência, entrega, diff, histórico e guarda. Ainda exige representar mais de uma empresa e competência. |
+| Tabela própria de emissão rescisória | Migration, escritor e leitores próprios. Registro do arquivo, conteúdo, hash, ator, data, estado e associação aos itens incluídos. Os leitores mensais atuais podem conservar seu contrato. |
+
+A segunda alternativa tem menor interferência nas autoridades mensais identificadas. A decisão de desenho ainda depende do contrato aprovado. `app/folha/export.py:670-742`, `.claude/skills/dinheiro-e-exportacao/SKILL.md:46-50`.
+
+## 6. Várias empresas num arquivo
+
+A linha de evento mensal já contém a identificação da empresa.
+
+`app/folha/export.py:34-45`
+
+```python
+return f'10{mat}{comp}{rub}11{val}{cod}'
+```
+
+| Campo | Largura |
+|---|---:|
+| Registro `10` | 2 |
+| Código Domínio da pessoa | 10 |
+| Competência `YYYYMM` | 6 |
+| Código da rubrica | 4 |
+| Constante `11` | 2 |
+| Valor | 9 |
+| Código de integração da empresa | 10 |
+| **Total** | **43** |
+
+Fonte das posições e larguras: `app/folha/export.py:266-282`.
+
+`codigo_no_sistema_dominio()` lê a integração ativa da empresa. `_rubricas_map()` resolve as rubricas específicas da empresa sobre as globais. `app/folha/export.py:23-32, 1156-1164`.
+
+A montagem conjunta pode reutilizar o montador por empresa e competência, reunindo os blocos resultantes. Os registros `11` de falta precisam acompanhar imediatamente seu registro `10`, pois contêm somente data e constante. `app/folha/export.py:215-221, 826-859`.
+
+O validador atual:
+
+- Verifica comprimento, constante e campos numéricos.
+- Confere a quantidade de registros `11` após a rubrica `8792`.
+- Aceita estruturalmente linhas com códigos de empresas diferentes.
+- No bloco `8792`, conta os filhos e avança, sem validar individualmente suas datas.
+
+`app/folha/export.py:266-309`.
+
+A aceitação real pelo módulo de rescisão do Domínio, a interpretação de competências distintas no mesmo arquivo, o tratamento da reimportação e o nome exigido para arquivos multiempresa estão [nao verificado].
+
+Outro achado para o histórico futuro. O agregador atual usa somente matrícula e rubrica, podendo juntar pessoas de empresas distintas que tenham a mesma matrícula.
+
+`app/folha/export.py:310-320`
+
+> `d = out.setdefault(L[2:12], {})`
+
+O diff rescisório precisará conservar a identidade da empresa e da competência.
+
+## 7. A mesma pessoa em dois arquivos
+
+Hoje, `ExportacaoDominio.registrar()` sempre cria uma versão e sinaliza se já existia exportação para aquela tripla. Isso controla versões do mensal. `app/folha/models.py:201-220`.
+
+### Contrato de identidade proposto
+
+A emissão rescisória deve identificar o episódio efetivo de desligamento, a pessoa, a empresa e a competência de cada conjunto de eventos, com registro imutável do código Domínio utilizado. Existe fundamentação para essa identidade no histórico de vínculo. `app/colaboradores/models.py:548-591`, `app/colaboradores/services/desligamento.py:260-266`.
+
+| Caso | Guarda proposta |
+|---|---|
+| Gerar a mesma rescisão duas vezes | Consultar a emissão existente e oferecer o download da mesma cópia. |
+| Mensal e rescisão | Conferir os eventos do mensal pela empresa, competência e código; considerar também versões anteriores que possam ter sido importadas. |
+| Duas competências | Registrar a participação da pessoa em cada competência incluída no arquivo. |
+| Readmissão e nova demissão | Identificar o novo episódio de desligamento. |
+| Correção de rescisão já gerada | Emissão de correção com vínculo ao arquivo anterior, motivo e trilha. |
+
+Essas guardas são propostas de contrato. A existência de uma marca rescisória equivalente hoje está [nao verificado]. O modelo mensal fornece o precedente de histórico, invalidação e cópia fiel. `app/folha/models.py:105-220`.
+
+A readmissão exige atenção especial.
+
+`app/colaboradores/services/desligamento.py:315-341`
+
+```python
+colaborador.situacao = 'ativo'
+colaborador.data_demissao = None
+```
+
+O mesmo colaborador pode voltar a ficar ativo. O histórico registra tanto desligamentos efetivos quanto agendamentos, exigindo identificação do episódio correto. `app/colaboradores/services/desligamento.py:193-205, 260-266`.
+
+A tela poderá mostrar **TXT gerado**, quando, por quem, competências incluídas e acesso à cópia. A indicação de importação ou pagamento dependerá de evidência própria, pois a tela mensal já pede que o operador confira se o arquivo anterior foi importado. `app/folha/views.py:287-319`.
+
+## 8. O que o contrato emenda
+
+### CRON15-E-RESCISAO-0512-0050, item 2
+
+`app/docs/PROMPTS.md:3524`
+
+> UI-RESCISAO lei Gerar TXT: SUBSTITUI no 0025 so os trechos do TXT -- DECIDIDO PELA LEI H12 + retrato_folha.py:44 + DINHEIRO item 3: v1 SEM TXT, drawer entrega Preview PDF e resumo das horas ate a data com saldo de banco na data; TXT de rescisao REGISTRADO como obra propria apos layout do contador. PROIBIDO porta nova de export, prorrogar de novo sem aval.
+
+**Emenda:** o aval fornecido em x_1 dispensa a espera pelo layout do contador. A nova porta entra após a aprovação do contrato. O registro literal do novo aval na cópia está [nao verificado].
+
+### DINHEIRO, item 3
+
+`.claude/skills/dinheiro-e-exportacao/SKILL.md:46-50`
+
+> 3. O TXT E FOTOGRAFIA, nao pagamento: UM arquivo VIGENTE por empresa/competencia, gerar de novo SUBSTITUI; nome CANONICO (empresa + mes + ano, sem versao/data/hash); versoes anteriores guardadas em silencio em `folha/models.py::ExportacaoDominio` (conteudo, hash, data, quem, substituida por), invalidadas so pela porta `invalidar` (nunca toca conteudo nem hash), NUNCA apagadas e NUNCA na UI -- consulta pelo HAIKU-EXPORT. Nenhuma trava nem aviso de tela por exportada/trancada/paga: correcao provada entra em qualquer competencia; importacao e pagamento sao do Dominio.
+
+**Emenda:** estabelecer a identidade própria, histórico, nome e regras de emissão e correção dos TXT rescisórios, inclusive multiempresa.
+
+### Nota da exportação
+
+`app/folha/export.py:975-980`
+
+> desligado com demissao na janela NAO trafega no TXT mensal — as verbas dele saem pelo modulo de RESCISAO do Dominio [...] Emitir aqui DUPLICA o acerto. Papel do ponto: espelho integro ate a data da demissao [...] ressalva informativa no export, nunca pendencia.
+
+**Emenda:** autorizar o novo arquivo destinado ao módulo de rescisão, preservando o destino definido pela nota.
+
+Também exige ajustar a descrição literal do retrato.
+
+`app/folha/retrato_folha.py:43`
+
+> Rescisao na janela: sai pelo modulo de rescisao do Dominio, nao pelo TXT.
+
+### H12
+
+`app/docs/PROMPTS.md:1860`
+
+> demissao DEPOIS do fim da janela_competencia nao sai como rescisao_modulo_proprio.
+
+**Emenda condicionada:** somente se Ronald decidir transportar a competência anterior pelo arquivo de rescisão e transferir dela a responsabilidade mensal. A H12 já determina a saída mensal da competência anterior. `app/folha/export.py:981-990`.
+
+### LEI-DESLIGADO-NAO-TRAVA
+
+`app/folha/export.py:1372-1374`
+
+> colaborador desligado NAO retem a folha em NENHUM dia da competencia -- nem antes nem depois da saida. Dias sem batida antes da saida nao travam: aparecem como INFORMATIVO para o DP (rescisao), nunca como trava nem na lista do supervisor
+
+**Emenda necessária:** declarar a condição de emissão da rescisão perante HE pendente. Os dias sem batida já têm destino definido pela lei.
+
+### MARCA-QUATRO-RESCISAO
+
+`app/docs/PROMPTS.md:3561`
+
+> DECIDIDO PELA LEI rescisao_modulo_proprio + H12 (UI-RESCISAO-CONSTROI-0512-0025: verba e do Dominio, o Hasner entrega horas e fatos) -- v1 nao calcula avos de ferias, projecao do aviso nem reflexo de DSR/baixa do banco; registro de aviso trabalhado x indenizado vai para a v2 no BACKLOG.
+
+**Respondido por MARCA-QUATRO-RESCISAO:** o Hasner entrega horas e fatos. As verbas rescisórias pertencem ao Domín
+
+[truncado em 20000 de 38810 caracteres]
+
+## 26/12 08:28 · sessao 2fc7d3efca52 · CENTRAL-DE-ACAO-GAVETA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code certificar RED e mutante | onde: app/chamados/services/resolver.py:125
+
+- Desempate pelo PK numérico, HE ao fim do dia e `ordem_pessoa` preservada (resolver.py:125,128).
+- Teste com PKs 99999 e 100000 cobre tela, gaveta, próximo e HE (test_resolver.py:444). [nao verificado]
+- Mutante: restaurar o desempate por `caso['chave']`. RED esperado na linha 449.
+- Nenhuma outra ordenação pela chave textual encontrada (resolver.py:136,193,261).
+- RED, mutante e suíte aguardam certificação do Code. [nao verificado] [nao verificado]
+
+## 26/12 08:26 · sessao 4ad5ad01fa11 · - · - · origem=Ronald (tmux)
+
+**Achado** — a apuração mensal não possui um corte global pela data da demissão. O fechamento normal limita a fatia pela vigência da escala, mas ainda recebe a janela inteira da competência, inclusive para batidas órfãs e faltas decididas. `app/ponto/services/fechamento.py:282`, `:875-892`, `:1007`, `:1050`, `:1182`.
+
+- O desligamento encerra vínculos ativos e regenera células futuras elegíveis. A grade declara dias posteriores como `fora_vinculo`, enquanto o mensal pode preservar valores de fatos posteriores. `app/colaboradores/services/desligamento.py:230-232`, `app/colaboradores/services/vinculo.py:728-755`, `app/ponto/portas/celula.py:308-349`, `app/escala/services/leitor_celula.py:520-533`.
+- Turnos que atravessam meia-noite pertencem ao dia de início da jornada, e sua saída posterior pode completar a jornada. `app/docs/LEIS.md:119`, `app/ponto/motor_calculo_v2.py:2845-2851`.
+- O cálculo de DSR pertence à apuração, mas o TXT mensal não possui evento de importação de DSR. O Domínio calcula o reflexo. `app/ponto/services/fechamento.py:1382`, `app/folha/export.py:466-474`.
+- A UI de rescisão lê o intervalo de `DiaPago` até o último dia encerrado. Essa soma exclui o ajuste mensal de DSR e banco. `app/folha/services/rescisao.py:103-108`, `app/relatorios/cartao_pela_celula.py:326-346`, `app/ponto/services/dia_pago.py:836-844`.
+- O desligado não é retido por HE, inclusive na competência anterior em que H12 permite o mensal. Há teste específico para essa condição. `app/folha/export.py:1111-1154`, `app/folha/tests/test_he_retem_so_o_colab.py:339-351`.
+- A sonda sem motor só pode contar HE pendente presente no retrato gravado, consultando a decisão vigente. A lavra em lote filtra os ativos, embora a relavra individual possa incluir desligados. Ausência de linha não comprova ausência de pendência. `app/ponto/services/he_pendente_lavrado.py:125-158`, `:287-319`, `app/ponto/services/gestao_he.py:69-106`.
+- A sombra pode chamar `fechamento_lido` e `montar_linhas_export` com objetos destacados, sem persistência. Essas portas apuram a competência inteira, e o montador consulta as faltas da janela inteira. O recorte rescisório integral ainda precisa de contrato na autoridade existente. `app/ponto/services/fechamento.py:654-684`, `:753-758`, `:2277-2285`, `app/folha/export.py:804-859`.
+
+Os resultados quantitativos de produção e a paridade por rescisão permanecem [nao verificado].
+
+## 26/12 08:25 · sessao c914abaa0480 · - · - · origem=Ronald (tmux)
+
+### Regras a emendar
+
+- **CRON15-E-RESCISAO-0512-0050**, `app/docs/PROMPTS.md:3524`: “v1 SEM TXT, drawer entrega Preview PDF e resumo das horas ate a data com saldo de banco na data; TXT de rescisao REGISTRADO como obra propria apos layout do contador. PROIBIDO porta nova de export”. O aval x_1 dispensa a espera pelo layout e condiciona a nova porta à aprovação do contrato.
+- **DINHEIRO 3**, `.claude/skills/dinheiro-e-exportacao/SKILL.md:46-50`: “O TXT E FOTOGRAFIA, nao pagamento: UM arquivo VIGENTE por empresa/competencia, gerar de novo SUBSTITUI”. A mesma regra mantém versões anteriores, invalidação pela porta própria, preservação de conteúdo/hash e importação/pagamento sob responsabilidade do Domínio. O TXT rescisório exige exceção expressa à unidade de armazenamento vigente.
+- **H12**, `app/docs/PROMPTS.md:1860`: “demissao DEPOIS do fim da janela_competencia nao sai como rescisao_modulo_proprio”. Preservar.
+- **Retenção**, `app/folha/export.py:1372-1374`: “colaborador desligado NAO retem a folha em NENHUM dia da competencia -- nem antes nem depois da saida. Dias sem batida antes da saida nao travam: aparecem como INFORMATIVO para o DP (rescisao), nunca como trava nem na lista do supervisor”.
+- **MARCA-QUATRO**, `app/docs/PROMPTS.md:3561`: “verba e do Dominio, o Hasner entrega horas e fatos” e “v1 nao calcula avos de ferias, projecao do aviso nem reflexo de DSR/baixa do banco”.
+- **POUSA-E-RESPONDE**, `app/docs/PROMPTS.md:3527`: “drawer le saldo_banco_horas GRAVADO do ultimo FechamentoMensal fechado”, rotulado pelo fim da competência. “PROIBIDO calcular saldo ate a data e juiz novo.”
+- **L-002**, `app/docs/LEIS.md:60`: “TESTEMUNHA LE, NAO RECALCULA: tela, PDF, TXT, badge e contador leem a MESMA autoridade; leitor com funcao propria de derivacao = vermelho”.
+- **GRADE-E-O66**, `app/docs/PROMPTS.md:3551`: “Desligado COM batida depois da demissao e cadastro errado, nao codigo”. Encaminhamento ao DP para readmissão, sem barrar batida ou alterar vínculo/demissão por código.
+- **TRES-RESPOSTAS**, `app/docs/PROMPTS.md:3552`: “dia da propria demissao sem batida nao trava (pagamento do dia e da rescisao); dia antes da admissao nao tem contrato, nao e exigivel”.
+- **L-097**, `app/docs/LEIS.md:117`: HE de ponta depende de autorização, recusa constitui decisão, feriado devido pelo ciclo paga diretamente. A emenda de 17/12 retém somente o colaborador com HE acima do limite sem decisão. A nova emissão rescisória necessita decisão sobre esperar a autorização ou emitir as rubricas decididas e informar a pendência ao DP.
+
+### UI rescisória e fontes
+
+- `app/folha/services/rescisao.py:12-16` determina início pelo corte cadastrado da empresa e fim pela demissão. `:19-70` implementa busca, paginação de 20, lista de datas registradas e histórico dos PDFs. `app/colaboradores/services/desligamento.py:104-112` distingue efetivado, agendado e data registrada.
+- `app/folha/views_rescisao.py:27-57` abre a gaveta e a posição com escopo de colaboradores visíveis. `app/templates/folha/_rescisao_posicao.html:8-100` mostra posição, horas, saldo, espelho diário, faltas decididas, ausências, informativos, férias e aviso.
+- `app/folha/services/rescisao.py:103-108` chama `_coletar_dados_espelho`. `app/relatorios/pdf_espelho.py:176-240` chama `espelho_do_colab(periodo_exato=True, lavratura_parcial=True)`. A autoridade do espelho utiliza apuração para a evidência diária (`app/ponto/services/espelho.py:1304-1313`), mas o resumo passa por `folha_manda` (`:1373-1379`).
+- `app/relatorios/cartao_pela_celula.py:326-380` lê `soma_do_periodo` para recorte parcial. Para competência completa, lê `fechamento_lido`, com fallback para lavratura. `app/ponto/services/dia_pago.py:836-865` soma exclusivamente linhas diárias no intervalo e exclui o ajuste mensal de DSR/banco, indivisível por dia.
+- `app/folha/services/rescisao.py:73-88` lê saldo do último fechamento aprovado/exportado, ordenado por ano/mês, e rotula pelo fim da competência. A consulta não limita o saldo pela data de demissão.
+- `app/folha/views_rescisao.py:90-102` emite Preview PDF mediante POST, recusando período terminado hoje ou no futuro (`app/relatorios/services.py:15-48`). `app/relatorios/services.py:101-115` registra PDF, período, origem e usuário, sem hash. `app/relatorios/models.py:31-63` guarda autor, data, conteúdo e filtros.
+- Há risco demonstrável de fontes diferentes. `app/folha/tests/test_rescisao.py:667-705` testa 7,25 h trabalhadas e 1,50 h HE no drawer e no PDF rescisório, exclui valores posteriores e banco mensal, enquanto o PDF avulso do mesmo recorte resulta em 0 h. Divergência real em produção entre futuro TXT e UI [nao verificado]. O contrato precisa estabelecer fonte comum e verificar a paridade antes de construir.
+- A ausência de fechamento e lavratura pode deixar valores de motor sob o rótulo “sem apuracao ainda”. A ausência de lavratura com fechamento limpa as rubricas e usa rótulo “sem lavratura”, conforme `app/relatorios/cartao_pela_celula.py:326-380`.
+
+### HE e limitação relevante à sonda
+
+`app/folha/tests/test_he_retem_so_o_colab.py:339-351` prova com foto de 27 minutos de HE anterior ao desligamento que o desligado cuja demissão é posterior à competência entra no mensal e aquele cuja demissão cai na janela segue `rescisao_modulo_proprio`. `app/folha/export.py:1111-1149` exclui explicitamente desligados da retenção por HE.
+
+A leitura sem motor pode consultar `he_pendente_lavrado.ler` (`app/ponto/services/he_pendente_lavrado.py:313-319`), cruzando a decisão viva por `estado_por_dia` (`app/ponto/services/gestao_he.py:69-107`). A foto completa é apurada somente para ativos (`he_pendente_lavrado.py:155-159`). Uma linha individual pode sobreviver ou ser atualizada pela relavra (`:287-311`). Ausência do desligado na foto não significa ausência de HE. A sonda deve contar separadamente pendências comprovadas e pessoas sem foto disponível. A medida completa fica para a sombra, mediante `dias_na_janela` (`:76-89`), que utiliza o espelho existente e o motor.
+
+## 26/12 08:25 · sessao 5319d3fa8c5f · - · - · origem=Ronald (tmux)
+
+Itens 2, 4, 5, 6 e 7 conferidos e enviados ao agente principal, com trechos e referências.
+
+Achados críticos:
+
+- A entrega mensal é da empresa/competência e pode ser parcial. A presença da pessoa exige conferir o conteúdo do arquivo. `app/folha/export.py:670-708,1119-1128`.
+- A montagem aceita fechamentos em memória, mas as faltas continuam consultadas pela competência inteira. `app/folha/export.py:804-859`.
+- O layout comporta código da empresa por registro 10. O validador aceita empresas diferentes, enquanto os leitores de diff agregam apenas matrícula e rubrica. `app/folha/export.py:34-45,266-320`.
+- Misturar rescisão no `ExportacaoDominio` atual pode substituir o mensal vigente, afetando os juízes de entrega, pagamento e fechamento da célula. `app/folha/models.py:105-259`, `app/folha/export.py:670-742`, `app/folha/services/competencia_paga.py:23-65`.
+- A readmissão limpa a data de demissão da mesma pessoa. Existe registro histórico do episódio efetivo, que constitui candidato a lastro da chave de emissão. `app/colaboradores/services/desligamento.py:260-266,315-341`.
+
+Aceitação pelo Domínio e dados efetivos de produção [nao verificado].
 
 ## 26/12 08:21 · sessao 42afbb6f2640 · FOLHA-GESTAO-ETAPA-2 · leitura · origem=Code
 
@@ -759,188 +1216,4 @@ A execução específica desses ramos em cada caso e a identidade da conta atual
 
 Nenhum arquivo foi criado, editado ou apagado durante esta leitura.
 
-## 26/12 07:12 · sessao bd08af16e717 · CENTRAL-DE-ACAO-GAVETA · construtor · origem=Code
-
-RESUMO: achado | proximo: integrar lotes A e B, executar REDs, mutantes e suite pelo Code | onde: app/chamados/views_resolver.py:185
-
-**Lote A construído.** Os seis arquivos autorizados passaram pela análise sintática. REDs, mutantes e suíte [nao verificado]. [nao verificado]
-
-### B1 — Guarda da exceção
-
-- A aprovação confere pessoa, vínculo GLPI, papel, área e módulo de origem. `app/chamados/views_resolver.py:226`.
-- REDs: chamado GLPI pela abertura da casa e chamado GPS. Mutantes: retirar a guarda GLPI e retirar `eh_pedido_de_excecao`, respectivamente. `app/chamados/tests/test_resolver_atos.py:32` e `:47`.
-- **Junção com B:** usar `eh_pedido_de_excecao(chamado)` no ramo de apresentação da exceção, aproveitando a função de `app/chamados/services/acoes_chamado.py:22` em `app/chamados/services/resolver_caso.py:243`.
-
-### B2 — Recusa sem gravação parcial
-
-- Toda ação da Resolver passa pelo atomic com rollback em `erro`. A resposta `aviso` conserva o ato registrado. A trilha de recusa sai pelo envelope após a transação. `app/chamados/views_resolver.py:247`, `core/respostas.py:164`.
-- A correção e a regularização preparam as travas do plantio antes da escrita compartilhada. `app/chamados/services/acoes_disputa.py:434`, `app/chamados/services/fio.py:1035`.
-- RED: materialização recusa após a correção efetivamente gravada. Mutante: retirar o rollback em `erro`. O mesmo teste verifica a preservação da validação em `aviso`. `app/chamados/tests/test_resolver_atos.py:91`.
-- Chamadores anteriores: fio, modal e detalhe. O teste anterior que exige conservar a correção na porta antiga permanece intacto. `app/chamados/views.py:562`, `:777`, `:1068`, `app/chamados/tests/test_e4c_f5_validacao_plantio.py:208`.
-
-### B3 — Foto e aviso
-
-- A Resolver registra a limpeza da foto recém-gravada e agenda o aviso após o commit. A porta original conserva o comportamento padrão. `app/chamados/services/acoes_chamado.py:35`, `:89`, `:103`.
-- REDs: recusa após anexar foto e aviso antes do commit. Mutantes: retirar a limpeza do storage e executar o aviso imediatamente. `app/chamados/tests/test_resolver_atos.py:51`, `:72`.
-
-**Achado:** o push do cartório pode sair sincronamente dentro da transação da gaveta, pelo caminho `app/ponto/signals.py:168` → `:114` → `app/ponto/services/cartorio.py:2136` → `app/ponto/management/commands/detectar_ausencias.py:792`. Ocorrência concreta numa recusa da Resolver [nao verificado].
-
-### B4 — Concorrência
-
-- Resposta, GPS e exceção releem o chamado sob a trava da casa, respeitando a ordem Colaborador → Disputa → Chamado → Pergunta. `app/chamados/services/acoes_chamado.py:26`, `app/chamados/models.py:3247`.
-- Quatro REDs com `TransactionTestCase` e duas conexões, abrangendo fechamento, cancelamento, GPS e exceção. Mutantes: retirar a releitura sob trava do respectivo ato. `app/chamados/tests/test_resolver_atos.py:203`, `:207`, `:211`, `:215`.
-
-### B5 — Ciência de HE
-
-- Cada dia do lote passa pela conferência do período e da decisão vigente sob a trava da porta. Entradas inválidas e dias já decididos voltam nomeados. `app/chamados/services/resolver_he.py:90`, `:116`.
-- REDs: autorização de outro admin entre tela e POST, data inválida e dia fora do período. Mutantes: retirar a guarda de decisão vigente, retirar a guarda do período ou descartar entradas inválidas. `app/chamados/tests/test_resolver_atos.py:231`, `:253`.
-- Campos enviados pelo formulário do lote: `de_data` e `ate_data`, já incluídos nos ocultos. `app/chamados/services/resolver_he.py:86`.
-- Permanece o escritor da Gestão de HE. `app/ponto/portas/he.py:178`, `:254`.
-
-### B6 — Quarto ponto
-
-- `dia_decidido` recebe e confere lado e motivo. `app/chamados/services/resolver_he.py:45`.
-- **Junção com B:** em `app/chamados/views_resolver.py:185`, acrescentar `lado=leitura['lado'], motivo=leitura['motivo']` à chamada.
-- RED: decidir HE pelo POST e tentar reabrir o dia com filtro incompatível. Mutante: retirar a guarda de lado e motivo. `app/chamados/tests/test_resolver_atos.py:263`.
-
-**Certificação pendente pelo Code e pelo opus verificador.** [nao verificado]
-
-LEI-AKITA: origem=app/chamados/views_resolver.py:226, testemunha=app/chamados/models.py:3247 e app/ponto/portas/he.py:178, RED=app/chamados/tests/test_resolver_atos.py:32, quem-mais-le=app/chamados/views.py:465,777,1068, juizes novos=0, padrao=fonte unica (app/docs/GLOSSARIO.md:11)
-
-## 26/12 07:12 · sessao 33b95000c633 · - · - · origem=Ronald (tmux)
-
-Pela leitura da L-097 literal, com o recorte da entrada e a emenda RAMO2 aplicada à saída do turno noturno: [nao verificado]
-
-| Dia | Trabalhado (min) | Pausa real | Indenizada (min) | A | B |
-|---|---:|---:|---:|---|---|
-| col243 23/08 | 299,5667 | 55m14s | 0 | Não | Sim |
-| col789 06/09 | 439,2833 | 60m43s | 0 | Não | Sim |
-| col820 01/09 | 280,65 | 60m15s | 0 | Não | Sim |
-| col840 19/09 | 180,6 | 59m30s | 0 | Não | Sim |
-| col174 24/10 | [nao verificado] | [nao verificado] | 0 | Não | [nao verificado] |
-| col174 25/10 | 0 de pares fechados | Ausente | 0 | Não | Sim |
-| col174 26/10 | [nao verificado] | [nao verificado] | 0 | [nao verificado] | Não |
-
-Fundamento: `app/docs/LEIS.md:79-82`, `:117-122`, `:158`, `app/docs/CORTES.md:860`.
-
-Nos dias 24 e 26/10 de col174, a regra da entrada esquecida pode reconhecer a primeira batida como início da pausa e a segunda como retorno, resultando respectivamente em 85m46s e 80m44s de trabalho comprovável. A condição de aplicação e a expressão «em cima» dos marcos não estão resolvidas pelo dado raspado. `app/docs/LEIS.md:652`, `app/docs/CORTES.md:1567`.
-
-A extensão da RAMO2 à entrada antecipada, prevista em `app/docs/CORTES.md:865`, mudaria col820 para 419m58s e ambas as contas seriam incorretas. O corte consta como em construção, e `app/docs/LEIS.md:117` ainda mantém o recorte da entrada.
-
-## 26/12 07:11 · sessao 70653e340ade · - · - · origem=Ronald (tmux)
-
-Subtotal dos sete dias, pela lei escrita incluindo CORTES:854 e :865, que estendem RAMO2 à entrada do turno noturno.
-
-| Dia | Jornada e pausa | Trabalho (min) | Indeniza | A | B |
-|---|---|---:|---:|---|---|
-| col474 17/12 | 19:35:06–05:00:04, pausa 60m02s | 504m56s | 0 | Não | Não |
-| col502 01/12 | 06:02:48–18:00:06, computada desde 07:00, pausa 60m25s | 599m41s | 0 | Sim | Não |
-| col922 20/12 | 23:36:18–09:21:02, pausa 59m32s | 525m12s | 0 | Não | Não |
-| col923 16/12 | 19:34:48–06:42:46, pausa 63m | 604m58s | 0 | Sim | Não |
-| col923 17/12 | 19:33:40–05:01:09, pausa 58m53s | 508m36s | 0 | Sim | Não |
-| col923 18/12 | 19:32:50–05:10:05, pausa 82m26s | 494m49s | 0 | Sim | Não |
-| col923 19/12 | 19:25:23–05:07:26, pausa 58m24s | 523m39s | 0 | Sim | Não |
-
-As quatro batidas de cada jornada pertencem ao seu dia de início. Em col923, os quatro registros anteriores ao início pertencem à véspera. Fontes L-085, L-087 (LEIS:119,121), PAR (CORTES:820,857,860) e L-115 (LEIS:158). Pausa indenizada pela L-031 complemento (LEIS:80; CORTES:1059).
-
-**Contagem:** cinco somente A, duas nenhuma. Col474 A e col922 B descontam 60 minutos adicionais. Seus pares contrários perdem o segundo bloco. Col502 B perde o segundo bloco e indeniza indevidamente. Em col923 B recorta a entrada ao marco, comportamento encontrado em `app/ponto/motor_calculo_v2.py:1931–1969`, contrariando CORTES:865. Nos últimos três dias também perde a pausa efetiva.
-
-Sítios candidatos para junção de pausas e fecho `app/ponto/turnos.py:1440–1487`. Pré-assinalação artificial adicional pode nascer em `app/ponto/motor_calculo_v2.py:3197–3227` ou `:3662–3688`. A execução específica de cada ramo é [nao verificado].
-
-## 26/12 07:11 · sessao ce61b7510ac5 · - · - · origem=Ronald (tmux)
-
-### Dias 8–14
-
-Todos os minutos abaixo foram calculados pelas marcações de x_1, preservando os segundos. A aplicação integral da RAMO2 é condicional à escala 12x36 ou Comercial que cruza meia-noite. O tipo de escala está ausente no dado (app/docs/CORTES.md:865).
-
-| Dia | Jornada, pausa e atribuição das marcas | Trabalhado integral / com corte | Pausa indenizada | A certa? | B certa? |
-|---|---|---:|---:|---|---|
-| col174 01/11 | Marcas da noite 31/10 e manhã 01/11 pertencem a 31/10. Em 02/11, 02:47:25 é saída da pausa, 03:47:24 retorno e 05:09:11 saída. Entrada esquecida. Pausa 59m59s | Total [nao verificado]. Trecho final 81m47s / 72m36s | 0 | Não responde | Não responde |
-| col220 10/11 | 21:54:21–06:00:25. Pausa 03:35:40–04:31:18, 55m38s | 430,433… / 424,366… | 0 | Não | Não |
-| col220 12/11 | 21:59:11–06:00:20. Pausa 04:01:01–05:00:48, 59m47s | 421,366… / 420,216… | 0 | Não | Não |
-| col220 19/12 | Marcas da manhã pertencem a 18/12. Jornada 21:30:36–07:00:15, pausa 03:08:25–04:30:08, 81m43s | 487,933… / 398,283… | 0 | Não | Não |
-| col382 18/12 | Primeiro bloco pertence a 17/12. Jornada 19:25:15–05:03:05, pausa 00:47:37–01:27:32, 39m55s | 537,916… / 273,166… | 20,083… | Não | Não |
-| col382 19/12 | Primeiro bloco pertence a 18/12. Jornada 19:25:06–05:01:21, pausa 01:37:13–03:01:50, 84m37s | 491,633… / 226,733… | 0 | Não | Não |
-| col382 20/12 | Primeiro bloco pertence a 19/12. Jornada 19:20:00–04:53:58, pausa 00:57:48–01:49:36, 51m48s | 522,166… / 252,166… | 0 | Não | Sim, se RAMO2 aplicável |
-
-**Fundamentação**
-
-- col174: entrada esquecida, pergunta e retenção da folha, app/docs/LEIS.md:652 e app/docs/CORTES.md:1567.
-- col220: saída posicional após único intervalo interior, inclusive S/S, app/docs/LEIS.md:158 e app/ponto/tests/test_bateria_lavratura.py:1310–1326. As duas contas perdem a saída posicional.
-- col382: pausa efetivamente batida e tolerância de dez minutos, app/docs/LEIS.md:80 e app/docs/CORTES.md:1059. A conta que reduz a jornada ao marco está condicionada ao alcance da emenda (app/docs/CORTES.md:865).
-- Atribuição à véspera pela L-085, app/docs/LEIS.md:119. O adicional noturno reduzido exige informações sobre regime e escala ausentes no dado (app/docs/LEIS.md:85–86).
-
-Placar deste grupo, assumindo a RAMO2 aplicável: cinco nenhuma, uma somente B, uma sem resposta. Sem presumir a escala, são cinco nenhuma e duas sem resposta.
-
-## 26/12 07:07 · sessao 907e340b56a6 · CENTRAL-DE-ACAO-GAVETA · sonda · origem=Code
-
-RESUMO: achado | proximo: conferir a sonda.py e apurar os fechados | onde: app/chamados/catalogo/motor.py:30
-
-## 1. Estoque de `gps_ausente`
-
-| Estado | Chamados |
-|---|---:|
-| registrado | 12 |
-| fechado | 21 |
-| resolvido | 17 |
-| **Total** | **50** |
-
-Confere: 12 + 21 + 17 = 50. O catálogo considera `registrado` um estado vivo. `(app/chamados/catalogo/motor.py:24)`
-
-- Vivos: **12 chamados, 12 pessoas**. `(app/chamados/models.py:52)`
-- Vivos com verbo: **0**. `(app/chamados/catalogo/natureza.py:21)`
-- Pessoas sem nenhum outro caso com verbo: **0**, conforme a saída fornecida. O filtro utilizado pela sonda está [nao verificado].
-
-## 2. Vivos por mês do fato
-
-| Mês | Vivos | Entregue ou paga | Fora dela |
-|---|---:|---:|---:|
-| 2026-11 | 5 | 0 | 5 |
-| 2026-12 | 6 | 0 | 6 |
-| None | 1 | 0 | 1 |
-| **Total** | **12** | **0** | **12** |
-
-O cruzamento acima decorre do total entregue ou pago ser 0. As 12 pessoas estão fora desse conjunto. A soma mensal confere: 5 + 6 + 1 = 12. `(app/chamados/juizes.py:177,2676)`
-
-- Com `batida_id` no contexto: 12.
-- Com célula: 0.
-- Causa do dia `None`: [nao verificado].
-
-O juiz determina a competência pelo fato datado mais recente. A ausência de fato datado fica fora do conjunto pago. A marca de pagamento externo também conta como competência paga. `(app/chamados/juizes.py:2651,2676; app/folha/services/competencia_paga.py:30)`
-
-## 3. Criados e resolvidos por mês
-
-| Mês | Criados | Resolvidos |
-|---|---:|---:|
-| 2026-05 | 6 | 2 |
-| 2026-06 | 20 | 10 |
-| 2026-07 | 8 | 4 |
-| 2026-08 | 3 | 1 |
-| 2026-10 | 1 | [nao verificado] |
-| 2026-11 | 6 | [nao verificado] |
-| 2026-12 | 6 | [nao verificado] |
-| **Total** | **50** | **17** |
-
-As duas séries conferem com os respectivos totais. Os campos de referência são `criado_em` e `resolvido_em`. `(app/chamados/models.py:74,81)`
-
-| Via dos resolvidos | Chamados |
-|---|---:|
-| admin | 12 |
-| legado | 5 |
-| **Total** | **17** |
-
-Confere: 12 + 5 = 17. A via `legado` identifica encerramentos cuja via original não pôde ser derivada na migração. `(app/chamados/migrations/0039_a3_via_backfill.py:9,28)`
-
-Via discriminada por mês: [nao verificado].
-
-**Achado:** existem também 21 `fechado`. O código considera tanto `resolvido` quanto `fechado` encerramentos. A distribuição mensal e as vias desses 21 estão [nao verificado]. `(app/chamados/catalogo/motor.py:30)`
-
-## 4. Conferência dos critérios
-
-- **Verbos:** a partição consulta os créditos das perguntas e aplica o catálogo, que classifica `gps_ausente` como auditoria, com verbo `None`. `(app/chamados/services/raiox.py:65; app/chamados/services/verbos.py:34,47; app/chamados/catalogo/natureza.py:72)`
-- **Outros casos com verbo:** o mapa também pode conter `arquivado` e `historico`. É necessário conferir como a sonda tratou essas categorias e qual universo de chamados consultou. `(app/chamados/services/verbos.py:48)`
-- **Universo:** a saída informa `CONCLUIU universo=50 erros=0`. Todas as somas apresentadas fecham.
-
-A `sonda.py` não foi localizada na cópia disponibilizada. As definições do código foram conferidas. A correspondência integral entre essas definições e os filtros efetivamente executados em produção permanece [nao verificado].
-
-_7084 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7089 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
