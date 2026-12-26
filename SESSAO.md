@@ -6,10 +6,15 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 26/12/2026 06:51:15.** Transcript: `9c726ba4-4b6d-4a5e-8468-8bd58ba281d2.jsonl` (2.6 MB). Acoes na janela: **77**.
+**Medido em 26/12/2026 06:52:36.** Transcript: `9c726ba4-4b6d-4a5e-8468-8bd58ba281d2.jsonl` (3.6 MB). Acoes na janela: **82**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 06:52:31 | Bash |  | `D=logs/DIA-DA-BATIDA-JUIZ-UNICO; sed -n 370,640p $D/pausa_mesmo_dia/sonda.py; echo "== conclusao antiga"; tail -5 $D/pausa_mesmo_dia/saida.txt \| cut -c1-300; grep -aE '^(CONCLUIU\|FASE\|TEMPO\|COMP )' $D/pausa_mesmo_dia/saida.txt \| head -20; echo "== container"; grep -nE 'docker run\|--name\|--memory\|--cpus\|SONDA_' bin/sonda_leitura.sh \| cut -c1-220` |
+| 06:52:30 | Bash |  | `D=logs/DIA-DA-BATIDA-JUIZ-UNICO; W=$(cat $D/medida_juiz_2612/wt.txt); echo "== wt antiga"; git -C $W rev-parse --short HEAD; git -C $W status --short \| head; echo "== turnos/motor/juiz mudaram desde ela?"; git diff --stat $(git -C $W rev-parse HEAD) HEAD -- app/ponto app/folha \| tail -5; git -C $W diff -- app/ponto/turnos.py \| diff -q - $D/pausa_mesmo_dia/candidato.patch && echo "patch igual";  ...` |
+| 06:52:03 | Bash |  | `sed -n 340,362p app/ponto/juiz_batida.py; sed -n 1528,1545p app/ponto/turnos.py; echo "== comp 12 na lista"; grep -nE '2026-(11-2[1-9]\|11-30\|12-)' logs/DIA-DA-BATIDA-JUIZ-UNICO/pausa_mesmo_dia/resultado.md \| cut -c1-260 \| head -30; echo "== lancador da medida"; cat logs/DIA-DA-BATIDA-JUIZ-UNICO/pausa_mesmo_dia/lanca.sh \| cut -c1-260 \| head -50; grep -nE '^(COMPS\|EMPRESAS\|FUNCOES)\|argv\|en ...` |
+| 06:52:01 | Bash |  | `A=logs/avais/PAUSA-ANTES-DO-TXT-12-2612-0645; echo "== conferencia"; cat $A/r.rc 2>/dev/null; head -c 5000 $A/r.md 2>/dev/null; echo; echo "== juiz"; python3 bin/rc_sem_colher.py; echo "rc=$?"; echo "== rcs"; for d in logs/PERGUNTA-CHEGOU-E-VIU/p8/{r1,mr1,inteira_v1,verif_v1,host_v1} logs/CENTRAL-DE-ACAO-GAVETA/p5/verif logs/HAIKU-OPERADOR-PERGUNTA/p1/{r1,mens,volta,verif} logs/CENTRAL-DE-ACAO-LIS ...` |
+| 06:51:59 | Bash |  | `sed -n 1553,1700p app/ponto/turnos.py` |
 | 06:51:11 | Bash | Sonda só leitura dos dias da col868 no ensaio | `P=logs/DIA-DA-BATIDA-JUIZ-UNICO/pausa_12/col868; mkdir -p $P && cat > $P/sonda.py <<'E' import datetime as dt from django.db import connection, transaction from django.utils import timezone from escala.models import CelulaDia from ponto import turnos as T from ponto.juiz_batida import periodos_do_dia assert connection.settings_dict['USER'] == 'leitor' L = timezone.localtime CASOS = [(868, dt.date( ...` |
 | 06:51:03 | Bash |  | `sed -n 1700,1822p app/ponto/turnos.py` |
 | 06:50:59 | Bash |  | `sed -n 600,655p app/ponto/motor_calculo_v2.py; sed -n 140,215p logs/DIA-DA-BATIDA-JUIZ-UNICO/pausa_mesmo_dia/sonda.py; sed -n 319,370p logs/DIA-DA-BATIDA-JUIZ-UNICO/pausa_mesmo_dia/sonda.py` |
