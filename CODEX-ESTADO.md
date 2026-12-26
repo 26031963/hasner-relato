@@ -1,7 +1,229 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 14:18** · publicado em **26/12/2026 14:19** (UTC-3)
+> Ultima resposta processada: **26/12/2026 14:32** · publicado em **26/12/2026 14:32** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 14:32 · sessao a2515e4a5f1a · PILHA-DA-BATIDA-RECALCULO-INLINE · sonda · origem=Code
+
+RESUMO: verde | proximo: ligar a chave na emp4 | onde: col707, 24/12 [nao verificado]
+
+**1. Sim, a col707 é uma entrada comum.** Tipo E, origem app, intervalo False, pergunta None, retratada False e substituição None. (sonda/anexos:4)
+
+**2. Alcance em 14 dias inteiros até 25/12/2026**
+
+| Empresa | Batidas/dia média | Maior | Pessoas/dia média | Maior | Pessoas distintas | Fonte |
+|---|---:|---:|---:|---:|---:|---|
+| emp1 | 0,1 | 1 | 0,1 | 1 | 1 | sonda/anexos:8 |
+| emp2 | 670,3 | 792 | 257,6 | 287 | 403 | sonda/anexos:9 |
+| emp3 | 141,1 | 169 | 61,7 | 70 | 91 | sonda/anexos:10 |
+| emp4 | 25,4 | 36 | 11,4 | 14 | 16 | sonda/anexos:11 |
+
+**3. A emp4 deve ser a primeira a ligar a chave.** É a menor empresa com batidas todos os dias, com mínimo de 16 batidas diárias e 16 pessoas distintas no período. (sonda/anexos:8-11)
+
+Referências numeradas a partir da primeira linha de conteúdo do dado raspado.
+
+## 26/12 14:29 · sessao 4d560bd94be4 · PILHA-DA-BATIDA-RECALCULO-INLINE · censo · origem=Code
+
+RESUMO: achado | perguntas de lei 1 | proximo: fechar o brief da fatia 1 e registrar o corte do juiz | onde: app/chamados/reconciliador.py:1753
+
+## 1. MAPA DO CONTRATO
+
+| Seção | Existe hoje | Falta ou diverge |
+|---|---|---|
+| Resposta antecipada | Escritor único da batida, dedup e resposta pelas três portas de registro. | Retirar a conta mensal da pilha da resposta. `app/ponto/registro_batida.py:171,229-236` |
+| Batida e pedido juntos | Outbox transacional e porta única de emissão. | A batida ainda agenda o mensal em memória. `app/ponto/services/fechamento.py:2430`, `app/ponto/portas/celula.py:1726-1737` |
+| Falha do pedido | Proteção contra falha do recálculo. | Savepoint próprio para a emissão, seguido do caminho síncrono quando ela falhar. `app/ponto/registro_batida.py:251-259` |
+| Dia sem célula | Pedido financeiro associado a `celula_id` obrigatório. | Procurar representante na mesma competência. Hoje a REGEN procura apenas a célula do primeiro dia atingido. `app/escala/models.py:2020`, `app/ponto/portas/celula.py:1748-1768` |
+| Fila parada | Fila durável, consumidor de minuto em minuto, exclusividade e cinco tentativas. | Prioridade financeira, novas leituras durante o minuto e alarme financeiro por idade. `app/chamados/reconciliador.py:1542-1599,1654-1742` |
+| Aprovação | Autoridade central das `travas_aprovacao`. | Acrescentar a pendência às travas e reconferir no escritor. `app/folha/export.py:881-967`, `app/ponto/services/fechamento.py:1646-1687` |
+| TXT | Recálculo em memória e carimbo de aprovação separado da entrada no arquivo. | Pular a aprovação de quem tem conta pendente e modificar a mensagem da empresa sem mensal elegível. `app/folha/views.py:179-244` |
+| Medida da porta | Medição por pessoa e carimbo por empresa/competência. | Excluir temporariamente a pessoa da medição, contabilizar a exclusão e reincluir após cinco falhas. `app/folha/porta_export.py:537-551,681-804` |
+| Dia sem número | `horas_do_dia` oferece número calculado com identificação da fonte. | Transportar a identificação existente até os leitores pertinentes. `app/ponto/services/espelho.py:122-138` |
+| Dia lavrado | O gravado prevalece, inclusive zero. | Acrescentar a marca de pendência. `app/ponto/services/espelho.py:122-138` |
+| Total, PDF e cartão | Autoridade compartilhada de totais. | Transportar a pendência das competências abrangidas. `app/relatorios/cartao_pela_celula.py:54-83,292-381` |
+| Retrato, fechamento, relatórios e ranking | Leitores de projeções financeiras. | Linha sem número e contador de pessoas pendentes. `app/folha/retrato_folha.py:1380`, `app/ponto/services/fechamento_lista.py:52`, `app/folha/services/ranking_he.py:94-157` |
+| Chave e volta | Cadastro de parâmetros por empresa. | Nova chave, escritor pelo cadastro e bifurcação na batida. `app/core/models.py:187-212`, `app/chamados/services/solicitacoes_no_app.py:10-21` |
+| Mesmo número | Mesma autoridade mensal e mesmos fatos apuráveis. | Prova de igualdade com a atomicidade definitiva, concorrência e todos os casos RED. `app/ponto/services/fechamento.py:654,1572-1589`, `app/ponto/turnos.py:2997-3030` |
+
+### Achados que qualificam o contrato
+
+- **Os 77 segundos são a mediana da espera.** Nas três rodadas completas B, as medianas foram 77,554 s, 76,683 s e 77,653 s. O pior observado foi 86,806 s. O canário esperou 81,447 s. `x_7_medida_da_sombra.txt:4,6,8,10` (anexo).
+- O ganho de P95 foi de aproximadamente 10,3–11,3 s para 4,0–4,8 s. As projeções numéricas fornecidas coincidem nas seis rodadas completas. A previsão de aproximadamente 20 s para a fila reformada permanece [nao verificado]. `x_7_medida_da_sombra.txt:5-10` (anexo).
+- **A baixa financeira atual pode declarar concluído um pedido cuja rubrica diária foi recusada.** O mensal incrementa `processados` mesmo com `recusou_motor`; o consumidor aceita `lavrados` como condição de baixa. `app/ponto/services/fechamento.py:1507-1515,1572-1578`, `app/chamados/reconciliador.py:1760-1765`.
+- **A fila atual exclui eventos posteriores ao corte inicial da rodada**, mesmo quando ainda existe tempo disponível. `app/chamados/reconciliador.py:1680-1684,1738-1739`.
+- A conta mensal preserva os carimbos existentes e cria mensal aberto quando necessário. Assim, um mensal anteriormente aprovado continua aprovado durante a pendência. O novo clique deverá impedir um novo carimbo conforme o aval. `app/ponto/services/fechamento.py:1198-1218,1405-1423`.
+- A afirmação sobre HE e veredito exige qualificação. O mensal não é o escritor desses fatos, mas o mesmo consumidor executa posteriormente decisões de HE e outros efeitos da célula representante. A equivalência dos TXT precisa cobrir esses efeitos. `app/chamados/reconciliador.py:1700-1718`, `app/ponto/services/ponta_pequena.py:110-119`.
+- A promessa de nenhuma batida barrada deve ser entendida como nenhuma barreira adicional por causa da fila. As recusas e a deduplicação atuais continuam regidas pelas portas existentes. `app/docs/LEIS.md:78`, `app/ponto/registro_batida.py:189-225`.
+
+## 2. ESCRITORES
+
+### Batida e agendamento financeiro
+
+- `registrar_batida` — criação e chamada de `_fechamento_por_evento`. `app/ponto/registro_batida.py:229-236`.
+- API de ponto, casca principal — registro pelo chokepoint. `app/api/views_core.py:654-674`.
+- API de ponto, outra casca — registro pelo mesmo chokepoint. `app/api/views.py:665-685`.
+- PWA — registro de chão com origem `app`. `app/ponto/services/triagem_batida.py:719-735`.
+- `anotar` — alteração de campos e agendamento quando muda a apuração. `app/ponto/registro_batida.py:337-397`.
+- `retratar_batida` — retirada lógica da marca, delegando a `anotar`. `app/ponto/registro_batida.py:399-408`.
+- `restaurar_batida` — reapresentação e recálculo síncrono na revisão. `app/ponto/registro_batida.py:411-429`.
+- `apagar` — exclusão e chamada direta de `recalcular_por_evento`. `app/ponto/registro_batida.py:431-453`.
+- `anexar_foto` — grava foto e anota a Batida, podendo despertar novamente seus sinais. `app/ponto/registro_batida.py:460-475`.
+- `semear` — criação em lote para ensaio. `app/ponto/registro_batida.py:495-499`.
+- `apagar_em_ensaio` — exclusão de lote para ensaio. `app/ponto/registro_batida.py:505-509`.
+- Resolução pelo chamado — registro, anotação, foto e retratação. `app/chamados/services/acoes_chamado.py:44-69,262`.
+- Materialização de resposta de disputa — criação e vinculação da pergunta de origem. `app/chamados/services/materializacao.py:1753,1817,1880`.
+- Regularização externa — criação, exclusão e alteração. `app/chamados/services/regularizacao_ext.py:67,139,157`.
+- Justificativas — criação e anotação de saída. `app/ponto/services/justificativa.py:424,440,764,782`.
+- Ajustes pela página de ponto — anotação, exclusão e criação. `app/ponto/views.py:464,1812-1834`.
+- Troca de tipo — anotação e relavra das competências julgadas. `app/ponto/services/flip_batida.py:53-107`.
+- Retratação humana — retirada e anotação pela porta. `app/ponto/services/retratar_humano.py:171,203`.
+- Veredito de célula — criação de marca pela porta. `app/ponto/services/veredito_celula.py:503`.
+- Revisão da retratação — restauração pela porta. `app/ponto/services/par_relampago_na_lista.py:511`.
+- Foto posterior das duas APIs e da tela — delegação a `anexar_foto`. `app/api/views_core.py:760,826`, `app/api/views.py:771,847`, `app/ponto/views.py:3130`.
+
+A declaração dos escritores permitidos de Batida e FotoBatida confirma a concentração em `registro_batida.py`. `app/core/portas.py:105-106`.
+
+### EventoCelula
+
+- `emitir_evento_celula` — INSERT único. `app/ponto/portas/celula.py:1726-1737`.
+- `_emitir_pedido_recalculo` — pedido financeiro da REGEN. `app/ponto/portas/celula.py:1748-1768`.
+- `salvar_e_emitir` — emissão no atomic da célula. `app/ponto/portas/celula.py:1780-1789`.
+- Emissão de folgas reescritas. `app/ponto/portas/celula.py:1771-1777`.
+- Emissão na reescrita da grade. `app/ponto/portas/celula.py:1594`.
+- Núcleo — emissão pelo turno aberto que fechou. `app/ponto/nucleo.py:87-97`.
+- Signal da pergunta — emissão. `app/chamados/signals.py:224-232`.
+- Nascimento de chamado pelas duas portas. `app/chamados/models.py:1078-1079,1199-1200`.
+- `PerguntaDisputa.acordar_celulas` — emissão por mudança relevante da pergunta. `app/chamados/models.py:4044-4063`.
+- Vigia de hora — emissão pelo prazo vencido. `app/ponto/services/vigia_de_hora.py:103-124`.
+- Semeadura — chamados vivos e perguntas órfãs. `app/chamados/reconciliador.py:1617-1649`.
+- `baixar_pedido_recalculo` — grava `recalculado_em`. `app/ponto/portas/celula.py:1740-1745`.
+- REGEN — baixa imediata quando aquele ato já produziu a lavra completa. `app/ponto/portas/celula.py:1766-1768`.
+- Consumidor — baixa financeira depois da lavra ou veto definitivo. `app/chamados/reconciliador.py:1744-1769`.
+- Consumidor — incrementa tentativas, registra erro, adia ou baixa o processamento geral. `app/chamados/reconciliador.py:1724-1733`.
+- Morte — predicado de cinco tentativas, sem nova escrita de estado. `app/chamados/reconciliador.py:1582-1594`.
+- Retenção — apaga eventos processados depois de sete dias. `app/chamados/reconciliador.py:1543,1740`.
+- Rearme de pedido financeiro morto — nenhuma porta localizada na busca de escritores. [nao verificado].
+
+### Mensal e rubricas do dia
+
+- `recalcular_fechamento_mes` — criação, gravação e atualização dos números. `app/ponto/services/fechamento.py:654,1210-1218,1403-1423`.
+- `recalcular_fechamento_frota` — delega ao mesmo escritor. `app/ponto/services/fechamento.py:575-589`.
+- `recalcular_por_evento` — agenda ou executa o escritor financeiro. `app/ponto/services/fechamento.py:2318-2433`.
+- `lavrar_efeito_mensal_no_ato` — recálculo sob as travas do ato. `app/ponto/services/fechamento.py:2436-2453`.
+- `recalcular_na_revisao` — relavra da revisão de batida. `app/ponto/services/fechamento.py:2480-2522`.
+- Aprovação individual. `app/ponto/services/fechamento.py:1658-1687`.
+- Aprovação coletiva, inclusive pelo TXT. `app/ponto/services/fechamento.py:1646-1655`.
+- Reabertura individual. `app/ponto/services/fechamento.py:1694-1699`.
+- Reabertura coletiva. `app/ponto/services/fechamento.py:1689-1691`.
+- Reabertura de período. `app/ponto/services/fechamento.py:1816-1836`.
+- Reposição do previsto da REGEN. `app/ponto/services/fechamento.py:1711-1720`.
+- Restauração financeira. `app/ponto/services/fechamento.py:1723-1774`.
+- Invalidação do previsto. `app/ponto/services/fechamento.py:2113-2130`.
+- Invalidação do derivado. `app/ponto/services/fechamento.py:2133-2187`.
+- Exclusão financeira de ensaio. `app/ponto/services/fechamento.py:2288-2292`.
+- `dia_pago.lavrar` — substituição atômica das rubricas da competência. `app/ponto/services/dia_pago.py:147,380-382`.
+- `dia_pago.retratar_exportada` — atualização das linhas existentes e criação das faltantes. `app/ponto/services/dia_pago.py:478,605-616`.
+- `dia_pago.apurar_furo_da_exportada` — atualização específica do furo. `app/ponto/services/dia_pago.py:669,746-750`.
+- Backfill de DiaPago — escritor mensal em modo de lavratura diária. `app/ponto/management/commands/lavrar_dias_pagos.py:108`.
+- Recálculo pela tela. `app/ponto/views.py:1280`.
+- Recálculo pelo comando existente. `app/ponto/management/commands/recalcular_fechamento.py:216`.
+- Lavra de célula e regeneração — agendamentos financeiros. `app/ponto/portas/celula.py:1634,1800`.
+- Decisão e revogação de HE — agendamentos financeiros. `app/ponto/portas/he.py:250,549`.
+- Validação de pergunta e folga — agendamentos financeiros. `app/chamados/services/validacao.py:638,865`.
+- Veredito humano — agendamento ou relavra no ato. `app/ponto/services/veredito_celula.py:298,666`.
+- Justificativa humana — relavra no ato. `app/ponto/services/justificativa.py:354`.
+
+A chave nova alcança somente as três portas de registro de chão. Os demais caminhos permanecem com a temporalidade que já possuem. `app/api/views_core.py:656`, `app/api/views.py:667`, `app/ponto/services/triagem_batida.py:721`.
+
+## 3. LEITORES
+
+Proposta de entrada compartilhada da marca por `conta_pendente`, carregada em lote e entregue aos produtores atuais de contexto. As funções abaixo são os pontos de integração existentes.
+
+### Dia, cartão e totais
+
+| Leitor | Entrada da marca |
+|---|---|
+| Espelho individual web | `espelho_do_colab` e `montar_dias`. `app/ponto/services/espelho.py:412,1267` |
+| Espelho do gestor | Mesmo produtor do espelho. `app/ponto/views.py:163-166` |
+| Calendário individual | `contexto_calendario`. `app/colaboradores/services/calendario.py:365,871-906` |
+| Calendário na gaveta | Mesmo `contexto_calendario`. `app/colaboradores/services/drawer.py:141-142` |
+| Relatório de furos com calendário | Consumir a marca do contexto calendário. `app/templates/relatorios/furos.html:44` |
+| Espelho PDF | `_coletar_dados_espelho`. `app/relatorios/pdf_espelho.py:176,615-618` |
+| Cartão-ponto | `folha_manda` e coletor compartilhado do PDF. `app/relatorios/cartao_pela_celula.py:292`, `app/relatorios/pdf_espelho.py:693` |
+| Total mensal no espelho | `folha_manda`. `app/ponto/services/espelho.py:1376` |
+| Ficha do copiloto | `ficha_do_colab`, recebendo a marca do resumo. `app/colaboradores/services/ficha.py:99,200-211` |
+| Rescisão, rubricas diárias | `posicao`. `app/folha/services/rescisao.py:91`, `app/templates/folha/_rescisao_posicao.html:53-54` |
+| Rescisão, total e banco | `posicao` e `saldo_banco_da_rescisao`. `app/folha/services/rescisao.py:73,91` |
+| Espelho dentro do app servido pelo servidor | Mesmo espelho web. `app/api/painel_do_app.py:41-46` |
+| API nativa, dias | `api_espelho_v2`, lendo `horas_do_dia`. `app/api/views.py:1507,1577` |
+| API nativa, totais | Resumo de `espelho_do_colab`. `app/api/views.py:1640-1668` |
+
+`espelho_do_colab` cobre simultaneamente web, parte do PDF e resumo da API. `folha_manda` cobre os totais compartilhados. `contexto_calendario` cobre o calendário individual e sua gaveta. `app/ponto/services/espelho.py:1267,1376`, `app/colaboradores/services/drawer.py:141-142`, `app/api/views.py:1652-1664`.
+
+### Decisões financeiras
+
+| Leitor | Entrada da marca |
+|---|---|
+| Aprovar individual | `classificar_export.travas_aprovacao`, reconferido em `aprovar`. `app/ponto/views.py:1534-1543`, `app/ponto/services/fechamento.py:1658` |
+| Aprovar lote | Mesmo classificador e `aprovar_lote`. `app/ponto/views.py:1327-1399`, `app/ponto/services/fechamento.py:1646` |
+| Aprovação decorrente do TXT | Mesmas travas. `app/folha/views.py:236-244` |
+| Gerar TXT | `classificar_export` para o carimbo e `gerar_dominio_txt` para a mensagem da empresa sem mensal elegível. `app/folha/export.py:881`, `app/folha/views.py:196-244` |
+| Medir a porta | `medir`, compartilhando a carga entre seus dois universos. `app/folha/porta_export.py:537,681` |
+| Medida cartão × TXT | `divergencia` e comando que a percorre. `app/relatorios/cartao_pela_celula.py:207-245`, `app/relatorios/management/commands/cartao_x_txt_divergentes.py:51-68` |
+| Estado e apresentação da porta | `estado_da_porta`, lendo cobertura da medição. `app/folha/porta_export.py:1377-1417` |
+| Reavaliar vazios | `reavaliar_vazios`, evitando atuação pelo zero provisório. `app/ponto/views.py:1411,1437-1452` |
+| Trancar competência | `classificar_export` e `trancar_periodo`. `app/ponto/services/fechamento.py:1784-1814` |
+| Validação de PDF | `referencia_do_espelho`. `app/folha/validacao_pdf.py:29,61` |
+
+### Painéis e relatórios
+
+| Leitor | Entrada da marca |
+|---|---|
+| Lista do fechamento mensal | `montar_resumos`. `app/ponto/services/fechamento_lista.py:52-122` |
+| Linhas paginadas do fechamento | Mesmo `montar_resumos`. `app/ponto/views.py:1067-1113` |
+| Painel lateral do fechamento | `painel_fechamento`. `app/ponto/views.py:992,1016-1032` |
+| Retrato da folha | Carga em lote na leitura do retrato. `app/folha/views_retrato.py:132,202-222` |
+| PDF do retrato | Mesmo conjunto de linhas consumido pela tela. `app/folha/views_retrato.py:375` |
+| Raio-X da folha | Mesmo retrato e sua classificação. `app/folha/views_retrato.py:517` |
+| Prévia da folha | `montar_previa`, repassando a pendência do classificador. `app/folha/previa.py:29-45` |
+| Horas do mês e CSV | Carga do relatório. `app/relatorios/views.py:76-120` |
+| Extrato parcial | Carga e resumo do extrato. `app/relatorios/views.py:554-587` |
+| Gestão de HE e PDF | Produtor da gestão. `app/ponto/services/gestao_he.py:278,321`, `app/ponto/views.py:860` |
+| Prévia de autorização de HE | Produtor da autorização. `app/ponto/services/autorizacao_he_periodo.py:172-175` |
+| Ranking HE | `ranking`. `app/folha/services/ranking_he.py:94-157` |
+| Consulta individual HE | `apuracao_colab`. `app/folha/services/ranking_he.py:174,209-235` |
+| API de mensageria, ranking | Consumidor de `ranking` e `apuracao_colab`. `app/api/views_mensageria.py:1637-1675` |
+| API de mensageria, classificação financeira | Carga do classificador. `app/api/views_mensageria.py:292` |
+| Painel de supervisão | `dashboard_supervisor`. `app/core/views.py:341,421` |
+| Ficha 360 | `contexto_detalhe`. `app/colaboradores/services/detalhe.py:10,115-140` |
+| Fio do colaborador | Produtor de histórico mensal. `app/inteligencia/resumo.py:36-38` |
+| Inteligência, agregado, HE e PDF | Carga dos respectivos relatórios. `app/inteligencia/views.py:116-126,388-399,538` |
+| Alertas e scores financeiros | Carga dos comandos existentes. `app/inteligencia/management/commands/gerar_alertas.py:132`, `app/inteligencia/management/commands/calcular_scores.py:88` |
+
+A pendência deve ser carregada antes de agregar, contar ou ordenar por horas. Ocultar somente o número na última coluna deixaria os agregados e rankings usando a informação antiga. `app/folha/services/ranking_he.py:111-157`, `app/ponto/services/fechamento_lista.py:52-122`.
+
+A exaustividade fora dos caminhos identificados pelo censo e pelos anexos permanece [nao verificado].
+
+## 4. CONTRATO DE ENTRADA DE `conta_pendente`
+
+| Elemento | Desenho proposto |
+|---|---|
+| Fonte | `EventoCelula.pedido_recalculo` e `recalculado_em`. `app/escala/models.py:2027-2028` |
+| Unidade | Empresa, colaborador, mês e ano da competência atingida. `app/ponto/services/fechamento.py:2010,2398-2410` |
+| Universo | Pessoas alcançadas por pedido financeiro sem baixa, inclusive sem mensal gravado. `app/ponto/portas/celula.py:1748-1768` |
+| Exclusão | Eventos ordinários com `pedido_recalculo=None` e pedidos financeiros com `recalculado_em` preenchido. `app/chamados/reconciliador.py:1699-1701` |
+| Pendente vivo | Pedido sem baixa financeira e com menos de cinco tentativas. `app/chamados/reconciliador.py:1542,1582` |
+| Pendente morto | Pedido sem baixa financeira e com cinco ou mais tentativas. Continua pendente para apresentação e aprovação. `app/chamados/reconciliador.py:1585-1594` |
+| Em execução | Continua pendente até o commit da lavra e da baixa. O modelo atual não possui estado individual de execução. `app/escala/models.py:2020-2028` |
+| Outros efeitos pendentes | Pedido com baixa financeira e processamento geral incompleto fica fora da pendência financeira. `app/chamados/reconciliador.py:1700-1733` |
+
+Interface proposta: receber em lote os pares de empresa, pessoa e competência e devolver um mapa com presença de pendência, quantidade viva e quantidade esgotada. A mesma resposta serve para aprovação, marca, alarme e medida da porta. A estrutura existente permite a distinção pelos campos citados. `app/escala/models.py:2020-2028`.
+
+**Uma consulta por página ou ato.** Carregar todos os pedidos relevantes dos IDs do recorte, de uma vez. Resolver as competências legadas com os colaboradores e empresas já carregados. Os leitores recebem o mapa, inclusive os produtores que chamam outros produtores. `app/folha/export.py:927-939`, `app/ponto/services/fechamento.py:2010`.
+
+Para os pedidos novos, guardar no JSON a identidade original da empresa, competência atingida, batida, dias julgados, autoria e motivo. `EventoCelula.data` conserva a data da célula representante. A caixa JSON existente comporta os campos adicionais. `app/escala/models.py:2020-2028`, `app/ponto/portas
+
+[truncado em 20000 de 44702 caracteres]
 
 ## 26/12 14:18 · sessao 1c2da1ff3d62 · PILHA-DA-BATIDA-RECALCULO-INLINE · verificador · origem=Code
 
@@ -2496,22 +2718,4 @@ As demais referências, campos seguros da sonda e condições de recorrência fo
 
 **9. Volta.** Há padrão de configuração persistente com `ParametroSistema`, e switch já consumido sem modificar settings de processo. A tela atual é somente leitura. Proposta de porta autorizada e auditada para a nova chave, que retorna novos registros ao inline preservando consulta, guarda e dreno de pedidos anteriores. `app/core/models.py:187-213`, `app/core/regua_cct.py:430-448`, `app/core/views_config.py:483-504`. Implementação [nao verificado].
 
-## 26/12 13:03 · sessao ad75bfeb9008 · - · - · origem=Ronald (tmux)
-
-- A origem dos cinco deltas de +0,60 minuto na rubrica de atraso inclui uma diferença comprovável na ordem do arredondamento. D conserva a soma bruta das horas de atraso e saída antecipada, enquanto M arredonda cada componente antes de compor o evento. Os componentes arredondados concordam nas cinco linhas individuais de x_1. A existência de mudanças nos minutos brutos por dia ainda está [a medir]. `app/ponto/services/dia_pago.py:23-24,278-283,836-872`, `app/ponto/services/fechamento.py:1286-1287`, `app/folha/export.py:401-417,465-466`.
-- A decomposição diária dos insumos de M pode ser obtida em memória usando `sys.settrace` para capturar as variáveis do fechamento na linha 1395 e interromper `lavrar()` na linha 380, antes da transação persistente, com acesso aos objetos diários ainda não gravados em `novas`. Essa projeção usa a distribuição real e deve ser reconciliada com o M mensal, expondo separadamente eventual resíduo de arredondamento. `app/ponto/services/fechamento.py:1395,1469-1506`, `app/ponto/services/dia_pago.py:350-380`.
-- O caminho histórico da competência 10 e o caminho de 11 em diante têm tratamentos distintos do feriado. A célula conserva o estado `trabalha`, enquanto a natureza do feriado é consultada no cadastro corrente. Mudanças retroativas podem modificar uma jornada inteira, inclusive 441 minutos. A causa de col951 permanece [a medir]. `app/ponto/calculador/regras.py:418-450`, `app/escala/models.py:1529-1554`, `app/ponto/services/cadastro_futuro.py:70-96`.
-- O feriado não possui carimbo próprio de criação. Pode-se obter a data do registro de auditoria quando disponível. `app/core/models.py:5-27,285-316`, `app/core/views_config.py:75-94`.
-
-## 26/12 13:03 · sessao fbda91bf691d · - · - · origem=Ronald (tmux)
-
-- Batidas apuráveis e seu dia de jornada vêm de `batidas_apuraveis()` e `dia_das_batidas()`. A consulta por PK conserva a cauda do turno e permite exibir `timezone.localtime(timestamp)`. `app/ponto/turnos.py:2997-3028,3041-3069`; `CLAUDE.md:127-128`.
-- Célula fornece `trabalha`, marcos pelo método `CelulaDia.marcos_presentes()`, `gerada_em`, `regenerada_em`, `editada_em` e `dna_anterior`. O DNA anterior representa somente a última versão substituída. `app/escala/models.py:1816-1889`.
-- O cadastro `Feriado` carece de campo de criação. A data pode estar em `LogAuditoria`, filtrando por modelo, PK e ação `criar`, mas a importação automática usa `get_or_create()` sem essa trilha. Se ausente, a criação fica [nao verificado]. `app/core/models.py:5-30,285-315`; `app/core/views_config.py:83-95,135-153`.
-- A alteração de feriado regenera somente células estritamente futuras, com `recalculo=False`. O recálculo de competência passada pode, portanto, consumir calendário atual junto a uma célula anterior. `app/core/signals.py:29-43`; `app/ponto/services/cadastro_futuro.py:70-96`; `app/core/feriados.py:135-169`.
-- Ausências da folha vêm de `ausencias_do_periodo(c,dia,dia,para='folha')`. Datas, estado, minutos e intervalo podem ser impressos sem descrição. `app/ponto/turnos.py:2604-2630`; `app/ponto/models.py:749-778,815-829`.
-- Decisões HE podem ser consultadas com suas datas de decisão, atualização e revogação. Atos da pergunta vinculada ao dia podem ser consultados por `pergunta__colaborador` e `pergunta__data_evento`, imprimindo `ato` e `ato_em`. `app/ponto/models.py:1352-1398`; `app/chamados/models.py:3026-3036,4816-4855`.
-- D carrega a data da última lavratura, pois a operação exclui e recria suas linhas. G fornece `derivado_em`, `criado_em`, `atualizado_em`, `aprovado_em`. `derivado_em` é o carimbo específico do cálculo, podendo tornar-se nulo após invalidação. `app/ponto/services/dia_pago.py:379-381`; `app/ponto/models.py:385,459-484`.
-- O mesmo envelope de x_2 usa role `leitor`, tenant `juliani`, montagem somente leitura e configuração da sombra. As proteções incluem GRANT SELECT e `default_transaction_read_only`. `bin/sonda_leitura.sh:142-180,235-240`.
-
-_7133 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7135 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
