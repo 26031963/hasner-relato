@@ -19605,6 +19605,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**26/12 17:55:14 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:66931c1047 (262 car., na trilha privada)
+
 **26/12 17:32:23 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:d25fa278c9 (7870 car., na trilha privada)
 
 **26/12 17:13:28 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:f4b1df59d7 (230 car., na trilha privada)
@@ -24215,6 +24217,7 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 17:39 colhido HAIKU-OPERADOR-PERGUNTA p9/volta/r.rc (17:31 rc=0): suite inteira verde em a753c1198, 22202 testes. Faltam os defeitos plantados (p9/mr) e a releitura do Codex (p9/verif), que larga depois deles
 - 17:45 GESTAO-DE-CAMPO-PAGINA-UNICA lote 1: quatro testes novos caem no codigo certo por forma (cobram o nome da coluna no ORDER BY, e o Django escreve a posicao dela). A trava sai na ordem certa. O conserto dos dois sitios foi para o pedido do lote 2, relargado antes de abrir; l1/r1 vai fechar vermelho por isso
 - 17:49 colhido CHAMADO-INTERNO-NA-GAVETA-DO-COLAB c1/volta/r.rc (17:48 rc=0): suite inteira verde no commit que pousa, 22098 testes. Falta so a bateria de selos de host para o pouso abrir
+- 17:56 HAIKU-OPERADOR-PERGUNTA: a cadeia da juncao com a PWA esta pronta (p10/monta.py, ensaiada fora do lugar); so falta a releitura do Codex liberar. A base e escolhida na hora: a fatia 1 do CHAMADO-INTERNO, ou o registro do ESMERIL se a janela dele abrir primeiro
 - 16:10 colhido, no ar: os selos sairam da VM as 16:09 e cinco pedidos ao Codex largaram: as duas conferencias, brief_v3a, o construtor da PWA e a sonda dos nao lidos
 - 04:21 CENTRAL-DE-ACAO-GAVETA: 8 dos 18 primeiros mutantes sobrevivem (a02, a04, a06, a07, a09, a10, b01, b03), a maioria de permissao: o codigo recusa, falta teste que prove, e o pronto do aval cobra a prova. A primeira leitura do verificador foi segurada antes de largar (superado CENTRAL-DE-ACAO-GAVETA p4/verif_v3/r.rc (04:21 rc=9)); com o placar dos 80, uma parte (k) so de testes no Codex, e so entao a leitura. Nao gasta volta do teto: a primeira leitura ainda nao houve.
 - 00:52 (26/12) DESPACHO CHEGOU-E-VIU-DOIS-PONTOS-2612-0055: conferencia -> Codex verificador (andando) | volta -> Codex construtor, em copia nova sobre a SUPERVISORES 0da974207 | verificador -> Codex | leitura final -> outro opus
