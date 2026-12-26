@@ -1,7 +1,181 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 05:39** · publicado em **26/12/2026 05:48** (UTC-3)
+> Ultima resposta processada: **26/12/2026 06:41** · publicado em **26/12/2026 06:42** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 06:41 · sessao c580112561e8 · PERGUNTA-CHEGOU-E-VIU · verificador · origem=Code
+
+RESUMO: vermelho | divergencias 1 | observacoes 10 | proximo: acertar D2 no item (2) e liberar os demais | onde: CLAUDE.md:177
+
+## DIVERGENCIA
+
+### D1 — Item (2), alcance da leitura final pelo opus
+
+**Aval:** “opus final so se o diff cair em mao unica”.
+
+**Regra viva:** “revisao do Codex, opus final, mutante e censo obrigatorios em mao unica, concorrencia, schema ou multi-tenant”. (`CLAUDE.md:177-178`, `.claude/skills/cura-e-selos/SKILL.md:53-57`)
+
+O juiz `mao_unica` classifica caminhos, arquivos apagados, autoridades registradas e cláusulas pétreas. Ele não identifica toda mudança de concorrência ou isolamento entre tenants pela semântica do código. (`bin/mao_unica.py:26-39`, `bin/mao_unica.py:233-292`)
+
+**Saída:** escrever “verificação final do Codex sempre; opus final nos casos exigidos pelo PRINCIPIO 7b”.
+
+**Segura somente o item (2).** O item (3) conserva sua dependência do pouso do (2). Os demais seguem nos limites do próprio aval. (`CLAUDE.md:191-192`, `app/docs/CORTES.md:2114`)
+
+## OBSERVACAO
+
+### O1 — Item (1), compatibilidade das duas horas
+
+A emenda cabe nos avais anteriores. O caso em que chegou está vazio já tem resposta expressa: “Se chegou estiver vazio, recebe a mesma hora”. (`app/docs/CORTES.md:1999-2000`)
+
+| Ordem de gravação | Resultado exigido |
+|---|---|
+| Chegou 07:03, depois acesso de apareceu às 07:02 | 07:03 / 07:03 |
+| Primeiro acesso já mostra a pergunta às 07:02 | 07:02 / 07:02 |
+| Apareceu é gravado antes de existir chegou | Viola o registro conjunto exigido pelo aval anterior. |
+
+As duas primeiras situações são compatíveis com a imutabilidade das primeiras horas. (`app/docs/CORTES.md:1997-2002`, `app/docs/CORTES.md:2073-2074`)
+
+Há uma corrida que o RED proposto deve cobrir. O acesso de apareceu lê chegou vazio às 07:02, outro aparelho grava chegou 07:03 e o primeiro tenta gravar apareceu 07:02 usando a leitura antiga. A comparação precisa considerar o valor efetivamente gravado no momento da escrita, preservando os campos já preenchidos e a linha única, sem travar `PerguntaDisputa`. (`app/docs/CORTES.md:2073-2074`, `CLAUDE.md:26-28`)
+
+Isso é resolvível dentro do aval. A implementação concorrente permanece [nao verificado].
+
+### O2 — Item (1), teste em folha e teto [nao verificado]
+
+A exceção expressa permite corrigir somente `app/folha/tests/test_os6_botao_do_dia_c2.py`. O arquivo realmente monta um fio de teste por substituição de dependências. (`app/folha/tests/test_os6_botao_do_dia_c2.py:176-182`)
+
+Continua sendo mão única, inclusive por tocar `folha/tests/`. A classificação não dispensa arquivos de teste desse caminho. (`bin/mao_unica.py:26`, `bin/mao_unica.py:233-243`)
+
+O novo teto emenda expressamente o anterior. A volta nova cabe ao Codex, conforme CODEX-VOLTOU. Permanecem RED, mutantes, inteira, selos e opus final. (`app/docs/CORTES.md:2059`, `app/docs/CORTES.md:2077-2081`)
+
+### O3 — Item (2), D1 e D3
+
+- **D1 fecha a pendência.** Carregamento visível e controle travado atendem à L5. O componente exigido é `hx-disabled-elt`, `hx-indicator` e `.rot-parado`/`.rot-correndo`. (`app/docs/LEIS-UI.md:56-66`)
+- **D3 fecha a pendência.** A unidade é caso, mesmo quando a lista agrupa por pessoa. Cada linha representa um caso mais seus Outros casos. Com motivo selecionado, o universo correspondente é o daquele motivo. (`app/chamados/services/resolver.py:121-133`, `app/docs/LEIS-UI.md:12-21`)
+
+D2 resolve a ausência da verificação final do Codex, com a ressalva da divergência acima. (`.claude/skills/cura-e-selos/SKILL.md:55-57`)
+
+### O4 — Item (3), alcance da fatia 1
+
+A fatia cabe sem migration e sem modificar `ponto/` ou `folha/`, dentro do seguinte recorte.
+
+| Ganho | Escopo |
+|---|---|
+| Reutilizar julgamento do histórico por pessoa | Cabe no leitor existente. `app/chamados/juizes.py:177-235` |
+| Reaproveitar cargas da vida das perguntas | Cabe. `app/chamados/juizes.py:2718-2753` |
+| Reduzir ordenação dispensável | Cabe, preservando a ordem dos consumidores. `app/chamados/services/painel.py:96-117` |
+| Encurtar o histórico julgado pelo pareador | Fora. `app/ponto/turnos.py:3154-3247` |
+| Eliminar consultas individuais e trabalho dispensável da HE | Fora. `app/ponto/services/gestao_he.py:61-66`, `app/ponto/services/gestao_he.py:397-435`, `app/ponto/services/gestao_he.py:459-493` |
+
+A construção da tabela e do escritor das fatias seguintes continua dependendo de novo aval. O contrato foi registrado como entregue, ainda sem construção. (`app/docs/BACKLOG.md:3049`)
+
+### O5 — Item (3), corte antecipado do GPS
+
+O corte pode funcionar como seleção conservadora das perguntas ao juiz. A decisão definitiva do dia precisa continuar vindo de `dias_do_fato`. (`CLAUDE.md:14-16`, `app/chamados/juizes.py:177-235`)
+
+A ressalva é importante. A própria `janela_com_pad` admite batidas de turnos que ultrapassam sua vizinhança, e o histórico pode carregar efeitos de saídas órfãs por vários dias. Uma folga arbitrária não demonstra equivalência. (`app/ponto/turnos.py:1848-1859`, `app/ponto/turnos.py:3041-3063`)
+
+A prova precisa conservar:
+
+- Dias e chaves dos casos, inclusive os sem dia.
+- A competência e a classificação de folha paga.
+- Contadores, motivos, ordem e paginação.
+- Pedido, batida retratada e os demais degraus do juiz do chamado.
+
+(`app/chamados/juizes.py:89-175`, `app/chamados/services/resolver.py:76-133`)
+
+Como o aval condiciona o ganho à igualdade caso a caso, a tentativa cabe. A existência de uma folga suficiente permanece [nao verificado].
+
+### O6 — Item (4), nomes na VM e regra da pausa
+
+O arquivo nominal restrito à VM é compatível com o corte DIA-LISTA-UNICA-AO-DP-V3-2312-0935, que proíbe mandar a lista para fora da VM com nome de pessoa. (`app/docs/CORTES.md:1549-1559`, `CLAUDE.md:159`)
+
+A tolerância escrita confere literalmente com a L-031, complemento:
+
+> “suprimido de ate 10 min NAO indeniza; acima de 10 min indeniza o suprimido INTEIRO”.
+
+(`app/docs/LEIS.md:80`, `app/docs/CORTES.md:1059`)
+
+O devido deve respeitar o cadastro e o piso aplicável. Os 70 minutos da col911 são coerentes com essa regra. A exceção SDF continua valendo onde houver o cadastro exigido, conforme a L-031. (`app/ponto/motor_calculo_v2.py:2129-2151`, `app/docs/LEIS.md:81`)
+
+### O7 — Item (4), portão da etapa 1
+
+O portão é mensurável em memória, na sombra, conforme já autorizado pelo CODEX-VOLTOU. (`app/docs/CORTES.md:2061`)
+
+São três condições cumulativas, conforme o texto fornecido em `x_1_aval.txt:19-20`:
+
+1. Os 28 dias conhecidos apresentam a pausa devida pela lei.
+2. Cada outro dia alterado na frota tem fundamento na lei.
+3. As jornadas já corretas dentre os 125 dias permanecem corretas.
+
+É preciso fixar os valores em segundos ou na precisão original, inclusive na fronteira dos dez minutos. A prova deve chamar a função real e aplicar a regra ao cadastro e às batidas. (`CLAUDE.md:29-30`, `app/docs/LEIS.md:80`)
+
+O portão serve à escolha do candidato antes do novo aval. A certificação da futura construção e do contrato de cálculo exige também a bateria pela regra e as propriedades fixas da L-114. (`app/docs/LEIS.md:159`, `CLAUDE.md:39-49`)
+
+### O8 — Conferência dos números de impacto
+
+| Item | Conferência |
+|---|---|
+| (1) | Herda 0 colabs, 0 min e nenhuma competência afetada pela correção. A obra original alcançava 553 pessoas. `app/docs/CORTES.md:1995,2079` |
+| (2) | 581 colabs, 0 min, conforme o aval anterior. `app/docs/CORTES.md:2116` |
+| (3) | 581 colabs é a referência da sonda anterior. O contrato fornecido menciona outra medida, de 556 pessoas com casos. Igualdade entre os universos [nao verificado]. |
+| (4) | 17 pessoas, 27 dias, 1.585 min pagos e 12,4 devidos. Excedente de 1.572,6 min, arredondado para 1.573. `x_7_pausa_mesmo_dia.md:7-35` |
+
+A distribuição recalculada da tabela fornecida é:
+
+| Competência | Dias | Pessoas | Pago a mais (min) |
+|---|---:|---:|---:|
+| 09/2026 | 11 | 7 | 612,6 |
+| 10/2026 | 1 | 1 | 60 |
+| 11/2026 | 5 | 5 | 300 |
+| 12/2026 | 9 | 7 | 540 |
+| 01/2027 | 1 | 1 | 60 |
+
+Fonte: `x_7_pausa_mesmo_dia.md:7-35`. Pessoas podem repetir entre competências.
+
+A col788 acrescenta uma 18ª pessoa, um 28º dia e 12min27s de indenização faltante. Convém identificar os 1.573 minutos expressamente como excedente dos 27 dias, pois representam somente um sentido da diferença. (`x_7_pausa_mesmo_dia.md:35-37`, `CLAUDE.md:29-30`)
+
+### O9 — ORDEM
+
+Cabe **sem movimentar o marcador**, entendendo a sequência do aval como a ordem das obras que ele responde, subordinada às precedências da ORDEM VIVA. (`app/docs/BACKLOG.md:8-10`, `app/docs/CORTES.md:938-945`)
+
+A cópia registra FOLHA-GESTAO, GESTAO-DE-CAMPO-SUPERVISORES e PISTA-PESO como fechadas. A sequência PERGUNTA → GAVETA → LISTA → velocidade respeita as dependências registradas. (`app/docs/BACKLOG.md:2949,3048-3049,3052,3055-3058`)
+
+A etapa 1 da DIA respeita a reserva da sombra para os pousos e a precedência da medida da PILHA. (`app/docs/CORTES.md:2062-2063`)
+
+### O10 — Proibido, Pronto e demais cortes vivos
+
+Encontrei quatro cortes adicionais pertinentes, sem oposição ao escopo autorizado nesta etapa.
+
+| Corte | Consequência |
+|---|---|
+| TOLERANCIA-INTRA-10-2112-2345 | Confirma os dez minutos. `app/docs/CORTES.md:1059` |
+| DIA-LISTA-UNICA-AO-DP-V3-2312-0935 | Conserva nomes na VM e separa os donos dos casos. `app/docs/CORTES.md:1549-1559` |
+| DIA-POR-CAUSA-V3-2212-1300 | A cura do dia deve respeitar as autoridades e os limites do motor. `app/docs/CORTES.md:1265-1288` |
+| POUSO-REGRAVA-2212-1900 | O futuro aval de construção e pouso da DIA deverá tratar a regravação das competências elegíveis. `app/docs/CORTES.md:1342` |
+
+O Proibido atual permite a correção da migration existente da PERGUNTA, expressamente autorizada antes, e mantém vedadas migrations novas. (`app/docs/CORTES.md:2073`)
+
+O Pronto herdado conserva os portões de cada obra. A alteração do item (2) precisa da correção de D2. L-010 continua exigindo registro do aval e das obras, L-096 exige cura na fonte quando aplicável e L-117 proíbe lei nova por iniciativa do fabricante. (`app/docs/LEIS.md:68,116,140`)
+
+## NAO VERIFICADO
+
+- Registro do QUATRO-RESPOSTAS-2612-0620 na árvore viva. O literal foi fornecido no anexo. [nao verificado]
+- Implementação da PERGUNTA nas cópias p6/p7, resultados das suites, frequência da corrida das horas e medida de acesso Android. [nao verificado]
+- Economia efetiva da fatia 1, limite seguro do pré-recorte GPS e desempenho após pouso. [nao verificado] [nao verificado]
+- Os cinco casos de dia errado, os 125 dias completos da `ficha_mudadas`, as leituras cegas individuais e os TXT da competência 09. Os anexos descrevem esses resultados, mas os artefatos originais não estão disponíveis. [nao verificado]
+- Cadastro e enquadramento SDF de cada pessoa da tabela. [nao verificado]
+- Rearme do B3 da V3 executado no terminal do Ronald e a respectiva trilha. [nao verificado]
+
+**Destino:** item (1) segue. Item (2) aguarda a correção de D2. Item (3) espera o pouso do (2). Item (4) segue com a lista ao DP e a seleção do candidato na sombra, até o novo aval de construção. (`app/docs/CORTES.md:2061-2063,2114`, `CLAUDE.md:177`)
+
+## 26/12 06:38 · sessao 42406a0a5f8e · HAIKU-OPERADOR-PERGUNTA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir RED e mutantes | onde: app/core/tests/test_ia_catalogo.py:691, app/core/tests/test_ia_catalogo_chat.py:198
+
+- c03: as duas frases completas vinculam cada percentual à escala correspondente. Substituir `casa_hoje` por `casaria` viola a asserção da linha 691.
+- d09: retirar `pk__in=refs` de app/core/views_ia.py:941 viola `svc.assert_called_once()` em app/core/tests/test_ia_catalogo_chat.py:212.
+- Resposta nova e ausência de pendência provadas nas linhas 216–217. Escolha válida pelo nome provada nas linhas 219–224.
+- RED, mutantes e suíte aguardam execução pelo Code [nao verificado]. [nao verificado]
 
 ## 26/12 05:39 · sessao b4539e602414 · CENTRAL-DE-ACAO-GAVETA · construtor · origem=Code
 
@@ -1033,247 +1207,4 @@ Partes e e f enviadas ao agente principal, com 32 mutantes e unicidade literal c
 
 A obediência do modelo às regras de assunto e de instruções presentes na pergunta permanece [nao verificado] (mensageria/nucleo/catalogo.py:51,64-68). A suíte usa um modelo simulado (mensageria/nucleo/tests/test_catalogo.py:106-119).
 
-## 26/12 04:28 · sessao 5c7646f7deb8 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
-
-RESUMO: achado | proximo: revisar o contrato pela opcao A e fechar a classificacao do impacto | onde: app/docs/CORTES.md:2061
-
-## 1. Divergências pela lei viva
-
-A medida concluiu os 27 casos com **11 linhas de erro, distribuídas por sete casos e quatro pessoas**. Entretanto, duas divergências decorrem da forma como a sonda exige uma única jornada fechada por dia. (x_1_medida.txt, x_5_sonda.py.txt, função `conferir_A`.)
-
-### Os 14 casos de dia e jornada
-
-**Passaram na sonda:** 162, 163, 164, 165, 205, 206 e 207. O resultado atende à atribuição do dia pela L-085. (`app/docs/LEIS.md:119`, x_1_medida.txt.)
-
-| Caso | Jornada pedida pela lei e pelas marcas | Resultado do candidato | Causa e classificação |
-|---|---|---|---|
-| 86 | 14/11, 18:31–06:33, com pausa 04:30–05:30 | Conservou dois turnos. Atribuiu o segundo a 15/11. | A ata marcou 04:30 como saída. A guarda `not borda_ata` da linha 1339 do patch impede a reunião quando essa saída é borda externa. Defeito frente ao alcance pretendido pelo contrato. O sinalizador exato de borda está [nao verificado]. `app/ponto/turnos.py:895,1474` |
-| 96 | 10/11, 21:54–06:00, com possível pausa 03:35–04:31 | Fechou às 04:31 e deixou 06:00 como entrada aberta do dia 11. | A ata respondeu E e S nas marcas intermediárias. O ramo de inversão exige abstinência da ata, nas linhas 1358–1363 do patch. **Limite declarado do contrato e gabarito a conferir.** `app/docs/LEIS.md:121,158` |
-| 98 | 19/12, 21:30–07:00, com possível pausa 03:08–04:30 | Fechou às 04:30 e deixou 07:00 como entrada aberta do dia 20. | Mesma restrição do caso 96. **Limite declarado e gabarito a conferir.** `app/ponto/turnos.py:895,1389` |
-| 203 | 17/12, 19:35–05:00, pausa 00:00–01:00 | Conservou a cauda 01:00–05:00 no dia 18. | Mesmo impedimento provável do caso 86. A sequência das noites seguintes reforça a continuidade. **Defeito do candidato frente ao contrato.** `app/ponto/turnos.py:1474,1497` |
-| 204 | Jornada de 18/12, 19:34–05:00 | Reuniu corretamente as quatro marcas, mas permaneceu a cauda da jornada de 17/12 no mesmo dia. | A sonda exige `len(candidatos) == 1`. **Erro herdado do 203 e gabarito da sonda a corrigir para avaliar a jornada específica.** `app/docs/LEIS.md:119` |
-| 325 | 18/12, 23:51–09:23, pausa 05:16–06:16 | Reuniu corretamente a jornada. Permaneceu outro turno, 06:02–09:24, atribuído a 18/12. | **Gabarito a conferir.** A L-085 exige o dia correto de cada jornada. A origem do outro turno está [nao verificado]. `app/docs/LEIS.md:119,155` |
-| 326 | 20/12, 23:36–09:21, pausa 06:05–07:05 | Conservou o segundo trecho no dia 21. | Mesmo impedimento provável da borda da ata dos casos 86 e 203. **Defeito frente ao contrato.** `app/ponto/turnos.py:895,1474` |
-
-Fonte das marcas e dos resultados da tabela: x_6_dias_dos_quatro.txt, respectivas fichas `CASO_*_atual` e `CASO_*_candidato`. A continuidade real dos três casos em conflito com a borda da ata ainda requer a conferência do DNA e da origem da marca. (`app/docs/LEIS.md:119,121,124`.)
-
-**Ressalva dos casos 96 e 98:** a L-115 torna a última batida uma saída posicional quando há pausa fechada anteriormente. As marcas sugerem essa figura, mas a ata respondeu papéis incompatíveis e nenhuma pausa crua apareceu. A confirmação da pausa pela regra está [nao verificado]. (`app/docs/LEIS.md:121,158`.)
-
-### Os outros 13 casos
-
-A sonda apresentou a mesma conta diária no atual e no candidato. Ela não emite erro quando esses valores divergem do gabarito. Portanto, os 13 ficaram **sem correção demonstrada**. (x_5_sonda.py.txt, `conferir_B`.)
-
-| Caso | Gabarito → candidato, em minutos | Lei |
-|---|---|---|
-| 359 | Trabalhado 412 → 410,72; atraso 23 → 23,94 | `LEIS.md:121` |
-| 384 | Trabalhado 529 → 527,96 | `LEIS.md:80,121` |
-| 385 | Trabalhado 475 → 471,02 | `LEIS.md:80,119` |
-| 394 | Trabalhado 605 → 604,94 | `LEIS.md:80,121` |
-| 397 | Trabalhado 421 → 420,90 | `LEIS.md:119,158` |
-| 418 | Atraso 5 → 47,26; antecipada 0 → 29,72 | `LEIS.md:113,158` |
-| 421 | Trabalhado 285 → 239,74 | `LEIS.md:121,158` |
-| 444 | Trabalhado 282 → 274,16; atraso 138 → 84,40 | `LEIS.md:113,119,158` |
-| 446 | Trabalhado 347 → 338,85; antecipada 61 → 60,23 | `LEIS.md:119,121` |
-| 455 | Trabalhado 263 → 203,17; antecipada 157 → 0 | `LEIS.md:113,158` |
-| 461 | Trabalhado 637 → 693,35; atraso 23 → 0 | `LEIS.md:113,119` |
-| 476 | Trabalhado 559 → 420,10 | `LEIS.md:113` |
-| 502 | Trabalhado 531 → 441,49 | `LEIS.md:113` |
-
-Fonte: x_1_medida.txt, `LEI` e `CONTA_DOS_PERIODOS`. As referências abreviadas são de `app/docs/LEIS.md`.
-
-Os casos 394 e 397 coincidem aproximadamente com o gabarito em minutos inteiros. Para os demais, faltam os turnos, os marcos previstos e as pausas efetivamente reconhecidas para atribuir cada divergência à sua causa. [nao verificado]
-
-Há ainda uma incompatibilidade no candidato. Ele usa o teto de jornada prevista mais quatro horas como condição de reunião, embora o corte vigente transforme esse teto em aviso, conservando o limite de 26 horas e os separadores por classe. (`app/ponto/turnos.py:73-88`, linha 1346 do patch, `app/docs/CORTES.md:860`, `app/docs/PROMPTS.md:2852`.)
-
-## 2. Alcance contra o atual
-
-**31 pessoas distintas** nas cinco competências, correspondendo a 43 ocorrências pessoa-competência. Dessas, 29 pessoas apresentam alteração em eventos de folha. (x_1_medida.txt, `PESSOAS_MUDADAS candidato_menos_atual`, `app/folha/export.py:451-461`.)
-
-Valores em minutos, com delta líquido e absoluto por rubrica.
-
-| Competência | Pessoas distintas | Pessoas com evento alterado | Adicional noturno | HE 50% | HE 100% | Atraso + antecipada | Intra indenizada |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| 2026-09 | 11 | 10 | 0 | −250,8 | −60,0 | −38,4 | −591,6 |
-| 2026-10 | 6 | 5 | 0 | 0 | 0 | −83,4 | −60,0 |
-| 2026-11 | 8 | 8 | +448,8 | +16,2 | 0 | −253,2 | −120,0 |
-| 2026-12 | 14 | 14 | −924,6 | +61,8 | 0 | −132,0 | −348,6 |
-| 2027-01 | 4 | 4 | −308,4 | +64,8 | 0 | +156,6 | 0 |
-
-| Competência | Soma absoluta dos eventos | Horas trabalhadas, delta / absoluto |
-|---|---:|---:|
-| 2026-09 | 942,0 | −641,4 / 719,4 |
-| 2026-10 | 143,4 | 0 / 0 |
-| 2026-11 | 1.078,2 | +403,2 / 403,2 |
-| 2026-12 | 2.377,8 | −1.566,0 / 1.699,2 |
-| 2027-01 | 787,8 | −405,0 / 405,0 |
-
-Fonte das duas tabelas: x_1_medida.txt, `IMPACTO candidato_menos_atual`. A soma absoluta dos eventos é **5.329,2 minutos**, considerando as rubricas da folha sem repetir seus campos de origem. (`app/folha/export.py:398-417,451-461`.)
-
-### Direção pela lei
-
-| Competência | Jornada aproximada da lei | Jornada comprovadamente piorada | Direção financeira sem comprovação |
-|---|---|---|---:|
-| 2026-09 | [nao verificado] | [nao verificado] | 11 pessoas |
-| 2026-10 | [nao verificado] | [nao verificado] | 6 pessoas |
-| 2026-11 | [nao verificado] | [nao verificado] | 8 pessoas |
-| 2026-12 | col382, col474, col922, em parte | [nao verificado] | 14 pessoas |
-| 2027-01 | col474 | [nao verificado] | 4 pessoas |
-
-O anexo prova melhorias de atribuição de jornada nesses casos, mas não discrimina os minutos mensais devidos pela lei para cada pessoa e dia. As demais junções precisam da conferência de continuidade real. (x_1 e x_6, `app/docs/LEIS.md:119,124,155`.)
-
-A coluna `atual_menos_gravado` existe e mede a diferença entre o recálculo atual e o fechamento armazenado. (x_5_sonda.py.txt, `medir_empresa`.)
-
-## 3. Competência exportada — 2026-09
-
-Todas as 11 pessoas afetadas pertencem às empresas exportadas 2 e 3. (x_1_medida.txt, `COMP_EMP` e `PESSOAS_MUDADAS`.)
-
-| Empresa | Pessoas |
-|---|---|
-| 2 | col243, col263, col438, col789, col820, col840, col859, col924, col926 |
-| 3 | col769, col911 |
-| 4 | Nenhuma alteração identificada |
-
-As diferenças nos eventos potencialmente exportáveis foram:
-
-| Evento | Pessoas | Delta / absoluto, min |
-|---|---|---:|
-| HE 50% | col243, col789, col840 | −250,8 / 250,8 |
-| HE 100% | col789, col840 | −60,0 / 60,0 |
-| Intrajornada indenizada | col263, col438, col769, col789, col840, col911, col926 | −591,6 / 591,6 |
-| Desconto de pontualidade | col820, col924 | −38,4 / 39,6 |
-
-Fonte: x_1_medida.txt, `IMPACTO 2026-09 candidato_menos_atual`, `app/folha/export.py:451-461`.
-
-A comparação do TXT apresentou `valor_moveu = 0` nas três empresas, tanto para o atual quanto para o candidato. Apresentou também 155, 52 e 7 matrículas com diferença de presença no arquivo, respectivamente. (x_1_medida.txt, `TXT_PORTA`.)
-
-**Dinheiro comprovadamente errado já exportado: [nao verificado].**
-
-O contador `valor_moveu` compara somente matrículas presentes nos dois lados. Para concluir, faltam os valores efetivamente entregues, os valores devidos pela lei por pessoa e rubrica e a presença de cada uma dessas pessoas no TXT. (`app/folha/services/vigia_txt.py:130-147,159-174`.)
-
-## 4. Decisão pelo aval
-
-**O contrato deve continuar em discussão, condicionado à classificação do impacto.**
-
-A medida ultrapassa o limite de dez pessoas em setembro e dezembro, inclusive considerando apenas eventos de folha, com 10 e 14 pessoas respectivamente. A condição para reduzir automaticamente a obra à lista do DP ainda não está demonstrada. (`CLAUDE.md:250-269`, `app/docs/CORTES.md:856,2061`, x_1_medida.txt.)
-
-Há três ajustes necessários ao contrato:
-
-- **Rever as restrições do candidato** que deixam jornadas contínuas separadas e conferir a autoridade da ata nos casos 86, 96, 98, 203 e 326. (`app/docs/LEIS.md:119,121,158`.)
-- **Rever os gabaritos 204 e 325**, avaliando as marcas pertencentes à jornada examinada. (`app/docs/LEIS.md:119`, x_5_sonda.py.txt.)
-- **Classificar as junções adicionais e seus minutos pela causa**, preservando jornadas realmente distintas e o destino ao DP dos erros de batida e cadastro. (`CLAUDE.md:263-269`, `app/docs/LEIS.md:124,155`.)
-
-A opção A continua recomendada, com o teto de duas voltas estabelecido no contrato. A estratificação definitiva e o custo financeiro da cura estão [nao verificado]. A construção permanece proibida pelo aval vigente. (`app/docs/CORTES.md:2061,2065`.)
-
-## 5. Pergunta ao Ronald
-
-Hoje há jornadas com pausas atribuídas ao dia errado, em cinco pessoas identificadas no diagnóstico (x_2).
-A tentativa de correção muda valores de folha de 29 pessoas, envolvendo 5.329,2 minutos de rubricas (x_1).
-**A)** Autorizar até duas voltas para corrigir somente as jornadas comprovadas.
-**B)** Aceitar a reunião automática, com o impacto medido e o risco de unir jornadas distintas.
-**C)** Encaminhar os 17 casos de pessoas conhecidas ao DP, mantendo o cálculo atual.
-Recomendo A porque o alcance medido supera o limite de dez pessoas (`CLAUDE.md:269`).
-O custo em reais e o dinheiro errado já exportado estão [nao verificado]. Qual opção você aprova?
-
-## 26/12 04:18 · sessao 7320550db413 · HAIKU-OPERADOR-PERGUNTA · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar RED-CERTO, mutantes e volta intermediária | onde: app/core/tests/test_ia_catalogo_arquivo.py:82
-
-## Entrega por arquivo
-
-| Arquivo | Alteração |
-|---|---|
-| `app/core/intake.py:145` | Restauradas as duas listas de intenção de `fd7852d36` e retirado `por` de `pede_relatorio`. |
-| `app/core/ia_catalogo.py:695` | Formatos disponíveis, teto do PDF, projeção das tabelas e auditoria do formato baixado. |
-| `app/core/views_ia.py:888` | Registro dos dez últimos pedidos respondidos, com chave aleatória, escolhas e período resolvido. |
-| `app/core/urls.py:20` | Rota `core:ia_arquivo`. |
-| `app/relatorios/views.py:1430` | Geradores compartilhados de PDF e CSV, reutilizados pelo Gerador de colaboradores. |
-| `app/relatorios/views.py:1531` | Download autenticado, com nova consulta, autorização e auditoria estrita. |
-| `app/templates/core/_copiloto.html:143` | Botões PDF e CSV, validação da URL e restauração da conversa com os botões. |
-| `app/core/tests/test_ia_catalogo_chat.py:139` | Tabela de 20 frases para preservar as intenções anteriores. |
-| `app/core/tests/test_ia_catalogo_arquivo.py:82` | Testes de integração do arquivo e da autorização no clique. |
-| `app/core/tests/test_smoke_clique_ia_perguntar.py:231` | Testes de links seguros, download no Chromium e recarregamento da página. |
-| `app/relatorios/tests/test_builder_por_posto.py:108` | Comparação dos bytes do CSV e do texto do PDF, com e sem agrupamento. |
-
-As duas listas de intenção foram comparadas textualmente com `fd7852d36` e são idênticas. Os nove arquivos Python passaram por `ast.parse`, os três trechos JavaScript alterados ou acrescentados tiveram a sintaxe conferida e `git diff --check` passou.
-
-RED executado, mutantes mortos, Ruff, smoke executado e suíte verde [nao verificado]. [nao verificado]
-
-## Decisões de implementação
-
-- A porta GET ficou em `relatorios/views.py`, junto dos geradores. O selo existente de `core.views_ia` exige exatamente uma rota. A nova porta possui seus próprios testes de autorização (`app/core/tests/test_ia_perguntar_rbac.py:87`, `app/relatorios/views.py:1531`).
-- Uma consulta exclusivamente de conselho fica sem arquivo. Quando um pedido combina conselho com uma lista que contém linhas, o arquivo contém uma tabela de cada assunto (`app/core/ia_catalogo.py:695,705`).
-- Para uma consulta de escala sem período explícito, o dia da resposta também fica guardado, preservando a referência temporal no download do dia seguinte (`app/core/views_ia.py:904`, `app/core/ia_catalogo.py:903`).
-
-## RED esperado
-
-Os testes foram escritos antes da implementação. Os motivos abaixo dependem de certificação pelo Code [nao verificado]. [nao verificado]
-
-| Teste | O que acusa sem a cura | [nao verificado]
-|---|---|
-| `test_ia_catalogo_chat.py:139` | Ações indevidamente ampliadas pelos acentos e verbos da parte (d). Preposição `por` interceptando pedido de relatório. |
-| `test_ia_catalogo_arquivo.py:82` | Ausência dos arquivos, divergência das raízes oficiais, perda do tipo médico cadastrado, exposição de dados proibidos ou geração antecipada. |
-| `test_ia_catalogo_arquivo.py:143` | Formato indevido, botões em recusa, conselho isolado ou resposta sem linhas. |
-| `test_ia_catalogo_arquivo.py:162` | Arquivo entregue após revogação da ação. |
-| `test_ia_catalogo_arquivo.py:178` | Pessoa cuja visibilidade foi revogada aparecendo no download. |
-| `test_ia_catalogo_arquivo.py:188` | Reaproveitamento do universo antigo, inclusive nas consultas sem nomes. |
-| `test_ia_catalogo_arquivo.py:199` | Acesso por outra sessão, usuário sem ação, anônimo ou POST. |
-| `test_ia_catalogo_arquivo.py:211` | Chave vencida válida, botão antigo baixando outro pedido ou perda da escolha do homônimo. |
-| `test_ia_catalogo_arquivo.py:237` | Formato desconhecido aceito. |
-| `test_ia_catalogo_arquivo.py:244` | Seleção de colunas ignorada, assuntos misturados ou exposição de CPF e telefone. |
-| `test_ia_catalogo_arquivo.py:266` | PDF acima de 3.000 linhas ou contagem individual por assunto. |
-| `test_ia_catalogo_arquivo.py:289` | Arquivo entregue apesar de falha da auditoria. |
-| `test_ia_catalogo_arquivo.py:298` | Período relativo resolvido novamente no dia seguinte ou resultado guardado na sessão. |
-| `test_ia_catalogo_arquivo.py:322` | Consulta de escala deslocada para o dia do download. |
-| `test_builder_por_posto.py:108` | Gerador compartilhado inexistente ou alteração do CSV e do texto do PDF anteriores. |
-| `test_smoke_clique_ia_perguntar.py:231` | URL externa aceita, rótulo incorreto ou botões enviados no histórico textual. |
-| `test_smoke_clique_ia_perguntar.py:297` | Download ausente, navegação para outra página ou perda do botão ao recarregar. |
-
-## CSV do caso (c)
-
-Exemplo ilustrativo com nomes inventados, derivado da montagem de `app/core/tests/test_ia_catalogo_arquivo.py:82` e da projeção de `app/core/ia_catalogo.py:171`. Arquivo `ausencias_2026-12-26.csv`. Conteúdo efetivamente renderizado [nao verificado].
-
-```csv
-Relatório de ausências
-"Maria Silva, João Reis têm 2 lançamentos médicos, 3 dias, no período de 13/12/2026 a 22/12/2026. Por tipo: Atestado médico: 1 lançamento, 2 dias; Declaração especial: 1 lançamento, 1 dia. Aguardando documento: 0. Aguardando decisão: 1. Férias e rejeitadas ficam fora."
-Consultado no sistema em 26/12/2026 às 12:30.
-Pessoa,Tipo,Data,Data final,Dias,Dias no período,Situação,Documento
-João Reis — Jardim,Declaração especial,22/12/2026,—,1,1,Aguardando decisão do DP,Não
-Maria Silva — Jardim,Atestado médico,11/12/2026,14/12/2026,4,2,Aprovada,Sim
-```
-
-## Mutantes para certificação
-
-Vinte mutantes propostos. A execução e a morte de cada um permanecem [nao verificado].
-
-| Nº | Sítio | Antes → depois |
-|---|---|---|
-| 1 | `intake.py:145,167` | `('ferias',)` → `('ferias', 'férias')` e reinserir `lançar`, `lança `, `coloca ` e `coloque ` em `_PEDE_ACAO`. |
-| 2 | `intake.py:217` | Reintroduzir `por` entre os verbos de `pede_relatorio`. |
-| 3 | `ia_catalogo.py:697` | `if not any(...)` → `if False:`. |
-| 4 | `ia_catalogo.py:702` | Seleção dos formatos pedidos → `return ['pdf', 'csv'], ''`. |
-| 5 | `ia_catalogo.py:37` | `TETO_PDF = 3000` → `TETO_PDF = 3001`. |
-| 6 | `views_ia.py:906` | `dict(list(guardados.items())[-10:])` → `guardados`. |
-| 7 | `relatorios/views.py:1537` | Busca por `.get(chave)` → seleção do último pedido guardado. |
-| 8 | `relatorios/views.py:1553` | `escolhas=guardado['escolhas']` → `escolhas=None`. |
-| 9 | `views_ia.py:902` | `dict(pedido, periodo=resultado['periodo'])` → `pedido`. |
-| 10 | `ia_catalogo.py:903` | Referência temporal da escala → `dia_leitura = hoje`. |
-| 11 | `ia_catalogo.py:822` | Julgamento de cada ação → `faltam = []`. |
-| 12 | `ia_catalogo.py:840` | `get_colaboradores_visiveis(user)` → `Colaborador.objects.all()`. |
-| 13 | `relatorios/views.py:1529` | Retirar `@require_GET`. |
-| 14 | `relatorios/views.py:1544` | Validação de formato e chave → `if not guardado:`. |
-| 15 | `ia_catalogo.py:796` | `estrito=True` → `estrito=False`. |
-| 16 | `ia_catalogo.py:789` | `[formato_arquivo] if formato_arquivo else saida` → `saida`. |
-| 17 | `ia_catalogo.py:899` | Escolha das colunas solicitadas → uso de todas as colunas declaradas. |
-| 18 | `relatorios/views.py:1511` | `response.write(buf.getvalue())` → `response.write(buf.getvalue().rstrip())`. |
-| 19 | `_copiloto.html:174` | Retirar a exigência de URL iniciada por barra única. |
-| 20 | `_copiloto.html:159` | `bolha(m.q,m.t,m.c,true,m.arquivos)` → `bolha(m.q,m.t,m.c,true)`. |
-
-## Escopo restante
-
-- Interpretação na mensageria, diário e golden pertencem à sessão, conforme o aval, item (11).
-- O achado anterior de custo de D-11 permanece registrado fora desta fatia em `app/ponto/precedencia.py:434`, conforme `x_3_partes.md`.
-- O smoke de download utiliza Chromium e um servidor local exclusivo de teste (`app/core/tests/test_smoke_clique_ia_perguntar.py:297`). Seu funcionamento na pista permanece [nao verificado].
-
-**LEI-AKITA:** origem=`app/core/ia_catalogo.py:816`; testemunha=`app/ponto/turnos.py:3473`; RED=`app/core/tests/test_ia_catalogo_arquivo.py:82`; quem-mais-le=`app/relatorios/views.py:1567,1813`; juízes novos=0; padrão=Single Source of Truth / Policy Enforcement Point (`app/docs/GLOSSARIO.md:11,33`).
-
-_7050 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7052 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
