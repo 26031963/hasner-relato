@@ -1,7 +1,127 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 20:51** · publicado em **26/12/2026 20:52** (UTC-3)
+> Ultima resposta processada: **26/12/2026 20:52** · publicado em **26/12/2026 20:57** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 20:52 · sessao 5cc470d53bd3 · GESTAO-DE-CAMPO-PAGINA-UNICA · construtor · origem=Code
+
+RESUMO: verde | bloqueia 0 | proximo: Code certificar RED-CERTO, mutantes e suite | onde: app/core/views_painel_campo.py:73
+
+## Lote 3 de 5 — Decisões
+
+- Corrigido o vermelho do lote 2 usando `COMPETENCIAS` como fonte dos rótulos, preservando competências antigas. `app/core/views_supervisao_campo.py:61`
+- Supervisores e Postos reunidos na mesma página, com largura cheia e compatibilidade dos endereços antigos. `app/core/views_painel_campo.py:73`, `app/templates/core/painel_campo.html:6`
+- Pílulas da barra agem na própria página. Histórico permanece como único atalho. `app/core/views_painel_campo.py:33`, `app/templates/core/partials/_supervisores_script.html:392`
+- Postos apresentam empresa, supervisor, equipe e turno. Busca, Com gente e totais por praça usam a carga do lote 2. `app/templates/core/partials/_supervisores_quadros.html:69`, `app/templates/core/partials/_supervisores_script.html:28`
+- + Supervisor exige a escolha da conta e a ligação ao colaborador antes de criar a linha. `app/templates/core/partials/_supervisores_script.html:268`
+- Alterar a conta exige confirmação explícita. Linhas inelegíveis exibem o motivo fornecido pelo servidor. `app/templates/core/partials/_supervisores_linha.html:2`, `app/templates/core/partials/_supervisores_script.html:285`
+- Excluir pela linha envia todos os postos para Sem supervisor. As duas formas de Excluir suprimem Desfazer. `app/templates/core/partials/_supervisores_script.html:164`, `:247`
+- Gaveta informa o motivo real da inelegibilidade e atualiza os quadros pela releitura existente. `app/templates/colaboradores/partials/_gaveta_posto_script.html:196`, `app/templates/core/partials/_supervisores_script.html:200`
+
+## RED-CERTO — Defeitos a plantar
+
+| Mutante | Teste que deve reprová-lo | [nao verificado]
+|---|---|
+| Restaurar a construção de `Setor(...)` | `app/colaboradores/tests/test_chokepoint_cadastro_gate.py:52` |
+| Omitir a chave de competência antiga | `app/core/tests/test_supervisao_campo.py:315` |
+| Restaurar as abas ou retirar a largura cheia | `app/core/tests/test_smoke_supervisao_campo.py:404` |
+| Perder estado, praça, busca ou casca | `app/core/tests/test_supervisao_campo.py:217` e `app/core/tests/test_smoke_supervisao_campo.py:457` |
+| Omitir a empresa de posto com nome único | `app/core/tests/test_painel_campo_postos.py:104` |
+| Alterar equipe ou turno apresentado | `app/core/tests/test_painel_campo_postos.py:30` |
+| Omitir o total de pessoas por praça | `app/core/tests/test_smoke_supervisao_campo.py:425` |
+| Restringir a busca ao lado escolhido | Mesmo teste | [nao verificado]
+| Ignorar colaboradores, supervisores ou acentos na busca | Mesmo teste | [nao verificado]
+| Juntar nomes de colaboradores diferentes | `app/core/tests/test_smoke_supervisao_campo.py:472` |
+| Contar postos vazios com Com gente ligado | `app/core/tests/test_smoke_supervisao_campo.py:425` |
+| Marcar postos fora do recorte ou duplicar postos do escolhido | `app/core/tests/test_smoke_supervisao_campo.py:472` |
+| Criar supervisor antes da ligação | `app/core/tests/test_smoke_supervisao_campo.py:533` |
+| Omitir o aviso de contas livres esgotadas | `app/core/tests/test_smoke_supervisao_campo.py:491` |
+| Oferecer conta inelegível ou omitir seu perfil | `app/core/tests/test_smoke_supervisao_campo.py:653` |
+| Gravar ao alterar o seletor, antes da confirmação | `app/core/tests/test_smoke_supervisao_campo.py:551` |
+| Omitir o motivo da linha | `app/core/tests/test_supervisao_campo.py:171` |
+| Oferecer Sem conta para quem tem posto | `app/core/tests/test_smoke_supervisao_campo.py:638` |
+| Excluir pela linha usando o destino inferior ou omitindo postos filtrados | `app/core/tests/test_smoke_supervisao_campo.py:505` |
+| Oferecer Desfazer após Excluir | `app/core/tests/test_smoke_supervisao_campo.py:505`, `:551` |
+| Perder carga, turno, marcações ou filtros ao fechar a gaveta | `app/core/tests/test_smoke_supervisao_campo.py:571` |
+| Restaurar a frase fixa da gaveta | `app/core/tests/test_smoke_supervisao_campo.py:667` |
+| Introduzir consultas proporcionais a postos ou contas | `app/core/tests/test_supervisao_campo.py:363` |
+
+A leitura estática do selo de cadastro encontrou `Setor(...)` na base, linha 72, e zero ocorrências proibidas no arquivo corrigido. `app/colaboradores/tests/test_chokepoint_cadastro_gate.py:52`
+
+Execução dos demais REDs, mutantes e smokes **[nao verificado]**.
+
+## Consultas da página
+
+Contagem por leitura do código, com postos, equipe e contas presentes.
+
+| Leitura | Consultas |
+|---|---:|
+| Postos e donos | 2 |
+| Equipe e turno | 5 |
+| Supervisores, ligações, motivos e perfis | 3 |
+| Última atividade | 1 |
+| Contas livres e seus perfis | 2 |
+| Colaboradores disponíveis | 1 |
+| **Total previsto** | **14** |
+
+Uma consulta adicional pode ocorrer conforme a geradora da escala. Teto previsto de 15 diante das 16 consultas anteriores. `app/core/views_supervisao_campo.py:23`, `:40`, `:74`, `:119`, `:129`, `app/core/atos_de_gestao.py:642`, `app/ponto/turnos.py:2408`, `app/escala/alimentacao.py:107`
+
+Medição SQL, latência real e quantidade de contas livres em produção **[nao verificado]**.
+
+## Testes existentes adaptados [nao verificado]
+
+**`app/core/tests/test_supervisao_campo.py`**
+
+- 113 — `test_todo_posto_ativo_esta_num_dos_tres_lados_tambem_o_vazio`
+- 132 — `test_quem_foi_desligado_solta_o_posto_e_quem_se_afastou_fica_com_o_aviso`
+- 171 — `test_motivo_da_linha_e_da_lista_e_da_porta_e_o_mesmo`
+- 240 — `test_nome_de_posto_repetido_diz_a_empresa`
+- 345 — `test_o_endereco_antigo_e_o_botao_de_configuracoes_chegam_na_aba`
+- 363 — `test_as_consultas_da_tela_nao_crescem_por_posto_nem_por_supervisor`
+
+**`app/core/tests/test_painel_campo_postos.py`**
+
+- 30 — `test_empresa_equipe_e_em_turno_agora`
+- 54 — `test_uma_equipe_alimenta_os_postos_as_pracas_e_a_carga_do_supervisor`
+- 104 — `test_a_empresa_aparece_em_todo_posto`
+- 111 — `test_a_busca_acha_o_posto_pelo_nome_de_quem_esta_nele`
+- 120 — `test_a_busca_nao_junta_o_nome_de_duas_pessoas`
+- 146 — `test_a_linha_abre_so_com_as_duas_permissoes_da_gaveta`
+- 155 — `test_o_supervisor_continua_abrindo_o_dia_a_dia`
+- 166 — `test_o_endereco_antigo_enche_a_busca_nas_duas_cascas`
+
+**`app/core/tests/test_smoke_supervisao_campo.py`**
+
+- 533 — `test_o_caso_de_origem_arrastando`
+- 544 — `test_o_mesmo_caminho_so_com_os_botoes`
+- 551 — `test_passar_tirar_trocar_a_conta_e_excluir`
+- 571 — `test_a_gaveta_do_posto_muda_a_equipe_e_o_supervisor_sem_perder_a_escolha`
+- 600 — `test_o_botao_e_a_praca_so_alcancam_o_que_a_busca_mostra`
+- 614 — `test_quando_a_releitura_ou_a_gravacao_falha_a_tela_diz_qual`
+- 638 — `test_quem_nao_esta_ativo_fica_com_o_aviso_e_nao_recebe`
+- 653 — `test_buscar_pessoa_devolver_e_abrir_o_dia_a_dia`
+- 667 — `test_a_gaveta_nao_tira_sem_querer_o_posto_de_quem_nao_esta_ativo`
+
+**Demais testes** [nao verificado]
+
+- `app/core/tests/test_painel_campo.py:330,628,640` — última atividade, pílulas e filtro por praça.
+- `app/core/tests/test_smoke_gaveta_do_posto.py:227,266,276` — caso de origem, recusa e pressa.
+- `app/colaboradores/tests/test_ligacao_conta.py:601,641` — opções de conta e motivo da inelegibilidade.
+- `app/colaboradores/tests/test_gaveta_do_posto.py:112` — motivo devolvido pela lista.
+
+## L-111
+
+Retirados a tabela antiga de Postos, suas abas, o ramo `refaz`, o quadro permanente Colaboradores, a linha provisória, o arrastar pessoas, `estado.novos` e o indicador `nome_repetido`. `app/core/views_painel_campo.py:73`, `app/core/views_supervisao_campo.py:23`, `app/templates/core/partials/_supervisores_script.html:28`, `app/templates/colaboradores/partials/_gaveta_posto_script.html:240`
+
+Para o lote 4 permanecem a tabela do Histórico, seu formulário, `_historico`, detalhe diário e PDF. `app/templates/core/painel_campo.html:14`, `app/core/views_painel_campo.py:61`, `:108`, `:134`, `:143`
+
+## Entrega ao Code
+
+Análise sintática AST dos nove arquivos Python alterados e `git diff --check` concluídos. A execução dos testes Django e a conferência efetiva do navegador continuam **[nao verificado]**. [nao verificado]
+
+O verde indica a entrega da construção. A certificação permanece com o Code e o opus verificador. [nao verificado]
+
+LEI-AKITA: origem=app/core/views_supervisao_campo.py:40, testemunha=app/colaboradores/services/gaveta_posto.py:28 e app/colaboradores/mixins.py:33, RED=app/core/tests/test_smoke_supervisao_campo.py:425 e :505, quem-mais-le=app/core/views_painel_campo.py:80 e app/core/views_supervisao_campo.py:138, juizes novos=0, padrao=Single Source of Truth.
 
 ## 26/12 20:51 · sessao e3f9ac1be4e0 · CENTRAL-DE-ACAO-GAVETA · construtor · origem=Code
 
@@ -1487,17 +1607,4 @@ RESUMO: verde | proximo: Code executar RED-CERTO, mutantes e suite | onde: app/c
 
 LEI-AKITA: origem=cadastrar, testemunha=regua_para e lista_cargas_semanais, RED=app/core/tests/test_carga_semanal.py:413,441, quem-mais-le=app/core/regua_cct.py:390 e app/core/views_config.py:475, juizes novos=0, padrao=idempotencia pela chave do fato (app/docs/GLOSSARIO.md:30).
 
-## 26/12 20:00 · sessao f93cbc2d1780 · CHAMADO-INTERNO-NA-GAVETA-DO-COLAB · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir RED, mutantes e suite | onde: app/colaboradores/tests/test_ui_painel_mostra_o_app.py:74
-
-- `test_RED_projecao_preserva_listas_e_contrato_nos_tres_casos`: dublê corrigido, chamadas ao universo e ao filtro conferidas, demais asserções preservadas. app/colaboradores/tests/test_ui_painel_mostra_o_app.py:94
-- `test_E3_alvos_movidos_continuam_morrendo_por_assertion`: mantido integralmente. O alvo `vermelho_autor_errado` permanece em app/chamados/services/pergunta_no_app.py:149. Morte dos três mutantes por asserção [nao verificado].
-
-Mutante: trocar `autor_tipo='dp_rh'` por `autor_tipo='colaborador'`. A asserção da linha 108 deve pegá-lo. app/chamados/tests/e3_mutantes.py:89
-
-Sintaxe conferida em memória. Somente o arquivo autorizado foi alterado. Suite pendente [nao verificado]. [nao verificado]
-
-LEI-AKITA: origem=app/chamados/services/janela_colab.py:49, testemunha=app/chamados/services/pergunta_no_app.py:146, RED=app/colaboradores/tests/test_ui_painel_mostra_o_app.py:74, quem-mais-le=app/api/views.py:324+app/api/views_core.py:310+app/core/views.py:254+app/colaboradores/views.py:1170, juizes novos=0, padrao=Single Source of Truth.
-
-_7236 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7237 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
