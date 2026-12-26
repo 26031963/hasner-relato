@@ -1,7 +1,200 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 15:21** · publicado em **26/12/2026 15:21** (UTC-3)
+> Ultima resposta processada: **26/12/2026 15:24** · publicado em **26/12/2026 15:27** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 15:24 · sessao 65583dfca188 · PILHA-DA-BATIDA-RECALCULO-INLINE · censo · origem=Code
+
+RESUMO: achado | perguntas de lei 0 | proximo: conferir a dependencia do juiz do turno e abrir os REDs na vez aprovada | onde: app/chamados/reconciliador.py:1753
+
+# 1. Conferência antes da construção
+
+## 1.a. O que já existe
+
+| Parte | Reaproveitar | Mudança necessária |
+|---|---|---|
+| Escritor da batida | `registrar_batida`, inclusive deduplicação | Vincular a emissão financeira à mesma transação da nova batida. `app/ponto/registro_batida.py:171-236` |
+| Pedido durável | `EventoCelula.pedido_recalculo` e `recalculado_em` | Estender o pedido existente às batidas do app. `app/escala/models.py:2020-2028` |
+| Escritor do pedido | `emitir_evento_celula` | Transportar a identidade das competências atingidas pela batida. `app/ponto/portas/celula.py:1726-1737` |
+| Conta mensal | `recalcular_fechamento_mes` | Reutilizar a mesma função, com propagação de falha no percurso financeiro da fila. `app/ponto/services/fechamento.py:1572-1593` |
+| Tarefa | `consumir_eventos_celula`, exclusividade por schema, cinco tentativas | Prioridade financeira, releituras durante o minuto e ordem de travas. `app/chamados/reconciliador.py:1542-1599,1654-1769` |
+| Vigia | `reconciliar_chamados --alarme` | Incorporar idade superior a 600 segundos à condição de alarme financeiro. `app/chamados/management/commands/reconciliar_chamados.py:116-143` |
+| Cadastro | `ParametroSistema`, com chave por empresa | Acrescentar chave desligada por padrão, formulário e leitor operacional. `app/core/models.py:187-212` |
+
+A perda atual está localizada entre a gravação da batida e a execução de `on_commit`. O reenvio encontra a batida existente e retorna antes de agendar novamente a conta. `app/ponto/registro_batida.py:189-202,229-236`; `app/ponto/services/fechamento.py:2420-2433`.
+
+## 1.b. Dependência da DIA-DA-BATIDA-JUIZ-UNICO
+
+**Sim, existe dependência semântica do juiz do turno.**
+
+| Pergunta | Autoridade atual |
+|---|---|
+| A qual dia pertence uma batida? | `dia_do_turno_da_batida`, resposta de T1. `app/ponto/turnos.py:3084-3108` |
+| Quais dias foram atingidos por uma gravação? | `julgar_evento_da_batida`, incluindo mudanças nos demais turnos atingidos. `app/ponto/turnos.py:3260-3293` |
+| Como reutilizar o julgamento da gravação? | `dias_do_salvamento`. `app/ponto/turnos.py:3295-3307` |
+| A qual competência pertence cada dia? | `competencia_do_fato`. `app/ponto/services/fechamento.py:2010-2017` |
+
+A obra DIA permanece viva pela cura do juiz do turno, especialmente pausa batida e entrada anterior ao marco em jornada noturna. O contrato dessa cura está previsto para depois da entrega do TXT 12. `app/docs/BACKLOG.md:1946-1947`; `app/docs/CORTES.md:2192`.
+
+A fatia proposta consegue utilizar as interfaces já existentes. Antes de abrir o construtor, deve-se conferir se alguma delas está sendo substituída pela obra DIA. Se estiver, aplica-se a pergunta 4 da ENTRADA-DE-OBRA, incorporando a dependência à obra dona do juiz. O estado posterior à cópia está [nao verificado]. `CLAUDE.md:273-276`.
+
+O construtor deve aproveitar exatamente a união de dias que `_fechamento_por_evento` já entrega hoje. `app/ponto/registro_batida.py:274-283`.
+
+## 1.c. Falha dupla e dono da conta
+
+**Hoje ninguém fica dono da conta.** A execução registra aviso quando o cálculo falha, e a falha de agendamento também termina em aviso. `app/ponto/services/fechamento.py:2420-2433`.
+
+A simples invalidação de `derivado_em` também é insuficiente. Ela depende de mensal existente, pode falhar e seu vigia apenas alarma. `app/ponto/services/fechamento.py:2133-2248`.
+
+### Desenho mínimo proposto
+
+1. Pedido normal e batida entram no mesmo atomic. Todos os pedidos financeiros daquela batida têm um savepoint comum. `app/ponto/portas/celula.py:1726-1737`.
+2. Quando a emissão falhar, preservar a batida e registrar a obrigação de recuperação antes do commit. Executar imediatamente a conta pelo escritor mensal existente, conforme o contrato. `app/ponto/registro_batida.py:251-283`.
+3. Para a obrigação excepcional, aproveitar `LogAuditoria`, que já possui identidade do objeto, JSON, timestamp e escritor em modo estrito. Registrar abertura e quitação por batida e competência. A abertura deve sobreviver inclusive à morte do processo antes da conta imediata. `app/core/models.py:285-314`; `app/core/observ.py:94-152`.
+4. A própria tarefa existente recupera obrigações sem quitação. Havendo célula representante, materializa pelo escritor único do pedido. Sem célula, executa a mesma autoridade mensal. A baixa da obrigação acompanha a lavra ou o veto definitivo. `app/ponto/portas/celula.py:1740-1768`; `app/chamados/reconciliador.py:1744-1769`.
+
+Essa utilização da trilha como testemunha durável da falha dupla é proposta de construção [nao verificado]. A prova deverá derrubar simultaneamente a emissão e a conta imediata, encerrar a execução e demonstrar recuperação por uma nova execução da tarefa.
+
+Há um limite técnico a conferir. Se também falhar a gravação da própria testemunha durável, a solução acima ainda não demonstra como preservar simultaneamente a batida e a obrigação. A entrega fica condicionada à prova de ausência de perda, conforme o contrato. [nao verificado].
+
+## 1.d. Ordem das travas
+
+| Caminho atual | Achado | Impasse possível |
+|---|---|---|
+| Etapa financeira da tarefa | Trava `EventoCelula` antes de carregar o colaborador. `app/chamados/reconciliador.py:1753-1765` | Inverte a ordem exigida quando outra transação possui Empresa e Colaborador e espera o pedido. |
+| Reconciliação e fábrica da tarefa | Adquire Colaborador diretamente. `app/chamados/reconciliador.py:1703-1718` | Pode chegar à decisão financeira com Empresa ainda ausente. |
+| Edição da célula | A edição humana toma Empresa antes de Colaborador. A automática pode começar por Colaborador. `app/ponto/portas/celula.py:758-784` | Uma aquisição posterior de Empresa produziria ciclo com a batida nova. |
+| Cartório | Reconhece ordem inversa e adia determinadas lavras. `app/ponto/services/cartorio.py:1063-1103,2448-2476` | Herdar Colaborador sem Empresa pode adiar uma lavra que o pedido precisa representar. |
+| Decisão de HE | `_travar_dono_da_decisao` toma Colaborador e, condicionalmente, Empresa antes dele. `app/ponto/portas/he.py:151-167,214-215` | A tarefa pode entregar à decisão uma transação que já possui Colaborador e ainda precisa de Empresa. |
+| Sinal do núcleo | Recompõe turnos, com escritas dentro de atomic próprio. `app/ponto/nucleo.py:40-97` | Escritas nas projeções anteriores à trava do dono podem competir com a nova batida sob trava. |
+| Sinal dos chamados | Percorre portas que também travam Colaborador. `app/ponto/signals.py:246-257`; `app/chamados/reconciliador.py:580,630,1848-1873` | Pode conservar Colaborador até o fim do novo atomic, alterando a ordem de uma operação posterior. |
+| Escritor mensal | Já reconhece e veta determinadas ordens inversas. `app/ponto/services/fechamento.py:1126-1156` | A inversão pode deixar o pedido pendente por veto `ordem_travas`, mesmo sem deadlock SQL. |
+
+Os ciclos descritos são possibilidades decorrentes da ordem de aquisição. A ocorrência efetiva em produção está [nao verificado].
+
+A construção deve reutilizar `travar_entrega`, `PerguntaDisputa.trava_na_ordem` e a releitura do cadastro de `_colaborador_do_evento_travado`. A ordem vale também nas etapas posteriores à conta. `app/folha/export.py:601-624`; `app/chamados/models.py:3239`; `app/ponto/services/fechamento.py:2457-2475`.
+
+## 1.e. Efeitos defensivos da batida
+
+| Efeito existente | Ponto de retomada necessário |
+|---|---|
+| `_recompute_around` | Savepoint envolvendo recomposição e emissão reativa, antes da captura existente. `app/ponto/signals.py:19-33` |
+| `_julgar_dias` | Utilizar o parâmetro `usando_savepoint` já existente no receiver da batida. `app/ponto/signals.py:97-114,168-171` |
+| `publicar_batida` | Isolar o SQL de `pg_notify` antes do `except` existente. `app/ponto/realtime.py:22-46` |
+| Reconciliação de chamados | Savepoint próprio antes da captura existente. `app/ponto/signals.py:246-257` |
+| Fechamento de adesão | Savepoint independente do anterior. `app/ponto/signals.py:269-276` |
+| Emissão financeira | Savepoint para a tentativa inteira, antes da fronteira de erro já existente. `app/ponto/registro_batida.py:251-283` |
+
+O precedente está em `invalidar_fechamento`, cuja captura sem savepoint já deixou o atomic do chamador abortado. `app/ponto/services/fechamento.py:2163-2187`.
+
+A conversão de campos geográficos ocorre antes da gravação. Os demais receivers examinados pertencem a exclusão, escala, ausência ou alteração de posto, fora da criação normal da batida. `app/ponto/registro_batida.py:10-21,187`; `app/ponto/signals.py:61-95,175-201,289-346`.
+
+## 1.f. O que a tarefa faz além da conta
+
+A tarefa executa também:
+
+- Rejunção, retratação de cobranças, revisão de premissas e fechamento pelo lastro. `app/chamados/reconciliador.py:1773-1805`.
+- Fabricação de perguntas pela leitura das células atuais. `app/chamados/services/fabrica_da_celula.py:290-305`.
+- Decisão automática de ponta pequena de HE, utilizando os minutos, o limite da empresa e o instante pertinente. `app/ponto/services/ponta_pequena.py:83-119`.
+
+**A igualdade final ainda precisa ser demonstrada.** A célula representante de uma competência pode pertencer a outro dia. Se o pedido financeiro novo for tratado como evento ordinário desse dia, poderá despertar perguntas ou decisões adicionais. `app/chamados/reconciliador.py:1700-1718`; `app/chamados/services/fabrica_da_celula.py:290-305`.
+
+Identificar os pedidos novos como financeiros na caixa JSON existente. Preservar os eventos ordinários gerados pelos sinais e os pedidos legados da REGEN. Os efeitos de chamado e HE devem conservar seus dias verdadeiros. `app/escala/models.py:2027`; `app/ponto/portas/celula.py:1748-1800`.
+
+---
+
+# 2. Brief integral do construtor
+
+**Padrão:** Transactional Outbox — O-OUTBOX, com escritor único do fato, do evento e do dinheiro. `app/docs/GLOSSARIO.md:17`; `app/docs/PLANO-PADROES.md:10-23`.
+
+**Entrada:** depois das quatro obras precedentes identificadas no contrato. Ancorar a alteração de cadastro por `form_empresa`, pelo texto de leitura de `regime_trabalhista` e pelas chamadas `atualizar_empresa` e `criar_empresa`. O patch fornecido da obra precedente altera `calendario_ponto`. O pouso efetivo está [nao verificado]. `app/colaboradores/views.py:597-654`.
+
+Os arquivos novos abaixo são propostas. Todos os caminhos indicados estão dentro das classes permitidas pelo wrapper. `bin/codex_pergunta.sh:317-359`.
+
+## Lote 1 — Cadastro, batida, pedido e isolamento
+
+### ARQUIVOS
+
+- `app/colaboradores/views.py` — `form_empresa`. `app/colaboradores/views.py:597`.
+- `app/colaboradores/services/estrutura.py` — `criar_empresa`, `atualizar_empresa`. `app/colaboradores/services/estrutura.py:15-24`.
+- `app/templates/colaboradores/empresa_form.html` — formulário do cadastro. `app/colaboradores/views.py:653`.
+- `app/core/configuracao_efeito.py` — declaração do leitor da chave. `app/core/configuracao_efeito.py:65`.
+- `app/ponto/registro_batida.py` — `registrar_batida`, `_fechamento_por_evento`. `app/ponto/registro_batida.py:171,274`.
+- `app/ponto/portas/celula.py` — `emitir_evento_celula`, `_emitir_pedido_recalculo`. `app/ponto/portas/celula.py:1726,1748`.
+- `app/ponto/signals.py`, `app/ponto/realtime.py` — isolamento dos efeitos defensivos. `app/ponto/signals.py:19,97,246`; `app/ponto/realtime.py:22`.
+- `app/ponto/services/fechamento.py` — percurso estrito da conta imediata autorizada. `app/ponto/services/fechamento.py:2318-2433`.
+- `app/ponto/tests/test_batida_recalculo_fila.py` e `app/colaboradores/tests/test_empresa_recalculo_fila.py` — novos. [nao verificado].
+- `app/ponto/tests/test_selo_chokepoint_escrita.py` — prova OFF e calibração medida do teto. `app/ponto/tests/test_selo_chokepoint_escrita.py:301-351`.
+
+### Decisões
+
+**1.1. Chave.** Usar `ParametroSistema`, com nome técnico proposto `batida_recalculo_na_fila`. Ausência significa desligada. Cadastro antigo sem o campo conserva o valor existente. Gravar pela porta da empresa e declarar seu leitor, seguindo o precedente `app_solicitacoes`. `app/core/models.py:187-212`; `app/chamados/services/solicitacoes_no_app.py:14-21`; `app/colaboradores/views.py:620-635`.
+
+**1.2. OFF.** A bifurcação acontece antes das travas e consultas exclusivas do percurso ON. Aplicar somente à origem `app`, compartilhada pelas duas APIs e pela PWA. `app/api/views.py:667`; `app/api/views_core.py:656`; `app/ponto/services/triagem_batida.py:721`.
+
+**1.3. ON.** Abrir atomic externo, tomar Empresa e Colaborador, reler cadastro, executar dedup, criar batida e executar os efeitos existentes. Emitir os pedidos financeiros dentro de savepoint, antes do commit. `app/ponto/registro_batida.py:189-236`; `app/ponto/services/fechamento.py:2457-2475`.
+
+**1.4. Identidade do pedido.** Conservar no JSON o tipo de pedido, ID da batida, ID original da empresa, competência original, dias julgados, motivo e autoria. Uma batida distinta gera seu próprio pedido por competência atingida. `app/escala/models.py:2006-2028`; `app/ponto/portas/celula.py:1755-1764`.
+
+**1.5. Representante.** Preferir célula do dia atingido. Procurar outra da mesma pessoa e competência pelo recorte da autoridade existente. Sem representante, executar a conta imediata autorizada. `app/ponto/services/fechamento.py:2010-2017`; `app/ponto/portas/celula.py:1748-1768`.
+
+**1.6. Falha.** Desfazer a tentativa inteira de emissão, preservar a batida e entregar a obrigação à recuperação durável descrita em 1.c. A conta imediata utiliza modo estrito do escritor mensal. `app/ponto/registro_batida.py:251-283`; `app/ponto/services/fechamento.py:1579-1593`.
+
+### REDs e mutantes
+
+Arquivo `app/ponto/tests/test_batida_recalculo_fila.py` proposto [nao verificado], exceto R1.1, também no teste de cadastro.
+
+| RED | Dado → ato → esperado pela regra | Mutante |
+|---|---|---|
+| R1.1 | Duas empresas sem parâmetro → criar e editar pela UI → ambas OFF; ligar uma no ensaio, somente ela passa a ON. | Default ligado ou parâmetro global. `app/core/models.py:187-212` |
+| R1.2 | Mesma base, chave ausente e explicitamente desligada → passar pelas três portas reais → mesma resposta, mesmo SQL normalizado e mesma conta, admitida exclusivamente a leitura da chave. | Tomar trava, abrir atomic novo ou gerar pedido em OFF. `app/ponto/tests/test_selo_chokepoint_escrita.py:301-351` |
+| R1.3 | Jornada comum, chave ON → registrar entrada → batida e pedido visíveis juntos depois do commit; cálculo mensal ainda não executado. | Emitir em `on_commit` ou calcular antes da resposta. `app/ponto/registro_batida.py:229-236` |
+| R1.4 | Mesmo instante reenviado e segunda batida efetivamente distinta → registrar ambos → reenvio conserva ID; segunda marca tem pedido próprio. | Emitir novamente no dedup ou deduplicar pedidos pendentes por célula. `app/ponto/registro_batida.py:189-202`; `app/escala/models.py:2009-2011` |
+| R1.5 | Dia sem célula, outra célula na mesma competência → bater → pedido aponta representante válida e guarda o dia verdadeiro do fato. | Usar representante de outra competência ou perder a data real. `app/ponto/portas/celula.py:1755-1764` |
+| R1.6 | Pessoa sem célula na competência → bater → batida gravada e conta imediata. | Inventar célula ou deixar a conta sem dono. `app/escala/models.py:2020-2028` |
+| R1.7 | Duas competências atingidas; erro SQL no segundo INSERT → bater → nenhum pedido parcial, batida preservada, ambas as competências entregues à conta imediata. | Savepoint individual por pedido ou captura dentro do atomic abortado. `app/ponto/services/fechamento.py:2163-2187` |
+| R1.8 | Falha SQL separadamente em cada um dos cinco efeitos defensivos → bater → batida comprometida, transação utilizável e obrigação financeira preservada. | Retirar o savepoint de cada efeito, um mutante por sítio. `app/ponto/signals.py:19-33,97-114,246-276`; `app/ponto/realtime.py:22-46` |
+| R1.9 | Emissão falha e cálculo imediato falha → terminar execução → obrigação continua durável, identificável e recuperável. | Conservar somente o warning atual. `app/ponto/services/fechamento.py:2420-2433` |
+| R1.10 | Entrada em competência guardada → bater → marca de chão preservada; guardas financeiras continuam vigentes. | Transformar veto financeiro em veto à marca. `app/docs/LEIS.md:78,160-161` |
+| R1.11 | Registro manual com empresa ON → gravar → temporalidade existente preservada. | Aplicar a chave a qualquer origem. `app/ponto/registro_batida.py:171-236` |
+
+### Testes atuais [nao verificado]
+
+- Acrescentar a leitura da chave ao orçamento medido dos cenários de origem `app` em `test_selo_chokepoint_escrita.py`. Frase do aval, «com a chave desligada, a resposta e as consultas da batida são as de hoje, salvo ler a chave». `app/ponto/tests/test_selo_chokepoint_escrita.py:301-351,380-414`.
+- Preservar as expectativas de deduplicação e colisão existentes em `RegistrarBatidaGuardTest`. Frase do aval, «nenhuma batida e barrada». `app/ponto/tests/test_registrar_batida.py:32-67`.
+- Preservar a atomicidade da REGEN e a autoria dos seus vetos. `app/ponto/tests/test_e4b_c42_recalculo_regen.py:87-125`.
+
+**Estimativa:** 220–340 linhas de produção e 300–450 de teste. [nao verificado]. [nao verificado]
+
+---
+
+## Lote 2 — Consumidor, recuperação, travas e equivalência
+
+### ARQUIVOS
+
+- `app/chamados/reconciliador.py` — `consumir_eventos_celula`, `_consumir_recalculo_da_regen`, `_processar_eventos_do_colaborador`. `app/chamados/reconciliador.py:1654,1744,1773`.
+- `app/chamados/management/commands/consumir_eventos_celula.py` — `_rodar`. `app/chamados/management/commands/consumir_eventos_celula.py:25`.
+- `app/ponto/services/fechamento.py` — `_colaborador_do_evento_travado`, resultado da lavra e veto. `app/ponto/services/fechamento.py:1572-1625,2457-2475`.
+- `app/ponto/portas/celula.py` — `baixar_pedido_recalculo`. `app/ponto/portas/celula.py:1740-1745`.
+- `app/ponto/tests/test_o_outbox_celula.py`. `app/ponto/tests/test_o_outbox_celula.py:481-565`.
+- `app/ponto/tests/test_ponta_pequena_prazo_evento.py`. `app/ponto/tests/test_ponta_pequena_prazo_evento.py:159-199,342-383`.
+- `app/ponto/tests/test_batida_recalculo_fila_concorrencia.py` e `app/ponto/tests/test_batida_recalculo_fila_igualdade.py` — novos. [nao verificado].
+
+### Decisões
+
+**2.1. Prioridade.** Na seleção, pedidos financeiros vivos e ainda sem baixa passam antes dos eventos ordinários. Dentro da prioridade conservar `criado_em, pk`. As etapas ordinárias continuam tendo oportunidade de processamento em cada execução. `app/chamados/reconciliador.py:1582,1680-1701`.
+
+**2.2. Releitura.** Retirar o filtro temporal fixado no começo. A tarefa real consulta novamente inclusive após encontrar a fila vazia, com pequena espera limitada pelo prazo. Preservar o limite de execução de 45 segundos como ponto de partida do ensaio e a cadência existente de um minuto. `app/chamados/reconciliador.py:1544,1680-1689,1738-1739`; `app/config/crons.py:429`.
+
+Para não converter cada teste de drenagem em espera real de 45 segundos, deixar o prazo e a espera controláveis pelos testes. A execução do comando real deve exercitar a releitura contínua. `app/ponto/tests/test_o_outbox_celula.py:505-518`.
+
+**2.3. Relógio.** Eventos que chegam depois do começo recebem instante válido de julgamento e de baixa. Conservar `lidos` durante toda a execução, de modo que uma falha consuma apenas uma tentativa por passada. `app/chamados/reconciliador.py:1684-1689,1724-1739`; `app/ponto/services/ponta_pequena.py:110-119`.
+
+**2.4. Travas.** Usar a leitura inicial do pedido somente para descobrir o dono. Dentro do atomic, tomar Empresa, Colaborador e então pedido por `select_for_update`; reconferir sua existência, pendência e identidade. Aplicar Empresa antes de Colaborador também nas etapas de fábrica e HE. `app/ponto/services/fechamento.py:2457-2475`; `app/chamados/reconciliador.py:1703-1718,1753-1765`.
+
+**2.5. Competência vigente.** Reaplicar `competencia_do_fato` aos dias originais com o cadastro
+
+[truncado em 20000 de 41012 caracteres]
 
 ## 26/12 15:21 · sessao 3cf49905b308 · ESMERIL-DA-FABRICA · verificador · origem=Code
 
@@ -2501,420 +2694,4 @@ O arquivo está fora da lista autorizada. A incompatibilidade permanece para o C
 
 Conferência estática realizada com AST dos oito arquivos Python, análise sintática do JavaScript alterado e `git diff --check`. Certificação funcional e incidência em produção [nao verificado].
 
-## 26/12 13:08 · sessao 46714c4e88f1 · FOLHA-GESTAO-ETAPA-2 · leitura · origem=Code
-
-RESUMO: achado | proximo: rodar a sonda de confronto diario na sombra | onde: app/ponto/services/fechamento.py:1283-1289,1389-1506
-
-## 1. As nove pessoas
-
-A conta fecha em **nove pessoas com divergência nos eventos-horas do TXT**, sendo cinco na competência 10, duas na 11 e duas na 12. Fonte: x_1, linhas individuais abaixo, e x_3, seção de diferenças ainda sem explicação.
-
-Os valores absolutos de D e M não foram impressos por x_2. O dado disponível é M menos D. Os valores absolutos ficam [a medir].
-
-| Pessoa | Competência | Recorte | Rubrica | D (min) | M (min) | Linha de x_1 |
-|---|---|---|---|---:|---:|---|
-| col863 | 202610 | 21/09–16/10 | Atraso | [a medir] | D + 0,60 | `col863 ... DM.evento.atraso_diurno=0.60` |
-| col946 | 202610 | 21/09–10/10 | Atraso e saída | [a medir] | D + 60,00 | `col946 ... DM.evento.atraso_diurno=60.00` |
-| col963 | 202610 | 21/09–20/10 | Atraso e saída | [a medir] | D + 6,60 | `col963 ... DM.evento.atraso_diurno=6.60` |
-| col963 | 202610 | 21/09–20/10 | Intrajornada | [a medir] | D − 120,00 | `col963 ... DM.evento.intrajornada_diurna=-120.0` |
-| col855 | 202610 | 21/09–20/10 | Intrajornada | [a medir] | D − 120,00 | `col855 ... DM.evento.intrajornada_diurna=-120.0` |
-| col951 | 202610 | 21/09–17/10 | HE feriado | [a medir] | D + 441,00 | `col951 ... DM.evento.hora_extra_feriado_diurna=441.00` |
-| col909 | 202611 | 21/10–18/11 | Atraso | [a medir] | D + 0,60 | `col909 ... DM.evento.atraso_diurno=0.60` |
-| col967 | 202611 | 21/10–10/11 | Atraso | [a medir] | D + 0,60 | `col967 ... DM.evento.atraso_diurno=0.60` |
-| col924 | 202612 | 21/11–18/12 | Atraso | [a medir] | D + 0,60 | `col924 ... DM.evento.atraso_diurno=0.60` |
-| col935 | 202612 | 21/11–15/12 | Atraso | [a medir] | D + 0,60 | `col935 ... DM.evento.atraso_diurno=0.60` |
-
-São nove pessoas e dez ocorrências de divergência em eventos-horas, porque col963 tem duas. As referências são identificadas pelo conteúdo das linhas do anexo x_1 fornecido.
-
-### Outros campos divergentes das mesmas pessoas
-
-| Pessoa | Campo | M − D, minutos | Linha de x_1 |
-|---|---|---:|---|
-| col863 | Horas trabalhadas | +20,40 | `col863 ... DM.horas_trabalhadas=20.40` |
-| col946 | Horas trabalhadas | −60,00 | `col946 ... DM.horas_trabalhadas=-60.0` |
-| col946 | Atraso na entrada | +30,60 | `col946 ... DM.horas_atraso=30.60` |
-| col946 | Saída antecipada | +29,40 | `col946 ... DM.horas_saida_antecipada=29.40` |
-| col963 | Horas trabalhadas | −120,60 | `col963 ... DM.horas_trabalhadas=-120.60` |
-| col963 | Saída antecipada | +6,60 | `col963 ... DM.horas_saida_antecipada=6.60` |
-| col855 | Horas trabalhadas | −120,00 | `col855 ... DM.horas_trabalhadas=-120.00` |
-| col951 | HE100 e seu subconjunto HE100 feriado | +441,00 cada | `col951 ... DM.horas_extras_100=441.00,DM.horas_extras_100_feriado=441.00` |
-
-A divergência de col951 aparece em dois campos porque a HE de feriado integra a HE100 total. O exportador subtrai o subconjunto para obter a HE100 normal. `app/folha/export.py:437-457`.
-
-Considerando todos os campos comparáveis de x_1, há **16 pessoas com algum DM diferente de zero**. As outras sete são col126, col457, col473, col576, col726, col746 e col954. Esta última possui divergência em falta posterior à demissão, tratada separadamente em x_3. Fonte: x_1, respectivas linhas individuais.
-
-## 2. De onde nasce cada número
-
-### D — dia lavrado
-
-1. O fechamento reúne os períodos calculados pelo motor, a classificação das folgas trabalhadas, os órfãos, as faltas, os atrasos, os créditos e os mapas da grade. Entrega esses insumos ao escritor `lavrar()`. `app/ponto/services/fechamento.py:1469-1506`.
-2. `lavrar()` distribui os valores pelo dia da jornada publicado pelo motor. Converte os minutos dos períodos em horas e acumula as rubricas em cada dia. `app/ponto/services/dia_pago.py:108-119,184-197,233-311`.
-3. Constrói os objetos `DiaPago` e substitui as linhas existentes daquela competência e versão. O carimbo `lavrado_em` representa a última lavratura registrada. `app/ponto/services/dia_pago.py:354-383`; `app/ponto/models.py:385`.
-4. A leitura rescisória determina o início da competência e a demissão inclusive. `soma_do_periodo()` soma os campos diários desse intervalo. `app/folha/services/rescisao.py:12-16`; `app/ponto/services/dia_pago.py:836-874`.
-
-### M — fechamento em memória
-
-1. `fechamento_lido()` chama `recalcular_fechamento_mes()` com `somente_leitura=True` e `retornar_objeto=True`. `app/ponto/services/fechamento.py:2277-2285`.
-2. A apuração consulta a janela mensal, as batidas, as células, os vínculos, os feriados e as ausências do período. `app/ponto/services/fechamento.py:829-953`.
-3. O resultado do motor alimenta os campos mensais, com arredondamento individual por campo. `app/ponto/services/fechamento.py:1233-1289`.
-4. A leitura retorna o objeto mensal destacado, antes da persistência. A própria leitura pode devolver o gravado quando a competência está guardada. `app/ponto/services/fechamento.py:802-820,1389-1395`.
-
-**D e M nascem das mesmas peças do motor quando apurados no mesmo ato.** A comparação feita por x_2 confronta a distribuição diária anteriormente persistida com uma leitura mensal realizada posteriormente. `app/ponto/services/fechamento.py:1463-1506`; x_2, funções `ler_diario()` e `ler_memoria()`.
-
-### 2.1. Achado demonstrável — arredondamento da rubrica de atraso
-
-A lavratura guarda os campos de horas com precisão de ponto flutuante. O leitor D soma esses campos sem arredondar cada dia. `app/ponto/models.py:331-342`; `app/ponto/services/dia_pago.py:184-197,869-874`.
-
-M arredonda separadamente:
-
-- `horas_atraso` para duas casas decimais.
-- `horas_saida_antecipada` para duas casas decimais.
-
-`app/ponto/services/fechamento.py:1286-1287`.
-
-O evento 8069 soma os dois componentes. `app/folha/export.py:400-416,465-466`.
-
-Consequentemente, x_2 confronta duas ordens de operação:
-
-- D: arredondamento da soma dos dois componentes brutos.
-- M: soma dos dois componentes previamente arredondados.
-
-Fonte: x_2, funções `projetar_diario()`, `valores_da_fonte()` e `em_minutos()`.
-
-Nas linhas de **col863, col909, col924, col935 e col967**, os componentes individuais não apresentam divergência na precisão comparada, mas o evento composto apresenta +0,60 minuto. Isso demonstra a diferença de ordem de arredondamento na representação agregada desses cinco eventos. A igualdade dos insumos brutos por dia permanece [a medir]. Fonte: x_1, cinco linhas individuais citadas.
-
-O tamanho dessa diferença de composição pode chegar a 0,01 hora, ou **0,60 minuto**. A operação pode produzir o mesmo efeito em desligamentos novos. `app/ponto/services/fechamento.py:1286-1287`; `app/folha/export.py:416`.
-
-### 2.2. Demais pontos de divergência
-
-| Ponto | Como D e M podem divergir | Magnitude possível | Pode voltar em desligado novo? |
-|---|---|---|---|
-| Precisão | M arredonda campos mensais individualmente. D acumula a precisão diária. Existe também arredondamento em duas etapas de horas trabalhadas. `app/ponto/services/dia_pago.py:869-874`; `app/ponto/services/fechamento.py:1264-1269,1286-1289` | 0,60 min na composição do atraso ou no duplo arredondamento identificado. | Sim, pela mesma ordem de operações. |
-| Corte na demissão | D exclui os dias posteriores. M ainda pesquisa órfãos e faltas pela janela mensal inteira. `app/folha/services/rescisao.py:12-16`; `app/ponto/services/fechamento.py:1048-1055,1181-1183` | Soma dos minutos apurados nos dias posteriores. x_1 mede, por exemplo, 439,80 min de falta posterior. | Sim, quando houver fatos posteriores dentro da competência. |
-| Feriado | O motor lê o cadastro de feriados vigente na apuração. A classificação de folga também consulta `feriado_vira_folga()`. Uma alteração retroativa pode coexistir com a célula histórica. `app/ponto/services/fechamento.py:829-840,898-901`; `app/ponto/calculador/regras.py:418-450`; `app/ponto/services/cadastro_futuro.py:70-96` | Pode alterar a rubrica de toda a jornada. Os 441 min de col951 são compatíveis com essa magnitude. Causa específica [a medir]. | Sim, se houver mudança retroativa de calendário ou de sua classificação. |
-| Célula regenerada | A regeneração reescreve o DNA e conserva somente a versão imediatamente anterior. A apuração posterior pode usar marcos diferentes daqueles existentes na lavratura. `app/escala/models.py:1855-1889`; `app/ponto/portas/celula.py:364-379,506-614` | Pode mudar minutos de pontualidade, HE, intervalo e a classificação de uma jornada inteira. | Sim, se houver regeneração entre os atos de apuração. |
-| Ausência ou decisão posterior | O fechamento lê ausências aprovadas, justificativas, créditos por dia e decisões vigentes de HE. `app/ponto/services/fechamento.py:891-954,1283-1289`; `app/ponto/motor_calculo_v2.py:1640-1664,1685-1731` | Desde os minutos de um crédito parcial até a liberação ou supressão de um período inteiro. A intrajornada depende ainda do intervalo mínimo e do intervalo efetivamente considerado. `app/ponto/motor_calculo_v2.py:2129-2157,3198-3231` | Sim, se uma decisão posterior modificar os insumos antes de existir nova lavratura correspondente. |
-| Turno que cruza a demissão ou meia-noite | A jornada pertence ao dia de início publicado pelo juiz. Uma mudança de pareamento ou atribuição pode deslocar a rubrica entre dias ou para fora do recorte. `app/docs/LEIS.md:119`; `app/ponto/motor_calculo_v2.py:2765-2851`; `app/ponto/services/dia_pago.py:108-119` | Até o valor integral do período cuja atribuição mudou. O limite específico depende das batidas e marcos. | Sim, nas jornadas que atravessam as fronteiras do recorte. |
-
-O dado x_1 informa uma batida de cauda atribuída a jornada iniciada até a demissão, no universo de 363 pessoas. A identidade dessa pessoa e sua relação com os nove casos estão [a medir]. Fonte: x_1, `A_FATOS_POSTERIORES`.
-
-### 2.3. Situação individual das causas
-
-| Pessoa | Achado |
-|---|---|
-| col909, col967, col924, col935 | Ordem de arredondamento do evento composto demonstrada. Dia e igualdade dos minutos brutos [a medir]. |
-| col863 | Mesmo efeito de arredondamento no atraso. A diferença adicional de +20,40 min trabalhados permanece [a medir]. |
-| col946 | Alteração de 60 min trabalhados, acompanhada de 60 min de desconto de pontualidade. Dia e insumo responsável [a medir]. |
-| col963 | Alteração de intrajornada, trabalho e saída antecipada. Dia e insumo responsável [a medir]. |
-| col855 | Alteração simultânea de −120 min trabalhados e −120 min de intrajornada. Dia, intervalo e classificação responsável [a medir]. |
-| col951 | Alteração de +441 min na classificação de HE feriado. Dia, calendário, célula e decisão responsável [a medir]. |
-
-Fonte: x_1, linhas individuais das nove pessoas; `app/ponto/services/fechamento.py:1233-1289`.
-
-Pela L-099, a atribuição de dono aos casos ainda pendentes depende de demonstrar se houve divergência estrutural ou alteração dos fatos de cadastro e batidas. `app/docs/LEIS.md:124`.
-
-## 3. Sonda para a sombra
-
-O objeto retornado por M possui totais mensais. Para obter os dias, a sonda captura os insumos da própria passada do fechamento e chama o escritor real `lavrar()`, interrompendo-o imediatamente antes da persistência. Assim obtém a projeção diária dos insumos de M e pode reconciliá-la com os valores mensais efetivamente retornados. `app/ponto/services/fechamento.py:1395,1470-1506`; `app/ponto/services/dia_pago.py:354-383`.
-
-O cadastro `Feriado` carece de campo próprio de criação. A sonda consulta o carimbo da trilha de criação, quando existente, e informa sua ausência. `app/core/models.py:5-30,285-307`; `app/core/views_config.py:83-94,135-153`.
-
-O envelope é o mesmo de x_2, com tenant `juliani`, banco `sombra`, role `leitor`, proteção somente leitura e código montado em modo `ro`. `bin/sonda_leitura.sh:142-180,235-240`.
-
-A sonda está preparada para execução nesse envelope. Execução, duração efetiva e resultados [a medir].
-
-```python
-import contextlib
-import datetime
-import json
-import linecache
-import logging
-import multiprocessing as mp
-import signal
-import sys
-import time
-from collections import defaultdict
-from decimal import Decimal
-from types import SimpleNamespace
-
-from django.db import connection, transaction
-from django.db.models import Q
-from django.utils import timezone
-
-from chamados.models import DecisaoPergunta
-from colaboradores.models import Colaborador
-from core.feriados import feriados_do_colab
-from core.models import Feriado, LogAuditoria
-from escala.models import CelulaDia
-from escala.services.leitor_celula import grade_da_celula
-from folha.export import (
-    _ciclo_do_colab,
-    _feriado_no_mensal,
-    datas_falta_janela,
-    eventos_do_fechamento,
-    eventos_do_fechamento_da_competencia,
-    feriado_12x36_em_dobra,
-)
-from folha.services.rescisao import periodo_da_rescisao
-from ponto.models import (
-    Ausencia, Batida, DecisaoHE, DiaPago,
-    FechamentoMensal, Justificativa,
-)
-from ponto.services.dia_pago import (
-    CAMPOS_DIA, CAMPOS_GRADE,
-    lavrar, linhas_do_periodo, por_dia_da_grade, soma_do_periodo,
-)
-from ponto.services.fechamento import (
-    fechamento_lido, recalcular_fechamento_mes,
-)
-from ponto.turnos import (
-    _q_cobertura, ausencias_do_periodo, batidas_apuraveis,
-    dia_das_batidas, turnos_do_colab,
-)
-
-# Escopo exclusivamente desta sonda:
-# x_1, linhas individuais das nove pessoas.
-ALVOS = {
-    863: ("2026-09-21", "2026-10-16", 202610),
-    946: ("2026-09-21", "2026-10-10", 202610),
-    963: ("2026-09-21", "2026-10-20", 202610),
-    855: ("2026-09-21", "2026-10-20", 202610),
-    951: ("2026-09-21", "2026-10-17", 202610),
-    909: ("2026-10-21", "2026-11-18", 202611),
-    967: ("2026-10-21", "2026-11-10", 202611),
-    924: ("2026-11-21", "2026-12-18", 202612),
-    935: ("2026-11-21", "2026-12-15", 202612),
-}
-
-EVENTOS = (
-    "hora_extra_diurna",
-    "hora_extra_100_diurna",
-    "hora_extra_feriado_diurna",
-    "folga_trabalhada_diurna",
-    "adicional_noturno",
-    "intrajornada_diurna",
-    "atraso_diurno",
-)
-
-METRICAS = CAMPOS_DIA + tuple("evento." + e for e in EVENTOS)
-ATRASO = "evento.atraso_diurno"
-
-AGORA = timezone.now()
-LIMITE = time.monotonic() + 590
-LIMITE_PESSOA = 60
-NAO_VERIFICADO = "[nao verificado]"
-
-
-class Sumidouro:
-    def write(self, texto):
-        return len(texto)
-
-    def flush(self):
-        pass
-
-
-def referencia(arquivo, linha):
-    if arquivo.startswith("/app/"):
-        return "app/" + arquivo[len("/app/"):] + f":{linha}"
-    return arquivo.rsplit("/", 1)[-1] + f":{linha}"
-
-
-def erro_seguro(exc):
-    tb = exc.__traceback__
-    ultimo = "sonda.py:0"
-    ultimo_app = None
-    while tb:
-        ultimo = referencia(tb.tb_frame.f_code.co_filename, tb.tb_lineno)
-        if ultimo.startswith("app/"):
-            ultimo_app = ultimo
-        tb = tb.tb_next
-    return type(exc).__name__ + "@" + (ultimo_app or ultimo)
-
-
-class RegistroSeguro(logging.Handler):
-    def __init__(self):
-        super().__init__()
-        self.locais = []
-
-    def emit(self, registro):
-        if registro.exc_info or registro.levelno >= logging.ERROR:
-            self.locais.append(
-                referencia(registro.pathname, registro.lineno)
-            )
-
-
-# Mesmo tratamento de logs de x_2.
-REGISTRO = RegistroSeguro()
-for logger in logging.Logger.manager.loggerDict.values():
-    if isinstance(logger, logging.Logger):
-        logger.handlers.clear()
-        logger.propagate = True
-
-raiz = logging.getLogger()
-raiz.handlers.clear()
-raiz.addHandler(REGISTRO)
-raiz.setLevel(logging.WARNING)
-
-
-def serializar(v):
-    if isinstance(v, datetime.datetime):
-        if timezone.is_aware(v):
-            return timezone.localtime(v).isoformat()
-        return v.isoformat()
-    if isinstance(v, (datetime.date, datetime.time)):
-        return v.isoformat()
-    if isinstance(v, Decimal):
-        return str(v)
-    raise TypeError("tipo_de_saida_nao_permitido")
-
-
-def emitir(dados):
-    print(
-        json.dumps(dados, default=serializar, ensure_ascii=False),
-        flush=True,
-    )
-
-
-def bruto_minutos(campo, valor):
-    """Unidade de exibição diária, sem arredondamento de centésimo de hora."""
-    if valor is None:
-        return None
-    fator = 1 if campo in CAMPOS_GRADE else 60
-    return round(float(valor) * fator, 6)
-
-
-def minutos_x2(campo, valor):
-    """Mesma precisão usada por x_2 para comparar os totais."""
-    if valor is None:
-        return None
-    arredondado = Decimal(str(round(float(valor), 2)))
-    if campo in CAMPOS_GRADE:
-        return arredondado
-    return arredondado * 60
-
-
-def valores(objeto, leitor_eventos):
-    if objeto is None:
-        return {}
-    v = {k: getattr(objeto, k, None) for k in CAMPOS_DIA}
-    eventos = dict(leitor_eventos(objeto))
-    v.update({
-        "evento." + e: eventos.get(e, 0)
-        for e in EVENTOS
-    })
-    return v
-
-
-def namespace(c, mes, ano, campos):
-    return SimpleNamespace(
-        colaborador=c, mes=mes, ano=ano, **campos
-    )
-
-
-def leitor_diario_de_eventos(c, mes, ano):
-    # Mesma escolha de eventos_do_fechamento_da_competencia.
-    # app/folha/export.py:388-397,1192-1197
-    if _feriado_no_mensal(mes, ano, c.empresa_id):
-        return eventos_do_fechamento
-
-    ciclo = _ciclo_do_colab(c, mes, ano)
-    dobra = feriado_12x36_em_dobra(c, mes, ano)
-
-    def ler(objeto):
-        return eventos_do_fechamento(
-            objeto,
-            tipo_ciclo=ciclo,
-            feriado_12x36_em_dobra=dobra,
-        )
-
-    return ler
-
-
-def ler_D(c, ini, dem):
-    # Mesma verificação de cobertura de x_2.
-    # app/ponto/services/dia_pago.py:836-940
-    somas, sem_lavra, sem_apuracao = soma_do_periodo([c], ini, dem)
-    if c.pk in sem_lavra:
-        return None, "sem_lavratura"
-    if c.pk in sem_apuracao:
-        return None, "sem_apuracao"
-    if c.pk not in somas:
-        return None, "sem_linha_diaria"
-
-    grade = grade_da_celula(c, ini, dem)
-    esperados = set().union(*(set(m) for m in por_dia_da_grade(grade)))
-    esperados.update(datas_falta_janela(c, ini, dem))
-    esperados.update(
-        t.data_turno
-        for t in turnos_do_colab(c, ini, dem, ate=AGORA)
-        if t.entrada is not None
-        and t.saida is not None
-        and not t.aberto
-    )
-    presentes = set(linhas_do_periodo(c, ini, dem))
-
-    if esperados - presentes:
-        return None, "dia_esperado_sem_lavra"
-
-    return somas[c.pk], None
-
-
-def conferir_ganchos():
-    # Guardas específicas da cópia lida.
-    # Falha fechada se a posição do código mudar.
-    arquivo_m = recalcular_fechamento_mes.__code__.co_filename
-    arquivo_d = lavrar.__code__.co_filename
-
-    if "leitura[colab.pk] = _forma_da_leitura" not in (
-        linecache.getline(arquivo_m, 1395)
-    ):
-        raise RuntimeError("gancho_mensal_mudou")
-
-    if linecache.getline(arquivo_d, 380).strip() != (
-        "with transaction.atomic():"
-    ):
-        raise RuntimeError("gancho_lavra_mudou")
-
-    if ".delete()" not in linecache.getline(arquivo_d, 381):
-        raise RuntimeError("persistencia_lavra_mudou")
-
-
-def ler_M(c, mes, ano):
-    capturado = {}
-
-    # app/ponto/services/fechamento.py:1389-1395
-    codigo = recalcular_fechamento_mes.__code__
-
-    def observar(frame, evento, arg):
-        if evento == "line" and frame.f_lineno == 1395:
-            if frame.f_locals["colab"].pk == c.pk:
-                capturado.update(frame.f_locals.copy())
-        return observar
-
-    def selecionar(frame, evento, arg):
-        if frame.f_code is codigo:
-            return observar
-        return None
-
-    anterior = sys.gettrace()
-    sys.settrace(selecionar)
-    try:
-        with transaction.atomic():
-            mensal = fechamento_lido(c, mes, ano, agora=AGORA)
-            transaction.set_rollback(True)
-
-        if mensal is None:
-            capturado.clear()
-
-            # Fallback diagnóstico de x_2, ainda somente leitura.
-            with transaction.atomic():
-                mensal = recalcular_fechamento_mes(
-                    mes, ano,
-                    colaborador_ids=[c.pk],
-                    somente_leitura=True,
-                    retornar_objeto=True,
-  
-
-[truncado em 20000 de 41377 caracteres]
-
-_7139 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7140 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
