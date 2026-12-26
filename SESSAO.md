@@ -6,10 +6,16 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 26/12/2026 14:21:27.** Transcript: `ac3133d9-414d-4ed7-886e-9431542091f1.jsonl` (1.1 MB). Acoes na janela: **21**.
+**Medido em 26/12/2026 14:27:03.** Transcript: `ac3133d9-414d-4ed7-886e-9431542091f1.jsonl` (1.2 MB). Acoes na janela: **27**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 14:26:59 | Bash |  | `W=$(cat logs/CENTRAL-DE-ACAO-GAVETA/p14/wt_e.txt \| head -1); echo $W; grep -rn "AbortSignal\\|setInterval\\|requestAnimationFrame" $W/app/templates/chamados/ $W/app/static/js 2>/dev/null \| grep -v '.min.js' \| cut -c1-220 \| head -30; sed -n 60,103p $W/app/core/tests/test_smoke_chromium.py; sed -n 138,190p $W/app/core/tests/test_smoke_chromium.py` |
+| 14:26:57 | Bash |  | `timeout 30 ssh -o BatchMode=yes pista estado 2>&1 \| head -4; timeout 30 ssh -o BatchMode=yes pista3 estado 2>&1 \| head -4; tail -20 logs/CENTRAL-DE-ACAO-GAVETA/p15/trava/a.patch; date +%H:%M:%S` |
+| 14:26:56 | Bash |  | `P=logs/CENTRAL-DE-ACAO-GAVETA/p14/mr2; echo "defeitos: $(ls $P/mut \| wc -l) feitos: $(ls $P/*.v \| wc -l)"; cat $P/*.v \| cut -c1-170 \| tail -12; echo "vivos:"; grep -liE 'vivo\|OK' $P/*.v \| head; cat $P/lanca2.sh` |
+| 14:26:55 | Bash | Espera o próximo resultado das obras | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
+| 14:21:47 | Bash |  | `D=logs/PILHA-DA-BATIDA-RECALCULO-INLINE/DOSSIE_v4; ls $D; cat $D/r.rc 2>/dev/null; pgrep -af 'DOSSIE_v4' \| cut -c1-200 \| head -4 python3 -B - <<'EOF' p='app/docs/RELATO.md'; import os,tempfile,subprocess H=subprocess.check_output(['date','+%H:%M'],text=True).strip() L=open(p,encoding='utf-8').read().split('\n') i=max(k for k,l in enumerate(L) if 'colhido TARDE-TRES-ITENS-2612-1415 r.rc (14:18 rc ...` |
+| 14:21:35 | Bash |  | `M=/home/ronald/.claude/projects/-home-ronald-saas-hasner/memory; tail -12 $M/brief-censo-rotulos-com-itens.md; O=logs/PILHA-DA-BATIDA-RECALCULO-INLINE; D=$O/DOSSIE_v4; mkdir $D \|\| exit 1 cp $O/CONTRATO-BATIDA-NA-FILA.md $D/x_1_contrato.md; cp logs/avais/TARDE-TRES-ITENS-2612-1415/x_1_aval.txt $D/x_2_aval_novo.txt; cp logs/avais/TARDE-TRES-ITENS-2612-1415/r.md $D/x_3_conferencia_nova.md; cp logs/ ...` |
 | 14:21:07 | Bash |  | `O=logs/PILHA-DA-BATIDA-RECALCULO-INLINE; ls -la --time-style=+%d_%H:%M $O/contrato_fila $O/DOSSIE_v3 $O/medida_ab 2>/dev/null; head -c 7000 $O/contrato_fila/r.md; ls logs/avais/BATIDA-RESPONDE-ANTES-2612-1355; cat logs/avais/CODEX-COM-BATERIA-2312-0040/bateria.sh` |
 | 14:21:06 | Bash |  | `D=logs/TXT-RESCISAO-DOMINIO/dossie; cat $D/lanca.sh; echo "== q"; cat $D/q.md; ls $D; echo "== fila-e-dossie"; sed -n 1,60p .claude/skills/fila-e-dossie/SKILL.md \| cut -c1-2500` |
 | 14:21:00 | Bash |  | `sed -n '23915,23940p' app/docs/RELATO.md \| cut -c1-1300; for o in TXT-RESCISAO-DOMINIO CENTRAL-DE-ACAO-LISTA GESTAO-DE-CAMPO-PAGINA-UNICA PILHA-DA-BATIDA-RECALCULO-INLINE FOLHA-GESTAO-ETAPA-2 V3-BATERIA; do echo "=== $o"; head -3 logs/$o/PROXIMO.md 2>/dev/null \| cut -c1-900; done; date +%H:%M` |
