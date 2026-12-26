@@ -1,7 +1,66 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 16:57** · publicado em **26/12/2026 16:57** (UTC-3)
+> Ultima resposta processada: **26/12/2026 17:01** · publicado em **26/12/2026 17:02** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 17:01 · sessao 07812121e09d · ESMERIL-DA-FABRICA · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 9 | proximo: verificador sobre 3e8bec9eb, respeitada a vez da VM | onde: x_1_aval.txt:5
+ITENS: 1 verde | 2 verde | 3 verde | 4 verde | 5 verde | 6 verde [nao verificado]
+
+**DIVERGENCIA**
+
+Nenhuma regra viva contrariada sem dispensa expressa. O corte do Ronald vale como ordem nos seus limites (CLAUDE.md:212-215).
+
+**OBSERVACAO**
+
+1. **Item (1).** Fatia 1 do sigilo → GAVETA → registro → Haiku. Obra encerrada, estacionada em lei ou `!`, ou devolvida ao Ronald libera a seguinte. Confere com CLAUDE.md:191-198 e .claude/skills/fila-e-dossie/SKILL.md:12-13. Dependência real de código continua valendo (:35).
+
+2. **Item (2).** Pode rodar o verificador já, com x_5, assim que houver disponibilidade conforme o item (1). A exigência anterior de ruff, volta e bateria está integralmente abrangida pela dispensa (CLAUDE.md:150-154; app/docs/CORTES.md:848-849). A inteira antes do **opus final** continua obrigatória (.claude/skills/cura-e-selos/SKILL.md:50-54).
+
+3. **Item (3).** PROVA-POR-ENTRADA exige que a bateria de pre-opus e pouso «roda tudo, sempre» (app/docs/CORTES.md:1039). A bateria única integral satisfaz essa exigência. A reutilização na mesma árvore está expressamente autorizada pelo novo corte. O pouso próprio satisfaz a L-105 (app/docs/LEIS.md:133).
+
+4. **Item (3).** Se a junção mudar a árvore, repetir também os casos da VM e os defeitos plantados pertinentes, conforme x_3:8 e app/docs/CORTES.md:1605,1685. Certificar a inteira com motivo de pouso, conferir os arquivos contra a candidata e obter APROVA-DIFF do diff efetivo (.claude/skills/suite-e-pistas/SKILL.md:46; .claude/skills/raias-e-pouso/SKILL.md:41-42; .claude/skills/codex-e-agentes/SKILL.md:28-34).
+
+5. **Itens (4) e (5).** O retorno da REGRA DO TETO está confirmado: três baterias caíram dividindo a VM (app/docs/CORTES.md:1462,1469). Largada com carga de 1 min <5, VM exclusiva até o rc, uma repetição por queda de teto, com os números registrados (x_4, TXT-ECONOMIA-PRODUTO-V2).
+
+6. **Itens (4) e (5).** Se sigilo ou GAVETA precisarem da VM antes da largada da bateria, têm precedência. Durante a bateria, esperam o rc; depois retomam a prioridade. O sigilo pronto pousa antes do registro. Entrada de código autorizada exige refazer suite e bateria uma vez, dentro das mesmas três horas. A segunda queda de infra, prazo vencido ou virada do dia devolve o registro ao Ronald (x_1_aval.txt:4,7-8). O ensaio do dia continua exigível (.claude/skills/raias-e-pouso/SKILL.md:18).
+
+7. **Item (6).** A exceção temporal do Haiku está escrita: antes da janela conserva a vez, inclusive de pouso se estiver pronto. Durante a janela, construção nas pistas segue. Não encontrei ordem viva incompatível e não dispensada. DUAS-RESPOSTAS preserva a ordem anterior das telas; as outras três predecessoras da GAVETA já pousaram (app/docs/CORTES.md:2093,2192; app/docs/BACKLOG.md:3053,3057,3060).
+
+8. **Proibido e Pronto.** Compatíveis com o escopo literal e o rito do pouso (CLAUDE.md:31-34; app/docs/CORTES.md:1688-1689). A exceção documental conserva a L-106 (app/docs/LEIS.md:134). Registrar o início da semana e medir o primeiro efeito real antes de marcar o instrumento FEITO (.claude/skills/raias-e-pouso/SKILL.md:68-72).
+
+9. **Conferência numérica.** Bate: hash 3e8bec9eb, rc=0 às 15:50:19, colhido às 15:52, 20/20 casos, 19+6=25 defeitos, 221/225 e 310/310 linhas, ruff=0. A linha do sigilo às 16:13 também bate (x_5, prova_reg6/r.rc:1; RELATO:24088,24106).
+
+**NAO VERIFICADO**
+
+- Registro dos cinco avais recentes de 26/12 ausentes do CORTES da cópia, considerados pelos anexos fornecidos. [nao verificado]
+- Conteúdo integral da candidata, execução original da prova da VM, disponibilidade atual da VM e futuros recibos de pouso. [nao verificado] [nao verificado]
+
+## 26/12 17:00 · sessao e9b102bcec83 · CHAMADO-INTERNO-NA-GAVETA-DO-COLAB · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 9 | proximo: abrir fatia 2 na vez do A5 | onde: app/chamados/services/pergunta_no_app.py:145
+
+**DIVERGENCIA**
+
+Nenhuma. O corte resolve integralmente o A2, inclusive a restrição anterior sobre as chaves de `/api/me/`. CLAUDE.md:211-215; app/docs/CORTES.md:1875-1882; x_1_aval.txt:1.
+
+**OBSERVACAO**
+
+1. A conta de chamados não lidos é única nos dois kernels. app/chamados/services/pergunta_no_app.py:145-161; app/api/views.py:323-327; app/api/views_core.py:309-313.
+2. Responder DP mantém precedência e conta independente. O Pronto sobre desaparecer a bolinha refere-se à bolinha vermelha, na ausência de perguntas pendentes. app/chamados/services/pergunta_no_app.py:143-156.
+3. O GET de chamados do app conta mensagens não lidas por chamado separadamente. app/api/views.py:1112-1137.
+4. Meu Atendimento conta chamados não lidos por aba e total; os cartões também verificam mensagens individualmente. app/chamados/views.py:698-745; app/templates/chamados/partials/_card_atendimento.html:53-61.
+5. O painel administrativo lê a mesma bolinha. Sua aba Mensagens tem outra soma; a Central conta mensagens do colaborador para o DP. app/colaboradores/views.py:1166-1170; app/templates/colaboradores/partials/painel_colaborador.html:39,196; app/chamados/services/painel.py:364-371.
+6. Dashboard atual e Android 35 exibem Avisos pela conta de perguntas; Chamados segue sem número. O template antigo ainda referencia `chamados_nao_lidos`. app/core/views.py:253-273; app/api/painel_do_app.py:49-50; app/templates/core/dashboard_colaborador.html:90-91.
+7. O context processor conta fila de chamados, com autoridade própria dessa finalidade. app/core/context_processors.py:59-90,185-189.
+8. IMPACTO confere com o anexo, 41 chamados de 40 pessoas, portanto até 40 colabs. A alteração restrita tem 0 min e nenhuma competência. x_4_nao_lidos_por_motivo.md:11; app/chamados/services/pergunta_no_app.py:145-161.
+9. Proibido e Pronto cabem juntos na fatia 2, preservando o universo dos comuns e reutilizando a exclusão dos internos. A vez do A5 é válida. app/chamados/services/janela_colab.py:30-37; CLAUDE.md:211-215; x_2_aval_que_este_responde.txt:6-9.
+
+**NAO VERIFICADO**
+
+- Produção, quantidade efetiva de bolinhas vermelhas afetadas, código nativo, vagas e cruzamentos das cópias vivas. [nao verificado]
+- Registro dos dois cortes de 26/12 à tarde na cópia. Considerados pelos anexos fornecidos. [nao verificado]
 
 ## 26/12 16:57 · sessao c7341a67e07c · CHAMADO-INTERNO-NA-GAVETA-DO-COLAB · construtor · origem=Code
 
@@ -1316,160 +1375,4 @@ A bateria de host do pouso permanece devida, inclusive quando a volta já pagou 
 
 Nenhum arquivo foi criado, editado ou apagado. Nenhum teste foi executado. Esta conferência é do aval de entrada. [nao verificado]
 
-## 26/12 16:14 · sessao 3431248a1ff4 · HAIKU-OPERADOR-PERGUNTA · verificador · origem=Code
-
-RESUMO: vermelho | divergencias 1 | observacoes 11 | proximo: devolver o item (8) ao Ronald e seguir os itens sem divergencia | onde: CLAUDE.md:166
-
-## DIVERGENCIA
-
-**D01 — Item (8) e Proibido: a lista fechada de bloqueios é menor que a do PRINCÍPIO.**
-
-O aval determina: “O resto vai para a lista do RELATO e nao segura o pouso” e proíbe acrescentar qualquer outro ponto. `x_1_aval.txt:12,15`. [nao verificado]
-
-As regras vivas determinam:
-
-- “Bloqueiam [...] o bug provado no caminho da fatia”. `CLAUDE.md:167-169`.
-- “Duvida bloqueia”. `CLAUDE.md:171`.
-- “Orfao deixado pela volta sai no mesmo commit pela L-111”. `CLAUDE.md:172`. [nao verificado]
-- Bloqueiam também corrupção ou mistura silenciosa de dados e alterações irreversíveis. `CLAUDE.md:166-167`.
-
-As aceitações expressas dos itens (1), (2), (4), (5) e (6) são decisões do Ronald. O problema é a dispensa genérica de todos os demais achados, inclusive os que o PRINCÍPIO manda bloquear e que não foram expressamente aceitos. A leitura final também conserva a autoridade de elevar um item de fila a bloqueio. `.claude/skills/cura-e-selos/SKILL.md:42-45`.
-
-**Emenda suficiente ao item (8):** continuam bloqueando os achados previstos no PRINCÍPIO, ressalvadas as aceitações expressas deste aval. Os órfãos deixados pela volta seguem a L-111. Isso preserva o teto e a ordem de encerrar diante de novo bloqueio. `CLAUDE.md:166-175`, `x_1_aval.txt:13`.
-
-## OBSERVACAO
-
-### 1. Item (1), B01 — A lista de candidatos precisa ganhar o nome oferecido
-
-A cura fecha o escape descrito no laudo, desde que a comparação aconteça antes de encaminhar a frase ao serviço geral. Hoje, uma escolha nominal sem correspondência visível retorna `None` e permite esse encaminhamento. `app/core/views_ia.py:971-974,1020-1048`.
-
-A lista oferecida fica na sessão, na chave `pendencia_ia_catalogo_v2`. Ela guarda o pedido, o índice, as escolhas anteriores e os **IDs dos candidatos**, enquanto a resposta mostra número, nome e posto. `app/core/views_ia.py:904-905,929-935`, `app/core/ia_catalogo.py:1100-1115`.
-
-**Os dados guardados hoje são insuficientes para reconhecer o nome completo de qualquer candidato que perdeu visibilidade.** A solução compatível com o aval é guardar, junto da referência, o nome que já foi apresentado. O reconhecimento usa essa fotografia da oferta, e a consulta continua exigindo a permissão e a visibilidade vigentes. Não é necessário guardar CPF nem buscar novamente pessoas fora do recorte. `app/core/busca.py:86-90,119-153`, `app/core/views_ia.py:950-977`.
-
-O RED deve incluir candidato retirado, CPF fora da lista, número inválido e homônimos que continuem ambíguos. O número inválido também escapa atualmente. `app/core/views_ia.py:963-974`.
-
-### 2. Itens (1) e (5) — Há uma ambiguidade concreta de precedência
-
-Supondo que Maria da Silva seja uma das candidatas oferecidas, o admin digita:
-
-> Cobra Maria da Silva, o arquivo está anexado.
-
-Se “nenhum assunto” significar nenhum dos quatro assuntos do catálogo, o item (1) manda tratar a frase como escolha. O item (5) manda preservar a ação de cobrar. O intake reconhece expressamente esse verbo e essa intenção. `x_1_aval.txt:5,9`, `app/core/intake.py:149-171,212-239`.
-
-A execução precisa distinguir uma ação explícita de uma resposta à escolha. O V2 dá precedência à ação, e o item (5) reafirma sua preservação. `app/docs/CORTES.md:2098,2107`.
-
-Também é necessário distinguir o nome isolado `Vi`, expressamente aceito como saldo, de um nome completo que contenha `Vi` e tenha sido oferecido pelo próprio catálogo. `x_1_aval.txt:5`, `app/core/busca.py:62-64`.
-
-### 3. Item (2), B02 — Cura suficiente
-
-Restabelece a gravação imediata da pergunta e do erro de conexão. Aceita expressamente a permanência da pergunta de catálogo quando a página muda ou a conexão cai antes da classificação da resposta. `x_1_aval.txt:6`.
-
-Há dois cuidados na execução:
-
-- A retirada deve atingir a pergunta correspondente, inclusive quando há perguntas de texto idêntico e o histórico chegou ao limite de 40 turnos. `app/templates/core/_copiloto.html:142-149`.
-- Atualmente, `transitorio=True` também marca indisponibilidade, demora e recusa geral de permissão. A retirada precisa distinguir esses casos da resposta reconhecida como catálogo. `app/core/views_ia.py:994-997,1055-1082`.
-
-O histórico em memória também merece o teste do B01. O saneamento atual conserva o nome da pergunta anterior e retira apenas seu CPF quando a resposta foi do catálogo. Uma pergunta posterior com pronome pode reutilizar esse nome. `app/core/views_ia.py:92-111`, `mensageria/nucleo/ferramentas.py:648-668`.
-
-### 4. Item (3), B04 — Cura suficiente
-
-Existe a assimetria descrita no laudo. A recusa total passa pelo escritor que reconhece os parâmetros guardados. A perda parcial chega a `consultar`, que sanitiza o recorte sem reconhecer sua procedência. `app/relatorios/views.py:1558-1577`, `app/core/ia_catalogo.py:916-943,1020-1034`.
-
-A cura deve preservar na auditoria os parâmetros canônicos do arquivo, sem realizar a consulta para descobrir novamente esses valores. O escritor estrito existente já permite esse tratamento. `app/core/ia_catalogo.py:891-907,937-978`.
-
-### 5. Item (4), B05 — Cura suficiente
-
-O dia da resposta já está na sessão e chega à porta do arquivo. Seu aproveitamento ocorre hoje somente na escala sem período. `app/core/views_ia.py:920-926`, `app/relatorios/views.py:1554-1557,1574-1575`, `app/core/ia_catalogo.py:1128-1131`.
-
-A cura deve alcançar a ausência aberta **com e sem período explícito**, pois a conta usa `hoje` para o total e para o recorte. A aceitação de mudança cadastral posterior está escrita claramente. `app/core/ia_catalogo.py:238-242`, `x_1_aval.txt:8`.
-
-### 6. Item (5), B07 — Há dois pontos de roteamento
-
-O core decide primeiro por `pede_relatorio` e `intencao_da_frase`. A mensageria tem sua própria classificação, `_LISTA` e `e_do_catalogo`, que também identifica a palavra “arquivo” como pedido de consulta. `app/core/intake.py:212-239`, `mensageria/nucleo/catalogo.py:25-29,165-186`.
-
-Uma ação reconhecida pelo core termina nele, antes da chamada à mensageria. Quando a frase chega à mensageria, o segundo roteador decide novamente seu destino. `app/core/views_ia.py:1043-1054`, `mensageria/nucleo/views.py:143-153`.
-
-Portanto, **a construção completa dos itens (1) e (5) alcança os dois lados**, incluindo a precedência dos pedidos autênticos de relatório. A alteração pode ficar no intake e no roteador do catálogo, respeitando a proibição de modificar o chat geral. `x_1_aval.txt:5,9,15`.
-
-As quatro formas aceitas estão delimitadas. A prova precisa cruzar as combinações de verbos e gatilhos que efetivamente abriam ações na base, incluindo cobrança, férias, falta, folga, ausência e escala. `app/core/intake.py:145-171`.
-
-### 7. Item (7), B13 — Cura suficiente
-
-Os dois falsos acertos estão confirmados pelo código:
-
-- O core exige `type(v) is int`. O examinador admite floats equivalentes na comparação de dicionários. `app/core/ia_catalogo.py:63-67`, `eval/juiz.py:252-253,270-282`.
-- A pergunta antiga encaminhada ao catálogo só entra nessa classificação quando existe a chave `pedido`. A mensageria pode devolver `catalogo=True` sem essa chave. `eval/juiz.py:303-309`, `mensageria/nucleo/catalogo.py:264-267`.
-
-Os dois REDs correspondem diretamente à cura escrita. `x_1_aval.txt:11`.
-
-### 8. Item (6), B10 — Aceitação expressa do Ronald
-
-O defeito permanece no código. O plano de folgas exige `ver_escalas`, busca os vínculos da empresa e entrega no HTML inclusive as linhas escondidas. O recorte oficial pode limitar a visão aos postos do supervisor. `app/escala/views_plano_folgas.py:25-54,61-67`, `app/templates/escala/plano_folgas.html:68-88`, `app/colaboradores/mixins.py:238-262`.
-
-O aval aceita esse saldo e nomeia sua dona. O anexo informa 26 contas com a permissão e zero exposição atual, além da condição de curar as doze portas antes de criar a primeira conta restrita com essa permissão. `x_1_aval.txt:10`, `x_4_linhas_do_backlog.txt:3,5`.
-
-A aceitação é específica e suficiente para retirar B10 dos bloqueios desta obra.
-
-### 9. Demais cortes vivos, Proibido e Pronto
-
-Entre os cortes encontrados por função e por obra, nenhum outro contradiz materialmente o aval:
-
-- O HAIKU-OPERADOR original conserva as portas existentes de escrita, a confirmação humana e a separação entre dado e ordem. O V2 emenda expressamente os leitores e a vez das etapas. `app/docs/CORTES.md:909,2087-2093`.
-- A permissão geral da IA e o adiamento da permissão por ferramenta têm lastro anterior. `app/docs/CORTES.md:617,620`, `app/docs/BACKLOG.md:832`.
-- As curas anteriores de indisponibilidade, prazo e Enter continuam protegidas pela exigência de preservar o comportamento da base. `app/docs/CORTES.md:1586-1600,1609,1642`.
-
-O Proibido original continua valendo nos limites da emenda, inclusive saúde, escrita, modelo, ações existentes, leitores oficiais e migrations. O Pronto original também conserva os quatro casos, as três combinações adversariais, as permissões, as raízes e o tipo médico vivo. `app/docs/CORTES.md:2097-2108`, `x_1_aval.txt:1,12,15-16`.
-
-O caso de origem novo está escrito no aval e precisa abrir a leitura final na sombra, conforme o CASO-DE-ORIGEM-1812-0825. Replicá-lo literalmente no Pronto atende à forma exigida pela casa. `CLAUDE.md:46-49`, `app/docs/CORTES.md:867`.
-
-### 10. Teto, responsáveis e portões de entrega
-
-A terceira volta cabe no rito. O escalonamento ao opus construtor ocorre acima de três voltas Codex. O encerramento ao gastar o teto foi escrito expressamente pelo Ronald. `.claude/skills/cura-e-selos/SKILL.md:51-53`, `x_1_aval.txt:1,13`.
-
-A divisão entre app/, mensageria/ e eval/ é compatível com o alcance do wrapper. Permanecem RED-CERTO, conferência da sessão, linha LEI-AKITA no commit, padrão nomeado e opus final independente com o digest da árvore que pousará. `.claude/skills/codex-e-agentes/SKILL.md:22-38`, `CLAUDE.md:62-70`.
-
-A madrugada contra o modelo real foi expressamente deslocada para depois do pouso. A EXAME-NOTURNO-SEM-VEREDITO tem saída própria se a obra encerrar bloqueada. O código atual já tenta julgar as respostas gravadas mesmo quando o harness é cortado. `x_1_aval.txt:12-13`, `eval/noturno.py:53-63`.
-
-Como B02 toca o copiloto incluído na casca administrativa, continua devido o smoke nas duas cascas antes do push, inclusive a prova de ausência na casca do colaborador. O V2 põe a prova em produção pelo Ronald depois do pouso. `app/templates/base.html:418`, `app/core/tests/test_selo_copiloto_so_na_casca_admin.py:34-39`, `app/docs/LEIS.md:101`, `app/docs/CORTES.md:2108`.
-
-### 11. Vaga, pista, bateria e ordem de pouso [nao verificado]
-
-A ordem atrás da CENTRAL-DE-ACAO-GAVETA é compatível com o corte CODEX-VOLTOU e com a precedência do estrutural. `app/docs/CORTES.md:2060,2089`.
-
-“Já” significa a primeira vaga elegível. Continuam aplicáveis:
-
-- Precedência das obras estruturais e ausência de arquivo em comum com outras obras em voo. `.claude/skills/paradas-e-avais/SKILL.md:54-56`, `.claude/skills/raias-e-pouso/SKILL.md:37-39`.
-- Conferência de colisões com CONTADOR-ELEGIVEIS-DA-11 e O30-F3-CONSTRUIR. `app/docs/CORTES.md:2105`.
-- Portão de saúde e janela das 06:00 às 07:30 quando existe outra vaga viva. `bin/codex_pergunta.sh:770-795`.
-- Volta intermediária antes da releitura, inteira e bateria antes do opus final, suite certificada na pista para a árvore que pousa. `CLAUDE.md:150-154`, `.claude/skills/suite-e-pistas/SKILL.md:18-23,46`.
-
-O número de vagas na cópia é dois. O número efetivamente configurado na main atual e a disponibilidade das pistas estão [nao verificado]. `bin/codex_vagas.conf:1`.
-
-## NAO VERIFICADO
-
-- Registro do aval ULTIMA-VOLTA-2612-1555, PAREI das 15:41 no RELATO:3 e medida das 15:47 no RELATO:24061. A cópia contém o registro anterior do V2 e o estado de abertura da obra. `app/docs/CORTES.md:490,2087`, `app/docs/BACKLOG.md:3059`.
-- As atualizações posteriores da EXAME-NOTURNO-SEM-VEREDITO e ESCOPO-POR-BASE foram consideradas pelo anexo x_4. A cópia ainda contém os estados anteriores. `app/docs/BACKLOG.md:1419,2945`.
-- Os literais RETOMA-VAGA, FOLHA-GESTAO-ETAPA-2-2612-0815 e DUAS-RESPOSTAS-2612-0805, mencionados no OMITI.
-- Comparação independente com os objetos Git de `07a8a401`, identidade integral dos arquivos com o hash declarado, resultado das suites, mutantes e novas provas RED.
-- Incidência em produção dos escapes B01, exposição potencial B10 e resultado do exame contra o modelo real.
-
-Conferência realizada somente por leitura. Nenhum arquivo criado, editado ou apagado.
-
-## 26/12 16:14 · sessao 1a6cb3cc5651 · PWA-CIRCULO-TEXTO-INTERVALO · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: Code executar RED, verde e mutante no Chromium | onde: app/core/tests/test_circulo_de_bater_geometria.py:84
-
-**Cura construída.** Texto centralizado, largura máxima de 104 px, fonte de 15 px e círculo de 132 px. Cores preservadas. `app/templates/core/dashboard_colaborador_v2.html:32-38`.
-
-**Medida de origem:** em Arial, 125 px de texto para 112 px disponíveis. `x_2_geometria_2512.txt:5`.
-
-**Teste:** três frases fornecidas pelo serviço, duas telas, larguras reais de 360 e 412 px e conferência dos quatro cantos de cada linha, com 2 px de folga. `app/core/tests/test_circulo_de_bater_geometria.py:84-131`.
-
-**Mutante:** remover `max-width:104px;text-align:center;` da linha 38. O RED esperado é o extravasamento de “Volta do intervalo”.
-
-**Verificação:** sintaxe Python e compatibilidade estática com o selo anterior conferidas. A execução do RED, do mutante e do selo anterior está pendente por ausência de Chromium e Django no ambiente. A geometria da segunda tela permanece [nao verificado].
-
-LEI-AKITA: origem=app/templates/core/dashboard_colaborador_v2.html:38, testemunha=app/ponto/services/tela_de_bater.py:29, RED=app/core/tests/test_circulo_de_bater_geometria.py:84, quem-mais-le=app/templates/ponto/bater_ponto_v2.html:116, juizes novos=0, padrao=Single Source of Truth.
-
-_7179 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7181 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
