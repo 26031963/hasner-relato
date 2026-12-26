@@ -1,7 +1,350 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 08:45** · publicado em **26/12/2026 08:49** (UTC-3)
+> Ultima resposta processada: **26/12/2026 08:52** · publicado em **26/12/2026 08:59** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 08:52 · sessao 4e0f5a4ec18c · CENTRAL-DE-ACAO-LISTA · censo · origem=Code
+
+RESUMO: verde | perguntas de lei 0 | proximo: RED do lote 1, autoridades das colunas novas | onde: app/chamados/services/resolver_caso.py:231
+
+# CENTRAL-DE-ACAO-LISTA — dossiê atualizado e brief do construtor
+
+Censo da cópia posterior à volta 1 da gaveta. A identificação do hash pelo Git e o estado dos pousos em produção permanecem [nao verificado].
+
+## 1. O que mudou desde o dossiê x_3
+
+| Situação descrita em x_3 | Situação na árvore atual |
+|---|---|
+| `por_pessoa` ordenava pelo dia e nome. | Agora existe `ordem_pessoa`, cuja chave inclui o PK do colaborador. `_antiguidade` também desempata casos por chamado antes de HE e por PK numérico do chamado. `app/chamados/services/resolver.py:123-140` |
+| A paginação usava somente `Paginator` e número da página. | A próxima página usa `depois`, marco assinado contendo busca, chave de ordenação e pessoas já vistas. Conserva a paginação numérica para o acesso direto e para Anterior. `app/chamados/views_resolver.py:148-170,188-189` |
+| `com_resposta` carregava diretamente as perguntas respondidas. | Agora compartilha `_perguntas`, que exclui conversas, carrega disputa, célula e decisões e ordena por `respondida_em, pk`. HE e Pedido ainda têm seus textos antigos. `app/chamados/services/resolver.py:147-167` |
+| `da_pessoa` devolvia os casos do quadro. | Também acrescenta os diferentes dias das perguntas ao caso, usando `chamado_que_lista`, e conserva a mesma ordenação da lista. `app/chamados/services/resolver.py:170-193` |
+| `dia_da_pessoa` lia as batidas do dia. | Lê `marcacoes_cruas_por_dia`, inclusive marcas sem turno reclamante e retratadas. Restringe a resposta ao dia e ao chamado que realmente a lista. `app/chamados/services/resolver.py:225-248` |
+| O GPS secundário recebia distância. | `_gps` agora informa o tipo do alerta e a distância existente. Alertas obsoletos ficam fora. `app/chamados/services/resolver.py:235-255` |
+| `resolver_caso.do_caso` começava na linha 216. | Começa na linha 231. A seleção padrão usa `RespostaParaTela(p).respondida`. GPS recebe conversa própria e quantidade de ocorrências. Ausência recebe as datas pela grade. Escala restringe a proposta ao chamado que ela resolve. `app/chamados/services/resolver_caso.py:158-162,208-219,231-286` |
+| HE tinha sua frase em `resolver_he.do_caso`. | Continua tendo. Usa `resolver.horas` e diz quanto passou da escala. `app/chamados/services/resolver_he.py:64-73` |
+| `_contados` e `_diferenca` atuavam principalmente na releitura após decisão. | O retrato assinado já sai na linha inicial e no endereço da primeira abertura. A diferença é conferida mesmo quando outro admin resolveu o caso antes do primeiro clique. `app/chamados/views_resolver.py:68-82,175-180,205-207`; `app/chamados/tests/test_resolver_gaveta.py:117-126` |
+| `_quadros` fornecia as pílulas e os motivos zerados. | A pílula Resolver fornece também `data-dica`, `data-dica-resto`, `data-dica-chamados` e `data-dica-he`. A dica é atualizada junto do número. `app/chamados/views_resolver.py:84-136`; `app/templates/chamados/partials/_js_resolver.html:108-121` |
+| `atualizarLista` substituía alguns textos da linha depois da decisão. | Também atualiza o token, ambos os lados, a dica da HE, cria motivo novo, diminui o total de pessoas e sinaliza lista possivelmente desatualizada. Continua atualizando apenas as células antigas. `app/templates/chamados/partials/_js_resolver.html:105-147` |
+| A releitura podia simplesmente substituir a gaveta após o ato. | Agora há conferência da identidade da pessoa, conexão da linha ao DOM, token e visibilidade da seção. Falha de leitura sinaliza lista mudada. `app/templates/chamados/partials/_js_resolver.html:150-181` |
+| A gaveta terminava a página com um link para a próxima. | Clona o link assinado que realmente está na lista e conserva o aviso de lista mudada. `app/templates/chamados/partials/_js_resolver.html:84-103` |
+| O aviso de espera era ligado pelo formulário. | Também é ligado pelo clique nas pílulas. Ainda falta a trava do controle exigida por D1. `app/templates/chamados/resolver.html:13,36`; `app/templates/chamados/partials/_js_resolver.html:342-346` |
+| A gravação de Chegou e viu ainda precisava da correção de horário. | A árvore já usa `Greatest('chegou_em', agora)` na primeira gravação de `viu_em`. `app/chamados/services/pergunta_no_aparelho.py:55-56` |
+| GPS sem localização aparecia entre os cenários RED da lista. | Retirar esse cenário de inclusão. `gps_ausente` pertence à auditoria, recebe verbo `None` e fica fora da Resolver, conforme x_4(1). `app/chamados/catalogo/natureza.py:18-24,41-67`; `app/chamados/services/resolver.py:37-40` |
+
+## 2. O que já está entregue na cópia
+
+Aproveitar os seguintes mecanismos da volta 1 e da etapa anterior.
+
+- Uma ordenação determinística de casos e pessoas, inclusive empate entre chamados e HE. `app/chamados/services/resolver.py:123-140`
+- Continuação da página resistente à retirada das primeiras 30 ou 50 pessoas e à mudança de posição de quem ainda tem casos. Os testes correspondentes já existem. `app/chamados/tests/test_resolver_gaveta.py:128-158`
+- Recorte comum entre gaveta, linhas, pílulas e folha entregue para datas explicitamente escolhidas. `app/chamados/services/resolver.py:110-120,170-193`; `app/chamados/tests/test_resolver.py:390-415`
+- Leitura da resposta pela âncora do fio, exclusão de conversa e proteção contra exibir o identificador interno do dropdown. `app/chamados/services/resolver.py:147-167`; `app/chamados/tests/test_resolver.py:362-364,495-502`
+- Fotografia assinada da linha, diferenças de lado e motivo, criação dinâmica de pílulas e atualização da dica de HE. `app/chamados/views_resolver.py:68-82,175-180`; `app/templates/chamados/partials/_js_resolver.html:105-147`
+- Aviso de que outras pessoas podem ter mudado, tanto na lista quanto na gaveta. `app/templates/chamados/resolver.html:37`; `app/templates/chamados/partials/_resolver_pessoa.html:15`
+- Frases existentes para batida, GPS, ausência, exceção, assunto e HE. São a origem da extração comum pedida pelo aval. `app/chamados/services/resolver_caso.py:57-67,104-119,127-144,231-266`; `app/chamados/services/resolver_he.py:71`
+- A dica `Aberto em` já existe no molde. O item (7) da CENTRAL-DE-ACAO-AJUSTES pede o teste correspondente. `app/templates/chamados/resolver.html:56`; `app/docs/BACKLOG.md:3051`
+
+O trabalho pendente continua sendo largura, período inicial, enriquecimento das linhas, apresentação da competência exata, conservação de posto/praça, HE sem retrato, data digitada e D1 completo. `app/docs/CORTES.md:2114-2127`; `app/chamados/views_resolver.py:52-66,117-118`; `app/templates/chamados/resolver.html:6-69`
+
+O conteúdo da referência `refs/rescaldo/central-volta2-larga` permanece [nao verificado]. O BACKLOG confirma que ela guardou código dos itens 4 a 6 de CENTRAL-DE-ACAO-AJUSTES. `app/docs/BACKLOG.md:3051`
+
+## 3. Brief do construtor
+
+Três lotes em ordem de dependência, com propriedade exclusiva dos arquivos. Os caminhos de testes novos abaixo são nomes propostos. [nao verificado] [nao verificado]
+
+### Lote 1 — Autoridades das colunas
+
+**ARQUIVOS**
+
+- `app/chamados/juizes.py`
+- `app/chamados/services/resolver_caso.py`
+- `app/chamados/services/resolver_he.py`
+- `app/chamados/services/pergunta_no_aparelho.py`
+- `app/chamados/tests/test_resolver_lista_autoridades.py` (novo)
+
+#### Decisões
+
+**1.1. Frase comum.** Extrair a função de apresentação de `resolver_caso.do_caso` e `resolver_he.do_caso`. Ela recebe os fatos carregados e produz a mesma frase nas duas telas. A leitura dos atos permanece nas funções atuais. `app/chamados/services/resolver_caso.py:231-286`; `app/chamados/services/resolver_he.py:64-88`
+
+**1.2. Perguntas e dia de referência.** Compartilhar a seleção de perguntas vivas pela âncora, a ordem das perguntas e a seleção padrão da pergunta aberta. Para a lista, usar o dia do caso principal. Para a gaveta, continuar usando o dia e a pergunta escolhidos. `app/chamados/services/resolver_caso.py:48-67,245-252`
+
+O fato de existir batida não retratada no dia deve vir de `batidas_apuraveis` e `dias_das_batidas_identificadas` em lote. A equivalência precisa incluir marca interna sem turno reclamante e saída após meia-noite. `app/ponto/turnos.py:2997-3030,3071-3075,3131-3154`; `app/chamados/tests/test_resolver.py:476-483`
+
+**1.3. GPS, ausência e escala.** Cargas coletivas das batidas por ID e ausências por ID, conservando as conferências de pertencimento que a gaveta realiza. Preservar a precedência do ramo de perguntas sobre o GPS e a frase da exceção. `app/chamados/services/resolver_caso.py:104-119,127-144,239-266`
+
+A frase de ausência referenciada aplica-se ao ramo `ausencia_colab`. Férias e outros módulos de ausência conservam a frase que `do_caso` efetivamente produz. `app/chamados/services/resolver_caso.py:239-246`
+
+**1.4. Competência exata em lote.** Origem em `competencia_do_chamado`. Compartilhar a redução do maior `(dia, fonte)` com o singular e alimentar a versão coletiva com o dia original do juiz, ausência e perguntas vivas datadas. `app/chamados/juizes.py:2629-2673`
+
+Há duas relações diferentes de pergunta com chamado que precisam ser conservadas.
+
+- Para a frase e a resposta da linha, vale `chamado_que_lista`. `app/chamados/services/fio.py:98-118`
+- Para C14, valem as perguntas do container da disputa, conforme o juiz atual. `app/chamados/juizes.py:2638-2665`
+
+A otimização de `chamados_de_folha_paga` continua válida para excluir pagos. Ela pode dispensar perguntas cuja vitalidade não alteraria o booleano pago, embora essas perguntas possam alterar a competência exata. `app/chamados/juizes.py:2676-2716`
+
+**1.5. Chegou e viu.** Reutilizar `anotar_para_o_admin`, oferecendo a alimentação coletiva de vitalidade quando já disponível. A coluna recebe exclusivamente a frase da pergunta padrão que a gaveta abriria. Se ela não espera texto, a célula fica vazia. Conforme a decisão do enunciado [nao verificado quanto ao registro externo]; implementação de origem em `app/chamados/services/resolver_caso.py:247-252` e `app/chamados/services/pergunta_no_aparelho.py:59-83`.
+
+#### Leitores e escritores
+
+| Valor | Escritor de apresentação | Leitores |
+|---|---|---|
+| Frase e pergunta padrão | Função comum extraída de `do_caso`. `app/chamados/services/resolver_caso.py:231-252` | Gaveta de chamado, gaveta HE e enriquecedor do lote 2. `app/chamados/views_resolver.py:223-229`; `app/templates/chamados/partials/_resolver_pessoa.html:58` |
+| Competência | C14, singular e coletiva. `app/chamados/juizes.py:2651-2673` | Exclusão de pagos e coluna Folha. `app/chamados/services/resolver.py:115-117` |
+| Chegou e viu | Leitor do serviço anota `no_aparelho`. O escritor persistente continua `_gravar_a_primeira_vez`. `app/chamados/services/pergunta_no_aparelho.py:40-71` | Fio, detalhe de chamado e nova célula Cobrar. `app/chamados/services/acoes_chamado.py:16`; `app/chamados/services/fio.py:712` |
+
+#### REDs e mutantes
+
+Arquivo novo proposto `app/chamados/tests/test_resolver_lista_autoridades.py`. [nao verificado]
+
+| ID | Dado, ato e esperado | Mutante |
+|---|---|---|
+| R1.1 | Entrada e saída pendentes, nenhuma batida válida. Comparar frase comum e gaveta. Ambas dizem “Falta o dia inteiro”. Com marca não retratada, dizem “Falta a entrada e a saída”. | Calcular pela ausência de célula. `app/chamados/services/resolver_caso.py:57-67` |
+| R1.2 | Marca interna válida sem turno, saída overnight e marca retratada, testar separadamente. A presença usada pela frase acompanha o dia do juiz e a condição de retratação. | Usar dia civil ou contar retratada. `app/ponto/turnos.py:3039-3075,3131-3154` |
+| R1.3 | Pergunta apontando para outro chamado da disputa. Abrir os dois casos. Cada frase usa suas próprias perguntas. | Agrupar exclusivamente pelo container. `app/chamados/tests/test_resolver_gaveta.py:22-35` |
+| R1.4 | GPS a 405 m, com batida às 08:02. A frase da linha e a da gaveta são iguais. | Escrever apenas “405 m” ou usar batida de outra pessoa. `app/chamados/services/resolver_caso.py:104-119` |
+| R1.5 | Ausência válida e referência de outra pessoa. Ler ambas. Rótulo correto na primeira e frase residual na segunda. | Aceitar referência alheia. `app/chamados/services/resolver_caso.py:132-144` |
+| R1.6 | HE de 122 minutos, Pedido e Escala com assunto, exceção fora do horário. Comparar as frases literais da gaveta com a função comum. | Manter duas funções independentes de frase. `app/chamados/services/resolver_he.py:71`; `app/chamados/services/resolver_caso.py:239-266` |
+| R1.7 | Fato antigo e pergunta viva mais recente, ambos em folhas não pagas. Pedir competência singular e coletiva. Igualdade de dia, mês, ano e fonte. | Reutilizar apenas o resultado booleano de folha paga. `app/chamados/juizes.py:2651-2716` |
+| R1.8 | Pergunta viva no container, pergunta morta mais recente, ausência e fato sem data. Comparar C14 completo. | Usar a âncora visual no C14, escolher pergunta morta ou derivar pelo mês civil. `app/chamados/juizes.py:2638-2673` |
+| R1.9 | Duas perguntas pendentes com registros diferentes de aparelho. Ler a pergunta padrão e a frase correspondente. Depois tornar a outra respondida e preferida pela gaveta. A célula fica vazia. | Escolher a última pergunta que chegou ou qualquer pergunta pendente do chamado. `app/chamados/services/resolver_caso.py:247-252`; `app/chamados/services/pergunta_no_aparelho.py:59-71` |
+| R1.10 | Pergunta sem registro, somente chegada, chegada e exibição e falha de leitura. Conferir as três frases e ausência de afirmação na falha. | Interpretar erro de leitura como ausência de registro. `app/chamados/services/pergunta_no_aparelho.py:59-83` |
+
+**Testes atuais.** Neste lote, conservar as expectativas existentes da gaveta, especialmente `test_o_que_falta_no_dia`, `test_abre_primeiro_a_respondida_e_so_oferece_correcao_para_hora`, `test_o_gps`, `test_a_excecao_troca_o_responder_pelo_aprovar` e `test_o_pedido_responde_e_encerra`. `app/chamados/tests/test_resolver_decide.py:423-459,484-512`
+
+Conservar também os contratos C14 e o escritor único de Chegou e viu. `app/chamados/tests/test_decidir642.py:40-59`; `app/chamados/tests/test_pergunta_chegou_e_viu.py:485-492`
+
+### Lote 2 — Universo, período e dados da página
+
+**Depende do lote 1.**
+
+**ARQUIVOS**
+
+- `app/chamados/services/resolver.py`
+- `app/chamados/views_resolver.py`
+- `app/chamados/tests/test_resolver.py`
+- `app/chamados/tests/test_resolver_lista.py` (novo)
+
+#### Decisões
+
+**2.1. Período inicial.** `_leitura` resolve as datas efetivas usando `janela_anterior` e o menor início entre `empresas_visiveis()`. Usar o mesmo instante da requisição e objetos Empresa carregados. `app/chamados/views_resolver.py:44-59,142-145`; `app/ponto/janelas.py:72-84`; `app/colaboradores/queries.py:78-87`
+
+Proposta técnica de endereço `ver_todos=1`. Propagar pela `_busca`, `ir` das pílulas, paginação, gaveta, releitura e assinaturas. Data explícita válida prevalece. Até isolado conserva De vazio. Limpar conserva o lado e volta ao período inicial. `app/chamados/views_resolver.py:62-82,103-111,148-189`
+
+A leitura do POST de HE requer cuidado específico. `decidir_he` também usa `_leitura`, e há atos individuais que enviam apenas `dias`. Aplicar o padrão somente à leitura da lista e da gaveta, conservando os parâmetros que a porta de HE recebe hoje. `app/chamados/views_resolver.py:313-322`; `app/chamados/services/resolver_he.py:79-86`
+
+**2.2. Posto e praça.** Em `fila`, conservar a seleção de um objeto existente mesmo quando ele deixou de aparecer no conjunto de casos. Carregar a opção pelo cadastro, com ID sanitizado. Objeto inexistente ou ID inválido continua voltando a Todos. `app/chamados/services/resolver.py:99-120`; `app/core/sanitiza.py:11-27`
+
+**2.3. Dados da linha.** Depois da paginação, enriquecer somente os casos principais das até 50 pessoas. Em `pessoa`, enriquecer o primeiro caso sobrevivente para a releitura da linha. `app/chamados/views_resolver.py:165-173,245-253`
+
+| Campo | Origem |
+|---|---|
+| Praça | `_caso`, relação já carregada. `app/chamados/services/resolver.py:43-54,72-75` |
+| Supervisor | `donos_dos_postos` com os IDs da página, incluindo ausência de dono e dono desligado. `app/colaboradores/services/estrutura.py:146-161` |
+| O que falta | Função comum do lote 1. `app/chamados/services/resolver_caso.py:231-266` |
+| Resposta | Adaptar `com_resposta`. Conservar o texto antigo usado pelo interior da gaveta e fornecer o campo de apresentação da lista. HE e Pedido exibem traço. `app/chamados/services/resolver.py:152-167`; `app/templates/chamados/partials/_resolver_pessoa.html:35-42` |
+| Esperando há | Resolver desde a última resposta exibida, sem ela desde abertura. HE desde o dia. Cobrar desde abertura. Texto e instante da resposta devem sair da mesma pergunta e da mesma leitura vigente. `app/chamados/services/resolver.py:53-54,73-74,152-167`; `app/chamados/models.py:5030-5063`; `app/docs/CORTES.md:2122` |
+| Folha | Guardar em memória o dia original de `dias_do_fato`, distinto do Dia mostrado para Pedido. HE transporta mês e ano do recorte existente. `app/chamados/services/resolver.py:63-84`; `app/chamados/juizes.py:2657-2673` |
+| Chegou e viu | Seleção e leitor do lote 1, para o quadro Cobrar. `app/chamados/services/pergunta_no_aparelho.py:59-83` |
+
+Para nome curto do supervisor, a abreviação é uma decisão de apresentação. A Gestao de campo usa o nome do dono diretamente. `app/templates/core/painel_campo.html:61`; existência de outra convenção de abreviação aplicável [nao verificado].
+
+**2.4. HE não medida.** `_quadros` recebe o estado `pendentes=None` dos recortes pertinentes de empresa e período. Manter o contador dos casos conhecidos e distinguir a indisponibilidade de retrato. Para HE inteiramente não medida, a pílula escolhida deve dizer “não medida”. `app/chamados/views_resolver.py:117-118`; `app/ponto/services/gestao_he.py:482-517`; `app/docs/BACKLOG.md:3051`
+
+**2.5. Conta D3.** Conservar a unidade caso nas pílulas, pessoa na lista e `1 + outros` por linha. Recortar o período antes de folha paga e antes de agrupar as pessoas. Manter a paginação assinada, inclusive o conjunto de vistos. `app/chamados/services/resolver.py:110-140`; `app/chamados/views_resolver.py:113-136,148-180`
+
+#### Leitores e escritores
+
+| Escritor | Leitores |
+|---|---|
+| `_caso`, `casos_de_he`, `_com_dia`, `com_resposta` | Enriquecedor da página, `fila`, `da_pessoa` e apresentação das linhas. `app/chamados/services/resolver.py:43-84,99-120,152-193` |
+| `_leitura`, `_busca` | `pagina`, `pessoa`, `_contados`, `_diferenca` e os endereços de navegação. `app/chamados/views_resolver.py:52-82,139-180,196-207` |
+| `_quadros` | Barra de gestão, pílulas zeradas e JS de diferenças. `app/chamados/views_resolver.py:103-136`; `app/templates/chamados/resolver.html:9-10` |
+| `pagina` e `pessoa` | Contexto da tabela e pacote do primeiro caso sobrevivente. `app/chamados/views_resolver.py:181-189,245-257` |
+
+Os escritores persistentes das respostas, competências, supervisão e HE continuam nas respectivas portas. A leitura da Resolver tem selo de ausência de INSERT, UPDATE e DELETE. `app/chamados/models.py:5030-5063`; `app/colaboradores/services/estrutura.py:164-185`; `app/chamados/views_resolver.py:282-322`; `app/chamados/tests/test_resolver.py:547-554`
+
+#### REDs e mutantes
+
+Arquivo novo proposto `app/chamados/tests/test_resolver_lista.py`. [nao verificado]
+
+| ID | Dado, ato e esperado | Mutante |
+|---|---|---|
+| R2.1 | Hoje 26/12/2026, empresa de corte 21, casos em junho, 21/11, dezembro e sem dia. Abrir sem escolha. De 21/11, Até vazio, antigo e sem dia excluídos. | Usar mês civil ou manter a lista sem período. `app/ponto/janelas.py:22-45,78-84` |
+| R2.2 | Empresas com cortes distintos. Abrir e escolher uma empresa. O padrão nasce do menor início das empresas visíveis. | Escolher a primeira empresa ou somente a selecionada. `app/colaboradores/queries.py:78-87`; `app/docs/CORTES.md:2126` |
+| R2.3 | Clicar ver todos, trocar lado, motivo, página, abrir gaveta e clicar Limpar. A marca acompanh
+
+[truncado em 20000 de 45499 caracteres]
+
+## 26/12 08:51 · sessao c48f15b296da · HAIKU-OPERADOR-PERGUNTA · leitura · origem=Code
+
+RESUMO: achado | proximo: construir a volta 1 pelos lotes abaixo, com RED antes | onde: mensageria/nucleo/views.py:145
+
+| Bloqueio | Veredito | Lote | Mudança |
+|---|---|---|---|
+| B01 | CONFIRMADO, com limite | A2, M | Eleger a rota do catálogo antes da busca global e fechar sua porta de autorização. `mensageria/nucleo/views.py:145-154` |
+| B02 | CONFIRMADO, quanto aos dados acrescentados | A4 | Retirar os resultados do catálogo da persistência no navegador. `app/templates/core/_copiloto.html:142-159` |
+| B03 | PARCIALMENTE CONFIRMADO | A1, A2, M | Eliminar a persistência e o transporte redundantes do pedido com CPF, conservando a busca e o diário previstos no aval. `app/core/views_ia.py:895-914` |
+| B04 | CONFIRMADO | A1, A2, A3 | Completar a auditoria estrita das consultas e emissões recusadas. `app/core/ia_catalogo.py:819-869` |
+| B05 | CONFIRMADO | A1 | Ler os dias da ausência pela autoridade existente e declarar a duração indeterminada. `app/ponto/turnos.py:2927-2944` |
+| B06 | CONFIRMADO | A2, M | Conservar o período resolvido e distinguir continuação de pergunta independente. `app/core/views_ia.py:895-904,1033-1037` |
+| B07 | CONFIRMADO | A2, M | Restaurar a precedência autorizada das ações, procedimentos, catálogo e chat anterior. `app/core/intake.py:208-243` |
+| B08 | CONFIRMADO | A1, A3 | Completar históricos, saldos, projeções e arquivos pedidos. `app/core/ia_catalogo.py:276-389,696-720` |
+| B09 | CONFIRMADO | A1 | Julgar a ação de ausência antes de ler colegas e a ação de edição antes de oferecer lançamento. `app/core/ia_catalogo.py:496-508,572` |
+| B10 | CONFIRMADO | A1, A2, A4 | Ler saldo e vínculo vigente nas autoridades existentes e oferecer o acesso autorizado à tela. `app/core/ia_catalogo.py:444-481,514-572` |
+| B11 | CONFIRMADO na nova exportação | A3 | Entregar células textuais seguras no CSV do catálogo. `app/relatorios/views.py:1495-1512` |
+| B12 | CONFIRMADO | A1, A2, M | Exigir os campos do pedido e validar o envelope antes de consultar. `app/core/ia_catalogo.py:731-785` |
+| B13 | CONFIRMADO | E | Conferir os pedidos completos e distinguir julgamento ausente de julgamento efetivo. `eval/juiz.py:200-223,353-381` |
+| B14 | CONFIRMADO quanto à regressão introduzida | E | Isolar as rodadas, incluindo a publicação parcial agora permitida. `eval/noturno.py:39-62,129-135` |
+
+## 1. Conferência e contrato das curas
+
+O aval vigente está reproduzido em `app/docs/CORTES.md:2087-2112`. Os critérios aplicáveis são os itens 1, 2, 4, 5, 6 e 9 da LEI-AKITA (`CLAUDE.md:11-35`). Cada RED abaixo é uma especificação para o construtor, com montagem sintética. Sua falha atualmente e seu resultado em execução estão [nao verificado].
+
+### B01 — Roteamento e permissão
+
+**B01.1 — CONFIRMADO.** Caminho pela porta de produção:
+
+1. `ia_perguntar` admite o usuário pela união das ações da IA e envia a pergunta ao serviço. `app/core/views_ia.py:958-965,1016-1021`.
+2. `api_perguntar` executa `pergunta_de_rota` antes de `catalogo.atender`. `mensageria/nucleo/views.py:145-147`.
+3. `_resolver_caixa_alta` procura pessoas por `core_client.pessoa`, usando a credencial do serviço. `mensageria/nucleo/ferramentas.py:628-669`; `mensageria/nucleo/core_client.py:377-393`.
+4. A API chama `qs_colaborador(termo)` sem `visiveis`. O recorte do usuário ainda não aconteceu. `app/api/views_mensageria.py:1028`; `app/core/busca.py:119-136`.
+
+A busca global já existia no chat anterior. A regressão consiste em executá-la também para perguntas cuja autorização e identificação de pessoas passaram a pertencer ao catálogo. O diff x3 situa a mudança em `mensageria/nucleo/views.py:145-147`.
+
+**B01.2 — CONFIRMADO.** Quando o catálogo foi eleito e o Haiku devolve `pedido:null`, `atender` executa `return None`. A porta então chama `contexto_do_chat`, que pode carregar ausência e dados pessoais pelas ferramentas antigas. O core entrega o texto sem passar por `consultar`. `mensageria/nucleo/catalogo.py:145-146`; `mensageria/nucleo/views.py:153-154`; `mensageria/nucleo/ferramentas.py:372-432,676-697`; `app/core/views_ia.py:1033-1049`.
+
+O teste `test_modelo_diz_que_nao_cabe_e_o_chat_de_hoje_responde` confirma que essa passagem foi deliberadamente incorporada. `mensageria/nucleo/tests/test_catalogo.py:174-181`.
+
+**FORA DO AVAL:** refazer o RBAC de todas as ferramentas do chat anterior. O item (4) manda conservar os destinos e as respostas antigas de operação, fila, folha, HE, ficha e dia. Uma pergunta efetivamente atendida por essas portas deve continuar nelas. A recusa com os assuntos disponíveis cabe ao pedido que não encontra atendimento válido. `app/docs/CORTES.md:2097-2098,2107`.
+
+**Decisão 01 — Cura.** Em `api_perguntar` e `catalogo.atender`, eleger a rota por texto, intenção e termos sintáticos, antes de resolver pessoa no cadastro. Uma vez eleita a consulta do catálogo, `pedido:null` encerra essa consulta com a recusa apropriada. A passagem ao chat antigo continua disponível pela precedência escrita no aval. `mensageria/nucleo/ferramentas.py:450-514,542-607`; `mensageria/nucleo/catalogo.py:76-91`.
+
+**RED:** usuário com `ver_cadastro`, sem `ver_ausencias`, pergunta “quantos atestados tem maria?”, havendo homônima fora da visibilidade. Com pedido válido, recusa por falta de ação. Com `null`, recusa do catálogo. Em ambos, zero chamadas à busca global e aos blocos gerais. Controle com pergunta antiga atendida, mantendo resposta e motivo. Testes em `mensageria/nucleo/tests/test_catalogo.py:128-181` e `app/core/tests/test_ia_catalogo_chat.py:324-352`.
+
+**Mutantes:** antecipar novamente `pergunta_de_rota`, devolver `None` ao receber `pedido:null` e permitir contexto geral após eleição do catálogo. Leitores afetados são `contexto_do_chat`, `copiloto.responder` e `ia_perguntar`. `mensageria/nucleo/views.py:145-160`; `app/core/views_ia.py:1033-1049`.
+
+### B02 — Persistência no navegador
+
+**CONFIRMADO quanto à ampliação introduzida.** A função `guardar` grava texto e links em `localStorage`, sob a chave `hxIaFio`. `restaurar` reproduz essas bolhas diretamente. O logout encerra a sessão Django e o histórico permanece acessível ao JavaScript na próxima abertura. `app/templates/core/_copiloto.html:142-159,185-199,225-226`; `app/core/views.py:81-86`.
+
+O armazenamento de texto já existia. A obra acrescentou listas pessoais estruturadas e URLs de arquivos a esse armazenamento. O clique no arquivo exige outra verificação de permissão, mas a leitura do texto restaurado dispensa o servidor. `app/relatorios/views.py:1537-1555`.
+
+**Decisão 02 — Cura.** Renderizar pergunta e resposta do catálogo na conversa aberta, conservando a continuidade pelo pedido da sessão do core. Excluir esse par de turnos da gravação e restauração em `localStorage`, inclusive candidatos de desempate e links. A resposta antiga conserva seu comportamento. `app/core/views_ia.py:895-914`; `app/templates/core/_copiloto.html:143-199`.
+
+**RED:** administrador A consulta atestados de uma pessoa e baixa CSV. Recarrega a página após perder `ver_ausencias`, e depois administrador B entra no mesmo navegador. Nenhum dos dois restaura o resultado pessoal anterior. A sessão ainda autorizada aceita “em PDF” e refaz a consulta. Revisar o teste atual que exige restaurar o botão, `app/core/tests/test_smoke_clique_ia_perguntar.py:297-388`.
+
+**Mutante:** recolocar pergunta, resposta ou links do catálogo na chave persistente. Leitores são `restaurar` e a montagem de `historico` em `enviar`. `app/templates/core/_copiloto.html:156-159,197-199`.
+
+### B03 — CPF, texto médico e diário
+
+O laudo reúne comportamentos de alcance diferente.
+
+| Item | Veredito e prova |
+|---|---|
+| Pergunta original, inclusive CPF, chega ao modelo | **FORA DO AVAL como cura geral.** O chat anterior já encaminhava a pergunta original ao modelo. O aval exige busca por CPF. `mensageria/nucleo/copiloto.py:349-381,652-659`; `mensageria/nucleo/ia.py:79-94`; `app/docs/CORTES.md:2099` |
+| Diário guarda a pergunta com eventual telefone, CID ou texto digitado pelo administrador | **FORA DO AVAL como sanitização universal.** A máscara anterior trata CPF, e o aval expressamente manda gravar a pergunta como qualquer outra. `mensageria/nucleo/diario.py:35-38,68-77,129-145`; `app/docs/CORTES.md:2104` |
+| Pedido anterior cru com CPF retorna ao modelo | **CONFIRMADO.** A obra acrescenta a serialização de `pedido_anterior` ao prompt e conserva o pedido original após a busca. `mensageria/nucleo/catalogo.py:94-102`; `app/core/views_ia.py:895-904,1018-1019` |
+| Sessão guarda CPF já resolvido | **CONFIRMADO.** Além do pedido da continuidade, há o pedido para arquivo e, na escolha, `pedido_original`. `app/core/views_ia.py:895-914,952` |
+| Rótulos do diário e conteúdo do pedido antes da validação | **CONFIRMADO.** `catalogo.atender` deriva nomes de ferramentas do texto devolvido pelo modelo e grava o JSON completo como resposta do diário. `mensageria/nucleo/catalogo.py:147-150` |
+| CID, documento ou texto médico proveniente dos lançamentos chega ao interpretador estruturado | **NÃO CONFIRMADO.** A projeção da ausência contém tipo, datas, dias, situação e existência de documento. O interpretador recebe pergunta e descritor. `app/core/ia_catalogo.py:169-176`; `mensageria/nucleo/catalogo.py:94-102` |
+
+**Decisão 03 — Cura.** Depois de resolver CPF pelo `qs_colaborador` autorizado, conservar a identidade internamente pela referência escolhida e o pedido canônico, eliminando a duplicação `pedido_original`. Para a continuação enviada ao modelo, usar representação sem CPF já resolvido. O diário conserva sua máscara atual, aceita ferramentas somente dentre os assuntos declarados no descritor e dispensa a cópia integral do JSON do pedido. `app/core/busca.py:119-157`; `app/core/views_ia.py:895-914`; `mensageria/nucleo/diario.py:68-77`.
+
+O pedido do modelo continua aceitando nome completo, parcial e CPF. As referências internas da escolha ficam na sessão e são revalidadas pelo core. `app/docs/CORTES.md:2099`; `app/core/ia_catalogo.py:854-878`.
+
+**RED:** CPF sintético cru e mascarado localiza a mesma pessoa visível, com posterior “em PDF”. O CPF integral já resolvido fica ausente do estado de continuidade, da mensagem seguinte ao modelo e dos parâmetros do arquivo. Um pedido malformado contendo rótulo de assunto livre e texto médico em campo indevido recebe recusa, sem esses valores na lista de ferramentas ou na cópia do pedido no diário. `app/core/tests/test_ia_catalogo_chat.py:179-198,425`; `mensageria/nucleo/tests/test_catalogo.py:149-167`.
+
+**Mutantes:** conservar o CPF em `pedido_original`, transportar novamente o identificador resolvido e aceitar rótulo arbitrário como ferramenta. Leitores do estado alterado são `_escolher_pessoa_catalogo`, `ia_perguntar` e `ia_arquivo`. `app/core/views_ia.py:928-952,1019`; `app/relatorios/views.py:1552-1553`.
+
+### B04 — Auditoria
+
+**CONFIRMADO item a item.** A origem é `consultar` e a porta de arquivo.
+
+| Percurso | Trecho que comprova |
+|---|---|
+| Pedido, assunto ou coluna inválidos | `_validar` levanta `ValueError` e `consultar` retorna `_recusa` antes de `_auditar`. `app/core/ia_catalogo.py:819-822` |
+| Tipo desconhecido ou férias em ausência | Retornos antecipados após a validação do filtro vivo. `app/core/ia_catalogo.py:836-840` |
+| Escolha inválida ou visibilidade perdida | Os três caminhos de recusa retornam diretamente. `app/core/ia_catalogo.py:854-869` |
+| Arquivo após perda de todas as ações | `ia_arquivo` retorna HTTP 403 antes de chamar `consultar`. `app/relatorios/views.py:1537-1543` |
+| Pedido barrado perde identificação do solicitado | `_auditar(user, assuntos, [], ...)`. `app/core/ia_catalogo.py:825-834` |
+
+**NÃO CONFIRMADO quanto a emissão bem-sucedida sem auditoria.** Existe a chamada `observ.evento(..., ator=user, estrito=True)` antes de montar o arquivo. O escritor propaga a falha quando estrito. `app/core/ia_catalogo.py:788-798,909`; `app/relatorios/views.py:1553-1563`; `app/core/observ.py:94-110`.
+
+**Decisão 04 — Cura.** Completar os retornos do catálogo com uma auditoria única por tentativa, inclusive recusa e esclarecimento. Em pedido inválido, registrar os parâmetros reconhecíveis e o motivo, descartando valores arbitrários desconhecidos. Em consulta barrada conservar a identidade saneada dos termos solicitados, sem procurar pessoas para confirmar a recusa. `app/core/ia_catalogo.py:788-798,819-890`.
+
+Na porta de arquivo, auditar a tentativa autenticada recusada antes do retorno antecipado. Quando não há chave reconhecida, registrar a tentativa sem inventar o pedido correspondente. Não copiar o resultado, documentos ou CPF integral. `app/docs/CORTES.md:2103`; `app/relatorios/views.py:1535-1555`.
+
+**RED:** para cada linha da tabela, executar a porta, encontrar uma auditoria com ator correto, parâmetros seguros e motivo, e verificar ausência de resposta pessoal ou arquivo. Forçar falha do escritor em consulta e arquivo e provar que nenhum dado é entregue. `app/core/tests/test_ia_catalogo.py:245-275`; `app/core/tests/test_ia_catalogo_arquivo.py:162-210,289-321`; `app/core/tests/test_ia_catalogo_chat.py:335-342`.
+
+**Mutantes:** suprimir auditoria em cada saída antecipada, trocar `estrito=True` por `False` e escrever a resposta na descrição. O escritor permanece `core.observ.evento(acao, modelo, objeto_id, *, descricao='', antes=None, depois=None, ator=None, ip=None, unica=False, estrito=False)`. `app/core/observ.py:94-142`.
+
+### B05 — Ausência em aberto
+
+**CONFIRMADO.** Caminho pela consulta de produção:
+
+1. O produtor admite a duração indeterminada para os tipos correspondentes e grava `data_fim=None`. `app/ponto/services/ausencia.py:276-286,462,656-663`.
+2. O leitor oficial mantém a ausência em aberto na janela posterior. `app/ponto/turnos.py:3473-3522`.
+3. `_ler_ausencias` recupera a raiz e, sendo uma linha única sem fim, usa `primeira.dias_corridos or 1`. A interseção em dezembro de uma ausência iniciada em novembro resulta em zero dias. `app/core/ia_catalogo.py:185-229`.
+
+O leitor já existente é:
+
+- `ausencias_do_dp(de, ate, colaborador=None)`. `app/ponto/turnos.py:3500-3522`.
+- `dias_da_ausencia(tipo, data, data_fim, ini, fim)`. `app/ponto/turnos.py:2927-2944`.
+- `em_aberto_permitido(tipo)`, com o conjunto vivo `EM_ABERTO_VIVOS`. `app/ponto/catalogo/ausencias.py:198-205,469`.
+
+**Decisão 05 — Cura.** Manter a seleção e o agrupamento pela raiz. Ler os dias de ocupação pela função `dias_da_ausencia` dentro da janela finita. Para lançamento indeterminado, informar que a duração definitiva está em aberto e contabilizar no histórico os dias transcorridos até hoje. Preservar a união das datas das raízes legadas. `app/core/ia_catalogo.py:185-242`; `app/ponto/turnos.py:2927-2944`.
+
+**RED:** INSS indeterminado iniciado em 15/11/2026, uma linha, `dias_corridos=1`. Em 26/12, perguntar pelas ausências de 01 a 26/12. Esperado um lançamento, 26 dias no recorte e duração final indeterminada. Sem período, 42 dias transcorridos inclusive. PDF, CSV e chat conferem com o leitor oficial. `app/core/tests/test_ia_catalogo.py:192-225`; `app/core/tests/test_ia_catalogo_arquivo.py:82-141`.
+
+**Mutantes:** voltar a usar `dias_corridos` para a vigência aberta, tratar todo `data_fim=None` como aberto ou usar `date.max` na contagem transcorrida. Leitores da projeção são `texto_da_consulta` e `tabelas_da_consulta`. `app/core/ia_catalogo.py:678-720`.
+
+### B06 — Continuidade
+
+**B06.1 — CONFIRMADO.** `consultar` resolve o período e guarda o absoluto na pendência. `_responder_catalogo` guarda o período absoluto no arquivo, mas conserva o relativo na continuidade, inclusive após resolver homônimo por `pedido_original`. A próxima pergunta volta a resolver com a data corrente. `app/core/ia_catalogo.py:885-890,910-914`; `app/core/views_ia.py:895-904,952,1019,1033-1037`.
+
+**B06.2 — CONFIRMADO.** A igualdade de `pedido['pessoas']` decide a reutilização de `escolhas`. Uma pergunta completa, com o mesmo nome ambíguo, pode herdar a escolha anterior. `app/core/views_ia.py:1033-1037`. A instrução ao modelo já prevê que pergunta completa não herda o pedido. `mensageria/nucleo/catalogo.py:68-70`.
+
+**Decisão 06 — Cura.** Guardar o período resolvido no pedido canônico da continuidade e da pendência. Reutilizar escolhas somente numa continuação explicitamente reconhecida, para as mesmas pessoas, revalidando a visibilidade. Pergunta independente reinicia o desempate. `app/core/views_ia.py:895-952,1033-1037`.
+
+**RED:** duas pessoas homônimas, consulta em 26/12 pelos dias 13–22, escolha da segunda, passagem para 26/01 e pedido “em PDF”. Esperado dezembro e a segunda pessoa. Em seguida, “quantos atestados tem Maria em janeiro?” deve voltar a perguntar qual Maria. `app/core/tests/test_ia_catalogo_chat.py:262-289`; `mensageria/nucleo/tests/test_catalogo.py:224-242`.
+
+**Mutantes:** salvar período relativo e reutilizar escolha pela igualdade textual em pergunta independente. Consumidores são a pendência, o arquivo e o interpretador da continuação. `app/core/views_ia.py:895-952,1018-1019`; `app/relatorios/views.py:1552-1553`.
+
+### B07 — Precedência
+
+Os quatro itens são confirmados, com a seguinte extensão.
+
+| Percurso | Comprovação |
+|---|---|
+| “Relatório de atestados corrigidos” | `_SEGUE_COMO_HOJE` encontra `corrig` antes do reconhecimento de lista ou relatório. `mensageria/nucleo/catalogo.py:36-38,81-91` |
+| “Troque a escala, o arquivo está anexado” | A intenção antiga reconhece `troque`, enquanto `pede_relatorio` não reconhece esse verbo antes de `arquivo`. `app/core/intake.py:150-174,208-243` |
+| Palavra isolada “escala” ativa procedimento | O seletor de procedimentos casa palavras dos cards, inclusive `escala`. A obra não retirou esse percurso, embora o item (4) determine sua precedência nova. `mensageria/nucleo/ferramentas.py:429-434,2164-2198`; `mensageria/nucleo/cards/procedimento_vincular_escala.md:2` |
+| `passou_de_44h` muda resposta | A mensageria converte `capacidade_ausente` em `fora_do_catalogo`, e o core substitui o texto. O caso já existia no golden. `eval/golden.py:307-308`; `mensageria/nucleo/views.py:155-157`; `app/core/views_ia.py:1038-1040` |
+
+**Decisão 07 — Cura.** Reutilizar os verbos reconhecidos pela intenção existente para distinguir uma ação com anexo de um pedido de arquivo. Exigir intenção explícita para procedimento. Aplicar a precedência do item (4) antes dos termos genéricos e retirar a conversão indiscriminada de `capacidade_ausente`. `app/docs/CORTES.md:2098`; `app/core/intake.py:208-243`.
+
+REDs:
+
+| Cadastro e pergunta | Esperado | Teste e mutante | [nao verificado]
+|---|---|---|
+| Atendimentos de Maria, “relatório de atestados corrigidos” | Catálogo. Caso o filtro não tenha representação autorizada, recusa explícita | `mensageria/nucleo/tests/test_catalogo.py:76-91,174-181`. Mutante prioridade de `corrig` |
+| Escala de Maria, “troque a escala, o arquivo está anexado” | Intenção de correção existente | `app/core/tests/test_ia_catalogo_chat.py:139-178`. Mutante retirar reconhecimento de `troque` |
+| Maria com escala, “qual a escala da Maria?” e “não consigo vincular a escala” | Respectivamente ficha existente e procedimento solicitado | `mensageria/nucleo/tests/test_procedimento_responde_primeiro.py:32-69`. Mutante palavra solta do card |
+| Perguntas antigas do golden, incluindo 44h | Mesmo destino e contrato de resposta de antes. Pergunta nova fora dos assuntos atendidos recebe a recusa com catálogo | `eval/test_catalogo.py:31-37`; `mensageria/nucleo/tests/test_catalogo.py:182-189`. Mutante remapeamento universal de motivo |
+
+A prova precisa passar pela porta da mensageria, além do teste isolado do roteador. `mensageria/nucleo/views.py:145-160`.
+
+### B08 — Combinações e saídas incompletas
+
+#### B08.1 — Escala coletiva sem período
+
+**CONFIRMADO.** `_ler_escalas` procura o primeiro vínculo somente sob `if not periodo and citadas`. O coletivo sem período começa hoje, contrariando o histórico inteiro. `app/core/ia_catalogo.py:334-342,384-389`; `app/docs/CORTES.md:2099`.
+
+**Decisão 08.1 — Cura.** Retirar a condição `citadas` da descoberta do pri
+
+[truncado em 20000 de 54291 caracteres]
 
 ## 26/12 08:45 · sessao 4487bad44102 · - · - · origem=Ronald (tmux)
 
@@ -1758,205 +2101,4 @@ Outros dois percursos GPS injetam MAPA (test_smoke_resolver_portas.py:319 e 356)
 Mutantes propostos — restaurar STATIC_ROOT, subTest, mensagens com Pedido, seleção posicional e 503 antes do POST.
 Os três arquivos passaram na análise sintática. Suíte e mutantes [nao verificado]. [nao verificado]
 
-## 26/12 08:08 · sessao ade8b170bc9b · CENTRAL-DE-ACAO-GAVETA · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 8 | proximo: seguir a volta 1 da GAVETA e preparar a prova do item (3) | onde: app/docs/CORTES.md:2059
-
-## DIVERGENCIA
-
-Nenhuma contradição comprovada com regra vigente que o aval não dispense. Os quatro itens podem seguir, cada qual nos limites autorizados. (`CLAUDE.md:31`, `CLAUDE.md:212-215`; `x_1_aval.txt:2-11`).
-
-## OBSERVACAO
-
-**O1 — Item (1): GPS ausente.** A decisão confirma o comportamento da cópia.
-
-- `gps_ausente` pertence aos módulos de auditoria e recebe verbo `None`. A Resolver seleciona somente chamados com verbo. (`app/chamados/catalogo/natureza.py:18-23`, `:57-75`; `app/chamados/services/resolver.py:35-38`).
-- O detalhe oferece autorização com e sem advertência. A recusa é reservada ao GPS fora do geofence. (`app/templates/chamados/detalhe_local.html:255-268`).
-- Há um corte adicional que merece atualização no registro. O CENTRAL-DE-ACAO-LISTA-5000-2612-0110, item (2), previa a frase sobre batida sem localização na lista. A decisão mais recente de deixá-la fora esclarece também esse trecho. (`app/docs/CORTES.md:2120`; `x_1_aval.txt:2`).
-
-**O2 — Item (1): L-111.** A expressão *“fica, por este aval, se nao custar volta”* constitui autorização literal e restrita ao código já escrito para esse caso. (`x_1_aval.txt:2`; `CLAUDE.md:212-215`).
-
-A L-111 continua exigindo a remoção de funções órfãs, seus testes e pendentes no mesmo commit. Se a intenção for conservar especificamente uma função comprovadamente sem chamador de produção, convém explicitar a dispensa da L-111. O esmeril da volta deve identificar essa situação. (`app/docs/LEIS.md:139`; `CLAUDE.md:172`; `.claude/skills/cura-e-selos/SKILL.md:23-25`).
-
-A existência desse órfão na cópia da gaveta é [nao verificado].
-
-**O3 — Item (2): encerramento da construção antes do TXT.** Cabe nas regras da ENTRADA-DE-OBRA e da L-099. Lista ao DP, aproveitamento de porta existente e registro de casos na bateria V3 são saídas expressamente previstas. (`CLAUDE.md:260-283`; `app/docs/LEIS.md:124`).
-
-O registro dos 28 dias da pausa e dos 21 dias da leitura das horas cabe na L-110. A construção da bateria fica para o momento autorizado. (`CLAUDE.md:39-57`; `x_1_aval.txt:3`).
-
-**O4 — Item (3): autorização e porta Vincular escala.** Cabe na PARADA 2. O aval reserva a gravação em produção ao Ronald ou ao admin. Existe precedente expresso desse mesmo procedimento no COMPLEMENTO-1-CORTES-F2-F9-1611. (`CLAUDE.md:193-196`; `app/docs/CORTES.md:751`).
-
-A porta existente percorre estes sítios.
-
-| Sítio | Responsabilidade |
-|---|---|
-| `app/templates/colaboradores/partials/painel_vinculo.html:151-188` | Formulário POST com template, início e âncora. |
-| `app/colaboradores/urls.py:13` | Rota `vincular/escala/`. |
-| `app/colaboradores/views.py:485-535` | Permissão `editar_escalas`, juiz e executor. |
-| `app/colaboradores/services/vinculo.py:90-176` | Validação e julgamento da operação. |
-| `app/colaboradores/services/vinculo.py:241-330` | Fechamento das vigências anteriores, absorção das posteriores, criação ou atualização do vínculo. |
-| `app/colaboradores/services/vinculo.py:339-409` | Regeneração das células, reconciliação, histórico e auditoria. |
-
-**O5 — Item (3): condições da prova na sombra.**
-
-O smoke deve passar pela porta HTTP real, em banco lateral `juliani_ref_*` dentro do `sombra_db`, com `atomic()` e exceção para desfazer a transação, contagem antes/depois e inicialmente um único caso. São condições cumulativas. (`CLAUDE.md:158-159`; `app/docs/LEIS.md:106`).
-
-A prova da col990 precisa mostrar:
-
-- **Célula-dia:** correção efetiva do cadastro errado, preservação das células editadas e denúncia da regeneração em `dna_anterior`, `regenerada_em` e `regeneracoes`. (`CLAUDE.md:130-136`; `app/ponto/portas/celula.py:148-162`, `:371-379`).
-- **Dia vizinho:** previsto, DNA, vigências, atribuição das batidas, veredito e minutos antes/depois. Salvar uma escala a partir de D reescreve a linha do tempo de D em diante e absorve vigências posteriores. Esse é um risco concreto para a proposta de dois salvamentos consecutivos. (`app/docs/BACKLOG.md:1295`; `app/colaboradores/services/vinculo.py:278-287`, `:355-374`).
-- **Dinheiro:** pausa, trabalhado, noturno e HE pela regra aplicada ao cadastro e às batidas. (`CLAUDE.md:39-45`; `app/docs/LEIS.md:80`, `:117-119`).
-- **TXT:** classificação antes/depois pelo juiz existente, incluindo motivo de eventual retenção e HE pendente. (`app/folha/export.py:881-898`, `:1111-1153`).
-
-O próprio aval determina parar se qualquer dessas condições falhar. Portanto, o risco da porta é objeto do ensaio autorizado, sem constituir divergência do aval. (`x_1_aval.txt:4`).
-
-**O6 — Item (4): contrato conjunto depois do TXT.** Compatível.
-
-O BACKLOG confirma o encerramento da NOTURNO-NAO-APURADO em 21/12 pela opção (b). O ENTRADA-IGUAL-SAIDA-V2 permanece como referência para o alcance da regra. (`app/docs/BACKLOG.md:2161`; `app/docs/CORTES.md:865`).
-
-O contrato deve herdar literalmente:
-
-- Turnos que cruzam a meia-noite, nos regimes 12x36 e Comercial, excluído o Partido.
-- Entrada antecipada computada no trabalhado e no noturno, com a pontualidade preservada.
-- Uma regra para as duas pontas e aplicação da HE conforme sua janela. (`app/docs/CORTES.md:865`).
-
-A assimetria permanece na cópia. A entrada devolve `marco, fora`, enquanto a saída possui o ramo que preserva a batida no turno que cruza. (`app/ponto/motor_calculo_v2.py:1969`, `:2015-2019`).
-
-A submissão do contrato ao Ronald antes de construir atende à zona inviolável. A futura construção exige aval explícito para o motor e teto escrito. (`CLAUDE.md:123`, `:193-196`, `:277-281`).
-
-**O7 — ORDEM, Proibido e Pronto.** Compatíveis.
-
-- A prova do item (3) entra depois da medida da PILHA, respeitando a prioridade absoluta do ensaio de pouso e a possibilidade de informar a prova pendente no prazo. (`app/docs/CORTES.md:2062-2063`; `x_1_aval.txt:5,8`).
-- O rito da GAVETA permanece com verificador Codex e leitura final opus, conforme a emenda do CODEX-VOLTOU. (`app/docs/CORTES.md:2059`).
-- Permanecem os portões do aval original da GAVETA, incluindo RED, permissões, suite inteira e bateria. (`app/docs/CORTES.md:2050-2051`).
-- As proibições de mudar o motor, gravar em produção, incluir registros sem verbo e alterar a Central são coerentes com as regras citadas. (`CLAUDE.md:123`, `:158`, `:193-196`; `app/docs/CORTES.md:2022`; `x_1_aval.txt:9`).
-
-**O8 — IMPACTO e conferência dos dias.**
-
-| Número do aval | Conferência |
-|---|---|
-| 17 colabs, 1.573 min | Confere por arredondamento: 1.585 − 12,4 = 1.572,6 min pagos a mais. (`x_5_resultado.md:35`) |
-| Comp. 09 a 01/2027 | Confere. (`x_5_resultado.md:7-33`) |
-| Comp. 12, 7 colabs, 540 min | Confere: nove dias de 60 min pagos indevidamente. (`x_5_resultado.md:24-32`) |
-| Cinco dias candidatos à tela | Conferem pessoas, datas e pausa devida zero. São 300 min em três pessoas. (`x_5_resultado.md:24-32`) |
-| Quatro dias restantes | Conferem pessoas, datas e pausa devida zero. São 240 min em quatro pessoas. (`x_5_resultado.md:25-31`) |
-| Col788, 19/12 | Confere: 12min27s devidos, aproximadamente 12,4 min, contra zero pago. (`x_5_resultado.md:36`) |
-
-Os 1.573 min representam o excesso dos 27 dias. O caso contrário da col788 deve permanecer discriminado, como faz o aval. (`x_5_resultado.md:35-36`).
-
-A leitura das horas contém efetivamente 21 dias, dos quais cinco somente A certa. São col502 em 01/12 e col923 em 16, 17, 18 e 19/12. O col502 apresenta perda da segunda perna da jornada, causa distinta do recorte da entrada noturna. (`x_6_leitura_das_horas.md:28-33`, `:45-50`).
-
-## NAO VERIFICADO
-
-- A classificação dos cinco dias como cadastro incorreto. Os anexos não demonstram os marcos cadastrados e as duas pontas afastadas mais de três horas, exigidos pela L-084. (`app/docs/LEIS.md:118`). [nao verificado].
-- A atribuição causal dos cinco dias piorados à cura isolada da pausa. O placar de cinco dias confere, mas a identificação integral dos candidatos A/B permanece ausente. [nao verificado].
-- A eficácia dos dois salvamentos da escala, a preservação dos dias vizinhos e a elegibilidade posterior no TXT. [nao verificado].
-- O valor integral do noturno nos casos, dependente do cadastro contratual e sindical. [nao verificado].
-- Os avais de 26/12 posteriores ao CENTRAL-DE-ACAO-LISTA-5000-2612-0110 ainda não constam no CORTES desta cópia, cujo registro termina em `app/docs/CORTES.md:2138`. Foram considerados pelos anexos fornecidos. Sua incorporação ao registro oficial é [nao verificado].
-
-**Destino:** a GAVETA segue. O item (3) segue para a prova condicionada na sombra. O item (4) aguarda a confirmação da entrega do TXT e a posterior autorização do Ronald. (`x_1_aval.txt:2-6`).
-
-## 26/12 08:07 · sessao 90269ca73d82 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
-
-RESUMO: achado | proximo: provar col990 na sombra, com atenção à regeneração dos dias vizinhos | onde: app/ponto/portas/celula.py:371
-
-**A troca por um dia não é isolada.** Mesmo retomando o template anterior, as células geradas posteriores podem receber outro DNA e outro vínculo gerador. `app/ponto/portas/celula.py:371-386`
-
-### 1. A porta
-
-- Tela `/colaboradores/vincular/`. View `vincular_escala`, POST em `/colaboradores/<cid>/vincular/escala/`. Exige login e permissão `editar_escalas`. `app/colaboradores/urls.py:9-13`, `app/colaboradores/views.py:484-500`.
-- Campos `template_id`, `data_inicio`, `data_ancora`, `modo` e `confirm_txt`. A tela usa `modo=direto`. A confirmação é produzida pelo botão Salvar, sem exigência de carta ou motivo digitado. Aceita início retroativo até o começo do período anterior. Exige posto, colaborador não desligado e âncora para vínculo cíclico novo. Não recebe data de fim. `app/colaboradores/services/vinculo.py:64-177`, `app/templates/colaboradores/partials/_salvar_vinculo.html:2-7`.
-- A tranca não impede a alteração cadastral, mas TXT entregue ou holerite publicado protegem as células da regeneração. `app/colaboradores/services/vinculo.py:64-80`, `app/folha/export.py:711-744`.
-
-### 2. O que ela grava
-
-São dois atos, supondo uma vigência anterior contínua e sem vínculos já cadastrados nessas datas.
-
-| Ato | Resultado |
-|---|---|
-| Vincular em 11/12 | Encerra vínculo antigo em 10/12 e abre o novo em 11/12. |
-| Vincular novamente em 12/12 | Encerra o vínculo de 11/12 e abre outro com o template original. |
-
-`app/colaboradores/services/vinculo.py:241-330`
-
-O ato também absorve vigências posteriores. O vínculo novo recebe calendário padrão do template, quando existente, e não herda automaticamente o calendário particular anterior. Folgas manuais podem ser reparentadas. `app/colaboradores/services/vinculo.py:180-195,278-330`, `app/escala/folgas.py:699-769`.
-
-**Atenção ao 12x36:** a opção de data declarada na tela iguala início da vigência e âncora. Se 12/12 era folga, essa escolha pode inverter a fase. A fase efetiva de col990 é [nao verificado]. `app/colaboradores/views_fase.py:82-95`, `app/escala/models.py:1439-1445`.
-
-### 3. A célula-dia
-
-A view chama explicitamente `regenerar_celulas_vinculo`, desde o início informado até hoje, e alcança também células futuras já geradas. `app/colaboradores/services/vinculo.py:347-367`.
-
-| Dia | Efeito esperado em célula gerada |
-|---|---|
-| 10/12 | Fora do alcance direto da regeneração retroativa. |
-| 11/12 | DNA e vínculo gerador passam a descrever a escala nova. |
-| 12/12 em diante | Primeiro recebem a escala nova, depois a anterior por outro vínculo. |
-
-O DNA contém `vinculo_id`. A regeneração mantém `origem='gerada'`, grava `dna_anterior`, `regenerada_em` e incrementa `regeneracoes`. Células editadas manualmente são preservadas por esse ramo. `app/ponto/management/commands/gerar_celulas.py:104-113`, `app/ponto/portas/celula.py:363-386`.
-
-O cron `gerar_celulas_periodo` segue outro caminho e preserva DNA passado já preenchido. `app/ponto/portas/celula.py:1638-1717`.
-
-A neutralidade financeira dos vizinhos de col990 é [nao verificado].
-
-### 4. O recálculo
-
-- O vínculo dispara sinais de vigência, âncora, folgas, invalidação do previsto e recomposição de turnos materializados. `app/escala/signals.py:35-208`, `app/ponto/signals.py:65-86`.
-- A regeneração rejulga células, agenda recálculo mensal, reconcilia chamados, revê cobranças e reapura `FuroDiario`. Há efeitos em `on_commit` e pedidos duráveis em `EventoCelula`. `app/ponto/portas/celula.py:430-445,506-656`, `app/colaboradores/services/pos_vinculo.py:56-111`.
-- O modo direto dispensa chamado de aceite. Podem nascer perguntas de marcos faltantes e chamados de batida ausente, conforme o novo veredito. A tela Minha Escala mostra o vínculo ativo e a previsão dos próximos dias. `app/colaboradores/services/vinculo.py:411-467`, `app/chamados/services/fabrica_da_celula.py:110-157,180-222`, `app/escala/views.py:27-86`.
-- A decisão humana de HE permanece vigente, embora os minutos apurados possam mudar. `app/ponto/models.py:1330-1337`, `app/ponto/portas/he.py:515-538`.
-
-Chamados, perguntas e avisos efetivamente produzidos para 10, 11 e 12/12 são [nao verificado].
-
-### 5. O TXT
-
-O juiz é `folha.export.classificar_export`, que consulta `motivos_retencao_celula` para a pendência do espelho. Retém, entre outras hipóteses, por célula ausente, veredito acusador, cadastro sem horas e HE sem decisão quando a respectiva trava está ativa. `app/folha/export.py:881-885,1030-1153,1418-1495`.
-
-Troca de escala no meio da competência e `regenerada_em` não são predicados diretos de retenção. O novo julgamento pode, entretanto, produzir uma causa que retenha. O resultado para col990 é [nao verificado]. `app/folha/export.py:1098-1153,1456-1486`.
-
-### 6. O turno
-
-Sim, desde que a célula seja regenerada como dia de trabalho contínuo. O DNA alimenta `turnos_do_colab`, `parear_turnos` e o motor, inclusive na fronteira entre vigências. `app/ponto/turnos.py:1927-1966`, `app/ponto/motor_calculo_v2.py:509-563`, `app/ponto/services/fechamento.py:344-424`.
-
-Para a geometria pretendida:
-
-- As pontas `hi/hf` devem descrever a entrada e saída reais.
-- As duas batidas internas devem casar com `hii/hfi`, dentro do raio de 90 minutos e mais próximas dos marcos da pausa que das bordas da jornada.
-- A saída final precisa fechar o turno dentro do envelope admitido.
-
-`app/ponto/turnos.py:1217-1239,1356-1383,1437-1487`
-
-Com mínimo de 60 minutos, pausa efetiva de 60,4 minutos dentro da base apurada e turno fechado, a indenização deve zerar. A tolerância financeira é de 10 minutos, distinta do raio de pareamento. `app/ponto/motor_calculo_v2.py:69,2129-2155,3196-3239,3663-3696`.
-
-O trabalhado, noturno e HE corretos de col990 dependem dos horários completos e da régua aplicável, ausentes no anexo [nao verificado].
-
-### 7. Outra porta mais curta
-
-Não encontrei tela que permita alterar arbitrariamente os quatro marcos normativos de uma única célula [nao verificado].
-
-As portas existentes têm outros efeitos.
-
-- **Editar dia da agenda** grava `AgendaDia` e `AgendaBloco`, de natureza informativa. `app/colaboradores/views.py:2544-2587`, `app/escala/models.py:1557-1569`.
-- **Plano de Folgas e feriado trabalhado** usam `editar_dia`, que grava `trabalha`, origem editada e DNA derivado do vínculo. `app/ponto/portas/celula.py:693-805`.
-- **Troca de plantão** envolve contraparte e altera os dias de trabalho e folga segundo os templates existentes. `app/ponto/views_troca_de_plantao.py:92-109`, `app/ponto/portas/celula.py:866-876`.
-
-### 8. A prova na sombra
-
-1. Banco lateral `juliani_ref_*` dentro de `sombra_db`. Usar `Client`, admin autorizado e `transaction.atomic()` com rollback obrigatório. `CLAUDE.md:158-159`.
-2. Escolher o template comparando `TipoEscala.marcos_do_dia(11/12)` com as quatro batidas. Conferir `horarios_por_dia`, `tipo_ciclo`, `tipo_base`, `minutos_jornada`, `intervalo_modo`, perfil de apuração, HE declarada e fase. `app/escala/models.py:48-142,169-209,335-354`.
-3. Executar `Client.post()` na porta real, primeiro com `data_inicio=2026-12-11`, depois `2026-12-12`, restaurando o template anterior. Usar os parâmetros efetivamente oferecidos pela tela, inclusive âncora. `app/colaboradores/tests/test_vincular_escala.py:54-59`.
-4. Medir antes, entre os POSTs e depois, por dia de 08 a 15/12:
-
-| Medida | Fonte |
-|---|---|
-| Pausa paga, trabalhado, noturno e HE por rubrica | `DiaPago`, `versao='motor'`. `app/ponto/models.py:320-356` |
-| Pareamento e minutos efetivos | `autoridade_do_periodo`, agrupando por `resultado.dia_da_jornada`. `app/ponto/services/espelho.py:1031,1231-1264` |
-| DNA, origem, regenerações e veredito | `CelulaDia`. `app/ponto/portas/celula.py:363-386` |
-| Chamados, perguntas e decisão HE | `app/chamados/models.py:41,3005`, `app/ponto/models.py:1322` |
-| Retenção | `classificar_export` e `motivos_retencao_celula(com_dias=True)`. `app/folha/export.py:881,1352` |
-
-5. Capturar callbacks de `on_commit`. **O rollback externo limita a prova:** há callbacks que exigem sair do atomic e consumidores com transação durável. Esses efeitos permanecem [nao verificado] nessa modalidade. `app/ponto/services/cartorio.py:2455-2463`, `app/chamados/reconciliador.py:1744-1769`.
-
-**Critério de parada:** o anexo x_2 informa 60 minutos pagos em 11/12, com alvo zero. Se houver mudança nos vizinhos, retenção nova ou pergunta de lei, parar conforme x_1. A correção de col990 e dos outros quatro candidatos permanece [nao verificado].
-
-_7098 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7100 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
