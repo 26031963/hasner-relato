@@ -2851,6 +2851,7 @@ PUXA FURO-APURADO-FALSE-EM-VEZ-DE-NONE -> DIA-DA-BATIDA-JUIZ-UNICO causa E: divi
 - 23:38 superado GESTAO-DE-CAMPO-SUPERVISORES p2/inteira_v1/r.rc (23:37 rc=9): parado por mim, o commit mudou
 - 23:38 superado GESTAO-DE-CAMPO-SUPERVISORES p2/host_v1/r.rc (23:37 rc=9): parado por mim, o commit mudou
 - 23:38 PERGUNTA-CHEGOU-E-VIU: no p2/mr2 o l08 e o l10 nao compilavam (tiravam a unica linha do if), logo nada provavam; refeitos com pass no p2/mr3. Varridos os mutantes das tres obras: so esses dois
+- 23:44 pista: os mutantes da PERGUNTA-CHEGOU-E-VIU (p2/mr2, 27 de 47 mortos, e p2/mr3) foram para tras dos da FOLHA-GESTAO (p2/mr5, 16 de 58), que pousa antes; retomam de onde pararam. Cancelados dois jobs orfaos meus do a61bc446d (parar o lancador nao para o job)
 
 - 23:56 colhido DIA-DA-BATIDA-JUIZ-UNICO verif_D3c/r.rc (23:54 rc=0): bloqueia 3, fila 4. (1) a mesma jornada admitida em dois vinculos na borda; (2) o mapa do dia e as marcas lidos em momentos diferentes; (3) o teste da heranca guarda resposta contraria a L-132. O (1) e deduzido do codigo: provo com teste nas pistas antes de aplicar o teto de 1 volta
 - 23:20 colhido DIA-DA-BATIDA-JUIZ-UNICO recorte_D3/r.rc (23:19 rc=0): controle 59 verdes, RED com 6 falhas na base, 4 de 4 mutantes mortos, hash 7af479ddf
