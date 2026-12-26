@@ -1,7 +1,55 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 20:38** · publicado em **26/12/2026 20:40** (UTC-3)
+> Ultima resposta processada: **26/12/2026 20:41** · publicado em **26/12/2026 20:41** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 20:41 · sessao 79107f8a9524 · EXAME-NOTURNO-SEM-VEREDITO · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 11 | proximo: corrigir abertura do noturno e corte UTF-8, suite inteira, bateria do pouso, leitura final e madrugada real | onde: eval/noturno.py:66
+
+## 1. B1, B2 e B3
+
+- **B1 — Parcialmente curado.** A ausência de anúncio, o anúncio truncado, a ausência do arquivo e a falha de abertura do subprocesso agora produzem relatório e exit 1. `eval/noturno.py:28-48,64-75,92-96,153-155`. Teste `test_harness_que_cai_na_abertura_tambem_tem_relatorio`, `eval/test_noturno.py:151-168`.
+
+  **Bloqueio 1 — A abertura do próprio noturno continua vulnerável.** Ele importa `harness`, que importa `oraculo`, antes de entrar em `main()`. Um `ImportError` real no oráculo derruba o processo antes da proteção acrescentada. O teste simula esse erro somente no subprocesso. `eval/noturno.py:14,158-159`, `eval/harness.py:13-14`, `eval/test_noturno.py:117-120,151-168`.
+
+- **B2 — Curado.** A primeira publicação antecede investigador e estatísticas. O `git log` ganhou timeout de 60 segundos. `eval/noturno.py:126-149`, `eval/estatisticas.py:47-54`. Testes `test_o_relatorio_ja_existe_quando_a_investigacao_comeca` e `test_investigador_que_demora_nao_leva_o_relatorio`, `eval/test_noturno.py:179-187,203-208`. Teste específico do timeout do Git [nao verificado].
+
+- **B3 — Substring curada.** A comparação passou a usar conjuntos de números completos. O teste exige que 52 dentro de 1520 ou 7.852 preserve a condenação. `eval/juiz.py:256-258,353-366`, `eval/test_juiz.py:67-73`. A metade semântica permanece na fila decidida.
+
+## 2. F1 e F2
+
+- **F1 — Parcialmente curado.** A última linha truncada, quando decodificável, é descartada pelo leitor compartilhado entre noturno, juiz e investigador. `eval/juiz.py:250-262`, `eval/noturno.py:66`, `eval/investigador.py:219-222`. Teste `test_ultima_linha_cortada_no_meio_nao_conta_como_gravada`, `eval/test_noturno.py:170-177`. Resta o bloqueio 2, abaixo.
+
+- **F2 — Curado quanto à preservação dos vereditos.** O timeout de 600 segundos conserva os julgamentos determinísticos e deixa os demais sem julgamento. `eval/juiz.py:132-142,288-301,367-368,392-398`. Teste `test_modelo_que_nao_responde_a_tempo_nao_leva_o_que_ja_se_decidiu_em_codigo`, `eval/test_juiz.py:57-65`.
+
+  Resta em fila o diagnóstico. A mensagem do timeout pode desaparecer dos últimos 300 caracteres da saída do juiz quando houver muitos vereditos determinísticos impressos depois dela. `eval/juiz.py:299-301,377-394`, `eval/noturno.py:69`.
+
+## 3. Caminhos novos da volta 2
+
+**Bloqueio 2 — A leitura da última linha pode derrubar o próprio noturno.**
+
+O harness grava JSON com `ensure_ascii=False`. Se o corte deixar um caractere UTF-8 pela metade, `linhas_gravadas()` pode levantar `UnicodeDecodeError` antes mesmo de verificar o final da linha. A volta 2 passou a chamar esse leitor diretamente no noturno, sem proteção e antes da primeira publicação. `eval/harness.py:108-109`, `eval/juiz.py:250-253`, `eval/noturno.py:66,128`.
+
+O teste existente planta um corte exclusivamente ASCII. Falta plantar o corte no meio de um caractere multibyte. `eval/test_noturno.py:170-177`. Ocorrência real em produção [nao verificado].
+
+Nenhum novo caminho de falso acerto identificado nas alterações da volta 2. O conjunto de acertos permanece restrito a `ok` e `pediu_identificacao`, agora com teste explícito dos dois valores. `eval/juiz.py:24-39,361-363`, `eval/test_juiz.py:47-55`.
+
+Nenhuma nova gravação em produção identificada no diff examinado. A execução efetiva em produção permanece [nao verificado].
+
+## 4. Publicação dupla
+
+**Não identifiquei falsidade introduzida pela publicação dupla.** O primeiro relatório já contém placar, faltantes, regressões e buracos. A segunda publicação acrescenta investigação e estatísticas. Ambas usam substituição atômica do arquivo. `eval/noturno.py:85-149`, `eval/juiz.py:42-47`.
+
+Testes em `eval/test_noturno.py:179-187` e `eval/test_juiz.py:106-114`. O indicador de jargão continua sujeito ao F7 já conhecido. `eval/noturno.py:100-106`.
+
+## Fila e portões
+
+Fila de 11 itens, composta pelos dez encaminhamentos previamente decididos e pelo diagnóstico residual de F2 (`eval/noturno.py:69`).
+
+O anexo x_3 informa 37 mutantes mortos e os testes novos falhando na volta 1. Execução independente, identidade Git do commit, suite inteira, bateria do pouso e primeira madrugada real [nao verificado]. [nao verificado]
+
+Este laudo é de leitura estática. Os dois bloqueios decorrem de caminhos identificados no código.
 
 ## 26/12 20:38 · sessao 10fe30cf9989 · CRON-NAO-CABE-SOMBRA-155-MIN · leitura · origem=Code
 
@@ -1803,54 +1851,4 @@ VOLTA-DO-MEIO-1212-0032 | volta_c80 da FOLHA | 12/12 00:36 | OBRA | logs/FOLHA-O
 
 WIZARD-FASE-ALCANCA-A-NAO-EXPORTADA | pouso_e2 | 18/12 03:20 | VENCIDA | logs/WIZARD-FASE-ALCANCA-A-NAO-EXPORTADA/pouso_e2/r.rc:1 rc=0; pouso 283c6f0a1.
 
-## 26/12 19:13 · sessao b375a2750a16 · - · - · origem=Ronald (tmux)
-
-45 obras, VENCIDA 24 | ARQUIVO 3 | LEI 2 | PALAVRA 5 | OBRA 3 | PROVA 6 | SO-ORDEM 2.
-
-A-TELA-PARTE-2 | pouso da FOLGA-TRABALHADA-RESOLVE | 21/12 | OBRA | ambas usam o juiz do botão Resolver dia; FOLGA encerrou sem pouso, redefinir destino (app/docs/RELATO.md:6399; app/docs/BACKLOG.md:1165).
-A4-PUSH-E-BOTAO-DA-ESPERA | inteira_cb2/r.rc da UI-PILULA | 20/12 | VENCIDA | rc=0, 20991 testes verdes (app/docs/RELATO.md:4249).
-A4-PUSH-FILA-DO-VERIF-PB2 | verif_g3/r.rc do AVISO-ABONO | 20/12 | VENCIDA | rc=0, verificador colhido com um bloqueio próprio do AVISO (app/docs/RELATO.md:4592).
-ABONO-X-SAIDA-ANTECIPADA | red_c2b/r.rc e pouso SMOKE | 04/12 | VENCIDA | rc=0 no x_2; SMOKE pousada 557110fab em 06/12 (app/docs/BACKLOG.md:860).
-ABRANGENCIA-DOS-QUATRO-INSTRUMENTOS-SEM-PDF | leitura_c1 e chegada dos PDFs | 11/12 | LEI | leitura_c1 rc=0; PR000573 recebido, faltam PR000655 e RS000041 (app/docs/RELATO.md:7715,7734).
-ABSOLVIDA-PELA-FOLGA | aval novo | 23/12 | PALAVRA | encerrada sem construir (app/docs/BACKLOG.md:2771).
-ANEXO-CORTADO | aval novo do Ronald | 14/12 | PALAVRA | espera expressamente registrada (app/docs/BACKLOG.md:3385).
-API-RETIDOS-ROTULO | laco_c8/r.rc | 16/12 | VENCIDA | rc=0, parte 2 fechada sem pouso (app/docs/RELATO.md:11860).
-APP-LE-PROXIMA-BATIDA | nova versão nativa | 17/12 | PROVA | contrato para Android e iOS, [nao verificado: versão distribuída com cura] (app/docs/BACKLOG.md:2549).
-APP-MENSAGENS | E4C D05 e RAIZ F1 | 20/12 | OBRA | MSG-2 usa porta única criada pela MSG-1 (app/docs/RELATO.md:4272-4273).
-ATELA-PERGUNTA-PROPRIA-SEM-PAR | limite Codex até 10/12 04:27 | 10/12 | VENCIDA | pousada em effbd15e4 (app/docs/BACKLOG.md:2314).
-ATOMICIDADE-PORTA-NO-MAIN | construtor_c1a/r.rc | 12/12 | VENCIDA | pousada em c3f1a165d (app/docs/BACKLOG.md:2716).
-AUDITA-REGISTROS | aval Ronald | 18/12 | PALAVRA | limpeza/reorganização exige aval, [nao verificado: linha do PROXIMO, x_2].
-AVAIS-1712 | sombra_1/r.rc | 17/12 | VENCIDA | quatro sondas colhidas rc=0 (app/docs/RELATO.md:15009).
-BECO-FATIA-3-EXPORT-FORA | aval novo | 23/12 | PALAVRA | fechada com lista ao DP, apenas nova autorização reabre (app/docs/BACKLOG.md:1563).
-BECO-FIO-FECHADO-CELULA-ABERTA | dinheiro_r2331/r.rc | 06/12 23:32 | VENCIDA | DINHEIRO 1 rc=0; pouso efetivo 703fa07b3 após revert (app/docs/RELATO.md:7032,7058).
-BLOQUEIO-POR-ACHADO-1212-1840 | confere/r.rc e decisão | 12/12 | VENCIDA | conferência rc=0, aval retirado sem executar; não aplicar texto (app/docs/RELATO.md:10736; app/docs/BACKLOG.md:3398).
-BO-[nome]-719 | três dias sem retenção até 03/12 | 30/11 | PROVA | prazo passou, [nao verificado: ausência de retenção nos três dias, x_2]. [nao verificado]
-BO-ROTULO-FILA-DO-LAUDO-J1 | pouso_rd5b/r.rc | 20/12 | VENCIDA | rc=0, merge 86c488ede (app/docs/RELATO.md:3716).
-BO-ROTULO-TERCEIRO-VOCABULARIO | próxima lavra do Retrato | 19/12 | PROVA | pousada, [nao verificado: conferência dos dias 13 e 16 após lavra] (app/docs/BACKLOG.md:2759).
-CANARIO-MODELO | confere_aval/r.rc | 11/12 | VENCIDA | rc=0 e decisão da via registrada (app/docs/RELATO.md:8288).
-CASO-DE-ORIGEM-1812-0825 | PETREA e lista | 18/12 | VENCIDA | PETREA 4ea9994d6, lista rc=0 (app/docs/BACKLOG.md:3028; app/docs/RELATO.md:16064).
-CENTRAL-DE-ACAO-GAVETA | p19/verif/r.rc | 26/12 19:08 | OBRA | última volta, resultado decide junção ou encerramento (app/docs/BACKLOG.md:3052; x_2, r.rc ausente).
-CENTRAL-DE-ACAO-LISTA | pouso da GAVETA | 26/12 19:06 | ARQUIVO | app/chamados/views_resolver.py:84,110; lista e gaveta compartilham frase/juiz de caso (app/docs/CORTES.md:2139).
-CERCA-DO-DEV-0612 | janela até 07/12 14:33 | 06/12 | VENCIDA | data ultrapassada, falta verificar medição (app/docs/BACKLOG.md:2431).
-CHAMADO-INTERNO-NA-GAVETA-DO-COLAB | construtor_e3/r.rc | 26/12 19:08 | VENCIDA | rc=0 às 19:08:33 no x_2, [nao verificado: linha do rc fora da cópia]; fatia 2 segue em prova.
-CHAMADOS-NAO-LIDO-FORA-DA-TELA | fatia 2 CHAMADO-INTERNO e LISTA | 26/12 | ARQUIVO | app/api/views_core.py:311,313; contador compartilhado e universo visível fornecido pela fatia anterior (app/docs/CORTES.md:2258-2263).
-[nome]-NA-IMPRESSAO | RAZAO-DA-SOBRA e simulação item 1 | 12/12 | PROVA | RAZAO pousada c45e9d33a, obra fechada pela medida; [nao verificado: simulação original] (app/docs/RELATO.md:6657,10976-10977).
-CODEX-CUSTO-POR-OBRA | ordem/vaga | 30/11 | SO-ORDEM | Soltar pouso na vez, pré-requisito CLAUDE-MD-ENXUTO já pousado (app/docs/BACKLOG.md:1001,1123).
-CODEX-FAZ-TUDO-WRAPPER-2 | célula velha | 30/11 | VENCIDA | pousada c8fe9d364 (app/docs/BACKLOG.md:2078).
-CODEX-UPDATE-1212-0750 | pouso do comboio PAR+INTERVALO | 17/12 | SO-ORDEM | Deixar até Ronald revisar sequência de troca, PAR encerrou sem pouso (app/docs/CORTES.md:862; app/docs/BACKLOG.md:2198).
-CONFERENCIA-MAO-DUPLA-1312-1940 | pouso da PETREA | 13/12 | VENCIDA | wrapper e disjuntor pousados 4ea9994d6 (app/docs/BACKLOG.md:3028).
-COPIAR-TIPO-PERDE-HORARIO | entrada_c1/r.rc | 12/12 | VENCIDA | rc=0, obra própria não abre (app/docs/RELATO.md:10593; app/docs/BACKLOG.md:835).
-CRON-MORTO-APARECE-1212-1226 | entrada/r.rc | 12/12 | VENCIDA | rc=0 (app/docs/RELATO.md:9491).
-CRON-NAO-CABE-SOMBRA-155-MIN | data 25/12 04:05 | 23/12 | VENCIDA | prazo passou, [nao verificado: resultado do crons.sh check] (app/docs/BACKLOG.md:890).
-CRON-NAO-CABE-SOMBRA-87-MIN | inteira_c22/r.rc | 12/12 | VENCIDA | rc=0, pouso 8efc5be9a (app/docs/RELATO.md:9592; app/docs/BACKLOG.md:886).
-CURA-DE-FASE-NO-OP-APOS-FALHA | pouso SELO-LE-O-RELATO-ROTACIONADO | 06/12 | VENCIDA | própria obra pousada e8b7816b9, fechada pela entrada posterior (app/docs/BACKLOG.md:2983; commit no x_2).
-CUSTO-DE-COORDENACAO-TURNOS-0912-1830 | limite Codex até 10/12 | 09/12 | VENCIDA | prazo passou, aval substituído (app/docs/BACKLOG.md:3015).
-CUSTO-DE-COORDENACAO-TURNOS-1012-0235 | primeiro efeito real de B1 | 18/12 | PROVA | [nao verificado: registro de agente poupado com filho vivo] (app/docs/CORTES.md:926).
-CUSTO-DE-COORDENACAO | os dois rc | 02/12 | VENCIDA | pousada ba5074c67 (app/docs/RELATO.md:14160).
-DESLIGADO-PORTA-DO-CHAMADO | caso real | 20/12 | PROVA | fatia 2 apenas registrada, [nao verificado: novo caso real] (app/docs/BACKLOG.md:2391).
-DIA-DA-BATIDA-JUIZ-UNICO | palavra de Ronald sobre TXT 12 | 26/12 | PALAVRA | medir novamente antes de gerar, cura após entrega declarada (app/docs/BACKLOG.md:1946).
-DIETA-CODEX-1212-0055 | inteira_p1/r.rc | 12/12 | VENCIDA | pouso d3b518723 (app/docs/RELATO.md:9609).
-DISJUNTOR-B3-TARDIO | ACORDA e V6-FURO-OUTPUT | 04/12 | ARQUIVO | bin/disjuntor.py, V6 fechada sem vez, DISJUNTOR congelada; rever destino (app/docs/BACKLOG.md:2483,2589).
-E2-PAI-FECHADO-COM-DISPUTA-VIVA | lei E2 | 30/11 | LEI | quatro perguntas do dossiê e registro sem construir (app/docs/RELATO.md:13212; app/docs/BACKLOG.md:2388).
-
-_7231 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7232 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
