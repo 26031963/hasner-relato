@@ -1,7 +1,109 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 04:08** · publicado em **26/12/2026 04:08** (UTC-3)
+> Ultima resposta processada: **26/12/2026 04:18** · publicado em **26/12/2026 04:18** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 04:18 · sessao 7320550db413 · HAIKU-OPERADOR-PERGUNTA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED-CERTO, mutantes e volta intermediária | onde: app/core/tests/test_ia_catalogo_arquivo.py:82
+
+## Entrega por arquivo
+
+| Arquivo | Alteração |
+|---|---|
+| `app/core/intake.py:145` | Restauradas as duas listas de intenção de `fd7852d36` e retirado `por` de `pede_relatorio`. |
+| `app/core/ia_catalogo.py:695` | Formatos disponíveis, teto do PDF, projeção das tabelas e auditoria do formato baixado. |
+| `app/core/views_ia.py:888` | Registro dos dez últimos pedidos respondidos, com chave aleatória, escolhas e período resolvido. |
+| `app/core/urls.py:20` | Rota `core:ia_arquivo`. |
+| `app/relatorios/views.py:1430` | Geradores compartilhados de PDF e CSV, reutilizados pelo Gerador de colaboradores. |
+| `app/relatorios/views.py:1531` | Download autenticado, com nova consulta, autorização e auditoria estrita. |
+| `app/templates/core/_copiloto.html:143` | Botões PDF e CSV, validação da URL e restauração da conversa com os botões. |
+| `app/core/tests/test_ia_catalogo_chat.py:139` | Tabela de 20 frases para preservar as intenções anteriores. |
+| `app/core/tests/test_ia_catalogo_arquivo.py:82` | Testes de integração do arquivo e da autorização no clique. |
+| `app/core/tests/test_smoke_clique_ia_perguntar.py:231` | Testes de links seguros, download no Chromium e recarregamento da página. |
+| `app/relatorios/tests/test_builder_por_posto.py:108` | Comparação dos bytes do CSV e do texto do PDF, com e sem agrupamento. |
+
+As duas listas de intenção foram comparadas textualmente com `fd7852d36` e são idênticas. Os nove arquivos Python passaram por `ast.parse`, os três trechos JavaScript alterados ou acrescentados tiveram a sintaxe conferida e `git diff --check` passou.
+
+RED executado, mutantes mortos, Ruff, smoke executado e suíte verde [nao verificado]. [nao verificado]
+
+## Decisões de implementação
+
+- A porta GET ficou em `relatorios/views.py`, junto dos geradores. O selo existente de `core.views_ia` exige exatamente uma rota. A nova porta possui seus próprios testes de autorização (`app/core/tests/test_ia_perguntar_rbac.py:87`, `app/relatorios/views.py:1531`).
+- Uma consulta exclusivamente de conselho fica sem arquivo. Quando um pedido combina conselho com uma lista que contém linhas, o arquivo contém uma tabela de cada assunto (`app/core/ia_catalogo.py:695,705`).
+- Para uma consulta de escala sem período explícito, o dia da resposta também fica guardado, preservando a referência temporal no download do dia seguinte (`app/core/views_ia.py:904`, `app/core/ia_catalogo.py:903`).
+
+## RED esperado
+
+Os testes foram escritos antes da implementação. Os motivos abaixo dependem de certificação pelo Code [nao verificado]. [nao verificado]
+
+| Teste | O que acusa sem a cura | [nao verificado]
+|---|---|
+| `test_ia_catalogo_chat.py:139` | Ações indevidamente ampliadas pelos acentos e verbos da parte (d). Preposição `por` interceptando pedido de relatório. |
+| `test_ia_catalogo_arquivo.py:82` | Ausência dos arquivos, divergência das raízes oficiais, perda do tipo médico cadastrado, exposição de dados proibidos ou geração antecipada. |
+| `test_ia_catalogo_arquivo.py:143` | Formato indevido, botões em recusa, conselho isolado ou resposta sem linhas. |
+| `test_ia_catalogo_arquivo.py:162` | Arquivo entregue após revogação da ação. |
+| `test_ia_catalogo_arquivo.py:178` | Pessoa cuja visibilidade foi revogada aparecendo no download. |
+| `test_ia_catalogo_arquivo.py:188` | Reaproveitamento do universo antigo, inclusive nas consultas sem nomes. |
+| `test_ia_catalogo_arquivo.py:199` | Acesso por outra sessão, usuário sem ação, anônimo ou POST. |
+| `test_ia_catalogo_arquivo.py:211` | Chave vencida válida, botão antigo baixando outro pedido ou perda da escolha do homônimo. |
+| `test_ia_catalogo_arquivo.py:237` | Formato desconhecido aceito. |
+| `test_ia_catalogo_arquivo.py:244` | Seleção de colunas ignorada, assuntos misturados ou exposição de CPF e telefone. |
+| `test_ia_catalogo_arquivo.py:266` | PDF acima de 3.000 linhas ou contagem individual por assunto. |
+| `test_ia_catalogo_arquivo.py:289` | Arquivo entregue apesar de falha da auditoria. |
+| `test_ia_catalogo_arquivo.py:298` | Período relativo resolvido novamente no dia seguinte ou resultado guardado na sessão. |
+| `test_ia_catalogo_arquivo.py:322` | Consulta de escala deslocada para o dia do download. |
+| `test_builder_por_posto.py:108` | Gerador compartilhado inexistente ou alteração do CSV e do texto do PDF anteriores. |
+| `test_smoke_clique_ia_perguntar.py:231` | URL externa aceita, rótulo incorreto ou botões enviados no histórico textual. |
+| `test_smoke_clique_ia_perguntar.py:297` | Download ausente, navegação para outra página ou perda do botão ao recarregar. |
+
+## CSV do caso (c)
+
+Exemplo ilustrativo com nomes inventados, derivado da montagem de `app/core/tests/test_ia_catalogo_arquivo.py:82` e da projeção de `app/core/ia_catalogo.py:171`. Arquivo `ausencias_2026-12-26.csv`. Conteúdo efetivamente renderizado [nao verificado].
+
+```csv
+Relatório de ausências
+"Maria Silva, João Reis têm 2 lançamentos médicos, 3 dias, no período de 13/12/2026 a 22/12/2026. Por tipo: Atestado médico: 1 lançamento, 2 dias; Declaração especial: 1 lançamento, 1 dia. Aguardando documento: 0. Aguardando decisão: 1. Férias e rejeitadas ficam fora."
+Consultado no sistema em 26/12/2026 às 12:30.
+Pessoa,Tipo,Data,Data final,Dias,Dias no período,Situação,Documento
+João Reis — Jardim,Declaração especial,22/12/2026,—,1,1,Aguardando decisão do DP,Não
+Maria Silva — Jardim,Atestado médico,11/12/2026,14/12/2026,4,2,Aprovada,Sim
+```
+
+## Mutantes para certificação
+
+Vinte mutantes propostos. A execução e a morte de cada um permanecem [nao verificado].
+
+| Nº | Sítio | Antes → depois |
+|---|---|---|
+| 1 | `intake.py:145,167` | `('ferias',)` → `('ferias', 'férias')` e reinserir `lançar`, `lança `, `coloca ` e `coloque ` em `_PEDE_ACAO`. |
+| 2 | `intake.py:217` | Reintroduzir `por` entre os verbos de `pede_relatorio`. |
+| 3 | `ia_catalogo.py:697` | `if not any(...)` → `if False:`. |
+| 4 | `ia_catalogo.py:702` | Seleção dos formatos pedidos → `return ['pdf', 'csv'], ''`. |
+| 5 | `ia_catalogo.py:37` | `TETO_PDF = 3000` → `TETO_PDF = 3001`. |
+| 6 | `views_ia.py:906` | `dict(list(guardados.items())[-10:])` → `guardados`. |
+| 7 | `relatorios/views.py:1537` | Busca por `.get(chave)` → seleção do último pedido guardado. |
+| 8 | `relatorios/views.py:1553` | `escolhas=guardado['escolhas']` → `escolhas=None`. |
+| 9 | `views_ia.py:902` | `dict(pedido, periodo=resultado['periodo'])` → `pedido`. |
+| 10 | `ia_catalogo.py:903` | Referência temporal da escala → `dia_leitura = hoje`. |
+| 11 | `ia_catalogo.py:822` | Julgamento de cada ação → `faltam = []`. |
+| 12 | `ia_catalogo.py:840` | `get_colaboradores_visiveis(user)` → `Colaborador.objects.all()`. |
+| 13 | `relatorios/views.py:1529` | Retirar `@require_GET`. |
+| 14 | `relatorios/views.py:1544` | Validação de formato e chave → `if not guardado:`. |
+| 15 | `ia_catalogo.py:796` | `estrito=True` → `estrito=False`. |
+| 16 | `ia_catalogo.py:789` | `[formato_arquivo] if formato_arquivo else saida` → `saida`. |
+| 17 | `ia_catalogo.py:899` | Escolha das colunas solicitadas → uso de todas as colunas declaradas. |
+| 18 | `relatorios/views.py:1511` | `response.write(buf.getvalue())` → `response.write(buf.getvalue().rstrip())`. |
+| 19 | `_copiloto.html:174` | Retirar a exigência de URL iniciada por barra única. |
+| 20 | `_copiloto.html:159` | `bolha(m.q,m.t,m.c,true,m.arquivos)` → `bolha(m.q,m.t,m.c,true)`. |
+
+## Escopo restante
+
+- Interpretação na mensageria, diário e golden pertencem à sessão, conforme o aval, item (11).
+- O achado anterior de custo de D-11 permanece registrado fora desta fatia em `app/ponto/precedencia.py:434`, conforme `x_3_partes.md`.
+- O smoke de download utiliza Chromium e um servidor local exclusivo de teste (`app/core/tests/test_smoke_clique_ia_perguntar.py:297`). Seu funcionamento na pista permanece [nao verificado].
+
+**LEI-AKITA:** origem=`app/core/ia_catalogo.py:816`; testemunha=`app/ponto/turnos.py:3473`; RED=`app/core/tests/test_ia_catalogo_arquivo.py:82`; quem-mais-le=`app/relatorios/views.py:1567,1813`; juízes novos=0; padrão=Single Source of Truth / Policy Enforcement Point (`app/docs/GLOSSARIO.md:11,33`).
 
 ## 26/12 04:08 · sessao 8cf4d0705406 · V3-BATERIA-DE-CASOS-PELA-REGRA · leitura · origem=Code
 
@@ -2258,464 +2360,4 @@ A construção da lista pronta requer novo aval, pois envolve migration e integr
 
 
 
-## 26/12 01:18 · sessao 4217041bc1bf · CENTRAL-DE-ACAO · leitura · origem=Code
-
-RESUMO: achado | proximo: rodar as três partes da sonda e decidir o contrato de atualização da lista pronta | onde: app/docs/BACKLOG.md:3049
-
-## 1. Mapa da abertura
-
-### Medidas disponíveis
-
-| Medida em produção | Resultado | Fonte |
-|---|---:|---|
-| Fila inteira, sem filtro | 22,5 s | anexo x_2_smoke.txt:6 |
-| Tela filtrada em 24/12/2026 | 16,3 s | anexos x_2_smoke.txt:7 e x_3_smoke.py:18 |
-| Gaveta | 3,4 s | anexo x_2_smoke.txt:8 |
-| Juiz do dia, histórico de 224 pessoas com GPS | 9 s | app/docs/BACKLOG.md:3049 |
-| Vida das perguntas para determinar folha paga | 4,4 + 0,5 s | app/docs/BACKLOG.md:3049 |
-| HE | 1.587 casos, 925 consultas, das quais 875 evitáveis | app/docs/BACKLOG.md:3049 |
-
-O juiz do dia e a vitalidade das perguntas são os maiores custos individualizados na medição de 25/12. Juntos, consomem aproximadamente 14 s dos 23 a 25 s registrados. `app/docs/BACKLOG.md:3049`
-
-### Ordem efetiva da abertura
-
-| Ordem | Função | O que lê | Com que cresce |
-|---:|---|---|---|
-| 1 | `_exige_acesso` | Gestor e permissão `ver_saude_sistema` | Permissões do usuário. `app/chamados/views_resolver.py:28` |
-| 2 | `filtro.ler`, `empresas_visiveis` | Parâmetros e empresas ativas visíveis | Empresas. `app/chamados/views_resolver.py:86-92`, `app/colaboradores/queries.py:78` |
-| 3 | `_pendencia_de_he` | Competências, retratos de HE, decisões vigentes e contadores | Empresa × competência × dias com HE. `app/chamados/views.py:855`, `app/ponto/services/gestao_he.py:459` |
-| 4 | `chamados_por_lado` | `qs_vivos`, crédito das perguntas e partição pelos verbos da Central | Chamados e perguntas. `app/chamados/services/resolver.py:35`, `app/chamados/services/verbos.py:30` |
-| 5 | `casos_de_chamado` | Chamado, colaborador, empresa, posto, praça e célula | Chamados selecionados. `app/chamados/services/resolver.py:47` |
-| 6 | `casos_de_he` | Relê os retratos, enriquece os dados e extrai os dias sem decisão acima do limite | Pessoas × dias × competências. `app/chamados/services/resolver.py:55` |
-| 7 | Opções de praça e posto | Cadastro já carregado nos casos e validação dos seletores | Casos e postos distintos. `app/chamados/services/resolver.py:99-104` |
-| 8 | `no_recorte` | Empresa, praça, posto e busca | Casos. `app/chamados/services/resolver.py:85,105` |
-| 9 | `_com_dia` → `dias_do_fato` | Célula, contexto, batida, disputa e histórico de turno | Casos, pessoas e extensão do histórico. `app/chamados/services/resolver.py:76`, `app/chamados/juizes.py:177` |
-| 10 | `no_recorte` | Dia calculado pelo juiz | Casos. `app/chamados/services/resolver.py:107` |
-| 11 | `chamados_de_folha_paga` | Ausências, perguntas vivas, janelas e pagamento | Casos, perguntas, pessoas, dias e competências. `app/chamados/juizes.py:2676` |
-| 12 | Final de `fila` | Separa entregues de vivos e recorta a HE | Casos. `app/chamados/services/resolver.py:109-114` |
-| 13 | `por_pessoa`, `Paginator` | Agrupa, ordena e seleciona 50 pessoas | Todos os casos do lado escolhido. `app/chamados/services/resolver.py:121`, `app/chamados/views_resolver.py:95-96` |
-| 14 | `com_resposta` | Perguntas respondidas, disputa, célula e decisões | Casos principais das 50 pessoas. `app/chamados/services/resolver.py:136-157` |
-| 15 | `_quadros` | Contagens por lado, motivo e folha entregue | Casos do recorte. `app/chamados/views_resolver.py:55` |
-| 16 | `render` | Tabela, seletores, barra, paginação e navbar | 50 pessoas, opções e leitores da casca. `app/templates/chamados/resolver.html:9-68`, `app/config/settings/base.py:77-85` |
-
-### As três leituras mais caras
-
-**Fila da Central.** `qs_vivos` parte do universo vivo do painel. `creditos_perguntas` consulta perguntas candidatas e usa o veredito lavrado. A partição distingue validar, decidir, cobrar, arquivado e histórico. A Resolver aproveita os três primeiros verbos. `app/chamados/services/painel.py:135`, `app/chamados/services/raiox.py:65-176`, `app/chamados/services/verbos.py:30-61`
-
-**HE.** A primeira passagem conta os dias sem decisão. A segunda chama `itens_sem_decisao`, que passa por `enriquecer`, incluindo cadastro, decisões, DiaPago e dados de apresentação para a Gestão de HE. Só ao final extrai pessoa, dia e minutos. `app/ponto/services/gestao_he.py:234-435,459-527`
-
-**Dia e folha.** `dias_do_fato` tenta primeiro célula e contexto declarado. Para batidas identificadas, carrega o histórico apurável das pessoas, células, vínculos e DNA. Para folha paga, a competência considera o fato mais recente, incluindo perguntas vivas. O leitor em lote só julga a vida das perguntas quando isso pode alterar a resposta sobre pagamento. `app/chamados/juizes.py:90-238,2651-2753`, `app/ponto/turnos.py:3071,3154-3247`
-
-### A gaveta
-
-A gaveta faz uma nova leitura de HE, obtém os casos da pessoa, calcula os dias, exclui a folha paga, busca as respostas e chama o juiz `tarefa_do_dia` para o dia escolhido. Também lê a célula, as marcações cruas e os alertas de GPS. `app/chamados/views_resolver.py:110`, `app/chamados/services/resolver.py:159-197`
-
-As perguntas adicionais da gaveta dependem desses leitores, portanto o custo de abrir uma pessoa não é equivalente ao custo marginal de exibir uma linha da tabela. `app/templates/chamados/partials/_resolver_pessoa.html:20-38`
-
-## 2. SONDA
-
-O envelope aceita somente o caminho do arquivo Python, executa no tenant `juliani` e utiliza a role de leitura. A seleção por variável dentro do Python é compatível com o envelope atual. `bin/sonda_leitura.sh:63-68,235-241`
-
-As guardas são usuário sem privilégios de escrita nas tabelas, transações de leitura, rede própria e montagem do código somente para leitura. O envelope mantém seus próprios registros de credencial e execução. `bin/sonda_leitura.sh:107-193,235-251`
-
-Não encontrei um timeout de execução no trecho que lança o container. A sonda estabelece seu próprio limite de 48 s, dentro do teto solicitado de 50 s. `bin/sonda_leitura.sh:235-241`
-
-**Partes propostas:**
-
-| PARTE | Execução |
-|---:|---|
-| 1 | View inteira, sem filtros |
-| 2 | View inteira, com o dia do smoke de 24/12 |
-| 3 | Seleção de uma pessoa pela fila real e abertura da gaveta |
-
-A instrumentação chama as funções originais, mede inclusive e exclusivo, agrega chamadas repetidas e captura as etapas embutidas entre as funções de `fila`. O padrão segue o smoke fornecido e a exigência de sonda pela função real. `anexo x_3_smoke.py:1-19`, `.claude/skills/cura-e-selos/SKILL.md:18`
-
-A coluna `linhas_sql` conta linhas retornadas informadas pelo cursor. Consultas sem essa informação aparecem em `rowcount_desconhecido`. Linhas fisicamente examinadas pelo PostgreSQL, tamanho dos objetos completos em memória e desempenho da sonda em execução continuam [nao verificado].
-
-```python
-# Alterar PARTE para 1, 2 ou 3 antes de passar ao bin/sonda_leitura.sh.
-# Não grava dados, não grava cache persistente e não imprime conteúdo dos casos.
-PARTE = 1
-
-import builtins
-import logging
-import os
-import signal
-import threading
-import time
-import warnings
-
-from collections import Counter
-from contextlib import ExitStack, redirect_stdout, redirect_stderr
-from functools import wraps
-from unittest.mock import patch
-
-logging.disable(logging.CRITICAL)
-warnings.filterwarnings("ignore")
-
-
-class Prazo(BaseException):
-    pass
-
-
-class Silencio:
-    def write(self, texto):
-        return len(texto)
-
-    def flush(self):
-        pass
-
-
-def prazo(sig, frame):
-    raise Prazo()
-
-
-def limite_duro():
-    os.write(1, f"CONCLUIU parte={PARTE} erros=1\n".encode())
-    os._exit(124)
-
-
-inicio = time.perf_counter()
-signal.signal(signal.SIGALRM, prazo)
-signal.setitimer(signal.ITIMER_REAL, 42)
-
-vigia = threading.Timer(48, limite_duro)
-vigia.daemon = True
-vigia.start()
-
-sql = Counter()
-medidas = {}
-pilha = []
-universo = Counter()
-pessoas_brutas = set()
-erros = 0
-status = 0
-
-
-def consulta(execute, comando, params, many, context):
-    inicio_sql = time.perf_counter()
-    sql["consultas"] += 1
-    try:
-        resultado = execute(comando, params, many, context)
-        linhas = context["cursor"].rowcount
-        if linhas is not None and linhas >= 0:
-            sql["linhas_sql"] += linhas
-        else:
-            sql["rowcount_desconhecido"] += 1
-        return resultado
-    finally:
-        sql["s_sql"] += time.perf_counter() - inicio_sql
-
-
-def retrato():
-    return time.perf_counter(), sql.copy()
-
-
-def delta(antes, depois):
-    fora = Counter()
-    fora["s"] = depois[0] - antes[0]
-    for chave in depois[1].keys() | antes[1].keys():
-        fora[chave] = depois[1][chave] - antes[1][chave]
-    return fora
-
-
-def tamanho(resultado):
-    if isinstance(resultado, (list, tuple, dict, set, frozenset)):
-        return len(resultado)
-    return 0
-
-
-def tamanho_he(resultado):
-    return len(resultado["atalhos"]) if resultado else 0
-
-
-def tamanho_foto(resultado):
-    foto = resultado[0]
-    return sum(len(c.get("dias") or ()) for c in
-               ((foto or {}).get("colabs") or ()))
-
-
-def tamanho_enriquecido(resultado):
-    return sum(len(c.get("dias") or ()) for c in resultado["colabs"])
-
-
-def captura(tag, args, resultado, caminho):
-    # Somente contagens. As chaves ficam em memória durante esta execução.
-    if tag in ("casos_de_chamado", "casos_de_he") and "fila" in caminho:
-        universo["casos_brutos"] += len(resultado)
-        pessoas_brutas.update(c["colab"].pk for c in resultado)
-        universo[tag] += len(resultado)
-
-    if tag == "fila":
-        vivos = resultado["vivos"]
-        universo["casos_vivos"] = len(vivos)
-        universo["pessoas_vivas"] = len({c["colab"].pk for c in vivos})
-        universo["entregues"] = sum(resultado["entregues"].values())
-        universo["pracas"] = len(resultado["pracas"])
-        universo["postos"] = len(resultado["postos"])
-        universo["sem_dia"] = sum(c["dia"] is None for c in vivos)
-
-    if tag == "por_pessoa":
-        universo["casos_lado"] = len(args[0])
-        universo["pessoas_lado"] = len(resultado)
-
-    if tag == "get_page":
-        universo["pessoas_pagina"] = len(resultado.object_list)
-
-
-def medir(tag, funcao, contar=tamanho):
-    @wraps(funcao)
-    def envolvida(*args, **kwargs):
-        antes = retrato()
-        pai = pilha[-1] if pilha else None
-        nome = tag
-
-        if pai and pai["tag"] == "fila" and tag == "no_recorte":
-            pai["recortes"] += 1
-            nome = f"no_recorte_{pai['recortes']}"
-
-            # Entre a montagem da HE e o primeiro recorte estão
-            # as opções de praça, posto e a divisão dos filtros.
-            if pai["recortes"] == 1 and pai["ultimo"] is not None:
-                caminho_gap = pai["caminho"] + (
-                    "praca_posto_e_entradas",
-                )
-                m = medidas.setdefault(caminho_gap, Counter())
-                custo_gap = delta(pai["ultimo"], antes)
-                m.update(custo_gap)
-                m["s_proprios"] += custo_gap["s"]
-                m["chamadas"] += 1
-
-        caminho = tuple(x["tag"] for x in pilha) + (nome,)
-        registro = medidas.setdefault(caminho, Counter())
-        quadro = {
-            "tag": nome,
-            "caminho": caminho,
-            "filhos_s": 0.0,
-            "recortes": 0,
-            "ultimo": None,
-        }
-        pilha.append(quadro)
-
-        ok = False
-        resultado = None
-        try:
-            resultado = funcao(*args, **kwargs)
-            ok = True
-            return resultado
-        finally:
-            depois = retrato()
-            custo = delta(antes, depois)
-            pilha.pop()
-
-            registro.update(custo)
-            registro["chamadas"] += 1
-            registro["s_proprios"] += custo["s"] - quadro["filhos_s"]
-
-            if not ok:
-                registro["falhas"] += 1
-            else:
-                registro["tamanho"] += contar(resultado)
-                captura(tag, args, resultado, caminho)
-
-            if pai:
-                pai["filhos_s"] += custo["s"]
-                pai["ultimo"] = retrato()
-
-    return envolvida
-
-
-def instalar(patches, modulo, nome, contar=tamanho, rotulo=None):
-    original = getattr(modulo, nome)
-    patches.enter_context(
-        patch.object(modulo, nome, medir(rotulo or nome, original, contar))
-    )
-
-
-try:
-    with redirect_stdout(Silencio()), redirect_stderr(Silencio()):
-        from django.conf import settings
-        from django.contrib.auth.models import User
-        from django.core.paginator import Paginator
-        from django.db import connection, transaction
-        from django.test import RequestFactory, override_settings
-        from django.utils import timezone
-
-        from chamados import juizes, views_resolver as vr
-        from chamados.services import resolver, verbos
-        from chamados.services import tarefa_do_dia as td
-        from chamados.services import carga_pergunta_viva as cv
-        from escala.services import leitor_celula
-        from folha import export
-        from folha.services import competencia_paga
-        from ponto import turnos
-        from ponto.services import dia_pago, gestao_he
-        from ponto.services import he_pendente_lavrado as hl
-
-        def preparar_gaveta(adm):
-            # Mesma escolha de pessoa feita pelo smoke.
-            agora = timezone.now()
-            he = vr._pendencia_de_he(adm)
-            dados = resolver.fila({}, "", he, agora)
-            linhas = resolver.por_pessoa(dados["vivos"])
-            if not linhas:
-                raise LookupError
-            return linhas[0]["caso"]["colab"].pk
-
-        caches = {
-            alias: {"BACKEND": "django.core.cache.backends.dummy.DummyCache"}
-            for alias in settings.CACHES
-        }
-
-        with override_settings(CACHES=caches), ExitStack() as patches:
-            # A renderização usa as funções reais, inclusive a casca.
-            patches.enter_context(
-                patch.object(vr, "list",
-                             medir("empresas_lista", builtins.list, len),
-                             create=True)
-            )
-
-            for nome in ("_exige_acesso", "_dia", "_quadros"):
-                instalar(patches, vr, nome)
-            instalar(patches, vr, "_pendencia_de_he", tamanho_he)
-            instalar(patches, vr, "render", lambda r: len(r.content))
-
-            instalar(patches, resolver, "chamados_por_lado", len)
-            instalar(patches, resolver, "particionar_verbos",
-                     lambda r: len(r["mapa"]))
-            instalar(patches, verbos, "particionar_verbos",
-                     lambda r: len(r["mapa"]))
-            instalar(patches, verbos, "creditos_perguntas",
-                     lambda r: len(r[0]) + len(r[1]))
-            instalar(patches, resolver, "casos_de_chamado", len)
-            instalar(patches, resolver, "casos_de_he", len)
-            instalar(patches, resolver, "no_recorte", len)
-            instalar(patches, resolver, "_com_dia", len)
-            instalar(patches, resolver, "dias_do_fato", len)
-            instalar(patches, resolver, "chamados_de_folha_paga", len)
-            instalar(patches, resolver, "fila", lambda r: len(r["vivos"]))
-            instalar(patches, resolver, "por_pessoa", len)
-            instalar(patches, resolver, "com_resposta", len)
-            instalar(patches, resolver, "da_pessoa", lambda r: len(r[0]))
-            instalar(patches, resolver, "dia_da_pessoa")
-
-            instalar(patches, gestao_he, "pendentes_na_central", tamanho_he)
-            instalar(patches, gestao_he, "itens_sem_decisao", len)
-            instalar(patches, gestao_he, "_cadastro", len)
-            instalar(patches, gestao_he, "estado_por_dia", tamanho)
-            instalar(patches, gestao_he, "enriquecer", tamanho_enriquecido)
-            instalar(patches, hl, "ler", tamanho_foto)
-            instalar(patches, dia_pago, "soma_do_periodo",
-                     lambda r: len(r[0]))
-
-            instalar(patches, turnos, "dias_das_batidas_identificadas", len)
-            instalar(patches, turnos, "_carregar_dias_das_batidas", len)
-            instalar(patches, turnos, "marcacoes_cruas_por_dia",
-                     lambda r: sum(map(len, r.values())))
-            instalar(patches, juizes, "_pergunta_viva_mais_nova", len)
-            instalar(patches, juizes, "_dias_com_pergunta_viva", len)
-            instalar(patches, competencia_paga, "competencias_ja_pagas", len)
-            instalar(patches, export, "competencia_entregue")
-            instalar(patches, leitor_celula, "grade_da_celula",
-                     lambda r: len(r["dias"]))
-            instalar(patches, td, "carga_da_tarefa")
-            instalar(patches, td, "tarefa_do_dia")
-            instalar(patches, cv, "carga_da_vida")
-            instalar(patches, Paginator, "get_page",
-                     lambda r: len(r.object_list))
-
-            with transaction.atomic():
-                with connection.cursor() as cursor:
-                    cursor.execute("SET TRANSACTION READ ONLY")
-                    cursor.execute("SET LOCAL statement_timeout = '6000ms'")
-
-                with connection.execute_wrapper(consulta):
-                    adm = User.objects.filter(
-                        is_superuser=True, is_active=True
-                    ).order_by("pk").first()
-
-                    if adm is None:
-                        raise LookupError
-
-                    rf = RequestFactory()
-
-                    if PARTE in (1, 2):
-                        filtros = {} if PARTE == 1 else {"dia": "2026-12-24"}
-                        req = rf.get("/chamados/resolver/", filtros)
-                        req.user = adm
-                        resposta = medir(
-                            "VIEW", vr.pagina, lambda r: len(r.content)
-                        )(req)
-                    elif PARTE == 3:
-                        pk = medir("PREPARO_GAVETA", preparar_gaveta)(adm)
-                        req = rf.get("/chamados/resolver/")
-                        req.user = adm
-                        resposta = medir(
-                            "GAVETA", vr.pessoa, lambda r: len(r.content)
-                        )(req, pk)
-                    else:
-                        raise ValueError
-
-                    status = resposta.status_code
-                    if status != 200:
-                        erros += 1
-
-                transaction.set_rollback(True)
-
-except BaseException:
-    erros += 1
-
-finally:
-    signal.setitimer(signal.ITIMER_REAL, 0)
-
-    for caminho, m in medidas.items():
-        print(
-            f"parte={PARTE} etapa={'/'.join(caminho)} "
-            f"chamadas={m['chamadas']} "
-            f"s={m['s']:.4f} s_proprios={m['s_proprios']:.4f} "
-            f"s_sql={m['s_sql']:.4f} "
-            f"consultas={m['consultas']} linhas_sql={m['linhas_sql']} "
-            f"rowcount_desconhecido={m['rowcount_desconhecido']} "
-            f"tamanho={m['tamanho']} falhas={m['falhas']}",
-            flush=True,
-        )
-
-    universo["pessoas_brutas"] = len(pessoas_brutas)
-    print("UNIVERSO", " ".join(
-        f"{k}={v}" for k, v in sorted(universo.items())
-    ), flush=True)
-
-    raiz = ("VIEW",) if PARTE in (1, 2) else ("GAVETA",)
-    total = medidas.get(raiz, Counter())
-
-    print(
-        f"TOTAL status={status} s={total['s']:.4f} "
-        f"consultas={total['consultas']} "
-        f"linhas_sql={total['linhas_sql']} "
-        f"bytes_html={total['tamanho']}",
-        flush=True,
-    )
-
-    if PARTE in (1, 2) and status == 200:
-        for unidade in ("pessoas_brutas", "casos_brutos",
-                        "pessoas_lado", "casos_lado"):
-            n = universo[unidade]
-            if n:
-                print(
-                    f"CUSTO unidade={unidade} n={n} "
-                    f"s_por_unidade={total['s']/n:.6f} "
-                    f"consultas_por_unidade={total['consultas']/n:.4f} "
-                    f"linhas_por_unidade={total['linhas_sql']/n:.4f}",
-                    flush=True,
-                )
-
-    print(f"SONDA s={time.perf_counter()-inicio:.3f}", flush=True)
-    vigia.cancel()
-    print(f"CONCLUIU parte={PARTE} erros={erros}", flush=True)
-```
-
-**Como
-
-[truncado em 20000 de 36694 caracteres]
-
-_7030 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7031 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
