@@ -1,7 +1,165 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 13:14** · publicado em **26/12/2026 13:14** (UTC-3)
+> Ultima resposta processada: **26/12/2026 13:37** · publicado em **26/12/2026 13:38** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 13:37 · sessao 439c0e4f8b90 · TXT-RESCISAO-DOMINIO · verificador · origem=Code
+
+RESUMO: vermelho | divergencias 2 | observacoes 10 | proximo: devolver as duas divergencias ao chat antes de consolidar o contrato | onde: app/docs/LEIS.md:109
+
+## DIVERGENCIA
+
+**1. Identificação da pessoa pela matrícula Domínio.**
+
+- Aval: “barra so quem esta no arquivo mensal vigente daquela competencia, lido do conteudo guardado, com o codigo Dominio” (`x_1_aval.txt:4`).
+- Regra viva: “Chave de match SEMPRE CPF ou nome completo. NUNCA matricula” (`CLAUDE.md:126`, `app/docs/LEIS.md:109`).
+
+Ler o código presente no arquivo é permitido. Usá-lo isoladamente para estabelecer a identidade da pessoa contraria a L-080, que o aval não emenda. O precedente do `classificar_export` também não dispensa essa lei (`app/folha/export.py:1122-1127`).
+
+**2. Exibição de mensal substituído na tela.**
+
+- Aval: “a tela diz qual arquivo e quando” (`x_1_aval.txt:5`).
+- Regra viva: versões anteriores “NUNCA na UI -- consulta pelo HAIKU-EXPORT” (`.claude/skills/dinheiro-e-exportacao/SKILL.md:46-50`).
+- Corte O100: versões anteriores ficam “em silencio e fora da UI”; versão, data e hash ficam no registro interno (`app/docs/BACKLOG.md:1445`).
+
+O TRES-RESPOSTAS dispensa o DINHEIRO item 3 para os arquivos de rescisão e preserva a regra do mensal. A exibição de metadados do mensal substituído exige explicitar essa exceção (`x_2_aval_emendado.txt:7`).
+
+## OBSERVACAO
+
+**1. K10 confirmado, inclusive a precedência das fontes.**
+
+`competencia_ja_paga(..., fonte=True)` devolve uma única fonte:
+
+- `'exportacao'`, se K6 reconhecer TXT vigente;
+- `'paga_fora_do_sistema'`, se houver marca ativa;
+- `None`, nos demais casos.
+
+O `if/elif` confirma que o TXT prevalece quando ambos existem. (`app/folha/services/competencia_paga.py:23-63`).
+
+A marca independente pode ser lida em `CompetenciaPagaForaDoSistema`, filtrando empresa, mês, ano e `ativo=True`. Seus escritores são `marcar` e `desfazer`. O aval preserva corretamente o K10 e esses escritores (`app/folha/models.py:77-99`, `app/folha/services/competencia_paga.py:94-137`).
+
+**2. Como o `classificar_export` reconhece quem foi entregue.**
+
+Essa leitura ocorre especificamente no tratamento da HE pendente, quando a empresa tem a trava e a janela de HE ativas. O código consulta `competencia_entregue(..., registro=True)`, percorre o conteúdo guardado, chama `partes_da_linha` e recolhe exclusivamente matrículas dos registros `10`. Compara-as ao código atual do colaborador preenchido com zeros até dez posições (`app/folha/export.py:1111-1134`).
+
+A leitura fornece presença de um código no arquivo. O contrato precisa distinguir essa informação da identidade histórica da pessoa, conforme a L-080 (`app/docs/LEIS.md:109`).
+
+**3. Casos de identificação no arquivo.**
+
+| Caso | Resultado pelo código atual | O contrato precisa especificar |
+|---|---|---|
+| Pessoa com somente falta | Encontrada pelo registro `10` que antecede os registros `11`. | Reutilização do leitor existente. |
+| Pessoa elegível sem nenhuma linha | Ausente do conteúdo, mesmo podendo ter recebido o carimbo de aprovação. | Distinguir elegibilidade, ausência de eventos e entrega efetiva. |
+| Código alterado após o mensal | O código atual pode deixar de encontrar a entrega anterior. | Como comprovar a identidade histórica e tratar a ausência dessa prova. |
+| Duas pessoas com o mesmo código | Ambas podem ser consideradas entregues pelo mesmo registro. | Tratamento explícito da ambiguidade. |
+| Dois desligamentos da mesma pessoa com o mesmo código | O TXT mensal não identifica qual desligamento corresponde à linha. | Identidade estável por pessoa, desligamento, empresa e competência. |
+
+Fundamento: `app/folha/export.py:215-255`, `app/folha/export.py:830-858`, `app/folha/export.py:1122-1127`, `app/folha/views.py:214-249`, `app/colaboradores/models.py:311-319`, `app/colaboradores/views.py:1574-1584`.
+
+**4. Mensal substituído e mensal invalidado são estados distintos.**
+
+Cada geração fica em `ExportacaoDominio`, com conteúdo, nome, hash, quantidade de linhas, data e responsável (`app/folha/models.py:105-132`, `app/folha/models.py:204-219`).
+
+- **Substituído:** existe registro mais recente na mesma tripla, considerando data e PK. Pode não possuir `invalidada_em` nem `substituida_por` (`app/folha/models.py:151-171`, `app/folha/models.py:222-260`).
+- **Invalidado:** passou pela porta `invalidar`, com motivo, data, trilha do responsável e eventual referência à substituta (`app/folha/models.py:173-201`).
+
+Se o último arquivo foi invalidado sem substituta, K6 devolve `None`. O anterior não volta a valer (`app/folha/export.py:670-709`).
+
+A frase do aval cobre expressamente o substituído. Falta definir o destino de quem consta exclusivamente de um arquivo invalidado sem substituta, cuja importação também pode ser desconhecida (`x_1_aval.txt:5`).
+
+**5. Caminhos na competência do desligamento.**
+
+Considerando satisfeitas as demais condições do contrato:
+
+| Situação | Primeira geração | Correção de rescisão |
+|---|---|---|
+| Antes do mensal | Gera rescisão. | Com anterior própria e motivo. |
+| Mensal vigente sem a pessoa | Gera rescisão. | Permitida nas mesmas condições. |
+| Mensal vigente com a pessoa | Recusa. | Recusa. Destino indicado no aval é mensal novamente ou acerto no Domínio. |
+| Pessoa somente no mensal substituído | Confirmação e motivo escrito. | Falta esclarecer se a confirmação também se aplica à correção. |
+| Marca ativa de pagamento externo | Recusa. | Permitida com anterior própria e motivo, desde que ausente do mensal vigente. |
+| Somente no mensal invalidado sem substituta | Indefinido. | Indefinido quanto ao tratamento desse histórico. |
+
+Fonte das transições: `x_1_aval.txt:4-7`, `x_2_aval_emendado.txt:5-7`, `app/folha/export.py:704-709`.
+
+**6. Competência anterior e resposta à pergunta 7.**
+
+**Sim.** O `classificar_export` atual permite que uma pessoa desligada na competência seguinte entre no mensal anterior. A exclusão ocorre quando `data_demissao <= fim_janela`. Demissão posterior ao fim dessa janela não configura rescisão daquela competência (`app/folha/export.py:54-60`, `app/folha/export.py:981-990`).
+
+O corte H12 estabelece precisamente esse comportamento (`app/docs/BACKLOG.md:2116`).
+
+| Competência anterior | Destino pelo aval |
+|---|---|
+| Sem mensal | Mensal normal. |
+| Mensal vigente sem a pessoa | Mensal gerado novamente. |
+| Mensal vigente com a pessoa | Informa a entrega, sem nova geração para ela. |
+| Marca externa ativa | Barra a geração. |
+| Pessoa somente em versão substituída | Falta explicitar como a confirmação se relaciona com a regeneração mensal. |
+
+A entrada no mensal permanece condicionada às demais verificações do export. Regenerá-lo não garante que a pessoa produza linhas (`app/folha/export.py:991-1109`, `app/folha/export.py:838-858`).
+
+A correção da rescisão precisa limitar-se à competência do seu próprio registro. A competência anterior tem o caminho mensal definido pelo aval (`x_1_aval.txt:6-7`).
+
+**7. Há caminhos possíveis de duplicação.**
+
+- Mensal antigo contém a pessoa, foi importado e depois substituído por outro sem ela. A confirmação libera a rescisão, mas o lançamento antigo pode continuar no Domínio. O motivo escrito registra a decisão sem comprovar a retirada do pagamento anterior (`x_1_aval.txt:5`, `app/folha/models.py:204-219`).
+- Rescisão gerada, seguida de reativação da pessoa. A porta de reativação limpa `data_demissao`; uma futura geração mensal pode voltar a considerá-la elegível (`app/colaboradores/services/desligamento.py:315-327`, `app/folha/export.py:54-60`).
+- Geração concorrente com mensal ou marca externa. A unicidade da rescisão prevista no contrato protege contra duas rescisões vigentes, porém o mensal e a marca possuem portas próprias. A conferência precisa acontecer sob a trava de entrega existente (`x_3_contrato_antes.md:38`, `app/folha/export.py:601-622`, `app/folha/views.py:164`, `app/folha/services/competencia_paga.py:101-103`).
+
+São casos de caminho possível pelo desenho, cuja ocorrência em produção está **[nao verificado]**.
+
+**8. Data de início e competências 10 e 11.**
+
+Há confirmação documental de que a 10 foi paga externamente e a 11 já foi paga (`app/docs/CORTES.md:760`, `app/docs/CORTES.md:1065`, `app/docs/CORTES.md:1350`).
+
+O contrato precisa explicitar a aplicação da data de início também quando a competência anterior é examinada. A formulação antiga verifica apenas a data do desligamento. O recorte deve respeitar a janela da empresa (`x_3_contrato_antes.md:11-18`, `app/ponto/janelas.py:66-83`).
+
+**9. Correção, fonte do dinheiro e cortes anteriores.**
+
+A geração integral da pessoa, preservação da versão anterior, motivo escrito e aviso de retirada do lançamento anterior são coerentes com o escritor único e a trilha exigida pela casa (`x_2_aval_emendado.txt:7`, `CLAUDE.md:26-28`).
+
+A correção deve exigir anterior do mesmo desligamento. Uma rescisão de outro desligamento da pessoa não comprova o direito à exceção (`x_3_contrato_antes.md:34-38`).
+
+Os demais cortes relevantes foram localizados:
+
+- K6 por empresa e competência (`app/docs/CORTES.md:604`).
+- K10 e cadastro de pagamento externo (`app/docs/CORTES.md:748`, `app/docs/CORTES.md:760`).
+- HE retém somente a pessoa, com a extensão para desligados autorizada pelo TRES-RESPOSTAS (`app/docs/CORTES.md:857`, `x_2_aval_emendado.txt:6`).
+- Gerar TXT não fecha a competência para o administrador (`app/docs/CORTES.md:1047-1061`).
+
+A fonte lavrada permanece obrigatória pela L-002 e L-095. O arredondamento das diferenças de 0,6 minuto deve compartilhar a autoridade existente, conforme o contrato e a LEI-AKITA (`app/docs/LEIS.md:60`, `app/docs/LEIS.md:115`, `app/folha/export.py:400-416`).
+
+**10. Escopo, Proibido, Pronto, vez e teto.**
+
+O aval da etapa 2 está disponível na cópia. Ele dispensa a medição da ENTRADA-DE-OBRA item 2 por ser pedido de produto, dispensa a espera pelo contador e condiciona a nova porta à aprovação do contrato (`app/docs/CORTES.md:2193`).
+
+- **Proibido:** preservação do K10, do mensal e da vez está alinhada aos cortes e ao escopo literal do aval (`CLAUDE.md:31-32`, `app/docs/CORTES.md:2193`).
+- **Pronto:** atualizar o contrato e marcar a parada como respondida é coerente com a etapa documental. A marca deve identificar o aval que respondeu (`.claude/skills/paradas-e-avais/SKILL.md:53-54`).
+- **Vez e teto:** permanecem as duas fatias de duas voltas autorizadas no anexo anterior (`x_2_aval_emendado.txt:9`).
+- **Antes do construtor:** continuam devidos o dossiê, o censo de escritores e leitores, a matriz de transições com RED e o rito de mão única (`.claude/skills/fila-e-dossie/SKILL.md:32-35`, `CLAUDE.md:163-177`).
+
+O registro documental remanescente é compatível com `PROCUREI`, `OMITI`, `ATALHO` e a continuidade da fila. As duas divergências identificadas exigem a devolução prevista pelo próprio aval (`x_1_aval.txt:11-15`).
+
+## NAO VERIFICADO
+
+- Registro do RESCISAO-TRAVA-POR-PESSOA-2612-1315 e do TRES-RESPOSTAS-2612-1245 na documentação da cópia. Os textos foram examinados pelos anexos fornecidos.
+- Conteúdo efetivamente importado no Domínio, pagamentos individuais, marcas atualmente ativas e ocorrência real de códigos duplicados ou alterados.
+- Validação independente dos nove casos de divergência, do ensaio refeito com dados lavrados e do impacto declarado de zero minutos.
+- Atualização do contrato e registro da parada das 13:05 como respondida.
+
+Esses itens permanecem **[nao verificado]**.
+
+## 26/12 13:37 · sessao 3c8cd27ef200 · HAIKU-OPERADOR-PERGUNTA · construtor · origem=Code
+
+RESUMO: achado | proximo: Code certificar REDs, mutantes e suite | onde: app/core/views_ia.py:1060
+
+- **W-1** — Restauração imediata e porta exclusivamente POST. REDs `test_restaura_conversa_imediatamente_com_fetch_pendente` e `test_perguntar_so_aceita_post`. Mutantes: reintroduzir a restauração via fetch ou aceitar o GET da marca. app/templates/core/_copiloto.html:155, app/core/views_ia.py:986, app/core/tests/test_smoke_clique_ia_perguntar.py:272, app/core/tests/test_ia_catalogo_chat.py:760.
+- **W-2** — Conversa preservada integralmente e consultas transitórias fora do armazenamento. Mutante: gravar incondicionalmente a pergunta e a resposta. app/core/tests/test_smoke_clique_ia_perguntar.py:313.
+- **W-3** — TestCase com usuário real, JSON corrigido e auditoria conferida. **Achado:** a regra de produção já existe na BASE, portanto o teste atualizado não tem RED de produção contra ela. Mutantes: retirar `transitorio`, retirar a auditoria ou gravá-la na resposta normal. app/core/views_ia.py:1060, app/core/tests/test_ia_demora_nao_e_indisponivel.py:30.
+- **W-4** — Aviso condicionado à falta de permissão. RED `test_link_do_conselho_chega_ao_json`. Mutante: retirar `if not pode_editar`. app/core/ia_catalogo.py:510, app/core/tests/test_ia_catalogo_chat.py:571.
+- **W-5** — Expectativa corrigida para `['maria', 'João Reis']`. Mutante: guardar os termos originais em `_pedido_canonico`. app/core/tests/test_ia_catalogo.py:124, app/core/ia_catalogo.py:981.
+
+REDs, mutantes e suite [nao verificado]. [nao verificado]
 
 ## 26/12 13:14 · sessao 7a94f80a1947 · HAIKU-OPERADOR-PERGUNTA · construtor · origem=Code
 
@@ -1565,61 +1723,4 @@ RESUMO: achado | proximo: integrar lote A e mensageria, executar REDs e mutantes
 
 Alterações restritas aos oito arquivos autorizados. Sintaxe Python e `git diff --check` conferidos. REDs, mutantes, Chromium e suite [nao verificado], conforme o rito determinado. [nao verificado]
 
-## 26/12 09:22 · sessao fc7f625d9510 · CENTRAL-DE-ACAO-GAVETA · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir os três mutantes e executar a suite | onde: app/chamados/tests/test_resolver_atos.py:120
-- **v06** — Exige o prefixo correto e exclui “Corrigi a resposta”. Remover `desfaz_na_recusa=True` viola essas afirmações (app/chamados/services/fio.py:1030).
-- **v18** — Exige somente DIA e DIA+2. Remover o filtro de dias cobertos inclui o dia intermediário (app/chamados/tests/test_resolver_gaveta.py:102; app/chamados/services/resolver_caso.py:165).
-- **v28** — Guarda a visibilidade real e confere na página seguinte. Remover a exibição do aviso produz `false` e falha (app/core/tests/test_smoke_resolver_portas.py:398–404).
-- A outra conferência antecede o clique de navegação, portanto sua falha impede a saída (app/core/tests/test_smoke_resolver_portas.py:410–413).
-- RED, mutantes e suite em execução [nao verificado]. [nao verificado]
-
-## 26/12 09:20 · sessao f5a69076845d · HAIKU-OPERADOR-PERGUNTA · construtor · origem=Code
-
-RESUMO: verde | proximo: integrar lote P e conferir RED-CERTO pelo Code | onde: app/core/ia_catalogo.py:966
-
-Construção entregue nos quatro arquivos autorizados. Sintaxe conferida por AST e `git diff --check` sem apontamentos. Execução dos REDs, mutantes e suite [nao verificado]. [nao verificado]
-
-A relação abaixo descreve os REDs esperados na BASE e os respectivos mutantes.
-
-| Decisão | Cura | RED e mutante |
-|---|---|---|
-| A-1 | Auditoria estrita das recusas e esclarecimentos, parâmetros saneados e porta pública `recusar`. `app/core/ia_catalogo.py:862-1050` | Testes em `app/core/tests/test_ia_catalogo.py:1104-1176`. Mutantes: suprimir cada auditoria, retirar `estrito=True`, omitir quantidade ou motivo, gravar termo livre. |
-| A-2 | Exigência dos cinco campos obrigatórios. `app/core/ia_catalogo.py:803` | `test_pedido_exige_os_cinco_campos_e_tipos`, linha 1177. Mutante: restaurar os defaults dos campos omitidos. |
-| A-3 | Pedido canônico compartilhado pela pendência e resposta. `app/core/ia_catalogo.py:943,1040,1072` | `test_pedido_canonico_no_resultado_e_na_pendencia`, linha 1190. Mutantes: conservar CPF resolvido ou período relativo. |
-| A-4 | Duração indeterminada pelo leitor `dias_da_ausencia`. `app/core/ia_catalogo.py:229` | `test_ausencia_em_aberto_dias_da_janela_e_transcorridos`, linha 1207. Mutantes: usar `dias_corridos` para INSS aberto ou considerar todo fim nulo indeterminado. |
-| A-5 | Histórico coletivo desde o primeiro vínculo, com intervalo declarado. `app/core/ia_catalogo.py:345-424` | `test_escala_trechos_iguais_ao_vinculo_do_dia`, linha 455. Mutante: restaurar `and citadas`. |
-| A-6 | Horários congelados, agrupamento por vínculo e horário, carga por bloco. `app/core/ia_catalogo.py:361-399` | `test_escala_horario_congelado_e_carga_por_bloco`, linha 1228. Mutantes: ler template atual, agrupar apenas pelo vínculo, carregar células novamente ou por pessoa/dia. |
-| A-7 | Saldo de toda seleção, projeção na conversa e tabela de arquivo, respeitando colunas explícitas. `app/core/ia_catalogo.py:312-334,731-791` | Testes nas linhas 407, 430, 1265 e 1277. Mutantes: limitar recortes, descartar saldos, exceder dez linhas ou calcular saldo com colunas explícitas. |
-| A-8 | Formatos explícitos atendidos, inclusive conselhos e resultados vazios. Teto retirado. `app/core/ia_catalogo.py:765,1063` | `test_formatos_explicitos_conselhos_vazios_e_pdf_grande`, linha 1295. Mutantes: bloquear conselhos, exigir linhas ou restaurar teto de 3.000. |
-| A-9 | Contagem dos colegas e convite ao lançamento condicionados às ações correspondentes. `app/core/ia_catalogo.py:562,604,624` | `test_conselho_ferias_gate_colegas_e_convite`, linha 1316. Mutantes: retirar os gates ou ordenar pela contagem indisponível. |
-| A-10 | Recusa de quantidade superior ao saldo do PA escolhido. `app/core/ia_catalogo.py:575` | `test_conselho_ferias_quantidade_maior_que_saldo`, linha 1338. Mutante: eliminar a comparação com o saldo. |
-| A-11 | Escala vigente pelo vínculo de hoje, no conselho sem proposta. `app/core/ia_catalogo.py:523` | `test_conselho_escala_sem_proposta_le_so_achados`, linha 807. Mutante: restaurar o template do diagnóstico como escala vigente. |
-| A-12 | Link GET autorizado para o modelo analisado ou lista filtrada. `app/core/ia_catalogo.py:483-493` | `test_conselho_grade_link_get_do_vinculo_analisado`, linha 1349. Mutantes: omitir link, usar vínculo atual ou ignorar permissão/editabilidade. |
-| A-13 | Recuperação da leitura singular quando falha a carga em lote. `app/ferias/situacao.py:333-351` | `test_falha_do_lote_preserva_descanso_singular_e_outros_avisos`, `app/ferias/test_a3_situacao_de_ferias.py:848`. Mutantes: propagar falha coletiva ou eliminar todos os avisos de descanso. |
-| A-14 | Retirada da projeção redundante `rotulos`. `app/core/ia_catalogo.py:427-451` | `test_cadastro_escala_do_dia_e_colunas_do_gerador`, linha 523. Mutante: reintroduzir `rotulos` no resultado. |
-| A-15 | C1, C2 e C3 montados com os pedidos JSON e números do contrato. | `app/core/tests/test_ia_catalogo.py:1371,1406,1427`. Mutantes: ignorar recorte de praça, misturar filtros próprios, perder períodos canônicos ou omitir tabela de saldo. |
-| A-16 | Testes anteriores ajustados aos contratos corrigidos. | Alterações detalhadas abaixo. Resultados executados [nao verificado]. | [nao verificado]
-
-As linhas dos testes abreviadas na tabela pertencem a `app/core/tests/test_ia_catalogo.py`.
-
-**Custo do saldo por pessoa.** Pela leitura, são três consultas de base, uma por PA, uma por agendamento não cancelado e duas leituras singulares dos fatos por agendamento vivo, com custo interno variável. Uma pessoa com um PA e sem agendamentos custa quatro consultas adicionais. `app/ferias/situacao.py:166,226,249,274-285`. A medição comparativa está no teste da linha 1277 e permanece [nao verificado].
-
-**Testes anteriores alterados — A-16** [nao verificado]
-
-- Saldo restrito a pessoa/posto, substituído pela comprovação de todos os recortes. Linha 407.
-- Histórico coletivo somente de hoje, corrigido para histórico inteiro. Linha 455.
-- Instrumentação da janela longa transferida para a carga de células. Linha 493.
-- Asserção da projeção redundante de cadastro substituída pela conferência das colunas do arquivo. Linha 523.
-- Custo constante de férias medido com colunas explícitas, devido ao cálculo individual do saldo. Linha 637.
-- Escala de hoje no conselho conferida com vínculo encerrado. Linha 807.
-
-Todos em `app/core/tests/test_ia_catalogo.py`.
-
-A integração do lote P continua devida para consumir a nova interface de formatos, pedidos e links. `app/core/views_ia.py:888-925`, `app/relatorios/views.py:1531-1563`.
-
-LEI-AKITA: origem=app/core/ia_catalogo.py:966, testemunha=ponto/turnos.py:2927, escala/alimentacao.py:240, ferias/situacao.py:141, RED=app/core/tests/test_ia_catalogo.py:1104-1445, quem-mais-le=core/views_ia.py:888 e relatorios/views.py:1531, juizes novos=0, padrao=Single Source of Truth.
-
-Certificação pelo Code e pelo opus verificador [nao verificado].
-
-_7121 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7123 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
