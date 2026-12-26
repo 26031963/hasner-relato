@@ -1,7 +1,98 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 08:17** · publicado em **26/12/2026 08:17** (UTC-3)
+> Ultima resposta processada: **26/12/2026 08:21** · publicado em **26/12/2026 08:23** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 08:21 · sessao 42afbb6f2640 · FOLHA-GESTAO-ETAPA-2 · leitura · origem=Code
+
+RESUMO: achado | proximo: decisao do Ronald sobre os dois atalhos | onde: app/ponto/urls.py:32-36
+
+## 1. A contagem procurou nas rotas certas?
+
+**Sim.** As duas rotas são:
+
+- `/ponto/fechamento/recalcular/` — `app/config/urls.py:29`, `app/ponto/urls.py:32`.
+- `/ponto/fechamento/reavaliar-vazios/` — `app/config/urls.py:29`, `app/ponto/urls.py:36`.
+
+Há outras formas de executar operações relacionadas.
+
+| Porta | O que faz | Fonte |
+|---|---|---|
+| Recalcular no painel lateral | Link para a mesma rota, por GET. A view exige POST e redireciona o GET. | `app/templates/ponto/partials/painel_fechamento.html:116`, `app/ponto/views.py:1256` |
+| Reabrir colaborador | Retira a aprovação individual e registra `reabrir_fech_colab`. | `app/ponto/views.py:1475-1484` |
+| Reabrir período | Reabre os fechamentos aprovados da competência. | `app/ponto/services/fechamento.py:1816-1835` |
+| Comando `recalcular_fechamento` | Recalcula por competência, empresa ou colaboradores selecionados, com `--apply`. | `app/ponto/management/commands/recalcular_fechamento.py:111-131` |
+| Gerar TXT | Executa a apuração em memória antes de montar o arquivo. | `app/folha/views.py:204-212` |
+
+### Quem recalcula automaticamente
+
+- Batidas, alterações de células, decisões de HE, folgas e respostas validadas. `app/ponto/registro_batida.py:274-284`, `app/ponto/portas/celula.py:1621-1634`, `app/ponto/portas/he.py:249-250`, `app/chamados/services/validacao.py:637-638,864-865`.
+- O cron `gerar_celulas`, às 05:50, recalcula os colaboradores tocados. `app/config/crons.py:467`, `app/ponto/portas/celula.py:1715-1716`.
+- A fila `EventoCelula` também executa recálculos decorrentes de regeneração, com consumidor a cada minuto. `app/config/crons.py:429`, `app/chamados/reconciliador.py:1744-1770`.
+
+**Desde quando:** o aval de 27/09/2026 estabeleceu o recálculo por evento. O relato de 28/09 registra sua entrada em funcionamento. `app/ponto/services/fechamento.py:2295-2305`, `app/docs/RELATO-ARQUIVO.md:4801-4817`.
+
+O botão continua oferecendo recálculo integral sob demanda. O caminho automático admite falhas e vetos de competências guardadas. `app/ponto/services/fechamento.py:2408-2425,1599-1627`. A atualização efetiva de todos os números em produção hoje permanece [nao verificado].
+
+## 2. Contagem e limites das fontes
+
+| Fonte | Recalcular | Reavaliar vazios |
+|---|---:|---:|
+| Acesso, 19 a 26/12/2026, até 08:18 | 0 chamadas | 0 chamadas |
+| Auditoria, últimos 30 dias até 26/12 | Sem ação própria | 0 registros |
+| Auditoria, 21/04 a 26/12/2026 | Sem ação própria | 1 registro, em 31/07 às 21:28, P1 |
+
+Números dos anexos x_2 e x_3 fornecidos. Conferência direta dos registros de produção [nao verificado].
+
+**Registro de acesso**
+
+- Guarda sete dias rotacionados, mais o arquivo corrente. `app/core/management/commands/rotacionar_access_log.py:31-32,63-78`.
+- Registra método, rota e resposta HTTP, incluindo chamadas recusadas que chegaram ao Gunicorn. O status HTTP sozinho não comprova que houve recálculo ou reabertura. `app/gunicorn.conf.py:48-49`, `app/gunicorn.core.conf.py:40-41`, `app/ponto/views.py:1420-1448`.
+- Escapam os cliques cancelados antes do envio, os comandos e os recálculos internos. `app/templates/ponto/fechamento.html:91-109`, `app/config/crons.py:1239-1249`.
+- A janela pega o corte padrão da competência, dia 20/12, mas termina na manhã do dia 26. O corte efetivo de cada empresa e a cobertura da semana real de processamento da folha estão [nao verificado]. `app/ponto/janelas.py:25-33,52-69`.
+- O extrato informa três linhas fora do formato e somente uma abertura bem-sucedida da tela antiga. Anexo x_2 [nao verificado].
+
+**Auditoria**
+
+- Reavaliar vazios registra uma linha por lote com resultado. Uma tentativa recusada ou sem aprovados vazios retorna antes do registro. `app/ponto/views.py:1419-1456`.
+- Uma falha na própria gravação da auditoria também pode deixar a operação sem registro. `app/core/auditoria.py:16-25`, `app/core/observ.py:94-110`.
+- Recalcular chama diretamente o serviço e retorna o resultado, sem ação própria de auditoria. `app/ponto/views.py:1254-1281`.
+
+### Outros rastros do Recalcular
+
+| Rastro | O que permite contar |
+|---|---|
+| `ponto.log` | Recálculos por evento, falhas, avisos de exportadas e vetos. Cobertura parcial do serviço. `app/config/settings/saas.py:160-181`, `app/ponto/services/fechamento.py:769-775,2415-2425` |
+| `FechamentoMensal.derivado_em` | Última apuração de cada pessoa e competência. O carimbo é sobrescrito a cada derivação. `app/ponto/models.py:459-469`, `app/ponto/services/fechamento.py:1452` |
+| `DiaPago.evento_origem` | Registros lavrados pelo serviço comum. O rótulo abrange os diferentes chamadores. `app/ponto/models.py:381-385`, `app/ponto/services/fechamento.py:1506` |
+| `EventoCelula` | Pedidos de recálculo da regeneração e respectivas baixas, inclusive vetos definitivos. Eventos processados têm retenção de sete dias. `app/escala/models.py:2022-2028`, `app/chamados/reconciliador.py:1543,1740,1764-1766` |
+| `/app/logs/recalculo/` | Arquivos de antes/depois das execuções do comando. `app/ponto/management/commands/recalcular_fechamento.py:233-243` |
+
+Nenhum desses rastros permite reconstruir com precisão o total histórico de cliques no botão. Seus números em produção estão [nao verificado].
+
+## 3. Ações parecidas na auditoria
+
+| Ação | Registros em 30 dias (x_3) | Origem no código |
+|---|---:|---|
+| `recalculo_barrado_guarda` | 82 | Veto do serviço compartilhado pelo botão, eventos, comandos e regenerações. Também pode vir de `DiaPago`. `app/ponto/services/fechamento.py:30-36,1599-1627`, `app/ponto/services/dia_pago.py:522-533` |
+| `fechamento_recusado` | 1.514 | Recusas de encerramento de chamados, como dia ainda furado, pergunta viva ou conversa pendente. `app/chamados/models.py:449-484,760-783,858-865` |
+| `fechamento_por_dedup` | 16 | Encerramento de chamado duplicado quando outra cobrança do mesmo dia permanece viva. `app/chamados/models.py:747-750,841-854` |
+
+As três contagens são as fornecidas no x_3. A origem individual das 82 recusas de recálculo e sua distribuição por chamador estão [nao verificado].
+
+## 4. Texto para o Ronald
+
+De 19 a 26/12, até 08:18, tivemos zero chamadas aos dois botões no registro de acesso. (x_2, [nao verificado])  
+Esse registro guarda sete dias mais o dia corrente e deixa de fora os recálculos automáticos. (`app/core/management/commands/rotacionar_access_log.py:31-32`, `app/config/crons.py:1239-1249`)  
+Na auditoria, Reavaliar teve zero registros em 30 dias e um desde 21/04, em 31/07. (x_3, [nao verificado])  
+A auditoria deixa de fora tentativas sem resultado e Recalcular não tem registro próprio. (`app/ponto/views.py:1280-1281,1445-1456`)  
+Desde 28/09, o recálculo também acontece automaticamente conforme os fatos mudam. (`app/docs/RELATO-ARQUIVO.md:4816-4817`)  
+O uso em outras semanas e a cobertura do fechamento efetivo de todas as empresas estão [nao verificado].  
+**Você quer trazer os dois atalhos para a Folha nova, trazer apenas um ou manter ambos na tela antiga?**
+
+## 26/12 08:20 · sessao 334e7fe84d5b · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
+
+[resposta retida: senha_atribuida -- nao se publica credencial nem caminho de segredo]
 
 ## 26/12 08:17 · sessao 8e9bd17b4b87 · FOLHA-GESTAO-ETAPA-2 · verificador · origem=Code
 
@@ -852,225 +943,4 @@ Via discriminada por mês: [nao verificado].
 
 A `sonda.py` não foi localizada na cópia disponibilizada. As definições do código foram conferidas. A correspondência integral entre essas definições e os filtros efetivamente executados em produção permanece [nao verificado].
 
-## 26/12 07:04 · sessao f63ef39cb65a · CENTRAL-DE-ACAO-GAVETA · leitura · origem=Code
-
-RESUMO: D | proximo: perguntar ao Ronald o alcance do item (4) | onde: app/docs/CORTES.md:2037,2040,2044,2050
-
-**B7 procede.** Existe uma lacuna de autorização sobre como alcançar o `gps_ausente` mantendo-o como auditoria sem verbo.
-
-| Opção | Veredito |
-|---|---|
-| A | Insuficiente. O item (4) exige ações utilizáveis. O teste chama diretamente a função de apresentação. `CORTES.md:2040`, `app/chamados/tests/test_resolver_decide.py:489-498` |
-| B | O caminho pelo espelho inexiste na cópia. Sua implementação exigiria tratar um caso fora do lado de trabalho estabelecido pelo item (1). `CORTES.md:2037`, `app/chamados/views_resolver.py:184-212` |
-| C | Fere a partição aprovada e o Proibido. `CORTES.md:1940,2050` |
-| D | Cabe ao Ronald esclarecer o alcance da entrega. `CLAUDE.md:197-207` |
-
-### Produtor e encerramento
-
-**Um produtor automático dedicado**, `verificar_geofence`, com três sítios chamadores (`app/ponto/services/geofence.py:254,344`, `app/api/views.py:782`, `app/api/views_core.py:771`, `app/ponto/services/triagem_batida.py:771`).
-
-- Nasce quando existe posto e pelo menos uma coordenada da batida é ausente ou falsa, inclusive zero. `app/ponto/services/geofence.py:126-146,269-280`
-- Havendo chamado vivo da mesma subcategoria, agrega a ocorrência. Caso contrário, cria o chamado, sujeito à guarda de nascimento. `app/ponto/services/geofence.py:357-403`
-- Nasce como `registrado`, sem verbo. `app/chamados/models.py:1149-1172`, `app/chamados/catalogo/natureza.py:58-64`
-- A abertura manual genérica também aceita o módulo cadastrado recebido no POST. Seu uso efetivo para `gps_ausente` em produção é [nao verificado]. `app/chamados/views.py:171-179`, `app/chamados/services/abertura.py:49-64`
-
-Quem o resolve hoje é o gestor pelo detalhe do chamado, autorizando com ou sem advertência. A porta transiciona `registrado` para `em_analise` e depois para `resolvido`. `app/chamados/views.py:577-578`, `app/chamados/services/acoes_chamado.py:189-244`
-
-### B tem caminho real pelo calendário?
-
-**Não. Há dois impedimentos independentes.**
-
-1. O produtor grava `batida_id`, sem `data_turno`. O catálogo declara a chave de data como `None`. A associação automática à célula consulta somente os degraus fortes do juiz, que excluem `batida_id`. Portanto, o chamado nasce sem célula vinculada. `app/ponto/services/geofence.py:383-401`, `app/chamados/catalogo/modulos.py:162`, `app/chamados/models.py:1325-1342`, `app/chamados/juizes.py:131-136`
-2. O calendário indexa chamados por `data_turno` ou célula vinculada. Mesmo que encontre um registro legado por essas vias, na gaveta o botão somente aparece se sua chave pertencer aos casos carregados pela fila. `app/colaboradores/services/calendario.py:638-662`, `app/templates/colaboradores/partials/_calendario_grade.html:121`, `app/chamados/views_resolver.py:212`
-
-O juiz existente consegue procurar o dia pelo `batida_id`. Isso possibilita uma implementação técnica de B, mas permanece a questão do alcance dos registros sem lado de trabalho. `app/chamados/juizes.py:133-136`, `app/docs/CORTES.md:2037`
-
-### Lei viva consultada
-
-| Lei ou corte | Aplicação |
-|---|---|
-| L-001 e L-002 — `app/docs/LEIS.md:59-60` | Exigem consumir os juízes existentes de dia e verbo. |
-| L-003 — `app/docs/LEIS.md:61` | Exige medir na fonte. O total específico de `gps_ausente` em produção é [nao verificado]. |
-| L-004 — `app/docs/LEIS.md:62` | Impede ampliar o escopo literal do aval. |
-| L-007 — `app/docs/LEIS.md:65` | Determina reutilizar a porta de decisão existente. |
-| L-070 — `app/docs/LEIS.md:99` | O teste isolado da apresentação não comprova a chegada ao caso pela tela. |
-| L-081 — `app/docs/LEIS.md:110` | A cura mais restritiva pressupõe uma alternativa que cumpra o contrato. A e B ainda não demonstram isso. |
-| L-117 — `app/docs/LEIS.md:140` | Veda propor lei nova. |
-| CENTRAL-DE-ACAO-LEITURA — `app/docs/LEIS.md:748` | Preserva o universo e a partição da Central. |
-| CENTRAL-DE-ACAO-MAPA-DA-TROCA — `app/docs/LEIS.md:749` | Estabelece a divisão entre ação e auditoria. |
-| CENTRAL-DE-ACAO-GAVETA-RESOLVE — `app/docs/LEIS.md:750` | Exige decisão dentro da gaveta pelas portas atuais. |
-| REGISTRADO-NAO-E-VIVO — `app/docs/BACKLOG.md:925` | Confirma que auditoria registrada permanece viva, sem ação devida. |
-| CENTRAL-DE-ACAO-GAVETA e DEPOIS — `app/docs/BACKLOG.md:3048,3050` | Registram o escopo da fatia sem definir a entrada da auditoria na gaveta. |
-| LEI-SO-QUANDO-NOVA — `CLAUDE.md:203-207` | Autoriza perguntar diante da lacuna real após conferir as leis candidatas. |
-
-**Pergunta ao Ronald:** o item (4) autoriza abrir o `gps_ausente` pelo espelho como caso avulso, fora da fila e das pílulas, inclusive quando ele é o único chamado da pessoa? `app/docs/CORTES.md:2037,2040,2044`
-
-O dado raspado não informa quantos colaboradores estão nessa condição. [nao verificado]
-
-## 26/12 06:59 · sessao e268cb065ed4 · CENTRAL-DE-ACAO-LISTA · censo · origem=Code
-
-RESUMO: achado | perguntas de lei 1 | proximo: RED da lista e extracao da frase comum, respondida a pergunta 1 para Chegou e viu | onde: app/chamados/services/resolver_caso.py:216
-
-# Dossiê — CENTRAL-DE-ACAO-LISTA
-
-Hash declarado: `7877f8a54a7fca4b11c8ed0682be56004d32871d`. [nao verificado]
-
-O censo considera o código da cópia atual. A gaveta de decisão e o serviço Chegou e viu estão presentes. A situação dos respectivos pousos em produção permanece [nao verificado]. `app/chamados/views_resolver.py:173-226`, `app/chamados/services/pergunta_no_aparelho.py:26-81`.
-
-## 1. MAPA
-
-### Formação da lista
-
-| Função | O que faz hoje | Consultas |
-|---|---|---|
-| `_exige_acesso` | Exige gestão e `ver_saude_sistema`. | Gestão por `is_staff` ou consulta de grupos. RBAC usa permissões da conta. `app/chamados/views_resolver.py:41-44`, `app/chamados/views.py:41-44`, `app/colaboradores/mixins.py:322-332`. |
-| `_leitura` | Normaliza `q`, posto, praça e datas. Confere empresa, lado e motivo. | Uma leitura das empresas visíveis. `app/chamados/views_resolver.py:55-62`. |
-| `_pendencia_de_he` | Confere permissão e solicita à Gestão de HE os recortes da Central. | Uma leitura de empresas, mais consultas por empresa e competência. `app/chamados/views.py:858-870`, `app/ponto/services/gestao_he.py:459-527`. |
-| `chamados_por_lado` | Usa `qs_vivos` e `particionar_verbos`. Validar e Decidir entram em Resolver. Cobrar entra em Cobrar. | Três leituras principais da partição, em lote. `app/chamados/services/resolver.py:26-40`, `app/chamados/services/raiox.py:65-73,150-175`, `app/chamados/services/verbos.py:30-62`. |
-| `casos_de_chamado` | Cria um caso por chamado, trazendo colaborador, empresa, posto, praça e célula. | Uma consulta em lote, quando existem IDs. `app/chamados/services/resolver.py:43-54`. |
-| `casos_de_he` | Cria um caso por pessoa e dia pendente acima do limite. Usa os recortes de HE da Central. | Até duas cargas cadastrais, mais `itens_sem_decisao` por recorte. Este último conserva o custo existente por pessoa. `app/chamados/services/resolver.py:57-75`, `app/ponto/services/gestao_he.py:397-434`. |
-| `_com_dia` | Pergunta ao juiz `dias_do_fato`. Pedido mostra a abertura. | Custo dependente dos ramos do juiz. Dia forte já carregado custa zero consultas adicionais. `app/chamados/services/resolver.py:78-84`, `app/chamados/juizes.py:90-141,177-238`. |
-| `no_recorte` | Filtra empresa e chama o filtro universal sobre casos carregados. | Zero. `app/chamados/services/resolver.py:87-91`, `app/core/filtro.py:159-205`. |
-| `fila` | Recorta cadastro antes do juiz do dia, período antes da folha paga, separa entregues e acrescenta HE. Também monta opções de praça e posto. | Soma dos leitores anteriores e da leitura de folha paga. `app/chamados/services/resolver.py:99-120`. |
-| `do_quadro` | Recorta pelo lado e, se escolhido, pelo motivo. | Zero. `app/chamados/services/resolver.py:94-96`. |
-| `por_pessoa` | Seleciona o caso mais antigo de cada pessoa e conta os demais. Ordena por dia ou abertura e nome. | Zero. `app/chamados/services/resolver.py:123-135`. |
-| `Paginator` | Pagina a lista de pessoas já montada, 50 por página. | Zero consultas próprias. `app/chamados/views_resolver.py:148-150`. |
-| `com_resposta` | Lê a última pergunta respondida, pela âncora do fio, para os casos principais da página. | Uma consulta de perguntas e outra de decisões, quando existem resultados. `app/chamados/services/resolver.py:143-163`, `app/chamados/models.py:5032-5046`. |
-| `_quadros` | Monta pílulas Casos, Motivo e Folha já entregue. | Zero. `app/chamados/views_resolver.py:106-136`. |
-| `_busca`, `_contados` | Reconstroem o endereço e assinam a fotografia das chaves contadas para cada pessoa da página. | Zero. `app/chamados/views_resolver.py:65-84,153-160`. |
-
-### O custo que merece atenção
-
-- **Dia do fato.** Célula e contexto declarado já vêm carregados. Batidas identificadas são julgadas em lote. O ramo de disputas usa carga de disputas, perguntas e células. O legado que conserva somente o instante da batida pode chamar o juiz individualmente. `app/chamados/juizes.py:90-174,177-238`.
-
-- **Folha paga.** `chamados_de_folha_paga` lê ausências e perguntas candidatas em lote, consulta o K10 em duas leituras e julga vitalidade apenas quando ela pode mudar a condição de pagamento. A carga de vitalidade varia conforme os blocos do calendário. `app/chamados/juizes.py:2676-2753`, `app/folha/services/competencia_paga.py:30-63`.
-
-- **HE.** A consulta por pessoa está documentada no teste existente. A diferença observada pelo próprio teste entre três e doze pessoas deve ser nove consultas. O aval autoriza manter esse custo até a fatia posterior. `app/chamados/tests/test_resolver.py:567-575`.
-
-- **Casca.** A página completa também avalia o contexto da navegação. Existe leitura do placar lavrado e caminho alternativo pela partição da Central. `app/core/context_processors.py:80-109`.
-
-O total SQL efetivo da página, discriminado por ramo, permanece [nao verificado]. O censo fornece as consultas identificáveis estaticamente e os contratos dos testes existentes. [nao verificado]
-
-### Pílulas
-
-`_quadros` usa `dados['vivos']`, que já passou pelos filtros de empresa, pessoa, data e pela exclusão da folha paga. A pílula do lado conta todos os motivos daquele lado. A pílula de motivo conta os casos daquele motivo dentro do lado escolhido. A escolha de motivo recorta as linhas posteriormente. `app/chamados/views_resolver.py:116-136`, `app/chamados/views_resolver.py:148-150`.
-
-A pílula Folha já entregue usa `dados['entregues']`, que já vem separada por lado. O clique leva à Central. A HE permanece submetida à regra própria da Gestão de HE. `app/chamados/services/resolver.py:115-120`, `app/chamados/views_resolver.py:33-35,131-133`.
-
-### Filtros, período e endereço
-
-- A rota da lista aceita `lado`, `motivo`, `empresa`, `praca`, `posto`, `q`, `de_data`, `ate_data` e `pagina`. O parâmetro antigo `dia` alimenta ambos os limites. `app/chamados/views_resolver.py:55-68,142-150`.
-- Hoje, ausência dos dois limites significa ausência de recorte temporal. Com qualquer limite, os casos sem dia saem. O filtro inclui os extremos e corrige limites invertidos. `app/core/filtro.py:68-101,193-199`.
-- `_busca` devolve a querystring dos filtros, lado e motivo. Os links de página acrescentam `pagina`. Limpar conserva somente o lado. As pílulas são construídas por outra composição, a função interna `ir`. `app/chamados/views_resolver.py:65-68,106-114,152-166`, `app/templates/chamados/resolver.html:64-69`.
-- A lista usa hoje um formulário GET nativo com `requestSubmit()` em qualquer `change`. O parágrafo `data-espera` aparece no `submit`. As pílulas navegam por `location.href`; a paginação usa links normais. `app/templates/chamados/resolver.html:13-36,64-69`, `app/templates/core/_barra_gestao.html:67`.
-
-### O que a gaveta herda
-
-`pessoa` chama `_leitura`, `resolver.da_pessoa` e `_busca`. `da_pessoa` refaz o recorte para uma pessoa, com os mesmos `dias_do_fato`, `no_recorte`, folha paga, lado e motivo. A gaveta recebe a lista de casos do quadro e as chaves dos casos de ambos os lados dentro dos filtros. `app/chamados/views_resolver.py:173-189`, `app/chamados/services/resolver.py:166-187`.
-
-A abertura do caso seleciona `caso`, `proximo` e `dia`. O detalhe consulta o dia escolhido, monta o relógio, batidas, alertas e respostas. Depois chama `resolver_caso.do_caso` ou `resolver_he.do_caso`. `app/chamados/views_resolver.py:184-200`, `app/chamados/services/resolver.py:219-236`.
-
-Após decisão, a gaveta relê a mesma pessoa, calcula os deltas das pílulas e atualiza ou retira a linha. Se a pessoa perdeu os casos, abre a próxima. `app/templates/chamados/partials/_js_resolver.html:58-143`, `app/chamados/services/resolver.py:190-203`.
-
-**Consequência para a fatia:** as colunas novas precisam chegar também nessa releitura. O JS atual só atualiza Outros casos, endereço, Motivo, Resposta e Dia. `app/templates/chamados/partials/_js_resolver.html:105-116`.
-
-## 2. LEITORES
-
-Lista dos leitores diretos das interfaces que esta fatia altera.
-
-| Interface | Leitores e chamadores |
-|---|---|
-| `fila`, `por_pessoa`, `do_quadro` | `views_resolver.pagina`, chamada por `chamados:resolver`. `app/chamados/views_resolver.py:142-150`, `app/chamados/urls.py:31`. |
-| `no_recorte`, `_com_dia`, `chamados_de_folha_paga` | `fila` e `da_pessoa`. `app/chamados/services/resolver.py:99-120,166-177`. |
-| `com_resposta` | `pagina` para os casos principais e `da_pessoa` para os casos da gaveta. `app/chamados/views_resolver.py:151`, `app/chamados/services/resolver.py:187`. |
-| Frase do caso | `resolver_caso.do_caso`, `resolver_he.do_caso` e o cabeçalho `aberto.frase`. `app/chamados/views_resolver.py:194-200`, `app/templates/chamados/partials/_resolver_pessoa.html:51`. |
-| `competencia_do_chamado` | Renascimento do chamado, serviço de competência trancada, testes do juiz e da folha paga em lote. `app/chamados/models.py:1145`, `app/chamados/services/competencia_trancada.py:105`, `app/chamados/tests/test_decidir642.py:40-59`, `app/chamados/tests/test_resolver.py:234-255`. |
-| `donos_dos_postos` | Gestão de campo, supervisão, detalhe de posto, furos diários e a própria porta de troca de supervisor. `app/core/views_supervisao_campo.py:25-35,184`, `app/colaboradores/views.py:718`, `app/escala/services/furos_diarios.py:144`, `app/colaboradores/services/estrutura.py:214,286`. |
-| Frase Chegou e viu | `anotar_para_o_admin`, chamada pelo fio, detalhe do chamado e view de pergunta. Os moldes leem `perg.no_aparelho`. `app/chamados/services/fio.py:712`, `app/chamados/services/acoes_chamado.py:374`, `app/chamados/views.py:441`, `app/templates/chamados/partials/modal_fio.html:165`, `app/templates/chamados/partials/_pergunta_card.html:34`. |
-| Contexto da lista | `resolver.html`, `core/_barra_gestao.html` e `_js_resolver.html`. `app/chamados/views_resolver.py:162-167`, `app/templates/chamados/resolver.html:9-72`. |
-| Contexto da gaveta | `_resolver_pessoa.html` e `_js_resolver.html`, inclusive os atributos `data-primeiro-*`, `data-contados`, `data-diferenca`. `app/chamados/views_resolver.py:217-226`, `app/templates/chamados/partials/_resolver_pessoa.html:4-8`, `app/templates/chamados/partials/_js_resolver.html:78-143`. |
-| Endereço | Formulário, pílulas, paginação, Limpar, botão da pessoa, links de casos/dias/perguntas, calendário de HE e releitura depois de atos. `app/templates/chamados/resolver.html:13-69`, `app/templates/chamados/partials/_resolver_pessoa.html:4-46,91-95`. |
-| Largura | Resolver, Gestão de campo e a regra da casca `.hx-shell:has(.hx-view-full)`. `app/templates/chamados/resolver.html:6`, `app/templates/core/painel_campo.html:6`, `app/static/css/hasner-ponto.css:291-293`. |
-
-A Central, a navegação e o comando de lavra do badge continuam leitores da partição geral. As pílulas da Resolver ganham apenas o recorte temporal local. `app/chamados/services/verbos.py:30-62`, `app/core/context_processors.py:88-93`, `app/chamados/views_resolver.py:116-136`.
-
-## 3. ESCRITORES
-
-A fatia altera escritores de **dados de apresentação**, contexto, HTML e endereço. A abertura da tela tem um teste que recusa INSERT, UPDATE e DELETE. `app/chamados/tests/test_resolver.py:535-541`.
-
-| Escritor atual ou previsto | Responsabilidade |
-|---|---|
-| `_caso`, `casos_de_chamado`, `casos_de_he` | Produzem o registro em memória do caso, inclusive posto, praça, abertura, motivo e minutos. HE deve passar a carregar a competência do recorte. `app/chamados/services/resolver.py:43-75`. |
-| `_com_dia` | Preenche `caso['dia']`. Conserva o retorno original do juiz para folha paga. `app/chamados/services/resolver.py:78-84`. |
-| `com_resposta` | Preenche `resposta`. Deve fornecer também a identidade e o instante da pergunta escolhida. `app/chamados/services/resolver.py:148-163`. |
-| Leitura comum da frase, a extrair | Produz `o_que_falta` para a linha e `aberto.frase` para a gaveta. Parte das frases existentes nos dois serviços. `app/chamados/services/resolver_caso.py:57-67,104-119,127-144,216-249`, `app/chamados/services/resolver_he.py:62-73`. |
-| `_leitura` | Deve ser a fonte do período efetivo e da marca de ver todos. `app/chamados/views_resolver.py:55-62`. |
-| `fila` | Normaliza opções de posto e praça, produz vivos, entregues e filtros efetivos. `app/chamados/services/resolver.py:99-120`. |
-| `_busca`, `_quadros.ir`, `pagina` | Produzem endereços, pílulas, contexto, Limpar e fotografia assinada. `app/chamados/views_resolver.py:65-84,106-167`. |
-| `pessoa` | Publica a releitura e o primeiro caso sobrevivente. Deve incluir os valores das novas colunas desse caso. `app/chamados/views_resolver.py:217-226`. |
-| `resolver.html` | Escreve controles, cabeçalho, células, links, estado vazio e paginação. `app/templates/chamados/resolver.html:6-72`. |
-| `_js_resolver.html::atualizarLista` | Aplica os deltas e substitui os valores da linha após o ato da gaveta. `app/templates/chamados/partials/_js_resolver.html:78-118`. |
-| `_barra_gestao.html` | Renderiza as pílulas comuns, hoje como `span` clicável para o ramo em uso. `app/templates/core/_barra_gestao.html:62-71`. |
-
-Os produtores dos fatos continuam os existentes. Chamado guarda abertura, assunto, módulo e contexto. A pergunta guarda a resposta e seu instante, com leitura vigente pela sequência de decisões. O vínculo de supervisor tem sua porta própria. Chegou e viu tem seu escritor único. `app/chamados/models.py:52-82,3053-3060,5032-5063,5611-5617`, `app/colaboradores/services/estrutura.py:164-185,259-286`, `app/chamados/services/pergunta_no_aparelho.py:26-54`.
-
-As portas `decidir` e `decidir_he` continuam sendo os chamadores das operações de negócio existentes. `app/chamados/views_resolver.py:243-284`.
-
-## 4. ITEM A ITEM DO AVAL
-
-### (1) Largura
-
-- Trocar `hx-view-lg` por `hx-view-full` em `resolver.html` e `core/painel_campo.html`. A Central já usa essa classe. `app/templates/chamados/resolver.html:6`, `app/templates/core/painel_campo.html:6`, `app/templates/chamados/painel_gestao.html:7`.
-- A regra existente dá largura máxima de 100%, margem zero e reduz as margens internas da casca. `app/static/css/hasner-ponto.css:275-293`.
-- A caixa da tabela Resolver já tem `overflow:auto`. Acrescentar altura limitada em função da viewport e cabeçalho sticky, com fundo opaco. A Central já contém caixa com altura calculada pela viewport. `app/templates/chamados/resolver.html:40-47`, `app/templates/chamados/painel_gestao.html:260-265`.
-- Conferir quebra de textos longos, largura da barra de pílulas e `colspan` do estado vazio, atualmente seis. `app/templates/chamados/resolver.html:40-59`, `app/templates/core/_barra_gestao.html:62-67`.
-
-A altura exata é decisão visual delegada pelo aval x_1, item (5). [nao verificado]
-
-### (2) Colunas
-
-A ordem pedida é Colaborador, Posto, Praça, Supervisor, Motivo, O que falta, Resposta, Dia, Esperando há, Folha e Outros casos. Cobrar recebe Chegou e viu. [nao verificado — literal de x_1]
-
-| Coluna | Fonte e alteração |
-|---|---|
-| Colaborador | `caso.colab.nome`, já carregado. `app/chamados/services/resolver.py:43-54`. |
-| Posto | `caso.posto`, já carregado. `app/chamados/services/resolver.py:43-54`. |
-| Praça | `caso.praca`, já carregada. `app/chamados/services/resolver.py:43-54,72-75`. |
-| Supervisor | Lote único de IDs de postos da página por `donos_dos_postos`. Ausência do dono significa “sem supervisor”. `app/colaboradores/services/estrutura.py:146-161`, `app/templates/core/painel_campo.html:61`. |
-| Motivo | `motivo_do_modulo` e HE como motivo próprio. `app/chamados/catalogo/modulos.py:204-221`, `app/chamados/services/resolver.py:28`. |
-| O que falta | Função comum extraída das frases da gaveta. Ver abaixo. `app/chamados/services/resolver_caso.py:216-249`, `app/chamados/services/resolver_he.py:69`. |
-| Resposta | Última resposta da pergunta escolhida, com `ESCOLHA` para dropdowns. HE e Pedido recebem traço na lista. `app/chamados/services/resolver.py:29,148-163`. |
-| Dia | O campo existente, incluindo a dica `Aberto em` quando não existe dia. `app/templates/chamados/resolver.html:55`. |
-| Esperando há | Abertura, a pergunta da Resposta ou dia da HE, conforme o lado. `app/chamados/services/resolver.py:53-54,73-74,148-163`. |
-| Folha | Competência exata do juiz C14 para chamados e competência do recorte original para HE. `app/chamados/juizes.py:2651-2673`, `app/chamados/services/resolver.py:63-75`. |
-| Outros casos | `por_pessoa` já entrega o valor correto. `app/chamados/services/resolver.py:128-135`. |
-
-#### 4.a. A função única de O que falta
-
-A função pública comum pode nascer em `resolver_caso.py`, alimentada com fatos previamente carregados. A montagem dos formulários e avisos permanece em `do_caso`. `app/chamados/services/resolver_caso.py:216-272`.
-
-| Motivo | Frase atual da gaveta | Aproveitamento |
-|---|---|---|
-| Batida | `_o_que_falta` lê `MARCO_DA_PERGUNTA` e combina os marcos. Produz “Falta o dia inteiro”, “Falta o intervalo”, “Falta a entrada” etc. | Reutilizar integralmente. `app/chamados/services/resolver_caso.py:24-29,57-67`, `app/chamados/juizes.py:996-1001`. |
-| HE | `Fez {horas(minutos)} a mais do que a escala`. | Extrair a formatação da frase de `resolver_he.do_caso` e usar na função comum. `app/chamados/services/resolver.py:32-34`, `app/chamados/services/resolver_he.py:62-73`. |
-| GPS | `Bateu às HH:MM, a N m do posto`, `Bateu, fora do posto` ou `Bateu, sem localização`. | Extrair a frase de `_do_gps`; deixar os atos nesse serviço. `app/chamados/services/resolver_caso.py:104-119`. |
-| Ausência | `Ausência` ou `a.get_tipo_display()`, após identificar a ausência da pessoa e conferir a referência. | Extrair a identificação e o rótulo, sem carregar documento, gate e atos na lista. `app/chamados/services/resolver_caso.py:127-174`. |
-| Escala e Pedido | `chamado.assunto or chamado.titulo`. | Aproveitar a expressão e conservar o ramo já existente de perguntas para a gaveta. `app/chamados/services/resolver_caso.py:225-238,250-257`. |
-| Outros | Assunto ou título. | Conservar o tratamento residual. `app/chamados/catalogo/modulos.py:219-221`, `app/chamados/services/resolver_caso.py:225-226`. |
-
-**O detalhe determinante da Batida.** A gaveta escolhe perguntas vivas ancoradas no chamado, usa as do dia aberto quando existem e, para dizer “Falta o dia inteiro”, verifica que nenhuma batida não retratada aparece naquele dia. `app/chamados/services/resolver_caso.py:48-67,228-239`.
-
-Para a lista, carregar em lote:
-
-1. Perguntas dos chamados representados na página, incluindo destino ou container da disputa, com decisões e relações necessárias ao C6. Agrupar pela mesma `chamado_que_lista`. `app/chamados/services/resolver_caso.py:48-54`, `app/chamados/services/fio.py:98-118`.
-2. Vitalidade por `pergunta_viva` alimentada com a carga existente. O juiz aceita `carga` expressamente. `app/chamados/juizes.py:936-963`, `app/chamados/services/carga_pergunta_viva.py:67-109`.
-3. Presença de batida não retratada, consultando o universo de `batidas_apuraveis` e o juiz `dias_das_batidas_identificadas`, ambos com leitura coletiva. Agrupar o resultado por pessoa e dia julgado. `app/ponto/turnos.py:2997-3029,3071-3075`.
-4. Batidas GPS de todos os IDs de contexto da página e ausências referenciadas, cada família em uma carga. Conferir que pertencem à pessoa, como faz a gaveta. `app/chamados/services/resolver_caso.py:104-112,132-144`.
-
-A função de frase deve receber esses fatos, sem consulta no seu corpo. A gaveta fornece os fatos que já leu e continua produzindo suas frases literais, inclusive a de exceção de batida fora do horário, a escolha de perguntas e os tratamentos residuais. `app/chamados/services/resolver_caso.py:225-249`, `app/chamados/tests/test_resolver_decide.py:404-456,483-510`.
-
-**Não perder a Resposta da gaveta ao mudar a lista.** Hoje a lista esquerda da gaveta usa `c.resposta` ou título. Separar o valor de apresentação da lista do texto antigo da gaveta. HE e Pedido passam a mostrar traço somente na coluna nova. `app/t
-
-[truncado em 20000 de 59138 caracteres]
-
-_7082 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7084 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
