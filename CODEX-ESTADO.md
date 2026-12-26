@@ -1,7 +1,78 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 07:36** · publicado em **26/12/2026 07:35** (UTC-3)
+> Ultima resposta processada: **26/12/2026 07:52** · publicado em **26/12/2026 07:54** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 07:52 · sessao 869943b668f2 · CENTRAL-DE-ACAO-GAVETA · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar os REDs, mutantes e suíte da volta | onde: app/chamados/services/fio.py:1075
+
+## D-0 — Costura entregue
+
+| Cura | RED escrito | Mutante |
+|---|---|---|
+| Oferta de aprovação pelo predicado da porta. `app/chamados/services/resolver_caso.py:246` | `app/chamados/tests/test_resolver_atos.py:278` | Restaurar a comparação literal do módulo. |
+| Delegação de lado e motivo ao serviço de HE, preservando `no_recorte`. `app/chamados/views_resolver.py:212` | `app/chamados/tests/test_resolver_atos.py:287` | Restaurar a guarda na view ou omitir os argumentos do serviço. |
+| Push da recusa após o commit na Resolver, com comportamento síncrono nos demais chamadores. `app/chamados/services/validacao.py:1117` | `app/chamados/tests/test_resolver_atos.py:300` | Executar `avisar()` imediatamente, inclusive dentro da transação externa. |
+
+## D-1 a D-8 — Percursos escritos
+
+O servidor usa HTTP em loopback, atende os pedidos pelo cliente Django na thread principal e executa os callbacks de commit. Os smokes registram os POSTs recebidos e conferem seus efeitos no banco de teste. `app/core/tests/navegador_com_portas.py:97,125`; `app/core/tests/test_smoke_resolver_portas.py:89,114`.
+
+| Percurso e RED esperado | Mutante |
+|---|---|
+| HE de 16 e 17/12, recusa do motivo curto, gravação dos 122 minutos, mudança de cor e abertura do dia seguinte. `app/core/tests/test_smoke_resolver_portas.py:144` | Suprimir o POST ou a releitura seguinte à autorização. |
+| GPS de 08/10 a 405 m, posto, raio, seta, distância, aceitação e próxima pessoa. `app/core/tests/test_smoke_resolver_portas.py:187` | Retirar a seta do mapa ou a atualização da lista após aceitar. |
+| Recusa de ausência parcial, mensagem da porta e estado preservado. `app/core/tests/test_smoke_resolver_portas.py:219` | Suprimir a mensagem de erro na gaveta. |
+| Decisão pelo espelho real e retorno ao caso com os filtros. `app/core/tests/test_smoke_resolver_portas.py:246` | Retirar a interceptação do formulário do calendário. |
+| Outro admin decide antes da abertura da gaveta, com POST identificado pelo usuário. `app/core/tests/test_smoke_resolver_portas.py:286` | Retirar a atualização da lista na primeira abertura. |
+| Fechar durante o POST atrasado, indicação de gravação, atualização da linha original e preservação da próxima gaveta. `app/core/tests/test_smoke_resolver_portas.py:327` | Abandonar a releitura quando a seção estiver desconectada ou suprimir a indicação de gravação. |
+| Folga coletiva, espera da pílula, aviso persistente e atualização da lista pelo botão. `app/core/tests/test_smoke_resolver_portas.py:364` | Retirar `listaMudou()` após o ato coletivo ou retirar a espera da pílula. |
+| Troca real, quatro cartas gravadas, calendário aberto no espelho, decisão pelo calendário e retorno ao caso. `app/core/tests/test_smoke_resolver_portas.py:418` | Restaurar o alvo legado do calendário ou retirar a releitura após a troca. |
+
+Os percursos executam nas duas cascas, com larguras de 1366 e 480 pixels, respectivamente. A geometria do espelho integra as asserções. `app/core/tests/test_smoke_resolver_portas.py:55,89`.
+
+### Prazo
+
+O runner preserva o relógio monotônico de `smoke_processo`, inclusive sob `freeze_time`. O servidor usa esse relógio para controlar seu prazo, consultas não bloqueantes à fila e espera real por evento. `app/core/runner_quarentena.py:78`; `app/core/tests/navegador_com_portas.py:135,143`; `app/core/tests/smoke_processo.py:16,46`.
+
+`abre()` conserva o prazo e aceita HTTP por parâmetro. Os dois endereços iniciais dos smokes anteriores receberam `contados`. `app/core/tests/test_smoke_chromium.py:104`; `app/core/tests/test_smoke_resolver.py:101,293`.
+
+## Achados fora da D-0
+
+Outras ações aceitas por `processar_post_fio` ainda podem enviar avisos antes do commit externo da Resolver. [nao verificado]
+
+- `regularizar_disputa` envia push web e FCM. `app/chamados/services/fio.py:1075`; `app/chamados/services/acoes_disputa.py:151,156`.
+- `reabrir_disputa_admin` envia push à supervisão e FCM ao colaborador. `app/chamados/services/acoes_disputa.py:320,331`.
+- `pedir_confirmacao_ancora` e `iniciar_disputa_orfaos` alcançam o envio síncrono da disputa. `app/chamados/services/disputa_emissao.py:1458,1560,2074`.
+- A materialização de batidas também possui caminho síncrono até a emissão de cobrança. `app/ponto/signals.py:168`; `app/ponto/services/cartorio.py:2136`; `app/ponto/management/commands/detectar_ausencias.py:790`. A ocorrência em cada ato concreto permanece [nao verificado].
+
+Esses sítios ficam para a conferência do Code, conforme o limite desta volta.
+
+## Entrega e verificação
+
+- Dez arquivos autorizados escritos, com sintaxe Python conferida estaticamente e `git diff --check` limpo.
+- Suíte, Chromium, resultados dos REDs, morte dos mutantes e duração total abaixo de 60 segundos [nao verificado]. Conforme o brief, a certificação cabe ao Code e ao opus verificador. [nao verificado]
+
+LEI-AKITA: origem=app/chamados/views_resolver.py:282, testemunha=app/chamados/services/acoes_chamado.py:22, RED=app/chamados/tests/test_resolver_atos.py:278+app/core/tests/test_smoke_resolver_portas.py:144, quem-mais-le=app/chamados/views.py:555+app/ponto/services/veredito_celula.py:333, juizes novos=0, padrao=fonte unica.
+
+## 26/12 07:51 · sessao e37f8e68f626 · HAIKU-OPERADOR-PERGUNTA · construtor · origem=Code
+
+RESUMO: verde | proximo: verificador | onde: app/templates/core/_copiloto.html:181
+
+Clona somente o SVG por `querySelector('svg')`, eliminando a quebra de linha.
+Mutante: restaurar `content.cloneNode(true)`, violando o rótulo esperado em app/core/tests/test_smoke_clique_ia_perguntar.py:251.
+RED e mutante [não verificado].
+
+## 26/12 07:50 · sessao 5d1e8db55a04 · CENTRAL-DE-ACAO-GAVETA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code verificar os testes | onde: app/chamados/tests/test_resolver_decide.py:326
+
+- A chave do caso de DIA agora é usada nas duas rodadas (test_resolver_decide.py:329-340).
+- A mesma resposta aciona o mesmo prefetch nas duas medições (resolver.py:149,238).
+- Igualdade exata, teto de 75 e demais asserts preservados (test_resolver_decide.py:341-346).
+- `pessoa` incluída em ordem alfabética (test_medida_turno_do_par.py:355).
+- Mutantes propostos: retirar a seleção por chave e retirar a entrada de CLASSIFICAR. Execução e RED [nao verificado].
 
 ## 26/12 07:36 · sessao 36d494946b12 · HAIKU-OPERADOR-PERGUNTA · construtor · origem=Code
 
@@ -1327,58 +1398,4 @@ Nos dois primeiros, o motor recorta a pausa pelas pontas efetivas da janela. Em 
 
 O juiz registrado da pergunta sobre o vão é `intervalos_do_turno`. A ata responde a pergunta distinta sobre períodos e intervalo declarado do dia. `app/core/juizes.py:225,1222`.
 
-## 26/12 06:46 · sessao 122a556e70a2 · - · - · origem=Ronald (tmux)
-
-## Diagnóstico dos dois dias de col868
-
-| Dia | Pausa real | Devido | Pago | Mecanismo demonstrável |
-|---|---:|---:|---:|---|
-| 16/11 | 56m36s | 0 | 60 | O diário contém o par externo correto, de 19:16:15 a 06:49:36, mas nenhum intervalo descontado. |
-| 24/11 | 62m36s | 0 | 60 | O diário fecha o par em 04:33:22, precisamente na marca gravada E da volta da pausa, deixando a saída de 08:04:34 fora do par. |
-
-Dado x_2. A tolerância aplicada pela L-031 dá zero nos dois casos (`app/docs/LEIS.md:80`).
-
-No pareamento apenas pelos horários, ambas as idas da pausa passam dos 90 minutos de distância de `hfi=02:00`, enquanto as voltas ficam a menos de 90 minutos de `hf=06:00`. O veto da volta está em `app/ponto/turnos.py:1480`. Sem outras interferências, a sequência S–E–S seria reconhecida pelo x_3, pois suas quatro marcas cabem no envelope de 14 horas (`app/ponto/turnos.py:1177-1178`, `app/ponto/turnos.py:1234-1239`).
-
-O resultado idêntico do candidato nesses dois dias indica condições adicionais. A ata pode atribuir papel S externo à volta (`app/ponto/turnos.py:873-895,1389`), inclusive impedir a unificação proposta pelo x_3. O motor também pode substituir os períodos e intervalos julgados pela geometria pela interpretação da ata (`app/ponto/motor_calculo_v2.py:673-778`). O mapa efetivo de papéis, as lâmpadas da ata, a assinatura completa dos turnos e o estado de retratação das marcas estão [nao verificado].
-
-Portanto, a necessidade de modificar o motor especificamente para esses dois dias permanece [nao verificado]. O cálculo 12x36 já consome os intervalos fornecidos, recorta-os e aplica a tolerância (`app/ponto/motor_calculo_v2.py:3196-3231`). Uma pausa corretamente reconhecida e transmitida de 56,6 ou 62,6 minutos deve produzir zero nessa conta, se inteiramente inserida na base.
-
-O juiz da pergunta sobre o intervalo é `intervalos_do_turno`, que consume `_pares_marcados` e aplica o piso existente (`app/core/juizes.py:225,418,435`, `app/ponto/turnos.py:528-529,781-871`). `periodos_do_dia` responde pela ata (`app/core/juizes.py:1222`) e recebe suas lâmpadas e DNA, sem as quatro marcas cruas (`app/ponto/juiz_batida.py:225-244`).
-
-A distinção entre duas jornadas reais e uma jornada com pausa permanece aberta. O x_3 não possui informação de vínculo para impedir todas as uniões indevidas. A L-132 exige preservar a troca de vínculo (`app/docs/LEIS.md:155`), e as duas fatias do fechamento consultam a geometria para determinar a virada (`app/ponto/services/fechamento.py:353-402`).
-
-## 26/12 06:46 · sessao 60e32af512e9 · - · - · origem=Ronald (tmux)
-
-Conferência de regras, leitores e regressões encaminhada ao agente principal.
-
-**Achado relevante:** col444 em 06/12 tem pausa efetiva de 48min18s. O mínimo de 60 minutos deixa 11,7 minutos suprimidos, acima da tolerância. A folga não elimina a indenização da pausa batida a menor. `app/docs/LEIS.md:80,113`, `app/ponto/motor_calculo_v2.py:2129-2153`, `app/ponto/calculador/regras.py:845-855`.
-
-O candidato x3 também exige cautela na troca de vínculo. O pareador recebe marcas com margem de dois dias por segmento e filtra posteriormente pelo dia inicial. Essa segmentação, isoladamente, não impede uma junção indevida. `app/ponto/turnos.py:1928-1966`, `app/docs/LEIS.md:155`.
-
-A identificação dos impactos individuais nos leitores externos permanece [nao verificado], pois o x2 fornece resultados financeiros e contagens de pares, sem as respostas desses leitores. Nenhum arquivo alterado e nenhum teste executado. [nao verificado]
-
-## 26/12 06:44 · sessao 89b8b8c87748 · PERGUNTA-CHEGOU-E-VIU · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 10 | proximo: registrar a reconferencia e seguir a fila | onde: CLAUDE.md:177 [nao verificado]
-
-**1. D1 da primeira conferência: fechada.** A correção cobre os quatro casos obrigatórios de opus final previstos no PRINCIPIO 7b, inclusive concorrência, schema e multi-tenant. (CLAUDE.md:177-178; .claude/skills/cura-e-selos/SKILL.md:50-57)
-
-**2. Nenhuma divergência nova.** A correção aplica lei já escrita, preserva o literal do aval e respeita as decisões reservadas ao Ronald. (CLAUDE.md:194-206,238-242; app/docs/LEIS.md:140)
-
-Avisar no topo e na conversa cumpre as duas exigências, com o registro `DECIDIDO PELA LEI 7b: <correcao> | contestavel`. (CLAUDE.md:201-202,234-241; x_1_aval.txt:29)
-
-**3. Nenhuma das dez observações constitui divergência restante.**
-
-- O1–O2: a cura das horas, a exceção do teste em folha e o teto estão autorizados. (x_1_aval.txt:3-6; app/docs/CORTES.md:1997-2002,2072-2081)
-- O3: os três pontos da LISTA ficam respondidos. (app/docs/LEIS-UI.md:56-66; app/chamados/services/resolver.py:121-133; CLAUDE.md:177)
-- O4–O5: a fatia 1 cabe no escopo, condicionada à igualdade dos resultados e à autoridade do juiz. (app/chamados/juizes.py:177-235; app/ponto/turnos.py:3041-3063)
-- O6–O7: a lista nominal na VM e a seleção do candidato respeitam os limites da etapa 1. A construção continua dependente do Ronald. (app/docs/CORTES.md:1557-1559,2061; app/docs/LEIS.md:80-81,159)
-- O8: os 1.573 minutos representam o excedente dos 27 dias. O caso contrário acrescenta a 18ª pessoa e o 28º dia. Permanece observação de precisão do impacto. (x_7_pausa_mesmo_dia.md:35-37)
-- O9–O10: conservam-se as precedências, os proibidos e os portões herdados. (app/docs/CORTES.md:938-945,1342,2062-2063,2073)
-
-**NAO VERIFICADO:** registro efetivo no topo, aviso na conversa, recibo da reconferência, implementação e execução do RED concorrente, dados originais de produção e resultados das futuras provas. [nao verificado]
-
-**Destino:** (1) segue; (2) liberado após o pré-requisito; (3) espera o pouso do (2); (4) segue nos limites da etapa 1. (x_1_aval.txt:3-25; CLAUDE.md:239-241) [nao verificado]
-
-_7072 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7075 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
