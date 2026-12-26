@@ -2765,6 +2765,10 @@ PUXA FURO-APURADO-FALSE-EM-VEZ-DE-NONE -> DIA-DA-BATIDA-JUIZ-UNICO causa E: divi
 - 22:24 superado CENTRAL-DE-ACAO p2/host_v3/r.rc (22:25 rc=9): bateria da arvore anterior, parada por mim para a da arvore que pousa largar ja
 - 22:24 PERGUNTA-CHEGOU-E-VIU: perguntado ao Ronald (22:23) se o selo do import tardio pode ser conferido depois do deploy, porque o item (5) manda importar dentro da funcao e o Pronto pede a bateria verde; segura so o pouso dela
 - 22:25 superado CENTRAL-DE-ACAO p2/host_v3/r.rc (22:24 rc=9): bateria da arvore anterior
+- 22:25 colhido GESTAO-DE-CAMPO-SUPERVISORES p1/verif_v1/r.md (22:25): 1a leitura bloqueia 2, fila 8. B1 a linha de quem nao esta ativo perde o aviso quando perde o ultimo posto ou a conta; B2 duas regras sem prova (o botao so alcanca o que a busca mostra; gravou e so a releitura falhou). Nada grava errado. Volta 1 de 2: os dois, mais a fila 1, 2, 3, 5 e 7
+- 22:25 superado GESTAO-DE-CAMPO-SUPERVISORES p1/mr3/r.rc (22:26 rc=9): parados por mim, a arvore muda na volta 1
+- 22:28 superado GESTAO-DE-CAMPO-SUPERVISORES p1/mr3/r.rc (22:25 rc=9): parados por mim, a arvore muda na volta 1
+- 22:28 GESTAO-DE-CAMPO-SUPERVISORES volta 1 na copia: a linha de quem nao esta ativo guarda o aviso, as duas provas do B2 no navegador, mais a gaveta que nao tira sem querer, o foco do teclado, a releitura velha que nao volta e o link com a casca do app; n5 na pista3
 
 - 23:56 colhido DIA-DA-BATIDA-JUIZ-UNICO verif_D3c/r.rc (23:54 rc=0): bloqueia 3, fila 4. (1) a mesma jornada admitida em dois vinculos na borda; (2) o mapa do dia e as marcas lidos em momentos diferentes; (3) o teste da heranca guarda resposta contraria a L-132. O (1) e deduzido do codigo: provo com teste nas pistas antes de aplicar o teto de 1 volta
 - 23:20 colhido DIA-DA-BATIDA-JUIZ-UNICO recorte_D3/r.rc (23:19 rc=0): controle 59 verdes, RED com 6 falhas na base, 4 de 4 mutantes mortos, hash 7af479ddf
@@ -19393,6 +19397,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**25/12 22:28:07 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:cd3da94ee6 (311 car., na trilha privada)
 
 **25/12 22:24:27 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:498b3b9e26 (837 car., na trilha privada)
 
