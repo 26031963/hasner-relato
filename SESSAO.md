@@ -6,10 +6,13 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 26/12/2026 12:23:02.** Transcript: `9c726ba4-4b6d-4a5e-8468-8bd58ba281d2.jsonl` (30.8 MB). Acoes na janela: **831**.
+**Medido em 26/12/2026 12:28:31.** Transcript: `9c726ba4-4b6d-4a5e-8468-8bd58ba281d2.jsonl` (30.9 MB). Acoes na janela: **834**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 12:27:01 | Bash | Espera única por veredito das obras vivas | `cd /home/ronald/saas-hasner; M=$(mktemp); touch $M; sleep 5; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]; date` |
+| 12:26:59 | Bash |  | `cd /home/ronald/saas-hasner; tail -3 /tmp/claude-1001/-home-ronald-saas-hasner/af21eb55-7084-4f5a-bb42-4c260fe26c41/tasks/bpmg5622q.output; python3 bin/rc_sem_colher.py; echo "juiz=$?"; find logs -mindepth 2 -name 'r.rc' -newermt '2026-12-26 12:21:45' -printf '%TH:%TM %p ' -exec head -c 700 {} \; 2>/dev/null \| sort; date` |
+| 12:26:20 | Bash |  | `cd /home/ronald/saas-hasner; tail -3 /tmp/claude-1001/-home-ronald-saas-hasner/af21eb55-7084-4f5a-bb42-4c260fe26c41/tasks/b05asvyji.output; python3 bin/rc_sem_colher.py; echo "juiz=$?"; find logs -mindepth 2 -name 'r.rc' -newermt '2026-12-26 12:21:45' -printf '%TH:%TM %p ' -exec head -c 700 {} \; 2>/dev/null \| sort; date` |
 | 12:21:50 | Bash | Espera única por veredito das obras vivas | `cd /home/ronald/saas-hasner; M=$(mktemp); touch $M; sleep 5; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]; date` |
 | 12:21:48 | Bash |  | `cd /home/ronald/saas-hasner; timeout 100 python3 logs/PERGUNTA-CHEGOU-E-VIU/medida/me.py 11:22:09 2>&1 \| tail -12 \| cut -c1-260; python3 bin/rc_sem_colher.py; echo "juiz=$?"; date` |
 | 12:21:38 | Bash | Tira a suíte repetida e acerta o pouso da gaveta | `cd /home/ronald/saas-hasner; G=logs/CENTRAL-DE-ACAO-GAVETA; cp $G/p13/pouso_v1/lanca.sh $G/p13/pouso_v1/lanca.sh.antes_1221; cp /tmp/claude-1001/s/046570110835/scratchpad/espera_volta.txt $G/p13/volta/espera.txt; bash bin/pista_certifica.sh c62c7bcd443daca5d976ff907f1736276336c2ef $G/p13/volta/v.log $G/p13/volta/espera.txt > $G/p13/volta/certifica.txt; echo "certifica rc=$?" python3 - <<'E' G='/ho ...` |

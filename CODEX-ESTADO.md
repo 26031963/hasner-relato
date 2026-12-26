@@ -1,7 +1,186 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 12:05** · publicado em **26/12/2026 12:10** (UTC-3)
+> Ultima resposta processada: **26/12/2026 12:28** · publicado em **26/12/2026 12:28** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 12:28 · sessao 008cb96ecefc · CENTRAL-DE-ACAO-GAVETA · verificador · origem=Code
+
+RESUMO: bloqueia 5 | fila 4 | commit c62c7bcd443daca5d976ff907f1736276336c2ef | proximo: encerrar a obra pelo teto autorizado e devolver os achados ao Ronald, sem LACO | onde: app/chamados/services/resolver_he.py:122
+
+## 1. Releitura dos 13 bloqueios
+
+| Bloqueio | Veredito | Prova da cura e alcance |
+|---|---|---|
+| B1 — Exceção | **Curado em parte** | O POST agora confere GLPI, pessoa, área, papel, módulo e vigência. Os testes passam pela abertura da casa e pelo POST da Resolver. Resta a insuficiência do predicado da oferta. `app/chamados/views_resolver.py:263`, `app/chamados/tests/test_resolver_atos.py:32`. |
+| B2 — Gravação parcial | **Curado** | A transação externa desfaz a correção, a nota e a trilha de negócio quando a resposta é erro. O teste comprova que a correção chegou a ser escrita antes da recusa. `app/chamados/views_resolver.py:293`, `app/chamados/tests/test_resolver_atos.py:91`. |
+| B3 — Efeitos externos | **Curado em parte, saldo na fila** | Aviso da exceção e da recusa da pergunta aguardam commit. A foto recebe limpeza no rollback. Resta o efeito externo do cartório, conforme o recorte do aval. `app/chamados/services/acoes_chamado.py:84`, `app/chamados/services/validacao.py:1117`, `app/chamados/tests/test_resolver_atos.py:51`, `app/chamados/tests/test_resolver_atos.py:302`. |
+| B4 — Fotografia vencida | **Curado** | Releitura sob a trava da casa, com recusa de estados terminais. Há quatro testes concorrentes pelo POST, inclusive com outro admin encerrando o chamado. `app/chamados/services/acoes_chamado.py:26`, `app/chamados/tests/test_resolver_atos.py:157`. |
+| B5 — Ciência de HE | **Curado em parte** | O lote respeita período, decisão vigente e entradas inválidas. A ciência avulsa ainda pode sobrescrever autorização concorrente. `app/chamados/services/resolver_he.py:103`, `app/chamados/tests/test_resolver_atos.py:233`. |
+| B6 — Mistura de casos | **Curado** | Resposta pelo chamado que a lista, proposta pelo chamado que resolve, conversa e ocorrências de GPS, HE decidida pelo recorte. Testes pela rota da gaveta. `app/chamados/services/resolver.py:225`, `app/chamados/services/resolver_caso.py:213`, `app/chamados/tests/test_resolver_gaveta.py:22`. |
+| B7 — GPS ausente | **Encerrado pelo aval x_8** | Permanece registro sem verbo e fora da lista. A apresentação conservada oferece somente as duas autorizações. `app/chamados/catalogo/natureza.py:21`, `app/chamados/services/resolver_caso.py:105`. |
+| B8 — Calendário da troca | **Curado** | A troca herda a identificação da gaveta e carrega o calendário no espelho. O percurso real decide pelo calendário e confirma a troca. `app/templates/ponto/partials/_troca_de_plantao.html:46`, `app/core/tests/test_smoke_resolver_portas.py:423`. |
+| B9 — Lista e contagens | **Curado em parte** | Abertura antiga e POST individual concluído depois de fechar a gaveta reconciliam a pessoa original. A decisão coletiva continua deixando números vencidos. `app/templates/chamados/partials/_js_resolver.html:59`, `app/core/tests/test_smoke_resolver_portas.py:331`, `app/core/tests/test_smoke_resolver_portas.py:409`. |
+| B10 — Paginação | **Curado em parte** | O marcador resolve as remoções da página anterior e impede repetir pessoas visitadas. Ainda exclui pessoas nunca visitadas que entram antes do marcador. `app/chamados/views_resolver.py:154`, `app/chamados/tests/test_resolver_gaveta.py:143`. |
+| B11 — Apresentação | **Curado na fonte** | Resumo, espelho ao lado, feedback de gravação e espera das pílulas presentes. `app/templates/chamados/partials/_resolver_pessoa.html:9`, `app/templates/chamados/partials/_resolver_pessoa.html:152`, `app/templates/chamados/partials/_js_resolver.html:230`, `app/templates/chamados/partials/_js_resolver.html:342`. |
+| B12 — Navegador real | **Curado na implementação dos testes** | Chromium conectado às portas Django, com conferência das escritas no banco de teste. `app/core/tests/navegador_com_portas.py:111`, `app/core/tests/test_smoke_resolver_portas.py:148`. |
+| B13 — Resíduos | **Curado em parte** | Saíram `url`, `casos_contados`, o campo `caixa` e a docstring antiga. A volta deixou outro campo consumido exclusivamente por teste. `app/chamados/services/resolver.py:43`, `app/chamados/views_resolver.py:249`, `app/chamados/services/resolver_caso.py:171`. |
+
+A execução dos testes e mutantes foi informada nos anexos. Sua confirmação independente é [nao verificado]. [nao verificado]
+
+## 2. Bloqueios que permanecem
+
+### B1 — O predicado de exceção ainda aceita chamados que não são pedidos de batida
+
+**Classe:** bloqueio por possibilidade de gravação incorreta e oferta incompatível com a porta.
+
+**Prova:** `eh_pedido_de_excecao()` verifica exclusivamente `modulo_origem`. A abertura normal de chamados aceita qualquer módulo pertencente ao catálogo, inclusive `batida_fora_horario`. `app/chamados/services/acoes_chamado.py:22`, `app/chamados/views.py:173`, `app/chamados/catalogo/modulos.py:184`.
+
+Há dois caminhos concretos.
+
+- Com GLPI disponível, a gaveta pode oferecer Aprovar para um chamado que seu próprio POST recusará. A oferta verifica o módulo, enquanto a porta exige também ausência de vínculo GLPI. `app/chamados/services/resolver_caso.py:259`, `app/chamados/views_resolver.py:268`.
+- Com GLPI indisponível, a abertura conserva o chamado local sem esse vínculo. Seu contexto contém dados genéricos da abertura. A aprovação aceita o módulo e, na falta de tipo e horário, emprega entrada e hora corrente. `app/chamados/services/abertura.py:47`, `app/chamados/services/abertura.py:117`, `app/chamados/services/acoes_chamado.py:43`.
+
+O teste novo comprova a recusa com GLPI preenchido. Ele deixa descoberta a segunda modalidade. `app/chamados/tests/test_resolver_atos.py:32`.
+
+**Destino:** Ronald, pelo teto. A cura precisa compartilhar o predicado completo da oferta e da porta, distinguindo o chamado produzido pela tentativa efetiva de batida. `app/ponto/services/triagem_batida.py:353`, `app/ponto/services/triagem_batida.py:468`.
+
+### B5 — A ciência avulsa conserva o problema financeiro do lote antigo
+
+**Classe:** bloqueio por substituição indevida de decisão.
+
+**Prova pela porta de produção:**
+
+1. A gaveta oferece Dar ciência neste dia enquanto o dia está sem decisão. `app/chamados/services/resolver_he.py:81`.
+2. Outro admin autoriza o mesmo dia.
+3. O primeiro admin envia o formulário já aberto.
+4. O POST de um único dia passa diretamente para `decidir_he`, que admite substituir a autorização por `nao`. `app/chamados/services/resolver_he.py:122`, `app/ponto/portas/he.py:218`.
+
+O próprio teste novo comprova essa última operação. Depois de demonstrar que o lote preserva a autorização, envia ciência avulsa e exige que ela seja substituída. `app/chamados/tests/test_resolver_atos.py:248-253`.
+
+A guarda sob trava curou a modalidade coletiva. O princípio da decisão vigente continua descoberto na modalidade avulsa.
+
+**Destino:** Ronald, com a sequência acima. Preservar a possibilidade legítima de alterar decisões pela Gestão de HE, conforme a porta existente. `app/ponto/portas/he.py:218`.
+
+### B9 — A lista continua exibindo contagens vencidas e pode impedir nova abertura
+
+**Classe:** bloqueio de entrega obrigatória e L1, com regressão no controle de requisições da troca.
+
+**Prova 1. Folga coletiva.** O servidor reconcilia chamados de outras pessoas do mesmo template. A releitura da Resolver transporta exclusivamente a diferença da pessoa aberta. O JS levanta um aviso e mantém as outras contagens. `app/chamados/services/limbo_folgas.py:90`, `app/chamados/views_resolver.py:205`, `app/templates/chamados/partials/_js_resolver.html:245`.
+
+O teste novo exige expressamente duas linhas e dois casos quando apenas uma pessoa e um caso continuam vivos. Somente depois da atualização manual exige o número correto. `app/core/tests/test_smoke_resolver_portas.py:368-415`.
+
+**Prova 2. Troca interrompida.** O controle novo insere a pessoa em `gravando` no `htmx:beforeRequest`. Se a gaveta for fechada, outra pessoa aberta e a requisição antiga terminar em erro de rede, o HTMX dispara o evento de erro no elemento original, já destacado do documento. O listener instalado no documento pode deixar de receber a conclusão. A pessoa continua no conjunto que impede sua abertura. `app/templates/chamados/partials/_js_resolver.html:60`, `app/templates/chamados/partials/_js_resolver.html:364`, `app/templates/chamados/partials/_js_resolver.html:381`, `app/core/tests/vendor/htmx-1.9.10.min.js:1`, `app/templates/core/_drawer_generico.html:20`.
+
+**Prova 3. Resposta incerta.** No POST comum, o erro de rede libera os botões e recomenda conferir o caso, conservando o conteúdo anterior. Uma resposta perdida depois do commit pode, portanto, deixar a oferta vencida disponível para novo envio. `app/templates/chamados/partials/_js_resolver.html:190`, `app/templates/chamados/partials/_js_resolver.html:232`.
+
+O item 9 do aval exige que a diferença da decisão chegue às pílulas e às linhas. A lei L1 exige identidade entre contador e universo. `app/docs/LEIS-UI.md:12`.
+
+**Destino:** Ronald. O teste de folga coletiva é a testemunha mais direta do saldo. [nao verificado]
+
+### B10 — O marcador ainda pula pessoa viva
+
+**Classe:** bloqueio de navegação obrigatória.
+
+**Prova:** a próxima página exige simultaneamente que a pessoa nunca tenha sido visitada e que sua posição atual seja posterior à última posição da página anterior. `app/chamados/views_resolver.py:156`.
+
+Uma pessoa ainda não visitada que ganha um chamado de dia anterior ao marcador passa para antes dele. O mesmo ocorre com uma pessoa cujo nome ou caso mais antigo muda sua posição para antes do marcador. Ela permanecerá fora das páginas seguintes, embora continue no universo vivo. A ordenação usa dia, nome e PK. `app/chamados/services/resolver.py:128`.
+
+Os testes cobrem a saída de 30 ou 50 pessoas e a mudança de posição de uma pessoa já visitada. Falta o caso da pessoa nunca visitada que passa para antes do marcador. `app/chamados/tests/test_resolver_gaveta.py:143`, `app/chamados/tests/test_resolver_gaveta.py:161`.
+
+**Destino:** Ronald, pelo item 9 do aval.
+
+### B13 — A volta deixou um campo cujo único consumidor restante é teste [nao verificado]
+
+**Classe:** bloqueio de limpeza explícita pelo PRINCÍPIO 7b e L-111.
+
+**Prova:** a ausência passou a entregar `datas`, que é o campo usado pelo template para mostrar os dias cobertos. O contexto continua transportando também `dias`, a coleção antiga de objetos. Seu consumidor restante encontrado é o teste que compara os PKs da raiz e do filho. `app/chamados/services/resolver_caso.py:171`, `app/templates/chamados/partials/_resolver_pessoa.html:88`, `app/chamados/tests/test_resolver_decide.py:740`.
+
+A regra expressa para órfão deixado pela volta exige sua retirada no mesmo commit. `CLAUDE.md:174`. [nao verificado]
+
+**Destino:** Ronald, junto aos demais achados.
+
+## 3. A travessia das travas
+
+A ordem canônica é Colaborador → Disputa → Chamado → Pergunta, com PK crescente em cada conjunto. `app/chamados/models.py:3247`.
+
+| Caminho | Conferência |
+|---|---|
+| Resposta livre, GPS, exceção | `reler_chamado_vivo` trava colaborador e universo aberto antes da releitura. `app/chamados/services/acoes_chamado.py:26`. |
+| Correção de resposta | Trava primeiro o colaborador, inventaria as perguntas ainda materializáveis e suas irmãs, depois toma a ordem completa. `app/chamados/services/acoes_disputa.py:435`, `app/chamados/services/materializacao.py:2421`. |
+| Regularização | Trava colaborador e inventário das perguntas prontas antes de materializar. `app/chamados/services/fio.py:1040`. |
+| Ciência coletiva | A trava do colaborador precede a releitura da decisão e a própria porta de HE. `app/chamados/services/resolver_he.py:114`, `app/ponto/portas/he.py:151`. |
+| Resposta do colaborador | O escritor compartilhado também começa pelo colaborador. `app/chamados/services/disputa_emissao.py:1656`. |
+
+Não encontrei inversão comprovada entre essas aquisições novas e a resposta concorrente do colaborador. O cartório possui tratamento específico para o ato que já tomou Colaborador antes de Empresa. `app/ponto/services/cartorio.py:2450`.
+
+A cobertura integral de concorrência com batida do app, correção materializada e acesso simultâneo à folha é [nao verificado].
+
+Os chamadores anteriores do fio conservam o padrão `estado_primeiro=False`. A correção segue pelo ramo anterior e a recusa da pergunta mantém aviso síncrono. `app/chamados/views.py:777`, `app/chamados/views.py:1068`, `app/chamados/services/fio.py:1028`, `app/chamados/services/validacao.py:1117`.
+
+## 4. Efeitos que não se desfazem
+
+| Ato oferecido | Efeito encontrado |
+|---|---|
+| Responder e encerrar | Estado e nota transacionais, aviso após commit. `app/chamados/services/fio.py:1128`. |
+| Autorizar GPS | Nota, advertência quando aplicável e mudança de estado dentro da transação. `app/chamados/services/acoes_chamado.py:228`. |
+| Recusar GPS | Retratação pela porta da batida, seguida por nota e estado. Alcança o cartório. `app/chamados/services/acoes_chamado.py:306`. |
+| Aprovar exceção | Cria ou reutiliza batida, pode anexar foto e agenda aviso robusto após commit. `app/chamados/services/acoes_chamado.py:57`, `app/chamados/services/acoes_chamado.py:101`. |
+| Corrigir e validar pergunta | Materialização pela autoridade existente, com possibilidade de escrever batida ou ausência. `app/chamados/services/acoes_disputa.py:475`, `app/chamados/services/validacao.py:878`, `app/chamados/services/materializacao.py:1108`. |
+| Recusar pergunta | FCM adiado até o commit na Resolver. `app/chamados/services/validacao.py:1105`. |
+| Proposta de escala | Porta de intenção existente, que chama o corretor de escala retroativa. `app/chamados/services/proposta_no_fio.py:150`, `app/escala/services/propositor.py:758`. |
+| HE | Escrita pela porta única, relavra agendada após commit. `app/ponto/portas/he.py:228`, `app/ponto/services/fechamento.py:2428`. |
+
+Ausência, cobrança, troca e as três ações do detalhe utilizam URLs das portas próprias. Estão fora do atomic de `views_resolver.decidir`. `app/chamados/services/resolver_caso.py:184`, `app/chamados/services/resolver_caso.py:192`, `app/chamados/services/resolver_caso.py:285`, `app/templates/ponto/partials/_troca_de_plantao.html:24`.
+
+**Cartório:** alcançável pela escrita da batida, inclusive pela retratação. O signal chama `julgar_celula`, que pode chegar ao emissor de cobrança e ao push síncrono. Fica em F3, conforme o limite dado para esta releitura. `app/ponto/signals.py:168`, `app/ponto/services/cartorio.py:2136`, `app/ponto/management/commands/detectar_ausencias.py:790`.
+
+**Regularizar e reabrir disputa:** não são construídos como atos pela gaveta. Continuam aceitos pelo despachante genérico do fio, inclusive com avisos síncronos. A comprovação de chamada por algum botão produtivo da Resolver é [nao verificado]. `app/chamados/services/resolver_caso.py:232`, `app/chamados/services/fio.py:932`, `app/chamados/services/acoes_disputa.py:151`, `app/chamados/services/acoes_disputa.py:319`.
+
+## 5. A foto apagada
+
+O caso ordinário de rollback está coberto. O código compara o nome anterior com o novo nome efetivamente armazenado, registra a limpeza e preserva arquivos anteriores. O storage configurado é `FileSystemStorage`. O teste coloca uma foto preexistente no mesmo diretório, provoca recusa depois do anexo e confere o conteúdo sobrevivente. `app/chamados/services/acoes_chamado.py:83`, `app/config/settings/saas.py:109`, `app/chamados/tests/test_resolver_atos.py:51`.
+
+Há uma ressalva estrutural. O `pop_all()` ocorre depois da saída do atomic. Se algum callback não robusto levantar depois de o banco confirmar o commit, a limpeza poderá ser executada sobre a foto já referenciada pela batida gravada. `app/chamados/views_resolver.py:293-305`.
+
+A casa possui solução explícita para essa distinção no escritor de ausência, com marcador de commit anterior aos demais callbacks. `app/ponto/services/ausencia.py:490-516`.
+
+No caminho da aprovação de exceção, o aviso próprio é robusto, o cartório adiado também e os callbacks de fechamento examinados possuem tratamento de exceção. Uma falha pós-commit efetivamente alcançável que apague a foto ficou [nao verificado]. Por esse motivo, não acrescentei bloqueio autônomo. [nao verificado]
+
+## 6. Páginas, filtro e navegação
+
+- **Remoção das primeiras pessoas:** curada e coberta por POSTs reais de encerramento. `app/chamados/tests/test_resolver_gaveta.py:143`.
+- **Pessoa visitada que muda de posição:** excluída pelo conjunto assinado de IDs. `app/chamados/views_resolver.py:156`.
+- **Pessoa nova ou nunca visitada que passa para antes do marcador:** permanece o B10. `app/chamados/views_resolver.py:157`.
+- **Filtro alterado:** a assinatura transporta a busca e o marcador deixa de valer quando a busca diverge. `app/chamados/views_resolver.py:154`.
+- **Anterior:** ainda é link de paginação numérica sobre a lista corrente. Depois da retirada de 30 pessoas da primeira página, voltar pode incluir pessoas da página que se queria deixar. `app/chamados/views_resolver.py:188`, `app/templates/chamados/resolver.html:67`.
+- **Número da página:** combina quantidade histórica de IDs visitados com páginas do universo remanescente. Pode divergir da posição numérica na lista viva. `app/chamados/views_resolver.py:166`, `app/chamados/views_resolver.py:187`.
+- **Tamanho do endereço:** o marcador acumula IDs visitados e usa compactação. O dado fornecido informa 581 colaboradores, mas omite seus IDs reais e o limite efetivo do servidor HTTP. O tamanho máximo do endereço de produção é [nao verificado]. `app/chamados/views_resolver.py:170`.
+
+## 7. Permissão, saúde e GPS ausente
+
+A trava geral continua exigindo gestor e `ver_saude_sistema`. A autorização de atos continua dependente das portas correspondentes e da área do chamado. `app/chamados/views_resolver.py:38`, `app/chamados/services/resolver_caso.py:287`.
+
+- Respostas e conversa passam a pertencer ao chamado selecionado. O detalhe anterior já disponibiliza as notas completas ao gestor. `app/chamados/services/resolver.py:236`, `app/chamados/services/resolver_caso.py:268`, `app/chamados/views.py:396`.
+- O documento de ausência permanece condicionado a `ver_ausencias`. O teste guarda inclusive a supressão do texto de CID. `app/chamados/services/resolver_caso.py:156`, `app/chamados/tests/test_resolver_decide.py:732`.
+- Os dias da ausência leem a grade e o intervalo coberto. Há teste para excluir o dia intermediário não abrangido pelo documento. `app/chamados/services/resolver_caso.py:160`, `app/chamados/tests/test_resolver_gaveta.py:102`.
+- O calendário agora esconde Cobrar dia e as três opções F1A mediante os mesmos requisitos das portas. `app/colaboradores/views.py:2246`, `app/ponto/views.py:3610`, `app/chamados/views_cobrar.py:349`.
+
+Não encontrei ampliação comprovada de acesso a documento médico. O conteúdo médico efetivo dos chamados de produção é [nao verificado].
+
+### GPS ausente
+
+B7 está encerrado pelo aval x_8. A lista exclui registros sem verbo, e o ramo conservado não desenha Recusar batida para GPS ausente. `app/chamados/catalogo/natureza.py:43`, `app/chamados/services/resolver.py:37`, `app/chamados/services/resolver_caso.py:118`.
+
+Existe, contudo, uma permissividade preexistente na porta de recusa de GPS. Ela aceita um chamado `gps_ausente` produzido pelo emissor real se for enviado manualmente o POST de recusa com a batida correspondente. O detalhe anterior também despacha essa ação sem conferir o módulo. Registrei-a em F4, pelo escopo explícito de x_8. `app/ponto/services/geofence.py:344`, `app/chamados/services/acoes_chamado.py:280`, `app/chamados/views.py:580`.
+
+## 8. Os outros consumidores
+
+| Consumidor | Resultado da conferência |
+|---|---|
+| Fio e modal | Mantêm os argumentos padrão e a ordem anterior de nota, estado e aviso. `app/chamados/services/fio.py:1126`, `app/chamados/services/fio.py:1151`. |
+| Detalhe | Mantém as chamadas antigas de aprovação e decisão. `app/chamados/views.py:465`
+
+[truncado em 20000 de 29744 caracteres]
 
 ## 26/12 12:05 · sessao 208b501ec6f3 · HAIKU-OPERADOR-PERGUNTA · construtor · origem=Code
 
@@ -2222,14 +2401,4 @@ Também exige ajustar a descrição literal do retrato.
 
 [truncado em 20000 de 38810 caracteres]
 
-## 26/12 08:28 · sessao 2fc7d3efca52 · CENTRAL-DE-ACAO-GAVETA · construtor · origem=Code
-
-RESUMO: verde | proximo: Code certificar RED e mutante | onde: app/chamados/services/resolver.py:125
-
-- Desempate pelo PK numérico, HE ao fim do dia e `ordem_pessoa` preservada (resolver.py:125,128).
-- Teste com PKs 99999 e 100000 cobre tela, gaveta, próximo e HE (test_resolver.py:444). [nao verificado]
-- Mutante: restaurar o desempate por `caso['chave']`. RED esperado na linha 449.
-- Nenhuma outra ordenação pela chave textual encontrada (resolver.py:136,193,261).
-- RED, mutante e suíte aguardam certificação do Code. [nao verificado] [nao verificado]
-
-_7107 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7108 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
