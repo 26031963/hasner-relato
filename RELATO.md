@@ -2769,6 +2769,12 @@ PUXA FURO-APURADO-FALSE-EM-VEZ-DE-NONE -> DIA-DA-BATIDA-JUIZ-UNICO causa E: divi
 - 22:25 superado GESTAO-DE-CAMPO-SUPERVISORES p1/mr3/r.rc (22:26 rc=9): parados por mim, a arvore muda na volta 1
 - 22:28 superado GESTAO-DE-CAMPO-SUPERVISORES p1/mr3/r.rc (22:25 rc=9): parados por mim, a arvore muda na volta 1
 - 22:28 GESTAO-DE-CAMPO-SUPERVISORES volta 1 na copia: a linha de quem nao esta ativo guarda o aviso, as duas provas do B2 no navegador, mais a gaveta que nao tira sem querer, o foco do teclado, a releitura velha que nao volta e o link com a casca do app; n5 na pista3
+- 22:33 PERGUNTA-CHEGOU-E-VIU: resposta do Ronald das 22:29 aplicada na copia wt-chegou-e-viu-p2; os dois imports no topo, import tardio contra o ar 0 acusados, a gravacao segue dentro da protecao; test_ui_painel_mostra_o_app e test_resolver_passa_na_frente so aprendem o nome; n1 pedido
+- 22:33 superado CENTRAL-DE-ACAO p3/t1/r.rc (22:33 rc=9): parado por mim na fila da pista3; a mesma prova anda em p3/t2, que pede a pista 2 primeiro; ela voltou
+- 22:33 superado GESTAO-DE-CAMPO-SUPERVISORES p1/n3/r.rc (22:29 rc=1): arvore de antes do c606c0ed8, o teste ja mudou; o r2 depois dela esta verde
+- 22:36 colhido CENTRAL-DE-ACAO p3/inteira_v1/r.rc (22:35 rc=0): suite inteira 22001 testes verde na arvore 13b8e2db0; faltam os oito mutantes do t2 e a bateria de host
+- 22:36 PERGUNTA-CHEGOU-E-VIU 1a leitura guardada em p1/verif_v1/r.md: bloqueia 1 (o selo do import tardio, ja curado pela resposta das 22:29), fila 9; volta 1 de 1 na copia p2: F1 F2 F3 F4 F6 F9 curados, mais a tela que cairia entre o merge e o recarregamento (o servico le o modelo pelo modulo); F5 vai ao registro do pouso, F7 e F8 ao RELATO
+- 22:36 PERGUNTA-CHEGOU-E-VIU F7, contado ao Ronald: depois de recusar, o cartao volta com a linha; depois de validar ele volta sem, porque a pergunta validada ja nao espera o colaborador
 
 - 23:56 colhido DIA-DA-BATIDA-JUIZ-UNICO verif_D3c/r.rc (23:54 rc=0): bloqueia 3, fila 4. (1) a mesma jornada admitida em dois vinculos na borda; (2) o mapa do dia e as marcas lidos em momentos diferentes; (3) o teste da heranca guarda resposta contraria a L-132. O (1) e deduzido do codigo: provo com teste nas pistas antes de aplicar o teto de 1 volta
 - 23:20 colhido DIA-DA-BATIDA-JUIZ-UNICO recorte_D3/r.rc (23:19 rc=0): controle 59 verdes, RED com 6 falhas na base, 4 de 4 mutantes mortos, hash 7af479ddf
