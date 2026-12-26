@@ -1,7 +1,190 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 20:08** · publicado em **26/12/2026 20:09** (UTC-3)
+> Ultima resposta processada: **26/12/2026 20:12** · publicado em **26/12/2026 20:14** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 20:12 · sessao 728d43a0b9c6 · ESCOPO-POR-BASE · leitura · origem=Code
+
+RESUMO: verde | portas da equipe 42 | abrem com os postos 0 | nao abrem 42 | cabe em 2 voltas sim | proximo: aval do Ronald ao contrato da fatia 2 | onde: app/colaboradores/mixins.py:154
+
+PERGUNTA: Ronald, aprova o perfil Supervisor de Posto — Gestão, fechando as 42 portas automáticas da equipe e permitindo a leitura de escala dos postos dele, mediante permissão expressa, depois das duas fatias no ar? Recomendo essa opção. `x_1_aval.txt:4-7`
+
+## 1. A TABELA
+
+O censo conta portas que dispensam uma ação RBAC específica, agrupando endereços equivalentes da mesma porta. Inclui acessos condicionados à sessão, autoria ou departamento. `app/colaboradores/mixins.py:322-349`, `app/chamados/utils.py:51-65`, `app/config/settings/base.py:33-45`
+
+| # | Rota ou botão | O que mostra ou grava | Por que abre hoje | Conta limitada | Por quê |
+|---:|---|---|---|---|---|
+| 1 | `/buscar/` | Pessoas, postos, chamados | Staff | Não abre | Busca geral. `app/core/views.py:90-106` |
+| 2 | `/media/<path>` | Fotos, documentos, anexos | Staff | Não abre | Autoriza arquivos sem recorte por titular. `app/core/media_protegida.py:6-44` |
+| 3 | Badge Chamados do menu | Contagens de chamados | Staff | Não abre | Contagem geral. `app/core/context_processors.py:42-150` |
+| 4 | `/escala/cadastro-x-realidade/regua/<id>/corroborar/` | Confirmação da régua | Gestor | Não abre | Grava vínculo sem recorte. `app/escala/views.py:675-695` |
+| 5 | `/escala/cadastro-x-realidade/regua/<id>/realocar/` | Realocação | Gestor | Não abre | Pode atingir outro posto. `app/escala/views.py:675-708` |
+| 6 | `/escala/cadastro-x-realidade/regua/colab/<id>/aplicar-proposta/` | Aplicação de proposta | Gestor | Não abre | Consulta e gravação por pessoa. `app/escala/views.py:710-744` |
+| 7 | `/admin/`, inclusive URLs internas e autocomplete | Administração Django | Staff na entrada, permissões nativas nos modelos | Não abre | Cadastro e concessão de poderes. `app/config/urls.py:24`, `app/core/admin.py:59-76` |
+| 8 | `/chamados/<id>/` | Chamado GLPI e respostas | Gestor | Não abre | Consulta geral. `app/chamados/views.py:247-299` |
+| 9 | `/chamados/<id>/followup/` | Grava resposta de gestão | Gestor | Não abre | Resposta a chamado alheio. `app/chamados/views.py:300-335` |
+| 10 | `/chamados/partial/lista/` | Lista de chamados | Gestor | Não abre | Universo geral. `app/chamados/views.py:336-367` |
+| 11 | `/chamados/local/<id>/painel/` | Painel do chamado | Gestor | Não abre | Consulta por ID. `app/chamados/views.py:369-380` |
+| 12 | `/chamados/local/<id>/` | Detalhe, aprovação, correção e decisões | Gestor e `_pode_aprovar` | Não abre | Dados e decisões de outros postos. `app/chamados/views.py:381-391,446-577` |
+| 13 | `/chamados/colaborador/<id>/` | Fio, ficha, GPS e respostas | Gestor | Não abre | Consulta qualquer pessoa. `app/chamados/views.py:749-801` |
+| 14 | `/chamados/` e `/chamados/painel/` | Central e fila de chamados | Gestor | Não abre | Fila geral. `app/chamados/views.py:810-844` |
+| 15 | `/chamados/placar/` | Totais de fila e equipe | Gestor | Não abre | Agregações gerais. `app/chamados/views.py:873-965` |
+| 16 | `/chamados/modal/<id>/` | Fio, botões administrativos e gravações | Gestor | Não abre | Pessoa arbitrária e poderes administrativos. `app/chamados/views.py:970-1056` |
+| 17 | `/chamados/local/<id>/atribuir/` | Assume ou libera chamado | Gestor e passe de departamento | Não abre | Ação sobre chamado alheio. `app/chamados/views.py:1111-1142` |
+| 18 | `/chamados/local/<id>/reabrir-disputa/` | Reabre disputa | Gestor e autorização departamental | Não abre | Altera disputa de terceiro. `app/chamados/views.py:1488-1593` |
+| 19 | `/chamados/saude/lente/` | Raio-X e placar geral | Gestor | Não abre | Dados gerais por empresa. `app/chamados/views.py:1599-1628` |
+| 20 | `/chamados/colaborador/<id>/disputas/` | Disputas da pessoa | Staff ou grupo administrativo | Não abre | Alvo arbitrário. `app/chamados/views_disputa_admin.py:38-59` |
+| 21 | `/chamados/colaborador/<id>/disputas/encerrar/` | Encerra disputa | Mesmo guarda | Não abre | Grava decisão administrativa. `app/chamados/views_disputa_admin.py:61-109` |
+| 22 | `/chamados/regularizacao/colab/<id>/` | Regularizações e batidas | Gestor e departamento | Não abre | Pessoa arbitrária. `app/chamados/views_regularizacao.py:19-38` |
+| 23 | `/chamados/regularizacao/colab/<id>/criar/` | Cria regularização | Mesmo guarda | Não abre | Grava lote e chamado. `app/chamados/views_regularizacao.py:40-61` |
+| 24 | `/chamados/regularizacao/<id>/editar/` | Edita regularização | Mesmo guarda | Não abre | Altera lote alheio. `app/chamados/views_regularizacao.py:63-74` |
+| 25 | `/chamados/regularizacao/<id>/add-item/` | Adiciona correção | Mesmo guarda | Não abre | Altera horários e datas. `app/chamados/views_regularizacao.py:76-107` |
+| 26 | `/chamados/regularizacao/item/<id>/del/` | Remove item | Mesmo guarda | Não abre | Altera lote alheio. `app/chamados/views_regularizacao.py:139-154` |
+| 27 | `/chamados/regularizacao/<id>/enviar/` | Envia lote e confirmação | Mesmo guarda | Não abre | Ato de regularização. `app/chamados/views_regularizacao.py:156-188` |
+| 28 | `/relatorios/furos/`, inclusive PDF | Calendário nominal e furos | Staff | Não abre | Pessoas e totais gerais. `app/relatorios/views.py:1574-1635` |
+| 29 | `/relatorios/ranking-furos/` | Ranking por pessoa, posto e praça | Staff | Não abre | Agregações gerais. `app/relatorios/views.py:1662-1715` |
+| 30 | `/relatorios/pendencias/cadastro/` | Identificação e pendências | Staff | Não abre | Dados cadastrais gerais. `app/relatorios/views_pend.py:54-85` |
+| 31 | `/relatorios/pendencias/espelho/` | Furos e identificação | Staff | Não abre | Consulta geral. `app/relatorios/views_pend.py:88-98` |
+| 32 | `/ponto/espelho/?colab=<id>` | Espelho de ponto | Gestor | Não abre | Permite escolher outra pessoa. `app/ponto/views.py:99-164` |
+| 33 | `/pautas/aba/<aba>/`, botão e contador | Pautas departamentais e pessoais | Staff | Não abre | Permite consultar outros departamentos. `app/pautas/views.py:16-67`, `app/pautas/services.py:345-373` |
+| 34 | `/pautas/escrever/` | Cria pauta | Staff e remetente elegível | Não abre | Comunicação administrativa. `app/pautas/views.py:70-89`, `app/pautas/services.py:176-215` |
+| 35 | `/pautas/<id>/lida/` | Marca como lida | Staff e destinatário | Não abre | Depende do acesso às pautas. `app/pautas/views.py:91-98` |
+| 36 | `/pautas/<id>/feita/` | Marca como feita | Staff e destinatário | Não abre | Ato administrativo. `app/pautas/views.py:99-105` |
+| 37 | `/pautas/<id>/responder/` | Responde pauta | Staff e remetente elegível | Não abre | Comunicação administrativa. `app/pautas/views.py:107-116` |
+| 38 | `/pautas/<id>/cancelar/` | Cancela pauta | Staff e autoria | Não abre | Depende do acesso às pautas. `app/pautas/views.py:118-125` |
+| 39 | `/pautas/contexto-dia/` | Nome, matrícula e data | Staff | Não abre | Pessoa arbitrária. `app/pautas/services.py:437-453` |
+| 40 | `/sse/` | Identificadores e horários de batidas em tempo real | Sessão válida | Não abre | Canal geral do tenant. `app/sse_server.py:31-95`, `app/ponto/realtime.py:24-43` |
+| 41 | `/api/webview/token/` e `/webview/entrar/` | Emite token e abre sessão WebView | Sessão autenticada e token | Não abre | Caminho lateral de autenticação. `app/api/views.py:2994-3023`, `app/core/views.py:1241-1278` |
+| 42 | `/api/auth/trocar-senha/` | Troca senha e emite JWT | Sessão autenticada | Não abre | Emissão de credencial do app para conta de gestão. Mantém-se a troca de senha web. `app/api/views.py:2863-2932`, `app/core/views.py:279` |
+
+### Portas administrativas com passe de superusuário
+
+`_requer_admin` exige `gerir_usuarios`. `tem_acao` concede passe automático ao superusuário ativo. Estas portas também deverão permanecer fechadas ao limitado e estão fora das 42 por exigirem poder adicional à condição de equipe. `app/core/views_usuarios.py:16-17`, `app/core/views_config.py:12-13`, `app/colaboradores/mixins.py:322-333`
+
+| Rota | O que mostra ou grava | Por que abre hoje | Limitada | Por quê |
+|---|---|---|---|---|
+| `/configuracoes/` | Configurações | Passe super | Não abre | Administração. `app/core/views_config.py:31-37` |
+| `/configuracoes/feriados/` | Lista de feriados | Mesmo | Não abre | Cadastro geral. `app/core/views_config.py:18-29` |
+| `/configuracoes/feriados/novo/`, `editar/` | Cadastro de feriado | Mesmo | Não abre | Regra geral. `app/core/views_config.py:39-80` |
+| `/configuracoes/feriados/importar/` | Importação | Mesmo | Não abre | Regra geral. `app/core/views_config.py:155-158` |
+| `/configuracoes/feriados/<id>/excluir/` | Exclusão | Mesmo | Não abre | Regra geral. `app/core/views_config.py:184-186` |
+| `/configuracoes/sindicatos/` | Cadastro e lista | Mesmo | Não abre | Regra geral. `app/core/views_config.py:209-216,260-262` |
+| `/configuracoes/aplicacoes-convencao/` | Lista e edição | Mesmo | Não abre | Regra geral. `app/core/views_config.py:372-391` |
+| `/configuracoes/parametros/` | Parâmetros | Mesmo | Não abre | Administração. `app/core/views_config.py:482-508` |
+| `/configuracoes/usuarios-ad/` | Contas e setores | Mesmo | Não abre | Concessão de poderes. `app/core/views_usuarios.py:92-122` |
+| `/configuracoes/usuarios-ad/ficha/<id>/` | Ficha de usuário | Mesmo | Não abre | Poderes de terceiros. `app/core/views_usuarios.py:147-187` |
+| `/configuracoes/usuarios-ad/ficha/<id>/setor/` | Vincula setor | Mesmo | Não abre | Ampliação de acesso. `app/core/views_usuarios.py:190-212` |
+| `/configuracoes/usuarios-ad/setor/<id>/` | Membros e permissões | Mesmo | Não abre | Administração. `app/core/views_usuarios.py:216-236` |
+| `/configuracoes/usuarios-ad/setor/novo/` | Cria grupo | Mesmo | Não abre | Administração. `app/core/views_usuarios.py:238-260` |
+| `/configuracoes/usuarios-ad/usuario/novo/` | Cria conta | Mesmo | Não abre | Administração. `app/core/views_usuarios.py:262-321` |
+| `/configuracoes/usuarios-ad/ficha/<id>/acao/` | Dados, senha e estado | Mesmo | Não abre | Administração. `app/core/views_usuarios.py:323-354` |
+| `/configuracoes/usuarios-ad/setor/<id>/acao/` | Altera setor | Mesmo | Não abre | Administração. `app/core/views_usuarios.py:355-393` |
+| `/configuracoes/setores/quadro/api/` | Matriz de permissões | Mesmo | Não abre | Concessão de poderes. `app/core/views_quadro.py:11-69` |
+| `/configuracoes/usuarios/<id>/super/` | Concede superusuário | Superusuário | Não abre | Acesso total. `app/core/views_usuarios.py:69-89` |
+| `/gestao-de-campo/` | Supervisores, postos, equipes e histórico | Passe super | Não abre | Cadastro geral de alcance. `app/core/views_painel_campo.py:82-114` |
+| `/gestao-de-campo/<tipo>/<id>/` e PDF | Histórico individual | Mesmo | Não abre | Atividade de terceiros. `app/core/views_painel_campo.py:140-160` |
+| `/configuracoes/supervisao-campo/busca/`, `supervisores/` | Candidatos e supervisores | Mesmo | Não abre | Cadastro geral. `app/core/views_supervisao_campo.py:87-105` |
+| `/configuracoes/supervisao-campo/por/`, `tirar/`, `desfazer/`, `ligar/`, `desligar/` | Atribuições e identidade | Mesmo | Não abre | Alteração do próprio alcance seria possível. `app/core/views_supervisao_campo.py:197-211` |
+| `/ponto/tipos-ausencia/`, painel e salvar | Tipos de ausência | Super ou `editar_ausencias` | Não abre | Cadastro geral. `app/ponto/views_tipos_ausencia.py:19-60` |
+| `/ponto/motivos-retratacao/`, salvar | Motivos de retratação | Super ou `editar_ausencias` | Não abre | Cadastro geral. `app/ponto/views_motivos_retratacao.py:27-53` |
+| `/painel/`, `/painel/novo/` do domínio público | Administração de tenants | Superusuário | Não abre | Administração geral. `app/config/urls_public.py:11-12`, `app/tenants/views.py:21-67` |
+
+O menu também precisa refletir o acesso efetivo. Hoje exibe atalhos administrativos pelo staff, inclusive botões cujas rotas exigem RBAC. Ocultar os atalhos fechados e seus contadores faz parte desta fatia. `app/templates/base.html:126-266,287-300`, `app/templates/colaboradores/partials/botao_painel_situacional.html:2-4`
+
+**Fechamento do censo das portas sem ação específica**
+
+| Grupo | Portas | Abrem com os postos | Não abrem |
+|---|---:|---:|---:|
+| Core, Escala e Admin | 7 | 0 | 7 |
+| Chamados | 20 | 0 | 20 |
+| Relatórios | 4 | 0 | 4 |
+| Ponto | 1 | 0 | 1 |
+| Pautas | 7 | 0 | 7 |
+| SSE e APIs de autenticação | 3 | 0 | 3 |
+| **Total** | **42** | **0** | **42** |
+
+Contagem das linhas da primeira tabela. A disponibilidade efetiva do serviço SSE em produção e as permissões dos modelos do Admin em cada conta real estão [nao verificado].
+
+A abertura desejada de `/escala/plano-folgas/` será pela ação expressa `ver_escalas`, aplicando o recorte da fatia 1. Ela fica fora das 42 portas automáticas. `app/escala/views_plano_folgas.py:25-76`
+
+## 2. O PERFIL PRÓPRIO
+
+**Proposta de cadastro**
+
+Acrescentar `supervisor_posto_gestao` aos perfis do cadastro de usuários, com o rótulo Supervisor de Posto — Gestão. Persistir o perfil numa relação individual com `auth.User`, contendo somente o atributo de autorização. Hoje os perfis oferecidos na criação são convertidos em grupos e o perfil escolhido deixa de existir como atributo independente. `app/core/views_usuarios.py:35-59,262-305`
+
+Quem possui `gerir_usuarios` pode escolher o novo perfil para conta de gestão sem login pessoal associado, nos mesmos limites administrativos de hoje. O perfil mantém `is_staff` para identificar uma conta de gestão. Nenhuma ação será concedida automaticamente. `app/core/views_usuarios.py:16-17,277-305`, `app/colaboradores/services/estrutura.py:310-317`
+
+| Função existente | Resposta contratada para o limitado |
+|---|---|
+| `get_perfil` | `supervisor_posto_gestao`, com precedência sobre setor, superusuário e DP legado. `app/colaboradores/mixins.py:154-179` |
+| `competencias_do_user` | Conjunto vazio de competências administrativas. `app/colaboradores/mixins.py:126-151` |
+| `tem_perfil` | Sem passe automático administrativo. `app/colaboradores/mixins.py:184-197` |
+| `tem_acao` | Somente a ação própria de leitura de escala, quando expressamente concedida ao usuário depois das duas fatias. `app/colaboradores/mixins.py:322-333` |
+| `get_postos_visiveis` | Postos ativos cujo dono efetivo é a pessoa da ligação viva. Vazio sem ligação válida ou sem posto. `app/colaboradores/mixins.py:200-236` |
+| `get_colaboradores_visiveis` | Pessoas dos postos devolvidos pelo juiz de postos. `app/colaboradores/mixins.py:238-265` |
+
+A função única proposta é `estrutura.postos_do_supervisor(colaborador)`, projeção de `donos_dos_postos`, que já determina o dono efetivo excluindo desligados e escolhendo o vínculo válido de maior PK em caso de duplicidade histórica. `app/colaboradores/services/estrutura.py:146-162`
+
+Os dois ramos de supervisor ficam assim:
+
+- **Login pessoal de Supervisor de Posto** → `user.colaborador` → `postos_do_supervisor`.
+- **Conta de gestão limitada** → `ligacoes_vivas()` → colaborador ligado → `postos_do_supervisor`.
+
+`app/colaboradores/mixins.py:221-229`, `app/colaboradores/services/estrutura.py:319-323`
+
+A igualdade vale entre as duas identidades com perfil de supervisor de posto. O cadastro de campo sozinho continua sem promover automaticamente o login pessoal comum, DP ou gerência. `app/colaboradores/models.py:670-690`, `app/colaboradores/mixins.py:154-179`
+
+**Dependência:** a CAMPO-PAGINA-UNICA exigirá conta de gestão válida para receber postos. O novo perfil precisa ser reconhecido nessa elegibilidade e na identificação da conta, inclusive quando não tiver setores. A implementação final dessa obra ainda está em cópia [nao verificado]. `app/docs/LEIS.md:766`, `app/docs/BACKLOG.md:3063`
+
+## 3. OS OUTROS CAMINHOS
+
+| Caminho lateral | Como fechar |
+|---|---|
+| Staff sem setor vira DP | Resolver o perfil limitado antes do fallback `dp_rh`. `app/colaboradores/mixins.py:154-179` |
+| Setor acrescentado depois | Perfil limitado prevalece. Recusar a associação incompatível e ignorar competências administrativas eventualmente presentes. `app/core/views_usuarios.py:190-212`, `app/colaboradores/mixins.py:126-151` |
+| Grupo acrescentado pela matriz ou Admin | Julgar a permissão própria expressa, sem aproveitar permissões de grupo nesse perfil. `app/core/views_quadro.py:13-55`, `app/colaboradores/mixins.py:322-333` |
+| Superusuário acrescentado depois | Recusar a concessão pela porta existente. O perfil limitado continua prevalecendo mesmo diante de flag incompatível. `app/core/views_usuarios.py:69-89`, `app/colaboradores/mixins.py:163,329` |
+| Entrada pelo Django Admin | Recusar todo o Admin ao limitado, inclusive consulta direta de modelos, grupos e usuários. `app/config/urls.py:24` |
+| Competências vazias interpretadas como acesso geral | Recusar o limitado antes desse passe em `pode_agir_departamento` e `gestor_geral`. `app/chamados/utils.py:47-65` |
+| Guardas diretas de staff e Gestor | Fechar pelo perfil resolvido nos guardas existentes. `app/chamados/views.py:42-52`, `app/pautas/views.py:16-17`, `app/core/media_protegida.py:16` |
+| Guardas diretas de superusuário | Aplicar a precedência do limitado também nessas entradas. `app/tenants/views.py:21`, `app/ponto/views_tipos_ausencia.py:20`, `app/ponto/views_motivos_retratacao.py:28` |
+| Troca de perfil | Exigir mudança administrativa explícita, com destino definido e trilha. A simples retirada da marca não pode provocar o fallback DP. `app/core/views_usuarios.py:324-354`, `app/colaboradores/mixins.py:177-179` |
+| Conta ligada a outra pessoa | O alcance muda para os postos do novo dono da conta. A ligação anterior encerrada perde efeito imediatamente. `app/colaboradores/services/estrutura.py:325-384` |
+| Conta passa a ser login pessoal | Recusar o alcance de gestão por estar fora da elegibilidade da conta. `app/colaboradores/services/estrutura.py:310-317` |
+| Comando de manutenção acrescentando grupo administrativo | Excluir limitados do comando que associa staff ao grupo administrativo. A proteção da leitura permanece obrigatória. `app/core/management/commands/setup_grupos.py:15-17` |
+
+**Alerta:** a ficha de usuários mostra o perfil limitado, as permissões efetivas e eventual incompatibilidade com setor ou superusuário. A pessoa que administra usuários recebe também a recusa no momento da tentativa. `app/core/views_usuarios.py:139-212`, `app/templates/core/config/_ficha_usuario.html:33-79`
+
+Na Gestão de Campo, a linha da conta informa eventual perda de elegibilidade. A forma final depende da CAMPO-PAGINA-UNICA em cópia [nao verificado]. `app/docs/LEIS.md:766`
+
+### A permissão de escrita de escala
+
+Recomendo fechar `editar_escalas` para este perfil nesta fatia. Essa ação alcança portas adicionais às 12 anteriormente contratadas.
+
+| Porta adicional | O que permite |
+|---|---|
+| Vínculo de escala | Vincular pessoa por ID. `app/colaboradores/views.py:494-523` |
+| Calendário do vínculo | Trocar calendário. `app/colaboradores/views.py:242-271` |
+| Feriado vira trabalho | Alterar o dia de pessoa arbitrária. `app/ponto/views.py:3711-3745` |
+| Cópia de escala | Copiar definição global. `app/escala/views.py:375-386` |
+| Wizard e calendário | Criar e editar definições compartilhadas. `app/escala/views_wizard.py:64-91,136-176,225-254` |
+
+A própria ação `ver_escalas` abre a busca de modelos globais em `/escala/escalas/buscar/`. Recomendo fechá-la ao limitado nesta fatia, além do fechamento da consulta geral da IA já contratado na fatia 1. `app/escala/views.py:419-464`, `app/core/ia_acoes.py:34-37`
+
+## 4. QUEM MAIS LÊ
+
+### Respostas atuais que precisam ser preservadas
+
+| Perfil atual | Competências e visibilidade |
+|---|---|
+| DP/RH | Competências de setores, incluindo aliases. Todos os colaboradores e postos ativos. `app/colaboradores/mixins.py:126-151,210-212,248-249` |
+| Gerência regional | Postos ativos e pessoas desses postos. `app/colaboradores/mixins.py:210-212,258-260` |
+| Admin | Perfil `admin_ti`, todos os colaboradores, postos ativos e ações pelo passe vigente. `app/colaboradores/mixins.py:163-164,210-212,248-249,329-333` |
+| Supervisã
+
+[truncado em 20000 de 31205 caracteres]
 
 ## 26/12 20:08 · sessao 2edd925cb612 · - · - · origem=Ronald (tmux)
 
@@ -1213,45 +1396,4 @@ A Gestão de Campo acrescenta cinco leitores de postos, supervisores, candidatos
 
 A concessão futura de `ver_escalas` também exige considerar o Copiloto, cuja autorização atual aceita qualquer ação da união do mapa, incluindo aquela permissão (app/core/ia_acoes.py:34-37,63-69; app/core/views_ia.py:881-889). Nenhum arquivo foi alterado.
 
-## 26/12 19:09 · sessao c107e27a98a6 · GESTAO-DE-CAMPO-PAGINA-UNICA · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 10 | proximo: seguir os quatro itens na vez definida | onde: CLAUDE.md:214 [nao verificado]
-ITENS: 1 verde | 2 verde | 3 verde | 4 verde [nao verificado]
-
-**DIVERGENCIA**
-
-Nenhuma regra viva contrariada sem dispensa expressa. O texto tem autoridade de corte Ronald (CLAUDE.md:211-215).
-
-**OBSERVACAO**
-
-1. **(1) CAMPO:** a espera pela LISTA cai expressamente. A ordem anterior registrada em app/docs/CORTES.md:2213 e app/docs/BACKLOG.md:3063 fica emendada. Escopo, teto e portões de pouso permanecem exigíveis (CLAUDE.md:175-178).
-
-2. **(1) LISTA:** continua esperando a GAVETA no ar ou encerrada. A sequência sigilo, Gaveta, EC141 está confirmada em app/docs/CORTES.md:2330. As três correções do QUATRO-RESPOSTAS continuam valendo (app/docs/CORTES.md:2165-2169).
-
-3. **(1) PILHA:** continua depois da LISTA e da PAGINA-UNICA, antes da parte A da Folha. O BATIDA-RESPONDE-ANTES e o TARDE-TRES-ITENS são compatíveis com o novo corte. Nenhum outro aval conflitante identificado na cópia (app/docs/CORTES.md:2212-2214; app/docs/BACKLOG.md:826).
-
-4. **(1) Arquivos comuns:** identificados `painel_campo.html` e `estrutura.py`. A LISTA consome `donos_dos_postos`, enquanto o CAMPO altera o escritor `por_postos_supervisor`. A junção da última obra sobre a primeira respeita a L-107 (app/colaboradores/services/estrutura.py:146-164; app/docs/CORTES.md:2133,2213; app/docs/LEIS.md:135). A PILHA também compartilha `estrutura.py` com o CAMPO (RELATO:24225, anexo).
-
-5. **(2) ENTRADA-DE-OBRA:** a dispensa expressa do bloqueio pela pergunta (2) é escolha de produto do Ronald, com precedente na própria GESTAO-DE-CAMPO. As perguntas (1), (3), (4) e (5) continuam obrigatórias (app/docs/LEIS.md:631,669; CLAUDE.md:258-289). A ACORDA fatia 2 consta como pousada em 4f68724a8 (app/docs/BACKLOG.md:2434).
-
-6. **(2) Contrato:** o código distingue supervisão por empresa de supervisor por posto. `get_colaboradores_visiveis` já utiliza o recorte de postos para `supervisor_posto`. O contrato precisa considerar essa diferença ao avaliar a necessidade do cadastro BASE e as permissões de escala (app/colaboradores/mixins.py:213-226,251-260,322-347; app/docs/BACKLOG.md:2946).
-
-7. **(3) Fila e moratórias:** corrigir trava comprovadamente vencida e devolver a obra à sua posição respeita DEPENDENCIA-PUXA, a ordem do BACKLOG e TUDO-ANDA. Nenhuma ferramenta nova é autorizada. Eventual defeito deve ser registrado com referência à fatia TRAVA-VENCIDA-FONTE já existente (.claude/skills/fila-e-dossie/SKILL.md:25-36; app/docs/PROMPTS.md:3677; app/docs/BACKLOG.md:1543,3365; app/docs/LEIS.md:140).
-
-8. **(3) `rc_sem_colher.py`:** há três causas possíveis para a omissão da ESCOPO-POR-BASE:
-   - Pastas de obra sem atualização nas últimas 24 horas ficam fora do universo (bin/rc_sem_colher.py:155,238-243).
-   - O leitor exige a chave literal `- travada por:`, e o reconhecimento de pouso exige o ID da obra (bin/rc_sem_colher.py:174,613-618,639-645).
-   - A confirmação da dependência ainda consulta o BACKLOG, enquanto o fim da própria obra também consulta commits. É a duplicidade de fonte já registrada (bin/rc_sem_colher.py:431-456,663; app/docs/BACKLOG.md:1543).
-
-9. **(4) e Proibido:** compatíveis. A leitura cabe ao Codex após os construtores indicados, respeitando a exclusividade da bateria de host, a janela do registro, o TXT da 12, as permissões e as paradas por lei ou `!` (app/docs/LEIS.md:673; app/docs/CORTES.md:2289-2292,2330; CLAUDE.md:193-207).
-
-10. **Pronto:** os quatro PROXIMO fornecidos já refletem a nova ordem, inclusive a espera da ESCOPO-POR-BASE somente para leitura e contrato. A tabela operacional das travas e o contrato são entregas compatíveis, observando o teto de 25 linhas por seção de marco do RELATO (x_3_estado_de_hoje.txt:2,8,14,21-23; app/docs/LEIS.md:157).
-
-**NAO VERIFICADO**
-
-- Existência de terceiro arquivo compartilhado entre CAMPO e LISTA. Os diffs completos e os contratos dos lotes não foram fornecidos [nao verificado].
-- Qual das condições do `rc_sem_colher.py` efetivamente impediu o alerta antes das 19:06. Falta o PROXIMO anterior e seus metadados [nao verificado].
-- A contagem de 317/354 travas, os mapas completos, o término dos construtores das 18:05 e o estado atual da bateria de host [nao verificado].
-- Registro do próprio aval SOLTA-O-QUE-SO-A-ORDEM-SEGURA-2612-1910 no commit da cópia [nao verificado]. [nao verificado]
-
-_7226 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7227 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
