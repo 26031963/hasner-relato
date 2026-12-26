@@ -2754,6 +2754,17 @@ PUXA FURO-APURADO-FALSE-EM-VEZ-DE-NONE -> DIA-DA-BATIDA-JUIZ-UNICO causa E: divi
 - 22:17 superado GESTAO-DE-CAMPO-SUPERVISORES p1/mr2/r.rc (22:17 rc=9): parado por mim, refeito no mr3 em fila
 - 22:17 superado PERGUNTA-CHEGOU-E-VIU p1/mr1/r.rc (22:17 rc=9): parado por mim, refeito no mr2 em fila
 - 22:18 DESPACHO GESTAO-DE-CAMPO-SUPERVISORES: 1a leitura do verificador -> opus (dispensa (7) e (8) ate 26/12 18:58), pergunta em p1/verif_v1/q.md
+- 22:21 FOLHA-GESTAO: as quatro obras nao tem arquivo em comum; copia wt-folha-gestao-p2 (f58f3e3d5) = a folha, mesma obra por patch-id, por cima da Resolver 13b8e2db0; suite inteira e bateria largadas ja na arvore que pousa
+- 22:21 superado GESTAO-DE-CAMPO-SUPERVISORES p1/host_v1/r.rc (22:21 rc=9): bateria sobre a base velha, parada por mim antes de largar; a que vale sai na copia empilhada
+- 22:22 colhido PERGUNTA-CHEGOU-E-VIU p1/r1/r.rc (22:21 rc=1): controle 291 verdes; RED 14 falhas e 9 erros, os 9 por um caso do teste sujar o seguinte quando falha; ruff 1. Curados no teste (cada caso se desfaz sozinho), commit 9defe5331; RED e mutantes de novo
+- 22:22 a pista3 roda uma suite inteira por vez e a fila dela barrava os recortes; canceladas por mim as duas que esperavam, cada inteira sai agora quando a de cima acaba
+- 22:22 superado GESTAO-DE-CAMPO-SUPERVISORES p1/inteira_v1/r.rc (22:22 rc=9): era sobre a base velha, sai na copia empilhada
+- 22:22 superado FOLHA-GESTAO p2/inteira_v1/r.rc (22:22 rc=9): refeita no inteira_v2, atras da Resolver
+- 22:23 superado PERGUNTA-CHEGOU-E-VIU p1/mr2/r.rc (22:22 rc=9): a foto mudou, refeitos no mr3
+- 22:23 DESPACHO PERGUNTA-CHEGOU-E-VIU: 1a leitura do verificador -> opus (dispensa (7) e (8) ate 26/12 18:58), pergunta em p1/verif_v1/q.md
+- 22:24 superado CENTRAL-DE-ACAO p2/host_v3/r.rc (22:25 rc=9): bateria da arvore anterior, parada por mim para a da arvore que pousa largar ja
+- 22:24 PERGUNTA-CHEGOU-E-VIU: perguntado ao Ronald (22:23) se o selo do import tardio pode ser conferido depois do deploy, porque o item (5) manda importar dentro da funcao e o Pronto pede a bateria verde; segura so o pouso dela
+- 22:25 superado CENTRAL-DE-ACAO p2/host_v3/r.rc (22:24 rc=9): bateria da arvore anterior
 
 - 23:56 colhido DIA-DA-BATIDA-JUIZ-UNICO verif_D3c/r.rc (23:54 rc=0): bloqueia 3, fila 4. (1) a mesma jornada admitida em dois vinculos na borda; (2) o mapa do dia e as marcas lidos em momentos diferentes; (3) o teste da heranca guarda resposta contraria a L-132. O (1) e deduzido do codigo: provo com teste nas pistas antes de aplicar o teto de 1 volta
 - 23:20 colhido DIA-DA-BATIDA-JUIZ-UNICO recorte_D3/r.rc (23:19 rc=0): controle 59 verdes, RED com 6 falhas na base, 4 de 4 mutantes mortos, hash 7af479ddf
@@ -19382,6 +19393,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**25/12 22:24:27 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:498b3b9e26 (837 car., na trilha privada)
 
 **25/12 22:17:01 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:1d0167a0f6 (974 car., na trilha privada)
 
