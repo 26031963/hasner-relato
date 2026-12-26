@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 26/12/2026 11:07:13.** Transcript: `9c726ba4-4b6d-4a5e-8468-8bd58ba281d2.jsonl` (28.4 MB). Acoes na janela: **741**.
+**Medido em 26/12/2026 11:08:45.** Transcript: `9c726ba4-4b6d-4a5e-8468-8bd58ba281d2.jsonl` (28.4 MB). Acoes na janela: **743**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 11:07:20 | Bash | Espera única por veredito das obras vivas | `cd /home/ronald/saas-hasner; M=$(mktemp); touch $M; sleep 5; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]; date` |
+| 11:07:18 | Bash |  | `cd /home/ronald/saas-hasner; cat /tmp/claude-1001/-home-ronald-saas-hasner/af21eb55-7084-4f5a-bb42-4c260fe26c41/tasks/bnsvqr9k3.output; python3 bin/rc_sem_colher.py; echo "juiz=$?"; find logs -mindepth 2 -name 'r.rc' -newermt '2026-12-26 11:01:30' -printf '%TH:%TM %p ' -exec head -c 420 {} \; 2>/dev/null \| sort; date` |
 | 11:02:10 | Bash | Espera única por veredito das obras vivas | `cd /home/ronald/saas-hasner; M=$(mktemp); touch $M; sleep 5; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]; date` |
 | 11:02:06 | Bash | Escreve o próximo passo do chat | `cd /home/ronald/saas-hasner; python3 - <<'E' import os,datetime q='/home/ronald/saas-hasner/logs/HAIKU-OPERADOR-PERGUNTA/PROXIMO.md'; h=datetime.datetime.now().strftime('%H:%M'); s=open(q,encoding='utf-8').read() open(q+'.n','w',encoding='utf-8').write(f"- 26/12 {h}: mr_v1 verde (55 de 55); proximo passo e o construtor da parte (p), construtor_v1q, que espera a bateria de selos da PERGUNTA; depois ...` |
 | 11:02:02 | Bash | Escreve o próximo passo da gaveta | `cd /home/ronald/saas-hasner; python3 - <<'E' import os,datetime q='/home/ronald/saas-hasner/logs/CENTRAL-DE-ACAO-GAVETA/PROXIMO.md'; h=datetime.datetime.now().strftime('%H:%M'); s=open(q,encoding='utf-8').read() open(q+'.n','w',encoding='utf-8').write(f"- 26/12 {h}: p13/r1 verde (177 testes); proximo passo e a volta do meio (p13/volta), que espera a PERGUNTA entrar no ar; depois verif e inteira, e ...` |
