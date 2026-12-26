@@ -1,7 +1,335 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 08:52** · publicado em **26/12/2026 08:59** (UTC-3)
+> Ultima resposta processada: **26/12/2026 09:12** · publicado em **26/12/2026 09:17** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 09:12 · sessao 25cf54adbf7d · FOLHA-GESTAO-ETAPA-2 · leitura · origem=Code
+
+RESUMO: achado | proximo: aval do contrato e conferencia das divergencias por dia | onde: app/folha/export.py:804
+
+# 1. O que os números dizem
+
+## Universo e emissão
+
+| Medida | Produção (x_4) | Sombra (x_5) |
+|---|---:|---:|
+| Desligados no universo medido | 138 | 363 |
+| Pessoas com linhas no TXT experimental | [nao verificado] | 83 |
+| Pessoas cuja montagem terminou sem linhas | [nao verificado] | 274 |
+| Pessoas com erro de montagem | 0 informado | 6 |
+| Sem código Domínio | 8 | 138 |
+| Sem integração | [nao verificado] | 6 |
+| Fechamento gravado existente | 137 | 279 |
+| Linhas no arquivo conjunto | [nao verificado] | 210 |
+| Recusas do validador | [nao verificado] | 0 |
+
+Fontes: x_4 `TOTAL` e `CONCLUIU`, x_5 `B_MONTAGEM`, `B_ARQUIVO`, `A_SEM_COMPARACAO` e `CONCLUIU`.
+
+Dos 363 desligados, **280 ficaram sem linha**, sendo 274 montagens vazias e seis erros de integração. Os seis também estavam sem código Domínio. A montagem registra 132 pessoas com achado cadastral. A distribuição das demais montagens vazias entre ausência de eventos, rubrica sem configuração e outros impedimentos está [nao verificado]. O montador atual omite eventos zerados e eventos sem rubrica configurada. `app/folha/export.py:826-859`.
+
+O arquivo experimental reúne três empresas e passou pelo validador vigente. A conferência da importação efetiva no Domínio está [nao verificado]. Fonte: x_5 `B_ARQUIVO`. [nao verificado]
+
+## Competências 11 e 12
+
+Diferença em minutos, sempre **M menos D**. A contagem abaixo considera os casos comparáveis da sombra.
+
+| Evento que pode sair no TXT | 11/2026 — 52 pessoas | 12/2026 — 37 pessoas |
+|---|---:|---:|
+| HE 50% | 0 | 0 |
+| HE 100% normal | 0 | 0 |
+| HE feriado | 0 | 0 |
+| Folga trabalhada | 0 | 0 |
+| Adicional noturno | 0 | 0 |
+| Intrajornada indenizada | 0 | 0 |
+| Atraso + saída antecipada | 2 pessoas, +1,20 min | 2 pessoas, +1,20 min |
+| Faltas decididas posteriores à demissão | 0 | 0 |
+| **Pessoas com diferença em eventos-horas** | **2** | **2** |
+
+Fontes: x_5, linhas individuais, `A par=DM` e `A_EVIDENCIA`. As sete rubricas de horas são as de `app/folha/export.py:453-465`. Faltas são emitidas em dias, conforme `app/folha/export.py:215-221`.
+
+Há também quatro pessoas sem comparação diária nesses meses:
+
+- 11/2026: col090 e col641.
+- 12/2026: col741 e col758.
+
+Portanto, os zeros da tabela representam ausência de divergência encontrada entre os comparáveis. Fonte: x_5, `sem_comparacao=D.sem_lavratura`.
+
+## Diferenças ainda sem explicação nas rubricas do TXT
+
+| Pessoa | Competência | Rubrica | M − D | O que falta conferir |
+|---|---|---|---:|---|
+| col909 | 11/2026 | Atraso | +0,60 min | Valores diários e arredondamento da soma |
+| col967 | 11/2026 | Atraso | +0,60 min | Valores diários e arredondamento da soma |
+| col924 | 12/2026 | Atraso | +0,60 min | Valores diários e arredondamento da soma |
+| col935 | 12/2026 | Atraso | +0,60 min | Valores diários e arredondamento da soma |
+
+Fonte: x_5, linhas individuais e `A_EVIDENCIA tipo=causa_nao_demonstrada`.
+
+Nos quatro casos, G e M concordam. A diferença de precisão entre a lavratura diária e os campos decimais do fechamento é uma hipótese a conferir. A causa efetiva está [nao verificado]. `app/ponto/models.py:330-341,417-431`.
+
+Nas competências anteriores também aparecem divergências M−D de eventos que iriam ao TXT:
+
+| Pessoa | Competência | Rubrica | Minutos | Conferência faltante |
+|---|---|---|---:|---|
+| col863 | 10/2026 | Atraso | +0,60 | Precisão e soma diária |
+| col946 | 10/2026 | Atraso e saída antecipada | +60,00 | Pares, marcos e decisões do dia |
+| col963 | 10/2026 | Atraso e intrajornada | +6,60 e −120,00 | Pares, saída antecipada e intervalos |
+| col855 | 10/2026 | Intrajornada | −120,00 | Intervalos julgados e lavratura diária |
+| col951 | 10/2026 | HE feriado | +441,00 | Feriado, escala, ciclo e lavratura |
+
+As causas desses cinco casos estão [nao verificado]. Fonte: x_5, linhas individuais e `A_EVIDENCIA`.
+
+## Diferenças relacionadas a fatos posteriores à demissão
+
+| Pessoa | Competência | Diferença M−D | Evidência |
+|---|---|---:|---|
+| col473 | 11/2026 | Trabalho +733,80 min | Coincide com lavratura posterior |
+| col726 | 12/2026 | Trabalho +645,00 min | Coexiste com fato posterior |
+| col746 | 10/2026 | Trabalho +427,20 min | Coexiste com fato posterior |
+| col457 | 10/2026 | Trabalho +4,80 min | Coexiste com fato posterior |
+| col954 | 10/2026 | Falta +439,80 min | Falta decidida e lavrada depois da demissão |
+
+Fonte: x_5, linhas individuais e `A_EVIDENCIA`. A correspondência integral da diferença com os fatos de col726, col746 e col457 ainda está [nao verificado].
+
+Horas trabalhadas são informativas para esta comparação, pois não constituem evento próprio no montador mensal. A falta posterior de col954 representa **um dia indevido no recorte mensal usado para rescisão**. `app/folha/export.py:453-474,852-856`.
+
+As outras seis divergências de horas trabalhadas sem causa demonstrada são:
+
+| Pessoa | Competência | M−D |
+|---|---|---:|
+| col126 | 10/2026 | +6,00 min |
+| col576 | 10/2026 | +1,80 min |
+| col855 | 10/2026 | −120,00 min |
+| col863 | 10/2026 | +20,40 min |
+| col946 | 10/2026 | −60,00 min |
+| col963 | 10/2026 | −120,60 min |
+
+Falta confrontar os pares por dia de jornada, os minutos lavrados e a origem da apuração mensal de cada pessoa. Fonte: x_5, `A_EVIDENCIA`, `app/ponto/services/fechamento.py:1048-1093`.
+
+Na frota inteira, a sombra encontrou 13 batidas posteriores pela data civil, das quais uma pertence a jornada iniciada até a demissão. Também encontrou sete pessoas com dias lavrados depois da saída. Fonte: x_5 `A_FATOS_POSTERIORES`.
+
+**DECIDIDO PELA LEI L-085:** a cauda da jornada iniciada até a demissão pertence ao dia de início. `app/docs/LEIS.md:119`.
+
+## Competências antigas
+
+| Competência | Pessoas na sombra | Pessoas na janela operacional de x_4 |
+|---|---:|---:|
+| 11/2023 | 1 | 0 |
+| 05/2024 | 1 | 0 |
+| 02/2025 | 1 | 0 |
+| 07/2025 | 1 | 0 |
+| 08/2025 | 1 | 0 |
+| 02/2026 | 1 | 0 |
+| 03/2026 | 29 | 0 |
+| 04/2026 | 44 | 0 |
+| 05/2026 | 52 | 1 |
+| 06/2026 | 61 | 0 |
+| 07/2026 | 30 | 2 |
+| 08/2026 | 8 | 2 |
+| 10/2026 | 44 | 44 |
+| **Total anterior à 11/2026** | **274** | **49** |
+
+Fontes: x_4, linhas por empresa e competência, x_5 `INTERVALO`.
+
+A função `janelas_da_lista` retrocede da competência atual até encontrar a primeira competência entregue pelo K6. Por essa regra, as 49 rescisões antigas de x_4 pertencem à janela operacional. `app/ponto/services/esmeril_espelho.py:38-54`.
+
+As outras 225 aparecem na investigação histórica da sombra. A lista de rescisão existente possui alcance histórico mais amplo, pois consulta pessoas com data de demissão e pagina os resultados. `app/folha/services/rescisao.py:47-51`.
+
+Proponho manter a história consultável e oferecer a geração normal na janela operacional. A inclusão das 225 antigas na geração em lote precisa do corte de produto da pergunta 1.
+
+# 2. A fonte do número
+
+**O TXT de rescisão deve usar D, com cobertura diária comprovada.**
+
+| Fonte | Resultado do confronto | Destino proposto |
+|---|---|---|
+| D — lavratura recortada | 128 pessoas comparáveis, 151 sem lavratura e 84 sem apuração gravada | Fonte das rubricas rescisórias |
+| G — fechamento gravado | 279 existentes, dos quais alguns incluem fatos posteriores | Conferência e histórico |
+| M — fechamento em memória | 363 leituras, com divergências contra D e G | Conferência da apuração |
+
+Fonte: x_5 `A`, `A_SEM_COMPARACAO` e `A_ORIGEM_MEMORIA`.
+
+**DECIDIDO PELAS LEIS L-002 e L-095:** o dinheiro do dia é lavrado uma vez. O TXT, o PDF e a tela devem ler a mesma autoridade. `app/docs/LEIS.md:60,115`.
+
+A gaveta de rescisão já possui o caminho adequado:
+
+1. `periodo_da_rescisao()` determina início da competência e dia da demissão inclusive. `app/folha/services/rescisao.py:12-16`.
+2. `soma_do_periodo()` soma as rubricas diárias desse intervalo. `app/ponto/services/dia_pago.py:836-872`.
+3. A posição e o espelho utilizam essa leitura parcial. `app/folha/services/rescisao.py:103-108`, `app/relatorios/cartao_pela_celula.py:326-339,379`.
+
+O fechamento gravado **não garante o corte integral na demissão**. A coleta de batidas órfãs e a apuração de faltas ainda recebem a janela mensal inteira. `app/ponto/services/fechamento.py:875-892,1048-1055,1182`.
+
+O problema de cobertura é material. **235 dos 363 desligados estão sem comparação D−M.** A ausência de lavratura ou apuração possui significado próprio e não comprova trabalho zero. `app/ponto/services/dia_pago.py:846-849`. Fonte: x_5 `A_SEM_COMPARACAO`.
+
+### Mesma montagem e recorte das faltas
+
+A proposta é alimentar `montar_linhas_export()` com as rubricas provenientes de D e uma janela explícita por pessoa. A função já admite o fornecimento dos fechamentos em memória e concentra a montagem das linhas. `app/folha/export.py:804-859`.
+
+Hoje ela consulta `datas_falta()`, que retorna faltas da competência inteira. A sombra encontrou um dia posterior à demissão e 64 dias no recorte rescisório. `app/folha/export.py:184-185,853`. Fonte: x_5 `B_MONTAGEM`.
+
+Na rescisão, usar `datas_falta_janela(colaborador, inicio, demissao)`. No mensal, conservar a chamada atual. A regra de falta decidida e a montagem dos registros 10 e 11 são compartilhadas. `app/folha/export.py:169-185,215-221`.
+
+### DSR e banco
+
+- **DSR:** a linha de ajuste pertence à competência inteira. O mensal não emite evento de DSR porque o Domínio calcula o reflexo a partir da HE e do adicional noturno. `app/ponto/services/dia_pago.py:836-844`, `app/folha/export.py:467-474`.
+- **Banco:** manter na gaveta o saldo gravado do último fechamento aprovado ou exportado, com a data identificada. `app/folha/services/rescisao.py:73-88`.
+- **DECIDIDO PELA LEI MARCA-QUATRO-RESCISAO:** o cálculo das verbas, reflexos rescisórios e baixa do banco pertence ao Domínio. `app/docs/PROMPTS.md:3561`.
+
+O procedimento específico de importação e baixa do banco no Domínio está [nao verificado].
+
+# 3. O contrato proposto
+
+## Entrada
+
+A lista de geração apresenta os desligamentos efetivados, com data válida e dentro da janela operacional de cada empresa. A autoridade do estado é `esta_desligado()`. A janela vem de `periodo_da_rescisao()` e `janelas_da_lista()`. `app/colaboradores/services/desligamento.py:27-53`, `app/folha/services/rescisao.py:12-16`, `app/ponto/services/esmeril_espelho.py:38-54`.
+
+Cada pessoa fica numa destas condições propostas:
+
+| Condição | Ação |
+|---|---|
+| Elegível, com eventos | Permite selecionar e gerar |
+| Sem código Domínio válido | Aparece com impedimento de cadastro |
+| Sem integração | Aparece com impedimento da empresa |
+| Sem lavratura ou apuração comprovada | Aparece com número indisponível |
+| Apuração comprovada com zero eventos | Mostra que não há eventos para emitir |
+| TXT rescisório já gerado | Oferece acesso à cópia registrada |
+
+A conferência cadastral reaproveita `codigo_dominio_e_numerico()`, o código de integração e o validador de layout. `app/colaboradores/services/cadastro.py:53-60`, `app/folha/export.py:23-45,266-309`.
+
+Agendados, pessoas ativas e desligamentos futuros ficam fora da geração. A distinção entre efetivado e agendado já existe. `app/colaboradores/services/desligamento.py:104-116`.
+
+## Os dois botões
+
+| Local | Contrato |
+|---|---|
+| Gaveta da pessoa | Gera o TXT daquela rescisão, com a competência da demissão. |
+| Lista de desligados | Permite selecionar pessoas de diferentes empresas e reunir suas linhas num único TXT. |
+
+Proposta conforme x_1, parte B, aproveitando as portas da rescisão existentes em `app/folha/views_rescisao.py:27-57`.
+
+Antes de emitir, mostrar quem vai efetivamente produzir linhas e os impedimentos de quem foi marcado. A geração só acontece por POST, conferindo novamente a seleção. Se ninguém tiver linhas, informa o motivo. O precedente de montagem e registro está em `app/folha/export.py:804-859` e `app/folha/views.py:128-154,286-319`.
+
+Cada empresa utiliza sua própria integração e configuração de rubricas. Cada registro conserva sua competência. Os filhos de falta permanecem junto ao registro principal. `app/folha/export.py:34-45,215-221,1156-1164`.
+
+## Competência anterior ainda sem TXT
+
+**DECIDIDO PELA LEI H12:** a competência anterior à demissão segue pelo mensal. `app/folha/export.py:54-60,981-984`.
+
+A dimensão desse caso é conhecida:
+
+- Produção: 83 pessoas com duas competências sem TXT e sem marca de pagamento. Destas, 56 possuem horas lavradas nas duas. Fonte: x_4 `TOTAL`.
+- Sombra: 179 pessoas com duas competências sem TXT. Na anterior, 148 entram pela prévia e 164 pelo ato mensal em memória. Fonte: x_5 `C_ANTERIOR`.
+
+A prévia e o ato mensal utilizam fontes diferentes hoje. `app/folha/previa.py:45`, `app/folha/views.py:203-211`.
+
+A gaveta informa a competência anterior pendente e seu destino mensal. O estado de entrega vem do K6, e o estado registrado de pagamento vem do K10. `app/folha/export.py:670-708`, `app/folha/services/competencia_paga.py:23-65`.
+
+A importação e o pagamento efetivos no Domínio estão [nao verificado].
+
+## HE pendente e dias sem batida
+
+**DECIDIDO PELA LEI-DESLIGADO-NAO-TRAVA:** dias sem batida até a saída são informativos ao DP, sem falta automática. `app/folha/export.py:1372-1404`.
+
+**DECIDIDO PELA LEI L-097:** HE de ponta pendente de autorização fica fora da rubrica paga. Feriado devido segue a regra do ciclo. `app/docs/LEIS.md:117`.
+
+A sombra encontrou 32 pessoas com HE sem decisão, somando 6.355 minutos. Destas, 31 têm pendência acima do limite, com 6.346 minutos. Para outras 99 pessoas a cobertura da conferência de HE é parcial. Fonte: x_5 `D_HE_MEDIDA` e `D_HE_EVIDENCIA_PARCIAL`.
+
+A condição de emissão rescisória diante dessa pendência fica na pergunta 2.
+
+## Gravação e controle de duplicidade
+
+Proponho dois modelos próprios em `folha/`: um registro do arquivo e um registro dos itens rescisórios incluídos.
+
+O modelo mensal `ExportacaoDominio` possui vigência por empresa, mês e ano. Utilizá-lo para a rescisão interferiria no K6 e, consequentemente, no K10. `app/folha/models.py:105-169`, `app/folha/export.py:670-708`, `app/folha/services/competencia_paga.py:23-65`.
+
+O novo registro deve guardar:
+
+- Conteúdo integral, nome do arquivo, hash, data, usuário e total de linhas.
+- Pessoas incluídas, episódio de desligamento, empresa, competência, recorte e identificação Domínio utilizada.
+- Emissão vigente, histórico de correções e respectivos motivos.
+
+Proposta baseada no histórico mensal existente em `app/folha/models.py:105-138,201-220`.
+
+A identidade da emissão deve sobreviver à mudança de cadastro. O desligamento efetivado já registra um evento de histórico, e a readmissão pode limpar a data de demissão do cadastro atual. `app/colaboradores/services/desligamento.py:260-266,315-341`.
+
+A guarda de emissão deve funcionar também com dois pedidos simultâneos. Proponho uma transação e restrição de unicidade por episódio de desligamento, empresa e competência. `CLAUDE.md:24-28`.
+
+Na lista e na gaveta, a indicação será **TXT gerado**, acompanhada de data, usuário e acesso à cópia. A regra de gerar novamente fica na pergunta 3.
+
+## Permissão e auditoria
+
+- Consulta pela permissão `ver_folha`, respeitando os colaboradores visíveis ao usuário. `app/folha/views_rescisao.py:27-57`, `app/colaboradores/mixins.py:238-267`.
+- Emissão por `ver_folha` e `editar_folha`. O mensal já exige `editar_folha`. `app/folha/views.py:128-132`.
+- Na tela Gestão, continua a exigência adicional de `ver_saude_sistema`. `app/folha/views_gestao.py:21-24`.
+- Verificar cada pessoa da seleção no servidor, inclusive quando o arquivo reúne diferentes empresas. As cópias exigem autorização sobre todos os seus integrantes. Proposta baseada em `app/colaboradores/mixins.py:238-267`.
+- Registrar emissão, operador, arquivo, integrantes e correções. A trilha crítica deve integrar a mesma transação da emissão. Precedentes em `app/folha/views.py:286-300`, `CLAUDE.md:24-28`.
+
+## Mudança de cadastro depois da geração
+
+A cópia original conserva seus bytes e os dados utilizados na emissão. Uma mudança posterior de código, empresa, rubrica ou demissão chama a conferência de correção e mantém o vínculo com o arquivo original.
+
+Esse comportamento segue a preservação do conteúdo e do hash prevista no DINHEIRO item 3. `.claude/skills/dinheiro-e-exportacao/SKILL.md:46-50`.
+
+## Emendas que o aval do contrato precisa registrar
+
+| Regra | Emenda proposta |
+|---|---|
+| CRON15-E-RESCISAO, item 2 | Autorizar a porta de TXT rescisório após aprovação deste contrato. x_1 já dispensa esperar o contador. `app/docs/PROMPTS.md:3524`. |
+| DINHEIRO, item 3 | Criar a vigência própria da emissão rescisória, inclusive multiempresa, com histórico e regra de correção. `.claude/skills/dinheiro-e-exportacao/SKILL.md:46-50`. |
+| Nota de 31/07 do export | Reconhecer o TXT destinado ao módulo de rescisão, preservando a exclusão do desligado no mensal. `app/folha/export.py:975-984`. |
+| Descrição do retrato | Identificar o TXT próprio de rescisão. `app/folha/retrato_folha.py:43`. |
+| LEI-DESLIGADO-NAO-TRAVA | Escrever o destino da HE pendente na nova porta. `app/folha/export.py:1372-1374`. |
+| Limite da etapa anterior | Autorizar a escrita rescisória e sua migration própria. `app/docs/CORTES.md:1966`, x_1 parte B. |
+
+## Provas antes de construir
+
+Matriz RED proposta, com a resposta esperada escrita antes do código:
+
+| Caso | Resposta esperada |
+|---|---|
+| col473, col726 | Jornada posterior fica fora das horas do recorte. A cauda legítima permanece pelo dia de início. |
+| col954 | O dia posterior fica fora do bloco de faltas. |
+| col909, col967, col924, col935 | A diferença de precisão tem causa demonstrada antes de fixar o valor esperado. |
+| col951 | O feriado tem origem e rubrica comprovadas antes de emitir seus 441 minutos divergentes. |
+| Pessoa sem código ou integração | Continua visível, com motivo de impedimento. |
+| Pessoa sem lavratura | Número indisponível, com encaminhamento à autoridade. |
+| Duas competências sem TXT | A anterior segue H12. |
+| Duas empresas com a mesma identificação Domínio de pessoa | Cada evento conserva a identidade da sua empresa. |
+| Duplo clique e emissão concorrente | Uma única participação na emissão. |
+| Cadastro alterado ou readmissão | Histórico preservado e episódio de desligamento identificado. |
+| Dia sem batida | Informativo, sem geração automática de falta. |
+
+Base: x_5, linhas individuais, L-085, L-095, L-097 e H12. `app/docs/LEIS.md:115-119`, `app/folha/export.py:54-60,1372-1404`.
+
+Propriedades fixas:
+
+- Cada linha de dinheiro corresponde à autoridade do recorte.
+- O arquivo conjunto equivale à reunião das emissões individuais válidas.
+- Todo registro de falta possui os filhos correspondentes e suas datas dentro do recorte.
+- O mesmo episódio não participa de duas emissões normais.
+- O registro da rescisão não altera K6, K10 ou a vigência mensal.
+- O mensal permanece idêntico antes e depois, incluindo elegibilidade e conteúdo linha a linha.
+
+Essas propriedades são propostas de aceite fundamentadas em `app/folha/export.py:215-221,266-309,670-708,804-859`, `app/folha/models.py:150-169`.
+
+Executar novamente a sombra das competências abertas com a fonte aprovada, registrar os minutos por competência e passar todos os arquivos pelo `validar_layout_dominio()`. O ensaio x_5 já passou com 210 linhas, usando M e faltas recortadas. A montagem final com D está [nao verificado]. [nao verificado]
+
+## Fatias e teto
+
+Proponho **duas fatias, com duas voltas de correção por fatia após a primeira leitura do verificador**.
+
+| Fatia | Entrega |
+|---|---|
+| B1 | Fonte comprovada, recorte, montagem compartilhada, persistência e emissão individual. |
+| B2 | Seleção multiempresa, arquivo conjunto, histórico e controle de duplicidade. |
+
+Arquivos previstos:
+
+- `app/folha/export.py`, `app/folha/models.py`, `app/folha/services/rescisao.py`.
+- Novo serviço de emissão rescisória em `app/folha/services/`.
+- `app/folha/views_rescisao.py`, `app/folha/urls.py`, `app/folha/retrato_folha.py` e templates da rescisão
+
+[truncado em 20000 de 22956 caracteres]
 
 ## 26/12 08:52 · sessao 4e0f5a4ec18c · CENTRAL-DE-ACAO-LISTA · censo · origem=Code
 
@@ -2090,15 +2418,4 @@ Uma predecessora encerrada sem pouso deixa de segurar a etapa pela exceção exp
 - Se a lavratura mensal de todos os desligados termina exatamente na demissão. O fechamento recebe a janela da competência, enquanto a posição de rescisão já utiliza o período até a demissão. `app/ponto/services/fechamento.py:875-892`, `app/folha/services/rescisao.py:103-108`. A paridade dos valores depende da medida solicitada em B. [nao verificado]
 - Aceitação pelo Domínio de arquivos de rescisão envolvendo múltiplas empresas e o estado atual dos pousos das predecessoras. [nao verificado]
 
-## 26/12 08:13 · sessao 05db9af4ad18 · CENTRAL-DE-ACAO-GAVETA · construtor · origem=Code
-
-RESUMO: achado | proximo: Code verificar RED e mutantes | onde: app/core/tests/navegador_com_portas.py:89
-E-1 — Busca pela fonte com manifesto invertido e retorno 404 para arquivo ausente ou caminho inválido.
-Guarda explícita em navegador_com_portas.py:97. Implementação interna do Django [nao verificado].
-E-2/E-3 — Laço simples, falhas identificadas pela casca e pedidos resumidos em texto. test_smoke_resolver_portas.py:92-124.
-E-5/E-6 — Geometria por seletor e 503 somente após POST. test_smoke_resolver.py:63-65 e 158-159.
-Outros dois percursos GPS injetam MAPA (test_smoke_resolver_portas.py:319 e 356). Diferenças dos demais JavaScript publicados [nao verificado]. [nao verificado]
-Mutantes propostos — restaurar STATIC_ROOT, subTest, mensagens com Pedido, seleção posicional e 503 antes do POST.
-Os três arquivos passaram na análise sintática. Suíte e mutantes [nao verificado]. [nao verificado]
-
-_7100 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7101 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
