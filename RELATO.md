@@ -1,3 +1,7 @@
+PAREI: ! CLEAR | espera Ronald
+
+PAREI: censo-HAIKU-OPERADOR-PERGUNTA | RESPONDIDA por censo fechado (18:05) -- o teste do portao rodou antes de o brief existir; construtor_v3b aceito e na fila de vaga
+
 RESPONDIDA por clear_auto (17:18 26/12, fila retomada pelo HANDOFF-SESSAO.md; antes dela o aval RETOMA-VAGA do Ronald, despachar toda obra com passo andavel): antes: PAREI: ! CLEAR | espera Ronald
 
 MEDIDA PARA O RONALD (17:29 26/12, EC141-PELO-CADASTRO-2612-1715, item (5)(b)): a pausa cadastrada so por duracao, que fica dentro do limite do dia, deixa de fora 33 minutos de hora extra na comp 12 (1 pessoa, 2 dias), 75 na comp 11 (2 pessoas, 2 dias) e 71 na comp 01 ate hoje (1 pessoa, 2 dias). Nada foi corrigido. Fora desse numero, na comp 12: 195 dias com batida incompleta e 36 em que o dia nao diz como a pausa foi cadastrada. Item (5)(a), semana de 14 a 20/12: 15 pessoas com a semana completa e 3164 minutos a pagar acima de 42h34, ja descontado o que saiu como hora extra, folga trabalhada ou feriado; mais 13 com batida incompleta que ja passavam disso em 21/12. As listas com nome, para o DP, estao em logs/EC141-JORNADA-42H-1012-1110/lista_dp_txt12/ (DP_1, DP_2 e DP_3)
@@ -19605,6 +19609,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**26/12 18:03:54 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:112d99eeaf (49 car., na trilha privada)
+
 **26/12 17:55:14 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:66931c1047 (262 car., na trilha privada)
 
 **26/12 17:32:23 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:d25fa278c9 (7870 car., na trilha privada)
@@ -24223,6 +24229,16 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 18:01 colhido CHAMADO-INTERNO-NA-GAVETA-DO-COLAB c1/host_v1/r.rc (17:58 rc=1): um selo vermelho, test_import_tardio_contra_o_ar: dois imports dentro de funcao (views_arquivar.py:203 e relatorios/views.py:1084) pedem chamados_do_colab, que o codigo no ar ainda nao tem. Os selos em ordem alfabetica ate ele passaram; os de depois nao rodaram
 - 18:01 colhido CHAMADO-INTERNO-NA-GAVETA-DO-COLAB c1/pouso_v1/r.rc (17:58 rc=2): o pouso nao abriu, por causa desse selo; nada foi ao ar
 - 18:01 DESPACHO CHAMADO-INTERNO-NA-GAVETA-DO-COLAB conserto do selo: subir os dois imports ao topo -> Codex construtor (construtor_c2); releitura do delta -> Codex; leitura final da arvore nova -> opus. VM reservada para a fatia 1 ate a bateria nova, pelo item (A5) do aval do sigilo
+- 18:03 colhido CHAMADO-INTERNO-NA-GAVETA-DO-COLAB construtor_c2/r.rc (18:02 rc=0): os dois imports subiram ao topo, duas linhas saem e duas entram; commit 40d837635 sobre o 454c6073a. Largados recorte com os 8 defeitos, suite inteira, releitura do Codex e bateria (c2/); leitura final da arvore nova pedida ao opus
+- 18:05 avais RETOMA-VAGA e COLHE-AUTO recebidos: colhido tudo e vagas na ordem. Estao armados construtor_e2 (fatia 2 do sigilo), construtor_v3 (GAVETA), construtor_txt12_l1 (EC141), construtor_v3b (conserto do HAIKU) e construtor_l2 (GESTAO). O Codex abre quando a bateria de selos da fatia 1 fechar: ela comecou 18:05 e a VM nao aceita os dois juntos
+- 18:05 colhido CENTRAL-DE-ACAO-GAVETA-ULTIMA-VOLTA-2612-1730 r.rc (18:04 rc=0): conferencia verde, 0 divergencias, 12 observacoes. O gravador recusou o recibo na 1a vez (rc=2, 18:03) porque a minha linha do PROMPTS nao trazia o nome da obra; corrigi a linha com o que o aval diz e o gravador conferiu a chamada real de novo
+- 18:05 colhido CHAMADO-INTERNO-NA-GAVETA-DO-COLAB c2/verif/r.rc (18:05 rc=0): releitura do conserto sem bloqueio, 4 itens de fila; o do contador (chamados_badge) vai para a fatia 2, os outros ja tem dona
+- 18:05 superado CHAMADO-INTERNO-NA-GAVETA-DO-COLAB construtor_e2/parado_1/r.rc (18:03 rc=3): fechou pelo recibo recusado; relancado as 18:05
+- 18:05 superado CENTRAL-DE-ACAO-GAVETA construtor_v3/parado_1/r.rc (18:03 rc=3): o mesmo; relancado as 18:05
+- 18:05 superado EC141-JORNADA-42H-1012-1110 construtor_txt12_l1/parado_1/r.rc (18:04 rc=9): parado por mim para refazer a ordem da fila; relancado as 18:05
+- 18:05 superado GESTAO-DE-CAMPO-PAGINA-UNICA construtor_l2/parado_1/r.rc (18:04 rc=9): o mesmo; relancado as 18:05
+- 18:05 superado HAIKU-OPERADOR-PERGUNTA p9/verif/r.rc (18:05 rc=9): parei a releitura antes de abrir. O checador do import tardio acusa 12 sitios no a753c1198 (views_ia.py, relatorios/views.py e um teste de ferias), que derrubariam a bateria do pouso; o conserto e so de forma, construtor_v3b, e a releitura vai no commit novo
+- 18:06 CHAMADO-INTERNO-NA-GAVETA-DO-COLAB fatia 1: leitura final APROVADA na arvore 4c1eb3920 (final/laudo_c2.md), sem bloqueio; c2/pouso_v1 largado, espera recorte, suite inteira e bateria verdes no mesmo commit. O 404 de quem comenta em chamado comum com ticket (detalhe.html:127) e de antes da obra e ja esta na CHAMADOS-NAO-LIDO-FORA-DA-TELA
 - 16:10 colhido, no ar: os selos sairam da VM as 16:09 e cinco pedidos ao Codex largaram: as duas conferencias, brief_v3a, o construtor da PWA e a sonda dos nao lidos
 - 04:21 CENTRAL-DE-ACAO-GAVETA: 8 dos 18 primeiros mutantes sobrevivem (a02, a04, a06, a07, a09, a10, b01, b03), a maioria de permissao: o codigo recusa, falta teste que prove, e o pronto do aval cobra a prova. A primeira leitura do verificador foi segurada antes de largar (superado CENTRAL-DE-ACAO-GAVETA p4/verif_v3/r.rc (04:21 rc=9)); com o placar dos 80, uma parte (k) so de testes no Codex, e so entao a leitura. Nao gasta volta do teto: a primeira leitura ainda nao houve.
 - 00:52 (26/12) DESPACHO CHEGOU-E-VIU-DOIS-PONTOS-2612-0055: conferencia -> Codex verificador (andando) | volta -> Codex construtor, em copia nova sobre a SUPERVISORES 0da974207 | verificador -> Codex | leitura final -> outro opus

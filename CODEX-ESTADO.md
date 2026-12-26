@@ -1,7 +1,121 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 17:35** · publicado em **26/12/2026 17:40** (UTC-3)
+> Ultima resposta processada: **26/12/2026 18:05** · publicado em **26/12/2026 18:06** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 18:05 · sessao 37698b08c96e · CHAMADO-INTERNO-NA-GAVETA-DO-COLAB · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 4 | commit 40d8376357048f091f49a96034ce730d0978d70b | proximo: repetir selo host, certificar recorte, defeitos plantados e suite inteira; leitura final opus | onde: app/chamados/views_arquivar.py:20
+
+**1. Conserto de forma.** Confirmado. Os hashes dos dois arquivos coincidem com os do x_9. Invertendo exclusivamente o deslocamento dos imports, reproduzi os dois hashes anteriores declarados no anexo. Mesmos nomes, mesmas funções, nenhuma outra linha nesses arquivos. `app/chamados/views_arquivar.py:20,203-208`, `app/relatorios/views.py:17,1083-1099`
+
+Nenhuma mudança no resultado das portas pela leitura estática. Execução nesta árvore [nao verificado].
+
+**2. Ciclo.** O caminho de carregamento termina em `janela_colab.py`, cujo único import de topo é `django.utils.timezone`. As dependências de modelos, fio e ponto permanecem dentro das funções. Nenhum ciclo introduzido pelas duas novas arestas. `app/config/urls.py:28-30`, `app/chamados/urls.py:2-4`, `app/relatorios/urls.py:3`, `app/chamados/services/janela_colab.py:15,40-71`
+
+**3. Import tardio.** O outro import acrescentado pela fatia, `_is_gestor`, aponta para função preexistente. O import de `ChamadoColaborador` aponta para modelo preexistente. O x_10 registra somente as duas ocorrências agora deslocadas. O checador examina imports dentro de funções. `app/relatorios/views.py:1084-1085`, `app/chamados/views.py:42`, `app/chamados/models.py:41`, `bin/import_tardio_contra_o_ar.py:64-81`
+
+Nenhuma terceira ocorrência identificada. Conferência independente contra o commit no ar [nao verificado]. [nao verificado]
+
+**4. Contratos da casa.** Nenhuma quebra identificada nos contratos examinados.
+
+- A16 conserva as fronteiras entre ponto e chamados. `app/core/tests/test_contract_direcao_a16.py:112-136`
+- Resolução dos imports examina tanto o topo quanto o interior das funções. `app/core/tests/test_contract_import_local_resolve.py:26-59`
+- Censo de buscas conserva uma ocorrência na gaveta e quatro em relatórios. `app/core/tests/test_contract_busca.py:39-43`, `app/chamados/views_arquivar.py:184`, `app/relatorios/views.py:785,853,901,960`
+- Censo de escrita do silêncio conserva o mesmo conjunto de operações. `app/chamados/tests/test_porta_arquivo_silencio.py:417-430`
+- Diagrama identifica consumidores pelo símbolo importado ou utilizado. `app/core/management/commands/gerar_diagrama.py:63-103`
+
+**5. Laudo x_8.** O julgamento permanece. O GET da mensagem conserva o redirecionamento inicial, o POST mantém a guarda e a gaveta e o anexo continuam usando o universo autorizado. `app/chamados/views.py:301-313`, `app/chamados/views_arquivar.py:207-219`, `app/relatorios/views.py:1093-1102`
+
+**Fila mantida, quatro itens**
+
+1. **Fatia 1:** comparação integral das respostas de interno e inexistente. `app/chamados/tests/test_chamado_interno_colab.py:139-168,229-265`
+2. **Fatia 2:** resolver a divergência de `chamados_badge`. `app/chamados/services/pergunta_no_app.py:145-161`
+3. **CHAMADOS-NAO-LIDO-FORA-DA-TELA:** destino da gaveta para comuns com ticket. `app/templates/chamados/partials/_meus_arquivados.html:29`, `app/chamados/views.py:389-391`
+4. **CHAMADO-INTERNO-NA-GAVETA-DO-COLAB:** investigar tickets compartilhados. `app/chamados/models.py:53,121`, `app/chamados/views.py:260-272`. Existência em produção [nao verificado].
+
+Certificação dos três verdes e repetição do selo host [nao verificado].
+
+## 26/12 18:03 · sessao e754f2f8ee51 · CENTRAL-DE-ACAO-GAVETA · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 12 | proximo: construir a ultima volta depois da fatia 2 do sigilo | onde: CLAUDE.md:214 [nao verificado]
+ITENS: i verde | ii verde | iii verde | iv verde | v verde | vi verde | ORDEM verde [nao verificado]
+
+## DIVERGENCIA
+
+Nenhuma regra viva não dispensada foi contrariada pelo aval. CLAUDE.md:31,214.
+
+## OBSERVACAO
+
+**1. (i) HE.** `recusar_he_em_lote` aceita cada item como `colab:data:minutos` e repassa os três valores à porta. Entretanto, os botões coletivos atuais da Gestão de HE usam `todos_sem_decisao=1`, que relê o retrato no POST. A afirmação do aval é correta quanto ao contrato da porta. app/ponto/views.py:567,581,623; app/templates/ponto/gestao_he.html:78,146.
+A cura cabe inteiramente na gaveta. Transportar os minutos apresentados por dia, conferir contra o retrato vigente e recusar individualmente as diferenças, preservando `recusar_em_lote` e seu escritor único. app/chamados/services/resolver_he.py:88,126 (x_6); app/ponto/portas/he.py:183,254,282.
+
+**2. (ii) Paginação.** Sim. As linhas `data-pessoa` permitem contar as pessoas restantes e os links `data-anterior` e `data-proxima` informam as páginas vizinhas da fotografia apresentada. app/templates/chamados/resolver.html:47,63,65.
+O item (9) conserva releitura individual, próximo caso, retirada da linha resolvida, pilulas pelo delta do servidor, próxima pessoa e oferta da página seguinte quando existir. Acrescentar a volta ao começo conforme a emenda. app/docs/CORTES.md:2049; x_1_aval.txt:6.
+A contagem das pessoas desta página respeita a unidade anunciada pela tela. app/docs/LEIS-UI.md:12-14.
+
+**3. (iii) Repetição.** A aceitação expressa da pessoa ainda com caso aberto resolve a exigência do B10. A pessoa efetivamente resolvida continua fora do universo vivo. x_1_aval.txt:7; app/chamados/services/resolver.py:37,55.
+
+**4. (iv) Componente.** Ambas as cascas incluem `_drawer_generico.html`. A dispensa do smoke manual antes do pouso nomeia expressamente a L-072. Permanecem os testes de navegador nas duas cascas e o selo de front. app/templates/base.html:416; app/templates/base_app.html:154; app/docs/LEIS.md:101; .claude/skills/front-ui/SKILL.md:15-16; x_1_aval.txt:8.
+
+**5. (iv) Censo dos chamadores produtivos na árvore disponível e nos anexos.**
+
+- Lista e casos da Resolver, abertura simples: app/templates/chamados/resolver.html:48; app/templates/chamados/partials/_resolver_pessoa.html:7,23 (árvore disponível).
+- Resolver da obra: `abrirPessoa` usa onload para atualizar lista, avisar e eventualmente abrir outra pessoa imediatamente. O clique do caso no espelho reabre diretamente. x_5_js_resolver_da_copia.html:117,133,436.
+- Ficha: `abrirPainelColab` consome a promessa para abrir a aba Espelho no retorno ao calendário. app/templates/core/_drawer_generico.html:114-120.
+- Raio-X da Central: ambos passam `__raiox_onload`, que instala cliques para fechar a gaveta e abrir o fio. app/templates/chamados/painel_gestao.html:654-667; app/templates/chamados/partials/_raiox_lente.html:5.
+- Editor da Folha: onload executa o script do editor contido no HTML recebido. app/templates/folha/_retrato_o_que_fazer.html:79-85.
+- Central e Arquivados, abertura simples: app/templates/chamados/painel_gestao.html:17,118,442; app/templates/chamados/meu_atendimento.html:45.
+- Holerite, abertura simples: app/templates/holerite/historico_lotes.html:7; app/templates/holerite/lista_dp.html:12; app/templates/holerite/_quadrinho_celula.html:17.
+- Supervisão, abertura e troca de dia sem callback: app/templates/core/partials/_supervisores_script.html:279; app/templates/core/partials/_painel_campo_abrir.html:1; app/templates/core/partials/_painel_campo_dia.html:6.
+- Férias, ausências, benefícios e troca, abertura simples: app/templates/ferias/lista.html:81; app/templates/ponto/ausencias.html:235; app/templates/colaboradores/beneficios_lista.html:86; app/templates/ponto/partials/_troca_de_plantao_botao.html:3.
+- Posto, abertura simples, inclusive troca direta para ficha da pessoa: app/templates/colaboradores/partials/_gaveta_posto_script.html:28; app/templates/colaboradores/partials/painel_posto.html:61.
+- Diagnósticos, abertura simples: app/templates/colaboradores/partials/_ps_linha.html:4; app/templates/colaboradores/partials/pendencias_disputa.html:10.
+- Folha, abertura simples: app/templates/folha/index.html:16,37; app/templates/folha/_retrato_barra.html:74; app/templates/folha/_retrato_lista.html:61; app/templates/folha/_retrato_raiox.html:70; app/templates/folha/_gestao_lista.html:10; app/folha/views_gestao.py:42.
+- Fechamento produtivo: backdrop, X, Escape e Raio-X antes do fio. Preservar o evento `drawer:fechou`, consumido pelo posto e pelo popover. app/templates/core/_drawer_generico.html:3,7,78,86; app/templates/chamados/painel_gestao.html:658; app/templates/colaboradores/partials/_gaveta_posto_script.html:266; app/static/js/popover-acao.js:174.
+
+Chamadores de teste: [nao verificado]
+- Abertura com espera: app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:252; app/ponto/tests/test_o10d_troca_no_navegador.py:76; app/colaboradores/tests/test_ui_vinculo_mostra_calendario.py:359; app/colaboradores/tests/test_volta_calendario_drawer.py:60.
+- Fechamentos e reaberturas: app/core/tests/test_smoke_supervisao_campo.py:156,172,295; app/core/tests/test_smoke_gaveta_do_posto.py:98,112,136,149,165,171; app/core/tests/test_smoke_resolver.py:58; app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:253,493; app/folha/tests/test_smoke_gestao_folha.py:82,85,110,114.
+
+**6. (iv) Cuidado na cura.** Nenhum chamador produtivo identificado precisa que uma abertura invalidada termine. A Resolver, entretanto, escreve aviso no corpo global pelo `.then`; precisa distinguir descarte de falha real. x_5_js_resolver_da_copia.html:117-134.
+Existem aberturas por fora do componente: os mapas escrevem título e corpo diretamente. A guarda deve reconhecer também a substituição do conteúdo de espera. app/static/js/geo-colab-map.js:35-42; app/templates/chamados/fio_colaborador.html:313-318; app/templates/chamados/painel_gestao.html:614-619.
+Outras escritas externas são Arquivados, posto e swaps HTMX. app/templates/chamados/partials/_busca_arquivados.html:70; app/templates/chamados/partials/_meus_arquivados.html:50; app/templates/colaboradores/partials/_gaveta_posto_script.html:143,180,231; app/templates/holerite/_lote_drawer.html:19; app/templates/ponto/partials/_troca_de_plantao.html:46.
+É necessário testar descarte tanto de sucesso quanto de erro atrasado e preservar o efeito do fechamento. app/templates/core/_drawer_generico.html:27-39,74-78.
+
+**7. (v) Resposta perdida.** Responder e Responder e encerrar passam por `processar_post_fio`; Cobrar passa por `cobrar_chamado`. app/docs/CORTES.md:2045,2047; app/chamados/services/fio.py:1080-1106; app/chamados/views_cobrar.py:24-64.
+Hoje timeout de 60 s, falha de conexão ou 5xx produzem resultado incerto; a releitura pode substituir o formulário por outro utilizável antes de o POST original terminar. x_5_js_resolver_da_copia.html:259,289,334.
+Cabe guardar a incerteza no navegador por pessoa, caso e ato, inclusive nas reaberturas, exigindo confirmação pelo diálogo da casa. app/templates/core/_dialogo.html:172; app/docs/LEIS-UI.md:90-91.
+A cobrança consulta a nota anterior, envia o push e depois grava a nota, sem trava que cubra o conjunto. O encaminhamento dessa porta para a obra posterior está expressamente autorizado. app/chamados/views_cobrar.py:43-64; x_1_aval.txt:9.
+
+**8. (vi) Registro confirmado.** A obrigação da batida sem localização já consta na CENTRAL-DE-ACAO-DEPOIS. app/docs/BACKLOG.md:3051; app/docs/CORTES.md:2192.
+
+**9. O QUE BLOQUEIA.** Compatível com os bloqueios de corrupção silenciosa, regressão, bug provado e entrega obrigatória. A dúvida material continua bloqueando. CLAUDE.md:166-175.
+
+**10. QUEM E COMO.** Codex construtor e verificador, RED, mutantes, inteira, bateria e opus final são compatíveis com o rito. A volta intermediária continua exigível. CLAUDE.md:150-154,175-178; app/docs/CORTES.md:2063; .claude/skills/cura-e-selos/SKILL.md:50-54.
+
+**11. ORDEM.** A regra permite juntar sequencialmente a gaveta sobre a main que recebeu o sigilo. Evitar construção simultânea no mesmo arquivo e certificar a árvore resultante. .claude/skills/raias-e-pouso/SKILL.md:34-45.
+Registro e Haiku deixam de esperar a gaveta por corte literal. Respeitar a janela do registro, seus pousos próprios e a exclusividade da bateria. CLAUDE.md:212-215; app/docs/LEIS.md:133,135; app/docs/CORTES.md:1462,1469; x_1_aval.txt:13.
+
+**12. Proibido e Pronto.** Compatíveis com origem, escritor único, escopo literal e preservação das permissões. Permanecem os casos de origem anteriores, os testes das portas e as recusas por permissão. CLAUDE.md:11-31,46-49; app/docs/CORTES.md:2054-2055.
+
+## NAO VERIFICADO
+
+- A árvore disponível contém a Resolver anterior. A identidade integral de f90b9637c, o censo de seus arquivos fora dos três anexos e o HTML exato da sua paginação anterior são [nao verificado].
+- O registro local dos três avais da tarde de 26/12, além do conteúdo fornecido em x_2, é [nao verificado].
+- Estado da fila, conclusão dos pousos precedentes, abertura da janela, conflitos efetivos da junção, execução dos testes e validação em produção são [nao verificado]. [nao verificado]
+
+## 26/12 18:02 · sessao 27bb8dc05daf · CHAMADO-INTERNO-NA-GAVETA-DO-COLAB · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir diff e repetir selo | onde: app/chamados/views_arquivar.py:20
+
+- Import de `meus_arquivados` movido para o topo. app/chamados/views_arquivar.py:20.
+- Import de `baixar_espelho_followup` movido para o topo. app/relatorios/views.py:17.
+- Ciclo de import descartado por leitura estática. Os carregadores estão em app/chamados/urls.py:4 e app/relatorios/urls.py:3. A dependência importa somente `django.utils.timezone` no topo, em app/chamados/services/janela_colab.py:15.
+- Diff conferido byte a byte, exclusivamente duas linhas removidas e duas inseridas. Sintaxe válida nos dois arquivos. app/chamados/views_arquivar.py:20, app/relatorios/views.py:17.
+- RED fornecido em x_2. Mutantes: devolver cada import à respectiva função. Selo e suíte aguardam certificação pelo Code [nao verificado]. bin/tests/test_import_tardio_contra_o_ar.sh:2.
+
+LEI-AKITA: origem=app/chamados/services/janela_colab.py:49, testemunha=app/docs/LEIS.md:60, RED=bin/tests/test_import_tardio_contra_o_ar.sh, quem-mais-le=app/chamados/views.py:26, juizes novos=0, padrao=Single Source of Truth
 
 ## 26/12 17:35 · sessao 82109cbab222 · GESTAO-DE-CAMPO-PAGINA-UNICA · construtor · origem=Code
 
@@ -1760,71 +1874,4 @@ Nenhuma regra viva contrariada sem dispensa expressa. O corte do Ronald vale com
 - Registro dos cinco avais recentes de 26/12 ausentes do CORTES da cópia, considerados pelos anexos fornecidos. [nao verificado]
 - Conteúdo integral da candidata, execução original da prova da VM, disponibilidade atual da VM e futuros recibos de pouso. [nao verificado] [nao verificado]
 
-## 26/12 17:00 · sessao e9b102bcec83 · CHAMADO-INTERNO-NA-GAVETA-DO-COLAB · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 9 | proximo: abrir fatia 2 na vez do A5 | onde: app/chamados/services/pergunta_no_app.py:145
-
-**DIVERGENCIA**
-
-Nenhuma. O corte resolve integralmente o A2, inclusive a restrição anterior sobre as chaves de `/api/me/`. CLAUDE.md:211-215; app/docs/CORTES.md:1875-1882; x_1_aval.txt:1.
-
-**OBSERVACAO**
-
-1. A conta de chamados não lidos é única nos dois kernels. app/chamados/services/pergunta_no_app.py:145-161; app/api/views.py:323-327; app/api/views_core.py:309-313.
-2. Responder DP mantém precedência e conta independente. O Pronto sobre desaparecer a bolinha refere-se à bolinha vermelha, na ausência de perguntas pendentes. app/chamados/services/pergunta_no_app.py:143-156.
-3. O GET de chamados do app conta mensagens não lidas por chamado separadamente. app/api/views.py:1112-1137.
-4. Meu Atendimento conta chamados não lidos por aba e total; os cartões também verificam mensagens individualmente. app/chamados/views.py:698-745; app/templates/chamados/partials/_card_atendimento.html:53-61.
-5. O painel administrativo lê a mesma bolinha. Sua aba Mensagens tem outra soma; a Central conta mensagens do colaborador para o DP. app/colaboradores/views.py:1166-1170; app/templates/colaboradores/partials/painel_colaborador.html:39,196; app/chamados/services/painel.py:364-371.
-6. Dashboard atual e Android 35 exibem Avisos pela conta de perguntas; Chamados segue sem número. O template antigo ainda referencia `chamados_nao_lidos`. app/core/views.py:253-273; app/api/painel_do_app.py:49-50; app/templates/core/dashboard_colaborador.html:90-91.
-7. O context processor conta fila de chamados, com autoridade própria dessa finalidade. app/core/context_processors.py:59-90,185-189.
-8. IMPACTO confere com o anexo, 41 chamados de 40 pessoas, portanto até 40 colabs. A alteração restrita tem 0 min e nenhuma competência. x_4_nao_lidos_por_motivo.md:11; app/chamados/services/pergunta_no_app.py:145-161.
-9. Proibido e Pronto cabem juntos na fatia 2, preservando o universo dos comuns e reutilizando a exclusão dos internos. A vez do A5 é válida. app/chamados/services/janela_colab.py:30-37; CLAUDE.md:211-215; x_2_aval_que_este_responde.txt:6-9.
-
-**NAO VERIFICADO**
-
-- Produção, quantidade efetiva de bolinhas vermelhas afetadas, código nativo, vagas e cruzamentos das cópias vivas. [nao verificado]
-- Registro dos dois cortes de 26/12 à tarde na cópia. Considerados pelos anexos fornecidos. [nao verificado]
-
-## 26/12 16:57 · sessao c7341a67e07c · CHAMADO-INTERNO-NA-GAVETA-DO-COLAB · construtor · origem=Code
-
-RESUMO: verde | bloqueia 0 | proximo: Code certificar recorte e mutantes | onde: app/chamados/views.py:248
-
-- Detalhe por ticket volta a ter o redirecionamento local como primeiro `if`, preservando a recusa 404. `app/chamados/views.py:253`.
-- Detalhe local passa a classe ao `get_object_or_404` para gestores e o universo do titular para os demais. `app/chamados/views.py:389`.
-- Teste novo cobre os seis módulos internos e chamados comuns, exigindo 404, ausência de gravação e nenhuma chamada ao GLPI. `app/chamados/tests/test_chamado_interno_colab.py:185`.
-- Mutantes propostos: substituir o universo filtrado pelo queryset irrestrito no detalhe por ticket e pela classe irrestrita no detalhe local. A morte dos mutantes está [nao verificado].
-- Os dois testes vizinhos permanecem intactos. `app/core/tests/test_selo_volta_ao_contexto.py:608`, `app/ponto/tests/test_saida_noturna_c48_sem_banco.py:243`.
-- Sintaxe conferida em memória e diff restrito aos dois arquivos autorizados. Suíte e caso 4389 pela porta real [nao verificado]. [nao verificado]
-
-LEI-AKITA: origem=app/chamados/services/janela_colab.py:49, testemunha=universo acessível ao titular, RED=app/chamados/tests/test_chamado_interno_colab.py:185, quem-mais-le=app/chamados/views.py:251,390, juizes novos=0, padrao=juiz unico.
-
-## 26/12 16:45 · sessao 72b43bb89b8c · PWA-CIRCULO-TEXTO-INTERVALO · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 2 | commit d641278ccefdd3a7bf6d86e991a7a67357b1b9d0 | proximo: conferir fonte ampliada | onde: app/core/tests/test_circulo_de_bater_geometria.py:22
-
-**1. Caso de origem**
-
-- A cura limita o texto a 104 px, centraliza e preserva a fonte de 15 px e o círculo de 132 px. `app/templates/core/dashboard_colaborador_v2.html:32-38`
-- As três frases possíveis estão cobertas nas larguras de 360 e 412 px, nas duas telas. A execução fornecida passou. `app/ponto/services/tela_de_bater.py:29-33` · `x_4_testes_e_defeitos.txt:1`
-
-**2. Regressões**
-
-- O diff preserva destino do clique, nome acessível, cores e autoridade do texto. `app/templates/core/dashboard_colaborador_v2.html:31-38`
-- A aparência no aplicativo nativo permanece [nao verificado].
-
-**3. Qualidade do teste** [nao verificado]
-
-- Mede geometria real no Chromium, com os quatro cantos de cada linha dentro do raio útil. `app/core/tests/test_circulo_de_bater_geometria.py:27-43,121-131`
-- RED e mutantes de centralização, fonte menor e linha única falharam. As mensagens individuais das falhas estão [nao verificado]. `x_4_testes_e_defeitos.txt:2-7`
-- O relógio das views está fixado. `app/core/tests/test_circulo_de_bater_geometria.py:98-103`
-- **Fila 1:** a sonda varia a família tipográfica, mas não amplia a fonte nem confirma qual fonte foi efetivamente utilizada. Também não verifica visibilidade ou recorte por ancestrais. `app/core/tests/test_circulo_de_bater_geometria.py:22-55`
-
-**4. Leis e demais leitores**
-
-- Nenhuma nova infração às LEIS-UI identificada no diff. A autoridade única do texto continua preservada. `app/docs/LEIS-UI.md:23-29` · `app/ponto/services/tela_de_bater.py:29-33`
-- O segundo template foi medido e passou. Ambos estendem literalmente `base.html`. `app/templates/ponto/bater_ponto_v2.html:1,116` · `app/templates/core/dashboard_colaborador_v2.html:1` · `x_4_testes_e_defeitos.txt:1`
-- **Fila 2:** infração preexistente à L10 pelos emojis de câmera e localização, fora do círculo. `app/docs/LEIS-UI.md:120-121` · `app/templates/ponto/bater_ponto_v2.html:90,98`
-
-Hash conferido independentemente [nao verificado]. A cópia não contém metadados Git acessíveis. Nenhum teste foi reexecutado. [nao verificado]
-
-_7197 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7200 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
