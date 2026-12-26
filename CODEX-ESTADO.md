@@ -1,7 +1,34 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 09:22** · publicado em **26/12/2026 09:22** (UTC-3)
+> Ultima resposta processada: **26/12/2026 09:22** · publicado em **26/12/2026 09:27** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 09:22 · sessao d39d508bee5b · HAIKU-OPERADOR-PERGUNTA · construtor · origem=Code
+
+RESUMO: achado | proximo: integrar lote A e mensageria, executar REDs e mutantes pelo Code | onde: app/core/ia_catalogo.py:119
+
+| Decisão | Cura, RED e mutante |
+|---|---|
+| P-1 | Pedido canônico e continuidade explícita. `app/core/views_ia.py:903,1051`. RED: `test_continuidade_das_mesmas_pessoas_sem_novo_desempate`, linha 278. Mutante: reutilizar escolhas em pergunta independente ou guardar período relativo. |
+| P-2 | CPF resolvido retirado dos novos parâmetros e do histórico da consulta. `app/core/views_ia.py:73,921,1032`. RED: `test_cpf_resolvido_no_pedido_canonico_e_no_arquivo`, linha 299. Mutante: restaurar pedido cru ou CPF no histórico. |
+| P-3 | Recusa auditada e preservação da resposta de capacidade ausente. `app/core/views_ia.py:1057,1062`. REDs: `test_pedido_torto_e_fora_catalogo`, linha 383, e `test_capacidade_ausente_preserva_texto_e_motivo_do_chat`, linha 506. Mutante: retirar auditoria ou substituir texto antigo. |
+| P-4 | Envelope inválido recebe `servico_fora`. `app/core/views_ia.py:1045`. RED: `test_envelope_invalido_e_pedido_vazio`, linha 491. Mutante: retirar validação ou ignorar `{}`. |
+| P-5 | Reconhecimento de relatório lê os verbos do intake. `app/core/intake.py:167,212`. RED: `test_todos_os_verbos_de_acao_com_anexo`, linha 515. Mutante: restaurar a expressão regular anterior. |
+| P-6 | Recusas antecipadas de arquivo auditadas. `app/relatorios/views.py:1548`. REDs: `test_acao_retirada_antes_do_clique`, linha 180, e `test_chave_de_outro_usuario_anonimo_e_metodo`, linha 223. Mutante: suprimir `recusar`. |
+| P-7 | Conselho e PDF acima de 3.000 linhas entregues pelo gerador existente. `app/relatorios/views.py:1570`. REDs: linhas 295 e 318 de `test_ia_catalogo_arquivo.py`. Mutante: restaurar bloqueio de conselho ou teto. |
+| P-8 | Neutralização textual na fronteira CSV do catálogo. `app/relatorios/views.py:1515`. REDs: linhas 340 e 350 de `test_ia_catalogo_arquivo.py`. Mutante: passar células diretamente ao gerador ou transformar número negativo em texto. |
+| P-9 | Histórico do catálogo em memória, descarte do legado com botão e restauração das respostas anteriores. `app/templates/core/_copiloto.html:144,155,214`. REDs: linhas 266 e 369 de `test_smoke_clique_ia_perguntar.py`. Mutante: persistir pergunta, resposta ou botão do catálogo. |
+| P-10 | Links entregues pelo JSON e renderizados com validação local e rótulo textual. `app/core/views_ia.py:937`, `app/templates/core/_copiloto.html:198`. REDs: `test_ia_catalogo_chat.py:529`, `test_smoke_clique_ia_perguntar.py:232`. Mutante: omitir links ou aceitar URL externa. |
+| P-11 | C1, C2 e C3 montados pela porta real de arquivo. `app/core/tests/test_ia_catalogo_arquivo.py:428,467,487`. Mutante: omitir uma tabela, perder o período próprio ou ignorar o filtro. |
+| P-12 | Revisados os testes que exigiam restaurar botão, reutilizar escolha implicitamente e recusar PDF grande ou conselho. `app/core/tests/test_smoke_clique_ia_perguntar.py:369`, `app/core/tests/test_ia_catalogo_chat.py:278`, `app/core/tests/test_ia_catalogo_arquivo.py:295,318`. Mutantes correspondentes acima. |
+
+**Achado de integração P-8:** a BASE converte números em texto em `app/core/ia_catalogo.py:119,706`. O lote A precisa conservar o tipo numérico na projeção das tabelas para distinguir `-5` numérico de `"-5"` textual. Dependência comunicada.
+
+**Pendência P-2:** sessões gravadas antes da implantação podem conter pedidos crus. O transporte do estado anterior está em `app/core/views_ia.py:1032`. A migração dessas sessões permanece pendente.
+
+**LEI-AKITA:** origem=portas do chat, arquivo e navegador; testemunha=catálogo; RED=testes acima; quem-mais-le=mensageria e Gerador; juízes novos=0; padrão=Single Source of Truth. [nao verificado]
+
+Alterações restritas aos oito arquivos autorizados. Sintaxe Python e `git diff --check` conferidos. REDs, mutantes, Chromium e suite [nao verificado], conforme o rito determinado. [nao verificado]
 
 ## 26/12 09:22 · sessao fc7f625d9510 · CENTRAL-DE-ACAO-GAVETA · construtor · origem=Code
 
@@ -2226,91 +2253,4 @@ Achados críticos:
 
 Aceitação pelo Domínio e dados efetivos de produção [nao verificado].
 
-## 26/12 08:21 · sessao 42afbb6f2640 · FOLHA-GESTAO-ETAPA-2 · leitura · origem=Code
-
-RESUMO: achado | proximo: decisao do Ronald sobre os dois atalhos | onde: app/ponto/urls.py:32-36
-
-## 1. A contagem procurou nas rotas certas?
-
-**Sim.** As duas rotas são:
-
-- `/ponto/fechamento/recalcular/` — `app/config/urls.py:29`, `app/ponto/urls.py:32`.
-- `/ponto/fechamento/reavaliar-vazios/` — `app/config/urls.py:29`, `app/ponto/urls.py:36`.
-
-Há outras formas de executar operações relacionadas.
-
-| Porta | O que faz | Fonte |
-|---|---|---|
-| Recalcular no painel lateral | Link para a mesma rota, por GET. A view exige POST e redireciona o GET. | `app/templates/ponto/partials/painel_fechamento.html:116`, `app/ponto/views.py:1256` |
-| Reabrir colaborador | Retira a aprovação individual e registra `reabrir_fech_colab`. | `app/ponto/views.py:1475-1484` |
-| Reabrir período | Reabre os fechamentos aprovados da competência. | `app/ponto/services/fechamento.py:1816-1835` |
-| Comando `recalcular_fechamento` | Recalcula por competência, empresa ou colaboradores selecionados, com `--apply`. | `app/ponto/management/commands/recalcular_fechamento.py:111-131` |
-| Gerar TXT | Executa a apuração em memória antes de montar o arquivo. | `app/folha/views.py:204-212` |
-
-### Quem recalcula automaticamente
-
-- Batidas, alterações de células, decisões de HE, folgas e respostas validadas. `app/ponto/registro_batida.py:274-284`, `app/ponto/portas/celula.py:1621-1634`, `app/ponto/portas/he.py:249-250`, `app/chamados/services/validacao.py:637-638,864-865`.
-- O cron `gerar_celulas`, às 05:50, recalcula os colaboradores tocados. `app/config/crons.py:467`, `app/ponto/portas/celula.py:1715-1716`.
-- A fila `EventoCelula` também executa recálculos decorrentes de regeneração, com consumidor a cada minuto. `app/config/crons.py:429`, `app/chamados/reconciliador.py:1744-1770`.
-
-**Desde quando:** o aval de 27/09/2026 estabeleceu o recálculo por evento. O relato de 28/09 registra sua entrada em funcionamento. `app/ponto/services/fechamento.py:2295-2305`, `app/docs/RELATO-ARQUIVO.md:4801-4817`.
-
-O botão continua oferecendo recálculo integral sob demanda. O caminho automático admite falhas e vetos de competências guardadas. `app/ponto/services/fechamento.py:2408-2425,1599-1627`. A atualização efetiva de todos os números em produção hoje permanece [nao verificado].
-
-## 2. Contagem e limites das fontes
-
-| Fonte | Recalcular | Reavaliar vazios |
-|---|---:|---:|
-| Acesso, 19 a 26/12/2026, até 08:18 | 0 chamadas | 0 chamadas |
-| Auditoria, últimos 30 dias até 26/12 | Sem ação própria | 0 registros |
-| Auditoria, 21/04 a 26/12/2026 | Sem ação própria | 1 registro, em 31/07 às 21:28, P1 |
-
-Números dos anexos x_2 e x_3 fornecidos. Conferência direta dos registros de produção [nao verificado].
-
-**Registro de acesso**
-
-- Guarda sete dias rotacionados, mais o arquivo corrente. `app/core/management/commands/rotacionar_access_log.py:31-32,63-78`.
-- Registra método, rota e resposta HTTP, incluindo chamadas recusadas que chegaram ao Gunicorn. O status HTTP sozinho não comprova que houve recálculo ou reabertura. `app/gunicorn.conf.py:48-49`, `app/gunicorn.core.conf.py:40-41`, `app/ponto/views.py:1420-1448`.
-- Escapam os cliques cancelados antes do envio, os comandos e os recálculos internos. `app/templates/ponto/fechamento.html:91-109`, `app/config/crons.py:1239-1249`.
-- A janela pega o corte padrão da competência, dia 20/12, mas termina na manhã do dia 26. O corte efetivo de cada empresa e a cobertura da semana real de processamento da folha estão [nao verificado]. `app/ponto/janelas.py:25-33,52-69`.
-- O extrato informa três linhas fora do formato e somente uma abertura bem-sucedida da tela antiga. Anexo x_2 [nao verificado].
-
-**Auditoria**
-
-- Reavaliar vazios registra uma linha por lote com resultado. Uma tentativa recusada ou sem aprovados vazios retorna antes do registro. `app/ponto/views.py:1419-1456`.
-- Uma falha na própria gravação da auditoria também pode deixar a operação sem registro. `app/core/auditoria.py:16-25`, `app/core/observ.py:94-110`.
-- Recalcular chama diretamente o serviço e retorna o resultado, sem ação própria de auditoria. `app/ponto/views.py:1254-1281`.
-
-### Outros rastros do Recalcular
-
-| Rastro | O que permite contar |
-|---|---|
-| `ponto.log` | Recálculos por evento, falhas, avisos de exportadas e vetos. Cobertura parcial do serviço. `app/config/settings/saas.py:160-181`, `app/ponto/services/fechamento.py:769-775,2415-2425` |
-| `FechamentoMensal.derivado_em` | Última apuração de cada pessoa e competência. O carimbo é sobrescrito a cada derivação. `app/ponto/models.py:459-469`, `app/ponto/services/fechamento.py:1452` |
-| `DiaPago.evento_origem` | Registros lavrados pelo serviço comum. O rótulo abrange os diferentes chamadores. `app/ponto/models.py:381-385`, `app/ponto/services/fechamento.py:1506` |
-| `EventoCelula` | Pedidos de recálculo da regeneração e respectivas baixas, inclusive vetos definitivos. Eventos processados têm retenção de sete dias. `app/escala/models.py:2022-2028`, `app/chamados/reconciliador.py:1543,1740,1764-1766` |
-| `/app/logs/recalculo/` | Arquivos de antes/depois das execuções do comando. `app/ponto/management/commands/recalcular_fechamento.py:233-243` |
-
-Nenhum desses rastros permite reconstruir com precisão o total histórico de cliques no botão. Seus números em produção estão [nao verificado].
-
-## 3. Ações parecidas na auditoria
-
-| Ação | Registros em 30 dias (x_3) | Origem no código |
-|---|---:|---|
-| `recalculo_barrado_guarda` | 82 | Veto do serviço compartilhado pelo botão, eventos, comandos e regenerações. Também pode vir de `DiaPago`. `app/ponto/services/fechamento.py:30-36,1599-1627`, `app/ponto/services/dia_pago.py:522-533` |
-| `fechamento_recusado` | 1.514 | Recusas de encerramento de chamados, como dia ainda furado, pergunta viva ou conversa pendente. `app/chamados/models.py:449-484,760-783,858-865` |
-| `fechamento_por_dedup` | 16 | Encerramento de chamado duplicado quando outra cobrança do mesmo dia permanece viva. `app/chamados/models.py:747-750,841-854` |
-
-As três contagens são as fornecidas no x_3. A origem individual das 82 recusas de recálculo e sua distribuição por chamador estão [nao verificado].
-
-## 4. Texto para o Ronald
-
-De 19 a 26/12, até 08:18, tivemos zero chamadas aos dois botões no registro de acesso. (x_2, [nao verificado])  
-Esse registro guarda sete dias mais o dia corrente e deixa de fora os recálculos automáticos. (`app/core/management/commands/rotacionar_access_log.py:31-32`, `app/config/crons.py:1239-1249`)  
-Na auditoria, Reavaliar teve zero registros em 30 dias e um desde 21/04, em 31/07. (x_3, [nao verificado])  
-A auditoria deixa de fora tentativas sem resultado e Recalcular não tem registro próprio. (`app/ponto/views.py:1280-1281,1445-1456`)  
-Desde 28/09, o recálculo também acontece automaticamente conforme os fatos mudam. (`app/docs/RELATO-ARQUIVO.md:4816-4817`)  
-O uso em outras semanas e a cobertura do fechamento efetivo de todas as empresas estão [nao verificado].  
-**Você quer trazer os dois atalhos para a Folha nova, trazer apenas um ou manter ambos na tela antiga?**
-
-_7103 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7104 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
