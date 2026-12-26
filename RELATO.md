@@ -1,3 +1,5 @@
+RESPONDIDA por Ronald (18:22 26/12, /clear feito e "segue", retomada pelo HANDOFF-SESSAO.md): antes: PAREI: ! CLEAR | espera Ronald
+
 RESPONDIDA por Ronald (18:17 26/12, /clear feito e "segue", retomada pelo HANDOFF-SESSAO.md): antes: PAREI: ! CLEAR | espera Ronald
 
 RESPONDIDA por clear_auto (18:12 26/12, clear feito, fila retomada pelo HANDOFF-SESSAO.md): antes: PAREI: ! CLEAR | espera Ronald
@@ -24247,6 +24249,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 18:12 DESPACHO IMPORT-TARDIO-ANTES-DA-VM-2612-1815: conferencia do aval -> Codex verificador, abre quando a bateria viva fechar | caso de origem e rodada unica do item (4) -> lancador na VM, sem agente, atras da conferencia verde e da bateria. O caso de origem usa o 49a1e6b18 como o que esta no ar, porque o pouso da fatia 1 entra logo depois da bateria e com ele no ar o 454c6073a sairia sem acusacao
 - 18:17 retomada pelo HANDOFF-SESSAO.md depois do /clear; CLEAR do topo marcado RESPONDIDA
 - 18:17 colhido GESTAO-DE-CAMPO-PAGINA-UNICA l1/volta/r.rc (18:16 rc=1): suite inteira do lote 1 em 4da5b2004, 22109 testes, 4 falhas, todas as quatro ja conhecidas do recorte: os dois testes novos cobram o nome da coluna no ORDER BY e o Django escreve a posicao dela (test_porta_posto_supervisor.py:163 e test_ligacao_conta.py:434, usado por tres testes). Nenhuma outra falha. O conserto ja esta no pedido do lote 2; a suite inteira volta a rodar no commit dele
+- 18:19 HAIKU-OPERADOR-PERGUNTA: as provas do conserto dos imports ficaram prontas para largar assim que o Codex entregar (recorte, 25 defeitos e releitura), e o checador do import tardio entrou antes da bateria no lancador do pouso dela, como manda o aval das 18:12
+- 18:22 retomada pelo HANDOFF-SESSAO.md depois do /clear; CLEAR do topo marcado RESPONDIDA. Nada a colher; em voo a bateria, a suite inteira e o recorte da fatia 1 do CHAMADO-INTERNO, com o pouso atras, e cinco construtores na fila do Codex
 - 16:10 colhido, no ar: os selos sairam da VM as 16:09 e cinco pedidos ao Codex largaram: as duas conferencias, brief_v3a, o construtor da PWA e a sonda dos nao lidos
 - 04:21 CENTRAL-DE-ACAO-GAVETA: 8 dos 18 primeiros mutantes sobrevivem (a02, a04, a06, a07, a09, a10, b01, b03), a maioria de permissao: o codigo recusa, falta teste que prove, e o pronto do aval cobra a prova. A primeira leitura do verificador foi segurada antes de largar (superado CENTRAL-DE-ACAO-GAVETA p4/verif_v3/r.rc (04:21 rc=9)); com o placar dos 80, uma parte (k) so de testes no Codex, e so entao a leitura. Nao gasta volta do teto: a primeira leitura ainda nao houve.
 - 00:52 (26/12) DESPACHO CHEGOU-E-VIU-DOIS-PONTOS-2612-0055: conferencia -> Codex verificador (andando) | volta -> Codex construtor, em copia nova sobre a SUPERVISORES 0da974207 | verificador -> Codex | leitura final -> outro opus
