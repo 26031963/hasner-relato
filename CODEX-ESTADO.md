@@ -1,7 +1,122 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 07:13** · publicado em **26/12/2026 07:13** (UTC-3)
+> Ultima resposta processada: **26/12/2026 07:36** · publicado em **26/12/2026 07:35** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 07:36 · sessao 36d494946b12 · HAIKU-OPERADOR-PERGUNTA · construtor · origem=Code
+
+RESUMO: verde | proximo: certificar RED, mutante e suíte | onde: app/core/ia_catalogo.py:644
+- H-1. Períodos derivados de `hoje`, preservando conteúdo e ordem em 26/12/2026. `app/core/ia_catalogo.py:644`
+- H-2. Novo teste cobre dezembro e março, incluindo `resolver_periodo`. `app/core/tests/test_ia_catalogo.py:1043`
+- RED isolado observado. Mutante que restaura a lista fixa morreu pela presença de 2026 em março. `app/core/tests/test_ia_catalogo.py:1054`
+- H-3. Retorno direto de `str(valor)` no `except`. `app/core/ia_catalogo.py:133`
+- H-4. Situações filtradas por compreensão, preservando a ordem. `app/core/ia_catalogo.py:39`
+- H-5. Clone integral do template do ícone antes do texto. `app/templates/core/_copiloto.html:181`
+- H-6. Censo atualizado para o nome plural, com igualdade conferida nos dois sentidos. `app/core/censo_pergunta2.py:52`
+- H-7. Quatro entradas acrescentadas em ordem alfabética. Censo conferido, sem outras movimentações. `app/core/tests/test_medida_turno_do_par.py:372,448`
+- H-8. Contratos preservados. Suíte e equivalência integral da resposta [não verificado]. [nao verificado]
+- Nenhuma outra ocorrência nova encontrada no diff de produção do app. O `except-pass` de `app/relatorios/views.py:1387` é anterior à obra e consta na lista legada em `app/ponto/tests/test_contract_no_except_pass.py:42`.
+
+## 26/12 07:35 · sessao d9aa74fbdccb · CENTRAL-DE-ACAO-GAVETA · construtor · origem=Code
+
+RESUMO: achado | proximo: juntar os lotes, certificar os REDs e conferir D-9 | onde: app/ponto/services/gestao_he.py:66
+
+## B6 — Conteúdo do caso
+
+- Respostas e datas das perguntas seguem a identidade do chamado pelo `chamado_que_lista`. O GPS mostra as notas do colaborador e a quantidade de ocorrências. A proposta de escala exige que o chamado aberto esteja entre os resolvidos pela proposta. `app/chamados/services/resolver.py:187,225` e `app/chamados/services/resolver_caso.py:213,266`.
+- A consulta de HE decidida respeita o recorte recebido. `app/chamados/views_resolver.py:213`.
+
+**REDs e mutantes**
+
+- Retirar a guarda da identidade da pergunta. Deve voltar a resposta indevida. `app/chamados/tests/test_resolver_gaveta.py:22`.
+- Retirar a conversa ou a quantidade de ocorrências do GPS. `app/chamados/tests/test_resolver_gaveta.py:37`.
+- Retirar a conferência de `chamados_resolvidos`. A proposta real passa a aparecer no outro chamado. `app/chamados/tests/test_resolver_gaveta.py:48`.
+- Retirar as guardas de lado, motivo ou recorte da HE decidida. `app/chamados/tests/test_resolver_gaveta.py:74`.
+
+Consumidores reutilizados: fio e propositor. `app/chamados/services/fio.py:98` e `app/chamados/services/proposta_no_fio.py:72`.
+
+## B8 e D-3 — Espelho e troca
+
+- O calendário aberto pela troca recebe a origem da Resolver e carrega no espelho. Chamados fora do filtro viram texto. `app/templates/ponto/partials/_troca_de_plantao.html:46`, `app/templates/chamados/partials/_resolver_pessoa.html:150,153` e `app/templates/colaboradores/partials/_calendario_grade.html:121`.
+- A guarda de cobrança e as permissões adicionais F1A são aplicadas no contexto da Resolver. `app/colaboradores/views.py:2241` e `app/templates/ponto/partials/_veredito_dia.html:62`.
+
+**REDs e mutantes**
+
+- Restaurar o alvo antigo do calendário da troca. `app/chamados/tests/test_resolver_gaveta.py:160`.
+- Suprimir o texto do chamado fora do filtro. `app/chamados/tests/test_resolver_gaveta.py:172`.
+- Retirar a guarda de cobrança ou de cada ação F1A. `app/chamados/tests/test_resolver_gaveta.py:185`. As opções F1A adicionais são fornecidas ao contexto do teste porque o gerador atual oferece `validar_hora`. `app/colaboradores/services/calendario.py:107`.
+
+Consumidores compartilhados: ficha, calendário e troca. A comparação textual dos ramos legados conservou o código-fonte byte a byte. Equivalência do HTML renderizado [nao verificado].
+
+## B9 — Contadores e decisões concorrentes
+
+- A abertura pela linha envia o retrato assinado. A releitura atualiza os contadores e retira a linha vazia. `app/templates/chamados/resolver.html:52` e `app/templates/chamados/partials/_js_resolver.html:59,106`.
+- A atualização após o POST continua mesmo quando a seção saiu do DOM. A troca de pessoa permanece respeitada. `app/templates/chamados/partials/_js_resolver.html:150`.
+- A retirada de uma pessoa e os atos de alcance coletivo deixam visível o aviso com **Atualizar a lista**. A escolha foi conservar esse aviso enquanto a lista estiver aberta. `app/templates/chamados/partials/_js_resolver.html:10,106,245,381`.
+
+**RED e mutante:** retirar `contados` do endereço inicial. A abertura do chamado encerrado por outro admin perde a diferença. `app/chamados/tests/test_resolver_gaveta.py:117`.
+
+O comportamento durante o POST requer Chromium [nao verificado].
+
+## B10 — Paginação
+
+O endereço seguinte usa um marco assinado pela ordenação da pessoa e pelas identidades já exibidas. Isso também evita repetir uma pessoa cujo primeiro caso mudou de posição. O endereço com `pagina=` continua atendido. `app/chamados/views_resolver.py:151-174`.
+
+**REDs e mutantes**
+
+- Restaurar a paginação por deslocamento. A passagem das 101 pessoas falha após saírem 30 ou 50. `app/chamados/tests/test_resolver_gaveta.py:128`.
+- Retirar a exclusão das pessoas já exibidas. A pessoa deslocada reaparece na página seguinte. `app/chamados/tests/test_resolver_gaveta.py:146`.
+
+## B11 — Desenho e espera
+
+- Cabeçalho com quantidade, posto, escala e período. Espelho responsivo ao lado da decisão. `app/templates/chamados/partials/_resolver_pessoa.html:9,153`.
+- Espera das pílulas e indicação de gravação. `app/templates/chamados/partials/_js_resolver.html:230,343,365`.
+- Datas cobertas pela ausência acompanhadas do trabalho ou folga, lidos da grade. `app/chamados/services/resolver_caso.py:157` e `app/templates/chamados/partials/_resolver_pessoa.html:88`.
+
+**REDs e mutantes:** retirar o resumo da pessoa ou substituir os tipos de dia por um rótulo constante. `app/chamados/tests/test_resolver_gaveta.py:88,102`.
+
+Autoridade reutilizada: `app/escala/services/leitor_celula.py:494` e `app/escala/servico_jornada.py:15`.
+
+## B13 — Limpeza
+
+Retirados o campo `url` dos casos, `casos_contados`, o ramo `caixa` e a docstring antiga. O grep deixou apenas uma ocorrência de `casos_contados` no nome de um teste. `app/chamados/services/resolver.py:43,74`, `app/chamados/views_resolver.py:1,253`, `app/templates/chamados/partials/_resolver_pessoa.html:131` e `app/chamados/tests/test_resolver.py:330`.
+
+### Asserts antigos alterados
+
+| Local | Motivo |
+|---|---|
+| `app/chamados/tests/test_resolver.py:343` | Endereço seguinte agora usa o marco. |
+| `app/chamados/tests/test_resolver.py:414-415` | Endereço da primeira abertura inclui o retrato. |
+| `app/chamados/tests/test_resolver_decide.py:243-246` | Removida a conferência redundante de `casos_contados`. Conservada a assinatura. |
+| `app/chamados/tests/test_resolver_decide.py:258,267,298,311,339` | Conferências transferidas para o conteúdo assinado de `contados`. |
+| `app/chamados/tests/test_resolver_decide.py:789` | Conferência do endereço do formulário real de ausência parcial. |
+| `app/chamados/tests/test_resolver_decide.py:1077` | Retirados o assert do checkbox órfão e seu formulário artificial. A conferência do endereço foi transferida para o teste real acima. |
+
+A montagem antiga da proposta passou a indicar o chamado que ela resolve. `app/chamados/tests/test_resolver_decide.py:983`.
+
+## Achado residual — D-9
+
+O crescimento de consultas da HE já está documentado por um teste que espera nove consultas adicionais para nove pessoas. [nao verificado]
+
+A origem está em `_cadastro`, que carrega o posto sem sua empresa, combinado com a avaliação de `str(_po)` em `enriquecer`. A cura dessa fonte requer alterar um arquivo fora dos ARQUIVOS autorizados para este lote. `app/ponto/services/gestao_he.py:61-66,293`, `app/colaboradores/models.py:276-277` e `app/chamados/tests/test_resolver.py:568-576`.
+
+## Chromium na junção — roteiro e mutantes
+
+1. Resolver um caso por outro admin antes da abertura. Abrir a pessoa pela lista e conferir a retirada da linha, as pílulas e a próxima pessoa. Mutante: retirar a atualização da primeira abertura. `app/templates/chamados/partials/_js_resolver.html:59`.
+2. Atrasar a resposta de um POST real, fechar a gaveta, abrir outra pessoa e liberar a resposta. Conferir a atualização da linha original sem perder a pessoa aberta. Mutante: abandonar a releitura quando a seção estiver desconectada. `app/templates/chamados/partials/_js_resolver.html:150`.
+3. Aceitar folga que alcance duas pessoas e conferir o aviso persistente e o botão de atualização. Mutante: retirar `listaMudou()` após o ato coletivo. `app/templates/chamados/partials/_js_resolver.html:245`.
+4. Abrir Escala, Trocar, Ver o calendário. Conferir a origem do GET, o chamado dentro ou fora do filtro e o retorno de uma decisão real ao caso. Mutante: restaurar o alvo antigo do calendário. `app/templates/ponto/partials/_troca_de_plantao.html:46`.
+5. Conferir GPS, Batida, Ausência e Escala em tela larga e estreita. Trocar uma pílula e atrasar um POST real. Mutantes: recolocar o espelho na coluna da decisão, retirar a espera da pílula e retirar a indicação de gravação. `app/templates/chamados/partials/_resolver_pessoa.html:153` e `app/templates/chamados/partials/_js_resolver.html:230,343`.
+
+Os smokes simulados existentes precisam coletar o novo endereço inicial com `contados`. `app/core/tests/test_smoke_resolver.py:103,291`.
+
+## Conferência da entrega
+
+AST dos sete arquivos Python, sintaxe JavaScript no V8 e `git diff --check` conferidos. Os trechos reservados ao lote A foram comparados com a base. `app/chamados/views_resolver.py:38,264,280,311`.
+
+Execução dos REDs, mutantes, suíte, Chromium e medição de consultas [nao verificado]. Certificação cabe ao Code e ao opus verificador. [nao verificado]
+
+LEI-AKITA: origem=app/chamados/views_resolver.py:142, testemunha=app/chamados/services/fio.py:98 e app/escala/services/leitor_celula.py:494, RED=app/chamados/tests/test_resolver_gaveta.py:22, quem-mais-le=ficha app/colaboradores/views.py:2205 e proponente app/chamados/services/proposta_no_fio.py:72, juizes novos=0, padrao=fonte unica (app/docs/GLOSSARIO.md:11).
 
 ## 26/12 07:13 · sessao 54089f427603 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
 
@@ -1266,178 +1381,4 @@ Avisar no topo e na conversa cumpre as duas exigências, com o registro `DECIDID
 
 **Destino:** (1) segue; (2) liberado após o pré-requisito; (3) espera o pouso do (2); (4) segue nos limites da etapa 1. (x_1_aval.txt:3-25; CLAUDE.md:239-241) [nao verificado]
 
-## 26/12 06:41 · sessao c580112561e8 · PERGUNTA-CHEGOU-E-VIU · verificador · origem=Code
-
-RESUMO: vermelho | divergencias 1 | observacoes 10 | proximo: acertar D2 no item (2) e liberar os demais | onde: CLAUDE.md:177
-
-## DIVERGENCIA
-
-### D1 — Item (2), alcance da leitura final pelo opus
-
-**Aval:** “opus final so se o diff cair em mao unica”.
-
-**Regra viva:** “revisao do Codex, opus final, mutante e censo obrigatorios em mao unica, concorrencia, schema ou multi-tenant”. (`CLAUDE.md:177-178`, `.claude/skills/cura-e-selos/SKILL.md:53-57`)
-
-O juiz `mao_unica` classifica caminhos, arquivos apagados, autoridades registradas e cláusulas pétreas. Ele não identifica toda mudança de concorrência ou isolamento entre tenants pela semântica do código. (`bin/mao_unica.py:26-39`, `bin/mao_unica.py:233-292`)
-
-**Saída:** escrever “verificação final do Codex sempre; opus final nos casos exigidos pelo PRINCIPIO 7b”.
-
-**Segura somente o item (2).** O item (3) conserva sua dependência do pouso do (2). Os demais seguem nos limites do próprio aval. (`CLAUDE.md:191-192`, `app/docs/CORTES.md:2114`)
-
-## OBSERVACAO
-
-### O1 — Item (1), compatibilidade das duas horas
-
-A emenda cabe nos avais anteriores. O caso em que chegou está vazio já tem resposta expressa: “Se chegou estiver vazio, recebe a mesma hora”. (`app/docs/CORTES.md:1999-2000`)
-
-| Ordem de gravação | Resultado exigido |
-|---|---|
-| Chegou 07:03, depois acesso de apareceu às 07:02 | 07:03 / 07:03 |
-| Primeiro acesso já mostra a pergunta às 07:02 | 07:02 / 07:02 |
-| Apareceu é gravado antes de existir chegou | Viola o registro conjunto exigido pelo aval anterior. |
-
-As duas primeiras situações são compatíveis com a imutabilidade das primeiras horas. (`app/docs/CORTES.md:1997-2002`, `app/docs/CORTES.md:2073-2074`)
-
-Há uma corrida que o RED proposto deve cobrir. O acesso de apareceu lê chegou vazio às 07:02, outro aparelho grava chegou 07:03 e o primeiro tenta gravar apareceu 07:02 usando a leitura antiga. A comparação precisa considerar o valor efetivamente gravado no momento da escrita, preservando os campos já preenchidos e a linha única, sem travar `PerguntaDisputa`. (`app/docs/CORTES.md:2073-2074`, `CLAUDE.md:26-28`)
-
-Isso é resolvível dentro do aval. A implementação concorrente permanece [nao verificado].
-
-### O2 — Item (1), teste em folha e teto [nao verificado]
-
-A exceção expressa permite corrigir somente `app/folha/tests/test_os6_botao_do_dia_c2.py`. O arquivo realmente monta um fio de teste por substituição de dependências. (`app/folha/tests/test_os6_botao_do_dia_c2.py:176-182`)
-
-Continua sendo mão única, inclusive por tocar `folha/tests/`. A classificação não dispensa arquivos de teste desse caminho. (`bin/mao_unica.py:26`, `bin/mao_unica.py:233-243`)
-
-O novo teto emenda expressamente o anterior. A volta nova cabe ao Codex, conforme CODEX-VOLTOU. Permanecem RED, mutantes, inteira, selos e opus final. (`app/docs/CORTES.md:2059`, `app/docs/CORTES.md:2077-2081`)
-
-### O3 — Item (2), D1 e D3
-
-- **D1 fecha a pendência.** Carregamento visível e controle travado atendem à L5. O componente exigido é `hx-disabled-elt`, `hx-indicator` e `.rot-parado`/`.rot-correndo`. (`app/docs/LEIS-UI.md:56-66`)
-- **D3 fecha a pendência.** A unidade é caso, mesmo quando a lista agrupa por pessoa. Cada linha representa um caso mais seus Outros casos. Com motivo selecionado, o universo correspondente é o daquele motivo. (`app/chamados/services/resolver.py:121-133`, `app/docs/LEIS-UI.md:12-21`)
-
-D2 resolve a ausência da verificação final do Codex, com a ressalva da divergência acima. (`.claude/skills/cura-e-selos/SKILL.md:55-57`)
-
-### O4 — Item (3), alcance da fatia 1
-
-A fatia cabe sem migration e sem modificar `ponto/` ou `folha/`, dentro do seguinte recorte.
-
-| Ganho | Escopo |
-|---|---|
-| Reutilizar julgamento do histórico por pessoa | Cabe no leitor existente. `app/chamados/juizes.py:177-235` |
-| Reaproveitar cargas da vida das perguntas | Cabe. `app/chamados/juizes.py:2718-2753` |
-| Reduzir ordenação dispensável | Cabe, preservando a ordem dos consumidores. `app/chamados/services/painel.py:96-117` |
-| Encurtar o histórico julgado pelo pareador | Fora. `app/ponto/turnos.py:3154-3247` |
-| Eliminar consultas individuais e trabalho dispensável da HE | Fora. `app/ponto/services/gestao_he.py:61-66`, `app/ponto/services/gestao_he.py:397-435`, `app/ponto/services/gestao_he.py:459-493` |
-
-A construção da tabela e do escritor das fatias seguintes continua dependendo de novo aval. O contrato foi registrado como entregue, ainda sem construção. (`app/docs/BACKLOG.md:3049`)
-
-### O5 — Item (3), corte antecipado do GPS
-
-O corte pode funcionar como seleção conservadora das perguntas ao juiz. A decisão definitiva do dia precisa continuar vindo de `dias_do_fato`. (`CLAUDE.md:14-16`, `app/chamados/juizes.py:177-235`)
-
-A ressalva é importante. A própria `janela_com_pad` admite batidas de turnos que ultrapassam sua vizinhança, e o histórico pode carregar efeitos de saídas órfãs por vários dias. Uma folga arbitrária não demonstra equivalência. (`app/ponto/turnos.py:1848-1859`, `app/ponto/turnos.py:3041-3063`)
-
-A prova precisa conservar:
-
-- Dias e chaves dos casos, inclusive os sem dia.
-- A competência e a classificação de folha paga.
-- Contadores, motivos, ordem e paginação.
-- Pedido, batida retratada e os demais degraus do juiz do chamado.
-
-(`app/chamados/juizes.py:89-175`, `app/chamados/services/resolver.py:76-133`)
-
-Como o aval condiciona o ganho à igualdade caso a caso, a tentativa cabe. A existência de uma folga suficiente permanece [nao verificado].
-
-### O6 — Item (4), nomes na VM e regra da pausa
-
-O arquivo nominal restrito à VM é compatível com o corte DIA-LISTA-UNICA-AO-DP-V3-2312-0935, que proíbe mandar a lista para fora da VM com nome de pessoa. (`app/docs/CORTES.md:1549-1559`, `CLAUDE.md:159`)
-
-A tolerância escrita confere literalmente com a L-031, complemento:
-
-> “suprimido de ate 10 min NAO indeniza; acima de 10 min indeniza o suprimido INTEIRO”.
-
-(`app/docs/LEIS.md:80`, `app/docs/CORTES.md:1059`)
-
-O devido deve respeitar o cadastro e o piso aplicável. Os 70 minutos da col911 são coerentes com essa regra. A exceção SDF continua valendo onde houver o cadastro exigido, conforme a L-031. (`app/ponto/motor_calculo_v2.py:2129-2151`, `app/docs/LEIS.md:81`)
-
-### O7 — Item (4), portão da etapa 1
-
-O portão é mensurável em memória, na sombra, conforme já autorizado pelo CODEX-VOLTOU. (`app/docs/CORTES.md:2061`)
-
-São três condições cumulativas, conforme o texto fornecido em `x_1_aval.txt:19-20`:
-
-1. Os 28 dias conhecidos apresentam a pausa devida pela lei.
-2. Cada outro dia alterado na frota tem fundamento na lei.
-3. As jornadas já corretas dentre os 125 dias permanecem corretas.
-
-É preciso fixar os valores em segundos ou na precisão original, inclusive na fronteira dos dez minutos. A prova deve chamar a função real e aplicar a regra ao cadastro e às batidas. (`CLAUDE.md:29-30`, `app/docs/LEIS.md:80`)
-
-O portão serve à escolha do candidato antes do novo aval. A certificação da futura construção e do contrato de cálculo exige também a bateria pela regra e as propriedades fixas da L-114. (`app/docs/LEIS.md:159`, `CLAUDE.md:39-49`)
-
-### O8 — Conferência dos números de impacto
-
-| Item | Conferência |
-|---|---|
-| (1) | Herda 0 colabs, 0 min e nenhuma competência afetada pela correção. A obra original alcançava 553 pessoas. `app/docs/CORTES.md:1995,2079` |
-| (2) | 581 colabs, 0 min, conforme o aval anterior. `app/docs/CORTES.md:2116` |
-| (3) | 581 colabs é a referência da sonda anterior. O contrato fornecido menciona outra medida, de 556 pessoas com casos. Igualdade entre os universos [nao verificado]. |
-| (4) | 17 pessoas, 27 dias, 1.585 min pagos e 12,4 devidos. Excedente de 1.572,6 min, arredondado para 1.573. `x_7_pausa_mesmo_dia.md:7-35` |
-
-A distribuição recalculada da tabela fornecida é:
-
-| Competência | Dias | Pessoas | Pago a mais (min) |
-|---|---:|---:|---:|
-| 09/2026 | 11 | 7 | 612,6 |
-| 10/2026 | 1 | 1 | 60 |
-| 11/2026 | 5 | 5 | 300 |
-| 12/2026 | 9 | 7 | 540 |
-| 01/2027 | 1 | 1 | 60 |
-
-Fonte: `x_7_pausa_mesmo_dia.md:7-35`. Pessoas podem repetir entre competências.
-
-A col788 acrescenta uma 18ª pessoa, um 28º dia e 12min27s de indenização faltante. Convém identificar os 1.573 minutos expressamente como excedente dos 27 dias, pois representam somente um sentido da diferença. (`x_7_pausa_mesmo_dia.md:35-37`, `CLAUDE.md:29-30`)
-
-### O9 — ORDEM
-
-Cabe **sem movimentar o marcador**, entendendo a sequência do aval como a ordem das obras que ele responde, subordinada às precedências da ORDEM VIVA. (`app/docs/BACKLOG.md:8-10`, `app/docs/CORTES.md:938-945`)
-
-A cópia registra FOLHA-GESTAO, GESTAO-DE-CAMPO-SUPERVISORES e PISTA-PESO como fechadas. A sequência PERGUNTA → GAVETA → LISTA → velocidade respeita as dependências registradas. (`app/docs/BACKLOG.md:2949,3048-3049,3052,3055-3058`)
-
-A etapa 1 da DIA respeita a reserva da sombra para os pousos e a precedência da medida da PILHA. (`app/docs/CORTES.md:2062-2063`)
-
-### O10 — Proibido, Pronto e demais cortes vivos
-
-Encontrei quatro cortes adicionais pertinentes, sem oposição ao escopo autorizado nesta etapa.
-
-| Corte | Consequência |
-|---|---|
-| TOLERANCIA-INTRA-10-2112-2345 | Confirma os dez minutos. `app/docs/CORTES.md:1059` |
-| DIA-LISTA-UNICA-AO-DP-V3-2312-0935 | Conserva nomes na VM e separa os donos dos casos. `app/docs/CORTES.md:1549-1559` |
-| DIA-POR-CAUSA-V3-2212-1300 | A cura do dia deve respeitar as autoridades e os limites do motor. `app/docs/CORTES.md:1265-1288` |
-| POUSO-REGRAVA-2212-1900 | O futuro aval de construção e pouso da DIA deverá tratar a regravação das competências elegíveis. `app/docs/CORTES.md:1342` |
-
-O Proibido atual permite a correção da migration existente da PERGUNTA, expressamente autorizada antes, e mantém vedadas migrations novas. (`app/docs/CORTES.md:2073`)
-
-O Pronto herdado conserva os portões de cada obra. A alteração do item (2) precisa da correção de D2. L-010 continua exigindo registro do aval e das obras, L-096 exige cura na fonte quando aplicável e L-117 proíbe lei nova por iniciativa do fabricante. (`app/docs/LEIS.md:68,116,140`)
-
-## NAO VERIFICADO
-
-- Registro do QUATRO-RESPOSTAS-2612-0620 na árvore viva. O literal foi fornecido no anexo. [nao verificado]
-- Implementação da PERGUNTA nas cópias p6/p7, resultados das suites, frequência da corrida das horas e medida de acesso Android. [nao verificado]
-- Economia efetiva da fatia 1, limite seguro do pré-recorte GPS e desempenho após pouso. [nao verificado] [nao verificado]
-- Os cinco casos de dia errado, os 125 dias completos da `ficha_mudadas`, as leituras cegas individuais e os TXT da competência 09. Os anexos descrevem esses resultados, mas os artefatos originais não estão disponíveis. [nao verificado]
-- Cadastro e enquadramento SDF de cada pessoa da tabela. [nao verificado]
-- Rearme do B3 da V3 executado no terminal do Ronald e a respectiva trilha. [nao verificado]
-
-**Destino:** item (1) segue. Item (2) aguarda a correção de D2. Item (3) espera o pouso do (2). Item (4) segue com a lista ao DP e a seleção do candidato na sombra, até o novo aval de construção. (`app/docs/CORTES.md:2061-2063,2114`, `CLAUDE.md:177`)
-
-## 26/12 06:38 · sessao 42406a0a5f8e · HAIKU-OPERADOR-PERGUNTA · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir RED e mutantes | onde: app/core/tests/test_ia_catalogo.py:691, app/core/tests/test_ia_catalogo_chat.py:198
-
-- c03: as duas frases completas vinculam cada percentual à escala correspondente. Substituir `casa_hoje` por `casaria` viola a asserção da linha 691.
-- d09: retirar `pk__in=refs` de app/core/views_ia.py:941 viola `svc.assert_called_once()` em app/core/tests/test_ia_catalogo_chat.py:212.
-- Resposta nova e ausência de pendência provadas nas linhas 216–217. Escolha válida pelo nome provada nas linhas 219–224.
-- RED, mutantes e suíte aguardam execução pelo Code [nao verificado]. [nao verificado]
-
-_7070 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7072 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
