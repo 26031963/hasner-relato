@@ -1,7 +1,9 @@
+RESPONDIDA pela sessao (05:25 26/12, linha automatica da negativa de vaga da parte (k): faltava o rotulo das decisoes no pedido; refeito, construtor no ar): antes: censo da CENTRAL-DE-ACAO-GAVETA
+
 RESPONDIDA pela sessao (02:41 26/12, linha automatica da negativa de vaga da p7, sem Codex vivo: a obra espera o Ronald, na linha PAREI abaixo): antes: censo da PERGUNTA-CHEGOU-E-VIU
 
 RESPONDIDA por clear_auto (22:46 25/12, clear feito, retomada pelo HANDOFF-SESSAO.md; o verificador da leitura final da CENTRAL-DE-ACAO seguiu vivo): antes: clear pedido (22:43) os testes das quatro obras seguem destacados, com rc em arquivo; o passo de cada uma esta no logs/<OBRA>/PROXIMO.md; a leitura final da CENTRAL-DE-ACAO roda dentro da sessao: se o clear a cortar, chamar de novo com logs/CENTRAL-DE-ACAO/final/q_v2.md
-ESPERANDO: CENTRAL-DE-ACAO-GAVETA mutantes e parte (k) | pid=2572341 | arquivo=logs/CENTRAL-DE-ACAO-GAVETA/construtor_k/r.rc
+ESPERANDO: CENTRAL-DE-ACAO-GAVETA mutantes e parte (k) | pid=2605039 | arquivo=logs/CENTRAL-DE-ACAO-GAVETA/construtor_k/r.rc
 RESPONDIDA pela sessao (02:47 26/12, janela sem operador, segue a fila): antes: clear pedido (02:47) PRONTO PARA CLEAR (CLEAR-RAPIDO armado pelo hook). Marco: FOLHA-GESTAO NO AR em 6cea42d80, em sombra e so leitura, 52 recortes de 52 iguais ao Fechamento. Nenhum agente e nenhuma espera viva na sessao; o que roda esta destacado e grava rc em arquivo: HAIKU-OPERADOR-PERGUNTA construtor_c; CENTRAL-DE-ACAO-GAVETA p2/volta_v1, p2/r1, p2/mr1 e p2/verif_v1; V3-BATERIA inteira_j3 e host_j3; GESTAO-DE-CAMPO-SUPERVISORES p4/host_v1 e p4/pouso_v1 (pousa sozinho); PISTA-PESO medida_2h_2612; DIA medida_juiz_2612 e PILHA medida_ab atras do pouso dos supervisores. O passo de cada uma esta no logs/<OBRA>/PROXIMO.md; tres perguntas abertas nas linhas abaixo
 AVISO: CLEAR devido desde 04:31
 PAREI: ! V3-BATERIA-DE-CASOS-PELA-REGRA B3 | espera Ronald -- (04:08 26/12) lote so de testes. 1 reprovacao da leitura final (arvore c405a0cfb, o caso do col1023), curada; leitura final nova APROVADA na arvore 02625e219, bloqueia 0, fila 8 (final/laudo_k.md); suite inteira 22056 testes, 0 vermelho. A trava nao soltou sozinha por erro da sessao: os commits 708f00907 e 461c19bfe sairam sem a linha OBRA:, e o disjuntor le por ela de quem e a arvore. Reescrever os dois para a trava abrir nao se faz sem ele. Falta tambem a bateria de selos de host. O comando esta na conversa.
@@ -19539,6 +19541,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**26/12 05:24:29 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:2292846433 (48 car., na trilha privada)
+
 **26/12 04:51:46 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:a89fdd0dd1 (1227 car., na trilha privada)
 
 **26/12 04:23:31 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:4ab9a139cf (229 car., na trilha privada)
@@ -23592,6 +23596,9 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 05:11 BUG NO CAMINHO (LEI-AKITA 6), provado: em teste com o dia congelado, o navegador que trava nunca e cortado. app/core/tests/smoke_processo.py le o inicio no relogio falso e o saldo no de verdade: o corte ficou armado para 1.789.839.551 s (56 anos); fora do congelamento o smoke_processo.py corta nos 3 s pedidos. Esta na main e prende qualquer suite que caia nele. Quatro mutantes da gaveta (d07, h03, h04, h10) estavam presos, o mais velho ha 38 min; cancelei os quatro jobs, que eram meus.
 - 05:11 DESPACHO CENTRAL-DE-ACAO-GAVETA: a cura e o RED entram como 1o item da parte (k) -> Codex construtor | segunda passada dos quatro cancelados e teto de 5 min por rodada (preso nao conta como morto) -> sessao | o mesmo teto nos mutantes do Haiku.
 - 05:15 colhido CENTRAL-DE-ACAO-GAVETA p4/mr1/r.rc (05:14 rc=1): 80 mutantes, 61 mortos, 15 vivos com a suite verde e 4 sem veredito (os cancelados), que a segunda passada refaz agora. Os vivos vao ao construtor da parte (k).
+- 05:25 colhido CENTRAL-DE-ACAO-GAVETA p4/mr1/r2.rc (05:24 rc=1): segunda passada sem travar; 80 mutantes, 64 mortos, 16 vivos.
+- 05:25 colhido CENTRAL-DE-ACAO-GAVETA construtor_k/r.rc (05:24 rc=2): recusado na porta do censo, sem chamar o Codex; o pedido listava as decisoes sem o rotulo. Corrigido e relargado.
+- 05:25 PUXADA CENTRAL-DE-ACAO-GAVETA parte (k) -> vaga 1 (prazo do navegador com o dia congelado e os 16 vivos).
 - 04:21 CENTRAL-DE-ACAO-GAVETA: 8 dos 18 primeiros mutantes sobrevivem (a02, a04, a06, a07, a09, a10, b01, b03), a maioria de permissao: o codigo recusa, falta teste que prove, e o pronto do aval cobra a prova. A primeira leitura do verificador foi segurada antes de largar (superado CENTRAL-DE-ACAO-GAVETA p4/verif_v3/r.rc (04:21 rc=9)); com o placar dos 80, uma parte (k) so de testes no Codex, e so entao a leitura. Nao gasta volta do teto: a primeira leitura ainda nao houve.
 - 00:52 (26/12) DESPACHO CHEGOU-E-VIU-DOIS-PONTOS-2612-0055: conferencia -> Codex verificador (andando) | volta -> Codex construtor, em copia nova sobre a SUPERVISORES 0da974207 | verificador -> Codex | leitura final -> outro opus
 - 00:52 (26/12) DESPACHO PISTA-PESO: dossie do pouso B -> Codex (dossie_pouso_b, andando)
