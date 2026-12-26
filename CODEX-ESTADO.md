@@ -1,7 +1,67 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 18:53** · publicado em **26/12/2026 18:55** (UTC-3)
+> Ultima resposta processada: **26/12/2026 19:05** · publicado em **26/12/2026 19:06** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 19:05 · sessao 1ac633a918af · CENTRAL-DE-ACAO-GAVETA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED-CERTO, mutantes, suite e opus final | onde: app/templates/core/_drawer_generico.html:12
+
+### Quatro curas
+
+- **(i) HE:** lote transporta `data:minutos`, confere a fotografia sob a trava e nomeia as recusas. `app/chamados/services/resolver_he.py:82,120`
+- **(ii) Fim da página:** conta as linhas presentes, considera ambos os marcadores e recalcula após a atualização coletiva. `app/templates/chamados/partials/_js_resolver.html:170`
+- **(iv) Resposta atrasada:** abertura aposentada descarta conteúdo, erro, callbacks, eventos e mantém a promessa pendente. `app/templates/core/_drawer_generico.html:12,88`
+- **(v) Resposta perdida:** memória por chamado e ato, com confirmação de reenvio pelo `hxConfirm`. `app/templates/chamados/partials/_js_resolver.html:373,398`
+
+### Defeitos a plantar
+
+| Mutante | RED correspondente |
+|---|---|
+| Enviar somente datas no lote de HE | `app/core/tests/test_smoke_resolver_portas.py:195` |
+| Suprimir a conferência dos minutos | `app/chamados/tests/test_resolver_atos.py:498,510` |
+| Aceitar minutos ausentes ou ilegíveis | `app/chamados/tests/test_resolver_atos.py:522` |
+| Ignorar linhas, marcadores ou retorno ao começo | `app/core/tests/test_smoke_resolver_portas.py:453` |
+| Suprimir o recálculo após a folga coletiva | `app/core/tests/test_smoke_resolver_portas.py:500` |
+| Suprimir a aposentadoria ao fechar ou trocar de gaveta | `app/core/tests/test_smoke_drawer_resposta_atrasada.py:145,156,163` |
+| Entregar erro ou resolver a promessa aposentada | `app/core/tests/test_smoke_resolver_portas.py:812` |
+| Suprimir memória, confirmação, cancelamento ou liberação após resposta verdadeira | `app/core/tests/test_smoke_resolver_portas.py:746,752,758` |
+| Compartilhar a incerteza entre casos ou atos | `app/core/tests/test_smoke_resolver_portas.py:764` |
+
+### Testes existentes ajustados [nao verificado]
+
+- `app/chamados/tests/test_resolver_atos.py:436` — `test_lote_antigo_preserva_autorizacao_de_outro_admin`.
+- `app/chamados/tests/test_resolver_atos.py:574` — `test_lote_nomeia_entrada_invalida_e_dia_fora_do_periodo`.
+- `app/chamados/tests/test_resolver_decide.py:640` — `test_ciencia_nos_dias_mostrados_diz_qual_nao_entrou`.
+- `app/chamados/tests/test_resolver_decide.py:1236` — `test_o_ato_diz_se_fica_no_mesmo_caso`.
+- `app/core/tests/test_smoke_resolver.py:346,400,420` — expectativas do fim da página.
+
+### Censo da gaveta
+
+- Reaberturas intencionais pelo Raio-X, seleção de dia, casos da Resolver e avanço automático. `app/templates/chamados/partials/_raiox_lente.html:5`, `app/templates/core/partials/_painel_campo_dia.html:6`, `app/templates/chamados/partials/_resolver_pessoa.html:27`, `app/templates/chamados/partials/_js_resolver.html:118`.
+- Central fecha a gaveta para abrir o painel do fio. `app/templates/chamados/painel_gestao.html:658,526`.
+- `abrirPainelColab` consome a promessa para reabrir o calendário. `app/templates/core/_drawer_generico.html:129`.
+
+Escritores externos ao componente, preservados:
+
+- `app/templates/chamados/partials/_busca_arquivados.html:70`
+- `app/templates/chamados/partials/_meus_arquivados.html:50`
+- `app/static/js/geo-colab-map.js:38`
+- `app/templates/chamados/fio_colaborador.html:318`
+- `app/templates/chamados/painel_gestao.html:619`
+- `app/templates/colaboradores/partials/_gaveta_posto_script.html:143,180,231`
+- `app/templates/holerite/_lote_drawer.html:19`
+- `app/templates/ponto/partials/_troca_de_plantao.html:46`
+
+### Verificação pendente
+
+AST dos oito arquivos Python editados conferido. Node indisponível no ambiente. Chromium, RED-CERTO, mutantes e suíte **[nao verificado]**. [nao verificado]
+
+A Central e a lista de colaboradores declaram `base.html` literalmente. O teste troca exclusivamente o template-pai durante a prova da casca app. `app/core/tests/test_smoke_drawer_resposta_atrasada.py:118`.
+
+O registro posterior da trava de Cobrar permanece para a sessão, em `app/docs/BACKLOG.md:3050`, fora dos arquivos autorizados nesta volta.
+
+LEI-AKITA: origem=app/templates/core/_drawer_generico.html:12 e app/chamados/services/resolver_he.py:82, testemunha=app/ponto/portas/he.py:254 e app/templates/chamados/resolver.html:37, RED=app/core/tests/test_smoke_drawer_resposta_atrasada.py:145 e app/core/tests/test_smoke_resolver_portas.py:195, quem-mais-le=censo acima, juizes novos=0, padrao=Single Source of Truth.
 
 ## 26/12 18:53 · sessao b9a1a49c17df · ESMERIL-DA-FABRICA · verificador · origem=Code
 
@@ -1712,58 +1772,4 @@ Todos os testes usam os módulos de `MODULOS_INTERNOS` e controles comuns antigo
 
 LEI-AKITA: origem=app/chamados/services/janela_colab.py:49, testemunha=chamados_do_colab, RED=app/chamados/tests/test_chamado_interno_fatia2.py:122, quem-mais-le=app/api/views_core.py:309 e app/colaboradores/views.py:1170, juizes novos=0, padrao=juiz unico.
 
-## 26/12 17:10 · sessao 455acf77f87c · CHAMADO-INTERNO-NA-GAVETA-DO-COLAB · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 4 | commit a9925a53a2f607c82091c1cb1d001f64232d9e7d | proximo: volta 1, corrigir GET da mensagem por ticket e certificar a inteira | onde: app/chamados/views.py:308
-
-## Bloqueio
-
-**1. A porta de mensagem fechou demais para chamados comuns sem ticket.**
-
-- Antes, `GET /chamados/<pk>/followup/` redirecionava ao detalhe por ticket, que redirecionava ao detalhe local e abria o chamado comum do titular. (`x_4_diff.patch` fornecido, `app/chamados/views.py:252`)
-- Agora, a guarda exige `ticket_id_glpi=<pk>` antes de permitir o redirecionamento. Um chamado comum sem ticket recebe 404. (`app/chamados/views.py:308-313`)
-- O controle positivo dessa porta usa exclusivamente chamados com ticket. Os comuns sem ticket são abertos pela outra porta, deixando essa regressão escapar. (`app/chamados/tests/test_chamado_interno_colab.py:229-245`)
-
-## Conferência das sete perguntas
-
-**1. Caso 4389.** A exclusão precede a contagem e o limite de 50. O detalhe local usa a mesma consulta para interno e inexistente. O endereço por ticket recusa ambos antes de chamar o GLPI. (`app/chamados/views_arquivar.py:208-218`, `app/chamados/views.py:251-262,389-391`)
-
-A sombra fornecida registra ausência na gaveta e 404 nos dois endereços, com zero colaboradores alcançando internos. Comparação integral dos cabeçalhos, corpo e tempos [nao verificado].
-
-**2. Portas de leitura.**
-
-| Porta | Resultado |
-|---|---|
-| Gaveta | Filtrada antes do total. `app/chamados/views_arquivar.py:208-218` |
-| Detalhe local GET e POST | Guarda antes das mensagens e ações. `app/chamados/views.py:389-395` |
-| Detalhe por ticket | Guarda antes do redirecionamento e do GLPI, inclusive na recuperação local. `app/chamados/views.py:251-285` |
-| Mensagem por ticket | Internos recusados. Regressão descrita no bloqueio. `app/chamados/views.py:308-313` |
-| Lista parcial | Consulta ao GLPI limitada aos tickets permitidos. `app/chamados/views.py:344-357` |
-| Anexo | 403 antes da leitura do PDF. `app/relatorios/views.py:1093-1102` |
-
-O acesso direto ao arquivo também está protegido para o colaborador comum. (`app/core/media_protegida.py:33-42`)
-
-Outra porta de tela que exponha a conversa interna ao titular comum [nao verificado].
-
-**3. Gestores.** Detalhe e mensagem preservam `is_staff` ou os grupos `dp_rh`, `gestor` e `admin_ti`. O anexo preserva `ver_relatorios` e o acesso do titular gestor. A gaveta pessoal exclui internos de todos. (`app/chamados/views.py:31-45,251,305-310,389-391`, `app/relatorios/views.py:21-24,1093-1102`, `app/chamados/views_arquivar.py:207-218`)
-
-**4. Preservação.** A lista de trabalho conserva janela, silêncio, critérios de exceção e ordenação. Avisos mantém sua consulta independente e o teste responde à pergunta vinculada a cada interno. O fio administrativo conserva seu universo. (`app/chamados/services/janela_colab.py:73-134`, `app/chamados/views.py:624-658`, `app/chamados/tests/test_chamado_interno_colab.py:335-357`, `app/chamados/services/fio.py:574-598`)
-
-**5. Regra única.** Os seis módulos estão na lista original, consumida por um único `exclude`. O campo admite vazio, tem valor padrão vazio e é não anulável. O vazio permanece acessível. (`app/chamados/services/janela_colab.py:30-53`, `app/chamados/models.py:60`)
-
-**6. Testes.** Exercitam as rotas reais, os seis módulos da lista, controles comuns, gestores, usuário sem vínculo e duas consultas na lista de trabalho. A lacuna concreta é o GET descrito no bloqueio. (`app/chamados/tests/test_chamado_interno_colab.py:89-106,185-295,300-371`)
-
-O anexo x_6 informa 623 testes verdes, RED na base e sete mutantes rejeitados. Execução independente [nao verificado]. [nao verificado]
-
-**7. Escopo.** O diff fornecido contém os cinco arquivos autorizados. Alterações em ponto, folha, motor ou nas portas reservadas à fatia 2 não constam dele. Conferência independente do diff integral [nao verificado], pois a cópia não contém `.git`.
-
-## Fila
-
-1. **CHAMADO-INTERNO-NA-GAVETA-DO-COLAB, fatia 1.** Comparar a resposta completa de interno e inexistente. O teste atual verifica status e, no alias, ausência de `Location`. (`app/chamados/tests/test_chamado_interno_colab.py:139-167`)
-2. **CHAMADO-INTERNO-NA-GAVETA-DO-COLAB, fatia 2.** Resolver a divergência de `chamados_badge` apontada em x_3. (`app/chamados/services/pergunta_no_app.py:145-161`)
-3. **CHAMADOS-NAO-LIDO-FORA-DA-TELA.** A gaveta ainda encaminha chamados com ticket ao detalhe exclusivo de chamados sem ticket. É condição anterior à cura. (`app/templates/chamados/partials/_meus_arquivados.html:29`, `app/chamados/views.py:389-391`)
-4. **CHAMADO-INTERNO-NA-GAVETA-DO-COLAB.** Investigar eventual compartilhamento de `ticket_id_glpi` entre comum e interno. O campo admite duplicidade e a autorização por ticket é existencial. Ocorrência efetiva [nao verificado]. (`app/chamados/models.py:53`, `app/chamados/views.py:260-272`)
-
-**Inteira:** resultado pendente de confirmação [nao verificado]. Após a volta 1, cabe certificar a árvore corrigida e encaminhar à leitura final do opus conforme o aval fornecido.
-
-_7202 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7203 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
