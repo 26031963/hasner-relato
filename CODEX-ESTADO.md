@@ -1,7 +1,37 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 01:57** · publicado em **26/12/2026 01:58** (UTC-3)
+> Ultima resposta processada: **26/12/2026 02:10** · publicado em **26/12/2026 02:09** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 02:10 · sessao 784aef53abf0 · CENTRAL-DE-ACAO-GAVETA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir REDs, mutantes e suíte na pista | onde: app/core/tests/test_smoke_resolver.py:325
+
+## Entrega
+
+- **D-1.** Após rejeitar a ausência, o teste exige exclusivamente Responder, com os dois botões previstos no aval. A segunda rejeição continua recusada. `app/chamados/tests/test_resolver_decide.py:620`
+- **D-2.** O teste usa a gaveta real e confirma assunto, descrição e título das férias, preservando o sigilo do título médico. `app/chamados/tests/test_resolver_decide.py:958`
+- **D-3.** Cobrar e Aceitar a batida exercitam os dois comportamentos de `data-mesmo-caso` pela gaveta real. `app/chamados/tests/test_resolver_decide.py:972`
+- **D-4.** O dublê devolve os três campos de `da_pessoa`. As verificações da virada de competência foram preservadas. `app/chamados/tests/test_resolver_decide.py:836`
+- **D-5.** O smoke recupera a pergunta emitida pelo cartório e registra a resposta pela porta existente. A contagem inicial considera também o chamado-pai, quando distinto. Continua exigindo batida gravada, redução exata das pílulas, retirada da linha e abertura da próxima pessoa nas duas cascas. `app/core/tests/test_smoke_resolver.py:325`
+- **D-6.** Retirados `casos_contados_json` e `data-casos-contados`. O teste confere o contexto e o conteúdo do retrato assinado. `app/chamados/views_resolver.py:219`, `app/templates/chamados/partials/_resolver_pessoa.html:5`, `app/chamados/tests/test_resolver_decide.py:198`
+
+O smoke aproveita os atributos existentes da barra compartilhada. `app/templates/core/_barra_gestao.html:67`
+
+## Mutantes para o Code
+
+| Ponto | Mutante proposto |
+|---|---|
+| D-1 | Suprimir `_responder()`. `app/chamados/services/resolver_caso.py:255` |
+| D-2 | Retirar `com_resposta` do retorno de `da_pessoa`. `app/chamados/services/resolver.py:187` |
+| D-3 | Retirar a condição que escreve `data-mesmo-caso`. `app/templates/chamados/partials/_resolver_pessoa.html:136` |
+| D-4 | Usar o mês civil no lugar da competência da empresa. `app/chamados/views_resolver.py:205` |
+| D-5 | Suprimir a aplicação do delta na pílula. `app/templates/chamados/partials/_js_resolver.html:97` |
+| D-6 | Restaurar `data-casos-contados`. `app/templates/chamados/partials/_resolver_pessoa.html:5` |
+
+## Verificação
+
+AST e `git diff --check` passaram nos arquivos alterados. A suíte, os REDs, os mutantes e o Chromium permanecem [nao verificado], conforme o rito solicitado. [nao verificado]
 
 ## 26/12 01:57 · sessao 5d083d86b1cc · V3-BATERIA-DE-CASOS-PELA-REGRA · verificador · origem=Code
 
@@ -2165,51 +2195,4 @@ Censo textual das chamadas diretas em código de produto e comandos de administr
 
 [resposta retida: senha_atribuida -- nao se publica credencial nem caminho de segredo]
 
-## 26/12 01:02 · sessao e69cee8303a9 · PERGUNTA-CHEGOU-E-VIU · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar RED-CERTO, mutantes e suite inteira | onde: app/chamados/services/pergunta_no_aparelho.py:38
-
-**Construção concluída.** Certificação dos testes pendente. [nao verificado] [nao verificado]
-
-### Alterações
-
-| Arquivo | Cura |
-|---|---|
-| `app/chamados/services/pergunta_no_aparelho.py:38` | Retirada a trava. Preservadas a leitura única, a inserção em lote e a primeira hora. |
-| `app/chamados/models.py:5607` | `db_constraint=False`, mantendo `OneToOneField` e `CASCADE`. |
-| `app/chamados/migrations/0062_pergunta_no_aparelho.py:17` | Mesma alteração na migration existente. |
-| `app/api/views.py:2544` | Registro e retorno direto dentro de `transaction.atomic()`. Retorno conferido literalmente contra `0da974207`, descontada a indentação. |
-| `app/chamados/tests/test_pergunta_chegou_e_viu.py:341` | Provas de concorrência, exclusão por queryset e ausência de FK física. |
-
-### RED esperado
-
-| Teste | O que acusa sem a cura | [nao verificado]
-|---|---|
-| `test_a_pergunta_presa_pelo_admin_nao_segura_o_aparelho:418` | Hora ausente durante a trava do admin. Exercita os dois kernels e Avisos, com `lock_timeout` de 1 segundo. |
-| `test_a_pergunta_nao_tem_chave_estrangeira_no_banco:348` | FK física encontrada no catálogo. |
-| `test_dois_aparelhos_dao_uma_linha_e_nenhum_erro:399` | Erro concorrente, duplicidade ou perda da primeira hora. Reforçado para exigir as duas horas imediatamente. |
-| `test_apagar_a_pergunta_leva_a_linha_junto:341` | Linha órfã se retirado o `CASCADE`. |
-| `test_resposta_que_nao_saiu_nao_conta:269` | Hora persistida após falha de montagem da resposta. Mantido integralmente nas cinco portas. |
-| `test_quem_so_aponta_para_a_pergunta_nao_atrasa_a_hora:440` | Atraso causado por trava de chave. Mantido. |
-
-Todos os testes desta tabela pertencem a `app/chamados/tests/test_pergunta_chegou_e_viu.py`. Seus resultados são [nao verificado].
-
-### Mutantes para o Code
-
-| Trecho curado | Mutante | Prova que deve morrer |
-|---|---|---|
-| `.order_by('pk').values_list(...)` | Reintroduzir `.select_for_update(skip_locked=True, no_key=True)` | Admin segurando a pergunta e catraca E1. `app/chamados/services/pergunta_no_aparelho.py:48` |
-| `db_constraint=False` | `db_constraint=True`, isoladamente no modelo e na migration | Catálogo e definição do campo. `app/chamados/models.py:5607`, `app/chamados/migrations/0062_pergunta_no_aparelho.py:17` |
-| `on_delete=models.CASCADE` | `on_delete=models.DO_NOTHING` | Exclusão por queryset. `app/chamados/models.py:5607` |
-| `ignore_conflicts=True` | `ignore_conflicts=False` | Concorrência e corrida determinística. `app/chamados/services/pergunta_no_aparelho.py:51` |
-| `viu_em__isnull=True` | Retirar o filtro | Perda da primeira hora na corrida determinística. `app/chamados/services/pergunta_no_aparelho.py:54` |
-| `with transaction.atomic():` | Retirar o bloco, conservando registro e retorno | Resposta interrompida deixa hora persistida. `app/api/views.py:2544` |
-| `return Response({...})` | Atribuir a resposta a `resposta` e retornar a variável | Contratos do retorno direto. `app/api/views.py:2546` |
-
-### Conferência
-
-Sintaxe dos cinco arquivos e `git diff --check` conferidos. A inscrição da coluna na sombra já consta em `bin/sombra_regras_pessoais.py:236`.
-
-RED, mutantes, suíte inteira e leitura final pelo opus permanecem [nao verificado]. A certificação deve usar um esquema de teste criado com a migration 0062 corrigida. [nao verificado]
-
-_7017 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7018 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
