@@ -1,7 +1,143 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 04:50** · publicado em **26/12/2026 04:51** (UTC-3)
+> Ultima resposta processada: **26/12/2026 04:56** · publicado em **26/12/2026 04:56** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 04:56 · sessao d2cf20a9060b · EXAME-NOTURNO-SEM-VEREDITO · leitura · origem=Code
+
+RESUMO: achado | proximo: incorporar o fechamento por prazo à fatia (f) do Haiku | onde: eval/noturno.py:36-49
+
+## 1. A causa
+
+O harness executa três operações em série por pergunta.
+
+| Operação | Onde | Custo |
+|---|---|---|
+| Oráculo | `eval/harness.py:75`, `eval/oraculo.py:107-124` | Docker exec e shell Django quando há medidor, com teto de 120 s. |
+| Tiro | `eval/harness.py:14-29,52-61` | Requisição ao copiloto, com teto HTTP de 90 s. |
+| Contexto real | `eval/harness.py:33-51,82` | Outro Docker exec, outro shell Django e nova obtenção do contexto, com teto de 120 s. |
+
+O tempo `seg` mede somente o tiro HTTP. O custo individual do oráculo e do contexto real em produção é [nao verificado]. `eval/harness.py:22-29`.
+
+**Conta pelo x_1:**
+
+| Noite | Gravadas | Tiro médio | Tempo restante por pergunta* | Teto |
+|---|---:|---:|---:|---:|
+| 13/12 | 27 | 21,9 s | 22,5 s | 1.200 s |
+| 23/12 | 23 | 25,4 s | 26,7 s | 1.200 s |
+| 24/12 | 30 | 20,4 s | 19,6 s | 1.200 s |
+| 25/12 | 50 | 11,4 s | 12,6 s | 1.200 s |
+
+\* Aproximação calculada por `(1200 − soma dos tiros) / gravadas`. Inclui o entorno e eventual pergunta interrompida. `x_1_noites.txt:2-15`.
+
+Hoje, pela última noite medida, cabem **50 de 72 perguntas**. Faltaram 22. Mantido o ritmo global de 24 s por pergunta, as 72 consumiriam aproximadamente 1.728 s, somente no harness. `x_1_noites.txt:14-15`.
+
+O descarte é lógico. O bruto já gravado permanece disponível, mas:
+
+- O harness só imprime `gravado:` depois de percorrer toda a lista. `eval/harness.py:73-87`.
+- O `TimeoutExpired` em `noturno.py:36-37` fica sem tratamento. A execução termina antes de chamar o juiz e antes de produzir o relatório. `eval/noturno.py:38-49,113-114`.
+- A escrita por linha não tem `flush` explícito. O corte também pode perder linhas ainda no buffer. `eval/harness.py:73-84`.
+
+O juiz existente consegue julgar um arquivo parcial de JSONL válido. `eval/juiz.py:199-204,320-321`.
+
+## 2. Entrada de obra
+
+**(1) Já faz ou é produção?** É defeito do exame automático. O julgamento existe, mas o orquestrador impede sua execução quando vence o prazo. Cadastro e decisão do DP não resolvem a causa. `eval/noturno.py:36-49`.
+
+**(2) Quanto afeta?** Treze noites consecutivas sem veredito no anexo fornecido. Na última, 22 perguntas ficaram sem execução completa. O backlog registra ausência de veredito desde 18/11. Colabs, dias e minutos por competência efetivamente afetados são [nao verificado]. `x_1_noites.txt:2-15`, `x_2_linha_do_backlog.txt:1`.
+
+**(3) Cabe em saída existente?** Sim. O juiz e o relatório atuais podem aproveitar o bruto parcial e declarar sua cobertura. Isso resolve a perda do veredito e torna explícita a incompletude. `eval/juiz.py:199-204`, `eval/noturno.py:60-62,113-117`.
+
+Colocar os quatro casos do Haiku no início também permite priorizá-los, pois hoje o diff os insere perto do fim do golden. Ainda faltaria demonstrar a ausência de regressão nos casos antigos. `eval/golden.py:345-356` (x_4), `eval/harness.py:67-74`.
+
+**(4) Depende de juiz em obra?** Sim. Há cruzamento direto em `eval/harness.py` e `eval/juiz.py`.
+
+O Haiku já acrescenta o descritor, dispensa `contexto_real` nos quatro pedidos e introduz o julgamento determinístico `pedido_confere`. `eval/harness.py:52-113` e `eval/juiz.py:200-243` (x_4).
+
+Deve entrar como extensão da fatia **(f) do Haiku**, na mesma cópia, conforme a ENTRADA-DE-OBRA (4). `CLAUDE.md:273-276`.
+
+**(5) Apetite.** Proponho uma entrega incorporada à fatia (f), com o teto compartilhado de duas voltas depois da primeira leitura do verificador. `CLAUDE.md:277-283`, `x_3_aval_do_haiku.txt:19`.
+
+## 3. A menor cura na origem
+
+| Arquivo e linha atual | Mudança proposta |
+|---|---|
+| `eval/harness.py:64-87` | Prazo cooperativo, encerramento limpo do arquivo, `flush` por linha e declaração do universo previsto, gravado e faltante. |
+| `eval/harness.py:41-56`, `eval/oraculo.py:107-124` | Respeitar o tempo restante nas operações da pergunta. |
+| `eval/noturno.py:36-49` | Tratar o limite e encaminhar ao juiz o arquivo exato da rodada, inclusive quando parcial. |
+| `eval/noturno.py:60-62,90-114` | Relatar cobertura, ausência de veredito e estouros do juiz e do investigador. Gravar o relatório antes da investigação opcional. |
+| `eval/estatisticas.py:14-35` | Explicitar a cobertura quando apresentar resultados parciais. |
+
+O denominador deve ser a lista efetivamente carregada pelo harness, incluindo as exploratórias aceitas. O gerador pede quatro, mas o número aceito pode variar. `eval/gerador.py:15,101-129`, `eval/harness.py:67-72`.
+
+Exemplo de resultado esperado para uma rodada como a de 25/12:
+
+> INCOMPLETO — 50/72 perguntas gravadas. 22 não concluídas.  
+> Julgamento das 50 gravadas — resultado a apurar.
+
+O placar continua usando `VEREDITOS_OK`, e a comparação preserva a referência anterior de cada caso, mesmo quando ele falta numa noite parcial. `eval/noturno.py:26-27,51-62`, `eval/juiz.py:29`.
+
+Há ainda um ajuste na mesma fatia do Haiku: o investigador atualmente ignora apenas `ok`. Ele pode investigar um `pedido_certo` e refazer sondas dos quatro casos. Deve respeitar os acertos e o julgamento exclusivamente do pedido. `eval/investigador.py:227-244`, `eval/juiz.py:29` (x_4).
+
+A cura corrige a origem da perda, no próprio fechamento da rodada, consumindo os dados existentes e o juiz existente. É a aplicação da LEI-AKITA 1 e 2. `CLAUDE.md:11-16`.
+
+### Horário
+
+A declaração atual deriva o horário pelo vizinho das 05:35 e pelo piso das 04:06. A duração registrada na cópia é 1.802 s. Arredondando para 31 minutos, com dois minutos de folga, resulta **05:02**, com término orçado às 05:33. `app/config/crons.py:191,291-305,639-640`, `app/config/crons_duracao.json:56`.
+
+Durante a execução rodam também o consumidor de eventos a cada minuto, alertas, detecção de ausências e lavras periódicas. `app/config/crons.py:397-433`.
+
+Depois vêm pre-fechamento às 05:35, health crawl às 05:38 e geração das células às 05:50. Seguem os trabalhos da manhã, incluindo termômetro, reconciliação e cartório. `app/config/crons.py:443-503,671`.
+
+O pico das 06:00 às 07:30 informado pelo Ronald tem intensidade em produção [nao verificado].
+
+Aumentar isoladamente o teto do harness pode invadir esses trabalhos. O limite precisa considerar gerador, harness, juiz e investigador. `eval/noturno.py:29-44,92-94`.
+
+### Quem recebe o aviso
+
+O cron já passa pelo envelope `cron_run.sh`. Ele encaminha falhas à Pauta de sistema da **TI**, no tenant juliani, e encerra a pauta quando o cron se recupera. `app/config/crons.py:1600-1607,2020-2023`, `bin/cron_run.sh:27-38`, `app/core/services/crons_quebrados.py:57-82`.
+
+Quando faltar veredito, o relatório deve registrar a falha e a execução deve terminar com código de erro, preservando essa porta de aviso. O recebimento efetivo dos avisos nas noites anteriores é [nao verificado].
+
+## 4. Quem constrói
+
+- **Sessão:** alterações em `eval/`, RED antes e Codex verificador. `x_3_aval_do_haiku.txt:19`, `CLAUDE.md:325-335`.
+- **Opus:** eventual alteração em `app/config/crons.py`. `CLAUDE.md:330-331`.
+
+**A cura inicialmente dispensa edição do cron.** O horário já é derivado da duração medida. Uma eventual mudança de duração deve passar pela derivação existente. `app/config/crons.py:269-305,639-640`.
+
+Nenhum cron declara dependência do noturno na cópia examinada. Ele é classificado como infraestrutura. `app/config/crons.py:639-640,2442`.
+
+## 5. Casos RED, descritos, sem rede
+
+| Caso | Prova esperada |
+|---|---|
+| Prazo após dois de cinco casos | Fecha o arquivo válido, chama o juiz sobre os dois e relata três faltantes. `eval/harness.py:73-87` |
+| Prazo antes do primeiro caso | Relatório com zero gravados, cinco faltantes, sem veredito e saída de erro. `eval/noturno.py:36-49` |
+| Prazo durante o contexto | Preserva os casos anteriores e registra a pergunta interrompida como incompleta. `eval/harness.py:75-84` |
+| Rodada antiga ao lado da atual | Julga exclusivamente o caminho da rodada atual. `eval/noturno.py:38-43` |
+| Juiz demora ou falha | Relatório da cobertura permanece, com falha explícita do julgamento. `eval/noturno.py:43-49` |
+| Investigador demora ou falha | O relatório e o veredito já obtido sobrevivem. `eval/noturno.py:92-114` |
+| Quatro pedidos do Haiku | Pedido correto recebe `pedido_certo`, errado recebe `pedido_errado`, sem julgamento pelo LLM. `eval/juiz.py:236-243` (x_4) |
+| Caso antigo ausente numa parcial | A ausência fica explícita e seu resultado anterior permanece disponível para a comparação seguinte. `eval/noturno.py:54-58` |
+
+Todos executáveis com relógio, subprocessos e arquivos simulados. RED ainda não executado [nao verificado].
+
+## 6. Teto e prova de conclusão
+
+**Duas voltas compartilhadas com a fatia (f)**, conforme o aval do Haiku. `x_3_aval_do_haiku.txt:19`.
+
+Na primeira madrugada após o pouso, a prova é: [nao verificado]
+
+- **72/72 Golden julgadas**, sendo 68 antigas e quatro novas. `eval/golden.py:5-347`, x_4.
+- **4/4 `pedido_certo`**. `eval/juiz.py:236-243` (x_4).
+- **Zero regressões nos casos antigos**, comparadas por ID com a referência válida anterior. `eval/noturno.py:51-58`.
+- **76/76 perguntas julgadas**, caso o gerador aceite as quatro exploratórias, e zero faltantes. `eval/gerador.py:101-129`.
+- Relatório emitido dentro do corredor previsto. `app/config/crons.py:639-640`.
+
+A noite-alvo é **26/12 às 05:02**, se o pouso ocorrer antes dela. Caso contrário, a primeira madrugada posterior ao pouso. Resultado dessas noites [nao verificado]. [nao verificado]
+
+A entrada independente deve ser encerrada em favor da fatia (f), com o achado e o teto registrados, conforme `CLAUDE.md:273-283`.
 
 ## 26/12 04:50 · sessao e6fd3e7e5dca · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
 
@@ -1601,42 +1737,4 @@ A ausência de rubrica de um dia creditado também pode provocar a recusa da lav
 
 Enviei ao agente principal o script completo, a extensão para medir a classe L-084 fechada e as referências. Nenhum arquivo foi escrito.
 
-## 26/12 04:04 · sessao 12ffc403b95b · - · - · origem=Ronald (tmux)
-
-## A. Entrada de obra
-
-### 1. Col1023 fechado, 06/11, competência 11
-
-1. **O sistema calcula corretamente o caso nominal.** Os anexos x_3 e x_4 demonstram 500,8402 minutos no motor e no calculador. O cadastro deslocado tem dono CADASTRO, pela L-099. A cobertura da partição e publicação permanece pendente. `app/docs/LEIS.md:118,124`; `app/docs/BACKLOG.md:1781`.
-2. Incidência atual por competência [nao verificado]. O histórico registra 753 pessoas, 24.797 turnos e zero descontos indevidos em L-084. Essa medida anterior cobre descontos, enquanto a presente sonda deve cobrir partição e publicação. `app/docs/RELATO.md:1764-1765`.
-3. Cabe como caso da bateria existente, conforme L-110 e a decisão registrada em 23/12. `app/docs/LEIS.md:138`; `app/docs/RELATO.md:1764`.
-4. A DIA-DA-BATIDA-JUIZ-UNICO modifica a origem dos períodos consumidos pelo motor. Pode-se certificar o caso pela bateria hoje, usando a origem real e a batida posterior. A cura do juiz precede alterações no motor. `app/docs/CORTES.md:1614-1620,2060-2065`; `app/ponto/turnos.py:1141-1173`.
-5. Teto proposto de uma volta, somente teste novo. `CLAUDE.md:277-283`; `app/docs/BACKLOG.md:1781`.
-
-**Destino:** caso da bateria existente da O280. O cadastro deslocado segue para DP. `CLAUDE.md:270-275`; `app/docs/LEIS.md:124`.
-
-#### Sonda adicional à B
-
-Na mesma passagem pela frota:
-
-- Agrupar os períodos pelo `resultado.dia_da_jornada[id(p)]`, usando `periodos_do_resultado`. Selecionar dias da geometria do caso, com único período normal fechado, sem período FT. `app/ponto/motor_calculo_v2.py:297-325`; `app/ponto/calculador/nucleo.py:346-350`.
-- Obter o vínculo por `vinculo_do_dia` e a régua pela `regua_do_dia`. Selecionar pela acusação da função `pontualidade_no_dia`, alimentada pelos insumos reais, minutos do motor, marcos e parciais. `app/ponto/calculador/alimentacao.py:213-233,341-353,617-625`; `app/ponto/calculador/periodo.py:432-475,514-521`.
-- Para cada candidato, conferir desconto, publicação de horas trabalhadas e acusação em `rubricas[d].detalhe['cadastro_x_realidade']`. `app/ponto/calculador/regras.py:685-690,985-998`.
-- Calcular a partição com `reler` sobre resultado diário contendo cópia do período e mapa de identidade atualizado. Esperar um relido, zero abertos. `app/ponto/calculador/periodo.py:541-619,661-667,822`.
-- Contar candidatos e divergências, pessoas, dias, minutos e competência exportada. Aplicar o mesmo filtro à competência anterior sem ajuste. `CLAUDE.md:263-269`.
-
-Não pré-selecionar desconto zero nem `pausa_pre_assinalada_min` preenchida. O primeiro é resultado da medição e o segundo vem `None` no anexo x_4.
-
-### 2. Dia genuinamente aberto com par fechado creditado
-
-1. **Defeito estrutural demonstrado no código.** O motor credita os pares fechados enquanto conserva o período aberto. O calculador entrega um par sem saída ao núcleo, que o descarta da soma. O dia pode desaparecer das rubricas. `app/ponto/motor_calculo_v2.py:2932-2993,3640-3643`; `app/ponto/calculador/alimentacao.py:99-106,558-571`; `app/ponto/calculador/nucleo.py:118-128`.
-2. Incidência atual por competência [nao verificado]. Executar a sonda B sobre o universo integral, com controle positivo col349, 357 minutos, pelo R3. `app/ponto/tests/test_bob_dia_pago_se_contradiz.py:131-141`; `CLAUDE.md:263-269`.
-3. O caso col349 já é requisito explícito do portão da O280. Cabe acrescentar sua publicação pelo calculador à bateria. `app/docs/PROMPTS.md:1356-1358`; `app/docs/BACKLOG.md:1780`.
-4. Depende das entradas do juiz do turno que a DIA-DA-BATIDA-JUIZ-UNICO está unificando e da regra de cálculo que a O280 concentra. A DIA tem precedência sobre alteração do motor. `app/docs/BACKLOG.md:1945`; `app/docs/CORTES.md:1614-1620,2061-2065`.
-5. Teto proposto de uma passagem da sonda e uma volta de fatia após a medida e a definição do juiz. Abaixo de dez colaboradores e sem dinheiro errado exportado, a saída operacional é lista ao DP ou aviso, preservando o caso de certificação já exigido no portão. `CLAUDE.md:250-253,263-283`; `app/docs/PROMPTS.md:1358`.
-
-**Destino:** fatia da O280, com precedência da DIA, usando o caso existente da bateria. A incidência e o impacto determinarão a extensão de eventual cura. `app/docs/BACKLOG.md:1780-1781,1945`; `CLAUDE.md:273-283`.
-
-O identificador literal `V3-BATERIA-DE-CASOS-PELA-REGRA-SALDO` não foi localizado na cópia. O saldo está na linha `app/docs/BACKLOG.md:1781`. A identidade Git do lote reduzido permanece [nao verificado]. Nenhum arquivo foi alterado.
-
-_7046 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7047 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
