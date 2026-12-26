@@ -1,7 +1,38 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 03:47** · publicado em **26/12/2026 03:46** (UTC-3)
+> Ultima resposta processada: **26/12/2026 03:59** · publicado em **26/12/2026 04:02** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 03:59 · sessao b189ac284c3c · CENTRAL-DE-ACAO-GAVETA · construtor · origem=Code
+
+RESUMO: verde | proximo: suite e verificador | onde: app/chamados/models.py:1936
+
+**J-1/J-2.** `FuroAindaAberto` foi movida integralmente para antes de `RecusaDaPorta`. `ChamadoColaborador` recuperou as linhas 41–1884 da base anterior. O `raise` foi preservado (app/chamados/models.py:224).
+
+**J-3.** As nove tuplas de `CORPO` conferem por AST em Python. Todas pertencem a `chamados/models.py::ChamadoColaborador`.
+
+| Método | Linha | Chamada | Resultado |
+|---|---:|---|---|
+| transicionar | 231 | _aplicar | OK |
+| _gravar_estado | 337 | save | OK |
+| _aplicar | 502 | _gravar_estado | OK |
+| reconciliar | 709 | _gravar_estado | OK |
+| cancelar | 881 | _gravar_estado | OK |
+| analisar | 901 | _gravar_estado | OK |
+| reabrir | 1547 | _gravar_estado | OK |
+| encerrar | 1845 | _gravar_estado | OK |
+| encerrar_por_competencia_trancada | 1865 | _gravar_estado | OK |
+
+Mutante em memória que devolve a classe à posição original produziu as nove divergências de oito linhas (app/chamados/tests/e4b_c12_ast.py:20–28).
+
+**J-4.** Nenhum outro selo dependente das linhas deslocadas foi encontrado no censo estático. Conferidos:
+
+- `e4b_c12_selo.py:22` e `test_e4b_c12_base_sitio_mudou.py:54`, cobertos pelo mesmo `CORPO`.
+- `e4b_c12_sitios.json:382` e `e4b_c12_verificar.py:157`, identidade atual obtida dinamicamente.
+- `test_e1_v7_catracas.py:421`, linha de fonte sintética.
+- `bin/tests/test_esmeril_chamado_censo.sh:38` e `bin/tests/test_esmeril_batida_censo.sh:29`, comparação por contadores.
+
+Suite e casos de origem em execução **[nao verificado]**. [nao verificado]
 
 ## 26/12 03:47 · sessao 90c0a49f54f4 · HAIKU-OPERADOR-PERGUNTA · construtor · origem=Code
 
@@ -2401,16 +2432,4 @@ O N+1 registrado ocorre porque `getattr(_po, 'nome', str(_po))` avalia antecipad
 
 Nenhuma sonda executada. Nenhum arquivo alterado.
 
-## 26/12 01:13 · sessao c02aa3c396a0 · - · - · origem=Ronald (tmux)
-
-Contrato, leitores e ganhos conferidos e enviados ao agente principal.
-
-O maior custo registrado é o juiz do dia, 9 s para o histórico de 224 pessoas com GPS. A vitalidade das perguntas custa aproximadamente 5 s, e a HE pode cair de 925 para 50 consultas, preservando 1.587 dias. `app/docs/BACKLOG.md:3049`
-
-A projeção deve conservar fonte, versão dos juízes e reconstrução pela porta, observando a L-121. `app/docs/PLANO-PADROES.md:10-11,28-34`
-
-A Central compartilha a partição dos chamados, mas inclui pagamentos, distingue Validar de Decidir e contempla outros universos. O contador de HE da Central também inclui dias sem decisão abaixo do limite. `app/chamados/services/painel.py:198-234`, `app/chamados/services/resolver.py:35-38,55-74,108-114`, `app/ponto/services/gestao_he.py:486-494`
-
-A latência e a vazão com 5.000 pessoas e 46 mil casos continuam [nao verificado].
-
-_7025 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7026 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
