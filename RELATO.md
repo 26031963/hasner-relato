@@ -2856,6 +2856,9 @@ PUXA FURO-APURADO-FALSE-EM-VEZ-DE-NONE -> DIA-DA-BATIDA-JUIZ-UNICO causa E: divi
 - 23:48 DESPACHO GESTAO-DE-CAMPO-SUPERVISORES: leitura da volta 2, a ultima -> opus verificador (p2/verif_v1/q.md)
 - 23:48 pista em ordem de pouso: mutantes da FOLHA (28 de 58), depois GESTAO-DE-CAMPO-SUPERVISORES p2/mr2, depois PERGUNTA p2/mr2 e p2/mr3
 - 23:48 FOLHA-GESTAO: p2/pouso_v1 relargado (pid 3160029), o mesmo lancador com uma guarda a mais: nao abre merge das 23:54 a meia-noite, porque o deploy confere o ensaio do dia outra vez. A mesma guarda foi ao da GESTAO-DE-CAMPO-SUPERVISORES
+- 23:52 colhido GESTAO-DE-CAMPO-SUPERVISORES verificador da volta 2 (p2/verif_v1/r.md, c70618a00): bloqueia 0, fila 8 (sete para o saldo, uma e o fecho). DESPACHO GESTAO-DE-CAMPO-SUPERVISORES: leitura final -> outro opus (final/q_v1.md)
+- 23:53 PERGUNTA-CHEGOU-E-VIU: empilhada em wt-chegou-e-viu-p3 (aa59f82de sobre o c70618a00), o mesmo diff que o verificador leu (patch-id d64fda100ff6). Largados p3/r1 (atras dos mutantes da FOLHA), p3/inteira_v1 e p3/host_v1 (atras das da SUPERVISORES). Copia p1 removida, com ref em refs/rescaldo/chegou-e-viu-p1
+- 23:55 GESTAO-DE-CAMPO-SUPERVISORES: medida em producao, so leitura, com o codigo do c70618a00 (s_smoke_copia.txt): 216 postos na tela com o dono do cadastro, 211 sem supervisor e 5 com, 211 links; a aba abre em 0,7 s com 12 consultas, a gaveta do maior posto em 10 consultas (teto 18), 0 gravacoes
 
 - 23:56 colhido DIA-DA-BATIDA-JUIZ-UNICO verif_D3c/r.rc (23:54 rc=0): bloqueia 3, fila 4. (1) a mesma jornada admitida em dois vinculos na borda; (2) o mapa do dia e as marcas lidos em momentos diferentes; (3) o teste da heranca guarda resposta contraria a L-132. O (1) e deduzido do codigo: provo com teste nas pistas antes de aplicar o teto de 1 volta
 - 23:20 colhido DIA-DA-BATIDA-JUIZ-UNICO recorte_D3/r.rc (23:19 rc=0): controle 59 verdes, RED com 6 falhas na base, 4 de 4 mutantes mortos, hash 7af479ddf
