@@ -1,4 +1,4 @@
-ESPERANDO: lanca.sh | pid=64548
+ESPERANDO: lanca.sh | pid=64545
 PAREI: ! CENTRAL-DE-ACAO uma consulta por pessoa na leitura da HE | RESPONDIDA por Ronald (21:28 e, sobre o texto das 21:23, 21:37 25/12, opcao (b), aceitar como esta, so nesta etapa; leitura final na arvore da volta 2; ponto/ segue fechado; literal em logs/avais/CENTRAL-DE-ACAO-LEITURA-2512-1915/resposta_do_ronald.txt) | (21:23 25/12, corrige o texto das 21:15: a volta 2 ja abriu por outro motivo, quatro contratos que a suite inteira acusou) o item (7) diz que a lista nao consulta por pessoa. Ela consulta, na parte da HE: 875 consultas em producao, uma por pessoa em cada uma das 6 folhas abertas com HE a decidir (554 pessoas), em ponto/services/gestao_he.py::_cadastro, que le a empresa do posto uma a uma. A cura fica em ponto/, que o aval proibe. Medido em producao, so leitura, so a parte da HE: hoje 925 consultas e 1,0 s; com a empresa lida junto, 50 consultas e 0,4 s, com a mesma lista de 1587 dias. Na lista inteira, que leva de 20 a 23 s, isso tira cerca de 0,6 s; na gaveta, de 3 a 4 s, tira o mesmo. (a) liberar essa linha em ponto/, uma palavra a mais na leitura, sem mudar conta nem tela: a linha entra na volta 2, que ja esta aberta e e a ultima do teto; a obra vira mao unica, e suite, selos, mutantes e a leitura da volta rodam de novo; (b) aceitar como esta: a obra segue para a leitura final na arvore da volta 2, sem essa linha. Recomendo (a). So o pouso espera
 RESPONDIDA por Ronald (20:08 25/12, "segue" depois do /clear, retomada pelo HANDOFF-SESSAO.md): antes: clear pedido (20:01) Marco: UI-PILULA-HE-CENTRAL-UMA-SO NO AR em 32292aa2b, documentos em b095cf50a. Nada vivo. Proximo: CENTRAL-DE-ACAO (copia sobre a main nova, RED do dossie) e, nas esperas dela, FOLHA-GESTAO (rodar o RED ja escrito em wt-folha-gestao-p1); passo no PROXIMO.md de cada uma
 RESPONDIDA por clear_auto (19:42 25/12, o /clear veio colado no RETOMA-VAGA e nao rodou, o contexto segue): antes: clear pedido (19:35) PRONTO PARA CLEAR (CLEAR-RAPIDO armado pelo hook). Marco: GESTAO-DE-CAMPO-POSTO-GAVETA NO AR em 602c5ed3e. UI-PILULA-HE-CENTRAL-UMA-SO aprovada na leitura final, pouso_v1 destacado, pousa sozinho com os selos verdes (perto das 20:02). FOLHA-GESTAO com conferencia verde e entrada respondida; falta o dossie. CENTRAL-DE-ACAO com a conferencia verde; faltam tres contagens em producao, a entrada e o dossie. Nenhum agente vivo. Proximo passo no PROXIMO.md das tres obras
@@ -2728,6 +2728,12 @@ PUXA FURO-APURADO-FALSE-EM-VEZ-DE-NONE -> DIA-DA-BATIDA-JUIZ-UNICO causa E: divi
 - 21:43 ENTRADA-DE-OBRA PERGUNTA-CHEGOU-E-VIU: (1) nao faz hoje, corte Ronald; (2) 553 pessoas, 0 min, 0 dinheiro; (3) nao cabe em lista, aviso ou cadastro; (4) nenhum juiz em obra, nenhum arquivo em comum; (5) teto 1 volta depois da 1a leitura. Destino: obra, dossie em logs/PERGUNTA-CHEGOU-E-VIU/DOSSIE
 - 21:44 colhido GESTAO-DE-CAMPO-SUPERVISORES p1/n2/r.rc (21:43 rc=1): o smoke achou botao escondido que aparece, porque o display do .hx-btn vence o hidden; curado na aba e na gaveta, e o teste agora olha o que aparece cedo
 - 21:47 colhido FOLHA-GESTAO p1/r2/r.rc (21:47 rc=0): RED vermelho pelo codigo da main, controle verde com os vizinhos, ruff limpo; mr2 comeca
+- 21:49 colhido CENTRAL-DE-ACAO p2/inteira_v3/r.rc (21:48 rc=0): 22001 testes, INTEIRA_VERDE em 98331bb55; faltam r3, mr4 e host_v3 para a leitura final
+- 21:49 FOLHA-GESTAO: mr2 passou para a pista 2, para nao disputar a pista 3 com os mutantes da CENTRAL-DE-ACAO; retoma de onde parou
+- 21:49 DESPACHO CENTRAL-DE-ACAO: leitura final, arvore cc8f40fd6 -> outro opus verificador; o lancador do pouso exige r3, mr4, host_v3 e o laudo aprovado
+- 21:50 colhido GESTAO-DE-CAMPO-SUPERVISORES p1/n4/r.rc (21:49 rc=0): os quatro fluxos no Chromium, nas duas cascas, com arrastar e com botoes, e a gaveta do posto
+- 21:51 colhido GESTAO-DE-CAMPO-SUPERVISORES p1/f1/r.rc (21:51 rc=0): quatro fotos olhadas; o nome do dono saia repetido no quadro dos postos dele, curado
+- 21:53 colhido CENTRAL-DE-ACAO p2/r3/r.rc (21:52 rc=0): RED vermelho pelo codigo da main, controle verde, ruff limpo; mr4 comecou
 
 - 23:56 colhido DIA-DA-BATIDA-JUIZ-UNICO verif_D3c/r.rc (23:54 rc=0): bloqueia 3, fila 4. (1) a mesma jornada admitida em dois vinculos na borda; (2) o mapa do dia e as marcas lidos em momentos diferentes; (3) o teste da heranca guarda resposta contraria a L-132. O (1) e deduzido do codigo: provo com teste nas pistas antes de aplicar o teto de 1 volta
 - 23:20 colhido DIA-DA-BATIDA-JUIZ-UNICO recorte_D3/r.rc (23:19 rc=0): controle 59 verdes, RED com 6 falhas na base, 4 de 4 mutantes mortos, hash 7af479ddf
@@ -19356,6 +19362,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**25/12 21:50:09 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:a7c9037604 (651 car., na trilha privada)
 
 **25/12 21:40:24 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:e156f624fc (3155 car., na trilha privada)
 
