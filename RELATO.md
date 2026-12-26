@@ -19534,6 +19534,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**26/12 02:01:22 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:a5b695b3f3 (604 car., na trilha privada)
+
 **26/12 01:17:40 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:d2fa2fa12a (3433 car., na trilha privada)
 
 **26/12 01:14:11 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:31d7cd202e (47 car., na trilha privada)
@@ -23569,3 +23571,7 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 01:56 GESTAO-DE-CAMPO-SUPERVISORES p4/mr1: segundo job preso na pista 2 (v03, 21 de 188 testes em 15 min; o normal la sao 6); cancelado pela sessao e refeito igual na pista 3 (p4/v03_denovo). Ate agora 2 presos em 17 na pista 2 e nenhum em 46 na pista 3; causa [nao verificado], fato para a PISTA-PESO
 - 01:57 colhido CENTRAL-DE-ACAO-GAVETA construtor_f/r.rc (01:56 rc=0): numeros das pilulas, linha que sai e proxima pessoa pela diferenca que o servidor devolve; dois casos de origem, recusa e troca de lado clicados nas duas cascas; diff lido, ruff limpo; commit na copia (refs/rescaldo/gaveta-g4), teste rapido r_f na pista
 - 01:58 colhido V3-BATERIA-DE-CASOS-PELA-REGRA verif_l3b/r.rc (01:57 rc=0): bloqueia 0, fila 2, as duas ja conhecidas (origem das parcelas do S2; mutantes das regras pinadas), que vao com a cura de cada regra. Falta suite inteira (atras dos mutantes dos supervisores) e selos de host (host_l3b, armada)
+- 01:59 colhido CENTRAL-DE-ACAO-GAVETA r_f/r.rc (01:59 rc=1): o corredor paralelo morreu no duble de dois campos do EspelhoTest (acerto 4, so do teste), sem mostrar o resto; r_f2 roda sem essa classe
+- 02:01 DESPACHO HAIKU-OPERADOR-PERGUNTA: parte (a), catalogo com permissao, pessoa, periodo e ausencia -> Codex construtor | mensageria/ e eval/ -> sessao, na parte 6 | leitura final -> opus. PUXADA HAIKU-OPERADOR-PERGUNTA -> vaga livre: adianta em copia propria, como o aval manda; a anotacao "so depois dos quatro pousos" era mais restrita que o texto e saiu. Arquivo em comum conferido: nenhum nesta parte
+- 02:01 colhido GESTAO-DE-CAMPO-SUPERVISORES p4/v03_denovo/r.rc (02:01 rc=0): o segundo mutante preso na pista 2, refeito na pista 3 em 88 s, cai com 1 falha e entrou no placar; mr1 com 68 de 104 prontos, nenhum vivo
+- 02:03 colhido CENTRAL-DE-ACAO-GAVETA r_f2/r.rc (02:03 rc=1): 339 testes, 4 vermelhos, os 4 do proprio teste (mais o do duble); tres dos quatro roteiros de decisao no navegador verdes nas duas cascas. DESPACHO CENTRAL-DE-ACAO-GAVETA: parte (g), cinco acertos de teste e uma sobra no HTML -> Codex construtor
