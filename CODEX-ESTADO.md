@@ -1,7 +1,251 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 14:38** · publicado em **26/12/2026 14:38** (UTC-3)
+> Ultima resposta processada: **26/12/2026 15:21** · publicado em **26/12/2026 15:21** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 15:21 · sessao 3cf49905b308 · ESMERIL-DA-FABRICA · verificador · origem=Code
+
+RESUMO: vermelho | divergencias 1 | observacoes 9 | proximo: esclarecer o item (5) com Ronald e seguir os itens independentes | onde: CLAUDE.md:150
+
+## DIVERGENCIA
+
+**1. Item (5) — bateria de host antes do verificador.**
+
+O aval manda que “a construcao, a prova na VM e o verificador andam ja”, mas determina que “a bateria de host e o pouso daqui so largam depois das duas”. (`x_1_aval.txt:9`) [nao verificado]
+
+A regra viva exige que a volta do meio rode a bateria de host quando o diff toca `bin/`, **ANTES do verificador**, precisamente o caso desta cura. (`CLAUDE.md:150–154`)
+
+O próprio código aplica essa condição. (`bin/suite_impacto.py:204–217`, `bin/suite_impacto.py:296–306`)
+
+Ronald precisa esclarecer se a espera abrange apenas a bateria do pouso ou se dispensa expressamente a bateria da volta do meio antes do verificador. [nao verificado]
+
+## OBSERVACAO
+
+**1. Reabertura e moratória de ferramenta.** O encerramento de 24/12 às 01:34, sua causa, o ref guardado e o hash `b60bd3341` conferem. A exceção à moratória já existe para esta fatia no RUNNER-REGISTRO-DO-JOB-1812-1305. Convém citá-la no aval. (`app/docs/BACKLOG.md:3025,3359`, `app/docs/CORTES.md:872,1679–1685`)
+
+**2. Motivo e cura do item (1).** O bloqueio 1 procede. O laço compara cada PID colhido com `porta.pid` e sobrescreve `codigo` mesmo depois da primeira coleta. A cura deve distinguir se a porta já foi colhida por uma condição própria, pois 90 também é um código de saída possível. O retorno inicial de 90 e a espera dos demais descendentes precisam ser preservados. (`x_2_laudo_que_bloqueou.md:5`, `x_4_codigo_guardado.py:124–136`)
+
+**3. Item (2) — o teste direto prova o bloqueio?** Sim, prova o defeito lógico no pai sob a sequência de respostas que caracteriza a reutilização do PID. [nao verificado]
+
+O teste precisa: [nao verificado]
+
+- Chamar a função `pai` real.
+- Entregar duas coletas com o PID da porta, usando os estados brutos de `waitpid` correspondentes às saídas 1 e 0. Para saída 1, o estado bruto é 256.
+- Terminar a sequência com `ChildProcessError`, assegurando que o pai consumiu ambas as coletas.
+- Exigir retorno 1 e demonstrar que retirar a trava devolve 0.
+
+Isso exercita exatamente o ramo defeituoso. A ocorrência da reutilização real de PID no kernel continua sendo uma prova distinta. (`x_4_codigo_guardado.py:124–136`, `.claude/skills/cura-e-selos/SKILL.md:16–18`)
+
+**4. CASO-DE-ORIGEM — falta uma prova.** Nenhum dos 19 casos existentes exige expressamente que uma porta real saia com 1 dentro da unidade e produza `estado=vermelho`.
+
+C14 usa registro sintético. C19 verifica saída 1 diretamente no pai. C7 exerce saída 75 na unidade. A execução precisa acrescentar a prova integrada dentro do arquivo de teste autorizado, para cumprir o caso de origem. (`x_5_teste_guardado.sh:80–97,114–121,199–202,261–278`, `CLAUDE.md:46–51`) [nao verificado]
+
+**5. Contagens e tetos.**
+
+| Afirmação | Conferência |
+|---|---|
+| 19 casos anteriores | Confere a existência de C1 a C19. `x_5_teste_guardado.sh:281–290` |
+| 24 defeitos plantados | Relatados pelo laudo. A execução individual está [nao verificado]. `x_2_laudo_que_bloqueou.md:36` |
+| 220 linhas de código e 290 de teste | Confirmado pelo laudo e pelo teto anterior. `x_2_laudo_que_bloqueou.md:33`, `app/docs/CORTES.md:1684` |
+| 225 e 310 | Novos tetos expressos, com margens de 5 e 20 linhas. `x_1_aval.txt:7` |
+| Um defeito plantado adicional | Total esperado de 25. A prova ainda está por fazer. `x_1_aval.txt:6` |
+
+**6. Dispensas da bateria.** O selo guardado executa cinco casos sem barramento e dispensa 14. O corte original era de quatro executados e 11 dispensados. O novo caso direto deve executar na bateria, ajustando o seletor e a contagem de dispensas se receber o nome C20. A dispensa precisa aparecer no log da bateria. (`app/docs/CORTES.md:1605,1684`, `x_5_teste_guardado.sh:13,281–290`)
+
+O coletor da cópia principal descarta a saída de sucesso dos selos comuns. O laudo relata que a candidata já contém a cura desse coletor. A junção deve preservar essa cura. (`bin/suite_impacto_host.sh:54–84`, `x_2_laudo_que_bloqueou.md:35`)
+
+**7. Item (4) — mudança de encerramento clara.** O aval anterior mandava encerrar diante de verde falso novo ou teto ultrapassado. O novo manda parar a obra e devolver a decisão ao Ronald, com o caso e sua reprodução. Nenhuma volta adicional está autorizada. (`app/docs/CORTES.md:1684`, `x_1_aval.txt:8`)
+
+Portão futuro ainda pendente não constitui vermelho do verificador. Isso é compatível com a regra da casa. A guarda dos dois scripts da prova anterior, contudo, continua sendo uma obrigação herdada. (`.claude/skills/codex-e-agentes/SKILL.md:66–67`, `app/docs/CORTES.md:1681`, `x_2_laudo_que_bloqueou.md:6`)
+
+**8. Ordem, vagas e VM do item (5).** Além da divergência apontada, a execução deve respeitar:
+
+- O teto de duas vagas do Codex. (`bin/codex_vagas.conf:1`, `app/docs/CORTES.md:914`)
+- A exclusividade da VM durante a bateria de host e carga inicial inferior a 5. A experiência de compartilhar a VM foi encerrada. (`app/docs/CORTES.md:433,1465,1469`)
+- A precedência temporária como preferência sobre esta volta da ESMERIL, preservando a ordem das demais obras. (`app/docs/CORTES.md:946,2064,2167`)
+- A retirada apenas do pedido próprio ainda enfileirado. O juiz da trava continua consultando a precedência anterior, de modo que a conduta expressa no aval é necessária. (`bin/trava_teste.sh:113–118,152–164,297–319`)
+
+**9. Itens (6), (7), (8), Proibido e Pronto.** A leitura do contrato pode ocorrer sem abrir construtor do orquestrador ou da fatia b. A semana de uma porta e a fatia b são portões herdados, respectivamente, do aval de 24/12 e do FATIA-B-CONSTROI-JA. A construção de ambos continua dependendo de nova palavra de Ronald. (`app/docs/CORTES.md:881,1402,1685`, `x_1_aval.txt:10–14`)
+
+O pouso pode cumprir o pronto desta volta. A obra de instrumento fica **NO AR SEM EFEITO** até a primeira utilização real medida. O RUNNER.md também continua sujeito à atualização em cada colheita, pelo corte vivo que o aval omite. (`.claude/skills/raias-e-pouso/SKILL.md:67–72`, `app/docs/CORTES.md:966`)
+
+A medida mecânica acrescenta uma referência ao pronto do orquestrador, cujas medidas anteriores eram 276 turnos e 1,208 ponto de cota. (`app/docs/CORTES.md:880`, `x_1_aval.txt:12`)
+
+## NAO VERIFICADO
+
+- Reprodução de 26/12 com reutilização real do PID, resultados 2/2 e códigos 0, 3, 75 e 137. [nao verificado]
+- Impacto efetivamente medido de 0 colabs e 0 min, execução dos 24 mutantes anteriores, guarda dos scripts e provas completas de pouso. [nao verificado] [nao verificado]
+- `/tmp/mecanico.py`, saída das 72 h e medidas de 31,0% e 30,1%. [nao verificado]
+- Estado atual das vagas, das duas obras prioritárias e da fila da VM. [nao verificado]
+- Registro do novo aval no CORTES.md e demais cortes posteriores ao último registro da cópia. [nao verificado]
+
+## 26/12 15:21 · sessao 89ad98677a72 · SMOKE-NAVEGADOR-NAO-FECHA · leitura · origem=Code
+
+RESUMO: achado 1 | proximo: isolar tempo virtual e migrar a abertura para encerramento por veredito | onde: app/core/tests/test_smoke_chromium.py:115
+
+## 1. ENTRADA-DE-OBRA — ABRE
+
+Pelo rito de `CLAUDE.md:255-283`:
+
+| Pergunta | Resposta |
+|---|---|
+| (1) Já faz? | Não. Existe proteção contra processo interminável, mas falta encerramento por conclusão da página nas aberturas com `--dump-dom`. `app/core/tests/smoke_processo.py:40-74` |
+| (2) Quanto custa? | **536 quedas em 16 logs.** A 120 s por queda, equivalem a **17 h 52 min** de espera, fora o custo de refazer suítes. A duração individual das quedas antigas é [nao verificado]. `x_3_paradas_antigas.txt:2-17` |
+| (3) Cabe em saída existente? | A cura cabe no lançador de navegador existente. Já existe um protocolo CDP de conclusão explícita que pode ser reaproveitado. `app/core/tests/smoke_feriado_chromium.js:40-73` |
+| (4) Depende de juiz em obra? | A cura é de infraestrutura de teste. GAVETA usa `abre`, HAIKU tem comando próprio e LISTA está aberta. Há dependência de coordenação dos arquivos de teste. A coincidência exata com os diffs vivos é [nao verificado]. `app/core/tests/test_smoke_resolver.py:92`, `app/core/tests/test_smoke_clique_ia_perguntar.py:142-146`, `app/docs/BACKLOG.md:3049-3061` |
+| (5) Teto | Proponho uma fatia, duas voltas de verificação. O teto precisa constar do contrato antes da abertura efetiva. `CLAUDE.md:277-283` |
+
+**SMOKE-CHROMIUM-ENCERRA-0 não cobre esta parada.** A obra anterior tratou a saída prematura do Chromium. O pouso consta em `app/docs/BACKLOG.md:860`. O driver CDP trata a saída prematura e encerra após publicar o veredito, mas `abre` continua esperando `--dump-dom`. `app/core/tests/smoke_feriado_chromium.js:40-50,97-98`, `app/core/tests/test_smoke_chromium.py:115-125`.
+
+O diff do commit `557110fab` é [nao verificado].
+
+## 2. CAUSA
+
+### O que está provado
+
+- 6/19 paradas chegaram a `PASSO fim`. As 13 restantes ficaram entre passos. Todas tinham zero bytes de DOM na saída capturada. `x_1_paradas.txt:2-20`.
+- `PASSO fim` é emitido antes da criação do veredito, inclusive após uma exceção capturada pela sonda. Portanto, chegar ao fim não comprova aprovação da tela. `x_2_instrumentacao.txt`, hunk de `test_smoke_resolver.py:261`.
+- O helper espera o processo terminar para ler o veredito. O prazo externo de 120 s encerra o grupo e levanta a falha. `app/core/tests/test_smoke_chromium.py:115-125`, `app/core/tests/smoke_processo.py:12,40-74`.
+- A sonda instrumentada corta o processo após aproximadamente 28 s, incluindo a amostragem de CPU. Ela não observa se aquelas mesmas 19 aberturas permaneceriam presas durante 120 s. `x_2_instrumentacao.txt`, hunk de `test_smoke_chromium.py:101`.
+- Rodada a: 0/836 paradas. Rodada b: 19/625, ou 3,04%. Máquina e comportamento do `AbortSignal.timeout` mudaram juntos. `x_2_instrumentacao.txt:1-3`.
+
+### Mecanismo possível
+
+Uma hipótese comum aos dois casos é que o avanço do tempo virtual ou a finalização da captura fique condicionado a trabalho pendente do navegador. Isso explicaria tanto a sonda incompleta quanto a concluída sem saída de DOM. A presença de `Compositor` e `VizCompositorTh` nas amostras é compatível com essa hipótese, mas não identifica o bloqueio. [nao verificado]
+
+O orçamento virtual de 4 s é distinto do prazo externo de 120 s. Há inclusive registro no código de transições CSS que não avançam sob tempo virtual. `app/core/tests/test_smoke_chromium.py:117`, `app/core/tests/smoke_processo.py:12`, `app/colaboradores/tests/test_ui_vinculo_mostra_calendario.py:342`.
+
+A relação causal entre compositor, pedido pendente e o prazo de 60 s do `AbortSignal` é [nao verificado]. A atribuição desse prazo ao código original também é [nao verificado] nesta cópia. A instrumentação fornecida demonstra a substituição do timeout por um sinal que nunca vence.
+
+### Menor medida discriminante
+
+Manter os mesmos casos, navegador, instrumentação e quantidade de aberturas. Completar o cruzamento de fatores identificado em `x_2_instrumentacao.txt:1-3`:
+
+| Máquina | AbortSignal original | AbortSignal sem vencimento |
+|---|---|---|
+| pista3 | Medir | Medir |
+| pista | Medir | Medir |
+
+Registrar, por abertura, tempo real, avanço do relógio virtual, pedidos iniciados e concluídos, evento de aborto, último passo, veredito recebido e saída do processo. Depois, variar isoladamente o modo de tempo virtual e o compositor, caso a primeira medida aponte para eles. **Resultados dessas medidas: [nao verificado].**
+
+## 3. ORIGEM — censo das portas
+
+### `abre` — 26 arquivos chamadores externos e dois pontos de chamada no próprio módulo
+
+Todos chegam à mesma abertura em `app/core/tests/test_smoke_chromium.py:104-125`.
+
+- `app/core/tests/test_smoke_chromium.py:168,215`
+- `app/core/tests/test_smoke_resolver.py:92`
+- `app/core/tests/test_smoke_supervisao_campo.py:349`
+- `app/core/tests/test_smoke_painel_campo.py:96`
+- `app/core/tests/test_smoke_gaveta_do_posto.py:204`
+- `app/core/tests/test_smoke_chromium_fio_geofence.py:147`
+- `app/core/tests/test_hx_nao_se_captura_no_load.py:146`
+- `app/core/tests/test_toast_le_o_motivo.py:93`
+- `app/core/tests/test_setas_voltar_origem.py:206`
+- `app/chamados/tests/test_atalho_he_na_central.py:622`
+- `app/chamados/tests/test_bo_rotulo_encerrado.py:266`
+- `app/colaboradores/tests/test_calendario_sete_colunas.py:159`
+- `app/colaboradores/tests/test_chip_ausencia_duas_linhas.py:199`
+- `app/colaboradores/tests/test_feriado_botao_cortado.py:232`
+- `app/colaboradores/tests/test_o122_etapa0_barra_e_a_mesma.py:378`
+- `app/colaboradores/tests/test_ui_pilulas_quebram_linha.py:70`
+- `app/colaboradores/tests/test_ui_vinculo_mostra_calendario.py:407`
+- `app/escala/tests/test_o122_etapa1_barra_em_tipos.py:122`
+- `app/folha/tests/test_fechamento_para_folha.py:21`
+- `app/folha/tests/test_raiz_disputa_col476.py:168`
+- `app/folha/tests/test_retrato_folha_smoke_chromium.py:263`
+- `app/folha/tests/test_smoke_gestao_folha.py:146,158`
+- `app/ponto/tests/test_camera_alternativa_previa.py:172`
+- `app/ponto/tests/test_o10d_troca_no_navegador.py:150`
+- `app/ponto/tests/test_pergunta_da_batida_repetida.py:141`
+- `app/ponto/tests/test_smoke_gestao_he_cascata.py:201`
+- `app/ponto/tests/test_tela_diz_o_que_o_servidor_disse.py:131`
+
+### Comando próprio com tempo virtual — 31 portas adicionais
+
+- `app/core/tests/test_selo_popover_acao.py:163`
+- `app/core/tests/test_smoke_clique_comunicado_confirmar.py:74`
+- `app/core/tests/test_smoke_clique_comunicado_criar.py:73`
+- `app/core/tests/test_smoke_clique_comunicado_encerrar.py:74`
+- `app/core/tests/test_smoke_clique_console_sininho.py:77`
+- `app/core/tests/test_smoke_clique_criar_setor_ad.py:78`
+- `app/core/tests/test_smoke_clique_criar_usuario_ad.py:79`
+- `app/core/tests/test_smoke_clique_excluir_feriado.py:79`
+- `app/core/tests/test_smoke_clique_feriado_form.py:77`
+- `app/core/tests/test_smoke_clique_ficha_setor_acao.py:93`
+- `app/core/tests/test_smoke_clique_ficha_usuario_acao.py:93`
+- `app/core/tests/test_smoke_clique_grupo_criar.py:80`
+- `app/core/tests/test_smoke_clique_grupo_salvar.py:87`
+- `app/core/tests/test_smoke_clique_ia_perguntar.py:144`
+- `app/core/tests/test_smoke_clique_quadro_setores_api.py:81`
+- `app/core/tests/test_smoke_clique_sindicato_p5h.py:88`
+- `app/core/tests/test_smoke_clique_vincular_setor_usuario.py:73`
+- `app/core/tests/test_smoke_retratar_1366.py:99`
+- `app/core/tests/test_tela_do_colab_navegador_chromium.py:31`
+- `app/core/tests/test_volta_ao_contexto_chromium.py:75`
+- `app/chamados/tests/test_smoke_clique_regularizacao_add_item.py:80`
+- `app/chamados/tests/test_smoke_clique_regularizacao_criar.py:73`
+- `app/chamados/tests/test_smoke_clique_regularizacao_del_item.py:70`
+- `app/escala/tests/test_o122_etapa2_clique.py:186`
+- `app/escala/tests/test_smoke_clique_folga_calendario.py:199`
+- `app/escala/tests/test_smoke_clique_wizard_preview.py:116`
+- `app/pautas/tests/test_smoke_clique_pauta_cancelar.py:93`
+- `app/pautas/tests/test_smoke_clique_pauta_escrever.py:112`
+- `app/pautas/tests/test_smoke_clique_pauta_feita.py:97`
+- `app/pautas/tests/test_smoke_clique_pauta_lida.py:130`
+- `app/ponto/tests/test_smoke_clique_tipo_ausencia.py:99`
+
+### CDP — quatro chamadores reais, uma implementação
+
+Estes já têm encerramento explícito por veredito:
+
+- `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:131,566`
+- `app/core/tests/test_smoke_clique_ausencia_efeito.py:36-41,193`
+- `app/core/tests/test_smoke_clique_rescisao.py:78-79,132`
+- `app/ponto/tests/test_aviso_abono_portas_f2.py:669-670,692`
+- Driver comum — `app/core/tests/smoke_feriado_chromium.js:40-73,144-148`.
+
+Há também testes do protocolo com dublês: [nao verificado]
+
+- `app/core/tests/test_smoke_chromium_interceptacao.py:217-218`
+- `app/core/tests/test_smoke_feriado_encerramento.py:126-127`
+- `app/core/tests/test_smoke_feriado_chromium_encerramento.py:491-497`
+
+**A fronteira comum já existe.** `executa_com_prazo` controla o processo e seu prazo. O selo existente fiscaliza as portas de lançamento. A migração precisa alcançar as 32 portas com tempo virtual, incluindo `abre`, e reaproveitar o driver CDP. `app/core/tests/smoke_processo.py:16-74`, `app/core/tests/test_selo_smoke_processo.py:2454-2455`.
+
+O censo é da cópia fornecida. As classes adicionais presentes no anexo da GAVETA e nos diffs vivos são [nao verificado].
+
+## 4. CURA PROPOSTA
+
+1. Generalizar o driver CDP existente para receber o veredito terminal da sonda. `app/core/tests/smoke_feriado_chromium.js:144-148`.
+2. Fazer a conclusão depender desse evento, com tempo real para execução da página. `app/core/tests/smoke_feriado_chromium.js:201-232`.
+3. Publicar veredito e erros uma única vez e encerrar o navegador. `app/core/tests/smoke_feriado_chromium.js:40-54`.
+4. Preservar a limpeza de todo o grupo pelo lançador existente. `app/core/tests/smoke_processo.py:40-66`.
+5. Migrar `abre` e as 31 portas próprias, preservando seus contratos de medição. `app/core/tests/test_smoke_chromium.py:104-125`.
+6. RED determinístico: dublê emite o veredito correto e permanece vivo até receber encerramento explícito. A porta antiga expira. A nova deve devolver o veredito e recolher o processo. `app/core/tests/test_smoke_feriado_chromium_encerramento.py:593-608`.
+7. Contraprovas: sonda sem conclusão, saída prematura, veredito de erro e pedido necessário sem resposta devem continuar vermelhos. `app/core/tests/smoke_feriado_chromium.js:52-54,97-98,225-232`.
+8. Usar o selo de lançamento existente para impedir portas antigas sobreviventes. `app/core/tests/test_selo_smoke_processo.py:2454-2455`.
+
+Sem reabertura e sem aumento do prazo, conforme `CLAUDE.md:11-23` e a restrição desta obra. RED e cura ainda [nao verificado].
+
+## 5. Até o pouso — classificação de suíte vermelha [nao verificado]
+
+`^AssertionError: Prazo de` basta **para localizar falhas de prazo do lançador**, quando o traceback passa pela porta que as produz. `app/core/tests/smoke_processo.py:30,69-72`.
+
+Para classificar a causa:
+
+| Evidência | Conclusão autorizada |
+|---|---|
+| Prazo de 120 s em `abre` | A abertura não terminou no prazo. `app/core/tests/test_smoke_chromium.py:115-122` |
+| `PASSO fim` e DOM de saída vazio | A sonda chegou ao final, sem entrega do resultado ao Python. `x_1_paradas.txt:2-20` |
+| Veredito completo e válido, seguido de processo preso | Parada de encerramento demonstrável pelo protocolo. `app/core/tests/smoke_feriado_chromium.js:40-50` |
+| Último registro `PASSO espera` | Causa da espera [nao verificado]. |
+| Veredito contendo erro ou asserção de tela violada | Suíte vermelha pela medição da tela. `app/core/tests/test_smoke_resolver.py:94-104` |
+
+**A última queda fornecida em `p15/r1_parou` prova o vencimento do processo.** Pelo traceback e pela saída vazia, a qualidade da tela e a causa específica da parada permanecem [nao verificado]. As mensagens DBus e VAAPI, isoladamente, são insuficientes. `x_3_paradas_antigas.txt`, trecho final.
+
+A assinatura serve para triagem. Absolver a tela exige o veredito íntegro e a avaliação das asserções originais. `app/core/tests/test_smoke_resolver.py:94-104`.
 
 ## 26/12 14:38 · sessao f9d168355a5e · PILHA-DA-BATIDA-RECALCULO-INLINE · verificador · origem=Code
 
@@ -2673,262 +2917,4 @@ def ler_M(c, mes, ano):
 
 [truncado em 20000 de 41377 caracteres]
 
-## 26/12 13:05 · sessao 5f12f09655ae · PILHA-DA-BATIDA-RECALCULO-INLINE · leitura · origem=Code
-
-RESUMO: achado | proximo: Ronald aprovar contrato e emenda da retenção individual | onde: app/ponto/registro_batida.py:229
-
-## 1. HOJE
-
-O caminho da batida possui cinco etapas.
-
-| Etapa | Natureza e transação | Onde |
-|---|---|---|
-| Receber o toque | API valida e interpreta a marcação. | `app/api/views_core.py:386,654` |
-| Gravar a batida | Fato. `registrar_batida` grava pelo escritor único, hoje sem atomic externo próprio. | `app/ponto/registro_batida.py:171,229` |
-| Julgar turno e célula | Cálculo síncrono pelo núcleo e cartório, com transações próprias e travas de Empresa e Colaborador. | `app/ponto/signals.py:19,167,245` · `app/ponto/services/cartorio.py:1072,1090` |
-| Calcular dinheiro do dia e mês | `on_commit` executado inline em autocommit. Mensal e rubricas diárias são lavrados pelo mesmo escritor, em transação própria. | `app/ponto/services/fechamento.py:1122,1465,2430,2457` |
-| Foto e resposta | Foto é fato, anexado posteriormente à batida. Ainda há tratamento de anomalias, geofence e cobranças antes da resposta. O APK também pode enviar foto em POST separado. | `app/api/views_core.py:738-828` · `app/ponto/registro_batida.py:460` |
-
-As duas cascas da API têm acesso ao escritor de batida. A porta web também delega o registro ao serviço existente. `app/api/urls.py:67` · `app/api/urls_core.py:14` · `app/ponto/views.py:366`
-
-**Tempos disponíveis:**
-
-- Medida histórica do mensal, por colaborador isolado: P50 de 122 ms e P95 de 243 ms, em 12 amostras. `app/ponto/services/fechamento.py:2311`
-- Medida posterior do callback: 234–258 consultas e aproximadamente 250–320 ms por batida. `app/docs/BACKLOG.md:826`
-- Medida da rajada de 26/12, conforme o aval fornecido: P95 da porta de registro de 11 s no jeito atual e 5 s no jeito fila. `x_1_aval.txt:10` (anexo).
-- Tempos separados da gravação, cartório, foto e mensal nessa rajada [nao verificado].
-
-**Lacuna do insumo:** o x_2 fornecido contém o roteiro prospectivo, o diff experimental e o programa de medida. Os resultados das seis rodadas estão ausentes do anexo. [nao verificado]
-
-## 2. JUNTOS
-
-Hoje existe uma janela de perda entre `Batida.objects.create` e o agendamento de `_fechamento_por_evento`. Uma queda nesse intervalo deixa a batida gravada. Mesmo depois do agendamento, o callback reside na memória do processo. Um reenvio pode encontrar a batida existente e retornar pelo dedup sem agendar novamente. `app/ponto/registro_batida.py:189,229,235,251,274` · `app/ponto/services/fechamento.py:2430`
-
-O próprio experimento B do x_2 conserva uma janela entre os dois commits. [nao verificado] [nao verificado]
-
-**Proposta de contrato:**
-
-- A criação da batida e todos os pedidos das competências atingidas entram no mesmo atomic.
-- Cada pedido guarda batida, pessoa, empresa, competência, dias atingidos, motivo e autoria.
-- O INSERT passa exclusivamente por `emitir_evento_celula`.
-- A baixa financeira ocorre no mesmo atomic da lavra completa ou do veto definitivo devidamente identificado.
-
-Há precedente dessa atomicidade em `salvar_e_emitir` e `baixar_pedido_recalculo`. `app/ponto/portas/celula.py:1726-1745,1771-1789` · `app/docs/CORTES.md:680`
-
-A nova transação precisa preservar a ordem Empresa → Colaborador e tratar falhas dos signals com savepoints adequados. Hoje esses signals são defensivos e alguns engolem exceções. `app/ponto/services/fechamento.py:2457-2475` · `app/ponto/signals.py:95-122`
-
-A falha financeira, ausência de célula ou fila parada jamais deve recusar uma batida. Uma falha técnica do próprio INSERT do pedido exige retry da transação inteira. A capacidade de persistir durante indisponibilidade do banco está [nao verificado]. `app/docs/LEIS.md:78`
-
-## 3. DIA SEM CÉLULA
-
-O pedido financeiro existente nasce na regeneração. `_emitir_pedido_recalculo` escolhe o primeiro dia atingido de cada competência e busca uma `CelulaDia` naquela data. Sem a célula, o laço deixa de emitir o pedido, mesmo que outro dia da competência tenha célula. `app/ponto/portas/celula.py:429-446,1748-1768`
-
-O modelo exige `celula_id`. O núcleo declara expressamente que dia sem célula não emite evento. `app/escala/models.py:2020` · `app/ponto/nucleo.py:87-94`
-
-| Opção | Custo e limite |
-|---|---|
-| Procurar célula representante na competência | Sem migration. Resolve parte dos casos. |
-| Manter inline quando faltar representante | Conserva a demora e a janela atual de perda do pedido. |
-| **Permitir pedido financeiro sem célula no EventoCelula** | Uma migration para tornar `celula_id` anulável, adaptação do escritor e do consumidor. |
-
-Viabilidade proposta a partir de `app/escala/models.py:2006-2035` · `app/ponto/portas/celula.py:1726-1768`.
-
-**Recomendo a terceira opção.** O pedido financeiro usa pessoa, data e competência, e o consumidor identifica que não houve evento de lavra da célula. A célula verdadeira continua sendo o dado soberano da escala. `CLAUDE.md:127-134` · `app/chamados/reconciliador.py:1744-1769`
-
-## 4. FILA PARADA OU ATRASADA
-
-| Característica | Hoje |
-|---|---|
-| Consumidor | `app/chamados/reconciliador.py:1654` |
-| Ritmo | A cada minuto. `app/config/crons.py:429` |
-| Exclusividade | Advisory lock por schema. `app/chamados/reconciliador.py:1552-1577` |
-| Lote | Até 500 eventos, ordenados por criação e PK. `app/chamados/reconciliador.py:1681` |
-| Prazo | 45 s, verificados entre lotes. `app/chamados/reconciliador.py:1544,1738` |
-| Falha | Até cinco tentativas. Depois, o evento sai da fila de vivos. `app/chamados/reconciliador.py:1542,1582,1724` |
-
-Se o consumidor cair antes da confirmação financeira, o pedido permanece gravado. Se cair depois dela, a etapa seguinte pode retomar sem repetir essa lavra. `app/chamados/reconciliador.py:1699-1724,1753-1765`
-
-O consumidor informa idade, quantidade pendente e mortos. O vigia de 15 minutos alarma mortos e outros resíduos. A idade hoje é apenas medida. `app/chamados/management/commands/consumir_eventos_celula.py:36-37` · `app/chamados/management/commands/reconciliar_chamados.py:128-143` · `app/config/crons.py:430`
-
-**Proposta:** pedido financeiro sem baixa continua pendente para os leitores, inclusive quando esgota as tentativas. O vigia ganha idade financeira, quantidade, pessoas atingidas e possibilidade de rearmar pela porta auditada. `app/escala/models.py:2027-2028` · `app/chamados/reconciliador.py:1580-1599`
-
-**Pior atraso financeiro medido:** [nao verificado]. A cadência de um minuto e o prazo de 45 s entre lotes não constituem garantia de prazo individual.
-
-## 5. QUEM TEM DE ESPERAR
-
-Proponho uma única consulta à pendência financeira por empresa, pessoa e competência, derivada dos pedidos duráveis sem conclusão. A verificação precisa acontecer sob a mesma ordem de travas que protege o ato financeiro. `app/escala/models.py:2027-2028` · `app/ponto/services/fechamento.py:2457-2475`
-
-| Leitor | Risco da leitura antecipada | Proposta |
-|---|---|---|
-| Aprovação coletiva | Aprova pelo mensal antigo. | Pular somente as pessoas pendentes e aprovar as aptas. `app/ponto/views.py:1298-1395` |
-| Aprovação individual | Deriva valor ao vivo, mas carimba o gravado. | Aguardar a lavra da pessoa. `app/ponto/views.py:1498-1544` |
-| Escritor da aprovação | Pode gravar após uma checagem já vencida. | Revalidar sob trava no próprio escritor. `app/ponto/services/fechamento.py:1646-1687` |
-| Classificador do TXT | Horas e turnos abertos podem estar defasados. | Retenção nominal temporária, inclusive pessoa ainda sem mensal. `app/folha/export.py:881,950,1015` |
-| Gerar TXT | A rubrica deriva ao vivo, mas o carimbo usa também o gravado. | Exportar somente o conjunto apto e efetivamente conferido. `app/folha/views.py:179-260` |
-| Medir porta do TXT | Mistura testemunhas diárias e mensais de instantes diferentes. | Medir o mesmo conjunto que sairá, registrar pessoas pendentes e cobertura por pessoa. `app/folha/porta_export.py:537,622,681,804` |
-| Estado da porta | Hoje um carimbo por empresa/competência decide a liberação. | Preservar a validade da conferência dos aptos e identificar as pessoas ainda sem conferência válida. `app/folha/porta_export.py:1377-1417,1458` |
-| Retrato da folha | Publica classificação e causas antigas. Seu frescor pode ignorar a fila. | Publicar pendência nominal e atualizar após a baixa. `app/folha/retrato_folha.py:1348-1467,1626-1648` |
-| Reavaliar contas vazias | Pode reabrir por um zero antigo. | Esperar a pessoa. `app/ponto/views.py:1437-1452` |
-| Trancar competência | Pode consolidar período ainda incompleto. | Aprovar as demais pessoas e deixar a tranca final para depois das pendências. `app/ponto/services/fechamento.py:1784-1814` |
-| HE e pauta DP | Pode usar valor pago ou pendência de HE defasados. | Aguardar as testemunhas da pessoa. `app/folha/export.py:1118-1153` · `app/ponto/services/autorizacao_he_periodo.py:174` |
-| Validação do PDF | Pode comparar contra valores antigos. | Identificar pessoa em apuração. `app/folha/validacao_pdf.py:29,61` |
-| Rescisão | Pode ler saldo de banco anterior. | Esperar a lavra quando a competência afetada for a fonte do saldo. `app/folha/services/rescisao.py:74` |
-| Alertas e scores | Pode produzir alerta ou classificação prematura. | Adiar apenas a pessoa. `app/inteligencia/management/commands/gerar_alertas.py:132` · `app/inteligencia/management/commands/calcular_scores.py:88` |
-| Ausência e correção manual | O teto de invalidação pode ignorar competência nova pendente. | Incluir as competências enfileiradas e permitir o ato humano. `app/ponto/services/ausencia.py:220-247` |
-
-Reabertura e correção continuam disponíveis para resolver o fato. `app/ponto/registro_batida.py:399-429` · `app/ponto/views.py:1469-1481`
-
-**O corte precisa ser emendado.**
-
-O POUSO-REGRAVA-2212-1900 revogou a retenção individual por divergência do desenho anterior e autorizou somente uma nova proposta de contrato. A retenção de HE continua vigente como regra específica. `app/docs/CORTES.md:1344-1351,857` · `app/docs/LEIS.md:117`
-
-A emenda proposta deve autorizar expressamente a retenção temporária da pessoa por pedido financeiro pendente, incluindo o alcance da medição da porta. Deve nomear também a O1 COERENCIA-PORTAO e o PORTA-MEDE-O-MES-QUE-FECHA. `app/docs/BACKLOG.md:1448` · `app/docs/CORTES.md:1125-1134`
-
-**Atenção ao TXT vigente.** Gerar novamente substitui o arquivo vigente da empresa. Omitir uma pessoa que constava do anterior pode retirar seus lançamentos do substituto. Esse é um ponto de decisão do Ronald. `app/folha/views.py:296-319`
-
-## 6. O QUE CADA TELA MOSTRA
-
-Regra proposta: fatos já gravados aparecem imediatamente. Valores financeiros em apuração recebem indicação explícita e ficam indisponíveis até a lavra correspondente, respeitando a L-095. `app/docs/LEIS.md:115`
-
-| Tela | O que lê hoje e onde | Frase proposta |
-|---|---|---|
-| Bater ponto no app | Confirmação com horário. `app/api/views_core.py:802` | “Batida registrada. Horas em apuração.” |
-| Espelho no app | Batidas, rubricas diárias e resumo. `app/api/views.py:1427,1504,1574,1647` | “Horas em apuração.” |
-| Calendário | Horas e rubricas diárias. `app/colaboradores/services/calendario.py:509,871` | “Apuração do dia pendente.” |
-| Espelho e cartão | DiaPago e mensal. `app/ponto/services/espelho.py:464,841,1372` · `app/relatorios/cartao_pela_celula.py:338,375` | “Dia em apuração.” |
-| PDF e ficha | Números do espelho. `app/relatorios/pdf_espelho.py:538,565,615` · `app/colaboradores/services/ficha.py:200` | “Apuração pendente na emissão.” |
-| Fechamento mensal | Resumos, números e situação. `app/ponto/views.py:1106,1163` · `app/ponto/services/fechamento_lista.py:89` | “Aguardando cálculo.” |
-| Supervisão | Indicadores mensais. `app/core/views.py:421` | “N pessoas em apuração.” |
-| Detalhe 360 | Fechamento. `app/colaboradores/services/detalhe.py:115` | “Fechamento em atualização.” |
-| Inteligência e relatórios | Agregados, históricos e CSV. `app/inteligencia/views.py:113,360,521` · `app/relatorios/views.py:76,147,559` | “Total parcial. N pessoas em apuração.” |
-| Gestão e ranking de HE | HE lavrada. `app/ponto/services/gestao_he.py:278` · `app/folha/services/ranking_he.py:111,209` | “HE em apuração.” |
-| Prévia e gestão da folha | Classificação e pendências. `app/folha/previa.py:45` · `app/folha/fora_da_folha.py:151,335` | “Aguardando cálculo.” |
-| Retrato da folha | Fotografia lavrada. `app/folha/views_retrato.py:202-222` | “Retrato de HH:mm. N pessoas em apuração.” |
-| Conferência e geração do TXT | Estado da porta. `app/folha/porta_export.py:1377,1458` | “Conferido para N pessoas. M aguardam cálculo.” |
-| Mensageria | Classificação financeira. `app/api/views_mensageria.py:292` | “Conta pendente do sistema.” |
-
-Holerite publicado e PDF de exportação anterior continuam exibindo suas fotografias históricas. `app/holerite/views.py:1226,1396` · `app/folha/pdf_export.py:54`
-
-**Impedimento a provar no app instalado:** o código diz que o app antigo ignora campos aditivos, incluindo o rótulo da fonte dos totais. A pendência APP-MOSTRA-MOTOR-SEM-ROTULO registra essa dificuldade. `app/api/views.py:1659-1664` · `app/docs/PENDENTES_RONALD.json:252-258`
-
-A frase da confirmação pode usar o campo `mensagem` já existente. A apresentação e ocultação dos valores no espelho precisam ser demonstradas no cliente instalado. A compatibilidade com uma resposta temporária no GET do espelho, incluindo o comportamento do cache, está [nao verificado].
-
-## 7. GANHO
-
-| Métrica | Resultado disponível |
-|---|---|
-| P95 antes | 11 s |
-| P95 com fila | 5 s |
-| Redução do P95 | **6 s, aproximadamente 54,5%** |
-| Redução do pior caso de 77 s | [nao verificado] |
-| Pior tempo da fila | [nao verificado] |
-
-Os valores de P95 constam no aval fornecido. `x_1_aval.txt:10` (anexo).
-
-O BACKLOG registra 643 fotos perdidas, 223 colaboradores atingidos e 99% sem foto quando a resposta passou de 30 s. `app/docs/BACKLOG.md:826`
-
-Ainda ficam na resposta a gravação, recomposição dos turnos, cartório, sinais, emissão durável e trabalhos posteriores da API. Outros saves, inclusive o da foto, também podem chamar o cartório. `app/ponto/signals.py:45,167,245` · `app/api/views_core.py:738-802` · `app/ponto/registro_batida.py:460`
-
-O ganho integral do POST e o ganho após introduzir a atomicidade definitiva estão [nao verificado].
-
-## 8. MESMO NÚMERO
-
-A base da equivalência é conservar o escritor da batida, o juiz dos dias atingidos e o escritor financeiro `recalcular_fechamento_mes`. `app/ponto/registro_batida.py:229,274` · `app/ponto/turnos.py:3260-3306` · `app/ponto/services/fechamento.py:654`
-
-| Risco | Condição proposta para equivalência |
-|---|---|
-| Ordem dos eventos | Recalcular pelos fatos vivos, preservando serialização e baixa individual. `app/chamados/reconciliador.py:1681,1744` |
-| Duas batidas seguidas | Pedido novo permanece pendente mesmo que o anterior já esteja em processamento. `app/escala/models.py:2009-2011` |
-| Retratação | Recalcular pelo universo apurável, que exclui a marca retratada. `app/ponto/turnos.py:2997` |
-| Correção manual | Preservar a relavra no atomic da revisão e impedir baixa de pedido antigo sobre fato novo. `app/ponto/registro_batida.py:411-429` |
-| Virada de competência | Registrar todas as competências dos dias julgados, incluindo jornadas que cruzam a borda. `app/ponto/services/fechamento.py:2010,2481` |
-| Mudança de empresa ou cadastro | Relê-los sob travas e tratar a chave original do pedido. `app/ponto/services/fechamento.py:2457-2475` |
-| Recusa da lavra diária | A contagem de mensais processados pode incluir recusa do DiaPago. A baixa precisa distinguir esse caso. `app/ponto/services/fechamento.py:1509,1574-1578` |
-| Chamados e HE produzidos pelo consumidor | Conferir novamente os efeitos posteriores à etapa financeira. `app/chamados/reconciliador.py:1700-1718` |
-| Passivo e exportada | Preservar motivo, trilha e guardas financeiras vigentes. `app/ponto/services/fechamento.py:1571,2405` · `app/docs/LEIS.md:160-161` |
-
-A prova exige igualdade de `Batida`, `FechamentoMensal`, `DiaPago` por rubrica, estados de aprovação e efeitos financeiros após o dreno, além de casos concorrentes pela porta real. `app/docs/LEIS.md:159`
-
-A igualdade efetiva das seis rodadas [nao verificado].
-
-## 9. VOLTA
-
-Proponho uma chave operacional por empresa em `ParametroSistema`, desligada por padrão e consultada em runtime. A casa já possui esse modelo e um precedente de switch consultado a cada chamada. `app/core/models.py:187-234` · `app/chamados/services/solicitacoes_no_app.py:10-21`
-
-Ao desligar, novos registros retomam o cálculo inline de hoje. Os pedidos anteriores continuam sendo consumidos e protegendo as decisões financeiras até sua conclusão. A alteração fica auditada pela porta operacional. O modelo existente comporta a chave sem migration adicional. A implementação está [nao verificado].
-
-## 10. TAMANHO E TETO
-
-**Proposta: três fatias, duas voltas por fatia, seis voltas no máximo.** A exigência de teto consta em `CLAUDE.md:277-281`.
-
-| Fatia | Arquivos principais previstos | Prova |
-|---|---|---|
-| 1. Fato e fila | `app/ponto/registro_batida.py`, `app/ponto/portas/celula.py`, `app/escala/models.py`, migration de escala, `app/chamados/reconciliador.py`, `app/ponto/services/fechamento.py`, signals e vigia existentes. | Queda entre operações, rollback, dedup, dia sem célula, retry, duas batidas concorrentes, switch OFF e dreno. |
-| 2. Guardas financeiras | `app/ponto/views.py`, `app/folha/export.py`, `app/folha/views.py`, `app/folha/porta_export.py`, `app/folha/retrato_folha.py`, escritor do retrato e demais portas decisórias do item 5. | Uma pessoa pendente e outra pronta. Aprovação, medida, TXT e retrato coerentes. Teste da corrida entre batida, conferência e geração. |
-| 3. Telas e ensaio | `app/api/views.py`, `app/api/views_core.py`, adaptadores e templates das telas do item 6. | Cliente instalado, nenhum valor antigo apresentado como atual, ensaio A/B, igualdade financeira e reversão em runtime. |
-
-Lista e teto propostos [nao verificado]. O total exato de arquivos depende do censo dos adaptadores de apresentação.
-
-- **Migration:** uma, na opção recomendada para pedido sem célula. `app/escala/models.py:2020`
-- **Motor:** fora do escopo autorizado. `CLAUDE.md:123`
-- **Padrão:** outbox. `app/docs/BACKLOG.md:826`
-- **Construção:** a porta `ponto/portas/celula.py` está entre os arquivos vedados ao Codex construtor pelo rito vigente. A futura fatia precisa respeitar essa raia. `app/docs/LEIS.md:149`
-
-A chave só pode ser ligada após a prova conjunta das três fatias. [nao verificado]
-
-## 11. PERGUNTAS QUE SÓ O RONALD RESPONDE
-
-**1. Aprova a emenda para retenção individual por cálculo pendente?**
-
-- **(a) Recomendada:** reter temporariamente a pessoa, medir e emitir para as aptas.
-- (b) Aguardar a conclusão da pessoa antes de gerar o arquivo, com possível demora para toda a empresa.
-- (c) Calcular sincronamente no clique, com retorno da disputa de trava e latência financeira.
-
-A opção (a) exige a emenda estreita dos cortes identificados no item 5. `app/docs/CORTES.md:1344-1348` · `app/docs/BACKLOG.md:1448`
-
-**2. E quando a pessoa pendente já constava no TXT vigente?**
-
-- **(a) Recomendada:** permitir a emissão conscientemente parcial, indicando pessoas omitidas e exigindo reemissão integral após a conclusão.
-- (b) Aguardar a conta dessa pessoa antes de substituir o TXT vigente.
-
-A opção (a) libera as demais pessoas, mas precisa de indicação inequívoca ao DP devido ao caráter substitutivo do arquivo. `app/folha/views.py:296-319`
-
-**3. Se o app instalado não conseguir representar a pendência financeira?**
-
-- **(a) Recomendada:** manter a ativação desligada até provar uma apresentação compatível com o cliente atual.
-- (b) Fazer o GET dos números aguardar a lavra, transferindo parte da espera para o espelho.
-
-A viabilidade das duas alternativas depende da prova no cliente instalado. [nao verificado] `app/api/views.py:1659-1664`
-
----
-
-**Conclusão:** o desenho da fila existente comporta a separação. Os pontos determinantes do contrato são a atomicidade do pedido, a ausência
-
-[truncado em 20000 de 20247 caracteres]
-
-## 26/12 13:03 · sessao 832426d39f17 · - · - · origem=Ronald (tmux)
-
-## Leitores financeiros e telas
-
-A retenção proposta precisa ser apresentada como emenda expressa ao POUSO-REGRAVA-2212-1900. Ele revogou o desenho anterior de retenção individual por divergência e autorizou somente a elaboração de outro contrato. A retenção por cálculo pendente é uma condição distinta, que deve ter autorização explícita. `app/docs/CORTES.md:1344-1357`
-
-| Leitor | Risco e proposta |
-|---|---|
-| Aprovação coletiva | Lê fechamento gravado e pode aprovar e trancar período com cálculo atrasado. Pular somente pessoas pendentes, inclusive as sem mensal gravado, e conservar a aprovação parcial. `app/ponto/views.py:1298-1393` |
-| Aprovação individual | A guarda usa cálculo ao vivo em competências elegíveis, mas carimba a linha gravada. Esperar a lavra dessa pessoa. `app/ponto/views.py:1498-1544` |
-| Reavaliar vazios | Pode reabrir por conta vazia antiga. Esperar a pessoa. `app/ponto/views.py:1437-1452` |
-| Reabertura e correção | Leem estado do ato. Continuar permitindo correção e reabertura. `app/ponto/views.py:1469-1481,1548-1575` |
-| TXT | Rubricas vêm de cálculo ao vivo, porém aprovação automática depende dos turnos abertos gravados. O conjunto efetivamente calculado, medido e exportado deve coincidir. `app/folha/views.py:179-260` |
-| Medição do TXT | Compara mensal, diário, espelho, PDF e cartão. Excluir nominalmente pendentes de todas as testemunhas pertinentes, registrar cobertura e verificar sob mesma trava antes da emissão. A pessoa pendente precisa aparecer como não medida. `app/folha/porta_export.py:537-550,622-631,681-703,793-832,1377-1417` |
-| Retrato da folha | Usa classificação e causas gravadas. A comparação de frescor pelo carimbo do mensal não detecta cálculo ainda na fila. Publicar estado pendente por pessoa e atualizar após o cálculo. `app/folha/retrato_folha.py:1348-1467,1626-1648`; `app/folha/management/commands/lavrar_retrato_folha.py:65-80` |
-| HE | Classificação lê retrato de HE e decisões vigentes. Verificar também atualização desse retrato antes de quitar a pendência financeira. `app/folha/export.py:1118-1153`; `app/ponto/services/he_pendente_lavrado.py:287-321` |
-| Pauta DP de HE | Usa lavratura para representar valor pago. Esperar valor coerente e preservar valor histórico entregue. `app/ponto/services/autorizacao_he_periodo.py:174-186` |
-| Invalidação por ausência | Usa última competência derivada como teto. Incluir competências já enfileiradas, preservando o ato da ausência. `app/ponto/services/ausencia.py:220-247` |
-
-As verificações de aprovação precisam alcançar o escritor real e a tranca comum, evitando a corrida entre consulta da pendência e gravação. `app/ponto/services/fechamento.py:1646-1687,1784-1814`
-
-**App: bloqueio de desenho.** A API entrega batidas, rubricas lavradas e `fonte_dos_totais`; o próprio código declara que o app velho ignora o campo aditivo. A pendência registrada APP-MOSTRA-MOTOR-SEM-ROTULO confirma o problema histórico. A capacidade do cliente atualmente instalado de exibir a frase proposta **“Batida registrada. Horas em apuração.”** precisa ser demonstrada. Talvez seja possível usar uma resposta já compreendida pelo GET do espelho, sem tocar no POST da batida; a renderização e o comportamento do cache estão [nao verificado]. `app/api/views.py:1427-1438,1504-1529,1574-1593,1659-1664`; `app/docs/PENDENTES_RONALD.json:252-258`
-
-**TXT vigente.** Gerar novamente substitui o arquivo anterior da empresa, conservando sua versão histórica. Reter temporariamente alguém que já constava do vigente pode retirar seus lançamentos do substituto. Ronald precisa autorizar o procedimento de reemissão integral após destravar a pessoa, com indicação inequívoca da cobertura parcial. `.claude/skills/dinheiro-e-exportacao/SKILL.md:45-48`; `app/folha/views.py:296-319`
-
-_7137 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7139 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
