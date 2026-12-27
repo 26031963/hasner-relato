@@ -1,7 +1,36 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 11:36** · publicado em **27/12/2026 11:36** (UTC-3)
+> Ultima resposta processada: **27/12/2026 11:37** · publicado em **27/12/2026 11:41** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 11:37 · sessao 548784ba9b36 · ESMERIL-DA-FABRICA · verificador · origem=Code
+
+RESUMO: vermelho | divergencias 2 | observacoes 9 | proximo: corrigir e reconferir o lancador | onde: x_5_lancador_novo.txt:15-18
+ITENS: 1 verde | 2 vermelho | 3 vermelho | 4 verde | proibido verde | pronto verde [nao verificado]
+
+**DIVERGENCIA**
+
+1. **Item (2), lançador.** O aval manda a bateria já iniciada terminar e pousar antes. `pousando()` procura somente `host/r.rc`, mas existem pares `host_v1/pouso_v1` e `host_j14/pouso_j14`. Pode abrir entre a bateria verde e o pouso. Correção mínima: consultar o recibo correspondente a cada pouso efetivamente armado. x_1_aval.txt:5; x_5_lancador_novo.txt:15; app/docs/RELATO.md:14881,24350.
+2. **Item (3), lançador.** A regra mantida diz «A janela nao abre depois das 20:30». O horário é consultado antes das demais guardas. Uma consulta demorada pode autorizar a abertura depois do limite. Correção mínima: reconferir horário e condições imediatamente antes de publicar a abertura. app/docs/CORTES.md:2305; x_5_lancador_novo.txt:16-18.
+
+**OBSERVACAO**
+
+1. **Item (1). Verde.** Desfaz expressamente a dependência circular da Folha. O pouso continua esperando seus demais pré-requisitos, especialmente a SMOKE. app/docs/CORTES.md:2530,2675.
+2. **Item (2), texto. Verde.** A espera excepcional de até três horas está expressamente autorizada pelo corte Ronald. L-105 admite retenção por janela. Os 30 minutos da RAIAS item 4 regulam a formação do comboio. app/docs/LEIS.md:133; .claude/skills/raias-e-pouso/SKILL.md:41-50.
+3. **Item (3), texto. Verde.** VAGA-NUNCA-OCIOSA rege vagas do Codex. A precedência temporária da bateria foi expressamente autorizada, inclusive sobre a ordem ordinária do BACKLOG. .claude/skills/fila-e-dossie/SKILL.md:16-29; app/docs/BACKLOG.md:9-10; x_1_aval.txt:6.
+4. **Item (4). Verde.** Preserva junção, prova, inteira, bateria e leitura final com APROVA-DIFF. As dispensas anteriores são literais e restritas àquela volta. CLAUDE.md:150-153,175-178; app/docs/CORTES.md:2422.
+5. **Proibido. Verde.** Preserva escopo literal, vagas das dependências e código do registro. CLAUDE.md:193-196; .claude/skills/fila-e-dossie/SKILL.md:35.
+6. **Pronto. Verde.** Registrar também no diário do RELATO o motivo da retenção. O primeiro efeito real continua devido para concluir o instrumento. .claude/skills/raias-e-pouso/SKILL.md:49,68-72.
+7. **Portão das duas obras.** Ausência de linha, estado desconhecido ou SHA sem ancestralidade recusam a abertura. A ancestralidade sobrevive a um revert, portanto a sessão precisa invalidar o `no_ar` se houver reversão. x_5_lancador_novo.txt:12-13; .claude/skills/raias-e-pouso/SKILL.md:63-65.
+8. **Prioridade da janela.** O lançador consulta baterias vivas, mas sozinho não impede novas admissões. Uma bateria nova pode ocupar a VM entre consultas e adiar indefinidamente a janela. A sessão precisa cumprir essa reserva do item (3). O piso das 08:55 tem fundamento na decisão anterior. x_5_lancador_novo.txt:16-18; app/docs/RELATO.md:24758.
+9. **Outros cortes.** Nenhuma emenda adicional necessária entre os encontrados. A ordem anterior da GAVETA foi superada, a Folha foi expressamente liberada, a grade da madrugada continua fora da janela e a construção do orquestrador continua esperando o registro. app/docs/CORTES.md:2346,2530,2412,2235.
+
+**NAO VERIFICADO**
+
+- Conteúdo de `bateria.sh`, funcionamento de `_host_viva` e `reservada`, reserva das novas baterias e encerramento efetivo da janela em três horas. [nao verificado]
+- Estado atual de `item1.txt`, lançadores dependentes, PROXIMO.md, cancelamento das 11:33 e ausência de alteração na main. [nao verificado]
+
+**O aval textual está verde. O lançador ainda não deve ser armado.** x_5_lancador_novo.txt:15-18. [nao verificado]
 
 ## 27/12 11:36 · sessao 1f026871eb1a · CENTRAL-DE-ACAO-LISTA · construtor · origem=Code
 
@@ -1154,40 +1183,4 @@ Suite e morte do mutante: [nao verificado], conforme proibição de execução. 
 
 LEI-AKITA: origem=teste:132, testemunha=_copiloto.html:163, RED=teste:136, quem-mais-le=auxiliar vencida:57, juizes novos=0, padrao=Single Source of Truth. [nao verificado]
 
-## 27/12 10:17 · sessao 4d54815d1443 · EC141-JORNADA-42H-1012-1110 · sonda · origem=Code
-
-RESUMO: verde | proximo: conferir os demais itens do Pronto | onde: app/escala/views.py:290-305
-
-**1. Vigências** — As quatro leituras da produção conferem com o aval, segundo o envelope. A resolução inclui os limites das vigências. (app/core/regua_cct.py:322-341)
-
-- 15/12/2026 — 44 h, 1 folga.
-- 16/12/2026 — 42 h, 2 folgas.
-- 15/12/2027 — 42 h, 2 folgas.
-- 16/12/2027 — 40 h, 2 folgas.
-
-**2. Totais** — Ambos os comparadores do envelope retornaram IGUAL.
-
-- Pessoas fora da regra — 185 em ambos, com igualdade da contagem por tipo. (app/escala/views.py:205-209)
-- Conjunto de tipos — 227 em ambos, dos quais 112 têm pessoas fora da regra do posto. (app/escala/views.py:290-305)
-- População — 560 ativos, 6 sem vínculo, 554 com vínculo, 362 dentro, 7 sem medida e 185 fora. (app/escala/views.py:212-243)
-
-**3. Independência** — Suficiente para o Pronto que exige a mesma soma.
-
-- A tela calcula em lote, reaproveita julgamentos por tipo e posto, conta afetados e forma a união dos tipos. A sonda relê cada tipo e julga pessoa a pessoa, podendo detectar divergências na agregação. (app/escala/views.py:186-209,290-305; envelope x_2)
-- Ambas compartilham a resolução dos vínculos, a soma nominal e o julgamento. (app/escala/views.py:216; app/escala/models.py:55-76,1008-1070)
-- Ambas compartilham também a régua. A consulta individual chama a própria resolução em lote. (app/core/regua_cct.py:303-341)
-
-**4. Número apresentado na tela**
-
-- O contador deve mostrar **185 de 554**. (app/escala/views.py:385; app/templates/core/_filtro_ativos.html:11)
-- Cada tipo apresenta corretamente o total de ativos fora da regra do posto. (app/templates/escala/_tipos_resultado.html:19,45,87)
-- O contador de pessoas por escala inclui todos os vinculados aos tipos elegíveis, inclusive quem estiver dentro da regra particular do posto. Nesta medida, os totais coincidiram. (app/escala/views.py:293-300,344)
-- Os 227 são tipos elegíveis. A árvore pode acrescentar raízes de contexto rotuladas como “Grupo”. (app/escala/views.py:308-330; app/templates/escala/_tipos_resultado.html:21-22)
-
-**5. Limites da prova**
-
-- Correção independente da soma, da régua e dos vínculos, bem como igualdade das pessoas individualmente identificadas [nao verificado].
-- Renderização efetiva, filtros combinados, hierarquia e painel de pessoas [nao verificado].
-- Trava do cadastro, casos de origem, medidas da competência 12 e ausência de alterações no motor [nao verificado].
-
-_7499 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7500 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
