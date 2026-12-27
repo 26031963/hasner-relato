@@ -1,4 +1,5 @@
 ESPERANDO: PWA-CIRCULO-TEXTO-INTERVALO bateria de selos do comboio | pid=2226002 | arquivo=logs/PWA-CIRCULO-TEXTO-INTERVALO/p2/host_v1/r.rc
+AVISO: CLEAR devido desde 22:04
 
 AVISO AO RONALD (21:54 26/12): o conserto do exame noturno ENCERROU sem subir, como o seu aval mandava. A releitura aprovou os dois primeiros consertos e bloqueou no prazo: a leitura das noites antigas nao tem corte proprio, e pela conta dela 421 s ali passariam dos 32 min; medido agora, as 94 noites guardadas se leem em 0,024 s. O codigo esta guardado, e o exame segue sem relatorio de madrugada.
 
@@ -24589,3 +24590,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 22:00 DECIDIDO (PARADA 5) a janela do registro abre em 27/12 a partir das 08:55, sozinha: a bateria exclusiva nao abre entre 04:30 e 09:20, e a prova com a suite levam 19 min | contestavel
 - 22:02 DESPACHO EC141-JORNADA-42H-1012-1110: primeira leitura dos dois lotes -> Codex verificador, atras do recorte e da volta; programa da prova das comps 12 e 01 na sombra -> Codex leitura; rodar a prova -> sessao
 - 22:03 DESPACHO GESTAO-DE-CAMPO-PAGINA-UNICA: lote 4 de 5, o Histórico na gaveta -> Codex construtor, atrás das provas do lote 3; conferir o diff e gravar -> sessão
+- 22:11 colhido GESTAO-DE-CAMPO-PAGINA-UNICA l3/r1/r.rc (22:11 rc=1): esperado; 9 defeitos do lote 3 passavam (8 com a suite verde, 1 preso) e o ruff caia, e o l3b traz os testes dos nove; dos 2 ja refeitos la, os 2 caem pelo motivo certo
+- 22:11 PRE-APROVADO (a): cancelado o job 1226211220_885b70be na pista3, defeito de proposito do l3/r1 parado no segundo teste desde 21:12 e ja refeito no l3b/r1; dividia a pista com a suite do comboio
