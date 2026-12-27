@@ -1,7 +1,122 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 07:17** · publicado em **27/12/2026 07:17** (UTC-3)
+> Ultima resposta processada: **27/12/2026 07:20** · publicado em **27/12/2026 07:24** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 07:20 · sessao ad37c13496cd · RELATO-ENXUTO-1212-1305 · leitura · origem=Code
+
+RESUMO: achado | proximo: reduzir B3 ao topo vivo na volta 2 | onde: bin/disjuntor.py:1378  
+DECISAO: reduzir | classe B1 sim | classe B2 sim | lei: CLAUDE.md:166-174,222-234,277-281
+
+## 1. Mesma classe
+
+**B1 — sim.** Corresponde ao bloqueio 3 do primeiro laudo.
+
+- x_1: «Além disso, o ano do aval é inferido pelo instante do disparo. Uma resposta arquivada de outro ano pode adquirir um instante novo» (`bin/disjuntor.py:1250-1280,1291-1303`).
+- x_2: «Entretanto, a data do diário desaparece antes da interpretação do ano do aval.» (`bin/disjuntor.py:1237-1247,1296-1303`).
+
+**B2 — sim.** Corresponde ao bloqueio 1 do primeiro laudo.
+
+- x_1: «B3: duas leituras adicionais podem invalidar uma resposta que passou pela fotografia anterior, mesmo sem diários.» (`bin/disjuntor.py:1319-1372`).
+- x_2: «A fotografia adicional pode prender resposta legítima mesmo com a pasta ausente.» (`bin/disjuntor.py:1327-1430`).
+
+O gatilho por classe dispara independentemente da queda de oito para dois bloqueios e da mudança do arquivo indicado no RESUMO. `CLAUDE.md:222-227`
+
+## 2. B2 — confirmado
+
+| Passagem | Main, conforme x_7 | Árvore julgada |
+|---|---|---|
+| Fotografia consistente | `bin/disjuntor.py:1335-1348` | `bin/disjuntor.py:1361-1374` |
+| Leituras adicionais | Retorna a observação válida em `bin/disjuntor.py:1351` | Chama `_historico_b3_relato` em `bin/disjuntor.py:1378` |
+| Pasta ausente | Independente da pasta | O leitor devolve o vivo recém-lido. `app/core/esteira_vigia.py:130-139` |
+| Corpo alterado após a primeira fotografia | A fotografia anterior permanece válida. `bin/disjuntor.py:1351` | A divergência de bytes ou metadados devolve `None`. `bin/disjuntor.py:1333-1337` |
+| União das fotografias | Exige somente os dois `inteiro` válidos. `bin/disjuntor.py:1387-1389` | Exige também os dois `historico` válidos. `bin/disjuntor.py:1415-1417` |
+| Gravação no disparo | Lista de SHAs, inclusive `[]`. `bin/disjuntor.py:1401-1402` | `respondidas_no_disparo=None`. `bin/disjuntor.py:1429-1430` |
+
+O vigia é produtor real desse intercalamento. Escreve alarmes no corpo, sob a trava do diretório do RELATO, mediante `os.replace`. A trava do B3 protege outro arquivo. `app/core/esteira_vigia.py:893-910,942-974`; `bin/disjuntor.py:140,365-389`
+
+A fotografia tardia pode incorporar uma resposta legítima chegada depois do disparo. Seu SHA passa a integrar o conjunto de respostas inelegíveis. `bin/disjuntor.py:2002-2003,1420-1422,1300-1302`
+
+**Também afeta quem consulta.** Uma obra já disparada, com fotografia válida e resposta elegível, perde temporariamente a candidatura à soltura quando `historico=None`. A consulta por `estado_b3` passa pelo mesmo juiz. `bin/disjuntor.py:1291-1295,2110-2114,2170-2219`
+
+Ocorrência efetiva em produção [nao verificado].
+
+## 3. B1 — risco futuro
+
+O contraexemplo exige cumulativamente
+
+- Uma resposta posterior ao disparo original, ainda fora dos SHAs fotografados e consumidos, arquivada em diário elegível. `bin/disjuntor.py:1296-1302`
+- A obra permanecer disparada e receber reprovação DESENHO posterior, usada como nova referência temporal. `bin/disjuntor.py:1990-2005,2110`
+- A inferência atribuir ao aval antigo o ano seguinte, tornando seu carimbo elegível. `bin/disjuntor.py:1251-1281`
+- Um novo APROVA satisfazer as demais exigências de soltura. `bin/disjuntor.py:2123-2134`
+
+O exemplo do x_2 exige um ano de prisão. O limite mais curto é de aproximadamente seis meses, pois o carimbo anual seguinte precisa entrar na janela de 183 dias da referência. `bin/disjuntor.py:1259-1267`
+
+**A mesma ambiguidade já existe na main**, caso a resposta antiga permaneça no topo vivo, fora da fotografia e do consumo. A main também infere o ano pela última reprovação. `bin/disjuntor.py:1249-1279,1293-1299` (x_7, main).
+
+A escritura vigente arquiva em `RELATO-ARQUIVO.md`. O produtor dos novos diários pertence à fatia 2, conforme x_5 e `app/docs/BACKLOG.md:2477`; `.claude/skills/relato-e-pendentes/SKILL.md:18`.
+
+**B1 segue o destino do saldo nesta fatia.** A reprodução depende do diário sintético, cujo produtor ainda não existe no caminho examinado. `bin/tests/test_b3_solta_sozinho.sh:411-448`; `CLAUDE.md:169-170`. Existência desse estado ou de produtor externo em produção [nao verificado].
+
+## 4. Decisão pela lei viva
+
+Impacto da ENTRADA-DE-OBRA (2): pelo escopo fornecido, zero colaboradores, zero dias-colaborador e zero minutos de competência. Trata-se de instrumento da esteira, sem incidência da saída DP por impacto de folha. `bin/disjuntor.py:1284-1303,1403-1433`; `CLAUDE.md:250-269`.
+
+- **Continuar integralmente:** corrigir B2 mantendo o leitor histórico preservaria uma complexidade cujo produtor e contrato temporal ainda faltam. B1 continuaria exigindo solução antes da rotação. `bin/disjuntor.py:1236,1296-1302,1321-1339`
+- **Reduzir:** retirar a extensão histórica especificamente do B3 recupera o comportamento da main, elimina B2 e impede a nova manifestação arquivada de B1. É a menor cura dentro do teto. `CLAUDE.md:166-174,231-234,277-281`
+- **Redesenhar:** introduzir identidade temporal nova para aval, fotografia e consumo exigiria decidir o contrato do escritor futuro e a compatibilidade dos estados existentes. Esse trabalho pertence ao marco da rotação. `bin/disjuntor.py:1251-1281,1300-1302,2017`
+
+O aval x_4 exige adaptação dos **leitores de histórico**. O B3 da main lê declarações vigentes do topo, conforme x_7 e a PARADA 4. `.claude/skills/paradas-e-avais/SKILL.md:20-38`
+
+Consequência obrigatória para a fatia 2: preservar no topo a resposta de desenho ainda necessária à soltura, até consumo ou liberação da obra, ou demonstrar mecanismo equivalente antes de retirá-la. Se a resposta sair antes, perde-se a via de soltura por RESPONDIDA seguida de APROVA legítimo. `bin/disjuntor.py:1291-1303,2110-2134`
+
+Isso condiciona a movimentação prevista no aval, que manda a linha respondida acompanhar seu dia. `app/docs/BACKLOG.md:2477`. O aceite final da rotação permanece pendente.
+
+**DECIDIDO PELA LEI CLAUDE.md:231-234 — reduzir o escopo da fatia 1, gastando somente a volta 2 | contestavel.**
+
+## 5. Pedido da volta 2
+
+PAPEL: construir  
+OBRA: RELATO-ENXUTO-1212-1305, lote 1I, volta 2 de 2: B3 volta ao topo vivo.  
+APETITE: 1 passada curta, última volta. Teto 45 adições de código e 45 de testes, dentro do teto global da fatia. `CLAUDE.md:277-281`   [nao verificado]
+BASE: @H@. COPIA: @W@ (HEAD = BASE, limpa).
+
+CASO-DE-ORIGEM: fotografia válida do topo -> escrita de alarme no corpo invalida as leituras adicionais e prende resposta legítima -> restaurar o julgamento exclusivo pelo topo vivo. `bin/disjuntor.py:1333-1337,1378,1415-1430`
+
+ARQUIVOS: bin/disjuntor.py, bin/tests/test_b3_solta_sozinho.sh
+
+decisoes:
+- I-1. Restaurar os trechos correspondentes da main em x_7: `_resposta_b3`, `_desenho_respondido`, `TopoB3`, `_topo_consistente` e `_fotografa`. Retirar `_historico_b3_relato`. `bin/disjuntor.py:1228-1433`
+- I-2. Documentar a dependência da fatia 2 de conservar a resposta vigente até sua liberação ou consumo. `bin/disjuntor.py:1284-1303,2017`
+- I-3. Conservar as cobranças de fotografia, consumo, reprovação posterior, aprovação independente e topo verdadeiramente ilegível. Adaptar exclusivamente os casos e mutantes da funcionalidade histórica retirada pelo corte de escopo. `bin/tests/test_b3_solta_sozinho.sh:403-480,2343-2354`
+
+leitores:
+- bin/disjuntor.py:1284,1347,1403,2110,2207
+- bin/hook_stop_fila1.py:585
+
+escritores:
+- bin/disjuntor.py:1420-1430,2002-2003
+- app/core/esteira_vigia.py:942-974
+
+RED:
+- R1. Pasta ausente, alarme escrito pela porta `no_relato` após a leitura válida do topo. A fotografia do disparo permanece lista e a resposta posterior solta com APROVA. Defeito a plantar: reintroduzir a leitura adicional e a exigência de `historico` na fotografia. `bin/disjuntor.py:1378,1415-1417`
+- R2. Mesmo intercalamento numa consulta de obra já disparada com resposta e APROVA elegíveis. Defeito a plantar: reintroduzir o veto por `historico=None`. `bin/disjuntor.py:1294-1295`
+- R3. Resposta elegível exclusivamente no diário permanece PARADA. A mesma resposta no topo vivo solta, inclusive com pasta histórica ilegível. Defeito a plantar: reincorporar os diários ao reconhecimento da resposta. `bin/disjuntor.py:1236,1297`
+
+perguntas de lei: 0
+
+PROIBIDO: arquivo fora de ARQUIVOS, mudança em DESPACHO, leitor comum, RC, escrituras reais, identidade do aval, estado gravado, novo juiz, relógio solto em teste, afrouxar selos vigentes, bytecode, rodar suite, commit. `CLAUDE.md:175-183`; `bin/disjuntor.py:4152-4189`
+
+ENTREGA: r.md com RESUMO, decisões com arquivo:linha, cada RED na BASE pelo motivo certo, defeitos plantados com antes/depois literal, contagem do diff e saldo para a fatia 2. LEI-AKITA com padrao=n/a (instrumento). Seguem integração 1D, RED-CERTO, Opus final, APROVA-DIFF, bateria e suíte inteira. `CLAUDE.md:63,175-178,352-358` [nao verificado]
+
+## 6. Verordem e vercode
+
+- **verordem:** há registros de seu uso para verificar a ordem viva. Implementação na cópia, localização externa e leitura direta do RELATO [nao verificado]. `app/docs/RELATO.md:8843`; `app/docs/PROMPTS.md:3650`.
+- **vercode:** reconhecido como variante de `vercodex`. O código documenta o comando externo `~/.local/bin/vercodex`, consumidor do juiz RC, e há registro de instalação de `~/vercodex.py`. `bin/disjuntor.py:4085,4282`; `bin/rc_sem_colher.py:6-9`; `app/docs/RELATO.md:16658`.
+- A leitura histórica **indireta** pelo juiz RC está coberta por 1F. `bin/rc_sem_colher.py:895-909`. Leitura direta pelo painel externo [nao verificado].
+- Nenhum lote de x_5 cobre explicitamente a implementação dos dois comandos externos. A conferência deles continua obrigação do aval x_4 antes da rotação. `app/docs/BACKLOG.md:2477`.
+
+A leitura foi estática e nenhum arquivo foi alterado. Execução dos selos, identidade independente do HEAD e aceite em produção [nao verificado].
 
 ## 27/12 07:17 · sessao 4492b52f0ba5 · CENTRAL-DE-ACAO-LISTA · verificador · origem=Code
 
@@ -1736,67 +1851,4 @@ O R15 deve derrubar o mutante pela perda da garantia de que vence o último moti
 
 LEI-AKITA: origem=app/folha/tests/test_smoke_gestao_folha.py:722, testemunha=app/core/tests/test_smoke_chromium.py:184, RED=test_R15_recolher_abrir_e_voltar_nas_duas_cascas, quem-mais-le=app/core/tests/test_smoke_resolver_portas.py:189 e app/core/tests/test_smoke_supervisao_campo.py:353, juizes novos=0, padrao=Single Source of Truth.
 
-## 27/12 06:14 · sessao a62540a6ff8b · RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER · leitura · origem=Code
-
-RESUMO: achado | proximo: fatia curta no painel de ausência | onde: app/templates/ponto/partials/painel_ausencia.html:323
-
-### 1. O que acontece hoje
-
-| Tela | Comportamento |
-|---|---|
-| Painel | Envia Aprovar sem `confirmar_desconto`. A porta recusa, redireciona e mostra a mensagem de erro. `app/templates/ponto/partials/painel_ausencia.html:320-337`; `app/ponto/views.py:2790-2806,2852-2857` |
-| Lista | Abre o mesmo painel e herda o defeito. `app/templates/ponto/ausencias.html:223-246` |
-| Lote | Envia somente os IDs. A porta força `confirmado=False`, pula os bloqueados e pode mostrar mensagem verde mesmo com bloqueios. `app/templates/ponto/ausencias.html:317-338`; `app/ponto/views.py:2387-2419` |
-| Calendário da pessoa | O chip da ausência leva ao painel pela lista. `app/templates/colaboradores/partials/_calendario_grade.html:110`; `app/templates/ponto/ausencias.html:218-235` |
-| Gaveta da Resolver | Mostra o motivo e **Aprovar assim mesmo**, enviando `confirmar_desconto=1`. A recusa aparece na própria gaveta. `app/chamados/services/resolver_caso.py:177-187`; `app/templates/chamados/partials/_js_resolver.html:351-360` |
-| Fio do chamado | A decisão fica no registro de ausência, acessível pelo detalhe do chamado. `app/templates/chamados/detalhe_local.html:202-220`; `app/chamados/views.py:1630-1654` |
-| Ficha | Exibe resumo das ausências recentes. `app/templates/colaboradores/detalhe.html:63-82` |
-
-**O botão Corrigir citado na recusa inexiste no painel.** Existem Editar/Salvar alterações, Anexar/Substituir e Rejeitar. Em `somente_decisao=1`, a edição fica indisponível. `app/templates/ponto/partials/painel_ausencia.html:90-102,147-172,344-351`; `app/ponto/views.py:2105`.
-
-A confirmação pela Resolver já existe, mas seu acesso exige `ver_saude_sistema`. `app/chamados/views_resolver.py:38-42`; `app/docs/BACKLOG.md:3052`.
-
-### 2. A regra escrita
-
-- **HX-GATE-ANEXO-DESCONTA, 18/08:** “Anexo + tipo que desconta so passa com confirmacao explicita do humano”. `app/ponto/services/ausencia.py:925-948`.
-- **HX-APROVA-EXIGE-DOC, 20/08:** “a APROVACAO sem lastro e que exige confirmacao explicita”. `app/ponto/services/ausencia.py:949-960`.
-- **A4:** em `aguardando_documento`, a aprovação fica impedida deliberadamente. No D+7 sem documento, o caso passa ao DP para decidir. `app/ponto/models.py:737-746`; `app/ponto/services/ausencia.py:1376-1387`.
-- **Corte de 28/10:** exige “O QUE FAZER, como acoes da propria tela”. `app/docs/CORTES.md:687`.
-- **Corte da Resolver:** prevê expressamente aprovação “com a confirmacao de desconto e o periodo parcial que elas pedem”. `app/docs/CORTES.md:2066`.
-
-**A regra manda permitir a confirmação quando o caso aguarda decisão do DP.** Os testes escritos contemplam as duas confirmações. `app/ponto/tests/test_exige_doc_colab.py:21-39`; `app/ponto/tests/test_gate_anexo_desconta.py:32-38`.
-
-### 3. Quanto afeta — x₂
-
-- **92/228 raízes abertas (40,4%)**, envolvendo 58 colaboradores, encontram a recusa do gate. Das 92, **84 aguardam decisão** (80 sem documento e 4 faltas com anexo) e 8 aguardam documento. `x_2_medida_em_producao.txt:3-14` (anexo fornecido).
-- Das 84, 65 aparecem com mês entre julho e novembro e 19 em dezembro. Tempo efetivo na fila, tentativas frustradas e quantidade de pessoas distintas nesses 84 casos [nao verificado].
-- Das 2.170 aprovadas desde 16/09, nenhuma pediria confirmação hoje. A trilha fornecida de confirmações está vazia. `x_2_medida_em_producao.txt:15-17` (anexo fornecido).
-
-**Falta medir:** tentativas reais por `linhas_do_arquivo` e `ler_linha`, filtrando `aprovar_ausencia`, motivo e `aid`, e deduplicando raízes. Idade da espera pela última transição A4. O lote não registra esses bloqueios pela mesma trilha. `app/core/recusa_critica.py:89-123`; `app/ponto/services/ausencia.py:1204-1207`; `app/ponto/views.py:2388-2391,2413-2419`.
-
-### 4. Menor conserto na origem
-
-O painel deve consultar o **mesmo `gate_aprovacao_ausencia`**, mostrar sua mensagem e oferecer o mesmo gesto explícito **Aprovar assim mesmo** da Resolver. O escritor já recebe a confirmação. `app/chamados/services/resolver_caso.py:177-187`; `app/ponto/views.py:2790-2806`.
-
-Um aviso sozinho deixaria o DP sem confirmação. Um link exclusivo para a Resolver dependeria de permissões e da futura abertura da tela. `app/docs/BACKLOG.md:3052-3054`.
-
-### 5. Dependências
-
-- **RECUSA-DO-ADMIN:** coordenar a alteração de `app/ponto/views.py` com a obra viva, pelo arquivo compartilhado. A fatia atua no leitor do painel. `app/ponto/views.py:2084-2122`; `app/docs/BACKLOG.md:833`.
-- **CENTRAL-DE-ACAO-LISTA, GAVETA-CARREGA e GESTAO-DE-CAMPO:** nenhuma dependência funcional se a cura ficar no painel de ponto e consumir o gate existente. `app/docs/BACKLOG.md:3053,3063,3066`; `app/ponto/services/ausencia.py:943`.
-
-### 6. Pedido de construção proposto
-
-**TETO: 1 lote, 2 voltas.**
-
-- **ARQUIVOS** — `app/ponto/views.py:2084`, `app/templates/ponto/partials/painel_ausencia.html:320`, testes de aprovação em `app/ponto/tests/test_exige_doc_colab.py:21` e `app/ponto/tests/test_gate_anexo_desconta.py:32`.
-- **D1.** Leitor do painel consulta o gate da raiz, exibe motivo e oferece confirmação explícita quando exigida. RED para atestado sem documento e falta com anexo. Defeito a plantar — omitir `confirmar_desconto`. `app/ponto/services/ausencia.py:943-960`.
-- **D2.** Preservar permissão, estado, período parcial e aprovação dos irmãos. Escritores existentes `aprovar_ausencia` e `decidir`. RED de clique real aprovando o caso, recusa sem confirmação e recusa em `aguardando_documento`. Defeito a plantar — confirmar automaticamente qualquer aprovação. `app/ponto/views.py:2786-2831`; `app/ponto/services/ausencia.py:1260-1288`.
-- **PROIBIDO** — segundo gate, confirmação coletiva, novo escritor, mudança de regra ou permissão e migration. `app/docs/LEIS.md:59-60`; `app/ponto/views.py:2388-2391`.
-- **PRONTO** — os dois casos de origem terminam pelo painel no navegador, com confirmação e trilha pela porta real. `app/ponto/views.py:2804-2831`.
-
-### 7. Pergunta de lei
-
-**Nenhuma.** L-001, L-002, L-120, L4 da UI, HX-GATE-ANEXO-DESCONTA, HX-APROVA-EXIGE-DOC e o corte de 28/10 respondem ao caso. `app/docs/LEIS.md:59-60,143`; `app/docs/LEIS-UI.md:39-47`; `app/ponto/services/ausencia.py:943-960`; `app/docs/CORTES.md:687`.
-
-_7402 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7403 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
