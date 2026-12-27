@@ -1,7 +1,334 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 01:47** · publicado em **27/12/2026 01:47** (UTC-3)
+> Ultima resposta processada: **27/12/2026 01:53** · publicado em **27/12/2026 01:56** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 01:53 · sessao 3fd28755139f · CENTRAL-DE-ACAO-GAVETA · verificador · origem=Code
+
+RESUMO: verde | fila 0 | commit f8b6067f230d7a75a3b0a7025a6d61e9d5c34571 | proximo: conferir provas da prévia e seguir leitura final no opus | onde: app/docs/CORTES.md:2432
+
+**1. Guarda**
+
+- O fio e o modal chamam o juiz compartilhado com os parâmetros originais. A Resolver passa `estado_primeiro=True`. Ambos chegam a `_avisar`, que consulta o universo do titular antes de qualquer push. `app/chamados/views.py:765,1056`, `app/chamados/views_resolver.py:294`, `app/chamados/services/fio.py:1120-1135,1157-1170`.
+- A exclusão abrange exatamente os seis módulos internos, independentemente de status, janela ou arquivamento. Nos comuns, permanecem o título `💬 Resposta do DP`, os primeiros 80 caracteres e os destinos anteriores. `app/chamados/services/janela_colab.py:30-53`, `app/chamados/services/fio.py:1124-1132`.
+
+**2. Intervalo após o commit** [nao verificado]
+
+- Interno que virou comum antes da consulta recebe o aviso. Comum que virou interno tem ambos os envios suprimidos. Excluído ou transferido para outro titular também fica sem aviso. `app/chamados/services/fio.py:1122,1157`, `app/chamados/services/janela_colab.py:49-53`.
+- Existe uma janela entre a consulta e os envios, cuja guarda já existe com a mesma forma na main, conforme x_3. Ocorrência efetiva de reclassificação em produção: [nao verificado].
+
+**3. Preservação das duas fatias**
+
+- Permanecem as guardas de resposta web/app, leitura unitária, leitura em lote, GET do app e contagem dos não lidos. A prioridade das perguntas pendentes também permanece. `app/chamados/views.py:1151,1238,1255`, `app/api/views.py:981,1032`, `app/chamados/services/pergunta_no_app.py:146-162`.
+- A gaveta conserva os envelopes parcial e final, a transição antes da nota e o rollback na recusa. O fio conserva a nota anterior à transição e seu aviso mesmo quando a transição é recusada. `app/chamados/services/fio.py:851-870,1139-1173`, `app/chamados/views_resolver.py:283-306`.
+- Nenhuma perda identificada na resolução apresentada por x_3 e x_4. Identidade integral entre os commits históricos: [nao verificado]. [nao verificado]
+
+**4. Contatos com a main**
+
+- Os auxiliares de `acoes_chamado.py` mantêm as assinaturas esperadas pela gaveta. A guarda adicional da resposta livre no detalhe também foi preservada. `app/chamados/services/acoes_chamado.py:27-56,286,342-372`, `app/chamados/services/fio.py:911-926,1142-1154`.
+- A restrição de correção em `models.py` incide sobre `reabrir_por_colab`. A correção administrativa continua pela porta própria. `app/chamados/models.py:2716-2738,2786,2811`, `app/chamados/services/fio.py:1041-1046`.
+- As ações administrativas do detalhe conservam o acesso do gestor. A Resolver mantém a exigência de `ver_saude_sistema` e a permissão contextual do chamado. `app/chamados/views.py:386-391`, `app/chamados/views_resolver.py:38-41`, `app/chamados/services/fio.py:1110-1113,1144-1147`.
+
+**5. Outros avisos**
+
+- Recusar pergunta envia uma mensagem genérica para responder novamente, após o commit da Resolver. A pergunta interna continua respondível por autorização expressa do aval. `app/chamados/services/validacao.py:1105-1122`, `app/docs/CORTES.md:2263-2264`.
+- Corrigir resposta grava a trilha e chama a validação. Nenhum envio do texto da correção identificado nesse percurso. `app/chamados/services/acoes_disputa.py:451-490`.
+- Cobrar usa o texto próprio de cobrança, expressamente preservado pelo aval do sigilo. `app/chamados/views_cobrar.py:52-65`, `app/docs/CORTES.md:2263`.
+
+**6. Prova dos testes** [nao verificado]
+
+- Há teste pela porta real do fio para os seis módulos internos e os comuns, conferindo persistência, status, ausência de ambos os pushes nos internos e argumentos exatos nos comuns. `app/chamados/tests/test_chamado_interno_fatia2.py:328-351`.
+- A gaveta tem testes pela porta real para envio após commit, recusa e rollback. A prova específica do interno pela gaveta e do defeito plantado em p23/previa: [nao verificado]. `app/chamados/tests/test_resolver_decide.py:131-199`.
+
+**Caronas**
+
+- LARGURA não interfere no juiz da junção. Preserva o identificador da tela e troca a classe visual. `app/templates/chamados/resolver.html:6`, `app/static/css/hasner-ui.css:1345-1346`.
+- REGISTRO apresenta os dois avais no estado informado, em ambos os documentos. `app/docs/CORTES.json:3980,3996`, `app/docs/CORTES.md:2016,2095`.
+- ROTEIRO atual exige o conjunto dos chamados, a pergunta correta, a batida efetivamente gravada e a saída dos casos resolvidos. A coleção guarda o HTML decodificado. Sem o histórico Git na cópia, eventual afrouxamento em relação ao roteiro anterior e os resultados de p23 ficam [nao verificado]. `app/core/tests/test_smoke_resolver.py:293-297,378-402,419-440`.
+
+Nenhum bloqueio novo demonstrado na junção. Os dois pontos de HE seguem sob o aceite de Ronald. `app/docs/CORTES.md:2428-2430`.
+
+## 27/12 01:51 · sessao 20edc031bcdb · RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar os 16 testes | onde: app/ponto/tests/test_resolver_passa_na_frente.py:205
+
+- **B-1:** Acrescentada a função real `mensagem_recusa_admin` ao módulo falso. Diff de uma linha, com todas as cobranças preservadas.
+- **B-2:** Nenhum outro dublê precisa de ajuste. As recusas exercitadas ocorrem antes do lançamento da ausência (`veredito_celula.py:530,544`). O dublê de aviso continua suficiente (`test_resolver_passa_na_frente.py:565`).
+- **B-3:** Nenhuma ocorrência adicional encontrada na busca estática. Execução [nao verificado].
+- **Mutante:** Remover a linha 205 restaura a causa do `ImportError` no `setUp`, linha 225.
+
+Suite não executada. Aprovação dos 16 testes [nao verificado]. [nao verificado]
+
+## 27/12 01:50 · sessao 2a3f4bb1da68 · RELATO-ENXUTO-1212-1305 · leitura · origem=Code
+
+RESUMO: achado | proximo: adaptar leitores antes de mover o diario | onde: bin/gerar_inventario.py:376
+
+## 1. O que mudou desde 12/12
+
+| Sitio | Situacao hoje |
+|---|---|
+| `rc_sem_colher` | Continua lendo o RELATO inteiro. O universo de RCs tem janela de 24 h pelo mtime. [bin/rc_sem_colher.py:238-260,891-907] |
+| `colher_rc` | Continua lendo marcas historicas para evitar colheita repetida. Nao tem limite de idade do RC. [bin/colher_rc.py:38-44,94-133] |
+| Disjuntor B3 | Continua fotografando o arquivo inteiro duas vezes por tentativa, com ate tres tentativas. Decide pelo topo e pela elegibilidade da resposta. [bin/disjuntor.py:1229-1356] |
+| Disjuntor DESPACHO | Continua procurando a excecao no arquivo inteiro, sem prazo de expiracao. [bin/disjuntor.py:4152-4185] |
+| Stop e handoff | Continuam usando o bloco do topo, delimitado pela primeira `## ` ou segundo `# RELATO`. [bin/hook_stop_fila1.py:518-590] [bin/handoff_sessao.sh:94-135] |
+| Prova de ato | Stop, commit e publicador continuam verificando exclusivamente o RELATO vivo nas respectivas portas. [bin/hook_stop_fila1.py:1830-1862] [bin/relato_prova_no_commit.sh:8-12] [bin/relato.sh:69-76] | [nao verificado]
+| `relato.sh` e raspador | Continuam publicando apenas o RELATO vivo. O commit e feito no repositorio publico. [bin/relato.sh:226-262] [bin/raspar_publico.py:23-40] | [nao verificado]
+| Selos de registro | A Fatia 2 continua exigindo o registro no vivo. A dieta anterior ja provocou uma regressao desse contrato. [app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:246-261] [app/docs/BACKLOG.md:1957] |
+| Selo de data | **Mudou.** Reconhece tres formatos de titulo, inclui rascunhos e limita a referencia temporal pela hora atual. A fiscalizacao continua exclusiva do vivo. [bin/tests/test_hora_da_secao_nao_e_futura.sh:7-12,33-115] |
+| `gerar_cortes` | Preserva os marcadores SEUS-CORTES, le e regrava o arquivo inteiro. [bin/gerar_cortes.py:114-152] |
+| `deploy_agendado` | Continua regravando o arquivo inteiro e enviando o vivo ao gist. [bin/deploy_agendado.sh:31-46,68-77] | [nao verificado]
+| `disco_estado` | Continua lendo integralmente e editando o topo sob a trava do vigia. [bin/disco_estado.py:413-446] |
+| `esteira_vigia` | Continua com a trava do diretorio, temporario unico e substituicao atomica. [app/core/esteira_vigia.py:819-936] |
+| `gerar_estado` | Continua lendo a trilha do disjuntor e a fotografia do disco. [bin/gerar_estado.py:276-280,302-310] |
+| `alarme_sessao_ociosa` | **Retirado**, inclusive seu cron e selos, pela LIMPEZA-2. [app/docs/LAPIDES.md:1012-1018] |
+| `fabricante.sh` | **Retirado** pela LIMPEZA-1. Saem do censo suas duas portas de escrita. [app/docs/LAPIDES.md:1008-1010] |
+
+### Leitor ausente do censo anterior
+
+**`gerar_inventario.py`** abre o RELATO inteiro e resolve referencias `RELATO.md:N` da GRADE por numero de linha e identidade da obra. Mover linhas pode invalidar referencias, inclusive a registros que permaneçam no vivo. A data exata de introducao desse leitor desde 12/12 e [nao verificado]. [bin/gerar_inventario.py:376-430,442-466]
+
+Existem referencias desse tipo em `app/docs/GRADE-MESTRA.json:70,743`. Parte delas aparentemente ja esta desatualizada. O numero de referencias validas que uma rotacao efetivamente quebraria e [nao verificado].
+
+O integrador tambem merece entrada explicita no censo de escritores. Possui quatro chamadas ao escritor do vigia, duas sem data na mensagem. [app/core/integrador_lote.py:649,743,757,768]
+
+Outros escritores novos e a leitura direta pelos executaveis externos `verordem`, `vercode`, `verpouso` e `vercota` ficam [nao verificado].
+
+## 2. Commit a cada linha [nao verificado]
+
+| Periodo | Commits que tocam RELATO | Total | Proporcao | [nao verificado]
+|---|---:|---:|---:|
+| 12 a 20/12, dias informados | 50 | 555 | 9,0% |
+| 21 e 22/12 | 604 | 742 | 81,4% |
+| 23 a 26/12 | 35 | 153 | 22,9% |
+| Total informado | 689 | 1.450 | 47,5% |
+
+[x_3_medida.txt:5-34]
+
+A frequencia caiu substancialmente nos ultimos quatro dias, para 8,75 commits/dia. Entretanto, os picos de 249 e 355 demonstram que a frequencia elevada voltou durante dezembro. [x_3_medida.txt:14-19] [nao verificado]
+
+**O item (3) ainda nao pode ser declarado cumprido.** O dado mede commits que tocaram o RELATO. A quantidade de commits exclusivamente de docs, a autoria e o agrupamento efetivo de linhas por marco sao [nao verificado]. [nao verificado]
+
+A saida ja existe pela L-106, que manda incorporar docs ao commit do marco. O timer continua fechando lotes do espelho publico. Minha recomendacao e usar esses dois caminhos existentes, sem introduzir commit automatico privado adicional. [app/docs/LEIS.md:134] [bin/relato.sh:243-262] [nao verificado]
+
+## 3. Entrada de obra
+
+### (1) Ja faz?
+
+Parcialmente. A skill e a L-109 ja mandam arquivar o RELATO com mais de tres dias. O destino previsto hoje por elas e `RELATO-ARQUIVO.md`. [‎.claude/skills/relato-e-pendentes/SKILL.md:18] [app/docs/LEIS.md:137]
+
+O destino diario do aval e a compatibilidade dos leitores ainda precisam de execucao. [bin/rc_sem_colher.py:891-907] [bin/gerar_inventario.py:376-401] [x_1_aval.txt:1]
+
+### (2) Quanto afeta?
+
+| Medida | 12/12 | 27/12 |
+|---|---:|---:|
+| RELATO vivo | 3.304.725 B | 6.547.675 B |
+| Linhas | 10.531 | 24.802 |
+
+O vivo praticamente dobrou em bytes e cresceu 135,5% em linhas. Existem 19.667 linhas antes da primeira secao, equivalentes a 79,3% do arquivo. Para chegar abaixo de 200 KB, precisam sair mais de 96,9% dos bytes atuais. [x_2_censo_1212.md, medida inicial] [x_3_medida.txt:3-4,36]
+
+A copia tem 24.625 linhas no vivo, portanto a medida de producao e a copia sao fotografias distintas. [app/docs/RELATO.md:24625] [x_3_medida.txt:4]
+
+Impacto em colaboradores e minutos por competencia [nao verificado]. A medida disponivel caracteriza custo de instrumento. [x_3_medida.txt:1-38]
+
+**Custo das leituras integrais**, usando os 6.547.675 bytes de x_3.
+
+| Leitor | Leituras/minuto | Custo logico |
+|---|---:|---:|
+| Juiz RC durante espera | Ate aproximadamente 12 | 78,57 MB/min |
+| Disjuntor B3 | Conforme eventos | 13,10 MB/tentativa dupla |
+| Prova do publicador | 0,2 | 1,31 MB/min | [nao verificado]
+| Raspador | 0,2 | 1,31 MB/min |
+| Disco | 0,2 | 1,31 MB/min |
+| Inventario | Ate 0,2 | 1,31 MB/min |
+
+[bin/rc_sem_colher.py:2-9,891-907] [bin/disjuntor.py:1302-1356,4025-4038] [bin/hasner-relato.timer:4-8] [bin/relato.sh:69-76,175-176,226-231] [bin/disco_estado.py:413-446] [bin/gerar_inventario.py:698-718]
+
+As quatro leituras periodicas representam aproximadamente **5,66 GB/dia de bytes logicos**, supondo 288 rodadas completas. O tempo efetivo de processamento, cache e I/O fisico e [nao verificado].
+
+Stop, commit, colheita, cortes, deploy e escritores da esteira acrescentam leituras por evento. A frequencia efetiva desses eventos por minuto e [nao verificado]. [bin/hook_stop_fila1.py:1830-1839] [bin/relato_prova_no_commit.sh:8-12] [bin/colher_rc.py:142-168] [bin/gerar_cortes.py:114-152] [bin/deploy_agendado.sh:31-46] [app/core/esteira_vigia.py:865-936] [nao verificado]
+
+### (3) Cabe na saida existente?
+
+**A limpeza parcial, sim.** A sessao pode aplicar manualmente a regra dos tres dias, preservando os registros necessarios e provando a conservacao das linhas. [‎.claude/skills/relato-e-pendentes/SKILL.md:18]
+
+O cumprimento integral do aval exige resolver os leitores historicos. O precedente registrado da Fatia 2 demonstra que uma rotacao indiscriminada ja quebrou a bateria. [app/docs/BACKLOG.md:1957]
+
+### (4) Depende de obra viva?
+
+Ha sobreposicoes registradas que precisam de encaixe pela ENTRADA-DE-OBRA.
+
+- `SELO-LE-O-RELATO-ROTACIONADO`, nos registros historicos. [app/docs/BACKLOG.md:1957]
+- `PUBLICADOR-NUMA-PASSADA`, em `relato.sh`, disco e raspador. [app/docs/BACKLOG.md:3392] [nao verificado]
+- `B3-SOLTA-LE-SO-A-SESSAO-ATUAL`, no juiz B3. [app/docs/BACKLOG.md:3390]
+
+O estado efetivo das worktrees dessas obras e [nao verificado]. Se estiverem unificando os mesmos sitios, a mudanca entra como fatia da dona, conforme `CLAUDE.md:273-276`.
+
+DIETA, SELO-SO e PETREA ja apresentam efeito no codigo da copia. [bin/codex_pergunta.sh:970-971,338-358] [bin/suite_impacto.py:289-306]
+
+## 4. Comparacao das saidas
+
+### (a) Apenas mover
+
+| Leitor | Janela suficiente no vivo | Quebra ao mover |
+|---|---|---|
+| RC | Hoje e ontem, conservando todas as marcas pertinentes ao RC vivo | Falso `RC SEM COLHER` ou perda de `RC SEM PROXIMA`. [bin/rc_sem_colher.py:238-260,487-601] |
+| Colheita | Sem janela fixa | Recolhe RC antigo ou aceita tipo de marca conflitante. [bin/colher_rc.py:38-44,94-133] |
+| DESPACHO | Sem janela fixa | Perde excecao valida de despacho. [bin/disjuntor.py:4152-4185] |
+| B3 | Ate consumir a resposta elegivel, independentemente dos dias | Obra continua travada. [bin/disjuntor.py:1229-1299] |
+| Prova de ato | Sem janela fixa | Atos arquivados escapam da fiscalizacao. Separar ato e PROVA pode causar recusa indevida. [bin/relato_afirma_com_prova.py:30-50,81-118] |
+| Registro Fatia 2 | Ate cumprir a obrigacao do registro | Selo perde a prova do pedido. [app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:246-261] |
+| Data | Desde 24/10/2026 | Titulos movidos deixam de ser fiscalizados. [bin/tests/test_hora_da_secao_nao_e_futura.sh:33-115] |
+| Inventario | Sem janela fixa; depende tambem da posicao | Referencias numericas deixam de resolver a evidencia. [bin/gerar_inventario.py:376-401] |
+| Publicador e gist | Todo o historico que hoje publicam | Dias retirados somem do espelho atualizado. [bin/relato.sh:226-262] [bin/deploy_agendado.sh:46] | [nao verificado]
+
+A quantidade de bytes que precisaria permanecer para satisfazer todas essas restricoes simultaneamente e [nao verificado].
+
+### (b) Adaptar leitores, depois mover
+
+**Recomendo (b).** O inventario indexado por linha, a colheita sem prazo e os selos de registro impedem estabelecer uma janela universal segura para (a). [bin/gerar_inventario.py:376-401] [bin/colher_rc.py:94-133] [bin/tests/test_relato_guarda_pedido_de_patch.sh:261-329]
+
+O menor desenho e aproveitar os leitores, escritores e publicador existentes, mantendo a rotacao como ato manual do marco. O juiz de RC deve continuar limitado ao universo de 24 h. A leitura dos demais registros historicos segue a necessidade particular de cada consumidor. [bin/rc_sem_colher.py:238-260] [app/docs/LEIS.md:134,137] [nao verificado]
+
+## 5. Pedido de construtor
+
+**OBRA RELATO-ENXUTO-1212-1305**
+
+Apetite proposto de duas fatias, no maximo duas voltas por fatia. Teto total de 400 linhas de codigo alteradas, 500 de testes e 40 de alteracoes de conduta. Contagem da movimentacao documental registrada separadamente. Se exceder o teto, aplicar o rito de `CLAUDE.md:277-282`. [nao verificado]
+
+### ARQUIVOS
+
+- RC e colheita — `bin/rc_sem_colher.py`, `bin/colher_rc.py`.
+- B3 e Stop — `bin/disjuntor.py`, `bin/hook_stop_fila1.py`.
+- Prova e publicacao — `bin/relato_afirma_com_prova.py`, `bin/relato_prova_no_commit.sh`, `bin/relato.sh`, `bin/deploy_agendado.sh`.
+- Inventario — `bin/gerar_inventario.py`, `app/docs/GRADE-MESTRA.json` e sua projecao existente.
+- Registro e selos — `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py` e testes existentes abaixo.
+- Conduta e movimentacao — `.claude/skills/relato-e-pendentes/SKILL.md`, `app/docs/LEIS.md`, `app/docs/RELATO.md`, `app/docs/relato/AAAA-MM-DD.md`.
+
+### Decisoes e REDs
+
+1. **RC e colheita.** Ler as marcas nos dias pertinentes, preservando identificacao, idempotencia e `superado`. A colheita contempla tambem os RCs antigos que aceita.
+
+   **RED:** RC de ontem colhido antes da meia-noite, marca exclusivamente no arquivo de ontem. Hoje o juiz acusaria novamente o RC e a colheita perderia a marca. [bin/rc_sem_colher.py:487-601,891-907] [bin/colher_rc.py:94-133]
+
+2. **B3 e DESPACHO.** Preservar o julgamento do topo, a fotografia, a ordem temporal e a prova historica ainda elegivel.
+
+   **RED:** despacho valido somente no dia arquivado e resposta B3 ainda elegivel deslocada. Hoje ambos desaparecem das respectivas leituras. Resposta consumida ou anterior a reprovacao continua sem liberar. [bin/disjuntor.py:1229-1356,4152-4185]
+
+3. **Prova, registro e data.** Estender os checadores existentes aos dias arquivados. Preservar os pares ato/PROVA, a prova dos pedidos e a data original dos registros.
+
+   **RED:** ato sem PROVA, pedido valido da Fatia 2 e titulo futuro, cada um exclusivamente no arquivo diario. Hoje ficam fora das entradas fiscalizadas. [bin/relato_prova_no_commit.sh:8-12] [bin/hook_stop_fila1.py:1830-1862] [app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:246-261] [bin/tests/test_hora_da_secao_nao_e_futura.sh:33-115]
+
+4. **Inventario.** Adaptar a resolucao das referencias da GRADE aos caminhos diarios. Atualizar as referencias efetivamente deslocadas preservando identidade e prova.
+
+   **RED:** referencia valida a uma linha com ID e evidencia, deslocada para outro arquivo. Hoje o resolvedor consulta somente BACKLOG e RELATO vivo. [bin/gerar_inventario.py:376-430]
+
+5. **Publicacao.** Incluir os dias na publicacao pelo raspador existente e preservar o acesso ao historico pelo espelho. Conferir a cobertura do gist.
+
+   **RED:** arquivo diario omitido e arquivo diario com dado que exige raspagem. Hoje ambos ficam fora da lista explicita do publicador. [bin/relato.sh:226-262] [bin/raspar_publico.py:23-40] [bin/deploy_agendado.sh:46] [nao verificado]
+
+6. **Virada documental.** Manter as ancoras, o topo vigente e o diario corrente. Mover registros respondidos e dias anteriores com data comprovada. Listar uma vez as pendencias antigas ainda vigentes, preservando as travas. Fechar o lote pelo marco.
+
+   **RED de aceite:** comparar o multiconjunto de linhas originais antes/depois, incluindo repetidas e brancas. Hoje o vivo excede 6,5 MB na medida de producao. [x_1_aval.txt:1] [x_3_medida.txt:3]
+
+### `leitores:`
+
+- RC e colheita — `bin/rc_sem_colher.py:891-907`, `bin/colher_rc.py:94-133`.
+- B3, DESPACHO e topo — `bin/disjuntor.py:1229-1356,4152-4185`, `bin/hook_stop_fila1.py:518-590`.
+- Provas — `bin/hook_stop_fila1.py:1830-1862`, `bin/relato_prova_no_commit.sh:8-12`, `bin/relato.sh:69-76`.
+- Registros e datas — `bin/tests/test_relato_guarda_pedido_de_patch.sh:261-329`, `bin/tests/test_hora_da_secao_nao_e_futura.sh:33-115`.
+- Inventario — `bin/gerar_inventario.py:376-430`.
+- Publicacao — `bin/relato.sh:226-262`, `bin/raspar_publico.py:23-40`.
+
+### `escritores:`
+
+- Sessao — `.claude/skills/relato-e-pendentes/SKILL.md:15-18`.
+- Vigia e delegados — `app/core/esteira_vigia.py:819-936`, `app/core/integrador_lote.py:649,743,757,768`.
+- Disjuntor — `bin/disjuntor.py:309-357,2217-2322`.
+- Colheita — `bin/colher_rc.py:142-168`.
+- Disco — `bin/disco_estado.py:413-446`.
+- Cortes e deploy agendado — `bin/gerar_cortes.py:114-152`, `bin/deploy_agendado.sh:31-46`.
+- Publicador — `bin/relato.sh:243-262`.
+
+As travas divergentes exigem que a movimentacao manual ocorra com escritores quiescentes e fotografia conferida imediatamente antes da aplicacao. [app/core/esteira_vigia.py:843-866] [bin/colher_rc.py:146-168]
+
+### Petrea
+
+O censo de 12/12 esta superado quanto a quem constroi.
+
+- **Petrea permitida ao Codex**, com Opus final e APROVA-DIFF — `bin/disjuntor.py`, `bin/hook_stop_fila1.py`, a skill em `.claude/`, `test_rc_sem_colher.sh`, `test_relato_prova_no_stop.sh`, `test_disjuntor.sh` e `test_b3_solta_sozinho.sh`. [bin/codex_pergunta.sh:323-358,406-416] [bin/tests/test_rc_sem_colher.sh:82] [bin/tests/test_relato_prova_no_stop.sh:12]
+- **Residuo exclusivo do Opus construtor** — `bin/raspar_publico.py` e `bin/tests/test_relato_publica_claude_md.sh`, caso precisem ser alterados. [bin/codex_pergunta.sh:351-358] [bin/tests/test_relato_publica_claude_md.sh:3-15]
+
+A classificacao final dos selos considera seu texto na base e no diff. [bin/codex_pergunta.sh:406-416]
+
+### PROIBIDO
+
+Apagar historico, inventar data, afrouxar juiz ou selo, mexer em PROMPTS/BACKLOG, criar cron, hook, instrumento ou lei nova. [x_1_aval.txt:1] [CLAUDE.md:197-208]
+
+### PRONTO
+
+- Leitores compativeis pousados antes da movimentacao.
+- Conservacao integral das linhas e das evidencias, com reversao pelo lote identificado.
+- RELATO abaixo de 200 KB.
+- Medida comparavel de commits exclusivamente de docs por dia antes e depois. [nao verificado]
+- Juiz de RC observado por 24 h com zero falso positivo.
+
+[x_1_aval.txt:1]
+
+**Veredito:** recomenda-se a adaptacao dos leitores **(b)**. A dieta manual pode antecipar parte do beneficio, desde que preserve os registros exigidos. O aceite integral permanece [nao verificado]. [bin/gerar_inventario.py:376-401] [app/docs/BACKLOG.md:1957]
+
+## 27/12 01:48 · sessao 4ef61af6ba01 · - · - · origem=Ronald (tmux)
+
+- **Mudança confirmada desde 12/12:** `fabricante.sh` foi retirado na LIMPEZA-1, cujo pouso está registrado. As duas chamadas antigas deixam o censo. [app/docs/RELATO.md:8672,8678,10388,10432] [nao verificado]
+- **Leitor novo:** `gerar_inventario.py` abre o RELATO inteiro, resolve referências por número de linha e confirma o ID da obra. A rotação desloca inclusive linhas retidas e pode perder evidências de estado e rito. Não existe janela de dias que preserve esse contrato. É chamado pelo timer com `--grade-publicada`, uma leitura por execução que chega à derivação. [bin/gerar_inventario.py:376–430,442–466,698–716] [bin/relato.sh:175–176] Exemplo de referência na Grade: [app/docs/GRADE-MESTRA.json:743]. Perda efetiva adicional à obsolescência já existente das referências [nao verificado]. [nao verificado]
+- **Escritores restantes:** cortes, deploy agendado, disco e esteira conservam os contratos do censo, inclusive travas divergentes. Cada operação lê o arquivo integral. Cortes e deploy regravam fora da trava comum. Disco faz uma leitura/rodada do timer. Esteira e integrador fazem leituras por evento, com timers de cinco minutos. [bin/gerar_cortes.py:114–152] [bin/deploy_agendado.sh:31–46,68–77] [bin/disco_estado.py:413–446,461–474] [app/core/esteira_vigia.py:108–113,839–936,1576–1646] [app/core/integrador_lote.py:649,743,757,768] [bin/hasner-esteira.timer:7] [bin/hasner-integrador.timer:6] [nao verificado]
+- **Mudança da pétrea:** `FECHADA` tem doze itens e selos de `bin/tests/` que nomeiam qualquer deles na base ou na worktree. Somente `deploy.sh`, `raspar_publico.py` e selos que num dos textos nomeiam exclusivamente residuais seguem fechados ao Codex. O restante da pétrea, incluindo CLAUDE.md e .claude/ da raiz, aceita Codex construtor, com mão única e APROVA-DIFF final. [bin/codex_pergunta.sh:323–358,406–416,963] [nao verificado]
+- **Selos pétreos pertinentes:** RC, Stop/prova, B3 e parei. [bin/tests/test_rc_sem_colher.sh:3,82,96] [bin/tests/test_relato_prova_no_stop.sh:12] [bin/tests/test_disjuntor_b3cx.sh:2] [bin/tests/test_b3_solta_sozinho.sh:13,25] [bin/tests/test_parei_estaciona_so_a_obra.sh:6,175]. `test_relato_publica_claude_md.sh` nomeia exclusivamente raspador e fica com Opus. [bin/tests/test_relato_publica_claude_md.sh:3,9,15]
+
+## 27/12 01:48 · sessao 6163682d2230 · CENTRAL-DE-ACAO-LISTA · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar RED-CERTO, mutante e suíte | onde: app/chamados/tests/test_resolver_lista_autoridades.py:382
+
+- **Q-1:** busca antecipada dos IDs das disputas, com filtro pelas duas colunas da tabela de perguntas. Preservados `q_vivas`, ordenação, `select_related` e `prefetch_related`. O leitor de competências também usa os IDs das disputas. `app/chamados/juizes.py:2680`, `app/chamados/juizes.py:2724`.
+- **Q-2:** vínculos válidos desde 10/10/2026, incluindo as pessoas criadas nos testes de custo. O cenário noturno reutiliza o vínculo existente. `app/chamados/tests/test_resolver_lista_autoridades.py:28`.
+
+### Conferência das 14 montagens por leitura
+
+A porta continua sendo `ChamadoColaborador.criar`. Os vínculos atendem ao predicado de `motivo_do_veto`, com horários distintos de início e fim. `app/chamados/models.py:1157`, `app/ponto/services/furos_vetados.py:30`, `app/escala/regua_defesa.py:16`.
+
+| Teste | Por que a montagem atende à porta | [nao verificado]
+|---|---|
+| `test_1_1` | Vínculo diurno e célula com DNA correspondente. Batida X posterior à abertura. `app/chamados/tests/test_resolver_lista_autoridades.py:95` |
+| `test_1_2` | Régua noturna instalada antes da abertura, reutilizando o vínculo. Batidas e retratação preservadas. `app/chamados/tests/test_resolver_lista_autoridades.py:104` |
+| `test_1_3` | Vínculo vigente nos três dias e destinos compatíveis com as datas das perguntas. `app/chamados/tests/test_resolver_lista_autoridades.py:142` |
+| `test_1_8` | Vínculo cobrindo novembro e dezembro. `app/chamados/tests/test_resolver_lista_autoridades.py:215` |
+| `test_1_9` | Vínculos vigentes, carimbo de identidade e ausência preservados. `app/chamados/tests/test_resolver_lista_autoridades.py:226` |
+| `test_1_10` | Régua válida, duas perguntas distintas e resposta permitida pelas opções. `app/chamados/tests/test_resolver_lista_autoridades.py:246` |
+| `test_1_11` | Régua válida antes da emissão e dos registros de aparelho. `app/chamados/tests/test_resolver_lista_autoridades.py:260` |
+| `test_blocos_do_mes` | Vínculos cobrindo outubro e dezembro para todas as pessoas. `app/chamados/tests/test_resolver_lista_autoridades.py:279` |
+| `test_frase_de_uma_ponta` | Vínculo vigente nos dois dias, com batida posterior à emissão. `app/chamados/tests/test_resolver_lista_autoridades.py:303` |
+| `test_avulso_so_para_frase` | Ambas as pessoas possuem escala e respostas válidas. `app/chamados/tests/test_resolver_lista_autoridades.py:316` |
+| `test_historico_com_corte` | Vínculos vigentes em 23/12, mantendo os instantes das batidas e do corte. `app/chamados/tests/test_resolver_lista_autoridades.py:333` |
+| `test_recorte_vivas` | Régua válida para a pergunta datada e emissão pela porta antes de simular a legada. `app/chamados/tests/test_resolver_lista_autoridades.py:357` |
+| `test_custo_da_pagina` | Cada uma das 50 pessoas recebe vínculo cobrindo os dois meses. `app/chamados/tests/test_resolver_lista_autoridades.py:420` |
+| `test_custo_motivos_mistos` | Vínculos com postos das respectivas empresas e vigência nos dias utilizados. `app/chamados/tests/test_resolver_lista_autoridades.py:467` |
+
+Confirmação em execução dos 14 testes [nao verificado]. [nao verificado]
+
+### Conta de consultas
+
+- A busca de candidatas passa de duas para três consultas quando há perguntas, incluindo o prefetch. `app/chamados/tests/test_resolver_lista_autoridades.py:408`.
+- Com 1 ou 50 pessoas em um mês, `F + 1 + B`. Em dois meses, até `F + 1 + 2B`. `F` representa as consultas fixas anteriores e `B`, as consultas por bloco. `app/chamados/tests/test_resolver_lista_autoridades.py:456`.
+- Mantidos os limites do teste de motivos mistos, com cobrança de exatamente uma busca de disputas por página. `app/chamados/tests/test_resolver_lista_autoridades.py:499`.
+
+### RED e mutante
+
+O RED compara a consulta antiga com a nova em conteúdo e ordem, incluindo os quatro tipos de relacionamento e o chamado sem disputa. Na BASE, a condição SQL contém `disputa.chamado_id`. `app/chamados/tests/test_resolver_lista_autoridades.py:382`.
+
+**Mutante Q-1:** substituir `Q(disputa_id__in=disputas)` por `Q(disputa__chamado_id__in=ids)`. As asserções da condição SQL devem derrubá-lo. `app/chamados/tests/test_resolver_lista_autoridades.py:405`, `app/chamados/tests/test_resolver_lista_autoridades.py:417`.
+
+AST dos dois arquivos e `git diff --check` concluídos sem erros. Suíte, RED executado, mutante e desempenho em produção [nao verificado]. [nao verificado]
 
 ## 27/12 01:47 · sessao 8ce6346a5c35 · EC141-JORNADA-42H-1012-1110 · construtor · origem=Code
 
@@ -937,366 +1264,4 @@ A sessão deve medir chegada do sinal terminal, equivalência dos vereditos, dur
 
 **Except/fallback novos no diff: 0.** Há um `suppress(ProcessLookupError)` exclusivamente no teardown do dublê (`test_smoke_veredito_encerra.py:102-120`).
 
-## 27/12 01:06 · sessao 78a71165ce32 · CENTRAL-DE-ACAO-LISTA · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar RED-CERTO e conferir custo com o verificador | onde: app/chamados/juizes.py:1203
-
-Construção do lote 1 nos cinco arquivos autorizados. Validação sintática por AST concluída. REDs, mutantes e suite [nao verificado]. [nao verificado]
-
-## Decisões
-
-| Decisão | Implementação | RED |
-|---|---|---|
-| 1.1 | Apresentador comum em `app/chamados/services/resolver_caso.py:143` | 1.1, 1.7 |
-| 1.2 | Âncora, pergunta padrão e presença de batida pelo juiz em `app/chamados/services/resolver_caso.py:57`, `:350` | 1.2, 1.3 |
-| 1.3 | Pertencimento de GPS e ausência em `app/chamados/services/resolver_caso.py:122`, `:135` | 1.4, 1.5, 1.6 |
-| 1.4 | HE utiliza o apresentador comum com os minutos do calendário em `app/chamados/services/resolver_he.py:70` | 1.7 |
-| 1.5 | Seleção comum do fato e competência em `app/chamados/juizes.py:2663`, `:2669`, `:2718` | 1.8, 1.9 |
-| 1.6 | Chegou e viu da pergunta selecionada em `app/chamados/services/resolver_caso.py:390`, `app/chamados/services/pergunta_no_aparelho.py:59` | 1.10, 1.11 |
-| 1.7 | Carga coletiva em `app/chamados/services/resolver_caso.py:358`, com o limite de custo abaixo | Custo e só leitura |
-
-## Contrato para o lote 2
-
-- `enriquecer_casos(casos, *, agora, dias)` devolve os casos na mesma ordem, acrescentando `frase`, `competencia` e `no_aparelho`. `dias` recebe o mapa original de `dias_do_fato`. Na HE, fornecer `competencia_he=(mes, ano)`. `app/chamados/services/resolver_caso.py:358`
-- `competencias_dos_chamados(chamados, *, agora, dias=None, vivas=None, ausencias=None)` devolve o mapa por PK com `CompetenciaDoChamado` ou `None`. `app/chamados/juizes.py:2718`
-
-## Custo
-
-Contas previstas pelos testes em `app/chamados/tests/test_resolver_lista_autoridades.py:224`, `:246`, `:293`.
-
-| Massa | 1 pessoa | 50 pessoas |
-|---|---:|---:|
-| Batida, mesma empresa e competência | C + 1 | C + 1 |
-| Motivos misturados, duas empresas e competências | C + 1 | C + 6 |
-| HE | 0 | 0 |
-
-C representa as consultas comuns do cenário de batida. Total absoluto e execução [nao verificado].
-
-**Achado de custo:** a carga C6 percorre as competências da janela por empresa. No cenário misto, são quatro consultas K7 contra uma no caso isolado, além das duas cargas de GPS e ausência. `app/chamados/juizes.py:1203`, `app/chamados/services/tarefa_do_dia.py:599`
-
-Perguntas legadas sem dia conservam a leitura avulsa do C6, com potencial de crescimento por pergunta. A carga existente de testemunhas pressupõe dia datado no ramo de hora. Frequência desse cenário em produção [nao verificado]. `app/chamados/juizes.py:2706`, `app/chamados/services/carga_pergunta_viva.py:126`
-
-## REDs e mutantes
-
-Todos em `app/chamados/tests/test_resolver_lista_autoridades.py`. As montagens utilizam abertura, emissão e gaveta pela rota. O motivo de RED na BASE é a ausência do enriquecedor e das autoridades coletivas requeridas. Falhas efetivas e mortes dos mutantes [nao verificado].
-
-| RED | Linha | Mutante a conferir |
-|---|---:|---|
-| 1.1 | 58 | Contar existência de célula como batida. |
-| 1.2 | 66 | Usar dia civil ou incluir retratadas. |
-| 1.3 | 87 | Agrupar pelo container ou ignorar precedência do dia. |
-| 1.4 | 98 | Suprimir complemento de GPS ou aceitar batida alheia. |
-| 1.5 | 109 | Retirar guarda de dono ou raiz, ou preencher o intervalo inteiro do documento. |
-| 1.6 | 125 | Identificar exceção somente pelo módulo ou pela ausência de GLPI. |
-| 1.7 | 152, 293 | Restaurar formatador independente ou desconsiderar minutos do calendário e competência do recorte. |
-| 1.8 | 160 | Derivar competência pelo booleano pago ou julgar perguntas que não mudam esse booleano. |
-| 1.9 | 171 | Usar âncora visual, pergunta morta ou mês civil no C14. |
-| 1.10 | 191 | Mostrar qualquer pergunta pendente ou a chegada mais recente. |
-| 1.11 | 205 | Converter falha de leitura em ausência de registro. |
-| Custo | 224, 246 | Executar C14 singular ou carregar batidas individualmente dentro do laço. |
-
-**Entrega para conferência:** cura e REDs escritos. O requisito de custo estritamente fixo permanece com o achado acima.
-
-## 27/12 01:05 · sessao 3e0c5074e210 · SAIDA-NOTURNA-NO-DIA-CERTO · leitura · origem=Code
-
-RESUMO: bloqueia 1 | proximo: medir o estoque alcancavel da D3 | onde: CLAUDE.md:263
-
-**A D3 continua faltando na main.** O terminal validado por `fato_ocupado` sem lastro permanece fora da correção, inclusive pela supervisão. O Vigia o contabiliza. Há prova do defeito no código, mas o volume atual é [nao verificado]. `app/chamados/juizes.py:1962`, `app/chamados/tests/test_saida_noturna_c45_sem_banco.py:434`.
-
-## 1. O que a main faz hoje
-
-### Conferência de cada trecho de x_2
-
-| Trecho guardado | Situação na main |
-|---|---|
-| `motivo_fora_da_reabertura_de_fato_ocupado` | Não existe mais. A classificação de alcance da D3 ficou por construir. `app/chamados/juizes.py:1962` |
-| `perguntas_corrigiveis` | Existe sem `pela_supervisao`. Seleciona respondidas com texto, exclui desligamento e aplica `pergunta_sem_lastro_ou_viva`. `app/chamados/juizes.py:1694`, `:1962` |
-| `corrigiveis_sob_a_trava` | Existe, relê a disputa sob a trava e chama o seletor comum. `app/chamados/services/acoes_disputa.py:112` |
-| `respostas_que_o_reabrir_apaga` | Existe, usa o mesmo seletor e memoriza a contagem por disputa durante a renderização. `app/chamados/templatetags/chamados_tags.py:252` |
-| `fatos_ocupados_sem_lastro` | Existe. Devolve `False`, `None`, `outros` e `total`. Exclui a âncora `data_hora`. Faltam os motivos de alcance da D3. `app/chamados/services/vigia_fio.py:871` |
-| `competencia_do_dia_entregue` | Existe e compõe `janela_atual` com K6. Responde `None` quando falta dia e aceita memo por competência. `app/chamados/services/vigia_fio.py:839` |
-| `vigiar_fio_morto` | Imprime o estoque como informativo, expressamente remetendo a reabertura à D3. Não alarma. `app/chamados/management/commands/vigiar_fio_morto.py:236` |
-
-Os testes também refletem a redução de escopo. [nao verificado]
-
-| Arquivo de teste de x_2 | Contrato atual | [nao verificado]
-|---|---|
-| `test_a27_recusa_com_dono.py` | Mede o estoque independentemente da possibilidade de reabertura. `app/chamados/tests/test_a27_recusa_com_dono.py:603` |
-| `test_saida_noturna_c45_sem_banco.py` | Preserva o terminal nas duas portas e permite corrigir resposta normal em competência entregue. `app/chamados/tests/test_saida_noturna_c45_sem_banco.py:434`, `:458` |
-| `test_e4a2_c5_memoria.py` | Espera a linha informativa do Vigia, sem os novos baldes. `app/chamados/tests/test_e4a2_c5_memoria.py:129`, `:157` |
-| `test_ui_resposta_diz_o_que_e.py` | As duas cascas chamam o seletor sem argumento de supervisão. `app/chamados/tests/test_ui_resposta_diz_o_que_e.py:257` |
-| `test_fio_mudo_placar.py` | Estoque informativo, sem esperado zero. `app/core/tests/test_fio_mudo_placar.py:34`, `:282` |
-
-### Quem consegue reabrir hoje
-
-| | Colaborador | Supervisão |
-|---|---|---|
-| Resposta normal corrigível | Sim, até duas solicitações. | Sim, sem esse limite. |
-| Terminal materializado e validado por `fato_ocupado`, sem lastro | Não. | Não. |
-| Seletor | `perguntas_corrigiveis` | O mesmo `perguntas_corrigiveis` |
-
-`app/chamados/models.py:2700`, `:2730`, `app/chamados/views.py:1489`, `app/chamados/tests/test_saida_noturna_c45_sem_banco.py:434`.
-
-- **Colaborador:** usa `reabrir_por_colab`, pela porta HTML ou API. Pode ver o terminal como “Encerrado — ja havia batida registrada”. O botão de solicitar correção pode aparecer mesmo sem resposta efetivamente corrigível. Nesse caso, a porta devolve “Nenhuma resposta para corrigir”, preservando o contador. `app/chamados/urls.py:22`, `app/api/urls.py:94`, `app/templates/chamados/partials/_card_atendimento.html:79`, `app/chamados/models.py:2768`, `app/chamados/views.py:1483`.
-- **Supervisão:** usa o POST `reabrir_disputa_supervisao`, pelo modal ou detalhe. Vê a resposta validada e a contagem de respostas que serão apagadas. O terminal isolado anuncia zero. O POST reconfere a quantidade sob trava e preserva o terminal. `app/chamados/urls.py:23`, `app/templates/chamados/partials/modal_fio.html:209`, `:412`, `app/templates/chamados/detalhe_local.html:322`, `app/chamados/views.py:1545`.
-
-**Brecha adicional:** um terminal anômalo materializado, com resposta composta e sem validação composta, pode entrar pelo seletor comum das duas portas. O C6 julga o degrau da resposta antes das vias de identidade. Sua incidência em produção é [nao verificado]. `app/chamados/juizes.py:1599`, `:1619`.
-
-### O que já foi curado
-
-- A própria SAIDA-NOTURNA, em D1+D2, cercou a produção de novos terminais de marco por `fato_ocupado` sem luz confirmada. A âncora mantém tratamento próprio. `app/chamados/models.py:3837`, `:3902`.
-- A K1 da ORDEM-CADASTRO-CELULA trouxe o juiz `competencia_ja_paga`, que considera TXT vigente e pagamento externo. Seus leitores de cobrança já existem. O seletor de reabertura continua sem esse juiz. `app/folha/services/competencia_paga.py:23`, `app/chamados/services/cobranca_folha.py:78`, `app/chamados/juizes.py:1962`.
-
-## 2. ENTRADA-DE-OBRA — PARADA 3
-
-**(1) Já faz ou é produção?**
-
-É um defeito estrutural de alcance. A supervisão não consegue devolver à correção o terminal validado sem lastro. Validar, Corrigir e Rejeitar também esbarram na validação existente. `app/chamados/services/validacao.py:780`, `:1031`, `app/chamados/services/acoes_disputa.py:344`.
-
-**(2) Quanto afeta?**
-
-Colaboradores, dias, perguntas alcançáveis e minutos por competência [nao verificado].
-
-Os casos históricos do BACKLOG identificam a origem do defeito. Os números dos testes são de fixtures. Nenhum deles mede o estoque atual pela função real. `app/docs/BACKLOG.md:2651`, `app/chamados/tests/test_a27_recusa_com_dono.py:603`.
-
-Menor sonda de leitura:
-
-1. Chamar `fatos_ocupados_sem_lastro(empresas=None)`. Saída: PKs por luz e total. `app/chamados/services/vigia_fio.py:871`.
-2. Carregar esses PKs com disputa, colaborador, empresa, célula e decisões. Consultar `perguntas_corrigiveis`, `dia_da_pergunta_trancado`, `q_respondida_com_texto` e `pergunta_respondida(DecisaoPergunta.composta(p))`. Saída: alcance atual e motivos de exclusão. `app/chamados/juizes.py:1092`, `:1745`, `:1777`, `:1962`.
-3. Para cada dia conhecido, chamar `janela_atual(dia, empresa)` e `competencias_ja_pagas(triplas, fontes=True)`. Saída: competência aberta, TXT vigente ou pagamento externo. Agrupar por causa, empresa, competência, colaboradores distintos e dias. Conferir o universo inteiro e a competência anterior. `app/ponto/janelas.py:72`, `app/folha/services/competencia_paga.py:30`, `CLAUDE.md:263`.
-4. Para investigar dinheiro já exportado, usar os colaboradores encontrados como entrada de `recalcular_fechamento_mes`, com `somente_leitura=True`, `retornar_objeto=True` e `calcular_devido=True`. Comparar devido, gravado e TXT vigente. A atribuição de eventual diferença à D3 exige prova própria. `app/ponto/services/fechamento.py:654`, `app/folha/services/vigia_txt.py:120`.
-
-**(3) Cabe em saída existente?**
-
-- Competência entregue ou paga fora — lista textual ao DP. `app/docs/CORTES.md:798`.
-- Competência aberta — lista ao admin e tratamento pela porta existente quando alcançável. `app/docs/CORTES.md:798`, `app/colaboradores/services/calendario.py:93`.
-- Para devolver especificamente o terminal validado à correção, o aviso do Vigia é insuficiente e a porta atual não o alcança. `app/chamados/management/commands/vigiar_fio_morto.py:236`, `app/chamados/juizes.py:1962`.
-
-Abaixo de dez colaboradores e sem dinheiro errado já exportado, vale a saída simples prevista na ENTRADA-DE-OBRA. `CLAUDE.md:268`.
-
-**(4) Cruza arquivo ou juiz de obra viva?**
-
-| Obra | Cruzamento |
-|---|---|
-| CENTRAL-DE-ACAO-GAVETA | Compartilha `acoes_disputa.py`. Seu escopo atual trata Validar, Corrigir e Recusar. Reabrir pertence ao Mais posterior. `app/docs/CORTES.md:2063`, `:2074` |
-| CENTRAL-DE-ACAO-LISTA | Compartilha `juizes.py`, pelo leitor `competencia_do_chamado`. `app/docs/CORTES.md:2139`, `:2148` |
-| GESTAO-DE-CAMPO-PAGINA-UNICA | Trabalha as contas e portas de `estrutura.py`. `app/docs/CORTES.md:2219` |
-| FOLHA-GESTAO-ETAPA-2 | Trabalha apresentação e portas existentes da folha. `app/docs/CORTES.md:2214` |
-| EC141-JORNADA-42H-1012-1110 | Trabalha carga semanal e cadastro de escala. `app/docs/CORTES.md:2310` |
-
-Há cruzamento de arquivos com GAVETA e LISTA, exigindo coordenação. Nenhum dos cinco contratos escritos unifica o seletor da D3 ou K10. Os diffs das cópias vivas são [nao verificado].
-
-**(5) Que teto?**
-
-Proposta, caso a medida justifique a abertura: **uma fatia, uma volta de verificador, zero juízes novos**, utilizando a porta e o escritor existentes. Estourado o teto, saída do item (3). `CLAUDE.md:277`, `app/chamados/services/disputa_emissao.py:1801`.
-
-## 3. Competência entregue — grava alguma coisa?
-
-**Sim, quando a pergunta é uma resposta normal corrigível.** Há inclusive teste ORM escrito para as duas portas em competência entregue. `app/chamados/tests/test_saida_noturna_c56_ancora.py:149`.
-
-O caminho de escrita é:
-
-1. Colaborador ou supervisão chama `reabrir_para_correcao`. `app/chamados/models.py:2807`, `app/chamados/views.py:1553`.
-2. Grava `DecisaoPergunta` de reabertura com a foto da resposta anterior. `app/chamados/services/disputa_emissao.py:1871`.
-3. Limpa resposta, validação e carimbo da pergunta. `app/chamados/services/disputa_emissao.py:1890`, `app/chamados/models.py:4095`.
-4. Acorda a célula e pode emitir `EventoCelula`, sem pedido explícito de recálculo financeiro. `app/chamados/models.py:4042`, `app/ponto/portas/celula.py:1726`, `app/chamados/reconciliador.py:1699`.
-
-**Gravidade:** a reabertura altera estado persistente e trilha. O escritor não altera diretamente Batida, TXT ou FechamentoMensal. Consequência financeira efetiva [nao verificado]. `app/chamados/services/disputa_emissao.py:1858`, `:1892`.
-
-Para o terminal validado da D3, a main atualmente impede essa escrita pelo seletor comum. `app/chamados/tests/test_saida_noturna_c45_sem_banco.py:442`.
-
-## 4. Pergunta de lei
-
-Leis candidatas lidas:
-
-- **L-001 a L-004, L-007, L-020 e L-061:** autoridade única, medida real, trilha e confirmação do fato. `app/docs/LEIS.md:59`, `:65`, `:71`, `:97`.
-- **L-099 e L-130:** responsabilidade pelo defeito e integridade da resposta e da sua reabertura. `app/docs/LEIS.md:124`, `:153`.
-- **L-050, L-092, L-113 e seu complemento:** alcance da correção, gravado, guarda e competência exportada. `app/docs/LEIS.md:93`, `:127`, `:160`.
-- **CORTE-RESSUSCITAR-TEM-DONO:** pergunta ressuscitada em competência aberta tem dono admin. Entregue ou paga fora vai à lista do DP. `app/docs/CORTES.md:798`.
-- **FIO-EXPORTADA-X-O44 e GERAR-TXT-NAO-FECHA-2112-1140:** o TXT não impede genericamente a correção administrativa do dia. `app/docs/CORTES.md:677`, `:1068`.
-- **CORTE do juiz K10 e redução da K1:** pagamento é julgado pela autoridade única, incluindo pagamento externo. `app/docs/CORTES.md:769`, `:1558`, `app/docs/LEIS.md:647`.
-- **SAIDA-NOTURNA-D3-COMPETENCIA-PAGA:** determina que a D3 leia o juiz de competência paga. `app/docs/BACKLOG.md:3367`.
-
-**Perguntas de lei novas: zero, no recorte declarado da D3.** Adoto o corte de dono da pergunta ressuscitada para a devolução do terminal sem lastro, preservando a lei geral de correção administrativa do dia. A distinção importa porque o POST de reabertura devolve perguntas ao colaborador. `app/docs/CORTES.md:798`, `:1068`, `app/chamados/views.py:1576`.
-
-## 5. Destino
-
-**NAO ABRE agora.** Falta a medida exigida pela pergunta (2). Usar o Vigia existente para produzir a lista de alcance e, com o resultado, decidir pela saída simples ou pela fatia. `CLAUDE.md:263`, `:273`.
-
-Se a medida justificar a construção, **refazer o patch 129db3b1b**, aproveitando seu desenho:
-
-- Consultar K10 pelo dia da pergunta, preservando K6 nos seus leitores atuais. `app/docs/BACKLOG.md:3367`, `app/folha/services/competencia_paga.py:23`.
-- Preservar a âncora e a exclusão de desligamento da main. Tratar explicitamente a via terminal antes do ramo comum. `app/chamados/juizes.py:1962`, `app/chamados/services/vigia_fio.py:871`.
-- Serializar a conferência de pagamento e a escrita com a ordem Empresa antes de Colaborador. `app/folha/export.py:601`, `app/folha/services/competencia_paga.py:101`.
-- Fazer seletor, contagem da tela, POST e Vigia concordarem sobre o mesmo universo. `app/chamados/services/acoes_disputa.py:112`, `app/chamados/templatetags/chamados_tags.py:252`.
-
-**Linha proposta para o BACKLOG** (`app/docs/BACKLOG.md:3367`):
-
-> 27/12 ENTRADA-DE-OBRA: NAO ABRE AGORA — D3 falta na main; medir estoque alcancavel por C6/K10, colabs/dias/minutos por comp; paga em lista DP; se medida justificar, refazer 129db3b1b, teto 1 fatia e 1 volta, zero juiz novo; coordenar GAVETA/LISTA; lei 0.
-
-## 27/12 01:04 · sessao 894aa54ad1b8 · TOLERANCIA-SEM-LEITOR · leitura · origem=Code
-
-RESUMO: achado | proximo: medir comp 12 e encaminhar casos ao DP e à V3 | onde: CLAUDE.md:263
-
-## 1. O escopo ainda vale?
-
-**O defeito permanece. O escopo de 17/12 precisa ser atualizado.** A INTERVALO encerrou, mas o cadastro de tolerância continua sem leitor financeiro. `app/docs/BACKLOG.md:2962`, `app/core/regua_cct.py:74`
-
-| Sítio | Situação na árvore de hoje |
-|---|---|
-| Motor | Pontualidade de `:2259` para `:2394-2396`. HE de `:3156`, `:3436`, `:3464` e `:3706` para `:3294`, `:3574`, `:3602` e `:3856`. Todos continuam fixos. `app/ponto/motor_calculo_v2.py` |
-| V3 | Empresta `MotorBase.aplicar_tolerancia` em `app/ponto/calculador/regras.py:115` e chama em `app/ponto/calculador/regras.py:289`. HE fixa em `app/ponto/calculador/periodo.py:416` e `app/ponto/calculador/regras.py:901`. |
-| Régua CCT | Lê os dois campos em `app/core/regua_cct.py:374`, declara ambos sem efeito em `app/core/regua_cct.py:74` e os omite da fábrica em `app/core/regua_cct.py:458`. |
-| Grade | Comparação fixa permanece em `app/escala/utils.py:307`, `app/escala/utils.py:689` e `app/escala/services/leitor_celula.py:122`. |
-| Defesa | A volta do intervalo continua julgada com 10 minutos em `app/escala/regua_defesa.py:485-490`. |
-| Calendário | O segundo corte de HE permanece em `app/colaboradores/services/calendario.py:73`. O consumidor passou de `:781` para `:881`. |
-| Frase | Continua usando a constante do motor em `app/chamados/rotulos.py:133-135`. |
-| Lote | Envelope fixo em `app/chamados/services/validacao.py:1311-1314`. A decisão passou de `:1316` para `:1385`. |
-
-### O que mudou depois de 17/12
-
-- A pausa fixa pré-assinalada ganhou tratamento financeiro próprio. `app/ponto/motor_calculo_v2.py:2157-2220`
-- O dia da jornada passou a ser entregue explicitamente ao cálculo ordinário do período. `app/ponto/motor_calculo_v2.py:2877-2878`
-- O teto da pausa batida passou a deduzir a duração cadastrada nos dias elegíveis. A V3 recebe essa decisão do motor. `app/ponto/motor_calculo_v2.py:1155`, `app/ponto/motor_calculo_v2.py:1410`, `app/ponto/calculador/alimentacao.py:329-337`
-- O corte de 21/12 reafirmou o perdão de até 10 minutos de supressão intrajornada. Portanto, o gabarito antigo do RED 6, pausa de 50 contra 60 → intra de 10, foi superado. `app/docs/CORTES.md:1084`
-- Nasceu uma caracterização explícita do defeito vizinho: 6 + 5 minutos são perdoados pelo motor atual. `app/ponto/tests/test_teto_pausa_batida.py:329-331`
-
-**REDs de x₂:** 1, 2, 3 e 13 continuam pertinentes. O 4 precisa respeitar a janela de HE. O 5 depende do papel confirmado pelo juiz. O 6 fica como controle da INTERVALO, com o gabarito atualizado. `app/docs/RELATO.md:15229`, `app/docs/CORTES.md:1084`, `app/ponto/motor_calculo_v2.py:2394`, `app/ponto/motor_calculo_v2.py:3602`
-
-A presença do teste histórico `test_par_pelo_turno_p31.py` na árvore atual está [nao verificado]. Sua referência permanece em `app/docs/BACKLOG.md:1867`.
-
-## 2. ENTRADA-DE-OBRA — PARADA 3
-
-**(1) O sistema erra para a classe? Sim.**
-
-Há dois limites cadastrados, enquanto o motor aplica 10 por ponta para pontualidade e 10 para HE diária. A constante de conformidade diária de 20 segue órfã. `app/core/models.py:59-62`, `app/ponto/motor_calculo_v2.py:51-61`, `app/ponto/tests/test_f0_conformidade.py:175-210`
-
-Em 25/10 ficou registrada a existência de dois sindicatos com cadastro 5/10, com vigências abrangendo as competências 09, 10 e 11. Em 07/12 foi registrado outro cadastro 5/10. O universo efetivamente utilizado na competência 12 está [nao verificado]. `app/docs/RELATO-ARQUIVO.md:49488`, `app/docs/PROMPTS.md:3636`
-
-**(2) Quanto afeta?**
-
-| Registro | O que permite afirmar |
-|---|---|
-| Comp. 11, 17/12, 14h35 | Aval destina 4 a 8 colaboradores, de 2 a 8 minutos, à lista do DP. A matriz nominal de 14/12 e sua medição pela função real estão [nao verificado]. `app/docs/CORTES.md:877`, `app/docs/BACKLOG.md:3408`, `app/docs/RELATO.md:11951` |
-| Comp. 11, 11/12, 01h47 | `diff_frota.medir`, 611 de 622 comparados, deriva zero em atraso, antecipada, HE e falta contra o gravado. Era DIFF pré-cura. `app/docs/RELATO.md:818`, `app/docs/RELATO.md:7744` |
-| Comp. 12, 22/12, d45c06645 | Medição do teto da pausa: 9 pessoas, 8069 de 2.267 para 813 minutos, 56 dias alterados. `app/docs/BACKLOG.md:2962`, `x_4_o_teto_da_pausa_que_subiu.txt:1` |
-
-O impacto da **ligação ao cadastro após d45c06645** está [nao verificado]. O teto novo altera o resultado financeiro sobre o qual a tolerância incide. `app/ponto/motor_calculo_v2.py:1383-1410`
-
-A menor sonda proposta usa o mesmo universo, fotografia e instante, em duas árvores pós-teto, base e candidata.
-
-```python
-recalcular_fechamento_mes(
-    12, 2026,
-    empresa_id=empresa_id,
-    colaborador_ids=ids,
-    somente_leitura=True,
-    lavrar_dias_pagos=False,
-    calcular_devido=True,
-    retornar_objeto=True,
-    propagar_falha=True,
-    agora=instante_fixo,
-)
-```
-
-- Universo por `universo_da_competencia(12, 2026, empresa_id)` e janela por `janela_fechamento`. `app/ponto/services/fechamento.py:511`, `app/ponto/janelas.py:66`
-- Porta real do cálculo e opções de leitura. `app/ponto/services/fechamento.py:654-683`, `app/ponto/services/fechamento.py:755`
-- Captura diária em memória por `particionar_ft`, preservando seu resultado. `app/ponto/services/fechamento.py:1242-1244`
-- Saída proposta: `colNN, empresa, dia, fonte_regua, marca_min, dia_min, rubrica, base_min, candidata_min, delta_min, estado`. Usar `eventos_do_fechamento_da_competencia` para conferir os totais de 8069 e HE por pessoa. `app/folha/export.py:388-478`
-
-Contar pessoas e dias distintos afetados, com filtro causal conferido no universo inteiro e na competência anterior. `CLAUDE.md:263-269`
-
-Resultado da sonda e existência de candidata atualizada [nao verificado].
-
-**(3) Cabe em saída existente? Sim.**
-
-- Lista ao DP da comp. 11, conforme o aval. `app/docs/CORTES.md:877`
-- Validação de cadastro para impedir configuração enganosa, pela porta `full_clean`. O formulário já contém aviso de falta de efeito. A validação sozinha não corrige os cálculos divergentes. `app/core/models.py:81-84`, `app/core/views_config.py:315-324`, `app/templates/core/config/sindicato_form.html:62-69`
-- Casos 1, 2, 3 e 13 na V3-BATERIA-DE-CASOS-PELA-REGRA, cuja raia admite arquivos novos de teste. `app/docs/BACKLOG.md:1781`
-
-**(4) Depende de juiz em obra viva? Sim, para a ligação completa.**
-
-A DIA-DA-BATIDA-JUIZ-UNICO permanece viva e tem contrato de cura do juiz do turno anterior ao motor. O desenho de x₂ consome justamente dia e papéis confirmados. Deve integrar a dona caso seja retomado. `app/docs/BACKLOG.md:1946`, `app/docs/CORTES.md:2086`, `CLAUDE.md:273-276`
-
-**(5) Que teto?**
-
-Teto de construção vigente [nao verificado]. Sem teto contratado, não abre. Proponho, para a saída reduzida, uma medição de alcance e um lote de casos na V3, com zero voltas de alteração do motor. `CLAUDE.md:277-283`
-
-## 3. O que exige a palavra do Ronald
-
-Sítios atuais de `app/ponto/motor_calculo_v2.py` que a ligação completa teria de alcançar:
-
-| Finalidade | Linhas |
-|---|---|
-| Constantes, construtor e fábrica | `:51`, `:60-61`, `:851`, `:4078`, `:4158` |
-| Julgamento por marca e conjunto diário | `:2339`, `:2394-2396`, `:2400`, `:2605`, `:3506` |
-| Dia confirmado e crédito de turno aberto | `:1045-1061`, `:2795-2798`, `:2877-2878`, `:2973` |
-| Fechamentos anteriores ao teto | `:3147`, `:3618`, `:3952` |
-| HE diária, semanal e avulsa | `:3294`, `:3574`, `:3602`, `:3719`, `:3856` |
-| Entradas da pontualidade comum | `:3741`, `:4006` |
-
-Existe aval histórico de 07/12 para os consumidores das tolerâncias, ampliado em 10/12 dentro dos invariantes da obra. A delimitação atual precisa respeitar esses avais e a dependência do juiz. `app/docs/PROMPTS.md:3636`, `app/docs/PROMPTS.md:3700`, `CLAUDE.md:123`
-
-O aval do teto de 22/12 é específico da pausa batida. `app/docs/CORTES.md:1093-1098`
-
-**Lista ao DP, validação cadastral, aviso e inclusão de casos na V3 dispensam alterações no motor.** `CLAUDE.md:270-272`, `app/docs/BACKLOG.md:1781`
-
-## 4. Pergunta de lei
-
-Candidatas lidas:
-
-| Lei ou corte | Resposta |
-|---|---|
-| CLT art. 58 §1 e Súm. 366 | 5 por marca, 10 no dia, integralidade ao ultrapassar o limite. `app/docs/CORTES.md:728`, `app/docs/RELATO.md:7336` |
-| CCT PR000251/2026, cláusula 37 | 10/20 no regime abrangido pela cláusula. `app/docs/LEIS.md:819` |
-| L-001, L-002, L-003, L-004, L-006 | Autoridade, testemunha, função real, aval literal e cadastro com leitor. `app/docs/LEIS.md:59-64` |
-| L-084, L-085, L-093 | Marco válido, dia da jornada e teto do desconto. `app/docs/LEIS.md:113`, `app/docs/LEIS.md:118-119` |
-| L-097 | Janela e autorização de HE. `app/docs/LEIS.md:117` |
-| L-031, L-032, L-131 | Valoração e lançamento da pausa. `app/docs/LEIS.md:80-82`, `app/docs/LEIS.md:154` |
-| L-099, L-110, L-114, L-117 | Dono, gabarito, casos e autoridade para lei nova. `app/docs/LEIS.md:124`, `app/docs/LEIS.md:138`, `app/docs/LEIS.md:159`, `app/docs/LEIS.md:140` |
-| REAPONTA-SEM-PAR | Ligação ao cadastro e lista ao DP da comp. 11. `app/docs/CORTES.md:877` |
-
-**Perguntas de lei abertas: zero**, para o escopo dos dois campos. A terceira tolerância, por turno, constitui outra fatia já identificada. `app/docs/BACKLOG.md:1867`, `app/docs/PROMPTS.md:3636`
-
-## 5. Destino
-
-**NÃO ABRE como obra independente.** Falta medida atual pela função real, existe dependência de juiz em obra viva e falta teto contratado. `CLAUDE.md:263-283`
-
-**Linha proposta para o BACKLOG** — `app/docs/BACKLOG.md:1867`
-
-> TOLERANCIA-SEM-LEITOR | NAO ABRE (ENTRADA 2-5): INTERVALO encerrada; medir comp 12 pós-teto; comp 11 lista DP; aviso/validacao Sindicato e casos V3; ligação ao juiz como fatia da DIA, motor sujeito a ! e teto.
-
-Leitura somente. Três janelas do motor excederam ligeiramente o limite solicitado de aproximadamente 120 linhas (`app/ponto/motor_calculo_v2.py:2480`, `app/ponto/motor_calculo_v2.py:2760`, `app/ponto/motor_calculo_v2.py:3179`). Nenhuma sonda ou teste foi executado.
-
-## 27/12 01:03 · sessao 499d6d4d3bec · - · - · origem=Ronald (tmux)
-
-**Entrada da D3**
-
-- (1) A decisão é estrutural se a reabertura de terminal sem lastro continuar inacessível à supervisão. A origem deve ser o seletor existente, nos termos da L-001 e L-002. `app/chamados/juizes.py:1962`, `app/docs/LEIS.md:59-60`.
-- (2) Impacto atual da D3 [nao verificado]. A medida de 117 cartões de 68 pessoas de 23/12 pertence à REABERTURA-QUE-A-PORTA-RECUSA. Os seis reenvios em 30 dias medidos em 25/12 abrangem outra população. `app/docs/BACKLOG.md:2254`, `app/docs/CORTES.md:2039`, `CLAUDE.md:263-269`.
-- (3) Lista ao DP é a saída escrita para perguntas ressuscitadas em competência entregue ou paga fora. A cobrança existente serve à pergunta pendente. `app/docs/CORTES.md:798`, `app/docs/BACKLOG.md:3348`.
-- (4) GAVETA compartilha `acoes_disputa.py`, mas trabalha validar, corrigir e recusar. LISTA compartilha `juizes.py`, mas lê `competencia_do_chamado`. O reenvio/reabertura pertence ao Mais, registrado para etapa posterior. CAMPO trabalha `estrutura.py`, FOLHA-ETAPA-2 trabalha apresentação e portas do TXT existentes, EC141 trabalha carga semanal e cadastro de escala. Nenhuma unifica o seletor da D3 no escopo declarado. Diffs efetivos das cópias vivas [nao verificado]. `app/docs/CORTES.md:2042`, `:2063`, `:2066`, `:2074`, `:2139`, `:2148`, `:2214`, `:2219`, `:2310-2311`.
-- (5) Proposta de teto se a medida justificar abertura: uma fatia e uma volta. Se faltar medida ou teto contratual, a entrada não abre. `CLAUDE.md:263-283`.
-
-**Leis candidatas**
-
-- L-001/002/003/004, L-007, L-020, L-060/061, L-099 e L-130 estabelecem origem, autoridade, medida, escopo, trilha, lâmpada, responsabilidade estrutural e integridade da resposta. `app/docs/LEIS.md:59-65`, `:71`, `:96-97`, `:124`, `:153`.
-- L-050, L-092, L-113 e seu complemento orientam a edição de exportada, o gravado e a guarda. `app/docs/LEIS.md:93`, `:127`, `:160-161`.
-- O44 autoriza toque humano em dia exportado. REABRIR-NAO-DESTROI preserva resposta anterior. REABRIR-QUESTIONARIO-DESTRUTIVO distingue cobrança de correção. `app/docs/BACKLOG.md:1519`, `:1262`, `:3348`.
-- CORTE-RESSUSCITAR-TEM-DONO direciona ressuscitada paga ao DP, e aberta ao admin. A função de ressuscitação automática trabalha perguntas sem resposta, distintas das respondidas que a D3 pretende reabrir. `app/docs/CORTES.md:796-798`, `app/chamados/models.py:1569-1608`.
-- GERAR-TXT-NAO-FECHA permite ato administrativo em dia com TXT vigente e sem tranca, preservadas a guarda e o holerite publicado. O corte não cita expressamente a reabertura de terminal sem lastro. `app/docs/CORTES.md:1068-1077`.
-
-**Pergunta de lei residual:** o ato manual da supervisão que reabre uma pergunta respondida, terminal por fato ocupado sem lastro, pode ocorrer após a entrega/pagamento ou deve ir exclusivamente à lista DP? As duas últimas regras citadas tratam de situações diferentes, e a aplicação inequívoca de uma delas à D3 [nao verificado]. Pela PARADA 3, a pergunta deve ser acompanhada da medida específica antes de subir. `CLAUDE.md:197-206`.
-
-O patch guardado precisaria ser revisto, pois K10 distingue TXT vigente e pagamento fora do sistema, enquanto o patch lê apenas K6. `app/folha/services/competencia_paga.py:23-63`, `app/docs/BACKLOG.md:3367`.
-
-## 27/12 01:03 · sessao e4535ca2e5eb · - · - · origem=Ronald (tmux)
-
-- A main preserva os terminais antigos validados nas duas portas. O colaborador não consome reabertura e a supervisão anuncia zero, preservando resposta, validação e carimbo. O Vigia continua contando o estoque. `app/chamados/juizes.py:1962-1968`, `:1599-1606`, `app/chamados/tests/test_saida_noturna_c45_sem_banco.py:434-456`.
-- Permanece uma exceção possível quando o terminal carimbado tem resposta composta e nenhuma validação composta, pois a resposta é julgada antes das vias de identidade. Incidência real [nao verificado]. `app/chamados/juizes.py:1619-1641`.
-- A reabertura normal em competência entregue funciona pelas duas portas e deixa duas decisões de reabertura no teste ORM. `app/chamados/tests/test_saida_noturna_c56_ancora.py:111-122`, `:149-191`.
-- O escritor grava histórico, limpa a pergunta e emite eventos da célula. Não há escrita direta de batida, TXT ou fechamento nessa porta. O evento é emitido sem pedido financeiro explícito. `app/chamados/services/disputa_emissao.py:1834-1858`, `:1871-1892`, `app/chamados/models.py:4017-4063`, `:4095-4106`, `app/ponto/portas/celula.py:1726-1737`, `app/chamados/reconciliador.py:1698-1718`.
-- A saída existente de regularizar não alcança a pergunta terminal carimbada, e Validar, Corrigir e Rejeitar recusam quando já validada. O Resolver horário tampouco devolve o terminal. `app/chamados/services/materializacao.py:2445-2458`, `app/chamados/services/validacao.py:780-790`, `:1031-1049`, `app/chamados/services/acoes_disputa.py:344-358`, `app/ponto/services/veredito_celula.py:301-312`.
-- D3 merece entrada condicionada à medição do estoque efetivamente alcançável, aproveitando o desenho do patch e refazendo o seletor contra a main atual, preservando a âncora da c56, o desligamento e as respostas normais. `app/chamados/tests/test_saida_noturna_c56_ancora.py:149-191`, `app/chamados/juizes.py:1962-1968`, `app/chamados/tests/test_saida_noturna_c45_sem_banco.py:458-469`. Nenhuma medida atual do estoque alcançável foi fornecida [nao verificado].
-
-_7294 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7299 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

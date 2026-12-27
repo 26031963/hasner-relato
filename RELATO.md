@@ -1,7 +1,7 @@
 RESPONDIDA por CENSO fechado (01:31 27/12, logs/RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER/construtor/brief.md): antes: espera do censo desta obra
 
-ESPERANDO: CENTRAL-DE-ACAO-GAVETA comboio f8b6067f2 (gaveta, largura e registro), suite inteira de novo, na pista3 | pid=1348494 | arquivo=logs/CENTRAL-DE-ACAO-GAVETA/p23/volta/r.rc
-AVISO: DISCO-VIGIA / em 75%, volume do Postgres de prod em 75% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 74% antes, 74% depois; detalhe na secao Disco do ESTADO
+ESPERANDO: CENTRAL-DE-ACAO-LISTA lote 2 de 3 no construtor, com a leitura final do comboio da GAVETA aberta no opus | pid=1565461 | arquivo=logs/CENTRAL-DE-ACAO-LISTA/construtor_l2/r.rc
+AVISO: DISCO-VIGIA / em 75%, volume do Postgres de prod em 75% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 75% antes, 75% depois; detalhe na secao Disco do ESTADO
 RESPONDIDA por Ronald (00:56 27/12, /clear feito e "segue", retomada pelo HANDOFF-SESSAO.md): antes: AVISO: CLEAR devido desde 23:56
 
 AVISO AO RONALD (21:54 26/12): o conserto do exame noturno ENCERROU sem subir, como o seu aval mandava. A releitura aprovou os dois primeiros consertos e bloqueou no prazo: a leitura das noites antigas nao tem corte proprio, e pela conta dela 421 s ali passariam dos 32 min; medido agora, as 94 noites guardadas se leem em 0,024 s. O codigo esta guardado, e o exame segue sem relatorio de madrugada.
@@ -24802,3 +24802,17 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 01:44 FILA: TIPO-ESCALA-EDICAO-SOBRE-TELA-VELHA registrada no BACKLOG (achado do verificador da EC141, ja existe na main); o PROXIMO da RECUSA-DO-ADMIN foi sobrescrito por engano e recomposto com as linhas de 27/12
 - 01:45 DESPACHO RELATO-ENXUTO-1212-1305: leitura de entrada com o codigo de hoje (censo de 12/12, arquivo em 6,5 MB) -> Codex
 - 01:46 RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER: 16 erros no recorte dos vizinhos (l1/r1/cura_vizinhos.log), todos de um duble de teste (ponto/tests/test_resolver_passa_na_frente.py:203) que nao conhece o nome novo; produto sem defeito; conserto junto do que os 20 defeitos mostrarem
+- 01:49 colhido EC141-JORNADA-42H-1012-1110 construtor_txt12_l2f/r.rc (01:47 rc=0): volta 1 de 2, os 3 bloqueios curados, commit e0630d3cb na copia; o teste da mascara saiu do app (a pista nao enxerga bin/, seria sempre pulado) e virou caso no selo de host, que cai sem a cura e passa com ela
+- 01:50 colhido CENTRAL-DE-ACAO-LISTA construtor_l1c/r.rc (01:48 rc=0): a busca das perguntas pela disputa, commit a9990a252 na copia; recorte com 23 defeitos em l1/r3, tempo em l1/custo11
+- 01:50 DESPACHO CENTRAL-DE-ACAO-LISTA: lote 2 de 3 -> Codex construtor (construtor_l2); DESPACHO RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER: duble de teste -> Codex construtor (construtor_b); as duas vagas cheias
+- 01:50 EC141-JORNADA-42H-1012-1110: recorte com 12 defeitos, suite inteira e releitura armados em txt12_l2/v1; a copia da prova da sombra passou para e0630d3cb
+- 01:50 colhido CENTRAL-DE-ACAO-GAVETA p23/volta/r.rc (01:49 rc=0): suite inteira do comboio f8b6067f2 verde, 22.295 testes, certificada na pista3; a verificacao no Codex abre sozinha (p23/verif)
+- 01:50 colhido RELATO-ENXUTO-1212-1305 entrada_2712/r.rc (01:50 rc=0): leitura de entrada, achado; triagem em seguida
+- 01:51 DECIDIDO PELA LEI ENTRADA-DE-OBRA (1)(3)(5): RELATO-ENXUTO-1212-1305 passa, 2 fatias com teto de 400 linhas, leitores antes de mover (so mover ja quebrou um selo antes, BACKLOG 1957); espera vaga atras das obras de produto | contestavel
+- 01:54 colhido RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER construtor_b/r.rc (01:51 rc=0): uma linha no modulo falso, commit e060cb7bc na copia; vizinhos, inteira e verificador armados em l1b
+- 01:54 colhido CENTRAL-DE-ACAO-LISTA l1/custo11/r.rc (01:51 rc=0): respostas identicas nas duas arvores; Cobrar de 6,5 para 2,5 s, Resolver de 4,3 para 1,1 s (segunda rodada, so leitura em producao)
+- 01:55 colhido CENTRAL-DE-ACAO-GAVETA p23/verif/r.rc (01:53 rc=0): juncao f8b6067f2 verde, fila 0; amostra conferida no codigo, triagem em p23/verif/triagem.md; leitura final do opus aberta (final/laudo_p23.md)
+- 01:56 RESPONDIDA RETOMA-VAGA e COLHE-AUTO (01:55): colhido tudo; construtores SMOKE-NAVEGADOR-NAO-FECHA (vaga 1) e CENTRAL-DE-ACAO-LISTA lote 2 (vaga 2); comboio da GAVETA na leitura final do opus; quatro recortes nas duas pistas
+- 01:56 colhido SMOKE-NAVEGADOR-NAO-FECHA l1/r1/r.rc (01:55 rc=9): parado por mim com 5 dos 9 defeitos corridos, todos pegos; telas 172 e outras 123 OK, 1 queda na porta (pagina que navegou). O conserto muda o mesmo codigo e refaz o recorte inteiro; PUXADA SMOKE-NAVEGADOR-NAO-FECHA -> vaga 1
+- 01:56 DESPACHO CENTRAL-DE-ACAO-LISTA: dossie da fatia 2 da lista pronta (aval RESOLVER-NUMA-PISCADA-2712-0015) -> Codex leitura
+- 01:57 DESPACHO FOLHA-GESTAO-ETAPA-2: pedido do construtor da A2 (o que falta da tela antiga), sobre a A1 pronta -> Codex censo (brief_a2)
