@@ -805,6 +805,8 @@ Estavam no indice como vigentes e alguma clausula nao tem efeito. Gerada do ESTA
 - `ESCOPO-SO-VE-2712-1740` (corte de 27/12, obra ESCOPO-POR-BASE: o supervisor de posto so ve a escala dos postos dele, e toda edicao dele e recusada pelo servidor sem gravar. Emenda nisto a fatia 1 do ESCOPO-POR-BASE-DUAS-FATIAS-2612-1930. Literal no CORTES.md; sem lei nova)
 - `SIM-JANELA-DO-REGISTRO-2712-1741` (corte de 27/12, obra ESMERIL-DA-FABRICA: o sim que o RUNNER-ABRE-PELA-MAO-2712-1155 pede para abrir a janela do registro. Literal no CORTES.md; sem lei nova)
 - `RESOLVER-LE-A-TABELA-JA-2712-1800` (corte de 27/12, obra CENTRAL-DE-ACAO-LISTA-F4: a tela Resolver le a tabela pronta ja, refeita pelo relogio de 10 em 10 minutos, sem esperar a F3 nem a 12/2026. Emenda pontos do TABELA-PRONTA-JA-2712-0720, do RESOLVER-NUMA-PISCADA-2712-0015, do MATRIZ-UNICA-DA-RESOLVER-2712-0030 e do TRES-RESPOSTAS-2712-1645. Literal no CORTES.md; sem lei nova)
+- `CAMPO-VOLTA-DE-UMA-LINHA-2712-1922` (corte de 27/12, obra GESTAO-DE-CAMPO-PAGINA-UNICA-F2: mais uma volta, so para a linha que rele o dia escolhido e o teste dela; emenda "a ultima" do TRES-RESPOSTAS-2712-1645 item (2), com os mesmos tetos. Literal no CORTES.md; sem lei nova)
+- `CONTAS-E-SETORES-2712-1925` (corte de 27/12, obra ESCOPO-POR-BASE: o acesso da equipe passa a ser por setor e modulo, com emprestimo a vista; a chave ja, o miolo e a tela ao lado do que existe, a virada so com a 12/2026 entregue e o sim do Ronald. Emenda os itens (2) e (4) do ESCOPO-POR-BASE-DUAS-FATIAS-2612-1930 e o item (4) do QUATRO-RESPOSTAS-2612-2140. Literal no CORTES.md; sem lei nova)
 
 ## CCT escrita -- clausulas de ponto/folha por instrumento (aval CCT-EM-LEI-1112-0155; NAO sao L-NNN)
 
