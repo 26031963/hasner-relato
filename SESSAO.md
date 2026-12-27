@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 27/12/2026 11:08:42.** Transcript: `18704ac1-e4a6-4432-a95a-48c2c2bd12e2.jsonl` (8.8 MB). Acoes na janela: **189**.
+**Medido em 27/12/2026 11:14:09.** Transcript: `18704ac1-e4a6-4432-a95a-48c2c2bd12e2.jsonl` (8.8 MB). Acoes na janela: **191**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 11:10:53 | Bash | Espera única pelo próximo resultado de obra viva | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
+| 11:10:51 | Bash |  | `cd /home/ronald/saas-hasner; date '+%H:%M:%S'; echo "== espera"; grep -v 'Permission denied' /tmp/claude-1001/-home-ronald-saas-hasner/af21eb55-7084-4f5a-bb42-4c260fe26c41/tasks/b6po2tt3y.output \| tail -4 \| cut -c1-300; python3 bin/rc_sem_colher.py; echo "juiz=$?"; echo "== rc novos"; find logs -mindepth 2 -name 'r.rc' -newermt '2026-12-27 11:05:45' -printf '%TH:%TM %p ' -exec head -c 150 {} \;  ...` |
 | 11:07:57 | Bash |  | `cd /home/ronald/saas-hasner; tail -3 logs/GESTAO-DE-CAMPO-PAGINA-UNICA/final/q_j1b.md \| cut -c1-260; wc logs/GESTAO-DE-CAMPO-PAGINA-UNICA/final/q_j1b.md; date '+%H:%M:%S'` |
 | 11:07:53 | Bash | Escreve o pedido da releitura curta e atualiza o PROXIMO | `cd /home/ronald/saas-hasner; G=logs/GESTAO-DE-CAMPO-PAGINA-UNICA; date '+%H:%M:%S'; ls $G/final \| head -20; cat > $G/final/q_j1b.md <<'Q' PAPEL: verificar LEITURA FINAL do opus, GESTAO-DE-CAMPO-PAGINA-UNICA, releitura de um ponto so, na mesma arvore. OBRA: GESTAO-DE-CAMPO-PAGINA-UNICA Commit: 70ed149a2c796a86d2e5b54a4e1446cdae9da21d (arvore c979c33651edd8d7c95959b72499d5769129c4fe), copia /home/r ...` |
 | 11:07:32 | Bash | Atualiza a linha da gaveta no BACKLOG | `cd /home/ronald/saas-hasner; python3 - <<'P' import os,re p='app/docs/BACKLOG.md'; t=open(p,encoding='utf-8').read() def troca(ini,n): global t v=re.findall(rf'^\\| {re.escape(ini)} \\|.*$',t,re.M); assert len(v)==1,(ini,len(v)) c=v[0].split(' \| '); assert len(c)>=3; print(ini,len(c),c[2][:80]); assert len(n)<=300,len(n); c[2]=n; t=t.replace(v[0],' \| '.join(c)) troca('GAVETA-CARREGA-UMA-VEZ-SO', ...` |
