@@ -1,7 +1,7 @@
 PAREI: censo-GESTAO-DE-CAMPO-PAGINA-UNICA | RESPONDIDA por brief corrigido (03:52) -- a recusa era de forma (interrogação na lista de respostas); CENSO fechado, construtor_l7 na fila de vaga
 
 PAREI: censo-GAVETA-CARREGA-UMA-VEZ-SO | RESPONDIDA por brief corrigido (03:44) -- a recusa era de forma (faltava a linha do escritor); CENSO fechado, construtor na fila de vaga
-AVISO: DISCO-VIGIA / em 75%, volume do Postgres de prod em 75% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 75% antes, 75% depois; detalhe na secao Disco do ESTADO
+AVISO: DISCO-VIGIA / em 76%, volume do Postgres de prod em 76% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 75% antes, 75% depois; detalhe na secao Disco do ESTADO
 
 PAREI: censo-FOLHA-GESTAO-ETAPA-2 | RESPONDIDA por brief corrigido (03:02) -- a recusa era de forma (texto no rotulo decisoes); CENSO fechado, construtor_a23 na fila de vaga
 
@@ -12,7 +12,7 @@ Medido em produção com a gaveta nova: abrir uma pessoa leva de 2,0 a 2,1 s (me
 PERGUNTA: (a) conserto primeiro essas duas leituras, meço, e o miolo só entra na tabela se a gaveta continuar acima de 1 s; ou (b) o miolo da gaveta já entra na tabela pronta, com as duas leituras consertadas junto. Recomendo (a): o alvo de 1 s cabe sem guardar segunda cópia do que a gaveta mostra, que teria 37 atos para manter em dia (o mapa contava 31). As duas opções mexem em leitura dentro de ponto/, que o aval de 00:15 deixou de fora, e nenhuma muda conta nem dinheiro. O estudo do Codex recomendava (b). Tudo em logs/CENTRAL-DE-ACAO-LISTA/gaveta_piscada/r.md.
 
 ESPERANDO: EC141-JORNADA-42H-1012-1110 na prova da sombra das 04:40 e na releitura da volta 2; LISTA lote 4 e SMOKE 1g no construtor; GESTAO, RECUSA e GAVETA-CARREGA nas pistas | pid=4133655 | arquivo=logs/EC141-JORNADA-42H-1012-1110/txt12_l2/prova_sombra/inteira/r.rc
-AVISO: CLEAR devido desde 04:07
+AVISO: CLEAR devido desde 04:21
 RESPONDIDA por Ronald (00:56 27/12, /clear feito e "segue", retomada pelo HANDOFF-SESSAO.md): antes: AVISO: CLEAR devido desde 23:56
 
 AVISO AO RONALD (21:54 26/12): o conserto do exame noturno ENCERROU sem subir, como o seu aval mandava. A releitura aprovou os dois primeiros consertos e bloqueou no prazo: a leitura das noites antigas nao tem corte proprio, e pela conta dela 421 s ali passariam dos 32 min; medido agora, as 94 noites guardadas se leem em 0,024 s. O codigo esta guardado, e o exame segue sem relatorio de madrugada.
@@ -24987,3 +24987,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 04:16 RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER: volta 1 de 1 lida e commitada em 99b4fde36; recorte (9 defeitos, 3 testes no código anterior), suíte e releitura encadeados; junta com a main sem conflito
 - 04:17 CENTRAL-DE-ACAO-LISTA lote 4 na vaga 1 (construtor_l4): julgar cada pergunta e cada histórico uma vez por abertura; alvo Ver todos em até 21 s, medido em produção, com a mesma tela
 - 04:17 SMOKE-NAVEGADOR-NAO-FECHA lote 1g na vaga 2 (construtor_l1g), sobre cc0ff6791: teste que provoca erro declara qual; a espera de dentro da página deixa de ter relógio próprio de 3 s; 2A a 2G passam a sair dele
+- 04:18 FOLHA-GESTAO-ETAPA-2: a queda do recorte (test_R8, caso arquivo) é o navegador que não fecha depois do veredito escrito, a classe da obra SMOKE; o arquivo saiu certo. O mesmo registro mostra um erro de JavaScript em hasner-table.js:17 na abertura da página, em leitura
+- 04:19 FOLHA-GESTAO-ETAPA-2: o erro de JavaScript nasceu nesta obra (a lista nova não tem cabeçalho e o script comum de tabelas supõe que tem; a main não erra); conserto A2.4 com pedido pronto em construtor_a24, na fila da próxima vaga
+- 04:19 CENTRAL-DE-ACAO-LISTA: no recorte do código certo, 4 testes de test_resolver_gaveta procuram o link da próxima página pela ordem dos atributos, que mudou com a troca sem recarregar; é do teste, e um assertNotContains ao lado deixou de medir pelo mesmo motivo; entram no acerto depois do lote 4
+- 04:21 CENTRAL-DE-ACAO-LISTA: comparador de tela do lote 4 pronto (prod_l4: mesma tela linha por linha com o relógio parado, depois o tempo contra a tela no ar), só leitura; ensaio dele em prod_l4_ensaio
+- 04:22 CENTRAL-DE-ACAO-LISTA: acerto dos 4 testes do link da página pronto em construtor_l4b, larga com o sha do lote 4. Ordem viva conferida: fora das obras em andamento, as demais estão encerradas, no ar ou esperando a palavra do Ronald
