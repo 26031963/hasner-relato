@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 27/12/2026 09:53:38.** Transcript: `6edc01e7-d554-40dd-b95c-6fd76e666bf8.jsonl` (2.0 MB). Acoes na janela: **57**.
+**Medido em 27/12/2026 09:58:37.** Transcript: `6edc01e7-d554-40dd-b95c-6fd76e666bf8.jsonl` (2.1 MB). Acoes na janela: **59**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 09:58:34 | Bash |  | `cd /home/ronald/saas-hasner; grep -nE '\(1\)\|espera\|esperar\|vez' logs/avais/GAVETA-E-RESCISAO-2712-0700/x_1_aval.txt \| cut -c1-1600; cat logs/EC141-JORNADA-42H-1012-1110/junta_g3/pouso/msg.modelo; git log -2 --format='%B-----' 1d94d74d7; bash -c 'cat logs/CENTRAL-DE-ACAO-LISTA/v2/r1/cura_novos.v'` |
+| 09:58:22 | Bash |  | `cd /home/ronald/saas-hasner; head -1 logs/CENTRAL-DE-ACAO-LISTA/final/laudo_p3.md; git status --porcelain -- app bin \| head -5; git rev-parse 1d94d74d7^{tree}; git -C /home/ronald/wt-prazo-perguntas-092203 status --porcelain \| head -3; python3 -B bin/disjuntor.py --digest-guardado 78081c44e89ecfa45b654bae95b2fd210bcfe631; . logs/avais/CODEX-COM-BATERIA-2312-0040/bateria.sh; vigente && echo VIGEN ...` |
 | 09:53:05 | Bash | Espera única da sessão, até 5 minutos | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 09:53:03 | Bash |  | `cd /home/ronald/saas-hasner; for r in r1 r2 r3; do cat logs/CENTRAL-DE-ACAO-LISTA-F2/$r/b1_05*.v 2>/dev/null; done; git show e87dda4bc:app/chamados/tests/test_lista_resolver_lavrada.py \| grep -n 'resposta_pergunta\\|def test_' ; python3 - <<'E' import subprocess h=subprocess.check_output(['date','+%H:%M'],text=True).strip() p='app/docs/RELATO.md'; x=open(p,encoding='utf-8').read(); open(p,'w',enc ...` |
 | 09:52:55 | Bash |  | `cd /home/ronald/saas-hasner; d=logs/CENTRAL-DE-ACAO-LISTA-F2/r4; n=b1_05_resposta_perde_a_pergunta; cat $d/$n.v; grep "^$n\|" $d/lista.txt; cat $d/mut/$n.patch; grep -aE '^(FAIL\|ERROR):\|^[A-Za-z.]*Error: ' $d/$n.log \| cut -c1-300 \| head; for x in $d/b1_*.v $d/b2_*.v; do [ -e $x ] && cut -c1-150 $x; done \| head -8 python3 - <<'E' import subprocess h=subprocess.check_output(['date','+%H:%M'],te ...` |
