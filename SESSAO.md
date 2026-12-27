@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 27/12/2026 20:13:39.** Transcript: `ad4f800d-3312-4f80-98d2-ce39cf75cc2d.jsonl` (0.9 MB). Acoes na janela: **11**.
+**Medido em 27/12/2026 20:18:41.** Transcript: `ad4f800d-3312-4f80-98d2-ce39cf75cc2d.jsonl` (0.9 MB). Acoes na janela: **13**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 20:15:07 | Bash | Espera única: acorda no próximo resultado sem colher | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
+| 20:15:03 | Bash |  | `date '+%H:%M'; grep -v 'Permission denied' /tmp/claude-1001/-home-ronald-saas-hasner/af21eb55-7084-4f5a-bb42-4c260fe26c41/tasks/bcahpbd9f.output; echo == juiz; python3 bin/rc_sem_colher.py; echo rc=$?; echo == rcs; for d in FOLHA-GESTAO-ETAPA-2/c10/host FOLHA-GESTAO-ETAPA-2/c10/pouso ESCOPO-POR-BASE/c11/volta_meio ESCOPO-POR-BASE/verif_f1v2 GESTAO-DE-CAMPO-PAGINA-UNICA-F2/v5_verif CENTRAL-DE-ACAO- ...` |
 | 20:09:57 | Bash | Espera única: acorda no próximo resultado sem colher | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 20:09:50 | Bash |  | `date '+%H:%M'; echo == espera; cat /tmp/claude-1001/-home-ronald-saas-hasner/af21eb55-7084-4f5a-bb42-4c260fe26c41/tasks/bs9z394lx.output; echo == rcs novos; find logs -mindepth 2 -name '*.rc' -mmin -12 \| xargs -r ls -la; echo == juiz; python3 bin/rc_sem_colher.py; echo rc=$?; echo == c10; tail -2 logs/FOLHA-GESTAO-ETAPA-2/c10/host/carga.txt; tail -c 400 logs/FOLHA-GESTAO-ETAPA-2/c10/host/volta.ou ...` |
 | 20:04:43 | Bash | Espera única: acorda no próximo resultado sem colher | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
