@@ -1,7 +1,178 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 11:37** · publicado em **27/12/2026 11:41** (UTC-3)
+> Ultima resposta processada: **27/12/2026 11:47** · publicado em **27/12/2026 11:46** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 11:47 · sessao a3991a320936 · PAINEL-APROVA-COM-CONFIRMACAO · leitura · origem=Code
+
+RESUMO: achado | proximo: reduzir a confirmacao aos registros unicos | onde: app/ponto/services/ausencia.py:966
+DECISAO: reduzir | lei: CLAUDE.md:277-282
+
+## 1. Mesma classe?
+
+**Sim.** A aprovação pode gravar uma decisão diferente daquela que o DP examinou e autorizou. `CLAUDE.md:222-228`
+
+- x_2, B1: “A propagação aprova a filha com `confirmado=True`, embora inexista documento na raiz que a cubra.” `app/ponto/views.py:2805-2832` (volta 1).
+- x_2, F4: “Alterar datas ou substituir documento também pode preservar o texto.” `app/ponto/services/ausencia.py:964-968` (volta 1).
+- x_1, B2: “A identidade permanece igual. A porta aprova os 60 minutos e aceita o período antigo”. `app/ponto/services/ausencia.py:983-986,1267-1276`.
+
+## 2. Os quatro bloqueios diante da produção
+
+| Bloqueio | Sem a obra | Quem perde |
+|---|---|---|
+| B1 — Confirmação vencida com motivo vazio | Nasceu no formulário novo do painel. Na Resolver, a BASE aceitava `confirmar_desconto=1` mesmo após mudança de motivo, situação igual ou pior. x_5, lado removido de `app/ponto/views.py:2789,2804-2807` e `app/chamados/services/resolver_caso.py:187`. | O DP perde a correspondência entre o que autorizou e o que foi gravado. O colaborador pode sofrer desconto em outro dia. `app/ponto/models.py:892-902`. |
+| B2 — Minutos alterados | Preexistente na Resolver. A validação do período admite horas cuja duração difere dos minutos gravados. `app/ponto/services/ausencia.py:1267-1276`. | O DP pode confirmar 30 minutos e o colaborador sofrer desconto de 60. `app/folha/export.py:121-143`. |
+| B3 — Períodos heterogêneos | Regressão da volta 2 no painel. O diff trocou as horas da linha consultada pelas do alvo raiz. x_6, `app/templates/ponto/partials/painel_ausencia.html:328-334`. | O DP perde uma aprovação anteriormente disponível, salvo se limpar as horas. `app/ponto/services/ausencia.py:1267-1276`. |
+| B4 — Dias ocultos | A apresentação incompleta do intervalo já existia. A obra passou a oferecer confirmação sobre essa apresentação. `app/templates/ponto/partials/painel_ausencia.html:50,105-117`. | O DP pode decidir três dias tendo visto dois. O colaborador pode sofrer desconto pelo dia omitido. `app/folha/export.py:121-143`. |
+
+Ocorrência efetiva dos quatro cenários em produção e dinheiro errado realizado: [nao verificado].
+
+## 3. Quanto afeta
+
+- **228 raízes abertas, 92 recusadas pelo gate, em 58 colaboradores.** `x_7_medida.txt:3-14`.
+- **84 raízes aguardando decisão**, portanto candidatas à confirmação, e oito aguardando documento. `x_7_medida.txt:4-14`.
+- Das 84, são 75 atestados, quatro faltas, três declarações, um abono e um treinamento. `x_7_medida.txt:4-14`.
+- Intervalos legados com mais de uma linha: [nao verificado].
+- Ausências parciais: [nao verificado]. O tipo declaração, por si só, não determina parcialidade. `app/ponto/turnos.py:2678-2695`.
+- Das 2.170 raízes aprovadas desde 16/09, nenhuma pediria confirmação segundo os dados atuais. A trilha consultada está vazia. `x_7_medida.txt:15-16`.
+
+**Contagem na sombra:** estratificar raízes e filhas abertas pelo `gate_aprovacao_ausencia`, estado, família com uma ou mais linhas e `cobre_parte_do_dia`; contar colaboradores distintos, dias e minutos por competência pela expansão e rateio reais, conferindo também a competência anterior. `CLAUDE.md:250-269`, `app/ponto/services/ausencia.py:945`, `app/ponto/turnos.py:2678`, `app/folha/export.py:95-143`.
+
+## 4. O que cabe no teto
+
+O recorte deve ser medido contra a BASE original, retirando a ampliação para intervalos legados. `CLAUDE.md:277-282`, `x_4_contrato_e_teto.md:3-4`.
+
+**Saídas comuns às três alternativas**
+
+| Arquivo | Trechos da obra a retirar |
+|---|---|
+| `app/ponto/services/ausencia.py` | Composição integral de irmãs, peças compartilhadas, conjunto de escrita e identidade coletiva, linhas 966-987. |
+| `app/ponto/views.py` | Novo alvo, conjunto de escrita e período da raiz, linhas 2097-2105, 2807-2825. Restaurar a propagação anterior. |
+| `app/templates/ponto/partials/painel_ausencia.html` | Mudanças de alvo, estado, período e contagem das linhas 320-348. |
+| `app/chamados/services/resolver_caso.py` | Mudanças de alvo e abrangência das linhas 150-190. Restaurar a decisão legada pela raiz. |
+| Testes | Retirar as 173 linhas do teste novo e os acréscimos de intervalo em `test_resolver_decide.py:821-880`. Restaurar os testes anteriores de intervalo, C13, C15 e OS6, reaproveitando suas cobranças. | [nao verificado]
+
+Os hunks de navegador da regularização, troca de plantão, disputa de folha e tipos de ausência presentes em x_5 também ficam fora do recorte desta obra. A contagem acumulada independente de todos os hunks é [nao verificado].
+
+**(a) Confirmação com identidade somente para registro único.**
+
+- Entram a pergunta reduzida, a validação sob a trava existente, motivo e campo no painel e transporte da identidade na Resolver. Orçamento proposto: serviço +10; view +13/-6; template +5/-1; Resolver +5/-4. Testes +42/-4, reaproveitando a fixture de `app/chamados/tests/test_resolver_decide.py:724-751`. **Teto de 90 linhas tocadas, 46 delas de teste.** Viabilidade exata da contagem [nao verificado].
+- B1 e B2 deixam de existir na confirmação de registro único. B3 desaparece pela retirada da regressão. B4 sai do escopo da confirmação nova, permanecendo a deficiência anterior de apresentação legada. `app/ponto/services/ausencia.py:983-986`, `app/templates/ponto/partials/painel_ausencia.html:50,328-334`.
+- Sobram os REDs de formulário real, permissão, confirmação vencida, mudança exclusiva dos minutos, documento substituído e intervalo legado sem confirmação nova. Preservam-se também a aprovação direta e a chegada legítima do atestado. `app/ponto/tests/test_painel_aprova_com_confirmacao.py:43-173`.
+
+**(b) Somente registro único, usando a confirmação booleana original.**
+
+- Entram a consulta condicionada ao gate e os campos/label de x_4 P-1/P-2: aproximadamente +7/-1 de produto, mais até 22 linhas de teste. Contagem final [nao verificado]. `app/ponto/views.py:2098`, `app/templates/ponto/partials/painel_ausencia.html:323-338`.
+- B3 e a nova exposição de B4 desaparecem. B1 e B2 passam a ser reproduzíveis também pelo formulário novo. Sobram os testes do caminho feliz e das permissões. Reprovado pelo PRINCIPIO, `CLAUDE.md:166-169`. [nao verificado]
+
+**(c) Encerrar e orientar o DP pela Resolver.**
+
+- Saem todos os hunks da obra, entram zero linhas de produto e zero testes novos. O caminho disponível usa `app/chamados/services/resolver_caso.py:188-189` e `app/chamados/urls.py:31-32`.
+- Retira as regressões da obra. B2 e a apresentação incompleta dos intervalos continuam como problemas anteriores. A confirmação vencida também continua: na BASE da Resolver, `confirmar_desconto='1'` não identificava a decisão examinada. x_5, lados removidos de `app/chamados/services/resolver_caso.py:187` e `app/ponto/views.py:2789`.
+- Na cópia atual, após uma recusa, a gaveta ainda reabilita o formulário vencido. `app/templates/chamados/partials/_js_resolver.html:351-367`.
+- Há ainda um requisito de acesso próprio à Resolver. Sua disponibilidade para todos os DPs afetados é [nao verificado]. `app/chamados/views_resolver.py:38-40`, `app/docs/BACKLOG.md:3052`.
+
+## 5. Pedido para o construtor
+
+**DECIDIDO PELA LEI CLAUDE.md:166-184,277-282: reduzir pela alternativa (a) | contestavel**
+
+PAPEL: construir  
+OBRA: PAINEL-APROVA-COM-CONFIRMACAO  
+APETITE: redução do lote existente, sem nova volta de desenho. Diff final desde a BASE original limitado a 90 linhas tocadas, maioria teste. `x_4_contrato_e_teto.md:3`, `CLAUDE.md:277-282`.   [nao verificado]
+BASE: @H@. COPIA: @W@.  
+CASO-DE-ORIGEM: atestado próprio sem documento ou falta com documento, em registro único aguardando decisão → painel mostra o motivo da porta, oferece Aprovar assim mesmo e grava a decisão vigente com trilha verdadeira. `x_4_contrato_e_teto.md:7`.  
+ARQUIVOS: os quatro arquivos de produto do item 4(a), `app/chamados/tests/test_resolver_decide.py`, `app/ponto/tests/test_lost_update_ausencia_c16.py`, `app/core/tests/test_painel_campo.py` e restauração dos demais hunks indicados.
+
+leitores:
+
+- Painel e formulário. `app/ponto/views.py:2085-2105`, `app/templates/ponto/partials/painel_ausencia.html:320-348`.
+- Gaveta da Resolver. `app/chamados/services/resolver_caso.py:129-190`.
+- Gate e consumo financeiro. `app/ponto/services/ausencia.py:945-963`, `app/folha/export.py:121-143`.
+
+escritores:
+
+- Edição, anexo e período. `app/ponto/services/ausencia.py:831-846,1254-1264,1279-1282`.
+- Aprovação e releitura sob trava. `app/ponto/views.py:2806-2833`, `app/ponto/services/ausencia.py:130-142`.
+
+decisoes:
+
+- **D-1.** Registro único exige ausência de raiz referenciada e de qualquer filha, inclusive decidida. Um registro moderno com range continua elegível. `app/ponto/models.py:806-810`, `app/ponto/views.py:2709-2721`.
+- **D-2.** Reduzir a pergunta existente ao gate da linha; preservar `1` exclusivamente no protocolo anterior dos intervalos legados. Restaurar seu alvo, estados, propagação e período originais. `app/ponto/services/ausencia.py:945-987`, x_5/x_6.
+- **D-3.** A identidade única vincula motivo, PK, tipo, datas, dias, minutos, documento, autor, colaborador, estado e período. A porta compara sob a trava existente. `app/ponto/services/ausencia.py:831-846,983-986,1174-1178`.
+- **D-4.** Confirmação vencida recusa mesmo com motivo atual vazio. Preservar a chegada exclusiva do atestado mediante conferência da mesma identidade na foto sem documento, com aprovação direta e sem trilha de confirmação. `app/ponto/services/ausencia.py:1254-1264`, `app/ponto/tests/test_painel_aprova_com_confirmacao.py:98-121`.
+- **D-5.** Ambas as telas transportam a identidade única; preservar guardas de permissão e o rótulo da porta. `app/ponto/views.py:2098`, `app/chamados/services/resolver_caso.py:173-189`.
+
+RED — trechos literais propostos para a redução e respectivos defeitos a plantar:
+
+| Cobrança | Trecho bom → defeito plantado |
+|---|---|
+| Motivo vencido que desapareceu | `if not confirmado and (motivo or visto):` → `if motivo and not confirmado:` |
+| Mudança exclusiva de minutos | `a.minutos, a.dias_corridos` → `a.dias_corridos` |
+| Intervalo legado excluído do painel novo | `and irmaos.count() == 1` → retirar esse trecho |
+| Campo e rótulo | `<input type="hidden" name="confirmar_desconto" value="{{ pergunta.1 }}">` → retirar o campo; `Aprovar{% if pergunta.0 %} assim mesmo{% endif %}` → `Aprovar` |
+
+Os REDs devem cobrar linha intacta e ausência de trilha nas recusas, aprovação pelo formulário renderizado nos casos legítimos e confirmação pela própria gaveta. Referências dos cenários: `app/ponto/tests/test_painel_aprova_com_confirmacao.py:43-173`, `app/chamados/tests/test_resolver_decide.py:790-819`.
+
+perguntas de lei: 0. `CLAUDE.md:231-236`.
+
+PROIBIDO: nova volta de desenho, confirmação coletiva nova, juiz registrado novo, campo, migration, mudança de lote, permissões, motor, folha ou competência exportada. `CLAUDE.md:166-184,199-202,277-282`.
+
+ENTREGA: contagem acumulada desde a BASE, REDs, mutantes com trechos literais, censo, opus final e suíte verde pela sessão. A adequação efetiva ao teto precisa ser demonstrada antes do pouso. `CLAUDE.md:175-178,277-282`. [nao verificado]
+
+LEI-AKITA: juizes novos=0 | padrao=Single Source of Truth. `CLAUDE.md:11-16,66`.
+
+Nenhum arquivo foi alterado. Nenhum teste ou consulta a banco foi executado. [nao verificado]
+
+## 27/12 11:46 · sessao d25e228b2f10 · ESMERIL-DA-FABRICA · verificador · origem=Code
+
+RESUMO: vermelho | divergencias 5 | observacoes 4 | proximo: corrigir e reconferir antes de armar | onde: x_5_lancador_corrigido.txt:19-26
+ITENS: 1 verde | 2 vermelho | 3 vermelho | 4 verde [nao verificado]
+
+**DIVERGENCIA**
+
+1. **Admissão:** com a V2 encerrada, `bateria_da_volta` entra em `rodada_exclusiva` antes de consultar `reservada`. A função `_so_vazia` também não consulta a reserva. A proteção desse caminho depende do `na_vez` ausente. x_7_travas_da_bateria.txt:22-30; app/docs/CORTES.md:433.
+2. **Concorrência:** consultar e gravar a reserva são operações separadas. Dois lançadores podem sobrescrever o dono. Conferir o conteúdo e depois apagar também permite corrida. `minha=1` permanece válido mesmo após perder a reserva. x_5_lancador_corrigido.txt:19-24; x_7_travas_da_bateria.txt:36.
+3. **Retenção:** `codex_pode` barra qualquer novo Codex desde a reserva, inclusive antes da abertura. Se um pouso esperado depender dessa leitura, ambos ficam esperando. A reserva pode durar toda a faixa de 08:55 a 20:30, sem teto próprio. x_5_lancador_corrigido.txt:17-25; x_7_travas_da_bateria.txt:39; x_3_registro_na_frente.txt:8. [nao verificado]
+4. **Guardas finais:** falta repetir o ensaio verde. Ele pode perder validade entre as duas conferências. TXT, obras, bateria e pouso também podem mudar entre a consulta e a publicação. Até a hora pode virar nesse intervalo. x_5_lancador_corrigido.txt:22-26; bin/sombra.sh:545-568.
+5. **Bateria terminando:** entre o desaparecimento do processo de bateria e a gravação do `r.rc` verde, ambas as guardas podem liberar a janela, passando à frente do pouso devido. x_5_lancador_corrigido.txt:15-16,24; x_7_travas_da_bateria.txt:42-43. [nao verificado]
+
+**OBSERVACAO**
+
+1. As duas curas anteriores aparecem no código. Os recibos `host_v1` e `j1/host` são reconhecidos, com ensaios verdes. A hora passou para a última guarda, corrigindo a demora das consultas posteriores. x_5_lancador_corrigido.txt:15-17,24; x_6_ensaio.txt:5-7. [nao verificado]
+2. Saída normal, TERM, INT e HUP soltam a própria reserva. SIGKILL pode deixar o arquivo, normalmente inativo pelo `kill -0`. Reutilização do PID pode torná-lo indevidamente ativo. x_5_lancador_corrigido.txt:4,19-20; x_7_travas_da_bateria.txt:10.
+3. A reserva não interrompe baterias em execução. Pode segurar sua repetição exclusiva e impedir passos necessários ao pouso. Os casos estáveis de obra ainda contando são recusados corretamente. x_7_travas_da_bateria.txt:30-37; x_6_ensaio.txt:8-18. [nao verificado]
+4. A bateria do registro pode prosseguir após a saída do lançador, pois o EXIT libera a reserva. A largada efetiva e a precedência sobre produto dependem dos lançadores montados. x_5_lancador_corrigido.txt:19-20,32-35.
+
+**NAO VERIFICADO**
+
+- Implementação de `na_vez`, leitores de `janela_do_registro`, cadeia `reg9`, dependências dos pousos reais e encerramento em três horas. [nao verificado]
+- Estado das duas obras, ensaio atual, TXT da 12 e processos da VM. [nao verificado]
+
+## 27/12 11:42 · sessao 3d43cf3164ec · ESMERIL-DA-FABRICA · verificador · origem=Code
+
+RESUMO: vermelho | divergencias 2 | observacoes 7 | proximo: corrigir e reconferir o lancador antes de armar | onde: x_5_lancador_novo.txt:15-18
+ITENS: 1 verde | 2 vermelho | 3 vermelho | 4 verde | proibido verde | pronto verde [nao verificado]
+
+**DIVERGENCIA**
+
+1. **Item (2), lancador.** O aval manda a bateria ja iniciada terminar **e pousar antes**. `pousando()` reconhece apenas `host/r.rc`, embora a regra permita recibos em diretorios de etapa distintos. Uma bateria verde em `host_v2/r.rc`, com pouso pendente, pode passar despercebida. Correcao minima: conferir o recibo da bateria efetivamente ligada a cada pouso. `x_1_aval.txt:5`, `x_5_lancador_novo.txt:15`, `.claude/skills/raias-e-pouso/SKILL.md:59-65`.
+2. **Item (3), lancador.** O aval manda abrir na primeira hora elegivel, nunca depois das 20:30. O piso fixo de 08:55 impede abertura com ensaio verde anterior. Alem disso, a hora e conferida antes da sombra e da juncao, permitindo gravar a abertura depois das 20:30. Correcao minima: retirar o piso de 08:55 e reconferir as condicoes imediatamente na reserva da janela. `x_1_aval.txt:6`, `x_5_lancador_novo.txt:16-18`, `app/docs/CORTES.md:2305`.
+
+**OBSERVACAO**
+
+1. **Item (1).** A dependencia circular da Folha foi expressamente desfeita. A exigencia de esperar as duas obras e seus pre-requisitos cabe no DEPENDENCIA-PUXA. `app/docs/CORTES.md:2530`, `.claude/skills/fila-e-dossie/SKILL.md:35`, `x_1_aval.txt:4`.
+2. **RAIA-VERDE-POUSA e RAIAS item 4.** Aceitam este corte especifico. As tres horas, uma vez, autorizam expressamente a excecao aos 30 minutos e a precedencia do produto. Cada produto retido deve ter o motivo registrado no RELATO. `app/docs/LEIS.md:133`, `.claude/skills/raias-e-pouso/SKILL.md:41-50`, `app/docs/CORTES.md:2422`.
+3. **VAGA-NUNCA-OCIOSA e BACKLOG.** A reserva temporaria da VM e autorizada pelo corte. As vagas de construcao e os passos elegiveis continuam andando conforme a ordem e a exclusividade da bateria. `.claude/skills/fila-e-dossie/SKILL.md:16-29`, `app/docs/BACKLOG.md:8-9`, `app/docs/CORTES.md:2306`.
+4. **Item (4).** Selos seletivos antecipados sao permitidos. O rito completo do pouso permanece devido, inclusive APROVA-DIFF e merge declarado. `app/docs/CORTES.md:2422`, `.claude/skills/codex-e-agentes/SKILL.md:28-33`, `.claude/skills/paradas-e-avais/SKILL.md:20-27`.
+5. **Proibido e Pronto.** Coerentes com o escopo da ultima volta, o pouso proprio e o encerramento por vermelho da obra. `app/docs/CORTES.md:2308-2309,2422`.
+6. **Outros cortes.** Nenhuma emenda adicional necessaria localizada. A ordem da Gaveta, a dependencia anterior do B3 e o portao do orquestrador estao contemplados ou cumpridos no registro da copia. `app/docs/CORTES.md:2346,2235`, `app/docs/BACKLOG.md:1203,3053`.
+7. **Item1.txt.** Sem linha, ambas continuam contando. `no_ar` exige ancestralidade na main e no deploy. A sessao precisa registrar o SHA efetivamente publicado e retirar a linha se houver reversao, pois ancestralidade sobrevive a revert. `x_5_lancador_novo.txt:10-13`, `bin/deploy.sh:412-414`.
+
+**NAO VERIFICADO**
+
+- A exclusao de novas baterias de produto entre o cumprimento do item (1) e a abertura depende dos despachos externos ao x_5.
+- As funcoes `_host_viva` e `reservada`, os lancadores subordinados, o fechamento em tres horas e a mudanca do PROXIMO da Folha. [nao verificado]
+- A execucao real da janela antiga, seu cancelamento e os 16 selos verdes. [nao verificado]
 
 ## 27/12 11:37 · sessao 548784ba9b36 · ESMERIL-DA-FABRICA · verificador · origem=Code
 
@@ -1058,129 +1229,4 @@ Adotei o teto de 90 linhas **líquidas adicionais**. A contagem bruta é de 266 
 
 LEI-AKITA: origem=app/ponto/services/ausencia.py:966, testemunha=gate_aprovacao_ausencia:945, RED=R1-R8, quem-mais-le=censo acima, juizes novos=0, padrao=Single Source of Truth.
 
-## 27/12 10:19 · sessao e77b5db70e7e · FOLHA-GESTAO-ETAPA-2 · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 5 | proximo: brief e censo, respeitada a vez | onde: app/docs/CORTES.md:2519
-ITENS: 1 verde | 2 verde | 3 verde | proibido verde | pronto verde [nao verificado]
-
-**DIVERGENCIA**
-
-- **(1)** Verde. Formatação da foto gravada, conforme «TESTEMUNHA LE, NAO RECALCULA». A alteração do Fechamento foi expressamente autorizada. CLAUDE.md:14-16, app/docs/CORTES.md:2213.
-- **(2) Vez e teto** Verde. Corte Ronald prevalece na ordem e no escopo. Teto escrito, encerramento expresso sem LACO e comboio permitido, respeitado o limite de 30 minutos. CLAUDE.md:212-215, 277-281, .claude/skills/raias-e-pouso/SKILL.md:41-49.
-- **(3)** Verde. Registro de achado fora da fatia e posterior ENTRADA-DE-OBRA. O caso cadastral segue ao DP. CLAUDE.md:172-174, 255-283. [nao verificado]
-- **Proibido** Verde. Preserva o gravado, o universo, a exportação e o juiz de frescor. CLAUDE.md:193-196, .claude/skills/dinheiro-e-exportacao/SKILL.md:36-50.
-- **Pronto** Verde. Entrega de tela e registro no mesmo marco, com o rito de mão única obrigatório. CLAUDE.md:163-178, app/docs/LEIS.md:134.
-
-**OBSERVACAO**
-
-- O1. A construção futura da parte B pode seguir independentemente desta fatia, quando autorizada. O contrato atual da B continua sem construção. app/docs/CORTES.md:2213, app/docs/LEIS.md:764.
-- O2. Congelar também os dois testes de `test_retrato_folha_tela2.py`, cujos carimbos são fixos em 25/09/2026. Os testes de frescor já congelam o relógio. app/folha/tests/test_retrato_folha_tela2.py:36-37, app/folha/tests/test_retrato_aviso_de_frescor.py:21-28.
-- O3. No teste de todas as empresas, usar fotos de dias distintos e cobrir a virada do ano em hora local. Hoje as duas fotos têm o mesmo dia. app/folha/tests/test_retrato_folha_tela2.py:36-37.
-- O4. Conferir também os fragmentos parciais e o espaço ocupado pela frase maior. Há selo Chromium para 1920, 1366 e 1024 pixels e exigência de cobertura das duas cascas. app/templates/folha/_gestao_parcial.html:2, app/templates/folha/_retrato_parcial.html:8, app/folha/tests/test_retrato_folha_smoke_chromium.py:271-280, .claude/skills/front-ui/SKILL.md:16.
-- O5. Levar o CASO-DE-ORIGEM literal ao portão do Pronto e a linha do BACKLOG ao commit do marco. CLAUDE.md:46-49, app/docs/LEIS.md:134.
-
-**RESPOSTAS**
-
-**2.** Os seis endereços conferem integralmente na cópia.
-
-- app/templates/folha/_gestao_barra.html:6 e app/templates/folha/_retrato_barra.html:23.
-- app/folha/tests/test_retrato_folha_tela2.py:301 e :353.
-- app/folha/tests/test_retrato_aviso_de_frescor.py:61 e :66.
-- A busca textual encontrou esses quatro leitores da frase. A cobertura exaustiva de leitores indiretos fica [nao verificado].
-- A Folha nova já possui teste específico do aviso vermelho. O PDF usa uma porta própria de emissão auditável. app/folha/tests/test_gestao_folha.py:196-201, app/folha/views_retrato.py:499-505.
-
-**3.** Ambas as views usam `_recorte_da_barra`, que lê `timezone.now()` uma vez, converte para o dia civil local e devolve `hoje`. app/folha/views_retrato.py:186-187, 253-254.
-
-- Gestão recebe `rec['hoje']`, mas precisa incluí-lo no contexto do template. app/folha/views_gestao.py:57-63.
-- Fechamento recebe `_rec['hoje']`, mas também precisa incluí-lo em `_ctx`. app/folha/views_retrato.py:327, 341-348.
-- O carimbo chega como datetime da lavra. A conversão local ocorre na apresentação pelo filtro `date`, com `USE_TZ=True` e fuso `America/Sao_Paulo`. Comparar o ano local da foto com o de `hoje`. app/folha/views_retrato.py:212, app/templates/folha/_retrato_barra.html:23, app/config/settings/base.py:94-96.
-
-**4.** Sim. Dia e hora devem sair do mesmo `min(r.lavrado_em)`, o retrato mais antigo entre os existentes no recorte. app/folha/views_retrato.py:201-212.
-
-**5.** As LEIS-UI L1 a L11 não prescrevem formato de data e hora. A regra transversal exige apresentação em UTC-3. app/docs/LEIS-UI.md:12-200, app/docs/LEIS.md:109.
-
-**6.** Confirmado. `universo_da_competencia` exclui desligados anteriores ao início da janela da empresa. Não impõe limite superior à demissão nem filtro por admissão. app/ponto/services/fechamento.py:511, 561-572.
-- Não encontrei registro do mesmo caso no BACKLOG. O48 e UI-RESCISAO-UNIVERSO-FM tratam de outros problemas do universo. app/docs/BACKLOG.md:1523, 2430.
-
-**7.** Há sobreposição prevista em `_gestao_barra.html`, pela inclusão de Raio-X e legenda na parte A. O Fechamento estava excluído do aval anterior. A ordem expressa resolve o encaixe pela cópia posterior à parte A. app/docs/CORTES.md:2213, app/templates/folha/_gestao_barra.html:1-10, .claude/skills/raias-e-pouso/SKILL.md:36-38.
-
-**NAO VERIFICADO**
-
-- Presença do x_1 e do x_3 nos documentos versionados, identidade da cópia com a main atual e estado dos pousos. [nao verificado]
-- Os números da sonda de produção, o corte cadastrado da empresa 2 e a data de admissão do col1076 foram fornecidos no anexo. Confirmação independente [nao verificado].
-
-## 27/12 10:17 · sessao ecf1c77fdcb5 · RETRATO-PDF-CORTA-POR-QUE · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 8 | commit 88fb1d77fd7fc43e687226a617135f2ff35010a1 | proximo: concluir provas do marco e seguir ao comboio | onde: app/relatorios/tests/test_pdf_quebra_linha.py:210
-
-**1. Bloqueio anterior: curado.**
-
-- O publicador grava `fio` e `dono` separadamente. A bancada agora reproduz os valores canônicos `nao_sei/sem_leitura_sistema` e `colab/colab`. `app/folha/portas_retencao.py:388-405` · `app/relatorios/tests/test_pdf_quebra_linha.py:210-217`
-- O leitor prioriza o rótulo do fio e aplica o vocabulário da Gestão. A expectativa `Sem leitura (19)\nColaborador (1)` está correta. `app/folha/retrato_folha.py:225,624-646,1049`
-- A bancada da Inteligência também foi corrigida, preenchendo o campo obrigatório `registrado_por`. `app/ponto/models.py:816-819` · `app/relatorios/tests/test_pdf_quebra_linha.py:298`
-
-**2. Mutantes**
-
-Os 25 morreram, todos declarados `certo=sim`, sem estouro de prazo. As falhas correspondem aos selos esperados. `x_7_provas.txt:5-29`
-
-| Mutantes | Regra atingida | Selo |
-|---|---|---|
-| P01–P03 | Texto integral e confinamento no Retrato | `app/relatorios/tests/test_pdf_quebra_linha.py:186-229` |
-| P04–P07 | Nome, posto, cortes e empresa nas férias | `app/relatorios/tests/test_pdf_quebra_linha.py:246-266` |
-| P08–P11, P19 | Texto, aviso e largura fixa da HE | `app/relatorios/tests/test_pdf_quebra_linha.py:268-291` |
-| P12–P15 | Inteligência e duas tabelas do Histórico | `app/relatorios/tests/test_pdf_quebra_linha.py:293-335` |
-| P16–P17 | Palavra comprida e escape | `app/relatorios/tests/test_pdf_quebra_linha.py:34-38,105-129` |
-| P18, P20–P23 | Largura do dono, cores, negrito e paginação | `app/relatorios/tests/test_pdf_quebra_linha.py:135-141,231-266,291` |
-| P24–P25 | Totais e integridade das linhas | `app/relatorios/tests/test_pdf_quebra_linha.py:101-111,155-177,284-291` |
-
-P17 produziu seis ERRORs. P22/P23 também têm selos estruturais explícitos. A exceção e a asserção exata que derrubaram cada mutante permanecem [nao verificado].
-
-**3. Fila**
-
-- F1–F7 permanecem na fila da obra. O aval restringe a cura às tabelas selecionadas. KPIs, corpo do Histórico, demais PDFs e escapes externos ficam fora do corte. `x_1_aval.txt:6-9`
-- F8 — Lacuna de selos, destinada à mesma obra. Retirar o `select_related` das férias pode introduzir consultas por pessoa sem derrubar os testes apresentados. A regra está cumprida no produto atual. `app/relatorios/services.py:315` · `app/relatorios/tests/test_pdf_quebra_linha.py:246-266`
-- Também podem escapar perda de espaços no desenho e perda da cor do cabeçalho da Inteligência. `app/relatorios/tests/test_pdf_quebra_linha.py:27-28,161-177,304-307`
-
-**4. Provas fechadas e pendentes**
-
-- x_7 documenta 672 testes verdes nas quatro baterias e 25 mutantes mortos. A execução dimensional, a paginação e a auditoria têm selos concretos. `x_7_provas.txt:1-29` · `app/relatorios/tests/test_pdf_quebra_linha.py:98-177`
-- Construtor — anexar o RED anterior à cura, exercitar o maior posto real do cadastro, confirmar os dois testes obrigatórios nominalmente e completar os mutantes de auditoria. A bancada ainda usa 47 caracteres sintéticos. `CLAUDE.md:22` · `app/relatorios/tests/test_pdf_quebra_linha.py:36,149-156` · [nao verificado]
-- Sessão — comprovar na sombra a competência, pessoa mascarada, imagem do caso de origem, totais antes/depois e impacto zero. `CLAUDE.md:46-49` · `x_1_aval.txt:4-11` · [nao verificado]
-- Sessão — reabrir BACKLOG, registrar PROXIMO e censo no RELATO. `app/docs/BACKLOG.md:2213` · `x_1_aval.txt:14`
-- Comboio e Opus — certificar a inteira na árvore de pouso, conferir o hash e realizar a leitura final obrigatória. `CLAUDE.md:162-178` · `.claude/skills/cura-e-selos/SKILL.md:50-54`
-
-O bloqueio da volta anterior está resolvido. A autorização do pouso continua condicionada às provas pendentes. `CLAUDE.md:166-178` [nao verificado]
-
-## 27/12 10:17 · sessao a7e18579b94b · COPILOTO-CONVERSA-POR-SESSAO · construtor · origem=Code
-
-RESUMO: achado | proximo: Code certificar caso e mutante | onde: app/core/tests/test_copiloto_conversa_por_sessao.py:136
-
-T-1. Campo desabilitado e tentativa sem envio conferidos. `app/core/tests/test_copiloto_conversa_por_sessao.py:136-137`
-
-T-2. Texto artificial retirado antes do segundo evento. `app/core/tests/test_copiloto_conversa_por_sessao.py:138`
-
-T-3. Auxiliar `vencida` preservado integralmente. `app/core/tests/test_copiloto_conversa_por_sessao.py:57`
-
-RED original: `'depois' !== ''`, conforme anexo `x_1_o_vermelho.txt:6`.
-
-Mutante — `app/templates/core/_copiloto.html:163`
-
-Antes:
-```js
-vencido=env.disabled=txt.disabled=true;if(btLote)btLote.disabled=true;
-```
-
-Depois:
-```js
-vencido=env.disabled=true;if(btLote)btLote.disabled=true;
-```
-
-Falha esperada na nova asserção da linha 136.
-
-Diff: exclusivamente 2 inserções, 0 remoções, no arquivo autorizado. `git diff --check` limpo.
-
-Suite e morte do mutante: [nao verificado], conforme proibição de execução. [nao verificado]
-
-LEI-AKITA: origem=teste:132, testemunha=_copiloto.html:163, RED=teste:136, quem-mais-le=auxiliar vencida:57, juizes novos=0, padrao=Single Source of Truth. [nao verificado]
-
-_7500 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7503 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
