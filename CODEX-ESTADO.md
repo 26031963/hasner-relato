@@ -1,7 +1,18 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 23:16** · publicado em **26/12/2026 23:16** (UTC-3)
+> Ultima resposta processada: **26/12/2026 23:25** · publicado em **26/12/2026 23:27** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 23:25 · sessao f79bf9630f5e · EC141-JORNADA-42H-1012-1110 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code confere os dois mutantes e sessao decide caso tipo_ciclo | onde: app/escala/services/cadastro_tipo.py:155
+- **Ciclo:** a edição de `tipo_ciclo` é código sem efeito nessa porta. A tela só envia o campo na criação (`app/escala/views_wizard.py:53`).
+- O teste cobre a alteração real de `ciclo_dias` de 14 para 7, com carga de 44h e diferença isolada entre as fotos (`app/escala/tests/test_carga_do_tipo.py:225`).
+- RED esperado: `m_ciclo_fora_da_foto` elimina essa diferença e deixa de exigir motivo (`app/escala/services/cadastro_tipo.py:391`).
+- **Dias:** normalização do CSV sem motivo, seguida de inclusão e retirada de um dia com recusa (`app/escala/tests/test_carga_do_tipo.py:250`).
+- RED esperado: `m_dias_sem_normalizar` provoca recusa indevida no salvamento equivalente (`app/escala/tests/test_carga_do_tipo.py:256`).
+- Sintaxe e diff conferidos. Suite e mutantes [nao verificado]. [nao verificado]
+- LEI-AKITA: origem=cadastro_tipo.py:372, testemunha=_foto_cadastro:330, RED=test_carga_do_tipo.py:236,256, quem-mais-le=salvar_tipo:391, juizes novos=0, padrao=Policy Enforcement Point (GLOSSARIO.md:33).
 
 ## 26/12 23:16 · sessao 276543023834 · GESTAO-DE-CAMPO-PAGINA-UNICA · construtor · origem=Code
 
@@ -1325,58 +1336,4 @@ Ruff — removida somente a atribuição `leste`. `app/core/tests/test_painel_ca
 
 Sintaxe Python conferida. Suíte, execução dos mutantes e Ruff [nao verificado]. [nao verificado]
 
-## 26/12 21:41 · sessao 6bce5348e471 · EXAME-NOTURNO-SEM-VEREDITO · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 10 | proximo: despachar os quatro itens na vez autorizada | onde: CLAUDE.md:214 [nao verificado]
-ITENS: 1 verde | 2 verde | 3 verde | 4 verde [nao verificado]
-
-### DIVERGENCIA
-
-Nenhuma identificada. As dispensas e emendas são expressas e têm autoridade de corte Ronald. `CLAUDE.md:211-215`.
-
-### OBSERVACAO
-
-**1. Registro — portões que continuam obrigatórios.** RED da guarda, prova dos 20 casos e 25 mutantes, censo, suíte inteira, bateria de host e nova leitura final com `APROVA-DIFF` da árvore que pousará. A dispensa alcança a volta do meio e o verificador Codex. `CLAUDE.md:22-24,175-178`; `app/docs/CORTES.md:2215,2292`; `bin/disjuntor.py:2562-2576`.
-
-**2. Registro — selos que alcançam o texto dos quatro arquivos da obra.** Lista identificada na cópia, em `bin/tests/`:
-
-- `test_rm_com_guarda.sh:44`
-- `test_grep_q_sem_sigpipe.sh:26`
-- `test_suite_impacto.sh:4` (executa `test_suite_impacto.py`)
-- `test_suite_impacto_host_mundo.sh:170`
-- `test_segredo_fora_do_argv.sh:24`
-- `test_recursos_sourced.sh:31,38`
-- `test_cpuset_de_teste.sh:26`
-- `test_trava_teste.sh:41`
-- `test_montagem_vem_do_arvore_do_push.sh:35`
-- `test_ensaio_fora_do_postgres_de_prod.sh:72`
-- `test_labels_fonte_unica.sh:39`
-- `test_artefato_de_estado.sh:110`
-- `test_fonte_unica_antes_do_uso.sh:54,74`
-- `test_parei_estaciona_so_a_obra.sh:438-440`
-- `test_raia_declarada_no_estado.sh:39`
-- `test_vigia_arvore_delega_no_relato.sh:65`
-
-**3. Registro — janela.** Com 9.106 s de ensaio, a abertura poderia ocorrer aproximadamente às 02:45 e alcançar 05:45. Cruza a faixa de backup 03:40–04:45, que restringe a largada da esteira. Respeitar essa trava e a VM exclusiva com carga inferior a 5. A janela tem teto de três horas. `bin/trava.sh:23-35`; `app/docs/PROMPTS.md:4193`; `app/docs/CORTES.md:1477,2289-2290`.
-
-**4. Economia do ensaio.** A tentativa anterior encerrou pelo teto. Nenhuma construção pendente foi identificada. A nova medida espera a geração dos três TXT da competência 12, conforme o item (2). `app/docs/CORTES.md:436,1522`; `app/docs/BACKLOG.md:890`; `x_1_aval.txt:5`.
-
-**5. Exame — prazo.** Cabe aritmeticamente: 300 + 1.200 = 1.500 s, restando 420 s. Reservar desse saldo a abertura, publicação e encerramento. O juiz precisa persistir decisões antes de sofrer o corte e a investigação é dispensável quando faltar tempo. `eval/noturno.py:32-43`; `eval/juiz.py:243,344-347`; `x_1_aval.txt:6`.
-
-**6. Exame — grade.** 1.920 × 1,5 = 2.880 s = 48 min. 05:35 − 2 min − 48 min = **04:45**. O reload às 04:41, medido em 30 s, dá piso 04:42. Sobram três minutos de margem no orçamento. Com os atuais 1.802 s já orçados, o início continua 05:02. `bin/crons_duracao.py:33,101`; `app/config/crons.py:269-305`; grade nova fornecida em `x_6`, `app/config/crons.py:314-320`.
-
-**7. Exame — medição e selos.** O medidor aceita rc 0 ou 2. O rc 1 do relatório incompleto fornecido em x_3 fica fora do orçamento, podendo conservar a medida antiga. Os testes confrontam a documentação com o horário renderizado e verificam sobreposição, sem fixar 05:02. `bin/crons_duracao.py:36,96-118`; `app/core/tests/test_crons_na_documentacao.py:53-80`; `app/chamados/tests/test_contract_crons.py:354-373`.
-
-**8. Exame — autoria.** A sessão pode escrever em `eval/`, com RED anterior, mutantes e releitura Codex. O wrapper exclui esse diretório e o corte anterior já estabelece essa divisão. `bin/codex_pergunta.sh:335`; `app/docs/CORTES.md:2124,2245`.
-
-**9. Escopo por base — contrato.** Nenhuma contrariedade identificada nas seções 4 a 8. Preservam os perfis atuais, reutilizam a autoridade dos postos, exigem trilha na conversão e registram o problema móvel para outra obra. A concessão efetiva fica exclusivamente com Ronald, após ambas as fatias. A migração exige rito de mão única e o template base exige smoke nas duas cascas. `CLAUDE.md:26-28,175-178`; `app/colaboradores/services/estrutura.py:146-161`; `app/core/observ.py:94-110`; `app/docs/LEIS.md:101`; `x_1_aval.txt:9-12`.
-
-**10. A VEZ, Proibido e Pronto.** Compatíveis com a precedência emendada, o pouso próprio do registro e a carona autorizada do exame. Permanecem os casos de origem, a prova das portas administrativas da segunda tabela e o registro do primeiro efeito real do instrumento. `app/docs/CORTES.md:2330`; `CLAUDE.md:46-49`; `.claude/skills/raias-e-pouso/SKILL.md:46-49,67-72`.
-
-### NAO VERIFICADO
-
-- Avais posteriores ao estado documental da cópia, inclusive os literais independentes da grade e das duas fatias de 26/12. [nao verificado]
-- `bin/tests/test_tentativa.sh` e `bin/tentativa.py` da candidata ausentes da cópia. Linha 26, resultados e quatro arquivos conhecidos pelo anexo x_6. [nao verificado]
-- Execução dos selos, disponibilidade das respectivas dependências, carga da VM, término efetivo do ensaio de 27/12, instalação da grade e primeira madrugada publicada. [nao verificado] [nao verificado]
-
-_7259 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7260 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

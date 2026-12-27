@@ -1,5 +1,5 @@
 ESPERANDO: CENTRAL-DE-ACAO-GAVETA volta do meio e certificacao da arvore junta 0efe9e94b, 2a rodada | pid=3759527 | arquivo=logs/CENTRAL-DE-ACAO-GAVETA/p23/volta/r.rc
-AVISO: CLEAR devido desde 23:08
+AVISO: CLEAR devido desde 23:23
 
 AVISO AO RONALD (21:54 26/12): o conserto do exame noturno ENCERROU sem subir, como o seu aval mandava. A releitura aprovou os dois primeiros consertos e bloqueou no prazo: a leitura das noites antigas nao tem corte proprio, e pela conta dela 421 s ali passariam dos 32 min; medido agora, as 94 noites guardadas se leem em 0,024 s. O codigo esta guardado, e o exame segue sem relatorio de madrugada.
 
@@ -24660,3 +24660,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 23:19 colhido GESTAO-DE-CAMPO-PAGINA-UNICA construtor_l4/r.rc (23:16 rc=0): lote 4 de 5, o Historico na gaveta da casa; diff e testes lidos, sem ponto torto. Gravado na copia em 95449bed5 (refs/rescaldo/gestao-de-campo-l4), import tardio 0. Prova no ar: l4/r1 (recorte, os testes novos no codigo do lote 3 e 22 defeitos plantados) e l4/volta (suite inteira). A limpeza F4 da leitura adiantada ja saiu neste lote
 - 23:20 DESPACHO GESTAO-DE-CAMPO-PAGINA-UNICA: lote 5 de 5 (tres consertos da leitura adiantada, o caso de origem inteiro no navegador e o censo de orfaos) -> Codex construtor, armado, abre com l4/r1 e l4/volta verdes
 - 23:21 colhido EC141-JORNADA-42H-1012-1110 txt12_l2/prova_sombra/medida_2/r.rc (23:21 rc=0): amostra de 38 pessoas na 12/2026 e 35 na 01/2027, na sombra: codigo novo e codigo no ar dao o mesmo dia, mes, rubrica, classificacao e TXT (0 diferencas); o defeito plantado aparece (18 fatos e 5 dias na 12, 1 na 01), entao a prova enxerga. 84 s por rodada. A frota inteira (16 partes, os dois codigos e o defeito) roda sozinha depois do ensaio de 27/12, numa foto so da sombra: prova_sombra/inteira
+- 23:22 EC141-JORNADA-42H-1012-1110 txt12_l2/r1: 2 dos defeitos de proposito passaram sem derrubar teste (o ciclo fora da comparacao e os dias sem normalizar). O codigo esta certo, faltava teste. DESPACHO EC141-JORNADA-42H-1012-1110: dois testes -> Codex construtor (construtor_txt12_l2d, sobre 7aa8e1ffd). A volta e a leitura do 7aa8e1ffd foram paradas antes de rodar e refazem no commit novo; a prova da sombra vale, porque producao nao muda
+- 23:22 colhido EC141-JORNADA-42H-1012-1110 txt12_l2/verif/r.rc (23:22 rc=9): parado por mim antes de abrir, junto com a volta; os dois refazem no commit que leva os dois testes
+- 23:23 colhido EC141-JORNADA-42H-1012-1110 txt12_l2/verif/parada_2/r.rc (23:22 rc=9): o mesmo de cima, guardado
