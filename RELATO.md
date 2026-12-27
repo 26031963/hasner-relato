@@ -1,7 +1,9 @@
+PAREI: ! GESTAO-DE-CAMPO-PAGINA-UNICA | espera Ronald -- a leitura da volta 2 de 2 (8afd8c763) bloqueia 2, e o corte CAMPO-PAGINA-UNICA-2612-1340 manda encerrar e voltar a ele, sem LACO. (1) Trocar o supervisor pela gaveta do posto, fechar e abrir o Histórico antes de a gravação terminar deixa o Histórico aberto com a contagem de antes, até reabrir; nada se grava errado. (2) Digitar na busca da gaveta, fechar e abrir o Histórico em menos de 250 ms gera um erro no console, sem efeito na tela. Código guardado em refs/rescaldo/gestao-campo-l7g; recorte com os defeitos verde. Opções: (a) mais uma volta curta, cerca de 15 linhas de tela; (b) sobe assim e os dois viram fila da F2; (c) encerra. Recomendo (a). A GESTAO-DE-CAMPO-PAGINA-UNICA-F2 espera a mesma resposta.
+
 RESPONDIDA por REARMA B3 EC141-JORNADA-42H-1012-1110 (27/12 08:49:06 por ronald, trilha logs/sessao/disjuntor.log): antes: PAREI: ! EC141-JORNADA-42H-1012-1110 B3 | espera Ronald -- 1 reprovação final (03:55, busca por nome na tela de tipos), curada; leitura final nova APROVOU às 06:57 a árvore b6b326c6f, com APROVA-DIFF, bloqueia 0. O juiz não solta sozinho porque duas fotos descartáveis de teste (60b17967f e f21635542) saíram sem a linha OBRA com as mesmas árvores. Suíte 22.382 verde; bateria às 09:20; o pouso pergunta ao juiz antes do merge e, sem o rearme, para sem tocar em produção.
+AVISO: DISCO-VIGIA / em 77%, volume do Postgres de prod em 77% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 77% antes, 77% depois; detalhe na secao Disco do ESTADO
 
 PAREI: censo-CENTRAL-DE-ACAO-LISTA-F2 | RESPONDIDA por brief corrigido (07:45) -- a recusa era de forma (lista depois da linha de perguntas); CENSO fechado, construtor_b1 na vaga 1 desde 07:48
-AVISO: DISCO-VIGIA / em 77%, volume do Postgres de prod em 77% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 77% antes, 77% depois; detalhe na secao Disco do ESTADO
 
 PAREI: censo-GESTAO-DE-CAMPO-PAGINA-UNICA | RESPONDIDA por brief corrigido (03:52) -- a recusa era de forma (interrogação na lista de respostas); CENSO fechado, construtor_l7 na fila de vaga
 
@@ -25334,3 +25336,11 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 08:55 colhido GESTAO-DE-CAMPO-PAGINA-UNICA l7g/r1/r.rc (08:54 rc=0): codigo certo verde e os defeitos pegos; l7g/verif atras (volta 2 de 2, a ultima).
 - 08:55 colhido CENTRAL-DE-ACAO-LISTA-F2 verif2/r.rc (08:53 rc=0): segunda leitura (volta 1 de 2), bloqueia 1, fila 4.
 - 08:55 colhido COPILOTO-CONVERSA-POR-SESSAO v1b/verif2/r.rc (08:53 rc=0): segunda leitura (volta 1 de 2), bloqueia 3, fila 4.
+- 08:56 DESPACHO CENTRAL-DE-ACAO-LISTA-F2: volta 2 de 2, a ultima (o recorte refaz pessoas inteiras; hora extra de quem mudou de empresa entra uma vez) -> Codex construtor, na 1a vaga livre.
+- 08:56 DESPACHO COPILOTO-CONVERSA-POR-SESSAO (LACO por classe, dois verificadores seguidos): comparar os laudos, medir impacto e decidir a volta 2 -> Codex leitura, laco_v1. Nenhum construtor antes da decisao.
+- 08:56 superado COPILOTO-CONVERSA-POR-SESSAO laco_v1/r.rc (08:56 rc=2): pedido saiu sem o commit; relancado em laco_v1b.
+- 08:58 colhido GESTAO-DE-CAMPO-PAGINA-UNICA l7g/verif/r.rc (08:57 rc=0): leitura da volta 2 de 2 bloqueia 2, fila 1; os dois conferidos no codigo (_gaveta_posto_script.html:146-167 e 291-295) e procedentes. Pelo corte 1340, encerra e volta ao Ronald, sem LACO; codigo guardado; sai do comboio.
+- 08:58 EC141-JORNADA-42H-1012-1110: rearme do B3 feito pelo Ronald as 08:49; bateria as 09:20 e pouso atras.
+- 08:58 colhido PAINEL-APROVA-COM-CONFIRMACAO construtor_v1/r.rc (08:58 rc=0): volta 1 construida; confere o diff.
+- 08:58 colhido SMOKE-NAVEGADOR-NAO-FECHA v1/verif2/r.rc (08:58 rc=0): segunda leitura (volta 1 de 2) bloqueia 5, fila 7.
+- 09:00 DESPACHO SMOKE-NAVEGADOR-NAO-FECHA (LACO por classe, dois verificadores seguidos): comparar os laudos e decidir a volta 2 -> Codex leitura, laco_v1. Nenhum construtor antes da decisao.
