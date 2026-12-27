@@ -1,7 +1,90 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 05:46** · publicado em **27/12/2026 05:47** (UTC-3)
+> Ultima resposta processada: **27/12/2026 05:50** · publicado em **27/12/2026 05:52** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 05:50 · sessao b370bdfa3ce7 · RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir RED, mutantes e suite | onde: app/ponto/views.py:2370
+
+- **R-1:** três lotes restaurados byte a byte, conferidos contra o blob `e0f4c8cb3`. Auxiliares removidas. `app/ponto/views.py:2370–2498`
+- **R-2:** o diff contra o blob anterior à obra contém somente o import e as quatro chamadas administrativas ao formatador. `app/ponto/views.py:26,2605,2768,2855,3048`
+- **R-3:** removidos quatro testes exclusivos do texto dos lotes. Mantidos os três arquivos de testes antigos. [nao verificado]
+- **R-4:** acrescentado teste dos três lotes, com comparação literal da mensagem, HTTP e todos os contadores. `app/ponto/tests/test_recusa_diz_o_que_fazer.py:84–103`
+
+### R-3 — Testes [nao verificado]
+
+| Teste | Decisão | [nao verificado]
+|---|---|
+| R5, B3, B2 e `test_RED_outros_lotes_tambem_identificam_as_recusas_de_ferias` | Removidos, conforme BASE `app/ponto/tests/test_recusa_diz_o_que_fazer.py:78–169`. |
+| `test_RED_lote_com_recusa_so_conta_a_recusa_real` | Mantido. Testa o Resolver dia. `app/ponto/tests/test_aviso_abono_portas_f2.py:447` |
+| `test_01_sobreposicao_diz_qual_e_aponta_a_data` | Mantido. Testa edição. `app/ponto/tests/test_aus_salvar_erro.py:45` |
+| `test_RED_R2_sobreposicao_diz_o_periodo_inteiro_e_mantem_o_campo` | Mantido. Testa os fatos da sobreposição. `app/ponto/tests/test_aus_salvar_erro.py:59` |
+| `test_MUTANTE_ausencia_invalida_nao_deixa_afastado` | Mantido. Testa criação. `app/colaboradores/tests/test_lote3_c6_recusa_nada_gravado.py:107` |
+
+O teste existente de reabertura foi complementado com a recusa injetada na porta explícita, preservando o caso real de relançamento. `app/ponto/tests/test_recusa_diz_o_que_fazer.py:71–82`
+
+### RED e defeitos a plantar
+
+**M1 — Reintroduzir o conselho do lote**, `app/ponto/views.py:2415`.
+
+```diff
+- _msg += f' {bloq} bloqueada(s): anexo com tipo que desconta - aprovar uma a uma (Corrigir ou confirmar).'
++ _msg += f' {bloq} bloqueada(s): anexo com tipo que desconta - aprovar uma a uma (Corrigir ou confirmar). Abra a ausência para confirmar.'
+```
+
+RED esperado pela igualdade literal em `app/ponto/tests/test_recusa_diz_o_que_fazer.py:102`.
+
+**M2 — Criação**, `app/ponto/views.py:2605`.
+
+```diff
+- msg=mensagem_recusa_admin(e, request.user)
++ msg=str(e)
+```
+
+RED esperado em `app/ponto/tests/test_recusa_diz_o_que_fazer.py:46–55`.
+
+**M3 — Edição**, `app/ponto/views.py:3048`.
+
+```diff
+- msg=f'Nao salvou: {mensagem_recusa_admin(e, request.user)}'
++ msg=f'Nao salvou: {e}'
+```
+
+RED esperado em `app/ponto/tests/test_aus_salvar_erro.py:59–72`.
+
+**M4 — Reabertura**, `app/ponto/views.py:2768`.
+
+```diff
+- msg=mensagem_recusa_admin(e, request.user)
++ msg=str(e)
+```
+
+RED esperado em `app/ponto/tests/test_recusa_diz_o_que_fazer.py:77–80`, pelo tratamento da exceção injetada.
+
+### Diff e conferência
+
+- Frente à BASE: **2 arquivos, 33 inserções, 119 remoções**.
+- `views.py` frente ao blob anterior à obra: **5 inserções, 4 remoções**.
+- AST dos dois arquivos e `git diff --check` conferidos.
+- Motivo do RED na BASE, execução dos mutantes, suite e situação em produção: [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=app/ponto/views.py:2370, testemunha=app/ponto/services/ausencia.py:79, RED=app/ponto/tests/test_recusa_diz_o_que_fazer.py:84, quem-mais-le=app/templates/ponto/ausencias.html:318, juizes novos=0, padrao=Single Source of Truth.
+
+## 27/12 05:49 · sessao 5267b67eef2e · RELATO-ENXUTO-1212-1305 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code certificar RED-CERTO, suite e mutantes; Opus final e APROVA-DIFF | onde: bin/rc_sem_colher.py:894
+
+**Construção F-1 a F-6 entregue.** [Relatório r.md](/tmp/tmp.GdovLA4SHA/r.md)
+
+- Código: **116 linhas**, teto 180.
+- Testes: **168 linhas**, teto 170. [nao verificado]
+- Os 17 defeitos a plantar estão descritos no relatório, com trechos literais antes e depois.
+- Conferências estáticas concluídas. Vereditos da suíte, REDs e mutantes [nao verificado]. [nao verificado]
+
+Certificação pendente pelo Code e Opus final, conforme `CLAUDE.md:348-354`.
+
+LEI-AKITA: padrao=Single Source of Truth.
 
 ## 27/12 05:46 · sessao d160aec9a7b6 · RELATO-ENXUTO-1212-1305 · construtor · origem=Code
 
@@ -1607,246 +1690,4 @@ Sintaxe AST e `git diff --check` passaram nos quatro arquivos autorizados. Execu
 
 LEI-AKITA: origem=app/colaboradores/services/vinculo.py:91, testemunha=mesmo julgamento em app/colaboradores/services/vinculo.py:183, RED=R1/R2/R3 acima, quem-mais-le=app/colaboradores/views.py:562 e app/ponto/management/commands/censo_fase_12x36.py:428, juizes novos=0, padrao=Single Source of Truth.
 
-## 27/12 05:02 · sessao d40f4c869669 · CENTRAL-DE-ACAO-LISTA · construtor · origem=Code
-
-RESUMO: achado | proximo: resolver a trava dos chamadores em lote antes de S-5 e S-6 | onde: app/chamados/services/vigia_fio.py:640
-
-## Decisões
-
-- **S-1:** removidos `HistoricosDaLeitura`, seus parâmetros e repasses da Resolver. `app/chamados/views_resolver.py:250`
-- **S-2:** unificada a rota de `enriquecer_casos`, com inicialização de `julgadas` quando necessário. `app/chamados/services/resolver_caso.py:395`
-- **S-3:** removido o reaproveitamento do mapa das cargas. A presença continua sendo julgada pela autoridade de ponto. `app/chamados/services/resolver_caso.py:358`
-- **S-4:** aplicado `somente_vida=True` incondicionalmente. `app/chamados/juizes.py:2854`
-- **S-5:** interrompida pela existência de chamadores que julgam pessoas em lote. `app/chamados/services/vigia_fio.py:640`
-- **S-6:** interrompida conforme a trava da S-5. `app/chamados/juizes.py:2821`
-- **S-7:** nenhum corte adicional construído. Ganhos adicionais [não verificado].
-- **S-8:** confirmadas as nove utilizações de `_link_da_pagina`, nas linhas 163, 174, 196, 200, 204, 210, 217, 221 e 233. `app/chamados/tests/test_resolver_gaveta.py:163`
-
-## Achado que impede S-5 e S-6
-
-`censo_alcance` reúne os colaboradores retidos de todas as empresas abrangidas e entrega uma única carga da tarefa para esse universo. A primeira chamada de `tarefa()` dispara `_ler_vida()`, que julga as perguntas do lote. A leitura histórica por pessoa multiplicaria consultas nesse consumidor. `app/chamados/services/vigia_fio.py:575`, `:606`, `:640`; `app/chamados/services/tarefa_do_dia.py:702`, `:743`.
-
-Há ainda uma diferença de alimentação. A carga herdada fornece todos os vínculos carregados, enquanto `turnos_do_colab` pede vínculos filtrados pelo período. Equivalência dos resultados [não verificado]. `app/ponto/turnos.py:3335`, `:3372`, `:3228`; `app/escala/alimentacao.py:151`.
-
-O teste `test_rf4_7_c6_reusa_o_cache_da_entrada_publica_turnos` também exige uma única leitura histórica para duas pessoas. `app/ponto/tests/test_juiz_unico_eventos.py:738`.
-
-## S-4 — atributos exigidos da tarefa
-
-| Atributo | Leitor |
-|---|---|
-| `_cadastro` | `app/chamados/services/carga_pergunta_viva.py:82` |
-| `ini` | `app/chamados/services/carga_pergunta_viva.py:83`, `:99` |
-| `fim` | `app/chamados/services/carga_pergunta_viva.py:83`, `:100` |
-| `agora` | `app/chamados/services/carga_pergunta_viva.py:85` |
-| `_trancado` | `app/chamados/services/carga_pergunta_viva.py:88` |
-
-Todos estão presentes no objeto leve. `pergunta_viva` recebe a carga da vida construída a partir deles. `app/chamados/services/tarefa_do_dia.py:1295`; `app/chamados/juizes.py:2857`.
-
-## Censo dos chamadores de produção
-
-| Chamador de `carga_da_vida` fora da Resolver | Pessoas por chamada |
-|---|---|
-| `CargaDaTarefa._ler_vida` (`app/chamados/services/tarefa_do_dia.py:702`) | N pessoas da tarefa |
-| `_ofertas_da_competencia_corrente` (`app/colaboradores/services/calendario.py:282`) | N pessoas da carga recebida |
-
-Entre os consumidores dessas cargas estão:
-
-- `censo` e `censo_alcance`, N pessoas do universo selecionado. `app/chamados/services/vigia_fio.py:389`, `:640`.
-- `fora_da_folha`, N retidos da empresa. `app/folha/fora_da_folha.py:242`.
-- `medir`, N pessoas do alvo. `app/chamados/services/furo_sem_canal.py:94`.
-- `beco_em_lote`, N pessoas por janela. `app/escala/services/cadastro_realidade.py:552`.
-- Calendário individual, retenção individual e retrato individual, uma pessoa. `app/colaboradores/services/calendario.py:234`; `app/folha/portas_retencao.py:298`; `app/folha/retrato_folha.py:1220`.
-- `diff_e3_sombra`, N pessoas informadas. `app/chamados/management/commands/diff_e3_sombra.py:134`.
-
-Os números efetivos de pessoas em produção são [não verificado].
-
-`perguntas_vivas_em_lote` também é chamado por `competencias_dos_chamados`, cujo universo é o conjunto de chamados recebido. `app/chamados/juizes.py:2757`.
-
-## Selos preservados e adaptados
-
-Em `app/chamados/tests/test_resolver_lista_autoridades.py`:
-
-| Regra antes coberta | Cobertura atual |
-|---|---|
-| Dia, frase e folha iguais pelo juiz, com contagem do reaproveitamento | `test_ver_todos_mesmo_dia_do_juiz`, linha 60 |
-| Paridade da tela, gaveta, competência, ordem e contadores | `test_ver_todos_paridade_com_os_juizes_singulares_e_corte`, linha 108 |
-| Virada de dia e batida retratada | `test_1_2_dia_do_juiz_marca_soltas_e_retratadas`, linha 289 |
-| Batida posterior ao corte | `test_frase_de_presenca_inclui_batida_posterior_ao_corte`, linha 506 |
-| Presença consultada somente quando necessária | Testes das linhas 480 e 489 | [nao verificado]
-
-O teste de blocos mensais permanece com sua exigência original. A unificação da rota passa a expor nele o agrupamento diário que aguarda S-6. `app/chamados/tests/test_resolver_lista_autoridades.py:456`. Resultado em execução [não verificado].
-
-## RED e mutantes para o Code
-
-**1. Descartar julgamentos de perguntas mortas.**  
-`app/chamados/juizes.py:2708`
-
-Antes:
-
-```python
-        julgadas.update({p.pk: p.pk in vivos for p in pendentes})
-        return [p for p in perguntas if julgadas[p.pk]]
-```
-
-Mutante:
-
-```python
-        julgadas.update({p.pk: True for p in pendentes if p.pk in vivos})
-        return [p for p in perguntas if julgadas.get(p.pk)]
-```
-
-Selo: `test_julgadas_guardam_tambem_a_pergunta_morta`, linha 191. Deve detectar o segundo julgamento da pergunta morta.
-
-**2. Voltar a julgar todas as candidatas.**  
-`app/chamados/services/resolver_caso.py:398`
-
-Antes:
-
-```python
-    vivas = _vivas_da_linha(casos, candidatas, agora=agora, julgadas=julgadas)
-```
-
-Mutante:
-
-```python
-    vivas = perguntas_vivas_em_lote(candidatas, agora=agora, julgadas=julgadas)
-```
-
-Selo: `test_enriquecer_sem_julgadas_julga_so_o_que_muda_a_linha`, linha 207.
-
-**3. Voltar à tarefa completa.**  
-`app/chamados/juizes.py:2854`
-
-Antes:
-
-```python
-                                 somente_vida=True)
-```
-
-Mutante:
-
-```python
-                                 somente_vida=False)
-```
-
-Selo: `test_ver_todos_meses_mortos_nao_abrem_cargas`, linha 77.
-
-**4. Ignorar a batida posterior ao corte.**  
-`app/chamados/services/resolver_caso.py:358`, `:415`
-
-Antes:
-
-```python
-def _dias_com_batida(colabs):
-```
-
-```python
-    batidas = list(batidas_apuraveis(None).filter(colaborador_id__in={c.pk for c in colabs}))
-```
-
-```python
-    com_batida = _dias_com_batida(pares.values()).intersection(pares) if pares else set()
-```
-
-Mutante:
-
-```python
-def _dias_com_batida(colabs, *, ate=None):
-```
-
-```python
-    batidas = list(batidas_apuraveis(None).filter(colaborador_id__in={c.pk for c in colabs}))
-    if ate is not None:
-        batidas = [b for b in batidas if b.timestamp <= ate]
-```
-
-```python
-    com_batida = _dias_com_batida(pares.values(), ate=agora).intersection(pares) if pares else set()
-```
-
-Selo: `test_frase_de_presenca_inclui_batida_posterior_ao_corte`, linha 506.
-
-**5. Atribuir presença de outro dia à pessoa.**  
-`app/chamados/services/resolver_caso.py:428`
-
-Antes:
-
-```python
-                              sem_batida=(ch.colaborador_id, caso['dia']) not in com_batida)
-```
-
-Mutante:
-
-```python
-                              sem_batida=not any(cid == ch.colaborador_id for cid, _ in com_batida))
-```
-
-Selo: `test_1_2_dia_do_juiz_marca_soltas_e_retratadas`, linha 289.
-
-**6. Tirar o link Próxima.**  
-`app/templates/chamados/resolver.html:86`
-
-Antes:
-
-```html
-{% if proxima_pagina %}<a data-proxima data-navegar-lista href="?{{ busca }}&amp;depois={{ proxima_pagina|urlencode }}">Próxima</a>{% endif %}
-```
-
-Mutante: remover a linha inteira.
-
-Selo: `app/chamados/tests/test_resolver_gaveta.py:160`.
-
-**7. Tirar o `depois=` do Anterior.**  
-`app/templates/chamados/resolver.html:84`
-
-Antes:
-
-```html
-{% if tem_anterior %}<a data-anterior data-navegar-lista href="?{{ busca }}{% if pagina_anterior %}&amp;depois={{ pagina_anterior|urlencode }}{% endif %}">Anterior</a>{% endif %}
-```
-
-Mutante:
-
-```html
-{% if tem_anterior %}<a data-anterior data-navegar-lista href="?{{ busca }}">Anterior</a>{% endif %}
-```
-
-Selo: `app/chamados/tests/test_resolver_gaveta.py:206`.
-
-**8. Mostrar Próxima na última página.**  
-`app/templates/chamados/resolver.html:86`
-
-Antes:
-
-```html
-{% if proxima_pagina %}<a data-proxima data-navegar-lista href="?{{ busca }}&amp;depois={{ proxima_pagina|urlencode }}">Próxima</a>{% endif %}
-```
-
-Mutante:
-
-```html
-<a data-proxima data-navegar-lista href="?{{ busca }}&amp;depois={{ proxima_pagina|urlencode }}">Próxima</a>
-```
-
-Selo: `app/chamados/tests/test_resolver_gaveta.py:204`.
-
-**Pendentes pela trava:** RED de três pessoas para uma na S-5 e de uma carga por mês na S-6. `app/chamados/services/carga_pergunta_viva.py:161`; `app/chamados/juizes.py:2814`.
-
-## Situação da entrega
-
-Seis arquivos de `app/chamados/` alterados. Sintaxe conferida por AST e `git diff --check` sem apontamentos.
-
-Suíte, execução dos mutantes, paridade integral e meta de 21 segundos [não verificado]. A certificação fica com o Code e o opus verificador. [nao verificado]
-
-LEI-AKITA: origem=app/chamados/services/resolver_caso.py:383, testemunha=app/ponto/turnos.py:3071, RED=app/chamados/tests/test_resolver_lista_autoridades.py:207, quem-mais-le=app/chamados/services/tarefa_do_dia.py:702 e app/colaboradores/services/calendario.py:282, juizes novos=0, padrao=Single Source of Truth.
-
-## 27/12 05:00 · sessao 22b6b2e2685b · - · - · origem=Ronald (tmux)
-
-- Leitor comum em `app/core/esteira_vigia.py:27–47,819–851`. Já roda no host sem Django (`bin/vigia_esteira.sh:11`) e é importado por `bin/disjuntor.py:274–283`, `bin/disco_estado.py:449–458`, `bin/esteira_classes.py:120–123` e `app/core/integrador_lote.py:617`. O `_ler` atual engole OSError, portanto precisa de uma porta própria de leitura histórica (`app/core/esteira_vigia.py:108–113`).
-- RC usa apenas datas civis abrangidas pelas últimas 24 h, incluindo viradas excepcionais de data (`bin/rc_sem_colher.py:155,238–260`; `bin/tests/test_rc_sem_colher.sh:373–390`). Somente os três julgamentos de marcas recebem histórico; o topo continua exclusivamente vivo (`bin/rc_sem_colher.py:901–907`). Erro de leitura encerra com rc 1 antes dos vereditos (`bin/rc_sem_colher.py:225–226,892–893,908–926`).
-- Colheita precisa de todo o histórico para idempotência e conflitos, preservando o texto físico vivo na escrita (`bin/colher_rc.py:35–42,86–134,146–168`). Erros conservam as recusas atuais (`bin/colher_rc.py:179–186`).
-- RC deve integrar o último lote, pois seu selo pétreo copia apenas módulos de `bin/` e possui mutantes dependentes dos literais atuais (`bin/tests/test_rc_sem_colher.sh:82,96–97,1476,1499`). A fixture isolada também exige ajuste (`bin/tests/test_rc_sem_colher_trava_vencida.sh:40–69`). Colheita pode preceder esse lote usando `bin/tests/test_colher_rc.sh:50–109`.
-- `gerar_estado` já lê a trilha e a fotografia, dispensando alteração (`bin/gerar_estado.py:276–282,302–303`).
-- Implementação externa de verordem, vercode, verpouso e vercota [nao verificado].
-
-_7375 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7377 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

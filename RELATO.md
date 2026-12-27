@@ -14,7 +14,7 @@ Medida nova (05:28 27/12): a leitura de hora extra pesa também na lista. Das 1.
 SEGUNDA PERGUNTA (05:28 27/12), sobre o TXT de rescisão (FOLHA-GESTAO-ETAPA-2, parte B); só segura o lote da gaveta, que é o sexto de sete. O contrato manda mostrar a hora extra sem decisão com o link de hoje para decidir. O link abre a Gestão de HE, e ela só lista quem está ativo: 137 dos 138 desligados medidos não aparecem lá. (a) o DP decide na própria gaveta da rescisão, dia a dia, pela mesma porta que grava hoje, que já aceita quem saiu, sem mexer em ponto/; ou (b) quem saiu passa a aparecer na Gestão de HE, o que exige mexer em ponto/, que o aval deixou de fora. Recomendo (a). Detalhe em logs/FOLHA-GESTAO-ETAPA-2/brief_b2/r.md.
 
 ESPERANDO: prova da sombra da EC141; RELATO-ENXUTO 1A no construtor; SMOKE j2, GESTAO l7b, EC141 junta_g3 e RECUSA nas pistas; FOLHA e GAVETA-CARREGA esperam a SMOKE | pid=4133655 | arquivo=logs/EC141-JORNADA-42H-1012-1110/txt12_l2/prova_sombra/inteira/r.rc
-AVISO: CLEAR devido desde 04:21
+AVISO: CLEAR devido desde 05:53
 RESPONDIDA por Ronald (00:56 27/12, /clear feito e "segue", retomada pelo HANDOFF-SESSAO.md): antes: AVISO: CLEAR devido desde 23:56
 
 AVISO AO RONALD (21:54 26/12): o conserto do exame noturno ENCERROU sem subir, como o seu aval mandava. A releitura aprovou os dois primeiros consertos e bloqueou no prazo: a leitura das noites antigas nao tem corte proprio, e pela conta dela 421 s ali passariam dos 32 min; medido agora, as 94 noites guardadas se leem em 0,024 s. O codigo esta guardado, e o exame segue sem relatorio de madrugada.
@@ -25070,3 +25070,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 05:43 colhido CENTRAL-DE-ACAO-LISTA, parcial de prod_l4e: tela igual, 12 diferencas de oscilacao nos dois lados em 11.807 linhas; tempo em medida.
 - 05:46 colhido RELATO-ENXUTO-1212-1305 construtor_1d2/r.rc (05:46 rc=0): 1D gravado em a9554566f, selo em 13 s (antes passava de 110), quatro defeitos pegos. Cinco dos seis lotes prontos e juntos sem conflito; 1F no construtor.
 - 05:46 PUXADA RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER -> vaga 2 (construtor_e, a reducao). CENTRAL-DE-ACAO-LISTA, 1a rodada de prod_l4e: Ver todos 17,1 e 17,3 s de processador contra 16,9 e 16,8 no ar; abertura 12,4 e 12,8. Faltam duas rodadas.
+- 05:51 colhido EC141-JORNADA-42H-1012-1110 txt12_l2/prova_sombra/inteira/r.rc (05:49 rc=0): prova da sombra fechada; de hoje para a candidata, 0 diferenca em 609 pessoas na 12/2026 e 572 na 01/2027, e o controle com defeito plantado acusou 30 pessoas. A juncao nao muda ponto/ nem folha/ em relacao a arvore da prova.
+- 05:51 colhido RELATO-ENXUTO-1212-1305 construtor_1f/r.rc (05:49 rc=0): lote das travas lido inteiro; selos na copia e os testes novos sobre o codigo antigo em construtor_1f/selos.
+- 05:51 colhido CENTRAL-DE-ACAO-LISTA, parcial de prod_l4e, tres rodadas: processador na abertura 12,8 s contra 16,9 no ar; Ver todos 17,4 contra 16,9 (2,5% acima); relogio de Ver todos 22,3 contra 21,8. O aval pede nao mais lenta: ainda nao fecha. Perfil em perfil_l4e para achar o corte que falta em chamados/.
+- 05:52 colhido RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER construtor_e/r.rc (05:50 rc=0): reduzida; os tres lotes identicos ao que esta no ar e views.py so com o import e quatro trocas de mensagem. Vai a recorte, volta e verificador em l1e.
+- 05:52 colhido CENTRAL-DE-ACAO-LISTA prod_l4e/r.rc (05:50 rc=0): tela igual em 11.807 linhas; Ver todos 17,4 s contra 16,9 s de processador, 1.184 consultas contra 1.017 na abertura. Nao fecha o Pronto; perfil em curso.
