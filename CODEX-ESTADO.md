@@ -1,7 +1,119 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 12:06** · publicado em **27/12/2026 12:08** (UTC-3)
+> Ultima resposta processada: **27/12/2026 12:09** · publicado em **27/12/2026 12:13** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 12:09 · sessao d8f88ba29db7 · GESTAO-DE-CAMPO-PAGINA-UNICA-F2 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir RED, mutantes e suite | onde: app/templates/core/partials/_supervisores_script.html:594
+
+## Decisões
+
+- **D-1:** releitura captura a abertura existente antes do pedido e descarta respostas de aberturas aposentadas. `app/templates/core/partials/_supervisores_script.html:597`
+- **D-2:** recusa seguida de 404 fecha a gaveta e informa os postos alterados. Falha de rede bloqueia os botões dependentes da leitura antiga até nova leitura válida. `app/templates/core/partials/_supervisores_script.html:204`
+- **D-3:** falha na troca do dia restaura a data exibida. `app/templates/core/partials/_supervisores_script.html:721`
+- **D-4:** retorno ao nome clicado em Postos identifica também o supervisor. Se o nome desaparecer, o foco retorna ao quadro. `app/templates/core/partials/_supervisores_script.html:82`
+- **D-5:** ida ao posto e volta preservam o aviso e o identificador do Desfazer. `app/templates/core/partials/_supervisores_script.html:579,648`
+- **D-6:** alterações restritas ao controlador da tela e aos testes. `app/templates/core/partials/_supervisores_script.html:160`
+
+## RED e mutantes para o Code
+
+**R-1 — resposta antiga após voltar do posto.** Cobra equipe, turno, carga e marcação atuais. `app/core/tests/test_smoke_supervisao_campo.py:1664`
+
+Trecho novo
+
+```js
+if (abertura !== numeroAberturaDrawer || pedido !== serieGaveta) return [];
+```
+
+Mutante
+
+```js
+if (!emCena(contexto) || pedido !== serieGaveta) return [];
+```
+
+**R-2 — fechar e reabrir o mesmo supervisor.** A BASE já contém uma guarda de contexto que protege esse caminho específico. A cobrança foi acrescentada ao roteiro existente. Para exercitar a perda da identidade da abertura, plantar o mutante abaixo. `app/core/tests/test_smoke_supervisao_campo.py:1187`
+
+```js
+if (!emCena(supervisorAberto) || pedido !== serieGaveta) return [];
+```
+
+**R-3 — supervisor excluído durante a abertura.** Cobra fechamento, nome do posto alterado e ausência de segundo POST. `app/core/tests/test_smoke_supervisao_campo.py:1260`
+
+Trecho novo
+
+```js
+if (falha.status === 404 || (paginaRelida && !linhaDe(contexto.pk))) {
+```
+
+Mutante
+
+```js
+if (!erro && (falha.status === 404 || (paginaRelida && !linhaDe(contexto.pk)))) {
+```
+
+**R-4 — recusa seguida de falha de rede.** Cobra bloqueio do segundo Dar e recuperação após leitura válida. `app/core/tests/test_smoke_supervisao_campo.py:1279`
+
+Trecho novo
+
+```js
+gavetaSupervisor().querySelectorAll('[data-dar],[data-tirar],[data-excluir]').forEach(botao => botao.disabled = true);
+```
+
+Mutante
+
+```js
+gavetaSupervisor().querySelectorAll('[data-dar],[data-tirar],[data-excluir]').forEach(botao => botao.disabled = false);
+```
+
+**R-5/F1 — dia.** Cobra a data anterior junto ao PDF correspondente. `app/core/tests/test_smoke_supervisao_campo.py:1226`
+
+Trecho novo
+
+```js
+campo.value = campo.defaultValue;
+```
+
+Mutante — remover essa linha.
+
+**R-5/F2 — foco.** Cobra retorno ao nome clicado e ao quadro quando uma releitura substitui o dono do posto. `app/core/tests/test_smoke_supervisao_campo.py:1710`
+
+Trecho novo
+
+```js
+const controle = foco.matches('[data-abre-supervisor]') ? `[data-abre-supervisor="${foco.dataset.abreSupervisor}"]` :
+```
+
+Mutante
+
+```js
+const controle = foco.matches('[data-abre-supervisor]') ? '[data-abre-supervisor]' :
+```
+
+**R-5/F3 — aviso e Desfazer.** Cobra sua preservação após visitar um posto. `app/core/tests/test_smoke_supervisao_campo.py:921`
+
+Trecho novo
+
+```js
+if (local && contexto.aviso) local.querySelector('[data-aviso-gaveta]').replaceWith(contexto.aviso);
+```
+
+Mutante — remover essa linha.
+
+## Censo e diff
+
+O controlador é consumido pela Gestão de campo em `app/templates/core/painel_campo.html:21`. A identidade da abertura continua vindo da gaveta comum, em `app/templates/core/_drawer_generico.html:12`.
+
+| Arquivo | Adições | Retiradas | Total |
+|---|---:|---:|---:|
+| Produto — `_supervisores_script.html:82` | 33 | 8 | **41/45** |
+| Teste — `test_smoke_supervisao_campo.py:870` | 121 | 6 | **127/130** | [nao verificado]
+
+BASE conferida pelo hash informado. `git diff --check` e análise sintática Python concluídos sem erros.
+
+Execução dos RED, mutantes, navegador e suíte integral **[nao verificado]**. Certificação pendente pelo Code e pelo opus. [nao verificado]
+
+LEI-AKITA: origem=app/templates/core/partials/_supervisores_script.html:594, testemunha=app/templates/core/_drawer_generico.html:12, RED=app/core/tests/test_smoke_supervisao_campo.py:1664, quem-mais-le=app/templates/core/painel_campo.html:21, juizes novos=0, padrao=Single Source of Truth.
 
 ## 27/12 12:06 · sessao 9ae9a4a8bb74 · CENTRAL-DE-ACAO-LISTA-F3 · leitura · origem=Code
 
@@ -1829,29 +1941,4 @@ LEI-AKITA: juizes novos=0 | padrao=Single Source of Truth. `CLAUDE.md:11-16,66`.
 
 Nenhum arquivo foi alterado. Nenhum teste ou consulta a banco foi executado. [nao verificado]
 
-## 27/12 11:46 · sessao d25e228b2f10 · ESMERIL-DA-FABRICA · verificador · origem=Code
-
-RESUMO: vermelho | divergencias 5 | observacoes 4 | proximo: corrigir e reconferir antes de armar | onde: x_5_lancador_corrigido.txt:19-26
-ITENS: 1 verde | 2 vermelho | 3 vermelho | 4 verde [nao verificado]
-
-**DIVERGENCIA**
-
-1. **Admissão:** com a V2 encerrada, `bateria_da_volta` entra em `rodada_exclusiva` antes de consultar `reservada`. A função `_so_vazia` também não consulta a reserva. A proteção desse caminho depende do `na_vez` ausente. x_7_travas_da_bateria.txt:22-30; app/docs/CORTES.md:433.
-2. **Concorrência:** consultar e gravar a reserva são operações separadas. Dois lançadores podem sobrescrever o dono. Conferir o conteúdo e depois apagar também permite corrida. `minha=1` permanece válido mesmo após perder a reserva. x_5_lancador_corrigido.txt:19-24; x_7_travas_da_bateria.txt:36.
-3. **Retenção:** `codex_pode` barra qualquer novo Codex desde a reserva, inclusive antes da abertura. Se um pouso esperado depender dessa leitura, ambos ficam esperando. A reserva pode durar toda a faixa de 08:55 a 20:30, sem teto próprio. x_5_lancador_corrigido.txt:17-25; x_7_travas_da_bateria.txt:39; x_3_registro_na_frente.txt:8. [nao verificado]
-4. **Guardas finais:** falta repetir o ensaio verde. Ele pode perder validade entre as duas conferências. TXT, obras, bateria e pouso também podem mudar entre a consulta e a publicação. Até a hora pode virar nesse intervalo. x_5_lancador_corrigido.txt:22-26; bin/sombra.sh:545-568.
-5. **Bateria terminando:** entre o desaparecimento do processo de bateria e a gravação do `r.rc` verde, ambas as guardas podem liberar a janela, passando à frente do pouso devido. x_5_lancador_corrigido.txt:15-16,24; x_7_travas_da_bateria.txt:42-43. [nao verificado]
-
-**OBSERVACAO**
-
-1. As duas curas anteriores aparecem no código. Os recibos `host_v1` e `j1/host` são reconhecidos, com ensaios verdes. A hora passou para a última guarda, corrigindo a demora das consultas posteriores. x_5_lancador_corrigido.txt:15-17,24; x_6_ensaio.txt:5-7. [nao verificado]
-2. Saída normal, TERM, INT e HUP soltam a própria reserva. SIGKILL pode deixar o arquivo, normalmente inativo pelo `kill -0`. Reutilização do PID pode torná-lo indevidamente ativo. x_5_lancador_corrigido.txt:4,19-20; x_7_travas_da_bateria.txt:10.
-3. A reserva não interrompe baterias em execução. Pode segurar sua repetição exclusiva e impedir passos necessários ao pouso. Os casos estáveis de obra ainda contando são recusados corretamente. x_7_travas_da_bateria.txt:30-37; x_6_ensaio.txt:8-18. [nao verificado]
-4. A bateria do registro pode prosseguir após a saída do lançador, pois o EXIT libera a reserva. A largada efetiva e a precedência sobre produto dependem dos lançadores montados. x_5_lancador_corrigido.txt:19-20,32-35.
-
-**NAO VERIFICADO**
-
-- Implementação de `na_vez`, leitores de `janela_do_registro`, cadeia `reg9`, dependências dos pousos reais e encerramento em três horas. [nao verificado]
-- Estado das duas obras, ensaio atual, TXT da 12 e processos da VM. [nao verificado]
-
-_7521 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7522 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

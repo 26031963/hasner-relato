@@ -1,7 +1,9 @@
+RESPONDIDA por clear_auto (12:10): PAREI: ! CLEAR | espera Ronald -- (12:09 27/12) PRONTO PARA CLEAR: tudo que anda está destacado, com o passo no PROXIMO de cada obra e a lista da retomada no fim do diário
+
 PAREI: ! CENTRAL-DE-ACAO-LISTA | RESPONDIDA por LISTA-SOBE-ASSIM-2712-1150 (11:47), opção (a) -- a leitura da volta 3, a última (871cec559), ainda acha 2 defeitos raros de tela. Nenhum grava errado nem mostra dado a quem não pode, e conferi os dois no código. (1) Outro administrador recusa uma resposta no instante em que a página abre: a linha pode sair em Resolver com um traço no lugar da resposta; abrir a página de novo corrige. É o que sobrou do seu primeiro caso. (2) A gaveta está na última pessoa e ainda espera o servidor, você atualiza a lista e entra gente nova embaixo: ao acabar os casos, a gaveta diz que a página acabou, com a pessoa nova à vista na lista. Este nasceu no conserto, e por isso o LISTA-VOLTA-CURTA-2712-0925, item (2), manda parar. Opções: (a) a lista sobe assim e os dois vão para a CENTRAL-DE-ACAO-LISTA-DEPOIS, sem custo; (b) mais uma volta só com os dois: a volta 3 levou 1h17 da vaga até a leitura (10:13 a 11:30), e a prova dos defeitos roda de novo. Recomendo (a): os dois pedem coincidência de segundos e se corrigem ao abrir de novo. A prova da volta 3 segue enquanto isso.
+AVISO: DISCO-VIGIA / em 79%, volume do Postgres de prod em 79% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 78% antes, 78% depois; detalhe na secao Disco do ESTADO
 
 AVISO: CLEAR devido desde 11:35
-AVISO: DISCO-VIGIA / em 79%, volume do Postgres de prod em 79% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 78% antes, 78% depois; detalhe na secao Disco do ESTADO
 
 RESPONDIDA por COPILOTO-NAO-GUARDA-2712-1055 (10:55, reabre com outro desenho): antes: AVISO AO RONALD (10:33 27/12): a obra que separa a conversa do copiloto por conta ENCERROU sem subir. As duas voltas acabaram, e a terceira leitura ainda achou 6 problemas, dois deles criados pelo próprio conserto (apagar a conversa de quem está usando e perder resposta já recebida). Hoje continua como sempre foi: no mesmo navegador, a conversa de uma conta aparece para a conta que entrar depois. Em 8 dias foram 7 perguntas, de 4 contas, e só 1 delas usa navegador que outra conta também usa. Até lá, quem divide o computador deve encerrar a conversa pelo ícone antes de sair. O código está guardado; reabrir só com um corte seu.
 
@@ -19707,6 +19709,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**27/12 12:11:23 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:fa1832c1d2 (6293 car., na trilha privada)
+
 **27/12 12:06:35 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:dfb145efe8 (2286 car., na trilha privada)
 
 **27/12 11:52:10 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:eaae64566e (46 car., na trilha privada)
@@ -25608,3 +25612,12 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 12:05 superado PAINEL-APROVA-COM-CONFIRMACAO v2/r1/r.rc (12:05 rc=9): cancelado por mim, era a versão grande que o LACO reduziu.
 - 12:06 colhido CENTRAL-DE-ACAO-LISTA-F3 laco_c1/r.rc (12:06 rc=0): mesma classe, sim. DECIDIDO PELA LEI PARADA 3 e ENTRADA-DE-OBRA (5): continuar com a volta 2, a última; a tentativa passa a ser contada antes da publicação | contestavel. DESPACHO: volta 2 -> Codex construtor (construtor_c2).
 - 12:08 COMBOIO: pouso em sequência armado (topo1/pouso): SMOKE, página da Gestão de campo, GAVETA, Lista e conserto de teste, um merge e um deploy por obra. Só anda com suíte, bateria, defeitos e leituras verdes; o ensaio numa cópia passou nos dois primeiros elos.
+- 12:09 PARA A RETOMADA: (1) colher GESTAO-DE-CAMPO-PAGINA-UNICA-F2 construtor_v1/r.rc (12:09 rc=0): ruff, commit, defeitos na pista, segunda leitura. (2) Quatro recortes meus estão pausados por kill -STOP: pgids 3181712 (LISTA-F2 r5) volta por kill -CONT -- -3181712 quando logs/CENTRAL-DE-ACAO-LISTA/v3/r4/r.rc existir; 2202435 e 3412629 (LISTA-F3 r1 e r2) e 3411551 (F2 da página r1) estão superados pelas voltas novas: encerrar por TERM e CONT e marcar superado. (3) COPILOTO construtor_n1, pid 2738429, também pausado: kill -CONT quando nenhuma outra obra esperar vaga. (4) Comboio: topo1/volta, topo1/host e topo1/pouso andam sozinhos; o pouso sobe as cinco obras com tudo verde. (5) FOLHA j1/r1 com o navegador verde = leitura final do opus na árvore 58daaeddc; PAINEL j1/verif sem bloqueio = leitura final do opus na árvore 42cb0ebe0.
+- 12:10 Ronald: RETOMA-VAGA (zero construtor há 15 min) e, em seguida, retomada pelo HANDOFF. O PAREI ! CLEAR do topo saiu como RESPONDIDA por clear_auto.
+- 12:10 colhido GESTAO-DE-CAMPO-PAGINA-UNICA-F2 construtor_v1/r.rc (12:09 rc=0): os cinco itens curados, 41 linhas de produto e 127 de teste; acerto cinco avisos do ruff no teste e gravo. Zero construtor tem motivo: a bateria do comboio começou 12:09 e roda sem Codex ao lado (conta.py: as três tentativas juntas caíram). LISTA-F3 e COPILOTO e a leitura do PAINEL entram assim que ela acabar.
+- 12:11 superado GESTAO-DE-CAMPO-PAGINA-UNICA-F2 r1/r.rc (12:11 rc=9): cancelado por mim, a volta nova refaz a prova.
+- 12:11 superado CENTRAL-DE-ACAO-LISTA-F3 r1/r.rc (12:11 rc=9): cancelado por mim, a volta nova refaz a prova.
+- 12:11 superado CENTRAL-DE-ACAO-LISTA-F3 r2/r.rc (12:11 rc=9): cancelado por mim, a volta nova refaz a prova.
+- 12:11 GESTAO-DE-CAMPO-PAGINA-UNICA-F2: volta 1 gravada em 8bafc5e11 (refs/rescaldo/gestao-campo-f2-v1), ruff verde. DESPACHO: segunda leitura -> Codex verificador (v1/verif), que entra depois da bateria | 31 defeitos prontos em v1/r1, largo quando a prova da Lista fechar.
+- 12:12 COPILOTO-CONVERSA-POR-SESSAO: construtor_n1 solto (estava pausado por mim). PUXADA COPILOTO -> segunda vaga: a outra é da CENTRAL-DE-ACAO-LISTA-F3 e nenhuma outra obra espera construtor. Os dois entram quando a bateria do comboio acabar.
+- 12:14 colhido CENTRAL-DE-ACAO-LISTA v3/r5/r.rc (12:13 rc=0): o acerto só de teste está verde e o defeito dele cai no teste certo; falta a prova dos 83 defeitos (v3/r4).
