@@ -19664,6 +19664,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**26/12 23:14:49 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:7286874c0c (1359 car., na trilha privada)
+
 **26/12 23:04:57 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:93e285f93b (538 car., na trilha privada)
 
 **26/12 23:03:05 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:8dd113f302 (3061 car., na trilha privada)
@@ -24652,3 +24654,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 23:08 colhido CENTRAL-DE-ACAO-GAVETA p23/verif/r.rc (23:04 rc=3): nao largou, a suite estava vermelha; rearmado
 - 23:08 colhido CENTRAL-DE-ACAO-GAVETA p23/host_v1/r.rc (23:05 rc=1): um selo vermelho, test_cortes_registrados.sh, por registro e nao por codigo: o CHEGOU-E-VIU-2512-2130 seguia "recebido" 24 h depois, com a obra no ar desde 26/12 11:22 (49a1e6b18). Registro corrigido nos dois avais dela, selo verde; bateria refeita, larga depois que a leitura da juncao abrir
 - 23:08 colhido CENTRAL-DE-ACAO-LISTA largura/prova_prazo/r.rc (23:06 rc=0): o arquivo de teste que passou do prazo as 22:49 rodou verde tres vezes no codigo da largura e uma na base; a parada nao vem da troca das duas telas. A largura junta sozinha depois da GAVETA
+- 23:12 colhido GESTAO-DE-CAMPO-PAGINA-UNICA leitura_l3/r.rc (23:10 rc=0): CAMPO-LEITURA-ADIANTADA-2612-2240, leitura dos lotes 1 a 3 em aa98b377f: 4 bloqueios apontados, 3 verdade. Entram no lote 5, cada um com teste que falha antes: praca do endereco lida crua mostra zero postos; clique de lado durante a busca muda o lado de volta; a tela anuncia o resultado antes de a lista nova chegar. O quarto (posto desativado que volta com supervisor sem conta) existe, mas cai na linha vermelha que o aval da obra manda: entra so um teste. Fila: 2 na fila da obra, 1 ja curado na GAVETA, 1 limpeza no lote 5. Conferencia em leitura_l3/triagem.md, pedido em leitura_l3/para_o_lote_5.md
+- 23:14 colhido EC141-JORNADA-42H-1012-1110 txt12_l2/volta/r.rc (23:14 rc=1): nenhum teste rodou; a volta leva selo de host porque o diff mexe em app/docs/MAPA.md, e parou no mesmo test_cortes_registrados.sh da GAVETA, medido antes do registro corrigido as 23:07. Refeita no mesmo codigo 7aa8e1ffd, depois da bateria da GAVETA
+- 23:16 colhido EC141-JORNADA-42H-1012-1110 txt12_l2/prova_sombra/medida_1/r.rc (23:15 rc=0): parte 0 de 64 na sombra, 10 pessoas em cada competencia: 12/2026 e 01/2027 sem nenhuma diferenca entre o codigo no ar e o novo (dia, mes, rubrica, classificacao, linhas do TXT); carga lida 44 h ate 15/12 e 42 h de 16/12 em diante, conferida dia a dia pela prova. 25 s por rodada. O defeito plantado (tolerancia de HE enorme) nao apareceu porque nessas 10 pessoas nao ha HE 50; a amostra maior (parte 0 de 16) roda agora

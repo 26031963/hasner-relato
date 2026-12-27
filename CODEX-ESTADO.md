@@ -1,7 +1,110 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 23:10** · publicado em **26/12/2026 23:11** (UTC-3)
+> Ultima resposta processada: **26/12/2026 23:16** · publicado em **26/12/2026 23:16** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 23:16 · sessao 276543023834 · GESTAO-DE-CAMPO-PAGINA-UNICA · construtor · origem=Code
+
+RESUMO: verde | bloqueia 0 | proximo: Code certificar RED-CERTO, mutantes e suite | onde: app/core/views_painel_campo.py:85
+
+## Decisões do lote 4
+
+- Histórico abre na gaveta da casa pela rota existente, com `parcial=1`. `app/core/views_painel_campo.py:95`
+- O endereço antigo abre os dois quadros e a gaveta com o dia e a busca recebidos. `app/templates/core/painel_campo.html:11-19`
+- As pílulas atuam na própria página. `app/core/views_painel_campo.py:48-60`
+- A busca por Enter e a troca de dia recarregam o parcial. `app/templates/core/partials/_painel_campo_historico.html:3-14`
+- O detalhe conserva o dia e a busca da lista ao trocar o dia exibido. `app/core/views_painel_campo.py:154-158`
+- Pela linha do supervisor, o detalhe continua sem retorno ao Histórico. `app/templates/core/partials/_supervisores_script.html:267`
+- O PDF acompanha o dia exibido. `app/templates/core/partials/_painel_campo_dia.html:12`
+- A tabela conserva as colunas, a legenda e as mensagens de vazio. `app/templates/core/partials/_painel_campo_historico.html:17-40`
+
+## RED-CERTO — defeitos a plantar
+
+| Regra | Trecho correto → mutante | Teste que deve reprovar | [nao verificado]
+|---|---|---|
+| Permissão do parcial | Conferir `gerir_usuarios` antes do parcial → conferir depois | `app/core/tests/test_painel_campo.py:619` |
+| Histórico na gaveta | `botao=True` → restaurar atalho por endereço | `app/core/tests/test_supervisao_campo.py:232` |
+| Endereço antigo | Executar `abrirDrawer` na abertura → omitir a chamada | `app/core/tests/test_smoke_painel_campo.py:125` |
+| Pílulas internas | `data-barra-soltos` e `data-barra-supervisores` → restaurar navegação por endereço | `app/core/tests/test_supervisao_campo.py:232` |
+| Troca de dia na lista | `onchange="this.form.requestSubmit()"` → retirar o evento | `app/core/tests/test_smoke_painel_campo.py:61` |
+| Busca por Enter | `requestSubmit()` → suprimir a submissão no tratamento da tecla | `app/core/tests/test_smoke_painel_campo.py:67` |
+| Permanência na página | `return false` no formulário → permitir submissão nativa | `app/core/tests/test_smoke_painel_campo.py:185` |
+| Linhas e números | `{{ linha.atos }}` → mostrar zero | `app/core/tests/test_smoke_painel_campo.py:72,88` |
+| Ordenação e universo | Ordenação e leitura existentes → excluir contas sem pessoa ligada | `app/core/tests/test_painel_campo.py:664` |
+| Escapamento | `escapejs` e `urlencode` → interpolar nome ou busca diretamente | `app/core/tests/test_painel_campo.py:685,720` |
+| Normalização | `_dia` e `filtro.ler` → utilizar parâmetros de retorno crus | `app/core/tests/test_painel_campo.py:685` |
+| Retorno | Conservar `parametros_volta` → retirar da troca de dia | `app/core/tests/test_smoke_painel_campo.py:82` |
+| Origem do detalhe | `if 'dia_lista' in request.GET` → oferecer retorno incondicionalmente | `app/core/tests/test_smoke_painel_campo.py:102-105` |
+| PDF | `dia_iso` → utilizar o dia da lista | `app/core/tests/test_smoke_painel_campo.py:79` |
+| Fechamento | Conservar a página dos quadros → restaurar o ramo exclusivo do Histórico | `app/core/tests/test_smoke_painel_campo.py:98` |
+| Mensagens de vazio | `{% if not q %}` → mensagem única | `app/core/tests/test_painel_campo.py:652` |
+| Custo da página | Carga comum dos quadros → restaurar leitura especial para `aba=historico` | `app/core/tests/test_supervisao_campo.py:389` |
+| Custo do parcial | Retorno antecipado → carregar postos e equipes antes dele | `app/core/tests/test_painel_campo.py:756` |
+| Crescimento das consultas | Leituras em lote → consultar individualmente cada pessoa ou conta | `app/core/tests/test_painel_campo.py:775` |
+| Total da praça | Somar `data-equipe-total` → contar postos ocupados | `app/core/tests/test_smoke_supervisao_campo.py:450` |
+
+Execução dos REDs e dos mutantes **[nao verificado]**.
+
+## Consultas contadas no código
+
+| Leitura da página única | Consultas |
+|---|---:|
+| Postos e donos | 2 |
+| Equipe e turno | 5 |
+| Supervisores, ligações e perfis | 3 |
+| Última atividade | 1 |
+| Contas livres e perfis | 2 |
+| Colaboradores disponíveis | 1 |
+| **Total** | **14** |
+
+Pode ocorrer uma consulta adicional pela geradora da escala. O endereço antigo com `aba=historico` percorre a mesma carga. `app/core/views_painel_campo.py:106-120`, `app/core/views_supervisao_campo.py:23,40,65,110,120`, `app/escala/alimentacao.py:157`
+
+| Leitura do parcial, com uma pessoa ligada e uma conta solta, ambas com ato sobre colaborador | Consultas |
+|---|---:|
+| Ligações e contas do Histórico | 2 |
+| Atos nas duas trilhas | 2 |
+| Nomes dos objetos dos atos | 1 |
+| Efeitos nas duas trilhas | 2 |
+| Nomes das pessoas e contas | 2 |
+| **Total** | **9** |
+
+A quantidade pode variar conforme os tipos de atos presentes, com consultas agrupadas por modelo. Contagem de negócio, excluindo autenticação, permissão e contexto de renderização. `app/core/atos_de_gestao.py:434-439,519-545,599-637`, `app/core/views_painel_campo.py:65-79`
+
+Medição SQL e latência em execução **[nao verificado]**.
+
+## Testes existentes adaptados [nao verificado]
+
+| Arquivo e linha | Teste ou leitor | [nao verificado]
+|---|---|
+| `app/core/tests/test_painel_campo.py:93` | `historico` |
+| `app/core/tests/test_painel_campo.py:619` | `test_sem_gerir_usuarios_nem_botao_nem_tela` |
+| `app/core/tests/test_painel_campo.py:652` | `test_busca_sem_resultado_no_historico_nao_diz_que_o_dia_foi_vazio` |
+| `app/core/tests/test_painel_campo.py:659` | `test_o_que_ficou_para_depois_nao_aparece` |
+| `app/core/tests/test_painel_campo.py:720` | `test_o_nome_vai_escapado_no_clique` |
+| `app/core/tests/test_painel_campo.py:775` | `test_as_planilhas_nao_crescem_por_pessoa_nem_por_conta` |
+| `app/core/tests/test_painel_campo_postos.py:54` | `test_uma_equipe_alimenta_os_postos_as_pracas_e_a_carga_do_supervisor` |
+| `app/core/tests/test_painel_campo_postos.py:159` | `test_as_paginas_que_abrem_a_gaveta_usam_o_mesmo_script` |
+| `app/core/tests/test_supervisao_campo.py:232` | `test_os_enderecos_da_barra_conservam_o_dia_e_a_casca` |
+| `app/core/tests/test_supervisao_campo.py:351` | `test_lista_e_busca_leem_donos_sem_carregar_equipe_nem_turno` |
+| `app/core/tests/test_supervisao_campo.py:389` | `test_as_consultas_da_tela_nao_crescem_por_posto_nem_por_supervisor` |
+| `app/core/tests/test_smoke_painel_campo.py:125` | `test_abre_a_gaveta_troca_o_dia_e_filtra_nas_duas_cascas` |
+| `app/core/tests/test_smoke_supervisao_campo.py:450` | `test_busca_com_e_sem_supervisor_e_com_gente` |
+
+## L-111
+
+Retirados o ramo exclusivo do Histórico na página, seus condicionais de scripts, a carga de postos sem equipe naquele ramo, `totais_por_praca`, `totais_pracas` e os imports correspondentes. A prova das praças passou ao smoke, com duas praças, três postos e quatro pessoas. `app/templates/core/painel_campo.html:11-19`, `app/core/views_painel_campo.py:106-120`, `app/core/tests/test_smoke_supervisao_campo.py:470-481`
+
+Para o lote 5 ficam o censo final de órfãos, a conferência integrada nas duas larguras, a medição de desempenho e a certificação da obra. **[nao verificado]**
+
+## Verificação da construção
+
+- Sintaxe AST dos sete arquivos Python alterados conferida.
+- `git diff --check` concluído.
+- Chromium, Ruff, suíte e mutantes **[nao verificado]**. [nao verificado]
+
+O verde refere-se à entrega da construção. A homologação permanece com o Code e o opus verificador. [nao verificado]
+
+LEI-AKITA: origem=app/core/views_painel_campo.py:73, testemunha=app/core/atos_de_gestao.py:599, RED=app/core/tests/test_smoke_painel_campo.py:125, quem-mais-le=app/core/views_painel_campo.py:123,150,165, juizes novos=0, padrao=Single Source of Truth.
 
 ## 26/12 23:10 · sessao 0efd9f3f9f7e · GESTAO-DE-CAMPO-PAGINA-UNICA · leitura · origem=Code
 
@@ -1276,154 +1379,4 @@ Nenhuma identificada. As dispensas e emendas são expressas e têm autoridade de
 - `bin/tests/test_tentativa.sh` e `bin/tentativa.py` da candidata ausentes da cópia. Linha 26, resultados e quatro arquivos conhecidos pelo anexo x_6. [nao verificado]
 - Execução dos selos, disponibilidade das respectivas dependências, carga da VM, término efetivo do ensaio de 27/12, instalação da grade e primeira madrugada publicada. [nao verificado] [nao verificado]
 
-## 26/12 21:41 · sessao 8f9d9d33076f · CRON-NAO-CABE-SOMBRA-155-MIN · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 4 | commit f5c8b27305910303a579cfebeb1e7bd953186f24 | proximo: suite inteira e bateria de host na carona autorizada | onde: app/config/crons.py:314
-
-## 1. Os cinco horários e o VIZINHO_SOMBRA
-
-**Conforme o aval.**
-
-| Cron | Antes | Depois | Origem |
-|---|---|---|---|
-| backup_all.sh | 04:00 | 04:25 | `app/config/crons.py:326` |
-| crons.sh check --medir | 04:05 | 04:30 | `app/config/crons.py:368` |
-| calcular_metricas | 04:07 | 04:32 | `app/config/crons.py:452` |
-| calcular_scores | 04:09 | 04:34 | `app/config/crons.py:456` |
-| deploy.sh --reload-agendado | 04:16 | 04:41 | `app/config/crons.py:376` |
-
-- Comandos, logs, estágios e dependências preservados conforme o diff fornecido. O `VIZINHO_SOMBRA` acompanha o backup, às 04:25. `app/config/crons.py:248,326,368,376,452,456`.
-- A sombra permanece às 00:13, o exame às 05:02 e o pre_fechamento às 05:35. `app/config/crons.py:247,402,657,465`.
-- Nenhuma outra alteração de horário aparece em x_2. A comparação integral com a main não pôde ser repetida porque a cópia não contém `.git`. [nao verificado]
-
-A conta da sombra fecha. Os 13.708 s de x_5 arredondam para 229 minutos, contra 250 disponíveis no corredor novo, descontada a tolerância de dois minutos. `app/config/crons.py:190-191,247-248,299-311`.
-
-## 2. O piso do exame
-
-**Cumpre o aval com a medida fornecida.** `app/config/crons.py:314-322,657`.
-
-| Grandeza | Resultado |
-|---|---:|
-| Fim medido do reload | 04:41:30 |
-| Piso derivado | 04:42 |
-| Início do exame | 05:02 |
-| Fim medido do exame | 05:32:02 |
-| Fim com tolerância | 05:34:02 |
-| Pre_fechamento | 05:35 |
-
-Cálculo com `x_5_duracoes_medidas_na_vm.txt:1` e `app/config/crons.py:299-322,657`.
-
-A avaliação é segura durante o import. `RAW` armazena o callable e `_SchedDerivado` o executa quando alguém consulta `sched`, depois de `CRONS` ter sido construída. Uma entrada repetida de reload provoca `ValueError` pelo desempacotamento. Um reload que cruza a hora é tratado corretamente por `divmod`. `app/config/crons.py:97-114,320-322`.
-
-**Fila 1 — tratamento e cobertura da medida do reload.**
-
-Antes, a falta de medida do próprio exame levantava `ValueError` com diagnóstico explícito. Agora, a ausência da medida de `deploy.sh` também impede obter o horário do exame, por `KeyError`. Uma duração zero do reload seria aceita pelo helper. A medição normal possui piso de 30 s e conserva valores anteriores na ausência de amostras. `app/config/crons.py:290-298,322`, `bin/crons_duracao.py:32,103-119`.
-
-Consequências:
-
-- Render, check e install falham ao consultar a entrada do exame. `app/config/crons.py:2040,2114-2115`, `bin/crons.sh:18`.
-- O `pipeline_placar` falha ao calcular os disparos esperados. `app/core/management/commands/pipeline_placar.py:40-46,114`.
-- O orçamento dos disparos também depende do render. `app/config/orcamento_cron.py:60-81`.
-- A corrente do cartório, o bloco da sombra e o gerador do desenho preservam suas consultas porque selecionam comandos antes de consultar horários. `app/config/orcamento_cron.py:33-41`, `app/config/crons.py:2081-2085`, `app/core/management/commands/gerar_diagrama.py:164-169`.
-- O medidor usa os horários instalados em uma instância privada da grade, evitando consultar essa derivação. `bin/crons_duracao.py:43-65`.
-
-A ausência de medida do reload merece diagnóstico explícito e teste próprio. A medida de hoje existe, portanto o achado não bloqueia. `x_5_duracoes_medidas_na_vm.txt:1`, `app/chamados/tests/test_cron_longo_sai_da_medida.py:176-189`.
-
-## 3. A trava da esteira e os consumidores
-
-Com as durações de x_5:
-
-| Cron | Fim orçado |
-|---|---:|
-| Backup | 04:25:32 |
-| Check | 04:30:30 |
-| Métricas | 04:32:30 |
-| Scores | 04:40:10 |
-| Reload | 04:41:30 |
-
-`x_5_duracoes_medidas_na_vm.txt:1`, `app/config/crons.py:326,368,452,456,376`.
-
-O reload acaba 3 min 30 s antes do marco de 04:45. A trava, os moldes de deploy e o vigia da esteira conservam a janela existente, inclusive o minuto 04:45 fechado. `bin/trava.sh:28-36`, `bin/molde_fatia/cadeia.sh:87`, `bin/molde_autocura/cadeia.sh:84`, `app/core/esteira_vigia.py:382-389`.
-
-- **Deploy agendado:** a hora vem do argumento de agendamento. `bin/deploy_agendado.sh:48-59`.
-- **Placar:** consulta a grade renderizada. O `placar_code.sh` já possui uma fragilidade anterior à obra, pois conta as linhas do diff sem distinguir uma falha do render de um diff vazio. `bin/placar_code.sh:33-39`.
-- **Fábrica:** coincide com o novo minuto do backup, mas apenas lê arquivos de estado e grava os snapshots da fábrica. `bin/fabrica_estado.py:24-66`, `app/inteligencia/management/commands/lavrar_fabrica.py:49-58`.
-- **Mensageria:** os dois crons próprios continuam às 07:54 e 08:27. `app/config/crons.py:754,772`.
-- **Reload:** o HUP gracioso preserva os comandos em execução via `docker exec`. `bin/deploy.sh:302-338`.
-
-**Fila 2 — leitor manual do backup.** O `sombra.sh --refazer` sem `--dump-agora` ainda seleciona os dumps mais recentes de `backups/`. Entre o fim esperado do backup antigo e a conclusão do novo, essa chamada pode encontrar o dump de ontem. O cron da sombra utiliza o dump próprio desde 04/12. `bin/sombra.sh:327-343`, `app/config/crons.py:402-404`.
-
-Uma chamada efetiva nesse intervalo e eventual impacto em produção estão [nao verificado]. Nenhuma corrida com perda ou corrupção de dado ficou demonstrada.
-
-## 4. Vigia da árvore
-
-Pode coincidir com o backup quando a passada das 04:05 se prolonga. O teto declarado é de 55 minutos. `app/config/crons.py:145,340`.
-
-O vigia utiliza retrato da árvore, trava própria, trava de testes e banco de teste dedicado. O backup lê os schemas de produção e escreve arquivos próprios, inicialmente com extensão `.part`. `bin/vigia_arvore.sh:24-39,77-88`, `app/config/settings/ci.py:12-17`, `scripts/backup_tenant.sh:7-17`.
-
-Há contenção possível de I/O e recursos do host. O código prevê divisão de CPUs entre produção e teste. `bin/recursos.sh:40-81`.
-
-O tempo efetivo sob essa concorrência está [nao verificado]. A revisão não encontrou nova disputa pelo mesmo arquivo, banco de escrita ou trava.
-
-## 5. Documentos e desenho
-
-Os três documentos principais estão coerentes:
-
-- `app/docs/CRONS.md:34-42`.
-- `app/docs/INFRA.md:58-63,94-95`.
-- `app/docs/ARQUITETURA.mmd:20-21`.
-
-O desenho já contém a correção pedida pelo construtor. O gerador seleciona comandos e lê seus horários da grade. `app/core/management/commands/gerar_diagrama.py:164-194`.
-
-**Fila 3 — texto vigente em app/ ficou para trás.**
-
-- `app/docs/LEIS.md:112` ainda apresenta o reload das 04:16 na redação vigente da L-083.
-- `app/core/tests/test_quarentena.py:84` ainda menciona o backup das 04:00 na mensagem de falha. A asserção mecânica continua correta.
-
-O primeiro merece atualização neste pouso pelo item (2) do aval. A mensagem do teste pode acompanhá-la. Os textos de `bin/` e `.claude/` seguem para o BACKLOG conforme já decidido. [nao verificado]
-
-## 6. Os testes [nao verificado]
-
-**Nenhum enfraquecimento demonstrado nas asserções alteradas.**
-
-O piso fabricado preserva a intenção dos casos artificiais de recusa e reação à duração. A fabricação que substitui o JSON ganhou a medida do reload exigida pela nova derivação. `app/chamados/tests/test_cron_longo_sai_da_medida.py:38,226,238,240,383`.
-
-Os 11 defeitos informados em x_6 atingem as regras correspondentes:
-
-| Defeitos | Regra que os captura |
-|---|---|
-| Vizinho antigo, backup isolado, piso antigo | Vizinhança e piso — `app/chamados/tests/test_cron_longo_sai_da_medida.py:144-154` |
-| Métricas/scores trocados, check tardio, reload dentro dos scores | Ordem e fim do anterior — `:156-160` |
-| Reload na hora da trava | Fim antes de 04:45 — `:162-168` |
-| Piso antigo, piso literal, arredondamento inferior | Derivação pela duração — `:176-189` |
-| Vizinho do exame às 05:45 | Limite do pre_fechamento — `:170-189` |
-
-Os sete valores fixados correspondem exatamente a x_5. São entradas de teste, e as contas continuam passando pelas funções reais. `app/chamados/tests/test_cron_longo_sai_da_medida.py:114-142`.
-
-Os resultados fornecidos registram cura com 442 testes, dez pulados, RED e os 11 defeitos capturados. `x_6_placar_dos_defeitos.txt:1-13`. Execução independente nesta leitura [nao verificado]. [nao verificado]
-
-## 7. O proibido
-
-**Nenhum descumprimento identificado no diff fornecido.**
-
-- Os cinco comandos alterados correspondem aos autorizados. `app/config/crons.py:326,368,376,452,456`.
-- A folga 1,5 e a tolerância de 120 s permanecem. `bin/crons_duracao.py:33`, `app/config/crons.py:191`.
-- O diff fornecido não contém exclusão de cron nem construção da opção (b). `x_2_o_que_mudou.diff`.
-
-## 8. Sobra — L-111
-
-**Fila 4 — piso padrão sem consumidor de produção.**
-
-`PISO_DEPOIS_DO_DUMP` permanece como argumento padrão de `inicio_derivado`, mas as duas chamadas da grade passam pisos explícitos. O padrão já estava sem consumidor de produção antes da obra e agora ganhou um teste dedicado que o mantém. `app/config/crons.py:190,275,402,657`, `app/chamados/tests/test_cron_longo_sai_da_medida.py:149-154`.
-
-Cabe retirar a sobra e a respectiva sustentação artificial conforme a L-111. `app/docs/LEIS.md:139`.
-
-Há também um comentário anterior à obra dizendo que o medidor escreve somente os nomes encontrados na janela, embora hoje preserve a medida anterior. `app/config/crons.py:285-287`, `bin/crons_duracao.py:111-119`.
-
----
-
-**Próximo portão:** suite inteira, bateria de host e leitura final. Após o deploy, conferir `install --seco` conforme o aval antes de instalar. `bin/crons.sh:33-40`.
-
-O crontab integral, a instalação e a primeira madrugada efetivamente concluída permanecem [nao verificado]. A falha preexistente do exame noturno continua como questão separada para Ronald. `eval/noturno.py:37-38`.
-
-_7258 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7259 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
