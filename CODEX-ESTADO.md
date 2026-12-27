@@ -1,7 +1,52 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 00:12** · publicado em **27/12/2026 00:16** (UTC-3)
+> Ultima resposta processada: **27/12/2026 00:17** · publicado em **27/12/2026 00:21** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 00:17 · sessao 7b321bf6f344 · CENTRAL-DE-ACAO-LISTA · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 12 | proximo: registrar aval e preparar dossie da fatia 2 apos a fatia 1 no ar | onde: .claude/skills/fila-e-dossie/SKILL.md:34
+ITENS: 1 verde | 2 verde | 3 verde | 4 verde | 5 verde | 6 verde | 7 verde | 8 verde [nao verificado]
+
+### DIVERGENCIA
+
+Nenhuma regra viva contrariada sem dispensa expressa, pelos fundamentos abaixo.
+
+### OBSERVACAO
+
+**O1 — Item (1).** A lista pronta respeita a autoridade dos fatos e o padrão O-PROJECOES, que exige fonte, versão do juiz e comando de reconstrução. CLAUDE.md:13-15; app/docs/PLANO-PADROES.md:11.
+
+**O2 — Item (2).** A prova de 5.000 pessoas pode ser uma etapa adicional na pista. A suite inteira continua obrigatória e certificada. Se nascer instrumento novo, exige contrato próprio. A tolerância ao desempenho inferior ao alvo foi expressamente autorizada. .claude/skills/suite-e-pistas/SKILL.md:46; .claude/skills/fila-e-dossie/SKILL.md:36.
+
+**O3 — Item (3).** O registro dos escritores fica em `ESCRITORES`, app/core/tests/test_contract_escritores_estado.py:15, e o contrato estrutural em `MATRIZ`, app/core/contratos_estruturais.py:90. A projeção terá escritor canônico, selo de exclusividade e idempotência. A TRAVA JUIZ-NOVO trata de autoridade decisória nova, portanto nenhuma frase de nascimento de juiz é necessária. CLAUDE.md:26-28,74-76.
+
+**O4 — Item (4), comparação noturna.** A regra «so alarma, NUNCA juiz» permanece. Declarar a recomposição como `lavra`, delegando ao escritor único, e contar as diferenças antes da correção. Há precedentes expressos nos retratos de HE e Folha. app/docs/LEIS.md:96; app/config/crons.py:2420-2430.
+
+**O5 — Item (4), RELATO.** Existe precedente de cron que delega a escrita ao dono `core.esteira_vigia.no_relato`: vigia da árvore, com trava própria de publicação. A comparação pode entregar suas contagens por essa porta ou pela colheita da sessão. app/config/crons.py:340; bin/vigia_arvore.sh:158-183; app/core/esteira_vigia.py:819-846.
+
+O cron novo exige contrato de cinco linhas no RELATO, conferido uma vez pelo Codex: quem chama, quem espera, falha/limite, medida e quem desliga. Grade, papel declarado, idempotência e primeiro efeito real medido. .claude/skills/fila-e-dossie/SKILL.md:36; .claude/skills/crons-e-tabuleiro/SKILL.md:14-31; .claude/skills/raias-e-pouso/SKILL.md:67-72.
+
+**O6 — Item (5).** A casa já mede idade do aviso mais antigo e eventos mortos; o consumidor roda a cada minuto. Nenhum juiz dos prazos registrados estabelece os três minutos dessa projeção. É limite técnico de frescor autorizado pelo aval. app/chamados/reconciliador.py:1579-1603; app/config/crons.py:445-446,2174-2187.
+
+As três noites devem contar comparações concluídas, com zero diferenças antes de qualquer reparação, preservando o portão expresso do item (5). CLAUDE.md:30-31.
+
+**O7 — Item (6), escrita.** O aviso transacional isolado segue O-OUTBOX. O savepoint protege o fato original; a recuperação e o consumidor devem chamar seus respectivos escritores canônicos, preservando as portas existentes. CLAUDE.md:26-28,124-125; app/docs/PLANO-PADROES.md:10.
+
+**O8 — Item (6), exceções.** Registrar também a falha do aviso e eventual falha do sinal por `registrar_engolido`, com contexto e causa. A casa permite best-effort com rastro e contador, preservando a batida. app/core/observ.py:44-56,73-91. Os tetos são de consultas, distintos da mediana em milissegundos, e exigem justificativa junto ao número. app/ponto/tests/test_selo_chokepoint_escrita.py:348-354.
+
+**O9 — Item (6), competência.** `competencia_entregue` existe, juiz K6. Responde se há TXT do Domínio vigente e não invalidado para empresa, mês e ano. Com `registro=True`, devolve o registro correspondente. O portão deve consultar as três empresas nomeadas pelo aval. app/core/juizes.py:344-353; app/folha/export.py:670-706.
+
+**O10 — Item (7).** Medida e contrato da gaveta cabem em leitura do Codex. A sonda fornecida registra 3,0296 s e 993 consultas [x_3, parte 3]. A futura medição deve usar a função real. .claude/skills/cura-e-selos/SKILL.md:18.
+
+**O11 — Item (8) e ORDEM.** As dispensas da ENTRADA-DE-OBRA (2) e (4) são expressas. Permanecem as demais perguntas e a reconstrução pela L-121. CLAUDE.md:255-289; app/docs/LEIS.md:144. A FOLHA-GESTAO, a PILHA e o SIGILO (B) têm precedências compatíveis com a lista e a fatia 1. A DIA permanece dona do juiz. app/docs/CORTES.md:2213-2218,2269; app/docs/BACKLOG.md:1946,3059. O teste de arquivo em comum corresponde à regra de raias. .claude/skills/raias-e-pouso/SKILL.md:36-39.
+
+**O12 — QUEM E COMO, Proibido, Pronto e contrato.** Compatíveis com o rito de mão única, preservação das fontes e pouso por fatia. CLAUDE.md:163-178; .claude/skills/cura-e-selos/SKILL.md:50-54. Não identifiquei alteração silenciosa no contrato. Antes do construtor, falta completar o dossiê com chave idempotente e retenção dos avisos, matriz nominal dos 31 atos, escritores, leitores e publicação concorrente. São definições técnicas exigidas pelo rito. app/docs/PLANO-PADROES.md:15-22; .claude/skills/fila-e-dossie/SKILL.md:34.
+
+### NAO VERIFICADO
+
+- [nao verificado] Estado atual dos pousos da lista e da fatia 1, entrega da competência 12 nas três empresas e eventuais cortes posteriores ausentes da cópia.
+- [nao verificado] Vazão para 5.000 pessoas, p95, custo adicional na batida, igualdade da projeção e cobertura efetiva dos 31 atos. A sonda fornecida mede a leitura atual.
+- [nao verificado] Existência do inventário nominal completo dos 31 atos fora do contrato anexado, que apresenta oito grupos.
 
 ## 27/12 00:12 · sessao 004dac819bc5 · SMOKE-CHROMIUM-PARA-120 · leitura · origem=Code
 
@@ -1152,40 +1197,4 @@ Nenhum selo conflitante localizado. A ocorrência encontrada em app/holerite/tes
 
 RED, mutantes e suíte aguardam execução pelo Code. [nao verificado] [nao verificado]
 
-## 26/12 22:42 · sessao 41b01a50531e · CENTRAL-DE-ACAO-GAVETA · verificador · origem=Code
-
-RESUMO: vermelho | divergencias 2 | observacoes 9 | proximo: corrigir o rito do item (4) | onde: .claude/skills/cura-e-selos/SKILL.md:38
-ITENS: 1 verde | 2 verde | 3 verde | 4 vermelho | 5 verde [nao verificado]
-
-## DIVERGENCIA
-
-- **D1 — Item (4), verificação da junção.** O aval dispensa repetir a leitura do código guardado. Entretanto, x_4 demonstra código acrescentado em `fio.py:1119` após aquela leitura. A regra exige verificação do «diff do hash da copia» e de «todo sitio que o diff cria ou toca». Falta verificar pelo Codex especificamente a junção e eventuais consertos posteriores. O opus final sozinho não satisfaz esse portão. `.claude/skills/cura-e-selos/SKILL.md:38-54`, `CLAUDE.md:177`.
-- **D2 — Item (4), volta intermediária.** A sequência salta da junção e do import tardio para a inteira. A regra exige `bin/volta_intermediaria.sh` para «todo recorte de obra», antes do verificador e da inteira. A junção contém alteração de código. A dispensa deste portão concedida ao registro da ESMERIL é exclusiva daquela obra. `CLAUDE.md:150-154`, `app/docs/CORTES.md:2290-2295`.
-
-## OBSERVACAO
-
-1. **Item (1), B1:** aceite literal de Ronald, restrito aos dois atos. A janela dos minutos está expressamente aceita. O cron realmente publica o retrato pela manhã. `app/config/crons.py:1696`, `app/ponto/services/he_pendente_lavrado.py:225-235`, `app/docs/CRONS.md:57`.
-
-2. **Medida do TXT:** confere. O comando mede e atualiza os retratos desatualizados por colaborador, inclusive quando disparado pelo clique. Existe ainda a relavra individual na revogação de recusa do sistema. `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:30-61`, `:266-269`, `app/folha/porta_export.py:1475-1491`, `app/ponto/portas/he.py:550`.
-
-3. **Ciência e Gestão de HE:** conferem os motivos. Recusar mantém o padrão da L-097. A Gestão recebe diretamente os minutos do formulário, enquanto a candidata da gaveta os compara com o retrato. `app/docs/LEIS.md:117`, `app/ponto/portas/he.py:267-285`, `app/ponto/views.py:540-542`, x_4 (`resolver_he.py:164`).
-
-4. **`minutos_na_decisao`:** nenhum leitor de pagamento encontrado utilizando esse campo. A Gestão soma a fotografia das decisões. O motor carrega data e estado, e o TXT lê os valores do fechamento. `app/ponto/models.py:1331-1337`, `app/ponto/services/gestao_he.py:110-129`, `app/ponto/motor_calculo_v2.py:1658-1661`, `app/folha/export.py:832-852`.
-
-5. **Exportadas e `!`:** a Central exclui competências entregues na seleção dos calendários. Existe, porém, janela concorrente entre essa seleção e a decisão, pois a porta de HE não recusa exportada. A guarda protege o fechamento gravado, e a L-113 permite recálculo fora dela. O aceite de B1 não autoriza ampliar esse alcance nem tocar gravado protegido. O eventual acesso concorrente a competência trancada ou com holerite merece conferência na leitura final. `app/ponto/services/gestao_he.py:477-480`, `app/ponto/portas/he.py:214-250`, `app/ponto/services/fechamento.py:782-795`, `app/docs/LEIS.md:161`, `CLAUDE.md:193-196`, `app/docs/CORTES.md:1065-1073`.
-
-6. **Item (2):** B2 expressamente aceito. A exigência anterior do número novo foi emendada pelo próprio Ronald. `app/docs/CORTES.md:2325`, x_1:4.
-
-7. **Item (3):** destino exclusivamente documental, autorizado no corte. Compatível com a linha existente da CENTRAL-DE-ACAO-DEPOIS. `app/docs/BACKLOG.md:3054`, `CLAUDE.md:237-239`.
-
-8. **Item (4), demais portões:** import tardio, inteira certificada na pista, bateria, APROVA-DIFF e pouso pela porta própria estão contemplados. Permanecem a prova do caso de origem no final e a certificação da árvore efetivamente juntada, inclusive após consertos de forma. `app/docs/CORTES.md:2345-2348`, `.claude/skills/suite-e-pistas/SKILL.md:18`, `.claude/skills/raias-e-pouso/SKILL.md:41-47`, `CLAUDE.md:46-49`.
-
-9. **Item (5), Proibido e Pronto:** compatíveis. A prioridade da bateria é corte explícito, preservada a janela do registro em 27/12. A espera da LISTA coincide com a ordem registrada. Os requisitos anteriores permanecem, inclusive a dispensa do smoke de Ronald antes do pouso. `app/docs/CORTES.md:2409`, `:2361`, `:2072-2073`, `:2334-2335`, `app/docs/BACKLOG.md:3053`.
-
-## NAO VERIFICADO
-
-- Encerramento às 21:52, estado do comboio, `brief_c4`, PROXIMO e impacto real de 0 colaboradores e 0 minutos. [nao verificado]
-- Execução da prévia, defeito plantado, concorrência com exportação e resultados dos testes sobre a junção definitiva. [nao verificado] [nao verificado]
-- Commit guardado integral, cuja versão de `resolver_he.py` foi examinada pelo anexo x_4. Correspondência integral com o hash [nao verificado]. [nao verificado]
-
-_7265 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7266 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
