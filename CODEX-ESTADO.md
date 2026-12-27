@@ -1,7 +1,42 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 23:25** · publicado em **26/12/2026 23:27** (UTC-3)
+> Ultima resposta processada: **26/12/2026 23:43** · publicado em **26/12/2026 23:43** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 23:43 · sessao 96be2d556767 · GESTAO-DE-CAMPO-PAGINA-UNICA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir smoke e mutante | onde: app/core/tests/test_smoke_painel_campo.py:19
+
+- Somente `/hora/` segue ao fetch original, preservando as opções e as asserções (app/core/tests/test_smoke_painel_campo.py:19-30,187).
+- Censo das duas cascas identificou apenas o relógio na abertura. Os demais pedidos do PWA dependem do perfil ou de interação (app/templates/base.html:20, app/templates/base_app.html:20, app/static/pwa.js:128,326,332,420).
+- RED evidenciado nas quatro voltas pelo anexo x_2_a_queda.txt.
+- Mutante proposto remove a linha 22, reintroduzindo `/hora/` na lista conferida na linha 187. Execução da suíte e morte do mutante [nao verificado]. [nao verificado]
+- LEI-AKITA: origem=app/core/tests/test_smoke_painel_campo.py:19, testemunha=app/static/pwa.js:86, RED=teste da linha 128, quem-mais-le=duas cascas, juizes novos=0, padrao=interceptação seletiva. [nao verificado]
+
+## 26/12 23:43 · sessao bedc2764e88a · CENTRAL-DE-ACAO-GAVETA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir RED, mutantes e suite | onde: app/core/tests/test_smoke_resolver.py:314
+
+- Reabertura pelo `data-primeiro-url` e releitura pela assinatura da gaveta. `app/core/tests/test_smoke_resolver.py:309-316`.
+- Todas as cascas e paginações contempladas, inclusive HE e Pedido. `app/core/tests/test_smoke_resolver.py:350-456`.
+- A inversão de x_2 deixa de invalidar os endereços esperados pela sonda. Confirmação no navegador [nao verificado].
+- Espera reduzida para 300 voltas. GET inesperado registrado como erro. `app/core/tests/test_smoke_resolver.py:157-170`.
+- Mutante proposto: restaurar a assinatura da lista na releitura, sob a inversão de x_2.
+- Dependência semelhante encontrada em `SmokeResolverTest`, que prepara a assinatura antes de consultar as duas cascas. `app/core/tests/test_smoke_resolver.py:102-109`.
+- `test_smoke_resolver_portas.py` encaminha os pedidos reais ao Django. `app/core/tests/navegador_com_portas.py:111-127`.
+- Sintaxe e diff conferidos. Suite e mutantes [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=app/core/tests/test_smoke_resolver.py:314, testemunha=gaveta, RED=queda x_2 fornecida, quem-mais-le=roteiros da classe, juizes novos=0, padrao=endereco real.
+
+## 26/12 23:39 · sessao 239e2ddeff09 · GESTAO-DE-CAMPO-PAGINA-UNICA · construtor · origem=Code
+
+RESUMO: achado 1 | proximo: Code conferir Ruff e mutante | onde: app/core/tests/test_smoke_painel_campo.py:145
+
+`pedir()` e `lista()` recebem as variáveis do laço por parâmetros explícitos, preservando pedidos e asserções (app/core/tests/test_smoke_painel_campo.py:145,153).
+RED existente: `test_ruff_zero`, conforme x_2 (app/core/tests/test_contract_esmeril.py:22).
+Mutante: restaurar as duas assinaturas anteriores para reintroduzir os três B023 (app/core/tests/test_smoke_painel_campo.py:145,153).
+Sintaxe válida. Ruff indisponível nesta cópia e suíte não executada [nao verificado]. [nao verificado]
+LEI-AKITA: origem=test_smoke_painel_campo.py:145, testemunha=CLAUDE.md:11, RED=test_contract_esmeril.py:22, quem-mais-le=test_smoke_painel_campo.py:125, juizes novos=0, padrao=parâmetros explícitos.
 
 ## 26/12 23:25 · sessao f79bf9630f5e · EC141-JORNADA-42H-1012-1110 · construtor · origem=Code
 
@@ -1035,305 +1070,4 @@ ITENS: 1 verde | 2 verde | 3 verde | 4 verde [nao verificado]
 
 **NAO VERIFICADO:** registro do aval das 22:40 na cópia, commit aa98b377f, resultado da volta do meio e disponibilidade efetiva de vaga.
 
-## 26/12 21:53 · sessao 8b4bf8ab7bb6 · EXAME-NOTURNO-SEM-VEREDITO · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 12 | commit 238fa92482fe42aae024994608c9c168db5cb94e | proximo: encerrar pelo aval (3); pendentes suite inteira, bateria do pouso, leitura final e madrugada real [nao verificado] | onde: eval/noturno.py:70-77,144-164
-
-## 1. Abertura e primeira publicação
-
-**Curado para harness, oráculo e golden.** O noturno importa somente o juiz, cujas dependências são da biblioteca padrão. Publica o aviso antes de abrir os subprocessos e antes de consultar as rodadas anteriores. `eval/noturno.py:7-20,56-77`, `eval/juiz.py:14-21`.
-
-O teste provoca falha real de importação nos três módulos e verifica a publicação do relatório e o exit 1. Outro teste mata o noturno depois da publicação e verifica a conservação do aviso. `eval/test_noturno.py:413-426`.
-
-A abertura ainda depende da disponibilidade do próprio juiz e da possibilidade de criar e escrever em `runs/`. Falhas dessas condições podem impedir a primeira publicação. Ocorrência no host [nao verificado]. `eval/noturno.py:15,61-67`, `eval/juiz.py:48-53`.
-
-## 2. Última linha cortada no meio de um caractere
-
-**Curado.** O leitor abre em modo binário e descarta a linha sem `\n` antes de decodificar o JSON. `eval/juiz.py:259-262`.
-
-Todos os leitores operacionais da rodada em `eval/` usam esse leitor.
-
-- Noturno. `eval/noturno.py:80`.
-- Juiz. `eval/juiz.py:271`.
-- Estatísticas. `eval/estatisticas.py:16-27`.
-- Investigador e sonda de motivo. `eval/investigador.py:54,226`.
-
-O teste planta explicitamente um caractere UTF-8 incompleto e verifica a preservação da linha anterior. `eval/test_noturno.py:183-197`.
-
-## 3. Prazo de 32 minutos
-
-**Bloqueio 1 — O prazo integral ainda pode ser ultrapassado.**
-
-O orçamento nominal, quando gerador e harness consomem seus tetos e os demais passos são instantâneos fora dos respectivos timeouts, é o seguinte. `eval/noturno.py:19-20,76-82,142-164`.
-
-| Etapa | Tempo |
-|---|---:|
-| Gerador | 300 s |
-| Harness | 1.200 s |
-| Juiz | 330 s |
-| Estatísticas | 60 s |
-| Investigação | Dispensada |
-| Total | 1.890 s |
-| Reserva restante | 30 s |
-
-Quando a investigação cabe, seu corte nominal ocorre até 1.910 s, deixando 10 segundos para a publicação final. `eval/noturno.py:148-164`.
-
-Há dois caminhos concretos para ultrapassar o limite.
-
-- A leitura de todo o histórico ocorre dentro do prazo, mas sem limite próprio. Gerador e harness recebem depois seus tempos integrais. Se essa leitura consumir 421 segundos, os dois subprocessos poderão levar a rodada a 1.921 segundos antes mesmo de abrir o juiz. `eval/noturno.py:57-82`.
-- A investigação pode consumir até 1.910 segundos acumulados. A espera pelo encerramento do subprocesso e a leitura e publicação subsequentes podem consumir mais de 10 segundos. Nenhum corte adicional limita essas operações. `eval/noturno.py:31-42,149-164`, `eval/juiz.py:48-53`.
-
-O teste de prazo simula publicações instantâneas e acrescenta demora de encerramento exclusivamente ao juiz. `eval/test_noturno.py:290-311,327-330`.
-
-Quanto ao container, o juiz verifica o relógio entre chamadas HTTP. A consulta inicial ao banco e uma chamada que permaneça presa podem sobreviver ao corte do `docker exec`. A investigação tem `timeout` interno, mas sem escalada explícita para encerramento forçado. `eval/juiz.py:113-149`, `eval/investigador.py:27-33`.
-
-A sobrevivência do processo interno, por si só, não obriga o noturno a esperá-lo. O caminho de ultrapassagem está na espera síncrona pelo filho direto e nas operações do próprio noturno sem corte. `eval/noturno.py:36,70-82,142-164`. Duração efetiva em produção [nao verificado].
-
-## 4. Preservação dos julgamentos
-
-**Curado no corte interno do modelo.** Os julgamentos determinísticos são preservados e as respostas completas do modelo saem individualmente, com `flush=True`. O leitor elimina a última mensagem sem quebra de linha. `eval/juiz.py:117-135,151-155,273-310,376-377`.
-
-**Fila nova:** o corte externo do próprio juiz ainda pode perder todos os julgamentos novos. Eles permanecem em memória até a gravação ao final do programa. Os 20 segundos reservados ajudam, mas não asseguram a publicação. `eval/noturno.py:82`, `eval/juiz.py:383-405`.
-
-Quanto à integridade das respostas:
-
-- Uma linha `CASO` cortada pelo transporte é descartada. `eval/juiz.py:154`, `eval/test_juiz.py:76-86`.
-- Um texto incompleto já entregue pela API pode virar veredito pelo resgate legado por expressão regular. `eval/juiz.py:317-336`.
-- O transporte associa a resposta ao ID da pergunta original. Contudo, a gravação legada permite que um campo `id` produzido dentro do JSON do modelo sobrescreva esse identificador. `eval/juiz.py:135,319,405`.
-
-Os dois últimos riscos já existiam antes da volta 3, conforme x_1 e x_2. Ocorrência efetiva [nao verificado].
-
-## 5. Investigação
-
-**Confere.** O relatório com o placar é publicado primeiro, seguido das estatísticas. A investigação só abre quando restam pelo menos 60 segundos além da reserva final. `eval/noturno.py:142-149`.
-
-Quando dispensada, o relatório registra que ficou de fora. Quando parcial, informa quantos casos ficaram sem investigar. Os casos concluídos são gravados individualmente. `eval/noturno.py:152-164`, `eval/investigador.py:305-310`.
-
-## 6. Novo falso acerto e gravações
-
-**Nenhum novo caminho de falso acerto identificado na volta 3.** Os acertos continuam restritos a `ok` e `pediu_identificacao`, e os casos sem julgamento ficam fora do placar. `eval/juiz.py:25-40`, `eval/noturno.py:23-28,89-103`, `eval/estatisticas.py:16-18`.
-
-A regra semântica de absolvição permanece na fila anterior. `eval/juiz.py:362-375`.
-
-Nenhuma nova gravação operacional fora de `eval/runs` foi identificada no diff fornecido. As publicações e arquivos auxiliares usam os caminhos da rodada. `eval/noturno.py:64-82`, `eval/juiz.py:48-68,404-405`, `eval/investigador.py:227,310`. Efeitos reais em produção [nao verificado].
-
-## 7. Exit 2 e exit 1
-
-**Confere.** Noite incompleta com julgamentos retorna 2. Noite incompleta sem julgamentos retorna 1. Ambas deixam registrado o que faltou. `eval/noturno.py:107-111,168-171`, `eval/test_noturno.py:137-153`.
-
-O medidor aceita 0 e 2, e o envelope registra o exit efetivo no placar, sinalizando as falhas com exit diferente desses dois valores. `bin/crons_duracao.py:36,96-101`, `bin/cron_run.sh:11-13,27-38`.
-
-## 8. Hora de começar
-
-**Confere.** O horário continua derivado da duração medida, com vizinho às 05:35. `app/config/crons.py:284-305,639-640`.
-
-Na cópia, os 1.802 segundos registrados arredondam para 31 minutos. Com os dois minutos de tolerância, resulta em 05:02. `app/config/crons_duracao.json:56`, `app/config/crons.py:191,291-294`.
-
-As datas com `050200` nos testes são identificadores fictícios de rodada. O teste de prazo usa relógio relativo. `eval/test_noturno.py:274-310`.
-
----
-
-**Fila:** 11 itens herdados do laudo x_4, mantidos conforme solicitado, mais a perda de julgamentos no corte externo do juiz. `eval/juiz.py:383-405`.
-
-O anexo x_3 informa 74 mutantes mortos e 54 testes verdes com a cura. Execução independente, identidade Git do hash, suite inteira, bateria do pouso, leitura final e primeira madrugada real [nao verificado]. [nao verificado]
-
-O único bloqueio desta releitura é o prazo integral. `eval/noturno.py:70-77,144-164`.
-
-## 26/12 21:43 · sessao 5d62befd1fb1 · CENTRAL-DE-ACAO-GAVETA · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 3 | commit 1b7696348572e53adf4c3de79c5ca15c2f2ad97b | proximo: encerrar CENTRAL-DE-ACAO-GAVETA pelo teto, guardar o commit e seguir a fatia 2 do CHAMADO-INTERNO-NA-GAVETA-DO-COLAB; suíte inteira e bateria da junção ficam pendentes | onde: app/chamados/services/resolver_he.py:101
-
-## 1. Bloqueios
-
-### B1 — A ciência coletiva ainda admite retrato vencido durante o POST
-
-**Classe:** bloqueio pelo item (i) de x_1, cura incompleta.
-
-Sequência pelas portas de produção:
-
-1. O administrador vê dois dias de 122 e 137 minutos. O formulário transporta corretamente os dois valores. `app/chamados/services/resolver_he.py:82-87`.
-2. O POST lê os calendários antes de entrar na transação de cada dia. `app/chamados/views_resolver.py:324-325`.
-3. O serviço monta o dicionário de minutos uma única vez, antes do laço e da trava. `app/chamados/services/resolver_he.py:101-109`.
-4. Outra transação publica um retrato com 133 minutos no primeiro dia. A publicação tem sua própria trava sobre o retrato. O cron produtivo chama esse escritor. `app/ponto/services/he_pendente_lavrado.py:224-235`, `app/config/crons.py:1696`.
-5. O POST toma a trava do colaborador e consulta novamente o estado da decisão. A comparação dos minutos continua usando o dicionário anterior, de 122 minutos. `app/chamados/services/resolver_he.py:119-131`.
-6. A porta recebe 122, registra a ciência e grava esse valor em `minutos_na_decisao`. `app/ponto/portas/he.py:67`, `:177-229`, `:283-293`.
-
-A mesma janela existe entre dois dias do próprio lote, pois os minutos são lidos uma única vez e cada dia tem sua transação. `app/chamados/services/resolver_he.py:101-131`.
-
-O teste novo muda o retrato antes do POST. A mudança durante a espera da trava permanece descoberta. `app/chamados/tests/test_resolver_atos.py:498-520`.
-
-**Impacto demonstrado:** ciência dada sobre um dia cujos minutos já mudaram, contrariando o item (i). A execução dessa concorrência e sua ocorrência em produção são [nao verificado].
-
-**Destino:** CENTRAL-DE-ACAO-GAVETA, encerramento pelo teto.
-
-### B2 — Dia que cai abaixo do limite perde o número novo na resposta
-
-**Classe:** bloqueio pelo item (i) de x_1, entrega incompleta da recusa obrigatória.
-
-Considere os dois dias mostrados com 122 e 137 minutos. O primeiro passa a cinco minutos, abaixo de um limite cadastrado de quinze. O segundo permanece em 137.
-
-- O retrato conserva os minutos das pontas de HE. `app/ponto/services/he_pendente_lavrado.py:98-111`.
-- A Resolver lê esse retrato com `dono='admin'`. `app/chamados/services/resolver_he.py:33`.
-- O enriquecimento retira os dias abaixo do limite desse universo. `app/ponto/services/gestao_he.py:303`, `:354-358`.
-- O POST chega à recusa por ausência do dia no dicionário, antes da comparação de minutos. A mensagem informa que o dia não está entre os dias de HE da pessoa. Os cinco minutos novos ficam omitidos. `app/chamados/services/resolver_he.py:115-117`, `:128-130`.
-
-O segundo dia segue e pode receber ciência. A recusa do primeiro preserva o estado, mas deixa de informar o número novo exigido pelo aval. `app/chamados/services/resolver_he.py:131-136`.
-
-Os testes de minutos alterados conservam os dias acima do limite. `app/chamados/tests/test_resolver_atos.py:498-520`.
-
-**Destino:** CENTRAL-DE-ACAO-GAVETA, encerramento pelo teto. Execução independente [nao verificado].
-
-## 2. Veredito das quatro curas
-
-| Item | Veredito | Prova |
-|---|---|---|
-| (i) Ciência coletiva | **Parcial** | Formulário correto, comparação e recusa implementadas, com os dois bloqueios acima. `app/chamados/services/resolver_he.py:82-136`. |
-| (ii) Fim da lista | **Curado** | Examina linhas, página seguinte e anterior. `app/templates/chamados/partials/_js_resolver.html:170-197`. |
-| (iv) Resposta atrasada | **Curado na origem** | A abertura aposentada perde conteúdo, tratamento de erro e continuação da promessa. `app/templates/core/_drawer_generico.html:12-53`. |
-| (v) Resposta perdida | **Curado no percurso examinado** | Memória por chamado e ato, releitura e confirmação de reenvio. `app/templates/chamados/partials/_js_resolver.html:373-421`. |
-
-## 3. Resposta atrasada e demais consumidores
-
-Cada abertura incrementa o número vigente. Fechar também o incrementa. Há conferência antes de ler a resposta, antes de escrever o HTML, entre os callbacks, no tratamento do erro e na entrega final da promessa. `app/templates/core/_drawer_generico.html:14-53`, `:88-101`.
-
-| Ordem examinada | Resultado pela leitura |
-|---|---|
-| Abrir A, fechar e abrir B | Resposta de A descartada. `app/templates/core/_drawer_generico.html:28-34`. |
-| Trocar A por B diretamente | Mesmo descarte. `app/templates/core/_drawer_generico.html:14-17`. |
-| Fechar e permanecer fechado | Resposta aposentada. `app/templates/core/_drawer_generico.html:89`. |
-| Rede, HTTP ou redirecionamento atrasado | Erro aposentado descartado. `app/templates/core/_drawer_generico.html:27-31`, `:49-52`. |
-| Erro da abertura vigente | Conserva o erro exibido e a resolução vazia da promessa. `app/templates/core/_drawer_generico.html:49-53`. |
-| Esc | Passa pelo fechamento existente, preservando a prioridade do lightbox. `app/templates/core/_drawer_generico.html:95-101`. |
-
-A promessa aposentada fica pendente. O consumidor da Resolver deixa de receber a continuação que escrevia aviso no corpo compartilhado. `app/templates/core/_drawer_generico.html:17`, `app/templates/chamados/partials/_js_resolver.html:139-141`.
-
-### Censo dos consumidores
-
-| Tela | Conferência |
-|---|---|
-| Chamados | A Central, o arquivo e o Raio-X mantêm suas chamadas. O Raio-X fecha a gaveta para abrir o fio. `app/templates/chamados/painel_gestao.html:118`, `:442`, `:653-667`. |
-| Colaboradores | A abertura do painel continua aguardando o corpo vigente para restaurar o calendário. `app/templates/core/_drawer_generico.html:129-137`. |
-| Core | A troca de dia abre novamente a gaveta com o endereço correspondente. `app/templates/core/partials/_painel_campo_dia.html:6`. |
-| Férias | A abertura permanece pelo componente genérico. `app/templates/ferias/lista.html:81`. |
-| Folha | Conserva inclusive o callback que prepara o editor. `app/templates/folha/_retrato_o_que_fazer.html:79-85`. |
-| Holerite | Conserva a abertura e o processamento HTMX do formulário. `app/templates/holerite/lista_dp.html:12`, `app/templates/holerite/_lote_drawer.html:19`, `app/templates/core/_drawer_generico.html:41`. |
-| Ponto | Ausências e troca continuam usando a abertura existente. `app/templates/ponto/ausencias.html:235`, `app/templates/ponto/partials/_troca_de_plantao_botao.html:3`. |
-
-Não encontrei consumidor produtivo que dependa da resolução de uma abertura aposentada. A execução independente de todas essas telas é [nao verificado].
-
-## 4. Fim da lista e pessoa resolvida
-
-A condição de filtro vazio exige simultaneamente zero linhas e ausência dos dois marcadores. Nos demais casos, o texto usa a quantidade de linhas e oferece o endereço do filtro inteiro. `app/templates/chamados/partials/_js_resolver.html:173-197`, `app/templates/chamados/resolver.html:37`, `:67-69`.
-
-A atualização coletiva recalcula o fim quando termina. A busca completa continua ligada à folga coletiva e à troca de plantão. Os atos ordinários fazem releitura individual. `app/templates/chamados/partials/_js_resolver.html:26`, `:56-62`, `:361-365`, `:550-560`.
-
-A lista nova consulta chamados vivos e HE sem decisão. A releitura com zero casos retira a linha. `app/chamados/services/painel.py:155`, `app/chamados/services/resolver.py:57-75`, `app/templates/chamados/partials/_js_resolver.html:235-240`.
-
-Não encontrei caminho novo comprovado que recoloque como aberta uma pessoa já resolvida. A repetição de pessoa com outro caso vivo fica abrangida pela aceitação do item (iii). `app/chamados/services/resolver.py:170-194`.
-
-## 5. Resposta perdida
-
-- Os três atos recebem a marca pelo servidor. `app/chamados/services/resolver_caso.py:125-126`, `:287`.
-- O POST tem prazo de 60 segundos. Falha de conexão, 5xx e resposta sem envelope reconhecido produzem resultado incerto. `app/templates/chamados/partials/_js_resolver.html:304-334`.
-- A memória distingue chamado, endereço da porta e botão. Ela permanece durante fechamento, reabertura, troca de caso e recomposição automática da lista. `app/templates/chamados/partials/_js_resolver.html:9`, `:53`, `:373-387`, `:466-469`.
-- Confirmar passa novamente pela guarda de formulário vigente e de gravação em curso. Cancelar não executa o callback. `app/templates/chamados/partials/_js_resolver.html:390-400`, `app/templates/core/_dialogo.html:223-227`.
-- Resposta efetiva da porta apaga a incerteza. Redirecionamento ou 403 sem envelope da porta preservam a memória. `app/templates/chamados/partials/_js_resolver.html:316-334`, `:406-413`.
-- Se a releitura falha, oferece nova leitura e mantém as decisões travadas. `app/templates/chamados/partials/_js_resolver.html:282-299`.
-
-A memória dura a vida da página. A navegação completa reinicializa o conjunto, conforme o desenho de memória do script estabelecido em x_8. `app/templates/chamados/partials/_js_resolver.html:9`.
-
-## 6. Fotografia das portas de decisão
-
-| Ato | Caminho produtivo conservado |
-|---|---|
-| Autorizar HE e ciência avulsa | `app/chamados/services/resolver_he.py:137-168`. |
-| Ciência coletiva | `app/ponto/portas/he.py:254-294`. Permanecem B1 e B2. |
-| GPS, aceitar, advertir e recusar | `app/chamados/services/fio.py:905-927`, `app/chamados/services/acoes_chamado.py:221`, `:301`. |
-| Confirmar batida, corrigir e recusar | `app/chamados/services/fio.py:937-1049`. |
-| Aprovar exceção | `app/chamados/views_resolver.py:253-273`. |
-| Cobrar | `app/chamados/views_cobrar.py:24-65`. |
-| Aprovar e rejeitar ausência | `app/chamados/services/resolver_caso.py:175-190`, `app/ponto/views.py:2777`, `:2885`. |
-| Aplicar e recusar proposta | `app/chamados/services/fio.py:881-891`. |
-| Aceitar folga, corroborar e realocar | `app/chamados/views.py:470-488`. |
-| Troca de plantão | `app/ponto/urls.py:60-63`, `app/templates/chamados/partials/_js_resolver.html:548-575`. |
-| Resolver dia pelo espelho | `app/templates/chamados/partials/_js_resolver.html:440-453`, `app/ponto/views.py:3580`. |
-| Só responder e Responder e encerrar | `app/chamados/services/fio.py:1105-1168`. |
-
-Não identifiquei botão que tenha perdido seu despacho de gravação em consequência da volta 3. Os resultados de execução independente são [nao verificado].
-
-## 7. Permissão, saúde, dinheiro e Proibido
-
-A entrada continua exigindo gestor e `ver_saude_sistema`. A permissão de HE permanece na porta. O documento de ausência continua condicionado a `ver_ausencias`. `app/chamados/views_resolver.py:38-41`, `app/ponto/portas/he.py:197-202`, `app/chamados/services/resolver_caso.py:157-160`.
-
-A ciência continua chamando a porta de recusa, que registra ciência sem autorizar os minutos. `app/ponto/portas/he.py:267-285`.
-
-O diff x_4 fornecido não apresenta alterações nas portas de ponto, HE, GPS, ausência ou escala, no motor, em folha ou em migrations. A comparação independente de toda a obra contra a main é [nao verificado].
-
-O filtro de sete dias, os casos de origem e o espelho conservam testemunhas pelos testes existentes. `app/chamados/tests/test_resolver.py:391`, `app/core/tests/test_smoke_resolver_portas.py:153`, `:216`, `:275`.
-
-O Pronto funcional permanece incompleto por B1 e B2.
-
-## 8. Testes [nao verificado]
-
-As quatro curas têm defeitos plantados correspondentes.
-
-| Cura | Defeitos plantados | Testemunha examinada |
-|---|---:|---|
-| (i) | 3 | Transporte dos minutos, divergência e item ilegível. `app/core/tests/test_smoke_resolver_portas.py:197`, `app/chamados/tests/test_resolver_atos.py:498-531`. |
-| (ii) | 4 | Linhas, marcadores, retorno ao começo e recomposição de 51 pessoas. `app/core/tests/test_smoke_resolver_portas.py:455`, `:502`. |
-| (iv) | 4 | Conteúdo, erro, fechamento, troca e promessa aposentada. `app/core/tests/test_smoke_drawer_resposta_atrasada.py:44-104`, `app/core/tests/test_smoke_resolver_portas.py:896`. |
-| (v) | 9 | Memória, confirmação, separação de atos e casos, aviso, sessão e respostas efetivas. `app/core/tests/test_smoke_resolver_portas.py:748-848`. |
-
-O placar x_9 informa 252 testes verdes e os 20 defeitos mortos. A execução e os motivos exatos das falhas registradas são [nao verificado]. [nao verificado]
-
-O teste novo da sessão expirada efetivamente confere a visibilidade do aviso, a necessidade de nova confirmação e a existência das duas mensagens gravadas no percurso. `app/core/tests/test_smoke_resolver_portas.py:754-832`.
-
-As alterações fornecidas em x_5 substituem expectativas de formato e de fim da página pelas exigências do novo aval. Não encontrei supressão de garantia anterior nessas alterações. `app/chamados/tests/test_resolver_atos.py:437-459`, `:574-582`, `app/chamados/tests/test_resolver_decide.py:640-645`, `:1236-1242`.
-
-As provas novas de resposta atrasada seguram a entrega por promessa e usam `MessageChannel` para observar as microtarefas. `app/core/tests/test_smoke_drawer_resposta_atrasada.py:44-82`.
-
-O teste anterior de concorrência da busca conserva uma espera de 50 ms, além da retenção explícita das duas respostas. Essa espera já existia na volta anterior. `app/core/tests/test_smoke_resolver_portas.py:535-583`.
-
-**Lacuna relevante:** faltam as duas condições de HE apontadas em B1 e B2. `app/chamados/tests/test_resolver_atos.py:498-531`.
-
-## 9. Lista para o RELATO
-
-| Classe | Achado e prova | Destino |
-|---|---|---|
-| Lista 1 | Cobrar conserva a janela entre a consulta da cobrança diária e o envio. O registro específico ainda não aparece na linha da cópia do BACKLOG. `app/chamados/views_cobrar.py:43-65`, `app/docs/BACKLOG.md:3050`. | CENTRAL-DE-ACAO-DEPOIS, conforme x_1. |
-| Lista 2 | Escritores antigos que alcançam diretamente o corpo da gaveta, fora de `abrirDrawer`. Arquivos de chamados, mapa da Central, mapa do fio e mapa de colaboradores. `app/templates/chamados/partials/_busca_arquivados.html:70`, `app/templates/chamados/partials/_meus_arquivados.html:50`, `app/templates/chamados/painel_gestao.html:614-619`, `app/templates/chamados/fio_colaborador.html:313-318`, `app/static/js/geo-colab-map.js:35-38`. | CENTRAL-DE-ACAO-DEPOIS e ESMERIL, conforme o consumidor. |
-| Lista 3 | A docstring do despachante ainda declara retorno sempre `HttpResponse`, estando também em uso o envelope em tupla da Resolver. Saldo F6 do laudo anterior. `app/chamados/services/fio.py:851-860`, `app/chamados/views_resolver.py:283-295`. | CENTRAL-DE-ACAO-DEPOIS. |
-
-Os demais itens de fila do laudo x_3 conservam aquele destino. Seu tratamento posterior é [nao verificado].
-
-A função antiga `dias_sem_decisao` saiu juntamente com seu uso. Os auxiliares novos possuem chamadores produtivos nas respectivas aberturas e envios. `app/chamados/services/resolver_he.py:36-44`, `app/templates/chamados/partials/_js_resolver.html:373-413`, `app/templates/core/_drawer_generico.html:16-53`.
-
-## 10. Encerramento
-
-As curas (ii), (iv) e (v) apresentam os mecanismos exigidos. A cura (i) permanece incompleta pelos dois caminhos demonstrados acima. Aplica-se o encerramento pelo teto de x_1.
-
-A suíte inteira e a bateria de selos da junção com a fatia 2 do CHAMADO-INTERNO-NA-GAVETA-DO-COLAB permanecem pendentes. O smoke L-072 pertence ao Ronald, conforme x_1. Resultados [nao verificado]. [nao verificado]
-
-Nenhum arquivo foi criado, editado ou apagado. Nenhum teste foi executado. As conclusões limitam-se à cópia e aos anexos fornecidos. Estado de produção [nao verificado]. [nao verificado]
-
-## 26/12 21:42 · sessao 0b386c432e94 · GESTAO-DE-CAMPO-PAGINA-UNICA · construtor · origem=Code
-
-RESUMO: verde 0 | proximo: Code conferir RED-CERTO, suíte e mutantes | onde: app/core/tests/test_smoke_supervisao_campo.py:625
-
-- `m_dar_a_inelegivel` — retirada da exigência de elegibilidade. `QUEM_NAO_ESTA_ATIVO` exige `sem_dar=True`. `app/core/tests/test_smoke_supervisao_campo.py:679`
-- `m_arrastar_a_inelegivel` — retirada da recusa do alvo inelegível. Mesmo roteiro exige `arrasto_a_bruno=False`. `app/core/tests/test_smoke_supervisao_campo.py:679`
-- `m_destino_inelegivel` — inclusão dos inelegíveis nos destinos. Exige `['sem supervisor']` enquanto Bruno ainda está na tela. `app/core/tests/test_smoke_supervisao_campo.py:284,678`
-- `m_dar_inclui_os_dele` — retirada do filtro de dono. `BUSCA_DE_POSTOS` exige «Dar 1 posto a Ana Campo» e pedido contendo somente Norte. `app/core/tests/test_smoke_supervisao_campo.py:628,638,394`
-- `m_tirar_de_qualquer_um` — retirada do filtro do escolhido. Mesmo roteiro exige «Tirar 1 posto». `app/core/tests/test_smoke_supervisao_campo.py:638`
-- `m_soltar_em_qualquer_lado` — liberação indevida do fundo do quadro. Exige `soltar_no_fundo=False` e ausência de pedido. `app/core/tests/test_smoke_supervisao_campo.py:637`
-- `m_pilula_sem_teclado` — desativação do tratamento do Enter. `test_pagina_unica_nas_duas_larguras_e_cascas` exige a ativação de Sem supervisor. `app/core/tests/test_smoke_supervisao_campo.py:448`
-- `m_historico_perde_o_dia` — retirada do parâmetro `dia`. `test_os_enderecos_da_barra_conservam_o_dia_e_a_casca` exige sua preservação. `app/core/tests/test_supervisao_campo.py:242-243`
-- `m_barra_perde_a_casca` — retirada do parâmetro `app`. Mesmo teste exige sua presença nos três endereços na casca do aplicativo. `app/core/tests/test_supervisao_campo.py:241-248`
-
-LEI-AKITA: origem=app/templates/core/partials/_supervisores_script.html:111, testemunha=app/docs/LEIS-UI.md:12-25, RED=nove mutantes acima [nao verificado], quem-mais-le=app/core/views_painel_campo.py:34, juizes novos=0, padrao=Single Source of Truth.
-
-Ruff — removida somente a atribuição `leste`. `app/core/tests/test_painel_campo_postos.py:106`
-
-Sintaxe Python conferida. Suíte, execução dos mutantes e Ruff [nao verificado]. [nao verificado]
-
-_7260 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7263 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

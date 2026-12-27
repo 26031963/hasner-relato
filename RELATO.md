@@ -19664,6 +19664,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**26/12 23:41:19 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:88a2f81889 (380 car., na trilha privada)
+
 **26/12 23:28:54 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:248af66044 (498 car., na trilha privada)
 
 **26/12 23:14:49 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:7286874c0c (1359 car., na trilha privada)
@@ -24677,3 +24679,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 23:37 colhido EC141-JORNADA-42H-1012-1110 txt12_l2/r2/r.rc (23:37 rc=0): em 862f079f0, recorte de 1.512 testes verde e os 2 defeitos que escapavam agora caem. Com o r1, 49 de 49 defeitos plantados pegos
 - 23:37 CENTRAL-DE-ACAO-GAVETA p23/ordem: causa provada. Com a ordem dos chamados trocada de proposito, caem os mesmos 4 casos da suite inteira e mais 2 de outro roteiro com o mesmo vicio; sem trocar, os 6 testes passam
 - 23:38 colhido EC141-JORNADA-42H-1012-1110 txt12_l2/volta/parada_5/r.rc (23:38 rc=9): parada por mim na bateria de selos. A da GAVETA leva 44 min e so larga antes do ensaio das 00:13 ou depois das 09:20; ela passa na frente e a da EC141 refaz depois dela
+- 23:41 colhido GESTAO-DE-CAMPO-PAGINA-UNICA construtor_l4b/r.rc (23:39 rc=0): ruff limpo, gravado em b5aa3f51f (refs/rescaldo/gestao-de-campo-l4b)
+- 23:41 colhido GESTAO-DE-CAMPO-PAGINA-UNICA l4/r1/r.rc (23:39 rc=1): alem do ruff, o roteiro novo do Historico cai tambem no codigo certo: o relogio do app (/hora/) entra na lista de pedidos dele. Os 14 defeitos pegos por outros testes valem; os 8 que so esse roteiro pega nao provam nada e refazem, com o RED dele. DESPACHO: o roteiro -> Codex construtor (construtor_l4c)
