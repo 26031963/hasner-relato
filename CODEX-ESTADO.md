@@ -1,7 +1,236 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 17:36** · publicado em **27/12/2026 17:40** (UTC-3)
+> Ultima resposta processada: **27/12/2026 17:44** · publicado em **27/12/2026 17:45** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 17:44 · sessao 4865f261d80a · CENTRAL-DE-ACAO-LISTA-F3 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code conferir RED-CERTO, mutantes e suite, incluindo a âncora do mutante S143 | onde: app/chamados/tests/test_e4c_f5_volta3_selos.py:79
+
+**OBRA CENTRAL-DE-ACAO-LISTA-F3 — bloco 2 de 4.**
+
+Construção entregue sobre a BASE `3a087f1ccc1bf55dc654162628f26c3618ab4672`, conferida por Git. São **38 linhas de produto e 172 de teste**, contando inclusões. Os dois valores cabem no teto. Sintaxe AST dos 12 arquivos modificados e `git diff --check` conferidos.
+
+## Lista fechada de x_1
+
+| Item | Conserto entregue | Onde |
+|---:|---|---|
+| 1 | Classificação do aviso pelo ato pedido | `app/chamados/models.py:3966` e `:5381` |
+| 2 | Rastro opcional, desligado nos quatro registros sanitizados | `app/core/observ.py:73`, `app/chamados/services/lista_resolver_lavrada.py:389` |
+| 3 | Controle identificado pela chave | `app/chamados/tests/test_reconstruir_lista_resolver.py:84` |
+| 4 | Controle identificado nas duas fotografias | `app/chamados/tests/test_reconstruir_lista_resolver.py:347`, `:359` |
+| 5 | Leitura e atualizações restritas ao controle | `app/chamados/tests/test_reconstruir_lista_resolver.py:147` |
+| 6 | Atualização da versão restrita ao controle | `app/chamados/tests/test_reconstruir_lista_resolver.py:141` |
+| 7 | Fotografia anterior à pausa | `app/chamados/tests/test_reconstruir_lista_resolver.py:203` |
+| 8 | Fotografia anterior à exclusão concorrente | `app/chamados/tests/test_reconstruir_lista_resolver.py:214` |
+| 9 | Fotografia posterior às criações | `app/chamados/tests/test_reconstruir_lista_resolver.py:256` |
+| 10 | Controle identificado na reconstrução repetida | `app/chamados/tests/test_porta_chamado_e3.py:146` |
+| 11 | Objeto sintético com os campos do receiver | `app/chamados/tests/test_e4b_c4_orm.py:230` |
+| 12 | Dublê do aviso e identidade da disputa | `app/chamados/tests/test_e4b_classe_e_memoria.py:344`, `app/chamados/tests/test_e4b_c4v7_memoria.py:156` |
+| 13 | Mesma montagem para a recusa da sentinela | `app/chamados/tests/test_e4b_c4v7_memoria.py:395` |
+| 14 | Leitura da identidade anterior e dublês dos avisos | `app/chamados/tests/test_raiz_disputa_costura.py:83`, `:109` |
+| 15 | Mesma montagem para a costura idempotente | `app/chamados/tests/test_raiz_disputa_costura.py:213` |
+| 16 | Mesma montagem para a recusa sem trilha | `app/chamados/tests/test_raiz_disputa_costura.py:227` |
+| 17 | Permissão semeada e relógio original da permuta | `app/chamados/tests/test_avisos_resolver_chamados.py:463`, `:473` |
+| 18 | Veredito relido antes do ato | `app/chamados/tests/test_avisos_resolver_chamados.py:126` |
+| 19 | Conversa com `mudou=False`, pergunta de fato com `mudou=True` | `app/chamados/tests/test_avisos_resolver_chamados.py:208` |
+| 20 | Nove instruções e prova de isolamento da falha | `app/chamados/tests/test_porta_vinculos.py:81`, `:160` |
+| 21 | Nove posições nominais restauradas | `app/chamados/models.py:1887` |
+| 22 | Identidade física dos mesmos nove sítios restaurada | `app/chamados/tests/e4b_c12_base_sitio_mudou.py:54` |
+
+Resultado de execução dos 22 itens [nao verificado].
+
+## REDs e mutantes para o Code
+
+Os motivos abaixo foram determinados pela leitura. A execução na BASE, na candidata e nos mutantes está [nao verificado].
+
+### R-1 e R-2 — ato pedido
+
+`test_carimbo_de_acervo_pelo_ato_pedido` atravessa o resolvedor real para validar o legado de texto sem instante e exige ato 12, ausência de 11, gravação dos atos e igualdade com a fonte viva. O subcaso responder exige 11. `app/chamados/tests/test_avisos_resolver_chamados.py:233`.
+
+Mutante R-1 em `app/chamados/models.py:5381`, restaurando a classificação incondicional da BASE.
+
+```python
+# Candidata
+if tipo_aviso is None:
+
+# Mutante
+if True:
+```
+
+O lote misto contém RESPOSTA e VALIDACAO com `MOTIVO_DO_CARIMBO`. A classificação antiga escolhe 11.
+
+Mutante R-2 em `app/chamados/models.py:5385`.
+
+```python
+# Candidata
+avisar_pessoas_resolver(tipo_aviso, max(d.ato_em for d in criadas),
+
+# Mutante
+avisar_pessoas_resolver(12, max(d.ato_em for d in criadas),
+```
+
+Devem mordê-lo:
+
+- O subcaso responder de `test_carimbo_de_acervo_pelo_ato_pedido`.
+- `test_resposta_com_linha_de_acervo_continua_11`, que também exercita o chamador sem o argumento.
+- `test_validar_resposta_antiga_emite_12`, que conserva a cobrança da filtragem do acervo. `app/chamados/tests/test_avisos_resolver_chamados.py:233`, `:266`, `:298`.
+
+O comportamento de responder e dos chamadores sem o argumento é uma cobrança de preservação, já prevista na BASE.
+
+### R-3 e R-4 — registro sanitizado
+
+Mutar individualmente cada um dos quatro sítios, substituindo `com_rastro=False` por `com_rastro=True`.
+
+| Sítio | Trecho da candidata | Teste que deve morder | [nao verificado]
+|---|---|---|
+| `lista_resolver_lavrada.py:389` | `registrar_engolido(__name__, 'emitir_aviso', causa, com_rastro=False, evento=chave_evento)` | `test_erro_do_aviso_no_rastro_mesmo_dentro_de_outro_except` |
+| `lista_resolver_lavrada.py:400` | `registrar_engolido(__name__, 'sinal_aviso', causa, com_rastro=False, evento=chave_evento)` | Mesmo teste | [nao verificado]
+| `lista_resolver_lavrada.py:490` | `registrar_engolido(__name__, 'consumir_avisos', causa, com_rastro=False)` | `test_falha_da_corrida_sem_rastro_bruto` |
+| `lista_resolver_lavrada.py:533` | `registrar_engolido(__name__, 'consumir_avisos', causa, com_rastro=False, quantidade=len(ids))` | `test_r8_escrita_parcial_reverte_e_retry_publica` |
+
+Os testes cobram a ausência do traceback. O teste adicional com ato 42 também cobra classe, SQLSTATE `23514`, local, ausência do conteúdo da linha, persistência do fato e incremento do contador. Na BASE, `exc_info=True` expõe o rastro bruto. `app/chamados/tests/test_avisos_resolver.py:96`, `:121`, `:151`, `:210`.
+
+Mutante R-4 em `app/core/observ.py:73`.
+
+```python
+# Candidata
+def registrar_engolido(logger_nome, operacao, exc, *, com_rastro=True, **contexto):
+
+# Mutante
+def registrar_engolido(logger_nome, operacao, exc, *, com_rastro=False, **contexto):
+```
+
+`test_registrar_engolido_conserva_rastro_por_padrao` exige a exceção original, traceback e contador. É uma prova de preservação do comportamento da BASE. `app/chamados/tests/test_avisos_resolver.py:140`.
+
+O nome `com_rastro` foi conferido por `rg` em `app/` e `bin/`. Nenhuma ocorrência anterior à mudança foi encontrada. Contextos construídos dinamicamente [nao verificado].
+
+### R-5 — conversa e pergunta de fato
+
+Mutante em `app/chamados/models.py:5385`.
+
+```python
+# Candidata
+avisar_pessoas_resolver(tipo_aviso, max(d.ato_em for d in criadas),
+                        ((cid, dia) for _cel, cid, dia in eventos))
+
+# Mutante
+avisar_pessoas_resolver(tipo_aviso, max(d.ato_em for d in criadas), ())
+```
+
+`test_r11_resposta_e_correcao_composta` exige aviso 11 nos dois tipos de pergunta. Cobra a conversa sem mudança na tabela e a pergunta de fato com mudança, referência e instante corretos. A BASE cobrava mudança na conversa, excluída pelo leitor. `app/chamados/tests/test_avisos_resolver_chamados.py:208`, `app/chamados/services/resolver.py:204`.
+
+### R-6 — custo e ponto de retorno
+
+Mutante no primeiro savepoint do aviso, em `app/chamados/services/lista_resolver_lavrada.py:381`.
+
+```python
+# Candidata
+with transaction.atomic():
+
+# Mutante
+with transaction.atomic(savepoint=False):
+```
+
+Aplicar separadamente ao savepoint do sinal em `:393`.
+
+- O custo nominal cai de nove para sete no primeiro mutante e deve ser acusado por `test_o_custo_pela_tupla_larga_tem_numero`.
+- A falha SQL do aviso deve permanecer isolada, conservando o primeiro vínculo e permitindo o segundo.
+- A falha SQL da própria gravação do primeiro vínculo deve permitir o segundo.
+- A falha dos dois INSERTs deve preservar o fato.
+
+Cobranças em `app/chamados/tests/test_porta_vinculos.py:160`, `:374` e `app/chamados/tests/test_avisos_resolver.py:86`. A recuperação transacional é uma propriedade preexistente da BASE.
+
+### R-7 — nove sítios
+
+Identidades conferidas estaticamente por AST em `app/chamados/models.py`, contra `app/chamados/tests/e4b_c12_ast.py:21`.
+
+| Sítio | Nominal | Candidata |
+|---|---:|---:|
+| `transicionar` | 231 | 231 |
+| `_gravar_estado` | 337 | 337 |
+| `_aplicar` | 502 | 502 |
+| `reconciliar` | 709 | 709 |
+| `cancelar` | 881 | 881 |
+| `analisar` | 901 | 901 |
+| `reabrir` | 1547 | 1547 |
+| `encerrar` | 1845 | 1845 |
+| `encerrar_por_competencia_trancada` | 1865 | 1865 |
+
+Mutante em `app/chamados/models.py:29`, inserir uma linha vazia imediatamente antes de `def _motor_humana():`.
+
+Devem mordê-lo os dois selos existentes. `app/chamados/tests/test_e4b_c12_selo.py:22` e `app/chamados/tests/test_e4b_c12_base_sitio_mudou.py:54`.
+
+### R-8 — reprodução dos vermelhos de montagem
+
+Plantar cada alteração individualmente. Os trechos à esquerda são os da candidata e os da direita restauram o defeito anterior.
+
+| Item | Candidata → mutante | Teste | [nao verificado]
+|---:|---|---|
+| 3 | `AvisoResolver.objects.get(chave_evento=L.CHAVE_CONTROLE)` → `AvisoResolver.objects.get()` | `test_frota_vazia_retira_tudo_e_carimba_controle` |
+| 4 | `AvisoResolver.objects.values().get(chave_evento=L.CHAVE_CONTROLE)` → `AvisoResolver.objects.values().get()` | `test_recortes_preservam_outros_casos_e_controle` |
+| 5 | `AvisoResolver.objects.filter(chave_evento=L.CHAVE_CONTROLE).update(reconstrucao_integral_em=AGORA + timedelta(minutes=1))` → `AvisoResolver.objects.update(reconstrucao_integral_em=AGORA + timedelta(minutes=1))` | `test_simulacao_detecta_carimbo_integral_futuro` |
+| 6 | `AvisoResolver.objects.filter(chave_evento=L.CHAVE_CONTROLE).update(versao_controle=0)` → `AvisoResolver.objects.update(versao_controle=0)` | `test_versao_e_carimbos_incompativeis_inclusive_vazio` |
+| 7 | `self.assertEqual(self.fotografia(), antes)` → `self.assertEqual(self.fotografia(), ([], []))` | `test_duas_reconstrucoes_mesmo_schema` |
+| 8 | `self.assertEqual(self.fotografia(), antes)` → `self.assertEqual(self.fotografia(), ([], []))` | `test_frota_exclui_escritor_individual` |
+| 9 | `antes = self.fotografia()` após a criação de `outro` → mover a mesma linha para antes da criação de `novo` | `test_queda_rollback_e_retry_integrais` |
+| 10 | `AvisoResolver.objects.get(chave_evento=CHAVE_CONTROLE)` → `AvisoResolver.objects.get()` | `test_frota_repetida_so_avanca_carimbos` |
+| 11 | `colaborador_id=self.c.pk, chamado_id=None, _agora_do_fecho=AGORA_E4B` → retirar os três argumentos | `test_RED_callback_real_de_retomada_desfaz` |
+| 12 | `avisar_resolver=Mock()` → retirar o atributo do dublê | `test_RED_callback_retomada_desfaz_e_remove_so_novos` |
+| 13 | `avisar_resolver=Mock()` → retirar o atributo do dublê | `test_RED_lote_recusado_desfaz_sentinela_de_C` |
+| 14 | `avisar_pergunta_resolver=Mock(), avisar_resolver=Mock()` → retirar ambos | `test_RED_rechavear_religa_pela_porta_no_dia_do_juiz` |
+| 15 | Mesmo mutante do item 14 | `test_RED_classe_79_costura_direta_duas_vezes_uma_lavra` |
+| 16 | Mesmo mutante do item 14 | `test_RED_religacao_sem_trilha_desfaz_FK_e_evento` |
+| 17 | Retirar `Permission.objects.get_or_create(content_type=ct, codename='rbac_editar_escalas', defaults={'name': 'Criar/editar escalas'})` | `test_r3_permuta_avisa_os_dois_donos`, após flush |
+| 18 | Retirar o primeiro `c.refresh_from_db()` | `test_r4_insumo_em_lote_sem_mudar_veredito` |
+| 19 | Restaurar `self.atualizar(11, self.ana, mudou=True)` na conversa | `test_r11_resposta_e_correcao_composta` |
+| 20 | `QUERIES_APONTAR_CELULA = 9` → `QUERIES_APONTAR_CELULA = 6` | `test_o_custo_pela_tupla_larga_tem_numero` |
+
+Os sítios e motivos dos itens 3 a 20 constam nas respectivas linhas da lista fechada acima.
+
+Mutantes complementares das cobranças de negócio:
+
+- **Cerca e sentinela, itens 11–13.** Mover `(signals.retoma_regularizacoes_ao_fechar_disputa, '_retomar'),` de `recusar` para `executar`. Os três testes devem acusar o escape do callback ou a sobrevivência da sentinela. `app/chamados/services/foto_e4b.py:65`.
+- **Costura, itens 14–15.** Alterar `if celula is not None and p.celula_id != celula.pk:` para `if False:`. Deve cair a cobrança da FK correta. `app/chamados/services/fio.py:1244`.
+- **Trilha, item 16.** Alterar `if registro is None:` para `if False:`. Deve cair a recusa com rollback. `app/chamados/services/fio.py:1268`.
+- **Permuta, item 17.** Alterar `avisar_pessoas_resolver(3, agora, _quatro.values())` para `avisar_pessoas_resolver(3, agora, list(_quatro.values())[:1])`. Deve cair a cobrança dos dois donos. `app/ponto/portas/celula.py:1401`.
+- **Insumos, item 18.** Alterar `avisar_pessoas_resolver(4, agora, ((cel.colaborador_id, cel.data) for cel in mudou))` para `avisar_pessoas_resolver(4, agora, ())`. Deve cair a cobrança do aviso 4. `app/ponto/portas/celula.py:2125`.
+
+Todos são mutantes propostos em texto, com execução [nao verificado].
+
+## Instruções de banco
+
+- **Vínculos.** O contrato anterior cobrava seis. O dado de x_5 registra nove na BASE atual, incluindo `SAVEPOINT`, `INSERT` e `RELEASE` do aviso 8. A candidata cobra nove. Medição da candidata [nao verificado]. `app/chamados/tests/test_porta_vinculos.py:76`, `:81`.
+- **Classificação do aviso.** A alteração é em memória, sem SQL adicional explícito. `app/chamados/models.py:5381`.
+- **Registro sanitizado.** A alteração é no argumento do logger, sem SQL adicional explícito. `app/core/observ.py:73`.
+
+## Conta de linhas que entram
+
+| Arquivo | Produto | Teste | [nao verificado]
+|---|---:|---:|
+| `app/chamados/models.py` | 32 | |
+| `app/chamados/services/lista_resolver_lavrada.py` | 4 | |
+| `app/core/observ.py` | 2 | |
+| `app/chamados/tests/test_avisos_resolver_chamados.py` | | 57 |
+| `app/chamados/tests/test_avisos_resolver.py` | | 50 |
+| `app/chamados/tests/test_reconstruir_lista_resolver.py` | | 12 |
+| `app/chamados/tests/test_porta_chamado_e3.py` | | 2 |
+| `app/chamados/tests/test_e4b_c4_orm.py` | | 2 |
+| `app/chamados/tests/test_e4b_c4v7_memoria.py` | | 4 |
+| `app/chamados/tests/test_e4b_classe_e_memoria.py` | | 1 |
+| `app/chamados/tests/test_raiz_disputa_costura.py` | | 5 |
+| `app/chamados/tests/test_porta_vinculos.py` | | 39 |
+| **Total** | **38/100** | **172/220** |
+
+Contagem obtida por `git diff --numstat`.
+
+## Achado para a sessão
+
+O mutante histórico `s143_coluna_diverge_do_vigente` procura literalmente a chamada antiga de `registrar` terminada em `projecao=(self, campos))`. O argumento novo altera essa âncora. A sessão precisa reaplicar o mesmo mutante sobre a chamada atual. O arquivo do mutante está fora da lista autorizada. `app/chamados/tests/test_e4c_f5_volta3_selos.py:79`, `app/chamados/models.py:3966`.
+
+Suite, REDs na BASE, morte dos mutantes, concorrência efetiva, custo medido e produção [nao verificado]. A certificação cabe ao Code e ao opus verificador. [nao verificado]
+
+LEI-AKITA: origem=app/chamados/models.py:3966,app/core/observ.py:73, testemunha=app/chamados/services/resolver.py:204, RED=app/chamados/tests/test_avisos_resolver_chamados.py:233,app/chamados/tests/test_avisos_resolver.py:96, quem-mais-le=app/chamados/services/validacao.py:177,app/chamados/services/vinculos.py:106, juizes novos=0, padrao=Single Source of Truth.
 
 ## 27/12 17:36 · sessao c748bdffd2e5 · GESTAO-DE-CAMPO-PAGINA-UNICA-F2 · construtor · origem=Code
 
@@ -1761,20 +1990,4 @@ Recomendo `app/folha/services/rescisao_txt.py` como módulo da nova leitura. A f
 
 As leis L-002, L-026, L-039, L-085, L-095 e L-097 foram conferidas em `app/docs/LEIS.md:60,77,89,119,115,117`. O contrato e suas decisões fornecidas respondem às questões deste lote. Perguntas de lei: 0. Nenhum teste executado.
 
-## 27/12 16:22 · sessao df449d2ea672 · - · - · origem=Ronald (tmux)
-
-A mudança mínima é incluir um parâmetro nomeado opcional em `montar_linhas_export`, mantendo o caminho atual de `datas_falta` quando ausente e usando `datas_falta_janela` no recorte. O objeto precisa de `colaborador`, `colaborador_id`, `mes`, `ano`, `status='aberto'` em memória e dos campos lavrados. O ensaio com `status=None` não entra no montador atual. `app/folha/export.py:169-185,801-859`.
-
-O mensal usa `round(..., 2)` separadamente nas parcelas do atraso e da saída antecipada. A lavratura já abate o crédito do próprio dia. A rescisão deve arredondar cada soma antes de chamar a função compartilhada `rubrica_atraso_parcial`, em `folha/export.py`, que soma as parcelas. `app/ponto/services/fechamento.py:1286-1287`, `app/ponto/services/dia_pago.py:279-283`, `app/folha/export.py:400-417,465-466`.
-
-Para os demais eventos, manter o colaborador real e os campos separados de HE50, HE100 total, HE100 feriado, folga trabalhada, noturno e intrajornada. Preservar mês e ano da competência da rescisão durante a parcial. A regra histórica do feriado examina a janela inteira da competência, enquanto a partir de novembro de 2026 prevalece o feriado já classificado no lavrado, salvo competência guardada. `app/folha/export.py:341-397,419-474,1192-1198`.
-
-O montador mensal ignora rubricas que não constam do mapa. O ensaio recusa essa situação. Proponho captar esse diagnóstico dentro do mesmo montador, por parâmetro opcional, sem repetir a resolução de rubricas ou alterar o mensal. `app/folha/export.py:845-858,1156-1189`; x_5 fornecido.
-
-Os chamadores atuais estão em `app/folha/views.py:311`, `app/folha/export.py:771`, `app/folha/validacao_pdf.py:66`, `app/folha/services/vigia_txt.py:232`, `app/folha/management/commands/regerar_txt_dominio.py:93`, `app/folha/management/commands/simular_folha.py:134` e `app/chamados/management/commands/materializar_passivo_validado.py:293`.
-
-O selo que extrai a função por AST injeta `datas_falta` e chama com cinco argumentos posicionais. A extensão deve preservar essa assinatura e o par de retorno. Os testes do feriado também substituem `datas_falta`. `app/folha/tests/_inventario_c3_mutantes.py:259-294,477-494`, `app/folha/tests/test_export_59a.py:61-134`.
-
-Houve uma janela de leitura de 149 linhas em `app/folha/export.py:329-477`, sem declaração prévia. A janela não foi relida. Nenhum arquivo foi escrito e nenhum teste foi executado.
-
-_7589 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7590 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
