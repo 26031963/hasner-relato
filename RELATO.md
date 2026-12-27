@@ -11,7 +11,7 @@ AVISO AO RONALD (03:52 27/12): o estudo da matriz única (aval MATRIZ-UNICA-DA-R
 Medido em produção com a gaveta nova: abrir uma pessoa leva de 2,0 a 2,1 s (metade das vezes), com 993 a 1.042 consultas. Duas leituras gastam de 1,5 a 2,0 s disso: a de hora extra lê o cadastro e a folha de 895 pessoas para mostrar uma (0,9 a 1,4 s, app/ponto/services/gestao_he.py:429), e a do prazo das perguntas (0,6 s, app/chamados/services/raiox.py). Sem as duas sobram perto de 0,6 s, por conta, não por medida.
 PERGUNTA: (a) conserto primeiro essas duas leituras, meço, e o miolo só entra na tabela se a gaveta continuar acima de 1 s; ou (b) o miolo da gaveta já entra na tabela pronta, com as duas leituras consertadas junto. Recomendo (a): o alvo de 1 s cabe sem guardar segunda cópia do que a gaveta mostra, que teria 37 atos para manter em dia (o mapa contava 31). As duas opções mexem em leitura dentro de ponto/, que o aval de 00:15 deixou de fora, e nenhuma muda conta nem dinheiro. O estudo do Codex recomendava (b). Tudo em logs/CENTRAL-DE-ACAO-LISTA/gaveta_piscada/r.md.
 
-ESPERANDO: EC141-JORNADA-42H-1012-1110 na prova da sombra das 04:40 e na releitura da volta 2; LISTA lote 4 e SMOKE 1g no construtor; GESTAO, RECUSA e GAVETA-CARREGA nas pistas | pid=4133655 | arquivo=logs/EC141-JORNADA-42H-1012-1110/txt12_l2/prova_sombra/inteira/r.rc
+ESPERANDO: EC141-JORNADA-42H-1012-1110 na prova da sombra das 04:40 e na releitura da volta 2; SMOKE 1h, GESTAO l7b e FOLHA A2.5 no construtor; RECUSA, GAVETA-CARREGA e EC141 nas pistas | pid=4133655 | arquivo=logs/EC141-JORNADA-42H-1012-1110/txt12_l2/prova_sombra/inteira/r.rc
 AVISO: CLEAR devido desde 04:21
 RESPONDIDA por Ronald (00:56 27/12, /clear feito e "segue", retomada pelo HANDOFF-SESSAO.md): antes: AVISO: CLEAR devido desde 23:56
 
@@ -19678,6 +19678,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**27/12 04:47:08 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:ab12feb05d (829 car., na trilha privada)
+
 **27/12 04:31:52 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:f4945a89dd (5519 car., na trilha privada)
 
 **27/12 04:14:05 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:fad3317bc7 (710 car., na trilha privada)
@@ -25010,3 +25012,9 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 04:43 LISTA, recorte das telas (14 quedas em 39): 12 sao do teste, que ainda cobra "0 dias de HE" sem HE medida, contra o item (4) do aval; acerto l4c armado. As outras 2 sao relogio curto do roteiro, curado no 1G da SMOKE; as telas da LISTA passam a ser medidas sobre a arvore juntada com a SMOKE.
 - 04:43 LISTA, tempo: medindo quanto sobra do ganho sem a parte de ponto/ (perfil_sem_ponto, so leitura).
 - 04:44 colhido SMOKE-NAVEGADOR-NAO-FECHA construtor_2c/r.rc (04:44 rc=0): lote 2C gravado em 1dadb3286, tres arquivos, ruff limpo; 1H e 2F ou 2E nos construtores.
+- 04:49 colhido SMOKE-NAVEGADOR-NAO-FECHA construtor_2e/r.rc (04:46 rc=0): lote 2E gravado em c8be6b9b7, quatro telas das pautas, ruff limpo.
+- 04:49 colhido SMOKE-NAVEGADOR-NAO-FECHA construtor_2f/r.rc (04:45 rc=0): lote 2F gravado em aecc5cd40, tela do tipo de ausencia, ruff limpo.
+- 04:49 GESTAO-DE-CAMPO-PAGINA-UNICA, defeito da volta 2 achado no recorte (so na copia): com o foco num controle da linha do supervisor, a lista nao se atualiza e mostra erro. Causa: data-postos com dois significados (quantidade na linha, nome nas listas; _supervisores_linha.html:2 e _supervisores_script.html:279). Parei l7/r1, l7/volta e verif_l7; acerto construtor_l7b, ainda dentro da volta 2, antes do verificador.
+- 04:49 FOLHA-GESTAO-ETAPA-2, 22 quedas no navegador: a pista abre o JavaScript que esta no ar (bin/pista_roda.sh:88), nao o da copia, e o conserto do A2.4 nao chega ao teste. Parei a24/r1, a24/volta e verif_a2; lote A2.5, so teste, usa o padrao da casa (STATIC_ROOT da copia, como test_smoke_gestao_he_cascata.py:116). O recorte a23/r1 segue.
+- 04:50 colhido CENTRAL-DE-ACAO-LISTA construtor_l4c/r.rc (04:48 rc=0): dica da pilula conferida inteira, gravada em 7ae4381a7, ruff limpo.
+- 04:50 colhido CENTRAL-DE-ACAO-LISTA perfil_sem_ponto/r.rc (04:47 rc=0): sem a parte de ponto/, abertura 16,7 e 18,6 s, Cobrar 17,8 e 19,9 s, Ver todos 28,4 e 25,0 s (no ar, 21,0 a 22,2 s). A parte de ponto/ nao trazia ganho (com ela, 25,9 e 27,5 s): sai sem perda. Falta cortar perto de 5 s em Ver todos so dentro de chamados/; contando quem e recalculado mais de uma vez.

@@ -1,7 +1,86 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 04:45** · publicado em **27/12/2026 04:44** (UTC-3)
+> Ultima resposta processada: **27/12/2026 04:48** · publicado em **27/12/2026 04:49** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 04:48 · sessao 5f036d3b3497 · CENTRAL-DE-ACAO-LISTA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code certificar RED, mutantes e suite | onde: app/core/tests/test_smoke_resolver.py:226
+
+- D-1. Texto completo conforme a medição de HE de cada cena. `app/core/tests/test_smoke_resolver.py:98`
+- D-2. Comparação integral do `title` antes e depois do ato. `app/core/tests/test_smoke_resolver.py:138` e `:226`
+- D-3. HE cobra dois dias antes e exatamente um dia depois. `app/core/tests/test_smoke_resolver.py:137` e `:224`
+- D-4. Comparação com a dica de uma nova leitura do servidor. Na falha de releitura, conserva a expectativa anterior ao ato. `app/core/tests/test_smoke_resolver.py:227` e `:298`
+
+**Mutantes para o Code plantar individualmente**
+
+1. Voltar a mostrar zero sem medição. `app/chamados/views_resolver.py:182`
+
+   Antes:
+   ```python
+   if he_medicao in ('medida', 'mista'):
+   ```
+   Depois:
+   ```python
+   if he_medicao in ('medida', 'mista', 'ausente', 'sem_recorte'):
+   ```
+   Cobra `test_so_responder_mantem_a_pessoa_e_os_numeros`. `app/core/tests/test_smoke_resolver.py:375`
+
+2. Deixar de atualizar o título. `app/templates/chamados/partials/_js_resolver.html:358`
+
+   Antes:
+   ```javascript
+   pilula.title = pilula.dataset.dica.replace('{chamados}', pilula.dataset.dicaChamados)
+     .replace('{he}', pilula.dataset.dicaHe).replace('{plural}', pilula.dataset.dicaHe === '1' ? '' : 's') +
+     pilula.dataset.dicaResto;
+   ```
+   Depois:
+   ```javascript
+   pilula.title = pilula.title;
+   ```
+   Cobra `test_validar_a_batida_reduz_pilula_retira_linha_e_abre_proxima`. `app/core/tests/test_smoke_resolver.py:331`
+
+3. Contar HE como chamado. `app/templates/chamados/partials/_js_resolver.html:357`
+
+   Antes:
+   ```javascript
+   pilula.dataset.dicaChamados = Number(pilula.dataset.dicaChamados) + delta - he;
+   ```
+   Depois:
+   ```javascript
+   pilula.dataset.dicaChamados = Number(pilula.dataset.dicaChamados) + delta;
+   ```
+   Cobra `test_he_de_16_e_17_autoriza_e_abre_a_seguinte_com_recusa_antes`. `app/core/tests/test_smoke_resolver.py:315`
+
+Apenas o arquivo de teste foi alterado. Sintaxe Python, JavaScript e `git diff --check` conferidos. [nao verificado]
+
+Suite e morte dos mutantes [nao verificado], conforme o rito solicitado. [nao verificado]
+
+LEI-AKITA: padrao=n/a (instrumento).
+
+## 27/12 04:46 · sessao 57244d736c2c · SMOKE-NAVEGADOR-NAO-FECHA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code certificar RED, mutantes e suíte | onde: app/pautas/tests/test_smoke_clique_pauta_cancelar.py:99
+
+- **Cancelar** — `test_smoke_clique_pauta_cancelar.py:64-100`. Observa a montagem da lista e termina após a captura do POST ou `SEM-BOTAO`. Espera fixa de 0 ms. Mutante de negócio: exibir Cancelar na pauta feita (`:158`).
+- **Escrever** — `test_smoke_clique_pauta_escrever.py:68-120`. Aguarda a aplicação da busca, inclusive vazia, antes de enviar. Permanece o debounce real de 250 ms (`app/templates/core/_copiloto.html:530`). Mutante: enviar sem âncora (`:183` do teste).
+- **Feita** — `test_smoke_clique_pauta_feita.py:66-104`. Aguarda a lista, preserva os rótulos do diagnóstico e termina após o gesto. Espera fixa de 0 ms. Mutante: permitir concluir pela remetente (`:167`).
+- **Lida** — `test_smoke_clique_pauta_lida.py:75-133`. Termina após a captura do gesto, preservando o observador e as subabas. Espera fixa de 0 ms. Mutante: reabrir Pra mim (`:143`).
+
+**Defeitos a plantar pelo verificador**
+
+| Arquivo entregue | Antes, literal | Depois, mutante |
+|---|---|---|
+| `test_smoke_clique_pauta_cancelar.py:86` | `observa.observe(lista, {childList: true});` | `termina('SEM-BOTAO');` |
+| `test_smoke_clique_pauta_escrever.py:104` | `observa.observe(achados, {childList: true});` | `termina(JSON.stringify(window.__postado));` |
+| `test_smoke_clique_pauta_feita.py:90` | `observa.observe(lista, {childList: true});` | `termina('SEM-BOTAO []');` |
+| `test_smoke_clique_pauta_lida.py:112` | `if (sub.getAttribute('aria-selected') === 'true') clicaLinha();` | `if (sub.getAttribute('aria-selected') === 'true') aoCarregar(sub, clicaLinha);` |
+
+Os resultados dos mutantes e da suíte estão [nao verificado]. [nao verificado]
+
+**Total previsto de aberturas — 10**, conforme os quatro conjuntos de testes preservados. As classes de teste foram conferidas por AST e permanecem idênticas à base. Sintaxe JavaScript [nao verificado], pois Node está indisponível na cópia. [nao verificado]
+
+LEI-AKITA: origem=app/pautas/tests/test_smoke_clique_pauta_lida.py:89-107, testemunha=app/core/tests/test_smoke_chromium.py:144-181, RED=app/core/tests/test_smoke_veredito_encerra.py:183-189 e mutantes acima [nao verificado], quem-mais-le=quatro portas do lote 2E, juizes novos=0, padrao=n/a (instrumento)
 
 ## 27/12 04:45 · sessao 63819fec808f · SMOKE-NAVEGADOR-NAO-FECHA · construtor · origem=Code
 
@@ -1579,186 +1658,4 @@ A fatia 4 exige 24 comparações horárias seguidas sem diferença, incluindo vi
 
 **Recomendo A**, com a medição da vazão antes de entregar o miolo à tela. A lista autorizada continua andando enquanto essa prova é feita. (x₁, itens 1–2.)
 
-## 27/12 03:47 · sessao 9478cd899894 · SMOKE-NAVEGADOR-NAO-FECHA · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar RED-CERTO, mutantes e suite | onde: app/core/tests/test_smoke_chromium.py:88
-
-### Decisões entregues
-
-- **D-1.** Manifest removido em `renderiza`, com a constante `SEM_SERVICE_WORKER` compartilhada pelas duas portas. Prova em `app/core/tests/test_smoke_chromium.py:257` e compartilhamento em `app/core/tests/navegador_com_portas.py:133`.
-- **D-2.** Resposta local exclusiva para `/hora/`, obtida da própria view e injetada antes dos scripts. Prova em `app/core/tests/test_smoke_chromium.py:257-270`.
-- **D-3.** Comparação das chaves com a resposta real de `core:hora`. Classificador preservado. `app/core/tests/test_smoke_chromium.py:273` e `app/core/tests/smoke_feriado_chromium.js:102`.
-- **D-4.** Herança interrompida no formulário da troca. O htmx confirma essa semântica em `app/core/tests/vendor/htmx-1.9.10.min.js:1`. O formulário irmão tem o botão presente e nenhum campo com pedido próprio (`app/templates/ponto/partials/_troca_de_plantao.html:12-18`). Prova do console e do botão desabilitado em `app/ponto/tests/test_o10d_troca_no_navegador.py:92,164`.
-- **D-5.** Espera pela gaveta substituída, marcada e desocupada. Prova em `app/core/tests/test_smoke_resolver_portas.py:907-913`.
-- **D-6.** Espera pelo calendário que contém `f.diaEspelho`. Prova em `app/core/tests/test_smoke_resolver_portas.py:1045-1051`.
-- **D-7.** Retenção e liberação pelas portas existentes, com avaliação explícita dos candidatos incorretos nas duas corridas. `app/core/tests/test_smoke_resolver_portas.py:92-109,908-912,1034-1050`.
-
-### REDs esperados na BASE
-
-| Regra | Motivo da queda prevista |
-|---|---|
-| D-1 | Manifest, registro do SW e relógio produzem erros na página de disco. `test_smoke_chromium.py:257` |
-| D-2 | Controle adversarial previsto verde na BASE. A resposta indiscriminada elimina as recusas esperadas. `test_smoke_chromium.py:262` | [nao verificado]
-| D-3 | O relógio de disco não devolve o objeto JSON com as chaves da porta. `test_smoke_chromium.py:273` |
-| D-4 | A conferência herda o seletor de um botão ainda ausente. `test_o10d_troca_no_navegador.py:164` |
-| D-5 | A condição antiga aceita a gaveta ocupada com a marca de reenvio. `test_smoke_resolver_portas.py:910-912` |
-| D-6 | A condição antiga aceita a repetição do calendário de janeiro. `test_smoke_resolver_portas.py:1050` |
-
-Resultados dos REDs e mutantes **[nao verificado]**.
-
-### Defeitos a plantar
-
-**Manifest — `app/core/tests/test_smoke_chromium.py:108`.**
-
-Entregue:
-
-```python
-    html = re.sub(r'<link\b(?=[^>]*\srel\s*=\s*["\']manifest["\'])[^>]*>', '', html, flags=re.I)
-```
-
-Mutante: apagar essa linha. Deve derrubar `test_file_nao_pede_manifest_sw_nem_hora_por_http`.
-
-**Service worker — `app/core/tests/test_smoke_chromium.py:60`.**
-
-Entregue:
-
-```python
-SEM_SERVICE_WORKER = '<script>delete Navigator.prototype.serviceWorker;</script>'
-```
-
-Mutante:
-
-```python
-SEM_SERVICE_WORKER = ''
-```
-
-Mesmo RED de D-1.
-
-**Relógio exclusivo — `app/core/tests/test_smoke_chromium.py:116`.**
-
-Entregue:
-
-```javascript
-        if (url === '/hora/') return Promise.resolve(new Response({hora}, {{
-```
-
-Mutante:
-
-```javascript
-        if (true) return Promise.resolve(new Response({hora}, {{
-```
-
-Deve derrubar `test_file_preserva_fetch_recusado_e_erro_da_pagina`. Apagar o bloco condicional inteiro deve derrubar o RED de D-1.
-
-**Contrato do relógio — `app/core/tests/test_smoke_chromium.py:111`.**
-
-Entregue:
-
-```python
-    hora = json.dumps(hora_servidor(pedido).content.decode())
-```
-
-Mutante:
-
-```python
-    hora = json.dumps('{}')
-```
-
-Deve derrubar `test_file_relogio_tem_as_chaves_da_porta_real`.
-
-**Herança htmx — `app/templates/ponto/partials/_troca_de_plantao.html:24`.**
-
-Entregue:
-
-```html
-hx-disabled-elt="#troca-confirmar" hx-disinherit="hx-disabled-elt"
-```
-
-Mutante:
-
-```html
-hx-disabled-elt="#troca-confirmar"
-```
-
-Deve derrubar o console limpo. Em mutação independente, apagar `hx-disabled-elt="#troca-confirmar"` deve derrubar a prova do botão desabilitado (`app/ponto/tests/test_o10d_troca_no_navegador.py:92,164`).
-
-**Gaveta — `app/core/tests/test_smoke_resolver_portas.py:907`.**
-
-Entregue:
-
-```javascript
-          const releituraPronta = () => secao() !== antiga && um('[data-reenvio-incerto]') && !secao().hasAttribute('aria-busy');
-```
-
-Mutante:
-
-```javascript
-          const releituraPronta = () => um('[data-reenvio-incerto]');
-```
-
-Deve cair na asserção da gaveta antiga ocupada.
-
-**Calendário — `app/core/tests/test_smoke_resolver_portas.py:1047`.**
-
-Entregue:
-
-```javascript
-            return novo && novo !== calendario && novo.querySelector('#' + f.diaEspelho);
-```
-
-Mutante:
-
-```javascript
-            return novo && novo !== calendario;
-```
-
-Deve cair na asserção da repetição de janeiro.
-
-### Quedas de x_2 fora da cura
-
-As seis ocorrências abaixo apresentam divergência no formato do veredito do dublê CDP. A cópia já espera as quatro chaves mostradas no dado (`app/core/tests/test_smoke_feriado_encerramento.py:133-139`).
-
-- `test_MORDE_fetch_pendente_no_encerramento_proprio` — `('', 'pendente')`.
-- `test_MORDE_fetch_pendente_no_encerramento_proprio` — `('', 'quadro-tardio')`.
-- `test_MORDE_fetch_pendente_no_encerramento_proprio` — `('', 'erro-no-pipe')`.
-- `test_MORDE_fetch_pendente_no_encerramento_proprio` — `('/lista', 'pendente')`.
-- `test_MORDE_fetch_pendente_no_encerramento_proprio` — `('/lista', 'quadro-tardio')`.
-- `test_MORDE_fetch_pendente_no_encerramento_proprio` — `('/lista', 'erro-no-pipe')`.
-
-`test_troca_perde_resposta_com_outra_gaveta_aberta_e_pessoa_reabre` recebe a cura D-4, mas também simula uma desconexão HTTP deliberada. O motivo específico da queda em x_2 está **[nao verificado]** (`app/core/tests/test_smoke_resolver_portas.py:1083-1152`).
-
-Os testes de página de x_2 examinados usam `renderiza`. Inclusive R8 e o smoke do feriado (`app/core/tests/test_smoke_veredito_encerra.py:260`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:559`). Quantidade efetivamente recuperada das 103 quedas **[nao verificado]**.
-
-### Conferência da entrega
-
-Alterações restritas aos cinco arquivos autorizados. AST dos quatro Python e `git diff --check` passaram. Suite, navegador, mutantes e sintaxe JavaScript **[nao verificado]**. [nao verificado]
-
-LEI-AKITA: origem=app/core/tests/test_smoke_chromium.py:88 e app/templates/ponto/partials/_troca_de_plantao.html:24, testemunha=app/core/views.py:16 e app/core/tests/vendor/htmx-1.9.10.min.js:1, RED=test_smoke_chromium.py:257-279 e test_o10d_troca_no_navegador.py:151-164, quem-mais-le=66 arquivos de teste e navegador_com_portas.py:133, juizes novos=0, padrao=Single Source of Truth.
-
-## 27/12 03:46 · sessao 1649fb739fc0 · - · - · origem=Ronald (tmux)
-
-**c) Custo por linha.** X₂, primeira execução, somando exclusivamente etapas independentes que produzem o detalhe escolhido:
-
-| Modo | Etapas | Tempo | Consultas | Linhas SQL |
-|---|---|---:|---:|---:|
-| Sem filtro | Dia + caso | 0,2096 s | 18 | 2.015 |
-| HE | Dia + calendário + caso | 0,2307 s | 36 | 1.552 |
-| Batida | Dia + caso | 0,1897 s | 46 | 956 |
-
-O custo marginal real, incluindo escrita, eventual extensão a vários dias e exclusão dos textos e permissões, permanece [nao verificado]. `app/chamados/services/resolver.py:225-250`, `app/chamados/services/resolver_he.py:20-38,63-89`.
-
-O pico de 193 avisos/min concede 0,233 s/aviso com o prazo de 45 s do consumidor existente. Para uma linha/aviso, os três custos consomem respectivamente 40,45, 44,53 e 36,61 s. Com duas linhas/aviso, todos excedem 45 s. Se o consumidor ocupar os 30 s registrados na grade, restam aproximadamente 0,078 s por aviso. Fanout, custo existente sob pico e escrita [nao verificado]. `app/chamados/reconciliador.py:1544,1654-1740`, `app/config/crons.py:446`, `app/config/crons_duracao.json:15`, X₂.
-
-Curar primeiro HE, que enriquece a competência inteira antes de filtrar a pessoa, 0,942–1,447 s e 922 consultas. Compartilhar o recorte antecipado já utilizado no calendário. `app/ponto/services/gestao_he.py:61,234,428-435`, `app/chamados/services/resolver_he.py:29-32`. Essa cura toca `ponto/`, também beneficia os atos em lote `app/ponto/views.py:600,671,817,966`. Requer aval próprio conforme X₃(6).
-
-Também examinar os créditos, 0,567–0,587 s, `app/chamados/services/raiox.py:65-176`, e a carga histórica, 0,063–0,146 s, `app/ponto/turnos.py:3131-3247`. O primeiro atende Central, navbar e Copiloto, o segundo calendário e PDF. `app/chamados/services/painel.py:230`, `app/core/context_processors.py:90`, `app/api/views_mensageria.py:408`, `app/colaboradores/services/calendario.py:455`, `app/relatorios/pdf_espelho.py:264`.
-
-**e) Orçamento de abertura.** X₂ fornece medianas atuais de 2,1401 s, 1,9559 s e 2,1351 s. Com 100 ms reservados para leitura indexada, os custos observados de resposta, caso, calendário HE, próprio da view e render dão aproximadamente 0,332 s, 0,290 s e 0,370 s. Reserva adicional de 150 ms implica orçamento de 0,48 s, 0,44 s e 0,52 s. A matriz e o p95 de abertura continuam [nao verificado]. O espelho externo HTMX precisa de medida separada. `app/templates/chamados/partials/_resolver_pessoa.html:154-158`.
-
-Orçamento de 2 KiB de JSON e 0,5 KiB de colunas por linha implica aproximadamente 112 MiB lógicos em 46 mil casos. Faixa de 1–4 KiB JSON implica 67–202 MiB. Medir tamanho real, TOAST e índices no sintético [nao verificado].
-
-A HE apresenta dias decididos no calendário, embora não sejam casos pendentes da lista. Conservar leitura contextual desses dias, sem repetir calendários inteiros nas linhas pendentes. `app/chamados/services/resolver_he.py:44-54`, `app/ponto/services/gestao_he.py:355-371`, `app/chamados/services/resolver.py:68-76`.
-
-Até duas voltas por fatia, após primeira verificação. X₃. Nenhum arquivo alterado.
-
-_7348 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7350 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
