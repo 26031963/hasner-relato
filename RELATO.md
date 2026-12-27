@@ -1,5 +1,5 @@
 ESPERANDO: CENTRAL-DE-ACAO-GAVETA volta do meio e certificacao da arvore junta 0efe9e94b | pid=3191502 | arquivo=logs/CENTRAL-DE-ACAO-GAVETA/p23/volta/r.rc
-AVISO: CLEAR devido desde 22:04
+AVISO: CLEAR devido desde 22:54
 
 AVISO AO RONALD (21:54 26/12): o conserto do exame noturno ENCERROU sem subir, como o seu aval mandava. A releitura aprovou os dois primeiros consertos e bloqueou no prazo: a leitura das noites antigas nao tem corte proprio, e pela conta dela 421 s ali passariam dos 32 min; medido agora, as 94 noites guardadas se leem em 0,024 s. O codigo esta guardado, e o exame segue sem relatorio de madrugada.
 
@@ -19664,6 +19664,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**26/12 23:04:57 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:93e285f93b (538 car., na trilha privada)
+
+**26/12 23:03:05 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:8dd113f302 (3061 car., na trilha privada)
+
 **26/12 22:46:43 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:e58ca650e0 (1744 car., na trilha privada)
 
 **26/12 22:39:43 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:3f19e7d59e (937 car., na trilha privada)
@@ -24644,3 +24648,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 22:52 superado CENTRAL-DE-ACAO-LISTA largura/prova_prazo/parada_1/r.rc (22:51 rc=9): eu mesmo parei a repeticao antes de pegar vaga, para nao disputar a pista com a suite da GAVETA; ela reabre sozinha depois
 - 22:55 colhido EC141-JORNADA-42H-1012-1110 txt12_l2/prova_sombra/r.rc (22:52 rc=0): o Codex escreveu a prova das comps 12 e 01 e o comparador, com controle; leio, meço uma parte e rodo na sombra quando a bateria de selos soltar a VM, fora de 00:13 a 04:30
 - 22:57 colhido GESTAO-DE-CAMPO-PAGINA-UNICA l3b/volta/r.rc (22:56 rc=0): lote 3 (aa98b377f) com a suite inteira verde, 22122 testes, 0 vermelhos; o construtor do lote 4 e a leitura adiantada dos lotes 1 a 3 abrem sozinhos quando a bateria da GAVETA soltar a VM
+- 23:02 colhido CENTRAL-DE-ACAO-GAVETA p23/previa/r.rc (23:02 rc=0): previa da juncao verde: gaveta 253, sigilo 484 e vizinhos 988 testes, 0 vermelhos; com a guarda do aviso tirada, o teste do chamado interno cai
+- 23:03 DESPACHO CENTRAL-DE-ACAO-LISTA: lote 1 de 3 -> Codex construtor, armado, abre com a GAVETA no ar; pedido refeito contra a 0efe9e94b (as dez linhas citadas conferidas nela)
