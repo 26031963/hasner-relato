@@ -1,7 +1,40 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 06:28** · publicado em **27/12/2026 06:31** (UTC-3)
+> Ultima resposta processada: **27/12/2026 06:36** · publicado em **27/12/2026 06:36** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 06:36 · sessao f846eaa1a62f · COPILOTO-CONVERSA-POR-SESSAO · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar REDs e mutantes | onde: app/core/tests/test_copiloto_conversa_por_sessao.py:66
+
+**Cura implementada.**
+
+- C-1. Marca HMAC de 32 caracteres vinculada à sessão, conta e permissões. `app/core/context_processors_ia.py:32-39`
+- C-2. Reutilização das permissões, com tratamento específico para superusuário. Teste de contagem preparado. `app/core/tests/test_copiloto_conversa_por_sessao.py:116`
+- C-3. Leitor e escritor únicos para `hxIaFio`. `app/templates/core/_copiloto.html:139-160`
+- C-4. Descarte do histórico incompatível antes da verificação do botão da IA. `app/templates/core/_copiloto.html:149-152`
+- C-5. Bloqueio da gravação e do histórico de abas desatualizadas. `app/templates/core/_copiloto.html:157,188`
+- C-6. Continuidade entre páginas, fechamento pelo ícone e ocultação pelo X. `app/templates/core/_copiloto.html:162-220`
+
+**Quem mais lê:** `restaurar`, `enviar`, `bolha`, `bolhaAcao` e `_fio_do_pedido`. `app/templates/core/_copiloto.html:166,180,188,238`; `app/core/views_ia.py:69-85`
+
+**Mutantes a executar**
+
+| Defeito | Trecho original → mutante | RED |
+|---|---|---|
+| Marca fixa | `marca = salted_hmac('core.copiloto', repr((sessao, user.pk, acoes)), algorithm='sha256').hexdigest()[:32]` → `marca = '0' * 32` | teste:73 | [nao verificado]
+| Marca sem permissões | `repr((sessao, user.pk, acoes))` → `repr((sessao, user.pk))` | teste:78 | [nao verificado]
+| Leitura sem comparação | `h.marca===MARCA&&` → remover | teste:73 | [nao verificado]
+| Legado preservado | `gravar([]);localStorage.removeItem(CHAVE_ABERTO);` → `if(!localStorage.getItem(CHAVE))gravar([]);localStorage.removeItem(CHAVE_ABERTO);` | teste:86 | [nao verificado]
+| Gravação sem comparação | `var h=ler(); if(!MARCA||!h)return;` → `var h=ler()||[]; if(!MARCA)return;` | teste:96 | [nao verificado]
+
+Trechos em `app/core/context_processors_ia.py:38` e `app/templates/core/_copiloto.html:142,150,157`. Mutantes descritos, execução [nao verificado].
+
+**Diff:** 40 linhas de produto (+30/−10), 128 de teste. Três arquivos autorizados. `git diff --check` e AST Python conferidos. [nao verificado]
+
+**Pendente:** Node indisponível no ambiente. Suite, REDs, mutantes e contagem efetiva de consultas [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=app/templates/core/_copiloto.html:139, testemunha=app/core/context_processors_ia.py:38, RED=app/core/tests/test_copiloto_conversa_por_sessao.py:73, juizes novos=0, padrao=Single Source of Truth.
 
 ## 27/12 06:28 · sessao 1bc66edfd725 · RELATO-ENXUTO-1212-1305 · construtor · origem=Code
 
@@ -1213,137 +1246,4 @@ RED, mutantes e suíte aguardam certificação pelo Code [nao verificado]. [nao 
 
 LEI-AKITA: origem=bin/gerar_inventario.py:377, testemunha=app/core/esteira_vigia.py:116, RED=bin/tests/test_grade_fonte_em_dados.py:1105, quem-mais-le=bin/gerar_inventario.py:732, juizes novos=0, padrao=Single Source of Truth
 
-## 27/12 05:24 · sessao 15ee6dbef1ad · FOLHA-GESTAO-ETAPA-2 · leitura · origem=Code
-
-RESUMO: achado | proximo: resolver o acesso à HE do desligado e decidir a vigência da lista quando o TXT é idêntico | onde: app/ponto/services/he_pendente_lavrado.py:156, app/folha/management/commands/regerar_txt_dominio.py:118
-
-## A — Decisão de hora extra do desligado
-
-### A1 e A2. Portas existentes
-
-As três portas HTTP que gravam decisões da L-097 pertencem à Gestão de HE. `app/ponto/urls.py:18-26`.
-
-| Rota POST e view | Tela e permissão | Aceita desligado? |
-|---|---|---|
-| `/ponto/gestao-he/decidir/` — `decidir_he` | Gestão de HE, decisão individual. `autorizar_he`. `app/templates/ponto/gestao_he.html:261-282`, `app/ponto/portas/he.py:194-212` | **Sim.** Busca por PK, sem filtro de situação ou data de demissão. `app/ponto/views.py:535-542` |
-| `/ponto/gestao-he/recusar-lote/` — `recusar_he_em_lote` | Botão Dar ciência, geral ou por pessoa. `autorizar_he`. `app/templates/ponto/gestao_he.html:73-86,144-157`, `app/ponto/views.py:554-555` | **Depende.** Itens explícitos aceitam desligado por PK. O fluxo pelo retrato exige que a pessoa conste nele. `app/ponto/views.py:580-623` |
-| `/ponto/gestao-he/periodo/autorizar/` — `autorizar_he_periodo` | Autorização por período, precedida de `/ponto/gestao-he/periodo/previa/`. `autorizar_he`. `app/templates/ponto/gestao_he.html:171-184`, `app/ponto/views.py:683-679,735-736` | **Depende.** Seleciona dias do retrato acima do limite cadastrado. Sem a pessoa no retrato, a prévia recusa. `app/ponto/views.py:662-679,713-715` |
-
-A porta individual valida permissão, estado, data, motivo e minutos positivos. Não verifica se o dia antecede a demissão. A recusa explícita em lote chama essa mesma porta. `app/ponto/portas/he.py:194-228,271-285`.
-
-O recálculo do fechamento já admite desligados cuja demissão alcança a janela da competência. `app/ponto/services/fechamento.py:557-572,2384-2410`.
-
-A permissão é global pela ação `rbac_autorizar_he`. A busca individual por PK não acrescenta filtro de empresa visível ao usuário. `app/colaboradores/mixins.py:322-349`, `app/ponto/views.py:535-542`.
-
-**Demais telas examinadas:**
-
-- Espelho de ponto encaminha à Gestão de HE. `app/ponto/views.py:172-186`.
-- Central de Ação e Resolver encaminham à Gestão de HE. `app/chamados/views.py:846-866`, `app/chamados/services/resolver.py:206-209`.
-- Folha e Relatórios também encaminham à Gestão de HE. `app/folha/portas_retencao.py:67-69`, `app/templates/relatorios/index.html:115`.
-
-### A3. O link de hoje
-
-URL existente, com empresa E, pessoa P e mês/ano da competência:
-
-`/ponto/gestao-he/?empresa=E&mes=1&ano=2027&colab=P&dia=2026-12-27#foco-he`
-
-É o mesmo endereço produzido pelo Espelho. `app/config/urls.py:29`, `app/ponto/views.py:172-186`.
-
-| Situação | Resultado |
-|---|---|
-| Desligado presente no retrato, com o dia solicitado | Abre a pessoa e focaliza o dia. `app/ponto/services/gestao_he.py:350-352`, `app/templates/ponto/gestao_he.html:261-265` |
-| Desligado ausente do retrato, com outras pessoas presentes | Mostra “Nenhum colaborador do retrato casa com esta busca”. `app/templates/ponto/gestao_he.html:328-332` |
-| Retrato inexistente | Mostra aviso de ausência de lavratura. `app/templates/ponto/gestao_he.html:42-49` |
-
-Quem possui `ver_folha` pode consultar a Gestão. Os botões de decisão exigem `autorizar_he`. `app/ponto/views.py:927-988`.
-
-**Produção:** 137 dos 138 desligados medidos estavam sem linha no retrato de HE. Isso não comprova ausência de HE nesses desligados. Anexo `x_3_medida_producao.txt:34`, `app/ponto/services/he_pendente_lavrado.py:155-159`.
-
-### A4. Menor mudança necessária
-
-Nenhum link existente garante acesso à decisão de todos os desligados. A escrita individual aceita a pessoa, mas o retrato em lote seleciona exclusivamente `situacao='ativo'`. `app/ponto/views.py:535-542`, `app/ponto/services/he_pendente_lavrado.py:156-159`.
-
-A menor alteração funcional é:
-
-- Incluir os desligados pertinentes à competência no retrato existente. `app/ponto/services/he_pendente_lavrado.py:156-161`.
-- Limitar os dias deles à data de demissão, inclusive. Hoje o recorte considera somente os extremos da competência. `app/ponto/services/he_pendente_lavrado.py:76-87`.
-- Garantir a atualização do retrato antes do uso do link. A relavra individual exige retrato existente e a próxima lavratura em lote pode retirar novamente a pessoa. `app/ponto/services/he_pendente_lavrado.py:287-310,330-346`.
-
-Isso exige aval de Ronald para tocar `ponto/`, expressamente proibido pelo corte atual. A decisão continua pela porta existente. `app/docs/CORTES.md:2215`, `app/ponto/portas/he.py:178-250`.
-
-## B — Lista de participação com TXT idêntico
-
-### B1. Comportamento atual
-
-Uma pessoa pode entrar na seleção e contribuir com zero linhas. O montador devolve separadamente os IDs selecionados e as linhas do arquivo. `app/folha/export.py:828-859`.
-
-| Caminho | Quando os bytes são iguais |
-|---|---|
-| Tela `gerar_dominio_txt` | **Grava novo registro.** Não compara o hash anterior antes de registrar. O registro mais recente torna-se vigente. `app/folha/views.py:333-357`, `app/folha/models.py:164-167,204-218` |
-| Comando `regerar_txt_dominio --aplicar` | **Encerra para aquela empresa.** Se o hash coincide, executa `continue`. Conserva o registro anterior e não grava novo registro no banco. `app/folha/management/commands/regerar_txt_dominio.py:111-129` |
-
-O contrato inclui na lista quem entrou na seleção, inclusive quem produziu zero linhas. Anexo `x_1_contrato_aprovado.md:78`.
-
-### B2. Dois casos
-
-Exemplos hipotéticos. Competência 01/2027, janela 21/12/2026–20/01/2027, data de início satisfeita, sem marca externa de paga, lista conhecida e outras pessoas produzindo linhas. Fundamentos da simulação: `app/folha/export.py:981-1000`, `app/docs/CORTES.md:2216-2217`.
-
-**Caso 1 — Pessoa que entrou depois**
-
-- 10/01: mensal gerado sem P.
-- 12/01: P passa a integrar a seleção, com zero linhas.
-- 13/01: regeneração produz bytes idênticos.
-- 15/01: P é desligada.
-
-| Tratamento da regeneração | Resposta da trava |
-|---|---|
-| Conservar o registro e a lista de 10/01 | P está fora do vigente. Pode gerar rescisão se houver eventos. |
-| Gravar nova versão com a lista de 13/01 | P consta do vigente. Recusa a rescisão até nova regeneração que a exclua ou acerto no Domínio. |
-
-Fundamento: `app/docs/CORTES.md:2216-2217`.
-
-**Caso 2 — Pessoa que saiu depois**
-
-- 10/01: mensal gerado incluindo P, com zero linhas dela.
-- 12/01: P é desligada e deixa a seleção.
-- 13/01: regeneração produz bytes idênticos.
-
-| Tratamento da regeneração | Resposta da trava |
-|---|---|
-| Conservar o registro e a lista de 10/01 | P continua no vigente. Recusa. O comando idêntico não consegue liberar a rescisão. |
-| Gravar nova versão com a lista de 13/01 | P consta somente do mensal substituído. Gera com confirmação e motivo escrito. |
-
-Fundamento: `app/folha/export.py:981-990`, `app/docs/CORTES.md:2216-2217`.
-
-**Risco de pagamento duplicado:** nenhum valor de P foi lançado nesses dois TXT, pela premissa dos exemplos. A importação e o pagamento efetivos no Domínio são [nao verificado].
-
-**Risco de bloquear a rescisão:** existe nos dois casos, conforme a vigência da lista. A tela mensal oferece caminho de regeneração porque cria nova versão mesmo com bytes iguais. `app/folha/views.py:352-357`, `app/docs/CORTES.md:2216`.
-
-### B3. O que as leis respondem
-
-- **L-080:** preserva a identidade pelo cadastro. Não responde à mudança da seleção com bytes idênticos. `app/docs/LEIS.md:109`, `app/docs/CORTES.md:2217`.
-- **L-097:** resolve o pagamento da HE sem decisão. Não define a vigência da lista. `app/docs/LEIS.md:117`.
-- **L-113:** manda refazer quando o export diverge e conservar a versão anterior. Não resolve a igualdade dos bytes com seleção diferente. `app/docs/LEIS.md:160-161`.
-- **DINHEIRO, item 3:** fixa um TXT vigente e preserva os anteriores. Não especifica quando o comando idêntico constitui outra geração. `.claude/skills/dinheiro-e-exportacao/SKILL.md:46-50`.
-- **Contrato aprovado:** manda completar a lista faltante do vigente quando o comando retorna arquivo idêntico. Não define o caso de lista já conhecida e seleção diferente. Anexo `x_1_contrato_aprovado.md:85-87`.
-
-**A decisão permanece aberta.** Duas opções para Ronald:
-
-| Opção | Custo |
-|---|---|
-| Conservar registro e lista quando os bytes coincidem | Preserva o comportamento do comando, mas pode manter barrada uma pessoa já retirada da seleção. |
-| Criar nova versão quando a seleção diverge, mesmo com hash igual | Atualiza a participação vigente e preserva a anterior. Muda o comportamento do comando e pode bloquear quem entrou sem produzir linhas. |
-
-Fundamentos: `app/folha/management/commands/regerar_txt_dominio.py:118-129`, `app/docs/CORTES.md:2216-2217`.
-
-Em ambas, a lista anteriormente capturada deve permanecer como evidência daquela geração. `app/docs/CORTES.md:2217`.
-
-## O que ficou [nao verificado]
-
-- Execução das portas de HE com desligados reais e atualização efetiva dos valores lavrados.
-- Importação dos TXT e pagamentos no Domínio.
-- Frequência em produção de regenerações idênticas com seleção diferente.
-- Testes de navegador e banco dos dois cenários propostos. [nao verificado]
-- Identidade Git do HEAD da cópia.
-
-_7388 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7389 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

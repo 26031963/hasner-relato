@@ -25124,3 +25124,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 06:30 PUXADA COPILOTO-CONVERSA-POR-SESSAO -> vaga (construtor).
 - 06:30 PUXADA PAINEL-APROVA-COM-CONFIRMACAO -> vaga (construtor): a RECUSA-DO-ADMIN, que mexe no mesmo arquivo, esta parada e se junta por cima depois.
 - 06:30 RELATO-ENXUTO-1212-1305: lote 1G gravado em c088f7616 (so os dois selos); selos rodando na copia (selos_1g). A queda anterior nos mesmos dois selos e a prova do defeito.
+- 06:33 colhido RELATO-ENXUTO-1212-1305 selos_1g/r.rc (06:33 rc=0): os dois selos consertados e dois irmaos verdes; com isso os 40 selos que montam raiz propria ou leem o RELATO estao verdes no 1G.
+- 06:34 RELATO-ENXUTO-1212-1305: primeira leitura do verificador do Codex sobre c088f7616 (verif_g1), com o 1D como anexo; a juncao dele espera autorizacao.
