@@ -1,7 +1,140 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 02:23** · publicado em **27/12/2026 02:25** (UTC-3)
+> Ultima resposta processada: **27/12/2026 02:26** · publicado em **27/12/2026 02:30** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 02:26 · sessao 272637039199 · SMOKE-NAVEGADOR-NAO-FECHA · construtor · origem=Code
+
+RESUMO: achado | proximo: Code conferir RED-CERTO e verificador decidir sobre o selo fora da fatia | onde: app/core/tests/test_smoke_feriado_encerramento.py:137
+
+**Achado:** esse selo compara o resultado integral com `{'pronto': True, 'motivo': None}`. Os dois campos exigidos por C-2 e C-4 alteram essa igualdade. O selo está fora dos ARQUIVOS autorizados. A queda é prevista pela leitura, sem execução. `app/core/tests/smoke_feriado_chromium.js:56`
+
+### Decisões construídas
+
+- **C-1:** coleta de console, exceções e erros de Log pelo CDP. `app/core/tests/smoke_feriado_chromium.js:185` — E1, E2, E3 e E4.
+- **C-2:** ambos os leitores consomem `errosConsole` do resultado. `app/core/tests/test_smoke_chromium.py:149`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:570` — E1 e E6.
+- **C-3:** formatação com origem, argumentos e localização disponível. `app/core/tests/smoke_feriado_chromium.js:88` — E1 e E2.
+- **C-4:** classificação por origem de rede, URL e código de falha. `app/core/tests/smoke_feriado_chromium.js:102` — E4, E6 e R11.
+- **C-5:** acumulação durante toda a sessão, preservando ocorrências repetidas. `app/core/tests/smoke_feriado_chromium.js:36`, `:176` — R6, R9 e R11.
+- **C-6:** a sonda do feriado registra o motivo. A asserção consome a lista do protocolo uma única vez. `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:43`, `:579` — E6.
+- **C-7:** R6 e R9 recebem eventos CDP do dublê. `app/core/tests/test_smoke_veredito_encerra.py:39`, `:92`, `:98`.
+
+### Canais do protocolo
+
+A conferência documental ficou pendente devido à proibição de rede. A documentação CDP não foi localizada na cópia.
+
+| Canal | Contrato implementado | Referência para conferência |
+|---|---|---|
+| `Runtime.consoleAPICalled` | Chamadas da API console com seus argumentos | [Runtime.consoleAPICalled](https://chromedevtools.github.io/devtools-protocol/tot/Runtime/#event-consoleAPICalled) |
+| `Runtime.exceptionThrown` | Exceções JavaScript, incluindo rejeições de promessas | [Runtime.exceptionThrown](https://chromedevtools.github.io/devtools-protocol/tot/Runtime/#event-exceptionThrown) |
+| `Log.entryAdded` | Entradas de log do navegador, incluindo falhas de recursos | [Log.entryAdded](https://chromedevtools.github.io/devtools-protocol/tot/Log/#event-entryAdded) |
+
+A ausência de duplicação entre esses canais permanece **[nao verificado]** no navegador real.
+
+### RED esperado na BASE
+
+| RED | Motivo previsto | Selo |
+|---|---|---|
+| E1 | Lista vazia, apesar do `console.error` | `test_smoke_chromium.py:242` |
+| E2 | Lista vazia, apesar das duas exceções | `test_smoke_chromium.py:248` |
+| E3 | Controle negativo integrado ao RED de E1–E4 | `test_smoke_chromium.py:254` |
+| E4 | Ausência do erro local e do campo de recursos bloqueados | `test_smoke_chromium.py:256` |
+| E5 | O filtro antigo não consome os eventos CDP do dublê | `test_smoke_veredito_encerra.py:206`, `:217`, `:234` |
+| E6 | `_mede` não devolve o erro registrado pela página | `test_smoke_clique_feriado_vira_trabalho.py:615` |
+
+Execução dos REDs **[nao verificado]**.
+
+### Mutantes para o Code
+
+**C-1 — apagar a captura de `console.error`.** `smoke_feriado_chromium.js:185`
+
+```diff
+-  if (method === 'Runtime.consoleAPICalled' && ['error', 'assert'].includes(params.type)) {
++  if (method === 'Runtime.consoleAPICalled' && params.type === 'assert') {
+```
+
+Mutantes adicionais independentes, nas linhas 189 e 294.
+
+```diff
+-  if (method === 'Runtime.exceptionThrown') {
++  if (false) {
+```
+
+```diff
+-  await comando('Log.enable', {}, sessionId);
++  // Log desativado pelo mutante.
+```
+
+**C-1/E3 — aceitar mensagens informativas.** `smoke_feriado_chromium.js:185`
+
+```diff
+-  if (method === 'Runtime.consoleAPICalled' && ['error', 'assert'].includes(params.type)) {
++  if (method === 'Runtime.consoleAPICalled') {
+```
+
+**C-2 — restaurar a leitura antiga.** `test_smoke_chromium.py:149`
+
+```diff
+-    return resultado['veredito'], resultado['errosConsole']
++    return resultado['veredito'], [l for l in p.stderr.splitlines() if ':ERROR:CONSOLE' in l]
+```
+
+**C-3 — perder os argumentos seguintes.** `smoke_feriado_chromium.js:186`
+
+```diff
+-    errosConsole.push(linhaErro('console', params.args.map(argumentoConsole).join(' '), [nao verificado]
++    errosConsole.push(linhaErro('console', argumentoConsole(params.args[0]), [nao verificado]
+```
+
+**C-4 — perder a separação dos recursos bloqueados.** `smoke_feriado_chromium.js:196`
+
+```diff
+-    const destino = recursoBloqueado(entry) ? recursosBloqueados : errosConsole;
++    const destino = errosConsole;
+```
+
+**C-5 — descartar eventos durante a observação.** `smoke_feriado_chromium.js:176`
+
+```diff
+-    if (method && sessionId === sessao) recebeEvento(method, params);
++    if (method && sessionId === sessao && !assentando) recebeEvento(method, params);
+```
+
+**C-5 — apagar ocorrências do documento anterior.** `smoke_feriado_chromium.js:208`
+
+```diff
+   if (method === 'Page.frameNavigated' && !params.frame.parentId) {
++    errosConsole.length = 0;
+```
+
+**C-5 — deduplicar ocorrências legítimas.** `smoke_feriado_chromium.js:56`
+
+```diff
+-  veredito = {...veredito, errosConsole, recursosBloqueados};
++  veredito = {...veredito, errosConsole: [...new Set(errosConsole)], recursosBloqueados};
+```
+
+**C-6 — voltar a contar a lista duas vezes.** `test_smoke_clique_feriado_vira_trabalho.py:579`
+
+```diff
+-        self.assertEqual(erros, [], 'Erro de console durante o smoke')
++        self.assertEqual([*erros, *medidas['errosConsole']], [], 'Erro de console durante o smoke')
+```
+
+**C-7 — devolver o erro tardio ao stderr.** `test_smoke_veredito_encerra.py:92`
+
+```diff
+-        setTimeout(() => erroConsole(inicial.executionContextId, 'erro depois do veredito', 'file:///pagina.html'), 1000);
++        setTimeout(() => fs.writeSync(2, '[DUBLE:ERROR:CONSOLE] erro depois do veredito\n'), 1000);
+```
+
+### Entrega
+
+Duas novas aberturas reais previstas pelos testes, uma compartilhada por E1–E4 e outra por E6. `test_smoke_chromium.py:215`, `test_smoke_clique_feriado_vira_trabalho.py:615` [nao verificado]
+
+Os cinco arquivos autorizados foram editados. Validação estática Python e `git diff --check` concluídos. Sintaxe JavaScript, suite e mutantes **[nao verificado]**. [nao verificado]
+
+LEI-AKITA: origem=CDP (`app/core/tests/smoke_feriado_chromium.js:182`), testemunha=resultado do driver (`:56`), RED=E1–E6 e R11, quem-mais-le=abre_por_veredito e _mede, juizes novos=0, padrao=n/a (instrumento).
 
 ## 27/12 02:23 · sessao 336e6e7673c4 · PECA-E-PISTA-1312-2100 · verificador · origem=Code
 
@@ -1602,13 +1735,4 @@ O teste alternativo lê o inventário real. O Code precisa disponibilizar o `bin
 
 **Entrega:** cinco arquivos autorizados alterados. Conferência estática realizada. Certificação do comportamento, REDs, mutantes e suite inteira permanece com o Code e o opus verificador [nao verificado]. [nao verificado]
 
-## 27/12 01:47 · sessao 8f5ddc1cbba2 · - · - · origem=Ronald (tmux)
-
-- **Saiu do censo:** `alarme_sessao_ociosa.py`, cron a cada 20 minutos e selos, pela LIMPEZA-2. Também saiu `fabricante.sh`, pela LIMPEZA-1. [app/docs/LAPIDES.md:1008–1018]
-- **Novo leitor:** `gerar_inventario.py` abre o RELATO inteiro e resolve referências numéricas da GRADE por posição e ID. A janela de dias é indeterminada, pois mover linhas desloca índices. É chamado pelo publicador com `--grade-publicada`, portanto pode ler a cada execução de cinco minutos. [bin/gerar_inventario.py:134–138,376–401,460–487,703–718] [bin/relato.sh:175–176] [nao verificado]
-- **RC:** mantém leitura integral e janela de 24 horas do mtime. Hoje e ontem bastam para marcas realmente atribuídas a RCs vivos. A identidade atual não distingue datas. O `colher_rc` aceita RC regular sem expiração e precisa de marcas antigas para preservar idempotência. [bin/rc_sem_colher.py:155,190–215,238–260,487–529,576–601,891–907] [bin/colher_rc.py:38–44,94–133]
-- **Disjuntor:** mantém a fotografia B3 integral dupla, com até três tentativas, e despacho integral sem TTL. Perguntas abertas e respostas elegíveis do B3 precisam continuar no topo até seu efeito. [bin/disjuntor.py:1229–1299,1302–1356,1375–1406,4152–4185]
-- **Custo:** por leitura integral, 6.547.675 bytes (x_3). O juiz de RC pode fazer até 60 leituras em cinco minutos, aproximadamente 392,86 MB em bytes lógicos. O B3 lê 13,10 MB por tentativa completa. Frequência efetiva de Stop, B3 e colheita [nao verificado]. [bin/rc_sem_colher.py:2–9] [bin/disjuntor.py:4025–4038,1302–1356]
-- **Topo/handoff:** continuam com faixa, janela e bloco delimitado pela primeira `## ` ou segundo `# RELATO`. [bin/hook_stop_fila1.py:518–590,1732–1777] [bin/handoff_sessao.sh:94–135]
-
-_7312 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7313 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

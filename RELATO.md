@@ -24850,3 +24850,9 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 02:25 CENTRAL-DE-ACAO-LISTA lote 2: os 17 erros do l2/r0 cura_gaveta estão em testes antigos; 8 deles são um teste só, com o caso montado à mão sem a chave nova dia_do_fato, a acertar no lote 3; o log se confere com o lote 3 na mão. Recorte dos 22 defeitos armado em l2/r1
 - 02:25 CENTRAL-DE-ACAO-LISTA lote 2: bug provado, chamados/views_resolver.py:33-34 importa ponto no topo e fura o contrato da direção A16; cura = import dentro da função, no commit do lote 3
 - 02:25 colhido FOLHA-GESTAO-ETAPA-2 a1/r1b/r.rc (02:25 rc=0): vizinhos da A1 verdes com o módulo certo
+- 02:27 colhido SMOKE-NAVEGADOR-NAO-FECHA construtor_l1c/r.rc (02:26 rc=0): a porta comum lê os erros pelo protocolo do navegador; diff em leitura, um achado sobre selo fora da fatia
+- 02:29 superado SMOKE-NAVEGADOR-NAO-FECHA construtor_2a/r.rc (02:28 rc=9): parado por mim, a base mudou para 0bd32092e
+- 02:29 superado SMOKE-NAVEGADOR-NAO-FECHA l1b/r1/r.rc (02:28 rc=9): parado por mim, a base mudou para 0bd32092e
+- 02:29 superado SMOKE-NAVEGADOR-NAO-FECHA censo_console/r.rc (02:28 rc=9): parado por mim, a base mudou para 0bd32092e
+- 02:29 SMOKE-NAVEGADOR-NAO-FECHA: 0bd32092e na cópia, a porta comum vê erro de JavaScript (prova no navegador da imagem em construtor_l1c/prova/s.txt). ACHADO, bug provado: a porta não espera o navegador morrer antes de apagar o perfil (até 10 processos vivos por até 50 ms em toda abertura, medida_encerramento/placar.txt; 1 queda em 161 testes); cura em construtor_l1d. Medida das telas com a porta curada em censo_telas
+- 02:30 colhido GESTAO-DE-CAMPO-PAGINA-UNICA l5/volta/r.rc (02:30 rc=0): inteira de d23539f22, 22.128 OK
