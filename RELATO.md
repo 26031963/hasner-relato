@@ -1,5 +1,5 @@
-ESPERANDO: CENTRAL-DE-ACAO-GAVETA 3a rodada em 40040da35, suite inteira e bateria de selos | pid=345119 | arquivo=logs/CENTRAL-DE-ACAO-GAVETA/p23/volta/r.rc
-AVISO: CLEAR devido desde 23:23
+ESPERANDO: CENTRAL-DE-ACAO-GAVETA 4a rodada em 7b3419b39, suite inteira e bateria de selos | pid=677693 | arquivo=logs/CENTRAL-DE-ACAO-GAVETA/p23/volta/r.rc
+AVISO: CLEAR devido desde 23:56
 
 AVISO AO RONALD (21:54 26/12): o conserto do exame noturno ENCERROU sem subir, como o seu aval mandava. A releitura aprovou os dois primeiros consertos e bloqueou no prazo: a leitura das noites antigas nao tem corte proprio, e pela conta dela 421 s ali passariam dos 32 min; medido agora, as 94 noites guardadas se leem em 0,024 s. O codigo esta guardado, e o exame segue sem relatorio de madrugada.
 
@@ -19664,6 +19664,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**26/12 23:55:58 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:29bd32cbd8 (1664 car., na trilha privada)
+
 **26/12 23:41:19 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:88a2f81889 (380 car., na trilha privada)
 
 **26/12 23:28:54 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:248af66044 (498 car., na trilha privada)
@@ -24685,3 +24687,9 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 23:45 colhido GESTAO-DE-CAMPO-PAGINA-UNICA construtor_l4c/r.rc (23:43 rc=0): o relogio do app fica fora da conta do roteiro; gravado em 26c6d5114 (refs/rescaldo/gestao-de-campo-l4c). l4/r2 no ar (recorte, RED do roteiro e os 8 defeitos dele); l4/volta espera a suite da GAVETA; construtor_l5 armado
 - 23:45 EC141-JORNADA-42H-1012-1110: a volta (com selos) espera a GAVETA, o ensaio e o corredor das 04:30 as 09:20; a suite inteira dela sai adiantada na pista (txt12_l2/suite_adiantada), so para uma queda aparecer de noite
 - 23:49 colhido CENTRAL-DE-ACAO-GAVETA p23/ordem/r.rc (23:38 rc=0): a ordem trocada derruba 6 casos na juncao; em 40040da35 os 6 testes do roteiro passam como estao (p23/ordem2), e a previa ja tem 988 e 484 testes verdes e a guarda do aviso, tirada, derruba 12
+- 23:55 colhido CENTRAL-DE-ACAO-GAVETA p23/ordem2/r.rc (23:49 rc=1): como esta, 6 testes verdes; com a ordem trocada, 1 caso parado 120 s no navegador, nao por afirmacao. Repetido no commit novo (p23/ordem3)
+- 23:55 colhido CENTRAL-DE-ACAO-GAVETA p23/previa/parada_3/r.rc (23:50 rc=1): o mesmo caso parado, e a rodada em paralelo parou sem dizer qual caiu, porque o 40040da35 guardava o objeto da resposta. Regressao da propria volta, so de teste
+- 23:55 colhido CENTRAL-DE-ACAO-GAVETA p23/verif/parada_3/r.rc (23:50 rc=3): nao abriu, a previa nao estava verde
+- 23:55 colhido CENTRAL-DE-ACAO-GAVETA p23/host_v1/parada_3/r.rc (23:53 rc=9): bateria parada por mim com 9 min, para o Codex entrar
+- 23:55 colhido CENTRAL-DE-ACAO-GAVETA construtor_v3e/r.rc (23:54 rc=0): 3 linhas do teste, gravado em 7b3419b39 (refs/rescaldo/gaveta-p23-d). 4a rodada no ar: host_v1, volta, previa, ordem3 e verif; o marco e o pouso ja apontam para ele
+- 23:55 ACHADO: o navegador de teste para por 120 s logo depois de abrir a pagina, sem afirmacao caida: 15 vezes em 26/12, 13 delas em SmokeDecisaoResolverTest, a classe mais rodada do dia; cenarios e cascas variados, nas duas pistas, tambem antes desta volta. Causa [nao verificado]. Vai a fila com as perguntas da ENTRADA-DE-OBRA
