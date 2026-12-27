@@ -1,7 +1,36 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 04:34** · publicado em **27/12/2026 04:34** (UTC-3)
+> Ultima resposta processada: **27/12/2026 04:35** · publicado em **27/12/2026 04:39** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 04:35 · sessao b9e9d81f1962 · SMOKE-NAVEGADOR-NAO-FECHA · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar suite, RED e mutantes na sessão | onde: app/core/tests/test_smoke_veredito_encerra.py:183
+
+### Lote 2A
+
+Cada mutante abaixo apresenta o trecho original e sua substituição proposta. O RED indicado aguarda execução [nao verificado].
+
+- `app/core/tests/test_smoke_clique_comunicado_confirmar.py:70` — Migrado para `abre_por_veredito`. Mutante em `:53`, `pares.push([k, val]);` → `if (k !== 'app') pares.push([k, val]);`. RED esperado em `:128`. **4 aberturas**.
+- `app/core/tests/test_smoke_clique_comunicado_criar.py:69` — Migrado para `abre_por_veredito`. Mutante em `:45`, `campos[k] = String(val);` → `if (k !== 'titulo') campos[k] = String(val);`. RED esperado em `:105-108`. **2 aberturas**.
+- `app/core/tests/test_smoke_clique_comunicado_encerrar.py:70` — Migrado para `abre_por_veredito`. Mutante em `:50`, `s.textContent.trim() === %(titulo)s` → `s.textContent.trim() !== %(titulo)s`. RED esperado em `:101`. **2 aberturas**.
+- `app/core/tests/test_smoke_clique_console_sininho.py:73` — Migrado para `abre_por_veredito`. Mutante em `:46`, `campos[k] = String(val);` → `if (k !== 'voltar') campos[k] = String(val);`. RED esperado em `:114`. **2 aberturas**.
+- `app/core/tests/test_smoke_clique_criar_setor_ad.py:74` — Migrado para `abre_por_veredito`. Mutante em `:57`, `emp.value = %(emp)s;` → `emp.selectedIndex = 0;`. RED esperado em `:107-124`. **3 aberturas**.
+- `app/core/tests/test_smoke_clique_criar_usuario_ad.py:75` — Migrado para `abre_por_veredito`. Mutante em `:48`, `body: opts.body || ''` → `body: (opts.body || '').replace(/&perfil=[^&]*/, '')`. RED esperado em `:111-121`. **4 aberturas**.
+- `app/core/tests/test_smoke_clique_feriado_form.py:73` — Migrado para `abre_por_veredito`. Mutante em `:48`, `(campos[k] = campos[k] || []).push(String(val));` → `if (k !== 'fonte') (campos[k] = campos[k] || []).push(String(val));`. RED esperado em `:116`. **3 aberturas**.
+- `app/core/tests/test_smoke_clique_grupo_criar.py:76` — Migrado para `abre_por_veredito`. Mutante em `:60`, `o.selected = (o.value === %(membro)s);` → `o.selected = false;`. RED esperado em `:116`. **2 aberturas**.
+- `app/core/tests/test_smoke_clique_grupo_salvar.py:83` — Migrado para `abre_por_veredito`. Mutante em `:63`, `if (membros !== null) {` → `if (membros === null) membros = []; if (membros !== null) {`. RED esperado em `:142-144`. **3 aberturas**.
+- `app/core/tests/test_smoke_clique_sindicato_p5h.py:85` — Migrado para `abre_por_veredito`. Mutante em `:68`, `if (%(clicar)s) { alvo.click(); }` → `if (%(clicar)s) { alvo.click(); } alvo.checked = true;`. RED esperado em `:137`. **2 aberturas**.
+- `app/core/tests/test_smoke_clique_vincular_setor_usuario.py:69` — Migrado para `abre_por_veredito`. Mutante em `:49`, `body: opts.body || ''` → `body: 'setor_id=&acao=add'`. RED esperado em `:109`. **3 aberturas**.
+
+### Conferência estática
+
+- **11 portas migradas, 30 aberturas previstas**, conforme os leitores acima.
+- Sondas, classes de teste, asserções e reenvios pelo Client preservados na comparação sintática com a base, nos onze arquivos acima. [nao verificado]
+- Prazo original de 120 s, leitura terminal com `observacao_ms=0` e decodificação com `html.unescape` preservados (`app/core/tests/smoke_processo.py:12`, `app/core/tests/test_smoke_chromium.py:144-181`, `app/core/tests/test_smoke_clique_comunicado_confirmar.py:70-74`).
+- Equivalência dos resultados, execução da suíte e morte dos mutantes [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=app/core/tests/test_smoke_chromium.py:144, testemunha=app/core/tests/smoke_feriado_chromium.js:73, RED=app/core/tests/test_smoke_veredito_encerra.py:183 [nao verificado], quem-mais-le=censo x_2 seção 3, juizes novos=0, padrao=n/a (instrumento)
 
 ## 27/12 04:34 · sessao 60292661c32d · CENTRAL-DE-ACAO-LISTA · construtor · origem=Code
 
@@ -1730,99 +1759,4 @@ RESUMO: bloqueia 2 | fila 2 | commit 0ecce68905fafb4e694ad0e89282e330cf77359e | 
 - O anexo x_7 informa 22.130 testes verdes e os mutantes recusados. Execução independente [nao verificado]. [nao verificado]
 - Tempos comparativos, quantidade de contas livres em produção por perfil, identidade Git e junção final com GAVETA e CENTRAL-DE-ACAO-LISTA [nao verificado].
 
-## 27/12 03:43 · sessao 31f2ebec5b4d · GAVETA-CARREGA-UMA-VEZ-SO · leitura · origem=Code
-
-RESUMO: achado | proximo: RED no navegador e retirada do ouvinte global apos o pouso da GAVETA | onde: app/templates/core/_drawer_generico.html:143
-
-### (1) JA FAZ OU E PRODUCAO?
-
-É defeito da classe de carregamento automático. O ouvinte reprocessa o elemento que acabou de receber a resposta. O x_1 demonstra três GETs por carregamento e o x_2 demonstra repetição em produção. `app/templates/core/_drawer_generico.html:139-145`, anexo `x_1_medida_no_navegador.txt:2-13`.
-
-### (2) QUANTO AFETA?
-
-| Rota | Aberturas | Pedidos | Excedentes | Tempo somado dos excedentes |
-|---|---:|---:|---:|---:|
-| disponibilidade | 113 | 342 | 229 | 2min15s |
-| pendencias_disputa | 105 | 202 | 97 | 28min17s |
-| calendario | 492 | 645 | 153 | 3min51s |
-| preview_exportacao | 7 | 9 | 2 | [nao verificado] |
-| fase_12x36 | 7 | 7 | 0 | 0 |
-
-Fonte: anexo fornecido `x_2_producao.txt:2-6`. Total de 481 pedidos acima das 724 aberturas, com 34min23s de duração somada nas rotas cronometradas. Atribuição integral ao defeito, quantidade de colaboradores distintos e impacto financeiro [nao verificado]. A gaveta nova ainda estava fora do ar na medida.
-
-**Censo dos 13 elementos com `load` na cópia**, todos GET. Caminhos relativos a `app/templates/`.
-
-| Elemento e localização | Alvo | Troca | Pedidos por carregamento |
-|---|---|---|---|
-| `chamados/partials/_resolver_pessoa.html:158` | próprio div | innerHTML | 3, x_1 |
-| `chamados/painel_gestao.html:17` | próprio span | innerHTML | 3 esperados [nao verificado] |
-| `colaboradores/partials/painel_situacional.html:319` | próprio div | innerHTML | 98 triplas, 4 únicas, demais no x_2 |
-| `colaboradores/partials/painel_situacional.html:323` | próprio div | innerHTML | 33 triplas, 62 únicas, demais no x_2 |
-| `core/_painel_grid.html:6` | própria sentinela | outerHTML | 1 por offset esperado |
-| `core/_painel_lote.html:8` | própria sentinela | outerHTML | 1 por offset esperado |
-| `ponto/fechamento.html:281` | própria linha | outerHTML | 1 por offset esperado |
-| `ponto/_fech_lote.html:9` | própria linha | outerHTML | 1 por offset esperado |
-| `colaboradores/partials/painel_situacional.html:306` | própria linha | outerHTML | 1 por offset esperado |
-| `colaboradores/partials/_ps_lote.html:12` | própria linha | outerHTML | 1 por offset esperado |
-| `colaboradores/partials/painel_vinculo.html:172-173` | próprio div | outerHTML | 1, confirmado no x_2 |
-| `folha/exportar.html:30` | `#preview-box` | innerHTML padrão | 1 esperado |
-| `folha/index.html:96-99` | `#preview-exportacao` | innerHTML padrão | 1 esperado |
-
-As seis sentinelas são substituídas e têm `delay:150ms`. A fase substitui o nó por um parcial sem `load`. Os seletores da folha conservam seu nó e carregam mediante empresa selecionada ou mudança. Contagens esperadas sem medição individual [nao verificado]. `app/templates/colaboradores/partials/_fase_12x36.html:3`, vendor HTMX:1.
-
-### (3) SAÍDA EXISTENTE
-
-Cabe obra curta de infraestrutura da interface. Lista ao DP, cadastro, aviso e bateria do motor não eliminam o reprocessamento nem os pedidos excedentes. `CLAUDE.md:261-272`, `app/templates/core/_drawer_generico.html:143-145`.
-
-### (4) DEPENDE DE JUIZ EM OBRA?
-
-Nenhuma dependência de juiz de domínio demonstrada. Existe conflito de arquivo com CENTRAL-DE-ACAO-GAVETA, em curso exclusivamente para pousar. Ela modificou `abrirDrawer` e `fecharDrawer`; a LISTA e HE-GAVETA-CABECALHO-LEGIVEL também dependem das respectivas telas. `app/docs/CORTES.md:2329,2426`, `app/docs/BACKLOG.md:3050-3053`. PS-UM-MONTADOR-SALDO está aberto (`app/docs/BACKLOG.md:3036`). Outros escritores simultâneos [nao verificado].
-
-### (5) APETITE
-
-Proposta de **1 fatia, até 2 voltas**. RED pela porta, cura na origem e conferência dos três caminhos de navegador. `CLAUDE.md:277-283`.
-
-### (6) O OUVINTE AINDA TEM FUNÇÃO?
-
-Conferido diretamente em `app/core/tests/vendor/htmx-1.9.10.min.js:1`:
-
-- `m` insere e agenda `n.tasks.push(Oe(i))`. `Oe` executa `n(e,Q.config.addedClass);zt(e);Nt(e);qe(e);ce(e,"htmx:load")`. `zt` processa o nó e descendentes. [nao verificado]
-- **innerHTML** — `Ue` chama `m(e,n,t,r)`. Processamento automático.
-- **outerHTML** — `Ie` chama `m`; para BODY delega a `Ue`. Processamento automático.
-- **afterbegin, beforebegin, beforeend, afterend** — `ke`, `Pe`, `Me`, `Xe` chamam `m`. Processamento automático; uso efetivo desses estilos na aplicação [nao verificado].
-- **delete e none** — `De` remove o nó; `Fe` retorna diretamente para `none`. Sem inserção principal.
-- **OOB** — `Ee` chama `Fe` com as mesmas tarefas de settle. Processamento automático, inclusive quando a troca principal é `none`.
-- `hx-preserve` reaproveita o nó existente; `hx-disable` impede processamento. Vendor:1; exemplo `app/templates/core/_filtro_campos.html:106`.
-
-O vendor emite `htmx:afterSwap` antes de `oe(n.tasks,function(e){e.call()})`. `_t` compara `initHash` com `Le`, que inclui atributos como `class`; `Ne` limpa os dados, inclusive `loaded`; `qt` dispara novamente o `load`. Isso confirma a causa do x_1. Vendor:1.
-
-**Férias:** `#ferias-secao` e Corrigir usam `outerHTML`; o HTMX processa os novos formulários nativamente. `app/templates/ferias/_secao_colab.html:1,162-173`.
-
-O HTML vindo de fetch já tem processamento explícito na abertura da gaveta, Espelho e Férias. `app/templates/core/_drawer_generico.html:26-41,180-199`. Há fetches manuais sem processamento explícito, mas também sem emissão de `afterSwap` (`_drawer_generico.html:120-126`). Caminho que dependa exclusivamente do ouvinte [nao verificado].
-
-A emissão manual encontrada está em teste de rótulos, `app/chamados/tests/test_bo_rotulo_encerrado.py:215-229`. Emissor manual em produção [nao verificado].
-
-### (7) MENOR CONSERTO NA ORIGEM
-
-**Retirar o bloco 139-145**, preservando o processamento explícito dos fetches. Perde-se a possibilidade de processamento incidental por `afterSwap` manual. Guardar o ouvinte mediante marcador explícito para conteúdo inserido manualmente também seria possível, mas nenhum consumidor real dessa cobertura foi demonstrado. Filtrar apenas o elemento com `load` deixa o risco de reprocessar seus descendentes. Vendor:1.
-
-Atualizar a referência histórica em `_drawer_generico.html:35-40` e `app/holerite/tests/test_selo_previa_lote.py:15-17`. A asserção desse selo protege o fetch, nas linhas 45-51. O ouvinte próprio da paginação situacional desempenha outra função (`app/templates/colaboradores/partials/painel_situacional.html:98-123`, `app/colaboradores/tests/test_selo_lotes_x_paginador.py:70-74`).
-
-### (8) CONSEQUÊNCIA NO USO E NA GRAVAÇÃO
-
-Sim, pode interromper uma edição. O calendário tem formulários e textarea dentro do popover; o observador fecha o popover quando seu gatilho é removido pela troca. `app/templates/colaboradores/partials/_calendario_grade.html:142`, `app/static/js/popover-acao.js:105-108,135-155`. Ocorrência em produção [nao verificado].
-
-Nenhum `hx-post` com `load` no censo. `Ne` remove os antigos ouvintes HTMX antes de reinstalá-los, vendor:1. O x_1 mostra um POST de veredito e um de confirmação, atos distintos. Gravação duplicada [nao verificado].
-
-As duas cascas incluem a gaveta (`app/templates/base.html:416`, `base_app.html:154`). A inclusão adicional da Central está dentro do título (`chamados/painel_gestao.html:3`, `base.html:7`). Dupla instalação executável [nao verificado].
-
-### (9) RED PELA PORTA REAL
-
-Usar `app/core/tests/navegador_com_portas.py:89-92,111-170`, que serve o HTMX local, usa Chromium e registra os pedidos atendidos pelo cliente Django.
-
-- **Resolver:** ampliar `test_troca_e_calendario_por_dentro_da_gaveta`, hoje permissivo com `>=2` calendários. Exigir exatamente um GET de calendário por abertura e por releitura, após settle e quiescência, nas duas cascas. `app/core/tests/test_smoke_resolver_portas.py:92-120,956-1036`.
-- **Painel Situacional:** abrir pelo `#btn-painel-sit`, esperar os dois conteúdos, contar exatamente um GET de disponibilidade e um de pendências; repetir ao reabrir. Conferir também um GET por offset. `app/templates/colaboradores/partials/botao_painel_situacional.html:29-41`, `painel_situacional.html:306,319,323`.
-- **Férias:** abrir ficha e aba Férias, executar uma correção que substitua `#ferias-secao`; depois clicar em Corrigir (admin) de outro agendamento e confirmar. Exigir um POST HX por ato, saldo, ausências e trilha corretos. `app/templates/ferias/_secao_colab.html:162-173`, `app/ferias/views.py:421-465`, `app/ferias/test_canc_admin_view.py:28-58`.
-- Prova de sensibilidade: restaurar o ouvinte deve derrubar a contagem de pedidos; o roteiro de Férias protege a retirada contra regressão. Execução desses REDs [nao verificado].
-
-_7344 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7345 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
