@@ -1,7 +1,168 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 07:20** · publicado em **27/12/2026 07:24** (UTC-3)
+> Ultima resposta processada: **27/12/2026 07:27** · publicado em **27/12/2026 07:29** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 07:27 · sessao 51b4df63cdd7 · CENTRAL-DE-ACAO-LISTA · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 11 | proximo: refazer censo da F2 sobre c3c727e95a904ca64059f86c3196efcdc801af0e | onde: .claude/skills/fila-e-dossie/SKILL.md:34
+ITENS: 1 verde | 2 verde | 3 verde | 4 verde | 5 verde | 6 verde | 7 verde [nao verificado]
+
+**DIVERGENCIA**
+
+Nenhuma regra viva contrariada sem emenda ou autorização expressa. CLAUDE.md:212-215.
+
+**OBSERVACAO**
+
+- **O1 — Item (1).** A antecipação da construção aplica literalmente a TUDO-ANDA-1012-1745. O pouso continua condicionado. Dependência efetiva continua exigindo `PUXA` no RELATO. app/docs/PROMPTS.md:3677, .claude/skills/fila-e-dossie/SKILL.md:35.
+- **O2 — Portão do dossiê.** A emenda substitui a exigência de lista e fatia 1 no ar pela árvore integrada da lista e pelo censo refeito. Continuam mapa, censo fechado, leis herdadas, contrato de entrada, matriz RED, padrão, confronto de arquivos com obras em voo e zero perguntas de lei. Igualdade na sombra e produção e aprovação dos REDs continuam como provas da entrega. x_1_aval.txt:5, .claude/skills/fila-e-dossie/SKILL.md:32-34, app/docs/CORTES.md:2478.
+- **O3 — Dois blocos.** Podem ser dois construtores sucessivos, cada qual com seu commit, na mesma volta 0. Um pouso e duas voltas de cura contadas depois do primeiro verificador da fatia inteira. app/docs/CORTES.md:2484, app/docs/CORTES.md:2464.
+- **O4 — Itens (3) e (4).** Sim. O verificador sem bloqueio autoriza a abertura da sucessora mesmo com suite inteira ou opus final da anterior pendentes. Se a anterior reprovar, guarda-se a cópia dependente, cura-se a anterior e recompõe-se a sucessora, renovando as provas afetadas. Se a anterior encerrar, o pouso dependente fica retido. x_1_aval.txt:7-8, .claude/skills/cura-e-selos/SKILL.md:50-54, .claude/skills/raias-e-pouso/SKILL.md:41-45.
+- **O5 — Item (5).** O aval das 07:00 já autoriza duas curas que beneficiam a leitura da lista: HE em `itens_sem_decisao`, incluindo a busca desnecessária do nome reserva, e prazo das perguntas em `creditos_perguntas`. A F1 mede e cura o saldo, respeitando essas autorizações. x_6_aval_da_gaveta_e_da_rescisao.txt:5-8, app/docs/CORTES.md:2176.
+- **O6 — Item (6), vez.** Pelo trecho «Nao passa na frente de conserto de obra que esta para subir […] nem do item (1)», precedem a F2, quando andáveis:
+  - Consertos de SMOKE, LISTA, FOLHA, GESTAO e EC141.
+  - Item (1) do aval das 07:00, PILHA e SIGILO (B).
+  - Depois F2, depois RESOLVER-ESPERA-VISIVEL-2712-0715 na vaga seguinte. As prioridades relativas das obras anteriores seguem a ordem vigente. x_1_aval.txt:10.
+  - Uma volta de conserto da RELATO-ENXUTO, caso seja de obra em voo para subir, também precede a F2 pela regra geral de conserto. A cópia disponível registra sua espera atrás das obras de produto. Estado atual [nao verificado]. app/docs/CORTES.md:2084, app/docs/RELATO.md:24824.
+- **O7 — LACO e B3.** Os três IDs individualizam contagem e gatilhos. O LACO geral vale dentro do teto. No bloqueio da segunda volta, prevalece a exceção expressa do aval anterior: guardar código e devolver ao Ronald, sem LACO. B3 continua próprio de cada obra. app/docs/CORTES.md:2484, CLAUDE.md:216-233, .claude/skills/paradas-e-avais/SKILL.md:20-34.
+- **O8 — Item (2).** Identidade do entregue e chave completa da HE são referências aos fatos existentes. A leitura atual reduz entregues a contadores e usa empresa/competência no recorte da HE. app/chamados/services/resolver.py:49-75,115-120.
+  - Texto livre fica na origem, permissões na leitura e escritor único da projeção. As novas tabelas devem entrar no inventário, máscara e selo na F2. app/chamados/services/resolver_caso.py:243, bin/sombra_regras_pessoais.py:1-12,162-180, app/docs/CORTES.md:2478,2499-2504.
+- **O9 — Item (7).** Arquivo em comum continua exigindo coordenação, cópias próprias e recomposição antes da prova da árvore definitiva. O custo foi expressamente aceito. app/docs/PROMPTS.md:3677, app/docs/CORTES.md:2520, .claude/skills/raias-e-pouso/SKILL.md:36-45.
+- **O10 — Proibido e Pronto.** Compatíveis. O Pronto deste aval é o despacho. Os portões de entrega anteriores continuam válidos, incluindo as 24 comparações, passagens pelos turnos e crons, RED, suite certificada, selos, opus final com APROVA-DIFF e deploy. app/docs/CORTES.md:2484-2487,2505-2508, .claude/skills/codex-e-agentes/SKILL.md:28-35.
+- **O11 — Registros.** Antes da abertura, registrar os três IDs no BACKLOG, atualizar `contrato_lotes.md`, registrar despacho, puxada e esperas no RELATO, o aval no PROMPTS e no CORTES.json/MD e seu ato no índice de LEIS, sem nova L-NNN. CLAUDE.md:322-327, app/docs/LEIS.md:54-55, app/docs/CORTES.md:3, .claude/skills/fila-e-dossie/SKILL.md:19.
+
+**NAO VERIFICADO**
+
+- Registro efetivo do aval das 07:20, do das 07:00, dos três IDs novos e das emendas contratuais. Ausentes na cópia ou disponíveis apenas nos anexos. [nao verificado].
+- Estado atual das obras, entrega de 12/2026, conteúdo de c3c727e95a904ca64059f86c3196efcdc801af0e e ganhos efetivos do lote 4. [nao verificado].
+
+Limitação desta conferência: a janela CLAUDE.md:145-285 excedeu o tamanho de leitura solicitado. Nenhum arquivo foi alterado.
+
+## 27/12 07:25 · sessao f9a3c65ef609 · CENTRAL-DE-ACAO-LISTA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED, mutantes, suite e verificador | onde: app/chamados/services/raiox.py:69-74
+
+Construção concluída na cópia, sobre a BASE `61525a7e546786f4b8bcd44e893abce6aa8c42c2`. Verde de entrega da construção. Certificação pelo Code [nao verificado].
+
+## Decisões
+
+- **B-1.** Preservada a prioridade do destino, o crédito ao pai e os dois conjuntos independentes. `app/chamados/services/raiox.py:167-176`.
+- **B-2.** Caso de origem contemplado pela fixture de 20 perguntas pertinentes e 600 alheias. Ganho efetivo em produção [nao verificado]. `app/chamados/tests/test_creditos_perguntas_recorte.py:54-100`.
+- **B-3.** Implementada união SQL das PKs candidatas, com ordenação limpa exclusivamente nas duas pernas. `app/chamados/services/raiox.py:69-90`.
+- **B-4.** Captura do SQL real e `EXPLAIN (ANALYZE, FORMAT JSON)` do plano completo. Índice da FK do pai em produção e plano executado [nao verificado]. `app/chamados/models.py:1991-1997`; `app/chamados/tests/test_creditos_perguntas_recorte.py:74-100`.
+- **B-5.** Preservado o queryset recebido, incluindo anotações, janela, ordenação, offset e limite. `app/chamados/services/raiox.py:71-74`; `app/chamados/tests/test_creditos_perguntas_recorte.py:128-157`.
+- **B-6.** Conservadas as duas leituras, inclusive quando a primeira encontra universo vazio. `app/chamados/services/raiox.py:71-74,150-156`; `app/chamados/tests/test_creditos_perguntas_recorte.py:210-244`.
+- **B-7.** Conservado o fluxo do fio com queryset previamente avaliado e novo recorte por `filter`. `app/chamados/services/fio.py:591-600,755-786`; `app/chamados/tests/test_creditos_perguntas_recorte.py:143-147`.
+- **B-8.** Conservados `q_vivas`, exclusão conjunta, cinco colunas, juiz da resposta, conferência de vitalidade, ato composto e processamento em lotes. `app/chamados/services/raiox.py:49-60,90,150-176`.
+
+## REDs e contraprovas
+
+| RED | Mordida esperada |
+|---|---|
+| B-R1 | Na BASE, o OR entre relações distintas permite a varredura das 620 perguntas. O teto de 200 linhas deve falhar. `test_creditos_perguntas_recorte.py:54-100`. Plano efetivo [nao verificado]. |
+| B-R2 | Expectativas literais para prioridade, repetição, destino ausente, morto, fora do recorte e pertencimento simultâneo. `test_creditos_perguntas_recorte.py:102-126`. |
+| B-R3 | Expectativas literais para filtros, vazio, anotação, janela e página com offset. `test_creditos_perguntas_recorte.py:128-157`. |
+| B-R4 | Expectativas distintas para leitura lavrada e conferência pelo juiz vivo, incluindo testemunha de retratação e revogação pelo ato. `test_creditos_perguntas_recorte.py:159-208`. |
+| B-R5 | Alteração efetiva da vitalidade entre leituras, incluindo universo inicialmente vazio. `test_creditos_perguntas_recorte.py:210-244`. |
+
+B-R2 a B-R5 são selos de conservação, cuja passagem na BASE é esperada pelo contrato. Execução [nao verificado].
+
+## Mutantes a plantar
+
+**M1 — restaurar o OR.** `raiox.py:71-73`.
+
+Antes:
+
+```python
+_por_destino = PerguntaDisputa.objects.filter(chamado_destino__in=vivo).order_by().values('pk')
+_por_pai = PerguntaDisputa.objects.filter(disputa__chamado__in=vivo).order_by().values('pk')
+_pq = PerguntaDisputa.objects.filter(pk__in=_por_destino.union(_por_pai))
+```
+
+Depois, restaurando também a importação de `Q`:
+
+```python
+_pq = PerguntaDisputa.objects.filter(
+    Q(chamado_destino__in=vivo) | Q(disputa__chamado__in=vivo))
+```
+
+Cai B-R1 pelo teto de linhas [nao verificado].
+
+**M2 — alterar prioridade ou cardinalidade.** `raiox.py:168-175`. Cada substituição constitui um mutante independente.
+
+| Antes | Depois |
+|---|---|
+| `if _cd and _cd in _vivo_ids:` | `if _dc:` com a ordem dos dois ramos invertida |
+| `elif _dc:` | `if _dc:` |
+| `if _cd and _cd in _vivo_ids:` | `if _cd:` |
+| `out = set()` e `out.add(...)` | `out = []` e `out.append(...)` |
+
+Cai B-R2 [nao verificado].
+
+**M3 — perder o recorte original.** `raiox.py:71`. Antes:
+
+```python
+_por_destino = PerguntaDisputa.objects.filter(chamado_destino__in=vivo).order_by().values('pk')
+```
+
+Plantar, independentemente, imediatamente antes dessa linha, conservando-a:
+
+```python
+vivo = vivo.order_by()
+```
+
+```python
+vivo = vivo.all()
+vivo.query.annotations.clear()
+```
+
+```python
+vivo = vivo.all()
+vivo.query.clear_limits()
+```
+
+```python
+vivo = vivo.model.objects.filter(status_local__in=('aberto', 'em_analise', 'registrado'))
+```
+
+Cai B-R3 [nao verificado].
+
+**M4 — retirar as autoridades da leitura.** Cada substituição constitui um mutante independente.
+
+| Antes | Depois | Onde |
+|---|---|---|
+| `_vivas = _pq.filter(PerguntaDisputa.q_vivas())` | `_vivas = _pq` | `raiox.py:90` |
+| `if pergunta_viva(p):` | `if True:` | `raiox.py:57` |
+| `lido.respondida_em, lido.resposta_colab` | `p.respondida_em, p.resposta_colab` | `raiox.py:60` |
+| `pergunta_respondida(SimpleNamespace(respondida_em=p[3], resposta_colab=p[4]))` | `p[3] is not None` | `raiox.py:165` |
+| `_vivas = _vivas.exclude(materializada_em__isnull=False, veredito_lavrado=PerguntaDisputa.VL_SIM)` | `_vivas = _vivas` | `raiox.py:151` |
+
+Cai B-R4 [nao verificado].
+
+**M5 — congelar a seleção.** `raiox.py:71-74`. Substituir as quatro linhas da seleção por:
+
+```python
+_vivo_ids = set(vivo.values_list('id', flat=True))
+_por_destino = PerguntaDisputa.objects.filter(chamado_destino__in=_vivo_ids).order_by().values('pk')
+_por_pai = PerguntaDisputa.objects.filter(disputa__chamado__in=_vivo_ids).order_by().values('pk')
+_pq = PerguntaDisputa.objects.filter(pk__in=_por_destino.union(_por_pai))
+```
+
+Caem os dois testes B-R5 [nao verificado]. [nao verificado]
+
+## Entrega
+
+| Arquivo | Adições | Remoções |
+|---|---:|---:|
+| [raiox.py](chamados/services/raiox.py:69) | 5 | 4 |
+| [test_creditos_perguntas_recorte.py](chamados/tests/test_creditos_perguntas_recorte.py:54) | 244 | 0 |
+| **Total** | **249** | **4** |
+
+Seis testes novos. Sintaxe conferida por AST e diff conferido com `git diff --check`. Apenas os dois arquivos autorizados constam da alteração. [nao verificado]
+
+**Pendente de certificação:** RED na BASE, mutantes, plano PostgreSQL, suite inteira, selos existentes, medição em produção e opus final [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=app/chamados/services/raiox.py:69-90, testemunha=app/chamados/models.py:4239-4288 e app/chamados/juizes.py:1745-1755, RED=app/chamados/tests/test_creditos_perguntas_recorte.py:54-244, quem-mais-le=verbos.py:34, fio.py:756, medir_passivo_slot_celula.py:206 e leitores indiretos do censo do brief, juizes novos=0, padrao=Single Source of Truth.
 
 ## 27/12 07:20 · sessao ad37c13496cd · RELATO-ENXUTO-1212-1305 · leitura · origem=Code
 
@@ -1762,93 +1923,4 @@ Encaminhar o bloqueio conforme o teto já esgotado. A bateria de selos e a leitu
 
 Fila de quatro itens: F1, F3, F4 e F5.
 
-## 27/12 06:20 · sessao af9db1051246 · SMOKE-NAVEGADOR-NAO-FECHA · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir RED, mutante e suite | onde: app/core/tests/test_smoke_drawer_resposta_atrasada.py:115
-
-**S-1.** Import e montagem migrados para `sonda_resolver(GESTOS, dados)`. O import de `json` continua necessário na linha 140. (`app/core/tests/test_smoke_drawer_resposta_atrasada.py:14,115,140`)
-
-**S-2.** Censo estático da cópia inteira concluído, sem outro import da SONDA crua da Resolver ou marcador de sonda sem substituição. Sítios conferidos abaixo.
-
-**S-3.** Gestos, cascas e asserções preservados. (`app/core/tests/test_smoke_drawer_resposta_atrasada.py:17,126-141,145-164`)
-
-### Censo
-
-- `app/core/tests/test_smoke_resolver_portas.py:85-88,99,178` — três marcadores substituídos pela função comum.
-- `app/core/tests/test_smoke_drawer_resposta_atrasada.py:14,115` — leitor migrado.
-- `app/ponto/tests/test_o10d_troca_no_navegador.py:18,229-230` — importa a folga e substitui ambos os marcadores da sua própria sonda.
-- `app/core/tests/test_smoke_resolver.py:111-112,337-338`
-- `app/core/tests/test_smoke_painel_campo.py:96-97`
-- `app/core/tests/test_smoke_supervisao_campo.py:347-349`
-- `app/core/tests/test_smoke_gaveta_do_posto.py:202-204`
-- `app/core/tests/test_largura_cheia_campo_resolver.py:55-56`
-- `app/folha/tests/test_smoke_gestao_folha.py:158-159`
-- `app/chamados/tests/test_atalho_he_na_central.py:620-622`
-
-Os sete últimos sítios substituem todos os marcadores das respectivas sondas antes do envio.
-
-### RED e mutante
-
-O anexo `x_1_a_queda.txt` registra `ReferenceError: __PRAZO_ETAPA_MS__ is not defined` nas duas cascas. A asserção que captura essa falha permanece na linha 140.
-
-**Antes** (`app/core/tests/test_smoke_drawer_resposta_atrasada.py:14,115`)
-
-```python
-from core.tests.test_smoke_resolver_portas import SONDA
-```
-
-```python
-        sonda = SONDA.replace('__DADOS__', json.dumps(dados)).replace('__GESTOS__', GESTOS)
-```
-
-**Depois** (mesmas linhas)
-
-```python
-from core.tests.test_smoke_resolver_portas import sonda_resolver
-```
-
-```python
-        sonda = sonda_resolver(GESTOS, dados)
-```
-
-Mutante a plantar pelo Code: restaurar literalmente os dois trechos anteriores, reproduzindo o marcador de prazo sem substituição.
-
-**Diff** — 2 inserções, 2 remoções, 1 arquivo. Dentro do teto de 8 linhas.
-
-**[nao verificado]** Execução do RED, morte do mutante e suite após a cura. A execução cabe ao Code. [nao verificado]
-
-LEI-AKITA: origem=app/core/tests/test_smoke_drawer_resposta_atrasada.py:115, testemunha=app/core/tests/test_smoke_resolver_portas.py:85-88, RED=app/core/tests/test_smoke_drawer_resposta_atrasada.py:140, quem-mais-le=censo acima, juizes novos=0, padrao=Single Source of Truth
-
-## 27/12 06:16 · sessao 737cf2fda26b · FOLHA-GESTAO-ETAPA-2 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code certificar RED, mutante e suite | onde: app/folha/tests/test_smoke_gestao_folha.py:722
-
-- H-1. Importada `confere_erros_console` e declarado o par literal ordenado `htmx:afterRequest`, `htmx:sendAbort`, com casca e largura no resumo. (app/folha/tests/test_smoke_gestao_folha.py:15,722-723)
-- H-2. Preservadas as outras seis cobranças de console vazio do arquivo. (app/folha/tests/test_smoke_gestao_folha.py:632,647,666,753,798,1149)
-- H-3. O modo `replace` dispara `htmx:abort`, que chama `xhr.abort()`. O `onabort` emite exclusivamente o par esperado, nessa ordem. `onerror` emite `sendError`, `ontimeout` emite `timeout` e o sucesso usa `ce` sem declarar erro. Cada ocorrência entra no console, portanto dois cancelamentos produziriam quatro registros e falhariam na igualdade de quantidade. (app/core/tests/vendor/htmx-1.9.10.min.js:1; app/core/tests/smoke_feriado_chromium.js:185-187; app/core/tests/test_smoke_chromium.py:184-192)
-
-**RED de origem:** quatro quedas informadas no anexo x_1_a_queda.txt:4-14.
-
-**Mutante a plantar** — app/templates/folha/gestao.html:7.
-
-Antes:
-
-```html
-<div class="hx-view-full" id="tela-folha" hx-history="false" hx-sync="this:replace" hx-indicator="#gestao-carregando">
-```
-
-Depois:
-
-```html
-<div class="hx-view-full" id="tela-folha" hx-history="false" hx-indicator="#gestao-carregando">
-```
-
-O R15 deve derrubar o mutante pela perda da garantia de que vence o último motivo ou pela ausência do par obrigatório. (app/folha/tests/test_smoke_gestao_folha.py:536-549,722-723)
-
-**Diff:** 1 arquivo, +3/-2, total de 5 linhas alteradas.
-
-**Pendente:** execução do teste corrigido, mutante e suíte [nao verificado]. [nao verificado]
-
-LEI-AKITA: origem=app/folha/tests/test_smoke_gestao_folha.py:722, testemunha=app/core/tests/test_smoke_chromium.py:184, RED=test_R15_recolher_abrir_e_voltar_nas_duas_cascas, quem-mais-le=app/core/tests/test_smoke_resolver_portas.py:189 e app/core/tests/test_smoke_supervisao_campo.py:353, juizes novos=0, padrao=Single Source of Truth.
-
-_7403 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7405 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
