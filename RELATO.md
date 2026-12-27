@@ -1,6 +1,6 @@
 DESENHO FOLHA-GESTAO-ETAPA-2: lei=juiz unico pergunta=a reprovacao de 12:25, so por um teste ja consertado, ainda segura a parte A que a leitura final nova aprovou na arvore 1017fc395? nao, liberada app/ponto/tests/test_razao_sobra_c6_txt_sem_banco.py:14 -- aval SIM-PARA-TODOS-2712-1501
 DESENHO CENTRAL-DE-ACAO-LISTA-F2: lei=escritor unico pergunta=a reprovacao de 13:35, so porque faltava a medida na sombra, ainda segura a tabela pronta que a leitura final nova aprovou na arvore b0c3164da, com a medida igual? nao, liberada app/docs/CORTES.md:2492 -- aval SIM-PARA-TODOS-2712-1501
-AVISO: DISCO-VIGIA / em 79%, volume do Postgres de prod em 79% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 79% antes, 79% depois; detalhe na secao Disco do ESTADO
+AVISO: DISCO-VIGIA / em 80%, volume do Postgres de prod em 80% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 79% antes, 79% depois; detalhe na secao Disco do ESTADO
 RESPONDIDA por clear_auto (17:18): PAREI: ! CLEAR | espera Ronald
 RESPONDIDA por RETOMA-VAGA (16:55 27/12): PAREI: ! CLEAR | espera Ronald
 RESPONDIDA por clear_auto (16:29): PAREI: ! CLEAR | espera Ronald
@@ -25944,3 +25944,7 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 17:22 colhido CENTRAL-DE-ACAO-LISTA-F3 r_b2n_base/r.rc (17:21 rc=0) base nova: 19 vermelhos distintos, todos na lista fechada, nenhum fora dela. test_r3_permuta passou nesta rodada: depende da ordem (a permissão some depois de um flush); o conserto fica. Pedido do construtor pronto, larga quando a VM soltar.
 - 17:22 TXT-RESCISAO-DOMINIO r_b1b: 3 erros em test_he_retem_so_o_colab:256,280, que apagam exportação agora protegida pelos participantes do mensal. O teste passa a apagar os participantes antes; a proteção fica.
 - 17:22 DESPACHO CENTRAL-DE-ACAO-LISTA-F3: bloco 2, volta nova (100 de produto e 220 de teste, só linhas que entram) -> Codex construtor, com a lista fechada; entra quando a VM soltar.
+- 17:33 GESTAO-DE-CAMPO-PAGINA-UNICA-F2, a causa das 6 quedas de mouse está provada e é do TESTE, não da tela (TRES-RESPOSTAS item 2): ele clica enquanto a gaveta ainda desliza (250 ms). Sem a espera caem 6 de 8, e nas 6 o clique caiu no vizinho com a animação andando; com a espera por estado passam 8 de 8 (medida_mouse, pista3; falta a rodada da pista lenta).
+- 17:33 DESPACHO GESTAO-DE-CAMPO-PAGINA-UNICA-F2: última volta (25 de produto e 87 de teste, só linhas que entram) -> Codex construtor, com a causa medida em anexo; entra quando a VM soltar.
+- 17:33 TXT-RESCISAO-DOMINIO r_b1c: folha com os mesmos 3 erros da r_b1b (test_he_retem_so_o_colab), já acertados na cópia; o lote sai com o registro de classificação junto.
+- 17:33 DESPACHO CHAMADOS-NAO-LIDO-FORA-DA-TELA: leitura do passo 2 (18015247e) -> Codex verificador; só abre com os vizinhos e os contratos verdes na pista e com a VM solta.
