@@ -1,7 +1,423 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 20:52** · publicado em **26/12/2026 20:57** (UTC-3)
+> Ultima resposta processada: **26/12/2026 21:43** · publicado em **26/12/2026 21:44** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 21:43 · sessao 5d62befd1fb1 · CENTRAL-DE-ACAO-GAVETA · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 3 | commit 1b7696348572e53adf4c3de79c5ca15c2f2ad97b | proximo: encerrar CENTRAL-DE-ACAO-GAVETA pelo teto, guardar o commit e seguir a fatia 2 do CHAMADO-INTERNO-NA-GAVETA-DO-COLAB; suíte inteira e bateria da junção ficam pendentes | onde: app/chamados/services/resolver_he.py:101
+
+## 1. Bloqueios
+
+### B1 — A ciência coletiva ainda admite retrato vencido durante o POST
+
+**Classe:** bloqueio pelo item (i) de x_1, cura incompleta.
+
+Sequência pelas portas de produção:
+
+1. O administrador vê dois dias de 122 e 137 minutos. O formulário transporta corretamente os dois valores. `app/chamados/services/resolver_he.py:82-87`.
+2. O POST lê os calendários antes de entrar na transação de cada dia. `app/chamados/views_resolver.py:324-325`.
+3. O serviço monta o dicionário de minutos uma única vez, antes do laço e da trava. `app/chamados/services/resolver_he.py:101-109`.
+4. Outra transação publica um retrato com 133 minutos no primeiro dia. A publicação tem sua própria trava sobre o retrato. O cron produtivo chama esse escritor. `app/ponto/services/he_pendente_lavrado.py:224-235`, `app/config/crons.py:1696`.
+5. O POST toma a trava do colaborador e consulta novamente o estado da decisão. A comparação dos minutos continua usando o dicionário anterior, de 122 minutos. `app/chamados/services/resolver_he.py:119-131`.
+6. A porta recebe 122, registra a ciência e grava esse valor em `minutos_na_decisao`. `app/ponto/portas/he.py:67`, `:177-229`, `:283-293`.
+
+A mesma janela existe entre dois dias do próprio lote, pois os minutos são lidos uma única vez e cada dia tem sua transação. `app/chamados/services/resolver_he.py:101-131`.
+
+O teste novo muda o retrato antes do POST. A mudança durante a espera da trava permanece descoberta. `app/chamados/tests/test_resolver_atos.py:498-520`.
+
+**Impacto demonstrado:** ciência dada sobre um dia cujos minutos já mudaram, contrariando o item (i). A execução dessa concorrência e sua ocorrência em produção são [nao verificado].
+
+**Destino:** CENTRAL-DE-ACAO-GAVETA, encerramento pelo teto.
+
+### B2 — Dia que cai abaixo do limite perde o número novo na resposta
+
+**Classe:** bloqueio pelo item (i) de x_1, entrega incompleta da recusa obrigatória.
+
+Considere os dois dias mostrados com 122 e 137 minutos. O primeiro passa a cinco minutos, abaixo de um limite cadastrado de quinze. O segundo permanece em 137.
+
+- O retrato conserva os minutos das pontas de HE. `app/ponto/services/he_pendente_lavrado.py:98-111`.
+- A Resolver lê esse retrato com `dono='admin'`. `app/chamados/services/resolver_he.py:33`.
+- O enriquecimento retira os dias abaixo do limite desse universo. `app/ponto/services/gestao_he.py:303`, `:354-358`.
+- O POST chega à recusa por ausência do dia no dicionário, antes da comparação de minutos. A mensagem informa que o dia não está entre os dias de HE da pessoa. Os cinco minutos novos ficam omitidos. `app/chamados/services/resolver_he.py:115-117`, `:128-130`.
+
+O segundo dia segue e pode receber ciência. A recusa do primeiro preserva o estado, mas deixa de informar o número novo exigido pelo aval. `app/chamados/services/resolver_he.py:131-136`.
+
+Os testes de minutos alterados conservam os dias acima do limite. `app/chamados/tests/test_resolver_atos.py:498-520`.
+
+**Destino:** CENTRAL-DE-ACAO-GAVETA, encerramento pelo teto. Execução independente [nao verificado].
+
+## 2. Veredito das quatro curas
+
+| Item | Veredito | Prova |
+|---|---|---|
+| (i) Ciência coletiva | **Parcial** | Formulário correto, comparação e recusa implementadas, com os dois bloqueios acima. `app/chamados/services/resolver_he.py:82-136`. |
+| (ii) Fim da lista | **Curado** | Examina linhas, página seguinte e anterior. `app/templates/chamados/partials/_js_resolver.html:170-197`. |
+| (iv) Resposta atrasada | **Curado na origem** | A abertura aposentada perde conteúdo, tratamento de erro e continuação da promessa. `app/templates/core/_drawer_generico.html:12-53`. |
+| (v) Resposta perdida | **Curado no percurso examinado** | Memória por chamado e ato, releitura e confirmação de reenvio. `app/templates/chamados/partials/_js_resolver.html:373-421`. |
+
+## 3. Resposta atrasada e demais consumidores
+
+Cada abertura incrementa o número vigente. Fechar também o incrementa. Há conferência antes de ler a resposta, antes de escrever o HTML, entre os callbacks, no tratamento do erro e na entrega final da promessa. `app/templates/core/_drawer_generico.html:14-53`, `:88-101`.
+
+| Ordem examinada | Resultado pela leitura |
+|---|---|
+| Abrir A, fechar e abrir B | Resposta de A descartada. `app/templates/core/_drawer_generico.html:28-34`. |
+| Trocar A por B diretamente | Mesmo descarte. `app/templates/core/_drawer_generico.html:14-17`. |
+| Fechar e permanecer fechado | Resposta aposentada. `app/templates/core/_drawer_generico.html:89`. |
+| Rede, HTTP ou redirecionamento atrasado | Erro aposentado descartado. `app/templates/core/_drawer_generico.html:27-31`, `:49-52`. |
+| Erro da abertura vigente | Conserva o erro exibido e a resolução vazia da promessa. `app/templates/core/_drawer_generico.html:49-53`. |
+| Esc | Passa pelo fechamento existente, preservando a prioridade do lightbox. `app/templates/core/_drawer_generico.html:95-101`. |
+
+A promessa aposentada fica pendente. O consumidor da Resolver deixa de receber a continuação que escrevia aviso no corpo compartilhado. `app/templates/core/_drawer_generico.html:17`, `app/templates/chamados/partials/_js_resolver.html:139-141`.
+
+### Censo dos consumidores
+
+| Tela | Conferência |
+|---|---|
+| Chamados | A Central, o arquivo e o Raio-X mantêm suas chamadas. O Raio-X fecha a gaveta para abrir o fio. `app/templates/chamados/painel_gestao.html:118`, `:442`, `:653-667`. |
+| Colaboradores | A abertura do painel continua aguardando o corpo vigente para restaurar o calendário. `app/templates/core/_drawer_generico.html:129-137`. |
+| Core | A troca de dia abre novamente a gaveta com o endereço correspondente. `app/templates/core/partials/_painel_campo_dia.html:6`. |
+| Férias | A abertura permanece pelo componente genérico. `app/templates/ferias/lista.html:81`. |
+| Folha | Conserva inclusive o callback que prepara o editor. `app/templates/folha/_retrato_o_que_fazer.html:79-85`. |
+| Holerite | Conserva a abertura e o processamento HTMX do formulário. `app/templates/holerite/lista_dp.html:12`, `app/templates/holerite/_lote_drawer.html:19`, `app/templates/core/_drawer_generico.html:41`. |
+| Ponto | Ausências e troca continuam usando a abertura existente. `app/templates/ponto/ausencias.html:235`, `app/templates/ponto/partials/_troca_de_plantao_botao.html:3`. |
+
+Não encontrei consumidor produtivo que dependa da resolução de uma abertura aposentada. A execução independente de todas essas telas é [nao verificado].
+
+## 4. Fim da lista e pessoa resolvida
+
+A condição de filtro vazio exige simultaneamente zero linhas e ausência dos dois marcadores. Nos demais casos, o texto usa a quantidade de linhas e oferece o endereço do filtro inteiro. `app/templates/chamados/partials/_js_resolver.html:173-197`, `app/templates/chamados/resolver.html:37`, `:67-69`.
+
+A atualização coletiva recalcula o fim quando termina. A busca completa continua ligada à folga coletiva e à troca de plantão. Os atos ordinários fazem releitura individual. `app/templates/chamados/partials/_js_resolver.html:26`, `:56-62`, `:361-365`, `:550-560`.
+
+A lista nova consulta chamados vivos e HE sem decisão. A releitura com zero casos retira a linha. `app/chamados/services/painel.py:155`, `app/chamados/services/resolver.py:57-75`, `app/templates/chamados/partials/_js_resolver.html:235-240`.
+
+Não encontrei caminho novo comprovado que recoloque como aberta uma pessoa já resolvida. A repetição de pessoa com outro caso vivo fica abrangida pela aceitação do item (iii). `app/chamados/services/resolver.py:170-194`.
+
+## 5. Resposta perdida
+
+- Os três atos recebem a marca pelo servidor. `app/chamados/services/resolver_caso.py:125-126`, `:287`.
+- O POST tem prazo de 60 segundos. Falha de conexão, 5xx e resposta sem envelope reconhecido produzem resultado incerto. `app/templates/chamados/partials/_js_resolver.html:304-334`.
+- A memória distingue chamado, endereço da porta e botão. Ela permanece durante fechamento, reabertura, troca de caso e recomposição automática da lista. `app/templates/chamados/partials/_js_resolver.html:9`, `:53`, `:373-387`, `:466-469`.
+- Confirmar passa novamente pela guarda de formulário vigente e de gravação em curso. Cancelar não executa o callback. `app/templates/chamados/partials/_js_resolver.html:390-400`, `app/templates/core/_dialogo.html:223-227`.
+- Resposta efetiva da porta apaga a incerteza. Redirecionamento ou 403 sem envelope da porta preservam a memória. `app/templates/chamados/partials/_js_resolver.html:316-334`, `:406-413`.
+- Se a releitura falha, oferece nova leitura e mantém as decisões travadas. `app/templates/chamados/partials/_js_resolver.html:282-299`.
+
+A memória dura a vida da página. A navegação completa reinicializa o conjunto, conforme o desenho de memória do script estabelecido em x_8. `app/templates/chamados/partials/_js_resolver.html:9`.
+
+## 6. Fotografia das portas de decisão
+
+| Ato | Caminho produtivo conservado |
+|---|---|
+| Autorizar HE e ciência avulsa | `app/chamados/services/resolver_he.py:137-168`. |
+| Ciência coletiva | `app/ponto/portas/he.py:254-294`. Permanecem B1 e B2. |
+| GPS, aceitar, advertir e recusar | `app/chamados/services/fio.py:905-927`, `app/chamados/services/acoes_chamado.py:221`, `:301`. |
+| Confirmar batida, corrigir e recusar | `app/chamados/services/fio.py:937-1049`. |
+| Aprovar exceção | `app/chamados/views_resolver.py:253-273`. |
+| Cobrar | `app/chamados/views_cobrar.py:24-65`. |
+| Aprovar e rejeitar ausência | `app/chamados/services/resolver_caso.py:175-190`, `app/ponto/views.py:2777`, `:2885`. |
+| Aplicar e recusar proposta | `app/chamados/services/fio.py:881-891`. |
+| Aceitar folga, corroborar e realocar | `app/chamados/views.py:470-488`. |
+| Troca de plantão | `app/ponto/urls.py:60-63`, `app/templates/chamados/partials/_js_resolver.html:548-575`. |
+| Resolver dia pelo espelho | `app/templates/chamados/partials/_js_resolver.html:440-453`, `app/ponto/views.py:3580`. |
+| Só responder e Responder e encerrar | `app/chamados/services/fio.py:1105-1168`. |
+
+Não identifiquei botão que tenha perdido seu despacho de gravação em consequência da volta 3. Os resultados de execução independente são [nao verificado].
+
+## 7. Permissão, saúde, dinheiro e Proibido
+
+A entrada continua exigindo gestor e `ver_saude_sistema`. A permissão de HE permanece na porta. O documento de ausência continua condicionado a `ver_ausencias`. `app/chamados/views_resolver.py:38-41`, `app/ponto/portas/he.py:197-202`, `app/chamados/services/resolver_caso.py:157-160`.
+
+A ciência continua chamando a porta de recusa, que registra ciência sem autorizar os minutos. `app/ponto/portas/he.py:267-285`.
+
+O diff x_4 fornecido não apresenta alterações nas portas de ponto, HE, GPS, ausência ou escala, no motor, em folha ou em migrations. A comparação independente de toda a obra contra a main é [nao verificado].
+
+O filtro de sete dias, os casos de origem e o espelho conservam testemunhas pelos testes existentes. `app/chamados/tests/test_resolver.py:391`, `app/core/tests/test_smoke_resolver_portas.py:153`, `:216`, `:275`.
+
+O Pronto funcional permanece incompleto por B1 e B2.
+
+## 8. Testes [nao verificado]
+
+As quatro curas têm defeitos plantados correspondentes.
+
+| Cura | Defeitos plantados | Testemunha examinada |
+|---|---:|---|
+| (i) | 3 | Transporte dos minutos, divergência e item ilegível. `app/core/tests/test_smoke_resolver_portas.py:197`, `app/chamados/tests/test_resolver_atos.py:498-531`. |
+| (ii) | 4 | Linhas, marcadores, retorno ao começo e recomposição de 51 pessoas. `app/core/tests/test_smoke_resolver_portas.py:455`, `:502`. |
+| (iv) | 4 | Conteúdo, erro, fechamento, troca e promessa aposentada. `app/core/tests/test_smoke_drawer_resposta_atrasada.py:44-104`, `app/core/tests/test_smoke_resolver_portas.py:896`. |
+| (v) | 9 | Memória, confirmação, separação de atos e casos, aviso, sessão e respostas efetivas. `app/core/tests/test_smoke_resolver_portas.py:748-848`. |
+
+O placar x_9 informa 252 testes verdes e os 20 defeitos mortos. A execução e os motivos exatos das falhas registradas são [nao verificado]. [nao verificado]
+
+O teste novo da sessão expirada efetivamente confere a visibilidade do aviso, a necessidade de nova confirmação e a existência das duas mensagens gravadas no percurso. `app/core/tests/test_smoke_resolver_portas.py:754-832`.
+
+As alterações fornecidas em x_5 substituem expectativas de formato e de fim da página pelas exigências do novo aval. Não encontrei supressão de garantia anterior nessas alterações. `app/chamados/tests/test_resolver_atos.py:437-459`, `:574-582`, `app/chamados/tests/test_resolver_decide.py:640-645`, `:1236-1242`.
+
+As provas novas de resposta atrasada seguram a entrega por promessa e usam `MessageChannel` para observar as microtarefas. `app/core/tests/test_smoke_drawer_resposta_atrasada.py:44-82`.
+
+O teste anterior de concorrência da busca conserva uma espera de 50 ms, além da retenção explícita das duas respostas. Essa espera já existia na volta anterior. `app/core/tests/test_smoke_resolver_portas.py:535-583`.
+
+**Lacuna relevante:** faltam as duas condições de HE apontadas em B1 e B2. `app/chamados/tests/test_resolver_atos.py:498-531`.
+
+## 9. Lista para o RELATO
+
+| Classe | Achado e prova | Destino |
+|---|---|---|
+| Lista 1 | Cobrar conserva a janela entre a consulta da cobrança diária e o envio. O registro específico ainda não aparece na linha da cópia do BACKLOG. `app/chamados/views_cobrar.py:43-65`, `app/docs/BACKLOG.md:3050`. | CENTRAL-DE-ACAO-DEPOIS, conforme x_1. |
+| Lista 2 | Escritores antigos que alcançam diretamente o corpo da gaveta, fora de `abrirDrawer`. Arquivos de chamados, mapa da Central, mapa do fio e mapa de colaboradores. `app/templates/chamados/partials/_busca_arquivados.html:70`, `app/templates/chamados/partials/_meus_arquivados.html:50`, `app/templates/chamados/painel_gestao.html:614-619`, `app/templates/chamados/fio_colaborador.html:313-318`, `app/static/js/geo-colab-map.js:35-38`. | CENTRAL-DE-ACAO-DEPOIS e ESMERIL, conforme o consumidor. |
+| Lista 3 | A docstring do despachante ainda declara retorno sempre `HttpResponse`, estando também em uso o envelope em tupla da Resolver. Saldo F6 do laudo anterior. `app/chamados/services/fio.py:851-860`, `app/chamados/views_resolver.py:283-295`. | CENTRAL-DE-ACAO-DEPOIS. |
+
+Os demais itens de fila do laudo x_3 conservam aquele destino. Seu tratamento posterior é [nao verificado].
+
+A função antiga `dias_sem_decisao` saiu juntamente com seu uso. Os auxiliares novos possuem chamadores produtivos nas respectivas aberturas e envios. `app/chamados/services/resolver_he.py:36-44`, `app/templates/chamados/partials/_js_resolver.html:373-413`, `app/templates/core/_drawer_generico.html:16-53`.
+
+## 10. Encerramento
+
+As curas (ii), (iv) e (v) apresentam os mecanismos exigidos. A cura (i) permanece incompleta pelos dois caminhos demonstrados acima. Aplica-se o encerramento pelo teto de x_1.
+
+A suíte inteira e a bateria de selos da junção com a fatia 2 do CHAMADO-INTERNO-NA-GAVETA-DO-COLAB permanecem pendentes. O smoke L-072 pertence ao Ronald, conforme x_1. Resultados [nao verificado]. [nao verificado]
+
+Nenhum arquivo foi criado, editado ou apagado. Nenhum teste foi executado. As conclusões limitam-se à cópia e aos anexos fornecidos. Estado de produção [nao verificado]. [nao verificado]
+
+## 26/12 21:42 · sessao 0b386c432e94 · GESTAO-DE-CAMPO-PAGINA-UNICA · construtor · origem=Code
+
+RESUMO: verde 0 | proximo: Code conferir RED-CERTO, suíte e mutantes | onde: app/core/tests/test_smoke_supervisao_campo.py:625
+
+- `m_dar_a_inelegivel` — retirada da exigência de elegibilidade. `QUEM_NAO_ESTA_ATIVO` exige `sem_dar=True`. `app/core/tests/test_smoke_supervisao_campo.py:679`
+- `m_arrastar_a_inelegivel` — retirada da recusa do alvo inelegível. Mesmo roteiro exige `arrasto_a_bruno=False`. `app/core/tests/test_smoke_supervisao_campo.py:679`
+- `m_destino_inelegivel` — inclusão dos inelegíveis nos destinos. Exige `['sem supervisor']` enquanto Bruno ainda está na tela. `app/core/tests/test_smoke_supervisao_campo.py:284,678`
+- `m_dar_inclui_os_dele` — retirada do filtro de dono. `BUSCA_DE_POSTOS` exige «Dar 1 posto a Ana Campo» e pedido contendo somente Norte. `app/core/tests/test_smoke_supervisao_campo.py:628,638,394`
+- `m_tirar_de_qualquer_um` — retirada do filtro do escolhido. Mesmo roteiro exige «Tirar 1 posto». `app/core/tests/test_smoke_supervisao_campo.py:638`
+- `m_soltar_em_qualquer_lado` — liberação indevida do fundo do quadro. Exige `soltar_no_fundo=False` e ausência de pedido. `app/core/tests/test_smoke_supervisao_campo.py:637`
+- `m_pilula_sem_teclado` — desativação do tratamento do Enter. `test_pagina_unica_nas_duas_larguras_e_cascas` exige a ativação de Sem supervisor. `app/core/tests/test_smoke_supervisao_campo.py:448`
+- `m_historico_perde_o_dia` — retirada do parâmetro `dia`. `test_os_enderecos_da_barra_conservam_o_dia_e_a_casca` exige sua preservação. `app/core/tests/test_supervisao_campo.py:242-243`
+- `m_barra_perde_a_casca` — retirada do parâmetro `app`. Mesmo teste exige sua presença nos três endereços na casca do aplicativo. `app/core/tests/test_supervisao_campo.py:241-248`
+
+LEI-AKITA: origem=app/templates/core/partials/_supervisores_script.html:111, testemunha=app/docs/LEIS-UI.md:12-25, RED=nove mutantes acima [nao verificado], quem-mais-le=app/core/views_painel_campo.py:34, juizes novos=0, padrao=Single Source of Truth.
+
+Ruff — removida somente a atribuição `leste`. `app/core/tests/test_painel_campo_postos.py:106`
+
+Sintaxe Python conferida. Suíte, execução dos mutantes e Ruff [nao verificado]. [nao verificado]
+
+## 26/12 21:41 · sessao 6bce5348e471 · EXAME-NOTURNO-SEM-VEREDITO · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 10 | proximo: despachar os quatro itens na vez autorizada | onde: CLAUDE.md:214 [nao verificado]
+ITENS: 1 verde | 2 verde | 3 verde | 4 verde [nao verificado]
+
+### DIVERGENCIA
+
+Nenhuma identificada. As dispensas e emendas são expressas e têm autoridade de corte Ronald. `CLAUDE.md:211-215`.
+
+### OBSERVACAO
+
+**1. Registro — portões que continuam obrigatórios.** RED da guarda, prova dos 20 casos e 25 mutantes, censo, suíte inteira, bateria de host e nova leitura final com `APROVA-DIFF` da árvore que pousará. A dispensa alcança a volta do meio e o verificador Codex. `CLAUDE.md:22-24,175-178`; `app/docs/CORTES.md:2215,2292`; `bin/disjuntor.py:2562-2576`.
+
+**2. Registro — selos que alcançam o texto dos quatro arquivos da obra.** Lista identificada na cópia, em `bin/tests/`:
+
+- `test_rm_com_guarda.sh:44`
+- `test_grep_q_sem_sigpipe.sh:26`
+- `test_suite_impacto.sh:4` (executa `test_suite_impacto.py`)
+- `test_suite_impacto_host_mundo.sh:170`
+- `test_segredo_fora_do_argv.sh:24`
+- `test_recursos_sourced.sh:31,38`
+- `test_cpuset_de_teste.sh:26`
+- `test_trava_teste.sh:41`
+- `test_montagem_vem_do_arvore_do_push.sh:35`
+- `test_ensaio_fora_do_postgres_de_prod.sh:72`
+- `test_labels_fonte_unica.sh:39`
+- `test_artefato_de_estado.sh:110`
+- `test_fonte_unica_antes_do_uso.sh:54,74`
+- `test_parei_estaciona_so_a_obra.sh:438-440`
+- `test_raia_declarada_no_estado.sh:39`
+- `test_vigia_arvore_delega_no_relato.sh:65`
+
+**3. Registro — janela.** Com 9.106 s de ensaio, a abertura poderia ocorrer aproximadamente às 02:45 e alcançar 05:45. Cruza a faixa de backup 03:40–04:45, que restringe a largada da esteira. Respeitar essa trava e a VM exclusiva com carga inferior a 5. A janela tem teto de três horas. `bin/trava.sh:23-35`; `app/docs/PROMPTS.md:4193`; `app/docs/CORTES.md:1477,2289-2290`.
+
+**4. Economia do ensaio.** A tentativa anterior encerrou pelo teto. Nenhuma construção pendente foi identificada. A nova medida espera a geração dos três TXT da competência 12, conforme o item (2). `app/docs/CORTES.md:436,1522`; `app/docs/BACKLOG.md:890`; `x_1_aval.txt:5`.
+
+**5. Exame — prazo.** Cabe aritmeticamente: 300 + 1.200 = 1.500 s, restando 420 s. Reservar desse saldo a abertura, publicação e encerramento. O juiz precisa persistir decisões antes de sofrer o corte e a investigação é dispensável quando faltar tempo. `eval/noturno.py:32-43`; `eval/juiz.py:243,344-347`; `x_1_aval.txt:6`.
+
+**6. Exame — grade.** 1.920 × 1,5 = 2.880 s = 48 min. 05:35 − 2 min − 48 min = **04:45**. O reload às 04:41, medido em 30 s, dá piso 04:42. Sobram três minutos de margem no orçamento. Com os atuais 1.802 s já orçados, o início continua 05:02. `bin/crons_duracao.py:33,101`; `app/config/crons.py:269-305`; grade nova fornecida em `x_6`, `app/config/crons.py:314-320`.
+
+**7. Exame — medição e selos.** O medidor aceita rc 0 ou 2. O rc 1 do relatório incompleto fornecido em x_3 fica fora do orçamento, podendo conservar a medida antiga. Os testes confrontam a documentação com o horário renderizado e verificam sobreposição, sem fixar 05:02. `bin/crons_duracao.py:36,96-118`; `app/core/tests/test_crons_na_documentacao.py:53-80`; `app/chamados/tests/test_contract_crons.py:354-373`.
+
+**8. Exame — autoria.** A sessão pode escrever em `eval/`, com RED anterior, mutantes e releitura Codex. O wrapper exclui esse diretório e o corte anterior já estabelece essa divisão. `bin/codex_pergunta.sh:335`; `app/docs/CORTES.md:2124,2245`.
+
+**9. Escopo por base — contrato.** Nenhuma contrariedade identificada nas seções 4 a 8. Preservam os perfis atuais, reutilizam a autoridade dos postos, exigem trilha na conversão e registram o problema móvel para outra obra. A concessão efetiva fica exclusivamente com Ronald, após ambas as fatias. A migração exige rito de mão única e o template base exige smoke nas duas cascas. `CLAUDE.md:26-28,175-178`; `app/colaboradores/services/estrutura.py:146-161`; `app/core/observ.py:94-110`; `app/docs/LEIS.md:101`; `x_1_aval.txt:9-12`.
+
+**10. A VEZ, Proibido e Pronto.** Compatíveis com a precedência emendada, o pouso próprio do registro e a carona autorizada do exame. Permanecem os casos de origem, a prova das portas administrativas da segunda tabela e o registro do primeiro efeito real do instrumento. `app/docs/CORTES.md:2330`; `CLAUDE.md:46-49`; `.claude/skills/raias-e-pouso/SKILL.md:46-49,67-72`.
+
+### NAO VERIFICADO
+
+- Avais posteriores ao estado documental da cópia, inclusive os literais independentes da grade e das duas fatias de 26/12. [nao verificado]
+- `bin/tests/test_tentativa.sh` e `bin/tentativa.py` da candidata ausentes da cópia. Linha 26, resultados e quatro arquivos conhecidos pelo anexo x_6. [nao verificado]
+- Execução dos selos, disponibilidade das respectivas dependências, carga da VM, término efetivo do ensaio de 27/12, instalação da grade e primeira madrugada publicada. [nao verificado] [nao verificado]
+
+## 26/12 21:41 · sessao 8f9d9d33076f · CRON-NAO-CABE-SOMBRA-155-MIN · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 4 | commit f5c8b27305910303a579cfebeb1e7bd953186f24 | proximo: suite inteira e bateria de host na carona autorizada | onde: app/config/crons.py:314
+
+## 1. Os cinco horários e o VIZINHO_SOMBRA
+
+**Conforme o aval.**
+
+| Cron | Antes | Depois | Origem |
+|---|---|---|---|
+| backup_all.sh | 04:00 | 04:25 | `app/config/crons.py:326` |
+| crons.sh check --medir | 04:05 | 04:30 | `app/config/crons.py:368` |
+| calcular_metricas | 04:07 | 04:32 | `app/config/crons.py:452` |
+| calcular_scores | 04:09 | 04:34 | `app/config/crons.py:456` |
+| deploy.sh --reload-agendado | 04:16 | 04:41 | `app/config/crons.py:376` |
+
+- Comandos, logs, estágios e dependências preservados conforme o diff fornecido. O `VIZINHO_SOMBRA` acompanha o backup, às 04:25. `app/config/crons.py:248,326,368,376,452,456`.
+- A sombra permanece às 00:13, o exame às 05:02 e o pre_fechamento às 05:35. `app/config/crons.py:247,402,657,465`.
+- Nenhuma outra alteração de horário aparece em x_2. A comparação integral com a main não pôde ser repetida porque a cópia não contém `.git`. [nao verificado]
+
+A conta da sombra fecha. Os 13.708 s de x_5 arredondam para 229 minutos, contra 250 disponíveis no corredor novo, descontada a tolerância de dois minutos. `app/config/crons.py:190-191,247-248,299-311`.
+
+## 2. O piso do exame
+
+**Cumpre o aval com a medida fornecida.** `app/config/crons.py:314-322,657`.
+
+| Grandeza | Resultado |
+|---|---:|
+| Fim medido do reload | 04:41:30 |
+| Piso derivado | 04:42 |
+| Início do exame | 05:02 |
+| Fim medido do exame | 05:32:02 |
+| Fim com tolerância | 05:34:02 |
+| Pre_fechamento | 05:35 |
+
+Cálculo com `x_5_duracoes_medidas_na_vm.txt:1` e `app/config/crons.py:299-322,657`.
+
+A avaliação é segura durante o import. `RAW` armazena o callable e `_SchedDerivado` o executa quando alguém consulta `sched`, depois de `CRONS` ter sido construída. Uma entrada repetida de reload provoca `ValueError` pelo desempacotamento. Um reload que cruza a hora é tratado corretamente por `divmod`. `app/config/crons.py:97-114,320-322`.
+
+**Fila 1 — tratamento e cobertura da medida do reload.**
+
+Antes, a falta de medida do próprio exame levantava `ValueError` com diagnóstico explícito. Agora, a ausência da medida de `deploy.sh` também impede obter o horário do exame, por `KeyError`. Uma duração zero do reload seria aceita pelo helper. A medição normal possui piso de 30 s e conserva valores anteriores na ausência de amostras. `app/config/crons.py:290-298,322`, `bin/crons_duracao.py:32,103-119`.
+
+Consequências:
+
+- Render, check e install falham ao consultar a entrada do exame. `app/config/crons.py:2040,2114-2115`, `bin/crons.sh:18`.
+- O `pipeline_placar` falha ao calcular os disparos esperados. `app/core/management/commands/pipeline_placar.py:40-46,114`.
+- O orçamento dos disparos também depende do render. `app/config/orcamento_cron.py:60-81`.
+- A corrente do cartório, o bloco da sombra e o gerador do desenho preservam suas consultas porque selecionam comandos antes de consultar horários. `app/config/orcamento_cron.py:33-41`, `app/config/crons.py:2081-2085`, `app/core/management/commands/gerar_diagrama.py:164-169`.
+- O medidor usa os horários instalados em uma instância privada da grade, evitando consultar essa derivação. `bin/crons_duracao.py:43-65`.
+
+A ausência de medida do reload merece diagnóstico explícito e teste próprio. A medida de hoje existe, portanto o achado não bloqueia. `x_5_duracoes_medidas_na_vm.txt:1`, `app/chamados/tests/test_cron_longo_sai_da_medida.py:176-189`.
+
+## 3. A trava da esteira e os consumidores
+
+Com as durações de x_5:
+
+| Cron | Fim orçado |
+|---|---:|
+| Backup | 04:25:32 |
+| Check | 04:30:30 |
+| Métricas | 04:32:30 |
+| Scores | 04:40:10 |
+| Reload | 04:41:30 |
+
+`x_5_duracoes_medidas_na_vm.txt:1`, `app/config/crons.py:326,368,452,456,376`.
+
+O reload acaba 3 min 30 s antes do marco de 04:45. A trava, os moldes de deploy e o vigia da esteira conservam a janela existente, inclusive o minuto 04:45 fechado. `bin/trava.sh:28-36`, `bin/molde_fatia/cadeia.sh:87`, `bin/molde_autocura/cadeia.sh:84`, `app/core/esteira_vigia.py:382-389`.
+
+- **Deploy agendado:** a hora vem do argumento de agendamento. `bin/deploy_agendado.sh:48-59`.
+- **Placar:** consulta a grade renderizada. O `placar_code.sh` já possui uma fragilidade anterior à obra, pois conta as linhas do diff sem distinguir uma falha do render de um diff vazio. `bin/placar_code.sh:33-39`.
+- **Fábrica:** coincide com o novo minuto do backup, mas apenas lê arquivos de estado e grava os snapshots da fábrica. `bin/fabrica_estado.py:24-66`, `app/inteligencia/management/commands/lavrar_fabrica.py:49-58`.
+- **Mensageria:** os dois crons próprios continuam às 07:54 e 08:27. `app/config/crons.py:754,772`.
+- **Reload:** o HUP gracioso preserva os comandos em execução via `docker exec`. `bin/deploy.sh:302-338`.
+
+**Fila 2 — leitor manual do backup.** O `sombra.sh --refazer` sem `--dump-agora` ainda seleciona os dumps mais recentes de `backups/`. Entre o fim esperado do backup antigo e a conclusão do novo, essa chamada pode encontrar o dump de ontem. O cron da sombra utiliza o dump próprio desde 04/12. `bin/sombra.sh:327-343`, `app/config/crons.py:402-404`.
+
+Uma chamada efetiva nesse intervalo e eventual impacto em produção estão [nao verificado]. Nenhuma corrida com perda ou corrupção de dado ficou demonstrada.
+
+## 4. Vigia da árvore
+
+Pode coincidir com o backup quando a passada das 04:05 se prolonga. O teto declarado é de 55 minutos. `app/config/crons.py:145,340`.
+
+O vigia utiliza retrato da árvore, trava própria, trava de testes e banco de teste dedicado. O backup lê os schemas de produção e escreve arquivos próprios, inicialmente com extensão `.part`. `bin/vigia_arvore.sh:24-39,77-88`, `app/config/settings/ci.py:12-17`, `scripts/backup_tenant.sh:7-17`.
+
+Há contenção possível de I/O e recursos do host. O código prevê divisão de CPUs entre produção e teste. `bin/recursos.sh:40-81`.
+
+O tempo efetivo sob essa concorrência está [nao verificado]. A revisão não encontrou nova disputa pelo mesmo arquivo, banco de escrita ou trava.
+
+## 5. Documentos e desenho
+
+Os três documentos principais estão coerentes:
+
+- `app/docs/CRONS.md:34-42`.
+- `app/docs/INFRA.md:58-63,94-95`.
+- `app/docs/ARQUITETURA.mmd:20-21`.
+
+O desenho já contém a correção pedida pelo construtor. O gerador seleciona comandos e lê seus horários da grade. `app/core/management/commands/gerar_diagrama.py:164-194`.
+
+**Fila 3 — texto vigente em app/ ficou para trás.**
+
+- `app/docs/LEIS.md:112` ainda apresenta o reload das 04:16 na redação vigente da L-083.
+- `app/core/tests/test_quarentena.py:84` ainda menciona o backup das 04:00 na mensagem de falha. A asserção mecânica continua correta.
+
+O primeiro merece atualização neste pouso pelo item (2) do aval. A mensagem do teste pode acompanhá-la. Os textos de `bin/` e `.claude/` seguem para o BACKLOG conforme já decidido. [nao verificado]
+
+## 6. Os testes [nao verificado]
+
+**Nenhum enfraquecimento demonstrado nas asserções alteradas.**
+
+O piso fabricado preserva a intenção dos casos artificiais de recusa e reação à duração. A fabricação que substitui o JSON ganhou a medida do reload exigida pela nova derivação. `app/chamados/tests/test_cron_longo_sai_da_medida.py:38,226,238,240,383`.
+
+Os 11 defeitos informados em x_6 atingem as regras correspondentes:
+
+| Defeitos | Regra que os captura |
+|---|---|
+| Vizinho antigo, backup isolado, piso antigo | Vizinhança e piso — `app/chamados/tests/test_cron_longo_sai_da_medida.py:144-154` |
+| Métricas/scores trocados, check tardio, reload dentro dos scores | Ordem e fim do anterior — `:156-160` |
+| Reload na hora da trava | Fim antes de 04:45 — `:162-168` |
+| Piso antigo, piso literal, arredondamento inferior | Derivação pela duração — `:176-189` |
+| Vizinho do exame às 05:45 | Limite do pre_fechamento — `:170-189` |
+
+Os sete valores fixados correspondem exatamente a x_5. São entradas de teste, e as contas continuam passando pelas funções reais. `app/chamados/tests/test_cron_longo_sai_da_medida.py:114-142`.
+
+Os resultados fornecidos registram cura com 442 testes, dez pulados, RED e os 11 defeitos capturados. `x_6_placar_dos_defeitos.txt:1-13`. Execução independente nesta leitura [nao verificado]. [nao verificado]
+
+## 7. O proibido
+
+**Nenhum descumprimento identificado no diff fornecido.**
+
+- Os cinco comandos alterados correspondem aos autorizados. `app/config/crons.py:326,368,376,452,456`.
+- A folga 1,5 e a tolerância de 120 s permanecem. `bin/crons_duracao.py:33`, `app/config/crons.py:191`.
+- O diff fornecido não contém exclusão de cron nem construção da opção (b). `x_2_o_que_mudou.diff`.
+
+## 8. Sobra — L-111
+
+**Fila 4 — piso padrão sem consumidor de produção.**
+
+`PISO_DEPOIS_DO_DUMP` permanece como argumento padrão de `inicio_derivado`, mas as duas chamadas da grade passam pisos explícitos. O padrão já estava sem consumidor de produção antes da obra e agora ganhou um teste dedicado que o mantém. `app/config/crons.py:190,275,402,657`, `app/chamados/tests/test_cron_longo_sai_da_medida.py:149-154`.
+
+Cabe retirar a sobra e a respectiva sustentação artificial conforme a L-111. `app/docs/LEIS.md:139`.
+
+Há também um comentário anterior à obra dizendo que o medidor escreve somente os nomes encontrados na janela, embora hoje preserve a medida anterior. `app/config/crons.py:285-287`, `bin/crons_duracao.py:111-119`.
+
+---
+
+**Próximo portão:** suite inteira, bateria de host e leitura final. Após o deploy, conferir `install --seco` conforme o aval antes de instalar. `bin/crons.sh:33-40`.
+
+O crontab integral, a instalação e a primeira madrugada efetivamente concluída permanecem [nao verificado]. A falha preexistente do exame noturno continua como questão separada para Ronald. `eval/noturno.py:37-38`.
+
+## 26/12 21:40 · sessao 11c6f97c01c5 · EC141-JORNADA-42H-1012-1110 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar RED-CERTO, mutantes e suíte | onde: app/escala/views.py:195
+
+- Sem filtro, a população volta a incluir afastados e desligados com vínculo vigente. Com filtro, somente ativos (`views.py:195-199`).
+- Cadastro define ativo em um único lugar, compartilhado com a contagem de afetados (`views.py:184-192`).
+- Tela, fragmento, painel e JSON compartilham o recorte (`views.py:325,421`).
+- RED escrito antes da cura. Espera 3 pessoas sem filtro, 1 com filtro e 1 ativo afetado em ambos (`test_o122_etapa2_filtro_em_tipos.py:939-986`).
+- Mutante 1: restaurar filtro incondicional de ativos. O RED espera 3 e receberia 1 (`:960`).
+- Mutante 2: remover a restrição de ativos com filtro. O RED espera 1 e receberia 3 (`:960`).
+- Mutante 3: remover `_ativo_no_cadastro` da contagem de afetados. O RED espera 1 e receberia 3 (`:964`).
+- Sintaxe e `git diff --check` conferidos. RED executado, mutantes, desempenho e suíte [não verificado]. [nao verificado]
+
+LEI-AKITA: origem=`views.py:195`, testemunha=`views.py:184`, RED=`test_o122_etapa2_filtro_em_tipos.py:939`, quem-mais-le=`views.py:325,421`, juizes novos=0, padrao=fonte unica (`docs/GLOSSARIO.md:11`).
 
 ## 26/12 20:52 · sessao 5cc470d53bd3 · GESTAO-DE-CAMPO-PAGINA-UNICA · construtor · origem=Code
 
@@ -1464,147 +1880,4 @@ Os resultados de execução são os informados em x_5 e no enunciado. O RED, o r
 
 [truncado em 20000 de 22299 caracteres]
 
-## 26/12 20:04 · sessao b74cfe6c2bf5 · GESTAO-DE-CAMPO-PAGINA-UNICA · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir RED-CERTO, mutantes e suite [nao verificado] | onde: app/core/tests/test_supervisao_campo.py:235
-
-- **m_menor_prioridade** — `test_perfil_livre_e_ligado_vem_das_competencias_dos_setores_ativos`: `assertEqual` confere o perfil principal escrito literalmente. Trocar `max` por `min` deve falhar no caso DP+TI. `app/core/tests/test_supervisao_campo.py:269`.
-- **m_quadro_sem_equipe** — `test_uma_equipe_alimenta_os_postos_as_pracas_e_a_carga_do_supervisor`: `assertRegex` confere 2 pessoas, 0 pessoas e 1 pessoa por `data-posto`. Trocar `linha.equipe` por `linha.posto.pessoas` deve falhar. `app/core/tests/test_painel_campo_postos.py:87`.
-- **m_competencia_de_todos** — `test_competencias_por_usuario_devolve_so_as_contas_pedidas`: `assertEqual` exige exatamente o dicionário da conta solicitada. Retirar o filtro por conta e usar `defaultdict` deve falhar. `app/core/tests/test_supervisao_campo.py:297`.
-- **m_historico_carrega_equipe** — `test_lista_e_busca_leem_donos_sem_carregar_equipe_nem_turno`: `equipes.assert_not_called()` abrange também o Histórico. Forçar `com_equipe=True` deve falhar. `app/core/tests/test_supervisao_campo.py:309`.
-
-LEI-AKITA: origem=app/colaboradores/mixins.py:110, app/core/views_painel_campo.py:76; testemunha=app/templates/core/partials/_supervisores_quadros.html:66; RED=quatro mutantes descritos [nao verificado]; quem-mais-le=app/core/views_supervisao_campo.py:43,65; juizes novos=0; padrao=Single Source of Truth.
-
-## 26/12 20:03 · sessao 15ab75803fee · CENTRAL-DE-ACAO-GAVETA · construtor · origem=Code
-
-RESUMO: verde | proximo: Code rodar recorte de 251 testes e mutantes | onde: app/core/tests/test_smoke_resolver_portas.py:526
-
-- Folga coletiva: renomeado `fim` para `fimLista`, preservando as asserções (app/core/tests/test_smoke_resolver_portas.py:526).
-- Responder e encerrar: publica o veredito antes do retorno (app/core/tests/test_smoke_resolver_portas.py:714).
-- Cobrar: simula push aceito na fronteira da view e exige um envio aceito por casca (app/core/tests/test_smoke_resolver_portas.py:762).
-- Varredura: o outro `const fim` está protegido pelo escopo do laço (:486). O `return` da :428 pertence à navegação entre páginas.
-- Nenhuma das três armadilhas encontrada em app/core/tests/test_smoke_drawer_resposta_atrasada.py:16.
-- Sintaxe validada e as duas falhas JavaScript reproduzidas e corrigidas com DOM simulado (:526, :714). Recorte Chromium [nao verificado].
-- Mutantes para o Code: remover `preencherFim(fim)` em app/templates/chamados/partials/_js_resolver.html:26, apagar o registro de reenvio incerto na :408 e retirar a recusa diária em app/chamados/views_cobrar.py:49. Execução [nao verificado].
-
-LEI-AKITA: origem=app/core/tests/test_smoke_resolver_portas.py:526,714,762; testemunha=app/chamados/views_cobrar.py:49; RED=pista x_2; quem-mais-le=app/core/tests/test_smoke_drawer_resposta_atrasada.py:12; juizes novos=0; padrao=n/a (instrumento).
-
-## 26/12 20:03 · sessao 69a454801720 · CRON-NAO-CABE-SOMBRA-155-MIN · verificador · origem=Code
-
-RESUMO: vermelho | divergencias 1 | observacoes 16 | proximo: Ronald decidir a colisao pre_fechamento/health_crawl; leitura da (b) segue | onde: app/chamados/tests/test_contract_crons.py:372
-ITENS: 1 vermelho | 2 verde | 3 verde | 4 verde | 5 verde [nao verificado]
-
-### DIVERGENCIA
-
-- **D1 — Item (1) e Pronto.** O aval manda que “o pre_fechamento e tudo o que vem depois ficam onde estao”. Pela duração de x_2, `pre_fechamento` começa 05:35 e termina 05:38:34, invadindo `health_crawl` em 34 segundos. O B6 exige `assertEqual(len(viol), 0)`, sem tolerância de sobreposição. A colisão precede a mudança proposta, mas impede cumprir a suite verde. Requer decisão do Ronald sobre o vizinho. `app/config/crons.py:443,447`; `app/chamados/tests/test_contract_crons.py:354-373`.
-
-### OBSERVACAO
-
-1. **Conta da sombra:** 13.708 s = 229 min arredondados. 00:13 + 229 + 2 = 04:04. Com backup às 04:25, sobram 21 min e o corredor útil passa a 250 min. A derivação aceita. `app/config/crons.py:269-305`.
-
-2. **Os cinco horários cabem entre si**, pelas durações fornecidas em x_2.
-
-   | Cron | Início | Fim orçado |
-   |---|---|---|
-   | Backup | 04:25 | 04:25:32 |
-   | Check | 04:30 | 04:30:30 |
-   | Métricas | 04:32 | 04:32:30 |
-   | Scores | 04:34 | 04:40:10 |
-   | Reload | 04:41 | 04:41:30 |
-
-   A simulação em memória, com as demais durações da cópia, encontrou somente D1. `app/config/orcamento_cron.py:67-112`.
-
-3. **Crons recorrentes:** backup coincide com `fabrica_estado` e */5; check com */5, */10, */15 e */30; scores atravessam 04:40, inclusive `fechar_cobranca_com_lastro`. Os crons de minuto correm durante todos eles. O B6 exclui horários com asterisco ou passos no minuto/hora. Essas coincidências não reprovam o selo. `app/config/orcamento_cron.py:67-81`; `app/config/crons.py:397-433,781`.
-
-4. **Ordem e dependências:** backup, check e reload são `infra`; métricas, scores e exame são `madrugada`. O estágio permanece anterior à grade. Nenhuma entrada declara dependência dos seis processos remanejados. `app/config/crons.py:309-359,435-467,639`; `app/chamados/tests/test_contract_crons.py:87-100,288-309`.
-
-5. **Exame noturno:** piso mínimo 04:42, pois o reload termina orçado 04:41:30. O corredor útil é 51 min. A derivação continua dando 05:02, com término 05:32:02 e tolerância até 05:34:02. Portanto cabe e, com a medida atual, sua linha instalada continua igual. `app/config/crons.py:291-305,636-640`.
-
-6. **PISO_DEPOIS_DO_DUMP:** 04:05 é argumento padrão ainda usado pelos testes; os dois derivados reais informam piso próprio. Acertar sua semântica e preservar as janelas fabricadas dos testes. `app/config/crons.py:190,269,385,639`; `app/chamados/tests/test_cron_longo_sai_da_medida.py:144-169`.
-
-7. **Carimbos e corrente:** `cron_run.sh` carimba por nome, empresa e dia em rc 0/2. A corrente espera o arquivo do cartório, com prazo derivado da raiz às 06:27/07:10/07:22. Métricas e scores conservam sua ordem no bloco da sombra. `bin/cron_run.sh:15-26`; `bin/encadeado.sh:85-107`; `app/config/crons.py:671,2049-2093`.
-
-8. **Travas e scripts:** `bin/trava.sh:28-36` fecha inclusive 04:45, reabrindo às 04:46. O reload cabe antes disso. `bin/deploy.sh:127-149,193-196` dispensa a antiga janela de auth e mantém os demais portões. `bin/sombra.sh:327-343` faz dump próprio no cron; o `--refazer` avulso passa a encontrar o backup do dia mais tarde.
-
-9. **Medidor:** `bin/crons_duracao.py:43-64,98-118` lê os horários instalados. Após a troca, as amostras dos cinco horários antigos saem do filtro; a medida anterior permanece até haver amostra válida nova. Nenhuma alteração funcional em `bin/` foi demonstrada necessária por esse deslocamento.
-
-10. **Vigias:** o placar das 08:40 lê a grade declarada e cobra ausência após 30 min; seus prazos acompanham os horários novos. O vigia de quebra lê rc e janela de 26 h. Hoje, a falha de render também derruba `pipeline_placar`; `placar_code.sh` pode contar zero divergências porque procura somente linhas `>`/`<`. `app/core/management/commands/pipeline_placar.py:16,40-53,112-145`; `app/core/services/crons_quebrados.py:24-48`; `bin/placar_code.sh:37-39`.
-
-11. **Item (2):** atualizar também os selos com literais de check e reload, além dos documentos e testes do derivador. O selo B6 atual exige zero invasões; os dois minutos pertencem à derivação. `app/core/tests/test_cron_mede_as_0405.py:15-20`; `app/core/tests/test_contract_reciclagem.py:74-80`; `app/core/tests/test_crons_na_documentacao.py:53-85`.
-
-12. **Item (3):** `install --seco` imprime o diff e sai antes da instalação. O install efetivo salva o crontab anterior e substitui-o integralmente pelo render; recusa falha de render, leitura ou instalação. A conferência das linhas adicionais é responsabilidade da sessão que instala após o deploy. `bin/crons.sh:18-40`; `.claude/skills/raias-e-pouso/SKILL.md:46-49`.
-
-13. **Janela da ESMERIL:** da largada da suite até o pouso, somente `app/docs/` entra na main, por até três horas; não abre depois de 20:30. A grade deve aguardar sua janela terminar, conforme o aval. O deploy agendado avulso usa `/etc/cron.d` e arquivo `.done`, independentemente do crontab do usuário. `app/docs/CORTES.md:2288-2292`; `bin/deploy_agendado.sh:49-81`.
-
-14. **QUEM E COMO — carona:** corte literal para diff restrito a `app/`, sem arquivo em comum. Uma árvore reunindo os dois diffs antes da suite, uma inteira e bateria sobre essa árvore, leitura final de cada obra, comparação antes do merge e separação se vermelho. Teto de espera de 30 min. Classificar mão única pelo diff conjunto; APROVA-DIFF de cada obra quando o portão exigir. Instrumento em `bin/` conserva pouso próprio. `.claude/skills/raias-e-pouso/SKILL.md:36-49`; `.claude/skills/codex-e-agentes/SKILL.md:28-34`; `bin/mao_unica.py:254-293`.
-
-15. **Item (4):** pelos números fornecidos, crescimento de 1.358 s em 11 noites = 123 s/noite. O teto antes da folga é 166min40s: aproximadamente sete dias restantes. A leitura cabe em vaga sem passo da precedência, respeitando as cotas e a janela da ESMERIL; construção futura exige decisão e teto. `app/docs/CORTES.md:999-1004,1678-1683,2289-2291`; `CLAUDE.md:255-283`.
-
-16. **Item (5), Proibido e Pronto:** estimativa do Haiku é permitida, sem abrir obra nem propor lei. RED, volta intermediária, verificador, inteira, bateria e leitura final continuam devidos, inclusive o checador de import tardio. A primeira madrugada medida satisfaz a exigência de efeito real do cron. `app/docs/LEIS.md:140`; `CLAUDE.md:22,150-154,331`; `app/docs/CORTES.md:2342-2347`; `.claude/skills/raias-e-pouso/SKILL.md:67-72`.
-
-### NAO VERIFICADO
-
-- Cópia externa do backup, horários de serviços externos e durações vigentes dos demais crons. Os scripts encontrados fazem backup e retenção locais. `scripts/backup_all.sh:5-8`; `scripts/backup_tenant.sh:7-18`.
-- Diff integral do crontab instalado, impacto efetivo de 0 colabs/0 min, capacidade simultânea da VM, tempos por etapa do ensaio e estimativa numérica dos casos adicionais do Haiku. [nao verificado]
-- Registro do aval das 19:40 e BACKLOG atualizado às 19:37 na cópia. A linha anterior existe em `app/docs/BACKLOG.md:890`; a atualização está no anexo fornecido. [nao verificado]
-
-## 26/12 20:02 · sessao faa39c7376e5 · ESCOPO-POR-BASE · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 12 | proximo: registrar conferencia e ler contrato da fatia 2 em vaga livre | onde: app/docs/BACKLOG.md:2946
-ITENS: 1 verde | 2 verde | 3 verde | 4 verde | 5 verde [nao verificado]
-
-### DIVERGENCIA
-
-Nenhuma regra viva encontrada que seja contrariada sem dispensa expressa. A decisão de escopo e ordem tem força de corte Ronald (CLAUDE.md:211-215).
-
-### OBSERVACAO
-
-1. **Item (1).** As 12 portas de escala pertencem à ESCOPO-POR-BASE. A 13ª fecha a consulta geral da IA, cujo acesso hoje é concedido pela união das ações. Preservar o catálogo recortado do Haiku e a responsabilidade da IA-DOMINIO-POR-FERRAMENTA. (app/docs/BACKLOG.md:2946,3067,832; app/core/ia_acoes.py:63-69; app/docs/CORTES.md:2116)
-
-2. **Item (2).** Perfil próprio e proibição de juiz novo são compatíveis. O perfil limitado deve ter precedência no `get_perfil`, o `get_postos_visiveis` deve consumir a ligação viva e os postos efetivos da pessoa, e `get_colaboradores_visiveis` deve consumir esse mesmo universo. A autorização por ação continua em `tem_acao`. (app/colaboradores/mixins.py:154-179,200-265,322-332)
-
-3. **Item (2) × Gestão de Campo.** Compatível com o corte que exige conta válida para receber posto, recusa desligamento de conta enquanto houver postos e permite troca atômica. A troca deve fazer a conta limitada antiga perder o alcance e a nova ler os postos atuais, conforme seu próprio perfil. (app/docs/CORTES.md:2213; app/colaboradores/models.py:670-690)
-
-4. **Item (3), fatos do código.**
-   - **(a) Confere.** Conta de gestão sem colaborador recebe recusa no app com `X-Hasner-Client` e no navegador com UA móvel. (app/api/login_helpers.py:153-163)
-   - **(b) Confere**, para staff sem setor ativo, sem perfil de colaborador e sem superusuário. Cai em `dp_rh`. (app/colaboradores/mixins.py:154-179)
-   - **(c) Confere parcialmente.** Setor DP, RH e outras competências amplas abrem todo o universo; setor de supervisão abre as empresas vinculadas. A competência de maior prioridade vence. (app/colaboradores/mixins.py:59-71,110-123,209-220,247-257)
-   - **(d) Confere.** O perfil é escolhido na criação. A ficha existente permite alterar setores, dados, senha e situação. (app/core/views_usuarios.py:119,191-212,262-305,324-353)
-   - **(e) Confere.** `alterar_perfil` marca `supervisor_posto` como staff, e o login móvel recusa staff. (app/core/credenciais.py:126-146; app/api/login_helpers.py:88-99,169-173)
-
-5. **Item (3), contrato da fatia 2.** Deve incluir também os caminhos que aceitam staff independentemente das permissões RBAC. As três portas laterais de escala já identificadas no contrato ilustram o risco. (app/chamados/views.py:42-45; app/escala/views.py:675-744)
-
-6. **Item (4).** Registrar a fatia 3 preserva o produto originalmente aprovado: bases com várias praças, entrada automática de posto e vínculo pela UI. (app/docs/PROMPTS.md:3417; app/docs/BACKLOG.md:2946)
-
-7. **Item (5).** A ordem coincide com o RELATO e os três PROXIMO fornecidos em x_4. A trava antiga da ACORDA está superada pelo corte fornecido em x_2. Nenhuma outra posição específica da ESCOPO-POR-BASE foi encontrada na ordem registrada da cópia. (app/docs/BACKLOG.md:8,2946; anexo x_4, RELATO:24410-24435)
-
-8. **Leitura em vaga livre.** Permitida, respeitada a precedência das obras com passo andável e a condição de ausência de bateria de host na VM. As moratórias de ferramenta e lei não impedem este contrato de produto em leitura. (app/docs/CORTES.md:961,1001; app/docs/PROMPTS.md:3502,3870; app/docs/LEIS.md:140)
-
-9. **QUEM E COMO.** Codex construtor, RED, mutante, verificador, inteira e opus final são compatíveis com o rito. O censo de leitores e escritores e a volta intermediária também continuam exigíveis. (CLAUDE.md:150-154,175-178,326-332; .claude/skills/cura-e-selos/SKILL.md:31-57)
-
-10. **Proibido.** Preservar os perfis amplos, reutilizar os juízes e manter motor, folha e batida fora do escopo respeita as zonas invioláveis. O problema do login móvel fica registrado, conforme solicitado. (CLAUDE.md:11-15,74-76,122-136; app/docs/BACKLOG.md:3061)
-
-11. **Pronto.** Além da medida antes/depois e do navegador real, a casa exige RED pela asserção correta, fronteiras adversariais, censo de consumidores, commit com LEI-AKITA e suite verde na árvore que pousa. Ações de gravação críticas exigem trilha. (CLAUDE.md:22-30,62-70,175-178; app/docs/PROMPTS.md:3225; .claude/skills/raias-e-pouso/SKILL.md:41-49)
-
-12. **Prova de permissão.** Conferir identidade, ausência de vínculo, posto retirado, endereço direto, gravação forjada, busca e contagens. O contador e a lista devem consumir o mesmo universo, e tela e ação devem consultar a mesma autoridade. (app/docs/LEIS-UI.md:12-29,39-49)
-
-### NAO VERIFICADO
-
-- Registro dos avais das 19:10 e 19:30 na cópia, recibo da conferência e marcação efetiva do PAREI como RESPONDIDA. [nao verificado]
-- A medida registrada de 26 contas e zero exposição excedente vale para `ver_escalas`; exposição nas demais portas, os 594 colaboradores e os demais números de produção não foram aferidos independentemente. (app/docs/BACKLOG.md:3067) [nao verificado]
-- Existência de vínculos duplicados, desligados ou inválidos em produção que possam alterar o universo dos juízes ao adotar o dono efetivo. (app/colaboradores/services/estrutura.py:146-161) [nao verificado]
-
-## 26/12 20:01 · sessao cb8f7c794fcf · EC141-JORNADA-42H-1012-1110 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar RED-CERTO, mutantes e suite | onde: app/core/services/carga_semanal.py:86
-
-- Recadastro considera apenas duplicatas ativas (`app/core/services/carga_semanal.py:86`). Nova vigência recebe trilha própria.
-- Cinco imports tardios subiram ao topo (`app/core/regua_cct.py:41`, `app/core/views_config.py:12`).
-- Selo de imports contra `252703fe`: 5 acusações antes, 0 depois (`bin/import_tardio_contra_o_ar.py:150`).
-- Mutante 1 — retirar `ativo=True`. RED esperado na comparação dos IDs e na contagem das linhas pela tela (`app/core/tests/test_carga_semanal.py:421`, `:455`).
-- Mutante 2 — restaurar individualmente cada import tardio. O selo acima acusa o símbolo novo.
-- Ciclo direto descartado por leitura (`app/core/models.py:1-5`). Inicialização Django, RED funcional, mutantes e suite [nao verificado].
-
-LEI-AKITA: origem=cadastrar, testemunha=regua_para e lista_cargas_semanais, RED=app/core/tests/test_carga_semanal.py:413,441, quem-mais-le=app/core/regua_cct.py:390 e app/core/views_config.py:475, juizes novos=0, padrao=idempotencia pela chave do fato (app/docs/GLOSSARIO.md:30).
-
-_7237 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7242 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
