@@ -1,7 +1,113 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 08:34** · publicado em **27/12/2026 08:38** (UTC-3)
+> Ultima resposta processada: **27/12/2026 08:40** · publicado em **27/12/2026 08:44** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 08:40 · sessao 4f336a188ba1 · CENTRAL-DE-ACAO-LISTA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar REDs, mutantes e suite | onde: app/templates/chamados/partials/_js_resolver.html:121
+
+### Decisões
+
+- **D-1:** import de `_tem_hora` adiado para `relogio`. `app/chamados/services/resolver.py:280`
+- **D-2:** Voltar e Avançar aposentam a busca pendente pela geração existente e liberam seu indicador. `app/templates/chamados/partials/_js_resolver.html:121`
+- **D-3:** falha pelo histórico restaura a entrada atual, incluindo o estado do período automático. `app/templates/chamados/partials/_js_resolver.html:193`
+- **D-4:** controle **Tentar de novo** repete o pedido que falhou, preservando o tratamento do período. `app/templates/chamados/partials/_js_resolver.html:189`
+- **D-5:** gaveta compartilha `dias_batidas` entre `da_pessoa` e o enriquecimento. `app/chamados/views_resolver.py:316`
+- **D-6:** três novos testes e o selo A16 existente cobrem as decisões. `app/core/tests/test_smoke_resolver_espera.py:117`, `app/core/tests/test_smoke_resolver_lista.py:229`, `app/chamados/tests/test_resolver_lista_autoridades.py:134`, `app/core/tests/test_contract_direcao_a16.py:112`
+
+### Defeitos a plantar
+
+| Decisão e sítio | Trecho atual | Mutante | RED esperado [nao verificado] |
+|---|---|---|---|
+| D-1 — `resolver.py:280` | `from ponto.propositor import _tem_hora` dentro de `relogio` | Mover o mesmo import para o topo do módulo. | `assertEqual(fora, {})` do A16, `test_contract_direcao_a16.py:116`. |
+| D-2 — `_js_resolver.html:225` | Listener chama `atualizarListaCompleta` diretamente. | Inserir antes da chamada `if (navegando) { history.replaceState(null, '', enderecoPublicado); return; }` | Prazo de `retida` ao primeiro Voltar, `test_smoke_resolver_espera.py:137`. |
+| D-3 — `_js_resolver.html:193` | `history.replaceState({periodoAbertura: Boolean(tela.querySelector('[data-periodo-abertura]:not([hidden])'))}, '', enderecoPublicado);` | `history.replaceState(null, '', enderecoPublicado);` | Falha restaura a entrada atual e seu período automático, `test_smoke_resolver_espera.py:160`. |
+| D-4 — `_js_resolver.html:190` | `tentar.href = destino;` | `tentar.href = tela.dataset.urlAtual;` | Pedido perdido disponível, `test_smoke_resolver_lista.py:261`. |
+| D-4, período — `_js_resolver.html:191` | `tentar.dataset.manterPeriodo = String(manterPeriodo);` | `tentar.dataset.manterPeriodo = 'true';` | Repetição preserva a escolha explícita do período, `test_smoke_resolver_lista.py:279`. |
+| D-5 — `resolver.py:235` | `dias = _com_dia(casos, dias_batidas=dias_batidas)` | `dias = _com_dia(casos)` | `ler.assert_called_once()`, `test_resolver_lista_autoridades.py:145`. |
+| D-6, resposta aposentada — `_js_resolver.html:123` | `const vigente = () => geracao === geracaoBusca;` | `const vigente = () => true;` | Erro antigo não libera a busca nova, `test_smoke_resolver_espera.py:144`. |
+
+### Contagem e conferência
+
+- Produção: **23 inserções, 16 exclusões, 39 linhas de diff**.
+- Testes: **120 inserções, zero exclusões**. [nao verificado]
+- Sete arquivos autorizados alterados, HEAD na base informada. `git diff --numstat` e `git rev-parse HEAD`.
+- Sintaxe Python conferida por AST. `git diff --check` sem apontamentos.
+- Execução dos smokes, REDs, mutantes, sintaxe JavaScript e suite [nao verificado]. Certificação pendente pelo Code e pelo opus. [nao verificado]
+
+LEI-AKITA: origem=app/templates/chamados/partials/_js_resolver.html:121 e app/chamados/views_resolver.py:316, testemunha=app/chamados/services/resolver_caso.py:360, RED=app/core/tests/test_smoke_resolver_espera.py:117 e app/core/tests/test_smoke_resolver_lista.py:229 e app/chamados/tests/test_resolver_lista_autoridades.py:134, quem-mais-le=app/chamados/services/resolver.py:228 e app/chamados/views_resolver.py:269, juizes novos=0, padrao=Single Source of Truth.
+
+## 27/12 08:39 · sessao 5a47f46f199c · CENTRAL-DE-ACAO-LISTA-F2 · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 3 | commit 94996072c5442109abed0775fb27638a172fdc62 | proximo: corrigir recorte parcial e devolver ao verificador | onde: app/chamados/services/lista_resolver_lavrada.py:236
+
+## BLOQUEIOS
+
+**B1 — Reconstrução parcial apaga chamado que continua vivo em outra empresa.**
+
+- Reproduzir: publicar um Pedido da empresa A com `reconstruir_lista_resolver --apply`. Transferir o colaborador para um posto da empresa B pela porta real de transferência. Executar `reconstruir_lista_resolver --empresa A --apply`. `app/colaboradores/views.py:1614-1653`, `app/chamados/services/resolver.py:56-61`.
+- A linha anteriormente gravada entra entre os existentes de A. A fonte viva encontra o chamado em B, mas o filtro o descarta. A persistência apaga sua linha, embora o chamado continue acionável. O controle integral permanece completo. `app/chamados/services/lista_resolver_lavrada.py:236-255,185-206`.
+- Bloqueia por perda silenciosa de caso e descumprimento da substituição parcial. `CLAUDE.md:166-170`.
+- RED necessário: ampliar `test_recortes_preservam_outros_casos_e_controle` com transferência entre empresas, exigindo a conservação do chamado vivo. O teste atual trabalha com empresas e competências estáveis. `app/chamados/tests/test_reconstruir_lista_resolver.py:312-329`.
+
+## FILA
+
+- **F2 — Cobertura da igualdade.** Retirar a gravação de posto e praça pode deixar o comparador verde, pois ambas as leituras passam pela mesma conversão e os campos aceitam nulos. `app/chamados/services/lista_resolver_lavrada.py:94-95,155-159`, `app/chamados/models.py:5632-5633`.
+- **F3 — Trava de sessão.** Conferir conexão reaproveitada, falha durante aquisição/liberação e eventual pool transacional. O retorno do desbloqueio é ignorado. `app/chamados/services/lista_resolver_lavrada.py:28-38`.
+- **F4 — Identidade na interface.** A chave persistida distingue os recortes de HE, mas a fotografia da tela e a gaveta ainda usam somente a data da HE. `app/chamados/services/resolver.py:80-82`, `app/chamados/views_resolver.py:280-286,321-322`.
+
+## RESPOSTAS
+
+**1. Pedido.** B1, itens 1–10 e 12–14, implementados em código. Item 11 implementado parcialmente quanto à substituição por alcance. `app/chamados/models.py:5625-5815`, `app/chamados/services/resolver.py:122-168,199-229`, `app/chamados/services/resolver_caso.py:152-180,428-447`, `app/chamados/services/lista_resolver_lavrada.py:28-110`.
+
+B2, itens 1–8 e 10, implementados em código. Item 9 parcial pelo B1 acima. Os produtores, retenção, relógio e leitura da tabela ficaram para F3/F4. `app/chamados/services/lista_resolver_lavrada.py:128-260`, `app/chamados/models.py:5695-5701`, `app/config/crons.py:843-848`.
+
+**2. Tela de hoje.** Mesma partição, universo, filtros cadastrais antes do dia, filtro temporal antes de K10. Os pagos conservam identidade internamente e continuam reduzidos ao mesmo contador na tela. HE continua acrescentada depois dos chamados. `app/chamados/services/resolver.py:42-82,122-168`.
+
+Ordenação, agrupamento, pílulas e paginação conservam as operações anteriores. Resposta e frase ganham referências internas, preservando os textos e as consultas existentes. Não há enriquecimento antecipado de toda a lista na GET. `app/chamados/services/resolver.py:171-229`, `app/chamados/services/resolver_caso.py:152-180`, `app/chamados/views_resolver.py:251-270`.
+
+Gaveta continua pela leitura individual. Central e PDF não aparecem entre os leitores alterados pelo diff fornecido. Igualdade efetivamente renderizada [nao verificado]. `app/chamados/services/resolver.py:251-274`, `app/chamados/views_resolver.py:317-349`.
+
+**3. Escritor único.** A porta `lavrar_lista_resolver` concentra inserção, atualização, retirada e controle. O comando a chama diretamente. As duas entidades estão cadastradas na família e na porta, com campos ativos e dormentes no selo de estado. `app/chamados/services/lista_resolver_lavrada.py:175-209`, `app/chamados/management/commands/reconstruir_lista_resolver.py:25`, `app/core/portas.py:73,249-250`, `app/core/tests/test_contract_escritores_estado.py:15-35`.
+
+**4. Fotografia.** Trava antes da transação, `REPEATABLE READ`, invalidação do cache na entrada e saída, comparação e publicação no mesmo atomic. Ato confirmado após a fotografia espera reconstrução seguinte. F3 deverá garantir esse frescor. `app/chamados/services/lista_resolver_lavrada.py:226-260`.
+
+Rollback e liberação por `finally` estão implementados. Queda do processo libera a sessão PostgreSQL quando ela termina. Pool transacional ou troca de conexão pode invalidar a garantia da trava de sessão. Configuração efetiva [nao verificado]. `app/chamados/services/lista_resolver_lavrada.py:28-38`, `app/config/settings/saas.py:83-93`.
+
+**5. Identidade.** Chamado conserva PK mesmo mudando empresa ou competência. HE distingue empresa, ano, mês, pessoa e dia. Dois retratos da mesma pessoa e dia em empresas distintas produzem chaves distintas. `app/chamados/services/lista_resolver_lavrada.py:114-117`, `app/chamados/models.py:5656-5659`.
+
+Uma HE reapurada em outro recorte pode mudar de chave. Colisão da chave completa nos dados reais [nao verificado]. `app/ponto/services/he_pendente_lavrado.py:287-311`, `app/chamados/services/resolver.py:64-82`.
+
+**6. Igualdade dos campos.** Pessoa, empresa, posto, praça, chamado e abertura vêm da montagem viva. Verbo vem da partição, lado da conversão existente, motivo do catálogo, dia do fato do juiz e dia apresentado da regra do Pedido. `app/chamados/services/resolver.py:42-92,128-152`, `app/chamados/services/lista_resolver_lavrada.py:91-110`.
+
+Competência vem de C14 ou do recorte HE, folha paga de K10, minutos do retrato, resposta da composta com desempate por PK, pergunta exibida e frase do enriquecedor. Versão e carimbo são próprios da projeção. `app/chamados/juizes.py:2771-2830`, `app/chamados/services/resolver.py:199-229`, `app/chamados/services/resolver_caso.py:428-447`.
+
+Todas as colunas visuais possuem fonte identificada para F4. Supervisor, nomes, espera, resposta livre e Chegou e viu exigem leitura complementar. A medição HE sem casos também exige sua autoridade independente. `app/chamados/services/resolver.py:231-249`, `app/chamados/services/pergunta_no_aparelho.py:59-78`, `app/chamados/views_resolver.py:140-171`.
+
+**7. Sigilo.** Assunto, ausência e horário livre de exceção ficam por referência. Frases gravadas vêm de minutos, marcos, hora e distância. JSON retorna contagens, campos divergentes e identificadores numéricos do recorte. Ambas as tabelas estão inventariadas na sombra. `app/chamados/services/resolver_caso.py:152-180`, `app/chamados/services/lista_resolver_lavrada.py:88-111,128-173`, `app/chamados/management/commands/reconstruir_lista_resolver.py:23-31`, `bin/sombra_regras_pessoais.py:168-186`. Logs de exceções reais [nao verificado].
+
+**8. Comando.** Simulação padrão em `READ ONLY`, sem escrita da projeção ou controle. Recorte empresarial tem o bloqueio B1. Outra publicação concorrente recebe `OCUPADO`. O comando manual ainda pode coincidir com pouso ou ensaio, pois o tratamento desses sinais pertence à F3. `app/chamados/services/lista_resolver_lavrada.py:226-255`, `app/chamados/management/commands/reconstruir_lista_resolver.py:15-27`, `app/docs/CORTES.md:2505`.
+
+**9. Migration.** Dois `CreateModel`, sem FK física para fontes. Campos, restrições e índices correspondem aos modelos pelo diff apresentado. Reversão descarta as duas projeções reconstruíveis. Travas reais da DDL e ensaio de reversão [nao verificado]. `app/chamados/migrations/0063_lista_resolver.py:4-195`, `app/chamados/models.py:5625-5815`.
+
+**10. Custo.** Com 5.000 pessoas com casos, são 100 lotes de enriquecimento. Montagem, existentes, mapas de julgamentos e linhas novas continuam integralmente em memória. A comparação de 46 mil chaves coincidentes envolve aproximadamente 1,06 milhão de comparações de campos. Todas as linhas persistentes recebem atualização, inclusive iguais. `app/chamados/services/lista_resolver_lavrada.py:74-85,121-159,175-191,239-245`.
+
+A transação longa conserva a fotografia MVCC e segura as travas das escritas até o commit. Tempo, memória, WAL e espera efetiva [nao verificado]. `app/chamados/services/lista_resolver_lavrada.py:230-260`.
+
+**11. Multiempresa e esquema.** Trava usa `current_schema()`, tabelas pertencem às aplicações tenant e controle tem UUID reservado único na tabela de cada esquema. A HE inclui a empresa do retrato, independentemente da empresa cadastral atual. Execução em todos os schemas [nao verificado]. `app/chamados/services/lista_resolver_lavrada.py:20-38`, `app/config/settings/saas.py:34-51,83-93`, `app/chamados/services/resolver.py:77-82`.
+
+**12. Juízes.** Nenhum juiz novo identificado. A versão inicial declara universo, verbo, dia, C14, K10, resposta, apresentação e HE. Sua atualização diante de alteração futura dessas autoridades depende de disciplina de versão. `app/chamados/services/lista_resolver_lavrada.py:1-24`, `app/docs/PLANO-PADROES.md:28-34`.
+
+**13. Testes.** Há provas escritas de simulação, comparação anterior ao conserto, duplicidade, concorrência, queda, cache e idempotência. Falta a mudança de empresa/competência durante reconstrução parcial. O selo de idempotência da matriz ainda aponta à classe antiga, embora a nova esteja citada na nota. `app/chamados/tests/test_reconstruir_lista_resolver.py:82-329`, `app/core/contratos_estruturais.py:501-509`.
+
+Nenhum teste anterior foi removido no diff fornecido. Resultados dos 37 mutantes e da suíte [nao verificado]. [nao verificado]
+
+**14. Proibido.** O bloqueio identificado está na projeção; nenhuma alteração nas fontes, motor, permissões, Central, folha ou agendamento aparece no diff fornecido. A declaração manual em `crons.py` está conforme a atribuição à sessão. `app/config/crons.py:843-848`, `app/docs/CORTES.md:2476-2489,2504-2507`.
+
+## NÃO VERIFICADO
+
+HEAD por metadados Git, dados reais, igualdade em produção e sombra, desempenho, execução dos selos, REDs, mutantes, suíte, pool PostgreSQL e migration aplicada. [nao verificado] [nao verificado]
 
 ## 27/12 08:34 · sessao 12fd296beda0 · RETRATO-PDF-CORTA-POR-QUE · verificador · origem=Code
 
@@ -2401,28 +2507,4 @@ Os perfis administrativos amplos já possuem alcance global pelo juiz. A supervi
 
 RED proposto para cada porta humana: usuário autorizado, alvo fora do escopo, dados válidos, nenhuma decisão/trilha/recalculo alterado; caso autorizado dentro do escopo permanece funcional. Resolver deve cobrir os três atos, e WebView deve exercitar a sessão autenticada pela ponte. Os automatismos devem permanecer operantes sem conta. Referências das portas acima.
 
-## 27/12 07:52 · sessao e195fab74b96 · - · - · origem=Ronald (tmux)
-
-**Achado confirmado na porta humana de HE.** `decidir_he` exige `autorizar_he`, recebe o colaborador buscado por PK e grava sem consultar seu escopo. A guarda comum cabe nessa função, antes da trava e da idempotência. `app/ponto/views.py:535-542`, `app/ponto/portas/he.py:191-228`.
-
-- Ciência individual e lote marcado passam pela mesma porta. `app/ponto/portas/he.py:280-294`.
-- Ciência de todos os dias e autorização por período verificam somente as empresas da UI, que são globais, ativas e excluem diagnóstico. A conta não participa dessa consulta. `app/ponto/views.py:584-603`, `app/ponto/views.py:652-676`, `app/colaboradores/queries.py:78-87`.
-- A Gestão de HE também usa esse filtro global. O recorte efetivo da conta está em `get_colaboradores_visiveis(user)`. `app/ponto/views.py:927-947`, `app/colaboradores/mixins.py:238-265`.
-- Não há rota específica para desfazer HE. O POST direto permite trocar uma autorização por `NAO`, inclusive no lote marcado. `app/ponto/urls.py:17-28`, `app/ponto/portas/he.py:194-228`.
-- A revogação automática é exclusiva das recusas do sistema, sem usuário decisor. `app/ponto/portas/he.py:344-346`, `app/ponto/portas/he.py:520-546`.
-- O período precisa consultar a mesma guarda antes da medição, pois a prévia executa o ato e o desfaz, mas ainda devolve os valores medidos. `app/ponto/services/autorizacao_he_periodo.py:262-289`, `app/ponto/services/autorizacao_he_periodo.py:306-327`.
-
-Teto estimado de 8–12 linhas produtivas em `ponto/portas/he.py` e `ponto/services/autorizacao_he_periodo.py`, com REDs por porta e pela preservação do automatismo [nao verificado].
-
-## 27/12 07:52 · sessao 5868e0af9aa7 · - · - · origem=Ronald (tmux)
-
-- **CENTRAL-DE-ACAO-LISTA:** viva, mas sua regra é preservar as decisões das portas atuais. A projeção pode acrescentar aviso em `ponto/` sem mudar veredito, trava ou retorno. Não absorve esta correção. `app/docs/BACKLOG.md:3053`, `app/docs/CORTES.md:2156`, `:2476`, `:2481`, `:2506`.
-- **FOLHA-GESTAO-ETAPA-2, parte B:** trata da emissão do TXT de rescisão. A HE sem decisão permanece fora do pagamento. O contrato proíbe tocar `ponto/`. `app/docs/CORTES.md:2213-2214`, `:2216`.
-- **PILHA-DA-BATIDA-RECALCULO-INLINE:** muda o momento de calcular, com o juiz `conta_pendente`. Não estabelece autorização de empresa para HE. `app/docs/BACKLOG.md:826`, `app/docs/CORTES.md:2217`.
-- **ESCOPO-POR-BASE:** fatia 1 cobre 12 portas de escala e IA. Fatia 2 cria perfil restrito aos postos, preservando a visão das contas atuais. Seu contrato diz que a conta limitada “so le a escala dos postos dele”. Não inclui decisões de HE. `app/docs/CORTES.md:2379-2385`, `:2417`.
-
-Nenhuma dessas quatro obras contém a mesma regra no contrato disponível. A classificação proposta é uma fatia própria, condicionada à medição da entrada. Alterar `ponto/` exige mão única. `CLAUDE.md:163-178`, `:255-282`.
-
-Uso deliberado da decisão fora da empresa e impacto produtivo [nao verificado].
-
-_7446 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7448 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

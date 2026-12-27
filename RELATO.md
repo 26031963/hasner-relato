@@ -19685,6 +19685,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**27/12 08:39:59 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:27a0b1af65 (682 car., na trilha privada)
+
 **27/12 08:22:48 disjuntor (NEGOU CHAVE)** -- agente principal -- Bash -- alvo sha1:b9527256a2 (338 car., na trilha privada)
 
 **27/12 07:59:16 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:a6442095cd (987 car., na trilha privada)
@@ -25312,3 +25314,10 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 08:36 superado CENTRAL-DE-ACAO-LISTA espera/r1/r.rc (08:36 rc=9): parado por mim antes do primeiro job; os 6 defeitos da espera rodam no commit da volta 1.
 - 08:37 preparados sem ocupar vaga: GESTAO-DE-CAMPO-PAGINA-UNICA-F2 construtor (espera l7g/verif) e CENTRAL-DE-ACAO-LISTA-F3 construtor_b1 (espera verif1 da F2).
 - 08:39 superado RETRATO-PDF-CORTA-POR-QUE papel_depois/r.rc (08:38 rc=1): a cópia não tinha app/logs e app/media, e o contêiner da sombra não montou; repetido em papel_depois2.
+- 08:40 fila dos tres laudos registrada no BACKLOG com destino: CENTRAL-DE-ACAO-LISTA-DEPOIS, GAVETA-CARREGA-DEPOIS e FOLHA-EMPRESA-ESCONDIDA.
+- 08:42 colhido CENTRAL-DE-ACAO-LISTA construtor_v1/r.rc (08:40 rc=0): volta 1 gravada em 7985fa913 (39 linhas de producao, 120 de teste), diff lido, ruff e import tardio limpos; prova e segunda leitura em v1/.
+- 08:42 colhido CENTRAL-DE-ACAO-LISTA-F2 verif1/r.rc (08:39 rc=0): primeira leitura, bloqueia 1, procedente: refazer so uma empresa apagava da tabela o chamado de quem mudou para outra. Fila 3. Volta 1 de 2 vai ao construtor.
+- 08:42 colhido RETRATO-PDF-CORTA-POR-QUE papel_depois2/r.rc (08:40 rc=0): papel do caso de origem gerado na sombra com o codigo novo; o posto de 47 letras quebra em tres linhas dentro da coluna, 222 pessoas nos dois papeis, 10 paginas antes e 11 depois. Imagens em logs/sombra/pdf_quebra_linha_antes.png e _depois.png.
+- 08:43 superado CENTRAL-DE-ACAO-LISTA-F2 r2/r.rc (08:42 rc=9): parado por mim depois do bloqueio do verificador; cura_tabela verde (66 testes); os 37 defeitos rodam no commit da volta 1. construtor_v1 largado; v1/r1 e v1/verif da lista largados.
+- 08:44 superado CENTRAL-DE-ACAO-LISTA v1/verif/r.rc (08:43 rc=9): parado por mim em segundos, porque os anexos somavam 329 KB e o teto e 300; relancado em v1/verif_b com 275 KB.
+- 08:44 colhido PAINEL-APROVA-COM-CONFIRMACAO l1b/r1/r.rc (08:43 rc=0): codigo certo verde e os 7 defeitos pegos; verif2 abriu atras.
