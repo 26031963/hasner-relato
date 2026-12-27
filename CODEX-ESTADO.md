@@ -1,7 +1,70 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 06:13** · publicado em **27/12/2026 06:13** (UTC-3)
+> Ultima resposta processada: **27/12/2026 06:14** · publicado em **27/12/2026 06:15** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 06:14 · sessao a62540a6ff8b · RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER · leitura · origem=Code
+
+RESUMO: achado | proximo: fatia curta no painel de ausência | onde: app/templates/ponto/partials/painel_ausencia.html:323
+
+### 1. O que acontece hoje
+
+| Tela | Comportamento |
+|---|---|
+| Painel | Envia Aprovar sem `confirmar_desconto`. A porta recusa, redireciona e mostra a mensagem de erro. `app/templates/ponto/partials/painel_ausencia.html:320-337`; `app/ponto/views.py:2790-2806,2852-2857` |
+| Lista | Abre o mesmo painel e herda o defeito. `app/templates/ponto/ausencias.html:223-246` |
+| Lote | Envia somente os IDs. A porta força `confirmado=False`, pula os bloqueados e pode mostrar mensagem verde mesmo com bloqueios. `app/templates/ponto/ausencias.html:317-338`; `app/ponto/views.py:2387-2419` |
+| Calendário da pessoa | O chip da ausência leva ao painel pela lista. `app/templates/colaboradores/partials/_calendario_grade.html:110`; `app/templates/ponto/ausencias.html:218-235` |
+| Gaveta da Resolver | Mostra o motivo e **Aprovar assim mesmo**, enviando `confirmar_desconto=1`. A recusa aparece na própria gaveta. `app/chamados/services/resolver_caso.py:177-187`; `app/templates/chamados/partials/_js_resolver.html:351-360` |
+| Fio do chamado | A decisão fica no registro de ausência, acessível pelo detalhe do chamado. `app/templates/chamados/detalhe_local.html:202-220`; `app/chamados/views.py:1630-1654` |
+| Ficha | Exibe resumo das ausências recentes. `app/templates/colaboradores/detalhe.html:63-82` |
+
+**O botão Corrigir citado na recusa inexiste no painel.** Existem Editar/Salvar alterações, Anexar/Substituir e Rejeitar. Em `somente_decisao=1`, a edição fica indisponível. `app/templates/ponto/partials/painel_ausencia.html:90-102,147-172,344-351`; `app/ponto/views.py:2105`.
+
+A confirmação pela Resolver já existe, mas seu acesso exige `ver_saude_sistema`. `app/chamados/views_resolver.py:38-42`; `app/docs/BACKLOG.md:3052`.
+
+### 2. A regra escrita
+
+- **HX-GATE-ANEXO-DESCONTA, 18/08:** “Anexo + tipo que desconta so passa com confirmacao explicita do humano”. `app/ponto/services/ausencia.py:925-948`.
+- **HX-APROVA-EXIGE-DOC, 20/08:** “a APROVACAO sem lastro e que exige confirmacao explicita”. `app/ponto/services/ausencia.py:949-960`.
+- **A4:** em `aguardando_documento`, a aprovação fica impedida deliberadamente. No D+7 sem documento, o caso passa ao DP para decidir. `app/ponto/models.py:737-746`; `app/ponto/services/ausencia.py:1376-1387`.
+- **Corte de 28/10:** exige “O QUE FAZER, como acoes da propria tela”. `app/docs/CORTES.md:687`.
+- **Corte da Resolver:** prevê expressamente aprovação “com a confirmacao de desconto e o periodo parcial que elas pedem”. `app/docs/CORTES.md:2066`.
+
+**A regra manda permitir a confirmação quando o caso aguarda decisão do DP.** Os testes escritos contemplam as duas confirmações. `app/ponto/tests/test_exige_doc_colab.py:21-39`; `app/ponto/tests/test_gate_anexo_desconta.py:32-38`.
+
+### 3. Quanto afeta — x₂
+
+- **92/228 raízes abertas (40,4%)**, envolvendo 58 colaboradores, encontram a recusa do gate. Das 92, **84 aguardam decisão** (80 sem documento e 4 faltas com anexo) e 8 aguardam documento. `x_2_medida_em_producao.txt:3-14` (anexo fornecido).
+- Das 84, 65 aparecem com mês entre julho e novembro e 19 em dezembro. Tempo efetivo na fila, tentativas frustradas e quantidade de pessoas distintas nesses 84 casos [nao verificado].
+- Das 2.170 aprovadas desde 16/09, nenhuma pediria confirmação hoje. A trilha fornecida de confirmações está vazia. `x_2_medida_em_producao.txt:15-17` (anexo fornecido).
+
+**Falta medir:** tentativas reais por `linhas_do_arquivo` e `ler_linha`, filtrando `aprovar_ausencia`, motivo e `aid`, e deduplicando raízes. Idade da espera pela última transição A4. O lote não registra esses bloqueios pela mesma trilha. `app/core/recusa_critica.py:89-123`; `app/ponto/services/ausencia.py:1204-1207`; `app/ponto/views.py:2388-2391,2413-2419`.
+
+### 4. Menor conserto na origem
+
+O painel deve consultar o **mesmo `gate_aprovacao_ausencia`**, mostrar sua mensagem e oferecer o mesmo gesto explícito **Aprovar assim mesmo** da Resolver. O escritor já recebe a confirmação. `app/chamados/services/resolver_caso.py:177-187`; `app/ponto/views.py:2790-2806`.
+
+Um aviso sozinho deixaria o DP sem confirmação. Um link exclusivo para a Resolver dependeria de permissões e da futura abertura da tela. `app/docs/BACKLOG.md:3052-3054`.
+
+### 5. Dependências
+
+- **RECUSA-DO-ADMIN:** coordenar a alteração de `app/ponto/views.py` com a obra viva, pelo arquivo compartilhado. A fatia atua no leitor do painel. `app/ponto/views.py:2084-2122`; `app/docs/BACKLOG.md:833`.
+- **CENTRAL-DE-ACAO-LISTA, GAVETA-CARREGA e GESTAO-DE-CAMPO:** nenhuma dependência funcional se a cura ficar no painel de ponto e consumir o gate existente. `app/docs/BACKLOG.md:3053,3063,3066`; `app/ponto/services/ausencia.py:943`.
+
+### 6. Pedido de construção proposto
+
+**TETO: 1 lote, 2 voltas.**
+
+- **ARQUIVOS** — `app/ponto/views.py:2084`, `app/templates/ponto/partials/painel_ausencia.html:320`, testes de aprovação em `app/ponto/tests/test_exige_doc_colab.py:21` e `app/ponto/tests/test_gate_anexo_desconta.py:32`.
+- **D1.** Leitor do painel consulta o gate da raiz, exibe motivo e oferece confirmação explícita quando exigida. RED para atestado sem documento e falta com anexo. Defeito a plantar — omitir `confirmar_desconto`. `app/ponto/services/ausencia.py:943-960`.
+- **D2.** Preservar permissão, estado, período parcial e aprovação dos irmãos. Escritores existentes `aprovar_ausencia` e `decidir`. RED de clique real aprovando o caso, recusa sem confirmação e recusa em `aguardando_documento`. Defeito a plantar — confirmar automaticamente qualquer aprovação. `app/ponto/views.py:2786-2831`; `app/ponto/services/ausencia.py:1260-1288`.
+- **PROIBIDO** — segundo gate, confirmação coletiva, novo escritor, mudança de regra ou permissão e migration. `app/docs/LEIS.md:59-60`; `app/ponto/views.py:2388-2391`.
+- **PRONTO** — os dois casos de origem terminam pelo painel no navegador, com confirmação e trilha pela porta real. `app/ponto/views.py:2804-2831`.
+
+### 7. Pergunta de lei
+
+**Nenhuma.** L-001, L-002, L-120, L4 da UI, HX-GATE-ANEXO-DESCONTA, HX-APROVA-EXIGE-DOC e o corte de 28/10 respondem ao caso. `app/docs/LEIS.md:59-60,143`; `app/docs/LEIS-UI.md:39-47`; `app/ponto/services/ausencia.py:943-960`; `app/docs/CORTES.md:687`.
 
 ## 27/12 06:13 · sessao 9a5ce07b3a63 · - · - · origem=Ronald (tmux)
 
@@ -1207,17 +1270,4 @@ O contrato exige as três tabelas numa migration de folha. A data inicial perten
 
 Nenhum arquivo alterado.
 
-## 27/12 05:15 · sessao aac42a60ac01 · - · - · origem=Ronald (tmux)
-
-**Fonte diária e montagem:** `app/folha/services/rescisao.py:12-16,91-139` define o recorte. `app/ponto/services/dia_pago.py:836-914` fornece a soma lavrada, excluindo ajustes de DSR e banco. O montador único está em `app/folha/export.py:804-859`, e admite insumos em memória. As faltas decididas por intervalo vêm de `app/folha/export.py:169-185`.
-
-**Arredondamento:** as parcelas mensais são arredondadas antes da composição da rubrica 8069 (`app/ponto/services/fechamento.py:1286-1287`, `app/folha/export.py:400-417`). O teste deve distinguir 0,014 + 0,014 h, que resulta em 0,02 h pelo mensal e 0,03 h ao arredondar somente depois da soma.
-
-**Duas lacunas para o contrato:**
-
-- A cobertura atual comprova existência de uma linha diária por competência, insuficiente para provar todos os dias. Folgas sem ocorrência podem legitimamente não possuir linha (`app/ponto/services/dia_pago.py:836-914,300-311,386-423`). Falta definir o universo cuja lavratura é obrigatória.
-- A Gestão de HE lista exclusivamente o retrato, cuja apuração em lote seleciona ativos. O link existente pode abrir sem a pessoa desligada (`app/ponto/services/he_pendente_lavrado.py:155-159`, `app/ponto/views.py:943-966`). A posição já dispõe das pendências e dos estados vivos (`app/ponto/services/espelho.py:952-967`), porém assegurar a decisão pela porta existente quando o retrato não contém a pessoa exige resolução compatível com o aval que proíbe tocar `ponto/`.
-
-A proposta detalhada de testes, autoridades e respectivos arquivos foi encaminhada ao agente principal. Nenhum arquivo alterado. [nao verificado]
-
-_7382 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7383 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
