@@ -1,7 +1,167 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 05:09** · publicado em **27/12/2026 05:09** (UTC-3)
+> Ultima resposta processada: **27/12/2026 05:15** · publicado em **27/12/2026 05:16** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 05:15 · sessao 614a3768ba6b · - · - · origem=Ronald (tmux)
+
+**Mapa mensal conferido na cópia.**
+
+- Tela: atomic e permissão em `app/folha/views.py:165-174`; trava e porta em `214-218`; classificação e objetos em `255-265`; montador em `300-312`; conteúdo, validação e nome em `314-339`; escritor em `345-357`.
+- Comando: atomic e trava em `app/folha/management/commands/regerar_txt_dominio.py:54-75`; montagem gravada e hash em `90-103`; retorno antecipado quando idêntico em `111-120`; escritor e invalidação em `123-129`.
+- Escritor comum: `app/folha/models.py:204-218`. Invalidação em `173-201`. `app/core/portas.py:504-517` restringe os escritores.
+- Montador retorna a seleção de pessoas independentemente da quantidade de linhas emitidas, conforme `app/folha/export.py:804-859`. Guardar essa seleção com o cadastro e fotografia do código e empresa empregados.
+- O caso de regeneração idêntica exige preservar a informação de que o arquivo foi originalmente emitido sem lista. Acrescentar sua lista agora não transforma a ausência de determinada pessoa em prova histórica.
+
+**Autoridades relacionadas.**
+
+- K6 verifica entrega da tripla e exclui vigente invalidado. `app/folha/export.py:670-708`.
+- K9 considera K6 e holerite publicado. `app/folha/export.py:711-742`.
+- K10 considera K6 ou marca ativa, privilegiando a primeira fonte. `app/folha/services/competencia_paga.py:23-63`.
+- A classificação mensal extrai matrículas do conteúdo somente para preservar a entrega diante da HE pendente. `app/folha/export.py:1119-1134`.
+- A nova consulta de pertencimento individual deve morar em serviço de `folha/`, reutilizando K6 para determinar quais mensais valem. Alterar o registro de juízes requer corte literal. `CLAUDE.md:74-76`.
+
+**Concorrência.**
+
+`app/folha/export.py:601-620` tem a trava de Empresa comum ao mensal, ao comando e à marca externa (`app/folha/services/competencia_paga.py:93-132`). A rescisão deve tomá-la para todas as empresas pertinentes, ordenadas por PK, antes da trava de pessoa existente em `app/colaboradores/services/colaborador.py:72-81`. O universo interno não deve ser limitado ao filtro de UI, conforme `app/colaboradores/queries.py:78-87`.
+
+**Migration.**
+
+O contrato exige as três tabelas numa migration de folha. A data inicial pertence à Empresa de outro app, `app/colaboradores/models.py:40-46`, cujo precedente de campo está em `app/colaboradores/migrations/0030_empresa_dia_inicio_competencia.py:6-17`. Se uma única migration incluir obrigatoriamente também esse campo, a estratégia cross-app permanece [nao verificado].
+
+Nenhum arquivo alterado.
+
+## 27/12 05:15 · sessao aac42a60ac01 · - · - · origem=Ronald (tmux)
+
+**Fonte diária e montagem:** `app/folha/services/rescisao.py:12-16,91-139` define o recorte. `app/ponto/services/dia_pago.py:836-914` fornece a soma lavrada, excluindo ajustes de DSR e banco. O montador único está em `app/folha/export.py:804-859`, e admite insumos em memória. As faltas decididas por intervalo vêm de `app/folha/export.py:169-185`.
+
+**Arredondamento:** as parcelas mensais são arredondadas antes da composição da rubrica 8069 (`app/ponto/services/fechamento.py:1286-1287`, `app/folha/export.py:400-417`). O teste deve distinguir 0,014 + 0,014 h, que resulta em 0,02 h pelo mensal e 0,03 h ao arredondar somente depois da soma.
+
+**Duas lacunas para o contrato:**
+
+- A cobertura atual comprova existência de uma linha diária por competência, insuficiente para provar todos os dias. Folgas sem ocorrência podem legitimamente não possuir linha (`app/ponto/services/dia_pago.py:836-914,300-311,386-423`). Falta definir o universo cuja lavratura é obrigatória.
+- A Gestão de HE lista exclusivamente o retrato, cuja apuração em lote seleciona ativos. O link existente pode abrir sem a pessoa desligada (`app/ponto/services/he_pendente_lavrado.py:155-159`, `app/ponto/views.py:943-966`). A posição já dispõe das pendências e dos estados vivos (`app/ponto/services/espelho.py:952-967`), porém assegurar a decisão pela porta existente quando o retrato não contém a pessoa exige resolução compatível com o aval que proíbe tocar `ponto/`.
+
+A proposta detalhada de testes, autoridades e respectivos arquivos foi encaminhada ao agente principal. Nenhum arquivo alterado. [nao verificado]
+
+## 27/12 05:14 · sessao 3ad637298752 · - · - · origem=Ronald (tmux)
+
+- A guarda de participação deve consultar a lista pelo cadastro da pessoa, transversalmente às empresas, em uma função de `app/folha/services/rescisao.py:12-16`. K2, K4, K6, K9 e K10 respondem outras perguntas (`app/core/juizes.py:180-189,339-367`).
+- A marca externa ativa precisa ser consultada diretamente, pois K10 prioriza o TXT (`app/folha/services/competencia_paga.py:46-62`).
+- A concorrência usa a trava existente das empresas em ordem estável, seguida da trava da pessoa, com releitura dentro da transação (`app/folha/export.py:601-620,652-667`, `app/chamados/models.py:3238-3248`).
+- O episódio efetivo aparece no histórico de vínculo, distinguível do agendamento. A reativação limpa a data de demissão (`app/colaboradores/services/desligamento.py:191-205,260-266,315-339`).
+- A edição cadastral troca empresa e código sem registrar a transferência. A transferência formal grava histórico (`app/colaboradores/views.py:1553-1556,1573-1584,1632-1652`).
+- A gaveta existente usa `ver_folha` e escopo individual. A nova emissão deve conferir `editar_folha` e o mesmo escopo (`app/folha/views_rescisao.py:27-57,90-111`, `app/colaboradores/mixins.py:238-265,322-349`).
+- Os três avais encontram-se na cópia (`app/docs/CORTES.md:2215-2217`). O registro de juiz novo exige corte literal (`CLAUDE.md:74-76`).
+
+Pontos a esclarecer: identidade de dois desligamentos efetivos no mesmo dia, preservação da incerteza antiga quando o comando preenche a lista de um TXT idêntico e possibilidade de migration adicional exclusivamente para o campo de Empresa. [nao verificado]
+
+Nenhum arquivo foi alterado.
+
+## 27/12 05:14 · sessao 4ec532c95a92 · RELATO-ENXUTO-1212-1305 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED-CERTO e opus verificar | onde: bin/colher_rc.py:91
+
+- **A-1.** Leitor comum com origem, terminadores, metadados, datas válidas e ordenação decrescente. `app/core/esteira_vigia.py:116` — teste `app/core/tests/test_no_relato_tem_secao_pinada.py:52`.
+- **A-2.** Ausência efetiva aceita, erros de leitura propagados. `app/core/esteira_vigia.py:122-155` — testes `app/core/tests/test_no_relato_tem_secao_pinada.py:72` e `bin/tests/test_colher_rc.sh:251`.
+- **A-3.** Colheita consulta todo o histórico por `marcas_datadas`, preservando a fotografia do vivo. `bin/colher_rc.py:91-137` — teste `bin/tests/test_colher_rc.sh:225`.
+- **A-4.** Casos de RC antigo, marca idêntica, conflito e pasta ausente, vazia ou ilegível. `bin/tests/test_colher_rc.sh:225-260`.
+
+## RED previsto na BASE
+
+A colheita examinava exclusivamente o RELATO vivo. A marca arquivada permitia repetição ou conflito. `bin/colher_rc.py:110-134` na BASE. Execução do RED [nao verificado].
+
+## Mutantes a plantar
+
+**A-1 — aceitar datas inválidas**, `app/core/esteira_vigia.py:149-154`.
+
+Antes:
+
+```python
+            try:
+                data = datetime.date.fromisoformat(nome[:-3])
+            except ValueError:
+                continue
+            if dias is None or data.isoformat() in dias:
+```
+
+Depois:
+
+```python
+            if dias is None or nome[:-3] in dias:
+```
+
+Morte esperada: `app/core/tests/test_no_relato_tem_secao_pinada.py:52`.
+
+**A-2 — engolir erro da pasta**, `app/core/esteira_vigia.py:135-140`.
+
+Antes:
+
+```python
+    except FileNotFoundError:
+        try:
+            pasta.lstat()
+        except FileNotFoundError:
+            return fontes
+        raise
+```
+
+Depois:
+
+```python
+    except OSError:
+        return fontes
+```
+
+Morte esperada: `bin/tests/test_colher_rc.sh:251`.
+
+**A-3 — limitar a consulta a 24 horas**, `bin/colher_rc.py:91`.
+
+Antes:
+
+```python
+    fontes = ler_relato(relato)
+```
+
+Depois:
+
+```python
+    fontes = ler_relato(relato, dias=[
+        time.strftime('%Y-%m-%d', time.localtime(time.time() - s))
+        for s in (0, 86400)])
+```
+
+Morte esperada: `bin/tests/test_colher_rc.sh:245`.
+
+**A-3/A-4 — regravar o histórico no vivo**, `bin/colher_rc.py:137`.
+
+Antes:
+
+```python
+        novo_relato = ''.join(linhas)
+```
+
+Depois:
+
+```python
+        novo_relato = ''.join(linhas) + ''.join(
+            ''.join(ls) for _, ls, _ in fontes[1:])
+```
+
+Morte esperada: `bin/tests/test_colher_rc.sh:236`.
+
+## Diff e conferência
+
+| Arquivos autorizados | Adições | Remoções |
+|---|---:|---:|
+| Código | 50 | 3 |
+| Testes | 79 | 1 | [nao verificado]
+
+Tetos respeitados. `git diff --check` e análise sintática passaram.
+
+Suite, RED executado, morte dos mutantes e comportamento em produção [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=bin/colher_rc.py:110 (BASE), testemunha=bin/rc_sem_colher.py:190, RED=bin/tests/test_colher_rc.sh:225, quem-mais-le=censo x_2 do brief, juizes novos=0, padrao=Single Source of Truth.
 
 ## 27/12 05:09 · sessao e288b4aca355 · RELATO-ENXUTO-1212-1305 · verificador · origem=Code
 
@@ -1058,490 +1218,4 @@ Cada mutante abaixo apresenta o trecho original e sua substituição proposta. O
 
 LEI-AKITA: origem=app/core/tests/test_smoke_chromium.py:144, testemunha=app/core/tests/smoke_feriado_chromium.js:73, RED=app/core/tests/test_smoke_veredito_encerra.py:183 [nao verificado], quem-mais-le=censo x_2 seção 3, juizes novos=0, padrao=n/a (instrumento)
 
-## 27/12 04:34 · sessao 60292661c32d · CENTRAL-DE-ACAO-LISTA · construtor · origem=Code
-
-RESUMO: achado | proximo: Code certificar RED-CERTO, suite e sonda dos 21 s | onde: app/chamados/tests/test_resolver_lista_autoridades.py:39
-
-### Decisões construídas
-
-- **P-1:** seleção das perguntas do dia para a frase e o aparelho, com ampliação aos outros dias quando nenhuma está viva. A competência usa o container e o corte da competência exibida. Testes R1 e R4. `app/chamados/services/resolver_caso.py:404`, `app/chamados/juizes.py:2723`.
-- **P-2:** os vereditos positivos e negativos de C6 seguem da fila ao enriquecimento pelo parâmetro `julgadas`, com o mesmo `agora`. Teste R1. `app/chamados/views_resolver.py:252`, `app/chamados/juizes.py:2695`.
-- **P-3:** `HistoricosDaLeitura` guarda os julgamentos integrais por colaborador. O mesmo julgamento serve aos recortes posteriores quando os insumos coincidem. Testes R2 e R3. `app/ponto/turnos.py:3071`, `app/ponto/turnos.py:3257`.
-- **P-4:** `com_resposta` conserva sua leitura porque consulta também respostas de perguntas mortas, necessárias à última resposta do colaborador. C6 consulta suas candidatas à vitalidade. `app/chamados/services/resolver.py:172`, `app/chamados/juizes.py:2680`.
-- **P-5:** as autoridades de dia, vitalidade, competência e folha paga continuam sendo chamadas. R3 confere frase, competência exibida, aparelho, folha paga, dia, ordem e contagem. `app/chamados/tests/test_resolver_lista_autoridades.py:112`.
-- **P-6:** a gaveta recebe os mesmos parâmetros da abertura e usa o mesmo enriquecimento. R3 compara seu primeiro caso com a linha da lista. `app/chamados/views_resolver.py:319`, `app/chamados/tests/test_resolver_lista_autoridades.py:186`. Tempo da gaveta [nao verificado].
-
-### Chamadores e parâmetros
-
-| Função | Chamadores e alimentação |
-|---|---|
-| `fila`, `da_pessoa` | `pagina` e `pessoa` entregam `julgadas` e `historico`. `app/chamados/views_resolver.py:253`, `:320` |
-| `_enriquecer`, `enriquecer_casos` | Página e gaveta entregam os mesmos objetos criados na borda. Chamadas avulsas conservam os parâmetros opcionais. `app/chamados/views_resolver.py:271`, `:323`, `app/chamados/services/resolver_caso.py:422` |
-| `_com_dia` | `fila` e `da_pessoa` entregam `historico`. `app/chamados/services/resolver.py:137`, `:235` |
-| `dias_do_fato` | `_com_dia` e `competencias_dos_chamados` encaminham `historico`. Os leitores de fila por causa, juízes do dia, propositor, feriado e comandos continuam usando o parâmetro padrão. `app/chamados/juizes.py:2756`, `app/chamados/services/fila_por_causa.py:162`, `:319`, `:367`, `app/chamados/services/juizes_do_dia.py:95`, `app/escala/services/propositor.py:633`, `app/colaboradores/services/feriado_do_posto.py:255`, `app/chamados/management/commands/nomear_marco_por_lampada.py:51`, `app/chamados/management/commands/arquivar_competencia_encerrada.py:102`, `app/colaboradores/management/commands/corrigir_escala_retroativa.py:142`, `app/ponto/management/commands/curar_residuo_bug115.py:77` |
-| `chamados_de_folha_paga` | `fila` e `da_pessoa` encaminham `julgadas` e `historico`. `app/chamados/services/resolver.py:139`, `:237` |
-| `_pergunta_viva_mais_nova`, `_dias_com_pergunta_viva` | Folha paga e seleção da competência da página encaminham os resultados já julgados. A página fornece também as candidatas já carregadas. `app/chamados/juizes.py:2747`, `:2812`, `:2823` |
-| `perguntas_vivas_em_lote`, `_perguntas_vivas_por_bloco` | Recebem o agrupamento por dia ou mês, os vereditos anteriores e o histórico da abertura. `app/chamados/services/resolver_caso.py:411`, `:416`, `app/chamados/juizes.py:2704`, `:2759`, `:2841` |
-| `competencias_dos_chamados` | `enriquecer_casos` fornece dias, ausências e as perguntas julgadas que determinam a competência exibida. `app/chamados/services/resolver_caso.py:448` |
-| `carga_da_tarefa` | O carregador de C6 usa `somente_vida=True` na abertura. Os leitores da tarefa integral usam o padrão. `app/chamados/juizes.py:2855`, `app/chamados/services/furo_sem_canal.py:94`, `app/chamados/services/vigia_fio.py:389`, `:640`, `app/chamados/services/tarefa_do_dia.py:1308`, `app/colaboradores/services/calendario.py:234`, `app/escala/services/cadastro_realidade.py:552`, `app/folha/fora_da_folha.py:67`, `app/folha/portas_retencao.py:298`, `app/folha/retrato_folha.py:1220`, `app/chamados/management/commands/diff_e3_sombra.py:134` |
-| `carga_da_vida` | O carregador de C6 fornece `historico`. Tarefa integral e calendário usam o padrão. `app/chamados/juizes.py:2858`, `app/chamados/services/tarefa_do_dia.py:702`, `app/colaboradores/services/calendario.py:282` |
-| `_dias_com_batida_da_pagina`, `_dias_com_batida` | Recebem o histórico do enriquecimento. `app/chamados/services/resolver_caso.py:373`, `:459` |
-| `dias_das_batidas_identificadas` | Recebe `historico` dos dois degraus de dia do fato e da presença na página. Os demais leitores usam o padrão. `app/chamados/juizes.py:58`, `:202`, `:233`, `app/chamados/services/resolver_caso.py:362`, `app/chamados/services/desvio_escala.py:68`, `:123`, `app/chamados/services/passivo_validado.py:644`, `app/ponto/services/flip_auto.py:59` |
-| `_carregar_dias_das_batidas` | O leitor por PK e `_turnos_e_dias` encaminham `historico`. Os demais chamadores usam o padrão. `app/ponto/turnos.py:1880`, `:3065`, `:3094`, `:3125`, `:3162`, `:3305`, `:3307`, `:3409`, `:3418`, `:3434`, `app/colaboradores/services/calendario.py:170`, `app/ponto/management/commands/reconciliar_grade.py:105` |
-| `CargaDaJanela` | `CargaDaVida` fornece `historico`. Os demais construtores usam o padrão. `app/chamados/services/carga_pergunta_viva.py:82`, `app/chamados/services/tarefa_do_dia.py:579`, `app/chamados/services/fabrica_da_celula.py:393`, `app/core/services/painel_op.py:299`, `app/relatorios/furos.py:147`, `app/api/views.py:1477`, `app/ponto/status_dia.py:275`, `app/colaboradores/services/calendario.py:429`, `app/escala/services/furos_diarios.py:274`, `app/escala/services/cadastro_realidade.py:1352`, `app/escala/services/previsto_cego.py:155`, `app/ponto/supra_juiz.py:233`, `app/ponto/services/espelho.py:181` |
-
-### Prova do reaproveitamento
-
-- **Batidas:** ambos os caminhos passam por `batidas_apuraveis`. A igualdade compara os campos das marcas, na ordem recebida pelo juiz. Um corte pode compartilhar o julgamento sem corte quando o conjunto efetivamente recebido é igual. `app/ponto/turnos.py:2997`, `:3085`, `:3192`, `:3266`.
-- **Células:** o carregador lê as células gravadas e recorta o envelope histórico da pessoa antes do julgamento. Seus campos integram a comparação, inclusive DNA e ata. `app/ponto/turnos.py:3232`, `:3257`.
-- **Vínculos:** existe diferença entre os caminhos. O leitor por PK carrega os candidatos do envelope histórico e suas geradoras. C6 fornece todos os vínculos do colaborador, inclusive vínculos fora do envelope. A igualdade compara os vínculos efetivamente apresentados e seus tipos de escala. Insumos diferentes levam a outro julgamento. `app/ponto/turnos.py:3249`, `:3370`, `:3085`, `:3266`.
-- **Período:** a resposta integral é guardada antes da seleção das PKs e dos turnos apresentados. Tentativas reapresentadas e eventos de batida ficam fora desse reaproveitamento. `app/ponto/turnos.py:3258`, `:3275`, `:3278`.
-
-R3 monta expressamente a diferença de vínculos com um vínculo inativo futuro e exige dois julgamentos. Também confere a marca posterior ao corte. `app/chamados/tests/test_resolver_lista_autoridades.py:198`.
-
-### RED-CERTO
-
-Motivos previstos para as quedas na BASE, sujeitos à execução pelo Code.
-
-| RED | Motivo da queda | Teste | [nao verificado]
-|---|---|---|
-| R1 | A folha paga julga a pergunta mais nova e o enriquecimento volta a julgá-la, juntamente com perguntas que não alteram a linha. | `app/chamados/tests/test_resolver_lista_autoridades.py:39` |
-| R2 | O histórico da mesma pessoa é pedido pelo dia identificado, pelo dia fraco, pela folha e pela apresentação. O teste conta as chamadas reais ao juiz puro a partir do GET. | `app/chamados/tests/test_resolver_lista_autoridades.py:60` |
-| R3 | A BASE julga a pergunta irrelevante do container ligada ao fio de outro chamado. O teste também confronta a apresentação com C6, C14 e dia singulares, com e sem o objeto. | `app/chamados/tests/test_resolver_lista_autoridades.py:112` |
-| R4 | A BASE abre cargas para os meses das perguntas mortas que não afetam a linha e lê os fatos da tarefa integral. O teste compara dois e doze meses. | `app/chamados/tests/test_resolver_lista_autoridades.py:81` |
-
-**Mutantes a plantar pelo Code**
-
-1. **R1, R3 e R4 — apagar a seleção das perguntas da linha.** `app/chamados/services/resolver_caso.py:441`
-
-Antes
-
-```python
-        vivas = _vivas_da_linha(casos, candidatas, agora=agora, julgadas=julgadas,
-                               historico=historico, cargas=cargas)
-```
-
-Depois
-
-```python
-        vivas = perguntas_vivas_em_lote(candidatas, agora=agora, julgadas=julgadas,
-                                        historico=historico, cargas=cargas)
-```
-
-2. **R1 — apagar o corte das perguntas da mesma competência.** `app/chamados/juizes.py:2744`
-
-Antes
-
-```python
-        if base is None or (dia > base and janela_atual(dia, empresas[ch])[1] !=
-                            janela_atual(base, empresas[ch])[1]):
-```
-
-Depois
-
-```python
-        if base is None or dia > base:
-```
-
-3. **R1 — apagar o reaproveitamento dos vereditos de C6.** `app/chamados/juizes.py:2698`
-
-Antes
-
-```python
-    pendentes = perguntas if julgadas is None else [p for p in perguntas if p.pk not in julgadas]
-```
-
-Depois
-
-```python
-    pendentes = perguntas
-```
-
-4. **R2 — apagar o reaproveitamento do histórico.** `app/ponto/turnos.py:3266`
-
-Antes
-
-```python
-            resposta = next((r for corte, entrada, r in julgados
-                             if (corte == ate or corte is None or ate is None)
-                             and entrada == insumos), None)
-```
-
-Depois
-
-```python
-            resposta = None
-```
-
-5. **R3 — permitir julgamentos compartilhados com alimentação diferente.** `app/ponto/turnos.py:3266`
-
-Antes
-
-```python
-            resposta = next((r for corte, entrada, r in julgados
-                             if (corte == ate or corte is None or ate is None)
-                             and entrada == insumos), None)
-```
-
-Depois
-
-```python
-            resposta = next((r for corte, entrada, r in julgados
-                             if (corte == ate or corte is None or ate is None)), None)
-```
-
-6. **R4 — restaurar a carga integral da tarefa para C6.** `app/chamados/juizes.py:2855`
-
-Antes
-
-```python
-        tarefa = carga_da_tarefa(list(colabs.values()), min(datas), max(datas), agora,
-                                 **({'somente_vida': True} if historico is not None else {}))
-```
-
-Depois
-
-```python
-        tarefa = carga_da_tarefa(list(colabs.values()), min(datas), max(datas), agora)
-```
-
-### Pendências de conferência
-
-- Conferência estática realizada em oito arquivos Python por AST e `git diff --check`. Execução dos REDs, mutantes e suite [nao verificado], conforme o rito solicitado. [nao verificado]
-- A competência exibida usa mês e ano. Nos casos em que outras perguntas pertencem à mesma competência, os campos internos `dia` e `fonte` do fato representativo podem diferir do julgamento integral. `app/chamados/juizes.py:2723`, `app/chamados/services/resolver.py:221`.
-- Paridade em produção quando o mapa anteriormente usado por C6 tinha vínculos diferentes do leitor canônico [nao verificado]. `app/chamados/services/resolver_caso.py:370`.
-- Quedas do anexo x_8, resultado da suite e tempo de Ver todos ≤ 21 s [nao verificado]. [nao verificado]
-
-LEI-AKITA: origem=app/chamados/juizes.py:2695 e app/ponto/turnos.py:3174, testemunha=app/core/juizes.py:301 e :309, RED=app/chamados/tests/test_resolver_lista_autoridades.py:39, :60, :81, :112, quem-mais-le=censo acima, juizes novos=0, padrao=Single Source of Truth.
-
-## 27/12 04:30 · sessao f6f82e9c2ce4 · FOLHA-GESTAO-ETAPA-2 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code certificar RED, mutante e suíte [nao verificado] | onde: app/static/js/hasner-table.js:60
-
-- **J-1** — Guarda de cabeçalho e corpo antes de marcar a inicialização. `app/static/js/hasner-table.js:54-61`
-- **J-2** — A paginação continua independente. A busca permanece vinculada às tabelas completas. `app/static/js/hasner-table.js:233,286,360`
-- **J-3** — Sonda antecipada de `error` e `unhandledrejection`, com verificação em todos os smokes do módulo. Falhas provocadas de download têm mensagens esperadas explícitas. `app/folha/tests/test_smoke_gestao_folha.py:60-88,926,1118`
-
-**RED-CERTO:** o teste nas duas cascas exige lista com pessoa, ausência de exceções, paginação funcional e inicialização da tabela posterior. `app/folha/tests/test_smoke_gestao_folha.py:726-773`
-
-**Mutante a plantar**
-
-Antes:
-
-```js
-    // O motor de colunas depende de cabeçalho e corpo.
-    if (!thead || !tbody) return;
-    table.__hx_init = true;
-```
-
-Depois:
-
-```js
-    // O motor de colunas depende de cabeçalho e corpo.
-    table.__hx_init = true;
-```
-
-O mutante deve reproduzir a exceção e impedir a inicialização da tabela posterior. [nao verificado]
-
-**Censo:** a única `.hx-table` sem `<thead>` encontrada nos templates da cópia foi `app/templates/folha/_gestao_lista.html:9`. Ocorrências dinâmicas [nao verificado].
-
-Sintaxe Python conferida. Sintaxe JavaScript, RED, mutante e suíte [nao verificado]. [nao verificado]
-
-LEI-AKITA: origem=app/static/js/hasner-table.js:54, testemunha=app/templates/folha/_gestao_lista.html:9, RED=app/folha/tests/test_smoke_gestao_folha.py:726, quem-mais-le=app/templates/base.html:84 e app/templates/base_app.html:78 e app/templates/chamados/painel_gestao.html:293, juizes novos=0, padrao=Single Source of Truth.
-
-## 27/12 04:26 · sessao fd764b37843b · SMOKE-NAVEGADOR-NAO-FECHA · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar RED-CERTO, mutantes e suite | onde: app/core/tests/test_smoke_resolver_portas.py:1094
-
-## Decisões implementadas
-
-- **G-1.** Declaração UTF-8 acrescentada à página de teste. As asserções originais foram preservadas. `app/core/tests/test_smoke_chromium.py:288`
-- **G-2.** A resposta da view real da fase é obtida com a conta do painel. O driver CDP existente atende o endereço exato, incluindo os parâmetros. A sonda confere o pedido e a inserção do fragmento. `app/colaboradores/tests/test_ui_vinculo_mostra_calendario.py:309,347,406-433`
-- **G-3.** Função compartilhada confere quantidade, ordem, literalidade e ausência de trechos repetidos ou vazios. `app/core/tests/test_smoke_chromium.py:184-223`
-- **G-4.** Declarações locais dos erros provocados nos Supervisores, na gaveta do posto e na perda da resposta da troca. Retirada a supressão de `htmx:sendError`. `app/core/tests/test_smoke_supervisao_campo.py:481,541`; `app/core/tests/test_smoke_resolver_portas.py:1208`
-- **G-5.** Espera baseada no tempo transcorrido desde a abertura da página, com orçamento derivado de `PRAZO_SMOKE_CHROMIUM_S` e folga de 10 segundos para o veredito. Prazo da porta de 120 segundos preservado. `app/core/tests/test_smoke_resolver_portas.py:47,82-88`; `app/core/tests/smoke_processo.py:14`
-- **G-6.** Encontrada outra causa para a retenção da resposta. A repetição do calendário e a abertura da troca compartilhavam a origem padrão `body` do HTMX. A abertura ficava enfileirada atrás da resposta que a própria sonda precisava liberar. A repetição agora usa `source: carga`. `app/core/tests/vendor/htmx-1.9.10.min.js:1`; `app/templates/chamados/partials/_js_resolver.html:512`; `app/core/tests/test_smoke_resolver_portas.py:1094`. Confirmação em execução [nao verificado].
-- **G-7.** Censo registrado abaixo.
-
-## Destino das 19 quedas de x_1
-
-| Queda | Casca / carregador | Causa | Destino |
-|---|---|---|---|
-| `test_prazo_cobre_saida_do_contexto_quando_entrada_falha` | — | UnicodeEncodeError | 1f, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:150` |
-| `test_a_caixa_alterna_o_bloco_pelos_carregadores_reais_nas_DUAS_cascas` | base / vincular | CORS da fase | 1g, `app/colaboradores/tests/test_ui_vinculo_mostra_calendario.py:438` |
-| Idem | base / drawer | CORS da fase | 1g, mesmo teste | [nao verificado]
-| Idem | base_app / drawer | CORS da fase | 1g, mesmo teste | [nao verificado]
-| `test_c4_caixa_vazia_alterna_o_padrao_nas_DUAS_cascas` | base / vincular | CORS da fase | 1g, `app/colaboradores/tests/test_ui_vinculo_mostra_calendario.py:447` |
-| Idem | base / drawer | CORS da fase | 1g, mesmo teste | [nao verificado]
-| Idem | base_app / drawer | CORS da fase | 1g, mesmo teste | [nao verificado]
-| `test_a_gaveta_nao_tira_sem_querer_o_posto_de_quem_nao_esta_ativo` | base | HTTP 500 provocado | 1g, `app/core/tests/test_smoke_supervisao_campo.py:519` |
-| Idem | base_app | HTTP 500 provocado | 1g, mesmo teste | [nao verificado]
-| `test_quando_a_releitura_ou_a_gravacao_falha_a_tela_diz_qual` | base | HTTP 500 e 502 provocados | 1g, `app/core/tests/test_smoke_supervisao_campo.py:460` |
-| Idem | base_app | HTTP 500 e 502 provocados | 1g, mesmo teste | [nao verificado]
-| `test_busca_coletiva_falha_e_mantem_aviso_com_link` | — | Espera de 3 s | 1g, `app/core/tests/test_smoke_resolver_portas.py:659` |
-| `test_decisao_durante_busca_coletiva_descarta_a_resposta_velha` | — | Espera de 3 s | 1g, `app/core/tests/test_smoke_resolver_portas.py:610` |
-| `test_espelho_decide_outro_dia_e_retorna_ao_caso_batida` | — | Espera de 3 s | 1g, `app/core/tests/test_smoke_resolver_portas.py:350` |
-| `test_do_dia_do_calendario_ao_desfazer_nas_duas_cascas` | base | `hx-disabled-elt` | 1f, `app/templates/ponto/partials/_troca_de_plantao.html:24` |
-| Idem | base_app | `hx-disabled-elt` | 1f, mesmo arquivo |
-| `test_file_preserva_fetch_recusado_e_erro_da_pagina` | — | Codificação | 1g, `app/core/tests/test_smoke_chromium.py:313` |
-| `test_troca_e_calendario_por_dentro_da_gaveta` | — | Enfileiramento HTMX | 1g, `app/core/tests/test_smoke_resolver_portas.py:1094` |
-| `test_troca_perde_resposta_com_outra_gaveta_aberta_e_pessoa_reabre` | — | `hx-disabled-elt` e conexão encerrada deliberadamente | 1f e 1g, `app/core/tests/test_smoke_resolver_portas.py:1208` |
-
-Resultados verdes após as alterações [nao verificado].
-
-## RED-CERTO e mutantes a plantar
-
-### G-1 — Codificação
-
-`app/core/tests/test_smoke_chromium.py:290`
-
-Antes:
-
-```html
-<meta charset="utf-8">
-```
-
-Depois: apagar essa linha.
-
-RED esperado em `test_file_preserva_fetch_recusado_e_erro_da_pagina`, pela perda dos acentos na mensagem.
-
-### G-2 — Resposta exata da fase
-
-`app/core/tests/test_smoke_chromium.py:171`
-
-Antes:
-
-```python
-Path(arquivo_respostas).write_text(json.dumps(respostas), encoding='utf-8')
-```
-
-Depois:
-
-```python
-Path(arquivo_respostas).write_text(json.dumps({}), encoding='utf-8')
-```
-
-RED esperado nos seis subcasos da caixa e em `test_resposta_virtual_so_serve_o_endereco_exato`, que cobra sucesso para a rota declarada e HTTP 404 para a rota com outro parâmetro. `app/core/tests/test_smoke_chromium.py:324-351`
-
-### G-3 — Conferência dos erros
-
-`app/core/tests/test_smoke_chromium.py:184-223`
-
-| Regra | Trecho antes | Trecho depois | RED esperado |
-|---|---|---|---|
-| Quantidade | `teste.assertEqual(len(erros), len(erros_esperados),` | Remover a asserção inteira | Erro a mais e erro a menos | [nao verificado]
-| Repetição | `teste.assertEqual(len(set(erros_esperados)), len(erros_esperados),` | Remover a asserção inteira | Trecho repetido | [nao verificado]
-| Ordem e literalidade | `teste.assertIn(trecho, erro, f'Erro de console: {erro!r}; esperado {trecho!r}\n{resumo}')` | `pass` | Ordem trocada e trecho errado | [nao verificado]
-| Trecho vazio | `teste.assertTrue(trecho, 'Trecho de erro esperado vazio')` | `pass` | Trecho vazio | [nao verificado]
-
-### G-4 — Declarações locais
-
-Plantar individualmente os seguintes defeitos.
-
-| Antes | Depois | Onde |
-|---|---|---|
-| `'console: Supervisores: reler Error: HTTP 500',` | `'console: Supervisores: reler Error: HTTP 501',` | `app/core/tests/test_smoke_supervisao_campo.py:482` |
-| `'console: Supervisores: gravar Error: HTTP 502',` | `'console: Supervisores: gravar Error: HTTP 503',` | `app/core/tests/test_smoke_supervisao_campo.py:483` |
-| `'console: A mudança foi gravada, mas a gaveta não atualizou Error: HTTP 500'` | `'console: A mudança foi gravada, mas a gaveta não atualizou Error: HTTP 501'` | `app/core/tests/test_smoke_supervisao_campo.py:541` |
-| `'console: htmx:afterRequest ',` | Apagar a linha | `app/core/tests/test_smoke_resolver_portas.py:1209` |
-| `'console: htmx:sendError ',` | Apagar a linha | `app/core/tests/test_smoke_resolver_portas.py:1210` |
-| `'recurso: Failed to load resource: net::ERR_EMPTY_RESPONSE (',` | Apagar a linha | `app/core/tests/test_smoke_resolver_portas.py:1211` |
-
-RED esperado por divergência literal ou de quantidade nos respectivos testes. [nao verificado]
-
-### G-5 — Orçamento da espera
-
-`app/core/tests/test_smoke_resolver_portas.py:47`
-
-Antes:
-
-```javascript
-while (performance.now() < __PRAZO_ETAPA_MS__) {
-```
-
-Depois:
-
-```javascript
-for (let i = 0; i < 300; i++) {
-```
-
-RED esperado em `PrazoEtapaResolverTest.test_etapa_pronta_em_quatro_segundos`.
-
-Segundo mutante, trocar a mesma condição por:
-
-```javascript
-while (true) {
-```
-
-RED esperado em `test_etapa_sem_fim_devolve_prazo_da_etapa_antes_da_porta`, pelo vencimento da porta sem o veredito da etapa. Ambos usam prazo parametrizado de 18 segundos. `app/core/tests/test_smoke_resolver_portas.py:91-129`
-
-### G-6 — Origem da repetição
-
-`app/core/tests/test_smoke_resolver_portas.py:1094`
-
-Antes:
-
-```javascript
-source: carga, target: carga, swap: 'innerHTML', values: JSON.parse(carga.closest('[data-espelho]').getAttribute('hx-vals'))
-```
-
-Depois:
-
-```javascript
-target: carga, swap: 'innerHTML', values: JSON.parse(carga.closest('[data-espelho]').getAttribute('hx-vals'))
-```
-
-RED esperado em `test_troca_e_calendario_por_dentro_da_gaveta`, pela resposta retida e abertura enfileirada.
-
-## G-7 — Fila dos relógios próprios
-
-| Lote | Arquivo:linha | Tempo nominal |
-|---|---|---|
-| 2A | `app/core/tests/test_smoke_gaveta_do_posto.py:61` | 2 s, esperas fixas adicionais de 50 ms em :131 e :159 |
-| 2B | `app/core/tests/test_smoke_painel_campo.py:30` | 1,5 s |
-| 2C | `app/core/tests/test_smoke_resolver.py:46,166` | 6 s e 3 s |
-| 2D | `app/core/tests/test_smoke_supervisao_campo.py:47,235,301` | 2 s e esperas fixas de 700 ms |
-| 2E | `app/folha/tests/test_smoke_gestao_folha.py:65-68` | 1,5 s e assentamento de 30 ms |
-| 2F | `app/folha/tests/test_fechamento_para_folha.py:65` | 80 ms por espera |
-| 2G | `app/ponto/tests/test_o10d_troca_no_navegador.py:68-71` | 600 ms e assentamento de 40 ms |
-
-## Conferência
-
-- AST Python dos quatro arquivos alterados, interpolação de `SONDA_CAIXA` e `git diff --check` conferidos. Referências dos arquivos em G-1 a G-6.
-- Sintaxe JavaScript pelo Node [nao verificado], executável ausente.
-- Suite, Chromium, REDs executados, mutantes e ordem efetiva dos eventos de console [nao verificado], conforme restrição do brief. [nao verificado]
-
-LEI-AKITA: origem=app/core/tests/test_smoke_resolver_portas.py:47,1094; testemunha=app/core/tests/smoke_processo.py:14 e app/core/tests/smoke_feriado_chromium.js:186,250; RED=app/core/tests/test_smoke_chromium.py:195,324 e app/core/tests/test_smoke_resolver_portas.py:91; quem-mais-le=app/core/tests/test_smoke_supervisao_campo.py:353 e app/core/tests/test_smoke_resolver_portas.py:189; juizes novos=0 de negócio; padrao=n/a (instrumento)
-
-## 27/12 04:14 · sessao d6b759eb9a43 · RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar RED-CERTO e mutantes, seguido do verificador | onde: app/ponto/services/ausencia.py:79
-
-## Decisões implementadas
-
-- **E-1 — B1:** proteção dos fatos adicionais por `ver_ausencias`. R1 cobre prévia, confirmação, Resolver e duplicidade. `ausencia.py:84` · `test_recusa_diz_o_que_fazer.py:180,208`
-- **E-2 — B2:** formatador único para os três lotes, exibindo somente o ID enviado quando falta permissão de leitura. R2 em `views.py:2438` · `test_recusa_diz_o_que_fazer.py:131`.
-- **E-3 — B3:** orientação conforme `a.pode_aprovar`. R3 em `views.py:2394` · `test_recusa_diz_o_que_fazer.py:110`.
-- **E-4 — F2:** seis bloqueadas e duas recusadas, nome com HTML literal, cinco detalhes exibidos e três excedentes. R4 em `test_recusa_diz_o_que_fazer.py:78`.
-- F1 e F3 permanecem na fila. Limite desta obra conforme o brief.
-
-## Frases finais
-
-| Caso | Mensagem literal, com campos variáveis entre chaves |
-|---|---|
-| Prévia sem permissão | `Nao da para lancar assim: ja existe {tipo} em 10/08/2026.` |
-| Confirmação sem permissão | `Nao lancou: Ja existe {tipo} em 10/08/2026 ate 14/08/2026. Procure o DP para corrigir.` |
-| Resolver sem permissão | `Nao foi possivel resolver -- 12/08: ausencia: Ja existe {tipo} em 10/08/2026 ate 14/08/2026. Procure o DP para corrigir.` |
-| Duplicidade sem permissão | `Nao lancou: Ja existe {tipo} em 10/08/2026. Procure o DP para corrigir.` |
-| Item do lote sem permissão | `#{aid}` |
-| Aguardando documento | `#{id} {nome}: Falta o documento: peça o arquivo ao colaborador ou rejeite a ausência.` |
-| Aguardando decisão | `#{id} {nome}: {tipo} sem documento anexado: peca o arquivo ao colaborador ou confirme a aprovacao sem lastro. Abra a ausência para confirmar.` |
-| Anexo com tipo que desconta | `#{id} {nome}: Anexo com tipo que desconta (falta): reclassifique em Corrigir ou confirme que e falta mesmo. Abra a ausência para confirmar.` |
-
-Fontes: `ausencia.py:84–107,675–677,784–786,978–995` · `views.py:2394–2398,2438–2441` · `test_recusa_diz_o_que_fazer.py:110–155,180–216`.
-
-Com permissão de edição e leitura, o texto do caso nominal continua:
-
-> Já existe a ausência nº {id} desta pessoa: {tipo}, de 10/08/2026 a 14/08/2026, situação Aguardando decisão do DP, com documento. Dois lançamentos não ficam no mesmo dia. Abra a nº {id} na tela de Ausências: corrija as datas dela, ou rejeite a que estiver repetida.
-
-`test_recusa_diz_o_que_fazer.py:41–45`
-
-**Particularidade de E-1:** a prévia entrega `erro=None`. A frase anterior foi recuperada do código histórico da própria cópia, `fb6111472^:app/ponto/services/checar_ausencia.py:37–38`. A confirmação e o Resolver conservam literalmente `str(erro)`, que já continha tipo e datas antes da obra. `ausencia.py:84–88,675–677`
-
-## RED-CERTO
-
-Motivos previstos por leitura. Execução [nao verificado].
-
-| RED | Motivo da queda na BASE |
-|---|---|
-| R1 | O formatador entrega fatos administrativos mesmo sem permissão. `test_recusa_diz_o_que_fazer.py:180,208` |
-| R2 | Os três lotes incluem nome e motivo no item sem permissão. `test_recusa_diz_o_que_fazer.py:131` |
-| R3 | O gate aconselha confirmar inclusive em `aguardando_documento`. Em `aguardando_decisao`, falta indicar onde confirmar. `test_recusa_diz_o_que_fazer.py:110` |
-| R4 | A mensagem literal esperada inclui a orientação de E-3. A mistura, o limite e o HTML literal já funcionavam na BASE, conforme a montagem existente. `test_recusa_diz_o_que_fazer.py:78–108` · `views.py:2418–2435` |
-
-## Mutantes a plantar
-
-**E-1 — remover a proteção de leitura.** `ausencia.py:84–89`
-
-Antes:
-
-```python
-    if not tem_acao(usuario, 'ver_ausencias'):
-        if erro is None and ausencia is not None:
-            # A prévia do copiloto recebe a linha do juiz, sem exceção.
-            return 'ja existe %s em %s.' % (ausencia.get_tipo_display(), ausencia.data.strftime('%d/%m/%Y'))
-        return str(erro)
-    edita = tem_acao(usuario, 'editar_ausencias')
-```
-
-Depois:
-
-```python
-    edita = tem_acao(usuario, 'editar_ausencias')
-```
-
-**E-2 — liberar identificação em todos os lotes.** `views.py:2438–2441`
-
-Antes:
-
-```python
-    if not tem_acao(usuario, 'ver_ausencias'):
-        return f'#{aid}'
-    return f'#{ausencia.pk} {ausencia.colaborador.nome}: {motivo}'
-```
-
-Depois:
-
-```python
-    return f'#{ausencia.pk} {ausencia.colaborador.nome}: {motivo}'
-```
-
-**E-3 — restaurar o conselho indiscriminado do gate.** `views.py:2394–2398`
-
-Antes:
-
-```python
-                if a.pode_aprovar:
-                    motivo += ' Abra a ausência para confirmar.'
-                else:
-                    motivo = 'Falta o documento: peça o arquivo ao colaborador ou rejeite a ausência.'
-                detalhes.append(_detalhe_recusa_lote(request.user, aid, a, motivo))
-```
-
-Depois:
-
-```python
-                detalhes.append(_detalhe_recusa_lote(request.user, aid, a, motivo))
-```
-
-**E-4 — perder a composição conjunta.** `views.py:2425`
-
-Antes:
-
-```python
-        _msg += ' ' + _resumo_recusas_lote(detalhes)
-```
-
-Depois:
-
-```python
-        _msg += ' ' + _resumo_recusas_lote(recusadas)
-```
-
-## Demais leitores
-
-- Copiloto e Resolver: `core/views_ia.py:960,1021` · `ponto/services/checar_ausencia.py:40` · `ponto/services/veredito_celula.py:631`.
-- Portas administrativas individuais: `views.py:2626,2789,2876,3069`.
-- Aprovação individual conserva o texto do gate: `views.py:2826` · `ausencia.py:1320`.
-- API conserva a mensagem original: `api/views.py:1819`.
-- A mensagem do lote chega ao toast por `textContent`: `templates/ponto/ausencias.html:216,321` · `templates/core/_dialogo.html:37`.
-
-## Conferência
-
-Sintaxe AST dos três arquivos e `git diff --check` conferidos. Diff restrito aos três arquivos autorizados.
-
-Suíte, REDs executados, mutantes executados, produção e comportamento no navegador [nao verificado]. A certificação cabe ao Code e ao opus verificador. [nao verificado]
-
-LEI-AKITA: padrao=Single Source of Truth — `ausencia.py:79` centraliza o texto administrativo, `views.py:2438` centraliza a identificação dos lotes e `models.py:737` fornece o predicado existente de aprovação.
-
-_7360 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7364 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
