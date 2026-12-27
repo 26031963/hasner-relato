@@ -1,7 +1,154 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 23:54** · publicado em **26/12/2026 23:54** (UTC-3)
+> Ultima resposta processada: **27/12/2026 00:12** · publicado em **27/12/2026 00:16** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 00:12 · sessao 004dac819bc5 · SMOKE-CHROMIUM-PARA-120 · leitura · origem=Code
+
+RESUMO: achado | proximo: incorporar o diagnóstico à SMOKE-NAVEGADOR-NAO-FECHA | onde: app/docs/BACKLOG.md:3065
+
+## 1. Entrada de obra
+
+**(1) O sistema já faz certo?** Há defeito no instrumento de teste. `abre()` espera o Chromium terminar antes de extrair o veredito. Nos dois casos de x_2, essa espera vence o prazo antes das afirmações sobre a tela. A correção funcional da tela nesses casos permanece [nao verificado]. (app/core/tests/test_smoke_chromium.py:115-123)
+
+**(2) Quanto afeta?**
+
+| Medida de x_1 | pista | pista3 |
+|---|---:|---:|
+| Jobs | 515 | 959 |
+| Jobs com estouro | 6 (1,17%) | 9 (0,94%) |
+| Jobs de até 12 testes | 72 | 188 | [nao verificado]
+| Desses, com duração ≥ 100 s | 25 (34,72%) | 2 (1,06%) |
+
+Fonte: x_1_medida.txt:2-3.
+
+- Ao todo, 15 de 1.474 jobs estouraram o prazo, aproximadamente 1%. São pelo menos 30 minutos nominais acumulados em esperas de navegador que atingiram o teto. (x_1_medida.txt:6-20)
+- A proporção de jobs pequenos demorados foi aproximadamente 33 vezes maior na pista. (x_1_medida.txt:2-3)
+- Os mesmos seis testes terminaram entre 35,544 e 337,382 s. Houve estouro nas duas máquinas. (x_1_medida.txt:47-54) [nao verificado]
+- Treze dos quinze estouros ocorreram em jobs de um núcleo. Há também ocorrências com dois e quatro núcleos. Falta o denominador de jobs por quantidade de núcleos para calcular o risco dessa condição. (x_1_medida.txt:6-20)
+- A duração registrada de 1.792.413.103,348 s é incompatível com a janela diária da medição. Excluo esse valor de qualquer estimativa de tempo acumulado. A origem da anomalia é [nao verificado]. (x_1_medida.txt:33)
+
+Carga simultânea, composição dos testes e disponibilidade efetiva de CPU podem explicar parte da diferença entre as máquinas. A contribuição individual desses fatores está [nao verificado]. [nao verificado]
+
+**(3) Cabe em saída existente?** Sim.
+
+- **SMOKE-CHROMIUM-ENCERRA-0** pousou em 557110fab e tratava, entre outros problemas, o encerramento prematuro do Chromium e a resposta duplicada à interceptação CDP. (app/docs/BACKLOG.md:860; app/docs/RELATO.md:6748)
+- `smoke_processo.py` já limita a construção e a espera do processo, encerra seu grupo quando expira o prazo, recolhe a saída e apresenta a falha. (app/core/tests/smoke_processo.py:16-76)
+- Existe uma obra registrada para precisamente o sintoma atual, **SMOKE-NAVEGADOR-NAO-FECHA**, que já passou pela entrada de obra. A solução registrada é ler o veredito e encerrar o navegador. (app/docs/BACKLOG.md:3065; app/docs/RELATO.md:24223)
+
+**(4) Alguma obra viva mexe nesses arquivos?** A CENTRAL-DE-ACAO-GAVETA tratou o prazo sob congelamento do relógio. Há registro explícito de sobreposição de arquivo entre ela e SMOKE-NAVEGADOR-NAO-FECHA. O conjunto exato dos arquivos modificados nas cópias das obras vivas está [nao verificado]. (app/docs/RELATO.md:23862-23871; app/docs/RELATO.md:24302)
+
+**(5) Teto.** Manter **uma fatia e duas voltas**, conforme o contrato já registrado. Primeira volta para diagnóstico e cura na origem. Segunda para verificar a cura e sua capacidade de continuar detectando defeitos plantados. (app/docs/BACKLOG.md:3065; CLAUDE.md:277-281)
+
+## 2. Hipóteses de causa, em ordem de prioridade
+
+A ordenação abaixo é uma avaliação de plausibilidade. A causa efetiva ainda está [nao verificado].
+
+### 1. Tempo virtual bloqueado ou encerramento dependente do Chromium
+
+É a hipótese principal. `abre()` combina `--virtual-time-budget=4000` e `--dump-dom`, esperando o encerramento completo do processo. Os dois casos de x_2 alcançam a execução de JavaScript e permanecem com stdout vazio até o corte. (app/core/tests/test_smoke_chromium.py:115-123; x_2_saida_do_navegador.txt, ambos os logs:49-85)
+
+- **Confirmaria:** observar `HX-VEREDITO` pronto enquanto o navegador continua sem entregar o DOM ou encerrar.
+- **Enfraqueceria:** o navegador encerrar normalmente, permanecendo somente um descendente com o pipe aberto, ou demonstrar que a sonda nunca chegou ao veredito.
+- **Cura:** aproveitar a leitura ativa do veredito e o encerramento explícito já existentes no instrumento CDP. (app/core/tests/smoke_feriado_chromium.js:18-49)
+
+A presença de pedido ou quadro efetivamente pendente está [nao verificado].
+
+### 2. Contenção de CPU em jobs de um núcleo
+
+O Chromium apresenta processos distintos nos próprios registros de x_2. Treze dos quinze estouros ocorreram em jobs de um núcleo. O despacho admite até dois jobs em andamento por máquina. (x_2_saida_do_navegador.txt, ambos os logs:53-61; x_1_medida.txt:6-20; x_3_como_o_job_roda.txt:6-8)
+
+- **Confirmaria:** desaparecimento da cauda longa ao aumentar apenas os núcleos disponíveis para a mesma abertura.
+- **Enfraqueceria:** reproduzir a parada com CPU disponível e máquina ociosa.
+- **Cura:** dimensionar os recursos efetivos da execução do navegador, caso a insuficiência seja demonstrada. (x_1_medida.txt:6-20)
+
+A saturação real da CPU durante os estouros está [nao verificado].
+
+### 3. Operações assíncronas do PWA
+
+As duas cascas carregam `pwa.js`. Na inicialização, ele tenta registrar o service worker e consultar `/hora/`. Se a consulta falha, ainda tenta ler IndexedDB. Independentemente disso, solicita persistência de armazenamento. (app/templates/base.html:20; app/templates/base_app.html:20; app/static/pwa.js:83-97,323-328,436-443)
+
+A rejeição CORS de `/hora/` aparece nos dois logs. A geolocalização automática periódica tem sua primeira execução agendada entre 15 e 90 minutos, o que a torna candidata menos provável dentro dos 4.000 ms virtuais. (app/static/pwa.js:380-423; x_2_saida_do_navegador.txt, ambos os logs:83-85)
+
+- **Confirmaria:** identificar a operação pendente e eliminar a parada ao simular sua resposta no ambiente de teste. [nao verificado]
+- **Enfraqueceria:** reproduzir a parada depois de todas essas operações concluírem.
+- **Cura:** fazer o instrumento representar corretamente as operações do PWA incompatíveis com sua origem `file://`, preservando o comportamento sob teste. (app/core/tests/test_smoke_chromium.py:80-99)
+
+Operação específica responsável pela parada [nao verificado].
+
+### 4. Colisão de perfis entre navegadores
+
+`abre()` não informa `--user-data-dir`. O instrumento CDP existente informa um perfil localizado junto à página temporária. (app/core/tests/test_smoke_chromium.py:115-121; app/core/tests/smoke_feriado_chromium.js:22)
+
+- **Confirmaria:** reproduzir a parada com o perfil padrão e eliminá-la com perfis exclusivos por abertura.
+- **Enfraqueceria:** verificar que o Chromium já cria perfis independentes nas execuções atuais.
+- **Cura:** explicitar o isolamento do perfil na origem do lançamento, como faz o instrumento CDP. (app/core/tests/smoke_feriado_chromium.js:22)
+
+Compartilhamento efetivo do perfil entre os jobs de x_1 [nao verificado].
+
+### 5. Orçamento virtual insuficiente para `esperar()`
+
+A sonda de decisão permite 300 esperas de 10 ms, nominalmente 3.000 ms por etapa. Há várias etapas consecutivas. A outra sonda de Resolver permite 600 esperas, nominalmente 6.000 ms por etapa. O navegador recebe somente 4.000 ms virtuais para toda a página. (app/core/tests/test_smoke_resolver.py:45-50,165-180; app/core/tests/test_smoke_chromium.py:117)
+
+- **Confirmaria:** encontrar a última etapa incompleta quando o orçamento virtual termina.
+- **Enfraqueceria:** observar o veredito completo antes do orçamento terminar.
+- **Cura:** sincronizar a execução do teste com a conclusão efetiva da sonda, inclusive seu veredito de erro. (app/core/tests/test_smoke_resolver.py:266-270)
+
+### 6. GPU e memória compartilhada
+
+O lançamento utiliza `--disable-gpu` e `--disable-dev-shm-usage`. O log registra ausência de dispositivos DRM e aviso do processo GPU. (app/core/tests/test_smoke_chromium.py:116-117; x_2_saida_do_navegador.txt, ambos os logs:53-61)
+
+- **Confirmaria:** demonstrar pressão de memória ou armazenamento temporário e reproduzir uma diferença controlada alterando uma opção por vez.
+- **Enfraqueceria:** reproduzir a parada com esses recursos disponíveis.
+- **Cura:** adequar as opções do lançamento aos recursos efetivamente disponíveis.
+
+Tamanho de `/dev/shm`, pressão de memória, uso do armazenamento temporário e efeito causal das opções [nao verificado].
+
+### 7. `freeze_time` e Timer
+
+Houve um defeito anterior e registrado de mistura entre relógio congelado e real. Na cópia atual, o runner configura a exclusão de `smoke_processo` do congelamento antes de carregar os testes. Existem regressões escritas para verificar o prazo com o relógio congelado, inclusive com importação tardia. (app/docs/RELATO.md:23862-23871; app/core/runner_quarentena.py:75-79; app/core/tests/test_smoke_processo_prazo.py:13-45)
+
+Nos casos atuais, a mensagem de prazo inclui stdout e stderr, exatamente como produz o tratamento posterior ao lançamento. Isso favorece a interpretação de que o corte funcionou. (app/core/tests/smoke_processo.py:63-74; x_2_saida_do_navegador.txt, ambos os logs:49-85)
+
+- **Confirmaria:** medir diferença no prazo real entre a mesma abertura congelada e descongelada.
+- **Enfraqueceria:** ambas atingirem corretamente o mesmo prazo real.
+- **Cura:** manter uma única fonte de tempo real para o prazo, conforme a correção já presente. (app/core/runner_quarentena.py:78)
+
+## 3. Um experimento barato
+
+Proponho um único teste de diagnóstico, com o HTML e a sonda de `SmokeDecisaoResolverTest`, preparados uma vez e reutilizados em todas as aberturas. (app/core/tests/test_smoke_resolver.py:336-342)
+
+**Seis aberturas por variante**, em ordem intercalada, inicialmente na pista.
+
+| Variante | Condição |
+|---|---|
+| A | Lançamento atual, um núcleo |
+| B | A com perfil temporário exclusivo |
+| C | B com dois núcleos disponíveis |
+| D | B usando a leitura do veredito por CDP existente e encerramento explícito ao concluí-lo |
+
+As variantes partem das opções atuais de `abre()` e do instrumento CDP existente. (app/core/tests/test_smoke_chromium.py:115-123; app/core/tests/smoke_feriado_chromium.js:18-49)
+
+Registrar por abertura o tempo real, chegada ao veredito, encerramento, estouro e conteúdo do veredito. Preservar o limite externo de 120 s. (app/core/tests/smoke_processo.py:12-16)
+
+**Interpretação proposta**
+
+- B melhora sobre A: favorece a hipótese do perfil.
+- C melhora sobre B: favorece a hipótese de contenção de CPU.
+- D melhora sobre B, entregando o mesmo veredito: favorece a hipótese do caminho de espera e encerramento.
+- Todas terminam rapidamente: diagnóstico inconclusivo, dada a intermitência observada. (x_1_medida.txt:2-3,47-54)
+
+**Custo máximo:** 24 aberturas sequenciais, 48 minutos nominais de espera, mais preparação e recolhimento. Se todas atingirem o prazo, aproximadamente 60 núcleo-minutos considerando a variante C. É um orçamento proposto com base no prazo atual. (app/core/tests/smoke_processo.py:12)
+
+## 4. Band-aid e decisão
+
+Aumentar 120 s, repetir automaticamente a abertura travada ou pular o caso como solução permanente seriam band-aids. Os três permitem conviver com a causa da parada, contrariando a exigência de curar na fonte. (CLAUDE.md:11-13)
+
+A repetição controlada para medir a causa é parte do diagnóstico.
+
+Minha prioridade é verificar se o veredito já existe quando o Chromium permanece aberto. Se confirmado, a cura é encerrar pelo caminho de leitura do veredito já existente, preservando as afirmações do teste e o prazo externo de segurança. (app/core/tests/smoke_feriado_chromium.js:40-53; app/core/tests/smoke_processo.py:40-74)
+
+**Destino:** aproveitar a SMOKE-NAVEGADOR-NAO-FECHA, respeitando seu teto e a dependência registrada com a GAVETA. A entrada de uma segunda obra independente fica dispensada. (app/docs/BACKLOG.md:3065; app/docs/RELATO.md:24302; CLAUDE.md:273-283)
 
 ## 26/12 23:54 · sessao 918bc2d2f239 · CENTRAL-DE-ACAO-GAVETA · construtor · origem=Code
 
@@ -1041,27 +1188,4 @@ ITENS: 1 verde | 2 verde | 3 verde | 4 vermelho | 5 verde [nao verificado]
 - Execução da prévia, defeito plantado, concorrência com exportação e resultados dos testes sobre a junção definitiva. [nao verificado] [nao verificado]
 - Commit guardado integral, cuja versão de `resolver_he.py` foi examinada pelo anexo x_4. Correspondência integral com o hash [nao verificado]. [nao verificado]
 
-## 26/12 22:40 · sessao 784278a7ac30 · CENTRAL-DE-ACAO-LISTA · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 7 | proximo: construir em copia | onde: CLAUDE.md:33 [nao verificado]
-ITENS: 1 verde | 2 verde | 3 verde | 4 verde [nao verificado]
-
-**DIVERGENCIA**
-
-Nenhuma.
-
-**OBSERVACAO**
-
-- (1) As duas classes conferem. `hx-view-full` já existe e ajusta também a moldura. app/templates/core/painel_campo.html:6, app/templates/chamados/resolver.html:6, app/static/css/hasner-ponto.css:291-293.
-- (2) O RED nas duas cascas satisfaz a L-071. A L-072 exige smoke prévio para JS, service worker ou template base. Este diff não aciona esse portão. app/docs/LEIS.md:100-101.
-- (2) «A unica leitura e a final do comboio» é dispensa expressa do corte. O rito é proporcional. A volta do meio continua exigida. CLAUDE.md:150-154, 175-178.
-- (3) A carona é compatível com a certificação da árvore conjunta. A ressalva expressa ao «sem ponto novo» autoriza o commit próprio na junção. x_1_aval.txt:7, .claude/skills/raias-e-pouso/SKILL.md:41-45.
-- (4) A transferência da largura está expressamente emendada. app/docs/CORTES.md:2361, x_1_aval.txt:8.
-- Proibido e Pronto compatíveis com o escopo literal, suite verde e registro do pouso. CLAUDE.md:31-34, 175-178. [nao verificado]
-- Nenhum teste localizado exige `hx-view-lg` nessas telas ou mede sua largura externa. O smoke da Resolver mede as colunas da gaveta. app/core/tests/test_smoke_resolver.py:50-51, app/core/tests/test_smoke_painel_campo.py:79-108. As exigências de `hx-view-full` localizadas são de outras telas. app/chamados/tests/test_ui_fatia0.py:28, app/holerite/tests/test_selo_barra_drawer.py:413-414.
-
-**NAO VERIFICADO**
-
-- Registro dos avais das 22:30 e 22:35 na main, árvore efetivamente juntada e resultado do novo teste. [nao verificado] [nao verificado]
-
-_7264 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7265 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
