@@ -1,7 +1,7 @@
 DESENHO FOLHA-GESTAO-ETAPA-2: lei=juiz unico pergunta=a reprovacao de 12:25, so por um teste ja consertado, ainda segura a parte A que a leitura final nova aprovou na arvore 1017fc395? nao, liberada app/ponto/tests/test_razao_sobra_c6_txt_sem_banco.py:14 -- aval SIM-PARA-TODOS-2712-1501
 DESENHO CENTRAL-DE-ACAO-LISTA-F2: lei=escritor unico pergunta=a reprovacao de 13:35, so porque faltava a medida na sombra, ainda segura a tabela pronta que a leitura final nova aprovou na arvore b0c3164da, com a medida igual? nao, liberada app/docs/CORTES.md:2492 -- aval SIM-PARA-TODOS-2712-1501
 AVISO: DISCO-VIGIA / em 79%, volume do Postgres de prod em 79% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 79% antes, 79% depois; detalhe na secao Disco do ESTADO
-ESPERANDO: terceiro comboio, refeito: a suíte acusou seis contratos do código, o acerto está no Codex; depois árvore nova, leitura final, suíte e bateria | pid=2160691
+ESPERANDO: terceiro comboio, refeito, Folha, tabela pronta, gaveta de postos e Copiloto (FOLHA-GESTAO-ETAPA-2/c4): suíte e leituras finais, depois bateria de selos, depois o pouso | pid=2189964
 
 AVISO: CLEAR devido desde 15:33
 
@@ -25818,3 +25818,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 15:48 DESPACHO FOLHA-GESTAO-ETAPA-2: acerto dos seis -> Codex construtor (CENTRAL-DE-ACAO-LISTA-F2/construtor_c4). O comboio refeito passa de novo por suíte, bateria e leitura final das duas obras. Lição: o recorte rodou em um processo só e não levou esses contratos; o próximo leva os dois.
 - 15:49 DESPACHO CENTRAL-DE-ACAO-LISTA-F3: bloco 3, atos 16 a 40 -> Codex construtor (construtor_b3), que só abre com a leitura do bloco 2 sem bloqueio.
 - 15:49 colhido GESTAO-DE-CAMPO-PAGINA-UNICA-F2 v3/verif/r.rc (15:49 rc=0) leitura da volta 3: bloqueia 0, fila 2, os dois casos raros de aviso depois de releitura que falha. Com a prova da pista verde, entra no comboio refeito.
+- 15:53 colhido CENTRAL-DE-ACAO-LISTA-F3 verif_b2v/r.rc (15:50 rc=0) segunda leitura do bloco 2: bloqueia 2, fila 4. Um é da mesma família do anterior (tipo do aviso no carimbo misto), o outro nasceu na volta (o rastro do erro pode levar dado de pessoa). A pista acusa ainda o contrato e4b_c12, vermelho desde o bloco 2, e o test_r11.
+- 15:53 colhido CENTRAL-DE-ACAO-LISTA-F3 construtor_b3/r.rc (15:50 rc=3) parou como devia: o bloco 3 espera o 2.
+- 15:53 LAÇO CENTRAL-DE-ACAO-LISTA-F3 (mesma obra, duas leituras com bloqueio) -> Codex leitura (laco_b2), antes de qualquer construtor.
+- 15:56 colhido CENTRAL-DE-ACAO-LISTA-F2 construtor_c4/r.rc (15:51 rc=0) acerto dos seis contratos: 26 linhas de produto (teto 45) e 60 de teste (teto 60), estilo limpo. Separado em dois commits, um por obra.
+- 15:56 DESPACHO FOLHA-GESTAO-ETAPA-2: comboio refeito (c4), agora com quatro elos: Folha, tabela pronta, gaveta de postos (GESTAO-DE-CAMPO-PAGINA-UNICA-F2) e Copiloto. Suíte inteira, recorte em quatro processos e quatro defeitos -> pista; bateria de selos -> VM, depois da suíte; leitura final da Folha e da tabela -> dois verificadores opus. A suíte roda na foto 4e227efee, a mesma árvore que os merges terão.

@@ -1,7 +1,288 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 15:51** · publicado em **27/12/2026 15:52** (UTC-3)
+> Ultima resposta processada: **27/12/2026 15:57** · publicado em **27/12/2026 15:57** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 15:57 · sessao 66f4b087d42c · CENTRAL-DE-ACAO-LISTA-F3 · leitura · origem=Code
+
+RESUMO: achado | proximo: guardar a copia e encerrar a volta | onde: app/chamados/tests/e4b_c12_ast.py:21  
+DECISAO: encerrar | mesma classe: sim | lei: ENTRADA-DE-OBRA item (5), CLAUDE.md:278-281
+
+## 1. Mesma classe
+
+**Sim.**
+
+- x_3, bloqueio 2: «O produtor classifica o conjunto como ato 11.» (app/chamados/services/validacao.py:165-180)
+- x_4, bloqueio 1: «Ambas sobrevivem ao filtro novo e RESPOSTA determina o aviso 11.» (app/chamados/models.py:3913-3929,5381-5385)
+
+Mudou a origem das linhas de RESPOSTA. Permaneceu o defeito na escolha do número do ato. A execução da reprodução está [nao verificado].
+
+## 2. O que efetivamente bloqueia
+
+O número do ato identifica a ocorrência. O 11 significa responder pergunta e o 12, decidir pergunta. (app/chamados/models.py:5758-5759)
+
+Quem o lê:
+
+- A restrição do banco exige número entre 1 e 41. (app/chamados/models.py:5832)
+- A cerca E4B exige número presente. (app/chamados/services/foto_e4b.py:324-337)
+- Os testes conferem qual ato produziu o aviso. (app/chamados/tests/test_avisos_resolver_chamados.py:43)
+
+O consumidor determina o alcance pelo escopo, pelos identificadores e pelo dia. A troca isolada de 11 por 12 conserva o alcance e o conteúdo publicado na tabela. (app/chamados/services/lista_resolver_lavrada.py:394-447,513-518)
+
+| Achado | Bloqueia? | Fundamento |
+|---|---|---|
+| 11 no lugar de 12 | Sim, pela entrega literal de D-2 | A classificação pedida permanece incompleta. Sem efeito na projeção pela troca isolada. app/chamados/models.py:5381-5385 |
+| Rastro com exceção bruta | Sim | Regressão criada pela volta. app/chamados/services/lista_resolver_lavrada.py:378-391 e app/core/observ.py:82 |
+| Contrato e4b_c12 vermelho | Sim | Regressão do bloco 2 e portão obrigatório vermelho. app/chamados/tests/e4b_c12_ast.py:21-31 |
+| R11 vermelho | Sim | Prova obrigatória impossível de satisfazer com a montagem atual. app/chamados/tests/test_avisos_resolver_chamados.py:202-211 |
+
+O PRINCIPIO determina que regressões e entregas obrigatórias incompletas bloqueiam. A suíte verde continua obrigatória. (CLAUDE.md:166-176) [nao verificado]
+
+**Sobre o rastro:** `_causa_tecnica` já extrai classe, SQLSTATE e local. O `exc_info=True` recupera a exceção bruta em tratamento, inclusive seu encadeamento. A cura deve conservar o registro e usar somente a causa sanitizada, dispensando o traceback bruto. (app/chamados/services/lista_resolver_lavrada.py:350-359,378-391; app/core/observ.py:73-83)
+
+Vazamento efetivo em registros de produção [nao verificado].
+
+## 3. Causa exata do e4b_c12
+
+O contrato inclui o número de linha na identidade dos nove sítios nominais da cadeia de escrita. (app/chamados/tests/e4b_c12_ast.py:19-31,222-225)
+
+O bloco dos três auxiliares `avisar_*`, iniciado em **app/chamados/models.py:30**, ocupa 25 linhas antes dos sítios. A emissão introduzida em **app/chamados/models.py:365** acrescenta mais uma linha aos sítios seguintes.
+
+| Linha nominal | Linha atual | Deslocamento |
+|---:|---:|---:|
+| 231 | 256 | +25 |
+| 337 | 362 | +25 |
+| 502 | 528 | +26 |
+| 709 | 735 | +26 |
+| 881 | 907 | +26 |
+| 901 | 927 | +26 |
+| 1547 | 1573 | +26 |
+| 1845 | 1871 | +26 |
+| 1865 | 1891 | +26 |
+
+Fonte das linhas nominais: app/chamados/tests/e4b_c12_ast.py:21-31. Linhas atuais: app/chamados/models.py, conforme a tabela.
+
+O AST deixa de reconhecer os sítios como integrantes do corpo nominal. O verificador apresenta as violações restantes como escritores novos. (app/chamados/tests/e4b_c12_verificar.py:144-162; app/chamados/tests/test_e4b_c12_selo.py:22-32)
+
+**Menor cura estrutural limpa no produto:**
+
+- Deslocar os auxiliares de models.py:30-54 para depois de `ChamadoColaborador`, antes de models.py:1913.
+- Compensar a linha adicional do aviso em models.py:365 retirando a linha vazia em models.py:389.
+
+Isso restaura as nove posições, preservando os auxiliares e a emissão. São aproximadamente 51 linhas de diff, contando retiradas e inclusões. Mesmo uma recomposição apenas por retiradas exigiria 26 linhas. Curva verde após a alteração [nao verificado]. [nao verificado]
+
+## 4. Causa exata do R11
+
+**O teste exige uma mudança que a regra da Resolver não produz naquele cenário.** [nao verificado]
+
+A montagem cria uma pergunta de conversa, com `conversa=True`. (app/chamados/tests/test_avisos_resolver_chamados.py:186-193,202-205; app/chamados/models.py:3486)
+
+Dois leitores excluem expressamente conversas:
+
+- A seleção da última resposta, em app/chamados/services/resolver.py:204-235.
+- A seleção da pergunta exibida, em app/chamados/juizes.py:2702-2715.
+
+O vermelho fornecido chega ao `assertNotEqual` da linha 53. Portanto, já passaram as cobranças de emissão do aviso, dono, confirmação e igualdade com a fonte viva. (app/chamados/tests/test_avisos_resolver_chamados.py:42-53)
+
+Em relação a `428a8af3`, o contexto do patch x_6 demonstra que `mudou=True` já existia antes da volta. A comparação integral com aquele commit está [nao verificado], pois a cópia não contém o repositório Git.
+
+**Correção que mantém a cobrança:**
+
+- Na conversa, conservar a resposta e a correção pela porta real, exigir o ato 11, sua confirmação e igualdade com a fonte viva. (app/chamados/tests/test_avisos_resolver_chamados.py:42-53,202-211)
+- Cobrar `mudou=True` na resposta e correção de pergunta de fato, com instantes distintos, verificando a referência e a data da resposta na tabela. Já existe uma montagem próxima em app/chamados/tests/test_avisos_resolver_chamados.py:213-223.
+
+Assim permanece a exigência de que retirar o aviso derrube a prova. (app/docs/CORTES.md:2479)
+
+## 5. Decisão pela lei viva
+
+**IMPACTO.** A obra autorizada alcança 556 colaboradores, zero minutos e nenhuma competência. A ENTRADA-DE-OBRA item (2) registra esse impacto e não barra esta fatia de produto. (app/docs/CORTES.md:2474,2483)
+
+Nesta cópia, nenhum colaborador está afetado em produção, conforme a premissa fornecida. Incidência potencial dos defeitos [nao verificado].
+
+O Ronald concedeu uma volta adicional para cada bloco, conforme x_1, item 4. O pedido x_5 limita expressamente esta construção a uma passada e proíbe outra volta.
+
+- Produto: 46 de 70. Restam 24 linhas.
+- Testes: 170 de 190. Restam 20 linhas. [nao verificado]
+
+Contagens fornecidas pelos anexos x_5 e x_6. Conferência independente [nao verificado].
+
+**Um novo despacho seria uma nova volta.** A anterior já foi entregue e recebeu a segunda leitura. O saldo de linhas não repõe o número de voltas autorizado.
+
+Além disso, a recomposição das posições do e4b_c12 já excede, sozinha, as 24 linhas restantes. (app/chamados/models.py:30-54,365)
+
+A PARADA 3 permite reduzir ao que cabe ou encerrar. MENOS-E-MAIS veda introduzir complexidade para contornar o problema. (CLAUDE.md:179-183,231-235,278-281)
+
+**Saída pelo item (3):**
+
+- Guardar a cópia e registrar os quatro achados.
+- Manter a Resolver pela leitura viva existente. (app/chamados/services/resolver.py:170-176)
+- Registrar as pendências em aviso técnico simples. (CLAUDE.md:270-272)
+- Manter vedado o pouso e a passagem ao bloco seguinte enquanto faltar a entrega obrigatória. (CLAUDE.md:166-176) [nao verificado]
+
+Há ainda o vermelho R4 informado na pista, distinto dos quatro examinados. Sua causa exata permanece [nao verificado]. (app/chamados/tests/test_avisos_resolver_chamados.py:117-125)
+
+## 6. Pedido do construtor
+
+Encerrado pelo teto. Nenhum novo despacho de construção. (CLAUDE.md:278-281)
+
+## 27/12 15:57 · sessao af8c6f8bab51 · ESCOPO-POR-BASE · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar RED-CERTO e conferir os ciclos restantes | onde: app/escala/services/cadastro_tipo.py:396
+
+Construção entregue nos cinco arquivos autorizados, dentro dos dois tetos. Certificação [nao verificado].
+
+## Decisões
+
+- **V-1.** Conferência única da geradora da célula, antes da prévia e após as travas na confirmação. Célula sem geradora permanece admitida. `app/escala/escopo.py:35`, `app/escala/views_plano_folgas.py:166,237`. Teste: R-1.
+- **V-2.** As quatro portas conferem o alcance antes de adquirir as travas e reconferem depois. `app/escala/views.py:496,683,766`, `app/escala/views_wizard.py:133`. Teste: R-2.
+- **V-3.** Aplicado `no_key=True` às travas desta fatia sobre tipos e calendários. `app/escala/views.py:497,684,768,769`, `app/escala/views_wizard.py:137,146`. Teste: R-3.
+- **V-4.** Células, folgas de todas as datas, feriados e blocos dos ciclos alimentados em lote. Sobram zero consultas de feriado por dia e até uma consulta de defeito por vínculo 6x1 sem folga semanal definida. `app/escala/views_plano_folgas.py:88-112,125`, `app/escala/models.py:1508-1517`. Testes: R-4 e R-5.
+- **V-5.** Os perfis amplos conservam os ramos de autorização existentes. Igualdade em execução pendente. `app/escala/escopo.py:13-20`, `app/escala/tests/test_escopo_do_supervisor.py:376`.
+
+## Ordem das travas
+
+- A edição do calendário toma calendário → postos → empresa → pessoas → vínculos. A troca individual toma empresa → pessoa → vínculo → FK do calendário. A compatibilidade de `no_key=True` com a trava da FK elimina a incompatibilidade que originou B5 nessa ordem. `app/escala/views.py:684-690`, `app/escala/escopo.py:40-56`, `app/colaboradores/services/vinculo.py:507-526`.
+- **Sobra ciclo possível em `salvar_tipo`.** A trava integral do tipo antecede a regeneração, que pode esperar a empresa. `executar_vinculo` pode deter a empresa durante a regeneração e esperar a FK do tipo no commit. `app/escala/services/cadastro_tipo.py:396,438,461`, `app/colaboradores/services/vinculo.py:324,365-373`, `app/ponto/portas/celula.py:293-301`.
+- Há também inversão possível entre vínculo e empresa no executor: o vínculo pode ser atualizado antes de a regeneração solicitar a trava de entrega. `app/colaboradores/services/vinculo.py:319,365,739`, `app/escala/escopo.py:51-56`.
+
+Reprodução desses ciclos residuais [nao verificado].
+
+## RED preparado
+
+| RED | Teste | Motivo previsto da queda na BASE | [nao verificado]
+|---|---|---|
+| R-1 | `app/escala/tests/test_escopo_do_supervisor.py:243` | A prévia pode ler a célula gerada pelo vínculo oculto e responder 200. |
+| R-2 | `app/escala/tests/test_escopo_do_supervisor.py:557` | A recusa depende da liberação da linha travada. |
+| R-3 | `app/escala/tests/test_escopo_do_supervisor.py:574` | A trava integral do calendário conflita com a FK da troca concorrente. |
+| R-4 | `app/escala/tests/test_escopo_do_supervisor.py:395` | As consultas de células e folgas crescem com as cinco pessoas adicionais. |
+| R-5 | `app/escala/tests/test_escopo_do_supervisor.py:436` | A BASE responde mediante consultas individuais. A asserção de alimentação falha. O mutante de janela mensal altera a paridade junto à fronteira do mês. |
+
+Execução dos REDs e confirmação dos motivos [nao verificado].
+
+## Mutantes a plantar
+
+**M-1 — apagar a conferência da célula.** R-1, `app/escala/escopo.py:35-37`.
+
+Antes:
+
+```python
+def celulas_fora_do_escopo(user, ec, datas):
+    return CelulaDia.objects.filter(colaborador_id=ec.colaborador_id, data__in=datas,
+        escala_geradora__isnull=False).exclude(escala_geradora__in=vinculos_visiveis(user, EscalaColaborador.objects.all())).exists()
+```
+
+Depois:
+
+```python
+def celulas_fora_do_escopo(user, ec, datas):
+    return False
+```
+
+**M-2 — conferir somente na prévia.** R-1, `app/escala/views_plano_folgas.py:166,237`.
+
+Antes:
+
+```python
+if recortado_por_posto(request.user) and celulas_fora_do_escopo(request.user, ec, [d]):
+```
+
+Depois:
+
+```python
+if not recebido and recortado_por_posto(request.user) and celulas_fora_do_escopo(request.user, ec, [d]):
+```
+
+Antes:
+
+```python
+if limitado and any(celulas_fora_do_escopo(request.user, vinculos[ec_id], datas) for ec_id, datas in por_ec.items()):
+```
+
+Depois:
+
+```python
+if not recebido and limitado and any(celulas_fora_do_escopo(request.user, vinculos[ec_id], datas) for ec_id, datas in por_ec.items()):
+```
+
+**M-3 — travar antes de conferir.** R-2, `app/escala/views.py:496-497`.
+
+Antes:
+
+```python
+get_object_or_404(catalogo_visivel(request.user, tipos, 'tipo_escala_id', exclusivo=True), pk=tid)
+tipos = tipos.select_for_update(no_key=True)
+```
+
+Depois:
+
+```python
+tipos = tipos.select_for_update(no_key=True)
+```
+
+A conferência posterior permanece. Aplicar a mesma retirada das conferências antecipadas nas demais portas de V-2.
+
+**M-4 — restaurar trava integral do calendário.** R-3, `app/escala/views.py:684`.
+
+Antes:
+
+```python
+cals = cals.select_for_update(no_key=True)
+```
+
+Depois:
+
+```python
+cals = cals.select_for_update()
+```
+
+**M-5 — retirar alimentação de células.** R-4, `app/escala/views_plano_folgas.py:112`.
+
+Antes:
+
+```python
+prev = ec.eh_dia_trabalho(d, celulas=celulas, folgas=folgas, feriados=datas_feriado) if te else None
+```
+
+Depois:
+
+```python
+prev = ec.eh_dia_trabalho(d, folgas=folgas, feriados=datas_feriado) if te else None
+```
+
+**M-6 — retirar alimentação de folgas.** R-4, na mesma linha de M-5.
+
+Depois:
+
+```python
+prev = ec.eh_dia_trabalho(d, celulas=celulas, feriados=datas_feriado) if te else None
+```
+
+**M-7 — carregar somente folgas do mês.** R-5, `app/escala/views_plano_folgas.py:91`.
+
+Antes:
+
+```python
+folgas = folgas_do_periodo([e.pk for e in ecs], datetime.date.min, datetime.date.max)
+```
+
+Depois:
+
+```python
+folgas = folgas_do_periodo([e.pk for e in ecs], dias[0], dias[-1])
+```
+
+Mutantes executados [nao verificado].
+
+## Apetite
+
+| Categoria | Entram | Saem | Total | Teto |
+|---|---:|---:|---:|---:|
+| Produção | 34 | 11 | **45** | 45 |
+| Testes | 157 | 4 | **161** | 170 | [nao verificado]
+
+Conferência estática por AST e `git diff --check` concluída nos cinco arquivos. Suíte, navegador, REDs, mutantes, consultas medidas e igualdade de produção [nao verificado]. [nao verificado]
+
+LEI-AKITA: juizes novos=0 | padrao=Single Source of Truth | `app/escala/escopo.py:13,23,35`
 
 ## 27/12 15:51 · sessao d088e0c80455 · CENTRAL-DE-ACAO-LISTA-F2 · construtor · origem=Code
 
@@ -2583,109 +2864,4 @@ Falhas esperadas no mutante: D-3 rejeita o SQL enfraquecido e D-4 detecta a aus�
 
 LEI-AKITA: origem=app/escala/services/cadastro_tipo.py:396, testemunha=app/colaboradores/services/vinculo.py:324-373, RED=app/escala/tests/test_cadastro_tipo_service.py:21,146, quem-mais-le=app/escala/services/cadastro_tipo.py:455-485, juizes novos=0, padrao=Single Source of Truth.
 
-## 27/12 12:50 · sessao 4b310bc404aa · CENTRAL-DE-ACAO-LISTA · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir base e mutante | onde: app/chamados/tests/test_resolver_lista_autoridades.py:605
-
-- **Alteração:** chamado da Ana apontando para `invalida`, com IDs distintos conferidos e asserções anteriores preservadas. (app/chamados/tests/test_resolver_lista_autoridades.py:605)
-- **Base correta por leitura:** a guarda recusa a ausência da Bia. (app/chamados/services/resolver_caso.py:146)
-- **RED esperado:** o mutante x_1 remove a comparação de titularidade. A raiz da Ana passa pela segunda guarda, retornando o atestado em vez de “Ausência”, o que derruba a asserção. (app/chamados/services/resolver_caso.py:146,160; app/chamados/tests/test_resolver_lista_autoridades.py:525)
-
-Execução do teste e do mutante: [nao verificado]. [nao verificado]
-
-LEI-AKITA: origem=app/chamados/services/resolver_caso.py:144, testemunha=gaveta:312, RED=app/chamados/tests/test_resolver_lista_autoridades.py:611, quem-mais-le=lista:425, juizes novos=0, padrao=Single Source of Truth.
-
-## 27/12 12:49 · sessao 7e5c844f14cd · CENTRAL-DE-ACAO-LISTA-F3 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar REDs, mutantes e medir delta SQL | onde: app/chamados/tests/test_avisos_resolver_chamados.py:36
-
-## Atos construídos
-
-| Ato | Porta real e aviso | RED |
-|---|---|---|
-| 1 | Julgamento da célula, `app/ponto/portas/celula.py:1758` | R1, linha 77 |
-| 2 | Anotação, retratação, restauração e exclusão, `app/ponto/registro_batida.py:391,463` | R2, linha 92 |
-| 3 | Regeneração, edição e permuta, `app/ponto/portas/celula.py:406,810,1401,1482,1730` | R3, linha 300 |
-| 4 | Evento, carimbo e lote de insumos, `app/ponto/portas/celula.py:1758,1814,2125` | R4, linha 111 |
-| 5 | Nascimento do chamado, `app/chamados/signals.py:216` | R5, linha 121 |
-| 6 | `_gravar_estado`, `app/chamados/models.py:365` | R6, linha 127 |
-| 7 | Arquivo e resgate, `app/chamados/services/arquivo.py:176,218` | R7, linha 135 |
-| 8 | Contexto, texto e vínculos, `app/chamados/services/contexto.py:80,108,133,171`, `texto.py:38`, `vinculos.py:91,105` | R8, linha 145 |
-| 9 | Salvamento da disputa, `app/chamados/signals.py:139` | R9, linha 155 |
-| 10 | Nascimento da pergunta, `app/chamados/signals.py:297` | R10, linha 173 |
-| 11 | Decisão composta, `app/chamados/models.py:5383` | R11, linha 180 |
-| 12 | Conferência, decisão e descarimbo, `app/chamados/services/validacao.py:1178`, `app/chamados/models.py:4150,5383` | R12, linha 191 |
-| 13 | Costura com alcance anterior e atual, `app/chamados/services/fio.py:1258,1261` | R13, linha 212 |
-| 14 | Relavra individual, em lote e por via, `app/chamados/veredito_lavrado.py:255,301`, `app/chamados/services/relavra_via.py:132` | R14, linha 227 |
-| 15 | Detecção pelas portas dos atos 5 e 8, `app/chamados/signals.py:216`, `app/chamados/services/contexto.py:171` | R15, linha 237 |
-
-As linhas da coluna RED pertencem a [test_avisos_resolver_chamados.py](app/chamados/tests/test_avisos_resolver_chamados.py).
-
-## RED-CERTO e defeitos a plantar
-
-O motivo esperado de queda na BASE é a ausência do aviso produzido pela porta real. O auxiliar dos REDs exige o aviso do ato, consome a fila e compara os campos lavrados com a fonte viva. A execução dessa queda permanece [nao verificado]. `app/chamados/tests/test_avisos_resolver_chamados.py:36`.
-
-Os seguintes mutantes devem ser plantados separadamente.
-
-| RED | Trecho íntegro | Substituição para plantar o defeito |
-|---|---|---|
-| R1 | `avisar_resolver(4, evento.criado_em, colaborador_id=cel.colaborador_id, dia=cel.data)` | `pass` |
-| R2 | `((cid, dia) for dia in (dias or [None])))` | `())` |
-| R3 | `_quatro.values()` | `[next(iter(_quatro.values()))]` |
-| R4 | `((cel.colaborador_id, cel.data) for cel in mudou)` | `()` |
-| R5 | `if created:` | `if created and instance.celula_id is not None:` |
-| R6 | `avisar_resolver(6, agora or self.atualizado_em, colaborador_id=self.colaborador_id, chamado_id=self.pk)` | `pass` |
-| R7 | `avisar_resolver(7, ch.atualizado_em, colaborador_id=ch.colaborador_id, chamado_id=ch.pk)` na linha 218 | `pass` |
-| R8 | `avisar_resolver(8, chamado.atualizado_em, colaborador_id=chamado.colaborador_id, chamado_id=chamado.pk)` na linha 171 | `pass` |
-| R9 | `if campos is None or set(campos) & {'motivos', 'contexto', 'fechada_em', 'resolucao'}:` | `if instance.fechada_em and (campos is None or set(campos) & {'motivos', 'contexto', 'fechada_em', 'resolucao'}):` |
-| R10 | `avisar_pergunta_resolver(instance, 10, timezone.now())` | `pass` |
-| R11 | `if not estoque and criadas:` | `if False:` |
-| R12 | `avisar_pergunta_resolver(p, 12, p.data_conferida_em)` | `pass` |
-| R13 | `if anterior != dict(chamado_destino_id=p.chamado_destino_id,` | `if False and anterior != dict(chamado_destino_id=p.chamado_destino_id,` |
-| R14 | `if antes.get(p.pk) != p.veredito_lavrado))` | `if False))` |
-| R15 | `if created:` na emissão do chamado | `if created and instance.modulo_origem != 'sem_previsao_escala':` |
-
-Os locais de plantio e respectivos testes são os da matriz de atos acima. [nao verificado]
-
-**R16 — E4B.** Na BASE, a fotografia desconhece `AvisoResolver`. O mutante consiste em inserir `return alcance([x.dia])` imediatamente após `def dias_aviso(x):`, suprimindo as verificações subsequentes. Os testes exigem autorização do alcance legítimo e recusa do aviso de terceiro. `app/chamados/services/foto_e4b.py:308`, `app/chamados/tests/test_e4b_c4v7_memoria.py:497`, `app/chamados/tests/test_avisos_resolver_chamados.py:255`.
-
-## Consultas
-
-A contagem abaixo é estrutural. O delta efetivamente medido está [nao verificado].
-
-| Ato | Custo adicional previsto |
-|---|---|
-| 1 | Zero direto no registro. Custo herdado dos atos 4 e 5. |
-| 2 | 3 comandos por aviso, mais eventual leitura dos dias competentes. |
-| 3 | 3 por pessoa, mais o atomic da geração quando necessário. |
-| 4 | 3 por aviso, mais o atomic do lote quando necessário. |
-| 5–6 | 3 por aviso. |
-| 7 | 3 por aviso, mais o atomic da escrita e aviso. |
-| 8–11 | 3 por aviso. |
-| 12 | 3 por aviso, mais uma leitura dos alvos do descarimbo. |
-| 13 | Uma leitura da identidade anterior e até 6 comandos pelos dois avisos. |
-| 14 | 3 por aviso e uma leitura dos vereditos anteriores no lote. |
-| 15 | Custo herdado dos atos 5 e 8. |
-
-Fonte estrutural dos três comandos por aviso, `app/chamados/services/lista_resolver_lavrada.py:360`. Selo de medição acrescentado em `app/ponto/tests/test_selo_chokepoint_escrita.py:389`. Os tetos anteriores continuam sujeitos à medição pelo Code.
-
-## Diff
-
-| Categoria | Inclusões | Exclusões | Total | Teto |
-|---|---:|---:|---:|---:|
-| Produção | 246 | 72 | 318 | 330 |
-| Testes | 353 | 3 | 356 | 360 | [nao verificado]
-
-Conferência local por `git diff --numstat`, incluindo o arquivo novo de testes. A análise sintática dos 17 arquivos e `git diff --check` passaram. [nao verificado]
-
-## Pendências da entrega
-
-- A mudança efetiva da projeção ainda precisa ser demonstrada em todos os cenários que atualmente exigem aviso e igualdade com a fonte viva. `app/chamados/tests/test_avisos_resolver_chamados.py:36`.
-- A cobertura específica de remoção isolada de motivo e da entrada `validar_lote_classe_a` permanece incompleta. Os REDs exercitam fechamento/reabertura e o escritor real de decisões em lote. `app/chamados/tests/test_avisos_resolver_chamados.py:155,191`.
-- A ausência de avisos redundantes nos caminhos que geram vários `EventoCelula` ainda precisa de conferência. `app/ponto/portas/celula.py:1758`.
-- A questão do logger do produtor dentro de um `except` exterior permanece aberta. `app/core/observ.py:73`.
-- RED na BASE, mutantes, suíte inteira, concorrência, consultas efetivamente medidas, sombra e produção [nao verificado]. [nao verificado]
-
-**LEI-AKITA:** origem=app/chamados/services/lista_resolver_lavrada.py:360, testemunha=app/chamados/services/resolver.py:42, RED=app/chamados/tests/test_avisos_resolver_chamados.py:36, padrao=Single Source of Truth.
-
-_7558 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7560 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
