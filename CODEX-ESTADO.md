@@ -1,7 +1,305 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 01:19** · publicado em **27/12/2026 01:19** (UTC-3)
+> Ultima resposta processada: **27/12/2026 01:30** · publicado em **27/12/2026 01:30** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 01:30 · sessao 776220f2d56e · CENTRAL-DE-ACAO-LISTA · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar RED-CERTO, mutantes e medir consultas | onde: app/chamados/tests/test_resolver_lista_autoridades.py:346
+
+Cura escrita nos três arquivos autorizados. Validação sintática por AST e `git diff --check` concluída. REDs, mutantes, suíte e tempo em produção [nao verificado]. [nao verificado]
+
+### Decisões
+
+| Decisão | Implementação | Teste | [nao verificado]
+|---|---|---|
+| T-1 | Recorte `q_vivas()` comum à lista, competência e gaveta. `app/chamados/juizes.py:2680` | `test_recorte_vivas_exclui_morta_e_conserva_legada_sem_dia` |
+| T-2 | Um carregador mensal compartilhado. Preservada a ordem de julgamento da folha paga. `app/chamados/juizes.py:2779`, `:2805` | `test_blocos_do_mes_recebem_so_as_pessoas_e_dias_das_perguntas` |
+| T-3 | Consulta de presença somente quando ambas as pontas são cobradas, reaproveitando o histórico julgado. `app/chamados/services/resolver_caso.py:366`, `:421` | `test_1_2`, `test_frase_de_uma_ponta_nao_pede_historico_de_batidas` |
+| T-4 | Cobrança de consultas com 1 e 50 pessoas, em um e dois meses. `app/chamados/tests/test_resolver_lista_autoridades.py:346` | `test_custo_da_pagina_e_so_leitura` |
+| T-5 | Cargas locais à consulta e teste de operações SQL somente de leitura. `app/chamados/services/resolver_caso.py:410`, `app/chamados/tests/test_resolver_lista_autoridades.py:388` | `test_custo_da_pagina_e_so_leitura` |
+
+### Conta de consultas
+
+Limites exigidos pelo teste em `app/chamados/tests/test_resolver_lista_autoridades.py:346`.
+
+| Período | 1 pessoa | 50 pessoas |
+|---|---:|---:|
+| Um mês | F + B | F + B |
+| Dois meses | ≤ F + 2B | ≤ F + 2B |
+
+F representa as consultas fixas da página e B as consultas da carga de um bloco. Valores absolutos [nao verificado].
+
+**Exceção tratada:** uma batida posterior a `agora` pode faltar no histórico com corte. A última batida apurável é conferida coletivamente, e somente as pessoas que precisam passam pelo juiz avulso. `app/chamados/services/resolver_caso.py:380`, `app/ponto/turnos.py:3032`.
+
+Perguntas legadas sem dia conservam o julgamento avulso. O limite de consultas para legadas materializadas que exigem testemunhas [nao verificado]. `app/chamados/juizes.py:2702`, `:808`.
+
+### REDs e mutantes
+
+Todos no arquivo `app/chamados/tests/test_resolver_lista_autoridades.py`. Motivos previstos pelo código, execução [nao verificado].
+
+| RED | Linha | Por que falha na BASE | Mutante |
+|---|---:|---|---|
+| A | 243 | Uma carga reúne os três meses. | Restaurar bloco único ou carregar todas as pessoas em cada mês. |
+| B | 267 | A frase de uma ponta provoca leitura avulsa de batidas. | Remover a guarda das duas pontas selecionadas. |
+| C | 68 | O enriquecedor relê o histórico avulso. | Ignorar o mapa carregado ou usar a data civil da batida. |
+| C, histórico ausente | 280 | O avulso recebe também quem cobra uma única ponta. | Enviar todas as pessoas ao avulso. |
+| C, histórico com corte | 297 | O avulso recebe ambas as pessoas. | Suprimir a conferência da batida posterior ao corte. |
+| D | 321 | A pergunta morta chega ao C6. | Retirar `q_vivas()` ou suprimir o julgamento da legada sem dia. |
+| Custo | 346 | Dois meses produzem uma única carga. | Restaurar bloco único ou carregar por pessoa. |
+
+A meta de aproximadamente 1,5 s permanece pendente de medição. [nao verificado]
+
+## 27/12 01:29 · sessao 0f6c9aeac11f · RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER · leitura · origem=Code
+
+RESUMO: verde | proximo: completar o aviso na porta que ja existe | onde: app/ponto/services/ausencia.py:638
+
+## 1. O que a tela diz hoje
+
+### Painel de ausências
+
+| Porta | Recusa literal | O que falta |
+|---|---|---|
+| Criar | `Ja existe <tipo> em <início>[ ate <fim>]. Procure o DP para corrigir.` | Número, situação, documento e orientação própria para o admin. `app/ponto/services/ausencia.py:638–642` |
+| Criar reabrindo uma rejeitada | `Ja existe <tipo> em <início>[ ate <fim>]. Procure o DP para corrigir.` | As mesmas lacunas. `app/ponto/services/ausencia.py:599–603` |
+| Editar | `Nao salvou: Sobrepoe a ausencia #<número> (<tipo>, <dd/mm>). Cancele ou corrija a outra antes de salvar.` | Ano, fim, situação e documento. `app/ponto/services/ausencia.py:815–822` · `app/ponto/views.py:3046–3050` |
+| Estender | A mesma mensagem da edição. | A extensão usa o campo Dias corridos da edição existente. `app/templates/ponto/partials/painel_ausencia.html:145–174` |
+| Criar, duplicidade barrada pela constraint | `Ja existe <tipo> em <dd/mm/aaaa>. Procure o DP para corrigir.` | Identificação da linha existente e orientação concreta. `app/ponto/services/ausencia.py:737–751` |
+
+A edição já mantém o formulário aberto, preserva os campos digitados e marca a data em vermelho. Essa parte está pronta. `app/templates/ponto/ausencias.html:251–280`
+
+### Aprovação individual
+
+A aprovação atualmente julga estado, documento e período parcial. Ela não possui veto de sobreposição. `app/ponto/services/ausencia.py:1260–1306`
+
+| Recusa literal | Avaliação |
+|---|---|
+| `Anexo com tipo que desconta (<tipo>): reclassifique em Corrigir ou confirme que e falta mesmo.` | Explica motivo e saída. Falta identificação do registro e confirmação disponível na tela. `app/ponto/services/ausencia.py:943–948` |
+| `<tipo> sem documento anexado: peca o arquivo ao colaborador ou confirme a aprovacao sem lastro.` | Explica motivo e saída. A confirmação depende da permissão da porta e do estado. `app/ponto/services/ausencia.py:954–961` |
+| `A ausência #<número> mudou para «<situação>». Reabra o painel e confira antes de tentar novamente.` | **Pronta.** Identifica o registro, o motivo e o próximo ato. `app/ponto/services/ausencia.py:1142–1145` |
+| `Periodo invalido: informe inicio e fim (HH:MM).` | **Pronta.** `app/ponto/views.py:2819` |
+| `Periodo invalido: inicio e fim iguais.` | Falta orientar a corrigir os horários. `app/ponto/services/ausencia.py:1248` |
+| `So ausencia PARCIAL tem periodo.` | Falta orientar a retirar os horários. `app/ponto/services/ausencia.py:1250` |
+
+### Aprovação em lote
+
+A mensagem é composta por estas frases:
+
+- `<N> ausência(s) aprovada(s).` — `app/ponto/views.py:2410`
+- `<N> recusada(s): <primeira recusa>` — `app/ponto/views.py:2412`
+- `<N> bloqueada(s): anexo com tipo que desconta - aprovar uma a uma (Corrigir ou confirmar).` — `app/ponto/views.py:2414`
+- `<N> não encontrada(s) ou já decidida(s).` — `app/ponto/views.py:2416`
+
+**Achado:** o lote descarta o texto original do gate. Uma ausência sem documento pode receber a explicação de que tem anexo com tipo que desconta. Também perde a identificação individual das bloqueadas e das demais recusadas. `app/ponto/views.py:2388–2417`
+
+### Gaveta da Resolver, fio e calendário
+
+| Porta | Comportamento atual |
+|---|---|
+| Gaveta da Resolver | `Abrir a lista de ausências`. Encaminha à lista filtrada. A decisão acontece nas portas do painel. `app/chamados/views_resolver.py:107–123` · `app/chamados/services/resolver.py:206–216` |
+| Fio do chamado de ausência | `A validacao acontece na tela de ausencias. Este chamado encerra sozinho quando voce decidir.` O botão abre o registro existente. **Pronta como encaminhamento.** `app/templates/chamados/detalhe_local.html:208–219` · `app/chamados/views.py:1630–1655` |
+| Calendário, abrir ausência | O chip abre o registro existente. Usa as mesmas portas de edição e aprovação. `app/templates/colaboradores/partials/_calendario_grade.html:110` |
+| Calendário, Resolver dia | `Nao foi possivel resolver -- <dd/mm>: ausencia: Ja existe <tipo> em <início>[ ate <fim>]. Procure o DP para corrigir.` Faltam número, situação, documento e ação concreta. `app/ponto/services/veredito_celula.py:620–630` · `app/ponto/views.py:3669` |
+| Calendário, Resolver em lote | `Lote (<veredito>): <N> dia(s) resolvido(s), <N> recusado(s): <falhas>`. Herda o texto da criação e limita a apresentação das falhas. `app/ponto/views.py:3673–3677` |
+| Estender afastamento | `Lancar ou corrigir a ausencia de afastamento`. Encaminha à lista de ausências. `app/escala/services/cadastro_realidade.py:825–828` |
+| Copiloto, prévia | `Nao da para lancar assim: ja existe <tipo> em <dd/mm/aaaa>.` Faltam número, fim, situação, documento e ação. `app/ponto/services/checar_ausencia.py:36–38` · `app/core/views_ia.py:952–962` |
+| Copiloto, confirmação | `Nao lancou: <texto da exceção>`. Herda a recusa da criação. `app/core/views_ia.py:1016–1021` |
+
+O fio também tem uma materialização de declarações que usa `retornar_mesmo_tipo`. Esse contrato permite tipos diferentes no mesmo dia e deve ser preservado. `app/chamados/services/materializacao.py:1131–1139` · `app/ponto/services/ausencia.py:607–623`
+
+## 2. De onde sai a recusa
+
+**O juiz já entrega a outra ausência inteira.**
+
+- `ausencias_sobrepostas` devolve as linhas não rejeitadas que intersectam o período. `app/ponto/turnos.py:2946–2977`
+- A criação escolhe a linha que efetivamente veta pelo `linha_que_veta`. A absolvição de falta justificada continua valendo. `app/ponto/precedencia.py:136–178` · `app/ponto/services/ausencia.py:622–642`
+- A edição usa a última linha do juiz plural, excluindo o próprio registro. `app/ponto/turnos.py:2980–2994` · `app/ponto/services/ausencia.py:815`
+
+**Os fatos são perdidos na montagem da exceção.** `AusenciaInvalida` guarda a mensagem e o código. Não guarda a ausência que provocou o veto. `app/ponto/services/ausencia.py:59–72`
+
+Os leitores já transportam esse texto:
+
+- Criação reexibe a página com `str(e)`. `app/ponto/views.py:2603–2604`
+- Edição acrescenta `Nao salvou:` e entrega o campo culpado. `app/ponto/views.py:3033–3050`
+- Aprovação individual entrega `str(e)`. `app/ponto/views.py:2852–2854`
+- O envelope apresenta a mensagem Django ou o `HX-Trigger` do toast. `app/core/respostas.py:179–205`
+- Calendário acrescenta `ausencia:` à mesma exceção. `app/ponto/services/veredito_celula.py:629–630`
+
+### Censo atualizado
+
+**11 códigos nomeados, mais o código vazio.**
+
+| Código | Orientação ao admin | Fonte |
+|---|---|---|
+| `efeito_invalido` | Ausente | `app/ponto/services/ausencia.py:80` |
+| `suprime_parcial` | Ausente | `app/ponto/services/ausencia.py:82–83` |
+| `tipo_invalido` | Ausente | `app/ponto/services/ausencia.py:102` |
+| `tipo_sem_faixa` | Ausente | `app/ponto/precedencia.py:96–109` |
+| `tipo_nao_parcial` | Presente | `app/ponto/services/ausencia.py:85–88` |
+| `ferias_derivada` | Presente, encaminha à Gestão de Férias | `app/ponto/services/ausencia.py:148–176` |
+| `origem_invalida` | Ausente, contrato interno de agendamento | `app/ponto/services/ausencia.py:459–460` |
+| `sobreposicao` | Incompleta, varia conforme a causa | `app/ponto/services/ausencia.py:600–642,697,751,822` |
+| `estado_mudou` | Presente | `app/ponto/services/ausencia.py:1142–1145` |
+| `gate_aprovacao` | Presente | `app/ponto/services/ausencia.py:943–961,1289` |
+| `motivo_obrigatorio` | Presente | `app/ponto/services/ausencia.py:1562` |
+| Vazio | Misto | `app/ponto/services/ausencia.py:705,1246–1250,2048–2052` |
+
+**Resultado:** quatro códigos nomeados das portas administrativas carecem inteiramente de orientação. Somando `sobreposicao` e o código vazio, seis valores têm pelo menos uma mensagem insuficiente. A incidência real dessas recusas em produção está [nao verificado].
+
+## 3. Menor conserto
+
+Uma função de apresentação textual que receba **a linha já escolhida pelo juiz**, usada na criação, reabertura, edição, veto de precedência e prévia do copiloto. `app/ponto/services/ausencia.py:599,638,815` · `app/ponto/precedencia.py:546` · `app/ponto/services/checar_ausencia.py:36`
+
+Formato proposto, com valores ilustrativos:
+
+> Sobreposição com a ausência #5209 — Atestado — DD/MM/AAAA a DD/MM/AAAA — situação: \<estado\> — documento: \<sim/não\>. Abra a ausência #5209 em Ausências, confira o documento e corrija as datas ou cancele o lançamento repetido, se for o caso.
+
+Os valores reais de #5209 e #5210, inclusive qual registro vetou qual, estão [nao verificado].
+
+O formatador lê número, tipo vigente, datas, situação e presença de documento próprio ou referenciado. Para fim nulo, respeita a semântica existente de dia único ou período aberto. `app/ponto/models.py:694–710,756,806` · `app/ponto/catalogo/ausencias.py:303` · `app/ponto/turnos.py:2973–2976` · `app/templates/ponto/ausencias.html:173–174`
+
+Há duas ressalvas:
+
+- A mesma recusa `sobreposicao` também representa folga lançada e falta em dia sem jornada. Essas causas devem conservar suas explicações próprias. `app/ponto/precedencia.py:597–628`
+- A constraint pode recusar sem uma linha fornecida pelo juiz. Nesse caminho, informar a duplicidade pela chave comprovada e orientar abrir a lista. Os demais fatos ficam desconhecidos enquanto não houver identificação segura do registro. `app/ponto/services/ausencia.py:737–751`
+
+### Ações disponíveis
+
+| Ação pedida | Porta existente |
+|---|---|
+| Abrir a outra | Sim. `?registro=<pk>` já abre o registro no drawer. `app/ponto/views.py:2221–2224` · `app/templates/ponto/ausencias.html:203–221` |
+| Corrigir datas | Sim. `Editar` e `Salvar alteracoes`. `app/templates/ponto/partials/painel_ausencia.html:145–174` |
+| Rejeitar como repetida | Existe `Rejeitar` para ausência aberta e `Cancelar selecionadas` para cancelamento. Uma ação específica de duplicidade está [nao verificado]. `app/templates/ponto/partials/painel_ausencia.html:344–350` · `app/templates/ponto/ausencias.html:123–124` |
+| Aprovar como está | O POST individual já aceita `confirmar_desconto=1`. O formulário atual carece desse botão de confirmação. A aprovação de quem aguarda documento permanece barrada pelo estado. `app/ponto/views.py:2790–2806` · `app/templates/ponto/partials/painel_ausencia.html:322–343` · `app/ponto/services/ausencia.py:1276–1289` |
+
+Para o recorte de **só aviso**, orientar o uso dessas ações existentes pelo texto. Os leitores atuais exibem a recusa como texto simples. Tornar ações clicáveis dentro da recusa exigiria alteração adicional dos leitores. `app/templates/ponto/lancar_ausencia.html:9` · `app/templates/ponto/ausencias.html:272,318–321`
+
+## 4. Tamanho e cruzamento
+
+| Arquivo | Alteração estimada |
+|---|---|
+| `app/ponto/services/ausencia.py:599,638,815` | Formatador comum e substituição das frases. 25–40 linhas. |
+| `app/ponto/precedencia.py:546` | Consumir o mesmo formatador. 5–10 linhas. |
+| `app/ponto/services/checar_ausencia.py:36` | Completar a prévia. 2–4 linhas. |
+| `app/ponto/views.py:2388–2417` | Preservar identificação e motivo real das recusas do lote. 10–20 linhas. |
+
+Estimativa total de 42–74 linhas de produto, mais os testes [nao verificado]. [nao verificado]
+
+### Testes existentes [nao verificado]
+
+| Teste | O que cobre e deve ganhar | [nao verificado]
+|---|---|
+| `app/ponto/tests/test_p2_sobreposicao_ausencia.py:43–66` | Sobreposição recusada e casos permitidos. Passar a exigir os fatos completos na mensagem. |
+| `app/ponto/tests/test_aus_salvar_erro.py:43–78` | Número, data, campo culpado e formulário aberto. Acrescentar período inteiro, situação e documento. |
+| `app/ponto/tests/test_bo_atestado_range_absolve_tudo.py:108–143,166–191` | Escolha da linha efetivamente vetante, reabertura e constraint. Preservar a escolha. |
+| `app/ponto/tests/test_veredito_view.py:127,164,194,250` | Resolver dia e lote pelo calendário. Acrescentar recusa factual. |
+| `app/ponto/tests/test_gate_anexo_desconta.py:32–38` | Aprovação com confirmação. Preservar. |
+| `app/ponto/tests/test_exige_doc_colab.py:21–47` | Gate de ausência sem documento. Preservar. |
+| `app/ponto/tests/test_lost_update_ausencia_c16.py:55–77` | Recusa emitida fora do atomic, rollback e mensagem. Preservar. |
+| `app/ponto/tests/test_ausencia_lote_honesto.py:27–37` | Resultado de lote parcial. Acrescentar identificação e motivo real. |
+| `app/ponto/tests/test_bug107_justificar_falta.py:106–113,152–157` | Orientação ao colaborador para procurar o DP. Preservar essa orientação. |
+
+### Obras em voo
+
+O recorte proposto não inclui nenhum dos arquivos informados como pertencentes às cinco obras em voo. A Resolver e o fio já encaminham às portas existentes. `app/chamados/views_resolver.py:107–123` · `app/chamados/views.py:1630–1655`
+
+LOST-UPDATE-AUSENCIA e DP-LOTE-SEM-TRAVA constam como pousadas na documentação da cópia. `app/docs/RELATO.md:11751–11754`
+
+## 5. Entrada de obra
+
+- **Já faz?** Parcialmente. O juiz já identifica a linha. A edição já mostra seu número. `app/ponto/turnos.py:2946–2977` · `app/ponto/services/ausencia.py:815–822`
+- **Cabe em aviso simples?** Sim. A entrada de 23/12 determina expressamente completar a mensagem existente, sem obra própria. `app/docs/BACKLOG.md:833`
+- **Quanto afeta?** Há um caso nominal registrado. Quantidade de pessoas, dias, minutos e valores exportados afetados [nao verificado]. `app/docs/BACKLOG.md:833` · `CLAUDE.md:263–269`
+- **Depende de juiz em obra?** Nenhuma alteração no juiz de sobreposição é necessária. `app/ponto/turnos.py:2946–2994`
+- **Teto proposto:** uma fatia de aviso, uma volta de verificação, até 80 linhas de produto em quatro arquivos. Estourado o teto, reduzir à mensagem factual de sobreposição. `CLAUDE.md:270–285`
+
+## 6. Pedido de construção pronto
+
+**COMPLEMENTO DE AVISO — RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER**
+
+Entrada autorizada pela fila de 23/12. Sem obra própria. `app/docs/BACKLOG.md:833`
+
+**ARQUIVOS**
+
+- `app/ponto/services/ausencia.py:599,638,815`
+- `app/ponto/precedencia.py:546`
+- `app/ponto/services/checar_ausencia.py:36`
+- `app/ponto/views.py:2388–2417`
+- Testes existentes abaixo. [nao verificado]
+
+**DECISÕES**
+
+1. Um formatador recebe a ausência que o juiz já selecionou.
+2. Mostrar número, tipo vigente, período inteiro, situação e documento.
+3. Explicar a sobreposição e orientar abrir o registro, conferir e corrigir datas ou usar a rejeição/cancelamento existente.
+4. Conservar a orientação adequada ao colaborador.
+5. No lote, identificar cada recusa com seu motivo real.
+6. Na constraint sem linha identificada, informar a duplicidade comprovada e como conferir.
+7. Preservar as recusas por folga, escala, estado, documento e férias, cada qual com sua causa.
+
+**LEITORES:** criação, edição, aprovação, lote, calendário, fio e copiloto pelos envelopes atuais. `app/ponto/views.py:2603,2852,3046,3669`
+
+**ESCRITORES:** `criar_ausencia`, `editar_ausencia_registro` e `decidir`. Preservar transações e escritas atuais. `app/ponto/services/ausencia.py:388,793,1260`
+
+**RED — casos previstos por leitura, execução [nao verificado]**
+
+| RED | Por que cai hoje | Defeito a plantar |
+|---|---|---|
+| Criar sobre atestado multidia | Faltam número, estado e documento. `test_p2_sobreposicao_ausencia.py:43` | Omitir situação ou fim |
+| Editar/estender sobre outra ausência | Mostra somente dia/mês. `test_aus_salvar_erro.py:43` | Omitir fim ou documento |
+| Falta absolvida e atestado vetante | Mensagem não identifica o número do verdadeiro veto. `test_bo_atestado_range_absolve_tudo.py:108` | Exibir a falta no lugar do atestado |
+| Resolver dia pelo calendário | Herda recusa incompleta. `test_veredito_view.py:250` | Voltar a entregar texto sem fatos |
+| Lote com ausência sem documento | Troca a causa por anexo com desconto. `app/ponto/views.py:2389–2414` | Descartar novamente a frase do gate |
+| Prévia do copiloto | Informa apenas tipo e início. `app/ponto/services/checar_ausencia.py:36–38` | Voltar à frase antiga |
+
+**PROIBIDO:** novo juiz, nova conta de sobreposição, novo escritor, nova rota, mudança de permissões, estados, absolvições, travas ou regras de aprovação. `app/docs/LEIS.md:59–65`
+
+**PRONTO:** mesma decisão das portas, recusa com fatos e orientação concreta, REDs demonstrados e teto respeitado.
+
+## 7. Pergunta de lei
+
+**Zero.**
+
+- L-001 e L-002 determinam cura na origem e autoridade única. `app/docs/LEIS.md:59–60`
+- L-003 e L-004 determinam medição e respeito ao alcance do aval. `app/docs/LEIS.md:61–62`
+- ENTRADA-DE-OBRA privilegia o aviso existente e exige teto. `CLAUDE.md:259–285`
+- O aval específico manda explicar os fatos e as ações sem novo predicado. `app/docs/CORTES.md:688`
+
+A identidade Git desta cópia com o hash informado está [nao verificado]. A leitura foi concluída sem construir ou executar testes. [nao verificado]
+
+## 27/12 01:28 · sessao 855b3d7fb3d4 · - · - · origem=Ronald (tmux)
+
+- **Gaveta Resolver:** somente leitura. O botão “Abrir a lista de ausências” encaminha à lista filtrada, e “Abrir o atendimento” encaminha ao fio. Não há recusa própria de criação ou aprovação. `app/chamados/views_resolver.py:107-123`, `app/chamados/services/resolver.py:206-216`, `app/templates/chamados/partials/_resolver_pessoa.html:43`.
+- **Fio do chamado:** “Abrir registro e validar →”, seguido de “A validacao acontece na tela de ausencias. Este chamado encerra sozinho quando voce decidir.” O redirecionamento usa `?registro=<id>`. A publicação “Decidir ausência” também abre o painel existente, em modo somente decisão. `app/templates/chamados/detalhe_local.html:208-219`, `app/chamados/views.py:1630-1655`, `app/chamados/services/tarefa_do_dia.py:945-947`, `app/ponto/views.py:2104-2105`.
+- **Calendário:** o chip abre a ausência existente. A ação “Justificado” ou “Não trabalhou (falta)” cria diretamente através de `criar_ausencia`. A recusa individual é “Nao foi possivel resolver -- `<dd/mm>`: ausencia: Ja existe `<tipo>` em `<data>`[ ate `<fim>`]. Procure o DP para corrigir.” No lote, “Lote (`<veredito>`): `<N>` dia(s) resolvido(s), `<N>` recusado(s): `<falhas>`”. Faltam número, situação, documento e orientação concreta. `app/templates/colaboradores/partials/_calendario_grade.html:110,155-159`, `app/templates/ponto/partials/_veredito_dia.html:47-60`, `app/ponto/services/veredito_celula.py:620-633`, `app/ponto/services/ausencia.py:635-642`, `app/ponto/views.py:3641-3642,3669-3677`.
+- **Estender:** a edição já oferece data inicial, dias corridos e período indeterminado. A recusa é “Nao salvou: Sobrepoe a ausencia #`<pk>` (`<tipo>`, `<dd/mm>`). Cancele ou corrija a outra antes de salvar.” Faltam ano, fim, situação e documento. `app/templates/ponto/partials/painel_ausencia.html:145-174`, `app/ponto/views.py:2992-3024,3046-3050`, `app/ponto/services/ausencia.py:810-839`. Outra porta autônoma para extensão [nao verificado].
+- **Copiloto:** “Nao da para lancar assim: ja existe `<tipo>` em `<dd/mm/yyyy>`.” A confirmação usa `criar_ausencia`, devolvendo “Nao lancou: `<erro>`”. Para a prévia herdar o conserto, ela deve consumir o mesmo formatador textual, com a linha que já seleciona. `app/ponto/services/checar_ausencia.py:35-48`, `app/core/views_ia.py:952-962,1007-1021`.
+- **Fio por materialização da declaração:** usa `retornar_mesmo_tipo`, que preserva seu contrato sem veto pela sobreposição de tipos diferentes. Recusas eventuais atravessam catálogo e mensagens do fio; o motivo persistido tem limite de 240 caracteres. `app/chamados/services/materializacao.py:1131-1139,1170-1178,1970-1971,1997-2003`, `app/ponto/services/ausencia.py:607-623,691-699`, `app/chamados/models.py:3169`, `app/chamados/catalogo/recusa.py:92-107`.
+
+Testes das portas indiretas: `app/chamados/tests/test_resolver.py:136,467,482`, `app/ponto/tests/test_chamado_ausencia_botao.py:40,47,53`, `app/ponto/tests/test_veredito_view.py:51,127,164,194,242,250,264`. RED novo sugerido para recusa factual em “Justificado” individual e em lote. Execução [nao verificado].
+
+## 27/12 01:27 · sessao 3ea7739e99f9 · - · - · origem=Ronald (tmux)
+
+- **Entrada:** `app/docs/BACKLOG.md:833` manda completar a mensagem na porta existente, sem obra independente. O aval original está em `app/docs/CORTES.md:688`.
+- **Teto:** uma fatia, uma volta proposta. A lei exige teto escrito, sem número universal. `CLAUDE.md:270-285`; `app/docs/CORTES.md:1051`.
+- **Permissão:** o proibido antigo sobre todo `app/ponto/` deixou de valer. Os arquivos ordinários de serviço, views e testes estão permitidos ao construtor em cópia autorizada. `CLAUDE.md:328-335`; `bin/codex_pergunta.sh:328-339,963`.
+- **RED criação:** enriquecer as verificações existentes para exigir número, tipo, período inteiro, situação, documento e orientação, mantendo a ausência recusada fora da base. `app/ponto/tests/test_p2_sobreposicao_ausencia.py:43-66`.
+- **RED edição:** completar a fixture e a mensagem, preservando `X-Campo-Erro` e a interrupção do recarregamento. `app/ponto/tests/test_aus_salvar_erro.py:43-78`.
+- **Preservar gate e concorrência:** `app/ponto/tests/test_exige_doc_colab.py:21-47`; `app/ponto/tests/test_gate_anexo_desconta.py:32-38`; `app/ponto/tests/test_lost_update_ausencia_c16.py:55-77`; `app/ponto/tests/test_lost_update_ausencia_c5.py:120-138`.
+- **Preservar reabertura da mesma linha:** `app/ponto/tests/test_a4_estados_com_porta.py:324-366`.
+- **Pergunta de lei:** nenhuma. L-001, L-002, L-003 e L-004 respondem origem, autoridade única, medição e alcance do aval. `app/docs/LEIS.md:59-62`. Impacto produtivo [nao verificado].
+
+## 27/12 01:27 · sessao 24a22206464a · - · - · origem=Ronald (tmux)
+
+O aviso textual pode ser completado nas portas existentes que efetivamente recusam sobreposição, preservando a escolha do registro pelo juiz atual (`app/ponto/services/ausencia.py:599`, `:638`, `:815`; `app/ponto/precedencia.py:546`).
+
+A aprovação individual não possui veto de sobreposição. Acrescentá-lo mudaria a regra vigente (`app/ponto/services/ausencia.py:1260–1306`).
+
+Há **11 códigos nomeados e o código vazio**. Quatro códigos nomeados têm mensagens sem orientação explícita nas portas administrativas: `efeito_invalido`, `suprime_parcial`, `tipo_invalido` e `tipo_sem_faixa`. `origem_invalida` depende de parâmetro interno de agendamento. O código `sobreposicao` traz orientação genérica ou incompleta. O código vazio apresenta mensagens distintas, algumas insuficientes (`app/ponto/services/ausencia.py:70–112`, `:458–460`, `:600–642`, `:819–822`, `:1246–1250`).
+
+Os testes existentes mais diretamente aplicáveis são `app/ponto/tests/test_p2_sobreposicao_ausencia.py:43`, `app/ponto/tests/test_aus_salvar_erro.py:43`, `app/ponto/tests/test_bo_atestado_range_absolve_tudo.py:108` e `app/ponto/tests/test_bug107_justificar_falta.py:106`. A última prova exige preservar a orientação ao colaborador de procurar o DP.
+
+A constraint de duplicidade conserva uma recusa própria, sem registro selecionado. A mensagem precisa reconhecer essa limitação enquanto preserva o HTTP 409 e a limpeza do anexo (`app/ponto/services/ausencia.py:735–751`; `app/ponto/tests/test_lost_update_ausencia_c5.py:247–278`).
 
 ## 27/12 01:19 · sessao 13b2ebe26ea1 · FOLHA-GESTAO-ETAPA-2 · construtor · origem=Code
 
@@ -801,306 +1099,4 @@ Nenhuma. O corte Ronald tem autoridade expressa para decidir ordem, escopo e sob
 - Auditoria de 30 dias de Reavaliar, medidas reais e provas executadas [nao verificado].
 - Registro do corte de 27/12 nos arquivos vivos e demais documentos posteriores à cópia [nao verificado].
 
-## 27/12 00:44 · sessao f3222f3763fa · GESTAO-DE-CAMPO-PAGINA-UNICA · construtor · origem=Code
-
-RESUMO: verde | bloqueia 0 | proximo: Code certificar RED-CERTO, mutantes e suite | onde: app/core/views_painel_campo.py:109
-
-### Decisões do lote 5
-
-- **Endereço:** praça e estado passam por `filtro.ler`. Praça ausente do universo da página equivale a Todas as praças. `app/core/views_painel_campo.py:109-119`
-- **Lado:** busca ou praça escolhida desabilita os botões de lado e preserva a escolha anterior. `app/templates/core/partials/_supervisores_script.html:49,309`
-- **Releitura:** os chamadores aguardam o resultado da leitura mais recente, incluindo eventual falha. `app/templates/core/partials/_supervisores_script.html:189-225,404-407`
-- **Posto reativado:** acrescentado o teste pelas rotas existentes, cobrindo a linha vermelha, a recusa, a ligação de conta e Excluir. `app/core/tests/test_supervisao_campo.py:544`
-- **Caso de origem:** roteiro integrado nas duas cascas, a 1366 e 1920, com 13 conferências de largura por percurso, pedidos conferidos e Histórico aberto na mesma página. `app/core/tests/test_smoke_supervisao_campo.py:126-180,675`
-- **Prazo do navegador:** o congelamento do dia é suspenso durante a execução do Chromium. `app/core/tests/test_smoke_supervisao_campo.py:442-453`
-
-### RED-CERTO — defeitos a plantar
-
-| Regra | Trecho correto → mutante | Teste que deve reprovar | [nao verificado]
-|---|---|---|
-| Normalização da praça | `entradas.get('praca', '')` → valor cru de `request.GET` | `app/core/tests/test_smoke_supervisao_campo.py:579` |
-| Praça ausente | Conferir `praca_id in pracas` → aceitar qualquer praça | `app/core/tests/test_smoke_supervisao_campo.py:579` |
-| Normalização do estado | `entradas.get('estado')` → estado cru | `app/core/tests/test_smoke_supervisao_campo.py:579` |
-| Lado durante busca ou praça | `botao.disabled = buscando` → `botao.disabled = false` | `app/core/tests/test_smoke_supervisao_campo.py:517,556` |
-| Releitura ultrapassada | Retornar `pendente.resultado` → retornar ao terminar a requisição própria, mesmo ultrapassada | `app/core/tests/test_smoke_supervisao_campo.py:800` |
-| Aviso da releitura | Preservar o aviso completo da gravação → permitir que o evento o sobrescreva | `app/core/tests/test_smoke_supervisao_campo.py:800` |
-| Posto reativado, prova adicional | Recusar pelo motivo de conta → retirar a recusa em `estrutura.py:233-236` | `app/core/tests/test_supervisao_campo.py:544` |
-| Caso integrado | Excluir pela linha com destino vazio → utilizar o destino selecionado no quadro inferior ou suprimir a abertura do Histórico | `app/core/tests/test_smoke_supervisao_campo.py:675` |
-
-Os três REDs foram escritos antes dos respectivos consertos. Execução dos REDs, verdes e mutantes **[nao verificado]**.
-
-### Testes mudados [nao verificado]
-
-| Arquivo | Teste | [nao verificado]
-|---|---|
-| `app/core/tests/test_smoke_supervisao_campo.py:517` | Busca pelos dois lados e Com gente |
-| `app/core/tests/test_smoke_supervisao_campo.py:556` | Praça e recuperação do lado escolhido |
-| `app/core/tests/test_smoke_supervisao_campo.py:579` | Normalização dos endereços antigos |
-| `app/core/tests/test_smoke_supervisao_campo.py:675` | Caso de origem inteiro |
-| `app/core/tests/test_smoke_supervisao_campo.py:800` | Releituras sobrepostas, sucesso, falha e ordem invertida |
-| `app/core/tests/test_supervisao_campo.py:544` | Posto reativado com dono sem conta |
-| `app/core/tests/test_painel_campo_postos.py:35,59` | Conferência do número de turno pelo texto renderizado |
-
-### Censo de órfãos — L-111
-
-**Retirados no diff**
-
-- `data-em-turno-total`, duplicação consumida exclusivamente pelos testes. A conferência passou ao número efetivamente exibido. `app/templates/core/partials/_supervisores_quadros.html:80-83`, `app/core/tests/test_painel_campo_postos.py:30-47`
-- Textos antigos que descreviam quatro quadros dentro da aba Supervisores. `app/core/tests/test_smoke_supervisao_campo.py:1`, `app/core/tests/test_supervisao_campo.py:1`
-
-**Fora dos arquivos autorizados**
-
-- `data-nome` na linha de escolha de pessoas perdeu seu leitor de produção com a retirada do arrastar colaboradores. Ainda possui leitores de teste. `app/templates/core/partials/_supervisores_pessoas.html:3`, `app/core/tests/test_supervisao_campo.py:155,159`
-- `gente.q`, contexto sem consumidor identificado, já existente antes da obra. `app/core/views_supervisao_campo.py:124`
-- `data-por-pessoa` e `data-efeitos`, marcadores sem leitor identificado, também anteriores à obra. `app/templates/core/partials/_painel_campo_dia.html:32-33`
-
-### Verificação
-
-- Sintaxe AST dos quatro arquivos Python modificados e `git diff --check` conferidos.
-- Chromium, Ruff, suíte, mutantes e desempenho **[nao verificado]**. [nao verificado]
-- Contas livres por perfil em produção **[nao verificado]**.
-
-LEI-AKITA: origem=app/core/views_painel_campo.py:109 e app/templates/core/partials/_supervisores_script.html:201, testemunha=app/core/filtro.py:68, RED=app/core/tests/test_smoke_supervisao_campo.py:517,579,800, quem-mais-le=app/templates/core/partials/_supervisores_script.html:189,405, juizes novos=0, padrao=Single Source of Truth.
-
-## 27/12 00:36 · sessao 8685faff72ac · CENTRAL-DE-ACAO-LISTA · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 18 | proximo: estudo da gaveta após seu pouso e contrato da comparação horária | onde: .claude/skills/fila-e-dossie/SKILL.md:34
-ITENS: 1 verde | 2 verde | 3 verde | 4 verde [nao verificado]
-
-### DIVERGENCIA
-
-Nenhuma regra viva contrariada sem dispensa expressa nos textos conferidos. CLAUDE.md:13-31; app/docs/PLANO-PADROES.md:10-11; app/docs/LEIS.md:71,96,144.
-
-### OBSERVACAO
-
-- **O1 — Item (1).** A matriz única respeita «TESTEMUNHA LE, NAO RECALCULA» e «UM ESCRITOR POR ESTADO». O escritor deve consumir as autoridades existentes e compartilhar a função de apresentação. CLAUDE.md:14-28; app/docs/CORTES.md:2145-2149.
-- **O2 — Item (1), JSON.** `RetratoFolha.linhas` já guarda resultados por pessoa, sem nome, com escritor único e reconstrução pelo lavrador. `DiaPago.detalhe` acompanha versões do motor e DNA. A matriz deve carregar fonte, versão dos juízes e comando de reconstrução. app/folha/models.py:317-390; app/ponto/models.py:377-385; app/docs/PLANO-PADROES.md:11,28-34.
-- **O3 — Item (1)b, saúde.** O HAIKU-OPERADOR-PERGUNTA-V2 já manda literalmente «tipo, dias, situacao e se tem documento; nunca CID, texto medico ou o documento». O aval repete esse limite. app/docs/CORTES.md:2128.
-- **O4 — Item (1)b, texto livre.** SOMBRA-MASCARA-2 exige mascarar respostas, descrições e strings dentro de JSON. O aval é mais restritivo ao excluir completamente a resposta livre da projeção. Inventariar o JSON novo na máscara e no selo, inclusive coordenadas eventualmente copiadas. bin/sombra_regras_pessoais.py:1-15,82-86,146-166; bin/sombra_selo_pessoal.py:74-96.
-- **O5 — Item (2).** Em x_3, seção 1, trocar «última resposta» armazenada por referência à `PerguntaDisputa` e `respondida_em`. Conservar o juiz da resposta válida, a ordenação e a associação ao chamado. Buscar a fala em lote, na leitura autorizada. app/chamados/services/resolver.py:135-157; app/docs/LEIS.md:153.
-- **O6 — Item (3), grade.** A duração orçada é p95 de sete dias × 1,5, piso de 30 s, prevalecendo a medida sobre a declaração inicial. O selo B6 verifica sobreposição de horários fixos, inclusive listas de horas, empresas e dias comuns. app/config/crons.py:117-168; app/config/orcamento_cron.py:67-112; app/chamados/tests/test_contract_crons.py:354-375,426-443.
-- **O7 — Item (3), janelas.** Calculadas pela grade e pelas durações da cópia, para início de corrida de pelo menos 30 s, considerando todos os dias da semana. app/config/crons.py:327-827; app/config/crons_duracao.json:11-105; app/config/orcamento_cron.py:67-112.
-  - 00h → minutos 00–11; 01h e 02h → nenhum; 03h → 33–59; 04h → 00–24, 26–29, 31, 33, 40, 43–59.
-  - 05h → 00–01, 33–34, 39–44, 46, 48–49, 52–59; 06h → 04, 08–14, 25; 07h → 09, 38, 51; 08h → 26.
-  - 09h → 10–59; 10h–23h → qualquer minuto, exceto 18:47. Mesmas fontes de O7.
-- **O8 — Item (3), encaixe possível.** Minuto 52 nas horas 03, 04, 05 e 09–23 comporta teto declarado de 480 s perante B6. São 18 oportunidades diárias. A duração real precisa ser medida. app/config/crons.py:487,712,818; app/config/crons_duracao.json:27,91.
-- **O9 — Item (3), limites do selo.** Hora `*` escapa da verificação de sobreposição B6. O contrato precisa registrar também os horários impedidos pela grade, sem aproveitá-los como comparação concluída. app/config/orcamento_cron.py:67-82.
-- **O10 — Item (3), manhã.** O bloco diário é derivado automaticamente, incluindo encadeados. A janela 06:00–07:30 protege especificamente a admissão concorrente do Codex. A comparação deve atravessar o bloco da manhã, comprovando igualdade também depois dele. app/config/crons.py:2067-2113; .claude/skills/codex-e-agentes/SKILL.md:53-55.
-- **O11 — Item (3), ensaio.** Existem `logs/sombra.lock` e a marca `logs/crons_em_curso/sombra.sh_-.*`. São sinais do host, cobrindo respectivamente a trava da sombra e a corrida agendada. bin/sombra_trava.sh:16-28; bin/cron_run.sh:9-10; app/docs/INFRA.md:71.
-- **O12 — Item (3), bateria.** A bateria roda por `suite_impacto_host.sh`. Sinal dedicado de bateria em curso acessível pelo container [nao verificado]. A trava da suite tem outra finalidade. bin/volta_intermediaria.sh:16-19; bin/suite_impacto_host.sh:16-55; bin/trava_teste.sh:21.
-- **O13 — Item (3), pouso.** `/tmp/cadeia.lock` indica ocupação da árvore. `deploy.stamp` registra publicação concluída. Sinal exclusivo de pouso em curso [nao verificado]. bin/trava.sh:6,64; bin/deploy.sh:408-419.
-- **O14 — Item (3), saída mínima.** Aproveitar a trava da sombra e expor sinais de atividade dos produtores ao comando pelo bind-mount existente, completando bateria e pouso. Registrar motivo do pulo e proteger contra início concorrente dessas operações. Eventual instrumento de host exige contrato e pouso próprio. app/docs/INFRA.md:35; .claude/skills/fila-e-dossie/SKILL.md:36; .claude/skills/raias-e-pouso/SKILL.md:48.
-- **O15 — Item (3), fotografia e relógio.** Há precedente exato de `REPEATABLE READ, READ ONLY`, utilizando `CURRENT_TIMESTAMP` da mesma transação. L-128 exige relógio recebido da borda. app/chamados/management/commands/medir_ramo_slot_celula.py:264-279; app/docs/PLANO-PADROES.md:97-103.
-- **O16 — Item (3), contagem e paradas.** Contar diferenças antes da recomposição, separar pendentes pelo identificador do aviso e corrigir pelo escritor único. O cron deve declarar papel `lavra`. Três erros consecutivos acionam o retorno expressamente determinado pelo Ronald, preservando o alarme imediato de cron quebrado. app/docs/LEIS.md:96; app/config/crons.py:2426-2431; bin/cron_run.sh:24-33; CLAUDE.md:193-214.
-- **O17 — Item (4), Proibido e Pronto.** Compatíveis com a célula soberana, o escopo literal e o rito de pouso. O estudo precede qualquer construção do miolo, e as fatias preservam o rito herdado. app/docs/LEIS.md:71; CLAUDE.md:14-31; .claude/skills/cura-e-selos/SKILL.md:39-54.
-- **O18 — Emendas.** Nenhuma obrigação fica órfã. A expressão «comparação da noite» do item (6) de x_2 passa a remeter à comparação horária enquanto vigorar o item (3) de x_1, e à noturna depois da fatia 4. Atualizar essa referência no contrato. CLAUDE.md:30-31.
-
-### NAO VERIFICADO
-
-- Instalação efetiva da grade em produção, duração da futura comparação e visibilidade das travas do host dentro do container. [nao verificado]
-- Estado dos pousos, entrega da competência 12 nas três empresas e registro dos avais de 27/12 ou do contrato das fatias fora dos anexos. [nao verificado]
-- Igualdade futura da matriz, vazão, cobertura nominal dos 31 atos e alcance de menos de 1 s. [nao verificado]
-
-## 27/12 00:17 · sessao 7b321bf6f344 · CENTRAL-DE-ACAO-LISTA · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 12 | proximo: registrar aval e preparar dossie da fatia 2 apos a fatia 1 no ar | onde: .claude/skills/fila-e-dossie/SKILL.md:34
-ITENS: 1 verde | 2 verde | 3 verde | 4 verde | 5 verde | 6 verde | 7 verde | 8 verde [nao verificado]
-
-### DIVERGENCIA
-
-Nenhuma regra viva contrariada sem dispensa expressa, pelos fundamentos abaixo.
-
-### OBSERVACAO
-
-**O1 — Item (1).** A lista pronta respeita a autoridade dos fatos e o padrão O-PROJECOES, que exige fonte, versão do juiz e comando de reconstrução. CLAUDE.md:13-15; app/docs/PLANO-PADROES.md:11.
-
-**O2 — Item (2).** A prova de 5.000 pessoas pode ser uma etapa adicional na pista. A suite inteira continua obrigatória e certificada. Se nascer instrumento novo, exige contrato próprio. A tolerância ao desempenho inferior ao alvo foi expressamente autorizada. .claude/skills/suite-e-pistas/SKILL.md:46; .claude/skills/fila-e-dossie/SKILL.md:36.
-
-**O3 — Item (3).** O registro dos escritores fica em `ESCRITORES`, app/core/tests/test_contract_escritores_estado.py:15, e o contrato estrutural em `MATRIZ`, app/core/contratos_estruturais.py:90. A projeção terá escritor canônico, selo de exclusividade e idempotência. A TRAVA JUIZ-NOVO trata de autoridade decisória nova, portanto nenhuma frase de nascimento de juiz é necessária. CLAUDE.md:26-28,74-76.
-
-**O4 — Item (4), comparação noturna.** A regra «so alarma, NUNCA juiz» permanece. Declarar a recomposição como `lavra`, delegando ao escritor único, e contar as diferenças antes da correção. Há precedentes expressos nos retratos de HE e Folha. app/docs/LEIS.md:96; app/config/crons.py:2420-2430.
-
-**O5 — Item (4), RELATO.** Existe precedente de cron que delega a escrita ao dono `core.esteira_vigia.no_relato`: vigia da árvore, com trava própria de publicação. A comparação pode entregar suas contagens por essa porta ou pela colheita da sessão. app/config/crons.py:340; bin/vigia_arvore.sh:158-183; app/core/esteira_vigia.py:819-846.
-
-O cron novo exige contrato de cinco linhas no RELATO, conferido uma vez pelo Codex: quem chama, quem espera, falha/limite, medida e quem desliga. Grade, papel declarado, idempotência e primeiro efeito real medido. .claude/skills/fila-e-dossie/SKILL.md:36; .claude/skills/crons-e-tabuleiro/SKILL.md:14-31; .claude/skills/raias-e-pouso/SKILL.md:67-72.
-
-**O6 — Item (5).** A casa já mede idade do aviso mais antigo e eventos mortos; o consumidor roda a cada minuto. Nenhum juiz dos prazos registrados estabelece os três minutos dessa projeção. É limite técnico de frescor autorizado pelo aval. app/chamados/reconciliador.py:1579-1603; app/config/crons.py:445-446,2174-2187.
-
-As três noites devem contar comparações concluídas, com zero diferenças antes de qualquer reparação, preservando o portão expresso do item (5). CLAUDE.md:30-31.
-
-**O7 — Item (6), escrita.** O aviso transacional isolado segue O-OUTBOX. O savepoint protege o fato original; a recuperação e o consumidor devem chamar seus respectivos escritores canônicos, preservando as portas existentes. CLAUDE.md:26-28,124-125; app/docs/PLANO-PADROES.md:10.
-
-**O8 — Item (6), exceções.** Registrar também a falha do aviso e eventual falha do sinal por `registrar_engolido`, com contexto e causa. A casa permite best-effort com rastro e contador, preservando a batida. app/core/observ.py:44-56,73-91. Os tetos são de consultas, distintos da mediana em milissegundos, e exigem justificativa junto ao número. app/ponto/tests/test_selo_chokepoint_escrita.py:348-354.
-
-**O9 — Item (6), competência.** `competencia_entregue` existe, juiz K6. Responde se há TXT do Domínio vigente e não invalidado para empresa, mês e ano. Com `registro=True`, devolve o registro correspondente. O portão deve consultar as três empresas nomeadas pelo aval. app/core/juizes.py:344-353; app/folha/export.py:670-706.
-
-**O10 — Item (7).** Medida e contrato da gaveta cabem em leitura do Codex. A sonda fornecida registra 3,0296 s e 993 consultas [x_3, parte 3]. A futura medição deve usar a função real. .claude/skills/cura-e-selos/SKILL.md:18.
-
-**O11 — Item (8) e ORDEM.** As dispensas da ENTRADA-DE-OBRA (2) e (4) são expressas. Permanecem as demais perguntas e a reconstrução pela L-121. CLAUDE.md:255-289; app/docs/LEIS.md:144. A FOLHA-GESTAO, a PILHA e o SIGILO (B) têm precedências compatíveis com a lista e a fatia 1. A DIA permanece dona do juiz. app/docs/CORTES.md:2213-2218,2269; app/docs/BACKLOG.md:1946,3059. O teste de arquivo em comum corresponde à regra de raias. .claude/skills/raias-e-pouso/SKILL.md:36-39.
-
-**O12 — QUEM E COMO, Proibido, Pronto e contrato.** Compatíveis com o rito de mão única, preservação das fontes e pouso por fatia. CLAUDE.md:163-178; .claude/skills/cura-e-selos/SKILL.md:50-54. Não identifiquei alteração silenciosa no contrato. Antes do construtor, falta completar o dossiê com chave idempotente e retenção dos avisos, matriz nominal dos 31 atos, escritores, leitores e publicação concorrente. São definições técnicas exigidas pelo rito. app/docs/PLANO-PADROES.md:15-22; .claude/skills/fila-e-dossie/SKILL.md:34.
-
-### NAO VERIFICADO
-
-- [nao verificado] Estado atual dos pousos da lista e da fatia 1, entrega da competência 12 nas três empresas e eventuais cortes posteriores ausentes da cópia.
-- [nao verificado] Vazão para 5.000 pessoas, p95, custo adicional na batida, igualdade da projeção e cobertura efetiva dos 31 atos. A sonda fornecida mede a leitura atual.
-- [nao verificado] Existência do inventário nominal completo dos 31 atos fora do contrato anexado, que apresenta oito grupos.
-
-## 27/12 00:12 · sessao 004dac819bc5 · SMOKE-CHROMIUM-PARA-120 · leitura · origem=Code
-
-RESUMO: achado | proximo: incorporar o diagnóstico à SMOKE-NAVEGADOR-NAO-FECHA | onde: app/docs/BACKLOG.md:3065
-
-## 1. Entrada de obra
-
-**(1) O sistema já faz certo?** Há defeito no instrumento de teste. `abre()` espera o Chromium terminar antes de extrair o veredito. Nos dois casos de x_2, essa espera vence o prazo antes das afirmações sobre a tela. A correção funcional da tela nesses casos permanece [nao verificado]. (app/core/tests/test_smoke_chromium.py:115-123)
-
-**(2) Quanto afeta?**
-
-| Medida de x_1 | pista | pista3 |
-|---|---:|---:|
-| Jobs | 515 | 959 |
-| Jobs com estouro | 6 (1,17%) | 9 (0,94%) |
-| Jobs de até 12 testes | 72 | 188 | [nao verificado]
-| Desses, com duração ≥ 100 s | 25 (34,72%) | 2 (1,06%) |
-
-Fonte: x_1_medida.txt:2-3.
-
-- Ao todo, 15 de 1.474 jobs estouraram o prazo, aproximadamente 1%. São pelo menos 30 minutos nominais acumulados em esperas de navegador que atingiram o teto. (x_1_medida.txt:6-20)
-- A proporção de jobs pequenos demorados foi aproximadamente 33 vezes maior na pista. (x_1_medida.txt:2-3)
-- Os mesmos seis testes terminaram entre 35,544 e 337,382 s. Houve estouro nas duas máquinas. (x_1_medida.txt:47-54) [nao verificado]
-- Treze dos quinze estouros ocorreram em jobs de um núcleo. Há também ocorrências com dois e quatro núcleos. Falta o denominador de jobs por quantidade de núcleos para calcular o risco dessa condição. (x_1_medida.txt:6-20)
-- A duração registrada de 1.792.413.103,348 s é incompatível com a janela diária da medição. Excluo esse valor de qualquer estimativa de tempo acumulado. A origem da anomalia é [nao verificado]. (x_1_medida.txt:33)
-
-Carga simultânea, composição dos testes e disponibilidade efetiva de CPU podem explicar parte da diferença entre as máquinas. A contribuição individual desses fatores está [nao verificado]. [nao verificado]
-
-**(3) Cabe em saída existente?** Sim.
-
-- **SMOKE-CHROMIUM-ENCERRA-0** pousou em 557110fab e tratava, entre outros problemas, o encerramento prematuro do Chromium e a resposta duplicada à interceptação CDP. (app/docs/BACKLOG.md:860; app/docs/RELATO.md:6748)
-- `smoke_processo.py` já limita a construção e a espera do processo, encerra seu grupo quando expira o prazo, recolhe a saída e apresenta a falha. (app/core/tests/smoke_processo.py:16-76)
-- Existe uma obra registrada para precisamente o sintoma atual, **SMOKE-NAVEGADOR-NAO-FECHA**, que já passou pela entrada de obra. A solução registrada é ler o veredito e encerrar o navegador. (app/docs/BACKLOG.md:3065; app/docs/RELATO.md:24223)
-
-**(4) Alguma obra viva mexe nesses arquivos?** A CENTRAL-DE-ACAO-GAVETA tratou o prazo sob congelamento do relógio. Há registro explícito de sobreposição de arquivo entre ela e SMOKE-NAVEGADOR-NAO-FECHA. O conjunto exato dos arquivos modificados nas cópias das obras vivas está [nao verificado]. (app/docs/RELATO.md:23862-23871; app/docs/RELATO.md:24302)
-
-**(5) Teto.** Manter **uma fatia e duas voltas**, conforme o contrato já registrado. Primeira volta para diagnóstico e cura na origem. Segunda para verificar a cura e sua capacidade de continuar detectando defeitos plantados. (app/docs/BACKLOG.md:3065; CLAUDE.md:277-281)
-
-## 2. Hipóteses de causa, em ordem de prioridade
-
-A ordenação abaixo é uma avaliação de plausibilidade. A causa efetiva ainda está [nao verificado].
-
-### 1. Tempo virtual bloqueado ou encerramento dependente do Chromium
-
-É a hipótese principal. `abre()` combina `--virtual-time-budget=4000` e `--dump-dom`, esperando o encerramento completo do processo. Os dois casos de x_2 alcançam a execução de JavaScript e permanecem com stdout vazio até o corte. (app/core/tests/test_smoke_chromium.py:115-123; x_2_saida_do_navegador.txt, ambos os logs:49-85)
-
-- **Confirmaria:** observar `HX-VEREDITO` pronto enquanto o navegador continua sem entregar o DOM ou encerrar.
-- **Enfraqueceria:** o navegador encerrar normalmente, permanecendo somente um descendente com o pipe aberto, ou demonstrar que a sonda nunca chegou ao veredito.
-- **Cura:** aproveitar a leitura ativa do veredito e o encerramento explícito já existentes no instrumento CDP. (app/core/tests/smoke_feriado_chromium.js:18-49)
-
-A presença de pedido ou quadro efetivamente pendente está [nao verificado].
-
-### 2. Contenção de CPU em jobs de um núcleo
-
-O Chromium apresenta processos distintos nos próprios registros de x_2. Treze dos quinze estouros ocorreram em jobs de um núcleo. O despacho admite até dois jobs em andamento por máquina. (x_2_saida_do_navegador.txt, ambos os logs:53-61; x_1_medida.txt:6-20; x_3_como_o_job_roda.txt:6-8)
-
-- **Confirmaria:** desaparecimento da cauda longa ao aumentar apenas os núcleos disponíveis para a mesma abertura.
-- **Enfraqueceria:** reproduzir a parada com CPU disponível e máquina ociosa.
-- **Cura:** dimensionar os recursos efetivos da execução do navegador, caso a insuficiência seja demonstrada. (x_1_medida.txt:6-20)
-
-A saturação real da CPU durante os estouros está [nao verificado].
-
-### 3. Operações assíncronas do PWA
-
-As duas cascas carregam `pwa.js`. Na inicialização, ele tenta registrar o service worker e consultar `/hora/`. Se a consulta falha, ainda tenta ler IndexedDB. Independentemente disso, solicita persistência de armazenamento. (app/templates/base.html:20; app/templates/base_app.html:20; app/static/pwa.js:83-97,323-328,436-443)
-
-A rejeição CORS de `/hora/` aparece nos dois logs. A geolocalização automática periódica tem sua primeira execução agendada entre 15 e 90 minutos, o que a torna candidata menos provável dentro dos 4.000 ms virtuais. (app/static/pwa.js:380-423; x_2_saida_do_navegador.txt, ambos os logs:83-85)
-
-- **Confirmaria:** identificar a operação pendente e eliminar a parada ao simular sua resposta no ambiente de teste. [nao verificado]
-- **Enfraqueceria:** reproduzir a parada depois de todas essas operações concluírem.
-- **Cura:** fazer o instrumento representar corretamente as operações do PWA incompatíveis com sua origem `file://`, preservando o comportamento sob teste. (app/core/tests/test_smoke_chromium.py:80-99)
-
-Operação específica responsável pela parada [nao verificado].
-
-### 4. Colisão de perfis entre navegadores
-
-`abre()` não informa `--user-data-dir`. O instrumento CDP existente informa um perfil localizado junto à página temporária. (app/core/tests/test_smoke_chromium.py:115-121; app/core/tests/smoke_feriado_chromium.js:22)
-
-- **Confirmaria:** reproduzir a parada com o perfil padrão e eliminá-la com perfis exclusivos por abertura.
-- **Enfraqueceria:** verificar que o Chromium já cria perfis independentes nas execuções atuais.
-- **Cura:** explicitar o isolamento do perfil na origem do lançamento, como faz o instrumento CDP. (app/core/tests/smoke_feriado_chromium.js:22)
-
-Compartilhamento efetivo do perfil entre os jobs de x_1 [nao verificado].
-
-### 5. Orçamento virtual insuficiente para `esperar()`
-
-A sonda de decisão permite 300 esperas de 10 ms, nominalmente 3.000 ms por etapa. Há várias etapas consecutivas. A outra sonda de Resolver permite 600 esperas, nominalmente 6.000 ms por etapa. O navegador recebe somente 4.000 ms virtuais para toda a página. (app/core/tests/test_smoke_resolver.py:45-50,165-180; app/core/tests/test_smoke_chromium.py:117)
-
-- **Confirmaria:** encontrar a última etapa incompleta quando o orçamento virtual termina.
-- **Enfraqueceria:** observar o veredito completo antes do orçamento terminar.
-- **Cura:** sincronizar a execução do teste com a conclusão efetiva da sonda, inclusive seu veredito de erro. (app/core/tests/test_smoke_resolver.py:266-270)
-
-### 6. GPU e memória compartilhada
-
-O lançamento utiliza `--disable-gpu` e `--disable-dev-shm-usage`. O log registra ausência de dispositivos DRM e aviso do processo GPU. (app/core/tests/test_smoke_chromium.py:116-117; x_2_saida_do_navegador.txt, ambos os logs:53-61)
-
-- **Confirmaria:** demonstrar pressão de memória ou armazenamento temporário e reproduzir uma diferença controlada alterando uma opção por vez.
-- **Enfraqueceria:** reproduzir a parada com esses recursos disponíveis.
-- **Cura:** adequar as opções do lançamento aos recursos efetivamente disponíveis.
-
-Tamanho de `/dev/shm`, pressão de memória, uso do armazenamento temporário e efeito causal das opções [nao verificado].
-
-### 7. `freeze_time` e Timer
-
-Houve um defeito anterior e registrado de mistura entre relógio congelado e real. Na cópia atual, o runner configura a exclusão de `smoke_processo` do congelamento antes de carregar os testes. Existem regressões escritas para verificar o prazo com o relógio congelado, inclusive com importação tardia. (app/docs/RELATO.md:23862-23871; app/core/runner_quarentena.py:75-79; app/core/tests/test_smoke_processo_prazo.py:13-45)
-
-Nos casos atuais, a mensagem de prazo inclui stdout e stderr, exatamente como produz o tratamento posterior ao lançamento. Isso favorece a interpretação de que o corte funcionou. (app/core/tests/smoke_processo.py:63-74; x_2_saida_do_navegador.txt, ambos os logs:49-85)
-
-- **Confirmaria:** medir diferença no prazo real entre a mesma abertura congelada e descongelada.
-- **Enfraqueceria:** ambas atingirem corretamente o mesmo prazo real.
-- **Cura:** manter uma única fonte de tempo real para o prazo, conforme a correção já presente. (app/core/runner_quarentena.py:78)
-
-## 3. Um experimento barato
-
-Proponho um único teste de diagnóstico, com o HTML e a sonda de `SmokeDecisaoResolverTest`, preparados uma vez e reutilizados em todas as aberturas. (app/core/tests/test_smoke_resolver.py:336-342)
-
-**Seis aberturas por variante**, em ordem intercalada, inicialmente na pista.
-
-| Variante | Condição |
-|---|---|
-| A | Lançamento atual, um núcleo |
-| B | A com perfil temporário exclusivo |
-| C | B com dois núcleos disponíveis |
-| D | B usando a leitura do veredito por CDP existente e encerramento explícito ao concluí-lo |
-
-As variantes partem das opções atuais de `abre()` e do instrumento CDP existente. (app/core/tests/test_smoke_chromium.py:115-123; app/core/tests/smoke_feriado_chromium.js:18-49)
-
-Registrar por abertura o tempo real, chegada ao veredito, encerramento, estouro e conteúdo do veredito. Preservar o limite externo de 120 s. (app/core/tests/smoke_processo.py:12-16)
-
-**Interpretação proposta**
-
-- B melhora sobre A: favorece a hipótese do perfil.
-- C melhora sobre B: favorece a hipótese de contenção de CPU.
-- D melhora sobre B, entregando o mesmo veredito: favorece a hipótese do caminho de espera e encerramento.
-- Todas terminam rapidamente: diagnóstico inconclusivo, dada a intermitência observada. (x_1_medida.txt:2-3,47-54)
-
-**Custo máximo:** 24 aberturas sequenciais, 48 minutos nominais de espera, mais preparação e recolhimento. Se todas atingirem o prazo, aproximadamente 60 núcleo-minutos considerando a variante C. É um orçamento proposto com base no prazo atual. (app/core/tests/smoke_processo.py:12)
-
-## 4. Band-aid e decisão
-
-Aumentar 120 s, repetir automaticamente a abertura travada ou pular o caso como solução permanente seriam band-aids. Os três permitem conviver com a causa da parada, contrariando a exigência de curar na fonte. (CLAUDE.md:11-13)
-
-A repetição controlada para medir a causa é parte do diagnóstico.
-
-Minha prioridade é verificar se o veredito já existe quando o Chromium permanece aberto. Se confirmado, a cura é encerrar pelo caminho de leitura do veredito já existente, preservando as afirmações do teste e o prazo externo de segurança. (app/core/tests/smoke_feriado_chromium.js:40-53; app/core/tests/smoke_processo.py:40-74)
-
-**Destino:** aproveitar a SMOKE-NAVEGADOR-NAO-FECHA, respeitando seu teto e a dependência registrada com a GAVETA. A entrada de uma segunda obra independente fica dispensada. (app/docs/BACKLOG.md:3065; app/docs/RELATO.md:24302; CLAUDE.md:273-283)
-
-## 26/12 23:54 · sessao 918bc2d2f239 · CENTRAL-DE-ACAO-GAVETA · construtor · origem=Code
-
-RESUMO: verde | proximo: Code rodar suite paralela e conferir mutante | onde: app/core/tests/test_smoke_resolver.py:296
-- `le()` guarda apenas o texto e devolve a resposta (linha 296).
-- `reabre()` chama `le()` diretamente (linha 311).
-- `navega()` usa `self.respostas` diretamente (linha 330).
-- Sintaxe conferida. Demais linhas e asserções preservadas.
-- Mutante: restaurar o armazenamento do objeto resposta e os leitores anteriores. RED e suíte [nao verificado]. [nao verificado]
-LEI-AKITA: origem=le:296, testemunha=navega:330, RED=queda anexada, quem-mais-le=reabre:311, juizes novos=0, padrao=n/a (instrumento).
-
-_7283 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7288 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

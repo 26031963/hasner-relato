@@ -1,3 +1,5 @@
+PAREI: censo-RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER | espera Codex
+
 ESPERANDO: CENTRAL-DE-ACAO-GAVETA comboio f8b6067f2 (gaveta, largura e registro), suite inteira de novo, na pista3 | pid=1348494 | arquivo=logs/CENTRAL-DE-ACAO-GAVETA/p23/volta/r.rc
 RESPONDIDA por Ronald (00:56 27/12, /clear feito e "segue", retomada pelo HANDOFF-SESSAO.md): antes: AVISO: CLEAR devido desde 23:56
 
@@ -19664,6 +19666,14 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**27/12 01:31:25 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:4cfe906921 (57 car., na trilha privada)
+
+**27/12 01:30:59 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:4cfe906921 (57 car., na trilha privada)
+
+**27/12 01:30:56 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:4cfe906921 (57 car., na trilha privada)
+
+**27/12 01:30:53 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:4cfe906921 (57 car., na trilha privada)
+
 **27/12 01:19:15 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:df2f631248 (2757 car., na trilha privada)
 
 **27/12 01:07:04 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:9b4aefa70e (453 car., na trilha privada)
@@ -24771,3 +24781,7 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 01:24 SMOKE-NAVEGADOR-NAO-FECHA l1/r1: 1 queda em 158 na primeira parte. A porta nova guarda o veredito de uma pagina que ja foi embora; antes a leitura voltava vazia. E defeito do lote, volta ao construtor (l1b) quando as outras duas partes terminarem
 - 01:24 DESPACHO RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER: o que cada porta de ausencia diz hoje e o menor conserto do texto -> Codex leitura (entrada_2712); o dossie que havia e de antes das duas obras que mexeram nas mesmas portas
 - 01:24 DESPACHO SMOKE-NAVEGADOR-NAO-FECHA: conserto da pagina que foi embora -> Codex construtor (construtor_l1b), armado; abre com o recorte l1/r1 colhido e vaga livre
+- 01:28 colhido EC141-JORNADA-42H-1012-1110 txt12_l2/volta/r.rc (01:28 rc=0): suite inteira VERDE em 8b0f7d932, 22.160 testes, os dois vermelhos de 00:59 sumiram. Falta o recorte r3 (3 defeitos); depois dele o verificador abre sozinho
+- 01:30 colhido RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER entrada_2712/r.rc (01:29 rc=0): VERDE, e so texto. O juiz ja entrega a outra ausencia inteira e a mensagem joga fora numero, situacao e documento; no lote, quem esta sem documento recebe a explicacao do anexo. Conferi 5 dos sitios citados
+- 01:30 DECIDIDO PELA LEI ENTRADA-DE-OBRA (3): completar a mensagem na porta que existe, 1 fatia e 1 volta, ate 80 linhas; o colaborador segue com o texto de hoje | contestavel
+- 01:30 DESPACHO RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER: a mensagem com os fatos -> Codex construtor (construtor), armado para a proxima vaga livre
