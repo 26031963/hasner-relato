@@ -19667,6 +19667,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**27/12 02:46:52 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:82ad310944 (785 car., na trilha privada)
+
 **27/12 02:35:13 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:cf7d32570b (957 car., na trilha privada)
 
 **27/12 02:24:36 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:1cadf5e6e1 (994 car., na trilha privada)
@@ -24871,3 +24873,13 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 02:41 EC141-JORNADA-42H-1012-1110: verificador da volta 1 sem bloqueio (fila 2: tela velha já na TIPO-ESCALA-EDICAO-SOBRE-TELA-VELHA; segundo par de pausa do horário próprio, zero casos em 409 tipos). DECIDIDO PELA LEI LEIS-DA-TARDE-2911-1450 item 1 e COBPARC-ARVORE-ENSAIO-1712-0057: junção com a GAVETA nasce como commit de ensaio de um pai em cópia (junta_g1/sha.txt), a trava do merge na main não muda | contestável. Suíte inteira em junta_g1/inteira
 - 02:41 colhido RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER l1/r1/r.rc (02:39 rc=1): todos os defeitos pegos e contratos verdes; a cura de vizinhos vermelha é a do commit velho, já verde em l1b/r1 (419 OK); a volta l1b segue sozinha
 - 02:41 colhido GESTAO-DE-CAMPO-PAGINA-UNICA verif_l5/r.rc (02:40 rc=0): bloqueia 2, fila 4; volta 1 de 2 pela frente
+- 02:44 colhido SMOKE-NAVEGADOR-NAO-FECHA censo_telas/r.rc (02:42 rc=0): 83 módulos, 893 testes, 103 quedas; nenhuma exceção de JavaScript em tela. 96 por manifest, service worker ou /hora/ em página aberta como arquivo, 6 pelo selo que compara o resultado inteiro (já no l1d), 1 pelo seletor #troca-confirmar, que a main já tem. O pouso da GAVETA não se segura por isto
+- 02:44 DESPACHO GESTAO-DE-CAMPO-PAGINA-UNICA: volta 1 de 2 (construtor_l6, B1, B2 e F1 a F4) -> Codex construtor, na fila da vaga
+- 02:44 DESPACHO CENTRAL-DE-ACAO-LISTA: construtor_l3b (relógio da Cena, imports, frase do período, linha entre as pessoas) -> Codex construtor, abre com a medida das quedas de l2/cena2
+- 02:44 EC141-JORNADA-42H-1012-1110: ensaio da junção em 4737bc4bc (junta_g1), import tardio e ruff conferidos no lançador, suíte inteira pedida
+- 02:44 colhido SMOKE-NAVEGADOR-NAO-FECHA construtor_l1d/r.rc (02:43 rc=0): entregue, diff em leitura
+- 02:45 colhido FOLHA-GESTAO-ETAPA-2 construtor_a22/r.rc (02:45 rc=0): Gerar TXT na gaveta entregue, diff em leitura
+- 02:46 FOLHA-GESTAO-ETAPA-2: A2.2 gravado em 867e5e00b (refs/rescaldo/folha-a22), ruff limpo; recorte com 21 defeitos em a22/r1. A sequência que decide quem entra e o que sai no TXT está idêntica à da base
+- 02:46 FOLHA-GESTAO-ETAPA-2 saldo: os avisos do TXT (retidos e período já exportado) vão nos cookies _hasner_toast e _hasner_toast_ret, que nenhum template nem script lê; na tela Exportar ninguém os vê. Na gaveta nova eles saem pelo cabeçalho da resposta. Fatia da FOLHA-LEGADO, que aposenta a tela Exportar
+- 02:46 SMOKE-NAVEGADOR-NAO-FECHA: lote 1d gravado em 0a72397af (refs/rescaldo/smoke-l1d), ruff limpo
+- 02:46 DESPACHO CENTRAL-DE-ACAO-GAVETA: leitura das duas quedas de tempo do censo (corridas) -> Codex

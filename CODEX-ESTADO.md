@@ -1,7 +1,210 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 02:40** · publicado em **27/12/2026 02:41** (UTC-3)
+> Ultima resposta processada: **27/12/2026 02:45** · publicado em **27/12/2026 02:46** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 02:45 · sessao fba2fd950fb1 · FOLHA-GESTAO-ETAPA-2 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED-CERTO, mutantes, suíte e verificação Opus | onde: app/folha/tests/test_gestao_txt.py:177
+
+## Entrega A2.2
+
+Construção nos seis arquivos autorizados, sobre a BASE `08c888fe0db2127576435b7ad9214ee7b62a63be`. A conferência estática por AST e `git diff --check` passou. Certificação funcional [nao verificado].
+
+| Decisão | Implementação | Prova escrita |
+|---|---|---|
+| D1 | Mesmas portas, `app/folha/views.py:167` | R4 |
+| D2 | Guardas de acesso, `app/folha/views.py:126` | R1 |
+| D3 | Gaveta com endereço canônico, `app/folha/views_gestao.py:134` | R1, R8 |
+| D4 | Prévia tardia, `app/folha/views.py:435` | R2, R9 |
+| D5 | Formulário e PDFs, `app/folha/views.py:532` | R2 |
+| D6 | Envelope de volta validado, `app/folha/views.py:135` | R3, R6 |
+| D7 | Download, feedback e recusas, `app/templates/folha/gestao.html:42` | R8 |
+| D8 | Sequência financeira conservada, `app/folha/views.py:215` | R4, R5 |
+| D9 | Pontos de cruzamento com a PILHA, `app/folha/views.py:247`, `:256`, `:289` | R4 |
+| D10 | Encaixe posterior conforme x_2. Diff da PILHA [nao verificado] | R4 |
+| D11 | Atalho construído com o recorte disponível, `app/folha/views_gestao.py:127` | R9, R10 |
+
+## Diff da porta mensal
+
+| BASE | Cópia |
+|---|---|
+| Entrada e sanitização, linhas 139–151 | `app/folha/views.py:167–202` |
+| Recusa especial de HE, linhas 274–275 | `app/folha/views.py:314–331` |
+| Resposta de download, linhas 303–319 | `app/folha/views.py:358–381` |
+
+Comparei literalmente os trechos financeiros da trava de entrega até a montagem e da validação do layout até o registro do TXT. Ambos permanecem idênticos à BASE. `app/folha/views.py:215`, `:312`, `:333`, `:354`.
+
+## RED e mutantes
+
+Falhas esperadas por leitura da BASE. Execução dos REDs e morte dos mutantes [nao verificado].
+
+| RED | Falha esperada na BASE | Mutante |
+|---|---|---|
+| [R1](app/folha/tests/test_gestao_txt.py:177) | Atalho navega para Exportar | Retirar uma permissão ou aceitar Todas |
+| [R2](app/folha/tests/test_gestao_txt.py:224) | Prévia na gaveta ausente | Pré-calcular na abertura, limitar ao recorte pessoal ou ocultar retidos |
+| [R3](app/folha/tests/test_gestao_txt.py:262) | Recusa volta a Exportar | Dispensar carimbo, trocar competência ou devolver fragmento |
+| [R4](app/folha/tests/test_gestao_txt.py:303) | Formulário da gaveta ausente | Ler gravado, filtrar pessoas, alterar rubrica, ordem, CRLF ou aprovação com turno aberto |
+| [R5](app/folha/tests/test_gestao_txt.py:359) | Geração pela gaveta ausente | Sobrescrever histórico, alterar nome ou duplicar registro |
+| [R6](app/folha/tests/test_gestao_txt.py:383) | Parâmetro inválido não devolve a Folha | Aceitar envelope externo, seleção adulterada ou fragmento |
+| [R7](app/folha/tests/test_gestao_txt.py:441) | Recusa especial volta à Exportação | Oferecer geração sem elegíveis ou perder links da HE |
+| [R8](app/folha/tests/test_smoke_gestao_folha.py:837) | Atalho sai da Folha | Duplicar POST, perder nome do arquivo, redirecionar incorretamente ou substituir a página pela recusa |
+| [R9](app/folha/tests/test_gestao_folha.py:977) | Acionamento tardio na gaveta ausente | Pré-carregar a prévia em `_atalhos` |
+| [R10](app/folha/tests/test_gestao_txt.py:462) | Percurso pela gaveta ausente | Acionar Recalcular ou Reavaliar vazios |
+
+## Conservação financeira
+
+R4 extrai os formulários reais, fixa o relógio e usa rollback entre as duas gerações. Exige igualdade linha a linha e byte a byte, hash, matrícula, rubricas, faltas, aprovações, valores gravados, registros, carimbo e auditoria. Há também um caso pela apuração real. `app/folha/tests/test_gestao_txt.py:303`, `:348`.
+
+Resultados efetivos [nao verificado].
+
+## Custo
+
+Conta prevista pela leitura da A2.1, com `Q` representando as consultas da tela fechada. O atalho utiliza a lista de empresas já carregada. `app/folha/views_gestao.py:127`.
+
+| Estado | 1 pessoa | 50 pessoas |
+|---|---:|---:|
+| Fechada | Q | Q |
+| Motivo aberto | Q | Q |
+| Pessoa aberta | Q+1 | Q+1 |
+
+SQL e tempos efetivos da tela, prévia, polling e POST [nao verificado]. Instrumentação em `app/folha/tests/test_gestao_folha.py:977` e `app/folha/tests/test_gestao_txt.py:462`.
+
+## Navegador
+
+A prova utiliza respostas do Client com corpos e cabeçalhos reais, servidas ao Chromium por uma fixture HTTP local. Inclui download e conferência do arquivo em disco, paginação, dupla submissão, recusas e falhas de transporte. `app/folha/tests/test_smoke_gestao_folha.py:837`.
+
+| Casca | Largura | Resultado |
+|---|---:|---|
+| base.html | 1366 | [nao verificado] |
+| base.html | 1920 | [nao verificado] |
+| base_app.html | 1366 | [nao verificado] |
+| base_app.html | 1920 | [nao verificado] |
+
+**LEI-AKITA:** origem=portas mensais existentes, testemunha=app/folha/views.py:261 e :435, RED=app/folha/tests/test_gestao_txt.py:303, juízes novos=0, geradores novos=0, escritores novos=0, padrão=fonte única.
+
+Pendente a certificação pelo Code e pelo Opus verificador, conforme `CLAUDE.md:175`.
+
+## 27/12 02:43 · sessao b1bb2783f9dd · SMOKE-NAVEGADOR-NAO-FECHA · construtor · origem=Code
+
+RESUMO: achado | proximo: Code certificar RED-CERTO e opus verificar | onde: app/core/tests/smoke_processo.py:80
+
+### Decisões entregues
+
+- **D-1** — Espera após o sinal final, inclusive na falha de partida. `smoke_processo.py:62,80`. Testes em `test_smoke_processo_prazo.py:139,150`. [nao verificado]
+- **D-2** — Leitura de `pgrp`, estado e número de threads em `/proc`, com tratamento de desaparecimento e nomes com parênteses. `smoke_processo.py:85`. Testes em `test_smoke_processo_prazo.py:222,249`. [nao verificado]
+- **D-3** — Teto independente de 5 s, com diagnóstico de cenário, PID, nome e estado. `smoke_processo.py:106`. Teste em `test_smoke_processo_prazo.py:161`. [nao verificado]
+- **D-4** — Preservação da exceção original, encadeando eventual falha da espera. `smoke_processo.py:73,117`. Testes em `test_smoke_processo_prazo.py:181,206`. [nao verificado]
+- **D-5** — Consulta repetida ao grupo até sua morte ou vencimento do teto. `smoke_processo.py:112`. Testes em `test_smoke_processo_prazo.py:139,150,161`. [nao verificado]
+- **D-6** — Selo exige a espera incondicional após o sinal. `test_selo_smoke_processo.py:1027,1038`. Testes em `test_selo_smoke_processo.py:2266,2277`. [nao verificado]
+- **D-7** — Igualdade integral atualizada com os dois campos vazios. `test_smoke_feriado_encerramento.py:137`.
+
+### REDs previstos na BASE
+
+| Teste | Motivo previsto da falha | [nao verificado]
+|---|---|
+| Veredito, `test_smoke_processo_prazo.py:139` | Descendente permanece vivo quando a porta devolve. |
+| Prazo, `test_smoke_processo_prazo.py:150` | A exceção sobe enquanto o descendente permanece vivo. |
+| Teto, `test_smoke_processo_prazo.py:161` | A porta devolve sem a `AssertionError` esperada. |
+| Communicate, `test_smoke_processo_prazo.py:181` | A exceção do prazo substitui o erro original. |
+| Prazo e erro da espera, `test_smoke_processo_prazo.py:206` | Falta a causa esperada da exceção. |
+| Zumbis, `test_smoke_processo_prazo.py:222` | A consulta obrigatória a `/proc` não ocorre. |
+| Zumbi com thread viva, `test_smoke_processo_prazo.py:249` | Falta a `AssertionError` esperada. |
+| Selos, `test_selo_smoke_processo.py:2266,2277` | As chamadas de espera exigidas estão ausentes. |
+
+Todos os REDs estão **[nao verificado]**. Os sinais tardios têm uma barreira por evento para que o RED não dependa da corrida dos 300 ms (`test_smoke_processo_prazo.py:99`).
+
+### Mutantes a plantar
+
+**D-1 e D-5** — `smoke_processo.py:79`. Remover a espera após o sinal.
+
+Antes:
+
+```python
+                encerra_grupo()  # O grupo pode sobreviver ao líder que publicou o resultado.
+                _espera_grupo(processo.pid, cenario)
+```
+
+Depois:
+
+```python
+                encerra_grupo()  # O grupo pode sobreviver ao líder que publicou o resultado.
+```
+
+**D-2** — `smoke_processo.py:91,96,99`. Plantar separadamente os defeitos de leitura.
+
+```diff
+-            cabecalho, _, cauda = (pasta / 'stat').read_bytes().rpartition(b')')
++            cabecalho, _, cauda = (pasta / 'stat').read_bytes().partition(b')')
+```
+
+```diff
+-        if int(campos[2]) != grupo:
++        if False:
+```
+
+```diff
+-        if estado == b'X' or (estado == b'Z' and int(campos[17]) <= 1):
++        if estado in (b'X', b'Z'):
+```
+
+Para o desaparecimento:
+
+```diff
+-            continue  # O processo morreu entre listar e ler.
++            raise
+```
+
+**D-3** — `smoke_processo.py:114`. Apagar a falha por vencimento do teto.
+
+```diff
+-                raise AssertionError(f'Grupo ainda vivo no cenário {cenario} (pid, nome, estado): {vivos}')
++                return
+```
+
+**D-4** — `smoke_processo.py:73,120`. Plantar separadamente a substituição do erro original.
+
+```diff
+-                if (expirou.is_set() or monotonic() - inicio >= limite_s) and sys.exception() is None:
++                if expirou.is_set() or monotonic() - inicio >= limite_s:
+```
+
+```diff
+-        raise erro_original from erro_espera
++        raise
+```
+
+**D-6** — `test_selo_smoke_processo.py:2266`. As fontes adversariais removem a espera, antecipam-na ao sinal e colocam-na em ramo condicional.
+
+Antes:
+
+```python
+                encerra_grupo()  # O grupo pode sobreviver ao líder que publicou o resultado.
+                _espera_grupo(processo.pid, cenario)
+```
+
+Depois:
+
+```python
+                encerra_grupo()  # O grupo pode sobreviver ao líder que publicou o resultado.
+                if opcao:
+                    _espera_grupo(processo.pid, cenario)
+```
+
+A remoção da espera na falha de partida também está coberta em `test_selo_smoke_processo.py:2277`.
+
+**D-7** — `test_smoke_feriado_encerramento.py:138`. Reverter a expectativa ao resultado anterior.
+
+```diff
+-                        'pronto': True, 'motivo': None, 'errosConsole': [], 'recursosBloqueados': [],
++                        'pronto': True, 'motivo': None,
+```
+
+### Entrega
+
+Quatro arquivos autorizados alterados. Leitura sintática e `git diff --check` concluídos. Suite, navegador, REDs e mutantes **[nao verificado]**. [nao verificado]
+
+LEI-AKITA: origem=app/core/tests/smoke_processo.py:80, testemunha=app/core/processo_grupo.py:9, RED=app/core/tests/test_smoke_processo_prazo.py:139, quem-mais-le=app/core/tests/test_smoke_chromium.py:139 e app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:567, juizes novos=0, padrao=n/a (instrumento).
 
 ## 27/12 02:40 · sessao e409170cf31e · - · - · origem=Ronald (tmux)
 
@@ -1700,60 +1903,4 @@ O comando exige declaração em `FORA_DE_PIPELINE`, sem agenda nesta fatia. O se
 - CAMPO divide `app/colaboradores/services/estrutura.py` e a largura de `painel_campo.html` com a LISTA. A fatia 2 pode apenas chamar os leitores de cadastro e evitar esse conflito. `app/docs/CORTES.md:2362`, `app/docs/BACKLOG.md:3063`.
 - O rito coordena por arquivo comum. O estado efetivo dos pousos e os diffs de outras cópias estão [nao verificado]. `.claude/skills/raias-e-pouso/SKILL.md:36-39`.
 
-## 27/12 01:53 · sessao 3fd28755139f · CENTRAL-DE-ACAO-GAVETA · verificador · origem=Code
-
-RESUMO: verde | fila 0 | commit f8b6067f230d7a75a3b0a7025a6d61e9d5c34571 | proximo: conferir provas da prévia e seguir leitura final no opus | onde: app/docs/CORTES.md:2432
-
-**1. Guarda**
-
-- O fio e o modal chamam o juiz compartilhado com os parâmetros originais. A Resolver passa `estado_primeiro=True`. Ambos chegam a `_avisar`, que consulta o universo do titular antes de qualquer push. `app/chamados/views.py:765,1056`, `app/chamados/views_resolver.py:294`, `app/chamados/services/fio.py:1120-1135,1157-1170`.
-- A exclusão abrange exatamente os seis módulos internos, independentemente de status, janela ou arquivamento. Nos comuns, permanecem o título `💬 Resposta do DP`, os primeiros 80 caracteres e os destinos anteriores. `app/chamados/services/janela_colab.py:30-53`, `app/chamados/services/fio.py:1124-1132`.
-
-**2. Intervalo após o commit** [nao verificado]
-
-- Interno que virou comum antes da consulta recebe o aviso. Comum que virou interno tem ambos os envios suprimidos. Excluído ou transferido para outro titular também fica sem aviso. `app/chamados/services/fio.py:1122,1157`, `app/chamados/services/janela_colab.py:49-53`.
-- Existe uma janela entre a consulta e os envios, cuja guarda já existe com a mesma forma na main, conforme x_3. Ocorrência efetiva de reclassificação em produção: [nao verificado].
-
-**3. Preservação das duas fatias**
-
-- Permanecem as guardas de resposta web/app, leitura unitária, leitura em lote, GET do app e contagem dos não lidos. A prioridade das perguntas pendentes também permanece. `app/chamados/views.py:1151,1238,1255`, `app/api/views.py:981,1032`, `app/chamados/services/pergunta_no_app.py:146-162`.
-- A gaveta conserva os envelopes parcial e final, a transição antes da nota e o rollback na recusa. O fio conserva a nota anterior à transição e seu aviso mesmo quando a transição é recusada. `app/chamados/services/fio.py:851-870,1139-1173`, `app/chamados/views_resolver.py:283-306`.
-- Nenhuma perda identificada na resolução apresentada por x_3 e x_4. Identidade integral entre os commits históricos: [nao verificado]. [nao verificado]
-
-**4. Contatos com a main**
-
-- Os auxiliares de `acoes_chamado.py` mantêm as assinaturas esperadas pela gaveta. A guarda adicional da resposta livre no detalhe também foi preservada. `app/chamados/services/acoes_chamado.py:27-56,286,342-372`, `app/chamados/services/fio.py:911-926,1142-1154`.
-- A restrição de correção em `models.py` incide sobre `reabrir_por_colab`. A correção administrativa continua pela porta própria. `app/chamados/models.py:2716-2738,2786,2811`, `app/chamados/services/fio.py:1041-1046`.
-- As ações administrativas do detalhe conservam o acesso do gestor. A Resolver mantém a exigência de `ver_saude_sistema` e a permissão contextual do chamado. `app/chamados/views.py:386-391`, `app/chamados/views_resolver.py:38-41`, `app/chamados/services/fio.py:1110-1113,1144-1147`.
-
-**5. Outros avisos**
-
-- Recusar pergunta envia uma mensagem genérica para responder novamente, após o commit da Resolver. A pergunta interna continua respondível por autorização expressa do aval. `app/chamados/services/validacao.py:1105-1122`, `app/docs/CORTES.md:2263-2264`.
-- Corrigir resposta grava a trilha e chama a validação. Nenhum envio do texto da correção identificado nesse percurso. `app/chamados/services/acoes_disputa.py:451-490`.
-- Cobrar usa o texto próprio de cobrança, expressamente preservado pelo aval do sigilo. `app/chamados/views_cobrar.py:52-65`, `app/docs/CORTES.md:2263`.
-
-**6. Prova dos testes** [nao verificado]
-
-- Há teste pela porta real do fio para os seis módulos internos e os comuns, conferindo persistência, status, ausência de ambos os pushes nos internos e argumentos exatos nos comuns. `app/chamados/tests/test_chamado_interno_fatia2.py:328-351`.
-- A gaveta tem testes pela porta real para envio após commit, recusa e rollback. A prova específica do interno pela gaveta e do defeito plantado em p23/previa: [nao verificado]. `app/chamados/tests/test_resolver_decide.py:131-199`.
-
-**Caronas**
-
-- LARGURA não interfere no juiz da junção. Preserva o identificador da tela e troca a classe visual. `app/templates/chamados/resolver.html:6`, `app/static/css/hasner-ui.css:1345-1346`.
-- REGISTRO apresenta os dois avais no estado informado, em ambos os documentos. `app/docs/CORTES.json:3980,3996`, `app/docs/CORTES.md:2016,2095`.
-- ROTEIRO atual exige o conjunto dos chamados, a pergunta correta, a batida efetivamente gravada e a saída dos casos resolvidos. A coleção guarda o HTML decodificado. Sem o histórico Git na cópia, eventual afrouxamento em relação ao roteiro anterior e os resultados de p23 ficam [nao verificado]. `app/core/tests/test_smoke_resolver.py:293-297,378-402,419-440`.
-
-Nenhum bloqueio novo demonstrado na junção. Os dois pontos de HE seguem sob o aceite de Ronald. `app/docs/CORTES.md:2428-2430`.
-
-## 27/12 01:51 · sessao 20edc031bcdb · RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar os 16 testes | onde: app/ponto/tests/test_resolver_passa_na_frente.py:205
-
-- **B-1:** Acrescentada a função real `mensagem_recusa_admin` ao módulo falso. Diff de uma linha, com todas as cobranças preservadas.
-- **B-2:** Nenhum outro dublê precisa de ajuste. As recusas exercitadas ocorrem antes do lançamento da ausência (`veredito_celula.py:530,544`). O dublê de aviso continua suficiente (`test_resolver_passa_na_frente.py:565`).
-- **B-3:** Nenhuma ocorrência adicional encontrada na busca estática. Execução [nao verificado].
-- **Mutante:** Remover a linha 205 restaura a causa do `ImportError` no `setUp`, linha 225.
-
-Suite não executada. Aprovação dos 16 testes [nao verificado]. [nao verificado]
-
-_7317 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7319 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
