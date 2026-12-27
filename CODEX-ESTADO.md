@@ -1,7 +1,799 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 14:06** · publicado em **27/12/2026 14:09** (UTC-3)
+> Ultima resposta processada: **27/12/2026 14:14** · publicado em **27/12/2026 14:15** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 14:14 · sessao 9c64abedc231 · CENTRAL-DE-ACAO-LISTA-F2 · leitura · origem=Code
+
+RESUMO: bloqueia 1 | proximo: rodar lista_f2_igualdade.py na sombra e devolver as medidas à leitura final | onde: app/docs/CORTES.md:2478
+
+- A medida 4 usa `fila`, `montar_casos`, `com_resposta` e `_enriquecer` da própria view, com até 50 pessoas distintas por lote. Inclui os entregues e percorre também os casos secundários de cada pessoa. `resolver.py:128-177,190-243`, `views_resolver.py:110-116,251-270`.
+- `id`, `versao_lista` e `lista_lavrada_em` ficam fora da igualdade dos campos da tela por serem identidade interna, versão e carimbo da publicação. São conferidos separadamente. As referências da resposta, pergunta e frase entram na comparação, inclusive pela reconstrução do texto em memória. `models.py:5625-5651`, `lista_resolver_lavrada.py:88-112,128-172`.
+- O comando da medida 7 recebe um relógio controlado três segundos adiante. A diferença atribuível ao relógio precisa reaparecer na leitura viva independente. `reconstruir_lista_resolver.py:20-29`.
+- Riscos: valores reais de contexto podem derrubar o enriquecimento, inclusive na conversão de identificadores de ausência, batida e distância. A existência desses valores na sombra é [nao verificado]. `juizes.py:2734-2754`, `resolver_caso.py:162-181,417-419`. Uma interrupção abrupta do processo pode impedir o `finally` de retirar as tabelas [nao verificado].
+
+Não identifiquei um defeito demonstrado no código da obra. A igualdade e a execução deste script permanecem [nao verificado].
+
+```python
+import hashlib
+import io
+import json
+import logging
+import re
+import resource
+import sys
+import time
+import traceback
+
+from collections import Counter, defaultdict
+from contextlib import contextmanager, redirect_stdout, redirect_stderr
+from datetime import timedelta
+from functools import partial
+from types import SimpleNamespace
+from unittest.mock import patch
+from uuid import UUID
+
+from django.conf import settings
+from django.contrib.auth import get_user_model
+from django.core.management import call_command
+from django.db import connection, router, transaction
+from django.db.migrations.loader import MigrationLoader
+from django.db.migrations.recorder import MigrationRecorder
+from django.db.models import Max
+from django.utils import timezone
+
+from freezegun import freeze_time
+
+from chamados import views_resolver
+from chamados.catalogo.modulos import MOTIVO_PEDIDO
+from chamados.juizes import pergunta_respondida
+from chamados.models import (
+    AvisoResolver,
+    CasoResolverLavrado,
+    ChamadoColaborador,
+    DecisaoPergunta,
+    DisputaSupervisao,
+    FollowupChamado,
+    PerguntaDisputa,
+    PerguntaNoAparelho,
+)
+from chamados.services import resolver, resolver_caso
+from chamados.services.lista_resolver_lavrada import lavrar_lista_resolver
+from colaboradores.models import Colaborador, Empresa, Posto, Praca
+from colaboradores.queries import empresas_visiveis
+from escala.models import CelulaDia
+from folha.models import CompetenciaPagaForaDoSistema, ExportacaoDominio
+from holerite.models import Holerite, LoteHolerite
+from inteligencia.models import MetricaSnapshot
+from ponto.catalogo.ausencias import invalidar_cache
+from ponto.models import Ausencia, Batida, DecisaoHE, TipoAusencia
+from ponto.services import gestao_he
+from tenants.models import Domain
+
+
+HOST = 'juliani.hasner.com.br'
+SCHEMA = 'juliani'
+MIGRATION = ('chamados', '0063_lista_resolver')
+ANTERIOR = ('chamados', '0062_pergunta_no_aparelho')
+
+CASO = CasoResolverLavrado
+AVISO = AvisoResolver
+
+TABELAS = {
+    CASO._meta.db_table,
+    AVISO._meta.db_table,
+}
+
+TIPOS = ('chamado', 'he')
+VERSAO_ESPERADA = 1
+CONTROLE_UUID = UUID(int=0)
+TAMANHO_PAGINA = 50
+
+SAIDA = sys.stdout
+FALHAS = set()
+APELIDOS = {}
+SEM_REFERENCIA = object()
+
+# Campos de interesse da lista, conferidos individualmente.
+# app/chamados/models.py:5628-5649
+CAMPOS = (
+    'tipo',
+    'chamado_id',
+    'colaborador_id',
+    'empresa_id',
+    'posto_id',
+    'praca_id',
+    'verbo',
+    'lado',
+    'motivo',
+    'dia_fato',
+    'dia',
+    'abertura',
+    'competencia_mes',
+    'competencia_ano',
+    'folha_paga',
+    'minutos_he',
+    'estado_he',
+    'resposta_pergunta_id',
+    'resposta_em',
+    'pergunta_exibida_id',
+    'frase_calculada',
+    'frase_origem',
+    'frase_ausencia_id',
+)
+
+CAMPOS_APRESENTACAO = (
+    'identidade',
+    'frase',
+    'resposta_lista',
+    'resposta',
+    'pergunta_exibida',
+    'folha',
+    'esperando_dias',
+)
+
+# Fotografias integrais das principais fontes.
+# chamados/services/resolver.py:42-93,128-177,209-243
+# chamados/services/resolver_caso.py:395-447
+# ponto/services/gestao_he.py:69-108,397-435
+# ponto/services/he_pendente_lavrado.py:261-266,313-319
+[nome] = (
+    ChamadoColaborador,
+    FollowupChamado,
+    DisputaSupervisao,
+    PerguntaDisputa,
+    DecisaoPergunta,
+    PerguntaNoAparelho,
+    CelulaDia,
+    Batida,
+    Ausencia,
+    TipoAusencia,
+    DecisaoHE,
+    MetricaSnapshot,
+    Colaborador,
+    Empresa,
+    Posto,
+    Praca,
+    CompetenciaPagaForaDoSistema,
+    ExportacaoDominio,
+    Holerite,
+    LoteHolerite,
+)
+
+
+class FalhaEnsaio(RuntimeError):
+    pass
+
+
+class DescartarSaida:
+    def write(self, texto):
+        return len(texto)
+
+    def flush(self):
+        pass
+
+
+# time.clock_gettime preserva a medicao real sob freeze_time.
+def relogio():
+    return time.clock_gettime(time.CLOCK_MONOTONIC)
+
+
+def pico_kib():
+    return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+
+
+def medir(numero, ok, dados):
+    if not ok:
+        FALHAS.add(numero)
+
+    estado = 'OK' if ok else 'DIFERE'
+
+    print(
+        f'MEDIDA {numero} {estado} '
+        + json.dumps(
+            dados,
+            ensure_ascii=True,
+            sort_keys=True,
+            separators=(',', ':'),
+        ),
+        file=SAIDA,
+        flush=True,
+    )
+
+
+def apelido(pessoa):
+    if pessoa not in APELIDOS:
+        APELIDOS[pessoa] = f'col{len(APELIDOS) + 1:03d}'
+    return APELIDOS[pessoa]
+
+
+def local_erro(erro):
+    quadros = traceback.extract_tb(erro.__traceback__)
+    ultimo = quadros[-1]
+    arquivo = ultimo.filename
+
+    if '/app/' in arquivo:
+        arquivo = 'app/' + arquivo.rsplit('/app/', 1)[1]
+
+    return f'{arquivo}:{ultimo.lineno}'
+
+
+def assinatura_erro(erro):
+    return type(erro).__name__, local_erro(erro)
+
+
+def conferir_sombra():
+    # Guardas do anexo x_3.
+    # bin/sombra.sh:182-196
+    assert settings.HASNER_SOMBRA
+    assert settings.BANCO_DE_ENSAIO
+    assert connection.settings_dict['HOST'] == 'sombra_db'
+    assert connection.settings_dict['NAME'] == 'sombra'
+    assert connection.vendor == 'postgresql'
+    assert not connection.in_atomic_block
+    assert connection.get_autocommit()
+
+    with connection.cursor() as cursor:
+        cursor.execute('SELECT current_database(), current_schema()')
+        assert cursor.fetchone() == ('sombra', SCHEMA)
+
+    assert Domain.objects.filter(
+        domain=HOST,
+        tenant__schema_name=SCHEMA,
+    ).exists()
+
+
+def tabelas_presentes():
+    with connection.cursor() as cursor:
+        cursor.execute(
+            """
+            SELECT tablename
+            FROM pg_catalog.pg_tables
+            WHERE schemaname = current_schema()
+            """
+        )
+        return {linha[0] for linha in cursor.fetchall()}
+
+
+@contextmanager
+def fotografia():
+    # Cada leitura independente ganha uma fotografia somente leitura.
+    invalidar_cache()
+
+    try:
+        with transaction.atomic(durable=True):
+            with connection.cursor() as cursor:
+                cursor.execute(
+                    'SET TRANSACTION ISOLATION LEVEL '
+                    'REPEATABLE READ, READ ONLY'
+                )
+
+            yield
+    finally:
+        invalidar_cache()
+
+
+def preparar_migration():
+    # app/chamados/migrations/0063_lista_resolver.py:4-7
+    assert connection.features.can_rollback_ddl
+
+    loader = MigrationLoader(connection)
+    assert ANTERIOR in loader.applied_migrations
+    assert MIGRATION not in loader.applied_migrations
+
+    migracao = loader.get_migration(*MIGRATION)
+    estado = loader.project_state([MIGRATION], at_end=False)
+
+    posterior = migracao.mutate_state(estado.clone())
+
+    for modelo in (CASO, AVISO):
+        historico = posterior.apps.get_model(
+            'chamados',
+            modelo.__name__,
+        )
+
+        assert router.allow_migrate_model(
+            connection.alias,
+            historico,
+        )
+
+    return migracao, estado
+
+
+def instalar(migracao, estado):
+    conferir_sombra()
+    assert not TABELAS.intersection(tabelas_presentes())
+
+    # Somente as operacoes da migration. Sem MigrationExecutor.
+    with connection.schema_editor(atomic=True) as editor:
+        migracao.apply(estado.clone(), editor)
+
+    assert not connection.in_atomic_block
+    assert connection.get_autocommit()
+    assert TABELAS <= tabelas_presentes()
+    assert CASO.objects.count() == 0
+    assert AVISO.objects.count() == 0
+
+
+def retirar(migracao, estado):
+    conferir_sombra()
+    presentes = TABELAS.intersection(tabelas_presentes())
+
+    if presentes:
+        assert presentes == TABELAS
+
+        with connection.schema_editor(atomic=True) as editor:
+            migracao.unapply(estado.clone(), editor)
+
+    assert not TABELAS.intersection(tabelas_presentes())
+
+
+def hash_linhas(qs):
+    digest = hashlib.sha256()
+    quantidade = 0
+
+    for linha in qs.order_by('pk').values().iterator(chunk_size=100):
+        conteudo = json.dumps(
+            linha,
+            sort_keys=True,
+            ensure_ascii=True,
+            default=str,
+            separators=(',', ':'),
+        )
+
+        digest.update(conteudo.encode('utf-8'))
+        digest.update(b'\n')
+        quantidade += 1
+
+    return quantidade, digest.hexdigest()
+
+
+def foto_fontes():
+    with fotografia():
+        dados = {
+            modelo._meta.db_table: hash_linhas(
+                modelo._base_manager.all()
+            )
+            for modelo in [nome]
+        }
+
+        recorder = MigrationRecorder(connection)
+
+        dados['django_migrations'] = hash_linhas(
+            recorder.migration_qs.all()
+        )
+
+        assert (
+            recorder.migration_qs.count()
+            == dados['django_migrations'][0]
+        )
+
+        return dados
+
+
+def foto_projecao():
+    with fotografia():
+        return {
+            CASO._meta.db_table: hash_linhas(CASO.objects.all()),
+            AVISO._meta.db_table: hash_linhas(AVISO.objects.all()),
+        }
+
+
+def resumo_hashes(antes, depois):
+    # Os digests completos ficam somente em memoria.
+    return {
+        tabela: {
+            'antes': antes[tabela][0],
+            'depois': depois[tabela][0],
+            'hash_igual': int(antes[tabela] == depois[tabela]),
+        }
+        for tabela in antes
+    }
+
+
+def proteger_escrita(execute, sql, params, many, context):
+    # Defesa adicional contra DML ORM em tabelas de origem.
+    # O DDL da migration ocorre fora deste wrapper.
+    instrucao = sql.lstrip()
+
+    escrita = re.match(
+        r'^(?:INSERT\s+INTO|UPDATE|DELETE\s+FROM)\s+"([^"]+)"',
+        instrucao,
+        flags=re.IGNORECASE,
+    )
+
+    if escrita:
+        assert escrita.group(1) in TABELAS
+    else:
+        assert not re.match(
+            r'^(?:INSERT|UPDATE|DELETE|TRUNCATE|ALTER|DROP|CREATE)\b',
+            instrucao,
+            flags=re.IGNORECASE,
+        )
+
+    return execute(sql, params, many, context)
+
+
+class ContarConsultas:
+    def __init__(self):
+        self.n = 0
+
+    def __call__(self, execute, sql, params, many, context):
+        self.n += 1
+        return execute(sql, params, many, context)
+
+
+def tamanho_projecao():
+    dados = {}
+
+    with connection.cursor() as cursor:
+        for tabela in sorted(TABELAS):
+            qualificada = (
+                connection.ops.quote_name(SCHEMA)
+                + '.'
+                + connection.ops.quote_name(tabela)
+            )
+
+            cursor.execute(
+                """
+                SELECT
+                    pg_table_size(to_regclass(%s)),
+                    pg_indexes_size(to_regclass(%s)),
+                    pg_total_relation_size(to_regclass(%s))
+                """,
+                [qualificada, qualificada, qualificada],
+            )
+
+            tabela_bytes, indices_bytes, total_bytes = cursor.fetchone()
+
+            cursor.execute(
+                """
+                SELECT c.relname, pg_relation_size(c.oid)
+                FROM pg_index AS i
+                JOIN pg_class AS c ON c.oid = i.indexrelid
+                WHERE i.indrelid = to_regclass(%s)
+                ORDER BY c.relname
+                """,
+                [qualificada],
+            )
+
+            dados[tabela] = {
+                'tabela_bytes': tabela_bytes,
+                'indices_bytes': indices_bytes,
+                'total_bytes': total_bytes,
+                'indices': dict(cursor.fetchall()),
+            }
+
+    return dados
+
+
+def publicar(agora, aplicar=False, **recorte):
+    # app/chamados/services/lista_resolver_lavrada.py:209-265
+    conferir_sombra()
+
+    with connection.execute_wrapper(proteger_escrita):
+        resultado = lavrar_lista_resolver(
+            agora=agora,
+            aplicar=aplicar,
+            relatorio=True,
+            **recorte,
+        )
+
+    if resultado is None:
+        raise FalhaEnsaio('TRAVA_OCUPADA')
+
+    conferir_relatorio(resultado)
+    return resultado
+
+
+def conferir_relatorio(resultado):
+    permitidos = set(CAMPOS) | {
+        'faltantes',
+        'excedentes',
+        'duplicadas_fonte',
+        'duplicadas_gravadas',
+        'versao_lista',
+        'lista_lavrada_em',
+        'versao_controle',
+        'aviso_estado',
+        'reconstrucao_integral_em',
+    }
+
+    assert set(resultado['vivos']) == set(TIPOS)
+    assert set(resultado['gravados']) == set(TIPOS)
+
+    for tipo, campos in resultado['diferencas'].items():
+        assert tipo in (*TIPOS, 'controle')
+        assert set(campos) <= permitidos
+        assert all(
+            isinstance(n, int) and n >= 0
+            for n in campos.values()
+        )
+
+
+def diferencas(resultado):
+    return {
+        tipo: {
+            campo: n
+            for campo, n in campos.items()
+            if n
+        }
+        for tipo, campos in resultado['diferencas'].items()
+        if any(campos.values())
+    }
+
+
+def zerado(resultado):
+    return (
+        not diferencas(resultado)
+        and resultado['vivos'] == resultado['gravados']
+    )
+
+
+# ============================================================
+# Comparador independente.
+#
+# A chave e o de-para abaixo pertencem ao ensaio.
+# Fontes:
+# app/chamados/services/resolver.py:50-93,128-177,209-263
+# app/chamados/views_resolver.py:110-116,245-270
+# app/chamados/services/resolver_caso.py:395-447
+# app/chamados/models.py:5628-5649
+# ============================================================
+
+def pk_ou_none(objeto):
+    return objeto.pk if objeto is not None else None
+
+
+def chave_viva(caso):
+    chamado = caso['chamado']
+
+    if chamado is not None:
+        return ('chamado', chamado.pk)
+
+    mes, ano = caso['competencia_he']
+
+    return (
+        'he',
+        caso['empresa_id'],
+        ano,
+        mes,
+        caso['colab'].pk,
+        caso['dia'],
+    )
+
+
+def chave_gravada(linha):
+    if linha['tipo'] == 'chamado':
+        return ('chamado', linha['chamado_id'])
+
+    assert linha['tipo'] == 'he'
+
+    return (
+        'he',
+        linha['empresa_id'],
+        linha['competencia_ano'],
+        linha['competencia_mes'],
+        linha['colaborador_id'],
+        linha['dia'],
+    )
+
+
+def campos_vivos(caso):
+    chamado = caso['chamado']
+    competencia = caso['competencia']
+    he = chamado is None
+
+    # casos_de_he so recebe itens_sem_decisao, por construcao
+    # da leitura da Gestao de HE.
+    # resolver.py:64-82
+    # gestao_he.py:397-435
+    return {
+        'tipo': 'he' if he else 'chamado',
+        'chamado_id': pk_ou_none(chamado),
+        'colaborador_id': caso['colab'].pk,
+        'empresa_id': caso['empresa_id'],
+        'posto_id': pk_ou_none(caso['posto']),
+        'praca_id': pk_ou_none(caso['praca']),
+        'verbo': caso.get('verbo'),
+        'lado': caso['lado'],
+        'motivo': caso['motivo'],
+        'dia_fato': caso.get('dia_do_fato'),
+        'dia': caso['dia'],
+        'abertura': caso['abertura'],
+        'competencia_mes': competencia.mes if competencia else None,
+        'competencia_ano': competencia.ano if competencia else None,
+        'folha_paga': caso['folha_paga'],
+        'minutos_he': caso['minutos'],
+        'estado_he': 'sem_decisao' if he else None,
+        'resposta_pergunta_id': caso['resposta_pergunta_id'],
+        'resposta_em': caso['resposta_em'],
+        'pergunta_exibida_id': caso['pergunta_exibida_id'],
+        'frase_calculada': caso['frase_calculada'],
+        'frase_origem': caso['frase_origem'],
+        'frase_ausencia_id': caso['frase_ausencia_id'],
+    }
+
+
+def enriquecer_como_pagina(casos, agora, julgadas, dias_batidas, lidas):
+    # Principal de cada pessoa, pagina de 50, mesmo caminho da view.
+    # views_resolver.py:253-270
+    # Nas rodadas seguintes medimos os secundarios restantes.
+    saida = []
+
+    for lado in resolver.LADOS:
+        restantes = [c for c in casos if c['lado'] == lado]
+
+        while restantes:
+            principais = [
+                linha['caso']
+                for linha in resolver.por_pessoa(restantes)
+            ]
+
+            for inicio in range(0, len(principais), TAMANHO_PAGINA):
+                pagina = principais[inicio:inicio + TAMANHO_PAGINA]
+
+                pagina = resolver.com_resposta(
+                    pagina,
+                    agora=agora,
+                    lidas=lidas,
+                )
+
+                enriquecidas = views_resolver._enriquecer(
+                    pagina,
+                    agora,
+                    julgadas=dict(julgadas),
+                    dias_batidas=dict(dias_batidas),
+                )
+
+                assert len(enriquecidas) == len(pagina)
+                saida.extend(enriquecidas)
+
+            mostrados = {id(c) for c in principais}
+            restantes = [
+                c for c in restantes
+                if id(c) not in mostrados
+            ]
+
+    assert len(saida) == len(casos)
+    return saida
+
+
+def ler_tela(ator, agora):
+    # app/chamados/views_resolver.py:40-44,54-80,242-270
+    views_resolver._exige_acesso(SimpleNamespace(user=ator))
+
+    empresas = list(empresas_visiveis())
+
+    leitura, ver_todos, _, _ = views_resolver._leitura_get(
+        {'ver_todos': '1'},
+        agora=agora,
+        empresas=empresas,
+        legado=True,
+    )
+
+    assert ver_todos == '1'
+    assert leitura['empresa'] == ''
+
+    # Mesmo leitor da view, inclusive permissao de HE.
+    # chamados/views.py:846-857
+    he = views_resolver._pendencia_de_he(ator)
+    assert he is not None
+
+    julgadas, dias, lidas = {}, {}, {}
+
+    fila = resolver.fila(
+        leitura['entradas'],
+        leitura['empresa'],
+        he,
+        agora,
+        user=ator,
+        julgadas=julgadas,
+        dias_batidas=dias,
+        lidas=lidas,
+    )
+
+    julgadas_todos, dias_todos, lidas_todos = {}, {}, {}
+
+    todos = resolver.montar_casos(
+        leitura['entradas'],
+        leitura['empresa'],
+        he,
+        agora,
+        user=ator,
+        julgadas=julgadas_todos,
+        dias_batidas=dias_todos,
+        lidas=lidas_todos,
+    )['casos']
+
+    for caso in todos:
+        apelido(caso['colab'].pk)
+
+    entregues = [c for c in todos if c['folha_paga']]
+
+    vivos_fila = Counter(
+        chave_viva(c) for c in fila['vivos']
+    )
+
+    vivos_montar = Counter(
+        chave_viva(c) for c in todos
+        if not c['folha_paga']
+    )
+
+    entregues_montar = Counter(c['lado'] for c in entregues)
+
+    consistente = (
+        vivos_fila == vivos_montar
+        and all(
+            fila['entregues'][lado] == entregues_montar[lado]
+            for lado in resolver.LADOS
+        )
+    )
+
+    vistos = enriquecer_como_pagina(
+        fila['vivos'],
+        agora,
+        julgadas,
+        dias,
+        lidas,
+    )
+
+    vistos += enriquecer_como_pagina(
+        entregues,
+    
+
+[truncado em 20000 de 56199 caracteres]
+
+## 27/12 14:13 · sessao e21cffc0878d · COPILOTO-CONVERSA-POR-SESSAO · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 1 | commit 0f86f09c4dd5b7df5b1508358a38fc148f8e55b8 | proximo: certificar r_c2 | onde: app/core/tests/test_copiloto_nao_guarda.py:85
+
+**BLOQUEIOS**
+
+Nenhum demonstrado pelo PRINCIPIO do CLAUDE.md:166-173.
+
+**FILA**
+
+1. ESMERIL — resposta tardia após encerramento pelo ícone pode repovoar a conversa. Comportamento preexistente, conforme x_5. app/templates/core/_copiloto.html:179-192
+
+**1. Delta da volta**
+
+- Somente teste, conforme x_4. Nenhuma asserção removida. app/core/tests/test_copiloto_nao_guarda.py:85-95,130-134,177,192,248
+- O dublê fixa apenas a disponibilidade da IA durante o GET. O predicado de permissão, a renderização e os controles reais continuam exercitados. app/core/context_processors_ia.py:23-33; app/templates/base.html:300-303
+
+**2. R1, R4 e R6**
+
+- R1 acusa painel indevidamente aberto, falha de abertura, legado remanescente e histórico contaminado. Sua prova termina no POST. app/core/tests/test_copiloto_nao_guarda.py:103-118
+- R4 exige reabertura, resposta no histórico, encerramento e ausência das chaves antigas. app/core/tests/test_copiloto_nao_guarda.py:141-164
+- R6 exige abertura e resposta antes do `pageshow`, seguida de limpeza e aviso zerado. app/core/tests/test_copiloto_nao_guarda.py:185-197
+- R3 complementa a prova contra armazenamento em novas chaves e recarga. app/core/tests/test_copiloto_nao_guarda.py:125-139
+
+**3. Espera**
+
+- `aguardaEnvio` é injetada no `<head>` antes dos scripts do produto. Resolve ao reabilitar o botão, inclusive se já estiver habilitado. app/core/tests/test_smoke_clique_ia_perguntar.py:43-56,156-160
+- Enviar e Lote reabilitam seus botões depois dos tratamentos de rede, HTTP e JSON inválido. app/templates/core/_copiloto.html:173-181,217-237
+- Uma requisição indefinidamente pendente ainda depende do prazo do driver. app/core/tests/test_smoke_clique_ia_perguntar.py:47-55,165-167
+
+**4. Comboio**
+
+- Na cópia, Gestão de campo e Resolver usam a casca comum. app/templates/core/painel_campo.html:1; app/templates/chamados/resolver.html:1; app/templates/base.html:418
+- Histórico automático e avanço da Resolver abrem a gaveta comum, independente do copiloto. app/templates/core/painel_campo.html:25-31; app/templates/chamados/partials/_js_resolver.html:311-332
+- Trocas de filtro da Resolver no mesmo documento conservam a conversa em memória. app/templates/chamados/partials/_js_resolver.html:149-187; app/templates/core/_copiloto.html:143
+- Pautas conserva sua abertura explícita. app/templates/base.html:291-293; app/templates/core/_copiloto.html:629-652
+- Conflito efetivo na junção Git [nao verificado].
+
+**5. Fila anterior**
+
+- Dependência da disponibilidade externa resolvida na preparação do GET. O ESMERIL permanece. app/core/tests/test_copiloto_nao_guarda.py:85-95; app/templates/core/_copiloto.html:179-192
+
+**6. Proibidos**
+
+- Nenhum identificado no x_5. Histórico em memória, aviso binário, permissão e escritor existentes preservados. app/templates/core/_copiloto.html:131-181; app/core/views_ia.py:879-905
+- BACKLOG registra desenho, teto, aceite e independência da RECUSA-DO-ADMIN. app/docs/BACKLOG.md:833,3076-3077
+
+**NAO VERIFICADO**
+
+- Identidade Git independente, causa específica do prazo de R6, retorno real com resposta em voo, RED, quinze mutantes, suíte, r_c2 e produção [nao verificado]. [nao verificado]
 
 ## 27/12 14:06 · sessao aa16e7679cca · COPILOTO-CONVERSA-POR-SESSAO · construtor · origem=Code
 
@@ -1348,101 +2140,4 @@ PROIBIDO: terceira volta, mecanismo novo, rota, campo, migration, juiz, escritor
 
 ENTREGA: r.md com RESUMO, decisões comprovadas por arquivo:linha, RED na BASE, trecho literal antes e depois de cada defeito plantado, consumidores, contagem do diff, pendências verificáveis e LEI-AKITA com juizes novos=0 e padrao=Single Source of Truth.
 
-## 27/12 12:28 · sessao 49ece109437d · CENTRAL-DE-ACAO-LISTA-F3 · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 6 | commit fd741f3723663e7475aa75b8586505c6b940bb6a | proximo: bloco 2 de 4 | onde: app/chamados/services/lista_resolver_lavrada.py:494
-
-## BLOQUEIOS
-
-Nenhum novo pelo PRINCÍPIO. A cura do B6 preserva a tentativa após o fracasso da publicação. `CLAUDE.md:166-170`, `app/chamados/services/lista_resolver_lavrada.py:494-526`.
-
-## FILA
-
-1. **Bloco 1:** prova da chave negativa e perda da advisory na mesma sessão. `app/chamados/services/lista_resolver_lavrada.py:53-61`.
-2. **Blocos 2–3:** logger do produtor dentro de um `except` exterior. `app/core/observ.py:73-82`.
-3. **Bloco 4:** diagnóstico quando o orçamento acaba. `app/chamados/services/lista_resolver_lavrada.py:528-538`.
-4. **F2/F3:** vinculação automática da prova de idempotência da baixa. `app/core/contratos_estruturais.py:505-510`.
-5. **Bloco 4/F4:** garantir que falhas anteriores à reconstrução deixem de impedir a leitura da tabela recuperada. `app/chamados/services/lista_resolver_lavrada.py:334-341`, `app/docs/CORTES.md:2480-2481`.
-6. **Bloco 1:** prova de mudança efetivamente gravada entre reserva e fotografia, seguida de recuperação após interrupção. `app/chamados/tests/test_avisos_resolver.py:309-370,466-482`.
-
-## RESPOSTAS
-
-**1. B6 curado na classe, após reserva concluída.** `app/chamados/services/lista_resolver_lavrada.py:443-457,494-526`.
-
-- Orçamento esgotado: tentativa preservada, doente isolado até a quinta corrida e saudável confirmado na sexta.
-- Conexão perdida: reserva confirmada sobrevive; perda anterior ao commit da reserva deixa zero tentativas. [nao verificado]
-- Linha lavrada presa: mesmo tratamento do orçamento esgotado. Linha do próprio aviso presa é pulada imediatamente, sem consumir tentativa.
-- Erro de fonte: tentativa preservada; saudável pode avançar na corrida seguinte, havendo saldo e fonte disponível.
-
-**2. Atomicidade:** publicação e confirmação continuam no mesmo commit. Morte entre transações conserva a tentativa; a quinta reserva pode deixar `falha`. A advisory serializa consumidores do mesmo schema. Aviso novo da mesma pessoa conserva identidade própria e pode provocar outra publicação legítima. Uma linha de aviso permanentemente travada pode permanecer pendente. `app/chamados/services/lista_resolver_lavrada.py:33-75,443-457,494-514`.
-
-**3. Fotografia:** mudança confirmada antes da aquisição da nova fotografia fica visível à fonte. Mudança posterior fica coberta pelo aviso próprio, desde que o produtor o emita. A baixa alcança somente os IDs reservados. `app/chamados/services/lista_resolver_lavrada.py:277-285,494-514`. Produtores dos blocos 2–3 [nao verificado].
-
-**4. Reconstrução:** sucesso zera tentativas. `reconstruir_lista_resolver --apply` continua recuperando a projeção, porém conserva os avisos em `falha`, inclusive suas tentativas. A reabertura automática ainda não existe. Saldo da fila 5. `app/chamados/services/lista_resolver_lavrada.py:334-344,444-457,511-512`.
-
-**5. Simulação:** continua sem gravar no banco. As fotografias são `READ ONLY`, e reserva, persistência, baixa e purga dependem de `aplicar`. `app/chamados/services/lista_resolver_lavrada.py:277-288,309-316,499-512,527-530`.
-
-**6. B1 a B5:** curas preservadas por inspeção estática. Relógio atualizado, alcance dos retratos, conferência da sessão, orçamento SQL e independência dos schemas permanecem cobertos. `app/chamados/services/lista_resolver_lavrada.py:53-61,255-288,427-433,494-526`, `app/chamados/tests/test_avisos_resolver.py:200-247`. Nenhuma regressão nova demonstrada. [nao verificado]
-
-**7. Testes:** mordida esperada por inspeção estática. [nao verificado]
-
-- R1: tentativa sobrevive ao timeout e saudável avança na sexta corrida. `app/chamados/tests/test_avisos_resolver.py:430-464`.
-- R2: perda real da sessão antes e depois da reserva, com estados distintos. `app/chamados/tests/test_avisos_resolver.py:309-370`.
-- R3: aviso livre confirmado enquanto outro permanece travado. `app/chamados/tests/test_avisos_resolver.py:372-399`.
-- R4: contagem progressiva, quinta falha, zeragem no sucesso e simulação intacta. `app/chamados/tests/test_avisos_resolver.py:90-108,162-183`.
-- R5: restauração do timeout na mesma conexão. `app/chamados/tests/test_avisos_resolver.py:446-458`.
-- R6: corte temporal anterior à seleção e confirmação pelo relógio atualizado. `app/chamados/tests/test_avisos_resolver.py:466-482`.
-
-## NAO VERIFICADO
-
-Identidade Git independente da cópia, execução dos REDs, defeitos plantados, suíte, duração efetiva, dados de produção e portões do pouso. [nao verificado] [nao verificado]
-
-## 27/12 12:22 · sessao d0096ac17d39 · SMOKE-NAVEGADOR-NAO-FECHA-SALDO · construtor · origem=Code
-
-RESUMO: achado 5 | proximo: Code certificar RED, mutantes, ruff e suite | onde: app/core/tests/test_smoke_gaveta_carrega_uma_vez.py:68
-
-### Decisões
-
-- D-1 — Removido o congelamento duplicado. Mesmos valores de relógio declarados na classe (`app/core/tests/test_smoke_gaveta_carrega_uma_vez.py:68`).
-- D-2 — Extraídos `_cadastro_da_tarefa` e `_tranca_da_tarefa`. Removida a atribuição redundante de cadastro (`app/chamados/tests/test_e3_r3_c7_sem_banco.py:220`).
-- D-3 — Expressão aceita atributos e tags de template. Preservadas as quatro conferências (`app/holerite/tests/test_selo_barra_drawer.py:399`).
-- D-4 — Atualizado exclusivamente `CLASSIFICAR` (`app/core/tests/test_medida_turno_do_par.py:347`).
-- D-5 — Censo AST encontrou 40 classes descendentes de `Cena` ou `CenaDaDecisao` e zero outras com decorador `freeze_time` (`app/chamados/tests/test_resolver.py:35`, `app/chamados/tests/test_resolver_decide.py:33`).
-
-### RED e mutantes para certificação
-
-| Teste | Trecho antes → depois | Mutante que deve derrubá-lo | [nao verificado]
-|---|---|---|
-| Gaveta | `@freeze_time(...)` → `RELOGIO` e `RELOGIO_REAL_ASYNCIO` (`app/core/tests/test_smoke_gaveta_carrega_uma_vez.py:68`) | Duplicar o elemento com `hx-trigger="load"` (`app/templates/chamados/partials/_resolver_pessoa.html:160`). A conferência exige exatamente dois GETs no ciclo (`app/core/tests/test_smoke_gaveta_carrega_uma_vez.py:143`). |
-| Carga | Extração de `_fatos_das_perguntas` → extração também de cadastro e tranca (`app/chamados/tests/test_e3_r3_c7_sem_banco.py:220`) | Retirar `chamado_destino` de `select_related` (`app/chamados/services/tarefa_do_dia.py:598`). Falha esperada na asserção da linha 225 do teste. |
-| Namespace | `assertRaisesRegex(NameError, '_fatos_das_perguntas')` → mesma asserção (`app/chamados/tests/test_e4c_f6f7_c7_sem_banco.py:83`) | Alterar `sem_extracao` para permitir a extração de `_fatos_das_perguntas`. Falha esperada por ausência de `NameError`. |
-| Barra | Regex restrita a `<div style=` → reconhecimento de atributos e tags (`app/holerite/tests/test_selo_barra_drawer.py:399`) | Remover qualquer um dos quatro wrappers (`app/templates/core/_barra_gestao.html:62-66`). A contagem deve falhar com `3 != 4`. |
-| Retrato | 126 → 129 entradas de `B2_menos_B1` (`app/core/tests/test_medida_turno_do_par.py:347`) | Retirar a entrada `resolver.py::apresentar_linhas`. Falha esperada na igualdade da linha 630. |
-
-Certificação dos cinco REDs e mutantes pelo Code [nao verificado].
-
-### D-4 — Retrato medido em memória
-
-Entraram em `B2_menos_B1`:
-
-- `chamados/services/resolver.py::apresentar_linhas` — idade da espera (`app/chamados/services/resolver.py:223-232`).
-- `chamados/views_resolver.py::_leitura_get` — data civil do período inicial (`app/chamados/views_resolver.py:73`).
-- `chamados/views_resolver.py::pagina` — data civil da medição de HE (`app/chamados/views_resolver.py:276`).
-
-Saídas: nenhuma.
-
-Medidos A1=6, A2=15, B1=42, B2=171. Contadores preservados em 9 pareadores e 45 derivações. Composição preservada (`app/core/medida_turno_do_par.py:435-439`). As três entradas são retratos de apresentação ou recorte civil, conforme os sítios acima.
-
-### D-5 — Outras classes
-
-Nenhuma encontrada pelo censo AST local. Referência da classe-base `app/chamados/tests/test_resolver.py:35`.
-
-### Entrega
-
-17 linhas de diff, em quatro arquivos de teste. O quinto teste mantém a asserção existente. Na conferência isolada da expressão da barra, a condição atual e a futura produziram quatro wrappers, e cada retirada individual produziu três (`app/holerite/tests/test_selo_barra_drawer.py:399`).
-
-Suite e ruff [nao verificado]. [nao verificado]
-
-LEI-AKITA: origem=contratos dos cinco testes, testemunha=fontes citadas, RED=anexo x_1 e mutantes descritos, quem-mais-le=D-5, juizes novos=0, padrao=Single Source of Truth. [nao verificado]
-
-_7545 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7547 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
