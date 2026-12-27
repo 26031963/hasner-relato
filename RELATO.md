@@ -1,4 +1,8 @@
-PAREI: ! CLEAR | espera Ronald
+ESPERANDO: CHAMADO-INTERNO-NA-GAVETA-DO-COLAB bateria de selos | pid=1195472 | arquivo=logs/CHAMADO-INTERNO-NA-GAVETA-DO-COLAB/e1/host_v1/r.rc
+
+RESPONDIDA pelo hook de Stop (21:18 26/12, clear nao dado em 10 min, seguiu): antes: PAREI: ! CLEAR | espera Ronald
+
+RESPONDIDA por Ronald (21:15 26/12, avais RETOMA-VAGA e COLHE-AUTO: colher, despachar e rearmar; o contexto segue): antes: PAREI: ! CLEAR | espera Ronald
 
 RESPONDIDA por clear_auto (20:54 26/12, clear feito, fila retomada pelo HANDOFF-SESSAO.md): antes: PAREI: ! CLEAR | espera Ronald
 
@@ -24542,3 +24546,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 21:01 colhido CENTRAL-DE-ACAO-GAVETA p20/r1/r.rc (20:54 rc=0) e p20/defeitos/r.rc (21:00 rc=0): 252 testes verdes e os 20 defeitos caem; falta a releitura, atras da bateria de selos
 - 21:01 GESTAO-DE-CAMPO-PAGINA-UNICA lote 3: a cura do recorte caiu so no ruff (variavel sem uso num teste, test_painel_campo_postos.py:106); os defeitos seguem na pista, e o conserto vai com os testes que faltarem. superado GESTAO-DE-CAMPO-PAGINA-UNICA l3/volta/r.rc (21:01 rc=9): parada pela sessao antes de comecar
 - 21:01 superado GESTAO-DE-CAMPO-PAGINA-UNICA l3/volta/r.rc (21:01 rc=9): parada pela sessao antes de comecar
+- 21:15 RETOMA-VAGA e COLHE-AUTO recebidos (titulos repetidos): zero construtor e o esperado ate perto das 21:30, porque a bateria do CHAMADO-INTERNO corre sozinha na VM desde 20:52 (rodada exclusiva: as tres que dividiram a VM com o Codex cairam). Armados atras dela, abrem sozinhos: construtor_txt12_l2b da EC141, a releitura da GAVETA e a da grade
+- 21:15 colhido CENTRAL-DE-ACAO-GAVETA p21/previa/r.rc (21:06 rc=0): a juncao das quatro obras passa em 1725 testes, e sem a guarda do aviso o teste do chamado interno cai
+- 21:17 CENTRAL-DE-ACAO-GAVETA: cadeia do comboio p21 armada (p21/junta), ensaiada sobre a previa: abre com a releitura sem bloqueio e a fatia 2 do CHAMADO-INTERNO no ar; suite inteira e bateria saem sozinhas, e a leitura final e do opus
+- 21:18 GESTAO-DE-CAMPO-PAGINA-UNICA lote 3: tres defeitos ja passaram sem teste (dar, destino e dar com os do proprio escolhido); lendo os testes, mais seis passariam. DESPACHO GESTAO-DE-CAMPO-PAGINA-UNICA: so os testes que faltam -> Codex construtor (construtor_l3b), armado atras da bateria e da EC141; os demais defeitos seguem na pista
+- 21:18 clear nao dado, seguiu
