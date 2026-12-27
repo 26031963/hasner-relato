@@ -1,7 +1,173 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 15:36** · publicado em **27/12/2026 15:36** (UTC-3)
+> Ultima resposta processada: **27/12/2026 15:37** · publicado em **27/12/2026 15:41** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 15:37 · sessao a71e5ca55ddc · TXT-RESCISAO-DOMINIO · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar RED-CERTO, mutantes e suíte, seguido de opus final | onde: app/folha/models.py:229
+
+## B1a — Construção
+
+- **H-1:** três tabelas reunidas na migration 0015. Data de início reservada ao B1d. `app/folha/migrations/0015_rescisao_e_quem_saiu_no_mensal.py:73` — R1.
+- **H-2:** participação mensal identificada pelo colaborador, com empresa e código fotografados e unicidade por arquivo e pessoa. `app/folha/models.py:229` — R3/R4.
+- **H-3:** data, autor e origem da lista mensal, inicialmente nulos. Origens `geracao` e `comando`. `app/folha/models.py:133` — R5.
+- **H-4:** arquivo e participação rescisória com os campos do contrato. Escolhi índices de linhas, começando em zero, para suportar a associação individual exigida pela emenda P8. `app/folha/models.py:242` — R1.
+- **H-5:** unicidade parcial por colaborador e data de demissão enquanto a substituição estiver nula. `app/folha/models.py:267` — R2.
+- **H-6:** novas FKs com `PROTECT`. A reversão conserva tabelas e metadados da lista. `app/folha/migrations/0015_rescisao_e_quem_saiu_no_mensal.py:49` e `:68` — R1/R6.
+- **H-7:** migration sem preenchimento retrospectivo do mensal. `app/folha/migrations/0015_rescisao_e_quem_saiu_no_mensal.py:80` — R6.
+- **H-8:** docstrings identificam as tabelas e os respectivos lotes escritores. `app/folha/models.py:230`, `:243` e `:252`.
+
+## RED-CERTO
+
+Arquivo `app/folha/tests/test_rescisao_esquema.py`. Motivos previstos por leitura estática, execução [nao verificado].
+
+| RED | Linha | Motivo da queda na BASE |
+|---|---:|---|
+| R1 | 56 | Modelos inexistentes no registro Django. |
+| R2 | 82 | Participação rescisória e sua restrição inexistentes. |
+| R3 | 98 | Participação mensal inexistente. |
+| R4 | 105 | Estruturas de participação por pessoa inexistentes. |
+| R5 | 115 | Campos de autoria e origem da lista inexistentes. |
+| R6 | 137 | Migration 0015 inexistente. Guarda do acervo na ida, volta e reaplicação. |
+
+## Defeitos a plantar pelo Code
+
+**R1 — Permitir exclusão em cascata.** `app/folha/models.py:232`
+
+Antes:
+
+```python
+    colaborador = models.ForeignKey('colaboradores.Colaborador', on_delete=models.PROTECT, related_name='+')
+```
+
+Depois:
+
+```python
+    colaborador = models.ForeignKey('colaboradores.Colaborador', on_delete=models.CASCADE, related_name='+')
+```
+
+`test_esquema_tres_tabelas` deve reprovar o `on_delete`.
+
+**R2 — Retirar a unicidade parcial.** `app/folha/migrations/0015_rescisao_e_quem_saiu_no_mensal.py:136`
+
+Antes:
+
+```python
+            options={'constraints': [
+                models.UniqueConstraint(fields=('colaborador', 'data_demissao'),
+                                        condition=models.Q(substituido_por__isnull=True),
+                                        name='folha_rescisao_vigente_unica'),
+            ]},
+```
+
+Depois:
+
+```python
+            options={'constraints': []},
+```
+
+`test_banco_recusa_duas_rescisoes_vigentes` deve falhar pela ausência do `IntegrityError`.
+
+**R3 — Retirar a unicidade mensal.** `app/folha/migrations/0015_rescisao_e_quem_saiu_no_mensal.py:104`
+
+Antes:
+
+```python
+            options={'constraints': [
+                models.UniqueConstraint(fields=('arquivo', 'colaborador'), name='folha_mensal_participante_unico'),
+            ]},
+```
+
+Depois:
+
+```python
+            options={'constraints': []},
+```
+
+`test_banco_recusa_participante_mensal_repetido` deve falhar pela ausência do `IntegrityError`.
+
+**R4 — Identificar pelo código Domínio.** `app/folha/migrations/0015_rescisao_e_quem_saiu_no_mensal.py:105`
+
+Antes:
+
+```python
+                models.UniqueConstraint(fields=('arquivo', 'colaborador'), name='folha_mensal_participante_unico'),
+```
+
+Depois:
+
+```python
+                models.UniqueConstraint(fields=('arquivo', 'codigo_dominio'), name='folha_mensal_participante_unico'),
+```
+
+`test_mesmo_codigo_em_duas_pessoas_nao_se_confunde` deve falhar ao inserir a segunda pessoa.
+
+**R5 — Presumir lista existente.** `app/folha/models.py:137`
+
+Antes:
+
+```python
+    lista_participantes_origem = models.CharField(
+        max_length=7, choices=[('geracao', 'Geração'), ('comando', 'Comando posterior')],
+        null=True, blank=True,
+    )
+```
+
+Depois:
+
+```python
+    lista_participantes_origem = models.CharField(
+        max_length=7, choices=[('geracao', 'Geração'), ('comando', 'Comando posterior')],
+        null=True, blank=True, default='geracao',
+    )
+```
+
+`test_lista_ausente_difere_da_lista_completa` deve reprovar a origem presumida.
+
+**R6 — Apagar o histórico na reversão.** `app/folha/migrations/0015_rescisao_e_quem_saiu_no_mensal.py:49`
+
+Antes:
+
+```python
+        pass
+```
+
+Depois:
+
+```python
+        super().database_backwards(app_label, schema_editor, from_state, to_state)
+```
+
+`test_migration_preserva_acervo_mensal` deve reprovar a ausência das tabelas. O mesmo mutante em `:68` deve reprovar a perda dos metadados da lista após reaplicação.
+
+Resultados dos mutantes [nao verificado].
+
+## Selos da casa
+
+| Selo | O que cobra e encaminhamento |
+|---|---|
+| `app/core/tests/test_contract_escritores_estado.py:203` | Acrescentar os campos da lista em `:15` no B1b e `substituido_por` no B1e, quando existirem escritores. |
+| `app/core/tests/test_contract_portas.py:32` | Censo das rotas de escrita. B1a somente estabelece o esquema. |
+| `app/core/tests/test_censo_escritas.py:312` | Conferência dos modelos declarados. Acrescentar as três entidades em `app/core/portas.py:78` e seus escritores em `:517`, nos B1b/B1e. |
+| `app/folha/tests/test_chokepoint_folha_gate.py:62` | Acrescentar as entidades à enumeração em `:32` nos lotes dos respectivos escritores. |
+| `app/core/tests/test_contract_configuracao_nao_mente.py:93` | Conferência de campos editáveis nas telas e admins. B1a somente estabelece o esquema. |
+| `bin/tests/test_mao_unica.sh:38` | A migration exige o rito de mão única e APROVA-DIFF. |
+
+## Diff
+
+| Arquivo | Linhas acrescentadas |
+|---|---:|
+| `app/folha/models.py:133` | 52 |
+| `app/folha/migrations/0015_rescisao_e_quem_saiu_no_mensal.py:1` | 142 |
+| `app/folha/tests/test_rescisao_esquema.py:1` | 200 |
+| **Total** | **394** |
+
+Sintaxe AST conferida nos três arquivos. Diff dentro do apetite de 400 linhas.
+
+Execução da migration, recusas efetivas do banco, concorrência, RED/VERDE, mutantes e suíte [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=app/folha/models.py:267, testemunha=restrição única parcial do banco, RED=app/folha/tests/test_rescisao_esquema.py:82, quem-mais-le=app/folha/export.py:670 e app/folha/services/competencia_paga.py:23, juizes novos=0, padrao=Single Source of Truth.
 
 ## 27/12 15:36 · sessao 85dd786df205 · ESCOPO-POR-BASE · leitura · origem=Code
 
@@ -2391,80 +2557,4 @@ RESUMO: bloqueia 1 | fila 3 | commit b7e85b4d0ec9d25de1c4923f116eee1d1c8992a5 | 
 - REDs efetivamente executados, nove mutantes, ruff, suíte e comportamento JavaScript no navegador [nao verificado]. [nao verificado]
 - Identidade Git da cópia, impacto em produção e concorrência efetiva no PostgreSQL [nao verificado].
 
-## 27/12 12:33 · sessao 5410a08a150a · FOLHA-GESTAO-ETAPA-2 · construtor · origem=Code
-
-RESUMO: achado | bloqueia 0 | proximo: certificação pelo Code (RED, mutantes, ruff e suíte) | onde: app/ponto/tests/test_razao_sobra_c6_txt_sem_banco.py:49
-
-- **D-1** — O recorte termina na atribuição AST de `_apv`, inclusive, e executa dentro de uma função que devolve `locals()`. O recorte antigo produz `SyntaxError` na compilação estática. O corrigido compila. `app/ponto/tests/test_razao_sobra_c6_txt_sem_banco.py:49-61`
-- **D-2** — Dublês de `transaction.atomic`, `logging` e `recusou=self.fail`. `app/ponto/tests/test_razao_sobra_c6_txt_sem_banco.py:56-58`
-- **D-3** — Nome do teste e três conferências preservados integralmente, inclusive `consulta_carimbo.assert_called_once_with([1])`. `app/ponto/tests/test_razao_sobra_c6_txt_sem_banco.py:15,63-66`
-- **D-4** — Espera por `afterSettle`, sujeita ao prazo existente do Chromium. `app/folha/tests/test_smoke_gestao_folha.py:837`, `app/core/tests/test_smoke_chromium.py:143`
-- **D-5** — Censo abaixo. As demais âncoras examinadas continuam localizáveis.
-
-**Defeitos a plantar**
-
-1. Trocar os turnos gravados pelos apurados em `app/folha/views.py:267`.
-
-   Antes:
-   ```python
-   _abertos_gravados = dict(fechamentos.values_list('colaborador_id', 'turnos_abertos'))
-   ```
-
-   Depois:
-   ```python
-   _abertos_gravados = {f.colaborador_id: f.turnos_abertos for f in _fechs_lido}
-   ```
-
-   RED esperado na conferência das travas de aprovação. `app/ponto/tests/test_razao_sobra_c6_txt_sem_banco.py:63`
-
-2. Admitir pessoa sem mensal gravado no carimbo em `app/folha/views.py:297`.
-
-   Antes:
-   ```python
-   if _c in _abertos_gravados and not _travas_txt[_c]
-   ```
-
-   Depois:
-   ```python
-   if not _travas_txt[_c]
-   ```
-
-   RED esperado pela consulta com `[1, 3]` em vez de `[1]`. `app/ponto/tests/test_razao_sobra_c6_txt_sem_banco.py:66`
-
-3. Perder o texto digitado após falha de rede em `app/templates/folha/gestao.html:73`.
-
-   Antes:
-   ```javascript
-   busca.defaultValue = busca.value;
-   ```
-
-   Depois:
-   ```javascript
-   busca.defaultValue = '';
-   ```
-
-   RED esperado pela divergência do estado após a recusa. `app/folha/tests/test_smoke_gestao_folha.py:832,871`
-
-**D-5 — Censo por leitura estática**
-
-- `app/folha/tests/test_porta_do_export.py:612` — Encontra as três âncoras da porta e sua ordem em `app/folha/views.py:214-233`.
-- `app/folha/tests/test_pdf_export_conservacao.py:294` — Encontra `montar_linhas_export` em `app/folha/views.py:308-311`.
-- `app/ponto/tests/test_contract_juiz_fechamento.py:117` — Encontra `gerar_dominio_txt` em `app/folha/views.py:168`.
-- `app/folha/tests/test_gestao_folha.py:348` — Encontra `_recorte_da_barra` em `app/folha/views_gestao.py:22,145`.
-- `app/folha/tests/test_retrato_folha_um_derivador.py:87` — Encontra o módulo dono em `app/folha/retrato_folha.py:25`.
-- `app/folha/tests/test_retrato_por_que_por_dia.py:1399,1444` — Encontra o módulo leitor e a função de lavra em `app/folha/retrato_folha.py:1394`.
-- `app/chamados/tests/test_e3_r3_c14_sem_banco.py:465-469` — Encontra o comentário, `led_da_linha` e `GRUPOS_PILULA` em `app/folha/retrato_folha.py:200,562,692`.
-- `app/chamados/tests/test_e3_r3_c15_sem_banco.py:205,231` — Encontra os dois leitores de frescor em `app/folha/retrato_folha.py:1620,1682`.
-- `app/chamados/tests/test_e3_r3_c16_sem_banco.py:128,143` — Encontra `frescor_dos_retratos` e `competencias_do_retrato` em `app/folha/retrato_folha.py:1602,1620`.
-- `app/chamados/tests/test_e3_r3_c17_sem_banco.py:72,268` — Encontra `competencias_do_retrato` e sua documentação em `app/folha/retrato_folha.py:1602-1609`.
-- `app/chamados/tests/test_e3_degrau_dono_e_porta.py:958-971` — Encontra mapas e funções do recorte em `app/folha/retrato_folha.py:218,268,271,394,422,436,1387,1394`.
-- `app/chamados/tests/test_raiz_disputa_col265.py:128-135` — Encontra os mapas e funções solicitados em `app/folha/retrato_folha.py:126,218,394,479,495,511`.
-- `app/chamados/tests/e3_portas_apoio.py:139-151` — Encontra mapas e funções de portas em `app/folha/retrato_folha.py:1152-1181`. Consumidores em `app/chamados/tests/test_e3_r3_c11_sem_banco.py:68,346` e `app/chamados/tests/e3_v8_apoio.py:75`.
-- `app/chamados/tests/test_e3_r3_c4_sem_banco.py:27-29` e `app/folha/tests/test_ferias_com_batida.py:159` — Encontram o módulo completo para carregamento em memória.
-- `app/core/tests/test_medida_turno_do_par.py:393` — Encontra o sítio nomeado `frescor_dos_retratos` em `app/folha/retrato_folha.py:1620`.
-
-**Entrega:** dois arquivos de teste alterados, 9 inserções e 6 remoções. Compilação estática e `git diff --check` conferidos. Resultado dos testes, mutantes, ruff e suíte [nao verificado]. [nao verificado]
-
-LEI-AKITA: origem=app/ponto/tests/test_razao_sobra_c6_txt_sem_banco.py:49, testemunha=app/folha/views.py:256-298, RED=app/ponto/tests/test_razao_sobra_c6_txt_sem_banco.py:15, quem-mais-le=censo D-5, juizes novos=0, padrao=Single Source of Truth.
-
-_7552 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7553 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

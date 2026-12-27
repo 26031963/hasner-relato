@@ -19746,6 +19746,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**27/12 15:39:32 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:23b1bb2851 (541 car., na trilha privada)
+
 **27/12 15:30:52 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:188deeef10 (46 car., na trilha privada)
 
 **27/12 15:30:36 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:ce9871f68c (1164 car., na trilha privada)
@@ -25799,3 +25801,7 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 15:31 RETOMADA: 1) o juiz diz o que colher; 2) suíte c3/volta, bateria c3/host e pouso c3/pouso andam sozinhos; 3) verif_c3 decide se o Copiloto fica no comboio; 4) verif_f1 e sonda_f1 do ESCOPO-POR-BASE, depois leitura final do opus; 5) construtores b2v, v3 e b1a, com o passo seguinte no PROXIMO de cada obra; 6) F2 no ar = comando da tabela com --apply e nova simulação; 7) LISTA e Folha parte A no ar = aviso do ESMERIL-DA-FABRICA no topo e esperar o sim dele.
 - 15:33 colhido COPILOTO-CONVERSA-POR-SESSAO verif_c3/r.rc (15:33 rc=0) bloqueia 0, fila 3; fica no terceiro comboio, elo 3.
 - 15:34 CORREÇÃO sobre COPILOTO-CONVERSA-POR-SESSAO: a linha acima que diz "fica no terceiro comboio" valeu até eu ler o laudo inteiro. O pouso foi relargado (pid 2111712) e para antes do elo 3 enquanto não houver resposta do Ronald sobre o teto de linhas; o "19 linhas de produto de 40" das 12:44 contava só as que entram.
+- 15:37 colhido ESCOPO-POR-BASE verif_f1/r.rc (15:35 rc=0) primeira leitura: bloqueia 6, fila 3. Efeito de hoje: nenhum, porque nenhuma conta limitada por posto tem permissão de escala, e o corte proíbe dar antes das duas fatias. Volta 1 de 2.
+- 15:37 colhido ESCOPO-POR-BASE sonda_f1/r.rc (15:36 rc=0) roteiro da medida, só leitura, contagens e resumos sem nome; rodando na sombra nas duas árvores (medida_f1). Achado antigo do roteiro, fora da fatia: copiar e excluir tipo de escala aceitam GET (app/escala/views.py:474,490), vai ao BACKLOG.
+- 15:38 colhido TXT-RESCISAO-DOMINIO construtor_b1a/r.rc (15:37 rc=0) lote B1a em 196e4210c (refs/rescaldo/txt-rescisao-b1a): três tabelas, 394 linhas de 400, estilo limpo. DESPACHO: recorte e 7 defeitos plantados -> pista (r_b1a).
+- 15:38 superado ESCOPO-POR-BASE medida_f1/r.rc (15:37 rc=1) o contêiner não abriu, faltavam app/logs e app/media nas cópias; criadas e relargado.
