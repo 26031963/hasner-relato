@@ -1,6 +1,6 @@
 PAREI: ! CLEAR | espera Ronald
 RESPONDIDA por clear do Ronald (20:33): PAREI: ! CLEAR | espera Ronald
-AVISO: DISCO-VIGIA / em 79%, volume do Postgres de prod em 79% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 79% antes, 79% depois; detalhe na secao Disco do ESTADO
+AVISO: DISCO-VIGIA / em 80%, volume do Postgres de prod em 80% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 79% antes, 79% depois; detalhe na secao Disco do ESTADO
 RESPONDIDA por clear do Ronald (20:29): PAREI: ! CLEAR | espera Ronald
 RESPONDIDA por clear_auto (20:04): PAREI: ! CLEAR | espera Ronald
 RESPONDIDA por clear do Ronald (19:57): PAREI: ! CLEAR | espera Ronald
