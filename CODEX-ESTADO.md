@@ -1,7 +1,273 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 07:59** · publicado em **27/12/2026 08:01** (UTC-3)
+> Ultima resposta processada: **27/12/2026 08:03** · publicado em **27/12/2026 08:06** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 08:03 · sessao 4bf4e9b7bb22 · CENTRAL-DE-ACAO-LISTA-F2 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code conferir RED-CERTO, mutantes e suíte | onde: app/chamados/services/lista_resolver_lavrada.py:134
+
+## Entrega B1
+
+Construção entregue na cópia, sobre o HEAD conferido `c3c727e95a904ca64059f86c3196efcdc801af0e`. A migration cria duas tabelas e o escritor publica individualmente pela fonte comum. (`app/chamados/migrations/0063_lista_resolver.py:8`, `app/chamados/services/lista_resolver_lavrada.py:134`)
+
+A validação estática confirmou a sintaxe dos 11 arquivos e a correspondência entre modelos, campos, restrições e índices da migration. Execução PostgreSQL, REDs, mutantes e suíte [nao verificado]. [nao verificado]
+
+## Decisões
+
+| Decisão | Implementação |
+|---|---|
+| D-1 | `CasoResolverLavrado` com referências escalares, sem FK física. `app/chamados/models.py:5625-5652` |
+| D-2 | Unicidades condicionais e restrições de domínio e nulabilidade. `app/chamados/models.py:5656-5683` |
+| D-3 | Seis índices de recorte dos casos, além das unicidades. `app/chamados/models.py:5685-5692` |
+| D-4 | `AvisoResolver`, UUID por ocorrência e enumeração dos 41 atos. `app/chamados/models.py:5695-5765` |
+| D-5 | Controle singleton com UUID zero, inicialmente incompleto. `app/chamados/services/lista_resolver_lavrada.py:126-131` |
+| D-6 | Índices parciais e retenção contratual de sete dias após confirmação. `app/chamados/models.py:5695-5701,5800-5815` |
+| D-7 | Montagem comum anterior à redução dos entregues a contadores. `app/chamados/services/resolver.py:121-168` |
+| D-8 | Universo integral, empresas visíveis e HE no dia local recebido. `app/chamados/services/lista_resolver_lavrada.py:69-76` |
+| D-9 | Referência e instante da resposta vencedora pela composta. `app/chamados/services/resolver.py:198-219` |
+| D-10 | Pergunta padrão e identificação do ramo da frase no apresentador compartilhado. `app/chamados/services/resolver_caso.py:151-180,428-441` |
+| D-11 | Fechamento dos alcances atuais e anteriores, seguido da substituição individual. `app/chamados/services/lista_resolver_lavrada.py:38-66,111-123` |
+| D-12 | Trava advisory de sessão por schema, transação própria em `REPEATABLE READ` e liberação em `finally`. `app/chamados/services/lista_resolver_lavrada.py:25-35,134-154` |
+| D-13 | `VERSAO_LISTA = 1`, `ESCRITORES`, `FAMILIA_DE`, `PORTAS` e referências às provas na matriz. `app/chamados/services/lista_resolver_lavrada.py:18,100-101`, `app/core/tests/test_contract_escritores_estado.py:15-35`, `app/core/portas.py:73,248-250`, `app/core/contratos_estruturais.py:501-509` |
+| D-14 | Inventário explícito das referências, carimbos, códigos e frase calculada na máscara. `bin/sombra_regras_pessoais.py:168-186` |
+
+## Migration
+
+### CasoResolverLavrado
+
+Colunas criadas em `app/chamados/migrations/0063_lista_resolver.py:11-36`.
+
+| Grupo | Colunas |
+|---|---|
+| Identidade | `id`, `tipo`, `chamado_id`, `colaborador_id`, `empresa_id` |
+| Localização | `posto_id`, `praca_id` |
+| Classificação | `verbo`, `lado`, `motivo` |
+| Tempo | `dia_fato`, `dia`, `abertura`, `competencia_mes`, `competencia_ano` |
+| Folha e HE | `folha_paga`, `minutos_he`, `estado_he` |
+| Perguntas | `resposta_pergunta_id`, `resposta_em`, `pergunta_exibida_id` |
+| Frase | `frase_calculada`, `frase_origem`, `frase_ausencia_id` |
+| Fotografia | `versao_lista`, `lista_lavrada_em` |
+
+**Restrições**
+
+| Nome | Impede | Onde |
+|---|---|---|
+| `resolver_chamado_unico` | Duplicação do chamado original | Migration:40-41 |
+| `resolver_he_unica` | Duplicação da HE no mesmo recorte completo | Migration:42-43 |
+| `resolver_donos` | Identidades inválidas de pessoa e empresa | Migration:44-45 |
+| `resolver_competencia` | Competência parcial ou mês inválido | Migration:46-49 |
+| `resolver_tipo_campos` | Mistura de tipos, verbos, lados e campos obrigatórios | Migration:50-59 |
+| `resolver_resposta_par` | Referência de resposta sem instante ou vice-versa | Migration:60-62 |
+| `resolver_frase_ramo` | Coexistência de frase calculada com ramo de leitura da origem | Migration:63-67 |
+
+**Índices** em `app/chamados/migrations/0063_lista_resolver.py:70-75`.
+
+- Pessoa/dia.
+- Lado/dia/pessoa.
+- Empresa/lado/dia.
+- Posto/dia.
+- Praça/dia.
+- Empresa/ano/mês da competência.
+
+### AvisoResolver
+
+Colunas criadas em `app/chamados/migrations/0063_lista_resolver.py:82-144`.
+
+| Grupo | Colunas |
+|---|---|
+| Evento | `id`, `chave_evento`, `tipo_ato`, `escopo` |
+| Referências | `chamado_id`, `pergunta_id`, `colaborador_id`, `empresa_id`, `posto_id`, `praca_id` |
+| Recorte | `dia`, `competencia_mes`, `competencia_ano` |
+| Processamento | `criado_em`, `aviso_estado`, `aviso_tentativas`, `aviso_tentado_em`, `aviso_erro`, `aviso_confirmado_em` |
+| Controle | `versao_controle`, `reconstrucao_integral_em` |
+
+**Restrições**
+
+| Nome | Impede | Onde |
+|---|---|---|
+| Unicidade de `chave_evento` | Duplicação da ocorrência | Migration:83 |
+| `aviso_resolver_identidade` | Segundo controle, ato fora de 1–41 e mistura entre controle e evento | Migration:148-161 |
+| `aviso_resolver_comp` | Competência parcial ou inválida | Migration:162-165 |
+| `aviso_resolver_escopo` | Escopo sem referências obrigatórias | Migration:166-173 |
+| `aviso_resolver_confirmacao` | Confirmação sem instante ou instante sem confirmação | Migration:174-177 |
+| `aviso_resolver_erro` | Código de erro fora do vocabulário fechado | Migration:178-180 |
+
+Índices parciais de pendentes por criação/PK, pessoa/criação, empresa/competência, confirmados por confirmação e falhas por estado. (`app/chamados/migrations/0063_lista_resolver.py:183-191`)
+
+## RED-CERTO
+
+As razões abaixo foram obtidas por leitura da BASE e do código construído. A mordida efetiva no PostgreSQL e a execução dos mutantes estão [nao verificado].
+
+| RED | Por que cai na BASE | Mutante a plantar | Teste novo | [nao verificado]
+|---|---|---|---|
+| R-1 | Pago reduzido a contador. `resolver.py:139-143` na BASE | Descartar entregues antes da publicação | `test_lista_resolver_lavrada.py:49` |
+| R-2 | Chave HE apresentada contém só o dia. `resolver.py:77-79` | Retirar empresa, mês ou ano da chave condicional, individualmente | `test_lista_resolver_lavrada.py:65` |
+| R-3 | Inexistência das novas restrições na BASE | Remover cada unicidade ou restrição correspondente separadamente | `test_lista_resolver_lavrada.py:92` |
+| R-4 | Inexistência da projeção separando dia e competência. `resolver.py:82-89` | Derivar competência pelo dia apresentado | `test_lista_resolver_lavrada.py:116` |
+| R-5 | `com_resposta` perde a PK vencedora. `resolver.py:195-205` na BASE | Eleger pela coluna crua `respondida_em` ou retirar o desempate por PK | `test_lista_resolver_lavrada.py:127` |
+| R-6 | Enriquecimento perde a pergunta escolhida. `resolver_caso.py:407-433` na BASE | Escolher a primeira pergunta cronológica | `test_lista_resolver_lavrada.py:144` |
+| R-7 | Inexistência da forma persistível da frase. `resolver_caso.py:151-169` | Ignorar presença de batida ou aceitar batida de outra pessoa | `test_lista_resolver_lavrada.py:157` |
+| R-8 | Frases e resposta carregam textos livres na apresentação. `resolver_caso.py:151-169`, `resolver.py:195-204` na BASE | Persistir cada um dos quatro textos protegidos | `test_lista_resolver_lavrada.py:171` |
+| R-9 | Escritor individual inexistente na BASE | Retirar a exclusão dos casos excedentes ou a identidade anterior do alcance | `test_lista_resolver_lavrada.py:195` |
+| R-10 | Publicação por caso inexistente na BASE | Limitar o universo da partição ao chamado solicitado | `test_lista_resolver_lavrada.py:220` |
+| R-11 | Controle e avisos inexistentes na BASE | Marcar controle completo na operação individual ou liberar segunda identidade de controle | `test_lista_resolver_lavrada.py:240` |
+| R-12 | Entidades e prova da porta inexistentes na BASE | Enriquecer todos os casos na GET ou retirar entidade de `FAMILIA_DE` | `test_lista_resolver_lavrada.py:265`, `test_porta_chamado_e3.py:122` |
+
+Duas provas complementares foram escritas.
+
+- HE efetivamente lavrada que sai após decisão vigente. O mutante é ignorar a decisão na seleção. `app/chamados/tests/test_lista_resolver_lavrada.py:81`.
+- Duas aplicações com a mesma fotografia conservam linhas, PKs e controle. O mutante é substituir por inserções que alteram a identidade física. `app/chamados/tests/test_porta_chamado_e3.py:103-118`.
+
+### Trechos literais da cura
+
+**Identidade dos entregues, R-1**
+
+Antes (`resolver.py:141-142`, BASE)
+
+```python
+entregues = Counter(c['lado'] for c in casos if c['chamado'].pk in pagos)
+vivos = [c for c in casos if c['chamado'].pk not in pagos] + no_recorte(he, entradas, empresa)
+```
+
+Depois (`app/chamados/services/resolver.py:146-149`)
+
+```python
+for c in casos:
+    c['verbo'] = verbos[c['chamado'].pk]
+    c['folha_paga'] = c['chamado'].pk in pagos
+```
+
+**Identidade HE, R-2 e R-3**
+
+Antes, a chave de apresentação.
+
+```python
+chave=f'he{dia.isoformat()}'
+```
+
+Depois (`app/chamados/services/lista_resolver_lavrada.py:105-108`)
+
+```python
+return 'he', linha.empresa_id, linha.competencia_ano, linha.competencia_mes, linha.colaborador_id, linha.dia
+```
+
+**Dia e competência, R-4**
+
+Depois, a origem da competência e do dia é preservada separadamente. (`app/chamados/services/lista_resolver_lavrada.py:89-90`)
+
+```python
+dia_fato=caso.get('dia_do_fato'), dia=caso['dia'], abertura=caso['abertura'],
+competencia_mes=comp.mes if comp else None, competencia_ano=comp.ano if comp else None,
+```
+
+**Última resposta, R-5**
+
+Antes (`resolver.py:195`, BASE)
+
+```python
+c['resposta_em'] = resposta[0][0] if resposta else None
+```
+
+Depois (`app/chamados/services/resolver.py:218-219`)
+
+```python
+c['resposta_em'] = resposta[0][0] if resposta else None
+c['resposta_pergunta_id'] = resposta[0][1] if resposta else None
+```
+
+**Pergunta exibida e frase, R-6 a R-8**
+
+Depois (`app/chamados/services/resolver_caso.py:156-158,428`)
+
+```python
+referencias.update({'frase_origem': origem, 'frase_ausencia_id': ausencia_id,
+                    'frase_calculada': frase if origem is None else None})
+```
+
+```python
+referencias = {'pergunta_exibida_id': aberta.pk if aberta else None}
+```
+
+**Substituição e alcance, R-9 e R-10**
+
+Depois (`app/chamados/services/lista_resolver_lavrada.py:117-123,150-152`)
+
+```python
+linha.pk = antigas.pop(chave_caso(linha), None)
+```
+
+```python
+CasoResolverLavrado.objects.filter(pk__in=antigas.values()).delete()
+```
+
+```python
+pessoas = _alcances(colaborador_id, chamado_id)
+casos = fonte_lista_resolver(agora=agora, pessoas=pessoas)
+```
+
+**Controle incompleto, R-11**
+
+Depois (`app/chamados/services/lista_resolver_lavrada.py:129-131`)
+
+```python
+controle.versao_controle = VERSAO_LISTA
+controle.aviso_estado = 'controle_incompleto'
+controle.save(force_insert=True)
+```
+
+**Escritor único, R-12**
+
+Depois (`app/core/portas.py:249-250`)
+
+```python
+'CasoResolverLavrado': ('chamados/services/lista_resolver_lavrada.py',),
+'AvisoResolver': ('chamados/services/lista_resolver_lavrada.py',),
+```
+
+## Sigilo
+
+| Possível entrada de texto livre | Proteção na publicação |
+|---|---|
+| Assunto ou título | Ramo `assunto`, com frase calculada nula |
+| Resposta do colaborador | Somente PK e instante |
+| Rótulo de ausência | Ramo `ausencia`, com referência validada |
+| `hora_tentativa` | Ramo `excecao`, com frase calculada nula |
+| Mensagem de erro do aviso | Campo restrito a códigos fechados |
+
+Autoridades e armazenamento em `app/chamados/services/resolver_caso.py:151-180`, `app/chamados/services/lista_resolver_lavrada.py:79-102`, `app/chamados/models.py:5797-5799`. Prova por marcadores em `app/chamados/tests/test_lista_resolver_lavrada.py:171-193`.
+
+## Contagem do diff
+
+Contagem estática da cópia, após conferir HEAD e caminhos modificados.
+
+| Arquivo | Adições | Remoções |
+|---|---:|---:|
+| `app/chamados/models.py` | 191 | 0 |
+| `app/chamados/migrations/0063_lista_resolver.py` | 195 | 0 |
+| `app/chamados/services/resolver.py` | 29 | 7 |
+| `app/chamados/services/resolver_caso.py` | 24 | 11 |
+| `app/chamados/services/lista_resolver_lavrada.py` | 154 | 0 |
+| `app/chamados/tests/test_lista_resolver_lavrada.py` | 280 | 0 |
+| `app/chamados/tests/test_porta_chamado_e3.py` | 31 | 1 |
+| `app/core/portas.py` | 4 | 0 |
+| `app/core/contratos_estruturais.py` | 4 | 1 |
+| `app/core/tests/test_contract_escritores_estado.py` | 21 | 0 |
+| `bin/sombra_regras_pessoais.py` | 20 | 0 |
+| **Total** | **953** | **20** |
+
+Código e declarações somam 642 adições. Testes comportamentais somam 311 adições, 11 acima da estimativa superior do apetite. [nao verificado]
+
+## Pendências de verificação
+
+- Motivo efetivo de cada RED, mutantes mortos, suíte inteira e censo estrutural executado [nao verificado]. [nao verificado]
+- DDL e restrições no PostgreSQL, concorrência real, máscara em sombra e desempenho [nao verificado].
+- Igualdade caso a caso com a frota de produção [nao verificado].
+- Reconstrução integral, comparação e isolamento do cache de catálogo pertencem ao B2, conforme o dossiê fornecido.
+
+**CASO-DE-ORIGEM** — a prova reúne dois chamados acionáveis e um entregue, conserva suas identidades e verifica a HE por recorte. (`app/chamados/tests/test_lista_resolver_lavrada.py:49-90`)
+
+LEI-AKITA: origem=app/chamados/services/resolver.py:121, testemunha=app/chamados/services/resolver_caso.py:151 e app/chamados/services/resolver.py:198, RED=app/chamados/tests/test_lista_resolver_lavrada.py:49, quem-mais-le=app/chamados/views_resolver.py:251-270, juizes novos=0, padrao=Single Source of Truth.
 
 ## 27/12 07:59 · sessao 78d452fa1337 · CENTRAL-DE-ACAO-LISTA · construtor · origem=Code
 
@@ -1693,218 +1959,4 @@ Sintaxe AST e `git diff --check` conferidos nos dois arquivos. RED, GREEN, mutan
 
 LEI-AKITA: origem=app/chamados/services/raiox.py:72, testemunha=app/chamados/models.py:4239, RED=app/chamados/tests/test_creditos_perguntas_recorte.py:111, quem-mais-le=verbos.py:34 fio.py:756 medir_passivo_slot_celula.py:206, juizes novos=0, padrao=Single Source of Truth.
 
-## 27/12 07:39 · sessao 32cfc28a40fa · CENTRAL-DE-ACAO-LISTA · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar RED-CERTO, mutantes e suíte | onde: app/ponto/services/gestao_he.py:428-435
-
-### Decisões
-
-- **A-1:** recorte antecipado em cópia rasa do retrato. `app/ponto/services/gestao_he.py:429-432`
-- **A-2:** normalização e igualdade textual preservadas, incluindo cadastro ausente. `app/ponto/services/gestao_he.py:429-435`
-- **A-3:** metadados, janela e dias preservados. `app/ponto/tests/test_selo_gestao_he_leitura_individual.py:191-208`
-- **A-4:** leitura das decisões, lavratura e cobertura restrita à seleção. `app/ponto/services/gestao_he.py:267-279,431-432`
-- **A-5:** ordenação estável, minutos e repetições preservados. `app/ponto/services/gestao_he.py:379,433-435`
-- **A-6:** representação reserva avaliada somente quando falta o atributo `nome`. `app/ponto/services/gestao_he.py:291-293`
-- **A-7:** opções e filtros de `enriquecer` preservados. `app/ponto/tests/test_selo_gestao_he_leitura_individual.py:237-296`
-- **A-8:** cura com seis linhas adicionadas e cinco retiradas. Ganho efetivo [nao verificado].
-
-### REDs e caracterizações
-
-| Selo | Falha esperada na BASE, por inspeção |
-|---|---|
-| A-R1 | SQL de cadastro recebe também o ID alheio. Testa crescimento de 2 para 22 pessoas e seis consultas com escopo individual. `test_selo_gestao_he_leitura_individual.py:93-136` |
-| A-R2 | `getattr` avalia antecipadamente `str` das relações. Testa nomes normais, vazios, nulos e atributos ausentes. `test_selo_gestao_he_leitura_individual.py:138-164` |
-| A-R3 | Caracterização com listas literais, entradas de seleção, busca, limite, empate e repetição. `test_selo_gestao_he_leitura_individual.py:166-189` |
-| A-R4 | O teste de recorte acusa o retrato inteiro entregue a `enriquecer`. O teste direto caracteriza campos, opções, calendário, decisões, totais e filtros. `test_selo_gestao_he_leitura_individual.py:191-296` | [nao verificado]
-
-Execução dos REDs e caracterizações [nao verificado].
-
-### Mutantes para o Code plantar
-
-**1. Devolver o retrato inteiro ao enriquecimento.** `gestao_he.py:429-435`
-
-Antes:
-
-```python
-    _so = str(colab or '').strip()
-    if _so and _ret:
-        _ret = dict(_ret, colabs=[c for c in (_ret.get('colabs') or []) if str(c['colab']) == _so])
-    _vis = enriquecer(_ret, limite=limite, busca=(busca or '').strip())
-    return ['%s:%s:%s' % (c['colab'], d['data'], d['minutos'])
-            for c in _vis['colabs'] for d in c['dias'] if d.get('estado') == 'sem_decisao'
-            and (d.get('acima') or not so_acima)]
-```
-
-Depois:
-
-```python
-    _so = str(colab or '').strip()
-    _vis = enriquecer(_ret, limite=limite, busca=(busca or '').strip())
-    return ['%s:%s:%s' % (c['colab'], d['data'], d['minutos'])
-            for c in _vis['colabs'] for d in c['dias'] if d.get('estado') == 'sem_decisao'
-            and (d.get('acima') or not so_acima)
-            and (not _so or str(c['colab']) == _so)]
-```
-
-Queda esperada em A-R1 e A-R4. `test_selo_gestao_he_leitura_individual.py:124,191`
-
-**2. Restaurar a avaliação antecipada do nome reserva.** `gestao_he.py:291-293`
-
-Antes:
-
-```python
-            pracas[_pr.pk] = _pr.nome if hasattr(_pr, 'nome') else str(_pr)
-            postos[_po.pk] = _po.nome if hasattr(_po, 'nome') else str(_po)
-```
-
-Depois:
-
-```python
-            pracas[_pr.pk] = getattr(_pr, 'nome', str(_pr))
-            postos[_po.pk] = getattr(_po, 'nome', str(_po))
-```
-
-Queda esperada em A-R2. `test_selo_gestao_he_leitura_individual.py:138`
-
-**3. Normalizar o filtro como inteiro.** `gestao_he.py:429`
-
-Antes:
-
-```python
-    _so = str(colab or '').strip()
-```
-
-Depois:
-
-```python
-    _so = str(colab or '').strip()
-    if _so.isdigit():
-        _so = str(int(_so))
-```
-
-Queda esperada em A-R3, seleção com zero à esquerda. `test_selo_gestao_he_leitura_individual.py:166`
-
-**4. Reduzir a janela ou modificar o retrato original.** `gestao_he.py:431`
-
-Trecho antes:
-
-```python
-        _ret = dict(_ret, colabs=[c for c in (_ret.get('colabs') or []) if str(c['colab']) == _so])
-```
-
-Mutante da janela:
-
-```python
-        _ret = dict(_ret, data_ref=_ret['data_ini'],
-                    colabs=[c for c in (_ret.get('colabs') or []) if str(c['colab']) == _so])
-```
-
-Mutante da foto:
-
-```python
-        _ret['colabs'] = [c for c in (_ret.get('colabs') or []) if str(c['colab']) == _so]
-```
-
-Queda esperada em A-R4, pela conferência dos metadados e da integridade da foto compartilhada. `test_selo_gestao_he_leitura_individual.py:191-208`
-
-**5. Deduplicar ocorrências.** `gestao_he.py:433-435`
-
-Antes:
-
-```python
-    return ['%s:%s:%s' % (c['colab'], d['data'], d['minutos'])
-            for c in _vis['colabs'] for d in c['dias'] if d.get('estado') == 'sem_decisao'
-            and (d.get('acima') or not so_acima)]
-```
-
-Depois:
-
-```python
-    return list(dict.fromkeys('%s:%s:%s' % (c['colab'], d['data'], d['minutos'])
-                              for c in _vis['colabs'] for d in c['dias'] if d.get('estado') == 'sem_decisao'
-                              and (d.get('acima') or not so_acima)))
-```
-
-Queda esperada em A-R3 pela perda da ocorrência repetida. `test_selo_gestao_he_leitura_individual.py:166-189`
-
-**6. Inverter a ordem das pessoas.** `gestao_he.py:379`
-
-Antes:
-
-```python
-    saida.sort(key=lambda x: (-x['maior'], x['nome']))
-```
-
-Depois:
-
-```python
-    saida.sort(key=lambda x: (-x['maior'], x['nome']), reverse=True)
-```
-
-Queda esperada em A-R3 e A-R4. `test_selo_gestao_he_leitura_individual.py:166,237`
-
-**7. Excluir cadastro ausente.** `gestao_he.py:287`
-
-Antes:
-
-```python
-        obj = cad.get(c['colab'])
-```
-
-Depois:
-
-```python
-        obj = cad.get(c['colab'])
-        if obj is None:
-            continue
-```
-
-Queda esperada em A-R3. `test_selo_gestao_he_leitura_individual.py:166`
-
-**8. Cortar dentro de `enriquecer`, antes das opções.** `gestao_he.py:286`
-
-Antes:
-
-```python
-    for c in colabs:
-```
-
-Depois:
-
-```python
-    for c in colabs:
-        if _colab and str(c['colab']) != _colab:
-            continue
-```
-
-Queda esperada em A-R4 pela perda das opções das outras pessoas. `test_selo_gestao_he_leitura_individual.py:285-286`
-
-**9. Substituir nomes vazios ou nulos pela reserva.** `gestao_he.py:291-293`
-
-Antes:
-
-```python
-            pracas[_pr.pk] = _pr.nome if hasattr(_pr, 'nome') else str(_pr)
-            postos[_po.pk] = _po.nome if hasattr(_po, 'nome') else str(_po)
-```
-
-Depois:
-
-```python
-            pracas[_pr.pk] = getattr(_pr, 'nome', None) or str(_pr)
-            postos[_po.pk] = getattr(_po, 'nome', None) or str(_po)
-```
-
-Queda esperada em A-R2. `test_selo_gestao_he_leitura_individual.py:138-164`
-
-### Entrega e pendências
-
-- Produção: +6/-5 linhas. `app/ponto/services/gestao_he.py:291-293,428-435`
-- Testes: cinco testes novos, 296 linhas. `app/ponto/tests/test_selo_gestao_he_leitura_individual.py:1-296`
-- Diff total: +302/-5, dois arquivos.
-- Sintaxe AST e espaços conferidos nos dois arquivos.
-- RED executado, mutantes mortos, suíte, desempenho em produção e entrega da competência 12/2026 [nao verificado]. Essas certificações ficam com os responsáveis indicados no brief. [nao verificado]
-
-LEI-AKITA: origem=app/ponto/services/gestao_he.py:291-293,428-435, testemunha=app/ponto/services/he_pendente_lavrado.py:313-319 e app/ponto/services/dia_pago.py:836-914, RED=app/ponto/tests/test_selo_gestao_he_leitura_individual.py:124,138, quem-mais-le=app/chamados/services/resolver.py:68 e app/chamados/services/resolver_he.py:32 e app/ponto/views.py:600,671,817,966, juizes novos=0, padrao=Single Source of Truth.
-
-_7434 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7435 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
