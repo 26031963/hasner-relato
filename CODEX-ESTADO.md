@@ -1,7 +1,111 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 21:43** · publicado em **26/12/2026 21:44** (UTC-3)
+> Ultima resposta processada: **26/12/2026 21:53** · publicado em **26/12/2026 21:56** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 21:53 · sessao 8b4bf8ab7bb6 · EXAME-NOTURNO-SEM-VEREDITO · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 12 | commit 238fa92482fe42aae024994608c9c168db5cb94e | proximo: encerrar pelo aval (3); pendentes suite inteira, bateria do pouso, leitura final e madrugada real [nao verificado] | onde: eval/noturno.py:70-77,144-164
+
+## 1. Abertura e primeira publicação
+
+**Curado para harness, oráculo e golden.** O noturno importa somente o juiz, cujas dependências são da biblioteca padrão. Publica o aviso antes de abrir os subprocessos e antes de consultar as rodadas anteriores. `eval/noturno.py:7-20,56-77`, `eval/juiz.py:14-21`.
+
+O teste provoca falha real de importação nos três módulos e verifica a publicação do relatório e o exit 1. Outro teste mata o noturno depois da publicação e verifica a conservação do aviso. `eval/test_noturno.py:413-426`.
+
+A abertura ainda depende da disponibilidade do próprio juiz e da possibilidade de criar e escrever em `runs/`. Falhas dessas condições podem impedir a primeira publicação. Ocorrência no host [nao verificado]. `eval/noturno.py:15,61-67`, `eval/juiz.py:48-53`.
+
+## 2. Última linha cortada no meio de um caractere
+
+**Curado.** O leitor abre em modo binário e descarta a linha sem `\n` antes de decodificar o JSON. `eval/juiz.py:259-262`.
+
+Todos os leitores operacionais da rodada em `eval/` usam esse leitor.
+
+- Noturno. `eval/noturno.py:80`.
+- Juiz. `eval/juiz.py:271`.
+- Estatísticas. `eval/estatisticas.py:16-27`.
+- Investigador e sonda de motivo. `eval/investigador.py:54,226`.
+
+O teste planta explicitamente um caractere UTF-8 incompleto e verifica a preservação da linha anterior. `eval/test_noturno.py:183-197`.
+
+## 3. Prazo de 32 minutos
+
+**Bloqueio 1 — O prazo integral ainda pode ser ultrapassado.**
+
+O orçamento nominal, quando gerador e harness consomem seus tetos e os demais passos são instantâneos fora dos respectivos timeouts, é o seguinte. `eval/noturno.py:19-20,76-82,142-164`.
+
+| Etapa | Tempo |
+|---|---:|
+| Gerador | 300 s |
+| Harness | 1.200 s |
+| Juiz | 330 s |
+| Estatísticas | 60 s |
+| Investigação | Dispensada |
+| Total | 1.890 s |
+| Reserva restante | 30 s |
+
+Quando a investigação cabe, seu corte nominal ocorre até 1.910 s, deixando 10 segundos para a publicação final. `eval/noturno.py:148-164`.
+
+Há dois caminhos concretos para ultrapassar o limite.
+
+- A leitura de todo o histórico ocorre dentro do prazo, mas sem limite próprio. Gerador e harness recebem depois seus tempos integrais. Se essa leitura consumir 421 segundos, os dois subprocessos poderão levar a rodada a 1.921 segundos antes mesmo de abrir o juiz. `eval/noturno.py:57-82`.
+- A investigação pode consumir até 1.910 segundos acumulados. A espera pelo encerramento do subprocesso e a leitura e publicação subsequentes podem consumir mais de 10 segundos. Nenhum corte adicional limita essas operações. `eval/noturno.py:31-42,149-164`, `eval/juiz.py:48-53`.
+
+O teste de prazo simula publicações instantâneas e acrescenta demora de encerramento exclusivamente ao juiz. `eval/test_noturno.py:290-311,327-330`.
+
+Quanto ao container, o juiz verifica o relógio entre chamadas HTTP. A consulta inicial ao banco e uma chamada que permaneça presa podem sobreviver ao corte do `docker exec`. A investigação tem `timeout` interno, mas sem escalada explícita para encerramento forçado. `eval/juiz.py:113-149`, `eval/investigador.py:27-33`.
+
+A sobrevivência do processo interno, por si só, não obriga o noturno a esperá-lo. O caminho de ultrapassagem está na espera síncrona pelo filho direto e nas operações do próprio noturno sem corte. `eval/noturno.py:36,70-82,142-164`. Duração efetiva em produção [nao verificado].
+
+## 4. Preservação dos julgamentos
+
+**Curado no corte interno do modelo.** Os julgamentos determinísticos são preservados e as respostas completas do modelo saem individualmente, com `flush=True`. O leitor elimina a última mensagem sem quebra de linha. `eval/juiz.py:117-135,151-155,273-310,376-377`.
+
+**Fila nova:** o corte externo do próprio juiz ainda pode perder todos os julgamentos novos. Eles permanecem em memória até a gravação ao final do programa. Os 20 segundos reservados ajudam, mas não asseguram a publicação. `eval/noturno.py:82`, `eval/juiz.py:383-405`.
+
+Quanto à integridade das respostas:
+
+- Uma linha `CASO` cortada pelo transporte é descartada. `eval/juiz.py:154`, `eval/test_juiz.py:76-86`.
+- Um texto incompleto já entregue pela API pode virar veredito pelo resgate legado por expressão regular. `eval/juiz.py:317-336`.
+- O transporte associa a resposta ao ID da pergunta original. Contudo, a gravação legada permite que um campo `id` produzido dentro do JSON do modelo sobrescreva esse identificador. `eval/juiz.py:135,319,405`.
+
+Os dois últimos riscos já existiam antes da volta 3, conforme x_1 e x_2. Ocorrência efetiva [nao verificado].
+
+## 5. Investigação
+
+**Confere.** O relatório com o placar é publicado primeiro, seguido das estatísticas. A investigação só abre quando restam pelo menos 60 segundos além da reserva final. `eval/noturno.py:142-149`.
+
+Quando dispensada, o relatório registra que ficou de fora. Quando parcial, informa quantos casos ficaram sem investigar. Os casos concluídos são gravados individualmente. `eval/noturno.py:152-164`, `eval/investigador.py:305-310`.
+
+## 6. Novo falso acerto e gravações
+
+**Nenhum novo caminho de falso acerto identificado na volta 3.** Os acertos continuam restritos a `ok` e `pediu_identificacao`, e os casos sem julgamento ficam fora do placar. `eval/juiz.py:25-40`, `eval/noturno.py:23-28,89-103`, `eval/estatisticas.py:16-18`.
+
+A regra semântica de absolvição permanece na fila anterior. `eval/juiz.py:362-375`.
+
+Nenhuma nova gravação operacional fora de `eval/runs` foi identificada no diff fornecido. As publicações e arquivos auxiliares usam os caminhos da rodada. `eval/noturno.py:64-82`, `eval/juiz.py:48-68,404-405`, `eval/investigador.py:227,310`. Efeitos reais em produção [nao verificado].
+
+## 7. Exit 2 e exit 1
+
+**Confere.** Noite incompleta com julgamentos retorna 2. Noite incompleta sem julgamentos retorna 1. Ambas deixam registrado o que faltou. `eval/noturno.py:107-111,168-171`, `eval/test_noturno.py:137-153`.
+
+O medidor aceita 0 e 2, e o envelope registra o exit efetivo no placar, sinalizando as falhas com exit diferente desses dois valores. `bin/crons_duracao.py:36,96-101`, `bin/cron_run.sh:11-13,27-38`.
+
+## 8. Hora de começar
+
+**Confere.** O horário continua derivado da duração medida, com vizinho às 05:35. `app/config/crons.py:284-305,639-640`.
+
+Na cópia, os 1.802 segundos registrados arredondam para 31 minutos. Com os dois minutos de tolerância, resulta em 05:02. `app/config/crons_duracao.json:56`, `app/config/crons.py:191,291-294`.
+
+As datas com `050200` nos testes são identificadores fictícios de rodada. O teste de prazo usa relógio relativo. `eval/test_noturno.py:274-310`.
+
+---
+
+**Fila:** 11 itens herdados do laudo x_4, mantidos conforme solicitado, mais a perda de julgamentos no corte externo do juiz. `eval/juiz.py:383-405`.
+
+O anexo x_3 informa 74 mutantes mortos e 54 testes verdes com a cura. Execução independente, identidade Git do hash, suite inteira, bateria do pouso, leitura final e primeira madrugada real [nao verificado]. [nao verificado]
+
+O único bloqueio desta releitura é o prazo integral. `eval/noturno.py:70-77,144-164`.
 
 ## 26/12 21:43 · sessao 5d62befd1fb1 · CENTRAL-DE-ACAO-GAVETA · verificador · origem=Code
 
@@ -1635,249 +1739,4 @@ As rotas antigas de usuários e setores são redirecionamentos. `app/core/views_
 
 
 
-## 26/12 20:05 · sessao b1b83e563c1f · HAIKU-OPERADOR-PERGUNTA · verificador · origem=Code
-
-RESUMO: bloqueia 5 | fila 6 | commit 3ace1572f4548649bdbb683d601639dac333c3eb | proximo: encerrar a obra, guardar o código e encaminhar EXAME-NOTURNO-SEM-VEREDITO em pouso próprio | onde: app/core/views_ia.py:965
-
-## 1. Os seis da última volta
-
-| Item | Veredito | Prova de produção | Teste pela porta | [nao verificado]
-|---|---|---|---|
-| B01 | **Curado em parte. Bloqueia.** | `app/core/views_ia.py:944-1002` | `app/core/tests/test_ia_catalogo_chat.py:186-320,725-776` |
-| B02 | **Curado em parte. Bloqueia.** | `app/templates/core/_copiloto.html:144-164,228-252` | `app/core/tests/test_smoke_clique_ia_perguntar.py:218-252,284-383,406-443` |
-| B04 | **Curado em parte. Bloqueia.** | `app/core/ia_catalogo.py:880,957,1020-1034` | `app/core/tests/test_ia_catalogo_arquivo.py:552-599` |
-| B05 | **Curado conforme o item (4).** | `app/core/ia_catalogo.py:1128-1133` | `app/core/tests/test_ia_catalogo_arquivo.py:144-182` |
-| B07 | **Curado em parte. Bloqueia.** | `app/core/intake.py:212-249` | `app/core/tests/test_ia_catalogo_chat.py:616-683` |
-| B13 | **Curado conforme o item (7).** | `eval/juiz.py:252-262,311-318` | `eval/test_catalogo.py:96-105,138-143` |
-
-Há um quinto bloqueio, pela terceira parte do item (8), entre resposta e arquivo de outros assuntos quando muda o dia. `app/core/ia_catalogo.py:1128-1133`.
-
-Os contraexemplos abaixo são deduzidos pelos caminhos das portas de produção. Sua execução independente está [nao verificado].
-
-## 2. B01 — Onde termina a escolha
-
-**Classe: bloqueio pela primeira parte do item (8), cura incompleta do item (1), e pela terceira parte, integridade da pessoa consultada.**
-
-### Contraexemplo 1 — O nome oferecido ainda pode chegar ao chat geral
-
-Use os próprios candidatos do teste, Maria Silva e Maria Souza. Depois da oferta, Maria Souza perde visibilidade. O administrador responde: [nao verificado]
-
-> Maria Souza, a segunda.
-
-O normalizador produz `maria`, `souza`, `segunda`. A comparação exige que todas essas palavras ocorram no nome de um candidato. Nenhum candidato contém `segunda`. A função retorna `None` antes da conferência de permissões. `app/core/busca.py:63-64`; `app/core/views_ia.py:955-970`.
-
-Sem ação anterior aberta, a pergunta chega a `_chamar_servico('/api/perguntar/', corpo)`. A mensageria recebe uma frase sem assunto reconhecido e segue pela rota geral. `app/core/views_ia.py:1038-1074`; `mensageria/nucleo/catalogo.py:169-191,245-257`; `mensageria/nucleo/views.py:145-153`.
-
-É uma resposta de escolha com o nome completo oferecido e uma indicação ordinal, dentro da definição expressa do item (1) de x_1.
-
-### Contraexemplo 2 — Escolher a pessoa errada
-
-O próprio teste fornece candidatas chamadas Maria Souza e Maria Souza Lima. `app/core/tests/test_ia_catalogo_chat.py:231-240`.
-
-Se a primeira perder visibilidade depois da oferta e o administrador responder `Maria Souza`, ambas as referências entram em `nominais`, porque a comparação é por conteúdo parcial. O filtro de visibilidade deixa somente Maria Souza Lima, que acaba selecionada como resultado único. `app/core/views_ia.py:960-967,976-998`; `app/core/busca.py:143-149`.
-
-A resposta consulta a pessoa visível de nome mais longo, embora o administrador tenha escrito o nome completo da candidata que saiu do seu universo. A recusa exigida pelo caso de origem não acontece.
-
-### Demais percursos
-
-| Entrada | Destino |
-|---|---|
-| Número válido | Referência ofertada, cruzada com a visibilidade atual. `app/core/views_ia.py:976-981`. |
-| Número positivo com sinal | O sinal é retirado antes da conversão. `app/core/views_ia.py:978-980`. |
-| Zero, negativo ou fora da lista | Recusa pelo catálogo. `app/core/views_ia.py:978-991`. |
-| CPF cru ou mascarado | Busca restrita às referências oferecidas e ainda visíveis. `app/core/views_ia.py:952-953,976-985`. |
-| CPF de pessoa visível que não foi oferecida | Recusa. `app/core/views_ia.py:976-991`. |
-| Nome parcial ou homônimo | Pode gerar nova escolha quando restam vários candidatos. `app/core/views_ia.py:965-998`; `app/core/ia_catalogo.py:1072-1115`. |
-| Nome com acento ou caixa diferente | Normalização pelo leitor oficial. `app/core/busca.py:59-64`. |
-| Ação explícita reconhecida | Limpa a pendência e segue pelo intake. `app/core/views_ia.py:1038-1069`. |
-| Assunto novo | Segue o percurso anterior. `app/core/views_ia.py:969-970,1066-1074`. |
-
-**Conferência manual do filtro sem mutante próprio.** `encontrados.filter(pk__in=nominais)` impede que a pesquisa posterior amplie o conjunto nominal para outro candidato anteriormente oferecido. O cruzamento é correto, mas não resolve a sobreposição de nomes do segundo contraexemplo. `app/core/views_ia.py:982-998`.
-
-A lista `nomes` é guardada na pendência, que sai da sessão pelo `pop`. O pedido respondido conserva o nome cadastral e a referência escolhida, conforme o contrato. `app/core/views_ia.py:912-932,947`; `app/core/ia_catalogo.py:981-986,1137-1140`.
-
-**Provas existentes:** os testes conferem as formas simples de escolha, perda de visibilidade, CPF externo, permissão anterior à busca e assunto novo. Os dois contraexemplos acima não estão cobertos. `app/core/tests/test_ia_catalogo_chat.py:186-320,573-589,725-776`.
-
-**Destino:** encerrar pelo item (8) de x_1.
-
-## 3. B02 — Histórico
-
-**Classe: bloqueio pela primeira parte do item (8), cura incompleta do item (2), e pela segunda parte, retirada indevida de entrada do histórico.**
-
-A pergunta volta a ser guardada ao enviar. Uma resposta `catalogo_` transitória provoca sua retirada, e os erros gerais do chat voltam a ser persistidos. `app/templates/core/_copiloto.html:228-252`.
-
-### Dois botões na mesma página
-
-O desconto do corte de 40 funciona dentro da mesma instância do painel. `guardar` desconta do índice pendente cada entrada eliminada pelo corte. As bolhas dos botões de proposta e validação passam pelo mesmo registrador. `app/templates/core/_copiloto.html:145-153,183-187,288,290-320`.
-
-### Contraexemplo — Outra aba
-
-1. O histórico contém 40 entradas.
-2. A aba A envia uma consulta do catálogo, guardada no índice 39.
-3. A aba B envia outra pergunta. O corte desloca a pergunta de A para o índice 38, mas o índice guardado em A continua 39.
-4. A resposta do catálogo chega a A.
-
-Se a pergunta de B tiver texto diferente, a consulta de A permanece indevidamente no armazenamento. Se tiver o mesmo texto, autor e cor, A retira a entrada de B. A igualdade entre os três campos não identifica uma instância da pergunta. `app/templates/core/_copiloto.html:142-164,232,247-249`.
-
-Há ainda um efeito no histórico enviado à mensageria. Se outro botão intercalar uma bolha entre a escolha por CPF e sua resposta do catálogo, a máscara do CPF não é aplicada no turno seguinte, pois exige que a marca do catálogo esteja imediatamente depois da pergunta. O CPF pode seguir no histórico de uma nova pergunta geral. `app/templates/core/_copiloto.html:183-187,288`; `app/core/views_ia.py:92-108,1068-1074`; `mensageria/nucleo/copiloto.py:349-380`.
-
-**Testes:** a retirada de uma pergunta com texto repetido está coberta, assim como a persistência durante a espera e após erro. A sonda usa somente uma página e quatro entradas iniciais. `app/core/tests/test_smoke_clique_ia_perguntar.py:327-383,406-443`; `app/core/tests/test_ia_catalogo_chat.py:404-426`.
-
-**Destino:** encerrar pelo item (8) de x_1.
-
-## 4. B04 — Auditoria do arquivo
-
-**Classe: bloqueio pela primeira parte do item (8), cura incompleta do item (3).**
-
-A diferença anterior no filtro cadastral foi corrigida. Na recusa parcial, `guardado=True` conserva o nome cadastral do posto, praça ou empresa, assim como na recusa total. `app/core/ia_catalogo.py:916-935,937-944,1020-1034`.
-
-Permanece uma diferença nos parâmetros de um pedido válido que não escolheu colunas explicitamente.
-
-| Recusa | Valor gravado em `colunas` |
-|---|---|
-| Perda de `ver_ausencias`, mantendo `ver_cadastro` | `null`. `app/core/ia_catalogo.py:880-889,1023-1034`. |
-| Perda de todas as ações | `[]`. `app/core/ia_catalogo.py:910-913,951-957`. |
-
-As duas portas chegam ao mesmo escritor estrito, mas entregam valores diferentes. `app/relatorios/views.py:1554-1573`; `app/core/ia_catalogo.py:891-907`.
-
-O caso é alcançável pela consulta comum de ausências que utiliza as colunas padrão. O catálogo oferece PDF e CSV mesmo quando o pedido não especifica essas colunas. `app/core/ia_catalogo.py:795-803,1125-1127`.
-
-O teste novo exige igualdade integral da auditoria, recusa antes do leitor e ausência de nome e CPF. Entretanto, sempre fornece `colunas=['dias']`, ocultando a diferença. `app/core/tests/test_ia_catalogo_arquivo.py:552-588`.
-
-Quanto ao sigilo, o caminho de recusa conserva os parâmetros reconhecidos, referências vazias e motivos da recusa. A perda parcial de permissão antecede a leitura das ausências. `app/core/ia_catalogo.py:916-935,1023-1034`.
-
-**Destino:** encerrar pelo item (8) de x_1.
-
-## 5. B05 — Dia da conta
-
-**Curado conforme o item (4) de x_1.**
-
-O dia da resposta é guardado na sessão e chega ao leitor de ausências tanto com período explícito quanto sem período. Permissões e dados são buscados novamente no clique. `app/core/views_ia.py:918-923`; `app/relatorios/views.py:1551-1573`; `app/core/ia_catalogo.py:1028-1040,1128-1133`.
-
-O teste pela porta real consulta em 26/12 e baixa os dois formatos em 27/12. Confere estas três contas. [nao verificado]
-
-| Janela | Resposta e arquivo |
-|---|---:|
-| Histórico inteiro | 42 dias |
-| Dezembro inteiro | 26 dias |
-| Até 20/12 | 20 dias |
-
-Confere também a declaração da data de referência, a linha do CSV, o conteúdo do PDF e a marca da consulta realizada no dia do clique. `app/core/tests/test_ia_catalogo_arquivo.py:144-182`.
-
-A alteração desta volta é específica para ausência. O ramo de escala sem período foi preservado, e férias continua recebendo o dia do clique. `app/core/ia_catalogo.py:1128-1133`.
-
-### Bloqueio adicional — Igualdade temporal nos demais arquivos
-
-**Classe: bloqueio pela terceira parte do item (8), número igual na resposta e no arquivo.**
-
-A escala com período explícito monta o resumo da escala vigente usando `hoje`. Como recebe o dia do clique, a distribuição de pessoas por escala pode mudar quando vira o dia, mesmo com os mesmos vínculos e o mesmo período solicitado. `app/core/ia_catalogo.py:360-369,396-397,429-444,1128-1133`.
-
-Por exemplo, dois vínculos previamente cadastrados podem produzir duas pessoas na mesma escala em 26/12 e uma pessoa em cada escala em 27/12. O intervalo consultado permanece dezembro, mas a abertura do arquivo apresenta outra distribuição.
-
-O conselho de férias apresenta problema equivalente. Um pedido de arquivo com início permitido em 25/01/2027 pode oferecer essa data em 26/12/2026 e devolver nenhuma opção quando baixado em 27/12, exclusivamente pelo deslocamento do aviso prévio de 30 dias. `app/ferias/situacao.py:57`; `app/core/ia_catalogo.py:614-628,631-654,1128-1133`.
-
-O teste de escala atravessa a virada somente sem período. O teste de arquivo de conselho cobre ausência de sugestões, sem atravessar a virada. `app/core/tests/test_ia_catalogo_arquivo.py:337-348,448-461`.
-
-A causa comum é a referência temporal diferente entre resposta e arquivo.
-
-**Destino:** encerrar pelo item (8) de x_1.
-
-## 6. B07 — Ação com anexo
-
-**Classe: bloqueio pela primeira e pela segunda partes do item (8), cura incompleta do item (5) e regressão de ação anterior.**
-
-As quatro formas de mencionar anexo são retiradas da análise de pedido de arquivo no intake e na mensageria. A matriz de testes cruza os verbos e gatilhos, incluindo caixa alta e acentos, e exercita uma amostra ampla por POST. `app/core/intake.py:212-229`; `mensageria/nucleo/catalogo.py:31-32,169-191`; `app/core/tests/test_ia_catalogo_chat.py:616-666`.
-
-### Contraexemplo 1 — Pedido verdadeiro de relatório
-
-> Troque a escala do João e me dê, por favor, um relatório de escalas, o arquivo está anexado.
-
-Depois de retirar a menção ao anexo, a expressão de pedido exige que o verbo e o artigo precedam imediatamente `relatório`. A expressão de cortesia impede esse reconhecimento. O verbo `troque` permanece reconhecido, e a frase abre a ação. `app/core/intake.py:216-249`; `app/core/views_ia.py:316-336,1066-1069`.
-
-O item (5) exige que esse pedido verdadeiro de relatório vença a ação.
-
-### Contraexemplo 2 — Regressão mesmo sem anexo
-
-> Troque a escala do João e me dê um relatório de HE.
-
-O classificador do core agora reconhece o pedido de relatório independentemente do assunto. Na mensageria, a palavra `escala` aparece antes de `HE`, fazendo a frase cair no catálogo. O relatório efetivamente solicitado é de HE, assunto fora desta fatia. `app/core/intake.py:212-249`; `mensageria/nucleo/catalogo.py:22-32,43-48,176-191`.
-
-Pelo predicado anterior apresentado em x_3, o verbo de ação anterior ao formato preservava o intake. A nova exceção amplia o desvio para além dos quatro assuntos permitidos.
-
-### Provas dos dois classificadores
-
-- O core testa os quatro anexos e os pedidos adicionais com expressões como `me dê um relatório`. `app/core/tests/test_ia_catalogo_chat.py:616-683`.
-- A mensageria testa invariância das frases de suas duas listas e os percursos reais de relatório de escalas e consulta antiga de escala com anexo. `mensageria/nucleo/tests/test_catalogo.py:135-143,217-230`.
-- A mudança de destino de “Relatório de escalas do Ponto Azul” é autorizada e está coberta. `mensageria/nucleo/tests/test_catalogo.py:217-224`.
-
-A cobertura dos testes não alcança os dois contraexemplos acima. [nao verificado]
-
-**Destino:** encerrar pelo item (8) de x_1.
-
-## 7. B13 — Exame
-
-**Curado conforme o item (7) de x_1.**
-
-O exame agora rejeita valores decimais e booleanos no período, inclusive aninhados por assunto. A comparação posterior continua exigindo o período esperado. Isso resolve a igualdade indevida de `13.0` com `13` e de `True` com `1`. `eval/juiz.py:252-292`; `app/core/ia_catalogo.py:63-67`.
-
-Uma pergunta antiga respondida com `catalogo=True`, mesmo sem pedido, recebe `pedido_errado` pelo caminho determinístico. `eval/juiz.py:311-318`.
-
-Os testes cobrem os dois comportamentos, incluindo a ausência de chamada ao modelo julgador. `eval/test_catalogo.py:96-105,138-143`.
-
-A nova validação de tipos aceita os formatos legítimos de período do core. O exame continua mais específico na forma esperada do pedido. Por exemplo, rejeita `colunas` adicionais que o core admite. Essa exigência já estava presente antes desta volta e está explicitamente testada. `eval/juiz.py:264-295`; `eval/test_catalogo.py:81-87`; `app/core/ia_catalogo.py:880-888`.
-
-## 8. Regressão do chat anterior e contrato V2
-
-A cópia fornecida não contém `.git`. A comparação independente integral com `07a8a401` está [nao verificado]. A comparação disponível utiliza as referências da base registradas em x_2 e o diff fornecido em x_3.
-
-| Fronteira | Resultado |
-|---|---|
-| Histórico anterior e erro de conexão | Recuperados no percurso ordinário. Permanece a concorrência descrita em B02. `app/templates/core/_copiloto.html:228-252`. |
-| Destino e ações anteriores | Permanecem os contraexemplos de B07. `app/core/intake.py:212-249`. |
-| Permissão da consulta | Conferida antes dos leitores, com a ressalva do desempate B01. `app/core/ia_catalogo.py:1028-1040`. |
-| Auditoria | Escritor estrito central. Permanece B04. `app/core/ia_catalogo.py:891-907`. |
-| Resposta dos casos antigos do exame | Os 68 casos possuem teste de destino. Respostas do modelo real [nao verificado]. `eval/test_catalogo.py:38-56`. |
-
-### Itens (3), (9), Proibido e Pronto
-
-- **Permissão e integridade da pessoa:** B01 descumpre a entrega obrigatória. `app/core/views_ia.py:965-998`.
-- **Número igual no arquivo:** B05 foi curado para ausências. Permanece o bloqueio temporal adicional descrito acima. `app/core/ia_catalogo.py:1128-1133`.
-- **Dado de saúde:** a projeção apresenta tipo, duração, situação e existência de documento. O total separa aguardando documento e aguardando decisão. `app/core/ia_catalogo.py:180-188,252-254,293-296`.
-- **Auditoria obrigatória:** a exceção de escrita propaga e impede a saída do arquivo. `app/core/observ.py:94-110`; `app/core/tests/test_ia_catalogo_arquivo.py:415-423`.
-- **Modelo como intérprete do pedido:** a mensageria devolve a estrutura e o core executa a leitura. `mensageria/nucleo/catalogo.py:245-272`; `app/core/ia_catalogo.py:1012-1140`.
-- **Quatro casos de origem, três combinações e tipo médico cadastrado:** provas presentes. `app/core/tests/test_ia_catalogo.py:78,99,186,704,825`; `app/core/tests/test_ia_catalogo_arquivo.py:473,512,532`.
-- **Proibição de mudar ações anteriores e ampliar escopo:** descumprida em B07. `app/core/intake.py:212-249`.
-- **Modelo, busca geral, `ponto/`, `folha/` e migrations:** x_3 e x_8 não apresentam alterações nesses sítios. Conferência independente de todo o diff desde a base [nao verificado].
-
-Nenhuma exigência adicional de UI foi usada para ampliar os bloqueios definidos por x_1. `app/docs/LEIS-UI.md:12-54`; `CLAUDE.md:161-179`.
-
-## 9. Testes e defeitos plantados [nao verificado]
-
-As alterações dos testes de histórico são coerentes com a emenda expressa do item (2). A pergunta passou a ser exigida no armazenamento durante a espera, e o erro geral voltou a ser conferido. `app/core/tests/test_smoke_clique_ia_perguntar.py:218-252,320-325,406-443`.
-
-As provas de arquivo foram fortalecidas quanto à virada do dia, perda parcial de permissão, igualdade da auditoria e proteção do dado pessoal. `app/core/tests/test_ia_catalogo_arquivo.py:144-182,552-599`.
-
-| Defeitos | Avaliação |
-|---|---|
-| `n01` a `n07`, `a01`, `a02` | Correspondem às verificações de visibilidade, reconhecimento e precedência. Falta a sobreposição nominal e a escolha com indicação ordinal. `app/core/tests/test_ia_catalogo_chat.py:186-320,725-776`. |
-| `n08`, `b09`, `b10` | Provam o filtro cadastral guardado. Falta o pedido sem `colunas`. `app/core/tests/test_ia_catalogo_arquivo.py:552-599`. |
-| `n09`, `n10` | Provam corretamente a conta de ausência na virada. `app/core/tests/test_ia_catalogo_arquivo.py:144-182`. |
-| `n11` a `n14` | Provam a matriz de anexos e a precedência nas expressões escolhidas. Falta pedido de relatório com expressão de cortesia e assunto externo. `app/core/tests/test_ia_catalogo_chat.py:616-683`. |
-| `n15` a `n19` | Provam persistência, retirada, texto repetido e erro de conexão. Falta armazenamento compartilhado entre abas. `app/core/tests/test_smoke_clique_ia_perguntar.py:218-252,327-443`. |
-| Mutantes novos do exame | As asserções correspondem às falhas pretendidas. `eval/test_catalogo.py:96-105,138-143`. |
-
-**Um mutante antigo perdeu sua interpretação original.** `a09_demora_fica_no_navegador` retira a marca transitória de `demorou`. Pela regra nova da interface, a demora fica no histórico com ou sem essa marca. O mutante continua morrendo pelas asserções do envelope, conforme x_5, mas já não demonstra a propriedade indicada pelo seu nome. `app/templates/core/_copiloto.html:247-251`; `app/core/tests/test_smoke_clique_ia_perguntar.py:421-432`. Vai para a lista.
-
-Os resultados de execução são os informados em x_5 e no enunciado. O RED, o recorte, os 66 defeitos e a suite anterior à correção de forma estão registrados no material entregue. Execução e placares integrais independentes [nao verificado]. [nao verificado]
-
-## 10. Conserto de forma
-
-**Sem bloqueio identificado.**
-
-- `views_ia` já carregava `ia_catalogo`, que por sua vez já importava `core.intake`. A nova referência pelo módulo mantém o acesso aos mesmos objetos. `app/core/views_ia.py:28,528-534,906-943`; `app/core/ia_catalogo.py:17-20`.
-- O import de `ia_catalogo` em `relatorios.views` não apresenta retorno direto para esse módulo pelo conjunto de dependências examinado. A URL já importa `views_ia` e o leitor de arquivo. `app/relatorios/views.py:15`; `app/core/urls.py:15-20`; `app/core/ia_catalogo.py:15-32`.
-- Os mocks relevantes continuam substituindo os objetos utilizados pelo caminho novo. `app/core/tests/test_ia_catalogo_chat.py:595,705,725-752`; `app/core/test
-
-[truncado em 20000 de 22299 caracteres]
-
-_7242 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7243 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
