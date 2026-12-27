@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 27/12/2026 13:53:32.** Transcript: `1706461f-e34c-4fe8-91d4-390fe4560969.jsonl` (4.5 MB). Acoes na janela: **116**.
+**Medido em 27/12/2026 13:58:59.** Transcript: `1706461f-e34c-4fe8-91d4-390fe4560969.jsonl` (4.5 MB). Acoes na janela: **118**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 13:57:01 | Bash | Espera única: acorda no próximo resultado de obra | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
+| 13:57:00 | Bash |  | `date +%T; python3 bin/rc_sem_colher.py; echo "juiz rc=$?"; for p in 3882355:bateria 3882458:pouso 397651:sonda_s1 4031504:copiloto; do [ -d /proc/${p%%:*} ] && echo "${p##*:} vivo" \|\| echo "${p##*:} FIM"; done; pgrep -af "wt-topo4-2712-125335/bin/tests/" \| grep -oE "tests/test_[a-z0-9_]+\.sh" \| sort \| uniq -c; tail -c 300 logs/SMOKE-NAVEGADOR-NAO-FECHA-SALDO/topo4/host/volta.out; grep -c "^PA ...` |
 | 13:52:18 | Bash |  | `H=$(date +%H:%M) && cat >> app/docs/RELATO.md <<EOF - $H ORDEM-VIVA-1912-1012 relida pelo marcador: as 15 obras dos três tempos estão no ar, encerradas ou travadas por palavra ou smoke do Ronald, ou por evento (DIA-DA-BATIDA-JUIZ-UNICO, RESOLVER-F1, ESMERIL-DA-FABRICA, CUSTO-DE-COORDENACAO). OBRAS VIVAS: primeiro comboio (bateria, depois pouso sozinho); TIPO-ESCALA (pronta; suíte depois desse pous ...` |
 | 13:52:13 | Bash |  | `for o in INTERVALO-PRE-ASSINALADO-CONTRATO SELOS-LENTOS-CENSO-300 ENTRADA-DE-OBRA-1112-1620 ESMERIL-DA-FABRICA PISTA-PESO CUSTO-DE-COORDENACAO-TURNOS-1012-0235 LIMPEZA-3-ORIGEM-1212-2010 REGISTRO-LIMPO O121 DIA-DA-BATIDA-JUIZ-UNICO RESOLVER-F1 LOTE-CONHECE-A-IRMA O199-DEVOLVE-O-BOTAO-DA-FOLGA TELA-DO-COLAB-NAVEGADOR-V2 PIRAMIDE-DOS-JUIZES; do echo "## $o"; grep -m1 -vE '^\s*$\|^#' logs/$o/PROXIMO. ...` |
 | 13:52:04 | Bash |  | `python3 - <<'EOF' p='app/docs/RELATO.md'; t=open(p,encoding='utf-8').read(); assert t.startswith('ESPERANDO: bateria') i=t.index('\n\n') t=t[:i]+'\n\nAVISO: CLEAR devido desde 13:35'+t[i:] open(p,'w',encoding='utf-8').write(t) EOF date +%T; head -4 app/docs/RELATO.md \| cut -c1-120; grep -n "ORDEM-VIVA-TOPO" app/docs/BACKLOG.md \| cut -c1-200; l=$(grep -n "ORDEM-VIVA-TOPO" app/docs/BACKLOG.md \| h ...` |
