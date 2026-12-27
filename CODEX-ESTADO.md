@@ -1,7 +1,189 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 12:45** · publicado em **27/12/2026 12:45** (UTC-3)
+> Ultima resposta processada: **27/12/2026 12:51** · publicado em **27/12/2026 12:51** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 12:51 · sessao 1b66298e8ede · TIPO-ESCALA-EDICAO-SOBRE-TELA-VELHA · construtor · origem=Code
+
+RESUMO: achado | proximo: Code certificar REDs, mutante e suite; opus verificar | onde: app/escala/services/cadastro_tipo.py:396
+
+- **D-1:** restaurado `select_for_update()` sem `no_key`. (`app/escala/services/cadastro_tipo.py:396`)
+- **D-2:** comentário explica a espera pela FK do vínculo novo. (`app/escala/services/cadastro_tipo.py:395`)
+- **D-3:** teste renomeado e exige SQL com `FOR UPDATE` e sem `NO KEY`. (`app/escala/tests/test_cadastro_tipo_service.py:21-27`)
+- **D-4:** teste com duas conexões, sincronização por evento, verificação da trava, regeneração do vínculo e DNA final com horário `13:15`. (`app/escala/tests/test_cadastro_tipo_service.py:144-185`)
+
+**Defeito a plantar — mutante comum aos dois REDs**
+
+Antes:
+```python
+tipo = TipoEscala.objects.select_for_update().get(pk=tipo.pk)
+```
+
+Depois:
+```python
+tipo = TipoEscala.objects.select_for_update(no_key=True).get(pk=tipo.pk)
+```
+
+Falhas esperadas no mutante: D-3 rejeita o SQL enfraquecido e D-4 detecta a ausência de espera pela FK. (`app/escala/tests/test_cadastro_tipo_service.py:27,180`) Execução [nao verificado].
+
+**Conferência:** sintaxe AST e `git diff --check` conferidos nos dois arquivos. Teto respeitado, com 3 linhas de produção e 60 de teste, contando inclusões e exclusões. [nao verificado]
+
+**Pendente:** execução dos REDs, mutante, suíte, concorrência efetiva e impacto em produção [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=app/escala/services/cadastro_tipo.py:396, testemunha=app/colaboradores/services/vinculo.py:324-373, RED=app/escala/tests/test_cadastro_tipo_service.py:21,146, quem-mais-le=app/escala/services/cadastro_tipo.py:455-485, juizes novos=0, padrao=Single Source of Truth.
+
+## 27/12 12:50 · sessao 4b310bc404aa · CENTRAL-DE-ACAO-LISTA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir base e mutante | onde: app/chamados/tests/test_resolver_lista_autoridades.py:605
+
+- **Alteração:** chamado da Ana apontando para `invalida`, com IDs distintos conferidos e asserções anteriores preservadas. (app/chamados/tests/test_resolver_lista_autoridades.py:605)
+- **Base correta por leitura:** a guarda recusa a ausência da Bia. (app/chamados/services/resolver_caso.py:146)
+- **RED esperado:** o mutante x_1 remove a comparação de titularidade. A raiz da Ana passa pela segunda guarda, retornando o atestado em vez de “Ausência”, o que derruba a asserção. (app/chamados/services/resolver_caso.py:146,160; app/chamados/tests/test_resolver_lista_autoridades.py:525)
+
+Execução do teste e do mutante: [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=app/chamados/services/resolver_caso.py:144, testemunha=gaveta:312, RED=app/chamados/tests/test_resolver_lista_autoridades.py:611, quem-mais-le=lista:425, juizes novos=0, padrao=Single Source of Truth.
+
+## 27/12 12:49 · sessao 7e5c844f14cd · CENTRAL-DE-ACAO-LISTA-F3 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar REDs, mutantes e medir delta SQL | onde: app/chamados/tests/test_avisos_resolver_chamados.py:36
+
+## Atos construídos
+
+| Ato | Porta real e aviso | RED |
+|---|---|---|
+| 1 | Julgamento da célula, `app/ponto/portas/celula.py:1758` | R1, linha 77 |
+| 2 | Anotação, retratação, restauração e exclusão, `app/ponto/registro_batida.py:391,463` | R2, linha 92 |
+| 3 | Regeneração, edição e permuta, `app/ponto/portas/celula.py:406,810,1401,1482,1730` | R3, linha 300 |
+| 4 | Evento, carimbo e lote de insumos, `app/ponto/portas/celula.py:1758,1814,2125` | R4, linha 111 |
+| 5 | Nascimento do chamado, `app/chamados/signals.py:216` | R5, linha 121 |
+| 6 | `_gravar_estado`, `app/chamados/models.py:365` | R6, linha 127 |
+| 7 | Arquivo e resgate, `app/chamados/services/arquivo.py:176,218` | R7, linha 135 |
+| 8 | Contexto, texto e vínculos, `app/chamados/services/contexto.py:80,108,133,171`, `texto.py:38`, `vinculos.py:91,105` | R8, linha 145 |
+| 9 | Salvamento da disputa, `app/chamados/signals.py:139` | R9, linha 155 |
+| 10 | Nascimento da pergunta, `app/chamados/signals.py:297` | R10, linha 173 |
+| 11 | Decisão composta, `app/chamados/models.py:5383` | R11, linha 180 |
+| 12 | Conferência, decisão e descarimbo, `app/chamados/services/validacao.py:1178`, `app/chamados/models.py:4150,5383` | R12, linha 191 |
+| 13 | Costura com alcance anterior e atual, `app/chamados/services/fio.py:1258,1261` | R13, linha 212 |
+| 14 | Relavra individual, em lote e por via, `app/chamados/veredito_lavrado.py:255,301`, `app/chamados/services/relavra_via.py:132` | R14, linha 227 |
+| 15 | Detecção pelas portas dos atos 5 e 8, `app/chamados/signals.py:216`, `app/chamados/services/contexto.py:171` | R15, linha 237 |
+
+As linhas da coluna RED pertencem a [test_avisos_resolver_chamados.py](app/chamados/tests/test_avisos_resolver_chamados.py).
+
+## RED-CERTO e defeitos a plantar
+
+O motivo esperado de queda na BASE é a ausência do aviso produzido pela porta real. O auxiliar dos REDs exige o aviso do ato, consome a fila e compara os campos lavrados com a fonte viva. A execução dessa queda permanece [nao verificado]. `app/chamados/tests/test_avisos_resolver_chamados.py:36`.
+
+Os seguintes mutantes devem ser plantados separadamente.
+
+| RED | Trecho íntegro | Substituição para plantar o defeito |
+|---|---|---|
+| R1 | `avisar_resolver(4, evento.criado_em, colaborador_id=cel.colaborador_id, dia=cel.data)` | `pass` |
+| R2 | `((cid, dia) for dia in (dias or [None])))` | `())` |
+| R3 | `_quatro.values()` | `[next(iter(_quatro.values()))]` |
+| R4 | `((cel.colaborador_id, cel.data) for cel in mudou)` | `()` |
+| R5 | `if created:` | `if created and instance.celula_id is not None:` |
+| R6 | `avisar_resolver(6, agora or self.atualizado_em, colaborador_id=self.colaborador_id, chamado_id=self.pk)` | `pass` |
+| R7 | `avisar_resolver(7, ch.atualizado_em, colaborador_id=ch.colaborador_id, chamado_id=ch.pk)` na linha 218 | `pass` |
+| R8 | `avisar_resolver(8, chamado.atualizado_em, colaborador_id=chamado.colaborador_id, chamado_id=chamado.pk)` na linha 171 | `pass` |
+| R9 | `if campos is None or set(campos) & {'motivos', 'contexto', 'fechada_em', 'resolucao'}:` | `if instance.fechada_em and (campos is None or set(campos) & {'motivos', 'contexto', 'fechada_em', 'resolucao'}):` |
+| R10 | `avisar_pergunta_resolver(instance, 10, timezone.now())` | `pass` |
+| R11 | `if not estoque and criadas:` | `if False:` |
+| R12 | `avisar_pergunta_resolver(p, 12, p.data_conferida_em)` | `pass` |
+| R13 | `if anterior != dict(chamado_destino_id=p.chamado_destino_id,` | `if False and anterior != dict(chamado_destino_id=p.chamado_destino_id,` |
+| R14 | `if antes.get(p.pk) != p.veredito_lavrado))` | `if False))` |
+| R15 | `if created:` na emissão do chamado | `if created and instance.modulo_origem != 'sem_previsao_escala':` |
+
+Os locais de plantio e respectivos testes são os da matriz de atos acima. [nao verificado]
+
+**R16 — E4B.** Na BASE, a fotografia desconhece `AvisoResolver`. O mutante consiste em inserir `return alcance([x.dia])` imediatamente após `def dias_aviso(x):`, suprimindo as verificações subsequentes. Os testes exigem autorização do alcance legítimo e recusa do aviso de terceiro. `app/chamados/services/foto_e4b.py:308`, `app/chamados/tests/test_e4b_c4v7_memoria.py:497`, `app/chamados/tests/test_avisos_resolver_chamados.py:255`.
+
+## Consultas
+
+A contagem abaixo é estrutural. O delta efetivamente medido está [nao verificado].
+
+| Ato | Custo adicional previsto |
+|---|---|
+| 1 | Zero direto no registro. Custo herdado dos atos 4 e 5. |
+| 2 | 3 comandos por aviso, mais eventual leitura dos dias competentes. |
+| 3 | 3 por pessoa, mais o atomic da geração quando necessário. |
+| 4 | 3 por aviso, mais o atomic do lote quando necessário. |
+| 5–6 | 3 por aviso. |
+| 7 | 3 por aviso, mais o atomic da escrita e aviso. |
+| 8–11 | 3 por aviso. |
+| 12 | 3 por aviso, mais uma leitura dos alvos do descarimbo. |
+| 13 | Uma leitura da identidade anterior e até 6 comandos pelos dois avisos. |
+| 14 | 3 por aviso e uma leitura dos vereditos anteriores no lote. |
+| 15 | Custo herdado dos atos 5 e 8. |
+
+Fonte estrutural dos três comandos por aviso, `app/chamados/services/lista_resolver_lavrada.py:360`. Selo de medição acrescentado em `app/ponto/tests/test_selo_chokepoint_escrita.py:389`. Os tetos anteriores continuam sujeitos à medição pelo Code.
+
+## Diff
+
+| Categoria | Inclusões | Exclusões | Total | Teto |
+|---|---:|---:|---:|---:|
+| Produção | 246 | 72 | 318 | 330 |
+| Testes | 353 | 3 | 356 | 360 | [nao verificado]
+
+Conferência local por `git diff --numstat`, incluindo o arquivo novo de testes. A análise sintática dos 17 arquivos e `git diff --check` passaram. [nao verificado]
+
+## Pendências da entrega
+
+- A mudança efetiva da projeção ainda precisa ser demonstrada em todos os cenários que atualmente exigem aviso e igualdade com a fonte viva. `app/chamados/tests/test_avisos_resolver_chamados.py:36`.
+- A cobertura específica de remoção isolada de motivo e da entrada `validar_lote_classe_a` permanece incompleta. Os REDs exercitam fechamento/reabertura e o escritor real de decisões em lote. `app/chamados/tests/test_avisos_resolver_chamados.py:155,191`.
+- A ausência de avisos redundantes nos caminhos que geram vários `EventoCelula` ainda precisa de conferência. `app/ponto/portas/celula.py:1758`.
+- A questão do logger do produtor dentro de um `except` exterior permanece aberta. `app/core/observ.py:73`.
+- RED na BASE, mutantes, suíte inteira, concorrência, consultas efetivamente medidas, sombra e produção [nao verificado]. [nao verificado]
+
+**LEI-AKITA:** origem=app/chamados/services/lista_resolver_lavrada.py:360, testemunha=app/chamados/services/resolver.py:42, RED=app/chamados/tests/test_avisos_resolver_chamados.py:36, padrao=Single Source of Truth.
+
+## 27/12 12:48 · sessao ca335b3aaa65 · GESTAO-DE-CAMPO-PAGINA-UNICA-F2 · verificador · origem=Code
+
+RESUMO: bloqueia 4 | fila 2 | commit 01e20f5e2b5a2c4668e605696c164e1b9caa0cf5 | proximo: devolver ao Ronald, teto de voltas esgotado | onde: app/templates/core/partials/_supervisores_script.html:224
+
+## BLOQUEIOS
+
+**B3 — Cura parcial. A leitura vigente boa ainda pode deixar as ações inoperantes. Mesma classe de B3.**
+
+- Dar com recusa → prender G1 → concluir uma gravação pendente do posto → G2 chega boa. Os botões novos aparecem habilitados, mas seus cliques são descartados enquanto G1 mantiver `gravando` verdadeiro. `_gaveta_posto_script.html:167-189,267-271`; `_supervisores_script.html:203,222,609,648`.
+- RED: em `test_smoke_supervisao_campo.py:1278-1286`, tentar abrir a confirmação de Excluir antes de liberar G1. Hoje a prova da operabilidade acontece depois.
+
+**B4 — Cura parcial. O Desfazer da página ainda pode vencer sem desaparecer. Mesma classe de B4.**
+
+- Dar dois postos → fechar a gaveta → abrir um posto pela página → transferi-lo → fechar o posto. A página é relida, mas seu Desfazer permanece disponível. A conferência existe exclusivamente na montagem da gaveta do supervisor. `_supervisores_script.html:259-308,446,572-577,750-789`; `_gaveta_posto_script.html:241-271,295`.
+- RED: ampliar `test_smoke_supervisao_campo.py:1351` com esse percurso e exigir o desaparecimento do Desfazer da página. O servidor recusaria o ato vencido em `app/colaboradores/services/estrutura.py:248-258`.
+
+**B5 — Regressão da volta no foco. Mesma classe de B1.**
+
+- Confirmar Dar → prender o POST → fechar pelo Escape → liberar o POST. O fechamento tenta devolver o foco enquanto a raiz está inerte. A gravação termina sem emitir releitura da gaveta, deixando `pedido` diferente de `serieGaveta`. A devolução final também é descartada. `_drawer_generico.html:88-100`; `_supervisores_script.html:162-168,195-206,224,336-340,774-781`.
+- RED: ampliar `test_smoke_supervisao_campo.py:1260` com fechamento antes da resposta do POST, exigindo foco no controle de origem ou no quadro após terminar.
+
+**B6 — Os postos mudados podem desaparecer do aviso da página. Mesma classe de B3.**
+
+- Dar com recusa → G1 presa → G2 automática boa. G2 acrescenta os nomes somente ao aviso local. G1 perde autoridade e ninguém publica os nomes na página. Se G2 devolver 404, fecha sem reconciliar os nomes. `_supervisores_script.html:195-204,226-229,628-629,755-759`.
+- RED: em `test_smoke_supervisao_campo.py:1282-1297`, exigir exatamente uma ocorrência de Posto Norte em cada aviso e acrescentar a variante G2 com 404.
+
+Os quatro achados atingem o percurso da fatia ou a cura obrigatória da volta. `CLAUDE.md:166-169`.
+
+## FILA
+
+- O aviso de falha de uma releitura isolada pode sobreviver à recuperação por leitura boa, pois seu nó é reaproveitado. `_supervisores_script.html:218,229,622-629`.
+- Falha isolada da releitura automática da página retira seu Desfazer mesmo quando os donos continuam iguais. A gaveta conserva sua própria conferência. `_supervisores_script.html:139-148,572-577,783-788`.
+
+## RESPOSTAS
+
+1. **B3 e B4 parcialmente curados.** A autoridade agora impede sucesso, 404 ou erro de rede superados de modificarem a gaveta, nas duas ordens e nos dois chamadores. A leitura vigente decide a substituição ou a falha. Persistem B3, B4 e B6. `_supervisores_script.html:208,534,609-612,755-759`.
+2. Entre calcular `pedido` e emitir a releitura não há suspensão assíncrona. Existe caminho sem emissão quando o administrador fecha durante o POST. O resultado é publicado, mas o foco fica sem dono, conforme B5. `_supervisores_script.html:195-229,606-608`. [nao verificado]
+3. Os quatro botões são desabilitados na emissão. A falha automática vigente conserva a trava e orienta F5. A leitura boa recria os controles, ressalvado B3. Excluir pendente confere conexão e trava. `_supervisores_script.html:388,572-573,609-629,648,755-759`.
+4. Dar guarda os donos esperados de todos os postos. Tirar guarda dono vazio. Excluir não oferece Desfazer. A volta e a releitura automática conferem todos os pares, inclusive postos que não foram visitados. Posto inativo também invalida o ato. Ressalva B4. `_supervisores_script.html:177,201,572-590`; `app/core/views_supervisao_campo.py:23-31`.
+5. Na releitura isolada vigente, os nomes são copiados uma vez aos dois avisos. Na concorrente, ocorre B6. Releituras posteriores também podem repetir nomes, pois `contexto.recusa` permanece verdadeiro até outra gravação. `_supervisores_script.html:201,204,226-229,629`.
+6. O diff fornecido limita-se ao controlador da Gestão de campo e aos testes. O Cadastro continua consumindo o controlador compartilhado do posto. B5 é regressão da volta. `app/templates/colaboradores/postos.html:61`; `app/templates/core/painel_campo.html:21-22`; `_supervisores_script.html:224`.
+7. **Os testes mordem estruturalmente.** R1 cobra autoridade, R2 cobra trava e recuperação, R3/R4 cobram validade do ato e confirmação vencida, R5 cobra foco com página velha. Faltam as quatro reproduções acima. `test_smoke_supervisao_campo.py:1274-1311,1351-1398`. Execução [nao verificado]. [nao verificado]
+
+## NAO VERIFICADO
+
+- HEAD independente e diff medido, pois a cópia não contém `.git`. [nao verificado]
+- RED executados, os 30 defeitos plantados, navegador, suíte, pista e produção. [nao verificado] [nao verificado]
 
 ## 27/12 12:45 · sessao ac27cd2610f8 · COPILOTO-CONVERSA-POR-SESSAO · verificador · origem=Code
 
@@ -1356,271 +1538,4 @@ Execução dos RED, mutantes, navegador e suíte integral **[nao verificado]**. 
 
 LEI-AKITA: origem=app/templates/core/partials/_supervisores_script.html:594, testemunha=app/templates/core/_drawer_generico.html:12, RED=app/core/tests/test_smoke_supervisao_campo.py:1664, quem-mais-le=app/templates/core/painel_campo.html:21, juizes novos=0, padrao=Single Source of Truth.
 
-## 27/12 12:06 · sessao 9ae9a4a8bb74 · CENTRAL-DE-ACAO-LISTA-F3 · leitura · origem=Code
-
-RESUMO: achado | proximo: volta 2 do bloco 1 | onde: app/chamados/services/lista_resolver_lavrada.py:511
-DECISAO: continuar | mesma classe: sim | lei: CLAUDE.md:166-170,222-235
-
-## 1. Mesma classe
-
-**Sim, B4.**
-
-- B4, primeira leitura: “contabilização de falha, purga e diagnóstico executam fora desse timeout.” `app/chamados/services/lista_resolver_lavrada.py:431-467` (revisão anterior, x_3).
-- B6, segunda leitura: “A volta interrompe a corrida antes de contabilizar a falha quando o saldo acaba.” `app/chamados/services/lista_resolver_lavrada.py:507-515`.
-
-A cura do orçamento deixou a contabilização da tentativa dependente do saldo que a própria tentativa consome. O gatilho do LACO por classe se cumpre. `CLAUDE.md:222-226`
-
-## 2. B6 bloqueia pelo PRINCIPIO
-
-Sequência deduzida do código:
-
-- Corrida 1: aviso doente e aviso saudável, ambos com zero tentativas, entram na mesma fotografia. Uma linha lavrada presa impede a publicação. `app/chamados/services/lista_resolver_lavrada.py:218-231,443-448`
-- Esgota-se o orçamento. A fotografia reverte e o `break` impede a contabilização da tentativa. Ambos continuam pendentes com zero tentativas. `app/chamados/services/lista_resolver_lavrada.py:277-288,507-515`
-- Corridas 2 a N: repete-se o agrupamento. **Desde a primeira corrida o saudável fica sem avançar, por número ilimitado de corridas.** `app/chamados/services/lista_resolver_lavrada.py:443-454`
-
-`reconstruir_lista_resolver --apply` pode reparar a projeção quando a fonte e as linhas estiverem disponíveis. A fila permanece intacta, inclusive suas tentativas. O B6 sobrevive à reconstrução. `app/chamados/management/commands/reconstruir_lista_resolver.py:23-29`, `app/chamados/services/lista_resolver_lavrada.py:319-344`
-
-Nenhum ato emite aviso ainda, conforme a declaração do bloco 1. Isso diminui a exposição atual. **Continua bloqueando**, pela regressão criada na volta e pelo comprometimento da entrega obrigatória de frescor da fatia. `app/config/crons.py:849-852`, `CLAUDE.md:166-170`, `app/docs/CORTES.md:2479`
-
-Reprodução executada e ocorrência em produção [nao verificado].
-
-## 3. Decisão pela lei viva
-
-**DECIDIDO PELA LEI, PARADA 3 e ENTRADA-DE-OBRA (5): continuar | contestavel.** `CLAUDE.md:231-235,277-281`
-
-- Item (2). O impacto original da obra é de 556 colaboradores, 0 minutos, nenhuma competência. Quantos seriam atingidos especificamente pelo B6 [nao verificado]. O corte da obra determina expressamente que a medição do item (2) se registra e não barra esta fatia. `app/docs/CORTES.md:2474,2483`
-- Item (3). A reconstrução existente recupera a projeção, mas não resolve o impedimento da fila. `CLAUDE.md:270-272`, `app/chamados/services/lista_resolver_lavrada.py:319-344`
-- Item (5). Resta uma volta autorizada. A correção cabe nos campos e na trava existentes, respeitando MENOS-E-MAIS. `CLAUDE.md:179-183,277-281`, `app/chamados/models.py:5761-5765`
-
-## 4. Menor cura da classe
-
-**Escolha (a), contabilizar duravelmente antes da publicação e zerar na confirmação.** Reaproveitar `_falhar_avisos` como reserva da tentativa, conservando os cinco limites e o isolamento já existente. `app/chamados/services/lista_resolver_lavrada.py:443-455`
-
-| Falha | Tentativa com a cura | Isolamento e próxima corrida |
-|---|---|---|
-| Orçamento esgotado | Sobrevive ao rollback | Doente passa a seleção individual. |
-| Conexão perdida após reserva | Sobrevive à perda da sessão | Nova corrida adquire a advisory e retoma individualmente. |
-| Linha lavrada presa | Sobrevive ao timeout SQL | Doente isolado, sai da seleção ao atingir cinco. |
-| Erro de fonte | Sobrevive ao rollback | Saudáveis avançam individualmente quando houver saldo. |
-
-Comportamento proposto sobre `app/chamados/services/lista_resolver_lavrada.py:53-75,255-288,443-455,490-515`.
-
-Com dois avisos e o doente mais antigo consumindo todo o saldo, a corrida 1 contabiliza ambos. As corridas 2 a 5 tentam individualmente o doente. A corrida 6 pode confirmar o saudável. A ordem atual permite essa espera finita. `app/chamados/services/lista_resolver_lavrada.py:443-455`
-
-Se a própria linha do aviso estiver presa, usar `skip_locked` na reserva para permitir o avanço dos demais. Se a reserva falhar antes do commit, nenhuma tentativa foi adquirida. `app/chamados/services/lista_resolver_lavrada.py:458-462,490-515` (proposta).
-
-**(b)** Reservar saldo ajuda no timeout, mas perde a contabilização se a sessão cair ou a própria gravação da tentativa ficar presa. `app/chamados/services/lista_resolver_lavrada.py:53-61,513-515`
-
-**(c)** A corrida seguinte não dispõe de registro durável que identifique os avisos da tentativa interrompida. Persistir essa identificação antes da publicação equivale a (a). `app/chamados/models.py:5761-5765`, `app/chamados/services/lista_resolver_lavrada.py:482-515`
-
-Antes, trecho literal de `app/chamados/services/lista_resolver_lavrada.py:511-515`
-
-```python
-if not ids or monotonic() >= limite:
-    break
-with transaction.atomic(), _saldo_sql(limite, conferir):
-    if aplicar:
-        _falhar_avisos(ids, relogio())
-```
-
-Depois, recorte proposto para `app/chamados/services/lista_resolver_lavrada.py:490-515`
-
-```python
-with _fotografia(aplicar, limite=limite, conferir=conferir):
-    avisos = _selecionar_avisos(vistos, instante, aplicar)
-    if not avisos:
-        break
-    ids = {a.pk for a in avisos}
-    if aplicar:
-        _tentar_avisos(ids, instante)  # atual _falhar_avisos
-vistos.update(ids)
-instante = max(instante, relogio())
-with _fotografia(aplicar, limite=limite, conferir=conferir):
-    # Alcance e publicação existentes.
-    if aplicar:
-        AvisoResolver.objects.filter(pk__in=ids).update(
-            aviso_estado='confirmado', aviso_confirmado_em=instante,
-            aviso_erro=None, aviso_tentativas=0)
-```
-
-A quinta reserva já deixa o estado `falha`, conservado se a publicação fracassar e substituído por `confirmado` se vencer. Uma interrupção após o commit da reserva consome a tentativa. A baixa continua atômica com a publicação. `app/chamados/services/lista_resolver_lavrada.py:451-455,500-503` (proposta).
-
-## 5. Fila de x_4
-
-- **Entra:** item 1, restauração do `statement_timeout` nas duas saídas. Prova pequena da fotografia que será reutilizada. `app/chamados/services/lista_resolver_lavrada.py:255-288`
-- **Entra em parte:** item 2, aviso posterior ao relógio, diretamente pertinente à separação da seleção e publicação. Chave negativa e perda da advisory na mesma sessão ficam como saldo do bloco 1. `app/chamados/services/lista_resolver_lavrada.py:53-61,490-495`
-- **Blocos 2 e 3:** item 3, logger dentro de `except` exterior, pelas portas produtoras reais. `app/core/observ.py:73-82`
-- **Bloco 4:** item 4, contrato do diagnóstico sob orçamento esgotado. `app/chamados/services/lista_resolver_lavrada.py:520-527`
-- **Dono do contrato F2/F3:** item 5, vinculação automática da prova de idempotência da baixa. `app/core/contratos_estruturais.py:505-510`
-
-Cabimento estimado dentro do teto, contagem efetiva [nao verificado]. Identidade Git independente, execução dos REDs e mutantes [nao verificado]. Saldo do bloco 1 não autoriza terceira volta. `app/docs/CORTES.md:2484`
-
-## 6. Pedido do construtor
-
-PAPEL: construir  
-OBRA: CENTRAL-DE-ACAO-LISTA-F3, conserto final do bloco 1 de 4, B6.  
-APETITE: 1 passada. Teto 40 linhas de produção e 90 de teste. Volta 2 de 2 da fatia 3 inteira.   [nao verificado]
-BASE: @H@. COPIA: @W@ (HEAD = BASE, limpa)  
-CASO-DE-ORIGEM: aviso doente consome todo o orçamento repetidamente → tentativa sobrevive, doente passa a retry individual e saudáveis voltam a avançar. `app/chamados/services/lista_resolver_lavrada.py:443-515`  
-ARQUIVOS: app/chamados/services/lista_resolver_lavrada.py, app/chamados/tests/test_avisos_resolver.py
-
-leitores:
-- Estados, campos e restrições do aviso. `app/chamados/models.py:5761-5832`
-- Comando consumidor e sinal de falha. `app/chamados/management/commands/consumir_avisos_resolver.py:16-25`
-- Reconstrução independente da fila. `app/chamados/services/lista_resolver_lavrada.py:319-344`
-
-escritores:
-- Trava, orçamento e fotografia. `app/chamados/services/lista_resolver_lavrada.py:33-75,255-288`
-- Seleção, contabilização e baixa. `app/chamados/services/lista_resolver_lavrada.py:443-515`
-
-decisoes:
-- Selecionar e reservar a tentativa em transação própria, sob a mesma advisory e o mesmo orçamento da corrida. Reaproveitar `_falhar_avisos`, renomeando para `_tentar_avisos`. `app/chamados/services/lista_resolver_lavrada.py:443-455`
-- Filtrar a criação pelo relógio antes do limite de seleção. Em aplicação, usar `select_for_update(skip_locked=True)`. Simulação permanece somente leitura. `app/chamados/services/lista_resolver_lavrada.py:277-288,443-448`
-- Começar a publicação somente após commit da reserva e com saldo. Relógio atualizado, confirmação nunca anterior à criação, baixa e zeragem das tentativas no commit da publicação. `app/chamados/services/lista_resolver_lavrada.py:490-506`
-- Preservar a conferência da sessão após erro, interromper se a reserva não foi concluída ou a trava foi perdida. Quinta tentativa esgotada conserva `falha`. `app/chamados/services/lista_resolver_lavrada.py:53-75,451-455,507-515`
-
-RED:
-- R1. Dois avisos, projeção do doente presa por outra conexão, cinco corridas esgotadas e sexta saudável confirmada. Defeito plantado: contar só depois da fotografia. `app/chamados/tests/test_avisos_resolver.py:165-179,354-405`
-- R2. Ampliar B3 para perdas antes e depois do commit da reserva. Antes, zero tentativas. Depois, uma no selecionado e zero no outro, sem publicação ou purga após a perda. Defeito plantado: reserva dentro da transação que publica. `app/chamados/tests/test_avisos_resolver.py:305-352`
-- R3. Linha do próprio aviso presa e outro aviso livre. Livre confirmado, preso preservado. Defeito plantado: seleção que espera a linha presa. `app/chamados/tests/test_avisos_resolver.py:354-377`
-- R4. Reforçar R5, R8 e R9. Simulação conserva tentativas, erro de fonte conta uma vez, quinto fracasso termina em falha e sucesso zera tentativas. Defeitos plantados: retirar a zeragem ou a transição da quinta tentativa. `app/chamados/tests/test_avisos_resolver.py:90-107,140-179`
-- R5. Mesma conexão, restaurar `statement_timeout` depois do sucesso e do rollback. Defeito plantado: timeout de sessão em lugar de `SET LOCAL`. `app/chamados/services/lista_resolver_lavrada.py:255-288`
-- R6. Aviso posterior ao relógio da seleção permanece pendente com zero tentativas. Defeito plantado: retirar o corte temporal. `app/chamados/services/lista_resolver_lavrada.py:490-495`
-
-perguntas de lei: 0
-
-PROIBIDO: arquivo fora de ARQUIVOS, campo novo, migration, mecanismo novo, segunda trava, segunda montagem, mudança da reconstrução, produtores de aviso, agendamento, afrouxar testes, import dentro de função quando couber no topo, relógio solto em teste, suíte, migrate ou commit. [nao verificado]
-
-ENTREGA: primeira linha do r.md no formato RESUMO pedido, B6 com arquivo:linha da cura, asserções vermelhas na BASE, antes e depois literal de cada defeito plantado e teste que o pega, contagem do diff de produção e teste, saldo por bloco dono e pendências [nao verificado]. LEI-AKITA padrao=Transactional Outbox, conforme `app/docs/GLOSSARIO.md:17`.
-
-## 27/12 12:04 · sessao fc7396455d26 · PAINEL-APROVA-COM-CONFIRMACAO · construtor · origem=Code
-
-RESUMO: achado | proximo: Code certificar RED-CERTO, mutantes e suíte | onde: app/ponto/services/ausencia.py:964
-
-Construção entregue na cópia, dentro do teto de 90 linhas tocadas.
-
-## Decisões
-
-- **D-1.** Registro único exige ausência de raiz referenciada e de qualquer filha. `app/ponto/services/ausencia.py:970`
-- **D-2.** Painel, Resolver e porta consultam a mesma função. `app/ponto/services/ausencia.py:964`, `app/ponto/views.py:2100`, `app/chamados/services/resolver_caso.py:177`
-- **D-3.** Identidade inclui todos os campos exigidos. `app/ponto/services/ausencia.py:972`
-- **D-4.** Comparação sob trava, com exceção para a chegada exclusiva do documento. `app/ponto/views.py:2804`
-- **D-5.** Motivo, campo oculto, novo rótulo e guarda de decisão. `app/templates/ponto/partials/painel_ausencia.html:325`, `app/ponto/views.py:2100`
-- **D-6.** Resolver transporta a identidade, preservando o protocolo legado `1`. `app/chamados/services/resolver_caso.py:187`
-- **D-7.** Trilha da confirmação única registra o motivo. `app/ponto/views.py:2835`
-
-## Defeitos a plantar
-
-| RED | Trecho bom | Mutante |
-|---|---|---|
-| R2 — motivo desapareceu | `if not confirmado and (motivo or visto):` | `if motivo and not confirmado:` |
-| R3 — minutos | `a.dias_corridos, a.minutos,` | `a.dias_corridos,` |
-| R6 — registro único | `if a.documento_referencia_id or a.dias_relacionados.exists():` | `if False:` |
-| R1 — campo | `<input type="hidden" name="confirmar_desconto" value="{{ pergunta.2 }}">` | Apagar a linha. |
-| R1 — rótulo | `Aprovar{% if pergunta.2 %} assim mesmo{% endif %}` | `Aprovar` |
-| R7 — guarda do painel | `if pode_decidir_ausencias(request.user) and a.pode_aprovar` | `if a.pode_aprovar` |
-| R7 — guarda da Resolver | `elif pode_decidir:` | `else:` |
-| R4 — documento trocado | `a.documento.name or '',` | Retirar esse elemento da identidade. |
-| R5 — chegada do documento | `visto = ''` na exceção | `pass` |
-
-Referências dos mutantes: `app/ponto/services/ausencia.py:970`, `app/ponto/views.py:2807`, `app/ponto/views.py:2100`, `app/chamados/services/resolver_caso.py:176`, `app/templates/ponto/partials/painel_ausencia.html:326`, `app/templates/ponto/partials/painel_ausencia.html:338`.
-
-Os oito cenários estão cobertos pela fixture existente da Resolver. R3 também exercita a recusa da identidade vencida pela gaveta, compondo R8. `app/chamados/tests/test_resolver_decide.py:790`, `app/chamados/tests/test_resolver_decide.py:806`
-
-## Contagem do diff
-
-Medida com `git diff --numstat` contra a BASE informada.
-
-| Categoria | Linhas tocadas |
-|---|---:|
-| Produto | 43 |
-| Testes | 47 | [nao verificado]
-| **Total** | **90** |
-
-75 inserções e 15 remoções. Sintaxe Python conferida por AST e `git diff --check` sem erros.
-
-## Pendente de certificação
-
-- Execução dos REDs contra a BASE, morte dos mutantes e suíte integral [nao verificado]. [nao verificado]
-- Comportamento em produção [nao verificado].
-- Permanência da referência a Corrigir no texto original do gate. `app/ponto/services/ausencia.py:949`
-
-LEI-AKITA: origem=app/ponto/services/ausencia.py:964 | testemunha=app/ponto/services/ausencia.py:943 | RED=app/chamados/tests/test_resolver_decide.py:806 | juizes novos=0 | padrao=Single Source of Truth
-
-## 27/12 12:02 · sessao 771e547409b3 · FOLHA-GESTAO-ETAPA-2 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code conferir os dois smokes e os mutantes | onde: app/folha/tests/test_smoke_gestao_folha.py:716
-
-- **D-1.** Corrigidos os endereços relativos dos estáticos na página inicial do R15. A cobrança dos erros de console permanece integral. `app/folha/tests/test_smoke_gestao_folha.py:716-734`
-
-- **D-2.** R8 usa `abre_por_veredito` com o perfil de download já preparado e o prazo de 120 segundos. `app/folha/tests/test_smoke_gestao_folha.py:1363-1368`
-
-- **D-3.** Preservadas as verificações, os valores esperados e a conferência do nome e conteúdo do TXT. `app/folha/tests/test_smoke_gestao_folha.py:1373-1395`
-
-**Mutantes para Code plantar**
-
-R15 — `app/folha/tests/test_smoke_gestao_folha.py:725`
-
-Antes:
-```python
-rotas[rota] = html.replace('="static/', '="/static/').replace('="htmx.js"', '="/htmx.js"')
-```
-
-Depois:
-```python
-rotas[rota] = html.replace('="static/', '="/static/').replace('="htmx.js"', '="/htmx.js"').replace('</head>', '<link rel="stylesheet" href="/static/r15-recurso-inexistente.css"></head>', 1)
-```
-
-RED esperado na conferência dos erros de console, linha 733. [nao verificado]
-
-R8 — `app/templates/folha/gestao.html:109`
-
-Antes:
-```javascript
-link.click();
-```
-
-Depois:
-```javascript
-// link.click();
-```
-
-RED esperado na conferência do arquivo baixado, linha 1392 do teste. [nao verificado] [nao verificado]
-
-**Diff** — 16 inserções, 15 exclusões, 31 linhas alteradas exclusivamente em `app/folha/tests/test_smoke_gestao_folha.py:716-1377`.
-
-Conferência sintática por AST e `git diff --check` concluídas. Suíte, navegador e mutantes [nao verificado]. [nao verificado]
-
-LEI-AKITA: juizes novos=0 | padrao=n/a (instrumento)
-
-## 27/12 12:02 · sessao fe48d387cd70 · RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 1 | commit 4b3aa6310a86b61329705e0835b6da080580563e | proximo: encerrar sem pouso | onde: app/core/respostas.py:184
-
-**BLOQUEIOS**
-
-- **B1 — A recusa enriquecida ainda pode atravessar contas pelo navegador.** Resolver dia permite POST clássico, que entrega a frase completa ao Django Messages. O logout não limpa explicitamente essas mensagens, e ambas as cascas as exibem sem conferir `ver_ausencias`. `app/templates/ponto/partials/_veredito_dia.html:47`, `app/core/respostas.py:183-193`, `app/core/views.py:82-87`, `app/templates/base.html:338`, `app/templates/base_app.html:92`
-- Reprodução pelo armazenamento padrão de mensagens: DP recebe a recusa, deixa o redirect pendente, sai da conta e entra com usuário sem `ver_ausencias`. A mensagem pendente pode alcançar a segunda conta. `app/config/settings/base.py:65`, `app/core/tests/test_resposta_acao_contrato.py:13-17`, `app/core/views.py:45-87`
-- RED proposto: reaproveitar a fixture do Resolver, retirar `HX-Request`, postar sem seguir o redirect, trocar de conta e exigir ausência do número, situação e documento na página seguinte. `app/ponto/tests/test_veredito_view.py:61-79`. Execução e exposição consumada [nao verificado]. Aplica-se a guarda de mistura de dados e dúvida. `CLAUDE.md:166-171`
-
-**FILA**
-
-- F1 — A frase antiga da edição ainda recomenda cancelar ou corrigir outra ausência para quem tem apenas `editar_ausencias`. É anterior à obra. `app/ponto/services/ausencia.py:851-854`, `app/ponto/views.py:2981`, `app/ponto/views.py:2198`. Ocorrências reais [nao verificado].
-
-**RESPOSTAS**
-
-1. **Sim, nas três saídas.** Prévia restaura a frase curta, confirmação interpola a exceção original e declaração interna conserva a recusa original. `app/ponto/services/checar_ausencia.py:38`, `app/core/views_ia.py:1021`, `app/ponto/services/veredito_celula.py:631`. O risco remanescente está em B1.
-   O histórico do copiloto continua compartilhado. O log recebe a frase completa, mas o leitor do Haiku devolve contagens. A edição recusada não grava seu toast em `history.state`, e os lotes conservam as frases anteriores. `app/templates/core/_copiloto.html:141-178`, `app/core/recusa_critica.py:108-129`, `app/templates/ponto/ausencias.html:269-278`, `app/ponto/views.py:2409`
-2. **Sim na emissão administrativa; ressalvado B1.** Número, tipo, período, situação, documento e orientação passam pelo formatador protegido por `ver_ausencias`. A duplicidade sem linha identificada informa tipo e data. `app/ponto/services/ausencia.py:79-104`
-3. **Sim.** Resolver passa `motivo`, inclusive vazio. Declaração interna omite o argumento. `app/ponto/views.py:3634-3637`, `app/ponto/services/declarar_dia.py:243-248`. A distinção permanece na assinatura e no tratamento da exceção. `app/ponto/services/veredito_celula.py:495-499,631`
-4. **Nenhum órfão encontrado.** Assinatura e chamada da prévia restauradas. Os atributos `ausencia` e `duplicidade` continuam alimentando o formatador. `app/ponto/services/checar_ausencia.py:15`, `app/core/views_ia.py:959`, `app/ponto/services/ausencia.py:72-85,729,783`
-5. **Sim para a frase enriquecida.** A lista aceita busca pelo número, o painel oferece edição e rejeição, e a barra oferece cancelamento. Sem edição, orienta procurar o DP. Férias encaminha ao DP responsável. `app/ponto/views.py:2207-2223`, `app/templates/ponto/ausencias.html:76,123-124`, `app/templates/ponto/partials/painel_ausencia.html:145-148,320-348`, `app/ponto/services/ausencia.py:99-104`
-6. **Sim pela leitura.** Os três REDs cobram as frases literais e alcançam os respectivos caminhos. A declaração força a passagem pela checagem inicial e encontra o veto na escrita. `app/ponto/tests/test_recusa_diz_o_que_fazer.py:105-139`, `app/ponto/services/ausencia.py:661-674`. Os REDs administrativos cobrem criação, edição e Resolver. `app/ponto/tests/test_recusa_diz_o_que_fazer.py:46-55`, `app/ponto/tests/test_aus_salvar_erro.py:59-73`, `app/ponto/tests/test_veredito_view.py:61-79`
-7. **Junção.** A cópia contém as travas da LOST-UPDATE-AUSENCIA, a DP-LOTE-SEM-TRAVA, os avisos de abono e as guardas do Resolver. Devem ser preservados. `app/docs/BACKLOG.md:2537,2715,2951`, `app/ponto/services/ausencia.py:834-872`, `app/ponto/views.py:3635-3685`
-
-**NAO VERIFICADO**
-
-- A cópia não contém metadados Git. Identidade do commit e delta efetivo da main desde `d0f7f4a670ac6f9ab5a11d6f6ae523dc92a58f1a` [nao verificado].
-- Execução dos REDs, mutantes, vizinhos, configuração efetiva do armazenamento de mensagens e reprodução em produção [nao verificado].
-
-_7537 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7541 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
