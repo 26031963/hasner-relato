@@ -19752,6 +19752,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**27/12 16:59:49 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:66638284eb (853 car., na trilha privada)
+
 **27/12 16:45:25 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:c66420ea4e (6857 car., na trilha privada)
 
 **27/12 16:30:39 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:5b797522a7 (2773 car., na trilha privada)
@@ -25920,3 +25922,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 16:58 colhido HE-GAVETA-CABECALHO-LEGIVEL r_v1/r.rc (16:38 rc=1) código certo verde, e o defeito plantado NÃO foi pego: na fonte da pista o título cabe em uma linha, então o teste não prova o conserto. Erro meu: pus a obra no comboio sem esse vermelho. Sai do c9; medida das larguras na pista (medida_titulo).
 - 16:58 colhido CENTRAL-DE-ACAO-LISTA-F3 pedido_b2n/r.rc (16:47 rc=0) causa e conserto de cada vermelho. DECISÃO TÉCNICA (PARADA 5, contestável): o número de consultas de apontar_celula passa de 6 para 9 de propósito, pelas três instruções do aviso (ponto de retorno, gravação, liberação). O próprio teste diz que o número existe para mudar com o diff à vista, e o contrato manda o aviso na transação do fato. Reversão: voltar a constante QUERIES_APONTAR_CELULA. A base nova roda na pista (r_b2n_base) para a lista fechada sair do que falha de verdade.
 - 16:58 superado FOLHA-GESTAO-ETAPA-2 c7/volta/r.rc (16:58 rc=9) parado por mim: levava a obra da HE. Antes disso, às 16:52, essa suíte quebrou no executor porque um teste de navegador da Resolver estourou o prazo (test_smoke_gaveta_carrega_uma_vez, "Volta ao mesmo caso"). A árvore do c8 leva o mesmo teste: três repetições dele em c8/repete_gaveta, para separar lentidão de defeito.
+- 17:00 PISTAS: comboio primeiro. Encerrei a prova ESCOPO-POR-BASE r_f1v1b (a obra espera o Ronald e o código muda nas duas opções) e recolhi, para relançar em seguida, CHAMADOS-NAO-LIDO-FORA-DA-TELA r_p2, TXT-RESCISAO-DOMINIO r_b1c e CENTRAL-DE-ACAO-LISTA-F3 r_b2n_base. As provas grandes rodavam com um processo em máquina de oito núcleos e seguravam a vaga por mais de meia hora; voltam com três. Falta ao pouso da Folha o defeito n5 de c5/r2.
+- 17:00 superado ESCOPO-POR-BASE r_f1v1b/r.rc (17:00 rc=9) encerrado por mim.
