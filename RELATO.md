@@ -1,4 +1,4 @@
-PAREI: ! CLEAR | espera Ronald
+RESPONDIDA por Ronald (10:05 27/12, /clear feito e "segue", retomada pelo HANDOFF-SESSAO.md): antes: PAREI: ! CLEAR | espera Ronald
 
 RESPONDIDA por clear_auto (09:37 27/12, clear feito, fila retomada pelo HANDOFF-SESSAO.md): antes: PAREI: ! CLEAR | espera Ronald
 AVISO: DISCO-VIGIA / em 78%, volume do Postgres de prod em 78% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 77% antes, 77% depois; detalhe na secao Disco do ESTADO
@@ -25422,3 +25422,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 10:00 CENTRAL-DE-ACAO-LISTA: bateria (prazo3/host) e pouso (prazo3/pouso) do prazo das perguntas largados; a bateria espera o pouso da EC141 e dá até 25 min à fila do Codex; o pouso espera a bateria e o rearme do B3.
 - 10:00 superado CENTRAL-DE-ACAO-LISTA v2/r1 grupo cura_novos: os mesmos 2 vermelhos do recorte da F2, já no pedido da volta 3 (D-10).
 - 10:00 colhido FOLHA-GESTAO-ETAPA-2 v1/r1/r.rc (09:59 rc=1): três grupos do código certo verdes e 13 de 14 defeitos pegos; o vermelho é só o v1_09, já no pedido do LACO (laco_v1), que diz o teste que falta.
+- 10:05 retomada pelo HANDOFF ("segue" do Ronald depois do /clear); CLEAR do topo marcado RESPONDIDA. PAINEL v1/r1 já estava colhido 09:48; faltava o próximo passo no PROXIMO.md, escrito agora.
+- 10:06 CENTRAL-DE-ACAO-LISTA-F2: pedido do acerto de teste escrito (construtor_t1), para o defeito b1_05; larga sobre a junção com a volta 3 da LISTA.
