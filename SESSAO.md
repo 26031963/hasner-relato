@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 27/12/2026 00:21:21.** Transcript: `11ef6837-5a34-469a-8d7c-158d5fb4ad39.jsonl` (13.2 MB). Acoes na janela: **376**.
+**Medido em 27/12/2026 00:26:36.** Transcript: `11ef6837-5a34-469a-8d7c-158d5fb4ad39.jsonl` (13.2 MB). Acoes na janela: **378**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 00:23:30 | Bash | Espera única da sessão | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
+| 00:23:28 | Bash |  | `cd /home/ronald/saas-hasner; date '+%d/%m %H:%M:%S'; python3 bin/rc_sem_colher.py; echo "juiz rc=$?"; find logs -mindepth 3 -name 'r.rc' -mmin -7 -not -path '*/parada_*' 2>/dev/null \| while read -r f; do echo "$f $(cut -c1-260 $f)"; done; echo "== verif gaveta"; [ -s logs/CENTRAL-DE-ACAO-GAVETA/p23/verif/r.rc ] && head -c 2500 logs/CENTRAL-DE-ACAO-GAVETA/p23/verif/r.md; echo; echo "== ensaio"; pg ...` |
 | 00:19:21 | Bash |  | `cd /home/ronald/saas-hasner; date '+%H:%M:%S'; git grep -nE "^MOTIVO_[A-Z]+(, MOTIVO_[A-Z]+)* *=" f8b6067f2 -- app/chamados/catalogo/modulos.py \| cut -c1-260; \grep -n "^FILTRO" logs/CENTRAL-DE-ACAO-LISTA/gaveta_piscada/sonda_*.py` |
 | 00:19:17 | Bash |  | `cd /home/ronald/saas-hasner; date '+%d/%m %H:%M:%S'; S=f8b6067f2; echo "== motivos"; git show $S:app/chamados/services/resolver.py \| \grep -nE "MOTIVO_HE *=\|MOTIVO_OUTROS *=\|MOTIVO_DO_MODULO" \| head -5; git grep -nE "^MOTIVO_(DO_MODULO\|OUTROS\|HE)\b" $S -- app/chamados \| cut -c1-200; git show $S:app/chamados/views_resolver.py \| sed -n '52,66p'; git grep -nE -A8 "^MOTIVO_DO_MODULO" $S -- app ...` |
 | 00:19:02 | Bash | Arma a medida e o contrato da gaveta para depois do pouso | `cd /home/ronald/saas-hasner; date '+%H:%M:%S'; D=$PWD/logs/CENTRAL-DE-ACAO-LISTA/gaveta_piscada; mkdir $D \|\| exit 1; cp logs/avais/RESOLVER-NUMA-PISCADA-2712-0015/x_1_aval.txt $D/x_1_aval.txt python3 - "$D" <<'EOF' import sys D=sys.argv[1]; t=open('logs/CENTRAL-DE-ACAO-LISTA/medida_abertura/parte3.py').read() def troca(t,a,b): assert t.count(a)==1,(t.count(a),a); return t.replace(a,b) t=troca(t, ...` |
