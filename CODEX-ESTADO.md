@@ -1,7 +1,81 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 02:12** · publicado em **27/12/2026 02:14** (UTC-3)
+> Ultima resposta processada: **27/12/2026 02:15** · publicado em **27/12/2026 02:19** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 02:15 · sessao 684b92d874a9 · FOLHA-GESTAO-ETAPA-2 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED-CERTO, mutantes e suite na pista | onde: app/folha/tests/test_gestao_folha.py:804
+
+## Entrega A2.1
+
+Construção realizada sobre `fa27ee84a1fef8bd6ac988d5b12d2aa2bcd993ab`, nos nove arquivos autorizados. Sintaxe Python conferida por AST e `git diff --check` limpo. Certificação funcional [nao verificado].
+
+## Decisões implementadas
+
+| Decisão | Implementação | Teste | [nao verificado]
+|---|---|---|
+| D1 | Recorte compartilhado — `app/folha/views_gestao.py:142` | R2, R8, R9 |
+| D2 | Coluna Escala — `app/templates/folha/_gestao_lista.html:25` | R1 |
+| D3 | Raio-X integral — `app/folha/views_gestao.py:171` | R2 |
+| D4 | Legenda da autoridade — `app/folha/retrato_folha.py:1341` | R3 |
+| D5 | Quadro Dias e seleção cumulativa — `app/folha/retrato_folha.py:1102` | R4, R5 |
+| D6 | Saldo do período — `app/folha/retrato_folha.py:1528` | R5 |
+| D7 | Quatro horas gravadas, consultadas na expansão — `app/folha/views_gestao.py:97` | R6, R7 |
+| D8 | Vocabulário do PDF por origem — `app/folha/views_retrato.py:438` | R8 |
+| D9 | PDF integral e auditável — `app/folha/views_retrato.py:505` | R8, R12 da A1 |
+| D10 | Quebra opcional da barra — `app/templates/core/_barra_gestao.html:63` | R10 |
+| D11 | Sete colunas e horas no detalhe — `app/templates/folha/_gestao_lista.html:10` | R10 |
+| D12 | Componentes existentes de LED, legenda e gaveta — `app/templates/folha/_gestao_barra.html:8` | R3, R10 |
+| D13 | Paginação anterior à projeção e consulta mensal dirigida — `app/folha/views_gestao.py:83` | R9 |
+| D14 | Atalhos operacionais da A1 — `app/folha/views_gestao.py:128` | R9 |
+
+## RED e mutantes
+
+Motivos esperados de falha por leitura da BASE. Execução e morte efetiva dos mutantes [nao verificado].
+
+| RED | Falha esperada na BASE | Mutante a executar |
+|---|---|---|
+| [R1](app/folha/tests/test_gestao_folha.py:804) | Escala dentro de Posto | Escolher vínculo antigo ou inativo. Consultar escala individualmente. |
+| [R2](app/folha/tests/test_gestao_folha.py:824) | Ausência do botão Raio-X | Omitir saldo do endereço ou limitar aos IDs da página. |
+| [R3](app/folha/tests/test_gestao_folha.py:853) | Legenda ausente | Fixar cores no template ou retirar legenda do parcial. |
+| [R4](app/folha/tests/test_gestao_folha.py:878) | Quadro Dias ausente | Contar datas, incluir Entram e Rescisão ou atribuir um dia ao bloqueado sem dias conhecidos. |
+| [R5](app/folha/tests/test_gestao_folha.py:900) | Saldo direto sem pílula | Exigir balde bloqueado, ignorar período ou limpar os outros filtros. |
+| [R6](app/folha/tests/test_gestao_folha.py:940) | Horas ausentes | Trocar pessoa, competência ou substituir o mensal por soma dos dias. |
+| [R7](app/folha/tests/test_gestao_folha.py:956) | Apto sem expansão e horas ausentes | Transformar ausência em zero ou ler mensal antes de verificar pertencimento. |
+| [R8](app/folha/tests/test_retrato_pdf.py:355) | PDF sem origem e com vocabulário antigo | Aplicar palavras novas globalmente, ampliar Folga para Escala ou limitar o PDF à página. |
+| [R9](app/folha/tests/test_gestao_folha.py:973) | Ausência da consulta mensal individual | Carregar mensais da página, consultar escalas individualmente ou calcular Raio-X na abertura. |
+| [R10](app/folha/tests/test_smoke_gestao_folha.py:619) | Coluna, legenda, Dias e Raio-X ausentes | Retirar quebra, aumentar largura mínima ou esconder Escala. |
+
+## Custo
+
+Conta estática prevista pelo contrato, com `Q = 5 + 2C + S + P`. A consulta adicional está em `app/folha/views_gestao.py:97`.
+
+| Estado | BASE 1 | BASE 50 | A2.1 1 | A2.1 50 |
+|---|---:|---:|---:|---:|
+| Fechada | Q | Q | Q | Q |
+| Motivo aberto | Q | Q | Q | Q |
+| Pessoa aberta | Q | Q | Q+1 | Q+1 |
+
+SQL efetivo e tempos nas duas modalidades de empresa, documento e parcial [nao verificado]. Instrumentados em `app/folha/tests/test_gestao_folha.py:973`.
+
+## Geometria
+
+| Casca | Largura | Medida |
+|---|---:|---|
+| base.html | 1366 | [nao verificado] |
+| base.html | 1920 | [nao verificado] |
+| base_app.html | 1366 | [nao verificado] |
+| base_app.html | 1920 | [nao verificado] |
+| Ambas | 500, Atalhos | [nao verificado] |
+
+Sondas em `app/folha/tests/test_smoke_gestao_folha.py:299`, `:619` e `:665`.
+
+Impacto declarado no aval de 25/12 de 581 colaboradores, zero minutos e nenhuma competência com dinheiro alterado — `app/docs/CORTES.md:2214`. Confirmação empírica [nao verificado].
+
+**LEI-AKITA:** origem=RetratoFolha e FechamentoMensal gravados, testemunha=app/folha/views_gestao.py:97 e app/folha/views_retrato.py:132, RED=app/folha/tests/test_gestao_folha.py:804, quem-mais-le=Fechamento/PDF/Raio-X, juizes novos=0, padrao=CQRS e fonte unica.
+
+Pendente a certificação pelo Code e Opus final, conforme `CLAUDE.md:175`.
 
 ## 27/12 02:12 · sessao a002df4a6e70 · SMOKE-NAVEGADOR-NAO-FECHA · censo · origem=Code
 
@@ -1436,70 +1510,4 @@ O teste alternativo lê o inventário real. O Code precisa disponibilizar o `bin
 - **SELO-SO:** já opera. Na volta intermediária, o diff ou ignorados em `bin/`, `.claude/`, `app/docs/` ou `CLAUDE.md` acionam bateria de host. Pré-Opus e pouso fazem a inteira. Esta obra acionaria a bateria por tocar `app/docs/`. [bin/suite_impacto.py:200–217] [bin/suite_impacto.py:289–306] [bin/volta_intermediaria.sh:70–84] [CLAUDE.md:150–155] [nao verificado]
 - **Custo:** normal, a prova e o raspador leem integralmente o vivo a cada ciclo. Só essas duas leituras custam 13.095.350 bytes por cinco minutos, ou 2.619.070 bytes/minuto, tomando a medida de x_3. Stop, commit e selos acrescentam leituras conforme execução, frequência real [nao verificado]. [x_3_medida.txt:3] [bin/relato.sh:69–76] [bin/relato.sh:226–231] [bin/raspar_publico.py:23–40] [nao verificado]
 
-## 27/12 01:41 · sessao 529d9b1ddedd · RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar os REDs e mutantes, seguido do opus verificador | onde: app/ponto/services/ausencia.py:79
-
-Construção concluída com 76 linhas de produto adicionadas. Verificação sintática por AST e `git diff --check` concluídas. Suíte, REDs e mutantes [nao verificado]. [nao verificado]
-
-## Decisões
-
-| Decisão | Implementação e teste | [nao verificado]
-|---|---|
-| D-1 | A exceção transporta a ausência escolhida pelo juiz. R3. `app/ponto/services/ausencia.py:72,635,674,729,854` |
-| D-2 | Um formatador apresenta número, tipo vigente, período, situação, documento e ação disponível. R1, R2 e R8. `app/ponto/services/ausencia.py:79` |
-| D-3 | A apresentação considera as permissões do leitor. R4, R6 e R7. `app/ponto/services/ausencia.py:84` |
-| D-4 | Os três lotes identificam as recusas individualmente, até cinco detalhes, com os contadores originais. R5. `app/ponto/views.py:2387,2430,2459,2495` |
-| D-5 | A duplicidade pela constraint informa tipo e data, sem número inventado. R9. `app/ponto/services/ausencia.py:86,783` |
-| D-6 | As recusas sem ausência vetante ou duplicidade identificada conservam seu motivo. `app/ponto/services/ausencia.py:82`, `app/ponto/precedencia.py:601,628` |
-| D-7 | Alterações de texto nas portas existentes. `app/ponto/views.py:2615,3058`, `app/core/views_ia.py:1021` |
-
-## Mensagens e leitores
-
-Exemplo ilustrativo da frase emitida pelo formatador, com os fatos do teste R1 e número demonstrativo 5209. `app/ponto/services/ausencia.py:79`, `app/ponto/tests/test_recusa_diz_o_que_fazer.py:46`
-
-> Já existe a ausência nº 5209 desta pessoa: Atestado clínico, de 10/08/2026 a 14/08/2026, situação Aguardando decisão do DP, com documento. Dois lançamentos não ficam no mesmo dia. Abra a nº 5209 na tela de Ausências: corrija as datas dela, ou rejeite a que estiver repetida.
-
-| Porta | Texto emitido |
-|---|---|
-| Criar e reabrir | Frase acima. `app/ponto/views.py:2615` |
-| Editar | `Nao salvou:` seguido da frase. `app/ponto/views.py:3058` |
-| Resolver dia | `Nao foi possivel resolver -- DD/MM: ausencia:` seguido da frase. `app/ponto/views.py:3658`, `app/ponto/services/veredito_celula.py:631` |
-| Copiloto, prévia | `Nao da para lancar assim:` seguido da frase. `app/core/views_ia.py:960` |
-| Copiloto, confirmação | `Nao lancou:` seguido da frase. `app/core/views_ia.py:1023` |
-| Constraint | `Já existe uma ausência desta pessoa do tipo Atestado em 10/08/2026. Confira na tela de Ausências.` `app/ponto/services/ausencia.py:86` |
-| API do colaborador | `Ja existe <tipo> em 10/08/2026 ate 14/08/2026. Procure o DP para corrigir.` HTTP 409. `app/api/views.py:1818` |
-
-A criação, edição e decisão exigem `editar_ausencias`. O Resolver exige `regularizar_batida`. Essas permissões atendem também à supervisão. A lista exige `ver_ausencias`; sem acesso a ela, a orientação é pedir ao DP para corrigir. `app/ponto/views.py:2076,2080,2515,3591`, `app/colaboradores/mixins.py:322,355`
-
-O colaborador utiliza a API e o PWA, ambos com o texto original da exceção. `app/api/views.py:1818`, `app/ponto/views.py:2731`
-
-A precedência transporta a linha vetante pela exceção até a porta de ausência. Os consumidores diretos de precedência fora dos arquivos autorizados conservam `str(e)`. `app/ponto/precedencia.py:553`, `app/ponto/services/ausencia.py:729`, `app/ponto/services/declarar_dia.py:130`
-
-A escolha entre **rejeitar** e **cancelar** segue as ações existentes no painel para ausência aberta e aprovada, respectivamente. `app/templates/ponto/partials/painel_ausencia.html:320,344`, `app/templates/ponto/ausencias.html:124`
-
-## RED-CERTO
-
-Os motivos de falha abaixo foram estabelecidos por leitura da BASE. A execução permanece [nao verificado].
-
-| RED | Motivo da falha na BASE | Mutante a plantar |
-|---|---|---|
-| R1 | Faltam número, situação, documento e rótulo vigente. `app/ponto/tests/test_recusa_diz_o_que_fazer.py:46` | `msg=mensagem_recusa_admin(e, request.user)` → `msg=str(e)` |
-| R2 | Editar apresenta apenas dia e mês. `app/ponto/tests/test_aus_salvar_erro.py:59` | `mensagem_recusa_admin(e, request.user)` → `str(e)` na edição |
-| R3 | A linha vetante perde sua identidade no texto. `app/ponto/tests/test_recusa_diz_o_que_fazer.py:57` | `ausencia=_veta` → `ausencia=conflito`, escolhendo a falta absolvida |
-| R3, precedência | A exceção não transporta a linha. `app/ponto/tests/test_recusa_diz_o_que_fazer.py:63` | `ausencia=_e.ausencia` → `ausencia=None` |
-| Reabertura | A recusa perde os fatos da ausência viva. `app/ponto/tests/test_recusa_diz_o_que_fazer.py:71` | Retirar `ausencia=_veta_r` |
-| R4 | Resolver herda a mensagem incompleta. `app/ponto/tests/test_veredito_view.py:61` | `mensagem_recusa_admin(e, autor)` → `str(e)` |
-| R5 | O lote atribui a recusa de anexo com desconto a todos os bloqueados. `app/ponto/tests/test_recusa_diz_o_que_fazer.py:77` | Trocar `{motivo}` pelo texto genérico anterior, ou remover o limite de cinco |
-| Outros lotes | Exibem somente a primeira recusa. `app/ponto/tests/test_recusa_diz_o_que_fazer.py:98` | `_resumo_recusas_lote(recusadas)` → `recusadas[0]` |
-| R6 | A prévia informa apenas tipo e data inicial, e a confirmação herda a exceção antiga. `app/ponto/tests/test_recusa_diz_o_que_fazer.py:111` | Restaurar a frase antiga na prévia ou `msg=str(e)` na confirmação |
-| R6, permissão | Faltam fatos e orientação adequada ao usuário sem acesso à lista. `app/ponto/tests/test_recusa_diz_o_que_fazer.py:121` | `if not edita:` → `if False:` |
-| R7 | A API já responde corretamente na BASE. A afirmação sobre a voz administrativa do mesmo veto produz o RED. `app/ponto/tests/test_recusa_diz_o_que_fazer.py:132` | Alterar `Procure o DP para corrigir.` no texto original da exceção |
-| R8 | A BASE omite o período aberto e o documento referenciado. `app/ponto/tests/test_recusa_diz_o_que_fazer.py:143` | Retirar a condição de período aberto ou reduzir `doc` a `a.documento` |
-| R9 | A constraint orienta genericamente a procurar o DP. `app/ponto/tests/test_recusa_diz_o_que_fazer.py:154` | Retirar `duplicidade=(tipo, data)` |
-
-O teste existente de edição conserva a falta sobreposta e a verificação do campo culpado, exigindo o novo formato de identificação. `app/ponto/tests/test_aus_salvar_erro.py:45,83`
-
-LEI-AKITA: origem=app/ponto/services/ausencia.py:79, testemunha=app/ponto/turnos.py:2946 e app/ponto/precedencia.py:136, RED=app/ponto/tests/test_recusa_diz_o_que_fazer.py:46, quem-mais-le=admin, supervisão, calendário, copiloto, API, PWA e consumidores internos, juizes novos=0, padrao=Single Source of Truth / Aggregate Root (app/docs/GLOSSARIO.md:11)
-
-_7310 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7311 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

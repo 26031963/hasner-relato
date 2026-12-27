@@ -24838,3 +24838,7 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 02:12 colhido SMOKE-NAVEGADOR-NAO-FECHA brief_l2/r.rc (02:12 rc=0): pedido do lote 2 pronto, 0 perguntas de lei, por app, a comecar pelo 2A
 - 02:14 PECA-E-PISTA-1312-2100: diff lido e gravado na copia, 29befa30c (refs/rescaldo/peca-c1); selos na copia com quatro defeitos plantados em c1/selos, verificador armado em c1/verif
 - 02:14 PUXADA CENTRAL-DE-ACAO-LISTA lote 3 (a tela) -> vaga 2, sobre c1c16b424 (construtor_l3); o recorte do lote 2 segue na pista
+- 02:17 colhido FOLHA-GESTAO-ETAPA-2 construtor_a21/r.rc (02:15 rc=0): etapa A2.1 entregue; diff em leitura
+- 02:18 FOLHA-GESTAO-ETAPA-2 A2.1: diff lido, commit 08c888fe0 na copia (refs/rescaldo/folha-a21); recorte com 16 defeitos em a21/r1; A2.2 (Gerar TXT na gaveta) armada em construtor_a22, na fila da vaga
+- 02:18 ACHADO na SMOKE-NAVEGADOR-NAO-FECHA, bug provado: o Chromium 152 da imagem registra toda mensagem de pagina como INFO:CONSOLE, e os testes de tela procuram ERROR:CONSOLE. "Sem erro no console" passava sempre, em tela nenhuma ele via erro. Prova: console.error plantado em folha/gestao.html passou verde (FOLHA a1/r3 m_i). Cura na porta comum em construtor_l1c (vaga 1), pelo protocolo do navegador; censo das telas da GAVETA na pista em censo_console, para saber se ha excecao escondida antes do pouso
+- 02:19 colhido PECA-E-PISTA-1312-2100 c1/selos/r.rc (02:19 rc=0): 12 selos verdes na copia e as quatro regras retiradas uma a uma caem no selo; verificador abre sozinho em c1/verif
