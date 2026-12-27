@@ -1,6 +1,7 @@
+RESPONDIDA por clear_auto (20:04): PAREI: ! CLEAR | espera Ronald
 RESPONDIDA por clear do Ronald (19:57): PAREI: ! CLEAR | espera Ronald
-RESPONDIDA por clear_auto (19:51): PAREI: ! CLEAR | espera Ronald
 AVISO: DISCO-VIGIA / em 79%, volume do Postgres de prod em 79% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 79% antes, 79% depois; detalhe na secao Disco do ESTADO
+RESPONDIDA por clear_auto (19:51): PAREI: ! CLEAR | espera Ronald
 RESPONDIDA por clear_auto (19:44): PAREI: ! CLEAR | espera Ronald
 RESPONDIDA por clear_auto (19:31): PAREI: ! CLEAR | espera Ronald
 ESPERANDO: comboio c10 (Copiloto e título da HE), suíte na pista, bateria e pouso na VM | pid=203857 | arquivo=logs/FOLHA-GESTAO-ETAPA-2/c10/pouso/r.rc
@@ -19764,6 +19765,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**27/12 20:01:47 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:c793637caf (2953 car., na trilha privada)
+
 **27/12 19:47:26 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:8edfab451d (4932 car., na trilha privada)
 
 **27/12 19:33:59 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:7117e03fec (4396 car., na trilha privada)
@@ -26073,3 +26076,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 19:55 PARA A RETOMADA (vale no lugar da lista das 19:50), na ordem: 1) FOLHA-GESTAO-ETAPA-2 c10 host e pouso (Copiloto e título da HE no ar = marco e documentos). 2) RUNNER-QUADRO-ATUAL-2712-1955 r.rc: sem divergência nos itens (1) a (4), rodar bash /tmp/claude-1001/s/162115703024/scratchpad/noc/aplica.sh (faz a cópia de volta, troca o painel e o quadro e mostra o NOC); divergência volta ao chat, e o item sem divergência segue. 3) GESTAO-DE-CAMPO-PAGINA-UNICA-F2 v5_verif; ESCOPO-POR-BASE r_f1v2 e verif_f1v2; sem bloqueio = junção, suíte, bateria, leitura final e pouso; bloqueio volta ao Ronald. 4) CENTRAL-DE-ACAO-LISTA-F4 construtor_b1, na primeira vaga; CENTRAL-DE-ACAO-LISTA-F3 pedido_b2r e depois o construtor do conserto, atrás da F4. 5) HAIKU-OPERADOR-PERGUNTA medida_escolha. 6) CONTAS-E-SETORES-2712-1925 confere.rc, dossie_chave e contrato_setores. 7) ESMERIL-DA-FABRICA selos_orq1, e a 1a volta do meio pelo registro conferida na hora; toda colheita da ESMERIL reescreve o quadro. Tudo destacado, nenhuma leitura do opus viva.
 - 19:55 colhido ESCOPO-POR-BASE r_f1v2/r.rc (19:53 rc=0) a escala em que o supervisor de posto só vê: código certo verde na pista, 362 e 168 testes, e 19 de 19 defeitos pegos em 3e6f65fff. Com a medida da sombra já verde, falta a leitura do Codex (verif_f1v2), atrás da bateria do c10.
 - 19:57 retomada pelo HANDOFF-SESSAO.md: vale a lista das 19:55. A bateria do comboio c10 roda desde 19:48; os 12 passos armados atrás dela estão vivos, conferidos um a um.
+- 19:59 ESMERIL-DA-FABRICA: a primeira volta do meio saiu pelo registro às 19:59 (ESCOPO-POR-BASE volta_c11). A linha de abertura está em logs/tentativas/registro.jsonl e o job 1227195911_9d5972d1 foi aceito na pista3. Falta conferir o fecho, o rc e o log.
+- 19:59 ESCOPO-POR-BASE e GESTAO-DE-CAMPO-PAGINA-UNICA-F2: junção das duas sobre o c10 pronta em 9d5972d13, sem conflito, em logs/ESCOPO-POR-BASE/c11. A volta do meio dela roda na pista; suíte, bateria, leitura final e pouso só depois das duas leituras do Codex sem bloqueio, e bloqueio volta ao Ronald.
+- 20:01 DESPACHO c11 (GESTAO-DE-CAMPO-PAGINA-UNICA-F2 e ESCOPO-POR-BASE): suíte -> pista3, a própria volta do meio, que saiu inteira nesta árvore | leituras das duas obras -> Codex, atrás da bateria do c10 | leitura final -> opus | bateria e pouso -> lançadores armados, que só andam com as provas verdes.
+- 20:01 PARA A RETOMADA (vale no lugar da lista das 19:55), na ordem: 1) FOLHA-GESTAO-ETAPA-2 c10 host e pouso (Copiloto e título da HE no ar = marco e documentos). 2) RUNNER-QUADRO-ATUAL-2712-1955 r.rc: sem divergência nos itens (1) a (4), rodar bash /tmp/claude-1001/s/162115703024/scratchpad/noc/aplica.sh; divergência volta ao chat, e o item sem divergência segue. 3) ESCOPO-POR-BASE c11/volta_meio: verde = conferir a linha de fecho em logs/tentativas/registro.jsonl, o rc e o log, e escrever o efeito do registro medido; o quadro da ESMERIL se reescreve. 4) GESTAO-DE-CAMPO-PAGINA-UNICA-F2 v5_verif e ESCOPO-POR-BASE verif_f1v2: sem bloqueio = despachar as duas leituras finais do opus com final/q_c11.md de cada obra; a bateria e o pouso do c11 andam sozinhos; bloqueio volta ao Ronald. 5) CENTRAL-DE-ACAO-LISTA-F4 construtor_b1, na primeira vaga; CENTRAL-DE-ACAO-LISTA-F3 pedido_b2r e depois o construtor do conserto, atrás da F4. 6) HAIKU-OPERADOR-PERGUNTA medida_escolha. 7) CONTAS-E-SETORES-2712-1925 confere.rc, dossie_chave e contrato_setores. 8) ESMERIL-DA-FABRICA selos_orq1. Tudo destacado, nenhuma leitura do opus viva.
+- 20:04 retomada pelo HANDOFF-SESSAO.md (clear_auto), título repetido: vale a lista das 20:01. A bateria do comboio c10 roda desde 19:48 e a volta do meio do c11 desde 19:59; os passos armados atrás delas estão vivos, conferidos um a um.
