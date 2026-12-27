@@ -1,7 +1,7 @@
 DESENHO FOLHA-GESTAO-ETAPA-2: lei=juiz unico pergunta=a reprovacao de 12:25, so por um teste ja consertado, ainda segura a parte A que a leitura final nova aprovou na arvore 1017fc395? nao, liberada app/ponto/tests/test_razao_sobra_c6_txt_sem_banco.py:14 -- aval SIM-PARA-TODOS-2712-1501
 DESENHO CENTRAL-DE-ACAO-LISTA-F2: lei=escritor unico pergunta=a reprovacao de 13:35, so porque faltava a medida na sombra, ainda segura a tabela pronta que a leitura final nova aprovou na arvore b0c3164da, com a medida igual? nao, liberada app/docs/CORTES.md:2492 -- aval SIM-PARA-TODOS-2712-1501
 AVISO: DISCO-VIGIA / em 79%, volume do Postgres de prod em 79% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 79% antes, 79% depois; detalhe na secao Disco do ESTADO
-ESPERANDO: terceiro comboio, Folha, tabela pronta e Copiloto (FOLHA-GESTAO-ETAPA-2/c3): suíte, depois bateria de selos, depois o pouso, que abre sozinho | pid=2111712
+ESPERANDO: terceiro comboio, refeito: a suíte acusou seis contratos do código, o acerto está no Codex; depois árvore nova, leitura final, suíte e bateria | pid=2160691
 
 AVISO: CLEAR devido desde 15:33
 
@@ -19746,6 +19746,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**27/12 15:45:01 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:2436c06f3e (555 car., na trilha privada)
+
 **27/12 15:39:32 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:23b1bb2851 (541 car., na trilha privada)
 
 **27/12 15:30:52 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:188deeef10 (46 car., na trilha privada)
@@ -25805,3 +25807,14 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 15:37 colhido ESCOPO-POR-BASE sonda_f1/r.rc (15:36 rc=0) roteiro da medida, só leitura, contagens e resumos sem nome; rodando na sombra nas duas árvores (medida_f1). Achado antigo do roteiro, fora da fatia: copiar e excluir tipo de escala aceitam GET (app/escala/views.py:474,490), vai ao BACKLOG.
 - 15:38 colhido TXT-RESCISAO-DOMINIO construtor_b1a/r.rc (15:37 rc=0) lote B1a em 196e4210c (refs/rescaldo/txt-rescisao-b1a): três tabelas, 394 linhas de 400, estilo limpo. DESPACHO: recorte e 7 defeitos plantados -> pista (r_b1a).
 - 15:38 superado ESCOPO-POR-BASE medida_f1/r.rc (15:37 rc=1) o contêiner não abriu, faltavam app/logs e app/media nas cópias; criadas e relargado.
+- 15:43 superado ESCOPO-POR-BASE medida_f1/r.rc (15:40 rc=1) nas duas árvores faltava no ensaio a tabela da carga da semana, no ar desde hoje cedo; o roteiro passa a criá-la na própria transação e desfazer. Até a queda, 2.307 medidas iguais nas duas. Achado: o Plano de Folgas do DP faz 13.991 consultas numa empresa de 503 vínculos, entra na volta 1 (V-4).
+- 15:43 superado ESCOPO-POR-BASE medida_f1/r.rc (15:43 rc=1) o rollback marcado cedo demais fechou a transação; corrigido e relargado.
+- 15:44 colhido CENTRAL-DE-ACAO-LISTA-F3 construtor_b2v/r.rc (15:42 rc=0) volta do bloco 2 em 609c3a2b9 (refs/rescaldo/lista-f3-b2v): 46 linhas de produto de 70, 170 de teste de 190; estilo limpo. DESPACHO: código certo e 23 defeitos -> pista (r_b2v) | leitura -> Codex verificador (verif_b2v).
+- 15:45 colhido GESTAO-DE-CAMPO-PAGINA-UNICA-F2 construtor_v3/r.rc (15:44 rc=0) volta 3, a última, em 2c4885253 (refs/rescaldo/pagina-f2-v3): 15 linhas que entram e 13 que saem no produto (teto 30 somadas), 73 e 36 nos testes (teto 110). DESPACHO: código certo e 36 defeitos -> pista (v3/r1) | leitura -> Codex verificador (v3/verif).
+- 15:45 DESPACHO ESCOPO-POR-BASE: volta 1 de 2 -> Codex construtor (construtor_f1v1) | contas de hoje, árvore de antes e de agora -> sombra (medida_f1).
+- 15:48 colhido FOLHA-GESTAO-ETAPA-2 c3/volta/r.rc (15:46 rc=1) suíte inteira do terceiro comboio: 22.681 testes, 6 vermelhos, todos de contrato do código, nenhum de número ou tela. Cinco da tabela pronta: campos gravados que o selo não lê, cabeçalho do módulo, registro da medida de turno e dois testes que abrem processo filho e só caem com a suíte em paralelo. Um da Folha: três linhas que o contrato lê como situação de chamado.
+- 15:48 colhido FOLHA-GESTAO-ETAPA-2 c3/host/r.rc (15:46 rc=2) parou pela suíte, sem gastar a máquina.
+- 15:48 colhido FOLHA-GESTAO-ETAPA-2 c3/pouso/r.rc (15:46 rc=2) parou pela suíte; nada subiu, o ar segue em b297f52e2.
+- 15:48 DESPACHO FOLHA-GESTAO-ETAPA-2: acerto dos seis -> Codex construtor (CENTRAL-DE-ACAO-LISTA-F2/construtor_c4). O comboio refeito passa de novo por suíte, bateria e leitura final das duas obras. Lição: o recorte rodou em um processo só e não levou esses contratos; o próximo leva os dois.
+- 15:49 DESPACHO CENTRAL-DE-ACAO-LISTA-F3: bloco 3, atos 16 a 40 -> Codex construtor (construtor_b3), que só abre com a leitura do bloco 2 sem bloqueio.
+- 15:49 colhido GESTAO-DE-CAMPO-PAGINA-UNICA-F2 v3/verif/r.rc (15:49 rc=0) leitura da volta 3: bloqueia 0, fila 2, os dois casos raros de aviso depois de releitura que falha. Com a prova da pista verde, entra no comboio refeito.
