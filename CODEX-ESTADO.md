@@ -1,7 +1,164 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 16:47** · publicado em **27/12/2026 16:56** (UTC-3)
+> Ultima resposta processada: **27/12/2026 17:36** · publicado em **27/12/2026 17:40** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 17:36 · sessao c748bdffd2e5 · GESTAO-DE-CAMPO-PAGINA-UNICA-F2 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir REDs, mutantes e vizinhos na pista | onde: app/templates/core/partials/_supervisores_script.html:762
+
+## Decisões
+
+- **D-1** — A guarda lê a origem já registrada e permite a releitura pelo Dia a dia. Testes R-1 e R-2. `app/templates/core/partials/_supervisores_script.html:609,762-767`.
+- **D-2** — Os dois testes exigem os quadros Supervisores e Postos, conforme a Lápide 84. `app/core/tests/test_supervisao_campo.py:269,298` e `app/docs/LAPIDES.md:1064-1069`.
+- **D-3** — O esperado passa a três postos com supervisor. `app/core/tests/test_smoke_supervisao_campo.py:1785`.
+- **D-4** — Enter e Espaço recebem `text` no `keyDown` do adaptador compartilhado. Teste R-3 e modo `direta` de R-1. `app/core/tests/test_smoke_supervisao_campo.py:124`.
+- **D-5** — O mouse espera o fim da animação antes de calcular as coordenadas. Teste R-3. `app/core/tests/test_smoke_supervisao_campo.py:899-903`.
+
+## REDs e defeitos a plantar
+
+Os testes existentes foram aproveitados integralmente. A execução dos mutantes fica pendente de certificação pelo Code. [nao verificado]
+
+### R-1 — Guarda excessiva
+
+Na BASE, a guarda interrompe a releitura da atividade. O modo `linha` fica esperando a contagem aumentar. `app/core/tests/test_smoke_supervisao_campo.py:1109`.
+
+Mutante em `app/templates/core/partials/_supervisores_script.html:762`.
+
+Código entregue:
+
+```js
+    if (gavetaSupervisor() && emCena(supervisorAberto) && !supervisorAberto.origem?.controle?.endsWith(' [data-dia-a-dia]')) return;
+```
+
+Plantado:
+
+```js
+    if (gavetaSupervisor() && emCena(supervisorAberto)) return;
+```
+
+Teste que pega: `test_historico_e_dia_a_dia_releem_a_gravacao_da_gaveta_do_posto`, modo `linha`, nas duas cascas. [nao verificado]
+
+### R-2 — Ausência da guarda
+
+Controle adversarial já existente. A BASE preserva esse comportamento. Retirar a guarda provoca uma leitura excedente após a transferência.
+
+Código entregue:
+
+```js
+    if (gavetaSupervisor() && emCena(supervisorAberto) && !supervisorAberto.origem?.controle?.endsWith(' [data-dia-a-dia]')) return;
+    if (historico) {
+```
+
+Plantado:
+
+```js
+    if (historico) {
+```
+
+Teste que pega: `test_tirar_gente_e_voltar_rele_a_equipe_e_o_turno_do_supervisor`, pela cobrança de exatamente um pedido novo. `app/core/tests/test_smoke_supervisao_campo.py:1803`.
+
+### R-3 — Entrada real
+
+**Mutante do teclado**, em `app/core/tests/test_smoke_supervisao_campo.py:124`.
+
+Código entregue:
+
+```js
+    const {method, dados} = JSON.parse(params.payload);
+    if (method === 'Input.dispatchKeyEvent' && dados.type === 'keyDown' && ['Enter', ' '].includes(dados.key)) dados.text = dados.key === 'Enter' ? String.fromCharCode(13) : ' ';
+```
+
+Plantado:
+
+```js
+    const {method, dados} = JSON.parse(params.payload);
+```
+
+**Mutante do mouse**, em `app/core/tests/test_smoke_supervisao_campo.py:899`.
+
+Código entregue:
+
+```js
+                await esperar('gaveta parada', () => !document.getElementById('drawer-geral').getAnimations().length);
+                alvo.scrollIntoView({block: 'center'});
+```
+
+Plantado:
+
+```js
+                alvo.scrollIntoView({block: 'center'});
+```
+
+Teste que pega os dois mutantes, individualmente: `test_gaveta_do_supervisor_caso_de_origem_com_mouse_e_teclado_reais`, nas duas cascas e quatro larguras. O mutante do teclado também alcança o modo `direta`. `app/core/tests/test_smoke_supervisao_campo.py:882-967,1078-1093`.
+
+O anexo x_4 registra seis quedas em oito rodadas sem a espera do mouse, portanto a manifestação depende do instante do clique. Certificação desta cópia [nao verificado].
+
+### R-4 — Dois quadros
+
+Na BASE, as expectativas cobram o terceiro quadro retirado pela Lápide 84. `app/docs/LAPIDES.md:1064-1069`.
+
+Código entregue, em `app/core/tests/test_supervisao_campo.py:269`:
+
+```python
+                self.assertEqual({e['data-quadro'] for e in marcas.com('data-quadro')}, {'supervisores', 'postos'})
+```
+
+Plantado:
+
+```python
+                self.assertEqual({e['data-quadro'] for e in marcas.com('data-quadro')}, {'supervisores', 'dele', 'postos'})
+```
+
+Código entregue, em `app/core/tests/test_supervisao_campo.py:298`:
+
+```python
+                                     {'supervisores', 'postos'})
+```
+
+Plantado:
+
+```python
+                                     {'supervisores', 'dele', 'postos'})
+```
+
+Testes que pegam, respectivamente: [nao verificado]
+
+- `test_enderecos_abrem_os_dois_quadros_na_mesma_casca`.
+- `test_os_enderecos_da_barra_conservam_o_dia_e_a_casca`.
+
+### D-3 — Expectativa do contador
+
+Código entregue, em `app/core/tests/test_smoke_supervisao_campo.py:1785`:
+
+```python
+                'depois_da_gaveta': {'sem': 0, 'outro': 3, 'linha': '2 e 2'}}
+```
+
+Plantado:
+
+```python
+                'depois_da_gaveta': {'sem': 0, 'outro': 2, 'linha': '2 e 2'}}
+```
+
+Teste que pega: `test_a_gaveta_do_posto_muda_a_equipe_e_o_supervisor_sem_perder_a_escolha`. [nao verificado]
+
+## Linhas que entram
+
+| Arquivo | Produto | Teste | [nao verificado]
+|---|---:|---:|
+| `app/templates/core/partials/_supervisores_script.html:762` | 1 | 0 |
+| `app/core/tests/test_smoke_supervisao_campo.py:124,899,1146,1785` | 0 | 4 |
+| `app/core/tests/test_supervisao_campo.py:269,298` | 0 | 2 |
+| **Total** | **1/25** | **6/87** |
+
+`git diff --check` passou. O diff contém somente os três arquivos autorizados. [nao verificado]
+
+## Pendências de certificação
+
+REDs executados, mutantes, vizinhos verdes, suíte inteira e ocorrência em produção [nao verificado]. Nenhuma suíte ou navegador foi executado nesta construção, conforme o brief. [nao verificado]
+
+LEI-AKITA: origem=app/templates/core/partials/_supervisores_script.html:762, testemunha=guardarFoco e supervisorAberto.origem (app/templates/core/partials/_supervisores_script.html:314-335,607-610), RED=R-1 e R-2, quem-mais-le=relerHistorico e devolverFoco (762,779), juizes novos=0, padrao=Single Source of Truth.
 
 ## 27/12 16:47 · sessao 8ad5e910fd53 · CENTRAL-DE-ACAO-LISTA-F3 · leitura · origem=Code
 
@@ -1620,159 +1777,4 @@ O selo que extrai a função por AST injeta `datas_falta` e chama com cinco argu
 
 Houve uma janela de leitura de 149 linhas em `app/folha/export.py:329-477`, sem declaração prévia. A janela não foi relida. Nenhum arquivo foi escrito e nenhum teste foi executado.
 
-## 27/12 16:19 · sessao d03b845f887c · CHAMADOS-NAO-LIDO-FORA-DA-TELA · construtor · origem=Code
-
-RESUMO: verde | proximo: sessão executar RED-CERTO e volta intermediária do passo 1 | onde: app/chamados/services/nota.py:75
-
-Construção concluída. Certificação pela suíte, RED e mutantes [nao verificado]. [nao verificado]
-
-## Decisões
-
-| Decisão | Entrega | Referência |
-|---|---|---|
-| V1 | Campo nullable com escolhas `pessoa` e `sistema`. Migration sem preenchimento histórico. | `app/chamados/models.py:1897`, `app/chamados/migrations/0064_origem_mensagem_dp.py:5` |
-| V2 | Classificação obrigatória para DP/RH. Demais autores recebem NULL. | `app/chamados/services/nota.py:90` |
-| V3 | Os 18 sítios escritores classificados explicitamente. | Censo abaixo. |
-| V4 | Deduplicação preservada, inclusive recuperação de nota legada. | `app/chamados/services/nota.py:97-118` |
-| V5 | Escrita concentrada na porta existente, com assinatura do wrapper preservada. | `app/chamados/models.py:1869`, `app/chamados/services/nota.py:75` |
-| V6 | Selo ampliado para autoria dinâmica e `create(**campos)`. | `app/chamados/tests/test_porta_nota_do_fio.py:42-105` |
-| V7 | Predicado e apresentação do número reservados ao passo 4. | `app/chamados/services/pergunta_no_app.py:146` |
-| V8 | Primeira alteração em `models.py` na linha 1897. | `app/chamados/models.py:1897` |
-| V9 | Nenhuma consulta adicional introduzida pela classificação. Medição dos tetos [nao verificado]. | `app/chamados/services/nota.py:90-118` |
-
-## R3 — censo e mutantes por escritor
-
-Cada teste consulta a nota persistida e confere origem, autor e usuário. Na BASE, o campo está ausente. Com apenas a migration, as notas desses escritores permanecem NULL. `app/chamados/tests/test_origem_mensagem_dp.py:60-64`
-
-| Escritor | Trecho correto → defeito a plantar | Teste destinado a matar | [nao verificado]
-|---|---|---|
-| E1 `app/chamados/views.py:1092` | `origem_mensagem_dp='pessoa'` → `origem_mensagem_dp='sistema'` | `app/chamados/tests/test_origem_mensagem_dp.py:109` |
-| E2 `app/chamados/services/fio.py:1119` | `origem_mensagem_dp='pessoa'` → `origem_mensagem_dp='sistema'` | `app/chamados/tests/test_origem_mensagem_dp.py:114` |
-| E3 `app/chamados/services/acoes_chamado.py:355` | `'pessoa' if gestor else None` → `'sistema' if gestor else None` | `app/chamados/tests/test_origem_mensagem_dp.py:121` |
-| E4 `app/colaboradores/views.py:2376` | `'pessoa' if resposta else 'sistema'` → `'sistema' if resposta else 'pessoa'` | `app/chamados/tests/test_origem_mensagem_dp.py:134` |
-| E5 `app/chamados/views_arquivar.py:51` | `origem_mensagem_dp='sistema'` → `origem_mensagem_dp='pessoa'` | `app/chamados/tests/test_origem_mensagem_dp.py:150` |
-| E6 `app/chamados/views_arquivar.py:103` | `origem_mensagem_dp='sistema'` → `origem_mensagem_dp='pessoa'` | `app/chamados/tests/test_origem_mensagem_dp.py:150` |
-| E7 `app/chamados/views.py:1578` | `origem_mensagem_dp='sistema'` → `origem_mensagem_dp='pessoa'` | `app/chamados/tests/test_origem_mensagem_dp.py:157` |
-| E8 `app/chamados/services/acoes_chamado.py:114` | `origem_mensagem_dp='sistema'` → `origem_mensagem_dp='pessoa'` | `app/chamados/tests/test_origem_mensagem_dp.py:167` |
-| E9 `app/chamados/services/acoes_chamado.py:278` | `origem_mensagem_dp='sistema'` → `origem_mensagem_dp='pessoa'` | `app/chamados/tests/test_origem_mensagem_dp.py:175` |
-| E10 `app/chamados/services/acoes_chamado.py:336` | `origem_mensagem_dp='sistema'` → `origem_mensagem_dp='pessoa'` | `app/chamados/tests/test_origem_mensagem_dp.py:175` |
-| E11 `app/chamados/services/acoes_disputa.py:462` | `origem_mensagem_dp='sistema'` → `origem_mensagem_dp='pessoa'` | `app/chamados/tests/test_origem_mensagem_dp.py:185` |
-| E12 `app/chamados/services/validacao.py:1095` | `origem_mensagem_dp='sistema'` → `origem_mensagem_dp='pessoa'` | `app/chamados/tests/test_origem_mensagem_dp.py:194` |
-| E13 `app/chamados/services/disputa_emissao.py:2022` | `origem_mensagem_dp='sistema'` → `origem_mensagem_dp='pessoa'` | `app/chamados/tests/test_origem_mensagem_dp.py:201` |
-| E14 `app/chamados/services/cobranca.py:186` | `origem_mensagem_dp='sistema'` → `origem_mensagem_dp='pessoa'` | `app/chamados/tests/test_origem_mensagem_dp.py:207` |
-| E15 `app/chamados/views_cobrar.py:64` | `origem_mensagem_dp='sistema'` → `origem_mensagem_dp='pessoa'` | `app/chamados/tests/test_origem_mensagem_dp.py:222` |
-| E16 `app/chamados/views_cobrar.py:148` | `origem_mensagem_dp='sistema'` → `origem_mensagem_dp='pessoa'` | `app/chamados/tests/test_origem_mensagem_dp.py:229` |
-| E17 `app/chamados/management/commands/arquivar_sem_dia_irrecuperavel.py:104` | `origem_mensagem_dp='sistema'` → `origem_mensagem_dp='pessoa'` | `app/chamados/tests/test_origem_mensagem_dp.py:236` |
-| E18 `app/chamados/management/commands/arquivar_competencia_encerrada.py:300` | `origem_mensagem_dp='sistema'` → `origem_mensagem_dp='pessoa'` | `app/chamados/tests/test_origem_mensagem_dp.py:236` |
-
-## Demais RED e mutantes
-
-**R1 — Estoque histórico**
-
-O teste cria quatro notas pelo modelo histórico da migration 0063 e compara todos os campos depois da 0064, incluindo autores, conteúdo, carimbos e chave de evento. Na BASE, a migration e o campo estão ausentes. `app/chamados/tests/test_origem_mensagem_dp.py:24-52`
-
-Mutante em `app/chamados/migrations/0064_origem_mensagem_dp.py:13`:
-
-```python
-null=True, blank=True,
-```
-
-→
-
-```python
-null=True, blank=True, default='pessoa',
-```
-
-**R2 — Validação da porta**
-
-Na BASE, uma nota DP sem classificação é aceita. O teste exige recusa antes da gravação, cobre valor inválido e confirma NULL nos demais autores. `app/chamados/tests/test_origem_mensagem_dp.py:66-84`
-
-Mutantes em `app/chamados/services/nota.py:77,90-91`:
-
-- `origem_mensagem_dp=None` → `origem_mensagem_dp='pessoa'`.
-- Remover integralmente o bloco de validação que lança `ValueError`.
-
-**R4 — Perfis e texto digitado**
-
-Na BASE, as notas dos dois perfis e as avaliações de benefício carecem do campo. Os testes cobrem gestor, titular, resposta escrita, resposta vazia e motivo interpolado. `app/chamados/tests/test_origem_mensagem_dp.py:121-148`
-
-Mutante adicional em `app/colaboradores/views.py:2376`:
-
-```python
-origem_mensagem_dp='pessoa' if resposta else 'sistema'
-```
-
-→
-
-```python
-origem_mensagem_dp='pessoa' if msg else 'sistema'
-```
-
-Mutante por usuário em `app/chamados/services/nota.py:95`:
-
-```python
-origem_mensagem_dp=origem_mensagem_dp if autor_tipo == 'dp_rh' else None
-```
-
-→
-
-```python
-origem_mensagem_dp='pessoa' if autor_user else None
-```
-
-Destinados aos testes R2 e R4. [nao verificado]
-
-**R5 — Fio administrativo e Resolver**
-
-Ambas as portas são exercitadas. Na BASE, falta a origem nas respostas persistidas. `app/chamados/tests/test_origem_mensagem_dp.py:114-119`
-
-Mutante em `app/chamados/services/fio.py:1118-1119`, retirando o argumento `origem_mensagem_dp='pessoa'` da chamada compartilhada.
-
-**R6 — Deduplicação**
-
-O teste compara o registro inteiro antes e depois da repetição, tanto para nota automática nova quanto para nota legada NULL. Na BASE, falta o campo cuja preservação é exigida. `app/chamados/tests/test_origem_mensagem_dp.py:86-107`
-
-Mutante em `app/chamados/services/nota.py:115`:
-
-```python
-nota = FollowupChamado.objects.get(evento_chave=chave)
-```
-
-→
-
-```python
-nota = FollowupChamado.objects.get(evento_chave=chave)
-nota.origem_mensagem_dp = origem_mensagem_dp
-nota.save(update_fields=['origem_mensagem_dp'])
-```
-
-**R7 — Tripwire**
-
-O selo acusa os 18 sítios sem classificação na BASE. A prova sintética inclui autor literal, autor dinâmico e argumentos expandidos. A escrita direta já era abrangida pelo censo existente, agora exercitado também com `create(**campos)`. `app/chamados/tests/test_porta_nota_do_fio.py:42-105`
-
-Mutantes:
-
-- Omitir a classificação em E2 ou E3. Teste em `app/chamados/tests/test_porta_nota_do_fio.py:83`.
-- Em `app/chamados/views_cobrar.py:62`, plantar a escrita direta:
-
-```python
-campos = {'chamado': ch, 'autor_tipo': 'dp_rh', 'conteudo': 'x'}
-FollowupChamado.objects.create(**campos)
-```
-
-Teste em `app/chamados/tests/test_porta_nota_do_fio.py:61`.
-
-## Apetite e lacunas
-
-| Grupo | Inclusões | Exclusões | Total ± | Teto |
-|---|---:|---:|---:|---:|
-| Produção | 62 | 18 | **80** | 120 |
-| Testes | 281 | 6 | **287** | 360 | [nao verificado]
-
-Contagem conferida pelo diff e pelos dois arquivos novos. `app/chamados/migrations/0064_origem_mensagem_dp.py:1`, `app/chamados/tests/test_origem_mensagem_dp.py:1`
-
-Sintaxe AST conferida nos 17 arquivos alterados e `git diff --check` sem apontamentos. Volta intermediária, execução das migrations, motivo efetivo dos RED, morte dos mutantes, desempenho e suíte inteira [nao verificado]. [nao verificado]
-
-LEI-AKITA — origem em `app/chamados/services/nota.py:75`, testemunha `FollowupChamado`, escritor único preservado e RED R1–R7 entregues para certificação.
-
-_7588 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7589 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
