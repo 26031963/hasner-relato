@@ -14,7 +14,7 @@ Medida nova (05:28 27/12): a leitura de hora extra pesa também na lista. Das 1.
 SEGUNDA PERGUNTA (05:28 27/12), sobre o TXT de rescisão (FOLHA-GESTAO-ETAPA-2, parte B); só segura o lote da gaveta, que é o sexto de sete. O contrato manda mostrar a hora extra sem decisão com o link de hoje para decidir. O link abre a Gestão de HE, e ela só lista quem está ativo: 137 dos 138 desligados medidos não aparecem lá. (a) o DP decide na própria gaveta da rescisão, dia a dia, pela mesma porta que grava hoje, que já aceita quem saiu, sem mexer em ponto/; ou (b) quem saiu passa a aparecer na Gestão de HE, o que exige mexer em ponto/, que o aval deixou de fora. Recomendo (a). Detalhe em logs/FOLHA-GESTAO-ETAPA-2/brief_b2/r.md.
 
 ESPERANDO: prova da sombra da EC141; RELATO-ENXUTO 1A no construtor; SMOKE j2, GESTAO l7b, EC141 junta_g3 e RECUSA nas pistas; FOLHA e GAVETA-CARREGA esperam a SMOKE | pid=4133655 | arquivo=logs/EC141-JORNADA-42H-1012-1110/txt12_l2/prova_sombra/inteira/r.rc
-AVISO: CLEAR devido desde 06:44
+AVISO: CLEAR devido desde 06:57
 RESPONDIDA por Ronald (00:56 27/12, /clear feito e "segue", retomada pelo HANDOFF-SESSAO.md): antes: AVISO: CLEAR devido desde 23:56
 
 AVISO AO RONALD (21:54 26/12): o conserto do exame noturno ENCERROU sem subir, como o seu aval mandava. A releitura aprovou os dois primeiros consertos e bloqueou no prazo: a leitura das noites antigas nao tem corte proprio, e pela conta dela 421 s ali passariam dos 32 min; medido agora, as 94 noites guardadas se leem em 0,024 s. O codigo esta guardado, e o exame segue sem relatorio de madrugada.
@@ -19680,6 +19680,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**27/12 06:58:34 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:dbf448c92a (436 car., na trilha privada)
+
 **27/12 06:20:57 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:0eb8c590d2 (758 car., na trilha privada)
 
 **27/12 06:19:30 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:ffa56f0c03 (2369 car., na trilha privada)
@@ -25142,3 +25144,7 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 06:52 superado GESTAO-DE-CAMPO-PAGINA-UNICA l7c/r1/r.rc (06:50 rc=9): parei a corrida. O codigo certo caiu 1 vez em 58, prazo de 120 s do navegador, o defeito que a SMOKE cura; os 5 defeitos medidos cairam no alvo.
 - 06:52 GESTAO-DE-CAMPO-PAGINA-UNICA: juntada com a SMOKE em 70e387c34. Conflito em 2 arquivos; dos 22 da obra, 20 identicos, a pagina muda so a largura que ja e da main e o teste declara os erros que provoca. Recorte (11 defeitos), suite inteira e verificador largados em l7d.
 - 06:52 RELATO-ENXUTO-1212-1305 1H: diff lido e gravado em 5adb8b016 (22 linhas de codigo, 45 de teste). Selos vizinhos, trava antiga e 7 defeitos plantados em selos_1h.
+- 06:54 colhido GAVETA-CARREGA-UMA-VEZ-SO j1/r1/r.rc (06:53 rc=1): 316 vizinhos verdes; 3 quedas em 108 no recorte da gaveta, na arvore sobre a SMOKE; leitura das quedas em curso.
+- 06:54 superado GAVETA-CARREGA-UMA-VEZ-SO j1/volta/r.rc (06:53 rc=2): nao abriu, espera o recorte verde.
+- 06:54 superado GAVETA-CARREGA-UMA-VEZ-SO j1/verif/r.rc (06:53 rc=2): nao abriu, espera o recorte verde.
+- 06:56 FOLHA-GESTAO-ETAPA-2 a27/r1, ainda correndo: tres defeitos plantados na porta do TXT passaram com o teste verde (empresa inativa no envio, volta de outra tela, campo desconhecido na volta). O codigo tem as tres regras; falta teste que caia sem elas. O m03 ja tinha passado na a23/r1, parada no meio, e eu nao registrei. Pedido pronto em construtor_a28; larga com a lista completa dos que passarem. A suite da a27 nao abre com o recorte vermelho.
