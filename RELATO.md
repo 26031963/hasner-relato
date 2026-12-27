@@ -11,8 +11,8 @@ AVISO AO RONALD (03:52 27/12): o estudo da matriz única (aval MATRIZ-UNICA-DA-R
 Medido em produção com a gaveta nova: abrir uma pessoa leva de 2,0 a 2,1 s (metade das vezes), com 993 a 1.042 consultas. Duas leituras gastam de 1,5 a 2,0 s disso: a de hora extra lê o cadastro e a folha de 895 pessoas para mostrar uma (0,9 a 1,4 s, app/ponto/services/gestao_he.py:429), e a do prazo das perguntas (0,6 s, app/chamados/services/raiox.py). Sem as duas sobram perto de 0,6 s, por conta, não por medida.
 PERGUNTA: (a) conserto primeiro essas duas leituras, meço, e o miolo só entra na tabela se a gaveta continuar acima de 1 s; ou (b) o miolo da gaveta já entra na tabela pronta, com as duas leituras consertadas junto. Recomendo (a): o alvo de 1 s cabe sem guardar segunda cópia do que a gaveta mostra, que teria 37 atos para manter em dia (o mapa contava 31). As duas opções mexem em leitura dentro de ponto/, que o aval de 00:15 deixou de fora, e nenhuma muda conta nem dinheiro. O estudo do Codex recomendava (b). Tudo em logs/CENTRAL-DE-ACAO-LISTA/gaveta_piscada/r.md.
 
-ESPERANDO: EC141-JORNADA-42H-1012-1110 na prova da sombra das 04:40 e na leitura final; SMOKE, GAVETA-CARREGA e GESTAO no construtor | pid=4133655 | arquivo=logs/EC141-JORNADA-42H-1012-1110/txt12_l2/prova_sombra/inteira/r.rc
-AVISO: CLEAR devido desde 03:53
+ESPERANDO: EC141-JORNADA-42H-1012-1110 na prova da sombra das 04:40 e na volta 2 de 2 da busca; GESTAO e LISTA no construtor | pid=4133655 | arquivo=logs/EC141-JORNADA-42H-1012-1110/txt12_l2/prova_sombra/inteira/r.rc
+AVISO: CLEAR devido desde 03:59
 RESPONDIDA por Ronald (00:56 27/12, /clear feito e "segue", retomada pelo HANDOFF-SESSAO.md): antes: AVISO: CLEAR devido desde 23:56
 
 AVISO AO RONALD (21:54 26/12): o conserto do exame noturno ENCERROU sem subir, como o seu aval mandava. A releitura aprovou os dois primeiros consertos e bloqueou no prazo: a leitura das noites antigas nao tem corte proprio, e pela conta dela 421 s ali passariam dos 32 min; medido agora, as 94 noites guardadas se leem em 0,024 s. O codigo esta guardado, e o exame segue sem relatorio de madrugada.
@@ -24958,3 +24958,11 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 03:55 colhido GAVETA-CARREGA-UMA-VEZ-SO construtor/r.rc (03:55 rc=0): entregue, em leitura
 - 03:56 colhido SMOKE-NAVEGADOR-NAO-FECHA construtor_l1f/r.rc (03:55 rc=0): lote 1f em cc0ff6791; a trava do Confirmar durante a conferência ficou, sem erro no console; recorte final com 32 defeitos dos lotes 1c a 1f no ar (r_final/r1)
 - 03:56 GAVETA-CARREGA-UMA-VEZ-SO em 7dc87dde7: o ouvinte de 27/08 sai inteiro; quatro percursos no navegador; recorte com o ouvinte de volta e mais dois defeitos no ar (r1)
+- 03:58 EC141-JORNADA-42H-1012-1110: a leitura final REPROVOU (final/laudo_g1.md) e o achado procede, conferido em app/escala/views.py:136,253,259: o texto da carga na linha entrou no que a busca por nome lê; procurar Ana traz todo mundo dos tipos semanais
+- 03:58 EC141-JORNADA-42H-1012-1110: volta 2 de 2 em construtor_txt12_l2g, com a frase do vínculo e o botão de Configurações durante o pouso; o item da personalizada sai, medido em prod: 16 de 16 com ciclo 7; medida: opus reprovou depois do Codex aprovar, 1; classificação no Codex em final/classifica
+- 03:58 superado EC141-JORNADA-42H-1012-1110 final/classifica/r.rc (03:58 rc=2): a pasta final/ não recebe resposta do Codex; pedido refeito em classifica_final
+- 03:58 SMOKE-NAVEGADOR-NAO-FECHA: lotes 2A e 2B refeitos sobre cc0ff6791, com as linhas conferidas; o 2A abre com o recorte final verde
+- 04:01 colhido EC141-JORNADA-42H-1012-1110 classifica_final/r.rc (03:59 rc=0): classe (e), não perguntado; faltou perguntar ao verificador quem lê o texto que a linha ganhou
+- 04:01 colhido CENTRAL-DE-ACAO-LISTA construtor_l3b/r.rc (04:01 rc=0): acerto dos três lotes entregue, em leitura
+- 04:03 CENTRAL-DE-ACAO-LISTA: acerto dos três lotes gravado em d92591f50 (refs/rescaldo/lista-l3b), ruff limpo; r_final/r1 roda os cinco grupos da cura e, com eles verdes, 76 defeitos plantados, um por regra
+- 04:05 colhido RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER l1c/volta/r.rc (04:05 rc=0): suíte inteira verde em 49eb91ac3, 22.127 testes; o verificador do Codex abre sozinho

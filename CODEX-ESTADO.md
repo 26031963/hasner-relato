@@ -1,7 +1,258 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 03:55** · publicado em **27/12/2026 03:56** (UTC-3)
+> Ultima resposta processada: **27/12/2026 04:01** · publicado em **27/12/2026 04:05** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 04:01 · sessao f0cab96da6f2 · CENTRAL-DE-ACAO-LISTA · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar RED-CERTO, mutantes e suite | onde: app/chamados/tests/test_resolver.py:42
+
+## Decisões
+
+- **A-1 —** Relógio centralizado no `setUpClass` da Cena, com hora e `real_asyncio` definidos por atributos de classe. Dois REDs conferem a hora durante a montagem e durante o teste (`app/chamados/tests/test_resolver.py:38`, `app/chamados/tests/test_resolver_lista.py:102`, `app/chamados/tests/test_resolver_lista_autoridades.py:39`).
+- **A-2 —** Corrigidas as duas montagens restantes de exceção sem dia (`app/chamados/tests/test_resolver_atos.py:135,165`).
+- **A-3 —** O teste de competência passa pela montagem real de `resolver.da_pessoa`, simulando somente o lado do chamado. As asserções originais foram preservadas (`app/chamados/tests/test_resolver_decide.py:1095`, `app/chamados/services/resolver.py:227`).
+- **A-4 —** Os três imports de ponto passaram para dentro das respectivas funções. O RED é o contrato existente (`app/chamados/views_resolver.py:67,141,142`, `app/core/tests/test_contract_direcao_a16.py:112`).
+- **A-5 —** O servidor informa `periodo_automatico` e a correspondência do recorte com o período de abertura. O template consome esses campos, permitindo a continuidade da frase durante a troca de pílulas (`app/chamados/views_resolver.py:77,271,290`, `app/templates/chamados/resolver.html:44`, `app/chamados/tests/test_resolver_lista.py:107`, `app/core/tests/test_smoke_resolver_lista.py:102,147`).
+- **A-6 —** Borda de `1px solid #f1f5f9` aplicada às células do corpo. O smoke confere a borda superior da segunda pessoa (`app/templates/chamados/resolver.html:7`, `app/core/tests/test_smoke_resolver_lista.py:92`).
+- **A-7 —** Diff restrito a 12 arquivos autorizados, com alterações de produção concentradas na view e no template (`app/chamados/views_resolver.py:65`, `app/templates/chamados/resolver.html:6`).
+
+## As 27 quedas de x_8
+
+**Nove erros de `tearDownClass`.** A combinação do relógio da Cena com os decoradores das filhas provocava o erro de desmontagem do freezegun registrado em x_8. Os decoradores das seguintes classes foram retirados.
+
+| Classe | Sítio corrigido |
+|---|---|
+| CorrecaoAtosTest | `app/chamados/tests/test_resolver_atos.py:280` |
+| CosturaAtosTest | `app/chamados/tests/test_resolver_atos.py:593` |
+| ExcecaoAtosTest | `app/chamados/tests/test_resolver_atos.py:38` |
+| HEAtosTest | `app/chamados/tests/test_resolver_atos.py:413` |
+| RetratoDosAtosTest | `app/chamados/tests/test_resolver_atos.py:188` |
+| DiferencaDaGavetaTest | `app/chamados/tests/test_resolver_decide.py:225` |
+| PortasDaGavetaTest | `app/chamados/tests/test_resolver_decide.py:719` |
+| GavetaLeituraTest | `app/chamados/tests/test_resolver_gaveta.py:20` |
+| HEListaTest | `app/chamados/tests/test_resolver_lista_autoridades.py:517` |
+
+**Oito erros de competência.** Os quatro motivos (`batida_ausente`, `agenda_dia`, `gps_fora_geofence`, `ausencia_colab`), nos dias 20 e 21 de dezembro, recebiam um caso montado à mão sem `posto`. A montagem agora atravessa `casos_de_chamado`, `_com_dia` e `com_resposta` pela porta real da gaveta (`app/chamados/tests/test_resolver_decide.py:1095`, `app/chamados/services/resolver.py:47,53,82,227`).
+
+**Dez erros de exceções sem dia.** A abertura pelo período exclui esses casos. As montagens abaixo solicitam `ver_todos='1'`, preservando os fatos e as asserções de cada teste. [nao verificado]
+
+| Teste | Ocorrências | Correção | [nao verificado]
+|---|---:|---|
+| `test_1_6_excecao_tem_os_dois_fatos_e_nao_tem_glpi` | 1 | Já na BASE, `app/chamados/tests/test_resolver_lista_autoridades.py:203,208` |
+| `test_abertura_sem_glpi_nao_e_pedido_de_batida` | 3 | Já na BASE, `app/chamados/tests/test_resolver_atos.py:83` |
+| `test_a_excecao_troca_o_responder_pelo_aprovar` | 1 | Já na BASE, `app/chamados/tests/test_resolver_decide.py:512` |
+| `test_aprovar_excecao_exige_a_pessoa_do_endereco_e_o_papel` | 1 | Já na BASE, `app/chamados/tests/test_resolver_decide.py:381,392` |
+| `test_excecao_mudou_desde_a_gaveta` | 1 | Já na BASE, `app/chamados/tests/test_resolver_atos.py:197` |
+| `test_glpi_da_abertura_nao_e_aprovado_pela_gaveta` | 1 | Já na BASE, `app/chamados/tests/test_resolver_atos.py:62` |
+| `test_push_da_excecao_espera_commit` | 1 | Corrigido nesta passada, `app/chamados/tests/test_resolver_atos.py:135` |
+| `test_foto_permanece_quando_callback_posterior_ao_commit_falha` | 1 | Corrigido nesta passada, `app/chamados/tests/test_resolver_atos.py:165` |
+
+## REDs e mutantes para o Code
+
+Os motivos de queda abaixo foram estabelecidos pela leitura. Execução e morte efetiva dos mutantes [nao verificado].
+
+### A-1 — Relógio
+
+Os dois testes exigem o atributo `hora_da_montagem`, criado exclusivamente no `setUpTestData` de cada filha, e conferem o instante esperado também durante o teste. Na BASE, o decorador da Cena impedia essa montagem conforme x_7 (`app/chamados/tests/test_resolver_lista.py:36,102`, `app/chamados/tests/test_resolver_lista_autoridades.py:26,39`).
+
+Mutante em `app/chamados/tests/test_resolver.py:42`.
+
+Antes
+
+```python
+    @classmethod
+    def setUpClass(cls):
+        cls.enterClassContext(freeze_time(cls.RELOGIO, real_asyncio=cls.RELOGIO_REAL_ASYNCIO))
+        super().setUpClass()
+```
+
+Depois
+
+```python
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+```
+
+Mutante adicional para a hora própria da filha de 26/12.
+
+Antes
+
+```python
+        cls.enterClassContext(freeze_time(cls.RELOGIO, real_asyncio=cls.RELOGIO_REAL_ASYNCIO))
+```
+
+Depois
+
+```python
+        cls.enterClassContext(freeze_time(Cena.RELOGIO, real_asyncio=cls.RELOGIO_REAL_ASYNCIO))
+```
+
+### A-2 — Montagem das exceções
+
+Para reproduzir as duas quedas restantes de x_8, retirar a escolha de ver todos (`app/chamados/tests/test_resolver_atos.py:135,165`).
+
+Antes
+
+```python
+        tela = self.gaveta(self.ana, caso=f'c{chamado.pk}', ver_todos='1')
+```
+
+Depois
+
+```python
+        tela = self.gaveta(self.ana, caso=f'c{chamado.pk}')
+```
+
+Antes
+
+```python
+        dados = self.gaveta(self.ana, caso=f'c{chamado.pk}', ver_todos='1').context['aberto']['atos'][0]['ocultos']
+```
+
+Depois
+
+```python
+        dados = self.gaveta(self.ana, caso=f'c{chamado.pk}').context['aberto']['atos'][0]['ocultos']
+```
+
+### A-3 — Montagem do caso de competência
+
+Restaurar o dicionário incompleto reproduz o `KeyError: 'posto'` de x_8 (`app/chamados/tests/test_resolver_decide.py:1102`, `app/chamados/services/resolver.py:209`).
+
+Antes
+
+```python
+with patch.object(resolver, 'chamados_por_lado', return_value={chamado.pk: 'resolver'}):
+```
+
+Depois
+
+```python
+caso = {'chave': f'c{chamado.pk}', 'chamado': chamado, 'colab': self.ana,
+        'dia': dia, 'dias': [dia], 'motivo': motivo, 'lado': 'resolver', 'resposta': ''}
+contados = {caso['chave']: ['resolver', motivo]}
+with patch('chamados.views_resolver.resolver.da_pessoa', return_value=([caso], 0, contados)):
+```
+
+### A-4 — Direção dos imports
+
+O contrato existente falha na BASE pelos imports de ponto no topo (`app/core/tests/test_contract_direcao_a16.py:112`).
+
+Mutante em `app/chamados/views_resolver.py:67,141,142`. Retirar os imports locais.
+
+```python
+from ponto.janelas import janela_anterior
+```
+
+```python
+from ponto.janelas import janela_fechamento
+from ponto.services.he_pendente_lavrado import competencias_a_lavrar
+```
+
+Restaurá-los no topo.
+
+```python
+from ponto.janelas import janela_anterior, janela_fechamento
+from ponto.services.he_pendente_lavrado import competencias_a_lavrar
+```
+
+### A-5 — Período automático
+
+Na BASE falta o campo `periodo_automatico`. O RED confere abertura limpa, data explícita igual ao início, ver todos, dia legado, somente Até e data inválida descartada (`app/chamados/tests/test_resolver_lista.py:107`).
+
+Mutante do servidor em `app/chamados/views_resolver.py:80`.
+
+Antes
+
+```python
+    return leitura, '1' if ver_todos else '', inicio, periodo_automatico
+```
+
+Depois
+
+```python
+    return leitura, '1' if ver_todos else '', inicio, False
+```
+
+Mutante do template em `app/templates/chamados/resolver.html:45`.
+
+Antes
+
+```django
+{% if not periodo_automatico %} hidden{% endif %}
+```
+
+Depois
+
+```django
+{% if request.GET.de_data or request.GET.ate_data or request.GET.dia %} hidden{% endif %}
+```
+
+O caso da data inválida distingue os dois comportamentos (`app/chamados/tests/test_resolver_lista.py:110-116`).
+
+Mutante da troca sem recarga em `app/templates/chamados/resolver.html:44`.
+
+Antes
+
+```django
+{% if periodo_abertura_no_recorte %}
+```
+
+Depois
+
+```django
+{% if periodo_automatico %}
+```
+
+A data explícita igual ao início perderá o elemento oculto que a navegação utiliza (`app/chamados/tests/test_resolver_lista.py:108,116`, `app/core/tests/test_smoke_resolver_lista.py:144`).
+
+### A-6 — Linha entre as pessoas
+
+A BASE tinha a borda no `tr` de uma tabela com `border-collapse:separate`. O RED mede a borda da célula da segunda pessoa (`app/core/tests/test_smoke_resolver_lista.py:92`).
+
+Mutante em `app/templates/chamados/resolver.html:7`.
+
+Antes
+
+```css
+#tela-resolver [data-caixa-lista] tbody tr[data-pessoa] > td { border-top:1px solid #f1f5f9; }
+```
+
+Depois
+
+```css
+#tela-resolver [data-caixa-lista] tbody tr[data-pessoa] { border-top:1px solid #f1f5f9; }
+```
+
+## Conferência
+
+- AST dos 11 arquivos Python alterados e sintaxe V8 da sonda modificada conferidos (`app/chamados/views_resolver.py:65`, `app/core/tests/test_smoke_resolver_lista.py:66`).
+- Inspeção estática dos imports da view e dos dois services concluída. Nenhum import de ponto no topo nesses três arquivos (`app/chamados/views_resolver.py:32`, `app/chamados/services/resolver.py:16`, `app/chamados/services/resolver_caso.py:15`).
+- Execução dos testes, mutantes, navegador, suíte, desempenho e caso de origem em produção [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=app/chamados/tests/test_resolver.py:42 e app/chamados/views_resolver.py:65, testemunha=casos_de_chamado + janela_anterior, RED=app/chamados/tests/test_resolver_lista.py:102,107 e app/core/tests/test_smoke_resolver_lista.py:92, quem-mais-le=filhas da Cena e lista/gaveta da Resolver, juizes novos=0, padrao=Single Source of Truth (app/docs/GLOSSARIO.md:11).
+
+## 27/12 03:59 · sessao 2d642f25bf3b · EC141-JORNADA-42H-1012-1110 · censo · origem=Code
+
+RESUMO: achado | classe e | proximo: perguntar pelos leitores do texto da linha | onde: app/escala/views.py:253
+
+**Classe (e) — NÃO PERGUNTADO.** Falha de quem formulou as perguntas, conforme `.claude/skills/cura-e-selos/SKILL.md:59-62`.
+
+### Prova nos anexos
+
+- **x_2, pergunta 4:** “o filtro e a contagem de pessoas leem a mesma soma e o mesmo universo”. O tema perguntado era o filtro de carga. (`x_2_pergunta_da_primeira.md:16`).
+- **x_3, resposta 4:** “Conforme na estrutura, sujeito aos bloqueios 1 e 2.” O verificador examinou a soma, os vínculos, os ativos e a contagem. (`x_3_resposta_da_primeira.md:79-87`).
+- **x_4, pergunta 2:** “criar, editar, filtro, contador, previa do assistente e aviso do vinculo dizem o mesmo?”. A pergunta trata das folgas conhecidas com horas indeterminadas. (`x_4_pergunta_da_releitura.md:10`).
+- **x_5, resposta 2:** “Não identifiquei quebra ou ocultação causada pela combinação de minutos indeterminados com `fora=True`.” (`x_5_resposta_da_releitura.md:49`).
+- **x_6, triagem:** os seis achados registrados não incluem a busca por nome. (`x_6_triagem.md:2-7`).
+
+O defeito estava ao alcance do verificador. O template acrescenta texto à linha, o leitor recolhe esse texto e a busca aceita correspondência por substring. O efeito sobre a busca nominal ficou sem pergunta específica. (`app/templates/escala/_tipos_resultado.html:19,45`; `app/escala/views.py:119-151,235-270`).
+
+### Pergunta que faltou
+
+Quem lê o texto renderizado da linha alterada e que regressões podem surgir nas buscas, filtros e demais consumidores quando o texto novo coincide total ou parcialmente com termos que antes identificavam outros elementos?
 
 ## 27/12 03:55 · sessao 99712dc67e8f · SMOKE-NAVEGADOR-NAO-FECHA · construtor · origem=Code
 
@@ -1162,118 +1413,4 @@ Quatro arquivos autorizados alterados. Leitura sintática e `git diff --check` c
 
 LEI-AKITA: origem=app/core/tests/smoke_processo.py:80, testemunha=app/core/processo_grupo.py:9, RED=app/core/tests/test_smoke_processo_prazo.py:139, quem-mais-le=app/core/tests/test_smoke_chromium.py:139 e app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:567, juizes novos=0, padrao=n/a (instrumento).
 
-## 27/12 02:40 · sessao e409170cf31e · - · - · origem=Ronald (tmux)
-
-RESUMO: bloqueia 3 | fila 5 | commit d23539f22c89104fada56e3ce13ffd7640290990 | proximo: volta 1 | onde: app/core/views_supervisao_campo.py:40
-
-## BLOQUEIOS
-
-**B1 — Exposição de nomes fora do escopo da conta.** O quadro de permissões permite conceder `gerir_usuarios` a um setor de Supervisão. O juiz de visibilidade restringe essa conta à empresa do setor, mas a Gestão de campo envia os nomes de todas as equipes no HTML. A busca e o Histórico também consultam universos sem esse recorte. `app/core/views_quadro.py:23-45`, `app/colaboradores/mixins.py:239-263`, `app/core/views_supervisao_campo.py:40-49,120-124`, `app/core/views_painel_campo.py:65-79`, `app/templates/core/partials/_supervisores_quadros.html:80`.
-
-RED necessário: duas empresas, usuário de Supervisão de uma delas com `gerir_usuarios`. Conferir página, busca e Histórico, preservando a permissão exigida pelo aval.
-
-**B2 — O conserto da praça é parcial.** Abra a Gestão de campo filtrada por uma praça, desative seu último posto vazio em outra aba e grave uma troca de conta na primeira. O servidor normaliza a praça desaparecida, mas a releitura conserva o seletor e o estado antigos. O quadro fica vazio mesmo havendo postos disponíveis. `app/colaboradores/views.py:1066-1084`, `app/core/views_painel_campo.py:109-119`, `app/templates/core/partials/_supervisores_quadros.html:70-73`, `app/templates/core/partials/_supervisores_script.html:212-218`.
-
-RED necessário: estender `test_endereco_antigo_normaliza_praca_e_estado` para conferir o seletor e os resultados depois da releitura. `app/core/tests/test_smoke_supervisao_campo.py:579`.
-
-**B3 — Perdeu-se o clique no supervisor dentro do posto.** O aval anterior preservava esse acesso ao dia a dia. Na página nova, abra uma praça com supervisor e clique no nome dele dentro do posto. O nome virou texto sem ação. `app/docs/CORTES.md:1908`, `app/templates/core/partials/_supervisores_quadros.html:82`, `app/templates/core/partials/_supervisores_script.html:277-282`.
-
-RED necessário: restaurar a conferência do clique dentro do posto em `test_o_supervisor_continua_abrindo_o_dia_a_dia`, que agora procura o botão em qualquer lugar da página. `app/core/tests/test_painel_campo_postos.py:154-158`.
-
-## FILA
-
-- F1 — GESTAO-DE-CAMPO-PAGINA-UNICA: cancelar escolha de conta esconde o botão focado sem devolver o foco. `app/templates/core/partials/_supervisores_script.html:304-308`.
-- F2 — GESTAO-DE-CAMPO-PAGINA-UNICA: releitura vinda da gaveta interrompe a escolha de uma nova conta. `app/templates/core/partials/_supervisores_script.html:215-234`.
-- F3 — GESTAO-DE-CAMPO-PAGINA-UNICA: atributo `data-nome` da escolha de pessoas ficou sustentado apenas pelos testes. Limpeza L-111. `app/templates/core/partials/_supervisores_pessoas.html:3`, `app/core/tests/test_supervisao_campo.py:155,159`.
-- F4 — GESTAO-DE-CAMPO-SUPERVISORES-SALDO: leitor antigo de visibilidade usa vínculos ativos diretamente, enquanto o dono oficial desempata vínculos concorrentes. `app/colaboradores/mixins.py:223-226`, `app/colaboradores/services/estrutura.py:148-163`.
-- F5 — GESTAO-DE-CAMPO-PAGINA-UNICA: requisição sem resposta mantém a gravação bloqueada sem prazo local de recuperação. `app/templates/core/partials/_supervisores_script.html:153-198`.
-
-## RESPOSTAS 1–10
-
-**1. AVAL.**
-- (1) Página única, largura cheia, endereços antigos, barra e Histórico atendidos. (2) Empresa, equipe, turno, busca e agrupamento atendidos, ressalvados B1–B3. `app/core/views_painel_campo.py:85-124`, `app/templates/core/painel_campo.html:6-20`, `app/templates/core/partials/_supervisores_quadros.html:65-85`.
-- (3) Elegibilidade, conta livre, recusa, motivos e legado preservado atendidos. (4) Excluir na linha com destino vazio e sem Desfazer atendido. `app/colaboradores/services/estrutura.py:214-237,340-367,431-448`, `app/templates/core/partials/_supervisores_script.html:263-273,313-314`.
-- (5) Frase e confirmação explícita atendidas. (6) Histórico, detalhe, retorno e PDF atendidos, ressalvados B1 e B3. Pronto tem roteiro nas duas larguras e cascas. Medida comparativa de tempo e registro de cobertura temporária [nao verificado]. `app/templates/core/partials/_supervisores_script.html:302-328`, `app/core/views_painel_campo.py:152-177`, `app/core/tests/test_smoke_supervisao_campo.py:675-707`.
-
-**2. Três consertos.** Praça parcial pelo B2. Preservação do lado corrigida na classe, inclusive busca combinada com praça. Releitura compartilhada resolve pela mais recente, incluindo erro e ordem invertida, com a ressalva F5. `app/templates/core/partials/_supervisores_script.html:34-51,204-225,309,411-417`, `app/core/tests/test_smoke_supervisao_campo.py:556,800`.
-
-**3. Concorrência.** As cinco operações usam transações e ordem de postos por PK, depois ligações por PK. A troca relê a ligação nova e Excluir trava origem e destino. Nenhum impasse ou gravação parcial identificado nesses caminhos. A reativação do legado sem conta segue o resultado aceito na triagem. `app/colaboradores/services/estrutura.py:195-242,369-388,431-448`, `app/core/views_supervisao_campo.py:217-257`, `app/colaboradores/tests/test_ligacao_conta.py:346-547`.
-
-**4. Escritores e leitores.** Dono e ligação têm escritor único em `estrutura`; gaveta, campo e Histórico usam suas portas. Motivo usa o mesmo juiz na lista e na recusa. Praça e estado passam por `filtro.ler`. Turno vem de `gaveta_posto.equipes` e `turnos_abertos_de`. Divergência preexistente de visibilidade em F4. `app/core/portas.py:462-463`, `app/core/views_supervisao_campo.py:23-90`, `app/core/views_painel_campo.py:109`, `app/colaboradores/services/gaveta_posto.py:28-36`.
-
-**5. Histórico.** Preserva `atos.dia_a_dia`, agrupamento, contagem, PDF e permissão nominal. Retorno conserva dia e busca da lista. Rotas anteriores continuam presentes. B1 afeta o escopo e B3 perdeu um chamador. `app/core/views_painel_campo.py:65-79,92-101,126-177`, `app/core/urls.py:45-60`.
-
-**6. Números.** Equipe usa ativos do posto cadastral, turno usa o leitor oficial em lote, posto inativo fica fora e dono duplicado desempata pelo maior PK válido. Com gente e totais de praça somam o recorte recebido. Não identifiquei segunda conta de turno ou equipe. `app/colaboradores/services/gaveta_posto.py:28-36`, `app/colaboradores/services/estrutura.py:148-163`, `app/templates/core/partials/_supervisores_script.html:34-58,92-96`.
-
-**7. Tela.** Gravação repetida é travada, confirmação precede Excluir, erro de releitura recebe aviso e foco. Persistem B2, B3 e F1–F5. A gaveta genérica desta cópia ainda aceita resposta atrasada. Sua cura na junção com GAVETA fica para a leitura própria. `app/templates/core/partials/_supervisores_script.html:166-225,263-273`, `app/templates/core/_drawer_generico.html:20-39`.
-
-**8. Permissão e dado pessoal.** Rotas de leitura e gravação conferem `gerir_usuarios`, gravações cobram POST e CSRF. Gaveta do posto exige suas duas permissões. Escapamento por template, `escapejs`, `textContent` e `new Option` conferido. Escopo nominal bloqueado por B1. `app/core/views_supervisao_campo.py:129-146,242-257`, `app/core/views_painel_campo.py:85-87,152-170`, `app/colaboradores/views.py:707-711`, `app/templates/core/partials/_painel_campo_abrir.html:1`.
-
-**9. Desempenho.** Carga de equipe, contas, competências e atividade ocorre em lote. Existem testes de consultas com crescimento de postos, supervisores e Histórico. O HTML das opções de contas cresce com supervisores × contas livres. Tempo comparativo real [nao verificado]. `app/core/views_supervisao_campo.py:40-90`, `app/core/tests/test_supervisao_campo.py:391-431`, `app/core/tests/test_painel_campo.py:756-795`, `app/templates/core/partials/_supervisores_linha.html:9-10`.
-
-**10. Testes.** Enfraquecimento comprovado em B3. Os testes de busca que passaram a conferir atributos têm cobertura complementar no Chromium. Nas classes tocadas conferidas, não identifiquei montagem de classe filha herdando classe congelada. `app/core/tests/test_painel_campo_postos.py:110-124,154-158`, `app/core/tests/test_smoke_supervisao_campo.py:517-621`, `app/core/tests/test_supervisao_campo.py:39-43,112-113,434-435`.
-
-## NAO VERIFICADO
-
-- O anexo x_7_provas.txt:2 informa suite inteira verde, 22.128 testes. Execução independente, mutantes dos lotes 1–3 e REDs dos bloqueios acima [nao verificado]. [nao verificado]
-- Contas livres em produção por perfil antes da construção, desempenho comparativo na árvore de pouso e integração com GAVETA e CENTRAL-DE-ACAO-LISTA [nao verificado]. [nao verificado]
-- A cópia fornecida não contém metadados Git acessíveis. Identidade independente do hash [nao verificado].
-
-## 27/12 02:40 · sessao bd28e0aa04b2 · GESTAO-DE-CAMPO-PAGINA-UNICA · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 4 | commit d23539f22c89104fada56e3ce13ffd7640290990 | proximo: volta 1 | onde: app/templates/core/partials/_supervisores_script.html:212
-
-## BLOQUEIOS
-
-**B1 — A correção da praça não cobre a releitura.** Abra pelo endereço `?praca=A`, desative o último posto dessa praça em outra janela e ligue uma conta pela Gestão de campo. O servidor normaliza a praça para vazia, mas a releitura conserva o seletor antigo e `estado.praca=A`. A tela continua presa numa praça inexistente no universo atual. `app/colaboradores/views.py:1066`, `app/core/views_painel_campo.py:109-119`, `app/templates/core/partials/_supervisores_script.html:33-40,212-219`.
-- **RED proposto:** ampliar `app/core/tests/test_smoke_supervisao_campo.py:579` com essa sequência, exigindo a atualização do seletor e dos postos exibidos.
-
-**B2 — O perfil solicitado no item (3) não aparece para toda conta elegível.** Crie uma conta pelo cadastro com perfil DP numa instalação sem setor DP ativo. A conta é criada como staff, com o perfil escolhido, mas aparece em + Supervisor como “Sem setor”. O leitor oficial ainda reconhece o perfil legado `dp_rh`. O teste atual consagra a omissão. `app/core/views_usuarios.py:35-59,262-304`, `app/colaboradores/mixins.py:154-176`, `app/core/views_supervisao_campo.py:52-63,110-118`.
-- **RED proposto:** ampliar `app/core/tests/test_supervisao_campo.py:279` criando a conta pela rota de cadastro e cobrando a identificação do seu perfil efetivo.
-
-## FILA
-
-- **F1 — GESTAO-DE-CAMPO-PAGINA-UNICA:** cancelar a escolha da conta esconde o botão focado sem devolver o foco ao seletor. `app/templates/core/partials/_supervisores_script.html:304-308`.
-- **F2 — GESTAO-DE-CAMPO-PAGINA-UNICA:** uma releitura da gaveta fecha + Supervisor durante a escolha. `app/templates/core/partials/_supervisores_script.html:215-240`.
-- **F3 — GESTAO-DE-CAMPO-PAGINA-UNICA:** `data-nome` das pessoas perdeu o leitor de produção. Sobram consumidores de teste. Limpeza de L-111 no mesmo commit, sem gastar volta. `app/templates/core/partials/_supervisores_pessoas.html:3`, `app/core/tests/test_supervisao_campo.py:155-159`, `app/core/tests/test_smoke_supervisao_campo.py:364`, `CLAUDE.md:172`.
-- **F4 — GESTAO-DE-CAMPO-PAGINA-UNICA:** requisição que nunca termina conserva a tela inerte indefinidamente, até recarga manual. `app/templates/core/partials/_supervisores_script.html:155-198,201-225`.
-
-## RESPOSTAS 1 A 10
-
-**1. Aval e Pronto**
-- (1) Página única, endereços, barra e cascas atendidos. (2) Empresa, equipe, turno, busca, agrupamento e Com gente implementados, com ressalva B1. `app/core/views_painel_campo.py:48-122`, `app/templates/core/partials/_supervisores_quadros.html:63-85`.
-- (3) Elegibilidade, recusa, troca atômica, legado e motivo da gaveta atendidos, salvo B2. (4) Excluir na linha ignora destino inferior e suprime Desfazer. (5) Escolha exige confirmação. (6) Histórico, PDF e retorno implementados. `app/colaboradores/services/estrutura.py:340-447`, `app/templates/core/partials/_supervisores_script.html:177,263-333`, `app/core/views_painel_campo.py:151-185`.
-- Pronto: roteiro nas duas larguras e cascas presente. Suite verde informada no anexo x_7. Medida comparativa de tempo e inventário de contas livres antes da construção [nao verificado]. `app/core/tests/test_smoke_supervisao_campo.py:675-708`.
-
-**2. Os três consertos.** Praça/estado corrigidos na entrada, com reincidência B1 após releitura. Lado preservado durante busca ou praça. Releitura ultrapassada compartilha o resultado da mais nova, inclusive falha. `app/core/views_painel_campo.py:109-119`, `app/templates/core/partials/_supervisores_script.html:48-51,201-225,309`.
-
-**3. Dois cliques.** Dar, tirar conta, trocar, Excluir e Desfazer convergem na ordem postos por PK, ligações por PK. A troca relê a ligação substituta, e Excluir tem transação externa abrangendo os dois estados. Não encontrei inversão nesses caminhos. `app/colaboradores/services/estrutura.py:207-237,369-447`, `app/core/views_supervisao_campo.py:217-255`.
-- A reativação de posto devolve o dono legado sem conta, conforme triagem aceita, com saída pela ligação ou Exclusão. `app/core/tests/test_supervisao_campo.py:546-579`.
-
-**4. Escritores e leitores.**
-- Dono: `_gravar_supervisao` escreve, `donos_dos_postos` lê. Gaveta e quadros usam as mesmas portas. O leitor legado de autorização por `PostoSupervisor` admite vínculos múltiplos, sem a resolução do dono atual. `app/colaboradores/services/estrutura.py:148-163,266-315`, `app/colaboradores/mixins.py:223-227`, `app/core/portas.py:462-463`.
-- Conta: `ligar_conta` e `desligar_conta` escrevem. Quadros, Histórico e motivo leem as ligações. A validade vem de `contas_de_gestao`, inclusive a regra vigente que aceita staff sem setor. `app/colaboradores/services/estrutura.py:324-447`, `app/core/atos_de_gestao.py:599-655`.
-- Praça: cadastro escreve e página lê. Estado do filtro vem do endereço e do navegador. Turno vem da porta oficial de batidas e do juiz em lote. `app/colaboradores/services/estrutura.py:35-82`, `app/core/views_painel_campo.py:109-119`, `app/ponto/registro_batida.py:171`, `app/colaboradores/services/gaveta_posto.py:28-36`.
-
-**5. Histórico.** Preserva `atos.dia_a_dia`, linhas, números, PDF e `gerir_usuarios`. Endereços e chamadores permanecem resolvidos. O ramo da tabela antiga saiu. Órfão identificado em F3. `app/core/views_painel_campo.py:65-100,126-185`, `app/core/urls.py:45-60`, `app/templates/colaboradores/partials/_gaveta_posto_script.html:242-252`.
-
-**6. Números.** Equipe usa ativos do posto cadastral, excluindo pessoa sem posto. Dois vínculos de escala não duplicam a pessoa. Posto inativo fica fora. Praça, supervisor e Com gente agregam a mesma equipe publicada. `app/core/views_supervisao_campo.py:23-92`, `app/colaboradores/services/gaveta_posto.py:28-36`, `app/templates/core/partials/_supervisores_script.html:32-47,91-95`.
-
-**7. Tela.** Confirmação de conta, foco das marcações, recusa de clique repetido e avisos de erro presentes. Persistem B1 e F1–F4. A correção de respostas atrasadas do drawer depende da junção com GAVETA. `app/templates/core/partials/_supervisores_script.html:68-84,165-225,300-333`, `app/templates/core/_drawer_generico.html:12-39`.
-
-**8. Permissão e dados.** Rotas de dados e gravação mantêm `gerir_usuarios`, com POST e CSRF na escrita. Nomes escapados nos atributos, valores JavaScript e títulos. `app/core/views_painel_campo.py:85-87,151-169`, `app/core/views_supervisao_campo.py:130-145,242-255`, `app/templates/core/partials/_painel_campo_abrir.html:1`.
-- O HTML entrega nomes da equipe de todos os postos a quem tem `gerir_usuarios`. Essa é a permissão global do aval. Eventual restrição adicional por empresa aplicável a essa população [nao verificado]. `app/core/views_painel_campo.py:104-110`, `app/templates/core/partials/_supervisores_quadros.html:80`, `app/colaboradores/mixins.py:238-263`.
-
-**9. Desempenho.** Carregamentos em lote e testes de crescimento das consultas presentes, inclusive para o Histórico parcial. A comparação temporal contra a soma das abas antigas permanece [nao verificado]. `app/core/tests/test_supervisao_campo.py:391-430`, `app/core/tests/test_painel_campo.py:756-794`.
-
-**10. Testes.** Os testes de concorrência conferem espera efetiva, estado final e trilha. Os três consertos têm adversariais. Não identifiquei montagem de filha por `setUpTestData` ou `setUpClass` herdada das classes decoradas examinadas. `app/colaboradores/tests/test_ligacao_conta.py:248-291,346-546`, `app/core/tests/test_smoke_supervisao_campo.py:579-601,800-841`, `app/core/tests/test_supervisao_campo.py:43,112-113,434-435`.
-
-## NAO VERIFICADO
-
-- Identidade Git da cópia, pois a árvore disponibilizada não contém metadados Git acessíveis [nao verificado].
-- Tempos comparativos, contas livres por perfil em produção, registro das coberturas temporárias e lista completa de testes alterados no RELATO [nao verificado]. [nao verificado]
-- Junção com GAVETA e CENTRAL-DE-ACAO-LISTA e respectivas provas finais [nao verificado].
-
-Verificação exclusivamente por leitura. Nenhum arquivo alterado, nenhuma suíte executada. [nao verificado]
-
-_7335 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7337 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
