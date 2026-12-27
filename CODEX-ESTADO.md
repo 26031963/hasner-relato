@@ -1,7 +1,44 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 12:54** · publicado em **27/12/2026 12:56** (UTC-3)
+> Ultima resposta processada: **27/12/2026 12:57** · publicado em **27/12/2026 13:01** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 12:57 · sessao 56eece4e09b3 · TIPO-ESCALA-EDICAO-SOBRE-TELA-VELHA · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 5 | commit 5caf32fb1f355802a0facdbb323d5300096bab1f | proximo: certificar na pista | onde: app/escala/tests/test_cadastro_tipo_service.py:146
+
+## BLOQUEIOS
+
+Nenhum novo bloqueio demonstrado. B1 curado na ordem de execução que motivou a primeira leitura, com restauração da trava da main. `app/escala/services/cadastro_tipo.py:396`
+
+## FILA
+
+1. **Lista do admin** — edição pelo Django Admin fora da conferência. `app/escala/admin.py:24-28`
+2. **ESMERIL** — exclusão entre leitura e aquisição da trava pode produzir `DoesNotExist`. `app/escala/views_wizard.py:125-144`, `app/escala/services/cadastro_tipo.py:396`
+3. **ESMERIL** — gerador pode carregar o tipo antigo antes da edição e criar célula posteriormente. `app/ponto/portas/celula.py:1658-1694`
+4. **ESMERIL concorrência** — investigar FK ainda não conferida e inversão entre trava do tipo e escrita da célula, riscos preexistentes. `app/colaboradores/services/vinculo.py:324-373`, `app/escala/services/cadastro_tipo.py:396,455-485`
+5. **ESMERIL testes** — sincronizar pelo PID da conexão concorrente e tornar a espera resistente à sobrecarga. `app/escala/tests/test_cadastro_tipo_service.py:157-181`
+
+## RESPOSTAS
+
+**1. B1:** a edição espera o vínculo novo quando sua FK já adquiriu KEY SHARE. Após o commit, a propagação encontra o vínculo. Se a FK ainda estiver pendente de conferência, essa garantia é incompleta. `app/escala/services/cadastro_tipo.py:396,455-485`, `app/escala/tests/test_cadastro_tipo_service.py:172`
+- Troca de tipo segue a mesma garantia para a FK de destino. Clone espera somente se referenciar o tipo travado. Encerramento altera vigência e atividade, sem exigir diretamente nova trava da FK do tipo. `app/colaboradores/services/vinculo.py:316-336,940-943`, `app/escala/services/cadastro_tipo.py:504-524`
+- `git show` da main (9383b418) confirma o mesmo `FOR UPDATE`, em `app/escala/services/cadastro_tipo.py:379` da base. A ampliação ocorre para chamadas com visto e sem autor. A porta HTTP já fornecia autor, e o chamado de folga continua sem ambos. `app/escala/views_wizard.py:132-133`, `app/chamados/services/limbo_folgas.py:84`
+
+**2. Deadlock:** quem já detém KEY SHARE faz a edição esperar antes de qualquer escrita. Há risco na ordem inversa: vincular escreve célula, edição trava tipo e espera célula, vincular chega à conferência da FK e espera tipo. Risco da main restaurado. `app/colaboradores/services/vinculo.py:324-373`, `app/escala/services/cadastro_tipo.py:396,455-485`
+- Regeneração e cron escrevem células cuja FK aponta ao vínculo. Não identifiquei aquisição direta posterior da trava do tipo nesses caminhos. Cadeia indireta de deadlock [nao verificado]. `app/escala/models.py:1970`, `app/ponto/portas/celula.py:367-379,1690-1694`
+
+**3. Teste concorrente:** pode falhar sob sobrecarga. Há aproximadamente oito segundos de sondagem nominal, sem confirmação prévia de que o trabalhador abriu a conexão, e timeout de resultado de 20 segundos. `app/escala/tests/test_cadastro_tipo_service.py:157-181`
+- A sondagem usa eventos e contagem fixa, sem depender de relógio congelado para progredir. A data está congelada. Isolamento efetivo do freezegun entre threads [nao verificado]. `app/escala/tests/test_cadastro_tipo_service.py:145-180`
+- O atomic libera a trava, o executor aguarda a thread e o `finally` fecha sua conexão. O teste usa `TransactionTestCase`. Documentos fixos repetidos em outras classes ficam sujeitos ao isolamento dos testes. `app/escala/tests/test_cadastro_tipo_service.py:144-181`, `app/colaboradores/tests/test_vinculo_regenera_celulas.py:13-20`
+
+**4. Resto da obra:** mantém o parecer anterior. Conferência antes da escrita, marca preservada na recusa, compatibilidade sem visto e motivo da carga preservado. Nenhuma regressão de produto identificada pela volta. `app/escala/services/cadastro_tipo.py:394-422`, `app/escala/views_wizard.py:102-139`
+
+**5. Selos:** mordem pelas asserções pertinentes. O primeiro exige a modalidade SQL. O segundo observa espera antes da escrita, regeneração auditada e DNA final. Os selos HTTP verificam recusa, valores conservados e ausência de propagação indevida. `app/escala/tests/test_cadastro_tipo_service.py:21-27,170-185`, `app/escala/tests/test_wizard_views.py:187-280`
+
+## NAO VERIFICADO
+
+- REDs, mutantes, suíte, ruff, concorrência efetivamente executada, navegador e impacto em produção [nao verificado]. [nao verificado]
 
 ## 27/12 12:54 · sessao 7e7b4ccd5e87 · GESTAO-DE-CAMPO-PAGINA-UNICA-F2 · leitura · origem=Code
 
@@ -1514,52 +1551,4 @@ RED, mutantes, suíte, comportamento PostgreSQL e certificação final [nao veri
 
 **LEI-AKITA:** origem=lista_resolver_lavrada.py:443-526, testemunha=app/chamados/models.py:5761-5832, RED=test_avisos_resolver.py:309-482, quem-mais-le=consumir_avisos_resolver.py:16-25, juizes novos=0, padrao=Transactional Outbox (`app/docs/GLOSSARIO.md:17`).
 
-## 27/12 12:21 · sessao cfddb724c1be · PAINEL-APROVA-COM-CONFIRMACAO · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 2 | commit 56e8c02bbc6a70fdfc3e4bc8c767426dcc4face9 | proximo: encerrar obra sem pouso | onde: app/chamados/services/resolver_caso.py:232
-
-## BLOQUEIOS
-
-- **B1 — Regressão de visibilidade no intervalo legado.** Leitor sem permissão de decidir abre a Resolver de uma raiz com filhas e documento contraditório. Na BASE recebia o aviso. Agora perde essa informação. D-1 mandava preservar a tela legada integralmente. Nasceu na obra. `app/chamados/services/resolver_caso.py:230-243`, lado removido de x_4.
-  - RED proposto: adaptar `test_ausencia_exige_editar_ausencias_na_gaveta_e_nas_duas_portas` para exigir o aviso e a ausência do formulário nesse intervalo. `app/chamados/tests/test_resolver_decide.py:924`.
-- **B2 — Exposição do nome do documento.** Conta staff com `ver_saude_sistema` e `editar_ausencias`, sem `ver_ausencias`, abre na Resolver uma falta avulsa com anexo. A guarda esconde o documento, mas a identidade textual entrega seu nome no HTML. Nasceu na obra. `app/colaboradores/mixins.py:315`, `app/chamados/views_resolver.py:40`, `app/chamados/services/resolver_caso.py:211-243`, `app/ponto/services/ausencia.py:972-973`, `app/templates/chamados/partials/_resolver_pessoa.html:147`.
-  - RED proposto: adaptar o teste de permissões para exigir ausência do nome do arquivo no HTML, preservando o ato autorizado. `app/chamados/tests/test_resolver_decide.py:907-924`.
-- Ambos são regressões demonstráveis pelos caminhos de produção e enquadram-se no PRINCÍPIO. `CLAUDE.md:166-169`.
-
-## FILA
-
-- **F1 — Formulário vencido com motivo ainda presente.** A recusa devolve o motivo vigente, mas a gaveta reabilita o mesmo formulário. Falta orientar a reabertura. `app/ponto/views.py:2805-2809`, `app/templates/chamados/partials/_js_resolver.html:569-582`.
-- **F2 — Confirmação coletiva e trilha legadas.** Uma confirmação antiga pode abranger filhas sem confirmação própria e registrar aprovação apesar de anexo quando o motivo já desapareceu. Preexistente, preservado pelo recorte do LAÇO. `app/ponto/views.py:2824-2835`.
-
-## RESPOSTAS
-
-**1. D-1 a D-7**
-
-- D-1 — Parcial. Corte estrutural correto, inclusive filha rejeitada e range avulso. B1 viola a preservação da Resolver legada. `app/ponto/services/ausencia.py:970`.
-- D-2 — Cumprido. Pergunta compartilhada entre painel, Resolver e porta. `app/ponto/views.py:2100,2805`, `app/chamados/services/resolver_caso.py:233`.
-- D-3 — Cumprido quanto aos campos exigidos. A representação introduziu B2. `app/ponto/services/ausencia.py:972-973`.
-- D-4 — Cumprido. Comparação sob trava, inclusive motivo desaparecido, com exceção da chegada exclusiva do documento. `app/ponto/views.py:2804-2809`.
-- D-5 — Cumprido. Motivo, campo, rótulo e guarda no painel. `app/ponto/views.py:2100`, `app/templates/ponto/partials/painel_ausencia.html:320-338`.
-- D-6 — Parcial, pelo B2. O transporte da identidade e o protocolo `1` estão implementados. `app/chamados/services/resolver_caso.py:243`.
-- D-7 — Cumprido para registro único. Ressalva legada F2. `app/ponto/views.py:2832-2835`.
-
-**2. Decisão gravada.** Alterações vigentes de tipo, datas, dias, minutos, nome do documento, autor, colaborador, estado ou período invalidam a identidade única. Outro PK também invalida. A chegada exclusiva do documento permite aprovação direta. `app/ponto/services/ausencia.py:964-973`, `app/ponto/views.py:2805-2809`. Se todos os campos retornarem aos valores anteriores, a identidade volta a coincidir. É uma comparação da foto vigente, conforme D-3.
-
-**3. Vários dias.** Range avulso continua elegível e mostra suas datas. Família legada mantém alvo raiz, propagação, estados e período anteriores. A diferença funcional encontrada é B1. `app/templates/ponto/partials/painel_ausencia.html:50-52,323-338`, `app/ponto/views.py:2810-2830`, `app/chamados/services/resolver_caso.py:205-243`.
-
-**4. Trava.** Sim para registro único. `abrir_decisao_individual` relê a mesma instância com `select_for_update` antes da comparação. `app/ponto/services/ausencia.py:128-142,1160-1164`, `app/ponto/views.py:2804-2805`.
-
-**5. Permissões.** O motivo da confirmação fica restrito a quem decide. O leitor da Resolver perde o aviso anterior, contrariando a preservação expressa dos intervalos legados. Há também B2. `app/ponto/views.py:2100`, `app/chamados/services/resolver_caso.py:230-243`.
-
-**6. Trilha.** Confirmação única registra o motivo vigente. Aprovação direta e chegada exclusiva do documento dispensam a trilha de confirmação. Range avulso segue a mesma regra. A família legada conserva F2. `app/ponto/views.py:2805-2809,2824-2835`.
-
-**7. Outros emissores.** Somente testes encontrados além dos dois formulários: `app/ponto/tests/test_lost_update_ausencia_c13.py:44`, `app/ponto/tests/test_lost_update_ausencia_c15.py:36`, `app/ponto/tests/test_lost_update_ausencia_c16.py:75`, `app/chamados/tests/test_resolver_decide.py:829`. O `1` antigo é recusado no registro único. Com motivo vigente, falta a orientação de reabrir. `app/ponto/views.py:2805-2809`.
-
-**8. Testes.** R1–R8 têm cobranças identificáveis. R1 usa o formulário renderizado, R2–R4 exigem linha intacta, R5 aprovação sem confirmação, R6 inclui filha rejeitada, R7 vigia a chamada ao gate, R8 envia o ato da Resolver. Falta cobertura dos dois bloqueios. `app/chamados/tests/test_resolver_decide.py:822-875`.
-
-## NAO VERIFICADO
-
-- Execução dos REDs, nove mutantes, vizinhos, suíte, ocorrência em produção e dinheiro efetivamente afetado [nao verificado]. [nao verificado]
-- Teto de 90 linhas informado pelo construtor. A cópia não disponibiliza metadados Git para conferir independentemente o hash e a contagem [nao verificado].
-
-_7543 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7544 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
