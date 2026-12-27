@@ -1,7 +1,7 @@
 PAREI: censo-GESTAO-DE-CAMPO-PAGINA-UNICA | RESPONDIDA por brief corrigido (03:52) -- a recusa era de forma (interrogação na lista de respostas); CENSO fechado, construtor_l7 na fila de vaga
 
 PAREI: censo-GAVETA-CARREGA-UMA-VEZ-SO | RESPONDIDA por brief corrigido (03:44) -- a recusa era de forma (faltava a linha do escritor); CENSO fechado, construtor na fila de vaga
-AVISO: DISCO-VIGIA / em 76%, volume do Postgres de prod em 76% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 76% antes, 76% depois; detalhe na secao Disco do ESTADO
+AVISO: DISCO-VIGIA / em 77%, volume do Postgres de prod em 77% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 76% antes, 76% depois; detalhe na secao Disco do ESTADO
 
 PAREI: censo-FOLHA-GESTAO-ETAPA-2 | RESPONDIDA por brief corrigido (03:02) -- a recusa era de forma (texto no rotulo decisoes); CENSO fechado, construtor_a23 na fila de vaga
 
@@ -25062,3 +25062,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 05:37 colhido CENTRAL-DE-ACAO-LISTA construtor_l4e/r.rc (05:35 rc=0): lote 4E gravado em c0ecd8541, so chamados/, ruff limpo. Em producao, so leitura (prod_l4e): igualdade da tela e tempo de processador alternado com o ar.
 - 05:37 colhido RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER l1d/volta/r.rc (05:37 rc=0): suite inteira da 99b4fde36 na pista 2, Ran 22130, OK (95 pulados, 39 quedas esperadas). O verificador da obra abre em seguida (l1d/verif).
 - 05:37 PUXADA RELATO-ENXUTO-1212-1305 -> vaga 1: lote 1F (petrea, Codex constroi e o opus confere) sobre os quatro lotes juntos, beddb6f99. 1D segue na vaga 2.
+- 05:41 colhido RELATO-ENXUTO-1212-1305 construtor_1d/r.rc (05:39 rc=0): diff lido, mas o selo passa de 110 s na copia, porque a busca de autoria do git varre todos os commits; em correcao antes de gravar.
+- 05:42 RELATO-ENXUTO-1212-1305: 1D volta ao construtor (vaga 2, construtor_1d2) para perguntar ao git so a autoria dos titulos; medido na copia: 13,4 s o arquivo inteiro sem busca, 0,2 s um trecho de 250 linhas com busca simples, mais de 110 s com a busca em todos os commits. Nada do 1D foi gravado.

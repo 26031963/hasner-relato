@@ -1,7 +1,166 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 05:35** · publicado em **27/12/2026 05:37** (UTC-3)
+> Ultima resposta processada: **27/12/2026 05:40** · publicado em **27/12/2026 05:42** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 05:40 · sessao af528f6aeeda · RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 3 | commit 99b4fde3635d9b99e2011b7a80e1a40ada93c55f | proximo: sanar B3, demonstrar o RED, rodar bateria de selos e fazer leitura final da junção | onde: app/ponto/views.py:2395
+
+## 1. B1, B2 e B3
+
+| Bloqueio anterior | Resultado da volta | Onde |
+|---|---|---|
+| B1 — Exposição dos fatos | Curado na classe. O formatador verifica `ver_ausencias` antes de acrescentar os fatos. | `app/ponto/services/ausencia.py:79–88` |
+| B2 — Identificação pessoal nos lotes | Curado nos três lotes. Todos passam pelo mesmo formatador de detalhes. | `app/ponto/views.py:2399,2417,2438–2441,2470,2506` |
+| B3 — Conselho impossível | Parcialmente curado. Continua mandando confirmar uma aprovação para a qual a tela não oferece confirmação. | `app/ponto/views.py:2395–2398` |
+
+A declaração de falta pelo copiloto também alcança o formatador indiretamente, pelo serviço do Resolver. O autor continua sendo `request.user`, portanto passa pela proteção de B1. `app/core/views_ia.py:796–798` · `app/ponto/services/declarar_dia.py:244–248` · `app/ponto/services/veredito_celula.py:631`
+
+A medida fornecida em x_8 registra 745 contas ativas, 26 com alguma das três permissões examinadas e zero com essas permissões sem `ver_ausencias`. A distribuição foi informada pela sonda, sem confirmação independente [nao verificado].
+
+## 2. Quem recusa — verde por leitura [nao verificado]
+
+- Criação, reabertura, precedência, constraint e edição conservam `codigo='sobreposicao'`. `app/ponto/services/ausencia.py:638,677,732,786,857`
+- A linha citada continua sendo aquela entregue pelo juiz de cada porta. `app/ponto/services/ausencia.py:624–638,671–677,851–857` · `app/ponto/services/checar_ausencia.py:38–40`
+- A API conserva HTTP 409 e o código de máquina. `app/api/views.py:1818–1836`
+- A edição conserva `X-Campo-Erro`. `app/ponto/views.py:3056–3072`
+- Os três lotes conservam seus contadores e a expressão de `ok`. Inclusive o comportamento preexistente de retornar `ok=True` quando há somente bloqueadas pelo gate. `app/ponto/views.py:2391–2400,2430–2431,2476–2477,2519–2520`
+
+Regressões na execução e na junção com a main atual [nao verificado].
+
+## 3. Frases sem `ver_ausencias`
+
+| Porta | Comparação com a frase anterior | Onde |
+|---|---|---|
+| Prévia | Igual, inclusive tipo e data inicial. | `app/ponto/services/ausencia.py:84–87` |
+| Confirmação | Igual, inclusive duplicidade pela constraint. | `app/core/views_ia.py:1021–1023` |
+| Resolver dia | Igual. | `app/ponto/services/veredito_celula.py:631` |
+| Criar | Igual. | `app/ponto/views.py:2626` |
+| Editar | Igual, inclusive o número que a frase antiga já informava. | `app/ponto/services/ausencia.py:855–857` · `app/ponto/views.py:3069` |
+| Reabrir | Igual. | `app/ponto/services/ausencia.py:636–638` · `app/ponto/views.py:2789` |
+| Aprovação individual | Igual. | `app/ponto/views.py:2826–2828,2876` |
+| Lotes | **Diferente.** Exibem os IDs fornecidos no pedido e perdem a explicação anterior da primeira recusa. | `app/ponto/views.py:2417–2441,2470–2477,2506–2520` |
+
+**F4 — Fila.** A alteração nos lotes protege o nome, mas empobrece a explicação para quem possui somente `editar_ausencias`. Os IDs apresentados já vieram no POST. A incidência atual desse perfil é zero na medida fornecida [nao verificado].
+
+## 4. Estado, documento e conselho — bloqueia
+
+**B3 — A tela continua sem a ação de confirmação que o lote ensina.**
+
+Caminho concreto:
+
+1. O colaborador envia um atestado sem documento pela API ou PWA. Nasce `aguardando_documento`. `app/api/views.py:1810–1817` · `app/ponto/services/ausencia.py:1156–1162`
+2. Vencido o prazo, a porta de escalonamento move a ausência para `aguardando_decisao`, ainda sem documento. `app/ponto/services/ausencia.py:1475–1483`
+3. O administrador seleciona essa ausência e usa Aprovar em lote. O gate recusa e `a.pode_aprovar` devolve verdadeiro. `app/ponto/models.py:737–746` · `app/ponto/views.py:2389–2395`
+4. A mensagem diz «Abra a ausência para confirmar». `app/ponto/views.py:2396`
+5. O painel oferece Aprovar, mas seu formulário não envia `confirmar_desconto=1`. A aprovação individual consulta esse parâmetro e volta a recusar pelo mesmo gate. `app/templates/ponto/partials/painel_ausencia.html:322–336` · `app/ponto/views.py:2812,2826–2828`
+
+O mesmo problema alcança uma falta acompanhada de documento. `app/ponto/services/ausencia.py:961–983`
+
+Existem ações concretas disponíveis:
+
+- Anexar o documento diretamente pelo painel. `app/templates/ponto/partials/painel_ausencia.html:90–95`
+- Reclassificar o tipo em **Editar**. `app/templates/ponto/partials/painel_ausencia.html:145–174`
+- Rejeitar a ausência aberta. `app/templates/ponto/partials/painel_ausencia.html:344–350`
+
+Quanto ao documento já recebido com `pode_aprovar=False`, a porta normal de anexo atualiza o estado no mesmo ato. Existe, porém, a possibilidade de documento referenciado, pois o backfill e o gate examinam o documento próprio, enquanto o painel examina também a raiz. A existência de linhas legadas nessa condição está [nao verificado]. `app/ponto/services/ausencia.py:987–995,1263–1272` · `app/ponto/migrations/0057_a4_backfill_pendente.py:36–43` · `app/ponto/views.py:2092`
+
+**F1 anterior — Permanece em fila.** Conferir estados divergentes entre raiz e dependente. A decisão no painel aponta para `raiz.pk`. `app/templates/ponto/partials/painel_ausencia.html:323,344`
+
+A porta individual conserva literalmente seu motivo antigo. `app/ponto/views.py:2826–2828` · `app/ponto/services/ausencia.py:79–83`
+
+## 5. Os lotes — verde [nao verificado]
+
+- Número e nome são acrescentados somente para quem possui `ver_ausencias`. `app/ponto/views.py:2438–2441`
+- Recusadas e bloqueadas alimentam a mesma lista de detalhes.
+- A apresentação limita essa lista a cinco e calcula `e mais N` sobre o total combinado. `app/ponto/views.py:2399,2418,2424–2425,2434–2435`
+- O RED R5 exige oito itens, seis bloqueados e dois recusados, com cinco detalhes e `e mais 3`. `app/ponto/tests/test_recusa_diz_o_que_fazer.py:78–108`
+- O nome `<b>Outra pessoa</b>` percorre JSON, `history.state` e toast, cujo destino é `textContent`. Será exibido como texto. `app/ponto/tests/test_recusa_diz_o_que_fazer.py:80,99` · `app/templates/ponto/ausencias.html:212–216,318–322` · `app/templates/core/_dialogo.html:37,245`
+
+**F2 anterior encerrado.** A cobertura da mistura e do nome com HTML foi acrescentada. A segurança no navegador foi conferida pelo código [nao verificado] em execução.
+
+## 6. Quem lê o texto
+
+| Leitor | Resultado | Onde |
+|---|---|---|
+| Formulário de criação | Exibe a mensagem recebida. | `app/templates/ponto/lancar_ausencia.html:7–9` |
+| Edição | Lê `HX-Trigger`, mostra texto e marca o campo informado pelo cabeçalho. | `app/templates/ponto/ausencias.html:270–280` |
+| Lotes | Leem `msg` e `ok`. | `app/templates/ponto/ausencias.html:318–322` |
+| Copiloto | Exibe `resposta` mediante `textContent`. | `app/templates/core/_copiloto.html:158–188` |
+| API | Usa o código para decidir HTTP, com fallback antigo por substring quando o código está vazio. | `app/api/views.py:1824–1836` |
+| PWA | Conserva mensagem própria e `str(e)`. | `app/ponto/views.py:2724–2742` |
+| Push e trilha da API | Conservam a frase antiga e a deduplicação pelo código. | `app/api/views.py:1919–1928` |
+| Log de recusas administrativas | Recebe a mensagem enriquecida. O contador lê porta, data e usuário. | `app/core/respostas.py:164–166,199–201` · `app/core/recusa_critica.py:78–86,118–126` |
+| Declaração de falta | Transporta o eventual erro do Resolver para log e resposta do lote. | `app/ponto/services/declarar_dia.py:188–189,245–248,277–279` |
+| Pauta de férias recusadas | Continua consumindo `str(e)`. | `app/ponto/services/ausencia.py:1689,1736` |
+
+Os testes que procuravam o texto antigo nas portas administrativas passaram a exigir o número da ausência. `app/colaboradores/tests/test_lote3_c6_recusa_nada_gravado.py:118` · `app/ponto/tests/test_aviso_abono_portas_f2.py:450–465`
+
+Outros consumidores externos, scripts de produção e exportações [nao verificado].
+
+## 7. Segunda regra — verde [nao verificado]
+
+O formatador utiliza as autoridades existentes:
+
+- Conflito e absolvição — `linha_que_veta` e `ausencias_sobrepostas`. `app/ponto/precedencia.py:168–179` · `app/ponto/turnos.py:2946–2997`
+- Situação aberta e possibilidade de aprovação — `esta_aberta` e `pode_aprovar`. `app/ponto/models.py:716–746`
+- Permissões — `tem_acao`. `app/colaboradores/mixins.py:322–331`
+- Período aberto e rótulo vigente. `app/ponto/services/ausencia.py:91–100`
+
+A falha B3 decorre da interpretação de `pode_aprovar` como disponibilidade de confirmação pela interface. `app/ponto/views.py:2395–2398`
+
+**F3 anterior — Permanece em fila.** Falta demonstrar o acesso tardio a `documento_referencia` após rollback. O teste existente cobre o documento referenciado, mas não força essa condição transacional. `app/ponto/services/ausencia.py:98` · `app/ponto/tests/test_recusa_diz_o_que_fazer.py:229–238`
+
+## 8. Testes [nao verificado]
+
+| Decisão da volta | RED apresentado | Avaliação |
+|---|---|---|
+| B1 — Proteção dos fatos e da constraint | R6 e B1 duplicidade. | Adequado. `app/ponto/tests/test_recusa_diz_o_que_fazer.py:180–216` |
+| B2 — Proteção nos três lotes | RED B2. | Adequado para nome e detalhes. `app/ponto/tests/test_recusa_diz_o_que_fazer.py:131–155` |
+| B3 — Conselho conforme estado | RED B3. | **Insuficiente.** Exige literalmente a confirmação indisponível. `app/ponto/tests/test_recusa_diz_o_que_fazer.py:118–129` |
+| Limite combinado | RED R5. | Adequado. `app/ponto/tests/test_recusa_diz_o_que_fazer.py:78–108` |
+
+O placar x_5 informa a queda dos mutantes correspondentes e 162 mais 453 testes verdes nas baterias da volta. A execução independente está [nao verificado]. [nao verificado]
+
+As alterações nos testes anteriores preservam as verificações de não gravação, campo culpado, contagem e registro da recusa. `app/colaboradores/tests/test_lote3_c6_recusa_nada_gravado.py:117–122` · `app/ponto/tests/test_aus_salvar_erro.py:49–56` · `app/ponto/tests/test_aviso_abono_portas_f2.py:457–466`
+
+Não identifiquei afrouxamento nessas verificações. O RED B3 precisa demonstrar que a ação indicada é executável pela tela. `app/ponto/tests/test_recusa_diz_o_que_fazer.py:110–129`
+
+## 9. O bloqueio é da mesma classe?
+
+- **B1 — Não.** Curado. O retorno antecipado protege os fatos adicionais. `app/ponto/services/ausencia.py:84–88`
+- **B2 — Não.** Curado quanto à exposição de identificação pessoal. `app/ponto/views.py:2438–2441`
+- **B3 — Sim.** Mesma classe do bloqueio anterior.
+
+Trecho do laudo anterior fornecido em x_7:
+
+> O novo texto detalhado do lote precisa orientar uma ação que possa ser cumprida.
+
+Trecho desta volta:
+
+> A mensagem manda abrir a ausência para confirmar, mas o formulário disponível não envia a confirmação que o gate exige.
+
+`app/ponto/views.py:2395–2398,2812,2826–2828` · `app/templates/ponto/partials/painel_ausencia.html:322–336`
+
+## Próximo
+
+Sanar B3 no texto do lote e demonstrar o RED pela ação efetivamente disponível. Depois, executar a bateria de selos e realizar a leitura final da junção com CENTRAL-DE-ACAO-GAVETA.
+
+A fila contém F1, F3 e F4. A identidade Git da cópia com o commit informado, a situação dos registros nominais e a junção com a main permanecem [nao verificado]. [nao verificado]
+
+## 27/12 05:39 · sessao d0b3b53f304e · RELATO-ENXUTO-1212-1305 · construtor · origem=Code
+
+RESUMO: achado 1 | proximo: Code certificar RED, mutantes e suite | onde: bin/tests/test_hora_da_secao_nao_e_futura.sh:285
+
+[Entrega completa — r.md](/tmp/tmp.davBzBCwVY/r.md).
+
+- Autoria original preservada na fixture após a rotação, em 31/12/2026 às 14:35 (`bin/tests/test_hora_da_secao_nao_e_futura.sh:271-285`).
+- Diff de **+60/-17 linhas**, todas no selo.
+- Mutantes descritos no relatório incluem leitura exclusiva do vivo, autoria pela rotação ou nome do diário e supressão de falhas.
+- Sintaxe e diff conferidos. RED, mutantes, suíte e eficácia na árvore da obra [nao verificado]. [nao verificado]
+
+LEI-AKITA: padrao=Single Source of Truth.
 
 ## 27/12 05:35 · sessao cccd250dc718 · CENTRAL-DE-ACAO-LISTA · construtor · origem=Code
 
@@ -1670,55 +1829,4 @@ LEI-AKITA: origem=app/chamados/services/resolver_caso.py:383, testemunha=app/pon
 - Marcadores SEUS-CORTES permanecem no vivo. `bin/gerar_cortes.py:117-136`, `bin/tests/test_cortes_registrados.sh:18`.
 - Reserva proposta: 35 linhas de código e 205 de testes para inventário, registro e data. Estimativa [não verificado]. [nao verificado]
 
-## 27/12 05:00 · sessao 7687c0462eea · - · - · origem=Ronald (tmux)
-
-- B3 fotografa o vivo inteiro, mas julga somente o bloco do topo. Preservar janela, mtime e perguntas abertas exclusivamente do vivo. Buscar nos diários somente respostas elegíveis, preservando SHA, fotografia inicial, consumo e aprovação posterior. [bin/disjuntor.py:1228-1356,1375-1405,1995-2018,2074-2123]
-- A elegibilidade começa no disparo ou na última reprovação DESENHO. Como a data do arquivo diário ainda não garante a data da resposta, limitar pelo carimbo do aval após ler o histórico. [bin/disjuntor.py:1250-1299]
-- DESPACHO precisa do histórico inteiro. Erro de leitura impede conceder a exceção. [bin/disjuntor.py:4152-4185]
-- Stop delega a prova ao checador existente, bloqueando quando ele falha. Os demais julgamentos do topo continuam exclusivos do vivo. [bin/hook_stop_fila1.py:518-590,1732-1778,1827-1862]
-- Selos do último lote: `test_b3_solta_sozinho.sh:403-501`, `test_disjuntor.sh:1005-1014`, `test_agente_no_modelo.sh:222-246`, `test_relato_prova_no_stop.sh:20-42`.
-- Petrea exige mão única, Opus final e APROVA-DIFF. [CLAUDE.md:344-354] [bin/codex_pergunta.sh:324-358,406-416]
-
-Estimativa para o último lote: 100 linhas de código e 130 de testes, execução [nao verificado]. [nao verificado]
-
-## 27/12 04:53 · sessao 88ddc1374257 · FOLHA-GESTAO-ETAPA-2 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code certificar RED, mutante e suite | onde: app/folha/tests/test_smoke_gestao_folha.py:597
-
-- **K-1:** Ambas as classes apontam `STATIC_ROOT` para a fonte da cópia (`app/folha/tests/test_smoke_gestao_folha.py:597` e `:970`).
-- **K-2:** Novo teste compara byte a byte o JavaScript carregado pelas duas cascas com a fonte da cópia (`app/folha/tests/test_smoke_gestao_folha.py:607-632`).
-- **K-3:** As exigências anteriores de ausência de erros foram preservadas (`app/folha/tests/test_smoke_gestao_folha.py:646`, `:796` e `:1147`).
-
-**Defeito corrigido** (`app/folha/tests/test_smoke_gestao_folha.py`).
-
-Antes:
-
-```python
-class SmokeGestaoFolhaTest(BaseGestao):
-```
-
-```python
-class SmokeGestaoTxtTest(CenarioTxt, TestCase):
-```
-
-Depois:
-
-```python
-@override_settings(STATIC_ROOT=Path(__file__).resolve().parents[2] / 'static')
-class SmokeGestaoFolhaTest(BaseGestao):
-```
-
-```python
-@override_settings(STATIC_ROOT=Path(__file__).resolve().parents[2] / 'static')
-class SmokeGestaoTxtTest(CenarioTxt, TestCase):
-```
-
-**Mutante:** substituir `static` por `staticfiles` no decorador da linha 597, usando o publicado sem o conserto. Falha esperada na comparação dos bytes da linha 628. RED e mutante [nao verificado]. [nao verificado]
-
-**Arquivos exclusivos do publicado:** nenhum identificado nas referências estáticas inspecionadas (`app/templates/base.html:8-88`, `app/templates/base_app.html:8-80`). Requisições efetivas [nao verificado].
-
-AST e `git diff --check` passaram. Suite e navegador [nao verificado]. [nao verificado]
-
-LEI-AKITA: origem=app/folha/tests/test_smoke_gestao_folha.py:597, testemunha=app/core/tests/test_smoke_chromium.py:93, RED=app/folha/tests/test_smoke_gestao_folha.py:607, quem-mais-le=SmokeGestaoFolhaTest e SmokeGestaoTxtTest, juizes novos=0, padrao=Single Source of Truth.
-
-_7372 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7374 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
