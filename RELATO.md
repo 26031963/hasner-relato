@@ -19748,6 +19748,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**27/12 16:18:34 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:56e544144b (2531 car., na trilha privada)
+
+**27/12 16:18:05 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:18ccf7b689 (1969 car., na trilha privada)
+
 **27/12 16:01:05 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:965caff267 (841 car., na trilha privada)
 
 **27/12 15:45:01 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:2436c06f3e (555 car., na trilha privada)
@@ -25853,3 +25857,10 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 16:09 DESPACHO HE-GAVETA-CABECALHO-LEGIVEL: código certo, contratos de tela e o defeito -> pista (r_v1); leitura -> Codex (verif_v1), só com o código certo verde.
 - 16:11 colhido CHAMADOS-NAO-LIDO-FORA-DA-TELA pedido_v1/r.rc (16:10 rc=0) pedido do passo 1 pronto, zero pergunta de lei.
 - 16:11 DESPACHO CHAMADOS-NAO-LIDO-FORA-DA-TELA: passo 1 de 4 (de quem é a mensagem do DP, pessoa ou sistema, com migration 0064) -> Codex construtor (construtor_p1), em cópia sobre a junção da tabela pronta (6574d6ac2). Corrige o que escrevi às 16:06: constrói já, só o pouso espera a tabela no ar.
+- 16:16 colhido TXT-RESCISAO-DOMINIO construtor_b1b/r.rc (16:15 rc=0) lote B1b, a lista de quem entrou no TXT mensal: 41 linhas de produto e 279 de teste, estilo limpo.
+- 16:16 ACHADO ESCOPO-POR-BASE r_f1v1: o teste novo da trava cai no código certo porque a limpeza entre testes apaga as permissões da migração 0034. É do teste, não do produto. DESPACHO: conserto do teste -> Codex construtor (construtor_f1v1b), dentro da volta 1; a leitura segue fechada até o código certo ficar verde.
+- 16:19 colhido ESCOPO-POR-BASE construtor_f1v1b/r.rc (16:17 rc=0) conserto só do teste, 9 linhas; commit f4e2cc526 (ref refs/rescaldo/escopo-f1v1b), produto igual.
+- 16:19 superado ESCOPO-POR-BASE verif_f1v1/r.rc (16:17 rc=3) a leitura não abriu porque o código certo estava vermelho, como devia; vale verif_f1v1b.
+- 16:19 superado ESCOPO-POR-BASE r_f1v1/r.rc (16:18 rc=9) parado por mim: media o commit com o teste quebrado; vale r_f1v1b, com o código certo e 34 defeitos.
+- 16:19 DESPACHO TXT-RESCISAO-DOMINIO: lote B1b no commit f669417ed (ref refs/rescaldo/txt-rescisao-b1b) -> pista, código certo e 11 defeitos (r_b1b).
+- 16:19 DESPACHO TXT-RESCISAO-DOMINIO: pedido do lote B1c (fonte lavrada e montagem das linhas) -> Codex leitura (pedido_b1c), com as linhas do commit do B1b.
