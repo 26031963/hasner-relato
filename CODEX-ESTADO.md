@@ -1,7 +1,171 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 04:14** · publicado em **27/12/2026 04:17** (UTC-3)
+> Ultima resposta processada: **27/12/2026 04:26** · publicado em **27/12/2026 04:28** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 04:26 · sessao fd764b37843b · SMOKE-NAVEGADOR-NAO-FECHA · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar RED-CERTO, mutantes e suite | onde: app/core/tests/test_smoke_resolver_portas.py:1094
+
+## Decisões implementadas
+
+- **G-1.** Declaração UTF-8 acrescentada à página de teste. As asserções originais foram preservadas. `app/core/tests/test_smoke_chromium.py:288`
+- **G-2.** A resposta da view real da fase é obtida com a conta do painel. O driver CDP existente atende o endereço exato, incluindo os parâmetros. A sonda confere o pedido e a inserção do fragmento. `app/colaboradores/tests/test_ui_vinculo_mostra_calendario.py:309,347,406-433`
+- **G-3.** Função compartilhada confere quantidade, ordem, literalidade e ausência de trechos repetidos ou vazios. `app/core/tests/test_smoke_chromium.py:184-223`
+- **G-4.** Declarações locais dos erros provocados nos Supervisores, na gaveta do posto e na perda da resposta da troca. Retirada a supressão de `htmx:sendError`. `app/core/tests/test_smoke_supervisao_campo.py:481,541`; `app/core/tests/test_smoke_resolver_portas.py:1208`
+- **G-5.** Espera baseada no tempo transcorrido desde a abertura da página, com orçamento derivado de `PRAZO_SMOKE_CHROMIUM_S` e folga de 10 segundos para o veredito. Prazo da porta de 120 segundos preservado. `app/core/tests/test_smoke_resolver_portas.py:47,82-88`; `app/core/tests/smoke_processo.py:14`
+- **G-6.** Encontrada outra causa para a retenção da resposta. A repetição do calendário e a abertura da troca compartilhavam a origem padrão `body` do HTMX. A abertura ficava enfileirada atrás da resposta que a própria sonda precisava liberar. A repetição agora usa `source: carga`. `app/core/tests/vendor/htmx-1.9.10.min.js:1`; `app/templates/chamados/partials/_js_resolver.html:512`; `app/core/tests/test_smoke_resolver_portas.py:1094`. Confirmação em execução [nao verificado].
+- **G-7.** Censo registrado abaixo.
+
+## Destino das 19 quedas de x_1
+
+| Queda | Casca / carregador | Causa | Destino |
+|---|---|---|---|
+| `test_prazo_cobre_saida_do_contexto_quando_entrada_falha` | — | UnicodeEncodeError | 1f, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:150` |
+| `test_a_caixa_alterna_o_bloco_pelos_carregadores_reais_nas_DUAS_cascas` | base / vincular | CORS da fase | 1g, `app/colaboradores/tests/test_ui_vinculo_mostra_calendario.py:438` |
+| Idem | base / drawer | CORS da fase | 1g, mesmo teste | [nao verificado]
+| Idem | base_app / drawer | CORS da fase | 1g, mesmo teste | [nao verificado]
+| `test_c4_caixa_vazia_alterna_o_padrao_nas_DUAS_cascas` | base / vincular | CORS da fase | 1g, `app/colaboradores/tests/test_ui_vinculo_mostra_calendario.py:447` |
+| Idem | base / drawer | CORS da fase | 1g, mesmo teste | [nao verificado]
+| Idem | base_app / drawer | CORS da fase | 1g, mesmo teste | [nao verificado]
+| `test_a_gaveta_nao_tira_sem_querer_o_posto_de_quem_nao_esta_ativo` | base | HTTP 500 provocado | 1g, `app/core/tests/test_smoke_supervisao_campo.py:519` |
+| Idem | base_app | HTTP 500 provocado | 1g, mesmo teste | [nao verificado]
+| `test_quando_a_releitura_ou_a_gravacao_falha_a_tela_diz_qual` | base | HTTP 500 e 502 provocados | 1g, `app/core/tests/test_smoke_supervisao_campo.py:460` |
+| Idem | base_app | HTTP 500 e 502 provocados | 1g, mesmo teste | [nao verificado]
+| `test_busca_coletiva_falha_e_mantem_aviso_com_link` | — | Espera de 3 s | 1g, `app/core/tests/test_smoke_resolver_portas.py:659` |
+| `test_decisao_durante_busca_coletiva_descarta_a_resposta_velha` | — | Espera de 3 s | 1g, `app/core/tests/test_smoke_resolver_portas.py:610` |
+| `test_espelho_decide_outro_dia_e_retorna_ao_caso_batida` | — | Espera de 3 s | 1g, `app/core/tests/test_smoke_resolver_portas.py:350` |
+| `test_do_dia_do_calendario_ao_desfazer_nas_duas_cascas` | base | `hx-disabled-elt` | 1f, `app/templates/ponto/partials/_troca_de_plantao.html:24` |
+| Idem | base_app | `hx-disabled-elt` | 1f, mesmo arquivo |
+| `test_file_preserva_fetch_recusado_e_erro_da_pagina` | — | Codificação | 1g, `app/core/tests/test_smoke_chromium.py:313` |
+| `test_troca_e_calendario_por_dentro_da_gaveta` | — | Enfileiramento HTMX | 1g, `app/core/tests/test_smoke_resolver_portas.py:1094` |
+| `test_troca_perde_resposta_com_outra_gaveta_aberta_e_pessoa_reabre` | — | `hx-disabled-elt` e conexão encerrada deliberadamente | 1f e 1g, `app/core/tests/test_smoke_resolver_portas.py:1208` |
+
+Resultados verdes após as alterações [nao verificado].
+
+## RED-CERTO e mutantes a plantar
+
+### G-1 — Codificação
+
+`app/core/tests/test_smoke_chromium.py:290`
+
+Antes:
+
+```html
+<meta charset="utf-8">
+```
+
+Depois: apagar essa linha.
+
+RED esperado em `test_file_preserva_fetch_recusado_e_erro_da_pagina`, pela perda dos acentos na mensagem.
+
+### G-2 — Resposta exata da fase
+
+`app/core/tests/test_smoke_chromium.py:171`
+
+Antes:
+
+```python
+Path(arquivo_respostas).write_text(json.dumps(respostas), encoding='utf-8')
+```
+
+Depois:
+
+```python
+Path(arquivo_respostas).write_text(json.dumps({}), encoding='utf-8')
+```
+
+RED esperado nos seis subcasos da caixa e em `test_resposta_virtual_so_serve_o_endereco_exato`, que cobra sucesso para a rota declarada e HTTP 404 para a rota com outro parâmetro. `app/core/tests/test_smoke_chromium.py:324-351`
+
+### G-3 — Conferência dos erros
+
+`app/core/tests/test_smoke_chromium.py:184-223`
+
+| Regra | Trecho antes | Trecho depois | RED esperado |
+|---|---|---|---|
+| Quantidade | `teste.assertEqual(len(erros), len(erros_esperados),` | Remover a asserção inteira | Erro a mais e erro a menos | [nao verificado]
+| Repetição | `teste.assertEqual(len(set(erros_esperados)), len(erros_esperados),` | Remover a asserção inteira | Trecho repetido | [nao verificado]
+| Ordem e literalidade | `teste.assertIn(trecho, erro, f'Erro de console: {erro!r}; esperado {trecho!r}\n{resumo}')` | `pass` | Ordem trocada e trecho errado | [nao verificado]
+| Trecho vazio | `teste.assertTrue(trecho, 'Trecho de erro esperado vazio')` | `pass` | Trecho vazio | [nao verificado]
+
+### G-4 — Declarações locais
+
+Plantar individualmente os seguintes defeitos.
+
+| Antes | Depois | Onde |
+|---|---|---|
+| `'console: Supervisores: reler Error: HTTP 500',` | `'console: Supervisores: reler Error: HTTP 501',` | `app/core/tests/test_smoke_supervisao_campo.py:482` |
+| `'console: Supervisores: gravar Error: HTTP 502',` | `'console: Supervisores: gravar Error: HTTP 503',` | `app/core/tests/test_smoke_supervisao_campo.py:483` |
+| `'console: A mudança foi gravada, mas a gaveta não atualizou Error: HTTP 500'` | `'console: A mudança foi gravada, mas a gaveta não atualizou Error: HTTP 501'` | `app/core/tests/test_smoke_supervisao_campo.py:541` |
+| `'console: htmx:afterRequest ',` | Apagar a linha | `app/core/tests/test_smoke_resolver_portas.py:1209` |
+| `'console: htmx:sendError ',` | Apagar a linha | `app/core/tests/test_smoke_resolver_portas.py:1210` |
+| `'recurso: Failed to load resource: net::ERR_EMPTY_RESPONSE (',` | Apagar a linha | `app/core/tests/test_smoke_resolver_portas.py:1211` |
+
+RED esperado por divergência literal ou de quantidade nos respectivos testes. [nao verificado]
+
+### G-5 — Orçamento da espera
+
+`app/core/tests/test_smoke_resolver_portas.py:47`
+
+Antes:
+
+```javascript
+while (performance.now() < __PRAZO_ETAPA_MS__) {
+```
+
+Depois:
+
+```javascript
+for (let i = 0; i < 300; i++) {
+```
+
+RED esperado em `PrazoEtapaResolverTest.test_etapa_pronta_em_quatro_segundos`.
+
+Segundo mutante, trocar a mesma condição por:
+
+```javascript
+while (true) {
+```
+
+RED esperado em `test_etapa_sem_fim_devolve_prazo_da_etapa_antes_da_porta`, pelo vencimento da porta sem o veredito da etapa. Ambos usam prazo parametrizado de 18 segundos. `app/core/tests/test_smoke_resolver_portas.py:91-129`
+
+### G-6 — Origem da repetição
+
+`app/core/tests/test_smoke_resolver_portas.py:1094`
+
+Antes:
+
+```javascript
+source: carga, target: carga, swap: 'innerHTML', values: JSON.parse(carga.closest('[data-espelho]').getAttribute('hx-vals'))
+```
+
+Depois:
+
+```javascript
+target: carga, swap: 'innerHTML', values: JSON.parse(carga.closest('[data-espelho]').getAttribute('hx-vals'))
+```
+
+RED esperado em `test_troca_e_calendario_por_dentro_da_gaveta`, pela resposta retida e abertura enfileirada.
+
+## G-7 — Fila dos relógios próprios
+
+| Lote | Arquivo:linha | Tempo nominal |
+|---|---|---|
+| 2A | `app/core/tests/test_smoke_gaveta_do_posto.py:61` | 2 s, esperas fixas adicionais de 50 ms em :131 e :159 |
+| 2B | `app/core/tests/test_smoke_painel_campo.py:30` | 1,5 s |
+| 2C | `app/core/tests/test_smoke_resolver.py:46,166` | 6 s e 3 s |
+| 2D | `app/core/tests/test_smoke_supervisao_campo.py:47,235,301` | 2 s e esperas fixas de 700 ms |
+| 2E | `app/folha/tests/test_smoke_gestao_folha.py:65-68` | 1,5 s e assentamento de 30 ms |
+| 2F | `app/folha/tests/test_fechamento_para_folha.py:65` | 80 ms por espera |
+| 2G | `app/ponto/tests/test_o10d_troca_no_navegador.py:68-71` | 600 ms e assentamento de 40 ms |
+
+## Conferência
+
+- AST Python dos quatro arquivos alterados, interpolação de `SONDA_CAIXA` e `git diff --check` conferidos. Referências dos arquivos em G-1 a G-6.
+- Sintaxe JavaScript pelo Node [nao verificado], executável ausente.
+- Suite, Chromium, REDs executados, mutantes e ordem efetiva dos eventos de console [nao verificado], conforme restrição do brief. [nao verificado]
+
+LEI-AKITA: origem=app/core/tests/test_smoke_resolver_portas.py:47,1094; testemunha=app/core/tests/smoke_processo.py:14 e app/core/tests/smoke_feriado_chromium.js:186,250; RED=app/core/tests/test_smoke_chromium.py:195,324 e app/core/tests/test_smoke_resolver_portas.py:91; quem-mais-le=app/core/tests/test_smoke_supervisao_campo.py:353 e app/core/tests/test_smoke_resolver_portas.py:189; juizes novos=0 de negócio; padrao=n/a (instrumento)
 
 ## 27/12 04:14 · sessao d6b759eb9a43 · RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER · construtor · origem=Code
 
@@ -1491,13 +1655,4 @@ Usar `app/core/tests/navegador_com_portas.py:89-92,111-170`, que serve o HTMX lo
 - Fetches sem processamento explícito também não disparam `afterSwap`, portanto a manutenção do ouvinte não os sana diretamente. `_drawer_generico.html:120-126`, `app/templates/ponto/turnos_abertos.html:127-139`.
 - A citação histórica do ouvinte está em `app/holerite/tests/test_selo_previa_lote.py:15-17`. A asserção protege especificamente o processamento após fetch, nas linhas 45-51.
 
-## 27/12 03:42 · sessao b5bbafb59ecb · - · - · origem=Ronald (tmux)
-
-- **Obra viva**: CENTRAL-DE-ACAO-GAVETA reaberta exclusivamente para pousar `1b7696348` (app/docs/BACKLOG.md:3052). O corte anterior modificou justamente a gaveta genérica para descartar respostas atrasadas (app/docs/CORTES.md:2329,2426). A LISTA aguarda seu pouso (app/docs/BACKLOG.md:3053).
-- **Resolver**: aproveitar `test_troca_e_calendario_por_dentro_da_gaveta`, que admite dois ou mais pedidos de calendário (app/core/tests/test_smoke_resolver_portas.py:956,990-992). Exigir exatamente um GET por abertura/releitura, nas duas cascas (:92-120).
-- **Painel Situacional**: abrir Central, clicar `#btn-painel-sit`, esperar conteúdo e settle. Contar um GET de disponibilidade e um de pendências por abertura, além de um por offset da paginação (app/templates/chamados/painel_gestao.html:17, app/templates/colaboradores/partials/botao_painel_situacional.html:3,30,41, painel_situacional.html:306,319,323).
-- **Férias**: abrir a ficha, clicar aba Férias, corrigir um lançamento concluído, esperar substituição de `#ferias-secao`, clicar Corrigir (admin) de outro em gozo e confirmar. Exigir um POST por ação e conferir saldo, ausências e trilha (app/templates/core/_drawer_generico.html:191-199, app/templates/ferias/_secao_colab.html:162-173, app/ferias/test_corrigir_concluida.py:76-87, app/ferias/test_canc_admin_view.py:51-58).
-- **Porta de teste**: `NavegadorComPortas` entrega HTMX local, atende pelo cliente Django e registra cada pedido (app/core/tests/navegador_com_portas.py:89-91,111-170). REDs novos ainda não executados [nao verificado].
-- O selo de prévia cita o ouvinte, mas exige processamento explícito da injeção por fetch (app/holerite/tests/test_selo_previa_lote.py:15-17,40-49).
-
-_7341 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7342 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
