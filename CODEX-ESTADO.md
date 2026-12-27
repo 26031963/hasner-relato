@@ -1,7 +1,264 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 07:27** · publicado em **27/12/2026 07:29** (UTC-3)
+> Ultima resposta processada: **27/12/2026 07:34** · publicado em **27/12/2026 07:34** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 07:34 · sessao 452e5699c388 · GESTAO-DE-CAMPO-PAGINA-UNICA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code certificar REDs e mutantes | onde: bin/atomicidade_da_porta.py:97
+
+**Selo medido:** total=70 sob_atomic=70 arquivos=28 VIOLACAO=0.
+
+### Decisões
+
+- S-1. Recusa explícita antes da leitura e trava sob `atomic(savepoint=False)`. `app/colaboradores/services/estrutura.py:378`
+- S-2. Preservados retorno vazio, ordem das travas, releitura e texto da recusa. `app/colaboradores/services/estrutura.py:376`
+- S-3. Docstring declara a duração da trava. `app/colaboradores/services/estrutura.py:371`
+
+### REDs
+
+- R1. Na BASE, espera-se `TransactionManagementError` em vez do `RuntimeError` exigido. `app/colaboradores/tests/test_ligacao_conta.py:248` [nao verificado]
+- R2. Verifica a recusa `55P03` durante a transação externa e o sucesso após seu término. Na BASE, a asserção da chamada explícita ao `atomic(savepoint=False)` falha. `app/colaboradores/tests/test_ligacao_conta.py:253` [nao verificado]
+
+### Mutantes para o Code
+
+**M1 — retirar a recusa.** R1 deve capturá-lo. `app/colaboradores/services/estrutura.py:378`
+
+Antes:
+
+```python
+    if not transaction.get_connection().in_atomic_block:
+        raise RuntimeError('A trava das ligações exige uma transação aberta.')
+    linhas = LigacaoConta.objects.filter(colaborador_id__in=pessoas_ids)
+```
+
+Depois:
+
+```python
+    linhas = LigacaoConta.objects.filter(colaborador_id__in=pessoas_ids)
+```
+
+**M2 — retirar o atomic.** R2 deve capturá-lo. `app/colaboradores/services/estrutura.py:384`
+
+Antes:
+
+```python
+        with transaction.atomic(savepoint=False):
+            travadas.update(ligacoes_vivas(pendentes.select_for_update(of=('self',), no_key=True))
+                            .order_by('pk').values_list('pk', flat=True))
+            vivas = list(ligacoes_vivas(linhas).order_by('pk'))
+```
+
+Depois:
+
+```python
+        travadas.update(ligacoes_vivas(pendentes.select_for_update(of=('self',), no_key=True))
+                        .order_by('pk').values_list('pk', flat=True))
+        vivas = list(ligacoes_vivas(linhas).order_by('pk'))
+```
+
+### Diff
+
+- Código +7/−3 linhas. `app/colaboradores/services/estrutura.py:369`
+- Testes +25/−1 linhas. `app/colaboradores/tests/test_ligacao_conta.py:9`
+- Pendentes de certificação pelo Code: execução dos REDs, mutantes, suite e número de consultas. [nao verificado] [nao verificado]
+
+LEI-AKITA: origem=app/colaboradores/services/estrutura.py:369, testemunha=app/ponto/services/ausencia.py:128, RED=app/colaboradores/tests/test_ligacao_conta.py:248, quem-mais-le=estrutura.py:219 e :438; app/core/views_supervisao_campo.py:235, juizes novos=0, padrao=Single Source of Truth.
+
+## 27/12 07:32 · sessao 3c3f092b266a · - · - · origem=Ronald (tmux)
+
+A3 e A6 enviados ao agente principal, incluindo chamadas diretas, testes, autoridades compartilhadas e choques de arquivos. [nao verificado]
+
+Achado crítico para B2: a fotografia em `REPEATABLE READ` não cobre automaticamente o cache de 60 segundos do catálogo de ausências. O comando deve usar processo dedicado, invalidar o cache pela porta existente após iniciar a fotografia e conservar o mesmo relógio nas leituras. `app/ponto/catalogo/ausencias.py:263-289`, `app/ponto/turnos.py:2678-2696`, `app/escala/servico_jornada.py:348-354`.
+
+A extração exige ajustes pequenos em `resolver.py::fila`, `com_resposta`, `resolver_caso.py::enriquecer_casos` e no apresentador compartilhado. `raiox.py` e `gestao_he.py` podem ser somente consumidos. `app/chamados/services/resolver.py:119-146,177-205`, `app/chamados/services/resolver_caso.py:151-169,381-433`.
+
+Execução dos testes e estado das obras paralelas [nao verificado]. Nenhum arquivo alterado. [nao verificado]
+
+## 27/12 07:31 · sessao 1fc1e0e67582 · RELATO-ENXUTO-1212-1305 · construtor · origem=Code
+
+RESUMO: verde | proximo: integrar 1D e certificar RED-CERTO pelo Code | onde: bin/disjuntor.py:1289
+
+**Decisões**
+
+- I-0. DESPACHO preservado integralmente. `bin/disjuntor.py:4153-4166`
+- I-1. Restaurados os cinco trechos da main e retirado `_historico_b3_relato`. `bin/disjuntor.py:1228-1406`
+- I-2. Registrada a dependência da rotação de conservar a resposta vigente. `bin/disjuntor.py:1289`
+- I-3. Adaptado o selo, conservando as cobranças de fotografia, consumo, reprovação posterior, APROVA independente e topo ilegível. `bin/tests/test_b3_solta_sozinho.sh:411-493,2357-2358`
+
+## RED-CERTO
+
+Os motivos e as mortes abaixo são previsões por leitura estática. Execução e certificação pelo Code [nao verificado].
+
+| RED | Caso | Motivo da queda na BASE |
+|---|---|---|
+| R1 | `c_disparo_alarme` | A escrita intercalada invalida o histórico e deixa `respondidas_no_disparo=None`. Cai no passo 2. `bin/tests/test_b3_solta_sozinho.sh:426-432` |
+| R2 | `c_consulta_alarme` | O veto histórico mantém PARADA uma obra com resposta e APROVA elegíveis. Cai no passo 2. `bin/tests/test_b3_solta_sozinho.sh:425,434-437` |
+| R3 | `c_resposta_diario` | A resposta presente exclusivamente no diário é reconhecida e libera a obra. Cai no passo 2. `bin/tests/test_b3_solta_sozinho.sh:438-444` |
+
+### Mutantes a plantar pelo Code
+
+Para os três mutantes, restaurar esta costura comum da BASE em `bin/disjuntor.py:1314,1352`. As linhas de contexto são o trecho anterior e as adições constituem o trecho mutado.
+
+```diff
+     inteiro = None
++    historico = None
++
++
++def _historico_b3_relato(cam, dados, stat_vivo, chave):
++    """Resposta arquivada so vale em duas leituras iguais, ligadas aos bytes do topo vivo.
++    Fatia 2: resposta retirada do topo vai para o bloco do topo do diario do dia em que saiu.
++    Cada diario conserva a data do nome e o recorte unico do topo."""
++    import io
++    import hook_stop_fila1 as H
++    try:
++        ler = _no_relato().ler_relato
++        f1, f2 = ler(cam), ler(cam)
++    except (OSError, UnicodeError) as erro:
++        print('B3: historico do RELATO: %s' % erro, file=sys.stderr)
++        return None
++    foto = lambda fontes: [(p, linhas, chave(st)) for p, linhas, st in fontes]
++    if (foto(f1) != foto(f2) or chave(f1[0][2]) != chave(stat_vivo)
++            or ''.join(f1[0][1]).encode('utf-8') != dados):
++        print('B3: historico do RELATO instavel: %s' % cam, file=sys.stderr)
++        return None
++    return [(datetime.date.fromisoformat(p.stem), H.bloco_do_topo(io.StringIO(''.join(linhas), newline=None)))
++            for p, linhas, _ in f1[1:]]
+```
+
+```diff
++        if b is not None:
++            b.historico = _historico_b3_relato(H.RELATO, d1, s2, chave)
+         return (None, None) if b is None else (b, s2.st_mtime_ns / 1e9)
+```
+
+**R1 — reintroduzir a exigência histórica na fotografia.** `bin/disjuntor.py:1388-1390`
+
+```diff
+-    inteiros = [getattr(o[0], 'inteiro', None) for o in (obs1, obs2)]
+-    resp = (lambda ob: sorted({sha for i in inteiros for sha, _a in _resposta_b3(ob, i)[0]})
+-            if all(i is not None for i in inteiros) else None)
++    inteiros = [(getattr(o[0], 'inteiro', None), getattr(o[0], 'historico', None)) for o in (obs1, obs2)]
++    resp = (lambda ob: sorted({sha for i, h in inteiros for sha, _a in _resposta_b3(ob, i)[0]})
++            if all(i is not None and h is not None for i, h in inteiros) else None)
+```
+
+Morte esperada na cobrança da fotografia vazia `[]`. `bin/tests/test_b3_solta_sozinho.sh:426`
+
+**R2 — reintroduzir o veto histórico na consulta.** `bin/disjuntor.py:1290-1293`
+
+```diff
+     inteiro = getattr(topo, 'inteiro', None)
++    historico = getattr(topo, 'historico', None)
+     foto = r.get('respondidas_no_disparo')
+-    if inteiro is None or not isinstance(foto, list):
++    if inteiro is None or historico is None or not isinstance(foto, list):
+         return None
+```
+
+Morte esperada na cobrança de LIVRE. `bin/tests/test_b3_solta_sozinho.sh:425,436`
+
+**R3 — reincorporar os diários ao reconhecimento da resposta.** `bin/disjuntor.py:1294`
+
+```diff
+     resp, aberta = _resposta_b3(obra, inteiro)
++    dia = datetime.datetime.fromtimestamp(float(r.get('disparado_em') or 0)).date()
++    for d, bloco in getattr(topo, 'historico', None) or ():
++        if d >= dia:
++            resp.extend(_resposta_b3(obra, bloco)[0])
+```
+
+Morte esperada na cobrança de PARADA com resposta exclusivamente arquivada. `bin/tests/test_b3_solta_sozinho.sh:443-444`
+
+## Diferença restante contra a main
+
+Conferida contra `442d1ab8ed296112d676beeaeb94643c8ef562e7`, em `bin/disjuntor.py`.
+
+| Linha | Diferença | Motivo para conservar |
+|---|---|---|
+| 1289 | Comentário da fatia 2 | I-2 |
+| 4156 | Recusa de link simbólico | I-0, proteção do leitor |
+| 4158 | `try:` | I-0, leitura comum |
+| 4159 | `_no_relato().ler_relato(cam)` | I-0, DESPACHO histórico |
+| 4160 | Tratamento de erro de leitura | I-0 |
+| 4161 | Registro do erro | I-0 |
+| 4162 | `return False` | I-0 |
+| 4163 | União dos textos das fontes | I-0 |
+
+Foram substituídas as três linhas antigas da main referentes à validação e leitura do DESPACHO. Total restante contra a main: **+8/−3**. `bin/disjuntor.py:1289,4156-4163`
+
+## Inventário e diff
+
+- 84 casos, 84 controles, 102 mutantes e 26 autoprovas.
+- Partes com 27, 30 e 27 casos reais.
+- Inventário, autoprovas de agregação e registro dos casos atualizados. `bin/tests/test_b3_solta_sozinho.sh:44,202-209,1646,1931-1955`
+- Retirados os dois mutantes exclusivos da funcionalidade histórica extinta. Conservado o mutante de consumo, que continua cobrando o passo 4. `bin/tests/test_b3_solta_sozinho.sh:457-458,2357`
+
+| Arquivo | Adições | Remoções |
+|---|---:|---:|
+| `bin/disjuntor.py` | 21 | 48 |
+| `bin/tests/test_b3_solta_sozinho.sh` | 45 | 33 |
+| **Total** | **66** | **81** |
+
+Teto desta volta respeitado, conforme `CLAUDE.md:277-281`. Saldo global de adições da fatia [nao verificado].
+
+## Saldo para a fatia 2
+
+- Conservar a resposta vigente até liberação ou consumo pelo B3. `bin/disjuntor.py:1289,1990`
+- Resolver a identidade temporal dos avais antes de retirar respostas do topo. `bin/disjuntor.py:1248-1280`
+- Permanecem os demais itens da fila do laudo x_2, inclusive proveniência dos RCs, estabilidade dos diários, higiene pública, PROVA e retenção. Aceite da rotação e leitores externos [nao verificado].
+
+## Conferência
+
+HEAD confirmado em `5adb8b016a1083314b12211232faa32c0790643f`. Diff limpo de erros de whitespace, sintaxe Bash e AST conferidas. Alterações restritas aos dois arquivos autorizados.
+
+Execução dos REDs, mutantes, selo, suíte, integração 1D e aceite final [nao verificado]. [nao verificado]
+
+LEI-AKITA: padrao=n/a (instrumento). `bin/disjuntor.py:1282-1300`
+
+## 27/12 07:30 · sessao 895f935721f8 · - · - · origem=Ronald (tmux)
+
+**A4 — selos e portões.**
+
+- `app/core/tests/test_contract_escritores_estado.py:15-39,179-219` — declarar carimbos e estados exclusivos em `ESCRITORES`, usando nomes específicos da projeção. O varredor cobra escritor efetivamente existente e ausência de terceiros.
+- `app/core/portas.py:40-100,123` — cadastrar ambas as entidades em `FAMILIA_DE` e `PORTAS`.
+- `app/core/tests/test_censo_escritas.py:298-358` — modelos registrados no Django, portas existentes no disco e censo real.
+- `app/chamados/tests/test_chokepoint_chamado_gate.py:350-418` — zero escritas fora da porta, teto e allowlist vazios.
+- `app/core/contratos_estruturais.py:501-506` — conservar a célula verde de escritor único da família chamado, incorporando provas novas à idempotência existente de `app/chamados/tests/test_porta_chamado_e3.py:42-91`. `app/core/tests/test_selo_contratos_estruturais.py:67-105,133-168` cobra testes existentes, exceções vazias e prova de idempotência.
+- `app/ponto/tests/test_carimbo_acompanha_a_escrita.py:69-76,141-213` — coerência de carimbos nas escritas em lote.
+- `app/chamados/tests/test_contract_left_join.py:12-36` — consultas respeitam o contrato de relações reversas.
+- `app/chamados/tests/test_e4b_c12_selo.py:121-169` — inventário nominal das migrations que escrevem estado do chamado. Migration puramente aditiva conserva esse inventário.
+- `app/chamados/migrations/0062_pergunta_no_aparelho.py:5-20` — precedente de tabela nova sem restrição FK na origem. Próxima migration proposta `0063_lista_resolver`, com as duas tabelas e seus próprios índices.
+- `app/chamados/tests/test_contract_crons.py:229-255` — comando manual declarado no `FORA_DE_PIPELINE`, em `app/config/crons.py:843`, pela sessão, conforme `CLAUDE.md:331-334`.
+- `bin/sombra_regras_pessoais.py:162-180,234-239` — nomes contendo motivo, resposta ou pergunta entram no inventário. Isenção documentada somente para códigos, referências e carimbos. Texto livre e erro arbitrário exigem máscara, conforme linhas 82-99,123-129.
+- `bin/inventario_pessoal_dos_modelos.py:46-93`, `bin/tests/test_inventario_pessoal_no_commit.sh:43-65`, `bin/sombra_selo_pessoal.py:23-36`, `bin/sombra.sh:396-439` — cobertura estrutural e efetiva da máscara.
+- `app/chamados/services/foto_e4b.py:18-29,281,320`, `app/chamados/tests/test_e4b_c4v7_memoria.py:434-441` — incluir avisos na fotografia fechada quando a fatia 3 ligar escritores reais.
+
+**Molde da reconstrução.** Trava advisory de sessão por schema, com chave própria, obtida antes da fotografia e liberada em `finally`, conforme `app/chamados/reconciliador.py:1548-1577`. Fotografia por transação durável e `REPEATABLE READ`, seca com `READ ONLY`, seguindo `app/chamados/management/commands/medir_ramo_slot_celula.py:264-279`. Aplicação e publicação única na mesma transação. `app/ponto/services/he_pendente_lavrado.py:238-311` oferece o molde da substituição individual, retirada e serialização. `app/folha/management/commands/lavrar_retrato_folha.py:33-81` fornece o molde da simulação padrão e aplicação explícita.
+
+O escritor deve ler os retratos da HE, porque `apurar_lote` pode revogar decisões pelas portas originais. `app/ponto/services/he_pendente_lavrado.py:186-214`. O relógio precisa chegar inclusive à HE, pois `app/chamados/views.py:846-860` hoje usa `localdate()` próprio. A autoridade aceita `hoje` externo em `app/ponto/services/gestao_he.py:459-493`.
+
+**Concorrência.** `TransactionTestCase`, conexão própria e sincronização por eventos, conforme `app/ponto/tests/test_o10d_troca_duas_conexoes.py:28-86`; prova de trava real com `NOWAIT`, conforme `app/ponto/tests/test_o273_recusa_do_sistema_envelhece.py:399-438`. Verificação da fotografia seca e ausência de DML em `app/chamados/tests/test_medir_ramo_slot_celula.py:94-105`.
+
+**Perguntas de lei: zero.**
+
+1. Autoridade e versão respondidas pela L-121, L-123 e O-PROJECOES. `app/docs/LEIS.md:144,146`, `app/docs/PLANO-PADROES.md:11,28-34`.
+2. Caso entregue permanece identidade de leitura, conforme o aval anexado e as regras sobre folha. `app/docs/LEIS.md:127,160-161`.
+3. Permissão de HE já definida. `app/chamados/views.py:846-860`, `app/chamados/views_resolver.py:40-43`.
+4. Última resposta obedece à L-130, com referência e instante. `app/docs/LEIS.md:153`, `app/docs/PLANO-PADROES.md:44-50`, `app/docs/CORTES.md:2504`.
+5. Falha de aviso e preservação do fato respondidas pela L-030 e pelo aval. `app/docs/LEIS.md:78`, `app/docs/PLANO-PADROES.md:10`, `app/docs/CORTES.md:2481`.
+6. Limites de dados, escopo e atos definidos pelo estudo e pela emenda. `app/docs/CORTES.md:2498-2507`.
+7. Ordem dada em x_1, compatível com o rito de mão única e dossiê. `CLAUDE.md:163-177,203-207,331-334`, `.claude/skills/fila-e-dossie/SKILL.md:34`, `.claude/skills/raias-e-pouso/SKILL.md:36-39`.
+
+**Produção.** Conferir tamanho lógico e físico, duração da reconstrução, planos da migration, travas nas tabelas existentes e reversibilidade, sem dados individuais. Os números reais permanecem [nao verificado]. Reversão pelo deploy de código anterior com tabelas novas isoladas, preservando a possibilidade de reconstrução. Reversão física da migration apenas após cessar seus leitores e escritores, com ensaio em sombra. Precedentes `CLAUDE.md:170-177`, `bin/deploy.sh:166-187,287-295`.
+
+## 27/12 07:30 · sessao a5c19657e1a0 · - · - · origem=Ronald (tmux)
+
+A3 e A5 conferidos e enviados ao agente principal, com 40 atos distintos mais o relógio, preservando 1–37 e consolidando empresa e tipos de ausência.
+
+Achado adicional relevante para B1: a frase de exceção pode copiar entrada livre proveniente do POST, além do assunto/título residual e do nome editável de tipo de ausência. Esses ramos devem permanecer na origem, com referência, e ganhar RED de privacidade específico. `app/chamados/services/resolver_caso.py:151-169`, `app/ponto/services/triagem_batida.py:330,364,376`, `app/ponto/models.py:567-585`.
+
+Censo nominal das portas, selos e testes enviado. Execução dos testes e cobertura dinâmica em produção [nao verificado]. Nenhuma alteração realizada. [nao verificado]
 
 ## 27/12 07:27 · sessao 51b4df63cdd7 · CENTRAL-DE-ACAO-LISTA · verificador · origem=Code
 
@@ -1330,597 +1587,4 @@ Sintaxe Python conferida por AST e diff sem erros de whitespace. Suíte, RED e e
 
 LEI-AKITA: padrao=Single Source of Truth — `app/ponto/views.py:2093`, `app/ponto/services/ausencia.py:943`.
 
-## 27/12 06:40 · sessao 1d9a32e6f237 · RELATO-ENXUTO-1212-1305 · verificador · origem=Code
-
-RESUMO: bloqueia 8 | fila 6 | commit c088f7616d6f51d3a9b07c498e1a331b811529dc | proximo: corrigir bloqueios, integrar 1D, certificar RED-CERTO, suite inteira e bateria de selos | onde: app/core/esteira_vigia.py:116
-
-## BLOQUEIOS
-
-**1. Compatibilidade incompleta com a pasta ausente.**
-
-- Colheita: preserva âncora, texto escrito e tratamento normal quando o vivo é regular e legível. `bin/colher_rc.py:88-138`
-- RC: anteriormente aceitava bytes inválidos por `errors='replace'`. Agora encerra com RC 1. `bin/rc_sem_colher.py:891-904`, `app/core/esteira_vigia.py:123-127`
-- B3: duas leituras adicionais podem invalidar uma resposta que passou pela fotografia anterior, mesmo sem diários. `bin/disjuntor.py:1319-1372`
-- DESPACHO: passou de leitura tolerante a UTF-8 para leitura estrita e passou a recusar link simbólico no vivo. `bin/disjuntor.py:4173-4183`
-- Stop, commit e publicador: o modo histórico passou a recusar UTF-8 inválido e base de dívida ausente. Antes havia leitura tolerante e inicialização da base. `bin/relato_afirma_com_prova.py:95-132`
-- Inventário: mantém a resolução normal das referências. A ausência do próprio RELATO agora causa RC 75, enquanto o código anterior admitia documento ausente. `bin/gerar_inventario.py:377-418`
-- Deploy agendado: falha do GH antes era silenciosa. Agora produz aviso. `bin/deploy_agendado.sh:46-60,91-92`
-- Selos de registro: preservam os quatro nomes na ausência dos diários. `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:243-265`
-
-Bloqueia pelo critério explícito de equivalência com pasta ausente. São diferenças condicionais demonstráveis estaticamente. Sua ocorrência em produção [nao verificado].
-
-**Menor correção:** preservar os vereditos anteriores na ausência do acervo ou obter aval específico para as mudanças restritivas.
-
-**2. Marca V6 antiga pode colher outro RC.**
-
-A chave histórica contém obra, caminho e HH:MM. O dia do arquivo desaparece antes do julgamento. `bin/rc_sem_colher.py:190-216`, `bin/colher_rc.py:99-119`
-
-Contraexemplo: um `r.rc` de hoje às 10:00 recebe crédito pela marca de ontem às 10:00, do mesmo caminho. O juiz cala RC SEM COLHER. Uma marca `superado` também cala RC SEM PROXIMA. `bin/rc_sem_colher.py:487-502,576-599,895-909`
-
-Na colheita, o problema alcança qualquer ano do acervo. Uma marca homônima antiga impede a gravação da marca atual ou produz conflito de tipo indevido. `bin/colher_rc.py:113-138`
-
-A janela de 24 horas seleciona arquivos, mas admite todas as marcas dos dias selecionados. O arquivo de ontem pode conter marcas anteriores à janela. `bin/rc_sem_colher.py:895-904`
-
-Bloqueia por calar resultado efetivamente por colher.
-
-**Menor correção:** conservar a origem datada das marcas e conferir sua compatibilidade temporal com o RC, preservando a identidade V6 e a tolerância existente. Acrescentar contraprova de mesmo caminho e HH:MM em dias diferentes.
-
-**3. B3 pode ressuscitar resposta histórica inelegível.**
-
-O vivo entrega apenas o bloco do topo ao reconhecedor. O acervo entrega todas as linhas, inclusive respostas originalmente escritas no corpo histórico. `bin/hook_stop_fila1.py:540-559,585-590`, `bin/disjuntor.py:1235-1247,1332`
-
-Além disso, o ano do aval é inferido pelo instante do disparo. Uma resposta arquivada de outro ano pode adquirir um instante novo, caso seu SHA ainda esteja fora das fotografias e do consumo. `bin/disjuntor.py:1250-1280,1291-1303`
-
-O próprio teste coloca um aval contemporâneo no diário de `2000-01-01.md` e exige que solte. Isso demonstra que a proveniência temporal está descartada. `bin/tests/test_b3_solta_sozinho.sh:410-424`
-
-Bloqueia porque o universo de respostas capazes de soltar B3 cresceu além das respostas anteriormente elegíveis.
-
-**Menor correção:** preservar a proveniência das respostas retiradas do topo e conferir o ano original do aval. Manter as exigências atuais de disparo, reprovação, SHA, consumo e APROVA posterior.
-
-**4. O leitor comum aceita fontes impróprias e fotografias instáveis.**
-
-`Path.open('rb')` segue links simbólicos e não exige arquivo regular. Um diário com nome válido pode apontar para conteúdo externo ou para uma FIFO. O `scandir` também segue uma pasta simbólica. `app/core/esteira_vigia.py:122-155`
-
-A fotografia registra apenas o `fstat` posterior à leitura. Uma substituição do caminho ou alteração durante a leitura pode produzir conteúdo que já não corresponde à fonte. `app/core/esteira_vigia.py:123-128`
-
-A colheita descarta os metadados dos diários e reconfirma somente RC e vivo antes de escrever. `bin/colher_rc.py:113-114,163-173`
-
-O B3 compara duas fotografias, proteção útil, mas aceita links estáveis e arquivos parcialmente gravados que se estabilizaram. `bin/disjuntor.py:1319-1332`
-
-Bloqueia por permitir marcas ou respostas de fonte indevida e por não cumprir integralmente A-2, que exige detectar desaparecimento durante leitura.
-
-**Menor correção:** validar pasta e arquivos regulares, vedar links, comparar identidade e versão antes/depois da leitura e reconfirmar os diários quando a decisão gera escrita ou soltura.
-
-**5. Sobrou leitor histórico no selo CENSO-ANTES-DA-VAGA.**
-
-`certificado()` busca exclusivamente o blob `main:app/docs/RELATO.md` para localizar colheitas de pouso. `bin/tests/test_censo_antes_da_vaga.sh:270-290`
-
-Uma colheita deslocada para diário some do conjunto que vincula pouso, recibos e certificação. A consequência é perder a possibilidade de reutilizar a certificação intermediária. `bin/tests/test_censo_antes_da_vaga.sh:292-345`
-
-Bloqueia por omissão de leitor obrigatório na fatia 1.
-
-**Menor correção:** consultar vivo e diários da mesma árvore Git de `main`, preservando o vínculo com os recibos e o SHA.
-
-**6. O selo dos crons passa a julgar história como documentação vigente.**
-
-A exclusão dos documentos históricos reconhece `RELATO` em maiúsculas. A nova pasta chama-se `relato`. `app/core/tests/test_crons_na_documentacao.py:28,95-105`
-
-Assim, os diários entram na fiscalização de horários atuais. Por exemplo, o registro histórico menciona `sombra das 07:30`, enquanto a consulta de crons registra `00:13`. `app/docs/RELATO.md:3260`, `app/docs/CRONS.md:34`
-
-Bloqueia por deixar incompleta a adaptação dos consumidores antes da movimentação.
-
-**Menor correção:** incluir explicitamente `docs/relato/` na exclusão histórica desse selo.
-
-**7. Publicação deixa cópias antigas fora da higiene.**
-
-Quando a fotografia é válida, o publicador enumera somente os diários presentes nela. Quando retida, enumera os diários do destino público. `bin/relato.sh:209-235`
-
-Um diário anteriormente publicado que desapareça ou mude de nome na origem permanece no destino, sem nova raspagem e fora do pathspec daquele ciclo. `bin/relato.sh:252-263,268-284`
-
-Isso contraria a higiene permanente das cópias publicadas, documentada no próprio publicador. `bin/relato.sh:147-154`
-
-Bloqueia por cumprimento incompleto de E-3. Vazamento efetivo [nao verificado].
-
-**Menor correção:** incluir as cópias públicas existentes na higiene, mesmo em ciclos com fotografia válida, e definir o tratamento dos caminhos desaparecidos sem apagar história.
-
-**8. Renomear diário para nome inválido pode retirar sua prova da fiscalização.**
-
-O commit é disparado por alterações em `app/docs/relato`, inclusive renomes. Porém, a materialização descarta caminhos fora do formato diário e o leitor descarta datas inválidas. `bin/relato_prova_no_commit.sh:8-27`, `app/core/esteira_vigia.py:143-153`
-
-Uma renomeação de diário válido para `2026-12-11-revisado.md` permite que o conteúdo deixe de ser fiscalizado. A alteração é detectada, mas o arquivo desaparece do universo julgado.
-
-Bloqueia por perda da cobrança de PROVA mediante mudança de nome.
-
-**Menor correção:** recusar renomes de diários válidos para caminhos fora do contrato na porta existente, preservando a exclusão de arquivos auxiliares.
-
-## FILA
-
-**F1. Custo crescente — destino 1F/1E.**
-
-O B3 lê o acervo inteiro duas vezes por observação, mesmo antes de saber se existe resposta histórica necessária. Uma transição pode observar novamente o topo. `bin/disjuntor.py:1319-1332,1402,1912`
-
-Isso ocorre em commits, chamadas Codex de verificação, abertura de verificador final e Stop. `bin/disjuntor.py:4374-4409`, `bin/hook_stop_fila1.py:1704`
-
-Cada Stop também fiscaliza todo o histórico, com limite de 60 segundos. `bin/hook_stop_fila1.py:1834-1856`
-
-O RC limita os arquivos lidos, mas enumera todo o diretório a cada chamada. `app/core/esteira_vigia.py:142-155`, `bin/rc_sem_colher.py:895-900`
-
-Correção: leitura histórica sob demanda no B3 e medição do crescimento das demais portas. Tempos futuros [nao verificado].
-
-**F2. Retenção de logs — destino publicador/disco.** [nao verificado]
-
-A retenção já percorre `app/docs` recursivamente e, portanto, encontra os diários automaticamente. Entretanto, ignora fontes ilegíveis e links. Um log citado exclusivamente numa fonte ignorada pode perder sua proteção. `bin/retencao_disco.py:354-382,403,537-540`
-
-Correção: recusar a exclusão de logs quando uma fonte histórica necessária estiver ilegível.
-
-**F3. Gist — destino 1E.**
-
-O gist recebe todos os diários sem passar pelo checador de PROVA ou pelo raspador. `bin/deploy_agendado.sh:49-59`
-
-O teste exige envio inclusive no cenário `sem_prova`, recusando apenas leitura ilegível. `bin/tests/test_grade_publicada.py:624-665`
-
-A rotina anterior já enviava o vivo diretamente. Privacidade do gist e eventual obrigação adicional de PROVA [nao verificado].
-
-Correção: conferir o contrato desse espelho antes de ampliar seu conteúdo histórico.
-
-**F4. Testes e certificação — destino Code.** [nao verificado]
-
-- RC: cobre ontem, exclusão de dia mais antigo, pasta ilegível e PAREI arquivado. Falta colisão temporal V6. `bin/tests/test_rc_sem_colher.sh:283-294,410-419`
-- Colheita: comprova idempotência histórica, conflito e erro. Falta RC novo com chave horária antiga, além de troca do diário durante a publicação. `bin/tests/test_colher_rc.sh:225-260`
-- Inventário: compara emissão com uma representação simulada da base, sem executar a implementação anterior. `bin/tests/test_grade_fonte_em_dados.py:1125-1147`
-- Commit: as contraprovas índice versus árvore são efetivas. Faltam exclusão e renomeação. `bin/tests/test_relato_prova_no_stop.sh:58-67`
-- O selo de nomes passou a aceitar os tokens em qualquer dia histórico. Uma ocorrência antiga basta. Essa é a mudança expressa de C-3, cuja adequação depende da conservação do pedido efetivamente aberto. `bin/tests/test_relato_guarda_pedido_de_patch.sh:315-370`
-- Os três defeitos m04, m08 e m09 de x_7 têm somente RC agregado e contagem de falhas. Morte pelo motivo correto [nao verificado].
-
-Correção: completar as contraprovas nas portas existentes e apresentar os resultados identificados.
-
-**F5. Lote 1D — destino integração e verificação própria.**
-
-Nesta árvore, o selo de hora continua lendo exclusivamente o vivo. `bin/tests/test_hora_da_secao_nao_e_futura.sh:51-119`
-
-O patch x_6 propõe os diários, preserva o corte temporal e recusa autoria indisponível. Porém:
-
-- A leitura inicial determina os intervalos `-L`, e o blame posterior consulta o arquivo novamente, sem reconfirmar a fotografia. `bin/tests/test_hora_da_secao_nao_e_futura.sh:54-85` (x_6)
-- O mutante do terceiro `-C` morre pela comparação dos argumentos. Isso demonstra a forma da chamada, com eficácia sobre títulos repetidos [nao verificado].
-- A entrega declarada de 95 linhas excede o teto proposto de 60 em x_2. Certificação desse aumento [nao verificado].
-
-Correção: integrar o 1D, conferir estabilidade e autoria de títulos repetidos e certificar o lote.
-
-**F6. Fatia 2 — destino rotação e aceite do aval.**
-
-Ainda faltam movimentação sem perda, saneamento das perguntas antigas, lista numerada única, reendereçamento das referências e commits documentais em lote. A regra escrita ainda manda arquivar após três dias. `.claude/skills/relato-e-pendentes/SKILL.md:15-18`, `app/docs/LEIS.md:137`, `bin/gerar_inventario.py:399-418`
-
-A rotação deve manter pergunta vigente reconhecível pelo topo, afirmação junto da PROVA e autoria original dos títulos. `bin/hook_stop_fila1.py:540-559`, `bin/relato_afirma_com_prova.py:40-54`, `bin/tests/test_hora_da_secao_nao_e_futura.sh:51-119`
-
-Abaixo de 200 KB, commits antes/depois e 24 horas sem falso RC SEM COLHER dependem do aceite em produção [nao verificado]. [nao verificado]
-
-## Conferência transversal
-
-**Campos e datas**
-
-| Campo do leitor | Consumidores |
-|---|---|
-| Caminho | Inventário, checador de PROVA, fotografia de publicação. `bin/gerar_inventario.py:385-389`, `bin/relato_afirma_com_prova.py:99-115` |
-| Linhas | Todos os consumidores históricos. `bin/colher_rc.py:113-114`, `bin/disjuntor.py:1332,4183`, `bin/rc_sem_colher.py:904-909` |
-| `stat` | Colheita do vivo e comparação das fotografias B3. `bin/colher_rc.py:92,168`, `bin/disjuntor.py:1327-1331` |
-| Data civil | Derivada do nome para selecionar arquivos, depois descartada. `app/core/esteira_vigia.py:146-154` |
-
-O RC e a colheita usam `localtime`; o B3 usa o fuso local do processo; o selo de hora fixa `America/Sao_Paulo`. `bin/rc_sem_colher.py:896-897`, `bin/colher_rc.py:99`, `bin/disjuntor.py:1259-1267`, `bin/tests/test_hora_da_secao_nao_e_futura.sh:33`
-
-A coincidência desses fusos em produção e a data atribuída pelo futuro escritor dos diários [nao verificado].
-
-**Ordem e numeração.** Vivo primeiro, diários decrescentes. O RC usa conjuntos e máximos temporais, B3 ordena pelo instante do aval, DESPACHO procura existência. O inventário usa número físico por fonte e a PROVA é julgada separadamente por arquivo. `app/core/esteira_vigia.py:155`, `bin/rc_sem_colher.py:201-203,597-599`, `bin/disjuntor.py:1300-1303,4184-4189`, `bin/gerar_inventario.py:413-418`, `bin/relato_afirma_com_prova.py:109-123`
-
-**Erros.** Pasta ilegível, arquivo selecionado que desaparece antes da abertura e UTF-8 inválido propagam pelo leitor. Colheita recusa, RC retorna 1, B3 impede soltura por resposta, DESPACHO nega, inventário retorna 75, Stop e commit bloqueiam, publicador retém e os selos históricos falham. `app/core/esteira_vigia.py:122-155`, `bin/colher_rc.py:185-190`, `bin/rc_sem_colher.py:900-903`, `bin/disjuntor.py:1322-1326,1294-1295,4179-4182`, `bin/gerar_inventario.py:385-391`, `bin/hook_stop_fila1.py:1856-1862`, `bin/relato_prova_no_commit.sh:29-30`, `bin/relato.sh:70-79`
-
-Arquivo estável gravado pela metade é indistinguível de texto completo pelo leitor atual. Vale o bloqueio 4. `app/core/esteira_vigia.py:122-128`
-
-**Índice.** A fotografia usa os OIDs do índice e funciona com alteração exclusivamente diária, exclusão de diário e renomeação entre nomes válidos. A exclusão é julgada pelo conteúdo remanescente. A conservação histórica ainda depende da fatia 2. `bin/relato_prova_no_commit.sh:8-30`
-
-**Censo restante.** Stop, handoff, ESPERANDO, PAREI, disco, vigia e SEUS-CORTES permanecem corretamente no vivo. `bin/hook_stop_fila1.py:518-590`, `bin/handoff_sessao.sh:94-135`, `bin/rc_sem_colher.py:766-780,915`, `bin/disco_estado.py:423-446`, `app/core/esteira_vigia.py:862-979`, `bin/gerar_cortes.py:117-136`
-
-`gerar_estado` consulta a trilha e a fotografia do disco. O timer existente continua chamando o publicador. `bin/gerar_estado.py:276-303`, `bin/hasner-relato.service:15`
-
-Em `.claude`, a atualização da instrução documental pertence à fatia 2. Implementações externas de verordem, vercode, verpouso, vercota e instalação efetiva do pre-commit [nao verificado]. [nao verificado]
-
-## Divergências das entregas x_3
-
-A-2 não garante a estabilidade declarada. A-3 e F-1 descartam a data necessária à identidade histórica. E-3 não mantém a higiene de todas as cópias anteriores. F-3 amplia a elegibilidade temporal e textual das respostas. F-5 permite a fuga por renome inválido. Correspondem aos bloqueios 2, 3, 4, 7 e 8.
-
-Os reparos de montagem do 1G estão presentes nos dois selos informados. `bin/tests/test_hook_stop_borda.sh:619-621`, `bin/tests/test_orcamento_contexto.sh:816-823`
-
-O diretório recebido não contém metadados `.git`. A identidade do HEAD e o diff diretamente contra a base estão [nao verificado]. A conferência utilizou a árvore disponível e os anexos fornecidos.
-
-Suíte inteira e bateria completa ainda pendentes, conforme x_7. Isso permanece no próximo passo, sem contar como bloqueio. Nenhum selo foi executado nesta leitura. [nao verificado]
-
-## 27/12 06:36 · sessao f846eaa1a62f · COPILOTO-CONVERSA-POR-SESSAO · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar REDs e mutantes | onde: app/core/tests/test_copiloto_conversa_por_sessao.py:66
-
-**Cura implementada.**
-
-- C-1. Marca HMAC de 32 caracteres vinculada à sessão, conta e permissões. `app/core/context_processors_ia.py:32-39`
-- C-2. Reutilização das permissões, com tratamento específico para superusuário. Teste de contagem preparado. `app/core/tests/test_copiloto_conversa_por_sessao.py:116`
-- C-3. Leitor e escritor únicos para `hxIaFio`. `app/templates/core/_copiloto.html:139-160`
-- C-4. Descarte do histórico incompatível antes da verificação do botão da IA. `app/templates/core/_copiloto.html:149-152`
-- C-5. Bloqueio da gravação e do histórico de abas desatualizadas. `app/templates/core/_copiloto.html:157,188`
-- C-6. Continuidade entre páginas, fechamento pelo ícone e ocultação pelo X. `app/templates/core/_copiloto.html:162-220`
-
-**Quem mais lê:** `restaurar`, `enviar`, `bolha`, `bolhaAcao` e `_fio_do_pedido`. `app/templates/core/_copiloto.html:166,180,188,238`; `app/core/views_ia.py:69-85`
-
-**Mutantes a executar**
-
-| Defeito | Trecho original → mutante | RED |
-|---|---|---|
-| Marca fixa | `marca = salted_hmac('core.copiloto', repr((sessao, user.pk, acoes)), algorithm='sha256').hexdigest()[:32]` → `marca = '0' * 32` | teste:73 | [nao verificado]
-| Marca sem permissões | `repr((sessao, user.pk, acoes))` → `repr((sessao, user.pk))` | teste:78 | [nao verificado]
-| Leitura sem comparação | `h.marca===MARCA&&` → remover | teste:73 | [nao verificado]
-| Legado preservado | `gravar([]);localStorage.removeItem(CHAVE_ABERTO);` → `if(!localStorage.getItem(CHAVE))gravar([]);localStorage.removeItem(CHAVE_ABERTO);` | teste:86 | [nao verificado]
-| Gravação sem comparação | `var h=ler(); if(!MARCA||!h)return;` → `var h=ler()||[]; if(!MARCA)return;` | teste:96 | [nao verificado]
-
-Trechos em `app/core/context_processors_ia.py:38` e `app/templates/core/_copiloto.html:142,150,157`. Mutantes descritos, execução [nao verificado].
-
-**Diff:** 40 linhas de produto (+30/−10), 128 de teste. Três arquivos autorizados. `git diff --check` e AST Python conferidos. [nao verificado]
-
-**Pendente:** Node indisponível no ambiente. Suite, REDs, mutantes e contagem efetiva de consultas [nao verificado]. [nao verificado]
-
-LEI-AKITA: origem=app/templates/core/_copiloto.html:139, testemunha=app/core/context_processors_ia.py:38, RED=app/core/tests/test_copiloto_conversa_por_sessao.py:73, juizes novos=0, padrao=Single Source of Truth.
-
-## 27/12 06:28 · sessao 1bc66edfd725 · RELATO-ENXUTO-1212-1305 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code certificar suite, RED e mutantes | onde: bin/tests/test_hook_stop_borda.sh:619, bin/tests/test_orcamento_contexto.sh:819
-
-**Decisões**
-
-- G-1. Ambos os selos copiam `app/core/esteira_vigia.py` de `R`, preservando o caminho relativo. (`test_hook_stop_borda.sh:619`, `test_orcamento_contexto.sh:819`)
-- G-2. Dos quatro pontos de `test_hook_stop_borda.sh`, apenas `:614` precisa da cópia. O ponto `:169` testa `backlog_estado.py`; `:224` e `:351` testam o handoff, que usa funções do gancho sem executar seu `main`. (`backlog_estado.py:56`, `handoff_sessao.sh:53`)
-- G-3. Erros de montagem produzem FALHA nomeada antes da execução do mutante. (`test_hook_stop_borda.sh:620`, `test_orcamento_contexto.sh:817`, `:820`)
-- G-4. Censo abaixo. Outras quedas efetivas [nao verificado].
-
-**Censo de `bin/tests/`**
-
-| Selo | Leva o módulo? |
-|---|---|
-| `test_disjuntor.sh:1991` | Sim |
-| `test_b3_solta_sozinho.sh:2251` | Sim |
-| `test_rc_sem_colher.sh:97` | Sim |
-| `test_rc_sem_colher_trava_vencida.sh:59` | Sim, por import transitivo |
-| `test_relato_prova_no_stop.sh:50` | Sim |
-| `test_mao_unica.sh:286` | Sim |
-| `test_censo_antes_da_vaga.sh:3042` | Sim, na montagem principal; cópias auxiliares `:2562` e `:2574` usam leitores parciais |
-| `test_agente_no_modelo.sh:494` | Sim, nos mutantes; cópias auxiliares `:202`, `:204`, `:206` sem módulo |
-| `test_wrapper2_lista_fechada.sh:245` | Sim, na casa principal; `:210` sem módulo, exercita `aprovacao_do_guardado` |
-| `test_git_b3_direto.sh:180` | Não, exercita `_git_b3` |
-| `test_verificador_grava_so_laudo.sh:148`, `:163`, `:182` | Não, exercita PreToolUse |
-| `test_handoff_sessao.sh:175` | Não, exercita handoff |
-| `test_hook_esperando_com_prova.sh:201` | Não, cópia para handoff; Stop executado da origem (`:25`, `:67`) |
-| `test_disco_estado.sh:575` | Não, cópia para handoff |
-
-**Defeito 1 — `bin/tests/test_hook_stop_borda.sh:619`**
-
-Antes:
-
-```bash
-  fi
-  if [ -n "$2" ]; then
-```
-
-Depois:
-
-```bash
-  fi
-  ( cd "$R" && cp --parents app/core/esteira_vigia.py "$M" ) || {
-    _falha "$1" "nao montou app/core/esteira_vigia.py"; return
-  }
-  if [ -n "$2" ]; then
-```
-
-Mutante a plantar: retirar o bloco acrescentado. RED esperado `controle-casos_borda`, conforme x_1 [nao verificado nesta execução].
-
-**Defeito 2 — `bin/tests/test_orcamento_contexto.sh:816`**
-
-Antes:
-
-```bash
-  rm -rf "${d:?}"; mkdir -p "$d"; cp -r "$R/bin" "$d/bin"
-```
-
-Depois:
-
-```bash
-  if ! rm -rf "${d:?}" || ! mkdir -p "$d" || ! cp -r "$R/bin" "$d/bin"; then
-    _falha "mutante-$1" "nao montou a copia de bin/"; return
-  fi
-  ( cd "$R" && cp --parents app/core/esteira_vigia.py "$d" ) || {
-    _falha "mutante-$1" "nao montou app/core/esteira_vigia.py"; return
-  }
-```
-
-Mutante a plantar: retirar o segundo bloco. RED esperado `mutante-M3-sem-pop-da-troca`, conforme x_1 [nao verificado nesta execução].
-
-**Entrega:** dois arquivos, +9/-1, 10 linhas de diff. `git diff --check` e `bash -n` passaram. Suite, RED e morte dos mutantes reservados ao Code [nao verificado]. [nao verificado]
-
-LEI-AKITA padrao=n/a (instrumento)
-
-## 27/12 06:28 · sessao ce4e218c11dc · RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER · leitura · origem=Code
-
-RESUMO: vermelho | proximo: encerrar a reducao no teto e encaminhar a cura do historico do copiloto | onde: CLAUDE.md:231-234
-
-## 1. Mesma classe?
-
-**Não, em relação ao bloqueio imediatamente anterior.**
-
-- x_3, B3 — “A mensagem manda abrir a ausência para confirmar, mas o formulário disponível não envia a confirmação que o gate exige.” `app/templates/ponto/partials/painel_ausencia.html:322-336`
-- x_1, B1 — “O histórico persistente do copiloto pode exibir os fatos administrativos da ausência depois da perda da permissão de leitura.” `app/templates/core/_copiloto.html:141-166`
-
-O bloqueio atual pertence à classe de exposição de dados do B1 anterior, por outro leitor. `app/core/views_quadro.py:43-45`
-
-## 2. PRINCIPIO — bloqueia esta obra?
-
-| Critério de CLAUDE.md:166-171 | Julgamento |
-|---|---|
-| Dinheiro errado | Não demonstrado. [nao verificado] |
-| Competência exportada | Não demonstrado. [nao verificado] |
-| Dado misturado em silêncio | Sim. A chave compartilhada mistura conversas de contas diferentes. `app/templates/core/_copiloto.html:141-156` |
-| Sem volta | Uma informação já revelada não pode ser recuperada mediante reversão do código. `app/templates/core/_copiloto.html:146-165` |
-| Regressão criada pela volta | O armazenamento compartilhado é anterior à obra. A ampliação dos fatos expostos está no diff x_4. `app/templates/core/_copiloto.html:141` |
-| Bug provado no caminho da fatia | Há caminho concreto pela porta `/ia/perguntar/`. Reprodução executada da exposição [nao verificado]. `app/core/urls.py:18` |
-| Entrega obrigatória | Bateria de selos, junção e prova do caso de origem pendentes de confirmação. [nao verificado] |
-
-**Bloqueia o pouso do diff atual**, inclusive pela cláusula “Duvida bloqueia”. `CLAUDE.md:166-171` [nao verificado]
-
-A cópia examinada contém as frases antigas. Os acréscimos abaixo foram conferidos textualmente em x_4. Identidade da cópia com o commit do laudo [nao verificado]. `app/core/views_ia.py:959-962,1017-1020`
-
-### Quanto aumenta a exposição?
-
-| Porta | Acréscimo |
-|---|---|
-| Prévia — “Nao da para lancar assim” | Número, período completo, situação, presença de documento e ação recomendada. `app/core/views_ia.py:960-963` |
-| Confirmação — “Nao lancou” | Os mesmos fatos, quando a criação recusa por sobreposição. `app/core/views_ia.py:1018-1023` |
-| Declaração de falta | Os mesmos fatos, transportados pelo Resolver até a resposta do copiloto. `app/ponto/services/veredito_celula.py:628-634`, `app/ponto/services/declarar_dia.py:243-279`, `app/core/views_ia.py:796-807` |
-
-O formatador acrescentado em x_4 produz estas frases, conforme o caso. `app/ponto/services/ausencia.py:90-107`:
-
-- “Já existe a ausência nº {pk} desta pessoa”, com tipo, período, situação e documento.
-- “Peça ao DP para corrigir o agendamento na Gestão de Férias.”
-- “Confira a nº {pk} na tela de Ausências. Peça ao DP para corrigir.”
-- “Abra a nº {pk} na tela de Ausências: corrija as datas dela, ou rejeite/cancele a que estiver repetida.”
-- Na constraint, tipo e data com orientação para conferir na tela de Ausências.
-
-São três caminhos produtores de texto enriquecido para o mesmo armazenamento. Até 40 mensagens são guardadas e até seis são reenviadas no próximo pedido. `app/templates/core/_copiloto.html:141-188`
-
-O acréscimo é factual e qualitativo. A quantidade de registros pessoais efetivamente expostos permanece [nao verificado].
-
-## 3. Destino do defeito do copiloto
-
-**É defeito de ESTRUTURA, candidato a obra própria de cura na origem.** `app/docs/LEIS.md:124`, `CLAUDE.md:10-12`
-
-**(1) Já faz ou é produção?** O escritor persiste texto pessoal em chave comum. A porta de logout existe, porém não elimina esse armazenamento. `app/templates/core/_copiloto.html:141-146,237-242`, `app/core/views.py:82-87`
-
-**(2) Quanto afeta?** A medida fornecida registra, em oito dias:
-
-- 21 de 2.481 pares IP+navegador associados a múltiplas contas (0,85%). `x_2_medida.txt:1-6`
-- Sete respostas HTTP 200 do copiloto, quatro contas usuárias e um dos quatro pares associados a múltiplas contas (25%). `x_2_medida.txt:1-6`
-- Colaboradores, dias, minutos por competência, trocas efetivas de conta no mesmo navegador e exposições consumadas [nao verificado].
-
-Quatro contas usuárias não equivalem a quatro colaboradores afetados. O limite de dez colaboradores não foi demonstrado e não dispensa os bloqueios vigentes. `CLAUDE.md:251-254,262-267`
-
-**(3) Cabe em saída existente?** Lista ao DP e aviso simples não corrigem o armazenamento compartilhado. A menor cura está no escritor da conversa. `app/templates/core/_copiloto.html:142-147`, `CLAUDE.md:268-270`
-
-**(4) Depende de juiz em obra?** Não identifiquei dependência de juiz de ausência ou de cálculo. A IA-DOMINIO-POR-FERRAMENTA tem escopo de autorização das ferramentas. O defeito aqui está na persistência do histórico. `app/docs/BACKLOG.md:832`, `app/core/ia_acoes.py:24-68`. Cruzamento com outras obras vivas [nao verificado].
-
-**(5) Apetite proposto:** uma fatia, teto de duas voltas, com RED pela porta real e teste adversarial entre contas. `CLAUDE.md:21-24,277-281` [nao verificado]
-
-### Cura na origem
-
-Eliminar a persistência global de texto de `guardar()`. Vincular a conversa à sessão autenticada e ao contexto vigente de permissões, usando a autoridade do servidor. Descartar a chave antiga, inclusive para quem já perdeu acesso à IA. `app/templates/core/_copiloto.html:137-156`, `app/core/views_ia.py:94-98`, `app/colaboradores/mixins.py:322-331`
-
-| Alternativa | Cobertura e lacunas |
-|---|---|
-| Chave por conta | Separa a restauração normal entre contas. Preserva histórico após expiração, retorno da mesma conta e revogação de permissões. Abas antigas podem continuar enviando texto. `app/templates/core/_copiloto.html:141-188` |
-| Apagar no logout | Cobre a saída explícita. Deixa descobertas a expiração, abas antigas e respostas pendentes capazes de escrever novamente. `app/core/views.py:82-87`, `app/templates/core/_copiloto.html:182-190` |
-| Histórico vinculado à sessão e autorização | Cobre troca de conta, expiração e mudança de autorização, desde que leitura e envio sejam validados pelo servidor. Exige descartar o legado e barrar abas desatualizadas. `app/core/views_ia.py:74-87,881-887` |
-
-A chave antiga não contém identificação do proprietário. Seu conteúdo deve ser descartado, pois atribuí-lo à conta corrente pode reproduzir a mistura. `app/templates/core/_copiloto.html:141-146`
-
-**Censo:** `guardar()` escreve; `bolha()` e `bolhaAcao()` alimentam o escritor; `restaurar()` e `enviar()` leem; `_fio_do_pedido()` transporta o histórico recebido à mensageria. `app/templates/core/_copiloto.html:142-178,225-228`, `app/core/views_ia.py:74-87,931-933`
-
-Testes existentes que alcançam o componente: [nao verificado]
-
-- Contrato de dataset e rodapés — `app/core/tests/test_contract_copiloto_dataset.py:34,83-88,163-169`
-- RBAC e fechamento em JavaScript — `app/core/tests/test_ia_perguntar_rbac.py:175-209`
-- Smoke do envio — `app/core/tests/test_smoke_clique_ia_perguntar.py:175-203`
-- Casca administrativa — `app/core/tests/test_selo_copiloto_so_na_casca_admin.py:35-53`
-- Navegação e pautas — `app/core/tests/test_selo_volta_ao_contexto.py:370,618`, `app/pautas/tests/test_selo_janela.py:44-69`, `app/pautas/tests/test_selo_p2b_render.py:47-156`
-
-**LEI-AKITA 6:** a cura vem antes da ampliação da exposição. A abertura formal precisa registrar a medida disponível, a limitação da sonda e a reprodução pela porta real. `CLAUDE.md:24-25,169-171,257-267`
-
-LEI-AKITA: origem=app/templates/core/_copiloto.html:142, testemunha=app/colaboradores/mixins.py:322, RED=troca de conta/expiração/revogação/duas abas/chave antiga (proposto), quem-mais-le=restaurar/enviar/_fio_do_pedido, juizes novos=0, padrao=Single Source of Truth. `CLAUDE.md:62-70`, `app/docs/GLOSSARIO.md:11`
-
-## 4. Decisão do laço pelo teto
-
-| Saída | Custo e saldo |
-|---|---|
-| Pousar como está | Menor trabalho imediato. Amplia o conjunto de fatos expostos pelo histórico compartilhado. Vedado. `CLAUDE.md:166-171` |
-| Curar o copiloto dentro desta obra | Resolve a origem, mas excede teto e arquivos autorizados por x_5. `CLAUDE.md:30-31,231-234` |
-| Reduzir novamente, retirando o enriquecimento das portas do copiloto | Exige alterar `views_ia.py`, `checar_ausencia.py` e o caminho indireto do Resolver. Excede o recorte literal de x_5 e deixa essas portas com a orientação antiga. `CLAUDE.md:30-31,277-281` |
-| Encerrar a tentativa e conservar a saída administrativa existente | Não amplia a exposição. Deixa pendentes a mensagem enriquecida e a cura estrutural do histórico. `CLAUDE.md:268-270,280-283` |
-
-**DECIDIDO PELA LEI CLAUDE.md:231-234,277-283: encerrar a tentativa de redução no teto esgotado, guardar o trabalho e encaminhar a cura do copiloto como entrada própria | contestavel.**
-
-A saída existente é a recusa com orientação ao DP. O pedido original de identificar detalhadamente a ausência permanece pendente. `app/docs/BACKLOG.md:833`, `app/docs/CORTES.md:687`
-
-## 5. Ordem
-
-**Só depois da cura, para o diff enriquecido atual.** A LEI-AKITA 6 dá precedência ao bug no caminho, e o PRINCIPIO impede o pouso com bloqueio aberto. `CLAUDE.md:24-25,166-171` [nao verificado]
-
-Um pouso conjunto seria admissível com as duas entregas devidamente autorizadas e verificadas na árvore final. O contrato atual não comporta essa ampliação. `CLAUDE.md:30-33,277-281` [nao verificado]
-
-## 6. Pergunta de lei nova
-
-**Nenhuma.** O PRINCIPIO responde pelo bloqueio, a LEI-AKITA 1 e 6 pela cura, a ENTRADA-DE-OBRA pelo teto e a PARADA 3 pela decisão. `CLAUDE.md:10-12,24-25,166-171,197-206,257-283`
-
-As lacunas de medição são factuais. Permanecem [nao verificado]. `CLAUDE.md:203-206`
-
-## 27/12 06:23 · sessao a10a5a56db44 · RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 4 | commit d7cd284851b12179b5d9808f17dc0c154780d481 | proximo: encaminhar bloqueio pelo teto, bateria de selos e leitura final da junção | onde: app/templates/core/_copiloto.html:141
-
-## 1. Os três lotes
-
-**Verde por comparação textual.** Os diffs fornecidos em x_3 e x_6 mostram a restituição dos três lotes ao comportamento da base. [nao verificado]
-
-| Porta | Comportamento restituído | Onde |
-|---|---|---|
-| Aprovar | Primeira recusa, mensagem antiga do gate e contadores | `app/ponto/views.py:2370–2421` |
-| Rejeitar | Primeira recusa e contadores | `app/ponto/views.py:2425–2456` |
-| Cancelar | Primeira recusa e contadores | `app/ponto/views.py:2460–2498` |
-
-Os auxiliares `_resumo_recusas_lote` e `_detalhe_recusa_lote` desapareceram. O import de `mensagem_recusa_admin` conserva quatro consumidores na view. O RED substituto verifica as mensagens e os JSON dos três lotes. `app/ponto/views.py:26,2605,2768,2855,3048` · `app/ponto/tests/test_recusa_diz_o_que_fazer.py:84–103`
-
-A igualdade byte a byte com a base e a identidade Git da cópia estão [nao verificado]. A cópia não contém metadados Git.
-
-## 2. As portas que ficam
-
-| Porta | Origem da ausência citada | Onde |
-|---|---|---|
-| Criar | `_veta`, escolhida por `linha_que_veta` | `app/ponto/services/ausencia.py:671–677` |
-| Criar reabrindo | `_veta_r`, escolhida pela autoridade existente | `app/ponto/services/ausencia.py:616–638` |
-| Precedência | A própria linha escolhida pelo juiz | `app/ponto/precedencia.py:550–558` |
-| Editar | `_outra`, devolvida por `ausencia_sobrepoe` | `app/ponto/services/ausencia.py:850–857` |
-| Prévia | `conflito`, devolvido por `linha_que_veta` | `app/ponto/services/checar_ausencia.py:37–40` |
-| Confirmação | A exceção proveniente da criação | `app/core/views_ia.py:1017–1023` |
-| Resolver dia | A exceção proveniente da criação | `app/ponto/services/veredito_celula.py:625–633` |
-
-A constraint informa somente tipo e data comprovados pela duplicidade. `app/ponto/services/ausencia.py:90–92,775–786`
-
-### Ações indicadas
-
-- Abrir pelo número da ausência existe na pesquisa e na abertura automática do painel. `app/templates/ponto/ausencias.html:76,220–222` · `app/ponto/views.py:2222–2225`
-- Corrigir datas existe para quem possui `editar_ausencias`. `app/ponto/views.py:2105–2106` · `app/templates/ponto/partials/painel_ausencia.html:145–174`
-- Rejeitar existe para ausência aberta. Cancelar existe pela seleção individual na lista. `app/templates/ponto/partials/painel_ausencia.html:320,344–350` · `app/templates/ponto/ausencias.html:123–124,148–153`
-- Férias encaminham ao DP e à Gestão de Férias. `app/ponto/services/ausencia.py:102–103,214–225`
-
-**F1 — Fila.** Permanece a ressalva das ausências legadas vinculadas a uma raiz. O botão Rejeitar aponta para `raiz.pk`, embora sua disponibilidade seja julgada pelo estado da dependente. A existência atual dessas linhas divergentes em produção está [nao verificado]. `app/ponto/views.py:2897–2909` · `app/templates/ponto/partials/painel_ausencia.html:320,344`
-
-A reabertura explícita e a aprovação individual preservam suas recusas reais anteriores. O serviço de reabertura explícita consulta estado e motivo, e a aprovação consulta estado, documento e período. `app/ponto/services/ausencia.py:1295–1329,1584–1608`
-
-## 3. Quem recusa
-
-**Verde por leitura.** As alterações transportam o registro escolhido como atributo da exceção. Os vetos e seus códigos continuam nas mesmas condições. `app/ponto/services/ausencia.py:72–76,638,677,732,786,857` · `app/ponto/precedencia.py:95–97,550–558`
-
-- A API continua devolvendo HTTP 409 para `sobreposicao`. `app/api/views.py:1818–1836`
-- A edição conserva `X-Campo-Erro` e o mapeamento de sobreposição para `data`. `app/ponto/views.py:3033–3050`
-- Os três lotes conservam a expressão de `ok`, inclusive o caso preexistente de somente bloqueadas pelo gate. `app/ponto/views.py:2390–2392,2411–2421,2450–2456,2493–2498`
-- O Resolver conserva a condição de rollback e a contabilização dos dias recusados. `app/ponto/services/veredito_celula.py:631–634` · `app/ponto/views.py:3636–3677`
-
-Execução da bateria de selos e regressão contra a main atual [nao verificado].
-
-## 4. Sem `ver_ausencias`
-
-**Equivalência na resposta direta das portas.**
-
-| Porta | Frase anterior preservada | Onde |
-|---|---|---|
-| Criar | Sim | `app/ponto/services/ausencia.py:84–88,674–677` |
-| Editar | Sim | `app/ponto/services/ausencia.py:854–857` |
-| Reabrir | Sim | `app/ponto/services/ausencia.py:635–638` |
-| Aprovar individual | Sim | `app/ponto/views.py:2806–2807,2855` |
-| Prévia | Sim | `app/ponto/services/ausencia.py:84–87` |
-| Confirmação | Sim | `app/core/views_ia.py:1021–1023` |
-| Resolver | Sim | `app/ponto/services/veredito_celula.py:631` |
-
-A sonda x_8 informa 745 contas ativas, 26 com as permissões examinadas e zero dessas sem `ver_ausencias`. A conferência independente e a distribuição das demais permissões estão [nao verificado].
-
-**O consumidor persistente do copiloto permite contornar essa proteção**, conforme o bloqueio da seção seguinte.
-
-## 5. Quem lê o texto
-
-### B1 — Bloqueio por exposição dos fatos no histórico do copiloto
-
-Existe um caminho concreto pelo qual o novo texto administrativo pode ser exibido a quem perdeu a permissão ou entrou com outra conta no mesmo navegador e origem.
-
-1. A prévia ou confirmação devolve número, período, situação e presença de documento. `app/core/views_ia.py:960–963,1021–1023` · `app/ponto/services/ausencia.py:94–107`
-2. O navegador recebe `d.resposta` e grava a conversa em `localStorage`, na chave fixa `hxIaFio`, compartilhada entre contas. `app/templates/core/_copiloto.html:141–146,158–166,188`
-3. A saída da conta executa logout e redireciona para o login. `app/core/views.py:82–87`
-4. A porta de permissões permite retirar `rbac_ver_ausencias` conservando outras ações. O copiloto continua disponível com qualquer ação de leitura mapeada. `app/core/views_quadro.py:22–45` · `app/core/ia_acoes.py:24–48,64–68`
-5. Ao carregar novamente o copiloto, `restaurar()` lê o histórico e exibe integralmente as mensagens armazenadas, sem consultar a permissão sobre aquela ausência. `app/templates/core/_copiloto.html:153–166,204–205`
-
-A persistência compartilhada precede a obra. O número, o período completo, o estado e a informação documental acrescentados nesta obra passam agora por esse leitor. A ocorrência efetiva em navegadores de produção está [nao verificado].
-
-O caminho tem produtor, armazenamento, porta de alteração de permissões e leitor concretos.
-
-### Demais consumidores
-
-| Consumidor | Comportamento | Onde |
-|---|---|---|
-| Criação | Exibe mensagem recebida | `app/templates/ponto/lancar_ausencia.html:7–9` |
-| Edição | Lê mensagem, tipo e campo culpado | `app/templates/ponto/ausencias.html:270–280` |
-| Lotes | Leem `msg` e `ok` | `app/templates/ponto/ausencias.html:318–322` |
-| API | Código de máquina, com fallback antigo por substring | `app/api/views.py:1824–1836` |
-| PWA | Consome `str(e)` | `app/ponto/views.py:2721–2723` |
-| Push da API | Consome a frase antiga e deduplica pelo código | `app/api/views.py:1919–1928` |
-| Log de recusas | Registra o texto enriquecido, contador por porta, data e usuário | `app/core/respostas.py:164–166,199–201` · `app/core/recusa_critica.py:80–84,108–123` |
-| Declaração de falta | Transporta a recusa do Resolver | `app/ponto/services/declarar_dia.py:245–248,277–279` |
-
-Outros consumidores externos e scripts de produção [nao verificado].
-
-## 6. Segunda regra
-
-**Verde.** O formatador consulta as autoridades existentes. [nao verificado]
-
-- Sobreposição e absolvição por `ausencias_sobrepostas` e `linha_que_veta`. `app/ponto/turnos.py:2946–2994` · `app/ponto/precedencia.py:170–182`
-- Situação aberta por `esta_aberta`. `app/ponto/models.py:716–725`
-- Permissões por `tem_acao`. `app/colaboradores/mixins.py:322–331`
-- Período aberto e documento por atributos da ausência. `app/ponto/services/ausencia.py:94–100`
-
-**F3 — Fila.** A leitura tardia de `documento_referencia` continua merecendo demonstração após rollback. A criação oferece um savepoint externo ao lançamento, e a confirmação formata antes de marcar seu rollback. O caminho ordinário está coerente por leitura. `app/ponto/services/ausencia.py:534–555,98` · `app/core/views_ia.py:1015–1023`
-
-**F4 — Fila.** O conselho antigo de confirmar aprovação continua presente no gate individual e voltou ao lote pela redução autorizada. A confirmação ainda carece do respectivo campo no formulário. `app/ponto/services/ausencia.py:978–996` · `app/ponto/views.py:2414,2791` · `app/templates/ponto/partials/painel_ausencia.html:322–336`
-
-## 7. Testes [nao verificado]
-
-| Decisão | RED correspondente |
-|---|---|
-| Criação e rótulo vigente | `app/ponto/tests/test_recusa_diz_o_que_fazer.py:46–55` |
-| Identificação do verdadeiro veto | `app/ponto/tests/test_recusa_diz_o_que_fazer.py:57–69` |
-| Edição e campo culpado | `app/ponto/tests/test_aus_salvar_erro.py:59–72` |
-| Reabertura pela criação | `app/ponto/tests/test_recusa_diz_o_que_fazer.py:71–82` |
-| Prévia e confirmação | `app/ponto/tests/test_recusa_diz_o_que_fazer.py:105–113` |
-| Permissão e API | `app/ponto/tests/test_recusa_diz_o_que_fazer.py:115–162` |
-| Período aberto e documento referenciado | `app/ponto/tests/test_recusa_diz_o_que_fazer.py:164–173` |
-| Constraint | `app/ponto/tests/test_recusa_diz_o_que_fazer.py:175–181` |
-| Resolver | `app/ponto/tests/test_veredito_view.py:61–79` |
-| Restituição dos lotes | `app/ponto/tests/test_recusa_diz_o_que_fazer.py:84–103` |
-
-O placar x_5 informa a queda dos defeitos correspondentes e baterias de 162 e 450 testes verdes. A execução independente está [nao verificado]. [nao verificado]
-
-A retirada dos testes dos lotes eliminou verificações específicas dos detalhes introduzidos naquela versão. As verificações de não gravação, preservação do campo culpado, contagem e registro da recusa continuam presentes. `app/colaboradores/tests/test_lote3_c6_recusa_nada_gravado.py:118–122` · `app/ponto/tests/test_aus_salvar_erro.py:59–72` · `app/ponto/tests/test_aviso_abono_portas_f2.py:447–466`
-
-**F5 — Fila.** Faltam REDs específicos para o conselho de férias e para o leitor com `ver_ausencias` sem `editar_ausencias`. A reabertura explícita está coberta mediante exceção simulada. `app/ponto/services/ausencia.py:102–105` · `app/ponto/tests/test_recusa_diz_o_que_fazer.py:75–80,115–141`
-
-O RED da proteção por permissão verifica a resposta direta. O histórico persistente descoberto no B1 carece de RED próprio. `app/ponto/tests/test_recusa_diz_o_que_fazer.py:115–141` · `app/templates/core/_copiloto.html:141–166`
-
-## 8. O bloqueio é da mesma classe do B3 anterior?
-
-**Não.**
-
-Trecho do laudo anterior, x_7:
-
-> A mensagem manda abrir a ausência para confirmar, mas o formulário disponível não envia a confirmação que o gate exige.
-
-Trecho deste laudo:
-
-> O histórico persistente do copiloto pode exibir os fatos administrativos da ausência depois da perda da permissão de leitura.
-
-`app/templates/core/_copiloto.html:141–166,204–205` · `app/core/views_quadro.py:43–45`
-
-O bloqueio atual é da classe de exposição de dados, correspondente ao B1 anterior, por outro leitor.
-
-## Próximo
-
-Encaminhar o bloqueio conforme o teto já esgotado. A bateria de selos e a leitura final da junção com CENTRAL-DE-ACAO-GAVETA permanecem pendentes [nao verificado].
-
-Fila de quatro itens: F1, F3, F4 e F5.
-
-_7405 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7410 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
