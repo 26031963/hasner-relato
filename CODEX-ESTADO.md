@@ -1,7 +1,99 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 00:48** · publicado em **27/12/2026 00:52** (UTC-3)
+> Ultima resposta processada: **27/12/2026 00:57** · publicado em **27/12/2026 00:59** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 00:57 · sessao 46fd55d28be4 · FOLHA-GESTAO-ETAPA-2 · censo · origem=Code
+
+RESUMO: achado | perguntas de lei 0 | proximo: abrir os RED da A1 na copia | onde: app/folha/retrato_folha.py:1077
+
+<<<BRIEF
+BASE: @H@
+COPIA: @W@ (HEAD = BASE, limpa)
+PAPEL: construir
+OBRA: FOLHA-GESTAO-ETAPA-2, parte A, fatia A1 — Recolher e abrir.
+APETITE: uma passada de construtor. Duas voltas depois da primeira leitura do verificador. Bloqueio na segunda encerra.
+
+ARQUIVOS: app/folha/views_gestao.py, app/folha/retrato_folha.py, app/folha/urls.py, app/templates/folha/gestao.html, app/templates/folha/_gestao_lista.html, app/templates/folha/_gestao_parcial.html, app/templates/folha/_gestao_barra.html, app/folha/tests/test_gestao_folha.py, app/folha/tests/test_smoke_gestao_folha.py
+
+CASO-DE-ORIGEM:
+
+- Abro `/folha/gestao/` na competência, vejo os motivos fechados com o número de pessoas, clico em HE, vejo uma linha por pessoa, abro a seta de uma, vejo seus dias e o que falta. Clico no nome e abre a gaveta atual. A1 termina aí. (app/docs/CORTES.md:2214)
+- Impacto declarado por Ronald na leitura de 25/12: 581 colaboradores, 0 minutos, nenhuma competência com dinheiro alterado pela parte A. Capacidade pedida de 5.000 pessoas. (app/docs/CORTES.md:2214)
+- x_1 manda no produto. x_2, item (3), autoriza construir já em cópia da main, na vaga prevista, preservando a espera de pouso pela GAVETA, LISTA e registro do ESMERIL. A PILHA se junta por cima da FOLHA nos arquivos comuns. Registro de x_2 na árvore [nao verificado]. [nao verificado]
+- Rito de mão única, RED antes, verificador, suite inteira pela sessão, mutantes e leitura final por opus. (CLAUDE.md:163, CLAUDE.md:175, app/docs/CORTES.md:2214)
+
+decisoes:
+
+- **D1 — Padrão.** `CQRS com projecoes reconstruiveis`, preservando a `fonte unica`. A Folha continua sendo leitora do retrato publicado. A apresentação recolhida, a paginação e a expansão são operações sobre essa projeção. Juízes novos = 0. (app/docs/GLOSSARIO.md:11, app/docs/GLOSSARIO.md:25, app/docs/LEIS.md:146)
+
+- **D2 — Autoridade dos números.** Toda porta pergunta uma vez a `_recorte_da_barra` da requisição. Reutilizar `recortar`, `ordenar`, `MOTIVOS_DA_GESTAO` e `quadros_da_gestao`. Cabeçalho de motivo e pílula usam a mesma partição e o mesmo número, antes de paginar. Os três baldes continuam iguais aos do Fechamento para empresa, competência e filtro universal. (app/folha/views_retrato.py:132, app/folha/views_retrato.py:233, app/folha/retrato_folha.py:749, app/folha/retrato_folha.py:881, app/folha/retrato_folha.py:1034)
+
+- **D3 — Cura das pílulas.** Em `pilula_de_motivo`, ao construir o estado ligado de motivo inativo partindo de balde que exclui bloqueados, substituir esse `f` por `bloqueado`. O número e o endereço saem do mesmo estado. A pílula ativa conserva a semântica de desligar. Preservar a seleção explícita da URL, inclusive combinações vazias. A mudança fica em `quadros_da_gestao`. Com Entram ou Rescisão escolhido, os motivos continuam disponíveis e sua soma continua igual a Falta resolver quando inexiste seleção de motivo, responsável ou saldo. (app/folha/retrato_folha.py:542, app/folha/retrato_folha.py:899, app/folha/retrato_folha.py:1077)
+
+- **D4 — Estado fechado.** Sem `tipo`, busca ou balde de lista direta, mostrar os cabeçalhos dos motivos aplicáveis, inicialmente recolhidos. Cada cabeçalho apresenta o número da pílula. Motivo zerado continua omitido, salvo o filtro ativo. A seleção de Falta resolver, responsável ou saldo isoladamente conserva esta apresentação agrupada. (app/docs/CORTES.md:2214, app/folha/retrato_folha.py:1066)
+
+- **D5 — Estado motivo aberto.** A expansão de um cabeçalho é apresentação. Usar `aberto` com chave estável já pertencente a `MOTIVOS_DA_GESTAO`, por exemplo `aberto=hora_extra`. Recortar o motivo sobre o recorte corrente com os tipos do mapa e paginar antes de projetar pessoas. Um motivo manual aberto por vez. Recolher remove `aberto`, `pagina` e `pessoa`. Clicar na pílula de motivo continua sendo o filtro real `tipo`, que abre automaticamente a lista. (app/folha/retrato_folha.py:749, app/folha/retrato_folha.py:1034, app/folha/retrato_folha.py:1077)
+
+- **D6 — Estado pessoa fechada ou aberta.** Cada pessoa da página ganha uma linha com nome, posto, escala, responsável, LED e Dias. A escala aparece junto ao posto, consumindo `_escala`, pois a coluna própria está pedida na A2. Preservar o nome como clique independente para `colaboradores:painel_colaborador`, com `mes`, `ano` e permissão `ver_cadastro`. A seta abre apenas os detalhes da pessoa elegível na página. Uma pessoa detalhada por vez. Reutilizar `motivos_diarios`, `rotulo_do_motivo` e `detalhe_do_motivo`. Dia sem dado continua vazio na coluna. Onde não houver pares diários visíveis, mostrar o texto disponível do motivo. Quem entra sem detalhe disponível dispensa seta. (app/folha/views_gestao.py:27, app/folha/views_retrato.py:116, app/folha/retrato_folha.py:91, app/folha/retrato_folha.py:103, app/templates/folha/_gestao_lista.html:9, app/colaboradores/views.py:1144)
+
+- **D7 — Estado página N.** Usar `Paginator(..., 50).get_page(...)`, como a Resolver, sobre as linhas ordenadas. Anterior e próxima mantêm recorte e motivo aberto, fecham o detalhe individual e mudam somente a página. O total pertence ao conjunto inteiro. Com 5.000 pessoas num motivo são 100 páginas, no máximo 50 linhas resumidas por página. (app/chamados/views_resolver.py:96, app/folha/retrato_folha.py:881)
+
+- **D8 — Estados de filtro e busca.** Preservar empresa, mês, ano, `f`, `tipo`, `dono`, `saldo` e o filtro universal. Mudança de recorte reinicia a paginação e remove expansões manuais. Qualquer `tipo` explícito abre a lista paginada do subconjunto efetivamente selecionado, inclusive `tipo=escala` e `tipo=folga`. Com `q` preenchido, abrir diretamente as pessoas encontradas pelo filtro existente, inclusive dos demais baldes quando pertencem ao recorte. Limpar a busca volta à apresentação determinada pelos filtros restantes. Manter o campo de busca e seu foco fora da região substituída. (app/folha/retrato_folha.py:714, app/folha/tests/test_gestao_folha.py:146, app/core/filtro.py:159, app/templates/core/_filtro_campos.html:106, app/templates/core/_filtro_universal.html:5)
+
+- **D9 — Estado período.** `de_data` e `ate_data` continuam parâmetros de contagem de dias. Reiniciar página e detalhe ao alterar a janela. Os pares exibidos respeitam a janela. A pessoa permanece no universo da competência. Com saldo explícito, conservar a combinação vigente entre o saldo recortado e os demais filtros. Sem dias na janela, a coluna fica vazia e o detalhe conserva o texto do motivo. (app/folha/views_retrato.py:223, app/folha/retrato_folha.py:103, app/folha/retrato_folha.py:1534)
+
+- **D10 — Estados Entram e Rescisão.** Clique nas pílulas `f=entram` ou `f=modulo_proprio` abre a lista direta por pessoa, paginada. A troca de balde limpa os três eixos subordinados, pela regra de `_alterna`. Clicar novamente no balde ativo desliga-o e devolve o estado agrupado, salvo busca vigente. Endereços com vários baldes preservam a combinação aceita por `recortar` e apresentam diretamente seu recorte paginado. (app/folha/retrato_folha.py:126, app/folha/retrato_folha.py:749, app/folha/retrato_folha.py:914)
+
+- **D11 — Portas e endereço canônico.** Acrescentar duas portas GET em `views_gestao.py` e `urls.py`.
+  - `/folha/gestao/motivo/`, nome `gestao_motivo`, com `aberto` e `pagina`.
+  - `/folha/gestao/pessoa/<int:colab>/`, nome `gestao_pessoa`, com o estado do motivo e página.
+  - Ambas recebem `empresa, mes, ano, f, tipo, dono, saldo, de, ate, de_data, ate_data, praca, posto, escala, estado, q, comp`, pelos leitores existentes. Conservar `app=1` quando necessário à casca.
+  - Ambas usam `require_GET`, `login_required`, `never_cache` e `_exige_acesso`. Usuário autenticado sem qualquer uma das duas permissões recebe 404. Pedido de pessoa fora da página e do recorte recebe 404, ainda que o identificador exista.
+  - O documento navegável continua `/folha/gestao/`, com `aberto`, `pagina` e `pessoa` como parâmetros de apresentação. GET direto das portas de fragmento redireciona ao documento correspondente, depois das guardas. Fragmentos são resposta de pedido HTMX. A rota principal com `parcial=1` aberta diretamente serve a casca inteira ou redireciona ao endereço canônico. Pedido de restauração de histórico recebe documento completo.
+  - Reutilizar `_gestao_parcial.html` e o contexto comum. Os endereços dos filtros, das pílulas, das setas de competência e do PDF continuam tendo como origem a tela principal. `rec['url']` atualmente depende de `request.path`, portanto cuidar expressamente disso nas portas novas. (app/folha/views_gestao.py:21, app/folha/views_gestao.py:52, app/folha/views_retrato.py:241, app/folha/views_retrato.py:258, app/folha/urls.py:8, app/templates/folha/_gestao_parcial.html:1)
+
+- **D12 — Voltar, avançar, recorte vazio e retrato.** Estado navegável representado no endereço canônico. Usar histórico da navegação ou `HX-Push-Url` para o endereço da tela, sem `parcial=1` nem endereço interno de fragmento. Voltar/avançar restaura filtros, motivo, página e pessoa, consultando o retrato vigente quando houver recarga. Sanitizar página pela porta do paginator. Recorte sem pessoas mostra a mensagem de lista vazia. Retrato ausente mostra o aviso próprio. Retrato velho continua mostrando exclusivamente a foto gravada, com o aviso de frescor existente. (app/folha/views_retrato.py:210, app/folha/retrato_folha.py:1606, app/templates/folha/_gestao_lista.html:1, app/templates/folha/_gestao_lista.html:16, app/templates/folha/_gestao_barra.html:6)
+
+- **D13 — PDF integral.** `pdf_href` continua usando `qs_do_recorte(rec['bq'], rec['grupos'])`. Expansão manual, página e pessoa aberta são apresentação. O PDF sem filtros traz também Entram e Rescisão. Pílula de motivo selecionada filtra o PDF como hoje. Preservar a auditoria e o vocabulário atual nesta fatia. (app/folha/views_gestao.py:59, app/folha/views_gestao.py:68, app/folha/views_retrato.py:416, app/folha/views_retrato.py:451)
+
+- **D14 — Custo.** Separar `_linha` em projeção resumida e montagem do detalhe individual. A tela fechada faz zero projeções de pessoa e zero chamadas a `motivos_diarios`. A abertura de motivo projeta somente a página. A pessoa aberta acrescenta somente seu detalhe. O JSON integral, cadastro em lote, filtro, período, ordenação e contadores continuam necessários. Com 5.000 pessoas, o custo de HTML inicial passa de até 5.000 linhas mais seus detalhes para os cabeçalhos de até seis motivos. O custo SQL permanece independente da quantidade de pessoas na mesma empresa e competência. (app/folha/models.py:383, app/folha/views_retrato.py:89, app/folha/views_retrato.py:201, app/folha/views_gestao.py:66)
+
+- **D15 — Cascas e componentes.** A Folha hoje estende literalmente `base.html`. Para provar as duas cascas pela porta real, usar `base_tpl` da autoridade existente no template próprio da Folha, preservando o porteiro da tela. Ambas as cascas já incluem a gaveta genérica. Usar filtro, LED, botão PDF e padrões de carregamento da casa. (app/templates/folha/gestao.html:1, app/core/context_processors.py:194, app/templates/base.html:416, app/templates/base_app.html:154, app/docs/LEIS-UI.md:56)
+
+- **D16 — Lote.** A1 cabe numa passada revisável, nos nove arquivos declarados. O primeiro e único lote entrega o caminho completo da tela, as portas e os testes abaixo. As duas voltas são o teto de correção da fatia, definido no aval. (app/docs/CORTES.md:2214, CLAUDE.md:277)
+
+RED — escrever antes do código, em `app/folha/tests/test_gestao_folha.py`, salvo o smoke. Usar a montagem de `BaseGestao`, com data fixa e retratos gravados. Os resultados esperados vêm primeiro das regras D1–D16.
+
+- **R1 — Fechada e números (D1, D2, D4).** Cadastro da `BaseGestao`: dez bloqueados, três aptos, uma rescisão e outra empresa. Abrir sem escolha. Números 10/3/1, seis motivos com 1/3/3/1/1/1, zero linhas `data-pessoa` e zero detalhes. Comparar os três baldes com o Fechamento, em cada empresa, todas e recorte de praça. Na BASE já aparecem pessoas e detalhes. Mutante: projetar `_vis` antes da expansão. (app/folha/tests/test_gestao_folha.py:34, app/folha/tests/test_gestao_folha.py:112, app/folha/views_gestao.py:66)
+
+- **R2 — Motivo aberto e fechado (D4, D5).** Duas pessoas HE e uma de Batida. Abrir o cabeçalho HE. Duas pessoas, motivo com número 2 igual à pílula, nenhuma data desenhada, filtro `tipo` continua ausente. Recolher devolve zero pessoas. Na BASE inexiste expansão do cabeçalho. Mutante: abrir todos os motivos ou mudar `tipo` pela expansão manual. (app/folha/retrato_folha.py:1034, app/templates/folha/_gestao_lista.html:8)
+
+- **R3 — Um tipo e busca (D8).** Escala, folga e sem escala em pessoas diferentes, mais duas pessoas cujo nome coincide, de baldes diferentes. Abrir `?tipo=folga`: somente a pessoa de folga, automaticamente visível, sem acender a pílula que representa os três tipos. Repetir com `tipo=escala` e o endereço com todos os três tipos. Buscar pelo nome: somente os achados do recorte, diretamente em linhas, detalhes fechados. Limpar volta aos grupos quando inexiste outra escolha. Na BASE o subconjunto já é correto, mas os detalhes chegam abertos e limpar materializa todas as pessoas. Mutante: ampliar `tipo=folga` ao motivo inteiro. (app/folha/tests/test_gestao_folha.py:146, app/core/filtro.py:200, app/folha/views_gestao.py:27)
+
+- **R4 — Linha e detalhe (D6).** Pessoa com posto e escala ativa, dois pares diários de motivos diferentes; outra HE com detalhe agregado; cadastro com código inválido sem dias; rescisão. Abrir motivo, conferir nome, posto, escala, responsável e dias. Abrir uma seta: somente os pares dessa pessoa, incluindo datas e textos gravados. Fechar, abrir Cadastro e conferir o texto e código gravados, Dias vazio. Conferir HE sem pares e texto da rescisão. Na BASE há detalhes antecipados e a escala não aparece. Mutantes: montar detalhe das 50 pessoas, trocar pares de uma pessoa por outra, escrever zero quando `dias=None`. (app/folha/tests/test_gestao_folha.py:170, app/folha/tests/test_gestao_folha.py:184, app/folha/retrato_folha.py:91, app/folha/views_retrato.py:122)
+
+- **R5 — Período (D9).** Pessoa com pendências em 02/09 e 07/09. Selecionar intervalo até 03/09, abrir a seta: mesma pessoa, Dias = 1, detalhe somente de 02/09. Intervalo sem nenhum dos dois dias: pessoa permanece, Dias vazio, texto sem datas. Remover período recupera ambos os dias. Se saldo estiver aceso, comparar seu recorte com o Fechamento. Na BASE não existe o estado de detalhe aberto sob demanda. Mutante: filtrar pessoas pelo período ou exibir dias de fora da janela. (app/folha/tests/test_gestao_folha.py:52, app/folha/retrato_folha.py:103, app/folha/retrato_folha.py:1554)
+
+- **R6 — Baldes e cura das pílulas (D3, D10).** Montagem de R1. Clicar Entram: três linhas diretas e motivos ainda somando 10. Clicar Rescisão: uma linha direta e motivos ainda somando 10. De cada balde clicar HE: abrir exatamente a quantidade anunciada no estado de bloqueados. Desligar o motivo e o balde pelos endereços oferecidos. Na BASE as pílulas de motivo desaparecem nos dois baldes. Mutante: conservar `f=entram` ou `f=modulo_proprio` no estado ligado de HE. (app/folha/retrato_folha.py:1077, app/folha/tests/test_gestao_folha.py:123)
+
+- **R7 — Paginação (D7).** Retrato de teste com 5.000 identificadores distintos no mesmo motivo. Abrir motivo, percorrer primeira, segunda e última página, voltar à anterior. Cada página tem os IDs esperados pelo `ordenar`, sem perda nem repetição; número integral = 5.000, 100 páginas. Conferir divisão completa dos IDs e aplicar a mesma prova a Entram, Rescisão e busca com 51 pessoas. Na BASE toda a lista é projetada. Mutante: paginar antes de recortar ou repetir a fatia da primeira página. (app/folha/views_gestao.py:66, app/chamados/views_resolver.py:96)
+
+- **R8 — Filtros cumulativos (D2, D8).** Duas empresas, postos, praças, escalas, responsáveis, motivos e nomes distintos. Abrir motivo e página 2; alterar empresa, praça, posto, escala, responsável e busca, um por vez. As escolhas restantes persistem, página volta a 1, detalhe fecha, contador e PDF acompanham o recorte. Clicar limpar guarda competência, empresa e pílulas. Na BASE faltam página e estados de expansão. Mutante: perder praça, período ou pílula ao montar o próximo endereço. (app/folha/views_retrato.py:242, app/folha/views_retrato.py:258, app/templates/core/_filtro_ativos.html:17)
+
+- **R9 — Permissões e pertencimento (D11).** Usuários sem permissões, com cada uma isolada, com ambas e sem login. Pedir tela e ambas as portas, direto e via HTMX. Autenticados sem as duas recebem 404; POST recebe 405; sem login segue à entrada. Com ambas, pedir detalhe de ID pertencente a outra empresa, motivo, busca ou página: 404. Com ambas e sem `ver_cadastro`, a linha e sua expansão são legíveis, o nome não oferece abertura de gaveta. Na BASE faltam as portas. Mutantes: esquecer uma permissão ou localizar pessoa globalmente pelo PK. (app/folha/tests/test_gestao_folha.py:89, app/folha/tests/test_gestao_folha.py:98, app/folha/tests/test_gestao_folha.py:235)
+
+- **R10 — Endereço e volta (D11, D12).** Empresa e competência explícitas, motivo com 51 pessoas, página 2 e uma pessoa aberta. Abrir diretamente o endereço canônico e ambos os endereços novos; os últimos chegam ao mesmo documento inteiro. Pedir `parcial=1` sem cabeçalho HTMX e simular `HX-History-Restore-Request`: casca inteira. Pedido HTMX normal devolve apenas a região esperada e o endereço canônico de histórico. Na BASE `parcial=1` sozinho produz fragmento sem casca. Mutantes: usar `request.path` da porta de fragmento como origem ou gravar `parcial=1` no histórico. (app/folha/views_gestao.py:61, app/folha/views_retrato.py:241)
+
+- **R11 — Vazio, velho e ausente (D12).** Retrato gravado com zero linhas, filtro que produz vazio e competência sem retrato. Conferir mensagens distintas e nenhuma pessoa projetada. Retrato velho com duas pessoas conhecidas: abrir motivo e uma pessoa, conservar seus fatos e o aviso de frescor. Na BASE o aviso existe, mas os detalhes das pessoas do retrato velho já chegam montados. Mutantes: omitir o aviso na resposta parcial ou consultar a classificação ao faltar retrato. (app/folha/tests/test_gestao_folha.py:196, app/folha/tests/test_gestao_folha.py:213, app/templates/folha/_gestao_lista.html:1)
+
+- **R12 — PDF (D13).** Retrato com mais de 50 bloqueados, aptos e rescisões. Comparar `pdf_href` antes da expansão, na segunda página e com uma pessoa aberta: endereço e conjunto auditado de pessoas iguais para o mesmo recorte. Sem filtro, todos os baldes; com `tipo`, somente os pertencentes. Conferir o registro auditável, além do link. Na BASE inexiste página 2 ou expansão individual. Mutante: incorporar página, pessoa ou `aberto` ao filtro do PDF. (app/folha/views_retrato.py:416, app/folha/views_retrato.py:451, app/folha/tests/test_retrato_pdf.py:108)
+
+- **R13 — Custo de projeção (D14).** Retrato com 5.000 pessoas. Instrumentar a função real de projeção de linha e os leitores de detalhe com `mock`, mantendo suas implementações reais. Abrir tela sem filtros: zero chamadas de projeção e detalhe, zero linhas de pessoa no HTML. Abrir motivo: exatamente 50 projeções, zero detalhes. Abrir uma pessoa: detalhe exatamente dessa pessoa. Repetir com 51 pessoas para provar que a última página projeta somente uma. Na BASE `_linha` é chamada para todo `_vis` e chama `motivos_diarios`. Mutante: projetar antes do paginator ou ocultar detalhes já montados por CSS. (app/folha/views_gestao.py:27, app/folha/views_gestao.py:66)
+
+- **R14 — Custo SQL e leitura (D2, D14).** Mesma empresa, competência, usuário e preferência já estabelecida. Com `CaptureQueriesContext`, comparar abertura de motivo com uma e 50 pessoas na página, misturando postos e escalas, e repetir em todas as empresas. Exigir igualdade de consultas para a mesma quantidade de empresas e competências. Comparar também tela fechada com uma e 5.000 pessoas. Guardas existentes contra `classif
+
+[truncado em 20000 de 29257 caracteres]
 
 ## 27/12 00:48 · sessao ffdecebbd501 · CENTRAL-DE-ACAO-LISTA · verificador · origem=Code
 
@@ -1285,14 +1377,4 @@ ITENS: 1 verde | 2 verde | 3 verde | 4 vermelho | 5 verde [nao verificado]
 
 - Junção definitiva, seleção efetiva da inteira, recibos, disponibilidade das pistas, estado da VM e execução dos portões. [nao verificado]
 
-## 26/12 22:45 · sessao 027f6b0c5282 · - · - · origem=Ronald (tmux)
-
-App/ponto/services/fechamento.py:1395 e 2270 permitem capturar o mensal devido com `somente_leitura=True`, `calcular_devido=True` e todos os argumentos da lavra real disponíveis no chamador.
-
-A lavra `dia_pago.lavrar` constrói as linhas financeiras diárias e de ajuste antes da única fronteira de persistência, `delete` e `bulk_create`. Interceptar ambas exclusivamente para `DiaPago` permite medir os objetos completos sem escrever. App/ponto/services/dia_pago.py:147-194,355-383.
-
-O controle pode elevar em memória `TOLERANCIA_HE_MIN_DIA` para `10**9`, valor consumido pelo motor. App/ponto/motor_calculo_v2.py:51,3294,3574,3602,3856. Sua efetividade na sombra permanece [nao verificado].
-
-As sugestões de implementação e respectivas referências foram encaminhadas ao agente principal.
-
-_7269 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7270 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

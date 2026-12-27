@@ -1,5 +1,5 @@
-ESPERANDO: CENTRAL-DE-ACAO-GAVETA comboio f8b6067f2 (gaveta, largura e registro), suite inteira | pid=1220730 | arquivo=logs/CENTRAL-DE-ACAO-GAVETA/p23/volta/r.rc
-AVISO: CLEAR devido desde 23:56
+ESPERANDO: CENTRAL-DE-ACAO-GAVETA comboio f8b6067f2 (gaveta, largura e registro), suite inteira de novo, na pista3 | pid=1348494 | arquivo=logs/CENTRAL-DE-ACAO-GAVETA/p23/volta/r.rc
+RESPONDIDA por Ronald (00:56 27/12, /clear feito e "segue", retomada pelo HANDOFF-SESSAO.md): antes: AVISO: CLEAR devido desde 23:56
 
 AVISO AO RONALD (21:54 26/12): o conserto do exame noturno ENCERROU sem subir, como o seu aval mandava. A releitura aprovou os dois primeiros consertos e bloqueou no prazo: a leitura das noites antigas nao tem corte proprio, e pela conta dela 421 s ali passariam dos 32 min; medido agora, as 94 noites guardadas se leem em 0,024 s. O codigo esta guardado, e o exame segue sem relatorio de madrugada.
 
@@ -19664,6 +19664,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**27/12 00:57:28 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:7d1c157b70 (595 car., na trilha privada)
+
 **27/12 00:46:39 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:70a9a704f4 (3766 car., na trilha privada)
 
 **27/12 00:14:32 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:57214c8a1f (4718 car., na trilha privada)
@@ -24732,3 +24734,9 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 00:50 FOLHA-GESTAO-ETAPA-2 parte A espera a vaga: a primeira que fechar, da CENTRAL-DE-ACAO-LISTA ou da SMOKE-NAVEGADOR-NAO-FECHA, salvo conserto do lote 5 da GESTAO-DE-CAMPO-PAGINA-UNICA, que tem a vaga dele. O brief da A1 sai enquanto isso
 - 00:52 DESPACHO FOLHA-GESTAO-ETAPA-2 parte A: brief da A1 (padrao, estados e transicoes, cruzamento com as obras em voo, lotes) -> Codex censo, em logs/FOLHA-GESTAO-ETAPA-2/brief_a1
 - 00:52 GESTAO-DE-CAMPO-PAGINA-UNICA l5/r1: 285 de 286 testes de servidor verdes; o que caiu pede uma praca sem posto, que pela regra nova abre Todas as pracas. Conserto so de teste no construtor_l5b, na 1a vaga que abrir
+- 00:59 colhido CENTRAL-DE-ACAO-GAVETA p23/volta/parada_5/r.rc (00:57 rc=1): em f8b6067f2, 1 vermelho em 22.295 testes, test_a_pressa_nao_troca_a_lista_nem_a_gaveta_e_grava_uma_vez: o navegador parou 120 s na pista 2, sem resultado errado de tela. A rodada de 00:14, sem a largura, tinha passado inteira na mesma tela
+- 00:59 colhido CENTRAL-DE-ACAO-GAVETA p23/verif/parada_6/r.rc (00:57 rc=3): nao largou porque a suite nao estava verde; rearmada
+- 00:59 CENTRAL-DE-ACAO-GAVETA: suite inteira rearmada na mesma arvore; larga quando a volta da EC141 e o recorte do lote 5 sairem da pista3, ou as 01:25 onde houver vaga. Ao lado, p23/volta_compara roda o teste que parou com a largura e sem ela. A bateria so abre depois do ensaio, entao a repeticao nao atrasa o pouso
+- 00:59 colhido FOLHA-GESTAO-ETAPA-2 brief_a1/r.rc (00:57 rc=0): brief da A1 com 0 perguntas de lei, 9 arquivos e 15 testes a escrever antes do codigo; amostra conferida em views_gestao.py, retrato_folha.py::quadros_da_gestao, _alterna e gestao.html
+- 00:59 DECIDIDO PELA PARADA 5 (tecnica): a A1 sai em duas chamadas do construtor, codigo com os testes de servidor e depois o navegador, porque uma chamada so tem 32 min. Mesmo contrato, mesmo teto | contestavel
+- 00:59 FOLHA-GESTAO-ETAPA-2 construtor_a1 armado: abre na 1a vaga depois da do conserto do lote 5 da GESTAO-DE-CAMPO-PAGINA-UNICA
