@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 27/12/2026 18:48:39.** Transcript: `77a5f045-c17d-4e91-9093-b0797b56b338.jsonl` (1.0 MB). Acoes na janela: **22**.
+**Medido em 27/12/2026 18:54:09.** Transcript: `77a5f045-c17d-4e91-9093-b0797b56b338.jsonl` (1.0 MB). Acoes na janela: **24**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 18:49:20 | Bash |  | `tail -5 /tmp/claude-1001/-home-ronald-saas-hasner/af21eb55-7084-4f5a-bb42-4c260fe26c41/tasks/b90phcl7x.output \| cut -c1-300; date; uptime` |
+| 18:49:19 | Bash | Espera o veredito da bateria de selos do registro | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]; echo "= ...` |
 | 18:44:09 | Bash |  | `tail -5 /tmp/claude-1001/-home-ronald-saas-hasner/af21eb55-7084-4f5a-bb42-4c260fe26c41/tasks/bqgfkuauw.output \| cut -c1-300; date; ps -o pid,etime,args --ppid $(pgrep -f 'volta_intermediaria.sh --somente-host' \| head -1) \| cut -c1-160` |
 | 18:44:08 | Bash | Espera o veredito da bateria de selos do registro | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]; echo "= ...` |
 | 18:39:03 | Bash |  | `tail -7 /tmp/claude-1001/-home-ronald-saas-hasner/af21eb55-7084-4f5a-bb42-4c260fe26c41/tasks/b42s0plue.output \| cut -c1-300; date; uptime` |
