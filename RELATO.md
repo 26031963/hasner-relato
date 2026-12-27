@@ -19664,6 +19664,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**27/12 01:04:34 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:890dc18cf7 (888 car., na trilha privada)
+
+**27/12 01:00:50 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:3375aacec6 (721 car., na trilha privada)
+
 **27/12 00:57:28 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:7d1c157b70 (595 car., na trilha privada)
 
 **27/12 00:46:39 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:70a9a704f4 (3766 car., na trilha privada)
@@ -24740,3 +24744,9 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 00:59 colhido FOLHA-GESTAO-ETAPA-2 brief_a1/r.rc (00:57 rc=0): brief da A1 com 0 perguntas de lei, 9 arquivos e 15 testes a escrever antes do codigo; amostra conferida em views_gestao.py, retrato_folha.py::quadros_da_gestao, _alterna e gestao.html
 - 00:59 DECIDIDO PELA PARADA 5 (tecnica): a A1 sai em duas chamadas do construtor, codigo com os testes de servidor e depois o navegador, porque uma chamada so tem 32 min. Mesmo contrato, mesmo teto | contestavel
 - 00:59 FOLHA-GESTAO-ETAPA-2 construtor_a1 armado: abre na 1a vaga depois da do conserto do lote 5 da GESTAO-DE-CAMPO-PAGINA-UNICA
+- 01:00 DESPACHO TOLERANCIA-SEM-LEITOR: perguntas de entrada sobre a main de hoje -> Codex leitura (logs/TOLERANCIA-SEM-LEITOR/entrada_2712/r.rc) | DESPACHO SAIDA-NOTURNA-NO-DIA-CERTO: perguntas de entrada da fatia guardada 129db3b1b -> Codex leitura (logs/SAIDA-NOTURNA-NO-DIA-CERTO/entrada_d3/r.rc). As duas tinham a trava vencida desde 26/12 19:21
+- 01:02 colhido EC141-JORNADA-42H-1012-1110 txt12_l2/volta/r.rc (00:59 rc=1): suite inteira em 862f079f0, 2 vermelhos em 22.159, os dois do codigo da obra: a lista dos marcos do dia escrita a mao em cadastro_tipo.py:351, que so pode morar em CelulaDia.chaves_do_turno, e o campo posto de views_config.py:456 sem tipo para o mypy. O recorte nao levava esses dois testes; passa a levar
+- 01:02 colhido EC141-JORNADA-42H-1012-1110 txt12_l2/verif/r.rc (01:00 rc=2): nao largou porque a suite nao estava verde
+- 01:02 DESPACHO EC141-JORNADA-42H-1012-1110: conserto dos dois vermelhos (construtor_txt12_l2e) -> Codex construtor, na 1a vaga; a FOLHA-GESTAO-ETAPA-2 (construtor_a1) espera por ele e pelo lote 5 da GESTAO-DE-CAMPO-PAGINA-UNICA
+- 01:05 colhido TOLERANCIA-SEM-LEITOR entrada_2712/r.rc (01:04 rc=0): nao abre como obra. O defeito continua (10 min fixos no motor, na V3, na grade e no lote; o cadastro do Sindicato 5/10 nao e lido, e a tela ja avisa isso), mas a cura toca o motor e depende do dia julgado. Amostra conferida em core/regua_cct.py:72 e sindicato_form.html
+- 01:05 DECIDIDO PELA LEI ENTRADA-DE-OBRA (2), (3) e (4): TOLERANCIA-SEM-LEITOR FECHADA; vira fatia da DIA-DA-BATIDA-JUIZ-UNICO depois do TXT da 12, com ! do Ronald, teto e a medida da comp 12 pela funcao real; 4 casos registrados na V3-BATERIA-DE-CASOS-PELA-REGRA-SALDO; comp 11, 4 a 8 colabs de 2 a 8 min, segue na lista ao DP | contestavel
