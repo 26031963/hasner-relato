@@ -1,7 +1,81 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 01:41** · publicado em **27/12/2026 01:41** (UTC-3)
+> Ultima resposta processada: **27/12/2026 01:47** · publicado em **27/12/2026 01:47** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 01:47 · sessao 8ce6346a5c35 · EC141-JORNADA-42H-1012-1110 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir REDs, mutantes, suite inteira e opus final | onde: app/escala/models.py:55,1052
+
+### Decisões
+
+- **V-1** — Corrigido o desconto da pausa na soma nominal dos dias próprios. Testes em `app/escala/tests/test_carga_do_tipo.py:36,211`. Cura em `app/escala/models.py:1052`.
+- **V-2** — Folgas insuficientes exigem motivo mesmo com horas indeterminadas. Testes de julgamento, criação, edição, filtro e contador em `app/escala/tests/test_carga_do_tipo.py:90,218,237` e `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:939`.
+- **V-3** — Fonte documental incluída no inventário. `bin/sombra_regras_pessoais.py:100`. Teste em `app/core/tests/test_carga_semanal.py:470`.
+- **V-4** — Retirado `TypeError` da captura de exceções. Teste em `app/escala/tests/test_carga_do_tipo.py:141`. Cura em `app/escala/models.py:1056`.
+- **V-5** — Acrescentada cobertura noturna de 40h00 por duração e 35h00 por janela, ambas com duas folgas. `app/escala/tests/test_carga_do_tipo.py:62`.
+
+### REDs e mutantes
+
+| Regra | Mordida esperada na BASE |
+|---|---|
+| V-1 | O sábado de 4h perde 60 min, e o de 5h perde 60 min em vez de 15. O caso do laudo soma 42h e salva sem motivo. `app/escala/tests/test_carga_do_tipo.py:36,211` |
+| V-2 | Criação e edição passam sem motivo. Na lista normal, o contador de afetados fica zerado. No filtro, o tipo desaparece. `app/escala/tests/test_carga_do_tipo.py:218,237`, `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:939` |
+| V-3 | A fonte sintética permanece legível e falha na expressão de texto mascarado. `app/core/tests/test_carga_semanal.py:477` |
+| V-4 | O `TypeError` interno plantado é capturado e convertido em horário inválido. `app/escala/tests/test_carga_do_tipo.py:141` |
+
+Defeitos a plantar:
+
+- **V-1** — Trocar `intervalo = min(intervalo, piso_intervalo_art71(bruto))` por `intervalo = intervalo`. `app/escala/models.py:1055`.
+- **V-2** — Trocar `JulgamentoCarga(True, True, texto, medivel=False)` por `JulgamentoCarga(False, False, texto, medivel=False)`. `app/escala/models.py:64`.
+- **V-3** — Trocar `('fonte', 'motivo')` por `('motivo',)`. `bin/sombra_regras_pessoais.py:100`.
+- **V-4** — Trocar `except (ValueError, AttributeError, IndexError, OverflowError)` por `except (ValueError, TypeError, AttributeError, IndexError, OverflowError)`. `app/escala/models.py:1056`.
+
+V-5 é cobertura prevista para passar na BASE. Resultado efetivo dos REDs, mutantes e testes [nao verificado]. [nao verificado]
+
+### V-4 — Exceções
+
+| Exceção | Valor de cadastro que a produz |
+|---|---|
+| `ValueError` | HPD com `hi='hora:00'`. `app/escala/models.py:270` |
+| `AttributeError` | HPD `{'0': 'ilegível'}`. `app/escala/models.py:392` |
+| `IndexError` | HPD com `hi='07'`. `app/escala/models.py:277` |
+| `OverflowError` | HPD com `hi='2147483648:00'`. `app/escala/models.py:277` |
+
+`TypeError` foi retirado porque os horários HPD passam por conversão textual, a duração é um campo inteiro e o escritor a converte antes da soma. `app/escala/models.py:166,270`, `app/escala/services/cadastro_tipo.py:249`. Os valores ilegíveis estão cobertos em `app/escala/tests/test_carga_do_tipo.py:115,127`.
+
+### V-3 — Execução do RED
+
+O selo de host menciona exclusivamente `bin/deploy.sh` entre os itens da LISTA FECHADA, o que proíbe sua alteração nesta volta. `bin/tests/test_inventario_pessoal_no_commit.sh:7`, `bin/codex_pergunta.sh:352-357`.
+
+O teste alternativo lê o inventário real. O Code precisa disponibilizar o `bin/` da cópia em `/sombra_bin` quando executar o teste em container. Sem o arquivo, o caso é marcado como skip. `app/core/tests/test_carga_semanal.py:470-475`.
+
+### V-2 — Leitores e trilha
+
+- **Lista e contador** — Exibem a insuficiência de folgas, a impossibilidade de medir horas e o número de ativos afetados no posto. `app/escala/views.py:178-192,276`.
+- **Prévia do wizard** — Exibe as duas informações e a exigência de motivo. `app/escala/views_wizard.py:252`, `app/templates/escala/_wizard_preview.html:5-7`.
+- **Vínculo** — Exibe o aviso de escala fora da regra e permite prosseguir. `app/colaboradores/services/vinculo.py:93,183,420`.
+- **Trilha** — Grava `minutos=None`, uma folga conhecida, duas exigidas, teto aplicável, autor, data, motivo e texto do julgamento. `app/escala/services/cadastro_tipo.py:390-404`.
+
+**Entrega:** cinco arquivos autorizados alterados. Conferência estática realizada. Certificação do comportamento, REDs, mutantes e suite inteira permanece com o Code e o opus verificador [nao verificado]. [nao verificado]
+
+## 27/12 01:47 · sessao 8f5ddc1cbba2 · - · - · origem=Ronald (tmux)
+
+- **Saiu do censo:** `alarme_sessao_ociosa.py`, cron a cada 20 minutos e selos, pela LIMPEZA-2. Também saiu `fabricante.sh`, pela LIMPEZA-1. [app/docs/LAPIDES.md:1008–1018]
+- **Novo leitor:** `gerar_inventario.py` abre o RELATO inteiro e resolve referências numéricas da GRADE por posição e ID. A janela de dias é indeterminada, pois mover linhas desloca índices. É chamado pelo publicador com `--grade-publicada`, portanto pode ler a cada execução de cinco minutos. [bin/gerar_inventario.py:134–138,376–401,460–487,703–718] [bin/relato.sh:175–176] [nao verificado]
+- **RC:** mantém leitura integral e janela de 24 horas do mtime. Hoje e ontem bastam para marcas realmente atribuídas a RCs vivos. A identidade atual não distingue datas. O `colher_rc` aceita RC regular sem expiração e precisa de marcas antigas para preservar idempotência. [bin/rc_sem_colher.py:155,190–215,238–260,487–529,576–601,891–907] [bin/colher_rc.py:38–44,94–133]
+- **Disjuntor:** mantém a fotografia B3 integral dupla, com até três tentativas, e despacho integral sem TTL. Perguntas abertas e respostas elegíveis do B3 precisam continuar no topo até seu efeito. [bin/disjuntor.py:1229–1299,1302–1356,1375–1406,4152–4185]
+- **Custo:** por leitura integral, 6.547.675 bytes (x_3). O juiz de RC pode fazer até 60 leituras em cinco minutos, aproximadamente 392,86 MB em bytes lógicos. O B3 lê 13,10 MB por tentativa completa. Frequência efetiva de Stop, B3 e colheita [nao verificado]. [bin/rc_sem_colher.py:2–9] [bin/disjuntor.py:4025–4038,1302–1356]
+- **Topo/handoff:** continuam com faixa, janela e bloco delimitado pela primeira `## ` ou segundo `# RELATO`. [bin/hook_stop_fila1.py:518–590,1732–1777] [bin/handoff_sessao.sh:94–135]
+
+## 27/12 01:47 · sessao 308974ed04cb · - · - · origem=Ronald (tmux)
+
+- **Prova de ato:** permanece restrita ao RELATO vivo nas três portas. Stop verifica antes de liberar o turno, commit verifica o índice e publicador verifica também `RELATORIOS-PLANO.md`. Não existe prazo de expiração que permita arquivar atos sem perder fiscalização. Preservar cada afirmação e sua `PROVA:` na linha ou nas seis seguintes. [bin/hook_stop_fila1.py:1830–1862] [bin/relato_prova_no_commit.sh:8–12] [bin/relato.sh:69–76] [bin/relato_afirma_com_prova.py:30–50] [nao verificado]
+- **Publicação:** continua exclusivamente pelo vivo. O timer existente produz até um commit público a cada cinco minutos, após `cd "$DEST"`. O selo de privacidade cobre os arquivos rastreados no público, mas não acusa dias omitidos. [bin/relato.sh:23] [bin/relato.sh:226–262] [bin/hasner-relato.timer:4–8] [bin/tests/test_publicacao_sem_nome.sh:63–80] [nao verificado]
+- **Registros:** Fatia2 continua exigindo os quatro tokens no vivo, sem prazo de expiração. Preservar o pedido aberto integralmente até pousar. A guarda AST ainda verifica o vivo e declara essa obrigação expressamente. [app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:60–61] [app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:246–261] [bin/tests/test_relato_guarda_pedido_de_patch.sh:261–329]
+- **Data:** mudou desde o censo. Agora reconhece três formatos de título, rascunho sem commit, interpretação de minuto com `x`, falha de blame e autoria limitada ao relógio atual. Julga desde 24/10/2026. A rotação perde títulos e pode fazer o blame atribuir autoria nova às linhas movidas. Nenhuma janela móvel garante cobertura integral. [bin/tests/test_hora_da_secao_nao_e_futura.sh:7–12] [bin/tests/test_hora_da_secao_nao_e_futura.sh:33–115] [nao verificado]
+- **SELO-SO:** já opera. Na volta intermediária, o diff ou ignorados em `bin/`, `.claude/`, `app/docs/` ou `CLAUDE.md` acionam bateria de host. Pré-Opus e pouso fazem a inteira. Esta obra acionaria a bateria por tocar `app/docs/`. [bin/suite_impacto.py:200–217] [bin/suite_impacto.py:289–306] [bin/volta_intermediaria.sh:70–84] [CLAUDE.md:150–155] [nao verificado]
+- **Custo:** normal, a prova e o raspador leem integralmente o vivo a cada ciclo. Só essas duas leituras custam 13.095.350 bytes por cinco minutos, ou 2.619.070 bytes/minuto, tomando a medida de x_3. Stop, commit e selos acrescentam leituras conforme execução, frequência real [nao verificado]. [x_3_medida.txt:3] [bin/relato.sh:69–76] [bin/relato.sh:226–231] [bin/raspar_publico.py:23–40] [nao verificado]
 
 ## 27/12 01:41 · sessao 529d9b1ddedd · RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER · construtor · origem=Code
 
@@ -1225,39 +1299,4 @@ O patch guardado precisaria ser revisto, pois K10 distingue TXT vigente e pagame
 - A saída existente de regularizar não alcança a pergunta terminal carimbada, e Validar, Corrigir e Rejeitar recusam quando já validada. O Resolver horário tampouco devolve o terminal. `app/chamados/services/materializacao.py:2445-2458`, `app/chamados/services/validacao.py:780-790`, `:1031-1049`, `app/chamados/services/acoes_disputa.py:344-358`, `app/ponto/services/veredito_celula.py:301-312`.
 - D3 merece entrada condicionada à medição do estoque efetivamente alcançável, aproveitando o desenho do patch e refazendo o seletor contra a main atual, preservando a âncora da c56, o desligamento e as respostas normais. `app/chamados/tests/test_saida_noturna_c56_ancora.py:149-191`, `app/chamados/juizes.py:1962-1968`, `app/chamados/tests/test_saida_noturna_c45_sem_banco.py:458-469`. Nenhuma medida atual do estoque alcançável foi fornecida [nao verificado].
 
-## 27/12 01:03 · sessao 8544160278ac · - · - · origem=Ronald (tmux)
-
-- A D3 ainda falta. O seletor atual tem uma única modalidade e preserva o terminal legado validado em ambas as portas. A supervisão anuncia zero, o POST preserva a pergunta e o Vigia conta o estoque. `app/chamados/juizes.py:1962–1968`, `app/chamados/services/acoes_disputa.py:112–124`, `app/chamados/tests/test_saida_noturna_c45_sem_banco.py:434–456`.
-- A reabertura de resposta normal em competência entregue continua possível pelas duas portas. Há foto da resposta, atualização da pergunta e potencial emissão de `EventoCelula`. O evento não solicita recálculo financeiro diretamente. `app/chamados/tests/test_saida_noturna_c45_sem_banco.py:458–469`, `app/chamados/services/disputa_emissao.py:1866–1892`, `app/ponto/portas/celula.py:1726–1738`, `app/chamados/reconciliador.py:1699–1719`. Consequência financeira concreta [nao verificado].
-- O Vigia atual fornece estoque por luz, excluindo âncoras, e publica medida informativa. Falta a classificação por alcance requerida pela D3. `app/chamados/services/vigia_fio.py:871–893`, `app/chamados/management/commands/vigiar_fio_morto.py:236–240`.
-- O volume real atual é [nao verificado]. A menor sonda começa por `fatos_ocupados_sem_lastro(empresas=None)` e cruza seus IDs com os juízes de resposta, tranca e competência paga e o seletor atual.
-- Refazer o patch, preservando a proteção da âncora e do desligamento e usando K10, sob a ordem Empresa → Colaborador → Disputa → Chamado. `app/docs/BACKLOG.md:3367`, `app/folha/services/competencia_paga.py:23–61`, `app/folha/export.py:601–617`, `app/chamados/models.py:3238–3248`.
-
-## 27/12 01:03 · sessao 1d2282259438 · - · - · origem=Ronald (tmux)
-
-- O escopo dos consumidores permanece válido. A régua lê os campos e mantém ambos declarados sem efeito no cálculo; `get_motor_cct` injeta somente os outros quatro parâmetros. `app/core/regua_cct.py:45-46,74-89,374,458-477`.
-- O aviso já existe nos dois campos do formulário. A validação aceita valores a partir de 5/10. `app/templates/core/config/sindicato_form.html:62-69`, `app/core/models.py:81-84`.
-- A V3 mantém tolerância por marca emprestada do motor e HE fixa. `app/ponto/calculador/regras.py:115,289,901`, `app/ponto/calculador/periodo.py:416,514-521`.
-- A grade, o leitor, a defesa, a frase, o lote e o calendário continuam presos ao fixo. `app/escala/utils.py:307-312,328`, `app/escala/services/leitor_celula.py:122-123`, `app/escala/regua_defesa.py:485-490`, `app/chamados/rotulos.py:133-135,154,169-170`, `app/chamados/services/validacao.py:1311-1314,1385`, `app/colaboradores/services/calendario.py:73-74,881`.
-- Pós-escopo, a V3 recebeu os carimbos da pausa pré-assinalada, duração elegível para o teto e pontas julgadas pelo O73. `app/ponto/calculador/alimentacao.py:150-153,329-337,627-636`, `app/ponto/calculador/regras.py:161-182,235-236,289-302,885-887`, `app/ponto/calculador/periodo.py:634-639,769-782,831-835`.
-- A cura da pausa foi parcial. Permanecem caracterizados o desconto de 50 minutos de pausa com intra zero e a duração sem batida com 720 trabalhados e 60 intra. `app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:256-274,515-522`.
-- A regressão vizinha de 6+5 minutos perdoados está explicitamente preservada nos testes novos. A fixture passa por três portas de cálculo e cadastra CCT 10/20, mas usa `get_motor` diretamente. `app/ponto/tests/test_teto_pausa_batida.py:71,137-153,181-185,322-331`. Execução independente [nao verificado].
-- O teto diário de conformidade 20 continua com selo de orfandade. `app/ponto/tests/test_f0_conformidade.py:162-210`. A existência atual do antigo teste P31 e do RED isolado 08:09 [nao verificado].
-- Há ainda um literal 10 no aviso de batida fora da janela, distinto do cálculo financeiro e anterior a x2 pelo comentário de 19/10. `app/ponto/services/triagem_batida.py:407-437`. O tooltip do HE também contém literal 10. `app/templates/colaboradores/partials/_calendario_grade.html:123`.
-
-## 27/12 01:03 · sessao eb6371ce1d2f · - · - · origem=Ronald (tmux)
-
-**(1)** Há divergência estrutural comprovada. Em 25/10, medição cadastral em produção registrou dois sindicatos com tolerância 5/10, vigentes nas competências 09–11. Em 07/12, Ronald registrou Juliani cadastrada em 5/10. A distribuição efetiva dos sindicatos da competência 12 permanece [nao verificado]. `app/docs/RELATO-ARQUIVO.md:49488`, `app/docs/PROMPTS.md:3636`.
-
-**(2)** Registros históricos:
-
-- 11/12, competência 11, 01:47, `diff_frota.medir`, 611/622 comparados, deriva zero em atraso, antecipada, HE e falta contra o gravado. Medição anterior à cura, portanto insuficiente para quantificar a ligação ao cadastro. `app/docs/RELATO.md:818`, `:7744`.
-- 11/12, competências 10/11, consolidação de 33 sondas às 19:32, TOLERANCIA classificada OBRA com 216/218. Função, significado dos números e minutos [nao verificado]. `app/docs/RELATO.md:8354`, `:8358`.
-- Competência 11, 4–8 colaboradores de 2–8 min consta como destino decidido no aval de 17/12. A matriz de 14/12 continua explicitamente [nao verificado]. `app/docs/CORTES.md:877`, `app/docs/BACKLOG.md:1867`, `:3408`, `app/docs/RELATO.md:11951`, `:15229`.
-- O resultado de d45c06645 do anexo x4 mede o teto da pausa. Impacto da tolerância após esse commit [nao verificado].
-
-**Sonda mínima proposta**: mesma foto, mesmo instante e universo de PKs por empresa (`universo_da_competencia(12,2026,eid)`), base pós-teto e candidata. Chamar `recalcular_fechamento_mes(12,2026,empresa_id=eid,colaborador_ids=ids,somente_leitura=True,lavrar_dias_pagos=False,retornar_objeto=True,calcular_devido=True,propagar_falha=True,agora=fixo)`. Fontes `app/ponto/services/fechamento.py:511`, `:654–683`, `:755–760`, `:1390–1395`, `app/ponto/janelas.py:66`.
-
-Usar `eventos_do_fechamento_da_competencia` para a saída por `colNN`, empresa, rubrica 8069/HE50/HE100/feriado, minutos base, candidata, delta e estado de cobertura. Contar pessoas distintas afetadas. `app/folha/export.py:388`, `:400`, `:452–466`. Para atribuição diária há precedente de captura em memória mediante `particionar_ft`. `app/ponto/management/commands/diff_calculador.py:128–145`, `app/ponto/services/fechamento.py:1242–1244`. A main sozinha fornece a base, conforme `app/docs/RELATO.md:15229`.
-
-_7291 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7294 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

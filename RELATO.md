@@ -1,8 +1,8 @@
-PAREI: censo-RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER | espera Codex
+RESPONDIDA por CENSO fechado (01:31 27/12, logs/RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER/construtor/brief.md): antes: espera do censo desta obra
 
 ESPERANDO: CENTRAL-DE-ACAO-GAVETA comboio f8b6067f2 (gaveta, largura e registro), suite inteira de novo, na pista3 | pid=1348494 | arquivo=logs/CENTRAL-DE-ACAO-GAVETA/p23/volta/r.rc
-RESPONDIDA por Ronald (00:56 27/12, /clear feito e "segue", retomada pelo HANDOFF-SESSAO.md): antes: AVISO: CLEAR devido desde 23:56
 AVISO: DISCO-VIGIA / em 75%, volume do Postgres de prod em 75% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 74% antes, 74% depois; detalhe na secao Disco do ESTADO
+RESPONDIDA por Ronald (00:56 27/12, /clear feito e "segue", retomada pelo HANDOFF-SESSAO.md): antes: AVISO: CLEAR devido desde 23:56
 
 AVISO AO RONALD (21:54 26/12): o conserto do exame noturno ENCERROU sem subir, como o seu aval mandava. A releitura aprovou os dois primeiros consertos e bloqueou no prazo: a leitura das noites antigas nao tem corte proprio, e pela conta dela 421 s ali passariam dos 32 min; medido agora, as 94 noites guardadas se leem em 0,024 s. O codigo esta guardado, e o exame segue sem relatorio de madrugada.
 
@@ -24794,3 +24794,11 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 01:37 RESOLVER-NUMA-PISCADA: a pagina de hoje perde tempo em conta de memoria (12,3 s, so 1,4 s de banco), nao em busca; nao ha atalho igual ao da lista, segue a tabela pronta do aval 0015
 - 01:37 colhido RESOLVER-NUMA-PISCADA perfil/r.rc (01:37 rc=0): o tempo da pagina de hoje e refazer o turno de cada batida do historico inteiro (119 pessoas, duas vezes); confirma o caminho do aval 0015, a tabela pronta
 - 01:38 CENTRAL-DE-ACAO-LISTA: pedido do lote 2 escrito (que casos entram, periodo de abertura, dados da linha, pagina para 5000 pessoas); larga sobre o commit do conserto l1c
+- 01:39 colhido EC141-JORNADA-42H-1012-1110 txt12_l2/verif/r.rc (01:39 rc=0): 4 bloqueios, triagem com a frota real em txt12_l2/verif/triagem.md: 3 procedentes (sabado curto conta pausa que nao ha, 3 pessoas; uma folga conhecida passa sem motivo, 10 pessoas; texto pessoal na fonte da jornada fora da mascara da copia), 1 a fila porque ja existe na main (edicao sobre tela velha)
+- 01:39 DECIDIDO PELA LEI Art. 71 (tabela unica app/escala/models.py:10): dia proprio de ate 6 h, sem pausa escrita, no modo duracao, desconta so o piso da lei; acima disso vale a duracao declarada | contestavel
+- 01:41 DESPACHO EC141-JORNADA-42H-1012-1110: volta 1 de 2 -> Codex construtor (construtor_txt12_l2f); PUXADA EC141-JORNADA-42H-1012-1110 -> vaga 1; PUXADA CENTRAL-DE-ACAO-LISTA -> vaga 2 (construtor_l1c)
+- 01:41 colhido FOLHA-GESTAO-ETAPA-2 construtor_a1b/r.rc (01:40 rc=0): teste de navegador da tela recolhida, commit fa27ee84a na copia; passou na pista de primeira, 5 testes OK (a1/r2/placar.txt); nove defeitos dele em a1/r3
+- 01:43 colhido RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER construtor/r.rc (01:41 rc=0): 76 linhas de produto, quem decide nao mudou, texto do colaborador igual; commit fb6111472 na copia; recorte com 20 defeitos em l1/r1
+- 01:44 FILA: TIPO-ESCALA-EDICAO-SOBRE-TELA-VELHA registrada no BACKLOG (achado do verificador da EC141, ja existe na main); o PROXIMO da RECUSA-DO-ADMIN foi sobrescrito por engano e recomposto com as linhas de 27/12
+- 01:45 DESPACHO RELATO-ENXUTO-1212-1305: leitura de entrada com o codigo de hoje (censo de 12/12, arquivo em 6,5 MB) -> Codex
+- 01:46 RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER: 16 erros no recorte dos vizinhos (l1/r1/cura_vizinhos.log), todos de um duble de teste (ponto/tests/test_resolver_passa_na_frente.py:203) que nao conhece o nome novo; produto sem defeito; conserto junto do que os 20 defeitos mostrarem
