@@ -1,7 +1,908 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 14:41** · publicado em **27/12/2026 14:46** (UTC-3)
+> Ultima resposta processada: **27/12/2026 15:36** · publicado em **27/12/2026 15:36** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 15:36 · sessao 85dd786df205 · ESCOPO-POR-BASE · leitura · origem=Code
+
+RESUMO: achado 2 | proximo: medir na sombra nas duas arvores | onde: app/escala/views.py:474,490
+
+Dois achados de leitura:
+
+- `copiar_tipo_escala` permite copiar mediante GET. A função chamada cria um registro. [app/escala/views.py:472-483, app/escala/services/cadastro_tipo.py:504-525]
+- `excluir_tipo_escala` permite excluir mediante GET, satisfeitas as condições de exclusão. [app/escala/views.py:487-517, app/escala/services/cadastro_tipo.py:528-530]
+
+Essas portas de escrita ficam fora do ensaio, assim como as demais operações de alteração. [app/escala/urls.py:8-39]
+
+O script intercepta o `render` para medir o contexto produzido pela view, incluindo a materialização dos seus dados. Os processadores de contexto da IA e das pautas escrevem no cache durante a renderização. Portanto, a contagem cobre a leitura da tela até o contexto, inclusive o JSON. [app/core/context_processors_ia.py:22-29, app/pautas/context_processors.py:16-33]
+
+O plano mensal pode custar muitas consultas. A quantidade real de contas, supervisores, pessoas e diferenças permanece [nao verificado]. O resumo `[nome]` confere contagens e maiores pks, conforme solicitado. Alterações de conteúdo que preservem esses dois indicadores podem passar pelo resumo.
+
+```python
+import hashlib
+import json
+import logging
+import os
+import sys
+import traceback
+
+from collections import Counter, defaultdict
+from contextlib import ExitStack, redirect_stdout, redirect_stderr
+from datetime import timedelta
+from importlib.util import find_spec
+from unittest.mock import patch
+
+
+AGORA = '2026-12-27T12:00:00-03:00'
+HOST = 'juliani.hasner.com.br'
+SCHEMA = 'juliani'
+AMOSTRA = 3
+
+SAIDA = sys.stdout
+N_MEDIDAS = 0
+
+
+class FalhaMedicao(RuntimeError):
+    pass
+
+
+class DescartarSaida:
+    def write(self, texto):
+        return len(texto)
+
+    def flush(self):
+        pass
+
+
+class ContarConsultas:
+    def __init__(self):
+        self.n = 0
+
+    def __call__(self, execute, sql, params, many, context):
+        self.n += 1
+        return execute(sql, params, many, context)
+
+
+class VigiarSQL:
+    def __init__(self):
+        self.falhou = False
+
+    def __call__(self, execute, sql, params, many, context):
+        try:
+            return execute(sql, params, many, context)
+        except BaseException:
+            self.falhou = True
+            raise
+
+    def conferir(self):
+        if self.falhou:
+            raise FalhaMedicao('Falha SQL durante a leitura')
+
+
+def emitir(texto):
+    print(texto, file=SAIDA, flush=True)
+
+
+def resumo(valor):
+    conteudo = json.dumps(
+        valor,
+        ensure_ascii=True,
+        sort_keys=True,
+        separators=(',', ':'),
+    )
+    return hashlib.sha256(conteudo.encode('utf-8')).hexdigest()
+
+
+def medir(tela, conta, ids, consultas, *, total=None):
+    global N_MEDIDAS
+
+    ids = sorted(ids)
+
+    if total is None:
+        total = len(ids)
+
+    emitir(
+        f'MEDIDA {tela} {conta["perfil"]} '
+        f'conta {conta["numero"]:03d} '
+        f'total={total} resumo={resumo(ids)} '
+        f'consultas={consultas}'
+    )
+
+    N_MEDIDAS += 1
+
+
+def conferir_instancia():
+    # Guardas do x_2 e de bin/sombra.sh:182-196.
+    assert settings.HASNER_SOMBRA
+    assert settings.BANCO_DE_ENSAIO
+    assert connection.settings_dict['HOST'] == 'sombra_db'
+    assert connection.settings_dict['NAME'] == 'sombra'
+    assert connection.vendor == 'postgresql'
+    assert not connection.in_atomic_block
+    assert connection.get_autocommit()
+
+
+def conferir_banco():
+    with connection.cursor() as cursor:
+        cursor.execute(
+            'SELECT current_database(), current_schema()'
+        )
+        assert cursor.fetchone() == ('sombra', SCHEMA)
+
+        cursor.execute('SHOW transaction_read_only')
+        assert cursor.fetchone() == ('on',)
+
+    assert Domain.objects.filter(
+        domain=HOST,
+        tenant__schema_name=SCHEMA,
+    ).exists()
+
+
+def fontes():
+    modelos = (
+        User,
+        Colaborador,
+        Empresa,
+        Posto,
+        Setor,
+        PostoSupervisor,
+        LigacaoConta,
+        EscalaColaborador,
+        TipoEscala,
+        FolgaCalendario,
+        FolgaCalendarioTamanho,
+        FolgaDia,
+        CelulaDia,
+        User.groups.through,
+        User.user_permissions.through,
+        Group.permissions.through,
+        Permission,
+    )
+
+    dados = {}
+
+    for modelo in modelos:
+        dados[modelo._meta.db_table] = (
+            modelo._base_manager.aggregate(
+                quantidade=Count('pk'),
+                maior_pk=Max('pk'),
+            )
+        )
+
+    return resumo(dados)
+
+
+def pks(objetos):
+    return sorted(obj.pk for obj in objetos)
+
+
+def perfil_publicavel(user):
+    # app/colaboradores/models.py:284-290
+    # app/colaboradores/mixins.py:35-77,146-174
+    perfil = get_perfil(user)
+    conhecidos = (
+        {valor for valor, _ in Colaborador.PERFIL_CHOICES}
+        | COMPETENCIAS_VALIDAS
+    )
+
+    if perfil in conhecidos:
+        return perfil
+
+    # Preserva a identidade de eventual perfil legado sem
+    # publicar texto arbitrario vindo do cadastro.
+    return 'perfil_' + resumo([perfil])
+
+
+def inventario():
+    contas = []
+    grupos = defaultdict(list)
+    perfis = Counter()
+    elegiveis = Counter()
+
+    usuarios = User.objects.filter(
+        is_active=True,
+    ).order_by('pk')
+
+    for numero, user in enumerate(usuarios, 1):
+        perfil = perfil_publicavel(user)
+        ver = tem_acao(user, 'ver_escalas')
+        editar = tem_acao(user, 'editar_escalas')
+        supervisor = perfil == 'supervisor_posto'
+
+        conta = {
+            'numero': numero,
+            'pk': user.pk,
+            'perfil': perfil,
+            'ver': ver,
+            'editar': editar,
+            'elegivel': ver or editar or user.is_staff,
+            'supervisor': supervisor,
+        }
+
+        contas.append(conta)
+        perfis[perfil] += 1
+
+        if conta['elegivel']:
+            elegiveis[perfil] += 1
+
+        if supervisor:
+            emitir(
+                f'SUPERVISOR conta {numero:03d} '
+                f'elegivel={int(conta["elegivel"])}'
+            )
+            continue
+
+        if not conta['elegivel']:
+            continue
+
+        # app/colaboradores/mixins.py:124-144,178-190,322-349
+        chave = (
+            perfil,
+            user.is_staff,
+            user.is_superuser,
+            frozenset(user.get_all_permissions()),
+            frozenset(competencias_do_user(user)),
+        )
+        grupos[chave].append(conta)
+
+    for perfil in sorted(perfis):
+        emitir(
+            f'PERFIL {perfil} '
+            f'ativas={perfis[perfil]} '
+            f'elegiveis={elegiveis[perfil]}'
+        )
+
+    amostras = []
+
+    for numero, grupo in enumerate(grupos.values(), 1):
+        escolhidas = grupo[:AMOSTRA]
+        amostras.extend(escolhidas)
+
+        emitidas = ','.join(
+            f'{c["numero"]:03d}' for c in escolhidas
+        )
+
+        emitir(
+            f'GRUPO {numero:03d} {grupo[0]["perfil"]} '
+            f'total={len(grupo)} '
+            f'amostra={len(escolhidas)} '
+            f'contas={emitidas}'
+        )
+
+    emitir(
+        f'COBERTURA ativas={len(contas)} '
+        f'telas={len(amostras)} '
+        f'supervisores={sum(c["supervisor"] for c in contas)}'
+    )
+
+    return contas, sorted(amostras, key=lambda c: c['numero'])
+
+
+def medir_juiz(conta, nome, juiz):
+    # Usuario novo em cada chamada para evitar caches
+    # de permissoes ou do perfil de outra medicao.
+    user = User.objects.get(pk=conta['pk'])
+    contador = ContarConsultas()
+
+    with connection.execute_wrapper(contador):
+        ids = pks(juiz(user))
+
+    medir(nome, conta, ids, contador.n)
+
+
+def medir_ia(conta):
+    user = User.objects.get(pk=conta['pk'])
+    contador = ContarConsultas()
+
+    with connection.execute_wrapper(contador):
+        permitido = pode_usar_a_ia(user)
+
+    # Lista de uma entrada para permitido, vazia para recusado.
+    medir(
+        'pode_usar_a_ia',
+        conta,
+        [1] if permitido else [],
+        contador.n,
+    )
+
+
+def medir_alcance(contas):
+    # app/colaboradores/mixins.py:199-268
+    # app/core/ia_acoes.py:69-71
+    for conta in contas:
+        medir_juiz(
+            conta,
+            'get_postos_visiveis',
+            get_postos_visiveis,
+        )
+
+        medir_juiz(
+            conta,
+            'get_colaboradores_visiveis',
+            get_colaboradores_visiveis,
+        )
+
+        medir_ia(conta)
+
+
+def requisicao(conta, rota, args, parametros):
+    caminho = reverse('escala:' + rota, args=args)
+
+    request = RequestFactory().get(
+        caminho,
+        data=parametros,
+        secure=True,
+        HTTP_HOST=HOST,
+    )
+
+    request.user = User.objects.get(pk=conta['pk'])
+    request.session = SessionStore()
+    request.tenant = connection.tenant
+    request.resolver_match = resolve(caminho)
+    request._messages = FallbackStorage(request)
+
+    return request
+
+
+def ler_view(
+    conta,
+    rota,
+    nome,
+    extrair,
+    *,
+    args=(),
+    parametros=None,
+    acao='ver',
+):
+    request = requisicao(
+        conta,
+        rota,
+        args,
+        parametros or {},
+    )
+
+    contextos = []
+
+    def capturar_render(
+        request,
+        template_name,
+        context=None,
+        *args,
+        **kwargs,
+    ):
+        assert context is not None
+        contextos.append(context)
+
+        return HttpResponse(
+            status=kwargs.get('status') or 200,
+        )
+
+    contador = ContarConsultas()
+
+    # Inclui o decorador real da view, a montagem do contexto
+    # e a avaliacao dos querysets necessarios a medicao.
+    # buscar_escalas importa render dentro da propria funcao.
+    # app/escala/views.py:549-568
+    with connection.execute_wrapper(contador):
+        with ExitStack() as pilha:
+            for modulo in (shortcuts, views, plano, wizard):
+                pilha.enter_context(
+                    patch.object(
+                        modulo,
+                        'render',
+                        capturar_render,
+                    )
+                )
+
+            match = request.resolver_match
+            resposta = match.func(
+                request,
+                *match.args,
+                **match.kwargs,
+            )
+
+        if not conta[acao]:
+            # app/colaboradores/mixins.py:335-349
+            # app/core/respostas.py:165-193
+            assert resposta.status_code == 302
+            assert not contextos
+
+            campos = [('recusa302', [], 0)]
+            contexto = None
+
+        else:
+            assert resposta.status_code == 200
+            assert len(contextos) <= 1
+
+            contexto = contextos[0] if contextos else None
+            campos = extrair(contexto, resposta)
+
+    for sufixo, ids, total in campos:
+        medir(
+            f'{nome}.{sufixo}',
+            conta,
+            ids,
+            contador.n,
+            total=total,
+        )
+
+    return contexto
+
+
+def campo(nome, ids, total=None):
+    ids = list(ids)
+    return nome, ids, len(ids) if total is None else total
+
+
+def extrair_plano(ctx, resposta):
+    # app/escala/views_plano_folgas.py:61-70,80-124
+    assert ctx is not None
+
+    linhas = ctx.get('linhas', [])
+
+    return [
+        campo('empresas', pks(ctx['empresas'])),
+        campo('postos', pks(ctx.get('postos', []))),
+        campo(
+            'pessoas',
+            [linha['ec'].colaborador_id for linha in linhas],
+        ),
+        campo(
+            'vinculos',
+            [linha['ec'].pk for linha in linhas],
+        ),
+    ]
+
+
+def medir_plano(conta):
+    # app/colaboradores/queries.py:78-86
+    empresas = pks(empresas_visiveis())
+
+    hoje = timezone.localdate()
+    anterior = hoje.replace(day=1) - timedelta(days=1)
+
+    for periodo, data in (
+        ('atual', hoje),
+        ('anterior', anterior),
+    ):
+        for numero, empresa in enumerate(
+            [None, *empresas],
+        ):
+            nome = (
+                f'plano_folgas.{periodo}.'
+                f'empresa{numero:03d}'
+            )
+
+            dados = {'ano': data.year, 'mes': data.month}
+
+            if empresa is not None:
+                dados['empresa'] = empresa
+
+            ctx = ler_view(
+                conta,
+                'plano_folgas',
+                nome,
+                extrair_plano,
+                parametros=dados,
+            )
+
+            # Escolhe um posto realmente oferecido pela tela,
+            # em ordem de pk, para cada empresa e mes.
+            postos = (
+                pks(ctx.get('postos', []))
+                if ctx is not None else []
+            )
+
+            if postos:
+                ler_view(
+                    conta,
+                    'plano_folgas',
+                    nome + '.posto001',
+                    extrair_plano,
+                    parametros={
+                        **dados,
+                        'posto': postos[0],
+                    },
+                )
+            elif empresa is not None and conta['ver']:
+                emitir(
+                    f'SEM_AMOSTRA {nome}.posto '
+                    f'conta {conta["numero"]:03d}'
+                )
+
+
+def extrair_tipos(ctx, resposta):
+    # app/escala/views.py:353-422
+    assert ctx is not None
+
+    tipos = {
+        tipo.pk
+        for grupo in ctx['arvore']
+        for tipo in (grupo['tipo'], *grupo['filhas'])
+    }
+
+    tipos.update(
+        grupo['tipo'].pk
+        for grupo in ctx['grupos_inalcancaveis']
+    )
+
+    # A repeticao do pk do tipo codifica seu contador de uso.
+    # Assim, uma troca de pessoas entre tipos altera o resumo
+    # quando muda a distribuicao dos contadores.
+    usos = [
+        tid
+        for tid, quantidade in ctx['uso'].items()
+        for _ in range(quantidade)
+    ]
+
+    assert len(usos) == ctx['fu']['n']
+
+    pessoas_painel = [
+        pessoa['colab'].pk
+        for grupo in ctx['grupos_painel']
+        for pessoa in grupo['pessoas']
+    ]
+
+    return [
+        campo('catalogo', tipos),
+        campo('uso', usos, ctx['fu']['n']),
+        campo('populacao', usos, ctx['fu']['total']),
+        campo('pessoas_painel', pessoas_painel),
+        campo(
+            'postos',
+            [pk for pk, _ in ctx['fu']['postos']],
+        ),
+        campo(
+            'pracas',
+            [pk for pk, _ in ctx['fu']['pracas']],
+        ),
+    ]
+
+
+def extrair_json_pessoas(ctx, resposta):
+    # app/escala/views.py:454-466
+    assert ctx is None
+
+    dados = json.loads(resposta.content)
+    ids = [pessoa['id'] for pessoa in dados['colaboradores']]
+
+    assert dados['total'] == len(ids)
+
+    return [
+        campo('pessoas', ids, dados['total']),
+    ]
+
+
+def extrair_busca_escalas(ctx, resposta):
+    # app/escala/views.py:549-568
+    assert ctx is not None
+
+    return [
+        campo('tipos', pks(ctx['escalas'])),
+    ]
+
+
+def extrair_candidatos(ctx, resposta):
+    # app/escala/views.py:573-595
+    assert ctx is None
+
+    dados = json.loads(resposta.content)
+
+    return [
+        campo(
+            'pessoas',
+            [pessoa['id'] for pessoa in dados['colabs']],
+        ),
+    ]
+
+
+def medir_tipos(conta, escolhas):
+    ctx = ler_view(
+        conta,
+        'lista_tipos',
+        'lista_tipos',
+        extrair_tipos,
+    )
+
+    tid = escolhas['tipo']
+
+    if tid is not None:
+        ler_view(
+            conta,
+            'lista_tipos',
+            'lista_tipos.painel',
+            extrair_tipos,
+            parametros={'painel': tid},
+        )
+
+    # JSON de TODOS os tipos ocupados no contexto da lista.
+    # Acrescenta o tipo escolhido, mesmo que esteja vazio.
+    # Isso confere as identidades individuais por tipo.
+    tipos_json = {tid} if tid is not None else set()
+
+    if ctx is not None:
+        tipos_json.update(
+            pk
+            for pk, quantidade in ctx['uso'].items()
+            if quantidade
+        )
+
+    for pk in sorted(tipos_json):
+        numero = escolhas['ordem_tipos'][pk]
+
+        ler_view(
+            conta,
+            'colaboradores_escala',
+            f'json_pessoas_tipo.tipo{numero:03d}',
+            extrair_json_pessoas,
+            args=(pk,),
+        )
+
+    for nome, busca in (
+        ('sem_q', ''),
+        ('com_q', '12x36'),
+    ):
+        ler_view(
+            conta,
+            'buscar_escalas',
+            f'buscar_escalas.{nome}',
+            extrair_busca_escalas,
+            parametros={'q': busca},
+        )
+
+    if tid is None:
+        emitir(
+            f'SEM_AMOSTRA buscar_candidatos '
+            f'conta {conta["numero"]:03d}'
+        )
+        return
+
+    for nome, busca in (
+        ('sem_q', ''),
+        ('com_q', 'a'),
+    ):
+        ler_view(
+            conta,
+            'escala_buscar_colabs',
+            f'buscar_candidatos.{nome}',
+            extrair_candidatos,
+            args=(tid,),
+            parametros={'q': busca},
+        )
+
+
+def extrair_calendarios(ctx, resposta):
+    # app/escala/views.py:641-669
+    assert ctx is not None
+
+    itens = sorted(
+        ctx['itens'],
+        key=lambda item: item['cal'].pk,
+    )
+
+    campos = [
+        campo(
+            'calendarios',
+            [item['cal'].pk for item in itens],
+        ),
+    ]
+
+    for numero, item in enumerate(itens, 1):
+        # Usa os vinculos efetivamente carregados pela view,
+        # inclusive seu recorte, sem consultar EscalaColaborador
+        # por fora do objeto retornado.
+        ids = {
+            ec.colaborador_id
+            for ec in item['cal'].vinculos.all()
+        }
+
+        # A view conta nomes distintos. Com homonimos, o
+        # contador apresentado pode diferir do numero de pks.
+        campos.append(
+            campo(
+                f'calendario{numero:03d}.pessoas',
+                ids,
+                item['n_colabs'],
+            )
+        )
+
+    return campos
+
+
+def extrair_editor_calendario(ctx, resposta):
+    # app/escala/views.py:728-740
+    assert ctx is not None
+    assert ctx['cal'] is not None
+
+    return [
+        campo('calendario', [ctx['cal'].pk]),
+        campo('tipos', pks(ctx['tipos'])),
+    ]
+
+
+def extrair_wizard(ctx, resposta):
+    # app/escala/views_wizard.py:85-122
+    assert ctx is not None
+    assert ctx['tipo'] is not None
+    assert not ctx['criar']
+
+    return [
+        campo('tipo', [ctx['tipo'].pk]),
+        campo(
+            'calendarios',
+            pks(ctx['folga_calendarios']),
+        ),
+    ]
+
+
+def medir_calendarios_e_wizard(conta, escolhas):
+    ler_view(
+        conta,
+        'lista_folga_calendarios',
+        'lista_calendarios',
+        extrair_calendarios,
+    )
+
+    cid = escolhas['calendario']
+
+    if cid is not None:
+        ler_view(
+            conta,
+            'editar_folga_calendario',
+            'editor_calendario',
+            extrair_editor_calendario,
+            args=(cid,),
+            acao='editar',
+        )
+    else:
+        emitir(
+            f'SEM_AMOSTRA editor_calendario '
+            f'conta {conta["numero"]:03d}'
+        )
+
+    tid = escolhas['editavel']
+
+    if tid is not None:
+        ler_view(
+            conta,
+            'wizard_tipo_editar',
+            'wizard_editar',
+            extrair_wizard,
+            args=(tid,),
+            acao='editar',
+        )
+    else:
+        emitir(
+            f'SEM_AMOSTRA wizard_editar '
+            f'conta {conta["numero"]:03d}'
+        )
+
+
+def primeiro(ids):
+    return ids[0] if ids else None
+
+
+def escolher_objetos():
+    # Selecao deterministica. Procura objetos ocupados para
+    # que a amostra nao seja somente de cadastros vazios.
+    # app/escala/models.py:1127-1149
+    tipos = list(
+        TipoEscala.objects.order_by('pk')
+        .values_list('pk', 'editavel')
+    )
+
+    ocupados = set(
+        EscalaColaborador.objects.filter(ativa=True)
+        .order_by()
+        .values_list('tipo_escala_id', flat=True)
+        .distinct()
+    )
+
+    editaveis = [
+        pk for pk, editavel in tipos if editavel
+    ]
+
+    tipo = primeiro(
+        [pk for pk, _ in tipos if pk in ocupados]
+        or [pk for pk, _ in tipos]
+    )
+
+    editavel = primeiro(
+        [pk for pk in editaveis if pk in ocupados]
+        or editaveis
+  
+
+[truncado em 20000 de 25290 caracteres]
+
+## 27/12 15:35 · sessao 6e3a54366314 · ESCOPO-POR-BASE · verificador · origem=Code
+
+RESUMO: bloqueia 6 | fila 3 | commit ec24740e7d2fb099a3e81e97e8583db533c87194 | proximo: segunda volta do construtor | onde: app/escala/escopo.py:35
+
+## BLOQUEIOS
+
+**B1 — Contorno pela mesma permissão de escala.** O supervisor com `editar_escalas` pode forjar três POSTs que alcançam pessoas de outros postos, sem precisar de permissão adicional.
+
+- `/colaboradores/<cid>/vincular/escala/` com tipo e vigência válidos. `app/colaboradores/views.py:485-535`
+- `/colaboradores/<cid>/vincular/folga/` com calendário válido. `app/colaboradores/views.py:242-270`
+- `/ponto/celula/feriado-vira-trabalho/` com pessoa alheia, feriado elegível e motivo. `app/ponto/views.py:3711-3739`
+- RED: repetir os três POSTs como supervisor de A contra pessoa de B, exigindo recusa e retrato intacto. Ampliar `app/escala/tests/test_escopo_do_supervisor.py:257`.
+
+**B2 — Folga de vínculo visível pode alcançar célula de vínculo invisível.** Pessoa cadastrada em A, dois vínculos sobrepostos A e B, célula gerada pelo B. O POST de toggle sobre A retorna os marcos e minutos da célula de B. Confirmado, pode substituir sua geradora. `app/escala/views_plano_folgas.py:145-177`, `app/escala/folgas.py:938-980`, `app/ponto/portas/celula.py:371-378`
+
+- RED: acrescentar essa célula à base cruzada e exigir recusa na prévia e confirmação, com célula intacta. `app/escala/tests/test_escopo_do_supervisor.py:214`. Existência desse estado na frota atual [nao verificado].
+
+**B3 — Recusa revela existência pelo bloqueio de linha.** Enquanto DP edita um tipo exclusivo de B, supervisor de A pede sua exclusão. A requisição espera a trava do tipo antes de conferir alcance. ID inexistente dispensa essa espera. O mesmo desenho existe nos calendários e wizard. `app/escala/views.py:495-498,680-686,762-769`, `app/escala/views_wizard.py:134-145`
+
+- RED concorrente: manter a linha ocupada por uma edição legítima e exigir que a consulta alheia seja recusada independentemente da liberação. `app/escala/tests/test_cadastro_tipo_service.py:146`
+
+**B4 — Oráculo de nome de calendário.** Supervisor envia ao mini-cadastro do wizard o nome de calendário oculto e depois um nome inexistente. Recebe, respectivamente, confirmação de existência com HTTP 400 e criação com HTTP 200. `app/escala/views_wizard.py:235-245`, `app/escala/folgas.py:784-797,911-920`
+
+- RED: reproduzir com o calendário oculto da porta 5, sem permitir confirmação de sua existência. `app/escala/tests/test_escopo_do_supervisor.py:176`
+
+**B5 — Ciclo calendário/entrega.** DP inicia `vincular/folga/`, segura Empresa e vínculo, escreve FK para calendário C. Supervisor inicia edição de C, trava C e espera Empresa. O commit do primeiro pode esperar a FK de C, fechando o ciclo. `app/colaboradores/services/vinculo.py:507-526`, `app/escala/views.py:680-687`, `app/escala/escopo.py:44-51`
+
+- RED: duas conexões, POSTs concorrentes e barreiras de aquisição, exigindo conclusão sem deadlock. Usar o molde de `app/escala/tests/test_cadastro_tipo_service.py:146`.
+
+**B6 — Plano descumpre consultas fixas.** Cada dia sem foto chama `eh_dia_trabalho`, que consulta a célula e eventualmente as folgas. O novo acesso sem empresa abre essa grade imediatamente. `app/escala/views_plano_folgas.py:65-69,94-119`, `app/escala/models.py:1354-1362,1552-1557`
+
+- RED: incluir `plano_folgas` na medição antes/depois de acrescentar cinco pessoas. Hoje está ausente. `app/escala/tests/test_escopo_do_supervisor.py:350-378`
+
+## FILA
+
+- **ESMERIL:** excluir variante legada sem vínculos próprios, mas com filha oculta, denuncia a filha pela mensagem. A existência desse cadastro legado hoje [nao verificado]. `app/escala/views.py:510-515`, `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:806`
+- **ESCOPO-POR-BASE:** importação de `mixins` antes de `models` pode alcançar `Setor` antes da definição de `COMPETENCIAS`. A ordem configurada carrega colaboradores primeiro. `app/colaboradores/mixins.py:9,32`, `app/colaboradores/services/estrutura.py:14`, `app/colaboradores/models.py:602`
+- **ESCOPO-POR-BASE:** fortalecer prova dos perfis amplos, incluindo ordem, totais da lista de tipos e plano sem empresa. `app/escala/tests/test_escopo_do_supervisor.py:331-348`
+
+## RESPOSTAS 1 A 11
+
+1. **13 portas:** plano (1), tipos (2), JSON (3), busca (4) e calendários (5) recortam seus vínculos diretos. O plano tem B2/B6. `app/escala/views_plano_folgas.py:50`, `app/escala/views.py:359,458,578,643`
+   - Excluir (6), toggle (7), lote (8), remover (9), aplicar calendário (10), editar calendário (11) e wizard (12) possuem conferência, com as ressalvas dos bloqueios. `app/escala/views.py:498,617,770,686`, `app/escala/views_plano_folgas.py:156,226`, `app/escala/views_wizard.py:145`
+   - IA (13) fecha antes da sessão. Busca de tipos, cópia, preview e mini-cadastro receberam filtros. As três portas da régua fecham. `app/core/views_ia.py:886`, `app/escala/views.py:477,552,826,868`, `app/escala/views_wizard.py:243,266`
+2. **Recusa:** toggle/lote e remove equiparam JSON de ID ausente e alheio. Busca retorna lista vazia. Exclusão confere antes das contagens. Persistem B3/B4 e a ressalva da fila. `app/escala/views_plano_folgas.py:148,222`, `app/escala/views.py:498-515,580-583,623`
+3. **Perfis amplos:** plano sem empresa conserva o ramo antigo. `select_related` não restringe o universo. `_pessoas_por_tipo` prioriza posto do vínculo. O fallback cadastral é inalcançável pelo esquema atual, cujo posto é obrigatório. `tem_filha` e `tem_vinculo` conservam o universo amplo. `app/escala/views_plano_folgas.py:65-87`, `app/escala/views.py:148-153,246-254`, `app/escala/models.py:1129`
+4. **Atomic:** recusas de vigência e nome repetido antecedem escritas. Tela velha e motivo obrigatório continuam protegidos pelo atomic interno do serviço. A nova transação estende a duração das travas até montar a resposta e posterga callbacks de commit. `app/colaboradores/services/vinculo.py:932-940`, `app/escala/folgas.py:806`, `app/escala/services/cadastro_tipo.py:388-425`, `app/escala/views_wizard.py:146-159`
+   - O best-effort da regeneração e da auditoria já existia. A auditoria usa savepoint próprio. `app/escala/services/cadastro_tipo.py:430-444`, `app/core/observ.py:129-137`
+5. **Travas:** postos, empresas, colaboradores e vínculos são adquiridos em ordem crescente. Tipo e calendário antecedem essa sequência. Há inversão com a porta de calendário individual, B5. `app/escala/escopo.py:35-51`, `app/escala/views.py:762-770`
+6. **Reconferência:** relê o proprietário efetivo e o cadastro dos atingidos. Gestão de Campo usa a mesma trava do posto, serializando a troca de dono. `app/escala/escopo.py:54-74`, `app/colaboradores/mixins.py:221-231`, `app/colaboradores/services/estrutura.py:210-222`
+7. **Consumidores:** a mudança alcança dashboard, troca de plantão, rescisões, resolver, par relâmpago, gaveta e botão de cadastro x realidade. Supervisor com vínculo duplicado perdedor ou desligado perde alcance. Perfis amplos conservam seus ramos. `app/core/views.py:356`, `app/ponto/views_troca_de_plantao.py:49`, `app/folha/views_rescisao.py:30`, `app/chamados/services/resolver.py:113`, `app/ponto/services/par_relampago_na_lista.py:434`, `app/colaboradores/views.py:3247`, `app/escala/views.py:914`, `app/colaboradores/mixins.py:209-231`
+8. **IA:** POST, proposta, intake e botão compartilham o predicado. Qualquer supervisor de posto que antes tivesse uma ação da união perde acesso, conforme decidido. Contas reais nessa situação [nao verificado]. `app/core/ia_acoes.py:69-71`, `app/core/views_ia.py:886-924`, `app/core/context_processors_ia.py:30-31`, `app/templates/base.html:300`
+9. **Consultas:** B6. As quatro outras leituras possuem medição de crescimento por pessoa, ainda sem resultado observado. `app/escala/tests/test_escopo_do_supervisor.py:350-378`
+10. **Testes:** reconferências usam mocks de retirada de posto, sem concorrência entre conexões. Perfis amplos são comparados entre si. Navegador abre HTML em disco e confere o endereço forjado pelo cliente Django. O teste C5 conserva suas asserções e adapta os dublês ao ramo amplo. `app/escala/tests/test_escopo_do_supervisor.py:238-255,331-348,396-449`, `app/escala/tests/test_escala_nao_descreve_c5_sem_banco.py:99-106,151-192`
+11. **Escopo:** nenhuma concessão nova de RBAC, alteração direta de motor, folha ou batida no diff fornecido. Os bloqueios decorrem dos caminhos alcançados pela autorização. Órfão novo específico [nao verificado]. `app/colaboradores/mixins.py:193-196`, `app/escala/escopo.py:13-74`
+
+## NAO VERIFICADO
+
+- RED, 22 mutantes, suíte, navegador com navegação HTTP real, tempos medidos e igualdade da frota antes/depois [nao verificado]. [nao verificado]
+- Ferramentas do Haiku ausentes da implementação examinada. A obra está registrada como encerrada sem pouso. `app/docs/BACKLOG.md:3082`
+- Confirmação independente do hash por Git indisponível nesta cópia [nao verificado].
+
+## 27/12 15:33 · sessao db76a2824afc · COPILOTO-CONVERSA-POR-SESSAO · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 3 | commit 5a1a8ecff3a6fba61e6569fcb3bf131518a54cbb | proximo: certificar r_c3 e conferir teto com Ronald | onde: app/core/tests/test_copiloto_nao_guarda.py:185
+
+**BLOQUEIOS**
+
+Nenhum defeito no código certo demonstrado por porta de produção, conforme CLAUDE.md:166-173.
+
+**FILA**
+
+1. ESMERIL — permanece o retorno tardio após encerramento pelo ícone. app/templates/core/_copiloto.html:179-192
+2. PROVA — recuperar a cobertura do histórico e do aviso no próprio documento restaurado. app/core/tests/test_copiloto_nao_guarda.py:195-210
+3. Ronald — conferir a contagem do teto e atualizar o registro para duas voltas. app/docs/CORTES.md:2745; app/docs/BACKLOG.md:3076
+
+**1. Delta.** Somente R6, conforme x_6. Todas as asserções foram mantidas textualmente, mas duas ficaram semanticamente mais fracas. O histórico e `respondeu` agora são conferidos após recarga, que reinicializa ambos. Uma falha isolada nessa limpeza durante `pageshow` fica mascarada. app/core/tests/test_copiloto_nao_guarda.py:190-210; app/templates/core/_copiloto.html:143-149,195
+
+**2. Medição.** Sim. A leitura de `volta` ocorre imediatamente após o despacho síncrono. Sem o ouvinte, deve cair `assertFalse` da linha 203. Sem `limpar()`, deve cair a igualdade com texto vazio da linha 204. app/core/tests/test_copiloto_nao_guarda.py:195-204; app/templates/core/_copiloto.html:194-196. Execução dos mutantes [nao verificado].
+
+**3. Término.** Sem PWA, a recarga explícita assegura o caminho para a segunda fase. Com PWA, são pedidas duas recargas na mesma tarefa. O código não demonstra que o Chromium sempre as consolida. Caso uma terceira carga ocorra após a remoção da chave, a sonda recomeça. app/static/pwa.js:431; app/core/tests/test_copiloto_nao_guarda.py:187-199. Ocorrência efetiva [nao verificado]. Há prazo externo de 120 segundos. app/core/tests/smoke_processo.py:14-34
+
+**4. Isolamento.** Cada execução tem perfil próprio. R6 remove a chave antes de medir a segunda carga, e R3 compara suas próprias chaves em outra execução. app/core/tests/test_smoke_chromium.py:169-176; app/core/tests/test_copiloto_nao_guarda.py:125-139,187-191
+
+**5. Corte.** Os requisitos funcionais e proibidos estão respeitados no x_7. Porém, somando inserções e remoções de produto, são 46 linhas, 19 inseridas e 27 removidas, diante do teto de 40. A divergência literal exige decisão de Ronald antes do pouso. app/templates/core/_copiloto.html:130-218; app/core/views_ia.py:893-899; app/docs/CORTES.md:2745; app/docs/LEIS.md:62
+
+**NAO VERIFICADO**
+
+Identidade Git independente, consolidação das recargas pelo Chromium, certificação do código certo, dezessete defeitos plantados, suíte e produção [nao verificado]. [nao verificado]
 
 ## 27/12 14:41 · sessao 6630a78fb455 · ESCOPO-POR-BASE · construtor · origem=Code
 
@@ -1566,371 +2467,4 @@ RESUMO: achado | bloqueia 0 | proximo: certificação pelo Code (RED, mutantes, 
 
 LEI-AKITA: origem=app/ponto/tests/test_razao_sobra_c6_txt_sem_banco.py:49, testemunha=app/folha/views.py:256-298, RED=app/ponto/tests/test_razao_sobra_c6_txt_sem_banco.py:15, quem-mais-le=censo D-5, juizes novos=0, padrao=Single Source of Truth.
 
-## 27/12 12:32 · sessao 0641401044dc · CENTRAL-DE-ACAO-LISTA · verificador · origem=Code
-
-RESUMO: verde | fila 1 | commit 453e83244fab202a7c1e9617c5623a649033b6f3 | proximo: Ronald decidir sobre reforço do teste x_1 | onde: app/chamados/tests/test_resolver_lista.py:316
-
-- **Lista** — a coluna e a célula existem exclusivamente em Cobrar. `app/templates/chamados/resolver.html:77,93`.
-- **Gaveta** — o defeito pode mudar o HTML bruto de `data-primeiro-aparelho`. O JavaScript só lê seu valor quando encontra a célula correspondente. `app/templates/chamados/partials/_resolver_pessoa.html:9`; `app/templates/chamados/partials/_js_resolver.html:449-451`.
-- **Caso que muda de lado** — a releitura refaz o recorte pelo lado solicitado e remove a linha se acabarem seus casos nesse lado. `app/chamados/services/resolver.py:240-269`; `app/templates/chamados/partials/_js_resolver.html:436-441`.
-- **Cobrar recebe caso vindo de Resolver** — o primeiro caso é recalculado depois do filtro por lado, tanto na lista quanto na gaveta. `app/chamados/views_resolver.py:253,268-270,316-319`.
-- **Troca de aba com gaveta aberta** — substitui a tabela inteira, fecha a gaveta e invalida releituras antigas. `app/templates/chamados/partials/_js_resolver.html:79-101,173-184,479`.
-- **Outros templates** — `modal_fio.html:165` e `_pergunta_card.html:34`, ambos em `app/templates/chamados/partials/`, leem o atributo da pergunta, produzido independentemente do dicionário da linha. `app/chamados/services/pergunta_no_aparelho.py:59-76`.
-- **API, exportação e gravação** — os dois consumidores de `apresentar_linhas` terminam em renderização HTML. Os POSTs seguem suas próprias portas. `app/chamados/views_resolver.py:114,269,288,319,359,393-444`.
-- **Comparações** — `test_2_7` compara duas saídas sujeitas à mesma limpeza. `app/chamados/tests/test_resolver_lista.py:257`. O auxiliar `lista()` dos testes de autoridades chama o enriquecimento anterior à limpeza. `app/chamados/tests/test_resolver_lista_autoridades.py:517-520,683-688,702-705`.
-- **Fila 1** — `test_2_9` verifica o vazio numa batida sem pergunta emitida. `app/chamados/tests/test_resolver_lista.py:297-316`.
-
-**Menor teste** — acrescentar após `app/chamados/tests/test_resolver_lista.py:315`, reaproveitando a linha de Cobrar cujo valor preenchido já foi confirmado.
-
-```python
-self.assertEqual(resolver.apresentar_linhas(
-    [dict(linha, lado=resolver.RESOLVER)],
-    agora=hora(12, dia=date(2026, 12, 26)))[0]['no_aparelho'], '')
-```
-
-Essa asserção detecta diretamente a retirada da limpeza, por leitura de `app/chamados/services/resolver.py:235-237`.
-
-**[nao verificado]** Execução do teste proposto, ocorrência em produção e consumidores externos do HTML bruto. Nenhum efeito funcional adicional encontrado na cópia. [nao verificado]
-
-## 27/12 12:32 · sessao 4f9317fca951 · COPILOTO-CONVERSA-POR-SESSAO · construtor · origem=Code
-
-RESUMO: achado | proximo: Code ajustar os dois testes fora de ARQUIVOS e certificar RED, mutantes e suite | onde: app/ponto/tests/test_aviso_abono_dia_trabalhado.py:49
-
-## Construção
-
-Cura entregue na cópia sobre a BASE `9383b4181dba6fabbc861fc6917851ac50c7e170`, dentro do teto. Aval compatível com `app/docs/CORTES.md:2737` e `app/docs/LEIS.md:798`.
-
-| Decisão | Implementação |
-|---|---|
-| N-1 | Histórico em memória, alimentado pelas duas funções de bolha. Envio das últimas seis mensagens. `app/templates/core/_copiloto.html:143-170,215` |
-| N-2 | Retiradas a restauração da conversa e a persistência da abertura. `app/templates/core/_copiloto.html:143-199` |
-| N-3 | Remoção das duas chaves antes da guarda de acesso ao painel. `app/templates/core/_copiloto.html:131-134` |
-| N-4 | Ícone limpa memória e tela. X apenas oculta. `app/templates/core/_copiloto.html:147-149,188-199` |
-| N-5 | `pageshow` persistido fecha o painel e reinicia a conversa e o aviso. `app/templates/core/_copiloto.html:136,194-196` |
-| N-6 | `respondeu` inicia em zero e passa a um após HTTP bem-sucedido e leitura do JSON da pergunta. `app/templates/core/_copiloto.html:143,170-180` |
-| N-7 | Confirmação sem `respondeu=1` consome a proposta e devolve `proposta_nao_mostrada`, solicitando novo pedido. `app/core/views_ia.py:893-899` |
-| N-8 | Caminho existente do intake e da pergunta comum preservado. `app/core/views_ia.py:910-949` |
-| N-9 | Preferência de posição por usuário preservada. `app/templates/core/_copiloto.html:580-596` |
-| N-10 | Adequados os sete arquivos de testes autorizados, exclusivamente com `respondeu=1`. `app/core/tests/test_ia_cobrar.py:99`, `app/core/tests/test_ia_declarar_dia.py:138`, `app/core/tests/test_ia_escala_com_sim.py:64`, `app/core/tests/test_ia_escreve_com_sim.py:70`, `app/core/tests/test_ia_intake.py:53`, `app/core/tests/test_haiku_cirurgico.py:59`, `app/chamados/tests/test_fila_validar_lote.py:488` |
-
-## Quem mais lê
-
-Dois consumidores de confirmação encontrados fora de ARQUIVOS, declarados para ajuste pelo Code conforme o brief.
-
-- `app/ponto/tests/test_aviso_abono_dia_trabalhado.py:49` envia `sim` diretamente.
-- `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:133` centraliza as perguntas de várias confirmações, inclusive a de `:475`.
-
-O servidor continua consumindo o histórico por `_fio_do_pedido`. A proposta e o escritor permanecem nos sítios existentes. `app/core/views_ia.py:69-86,108-126,155-157,159-193,936`
-
-O BACKLOG já registra o desenho, o teto, o aceite das páginas anteriores e a independência da RECUSA-DO-ADMIN. `app/docs/BACKLOG.md:833,3076-3077`
-
-## RED-CERTO
-
-Todos os testes novos estão em `app/core/tests/test_copiloto_nao_guarda.py`. Motivos do RED identificados por leitura, com execução **[nao verificado]**.
-
-| RED | Motivo esperado na BASE | Teste | [nao verificado]
-|---|---|---|
-| R-1 | A conversa legada reabre no painel de B e integra o histórico antigo. | `:97` |
-| R-2 | As chaves legadas permanecem nas contas com IA e nas contas com Pautas. | `:97,114` |
-| R-3 | Perguntar grava novas chaves de conversa. | `:119` |
-| R-4 | O comportamento de encerramento e ocultação usa armazenamento e o POST omite `respondeu`. | `:138` |
-| R-5 | Os pedidos omitem o aviso. O teste diferencia rede, HTTP 500, JSON inválido, proposta do botão e sucesso. | `:159` | [nao verificado]
-| R-6 | A BASE carece do reinício pelo `pageshow` persistido. | `:177` |
-| R-7 | A confirmação sem o aviso chega ao escritor do lote. | `:205,218` |
-| R-8 | A proposta armada cuja resposta se perdeu pode ser aplicada pelo `sim` seguinte. | `:234` | [nao verificado]
-| R-9 | Cobertura de conservação, combinada com R-7 para lote e R-10 para férias. Com `1`, deve escrever uma vez. | `:218,247` |
-| R-10 | Exercita intake, lembrete e complemento sem aviso. O RED do mesmo teste ocorre quando o `sim` sem aviso escreve na BASE. | `:247` | [nao verificado]
-
-As asserções de conservação de R-9 e R-10 já correspondem ao comportamento esperado da BASE. Foram incorporadas a testes que também cobram a nova recusa. [nao verificado]
-
-## Defeitos a plantar individualmente
-
-Trechos abaixo são substituições propostas para o certificador. Resultado dos plantios **[nao verificado]**.
-
-**M-1 — Guardar volta a persistir.** `app/templates/core/_copiloto.html:145`
-
-```javascript
-historico.push({q:quem,t:texto}); [nao verificado]
-```
-
-Para:
-
-```javascript
-historico.push({q:quem,t:texto}); [nao verificado]
-localStorage.setItem('hxIaFio',JSON.stringify(historico));
-```
-
-Cobra R-3, `app/core/tests/test_copiloto_nao_guarda.py:119`.
-
-**M-2 — Limpeza após a saída de quem só vê Pautas.** Mover:
-
-```javascript
-try{localStorage.removeItem('hxIaFio');localStorage.removeItem('hxIaAberto');}catch(e){}
-```
-
-De `app/templates/core/_copiloto.html:131` para imediatamente depois de:
-
-```javascript
-if(!b||!p)return;
-```
-
-Cobra R-2, `app/core/tests/test_copiloto_nao_guarda.py:114`.
-
-**M-3 — Limpar uma chave apenas.** `app/templates/core/_copiloto.html:131`
-
-```javascript
-try{localStorage.removeItem('hxIaFio');localStorage.removeItem('hxIaAberto');}catch(e){}
-```
-
-Para:
-
-```javascript
-try{localStorage.removeItem('hxIaFio');}catch(e){}
-```
-
-Cobra R-2, `app/core/tests/test_copiloto_nao_guarda.py:114`.
-
-**M-4 — Apagar também a posição.** `app/templates/core/_copiloto.html:131`
-
-```javascript
-try{localStorage.removeItem('hxIaFio');localStorage.removeItem('hxIaAberto');}catch(e){}
-```
-
-Para:
-
-```javascript
-try{localStorage.clear();}catch(e){}
-```
-
-Cobra R-2, `app/core/tests/test_copiloto_nao_guarda.py:114-117`.
-
-**M-5 — Histórico sem mensagens da página.** `app/templates/core/_copiloto.html:168`
-
-```javascript
-var hist=historico.slice(-6).map(function(m){return {quem:(m.q==='Voce'?'admin':'ia'),texto:m.t};});
-```
-
-Para:
-
-```javascript
-var hist=[];
-```
-
-Cobra R-4, `app/core/tests/test_copiloto_nao_guarda.py:138-155`.
-
-**M-6 — Encerramento limpa somente a tela.** `app/templates/core/_copiloto.html:147-150`
-
-```javascript
-function limpar(){
-  historico=[];
-  fio.innerHTML='';
-}
-```
-
-Para:
-
-```javascript
-function limpar(){
-  fio.innerHTML='';
-}
-```
-
-Cobra R-4, `app/core/tests/test_copiloto_nao_guarda.py:155`.
-
-**M-7 — X encerra a conversa.** `app/templates/core/_copiloto.html:197-199`
-
-```javascript
-fec.addEventListener('click',function(){
-  p.style.display='none'; b.classList.remove('hx-ia-aberto');
-});
-```
-
-Para:
-
-```javascript
-fec.addEventListener('click',function(){
-  p.style.display='none'; b.classList.remove('hx-ia-aberto'); limpar();
-});
-```
-
-Cobra R-4, `app/core/tests/test_copiloto_nao_guarda.py:138-150`.
-
-**M-8 — Aviso ligado antes da resposta.** `app/templates/core/_copiloto.html:170`
-
-```javascript
-fd.append('respondeu',respondeu);
-```
-
-Para:
-
-```javascript
-respondeu=1; fd.append('respondeu',respondeu);
-```
-
-Cobra R-5, `app/core/tests/test_copiloto_nao_guarda.py:173`.
-
-**M-9 — Aviso ligado na falha.** `app/templates/core/_copiloto.html:180`
-
-```javascript
-.catch(function(e){bolha('IA-HASNER','Nao consegui falar com o assistente agora ('+e.message+').','#fee2e2');})
-```
-
-Para:
-
-```javascript
-.catch(function(e){respondeu=1;bolha('IA-HASNER','Nao consegui falar com o assistente agora ('+e.message+').','#fee2e2');})
-```
-
-Cobra R-5, `app/core/tests/test_copiloto_nao_guarda.py:173`.
-
-**M-10 — Proposta do botão liga o aviso.** `app/templates/core/_copiloto.html:215`
-
-```javascript
-guardar('IA-HASNER',texto);
-```
-
-Para:
-
-```javascript
-respondeu=1;guardar('IA-HASNER',texto);
-```
-
-Cobra R-5, `app/core/tests/test_copiloto_nao_guarda.py:159-173`.
-
-**M-11 — Volta pela memória perde o reinício.** `app/templates/core/_copiloto.html:195`
-
-```javascript
-if(e.persisted){p.style.display='none'; b.classList.remove('hx-ia-aberto'); limpar(); txt.value=''; respondeu=0;}
-```
-
-Para:
-
-```javascript
-if(!e.persisted){p.style.display='none'; b.classList.remove('hx-ia-aberto'); limpar(); txt.value=''; respondeu=0;}
-```
-
-Cobra R-6, `app/core/tests/test_copiloto_nao_guarda.py:177-188`.
-
-**M-12 — Servidor aceita aviso ausente.** `app/core/views_ia.py:896`
-
-```python
-if request.POST.get('respondeu') != '1':
-```
-
-Para:
-
-```python
-if request.POST.get('respondeu', '1') != '1':
-```
-
-Cobra R-7, `app/core/tests/test_copiloto_nao_guarda.py:209,218-224`.
-
-**M-13 — Recusa conserva a proposta viva.** `app/core/views_ia.py:895-899`
-
-```python
-del request.session[PROPOSTA_NA_SESSAO]
-if request.POST.get('respondeu') != '1':
-    return JsonResponse({'resposta': 'Esta pagina ainda nao mostrou nenhuma proposta. Voce precisa pedir de novo.',
-                         'motivo': 'proposta_nao_mostrada'})
-resp = _aplicar_proposta(request, proposta)
-```
-
-Para:
-
-```python
-if request.POST.get('respondeu') != '1':
-    return JsonResponse({'resposta': 'Esta pagina ainda nao mostrou nenhuma proposta. Voce precisa pedir de novo.',
-                         'motivo': 'proposta_nao_mostrada'})
-del request.session[PROPOSTA_NA_SESSAO]
-resp = _aplicar_proposta(request, proposta)
-```
-
-Cobra R-7, `app/core/tests/test_copiloto_nao_guarda.py:213-215`.
-
-**M-14 — Recusa cai no serviço de IA.** `app/core/views_ia.py:894`
-
-```python
-if proposta and _e_um_sim(pergunta):
-```
-
-Para:
-
-```python
-if proposta and _e_um_sim(pergunta) and request.POST.get('respondeu') == '1':
-```
-
-Cobra R-7, `app/core/tests/test_copiloto_nao_guarda.py:210`.
-
-**M-15 — Derruba a ação em curso.** `app/core/views_ia.py:915`
-
-```python
-_ik_estado = _intake_vivo(request)
-```
-
-Para:
-
-```python
-if request.POST.get('respondeu') != '1':
-    request.session.pop(INTAKE_NA_SESSAO, None)
-_ik_estado = _intake_vivo(request)
-```
-
-Cobra R-10, `app/core/tests/test_copiloto_nao_guarda.py:247-254`.
-
-## Teto conferido
-
-| Diff | Adicionadas/alteradas | Removidas | Saldo |
-|---|---:|---:|---:|
-| Produto | 19 | 27 | 21 de 40 |
-| Testes novos | 260 | 0 | 0 de 260 | [nao verificado]
-| Adequações N-10 | 23 | 23 | — |
-
-Contagem por `git diff --numstat` e tamanho de `app/core/tests/test_copiloto_nao_guarda.py:1-260`. Os nove arquivos Python passaram pela análise sintática com `ast.parse`.
-
-**Pendências de certificação:** execução do RED na BASE, mutantes, Chromium, suíte e efeito em produção **[nao verificado]**. [nao verificado]
-
-LEI-AKITA: origem=app/templates/core/_copiloto.html:143,app/core/views_ia.py:894, testemunha=app/templates/core/_copiloto.html:168, RED=app/core/tests/test_copiloto_nao_guarda.py:97,218, quem-mais-le=app/core/views_ia.py:69,app/ponto/tests/test_aviso_abono_dia_trabalhado.py:49,app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:133, juizes novos=0, padrao=Single Source of Truth.
-
-## 27/12 12:29 · sessao c4ca71ea7b53 · TIPO-ESCALA-EDICAO-SOBRE-TELA-VELHA · construtor · origem=Code
-
-RESUMO: achado | proximo: Code conferir RED, mutantes, ruff e suite | onde: app/escala/services/cadastro_tipo.py:400
-
-Cura e oito testes entregues na cópia. 30 linhas de produto e 129 de teste acrescentadas, com 8 e 1 retiradas, respectivamente. Sintaxe Python conferida. RED, mutantes, ruff e suíte [nao verificado]. [nao verificado]
-
-## Decisões
-
-- **D-1** — Marca SHA-256 da foto normalizada e dos seis campos adicionais. Campo escondido na edição. `cadastro_tipo.py:368`, `wizard_tipo_escala.html:19`.
-- **D-2** — Conferência sob trava, antes da gravação e da exigência de motivo. `cadastro_tipo.py:394-404`.
-- **D-3** — Envio equivalente ao cadastro atual permitido. `cadastro_tipo.py:400`.
-- **D-4** — Ausência de `visto` preserva o comportamento anterior. `cadastro_tipo.py:396`.
-- **D-5** — Recusa com o aviso solicitado, formulário preenchido e caixa Motivo fechada. `views_wizard.py:134-139`, `wizard_tipo_escala.html:206-207`.
-- **D-6** — Reexibição conserva a marca recebida no POST. `views_wizard.py:102`.
-- **D-7** — Trava `select_for_update(no_key=True)`. `cadastro_tipo.py:395`.
-- **D-8** — Remoção dos espaços dos dias de folga. `views_wizard.py:106`.
-
-## RED-CERTO — mutantes a plantar
-
-| Regra | Teste que deve detectar | Antes → depois do plantio | [nao verificado]
-|---|---|---|
-| D-1 | `test_marca_inclui_nome_e_permissao_he`, `test_wizard_views.py:229` | `foto.update(...)` → remover a inclusão dos campos adicionais |
-| D-2 | `test_tela_velha_gaveta` e `test_tela_velha_pagina`, `test_wizard_views.py:222-226` | Conferência em `cadastro_tipo.py:400-401` → remover a conferência. Os testes cobram recusa, preservação do cadastro e da célula de B e ausência de regeneração por A. | [nao verificado]
-| D-3 | `test_clique_duplo`, `test_wizard_views.py:242` | Condição completa → retirar `and marca_cadastro(tipo) != marca_atual` |
-| D-4 | `test_sem_visto_aceita_edicao_legada`, `test_wizard_views.py:252` | `if visto is not None and not criar` → `if not criar` |
-| D-5 | Dois testes de tela velha, `test_wizard_views.py:210-212` | `except (MotivoCargaObrigatorio, TelaVelha)` → `except MotivoCargaObrigatorio`. Em mutante separado, retirar `and not tela_velha` do template. | [nao verificado]
-| D-6 | `test_motivo_preserva_visto_e_permite_corrigir` e reenvio da tela velha, `test_wizard_views.py:261` e `:208-214` | Marca recebida no POST → recalcular `marca_cadastro(tipo)` na recusa |
-| D-7 | `test_edicao_trava_tipo_sem_travar_novo_vinculo`, `test_cadastro_tipo_service.py:15` | `select_for_update(no_key=True)` → `select_for_update()` |
-| D-8 | `test_folgas_legadas_com_espaco`, `test_wizard_views.py:273` | `dia.strip()` → `dia` |
-
-Resultados esperados dos mutantes [nao verificado].
-
-## Outros escritores fora da conferência
-
-- Admin Django — `escala/admin.py:28`, `cadastro_tipo.py:488-491`.
-- Chamado de folga — `chamados/services/limbo_folgas.py:84`.
-- Reclassificação da base — `cadastro_tipo.py:141`.
-- Criação por cópia e derivação — `cadastro_tipo.py:505`, `:547`.
-- Exclusão — `cadastro_tipo.py:529`.
-
-LEI-AKITA: origem=app/escala/services/cadastro_tipo.py:400, testemunha=app/escala/views_wizard.py:102, RED=app/escala/tests/test_wizard_views.py:222-226, quem-mais-le=app/escala/views_wizard.py:244 e app/escala/tests/test_carga_do_tipo.py, juizes novos=0, padrao=Single Source of Truth.
-
-_7549 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7552 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
