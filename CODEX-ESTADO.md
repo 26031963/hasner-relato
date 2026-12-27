@@ -1,7 +1,59 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 19:33** · publicado em **27/12/2026 19:36** (UTC-3)
+> Ultima resposta processada: **27/12/2026 19:48** · publicado em **27/12/2026 19:52** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 19:48 · sessao 9140f1bca9a2 · ESMERIL-DA-FABRICA · construtor · origem=Code
+
+RESUMO: achado | proximo: Code conferir RED-CERTO e executar provas na VM | onde: bin/acorda.py:483
+
+**Cura implementada na cópia**, nos sete arquivos autorizados.
+
+- Reserva durável, identidade exclusiva e recuperação pelo registro de tentativas. `bin/acorda.py:253-329`
+- Continuidade da lease após queda da ACORDA. `bin/acorda.py:406-480`
+- Consumo persistente do verde e publicação da evidência do vermelho para a espera. `bin/rc_sem_colher.py:450`
+- B18 entregue com diagnóstico único da linha ilegível e reconhecimento da colheita V6. `bin/acorda.py:483`, `bin/tests/test_acorda.sh:1169`
+
+### Provas locais
+
+| Ensaio | Resultado observado |
+|---|---|
+| B01–B18 e três complementos | 21/21 passaram |
+| Juiz da espera | 7/7 passaram |
+| Colheita | 21/21 passaram |
+| C15 atualizado | Passou | [nao verificado]
+| Defeitos plantados | 24/24 deram RED |
+
+Registros dos ensaios em `/tmp/tmp.niazhM5iZr/orq_casos_entrega.log:1`, `orq_juiz_entrega.log:1`, `orq_colher_entrega.log:1` e `mutantes_orq_entrega.log:1`.
+
+B13 e B14 falharam sobre a base porque a volta não abria pelo registro. `red_base_B13.log`, `red_base_B14.log`, últimas linhas.
+
+### Mutantes
+
+Os 20 defeitos exigidos foram exercitados conforme abaixo.
+
+| Nº | Regra retirada | Caso |
+|---|---|---|
+| 1 | Exclusão entre despachantes | B01 |
+| 2–4 | Reserva anterior ao GO, recuperação após 180 s e exclusão do lançador atrasado | B02–B03 |
+| 5–7 | Identidade do passo, SHA e existência de abertura | B04 |
+| 8–10 | Unidade viva, fechamento único e integridade global do registro | B05, B06, B18 |
+| 11–13 | Código original, continuidade da lease e consulta ao ID remoto | B07, B03, B08 |
+| 14–15 | Admissão e preservação do 75 | B09–B10 |
+| 16–17 | Consumo idempotente e bloqueio do sucessor | B11–B12 |
+| 18–20 | Espera pelo veredito, pausa, geração e SHA | B13–B17 |
+
+Os mutantes adicionais atingiram a troca de PROXIMO após consumo, a colheita de plano utilizável e o censo C15. `bin/tests/test_acorda.sh:1119`, `bin/tests/test_colher_rc.sh:606`, `bin/tests/test_tentativa.sh:123`
+
+**Economia observada nos ensaios:** zero despachos duplicados, um sucessor no verde e acordada com evidência no vermelho. `bin/tests/test_acorda.sh:996`, `bin/tests/test_acorda.sh:1189`
+
+### Portões pendentes
+
+- A prova da lease e do repasse de geração e SHA usou um dublê do systemd. Unidade real [nao verificado].
+- Os selos legados completos que criam commits nas fixtures ficaram pendentes pela vedação expressa a `git commit`. `bin/tests/test_acorda.sh:69`, `bin/tests/test_rc_sem_colher.sh:113`, `bin/tests/test_suite_rota_pista.sh:159`
+- Suite inteira, bateria de host, verificador, `APROVA-DIFF`, semana de 20 voltas e economia em produção [nao verificado]. [nao verificado]
+
+A certificação permanece com o Code e o opus verificador, conforme o rito contratado.
 
 ## 27/12 19:33 · sessao 384470ea9ff9 · CENTRAL-DE-ACAO-LISTA-F4 · leitura · origem=Code
 
@@ -1230,51 +1282,4 @@ Com `app/colaboradores/` fora do lote, a proposta é o B1d receber explicitament
 
 O contrato resolve as perguntas de lei. L-002 preserva fonte única, L-006 exige cadastro, L-080 preserva identidade por pessoa, L-095 dá a autoridade do dinheiro lavrado, L-097 rege HE, L-110 exige esperado pela regra e L-117 reserva lei nova ao corte literal. `app/docs/LEIS.md:60,64,109,115,117,138,140,762-764`. Nenhum juiz novo é necessário. `app/core/juizes.py:339-367`.
 
-## 27/12 19:19 · sessao 02aedd5d52cd · GESTAO-DE-CAMPO-PAGINA-UNICA-F2 · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 2 | commit fd04bd56efcac591da8713e0a381a5a25ce97cde | proximo: devolver ao Ronald pelo x_1 | onde: app/templates/core/partials/_supervisores_script.html:767
-
-## BLOQUEIOS
-
-**B7 — A nova releitura pode desmanchar a escolha do dia.** Regressão desta volta, bloqueante pelo `CLAUDE.md:166-174`.
-
-- Pela porta real: transferir um posto → fechar enquanto o POST demora → abrir pela última atividade → escolher ontem → terminar a transferência enquanto a leitura de ontem está pendente. `_gaveta_posto_script.html:171-188`; `_supervisores_script.html:414-416,750-767`.
-- A releitura automática pede o dia anterior do campo (`defaultValue`), incrementa `serieAtividade` e invalida a escolha do usuário. A resposta substitui a seção e o endereço do PDF. `_supervisores_script.html:722-737,767`; `_painel_campo_dia.html:8-13`.
-- RED proposto: ampliar `test_historico_e_dia_a_dia_releem_a_gravacao_da_gaveta_do_posto`, modo `linha`, prendendo a leitura de ontem e cobrando sua permanência após liberar a transferência. Falharia nesta versão pela sequência acima, execução [nao verificado]. `test_smoke_supervisao_campo.py:1056-1154`.
-- Mesma classe de B3, duas releituras concorrentes disputando o conteúdo vigente. `_supervisores_script.html:723-737,762-767`.
-
-## FILA
-
-1. Permanecem o aviso de falha recuperado pelo retorno e a omissão dos nomes dos postos mudados. `_supervisores_script.html:221,574,597-598`.
-2. Permanece a perda do Desfazer válido quando falha uma releitura isolada da página. `_supervisores_script.html:140-148,785-790`.
-
-## RESPOSTAS
-
-**1.** A cura alcança a abertura pela última atividade, inclusive durante o carregamento. O comportamento depende da origem registrada. `_supervisores_script.html:607-610,758-775`.
-
-| Origem | Transferência termina antes | Durante a abertura | Depois da abertura |
-|---|---|---|---|
-| Nome ou carga da linha | GET novo | Pode conservar fotografia antiga | Só página relida |
-| Dia a dia | GET novo | Releitura parcial pendente | Releitura parcial, com B7 |
-| Nome em Postos | GET novo | Pode conservar fotografia antiga | Só página relida |
-| Retorno pelo posto | GET novo | Depende da origem conservada | Depende da origem conservada |
-| Histórico ou seu detalhe | GET novo | Releitura pendente | Releitura parcial |
-
-`_supervisores_script.html:412-416,593-610,668-674,758-791`; `_gaveta_posto_script.html:13-23,188,289-295`.
-As fotografias antigas das demais origens permanecem no caso raro aceito em x_3. A atividade também pode ficar antiga nelas. `_supervisor_gaveta.html:30-33`; `_supervisores_script.html:762`.
-
-**2.** `guardarFoco` produz o seletor da linha pelo primeiro atributo `data-*`; `ondeEstaOFoco` produz os seletores dos postos. Apenas o botão da última atividade termina em ` [data-dia-a-dia]`. O foco é explicitamente colocado no gatilho. `_supervisores_script.html:78-87,314-335,607-609`; `_supervisores_linha.html:14`.
-
-**3.** B3 retorna na concorrência descrita em B7. Permanecem as proteções de identidade, trava, Desfazer vencido, foco e nomes mudados relativas às leituras anteriores. `_supervisores_script.html:197-233,265,580-585,616-637,726`. Definição original de B1 e B2 [nao verificado].
-
-**4.** As expectativas corrigidas conferem: dois quadros, três postos com supervisor e rota parcial da atividade. As demais cobranças e a comparação integral dos pedidos permanecem. `test_supervisao_campo.py:261-298`; `test_smoke_supervisao_campo.py:523-525,577,1145-1154,1763-1785`. Enter/Espaço e a espera limitada por animações corrigem o acionamento real. A espera ainda exige alvo atingível e resultado funcional. `test_smoke_supervisao_campo.py:71-77,124,892-945`. A prova instrumental fornecida em x_7 sustenta essa correção, sem certificação independente [nao verificado].
-
-**5.** Confere pelos anexos x_3 e x_6: produto 15 + 1 = **16/40**, testes 73 + 6 = **79/160**. Diff acumulado independente [nao verificado]. [nao verificado]
-
-**6.** Os dois itens seguem fila, sem agravamento identificado nesta volta. `_supervisores_script.html:140-148,221,574,597-598,785-790`.
-
-## NAO VERIFICADO
-
-Execução do RED de B7, certificação dos mutantes, HEAD independente, logs da pista e ocorrência em produção [nao verificado].
-
-_7614 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7615 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
