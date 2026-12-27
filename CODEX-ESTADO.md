@@ -1,7 +1,133 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 08:20** · publicado em **27/12/2026 08:21** (UTC-3)
+> Ultima resposta processada: **27/12/2026 08:23** · publicado em **27/12/2026 08:23** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 08:23 · sessao 25589edff9e7 · RETRATO-PDF-CORTA-POR-QUE · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar RED-CERTO, mutantes e prova na sombra | onde: app/relatorios/tests/test_pdf_quebra_linha.py:63
+
+Construção entregue na cópia do hash `4c39d35902080edc4c76fe3b31244008f16e76a7`. A execução dos REDs permanece [nao verificado].
+
+## Decisões aplicadas [nao verificado]
+
+- **D-1.** Retrato com quebra de Colaborador, Posto, Escala, Por quê e cabeçalhos. `app/folha/views_retrato.py:468-494`
+- **D-2.** Depende de permanece `str`, com largura de 43 mm e cor do LED. Selo dos rótulos com contagem de 31 dias. `app/folha/views_retrato.py:482-494` · `app/relatorios/tests/test_pdf_quebra_linha.py:230`
+- **D-3.** Férias com nomes completos e `posto.nome`, aproveitando o `select_related` existente. `app/relatorios/services.py:314-315,353-354`
+- **D-4.** Férias com as cores vermelho, âmbar e cabeçalho branco em negrito. `app/relatorios/services.py:337-369`
+- **D-5.** HE com largura fixa, nome e posto completos, aviso quebrável e TOTAL em negrito. `app/ponto/views.py:855-879`
+- **D-6.** Inteligência com quebra das células de nome, empresa e cabeçalhos nas três listas. `app/inteligencia/views.py:565-582,619-637`
+- **D-7.** Histórico com valores e rótulos quebráveis nas duas tabelas superiores. Posto pelo nome. `app/relatorios/pdf_chamados.py:65-106`
+- **D-8.** Saldo para registro pela sessão no BACKLOG, conforme o censo fornecido. Registro efetivo [nao verificado].
+- **D-9.** Função compartilhada extraída e reutilizada pelo relatório de colaboradores. `app/relatorios/pdf_base.py:47-59` · `app/relatorios/views.py:1458-1460`
+- **D-10.** Escape único dos caracteres especiais, com quebra explícita entre segmentos dos motivos. `app/relatorios/pdf_base.py:47-59` · `app/folha/views_retrato.py:473-486`
+- **D-11.** `splitLongWords=1`, altura automática, `splitInRow=1` e repetição dos cabeçalhos aplicáveis. Selo de paginação com dois registros lógicos. `app/relatorios/pdf_base.py:53-59` · `app/relatorios/tests/test_pdf_quebra_linha.py:198-228`
+- **D-12.** Contrato dimensional sobre caracteres extraídos do PDF e associados à célula pelo MCID. `app/relatorios/tests/test_pdf_quebra_linha.py:63-173`
+
+## Larguras das tabelas
+
+Todas as medidas em mm, na ordem original das colunas.
+
+| Tabela | Antes | Depois | Soma antes → depois |
+|---|---|---|---:|
+| Retrato | 26/68/48/38/60/24 | 43/68/48/38/60/19 | 264 → 276 |
+| Férias | 45/32/40/22/15/26 | 85/75/40/22/15/26 | 180 → 263 |
+| HE | Automática | 65/29/46/12/22/20/32/25/25 | Automática → 276 |
+| Inteligência, faltosos | 90/60/25 | 90/60/25 | 175 → 175 |
+| Inteligência, scores | 90/60/25 | 90/60/25 | 175 → 175 |
+| Inteligência, férias | 90/55/30 | 90/55/30 | 175 → 175 |
+| Histórico, identificação | 35/130 | 35/130 | 165 → 165 |
+| Histórico, filtros | 40/125 | 40/125 | 165 → 165 |
+
+Fontes das medidas `app/folha/views_retrato.py:493-494` · `app/relatorios/services.py:362-363` · `app/ponto/views.py:870-871` · `app/inteligencia/views.py:619-637` · `app/relatorios/pdf_chamados.py:77-78,100-101`.
+
+## Conta em produção
+
+Conforme a sonda fornecida no anexo `x_3_conta_em_producao.txt:3-22`.
+
+| PDF | Nome | Posto | Empresa |
+|---|---:|---:|---:|
+| Retrato, acima da coluna original | 1/560 | 56/216 | — |
+| Férias, acima da coluna original | 235/560 | 216/216 | — |
+| HE, acima da largura proposta | 1/560 | 51/216 | — |
+| Inteligência, cada lista | 0/560 | — | 0/4 |
+| Histórico, identificação original | 0/560 | 3/216 | 0/4 |
+
+## REDs entregues
+
+Arquivo `app/relatorios/tests/test_pdf_quebra_linha.py`.
+
+| Selo | Motivo esperado do RED |
+|---|---|
+| Linha 186 | Invasão de nome e posto no Retrato, incluindo o caso ARCOS DOURADOS |
+| Linha 198 | Motivo comprido, dois donos, quebra explícita e paginação |
+| Linha 230 | Largura insuficiente de Depende de |
+| Linha 245 | Cortes e invasão em Férias, cores das linhas |
+| Linha 267 | Cortes, aviso comprido, dimensões e TOTAL da HE |
+| Linha 292 | Invasão nas três listas da Inteligência |
+| Linha 307 | Invasão na identificação e nos filtros do Histórico |
+
+O instrumento exige a presença das tabelas, integridade textual, quantidade de registros, dimensões, limites horizontais dos glifos e número de passagens auditáveis. `app/relatorios/tests/test_pdf_quebra_linha.py:63-173`
+
+## Defeitos a plantar individualmente
+
+Trechos literais da cura e respectivas substituições para a mutação. Execução e mordida [nao verificado].
+
+| Local | Antes de plantar | Depois de plantar |
+|---|---|---|
+| Retrato:483 | `celula_texto(_l.get('_nome') or '(cadastro ausente)', _cel)` | `_l.get('_nome') or '(cadastro ausente)'` |
+| Retrato:484 | `celula_texto(getattr(_l.get('_posto'), 'nome', '') or '', _cel)` | `getattr(_l.get('_posto'), 'nome', '') or ''` |
+| Retrato:486 | `celula_texto(_motivo, _cel)` | `_motivo` |
+| Férias:353, célula crua | `celula_texto(p.colaborador.nome or '', estilo)` | `p.colaborador.nome or ''` |
+| Férias:353, corte | `p.colaborador.nome or ''` | `(p.colaborador.nome or '')[:32]` |
+| Férias:354, corte | `p.colaborador.posto.nome if p.colaborador.posto else '-'` | `(p.colaborador.posto.nome if p.colaborador.posto else '-')[:20]` |
+| Férias:354, posto com empresa | `p.colaborador.posto.nome if p.colaborador.posto else '-'` | `str(p.colaborador.posto or '-')` |
+| HE:862, célula crua | `celula_texto(c['nome'], cel)` | `c['nome']` |
+| HE:862, corte | `c['nome']` | `c['nome'][:34]` |
+| HE:863, corte | `c['posto'] or '—'` | `(c['posto'] or '—')[:20]` |
+| HE:865, aviso cru | `celula_texto(c['he_rotulo'] or ('%.2f' % c['he_lavrada']), cel)` | `c['he_rotulo'] or ('%.2f' % c['he_lavrada'])` |
+| Inteligência:580 | `celula_texto(nome, s_normal), celula_texto(empresa, s_normal)` | `nome, empresa` |
+| Histórico:77 | `[[celula_texto(k, rotulo), celula_texto(v, valor)] for k, v in ident_data]` | `ident_data` |
+| Histórico:100 | `[[celula_texto(k, rotulo), celula_texto(v, valor)] for k, v in filtros_legivel]` | `filtros_legivel` |
+| Histórico:67 | `colab.posto.nome` | `str(colab.posto)` |
+| `pdf_base.py:59` | `splitLongWords=1` | `splitLongWords=0` |
+| `pdf_base.py:50` | `return s.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')` | `return s` |
+| Retrato:494 | `43 * _mm` | `26 * _mm` |
+| HE:870-871 | `Table(dados, repeatRows=1, splitInRow=1, colWidths=[w * _mm for w in (65, 29, 46, 12, 22, 20, 32, 25, 25)])` | `Table(dados, repeatRows=1, splitInRow=1)` |
+| Férias:351 | `textColor=cor` | `textColor=colors.black` |
+| HE:856 | `fontName='Helvetica-Bold'` | `fontName='Helvetica'` |
+| Retrato:493 | `repeatRows=1` | `repeatRows=0` |
+| Retrato:493 | `splitInRow=1` | `splitInRow=0` |
+| HE:868 | `str(vis['totais']['minutos'])` | `str(vis['totais']['minutos'] + 1)` |
+| HE:860 | `for c in vis['colabs']:` | `for c in vis['colabs'][:-1]:` |
+
+Mutantes adicionais de auditoria.
+
+- Suprimir a chamada `registrar_emissao_pdf(...)`, atribuindo `registro = None`. `app/relatorios/pdf_base.py:179-189`
+- Introduzir na Inteligência uma chamada a `registrar_emissao_pdf` após `doc.build(story)`. O selo exige uma passagem e zero novos registros auditáveis. `app/inteligencia/views.py:645` · `app/relatorios/tests/test_pdf_quebra_linha.py:145-153`
+
+## Consumidores
+
+- O relatório de colaboradores e o ranking Quem cobrar reutilizam o escape compartilhado. `app/relatorios/views.py:1557,1746`
+- Os dois testes consumidores foram ajustados exclusivamente na leitura da representação da célula. `app/folha/tests/test_retrato_pdf.py:382-386` · `app/folha/tests/test_gestao_folha.py:735-739`
+- A verificação pública continua consumindo o hash da emissão. `app/chamados/views.py:1290-1327` · `app/relatorios/pdf_base.py:176-201`
+
+## Contagem do diff
+
+| Classe | Adições | Remoções | Total |
+|---|---:|---:|---:|
+| Produto | 81 | 43 | 124 |
+| Testes | 341 | 4 | 345 | [nao verificado]
+
+Os dez arquivos da lista fechada compõem o diff. O arquivo novo tem 333 linhas.
+
+**Verificação estática:** análise de sintaxe Python dos dez arquivos e `git diff --check` sem erros.
+
+**Pendente:** execução dos REDs, mutantes, testes obrigatórios, suíte, imagem mascarada da sombra e verificação efetiva da geometria. O Python disponível na cópia não possui ReportLab instalado. [nao verificado] [nao verificado]
+
+O posto de origem foi incluído no selo. Para o maior comprimento informado pela sonda, foi utilizado um posto sintético de 47 caracteres. Identidade do posto efetivamente mais comprido e competência do incidente [nao verificado].
+
+LEI-AKITA: origem=app/relatorios/pdf_base.py:53, testemunha=portas existentes dos cinco PDFs, RED=app/relatorios/tests/test_pdf_quebra_linha.py:63, quem-mais-le=app/relatorios/views.py:1557,1746, juizes novos=0, padrao=contratos estruturais
 
 ## 27/12 08:20 · sessao 2277fff6c3f4 · - · - · origem=Ronald (tmux)
 
@@ -1637,15 +1763,4 @@ Leitura concluída, sem alterações.
 
 Detalhes das rotas, estimativas e testes enviados ao agente principal. Nenhum teste foi executado. [nao verificado]
 
-## 27/12 07:49 · sessao 06475c84162f · - · - · origem=Ronald (tmux)
-
-Censo dos cinco PDFs conferido e entregue ao agente principal, com as larguras atuais e propostas, portas, truncamentos, estilos e referências.
-
-Achados adicionais:
-
-- `app/folha/tests/test_retrato_pdf.py:378-388` e `app/folha/tests/test_gestao_folha.py:733-739` comparam diretamente células de texto. Precisarão extrair o conteúdo dos novos `Paragraph`, preservando integralmente suas verificações.
-- `app/folha/tests/test_retrato_pdf_pacote.py:102-116` e `app/folha/tests/test_retrato_por_que_por_dia.py:157-160` já normalizam esses dois formatos. Não precisam afrouxar asserções.
-- A HE não possui larguras fixas na base. Suas dimensões efetivas dependem dos dados do recorte. `app/ponto/views.py:855-872`
-- Nenhuma medição em produção ou execução de testes foi realizada. [nao verificado] [nao verificado]
-
-_7439 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7440 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

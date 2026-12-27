@@ -1,3 +1,5 @@
+PAREI: ! EC141-JORNADA-42H-1012-1110 B3 | espera Ronald -- 1 reprovação final (03:55, busca por nome na tela de tipos), curada; leitura final nova APROVOU às 06:57 a árvore b6b326c6f, com APROVA-DIFF, bloqueia 0. O juiz não solta sozinho porque duas fotos descartáveis de teste (60b17967f e f21635542) saíram sem a linha OBRA com as mesmas árvores. Suíte 22.382 verde; bateria às 09:20; o pouso pergunta ao juiz antes do merge e, sem o rearme, para sem tocar em produção.
+
 PAREI: censo-CENTRAL-DE-ACAO-LISTA-F2 | RESPONDIDA por brief corrigido (07:45) -- a recusa era de forma (lista depois da linha de perguntas); CENSO fechado, construtor_b1 na vaga 1 desde 07:48
 
 PAREI: censo-GESTAO-DE-CAMPO-PAGINA-UNICA | RESPONDIDA por brief corrigido (03:52) -- a recusa era de forma (interrogação na lista de respostas); CENSO fechado, construtor_l7 na fila de vaga
@@ -19682,6 +19684,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**27/12 08:22:48 disjuntor (NEGOU CHAVE)** -- agente principal -- Bash -- alvo sha1:b9527256a2 (338 car., na trilha privada)
 
 **27/12 07:59:16 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:a6442095cd (987 car., na trilha privada)
 
