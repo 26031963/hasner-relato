@@ -1,9 +1,9 @@
 PAREI: ! EC141-JORNADA-42H-1012-1110 B3 | espera Ronald -- 1 reprovação final (03:55, busca por nome na tela de tipos), curada; leitura final nova APROVOU às 06:57 a árvore b6b326c6f, com APROVA-DIFF, bloqueia 0. O juiz não solta sozinho porque duas fotos descartáveis de teste (60b17967f e f21635542) saíram sem a linha OBRA com as mesmas árvores. Suíte 22.382 verde; bateria às 09:20; o pouso pergunta ao juiz antes do merge e, sem o rearme, para sem tocar em produção.
 
 PAREI: censo-CENTRAL-DE-ACAO-LISTA-F2 | RESPONDIDA por brief corrigido (07:45) -- a recusa era de forma (lista depois da linha de perguntas); CENSO fechado, construtor_b1 na vaga 1 desde 07:48
+AVISO: DISCO-VIGIA / em 77%, volume do Postgres de prod em 77% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 77% antes, 77% depois; detalhe na secao Disco do ESTADO
 
 PAREI: censo-GESTAO-DE-CAMPO-PAGINA-UNICA | RESPONDIDA por brief corrigido (03:52) -- a recusa era de forma (interrogação na lista de respostas); CENSO fechado, construtor_l7 na fila de vaga
-AVISO: DISCO-VIGIA / em 77%, volume do Postgres de prod em 77% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 77% antes, 77% depois; detalhe na secao Disco do ESTADO
 
 PAREI: censo-GAVETA-CARREGA-UMA-VEZ-SO | RESPONDIDA por brief corrigido (03:44) -- a recusa era de forma (faltava a linha do escritor); CENSO fechado, construtor na fila de vaga
 
