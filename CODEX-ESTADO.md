@@ -1,7 +1,168 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 06:20** · publicado em **27/12/2026 06:20** (UTC-3)
+> Ultima resposta processada: **27/12/2026 06:23** · publicado em **27/12/2026 06:25** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 06:23 · sessao a10a5a56db44 · RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 4 | commit d7cd284851b12179b5d9808f17dc0c154780d481 | proximo: encaminhar bloqueio pelo teto, bateria de selos e leitura final da junção | onde: app/templates/core/_copiloto.html:141
+
+## 1. Os três lotes
+
+**Verde por comparação textual.** Os diffs fornecidos em x_3 e x_6 mostram a restituição dos três lotes ao comportamento da base. [nao verificado]
+
+| Porta | Comportamento restituído | Onde |
+|---|---|---|
+| Aprovar | Primeira recusa, mensagem antiga do gate e contadores | `app/ponto/views.py:2370–2421` |
+| Rejeitar | Primeira recusa e contadores | `app/ponto/views.py:2425–2456` |
+| Cancelar | Primeira recusa e contadores | `app/ponto/views.py:2460–2498` |
+
+Os auxiliares `_resumo_recusas_lote` e `_detalhe_recusa_lote` desapareceram. O import de `mensagem_recusa_admin` conserva quatro consumidores na view. O RED substituto verifica as mensagens e os JSON dos três lotes. `app/ponto/views.py:26,2605,2768,2855,3048` · `app/ponto/tests/test_recusa_diz_o_que_fazer.py:84–103`
+
+A igualdade byte a byte com a base e a identidade Git da cópia estão [nao verificado]. A cópia não contém metadados Git.
+
+## 2. As portas que ficam
+
+| Porta | Origem da ausência citada | Onde |
+|---|---|---|
+| Criar | `_veta`, escolhida por `linha_que_veta` | `app/ponto/services/ausencia.py:671–677` |
+| Criar reabrindo | `_veta_r`, escolhida pela autoridade existente | `app/ponto/services/ausencia.py:616–638` |
+| Precedência | A própria linha escolhida pelo juiz | `app/ponto/precedencia.py:550–558` |
+| Editar | `_outra`, devolvida por `ausencia_sobrepoe` | `app/ponto/services/ausencia.py:850–857` |
+| Prévia | `conflito`, devolvido por `linha_que_veta` | `app/ponto/services/checar_ausencia.py:37–40` |
+| Confirmação | A exceção proveniente da criação | `app/core/views_ia.py:1017–1023` |
+| Resolver dia | A exceção proveniente da criação | `app/ponto/services/veredito_celula.py:625–633` |
+
+A constraint informa somente tipo e data comprovados pela duplicidade. `app/ponto/services/ausencia.py:90–92,775–786`
+
+### Ações indicadas
+
+- Abrir pelo número da ausência existe na pesquisa e na abertura automática do painel. `app/templates/ponto/ausencias.html:76,220–222` · `app/ponto/views.py:2222–2225`
+- Corrigir datas existe para quem possui `editar_ausencias`. `app/ponto/views.py:2105–2106` · `app/templates/ponto/partials/painel_ausencia.html:145–174`
+- Rejeitar existe para ausência aberta. Cancelar existe pela seleção individual na lista. `app/templates/ponto/partials/painel_ausencia.html:320,344–350` · `app/templates/ponto/ausencias.html:123–124,148–153`
+- Férias encaminham ao DP e à Gestão de Férias. `app/ponto/services/ausencia.py:102–103,214–225`
+
+**F1 — Fila.** Permanece a ressalva das ausências legadas vinculadas a uma raiz. O botão Rejeitar aponta para `raiz.pk`, embora sua disponibilidade seja julgada pelo estado da dependente. A existência atual dessas linhas divergentes em produção está [nao verificado]. `app/ponto/views.py:2897–2909` · `app/templates/ponto/partials/painel_ausencia.html:320,344`
+
+A reabertura explícita e a aprovação individual preservam suas recusas reais anteriores. O serviço de reabertura explícita consulta estado e motivo, e a aprovação consulta estado, documento e período. `app/ponto/services/ausencia.py:1295–1329,1584–1608`
+
+## 3. Quem recusa
+
+**Verde por leitura.** As alterações transportam o registro escolhido como atributo da exceção. Os vetos e seus códigos continuam nas mesmas condições. `app/ponto/services/ausencia.py:72–76,638,677,732,786,857` · `app/ponto/precedencia.py:95–97,550–558`
+
+- A API continua devolvendo HTTP 409 para `sobreposicao`. `app/api/views.py:1818–1836`
+- A edição conserva `X-Campo-Erro` e o mapeamento de sobreposição para `data`. `app/ponto/views.py:3033–3050`
+- Os três lotes conservam a expressão de `ok`, inclusive o caso preexistente de somente bloqueadas pelo gate. `app/ponto/views.py:2390–2392,2411–2421,2450–2456,2493–2498`
+- O Resolver conserva a condição de rollback e a contabilização dos dias recusados. `app/ponto/services/veredito_celula.py:631–634` · `app/ponto/views.py:3636–3677`
+
+Execução da bateria de selos e regressão contra a main atual [nao verificado].
+
+## 4. Sem `ver_ausencias`
+
+**Equivalência na resposta direta das portas.**
+
+| Porta | Frase anterior preservada | Onde |
+|---|---|---|
+| Criar | Sim | `app/ponto/services/ausencia.py:84–88,674–677` |
+| Editar | Sim | `app/ponto/services/ausencia.py:854–857` |
+| Reabrir | Sim | `app/ponto/services/ausencia.py:635–638` |
+| Aprovar individual | Sim | `app/ponto/views.py:2806–2807,2855` |
+| Prévia | Sim | `app/ponto/services/ausencia.py:84–87` |
+| Confirmação | Sim | `app/core/views_ia.py:1021–1023` |
+| Resolver | Sim | `app/ponto/services/veredito_celula.py:631` |
+
+A sonda x_8 informa 745 contas ativas, 26 com as permissões examinadas e zero dessas sem `ver_ausencias`. A conferência independente e a distribuição das demais permissões estão [nao verificado].
+
+**O consumidor persistente do copiloto permite contornar essa proteção**, conforme o bloqueio da seção seguinte.
+
+## 5. Quem lê o texto
+
+### B1 — Bloqueio por exposição dos fatos no histórico do copiloto
+
+Existe um caminho concreto pelo qual o novo texto administrativo pode ser exibido a quem perdeu a permissão ou entrou com outra conta no mesmo navegador e origem.
+
+1. A prévia ou confirmação devolve número, período, situação e presença de documento. `app/core/views_ia.py:960–963,1021–1023` · `app/ponto/services/ausencia.py:94–107`
+2. O navegador recebe `d.resposta` e grava a conversa em `localStorage`, na chave fixa `hxIaFio`, compartilhada entre contas. `app/templates/core/_copiloto.html:141–146,158–166,188`
+3. A saída da conta executa logout e redireciona para o login. `app/core/views.py:82–87`
+4. A porta de permissões permite retirar `rbac_ver_ausencias` conservando outras ações. O copiloto continua disponível com qualquer ação de leitura mapeada. `app/core/views_quadro.py:22–45` · `app/core/ia_acoes.py:24–48,64–68`
+5. Ao carregar novamente o copiloto, `restaurar()` lê o histórico e exibe integralmente as mensagens armazenadas, sem consultar a permissão sobre aquela ausência. `app/templates/core/_copiloto.html:153–166,204–205`
+
+A persistência compartilhada precede a obra. O número, o período completo, o estado e a informação documental acrescentados nesta obra passam agora por esse leitor. A ocorrência efetiva em navegadores de produção está [nao verificado].
+
+O caminho tem produtor, armazenamento, porta de alteração de permissões e leitor concretos.
+
+### Demais consumidores
+
+| Consumidor | Comportamento | Onde |
+|---|---|---|
+| Criação | Exibe mensagem recebida | `app/templates/ponto/lancar_ausencia.html:7–9` |
+| Edição | Lê mensagem, tipo e campo culpado | `app/templates/ponto/ausencias.html:270–280` |
+| Lotes | Leem `msg` e `ok` | `app/templates/ponto/ausencias.html:318–322` |
+| API | Código de máquina, com fallback antigo por substring | `app/api/views.py:1824–1836` |
+| PWA | Consome `str(e)` | `app/ponto/views.py:2721–2723` |
+| Push da API | Consome a frase antiga e deduplica pelo código | `app/api/views.py:1919–1928` |
+| Log de recusas | Registra o texto enriquecido, contador por porta, data e usuário | `app/core/respostas.py:164–166,199–201` · `app/core/recusa_critica.py:80–84,108–123` |
+| Declaração de falta | Transporta a recusa do Resolver | `app/ponto/services/declarar_dia.py:245–248,277–279` |
+
+Outros consumidores externos e scripts de produção [nao verificado].
+
+## 6. Segunda regra
+
+**Verde.** O formatador consulta as autoridades existentes. [nao verificado]
+
+- Sobreposição e absolvição por `ausencias_sobrepostas` e `linha_que_veta`. `app/ponto/turnos.py:2946–2994` · `app/ponto/precedencia.py:170–182`
+- Situação aberta por `esta_aberta`. `app/ponto/models.py:716–725`
+- Permissões por `tem_acao`. `app/colaboradores/mixins.py:322–331`
+- Período aberto e documento por atributos da ausência. `app/ponto/services/ausencia.py:94–100`
+
+**F3 — Fila.** A leitura tardia de `documento_referencia` continua merecendo demonstração após rollback. A criação oferece um savepoint externo ao lançamento, e a confirmação formata antes de marcar seu rollback. O caminho ordinário está coerente por leitura. `app/ponto/services/ausencia.py:534–555,98` · `app/core/views_ia.py:1015–1023`
+
+**F4 — Fila.** O conselho antigo de confirmar aprovação continua presente no gate individual e voltou ao lote pela redução autorizada. A confirmação ainda carece do respectivo campo no formulário. `app/ponto/services/ausencia.py:978–996` · `app/ponto/views.py:2414,2791` · `app/templates/ponto/partials/painel_ausencia.html:322–336`
+
+## 7. Testes [nao verificado]
+
+| Decisão | RED correspondente |
+|---|---|
+| Criação e rótulo vigente | `app/ponto/tests/test_recusa_diz_o_que_fazer.py:46–55` |
+| Identificação do verdadeiro veto | `app/ponto/tests/test_recusa_diz_o_que_fazer.py:57–69` |
+| Edição e campo culpado | `app/ponto/tests/test_aus_salvar_erro.py:59–72` |
+| Reabertura pela criação | `app/ponto/tests/test_recusa_diz_o_que_fazer.py:71–82` |
+| Prévia e confirmação | `app/ponto/tests/test_recusa_diz_o_que_fazer.py:105–113` |
+| Permissão e API | `app/ponto/tests/test_recusa_diz_o_que_fazer.py:115–162` |
+| Período aberto e documento referenciado | `app/ponto/tests/test_recusa_diz_o_que_fazer.py:164–173` |
+| Constraint | `app/ponto/tests/test_recusa_diz_o_que_fazer.py:175–181` |
+| Resolver | `app/ponto/tests/test_veredito_view.py:61–79` |
+| Restituição dos lotes | `app/ponto/tests/test_recusa_diz_o_que_fazer.py:84–103` |
+
+O placar x_5 informa a queda dos defeitos correspondentes e baterias de 162 e 450 testes verdes. A execução independente está [nao verificado]. [nao verificado]
+
+A retirada dos testes dos lotes eliminou verificações específicas dos detalhes introduzidos naquela versão. As verificações de não gravação, preservação do campo culpado, contagem e registro da recusa continuam presentes. `app/colaboradores/tests/test_lote3_c6_recusa_nada_gravado.py:118–122` · `app/ponto/tests/test_aus_salvar_erro.py:59–72` · `app/ponto/tests/test_aviso_abono_portas_f2.py:447–466`
+
+**F5 — Fila.** Faltam REDs específicos para o conselho de férias e para o leitor com `ver_ausencias` sem `editar_ausencias`. A reabertura explícita está coberta mediante exceção simulada. `app/ponto/services/ausencia.py:102–105` · `app/ponto/tests/test_recusa_diz_o_que_fazer.py:75–80,115–141`
+
+O RED da proteção por permissão verifica a resposta direta. O histórico persistente descoberto no B1 carece de RED próprio. `app/ponto/tests/test_recusa_diz_o_que_fazer.py:115–141` · `app/templates/core/_copiloto.html:141–166`
+
+## 8. O bloqueio é da mesma classe do B3 anterior?
+
+**Não.**
+
+Trecho do laudo anterior, x_7:
+
+> A mensagem manda abrir a ausência para confirmar, mas o formulário disponível não envia a confirmação que o gate exige.
+
+Trecho deste laudo:
+
+> O histórico persistente do copiloto pode exibir os fatos administrativos da ausência depois da perda da permissão de leitura.
+
+`app/templates/core/_copiloto.html:141–166,204–205` · `app/core/views_quadro.py:43–45`
+
+O bloqueio atual é da classe de exposição de dados, correspondente ao B1 anterior, por outro leitor.
+
+## Próximo
+
+Encaminhar o bloqueio conforme o teto já esgotado. A bateria de selos e a leitura final da junção com CENTRAL-DE-ACAO-GAVETA permanecem pendentes [nao verificado].
+
+Fila de quatro itens: F1, F3, F4 e F5.
 
 ## 27/12 06:20 · sessao af9db1051246 · SMOKE-NAVEGADOR-NAO-FECHA · construtor · origem=Code
 
@@ -1013,26 +1174,4 @@ Conferência sintática concluída. RED, mutantes e suíte [nao verificado]. A c
 - A menor mudança para garantir o link existente consiste em incluir desligados pertinentes à competência no escritor do retrato e limitar seus dias à demissão, inclusive. `app/ponto/services/he_pendente_lavrado.py:156-161,178-183`. Exige aval para tocar `ponto/`.
 - Execução das portas com desligados e resultados posteriores da relavra [nao verificado].
 
-## 27/12 05:22 · sessao ac8dc79cc149 · - · - · origem=Ronald (tmux)
-
-**B1.** A tela grava um novo registro a cada geração bem-sucedida, inclusive com hash idêntico, e torna-o vigente. O comando encerra para aquela empresa, mesmo com `--aplicar`, quando o hash coincide. Ele grava os arquivos locais de comparação, mas não um novo registro no banco. `app/folha/views.py:333-357,372-381`; `app/folha/models.py:164-167,204-218`; `app/folha/management/commands/regerar_txt_dominio.py:80-129`.
-
-O montador devolve separadamente as pessoas selecionadas e as linhas produzidas. Uma pessoa selecionada pode contribuir com zero linhas. `app/folha/export.py:828-859`.
-
-**B2.** Exemplo hipotético, competência 01/2027, geração em 10/01, regeneração em 13/01, demais requisitos satisfeitos e sem pagamento externo.
-
-- Pessoa A entra na seleção dia 12/01, sem linhas, e é desligada dia 15/01. Se mantida a lista original, está fora do vigente e pode gerar sua rescisão se houver eventos. Se registrada nova versão com a seleção atualizada, fica barrada até regeneração que a exclua ou acerto pelo Domínio.
-- Pessoa B foi selecionada dia 10/01, sem linhas, e desligada dia 12/01. Mantida a lista original, fica barrada e o comando idêntico não resolve. A geração pela tela pode criar novo vigente sem B. Nesse cenário, B consta somente do arquivo substituído e precisa confirmar e informar motivo.
-
-Fundamento dos dois casos: `app/folha/export.py:54-60,985-990`; `app/docs/CORTES.md:2216-2217`. Não existe duplicação de valor proveniente dos dois TXT idênticos nesses exemplos de zero linhas. Pagamento efetivo ou importação no Domínio [nao verificado].
-
-**B3.** A L-080 preserva identificação pelo cadastro, a L-097 exclui HE sem decisão e a L-113 manda refazer quando o export diverge. Nenhuma determina a vigência quando somente a seleção muda. `app/docs/LEIS.md:109,117,160`. DINHEIRO item 3 e o último aval exigem preservação do histórico, mas não resolvem essa lacuna. `.claude/skills/dinheiro-e-exportacao/SKILL.md:46-50`; `app/docs/CORTES.md:2217`.
-
-Duas opções para decisão do Ronald:
-
-- Preservar o registro e a lista original diante da igualdade dos bytes. Conserva a semântica do comando, mas pode manter bloqueada a pessoa que saiu da seleção.
-- Registrar nova versão quando a seleção mudar, mesmo com hash igual, mantendo o registro anterior. Permite atualizar a vigência da participação, mas muda a semântica do comando e pode bloquear quem entrou sem produzir linhas.
-
-`app/folha/management/commands/regerar_txt_dominio.py:118-129`; `app/docs/CORTES.md:2216-2217`.
-
-_7385 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7386 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
