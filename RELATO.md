@@ -1,7 +1,7 @@
 PAREI: censo-GESTAO-DE-CAMPO-PAGINA-UNICA | RESPONDIDA por brief corrigido (03:52) -- a recusa era de forma (interrogação na lista de respostas); CENSO fechado, construtor_l7 na fila de vaga
 
 PAREI: censo-GAVETA-CARREGA-UMA-VEZ-SO | RESPONDIDA por brief corrigido (03:44) -- a recusa era de forma (faltava a linha do escritor); CENSO fechado, construtor na fila de vaga
-AVISO: DISCO-VIGIA / em 77%, volume do Postgres de prod em 77% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 76% antes, 76% depois; detalhe na secao Disco do ESTADO
+AVISO: DISCO-VIGIA / em 77%, volume do Postgres de prod em 77% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 77% antes, 77% depois; detalhe na secao Disco do ESTADO
 
 PAREI: censo-FOLHA-GESTAO-ETAPA-2 | RESPONDIDA por brief corrigido (03:02) -- a recusa era de forma (texto no rotulo decisoes); CENSO fechado, construtor_a23 na fila de vaga
 
@@ -25085,3 +25085,12 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 06:01 DECIDIDO PELA LEI (L-130, app/chamados/juizes.py:1801, face de consulta do juiz da resposta): a lista busca so as perguntas respondidas; medido em producao, a face e a leitura composta concordam nas 70.888 perguntas, e Ver todos cai cerca de 0,9 s de processador, abaixo do que esta no ar | contestavel.
 - 06:01 PUXADA CENTRAL-DE-ACAO-LISTA -> vaga (construtor_l4f, sobre c0ecd8541).
 - 06:02 colhido RELATO-ENXUTO-1212-1305 construtor_1f/selos/r.rc (06:01 rc=1): seis selos verdes na copia e os quatro novos caem no codigo antigo; o setimo (trava vencida) caia ja na juncao dos lotes 1C e 1E, porque so copiava modulos de bin/, e foi consertado no mesmo lote. Gravado em 32776a5d7.
+- 06:04 colhido SMOKE-NAVEGADOR-NAO-FECHA j2/r1/r.rc (06:04 rc=1): as quatro baterias do codigo bom verdes e 66 de 67 defeitos no alvo indicado. O do relogio curto (g5_relogio_de_3s) caiu no teste irmao da mesma regra, com 7,4 s medidos contra 8: na pista lenta os 300 passos passam de 4 s e o alvo indicado nao acusa. Lista corrigida para aceitar os dois; so ele roda de novo, primeira volta guardada em g5_primeira.
+- 06:04 superado GAVETA-CARREGA-UMA-VEZ-SO j1/verif/r.rc (06:04 rc=2): esperava a SMOKE; rearmado, com a folha (a26/r1, a26/volta, verif_a26) e a propria SMOKE (j2/volta, j2/verif).
+- 06:04 colhido RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER l1e/r1/r.rc (06:02 rc=0): 612 testes verdes, quatro defeitos e o teste novo caem no alvo; suite inteira na pista.
+- 06:05 colhido GESTAO-DE-CAMPO-PAGINA-UNICA construtor_l7c/r.rc (06:03 rc=0): 9 linhas, so teste; o roteiro da releitura cobra o destino escolhido. Gravado em 33c626ad4; recorte, volta e verificador no ar.
+- 06:05 colhido SMOKE-NAVEGADOR-NAO-FECHA j2/r1/r.rc (06:04 rc=0): 67 de 67 defeitos no alvo e as quatro baterias do codigo bom verdes; suite inteira na pista, e os recortes da folha e da gaveta abriram sozinhos.
+- 06:06 colhido CENTRAL-DE-ACAO-LISTA construtor_l4f/r.rc (06:06 rc=0): uma linha de producao (app/chamados/services/resolver.py:182) e o teste; gravado em 00951ebd8. Igualdade da tela e tempo contra o que esta no ar rodando em producao, so leitura.
+- 06:06 RELATO-ENXUTO-1212-1305: a juncao do lote 1D com os outros cinco NAO foi gravada. A porta do merge pede a aprovacao da leitura final para o que toca bin/, e o caminho por commit comum foi negado pelo modo automatico; nao refeito por outra via. Os 23 selos vizinhos rodam na copia limpa do 1F e o do 1D na arvore junta, sem commit (vizinhos_1f).
+- 06:10 colhido RELATO-ENXUTO-1212-1305 construtor_1f/planta_b3/r.rc (06:08 rc=0): os tres defeitos da resposta arquivada (m04, m08 e m09) caem no selo do B3; com m11, m12 e m13, seis de seis.
+- 06:10 DESPACHO PAINEL-DA-AUSENCIA-SEM-CONFIRMACAO (achado do verificador da RECUSA-DO-ADMIN): a -> Codex leitura, perguntas da ENTRADA-DE-OBRA (entrada_confirmacao). Medido em producao pela porta real (app/ponto/services/ausencia.py::gate_aprovacao_ausencia): 228 ausencias abertas, 92 seriam recusadas pedindo confirmacao (58 pessoas), 84 delas com o botao Aprovar na tela; nas 2.170 aprovadas desde 16/09, nenhuma pediria.
