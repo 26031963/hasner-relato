@@ -1,7 +1,7 @@
 PAREI: censo-GESTAO-DE-CAMPO-PAGINA-UNICA | RESPONDIDA por brief corrigido (03:52) -- a recusa era de forma (interrogação na lista de respostas); CENSO fechado, construtor_l7 na fila de vaga
 
 PAREI: censo-GAVETA-CARREGA-UMA-VEZ-SO | RESPONDIDA por brief corrigido (03:44) -- a recusa era de forma (faltava a linha do escritor); CENSO fechado, construtor na fila de vaga
-AVISO: DISCO-VIGIA / em 76%, volume do Postgres de prod em 76% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 75% antes, 75% depois; detalhe na secao Disco do ESTADO
+AVISO: DISCO-VIGIA / em 76%, volume do Postgres de prod em 76% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 76% antes, 76% depois; detalhe na secao Disco do ESTADO
 
 PAREI: censo-FOLHA-GESTAO-ETAPA-2 | RESPONDIDA por brief corrigido (03:02) -- a recusa era de forma (texto no rotulo decisoes); CENSO fechado, construtor_a23 na fila de vaga
 
@@ -19678,6 +19678,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**27/12 05:05:46 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:bdcbf4622a (49 car., na trilha privada)
+
 **27/12 04:47:08 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:ab12feb05d (829 car., na trilha privada)
 
 **27/12 04:31:52 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:f4945a89dd (5519 car., na trilha privada)
@@ -25027,3 +25029,9 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 04:58 colhido RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER l1d/r1/r.rc (04:56 rc=0): codigo certo passou e os 12 defeitos foram pegos; a volta abre sozinha e o verificador vem depois dela.
 - 04:58 DESPACHO RELATO-ENXUTO-1212-1305: pedidos da fatia 1 (so leitores) -> Codex | construcao -> Codex, com leitura final no lote que toca bin/disjuntor.py. Conferidas as tres obras do mesmo codigo: SELO-LE-O-RELATO entregue em 06/12, PUBLICADOR e B3-SOLTA sem construcao em curso; ESMERIL reg8 e PECA-E-PISTA nao tocam nesses arquivos.
 - 05:00 EC141-JORNADA-42H-1012-1110: junta_g2/r1 vermelho nos vizinhos (1.545 testes, 2 quedas), as duas da volta 2: a troca pela conversa perdeu o aviso de carga depois do sim, e o teste novo do botao trocava a funcao no lugar errado. 8 defeitos ja pegos. Parei junta_g2/r1 e junta_g2/inteira; a volta 2 ainda nao fechou e volta ao construtor (construtor_txt12_l2h), sem gastar verificador. A prova da sombra segue, 5 de 16 partes sem falha.
+- 05:00 SMOKE-NAVEGADOR-NAO-FECHA: suite e verificador da arvore unica 7c2610fae na fila do recorte; bin/mao_unica.py diz mao unica, entao tem leitura final do opus antes do comboio.
+- 05:04 colhido CENTRAL-DE-ACAO-LISTA construtor_l4d/r.rc (05:02 rc=0): saiu tudo o que dependia de ponto/ (gravado em 46e8c4921, ruff limpo); os dois cortes de tempo pararam porque rotinas que julgam muita gente usam a mesma carga. Medida em producao (so leitura) no ar em prod_l4d para saber quanto falta.
+- 05:04 colhido GAVETA-CARREGA-UMA-VEZ-SO volta/r.rc (05:02 rc=1): 0 teste da obra caiu; um navegador de teste (chamados/painel, 1366) nao fechou em 120 s, que e o defeito que a SMOKE-NAVEGADOR-NAO-FECHA conserta, e derrubou a suite. Nao repito por sorte: a suite dela roda por cima da arvore da SMOKE (sem conflito entre as duas).
+- 05:04 superado GAVETA-CARREGA-UMA-VEZ-SO verif/r.rc (05:02 rc=2): nao gastou o verificador, a suite nao estava verde.
+- 05:04 colhido EC141-JORNADA-42H-1012-1110 construtor_txt12_l2h/r.rc (05:03 rc=0): a conversa e a realocacao dizem de novo o aviso de carga; gravado em 05159eff9, ruff limpo. Juncao com a main refeita em 5c21d011b; junta_g3/r1 e junta_g3/inteira largadas, com 8 provas aproveitadas da g2.
+- 05:06 colhido RELATO-ENXUTO-1212-1305 brief_f1/r.rc (05:03 rc=0): seis lotes, so leitores; o leitor comum mora em app/core/esteira_vigia.py, e os lotes que tocam a petrea ficam por ultimo. O censo recusou o construtor porque o aval de 12/12 nunca foi conferido: conferencia no Codex em logs/avais/RELATO-ENXUTO-1212-1305, e o lote 1A abre sozinho se ela voltar verde.
