@@ -19758,6 +19758,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**27/12 19:16:17 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:c54a862c44 (551 car., na trilha privada)
+
+**27/12 19:15:32 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:813b18daa7 (559 car., na trilha privada)
+
 **27/12 18:14:11 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:147e7e3f99 (129 car., na trilha privada)
 
 **27/12 18:07:51 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:a398664e30 (8747 car., na trilha privada)
@@ -26009,3 +26013,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 18:21 PARA A RETOMADA (vale no lugar da lista das 18:09): 1) JANELA DO REGISTRO aberta até 20:49; inteira_reg9 refaz na pista3 e host_reg9 larga sozinha com ela verde. host_reg9 rc=0 = na hora, `setsid bash logs/ESMERIL-DA-FABRICA/pouso_reg9/lanca.sh`. Vermelho da obra encerra e volta ao Ronald. 2) Pouso rc=0: `bash logs/ESMERIL-DA-FABRICA/depois_da_janela.sh` (12 passos, todos com a sintaxe conferida) e em seguida `python3 -B logs/ESMERIL-DA-FABRICA/marco_reg9.py`, que escreve RELATO, BACKLOG, PROXIMO e CORTES.json; depois bin/gerar_cortes.py, os dois selos e o commit só de app/docs. 3) O resto da lista das 18:09, itens 3 a 5, vale igual. O c10 não larga antes: o item (5) do TRES-RESPOSTAS-2712-1645 manda o Copiloto esperar a janela fechar.
 - 18:25 retomada pelo HANDOFF-SESSAO.md (clear_auto); vale a lista das 18:21. A suíte do registro anda na pista3 desde 18:05; a bateria larga sozinha com ela verde; a janela vence 20:49. PROXIMO da GESTAO-DE-CAMPO-PAGINA-UNICA-F2 atualizado; juiz rc=0.
 - 18:28 colhido ESMERIL-DA-FABRICA inteira_reg9/r.rc (18:28 rc=0) suíte inteira do registro verde na pista3: 22.674 testes, 0 vermelhos. Falta a bateria de selos (host_reg9), que larga sozinha na VM; verde = pouso na hora.
+- 19:14 colhido ESMERIL-DA-FABRICA host_reg9/r.rc (19:13 rc=0) bateria verde na mesma árvore: 146 selos. Pouso largado (pouso_reg9), dentro da janela, que vence 20:49.
+- 19:16 colhido ESMERIL-DA-FABRICA host_reg9/r.rc (19:13 rc=0) bateria verde na mesma árvore: 146 selos.
+- 19:16 ESMERIL-DA-FABRICA: o pouso parou duas vezes antes de abrir o merge, por defeito do lançador, com a main intacta. 1ª (19:14): o certificador recebeu o suite.log com duas corridas, a que caiu por infra e a verde; agora lê o log só do job da pista3, e certifica. 2ª (19:15): a trava B3 foi perguntada sem merge aberto, não leu o diff e tratou como mão única; com o diff da obra a mesma régua diz mão dupla (bin/mao_unica.py::mao_unica), como previa o laudo_reg9 item 9. A pergunta passou para dentro do merge, antes do commit; o hook do commit segue mandando. O 1º defeito foi curado também no pouso do c10.
