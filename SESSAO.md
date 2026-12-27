@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 27/12/2026 20:08:29.** Transcript: `ad4f800d-3312-4f80-98d2-ce39cf75cc2d.jsonl` (0.8 MB). Acoes na janela: **9**.
+**Medido em 27/12/2026 20:13:39.** Transcript: `ad4f800d-3312-4f80-98d2-ce39cf75cc2d.jsonl` (0.9 MB). Acoes na janela: **11**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 20:09:57 | Bash | Espera única: acorda no próximo resultado sem colher | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
+| 20:09:50 | Bash |  | `date '+%H:%M'; echo == espera; cat /tmp/claude-1001/-home-ronald-saas-hasner/af21eb55-7084-4f5a-bb42-4c260fe26c41/tasks/bs9z394lx.output; echo == rcs novos; find logs -mindepth 2 -name '*.rc' -mmin -12 \| xargs -r ls -la; echo == juiz; python3 bin/rc_sem_colher.py; echo rc=$?; echo == c10; tail -2 logs/FOLHA-GESTAO-ETAPA-2/c10/host/carga.txt; tail -c 400 logs/FOLHA-GESTAO-ETAPA-2/c10/host/volta.ou ...` |
 | 20:04:43 | Bash | Espera única: acorda no próximo resultado sem colher | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 20:04:33 | Bash |  | `cat logs/FOLHA-GESTAO-ETAPA-2/c10/pouso/lanca.sh \| head -80; echo ======; cat logs/FOLHA-GESTAO-ETAPA-2/PROXIMO.md \| head -8 \| cut -c1-900; echo =====; ls logs/FOLHA-GESTAO-ETAPA-2/c10 logs/ESCOPO-POR-BASE/c11; ls /tmp/claude-1001/s/162115703024/scratchpad/noc/` |
 | 20:04:32 | Bash |  | `H=$(date +%H:%M) && sed -i "1s/^PAREI: ! CLEAR \| espera Ronald$/RESPONDIDA por clear_auto ($H): PAREI: ! CLEAR \| espera Ronald/" app/docs/RELATO.md && tail -c1 app/docs/RELATO.md \| xxd \| head -1 && echo "- $H retomada pelo HANDOFF-SESSAO.md (clear_auto), título repetido: vale a lista das 20:01. A bateria do comboio c10 roda desde 19:48 e a volta do meio do c11 desde 19:59; os passos armados at ...` |
