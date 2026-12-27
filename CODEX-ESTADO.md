@@ -1,7 +1,95 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 04:35** · publicado em **27/12/2026 04:39** (UTC-3)
+> Ultima resposta processada: **27/12/2026 04:45** · publicado em **27/12/2026 04:44** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 04:45 · sessao 63819fec808f · SMOKE-NAVEGADOR-NAO-FECHA · construtor · origem=Code
+
+RESUMO: achado | proximo: Code verificar RED, mutante e suite | onde: app/ponto/tests/test_smoke_clique_tipo_ausencia.py:96
+
+- `clica` — migrada para `abre_por_veredito`, com ID e cenário originais, prazo de 120 s e observação de 0 ms. Terminal após captura do clique ou diagnóstico negativo. Restam até 980 ms programados para localizar o formulário. Mutante: permitir postagem sem nome. `app/ponto/tests/test_smoke_clique_tipo_ausencia.py:41-109`.
+
+**Total: 3 aberturas**, com as asserções originais preservadas. `app/ponto/tests/test_smoke_clique_tipo_ausencia.py:136-163`.
+
+**Mutante a plantar** em `app/ponto/tests/test_smoke_clique_tipo_ausencia.py:72-73`.
+
+Trecho entregue:
+
+```javascript
+      b.click();
+      conclui();
+```
+
+Trecho mutado:
+
+```javascript
+      f.noValidate = true;
+      b.click();
+      conclui();
+```
+
+RED esperado: postagem sem nome produz JSON e viola a exigência de `SEM-POST` da linha 149. Execução do RED e da suíte [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=app/ponto/tests/test_smoke_clique_tipo_ausencia.py:41-109, testemunha=app/core/tests/test_smoke_chromium.py:144-181, RED=app/ponto/tests/test_smoke_clique_tipo_ausencia.py:146 [nao verificado], quem-mais-le=3 chamadas nas linhas 137,147,156, juizes novos=0, padrao=n/a (instrumento)
+
+## 27/12 04:43 · sessao fe6aab1e950b · SMOKE-NAVEGADOR-NAO-FECHA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code validar suíte, RED e mutantes | onde: app/chamados/tests/test_smoke_clique_regularizacao_add_item.py:83
+
+- `app/chamados/tests/test_smoke_clique_regularizacao_add_item.py:83` — 3 aberturas. Terminal após clique ou ausência de formulário/botão. Espera adicional configurada em 0 ms. Mutante sem validação da data deve derrubar o teste da linha 131.
+- `app/chamados/tests/test_smoke_clique_regularizacao_criar.py:76` — 2 aberturas. Mesmo protocolo terminal, 0 ms de observação. Mutante sem validação do motivo deve derrubar o teste da linha 121.
+- `app/chamados/tests/test_smoke_clique_regularizacao_del_item.py:73` — 3 aberturas. Mesmo protocolo terminal, 0 ms de observação. Mutante que seleciona sempre o primeiro item deve derrubar uma das asserções das linhas 125-131.
+
+**Total: 8 aberturas.** Prazo original de 120 s por abertura e orçamento de recolhimento de 5 s (`app/core/tests/smoke_processo.py:14-16,114-123`).
+
+**Mutantes para o Code**
+
+`app/chamados/tests/test_smoke_clique_regularizacao_add_item.py:59`
+
+```diff
+-  b.click();
++  f.querySelector('input[name="data"]').required = false; b.click();
+```
+
+`app/chamados/tests/test_smoke_clique_regularizacao_criar.py:60`
+
+```diff
+-  b.click();
++  f.querySelector('textarea[name="motivo"]').required = false; b.click();
+```
+
+`app/chamados/tests/test_smoke_clique_regularizacao_del_item.py:45`
+
+```diff
+-  var f = document.querySelector('form[action="%(action)s"]');
++  var f = document.querySelector('form[action*="/regularizacao/item/"][action$="/del/"]');
+```
+
+`git diff --check` passou. Suíte, RED, mutantes e duração real [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=app/core/tests/test_smoke_chromium.py:144, testemunha=app/core/tests/smoke_feriado_chromium.js:315-328, RED=três MORDE acima [nao verificado], quem-mais-le=3 portas e 8 aberturas, juizes novos=0, padrao=n/a (instrumento)
+
+## 27/12 04:41 · sessao b2b595291ec3 · SMOKE-NAVEGADOR-NAO-FECHA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code certificar suíte, RED e mutantes [nao verificado] | onde: app/core/tests/test_smoke_chromium.py:144
+
+### Portas migradas e mutantes propostos
+
+- `app/core/tests/test_selo_popover_acao.py:162` — 3 aberturas. Terminal após `toggle` e geometria medida. Espera fixa: 0 ms. Mutante em `:175`, painel cravado sem componente. Antes `med = self._mede(True, vw, vh)` → depois `med = self._mede(False, vw, vh, lado_cravado='left')`.
+- `app/core/tests/test_smoke_clique_excluir_feriado.py:80` — 3 aberturas. Terminal após resposta à caixa e suas microtarefas, ou ausência do botão. Espera: 50 ms por confirmação. Mutante em `:65`, cancelar e postar. Antes `document.getElementById('%(botao)s').click();` → depois `document.getElementById('hx-confirma-sim').click();`.
+- `app/core/tests/test_smoke_clique_ficha_setor_acao.py:94` — 6 aberturas. Terminal após renomeação, resposta à caixa ou resultado negativo observado. Espera: até 50 ms por abertura. Mutante em `:78`, cancelar e excluir. Antes `document.getElementById(%(botao)s).click();` → depois `document.getElementById('hx-confirma-sim').click();`.
+- `app/core/tests/test_smoke_clique_ficha_usuario_acao.py:94` — 6 aberturas. Terminal após captura do POST, cancelamento ou ausência de controle. Espera: até 50 ms por abertura. Mutante em `:78`, cancelar e desativar. Antes `document.getElementById(%(botao)s).click();` → depois `document.getElementById('hx-confirma-sim').click();`.
+- `app/core/tests/test_smoke_clique_ia_perguntar.py:161` — 4 aberturas. Terminal após conclusão observada e segundo Enter. Espera: 400 ms exclusivamente no cenário de espaços. Mutante em `:132`, destravar prematuramente. Antes `txt.value = %(segunda)s;` → depois `env.disabled = false; txt.value = %(segunda)s;`.
+- `app/core/tests/test_smoke_clique_quadro_setores_api.py:86` — 5 aberturas. Terminal após montagem da tabela e clique, inclusive ausência de caixa do setor inativo. Espera fixa: 0 ms. Mutante em `:69`, inverter o valor enviado. Antes `c.click();` → depois `c.checked = !c.checked; c.click();`.
+- `app/core/tests/test_smoke_retratar_1366.py:99` — 2 aberturas. Terminal após medir e fechar todos os painéis pelos eventos `toggle`. Espera fixa: 0 ms. Mutante em `:46`, excluir o painel de retratar da medição. Antes `var dets = Array.prototype.slice.call(document.querySelectorAll('details[data-popover-acao]'));` → depois `var dets = Array.prototype.slice.call(document.querySelectorAll('details[data-popover-acao]')).filter(d => !d.querySelector('[action*="/retratar/"]'));`.
+- `app/core/tests/test_tela_do_colab_navegador_chromium.py:28` — 11 aberturas. Terminal após escrita final de cada cenário. Espera original simulada preservada, prazo externo de 60 s. Mutante em `:373`, manter botão desabilitado após recusa. Antes `try {await tentativa;} catch(e){excecao=String(e);}` → depois `try {await tentativa;} catch(e){excecao=String(e);} if(visivel('erro-5')) botao.disabled=true;`.
+- `app/core/tests/test_volta_ao_contexto_chromium.py:71` — 1 abertura. Terminal após os quadros agendados e os três gestos. URI completa preservada, espera fixa de 0 ms e prazo externo de 60 s. Mutante em `:58`, omitir envio programático. Antes `ato.submit();` → depois `// ato.submit();`.
+
+**Total:** 41 aberturas previstas, nove portas usando `abre_por_veredito` com `observacao_ms=0`, conforme os pontos acima.
+
+Inspeção estática do diff, AST e interpolação das sondas concluída nos nove arquivos. `git diff --check` sem apontamentos. Suíte, navegador, RED e morte dos mutantes [nao verificado], conforme o rito reservado ao Code. [nao verificado]
+
+LEI-AKITA: origem=app/core/tests/smoke_feriado_chromium.js:315-326, testemunha=app/core/tests/test_smoke_chromium.py:144-182, RED=app/core/tests/test_smoke_veredito_encerra.py:187-216 [nao verificado], quem-mais-le=9 portas acima, juizes novos=0, padrao=n/a (instrumento).
 
 ## 27/12 04:35 · sessao b9e9d81f1962 · SMOKE-NAVEGADOR-NAO-FECHA · construtor · origem=Code
 
@@ -1673,90 +1761,4 @@ A HE apresenta dias decididos no calendário, embora não sejam casos pendentes 
 
 Até duas voltas por fatia, após primeira verificação. X₃. Nenhum arquivo alterado.
 
-## 27/12 03:46 · sessao c42ae17db399 · - · - · origem=Ronald (tmux)
-
-A gaveta inteira foi mapeada e encaminhada ao responsável pela consolidação, com referências e os atos adicionais.
-
-Achados estruturais:
-
-- A HE permite abrir dias decididos que já saíram da lista. O calendário também depende da existência de pendências na competência. `app/chamados/services/resolver_he.py:20-54`
-- O espelho semanal ou da competência é carregado em requisição própria. Seu custo não está discriminado no x_2. `app/templates/chamados/partials/_resolver_pessoa.html:154-162`
-- A proposta de escala depende de uma janela móvel e da decisão de recusar. O código prevê somente uma dica para apresentação, com recálculo na decisão. `app/escala/services/propositor.py:382-416,693-721`
-- Foram identificados atos adicionais relacionados a notas, proposta recusada, alertas GPS obsoletos, parâmetros de HE, régua de confiança e catálogo de ausência. `app/chamados/services/nota.py:75-113`, `app/escala/services/propositor.py:705`, `app/ponto/management/commands/reconciliar_alertas_geofence.py:52`, `app/colaboradores/models.py:82`, `app/escala/regua_defesa.py:645`, `app/ponto/services/ausencia.py:2027`
-
-Nenhum arquivo foi alterado.
-
-## 27/12 03:46 · sessao 2a6b5b5f06ef · - · - · origem=Ronald (tmux)
-
-**b) Restrições da matriz**
-
-- Permissões avaliadas na leitura, incluindo acesso à Resolver, visualização e autorização de HE, aprovação de exceção, documentos e decisão de ausência, edição de escala, troca de plantão, cobrança e departamento. Referências: `app/chamados/views_resolver.py:38,220-227`, `app/chamados/views.py:846-858`, `app/chamados/services/resolver_caso.py:157-189,202-229,286-291`.
-- Guardar datas de abertura, resposta, silêncio, fato, competência e limites de ausência. Calcular idade, vencimento e extensão de ausência indeterminada na leitura. `app/chamados/services/verbos.py:30-57`, `app/chamados/juizes.py:936-976`, `app/chamados/services/resolver_caso.py:161-172`.
-- Ausência: somente tipo, dias, situação e presença de documento. A descrição do chamado pode conter a própria descrição médica da ausência. `app/ponto/services/ausencia.py:984-999`. Excluir URL, formato do arquivo, horários parciais e texto livre. `app/chamados/services/resolver_caso.py:157-189`.
-- Outros campos que podem reproduzir texto livre: `resposta`, `assunto`, `titulo`, `descricao`, `motivo_anuencia`, `fala`, `conversa`, `pergunta`, `aviso`, `evidencia`, `proposta.evidencia_texto`, rótulos de ações e contexto integral. `app/chamados/services/resolver.py:152-166,236-247`, `app/chamados/services/resolver_caso.py:77-98,206-279`, `app/templates/chamados/partials/_resolver_pessoa.html:59-121`.
-- Respostas por PK de `PerguntaDisputa`, data e referência do chamado de destino ou pai, lendo decisões vigentes em lote. Conversa por `FollowupChamado`. `app/chamados/services/fio.py:98-119`, `app/chamados/services/resolver.py:147-166`, `app/chamados/services/apresentacao_resposta.py:16-53`, `app/chamados/models.py:1887-1894`. A medida x₂ registra 49 ms/2 consultas sem filtro, 1 ms/0 HE, 57,3 ms/2 Batida. Custo isolado das referências [nao verificado].
-
-**d) Antecipação**
-
-A tela identifica a próxima pessoa, nomeia o botão e avança após decisão. O GET começa na abertura. `app/templates/chamados/partials/_js_resolver.html:99-159,245-280,455-470`, `app/templates/core/_drawer_generico.html:13-45`.
-
-Antecipar o miolo pode ocultar a latência durante a decisão, mas uma abertura desperdiçada custa atualmente 993–1.042 consultas e aproximadamente 1,8–2,58 s (x₂). Recomendo antecipar somente após adoção da matriz, validando filtros, versão, permissões, pendências e resposta atual no avanço [nao verificado]. O espelho da competência ou semana já tem GET independente, cujo tempo está fora da medição fornecida. `app/templates/chamados/partials/_resolver_pessoa.html:155-158`.
-
-## 27/12 03:44 · sessao 50d97fa1699b · GESTAO-DE-CAMPO-PAGINA-UNICA · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 2 | commit 0ecce68905fafb4e694ad0e89282e330cf77359e | proximo: volta 2 | onde: app/templates/core/partials/_supervisores_script.html:212
-
-## BLOQUEIOS
-
-**B3 — A releitura pode criar um botão de posto que não funciona.** Abra a página com `gerir_usuarios`, sem `ver_postos`. Outro administrador vincula sua conta ao setor TI. Ligue um supervisor e aguarde a releitura. Os postos passam a apresentar botões, mas `abrirPainelPosto` continua indefinida, pois seu script não entrou na página inicial.
-- Porta e causa: `app/core/views_usuarios.py:191-206`, `app/core/views_painel_campo.py:121`, `app/templates/core/painel_campo.html:14`, `app/templates/core/partials/_supervisores_script.html:212-216,331`.
-- RED proposto: ampliar `app/core/tests/test_painel_campo_postos.py:145` com smoke da concessão de permissão entre abertura e releitura, exigindo que o botão abra a gaveta.
-
-**B4 — O Histórico pode apresentar dados anteriores à gravação em curso.** Inicie uma ligação de conta, retenha o POST antes da confirmação e abra Histórico pela barra. Após receber a lista, deixe o POST concluir. O novo supervisor aparece no quadro, mas permanece ausente do Histórico aberto.
-- A barra está fora de `raiz.inert`, e o Histórico fica fora das regiões substituídas. `app/templates/core/painel_campo.html:9-11`, `app/templates/core/partials/_supervisores_script.html:167,189-216`, `app/core/atos_de_gestao.py:599-633`.
-- RED proposto: ampliar `app/core/tests/test_smoke_supervisao_campo.py:756` com essa ordem, exigindo a atualização da lista aberta ou a indisponibilidade temporária do atalho.
-
-## FILA
-
-- **F1 residual — GESTAO-DE-CAMPO-PAGINA-UNICA:** a releitura substitui o seletor de conta focado e perde o foco durante a criação. `app/templates/core/partials/_supervisores_script.html:214-230`.
-- **F2 nova — Cadastro de usuários/RBAC:** o perfil legado `dp_rh` pode descrever uma conta staff sem nenhuma permissão efetiva. A divergência antecede esta obra e o aval preserva o juiz de elegibilidade existente. `app/colaboradores/mixins.py:169-172,315-325`, `app/api/login_helpers.py:88-98`.
-
-## RESPOSTAS 1 A 10
-
-**1. Curas anteriores.**
-- B1 curado para a praça, inclusive escolha manual e desaparecimento. A classe de releitura incompleta permanece em B3 e B4. `app/templates/core/partials/_supervisores_script.html:212-219`.
-- B2 curado perante `get_perfil`, com leitura em lote para contas livres e ligadas. `app/core/views_supervisao_campo.py:52-65,80-83,117-123`.
-- F1 curado no Cancelar, com perda de foco residual em outra sequência. F2 curado para conta livre, ocupada e busca em curso. `app/templates/core/partials/_supervisores_script.html:222-230,318-323`.
-- F3 curado com eliminação do atributo. F4 curado por prazo aplicado a cada requisição. `app/templates/core/partials/_supervisores_pessoas.html:3`, `app/templates/core/partials/_supervisores_script.html:157`.
-
-**2. Regiões.** Voltam `barra`, `contas-livres`, `pessoas`, `supervisores`, `pracas` e `postos`. `app/templates/core/painel_campo.html:9`, `app/templates/core/partials/_supervisores_quadros.html:29,42,49,70,79`.
-- Fora ficam os filtros locais, criação aberta, molde de praça, cabeçalhos e estrutura estática. Listas visíveis, contadores, destino e botões são reconstruídos por `desenhar`. O aviso é atualizado por `dizer`. `app/templates/core/partials/_supervisores_script.html:28-140,144-153,198,220-230`.
-- O script condicional da gaveta e o Histórico aberto podem envelhecer, conforme B3 e B4.
-
-**3. Perfil e permissão.** Para objetos recém-carregados, antes e depois, por leitura: superusuário `admin_ti`/0 consultas, um ou vários setores/perfil prioritário/1, cadastro ligado/perfil cadastral/2, staff sem setor/`dp_rh`/2, conta comum/`colaborador`/2. Anônimo/`colaborador`/0, sem teste direto deste último caso. `app/colaboradores/mixins.py:110-172`, `app/core/tests/test_supervisao_campo.py:296-362`.
-- A ausência da relação continua tolerada pelo `getattr`. Outras exceções passam a propagar. Dependência comprovada do engolimento dessas exceções [nao verificado].
-- Chamadores diretos incluem dashboard, transições e reabertura de chamados, vínculo e troca de escala, além dos leitores de visibilidade. `app/core/views.py:173,352`, `app/chamados/models.py:146`, `app/chamados/services/trilha_reabertura.py:40`, `app/colaboradores/views.py:492`, `app/escala/regua_defesa.py:311`, `app/core/views_ia.py:981`, `app/colaboradores/services/troca_pelo_chat.py:72`, `app/colaboradores/mixins.py:202,240`.
-
-**4. Divergência de perfil.** Sim. Uma conta criada como Supervisão sem setor ativo aparece como `DP / RH (sem setor)`, pois o leitor legado aplica o fallback staff. As permissões efetivas dependem dos grupos e permissões individuais. `app/core/views_usuarios.py:44-59,295-299`, `app/colaboradores/mixins.py:169-172,315-325`. Divergência registrada na fila.
-
-**5. Criação aberta.** Respostas ultrapassadas são descartadas, buscas anteriores invalidadas e contas ocupadas retiradas. Dois cliques durante a gravação encontram `gravando`; concorrência entre contas encontra as restrições de unicidade. `app/templates/core/partials/_supervisores_script.html:166-167,209-269`, `app/colaboradores/services/estrutura.py:403-428`, `app/colaboradores/models.py:684-690`. Permanece a perda de foco da fila.
-
-**6. Prazo.** A tela avisa “Não dá para saber se gravou” e relê o servidor. Se já gravou, apresenta o estado atualizado, sem Desfazer. Se repetir sobre uma leitura ainda antiga, a porta recusa a mudança de dono ou de conta, ou reconhece a mesma ligação. `app/templates/core/partials/_supervisores_script.html:183-199`, `app/colaboradores/services/estrutura.py:234-238,403-428`, `app/core/views_supervisao_campo.py:207-222`. A marcação pode permanecer e passar a oferecer a operação inversa. `app/templates/core/partials/_supervisores_script.html:43,115-119,179`.
-
-**7. Comparação com o laudo anterior.** Mudam as respostas 1, 2, 4, 7, 8, 9 e 10 quanto às curas, perfil compartilhado, propagação de exceções e novos testes. As respostas 3, 5 e 6 conservam sua implementação. B3 e B4 são achados da releitura integral. `app/colaboradores/mixins.py:145-172`, `app/templates/core/partials/_supervisores_script.html:157,212-230,323`, `app/core/tests/test_supervisao_campo.py:296-418`.
-
-**8. Escritores e leitores.** Cadastro escreve grupos e flags; a porta de credenciais escreve `Colaborador.perfil` e `is_staff`. Perfil oficial, competências e Gestão de campo leem esses valores, enquanto RBAC lê permissões efetivas. `app/core/views_usuarios.py:82,204-206,295-299`, `app/core/credenciais.py:126-147`, `app/colaboradores/mixins.py:110-172,315-325`.
-- Praça vem dos postos ativos; seleção, regiões, conta escolhida e busca são estados do navegador. A ligação continua escrita exclusivamente pela porta existente. `app/core/views_painel_campo.py:109-119`, `app/templates/core/partials/_supervisores_script.html:212-269,337-361`, `app/colaboradores/services/estrutura.py:392-447`.
-
-**9. Testes.** Os novos testes medem resultados concretos e crescimento de consultas. Faltam os adversariais B3/B4 e `get_perfil(AnonymousUser())`, pois o teste anônimo atual chama apenas `competencias_do_user`. `app/core/tests/test_supervisao_campo.py:333-354,383-418`.
-- Não encontrei filha com `setUpTestData` ou `setUpClass` herdada de classe decorada. O mixin `Quadros` que prepara os dados não é decorado. `app/core/tests/test_supervisao_campo.py:53-64,126-127,519-520`.
-
-**10. Mesma classe dos bloqueios anteriores?** **Sim, B1; não, B2.** O laudo anterior dizia que “a correção da praça não cobre a releitura”. Neste laudo, B3 e B4 demonstram outros componentes dinâmicos que ficam fora dela. `app/templates/core/partials/_supervisores_script.html:212-216`, `app/templates/core/painel_campo.html:14`. O perfil oficial de B2 foi compartilhado. `app/core/views_supervisao_campo.py:64-65`.
-
-## NAO VERIFICADO
-
-- Reprodução executada dos novos REDs. Os bloqueios foram demonstrados por leitura dos caminhos de produção.
-- O anexo x_7 informa 22.130 testes verdes e os mutantes recusados. Execução independente [nao verificado]. [nao verificado]
-- Tempos comparativos, quantidade de contas livres em produção por perfil, identidade Git e junção final com GAVETA e CENTRAL-DE-ACAO-LISTA [nao verificado].
-
-_7345 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7348 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
