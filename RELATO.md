@@ -1,6 +1,7 @@
 ESPERANDO: registro da ESMERIL-DA-FABRICA, suíte na pista e bateria de selos na VM | pid=3375559 | arquivo=logs/ESMERIL-DA-FABRICA/host_reg9/r.rc
-RESPONDIDA por clear_auto (18:13): PAREI: ! CLEAR | espera Ronald
+RESPONDIDA por clear_auto (18:24): PAREI: ! CLEAR | espera Ronald
 AVISO: DISCO-VIGIA / em 79%, volume do Postgres de prod em 79% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 79% antes, 79% depois; detalhe na secao Disco do ESTADO
+RESPONDIDA por clear_auto (18:13): PAREI: ! CLEAR | espera Ronald
 DESENHO FOLHA-GESTAO-ETAPA-2: lei=juiz unico pergunta=a reprovacao de 12:25, so por um teste ja consertado, ainda segura a parte A que a leitura final nova aprovou na arvore 1017fc395? nao, liberada app/ponto/tests/test_razao_sobra_c6_txt_sem_banco.py:14 -- aval SIM-PARA-TODOS-2712-1501
 DESENHO CENTRAL-DE-ACAO-LISTA-F2: lei=escritor unico pergunta=a reprovacao de 13:35, so porque faltava a medida na sombra, ainda segura a tabela pronta que a leitura final nova aprovou na arvore b0c3164da, com a medida igual? nao, liberada app/docs/CORTES.md:2492 -- aval SIM-PARA-TODOS-2712-1501
 RESPONDIDA por clear_auto (18:05): PAREI: ! CLEAR | espera Ronald
@@ -26006,3 +26007,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 18:14 DESPACHO SMOKE-NAVEGADOR-NAO-FECHA-SALDO item (18): perguntas da entrada -> Codex, só depois que a janela do registro fechar e atrás do que já está na lista.
 - 18:21 CORTES de hoje registrados: seis entradas no CORTES.json com o literal e a linha no LEIS.md, do SIM-PARA-TODOS-2712-1501 ao RESOLVER-LE-A-TABELA-JA-2712-1800; selos do índice e dos cortes verdes. Falta o commit, que vai com os documentos do marco.
 - 18:21 PARA A RETOMADA (vale no lugar da lista das 18:09): 1) JANELA DO REGISTRO aberta até 20:49; inteira_reg9 refaz na pista3 e host_reg9 larga sozinha com ela verde. host_reg9 rc=0 = na hora, `setsid bash logs/ESMERIL-DA-FABRICA/pouso_reg9/lanca.sh`. Vermelho da obra encerra e volta ao Ronald. 2) Pouso rc=0: `bash logs/ESMERIL-DA-FABRICA/depois_da_janela.sh` (12 passos, todos com a sintaxe conferida) e em seguida `python3 -B logs/ESMERIL-DA-FABRICA/marco_reg9.py`, que escreve RELATO, BACKLOG, PROXIMO e CORTES.json; depois bin/gerar_cortes.py, os dois selos e o commit só de app/docs. 3) O resto da lista das 18:09, itens 3 a 5, vale igual. O c10 não larga antes: o item (5) do TRES-RESPOSTAS-2712-1645 manda o Copiloto esperar a janela fechar.
+- 18:25 retomada pelo HANDOFF-SESSAO.md (clear_auto); vale a lista das 18:21. A suíte do registro anda na pista3 desde 18:05; a bateria larga sozinha com ela verde; a janela vence 20:49. PROXIMO da GESTAO-DE-CAMPO-PAGINA-UNICA-F2 atualizado; juiz rc=0.
+- 18:28 colhido ESMERIL-DA-FABRICA inteira_reg9/r.rc (18:28 rc=0) suíte inteira do registro verde na pista3: 22.674 testes, 0 vermelhos. Falta a bateria de selos (host_reg9), que larga sozinha na VM; verde = pouso na hora.
