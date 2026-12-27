@@ -1,7 +1,179 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 16:45** · publicado em **27/12/2026 16:46** (UTC-3)
+> Ultima resposta processada: **27/12/2026 16:47** · publicado em **27/12/2026 16:56** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 16:47 · sessao 8ad5e910fd53 · CENTRAL-DE-ACAO-LISTA-F3 · leitura · origem=Code
+
+RESUMO: achado | cabe no teto: nao | proximo: guardar a BASE sem despacho parcial | onde: app/chamados/tests/test_porta_vinculos.py:337
+
+A trava para liberar o pedido completo é o custo da porta de vínculos. As demais curas têm orçamento estimável, mas ainda não encontrei uma cura que devolva as seis consultas e preserve a recuperação de erros da produção. `app/chamados/services/vinculos.py:95-106`, `app/chamados/rejuncao.py:98-111`.
+
+## 1. Censo dos vermelhos de x_6
+
+As ocorrências repetidas nas três baterias foram consolidadas. A análise abaixo é estática. Execução dos testes nesta BASE [nao verificado]. [nao verificado]
+
+### Reconstrução da tabela
+
+O nascimento do chamado emite o aviso 5. O controle integral tem identidade própria, `CHAVE_CONTROLE = UUID(int=0)`. A criação isolada da pessoa como causa dessas quedas [nao verificado]. `app/chamados/signals.py:210-217`, `app/chamados/services/lista_resolver_lavrada.py:28,244-256`.
+
+| Teste | Causa e cura mínima | Teste, linhas | [nao verificado]
+|---|---|---:|
+| `test_frota_vazia_retira_tudo_e_carimba_controle` | Selecionar controle pelo UUID. `app/chamados/tests/test_reconstruir_lista_resolver.py:77-85` | 2 |
+| `test_recortes_preservam_outros_casos_e_controle` | Selecionar controle pelo UUID nas duas fotografias. `app/chamados/tests/test_reconstruir_lista_resolver.py:340-357` | 4 |
+| `test_simulacao_detecta_carimbo_integral_futuro` | Restringir leitura e atualizações ao controle. `app/chamados/tests/test_reconstruir_lista_resolver.py:144-152` | 6 |
+| `test_versao_e_carimbos_incompativeis_inclusive_vazio` | O UPDATE geral viola `aviso_resolver_identidade`. Restringir ao controle. `app/chamados/tests/test_reconstruir_lista_resolver.py:133-142`, `app/chamados/models.py:5832-5847` | 2 |
+| `test_duas_reconstrucoes_mesmo_schema` | Comparar com fotografia anterior à pausa, incluindo avisos existentes. `app/chamados/tests/test_reconstruir_lista_resolver.py:201-209` | 3 |
+| `test_frota_exclui_escritor_individual` | Mesma cura, preservando a prova de exclusão concorrente. `app/chamados/tests/test_reconstruir_lista_resolver.py:211-218` | 3 |
+| `test_queda_rollback_e_retry_integrais` | Fotografar depois das criações que antecedem o ato sujeito a rollback. `app/chamados/tests/test_reconstruir_lista_resolver.py:249-291` | 2 |
+| `test_frota_repetida_so_avanca_carimbos` | Importar a identidade do controle e restringir o `get`. `app/chamados/tests/test_porta_chamado_e3.py:131-145` | 4 |
+
+Os oito são defeitos de teste, ainda presentes na junção. Total estimado: 0 produto, 26 teste. Diff futuro [nao verificado]. [nao verificado]
+
+### Cercas e costura
+
+| Teste | Diagnóstico nesta BASE | [nao verificado]
+|---|---|
+| `test_RED_callback_real_de_retomada_desfaz` | Está em `test_e4b_c4_orm.py`, usando `_rodar` de `test_e4_backfill.py`. O objeto sintético carece dos IDs que o receiver passou a acessar. Provável `AttributeError`, antes da cerca. `app/chamados/tests/test_e4b_c4_orm.py:218-238`, `app/chamados/tests/test_e4_backfill.py:93-104`, `app/chamados/signals.py:133-140`. |
+| `test_RED_callback_retomada_desfaz_e_remove_so_novos` | O dublê também carece de `avisar_resolver`. `app/chamados/tests/test_e4b_c4v7_memoria.py:130-164`, `app/chamados/tests/test_e4b_classe_e_memoria.py:343-344`. |
+| `test_RED_lote_recusado_desfaz_sentinela_de_C` | Mesmo defeito do dublê, neste caso impedindo a prova de retirada da sentinela. `app/chamados/tests/test_e4b_c4v7_memoria.py:373-397`. |
+| `test_RED_rechavear_religa_pela_porta_no_dia_do_juiz` | Importação ausente no dublê e nova leitura da identidade anterior sem representação adequada. `app/chamados/tests/test_raiz_disputa_costura.py:103-105,143-151`, `app/chamados/services/fio.py:1248-1263`. |
+| `test_RED_classe_79_costura_direta_duas_vezes_uma_lavra` | Mesmo `ImportError` do dublê. `app/chamados/tests/test_raiz_disputa_costura.py:209-221`. |
+| `test_RED_religacao_sem_trilha_desfaz_FK_e_evento` | Mesmo `ImportError`, anterior à recusa de trilha que o teste pretende alcançar. `app/chamados/tests/test_raiz_disputa_costura.py:223-234`, `app/chamados/services/fio.py:1263-1268`. |
+
+Nos três testes de callback, a recusa produtiva esperada continua sendo a cerca de `efeito_pos_commit` para `_retomar`. A exceção interna efetiva dos três vermelhos [nao verificado]. `app/chamados/services/foto_e4b.py:69-97`.
+
+Nos três de costura, os auxiliares existem no produto. A recusa produtiva por ausência de trilha continua obrigatória. `app/chamados/models.py:30-52`, `app/chamados/services/fio.py:1263-1268`.
+
+São defeitos de teste ainda presentes na junção. Completar os dublês e a leitura da identidade anterior, preservando receiver, cerca, sentinela, trilha e rollback. Estimativa: ORM 7, memória 5, costura 3 linhas de teste. Diff futuro [nao verificado]. [nao verificado]
+
+### Outros vermelhos
+
+| Teste | Causa, classificação e cura | [nao verificado]
+|---|---|
+| `test_r3_permuta_avisa_os_dois_donos` | Teste. Provável ausência de `rbac_editar_escalas` após flush do `TransactionTestCase`. Semear a permissão antes da montagem e usar o relógio da fixture original. Erro terminal [nao verificado]. `app/chamados/tests/test_avisos_resolver_chamados.py:411-431`, `app/ponto/tests/test_o10b_editar_dia_troca.py:33,72-76`, `app/colaboradores/migrations/0034_catalogo_acoes_rbac.py:9-37`. |
+| `test_r4_insumo_em_lote_sem_mudar_veredito` | Teste. O objeto em memória conserva `None` depois do julgamento decorrente da criação do chamado. Fazer `c.refresh_from_db()` antes de guardar `antes`. `app/chamados/tests/test_avisos_resolver_chamados.py:117-125`, `app/chamados/signals.py:244-252`. |
+| `test_r11_resposta_e_correcao_composta` | Teste. A conversa está fora dos leitores da pergunta exibida e da última resposta. Cura abaixo. `app/chamados/tests/test_avisos_resolver_chamados.py:186-211`, `app/chamados/services/resolver.py:204-235`, `app/chamados/juizes.py:2702-2715`. |
+| `test_o_custo_pela_tupla_larga_tem_numero` | Produto. Continua emitindo aviso 8 com savepoint próprio. Cura integral [nao verificado]. `app/chamados/services/vinculos.py:95-106`. |
+| `test_fora_da_base_a_identidade_segue_a_arvore_de_hoje` | Produto. Os nove sítios nominais continuam deslocados. `app/chamados/tests/test_e4b_c12_base_sitio_mudou.py:54-59`, `app/chamados/tests/e4b_c12_ast.py:21-31`. |
+| `test_RED_um_subTest_por_sitio` | Produto. Cada uma das nove quedas corresponde ao deslocamento individual demonstrado na seção 4. `app/chamados/tests/test_e4b_c12_selo.py:22-32`. |
+
+Nenhuma dessas causas está comprovadamente curada pela junção. Execução [nao verificado].
+
+## 2. O custo que bloqueia o despacho
+
+O aumento observado em x_6 foi de **6 para 9 consultas, três a mais, 50%**. O acréscimo corresponde ao SAVEPOINT, INSERT de `AvisoResolver` e RELEASE. `app/chamados/tests/test_porta_vinculos.py:72-77,337-342`, `app/chamados/services/lista_resolver_lavrada.py:381-385`.
+
+É possível economizar o SELECT de status quando `update_fields` exclui `status_local`, aproveitando a instância no pre-save. Isso devolve uma consulta. `app/chamados/signals.py:82-93,202-207`.
+
+Restariam oito. Retirar o savepoint da porta recuperaria nominalmente as outras duas, mas a rejunção captura erros individuais e continua dentro de uma transação maior. Uma falha passaria a comprometer essa transação. `app/chamados/rejuncao.py:98-111`, `app/chamados/reconciliador.py:1697-1701,1772-1781`.
+
+Também é necessário conservar o isolamento da falha do próprio aviso. `app/chamados/services/lista_resolver_lavrada.py:381-400`.
+
+**Cura segura para seis consultas [nao verificado].** Aumentar o teto fica excluído.
+
+## 3. Os dois bloqueios de x_4 e os quatro achados de x_5
+
+São quatro defeitos distintos, pois os dois primeiros aparecem nos dois anexos.
+
+- **D-2, produto:** acrescentar argumento opcional `tipo_aviso` a `DecisaoPergunta.registrar`. Em `carimbar`, passar 12 para o pedido `validar` e 11 para `responder`. Preservar a classificação atual dos demais chamadores, inclusive o filtro das linhas de acervo. `app/chamados/models.py:3913-3929,3967,5340,5381-5385`.
+- **D-4, produto:** acrescentar `exc_info=True` como argumento opcional de `registrar_engolido`, passando `False` onde a causa já foi sanitizada. Aplicar aos registros do aviso, sinal e consumidor. `app/core/observ.py:73-83`, `app/chamados/services/lista_resolver_lavrada.py:359-400,490,533`.
+- **Selo, produto:** recompor as nove posições conforme a seção seguinte. `app/chamados/tests/e4b_c12_ast.py:21-31`.
+- **R11, teste:** conservar resposta e correção da conversa pela porta real, exigindo aviso 11, confirmação e igualdade com a fonte viva. Acrescentar resposta e correção de pergunta de fato, em instantes distintos, exigindo mudança efetiva, referência e data na tabela. `app/chamados/tests/test_avisos_resolver_chamados.py:42-53,202-223`, `app/chamados/services/resolver.py:227-235`.
+
+## 4. Selo das nove posições
+
+Identidades nominais conferidas em `app/chamados/tests/e4b_c12_ast.py:21-31`.
+
+| Sítio | Nominal | Atual em models.py | Deslocamento |
+|---|---:|---|---:|
+| transicionar | 231 | `app/chamados/models.py:256` | +25 |
+| _gravar_estado | 337 | `app/chamados/models.py:362` | +25 |
+| _aplicar | 502 | `app/chamados/models.py:528` | +26 |
+| reconciliar | 709 | `app/chamados/models.py:735` | +26 |
+| cancelar | 881 | `app/chamados/models.py:907` | +26 |
+| analisar | 901 | `app/chamados/models.py:927` | +26 |
+| reabrir | 1547 | `app/chamados/models.py:1573` | +26 |
+| encerrar | 1845 | `app/chamados/models.py:1871` | +26 |
+| encerrar_por_competencia_trancada | 1865 | `app/chamados/models.py:1891` | +26 |
+
+**A cura de x_5 continua válida.** Mover as 25 linhas de `app/chamados/models.py:30-54` para antes de `FollowupChamado`, em `app/chamados/models.py:1913`. Retirar a linha vazia 389, compensando a emissão da linha 365.
+
+A chamada anterior ao novo local está no corpo do método `_gravar_estado`, executado posteriormente, e os auxiliares continuam definidos no módulo. `app/chamados/models.py:258-365,1909-1913`.
+
+Custo: 25 retiradas + 25 inclusões + 1 retirada = **51 linhas de produto**. Selo verde após a mudança [nao verificado]. [nao verificado]
+
+## 5. Contagem da construção
+
+Estimativa de inclusões mais retiradas, baseada nos sítios identificados acima. Diff efetivo [nao verificado].
+
+| Cura | Produto | Teste | [nao verificado]
+|---|---:|---:|
+| Reconstrução e idempotência | 0 | 26 |
+| Callback ORM | 0 | 7 |
+| Callbacks em memória | 0 | 5 |
+| Costura | 0 | 3 |
+| R3 permuta | 0 | 7 |
+| R4 insumos | 0 | 1 |
+| R11 conversa e pergunta de fato | 0 | 18 |
+| D-2 classificação pelo pedido | 7 | 6 |
+| D-4 registro sanitizado | 12 | 24 |
+| Selo estrutural | 51 | 0 |
+| **Subtotal** | **70** | **97** |
+| Economia parcial do SELECT de status | 3 | até 15 |
+| **Subtotal com economia parcial** | **73** | **até 112** |
+
+A tentativa parcial excederia produto em **3 linhas** e ainda deixaria oito consultas. Acrescentar a retirada do savepoint levaria a aproximadamente 75 linhas, **5 acima do teto**, além da regressão de recuperação de erros. `app/chamados/signals.py:202-207`, `app/chamados/services/vinculos.py:100`, `app/chamados/rejuncao.py:103-111`.
+
+Mesmo restringindo D-4 aos dois registros da emissão, economizando quatro linhas, a retirada insegura do savepoint excederia o teto em uma linha. Cura integral contabilizada dentro do teto [nao verificado].
+
+## 6. Molde do pedido — bloqueado para despacho
+
+PAPEL: construir
+OBRA: CENTRAL-DE-ACAO-LISTA-F3, bloco 2 de 4, última volta.
+APETITE: uma passada, até 70 linhas de produto e 150 de teste, somando inclusões e retiradas. [nao verificado]
+BASE: @H@. COPIA: @W@ (HEAD = BASE, limpa). A cópia fornecida não dispõe de metadados Git para conferir HEAD e limpeza [nao verificado].
+CASO-DE-ORIGEM: o fato grava, o aviso identifica o ato pedido, a tabela acompanha a fonte viva, as cercas conservam suas recusas e a porta mantém seu custo. `app/chamados/services/lista_resolver_lavrada.py:370-400`, `app/chamados/tests/test_porta_vinculos.py:337`.
+
+ARQUIVOS: `app/chamados/models.py`, `app/chamados/services/lista_resolver_lavrada.py`, `app/core/observ.py`, os arquivos de teste identificados no censo. Arquivos necessários para a cura integral do custo [nao verificado].
+
+leitores:
+- `app/chamados/services/resolver.py:204-235` — última resposta válida.
+- `app/chamados/services/foto_e4b.py:69-97,324-343` — alcance e recusa.
+- `app/chamados/tests/e4b_c12_ast.py:21-31` — identidade nominal.
+- `app/chamados/tests/test_porta_vinculos.py:72-77,337-342` — teto de consultas.
+
+escritores:
+- `app/chamados/models.py:3967,5340-5385` — carimbo e registro do ato.
+- `app/chamados/services/lista_resolver_lavrada.py:370-400` — única emissão de aviso.
+- `app/core/observ.py:73-83` — registro de erro.
+- `app/chamados/services/vinculos.py:95-106` — vínculo e aviso 8.
+
+decisoes:
+- D-1. Corrigir a classificação pelo pedido e o registro sanitizado conforme seção 3. `app/chamados/models.py:3967,5381-5385`, `app/core/observ.py:73-83`.
+- D-2. Restaurar fisicamente as nove posições. `app/chamados/tests/e4b_c12_ast.py:21-31`.
+- D-3. Corrigir as montagens dos testes conforme seção 1, mantendo todas as cobranças. `app/chamados/tests/test_avisos_resolver_chamados.py:42-53`.
+- D-4. A porta deve conservar seis consultas e recuperação de falhas. Implementação autorizável [nao verificado]. `app/chamados/tests/test_porta_vinculos.py:337-342`.
+
+RED:
+- R-1. Reconstruções conservam controle, avisos de atos e fotografias integrais. Plantar seleção geral do controle e fotografia anterior à criação dos avisos. `app/chamados/tests/test_reconstruir_lista_resolver.py:77-357`.
+- R-2. Callback verdadeiro recusado pelo nome, com rollback e fila preservados. Plantar permissão de `_retomar` na cerca. `app/chamados/services/foto_e4b.py:69-97`.
+- R-3. Costura única, dia correto, trilha obrigatória e rollback quando ausente. Plantar supressão da recusa sem trilha. `app/chamados/services/fio.py:1248-1268`.
+- R-4. Permuta real emite exatamente dois avisos, um por dono. Plantar emissão para apenas um. `app/chamados/tests/test_avisos_resolver_chamados.py:423-431`.
+- R-5. Insumos gravados, veredito conservado e aviso 4. Plantar alteração do veredito ou ausência do aviso. `app/chamados/tests/test_avisos_resolver_chamados.py:117-125`.
+- R-6. Conversa emite 11, pergunta de fato também emite 11 e atualiza referência e instante na tabela. Plantar retirada da emissão. `app/chamados/tests/test_avisos_resolver_chamados.py:202-223`.
+- R-7. Carimbo legado pedido como validar emite 12 e nenhum novo 11. Plantar a classificação atual. `app/chamados/tests/test_materializar_carimba_respondida.py:66-79`.
+- R-8. Erro real, inclusive ato 42, registra classe, SQLSTATE e local, sem conteúdo bruto nem exceção exterior, conservando o fato. Plantar `exc_info=True`. `app/chamados/tests/test_avisos_resolver.py:95-112`, `app/chamados/models.py:5832-5847`.
+- R-9. Nove sítios nominais reconhecidos e nenhum escritor novo. Plantar deslocamento de uma linha. `app/chamados/tests/test_e4b_c12_selo.py:22-36`.
+- R-10. Seis consultas na tupla larga e falha do primeiro vínculo isolada, permitindo o segundo. Plantar savepoint redundante e, separadamente, retirada do isolamento. `app/chamados/tests/test_porta_vinculos.py:325-351`, `app/chamados/rejuncao.py:103-111`.
+
+perguntas de lei: 0
+
+PROIBIDO: elevar teto de consultas, enfraquecer cercas, alterar ordem de travas, status, juízes, dinheiro ou recuperação de erros. Preservar o portão estrutural. `app/chamados/models.py:3275-3295`, `app/chamados/tests/e4b_c12_ast.py:21-31`.
+
+ENTREGA: `r.md` no molde de x_3, com cada RED, mutante, consultas, diff somado e LEI-AKITA com juízes novos=0. Entrega integral nesta volta [nao verificado].
+
+**Decisão de despacho:** bloqueado. A cura do custo permanece sem solução demonstrada que satisfaça simultaneamente a lei de recuperação de erros, as seis consultas e o orçamento de produto. `app/chamados/tests/test_porta_vinculos.py:337-342`, `app/chamados/rejuncao.py:103-111`.
 
 ## 27/12 16:45 · sessao f59b810bed61 · CENTRAL-DE-ACAO-LISTA-F3 · verificador · origem=Code
 
@@ -1603,20 +1775,4 @@ Sintaxe AST conferida nos 17 arquivos alterados e `git diff --check` sem apontam
 
 LEI-AKITA — origem em `app/chamados/services/nota.py:75`, testemunha `FollowupChamado`, escritor único preservado e RED R1–R7 entregues para certificação.
 
-## 27/12 16:17 · sessao 50de9a8d35d2 · ESCOPO-POR-BASE · construtor · origem=Code
-
-RESUMO: achado | proximo: Code rodar os dois testes e conferir o mutante | onde: app/escala/tests/test_escopo_do_supervisor.py:543
-
-- D-1. Permissões recompostas por `get_or_create` antes da carga, com o tipo de conteúdo da migração. `app/escala/tests/test_escopo_do_supervisor.py:544-549`
-- D-2. As duas permissões são cobradas explicitamente no supervisor. `app/escala/tests/test_escopo_do_supervisor.py:550-552`
-- D-3. Seis portas, prazos e asserções preservados. `app/escala/tests/test_escopo_do_supervisor.py:566-611`
-
-**Diff** — Teste +9/-0. Produção +0/-0. Sintaxe e `git diff --check` conferidos. [nao verificado]
-
-**Mutante** — Remover a recomposição das permissões nas linhas 545–548. A asserção da linha 550 deve falhar no segundo teste. [nao verificado] [nao verificado]
-
-**Pendente** — Execução dos dois testes e certificação do mutante pelo Code. [nao verificado] [nao verificado]
-
-LEI-AKITA: juizes novos=0 | padrao=Single Source of Truth | app/escala/tests/test_escopo_do_supervisor.py:550
-
-_7587 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7588 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
