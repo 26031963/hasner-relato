@@ -25237,3 +25237,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 07:51 SMOKE volta 1 numa arvore so: 10ad165ac (3a 3a090b4af + 3b 36633fa5f, ruff limpo); recorte com 14 defeitos, volta e segunda leitura largados em v1/.
 - 07:52 colhido COPILOTO-CONVERSA-POR-SESSAO logs/COPILOTO-CONVERSA-POR-SESSAO/l1/volta/r.rc (07:51 rc=0): suite inteira verde em c4e7fa5c2, 22.339 testes; o verificador do Codex abre sozinho.
 - 07:52 PUXADA CENTRAL-DE-ACAO-LISTA (espera visivel) -> vaga 2, 07:50.
+- 07:55 colhido HE-DECIDE-SO-DA-EMPRESA-DA-CONTA logs/HE-DECIDE-SO-DA-EMPRESA-DA-CONTA/entrada/r.rc (07:54 rc=0): confirmado no codigo, a porta que grava a decisao de HE confere autorizar_he e nao confere a empresa da conta (app/ponto/portas/he.py:194-228); saida proposta = validacao na porta existente, 8 a 12 linhas. NAO abre antes da conta em producao (medida/, armada para depois da medida da gaveta).
+- 07:55 LISTA, hora extra de uma pessoa: o recorte ficou vermelho em test_a_he_custa_uma_consulta_por_pessoa_e_so_ela, que registrava como fato o custo que a cura tirou; o teste agora cobra zero, commit 70023ff68, prova refeita em he2/ (he/ parado por mim, superado).
+- 07:55 colhido RETRATO-PDF-CORTA-POR-QUE logs/RETRATO-PDF-CORTA-POR-QUE/censo/r.rc (07:55 rc=0): censo e pedido de construcao entregues; em leitura.
+- 07:55 colhido GESTAO-DE-CAMPO-PAGINA-UNICA logs/GESTAO-DE-CAMPO-PAGINA-UNICA/contrato_f2/r.rc (07:55 rc=0): contrato da gaveta do supervisor verde; em leitura.
+- 07:55 colhido COPILOTO-CONVERSA-POR-SESSAO logs/COPILOTO-CONVERSA-POR-SESSAO/l1/verif/r.rc (07:55 rc=0): o verificador bloqueia 5, fila 2; em triagem.
