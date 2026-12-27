@@ -1,7 +1,117 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 02:15** · publicado em **27/12/2026 02:19** (UTC-3)
+> Ultima resposta processada: **27/12/2026 02:23** · publicado em **27/12/2026 02:25** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 02:23 · sessao 336e6e7673c4 · PECA-E-PISTA-1312-2100 · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 4 | commit 29befa30ca25cbf9b58ac0a028cf0c37cca833aa | proximo: suite inteira e bateria de selos de host | onde: CLAUDE.md:150-154
+
+Os seis arquivos conferem com os hashes de conteúdo do diff x_4. O commit e a base Git são [nao verificado], pois a cópia não contém `.git`. [nao verificado]
+
+## 1. Fidelidade das quatro regras
+
+| Regra | Laudo | Onde mora |
+|---|---|---|
+| Peça padrão | Conforme. O item (7) preserva o alcance e a obrigação de adotar a peça existente. | `CLAUDE.md:288-289` |
+| Inteira de pre-opus | Conforme. Preserva a condição de pista cheia e exige os dois verdes da mesma volta. | `.claude/skills/suite-e-pistas/SKILL.md:28` |
+| Fila livre | Conforme, incluindo as precedências e reservas aprovadas em x_3. | `.claude/skills/fila-e-dossie/SKILL.md:30` |
+| Cancelamento | Conforme. Preserva a identidade da volta e acrescenta o host do aceite. | `.claude/skills/paradas-e-avais/SKILL.md:53` |
+
+As quatro regras estão nos arquivos determinados pela tabela `ONDE MORA CADA BLOCO`. Não identifiquei ampliação ou redução textual indevida. `CLAUDE.md:105,113-116`
+
+## 2. Compatibilidade com as regras vivas
+
+Há sobreposições, resolvidas pelo alcance específico das novas regras.
+
+- **Regra 1.** A L-123 exige nomear o padrão realizado pela cura. A pergunta (7) exige verificar se existe uma peça de mercado que possa ser adotada. São obrigações distintas. `app/docs/LEIS.md:146`, `CLAUDE.md:288-289`
+- **Regra 2.** A VOLTA DO MEIO já exige recorte antes do verificador e da inteira. A nova regra condiciona também o despacho da inteira ao verificador verde quando as duas pistas estão cheias. `CLAUDE.md:150-154`, `.claude/skills/suite-e-pistas/SKILL.md:28`
+- **Regra 3.** VAGA-NUNCA-OCIOSA manda puxar obra pronta na hora, e CODEX-ASSUME manda preencher as vagas livres. A ressalva local para pista cheia permite cumprir essas regras com entrada e dossiê. `.claude/skills/fila-e-dossie/SKILL.md:16-24,30`
+- **Regra 4.** A autorização anterior já dizia “cancelar job na fila ou rodando de VOLTA SUPERADA da mesma obra”. O complemento torna obrigatório o ato imediato. Ambas estão na mesma linha. `.claude/skills/paradas-e-avais/SKILL.md:53`
+
+O corte posterior manda expressamente seguir a PECA-E-PISTA como está, respeitando as reservas da ORDEM VIVA. `app/docs/CORTES.md:967,1007-1008`
+
+## 3. ENTRADA-DE-OBRA
+
+Conforme o diff x_4, os itens (1) a (6) permanecem letra por letra. O fechamento foi deslocado para depois do item (7). Os hashes das duas linhas deslocadas continuam presentes nas referências. `CLAUDE.md:260-291`, `bin/tests/claude_md_linhas.ref:55,628`
+
+As remissões por número continuam corretas. Existe uma remissão histórica a `CLAUDE.md:233` que já estava desatualizada antes deste diff. `CLAUDE.md:251,263,281,284`, `app/docs/CORTES.md:991`
+
+## 4. Significado de pista cheia
+
+**Fila 1 — A medida de ocupação precisa ser conciliada com a PISTA-PESO.**
+
+Os dois textos usam exatamente a mesma condição. Uma pista fora do ar não conta como ocupada, conforme a decisão registrada. `app/docs/RELATO.md:11357`, `.claude/skills/suite-e-pistas/SKILL.md:28`, `.claude/skills/fila-e-dossie/SKILL.md:30`
+
+Hoje coexistem duas medidas:
+
+- `bin/suite.sh` consulta `ping` e `estado` de cada host. Considera haver vaga quando `rodando + fila < 2`. `bin/suite.sh:496-516`
+- O servidor da pista admite jobs pela soma dos pesos em relação aos núcleos disponíveis. Seu `ping` publica `nucleos`, `peso_voo` e `peso_fila`. `bin/pista.sh:85-101,178-185,309-315`
+
+A PISTA-PESO foi registrada como instalada nas duas pistas em 24/12. `app/docs/CORTES.md:449,938`
+
+Uma pista de dez núcleos com uma inteira de peso oito não comporta outra inteira de peso oito, embora o estimador antigo indique vaga. A interpretação registrada em 13/12 precisa ser atualizada para esse caso.
+
+As consultas existentes são `ssh pista3 ping`, `ssh pista3 estado`, `ssh pista ping` e `ssh pista estado`. `bin/suite.sh:394,501-505,553`
+
+O estado efetivo das pistas é [nao verificado].
+
+## 5. Cancelamento
+
+O comando `ssh <host-do-aceite> cancela <id>` atua sobre um pedido identificado individualmente.
+
+- O aceite fornece host, ID e SHA. `bin/suite.sh:670-678`
+- O servidor procura o ID exato. `bin/pista.sh:77-82,326-327`
+- O cancelamento grava no diretório daquele pedido e, se estiver rodando, tenta matar apenas o container `pista_<id>`. `bin/pista.sh:254-273`
+
+O comando não autentica a pertença do ID à obra. Cabe à sessão retirar o host e o ID do aceite da volta superada. Um `kill` sem confirmação conserva a reserva. `bin/pista.sh:257,269-273`
+
+A primeira aplicação registrada cancelou o job `1213202749_4a743f01`, com rc 0, quando ainda estava na fila. `app/docs/RELATO.md:11340`
+
+## 6. Listas de referência
+
+**Conforme.** Recalculei os hashes das seis linhas afetadas, segundo a normalização do selo.
+
+| Linha | Hash novo, abreviado |
+|---|---|
+| `CLAUDE.md:288` | `e106def1` |
+| `CLAUDE.md:289` | `d049f0b0` |
+| `suite-e-pistas/SKILL.md:28` | `94f6be4f` |
+| `fila-e-dossie/SKILL.md:30` | `8f25dc9f` |
+| `paradas-e-avais/SKILL.md:53` | `95c7bb53` |
+
+Correspondem às cinco inclusões em `bin/tests/claude_md_linhas.ref:537,555,557,787,855`.
+
+A única retirada, `169efc1b`, corresponde exatamente à redação anterior da linha de cancelamento. A lista de nomes ganhou somente `PECA-E-PISTA-1312-2100`. `bin/tests/claude_md_regras.ref:153`
+
+Nenhuma regra antiga foi retirada pelo diff apresentado. O procedimento de atualização corresponde ao especificado pelo selo. `bin/tests/test_claude_md_regras_preservadas.sh:118-138,149-150`
+
+## 7. Escritores e leitores
+
+| Componente | Papel | Referência |
+|---|---|---|
+| Codex construtor | Escreve CLAUDE.md e skills pelo rito da pétrea. | `CLAUDE.md:350-355` |
+| Wrapper | Transporta CLAUDE.md e aplica as guardas de escrita e classificação da pétrea. | `bin/codex_pergunta.sh:274-307,345-358` |
+| Selo de preservação | Compõe CLAUDE.md e skills, lê os nomes e hashes, regenera a referência de linhas. | `bin/tests/test_claude_md_regras_preservadas.sh:54-68,93-96,122-138` |
+| Hook Stop | Lê BACKLOG e identifica o topo da ORDEM VIVA. | `bin/hook_stop_fila1.py:227-242,266` |
+| Disjuntor | Controla agentes, espera, polling e gravação do recibo de conferência. | `bin/disjuntor.py:3686-3738,4167,4290` |
+| Gerador do ESTADO | Lê os medidores de raias e interrupções, compondo o documento publicado. | `bin/gerar_estado.py:195-218,398`, `bin/relato.sh:53` |
+
+Os selos examinados procuram títulos, comandos, cláusulas específicas ou hashes. Nenhum dos leitores examinados depende da posição antiga de “Passou pelas perguntas = obra”. `bin/tests/test_suite_sh.sh:20-35`, `bin/tests/test_agente_no_modelo.sh:357-369`, `bin/tests/test_teto_construtores_fonte_unica.sh:15-19`, `bin/tests/test_segredo_fora_do_argv.sh:34-40`
+
+**Fila 2 — Aplicação da regra 2 nas cadeias automáticas.** A ACORDA pode despachar uma inteira já armada assim que o passo anterior ficar verde, sem verificar a ocupação das pistas ou a conclusão do verificador. A sessão precisa evitar armar essa sequência incompatível com a nova condição. O wrapper permite escolher a ordem das etapas. `bin/acorda.py:85-102`, `bin/codex_pergunta.sh:637-644`
+
+O anexo x_5 informa 12 selos verdes e quatro defeitos plantados corretamente recusados. Execução independente e bateria integral [nao verificado].
+
+## 8. Completude do aval
+
+**Fila 3 — Completar a descrição dos três baldes no BACKLOG.** A linha existente registra três baldes com horas, mas não nomeia “troca por padrão”, “necessário” e “morto”. Além disso, a condição de realizar a leitura depois do pouso da PAR-PELO-TURNO ficou pendente, pois a candidata foi encerrada sem pouso. `app/docs/BACKLOG.md:3406,2198`
+
+**Fila 4 — Completar as provas de aplicação.** As primeiras aplicações das regras 3 e 4 estão registradas no RELATO. `app/docs/RELATO.md:11424,11340`
+
+Primeiras aplicações das regras 1 e 2, contrato de instrumento de cinco linhas e recibo gravado pelo disjuntor [nao verificado]. São exigências de conclusão documentadas em `app/docs/BACKLOG.md:3406`, `app/docs/PISTA.md:174-179` e `CLAUDE.md:239-242`.
+
+**Conclusão:** nenhuma das quatro redações constitui bloqueio identificado. Restam as quatro observações de fila acima, a suite inteira, a bateria integral de host e, posteriormente, o rito de leitura final da pétrea. `CLAUDE.md:150-154,354-357` [nao verificado]
 
 ## 27/12 02:15 · sessao 684b92d874a9 · FOLHA-GESTAO-ETAPA-2 · construtor · origem=Code
 
@@ -1501,13 +1611,4 @@ O teste alternativo lê o inventário real. O Code precisa disponibilizar o `bin
 - **Custo:** por leitura integral, 6.547.675 bytes (x_3). O juiz de RC pode fazer até 60 leituras em cinco minutos, aproximadamente 392,86 MB em bytes lógicos. O B3 lê 13,10 MB por tentativa completa. Frequência efetiva de Stop, B3 e colheita [nao verificado]. [bin/rc_sem_colher.py:2–9] [bin/disjuntor.py:4025–4038,1302–1356]
 - **Topo/handoff:** continuam com faixa, janela e bloco delimitado pela primeira `## ` ou segundo `# RELATO`. [bin/hook_stop_fila1.py:518–590,1732–1777] [bin/handoff_sessao.sh:94–135]
 
-## 27/12 01:47 · sessao 308974ed04cb · - · - · origem=Ronald (tmux)
-
-- **Prova de ato:** permanece restrita ao RELATO vivo nas três portas. Stop verifica antes de liberar o turno, commit verifica o índice e publicador verifica também `RELATORIOS-PLANO.md`. Não existe prazo de expiração que permita arquivar atos sem perder fiscalização. Preservar cada afirmação e sua `PROVA:` na linha ou nas seis seguintes. [bin/hook_stop_fila1.py:1830–1862] [bin/relato_prova_no_commit.sh:8–12] [bin/relato.sh:69–76] [bin/relato_afirma_com_prova.py:30–50] [nao verificado]
-- **Publicação:** continua exclusivamente pelo vivo. O timer existente produz até um commit público a cada cinco minutos, após `cd "$DEST"`. O selo de privacidade cobre os arquivos rastreados no público, mas não acusa dias omitidos. [bin/relato.sh:23] [bin/relato.sh:226–262] [bin/hasner-relato.timer:4–8] [bin/tests/test_publicacao_sem_nome.sh:63–80] [nao verificado]
-- **Registros:** Fatia2 continua exigindo os quatro tokens no vivo, sem prazo de expiração. Preservar o pedido aberto integralmente até pousar. A guarda AST ainda verifica o vivo e declara essa obrigação expressamente. [app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:60–61] [app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:246–261] [bin/tests/test_relato_guarda_pedido_de_patch.sh:261–329]
-- **Data:** mudou desde o censo. Agora reconhece três formatos de título, rascunho sem commit, interpretação de minuto com `x`, falha de blame e autoria limitada ao relógio atual. Julga desde 24/10/2026. A rotação perde títulos e pode fazer o blame atribuir autoria nova às linhas movidas. Nenhuma janela móvel garante cobertura integral. [bin/tests/test_hora_da_secao_nao_e_futura.sh:7–12] [bin/tests/test_hora_da_secao_nao_e_futura.sh:33–115] [nao verificado]
-- **SELO-SO:** já opera. Na volta intermediária, o diff ou ignorados em `bin/`, `.claude/`, `app/docs/` ou `CLAUDE.md` acionam bateria de host. Pré-Opus e pouso fazem a inteira. Esta obra acionaria a bateria por tocar `app/docs/`. [bin/suite_impacto.py:200–217] [bin/suite_impacto.py:289–306] [bin/volta_intermediaria.sh:70–84] [CLAUDE.md:150–155] [nao verificado]
-- **Custo:** normal, a prova e o raspador leem integralmente o vivo a cada ciclo. Só essas duas leituras custam 13.095.350 bytes por cinco minutos, ou 2.619.070 bytes/minuto, tomando a medida de x_3. Stop, commit e selos acrescentam leituras conforme execução, frequência real [nao verificado]. [x_3_medida.txt:3] [bin/relato.sh:69–76] [bin/relato.sh:226–231] [bin/raspar_publico.py:23–40] [nao verificado]
-
-_7311 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7312 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

@@ -19667,6 +19667,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**27/12 02:24:36 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:1cadf5e6e1 (994 car., na trilha privada)
+
 **27/12 01:31:25 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:4cfe906921 (57 car., na trilha privada)
 
 **27/12 01:30:59 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:4cfe906921 (57 car., na trilha privada)
@@ -24842,3 +24844,9 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 02:18 FOLHA-GESTAO-ETAPA-2 A2.1: diff lido, commit 08c888fe0 na copia (refs/rescaldo/folha-a21); recorte com 16 defeitos em a21/r1; A2.2 (Gerar TXT na gaveta) armada em construtor_a22, na fila da vaga
 - 02:18 ACHADO na SMOKE-NAVEGADOR-NAO-FECHA, bug provado: o Chromium 152 da imagem registra toda mensagem de pagina como INFO:CONSOLE, e os testes de tela procuram ERROR:CONSOLE. "Sem erro no console" passava sempre, em tela nenhuma ele via erro. Prova: console.error plantado em folha/gestao.html passou verde (FOLHA a1/r3 m_i). Cura na porta comum em construtor_l1c (vaga 1), pelo protocolo do navegador; censo das telas da GAVETA na pista em censo_console, para saber se ha excecao escondida antes do pouso
 - 02:19 colhido PECA-E-PISTA-1312-2100 c1/selos/r.rc (02:19 rc=0): 12 selos verdes na copia e as quatro regras retiradas uma a uma caem no selo; verificador abre sozinho em c1/verif
+- 02:23 colhido PECA-E-PISTA-1312-2100 c1/verif/r.rc (02:23 rc=0): verificador sem bloqueio, 4 itens de fila; triagem descartado
+- 02:24 PECA-E-PISTA-1312-2100: inteira adiada para a junção que pousa (RAIAS 4, uma suíte por árvore). ACHADO do verificador, conferido: bin/suite.sh:496-516 e o p2.sh contam até 2 pedidos por pista, e o servidor da pista já admite por peso (02:23: pista3 com 2 de 10 núcleos e "cheia" para os lançadores). Vai de saldo à PISTA-PESO; nada muda agora, porque lançador novo passaria na frente dos que já esperam, inclusive a EC141
+- 02:24 corrige a linha acima: a PISTA-PESO já mediu essa espera em 26/12 (25 min em 37 h) e fechou sem construir a cura no cliente (ENTRADA-DE-OBRA); não há saldo novo, só o fato registrado
+- 02:25 CENTRAL-DE-ACAO-LISTA lote 2: os 17 erros do l2/r0 cura_gaveta estão em testes antigos; 8 deles são um teste só, com o caso montado à mão sem a chave nova dia_do_fato, a acertar no lote 3; o log se confere com o lote 3 na mão. Recorte dos 22 defeitos armado em l2/r1
+- 02:25 CENTRAL-DE-ACAO-LISTA lote 2: bug provado, chamados/views_resolver.py:33-34 importa ponto no topo e fura o contrato da direção A16; cura = import dentro da função, no commit do lote 3
+- 02:25 colhido FOLHA-GESTAO-ETAPA-2 a1/r1b/r.rc (02:25 rc=0): vizinhos da A1 verdes com o módulo certo
