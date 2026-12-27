@@ -25864,3 +25864,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 16:19 superado ESCOPO-POR-BASE r_f1v1/r.rc (16:18 rc=9) parado por mim: media o commit com o teste quebrado; vale r_f1v1b, com o código certo e 34 defeitos.
 - 16:19 DESPACHO TXT-RESCISAO-DOMINIO: lote B1b no commit f669417ed (ref refs/rescaldo/txt-rescisao-b1b) -> pista, código certo e 11 defeitos (r_b1b).
 - 16:19 DESPACHO TXT-RESCISAO-DOMINIO: pedido do lote B1c (fonte lavrada e montagem das linhas) -> Codex leitura (pedido_b1c), com as linhas do commit do B1b.
+- 16:21 colhido CHAMADOS-NAO-LIDO-FORA-DA-TELA construtor_p1/r.rc (16:19 rc=0) passo 1 de 4: 80 linhas de produto e 287 de teste, estilo limpo, contratos de fonte verdes; commit 4e253b34e (ref refs/rescaldo/nao-lido-p1). DESPACHO: código certo com todos os testes de chamados e colaboradores, e 25 defeitos -> pista (r_p1).
+- 16:21 DESPACHO CHAMADOS-NAO-LIDO-FORA-DA-TELA: pedido do passo 2 de 4 (abrir o chamado certo e carimbar só o que foi mostrado) -> Codex leitura (pedido_p2).
+- 16:24 colhido FOLHA-GESTAO-ETAPA-2 c5/r1/r.rc (16:24 rc=1) o recorte da junção caiu em 2 testes da Gestão de campo; a causa é da gaveta de postos (elo 3), que cai igual sozinha em v3/r1.
