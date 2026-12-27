@@ -1,7 +1,190 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 05:22** · publicado em **27/12/2026 05:21** (UTC-3)
+> Ultima resposta processada: **27/12/2026 05:24** · publicado em **27/12/2026 05:26** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 05:24 · sessao 64a9975e530a · RELATO-ENXUTO-1212-1305 · construtor · origem=Code
+
+RESUMO: achado 1 | proximo: Code certificar RED, mutantes e suite | onde: bin/gerar_inventario.py:377
+
+[Relatório r.md](/tmp/tmp.2S5R4hJuOH/r.md)
+
+- **B-1** — Leitor comum adotado. A fixture cobra a resolução de `relato/2026-12-11.md:2` e preserva `RELATO:1`. `bin/tests/test_grade_fonte_em_dados.py:1136`
+- **B-2** — ID inteiro, número físico, prova de estado e rito preservados. `bin/gerar_inventario.py:399`
+- **B-3** — Contraprovas para ID errado, número errado e pasta ausente, vazia ou ilegível. `bin/tests/test_grade_fonte_em_dados.py:1131`
+- **B-4** — Reendereçamento reservado à fatia 2. `bin/gerar_inventario.py:399`
+
+**RED esperado:** na BASE, a referência diária de OB-UM fica INCERTO, contrariando a asserção da linha 1136 do teste. Execução [nao verificado]. [nao verificado]
+
+**Mutantes a plantar**, com trechos literais antes/depois no r.md:
+
+1. Retirar a alternativa de diário da expressão regular. `bin/gerar_inventario.py:403`
+2. Substituir a exigência de ID inteiro por `if linha:`. `bin/gerar_inventario.py:414`
+3. Substituir a indexação física por busca pelo ID. `bin/gerar_inventario.py:413`
+4. Substituir a recusa da fonte ilegível por `pass`. `bin/gerar_inventario.py:391`
+
+**Diff medido:** código +20/-6, testes +44/-1. Ambos dentro do teto. `git diff --check` sem apontamentos. [nao verificado]
+
+RED, mutantes e suíte aguardam certificação pelo Code [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=bin/gerar_inventario.py:377, testemunha=app/core/esteira_vigia.py:116, RED=bin/tests/test_grade_fonte_em_dados.py:1105, quem-mais-le=bin/gerar_inventario.py:732, juizes novos=0, padrao=Single Source of Truth
+
+## 27/12 05:24 · sessao 15ee6dbef1ad · FOLHA-GESTAO-ETAPA-2 · leitura · origem=Code
+
+RESUMO: achado | proximo: resolver o acesso à HE do desligado e decidir a vigência da lista quando o TXT é idêntico | onde: app/ponto/services/he_pendente_lavrado.py:156, app/folha/management/commands/regerar_txt_dominio.py:118
+
+## A — Decisão de hora extra do desligado
+
+### A1 e A2. Portas existentes
+
+As três portas HTTP que gravam decisões da L-097 pertencem à Gestão de HE. `app/ponto/urls.py:18-26`.
+
+| Rota POST e view | Tela e permissão | Aceita desligado? |
+|---|---|---|
+| `/ponto/gestao-he/decidir/` — `decidir_he` | Gestão de HE, decisão individual. `autorizar_he`. `app/templates/ponto/gestao_he.html:261-282`, `app/ponto/portas/he.py:194-212` | **Sim.** Busca por PK, sem filtro de situação ou data de demissão. `app/ponto/views.py:535-542` |
+| `/ponto/gestao-he/recusar-lote/` — `recusar_he_em_lote` | Botão Dar ciência, geral ou por pessoa. `autorizar_he`. `app/templates/ponto/gestao_he.html:73-86,144-157`, `app/ponto/views.py:554-555` | **Depende.** Itens explícitos aceitam desligado por PK. O fluxo pelo retrato exige que a pessoa conste nele. `app/ponto/views.py:580-623` |
+| `/ponto/gestao-he/periodo/autorizar/` — `autorizar_he_periodo` | Autorização por período, precedida de `/ponto/gestao-he/periodo/previa/`. `autorizar_he`. `app/templates/ponto/gestao_he.html:171-184`, `app/ponto/views.py:683-679,735-736` | **Depende.** Seleciona dias do retrato acima do limite cadastrado. Sem a pessoa no retrato, a prévia recusa. `app/ponto/views.py:662-679,713-715` |
+
+A porta individual valida permissão, estado, data, motivo e minutos positivos. Não verifica se o dia antecede a demissão. A recusa explícita em lote chama essa mesma porta. `app/ponto/portas/he.py:194-228,271-285`.
+
+O recálculo do fechamento já admite desligados cuja demissão alcança a janela da competência. `app/ponto/services/fechamento.py:557-572,2384-2410`.
+
+A permissão é global pela ação `rbac_autorizar_he`. A busca individual por PK não acrescenta filtro de empresa visível ao usuário. `app/colaboradores/mixins.py:322-349`, `app/ponto/views.py:535-542`.
+
+**Demais telas examinadas:**
+
+- Espelho de ponto encaminha à Gestão de HE. `app/ponto/views.py:172-186`.
+- Central de Ação e Resolver encaminham à Gestão de HE. `app/chamados/views.py:846-866`, `app/chamados/services/resolver.py:206-209`.
+- Folha e Relatórios também encaminham à Gestão de HE. `app/folha/portas_retencao.py:67-69`, `app/templates/relatorios/index.html:115`.
+
+### A3. O link de hoje
+
+URL existente, com empresa E, pessoa P e mês/ano da competência:
+
+`/ponto/gestao-he/?empresa=E&mes=1&ano=2027&colab=P&dia=2026-12-27#foco-he`
+
+É o mesmo endereço produzido pelo Espelho. `app/config/urls.py:29`, `app/ponto/views.py:172-186`.
+
+| Situação | Resultado |
+|---|---|
+| Desligado presente no retrato, com o dia solicitado | Abre a pessoa e focaliza o dia. `app/ponto/services/gestao_he.py:350-352`, `app/templates/ponto/gestao_he.html:261-265` |
+| Desligado ausente do retrato, com outras pessoas presentes | Mostra “Nenhum colaborador do retrato casa com esta busca”. `app/templates/ponto/gestao_he.html:328-332` |
+| Retrato inexistente | Mostra aviso de ausência de lavratura. `app/templates/ponto/gestao_he.html:42-49` |
+
+Quem possui `ver_folha` pode consultar a Gestão. Os botões de decisão exigem `autorizar_he`. `app/ponto/views.py:927-988`.
+
+**Produção:** 137 dos 138 desligados medidos estavam sem linha no retrato de HE. Isso não comprova ausência de HE nesses desligados. Anexo `x_3_medida_producao.txt:34`, `app/ponto/services/he_pendente_lavrado.py:155-159`.
+
+### A4. Menor mudança necessária
+
+Nenhum link existente garante acesso à decisão de todos os desligados. A escrita individual aceita a pessoa, mas o retrato em lote seleciona exclusivamente `situacao='ativo'`. `app/ponto/views.py:535-542`, `app/ponto/services/he_pendente_lavrado.py:156-159`.
+
+A menor alteração funcional é:
+
+- Incluir os desligados pertinentes à competência no retrato existente. `app/ponto/services/he_pendente_lavrado.py:156-161`.
+- Limitar os dias deles à data de demissão, inclusive. Hoje o recorte considera somente os extremos da competência. `app/ponto/services/he_pendente_lavrado.py:76-87`.
+- Garantir a atualização do retrato antes do uso do link. A relavra individual exige retrato existente e a próxima lavratura em lote pode retirar novamente a pessoa. `app/ponto/services/he_pendente_lavrado.py:287-310,330-346`.
+
+Isso exige aval de Ronald para tocar `ponto/`, expressamente proibido pelo corte atual. A decisão continua pela porta existente. `app/docs/CORTES.md:2215`, `app/ponto/portas/he.py:178-250`.
+
+## B — Lista de participação com TXT idêntico
+
+### B1. Comportamento atual
+
+Uma pessoa pode entrar na seleção e contribuir com zero linhas. O montador devolve separadamente os IDs selecionados e as linhas do arquivo. `app/folha/export.py:828-859`.
+
+| Caminho | Quando os bytes são iguais |
+|---|---|
+| Tela `gerar_dominio_txt` | **Grava novo registro.** Não compara o hash anterior antes de registrar. O registro mais recente torna-se vigente. `app/folha/views.py:333-357`, `app/folha/models.py:164-167,204-218` |
+| Comando `regerar_txt_dominio --aplicar` | **Encerra para aquela empresa.** Se o hash coincide, executa `continue`. Conserva o registro anterior e não grava novo registro no banco. `app/folha/management/commands/regerar_txt_dominio.py:111-129` |
+
+O contrato inclui na lista quem entrou na seleção, inclusive quem produziu zero linhas. Anexo `x_1_contrato_aprovado.md:78`.
+
+### B2. Dois casos
+
+Exemplos hipotéticos. Competência 01/2027, janela 21/12/2026–20/01/2027, data de início satisfeita, sem marca externa de paga, lista conhecida e outras pessoas produzindo linhas. Fundamentos da simulação: `app/folha/export.py:981-1000`, `app/docs/CORTES.md:2216-2217`.
+
+**Caso 1 — Pessoa que entrou depois**
+
+- 10/01: mensal gerado sem P.
+- 12/01: P passa a integrar a seleção, com zero linhas.
+- 13/01: regeneração produz bytes idênticos.
+- 15/01: P é desligada.
+
+| Tratamento da regeneração | Resposta da trava |
+|---|---|
+| Conservar o registro e a lista de 10/01 | P está fora do vigente. Pode gerar rescisão se houver eventos. |
+| Gravar nova versão com a lista de 13/01 | P consta do vigente. Recusa a rescisão até nova regeneração que a exclua ou acerto no Domínio. |
+
+Fundamento: `app/docs/CORTES.md:2216-2217`.
+
+**Caso 2 — Pessoa que saiu depois**
+
+- 10/01: mensal gerado incluindo P, com zero linhas dela.
+- 12/01: P é desligada e deixa a seleção.
+- 13/01: regeneração produz bytes idênticos.
+
+| Tratamento da regeneração | Resposta da trava |
+|---|---|
+| Conservar o registro e a lista de 10/01 | P continua no vigente. Recusa. O comando idêntico não consegue liberar a rescisão. |
+| Gravar nova versão com a lista de 13/01 | P consta somente do mensal substituído. Gera com confirmação e motivo escrito. |
+
+Fundamento: `app/folha/export.py:981-990`, `app/docs/CORTES.md:2216-2217`.
+
+**Risco de pagamento duplicado:** nenhum valor de P foi lançado nesses dois TXT, pela premissa dos exemplos. A importação e o pagamento efetivos no Domínio são [nao verificado].
+
+**Risco de bloquear a rescisão:** existe nos dois casos, conforme a vigência da lista. A tela mensal oferece caminho de regeneração porque cria nova versão mesmo com bytes iguais. `app/folha/views.py:352-357`, `app/docs/CORTES.md:2216`.
+
+### B3. O que as leis respondem
+
+- **L-080:** preserva a identidade pelo cadastro. Não responde à mudança da seleção com bytes idênticos. `app/docs/LEIS.md:109`, `app/docs/CORTES.md:2217`.
+- **L-097:** resolve o pagamento da HE sem decisão. Não define a vigência da lista. `app/docs/LEIS.md:117`.
+- **L-113:** manda refazer quando o export diverge e conservar a versão anterior. Não resolve a igualdade dos bytes com seleção diferente. `app/docs/LEIS.md:160-161`.
+- **DINHEIRO, item 3:** fixa um TXT vigente e preserva os anteriores. Não especifica quando o comando idêntico constitui outra geração. `.claude/skills/dinheiro-e-exportacao/SKILL.md:46-50`.
+- **Contrato aprovado:** manda completar a lista faltante do vigente quando o comando retorna arquivo idêntico. Não define o caso de lista já conhecida e seleção diferente. Anexo `x_1_contrato_aprovado.md:85-87`.
+
+**A decisão permanece aberta.** Duas opções para Ronald:
+
+| Opção | Custo |
+|---|---|
+| Conservar registro e lista quando os bytes coincidem | Preserva o comportamento do comando, mas pode manter barrada uma pessoa já retirada da seleção. |
+| Criar nova versão quando a seleção diverge, mesmo com hash igual | Atualiza a participação vigente e preserva a anterior. Muda o comportamento do comando e pode bloquear quem entrou sem produzir linhas. |
+
+Fundamentos: `app/folha/management/commands/regerar_txt_dominio.py:118-129`, `app/docs/CORTES.md:2216-2217`.
+
+Em ambas, a lista anteriormente capturada deve permanecer como evidência daquela geração. `app/docs/CORTES.md:2217`.
+
+## O que ficou [nao verificado]
+
+- Execução das portas de HE com desligados reais e atualização efetiva dos valores lavrados.
+- Importação dos TXT e pagamentos no Domínio.
+- Frequência em produção de regenerações idênticas com seleção diferente.
+- Testes de navegador e banco dos dois cenários propostos. [nao verificado]
+- Identidade Git do HEAD da cópia.
+
+## 27/12 05:23 · sessao 112beb7851cf · RELATO-ENXUTO-1212-1305 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code certificar RED-CERTO e opus conferir DIFF | onde: bin/relato_afirma_com_prova.py:99
+
+**Entrega do lote 1E:** [r.md](/tmp/tmp.npHj7T0BtL/r.md), com E-1 a E-5, destinos simulados e seis mutantes descritos literalmente.
+
+- Código: 116 linhas de diff, teto 120.
+- Testes: 65 linhas de diff, teto 65. [nao verificado]
+
+Os mutantes cobrem omissão da prova, troca da fotografia, omissão da raspagem, omissão do pathspec, interrupção do ESTADO e envio parcial ao gist. [/tmp/tmp.npHj7T0BtL/r.md:20](/tmp/tmp.npHj7T0BtL/r.md:20)
+
+Conferência sintática concluída. RED, mutantes e suíte [nao verificado]. A certificação cabe ao Code e ao opus. [nao verificado]
+
+## 27/12 05:23 · sessao 061e55a8ba8e · - · - · origem=Ronald (tmux)
+
+- As portas de decisão HTTP encontradas são a individual, a recusa em lote e a autorização por período com prévia. Todas pertencem à Gestão de HE. `app/ponto/urls.py:18-26`.
+- Central, Resolver, Folha e Relatórios remetem à Gestão de HE. `app/chamados/views.py:846-866`, `app/chamados/services/resolver.py:54-73,206-209`, `app/folha/portas_retencao.py:67-69`, `app/relatorios/views.py:28-60`.
+- O POST individual aceita cadastro desligado e verifica permissão `autorizar_he`, estado, data, motivo e minutos positivos. A condição de corte no desligamento não existe nessa porta. `app/ponto/views.py:529-544`, `app/ponto/portas/he.py:194-228`.
+- O lote explícito de recusa também aceita desligado. O lote pelo retrato e a autorização por período dependem de a pessoa constar desse retrato. `app/ponto/views.py:580-623,655-679`, `app/ponto/services/gestao_he.py:428-434`.
+- O endereço existente é `/ponto/gestao-he/?empresa=<id>&mes=<mês da competência>&ano=<ano>&colab=<id>&dia=AAAA-MM-DD#foco-he`. `app/config/urls.py:29`, `app/ponto/views.py:172-186`.
+- O endereço falha em apresentar a pessoa ausente da foto, cujo universo é limitado a `situacao='ativo'`. A relavra individual pode acrescentar linha, mas a próxima lavratura em lote exclui novamente. `app/ponto/services/he_pendente_lavrado.py:156-183,287-310`, `app/ponto/services/gestao_he.py:258-270,350-352`.
+- A menor mudança para garantir o link existente consiste em incluir desligados pertinentes à competência no escritor do retrato e limitar seus dias à demissão, inclusive. `app/ponto/services/he_pendente_lavrado.py:156-161,178-183`. Exige aval para tocar `ponto/`.
+- Execução das portas com desligados e resultados posteriores da relavra [nao verificado].
 
 ## 27/12 05:22 · sessao ac8dc79cc149 · - · - · origem=Ronald (tmux)
 
@@ -1340,149 +1523,4 @@ Mutante a plantar: restaurar somente o trecho anterior. O selo `test_data_postos
 
 LEI-AKITA: origem=app/templates/core/partials/_supervisores_linha.html:2, testemunha=app/templates/core/partials/_supervisores_script.html:117, RED=app/core/tests/test_smoke_supervisao_campo.py:979,1081, quem-mais-le=censo C-3, juizes novos=0, padrao=Single Source of Truth
 
-## 27/12 04:48 · sessao 5f036d3b3497 · CENTRAL-DE-ACAO-LISTA · construtor · origem=Code
-
-RESUMO: verde | proximo: Code certificar RED, mutantes e suite | onde: app/core/tests/test_smoke_resolver.py:226
-
-- D-1. Texto completo conforme a medição de HE de cada cena. `app/core/tests/test_smoke_resolver.py:98`
-- D-2. Comparação integral do `title` antes e depois do ato. `app/core/tests/test_smoke_resolver.py:138` e `:226`
-- D-3. HE cobra dois dias antes e exatamente um dia depois. `app/core/tests/test_smoke_resolver.py:137` e `:224`
-- D-4. Comparação com a dica de uma nova leitura do servidor. Na falha de releitura, conserva a expectativa anterior ao ato. `app/core/tests/test_smoke_resolver.py:227` e `:298`
-
-**Mutantes para o Code plantar individualmente**
-
-1. Voltar a mostrar zero sem medição. `app/chamados/views_resolver.py:182`
-
-   Antes:
-   ```python
-   if he_medicao in ('medida', 'mista'):
-   ```
-   Depois:
-   ```python
-   if he_medicao in ('medida', 'mista', 'ausente', 'sem_recorte'):
-   ```
-   Cobra `test_so_responder_mantem_a_pessoa_e_os_numeros`. `app/core/tests/test_smoke_resolver.py:375`
-
-2. Deixar de atualizar o título. `app/templates/chamados/partials/_js_resolver.html:358`
-
-   Antes:
-   ```javascript
-   pilula.title = pilula.dataset.dica.replace('{chamados}', pilula.dataset.dicaChamados)
-     .replace('{he}', pilula.dataset.dicaHe).replace('{plural}', pilula.dataset.dicaHe === '1' ? '' : 's') +
-     pilula.dataset.dicaResto;
-   ```
-   Depois:
-   ```javascript
-   pilula.title = pilula.title;
-   ```
-   Cobra `test_validar_a_batida_reduz_pilula_retira_linha_e_abre_proxima`. `app/core/tests/test_smoke_resolver.py:331`
-
-3. Contar HE como chamado. `app/templates/chamados/partials/_js_resolver.html:357`
-
-   Antes:
-   ```javascript
-   pilula.dataset.dicaChamados = Number(pilula.dataset.dicaChamados) + delta - he;
-   ```
-   Depois:
-   ```javascript
-   pilula.dataset.dicaChamados = Number(pilula.dataset.dicaChamados) + delta;
-   ```
-   Cobra `test_he_de_16_e_17_autoriza_e_abre_a_seguinte_com_recusa_antes`. `app/core/tests/test_smoke_resolver.py:315`
-
-Apenas o arquivo de teste foi alterado. Sintaxe Python, JavaScript e `git diff --check` conferidos. [nao verificado]
-
-Suite e morte dos mutantes [nao verificado], conforme o rito solicitado. [nao verificado]
-
-LEI-AKITA: padrao=n/a (instrumento).
-
-## 27/12 04:46 · sessao 57244d736c2c · SMOKE-NAVEGADOR-NAO-FECHA · construtor · origem=Code
-
-RESUMO: verde | proximo: Code certificar RED, mutantes e suíte | onde: app/pautas/tests/test_smoke_clique_pauta_cancelar.py:99
-
-- **Cancelar** — `test_smoke_clique_pauta_cancelar.py:64-100`. Observa a montagem da lista e termina após a captura do POST ou `SEM-BOTAO`. Espera fixa de 0 ms. Mutante de negócio: exibir Cancelar na pauta feita (`:158`).
-- **Escrever** — `test_smoke_clique_pauta_escrever.py:68-120`. Aguarda a aplicação da busca, inclusive vazia, antes de enviar. Permanece o debounce real de 250 ms (`app/templates/core/_copiloto.html:530`). Mutante: enviar sem âncora (`:183` do teste).
-- **Feita** — `test_smoke_clique_pauta_feita.py:66-104`. Aguarda a lista, preserva os rótulos do diagnóstico e termina após o gesto. Espera fixa de 0 ms. Mutante: permitir concluir pela remetente (`:167`).
-- **Lida** — `test_smoke_clique_pauta_lida.py:75-133`. Termina após a captura do gesto, preservando o observador e as subabas. Espera fixa de 0 ms. Mutante: reabrir Pra mim (`:143`).
-
-**Defeitos a plantar pelo verificador**
-
-| Arquivo entregue | Antes, literal | Depois, mutante |
-|---|---|---|
-| `test_smoke_clique_pauta_cancelar.py:86` | `observa.observe(lista, {childList: true});` | `termina('SEM-BOTAO');` |
-| `test_smoke_clique_pauta_escrever.py:104` | `observa.observe(achados, {childList: true});` | `termina(JSON.stringify(window.__postado));` |
-| `test_smoke_clique_pauta_feita.py:90` | `observa.observe(lista, {childList: true});` | `termina('SEM-BOTAO []');` |
-| `test_smoke_clique_pauta_lida.py:112` | `if (sub.getAttribute('aria-selected') === 'true') clicaLinha();` | `if (sub.getAttribute('aria-selected') === 'true') aoCarregar(sub, clicaLinha);` |
-
-Os resultados dos mutantes e da suíte estão [nao verificado]. [nao verificado]
-
-**Total previsto de aberturas — 10**, conforme os quatro conjuntos de testes preservados. As classes de teste foram conferidas por AST e permanecem idênticas à base. Sintaxe JavaScript [nao verificado], pois Node está indisponível na cópia. [nao verificado]
-
-LEI-AKITA: origem=app/pautas/tests/test_smoke_clique_pauta_lida.py:89-107, testemunha=app/core/tests/test_smoke_chromium.py:144-181, RED=app/core/tests/test_smoke_veredito_encerra.py:183-189 e mutantes acima [nao verificado], quem-mais-le=quatro portas do lote 2E, juizes novos=0, padrao=n/a (instrumento)
-
-## 27/12 04:45 · sessao 63819fec808f · SMOKE-NAVEGADOR-NAO-FECHA · construtor · origem=Code
-
-RESUMO: achado | proximo: Code verificar RED, mutante e suite | onde: app/ponto/tests/test_smoke_clique_tipo_ausencia.py:96
-
-- `clica` — migrada para `abre_por_veredito`, com ID e cenário originais, prazo de 120 s e observação de 0 ms. Terminal após captura do clique ou diagnóstico negativo. Restam até 980 ms programados para localizar o formulário. Mutante: permitir postagem sem nome. `app/ponto/tests/test_smoke_clique_tipo_ausencia.py:41-109`.
-
-**Total: 3 aberturas**, com as asserções originais preservadas. `app/ponto/tests/test_smoke_clique_tipo_ausencia.py:136-163`.
-
-**Mutante a plantar** em `app/ponto/tests/test_smoke_clique_tipo_ausencia.py:72-73`.
-
-Trecho entregue:
-
-```javascript
-      b.click();
-      conclui();
-```
-
-Trecho mutado:
-
-```javascript
-      f.noValidate = true;
-      b.click();
-      conclui();
-```
-
-RED esperado: postagem sem nome produz JSON e viola a exigência de `SEM-POST` da linha 149. Execução do RED e da suíte [nao verificado]. [nao verificado]
-
-LEI-AKITA: origem=app/ponto/tests/test_smoke_clique_tipo_ausencia.py:41-109, testemunha=app/core/tests/test_smoke_chromium.py:144-181, RED=app/ponto/tests/test_smoke_clique_tipo_ausencia.py:146 [nao verificado], quem-mais-le=3 chamadas nas linhas 137,147,156, juizes novos=0, padrao=n/a (instrumento)
-
-## 27/12 04:43 · sessao fe6aab1e950b · SMOKE-NAVEGADOR-NAO-FECHA · construtor · origem=Code
-
-RESUMO: verde | proximo: Code validar suíte, RED e mutantes | onde: app/chamados/tests/test_smoke_clique_regularizacao_add_item.py:83
-
-- `app/chamados/tests/test_smoke_clique_regularizacao_add_item.py:83` — 3 aberturas. Terminal após clique ou ausência de formulário/botão. Espera adicional configurada em 0 ms. Mutante sem validação da data deve derrubar o teste da linha 131.
-- `app/chamados/tests/test_smoke_clique_regularizacao_criar.py:76` — 2 aberturas. Mesmo protocolo terminal, 0 ms de observação. Mutante sem validação do motivo deve derrubar o teste da linha 121.
-- `app/chamados/tests/test_smoke_clique_regularizacao_del_item.py:73` — 3 aberturas. Mesmo protocolo terminal, 0 ms de observação. Mutante que seleciona sempre o primeiro item deve derrubar uma das asserções das linhas 125-131.
-
-**Total: 8 aberturas.** Prazo original de 120 s por abertura e orçamento de recolhimento de 5 s (`app/core/tests/smoke_processo.py:14-16,114-123`).
-
-**Mutantes para o Code**
-
-`app/chamados/tests/test_smoke_clique_regularizacao_add_item.py:59`
-
-```diff
--  b.click();
-+  f.querySelector('input[name="data"]').required = false; b.click();
-```
-
-`app/chamados/tests/test_smoke_clique_regularizacao_criar.py:60`
-
-```diff
--  b.click();
-+  f.querySelector('textarea[name="motivo"]').required = false; b.click();
-```
-
-`app/chamados/tests/test_smoke_clique_regularizacao_del_item.py:45`
-
-```diff
--  var f = document.querySelector('form[action="%(action)s"]');
-+  var f = document.querySelector('form[action*="/regularizacao/item/"][action$="/del/"]');
-```
-
-`git diff --check` passou. Suíte, RED, mutantes e duração real [nao verificado]. [nao verificado]
-
-LEI-AKITA: origem=app/core/tests/test_smoke_chromium.py:144, testemunha=app/core/tests/smoke_feriado_chromium.js:315-328, RED=três MORDE acima [nao verificado], quem-mais-le=3 portas e 8 aberturas, juizes novos=0, padrao=n/a (instrumento)
-
-_7366 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7370 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
