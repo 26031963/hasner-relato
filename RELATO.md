@@ -1,6 +1,6 @@
 RESPONDIDA por CENSO fechado (01:31 27/12, logs/RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER/construtor/brief.md): antes: espera do censo desta obra
 
-ESPERANDO: CENTRAL-DE-ACAO-LISTA lote 2 de 3 no construtor, com a leitura final do comboio da GAVETA aberta no opus | pid=1565461 | arquivo=logs/CENTRAL-DE-ACAO-LISTA/construtor_l2/r.rc
+ESPERANDO: CENTRAL-DE-ACAO-GAVETA no pouso, que abre a bateria depois do ensaio da madrugada; lote 3 da lista e etapa A2.1 da folha no construtor | pid=1610944 | arquivo=logs/CENTRAL-DE-ACAO-GAVETA/p23/pouso_v1/r.rc
 AVISO: DISCO-VIGIA / em 75%, volume do Postgres de prod em 75% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 75% antes, 75% depois; detalhe na secao Disco do ESTADO
 RESPONDIDA por Ronald (00:56 27/12, /clear feito e "segue", retomada pelo HANDOFF-SESSAO.md): antes: AVISO: CLEAR devido desde 23:56
 
@@ -24830,3 +24830,11 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 02:08 colhido PECA-E-PISTA-1312-2100 logs/avais/PECA-E-PISTA-1312-2100/r.rc (02:07 rc=0): reconferencia verde, 0 divergencias, recibo gravado; tres correcoes de texto aceitas
 - 02:08 CONTRATO PECA-E-PISTA-1312-2100: quem chama = a sessao, na entrada de obra, no despacho da inteira e na colheita; quem espera = a inteira de pre-opus e a obra nova da fila livre; falha/limite = so com as duas pistas no ar e cheias, sem travar obra em voo nem pouso; medida = 1a aplicacao de cada regra no RELATO (a 3 e a 4 ja tem, 13/12); quem desliga = corte de Ronald, no mesmo rito
 - 02:08 DESPACHO PECA-E-PISTA-1312-2100: texto das quatro regras -> Codex construtor, armado para a proxima vaga (construtor_c1)
+- 02:10 colhido CENTRAL-DE-ACAO-LISTA construtor_l2/r.rc (02:09 rc=0): lote 2 entregue, 4 arquivos e 19 testes; lendo o diff
+- 02:11 CENTRAL-DE-ACAO-LISTA lote 2: diff lido, commit c1c16b424 na copia (refs/rescaldo/lista-l2); recorte l2/r0 e medida em producao, so leitura, l2/custo1 (quantos casos sem dia ficam fora da abertura)
+- 02:11 colhido RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER l1b/r1/r.rc (02:11 rc=0): 419 testes vizinhos verdes em e060cb7bc; faltam os defeitos do l1/r1, a inteira e o verificador, ja armados
+- 02:12 colhido CENTRAL-DE-ACAO-LISTA l2/custo1/r.rc (02:11 rc=0): lote 2 com os dados de hoje, so leitura: abre em 21/11/2026 com 1191 casos em Resolver (359 pessoas) e 1712 em Cobrar; ficam em ver todos 3047 mais antigos e 19 sem dia (16 deles com mais de 30 dias). As 50 linhas custam 1,7 s a mais que a fila. So 5 de 216 postos ativos tem supervisor na Gestao de campo: a coluna Supervisor vai dizer "sem supervisor" em quase todas as linhas ate o cadastro ser feito (l2/custo2/s.txt)
+- 02:12 colhido PECA-E-PISTA-1312-2100 construtor_c1/r.rc (02:12 rc=0): texto das quatro regras entregue; diff em leitura
+- 02:12 colhido SMOKE-NAVEGADOR-NAO-FECHA brief_l2/r.rc (02:12 rc=0): pedido do lote 2 pronto, 0 perguntas de lei, por app, a comecar pelo 2A
+- 02:14 PECA-E-PISTA-1312-2100: diff lido e gravado na copia, 29befa30c (refs/rescaldo/peca-c1); selos na copia com quatro defeitos plantados em c1/selos, verificador armado em c1/verif
+- 02:14 PUXADA CENTRAL-DE-ACAO-LISTA lote 3 (a tela) -> vaga 2, sobre c1c16b424 (construtor_l3); o recorte do lote 2 segue na pista
