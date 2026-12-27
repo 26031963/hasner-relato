@@ -1,7 +1,203 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 06:23** · publicado em **27/12/2026 06:25** (UTC-3)
+> Ultima resposta processada: **27/12/2026 06:28** · publicado em **27/12/2026 06:31** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 06:28 · sessao 1bc66edfd725 · RELATO-ENXUTO-1212-1305 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code certificar suite, RED e mutantes | onde: bin/tests/test_hook_stop_borda.sh:619, bin/tests/test_orcamento_contexto.sh:819
+
+**Decisões**
+
+- G-1. Ambos os selos copiam `app/core/esteira_vigia.py` de `R`, preservando o caminho relativo. (`test_hook_stop_borda.sh:619`, `test_orcamento_contexto.sh:819`)
+- G-2. Dos quatro pontos de `test_hook_stop_borda.sh`, apenas `:614` precisa da cópia. O ponto `:169` testa `backlog_estado.py`; `:224` e `:351` testam o handoff, que usa funções do gancho sem executar seu `main`. (`backlog_estado.py:56`, `handoff_sessao.sh:53`)
+- G-3. Erros de montagem produzem FALHA nomeada antes da execução do mutante. (`test_hook_stop_borda.sh:620`, `test_orcamento_contexto.sh:817`, `:820`)
+- G-4. Censo abaixo. Outras quedas efetivas [nao verificado].
+
+**Censo de `bin/tests/`**
+
+| Selo | Leva o módulo? |
+|---|---|
+| `test_disjuntor.sh:1991` | Sim |
+| `test_b3_solta_sozinho.sh:2251` | Sim |
+| `test_rc_sem_colher.sh:97` | Sim |
+| `test_rc_sem_colher_trava_vencida.sh:59` | Sim, por import transitivo |
+| `test_relato_prova_no_stop.sh:50` | Sim |
+| `test_mao_unica.sh:286` | Sim |
+| `test_censo_antes_da_vaga.sh:3042` | Sim, na montagem principal; cópias auxiliares `:2562` e `:2574` usam leitores parciais |
+| `test_agente_no_modelo.sh:494` | Sim, nos mutantes; cópias auxiliares `:202`, `:204`, `:206` sem módulo |
+| `test_wrapper2_lista_fechada.sh:245` | Sim, na casa principal; `:210` sem módulo, exercita `aprovacao_do_guardado` |
+| `test_git_b3_direto.sh:180` | Não, exercita `_git_b3` |
+| `test_verificador_grava_so_laudo.sh:148`, `:163`, `:182` | Não, exercita PreToolUse |
+| `test_handoff_sessao.sh:175` | Não, exercita handoff |
+| `test_hook_esperando_com_prova.sh:201` | Não, cópia para handoff; Stop executado da origem (`:25`, `:67`) |
+| `test_disco_estado.sh:575` | Não, cópia para handoff |
+
+**Defeito 1 — `bin/tests/test_hook_stop_borda.sh:619`**
+
+Antes:
+
+```bash
+  fi
+  if [ -n "$2" ]; then
+```
+
+Depois:
+
+```bash
+  fi
+  ( cd "$R" && cp --parents app/core/esteira_vigia.py "$M" ) || {
+    _falha "$1" "nao montou app/core/esteira_vigia.py"; return
+  }
+  if [ -n "$2" ]; then
+```
+
+Mutante a plantar: retirar o bloco acrescentado. RED esperado `controle-casos_borda`, conforme x_1 [nao verificado nesta execução].
+
+**Defeito 2 — `bin/tests/test_orcamento_contexto.sh:816`**
+
+Antes:
+
+```bash
+  rm -rf "${d:?}"; mkdir -p "$d"; cp -r "$R/bin" "$d/bin"
+```
+
+Depois:
+
+```bash
+  if ! rm -rf "${d:?}" || ! mkdir -p "$d" || ! cp -r "$R/bin" "$d/bin"; then
+    _falha "mutante-$1" "nao montou a copia de bin/"; return
+  fi
+  ( cd "$R" && cp --parents app/core/esteira_vigia.py "$d" ) || {
+    _falha "mutante-$1" "nao montou app/core/esteira_vigia.py"; return
+  }
+```
+
+Mutante a plantar: retirar o segundo bloco. RED esperado `mutante-M3-sem-pop-da-troca`, conforme x_1 [nao verificado nesta execução].
+
+**Entrega:** dois arquivos, +9/-1, 10 linhas de diff. `git diff --check` e `bash -n` passaram. Suite, RED e morte dos mutantes reservados ao Code [nao verificado]. [nao verificado]
+
+LEI-AKITA padrao=n/a (instrumento)
+
+## 27/12 06:28 · sessao ce4e218c11dc · RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER · leitura · origem=Code
+
+RESUMO: vermelho | proximo: encerrar a reducao no teto e encaminhar a cura do historico do copiloto | onde: CLAUDE.md:231-234
+
+## 1. Mesma classe?
+
+**Não, em relação ao bloqueio imediatamente anterior.**
+
+- x_3, B3 — “A mensagem manda abrir a ausência para confirmar, mas o formulário disponível não envia a confirmação que o gate exige.” `app/templates/ponto/partials/painel_ausencia.html:322-336`
+- x_1, B1 — “O histórico persistente do copiloto pode exibir os fatos administrativos da ausência depois da perda da permissão de leitura.” `app/templates/core/_copiloto.html:141-166`
+
+O bloqueio atual pertence à classe de exposição de dados do B1 anterior, por outro leitor. `app/core/views_quadro.py:43-45`
+
+## 2. PRINCIPIO — bloqueia esta obra?
+
+| Critério de CLAUDE.md:166-171 | Julgamento |
+|---|---|
+| Dinheiro errado | Não demonstrado. [nao verificado] |
+| Competência exportada | Não demonstrado. [nao verificado] |
+| Dado misturado em silêncio | Sim. A chave compartilhada mistura conversas de contas diferentes. `app/templates/core/_copiloto.html:141-156` |
+| Sem volta | Uma informação já revelada não pode ser recuperada mediante reversão do código. `app/templates/core/_copiloto.html:146-165` |
+| Regressão criada pela volta | O armazenamento compartilhado é anterior à obra. A ampliação dos fatos expostos está no diff x_4. `app/templates/core/_copiloto.html:141` |
+| Bug provado no caminho da fatia | Há caminho concreto pela porta `/ia/perguntar/`. Reprodução executada da exposição [nao verificado]. `app/core/urls.py:18` |
+| Entrega obrigatória | Bateria de selos, junção e prova do caso de origem pendentes de confirmação. [nao verificado] |
+
+**Bloqueia o pouso do diff atual**, inclusive pela cláusula “Duvida bloqueia”. `CLAUDE.md:166-171` [nao verificado]
+
+A cópia examinada contém as frases antigas. Os acréscimos abaixo foram conferidos textualmente em x_4. Identidade da cópia com o commit do laudo [nao verificado]. `app/core/views_ia.py:959-962,1017-1020`
+
+### Quanto aumenta a exposição?
+
+| Porta | Acréscimo |
+|---|---|
+| Prévia — “Nao da para lancar assim” | Número, período completo, situação, presença de documento e ação recomendada. `app/core/views_ia.py:960-963` |
+| Confirmação — “Nao lancou” | Os mesmos fatos, quando a criação recusa por sobreposição. `app/core/views_ia.py:1018-1023` |
+| Declaração de falta | Os mesmos fatos, transportados pelo Resolver até a resposta do copiloto. `app/ponto/services/veredito_celula.py:628-634`, `app/ponto/services/declarar_dia.py:243-279`, `app/core/views_ia.py:796-807` |
+
+O formatador acrescentado em x_4 produz estas frases, conforme o caso. `app/ponto/services/ausencia.py:90-107`:
+
+- “Já existe a ausência nº {pk} desta pessoa”, com tipo, período, situação e documento.
+- “Peça ao DP para corrigir o agendamento na Gestão de Férias.”
+- “Confira a nº {pk} na tela de Ausências. Peça ao DP para corrigir.”
+- “Abra a nº {pk} na tela de Ausências: corrija as datas dela, ou rejeite/cancele a que estiver repetida.”
+- Na constraint, tipo e data com orientação para conferir na tela de Ausências.
+
+São três caminhos produtores de texto enriquecido para o mesmo armazenamento. Até 40 mensagens são guardadas e até seis são reenviadas no próximo pedido. `app/templates/core/_copiloto.html:141-188`
+
+O acréscimo é factual e qualitativo. A quantidade de registros pessoais efetivamente expostos permanece [nao verificado].
+
+## 3. Destino do defeito do copiloto
+
+**É defeito de ESTRUTURA, candidato a obra própria de cura na origem.** `app/docs/LEIS.md:124`, `CLAUDE.md:10-12`
+
+**(1) Já faz ou é produção?** O escritor persiste texto pessoal em chave comum. A porta de logout existe, porém não elimina esse armazenamento. `app/templates/core/_copiloto.html:141-146,237-242`, `app/core/views.py:82-87`
+
+**(2) Quanto afeta?** A medida fornecida registra, em oito dias:
+
+- 21 de 2.481 pares IP+navegador associados a múltiplas contas (0,85%). `x_2_medida.txt:1-6`
+- Sete respostas HTTP 200 do copiloto, quatro contas usuárias e um dos quatro pares associados a múltiplas contas (25%). `x_2_medida.txt:1-6`
+- Colaboradores, dias, minutos por competência, trocas efetivas de conta no mesmo navegador e exposições consumadas [nao verificado].
+
+Quatro contas usuárias não equivalem a quatro colaboradores afetados. O limite de dez colaboradores não foi demonstrado e não dispensa os bloqueios vigentes. `CLAUDE.md:251-254,262-267`
+
+**(3) Cabe em saída existente?** Lista ao DP e aviso simples não corrigem o armazenamento compartilhado. A menor cura está no escritor da conversa. `app/templates/core/_copiloto.html:142-147`, `CLAUDE.md:268-270`
+
+**(4) Depende de juiz em obra?** Não identifiquei dependência de juiz de ausência ou de cálculo. A IA-DOMINIO-POR-FERRAMENTA tem escopo de autorização das ferramentas. O defeito aqui está na persistência do histórico. `app/docs/BACKLOG.md:832`, `app/core/ia_acoes.py:24-68`. Cruzamento com outras obras vivas [nao verificado].
+
+**(5) Apetite proposto:** uma fatia, teto de duas voltas, com RED pela porta real e teste adversarial entre contas. `CLAUDE.md:21-24,277-281` [nao verificado]
+
+### Cura na origem
+
+Eliminar a persistência global de texto de `guardar()`. Vincular a conversa à sessão autenticada e ao contexto vigente de permissões, usando a autoridade do servidor. Descartar a chave antiga, inclusive para quem já perdeu acesso à IA. `app/templates/core/_copiloto.html:137-156`, `app/core/views_ia.py:94-98`, `app/colaboradores/mixins.py:322-331`
+
+| Alternativa | Cobertura e lacunas |
+|---|---|
+| Chave por conta | Separa a restauração normal entre contas. Preserva histórico após expiração, retorno da mesma conta e revogação de permissões. Abas antigas podem continuar enviando texto. `app/templates/core/_copiloto.html:141-188` |
+| Apagar no logout | Cobre a saída explícita. Deixa descobertas a expiração, abas antigas e respostas pendentes capazes de escrever novamente. `app/core/views.py:82-87`, `app/templates/core/_copiloto.html:182-190` |
+| Histórico vinculado à sessão e autorização | Cobre troca de conta, expiração e mudança de autorização, desde que leitura e envio sejam validados pelo servidor. Exige descartar o legado e barrar abas desatualizadas. `app/core/views_ia.py:74-87,881-887` |
+
+A chave antiga não contém identificação do proprietário. Seu conteúdo deve ser descartado, pois atribuí-lo à conta corrente pode reproduzir a mistura. `app/templates/core/_copiloto.html:141-146`
+
+**Censo:** `guardar()` escreve; `bolha()` e `bolhaAcao()` alimentam o escritor; `restaurar()` e `enviar()` leem; `_fio_do_pedido()` transporta o histórico recebido à mensageria. `app/templates/core/_copiloto.html:142-178,225-228`, `app/core/views_ia.py:74-87,931-933`
+
+Testes existentes que alcançam o componente: [nao verificado]
+
+- Contrato de dataset e rodapés — `app/core/tests/test_contract_copiloto_dataset.py:34,83-88,163-169`
+- RBAC e fechamento em JavaScript — `app/core/tests/test_ia_perguntar_rbac.py:175-209`
+- Smoke do envio — `app/core/tests/test_smoke_clique_ia_perguntar.py:175-203`
+- Casca administrativa — `app/core/tests/test_selo_copiloto_so_na_casca_admin.py:35-53`
+- Navegação e pautas — `app/core/tests/test_selo_volta_ao_contexto.py:370,618`, `app/pautas/tests/test_selo_janela.py:44-69`, `app/pautas/tests/test_selo_p2b_render.py:47-156`
+
+**LEI-AKITA 6:** a cura vem antes da ampliação da exposição. A abertura formal precisa registrar a medida disponível, a limitação da sonda e a reprodução pela porta real. `CLAUDE.md:24-25,169-171,257-267`
+
+LEI-AKITA: origem=app/templates/core/_copiloto.html:142, testemunha=app/colaboradores/mixins.py:322, RED=troca de conta/expiração/revogação/duas abas/chave antiga (proposto), quem-mais-le=restaurar/enviar/_fio_do_pedido, juizes novos=0, padrao=Single Source of Truth. `CLAUDE.md:62-70`, `app/docs/GLOSSARIO.md:11`
+
+## 4. Decisão do laço pelo teto
+
+| Saída | Custo e saldo |
+|---|---|
+| Pousar como está | Menor trabalho imediato. Amplia o conjunto de fatos expostos pelo histórico compartilhado. Vedado. `CLAUDE.md:166-171` |
+| Curar o copiloto dentro desta obra | Resolve a origem, mas excede teto e arquivos autorizados por x_5. `CLAUDE.md:30-31,231-234` |
+| Reduzir novamente, retirando o enriquecimento das portas do copiloto | Exige alterar `views_ia.py`, `checar_ausencia.py` e o caminho indireto do Resolver. Excede o recorte literal de x_5 e deixa essas portas com a orientação antiga. `CLAUDE.md:30-31,277-281` |
+| Encerrar a tentativa e conservar a saída administrativa existente | Não amplia a exposição. Deixa pendentes a mensagem enriquecida e a cura estrutural do histórico. `CLAUDE.md:268-270,280-283` |
+
+**DECIDIDO PELA LEI CLAUDE.md:231-234,277-283: encerrar a tentativa de redução no teto esgotado, guardar o trabalho e encaminhar a cura do copiloto como entrada própria | contestavel.**
+
+A saída existente é a recusa com orientação ao DP. O pedido original de identificar detalhadamente a ausência permanece pendente. `app/docs/BACKLOG.md:833`, `app/docs/CORTES.md:687`
+
+## 5. Ordem
+
+**Só depois da cura, para o diff enriquecido atual.** A LEI-AKITA 6 dá precedência ao bug no caminho, e o PRINCIPIO impede o pouso com bloqueio aberto. `CLAUDE.md:24-25,166-171` [nao verificado]
+
+Um pouso conjunto seria admissível com as duas entregas devidamente autorizadas e verificadas na árvore final. O contrato atual não comporta essa ampliação. `CLAUDE.md:30-33,277-281` [nao verificado]
+
+## 6. Pergunta de lei nova
+
+**Nenhuma.** O PRINCIPIO responde pelo bloqueio, a LEI-AKITA 1 e 6 pela cura, a ENTRADA-DE-OBRA pelo teto e a PARADA 3 pela decisão. `CLAUDE.md:10-12,24-25,166-171,197-206,257-283`
+
+As lacunas de medição são factuais. Permanecem [nao verificado]. `CLAUDE.md:203-206`
 
 ## 27/12 06:23 · sessao a10a5a56db44 · RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER · verificador · origem=Code
 
@@ -1150,28 +1346,4 @@ Em ambas, a lista anteriormente capturada deve permanecer como evidência daquel
 - Testes de navegador e banco dos dois cenários propostos. [nao verificado]
 - Identidade Git do HEAD da cópia.
 
-## 27/12 05:23 · sessao 112beb7851cf · RELATO-ENXUTO-1212-1305 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code certificar RED-CERTO e opus conferir DIFF | onde: bin/relato_afirma_com_prova.py:99
-
-**Entrega do lote 1E:** [r.md](/tmp/tmp.npHj7T0BtL/r.md), com E-1 a E-5, destinos simulados e seis mutantes descritos literalmente.
-
-- Código: 116 linhas de diff, teto 120.
-- Testes: 65 linhas de diff, teto 65. [nao verificado]
-
-Os mutantes cobrem omissão da prova, troca da fotografia, omissão da raspagem, omissão do pathspec, interrupção do ESTADO e envio parcial ao gist. [/tmp/tmp.npHj7T0BtL/r.md:20](/tmp/tmp.npHj7T0BtL/r.md:20)
-
-Conferência sintática concluída. RED, mutantes e suíte [nao verificado]. A certificação cabe ao Code e ao opus. [nao verificado]
-
-## 27/12 05:23 · sessao 061e55a8ba8e · - · - · origem=Ronald (tmux)
-
-- As portas de decisão HTTP encontradas são a individual, a recusa em lote e a autorização por período com prévia. Todas pertencem à Gestão de HE. `app/ponto/urls.py:18-26`.
-- Central, Resolver, Folha e Relatórios remetem à Gestão de HE. `app/chamados/views.py:846-866`, `app/chamados/services/resolver.py:54-73,206-209`, `app/folha/portas_retencao.py:67-69`, `app/relatorios/views.py:28-60`.
-- O POST individual aceita cadastro desligado e verifica permissão `autorizar_he`, estado, data, motivo e minutos positivos. A condição de corte no desligamento não existe nessa porta. `app/ponto/views.py:529-544`, `app/ponto/portas/he.py:194-228`.
-- O lote explícito de recusa também aceita desligado. O lote pelo retrato e a autorização por período dependem de a pessoa constar desse retrato. `app/ponto/views.py:580-623,655-679`, `app/ponto/services/gestao_he.py:428-434`.
-- O endereço existente é `/ponto/gestao-he/?empresa=<id>&mes=<mês da competência>&ano=<ano>&colab=<id>&dia=AAAA-MM-DD#foco-he`. `app/config/urls.py:29`, `app/ponto/views.py:172-186`.
-- O endereço falha em apresentar a pessoa ausente da foto, cujo universo é limitado a `situacao='ativo'`. A relavra individual pode acrescentar linha, mas a próxima lavratura em lote exclui novamente. `app/ponto/services/he_pendente_lavrado.py:156-183,287-310`, `app/ponto/services/gestao_he.py:258-270,350-352`.
-- A menor mudança para garantir o link existente consiste em incluir desligados pertinentes à competência no escritor do retrato e limitar seus dias à demissão, inclusive. `app/ponto/services/he_pendente_lavrado.py:156-161,178-183`. Exige aval para tocar `ponto/`.
-- Execução das portas com desligados e resultados posteriores da relavra [nao verificado].
-
-_7386 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7388 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
