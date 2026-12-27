@@ -1,9 +1,11 @@
-ESPERANDO: bateria de selos do primeiro comboio (topo4/host); com ela verde o pouso das cinco obras abre sozinho, e depois dele o Codex escreve a medida da sombra e o conserto de teste do Copiloto | pid=3882355
+PAREI: censo-ESCOPO-POR-BASE | espera Codex
+
+ESPERANDO: segundo comboio, só com a TIPO-ESCALA (FOLHA-GESTAO-ETAPA-2/c2): suíte, depois bateria de selos, depois o pouso, que abre sozinho | pid=704341
 
 AVISO: CLEAR devido desde 13:35
 AVISO: DISCO-VIGIA / em 80%, volume do Postgres de prod em 80% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 80% antes, 80% depois; detalhe na secao Disco do ESTADO
 
-PAREI: ! FOLHA-GESTAO-ETAPA-2 B3 | espera Ronald, só esta obra -- (13:31 27/12) a leitura final nova APROVOU a parte A na árvore 1017fc395, bloqueia 0 (final/laudo_j2.md). Foi 1 reprovação, às 12:25, só por um teste, já consertado. A trava não abre sozinha por dois motivos: houve /clear entre as duas leituras, e o juiz só compara leituras da mesma sessão; e a árvore aprovada é a da junção, que ainda não tem commit, e o juiz exige um (bin/disjuntor.py::_reprovacoes_finais e ::_tree_da_obra). Falta o seu rearme. O pouso continua exigindo a suíte inteira, a bateria de selos e os 24 defeitos plantados. Sem o rearme, o segundo comboio sobe sem a Folha, e ela vai depois, com suíte e bateria próprias
+PAREI: ! FOLHA-GESTAO-ETAPA-2 B3 | espera Ronald, só esta obra -- (13:31 27/12) a leitura final nova APROVOU a parte A na árvore 1017fc395, bloqueia 0 (final/laudo_j2.md). Foi 1 reprovação, às 12:25, só por um teste, já consertado. A trava não abre sozinha por dois motivos: houve /clear entre as duas leituras, e o juiz só compara leituras da mesma sessão; e a árvore aprovada é a da junção, que ainda não tem commit, e o juiz exige um (bin/disjuntor.py::_reprovacoes_finais e ::_tree_da_obra). Falta o seu rearme. O pouso continua exigindo a suíte inteira, a bateria de selos e os 24 defeitos plantados. O segundo comboio já saiu sem a Folha (14:06); com o rearme, ela vai no seguinte, com suíte e bateria próprias
 
 RESPONDIDA pelo prazo (13:25, clear nao dado, seguiu): antes: PAREI: ! CLEAR | espera Ronald -- (13:24 27/12) PRONTO PARA CLEAR: tudo que anda está destacado, nenhuma leitura do opus viva, com o passo no PROXIMO de cada obra e a lista da retomada no fim do diário
 
@@ -19737,6 +19739,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**27/12 14:10:15 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:9ecec178bb (41 car., na trilha privada)
+
+**27/12 14:08:20 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:3c5bfa5e1f (2892 car., na trilha privada)
+
 **27/12 13:37:10 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:c6a7294687 (487 car., na trilha privada)
 
 **27/12 13:36:06 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:2dfcc84f0d (553 car., na trilha privada)
@@ -25743,3 +25749,7 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 13:37 BACKLOG: sobras (4) a (7) da leitura final na FOLHA-GESTAO-SALDO e estado novo da CENTRAL-DE-ACAO-LISTA-F2; mensagem de merge dela corrigida nos três pontos do laudo_j7. A suíte do segundo comboio não abre ao lado da bateria (a volta pode rodar selos na VM): espera o pouso do primeiro.
 - 13:46 colhido FOLHA-GESTAO-ETAPA-2 r_t3/r.rc (13:46 rc=0): o t3_01, que perde o recorte, cai nos quatro casos de recusa e em nenhum outro. Cai por prazo de 120 s, porque o servidor do teste não tem a página sem recorte; é a mesma forma do v1_08. O a22_m19 da volta 1 tinha caído nos casos de arquivo, que ele nem toca. Prova dos defeitos da Folha completa: 23 + 1. A mensagem que não diz o motivo já está na FOLHA-GESTAO-SALDO, item (5).
 - 13:52 ORDEM-VIVA-1912-1012 relida pelo marcador: as 15 obras dos três tempos estão no ar, encerradas ou travadas por palavra ou smoke do Ronald, ou por evento (DIA-DA-BATIDA-JUIZ-UNICO, RESOLVER-F1, ESMERIL-DA-FABRICA, CUSTO-DE-COORDENACAO). OBRAS VIVAS: primeiro comboio (bateria, depois pouso sozinho); TIPO-ESCALA (pronta; suíte depois desse pouso); FOLHA-GESTAO-ETAPA-2 (aprovada e com os defeitos provados; falta o rearme); CENTRAL-DE-ACAO-LISTA-F2 (sonda_s1, Codex depois da bateria; medida depois do pouso); COPILOTO-CONVERSA-POR-SESSAO (construtor_c2, depois da bateria). Nenhuma vaga abre ao lado da bateria.
+- 14:08 colhido SMOKE-NAVEGADOR-NAO-FECHA-SALDO topo4/pouso/r.rc (14:05 rc=0): MARCO, o primeiro comboio no ar, cinco obras. SMOKE-NAVEGADOR-NAO-FECHA b43621815, GESTAO-DE-CAMPO-PAGINA-UNICA 9c84a81f7, GAVETA-CARREGA-UMA-VEZ-SO da4bf0e0b, CENTRAL-DE-ACAO-LISTA 1cf0fa3ae, SMOKE-NAVEGADOR-NAO-FECHA-SALDO d5b942c34. Prova: suíte 22.579 testes, 0 vermelhos (topo4/volta); bateria 145 selos verdes e 168 de 168 mutantes (topo4/host, 14:03); cinco deploys ok (pouso/no_ar.txt). O selo que larguei às 13:37 ao lado da bateria não a derrubou. Linha LEI-AKITA no corpo de cada merge.
+- 14:08 EFEITO COLATERAL DO POUSO: três GET deram 500 entre 14:04:10 e 14:04:42 (`/api/beneficios/`, `/api/comunicados/pendentes/`, `/hora/`), só leitura, por ImportError: as obras subiram a cada 16 s, e o processo recém-reciclado importou as rotas quando a obra seguinte já tinha trocado os arquivos. Zero 5xx desde 14:05:20 (access-ui.log). Cura no molde: o pouso em sequência aquece os processos entre uma obra e outra (c2/pouso/base.sh::aquece). O comboio de agora tem uma obra só.
+- 14:08 SEGUNDO COMBOIO largado só com a TIPO-ESCALA (94c6629e9): volta, host e pouso em FOLHA-GESTAO-ETAPA-2/c2. A Folha espera o rearme. Codex abriu às 14:03: sonda_s1 da CENTRAL-DE-ACAO-LISTA-F2 e construtor_c2 do COPILOTO.
+- 14:08 MEDIDA (PARADA item 8): 5 pousos de produto e teste neste marco. Horas em PAREI esperando o Ronald: [nao medido neste marco].

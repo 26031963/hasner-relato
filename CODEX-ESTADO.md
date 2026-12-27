@@ -1,7 +1,46 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 12:57** · publicado em **27/12/2026 13:01** (UTC-3)
+> Ultima resposta processada: **27/12/2026 14:06** · publicado em **27/12/2026 14:09** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 14:06 · sessao aa16e7679cca · COPILOTO-CONVERSA-POR-SESSAO · construtor · origem=Code
+
+RESUMO: verde | bloqueia 0 | proximo: Code certificar RED, mutantes e suite | onde: app/core/tests/test_copiloto_nao_guarda.py:85
+
+**O que entrou**
+
+- IA fixada em `ATIVO` pelo dublê do cache, exclusivamente durante o GET, seguindo o precedente da casa. `app/core/tests/test_copiloto_nao_guarda.py:85-87`
+- Asserção com diagnóstico explícito caso o botão venha desabilitado. `app/core/tests/test_copiloto_nao_guarda.py:93-95`
+- As duas esperas fixas foram substituídas por `aguardaEnvio`, aguardando a reabilitação dos respectivos botões. `app/core/tests/test_copiloto_nao_guarda.py:30,37,171`
+
+**Os três vermelhos**
+
+- R1 e R4 caíam porque o botão desabilitado impedia a abertura do painel. A preparação corrigida permite o clique. `app/templates/base.html:303`, `app/core/tests/test_copiloto_nao_guarda.py:112,154`
+- R6 recebeu timeout no driver antigo, segundo x_2. A preparação corrigida permite abrir o painel e aguardar a resposta antes do `pageshow`. A causa específica do timeout permanece [nao verificado]. `app/core/tests/test_copiloto_nao_guarda.py:185-197`
+
+**Testes que passavam sem provar a abertura** [nao verificado]
+
+R3, R5 e R8 acionavam diretamente controles do painel oculto. Agora também exigem que o painel esteja aberto. R2 somente Pautas continua cobrindo a limpeza sem botão de IA. `app/core/tests/test_copiloto_nao_guarda.py:120-133,177,248`
+
+**Recarga**
+
+O driver ignora a ausência de veredito antes da primeira publicação e reinstala o observador a cada documento. R3 dispensa o nó provisório `data-smoke-pendente`. `app/core/tests/smoke_feriado_chromium.js:274,353-377`
+
+**Mutantes para certificação**
+
+- Substituir `ATIVO` por `INDISPONIVEL` no dublê. A asserção deve acusar o botão desabilitado. `app/core/tests/test_copiloto_nao_guarda.py:86,94`
+- Suprimir a abertura pelo clique. As asserções de abertura devem reprovar. `app/core/tests/test_copiloto_nao_guarda.py:112,133,154,177,192,248`
+- Substituir a espera por `Promise.resolve()`. R3 e R5 devem acusar a resposta ou proposta ainda ausente. `app/core/tests/test_copiloto_nao_guarda.py:30,134,178`
+
+**Conferência**
+
+- 16 linhas adicionadas, 5 removidas, dentro do teto de 30.
+- Somente o arquivo autorizado foi alterado.
+- Sintaxe Python e `git diff --check` conferidos.
+- Nove métodos de teste preservados, com asserções fortalecidas. `app/core/tests/test_copiloto_nao_guarda.py:103-271`
+- Suíte, RED e execução dos mutantes [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=app/core/tests/test_copiloto_nao_guarda.py:85, testemunha=app/core/context_processors_ia.py:23-33, RED=R1/R4/R6, quem-mais-le=app/templates/base.html:301-303, juizes novos=0, padrao=Single Source of Truth.
 
 ## 27/12 12:57 · sessao 56eece4e09b3 · TIPO-ESCALA-EDICAO-SOBRE-TELA-VELHA · verificador · origem=Code
 
@@ -1406,149 +1445,4 @@ Suite e ruff [nao verificado]. [nao verificado]
 
 LEI-AKITA: origem=contratos dos cinco testes, testemunha=fontes citadas, RED=anexo x_1 e mutantes descritos, quem-mais-le=D-5, juizes novos=0, padrao=Single Source of Truth. [nao verificado]
 
-## 27/12 12:22 · sessao a910c5afc689 · CENTRAL-DE-ACAO-LISTA-F3 · construtor · origem=Code
-
-RESUMO: cura escrita | proximo: RED-CERTO pelo Code e verificação opus | onde: app/chamados/services/lista_resolver_lavrada.py:494
-
-## B6 — Cura
-
-- Seleção com corte temporal e `skip_locked` em aplicação. `app/chamados/services/lista_resolver_lavrada.py:443-449`
-- Reserva durável da tentativa, com transição para `falha` na quinta. `app/chamados/services/lista_resolver_lavrada.py:453-457,494-501`
-- Publicação em transação própria, com saldo conferido, relógio atualizado e zeragem das tentativas na confirmação. `app/chamados/services/lista_resolver_lavrada.py:502-514`
-- Interrupção após reserva incompleta ou perda da sessão. `app/chamados/services/lista_resolver_lavrada.py:517-526`
-
-## REDs na BASE
-
-Resultados esperados por inspeção estática. Execução [nao verificado].
-
-| RED | Asserção que deve ficar vermelha na BASE |
-|---|---|
-| R1 | Doente com uma tentativa após o primeiro esgotamento, em vez de zero. `test_avisos_resolver.py:452` |
-| R2 | Após perder a sessão depois do commit da reserva, primeiro aviso com uma tentativa e nenhuma publicação. `test_avisos_resolver.py:363-368` | [nao verificado]
-| R3 | Aviso livre confirmado enquanto outro permanece travado. `test_avisos_resolver.py:385-399` |
-| R4 | Sucesso após retry com zero tentativas. `test_avisos_resolver.py:165,183` |
-| R5 | Restauração do timeout para `17s`, conferida na mesma conexão nas cinco falhas e no sucesso. Caracterização de regra existente, incorporada ao RED de B6. `test_avisos_resolver.py:430-458` |
-| R6 | Seleção sem aviso futuro e confirmação pelo relógio atualizado. `test_avisos_resolver.py:466-482` |
-
-## Defeitos plantados para o Code
-
-Antes = código entregue. Depois = mutante proposto. Execução dos mutantes [nao verificado].
-
-**R1 — Contabilização tardia.** `lista_resolver_lavrada.py:499-500,522-523`
-
-Antes, na reserva:
-
-```python
-if aplicar:
-    _tentar_avisos(ids, instante)
-```
-
-Depois, retirar esse trecho da reserva e substituir o `pass` do tratamento posterior ao erro pelo mesmo trecho. Cobra `test_avisos_resolver.py:452`.
-
-**R2 — Reserva dentro da publicação.** `lista_resolver_lavrada.py:499-506`
-
-Antes:
-
-```python
-with _fotografia(aplicar, limite=limite, conferir=conferir):
-    conferir()
-```
-
-Depois, retirando a reserva da primeira transação:
-
-```python
-with _fotografia(aplicar, limite=limite, conferir=conferir):
-    if aplicar:
-        _tentar_avisos(ids, instante)
-    conferir()
-```
-
-Cobra `test_avisos_resolver.py:364`.
-
-**R3 — Espera pela linha presa.** `lista_resolver_lavrada.py:446`
-
-Antes:
-
-```python
-candidatos = candidatos.select_for_update(skip_locked=True)
-```
-
-Depois:
-
-```python
-candidatos = candidatos.select_for_update()
-```
-
-Cobra `test_avisos_resolver.py:390-399`.
-
-**R4 — Dois mutantes independentes.**
-
-- Zeragem em `lista_resolver_lavrada.py:512`:
-
-  Antes: `aviso_erro=None, aviso_tentativas=0`
-
-  Depois: `aviso_erro=None`
-
-  Cobra `test_avisos_resolver.py:165,183`.
-
-- Quinta tentativa em `lista_resolver_lavrada.py:456`:
-
-  Antes: `then=Value('falha')`
-
-  Depois: `then=Value('pendente')`
-
-  Cobra `test_avisos_resolver.py:454`.
-
-**R5 — Timeout de sessão.** `lista_resolver_lavrada.py:258`
-
-Antes:
-
-```python
-cursor.execute(f'SET LOCAL statement_timeout = {_saldo_ms(limite)}')
-```
-
-Depois:
-
-```python
-cursor.execute(f'SET statement_timeout = {_saldo_ms(limite)}')
-```
-
-Cobra `test_avisos_resolver.py:450-457`.
-
-**R6 — Retirada do corte temporal.** `lista_resolver_lavrada.py:444`
-
-Antes:
-
-```python
-AvisoResolver.objects.filter(aviso_estado='pendente', criado_em__lte=instante)
-```
-
-Depois:
-
-```python
-AvisoResolver.objects.filter(aviso_estado='pendente')
-```
-
-Cobra `test_avisos_resolver.py:479,482`.
-
-## Contagem do diff
-
-| Arquivo | Adições | Remoções | Total | Teto |
-|---|---:|---:|---:|---:|
-| `lista_resolver_lavrada.py:443` | 22 | 11 | 33 | 40 |
-| `test_avisos_resolver.py:12` | 82 | 5 | 87 | 90 |
-
-AST dos dois arquivos e `git diff --check` conferidos.
-
-## Saldo por dono
-
-- **B1:** chave negativa e perda da advisory na mesma sessão. [nao verificado] `lista_resolver_lavrada.py:53-61`
-- **B2–B3:** logger dentro de `except` exterior. [nao verificado] `app/core/observ.py:73-84`
-- **B4:** diagnóstico sob orçamento esgotado. [nao verificado] `lista_resolver_lavrada.py:528-538`
-- **F2/F3:** vinculação automática da prova de idempotência da baixa. [nao verificado] `app/core/contratos_estruturais.py:505-510`
-
-RED, mutantes, suíte, comportamento PostgreSQL e certificação final [nao verificado]. [nao verificado]
-
-**LEI-AKITA:** origem=lista_resolver_lavrada.py:443-526, testemunha=app/chamados/models.py:5761-5832, RED=test_avisos_resolver.py:309-482, quem-mais-le=consumir_avisos_resolver.py:16-25, juizes novos=0, padrao=Transactional Outbox (`app/docs/GLOSSARIO.md:17`).
-
-_7544 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7545 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
