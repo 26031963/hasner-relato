@@ -1,7 +1,648 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 22:49** · publicado em **26/12/2026 22:49** (UTC-3)
+> Ultima resposta processada: **26/12/2026 22:52** · publicado em **26/12/2026 22:55** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 22:52 · sessao 35e0e0aebc8e · EC141-JORNADA-42H-1012-1110 · leitura · origem=Code
+
+RESUMO: achado | proximo: executar a prova na sombra, conferindo a fotografia entre as partes | onde: bin/sombra.sh:136-166,624
+
+ARQUIVO: prova.py
+
+```python
+import sys
+sys.dont_write_bytecode = True
+
+from datetime import datetime, date, timedelta
+from decimal import Decimal
+from zoneinfo import ZoneInfo
+
+# Alterar PARTE entre execucoes. Manter as demais constantes.
+PARTE = 0
+PARTES = 128
+PRAZO = 65
+AGORA = datetime(2026, 12, 26, 17, 15, tzinfo=ZoneInfo("America/Sao_Paulo"))
+CONTROLE = False
+
+import ast
+import hashlib
+import inspect
+import io
+import json
+import logging
+import re
+import signal
+import socket
+import subprocess
+import textwrap
+from collections import Counter
+from contextlib import ExitStack, redirect_stdout, redirect_stderr
+from unittest.mock import patch
+
+from freezegun import freeze_time
+
+from django.conf import settings
+from django.db import connection, transaction
+from django.db.migrations.executor import MigrationExecutor
+from django.db.models.query import QuerySet
+
+from colaboradores.models import Empresa
+from core import models as core_models
+from core import regua_cct
+from folha import export
+from inteligencia.models import MetricaSnapshot
+from ponto import motor_calculo_v2
+from ponto.models import DiaPago
+from ponto.janelas import janela_fechamento
+from ponto.services import fechamento, dia_pago
+from ponto.services.esmeril_espelho import CHAVE_LAVRA_DE_PROD
+from ponto.calculador.alimentacao import (
+    insumos_do_calculador,
+    rubricas_por_dia,
+)
+
+
+COMPETENCIAS = ((12, 2026), (1, 2027))
+NIVEIS = (
+    "EMPRESA", "UNIVERSO", "REGUA", "DIA_MOTOR", "DIA_ORACULO",
+    "MENSAL", "RUBRICA", "CLASSIFICACAO", "ENTRADA", "RETIDO", "TXT",
+)
+
+ALVO = ("core", "0018_carga_semanal")
+TABELA = "juliani.core_cargasemanal"
+CANDIDATA = hasattr(core_models, "CargaSemanal")
+
+fatos = {}
+pendentes = set()
+falhas = []
+universo_pronto = False
+tabela_ausente_depois = None
+banco_conferido = False
+marcador_lavra = None
+
+
+class FalhaProva(Exception):
+    pass
+
+
+class PrazoExcedido(BaseException):
+    pass
+
+
+class SaidaTentada(BaseException):
+    pass
+
+
+class SQLFalhou(BaseException):
+    pass
+
+
+def exigir(condicao, motivo):
+    if not condicao:
+        raise FalhaProva(motivo)
+
+
+def prazo(signum, frame):
+    raise PrazoExcedido()
+
+
+def bloquear(*args, **kwargs):
+    raise SaidaTentada()
+
+
+def json_extra(v):
+    if isinstance(v, Decimal):
+        return {"decimal": str(v)}
+    if isinstance(v, (date, datetime)):
+        return v.isoformat()
+    raise TypeError(type(v).__name__)
+
+
+def cru(v):
+    return json.dumps(
+        v, default=json_extra, ensure_ascii=False,
+        sort_keys=True, separators=(",", ":"), allow_nan=False,
+    )
+
+
+def comp(mes, ano):
+    return f"{mes:02d}/{ano}"
+
+
+def dias_entre(ini, fim):
+    dia = ini
+    while dia <= fim:
+        yield dia
+        dia += timedelta(days=1)
+
+
+def adicionar(destino, chave, nivel, campo, valor, dia=None):
+    k = (*chave, dia.isoformat() if dia is not None else "-", nivel, campo)
+    exigir(k not in destino, "fato_duplicado")
+    destino[k] = cru(valor)
+
+
+def tipo_da_falha(exc):
+    if isinstance(exc, FalhaProva):
+        return f"{type(exc).__name__}.{exc.args[0]}"
+    if isinstance(exc, SQLFalhou):
+        return f"{type(exc).__name__}.{exc.args[0]}"
+    causa = exc.__cause__
+    return (
+        f"{type(exc).__name__}.{type(causa).__name__}"
+        if causa is not None else type(exc).__name__
+    )
+
+
+def falhar(chave, exc):
+    falhas.append((*chave, tipo_da_falha(exc)))
+
+
+# O modo leitura nao precisa escrever.
+# fechamento.py:755-762,1184-1198,1389-1395,1460
+# Savepoints internos sao permitidos, inclusive o de dia_pago.lavrar.
+def vigiar_sql(execute, sql, params, many, context):
+    s = str(sql).strip()
+    permitido = re.match(
+        r"^(SELECT\b|SHOW\b|SAVEPOINT\b|"
+        r"RELEASE\s+SAVEPOINT\b|ROLLBACK\s+TO\s+SAVEPOINT\b)",
+        s, re.IGNORECASE,
+    )
+    perigoso = re.search(
+        r"\b(FOR\s+(NO\s+KEY\s+UPDATE|UPDATE|SHARE|KEY\s+SHARE)|"
+        r"nextval\s*\(|setval\s*\(|pg_advisory_\w+\s*\()",
+        s, re.IGNORECASE,
+    )
+    if not permitido or perigoso or ";" in s.rstrip(";"):
+        raise SaidaTentada()
+    try:
+        return execute(sql, params, many, context)
+    except Exception as exc:
+        raise SQLFalhou(type(exc).__name__) from exc
+
+
+def tabela_existe():
+    with connection.cursor() as cur:
+        cur.execute("SELECT to_regclass(%s) IS NOT NULL", [TABELA])
+        return cur.fetchone()[0]
+
+
+def migrar():
+    # A operacao REAL da migration, inclusive RunPython.
+    # core/migrations/0018_carga_semanal.py:11-25,35-91
+    #
+    # O executor resolve o plano. Aplicamos a migration do plano
+    # sem registrar em django_migrations, cujo sequence preexistente
+    # poderia avancar mesmo com rollback no PostgreSQL.
+    # Compatibilidade desta API do Django: [nao verificado].
+    ex = MigrationExecutor(connection)
+    plano = ex.migration_plan([ALVO])
+
+    exigir(len(plano) == 1, "plano_migration_inesperado")
+    migration, reversa = plano[0]
+    exigir(
+        (migration.app_label, migration.name) == ALVO and not reversa,
+        "migration_inesperada",
+    )
+
+    pais = sorted(
+        no.key for no in ex.loader.graph.node_map[ALVO].parents
+    )
+    estado = ex.loader.project_state(nodes=pais)
+
+    with connection.schema_editor(atomic=True) as editor:
+        migration.apply(estado, editor)
+
+    exigir(tabela_existe(), "tabela_nao_nasceu")
+
+    with connection.cursor() as cur:
+        cur.execute("SET CONSTRAINTS ALL IMMEDIATE")
+
+
+def montar_expressoes():
+    # A chamada do escritor sai da propria arvore em uso.
+    # Nenhum argumento financeiro e reconstituido pela prova.
+    # fechamento.py:1470-1506,1524-1557
+    arvore = ast.parse(textwrap.dedent(inspect.getsource(
+        fechamento.recalcular_fechamento_mes
+    )))
+
+    chamadas = {}
+    preparacao = {}
+
+    for no in ast.walk(arvore):
+        if (
+            isinstance(no, ast.Call)
+            and isinstance(no.func, ast.Name)
+            and no.func.id == "_lavrar_dia_pago"
+        ):
+            for kw in no.keywords:
+                if kw.arg == "versao" and isinstance(kw.value, ast.Constant):
+                    versao = kw.value.value
+                    exigir(versao not in chamadas, "lavra_duplicada_no_codigo")
+                    chamadas[versao] = compile(
+                        ast.Expression(body=no), "<lavra_real>", "eval"
+                    )
+
+        if isinstance(no, ast.Assign):
+            for alvo in no.targets:
+                if (
+                    isinstance(alvo, ast.Name)
+                    and alvo.id in ("_ins_o", "_rub_o")
+                ):
+                    exigir(
+                        alvo.id not in preparacao,
+                        "preparacao_oraculo_duplicada",
+                    )
+                    preparacao[alvo.id] = compile(
+                        ast.Module(body=[no], type_ignores=[]),
+                        "<preparacao_real>", "exec",
+                    )
+
+    exigir(set(chamadas) == {"motor", "oraculo"}, "chamadas_da_lavra")
+    exigir(set(preparacao) == {"_ins_o", "_rub_o"}, "preparacao_oraculo")
+    return chamadas, preparacao
+
+
+def lavrar_em_memoria(ns, expressao, cid, mes, ano, versao):
+    # dia_pago.py:147-194,247-326,327-378
+    # Interceptamos somente a fronteira final, dia_pago.py:380-383.
+    linhas = []
+    exclusoes = 0
+    insercoes = 0
+
+    def delete(qs, *args, **kwargs):
+        nonlocal exclusoes
+        if qs.model is not DiaPago:
+            raise SaidaTentada()
+        exclusoes += 1
+        return 0, {}
+
+    def bulk_create(qs, objs, *args, **kwargs):
+        nonlocal insercoes
+        if qs.model is not DiaPago:
+            raise SaidaTentada()
+        insercoes += 1
+        novas = list(objs)
+
+        for obj in novas:
+            exigir(
+                obj.colaborador_id == cid
+                and obj.mes == mes and obj.ano == ano
+                and obj.versao == versao and obj.pk is None,
+                "linha_lavra_fora_do_escopo",
+            )
+
+        linhas.extend(novas)
+        return novas
+
+    with patch.object(QuerySet, "delete", delete), \
+         patch.object(QuerySet, "bulk_create", bulk_create):
+        n = eval(expressao, ns, ns)
+
+    exigir(exclusoes == insercoes == 1, "fronteira_da_lavra")
+    exigir(n == len(linhas), "quantidade_da_lavra")
+    exigir(
+        sum(x.tipo == DiaPago.TIPO_AJUSTE for x in linhas) == 1,
+        "ajuste_da_lavra",
+    )
+    return linhas
+
+
+def calcular(cid, emp, mes, ano, chamadas, preparacao):
+    # Mensal devido, inclusive guardadas.
+    # fechamento.py:654-683,755-814,1389-1395,2270-2275
+    original = fechamento._forma_da_leitura
+    capturas = {}
+    erros_internos = []
+
+    codigo = fechamento.recalcular_fechamento_mes.__code__
+
+    def forma(fech, retornar_objeto):
+        fr = sys._getframe(1)
+        exigir(fr.f_code is codigo, "origem_da_leitura")
+        exigir(
+            fr.f_locals["somente_leitura"]
+            and not fr.f_locals["grava"]
+            and retornar_objeto,
+            "modo_da_leitura",
+        )
+        exigir(fech.colaborador_id == cid, "pessoa_da_leitura")
+        exigir(not capturas, "leitura_duplicada")
+
+        ns = {**fr.f_globals, **fr.f_locals}
+        ns.update(
+            _lavrar_dia_pago=dia_pago.lavrar,
+            insumos_do_calculador=insumos_do_calculador,
+            rubricas_por_dia=rubricas_por_dia,
+        )
+
+        # Mapas crus da mesma grade, inclusive ausencia de resposta.
+        # fechamento.py:1113,1337-1379
+        capturas["grade"] = {
+            campo: dict(ns[var])
+            for campo, var in (
+                ("minutos_abonados", "_abono_dia"),
+                ("minutos_previstos", "_prev_dia_m"),
+                ("minutos_realizados", "_real_dia_m"),
+            )
+        }
+
+        capturas["motor"] = lavrar_em_memoria(
+            ns, chamadas["motor"], cid, mes, ano, "motor"
+        )
+
+        # Lavra aditiva real do oraculo, vigente nas duas competencias.
+        # fechamento.py:1522-1557
+        try:
+            exec(preparacao["_ins_o"], ns, ns)
+            exec(preparacao["_rub_o"], ns, ns)
+            capturas["oraculo"] = lavrar_em_memoria(
+                ns, chamadas["oraculo"], cid, mes, ano, "oraculo"
+            )
+        except dia_pago.RecusaDeProcedencia as exc:
+            # A recusa de procedencia e uma resposta prevista pelo
+            # escritor do oraculo, que preserva sua lavra anterior.
+            # fechamento.py:1556-1569; dia_pago.py:118,339
+            capturas["recusa_oraculo"] = str(exc)
+
+        return original(fech, retornar_objeto)
+
+    # A grade e a causa do espelho podem absorver Exception.
+    # A excecao declarada de grade sem celula representa ausencia.
+    # As outras falhas internas devem reprovar.
+    # fechamento.py:1356-1379
+    def trace(frame, evento, arg):
+        if frame.f_code is not codigo:
+            return None
+        frame.f_trace_lines = False
+        if evento == "exception":
+            _, exc, _ = arg
+            if isinstance(exc, Exception) and not isinstance(
+                exc, (fechamento._GradeSemCelula, StopIteration)
+            ):
+                erros_internos.append(type(exc).__name__)
+        return trace
+
+    trace_anterior = sys.gettrace()
+
+    with patch.object(fechamento, "_forma_da_leitura", forma):
+        try:
+            sys.settrace(trace)
+            resultado = fechamento.recalcular_fechamento_mes(
+                mes, ano,
+                empresa_id=emp.pk,
+                colaborador_ids=[cid],
+                somente_leitura=True,
+                lavrar_dias_pagos=False,
+                calcular_devido=True,
+                retornar_objeto=True,
+                propagar_falha=True,
+                agora=AGORA,
+            )
+        finally:
+            sys.settrace(trace_anterior)
+
+    exigir(not erros_internos, "excecao_interna_do_fechamento")
+    exigir(set(resultado) == {cid}, "fechamento_ausente")
+    exigir("motor" in capturas, "lavra_motor_ausente")
+
+    fech = resultado[cid]
+    exigir(fech.pk is None, "mensal_nao_destacado")
+    return fech, capturas
+
+
+def fotografar_lavra(emitir, nivel, linhas, ini, fim):
+    vistos = set()
+
+    for x in linhas:
+        exigir(x.data not in vistos, "dia_duplicado_na_lavra")
+        vistos.add(x.data)
+
+        emitir(nivel, "linha", True, x.data)
+        emitir(nivel, "tipo", x.tipo, x.data)
+
+        # Todos os campos de dinheiro, inclusive ajuste e grade.
+        # dia_pago.py:33-46; ponto/models.py:321-389
+        for campo in dia_pago.CAMPOS:
+            emitir(nivel, campo, getattr(x, campo), x.data)
+
+        for campo in (
+            "furo_apurado", "detalhe", "versao_motor",
+            "versao_dna", "evento_origem",
+        ):
+            emitir(nivel, campo, getattr(x, campo), x.data)
+
+    for dia in dias_entre(ini, fim):
+        if dia not in vistos:
+            emitir(nivel, "linha", False, dia)
+
+
+def linha_txt_sem_matricula(linha, col):
+    # Mascarar exclusivamente a matricula do registro 10.
+    # folha/export.py:34-44,215-256
+    if linha.startswith("10"):
+        mat = (col.codigo_dominio or "").strip().zfill(10)
+        exigir(linha.startswith("10" + mat), "matricula_txt_inesperada")
+        return "10" + "X" * len(mat) + linha[2 + len(mat):], None
+
+    p = export.partes_da_linha(linha)
+    exigir(p is not None and p["reg"] == "11", "registro_txt_desconhecido")
+    dia = datetime.strptime(p["data"], "%Y%m%d").date()
+    return linha, dia
+
+
+def medir_pessoa(chave, emp, mes, ano, ini, fim, integrado,
+                 chamadas, preparacao):
+    cid = chave[2]
+    foto = {}
+
+    def emitir(nivel, campo, valor, dia=None):
+        adicionar(foto, chave, nivel, campo, valor, dia)
+
+    fech, captura = calcular(cid, emp, mes, ano, chamadas, preparacao)
+    col = fech.colaborador
+
+    # (a) Lavra real anterior ao bulk_create.
+    fotografar_lavra(emitir, "DIA_MOTOR", captura["motor"], ini, fim)
+
+    for campo, mapa in captura["grade"].items():
+        for dia in dias_entre(ini, fim):
+            emitir("DIA_MOTOR", "grade." + campo, mapa.get(dia), dia)
+
+    if "oraculo" in captura:
+        emitir("DIA_ORACULO", "estado", "lavrado")
+        fotografar_lavra(
+            emitir, "DIA_ORACULO", captura["oraculo"], ini, fim
+        )
+    else:
+        emitir("DIA_ORACULO", "estado", "recusa_de_procedencia")
+        emitir("DIA_ORACULO", "motivo", captura["recusa_oraculo"])
+
+    # (b) Todos os campos concretos do objeto mensal destacado.
+    # ponto/models.py:403-495; fechamento.py:2261-2275
+    for campo in fech._meta.concrete_fields:
+        nome = campo.attname
+        if campo.primary_key or nome == "colaborador_id":
+            continue
+        valor = getattr(fech, nome)
+
+        if nome == "observacao":
+            # Texto livre pode conter dado pessoal; comparar sua
+            # identidade sem publicar o texto.
+            emitir(
+                "MENSAL", "observacao.sha256",
+                hashlib.sha256((valor or "").encode("utf-8")).hexdigest(),
+            )
+        else:
+            emitir("MENSAL", nome, valor)
+
+    # Rubricas mensais na autoridade que alimenta o TXT.
+    # folha/export.py:388-397,419-475,1156-1163
+    rub_map = export._rubricas_map(emp)
+    eventos = list(export.eventos_do_fechamento_da_competencia(fech))
+
+    emitir("RUBRICA", "quantidade", len(eventos))
+
+    for i, (evento, valor) in enumerate(eventos):
+        prefixo = f"{i:04d}.{evento}"
+        rub = rub_map.get(evento)
+        emitir("RUBRICA", prefixo + ".valor", valor)
+        emitir("RUBRICA", prefixo + ".codigo",
+               rub.codigo_fopag if rub is not None else None)
+        emitir("RUBRICA", prefixo + ".tipo",
+               rub.tipo if rub is not None else None)
+
+    # Regua por pessoa e data pela autoridade real.
+    # core/regua_cct.py:344-432
+    for dia in dias_entre(ini, fim):
+        regua = regua_cct.regua_para(col, dia)
+        exigir(isinstance(regua, dict) and bool(regua), "regua_ausente")
+
+        for campo, valor in regua.items():
+            emitir("REGUA", campo, valor, dia)
+
+    # (c) Classificacao sobre o proprio objeto devido.
+    # folha/export.py:881-1153
+    itens = export.classificar_export(
+        emp, mes, ano, fechamentos=[fech]
+    )
+    exigir(
+        len(itens) == 1 and itens[0]["colaborador_id"] == cid,
+        "universo_da_classificacao",
+    )
+    item = itens[0]
+
+    for campo, valor in item.items():
+        if campo not in ("nome", "codigo_dominio", "colaborador_id"):
+            emitir("CLASSIFICACAO", campo, valor)
+
+    retido = item["status"] != "entra"
+    emitir("ENTRADA", "juiz", not retido)
+    emitir("RETIDO", "presente", retido)
+
+    if retido:
+        emitir("RETIDO", "motivo", item["motivo"])
+
+        # Valores mensais crus ja estao em MENSAL.
+        # A prontidao e a funcao real, sem arredondamento adicional.
+        # folha/export.py:1203-1287
+        for campo, valor in export.prontidao(fech).items():
+            emitir("RETIDO", "prontidao." + campo, valor)
+
+    # (d) Montagem real. Por pessoa para vincular tambem registro 11.
+    # folha/export.py:804-856
+    if integrado:
+        linhas, entradas = export.montar_linhas_export(
+            emp, mes, ano, itens=itens, fechamentos=[fech]
+        )
+        exigir(entradas <= {cid}, "universo_da_entrada")
+        emitir("ENTRADA", "txt", cid in entradas)
+        emitir("TXT", "estado", "integrado")
+        emitir("TXT", "quantidade", len(linhas))
+
+        for i, linha in enumerate(linhas):
+            valor, dia = linha_txt_sem_matricula(linha, col)
+            emitir("TXT", f"linha.{i:06d}", valor, dia)
+
+    else:
+        # Estado real reconhecido pelo simulador.
+        # simular_folha.py:133-140
+        emitir("ENTRADA", "txt", None)
+        emitir("TXT", "estado", "sem_integracao")
+        emitir("TXT", "quantidade", 0)
+
+    return foto
+
+
+def medir():
+    global universo_pronto, marcador_lavra
+
+    chamadas, preparacao = montar_expressoes()
+
+    # O proprio --rodar repoe este marcador antes de cada chamada.
+    # bin/sombra.sh:136-166
+    m = MetricaSnapshot.objects.filter(
+        chave=CHAVE_LAVRA_DE_PROD,
+        escopo="frota",
+        escopo_id=None,
+    ).order_by("-data_ref").first()
+
+    exigir(m is not None, "marcador_lavra_ausente")
+    marcador_lavra = {
+        "data_ref": m.data_ref.isoformat(),
+        "md5": (m.detalhe or {}).get("md5"),
+        "data_ref_em_prod": (m.detalhe or {}).get("data_ref_em_prod"),
+    }
+    exigir(all(marcador_lavra.values()), "marcador_lavra_incompleto")
+
+    trabalhos = []
+
+    for mes, ano in COMPETENCIAS:
+        competencia = comp(mes, ano)
+
+        for emp in Empresa.objects.order_by("pk"):
+            # Universidade real, sem filtro proprio de situacao.
+            # fechamento.py:511-574
+            ids = list(
+                fechamento.universo_da_competencia(mes, ano, emp.pk)
+                .order_by("pk").values_list("pk", flat=True)
+            )
+            ids = [cid for cid in ids if cid % PARTES == PARTE]
+
+            # ponto/janelas.py:66-69
+            ini, fim = janela_fechamento(mes, ano, emp)
+
+            # folha/export.py:23-33
+            try:
+                export.codigo_no_sistema_dominio(emp)
+                integrado = True
+            except ValueError:
+                integrado = False
+
+            kempresa = (competencia, emp.pk, 0)
+            prefixo = f"parte.{PARTE}."
+
+            adicionar(
+                fatos, kempresa, "EMPRESA", prefixo + "janela",
+                [ini, fim],
+            )
+            adicionar(
+                fatos, kempresa, "EMPRESA", prefixo + "universo",
+                len(ids),
+            )
+            adicionar(
+                fatos, kempresa, "EMPRESA", prefixo + "integrado",
+                integrado,
+            )
+
+            for cid in ids:
+                chave = (competencia, emp.pk, cid)
+                adicionar(fatos, chave, "UNIVERSO", "presente", True)
+                pendentes.add(chave)
+                trabalhos.a
+
+[truncado em 20000 de 44477 caracteres]
 
 ## 26/12 22:49 · sessao 51e4bee1813f · CENTRAL-DE-ACAO-GAVETA · verificador · origem=Code
 
@@ -861,81 +1502,4 @@ Selo integral e certificação pelo Code: [nao verificado].
 
 LEI-AKITA: origem=bin/sombra_regras_pessoais.py:100, testemunha=bin/inventario_pessoal_dos_modelos.py:53, RED=bin/tests/test_inventario_pessoal_no_commit.sh:43, quem-mais-le=máscara e selo pessoal, juizes novos=0, padrao=n/a (instrumento).
 
-## 26/12 20:46 · sessao b04e17e2291e · EXAME-NOTURNO-SEM-VEREDITO · leitura · origem=Code
-
-RESUMO: bloqueia 2 | decisao: ENCERRAR | proximo: aviso simples no RELATO e BACKLOG, sem pouso | onde: eval/noturno.py:14
-
-## 1. MESMA CLASSE? SIM
-
-- **Volta 1, B1:** “Nos três casos, o relatório fica por publicar.” (`x_1_laudo_volta_1.md:9`)
-- **Volta 2, bloqueio A:** “derruba o processo antes da proteção acrescentada.” (`x_2_laudo_volta_2.md:7`)
-- **Volta 2, bloqueio B:** “antes da primeira publicação.” (`x_2_laudo_volta_2.md:25`)
-
-A classe comum é a madrugada terminar sem relatório por falha anterior à publicação. Dispara o laço por classe, conforme `CLAUDE.md:222-228`.
-
-## 2. QUANTO AFETA
-
-| Medida | Impacto direto da fatia |
-|---|---|
-| Colabs no cálculo da folha | 0 |
-| Minutos por competência | 0 |
-| Dinheiro da folha | R$ 0 |
-
-O escopo examinado é o instrumento de avaliação das respostas do chat (`eval/harness.py:16-63`, `eval/noturno.py:51-159`). Medição efetiva desses números na frota [nao verificado].
-
-Existe escrita preexistente no diário do chat. Sua repercussão efetiva em produção permanece [nao verificado]. (`mensageria/nucleo/copiloto.py:637-640`, `mensageria/nucleo/diario.py:128-147`)
-
-**Impacto nas noites**
-
-| Caso | Main no ar, segundo x_3 | Volta 2 |
-|---|---|---|
-| A — Falha persistente de importação do oráculo | Harness falha no subprocesso. Sem julgamento e sem relatório. | O próprio noturno cai antes de `main()`. Sem julgamento e sem relatório. |
-| B — Corte no meio de UTF-8 pelo timeout | Timeout do harness encerra o noturno antes do juiz. Sem relatório. | A leitura direta levanta exceção antes do juiz e do relatório. |
-| Corte com linhas válidas | Sem relatório. | Julga o material disponível, publica relatório e identifica faltantes. |
-
-Referências: `x_3_noturno_na_main_de_hoje.txt:24-51`, `eval/noturno.py:14-15,28-37,63-75,92-96,128`.
-
-O registro fornecido informa 72 perguntas, corte após 23 a 26 e ausência de julgamento. A cópia contém 68 entradas no Golden. (`x_5_teto_e_registro.txt:1419`, `eval/golden.py:5-347`)
-
-**Alguma noite fica pior?** Nos dois cenários comparados, o resultado final continua sendo ausência de relatório. A introduz, contudo, uma falha anterior até à tentativa de gerar perguntas. Ocorrência de uma noite efetivamente pior [nao verificado]. (`x_3_noturno_na_main_de_hoje.txt:31-41`, `eval/noturno.py:14,51-63`)
-
-## 3. A E B BLOQUEIAM?
-
-**A — SIM, por dúvida.**
-
-Confirmado: o noturno no ar importa somente biblioteca padrão no topo. A obra acrescentou a dependência direta do harness, que importa Golden e oráculo. (`x_3_noturno_na_main_de_hoje.txt:6-11`, `eval/noturno.py:14`, `eval/harness.py:13-14`)
-
-O oráculo importa biblioteca padrão. O teste existente simula `ImportError` no subprocesso, sem exercitar a importação do próprio noturno. (`eval/oraculo.py:5-6`, `eval/test_noturno.py:151-168`)
-
-Produtor real de `ImportError` em produção [nao verificado]. A ausência desse produtor também carece de demonstração. Aplica-se a cláusula **“Dúvida bloqueia”**. (`CLAUDE.md:166-171`)
-
-**B — SIM.**
-
-O produtor do corte existe. O cron executa o noturno, que impõe 1.200 segundos ao harness. O harness permite abrir perguntas até 1.080 segundos e grava JSONL com `ensure_ascii=False`. (`app/config/crons.py:639-640`, `eval/noturno.py:63`, `eval/harness.py:67,90-109`)
-
-Um `write` seguido de `flush` não estabelece atomicidade da linha inteira perante a interrupção do processo. O leitor em texto pode falhar durante a decodificação, antes de examinar a terminação da linha. (`eval/harness.py:108-109`, `eval/juiz.py:250-253`)
-
-A interrupção exatamente dentro de um caractere multibyte em produção [nao verificado]. O teste cobre apenas corte ASCII. (`eval/test_noturno.py:170-177`)
-
-Bloqueia pelo caminho novo de falha da fatia e pela dúvida residual quanto à sua reprodução real. (`CLAUDE.md:167-171`)
-
-## 4. DECISÃO
-
-**DECIDIDO PELA LEI — ENTRADA-DE-OBRA (3) e (5): ENCERRAR por aviso simples | contestável.** (`CLAUDE.md:270-283`)
-
-O teto de duas voltas está consumido. A lei permite o encerramento pela saída existente, considerando a ausência de impacto direto na folha e os bloqueios restantes. (`x_5_teto_e_registro.txt:2`, `CLAUDE.md:251-253,277-283`)
-
-**Aviso:** exame noturno sem veredito, cura bloqueada e teto consumido. Registrar no RELATO e BACKLOG. (`CLAUDE.md:282-283`)
-
-**O que se perde ao encerrar:**
-
-- Julgamento das perguntas já gravadas quando a madrugada é interrompida. (`eval/noturno.py:63-75`)
-- Relatório parcial com identificação das perguntas faltantes. (`eval/noturno.py:92-96`)
-- Publicação anterior à investigação e às estatísticas. (`eval/noturno.py:126-149`)
-- O PRONTO contratado de uma madrugada com as 68 perguntas fixas julgadas. (`x_5_teto_e_registro.txt:1419`)
-
-Há divergência entre o BACKLOG da cópia, que menciona 72 perguntas como PRONTO, e o registro fornecido, que exige 68 fixas. Adotei o registro fornecido para esta decisão. (`app/docs/BACKLOG.md:1419`, `x_5_teto_e_registro.txt:1419`)
-
-A lei escrita responde ao destino da obra. Não há necessidade de uma terceira volta ou de um novo corte do Ronald. (`CLAUDE.md:231-236,277-283`)
-
-_7253 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7254 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

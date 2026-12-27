@@ -1,4 +1,4 @@
-ESPERANDO: CENTRAL-DE-ACAO-GAVETA juncao p23, atras da reconferencia do aval | pid=3182056 | arquivo=logs/CENTRAL-DE-ACAO-GAVETA/p23/junta/r.rc
+ESPERANDO: CENTRAL-DE-ACAO-GAVETA volta do meio e certificacao da arvore junta 0efe9e94b | pid=3191502 | arquivo=logs/CENTRAL-DE-ACAO-GAVETA/p23/volta/r.rc
 AVISO: CLEAR devido desde 22:04
 
 AVISO AO RONALD (21:54 26/12): o conserto do exame noturno ENCERROU sem subir, como o seu aval mandava. A releitura aprovou os dois primeiros consertos e bloqueou no prazo: a leitura das noites antigas nao tem corte proprio, e pela conta dela 421 s ali passariam dos 32 min; medido agora, as 94 noites guardadas se leem em 0,024 s. O codigo esta guardado, e o exame segue sem relatorio de madrugada.
@@ -24636,3 +24636,10 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 22:49 colhido CENTRAL-DE-ACAO-GAVETA-SOBE-2612-2230 r.rc (22:46 rc=1): segunda conferencia, D1 e D2 respondidas e uma divergencia nova: a volta do meio so vale como a inteira do pouso se o certificador da pista der rc 0 sobre o log e o recibo do mesmo job
 - 22:49 colhido CENTRAL-DE-ACAO-GAVETA p23/junta/r.rc (22:47 rc=3): nao juntou, pela mesma razao; a certificacao entrou no passo da volta e a terceira conferencia abriu 22:48
 - 22:49 colhido ESMERIL-DA-FABRICA selos_l26/r.rc (22:45 rc=0): os 16 selos verdes na a816d40da; o registro segue na janela de 27/12
+- 22:51 colhido CENTRAL-DE-ACAO-GAVETA-SOBE-2612-2230 r.rc (22:49 rc=0): terceira conferencia verde, 0 divergencias, os cinco itens verdes
+- 22:51 colhido CENTRAL-DE-ACAO-GAVETA p23/junta/r.rc (22:50 rc=0): juncao 0efe9e94b sobre a main d0f7f4a67, import tardio 0 acusados; bateria de selos, volta do meio com certificacao, previa e leitura do Codex so da juncao largadas
+- 22:51 colhido CENTRAL-DE-ACAO-LISTA largura/prova/r.rc (22:49 rc=1): os dois defeitos plantados caem (12 e 4 falhas, 0 erros) e contratos 109 testes verdes; na cura, 1 de 125 estourou o prazo de 120 s ao abrir o navegador em test_smoke_resolver.py, cenario que nao e o da largura
+- 22:51 LARGURA-CHEIA-VAI-JA-2612-2235: nao embarcou no comboio da GAVETA, que nao esperou, como o aval manda. O cenario que estourou roda de novo tres vezes no mesmo codigo e uma sem a troca, depois da suite da GAVETA; verde, vai no comboio seguinte ou sozinha
+- 22:51 colhido EC141-JORNADA-42H-1012-1110 construtor_txt12_l2c/r.rc (22:48 rc=0): li o diff; commit 7aa8e1ffd na copia; import tardio 0 acusados; recorte com os defeitos de novo e volta do meio esperam a suite da GAVETA
+- 22:52 superado CENTRAL-DE-ACAO-LISTA largura/prova_prazo/parada_1/r.rc (22:51 rc=9): eu mesmo parei a repeticao antes de pegar vaga, para nao disputar a pista com a suite da GAVETA; ela reabre sozinha depois
+- 22:55 colhido EC141-JORNADA-42H-1012-1110 txt12_l2/prova_sombra/r.rc (22:52 rc=0): o Codex escreveu a prova das comps 12 e 01 e o comparador, com controle; leio, meço uma parte e rodo na sombra quando a bateria de selos soltar a VM, fora de 00:13 a 04:30
