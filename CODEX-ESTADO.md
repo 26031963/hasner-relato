@@ -1,7 +1,47 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 08:03** · publicado em **27/12/2026 08:06** (UTC-3)
+> Ultima resposta processada: **27/12/2026 08:07** · publicado em **27/12/2026 08:12** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 08:07 · sessao a852c6848e9d · COPILOTO-CONVERSA-POR-SESSAO · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED, mutantes e suite | onde: app/core/views_ia.py:935
+
+- **C-7:** derivação única da marca, enviada pelo navegador e validada na porta com `constant_time_compare`. `app/core/ia_acoes.py:72`, `app/core/views_ia.py:935`, `app/templates/core/_copiloto.html:195`.
+- **C-8:** troca ou remoção do guardado limpa a aba antiga e invalida respostas pendentes. `app/templates/core/_copiloto.html:156`.
+- **C-9:** a tela de entrada apaga exclusivamente as duas chaves do copiloto. `app/templates/login.html:152`.
+- **C-10:** reaproveitamento das permissões já consultadas pelo predicado existente. Teste de contagem preservado. `app/colaboradores/mixins.py:322`, `app/core/tests/test_copiloto_conversa_por_sessao.py:170`.
+
+### Defeitos a plantar
+
+| Mutante | Trecho correto → defeituoso | RED esperado |
+|---|---|---|
+| M1 — Ignorar marca | `if marca and constant_time_compare(marca, request.POST.get('marca', '')) else []` → remover a condição | `test_porta_so_repassa_historico_da_marca_atual`, linha 120 |
+| M2 — Aceitar marca vazia | `if marca and constant_time_compare` → `if constant_time_compare` | Mesmo teste, caso da marca vazia, linha 142 | [nao verificado]
+| M3 — Omitir marca no envio | `fd.append('marca',MARCA);` → remover | `test_aba_velha_nao_envia_nem_sobrescreve`, linha 99 |
+| M4 — Ignorar evento | `window.addEventListener('storage',function(e){if(e.key===CHAVE\|\|e.key===null)conferir();});` → remover | `test_evento_storage_limpa_aba_velha_e_descarta_resposta_em_voo`, linha 109 |
+| M5 — Desenhar resposta atrasada | `.then(function(d){if(conferir()===vez)bolha(` → `.then(function(d){bolha(` | Mesmo teste, linha 114 | [nao verificado]
+| M6 — Omitir limpeza | `try{localStorage.removeItem('hxIaFio');localStorage.removeItem('hxIaAberto');}catch(e){}` → remover | `test_sair_limpa_so_as_chaves_do_copiloto`, linha 145 |
+| M7 — Apagar armazenamento inteiro | Mesmo trecho de M6 → `try{localStorage.clear();}catch(e){}` | Mesmo teste, linha 154 | [nao verificado]
+
+Todos os RED acima estão em `app/core/tests/test_copiloto_conversa_por_sessao.py`. Resultado da execução [nao verificado].
+
+### Censo e contagem
+
+- Leitores da marca — `estado_ia` e `ia_perguntar`. `app/core/context_processors_ia.py:33`, `app/core/views_ia.py:930`.
+- Leitores do guardado — `guardar`, `restaurar` e `enviar`. `app/templates/core/_copiloto.html:163`, `:174`, `:190`.
+- Diff restrito aos seis arquivos autorizados.
+
+| Categoria | Inserções | Remoções | Saldo |
+|---|---:|---:|---:|
+| Produto | 31 | 16 | +15 |
+| Teste | 59 | 5 | +54 | [nao verificado]
+
+Das 31 inserções de produto, quatro correspondem à derivação transferida e duas são linhas em branco. São 25 linhas novas de produto nesse critério.
+
+Conferência estática Python por AST e `git diff --check` concluídas. Node indisponível no ambiente. RED, mutantes, consultas efetivas e suite [nao verificado], pendentes de certificação pelo Code. [nao verificado]
+
+LEI-AKITA: origem=app/core/ia_acoes.py:72, testemunha=app/core/views_ia.py:935, RED=app/core/tests/test_copiloto_conversa_por_sessao.py:99, quem-mais-le=app/core/context_processors_ia.py:33 e app/templates/core/_copiloto.html:139, juizes novos=0, padrao=Single Source of Truth.
 
 ## 27/12 08:03 · sessao 4bf4e9b7bb22 · CENTRAL-DE-ACAO-LISTA-F2 · construtor · origem=Code
 
@@ -1823,140 +1863,4 @@ Nenhuma contradição com regra viva não expressamente emendada ou dispensada f
 - Estado atual das vagas, dos três avais de 27/12 à frente e dos demais documentos posteriores ausentes desta cópia. [nao verificado]
 - Produção além dos números fornecidos de 216 postos e 211 sem supervisor, contas livres por perfil e medidas de navegador/desempenho. [nao verificado]
 
-## 27/12 07:40 · sessao 8365f3110503 · CENTRAL-DE-ACAO-LISTA · construtor · origem=Code
-
-RESUMO: achado | proximo: Code certificar RED, mutantes e suite | onde: app/chamados/tests/test_creditos_perguntas_recorte.py:111
-
-### Decisões
-
-- **C-1.** Consulta única com duas condições `ANY(ARRAY(...))`. `app/chamados/services/raiox.py:78`
-- **C-2.** Recorte recebido utilizado nas duas subconsultas. `app/chamados/services/raiox.py:78`
-- **C-3.** Expressão centralizada em `_qualquer`, com justificativa sobre índices e compilação. `app/chamados/services/raiox.py:66`
-- **C-4.** Preservados os dois instantes de leitura, os filtros externos, as cinco colunas e os juízes. `app/chamados/services/raiox.py:82,98,159,173`
-
-### REDs
-
-- **R1.** Para todos os vivos, a união da BASE examina perguntas em ambas as pernas e na consulta externa, excedendo o tamanho da tabela. `app/chamados/tests/test_creditos_perguntas_recorte.py:111` — execução [nao verificado].
-- **R2.** Preservado o teto de 200 linhas e duas consultas para uma pessoa. `app/chamados/tests/test_creditos_perguntas_recorte.py:102` — execução [nao verificado].
-- **B-R2 a B-R5.** Corpos dos testes preservados. `app/chamados/tests/test_creditos_perguntas_recorte.py:119` — execução [nao verificado].
-
-### Mutantes para o Code plantar individualmente
-
-**1. Restaurar a união.** R1 deve cair. `app/chamados/services/raiox.py:78`
-
-Antes:
-
-```python
-    _disputas = DisputaSupervisao.objects.filter(chamado__in=vivo).order_by().values('pk')
-    _pq = PerguntaDisputa.objects.filter(
-        _qualquer('chamado_destino_id', vivo.values('pk')) | _qualquer('disputa_id', _disputas)
-    )
-```
-
-Depois:
-
-```python
-    _por_destino = PerguntaDisputa.objects.filter(chamado_destino__in=vivo).order_by().values('pk')
-    _por_pai = PerguntaDisputa.objects.filter(disputa__chamado__in=vivo).order_by().values('pk')
-    _pq = PerguntaDisputa.objects.filter(pk__in=_por_destino.union(_por_pai))
-```
-
-**2. Restaurar o OU por IN.** R2 deve cair. `app/chamados/services/raiox.py:80`
-
-Antes:
-
-```python
-        _qualquer('chamado_destino_id', vivo.values('pk')) | _qualquer('disputa_id', _disputas)
-```
-
-Depois:
-
-```python
-        Q(chamado_destino__in=vivo) | Q(disputa__chamado__in=vivo)
-```
-
-**3. Retirar a segunda condição.** B-R2 deve cair pela ausência do crédito via pai. `app/chamados/tests/test_creditos_perguntas_recorte.py:119`
-
-Antes:
-
-```python
-        _qualquer('chamado_destino_id', vivo.values('pk')) | _qualquer('disputa_id', _disputas)
-```
-
-Depois:
-
-```python
-        _qualquer('chamado_destino_id', vivo.values('pk'))
-```
-
-**4. Retirar a primeira condição.** B-R2 deve cair pela ausência do crédito via destino. `app/chamados/tests/test_creditos_perguntas_recorte.py:119`
-
-Antes:
-
-```python
-        _qualquer('chamado_destino_id', vivo.values('pk')) | _qualquer('disputa_id', _disputas)
-```
-
-Depois:
-
-```python
-        _qualquer('disputa_id', _disputas)
-```
-
-**5. Perder o corte.** B-R3 deve cair pela ampliação da página. `app/chamados/tests/test_creditos_perguntas_recorte.py:174`
-
-Antes:
-
-```python
-    _disputas = DisputaSupervisao.objects.filter(chamado__in=vivo).order_by().values('pk')
-    _pq = PerguntaDisputa.objects.filter(
-        _qualquer('chamado_destino_id', vivo.values('pk')) | _qualquer('disputa_id', _disputas)
-    )
-```
-
-Depois:
-
-```python
-    _recorte = vivo.all()
-    _recorte.query.clear_limits()
-    _disputas = DisputaSupervisao.objects.filter(chamado__in=_recorte).order_by().values('pk')
-    _pq = PerguntaDisputa.objects.filter(
-        _qualquer('chamado_destino_id', _recorte.values('pk')) | _qualquer('disputa_id', _disputas)
-    )
-```
-
-**6. Congelar a primeira leitura.** B-R5 deve cair pela ausência dos chamados admitidos no segundo instante. `app/chamados/tests/test_creditos_perguntas_recorte.py:244,258`
-
-Antes:
-
-```python
-    _disputas = DisputaSupervisao.objects.filter(chamado__in=vivo).order_by().values('pk')
-    _pq = PerguntaDisputa.objects.filter(
-        _qualquer('chamado_destino_id', vivo.values('pk')) | _qualquer('disputa_id', _disputas)
-    )
-    _vivo_ids = set(vivo.values_list('id', flat=True))
-```
-
-Depois:
-
-```python
-    _vivo_ids = set(vivo.values_list('id', flat=True))
-    _congelados = vivo.model.objects.filter(pk__in=_vivo_ids)
-    _disputas = DisputaSupervisao.objects.filter(chamado__in=_congelados).order_by().values('pk')
-    _pq = PerguntaDisputa.objects.filter(
-        _qualquer('chamado_destino_id', _congelados.values('pk')) | _qualquer('disputa_id', _disputas)
-    )
-```
-
-### Diff e conferência
-
-| Arquivo | Adições | Remoções | Teto |
-|---|---:|---:|---:|
-| `raiox.py:5,66` | 14 | 6 | 20 |
-| `test_creditos_perguntas_recorte.py:53,111` | 21 | 4 | 40 |
-
-Sintaxe AST e `git diff --check` conferidos nos dois arquivos. RED, GREEN, mutantes, planos e desempenho efetivo [nao verificado]. Certificação reservada ao Code e ao opus verificador.
-
-LEI-AKITA: origem=app/chamados/services/raiox.py:72, testemunha=app/chamados/models.py:4239, RED=app/chamados/tests/test_creditos_perguntas_recorte.py:111, quem-mais-le=verbos.py:34 fio.py:756 medir_passivo_slot_celula.py:206, juizes novos=0, padrao=Single Source of Truth.
-
-_7435 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7436 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
