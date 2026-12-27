@@ -1,10 +1,9 @@
-PAREI: censo-ESCOPO-POR-BASE | espera Codex
-
 ESPERANDO: segundo comboio, só com a TIPO-ESCALA (FOLHA-GESTAO-ETAPA-2/c2): suíte, depois bateria de selos, depois o pouso, que abre sozinho | pid=704341
 
 AVISO: CLEAR devido desde 13:35
-AVISO: DISCO-VIGIA / em 79%, volume do Postgres de prod em 79% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 80% antes, 80% depois; detalhe na secao Disco do ESTADO
+AVISO: DISCO-VIGIA / em 79%, volume do Postgres de prod em 79% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 79% antes, 79% depois; detalhe na secao Disco do ESTADO
 
+PAREI: ! CENTRAL-DE-ACAO-LISTA-F2 B3 | espera Ronald, só esta obra -- (14:46 27/12) a leitura final nova APROVOU a tabela pronta da Resolver na árvore b0c3164da, bloqueia 0, fila 8 (final/laudo_j8.md). Foi 1 reprovação, às 13:35, só porque faltava medir na sombra; a medida deu 7.777 casos iguais, 0 diferença. A trava não abre sozinha porque o código não mudou entre as duas leituras, e o juiz exige árvore diferente fora de app/docs (bin/disjuntor.py::_prova_solta). Falta o "libera B3" do Ronald; o pouso segue exigindo suíte inteira e bateria
 PAREI: ! FOLHA-GESTAO-ETAPA-2 B3 | espera Ronald, só esta obra -- (13:31 27/12) a leitura final nova APROVOU a parte A na árvore 1017fc395, bloqueia 0 (final/laudo_j2.md). Foi 1 reprovação, às 12:25, só por um teste, já consertado. A trava não abre sozinha por dois motivos: houve /clear entre as duas leituras, e o juiz só compara leituras da mesma sessão; e a árvore aprovada é a da junção, que ainda não tem commit, e o juiz exige um (bin/disjuntor.py::_reprovacoes_finais e ::_tree_da_obra). Falta o seu rearme. O pouso continua exigindo a suíte inteira, a bateria de selos e os 24 defeitos plantados. O segundo comboio já saiu sem a Folha (14:06); com o rearme, ela vai no seguinte, com suíte e bateria próprias
 
 RESPONDIDA pelo prazo (13:25, clear nao dado, seguiu): antes: PAREI: ! CLEAR | espera Ronald -- (13:24 27/12) PRONTO PARA CLEAR: tudo que anda está destacado, nenhuma leitura do opus viva, com o passo no PROXIMO de cada obra e a lista da retomada no fim do diário
@@ -25770,3 +25769,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 14:35 colhido COPILOTO-CONVERSA-POR-SESSAO r_c2/r.rc (14:30 rc=1): vermelho só pelo R6, já explicado (diag_r6). A obra espera o Ronald, no topo.
 - 14:35 GESTAO-DE-CAMPO-CELULAR: segundo protótipo criado em página nova e particular (claude.ai/artifact/NbJj5ovaZPNazovH4rV37Q), só dados inventados; a primeira página não mudou. Conferido no Chromium: 742 cliques sem erro, 28 de 42 lugares e 110 pessoas com as somas fechando, fila de 25 casos esvaziada em 62 toques. Fonte em logs/GESTAO-DE-CAMPO-CELULAR/prototipo_v2. Nada mudou no sistema.
 - 14:36 DESPACHO COPILOTO-CONVERSA-POR-SESSAO volta 2, liberada pelo Ronald: o teste R6 passa a medir a página depois de recarregada -> Codex construtor (construtor_c3); prova e leitura -> pista e Codex verificador; leitura final -> opus. Nada de produto muda.
+- 14:39 colhido CENTRAL-DE-ACAO-LISTA-F2 medida_s1/r.rc (14:38 rc=0): na sombra, 7.777 casos iguais aos da leitura viva em todos os campos, três erros plantados acusados e consertados, tabelas retiradas e fontes intactas; publicar leva cerca de um minuto. DESPACHO: leitura final nova -> opus verificador (final/q_j8.md).
+- 14:39 colhido COPILOTO-CONVERSA-POR-SESSAO construtor_c3/r.rc (14:38 rc=0): só o R6, +15/-2, commit 5a1a8ecff. DESPACHO: prova com 17 defeitos -> pista (r_c3) | leitura -> Codex verificador (verif_c3).
+- 14:41 colhido ESCOPO-POR-BASE construtor_f1/r.rc (14:41 rc=0): fatia 1, ec24740e7, as 13 portas; ruff limpo. DESPACHO: recorte e defeitos plantados -> pista (r_f1) | leitura -> Codex verificador, depois da bateria do comboio.
+- 14:46 leitura final da CENTRAL-DE-ACAO-LISTA-F2: APROVADA, bloqueia 0, fila 8 (final/laudo_j8.md), árvore b0c3164da. A trava da reprovação de 13:35 segura só o merge; pedido no topo.
+- 14:46 pergunta do Ronald, pelo aplicativo: se o arquivo e o link que o testador já tem servem para a versão 2. Não servem: a versão 2 é outra página. Enviado o arquivo novo (logs/GESTAO-DE-CAMPO-CELULAR/prototipo_v2/gestao-de-campo-versao-2.html); trocar a página do link antigo espera o sim dele. Ele está sem terminal: só avais.
