@@ -24588,3 +24588,4 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 21:59 ESMERIL-DA-FABRICA, registro: a linha 26 em copia, commit na refs/rescaldo/esmeril-registro-l26; os 16 selos que leem os arquivos da obra rodam sozinhos quando as baterias do comboio e da EC141 soltarem a VM (selos_l26/r.rc); a janela e em 27/12
 - 22:00 DECIDIDO (PARADA 5) a janela do registro abre em 27/12 a partir das 08:55, sozinha: a bateria exclusiva nao abre entre 04:30 e 09:20, e a prova com a suite levam 19 min | contestavel
 - 22:02 DESPACHO EC141-JORNADA-42H-1012-1110: primeira leitura dos dois lotes -> Codex verificador, atras do recorte e da volta; programa da prova das comps 12 e 01 na sombra -> Codex leitura; rodar a prova -> sessao
+- 22:03 DESPACHO GESTAO-DE-CAMPO-PAGINA-UNICA: lote 4 de 5, o Histórico na gaveta -> Codex construtor, atrás das provas do lote 3; conferir o diff e gravar -> sessão
