@@ -1,7 +1,36 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 05:40** · publicado em **27/12/2026 05:42** (UTC-3)
+> Ultima resposta processada: **27/12/2026 05:46** · publicado em **27/12/2026 05:47** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 05:46 · sessao d160aec9a7b6 · RELATO-ENXUTO-1212-1305 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code confere RED-CERTO e opus verifica | onde: bin/tests/test_hora_da_secao_nao_e_futura.sh:54
+
+- D-1. Uma chamada por fonte, com `-L` por título. Fonte sem título dispensada. `bin/tests/test_hora_da_secao_nao_e_futura.sh:63`
+- D-2. Vivo com blame simples. Diário com `-M1 -C1 -C1`. `bin/tests/test_hora_da_secao_nao_e_futura.sh:68`
+- D-3. Vereditos do x_3 preservados nas provas executadas. `bin/tests/test_hora_da_secao_nao_e_futura.sh:285`
+
+**Mutantes executados**
+
+Todos retornaram RC 1.
+
+| Defeito | Antes | Depois | Motivo do RED |
+|---|---|---|---|
+| Retirar `-C` | `else ['-M1', '-C1', '-C1']` | `else ['-M1']` | Autoria virou a da rotação. `:294` |
+| Terceiro `-C` | `else ['-M1', '-C1', '-C1']` | `else ['-M1', '-C1', '-C1', '-C1']` | Argumentos divergentes. `:298` |
+| Retirar `-L` | `*opcoes, *intervalos,` | `*opcoes,` | Argumentos divergentes. `:298` |
+| Pular formato desconhecido | `if linha.startswith('## ')` | `if any(forma.match(linha) for forma in TITULOS)` | Diagnóstico desapareceu. `:294` |
+
+Arquivo das referências da tabela: `bin/tests/test_hora_da_secao_nao_e_futura.sh`.
+
+**Medição final:** RC 0 em **12,79 s**, abaixo dos 40 s. Dois títulos julgáveis, zero futuros. `bin/tests/test_hora_da_secao_nao_e_futura.sh:368`
+
+**Diff:** +76/-19, total de **95 linhas**, somente no selo autorizado.
+
+**Pendente:** certificação pelo Code e opus. Desempenho em produção [nao verificado].
+
+LEI-AKITA padrao=Single Source of Truth — leitor comum em `app/core/esteira_vigia.py:116`, consumido em `bin/tests/test_hora_da_secao_nao_e_futura.sh:58`.
 
 ## 27/12 05:40 · sessao af528f6aeeda · RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER · verificador · origem=Code
 
@@ -1820,13 +1849,4 @@ LEI-AKITA: origem=app/chamados/services/resolver_caso.py:383, testemunha=app/pon
 - `gerar_estado` já lê a trilha e a fotografia, dispensando alteração (`bin/gerar_estado.py:276–282,302–303`).
 - Implementação externa de verordem, vercode, verpouso e vercota [nao verificado].
 
-## 27/12 05:00 · sessao 6013404e1151 · - · - · origem=Ronald (tmux)
-
-- Inventário deve aceitar `relato/AAAA-MM-DD.md:N`, com número físico e ID inteiro. Referências obsoletas permanecem incertas. O reendereçamento da GRADE fica na fatia 2. `bin/gerar_inventario.py:376-430,451-466`.
-- Registro da Fatia 2 e selo AST devem migrar juntos, preservando todos os tokens e a antivacuidade. `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:236-282`, `bin/tests/test_relato_guarda_pedido_de_patch.sh:38-130,143-208,261-329`.
-- Selo de data deve conservar a autoria original dos títulos deslocados, comprovada mediante fixture Git real, incluindo títulos repetidos e virada de ano. `bin/tests/test_hora_da_secao_nao_e_futura.sh:33-119,172-258`. Atribuição segura pelo blame entre arquivos [não verificado].
-- Selos acima não apresentam nomes da lista fechada na cópia atual. Classificação do diff futuro [não verificado]. `bin/codex_pergunta.sh:345-358,406-416`.
-- Marcadores SEUS-CORTES permanecem no vivo. `bin/gerar_cortes.py:117-136`, `bin/tests/test_cortes_registrados.sh:18`.
-- Reserva proposta: 35 linhas de código e 205 de testes para inventário, registro e data. Estimativa [não verificado]. [nao verificado]
-
-_7374 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7375 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
