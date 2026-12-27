@@ -1,7 +1,81 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 15:50** · publicado em **27/12/2026 15:50** (UTC-3)
+> Ultima resposta processada: **27/12/2026 15:51** · publicado em **27/12/2026 15:52** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 15:51 · sessao d088e0c80455 · CENTRAL-DE-ACAO-LISTA-F2 · construtor · origem=Code
+
+RESUMO: achado | proximo: sessão executar suíte com quatro processos e mutantes | onde: app/chamados/services/lista_resolver_lavrada.py:28
+
+**Decisões aplicadas** [nao verificado]
+
+- D-1. Lista literal com os 25 campos do modelo, na mesma ordem, compartilhada pela comparação e pela gravação. Novo teste de cobertura. (app/chamados/services/lista_resolver_lavrada.py:28,151,189; app/chamados/tests/test_lista_resolver_lavrada.py:92)
+- D-2. Cabeçalho de bolha acrescentado à docstring existente. (app/chamados/services/lista_resolver_lavrada.py:6)
+- D-3. CLASSIFICAR registra o dia civil local de `agora`, usado na consulta de HE pendente. (app/core/tests/test_medida_turno_do_par.py:345; app/chamados/services/lista_resolver_lavrada.py:85)
+- D-4. Auxiliar único com `os.fork`, prazo monotônico, `SIGKILL` e cobrança do código de saída. Preservadas as provas de fotografia, trava e cache. (app/chamados/tests/test_reconstruir_lista_resolver.py:221,278,285,319)
+- D-5. As três ocorrências acusadas usam operações de dicionário equivalentes, preservando `aberto`. (app/folha/views_gestao.py:53,74,75)
+
+**Mutantes a plantar pela sessão**
+
+1. Retirar um campo da lista (app/chamados/services/lista_resolver_lavrada.py:33).
+
+   Antes:
+   ```python
+       'frase_ausencia_id', 'versao_lista', 'lista_lavrada_em',
+   ```
+
+   Depois:
+   ```python
+       'versao_lista', 'lista_lavrada_em',
+   ```
+
+   Teste: `test_campos_gravados_cobrem_modelo` (app/chamados/tests/test_lista_resolver_lavrada.py:92).
+
+2. Filho sair com zero mesmo após erro (app/chamados/tests/test_reconstruir_lista_resolver.py:230).
+
+   Antes:
+   ```python
+                os._exit(codigo)
+   ```
+
+   Depois:
+   ```python
+                os._exit(0)
+   ```
+
+   Teste: `test_processo_filho_com_erro_e_vermelho` (app/chamados/tests/test_reconstruir_lista_resolver.py:245).
+
+3. Endereço perder o parâmetro `aberto` (app/folha/views_gestao.py:53).
+
+   Antes:
+   ```python
+        estado.update(aberto=aberto)
+   ```
+
+   Depois:
+   ```python
+        estado.update()
+   ```
+
+   Teste: `test_R8_filtros_cumulativos_e_limpar` (app/folha/tests/test_gestao_folha.py:593,635).
+
+**Contagem do diff**
+
+| Arquivo | Entram | Saem |
+|---|---:|---:|
+| lista_resolver_lavrada.py:28 | 14 | 6 |
+| views_gestao.py:53 | 3 | 3 |
+| **Produto** | **17** | **9** |
+| test_lista_resolver_lavrada.py:92 | 5 | 0 |
+| test_reconstruir_lista_resolver.py:221 | 35 | 19 |
+| test_medida_turno_do_par.py:345 | 1 | 0 |
+| **Teste** | **41** | **19** | [nao verificado]
+
+Produto: **26/45**. Teste: **60/60**. [nao verificado]
+
+Os cinco arquivos passaram pela análise estática de sintaxe. A ordem dos 25 campos foi conferida contra a declaração do modelo (app/chamados/models.py:5625). Suíte paralela, motivo dos REDs, execução dos mutantes e equivalência em execução [não verificado].
+
+LEI-AKITA: origem=app/chamados/services/lista_resolver_lavrada.py:28 e app/folha/views_gestao.py:53, testemunha=app/chamados/models.py:5625, RED=x_1 e mutantes descritos [não verificado], quem-mais-le=app/chamados/services/lista_resolver_lavrada.py:151,189 e app/templates/folha/_gestao_lista.html:17, juizes novos=0, padrao=Single Source of Truth.
 
 ## 27/12 15:50 · sessao 693a7b3f98e9 · CENTRAL-DE-ACAO-LISTA-F3 · verificador · origem=Code
 
@@ -2614,52 +2688,4 @@ Conferência local por `git diff --numstat`, incluindo o arquivo novo de testes.
 
 **LEI-AKITA:** origem=app/chamados/services/lista_resolver_lavrada.py:360, testemunha=app/chamados/services/resolver.py:42, RED=app/chamados/tests/test_avisos_resolver_chamados.py:36, padrao=Single Source of Truth.
 
-## 27/12 12:48 · sessao ca335b3aaa65 · GESTAO-DE-CAMPO-PAGINA-UNICA-F2 · verificador · origem=Code
-
-RESUMO: bloqueia 4 | fila 2 | commit 01e20f5e2b5a2c4668e605696c164e1b9caa0cf5 | proximo: devolver ao Ronald, teto de voltas esgotado | onde: app/templates/core/partials/_supervisores_script.html:224
-
-## BLOQUEIOS
-
-**B3 — Cura parcial. A leitura vigente boa ainda pode deixar as ações inoperantes. Mesma classe de B3.**
-
-- Dar com recusa → prender G1 → concluir uma gravação pendente do posto → G2 chega boa. Os botões novos aparecem habilitados, mas seus cliques são descartados enquanto G1 mantiver `gravando` verdadeiro. `_gaveta_posto_script.html:167-189,267-271`; `_supervisores_script.html:203,222,609,648`.
-- RED: em `test_smoke_supervisao_campo.py:1278-1286`, tentar abrir a confirmação de Excluir antes de liberar G1. Hoje a prova da operabilidade acontece depois.
-
-**B4 — Cura parcial. O Desfazer da página ainda pode vencer sem desaparecer. Mesma classe de B4.**
-
-- Dar dois postos → fechar a gaveta → abrir um posto pela página → transferi-lo → fechar o posto. A página é relida, mas seu Desfazer permanece disponível. A conferência existe exclusivamente na montagem da gaveta do supervisor. `_supervisores_script.html:259-308,446,572-577,750-789`; `_gaveta_posto_script.html:241-271,295`.
-- RED: ampliar `test_smoke_supervisao_campo.py:1351` com esse percurso e exigir o desaparecimento do Desfazer da página. O servidor recusaria o ato vencido em `app/colaboradores/services/estrutura.py:248-258`.
-
-**B5 — Regressão da volta no foco. Mesma classe de B1.**
-
-- Confirmar Dar → prender o POST → fechar pelo Escape → liberar o POST. O fechamento tenta devolver o foco enquanto a raiz está inerte. A gravação termina sem emitir releitura da gaveta, deixando `pedido` diferente de `serieGaveta`. A devolução final também é descartada. `_drawer_generico.html:88-100`; `_supervisores_script.html:162-168,195-206,224,336-340,774-781`.
-- RED: ampliar `test_smoke_supervisao_campo.py:1260` com fechamento antes da resposta do POST, exigindo foco no controle de origem ou no quadro após terminar.
-
-**B6 — Os postos mudados podem desaparecer do aviso da página. Mesma classe de B3.**
-
-- Dar com recusa → G1 presa → G2 automática boa. G2 acrescenta os nomes somente ao aviso local. G1 perde autoridade e ninguém publica os nomes na página. Se G2 devolver 404, fecha sem reconciliar os nomes. `_supervisores_script.html:195-204,226-229,628-629,755-759`.
-- RED: em `test_smoke_supervisao_campo.py:1282-1297`, exigir exatamente uma ocorrência de Posto Norte em cada aviso e acrescentar a variante G2 com 404.
-
-Os quatro achados atingem o percurso da fatia ou a cura obrigatória da volta. `CLAUDE.md:166-169`.
-
-## FILA
-
-- O aviso de falha de uma releitura isolada pode sobreviver à recuperação por leitura boa, pois seu nó é reaproveitado. `_supervisores_script.html:218,229,622-629`.
-- Falha isolada da releitura automática da página retira seu Desfazer mesmo quando os donos continuam iguais. A gaveta conserva sua própria conferência. `_supervisores_script.html:139-148,572-577,783-788`.
-
-## RESPOSTAS
-
-1. **B3 e B4 parcialmente curados.** A autoridade agora impede sucesso, 404 ou erro de rede superados de modificarem a gaveta, nas duas ordens e nos dois chamadores. A leitura vigente decide a substituição ou a falha. Persistem B3, B4 e B6. `_supervisores_script.html:208,534,609-612,755-759`.
-2. Entre calcular `pedido` e emitir a releitura não há suspensão assíncrona. Existe caminho sem emissão quando o administrador fecha durante o POST. O resultado é publicado, mas o foco fica sem dono, conforme B5. `_supervisores_script.html:195-229,606-608`. [nao verificado]
-3. Os quatro botões são desabilitados na emissão. A falha automática vigente conserva a trava e orienta F5. A leitura boa recria os controles, ressalvado B3. Excluir pendente confere conexão e trava. `_supervisores_script.html:388,572-573,609-629,648,755-759`.
-4. Dar guarda os donos esperados de todos os postos. Tirar guarda dono vazio. Excluir não oferece Desfazer. A volta e a releitura automática conferem todos os pares, inclusive postos que não foram visitados. Posto inativo também invalida o ato. Ressalva B4. `_supervisores_script.html:177,201,572-590`; `app/core/views_supervisao_campo.py:23-31`.
-5. Na releitura isolada vigente, os nomes são copiados uma vez aos dois avisos. Na concorrente, ocorre B6. Releituras posteriores também podem repetir nomes, pois `contexto.recusa` permanece verdadeiro até outra gravação. `_supervisores_script.html:201,204,226-229,629`.
-6. O diff fornecido limita-se ao controlador da Gestão de campo e aos testes. O Cadastro continua consumindo o controlador compartilhado do posto. B5 é regressão da volta. `app/templates/colaboradores/postos.html:61`; `app/templates/core/painel_campo.html:21-22`; `_supervisores_script.html:224`.
-7. **Os testes mordem estruturalmente.** R1 cobra autoridade, R2 cobra trava e recuperação, R3/R4 cobram validade do ato e confirmação vencida, R5 cobra foco com página velha. Faltam as quatro reproduções acima. `test_smoke_supervisao_campo.py:1274-1311,1351-1398`. Execução [nao verificado]. [nao verificado]
-
-## NAO VERIFICADO
-
-- HEAD independente e diff medido, pois a cópia não contém `.git`. [nao verificado]
-- RED executados, os 30 defeitos plantados, navegador, suíte, pista e produção. [nao verificado] [nao verificado]
-
-_7557 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7558 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
