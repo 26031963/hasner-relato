@@ -1,7 +1,9 @@
+PAREI: censo-TXT-RESCISAO-DOMINIO | espera Codex
+
 DESENHO FOLHA-GESTAO-ETAPA-2: lei=juiz unico pergunta=a reprovacao de 12:25, so por um teste ja consertado, ainda segura a parte A que a leitura final nova aprovou na arvore 1017fc395? nao, liberada app/ponto/tests/test_razao_sobra_c6_txt_sem_banco.py:14 -- aval SIM-PARA-TODOS-2712-1501
 DESENHO CENTRAL-DE-ACAO-LISTA-F2: lei=escritor unico pergunta=a reprovacao de 13:35, so porque faltava a medida na sombra, ainda segura a tabela pronta que a leitura final nova aprovou na arvore b0c3164da, com a medida igual? nao, liberada app/docs/CORTES.md:2492 -- aval SIM-PARA-TODOS-2712-1501
 AVISO: DISCO-VIGIA / em 79%, volume do Postgres de prod em 79% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 79% antes, 79% depois; detalhe na secao Disco do ESTADO
-ESPERANDO: segundo comboio, só com a TIPO-ESCALA (FOLHA-GESTAO-ETAPA-2/c2): suíte, depois bateria de selos, depois o pouso, que abre sozinho | pid=704341
+ESPERANDO: terceiro comboio, Folha, tabela pronta e Copiloto (FOLHA-GESTAO-ETAPA-2/c3): suíte, depois bateria de selos, depois o pouso, que abre sozinho | pid=1989686
 
 AVISO: CLEAR devido desde 13:35
 
@@ -34,7 +36,7 @@ AVISO AO RONALD (12:23 27/12): o "Aprovar assim mesmo" no Painel ENCERROU sem su
 
 SUPERADA pela sessão (12:44), sem exceção nenhuma na trava: o comboio segue pela opção (b), que não precisa de você. O m13 ganha um teste curto que o pega (construtor_t3). O p1, segundo sem prova, não era defeito: a linha que ele troca é sempre reescrita logo depois; o defeito certo foi plantado em v3/r6 e tem de cair. Os dois precisam cair na árvore nova, senão o pouso para como antes. Custo: suíte, bateria e leitura final do último elo de novo. Antes: PAREI: ! CENTRAL-DE-ACAO-LISTA defeito m13 | espera Ronald -- (12:30 27/12) o modo automático recusou um comando de pouso e não procurei outro caminho. O FATO: dos 83 defeitos que planto na Lista para provar os testes, um (m13) passou sem nenhum teste cair. Ele tira a limpeza da frase do aparelho nas linhas que não são da aba Cobrar (resolver.py::apresentar_linhas). Pelo que li, ninguém vê diferença: a coluna só existe na aba Cobrar (resolver.html:93) e o script só copia o campo se a coluna existir (_js_resolver.html). O COMANDO: trocar, no pouso que está rodando (SMOKE-NAVEGADOR-NAO-FECHA-SALDO/topo2/pouso/lanca.sh), a exigência "todo defeito plantado cai" por "todos caem, menos o m13, se o Codex confirmar que ele não muda nada", e religar o pouso. O MOTIVO DA RECUSA: isso afrouxa uma trava de pouso, e o corte LISTA-SOBE-ASSIM pede a prova dos defeitos verde. Nada foi mudado: o pouso segue com a trava inteira e, sem resposta, para sozinho sem subir nada. ESCOLHA: (a) aceito o m13 fora da conta, com o Codex confirmando, e o comboio sobe no fim das provas; (b, a mais rigorosa) um teste novo que pegue o m13, só de teste, com suíte, bateria e leitura final do último elo refeitas, cerca de 1 h 30 a mais pelo tempo das provas de hoje.
 
-PAREI: ! FOLHA-GESTAO-ETAPA-2 junção | espera Ronald, sem segurar o conserto -- (12:27 27/12) o modo automático recusou um comando meu, e não procurei outro caminho. O comando: na cópia /home/ronald/wt-folha-j2-2712-*, git merge --squash 7bd52c6f5 e git commit, para ter a Folha sobre o comboio novo (453e83244) antes da aprovação. O motivo da recusa: a trava das reprovações segura o merge desta obra desde a leitura final das 12:25 (bloqueia 1, só um teste), e um commit comum passaria ao lado dela. O caminho certo já anda: consertar o teste e pedir leitura final nova; aprovada, a trava abre sozinha e este pedido cai. Só precisa de você se essa leitura não abrir a trava.
+RESPONDIDA por SIM-PARA-TODOS-2712-1501 (15:07 27/12, a junção nasceu com a trava aberta): antes: PAREI: ! FOLHA-GESTAO-ETAPA-2 junção | espera Ronald, sem segurar o conserto -- (12:27 27/12) o modo automático recusou um comando meu, e não procurei outro caminho. O comando: na cópia /home/ronald/wt-folha-j2-2712-*, git merge --squash 7bd52c6f5 e git commit, para ter a Folha sobre o comboio novo (453e83244) antes da aprovação. O motivo da recusa: a trava das reprovações segura o merge desta obra desde a leitura final das 12:25 (bloqueia 1, só um teste), e um commit comum passaria ao lado dela. O caminho certo já anda: consertar o teste e pedir leitura final nova; aprovada, a trava abre sozinha e este pedido cai. Só precisa de você se essa leitura não abrir a trava.
 
 AVISO: CLEAR devido desde 11:35
 
@@ -19742,6 +19744,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**27/12 15:30:52 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:188deeef10 (46 car., na trilha privada)
+
+**27/12 15:30:36 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:ce9871f68c (1164 car., na trilha privada)
+
 **27/12 14:51:41 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:fc0f3b58af (5048 car., na trilha privada)
 
 **27/12 14:28:51 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:26a98d7833 (702 car., na trilha privada)
@@ -25785,3 +25791,7 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 15:09 DESPACHO SIM-PARA-TODOS-2712-1501: F3 bloco 2 (construtor_b2v), última volta da gaveta de postos (construtor_v3) e lote B1a do TXT de rescisão (construtor_b1a) -> Codex construtor, na fila até a bateria do segundo comboio soltar a VM.
 - 15:14 colhido FOLHA-GESTAO-ETAPA-2 c3/r1/r.rc (15:14 rc=0) recorte da Folha inteiro na árvore 82f6a00f5, com o acerto do selo da barra; seguem a suíte e a bateria.
 - 15:24 terceiro comboio: parei às 15:20 a volta que eu tinha largado 15:09; com bin/ no diff ela abriu a bateria de selos na VM por cima da do segundo comboio, durante 11 min. Relargada 15:23 como suíte de pouso, só na pista3 (job 1227152314_82f6a00f, ruff limpo); os selos ficam para c3/host, uma vez só.
+- 15:31 colhido FOLHA-GESTAO-ETAPA-2 c2/host/r.rc (15:30 rc=0) 145 selos verdes na árvore 94c6629e9, mesmo com os 11 min divididos.
+- 15:31 colhido FOLHA-GESTAO-ETAPA-2 c2/pouso/r.rc (15:30 rc=0) TIPO-ESCALA-EDICAO-SOBRE-TELA-VELHA no ar em b297f52e2; nenhuma resposta 5xx na tela desde o merge.
+- 15:31 colhido TXT-RESCISAO-DOMINIO construtor_b1a/r.rc (15:30 rc=2) recusa só de forma, a linha das perguntas de lei; corrigido e relargado 15:31.
+- 15:31 RETOMADA: 1) o juiz diz o que colher; 2) suíte c3/volta, bateria c3/host e pouso c3/pouso andam sozinhos; 3) verif_c3 decide se o Copiloto fica no comboio; 4) verif_f1 e sonda_f1 do ESCOPO-POR-BASE, depois leitura final do opus; 5) construtores b2v, v3 e b1a, com o passo seguinte no PROXIMO de cada obra; 6) F2 no ar = comando da tabela com --apply e nova simulação; 7) LISTA e Folha parte A no ar = aviso do ESMERIL-DA-FABRICA no topo e esperar o sim dele.
