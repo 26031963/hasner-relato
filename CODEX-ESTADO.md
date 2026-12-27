@@ -1,7 +1,325 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 05:15** · publicado em **27/12/2026 05:16** (UTC-3)
+> Ultima resposta processada: **27/12/2026 05:22** · publicado em **27/12/2026 05:21** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 05:22 · sessao ac8dc79cc149 · - · - · origem=Ronald (tmux)
+
+**B1.** A tela grava um novo registro a cada geração bem-sucedida, inclusive com hash idêntico, e torna-o vigente. O comando encerra para aquela empresa, mesmo com `--aplicar`, quando o hash coincide. Ele grava os arquivos locais de comparação, mas não um novo registro no banco. `app/folha/views.py:333-357,372-381`; `app/folha/models.py:164-167,204-218`; `app/folha/management/commands/regerar_txt_dominio.py:80-129`.
+
+O montador devolve separadamente as pessoas selecionadas e as linhas produzidas. Uma pessoa selecionada pode contribuir com zero linhas. `app/folha/export.py:828-859`.
+
+**B2.** Exemplo hipotético, competência 01/2027, geração em 10/01, regeneração em 13/01, demais requisitos satisfeitos e sem pagamento externo.
+
+- Pessoa A entra na seleção dia 12/01, sem linhas, e é desligada dia 15/01. Se mantida a lista original, está fora do vigente e pode gerar sua rescisão se houver eventos. Se registrada nova versão com a seleção atualizada, fica barrada até regeneração que a exclua ou acerto pelo Domínio.
+- Pessoa B foi selecionada dia 10/01, sem linhas, e desligada dia 12/01. Mantida a lista original, fica barrada e o comando idêntico não resolve. A geração pela tela pode criar novo vigente sem B. Nesse cenário, B consta somente do arquivo substituído e precisa confirmar e informar motivo.
+
+Fundamento dos dois casos: `app/folha/export.py:54-60,985-990`; `app/docs/CORTES.md:2216-2217`. Não existe duplicação de valor proveniente dos dois TXT idênticos nesses exemplos de zero linhas. Pagamento efetivo ou importação no Domínio [nao verificado].
+
+**B3.** A L-080 preserva identificação pelo cadastro, a L-097 exclui HE sem decisão e a L-113 manda refazer quando o export diverge. Nenhuma determina a vigência quando somente a seleção muda. `app/docs/LEIS.md:109,117,160`. DINHEIRO item 3 e o último aval exigem preservação do histórico, mas não resolvem essa lacuna. `.claude/skills/dinheiro-e-exportacao/SKILL.md:46-50`; `app/docs/CORTES.md:2217`.
+
+Duas opções para decisão do Ronald:
+
+- Preservar o registro e a lista original diante da igualdade dos bytes. Conserva a semântica do comando, mas pode manter bloqueada a pessoa que saiu da seleção.
+- Registrar nova versão quando a seleção mudar, mesmo com hash igual, mantendo o registro anterior. Permite atualizar a vigência da participação, mas muda a semântica do comando e pode bloquear quem entrou sem produzir linhas.
+
+`app/folha/management/commands/regerar_txt_dominio.py:118-129`; `app/docs/CORTES.md:2216-2217`.
+
+## 27/12 05:19 · sessao fa572193c359 · FOLHA-GESTAO-ETAPA-2 · leitura · origem=Code
+
+RESUMO: achado | proximo: despachar B1a e resolver as lacunas da fonte antes de B1c | onde: app/ponto/services/dia_pago.py:836
+
+# FOLHA-GESTAO-ETAPA-2 — Parte B, fatia 1
+
+## Ordem dos lotes
+
+| Lote | Entrega | Por que nesta ordem |
+|---|---|---|
+| B1a | Três tabelas e restrições | Estabelece a identidade e a integridade do acervo. `app/folha/models.py:77-138` |
+| B1b | Guarda de quem entrou no mensal | Produz a evidência que sustentará a trava por pessoa. `app/folha/export.py:804-859` |
+| B1c | Fonte lavrada e montagem das linhas | Prova o dinheiro individual antes de permitir sua emissão. `app/ponto/services/dia_pago.py:836-914` |
+| B1d | Data de início e trava por pessoa | Decide a elegibilidade em todas as versões do mensal. `app/folha/services/competencia_paga.py:23-63` |
+| B1e | Escritor do TXT individual e correção | Reúne fonte, trava e persistência numa transação. `app/folha/export.py:601-620` |
+| B1f | Gaveta, download e aviso de correção | Publica as respostas dos serviços anteriores. `app/folha/views_rescisao.py:27-111` |
+| B1g | Emendas textuais e pétrea | Registra a exceção autorizada, com recibo próprio. `CLAUDE.md:344-357` |
+
+Os três cortes de x_5 constam em `app/docs/CORTES.md:2215-2217`. Prevalece x_1 consolidado. Seleção múltipla e arquivo conjunto pertencem à fatia 2.
+
+**Apetite comum:** uma passada por lote, até 400 linhas de alteração. Acima disso, repartir o lote. Duas voltas de correção no total da fatia 1. Bloqueio na segunda volta encerra a fatia e volta ao Ronald. `app/docs/PROMPTS.md:4421-4424` e x_1.
+
+**Base:** primeiro lote na cópia indicada, `19a9fecc6f318d3b0b0ba12a463810ba95884be0`. Os seguintes recebem o HEAD aceito do anterior. A cópia está acessível, mas não contém `.git`; identidade do HEAD por Git [nao verificado].
+
+## Mapa do TXT mensal atual
+
+### Quem grava
+
+| Caminho | Situação na cópia |
+|---|---|
+| Tela | `gerar_dominio_txt`, POST, `editar_folha`, transação. `app/folha/views.py:165-174` |
+| Trava da tela | `travar_entrega(empresa.pk)` antes da porta. `app/folha/views.py:214-218` |
+| Seleção | Apuração em memória, classificação e IDs que entram. `app/folha/views.py:255-265` |
+| Montagem | Usa os mesmos itens e fechamentos da classificação. `app/folha/views.py:300-312` |
+| Gravação | Valida, forma conteúdo, nome, trilha e chama `ExportacaoDominio.registrar`. `app/folha/views.py:314-357` |
+| Comando | `regerar_txt_dominio`, `--aplicar`, ator, motivo, transação e mesma trava. `app/folha/management/commands/regerar_txt_dominio.py:54-75` |
+| Comando, fonte | Monta pelo gravado e calcula o hash. `app/folha/management/commands/regerar_txt_dominio.py:90-103` |
+| Comando, gravação | Se idêntico, encerra. Se divergente e autorizado, registra e invalida o anterior. `app/folha/management/commands/regerar_txt_dominio.py:111-129` |
+| Escritor comum | `ExportacaoDominio.registrar`. A invalidação tem porta própria. `app/folha/models.py:173-218` |
+| Selo do escritor | `app/core/portas.py:504-517` |
+
+### Quem lê cada campo
+
+| Campos do mensal | Leitores |
+|---|---|
+| Empresa, mês, ano, data, PK | Vigência, K6, K10 e comando. `app/folha/models.py:151-167,233-259`, `app/folha/export.py:670-708`, `app/folha/services/competencia_paga.py:23-63` |
+| Conteúdo, nome | Download TXT/PDF e histórico. `app/folha/views.py:656-671,949-967`, `app/folha/pdf_export.py:198-218` |
+| Hash, conteúdo, total de linhas | Vigia, comparação e regeneração. `app/folha/services/vigia_txt.py:200-258,300-321`, `app/folha/export.py:769-791` |
+| Autor, data, nome, quantidade, reexportação, hash | Histórico e histórico da Gestão. `app/folha/services/exportacoes.py:13-24`, `app/templates/folha/historico_exportacoes.html:17-30`, `app/folha/views_gestao.py:206-209`, `app/templates/folha/_gestao_historico.html:16-22` |
+| Invalidação, motivo, substituição | K6, regeneração e Haiku Export. `app/folha/export.py:694-708`, `app/folha/haiku_export.py:38-107` |
+| Matrícula contida no TXT | Preservação de quem foi entregue na classificação mensal perante HE pendente. `app/folha/export.py:1119-1134` |
+| Entrega e pagamento derivados | Guarda da célula, marco do fechamento e K9. `app/folha/export.py:711-742`, `app/ponto/services/fechamento.py:1905-1937` |
+
+**Trava existente:** `travar_entrega` toma a linha de Empresa com `select_for_update(no_key=True)`, dentro de `atomic`, antes da trava da pessoa. A marcação e a desmarcação de paga usam a mesma porta. `app/folha/export.py:601-620,652-667`, `app/folha/services/competencia_paga.py:93-137`.
+
+## LOTE B1a
+
+PAPEL: construir  
+OBRA: FOLHA-GESTAO-ETAPA-2, fatia B1, lote B1a  
+APETITE: esquema e integridade do banco.
+
+ARQUIVOS: `app/folha/models.py:105`, migration nova em `app/folha/migrations/`, teste novo de esquema. Precedente `app/folha/migrations/0014_competenciapagaforadosistema.py:7-39`.
+
+leitores:
+- Vigência mensal, `app/folha/models.py:233-259`.
+- K6 e K10, `app/folha/export.py:670-708`, `app/folha/services/competencia_paga.py:23-63`.
+
+escritores:
+- Registro e invalidação mensal, `app/folha/models.py:173-218`.
+- Escritores de rescisão a serem ligados no B1e.
+
+decisoes:
+- H1. Uma migration de `folha/` reúne as três tabelas autorizadas em `app/docs/CORTES.md:2215-2217`.
+- H2. Participação mensal guarda FK do arquivo, FK da pessoa, código e empresa utilizados. Restrição única por arquivo e pessoa.
+- H3. Distinguir lista ausente, lista capturada na geração e lista acrescentada posteriormente pelo comando. Ausência de filhos sozinha não comprova ausência de participação.
+- H4. Arquivo rescisório guarda conteúdo, nome, autor, data e total de linhas. Participação rescisória guarda arquivo, pessoa, episódio de desligamento, competência, código utilizado, HE excluída por dia, motivo e substituição.
+- H5. O banco recusa duas participações vigentes para a mesma pessoa e desligamento por restrição única condicional. FKs preservam a identidade e o histórico. Referência de implementação em `app/folha/models.py:77-99`.
+- H6. Não preencher participantes de mensais antigos. A migration não altera conteúdo, hash ou vigência dos registros existentes.
+
+RED na BASE:
+- `test_esquema_tres_tabelas`: as três estruturas ainda não existem.
+- `test_banco_recusa_duas_rescisoes_vigentes`: falta a restrição física.
+- `test_banco_recusa_participante_mensal_repetido`: falta a restrição física.
+- `test_lista_ausente_difere_da_lista_completa`: falta representação dos estados.
+
+GUARDA: `test_migration_preserva_acervo_mensal`, com registros anteriores à migration, compara todos os campos originais e K6/K10 antes e depois.
+
+perguntas de lei: 0
+
+DEFEITOS A PLANTAR: retirar a unicidade parcial, retirar a unicidade mensal, trocar FK por código Domínio, confundir ausência de lista com lista completa.
+
+PROIBIDO: backfill por código, apagar histórico, alterar `ponto/`, executar migration em produção. `app/docs/CORTES.md:2217`, `CLAUDE.md:194-196`.
+
+ENTREGA: esquema, RED/VERDE, recusas efetivas do banco, demonstração da reversibilidade e prova do acervo preservado. [nao verificado]
+
+## LOTE B1b
+
+PAPEL: construir  
+OBRA: FOLHA-GESTAO-ETAPA-2, fatia B1, lote B1b  
+APETITE: ligar os dois escritores mensais à guarda.
+
+ARQUIVOS: `app/folha/models.py`, `app/folha/export.py`, `app/folha/views.py`, `app/folha/management/commands/regerar_txt_dominio.py`, selo de escritor e testes específicos.
+
+leitores:
+- Seleção do mensal, `app/folha/export.py:804-859`.
+- Tela, `app/folha/views.py:255-265,300-312`.
+- Comando, `app/folha/management/commands/regerar_txt_dominio.py:90-129`.
+
+escritores:
+- `ExportacaoDomino.registrar`, nome correto da classe na base `ExportacaoDominio`, `app/folha/models.py:204-218`.
+- Tela e comando, `app/folha/views.py:354-357`, `app/folha/management/commands/regerar_txt_dominio.py:123-129`.
+
+decisoes:
+- H1. Um escritor comum da lista, na mesma transação da gravação mensal. Reaproveitar os IDs que o montador já devolve.
+- H2. Fotografar código e empresa dos mesmos objetos utilizados na montagem. Nenhuma segunda classificação.
+- H3. Guardar quem entrou mesmo quando aquela pessoa produziu zero linhas.
+- H4. No comando idêntico com `--aplicar`, preencher a lista faltante do vigente. Preservar PK, data, nome, conteúdo e hash.
+- H5. Preservar a origem tardia da lista para que os ausentes nela continuem com a incerteza histórica prevista em x_1.
+- H6. Comando de leitura, recusa da porta ou falha de layout não grava participação.
+- H7. Manter a trava existente e a ordem dos objetos da montagem. `app/folha/export.py:601-620,804-859`.
+
+RED na BASE do lote:
+- `test_tela_guarda_todos_que_entram_inclusive_zero_linhas`.
+- `test_comando_guarda_mesma_selecao`.
+- `test_comando_identico_completa_lista_legada`.
+- `test_falha_da_lista_desfaz_registro_do_arquivo`.
+
+Todos caem pela ausência da guarda nos caminhos reais.
+
+GUARDA: `test_mensal_byte_a_byte_antes_depois` executado na base original e depois de B1a/B1b, pela tela e pelo comando. Mesmos cadastros, batidas, relógio e competência. Comparar IDs selecionados, motivos de exclusão, decisão da porta, linhas ordenadas, CRLF, nome, hash SHA-256 e carimbo de aprovação. `app/folha/export.py:553-581`, `app/folha/views.py:255-357`.
+
+perguntas de lei: 0
+
+DEFEITOS A PLANTAR: guardar somente matrículas das linhas, excluir pessoa sem evento, omitir o comando idêntico, gravar fora de `atomic`, alterar um terminador CRLF.
+
+PROIBIDO: mudar `classificar_export`, quem entra, porta, fonte de cálculo mensal ou código do cadastro. `app/docs/CORTES.md:2217`.
+
+ENTREGA: prova pré/pós da igualdade do mensal e os quatro REDs verdes pelos dois caminhos reais.
+
+## LOTE B1c
+
+PAPEL: construir  
+OBRA: FOLHA-GESTAO-ETAPA-2, fatia B1, lote B1c  
+APETITE: fonte individual e montagem, sem gravação de arquivo.
+
+ARQUIVOS: `app/folha/services/rescisao.py`, `app/folha/export.py`, testes específicos. Despacho condicionado à resolução da cobertura lavrada indicada no fim.
+
+leitores:
+- Recorte, `app/folha/services/rescisao.py:12-16`.
+- Leitor da gaveta, `app/relatorios/cartao_pela_celula.py:326-378`.
+- Soma e linhas diárias, `app/ponto/services/dia_pago.py:836-940`.
+- Rubricas, `app/folha/export.py:388-474`.
+- Faltas decididas, `app/folha/export.py:169-185`.
+
+escritores:
+- Nenhum escritor de dinheiro novo. A lavratura existente continua autoridade pela L-095, `app/docs/LEIS.md:115`.
+
+decisoes:
+- H1. Do início da competência da empresa ao desligamento inclusive, pela janela existente. L-026, `app/docs/LEIS.md:77`.
+- H2. Ler lavratura diária. Comprovar cobertura antes de emitir, inclusive quando há alguns dias lavrados e outros ausentes.
+- H3. Adaptar as somas ao insumo do montador existente, em memória. Reutilizar `montar_linhas_export`, rubricas, integração e validador.
+- H4. Faltas usam `datas_falta_janela` até a demissão. Dia sem batida permanece informativo. `app/folha/export.py:169-185,1372-1374`.
+- H5. Arredondar as parcelas da competência como o mensal, antes da composição da rubrica 8069 pela função `rubrica_atraso_parcial`. `app/ponto/services/fechamento.py:1286-1287`, `app/folha/export.py:400-417`.
+- H6. A jornada iniciada na demissão conserva a saída na madrugada seguinte. L-085, `app/docs/LEIS.md:119`.
+- H7. Código ausente ou não numérico recebe o motivo correspondente do mensal. Código de largura inválida é recusado pelo layout. `app/colaboradores/services/cadastro.py:53-60`, `app/folha/export.py:266-309,991-1001`.
+- H8. Sem evento a lançar, recusar arquivo vazio. Reflexo de DSR e baixa do banco permanecem no Domínio. `app/folha/views.py:314-332`, `app/folha/export.py:466-474`.
+
+RED na BASE:
+- `test_rescisao_le_lavrado_ate_demissao`.
+- `test_rescisao_recusa_buraco_diario`.
+- `test_8069_arredonda_partes_como_mensal`.
+- `test_faltas_param_na_demissao`.
+- `test_rescisao_codigo_invalido_e_sem_evento`.
+
+A base dispõe da fonte e do montador mensal, mas ainda não da emissão individual recortada.
+
+perguntas de lei: 0
+
+DEFEITOS A PLANTAR: ler fechamento gravado, incluir ajuste mensal, arredondar somente depois da soma, incluir dia posterior, converter dia sem batida em falta, emitir arquivo vazio.
+
+PROIBIDO: recalcular dinheiro, tocar `ponto/`, regravar competência 10, criar montador paralelo ou mudar rubrica mensal. L-002 e L-095, `app/docs/LEIS.md:60,115`.
+
+ENTREGA: valor esperado pela regra em cada caso, igualdade da rubrica 8069 e repetição da guarda mensal de B1b.
+
+## LOTE B1d
+
+PAPEL: construir  
+OBRA: FOLHA-GESTAO-ETAPA-2, fatia B1, lote B1d  
+APETITE: cadastro da vigência de início e veredito individual. Despacho após resolver o encaixe da data no esquema.
+
+ARQUIVOS: `app/folha/services/rescisao.py`, cadastro de empresa e respectivos testes. Superfícies existentes em `app/colaboradores/models.py:40-46`, `app/colaboradores/views.py:597-662`, `app/templates/colaboradores/empresa_form.html:54`.
+
+leitores:
+- K2, K4, K6, K9 e K10, `app/core/juizes.py:180-189,339-367`.
+- Marca externa, `app/folha/services/competencia_paga.py:46-63`.
+- Histórico de vínculo, `app/colaboradores/models.py:548-589`.
+- Cadastro da empresa, `app/core/configuracao_efeito.py:183-239`.
+
+escritores:
+- Cadastro da empresa pela porta `app/colaboradores/services/estrutura.py:15-26`.
+- Marca externa pelas portas existentes, `app/folha/services/competencia_paga.py:93-137`.
+- Guarda mensal de B1b.
+
+decisoes:
+- H1. Uma função em `app/folha/services/rescisao.py` responde à participação da pessoa em TXT mensal daquela competência, por PK, transversalmente às empresas.
+- H2. Essa função consulta o K6 para reconhecer vigência e reúne participação vigente, participação antiga, incerteza legada e ausência comprovada.
+- H3. Data de início por empresa; ausente ou demissão anterior recusa antes das demais regras. Vale também na consulta da competência anterior.
+- H4. Marca externa ativa da empresa e competência é lida diretamente do cadastro. O K10 preserva sua preferência pela fonte TXT.
+- H5. Participação vigente recusa. Participação exclusivamente antiga ou arquivo sem lista exige confirmação e motivo escrito individual.
+- H6. Transferência formal registrada na competência acrescenta a incerteza prevista no contrato. Edição posterior de código ou empresa jamais apaga participação conhecida. `app/colaboradores/views.py:1553-1584,1632-1652`.
+- H7. Competência anterior mantém destino mensal pela H12. Na gaveta, informar o arquivo vigente quando a participação já existe. `app/folha/export.py:981-990`.
+- H8. Correção exige episódio anterior da própria pessoa. Marca de paga externa não bloqueia correção, mas participação no mensal vigente bloqueia.
+
+**Juiz único:** K2 responde elegibilidade mensal; K4, tranca; K6, entrega vigente por empresa; K9, fechamento para célula; K10, pagamento registrado por empresa. Nenhum responde participação histórica por cadastro da pessoa. `app/core/juizes.py:339-367`. A função nova compõe essas autoridades dentro do serviço rescisório. Não registrar juiz novo em `core/juizes.py`, cujo corte literal é exigido por `CLAUDE.md:74-76`.
+
+RED na BASE: os testes de trava por pessoa, arquivo antigo, transferência, marca externa, data de início e competência anterior da matriz abaixo. Caem pela inexistência do veredito individual. [nao verificado]
+
+perguntas de lei: 0
+
+DEFEITOS A PLANTAR: usar matrícula como chave, consultar só a empresa atual, tratar mensal antigo como ausência comprovada, usar K10 booleano como recusa geral, inverter a precedência da data de início.
+
+PROIBIDO: juiz novo de competência paga, alterar K10, criar marca para bloquear 10/11, reclassificar o mensal. `app/docs/CORTES.md:2216-2217`.
+
+ENTREGA: uma resposta individual por situação, compartilhada por leitura e emissão.
+
+## LOTE B1e
+
+PAPEL: construir  
+OBRA: FOLHA-GESTAO-ETAPA-2, fatia B1, lote B1e  
+APETITE: escritor rescisório, idempotência e concorrência.
+
+ARQUIVOS: `app/folha/services/rescisao.py`, `app/folha/models.py`, `app/core/portas.py:504-517`, testes transacionais. 
+
+leitores:
+- Fonte de B1c e veredito de B1d.
+- Decisões de HE, `app/ponto/services/gestao_he.py:69-107`.
+- Pendências por dia e minutos, `app/folha/porta_export.py:160-205`.
+- Histórico do desligamento efetivo, `app/colaboradores/services/desligamento.py:191-205,230-232,260-266`.
+
+escritores:
+- Um escritor do arquivo e da participação rescisória em `folha/`.
+- Escritor mensal de B1b permanece próprio.
+- Trava existente da pessoa, `app/chamados/models.py:3238-3248`.
+
+decisoes:
+- H1. Identificar o episódio efetivo, distinguindo agendamento, reativação e novo desligamento.
+- H2. Abrir uma transação, tomar `travar_entrega` das empresas consultadas em ordem de PK, depois a trava da pessoa. Reler permissão, cadastro, participação mensal, marca de paga, fonte e versão rescisória dentro dela. `app/folha/export.py:601-620,652-667`.
+- H3. A consulta transversal inclui acervo de empresas antigas. O filtro de empresas visíveis serve à UI. `app/colaboradores/queries.py:78-87`.
+- H4. Primeira emissão grava arquivo e participação juntos. HE sem decisão fica fora do pagamento, com dias e minutos registrados. L-097, `app/docs/LEIS.md:117`.
+- H5. Nova solicitação sem alteração devolve a cópia guardada. Correção exige motivo, gera a pessoa inteira, conserva o anterior e substitui a participação do mesmo desligamento.
+- H6. A substituição deve respeitar a unicidade condicional também durante a escrita. Qualquer falha desfaz conjuntamente novo arquivo, participação e alteração da vigência anterior.
+- H7. Dois cliques simultâneos: uma emissão vigente, segundo clique devolve a mesma cópia. Duas correções simultâneas não criam dois vigentes.
+- H8. Mensal vence a trava: rescisão relê a lista e recusa quando a pessoa consta. Rescisão vence: mensal mantém a H12 e sua seleção atual. Marca externa vence: primeira emissão recusa.
+- H9. Permissão `editar_folha` e escopo da pessoa em cada ato. `app/colaboradores/mixins.py:238-265,322-349`.
+
+RED na BASE do lote: `test_duplo_clique_um_vigente`, `test_corrige_so_o_mesmo_desligamento`, `test_mensal_concorrente_vence`, `test_marca_paga_concorrente_vence`, `test_correcao_falha_desfaz_tudo`.
+
+Usar conexões independentes e sincronização determinística. Precedente de teste de concorrência em `app/folha/tests/test_he_retem_so_o_colab.py:426`.
+
+perguntas de lei: 0
+
+DEFEITOS A PLANTAR: retirar trava de outra empresa, ler veredito só antes da transação, trocar ordem de locks, gravar arquivo fora da transação, substituir por pessoa sem episódio, emitir somente diferença.
+
+PROIBIDO: segunda trava de entrega, segunda autoridade de dinheiro, emissão rescisória em `ExportacaoDominio`, modificar seleção mensal.
+
+ENTREGA: arquivo individual baixável pelo serviço, histórico íntegro, recusas do banco e provas de concorrência.
+
+## LOTE B1f
+
+PAPEL: construir  
+OBRA: FOLHA-GESTAO-ETAPA-2, fatia B1, lote B1f  
+APETITE: gaveta, emissão, cópia e aviso de correção.
+
+ARQUIVOS: `app/folha/views_rescisao.py`, `app/folha/urls.py`, `app/folha/services/rescisao.py`, `app/templates/folha/_rescisao_posicao.html`, `_rescisao_lista.html`, testes de tela.
+
+leitores:
+- Gaveta e posição, `app/folha/views_rescisao.py:27-57`.
+- Busca inclusive de reativados, `app/folha/services/rescisao.py:19-32`.
+- Lista, `app/folha/services/rescisao.py:47-51`.
+- Link existente de HE, `app/ponto/views.py:172-186`.
+- Decisão vigente de HE, `app/ponto/services/gestao_he.py:69-107`.
+
+escritores:
+- Serviço de B1e, por POST.
+- Porta de decisão de HE existente, `app/ponto/views.py:508-555`.
+
+decisoes:
+- H1. Exibir motivos, arquivo mensal vigente identificado e, exclusivamente nesta gaveta, nome e data de mensal antigo, sem acesso ao conteúdo antigo.
+- H2. Mostrar identificação explícita da incerteza. Confirmação e motivo escrito são por pessoa.
+- H3. Antes de gerar, mostrar dias e minutos de HE sem decisão pelo leitor existente. O link precisa permitir encontrar e decidir o dia.
+- H4. HE posteriormente autorizada marca a pessoa como necessitando correção na lista. Preservar a referência dos dias excluídos na emissão.
+- H5. Cópia rescisória existente disponível a quem vê a folha e tem acesso à pessoa. Gerar e corrigir exigem `editar_folha`.
+- H6. Corr
+
+[truncado em 20000 de 32805 caracteres]
 
 ## 27/12 05:15 · sessao 614a3768ba6b · - · - · origem=Ronald (tmux)
 
@@ -1167,55 +1485,4 @@ RESUMO: verde | proximo: Code validar suíte, RED e mutantes | onde: app/chamado
 
 LEI-AKITA: origem=app/core/tests/test_smoke_chromium.py:144, testemunha=app/core/tests/smoke_feriado_chromium.js:315-328, RED=três MORDE acima [nao verificado], quem-mais-le=3 portas e 8 aberturas, juizes novos=0, padrao=n/a (instrumento)
 
-## 27/12 04:41 · sessao b2b595291ec3 · SMOKE-NAVEGADOR-NAO-FECHA · construtor · origem=Code
-
-RESUMO: verde | proximo: Code certificar suíte, RED e mutantes [nao verificado] | onde: app/core/tests/test_smoke_chromium.py:144
-
-### Portas migradas e mutantes propostos
-
-- `app/core/tests/test_selo_popover_acao.py:162` — 3 aberturas. Terminal após `toggle` e geometria medida. Espera fixa: 0 ms. Mutante em `:175`, painel cravado sem componente. Antes `med = self._mede(True, vw, vh)` → depois `med = self._mede(False, vw, vh, lado_cravado='left')`.
-- `app/core/tests/test_smoke_clique_excluir_feriado.py:80` — 3 aberturas. Terminal após resposta à caixa e suas microtarefas, ou ausência do botão. Espera: 50 ms por confirmação. Mutante em `:65`, cancelar e postar. Antes `document.getElementById('%(botao)s').click();` → depois `document.getElementById('hx-confirma-sim').click();`.
-- `app/core/tests/test_smoke_clique_ficha_setor_acao.py:94` — 6 aberturas. Terminal após renomeação, resposta à caixa ou resultado negativo observado. Espera: até 50 ms por abertura. Mutante em `:78`, cancelar e excluir. Antes `document.getElementById(%(botao)s).click();` → depois `document.getElementById('hx-confirma-sim').click();`.
-- `app/core/tests/test_smoke_clique_ficha_usuario_acao.py:94` — 6 aberturas. Terminal após captura do POST, cancelamento ou ausência de controle. Espera: até 50 ms por abertura. Mutante em `:78`, cancelar e desativar. Antes `document.getElementById(%(botao)s).click();` → depois `document.getElementById('hx-confirma-sim').click();`.
-- `app/core/tests/test_smoke_clique_ia_perguntar.py:161` — 4 aberturas. Terminal após conclusão observada e segundo Enter. Espera: 400 ms exclusivamente no cenário de espaços. Mutante em `:132`, destravar prematuramente. Antes `txt.value = %(segunda)s;` → depois `env.disabled = false; txt.value = %(segunda)s;`.
-- `app/core/tests/test_smoke_clique_quadro_setores_api.py:86` — 5 aberturas. Terminal após montagem da tabela e clique, inclusive ausência de caixa do setor inativo. Espera fixa: 0 ms. Mutante em `:69`, inverter o valor enviado. Antes `c.click();` → depois `c.checked = !c.checked; c.click();`.
-- `app/core/tests/test_smoke_retratar_1366.py:99` — 2 aberturas. Terminal após medir e fechar todos os painéis pelos eventos `toggle`. Espera fixa: 0 ms. Mutante em `:46`, excluir o painel de retratar da medição. Antes `var dets = Array.prototype.slice.call(document.querySelectorAll('details[data-popover-acao]'));` → depois `var dets = Array.prototype.slice.call(document.querySelectorAll('details[data-popover-acao]')).filter(d => !d.querySelector('[action*="/retratar/"]'));`.
-- `app/core/tests/test_tela_do_colab_navegador_chromium.py:28` — 11 aberturas. Terminal após escrita final de cada cenário. Espera original simulada preservada, prazo externo de 60 s. Mutante em `:373`, manter botão desabilitado após recusa. Antes `try {await tentativa;} catch(e){excecao=String(e);}` → depois `try {await tentativa;} catch(e){excecao=String(e);} if(visivel('erro-5')) botao.disabled=true;`.
-- `app/core/tests/test_volta_ao_contexto_chromium.py:71` — 1 abertura. Terminal após os quadros agendados e os três gestos. URI completa preservada, espera fixa de 0 ms e prazo externo de 60 s. Mutante em `:58`, omitir envio programático. Antes `ato.submit();` → depois `// ato.submit();`.
-
-**Total:** 41 aberturas previstas, nove portas usando `abre_por_veredito` com `observacao_ms=0`, conforme os pontos acima.
-
-Inspeção estática do diff, AST e interpolação das sondas concluída nos nove arquivos. `git diff --check` sem apontamentos. Suíte, navegador, RED e morte dos mutantes [nao verificado], conforme o rito reservado ao Code. [nao verificado]
-
-LEI-AKITA: origem=app/core/tests/smoke_feriado_chromium.js:315-326, testemunha=app/core/tests/test_smoke_chromium.py:144-182, RED=app/core/tests/test_smoke_veredito_encerra.py:187-216 [nao verificado], quem-mais-le=9 portas acima, juizes novos=0, padrao=n/a (instrumento).
-
-## 27/12 04:35 · sessao b9e9d81f1962 · SMOKE-NAVEGADOR-NAO-FECHA · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar suite, RED e mutantes na sessão | onde: app/core/tests/test_smoke_veredito_encerra.py:183
-
-### Lote 2A
-
-Cada mutante abaixo apresenta o trecho original e sua substituição proposta. O RED indicado aguarda execução [nao verificado].
-
-- `app/core/tests/test_smoke_clique_comunicado_confirmar.py:70` — Migrado para `abre_por_veredito`. Mutante em `:53`, `pares.push([k, val]);` → `if (k !== 'app') pares.push([k, val]);`. RED esperado em `:128`. **4 aberturas**.
-- `app/core/tests/test_smoke_clique_comunicado_criar.py:69` — Migrado para `abre_por_veredito`. Mutante em `:45`, `campos[k] = String(val);` → `if (k !== 'titulo') campos[k] = String(val);`. RED esperado em `:105-108`. **2 aberturas**.
-- `app/core/tests/test_smoke_clique_comunicado_encerrar.py:70` — Migrado para `abre_por_veredito`. Mutante em `:50`, `s.textContent.trim() === %(titulo)s` → `s.textContent.trim() !== %(titulo)s`. RED esperado em `:101`. **2 aberturas**.
-- `app/core/tests/test_smoke_clique_console_sininho.py:73` — Migrado para `abre_por_veredito`. Mutante em `:46`, `campos[k] = String(val);` → `if (k !== 'voltar') campos[k] = String(val);`. RED esperado em `:114`. **2 aberturas**.
-- `app/core/tests/test_smoke_clique_criar_setor_ad.py:74` — Migrado para `abre_por_veredito`. Mutante em `:57`, `emp.value = %(emp)s;` → `emp.selectedIndex = 0;`. RED esperado em `:107-124`. **3 aberturas**.
-- `app/core/tests/test_smoke_clique_criar_usuario_ad.py:75` — Migrado para `abre_por_veredito`. Mutante em `:48`, `body: opts.body || ''` → `body: (opts.body || '').replace(/&perfil=[^&]*/, '')`. RED esperado em `:111-121`. **4 aberturas**.
-- `app/core/tests/test_smoke_clique_feriado_form.py:73` — Migrado para `abre_por_veredito`. Mutante em `:48`, `(campos[k] = campos[k] || []).push(String(val));` → `if (k !== 'fonte') (campos[k] = campos[k] || []).push(String(val));`. RED esperado em `:116`. **3 aberturas**.
-- `app/core/tests/test_smoke_clique_grupo_criar.py:76` — Migrado para `abre_por_veredito`. Mutante em `:60`, `o.selected = (o.value === %(membro)s);` → `o.selected = false;`. RED esperado em `:116`. **2 aberturas**.
-- `app/core/tests/test_smoke_clique_grupo_salvar.py:83` — Migrado para `abre_por_veredito`. Mutante em `:63`, `if (membros !== null) {` → `if (membros === null) membros = []; if (membros !== null) {`. RED esperado em `:142-144`. **3 aberturas**.
-- `app/core/tests/test_smoke_clique_sindicato_p5h.py:85` — Migrado para `abre_por_veredito`. Mutante em `:68`, `if (%(clicar)s) { alvo.click(); }` → `if (%(clicar)s) { alvo.click(); } alvo.checked = true;`. RED esperado em `:137`. **2 aberturas**.
-- `app/core/tests/test_smoke_clique_vincular_setor_usuario.py:69` — Migrado para `abre_por_veredito`. Mutante em `:49`, `body: opts.body || ''` → `body: 'setor_id=&acao=add'`. RED esperado em `:109`. **3 aberturas**.
-
-### Conferência estática
-
-- **11 portas migradas, 30 aberturas previstas**, conforme os leitores acima.
-- Sondas, classes de teste, asserções e reenvios pelo Client preservados na comparação sintática com a base, nos onze arquivos acima. [nao verificado]
-- Prazo original de 120 s, leitura terminal com `observacao_ms=0` e decodificação com `html.unescape` preservados (`app/core/tests/smoke_processo.py:12`, `app/core/tests/test_smoke_chromium.py:144-181`, `app/core/tests/test_smoke_clique_comunicado_confirmar.py:70-74`).
-- Equivalência dos resultados, execução da suíte e morte dos mutantes [nao verificado]. [nao verificado]
-
-LEI-AKITA: origem=app/core/tests/test_smoke_chromium.py:144, testemunha=app/core/tests/smoke_feriado_chromium.js:73, RED=app/core/tests/test_smoke_veredito_encerra.py:183 [nao verificado], quem-mais-le=censo x_2 seção 3, juizes novos=0, padrao=n/a (instrumento)
-
-_7364 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7366 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
