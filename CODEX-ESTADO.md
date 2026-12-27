@@ -1,7 +1,197 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 16:33** · publicado em **27/12/2026 16:35** (UTC-3)
+> Ultima resposta processada: **27/12/2026 16:36** · publicado em **27/12/2026 16:40** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 16:36 · sessao 7d07c702ccba · CHAMADOS-NAO-LIDO-FORA-DA-TELA · construtor · origem=Code
+
+RESUMO: verde | proximo: RED-CERTO e mutantes do passo 2 de 4 pela sessão | onde: app/chamados/views.py:248
+
+## Decisões implementadas
+
+- **V1–V2.** Arquivados encaminha cada cartão à rota correspondente. O ticket acessível tem prioridade sobre o PK local, preservando o alias legítimo e o envelope de volta. `app/templates/chamados/partials/_meus_arquivados.html:29`, `app/chamados/views.py:261-268`
+- **V3–V5.** A consulta respeita A1. O detalhe GLPI do titular apresenta os históricos remoto e local, inclusive os anexos locais. O formulário utiliza o `ticket_id` recebido pela rota. `app/chamados/views.py:260-302`, `app/templates/chamados/detalhe.html:109-131`
+- **V6–V8.** Ambos os detalhes materializam as notas e chamam o escritor existente após renderização bem-sucedida do GET do titular. O filtro reúne a fotografia dos IDs, o chamado autorizado e o autor DP/RH. `app/chamados/views.py:248-253,291-302,579-582`
+- **V9–V11.** Os nove REDs utilizam rotas reais, HTML devolvido e conferência dos carimbos persistidos. `app/chamados/tests/test_chamado_interno_colab.py:282-484`
+
+## RED-CERTO
+
+Motivos esperados de queda na BASE e mutantes a plantar pela sessão. Execução e morte efetiva dos mutantes [nao verificado].
+
+| RED | Teste que mata | Motivo esperado da queda na BASE | [nao verificado]
+|---|---|---|
+| R1 | `test_gaveta_abre_local_e_ticket_com_origem` — linha 282 | Ausência do link por ticket. |
+| R2 | `test_ticket_precede_pk_local_do_mesmo_titular` — linha 303 | Redirecionamento ao PK local sob colisão. |
+| R3 | `test_comentario_usa_ticket_do_formulario_e_retorna_ao_ticket_em_colisao` — linha 323 | Action do formulário contém o PK local. |
+| R4 | `test_detalhe_local_encerrado_antigo_carimba_so_o_chamado` — linha 344 | Nota apresentada permanece com carimbo nulo. |
+| R5 | `test_detalhe_glpi_entrega_historicos_e_carimba_ids_locais_dp` — linha 361 | Nota local ausente do HTML. |
+| R6 | `test_glpi_fora_do_ar_entrega_e_carimba_nota_local` — linha 388 | Nota local ausente durante indisponibilidade. |
+| R7 | `test_detalhes_carimbam_apenas_fotografia_inclusive_com_chegada_concorrente` — linha 398 | Escritor de leitura não chamado. |
+| R8 | `test_reabrir_detalhes_preserva_carimbo_autoria_e_estado` — linha 420 | Primeiro carimbo permanece nulo. |
+| R9 | `test_so_get_do_titular_autorizado_carimba` — linha 437 | Controles de autorização permanecem válidos, mas o GET autorizado não carimba. |
+
+Arquivo dos nove testes — `app/chamados/tests/test_chamado_interno_colab.py`.
+
+## Defeitos a plantar
+
+Em cada item, o trecho vigente aparece primeiro, seguido da substituição proposta.
+
+**R1 — `app/templates/chamados/partials/_meus_arquivados.html:29`**
+
+```django
+{% if c.ticket_id_glpi %}{% next_para 'chamados:detalhe' c.ticket_id_glpi herdar=True da_pagina_pai=True origem=origem_arquivo %}{% else %}{% next_para 'chamados:detalhe_local' c.pk herdar=True da_pagina_pai=True origem=origem_arquivo %}{% endif %}
+```
+
+```django
+{% next_para 'chamados:detalhe_local' c.pk herdar=True da_pagina_pai=True origem=origem_arquivo %}
+```
+
+**R2 — `app/chamados/views.py:264`**
+
+```python
+local_check = None if tem_ticket else chamados.filter(pk=ticket_id, ticket_id_glpi__isnull=True).first()
+```
+
+```python
+local_check = chamados.filter(pk=ticket_id, ticket_id_glpi__isnull=True).first()
+```
+
+**R3 — `app/templates/chamados/detalhe.html:131`**
+
+```django
+{% url 'chamados:followup' ticket_id %}
+```
+
+```django
+{% url 'chamados:followup' chamado.pk %}
+```
+
+**R4 — `app/chamados/views.py:582`**
+
+```python
+return _marcar_leitura_do_detalhe(request, resposta, chamado, colaborador, gestor, followups)
+```
+
+```python
+return resposta
+```
+
+**R5 — `app/chamados/views.py:295`**
+
+```python
+'followups':     followups + followups_locais,
+```
+
+```python
+'followups':     followups,
+```
+
+**R6 — `app/chamados/views.py:291`**
+
+```python
+followups_locais = [] if gestor else list(local.followups.select_related('autor_user').order_by('criado_em'))
+```
+
+```python
+followups_locais = [] if gestor or ticket is None else list(local.followups.select_related('autor_user').order_by('criado_em'))
+```
+
+**R7 — `app/chamados/views.py:251`**
+
+```python
+lado='colaborador', pk__in=[fu.pk for fu in followups],
+```
+
+```python
+lado='colaborador',
+```
+
+A corrida insere a segunda nota imediatamente antes do escritor real, nos dois detalhes. `app/chamados/tests/test_chamado_interno_colab.py:398-417`
+
+**R8 — `app/chamados/services/nota.py:138`**
+
+```python
+return FollowupChamado.objects.filter(**filtro, **{campo + '__isnull': True}).update(
+```
+
+```python
+return FollowupChamado.objects.filter(**filtro).update(
+```
+
+**R9 — mutantes independentes**
+
+Sigilo dos internos — `app/chamados/services/janela_colab.py:52-53`
+
+```python
+return ChamadoColaborador.objects.filter(colaborador=colaborador).exclude(
+    modulo_origem__in=MODULOS_INTERNOS)
+```
+
+```python
+return ChamadoColaborador.objects.filter(colaborador=colaborador)
+```
+
+Titularidade — mesmo sítio.
+
+```python
+return ChamadoColaborador.objects.all().exclude(
+    modulo_origem__in=MODULOS_INTERNOS)
+```
+
+Guarda administrativa — `app/chamados/views.py:249`
+
+```python
+if request.method == 'GET' and resposta.status_code == 200 and not gestor:
+```
+
+```python
+if request.method == 'GET' and resposta.status_code == 200:
+```
+
+Guarda do GET — mesmo sítio.
+
+```python
+if resposta.status_code == 200 and not gestor:
+```
+
+Renderização anterior ao carimbo — `app/chamados/views.py:580-582`
+
+```python
+resposta = render(request, 'chamados/detalhe_local.html',
+                  montar_contexto_detalhe(request, chamado, gestor, followups))
+return _marcar_leitura_do_detalhe(request, resposta, chamado, colaborador, gestor, followups)
+```
+
+```python
+_marcar_leitura_do_detalhe(request, JsonResponse({}), chamado, colaborador, gestor, followups)
+return render(request, 'chamados/detalhe_local.html',
+              montar_contexto_detalhe(request, chamado, gestor, followups))
+```
+
+O teste R9 inclui falha de renderização, seis internos, outro titular, gestores, redirecionamento e POST isolado. `app/chamados/tests/test_chamado_interno_colab.py:437-484`
+
+## Testes vizinhos [nao verificado]
+
+Zero expectativas anteriores alteradas. A fixture `_criar` recebeu o argumento opcional `pk` para montar a colisão determinística. `app/chamados/tests/test_chamado_interno_colab.py:97`
+
+As novas expectativas derivam das frases do aval B **“abrir a conversa marca como lida”** e **“chamado com ticket e chamado encerrado, se contam e onde abrem”**. `app/docs/CORTES.md:2279`
+
+## Contagem do diff
+
+| Arquivo | Entradas | Saídas |
+|---|---:|---:|
+| `app/chamados/views.py` | 24 | 19 |
+| `app/templates/chamados/detalhe.html` | 5 | 1 |
+| `app/templates/chamados/partials/_meus_arquivados.html` | 1 | 1 |
+| **Produção** | **30/130** | **21/130** |
+| `app/chamados/tests/test_chamado_interno_colab.py` | 219 | 3 |
+| **Testes** | **219/230** | **3/230** | [nao verificado]
+
+Diff conferido com `git diff --check` e sintaxe Python conferida por AST. Resultado da suíte, RED antecedente, mutantes e APROVA-DIFF [nao verificado]. [nao verificado]
+
+**LEI-AKITA:** origem=`app/chamados/views.py:248`, testemunha=`chamados_do_colab` e `FollowupChamado`, RED=R1–R9, quem-mais-le=L1–L6, juízes novos=0, padrão=Single Source of Truth e Single Writer Principle. `CLAUDE.md:63`, `app/chamados/services/nota.py:132-139`
+
+**Perguntas de lei:** 0. `app/docs/CORTES.md:2279-2280`
 
 ## 27/12 16:33 · sessao c06a629b163c · ESCOPO-POR-BASE · verificador · origem=Code
 
@@ -1169,28 +1359,4 @@ LEI-AKITA: origem=app/templates/chamados/partials/_he_da_central.html:9, testemu
 
 Execução dos testes e verificação independente de produção [nao verificado]. Nenhum arquivo alterado. [nao verificado]
 
-## 27/12 16:00 · sessao 316130661397 · FOLHA-GESTAO-ETAPA-2 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir RED e mutantes | onde: app/folha/views_gestao.py:51
-
-- D-1. Dicionário inicial preserva a ordem aberto, página, pessoa. `app/folha/views_gestao.py:51-56`
-- D-2. `esta_aberto` concentra a comparação e alimenta os dois leitores. `app/folha/views_gestao.py:72-74`
-- D-3. Diff restrito aos dois trechos autorizados. `app/folha/views_gestao.py:51-74`
-
-**Medição estática**
-
-- Expressões do contrato: 1 linha acusada na BASE, 0 na cópia alterada. `app/chamados/tests/test_contract_status_literal.py:41-42`
-- Ocorrências de `.update(`: 2 → 0. `app/folha/views_gestao.py:51-74`
-- Diff: 4 entradas + 5 saídas = 9 linhas de produto, 0 de teste. `app/folha/views_gestao.py:51-74`
-
-**Mutantes para o Code**
-
-- Endereço perde o aberto: trocar `estado = {'aberto': aberto} if aberto else {}` por `estado = {}`. `app/folha/views_gestao.py:51`
-- Nenhum motivo abre: trocar `esta_aberto = m['chave'] == aberto` por `esta_aberto = False`. `app/folha/views_gestao.py:72`
-- Contrato volta ao vermelho: restaurar a leitura `m.get('aberto')` na condição de `destino`. `app/folha/views_gestao.py:74`
-
-Suíte, execução dos mutantes e comportamento em tela: [nao verificado]. [nao verificado]
-
-LEI-AKITA: origem=app/folha/views_gestao.py:51-74, testemunha=app/chamados/tests/test_contract_status_literal.py:41-42, RED=app/chamados/tests/test_contract_status_literal.py:50, quem-mais-le=app/templates/folha/_gestao_lista.html:17-24 e app/folha/tests/test_gestao_folha.py:593-641, juizes novos=0, padrao=Single Source of Truth.
-
-_7580 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7581 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
