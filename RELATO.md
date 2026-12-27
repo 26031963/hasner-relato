@@ -1,14 +1,18 @@
-PAREI: censo-GESTAO-DE-CAMPO-PAGINA-UNICA | espera Codex
+PAREI: censo-GESTAO-DE-CAMPO-PAGINA-UNICA | RESPONDIDA por brief corrigido (03:52) -- a recusa era de forma (interrogação na lista de respostas); CENSO fechado, construtor_l7 na fila de vaga
 
 PAREI: censo-GAVETA-CARREGA-UMA-VEZ-SO | RESPONDIDA por brief corrigido (03:44) -- a recusa era de forma (faltava a linha do escritor); CENSO fechado, construtor na fila de vaga
+AVISO: DISCO-VIGIA / em 75%, volume do Postgres de prod em 75% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 75% antes, 75% depois; detalhe na secao Disco do ESTADO
 
 PAREI: censo-FOLHA-GESTAO-ETAPA-2 | RESPONDIDA por brief corrigido (03:02) -- a recusa era de forma (texto no rotulo decisoes); CENSO fechado, construtor_a23 na fila de vaga
-AVISO: DISCO-VIGIA / em 75%, volume do Postgres de prod em 75% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 75% antes, 75% depois; detalhe na secao Disco do ESTADO
 
 RESPONDIDA por CENSO fechado (01:31 27/12, logs/RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER/construtor/brief.md): antes: espera do censo desta obra
 
-ESPERANDO: EC141-JORNADA-42H-1012-1110 na suite inteira da juncao, com a prova da sombra as 04:40; SMOKE e RECUSA no construtor | pid=2629391 | arquivo=logs/EC141-JORNADA-42H-1012-1110/junta_g1/inteira_b/r.rc
-AVISO: CLEAR devido desde 03:19
+AVISO AO RONALD (03:52 27/12): o estudo da matriz única (aval MATRIZ-UNICA-DA-RESOLVER-2712-0030, item (1)) está pronto, com uma pergunta só. A lista segue sem esperar a resposta.
+Medido em produção com a gaveta nova: abrir uma pessoa leva de 2,0 a 2,1 s (metade das vezes), com 993 a 1.042 consultas. Duas leituras gastam de 1,5 a 2,0 s disso: a de hora extra lê o cadastro e a folha de 895 pessoas para mostrar uma (0,9 a 1,4 s, app/ponto/services/gestao_he.py:429), e a do prazo das perguntas (0,6 s, app/chamados/services/raiox.py). Sem as duas sobram perto de 0,6 s, por conta, não por medida.
+PERGUNTA: (a) conserto primeiro essas duas leituras, meço, e o miolo só entra na tabela se a gaveta continuar acima de 1 s; ou (b) o miolo da gaveta já entra na tabela pronta, com as duas leituras consertadas junto. Recomendo (a): o alvo de 1 s cabe sem guardar segunda cópia do que a gaveta mostra, que teria 37 atos para manter em dia (o mapa contava 31). As duas opções mexem em leitura dentro de ponto/, que o aval de 00:15 deixou de fora, e nenhuma muda conta nem dinheiro. O estudo do Codex recomendava (b). Tudo em logs/CENTRAL-DE-ACAO-LISTA/gaveta_piscada/r.md.
+
+ESPERANDO: EC141-JORNADA-42H-1012-1110 na prova da sombra das 04:40 e na leitura final; SMOKE, GAVETA-CARREGA e GESTAO no construtor | pid=4133655 | arquivo=logs/EC141-JORNADA-42H-1012-1110/txt12_l2/prova_sombra/inteira/r.rc
+AVISO: CLEAR devido desde 03:53
 RESPONDIDA por Ronald (00:56 27/12, /clear feito e "segue", retomada pelo HANDOFF-SESSAO.md): antes: AVISO: CLEAR devido desde 23:56
 
 AVISO AO RONALD (21:54 26/12): o conserto do exame noturno ENCERROU sem subir, como o seu aval mandava. A releitura aprovou os dois primeiros consertos e bloqueou no prazo: a leitura das noites antigas nao tem corte proprio, e pela conta dela 421 s ali passariam dos 32 min; medido agora, as 94 noites guardadas se leem em 0,024 s. O codigo esta guardado, e o exame segue sem relatorio de madrugada.
@@ -19674,6 +19678,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**27/12 03:55:10 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:ff8caa59fa (462 car., na trilha privada)
+
 **27/12 03:51:27 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:b08458a9f5 (54 car., na trilha privada)
 
 **27/12 03:44:31 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:30e0a4de06 (51 car., na trilha privada)
@@ -24945,3 +24951,10 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 03:49 FOLHA-GESTAO-ETAPA-2 A2.3 em c49fedfe1, só testes; recorte com 38 defeitos dos três lotes, vizinhos e contratos largado (a23/r1)
 - 03:49 colhido GESTAO-DE-CAMPO-PAGINA-UNICA laco_v2/r.rc (03:49 rc=0): mesma classe nos dois laudos; B3 e B4 procedem
 - 03:49 DECIDIDO PELA LEI L-001: GESTAO-DE-CAMPO-PAGINA-UNICA continua, volta 2 de 2, trocando a releitura por pedaços por UMA unidade inteira da página, com a barra parada durante a gravação | contestavel
+- 03:52 colhido SMOKE-NAVEGADOR-NAO-FECHA r_cde/r1/r.rc (03:51 rc=1): 22 defeitos dos lotes 1c e 1d caem; o código dos lotes tinha 13 falhas do manifesto, consertadas no 1e, e 1 erro de prazo, que está no 1f
+- 03:52 GESTAO-DE-CAMPO-PAGINA-UNICA volta 2 de 2 em construtor_l7, na fila de vaga: a tela relida vira uma unidade só, parada durante a gravação
+- 03:52 CENTRAL-DE-ACAO-LISTA: estudo da matriz única no topo com a pergunta; a lista segue pelo lote 3b, que espera vaga
+- 03:54 SMOKE-NAVEGADOR-NAO-FECHA: recorte final dos lotes 1c a 1f montado em r_final, 28 defeitos aplicam no c5be9d55f; espera o commit do 1f
+- 03:55 colhido GAVETA-CARREGA-UMA-VEZ-SO construtor/r.rc (03:55 rc=0): entregue, em leitura
+- 03:56 colhido SMOKE-NAVEGADOR-NAO-FECHA construtor_l1f/r.rc (03:55 rc=0): lote 1f em cc0ff6791; a trava do Confirmar durante a conferência ficou, sem erro no console; recorte final com 32 defeitos dos lotes 1c a 1f no ar (r_final/r1)
+- 03:56 GAVETA-CARREGA-UMA-VEZ-SO em 7dc87dde7: o ouvinte de 27/08 sai inteiro; quatro percursos no navegador; recorte com o ouvinte de volta e mais dois defeitos no ar (r1)
