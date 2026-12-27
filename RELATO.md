@@ -4,7 +4,7 @@ RESPONDIDA por CENSO fechado (01:31 27/12, logs/RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER/
 
 ESPERANDO: CENTRAL-DE-ACAO-GAVETA no pouso, que abre a bateria depois do ensaio da madrugada; lote 3 da lista e etapa A2.1 da folha no construtor | pid=1610944 | arquivo=logs/CENTRAL-DE-ACAO-GAVETA/p23/pouso_v1/r.rc
 AVISO: DISCO-VIGIA / em 75%, volume do Postgres de prod em 75% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 75% antes, 75% depois; detalhe na secao Disco do ESTADO
-AVISO: CLEAR devido desde 02:49
+AVISO: CLEAR devido desde 03:19
 RESPONDIDA por Ronald (00:56 27/12, /clear feito e "segue", retomada pelo HANDOFF-SESSAO.md): antes: AVISO: CLEAR devido desde 23:56
 
 AVISO AO RONALD (21:54 26/12): o conserto do exame noturno ENCERROU sem subir, como o seu aval mandava. A releitura aprovou os dois primeiros consertos e bloqueou no prazo: a leitura das noites antigas nao tem corte proprio, e pela conta dela 421 s ali passariam dos 32 min; medido agora, as 94 noites guardadas se leem em 0,024 s. O codigo esta guardado, e o exame segue sem relatorio de madrugada.
@@ -24910,3 +24910,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 03:02 colhido FOLHA-GESTAO-ETAPA-2 a21/r1/r.rc (03:00 rc=1): os 16 defeitos plantados caem, mas três testes caem também no código certo; os defeitos 13 a 16, e todo defeito cuja única queda seja um desses três, ficam sem prova até o recorte refeito depois do construtor_a23
 - 03:02 correção da linha de 03:02 da FOLHA-GESTAO-ETAPA-2: em cinco dos seis testes a causa lida é do teste; no do download do TXT (test_R8) os casos sem veredito seguem [nao verificado], podem ser da tela; o pedido ao Codex foi corrigido antes de abrir
 - 03:07 FOLHA-GESTAO-ETAPA-2: recorte único da A2 montado em a23/r1 (37 defeitos dos dois lotes, todos aplicam sobre 867e5e00b); larga depois que o construtor_a23 entregar e o commit entrar em a23/sha.txt. GESTAO-DE-CAMPO-PAGINA-UNICA l6/r1 em curso: código certo verde e 8 de 14 defeitos pegos até 03:07
+- 03:14 colhido GESTAO-DE-CAMPO-PAGINA-UNICA l6/r1/r.rc (03:14 rc=0): 341 testes verdes no código certo; 13 defeitos plantados e o código antigo caem, todos no teste esperado; suíte inteira de 0ecce6890 largou na pista3 às 03:14, a releitura do verificador vem depois dela
+- 03:19 colhido FOLHA-GESTAO-ETAPA-2 a1/r1/r.rc (03:18 rc=1): 14 de 15 defeitos da A1 e o código antigo pegos; um sobreviveu (a troca de página pelo clique podia perder os filtros sem teste acusar) e entrou como item D7 do construtor_a23, com o defeito replantado em a23/r1 (38 agora); a queda de cura_folha é nome de módulo errado meu, coberta por a1/r1b
