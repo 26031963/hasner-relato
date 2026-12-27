@@ -1,7 +1,17 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 23:43** · publicado em **26/12/2026 23:43** (UTC-3)
+> Ultima resposta processada: **26/12/2026 23:54** · publicado em **26/12/2026 23:54** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 23:54 · sessao 918bc2d2f239 · CENTRAL-DE-ACAO-GAVETA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code rodar suite paralela e conferir mutante | onde: app/core/tests/test_smoke_resolver.py:296
+- `le()` guarda apenas o texto e devolve a resposta (linha 296).
+- `reabre()` chama `le()` diretamente (linha 311).
+- `navega()` usa `self.respostas` diretamente (linha 330).
+- Sintaxe conferida. Demais linhas e asserções preservadas.
+- Mutante: restaurar o armazenamento do objeto resposta e os leitores anteriores. RED e suíte [nao verificado]. [nao verificado]
+LEI-AKITA: origem=le:296, testemunha=navega:330, RED=queda anexada, quem-mais-le=reabre:311, juizes novos=0, padrao=n/a (instrumento).
 
 ## 26/12 23:43 · sessao 96be2d556767 · GESTAO-DE-CAMPO-PAGINA-UNICA · construtor · origem=Code
 
@@ -1054,20 +1064,4 @@ Nenhuma.
 
 - Registro dos avais das 22:30 e 22:35 na main, árvore efetivamente juntada e resultado do novo teste. [nao verificado] [nao verificado]
 
-## 26/12 22:40 · sessao 102dc9dc05e3 · GESTAO-DE-CAMPO-PAGINA-UNICA · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 5 | proximo: leitura adiantada apos volta do meio verde e vaga | onde: CLAUDE.md:150 [nao verificado]
-ITENS: 1 verde | 2 verde | 3 verde | 4 verde [nao verificado]
-
-**DIVERGENCIA:** nenhuma identificada.
-
-**OBSERVACAO**
-- (1) A «pre-verificacao de diff» está expressamente autorizada pelo CODEX item 2 (CLAUDE.md:329).
-- (2) A leitura paralela cabe no rito, respeitados as prioridades e o teto de vagas (CLAUDE.md:340, app/docs/CORTES.md:2361).
-- (3) Incorporar o bloqueio confirmado ao próximo lote respeita o RED primeiro e antecede a contagem das duas voltas do verificador (CLAUDE.md:22, app/docs/CORTES.md:2216). O conserto passa pela volta do meio (CLAUDE.md:150).
-- (4) B3 recusa triagem de papel `leitura` (bin/disjuntor.py:1705). O LACO compara colheitas de verificadores (CLAUDE.md:216-234). O ESTADO contabiliza a chamada como leitura (bin/codex_limite_estado.py:78).
-- Proibido e Pronto são compatíveis. O recibo final tem porta própria (bin/disjuntor.py:2637) e o PRE-VERIFICADOR obrigatório permanece integral (.claude/skills/cura-e-selos/SKILL.md:38-57).
-
-**NAO VERIFICADO:** registro do aval das 22:40 na cópia, commit aa98b377f, resultado da volta do meio e disponibilidade efetiva de vaga.
-
-_7263 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7264 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
