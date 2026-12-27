@@ -1,7 +1,286 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 05:24** · publicado em **27/12/2026 05:26** (UTC-3)
+> Ultima resposta processada: **27/12/2026 05:35** · publicado em **27/12/2026 05:37** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 05:35 · sessao cccd250dc718 · CENTRAL-DE-ACAO-LISTA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir REDs, mutantes e custo; opus verificar | onde: app/chamados/juizes.py:179
+
+## Decisões construídas
+
+- **E-1** — mapa de dias por colaborador, compartilhado pela fila e pelo enriquecimento, com duração de um pedido. `app/chamados/juizes.py:179`, `app/chamados/views_resolver.py:250`. Teste em `app/chamados/tests/test_resolver_lista_autoridades.py:77`.
+- **E-2** — sondagem, leitura seletiva do histórico e novo julgamento das perguntas dependentes de turnos. `app/chamados/juizes.py:2878`, `app/chamados/services/carga_pergunta_viva.py:163`. Testes nas linhas 112 e 146 de `test_resolver_lista_autoridades.py`.
+- **E-3** — primeiras rodadas agrupadas por mês, parâmetro `bloco` retirado. `app/chamados/juizes.py:2835`, `app/chamados/services/resolver_caso.py:365`. Teste em `test_resolver_lista_autoridades.py:175`.
+- **E-4** — diff restrito aos seis arquivos de `app/chamados/` indicados abaixo.
+
+A projeção de PK e colaborador usa `values_list` com tuples nomeadas explicitamente, preservando a compatibilidade com o dublê existente em `app/ponto/tests/dia_batida_c1_apoio.py:88`. Construção em `app/chamados/juizes.py:188`.
+
+## REDs esperados na BASE
+
+| Selo em `test_resolver_lista_autoridades.py` | Motivo esperado do RED |
+|---|---|
+| Linha 77 | Três chamadas ao juiz dos dias, contra duas esperadas, uma por pessoa. |
+| Linha 112 | O histórico recebe três colaboradores quando apenas um pediu turno. Também exige o veredito real da falta. |
+| Linha 146 | Histórico integral e histórico com corte provocam duas leituras das batidas, contra uma esperada. |
+| Linha 175 | Dois dias do mesmo mês abrem duas cargas, contra uma esperada. |
+
+Execução dos REDs [nao verificado].
+
+O selo existente da linha 53 passou a exigir exatamente duas avaliações da pergunta que alcança os turnos, conservando a verificação das perguntas dispensáveis. [nao verificado]
+
+## Mutantes para o Code plantar individualmente
+
+### 1. Aproveitar o veredito provisório
+
+`app/chamados/juizes.py:2882`
+
+Antes:
+
+```python
+            if vida.sondagem_turnos:
+                pediram.append(p)
+            else:
+                respostas[p.pk] = viva
+        vida.restringir_turnos({p.disputa.colaborador_id for p in pediram})
+        for p in pediram:
+            respostas[p.pk] = pergunta_viva(p, carga=vida, agora=agora)
+```
+
+Depois:
+
+```python
+            if vida.sondagem_turnos:
+                pediram.append(p)
+            respostas[p.pk] = viva
+        vida.restringir_turnos({p.disputa.colaborador_id for p in pediram})
+        for p in pediram:
+            pergunta_viva(p, carga=vida, agora=agora)
+```
+
+Selo esperado — linha 112, pergunta cuja falta morreu pelo turno completo.
+
+### 2. Ler o histórico do bloco inteiro
+
+`app/chamados/services/carga_pergunta_viva.py:166`
+
+Antes:
+
+```python
+            self._colabs = {cid: self._colabs[cid] for cid in ids}
+```
+
+Depois:
+
+```python
+            self._colabs = self._colabs.copy()
+```
+
+Selo esperado — linha 112, `pediram=1`.
+
+### 3. Ler somente a primeira pessoa que pediu
+
+Mesmo local.
+
+Antes:
+
+```python
+            self._colabs = {cid: self._colabs[cid] for cid in ids}
+```
+
+Depois:
+
+```python
+            self._colabs = {cid: self._colabs[cid] for cid in sorted(ids)[:1]}
+```
+
+Selo esperado — linha 112, `pediram=2`.
+
+### 4. Dar dia à batida retratada
+
+`app/chamados/juizes.py:188`
+
+Antes:
+
+```python
+    Identificada = namedtuple('Identificada', 'pk colaborador_id')
+    batidas = [Identificada(*linha) for linha in batidas_apuraveis(None)
+               .filter(colaborador_id__in=faltam).values_list('pk', 'colaborador_id')]
+    if batidas:
+        dias = dias_das_batidas_identificadas(batidas)
+        for b in batidas:
+            mapa[b.colaborador_id][b.pk] = dias[b.pk]
+```
+
+Depois:
+
+```python
+    from ponto.models import Batida
+    from ponto.turnos import data_local
+
+    Identificada = namedtuple('Identificada', 'pk colaborador_id timestamp')
+    batidas = [Identificada(*linha) for linha in Batida.objects
+               .filter(colaborador_id__in=faltam).values_list('pk', 'colaborador_id', 'timestamp')]
+    if batidas:
+        dias = dias_das_batidas_identificadas(batidas)
+        for b in batidas:
+            mapa[b.colaborador_id][b.pk] = dias[b.pk] or data_local(b.timestamp)
+```
+
+Selo esperado — linha 77, segundo pedido após retratação e referências sem dia.
+
+### 5. Deixar de ler colaboradores faltantes
+
+`app/chamados/juizes.py:187`
+
+Antes:
+
+```python
+    mapa.update({cid: {} for cid in faltam})
+```
+
+Depois:
+
+```python
+    mapa.update({cid: {} for cid in faltam})
+    if len(mapa) > len(faltam):
+        return
+```
+
+Selo esperado — linha 77, leitura e frase da segunda pessoa.
+
+### 6. Restaurar bloco diário
+
+`app/chamados/juizes.py:2870`
+
+Antes:
+
+```python
+        blocos.setdefault((p.data_evento.year, p.data_evento.month), []).append(p)
+```
+
+Depois:
+
+```python
+        blocos.setdefault(p.data_evento, []).append(p)
+```
+
+Selo esperado — linha 175, contagem de cargas nas duas primeiras rodadas.
+
+### 7. Guardar o mapa entre pedidos
+
+`app/chamados/views_resolver.py:250`
+
+Antes:
+
+```python
+    julgadas, dias_batidas = {}, {}
+```
+
+Depois:
+
+```python
+    julgadas, dias_batidas = {}, globals().setdefault('_dias_batidas_da_lista', {})
+```
+
+Selo esperado — linha 77, segundo pedido após retratação.
+
+### 8. Desrespeitar o corte temporal da testemunha
+
+`app/chamados/services/carga_pergunta_viva.py:181`
+
+Antes:
+
+```python
+                self._batidas_lidas[ate] = {cid: [b for b in bs if b.timestamp <= ate]
+                                          for cid, bs in self._batidas_lidas[None].items()}
+```
+
+Depois:
+
+```python
+                self._batidas_lidas[ate] = self._batidas_lidas[None]
+```
+
+Selo esperado — linha 146, saída posterior ao corte.
+
+Mutantes descritos para certificação pelo Code. Resultado da execução [nao verificado].
+
+## Contagem do diff
+
+| Arquivo | Adições | Remoções |
+|---|---:|---:|
+| `app/chamados/juizes.py:179` | 51 | 19 |
+| `app/chamados/services/carga_pergunta_viva.py:91` | 21 | 0 |
+| `app/chamados/services/resolver.py:82` | 4 | 4 |
+| `app/chamados/services/resolver_caso.py:358` | 9 | 11 |
+| `app/chamados/views_resolver.py:110` | 5 | 5 |
+| `app/chamados/tests/test_resolver_lista_autoridades.py:53` | 116 | 1 |
+
+**Código: 129 linhas de diff. Testes: 117 linhas de diff.** Dentro dos tetos. [nao verificado]
+
+## Conferência
+
+Sintaxe dos seis arquivos conferida por AST. `git diff --check` passou. [nao verificado]
+
+Suite, REDs, mutantes, selo RF4-7, paridade das 11.807 linhas e meta de 17,4 segundos [nao verificado]. [nao verificado]
+
+**LEI-AKITA** — padrao=Single Source of Truth. Autoridades preservadas em `app/ponto/turnos.py:3071`, `app/ponto/turnos.py:3367` e `app/chamados/juizes.py:960`.
+
+## 27/12 05:35 · sessao bda3ce3ac0cc · RELATO-ENXUTO-1212-1305 · construtor · origem=Code
+
+RESUMO: achado 1 | proximo: Code certificar RED-CERTO e Opus verificar | onde: app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:259
+
+### Decisões
+
+- C-1. Ambas as leituras usam `ler_relato` com histórico inteiro. Preservados os quatro nomes, o markup e os skips. Teste em `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:288`.
+- C-2. A porta AST reconhece o leitor comum e preserva os casos anteriores. Acrescentadas duas formas positivas e uma fixture negativa em `bin/tests/test_relato_guarda_pedido_de_patch.sh:232-254`.
+- C-3. Comparador e antivacuidade recebem o histórico completo. `bin/tests/test_relato_guarda_pedido_de_patch.sh:325-345`.
+- C-4. Cobertos pasta ausente, vazia, registro exclusivamente diário, retirada de token e erro de leitura. `bin/tests/test_relato_guarda_pedido_de_patch.sh:353-370`.
+
+### Universo antes e depois
+
+Censo estático executado nas duas versões. **1 leitor e 4 tokens em ambas**, pela descoberta dinâmica de `bin/tests/test_relato_guarda_pedido_de_patch.sh:277`.
+
+Leitor `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:243-265`.
+
+Tokens cobrados:
+
+- `abaixo_limite`
+- `autorizar_he_marcados`
+- `limite_decisao_rotulo`
+- `url_autorizar_marcados`
+
+Os quatro estão presentes no vivo da cópia. `app/docs/RELATO.md:7072,7186,7557,7027`.
+
+### RED na BASE
+
+O registro exclusivamente diário falha porque as leituras originais abrem somente `RELATO.md`. A porta AST original também deixa escapar a nova expressão de caminho com `Path`. `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:259` e `bin/tests/test_relato_guarda_pedido_de_patch.sh:133-139`. Execução do RED [nao verificado].
+
+### Defeitos a plantar
+
+| Defeito | Antes | Mutante | RED esperado |
+|---|---|---|---|
+| Ler somente o vivo | `return '\n'.join(''.join(linhas) for _, linhas, _ in ler_relato(caminho))` | `return io.open(caminho, encoding='utf-8').read()` | Registro exclusivamente diário. `bin/tests/test_relato_guarda_pedido_de_patch.sh:366` |
+| Esvaziar universo AST | `return _alcanca_o_vivo(ast.parse(src))` | `return False` | RED porta cega. `bin/tests/test_relato_guarda_pedido_de_patch.sh:232-269` |
+| Retirar token obrigatório | `for nome in (VAR, 'abaixo_limite', ROTULO):` | `for nome in (VAR, ROTULO):` | Ausência do `AssertionError` exigido. `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:260,302` |
+| Aceitar pasta ilegível | `return '\n'.join(''.join(linhas) for _, linhas, _ in ler_relato(caminho))` | Envolver esse retorno em `try`, acrescentando `except PermissionError: return ''` | Ausência do `PermissionError` exigido. `bin/tests/test_relato_guarda_pedido_de_patch.sh:370` |
+
+Mutantes e respectivos resultados [nao verificado].
+
+### Diff
+
+| Arquivo | Adições | Remoções |
+|---|---:|---:|
+| `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py` | 27 | 2 |
+| `bin/tests/test_relato_guarda_pedido_de_patch.sh` | 52 | 14 |
+| **Total** | **79** | **16** |
+
+Código produtivo: 0 linhas.
+
+Conferidos `git diff --check`, sintaxe Bash, sintaxe AST e censo estático. Suíte, RED executado e morte dos mutantes [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:259, testemunha=app/core/esteira_vigia.py:116-154, RED=app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:288, quem-mais-le=bin/tests/test_relato_guarda_pedido_de_patch.sh:277-370, juizes novos=0, padrao=Single Source of Truth
 
 ## 27/12 05:24 · sessao 64a9975e530a · RELATO-ENXUTO-1212-1305 · construtor · origem=Code
 
@@ -1442,85 +1721,4 @@ AST e `git diff --check` passaram. Suite e navegador [nao verificado]. [nao veri
 
 LEI-AKITA: origem=app/folha/tests/test_smoke_gestao_folha.py:597, testemunha=app/core/tests/test_smoke_chromium.py:93, RED=app/folha/tests/test_smoke_gestao_folha.py:607, quem-mais-le=SmokeGestaoFolhaTest e SmokeGestaoTxtTest, juizes novos=0, padrao=Single Source of Truth.
 
-## 27/12 04:51 · sessao da01b00784ff · SMOKE-NAVEGADOR-NAO-FECHA · construtor · origem=Code
-
-RESUMO: verde | proximo: Code certificar RED, mutantes e suite; opus verificar | onde: app/templates/ponto/partials/_troca_de_plantao.html:24
-
-- **H-1.** Causa localizada: `sr` incrementa `requestCount`, `_t` chama `Ne`, que apaga a contagem, e `lr` decrementa zero para −1, mantendo a trava. (`app/core/tests/vendor/htmx-1.9.10.min.js:1`, `app/templates/core/_drawer_generico.html:143-145`).
-- **H-2.** Fieldset `#troca-trava` envolve `#troca-conferencia`, com borda, margem e padding zerados. (`app/templates/ponto/partials/_troca_de_plantao.html:24,43`).
-- **H-3.** Comentário registra a regra e sua causa. (`app/templates/ponto/partials/_troca_de_plantao.html:3`).
-- **H-4.** Roteiro nas duas cascas ampliado para conferir trava, destrava, conferências simultâneas, envio, recusa e nova confirmação. Usa o prazo comum de 110 segundos. (`app/ponto/tests/test_o10d_troca_no_navegador.py:72,98-165,229,232`).
-- **H-5.** Selo `test_nenhum_alvo_por_id_e_tambem_area_travada` percorre os templates e cobra interseção vazia entre os IDs de alvo e trava. (`app/ponto/tests/test_o10d_troca_no_navegador.py:263-271`).
-
-### Mutantes para o RED-CERTO
-
-**1. Voltar a travar o próprio alvo** (`app/templates/ponto/partials/_troca_de_plantao.html:24`).
-
-Antes:
-```html
-hx-target="#troca-conferencia" hx-disabled-elt="#troca-trava"
-```
-Depois:
-```html
-hx-target="#troca-conferencia" hx-disabled-elt="#troca-conferencia"
-```
-
-RED esperado: interseção proibida no selo H-5. O roteiro também deve detectar a ausência de trava efetiva no botão. (`app/ponto/tests/test_o10d_troca_no_navegador.py:110,271`) [nao verificado].
-
-**2. Retirar a trava** (`app/templates/ponto/partials/_troca_de_plantao.html:24`).
-
-Antes:
-```html
-hx-target="#troca-conferencia" hx-disabled-elt="#troca-trava"
-```
-Depois:
-```html
-hx-target="#troca-conferencia"
-```
-
-RED esperado: «Confirmar deve ficar travado e não enviar pedido durante a nova conferência». (`app/ponto/tests/test_o10d_troca_no_navegador.py:110`) [nao verificado].
-
-**3. Travar somente o botão** (`app/templates/ponto/partials/_troca_de_plantao.html:24`).
-
-Antes:
-```html
-hx-disabled-elt="#troca-trava"
-```
-Depois:
-```html
-hx-disabled-elt="#troca-confirmar"
-```
-
-RED esperado: «Confirmar deve continuar travado com uma conferência pendente». (`app/ponto/tests/test_o10d_troca_no_navegador.py:131`) [nao verificado].
-
-**Validação:** AST Python e `git diff --check` passaram. Suite, navegador e mutantes aguardam certificação pelo Code [nao verificado]. [nao verificado]
-
-LEI-AKITA: origem=app/templates/ponto/partials/_troca_de_plantao.html:24, testemunha=app/core/tests/vendor/htmx-1.9.10.min.js:1, RED=app/ponto/tests/test_o10d_troca_no_navegador.py:232,263, quem-mais-le=app/core/tests/test_smoke_resolver_portas.py:1128,1185, juizes novos=0, padrao=Single Source of Truth.
-
-## 27/12 04:51 · sessao 095f8648006a · GESTAO-DE-CAMPO-PAGINA-UNICA · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir RED, mutante e suite; opus verificar | onde: app/templates/core/partials/_supervisores_linha.html:2
-
-- **C-1.** Causa confirmada. `guardarFoco` encontra a linha como lista (:279), chama `ondeEstaOFoco` (:284) e acessa o `dataset` de uma praça inexistente (`_supervisores_script.html:87`).
-- **C-2.** Quantidade renomeada para `data-total-postos` na origem e no único leitor (`_supervisores_linha.html:2`, `_supervisores_script.html:117`).
-- **C-3.** Censo completo. Escritores das listas em `_supervisores_quadros.html:61,77`. Leitores em `_supervisores_script.html:65,125,279,283,366,445,460` e `test_smoke_supervisao_campo.py:63,64,67,122,166,292,305,548,571,608,632,657,691,698,989,1089`.
-- **C-4.** O roteiro existente passou a exigir o foco no botão do supervisor Bruno após a releitura (`test_smoke_supervisao_campo.py:1039–1042,1077`). [nao verificado]
-- **C-5.** Selo do HTML entregue pelo servidor nas duas cascas exige exatamente as listas `dele` e `postos` (`test_smoke_supervisao_campo.py:1081–1090`).
-
-**Defeito e mutante**, em `_supervisores_linha.html:2`.
-
-Antes:
-```html
-data-postos="{{ carga.postos }}"
-```
-
-Depois:
-```html
-data-total-postos="{{ carga.postos }}"
-```
-
-Mutante a plantar: restaurar somente o trecho anterior. O selo `test_data_postos_identifica_so_as_duas_listas` deverá falhar pelo atributo excedente (`test_smoke_supervisao_campo.py:1089`). RED original registrado em `x_1_a_queda.txt:1`. Execução dos testes e do mutante pendente [nao verificado]. [nao verificado]
-
-LEI-AKITA: origem=app/templates/core/partials/_supervisores_linha.html:2, testemunha=app/templates/core/partials/_supervisores_script.html:117, RED=app/core/tests/test_smoke_supervisao_campo.py:979,1081, quem-mais-le=censo C-3, juizes novos=0, padrao=Single Source of Truth
-
-_7370 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7372 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
