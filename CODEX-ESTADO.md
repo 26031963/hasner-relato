@@ -1,7 +1,153 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 07:55** · publicado em **27/12/2026 07:56** (UTC-3)
+> Ultima resposta processada: **27/12/2026 07:59** · publicado em **27/12/2026 08:01** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 07:59 · sessao 78d452fa1337 · CENTRAL-DE-ACAO-LISTA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code certificar RED-CERTO, mutantes e suite | onde: app/templates/chamados/resolver.html:7
+
+### Decisões implementadas
+
+- **E-1.** Símbolo dentro de `#espera-resolver`, com aviso textual imediato e `aria-hidden` no complemento visual. `app/templates/chamados/resolver.html:55`
+- **E-2.** SVG inline, `currentColor`, `title` e tokens da casa. `app/templates/chamados/resolver.html:9,56`
+- **E-3.** Atraso de 300 ms e esmaecimento por CSS. `app/templates/chamados/resolver.html:14`
+- **E-4.** Centro da interseção visível, recalculado na rolagem e no redimensionamento. Centro da janela para lista vazia ou fora da área visível. `app/templates/chamados/partials/_js_resolver.html:23`
+- **E-5.** Movimento reduzido desliga a rotação. `app/templates/chamados/resolver.html:20`
+- **E-6.** Encerramento pelo indicador existente, inclusive em erro. `app/templates/chamados/partials/_js_resolver.html:44,185,192`
+- **E-7.** Abrangência das navegações explícitas pelo ciclo existente. `app/templates/chamados/partials/_js_resolver.html:128,199,216`
+- **T-1.** Horários posicionais passam a ser exibidos como “sem horário previsto”, preservando as marcações. `app/chamados/services/resolver.py:279`, `app/templates/chamados/partials/_resolver_pessoa.html:116`
+- **T-2.** Quantidade de batidas obtida pela autoridade do chamado. `app/chamados/services/resolver_caso.py:176`, `app/chamados/services/acoes_chamado.py:294`
+
+### REDs escritos
+
+Motivos esperados de falha na BASE, por leitura estática.
+
+| RED | Motivo |
+|---|---|
+| R1 | Ausência do símbolo, atraso e posicionamento. `app/core/tests/test_smoke_resolver_espera.py:63` |
+| R2 | Ausência do componente visual com atraso verificável. `app/core/tests/test_smoke_resolver_espera.py:84` |
+| R3 | Ausência do símbolo durante as duas falhas retidas. `app/core/tests/test_smoke_resolver_espera.py:101` |
+| R4 | Ausência do símbolo nas demais navegações. `app/core/tests/test_smoke_resolver_espera.py:117` |
+| R5 | Rótulos posicionais aparecem no campo previsto, inclusive em HE. `app/chamados/tests/test_resolver.py:539`, `app/chamados/tests/test_resolver_decide.py:621` |
+| R6 | Botão singular para chamado com oito batidas distintas. `app/chamados/tests/test_resolver_decide.py:81`, `app/core/tests/test_smoke_resolver_espera.py:148` |
+
+### Mutantes para o certificador
+
+**1. Tirar o desligamento** — `app/templates/chamados/partials/_js_resolver.html:44`
+
+Antes:
+
+```js
+indicador.hidden = !ativo;
+```
+
+Depois:
+
+```js
+if (ativo) indicador.hidden = false;
+```
+
+Cai R3, pela permanência do indicador após erro.
+
+**2. Zerar o atraso** — `app/templates/chamados/resolver.html:14`
+
+Antes:
+
+```css
+animation:resolver-espera-aparecer 0s .3s forwards;
+```
+
+Depois:
+
+```css
+animation:resolver-espera-aparecer 0s 0s forwards;
+```
+
+Caem R1 e R2, pela quebra da condição de atraso de 300 ms.
+
+**3. Centralizar na tabela inteira** — `app/templates/chamados/partials/_js_resolver.html:33`
+
+Antes:
+
+```js
+simbolo.style.top = (x1 < x2 && y1 < y2 && caixa.querySelector('[data-pessoa]') ?
+  (y1 + y2) / 2 : innerHeight / 2) - origem.top + 'px';
+```
+
+Depois:
+
+```js
+const tabela = caixa.querySelector('table').getBoundingClientRect();
+simbolo.style.top = (tabela.top + tabela.bottom) / 2 - origem.top + 'px';
+```
+
+Cai R1, pela geometria incorreta.
+
+**4. Retirar o recálculo na rolagem** — `app/templates/chamados/partials/_js_resolver.html:36`
+
+Antes:
+
+```js
+window.addEventListener('scroll', posicionarEspera, true);
+```
+
+Depois: remover essa linha.
+
+Cai R1, pelo centro incorreto depois de rolar e cortar a caixa pela janela.
+
+**5. Contar ocorrências repetidas** — `app/chamados/services/resolver_caso.py:176`
+
+Antes:
+
+```python
+quantidade = len(acoes_chamado._batidas_do_chamado(chamado))
+```
+
+Depois:
+
+```python
+quantidade = 1 + len((chamado.contexto_json or {}).get('ocorrencias') or [])
+```
+
+Cai R6, pela quantidade incorreta.
+
+**6. Exibir o rótulo posicional** — `app/chamados/services/resolver.py:283`
+
+Antes:
+
+```python
+'previsto': c['hora_prevista'] if _tem_hora(c['hora_prevista']) else '',
+```
+
+Depois:
+
+```python
+'previsto': c['hora_prevista'],
+```
+
+Cai R5, inclusive na prova de HE.
+
+### Diff e verificações
+
+- Código: **45 adições, 4 remoções**, total de 49 linhas de diff.
+- Testes: **220 adições**. [nao verificado]
+- Oito arquivos alterados, incluindo o smoke novo. Dentro dos tetos e da lista autorizada.
+- `git diff --check` passou. AST dos cinco arquivos Python passou. [nao verificado]
+- BASE confirmada em `c3c727e95a904ca64059f86c3196efcdc801af0e`.
+
+### Quem mais lê
+
+- Relógio: a gaveta e o enriquecimento das pontas de HE. `app/templates/chamados/partials/_resolver_pessoa.html:114`, `app/chamados/services/resolver_he.py:69`.
+- Rótulo GPS: os formulários da gaveta e os testes de decisão. `app/templates/chamados/partials/_resolver_pessoa.html:147`, `app/chamados/tests/test_resolver_decide.py:519`. O texto do fio legado tem escritor próprio em `app/templates/chamados/partials/modal_fio.html:559`.
+
+A referência efetiva do predicado horário é `app/ponto/propositor.py:24`. A materialização possui conversor local em `app/chamados/services/materializacao.py:561`. Reutilizei `_tem_hora`.
+
+### Pendente de certificação
+
+REDs, mutantes, suite e navegador [nao verificado], por restrição expressa do brief. Verificação sintática JavaScript [nao verificado], por ausência de Node no ambiente. Registro da espera futura na etapa 3 da Central e na gaveta comum cabe à sessão, conforme aval x_1. [nao verificado]
+
+**LEI-AKITA:** origem=app/templates/chamados/partials/_js_resolver.html:39, testemunha=app/ponto/propositor.py:24 e app/chamados/services/acoes_chamado.py:294, RED=R1–R6 acima, quem-mais-le=app/chamados/services/resolver_he.py:69 e app/templates/chamados/partials/_resolver_pessoa.html:114, juizes novos=0, padrao=Single Source of Truth.
 
 ## 27/12 07:55 · sessao 6698afa1be2b · COPILOTO-CONVERSA-POR-SESSAO · verificador · origem=Code
 
@@ -1761,50 +1907,4 @@ Queda esperada em A-R2. `test_selo_gestao_he_leitura_individual.py:138-164`
 
 LEI-AKITA: origem=app/ponto/services/gestao_he.py:291-293,428-435, testemunha=app/ponto/services/he_pendente_lavrado.py:313-319 e app/ponto/services/dia_pago.py:836-914, RED=app/ponto/tests/test_selo_gestao_he_leitura_individual.py:124,138, quem-mais-le=app/chamados/services/resolver.py:68 e app/chamados/services/resolver_he.py:32 e app/ponto/views.py:600,671,817,966, juizes novos=0, padrao=Single Source of Truth.
 
-## 27/12 07:39 · sessao 03c2cdf82f5a · RETRATO-PDF-CORTA-POR-QUE · verificador · origem=Code
-
-RESUMO: vermelho | divergencias 1 | observacoes 12 | proximo: corrigir Proibido no chat; seguir censo | onde: app/relatorios/pdf_base.py:164
-ITENS: 1 verde | 2 verde | 3 verde | 4 verde | prova vermelho | vez verde [nao verificado]
-
-### DIVERGENCIA
-
-- **D1 — Proibido × PROVA.** «Gravar qualquer dado» impede literalmente a emissão auditável exigida pelos testes. A porta grava `RegistroPDFAuditavel` em toda emissão, inclusive na sombra. O PRINCIPIO bloqueia regressões. Correção mínima: «Proibido gravar dados de negócio; preservar o registro auditável normal da emissão». `app/relatorios/pdf_base.py:95` · `app/folha/tests/test_retrato_pdf.py:105` · `CLAUDE.md:167`
-
-### OBSERVACAO
-
-1. **Reabertura.** A obra está arquivada como FEITA. O aval autoriza reabertura, BACKLOG aberto e PROXIMO.md. Registrar também o corte, o prompt e o DESPACHO no RELATO, preservando a história anterior. `app/docs/BACKLOG.md:2213` · `app/docs/CORTES.md:936` · `CLAUDE.md:322-327`
-
-2. **Item 1 — largura.** A4 paisagem, 297 mm menos duas margens de 8 mm = 281 mm nominais. A tabela atual soma 264 mm. Sobram 17 mm antes dos paddings da área interna. Pode-se ampliar Depende de usando essa folga. Se insuficiente, redistribuir as demais larguras, cuja escolha ficou para o construtor. `app/relatorios/pdf_base.py:153-155` · `app/folha/views_retrato.py:488` · anexo `x_3`, linha 494.
-
-3. **Dois donos.** O juiz já fornece rótulos com contagem separados por `\n`. A string simples aceita essa quebra explícita, preservando a cor do LED. Medir o maior segmento individual, inclusive com o vocabulário da Gestão. A hora permanece na obra própria. `app/folha/retrato_folha.py:640-646` · `app/folha/retrato_folha.py:679-680` · `app/docs/BACKLOG.md:1713`
-
-4. **Item 2.** Férias já carrega `colaborador__posto` por `select_related`. Usar `posto.nome` evita a empresa acrescentada por `Posto.__str__`. As cores das linhas vivem em `row_styles`, vermelho `#c0392b` e âmbar `#b9770e`. Na HE, TOTAL recebe Helvetica-Bold pela última linha do `TableStyle`. `app/relatorios/services.py:314,343-353` · `app/colaboradores/models.py:276-277` · `app/ponto/views.py:862-872`
-
-5. **Item 3.** Três chamadas a `tabela`: Top Faltosos, Melhores Scores e Férias Vencidas. Todas recebem nome e empresa inteiros, sem truncamento prévio. O limite de registros das consultas deve permanecer. A tabela de KPIs é independente e soma 210 mm para uma página com 180 mm nominais úteis. `app/inteligencia/views.py:541-553,593,614-632`
-
-6. **Item 4 — inventário estático.** Encontrei 14 arquivos de produção que instanciam `Table`, distribuídos conforme o aval abaixo. A conferência dimensional de cada célula fica para o censo. `app/relatorios/views.py:1465` · `app/core/relatorio_pdf.py:86`
-
-   - **Cinco PDFs da fatia:** retrato (`app/folha/views_retrato.py:487`), férias (`app/relatorios/services.py:356`), HE (`app/ponto/views.py:865`), inteligência (`app/inteligencia/views.py:577`) e histórico de chamados, suas duas tabelas superiores (`app/relatorios/pdf_chamados.py:72,91`). Os cortes de assunto, descrição e mensagem deste último ficam no BACKLOG. `app/relatorios/pdf_chamados.py:118-148`
-   - **Somente BACKLOG:** espelho (`app/relatorios/pdf_espelho.py:427,715`), PDF do TXT (`app/folha/pdf_export.py:219,246,266`) e seleção de holerites, que delega ao gerador compartilhado (`app/holerite/views.py:1038` · `app/core/relatorio_pdf.py:86`).
-   - **Não citados:** propostas de escala (`app/escala/proposta_pdf.py:139`), cadastro × realidade (`app/escala/services/cadastro_realidade.py:1502`), validação do export (`app/folha/validacao_pdf.py:121`), retidos (`app/folha/retidos_pdf.py:106`), furos (`app/relatorios/furos_pdf.py:70,114`) e relatório de colaboradores (`app/relatorios/views.py:1465`).
-   - O gerador compartilhado do holerite também atende Gestão de Campo. Censar esse consumidor; eventual cura adicional exige destino conforme o escopo literal. `app/core/views_painel_campo.py:159` · `CLAUDE.md:28-29`
-
-7. **Reuso.** Já existem `_p_txt` e `_p`, locais a `_pdf_colaboradores`, com escape de `&`, `<`, `>` e retorno de `Paragraph`. O gerador comum também usa `Paragraph(escape(...))`. Duas implementações seriam duplicação de apresentação; a regra de autoridade incide sobre derivação de negócio. O aval pede expressamente reutilização. `app/relatorios/views.py:1456-1460` · `app/core/relatorio_pdf.py:80` · `app/docs/GLOSSARIO.md:26`
-
-8. **Sombra.** Nome e CPF do colaborador são mascarados por PK. O nome do posto está expressamente isento como estabelecimento. A imagem pode mostrar o posto verdadeiro com a pessoa mascarada. O laudo também deve preservar a máscara e omitir dados pessoais identificáveis. `bin/sombra_mascara.py:65-69` · `bin/sombra_regras_pessoais.py:193-198` · `CLAUDE.md:159`
-
-9. **Caso de origem e prova.** Completar o identificador mascarado e a competência no PRONTO antes da construção, indicando dia inaplicável ao caso de lista. O RED dimensional, os contraexemplos e a imagem devem integrar o laudo. `CLAUDE.md:21-22,46-49` · `app/docs/CORTES.md:891`
-
-10. **Auditoria.** A mudança visual altera os bytes canônicos e consequentemente o SHA-256 da nova emissão, registrado e impresso no rodapé. A emissão cria registro novo. Os anteriores não são reescritos por essa porta. `app/relatorios/pdf_base.py:159-186`
-
-11. **Dinheiro e exportada.** Nenhuma relavratura ou regeneração de retidos, espelho, holerite ou TXT decorre dessa cura visual. O PDF de retidos é gerado pela porta própria sob demanda, e o PDF do TXT lê o conteúdo gravado. `app/folha/views.py:860-902` · `.claude/skills/dinheiro-e-exportacao/SKILL.md:30-33` · `app/docs/LEIS.md:144`
-
-12. **VEZ e rito.** A ordem expressa é compatível com construção encadeada, vaga livre e pouso em comboio certificado. Reabrir somente após encerrar a construção que toca o mesmo arquivo. Comboio segue os limites de 30 minutos, certificação da mesma árvore e deploy imediato. Mão única dispara por `app/folha/views_retrato.py` e `app/ponto/views.py`; o restante do rito permanece devido, inclusive padrão nomeado, censo, mutantes e opus final. `.claude/skills/raias-e-pouso/SKILL.md:36-49` · `bin/mao_unica.py:26-27,233-248` · `CLAUDE.md:65-69,176-178`
-
-### NAO VERIFICADO
-
-- Identidade raspada, competência e presença efetiva do caso de origem na sombra. Quantidade de nomes/postos excedentes e confirmação de que o posto cabe em duas linhas. [nao verificado]
-- Commit da parte A `7c6f90bd4`, coincidência integral com o anexo, estado das vagas e avais TABELA-PRONTA-JA e RESOLVER-ESPERA-VISIVEL de 27/12. [nao verificado]
-- Execução dos testes, renderização, impacto efetivo zero e publicações anteriores. [nao verificado] [nao verificado]
-
-_7433 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7434 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

@@ -19682,6 +19682,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**27/12 07:59:16 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:a6442095cd (987 car., na trilha privada)
+
 **27/12 07:44:53 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:72158276b0 (50 car., na trilha privada)
 
 **27/12 07:26:59 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:6fbbf5d3c3 (2158 car., na trilha privada)
@@ -25242,3 +25244,12 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 07:55 colhido RETRATO-PDF-CORTA-POR-QUE logs/RETRATO-PDF-CORTA-POR-QUE/censo/r.rc (07:55 rc=0): censo e pedido de construcao entregues; em leitura.
 - 07:55 colhido GESTAO-DE-CAMPO-PAGINA-UNICA logs/GESTAO-DE-CAMPO-PAGINA-UNICA/contrato_f2/r.rc (07:55 rc=0): contrato da gaveta do supervisor verde; em leitura.
 - 07:55 colhido COPILOTO-CONVERSA-POR-SESSAO logs/COPILOTO-CONVERSA-POR-SESSAO/l1/verif/r.rc (07:55 rc=0): o verificador bloqueia 5, fila 2; em triagem.
+- 07:57 COPILOTO, triagem do verificador: 3 dos 5 procedentes (a porta aceita historico sem conferir a origem; a aba velha segue mostrando a conversa; sair nao apaga o guardado), 1 na fila e 1 descartado, motivo de cada um em l1/verif/triagem.md. Volta 1 de 2 na fila de vaga; a RECUSA-DO-ADMIN segue esperando esta no ar.
+- 07:57 colhido GESTAO-DE-CAMPO-PAGINA-UNICA logs/GESTAO-DE-CAMPO-PAGINA-UNICA/l7f/r1/r.rc (07:56 rc=0): recorte e defeitos plantados verdes em daa3a2ab7; suite inteira e verificador seguem.
+- 07:57 colhido GAVETA-CARREGA-UMA-VEZ-SO logs/GAVETA-CARREGA-UMA-VEZ-SO/j2/r1/r.rc (07:57 rc=0): recorte e defeitos plantados verdes em 4c13851b3; suite inteira e verificador seguem.
+- 07:58 PDF, censo do item (4) do aval 0745: 14 arquivos de producao montam 27 tabelas em PDF. Entram nesta fatia: retrato da folha, ferias, gestao de HE, inteligencia (tres listas) e as duas tabelas do alto do historico de chamados. Ficam na PDF-QUEBRA-LINHA-DEPOIS: espelho, PDF do TXT, retidos, validacao, propostas de escala, cadastro x realidade, furos, colaboradores, gerador comum e o resumo da inteligencia (210 mm em folha de 180).
+- 07:58 GESTAO-DE-CAMPO-PAGINA-UNICA-F2: contrato entregue, 0 perguntas; 17 arquivos, uma leitura nova (GET) e nenhuma gravacao nova; construtor espera a leitura do verificador da pagina unica (l7f/verif).
+- 07:59 colhido CENTRAL-DE-ACAO-LISTA logs/CENTRAL-DE-ACAO-LISTA/construtor_espera/r.rc (07:59 rc=0): simbolo de espera e os dois textos da gaveta; diff em leitura.
+- 07:59 PUXADA COPILOTO-CONVERSA-POR-SESSAO (volta 1) -> vaga 2, 07:59.
+- 08:00 LISTA, espera visivel gravada em 72311e763 (ruff limpo) e juntada a lista em 153737fff; recorte com 6 defeitos na fila da pista (espera/r1). Se estiver verde quando o commit novo da SMOKE entrar na lista, vai na mesma arvore e na mesma suite; se nao, a lista nao espera.
+- 08:01 PAINEL: o recorte prendia uma vaga da pista desde 07:26 com o app ponto inteiro em um processo so (erro meu na montagem; a suite inteira cobre o app). Cancelado por mim e refeito em l1b/ sem ele, com os vizinhos ja verdes (437) aproveitados.
