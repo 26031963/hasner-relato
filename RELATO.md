@@ -1,7 +1,7 @@
 AVISO AO RONALD (10:33 27/12): a obra que separa a conversa do copiloto por conta ENCERROU sem subir. As duas voltas acabaram, e a terceira leitura ainda achou 6 problemas, dois deles criados pelo próprio conserto (apagar a conversa de quem está usando e perder resposta já recebida). Hoje continua como sempre foi: no mesmo navegador, a conversa de uma conta aparece para a conta que entrar depois. Em 8 dias foram 7 perguntas, de 4 contas, e só 1 delas usa navegador que outra conta também usa. Até lá, quem divide o computador deve encerrar a conversa pelo ícone antes de sair. O código está guardado; reabrir só com um corte seu.
-AVISO: DISCO-VIGIA / em 78%, volume do Postgres de prod em 78% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 78% antes, 78% depois; detalhe na secao Disco do ESTADO
 
 RESPONDIDA por CAMPO-SOBE-ASSIM-2712-1045 (10:45, opcao (a): a página sobe assim e os dois achados vão para a F2): antes: PAREI: ! GESTAO-DE-CAMPO-PAGINA-UNICA | espera Ronald -- a leitura da volta 3 de 3 (7dcff4892) diz que os seus dois casos, com a gaveta do posto fechada, estão curados, e que sobra o mesmo efeito quando se troca de gaveta sem fechar. O corte CAMPO-VOLTA-CURTA-2712-0915, item (2), manda voltar a você. (1) Trocar o supervisor e, só pelo teclado, abrir o Histórico por trás da gaveta antes de a gravação terminar: ele fica com a contagem de antes até reabrir. (2) Digitar na busca de Adicionar e, em menos de 250 ms, voltar para Equipe e abrir uma pessoa: um erro no console, sem efeito na tela. Nada se grava errado nos dois. Código em refs/rescaldo/gestao-campo-l8b; a prova com os defeitos está rodando. Opções: (a) sobe assim, e os dois viram item da GESTAO-DE-CAMPO-PAGINA-UNICA-F2, que abre em seguida e mexe nas mesmas gavetas; (b) mais uma volta curta, só os dois; (c) encerra. Recomendo (a). A F2 espera a mesma resposta.
+AVISO: DISCO-VIGIA / em 78%, volume do Postgres de prod em 78% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 78% antes, 78% depois; detalhe na secao Disco do ESTADO
 
 RESPONDIDA por clear_auto (10:23 27/12, clear feito, fila retomada pelo HANDOFF-SESSAO.md): antes: PAREI: ! CLEAR | espera Ronald
 
@@ -19701,6 +19701,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**27/12 10:50:47 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:c01a1d0989 (268 car., na trilha privada)
+
 **27/12 10:41:10 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:354398c2da (5304 car., na trilha privada)
 
 **27/12 10:23:30 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:4060b4c22b (253 car., na trilha privada)
@@ -25486,3 +25488,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 10:47 colhido PAINEL-APROVA-COM-CONFIRMACAO v2/prova_t1/r.rc (10:46 rc=0): com a confirmação lida do banco, os 4 testes passam. O vermelho era do teste, não da tela. DESPACHO PAINEL-APROVA-COM-CONFIRMACAO: acerto só de teste -> Codex construtor (construtor_t1), na fila de vaga.
 - 10:47 superado PAINEL-APROVA-COM-CONFIRMACAO v2/verif/r.rc (10:47 rc=9): leitura parada antes de começar, porque lia b2f9f7a6c, o commit sem o acerto; volta sobre o commit novo.
 - 10:47 GESTAO-DE-CAMPO-PAGINA-UNICA-F2: construtor na fila, sobre 45d8f85dd, com os dois itens do corte CAMPO-SOBE-ASSIM-2712-1045 e os dois incômodos da leitura da página. Só abre com o corte conferido verde e depois que a LISTA-F2 pegar vaga.
+- 10:50 GESTAO-DE-CAMPO-PAGINA-UNICA: junção 70ed149a2 (refs/rescaldo/gestao-campo-j1) sobre a SMOKE e o prazo, sem conflito. A página nasceu em cima da SMOKE, então sobe depois dela. Suíte inteira em j1/volta. DESPACHO GESTAO-DE-CAMPO-PAGINA-UNICA: leitura final da junção -> opus verificador (final/laudo_j1.md).
+- 10:50 GESTAO-DE-CAMPO-PAGINA-UNICA: quatro cópias antigas removidas (LIMPEZA-3), limpas, com ref e sem processo; ficam a do recorte e a da junção.
