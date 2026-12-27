@@ -1,7 +1,7 @@
 DESENHO FOLHA-GESTAO-ETAPA-2: lei=juiz unico pergunta=a reprovacao de 12:25, so por um teste ja consertado, ainda segura a parte A que a leitura final nova aprovou na arvore 1017fc395? nao, liberada app/ponto/tests/test_razao_sobra_c6_txt_sem_banco.py:14 -- aval SIM-PARA-TODOS-2712-1501
 DESENHO CENTRAL-DE-ACAO-LISTA-F2: lei=escritor unico pergunta=a reprovacao de 13:35, so porque faltava a medida na sombra, ainda segura a tabela pronta que a leitura final nova aprovou na arvore b0c3164da, com a medida igual? nao, liberada app/docs/CORTES.md:2492 -- aval SIM-PARA-TODOS-2712-1501
 AVISO: DISCO-VIGIA / em 79%, volume do Postgres de prod em 79% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 79% antes, 79% depois; detalhe na secao Disco do ESTADO
-ESPERANDO: terceiro comboio, refeito, Folha, tabela pronta, gaveta de postos e Copiloto (FOLHA-GESTAO-ETAPA-2/c4): suíte e leituras finais, depois bateria de selos, depois o pouso | pid=2189964
+ESPERANDO: terceiro comboio, com a Folha acertada, Folha, tabela pronta, gaveta de postos e Copiloto (FOLHA-GESTAO-ETAPA-2/c5): suíte e leitura final da Folha, depois bateria de selos, depois o pouso | pid=2232079
 
 AVISO: CLEAR devido desde 15:33
 
@@ -25832,3 +25832,20 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 15:58 MEDIDA CENTRAL-DE-ACAO-LISTA-F3 bloco 2, código certo: tabela 128 testes com 10 vermelhos, contratos 148 com 10, vizinhos 1.239 com 27 (os grupos se repetem entre si). O laço só tinha lido quatro causas. Os defeitos plantados que faltavam foram parados por mim, para dar a pista ao comboio.
 - 15:58 LIÇÃO: os vizinhos rodam antes da leitura, não junto. O bloco 2 foi à leitura duas vezes sem eu saber que quebrava os testes da tabela.
 - 15:58 superado CENTRAL-DE-ACAO-LISTA-F3 r_b2v/r.rc (15:58 rc=9) parado por mim, volta encerrada.
+- 16:06 RETOMA-VAGA e COLHE-AUTO: colhido tudo; duas vagas de construtor em uso ou com obra armada, espera única rearmada.
+- 16:06 LEITURA FINAL FOLHA-GESTAO-ETAPA-2 (laudo_j3, 15:59): REPROVADO, bloqueia 1: uma das três linhas do acerto ainda casava com o contrato, agora pelo parêntese. O construtor disse que as três estavam curadas e eu conferi só lendo. Parei as provas de c4 no ato.
+- 16:06 superado FOLHA-GESTAO-ETAPA-2 c4/r1/r.rc (16:00 rc=9) parado por mim, árvore errada.
+- 16:06 superado FOLHA-GESTAO-ETAPA-2 c4/r2/r.rc (15:59 rc=9) parado por mim, árvore errada.
+- 16:06 superado FOLHA-GESTAO-ETAPA-2 c4/host/r.rc (16:00 rc=9) parado por mim, árvore errada.
+- 16:06 colhido FOLHA-GESTAO-ETAPA-2 construtor_c5/r.rc (16:01 rc=0) conserto de 9 linhas (teto 12), commit 66dcfd71c. Os quatro contratos de fonte rodaram antes das provas, 63 testes verdes, na Folha e na árvore de cima.
+- 16:06 LEITURA FINAL CENTRAL-DE-ACAO-LISTA-F2 (laudo_j9, 16:03): APROVADO, bloqueia 0. O diff dela é idêntico na árvore nova, byte a byte, então a aprovação vale (modo diff do pouso).
+- 16:06 DESPACHO FOLHA-GESTAO-ETAPA-2: comboio de novo (c5), topo a18350545: suíte, recorte e cinco defeitos -> pista; bateria -> VM; leitura final nova da Folha -> verificador opus (laudo_j4).
+- 16:06 colhido ESCOPO-POR-BASE construtor_f1v1/r.rc (15:57 rc=0) volta 1 de 2: 45 linhas de produto (teto 45) e 163 de teste (teto 170), commit 7f39f04b7.
+- 16:06 DESPACHO ESCOPO-POR-BASE: código certo e 33 defeitos -> pista (r_f1v1); segunda leitura -> Codex (verif_f1v1), que só abre com o código certo verde.
+- 16:06 PUXADA HE-GAVETA-CABECALHO-LEGIVEL -> Codex construtor (construtor_v1): esperava a gaveta e a Lista, as duas no ar.
+- 16:06 PUXADA CHAMADOS-NAO-LIDO-FORA-DA-TELA -> Codex leitura escreve o pedido do passo 1 (pedido_v1). O construtor espera a tabela pronta no ar, porque as duas levam migration de chamados.
+- 16:06 Seguram só a própria obra: CENTRAL-DE-ACAO-LISTA-F3 e COPILOTO-CONVERSA-POR-SESSAO (! do Ronald), GESTAO-DE-CAMPO-CELULAR (teste do Fernando), DIA-DA-BATIDA-JUIZ-UNICO (TXT da 12), RESOLVER-F1 (smoke).
+- 16:06 superado FOLHA-GESTAO-ETAPA-2 c4/volta/r.rc (16:06 rc=9) suíte da árvore errada, cancelada por mim para a nova não esperar.
+- 16:06 colhido TXT-RESCISAO-DOMINIO r_b1a/r.rc (16:06 rc=0) lote B1a verde: 1.623 testes da folha, 107 de contratos e os 7 defeitos plantados caíram. O lote B1b abriu no construtor (construtor_b1b).
+- 16:08 LEITURA FINAL FOLHA-GESTAO-ETAPA-2 (laudo_j4, 16:08): APROVADO, bloqueia 0, na árvore d18f445e8. A mensagem do pouso dizia "24 defeitos, todos pegos"; foram 23 e um substituto, corrigido.
+- 16:08 Quatro junções fechadas (topo f9e4cd0ce, mesma árvore da foto em prova) e pouso c5 largado: espera suíte, recorte, defeitos, bateria e a prova da gaveta. Sem a palavra do Ronald, o Copiloto fica de fora e as outras três sobem.
