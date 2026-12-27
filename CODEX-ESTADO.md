@@ -1,7 +1,70 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 11:35** · publicado em **27/12/2026 11:34** (UTC-3)
+> Ultima resposta processada: **27/12/2026 11:36** · publicado em **27/12/2026 11:36** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 11:36 · sessao 1f026871eb1a · CENTRAL-DE-ACAO-LISTA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir teste e mutante | onde: app/chamados/tests/test_resolver_lista.py:260
+
+- **T-1:** Resposta de 25/12 gravada após a partição, mantendo `('Não', 1)` (`test_resolver_lista.py:273–283`).
+- **T-2:** Gravação única, confirmada pelos dois `assertTrue` (`test_resolver_lista.py:274–282`).
+- **T-3:** Conversa e conferências finais preservadas (`test_resolver_lista.py:284–292`).
+
+**Diff:** 15 adições e 4 remoções. `git diff --check` limpo.
+
+**RED:** O anexo x_1 confirma a falha na BASE. O mutante `DecisaoPergunta.composta(p)` em `resolver.py:195` elimina o corte temporal (`chamados/models.py:5056`), fazendo a expectativa de 24/12 receber `('Sim', 0)`.
+
+Execução do teste corrigido e morte do mutante [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=test_resolver_lista.py:260, testemunha=resolver.py:195, RED=test_resolver_lista.py:283, quem-mais-le=views_resolver.py:268 e resolver.py:269, juizes novos=0, padrao=Single Source of Truth.
+
+## 27/12 11:35 · sessao b6398d4fb1cc · FOLHA-GESTAO-ETAPA-2 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED-CERTO, recortes, mutantes e suíte inteira | onde: app/templates/folha/gestao.html:28
+
+- **D1.** Recarga integral no histórico da Folha. R15 e R8 adaptados para navegações de documento. `app/templates/folha/gestao.html:28` e `app/folha/tests/test_smoke_gestao_folha.py:413,1069`.
+- **D2.** Datas focadas recebem os valores normalizados. A busca pode ser repetida após recusa. `app/templates/folha/gestao.html:29,64`.
+- **D3.** Guarda da resposta antiga preservada e cobrada diretamente pelo evento cancelável. `app/folha/tests/test_smoke_gestao_folha.py:781,838`.
+- **D4.** Apuração com propagação de falha, savepoint, registro da exceção e recusa integral do TXT. `app/folha/views.py:257-264`.
+- **D5.** Fixture exige `propagar_falha=True`. Import novo no topo. `app/folha/tests/test_gestao_txt.py:187` e `app/folha/views.py:1`.
+
+### Defeitos a plantar
+
+| RED | Trecho antes | Trecho depois |
+|---|---|---|
+| D1 · R15 | `htmx.config.refreshOnHistoryMiss = true;` | `htmx.config.refreshOnHistoryMiss = false;` |
+| D1 · R8 | `if (window.gestaoFolhaInstalada) return;` | Remover a linha. |
+| D2 · R16 datas | `if (campo.type !== 'search' \|\| campo !== document.activeElement) campo.value = valor;` | `if (campo !== document.activeElement) campo.value = valor;` |
+| D2 · R16 busca | `input delay:300ms, search` | `input changed delay:300ms, search` |
+| D3 · R16 corrida | `if (target.gestaoPedido !== xhr) event.preventDefault();` seguido de `else if (xhr.responseURL` | Remover a primeira linha e substituir por `if (xhr.responseURL` no segundo trecho. |
+| D4/D5 · R6 TXT | `propagar_falha=True` | `propagar_falha=False` |
+
+Asserções destinadas a matar os mutantes em `app/folha/tests/test_smoke_gestao_folha.py:168,838-840,1089` e `app/folha/tests/test_gestao_txt.py:187,516-526`. Execução dos mutantes [nao verificado].
+
+### Contagem do diff
+
+| Arquivo | Entradas | Saídas |
+|---|---:|---:|
+| `app/templates/folha/gestao.html` | 3 | 6 |
+| `app/folha/views.py` | 9 | 2 |
+| `app/folha/tests/test_smoke_gestao_folha.py` | 130 | 75 |
+| `app/folha/tests/test_gestao_txt.py` | 43 | 2 |
+| **Total** | **185** | **85** |
+
+Produção **20/60 linhas**. Testes **250/250 linhas**, conforme `git diff --numstat`. [nao verificado]
+
+### Conferência
+
+- Checador de imports tardios contra a BASE `d06cf8e3` encontrou 6.911 imports e zero acusados. `bin/import_tardio_contra_o_ar.py:150-218`. Versão efetivamente no ar [nao verificado].
+- R15 e R8 contemplam 1366 e 1920 nas duas cascas. `app/folha/tests/test_smoke_gestao_folha.py:713,1159`.
+- R6 exige ambas as pessoas no arquivo saudável, igualdade de bytes entre origens, recusa visível e conservação dos mensais e da auditoria diante da falha individual. `app/folha/tests/test_gestao_txt.py:488-526`.
+
+### Pendente de certificação
+
+RED executado antes da cura, mutantes mortos, navegador, sintaxe JavaScript, todos os leitores exercitados, igualdade efetiva dos bytes, recusa integral efetiva, recortes, suíte inteira e leitura final pelo opus [nao verificado]. [nao verificado]
+
+LEI-AKITA: juizes novos=0 e padrao=Single Source of Truth. `app/folha/views.py:257-268`.
 
 ## 27/12 11:35 · sessao 931b6ed06c51 · PAINEL-APROVA-COM-CONFIRMACAO · verificador · origem=Code
 
@@ -1127,210 +1190,4 @@ RESUMO: verde | proximo: conferir os demais itens do Pronto | onde: app/escala/v
 - Renderização efetiva, filtros combinados, hierarquia e painel de pessoas [nao verificado].
 - Trava do cadastro, casos de origem, medidas da competência 12 e ausência de alterações no motor [nao verificado].
 
-## 27/12 10:17 · sessao aca5f9aace01 · TXT-RESCISAO-DOMINIO · sonda · origem=Code
-
-RESUMO: achado | proximo: registrar a contagem no RELATO e discriminar DiaPago nos dias sem batida | onde: app/ponto/services/dia_pago.py:917
-
-**1 e 2. Contagem e prévia prevista pelo corte**
-
-Números do envelope de 27/12/2026, sem verificação independente da produção. [nao verificado]
-
-| Estado | Todos | Desde 21/09 | Desde 21/11 | Prévia |
-|---|---:|---:|---:|---|
-| **Sem célula (total)** | **154** | **4** | **2** | Conforme abaixo |
-| Sem célula, sem batida | 151 | 4 | 2 | Final, informação ao DP |
-| Sem célula, com batida, sem conta | 3 | 0 | 0 | Parcial |
-| Sem célula, com batida e conta | 0 | 0 | 0 | Final |
-| Célula por julgar | 0 | 0 | 0 | Parcial |
-| Célula julgada, sem batida | 267 | 110 | 28 | Final |
-| Célula julgada, com batida, sem conta | 3 | 0 | 0 | Parcial |
-| Célula julgada, com batida e conta | 26 | 19 | 7 | Final |
-| Saída hoje ou depois | 1 | 1 | 1 | Parcial |
-| Total com data | 451 | 134 | 38 | |
-
-- Dos 154 sem célula, 3 têm batida. Nenhum desses 3 tem conta lavrada. A existência de conta nos 151 sem batida não foi discriminada pelo script. [nao verificado]
-- Passariam pelo critério temporal e do dia da saída 444/133/37. O botão depende das demais condições contratuais. Impedimentos mostram o motivo no lugar do botão. [nao verificado — envelope, x_1 e x_2]
-
-**3. Conferência do script**
-
-- `esta_desligado(filtro=True)` é o juiz real e lê a situação gravada. `app/colaboradores/services/desligamento.py:27`
-- `dia_das_batidas` é a autoridade de atribuição pelo dia do turno, inclusive na virada da meia-noite. Exclui retratadas e conserva batidas dos turnos do dia solicitado. `app/ponto/turnos.py:3022`, `:3041`, `:3242`
-- `julgada_em` é o carimbo de julgamento do cartório. NULL significa célula na fila. `app/escala/models.py:1896`, `app/ponto/portas/celula.py:2053`
-- `DiaPago`, tipo dia e versão motor, corresponde à leitura da conta diária lavrada. `app/ponto/services/dia_pago.py:939`
-- Reativação limpa a situação e a data de demissão, excluindo a pessoa da medida. Duas células da mesma pessoa no mesmo dia são impedidas pela restrição de unicidade. `app/colaboradores/services/desligamento.py:315`, `app/escala/models.py:1994`
-- O desligado com data hoje ou futura ficou corretamente separado para a parcial. Seu estado de célula ficou sem medir. [nao verificado — x_3]
-
-**4. Leitor existente**
-
-- O carimbo exato está disponível por `celulas_do_periodo`. O leitor único de status, `status_do_dia_lavrado`, considera também relógio, precedência e `status_dia`, portanto responde a outra pergunta. `app/escala/alimentacao.py:54`, `app/ponto/status_dia.py:201`, `:298`
-- A rescisão já usa o espelho, que lê `grade_da_celula` e `linhas_do_periodo`. O informativo atual exclui a ausência de célula no próprio dia da demissão. `app/folha/services/rescisao.py:106`, `app/ponto/services/espelho.py:464`, `:545`, `app/folha/export.py:1472`
-
-**5. Limites:** a medida exclui um desligado sem data e não prova a atualidade do julgamento, a completude financeira da competência, a elegibilidade contratual nem a quantidade efetiva de botões de geração. [nao verificado]
-
-## 27/12 10:16 · sessao 9980ddcc0f30 · FOLHA-GESTAO-ETAPA-2 · leitura · origem=Code
-
-RESUMO: achado | proximo: ultima volta de correcao | onde: app/templates/folha/gestao.html:56
-DECISAO: redesenhar | bloqueiam: B2, B6, B7 | fila: B4, F1 | lei: CLAUDE.md:166-172,223-241,279-281
-
-## 1. Mesma classe
-
-| x_3 | Mesma classe | Trechos literais dos laudos |
-|---|---|---|
-| B2 | **Sim, B2 de x_2** | x_2: “Empresa ou filtro exibido pode divergir da lista e do atalho TXT.” x_3: “Curado apenas nos exemplos. Ainda há divergência dos filtros e perda da busca.” |
-| B4 | **Sim, B4 de x_2** | x_2: “A soma dos motivos diverge de Falta resolver com seleção múltipla de baldes.” x_3: “Soma curada na classe, mas permanece divergência com o Fechamento.” |
-| B6 | **Sim, B2 de x_2** | x_2: “Empresa ou filtro exibido pode divergir da lista e do atalho TXT.” x_3: “Voltar/avançar ainda permite endereço e tela divergentes.” |
-| B7 | **Não** | x_2, B5: “Recusa de geração pode aprovar fechamento sem produzir arquivo.” x_3, B7: “Erro intermediário da apuração pode gerar TXT incompleto.” |
-
-B6 também compartilha com B1 o percurso de restauração do histórico. O efeito de B1 era duplicação de escrita. A classe de B6 é incoerência do recorte. Já B5 e B7 têm causas e condições de correção independentes. [anexos x_2 e x_3 fornecidos]
-
-O gatilho por classe disparou, independentemente da queda de cinco para quatro bloqueios. CLAUDE.md:223-228.
-
-## 2. Antes e depois
-
-**Limite da prova:** a cópia veio sem metadados Git. O código do main `442d1ab8e` não está disponível para comparação direta. Identidade do HEAD e linhas específicas daquele commit [nao verificado]. O x_4 comprova o antes e depois da primeira volta, e o BACKLOG registra a etapa 1 no ar. app/docs/BACKLOG.md:3056-3059.
-
-| Achado | Antes | Agora | Classificação |
-|---|---|---|---|
-| B2 | Antes da volta 1, o formulário permanecia fora do alvo, sem receber as opções normalizadas. x_4, diff de `gestao.html` | Recebe opções, mas preserva indevidamente a data focada e restaura a busca de forma incompatível com `changed`. app/templates/folha/gestao.html:56-78 | **A obra melhorou e não fechou.** Dois percursos defeituosos nasceram na volta. |
-| B4 | A mesma função `_pilula` produzia o contador da seleção composta. x_4, diff de `retrato_folha.py` | Folha conta especificamente os bloqueados. Fechamento conserva a união. app/folha/retrato_folha.py:956,1094-1096 | **A obra melhorou a soma e introduziu divergência entre telas na seleção composta.** |
-| B6 | Antes da volta 1 já existiam `hx-history="false"` e restauração HTMX. x_2, item 7 | Continua existindo restauração de documento por XHR, com tratamento adicional de login. app/templates/folha/gestao.html:7,51-55 | **Já era assim antes da volta 1.** No main [nao verificado]. |
-| B7 | A porta mensal já consumia a apuração em leitura. x_4, diff de `views.py`; app/folha/tests/_celulas.py:78-99 | Continua consumindo a apuração parcial, embora aprove somente depois do layout válido. app/folha/views.py:255-261,327-359 | **Defeito herdado**, corroborado pelo histórico do código. Identidade exata com o main [nao verificado]. |
-
-## 3. Produtor real
-
-**B2 — Datas.** O DP escolhe 20/09 no início e 10/09 no fim. Os dois campos enviam GET. O servidor normaliza para 10/09–20/09. A atualização preserva o campo final focado, deixando visível 10/09–10/09. app/templates/core/_filtro_campos.html:43-51; app/core/filtro.py:96-99; app/templates/folha/gestao.html:56-70.
-
-**B2 — Busca.** O DP cola PESSOA, perde a rede, recebe o aviso e o formulário é restaurado. Ao colar PESSOA novamente, `changed` pode suprimir o pedido porque o último valor conhecido pelo HTMX continua sendo PESSOA. app/templates/core/_filtro_campos.html:106-109; app/templates/folha/gestao.html:72-78; app/core/tests/vendor/htmx-1.9.10.min.js:1 (`lastValue`).
-
-**B4 — Baldes compostos.**
-
-- Cada clique numa pílula de Folha substitui o grupo `f` por um único valor ou o desliga. app/folha/retrato_folha.py:901-927.
-- Links de competência, motivos e formulários conseguem **transportar** uma seleção composta previamente existente. Nenhum produtor inicial dessa combinação foi encontrado nos caminhos da Folha ou do Fechamento. app/folha/retrato_folha.py:891-898,1080-1088; app/folha/views_retrato.py:268-296; app/templates/folha/gestao.html:21.
-- Um endereço digitado com `f=bloqueado,entram` é aceito pela porta. Portanto, a combinação é reproduzível por HTTP. app/folha/retrato_folha.py:716-744.
-- Na fixture, os números antigos são Bloqueados 13, Entram 13 e Rescisão 1. Os novos são Falta resolver 10, Entram 13 e Rescisão 1. Os motivos somam 10 e a lista direta contém 13 pessoas. app/folha/tests/test_gestao_folha.py:540-554; app/folha/views_gestao.py:67-83.
-- Os números efetivamente vistos pelo DP em produção e o uso de endereços compostos [nao verificado].
-
-**B6 — Histórico.** Empresa A → empresa B por HTMX → Voltar. A URL muda para A. Como o histórico local foi desabilitado para a Folha, o HTMX tenta buscar o documento inteiro por XHR. Se a rede falhar, o documento de B pode permanecer. Dois voltar consecutivos podem produzir duas restaurações sem arbitragem da resposta vencedora. app/templates/folha/gestao.html:7,51-55,72-78; app/core/tests/vendor/htmx-1.9.10.min.js:1 (`ir`, `ar`, `onpopstate`). Reprodução efetiva no navegador [nao verificado].
-
-## 4. B7 — O dinheiro
-
-O caminho inteiro é comum às duas origens.
-
-1. Exportar e a gaveta da Folha montam formulário para a mesma porta `gerar_txt`. app/folha/views.py:552-558.
-2. A porta toma a trava da empresa, verifica o carimbo e a integração. app/folha/views.py:215-229.
-3. Chama `recalcular_fechamento_mes` em leitura, com `retornar_objeto=True`, no modo padrão `propagar_falha=False`. app/folha/views.py:255-258; app/ponto/services/fechamento.py:654-657.
-4. Uma exceção dentro do trecho protegido por colaborador é registrada pelo logger `ponto.services.fechamento`. O laço continua. A pessoa que falhou antes da publicação fica ausente do dicionário. app/ponto/services/fechamento.py:1116,1395,1586-1595.
-5. A configuração SaaS encaminha esse erro ao `ponto.log` e ao console. app/config/settings/saas.py:158-183. Quem efetivamente acompanhou esses logs [nao verificado].
-6. O retorno entrega apenas os objetos disponíveis. O classificador percorre esses objetos e a montagem gera as linhas dos elegíveis que recebeu. app/ponto/services/fechamento.py:1631-1634; app/folha/export.py:904-909,930,832-854.
-7. Havendo linhas válidas dos demais, a porta aprova, audita e registra o arquivo. A auditoria conta os colaboradores restantes. app/folha/views.py:327-359.
-8. Na origem antiga, o DP recebe o download e os eventuais avisos de retenção/reexportação. Na nova, também recebe “TXT gerado.” A omissão por falha de apuração não integra esses avisos. app/folha/views.py:360-381; app/templates/folha/gestao.html:102-114.
-
-**O carimbo não protege esse caso.** A medição usa o classificador com o fechamento gravado, compara espelho e PDF e chama o contador `cartao_x_txt_divergentes`, que também trabalha a partir dos elegíveis do gravado. app/folha/porta_export.py:537-565,699-708; app/relatorios/management/commands/cartao_x_txt_divergentes.py:49-76; app/relatorios/cartao_pela_celula.py:240-244. O verde de hoje libera a porta antes da nova apuração do POST. app/folha/porta_export.py:834-847; app/folha/views.py:215-258.
-
-**Conclusão:** o código da cópia permite gerar e registrar um TXT incompleto sem informar ao DP a perda de uma pessoa. A ocorrência efetiva no main ou em produção [nao verificado]. O defeito alcança diretamente o dinheiro exportado e bloqueia pelo PRINCÍPIO, mesmo sendo herdado. CLAUDE.md:166-172.
-
-**A cura cabe em `app/folha`.** Já existe `propagar_falha=True`, que relança a exceção individual. Basta a porta mensal utilizá-lo e converter a falha em recusa explícita, com registro técnico e retorno à origem. Nenhum mecanismo novo no motor é necessário. app/ponto/services/fechamento.py:683,1587-1589; app/folha/views.py:201,255-258; app/core/respostas.py:167-193.
-
-## 5. Histórico — três alternativas
-
-| Alternativa | Linhas que saem e entram | Custo para o DP e contrato |
-|---|---|---|
-| **A. Documento inteiro ao voltar** | Retirar o ouvinte de histórico de `gestao.html:51-55`. Acrescentar `htmx.config.refreshOnHistoryMiss = true;`. Conservar `hx-history="false"` da linha 7. | Voltar/avançar recarrega o endereço inteiro. Perde o estado transitório de uma gaveta e o foco anterior. Preserva empresa, filtros, motivo, página e pessoa expressos na URL. |
-| B. Toda troca desenhada como documento do endereço | Retirar a navegação parcial e sincronização em `gestao.html:7,39-78`, `_gestao_empresa.html:1-2`, `_gestao_lista.html:16-58` e rever `_gestao_parcial.html:1-8`. Entrariam GETs de documento por filtros e links. | A busca contínua perderia foco e cursor a cada navegação, contrariando o contrato do filtro da casa. app/templates/core/_filtro_universal.html:4-17. |
-| C. Remendo por percurso | Conservar `gestao.html:39-78` e acrescentar controle de falha, cancelamento, ordem das restaurações, sincronização de datas e busca. | Preserva a navegação parcial do histórico, às custas de outra coordenação de estado e de mais casos para verificar. |
-
-**Escolha A.** O HTMX 1.9.10 já implementa `refreshOnHistoryMiss` com `window.location.reload(true)`. A própria Folha já impede guardar o documento no cache HTMX. app/core/tests/vendor/htmx-1.9.10.min.js:1; app/templates/folha/gestao.html:7. A URL canônica já é produzida e a porta GET sabe reconstruir o documento. app/folha/views_gestao.py:43-83,158-190.
-
-Dessa forma B1 e B6 compartilham uma solução de histórico. As trocas normais por HTMX continuam, e B2 exige somente corrigir a sincronização dos campos.
-
-Quantidade estimada de linhas e funcionamento sob falha real da rede [nao verificado]. A prova será exigida na última volta.
-
-## 6. O mutante v1_09
-
-O transporte do R16 descarta previamente a resposta cancelada com `if (this.cancelado) return;`. O teste termina verde mesmo sem a guarda de `beforeSwap`. app/folha/tests/test_smoke_gestao_folha.py:169,780; app/templates/folha/gestao.html:45.
-
-Menor asserção: depois de registrar dois pedidos no mesmo alvo, disparar deliberadamente o `htmx:beforeSwap` cancelável do pedido antigo e exigir `event.defaultPrevented === true`. Repetir para o vencedor e exigir que ele seja aceito. O mutante fornecido em x_6 cai por essa asserção. Execução [nao verificado].
-
-A entrega artificial do evento é prova da guarda existente. Um produtor real que consiga entregar aquele XHR após abortado [nao verificado].
-
-## 7. O que bloqueia pelo PRINCÍPIO
-
-- **B2 bloqueia.** Regressão da volta, com controles e endereço incoerentes com a lista. app/templates/folha/gestao.html:56-78; CLAUDE.md:166-172.
-- **B6 bloqueia.** Voltar é percurso normal da tela, inclusive para recuperar o recorte de uma empresa cujo TXT pode ser gerado. app/templates/folha/gestao.html:7,51-55; CLAUDE.md:166-172.
-- **B7 bloqueia.** Omissão silenciosa potencial em arquivo financeiro registrado. app/folha/views.py:255-359; CLAUDE.md:166-172.
-- **B4 segue o saldo.** D4 determinou expressamente a soma correta inclusive para baldes compostos, preservando os números antigos. Isso foi realizado. A comparação adicional do segundo laudo envolve uma combinação que a interface não inicia. app/folha/retrato_folha.py:901-927,1094-1096; app/folha/tests/test_gestao_folha.py:540-554.
-
-A decisão sobre B4 considera o Pronto de igualdade entre telas nos recortes produzidos pela interface e a especificação adicional D4 para seleção composta. É uma **redução explícita do alcance da comparação**, contestável pela PARADA 3. A divergência do endereço composto é real e continua registrada. Se o Pronto for interpretado como igualdade também para toda combinação digitável, B4 permanece bloqueante. app/docs/CORTES.md:2212; CLAUDE.md:229-241,279-281.
-
-## 8. Decisão dentro do teto
-
-**DECIDIDO PELA LEI CLAUDE.md:223-241,279-281: redesenhar o histórico pela recarga inteira e aplicar duas correções na origem | contestavel.**
-
-- (2) Impacto da obra declarado no corte: 581 colaboradores, zero minutos, parte A. Incidência individual de B2, B4, B6 e B7 [nao verificado]. Os 581 medem alcance da tela, conforme x_1.
-- (3) A saída já existe para B7: recusa pela própria porta. Para B2/B6, aviso sozinho conservaria a divergência. app/core/respostas.py:167-193; CLAUDE.md:272-275.
-- (5) Continuar remendando restaurações mantém o mecanismo que originou a classe. Reduzir retirando a geração na gaveta faria perder entrega obrigatória. O redesenho localizado usa a configuração existente do HTMX. CLAUDE.md:179-183,279-281; app/docs/CORTES.md:2212.
-
-A segunda volta é a última. Novo bloqueio encerra a fatia nos termos do corte. app/docs/CORTES.md:2212.
-
-## 9. Destino da fila
-
-Linhas propostas para acrescentar ao saldo da obra, junto de app/docs/BACKLOG.md:3059.
-
-- **B4 — FOLHA-GESTAO-SALDO:** seleção composta digitada na URL apresenta Falta resolver 10 contra Bloqueados 13 na fixture; harmonizar o significado dos contadores quando houver produtor ou necessidade medida. app/folha/retrato_folha.py:956,1094-1096.
-- **F1 — FOLHA-GESTAO-SALDO:** empresa oculta aceita por URL ou preferência diverge do seletor visível e do atalho TXT; harmonizar as portas. app/folha/views_retrato.py:161-173; app/folha/views_gestao.py:133.
-
-Incidência em produção dos dois saldos [nao verificado].
-
-## 10. Pedido da volta 2
-
-PAPEL: construir
-
-OBRA: FOLHA-GESTAO-ETAPA-2 — parte A, volta 2.
-
-APETITE: última volta. Teto proposto de 60 linhas de produção e 250 linhas de testes, somando inserções e exclusões. Dentro do limite de app/docs/CORTES.md:2212.
-
-BASE: @H@
-
-COPIA: @W@ (HEAD = BASE, limpa)
-
-CASO-DE-ORIGEM: DP troca empresa, consulta período e nome, volta pelo navegador e gera TXT pela gaveta → cada recorte corresponde ao endereço e às opções exibidas, e uma falha de apuração recusa o arquivo inteiro com aviso. app/templates/folha/gestao.html:39-78; app/folha/views.py:255-359.
-
-ARQUIVOS
-
-- app/templates/folha/gestao.html
-- app/folha/views.py
-- app/folha/tests/test_smoke_gestao_folha.py
-- app/folha/tests/test_gestao_txt.py
-
-leitores:
-- Documento, lista, barra, filtros, paginação, gaveta e URL canônica. app/folha/views_gestao.py:61-186.
-- Testes que renderizam o template alterado: app/folha/tests/test_gestao_folha.py:75, app/folha/tests/test_gestao_txt.py:165, app/folha/tests/test_smoke_gestao_folha.py:638,681,729,808,844,875,1103 e app/folha/tests/test_retrato_pdf.py:355.
-- Apuração, classificador e montagem mensal. app/folha/views.py:255-302.
-
-escritores:
-- Histórico e estado dos controles da Folha. app/templates/folha/gestao.html:30-78.
-- Aprovação canônica e auditoria da geração. app/folha/views.py:333-352; app/ponto/services/fechamento.py:1646.
-- Registro da exportação. app/folha/models.py:204-218.
-
-decisoes:
-- D1. Configurar `htmx.config.refreshOnHistoryMiss = true;` somente no documento Folha. Retirar o ouvinte `htmx:historyCacheMissLoad`. Conservar a URL canônica e a guarda de instalação do ouvinte TXT. Adaptar R15 e R8 a navegações completas reais, usando o transporte HTTP existente e fases em `sessionStorage`. app/templates/folha/gestao.html:7,30-55; app/folha/tests/test_smoke_gestao_folha.py:407,529-535,1031,1209.
-- D2. Aplicar valores normalizados aos campos de data mesmo focados. Preservar o campo de busca e a digitação em curso. Na Folha, configurar seu `hx-trigger` como `input delay:300ms, search` antes do processamento HTMX, permitindo repetir o valor após recusa. Preservar o componente compartilhado. app/templates/folha/gestao.html:56-78; app/templates/core/_filtro_campos.html:43-51,106-109.
-- D3. Conservar a guarda de resposta antiga e comprová-la diretamente no evento cancelável. app/templates/folha/gestao.html:39-49.
-- D4. Chamar a apuração com `propagar_falha=True`, dentro de savepoint. Capturar a falha fora dele, registrar a exceção com contexto de empresa/competência e usar a recusa existente, com mensagem clara de arquivo não gerado. Vale para ambas as origens. app/folha/views.py:201,235,255-258; app/ponto/services/fechamento.py:683,1587-1589.
-- D5. Atualizar a assinatura da fixture `apuracao` para receber e conferir também `propagar_falha`. Limitar imports novos ao topo do arquivo, conforme app/docs/CORTES.md:2348; app/folha/tests/test_gestao_txt.py:188.
-
-RED:
-- R15, histórico: voltar com falha de rede e duas voltas consecutivas. Exigir navegação de documento para a entrada correta, sem instalação de resposta de histórico atrasada. Defeito plantado: trocar `htmx.config.refreshOnHistoryMiss = true;` por `htmx.config.refreshOnHistoryMiss = false;`. app/folha/tests/test_smoke_gestao_folha.py:529-535.
-- R16, datas: foco na data final, início 20/09 e fim 10/09. Exigir os dois valores normalizados, URL, barra e lista coerentes. Defeito plantado: recolocar `if (campo !== document.activeElement) campo.value = valor;` no ramo de atualização. app/templates/folha/gestao.html:67.
-- R16, busca: falhar PESSOA e repetir PESSOA, exigindo novo GET e recorte correspondente. Defeito plantado: trocar `input delay:300ms, search` por `input changed delay:300ms, search`. app/templates/core/_filtro_campos.html:109.
-- R16, resposta antiga: exigir cancelamento do evento referente ao perdedor. Defeito plantado: retirar `if (target.gestaoPedido !== xhr) event.preventDefault();` e substituir `else if (xhr.responseURL` por `if (xhr.responseURL`. app/templates/folha/gestao.html:45-46.
-- R8, ouvinte único: após voltar e avançar, executar novamente o script no mesmo documento e exigir um ouvinte, um POST e uma exportação. Defeito plantado: retirar `if (window.gestaoFolhaInstalada) return;`. app/templates/folha/gestao.html:37; app/folha/tests/test_smoke_gestao_folha.py:1090,1297-1308.
-- R6 TXT, falha individual: preparar duas pessoas efetivamente elegíveis com eventos, comprovar ambas no arquivo saudável e provocar exceção em `minutos_de_falta_por_dia` de apenas uma delas, dentro da apuração real. Exigir recusa visível nas duas origens, ausência de arquivo e nenhuma aprovação ou auditoria financeira nova. Defeito plantado: trocar `propagar_falha=True` por `propagar_falha=False`. app/ponto/services/fechamento.py:1181-1183; app/folha/tests/test_gestao_txt.py:378-387,413-467.
-
-perguntas de lei: 0
-
-PROIBIDO: tocar motor ou ponto, alterar classificação mensal, corrigir saldo B4/F1 nesta volta, alterar Fechamento ou Exportar, construir parte B, criar segundo juiz, introduzir mecanismo de histórico próprio ou gastar terceira volta. app/docs/CORTES.md:2212; CLAUDE.md:179-183,279-281.
-
-ENTREGA: RED anterior à cura e mutantes mortos pela asserção indicada, todos os leitores do template exercitados, conservação das provas da primeira volta, recorte de contratos, Folha e navegador, checador de imports tardios antes da VM, suíte inteira e leitura final obrigatória de mão única. Relatar o caso no navegador a 1366 e 1920, bytes iguais nas duas origens saudáveis e a recusa integral nas duas origens com falha individual. CLAUDE.md:163-178; app/docs/CORTES.md:2212,2348. Execução e resultados da volta 2 [nao verificado].
-
-_7497 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7499 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
