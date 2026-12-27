@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 26/12/2026 21:24:36.** Transcript: `7447615d-60eb-46f0-8545-29196ec665c1.jsonl` (2.8 MB). Acoes na janela: **75**.
+**Medido em 26/12/2026 21:29:56.** Transcript: `7447615d-60eb-46f0-8545-29196ec665c1.jsonl` (2.8 MB). Acoes na janela: **77**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 21:29:25 | Bash | Espera única pelo próximo resultado das obras | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
+| 21:29:21 | Bash |  | `date; grep -v 'Permission denied' /tmp/claude-1001/-home-ronald-saas-hasner/af21eb55-7084-4f5a-bb42-4c260fe26c41/tasks/b4negydtj.output; python3 bin/rc_sem_colher.py; echo "rc=$?" for f in logs/CHAMADO-INTERNO-NA-GAVETA-DO-COLAB/e1/{host_v1,pouso_v1,depois} logs/CENTRAL-DE-ACAO-GAVETA/p20/verif logs/CENTRAL-DE-ACAO-GAVETA/p21/junta logs/CRON-NAO-CABE-SOMBRA-155-MIN/verif_grade logs/EC141-JORNADA-4 ...` |
 | 21:24:16 | Bash | Espera única pelo próximo resultado das obras | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 21:24:11 | Bash |  | `date; cat /tmp/claude-1001/-home-ronald-saas-hasner/af21eb55-7084-4f5a-bb42-4c260fe26c41/tasks/b1ebi6ign.output; python3 bin/rc_sem_colher.py; echo "rc=$?"; pgrep -af "bin/tests/test_" \| grep -o "bin/tests/test_[a-z0-9_]*\.sh" \| sort -u; uptime` |
 | 21:24:08 | Bash |  | `date; cat /tmp/claude-1001/-home-ronald-saas-hasner/af21eb55-7084-4f5a-bb42-4c260fe26c41/tasks/b1ebi6ign.output; python3 bin/rc_sem_colher.py; echo "rc=$?" for f in logs/CHAMADO-INTERNO-NA-GAVETA-DO-COLAB/e1/{host_v1,pouso_v1,depois} logs/CENTRAL-DE-ACAO-GAVETA/p20/verif logs/CENTRAL-DE-ACAO-GAVETA/p21/junta logs/CRON-NAO-CABE-SOMBRA-155-MIN/verif_grade logs/EC141-JORNADA-42H-1012-1110/construtor_ ...` |
