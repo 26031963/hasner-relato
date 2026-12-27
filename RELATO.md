@@ -25304,3 +25304,11 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 08:34 colhido CENTRAL-DE-ACAO-LISTA-F2 recorte_b1/r.rc (08:28 rc=0): 101 testes verdes no bloco 1.
 - 08:34 colhido CENTRAL-DE-ACAO-LISTA-F2 construtor_b2/r.rc (08:25 rc=0): bloco 2 gravado em 8c8170901, com a lista nova por baixo em 94996072c; recorte com os defeitos dos dois blocos em r2/.
 - 08:34 colhido CENTRAL-DE-ACAO-LISTA-F3 dossie/r.rc (08:30 rc=0): 41 atos em 4 blocos, 0 pergunta de lei; construcao espera o verificador da F2 sem bloqueio.
+- 08:34 CENTRAL-DE-ACAO-LISTA-F2: r2 (3 blocos de codigo certo e 37 defeitos) e verif1 largados em 94996072c.
+- 08:35 colhido RETRATO-PDF-CORTA-POR-QUE verif1/r.rc (08:34 rc=0): bloqueia 1, procedente e so de teste (a bancada gravava um dono que a folha nao publica), curado em 4678a17f6; fila 7, todas tabelas que o corte deixou fora. recorte2 e verif2 largados.
+- 08:35 superado RETRATO-PDF-CORTA-POR-QUE recorte1/r.rc (08:35 rc=9): parado por mim antes do primeiro job; vale o recorte2.
+- 08:35 superado FOLHA-GESTAO-ETAPA-2 a29/r1/r.rc (08:34 rc=9): parado por mim. O teste que eu tinha mudado para pegar o m19 derruba a si mesmo; entrou na volta 1.
+- 08:36 superado CENTRAL-DE-ACAO-LISTA junta_2/r2/r1/r.rc (08:36 rc=9): parado por mim para ceder a pista; codigo certo verde e 28 defeitos ja pegos; os 86 que faltam (junta_2/r2/faltam.txt) rodam no commit da volta 1.
+- 08:36 superado CENTRAL-DE-ACAO-LISTA espera/r1/r.rc (08:36 rc=9): parado por mim antes do primeiro job; os 6 defeitos da espera rodam no commit da volta 1.
+- 08:37 preparados sem ocupar vaga: GESTAO-DE-CAMPO-PAGINA-UNICA-F2 construtor (espera l7g/verif) e CENTRAL-DE-ACAO-LISTA-F3 construtor_b1 (espera verif1 da F2).
+- 08:39 superado RETRATO-PDF-CORTA-POR-QUE papel_depois/r.rc (08:38 rc=1): a cópia não tinha app/logs e app/media, e o contêiner da sombra não montou; repetido em papel_depois2.

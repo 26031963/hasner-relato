@@ -1,7 +1,111 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 08:30** · publicado em **27/12/2026 08:33** (UTC-3)
+> Ultima resposta processada: **27/12/2026 08:34** · publicado em **27/12/2026 08:38** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 08:34 · sessao 12fd296beda0 · RETRATO-PDF-CORTA-POR-QUE · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 7 | commit 798e60b3ce62ee7c3850d83e0c2080ee05031536 | proximo: corrigir a bancada dos dois donos e concluir as provas | onde: app/relatorios/tests/test_pdf_quebra_linha.py:210
+
+## BLOQUEIOS
+
+**B1 — A prova obrigatória dos dois donos usa uma publicação incompatível com o leitor real.** A bancada grava `dono='nao_sei'`, sem `fio`, e espera 19 dias atribuídos a esse dono. O mapa de donos não contém essa chave. `app/relatorios/tests/test_pdf_quebra_linha.py:210-216` · `app/folha/retrato_folha.py:225-240,620-646`
+
+- Reprodução pela porta `folha:retrato_pdf`, com `origem=gestao` e o retrato preparado pelo teste. O leitor reconhece apenas o segundo dono, impedindo a composição esperada. `app/folha/views_retrato.py:473-483`
+- Corrigir a bancada conforme a publicação real, que grava `fio` e `dono` separadamente. O teste que cobra essa composição é `test_RED_retrato_motivos_donos_e_paginacao`. Bloqueia pela prova obrigatória incompleta, conforme `CLAUDE.md:166-170`. Resultado da execução [nao verificado]. `app/folha/portas_retencao.py:388-405` · `app/relatorios/tests/test_pdf_quebra_linha.py:198-228`
+
+## FILA
+
+Dona das sete pendências de apresentação censadas: RETRATO-PDF-CORTA-POR-QUE, conforme `x_1_aval.txt:9`.
+
+- F1. Inteligência — tabela de KPIs excede a largura útil. `app/inteligencia/views.py:553,598`
+- F2. Histórico — cortes de assunto, descrição e mensagem, com escape pendente no corpo. `app/relatorios/pdf_chamados.py:129-157`
+- F3. Escape de títulos e recortes externos às tabelas. `app/folha/views_retrato.py:462-466` · `app/inteligencia/views.py:587` · `app/relatorios/services.py:331` · `app/ponto/views.py:838-854`
+- F4. Espelho — dimensões, escape da identificação e motivo truncado. `app/relatorios/pdf_espelho.py:405,427,681,715`
+- F5. PDF do TXT — descrições sem quebra. `app/folha/pdf_export.py:246,266`
+- F6. Retidos — detalhe truncado. `app/folha/retidos_pdf.py:92-115`
+- F7. Demais tabelas do censo, incluindo colaboradores, gerador comum, propostas, validação, cadastro × realidade e furos. `app/relatorios/views.py:1440-1474` · `app/core/relatorio_pdf.py:86` · `x_2_censo.md:1` (inventário fornecido).
+
+## 1. O PEDIDO
+
+- **Retrato — feito no produto, prova parcial.** Colaborador, Posto, Escala e Por quê quebráveis. Depende de continua `str` colorida e ganha largura. `app/folha/views_retrato.py:459-501`
+- **Férias e HE — feito no código.** Cortes retirados, posto integral, cores de férias preservadas, HE com largura fixa, aviso quebrável e TOTAL em negrito. `app/relatorios/services.py:337-374` · `app/ponto/views.py:856-879`
+- **Inteligência e Histórico — feito no código.** Três listas da Inteligência quebráveis e duas tabelas superiores do Histórico convertidas, com posto pelo nome. `app/inteligencia/views.py:565-582,619-637` · `app/relatorios/pdf_chamados.py:65-109`
+
+## 2. A CONTA DAS LARGURAS
+
+A4 paisagem: 281 mm entre margens, aproximadamente 276,77 mm após o recuo de 6 pt por lado adotado pelo selo; A4 retrato: 180 e 175,77 mm. Defaults efetivos da biblioteca [nao verificado]. `app/relatorios/pdf_base.py:168-170,195-197` · `app/inteligencia/views.py:551-554` · `app/relatorios/tests/test_pdf_quebra_linha.py:122-139`
+
+| Tabela | Antes → depois (mm) | Resultado nominal |
+|---|---:|---|
+| Retrato | 264 → 43+68+48+38+60+19 = 276 | Cabe; deslocamento central de 6 mm à esquerda. `app/folha/views_retrato.py:494-495` |
+| Férias | 180 → 85+75+40+22+15+26 = 263 | Cabe; deslocamento central de 41,5 mm à esquerda. `app/relatorios/services.py:363` |
+| HE | Automática → 65+29+46+12+22+20+32+25+25 = 276 | Cabe; posição anterior dependia do conteúdo. `app/ponto/views.py:871-872` |
+| Inteligência, três listas | 175 → 175 cada | Cabe. `app/inteligencia/views.py:619-637` |
+| Histórico, duas tabelas | 165 → 165 cada | Cabe. `app/relatorios/pdf_chamados.py:78,101` |
+
+Os deslocamentos pressupõem alinhamento central padrão, cuja configuração efetiva está [nao verificado]. CPF normalizado de 11 dígitos, datas, períodos e contadores usuais têm espaço nominal. Máximos reais dos números e largura efetiva dos rótulos [nao verificado]. `app/core/identifiers.py:24-43` · `app/relatorios/services.py:356-359` · `app/ponto/views.py:863-872` · `app/relatorios/tests/test_pdf_quebra_linha.py:230-238`
+
+## 3. O QUE MUDOU NO TEXTO
+
+Pelo diff fornecido, fórmulas, ordem, filtros, títulos, corpos e cores permanecem. A retirada da empresa do posto foi expressamente autorizada em férias e histórico. Férias já não tinha linha TOTAL. `x_1_aval.txt:7-9` · `app/relatorios/services.py:337-375` · `app/relatorios/pdf_chamados.py:65-73` · `app/ponto/views.py:868-879`
+
+A conta fornecida confirma invasão anterior em 1 nome/56 postos do Retrato, 235 nomes/216 postos de férias, 1 nome/51 postos na largura proposta da HE e 3 postos do Histórico. Inteligência: zero nos cadastros medidos. `x_3_conta_em_producao.txt:3-21`
+
+## 4. ESCAPE
+
+Nas células convertidas, escape único de `&`, `<` e `>`; motivos segmentados recebem `<br/>` depois do escape. A marcação intencional externa continua no Paragraph original. Permanecem interpolações cruas fora das células, conforme F2/F3. `app/relatorios/pdf_base.py:47-59` · `app/folha/views_retrato.py:462-487`
+
+## 5. EXTREMOS E VAZIOS
+
+As oito tabelas da fatia usam `splitInRow=1`. O helper transforma `None` em vazio, números em texto e lista vazia em Paragraph vazio. A divisão real de linha maior que página permanece [nao verificado]. `app/relatorios/pdf_base.py:47-59` · `app/relatorios/tests/test_pdf_quebra_linha.py:217-228`
+
+Retrato conserva ausência de cadastro, dias vazios e mensagem de recorte vazio; motivos diários vazios caem no motivo agregado. Férias conserva `-` e mensagem sem períodos; HE conserva travessão, TOTAL e aviso sem lavratura; Inteligência conserva mensagens sem listas; Histórico conserva `n/d` e filtro `(nenhum)`. `app/folha/views_retrato.py:474-493` · `app/relatorios/services.py:354-364` · `app/ponto/views.py:835-872` · `app/inteligencia/views.py:619-640` · `app/relatorios/pdf_chamados.py:65-101`
+
+## 6. REGISTRO AUDITÁVEL
+
+Retrato, férias, HE e Histórico continuam com duas montagens e uma emissão persistida por geração bem-sucedida. O SHA-256 continua sendo o da primeira passagem; seu valor pode mudar com o desenho. Rodapé e argumentos de total preservados. Inteligência continua com uma montagem e sem emissão. `app/relatorios/pdf_base.py:107-118,164-203` · `app/inteligencia/views.py:645-650`
+
+As montagens recriam os flowables. Nenhum escritor novo nelas foi identificado. A preferência de empresa do Retrato continua sendo gravada pela porta, antes da montagem. `app/folha/views_retrato.py:160-166,459-512`
+
+## 7. TEMPO E MEMÓRIA
+
+Para 560 linhas, nas duas passagens, Retrato cria 4.490 Paragraphs/clones; HE, 3.380; férias, supondo 560 períodos, 2.252 mais 1.120 estilos de linha. Inteligência limita-se a 79; Histórico depende dos filtros. `app/folha/views_retrato.py:469-487` · `app/ponto/views.py:856-868` · `app/relatorios/services.py:338-355` · `app/inteligencia/views.py:539-547,578-582` · `app/relatorios/pdf_chamados.py:77-101`
+
+Os cinco são síncronos nas respectivas portas HTTP. Gunicorn declara timeout de 30 s com `gthread`, o que não estabelece por si só um prazo individual da requisição. Tempo, pico de RAM e configuração efetiva em produção [nao verificado]. `app/gunicorn.conf.py:18-22` · `app/gunicorn.core.conf.py:2-6`
+
+## 8. QUEM MAIS LÊ
+
+Espelho continua consumidor do pipeline auditável; conferência pública pesquisa hash completo ou prefixo; Histórico mantém hash no arquivo e header. Builder e Quem cobrar reutilizam o helper; CSV conserva a montagem própria. `app/relatorios/pdf_espelho.py:819-841` · `app/chamados/views.py:1290-1327` · `app/relatorios/views.py:1017-1020,1536-1558,1746`
+
+Os testes obrigatórios já normalizam `Paragraph` e `str`; Depende de permanece compatível. Outros consumidores externos [nao verificado]. `app/folha/tests/test_retrato_pdf_pacote.py:175-181` · `app/folha/tests/test_retrato_por_que_por_dia.py:288-294` · `app/folha/tests/test_retrato_porta_pelo_motivo.py:467`
+
+## 9. IMPORTS
+
+Nenhum ciclo identificado na cadeia direta. Os imports antecipam ReportLab, configuração de fuso e `core.esteira_vigia`; o modelo de auditoria permanece importado dentro do escritor. Custo de subida [nao verificado]. `app/relatorios/pdf_base.py:22-44,107-118` · `app/relatorios/utils_audit.py:2-8` · `app/core/esteira_vigia.py:27-36`
+
+## 10. TESTES [nao verificado]
+
+Os sete selos cobram origem e vazio; motivos, donos e paginação; largura dos rótulos; férias e cores; HE e TOTAL; três listas da Inteligência; identificação e filtros do Histórico. `app/relatorios/tests/test_pdf_quebra_linha.py:186-333`
+
+O instrumento confere células lógicas, glifos por MCID, dimensões, fontes em casos selecionados, emissões e hash canônico. Pode escapar alteração de rodapé, título, cor do cabeçalho da Inteligência e perda de espaços no desenho. A linha gigante só é exercitada no Retrato. `app/relatorios/tests/test_pdf_quebra_linha.py:98-177,217-228,292-305`
+
+Os dois testes antigos mantêm comparações de nomes, universo, contagem e recorte; substituem a leitura direta pela normalização da célula. `app/folha/tests/test_retrato_pdf.py:382-402` · `app/folha/tests/test_gestao_folha.py:735-745`
+
+## 11. PROIBIDO
+
+Pelos diffs fornecidos, nenhuma alteração proibida de negócio, TXT, espelho, holerite, migration, tamanho de letra ou posição das colunas. A reutilização no relatório de colaboradores estava autorizada. `x_5_diff_sem_testes.patch:1` · `x_6_diff_dos_testes.patch:1` · `x_4b_contrato_da_construcao.md:12`
+
+## 12. OUTRA TABELA
+
+O Resumo Executivo da Inteligência soma 6×35 = 210 mm, excedendo em 34,23 mm a largura útil estimada do quadro. Está expressamente destinado ao BACKLOG pelo aval. `app/inteligencia/views.py:598` · `x_1_aval.txt:9`
+
+## NAO VERIFICADO
+
+- REDs, mutantes, suíte, medidas reais de renderização e integridade durante paginação. [nao verificado]
+- Maior posto real do cadastro: o teste usa `W` repetido 47 vezes. Competência e imagem mascarada do caso de origem continuam pendentes. `app/relatorios/tests/test_pdf_quebra_linha.py:36`
+- Reabertura do BACKLOG, PROXIMO e censo no RELATO ainda devidos no marco; a cópia apresenta a obra fechada. `app/docs/BACKLOG.md:2213`
+- Identidade independente do commit e completude do diff, pois a cópia não contém metadados Git. [nao verificado] [nao verificado]
 
 ## 27/12 08:30 · sessao 67b9749a25b1 · CENTRAL-DE-ACAO-LISTA-F3 · leitura · origem=Code
 
@@ -2321,53 +2425,4 @@ Nenhuma dessas quatro obras contém a mesma regra no contrato disponível. A cla
 
 Uso deliberado da decisão fora da empresa e impacto produtivo [nao verificado].
 
-## 27/12 07:51 · sessao d1413df81a67 · - · - · origem=Ronald (tmux)
-
-### Interface atual
-
-- Página única com aviso estável, barra, três quadros e os controladores instalados uma vez. Os quadros são Supervisores, Postos do supervisor escolhido e Postos. (`app/templates/core/painel_campo.html:6-30`, `app/templates/core/partials/_supervisores_quadros.html:21-87`)
-- Nome escolhe supervisor, última atividade abre o dia a dia, conta exige confirmação e Excluir na linha manda postos para Sem supervisor. (`app/templates/core/partials/_supervisores_linha.html:2-16`, `app/templates/core/partials/_supervisores_script.html:369-407`)
-- A página guarda lado, praça, Com gente, marcações e expansões. Refaz os postos preservando foco, restringe marcações ao universo visível e agrega a equipe de cada praça. (`app/templates/core/partials/_supervisores_script.html:8-105`)
-- O aviso preserva Desfazer e distingue recusa, resultado incerto e gravação concluída cuja releitura falhou. Excluir usa o universo integral de postos, inclusive quando existe filtro. (`app/templates/core/partials/_supervisores_script.html:140-218,342-359`)
-- O arrastar aceita atualmente linha, quadro escolhido e retorno a Postos. (`app/templates/core/partials/_supervisores_script.html:442-492`)
-- A gaveta comum invalida abertura anterior por número de geração, conserva largura limitada à janela e trata Esc. A troca de dia atual substitui seu corpo inteiro. (`app/templates/core/_drawer_generico.html:4,12-55,88-101`, `app/templates/core/partials/_painel_campo_dia.html:8-12`)
-
-### Decisões propostas
-
-- Extrair os moldes de posto e praça para um partial compartilhado, reutilizar renderização de listas e soma dos dados de equipe já lidos. F2 deverá preservar as duas partições da página independentemente da gaveta. (`app/templates/core/partials/_supervisores_quadros.html:80-87`, `app/templates/core/partials/_supervisores_script.html:20-105`)
-- Na gaveta, aplicar estado por supervisor e geração. Na gravação, conservar fotografia PK/dono, refazer as duas leituras e devolver o foco ao aviso. No 409, retirar apenas as marcas dos postos inativos ou cujo dono mudou. Trocar dia deve substituir somente a seção correspondente. (`app/templates/core/partials/_supervisores_script.html:140-218,342-359`, `app/templates/core/_drawer_generico.html:12-55`, `app/templates/core/partials/_painel_campo_dia.html:3-35`)
-- A volta do posto exige contexto opcional, com botão restaurado nos caminhos que substituem o corpo após gravação, recusa ou Desfazer. Voltar precisa descarregar a atualização pendente da página sem depender do evento de fechamento. (`app/templates/colaboradores/partials/_gaveta_posto_script.html:23-29,141-237,240-265`)
-- O nome do posto continua condicionado às duas permissões da gaveta. (`app/core/tests/test_painel_campo_postos.py:189-197`)
-
-### Censo L-111
-
-Saem estado `escolhido`, `escolhida`, `escolher`, partição `dele`, título e controles do quadro extinto, destino da página, CSS `tr.escolhido` e caminhos do arrastar destinados aos quadros extintos. Seus consumidores estão restritos ao template, seu script e aos testes da tela. (`app/templates/core/partials/_supervisores_quadros.html:16,54-62`, `app/templates/core/partials/_supervisores_script.html:8-62,108-136,223-258,369-407,452-466`, `app/core/tests/test_smoke_supervisao_campo.py:67-68,193-245,273-379,689,723-724,989-1052,1090-1098,1205`)
-
-Permanecem busca de pessoas e `_supervisores_pessoas.html`, pois atendem + Supervisor. Permanecem o CSS `solta-aqui`, moldes, diálogo, lista de supervisores e script da gaveta cadastral. (`app/templates/core/partials/_supervisores_quadros.html:15,29-45`, `app/core/views_supervisao_campo.py:153`, `app/templates/core/partials/_supervisores_script.html:325-337,469-492`, `app/templates/colaboradores/partials/painel_posto.html:10-12`, `app/templates/colaboradores/postos.html:61`)
-
-O ramo `data-tabela-postos="refaz"` já está ausente. O ramo atual que verifica `data-tabela-postos` tem consumidor cadastral e a alternativa emite o evento consumido pela Gestão de campo. (`app/templates/colaboradores/partials/_gaveta_posto_script.html:240-265`, `app/templates/colaboradores/partials/_postos_tabela.html:12-14`, `app/templates/core/partials/_supervisores_script.html:494-503`)
-
-### Estimativas
-
-Tamanho final [nao verificado].
-
-| Arquivo | Adições/remoções propostas |
-|---|---:|
-| `app/templates/core/painel_campo.html:11-22` | +5/−2 |
-| `app/templates/core/partials/_supervisores_quadros.html:16-87` | +14/−29 |
-| `app/templates/core/partials/_supervisores_linha.html:2-3` | +2/−2 |
-| Novo `_supervisores_moldes_postos.html`, extraído de `_supervisores_quadros.html:80-87` | +8 |
-| Novo `_supervisor_gaveta.html`, apoiado em `_supervisores_quadros.html:54-87` | +45 a 65 |
-| `app/templates/core/partials/_painel_campo_dia.html:3-14` | +5/−2 |
-| `app/templates/core/partials/_supervisores_script.html:8-520` | +230 a 270/−100 a 140 |
-| `app/templates/colaboradores/partials/_gaveta_posto_script.html:23-29,141-265` | +20 a 35/−3 a 8 |
-| `app/core/tests/test_smoke_supervisao_campo.py:539-1286` | +220/−180 a 220 |
-| `app/core/tests/test_smoke_painel_campo.py:103-109` | +10/−6 |
-| `app/core/tests/test_smoke_gaveta_do_posto.py:100-101,227-276` | +15/−4 |
-| `app/core/tests/test_painel_campo_postos.py:189-239` | +10/−4 |
-
-O teste Chromium existente executa HTML e JavaScript reais com respostas provenientes das views e verifica a sequência de pedidos. A prova literal apenas com mouse e apenas com teclado exige atenção adicional, pois hoje os roteiros usam `.click()` e eventos sintéticos. O driver CDP existente pode receber uma extensão optativa ou os percursos podem ser executados em navegador real pelo construtor. (`app/core/tests/test_smoke_supervisao_campo.py:466-525,807-839,979-1052`, `app/core/tests/test_smoke_chromium.py:131-182`)
-
-O teste de ponto usa a página apenas como casca, portanto há caminho para preservá-lo sem alteração. (`app/ponto/tests/test_o10d_troca_no_navegador.py:235`)
-
-_7445 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7446 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
