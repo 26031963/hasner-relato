@@ -2,6 +2,7 @@ RESPONDIDA por CENSO fechado (01:31 27/12, logs/RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER/
 
 ESPERANDO: CENTRAL-DE-ACAO-GAVETA no pouso, que abre a bateria depois do ensaio da madrugada; lote 3 da lista e etapa A2.1 da folha no construtor | pid=1610944 | arquivo=logs/CENTRAL-DE-ACAO-GAVETA/p23/pouso_v1/r.rc
 AVISO: DISCO-VIGIA / em 75%, volume do Postgres de prod em 75% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 75% antes, 75% depois; detalhe na secao Disco do ESTADO
+AVISO: CLEAR devido desde 02:49
 RESPONDIDA por Ronald (00:56 27/12, /clear feito e "segue", retomada pelo HANDOFF-SESSAO.md): antes: AVISO: CLEAR devido desde 23:56
 
 AVISO AO RONALD (21:54 26/12): o conserto do exame noturno ENCERROU sem subir, como o seu aval mandava. A releitura aprovou os dois primeiros consertos e bloqueou no prazo: a leitura das noites antigas nao tem corte proprio, e pela conta dela 421 s ali passariam dos 32 min; medido agora, as 94 noites guardadas se leem em 0,024 s. O codigo esta guardado, e o exame segue sem relatorio de madrugada.
@@ -19667,6 +19668,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**27/12 02:48:24 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:5b03589182 (5363 car., na trilha privada)
+
 **27/12 02:46:52 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:82ad310944 (785 car., na trilha privada)
 
 **27/12 02:35:13 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:cf7d32570b (957 car., na trilha privada)
@@ -24883,3 +24886,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 02:46 FOLHA-GESTAO-ETAPA-2 saldo: os avisos do TXT (retidos e período já exportado) vão nos cookies _hasner_toast e _hasner_toast_ret, que nenhum template nem script lê; na tela Exportar ninguém os vê. Na gaveta nova eles saem pelo cabeçalho da resposta. Fatia da FOLHA-LEGADO, que aposenta a tela Exportar
 - 02:46 SMOKE-NAVEGADOR-NAO-FECHA: lote 1d gravado em 0a72397af (refs/rescaldo/smoke-l1d), ruff limpo
 - 02:46 DESPACHO CENTRAL-DE-ACAO-GAVETA: leitura das duas quedas de tempo do censo (corridas) -> Codex
+- 02:47 colhido CENTRAL-DE-ACAO-LISTA l2/cena2/r.rc (02:45 rc=0): com o relógio da Cena consertado, 225 testes e 27 erros; a lista vai ao construtor_l3b
+- 02:48 DESPACHO SMOKE-NAVEGADOR-NAO-FECHA: lote 1e (ruído de página aberta por arquivo: manifest, service worker e /hora/; seletor que o campo da troca de plantão herda) -> Codex construtor, sobre 0a72397af; abre quando a leitura das corridas da GAVETA voltar, para levar as duas juntas
+- 02:48 DECIDIDO (PARADA 5) SMOKE-NAVEGADOR-NAO-FECHA: o ruído se cura em renderiza(), onde a página de disco nasce, e não por lista de mensagens no classificador; o atributo herdado se cura no formulário (_troca_de_plantao.html:24), um atributo, erro de console sem efeito para quem usa | contestável
