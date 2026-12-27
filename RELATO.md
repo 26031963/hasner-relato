@@ -25849,3 +25849,7 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 16:06 colhido TXT-RESCISAO-DOMINIO r_b1a/r.rc (16:06 rc=0) lote B1a verde: 1.623 testes da folha, 107 de contratos e os 7 defeitos plantados caíram. O lote B1b abriu no construtor (construtor_b1b).
 - 16:08 LEITURA FINAL FOLHA-GESTAO-ETAPA-2 (laudo_j4, 16:08): APROVADO, bloqueia 0, na árvore d18f445e8. A mensagem do pouso dizia "24 defeitos, todos pegos"; foram 23 e um substituto, corrigido.
 - 16:08 Quatro junções fechadas (topo f9e4cd0ce, mesma árvore da foto em prova) e pouso c5 largado: espera suíte, recorte, defeitos, bateria e a prova da gaveta. Sem a palavra do Ronald, o Copiloto fica de fora e as outras três sobem.
+- 16:09 colhido HE-GAVETA-CABECALHO-LEGIVEL construtor_v1/r.rc (16:08 rc=0) uma linha de produto trocada e 16 de teste (tetos 8 e 25), commit 8be35bb57.
+- 16:09 DESPACHO HE-GAVETA-CABECALHO-LEGIVEL: código certo, contratos de tela e o defeito -> pista (r_v1); leitura -> Codex (verif_v1), só com o código certo verde.
+- 16:11 colhido CHAMADOS-NAO-LIDO-FORA-DA-TELA pedido_v1/r.rc (16:10 rc=0) pedido do passo 1 pronto, zero pergunta de lei.
+- 16:11 DESPACHO CHAMADOS-NAO-LIDO-FORA-DA-TELA: passo 1 de 4 (de quem é a mensagem do DP, pessoa ou sistema, com migration 0064) -> Codex construtor (construtor_p1), em cópia sobre a junção da tabela pronta (6574d6ac2). Corrige o que escrevi às 16:06: constrói já, só o pouso espera a tabela no ar.
