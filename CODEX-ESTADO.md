@@ -1,7 +1,46 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 00:17** · publicado em **27/12/2026 00:21** (UTC-3)
+> Ultima resposta processada: **27/12/2026 00:36** · publicado em **27/12/2026 00:37** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 00:36 · sessao 8685faff72ac · CENTRAL-DE-ACAO-LISTA · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 18 | proximo: estudo da gaveta após seu pouso e contrato da comparação horária | onde: .claude/skills/fila-e-dossie/SKILL.md:34
+ITENS: 1 verde | 2 verde | 3 verde | 4 verde [nao verificado]
+
+### DIVERGENCIA
+
+Nenhuma regra viva contrariada sem dispensa expressa nos textos conferidos. CLAUDE.md:13-31; app/docs/PLANO-PADROES.md:10-11; app/docs/LEIS.md:71,96,144.
+
+### OBSERVACAO
+
+- **O1 — Item (1).** A matriz única respeita «TESTEMUNHA LE, NAO RECALCULA» e «UM ESCRITOR POR ESTADO». O escritor deve consumir as autoridades existentes e compartilhar a função de apresentação. CLAUDE.md:14-28; app/docs/CORTES.md:2145-2149.
+- **O2 — Item (1), JSON.** `RetratoFolha.linhas` já guarda resultados por pessoa, sem nome, com escritor único e reconstrução pelo lavrador. `DiaPago.detalhe` acompanha versões do motor e DNA. A matriz deve carregar fonte, versão dos juízes e comando de reconstrução. app/folha/models.py:317-390; app/ponto/models.py:377-385; app/docs/PLANO-PADROES.md:11,28-34.
+- **O3 — Item (1)b, saúde.** O HAIKU-OPERADOR-PERGUNTA-V2 já manda literalmente «tipo, dias, situacao e se tem documento; nunca CID, texto medico ou o documento». O aval repete esse limite. app/docs/CORTES.md:2128.
+- **O4 — Item (1)b, texto livre.** SOMBRA-MASCARA-2 exige mascarar respostas, descrições e strings dentro de JSON. O aval é mais restritivo ao excluir completamente a resposta livre da projeção. Inventariar o JSON novo na máscara e no selo, inclusive coordenadas eventualmente copiadas. bin/sombra_regras_pessoais.py:1-15,82-86,146-166; bin/sombra_selo_pessoal.py:74-96.
+- **O5 — Item (2).** Em x_3, seção 1, trocar «última resposta» armazenada por referência à `PerguntaDisputa` e `respondida_em`. Conservar o juiz da resposta válida, a ordenação e a associação ao chamado. Buscar a fala em lote, na leitura autorizada. app/chamados/services/resolver.py:135-157; app/docs/LEIS.md:153.
+- **O6 — Item (3), grade.** A duração orçada é p95 de sete dias × 1,5, piso de 30 s, prevalecendo a medida sobre a declaração inicial. O selo B6 verifica sobreposição de horários fixos, inclusive listas de horas, empresas e dias comuns. app/config/crons.py:117-168; app/config/orcamento_cron.py:67-112; app/chamados/tests/test_contract_crons.py:354-375,426-443.
+- **O7 — Item (3), janelas.** Calculadas pela grade e pelas durações da cópia, para início de corrida de pelo menos 30 s, considerando todos os dias da semana. app/config/crons.py:327-827; app/config/crons_duracao.json:11-105; app/config/orcamento_cron.py:67-112.
+  - 00h → minutos 00–11; 01h e 02h → nenhum; 03h → 33–59; 04h → 00–24, 26–29, 31, 33, 40, 43–59.
+  - 05h → 00–01, 33–34, 39–44, 46, 48–49, 52–59; 06h → 04, 08–14, 25; 07h → 09, 38, 51; 08h → 26.
+  - 09h → 10–59; 10h–23h → qualquer minuto, exceto 18:47. Mesmas fontes de O7.
+- **O8 — Item (3), encaixe possível.** Minuto 52 nas horas 03, 04, 05 e 09–23 comporta teto declarado de 480 s perante B6. São 18 oportunidades diárias. A duração real precisa ser medida. app/config/crons.py:487,712,818; app/config/crons_duracao.json:27,91.
+- **O9 — Item (3), limites do selo.** Hora `*` escapa da verificação de sobreposição B6. O contrato precisa registrar também os horários impedidos pela grade, sem aproveitá-los como comparação concluída. app/config/orcamento_cron.py:67-82.
+- **O10 — Item (3), manhã.** O bloco diário é derivado automaticamente, incluindo encadeados. A janela 06:00–07:30 protege especificamente a admissão concorrente do Codex. A comparação deve atravessar o bloco da manhã, comprovando igualdade também depois dele. app/config/crons.py:2067-2113; .claude/skills/codex-e-agentes/SKILL.md:53-55.
+- **O11 — Item (3), ensaio.** Existem `logs/sombra.lock` e a marca `logs/crons_em_curso/sombra.sh_-.*`. São sinais do host, cobrindo respectivamente a trava da sombra e a corrida agendada. bin/sombra_trava.sh:16-28; bin/cron_run.sh:9-10; app/docs/INFRA.md:71.
+- **O12 — Item (3), bateria.** A bateria roda por `suite_impacto_host.sh`. Sinal dedicado de bateria em curso acessível pelo container [nao verificado]. A trava da suite tem outra finalidade. bin/volta_intermediaria.sh:16-19; bin/suite_impacto_host.sh:16-55; bin/trava_teste.sh:21.
+- **O13 — Item (3), pouso.** `/tmp/cadeia.lock` indica ocupação da árvore. `deploy.stamp` registra publicação concluída. Sinal exclusivo de pouso em curso [nao verificado]. bin/trava.sh:6,64; bin/deploy.sh:408-419.
+- **O14 — Item (3), saída mínima.** Aproveitar a trava da sombra e expor sinais de atividade dos produtores ao comando pelo bind-mount existente, completando bateria e pouso. Registrar motivo do pulo e proteger contra início concorrente dessas operações. Eventual instrumento de host exige contrato e pouso próprio. app/docs/INFRA.md:35; .claude/skills/fila-e-dossie/SKILL.md:36; .claude/skills/raias-e-pouso/SKILL.md:48.
+- **O15 — Item (3), fotografia e relógio.** Há precedente exato de `REPEATABLE READ, READ ONLY`, utilizando `CURRENT_TIMESTAMP` da mesma transação. L-128 exige relógio recebido da borda. app/chamados/management/commands/medir_ramo_slot_celula.py:264-279; app/docs/PLANO-PADROES.md:97-103.
+- **O16 — Item (3), contagem e paradas.** Contar diferenças antes da recomposição, separar pendentes pelo identificador do aviso e corrigir pelo escritor único. O cron deve declarar papel `lavra`. Três erros consecutivos acionam o retorno expressamente determinado pelo Ronald, preservando o alarme imediato de cron quebrado. app/docs/LEIS.md:96; app/config/crons.py:2426-2431; bin/cron_run.sh:24-33; CLAUDE.md:193-214.
+- **O17 — Item (4), Proibido e Pronto.** Compatíveis com a célula soberana, o escopo literal e o rito de pouso. O estudo precede qualquer construção do miolo, e as fatias preservam o rito herdado. app/docs/LEIS.md:71; CLAUDE.md:14-31; .claude/skills/cura-e-selos/SKILL.md:39-54.
+- **O18 — Emendas.** Nenhuma obrigação fica órfã. A expressão «comparação da noite» do item (6) de x_2 passa a remeter à comparação horária enquanto vigorar o item (3) de x_1, e à noturna depois da fatia 4. Atualizar essa referência no contrato. CLAUDE.md:30-31.
+
+### NAO VERIFICADO
+
+- Instalação efetiva da grade em produção, duração da futura comparação e visibilidade das travas do host dentro do container. [nao verificado]
+- Estado dos pousos, entrega da competência 12 nas três empresas e registro dos avais de 27/12 ou do contrato das fatias fora dos anexos. [nao verificado]
+- Igualdade futura da matriz, vazão, cobertura nominal dos 31 atos e alcance de menos de 1 s. [nao verificado]
 
 ## 27/12 00:17 · sessao 7b321bf6f344 · CENTRAL-DE-ACAO-LISTA · verificador · origem=Code
 
@@ -1179,22 +1218,4 @@ Níveis (c) e (d) podem ser medidos integralmente em memória.
 
 Execução e neutralidade efetiva [nao verificado].
 
-## 26/12 22:43 · sessao 32b1e08e3560 · CENTRAL-DE-ACAO-LISTA · construtor · origem=Code
-
-RESUMO: verde | proximo: Code rodar RED, mutantes e suite | onde: app/core/tests/test_largura_cheia_campo_resolver.py:65
-
-**Arquivos tocados**
-
-- app/core/tests/test_largura_cheia_campo_resolver.py:48 — teste Chromium com 16 combinações de tela, casca e largura.
-- app/templates/core/painel_campo.html:6 — `hx-view-lg` → `hx-view-full`.
-- app/templates/chamados/resolver.html:6 — `hx-view-lg` → `hx-view-full`.
-
-**RED e mutantes**
-
-Reverter individualmente cada classe para `hx-view-lg` deve derrubar o teste correspondente pela largura servida, na asserção da linha 65. [nao verificado] [nao verificado]
-
-Nenhum selo conflitante localizado. A ocorrência encontrada em app/holerite/tests/test_selo_barra_drawer.py:414 refere-se ao holerite.
-
-RED, mutantes e suíte aguardam execução pelo Code. [nao verificado] [nao verificado]
-
-_7266 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7267 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
