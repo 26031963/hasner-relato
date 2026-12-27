@@ -6,10 +6,11 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 27/12/2026 17:08:41.** Transcript: `1706461f-e34c-4fe8-91d4-390fe4560969.jsonl` (29.4 MB). Acoes na janela: **678**.
+**Medido em 27/12/2026 17:13:41.** Transcript: `1706461f-e34c-4fe8-91d4-390fe4560969.jsonl` (29.5 MB). Acoes na janela: **679**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 17:13:29 | Bash |  | `cd /home/ronald/saas-hasner; date +%T; python3 bin/rc_sem_colher.py 2>/dev/null; python3 -I - <<'EOF' import os,re B='/home/ronald/saas-hasner/logs/' D=B+'FOLHA-GESTAO-ETAPA-2/c8/' for f in ('tempo_passo/ar.log','tempo_cruzado/c8_p3.log','tempo_passo/c8.log','tempo_cruzado/ar_p2.log'): if os.path.exists(D+f): for l in open(D+f,errors='replace'): m=re.search(r"TEMPO (\S+) .*'Calendário inicial', (\ ...` |
 | 17:08:34 | Bash | Prepara bateria e pouso do comboio seguinte, desarmados | `cd /home/ronald/saas-hasner; python3 -I - <<'EOF' import re Q='/home/ronald/saas-hasner/logs/FOLHA-GESTAO-ETAPA-2/';S='d49d381d1937676e9c21b98cc61bbc9c9ddcdb91' W=open(Q+'c9/wt_foto.txt').read().strip() m=open(Q+'c7/monta.sh').read();a='B=94c6629e9e82257d9670f3a985d7e973c9957f9d';assert m.count(a)==1 open(Q+'c9/monta.sh','w').write(m.replace('/c7','/c9').replace(a,'B=6574d6ac2480f3d3447583a07fc5ba ...` |
 | 17:08:22 | Bash |  | `cd /home/ronald/saas-hasner; Q=logs/FOLHA-GESTAO-ETAPA-2; echo "== base do pouso c7 (elos 3 e 4)"; diff $Q/c7/pouso/lanca.sh $Q/c8/pouso/lanca.sh \| cut -c1-260; echo "== host c8"; cut -c1-420 $Q/c8/host/lanca.sh; date +%T` |
 | 17:08:21 | Bash | Espera única: acorda no próximo resultado de obra | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
