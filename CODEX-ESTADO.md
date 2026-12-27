@@ -1,7 +1,27 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 04:53** · publicado em **27/12/2026 04:54** (UTC-3)
+> Ultima resposta processada: **27/12/2026 05:00** · publicado em **27/12/2026 04:59** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 05:00 · sessao 6013404e1151 · - · - · origem=Ronald (tmux)
+
+- Inventário deve aceitar `relato/AAAA-MM-DD.md:N`, com número físico e ID inteiro. Referências obsoletas permanecem incertas. O reendereçamento da GRADE fica na fatia 2. `bin/gerar_inventario.py:376-430,451-466`.
+- Registro da Fatia 2 e selo AST devem migrar juntos, preservando todos os tokens e a antivacuidade. `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:236-282`, `bin/tests/test_relato_guarda_pedido_de_patch.sh:38-130,143-208,261-329`.
+- Selo de data deve conservar a autoria original dos títulos deslocados, comprovada mediante fixture Git real, incluindo títulos repetidos e virada de ano. `bin/tests/test_hora_da_secao_nao_e_futura.sh:33-119,172-258`. Atribuição segura pelo blame entre arquivos [não verificado].
+- Selos acima não apresentam nomes da lista fechada na cópia atual. Classificação do diff futuro [não verificado]. `bin/codex_pergunta.sh:345-358,406-416`.
+- Marcadores SEUS-CORTES permanecem no vivo. `bin/gerar_cortes.py:117-136`, `bin/tests/test_cortes_registrados.sh:18`.
+- Reserva proposta: 35 linhas de código e 205 de testes para inventário, registro e data. Estimativa [não verificado]. [nao verificado]
+
+## 27/12 05:00 · sessao 7687c0462eea · - · - · origem=Ronald (tmux)
+
+- B3 fotografa o vivo inteiro, mas julga somente o bloco do topo. Preservar janela, mtime e perguntas abertas exclusivamente do vivo. Buscar nos diários somente respostas elegíveis, preservando SHA, fotografia inicial, consumo e aprovação posterior. [bin/disjuntor.py:1228-1356,1375-1405,1995-2018,2074-2123]
+- A elegibilidade começa no disparo ou na última reprovação DESENHO. Como a data do arquivo diário ainda não garante a data da resposta, limitar pelo carimbo do aval após ler o histórico. [bin/disjuntor.py:1250-1299]
+- DESPACHO precisa do histórico inteiro. Erro de leitura impede conceder a exceção. [bin/disjuntor.py:4152-4185]
+- Stop delega a prova ao checador existente, bloqueando quando ele falha. Os demais julgamentos do topo continuam exclusivos do vivo. [bin/hook_stop_fila1.py:518-590,1732-1778,1827-1862]
+- Selos do último lote: `test_b3_solta_sozinho.sh:403-501`, `test_disjuntor.sh:1005-1014`, `test_agente_no_modelo.sh:222-246`, `test_relato_prova_no_stop.sh:20-42`.
+- Petrea exige mão única, Opus final e APROVA-DIFF. [CLAUDE.md:344-354] [bin/codex_pergunta.sh:324-358,406-416]
+
+Estimativa para o último lote: 100 linhas de código e 130 de testes, execução [nao verificado]. [nao verificado]
 
 ## 27/12 04:53 · sessao 88ddc1374257 · FOLHA-GESTAO-ETAPA-2 · construtor · origem=Code
 
@@ -1404,114 +1424,4 @@ O defeito estava ao alcance do verificador. O template acrescenta texto à linha
 
 Quem lê o texto renderizado da linha alterada e que regressões podem surgir nas buscas, filtros e demais consumidores quando o texto novo coincide total ou parcialmente com termos que antes identificavam outros elementos?
 
-## 27/12 03:55 · sessao 99712dc67e8f · SMOKE-NAVEGADOR-NAO-FECHA · construtor · origem=Code
-
-RESUMO: verde | proximo: Code certificar RED, mutantes e suíte, seguido do opus verificador | onde: app/core/tests/smoke_processo.py:73
-
-- **F-1.** Removida a condição que impedia o prazo vencido de prevalecer. O teste antigo foi preservado. `app/core/tests/smoke_processo.py:73`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:150`.
-- **F-2.** `_espera_grupo` preservada. O epílogo restaura o `__context__`, pois o `raise ... from` da espera também o substitui. `app/core/tests/smoke_processo.py:80`, `:113`.
-- **F-3.** Separados os casos de erro do `communicate` antes e depois do prazo. Ambos conferem a causa da falha da espera. `app/core/tests/test_smoke_processo_prazo.py:181`, `:203`.
-- **F-4.** Precedência aferida no epílogo, conforme as combinações abaixo. `app/core/tests/smoke_processo.py:71`.
-- **F-5.** Fieldset permanente, com trava herdada pelos campos e pelo envio. No HTMX, `dr` coleta os valores antes de `sr` aplicar a trava. `onload` e `onerror` chamam `lr` para removê-la, inclusive em resposta HTTP de erro. `app/templates/ponto/partials/_troca_de_plantao.html:24`, `:43`, `app/core/tests/vendor/htmx-1.9.10.min.js:1`.
-- **F-6.** Sonda nas duas cascas com conferência de 28/12, resposta de 26/12 retida, clique bloqueado, destravamento com frases novas e verificação do console. Esperas migradas para `matches(':disabled')`. `app/ponto/tests/test_o10d_troca_no_navegador.py:90`, `:189`, `app/core/tests/test_smoke_resolver_portas.py:1069`, `:1130`.
-
-**F-4 — Combinações**
-
-| Prazo | Communicate | Espera do grupo | Resultado esperado |
-|---|---|---|---|
-| Vigente | Sucesso | Sucesso | CompletedProcess |
-| Vigente | Sucesso | Falha | Erro da espera |
-| Vigente | Falha | Sucesso | Erro original |
-| Vigente | Falha | Falha | Erro original, espera na causa |
-| Vencido | Sucesso | Sucesso | Prazo |
-| Vencido | Sucesso | Falha | Prazo, espera na causa |
-| Vencido | Falha | Sucesso | Prazo, erro original no contexto |
-| Vencido | Falha | Falha | Prazo, erro original no contexto, espera na causa |
-
-Fonte comum: `app/core/tests/smoke_processo.py:65`, `:73`, `:89`, `:113`.
-
-Partida do alarme falha: prevalece o erro de partida, com eventual falha da espera do grupo na causa. `app/core/tests/smoke_processo.py:59`.
-
-Construção do Popen ultrapassa o prazo: o chamador recebe a falha de prazo. `app/core/tests/smoke_processo.py:32`.
-
-**RED-CERTO — Mutantes previstos**
-
-- Caso A: substituir `raise erro_original from erro_espera` por `raise`. O teste recebe o erro da espera em lugar do `OSError`. `app/core/tests/test_smoke_processo_prazo.py:181`.
-- Caso B: restaurar `and sys.exception() is None`. O teste recebe `OSError`. Remover apenas a restauração do contexto também derruba sua asserção de identidade. `app/core/tests/test_smoke_processo_prazo.py:203`, `:224`.
-- Navegador: restaurar o seletor `#troca-confirmar` provoca o erro de console na primeira conferência. Cortar a herança permite o clique durante a resposta retida. `app/ponto/tests/test_o10d_troca_no_navegador.py:100`, `:189`.
-
-**Ajuste adicional necessário:** migrado o selo estrutural existente, que exigia expressamente o predicado antigo. Acrescentado o mutante que o restaura. `app/core/tests/test_selo_smoke_processo.py:1009`, `:2263`.
-
-Sintaxe Python e `git diff --check` conferidos. Sintaxe JavaScript [nao verificado], pois Node está ausente. RED, mutantes, suíte e navegador permanecem [nao verificado], para certificação pelo Code. [nao verificado]
-
-## 27/12 03:55 · sessao 0978183be3b9 · GAVETA-CARREGA-UMA-VEZ-SO · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar RED-CERTO, mutantes e suite | onde: app/core/tests/test_smoke_gaveta_carrega_uma_vez.py:124
-
-### Decisões
-
-- **G-1.** Ouvinte global retirado integralmente. `app/templates/core/_drawer_generico.html:135`.
-- **G-2.** Processamento explícito da abertura, Espelho e Férias preservado. Nenhuma dependência do ouvinte encontrada na leitura estática. `app/templates/core/_drawer_generico.html:40,178,191`.
-- **G-3.** Histórico conferido. A causa provável está descrita abaixo. `5bbb8475a^:app/templates/core/_drawer_generico.html:25`.
-- **G-4.** Quatro percursos escritos pela porta HTTP existente, com ambas as cascas e espera pela conclusão dos XHRs e do settle. `app/core/tests/test_smoke_gaveta_carrega_uma_vez.py:39,71,124,171,199,266`.
-- **G-5.** Mutantes descritos abaixo. Mordida efetiva [nao verificado].
-- **G-6.** Comentário da gaveta e nota do selo anterior atualizados. Asserção preservada. `app/templates/core/_drawer_generico.html:35`, `app/holerite/tests/test_selo_previa_lote.py:15,43`.
-
-### G-2 — Censo de HTML recebido do servidor
-
-| Inserção | Processamento explícito | Dependia do ouvinte |
-|---|---|---|
-| `app/templates/core/_drawer_generico.html:34` | Sim, linha 40 | Não |
-| `app/templates/core/_drawer_generico.html:125` | Não | Não |
-| `app/templates/core/_drawer_generico.html:176` | Sim, linha 178 | Não |
-| `app/templates/core/_drawer_generico.html:191` | Sim | Não |
-| `app/templates/core/dashboard2.html:22,40` | Sim | Não |
-| `app/templates/core/dashboard2.html:181` | Não | Não |
-| `app/templates/chamados/partials/_js_resolver.html:258` | Sim, linha 276 | Não |
-| `app/templates/chamados/partials/_js_resolver.html:560` | Não, fragmento usado para leitura | Não |
-| `app/templates/chamados/painel_gestao.html:567` | Sim, linha 582 | Não |
-| `app/templates/chamados/partials/_busca_arquivados.html:70` | Não | Não |
-| `app/templates/chamados/partials/_meus_arquivados.html:50` | Não | Não |
-| `app/templates/colaboradores/partials/painel_situacional.html:183` | Sim, linha 184 | Não |
-| `app/templates/colaboradores/partials/_gaveta_posto_script.html:44,143,180,231,258` | Não | Não |
-| `app/templates/colaboradores/vincular.html:154` | Sim, linha 163 | Não |
-| `app/templates/colaboradores/vincular.html:187` | Não | Não |
-| `app/templates/colaboradores/partials/agenda_edit_dia.html:225` | Não | Não |
-| `app/templates/colaboradores/partials/agenda_modal.html:232,262` | Não | Não |
-| `app/templates/colaboradores/fila_solicitacoes_beneficio.html:125` | Não | Não |
-| `app/templates/ponto/fechamento.html:365` | Não | Não |
-| `app/templates/ponto/ausencias.html:248` | Não | Não |
-| `app/templates/ponto/turnos_abertos.html:139` | Não | Não |
-| `app/templates/ponto/tipos_ausencia.html:67` | Não | Não |
-| `app/templates/ponto/fila_justificativas.html:150` | Não | Não |
-| `app/templates/core/config/usuarios_ad.html:115` | Não | Não |
-| `app/templates/core/partials/_supervisores_script.html:233` | Não | Não |
-| `app/static/js/live-cell.js:46` | Não, instalação própria na linha 51 | Não |
-| `app/static/js/hasner-icons.js:51` | Não, SVG estático | Não |
-
-As inserções manuais acima não disparam `htmx:afterSwap`. O `insertAdjacentHTML` encontrado insere um ícone definido localmente. `app/templates/relatorios/espelho_pdf_avulso.html:142`. Dependência indireta em execução [nao verificado].
-
-### G-3 — Histórico
-
-O commit `5bbb8475a`, de 04/09, registra o incidente de 27/08 e introduz o processamento explícito da abertura da gaveta. Seu pai já processava o conteúdo recebido pela aba Férias, mas deixava sem processamento o conteúdo recebido pela abertura genérica. A causa provável do botão mudo era a ausência de processamento nesse último caminho. `5bbb8475a^:app/templates/core/_drawer_generico.html:25,85`.
-
-Hoje a abertura e a aba Férias processam seus respectivos fetches. Os swaps subsequentes são processados pelo próprio HTMX. `app/templates/core/_drawer_generico.html:40,191`, `app/core/tests/vendor/htmx-1.9.10.min.js:1`. O caminho exato do incidente histórico [nao verificado].
-
-### G-4/G-5 — REDs e mutantes
-
-| Teste | Defeito plantado que deve derrubá-lo | [nao verificado]
-|---|---|
-| Resolver, abertura e releitura — `app/core/tests/test_smoke_gaveta_carrega_uma_vez.py:124` | Restaurar o ouvinte original. A contagem exigida é de dois GETs de calendário, um por carregamento. |
-| Painel Situacional — `app/core/tests/test_smoke_gaveta_carrega_uma_vez.py:171` | Restaurar o ouvinte original. A contagem exigida é de dois GETs de cada rota, um por abertura. |
-| Férias — `app/core/tests/test_smoke_gaveta_carrega_uma_vez.py:199` | Retirar `htmx.process(contf)` da aba Férias. A primeira correção deixa de emitir o POST HTMX. Impedir o processamento nativo do `outerHTML` deve derrubar a segunda correção. |
-| Menu do dia — `app/core/tests/test_smoke_gaveta_carrega_uma_vez.py:266` | Restaurar o ouvinte original. O teste digita durante o primeiro swap e exige que o mesmo menu e texto sobrevivam às cargas subsequentes. |
-
-**Particularidade de G-5.** Retirar somente `htmx.process(corpo)` provavelmente permite que o percurso de Férias passe, pois a aba possui seu próprio processamento. A abertura genérica é exercitada pelos percursos Resolver e pelo selo anterior. `app/templates/core/_drawer_generico.html:40,191`, `app/holerite/tests/test_selo_previa_lote.py:43`. Resultado dos mutantes [nao verificado].
-
-Central e Lista de Colaboradores declaram `base.html` diretamente. Para exercitar `base_app.html`, o teste adapta apenas o template pai durante o render, seguindo o precedente existente. `app/core/tests/test_smoke_drawer_resposta_atrasada.py:117`, `app/core/tests/test_smoke_gaveta_carrega_uma_vez.py:75`.
-
-**Verificação estática:** sintaxe Python via AST, sintaxe JavaScript via V8 e diff sem erros de whitespace. Apenas os três arquivos autorizados alterados. RED, navegador, mutantes e suite [nao verificado]. [nao verificado]
-
-LEI-AKITA: origem=app/templates/core/_drawer_generico.html:135, testemunha=app/core/tests/vendor/htmx-1.9.10.min.js:1, RED=app/core/tests/test_smoke_gaveta_carrega_uma_vez.py:124, quem-mais-le=censo G-2, juizes novos=0, padrao=processamento nativo HTMX.
-
-_7353 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7355 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
