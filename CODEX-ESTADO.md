@@ -1,7 +1,114 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 02:26** · publicado em **27/12/2026 02:30** (UTC-3)
+> Ultima resposta processada: **27/12/2026 02:35** · publicado em **27/12/2026 02:36** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 02:35 · sessao 755ab320d0e5 · CENTRAL-DE-ACAO-LISTA · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar RED-CERTO, mutantes e suite | onde: app/core/tests/test_smoke_resolver_lista.py:65
+
+## Entrega do lote 3
+
+Construção entregue para as decisões 3.1 a 3.7 e para o coordenador de navegação D1 (`app/templates/chamados/partials/_js_resolver.html:100`).
+
+**Achado T-1:** falta ao contexto um indicador de que o período foi aplicado automaticamente. A view entrega `periodo_abertura` mesmo quando recebeu datas explícitas. O molde distingue os endereços ordinários pelo parâmetro recebido e conserva a origem da abertura durante a navegação. Quando uma data inválida é descartada pelo servidor, o contexto não permite distinguir essa situação com precisão. Campo proposto: `periodo_aplicado_automaticamente`. Sítio: `app/chamados/views_resolver.py:67,283`.
+
+## Decisões e REDs
+
+| Decisão | Implementação | Teste | [nao verificado]
+|---|---|---|
+| 3.1 | Caixa com rolagem própria e cabeçalho fixo. `app/templates/chamados/resolver.html:47` | `app/core/tests/test_smoke_resolver_lista.py:65` |
+| 3.2 / T-2 | Onze colunas, na ordem autorizada, e Chegou e viu em Cobrar. `app/templates/chamados/resolver.html:49` | `app/core/tests/test_smoke_resolver_lista.py:255` |
+| 3.3 / T-4 | Período, ver todos, Limpar e histórico do navegador. `app/templates/chamados/resolver.html:17,41`; `app/templates/chamados/partials/_js_resolver.html:156` | `app/core/tests/test_smoke_resolver_lista.py:65` |
+| 3.4 / T-6 | Coordenador único de fotografia, indicador e controles desabilitáveis. `app/templates/chamados/partials/_js_resolver.html:23,100` | `app/core/tests/test_smoke_resolver_lista.py:160,218,435` |
+| 3.5 | Validação da data completa pelo campo, dentro do intervalo aceito pelo servidor. `app/templates/chamados/resolver.html:18`; `app/templates/chamados/partials/_js_resolver.html:182` | `app/core/tests/test_smoke_resolver_lista.py:65` |
+| 3.6 / T-7 | Dados completos do primeiro sobrevivente, inclusive cadastro, resposta, folha, idade e aparelho. `app/templates/chamados/partials/_resolver_pessoa.html:7`; `app/templates/chamados/partials/_js_resolver.html:345` | `app/core/tests/test_smoke_resolver_lista.py:255` |
+| 3.7 / T-3 | Número separado do texto da medição de HE e criação de novas pílulas na releitura. `app/templates/core/_barra_gestao.html:67`; `app/templates/chamados/partials/_js_resolver.html:369` | `app/core/tests/test_smoke_resolver_lista.py:255` |
+| T-5 | Busca automática e atualização manual pelo endereço efetivo, com marco assinado. `app/templates/chamados/partials/_js_resolver.html:123` | `app/core/tests/test_smoke_resolver_lista.py:345` |
+| D3 | Soma das linhas em páginas sucessivas, incluindo Outros casos. | `app/core/tests/test_smoke_resolver_lista.py:65` |
+
+A largura `hx-view-full` já estava presente nas duas telas da BASE, conforme a emenda do corte LARGURA-CHEIA-VAI-JA. `app/templates/chamados/resolver.html:6`; `app/templates/core/painel_campo.html:6`; `app/docs/CORTES.md:2445,2448`.
+
+A invalidação da abertura pendente reutiliza `fecharDrawer`, que já incrementava `numeroAberturaDrawer`. `app/templates/core/_drawer_generico.html:13,91`.
+
+## Corridas D1
+
+| RED | Prova |
+|---|---|
+| D1-A | Troca de lado enquanto a atualização manual está retida. `app/core/tests/test_smoke_resolver_lista.py:345` |
+| D1-B | Troca de motivo no mesmo lado enquanto a fotografia automática está retida. `app/core/tests/test_smoke_resolver_lista.py:160` |
+| D1-C | POST gravado com resposta retida, navegação aguardando conclusão. `app/core/tests/test_smoke_resolver_lista.py:218` |
+| D1-D | Troca de plantão com resposta interrompida no socket e filtro solicitado durante o XHR. `app/core/tests/test_smoke_resolver_lista.py:435` |
+| D1-E | Tentativa de submissão e navegação concorrentes durante GET explícito. `app/core/tests/test_smoke_resolver_lista.py:160` |
+| D1-F | Abertura atrasada da pessoa aposentada pela troca de recorte. `app/core/tests/test_smoke_resolver_lista.py:345` |
+| D1-G | Erro de releitura antiga entregue depois da instalação de novo recorte. `app/core/tests/test_smoke_resolver_lista.py:218` |
+| D1-H | Falha explícita preservando aviso, endereço, fotografia e gaveta. `app/core/tests/test_smoke_resolver_lista.py:160,345` |
+| D1-I | Folga coletiva em segunda página de ver todos, atualização manual pelo marco corrente. `app/core/tests/test_smoke_resolver_lista.py:345` |
+| D1-J | Prova existente da segunda decisão durante busca coletiva, adaptada ao endereço efetivo. `app/core/tests/test_smoke_resolver_portas.py:535` |
+| D1-K | Prova existente do fim recalculado, complementada pelo clique no próximo marco da gaveta. `app/core/tests/test_smoke_resolver_portas.py:502`; `app/core/tests/test_smoke_resolver_lista.py:65,345` |
+
+A corrida D1-B foi instrumentada com Motivo. Período, página e busca têm provas próprias de troca e trava. A repetição da corrida com cada um desses controles permanece [nao verificado].
+
+## Motivos de RED na BASE
+
+Queda esperada pela leitura do contraste com a BASE. Execução [nao verificado].
+
+- **65:** tabela com seis colunas, navegação de documento e ausência de caixa limitada.
+- **160:** pílula executava navegação nativa e não havia identidade da navegação explícita.
+- **218:** navegação não aguardava a conclusão do POST.
+- **255:** faltavam as células novas, a atualização completa e a apresentação textual da medição.
+- **345:** atualização manual sem preservação do marco efetivo e navegação nativa.
+- **435:** mudança do filtro durante XHR não aguardava a resposta da troca.
+
+Todos em `app/core/tests/test_smoke_resolver_lista.py`, nas linhas indicadas. D1-J e a parte automática de D1-K já possuíam as provas na BASE, conforme `app/core/tests/test_smoke_resolver_portas.py:502,535`.
+
+## Mutantes para o Code plantar
+
+Os trechos de origem abaixo pertencem aos arquivos entregues. Morte efetiva dos mutantes [nao verificado].
+
+| Regra | Antes → depois |
+|---|---|
+| 3.1 — rolagem | `max-height:65vh;max-width:100%;` → `max-width:100%;`. `app/templates/chamados/resolver.html:47` |
+| 3.1 — cabeçalho | `position:sticky;top:0;z-index:1;` → `position:static;`. `app/templates/chamados/resolver.html:49` |
+| 3.2 — frase | `{{ c.frase }}` → `{{ c.resposta }}`. `app/templates/chamados/resolver.html:65` |
+| 3.2 — Resposta | `{{ c.resposta_lista }}` → `{{ c.resposta }}`. `app/templates/chamados/resolver.html:66` |
+| 3.3 — marca | `<input type="hidden" name="ver_todos" value="{{ filtros.ver_todos }}">` → linha removida. `app/templates/chamados/resolver.html:17` |
+| 3.4 — feedback | `indicador.hidden = !ativo;` → `indicador.hidden = true;`. `app/templates/chamados/partials/_js_resolver.html:28` |
+| 3.4 — trava | `controle.disabled = true;` → `controle.disabled = false;`. `app/templates/chamados/partials/_js_resolver.html:41` |
+| 3.4 — links | `link.inert = ativo;` → `link.inert = false;`. `app/templates/chamados/partials/_js_resolver.html:49` |
+| 3.5 — data | `if (navegando || !form.checkValidity()) return;` → `if (navegando) return;`. `app/templates/chamados/partials/_js_resolver.html:183` |
+| 3.6 — recuperação | `tela.querySelector('[data-filtro-resolver]').reset();` → linha removida. `app/templates/chamados/partials/_js_resolver.html:167` |
+| 3.7 — sobrevivente | `data-primeiro-resposta="{{ primeiro.resposta_lista }}"` → `data-primeiro-resposta="{{ primeiro.resposta }}"`. `app/templates/chamados/partials/_resolver_pessoa.html:8` |
+| 3.7 — dica | `dica.title = 'Aberto em ' + dados.primeiroAbertura;` → linha removida. `app/templates/chamados/partials/_js_resolver.html:405` |
+| 3.8 — texto de HE | `{{ it.numero_texto\|default:it.numero }}` → `{{ it.numero }}` no ramo optativo. `app/templates/core/_barra_gestao.html:67` |
+| 3.8 — delta | `pilula.dataset.numero = atual;` → `pilula.dataset.numero = Number(numero.textContent) + delta;`. `app/templates/chamados/partials/_js_resolver.html:376` |
+| 3.9 — marco | `const link = pagina.cloneNode();` → `const link = document.createElement('a'); link.href = tela.dataset.urlInicio;`. `app/templates/chamados/partials/_js_resolver.html:337` |
+| D1-A/B | `const vigente = () => geracao === geracaoBusca;` → `const vigente = () => true;`. `app/templates/chamados/partials/_js_resolver.html:105` |
+| D1-C/D | `if (explicita) while (gravando.size) await new Promise(resolve => liberarBusca.add(resolve));` → linha removida. `app/templates/chamados/partials/_js_resolver.html:120` |
+| D1-E | `if (navegando \|\| !secao?.isConnected \|\| (confirmado && (!form.isConnected \|\| !gavetaVisivel(secao)))) return;` → retirar `navegando \|\|`. `app/templates/chamados/partials/_js_resolver.html:568` |
+| D1-F | `fecharDrawer();  // também aposenta a abertura pendente` → linha removida. `app/templates/chamados/partials/_js_resolver.html:154` |
+| D1-G | `if (recorteLido !== recorte) return;` → linha removida no tratamento de falha. `app/templates/chamados/partials/_js_resolver.html:450` |
+| D1-H | `tela.querySelector('[data-filtro-resolver]').reset();` → linha removida. `app/templates/chamados/partials/_js_resolver.html:167` |
+| D1-I | `destino \|\| tela.dataset.urlAtual` → `destino \|\| tela.dataset.urlInicio`. `app/templates/chamados/partials/_js_resolver.html:123` |
+| D1-J | `if (versao !== revisao) continue;` → linha removida. `app/templates/chamados/partials/_js_resolver.html:143` |
+| D1-K | `if (fim) preencherFim(fim);` → linha removida. `app/templates/chamados/partials/_js_resolver.html:92` |
+
+## Testes antigos alterados [nao verificado]
+
+- `app/core/tests/test_smoke_resolver.py:27` — substituição da captura do submit nativo pela observação das portas reais; em `:302`, ampliação da conferência da linha de HE.
+- `app/core/tests/test_smoke_resolver_portas.py:92,122,407,455,502,535,584,956` — instrumento preparado para o endereço efetivo, contador numérico e navegação no mesmo documento.
+- `app/core/tests/test_smoke_painel_campo.py:45,82` — conferência da largura e ausência de rolagem lateral.
+- `app/chamados/tests/test_resolver_decide.py:383,394,514` — abertura das exceções sem dia em ver todos.
+- `app/chamados/tests/test_resolver_atos.py:63,84,199` — mesmo ajuste nas exceções sem dia.
+- `app/chamados/tests/test_resolver_lista_autoridades.py:84,199,204` — abertura dessas exceções em ver todos, pela função `comparar`.
+
+## Verificação entregue
+
+- Seis testes novos, com **12 aberturas de navegador previstas**, pelas duas cascas. `app/core/tests/test_smoke_resolver_lista.py:65,160,218,255,345,435`; `app/core/tests/test_smoke_resolver_portas.py:92`.
+- AST dos sete arquivos Python alterados e sintaxe V8 do JavaScript de produção e das sondas novas conferidas. `app/templates/chamados/partials/_js_resolver.html:4`; `app/core/tests/test_smoke_resolver_lista.py:21`.
+- RED executado, morte dos mutantes, renderização byte a byte dos demais usuários da barra e suíte inteira [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=app/templates/chamados/partials/_js_resolver.html:100, testemunha=app/chamados/views_resolver.py:277 + primeiro enriquecido em :306, RED=app/core/tests/test_smoke_resolver_lista.py:65, quem-mais-le=lista + gaveta + barra compartilhada, juizes novos=0, padrao=Single Writer Principle (app/docs/GLOSSARIO.md:12).
 
 ## 27/12 02:26 · sessao 272637039199 · SMOKE-NAVEGADOR-NAO-FECHA · construtor · origem=Code
 
@@ -1679,60 +1786,4 @@ O RED compara a consulta antiga com a nova em conteúdo e ordem, incluindo os qu
 
 AST dos dois arquivos e `git diff --check` concluídos sem erros. Suíte, RED executado, mutante e desempenho em produção [nao verificado]. [nao verificado]
 
-## 27/12 01:47 · sessao 8ce6346a5c35 · EC141-JORNADA-42H-1012-1110 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir REDs, mutantes, suite inteira e opus final | onde: app/escala/models.py:55,1052
-
-### Decisões
-
-- **V-1** — Corrigido o desconto da pausa na soma nominal dos dias próprios. Testes em `app/escala/tests/test_carga_do_tipo.py:36,211`. Cura em `app/escala/models.py:1052`.
-- **V-2** — Folgas insuficientes exigem motivo mesmo com horas indeterminadas. Testes de julgamento, criação, edição, filtro e contador em `app/escala/tests/test_carga_do_tipo.py:90,218,237` e `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:939`.
-- **V-3** — Fonte documental incluída no inventário. `bin/sombra_regras_pessoais.py:100`. Teste em `app/core/tests/test_carga_semanal.py:470`.
-- **V-4** — Retirado `TypeError` da captura de exceções. Teste em `app/escala/tests/test_carga_do_tipo.py:141`. Cura em `app/escala/models.py:1056`.
-- **V-5** — Acrescentada cobertura noturna de 40h00 por duração e 35h00 por janela, ambas com duas folgas. `app/escala/tests/test_carga_do_tipo.py:62`.
-
-### REDs e mutantes
-
-| Regra | Mordida esperada na BASE |
-|---|---|
-| V-1 | O sábado de 4h perde 60 min, e o de 5h perde 60 min em vez de 15. O caso do laudo soma 42h e salva sem motivo. `app/escala/tests/test_carga_do_tipo.py:36,211` |
-| V-2 | Criação e edição passam sem motivo. Na lista normal, o contador de afetados fica zerado. No filtro, o tipo desaparece. `app/escala/tests/test_carga_do_tipo.py:218,237`, `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:939` |
-| V-3 | A fonte sintética permanece legível e falha na expressão de texto mascarado. `app/core/tests/test_carga_semanal.py:477` |
-| V-4 | O `TypeError` interno plantado é capturado e convertido em horário inválido. `app/escala/tests/test_carga_do_tipo.py:141` |
-
-Defeitos a plantar:
-
-- **V-1** — Trocar `intervalo = min(intervalo, piso_intervalo_art71(bruto))` por `intervalo = intervalo`. `app/escala/models.py:1055`.
-- **V-2** — Trocar `JulgamentoCarga(True, True, texto, medivel=False)` por `JulgamentoCarga(False, False, texto, medivel=False)`. `app/escala/models.py:64`.
-- **V-3** — Trocar `('fonte', 'motivo')` por `('motivo',)`. `bin/sombra_regras_pessoais.py:100`.
-- **V-4** — Trocar `except (ValueError, AttributeError, IndexError, OverflowError)` por `except (ValueError, TypeError, AttributeError, IndexError, OverflowError)`. `app/escala/models.py:1056`.
-
-V-5 é cobertura prevista para passar na BASE. Resultado efetivo dos REDs, mutantes e testes [nao verificado]. [nao verificado]
-
-### V-4 — Exceções
-
-| Exceção | Valor de cadastro que a produz |
-|---|---|
-| `ValueError` | HPD com `hi='hora:00'`. `app/escala/models.py:270` |
-| `AttributeError` | HPD `{'0': 'ilegível'}`. `app/escala/models.py:392` |
-| `IndexError` | HPD com `hi='07'`. `app/escala/models.py:277` |
-| `OverflowError` | HPD com `hi='2147483648:00'`. `app/escala/models.py:277` |
-
-`TypeError` foi retirado porque os horários HPD passam por conversão textual, a duração é um campo inteiro e o escritor a converte antes da soma. `app/escala/models.py:166,270`, `app/escala/services/cadastro_tipo.py:249`. Os valores ilegíveis estão cobertos em `app/escala/tests/test_carga_do_tipo.py:115,127`.
-
-### V-3 — Execução do RED
-
-O selo de host menciona exclusivamente `bin/deploy.sh` entre os itens da LISTA FECHADA, o que proíbe sua alteração nesta volta. `bin/tests/test_inventario_pessoal_no_commit.sh:7`, `bin/codex_pergunta.sh:352-357`.
-
-O teste alternativo lê o inventário real. O Code precisa disponibilizar o `bin/` da cópia em `/sombra_bin` quando executar o teste em container. Sem o arquivo, o caso é marcado como skip. `app/core/tests/test_carga_semanal.py:470-475`.
-
-### V-2 — Leitores e trilha
-
-- **Lista e contador** — Exibem a insuficiência de folgas, a impossibilidade de medir horas e o número de ativos afetados no posto. `app/escala/views.py:178-192,276`.
-- **Prévia do wizard** — Exibe as duas informações e a exigência de motivo. `app/escala/views_wizard.py:252`, `app/templates/escala/_wizard_preview.html:5-7`.
-- **Vínculo** — Exibe o aviso de escala fora da regra e permite prosseguir. `app/colaboradores/services/vinculo.py:93,183,420`.
-- **Trilha** — Grava `minutos=None`, uma folga conhecida, duas exigidas, teto aplicável, autor, data, motivo e texto do julgamento. `app/escala/services/cadastro_tipo.py:390-404`.
-
-**Entrega:** cinco arquivos autorizados alterados. Conferência estática realizada. Certificação do comportamento, REDs, mutantes e suite inteira permanece com o Code e o opus verificador [nao verificado]. [nao verificado]
-
-_7313 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7314 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

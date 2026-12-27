@@ -19667,6 +19667,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**27/12 02:35:13 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:cf7d32570b (957 car., na trilha privada)
+
 **27/12 02:24:36 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:1cadf5e6e1 (994 car., na trilha privada)
 
 **27/12 01:31:25 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:4cfe906921 (57 car., na trilha privada)
@@ -24856,3 +24858,11 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 02:29 superado SMOKE-NAVEGADOR-NAO-FECHA censo_console/r.rc (02:28 rc=9): parado por mim, a base mudou para 0bd32092e
 - 02:29 SMOKE-NAVEGADOR-NAO-FECHA: 0bd32092e na cópia, a porta comum vê erro de JavaScript (prova no navegador da imagem em construtor_l1c/prova/s.txt). ACHADO, bug provado: a porta não espera o navegador morrer antes de apagar o perfil (até 10 processos vivos por até 50 ms em toda abertura, medida_encerramento/placar.txt; 1 queda em 161 testes); cura em construtor_l1d. Medida das telas com a porta curada em censo_telas
 - 02:30 colhido GESTAO-DE-CAMPO-PAGINA-UNICA l5/volta/r.rc (02:30 rc=0): inteira de d23539f22, 22.128 OK
+- 02:33 superado CENTRAL-DE-ACAO-LISTA l1/r3/r.rc (02:32 rc=9): parado por mim. ACHADO: a montagem do lote 1 (setUpTestData de AutoridadesDaListaTest) e a do lote 2 (ListaTest) nunca rodam, porque a Cena tem @freeze_time na classe e o freezegun 1.5.5 liga o setUpClass à Cena; os 8 defeitos dados como pegos no l1/r3 caíam também sem defeito e não valem como prova. Main limpa (censo por AST, 5.464 classes; a única outra, test_ui_painel_mostra_o_app_orm.py:57, já contorna). Cura na Cena, no conserto do lote 3
+- 02:34 DESPACHO GESTAO-DE-CAMPO-PAGINA-UNICA: verificação da obra inteira -> Codex (verif_l5), adiantada da junção com a LISTA
+- 02:34 colhido CENTRAL-DE-ACAO-LISTA l2/r0/r.rc (02:33 rc=1): vermelho pelos três motivos já achados (montagem da Cena, dia_do_fato no caso à mão, import de ponto no topo); refeito depois do construtor_l3b
+- 02:34 superado CENTRAL-DE-ACAO-LISTA l2/r1/r.rc (02:33 rc=2): não gastou a pista, os 22 defeitos se refazem sobre o conserto
+- 02:34 superado GESTAO-DE-CAMPO-PAGINA-UNICA verif_l5/anexo_errado/r.rc (02:34 rc=9): parado por mim no primeiro minuto, anexo dos testes vazio; relançado certo em verif_l5
+- 02:34 colhido EC141-JORNADA-42H-1012-1110 txt12_l2/v1/r1/r.rc (02:34 rc=0): recorte verde e todos os defeitos plantados pegos; verificador da volta 1 abre sozinho em v1/verif
+- 02:35 colhido CENTRAL-DE-ACAO-LISTA l2/cena/r.rc (02:35 rc=0): a rodada parou sem resultado (falha que o paralelo não devolve, KeyError posto num subTest); refeita com um processo em l2/cena2
+- 02:36 colhido CENTRAL-DE-ACAO-LISTA construtor_l3/r.rc (02:35 rc=0): lote 3, a tela da lista, entregue; diff em leitura
