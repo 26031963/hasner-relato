@@ -1,7 +1,198 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 12:02** · publicado em **27/12/2026 12:02** (UTC-3)
+> Ultima resposta processada: **27/12/2026 12:06** · publicado em **27/12/2026 12:08** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 12:06 · sessao 9ae9a4a8bb74 · CENTRAL-DE-ACAO-LISTA-F3 · leitura · origem=Code
+
+RESUMO: achado | proximo: volta 2 do bloco 1 | onde: app/chamados/services/lista_resolver_lavrada.py:511
+DECISAO: continuar | mesma classe: sim | lei: CLAUDE.md:166-170,222-235
+
+## 1. Mesma classe
+
+**Sim, B4.**
+
+- B4, primeira leitura: “contabilização de falha, purga e diagnóstico executam fora desse timeout.” `app/chamados/services/lista_resolver_lavrada.py:431-467` (revisão anterior, x_3).
+- B6, segunda leitura: “A volta interrompe a corrida antes de contabilizar a falha quando o saldo acaba.” `app/chamados/services/lista_resolver_lavrada.py:507-515`.
+
+A cura do orçamento deixou a contabilização da tentativa dependente do saldo que a própria tentativa consome. O gatilho do LACO por classe se cumpre. `CLAUDE.md:222-226`
+
+## 2. B6 bloqueia pelo PRINCIPIO
+
+Sequência deduzida do código:
+
+- Corrida 1: aviso doente e aviso saudável, ambos com zero tentativas, entram na mesma fotografia. Uma linha lavrada presa impede a publicação. `app/chamados/services/lista_resolver_lavrada.py:218-231,443-448`
+- Esgota-se o orçamento. A fotografia reverte e o `break` impede a contabilização da tentativa. Ambos continuam pendentes com zero tentativas. `app/chamados/services/lista_resolver_lavrada.py:277-288,507-515`
+- Corridas 2 a N: repete-se o agrupamento. **Desde a primeira corrida o saudável fica sem avançar, por número ilimitado de corridas.** `app/chamados/services/lista_resolver_lavrada.py:443-454`
+
+`reconstruir_lista_resolver --apply` pode reparar a projeção quando a fonte e as linhas estiverem disponíveis. A fila permanece intacta, inclusive suas tentativas. O B6 sobrevive à reconstrução. `app/chamados/management/commands/reconstruir_lista_resolver.py:23-29`, `app/chamados/services/lista_resolver_lavrada.py:319-344`
+
+Nenhum ato emite aviso ainda, conforme a declaração do bloco 1. Isso diminui a exposição atual. **Continua bloqueando**, pela regressão criada na volta e pelo comprometimento da entrega obrigatória de frescor da fatia. `app/config/crons.py:849-852`, `CLAUDE.md:166-170`, `app/docs/CORTES.md:2479`
+
+Reprodução executada e ocorrência em produção [nao verificado].
+
+## 3. Decisão pela lei viva
+
+**DECIDIDO PELA LEI, PARADA 3 e ENTRADA-DE-OBRA (5): continuar | contestavel.** `CLAUDE.md:231-235,277-281`
+
+- Item (2). O impacto original da obra é de 556 colaboradores, 0 minutos, nenhuma competência. Quantos seriam atingidos especificamente pelo B6 [nao verificado]. O corte da obra determina expressamente que a medição do item (2) se registra e não barra esta fatia. `app/docs/CORTES.md:2474,2483`
+- Item (3). A reconstrução existente recupera a projeção, mas não resolve o impedimento da fila. `CLAUDE.md:270-272`, `app/chamados/services/lista_resolver_lavrada.py:319-344`
+- Item (5). Resta uma volta autorizada. A correção cabe nos campos e na trava existentes, respeitando MENOS-E-MAIS. `CLAUDE.md:179-183,277-281`, `app/chamados/models.py:5761-5765`
+
+## 4. Menor cura da classe
+
+**Escolha (a), contabilizar duravelmente antes da publicação e zerar na confirmação.** Reaproveitar `_falhar_avisos` como reserva da tentativa, conservando os cinco limites e o isolamento já existente. `app/chamados/services/lista_resolver_lavrada.py:443-455`
+
+| Falha | Tentativa com a cura | Isolamento e próxima corrida |
+|---|---|---|
+| Orçamento esgotado | Sobrevive ao rollback | Doente passa a seleção individual. |
+| Conexão perdida após reserva | Sobrevive à perda da sessão | Nova corrida adquire a advisory e retoma individualmente. |
+| Linha lavrada presa | Sobrevive ao timeout SQL | Doente isolado, sai da seleção ao atingir cinco. |
+| Erro de fonte | Sobrevive ao rollback | Saudáveis avançam individualmente quando houver saldo. |
+
+Comportamento proposto sobre `app/chamados/services/lista_resolver_lavrada.py:53-75,255-288,443-455,490-515`.
+
+Com dois avisos e o doente mais antigo consumindo todo o saldo, a corrida 1 contabiliza ambos. As corridas 2 a 5 tentam individualmente o doente. A corrida 6 pode confirmar o saudável. A ordem atual permite essa espera finita. `app/chamados/services/lista_resolver_lavrada.py:443-455`
+
+Se a própria linha do aviso estiver presa, usar `skip_locked` na reserva para permitir o avanço dos demais. Se a reserva falhar antes do commit, nenhuma tentativa foi adquirida. `app/chamados/services/lista_resolver_lavrada.py:458-462,490-515` (proposta).
+
+**(b)** Reservar saldo ajuda no timeout, mas perde a contabilização se a sessão cair ou a própria gravação da tentativa ficar presa. `app/chamados/services/lista_resolver_lavrada.py:53-61,513-515`
+
+**(c)** A corrida seguinte não dispõe de registro durável que identifique os avisos da tentativa interrompida. Persistir essa identificação antes da publicação equivale a (a). `app/chamados/models.py:5761-5765`, `app/chamados/services/lista_resolver_lavrada.py:482-515`
+
+Antes, trecho literal de `app/chamados/services/lista_resolver_lavrada.py:511-515`
+
+```python
+if not ids or monotonic() >= limite:
+    break
+with transaction.atomic(), _saldo_sql(limite, conferir):
+    if aplicar:
+        _falhar_avisos(ids, relogio())
+```
+
+Depois, recorte proposto para `app/chamados/services/lista_resolver_lavrada.py:490-515`
+
+```python
+with _fotografia(aplicar, limite=limite, conferir=conferir):
+    avisos = _selecionar_avisos(vistos, instante, aplicar)
+    if not avisos:
+        break
+    ids = {a.pk for a in avisos}
+    if aplicar:
+        _tentar_avisos(ids, instante)  # atual _falhar_avisos
+vistos.update(ids)
+instante = max(instante, relogio())
+with _fotografia(aplicar, limite=limite, conferir=conferir):
+    # Alcance e publicação existentes.
+    if aplicar:
+        AvisoResolver.objects.filter(pk__in=ids).update(
+            aviso_estado='confirmado', aviso_confirmado_em=instante,
+            aviso_erro=None, aviso_tentativas=0)
+```
+
+A quinta reserva já deixa o estado `falha`, conservado se a publicação fracassar e substituído por `confirmado` se vencer. Uma interrupção após o commit da reserva consome a tentativa. A baixa continua atômica com a publicação. `app/chamados/services/lista_resolver_lavrada.py:451-455,500-503` (proposta).
+
+## 5. Fila de x_4
+
+- **Entra:** item 1, restauração do `statement_timeout` nas duas saídas. Prova pequena da fotografia que será reutilizada. `app/chamados/services/lista_resolver_lavrada.py:255-288`
+- **Entra em parte:** item 2, aviso posterior ao relógio, diretamente pertinente à separação da seleção e publicação. Chave negativa e perda da advisory na mesma sessão ficam como saldo do bloco 1. `app/chamados/services/lista_resolver_lavrada.py:53-61,490-495`
+- **Blocos 2 e 3:** item 3, logger dentro de `except` exterior, pelas portas produtoras reais. `app/core/observ.py:73-82`
+- **Bloco 4:** item 4, contrato do diagnóstico sob orçamento esgotado. `app/chamados/services/lista_resolver_lavrada.py:520-527`
+- **Dono do contrato F2/F3:** item 5, vinculação automática da prova de idempotência da baixa. `app/core/contratos_estruturais.py:505-510`
+
+Cabimento estimado dentro do teto, contagem efetiva [nao verificado]. Identidade Git independente, execução dos REDs e mutantes [nao verificado]. Saldo do bloco 1 não autoriza terceira volta. `app/docs/CORTES.md:2484`
+
+## 6. Pedido do construtor
+
+PAPEL: construir  
+OBRA: CENTRAL-DE-ACAO-LISTA-F3, conserto final do bloco 1 de 4, B6.  
+APETITE: 1 passada. Teto 40 linhas de produção e 90 de teste. Volta 2 de 2 da fatia 3 inteira.   [nao verificado]
+BASE: @H@. COPIA: @W@ (HEAD = BASE, limpa)  
+CASO-DE-ORIGEM: aviso doente consome todo o orçamento repetidamente → tentativa sobrevive, doente passa a retry individual e saudáveis voltam a avançar. `app/chamados/services/lista_resolver_lavrada.py:443-515`  
+ARQUIVOS: app/chamados/services/lista_resolver_lavrada.py, app/chamados/tests/test_avisos_resolver.py
+
+leitores:
+- Estados, campos e restrições do aviso. `app/chamados/models.py:5761-5832`
+- Comando consumidor e sinal de falha. `app/chamados/management/commands/consumir_avisos_resolver.py:16-25`
+- Reconstrução independente da fila. `app/chamados/services/lista_resolver_lavrada.py:319-344`
+
+escritores:
+- Trava, orçamento e fotografia. `app/chamados/services/lista_resolver_lavrada.py:33-75,255-288`
+- Seleção, contabilização e baixa. `app/chamados/services/lista_resolver_lavrada.py:443-515`
+
+decisoes:
+- Selecionar e reservar a tentativa em transação própria, sob a mesma advisory e o mesmo orçamento da corrida. Reaproveitar `_falhar_avisos`, renomeando para `_tentar_avisos`. `app/chamados/services/lista_resolver_lavrada.py:443-455`
+- Filtrar a criação pelo relógio antes do limite de seleção. Em aplicação, usar `select_for_update(skip_locked=True)`. Simulação permanece somente leitura. `app/chamados/services/lista_resolver_lavrada.py:277-288,443-448`
+- Começar a publicação somente após commit da reserva e com saldo. Relógio atualizado, confirmação nunca anterior à criação, baixa e zeragem das tentativas no commit da publicação. `app/chamados/services/lista_resolver_lavrada.py:490-506`
+- Preservar a conferência da sessão após erro, interromper se a reserva não foi concluída ou a trava foi perdida. Quinta tentativa esgotada conserva `falha`. `app/chamados/services/lista_resolver_lavrada.py:53-75,451-455,507-515`
+
+RED:
+- R1. Dois avisos, projeção do doente presa por outra conexão, cinco corridas esgotadas e sexta saudável confirmada. Defeito plantado: contar só depois da fotografia. `app/chamados/tests/test_avisos_resolver.py:165-179,354-405`
+- R2. Ampliar B3 para perdas antes e depois do commit da reserva. Antes, zero tentativas. Depois, uma no selecionado e zero no outro, sem publicação ou purga após a perda. Defeito plantado: reserva dentro da transação que publica. `app/chamados/tests/test_avisos_resolver.py:305-352`
+- R3. Linha do próprio aviso presa e outro aviso livre. Livre confirmado, preso preservado. Defeito plantado: seleção que espera a linha presa. `app/chamados/tests/test_avisos_resolver.py:354-377`
+- R4. Reforçar R5, R8 e R9. Simulação conserva tentativas, erro de fonte conta uma vez, quinto fracasso termina em falha e sucesso zera tentativas. Defeitos plantados: retirar a zeragem ou a transição da quinta tentativa. `app/chamados/tests/test_avisos_resolver.py:90-107,140-179`
+- R5. Mesma conexão, restaurar `statement_timeout` depois do sucesso e do rollback. Defeito plantado: timeout de sessão em lugar de `SET LOCAL`. `app/chamados/services/lista_resolver_lavrada.py:255-288`
+- R6. Aviso posterior ao relógio da seleção permanece pendente com zero tentativas. Defeito plantado: retirar o corte temporal. `app/chamados/services/lista_resolver_lavrada.py:490-495`
+
+perguntas de lei: 0
+
+PROIBIDO: arquivo fora de ARQUIVOS, campo novo, migration, mecanismo novo, segunda trava, segunda montagem, mudança da reconstrução, produtores de aviso, agendamento, afrouxar testes, import dentro de função quando couber no topo, relógio solto em teste, suíte, migrate ou commit. [nao verificado]
+
+ENTREGA: primeira linha do r.md no formato RESUMO pedido, B6 com arquivo:linha da cura, asserções vermelhas na BASE, antes e depois literal de cada defeito plantado e teste que o pega, contagem do diff de produção e teste, saldo por bloco dono e pendências [nao verificado]. LEI-AKITA padrao=Transactional Outbox, conforme `app/docs/GLOSSARIO.md:17`.
+
+## 27/12 12:04 · sessao fc7396455d26 · PAINEL-APROVA-COM-CONFIRMACAO · construtor · origem=Code
+
+RESUMO: achado | proximo: Code certificar RED-CERTO, mutantes e suíte | onde: app/ponto/services/ausencia.py:964
+
+Construção entregue na cópia, dentro do teto de 90 linhas tocadas.
+
+## Decisões
+
+- **D-1.** Registro único exige ausência de raiz referenciada e de qualquer filha. `app/ponto/services/ausencia.py:970`
+- **D-2.** Painel, Resolver e porta consultam a mesma função. `app/ponto/services/ausencia.py:964`, `app/ponto/views.py:2100`, `app/chamados/services/resolver_caso.py:177`
+- **D-3.** Identidade inclui todos os campos exigidos. `app/ponto/services/ausencia.py:972`
+- **D-4.** Comparação sob trava, com exceção para a chegada exclusiva do documento. `app/ponto/views.py:2804`
+- **D-5.** Motivo, campo oculto, novo rótulo e guarda de decisão. `app/templates/ponto/partials/painel_ausencia.html:325`, `app/ponto/views.py:2100`
+- **D-6.** Resolver transporta a identidade, preservando o protocolo legado `1`. `app/chamados/services/resolver_caso.py:187`
+- **D-7.** Trilha da confirmação única registra o motivo. `app/ponto/views.py:2835`
+
+## Defeitos a plantar
+
+| RED | Trecho bom | Mutante |
+|---|---|---|
+| R2 — motivo desapareceu | `if not confirmado and (motivo or visto):` | `if motivo and not confirmado:` |
+| R3 — minutos | `a.dias_corridos, a.minutos,` | `a.dias_corridos,` |
+| R6 — registro único | `if a.documento_referencia_id or a.dias_relacionados.exists():` | `if False:` |
+| R1 — campo | `<input type="hidden" name="confirmar_desconto" value="{{ pergunta.2 }}">` | Apagar a linha. |
+| R1 — rótulo | `Aprovar{% if pergunta.2 %} assim mesmo{% endif %}` | `Aprovar` |
+| R7 — guarda do painel | `if pode_decidir_ausencias(request.user) and a.pode_aprovar` | `if a.pode_aprovar` |
+| R7 — guarda da Resolver | `elif pode_decidir:` | `else:` |
+| R4 — documento trocado | `a.documento.name or '',` | Retirar esse elemento da identidade. |
+| R5 — chegada do documento | `visto = ''` na exceção | `pass` |
+
+Referências dos mutantes: `app/ponto/services/ausencia.py:970`, `app/ponto/views.py:2807`, `app/ponto/views.py:2100`, `app/chamados/services/resolver_caso.py:176`, `app/templates/ponto/partials/painel_ausencia.html:326`, `app/templates/ponto/partials/painel_ausencia.html:338`.
+
+Os oito cenários estão cobertos pela fixture existente da Resolver. R3 também exercita a recusa da identidade vencida pela gaveta, compondo R8. `app/chamados/tests/test_resolver_decide.py:790`, `app/chamados/tests/test_resolver_decide.py:806`
+
+## Contagem do diff
+
+Medida com `git diff --numstat` contra a BASE informada.
+
+| Categoria | Linhas tocadas |
+|---|---:|
+| Produto | 43 |
+| Testes | 47 | [nao verificado]
+| **Total** | **90** |
+
+75 inserções e 15 remoções. Sintaxe Python conferida por AST e `git diff --check` sem erros.
+
+## Pendente de certificação
+
+- Execução dos REDs contra a BASE, morte dos mutantes e suíte integral [nao verificado]. [nao verificado]
+- Comportamento em produção [nao verificado].
+- Permanência da referência a Corrigir no texto original do gate. `app/ponto/services/ausencia.py:949`
+
+LEI-AKITA: origem=app/ponto/services/ausencia.py:964 | testemunha=app/ponto/services/ausencia.py:943 | RED=app/chamados/tests/test_resolver_decide.py:806 | juizes novos=0 | padrao=Single Source of Truth
 
 ## 27/12 12:02 · sessao 771e547409b3 · FOLHA-GESTAO-ETAPA-2 · construtor · origem=Code
 
@@ -1663,59 +1854,4 @@ ITENS: 1 verde | 2 vermelho | 3 vermelho | 4 verde [nao verificado]
 - Implementação de `na_vez`, leitores de `janela_do_registro`, cadeia `reg9`, dependências dos pousos reais e encerramento em três horas. [nao verificado]
 - Estado das duas obras, ensaio atual, TXT da 12 e processos da VM. [nao verificado]
 
-## 27/12 11:42 · sessao 3d43cf3164ec · ESMERIL-DA-FABRICA · verificador · origem=Code
-
-RESUMO: vermelho | divergencias 2 | observacoes 7 | proximo: corrigir e reconferir o lancador antes de armar | onde: x_5_lancador_novo.txt:15-18
-ITENS: 1 verde | 2 vermelho | 3 vermelho | 4 verde | proibido verde | pronto verde [nao verificado]
-
-**DIVERGENCIA**
-
-1. **Item (2), lancador.** O aval manda a bateria ja iniciada terminar **e pousar antes**. `pousando()` reconhece apenas `host/r.rc`, embora a regra permita recibos em diretorios de etapa distintos. Uma bateria verde em `host_v2/r.rc`, com pouso pendente, pode passar despercebida. Correcao minima: conferir o recibo da bateria efetivamente ligada a cada pouso. `x_1_aval.txt:5`, `x_5_lancador_novo.txt:15`, `.claude/skills/raias-e-pouso/SKILL.md:59-65`.
-2. **Item (3), lancador.** O aval manda abrir na primeira hora elegivel, nunca depois das 20:30. O piso fixo de 08:55 impede abertura com ensaio verde anterior. Alem disso, a hora e conferida antes da sombra e da juncao, permitindo gravar a abertura depois das 20:30. Correcao minima: retirar o piso de 08:55 e reconferir as condicoes imediatamente na reserva da janela. `x_1_aval.txt:6`, `x_5_lancador_novo.txt:16-18`, `app/docs/CORTES.md:2305`.
-
-**OBSERVACAO**
-
-1. **Item (1).** A dependencia circular da Folha foi expressamente desfeita. A exigencia de esperar as duas obras e seus pre-requisitos cabe no DEPENDENCIA-PUXA. `app/docs/CORTES.md:2530`, `.claude/skills/fila-e-dossie/SKILL.md:35`, `x_1_aval.txt:4`.
-2. **RAIA-VERDE-POUSA e RAIAS item 4.** Aceitam este corte especifico. As tres horas, uma vez, autorizam expressamente a excecao aos 30 minutos e a precedencia do produto. Cada produto retido deve ter o motivo registrado no RELATO. `app/docs/LEIS.md:133`, `.claude/skills/raias-e-pouso/SKILL.md:41-50`, `app/docs/CORTES.md:2422`.
-3. **VAGA-NUNCA-OCIOSA e BACKLOG.** A reserva temporaria da VM e autorizada pelo corte. As vagas de construcao e os passos elegiveis continuam andando conforme a ordem e a exclusividade da bateria. `.claude/skills/fila-e-dossie/SKILL.md:16-29`, `app/docs/BACKLOG.md:8-9`, `app/docs/CORTES.md:2306`.
-4. **Item (4).** Selos seletivos antecipados sao permitidos. O rito completo do pouso permanece devido, inclusive APROVA-DIFF e merge declarado. `app/docs/CORTES.md:2422`, `.claude/skills/codex-e-agentes/SKILL.md:28-33`, `.claude/skills/paradas-e-avais/SKILL.md:20-27`.
-5. **Proibido e Pronto.** Coerentes com o escopo da ultima volta, o pouso proprio e o encerramento por vermelho da obra. `app/docs/CORTES.md:2308-2309,2422`.
-6. **Outros cortes.** Nenhuma emenda adicional necessaria localizada. A ordem da Gaveta, a dependencia anterior do B3 e o portao do orquestrador estao contemplados ou cumpridos no registro da copia. `app/docs/CORTES.md:2346,2235`, `app/docs/BACKLOG.md:1203,3053`.
-7. **Item1.txt.** Sem linha, ambas continuam contando. `no_ar` exige ancestralidade na main e no deploy. A sessao precisa registrar o SHA efetivamente publicado e retirar a linha se houver reversao, pois ancestralidade sobrevive a revert. `x_5_lancador_novo.txt:10-13`, `bin/deploy.sh:412-414`.
-
-**NAO VERIFICADO**
-
-- A exclusao de novas baterias de produto entre o cumprimento do item (1) e a abertura depende dos despachos externos ao x_5.
-- As funcoes `_host_viva` e `reservada`, os lancadores subordinados, o fechamento em tres horas e a mudanca do PROXIMO da Folha. [nao verificado]
-- A execucao real da janela antiga, seu cancelamento e os 16 selos verdes. [nao verificado]
-
-## 27/12 11:37 · sessao 548784ba9b36 · ESMERIL-DA-FABRICA · verificador · origem=Code
-
-RESUMO: vermelho | divergencias 2 | observacoes 9 | proximo: corrigir e reconferir o lancador | onde: x_5_lancador_novo.txt:15-18
-ITENS: 1 verde | 2 vermelho | 3 vermelho | 4 verde | proibido verde | pronto verde [nao verificado]
-
-**DIVERGENCIA**
-
-1. **Item (2), lançador.** O aval manda a bateria já iniciada terminar e pousar antes. `pousando()` procura somente `host/r.rc`, mas existem pares `host_v1/pouso_v1` e `host_j14/pouso_j14`. Pode abrir entre a bateria verde e o pouso. Correção mínima: consultar o recibo correspondente a cada pouso efetivamente armado. x_1_aval.txt:5; x_5_lancador_novo.txt:15; app/docs/RELATO.md:14881,24350.
-2. **Item (3), lançador.** A regra mantida diz «A janela nao abre depois das 20:30». O horário é consultado antes das demais guardas. Uma consulta demorada pode autorizar a abertura depois do limite. Correção mínima: reconferir horário e condições imediatamente antes de publicar a abertura. app/docs/CORTES.md:2305; x_5_lancador_novo.txt:16-18.
-
-**OBSERVACAO**
-
-1. **Item (1). Verde.** Desfaz expressamente a dependência circular da Folha. O pouso continua esperando seus demais pré-requisitos, especialmente a SMOKE. app/docs/CORTES.md:2530,2675.
-2. **Item (2), texto. Verde.** A espera excepcional de até três horas está expressamente autorizada pelo corte Ronald. L-105 admite retenção por janela. Os 30 minutos da RAIAS item 4 regulam a formação do comboio. app/docs/LEIS.md:133; .claude/skills/raias-e-pouso/SKILL.md:41-50.
-3. **Item (3), texto. Verde.** VAGA-NUNCA-OCIOSA rege vagas do Codex. A precedência temporária da bateria foi expressamente autorizada, inclusive sobre a ordem ordinária do BACKLOG. .claude/skills/fila-e-dossie/SKILL.md:16-29; app/docs/BACKLOG.md:9-10; x_1_aval.txt:6.
-4. **Item (4). Verde.** Preserva junção, prova, inteira, bateria e leitura final com APROVA-DIFF. As dispensas anteriores são literais e restritas àquela volta. CLAUDE.md:150-153,175-178; app/docs/CORTES.md:2422.
-5. **Proibido. Verde.** Preserva escopo literal, vagas das dependências e código do registro. CLAUDE.md:193-196; .claude/skills/fila-e-dossie/SKILL.md:35.
-6. **Pronto. Verde.** Registrar também no diário do RELATO o motivo da retenção. O primeiro efeito real continua devido para concluir o instrumento. .claude/skills/raias-e-pouso/SKILL.md:49,68-72.
-7. **Portão das duas obras.** Ausência de linha, estado desconhecido ou SHA sem ancestralidade recusam a abertura. A ancestralidade sobrevive a um revert, portanto a sessão precisa invalidar o `no_ar` se houver reversão. x_5_lancador_novo.txt:12-13; .claude/skills/raias-e-pouso/SKILL.md:63-65.
-8. **Prioridade da janela.** O lançador consulta baterias vivas, mas sozinho não impede novas admissões. Uma bateria nova pode ocupar a VM entre consultas e adiar indefinidamente a janela. A sessão precisa cumprir essa reserva do item (3). O piso das 08:55 tem fundamento na decisão anterior. x_5_lancador_novo.txt:16-18; app/docs/RELATO.md:24758.
-9. **Outros cortes.** Nenhuma emenda adicional necessária entre os encontrados. A ordem anterior da GAVETA foi superada, a Folha foi expressamente liberada, a grade da madrugada continua fora da janela e a construção do orquestrador continua esperando o registro. app/docs/CORTES.md:2346,2530,2412,2235.
-
-**NAO VERIFICADO**
-
-- Conteúdo de `bateria.sh`, funcionamento de `_host_viva` e `reservada`, reserva das novas baterias e encerramento efetivo da janela em três horas. [nao verificado]
-- Estado atual de `item1.txt`, lançadores dependentes, PROXIMO.md, cancelamento das 11:33 e ausência de alteração na main. [nao verificado]
-
-**O aval textual está verde. O lançador ainda não deve ser armado.** x_5_lancador_novo.txt:15-18. [nao verificado]
-
-_7519 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7521 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

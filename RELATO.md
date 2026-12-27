@@ -19707,6 +19707,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**27/12 12:06:35 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:dfb145efe8 (2286 car., na trilha privada)
+
 **27/12 11:52:10 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:eaae64566e (46 car., na trilha privada)
 
 **27/12 11:47:48 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:6922f5ca8f (2473 car., na trilha privada)
@@ -25599,3 +25601,10 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 12:03 superado RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER r1/r1/r.rc (12:03 rc=9): cancelado por mim, obra encerrada.
 - 12:03 colhido GAVETA-CARREGA-UMA-VEZ-SO: leitura final do opus APROVADA (final/laudo_j3.md), bloqueia 0 e fila 4, já na GAVETA-CARREGA-DEPOIS.
 - 12:03 colhido FOLHA-GESTAO-ETAPA-2 construtor_t1/r.rc (12:02 rc=0): conserto só de teste entregue; confiro o diff e gravo.
+- 12:04 FOLHA-GESTAO-ETAPA-2: conserto dos dois testes em 15491c255; junção sobre o comboio em 7bd52c6f5 (refs/rescaldo/folha-a-j1), um encontro na barra de gestão. O teste do navegador já corre (j1/r1); os 21 defeitos esperam a prova da Lista, e a suíte inteira (j1/volta) espera a do comboio ficar verde.
+- 12:04 superado FOLHA-GESTAO-ETAPA-2 v2/r1/r.rc (12:04 rc=9): cancelado por mim, o j1/r1 refaz os 17 defeitos e soma 4.
+- 12:05 colhido PAINEL-APROVA-COM-CONFIRMACAO construtor_r1/r.rc (12:04 rc=0): redução a registro único, 90 linhas, gravada em 6e740f11f (refs/rescaldo/painel-r1), ruff verde; junto sobre a Folha, que está sobre o comboio.
+- 12:05 PAINEL-APROVA-COM-CONFIRMACAO: junção sobre a Folha e o comboio em 56e8c02bb (refs/rescaldo/painel-j1), um encontro só de import. DESPACHO: leitura da redução -> Codex verificador (j1/verif) | código certo e 9 defeitos -> pista (j1/r1). Bloqueio encerra.
+- 12:05 superado PAINEL-APROVA-COM-CONFIRMACAO v2/r1/r.rc (12:05 rc=9): cancelado por mim, era a versão grande que o LACO reduziu.
+- 12:06 colhido CENTRAL-DE-ACAO-LISTA-F3 laco_c1/r.rc (12:06 rc=0): mesma classe, sim. DECIDIDO PELA LEI PARADA 3 e ENTRADA-DE-OBRA (5): continuar com a volta 2, a última; a tentativa passa a ser contada antes da publicação | contestavel. DESPACHO: volta 2 -> Codex construtor (construtor_c2).
+- 12:08 COMBOIO: pouso em sequência armado (topo1/pouso): SMOKE, página da Gestão de campo, GAVETA, Lista e conserto de teste, um merge e um deploy por obra. Só anda com suíte, bateria, defeitos e leituras verdes; o ensaio numa cópia passou nos dois primeiros elos.
