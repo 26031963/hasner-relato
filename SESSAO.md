@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 27/12/2026 14:53:49.** Transcript: `1706461f-e34c-4fe8-91d4-390fe4560969.jsonl` (11.6 MB). Acoes na janela: **251**.
+**Medido em 27/12/2026 14:58:50.** Transcript: `1706461f-e34c-4fe8-91d4-390fe4560969.jsonl` (11.6 MB). Acoes na janela: **253**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 14:56:50 | Bash | Espera única: acorda no próximo resultado de obra | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
+| 14:56:48 | Bash |  | `date +%T; python3 bin/rc_sem_colher.py; echo "juiz rc=$?"; git log --oneline -2; tr '\r' '\n' < logs/FOLHA-GESTAO-ETAPA-2/c2/host/volta.out \| tail -2 \| cut -c1-200; pgrep -f "c2/(host\|pouso)/lanca.sh\|verif_c3/lanca.sh\|verif_f1/lanca.sh\|sonda_f1/lanca.sh" \| wc -l` |
 | 14:52:01 | Bash |  | `date +%T; A=$PWD/logs/ESCOPO-POR-BASE/sonda_f1; S=$(git rev-parse refs/rescaldo/escopo-f1); B=94c6629e9e82257d9670f3a985d7e973c9957f9d; mkdir $A && cp logs/ESCOPO-POR-BASE/verif_f1/x_1_aval.txt $A/ && cp logs/sombra/lista_f2_igualdade.py $A/x_2_script_da_casa.py && cp logs/ESCOPO-POR-BASE/verif_f1/x_5_diff.patch $A/x_3_diff.patch cat > $A/q.md <<EOF obra ESCOPO-POR-BASE: o script que mostra, na so ...` |
 | 14:51:43 | Bash | Espera única: acorda no próximo resultado de obra | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 14:51:41 | Bash |  | `date +%T; A=$PWD/logs/ESCOPO-POR-BASE/sonda_f1; S=$(git rev-parse refs/rescaldo/escopo-f1); B=94c6629e9e82257d9670f3a985d7e973c9957f9d; mkdir $A && cp logs/ESCOPO-POR-BASE/verif_f1/x_1_aval.txt $A/ && cp logs/sombra/lista_f2_igualdade.py $A/x_2_script_da_casa.py && cp logs/ESCOPO-POR-BASE/verif_f1/x_5_diff.patch $A/x_3_diff.patch cat > $A/q.md <<EOF obra ESCOPO-POR-BASE: o script que mostra, na so ...` |
