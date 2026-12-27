@@ -1,7 +1,180 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 12:51** · publicado em **27/12/2026 12:51** (UTC-3)
+> Ultima resposta processada: **27/12/2026 12:54** · publicado em **27/12/2026 12:56** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 12:54 · sessao 7e7b4ccd5e87 · GESTAO-DE-CAMPO-PAGINA-UNICA-F2 · leitura · origem=Code
+
+RESUMO: achado | proximo: corte do Ronald sobre a redução ou encerramento da F2 | onde: CLAUDE.md:280
+DECISAO: do Ronald | bloqueiam: B3, B4, B5, B6 | fila: os dois saldos de x_5 | lei: CLAUDE.md:166-173,195-196,280-281
+
+## 1. Os quatro achados
+
+**B3 — Real, nascido na F2.**
+
+- Exige quatro circunstâncias combinadas: gravação do posto ainda pendente, outra tentativa de gravação na gaveta do supervisor recusada por corrida, primeira releitura demorada e segunda releitura chegando antes dela. `_gaveta_posto_script.html:167-189`; `_supervisores_script.html:195-204,783-789`.
+- A segunda leitura instala botões habilitados, mas `gravando` continua verdadeiro até terminar a primeira. Os cliques são descartados. A espera de rede tem teto de 60 segundos. `_supervisores_script.html:152,222,623,648`.
+- É indisponibilidade temporária de tela. A gravação recusada permanece recusada integralmente. `app/colaboradores/services/estrutura.py:237-245`.
+
+**B4 — Real, com antecedente na BASE.**
+
+- Duas gravações legítimas e sequenciais bastam: dar postos, fechar a gaveta, abrir um posto pela página, transferi-lo e fechar. Não exige rede lenta nem corrida. `_supervisores_script.html:196,259-308,446`; `_gaveta_posto_script.html:241-271,293-295`.
+- O Desfazer da página sobrevive à releitura. A conferência dos donos acontece somente na montagem da gaveta do supervisor. `_supervisores_script.html:572-577`.
+- O servidor recusa o Desfazer vencido pela última alteração e pelo dono corrente, antes de gravar. `app/colaboradores/services/estrutura.py:248-262`.
+- A BASE já tinha aviso persistente e Desfazer na página. A F2 acrescentou a origem desse aviso pela nova gaveta. A existência do mesmo defeito completo na BASE é plausível, mas [nao verificado]. `app/docs/CORTES.md:2217`; `app/docs/BACKLOG.md:3062`.
+
+**B5 — Real, regressão da volta 2.**
+
+- Exige uma gravação pendente e o administrador fechar a gaveta antes da resposta. Um Escape basta. Não exige outra gravação nem recusa. `_drawer_generico.html:88-102`.
+- A devolução inicial do foco encontra a página inerte. A devolução final exige uma série de releitura que, nesse percurso, nunca foi emitida. `_supervisores_script.html:162,195-224,336-340,774-779`.
+- É perda do foco do teclado após a operação. A gravação continua acompanhada e seu resultado é publicado. `_supervisores_script.html:173-196`. [nao verificado]
+- A condição adicional que causa o defeito entrou na volta 2, conforme o diff x_6 em `_supervisores_script.html:224`.
+
+**B6 — Real, nascido na F2.**
+
+- Exige a mesma combinação de B3. Se a segunda leitura retornar 404, acrescenta-se a circunstância de desaparecimento do supervisor. `_supervisores_script.html:195-204,226-229,755-759`.
+- Com a segunda leitura boa, os nomes aparecem na gaveta e faltam no aviso da página. Com 404, a gaveta fecha sem publicar os nomes. `_supervisores_script.html:629,758`.
+- A recusa integral do servidor continua válida. `_supervisores_script.html:176-178`; `app/core/views_supervisao_campo.py:253-262`.
+
+**Consequência comum:** nenhum dos quatro percursos demonstrados grava dono errado, altera competência exportada ou corrompe silenciosamente o dado. B3 termina com a leitura pendente, B4 e B6 se resolvem pela atualização da tela e B5 pela retomada da navegação. `app/colaboradores/services/estrutura.py:194-245,248-262`; `_supervisores_script.html:222,259-308,336-340`.
+
+Frequência real dos quatro em produção [nao verificado].
+
+## 2. O que bloqueia pela lei
+
+| Achado | Classificação | Regra |
+|---|---|---|
+| B3 | Bloqueia. Defeito no caminho de gravação e releitura da nova gaveta. | `CLAUDE.md:167-169` |
+| B4 | Bloqueia no percurso novo de Dar pela gaveta. A dívida equivalente da página anterior pode ficar registrada separadamente. | `CLAUDE.md:168,172-173`; `app/docs/LEIS-UI.md:40-44` |
+| B5 | Bloqueia. Regressão introduzida pela volta e prejuízo à prova por teclado. | `CLAUDE.md:167-168`; `x_1_aval.txt:12` |
+| B6 | Bloqueia pela variante 404 que perde os nomes. A divergência isolada entre os dois avisos, quando a gaveta informa corretamente os nomes, pode ficar na fila. | `CLAUDE.md:167-168`; `x_1_aval.txt:10` |
+
+Os dois saldos de x_5 continuam na fila: aviso antigo de falha após recuperação e desaparecimento prematuro de Desfazer numa falha de leitura. `_supervisores_script.html:218,229,622-629,783-788`; `CLAUDE.md:172-173`.
+
+A lei bloqueia também regressão de tela e entrega obrigatória incompleta. A inexistência de dinheiro errado, isoladamente, não libera o pouso. `CLAUDE.md:166-169,195-196`. [nao verificado]
+
+## 3. Quem usa e quanto afeta
+
+- Abre a Gestão de campo e grava supervisão quem possui `gerir_usuarios`. São permissões concedidas por usuário ou setor, além dos superusuários ativos. `app/core/views_painel_campo.py:84-88`; `app/core/views_supervisao_campo.py:249-262`; `app/colaboradores/mixins.py:315-325`.
+- O registro de 26/12 informa **27 contas de gestão**, distribuídas em 15 gestor, 6 DP/RH, 3 DP/RH + gestor e 3 admin TI. Essa contagem é de contas elegíveis para ligação. `app/docs/RELATO.md:24104`; `app/colaboradores/services/estrutura.py:325-331`.
+- Quantas pessoas distintas abrem essa página, quantas efetivamente gravam postos e quantas tiveram algum desses quatro defeitos [nao verificado].
+- O universo registrado é de 216 postos, 211 sem supervisor e 5 com supervisor. `app/docs/BACKLOG.md:3060`.
+
+O impacto declarado no corte é **0 colaboradores, 0 minutos, nenhuma competência**, com autorização expressa de produto. O impacto de utilização efetiva não está medido. `x_1_aval.txt:3`; `CLAUDE.md:250-253`.
+
+## 4. R — Julgamento das remoções
+
+Numeração de x_1 e x_2 a partir da primeira linha de cada aval fornecido. As contagens abaixo são de trechos identificados no código atual. Diff definitivo e quantidade de linhas dos testes [nao verificado]. [nao verificado]
+
+| Remoção | Linhas saem/entram | Resultado |
+|---|---:|---|
+| Retirar Desfazer da página e da gaveta | 14/0 na remoção dos botões e consumidores imediatos, mais 3/3 para retirar referências órfãs | Elimina B4. Inclui código anterior à F2 e retira funcionalidade expressa. `painel_campo.html:13`; `_supervisor_gaveta.html:12`; `_supervisores_script.html:145-147,201,446,572-577,609,656-657`; `_supervisores_quadros.html:23`. |
+| Retirar apenas a restauração do aviso na volta | 2/0 | Perde o aviso inteiro, inclusive seu texto. B4 da página permanece. `_supervisores_script.html:589,662`. |
+| Retirar a releitura depois da recusa | 2/0 retirando a chamada e o consumo de seu resultado | Retira G1, mas também a releitura depois do sucesso. A recusa comum sequer contém instrução de F5. `_supervisores_script.html:203-204`; `app/colaboradores/services/estrutura.py:144`. |
+| Impedir fechamento por Escape | 1/0 retirando a chamada comum | Afeta todas as gavetas. Fechamento pelo X e pelo fundo continuam possíveis. `_drawer_generico.html:3,7,95-102`. |
+| Retirar somente a segunda releitura automática do supervisor | 8/1, com o encaixe do ramo restante | Elimina a concorrência específica de B3 e B6. Preserva a releitura após Dar e a volta do posto, mas perde a atualização automática da gaveta quando termina uma gravação pendente do posto. `_supervisores_script.html:585-595,754-761`. |
+
+**Corte ainda menor para B5:** desfazer a alteração da volta 2 na linha 224, restaurando a condição anterior baseada no número da abertura. Sai 1 linha, entra 1 linha anteriormente existente na fatia. Preserva a proteção contra outra abertura, elimina o defeito descrito e dispensa alterar o Escape da casa. `_supervisores_script.html:224`; x_6, trecho correspondente a `@@ -192,37 +192,41`. A prova no navegador [nao verificado].
+
+### O que Ronald perderia
+
+- **Desfazer:** x_1 exige literalmente “Depois de gravar, o aviso com Desfazer, como hoje”. O item (7) também o preserva pelas portas atuais. Retirá-lo da página ainda alcança comportamento da BASE protegido pelo corte anterior. `x_1_aval.txt:7,11`; `app/docs/CORTES.md:2217`.
+- **Releitura depois da recusa:** x_1 exige que a gaveta seja relida, nomeie os postos mudados e conserve somente as marcas válidas. Aviso e F5 eliminariam essa entrega. `x_1_aval.txt:10`.
+- **Fechar durante a gravação:** impedir apenas o fechamento pendente seria uma restrição de interação. Implementá-la corretamente exige mudança no controle de fechamento. `_drawer_generico.html:3,7,88-102`.
+- **Eliminar G2:** preserva as exigências literais de releitura da recusa e de retorno do posto, mas reduz a recuperação automática contratada e testada. `x_1_aval.txt:8,10`; `app/core/tests/test_smoke_supervisao_campo.py:1307-1312`.
+
+**Conclusão de R:** há remoções pequenas que eliminam classes específicas. A eliminação conjunta dos quatro bloqueios exclusivamente por remoção de código novo, preservando íntegros os cortes, [nao verificado]. Retirar Desfazer ou a releitura da recusa exige decisão do Ronald. `CLAUDE.md:31-32,195-196`; `x_1_aval.txt:7,10`.
+
+## 5. E — Encerrar pela saída existente
+
+A página única que x_2 manda subir já oferece a gestão de supervisores e postos, Dar, Tirar, Excluir, Desfazer, conta válida, busca por colaborador, equipe, turno e Histórico. `app/docs/CORTES.md:2217`; `app/docs/BACKLOG.md:3063`; `x_2_aval_dos_dois_itens.txt:7`.
+
+Encerrando F2, o administrador deixa de receber:
+
+- A página com exatamente dois quadros e a gestão concentrada na gaveta do supervisor. `x_1_aval.txt:5-6`.
+- Dar postos com prévia de carga dentro dessa gaveta e retorno direto do posto para o supervisor. `x_1_aval.txt:7-8`.
+- A recuperação da recusa com nomes e marcas reconciliadas dentro da gaveta. `x_1_aval.txt:10`.
+- As duas curas explicitamente encomendadas por x_2, referentes ao Histórico durante a gravação e à busca pendente por 250 ms. `x_2_aval_dos_dois_itens.txt:6`.
+
+A saída existente é a própria porta do administrador na F1, com registro do saldo no RELATO e BACKLOG. `CLAUDE.md:270-272,282-283`. Pouso efetivo da F1 em produção [nao verificado]. [nao verificado]
+
+## 6. Decisão e pergunta ao Ronald
+
+A lei recomenda **E na ausência de novo corte**. O teto acabou e a redução integral demonstrável retiraria entregas expressas. `CLAUDE.md:232-234,280-281`. O exemplo da LISTA dependeu de um aceite literal e particular de Ronald. `x_7_corte_vizinho_lista.txt:5-6`.
+
+**Pergunta para o PAREI:**
+
+Ronald, sobraram quatro defeitos de tela, todos com proteção do servidor contra gravação indevida. `app/colaboradores/services/estrutura.py:237-258`.  
+(a) Reduzir, autorizando retirar Desfazer da gestão e simplificar a recuperação da gaveta. Custo: perder parte do que você pediu. `x_1_aval.txt:7,10`.  
+(b) Encerrar a F2 e conservar a página única. Custo: perder a nova gaveta e as duas curas adicionais. `x_1_aval.txt:5-10`; `x_2_aval_dos_dois_itens.txt:6`.  
+Recomendo (b) pela lei vigente e pelo teto esgotado. A opção (a) precisa do seu corte expresso. `CLAUDE.md:195-196,280-281`.
+
+**Verificação:** leitura estática da cópia e dos anexos. HEAD independente, reproduções executadas, suíte, mutantes e produção [nao verificado]. Nenhum arquivo alterado. [nao verificado]
+
+## 27/12 12:54 · sessao a586de9b2235 · CENTRAL-DE-ACAO-LISTA-F3 · verificador · origem=Code
+
+RESUMO: bloqueia 3 | fila 4 | commit 428a8af3e191200c34c931ae896be8552d0146f1 | proximo: corrigir B2 | onde: app/chamados/services/foto_e4b.py:326
+
+## BLOQUEIOS
+
+1. **E4B recusa ato legítimo por concorrência.** A fotografia inclui a tabela inteira de avisos. Uma escrita concorrente de outra pessoa pode aparecer entre as duas fotografias e provocar rollback do ato legítimo. `app/chamados/services/foto_e4b.py:126,167,308-326`.
+   - Reprodução proposta: executar `backfill_fio_morto_e4b --aplicar` e, entre as fotografias, abrir chamado de pessoa de outra empresa por `ChamadoColaborador.criar`. A cerca encontra aviso de terceiro e desfaz o dia. `app/chamados/management/commands/backfill_fio_morto_e4b.py:505-565`.
+   - RED necessário: duas conexões, exigindo commit do fechamento legítimo e preservação do aviso concorrente. Execução [nao verificado]. [nao verificado]
+
+2. **Ato 12 classificado incorretamente no legado.** Validar pergunta respondida cuja resposta ainda não possui linha na sequência acrescenta RESPOSTA e VALIDACAO juntas. O produtor classifica o conjunto como ato 11. `app/chamados/services/validacao.py:165-180`, `app/chamados/models.py:5032-5040,5381-5385`.
+   - RED: validar esse legado pela porta real e exigir aviso 12. Ampliar `app/chamados/tests/test_avisos_resolver_chamados.py:191`. Execução [nao verificado].
+
+3. **Ato 13 incompleto na retratação de duplicata.** `retratar_para_canonica` chama `retratar_duplicata`, que grava por `carimbar_identidade`. O receiver emite ato 12, sem emissão própria do 13. `app/chamados/services/fio.py:1985-2028`, `app/chamados/models.py:3986-4024`, `app/chamados/signals.py:302-306`.
+   - RED: ampliar R13 para retratar duplicata pela porta real e exigir aviso 13, além da igualdade da projeção. `app/chamados/tests/test_avisos_resolver_chamados.py:212`. Execução [nao verificado].
+
+## FILA
+
+- B2 — Acrescentar RED de remoção isolada de motivo. A escrita efetiva já tem cobertura pelo sinal. `app/chamados/models.py:2602`, `app/chamados/signals.py:133-139`.
+- B2 — Exercitar `validar_lote_classe_a` pela entrada pública, incluindo o legado do bloqueio 2. `app/chamados/services/validacao.py:1208-1290`.
+- B2 — Agregar INSERTs dos avisos em lote e eliminar redundância por eventos. `app/chamados/models.py:40-47,4099`.
+- B2 — Corrigir associação do traceback ao erro efetivamente registrado. `registrar_engolido` usa `exc_info=True` após a saída do `except` interno, podendo capturar exceção exterior. `app/chamados/services/lista_resolver_lavrada.py:374-386`, `app/core/observ.py:73-82`.
+
+## 1. Atos 1 a 15
+
+| Ato | Cobertura encontrada |
+|---|---|
+| 1 | Herdado de 4/5, pessoa/dia. `app/ponto/portas/celula.py:1758` |
+| 2 | Anotação, retratação, restauração e exclusão no atomic, pessoa/dias. `app/ponto/registro_batida.py:391,416-434,463` |
+| 3 | Regeneração, edição, troca, permuta e geração, agregado por pessoa. `app/ponto/portas/celula.py:406,810,1401,1482,1604,1730` |
+| 4 | Evento, save e bulk_update de insumos, pessoa/dia. `app/ponto/portas/celula.py:1758,1814,2125` |
+| 5 | Nascimento pelas duas portas atômicas, chamado/pessoa. `app/chamados/models.py:1024,1182`, `app/chamados/signals.py:216` |
+| 6 | Transição efetiva no atomic, chamado/pessoa. `app/chamados/models.py:340-365` |
+| 7 | Arquivo e resgate, chamado/pessoa no mesmo atomic. `app/chamados/services/arquivo.py:173-176,216-218` |
+| 8 | Contexto, texto e vínculos no atomic, chamado/pessoa. `app/chamados/services/contexto.py:80,108,133,171`, `app/chamados/services/texto.py:38`, `app/chamados/services/vinculos.py:91,105` |
+| 9 | Fechamento, reabertura e remoção de motivo pelo save síncrono. `app/chamados/models.py:2433,2602,2665-2706`, `app/chamados/signals.py:139` |
+| 10 | Nascimento, inclusive conversa, chamado/pergunta/pessoa. `app/chamados/models.py:3721,4387`, `app/chamados/signals.py:297` |
+| 11 | Escritor comum de decisões, inclusive bulk_create, agregado por pessoa. Ressalva do bloqueio 2. `app/chamados/models.py:5366-5385` |
+| 12 | Conferência, decisão e descarimbo em lote. Numeração incompleta conforme bloqueio 2. `app/chamados/services/validacao.py:1178`, `app/chamados/models.py:4144-4152,5383` |
+| 13 | Costura coberta, retratação de duplicata incompleta conforme bloqueio 3. `app/chamados/services/fio.py:1253-1263,2028` |
+| 14 | Relavra individual, lote e via. `app/chamados/veredito_lavrado.py:251-257,298-301`, `app/chamados/services/relavra_via.py:129-132` |
+| 15 | Herdado de nascimento e contexto pelos detectores. `app/ponto/management/commands/detectar_ausencias.py:563,705,777`, `app/ponto/management/commands/processar_alertas_turno.py:335` |
+
+## 2 a 9
+
+2. **D-20:** todas as chamadas examinadas convergem no mesmo produtor. INSERT ordinário e sinal de falha têm savepoints independentes. Erro SQL de emissão isolado conserva utilizável a transação exterior. `app/chamados/services/lista_resolver_lavrada.py:360-386`. Falha do próprio logger permanece [nao verificado].
+
+3. **Atomics:** geração de células passa de gravações individuais para transação por pessoa, prolongando as travas e desfazendo as células anteriores dessa pessoa se houver falha intermediária. O agendamento mensal continua posterior. `app/ponto/portas/celula.py:1687-1733`. Arquivo/resgate incluem save e aviso, mantendo a trilha depois do atomic. `app/chamados/services/arquivo.py:173-177,216-219`.
+
+4. **Batida:** zero escrita nova diretamente em `registrar_batida`. Há custo indireto de julgamento e de anexação de selfie, pois esta atravessa `anotar`. Nenhuma recusa nova por falha SQL isolada do aviso foi encontrada. `app/ponto/registro_batida.py:171-241,391,481`, `app/api/views_core.py:762`, `app/chamados/services/lista_resolver_lavrada.py:371-386`.
+
+5. **Repetição:** emissão comum produz um aviso por EventoCelula, mesmo sendo eventos da mesma pessoa. No lote de insumos, N células de P pessoas produzem P avisos e 3P comandos adicionais, além do atomic exterior. Não existe INSERT agregado de P avisos. `app/ponto/portas/celula.py:1758,2125`, `app/chamados/models.py:40-47`, `app/chamados/services/lista_resolver_lavrada.py:371-373`.
+
+6. **Alcances:** ato 8 emite a pessoa/chamado atuais, sem referências anteriores explícitas. O consumidor expande a pessoa inteira. Ato 13 captura destino, pessoa e dia anteriores e atuais na costura. A porta recusa destino de outro colaborador. `app/chamados/services/vinculos.py:81-105`, `app/chamados/services/lista_resolver_lavrada.py:81-106,439`, `app/chamados/services/fio.py:1253-1263,1323-1329`.
+
+7. **E4B:** verifica pessoa, chamado, pergunta, dia e competência. Aviso de terceiro recebe alcance indeterminado. Aviso sem dia depende do delta de negócio para determinar alcance. Há regressão concorrente no bloqueio 1. `app/chamados/services/foto_e4b.py:153-184,308-326`.
+
+8. **REDs:** o auxiliar exige aviso do ato e igualdade com a fonte viva. Vários cenários deixam `mudou=False`, permitindo igualdade sem alteração real da projeção. R16 prova a cerca com emissão direta, sem demonstrar todos os fechamentos. As duas lacunas declaradas são lacunas de teste das portas, com defeito adicional de numeração no legado identificado acima. `app/chamados/tests/test_avisos_resolver_chamados.py:36-48,155,191,255-285`.
+
+9. **Tetos:** há aumento estrutural de SQL em `_gravar_estado` e na batida que fecha furos. Os tetos continuam fixos e existem testes específicos dessas portas. A queda efetiva e o delta medido estão [nao verificado]. `app/chamados/models.py:365`, `app/ponto/tests/test_selo_chokepoint_escrita.py:124,218,254,343-349,435,509-517`.
+
+## NAO VERIFICADO
+
+HEAD por Git, REDs executados, mutantes, selos, concorrência real, tempos de trava, mediana das 200 batidas e produção [nao verificado]. Leitura restrita à cópia e aos anexos fornecidos. Nenhuma execução de suíte. [nao verificado]
 
 ## 27/12 12:51 · sessao 1b66298e8ede · TIPO-ESCALA-EDICAO-SOBRE-TELA-VELHA · construtor · origem=Code
 
@@ -1389,153 +1562,4 @@ RESUMO: bloqueia 2 | fila 2 | commit 56e8c02bbc6a70fdfc3e4bc8c767426dcc4face9 | 
 - Execução dos REDs, nove mutantes, vizinhos, suíte, ocorrência em produção e dinheiro efetivamente afetado [nao verificado]. [nao verificado]
 - Teto de 90 linhas informado pelo construtor. A cópia não disponibiliza metadados Git para conferir independentemente o hash e a contagem [nao verificado].
 
-## 27/12 12:20 · sessao a2853f4ddd56 · GESTAO-DE-CAMPO-PAGINA-UNICA-F2 · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 1 | commit 8bafc5e11dfa70cc2736a05c5f77f0cff4033cd0 | proximo: volta 2, curar concorrência da releitura e validade do Desfazer | onde: app/templates/core/partials/_supervisores_script.html:204
-
-## BLOQUEIOS
-
-**B3 — A trava pode recair sobre uma leitura boa ou liberar uma leitura velha. Mesma classe de B2, por concorrência da classe de B1.**
-
-- Prender a gravação de um posto, fechar sua gaveta, abrir o supervisor, marcar postos e confirmar Dar com recusa. Prender a releitura G1. Soltar a gravação do posto, que dispara outra releitura G2 na mesma abertura. `app/templates/colaboradores/partials/_gaveta_posto_script.html:167-189,267-271`; `app/templates/core/partials/_supervisores_script.html:195-199,767-774`.
-- Se G2 chegar bem e G1 falhar depois, a falha desabilita os botões da fotografia nova. Se G1 chegar bem, porém superada por G2, e G2 falhar, a fotografia velha permanece operável. A guarda de série protege a resposta bem-sucedida, enquanto o tratamento da falha verifica somente a abertura. `app/templates/core/partials/_supervisores_script.html:204-219,597-599,611-616,740-744`.
-- RED necessário: ampliar `app/core/tests/test_smoke_supervisao_campo.py:1260` com as duas ordens, exigindo botões operáveis após leitura boa e nenhum segundo POST após leitura velha. Execução [nao verificado].
-
-**B4 — A volta ressuscita um Desfazer vencido. Mesma classe de B2, por manter ação inválida operável.**
-
-- Dar um posto ao supervisor, entrar nesse posto, transferi-lo a outro supervisor e voltar. A gaveta restaura integralmente o aviso do ato anterior, inclusive Desfazer. `app/templates/core/partials/_supervisores_script.html:579,648-651`; `app/templates/colaboradores/partials/_gaveta_posto_script.html:241-264`.
-- O servidor recusa o Desfazer vencido. A regressão está na oferta da ação inválida e descumpre D-5. `app/colaboradores/services/estrutura.py:248-258`. Bloqueia pelo `CLAUDE.md:166-169`.
-- RED necessário: ampliar `app/core/tests/test_smoke_supervisao_campo.py:921` com transferência do posto antes da volta, exigindo que o Desfazer vencido desapareça. Execução [nao verificado].
-
-## FILA
-
-- Se página e gaveta falharem na releitura, uma resposta 404 fecha a gaveta, mas a página conserva a fotografia velha e pode devolver o foco à linha do supervisor extinto. Há aviso de F5 e proteção do escritor contra donos divergentes. `app/templates/core/partials/_supervisores_script.html:186-222,332-337`; `app/colaboradores/services/estrutura.py:229-238`.
-
-## RESPOSTAS
-
-1. **B1 e B2.** B1 curado entre aberturas, inclusive ida e volta ao mesmo supervisor, fechamento, reabertura, troca de pessoa e falha atrasada. Na mesma abertura, permanece B3. B2 curado no caminho isolado de 404 ou falha de rede. `app/templates/core/partials/_supervisores_script.html:204-215,594-599,740-744`.
-2. **D-2.** Com página relida, reconcilia os postos, limpa marcas, fecha, devolve foco à origem ou ao quadro e libera cliques. O aviso está fora da raiz substituída. Se a página falhou, segue o caso da fila. `app/templates/core/partials/_supervisores_script.html:206-227,332-337`; `app/templates/core/painel_campo.html:11-15`.
-3. **Travas.** Existem os dois caminhos incorretos descritos em B3. Uma releitura boa isolada recria os botões habilitados. `app/templates/core/partials/_supervisores_script.html:213,611-616`.
-4. **F1 e F2 curados.** A data retorna ao dia exibido e o foco identifica também o supervisor clicado. F3 preserva o aviso, porém sem conferir validade. Cada abertura independente cria contexto próprio, portanto o aviso guardado não passa para outro supervisor. `app/templates/core/partials/_supervisores_script.html:82-84,579,588-591,719-723`.
-5. **Cadastro e gaveta do posto.** O diff fornecido toca somente o controlador da Gestão de campo e seus testes. O Cadastro de Postos continua consumindo o controlador compartilhado do posto. `app/templates/core/painel_campo.html:21-22`; `app/templates/colaboradores/postos.html:61`.
-6. **Achados da volta.** B3 introduz a possibilidade de travar uma leitura boa. B4 introduz a restauração do Desfazer vencido. `app/templates/core/partials/_supervisores_script.html:213,579`.
-7. **Testes.** R1 cobra equipe, turno, carga e marca após liberar a fotografia antiga. R2 já era protegido na BASE pela guarda de contexto, conforme x_6. R3/R4 cobram fechamento, aviso, segundo POST e recuperação isolada. F2 diferencia a troca do dono, mas F3 cobre somente ato ainda válido. Faltam os RED de B3/B4 e a cobrança de foco após fechamento por código. `app/core/tests/test_smoke_supervisao_campo.py:921-945,1182-1202,1260-1310,1664-1735`. Resultados [nao verificado].
-
-## NAO VERIFICADO
-
-- Hash efetivo, diff independente e contagem do teto, pois a cópia não possui metadados Git. [nao verificado]
-- RED executados, 31 defeitos plantados, navegador, suíte, pista e produção. [nao verificado] [nao verificado]
-
-## 27/12 12:09 · sessao d8f88ba29db7 · GESTAO-DE-CAMPO-PAGINA-UNICA-F2 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir RED, mutantes e suite | onde: app/templates/core/partials/_supervisores_script.html:594
-
-## Decisões
-
-- **D-1:** releitura captura a abertura existente antes do pedido e descarta respostas de aberturas aposentadas. `app/templates/core/partials/_supervisores_script.html:597`
-- **D-2:** recusa seguida de 404 fecha a gaveta e informa os postos alterados. Falha de rede bloqueia os botões dependentes da leitura antiga até nova leitura válida. `app/templates/core/partials/_supervisores_script.html:204`
-- **D-3:** falha na troca do dia restaura a data exibida. `app/templates/core/partials/_supervisores_script.html:721`
-- **D-4:** retorno ao nome clicado em Postos identifica também o supervisor. Se o nome desaparecer, o foco retorna ao quadro. `app/templates/core/partials/_supervisores_script.html:82`
-- **D-5:** ida ao posto e volta preservam o aviso e o identificador do Desfazer. `app/templates/core/partials/_supervisores_script.html:579,648`
-- **D-6:** alterações restritas ao controlador da tela e aos testes. `app/templates/core/partials/_supervisores_script.html:160`
-
-## RED e mutantes para o Code
-
-**R-1 — resposta antiga após voltar do posto.** Cobra equipe, turno, carga e marcação atuais. `app/core/tests/test_smoke_supervisao_campo.py:1664`
-
-Trecho novo
-
-```js
-if (abertura !== numeroAberturaDrawer || pedido !== serieGaveta) return [];
-```
-
-Mutante
-
-```js
-if (!emCena(contexto) || pedido !== serieGaveta) return [];
-```
-
-**R-2 — fechar e reabrir o mesmo supervisor.** A BASE já contém uma guarda de contexto que protege esse caminho específico. A cobrança foi acrescentada ao roteiro existente. Para exercitar a perda da identidade da abertura, plantar o mutante abaixo. `app/core/tests/test_smoke_supervisao_campo.py:1187`
-
-```js
-if (!emCena(supervisorAberto) || pedido !== serieGaveta) return [];
-```
-
-**R-3 — supervisor excluído durante a abertura.** Cobra fechamento, nome do posto alterado e ausência de segundo POST. `app/core/tests/test_smoke_supervisao_campo.py:1260`
-
-Trecho novo
-
-```js
-if (falha.status === 404 || (paginaRelida && !linhaDe(contexto.pk))) {
-```
-
-Mutante
-
-```js
-if (!erro && (falha.status === 404 || (paginaRelida && !linhaDe(contexto.pk)))) {
-```
-
-**R-4 — recusa seguida de falha de rede.** Cobra bloqueio do segundo Dar e recuperação após leitura válida. `app/core/tests/test_smoke_supervisao_campo.py:1279`
-
-Trecho novo
-
-```js
-gavetaSupervisor().querySelectorAll('[data-dar],[data-tirar],[data-excluir]').forEach(botao => botao.disabled = true);
-```
-
-Mutante
-
-```js
-gavetaSupervisor().querySelectorAll('[data-dar],[data-tirar],[data-excluir]').forEach(botao => botao.disabled = false);
-```
-
-**R-5/F1 — dia.** Cobra a data anterior junto ao PDF correspondente. `app/core/tests/test_smoke_supervisao_campo.py:1226`
-
-Trecho novo
-
-```js
-campo.value = campo.defaultValue;
-```
-
-Mutante — remover essa linha.
-
-**R-5/F2 — foco.** Cobra retorno ao nome clicado e ao quadro quando uma releitura substitui o dono do posto. `app/core/tests/test_smoke_supervisao_campo.py:1710`
-
-Trecho novo
-
-```js
-const controle = foco.matches('[data-abre-supervisor]') ? `[data-abre-supervisor="${foco.dataset.abreSupervisor}"]` :
-```
-
-Mutante
-
-```js
-const controle = foco.matches('[data-abre-supervisor]') ? '[data-abre-supervisor]' :
-```
-
-**R-5/F3 — aviso e Desfazer.** Cobra sua preservação após visitar um posto. `app/core/tests/test_smoke_supervisao_campo.py:921`
-
-Trecho novo
-
-```js
-if (local && contexto.aviso) local.querySelector('[data-aviso-gaveta]').replaceWith(contexto.aviso);
-```
-
-Mutante — remover essa linha.
-
-## Censo e diff
-
-O controlador é consumido pela Gestão de campo em `app/templates/core/painel_campo.html:21`. A identidade da abertura continua vindo da gaveta comum, em `app/templates/core/_drawer_generico.html:12`.
-
-| Arquivo | Adições | Retiradas | Total |
-|---|---:|---:|---:|
-| Produto — `_supervisores_script.html:82` | 33 | 8 | **41/45** |
-| Teste — `test_smoke_supervisao_campo.py:870` | 121 | 6 | **127/130** | [nao verificado]
-
-BASE conferida pelo hash informado. `git diff --check` e análise sintática Python concluídos sem erros.
-
-Execução dos RED, mutantes, navegador e suíte integral **[nao verificado]**. Certificação pendente pelo Code e pelo opus. [nao verificado]
-
-LEI-AKITA: origem=app/templates/core/partials/_supervisores_script.html:594, testemunha=app/templates/core/_drawer_generico.html:12, RED=app/core/tests/test_smoke_supervisao_campo.py:1664, quem-mais-le=app/templates/core/painel_campo.html:21, juizes novos=0, padrao=Single Source of Truth.
-
-_7541 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7543 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
