@@ -1,7 +1,276 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 08:49** · publicado em **27/12/2026 08:49** (UTC-3)
+> Ultima resposta processada: **27/12/2026 08:53** · publicado em **27/12/2026 08:54** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 08:53 · sessao 52ad49efc777 · CENTRAL-DE-ACAO-LISTA-F2 · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 4 | commit 19dc1f54fd29dcf5de833f40b9f2a1fba9f0d6cf | proximo: corrigir recortes cruzados de HE e devolver ao verificador | onde: app/chamados/services/lista_resolver_lavrada.py:246
+
+## BLOQUEIO
+
+**B1 — A cura cobre chamados, mas não a HE que muda de chave.**
+
+- Publicar a lista integral com HE pendente na empresa A. Transferir a pessoa para B e relavrar os retratos das duas empresas, mantendo a HE pendente em B. A apuração seleciona colaboradores pela empresa atual. `app/colaboradores/views.py:1614-1653`, `app/ponto/management/commands/lavrar_he_pendente.py:21-38`, `app/ponto/services/he_pendente_lavrado.py:155-182`.
+- Executar `reconstruir_lista_resolver --empresa A --apply`. A chave antiga sai e a nova não entra, deixando a pessoa sem aquele caso na projeção. `app/chamados/services/lista_resolver_lavrada.py:114-117,236-257`.
+- Na ordem inversa, refazendo primeiro B, entra a chave nova e permanece a antiga, embora esta já tenha desaparecido da fonte viva. O controle integral permanece completo. `app/chamados/services/lista_resolver_lavrada.py:185-207,236-257`.
+- O mesmo mecanismo vale para mudança de competência. Mudança de dia dentro da mesma competência é atendida pela substituição. `app/chamados/services/lista_resolver_lavrada.py:114-117,175-191`.
+- **RED necessário:** publicar HE em A, transferir pela porta real, relavrar os retratos e refazer cada lado isoladamente. Exigir a conservação da pendência viva, retirada da chave obsoleta e preservação de duas chaves quando ambas continuam legitimamente vivas. Ampliar `app/chamados/tests/test_reconstruir_lista_resolver.py:314-383`.
+- Bloqueia pela classe de perda ou duplicação de caso durante reconstrução parcial. `CLAUDE.md:166-170`. Reprodução deduzida do código, execução [nao verificado].
+
+## FILA
+
+1. **F2 — Comparação assimétrica.** Um chamado que entra no recorte aparece como faltante, embora já esteja gravado fora dele. Sua linha anterior só é incorporada depois da comparação, omitindo as divergências dos campos atualizados. `app/chamados/services/lista_resolver_lavrada.py:249-257`.
+2. **F2 — Selo estrutural.** A matriz ainda aponta para a classe antiga de idempotência. As novas provas aparecem na nota, enquanto o selo automático verifica a existência do caminho declarado. `app/core/contratos_estruturais.py:505-509`, `app/core/tests/test_selo_contratos_estruturais.py:119-136`.
+3. **F3 — Trava de sessão.** Tratar falha de aquisição/liberação e conexão reaproveitada antes do consumidor contínuo. O retorno do desbloqueio permanece ignorado. `app/chamados/services/lista_resolver_lavrada.py:28-38`.
+4. **F4 — Chave visual da HE.** A fotografia e a gaveta ainda agrupam pela chave que contém somente o dia. `app/chamados/services/resolver.py:80-82`, `app/chamados/views_resolver.py:280-286,321-322`.
+
+## CONFERÊNCIA
+
+- **Chamados:** B1 anterior curado para empresa, competência e suas combinações. A PK estável permite atualizar inclusive quem saiu do recorte. Pessoa/chamado resolve alcances atuais e testemunhados pela projeção anterior. `app/chamados/services/lista_resolver_lavrada.py:41-70,236-257`.
+- **Simulação:** permanece padrão, com transação `REPEATABLE READ, READ ONLY`. Chamado que sai do recorte passa a ser contado pelas divergências dos campos. `app/chamados/management/commands/reconstruir_lista_resolver.py:15-25`, `app/chamados/services/lista_resolver_lavrada.py:230-250`.
+- **F3 e F4:** podem esperar suas respectivas fatias. O defeito de chave visual não interfere na identidade persistida. O comando manual usa processo dedicado e trava anterior à fotografia. `app/chamados/services/lista_resolver_lavrada.py:28-38,114-117,212-234`.
+- **Banco:** os perfis SaaS, produção e desenvolvimento não configuram conexão persistente nem pool transacional. SaaS recebe host e porta pelo ambiente. Existência de pool externo em produção [nao verificado]. `app/config/settings/saas.py:83-93`, `app/config/settings/prod.py:9-17`, `app/config/settings/dev.py:7-15`.
+- **Migration:** exclusivamente aditiva, dois modelos, referências escalares, restrições e índices próprios. `app/chamados/migrations/0063_lista_resolver.py:5-195`.
+- **Escritor único:** publicação, exclusão e controle concentrados na porta, declarada para ambas as entidades. `app/chamados/services/lista_resolver_lavrada.py:175-207`, `app/core/portas.py:249-250`.
+- **Esquema:** tabelas tenant, chave da trava derivada de `current_schema()` e controle único por tabela. Eventual colisão do hash causa ocupação indevida, sem misturar linhas. `app/config/settings/saas.py:34-51`, `app/chamados/services/lista_resolver_lavrada.py:20-38`, `app/chamados/migrations/0063_lista_resolver.py:83`.
+- **Sigilo:** referências de resposta, ausência e pergunta; frases estruturadas; assunto e horário livre permanecem na origem. Isenções declaradas na sombra. `app/chamados/services/resolver_caso.py:130-180`, `bin/sombra_regras_pessoais.py:168-186`.
+- **Tela:** conserva fonte viva, filtros, contadores, apresentação e enriquecimento da página. Nenhuma mudança de texto ou número identificada pela leitura. `app/chamados/services/resolver.py:120-168,199-229`, `app/chamados/views_resolver.py:251-286`.
+- **Testes:** os novos REDs cobrem a saída do chamado por empresa e competência, retirada do morto e valores cadastrais independentes. A F2 anterior está coberta. `app/chamados/tests/test_reconstruir_lista_resolver.py:333-383`, `app/chamados/tests/test_lista_resolver_lavrada.py:92-103`.
+- **Regra que pode desaparecer sem teste cair:** buscar a linha anterior do chamado que entra no recorte, evitando tentativa de inserção com chave existente. Falta o teste no sentido inverso da transferência. `app/chamados/services/lista_resolver_lavrada.py:253-256`, `app/chamados/tests/test_reconstruir_lista_resolver.py:314-383`.
+- **Proibido:** nenhuma violação identificada no diff fornecido quanto a motor, folha, permissões, Central, miolo da gaveta, produtores de aviso ou agendamento. `app/docs/CORTES.md:2476-2489,2504-2507`, `app/config/crons.py:843-848`.
+
+**[nao verificado]:** HEAD por metadados Git, execução dos REDs, 41 defeitos plantados, suíte do comboio, DDL aplicada, reversão, desempenho e igualdade em sombra ou produção. Leitura final do pouso ainda pendente. [nao verificado]
+
+## 27/12 08:53 · sessao 28cd7627d6d3 · COPILOTO-CONVERSA-POR-SESSAO · verificador · origem=Code
+
+RESUMO: bloqueia 3 | fila 4 | proximo: devolver ao construtor para volta 2 | onde: app/templates/core/_copiloto.html:157-162
+
+## 1. As três curas da triagem
+
+| Decisão | Veredito | O que sobra |
+|---|---|---|
+| C-7 | Curada na porta da mensageria | A marca vencida impede o repasse do histórico, mas permite processar a pergunta. `app/core/views_ia.py:931-949` |
+| C-8 | Parcial | A invalidação depende do armazenamento e cobre somente respostas de `enviar()`. `app/templates/core/_copiloto.html:157-162,209-210,249-280` |
+| C-9 | Parcial | A tela de entrada limpa as duas chaves quando seu script executa e o armazenamento está acessível. Existem transições de conta por outras portas. `app/templates/login.html:152`, `app/core/views.py:1241-1276` |
+
+### B1 — A aba antiga ainda pode expor texto de outra conta
+
+A autoridade observada por `conferir()` é o valor atualmente guardado no navegador. Uma alteração da sessão autenticada que preserve esse valor deixa as bolhas antigas visíveis. Também deixa passar o histórico antigo no POST até o core, embora C-7 impeça seu encaminhamento à mensageria. `app/templates/core/_copiloto.html:157-162,174-199`, `app/core/views_ia.py:936`
+
+Existe entrada autenticada sem passagem pelo `login.html`, através da ponte WebView. Seu destino pode usar `base_app.html`, que fica fora da inclusão do copiloto. `app/core/views.py:1241-1276`, `app/comunicados/views.py:40-54`, `app/core/tests/test_selo_copiloto_so_na_casca_admin.py:35-40`
+
+**Bloqueia por exposição residual e C-5 incompleto.** Reprodução dessa sequência no navegador de produção [nao verificado].
+
+### B2 — Respostas pendentes do botão de validação escapam de C-8
+
+`propor()` pode receber uma resposta depois de `conferir()` apagar o painel. Ela desenha novamente nomes de colaboradores, respostas, horários previstos e o botão de validação. A conclusão de `executarLote()` também desenha sem verificar a geração. `app/templates/core/_copiloto.html:249-280`
+
+Esses dados têm produtor real na porta de proposta de lote. `app/chamados/views_cobrar.py:305-336`
+
+**Bloqueia por exposição residual de texto e ação de outra sessão.** A porta de execução conserva seu RBAC. `app/chamados/views_cobrar.py:279-293`
+
+### B3 — A própria invalidação pode destruir uma conversa válida
+
+Uma tela de entrada produzida enquanto o navegador estava desautenticado pode executar seu script depois de outra aba estabelecer uma sessão e iniciar uma conversa. A limpeza é incondicional. O evento resultante apaga também as bolhas, o rascunho e invalida a resposta em andamento da sessão vigente. `app/core/views.py:49-79`, `app/templates/login.html:152`, `app/templates/core/_copiloto.html:157-162,209-210`
+
+A perda do DOM e da resposta pendente é consequência da volta atual. **Bloqueia por regressão.** Reprodução com respostas HTTP deliberadamente fora de ordem [nao verificado].
+
+## 2. A porta
+
+A marca válida é o HMAC-SHA256 truncado a 32 caracteres hexadecimais, derivado da chave da sessão, do identificador do usuário e das permissões ordenadas. Superusuário usa `['*']`. `app/core/ia_acoes.py:72-78`
+
+Considerando usuário autorizado, pergunta não vazia e chegada ao ramo da mensageria:
+
+| Marca recebida | Histórico encaminhado | HTTP esperado |
+|---|---|---|
+| Igual à atual | Histórico saneado | 200 |
+| Ausente | `[]` | 200 |
+| Vazia | `[]` | 200 |
+| De outra conta ou autorização anterior | `[]` | 200 |
+| Com caractere não ASCII | `[]` | 200 esperado |
+| Repetida no POST | Depende do último valor, segundo a semântica de `QueryDict.get()` | 200 esperado |
+| Sessão sem chave | `[]`, inclusive se a marca recebida for vazia | 200 |
+
+Fundamento da comparação e retorno em `app/core/views_ia.py:931-949`. Os casos Unicode e repetição dependem do comportamento da biblioteca Django, cuja implementação não está disponível na cópia [nao verificado]. Devem ser provados com POST real contendo Unicode e campos repetidos nas duas ordens.
+
+Sem permissão para IA, a resposta é 403. Pergunta vazia recebe 400. A marca também não condiciona os caminhos de confirmação de proposta e intake anteriores à chamada da mensageria. `app/core/views_ia.py:882-930`
+
+## 3. A aba antiga e a ordem dos eventos
+
+| Ordem | Resultado pela leitura |
+|---|---|
+| A pergunta → B abre página administrativa → armazenamento muda → resposta de A chega | A resposta é descartada por `conferir()`. |
+| A pergunta → resposta chega → B abre página | A resposta pode aparecer até a invalidação do armazenamento. |
+| A pergunta → conta muda por porta que não limpa armazenamento → resposta chega | A resposta continua aparecendo na aba antiga. |
+| A pergunta → logout → tela de entrada executa → resposta chega | Limpa a aba antiga e descarta a resposta. |
+| A pergunta → logout sem execução da tela de entrada → resposta chega | A invalidação pelo armazenamento pode não ocorrer. |
+
+Essas ordens decorrem de `app/templates/core/_copiloto.html:157-162,190-211`, `app/core/views.py:82-87`, `app/templates/login.html:152`.
+
+Há outro detalhe. Após a invalidação, `marcaVista` assume a marca encontrada, mesmo quando é diferente da marca fixa do HTML antigo. A aba continua utilizável. O teste exige expressamente que ela desenhe uma nova pergunta e resposta depois da troca. `app/templates/core/_copiloto.html:156-160,190-211`, `app/core/tests/test_copiloto_conversa_por_sessao.py:99-118`
+
+A navegação pelo botão Voltar tem duas proteções existentes:
+
+- O middleware de produção impede cache HTTP do HTML. `app/core/middleware.py:202-213`, `app/config/settings/saas.py:72`
+- O PWA pede recarga ao restaurar documento do BFCache. `app/static/pwa.js:430-431`
+
+O copiloto não limpa diretamente o DOM no `pageshow`. A possibilidade de o documento restaurado aparecer antes da recarga e a ordem de entrega dos eventos precisam de prova em navegador real [nao verificado]. `app/templates/core/_copiloto.html:157-162`
+
+## 4. Tela de entrada sem saída voluntária
+
+A tela pode aparecer por:
+
+- Expiração da sessão de 18 horas. `app/config/settings/saas.py:108`
+- Segundo login do mesmo staff, que invalida sessões anteriores. `app/core/signals.py:46-53`, `app/core/views.py:29-42`
+- Invalidação de sessão após alteração de senha. `app/core/credenciais.py:207-215`
+- Tentativa de autenticação malsucedida. `app/core/views.py:75-79`
+
+Abrir `/login/` com sessão autenticada normalmente redireciona ao dashboard. `app/core/views.py:49-50`
+
+Quando a tela efetivamente executa, perdem-se o histórico persistido, o estado aberto do painel e, nas abas que observarem a remoção, as bolhas, o rascunho e respostas pendentes. `app/templates/login.html:152`, `app/templates/core/_copiloto.html:157-162,209-210`
+
+## 5. Duas abas da mesma conta
+
+Em condições normais, mesma sessão e mesmas permissões produzem a mesma marca. Uma gravação comum de uma aba não invalida a outra. `app/core/ia_acoes.py:74-78`, `app/templates/core/_copiloto.html:157-167`
+
+Há três ressalvas:
+
+- A recuperação do armazenamento pode mudar `marcaVista` de `undefined` ou `null` para a própria marca da página. Isso pode apagar uma conversa e descartar uma resposta da mesma sessão. Integra B3. `app/templates/core/_copiloto.html:139-159,209`
+- Encerrar pelo ícone grava uma lista vazia com a mesma marca. Outra aba mantém seu DOM e pode guardar posteriormente uma resposta que estava pendente. `app/templates/core/_copiloto.html:157-173,209,219-223`
+- Leitura, acréscimo e gravação são operações separadas. Escritas concorrentes podem sobrescrever mensagens. A reprodução entre processos reais do navegador [nao verificado]. `app/templates/core/_copiloto.html:163-167`
+
+## 6. Navegador que bloqueia o armazenamento
+
+A conversa visível continua funcionando. A pergunta e a marca do HTML vão no POST, acompanhadas de `historico: []` quando a leitura está bloqueada. `app/templates/core/_copiloto.html:139-147,178-210`
+
+As respostas continuam sendo desenhadas porque `conferir()` ignora o resultado `undefined` da leitura. Essa escolha preserva o funcionamento local, mas também impede detectar uma troca de conta pelo armazenamento bloqueado. `app/templates/core/_copiloto.html:146,158-159,209-210`
+
+O teste confirma apenas a exibição da pergunta e da resposta nesse cenário. Não confere os campos postados nem a recuperação posterior do armazenamento. `app/core/tests/test_copiloto_conversa_por_sessao.py:117-118`
+
+## 7. Censo da árvore
+
+| Elemento | Escritores e leitores |
+|---|---|
+| Marca | Origem em `app/core/ia_acoes.py:72-78`. Leitura pelo contexto em `app/core/context_processors_ia.py:33` e pela porta em `app/core/views_ia.py:931-936`. |
+| Marca no navegador | Recebida no HTML, comparada na leitura, persistida no objeto e enviada no POST. `app/templates/core/_copiloto.html:138-149,195` |
+| `hxIaFio` | `gravar()`, inicialização, `guardar()`, `limpar()`, `ler()`, `conferir()`, `restaurar()` e `enviar()`. `app/templates/core/_copiloto.html:138-199` |
+| `hxIaAberto` | Inicialização, encerramento, abertura, restauração e X. `app/templates/core/_copiloto.html:150-152,170-171,213-229` |
+| Remoção das duas chaves | `app/templates/login.html:152` |
+| Plantio e leitura nos testes | `app/core/tests/test_copiloto_conversa_por_sessao.py:37-42,90-118,145-162` |
+
+A busca na árvore inteira não encontrou outro consumidor nominal dessas chaves.
+
+O formato é compartilhado, mas o significado diverge. No servidor, a marca representa a sessão e autorização vigentes. Na aba, `marcaVista` representa a última marca observada no armazenamento, independentemente da validade do documento. Essa diferença funda B1. `app/core/ia_acoes.py:72-78`, `app/templates/core/_copiloto.html:138,156-162`
+
+## 8. Consultas ao banco
+
+Nenhuma consulta tambahanal foi identificada pela leitura.
+
+- Usuário comum autorizado já passa por `get_all_permissions()` antes da derivação. `app/colaboradores/mixins.py:322-332`, `app/core/context_processors_ia.py:32-33`
+- Superusuário dispensa a lista de permissões. `app/core/ia_acoes.py:77`
+- Anônimo, inativo e usuário sem permissão dispensam a derivação no contexto. `app/colaboradores/mixins.py:327-328`, `app/core/context_processors_ia.py:32-33`
+
+O teste compara consultas de três tipos de conta no context processor. A medição individual em todas as páginas e na rota POST permanece [nao verificado]. `app/core/tests/test_copiloto_conversa_por_sessao.py:170-182`
+
+## 9. Provas de x_7
+
+Os sete mutantes têm asserções capazes de detectar especificamente o defeito anunciado.
+
+| Mutante | O que a asserção detecta |
+|---|---|
+| V1 | Histórico de marca incompatível chega ao serviço. `app/core/tests/test_copiloto_conversa_por_sessao.py:136-141` |
+| V2 | Marca vazia aceita quando a derivação devolve vazio. `app/core/tests/test_copiloto_conversa_por_sessao.py:142-143` |
+| V3 | Campo `marca` ausente no envio. `app/core/tests/test_copiloto_conversa_por_sessao.py:100-101` |
+| V4 | DOM e rascunho sobrevivem ao evento de armazenamento. `app/core/tests/test_copiloto_conversa_por_sessao.py:111-116` |
+| V5 | Resposta atrasada reaparece após invalidação. `app/core/tests/test_copiloto_conversa_por_sessao.py:102,112-113` |
+| V6 | Chaves sobrevivem à execução da tela de entrada. `app/core/tests/test_copiloto_conversa_por_sessao.py:153-154` |
+| V7 | Uma chave alheia também é apagada. `app/core/tests/test_copiloto_conversa_por_sessao.py:152-154` |
+
+O anexo x_7 registra os sete mutantes derrotados e 297 testes dos dois recortes aprovados. Os patches efetivamente plantados e a asserção exata de cada falha [nao verificado]. `x_7_provas.txt:1-10` [nao verificado]
+
+**Lacunas que importam nesta volta:**
+
+- Troca de conta sem execução da tela de entrada ou de outra página com copiloto.
+- Respostas pendentes de `propor()` e `executarLote()`.
+- Tela de entrada atrasada.
+- BFCache, Voltar e eventos de armazenamento fora de ordem.
+- Marca Unicode, repetida e ausência real de chave da sessão.
+- Duas abas simultâneas da mesma sessão e recuperação do armazenamento.
+
+O simulador usa eventos disparados manualmente e `fetch` que sempre responde com sucesso. `app/core/tests/test_copiloto_conversa_por_sessao.py:17-42,109-118,142-155`
+
+**Suite inteira:** permanece pendente. Os testes vizinhos de saneamento chamam `_fio_do_pedido()` diretamente. O smoke Chromium existente verifica pergunta, resposta e preservação do próximo rascunho durante espera, sem provocar troca de sessão. `app/core/tests/test_ia_painel.py:92-115`, `app/core/tests/test_smoke_clique_ia_perguntar.py:192-240`
+
+A leitura sugere que os cenários de regressão em B2 e B3 precisam de RED específico. Falha determinada da suite inteira [nao verificado]. [nao verificado]
+
+## 10. RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER
+
+**Continua bloqueada.**
+
+O caminho normal de restauração entre páginas de contas diferentes e o encaminhamento à mensageria com marca anterior foram fechados. `app/templates/core/_copiloto.html:139-152,174-176`, `app/core/views_ia.py:931-936`
+
+Ainda é possível conservar no DOM antigo os fatos administrativos da conversa sem que o armazenamento observe a mudança de conta. É precisamente o caminho que permitiria visualizar número, período e situação da ausência. `app/templates/core/_copiloto.html:157-162,178-188`, `app/docs/BACKLOG.md:833`
+
+A sonda informa 21 entre 2.481 pares compartilhados e um entre quatro pares usuários do copiloto. Trocas reais no mesmo navegador e exposições consumadas [nao verificado]. `x_5_medida.txt:1-6`
+
+## 11. Mão dupla de x_3
+
+- **C-7:** a derivação única está confirmada. `app/core/ia_acoes.py:72-78`
+- **C-8:** a alegação de invalidação das respostas pendentes excede o código entregue. `app/templates/core/_copiloto.html:209-210,249-280`
+- **C-9:** a limpeza exclusiva das duas chaves está confirmada no script da tela de entrada. A cobertura de todas as transições de sessão permanece incompleta. `app/templates/login.html:152`, `app/core/views.py:1241-1276`
+- **C-10:** o reaproveitamento das permissões está sustentado pelo código e tem teste específico. `app/colaboradores/mixins.py:322-332`, `app/core/tests/test_copiloto_conversa_por_sessao.py:170-182`
+
+Não encontrei segundo juiz de RBAC ou de ausência. O juiz de permissão continua sendo `tem_acao()`. Há duas avaliações de validade com informações distintas, a do armazenamento e a do servidor. `app/core/ia_acoes.py:66-78`, `app/templates/core/_copiloto.html:157-162`, `app/core/views_ia.py:936`
+
+O recuo está explícito nos testes. A aba invalidada pode continuar perguntando e desenhando respostas. A porta descarta seletivamente o histórico. `app/core/tests/test_copiloto_conversa_por_sessao.py:105-106,114,132-140`
+
+O arquivo novo de testes tem 182 linhas, acima do teto original de 130. O teto revisto e a autorização literal da ampliação para seis arquivos [nao verificado]. `app/core/tests/test_copiloto_conversa_por_sessao.py:182`, `x_1_contrato.md:4-5`
+
+## Fila — 4 itens
+
+| Item | Destino |
+|---|---|
+| F1 — Comunicação da perda de continuidade, incluindo armazenamento indisponível | Manual do copiloto. `app/templates/core/_copiloto.html:139-152` |
+| F2 — Autorização de leitura por ferramenta | IA-DOMINIO-POR-FERRAMENTA. `app/docs/BACKLOG.md:832` |
+| F3 — Inicialização de documento antigo sobrescreve armazenamento corrente | Manter o encaminhamento da triagem para concorrência de páginas. `app/templates/core/_copiloto.html:149-152` |
+| F4 — Encerramento e escritas concorrentes entre abas da mesma marca | Continuidade do copiloto entre abas. `app/templates/core/_copiloto.html:163-173,209` |
+
+A cópia fornecida não contém metadados Git acessíveis. Identidade independente com o hash, comparação Git contra a base e contagem efetiva do diff [nao verificado].
+
+**LEI-AKITA:** origem=app/core/ia_acoes.py:72, testemunha=app/core/views_ia.py:936, RED faltante=app/templates/core/_copiloto.html:157-162,249-280, juizes novos identificados=0, padrao=Single Source of Truth.
+
+## 27/12 08:50 · sessao 105b42fa8b32 · FOLHA-GESTAO-ETAPA-2 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir RED-CERTO na BASE, mutantes, volta e opus | onde: app/templates/folha/gestao.html:37
+
+Construção entregue. Certificação por execução [nao verificado].
+
+- **D-1:** ouvinte único por documento e trava por formulário. R8 cobra um POST, uma exportação e um arquivo. `app/templates/folha/gestao.html:37`
+- **D-2:** empresa, filtros e lista sincronizados, com restauração após falha. `app/templates/folha/_gestao_parcial.html:3`
+- **D-3:** sessão expirada encaminha o documento inteiro ao login. `app/templates/folha/gestao.html:42`
+- **D-4:** Falta resolver conta exclusivamente o balde bloqueado. R6 preserva a cobrança dos números do Fechamento. `app/folha/retrato_folha.py:1094`
+- **D-5:** aprovação e auditoria após montagem e validação do TXT. `app/folha/views.py:333`
+- **D-6:** retirada de `avulso=1` do smoke e cobrança do GET da volta. `app/folha/tests/test_smoke_gestao_folha.py:1299`
+
+### Mutantes
+
+| Decisão | Defeito a plantar |
+|---|---|
+| D-1 | Apagar a guarda `window.gestaoFolhaInstalada`. |
+| D-2 | Apagar os dois OOB e o `gestao-form.reset()`. |
+| D-3 | Apagar o ramo que encaminha o XHR redirecionado ao login. |
+| D-4 | Apagar a correção de `folha[0]['numero']`. |
+| D-5 | Recolocar o bloco `_n_auto` imediatamente antes de `_entra_set`. |
+| D-6 | Apagar o ramo `if (volta)` que executa `location.assign(volta)`. |
+
+Os trechos literais, as asserções RED esperadas e as referências estão no [r.md](/tmp/tmp.Z2hvOZjTTt/r.md).
+
+**Diff:** produção 90 linhas (70+/20−), testes 197 linhas (188+/9−). Ambos dentro do teto. `git diff --check` e análise sintática dos Python passaram. [nao verificado]
+
+Suíte, RED executado, mutantes, navegador, sintaxe JS e igualdade efetiva dos arquivos TXT [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=app/templates/folha/gestao.html:37, testemunha=app/folha/retrato_folha.py:751, app/folha/export.py:804, RED=app/folha/tests/test_smoke_gestao_folha.py:729, quem-mais-le=app/folha/views_retrato.py:347, app/folha/views.py:165, juizes novos=0, padrao=Single Source of Truth.
 
 ## 27/12 08:49 · sessao 9023ce1b9770 · CENTRAL-DE-ACAO-LISTA · verificador · origem=Code
 
@@ -1643,560 +1912,4 @@ Conferência estática Python por AST e `git diff --check` concluídas. Node ind
 
 LEI-AKITA: origem=app/core/ia_acoes.py:72, testemunha=app/core/views_ia.py:935, RED=app/core/tests/test_copiloto_conversa_por_sessao.py:99, quem-mais-le=app/core/context_processors_ia.py:33 e app/templates/core/_copiloto.html:139, juizes novos=0, padrao=Single Source of Truth.
 
-## 27/12 08:03 · sessao 4bf4e9b7bb22 · CENTRAL-DE-ACAO-LISTA-F2 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code conferir RED-CERTO, mutantes e suíte | onde: app/chamados/services/lista_resolver_lavrada.py:134
-
-## Entrega B1
-
-Construção entregue na cópia, sobre o HEAD conferido `c3c727e95a904ca64059f86c3196efcdc801af0e`. A migration cria duas tabelas e o escritor publica individualmente pela fonte comum. (`app/chamados/migrations/0063_lista_resolver.py:8`, `app/chamados/services/lista_resolver_lavrada.py:134`)
-
-A validação estática confirmou a sintaxe dos 11 arquivos e a correspondência entre modelos, campos, restrições e índices da migration. Execução PostgreSQL, REDs, mutantes e suíte [nao verificado]. [nao verificado]
-
-## Decisões
-
-| Decisão | Implementação |
-|---|---|
-| D-1 | `CasoResolverLavrado` com referências escalares, sem FK física. `app/chamados/models.py:5625-5652` |
-| D-2 | Unicidades condicionais e restrições de domínio e nulabilidade. `app/chamados/models.py:5656-5683` |
-| D-3 | Seis índices de recorte dos casos, além das unicidades. `app/chamados/models.py:5685-5692` |
-| D-4 | `AvisoResolver`, UUID por ocorrência e enumeração dos 41 atos. `app/chamados/models.py:5695-5765` |
-| D-5 | Controle singleton com UUID zero, inicialmente incompleto. `app/chamados/services/lista_resolver_lavrada.py:126-131` |
-| D-6 | Índices parciais e retenção contratual de sete dias após confirmação. `app/chamados/models.py:5695-5701,5800-5815` |
-| D-7 | Montagem comum anterior à redução dos entregues a contadores. `app/chamados/services/resolver.py:121-168` |
-| D-8 | Universo integral, empresas visíveis e HE no dia local recebido. `app/chamados/services/lista_resolver_lavrada.py:69-76` |
-| D-9 | Referência e instante da resposta vencedora pela composta. `app/chamados/services/resolver.py:198-219` |
-| D-10 | Pergunta padrão e identificação do ramo da frase no apresentador compartilhado. `app/chamados/services/resolver_caso.py:151-180,428-441` |
-| D-11 | Fechamento dos alcances atuais e anteriores, seguido da substituição individual. `app/chamados/services/lista_resolver_lavrada.py:38-66,111-123` |
-| D-12 | Trava advisory de sessão por schema, transação própria em `REPEATABLE READ` e liberação em `finally`. `app/chamados/services/lista_resolver_lavrada.py:25-35,134-154` |
-| D-13 | `VERSAO_LISTA = 1`, `ESCRITORES`, `FAMILIA_DE`, `PORTAS` e referências às provas na matriz. `app/chamados/services/lista_resolver_lavrada.py:18,100-101`, `app/core/tests/test_contract_escritores_estado.py:15-35`, `app/core/portas.py:73,248-250`, `app/core/contratos_estruturais.py:501-509` |
-| D-14 | Inventário explícito das referências, carimbos, códigos e frase calculada na máscara. `bin/sombra_regras_pessoais.py:168-186` |
-
-## Migration
-
-### CasoResolverLavrado
-
-Colunas criadas em `app/chamados/migrations/0063_lista_resolver.py:11-36`.
-
-| Grupo | Colunas |
-|---|---|
-| Identidade | `id`, `tipo`, `chamado_id`, `colaborador_id`, `empresa_id` |
-| Localização | `posto_id`, `praca_id` |
-| Classificação | `verbo`, `lado`, `motivo` |
-| Tempo | `dia_fato`, `dia`, `abertura`, `competencia_mes`, `competencia_ano` |
-| Folha e HE | `folha_paga`, `minutos_he`, `estado_he` |
-| Perguntas | `resposta_pergunta_id`, `resposta_em`, `pergunta_exibida_id` |
-| Frase | `frase_calculada`, `frase_origem`, `frase_ausencia_id` |
-| Fotografia | `versao_lista`, `lista_lavrada_em` |
-
-**Restrições**
-
-| Nome | Impede | Onde |
-|---|---|---|
-| `resolver_chamado_unico` | Duplicação do chamado original | Migration:40-41 |
-| `resolver_he_unica` | Duplicação da HE no mesmo recorte completo | Migration:42-43 |
-| `resolver_donos` | Identidades inválidas de pessoa e empresa | Migration:44-45 |
-| `resolver_competencia` | Competência parcial ou mês inválido | Migration:46-49 |
-| `resolver_tipo_campos` | Mistura de tipos, verbos, lados e campos obrigatórios | Migration:50-59 |
-| `resolver_resposta_par` | Referência de resposta sem instante ou vice-versa | Migration:60-62 |
-| `resolver_frase_ramo` | Coexistência de frase calculada com ramo de leitura da origem | Migration:63-67 |
-
-**Índices** em `app/chamados/migrations/0063_lista_resolver.py:70-75`.
-
-- Pessoa/dia.
-- Lado/dia/pessoa.
-- Empresa/lado/dia.
-- Posto/dia.
-- Praça/dia.
-- Empresa/ano/mês da competência.
-
-### AvisoResolver
-
-Colunas criadas em `app/chamados/migrations/0063_lista_resolver.py:82-144`.
-
-| Grupo | Colunas |
-|---|---|
-| Evento | `id`, `chave_evento`, `tipo_ato`, `escopo` |
-| Referências | `chamado_id`, `pergunta_id`, `colaborador_id`, `empresa_id`, `posto_id`, `praca_id` |
-| Recorte | `dia`, `competencia_mes`, `competencia_ano` |
-| Processamento | `criado_em`, `aviso_estado`, `aviso_tentativas`, `aviso_tentado_em`, `aviso_erro`, `aviso_confirmado_em` |
-| Controle | `versao_controle`, `reconstrucao_integral_em` |
-
-**Restrições**
-
-| Nome | Impede | Onde |
-|---|---|---|
-| Unicidade de `chave_evento` | Duplicação da ocorrência | Migration:83 |
-| `aviso_resolver_identidade` | Segundo controle, ato fora de 1–41 e mistura entre controle e evento | Migration:148-161 |
-| `aviso_resolver_comp` | Competência parcial ou inválida | Migration:162-165 |
-| `aviso_resolver_escopo` | Escopo sem referências obrigatórias | Migration:166-173 |
-| `aviso_resolver_confirmacao` | Confirmação sem instante ou instante sem confirmação | Migration:174-177 |
-| `aviso_resolver_erro` | Código de erro fora do vocabulário fechado | Migration:178-180 |
-
-Índices parciais de pendentes por criação/PK, pessoa/criação, empresa/competência, confirmados por confirmação e falhas por estado. (`app/chamados/migrations/0063_lista_resolver.py:183-191`)
-
-## RED-CERTO
-
-As razões abaixo foram obtidas por leitura da BASE e do código construído. A mordida efetiva no PostgreSQL e a execução dos mutantes estão [nao verificado].
-
-| RED | Por que cai na BASE | Mutante a plantar | Teste novo | [nao verificado]
-|---|---|---|---|
-| R-1 | Pago reduzido a contador. `resolver.py:139-143` na BASE | Descartar entregues antes da publicação | `test_lista_resolver_lavrada.py:49` |
-| R-2 | Chave HE apresentada contém só o dia. `resolver.py:77-79` | Retirar empresa, mês ou ano da chave condicional, individualmente | `test_lista_resolver_lavrada.py:65` |
-| R-3 | Inexistência das novas restrições na BASE | Remover cada unicidade ou restrição correspondente separadamente | `test_lista_resolver_lavrada.py:92` |
-| R-4 | Inexistência da projeção separando dia e competência. `resolver.py:82-89` | Derivar competência pelo dia apresentado | `test_lista_resolver_lavrada.py:116` |
-| R-5 | `com_resposta` perde a PK vencedora. `resolver.py:195-205` na BASE | Eleger pela coluna crua `respondida_em` ou retirar o desempate por PK | `test_lista_resolver_lavrada.py:127` |
-| R-6 | Enriquecimento perde a pergunta escolhida. `resolver_caso.py:407-433` na BASE | Escolher a primeira pergunta cronológica | `test_lista_resolver_lavrada.py:144` |
-| R-7 | Inexistência da forma persistível da frase. `resolver_caso.py:151-169` | Ignorar presença de batida ou aceitar batida de outra pessoa | `test_lista_resolver_lavrada.py:157` |
-| R-8 | Frases e resposta carregam textos livres na apresentação. `resolver_caso.py:151-169`, `resolver.py:195-204` na BASE | Persistir cada um dos quatro textos protegidos | `test_lista_resolver_lavrada.py:171` |
-| R-9 | Escritor individual inexistente na BASE | Retirar a exclusão dos casos excedentes ou a identidade anterior do alcance | `test_lista_resolver_lavrada.py:195` |
-| R-10 | Publicação por caso inexistente na BASE | Limitar o universo da partição ao chamado solicitado | `test_lista_resolver_lavrada.py:220` |
-| R-11 | Controle e avisos inexistentes na BASE | Marcar controle completo na operação individual ou liberar segunda identidade de controle | `test_lista_resolver_lavrada.py:240` |
-| R-12 | Entidades e prova da porta inexistentes na BASE | Enriquecer todos os casos na GET ou retirar entidade de `FAMILIA_DE` | `test_lista_resolver_lavrada.py:265`, `test_porta_chamado_e3.py:122` |
-
-Duas provas complementares foram escritas.
-
-- HE efetivamente lavrada que sai após decisão vigente. O mutante é ignorar a decisão na seleção. `app/chamados/tests/test_lista_resolver_lavrada.py:81`.
-- Duas aplicações com a mesma fotografia conservam linhas, PKs e controle. O mutante é substituir por inserções que alteram a identidade física. `app/chamados/tests/test_porta_chamado_e3.py:103-118`.
-
-### Trechos literais da cura
-
-**Identidade dos entregues, R-1**
-
-Antes (`resolver.py:141-142`, BASE)
-
-```python
-entregues = Counter(c['lado'] for c in casos if c['chamado'].pk in pagos)
-vivos = [c for c in casos if c['chamado'].pk not in pagos] + no_recorte(he, entradas, empresa)
-```
-
-Depois (`app/chamados/services/resolver.py:146-149`)
-
-```python
-for c in casos:
-    c['verbo'] = verbos[c['chamado'].pk]
-    c['folha_paga'] = c['chamado'].pk in pagos
-```
-
-**Identidade HE, R-2 e R-3**
-
-Antes, a chave de apresentação.
-
-```python
-chave=f'he{dia.isoformat()}'
-```
-
-Depois (`app/chamados/services/lista_resolver_lavrada.py:105-108`)
-
-```python
-return 'he', linha.empresa_id, linha.competencia_ano, linha.competencia_mes, linha.colaborador_id, linha.dia
-```
-
-**Dia e competência, R-4**
-
-Depois, a origem da competência e do dia é preservada separadamente. (`app/chamados/services/lista_resolver_lavrada.py:89-90`)
-
-```python
-dia_fato=caso.get('dia_do_fato'), dia=caso['dia'], abertura=caso['abertura'],
-competencia_mes=comp.mes if comp else None, competencia_ano=comp.ano if comp else None,
-```
-
-**Última resposta, R-5**
-
-Antes (`resolver.py:195`, BASE)
-
-```python
-c['resposta_em'] = resposta[0][0] if resposta else None
-```
-
-Depois (`app/chamados/services/resolver.py:218-219`)
-
-```python
-c['resposta_em'] = resposta[0][0] if resposta else None
-c['resposta_pergunta_id'] = resposta[0][1] if resposta else None
-```
-
-**Pergunta exibida e frase, R-6 a R-8**
-
-Depois (`app/chamados/services/resolver_caso.py:156-158,428`)
-
-```python
-referencias.update({'frase_origem': origem, 'frase_ausencia_id': ausencia_id,
-                    'frase_calculada': frase if origem is None else None})
-```
-
-```python
-referencias = {'pergunta_exibida_id': aberta.pk if aberta else None}
-```
-
-**Substituição e alcance, R-9 e R-10**
-
-Depois (`app/chamados/services/lista_resolver_lavrada.py:117-123,150-152`)
-
-```python
-linha.pk = antigas.pop(chave_caso(linha), None)
-```
-
-```python
-CasoResolverLavrado.objects.filter(pk__in=antigas.values()).delete()
-```
-
-```python
-pessoas = _alcances(colaborador_id, chamado_id)
-casos = fonte_lista_resolver(agora=agora, pessoas=pessoas)
-```
-
-**Controle incompleto, R-11**
-
-Depois (`app/chamados/services/lista_resolver_lavrada.py:129-131`)
-
-```python
-controle.versao_controle = VERSAO_LISTA
-controle.aviso_estado = 'controle_incompleto'
-controle.save(force_insert=True)
-```
-
-**Escritor único, R-12**
-
-Depois (`app/core/portas.py:249-250`)
-
-```python
-'CasoResolverLavrado': ('chamados/services/lista_resolver_lavrada.py',),
-'AvisoResolver': ('chamados/services/lista_resolver_lavrada.py',),
-```
-
-## Sigilo
-
-| Possível entrada de texto livre | Proteção na publicação |
-|---|---|
-| Assunto ou título | Ramo `assunto`, com frase calculada nula |
-| Resposta do colaborador | Somente PK e instante |
-| Rótulo de ausência | Ramo `ausencia`, com referência validada |
-| `hora_tentativa` | Ramo `excecao`, com frase calculada nula |
-| Mensagem de erro do aviso | Campo restrito a códigos fechados |
-
-Autoridades e armazenamento em `app/chamados/services/resolver_caso.py:151-180`, `app/chamados/services/lista_resolver_lavrada.py:79-102`, `app/chamados/models.py:5797-5799`. Prova por marcadores em `app/chamados/tests/test_lista_resolver_lavrada.py:171-193`.
-
-## Contagem do diff
-
-Contagem estática da cópia, após conferir HEAD e caminhos modificados.
-
-| Arquivo | Adições | Remoções |
-|---|---:|---:|
-| `app/chamados/models.py` | 191 | 0 |
-| `app/chamados/migrations/0063_lista_resolver.py` | 195 | 0 |
-| `app/chamados/services/resolver.py` | 29 | 7 |
-| `app/chamados/services/resolver_caso.py` | 24 | 11 |
-| `app/chamados/services/lista_resolver_lavrada.py` | 154 | 0 |
-| `app/chamados/tests/test_lista_resolver_lavrada.py` | 280 | 0 |
-| `app/chamados/tests/test_porta_chamado_e3.py` | 31 | 1 |
-| `app/core/portas.py` | 4 | 0 |
-| `app/core/contratos_estruturais.py` | 4 | 1 |
-| `app/core/tests/test_contract_escritores_estado.py` | 21 | 0 |
-| `bin/sombra_regras_pessoais.py` | 20 | 0 |
-| **Total** | **953** | **20** |
-
-Código e declarações somam 642 adições. Testes comportamentais somam 311 adições, 11 acima da estimativa superior do apetite. [nao verificado]
-
-## Pendências de verificação
-
-- Motivo efetivo de cada RED, mutantes mortos, suíte inteira e censo estrutural executado [nao verificado]. [nao verificado]
-- DDL e restrições no PostgreSQL, concorrência real, máscara em sombra e desempenho [nao verificado].
-- Igualdade caso a caso com a frota de produção [nao verificado].
-- Reconstrução integral, comparação e isolamento do cache de catálogo pertencem ao B2, conforme o dossiê fornecido.
-
-**CASO-DE-ORIGEM** — a prova reúne dois chamados acionáveis e um entregue, conserva suas identidades e verifica a HE por recorte. (`app/chamados/tests/test_lista_resolver_lavrada.py:49-90`)
-
-LEI-AKITA: origem=app/chamados/services/resolver.py:121, testemunha=app/chamados/services/resolver_caso.py:151 e app/chamados/services/resolver.py:198, RED=app/chamados/tests/test_lista_resolver_lavrada.py:49, quem-mais-le=app/chamados/views_resolver.py:251-270, juizes novos=0, padrao=Single Source of Truth.
-
-## 27/12 07:59 · sessao 78d452fa1337 · CENTRAL-DE-ACAO-LISTA · construtor · origem=Code
-
-RESUMO: verde | proximo: Code certificar RED-CERTO, mutantes e suite | onde: app/templates/chamados/resolver.html:7
-
-### Decisões implementadas
-
-- **E-1.** Símbolo dentro de `#espera-resolver`, com aviso textual imediato e `aria-hidden` no complemento visual. `app/templates/chamados/resolver.html:55`
-- **E-2.** SVG inline, `currentColor`, `title` e tokens da casa. `app/templates/chamados/resolver.html:9,56`
-- **E-3.** Atraso de 300 ms e esmaecimento por CSS. `app/templates/chamados/resolver.html:14`
-- **E-4.** Centro da interseção visível, recalculado na rolagem e no redimensionamento. Centro da janela para lista vazia ou fora da área visível. `app/templates/chamados/partials/_js_resolver.html:23`
-- **E-5.** Movimento reduzido desliga a rotação. `app/templates/chamados/resolver.html:20`
-- **E-6.** Encerramento pelo indicador existente, inclusive em erro. `app/templates/chamados/partials/_js_resolver.html:44,185,192`
-- **E-7.** Abrangência das navegações explícitas pelo ciclo existente. `app/templates/chamados/partials/_js_resolver.html:128,199,216`
-- **T-1.** Horários posicionais passam a ser exibidos como “sem horário previsto”, preservando as marcações. `app/chamados/services/resolver.py:279`, `app/templates/chamados/partials/_resolver_pessoa.html:116`
-- **T-2.** Quantidade de batidas obtida pela autoridade do chamado. `app/chamados/services/resolver_caso.py:176`, `app/chamados/services/acoes_chamado.py:294`
-
-### REDs escritos
-
-Motivos esperados de falha na BASE, por leitura estática.
-
-| RED | Motivo |
-|---|---|
-| R1 | Ausência do símbolo, atraso e posicionamento. `app/core/tests/test_smoke_resolver_espera.py:63` |
-| R2 | Ausência do componente visual com atraso verificável. `app/core/tests/test_smoke_resolver_espera.py:84` |
-| R3 | Ausência do símbolo durante as duas falhas retidas. `app/core/tests/test_smoke_resolver_espera.py:101` |
-| R4 | Ausência do símbolo nas demais navegações. `app/core/tests/test_smoke_resolver_espera.py:117` |
-| R5 | Rótulos posicionais aparecem no campo previsto, inclusive em HE. `app/chamados/tests/test_resolver.py:539`, `app/chamados/tests/test_resolver_decide.py:621` |
-| R6 | Botão singular para chamado com oito batidas distintas. `app/chamados/tests/test_resolver_decide.py:81`, `app/core/tests/test_smoke_resolver_espera.py:148` |
-
-### Mutantes para o certificador
-
-**1. Tirar o desligamento** — `app/templates/chamados/partials/_js_resolver.html:44`
-
-Antes:
-
-```js
-indicador.hidden = !ativo;
-```
-
-Depois:
-
-```js
-if (ativo) indicador.hidden = false;
-```
-
-Cai R3, pela permanência do indicador após erro.
-
-**2. Zerar o atraso** — `app/templates/chamados/resolver.html:14`
-
-Antes:
-
-```css
-animation:resolver-espera-aparecer 0s .3s forwards;
-```
-
-Depois:
-
-```css
-animation:resolver-espera-aparecer 0s 0s forwards;
-```
-
-Caem R1 e R2, pela quebra da condição de atraso de 300 ms.
-
-**3. Centralizar na tabela inteira** — `app/templates/chamados/partials/_js_resolver.html:33`
-
-Antes:
-
-```js
-simbolo.style.top = (x1 < x2 && y1 < y2 && caixa.querySelector('[data-pessoa]') ?
-  (y1 + y2) / 2 : innerHeight / 2) - origem.top + 'px';
-```
-
-Depois:
-
-```js
-const tabela = caixa.querySelector('table').getBoundingClientRect();
-simbolo.style.top = (tabela.top + tabela.bottom) / 2 - origem.top + 'px';
-```
-
-Cai R1, pela geometria incorreta.
-
-**4. Retirar o recálculo na rolagem** — `app/templates/chamados/partials/_js_resolver.html:36`
-
-Antes:
-
-```js
-window.addEventListener('scroll', posicionarEspera, true);
-```
-
-Depois: remover essa linha.
-
-Cai R1, pelo centro incorreto depois de rolar e cortar a caixa pela janela.
-
-**5. Contar ocorrências repetidas** — `app/chamados/services/resolver_caso.py:176`
-
-Antes:
-
-```python
-quantidade = len(acoes_chamado._batidas_do_chamado(chamado))
-```
-
-Depois:
-
-```python
-quantidade = 1 + len((chamado.contexto_json or {}).get('ocorrencias') or [])
-```
-
-Cai R6, pela quantidade incorreta.
-
-**6. Exibir o rótulo posicional** — `app/chamados/services/resolver.py:283`
-
-Antes:
-
-```python
-'previsto': c['hora_prevista'] if _tem_hora(c['hora_prevista']) else '',
-```
-
-Depois:
-
-```python
-'previsto': c['hora_prevista'],
-```
-
-Cai R5, inclusive na prova de HE.
-
-### Diff e verificações
-
-- Código: **45 adições, 4 remoções**, total de 49 linhas de diff.
-- Testes: **220 adições**. [nao verificado]
-- Oito arquivos alterados, incluindo o smoke novo. Dentro dos tetos e da lista autorizada.
-- `git diff --check` passou. AST dos cinco arquivos Python passou. [nao verificado]
-- BASE confirmada em `c3c727e95a904ca64059f86c3196efcdc801af0e`.
-
-### Quem mais lê
-
-- Relógio: a gaveta e o enriquecimento das pontas de HE. `app/templates/chamados/partials/_resolver_pessoa.html:114`, `app/chamados/services/resolver_he.py:69`.
-- Rótulo GPS: os formulários da gaveta e os testes de decisão. `app/templates/chamados/partials/_resolver_pessoa.html:147`, `app/chamados/tests/test_resolver_decide.py:519`. O texto do fio legado tem escritor próprio em `app/templates/chamados/partials/modal_fio.html:559`.
-
-A referência efetiva do predicado horário é `app/ponto/propositor.py:24`. A materialização possui conversor local em `app/chamados/services/materializacao.py:561`. Reutilizei `_tem_hora`.
-
-### Pendente de certificação
-
-REDs, mutantes, suite e navegador [nao verificado], por restrição expressa do brief. Verificação sintática JavaScript [nao verificado], por ausência de Node no ambiente. Registro da espera futura na etapa 3 da Central e na gaveta comum cabe à sessão, conforme aval x_1. [nao verificado]
-
-**LEI-AKITA:** origem=app/templates/chamados/partials/_js_resolver.html:39, testemunha=app/ponto/propositor.py:24 e app/chamados/services/acoes_chamado.py:294, RED=R1–R6 acima, quem-mais-le=app/chamados/services/resolver_he.py:69 e app/templates/chamados/partials/_resolver_pessoa.html:114, juizes novos=0, padrao=Single Source of Truth.
-
-## 27/12 07:55 · sessao 6698afa1be2b · COPILOTO-CONVERSA-POR-SESSAO · verificador · origem=Code
-
-RESUMO: bloqueia 5 | fila 2 | commit c4e7fa5c207165b1d09b7e6c50d474cda22720c0 | proximo: devolver ao construtor | onde: app/templates/core/_copiloto.html:188
-
-## Bloqueios
-
-**B1 — A aba antiga continua mostrando a conversa de outra conta.**
-
-- `restaurar()` copia o histórico para o DOM. A troca da marca no armazenamento não limpa as bolhas já desenhadas. `app/templates/core/_copiloto.html:166-181`
-- Uma resposta atrasada continua aparecendo na aba antiga, mesmo quando `guardar()` recusa sua persistência. `app/templates/core/_copiloto.html:157-160,199-202`
-- O teste verifica o armazenamento e a tela da conta nova, mas não verifica se a tela antiga ainda contém o segredo. `app/core/tests/test_copiloto_conversa_por_sessao.py:96-101`
-
-**Bloqueia:** exposição de texto entre contas e descumprimento de C-4. `app/templates/core/_copiloto.html:166-181`
-
-**Menor correção:** invalidar o painel antigo, limpar texto e campo de entrada, descartar respostas pendentes quando sua sessão perder validade.
-
-**B2 — Uma pergunta pode transportar histórico de uma autorização anterior.**
-
-- A comparação é entre duas marcas locais: a do HTML antigo e a do armazenamento. Nenhuma delas consulta a sessão atualmente autenticada. `app/templates/core/_copiloto.html:138-145,188-195`
-- Se alguém perder `ver_ausencias`, conservar outra ação da IA e continuar na mesma página, ambas as marcas locais continuam iguais. O histórico anterior segue no POST. `app/core/context_processors_ia.py:34-38`, `app/templates/core/_copiloto.html:185-195`
-- A troca de conta também pode ocorrer pelo Django Admin, cuja entrada está fora do template que descarta o histórico. A aba antiga usa o cookie CSRF disponível no momento do envio. `app/config/urls.py:24`, `app/templates/core/_copiloto.html:193-196`
-- O servidor exige alguma permissão da IA, mas aceita o histórico recebido sem conferir sua origem, sua sessão ou suas permissões. `app/core/views_ia.py:69-85,879-889,931-933`
-
-**Bloqueia:** C-5 depende de uma nova página já ter atualizado o armazenamento. O caminho de transporte permanece aberto. `app/templates/core/_copiloto.html:149-157,188-195`
-
-**Menor correção:** transportar a marca junto do histórico e validá-la na porta do servidor pela mesma derivação usada no contexto. Exige ampliar os arquivos autorizados pelo contrato.
-
-**B3 — Uma página desatualizada pode apagar a conversa da sessão atual.**
-
-- A inicialização interpreta toda marca diferente como autorização para sobrescrever o guardado. `app/templates/core/_copiloto.html:149-152`
-- Sequência possível pelo código: uma página de A demora a executar seu script, B entra e começa uma conversa, o script de A executa e substitui o histórico de B por uma lista vazia com a marca de A. `app/templates/core/_copiloto.html:138-152`
-- O middleware de produção impede cache HTTP de HTML. O `pageshow` do PWA também pede recarga quando há restauração pelo BFCache. `app/core/middleware.py:202-212`, `app/config/settings/saas.py:72`, `app/static/pwa.js:431`
-- O service worker usa rede primeiro na navegação, mas admite retorno de HTML do cache quando a rede falha. O ramo de GET não navegacional da raiz grava respostas no cache sem verificar seu conteúdo ou o usuário. `app/static/sw.js:30-49,67-79`. Existência efetiva de HTML administrativo nesse cache [nao verificado].
-
-**Bloqueia:** regressão por perda da conversa atual e violação de C-5. `app/templates/core/_copiloto.html:149-152`
-
-**Menor correção:** confirmar a atualidade do documento antes de inicializar ou substituir o histórico.
-
-**B4 — Logout e casca do colaborador deixam o texto anterior no navegador.**
-
-- O logout encerra a sessão e redireciona para o login. A limpeza está exclusivamente no componente do copiloto. `app/core/views.py:82-87`, `app/templates/core/_copiloto.html:149-152`
-- `login.html` é servido diretamente. A casca `base_app.html` também fica fora do grafo de inclusão do copiloto. `app/core/views.py:79`, `app/core/tests/test_selo_copiloto_so_na_casca_admin.py:35-40`
-- Há caminhos reais que selecionam essa casca, inclusive a ciência de comunicados no aplicativo. `app/comunicados/views.py:40-54,72-77`, `app/templates/comunicados/ciencia.html:1`
-- O dashboard convencional do colaborador herda `base.html` e alcança a limpeza. Portanto, esse caminho específico está coberto. `app/core/views.py:273-274`, `app/templates/core/dashboard_colaborador_v2.html:1`, `app/templates/base.html:418`
-
-**Bloqueia:** C-4 exige descartar o texto inclusive quando a conta seguinte não pode usar a IA. A limpeza depende da casca visitada. `app/templates/core/_copiloto.html:149-152`
-
-**Menor correção:** executar a invalidação nas transições de sessão e nas duas cascas.
-
-**B5 — Falha transitória do armazenamento pode deixar a conversa sem persistência até recarregar.**
-
-- Ausência da chave, conteúdo incompatível e erro de leitura produzem o mesmo `null`. Se a inicialização não conseguir gravar o objeto vazio, as gravações seguintes são recusadas por `guardar()`. `app/templates/core/_copiloto.html:139-160`
-- Mesmo após o armazenamento voltar a funcionar, a página continua sem conseguir recriar a chave. Antes, a ausência da chave inicializava um array vazio. `x_4_diff.patch` e `app/templates/core/_copiloto.html:157-160`
-- A inicialização acrescenta um `catch` vazio, apesar da proibição expressa do contrato de introduzir tratamento que engula erro. `app/templates/core/_copiloto.html:149-152`
-
-**Bloqueia:** regressão na recuperação da persistência e descumprimento do contrato. `app/templates/core/_copiloto.html:149-160`
-
-**Menor correção:** distinguir falha de armazenamento de marca incompatível, permitindo recuperação segura após validar a sessão atual.
-
-## Fila
-
-**F1 — A perda de continuidade precisa ficar explícita para o usuário.**
-
-- O histórico legado, as conversas de sessões encerradas, as conversas anteriores a mudanças de permissões e o estado de painel aberto são descartados. `app/templates/core/_copiloto.html:138-152`
-- A mudança está prevista no contrato fornecido. Orientação ao usuário no manual ou na interface [nao verificado].
-
-**Destino:** documentação do copiloto.
-
-**F2 — Continua aberta a autorização por domínio das ferramentas da IA.**
-
-- Basta possuir uma ação da união das permissões da IA para entrar na rota. `app/core/ia_acoes.py:64-69`, `app/core/views_ia.py:885-889`
-- A mensageria recebe o cliente, a pergunta e o histórico, sem a identidade ou a lista de permissões do administrador. `app/core/views_ia.py:931-933`
-
-**Destino:** IA-DOMINIO-POR-FERRAMENTA, já registrada em `app/docs/BACKLOG.md:832`.
-
-## Conferências do contrato
-
-**Marca — C-1**
-
-- HMAC-SHA256 truncado a 32 caracteres hexadecimais, incluindo sessão, usuário e permissões ordenadas. Superusuário recebe o conjunto efetivo `['*']`. `app/core/context_processors_ia.py:34-38`
-- A derivação é determinística para os mesmos insumos e não publica diretamente a chave da sessão. A qualidade e a estabilidade do segredo em produção [nao verificado].
-- A marca pode ser copiada e reaproveitada como valor local. Ela também volta ao valor anterior se o mesmo conjunto de permissões for restabelecido na mesma sessão. `app/core/context_processors_ia.py:38`, `app/templates/core/_copiloto.html:142`
-- Não há evidência de apagamento por mera alteração da ordem das permissões. `app/core/context_processors_ia.py:37`
-
-**Censo — C-3**
-
-| Chave | Escritores e leitores |
-|---|---|
-| `hxIaFio` | `gravar`, `guardar`, `limpar`, inicialização, `ler`, `restaurar`, `enviar`. `app/templates/core/_copiloto.html:138-188` |
-| `hxIaAberto` | Inicialização, encerramento, abertura, restauração do estado aberto e X. `app/templates/core/_copiloto.html:149-152,162-163,205-220` |
-| Testes | Leitura, plantio de legado e conferência de ambas as chaves. `app/core/tests/test_copiloto_conversa_por_sessao.py:34,86-106` |
-
-A busca pelos dois nomes na cópia inteira, incluindo `app/static`, não encontrou outro consumidor de produto. O formato novo é consistente entre os consumidores encontrados. `app/templates/core/_copiloto.html:138-220`
-
-**Pautas, ausência de sessão e armazenamento**
-
-- O fechamento de Pautas sem botão da IA permanece ligado antes da inicialização do histórico. `app/templates/core/_copiloto.html:130-135`
-- Usuário anônimo ou inativo recebe marca vazia. A ausência de sessão é tratada por `getattr`. `app/colaboradores/mixins.py:327-330`, `app/core/context_processors_ia.py:32-39`
-- JSON inválido e itens malformados são recusados. Bloqueio de armazenamento e cota cheia não interrompem diretamente o desenho das bolhas ou o envio da pergunta. Subsiste B5. `app/templates/core/_copiloto.html:139-160,170-202`
-
-**Consultas — C-2**
-
-- A marca reutiliza `get_all_permissions()` após o predicado `tem_acao`. Superusuário dispensa essa leitura; anônimo e usuário sem acesso dispensam a derivação. `app/colaboradores/mixins.py:322-332`, `app/core/context_processors_ia.py:32-38`
-- O teste compara as consultas para usuário autorizado, superusuário e usuário sem IA. `app/core/tests/test_copiloto_conversa_por_sessao.py:116-128`
-- Nenhuma consulta adicional identificada pelo código. Medição independente de todas as páginas [nao verificado].
-
-**Continuidade normal — C-6**
-
-- Permanecem o limite de 40 mensagens guardadas, seis enviadas, continuidade entre páginas com marca válida, encerramento pelo ícone e ocultação pelo X. `app/templates/core/_copiloto.html:157-166,188-220`
-
-## Quem lê a conversa fora do navegador
-
-1. O core saneia o histórico para seis turnos de até 400 caracteres e o encaminha à mensageria. `app/core/views_ia.py:65-85,931-933`
-2. A mensageria usa turnos anteriores do administrador para resolver referências a pessoas e datas e selecionar ferramentas. `mensageria/nucleo/views.py:140-147`, `mensageria/nucleo/ferramentas.py:647-670`
-3. O histórico integra o prompt enviado ao modelo da Anthropic. `mensageria/nucleo/copiloto.py:349-382,660-673`, `mensageria/nucleo/ia.py:79-88`
-4. O diário registra pergunta e resposta. Uma resposta que incorpore fatos do histórico pode, consequentemente, chegar ao diário. `mensageria/nucleo/copiloto.py:637-640`, `mensageria/nucleo/diario.py:136-143`
-
-Essas portas permanecem sem validação da nova marca. `app/core/views_ia.py:931-933`
-
-## Provas x_7
-
-- O teste novo executa o JavaScript efetivamente renderizado pela view, extraído do HTML autenticado. `app/core/tests/test_copiloto_conversa_por_sessao.py:24-29,54-71`
-- O navegador é simulado. O `fetch` sempre responde com sucesso, o cookie está vazio e não existem eventos reais de navegação ou troca de sessão. `app/core/tests/test_copiloto_conversa_por_sessao.py:18-32`
-- M1 e M3 devem cair na restauração incompatível; M2 na revogação; M4 no legado; M5 na sobrescrita tardia. Os testes correspondentes têm asserções coerentes com esses defeitos. `app/core/tests/test_copiloto_conversa_por_sessao.py:36-39,73-101`
-- M6 verifica a chave literal no HTML; M7, o número de consultas; M8, a limpeza sem IA. `app/core/tests/test_copiloto_conversa_por_sessao.py:91-94,110-128`
-- O anexo x_7 registra oito mutantes derrotados, RED da tela antiga, 294 testes dos recortes e 22.339 da suite inteira com sucesso. `x_7_provas.txt:2-14` [nao verificado]
-- A asserção exata que derrubou cada mutante, os patches efetivamente plantados e a ligação independente da suite com o hash [nao verificado]. [nao verificado]
-
-Faltam provas da invalidação do DOM antigo, do POST sob autorização alterada, de página executada fora de ordem e de recuperação do armazenamento. `app/core/tests/test_copiloto_conversa_por_sessao.py:18-39,96-101`
-
-## Decisão sobre a obra dependente
-
-**RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER continua bloqueada.** O caminho comum entre páginas novas foi curado, mas B1 e B2 ainda permitem exibir ou transportar número, período e situação provenientes da conversa anterior. `app/templates/core/_copiloto.html:166-202`, `app/core/views_ia.py:69-85,931-933`, `app/docs/BACKLOG.md:833`
-
-## Mão dupla de x_3
-
-As afirmações C-4 e C-5 excedem o que o código entrega. O leitor é centralizado, porém responde pela compatibilidade de dois valores locais, sem confirmar a autoridade vigente. `app/templates/core/_copiloto.html:139-152,188-195`
-
-Não identifiquei segundo juiz de RBAC ou de ausência. A permissão continua delegada a `tem_acao`. `app/core/context_processors_ia.py:30-32`, `app/core/ia_acoes.py:66-69`
-
-A sonda fornecida registra 21 pares compartilhados entre 2.481 e um par compartilhado entre os quatro que usaram o copiloto. Trocas efetivas de conta e exposições consumadas [nao verificado]. `x_5_medida.txt:1-6`
-
-A cópia não contém metadados Git acessíveis. A comparação independente entre os dois commits e a contagem efetiva do diff [nao verificado]. O parecer usa o código disponível e os anexos fornecidos. [nao verificado]
-
-_7452 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7455 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

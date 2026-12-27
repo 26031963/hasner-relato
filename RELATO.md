@@ -25323,3 +25323,14 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 08:44 colhido PAINEL-APROVA-COM-CONFIRMACAO l1b/r1/r.rc (08:43 rc=0): codigo certo verde e os 7 defeitos pegos; verif2 abriu atras.
 - 08:48 colhido PAINEL-APROVA-COM-CONFIRMACAO l1b/verif2/r.rc (08:46 rc=0): primeira leitura, bloqueia 3, fila 3, os tres procedentes e na porta aprovar_ausencia: a confirmacao nao dizia de que motivo era, a filha com documento proprio passava por confirmada, e a trilha falava em anexo que nao existe. Medido em producao: 92 de 228 ausencias abertas pedem confirmacao; 2 filhas na base, 0 com documento proprio; 0 trilhas com o texto errado. Volta 1 de 2 na fila de vaga.
 - 08:49 colhido CENTRAL-DE-ACAO-LISTA-F2 construtor_v1/r.rc (08:47 rc=0): volta 1 gravada em 19dc1f54f (4 linhas de producao, 67 de teste), diff lido, ruff e import tardio limpos; r3 (41 defeitos) e verif2 largados.
+- 08:51 colhido CENTRAL-DE-ACAO-LISTA v1/verif_b/r.rc (08:49 rc=0): segunda leitura (volta 1 de 2), bloqueia 4, fila 6. Procedentes: Voltar que falha apaga uma entrada do historico (resto do B3), resposta lida de um instante diferente do resto da lista (B4, que eu tinha posto na fila; o verificador mostrou a sequencia por portas reais), gaveta parada quando a navegacao falha durante uma decisao (B6) e nome de posto de outra empresa pelo endereco (B7). Volta 2 de 2, a ultima: novo bloqueio encerra e volta ao Ronald.
+- 08:51 colhido COPILOTO-CONVERSA-POR-SESSAO v1b/r1/r.rc (08:48 rc=0): codigo certo verde e os defeitos pegos; verif2 atras.
+- 08:55 avais RETOMA-VAGA e COLHE-AUTO recebidos de novo: vagas 1 (PAINEL-APROVA-COM-CONFIRMACAO, 08:48) e 2 (CENTRAL-DE-ACAO-LISTA, volta 2 de 2, 08:51) ocupadas; colheita abaixo.
+- 08:55 colhido FOLHA-GESTAO-ETAPA-2 construtor_v1/r.rc (08:50 rc=0): volta 1 de 2 da parte A gravada em b6cb061ea; recusa do TXT nao aprova ninguem, um ouvinte de envio, empresa e opcoes juntas, sessao expirada, Falta resolver; v1/r1 (3 grupos e 14 defeitos) e v1/verif largados 08:55.
+- 08:55 colhido FOLHA-GESTAO-ETAPA-2 a28/r1/r.rc (08:54 rc=0): os cinco defeitos antigos pegos.
+- 08:55 superado RETRATO-PDF-CORTA-POR-QUE recorte2/r.rc (08:54 rc=9): parado por mim; o caso da Inteligencia criava a falta sem dizer quem registrou; curado em 88fb1d77f, recorte3 e verif3 largados 08:55.
+- 08:55 superado RETRATO-PDF-CORTA-POR-QUE verif2/r.rc (08:54 rc=9): esperava o recorte2; vale o verif3.
+- 08:55 colhido SMOKE-NAVEGADOR-NAO-FECHA v1/r1/r.rc (08:53 rc=0): codigo certo verde e todos os defeitos pegos; v1/verif2 atras.
+- 08:55 colhido GESTAO-DE-CAMPO-PAGINA-UNICA l7g/r1/r.rc (08:54 rc=0): codigo certo verde e os defeitos pegos; l7g/verif atras (volta 2 de 2, a ultima).
+- 08:55 colhido CENTRAL-DE-ACAO-LISTA-F2 verif2/r.rc (08:53 rc=0): segunda leitura (volta 1 de 2), bloqueia 1, fila 4.
+- 08:55 colhido COPILOTO-CONVERSA-POR-SESSAO v1b/verif2/r.rc (08:53 rc=0): segunda leitura (volta 1 de 2), bloqueia 3, fila 4.
