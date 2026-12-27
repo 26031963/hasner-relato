@@ -1,7 +1,580 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 07:40** · publicado em **27/12/2026 07:40** (UTC-3)
+> Ultima resposta processada: **27/12/2026 07:51** · publicado em **27/12/2026 07:51** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 07:51 · sessao d1413df81a67 · - · - · origem=Ronald (tmux)
+
+### Interface atual
+
+- Página única com aviso estável, barra, três quadros e os controladores instalados uma vez. Os quadros são Supervisores, Postos do supervisor escolhido e Postos. (`app/templates/core/painel_campo.html:6-30`, `app/templates/core/partials/_supervisores_quadros.html:21-87`)
+- Nome escolhe supervisor, última atividade abre o dia a dia, conta exige confirmação e Excluir na linha manda postos para Sem supervisor. (`app/templates/core/partials/_supervisores_linha.html:2-16`, `app/templates/core/partials/_supervisores_script.html:369-407`)
+- A página guarda lado, praça, Com gente, marcações e expansões. Refaz os postos preservando foco, restringe marcações ao universo visível e agrega a equipe de cada praça. (`app/templates/core/partials/_supervisores_script.html:8-105`)
+- O aviso preserva Desfazer e distingue recusa, resultado incerto e gravação concluída cuja releitura falhou. Excluir usa o universo integral de postos, inclusive quando existe filtro. (`app/templates/core/partials/_supervisores_script.html:140-218,342-359`)
+- O arrastar aceita atualmente linha, quadro escolhido e retorno a Postos. (`app/templates/core/partials/_supervisores_script.html:442-492`)
+- A gaveta comum invalida abertura anterior por número de geração, conserva largura limitada à janela e trata Esc. A troca de dia atual substitui seu corpo inteiro. (`app/templates/core/_drawer_generico.html:4,12-55,88-101`, `app/templates/core/partials/_painel_campo_dia.html:8-12`)
+
+### Decisões propostas
+
+- Extrair os moldes de posto e praça para um partial compartilhado, reutilizar renderização de listas e soma dos dados de equipe já lidos. F2 deverá preservar as duas partições da página independentemente da gaveta. (`app/templates/core/partials/_supervisores_quadros.html:80-87`, `app/templates/core/partials/_supervisores_script.html:20-105`)
+- Na gaveta, aplicar estado por supervisor e geração. Na gravação, conservar fotografia PK/dono, refazer as duas leituras e devolver o foco ao aviso. No 409, retirar apenas as marcas dos postos inativos ou cujo dono mudou. Trocar dia deve substituir somente a seção correspondente. (`app/templates/core/partials/_supervisores_script.html:140-218,342-359`, `app/templates/core/_drawer_generico.html:12-55`, `app/templates/core/partials/_painel_campo_dia.html:3-35`)
+- A volta do posto exige contexto opcional, com botão restaurado nos caminhos que substituem o corpo após gravação, recusa ou Desfazer. Voltar precisa descarregar a atualização pendente da página sem depender do evento de fechamento. (`app/templates/colaboradores/partials/_gaveta_posto_script.html:23-29,141-237,240-265`)
+- O nome do posto continua condicionado às duas permissões da gaveta. (`app/core/tests/test_painel_campo_postos.py:189-197`)
+
+### Censo L-111
+
+Saem estado `escolhido`, `escolhida`, `escolher`, partição `dele`, título e controles do quadro extinto, destino da página, CSS `tr.escolhido` e caminhos do arrastar destinados aos quadros extintos. Seus consumidores estão restritos ao template, seu script e aos testes da tela. (`app/templates/core/partials/_supervisores_quadros.html:16,54-62`, `app/templates/core/partials/_supervisores_script.html:8-62,108-136,223-258,369-407,452-466`, `app/core/tests/test_smoke_supervisao_campo.py:67-68,193-245,273-379,689,723-724,989-1052,1090-1098,1205`)
+
+Permanecem busca de pessoas e `_supervisores_pessoas.html`, pois atendem + Supervisor. Permanecem o CSS `solta-aqui`, moldes, diálogo, lista de supervisores e script da gaveta cadastral. (`app/templates/core/partials/_supervisores_quadros.html:15,29-45`, `app/core/views_supervisao_campo.py:153`, `app/templates/core/partials/_supervisores_script.html:325-337,469-492`, `app/templates/colaboradores/partials/painel_posto.html:10-12`, `app/templates/colaboradores/postos.html:61`)
+
+O ramo `data-tabela-postos="refaz"` já está ausente. O ramo atual que verifica `data-tabela-postos` tem consumidor cadastral e a alternativa emite o evento consumido pela Gestão de campo. (`app/templates/colaboradores/partials/_gaveta_posto_script.html:240-265`, `app/templates/colaboradores/partials/_postos_tabela.html:12-14`, `app/templates/core/partials/_supervisores_script.html:494-503`)
+
+### Estimativas
+
+Tamanho final [nao verificado].
+
+| Arquivo | Adições/remoções propostas |
+|---|---:|
+| `app/templates/core/painel_campo.html:11-22` | +5/−2 |
+| `app/templates/core/partials/_supervisores_quadros.html:16-87` | +14/−29 |
+| `app/templates/core/partials/_supervisores_linha.html:2-3` | +2/−2 |
+| Novo `_supervisores_moldes_postos.html`, extraído de `_supervisores_quadros.html:80-87` | +8 |
+| Novo `_supervisor_gaveta.html`, apoiado em `_supervisores_quadros.html:54-87` | +45 a 65 |
+| `app/templates/core/partials/_painel_campo_dia.html:3-14` | +5/−2 |
+| `app/templates/core/partials/_supervisores_script.html:8-520` | +230 a 270/−100 a 140 |
+| `app/templates/colaboradores/partials/_gaveta_posto_script.html:23-29,141-265` | +20 a 35/−3 a 8 |
+| `app/core/tests/test_smoke_supervisao_campo.py:539-1286` | +220/−180 a 220 |
+| `app/core/tests/test_smoke_painel_campo.py:103-109` | +10/−6 |
+| `app/core/tests/test_smoke_gaveta_do_posto.py:100-101,227-276` | +15/−4 |
+| `app/core/tests/test_painel_campo_postos.py:189-239` | +10/−4 |
+
+O teste Chromium existente executa HTML e JavaScript reais com respostas provenientes das views e verifica a sequência de pedidos. A prova literal apenas com mouse e apenas com teclado exige atenção adicional, pois hoje os roteiros usam `.click()` e eventos sintéticos. O driver CDP existente pode receber uma extensão optativa ou os percursos podem ser executados em navegador real pelo construtor. (`app/core/tests/test_smoke_supervisao_campo.py:466-525,807-839,979-1052`, `app/core/tests/test_smoke_chromium.py:131-182`)
+
+O teste de ponto usa a página apenas como casca, portanto há caminho para preservá-lo sem alteração. (`app/ponto/tests/test_o10d_troca_no_navegador.py:235`)
+
+## 27/12 07:50 · sessao f2a98c6e61cb · - · - · origem=Ronald (tmux)
+
+**Provas e consumidores**
+
+- Os dois testes obrigatórios já leem `str` e `Paragraph` com `getPlainText`, identificando a tabela pelo cabeçalho. Podem permanecer intactos. `app/folha/tests/test_retrato_pdf_pacote.py:102-119,175-181`, `app/folha/tests/test_retrato_por_que_por_dia.py:157-162,278-294`.
+- Há dois testes adicionais que exigem adaptação da leitura para `Paragraph`, conservando as comparações exatas de nomes, recortes e quantidades. `app/folha/tests/test_retrato_pdf.py:382-400`, `app/folha/tests/test_gestao_folha.py:719-744`.
+- A célula Depende de permanece texto simples, inclusive pelo contrato já testado com dois donos. `app/folha/tests/test_retrato_porta_pelo_motivo.py:445-467`.
+- A base já tem consumidores de PDF real com `pdfplumber` e inspeção de caracteres, permitindo prova dimensional sem instalar pacote. `app/requirements.txt:22-23`, `app/ponto/tests/test_glifo_saida.py:70-73`.
+- Para medir o desenho, instrumentar as chamadas reais de desenho da célula e registrar a caixa interna fornecida ao renderizador, associando cada trecho desenhado à sua célula de origem. Comparar os limites reais dos caracteres com a caixa interna, em ambas as passagens auditáveis. As APIs de instrumentação específicas precisam de confirmação na versão instalada. [nao verificado]
+- É necessário também provar integridade textual, particularmente em férias e HE, cujos cortes atuais podem ocultar o defeito dimensional. `app/relatorios/services.py:343-356`, `app/ponto/views.py:858-872`.
+
+**Caso de origem**
+
+Usar `SOMBRA_ARVORE=<copia>/app bin/sombra.sh --rodar <script.py>`, pela porta que obtém a trava, seleciona o banco sombra e executa no tenant `juliani`. `bin/sombra.sh:182-193,612-628`. O banco e host estão fixados e o e-mail desativado. `app/config/settings/sombra.py:47-60`.
+
+Criar o request para `folha.views_retrato.retrato_pdf`, com ator autorizado, empresa, mês, ano e `f=entram`. Identificar o posto no resultado de `_recorte_da_barra`, usando o posto efetivo que `_cadastro` entrega. Selecionar o maior nome de posto desse mesmo grupo quando necessário. Gerar o papel pela função real. `app/folha/views_retrato.py:96-123,132-255,375-519`, `app/folha/retrato_folha.py:704-708,716-742`.
+
+A competência concreta e a presença do posto são [nao verificado].
+
+Converter os bytes pela biblioteca `pdfplumber`, declarada com Pillow no projeto. A operação sugerida é `page.to_image(resolution=150).save(...)`, cuja execução no ambiente permanece [nao verificado]. `app/requirements.txt:20-23`.
+
+Conservar a máscara `COLABORADOR %05d`; posto e empresa são estabelecimentos/PJ isentos. Conferir também o username do emissor antes de publicar a imagem, pois o rodapé o imprime e outros usuários da sombra conservam seu username. `bin/sombra_mascara.py:65-78`, `bin/sombra_regras_pessoais.py:191-198`, `app/relatorios/pdf_base.py:151-156`, `CLAUDE.md:159`.
+
+**Riscos**
+
+- A emissão cria novo registro com SHA-256 da primeira passagem e imprime o hash na segunda. O hash é único e o histórico usa seu prefixo no nome do arquivo. `app/relatorios/pdf_base.py:159-186`, `app/relatorios/models.py:33-37`, `app/relatorios/views.py:1017-1019`.
+- A porta pública consulta o hash inteiro ou seu prefixo. `app/chamados/views.py:1290-1327`.
+- Conservar os selos de férias, HE, histórico e retrato, inclusive contagem, filtros, competência, carimbos, IDs e registro. `app/relatorios/test_pdf_ferias.py:21-31`, `app/ponto/tests/test_tela_gestao_he_filtros.py:273-304`, `app/ponto/tests/test_k8_tela_abre_na_competencia.py:141-148`, `app/ponto/tests/test_tela_gestao_he.py:132-159`, `app/relatorios/tests_pdf_chamados.py:45-94`, `app/chamados/tests/test_rotulo_do_estado_nos_leitores.py:64-69,83,97`, `app/folha/tests/test_retrato_pdf.py:93-169`.
+- Envio automático dos cinco PDFs por e-mail e consumidores externos [nao verificado]. 
+
+Nenhum arquivo foi criado, editado ou apagado. Nenhum teste, banco ou emissão foi executado. [nao verificado]
+
+## 27/12 07:50 · sessao 593c2e44f8e8 · SMOKE-NAVEGADOR-NAO-FECHA · construtor · origem=Code
+
+RESUMO: achado | proximo: Code certificar REDs e mutantes | onde: app/core/tests/test_selo_smoke_processo.py:2553
+
+## Decisões entregues
+
+- **E-1** — O122 mantém o nó pendente até `registra`, preservando a recarga, pedidos inesperados e a espera de 50 ms. `app/escala/tests/test_o122_etapa2_clique.py:31,61,115,128`.
+- **E-2** — Folga publica um JSON após a última etapa agendada e preserva as assinaturas de `clica` e `repete`. `app/escala/tests/test_smoke_clique_folga_calendario.py:53,97,210,232`.
+- **E-3** — Wizard aguarda o preview inicial e, nos gestos que geram outro preview, o envio subsequente do HTMX. `app/escala/tests/test_smoke_clique_wizard_preview.py:58,66,71`.
+- **E-4** — Observação de 500 ms nos cenários de ausência de envio e zero nos demais. `app/escala/tests/test_o122_etapa2_clique.py:187`, `app/escala/tests/test_smoke_clique_folga_calendario.py:215`, `app/escala/tests/test_smoke_clique_wizard_preview.py:132`.
+- **E-5** — O selo resolve a chamada ao helper e o executável do comando, incluindo atribuições e apelidos. `app/core/tests/test_selo_smoke_processo.py:472,479,1362`.
+- **E-6** — A acusação orienta o uso de `abre_por_veredito`. `app/core/tests/test_selo_smoke_processo.py:2556`.
+- **E-7** — O limite da fiscalização de JavaScript está documentado. `app/core/tests/test_selo_smoke_processo.py:2`.
+
+## Composição do resultado da folga
+
+| Campo | Conteúdo |
+|---|---|
+| `post` | POST serializado ou marcador de ausência |
+| `modal` | Primeiro modal, incluindo texto, linhas e botões, ou `null` |
+| `modal2` | Texto do segundo modal ou `null` |
+| `visiveis` | Lista dos tamanhos das grades visíveis |
+
+A composição ocorre em `app/escala/tests/test_smoke_clique_folga_calendario.py:53` e a conversão para a tupla original em `:219`.
+
+## REDs
+
+| RED | Motivo esperado na BASE |
+|---|---|
+| R1 | O helper admite o comando próprio com `--dump-dom`. A nova asserção exige acusação na linha 3. `app/core/tests/test_selo_smoke_processo.py:2558`. |
+| R2 | A BASE admite as quatro variantes. O teste exige acusações nas linhas 4, 6, 7 e 8. `app/core/tests/test_selo_smoke_processo.py:2566`. |
+| R3 | Contraprovas esperadas verdes para driver, dublês e Node sem navegador. `app/core/tests/test_selo_smoke_processo.py:2579`. |
+| R4 | O censo novo da cópia devolveu `[]`. `app/core/tests/test_selo_smoke_processo.py:1584`. |
+
+A leitura AST de cada fonte antiga pelo selo novo produziu estas acusações:
+
+- `app/escala/tests/test_o122_etapa2_clique.py:183` (BASE).
+- `app/escala/tests/test_smoke_clique_folga_calendario.py:197` (BASE).
+- `app/escala/tests/test_smoke_clique_wizard_preview.py:114` (BASE).
+
+O teste adicional da folga exige a captura do envio tardio dentro da observação e a medição do segundo modal. Na BASE, o orçamento virtual permite capturar também o envio posterior à janela, contrariando a asserção. `app/escala/tests/test_smoke_clique_folga_calendario.py:408-421` [nao verificado].
+
+## Mutantes para o Code
+
+**M1 — Selo fiscaliza somente `--dump-dom`.** `app/core/tests/test_selo_smoke_processo.py:1366`.
+
+Antes
+
+```python
+if _chromium_proprio(comando, escopos, exportacoes):
+```
+
+Depois
+
+```python
+if _chromium_proprio(comando, escopos, exportacoes) and any(
+    isinstance(no, ast.Constant) and no.value == '--dump-dom'
+    for no in ast.walk(_destino_do_comando(comando, escopos)[0])
+):
+```
+
+Teste esperado — `test_acusa_chromium_sem_dump_por_variavel_e_apelido`, linha 2566. [nao verificado]
+
+**M2 — Ignora comando em variável.** `app/core/tests/test_selo_smoke_processo.py:480`.
+
+Antes
+
+```python
+comando, escopos = _destino_do_comando(comando, escopos)
+```
+
+Depois
+
+```python
+comando = comando
+```
+
+Teste esperado — `test_acusa_chromium_sem_dump_por_variavel_e_apelido`, linha 2566. [nao verificado]
+
+**M3 — Ignora apelidos do helper.** `app/core/tests/test_selo_smoke_processo.py:1362`.
+
+Antes
+
+```python
+if PORTA_CHROMIUM in _origens(api, exportacoes):
+```
+
+Depois
+
+```python
+if PORTA_CHROMIUM in _origens(api, exportacoes) and isinstance(chamada.func, ast.Name) and chamada.func.id == 'executa_com_prazo':
+```
+
+Teste esperado — `test_acusa_chromium_sem_dump_por_variavel_e_apelido`, linha 2566. [nao verificado]
+
+**M4 — Folga encerra no primeiro envio.** `app/escala/tests/test_smoke_clique_folga_calendario.py:66`.
+
+Antes
+
+```javascript
+if (!v.hasAttribute('data-smoke-pendente')) fim();
+```
+
+Depois
+
+```javascript
+fim();
+```
+
+Teste esperado — `test_MORDE_sonda_observa_post_tardio_apos_segundo_modal`, linha 408. [nao verificado]
+
+**M5 — Wizard encerra no envio inicial.** `app/escala/tests/test_smoke_clique_wizard_preview.py:64`.
+
+Antes
+
+```javascript
+if (e.target.id !== 'wizard-preview') return;
+```
+
+Depois
+
+```javascript
+if (e.target.id !== 'wizard-preview') return;
+v.removeAttribute('data-smoke-pendente');
+```
+
+Teste esperado — `test_o_clique_na_folga_de_quarta_posta_o_preview_com_a_folga`, linha 192. [nao verificado]
+
+**M6 — O122 publica antes da recarga.** `app/escala/tests/test_o122_etapa2_clique.py:120`.
+
+Antes
+
+```javascript
+location.reload();
+```
+
+Depois
+
+```javascript
+registra({antes: JSON.parse(window.name)});
+setTimeout(() => location.reload(), 1000);
+```
+
+Teste esperado — `test_recarregar_reabre_o_grupo_guardado`, linha 219. [nao verificado]
+
+**M7 — Observação da ausência vira zero.** `app/escala/tests/test_smoke_clique_folga_calendario.py:215`.
+
+Antes
+
+```python
+observacao_ms=500 if resposta == NAO or depois or preenche == PREENCHE_SEM_NOME else 0)
+```
+
+Depois
+
+```python
+observacao_ms=0)
+```
+
+Teste esperado — `test_MORDE_sonda_observa_post_tardio_apos_segundo_modal`, linha 408. [nao verificado]
+
+## Conferência
+
+| Arquivo | Inserções | Remoções |
+|---|---:|---:|
+| `test_selo_smoke_processo.py` | 71 | 4 |
+| `test_o122_etapa2_clique.py` | 12 | 12 |
+| `test_smoke_clique_folga_calendario.py` | 56 | 46 |
+| `test_smoke_clique_wizard_preview.py` | 37 | 22 |
+| **Total** | **176** | **84** |
+
+**260 linhas de diff**, dentro do teto. Os quatro arquivos passaram pela leitura AST e `git diff --check`.
+
+Suíte, navegador, execução dos REDs e queda dos sete mutantes permanecem [nao verificado]. A certificação cabe ao Code e ao Opus verificador. [nao verificado]
+
+LEI-AKITA: padrao=Single Source of Truth | porta comum em `app/core/tests/test_smoke_chromium.py:144`
+
+## 27/12 07:50 · sessao b32b41eb8336 · - · - · origem=Ronald (tmux)
+
+**Leitura das regras sem divergência nova.** O corte F2 autoriza a nova gaveta, a eventual rota exclusivamente de leitura e a remoção dos ramos órfãos. O contrato deve preservar os escritores, o juiz das contas e a permissão existente. `CLAUDE.md:11-36`, `app/docs/CORTES.md:2217-2218`, anexo x_1.
+
+- Entrada aprovada pelo pedido explícito de produto. A dimensão fornecida é 216 postos, 211 sem supervisor. Contas livres por perfil [nao verificado]. `CLAUDE.md:255-289`, `app/docs/BACKLOG.md:3060`.
+- Um pouso e duas voltas somadas. Blocos de aproximadamente 500 linhas são recortes cumulativos, cada qual com volta intermediária. A inteira certifica a árvore que pousará. `CLAUDE.md:151-154,277-285`, `.claude/skills/raias-e-pouso/SKILL.md:40-49`.
+- Remover ramos órfãos, com lápide, testes exclusivos e pendente correspondente. Se houver exclusão integral de arquivo produtivo, aplicar a PARADA 2 e conferir a classificação de mão única. `app/docs/LEIS.md:139`, `.claude/skills/cura-e-selos/SKILL.md:14,25`, `CLAUDE.md:193-196`, `bin/mao_unica.py:225,254-286`.
+- Teste de ponto usa a página apenas como casca do teste de troca. Preservá-lo e executar como regressão. `app/ponto/tests/test_o10d_troca_no_navegador.py:232-263`.
+- Registrar F2 após a mãe, com ID próprio no BACKLOG, brief e rito de construção. `app/docs/BACKLOG.md:3063`, `.claude/skills/fila-e-dossie/SKILL.md:16-34`.
+
+**Cruzamento de arquivos**
+
+| Obra | Cruzamento |
+|---|---|
+| LISTA | `app/templates/core/painel_campo.html`, largura já emendada. `app/docs/CORTES.md:2445-2449`. Leitura de `app/colaboradores/services/estrutura.py:148`. Gaveta via `app/templates/chamados/partials/_js_resolver.html:122,496` e cascas `app/templates/base.html:416`, `app/templates/base_app.html:154`. |
+| GAVETA-CARREGA-UMA-VEZ-SO | Contrato [nao verificado]. O componente compartilhado a preservar é `app/templates/core/_drawer_generico.html`. Teste existente de atraso em `app/core/tests/test_smoke_drawer_resposta_atrasada.py:145-163`. |
+| PILHA | Conflito anterior da mãe em `app/colaboradores/services/estrutura.py`, documentado em `app/docs/RELATO.md:24301`. F2 deve consumir os serviços sem editar seus escritores. Ordem `app/docs/CORTES.md:2216,2218`. |
+| ESCOPO-POR-BASE | Compartilha dados de supervisão e políticas em `app/colaboradores/mixins.py:193-253,315-344`. Contrato prevê mudanças em portas de escala e IA. `app/docs/CORTES.md:2374-2386,2416`. |
+
+Os quatro briefs não estão disponíveis na cópia [nao verificado]. Os cruzamentos definitivos de escrita devem ser conferidos com a lista fechada de cada obra antes de abrir construtor. `.claude/skills/raias-e-pouso/SKILL.md:33-40`.
+
+**Perguntas de lei: 0.** As decisões de foco, identidade da abertura, preservação da marcação e reutilização da gaveta cabem no encaixe técnico. `.claude/skills/paradas-e-avais/SKILL.md:41-47`. A liberação da gestão pelo celular continua registrada para depois. `app/docs/BACKLOG.md:3061`.
+
+## 27/12 07:50 · sessao 1b9637484ea4 · - · - · origem=Ronald (tmux)
+
+Censo concluído: 14 arquivos de produção com 27 instâncias de `Table`. As tabelas fora da fatia, suas dimensões, portas, fontes, cortes, comportamento e referências foram encaminhadas ao agente principal.
+
+A rota antiga de propostas LIMBO redireciona para Cadastro × Realidade, embora seu gerador continue presente e testado. `app/escala/views.py:663-672` · `app/escala/tests/test_detector_proposta.py:143-181`
+
+O espelho informacional possui tabelas de 280 mm em folha com 273 mm úteis nominais. Esse achado pertence ao BACKLOG. `app/relatorios/pdf_espelho.py:405,427,709-715,795-797`
+
+A busca complementar identificou desenho manual apenas no rodapé e nos glifos de marcações do espelho. `app/relatorios/pdf_base.py:65-89` · `app/relatorios/pdf_espelho.py:81-170` · `app/folha/pdf_export.py:196`
+
+Renderizações, contagens de produção e defaults internos da biblioteca não foram executados. [nao verificado]
+
+## 27/12 07:49 · sessao d7a0fff6bfc8 · - · - · origem=Ronald (tmux)
+
+Leitura concluída, sem alterações.
+
+- A rota nova de leitura é justificável. As existentes devolvem somente o dia a dia, o PDF, destinos elegíveis ou candidatos ao cadastro. A gaveta completa precisa reutilizar `postos_com_equipe`, `supervisores` e `ultima_atividade`, com sessão, `gerir_usuarios` e `never_cache. app/core/views_supervisao_campo.py:23-153; app/core/views_painel_campo.py:106-186.
+- A prévia deve reutilizar o redutor de carga extraído da soma das praças, sobre postos únicos por ID e valores de equipe fornecidos pelo servidor, excluindo os postos já pertencentes ao destinatário. A linha hoje soma equipes de cada posto. Uma pessoa ocupa somente um posto cadastral pela FK. app/templates/core/partials/_supervisores_script.html:96; app/core/views_supervisao_campo.py:69-78; app/colaboradores/models.py:322; app/colaboradores/services/gaveta_posto.py:28-36.
+- A nova leitura de carga custa, por inspeção estática, aproximadamente 11–12 SELECTs, além das consultas de dia a dia e infraestrutura [nao verificado]. Os tetos existentes são 16 para a leitura da página, 18 para a gaveta do posto e 9 na fixture do histórico parcial. app/core/tests/test_supervisao_campo.py:476-516; app/core/tests/test_selo_performance.py:159; app/core/tests/test_painel_campo.py:756-773.
+- Os escritores existentes preservam integralidade, trava ordenada, verificação de donos e trilha por posto alterado. Os testes comparam 3 versus 12 postos pela rota e 1 versus 60 pelo serviço, descontando trilha e savepoints. app/core/views_supervisao_campo.py:249-262; app/colaboradores/services/estrutura.py:194-318; app/core/tests/test_supervisao_campo.py:691-702; app/colaboradores/tests/test_porta_posto_supervisor.py:362-372.
+- A busca de pessoas e a lista de supervisores continuam com consumidores no cadastro de supervisor e na gaveta do posto, respectivamente. app/templates/core/partials/_supervisores_quadros.html:21-43; app/templates/colaboradores/partials/painel_posto.html:10-11.
+
+Detalhes das rotas, estimativas e testes enviados ao agente principal. Nenhum teste foi executado. [nao verificado]
+
+## 27/12 07:49 · sessao 06475c84162f · - · - · origem=Ronald (tmux)
+
+Censo dos cinco PDFs conferido e entregue ao agente principal, com as larguras atuais e propostas, portas, truncamentos, estilos e referências.
+
+Achados adicionais:
+
+- `app/folha/tests/test_retrato_pdf.py:378-388` e `app/folha/tests/test_gestao_folha.py:733-739` comparam diretamente células de texto. Precisarão extrair o conteúdo dos novos `Paragraph`, preservando integralmente suas verificações.
+- `app/folha/tests/test_retrato_pdf_pacote.py:102-116` e `app/folha/tests/test_retrato_por_que_por_dia.py:157-160` já normalizam esses dois formatos. Não precisam afrouxar asserções.
+- A HE não possui larguras fixas na base. Suas dimensões efetivas dependem dos dados do recorte. `app/ponto/views.py:855-872`
+- Nenhuma medição em produção ou execução de testes foi realizada. [nao verificado] [nao verificado]
+
+## 27/12 07:48 · sessao 98c10a765bcc · RETRATO-PDF-CORTA-POR-QUE · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 12 | proximo: censo Codex | onde: .claude/skills/fila-e-dossie/SKILL.md:34
+ITENS: 1 verde | 2 verde | 3 verde | 4 verde | prova verde | vez verde [nao verificado]
+
+### DIVERGENCIA
+
+Nenhuma encontrada. O aval respeita o escopo literal e o rito de mão única. `CLAUDE.md:28-30,163-178`
+
+**D1 resolvida.** O novo Proibido preserva expressamente o registro auditável, como exige `app/folha/tests/test_retrato_pdf.py:105`.
+
+- Retrato, férias, HE e histórico de chamados chamam `gerar_pdf_auditavel`. `app/folha/views_retrato.py:499` · `app/relatorios/services.py:369` · `app/ponto/views.py:884` · `app/relatorios/pdf_chamados.py:169`
+- A porta efetivamente grava `RegistroPDFAuditavel.objects.create`. `app/relatorios/pdf_base.py:95,164`
+- Inteligência gera diretamente o documento em memória e devolve a resposta HTTP. Não grava registro PDF auditável. `app/inteligencia/views.py:549-553,640-645`
+
+### OBSERVACAO
+
+As 12 observações anteriores, pela mesma numeração:
+
+1. **Reabertura — resolvida no aval.** Registrar o 0730 como SUBSTITUÍDO INTEGRALMENTE pelo 0745, preservando seu texto e conferência. Registrar o V2 pelo `CORTES.json`, fonte do CORTES.md. Reabrir a mesma linha da obra no BACKLOG, preservar o pouso histórico e atualizar PROXIMO.md, PROMPTS e DESPACHO. `app/docs/CORTES.md:3-7,935-936` · `app/docs/BACKLOG.md:2213` · `CLAUDE.md:322-327`
+
+2. **Largura — permanece para o construtor.** A4 paisagem, 297 − 16 = 281 mm nominais. A tabela soma 264 mm. Há 17 mm de folga nominal para ampliar Depende de, atualmente com 26 mm. Usar primeiro essa folga, descontado o padding interno. Se insuficiente, redistribuir larguras. Ambas as soluções preservam posição e tamanho da letra. `app/relatorios/pdf_base.py:153-156` · `app/folha/views_retrato.py:488-491`
+
+3. **Dois donos — resolvida no texto.** A quebra explícita por `\n` já vem do juiz. Medir o maior segmento com sua contagem, preservando texto simples, cor e vocabulário vigente. A hora segue na obra própria. `app/folha/retrato_folha.py:640-646,679-680` · `app/docs/BACKLOG.md:1713`
+
+4. **Férias e HE — resolvida no texto.** Férias já carrega o posto por `select_related`; `.nome` elimina a empresa acrescentada por `__str__`. Preservar fontes de 7,5 e 6,5 pontos, respectivamente, cores vermelho/âmbar e negrito do TOTAL, inclusive se convertido em Paragraph. Larguras fixas são compatíveis com os testes existentes. `app/colaboradores/models.py:276-277` · `app/relatorios/services.py:314,343-365` · `app/ponto/views.py:858-872`
+   - Os testes da HE cobram PDF válido, nome canônico, filtros, contagem auditada, competência e carimbos de lavratura. Nenhum desses contratos exige largura automática. `app/ponto/tests/test_tela_gestao_he_filtros.py:271-304` · `app/ponto/tests/test_tela_gestao_he.py:140-159` · `app/ponto/tests/test_k8_tela_abre_na_competencia.py:141-147`
+
+5. **Inteligência — resolvida no texto.** As três listas entram, preservando os limites de 10, 10 e 15 registros. A tabela superior de KPIs, com 210 mm para 180 mm nominais disponíveis, fica registrada no BACKLOG. `app/inteligencia/views.py:541-553,593,614-632`
+
+6. **Censo e Pronto — escopo resolvido.** Os cinco PDFs estão identificados sem ambiguidade:
+   - Retrato, férias e Gestão de HE. `app/folha/views_retrato.py:487` · `app/relatorios/services.py:356` · `app/ponto/views.py:865`
+   - Inteligência e histórico de chamados, este nas duas tabelas superiores. `app/inteligencia/views.py:577` · `app/relatorios/pdf_chamados.py:72,91`
+   - Só BACKLOG: assunto, descrição e mensagens dos chamados, espelho, holerite, PDF do TXT, KPIs e demais PDFs encontrados. `app/relatorios/pdf_chamados.py:118-148` · `app/folha/pdf_export.py:219` · `app/holerite/views.py:1038`
+   - Censar também os consumidores do gerador compartilhado, inclusive Gestão de Campo. `app/core/relatorio_pdf.py:86` · `app/core/views_painel_campo.py:159`
+
+7. **Reuso — permanece.** Existem moldes de Paragraph com escape dos caracteres especiais. O padrão deve ser nomeado no dossiê e no commit, conforme a L-123. `app/relatorios/views.py:1456-1460` · `app/core/relatorio_pdf.py:80` · `app/docs/PLANO-PADROES.md:61-68`
+
+8. **Sombra — resolvida no texto.** Nome e CPF são mascarados por PK; posto é expressamente isento como estabelecimento. A imagem atende à regra desde que também preserve a máscara no laudo, inclusive eventual identificação pessoal do emissor no rodapé. `bin/sombra_mascara.py:65-76` · `bin/sombra_regras_pessoais.py:191-194` · `app/relatorios/pdf_base.py:73-79,151` · `CLAUDE.md:159`
+
+9. **Caso de origem e PROVA — resolvida no aval.** A substituição pelo posto mais comprido de Entram está expressamente autorizada pelo Ronald. Completar o caso no PRONTO com pessoa mascarada, competência e dia inaplicável. Repetir esse caso nas voltas exigidas. O RED dimensional, palavra sem espaços, cabeçalhos e margens internas permanecem obrigatórios. Os testes anteriores admitem Paragraph nas células. `CLAUDE.md:22-23,46-49` · `app/folha/tests/test_retrato_pdf_pacote.py:102-105,210-222` · `app/folha/tests/test_retrato_por_que_por_dia.py:279-292`
+
+10. **Auditoria — resolvida.** A nova apresentação produz novo hash canônico na emissão e novo registro, preservando a trilha anterior. `app/relatorios/pdf_base.py:95,159-186`
+
+11. **Dinheiro e Proibido — compatíveis.** O pedido visual preserva as autoridades, filtros, números e universo. A contagem antes/depois prova a preservação do conteúdo. POUSO-REGRAVA incide sobre mudança de conta de folha. A dispensa expressa do limiar de impacto é válida pelo corte. `CLAUDE.md:15-16,28-29,262-268` · `.claude/skills/dinheiro-e-exportacao/SKILL.md:30-34` · `app/docs/LEIS-UI.md:12-24`
+
+12. **VEZ e TETO — compatíveis.** Vaga livre, dossiê fechado, construção encadeada por arquivo comum e teto de dois retornos. Comboio somente com árvore certificada comum, sem conflito, respeitando os 30 minutos e pouso imediato pelo deploy. `bin/codex_vagas.conf:1` · `.claude/skills/fila-e-dossie/SKILL.md:16-35` · `.claude/skills/raias-e-pouso/SKILL.md:36-49` · `CLAUDE.md:277-281`
+   - Refazer a cópia sobre a main exige nova certificação se a árvore já certificada mudar. Antes da certificação, basta provar integralmente a nova composição. `app/docs/CORTES.md:2519-2520` · `.claude/skills/raias-e-pouso/SKILL.md:42-45`
+   - Permanecem RED, mutantes, volta do meio, verificador, inteira certificada, bateria de host e opus final. `CLAUDE.md:175-178` · `.claude/skills/suite-e-pistas/SKILL.md:18-23` · `.claude/skills/cura-e-selos/SKILL.md:38-57`
+
+### NAO VERIFICADO
+
+- Avais das 07:20 e 07:15 de 27/12, commit local `4c39d3590`, conteúdo efetivo da parte A e estado atual das vagas. [nao verificado]
+- Presença do posto original em Entram, competência, contagens do censo, largura interna efetivamente disponível, imagem mascarada, impacto zero e resultados dos testes. [nao verificado] [nao verificado]
+
+## 27/12 07:48 · sessao 4179410711fa · SMOKE-NAVEGADOR-NAO-FECHA · construtor · origem=Code
+
+RESUMO: achado | proximo: verificar o teto do diff e certificar os REDs pelo Code | onde: app/core/tests/test_smoke_chromium.py:62
+
+## Decisões
+
+- **D-1:** `OBSERVACAO_CLIQUE_MS = 500`. O debounce de busca encontrado é de 250 ms. `app/core/tests/test_smoke_chromium.py:62`, `app/templates/core/_copiloto.html:530`.
+- **D-2:** 23 sítios passaram a usar a constante.
+- **D-3:** as sondas com listas de envios atualizam o resultado durante a observação. `app/pautas/tests/test_smoke_clique_pauta_lida.py:108`.
+- **D-4:** leitor e observador compartilham a condição de conclusão do documento. `app/core/tests/smoke_feriado_chromium.js:75,327`.
+- **D-5:** R10 exige o texto final do documento carregado. `app/core/tests/test_smoke_veredito_encerra.py:230`.
+- **D-6:** cada grupo exige todos os trechos no mesmo erro. A perda da resposta exige a rota no erro de rede. `app/core/tests/test_smoke_chromium.py:190`, `app/core/tests/test_smoke_resolver_portas.py:1218`.
+- **D-7:** a exceção do processo precede a conferência das respostas retidas. `app/core/tests/navegador_com_portas.py:177`.
+- **D-8:** os prazos externos foram preservados. Comportamento integral e quantidade efetiva de aberturas [nao verificado].
+
+## Censo x_3
+
+Caminhos relativos a `app/`.
+
+| Arquivo e linha | Observação | Motivo |
+|---|---:|---|
+| chamados/tests/test_smoke_clique_regularizacao_add_item.py:83 | 500 | Required e lote fechado |
+| chamados/tests/test_smoke_clique_regularizacao_criar.py:76 | 500 | Motivo obrigatório |
+| chamados/tests/test_smoke_clique_regularizacao_del_item.py:73 | 500 | Lote confirmado |
+| core/tests/test_selo_popover_acao.py:163 | 0 | Geometria |
+| core/tests/test_smoke_clique_comunicado_confirmar.py:71 | 0 | POST positivo e retorno |
+| core/tests/test_smoke_clique_comunicado_criar.py:70 | 500 | Título vazio |
+| core/tests/test_smoke_clique_comunicado_encerrar.py:71 | 500 | Comunicado encerrado |
+| core/tests/test_smoke_clique_console_sininho.py:74 | 500 | Título vazio |
+| core/tests/test_smoke_clique_criar_setor_ad.py:75 | 500 | Nome vazio |
+| core/tests/test_smoke_clique_criar_usuario_ad.py:76 | 500 | Perfil proibido |
+| core/tests/test_smoke_clique_excluir_feriado.py:82 | 500 | Cancelamento |
+| core/tests/test_smoke_clique_feriado_form.py:74 | 500 | Base legal vazia |
+| core/tests/test_smoke_clique_ficha_setor_acao.py:96 | 500 | Cancelamento |
+| core/tests/test_smoke_clique_ficha_usuario_acao.py:96 | 500 | Cancelamento |
+| core/tests/test_smoke_clique_grupo_criar.py:77 | 500 | Nome vazio |
+| core/tests/test_smoke_clique_grupo_salvar.py:84 | 0 | POST positivo com membros |
+| core/tests/test_smoke_clique_ia_perguntar.py:166 | 500 | Pergunta vazia e duplicidade |
+| core/tests/test_smoke_clique_quadro_setores_api.py:88 | 500 | Setor inativo |
+| core/tests/test_smoke_clique_sindicato_p5h.py:86 | 0 | Conteúdo do POST |
+| core/tests/test_smoke_clique_vincular_setor_usuario.py:70 | 500 | Vínculo impedido |
+| core/tests/test_smoke_retratar_1366.py:100 | 0 | Geometria e scroll |
+| core/tests/test_tela_do_colab_navegador_chromium.py:29 | 500 | Submissões duplicadas |
+| core/tests/test_volta_ao_contexto_chromium.py:74 | 500 | Quantidade exata de envelopes |
+| pautas/tests/test_smoke_clique_pauta_cancelar.py:101 | 500 | Pauta já feita |
+| pautas/tests/test_smoke_clique_pauta_escrever.py:121 | 500 | Ausência de achado |
+| pautas/tests/test_smoke_clique_pauta_feita.py:105 | 500 | Ação proibida |
+| pautas/tests/test_smoke_clique_pauta_lida.py:134 | 500 | Clique sem POST |
+| ponto/tests/test_smoke_clique_tipo_ausencia.py:105 | 500 | Nome obrigatório |
+
+## RED-CERTO
+
+Quedas previstas pela leitura do código. Execução e certificação [nao verificado].
+
+| RED | Teste | Motivo previsto da queda na BASE | [nao verificado]
+|---|---|---|
+| R1 | app/core/tests/test_smoke_clique_excluir_feriado.py:90 | Devolve `SEM-POST` antes do envio de 100 ms. |
+| R2 | app/pautas/tests/test_smoke_clique_pauta_lida.py:145 | Devolve a lista vazia. |
+| R3 | app/core/tests/test_smoke_veredito_encerra.py:230 | Devolve `NOVO` provisório. |
+| R4 | app/core/tests/test_smoke_veredito_encerra.py:240 | Devolve o nó ainda pendente. |
+| R5 | app/core/tests/test_smoke_chromium.py:211 | A comparação antiga não aceita o grupo de trechos. |
+| R6 | app/core/tests/test_smoke_resolver_portas.py:94 | A resposta retida encobre a exceção do processo. |
+
+## Mutantes para o Code
+
+**1. Observação zerada — R1 e R2.** `app/core/tests/test_smoke_chromium.py:62`
+
+```python
+OBSERVACAO_CLIQUE_MS = 500
+```
+
+Mutante
+
+```python
+OBSERVACAO_CLIQUE_MS = 0
+```
+
+**2. Lista congelada — R2.** `app/pautas/tests/test_smoke_clique_pauta_lida.py:107`
+
+```javascript
+const rotulo = r.textContent;
+window.__medePostados = () => termina(JSON.stringify({rotulo, postado: window.__postado}));
+window.__medePostados();
+```
+
+Mutante
+
+```javascript
+termina(JSON.stringify({rotulo: r.textContent, postado: window.__postado}));
+```
+
+**3. Nó pendente ignorado — R4.** `app/core/tests/smoke_feriado_chromium.js:331`
+
+```javascript
+no.hasAttribute('data-smoke-pendente') || no.textContent === 'PENDENTE'
+```
+
+Mutante
+
+```javascript
+false
+```
+
+**4. Documento carregando ignorado — R3.** `app/core/tests/smoke_feriado_chromium.js:330`
+
+```javascript
+document.readyState !== 'complete' ||
+```
+
+Mutante: remover esse trecho.
+
+**5. Grupo aceita qualquer trecho — R5.** `app/core/tests/test_smoke_chromium.py:195`
+
+```python
+for trecho in trechos:
+    teste.assertIn(trecho, erro, f'Erro de console: {erro!r}; esperado {trecho!r}\n{resumo}') [nao verificado]
+```
+
+Mutante
+
+```python
+teste.assertTrue(any(trecho in erro for trecho in trechos), 'Erro de console') [nao verificado]
+```
+
+**6. Ordem invertida — R6.** `app/core/tests/navegador_com_portas.py:177`
+
+```python
+veredito = resultado.result()
+self.teste.assertFalse([p.resumo() for p, _ in self.retidos], 'Resposta do POST nunca liberada') [nao verificado]
+return veredito
+```
+
+Mutante
+
+```python
+self.teste.assertFalse([p.resumo() for p, _ in self.retidos], 'Resposta do POST nunca liberada') [nao verificado]
+veredito = resultado.result()
+return veredito
+```
+
+## Contagem e pendências
+
+- Diff com 28 arquivos, 149 inserções e 82 exclusões. **Ultrapassei o teto de 120 linhas de diff.** Contagem obtida por `git diff --shortstat`.
+- AST dos 27 arquivos Python alterados e `git diff --check` passaram.
+- Suíte, navegador, mutantes e sintaxe executável do JavaScript [nao verificado]. Não havia `node` disponível. [nao verificado]
+
+LEI-AKITA padrao=Single Source of Truth — `app/core/tests/test_smoke_chromium.py:62`, `app/core/tests/smoke_feriado_chromium.js:327`.
+
+## 27/12 07:47 · sessao 94d21976fe7f · GESTAO-DE-CAMPO-PAGINA-UNICA-F2 · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 12 | proximo: contrato sobre daa3a2ab7 | onde: app/docs/BACKLOG.md:3063
+ITENS: 1 verde | 2 verde | 3 verde | 4 verde | 5 verde | 6 verde | 7 verde | prova verde | vez verde [nao verificado]
+
+**DIVERGENCIA**
+
+Nenhuma contradição com regra viva não expressamente emendada ou dispensada foi identificada na cópia examinada.
+
+**OBSERVACAO**
+
+1. **Item (1).** A lista condicionada à seleção respeita L4, «Sem acao, sem botao». Ocultar também Dar quando N=0 para o destinatário escolhido. Tirar continua disponível independentemente de existir destinatário elegível. L1 exige contagem sobre o universo efetivamente alcançado. `app/docs/LEIS-UI.md:12,39`.
+
+2. **Item (2).** Reutilizar `abrirDrawer`, o dia a dia e o PDF existentes. O motivo da conta inválida deve vir do mesmo juiz da linha, incluindo a situação do colaborador, conforme o corte TARDE-TRES-ITENS, item (3). `app/core/views_painel_campo.py:140-154`, `app/docs/CORTES.md:2219`.
+
+3. **Itens (3) e (6).** A previsão de carga precisa descontar postos já pertencentes ao destinatário. Preservar os donos vistos no pedido, a recusa integral e a trilha. Na releitura, comparar a fotografia anterior com a atual antes de restaurar marcações. A recusa existente retorna HTTP 409. `app/core/views_supervisao_campo.py:116-145,201-210`, `app/colaboradores/services/estrutura.py:207-222`.
+   - Se gravou e falhou somente a releitura, permanece a obrigação de informar que gravou, do x_3 (7). Exclusão continua atômica e sem Desfazer, pelo x_2 (4). `app/docs/CORTES.md:2007,2218`.
+
+4. **Itens (4) e (5), gaveta e teclado.** A gaveta da casa já possui um único corpo, proteção contra resposta atrasada, Esc e largura limitada à janela. A troca de conteúdo solicitada é compatível. `app/templates/core/_drawer_generico.html:3-55,88-103`.
+   - Foco ao abrir, restaurar ao voltar/fechar, Tab e acionamento das caixas precisam entrar na prova de teclado. A skill e LEIS-UI examinadas não estabelecem uma regra específica de gerenciamento de foco da gaveta. `app/docs/LEIS-UI.md:12-200`, `.claude/skills/front-ui/SKILL.md:11-17`.
+   - Preservar as duas cascas, o diálogo da casa e os botões equivalentes ao arrastar, inclusive no toque. A prova em largura de celular não autoriza liberar a gestão pelo celular. `app/docs/LEIS-UI.md:87`, `app/docs/CORTES.md:2005,2008`, `app/docs/BACKLOG.md:3061`.
+
+5. **Emendas.** Os itens citados são os pertinentes. O x_2 (4) diz literalmente que a lista de destino do quadro de baixo «continua». O x_1 (1) transfere-a expressamente para a gaveta. É a principal entrega de F1 que F2 desfaz deliberadamente. `app/docs/CORTES.md:2218`.
+   - O x_3 Pronto ainda fala na soma «Sem supervisor mais os do escolhido mais Com outro». Sua prova deve passar a considerar os dois lados da página e, na gaveta, a partição referente ao supervisor. O invariante continua válido, com a adaptação de testes já autorizada pelo próprio Pronto. `app/docs/CORTES.md:2011`.
+
+6. **Item (7), uma conta só.** Reutilizar `postos_e_donos`, `supervisores`, `equipes`, `dia_a_dia` e `ultima_atividade`. Nenhuma nova autoridade é necessária para a projeção da gaveta. `app/core/views_supervisao_campo.py:25-53`, `app/colaboradores/services/gaveta_posto.py:28-39`, `app/core/atos_de_gestao.py:642`, `app/docs/LEIS.md:60`.
+
+7. **Rota nova.** Se necessária, registrar em `app/core/urls.py`, exigir sessão, `gerir_usuarios`, leitura sem efeito e provar acesso permitido/negado, inclusive anônimo. Seguir `never_cache` das leituras atuais. `app/core/urls.py:45-50`, `app/core/views_painel_campo.py:140-154`, `app/core/tests/test_rota_pede_sessao.py:255,307`, `app/core/tests/test_painel_campo.py:612-616`.
+   - Não requer cadastro como rota pública, nem entrada no censo de portas de escrita, desde que exclusivamente leitura. `app/core/tests/test_rota_pede_sessao.py:318`, `app/core/portas_da_tela.py:130-143`.
+
+8. **L-111.** Candidatos a sair são os ramos do quadro escolhido, `repartir`, `escolher`, destino e arrastar para os quadros extintos. Conferir os chamadores após F1. `app/templates/core/partials/_supervisores_script.html:17-54,121-145,312-341`.
+   - `_supervisores_pessoas.html`, `quem_pode_ser` e a busca antiga precisam ser recenseados, pois F1 já transforma o cadastro de supervisor. `app/core/views_supervisao_campo.py:80-104`, `app/docs/CORTES.md:2218`.
+   - **Usados por outra tela:** preservar `supervisao_campo_lista`, consumida por `painel_posto.html:10`, e o script compartilhado pela página cadastral `app/templates/colaboradores/postos.html:61`. O ramo `data-tabela-postos="refaz"` é candidato a sair, preservando a atualização das células do cadastro. `app/templates/colaboradores/partials/_gaveta_posto_script.html:240-263`.
+   - Órfão comprovado sai com lápide, testes exclusivos e pendente correspondente. `app/docs/LEIS.md:139`.
+
+9. **QUEM E COMO.** Mão dupla é plausível para alterações nas views, templates e testes core/colaboradores. O juiz também considera exclusão de arquivo usado em produção, autoridades registradas, migrations e pétrea. Qualquer exclusão integral de arquivo produtivo exige conferir o `!` da PARADA 2 e reclassificar. `bin/mao_unica.py:224-291`, `CLAUDE.md:193-196`.
+   - O teste `app/ponto/tests/test_o10d_troca_no_navegador.py:145` abre a Gestão de campo. Se precisar ser alterado, será mão única. A concorrência exige mutante, censo, revisão Codex e opus final mesmo em mão dupla. `CLAUDE.md:163-177`.
+
+10. **VEZ e teto.** A construção em cópia dependente, seguida do pouso após F1, está autorizada pelo corte. Não disputar arquivo com construtor vivo. Conferir a junção sobre a árvore efetivamente pousada antes da prova. Limite vigente na cópia de duas vagas, sem Codex durante bateria de host. `app/docs/CORTES.md:2514-2520`, `bin/codex_vagas.conf:1`.
+    - Um pouso e duas voltas constituem apetite válido. A regra não impõe subdivisão automática. O contrato deve avaliar a viabilidade e registrar as perguntas restantes da ENTRADA-DE-OBRA. `CLAUDE.md:255-285`. [nao verificado]
+
+11. **PROVA, Proibido e Pronto.** Comparar números sob o mesmo filtro, instante e universo, com a gaveta relida. Medir consultas de leitura por variação de postos e supervisores, mantendo a exceção da trilha por posto na gravação. `app/core/tests/test_supervisao_campo.py:193-208,327-338`.
+    - Endereços antigos: `/gestao-de-campo/?aba=postos|supervisores|historico`, incluindo `q`, `praca`, `estado`, `posto`, `dia` e casca. `/configuracoes/supervisao-campo/?app=1` redireciona para Supervisores. Preservar também `gestao-de-campo/<tipo>/<pk>/` e seu `/pdf/`. `app/core/views_painel_campo.py:24-44,89-113`, `app/core/views_supervisao_campo.py:58-61`, `app/core/urls.py:45-48`.
+    - Nesta cópia, o supervisor escolhido é estado do JavaScript, sem endereço próprio identificado. `app/templates/core/partials/_supervisores_script.html:141-145`. O smoke de Ronald está expressamente dispensado como portão pelo aval.
+
+12. **Registro.** Inserir `GESTAO-DE-CAMPO-PAGINA-UNICA-F2` após a mãe, linha 3063, com seis campos conforme as linhas vizinhas: ID, escopo, estado/dependências/teto, aval, nota e data. O cabeçalho geral desse bloco declara cinco campos, divergência cadastral preexistente. `app/docs/BACKLOG.md:1375,3060-3063`.
+    - O ID próprio autorizado permite voltas, LAÇO e B3 próprios. Usar consistentemente o ID completo no wrapper, laudos, triagem e `OBRA:`. O B3 só segura merges de mão única. `bin/disjuntor.py:761-764`, `CLAUDE.md:216-235`, `.claude/skills/paradas-e-avais/SKILL.md:21-28`. Registrar o aval pelo rito da casa e o contrato antes de construir.
+
+**NAO VERIFICADO**
+
+- Conteúdo de `daa3a2ab7`, órfãos efetivos após F1, resultado do verificador, tamanho final do diff e necessidade de tocar testes de `ponto/`. [nao verificado]
+- Estado atual das vagas, dos três avais de 27/12 à frente e dos demais documentos posteriores ausentes desta cópia. [nao verificado]
+- Produção além dos números fornecidos de 216 postos e 211 sem supervisor, contas livres por perfil e medidas de navegador/desempenho. [nao verificado]
 
 ## 27/12 07:40 · sessao 8365f3110503 · CENTRAL-DE-ACAO-LISTA · construtor · origem=Code
 
@@ -1067,705 +1640,4 @@ O escritor deve ler os retratos da HE, porque `apurar_lote` pode revogar decisõ
 
 **Produção.** Conferir tamanho lógico e físico, duração da reconstrução, planos da migration, travas nas tabelas existentes e reversibilidade, sem dados individuais. Os números reais permanecem [nao verificado]. Reversão pelo deploy de código anterior com tabelas novas isoladas, preservando a possibilidade de reconstrução. Reversão física da migration apenas após cessar seus leitores e escritores, com ensaio em sombra. Precedentes `CLAUDE.md:170-177`, `bin/deploy.sh:166-187,287-295`.
 
-## 27/12 07:30 · sessao a5c19657e1a0 · - · - · origem=Ronald (tmux)
-
-A3 e A5 conferidos e enviados ao agente principal, com 40 atos distintos mais o relógio, preservando 1–37 e consolidando empresa e tipos de ausência.
-
-Achado adicional relevante para B1: a frase de exceção pode copiar entrada livre proveniente do POST, além do assunto/título residual e do nome editável de tipo de ausência. Esses ramos devem permanecer na origem, com referência, e ganhar RED de privacidade específico. `app/chamados/services/resolver_caso.py:151-169`, `app/ponto/services/triagem_batida.py:330,364,376`, `app/ponto/models.py:567-585`.
-
-Censo nominal das portas, selos e testes enviado. Execução dos testes e cobertura dinâmica em produção [nao verificado]. Nenhuma alteração realizada. [nao verificado]
-
-## 27/12 07:27 · sessao 51b4df63cdd7 · CENTRAL-DE-ACAO-LISTA · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 11 | proximo: refazer censo da F2 sobre c3c727e95a904ca64059f86c3196efcdc801af0e | onde: .claude/skills/fila-e-dossie/SKILL.md:34
-ITENS: 1 verde | 2 verde | 3 verde | 4 verde | 5 verde | 6 verde | 7 verde [nao verificado]
-
-**DIVERGENCIA**
-
-Nenhuma regra viva contrariada sem emenda ou autorização expressa. CLAUDE.md:212-215.
-
-**OBSERVACAO**
-
-- **O1 — Item (1).** A antecipação da construção aplica literalmente a TUDO-ANDA-1012-1745. O pouso continua condicionado. Dependência efetiva continua exigindo `PUXA` no RELATO. app/docs/PROMPTS.md:3677, .claude/skills/fila-e-dossie/SKILL.md:35.
-- **O2 — Portão do dossiê.** A emenda substitui a exigência de lista e fatia 1 no ar pela árvore integrada da lista e pelo censo refeito. Continuam mapa, censo fechado, leis herdadas, contrato de entrada, matriz RED, padrão, confronto de arquivos com obras em voo e zero perguntas de lei. Igualdade na sombra e produção e aprovação dos REDs continuam como provas da entrega. x_1_aval.txt:5, .claude/skills/fila-e-dossie/SKILL.md:32-34, app/docs/CORTES.md:2478.
-- **O3 — Dois blocos.** Podem ser dois construtores sucessivos, cada qual com seu commit, na mesma volta 0. Um pouso e duas voltas de cura contadas depois do primeiro verificador da fatia inteira. app/docs/CORTES.md:2484, app/docs/CORTES.md:2464.
-- **O4 — Itens (3) e (4).** Sim. O verificador sem bloqueio autoriza a abertura da sucessora mesmo com suite inteira ou opus final da anterior pendentes. Se a anterior reprovar, guarda-se a cópia dependente, cura-se a anterior e recompõe-se a sucessora, renovando as provas afetadas. Se a anterior encerrar, o pouso dependente fica retido. x_1_aval.txt:7-8, .claude/skills/cura-e-selos/SKILL.md:50-54, .claude/skills/raias-e-pouso/SKILL.md:41-45.
-- **O5 — Item (5).** O aval das 07:00 já autoriza duas curas que beneficiam a leitura da lista: HE em `itens_sem_decisao`, incluindo a busca desnecessária do nome reserva, e prazo das perguntas em `creditos_perguntas`. A F1 mede e cura o saldo, respeitando essas autorizações. x_6_aval_da_gaveta_e_da_rescisao.txt:5-8, app/docs/CORTES.md:2176.
-- **O6 — Item (6), vez.** Pelo trecho «Nao passa na frente de conserto de obra que esta para subir […] nem do item (1)», precedem a F2, quando andáveis:
-  - Consertos de SMOKE, LISTA, FOLHA, GESTAO e EC141.
-  - Item (1) do aval das 07:00, PILHA e SIGILO (B).
-  - Depois F2, depois RESOLVER-ESPERA-VISIVEL-2712-0715 na vaga seguinte. As prioridades relativas das obras anteriores seguem a ordem vigente. x_1_aval.txt:10.
-  - Uma volta de conserto da RELATO-ENXUTO, caso seja de obra em voo para subir, também precede a F2 pela regra geral de conserto. A cópia disponível registra sua espera atrás das obras de produto. Estado atual [nao verificado]. app/docs/CORTES.md:2084, app/docs/RELATO.md:24824.
-- **O7 — LACO e B3.** Os três IDs individualizam contagem e gatilhos. O LACO geral vale dentro do teto. No bloqueio da segunda volta, prevalece a exceção expressa do aval anterior: guardar código e devolver ao Ronald, sem LACO. B3 continua próprio de cada obra. app/docs/CORTES.md:2484, CLAUDE.md:216-233, .claude/skills/paradas-e-avais/SKILL.md:20-34.
-- **O8 — Item (2).** Identidade do entregue e chave completa da HE são referências aos fatos existentes. A leitura atual reduz entregues a contadores e usa empresa/competência no recorte da HE. app/chamados/services/resolver.py:49-75,115-120.
-  - Texto livre fica na origem, permissões na leitura e escritor único da projeção. As novas tabelas devem entrar no inventário, máscara e selo na F2. app/chamados/services/resolver_caso.py:243, bin/sombra_regras_pessoais.py:1-12,162-180, app/docs/CORTES.md:2478,2499-2504.
-- **O9 — Item (7).** Arquivo em comum continua exigindo coordenação, cópias próprias e recomposição antes da prova da árvore definitiva. O custo foi expressamente aceito. app/docs/PROMPTS.md:3677, app/docs/CORTES.md:2520, .claude/skills/raias-e-pouso/SKILL.md:36-45.
-- **O10 — Proibido e Pronto.** Compatíveis. O Pronto deste aval é o despacho. Os portões de entrega anteriores continuam válidos, incluindo as 24 comparações, passagens pelos turnos e crons, RED, suite certificada, selos, opus final com APROVA-DIFF e deploy. app/docs/CORTES.md:2484-2487,2505-2508, .claude/skills/codex-e-agentes/SKILL.md:28-35.
-- **O11 — Registros.** Antes da abertura, registrar os três IDs no BACKLOG, atualizar `contrato_lotes.md`, registrar despacho, puxada e esperas no RELATO, o aval no PROMPTS e no CORTES.json/MD e seu ato no índice de LEIS, sem nova L-NNN. CLAUDE.md:322-327, app/docs/LEIS.md:54-55, app/docs/CORTES.md:3, .claude/skills/fila-e-dossie/SKILL.md:19.
-
-**NAO VERIFICADO**
-
-- Registro efetivo do aval das 07:20, do das 07:00, dos três IDs novos e das emendas contratuais. Ausentes na cópia ou disponíveis apenas nos anexos. [nao verificado].
-- Estado atual das obras, entrega de 12/2026, conteúdo de c3c727e95a904ca64059f86c3196efcdc801af0e e ganhos efetivos do lote 4. [nao verificado].
-
-Limitação desta conferência: a janela CLAUDE.md:145-285 excedeu o tamanho de leitura solicitado. Nenhum arquivo foi alterado.
-
-## 27/12 07:25 · sessao f9a3c65ef609 · CENTRAL-DE-ACAO-LISTA · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar RED, mutantes, suite e verificador | onde: app/chamados/services/raiox.py:69-74
-
-Construção concluída na cópia, sobre a BASE `61525a7e546786f4b8bcd44e893abce6aa8c42c2`. Verde de entrega da construção. Certificação pelo Code [nao verificado].
-
-## Decisões
-
-- **B-1.** Preservada a prioridade do destino, o crédito ao pai e os dois conjuntos independentes. `app/chamados/services/raiox.py:167-176`.
-- **B-2.** Caso de origem contemplado pela fixture de 20 perguntas pertinentes e 600 alheias. Ganho efetivo em produção [nao verificado]. `app/chamados/tests/test_creditos_perguntas_recorte.py:54-100`.
-- **B-3.** Implementada união SQL das PKs candidatas, com ordenação limpa exclusivamente nas duas pernas. `app/chamados/services/raiox.py:69-90`.
-- **B-4.** Captura do SQL real e `EXPLAIN (ANALYZE, FORMAT JSON)` do plano completo. Índice da FK do pai em produção e plano executado [nao verificado]. `app/chamados/models.py:1991-1997`; `app/chamados/tests/test_creditos_perguntas_recorte.py:74-100`.
-- **B-5.** Preservado o queryset recebido, incluindo anotações, janela, ordenação, offset e limite. `app/chamados/services/raiox.py:71-74`; `app/chamados/tests/test_creditos_perguntas_recorte.py:128-157`.
-- **B-6.** Conservadas as duas leituras, inclusive quando a primeira encontra universo vazio. `app/chamados/services/raiox.py:71-74,150-156`; `app/chamados/tests/test_creditos_perguntas_recorte.py:210-244`.
-- **B-7.** Conservado o fluxo do fio com queryset previamente avaliado e novo recorte por `filter`. `app/chamados/services/fio.py:591-600,755-786`; `app/chamados/tests/test_creditos_perguntas_recorte.py:143-147`.
-- **B-8.** Conservados `q_vivas`, exclusão conjunta, cinco colunas, juiz da resposta, conferência de vitalidade, ato composto e processamento em lotes. `app/chamados/services/raiox.py:49-60,90,150-176`.
-
-## REDs e contraprovas
-
-| RED | Mordida esperada |
-|---|---|
-| B-R1 | Na BASE, o OR entre relações distintas permite a varredura das 620 perguntas. O teto de 200 linhas deve falhar. `test_creditos_perguntas_recorte.py:54-100`. Plano efetivo [nao verificado]. |
-| B-R2 | Expectativas literais para prioridade, repetição, destino ausente, morto, fora do recorte e pertencimento simultâneo. `test_creditos_perguntas_recorte.py:102-126`. |
-| B-R3 | Expectativas literais para filtros, vazio, anotação, janela e página com offset. `test_creditos_perguntas_recorte.py:128-157`. |
-| B-R4 | Expectativas distintas para leitura lavrada e conferência pelo juiz vivo, incluindo testemunha de retratação e revogação pelo ato. `test_creditos_perguntas_recorte.py:159-208`. |
-| B-R5 | Alteração efetiva da vitalidade entre leituras, incluindo universo inicialmente vazio. `test_creditos_perguntas_recorte.py:210-244`. |
-
-B-R2 a B-R5 são selos de conservação, cuja passagem na BASE é esperada pelo contrato. Execução [nao verificado].
-
-## Mutantes a plantar
-
-**M1 — restaurar o OR.** `raiox.py:71-73`.
-
-Antes:
-
-```python
-_por_destino = PerguntaDisputa.objects.filter(chamado_destino__in=vivo).order_by().values('pk')
-_por_pai = PerguntaDisputa.objects.filter(disputa__chamado__in=vivo).order_by().values('pk')
-_pq = PerguntaDisputa.objects.filter(pk__in=_por_destino.union(_por_pai))
-```
-
-Depois, restaurando também a importação de `Q`:
-
-```python
-_pq = PerguntaDisputa.objects.filter(
-    Q(chamado_destino__in=vivo) | Q(disputa__chamado__in=vivo))
-```
-
-Cai B-R1 pelo teto de linhas [nao verificado].
-
-**M2 — alterar prioridade ou cardinalidade.** `raiox.py:168-175`. Cada substituição constitui um mutante independente.
-
-| Antes | Depois |
-|---|---|
-| `if _cd and _cd in _vivo_ids:` | `if _dc:` com a ordem dos dois ramos invertida |
-| `elif _dc:` | `if _dc:` |
-| `if _cd and _cd in _vivo_ids:` | `if _cd:` |
-| `out = set()` e `out.add(...)` | `out = []` e `out.append(...)` |
-
-Cai B-R2 [nao verificado].
-
-**M3 — perder o recorte original.** `raiox.py:71`. Antes:
-
-```python
-_por_destino = PerguntaDisputa.objects.filter(chamado_destino__in=vivo).order_by().values('pk')
-```
-
-Plantar, independentemente, imediatamente antes dessa linha, conservando-a:
-
-```python
-vivo = vivo.order_by()
-```
-
-```python
-vivo = vivo.all()
-vivo.query.annotations.clear()
-```
-
-```python
-vivo = vivo.all()
-vivo.query.clear_limits()
-```
-
-```python
-vivo = vivo.model.objects.filter(status_local__in=('aberto', 'em_analise', 'registrado'))
-```
-
-Cai B-R3 [nao verificado].
-
-**M4 — retirar as autoridades da leitura.** Cada substituição constitui um mutante independente.
-
-| Antes | Depois | Onde |
-|---|---|---|
-| `_vivas = _pq.filter(PerguntaDisputa.q_vivas())` | `_vivas = _pq` | `raiox.py:90` |
-| `if pergunta_viva(p):` | `if True:` | `raiox.py:57` |
-| `lido.respondida_em, lido.resposta_colab` | `p.respondida_em, p.resposta_colab` | `raiox.py:60` |
-| `pergunta_respondida(SimpleNamespace(respondida_em=p[3], resposta_colab=p[4]))` | `p[3] is not None` | `raiox.py:165` |
-| `_vivas = _vivas.exclude(materializada_em__isnull=False, veredito_lavrado=PerguntaDisputa.VL_SIM)` | `_vivas = _vivas` | `raiox.py:151` |
-
-Cai B-R4 [nao verificado].
-
-**M5 — congelar a seleção.** `raiox.py:71-74`. Substituir as quatro linhas da seleção por:
-
-```python
-_vivo_ids = set(vivo.values_list('id', flat=True))
-_por_destino = PerguntaDisputa.objects.filter(chamado_destino__in=_vivo_ids).order_by().values('pk')
-_por_pai = PerguntaDisputa.objects.filter(disputa__chamado__in=_vivo_ids).order_by().values('pk')
-_pq = PerguntaDisputa.objects.filter(pk__in=_por_destino.union(_por_pai))
-```
-
-Caem os dois testes B-R5 [nao verificado]. [nao verificado]
-
-## Entrega
-
-| Arquivo | Adições | Remoções |
-|---|---:|---:|
-| [raiox.py](chamados/services/raiox.py:69) | 5 | 4 |
-| [test_creditos_perguntas_recorte.py](chamados/tests/test_creditos_perguntas_recorte.py:54) | 244 | 0 |
-| **Total** | **249** | **4** |
-
-Seis testes novos. Sintaxe conferida por AST e diff conferido com `git diff --check`. Apenas os dois arquivos autorizados constam da alteração. [nao verificado]
-
-**Pendente de certificação:** RED na BASE, mutantes, plano PostgreSQL, suite inteira, selos existentes, medição em produção e opus final [nao verificado]. [nao verificado]
-
-LEI-AKITA: origem=app/chamados/services/raiox.py:69-90, testemunha=app/chamados/models.py:4239-4288 e app/chamados/juizes.py:1745-1755, RED=app/chamados/tests/test_creditos_perguntas_recorte.py:54-244, quem-mais-le=verbos.py:34, fio.py:756, medir_passivo_slot_celula.py:206 e leitores indiretos do censo do brief, juizes novos=0, padrao=Single Source of Truth.
-
-## 27/12 07:20 · sessao ad37c13496cd · RELATO-ENXUTO-1212-1305 · leitura · origem=Code
-
-RESUMO: achado | proximo: reduzir B3 ao topo vivo na volta 2 | onde: bin/disjuntor.py:1378  
-DECISAO: reduzir | classe B1 sim | classe B2 sim | lei: CLAUDE.md:166-174,222-234,277-281
-
-## 1. Mesma classe
-
-**B1 — sim.** Corresponde ao bloqueio 3 do primeiro laudo.
-
-- x_1: «Além disso, o ano do aval é inferido pelo instante do disparo. Uma resposta arquivada de outro ano pode adquirir um instante novo» (`bin/disjuntor.py:1250-1280,1291-1303`).
-- x_2: «Entretanto, a data do diário desaparece antes da interpretação do ano do aval.» (`bin/disjuntor.py:1237-1247,1296-1303`).
-
-**B2 — sim.** Corresponde ao bloqueio 1 do primeiro laudo.
-
-- x_1: «B3: duas leituras adicionais podem invalidar uma resposta que passou pela fotografia anterior, mesmo sem diários.» (`bin/disjuntor.py:1319-1372`).
-- x_2: «A fotografia adicional pode prender resposta legítima mesmo com a pasta ausente.» (`bin/disjuntor.py:1327-1430`).
-
-O gatilho por classe dispara independentemente da queda de oito para dois bloqueios e da mudança do arquivo indicado no RESUMO. `CLAUDE.md:222-227`
-
-## 2. B2 — confirmado
-
-| Passagem | Main, conforme x_7 | Árvore julgada |
-|---|---|---|
-| Fotografia consistente | `bin/disjuntor.py:1335-1348` | `bin/disjuntor.py:1361-1374` |
-| Leituras adicionais | Retorna a observação válida em `bin/disjuntor.py:1351` | Chama `_historico_b3_relato` em `bin/disjuntor.py:1378` |
-| Pasta ausente | Independente da pasta | O leitor devolve o vivo recém-lido. `app/core/esteira_vigia.py:130-139` |
-| Corpo alterado após a primeira fotografia | A fotografia anterior permanece válida. `bin/disjuntor.py:1351` | A divergência de bytes ou metadados devolve `None`. `bin/disjuntor.py:1333-1337` |
-| União das fotografias | Exige somente os dois `inteiro` válidos. `bin/disjuntor.py:1387-1389` | Exige também os dois `historico` válidos. `bin/disjuntor.py:1415-1417` |
-| Gravação no disparo | Lista de SHAs, inclusive `[]`. `bin/disjuntor.py:1401-1402` | `respondidas_no_disparo=None`. `bin/disjuntor.py:1429-1430` |
-
-O vigia é produtor real desse intercalamento. Escreve alarmes no corpo, sob a trava do diretório do RELATO, mediante `os.replace`. A trava do B3 protege outro arquivo. `app/core/esteira_vigia.py:893-910,942-974`; `bin/disjuntor.py:140,365-389`
-
-A fotografia tardia pode incorporar uma resposta legítima chegada depois do disparo. Seu SHA passa a integrar o conjunto de respostas inelegíveis. `bin/disjuntor.py:2002-2003,1420-1422,1300-1302`
-
-**Também afeta quem consulta.** Uma obra já disparada, com fotografia válida e resposta elegível, perde temporariamente a candidatura à soltura quando `historico=None`. A consulta por `estado_b3` passa pelo mesmo juiz. `bin/disjuntor.py:1291-1295,2110-2114,2170-2219`
-
-Ocorrência efetiva em produção [nao verificado].
-
-## 3. B1 — risco futuro
-
-O contraexemplo exige cumulativamente
-
-- Uma resposta posterior ao disparo original, ainda fora dos SHAs fotografados e consumidos, arquivada em diário elegível. `bin/disjuntor.py:1296-1302`
-- A obra permanecer disparada e receber reprovação DESENHO posterior, usada como nova referência temporal. `bin/disjuntor.py:1990-2005,2110`
-- A inferência atribuir ao aval antigo o ano seguinte, tornando seu carimbo elegível. `bin/disjuntor.py:1251-1281`
-- Um novo APROVA satisfazer as demais exigências de soltura. `bin/disjuntor.py:2123-2134`
-
-O exemplo do x_2 exige um ano de prisão. O limite mais curto é de aproximadamente seis meses, pois o carimbo anual seguinte precisa entrar na janela de 183 dias da referência. `bin/disjuntor.py:1259-1267`
-
-**A mesma ambiguidade já existe na main**, caso a resposta antiga permaneça no topo vivo, fora da fotografia e do consumo. A main também infere o ano pela última reprovação. `bin/disjuntor.py:1249-1279,1293-1299` (x_7, main).
-
-A escritura vigente arquiva em `RELATO-ARQUIVO.md`. O produtor dos novos diários pertence à fatia 2, conforme x_5 e `app/docs/BACKLOG.md:2477`; `.claude/skills/relato-e-pendentes/SKILL.md:18`.
-
-**B1 segue o destino do saldo nesta fatia.** A reprodução depende do diário sintético, cujo produtor ainda não existe no caminho examinado. `bin/tests/test_b3_solta_sozinho.sh:411-448`; `CLAUDE.md:169-170`. Existência desse estado ou de produtor externo em produção [nao verificado].
-
-## 4. Decisão pela lei viva
-
-Impacto da ENTRADA-DE-OBRA (2): pelo escopo fornecido, zero colaboradores, zero dias-colaborador e zero minutos de competência. Trata-se de instrumento da esteira, sem incidência da saída DP por impacto de folha. `bin/disjuntor.py:1284-1303,1403-1433`; `CLAUDE.md:250-269`.
-
-- **Continuar integralmente:** corrigir B2 mantendo o leitor histórico preservaria uma complexidade cujo produtor e contrato temporal ainda faltam. B1 continuaria exigindo solução antes da rotação. `bin/disjuntor.py:1236,1296-1302,1321-1339`
-- **Reduzir:** retirar a extensão histórica especificamente do B3 recupera o comportamento da main, elimina B2 e impede a nova manifestação arquivada de B1. É a menor cura dentro do teto. `CLAUDE.md:166-174,231-234,277-281`
-- **Redesenhar:** introduzir identidade temporal nova para aval, fotografia e consumo exigiria decidir o contrato do escritor futuro e a compatibilidade dos estados existentes. Esse trabalho pertence ao marco da rotação. `bin/disjuntor.py:1251-1281,1300-1302,2017`
-
-O aval x_4 exige adaptação dos **leitores de histórico**. O B3 da main lê declarações vigentes do topo, conforme x_7 e a PARADA 4. `.claude/skills/paradas-e-avais/SKILL.md:20-38`
-
-Consequência obrigatória para a fatia 2: preservar no topo a resposta de desenho ainda necessária à soltura, até consumo ou liberação da obra, ou demonstrar mecanismo equivalente antes de retirá-la. Se a resposta sair antes, perde-se a via de soltura por RESPONDIDA seguida de APROVA legítimo. `bin/disjuntor.py:1291-1303,2110-2134`
-
-Isso condiciona a movimentação prevista no aval, que manda a linha respondida acompanhar seu dia. `app/docs/BACKLOG.md:2477`. O aceite final da rotação permanece pendente.
-
-**DECIDIDO PELA LEI CLAUDE.md:231-234 — reduzir o escopo da fatia 1, gastando somente a volta 2 | contestavel.**
-
-## 5. Pedido da volta 2
-
-PAPEL: construir  
-OBRA: RELATO-ENXUTO-1212-1305, lote 1I, volta 2 de 2: B3 volta ao topo vivo.  
-APETITE: 1 passada curta, última volta. Teto 45 adições de código e 45 de testes, dentro do teto global da fatia. `CLAUDE.md:277-281`   [nao verificado]
-BASE: @H@. COPIA: @W@ (HEAD = BASE, limpa).
-
-CASO-DE-ORIGEM: fotografia válida do topo -> escrita de alarme no corpo invalida as leituras adicionais e prende resposta legítima -> restaurar o julgamento exclusivo pelo topo vivo. `bin/disjuntor.py:1333-1337,1378,1415-1430`
-
-ARQUIVOS: bin/disjuntor.py, bin/tests/test_b3_solta_sozinho.sh
-
-decisoes:
-- I-1. Restaurar os trechos correspondentes da main em x_7: `_resposta_b3`, `_desenho_respondido`, `TopoB3`, `_topo_consistente` e `_fotografa`. Retirar `_historico_b3_relato`. `bin/disjuntor.py:1228-1433`
-- I-2. Documentar a dependência da fatia 2 de conservar a resposta vigente até sua liberação ou consumo. `bin/disjuntor.py:1284-1303,2017`
-- I-3. Conservar as cobranças de fotografia, consumo, reprovação posterior, aprovação independente e topo verdadeiramente ilegível. Adaptar exclusivamente os casos e mutantes da funcionalidade histórica retirada pelo corte de escopo. `bin/tests/test_b3_solta_sozinho.sh:403-480,2343-2354`
-
-leitores:
-- bin/disjuntor.py:1284,1347,1403,2110,2207
-- bin/hook_stop_fila1.py:585
-
-escritores:
-- bin/disjuntor.py:1420-1430,2002-2003
-- app/core/esteira_vigia.py:942-974
-
-RED:
-- R1. Pasta ausente, alarme escrito pela porta `no_relato` após a leitura válida do topo. A fotografia do disparo permanece lista e a resposta posterior solta com APROVA. Defeito a plantar: reintroduzir a leitura adicional e a exigência de `historico` na fotografia. `bin/disjuntor.py:1378,1415-1417`
-- R2. Mesmo intercalamento numa consulta de obra já disparada com resposta e APROVA elegíveis. Defeito a plantar: reintroduzir o veto por `historico=None`. `bin/disjuntor.py:1294-1295`
-- R3. Resposta elegível exclusivamente no diário permanece PARADA. A mesma resposta no topo vivo solta, inclusive com pasta histórica ilegível. Defeito a plantar: reincorporar os diários ao reconhecimento da resposta. `bin/disjuntor.py:1236,1297`
-
-perguntas de lei: 0
-
-PROIBIDO: arquivo fora de ARQUIVOS, mudança em DESPACHO, leitor comum, RC, escrituras reais, identidade do aval, estado gravado, novo juiz, relógio solto em teste, afrouxar selos vigentes, bytecode, rodar suite, commit. `CLAUDE.md:175-183`; `bin/disjuntor.py:4152-4189`
-
-ENTREGA: r.md com RESUMO, decisões com arquivo:linha, cada RED na BASE pelo motivo certo, defeitos plantados com antes/depois literal, contagem do diff e saldo para a fatia 2. LEI-AKITA com padrao=n/a (instrumento). Seguem integração 1D, RED-CERTO, Opus final, APROVA-DIFF, bateria e suíte inteira. `CLAUDE.md:63,175-178,352-358` [nao verificado]
-
-## 6. Verordem e vercode
-
-- **verordem:** há registros de seu uso para verificar a ordem viva. Implementação na cópia, localização externa e leitura direta do RELATO [nao verificado]. `app/docs/RELATO.md:8843`; `app/docs/PROMPTS.md:3650`.
-- **vercode:** reconhecido como variante de `vercodex`. O código documenta o comando externo `~/.local/bin/vercodex`, consumidor do juiz RC, e há registro de instalação de `~/vercodex.py`. `bin/disjuntor.py:4085,4282`; `bin/rc_sem_colher.py:6-9`; `app/docs/RELATO.md:16658`.
-- A leitura histórica **indireta** pelo juiz RC está coberta por 1F. `bin/rc_sem_colher.py:895-909`. Leitura direta pelo painel externo [nao verificado].
-- Nenhum lote de x_5 cobre explicitamente a implementação dos dois comandos externos. A conferência deles continua obrigação do aval x_4 antes da rotação. `app/docs/BACKLOG.md:2477`.
-
-A leitura foi estática e nenhum arquivo foi alterado. Execução dos selos, identidade independente do HEAD e aceite em produção [nao verificado].
-
-## 27/12 07:17 · sessao 4492b52f0ba5 · CENTRAL-DE-ACAO-LISTA · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 13 | proximo: construir em vaga livre, com RED antes | onde: CLAUDE.md:24 [nao verificado]
-ITENS: espera verde | textos verde [nao verificado]
-
-**DIVERGENCIA**
-
-Nenhuma regra viva contrariada pelo aval. O escopo permanece autorizado nos termos da LEI-AKITA 9 (CLAUDE.md:32).
-
-**OBSERVACAO**
-
-1. **Itens (1), (2) e (3).** Compatíveis com a L5. Os 300 ms atrasam a exibição do símbolo. A trava dos controles continua imediata. O desligamento deve cobrir sucesso e erro (app/docs/LEIS-UI.md:56-65; x_3/_js_resolver.html:111,164-175).
-
-2. **Navegação explícita.** Filtro e período passam por `enviarFiltro`; Limpar, ver todos e paginação passam pelo seletor de navegação; voltar do navegador passa pelo `popstate`. Todos chegam a `travarNavegacao(true)` (x_3/_js_resolver.html:107-111,182-205,699-706; x_3/resolver.html:37,45,84-86).
-   Lado e motivo seguem esse mesmo contrato quando possuem `data-navegar-lista` (x_3/_js_resolver.html:21,705). A marcação efetiva das pílulas na árvore nova não consta dos anexos [nao verificado].
-
-3. **Troca que escapa da trava.** Atualizar a lista manualmente e a atualização automática após decisão coletiva chamam `atualizarListaCompleta()` sem destino. Entram pelo ramo `buscandoLista`, sem ligar `travarNavegacao(true)` (x_3/_js_resolver.html:100-115,535-538,704). A expressão “toda troca da lista” permite cobrir essas substituições completas pelo mesmo indicador.
-
-4. **Releitura individual após decidir.** Atualiza a gaveta, a linha e os contadores por diferença. O aval anterior expressamente evita recarregar a lista inteira a cada decisão. Portanto, o símbolo central não é exigido para essa releitura (x_3/_js_resolver.html:345-410,413-448; x_2_aval_que_ele_completa.txt:14).
-
-5. **Posição do símbolo.** Deve acompanhar o centro da interseção entre a caixa da lista e a área visível da página. Centralizar na tabela inteira pode deixá-lo fora da tela. Na lista vazia, continua sobre a caixa que contém o cabeçalho e a mensagem de vazio (x_1_aval.txt:5; x_3/resolver.html:50-81).
-
-6. **Item (4).** O componente existente já usa `hx-disabled-elt`, `hx-indicator`, `.rot-parado`, `.rot-correndo` e `role="status"`. O símbolo deve integrar esse indicador. A L10 exige ícone SVG inline, `currentColor` e `title` (app/docs/LEIS-UI.md:56-65,120-124; x_3/resolver.html:16,40).
-
-7. **Item (5).** Há tokens de cores da casa em app/static/css/hasner-ui.css:6-12. O estilo pode morar no template, como ocorre com o próprio componente de espera dos holerites (app/templates/holerite/_drawer_celula.html:56-62). O movimento reduzido e o aviso textual são exigências expressas do aval (x_1_aval.txt:8).
-
-8. **Item (6)a, origem de I1.** O rótulo real é `·I1`, da régua posicional do intermitente, cuja jornada não tem hora fixa (app/escala/utils.py:1504-1515,1540-1548). O cartório grava os marcos em `ata.lampadas`, pela porta da célula (app/ponto/services/cartorio.py:751-780; app/ponto/portas/celula.py:1921,1948). O leitor entrega `lampada.hora` como `hora_prevista` (app/escala/services/leitor_celula.py:177-188).
-
-9. **Outros rótulos.** Existem `·I2` até `·I6`, conforme os intervalos declarados, e `·S`/`·E` para intervalo livre (app/escala/utils.py:1504-1515,1538-1548). “Sem horário previsto” cobre os marcos sem hora real. A ata agregada tem `None`, significando horário desconhecido, e já cai no estado vazio (app/escala/services/leitor_celula.py:211-235; x_3/resolver.py:278-282). Preservar as marcações, pois `_com_excesso` usa a primeira e a última do mesmo relógio (app/chamados/services/resolver_he.py:56-69).
-
-10. **Item (6)b, quantidade de batidas.** `verificar_geofence` abre ambos os módulos com `contexto_json.ocorrencias`, incluindo `batida_id` e `alerta_geofence_id`, e agrega novas ocorrências ao chamado vivo (app/ponto/services/geofence.py:344-386; app/chamados/services/contexto.py:131-155).
-   - A gaveta já conta `len(ocorrencias)` para GPS fora do posto (x_3/resolver_caso.py:330-332).
-   - A porta já identifica as batidas distintas pela união do `batida_id` principal e dos agregados, abrangendo também o formato legado (x_3/acoes_chamado.py:294-298). É a autoridade adequada para o número de batidas prometido pelo botão.
-   - `AlertaGeofence.batida_id` identifica a batida de cada alerta vinculado (app/ponto/models.py:232-247). Contar todos os alertas da pessoa ampliaria o universo do chamado, contrariando L1 (app/docs/LEIS-UI.md:12-16).
-
-11. **Disputas e advertência.** `PerguntaDisputa.batida_origem_id` identifica episódios das perguntas; `contexto.ultima_batida` pode mudar a cada emissão. São fontes de outro universo (app/chamados/models.py:3047-3051,4412-4427). GPS sem localização permanece fora da Resolver por corte posterior (app/docs/CORTES.md:2212).
-   Ambos os tipos de Aceitar encerram o chamado inteiro (x_3/acoes_chamado.py:236-279). O aval pede número apenas em “Aceitar a batida”, deixando “Aceitar com advertência” e Recusar nos rótulos atuais (x_1_aval.txt:10; x_3/resolver_caso.py:172-182).
-
-12. **VEZ, TETO e Proibido.** Válidos. Há autorização expressa para construir em cópia dependente e commit próprio. Comboio exige certificação da árvore efetivamente pousada (.claude/skills/raias-e-pouso/SKILL.md:36-49). Se a única volta bloquear, encerra sem pouso e devolve o achado ao Ronald (CLAUDE.md:165-170,277-283).
-
-13. **Pronto e registros.** Compatíveis com RED, defeito plantado e teste de navegador. Valem a volta do meio, inteira certificada, bateria e classificação pelo diff (CLAUDE.md:150-177; .claude/skills/suite-e-pistas/SKILL.md:22-23; bin/mao_unica.py:254).
-   Bastam os dois registros de produto nas entradas existentes CENTRAL-DE-ACAO-LISTA e CENTRAL-DE-ACAO-DEPOIS (app/docs/BACKLOG.md:3053-3054). Seguem os registros normais de RELATO, commit e clique pendente (.claude/skills/relato-e-pendentes/SKILL.md:15-22).
-
-**NAO VERIFICADO**
-
-- Componente giratório preexistente ou regra específica de contraste, animação e `prefers-reduced-motion` além do aval [nao verificado].
-- Caso real de 16/11, quantidade de batidas nele e tempos de 15–18 s [nao verificado].
-- Eventuais cortes posteriores ao conteúdo disponível na cópia [nao verificado].
-
-## 27/12 07:15 · sessao 9d011e36e0b3 · RELATO-ENXUTO-1212-1305 · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 9 | commit 5adb8b016a1083314b12211232faa32c0790643f | proximo: corrigir bloqueios, integrar 1D, volta 2, suite inteira e bateria completa de selos | onde: bin/disjuntor.py:1296
-
-## BLOQUEIOS
-
-**B1. A resposta de outro ano ainda pode soltar a trava. Bloqueio 3 do x_3 parcialmente resolvido.**
-
-O recorte do corpo e a exclusão dos diários anteriores ao dia do disparo estão corretos. Entretanto, a data do diário desaparece antes da interpretação do ano do aval. `bin/disjuntor.py:1237-1247,1296-1303,1338-1339`
-
-Contraexemplo estático:
-
-- B3 dispara em 27/12/2026 às 10:00.
-- Resposta com aval `AVAL-2712-1010` é arquivada em `2026-12-27.md`, sem ter sido consumida.
-- A obra continua parada e recebe outra reprovação DESENHO em 27/12/2027 às 10:05.
-- A resposta antiga passa pelo corte do diário. O reconhecedor interpreta seu aval como 27/12/2027 às 10:10. Um APROVA posterior pode soltar a trava.
-
-O disparo original permanece enquanto a obra estiver disparada. O ano do aval é inferido pela reprovação mais recente. `bin/disjuntor.py:1990-2005,1251-1281,2110-2134`
-
-Bloqueia porque uma resposta arquivada anterior à última reprovação pode ganhar elegibilidade temporal.
-
-Menor correção: conservar a proveniência temporal até o julgamento do aval. Exigir que a fatia 2 preserve o ano original da resposta quando a data de arquivamento for insuficiente para determiná-lo.
-
-**B2. A fotografia adicional pode prender resposta legítima mesmo com a pasta ausente. Bloqueio 1 do x_3.**
-
-Existe escritor de produção que altera o RELATO atomicamente, independentemente da trava do estado B3. `app/core/esteira_vigia.py:893-910,942-974`, `bin/disjuntor.py:365-389`
-
-Caminho concreto:
-
-1. `_topo_consistente` obtém uma fotografia válida do vivo.
-2. O vigia acrescenta um alarme no corpo antes das duas leituras adicionais.
-3. `_historico_b3_relato` devolve `None` pela divergência com a fotografia inicial.
-4. No disparo, `_fotografa` grava `respondidas_no_disparo=None`, embora tenha lido corretamente o topo.
-5. Uma resposta legítima chega depois do disparo.
-6. A próxima chamada preenche a fotografia pendente incluindo essa resposta. Seu SHA passa a impedir a soltura permanentemente.
-
-`bin/disjuntor.py:1327-1337,1363-1380,1415-1430,2002-2005,1300-1303`
-
-Na implementação anterior, as duas observações válidas do topo bastavam. O caminho adicional existe sem nenhum diário. Ocorrência efetiva em produção [nao verificado].
-
-Menor correção: aproveitar a fotografia já validada do vivo quando a pasta estiver ausente e preservar a reconfirmação necessária quando houver acervo.
-
-## FILA
-
-**F1. Chave V6 sem dia — fatia 2, item 2 do x_3.**
-
-A união dos diários descarta a data da origem. Permanece possível uma marca antiga colher outro RC de mesmo caminho e HH:MM. `bin/rc_sem_colher.py:190-203,487-502,576-599`, `bin/colher_rc.py:99-119`
-
-Com a pasta ausente, o universo de marcas permanece o anterior. A colisão já existente no vivo foi reconhecida em x_4.
-
-Correção: preservar a origem temporal das marcas, inclusive `superado` e recibos de aval, e testar colisões entre dias antes da rotação.
-
-**F2. Regularidade e estabilidade do diário — fatia 2, item 4 do x_3.**
-
-O leitor segue links, pode abrir FIFO e registra somente o `fstat` posterior à leitura. A colheita reconfirma o vivo e o RC, mas descarta as versões dos diários. `app/core/esteira_vigia.py:122-155`, `bin/colher_rc.py:113-114,163-173`
-
-Com a pasta ausente, os problemas específicos dos diários ficam inalcançáveis. A concorrência adicional sobre o vivo está coberta por B2.
-
-A fatia 2 deve exigir arquivos regulares, publicação atômica, estabilidade da fotografia e reconfirmação antes de decisões irreversíveis. A resposta arquivada deve conservar o bloco genuíno do topo. O recorte comum encerra o segundo cabeçalho quando já encontrou linha útil. `bin/hook_stop_fila1.py:540-569`
-
-**F3. Higiene das cópias públicas — fatia 2, item 7 do x_3.**
-
-No ciclo válido, são raspados apenas os diários da fotografia de origem. Um diário desaparecido pode permanecer publicado sem nova higiene. `bin/relato.sh:209-235,249-284`
-
-O caminho depende da existência de diário anteriormente publicado. Sua existência em produção [nao verificado]. [nao verificado]
-
-Correção: incluir todas as cópias públicas anteriores na higiene e conservar o histórico quando um caminho mudar.
-
-**F4. Renomeação que retira a PROVA — fatia 2, item 8 do x_3.**
-
-A alteração dispara o checador, mas o novo nome fora do formato diário é descartado da fiscalização. `bin/relato_prova_no_commit.sh:8-29`, `app/core/esteira_vigia.py:143-153`
-
-Com a pasta ausente, inexiste diário válido a renomear. Antes de introduzir o escritor, recusar renomes que retirem histórico do universo fiscalizado e testar exclusões e mudanças de nome.
-
-**F5. Fotografia sem corte pode prender uma resposta legítima — fatia 2.**
-
-A fotografia inclui SHA de respostas de qualquer data. O SHA identifica somente o texto normalizado, sem ano ou origem. `bin/disjuntor.py:1067-1069,1415-1417`
-
-Se um aval de outro ano repetir exatamente o identificador e a linha antiga, a resposta nova terá SHA já fotografado. Mesmo com APROVA legítimo, aquela linha permanecerá inelegível. `bin/disjuntor.py:1155,1300-1303`
-
-A repetição efetiva de identificadores em produção [nao verificado].
-
-Correção: preservar a identidade temporal da resposta, inclusive na fotografia e no consumo, mantendo a proteção contra respostas anteriores ao disparo.
-
-**F6. Custo das leituras — fatia 2.**
-
-B3 lê o acervo inteiro duas vezes por observação. O Stop também fiscaliza todo o acervo, com timeout de 60 segundos. `bin/disjuntor.py:1327-1333`, `bin/hook_stop_fila1.py:1834`
-
-Correção: medir o custo com o acervo real e evitar leituras redundantes. Tempos futuros [nao verificado].
-
-**F7. Retenção de logs — fatia 2.**
-
-O leitor recursivo já encontra diários, mas ignora fontes ilegíveis e links. Uma citação exclusiva de fonte ignorada pode deixar de proteger o log. `bin/retencao_disco.py:354-382,403-406`
-
-Correção: impedir exclusão quando uma fonte histórica necessária estiver ilegível.
-
-**F8. Espelho do gist — fatia 2.**
-
-O gist incorpora o acervo integral pelo leitor comum. `bin/deploy_agendado.sh:49-59`
-
-A privacidade e o contrato de PROVA desse espelho permanecem [nao verificado]. Confirmá-los antes de ampliar o conteúdo histórico publicado. [nao verificado]
-
-**F9. Rotação e aceite do aval — fatia 2.**
-
-Faltam a movimentação conservativa, saneamento do topo, lista única das perguntas antigas, reendereçamento da GRADE e commits documentais em lote. A instrução vigente ainda prevê arquivamento após três dias. `app/docs/BACKLOG.md:2477`, `.claude/skills/relato-e-pendentes/SKILL.md:15-18`, `app/docs/LEIS.md:137`
-
-Aceite abaixo de 200 KB, comparação dos commits diários e 24 horas sem falso positivo [nao verificado]. [nao verificado]
-
-## CONFERÊNCIA DOS TRÊS CONSERTOS
-
-**3 — B3:** corpo após primeira seção ou cabeçalho de encerramento excluído. Diário anterior ao disparo excluído. Permanece a falha de ano descrita em B1. `bin/hook_stop_fila1.py:555-569`, `bin/disjuntor.py:1296-1303,1338-1339`
-
-**5 — Colheita do pouso:** resolvido. O selo resolve `main` uma vez, lê o vivo e enumera os diários pelo mesmo SHA. Os blobs são lidos pelo OID. Recibos e vínculo com a árvore continuam exigidos. `bin/tests/test_censo_antes_da_vaga.sh:274-339`
-
-- Arquivo grande: leitura integral, sem limite explícito de tamanho, com timeout Git de 15 segundos. Erro ou timeout perde a reutilização da certificação. `bin/tests/test_censo_antes_da_vaga.sh:146-151,343-354,966-969`
-- Nome estranho ou data inválida: descartado pela expressão exata e validação do calendário.
-- Link ou submódulo: descartado pelo requisito de modo `100644` ou `100755` e tipo `blob`.
-
-`bin/tests/test_censo_antes_da_vaga.sh:285-291`
-
-**6 — Crons:** resolvido. A isenção nova alcança `docs/relato/`. O mesmo horário antigo fora dessa pasta continua fiscalizado. `app/core/tests/test_crons_na_documentacao.py:104-106,126-134`
-
-## RESPOSTAS LEGÍTIMAS E COMPATIBILIDADE
-
-- Disparo perto da meia-noite e resposta no dia seguinte são admitidos pelo corte inclusivo. A virada de ano também é contemplada pela interpretação do aval. `bin/disjuntor.py:1251-1281,1296-1303`
-- O dia do disparo e o carimbo do aval usam o relógio local do processo. A coincidência com o fuso do futuro escritor dos diários está [nao verificado].
-- Disparo ausente ou zero continua impedindo soltura por resposta. Disparo malformado pode agora levantar exceção antes mesmo de existir resposta candidata, levando ao `NAO_SEI` geral. Corrigir junto de B2. Estado malformado em produção [nao verificado]. `bin/disjuntor.py:1276-1278,1296,2177-2182`
-- As recusas mais estritas de UTF-8, base de dívida ausente, vivo ausente ou simbólico permanecem. O caso concreto dessas condições em produção [nao verificado]. `app/core/esteira_vigia.py:123-127`, `bin/gerar_inventario.py:385-393`, `bin/relato_afirma_com_prova.py:95-106`, `bin/disjuntor.py:4183-4189`
-
-## TESTES [nao verificado]
-
-O `c_resposta_diario` conserva as cobranças anteriores:
-
-- Soltura legítima e registro de LIBERA.
-- Consumo do SHA e reprovação posterior.
-- União das fotografias e resposta já fotografada.
-- Instabilidade, fonte ilegível e aceitação com pasta vazia.
-
-`bin/tests/test_b3_solta_sozinho.sh:411-475`
-
-Os três mutantes anteriores permanecem associados aos passos 8, 2 e 4. `bin/tests/test_b3_solta_sozinho.sh:2343-2345`
-
-O teste agora usa o disparo efetivamente gravado. Os REDs R1/R2 usam uma resposta cuja elegibilidade positiva já foi cobrada. `bin/tests/test_b3_solta_sozinho.sh:413-448`
-
-O x_7 registra as mortes pelo motivo esperado de H1, H2, H3, H5 e das duas deformações de H6, além dos selos vizinhos verdes. A execução independente desses resultados está [nao verificado].
-
-Não identifiquei caso anterior removido ou tornado tautológico no conserto. A cobertura das duas falhas B1/B2 ainda falta. `bin/tests/test_b3_solta_sozinho.sh:411-475`
-
-## ENTREGA DA FATIA 1
-
-Fora o 1D, permanecem os dois bloqueios acima. `bin/disjuntor.py:1296-1303,1327-1430`
-
-A adaptação de `verordem` e `vercode`, expressamente nomeados no aval, está [nao verificado].
-
-A cópia não possui metadados Git acessíveis. A identidade independente do HEAD está [nao verificado]. A leitura foi exclusivamente estática, sobre a árvore disponível e os anexos fornecidos. Nenhum selo ou suíte foi executado. [nao verificado]
-
-## 27/12 07:11 · sessao af0d6c5307a3 · CENTRAL-DE-ACAO-LISTA · leitura · origem=Code
-
-RESUMO: achado | proximo: construir A e B em copias independentes | onde: app/ponto/services/gestao_he.py:429 e app/chamados/services/raiox.py:71
-
-### PARTE A
-
-PAPEL: construir
-OBRA: CENTRAL-DE-ACAO-LISTA — GAVETA-E-RESCISAO-2712-0700, item (1a).
-APETITE: 1 fatia, 2 voltas depois da primeira leitura do verificador. Mao unica. Bloqueio na segunda guarda o codigo e volta ao Ronald, sem LACO. (Aval x_1, item 1d.)
-BASE: @H@ = 442d1ab8ed296112d676beeaeb94643c8ef562e7. COPIA: @W@ (HEAD = BASE, limpa).
-CASO-DE-ORIGEM: abro uma pessoa na Resolver em 27/12/2026 -> a mesma HE, nos mesmos dias e minutos, com leitura restrita à pessoa. (app/ponto/services/gestao_he.py:397-434)
-
-ARQUIVOS:
-
-- app/ponto/services/gestao_he.py
-- app/ponto/tests/test_selo_gestao_he_leitura_individual.py (novo).
-
-decisoes:
-
-- **A-1.** Em `itens_sem_decisao`, antecipar a normalização de `colab` e a seleção das linhas do retrato para antes da chamada a `enriquecer`. Fazer cópia rasa do retrato, conservando os metadados e a ordem original de `colabs`. Usar a mesma igualdade textual de hoje, `str(c['colab']) == _so`. O corte fica exclusivamente nessa função. (app/ponto/services/gestao_he.py:428-434)
-- **A-2.** Conservar a semântica de `str(colab or '').strip()`. `None`, vazio, espaços e zero significam todas as pessoas. `" 17 "` seleciona 17. `"017"`, texto ilegível e pessoa ausente do retrato devolvem lista vazia. Preservar dias de pessoa presente no retrato mesmo quando seu cadastro não for encontrado. (app/ponto/services/gestao_he.py:258-315,430-434)
-- **A-3.** Conservar `data_ini`, `data_ref` e toda a janela da competência. Cada dia da pessoa continua vindo da foto, inclusive aquele que nenhuma outra pessoa possui. Na chamada sem pessoa, continuam entrando os dias exclusivos das demais. Dia sem ponta pode aparecer no calendário, mas não na lista de pendências. (app/ponto/services/he_pendente_lavrado.py:98-117,156-183; app/ponto/services/gestao_he.py:167-177,268-279,431-434)
-- **A-4.** Preservar a leitura de decisões, soma lavrada e cobertura da competência por empresa, usando exclusivamente os cadastros da seleção quando houver pessoa. A cobertura pode depender de linha lavrada fora da janela de dias exibida. (app/ponto/services/gestao_he.py:267-279; app/ponto/services/dia_pago.py:836-914)
-- **A-5.** Preservar a ordenação estável por maior excedente e nome, inclusive empates, a ordem dos dias de cada pessoa e eventuais repetições. O retorno permanece uma lista de strings `colab:data:minutos`. (app/ponto/services/gestao_he.py:302-304,379,430-434)
-- **A-6.** Nas linhas 291 e 293, calcular `str(posto)` e `str(praca)` somente quando faltar o atributo `nome`. Nome presente igual a `''` ou `None` conserva seu valor. Relação ausente continua sem opção no filtro. `Posto.__str__` acessa a empresa, origem do custo evitável. (app/ponto/services/gestao_he.py:287-315,383-384; app/colaboradores/models.py:193-194,276-277)
-- **A-7.** Manter `enriquecer` com seu universo, filtros e opções de praça e posto atuais. A tela de Gestão de HE aplica seu próprio filtro de pessoa depois da formação das opções. (app/ponto/services/gestao_he.py:282-293,341-394)
-- **A-8.** Tamanho estimado da cura: 6–8 linhas de produção. O estudo x_2 mediu 6 retratos, 6.557 dias, 895 cadastros e 922 consultas, com 0,942–1,447 s no enriquecimento. O corte elimina enriquecimento alheio; a avaliação preguiçosa do nome elimina acessos inúteis à empresa. O JSON do retrato ainda é lido inteiro pela porta atual. (app/ponto/services/he_pendente_lavrado.py:313-319; app/ponto/services/gestao_he.py:291-293,428-434; ganho efetivo [nao verificado].)
-
-**REDs e contraprovas**
-
-- **A-R1.** Criar retrato com pessoa-alvo e muitas outras, em postos distintos. Pela função real, exigir exatamente os itens literais esperados da pessoa e teto de um ID de colaborador nas consultas de cadastro, decisões, soma, cobertura e lavratura. Capturar SQL e parâmetros; aumentar os demais colaboradores sem aumentar o trabalho dessas consultas. Nasce vermelho. Mutante: devolver o retrato inteiro a `enriquecer`. (app/ponto/services/gestao_he.py:61-66,92-95,123-128,267-279; app/ponto/services/dia_pago.py:869-897)
-- **A-R2.** Com nomes presentes, exigir zero chamadas a `__str__` de posto e praça, inclusive nome vazio. Com atributo ausente, exigir o nome reserva esperado. Usar dublê também para `None`, pois os campos reais são não nulos. Nasce vermelho. Mutante: restaurar o terceiro argumento de `getattr` com avaliação antecipada de `str`. (app/ponto/services/gestao_he.py:291-293; app/colaboradores/models.py:178,220)
-- **A-R3.** Escrever pela regra, antes da cura, a lista completa esperada: dias de duas pessoas, empate de ordenação, dia decidido, dia abaixo e acima do limite, dia exclusivo de cada pessoa, cobertura fora da janela e cadastro ausente. Comparar cada string, posição e repetição para `so_acima=True/False` e todas as entradas de A-2. Mutantes: converter o filtro para inteiro, reduzir a janela, deduplicar, inverter ordem ou excluir cadastro ausente. (app/ponto/services/gestao_he.py:258-340,379-434; app/ponto/services/dia_pago.py:852-914)
-- **A-R4.** Conferir campo a campo as opções, linhas, totais, dias, decisões e pontas do `enriquecer` direto. Executar leitura individual seguida da completa sobre a mesma foto. Mutantes: cortar dentro de `enriquecer`, mutar a foto original ou substituir nome vazio/None pelo reserva. (app/ponto/services/gestao_he.py:285-394)
-- A-R3 e A-R4 são caracterizações que podem nascer verdes; devem derrubar seus mutantes. A-R1 e A-R2 comprovam o defeito antes da cura. (CLAUDE.md:25-26,38-46; .claude/skills/cura-e-selos/SKILL.md:16-17)
-
-leitores:
-
-- `app/chamados/services/resolver.py:63-75` — chama `itens_sem_decisao` com empresa, competência, limite, `so_acima=True` e `colab_id` opcional. Desmembra cada string e monta um caso por ocorrência.
-- `app/chamados/services/resolver.py:104-144,175-193` — lista geral sem pessoa; gaveta com PK. Agrupa, conta e reordena os casos; na gaveta há mapa por chave de caso.
-- `app/chamados/services/resolver_he.py:25-36,44-87` — já recorta uma cópia do retrato para a pessoa, chama `enriquecer` com `dono='admin'`, lê a primeira linha, semanas, estados, mapa de dias e itens do lote.
-- `app/ponto/views.py:579-635` — ciência em lote, com busca e pessoa opcionais, `so_acima=False`. Deduplica IDs para carregar cadastros, preserva itens e sua ordem para o ato; exibe contadores e erros.
-- `app/ponto/views.py:655-679,709-730,751-765` — autorização por período, com pessoa obrigatória, busca e `so_acima=True`. Converte cada item em tupla na ordem recebida; prévia e confirmação releem o servidor.
-- `app/ponto/views.py:814-823,849-891` — PDF chama `enriquecer` com busca, praça, posto, estado e dono; utiliza ordem, totais e quantidade das linhas.
-- `app/ponto/views.py:962-988` — Gestão de HE chama `enriquecer` com os filtros, inclusive pessoa; entrega catálogo de opções, linhas, totais e calendário.
-- `app/templates/ponto/gestao_he.html:57-100,144-155,171-182,222` — contadores, botões de ciência, linhas e formulário de prévia.
-- `app/templates/ponto/gestao_he_periodo_previa.html:79-94` — itens exibidos e preservados em ordem no formulário para o selo.
-- `app/ponto/services/dia_pago.py:806-914` — fonte da soma e lavratura consumidas pelo enriquecimento.
-
-**Testes existentes que permanecem intactos** [nao verificado]
-
-- `app/ponto/tests/test_o214_item2_autorizar_periodo.py:553-642` — DIFF de 100 minutos, prévia sem gravação, cinco itens, confirmação e adulteração recusada.
-- `app/ponto/tests/test_o214_item4_dia_do_admin.py:164-217` — limites, dono, contadores e universo de três itens acima do limite contra cinco no total.
-- `app/ponto/tests/test_o214_ponta_pequena.py:393-421` — nove minutos recusados; dia entra no denominador e sai das pendências.
-- `app/ponto/tests/test_atos_he_exigem_acao_na_entrada.py:26-61` — conjunto esperado dos itens e nenhuma chamada da leitura/ato sem permissão.
-- `app/ponto/tests/test_tela_gestao_he_filtros.py:146-207` — opções do retrato, filtros e decisão vigente.
-- `app/ponto/tests/test_tela_gestao_he_calendario.py:602-641` — estados e calendário lidos do serviço.
-- `app/ponto/tests/test_feriado_um_juiz_porta.py:828-834,863-889,900-924` — pontas, minutos, recusa vigente e revogada.
-- `app/core/tests/test_volta_ao_contexto.py:125-150` — lista literal simulada e volta à confirmação.
-- `app/chamados/tests/test_resolver.py:286-289,383-404` — pessoa sem HE, dias e ordem dos casos.
-- `app/chamados/tests/test_resolver_decide.py:337-357,616-663` — teto de 75 consultas constante entre um e nove casos, calendário e atos HE.
-
-escritores:
-
-- `app/ponto/services/he_pendente_lavrado.py:238-258,297-310` — grava e atualiza a foto.
-- `app/ponto/portas/he.py:178-251,254-294,642` — decisão individual, ciência em lote e autorização pelos caminhos existentes.
-- `app/ponto/services/autorizacao_he_periodo.py:249-277,306-357` — prévia transacional e confirmação por DIFF.
-- A fatia altera exclusivamente os leitores nomeados em ARQUIVOS. (app/ponto/services/gestao_he.py:234,397)
-
-leis lidas: LEI-AKITA 1, 2, 5, 9, 10 e 13 (CLAUDE.md:11-46); SELO ANTI-VACUIDADE (.claude/skills/cura-e-selos/SKILL.md:16-17); autorização específica do x_1 emenda app/docs/CORTES.md:2170,2472-2481.
-
-perguntas de lei: 0
-
-PROIBIDO: arquivo fora de ARQUIVOS; mudar conta, minutos, limite, veredito, permissão, ordem ou universo dos atos; alterar motor, porta de escrita, retrato gravado, matriz ou antecipação da próxima pessoa; migration; tocar competência guardada (app/ponto/services/fechamento.py:39); afrouxar selos; commit pela mão do construtor.
-
-ENTREGA: RED evidenciado, GREEN, mutantes, verificador, suite inteira e opus final com APROVA-DIFF. Construir já; pousar somente após `competencia_entregue` confirmar 12/2026 nas três empresas (app/folha/export.py:670-710; aval x_1, item 1d). Se a lista tocar o mesmo arquivo, reaplicar sobre ela.
-
----
-
-### PARTE B
-
-PAPEL: construir
-OBRA: CENTRAL-DE-ACAO-LISTA — GAVETA-E-RESCISAO-2712-0700, item (1b).
-APETITE: 1 fatia, 2 voltas depois da primeira leitura do verificador. Mao unica. Bloqueio na segunda guarda o codigo e volta ao Ronald, sem LACO. (Aval x_1, item 1d.)
-BASE: @H@ = 442d1ab8ed296112d676beeaeb94643c8ef562e7. COPIA: @W@ (HEAD = BASE, limpa).
-CASO-DE-ORIGEM: consulto os créditos das perguntas de uma pessoa na Resolver -> os mesmos dois conjuntos, sem examinar perguntas de toda a empresa. (app/chamados/services/raiox.py:65-176)
-
-ARQUIVOS:
-
-- app/chamados/services/raiox.py
-- app/chamados/tests/test_creditos_perguntas_recorte.py (novo).
-
-decisoes:
-
-- **B-1.** A resposta é o par de conjuntos `(com_resposta, com_pergunta_viva)`. O destino pertencente ao recorte vence o pai; caso contrário, credita-se o pai elegível pela seleção. Perguntas repetidas para o mesmo chamado contam uma vez em cada conjunto. Um chamado pode pertencer aos dois. (app/chamados/services/raiox.py:150-176)
-- **B-2.** Medida anexa, medianas de três voltas, em segundos:
-
-| Universo | Hoje | Duas buscas por lista de IDs | Igualdade |
-|---|---:|---:|---|
-| Todos | 0,687 | 1,183 | Sim, 1298/3857 |
-| Pessoa, 104 casos | 0,559 | 0,042 | Sim, 0/104 |
-| Pessoa, 5 casos | 0,617 | 0,015 | Sim, 1/1 |
-| Pessoa, 1 caso | 0,585 | 0,013 | Sim, 0/0 |
-
-- A sonda mostra que, para 104 casos, a consulta retorna 416 linhas depois de examinar 70.937 perguntas e descartar 30.621 linhas no filtro da junção. A busca por listas melhora os recortes pequenos e piora o universo completo. (sonda.py, hash 4324db24920f28dc, anexo; confirmação independente [nao verificado].)
-- **B-3.** Desenho recomendado: substituir o `OR` entre destino e pai por uma união SQL de PKs candidatos. Uma perna seleciona perguntas pelo destino no `vivo`; a outra, pelo chamado pai no mesmo `vivo`. Cada perna projeta exclusivamente PK e limpa sua própria ordenação. Usar `.union()` e selecionar as perguntas por `pk__in` dessa união. Aplicar os predicados caros uma vez, na consulta externa. Estimativa de 5–10 linhas de produção. (app/chamados/services/raiox.py:71-89,150-176; ganho [nao verificado].)
-- **B-4.** A sonda confirma índices de destino e disputa. A relação do pai também é FK no modelo; seu índice em produção precisa ser confirmado. Provar o plano das duas pernas e da consulta externa. Se o ganho depender de índice novo ou migration, devolver essa necessidade ao Ronald com a medida. (app/chamados/models.py:1991-1997,3022-3026,4311-4317; índice do pai [nao verificado].)
-- **B-5.** Conservar o queryset recebido com seus filtros, anotações, janelas, ordenação, offset e limite. A limpeza de ordenação de B-3 é exclusivamente nas pernas de perguntas. O painel usa `Window` por colaborador e ordenação anotada. (app/chamados/services/painel.py:97-155)
-- **B-6.** Conservar a primeira leitura do conjunto de IDs vivos e a segunda leitura SQL que admite as perguntas. Hoje elas podem observar instantes distintos. Reutilizar uma lista materializada de IDs mudaria esse comportamento sob concorrência, inclusive no universo inicialmente vazio. O desenho recomendado preserva os dois instantes. (app/chamados/services/raiox.py:71-89,161-176)
-- **B-7.** No fio, o queryset de chamados já foi avaliado em objetos, mas `_vivos` é um queryset novo, resultante de `filter`. A conversão final em lista ocorre depois do crédito. Preservar esse fluxo e seu instante de seleção; lista literal não é entrada suportada pela função atual. (app/chamados/services/fio.py:575-600,753-786; app/chamados/services/raiox.py:73)
-- **B-8.** Conservar `q_vivas`, exclusão conjunta de materialização e veredito lavrado `sim`, as cinco colunas projetadas no caminho normal e a chamada única ao juiz `pergunta_respondida`. Com `conferir_vitalidade=True`, conservar a conferência pelo juiz vivo, o ato composto, cargas relacionadas e processamento em lotes. (app/chamados/models.py:4239-4288; app/chamados/services/raiox.py:52-62,85,150-176)
-
-**REDs e contraprovas**
-
-- **B-R1.** Fixture PostgreSQL com 20 perguntas candidatas e pelo menos 2.000 alheias. Capturar SQL e `EXPLAIN ANALYZE`: no caminho normal, teto de duas consultas e 200 linhas examinadas em `PerguntaDisputa`, contando linhas descartadas e multiplicando por loops nos nós de leitura. Provar que o original excede esse teto. Mutante: restaurar o `OR` caro entre as tabelas. O teto de linhas proposto ainda precisa de confirmação na fixture. (app/chamados/services/raiox.py:71-89; app/core/tests/test_selo_performance.py:557-570; [nao verificado].)
-- **B-R2.** Escrever literalmente os dois conjuntos esperados para destinos ausentes, mortos, vivos fora do recorte, pais vivos, ambos vivos, várias perguntas do mesmo chamado e pertencimento simultâneo aos dois conjuntos. Mutantes: inverter prioridade, creditar ambos, multiplicar crédito ou incluir destino fora do recorte. (app/chamados/services/raiox.py:150-176)
-- **B-R3.** Repetir a expectativa com queryset filtrado, vazio, anotado, com janela e com corte ordenado. Incluir destino fora da página e pai dentro. Mutantes: limpar a ordenação do vivo, perder anotação, ampliar o corte ou reconstruir o universo pelo status global. (app/chamados/services/painel.py:97-155; app/chamados/services/raiox.py:71-89)
-- **B-R4.** Casos pela regra: instante e texto válido, instante sem texto, espaços Unicode, texto sem instante, materialização com e sem testemunha, validação pelo ato, vias de encerramento e revogação. Comparar os conjuntos nos dois modos, inclusive uma pergunta admitida pelo superconjunto SQL que o juiz vivo recusa. Mutantes: ler carimbo cru, retirar `q_vivas`, ignorar o ato composto ou retirar a exclusão materializada+VL_SIM. (app/chamados/models.py:4239-4288; app/chamados/juizes.py:1745-1755; app/chamados/services/raiox.py:52-62,150-176)
-- **B-R5.** No banco de teste, alterar controladamente a vitalidade entre as duas leituras e escrever a resposta esperada pela sequência atual, incluindo o universo inicialmente vazio. Mutante: congelar os IDs na primeira leitura e reutilizá-los na segunda. (app/chamados/services/raiox.py:71-89,161-176)
-- B-R1 nasce vermelho. B-R2 a B-R5 preservam o contrato e derrubam os mutantes correspondentes. (CLAUDE.md:25-26,38-46; .claude/skills/cura-e-selos/SKILL.md:16-17)
-
-leitores:
-
-- `app/chamados/services/verbos.py:25-61` — recebe queryset e relógio; usa presença nos dois conjuntos para produzir mapa por chamado e contagens, incluindo atrasados e urgentes. Preserva a multiplicidade da entrada.
-- `app/chamados/services/fio.py:750-786` — consulta vivos do fio, usa pertinência como booleanos e organiza a lista de filhos em partição estável.
-- `app/chamados/management/commands/medir_passivo_slot_celula.py:186-230` — vivos globais, `conferir_vitalidade=True`, transação somente leitura com fotografia repetível; determina dono e imprime por PK.
-- `app/chamados/services/painel.py:135-155,230-232`; `app/chamados/views.py:812-829,945-964,1598-1625` — Central, placar e lentes; contagens, mapas e agrupamentos.
-- `app/chamados/services/resolver.py:39-55` — vivos por pessoa ou gerais, mapa de verbos e casos por chamado.
-- `app/api/views_mensageria.py:406-435,465-482,685,704,1167-1187`; `app/chamados/services/fila.py:53-68,117-141` — Copiloto: grupos, contadores, ordenação, idade máxima e seleção dos primeiros resultados.
-- `app/core/context_processors.py:70-92` — balão do topo, soma Validar+Decidir.
-- `app/chamados/services/na_fila.py:10-26`; `app/colaboradores/services/ficha.py:154-164`; `app/chamados/juizes.py:1804-1826` — contagens por pessoa/empresa, pendências ordenadas e conjuntos de IDs da fila.
-- `app/chamados/views_arquivar.py:128-157`; `app/chamados/views_cobrar.py:78-107`; `app/chamados/management/commands/arquivar_prescritos.py:49-67` — recortes que consomem o mapa para atos, inclusive primeira cobrança por pessoa em ordem de abertura.
-
-**Selos existentes que permanecem intactos**
-
-- `app/core/tests/test_selo_performance.py:19,280,557-570` — teto de 12 consultas. Contagem isolada não detecta a varredura medida.
-- `app/chamados/tests/test_e3_catraca_respondedores.py:517-529` — impede leitura crua do carimbo em raiox.
-- `app/chamados/tests/test_contract_leitores_vitalidade.py:25-34,56-57,345-367` — exclusão conjunta carimbo+veredito autorizada no sítio `creditos_perguntas`.
-- `app/chamados/tests/test_e4c_f5_selo_chamada.py:23-28,134-153,189-194` — uma chamada identificada ao juiz `pergunta_respondida`.
-- `app/chamados/tests/test_selo_defer_json_creditos.py:75-107` — máximo de 60 desserializações JSON para 60 perguntas; prova dos conjuntos com JSON gordo.
-- `app/chamados/tests/test_creditos_perguntas_invariantes.py:28-65,97-108` — prioridade destino/pai e ausência de resposta textual.
-- `app/chamados/tests/test_selo_get_nao_escreve.py:68-108` — placar e fio sem escrita, perguntas stale conservadas.
-- `app/chamados/tests/test_o261e_f5b_juiz_porta.py:232-258` — destino vivo, inclusive registrado ou silenciado, vence pai.
-- `app/chamados/tests/test_e4c_f2_leitura_do_ato.py:607-642` — exige literalmente `IN (SELECT` e duas consultas em `_ancoradas`, outra porta. Nenhum selo literal de `IN` específico de raiox foi localizado.
-- `app/chamados/tests/test_e4c_f5_volta1_leem_o_ato.py:141-152`; `app/chamados/tests/test_e4c_f5_volta2_juizes.py:173-187` — custo do fio com créditos simulados. B-R1 deve usar a função real.
-
-escritores:
-
-- `app/chamados/models.py:143-170,249-280` — transições de estado dos chamados.
-- `app/chamados/models.py:3803-3821,5303-5361` — carimbo, decisões e projeção dos atos.
-- `app/chamados/veredito_lavrado.py:240-289`; `app/chamados/management/commands/lavrar_perguntas_stale.py:54-89` — lavratura do veredito.
-- `app/core/management/commands/lavrar_badge_navbar.py:39-41,72-94` — consome a partição e grava o placar.
-- `creditos_perguntas` permanece leitura. (app/chamados/services/raiox.py:124-138)
-
-leis lidas: LEI-AKITA 1, 2, 5, 9, 10 e 13 (CLAUDE.md:11-46); SELO ANTI-VACUIDADE (.claude/skills/cura-e-selos/SKILL.md:16-17).
-
-perguntas de lei: 0
-
-PROIBIDO: arquivo for
-
-[truncado em 20000 de 21562 caracteres]
-
-## 27/12 07:09 · sessao 8bb7423a91fd · - · - · origem=Ronald (tmux)
-
-**PARTE B.** Recomendo substituir o `OR` entre destino e pai pela união SQL dos PKs candidatos, mantendo `q_vivas`, o filtro de lavra, o juiz de resposta e a confirmação opcional intactos. Estimativa de 5–10 linhas em `app/chamados/services/raiox.py:71-89`. A sonda comprova vantagem das buscas independentes para pessoas, mas essa união ainda precisa ser medida, criticamente no universo completo [não verificado].
-
-Preservar as duas leituras SQL atuais, inclusive seu instante relativo. O queryset do painel usa anotações, janelas e ordenação em `app/chamados/services/painel.py:97-155`. O fio passa queryset em `app/chamados/services/fio.py:755-756`, convertendo o resultado em lista só na linha 783. A função atual não aceita lista pura, pela chamada a `values_list` em `app/chamados/services/raiox.py:73`.
-
-Os três chamadores diretos, seus consumidores transitivos, os escritores relacionados e os riscos de concorrência foram encaminhados ao agente principal com referências lidas na cópia.
-
-## 27/12 07:09 · sessao 8fb0e96af1cf · - · - · origem=Ronald (tmux)
-
-**PARTE B — selos e casos**
-
-- `app/core/tests/test_selo_performance.py:19,280,557-570`: teto de 12 consultas, captura após aquecimento. A magnitude da leitura não está protegida.
-- `app/chamados/tests/test_e3_catraca_respondedores.py:517-529`: raiox deve permanecer fora do censo de leitura crua do carimbo.
-- `app/chamados/tests/test_contract_leitores_vitalidade.py:25-34,56-57,345-367`: permite a exclusão conjunta carimbo + veredito lavrado dentro de `creditos_perguntas`.
-- `app/chamados/tests/test_e4c_f5_selo_chamada.py:23-28,134-153,189-194`: uma chamada identificada a `pergunta_respondida` em `creditos_perguntas`. Preservá-la.
-- `app/chamados/tests/test_selo_defer_json_creditos.py:75-107`: máximo 60 desserializações JSON para 60 perguntas, sets e fixture gorda.
-- `app/chamados/tests/test_creditos_perguntas_invariantes.py:28-65,97-108`: destino ausente/morto credita pai, ambos vivos creditam destino, carimbo sem texto continua cobrança.
-- `app/chamados/tests/test_selo_get_nao_escreve.py:68-108`: placar e fio sem escrita, mantendo 20 perguntas stale.
-- `app/chamados/tests/test_o261e_f5b_juiz_porta.py:232-258`: destino vivo mesmo silenciado/registrado vence pai no universo do painel.
-- `app/chamados/tests/test_e4c_f2_leitura_do_ato.py:607-642`: selo literal `IN (SELECT` e duas consultas em `_ancoradas`. É precedente para o novo RED de forma. Nenhuma asserção literal IN específica de raiox encontrada.
-- `app/chamados/tests/test_e4c_f5_volta1_leem_o_ato.py:141-152` e `test_e4c_f5_volta2_juizes.py:173-187`: custos do fio com crédito mockado, insuficientes para provar esta cura.
-- `app/chamados/services/fio.py:575-597,753-786`: QuerySet pai materializado, `_vivos` novo QuerySet. Lista literal aparece posteriormente. Os doubles de `app/folha/tests/test_os6_botao_do_dia_c2.py:156-169` e `test_os6_botao_do_dia_c5.py:115-133` usam listas e mocks.
-
-Novo teste `app/chamados/tests/test_creditos_perguntas_recorte.py`: igualdade literal dos dois conjuntos, matriz de destino/pai ausente, morto, ambos vivos, destino fora do recorte, múltiplas perguntas, sobreposição dos sets, resposta em branco Unicode, materializada com/sem testemunha, validada pelo ato, queryset filtrado/sliced/anotado, vazio e modo `conferir_vitalidade=True` com divergência ato/projeção e SQL/juiz. Regra em `app/chamados/models.py:4239-4288`, `app/chamados/juizes.py:1745-1755`, `app/chamados/services/raiox.py:51-62,150-175`.
-
-RED de performance deve assegurar candidatos limitados antes da face cara, com fixture de outras pessoas e teto medido de linhas candidatas/examinadas mais teto de consultas. O original já usa duas consultas, portanto teto isolado falha como proteção. Mutante restaura o OR caro no WHERE da face. Casos de igualdade devem ficar verdes no original e derrubar mutantes semânticos. Novo suporte a lista literal, se adotado, nasce vermelho pois o original exige `.values_list` (`raiox.py:73`).
-
-ARQUIVOS sugeridos: `app/chamados/services/raiox.py`, `app/chamados/tests/test_creditos_perguntas_recorte.py`.
-
-## 27/12 07:09 · sessao a6240e88109e · GAVETA-CARREGA-UMA-VEZ-SO · construtor · origem=Code
-
-RESUMO: achado | proximo: Code rodar a suite e os mutantes | onde: app/core/tests/test_smoke_gaveta_carrega_uma_vez.py:71
-
-H-1. Removido o `scrollIntoView`, com comentário explicativo. O clique e a digitação continuam na primeira resposta, antes do settle (`app/core/tests/test_smoke_gaveta_carrega_uma_vez.py:282-301`).
-
-H-2. Igualdade integral da lista de erros, vazia por padrão. Somente o Painel Situacional declara os dois avisos literais (`app/core/tests/test_smoke_gaveta_carrega_uma_vez.py:71,100,197`).
-
-H-3. As imagens de `pf-src` e `LiveCell` compartilham a mesma URL inválida. O navegador pode reutilizar a falha, enquanto o coletor registra cada evento recebido. Isso explica a possibilidade de dois avisos em duas aberturas. A contagem pode variar conforme a reutilização do recurso [nao verificado]. (`app/templates/colaboradores/partials/painel_situacional.html:217,327`, `app/core/tests/smoke_feriado_chromium.js:194-198`).
-
-H-4. O mutante `o_volta_menu`, ao provocar a segunda substituição do calendário, deve derrubar a primeira condição do `confere`, `det.isConnected`. A execução do mutante permanece [nao verificado] (`app/core/tests/test_smoke_gaveta_carrega_uma_vez.py:301`).
-
-RED de x_1. Mutantes descritos para conferência pelo Code — recolocar o scroll antes do clique e restaurar a expectativa de console vazio no Painel Situacional (`app/core/tests/test_smoke_gaveta_carrega_uma_vez.py:288,197`).
-
-DIFF: +8/-4, 12 linhas de alteração, um único arquivo. `git diff --check` limpo.
-
-PENDENTE: suite, navegador e execução dos mutantes [nao verificado]. [nao verificado]
-
-LEI-AKITA: origem=gesto do teste e expectativa de console, testemunha=DOM e console reais, RED=x_1, quem-mais-le=quatro testes nas_cascas, juizes novos=0, padrao=Single Source of Truth (`app/core/tests/test_smoke_gaveta_carrega_uma_vez.py:71-101`).
-
-_7416 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7426 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
