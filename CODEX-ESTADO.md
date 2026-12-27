@@ -1,7 +1,363 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 12:22** · publicado em **27/12/2026 12:24** (UTC-3)
+> Ultima resposta processada: **27/12/2026 12:29** · publicado em **27/12/2026 12:29** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 12:29 · sessao c4ca71ea7b53 · TIPO-ESCALA-EDICAO-SOBRE-TELA-VELHA · construtor · origem=Code
+
+RESUMO: achado | proximo: Code conferir RED, mutantes, ruff e suite | onde: app/escala/services/cadastro_tipo.py:400
+
+Cura e oito testes entregues na cópia. 30 linhas de produto e 129 de teste acrescentadas, com 8 e 1 retiradas, respectivamente. Sintaxe Python conferida. RED, mutantes, ruff e suíte [nao verificado]. [nao verificado]
+
+## Decisões
+
+- **D-1** — Marca SHA-256 da foto normalizada e dos seis campos adicionais. Campo escondido na edição. `cadastro_tipo.py:368`, `wizard_tipo_escala.html:19`.
+- **D-2** — Conferência sob trava, antes da gravação e da exigência de motivo. `cadastro_tipo.py:394-404`.
+- **D-3** — Envio equivalente ao cadastro atual permitido. `cadastro_tipo.py:400`.
+- **D-4** — Ausência de `visto` preserva o comportamento anterior. `cadastro_tipo.py:396`.
+- **D-5** — Recusa com o aviso solicitado, formulário preenchido e caixa Motivo fechada. `views_wizard.py:134-139`, `wizard_tipo_escala.html:206-207`.
+- **D-6** — Reexibição conserva a marca recebida no POST. `views_wizard.py:102`.
+- **D-7** — Trava `select_for_update(no_key=True)`. `cadastro_tipo.py:395`.
+- **D-8** — Remoção dos espaços dos dias de folga. `views_wizard.py:106`.
+
+## RED-CERTO — mutantes a plantar
+
+| Regra | Teste que deve detectar | Antes → depois do plantio | [nao verificado]
+|---|---|---|
+| D-1 | `test_marca_inclui_nome_e_permissao_he`, `test_wizard_views.py:229` | `foto.update(...)` → remover a inclusão dos campos adicionais |
+| D-2 | `test_tela_velha_gaveta` e `test_tela_velha_pagina`, `test_wizard_views.py:222-226` | Conferência em `cadastro_tipo.py:400-401` → remover a conferência. Os testes cobram recusa, preservação do cadastro e da célula de B e ausência de regeneração por A. | [nao verificado]
+| D-3 | `test_clique_duplo`, `test_wizard_views.py:242` | Condição completa → retirar `and marca_cadastro(tipo) != marca_atual` |
+| D-4 | `test_sem_visto_aceita_edicao_legada`, `test_wizard_views.py:252` | `if visto is not None and not criar` → `if not criar` |
+| D-5 | Dois testes de tela velha, `test_wizard_views.py:210-212` | `except (MotivoCargaObrigatorio, TelaVelha)` → `except MotivoCargaObrigatorio`. Em mutante separado, retirar `and not tela_velha` do template. | [nao verificado]
+| D-6 | `test_motivo_preserva_visto_e_permite_corrigir` e reenvio da tela velha, `test_wizard_views.py:261` e `:208-214` | Marca recebida no POST → recalcular `marca_cadastro(tipo)` na recusa |
+| D-7 | `test_edicao_trava_tipo_sem_travar_novo_vinculo`, `test_cadastro_tipo_service.py:15` | `select_for_update(no_key=True)` → `select_for_update()` |
+| D-8 | `test_folgas_legadas_com_espaco`, `test_wizard_views.py:273` | `dia.strip()` → `dia` |
+
+Resultados esperados dos mutantes [nao verificado].
+
+## Outros escritores fora da conferência
+
+- Admin Django — `escala/admin.py:28`, `cadastro_tipo.py:488-491`.
+- Chamado de folga — `chamados/services/limbo_folgas.py:84`.
+- Reclassificação da base — `cadastro_tipo.py:141`.
+- Criação por cópia e derivação — `cadastro_tipo.py:505`, `:547`.
+- Exclusão — `cadastro_tipo.py:529`.
+
+LEI-AKITA: origem=app/escala/services/cadastro_tipo.py:400, testemunha=app/escala/views_wizard.py:102, RED=app/escala/tests/test_wizard_views.py:222-226, quem-mais-le=app/escala/views_wizard.py:244 e app/escala/tests/test_carga_do_tipo.py, juizes novos=0, padrao=Single Source of Truth.
+
+## 27/12 12:28 · sessao ee2d04b464cc · GESTAO-DE-CAMPO-PAGINA-UNICA-F2 · leitura · origem=Code
+
+RESUMO: achado | proximo: volta 2, curar a classe inteira | onde: app/templates/core/partials/_supervisores_script.html:204
+DECISAO: continuar | mesma classe: sim | lei: «Bloqueiam a regressao criada pela volta, o bug provado no caminho da fatia» CLAUDE.md:167-169
+
+## 1. Comparação dos bloqueios
+
+- **B3 — Sim.** B1 conferia uma abertura cuja identidade podia mudar durante a navegação (x_3, `_supervisores_script.html:565,580,630-631`). B3 confere a abertura na falha, mas abertura e série no sucesso. A classe é a mesma: resposta superada ainda manda na gaveta. Também reproduz B2 pela permanência de ações sobre uma fotografia vencida. `_supervisores_script.html:204-215,597-599`.
+- **B4 — Sim.** B2 mantinha Dar disponível depois de a fotografia perder validade (x_3, `_supervisores_script.html:190-208`). B4 restaura Desfazer sem conferir a fotografia que acaba de chegar. A classe é a oferta de uma ação cuja condição deixou de valer. `_supervisores_script.html:579,648-651`.
+
+## 2. Pelo PRINCÍPIO
+
+**B3 bloqueia nas duas ordens.** `CLAUDE.md:166-169`.
+
+- G2 boa → G1 falha: a resposta atrasada desabilita Dar, Tirar e Excluir sobre a fotografia nova. O administrador perde ações válidas. Se a falha antiga for 404, pode até fechar a gaveta atual. `_supervisores_script.html:204-215`.
+- G1 boa, já superada → G2 falha: a primeira resposta é descartada e a segunda apenas informa a falha. Terminado `gravar`, a fotografia antiga volta a ficar operável. `_supervisores_script.html:218-219,599,740-744`.
+- Um novo Dar ou Tirar envia os donos vistos. Se divergirem dos donos atuais, o servidor recusa o lote inteiro. Se coincidirem e o destinatário continuar elegível, a operação pode ser aceita. Não há demonstração de gravação silenciosa de dono errado. `_supervisores_script.html:638-641`, `app/core/views_supervisao_campo.py:165-199`, `app/colaboradores/services/estrutura.py:229-240`.
+
+**B4 bloqueia como regressão da volta 1 e descumprimento de D-5 de x_6.** `CLAUDE.md:167-169`.
+
+- Dar → POST de atribuição → abrir posto → transferir pela mesma porta → voltar → restaurar Desfazer antigo → POST de Desfazer → recusa 409. `_supervisores_script.html:579,638-651`, `_gaveta_posto_script.html:241-264`, `app/core/views_supervisao_campo.py:202-204,253-262`.
+- O servidor confere tanto o último ato quanto o dono atual. O administrador perde a confiança na ação oferecida e precisa refazer o percurso. O novo supervisor conserva o posto. `app/colaboradores/services/estrutura.py:248-262`.
+
+## 3. Decisão pela lei viva
+
+- **Impacto:** o dado fornecido registra 216 postos, 211 sem supervisor e cinco com supervisor. `app/docs/BACKLOG.md:3060`. O aval declara impacto de zero colaboradores e zero minutos de folha. Incidência efetiva dos bloqueios em produção [nao verificado].
+- **Saída existente:** a própria releitura entrega donos, elegibilidade e postos ativos. Os escritores já recusam conflitos. `app/core/views_painel_campo.py:154-168`, `app/colaboradores/services/estrutura.py:212-238`.
+- **DECIDIDO PELA LEI ENTRADA-DE-OBRA (3) e (5): continuar | contestavel.** A cura cabe no controlador existente e preserva o pedido de produto. Resta uma volta autorizada. `CLAUDE.md:270-281`.
+- MENOS-E-MAIS favorece reunir as guardas existentes e usar os dados já lidos. `CLAUDE.md:179-184`.
+
+## 4. Menor cura da classe
+
+**Escolho (a).** A opção (b) deixa a falha antiga fechar a gaveta, alterar o aviso ou tomar o foco. `_supervisores_script.html:204-227`.
+
+Antes, existem três condições distintas:
+
+```javascript
+if (abertura !== numeroAberturaDrawer || pedido !== serieGaveta) return [];
+if (abertura === numeroAberturaDrawer && emCena(contexto) && gavetaSupervisor()) {
+if (contexto && emCena(contexto) && gavetaSupervisor()) {
+```
+
+`_supervisores_script.html:599,204,223`.
+
+Depois, uma única pergunta para a releitura completa, reutilizando os dois números existentes:
+
+```javascript
+const mandaGaveta = (abertura, pedido) =>
+  abertura === numeroAberturaDrawer && pedido === serieGaveta;
+```
+
+Proposta sobre `_supervisores_script.html:528-529,594-599`.
+
+- Cada chamador captura abertura e série na emissão. Sucesso, falha, fechamento, aviso de releitura e foco consultam a mesma pergunta antes de modificar a gaveta. `_supervisores_script.html:195-227,594-624,740-744`.
+- Ao começar a releitura, desabilitar Dar, Tirar, Excluir e Desfazer. A leitura vigente bem-sucedida libera as ações permitidas pela fotografia nova, inclusive o botão Desfazer cujo nó é reaproveitado. `_supervisores_script.html:594-616`, `_supervisor_gaveta.html:10-42`.
+- Publicar o resultado do POST na abertura de origem antes de esperar sua releitura. Assim, uma releitura superada pode perder a autoridade sobre a gaveta sem deixar o aviso preso em «Gravando…». A página continua recebendo o resultado do POST. `_supervisores_script.html:164-184,195-227`.
+
+**G2 boa → G1 falha:** G2 libera os botões. G1 perde a autoridade e não altera nada na gaveta.
+
+**G1 superada → G2 falha:** G1 não libera os botões. G2 apresenta a falha e conserva a trava até nova leitura boa. Proposta sobre `_supervisores_script.html:204-215,594-624,740-744`.
+
+## 5. Desfazer
+
+Conservar o aviso e retirar o Desfazer quando algum posto daquele ato já não tiver o dono esperado. O POST já fornece os IDs em `campos.visto` e o destino em `campos.supervisor`, vazio quando se tira um posto. `_supervisores_script.html:370-372,638-643`.
+
+Guardar esses pares juntamente com o último ato. Conferi-los usando `vistos(fotografia(local))` da leitura que entrou. A comparação abrange todos os postos do ato, inclusive os que não foram visitados. `_supervisores_script.html:19,370,558-568`.
+
+Aplicar a mesma conferência à releitura automática, que atualmente também reaproveita o aviso anterior. Se o botão da página corresponder ao mesmo ato comprovadamente vencido, retirar esse botão também. `_supervisores_script.html:442,579,611-612`.
+
+A fotografia de donos não prova a validade integral do ato quando um posto sai e retorna ao mesmo dono entre leituras. Essa decisão permanece na porta de Desfazer. `app/colaboradores/services/estrutura.py:254-258`.
+
+## 6. Item da fila
+
+**Cabe.** Quando o 404 fechar a gaveta e a página não tiver sido relida, retirar o controle específico de `contexto.origem` antes do fechamento. `devolverFoco` já dispõe do quadro correspondente para receber o foco. `_supervisores_script.html:204-220,332-337,758-764`.
+
+O aviso de F5 permanece como saída para a página cuja leitura falhou. `_supervisores_script.html:190-193`.
+
+## 7. Censo da gaveta
+
+Além dos exemplos B3 e B4, a volta precisa fechar:
+
+- Falha automática vigente, inclusive 404, pelo caminho `relerHistorico`. Hoje ela apenas escreve um aviso. `_supervisores_script.html:740-744`.
+- Aviso, nomes dos postos mudados e foco publicados por `gravar` depois de uma releitura superada. A leitura nova deve assumir a reconciliação. `_supervisores_script.html:199-227`. [nao verificado]
+- Desfazer preservado durante a falha e durante a substituição automática do corpo. `_supervisores_script.html:213,611-612`.
+- Excluir com confirmação pendente enquanto entra outra fotografia. Depois da confirmação, conferir também se o corpo de origem continua vigente e operável. `_supervisores_script.html:374-385`.
+
+As demais portas examinadas já possuem proteção pertinente: abertura inicial e volta pela identidade da casa, atividade e Histórico pela abertura, série própria e seção conectada, página pela série de leitura. `_drawer_generico.html:12-54`, `_supervisores_script.html:230-251,574-585,700-725,752-764`.
+
+Execução das reproduções e contagem definitiva da cura [nao verificado]. A cópia não contém metadados Git para confirmar o HEAD [nao verificado].
+
+## 8. Pedido ao construtor
+
+PAPEL: construir
+OBRA: GESTAO-DE-CAMPO-PAGINA-UNICA-F2, volta 2 de 2
+APETITE: 1 passada, teto de 40 linhas de produção e 110 de teste, somando inclusões e retiradas. [nao verificado]
+BASE: @H@. COPIA: @W@ (HEAD = BASE, limpa)
+CASO-DE-ORIGEM: administrador recebe recusa com duas releituras concorrentes e depois visita um posto transferido → somente a leitura vigente determina as ações disponíveis e o aviso do ato vencido volta sem Desfazer.
+ARQUIVOS: app/templates/core/partials/_supervisores_script.html, app/core/tests/test_smoke_supervisao_campo.py
+
+leitores:
+- Identidade da abertura da casa, app/templates/core/_drawer_generico.html:12-54.
+- Fotografia dos postos e donos, app/templates/core/partials/_supervisores_script.html:19,130-135.
+- Universo da gaveta e resposta 404, app/core/views_painel_campo.py:154-168.
+- Disparo de releitura pela gaveta do posto, app/templates/colaboradores/partials/_gaveta_posto_script.html:188,267-271.
+
+escritores:
+- Gravar, relerSupervisor, montarSupervisor e carregarSupervisor, app/templates/core/partials/_supervisores_script.html:160-227,558-624.
+- Aviso, Desfazer e confirmação de Excluir, app/templates/core/partials/_supervisores_script.html:139-148,374-385,638-651.
+- Portas existentes de atribuição, retirada e Desfazer, app/core/views_supervisao_campo.py:189-204,253-262.
+
+decisoes:
+- D-1. Unificar a autoridade da releitura pela abertura capturada e série existente. Consultá-la em todos os caminhos que modificam a gaveta, app/templates/core/partials/_supervisores_script.html:204-227,594-624,740-744.
+- D-2. Travar os quatro escritores no início da releitura e soltar somente após leitura vigente boa. Tratar também a confirmação pendente de Excluir, app/templates/core/partials/_supervisores_script.html:213,374-385,638-645.
+- D-3. Preservar o resultado do POST e atribuir aviso de mudança, falha e foco à releitura vigente. Tratar 404 também pela releitura automática, app/templates/core/partials/_supervisores_script.html:195-227,740-744.
+- D-4. Conservar o texto do aviso e retirar o Desfazer cujo posto mudou de dono, inclusive na releitura automática. Usar os pares de posto e dono esperado do ato e a fotografia existente, app/templates/core/partials/_supervisores_script.html:370,579,611-612,638-651.
+- D-5. No fechamento por 404 com página velha, devolver foco ao quadro, app/templates/core/partials/_supervisores_script.html:206-220,332-337.
+- D-6. Orçamento estimado de produção em 40 linhas, com prioridade para as guardas compartilhadas e reaproveitamento das provas existentes. Diff efetivo [nao verificado]. Ultrapassado o teto, aplicar CLAUDE.md:277-281.
+
+RED:
+- R-1. G2 boa, G1 falha depois. Cobrar ações válidas, aviso e foco preservados. Plantar a guarda de falha somente por abertura, app/core/tests/test_smoke_supervisao_campo.py:1260-1310.
+- R-2. G1 boa superada, G2 falha. Cobrar nenhum segundo POST, inclusive Excluir, e recuperação por leitura boa. Plantar a trava somente no tratamento da falha de gravar, app/core/tests/test_smoke_supervisao_campo.py:1260-1310.
+- R-3. Dar dois postos, visitar um deles e transferir um posto do ato antes da volta. Cobrar texto preservado e Desfazer indisponível. Plantar a restauração integral do aviso, app/core/tests/test_smoke_supervisao_campo.py:921-945.
+- R-4. Preservar Desfazer quando os donos do ato permanecem iguais e invalidá-lo também por releitura automática. Plantar a conferência exclusiva na volta do posto, app/core/tests/test_smoke_supervisao_campo.py:921-945,1312-1348.
+- R-5. Página falha e gaveta devolve 404. Cobrar foco no quadro. Plantar a devolução ao controle da linha velha, app/core/tests/test_smoke_supervisao_campo.py:1260-1310.
+- R-6. Preservar as provas B1/B2 e de atividade atrasada nas duas cascas, app/core/tests/test_smoke_supervisao_campo.py:1164-1202,1664-1708.
+
+perguntas de lei: 0
+
+PROIBIDO: arquivo fora de ARQUIVOS, mecanismo novo, rota, campo persistente, migration, escritor novo, segunda conta, CSS novo, alteração da gaveta compartilhada, espera fixa, afrouxar provas existentes, executar suite ou navegador nesta construção, gravar produção ou criar commit. Import novo vai no topo do arquivo. [nao verificado]
+
+ENTREGA: RED e mutantes com trecho literal antes e depois, contagem do diff dentro dos dois tetos, consumidores conferidos, regressões preservadas, resultado e referências no r.md, seguido de verificação final pela sessão. LEI-AKITA com juízes novos=0 e padrão=Single Source of Truth. `CLAUDE.md:175-178,277-281`.
+
+## 27/12 12:28 · sessao 5d85501a675a · - · - · origem=Ronald (tmux)
+
+RESUMO: achado | proximo: volta 2, curar a classe inteira | onde: app/templates/core/partials/_supervisores_script.html:204
+DECISAO: continuar | mesma classe: sim | lei: CLAUDE.md:166-169,231-234,277-281
+
+## 1. Comparação das classes
+
+- **B3: sim.** B1: «A identidade da abertura é mutável». B3: «A guarda de série protege a resposta bem-sucedida, enquanto o tratamento da falha verifica somente a abertura». É a mesma concorrência, agora dentro de uma abertura. Também reproduz a consequência de B2, deixando ações antigas operáveis. app/templates/core/partials/_supervisores_script.html:204-215,594-599,742-744
+- **B4: sim, pela classe de B2.** B2: «Recusa deixa uma gaveta inválida operável». B4: «A volta ressuscita um Desfazer vencido». Nos dois casos, a ação oferecida perdeu sua validade perante o servidor. app/templates/core/partials/_supervisores_script.html:579,648-651; app/colaboradores/services/estrutura.py:237-258
+
+## 2. Bloqueiam pelo PRINCIPIO
+
+**B3 bloqueia.**
+
+- POST do posto fica preso → admin abre supervisor → Dar recebe 409 → começa G1 → POST do posto termina → `postos:mudaram` dispara G2. app/templates/colaboradores/partials/_gaveta_posto_script.html:167-188,267-271; app/templates/core/partials/_supervisores_script.html:195-199,767-774
+- G2 boa seguida de G1 falha inutiliza os botões da fotografia nova. Na ordem inversa, G1 superada seguida de G2 falha deixa a fotografia antiga operável. app/templates/core/partials/_supervisores_script.html:213,599,611-616,743
+- Um segundo POST com dono divergente recebe 409 integral. Se os donos e demais condições ainda conferirem, o ato pedido pode ser gravado. Não há prova de sobrescrita indevida do dono. O admin perde a possibilidade de trabalhar com uma fotografia confiável. app/core/views_supervisao_campo.py:253-262; app/colaboradores/services/estrutura.py:209-245
+- Bloqueia por regressão da volta e descumprimento da recuperação exigida na fatia. CLAUDE.md:166-169
+
+**B4 bloqueia.**
+
+- Dar → entrar no posto → transferir pela mesma porta de supervisão → voltar → restaurar o aviso antigo inteiro → clicar Desfazer. app/templates/colaboradores/partials/_gaveta_posto_script.html:241-264; app/templates/core/partials/_supervisores_script.html:579,642-651
+- O servidor compara o último ato e o dono atual de cada posto. Recusa integralmente o Desfazer vencido. O novo supervisor conserva seus postos, mas o admin recebe uma ação inválida. app/colaboradores/services/estrutura.py:248-258; app/core/views_supervisao_campo.py:202-204,258-262
+- Bloqueia por regressão introduzida na volta 1 e descumprimento de D-5 fornecido em x_6. CLAUDE.md:166-169
+
+## 3. Decisão pela lei viva
+
+**Continuar a última volta.**
+
+- ENTRADA (2): o corte fornecido declara 0 colaboradores, 0 minutos e nenhuma competência afetada, com pedido explícito de produto. O universo registrado é de 216 postos, 211 sem supervisor. Ocorrências desses defeitos em produção [nao verificado]. app/docs/BACKLOG.md:3060
+- ENTRADA (3) e MENOS-E-MAIS: corrigir a pergunta de validade no controlador existente resolve a classe dentro da própria gaveta. CLAUDE.md:179-184,270-272
+- ENTRADA (5): resta uma volta. A intervenção proposta é estimada dentro de 40 linhas de produção e 110 de teste. Contagem efetiva [nao verificado]. CLAUDE.md:231-234,277-281 [nao verificado]
+
+## 4. Menor cura
+
+**Escolho (a).** A opção (b) ainda permite que uma falha superada escreva aviso, feche a gaveta ou roube foco. app/templates/core/partials/_supervisores_script.html:204-227,740-744
+
+Antes — app/templates/core/partials/_supervisores_script.html:599:
+
+```js
+if (abertura !== numeroAberturaDrawer || pedido !== serieGaveta) return [];
+```
+
+Antes — app/templates/core/partials/_supervisores_script.html:204:
+
+```js
+if (abertura === numeroAberturaDrawer && emCena(contexto) && gavetaSupervisor()) {
+```
+
+Depois, proposta para esses sítios e para o chamador automático:
+
+```js
+const manda = (abertura, pedido) =>
+  abertura === numeroAberturaDrawer && pedido === serieGaveta;
+```
+
+```js
+if (!manda(abertura, pedido)) return [];
+```
+
+```js
+if (manda(abertura, pedido) && gavetaSupervisor()) {
+```
+
+Os dois chamadores capturam a série do pedido que iniciaram. A releitura trava Dar, Tirar, Excluir e Desfazer antes do GET. Somente a montagem boa vigente libera essas ações. O resultado do POST entra no aviso antes da releitura, e os complementos e o foco dependem da mesma guarda. app/templates/core/partials/_supervisores_script.html:195-227,594-624,740-744
+
+- G2 boa → G1 falha: permanece a fotografia boa, operável, sem aviso atrasado.
+- G1 boa superada → G2 falha: permanece a fotografia antiga, travada, com aviso de recuperação até leitura boa.
+
+Comportamento proposto, execução [nao verificado].
+
+## 5. Desfazer
+
+Guardar o aviso, incluindo Desfazer enquanto válido. Quando algum posto do ato desaparecer ou apresentar dono diferente do resultado do ato, conservar somente o texto e limpar o identificador do Desfazer. app/templates/core/partials/_supervisores_script.html:139-148,370,561-579
+
+Os IDs vêm de `campos.visto`. O dono esperado é o destinatário de Dar ou vazio em Tirar. Comparar com `vistos(fotografia(local))`, já alimentado pelos donos do servidor. Vale também na releitura sem visitar posto. app/templates/core/partials/_supervisores_script.html:370,638-643; app/templates/core/partials/_supervisores_moldes_postos.html:1-2
+
+Uma mudança de dono seguida de retorno ao mesmo dono entre duas leituras continua sendo julgada pela trilha do servidor. app/colaboradores/services/estrutura.py:254-258
+
+## 6. Fila de x_4
+
+**Não cabe a recuperação integral da página.** Sem fotografia válida, a saída existente é F5. Cabe evitar o foco na linha comprovadamente extinta, devolvendo-o ao quadro no fechamento por 404 quando a página falhou. app/templates/core/partials/_supervisores_script.html:186-222,332-337
+
+## 7. Outros caminhos da classe
+
+- **Desfazer durante releitura falha:** a trava atual omite esse botão e o aviso antigo é transplantado na leitura seguinte. app/templates/core/partials/_supervisores_script.html:213,610-612,642-643
+- **404 na releitura automática:** hoje apenas apresenta aviso. Deve aplicar o encerramento da gaveta extinta quando vigente. app/templates/core/partials/_supervisores_script.html:740-744
+- **Excluir com confirmação pendente:** a releitura pode começar ou substituir a fotografia enquanto a confirmação está aberta. Conferir abertura, série, conexão da linha e trava após a confirmação, antes do POST. app/templates/core/partials/_supervisores_script.html:374-385
+- **Aviso e foco tardios de gravar:** também precisam da guarda da releitura. app/templates/core/partials/_supervisores_script.html:223-227
+- A abertura inicial e a troca parcial do dia já protegem sucesso e falha pela identidade pertinente. app/templates/core/_drawer_generico.html:25-53; app/templates/core/partials/_supervisores_script.html:700-725
+
+Hash independente, contrato x_2 integral e execução dos testes [nao verificado]. [nao verificado]
+
+## 8. Pedido do construtor
+
+PAPEL: construir
+OBRA: GESTAO-DE-CAMPO-PAGINA-UNICA-F2, volta 2 de 2
+APETITE: uma passada, teto 40 linhas de produção e 110 de teste, somando inclusões e retiradas. [nao verificado]
+BASE: @H@. COPIA: @W@ (HEAD = BASE, limpa)
+
+CASO-DE-ORIGEM: Admin recebe recusa com duas releituras concorrentes → somente a vigente governa a gaveta → visita posto e volta com Desfazer válido apenas enquanto os donos conferem.
+
+ARQUIVOS: app/templates/core/partials/_supervisores_script.html, app/core/tests/test_smoke_supervisao_campo.py
+
+leitores:
+- Porta da gaveta e fotografia dos donos. app/core/views_painel_campo.py:154-168
+- Releitura automática e evento do posto. app/templates/core/partials/_supervisores_script.html:736-774
+- Abertura da casa. app/templates/core/_drawer_generico.html:12-53
+
+escritores:
+- Gravar, releitura e montagem da gaveta. app/templates/core/partials/_supervisores_script.html:160-227,558-624
+- Excluir após confirmação. app/templates/core/partials/_supervisores_script.html:374-385
+- Escritor soberano e recusa integral. app/colaboradores/services/estrutura.py:194-262
+
+decisoes:
+- D-1. Uma guarda de abertura e série rege sucesso, falha, fechamento, aviso e foco das releituras. app/templates/core/partials/_supervisores_script.html:204-227,594-624,740-744
+- D-2. Travar os quatro escritores da gaveta no começo da releitura, liberando-os somente pela montagem boa vigente. app/templates/core/partials/_supervisores_script.html:213,611-616
+- D-3. Conservar texto e Desfazer válido, invalidando o botão por comparação dos postos do ato com os donos relidos, na volta e na releitura comum. app/templates/core/partials/_supervisores_script.html:561-579,610-612,648
+- D-4. Aplicar a mesma guarda à confirmação pendente de Excluir e ao 404 automático. app/templates/core/partials/_supervisores_script.html:383-385,742-744
+- D-5. Em 404 com página velha, devolver foco ao quadro e conservar aviso de F5. app/templates/core/partials/_supervisores_script.html:186-222,332-337
+
+RED:
+- R-1. B3, G2 boa seguida de G1 falha, inclusive 404. Defeito plantado: conferir somente abertura na falha. Cobrar botões, aviso e foco vigentes. app/core/tests/test_smoke_supervisao_campo.py:1260
+- R-2. B3, G1 boa superada seguida de G2 falha. Defeito plantado: omitir trava inicial ou liberar por resposta superada. Cobrar nenhum segundo POST e recuperação por nova leitura boa. app/core/tests/test_smoke_supervisao_campo.py:1260
+- R-3. B4, transferir um dos postos do ato durante a visita e voltar. Defeito plantado: restaurar aviso integral sem conferir donos. Cobrar texto preservado, Desfazer vencido ausente e Desfazer válido preservado. app/core/tests/test_smoke_supervisao_campo.py:921-945
+- R-4. Releitura automática com mudança de dono, 404 vigente e confirmação pendente de Excluir. Defeitos plantados: ignorar validade na releitura comum, omitir encerramento por 404 e aceitar confirmação superada. app/core/tests/test_smoke_supervisao_campo.py:1489,1260
+
+perguntas de lei: 0
+
+PROIBIDO: terceira volta, mecanismo novo, rota, campo, migration, juiz, escritor, consulta ou segunda conta de equipe, alteração da gaveta do posto compartilhada, enfraquecer testes ou ultrapassar o teto. [nao verificado]
+
+ENTREGA: r.md com RESUMO, decisões comprovadas por arquivo:linha, RED na BASE, trecho literal antes e depois de cada defeito plantado, consumidores, contagem do diff, pendências verificáveis e LEI-AKITA com juizes novos=0 e padrao=Single Source of Truth.
+
+## 27/12 12:28 · sessao 49ece109437d · CENTRAL-DE-ACAO-LISTA-F3 · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 6 | commit fd741f3723663e7475aa75b8586505c6b940bb6a | proximo: bloco 2 de 4 | onde: app/chamados/services/lista_resolver_lavrada.py:494
+
+## BLOQUEIOS
+
+Nenhum novo pelo PRINCÍPIO. A cura do B6 preserva a tentativa após o fracasso da publicação. `CLAUDE.md:166-170`, `app/chamados/services/lista_resolver_lavrada.py:494-526`.
+
+## FILA
+
+1. **Bloco 1:** prova da chave negativa e perda da advisory na mesma sessão. `app/chamados/services/lista_resolver_lavrada.py:53-61`.
+2. **Blocos 2–3:** logger do produtor dentro de um `except` exterior. `app/core/observ.py:73-82`.
+3. **Bloco 4:** diagnóstico quando o orçamento acaba. `app/chamados/services/lista_resolver_lavrada.py:528-538`.
+4. **F2/F3:** vinculação automática da prova de idempotência da baixa. `app/core/contratos_estruturais.py:505-510`.
+5. **Bloco 4/F4:** garantir que falhas anteriores à reconstrução deixem de impedir a leitura da tabela recuperada. `app/chamados/services/lista_resolver_lavrada.py:334-341`, `app/docs/CORTES.md:2480-2481`.
+6. **Bloco 1:** prova de mudança efetivamente gravada entre reserva e fotografia, seguida de recuperação após interrupção. `app/chamados/tests/test_avisos_resolver.py:309-370,466-482`.
+
+## RESPOSTAS
+
+**1. B6 curado na classe, após reserva concluída.** `app/chamados/services/lista_resolver_lavrada.py:443-457,494-526`.
+
+- Orçamento esgotado: tentativa preservada, doente isolado até a quinta corrida e saudável confirmado na sexta.
+- Conexão perdida: reserva confirmada sobrevive; perda anterior ao commit da reserva deixa zero tentativas. [nao verificado]
+- Linha lavrada presa: mesmo tratamento do orçamento esgotado. Linha do próprio aviso presa é pulada imediatamente, sem consumir tentativa.
+- Erro de fonte: tentativa preservada; saudável pode avançar na corrida seguinte, havendo saldo e fonte disponível.
+
+**2. Atomicidade:** publicação e confirmação continuam no mesmo commit. Morte entre transações conserva a tentativa; a quinta reserva pode deixar `falha`. A advisory serializa consumidores do mesmo schema. Aviso novo da mesma pessoa conserva identidade própria e pode provocar outra publicação legítima. Uma linha de aviso permanentemente travada pode permanecer pendente. `app/chamados/services/lista_resolver_lavrada.py:33-75,443-457,494-514`.
+
+**3. Fotografia:** mudança confirmada antes da aquisição da nova fotografia fica visível à fonte. Mudança posterior fica coberta pelo aviso próprio, desde que o produtor o emita. A baixa alcança somente os IDs reservados. `app/chamados/services/lista_resolver_lavrada.py:277-285,494-514`. Produtores dos blocos 2–3 [nao verificado].
+
+**4. Reconstrução:** sucesso zera tentativas. `reconstruir_lista_resolver --apply` continua recuperando a projeção, porém conserva os avisos em `falha`, inclusive suas tentativas. A reabertura automática ainda não existe. Saldo da fila 5. `app/chamados/services/lista_resolver_lavrada.py:334-344,444-457,511-512`.
+
+**5. Simulação:** continua sem gravar no banco. As fotografias são `READ ONLY`, e reserva, persistência, baixa e purga dependem de `aplicar`. `app/chamados/services/lista_resolver_lavrada.py:277-288,309-316,499-512,527-530`.
+
+**6. B1 a B5:** curas preservadas por inspeção estática. Relógio atualizado, alcance dos retratos, conferência da sessão, orçamento SQL e independência dos schemas permanecem cobertos. `app/chamados/services/lista_resolver_lavrada.py:53-61,255-288,427-433,494-526`, `app/chamados/tests/test_avisos_resolver.py:200-247`. Nenhuma regressão nova demonstrada. [nao verificado]
+
+**7. Testes:** mordida esperada por inspeção estática. [nao verificado]
+
+- R1: tentativa sobrevive ao timeout e saudável avança na sexta corrida. `app/chamados/tests/test_avisos_resolver.py:430-464`.
+- R2: perda real da sessão antes e depois da reserva, com estados distintos. `app/chamados/tests/test_avisos_resolver.py:309-370`.
+- R3: aviso livre confirmado enquanto outro permanece travado. `app/chamados/tests/test_avisos_resolver.py:372-399`.
+- R4: contagem progressiva, quinta falha, zeragem no sucesso e simulação intacta. `app/chamados/tests/test_avisos_resolver.py:90-108,162-183`.
+- R5: restauração do timeout na mesma conexão. `app/chamados/tests/test_avisos_resolver.py:446-458`.
+- R6: corte temporal anterior à seleção e confirmação pelo relógio atualizado. `app/chamados/tests/test_avisos_resolver.py:466-482`.
+
+## NAO VERIFICADO
+
+Identidade Git independente da cópia, execução dos REDs, defeitos plantados, suíte, duração efetiva, dados de produção e portões do pouso. [nao verificado] [nao verificado]
 
 ## 27/12 12:22 · sessao d0096ac17d39 · SMOKE-NAVEGADOR-NAO-FECHA-SALDO · construtor · origem=Code
 
@@ -1021,816 +1377,4 @@ Nenhuma identificada nas regras conferidas. O corte Ronald vale como ordem nos s
 - Os dois cortes de 27/12 às 11:35 e 11:55 foram conferidos pelos anexos fornecidos; seus registros na cópia não foram localizados. [nao verificado]
 - Falhas do lançador, estado atual da VM, ensaio, selos, TXT e pousos efetivamente realizados. [nao verificado]
 
-## 27/12 11:53 · sessao bebb57c91196 · - · - · origem=Ronald (tmux)
-
-RESUMO: vermelho | divergencias 2 | observacoes 4 | proximo: corrigir e reconferir antes de armar | onde: x_5_lancador_uma_vez.txt:17-26
-ITENS: 1 verde | 2 vermelho | 3 vermelho | 4 verde [nao verificado]
-
-**DIVERGENCIA**
-
-1. **Ponto 1 de x_4 — ainda vivo na precedência.** O aval manda a bateria que «só estiver pronta» esperar. Um lançador anteriormente armado, ainda esperando, impede a janela e pode largar sua bateria depois de cumprido o item (1). A menor correção é desarmar os lançadores de produto que ainda não iniciaram a bateria, preservando os já iniciados e seus pousos. x_1_aval.txt:5-6; x_5_lancador_uma_vez.txt:17-20; x_7_travas_da_bateria.txt:24-30.
-2. **Ponto 4 de x_4 — parcialmente resolvido.** O ensaio é reconferido e a hora vem por último. Ainda existe intervalo até gravar a abertura. A sombra pode perder o verde nesse intervalo. A suite também pode largar depois das 20:30, pois a montagem ocorre após a guarda. Menor correção: efetivar a abertura junto da largada da suite, com o ensaio protegido e a hora conferida nesse ato. x_5_lancador_uma_vez.txt:19,25-34; bin/sombra.sh:429-431,545-568; app/docs/CORTES.md:2305.
-
-**OBSERVACAO**
-
-1. **Ponto 2 de x_4:** a corrida permanece no mecanismo. Dois reservadores podem passar por `reservada` e o segundo apagar a reserva do primeiro antes do `set -C`. A conduta de tentativas sucessivas evita esse cenário. x_5_lancador_uma_vez.txt:21-23.
-2. **Ponto 3 de x_4: resolvido.** A reserva deixou de acompanhar a espera pelas duas obras. x_5_lancador_uma_vez.txt:18-23.
-3. **Ponto 5 de x_4: resolvido pela conduta informada.** A sessão deve aguardar o pouso devido mesmo no intervalo sem processo vivo. x_1_aval.txt:5; x_5_lancador_uma_vez.txt:17-19. [nao verificado]
-4. Ainda existe espera indefinida pelo recibo dos selos, anterior à reserva. Contraria a descrição de tentativa única, sem contrariar diretamente o aval. x_5_lancador_uma_vez.txt:7.
-
-**NAO VERIFICADO**
-
-- Abertura com obra ainda contando: recusada para registros corretos de `item1.txt`. A correspondência desses registros com o estado real permanece [nao verificado]. x_5_lancador_uma_vez.txt:10-13.
-- Abertura sobre produto: recusada para os processos reconhecidos pela expressão de busca. Os argumentos dos lançadores reais permanecem [nao verificado]. x_5_lancador_uma_vez.txt:17-19.
-- Atualização do PROXIMO, cadeia reg9, encerramento da janela e cumprimento efetivo do Pronto. [nao verificado]
-
-## 27/12 11:52 · sessao 8d827b2a9ae9 · SMOKE-NAVEGADOR-NAO-FECHA-SALDO · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir RED-CERTO, mutantes e suite | onde: app/core/tests/test_smoke_resolver_portas.py:138
-
-**Decisões executadas**
-
-- D-1. `self.addCleanup(invalidar_cache)` registrado antes da criação do tipo. `app/ponto/tests/test_o10d_troca_na_tela.py:285`
-- D-2. Ambas as classes limpam o cache em cada `setUp`, preservando suas asserções. `app/ponto/tests/test_catalogo_ausencias.py:30` e `:51`
-- D-3. Limite de 1,5 s, com comentário sobre o filho de 2,5 s. `app/core/tests/test_smoke_feriado_chromium_encerramento.py:180`
-- D-4. Folga de abertura de 30 s, orçamento da página de 18 s e asserção incluindo os 4 s de observação. `app/core/tests/test_smoke_resolver_portas.py:83`, `:109` e `:138`
-- D-5. Nenhuma espera adicional introduzida. `app/core/tests/smoke_processo.py:66` e `app/core/tests/test_smoke_resolver_portas.py:109`. Duração real [nao verificado].
-
-**Mutantes para o Code**
-
-R-1. Retirar conjuntamente as três limpezas.
-
-```diff
--        self.addCleanup(invalidar_cache)
-         TipoAusencia.objects.create(codigo='troca_de_plantao', nome='Troca de plantão', efeito='abona')
-```
-
-`app/ponto/tests/test_o10d_troca_na_tela.py:285`
-
-Retirar de ambas as classes:
-
-```diff
--    def setUp(self):
--        CAT.invalidar_cache()
-```
-
-`app/ponto/tests/test_catalogo_ausencias.py:30` e `:51`
-
-Executar `Recusas.test_R02` seguido do catálogo, no mesmo processo. Os três RED esperados são os testes das linhas `:42`, `:54` e `:62` do catálogo. Reprodução [nao verificado]. [nao verificado]
-
-R-2. Plantar em `app/core/tests/smoke_processo.py:49`:
-
-```diff
--    alarme = Timer(limite_s, encerra_grupo)
-+    alarme = Timer(limite_s, expirou.set)
-```
-
-O alarme registra a expiração sem matar o filho durante a saída do contexto. Selo esperado: `test_prazo_cobre_saida_do_contexto_quando_entrada_falha`, na asserção de 1,5 s. `app/core/tests/test_smoke_feriado_chromium_encerramento.py:181`. RED [nao verificado].
-
-R-3. Plantar em `app/core/tests/test_smoke_resolver_portas.py:82`:
-
-```diff
--FOLGA_VEREDITO_S = 10
-+FOLGA_VEREDITO_S = 0
-```
-
-O tempo da página mais a observação alcançaria pelo menos 22 s. Selo esperado: `test_etapa_sem_fim_devolve_prazo_da_etapa_antes_da_porta`, na nova asserção da linha `:138`. RED [nao verificado].
-
-**Conferência**
-
-- Diff de 4 arquivos de teste, 13 inserções e 2 remoções. Total de 15 linhas alteradas, dentro do teto de 45. [nao verificado]
-- `git diff --check` passou. [nao verificado]
-- Suite, execução dos mutantes e abertura retardada em 12 s [nao verificado]. Certificação pendente pelo Code e opus. [nao verificado]
-
-LEI-AKITA: origem=app/ponto/tests/test_o10d_troca_na_tela.py:285 + app/core/tests/test_smoke_feriado_chromium_encerramento.py:181 + app/core/tests/test_smoke_resolver_portas.py:109, testemunha=app/ponto/catalogo/ausencias.py:263 + app/core/tests/smoke_processo.py:49 + app/core/tests/test_smoke_chromium.py:146, RED=R-1/R-2/R-3 [nao verificado], quem-mais-le=app/ponto/tests/test_catalogo_ausencias.py:23 e :48 + app/core/tests/test_smoke_resolver_portas.py:187, juizes novos=0, padrao=n/a (instrumento)
-
-## 27/12 11:52 · sessao e113b45f7174 · GESTAO-DE-CAMPO-PAGINA-UNICA-F2 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar RED-CERTO, mutantes, recorte e suite | onde: app/templates/core/partials/_supervisores_script.html:514
-
-Construção entregue na cópia indicada, sobre `45d8f85dda2345073afcaaf95041f1156019f21a`.
-
-**Diff: 1.346 linhas, das quais 695 de testes.** Dentro do apetite de aproximadamente 1.550 linhas, com até 720 de testes. [nao verificado]
-
-O verde refere-se à construção e à conferência estática. A certificação funcional permanece com o Code e o opus verificador. [nao verificado]
-
-## 1. Decisões implementadas
-
-| Decisão | Implementação |
-|---|---|
-| D-1 | Leitura GET da gaveta completa e molde compartilhado. `app/core/views_painel_campo.py:154` |
-| D-2 | Dois quadros, destinatário condicionado, Dar e Tirar. `app/templates/core/partials/_supervisores_quadros.html:27,56,67` |
-| D-3 | Controlador da gaveta, prévia, seleção, gravação e retorno. `app/templates/core/partials/_supervisores_script.html:514` |
-| D-4 | Provas de navegador, regressões e lápide. `app/core/tests/test_smoke_supervisao_campo.py:870`, `app/docs/LAPIDES.md:1064` |
-| D-5 | Uma única construção na mesma cópia, HEAD preservado. |
-| D-6 | Sessão, GET, `never_cache`, `gerir_usuarios`, 403 e 404. `app/core/views_painel_campo.py:151` |
-| D-7 | Fotografia pelos leitores existentes e acumulador compartilhado. `app/core/views_painel_campo.py:157`, `app/templates/core/partials/_supervisores_script.html:20` |
-| D-8 | POST com donos vistos, conta vista na exclusão e ato original. `app/templates/core/partials/_supervisores_script.html:352,356,625` |
-| D-9 | Volta ao supervisor com releitura e consumo da atualização pendente. `app/templates/colaboradores/partials/_gaveta_posto_script.html:13` |
-| D-10 | Troca parcial do dia a dia. `app/templates/core/partials/_supervisores_script.html:703` |
-| D-11 | Identidade da abertura e série da releitura. `app/templates/core/partials/_supervisores_script.html:510,580,680` |
-| D-12 | Censo e retirada dos ramos do terceiro quadro. `app/docs/LAPIDES.md:1064` |
-| D-13 | Endereços, duas cascas, diálogo e Histórico preservados. `app/core/tests/test_smoke_painel_campo.py:128`, `app/core/tests/test_smoke_supervisao_campo.py:663` |
-| D-14 | Foco na abertura, retorno do posto e fechamento. `app/templates/core/partials/_supervisores_script.html:556,733` |
-| D-15 | Motivo proveniente de `supervisores`, pelo juiz existente. `app/core/views_painel_campo.py:158`, `app/core/views_supervisao_campo.py:89` |
-| D-16 | Lista de supervisores e controlador compartilhado do posto preservados. `app/core/views_supervisao_campo.py:134`, `app/templates/colaboradores/postos.html:61` |
-| D-17 | Recusa dentro da gaveta, nomes alterados e reconciliação das marcas. `app/templates/core/partials/_supervisores_script.html:126,156` |
-| D-18 | Lápide registrada. `app/docs/LAPIDES.md:1064` |
-| D-19 | Identidade da abertura substitui `aberta`. `app/templates/colaboradores/partials/_gaveta_posto_script.html:10` |
-| D-20 | Gravação encerrada fora de cena dispara atualização. `app/templates/colaboradores/partials/_gaveta_posto_script.html:188,267` |
-| D-21 | Guarda da busca antes do pedido e na resposta. `app/templates/colaboradores/partials/_gaveta_posto_script.html:90` |
-| D-22 | Releitura usa valores submetidos e conserva o formulário vivo. `app/templates/core/partials/_supervisores_script.html:680,722` |
-| D-23 | Falha automática conserva conteúdo e apresenta aviso. `app/templates/core/partials/_supervisores_script.html:695` |
-| D-24 | Gaveta genérica da casa preservada. `app/templates/core/_drawer_generico.html:12` |
-
-## 2. Matriz de estados e provas
-
-Referências de testes abreviadas nesta tabela: [nao verificado]
-
-- **S** = `app/core/tests/test_smoke_supervisao_campo.py`
-- **P** = `app/core/tests/test_smoke_gaveta_do_posto.py`
-- **T** = `app/core/tests/test_supervisao_campo.py`
-
-| Estado ou ação | Prova escrita |
-|---|---|
-| Abrir pelo nome | S:870 |
-| Abrir pela última atividade | `app/core/tests/test_smoke_painel_campo.py:128` |
-| Abrir pelo supervisor de um posto | Molde e controlador em `app/templates/core/partials/_supervisores_moldes_postos.html:4` e `_supervisores_script.html:385`. Prova específica do clique [nao verificado] |
-| Marcar e desmarcar posto | S:848 |
-| Marcar praça e projetar carga | S:870 |
-| Trocar Sem supervisor/De outro | S:1241 |
-| Buscar e conservar somente marcas visíveis | S:1192,1622 |
-| Dar e reler carga | S:870 |
-| Tirar e desfazer | S:1241 |
-| Recusa 409 e conservação das marcas válidas | S:1192 |
-| Trocar dia sem perder prévia e marcas | S:1192 |
-| Ir ao posto | S:870 |
-| Pôr gente e conservar Voltar | S:1563 |
-| Tirar gente e conservar Voltar | S:1593 |
-| Voltar com releitura e foco no posto | S:870,1563,1593 |
-| Excluir, cancelar, confirmar e restaurar foco | S:777,1542 |
-| Fechar durante a carga | S:1140 |
-| Abrir B e liberar resposta de A | S:1140,1160 |
-| Fechar durante POST | P:280, S:1039 |
-| Histórico com digitação em curso | S:1279 |
-| Falha de releitura do Histórico | S:1279 |
-
-## 3. RED-CERTO
-
-Motivos esperados de RED por leitura do código. Execução de todos os testes e mutantes [nao verificado]. [nao verificado]
-
-| RED | Testemunha e motivo |
-|---|---|
-| R-1 | S:870. Na BASE, o clique no supervisor não abre a gaveta completa. Prova preparada com entrada efetiva via CDP, nas duas cascas, a 1920, 1366, 412 e 360. |
-| R-2 | S:848,1527. Na BASE existem terceiro quadro e escolha prévia do supervisor. |
-| R-3 | S:1140,1160. Na BASE falta a abertura completa e sua releitura específica. |
-| R-4 | `app/core/tests/test_painel_campo_postos.py:103`, S:870,1192. Na BASE falta a leitura da carga da gaveta e sua prévia. |
-| R-5 | S:1241. Na BASE falta Dar/Tirar/Desfazer dentro da gaveta. O selo existente dos escritores permanece em T:570. |
-| R-6 | S:1192. Na BASE falta a recusa dentro da gaveta e a reconciliação dos donos. O posto alterado continua em De outro, evitando que o filtro sozinho faça o teste passar. | [nao verificado]
-| R-7 | S:1192, `app/core/tests/test_painel_campo.py:709`. Na BASE trocar o dia substitui a gaveta inteira. |
-| R-8 | S:1563,1593, P:255. Na BASE falta a volta contextual e a releitura do supervisor. |
-| R-9 | S:777,1542. Na BASE o destino alternativo fica no quadro escolhido. |
-| R-10 | T:147,212,753. Na BASE inexiste a rota específica com universo, motivo e acesso próprios. |
-| R-11 | T:502,740. A nova leitura ainda não existe na BASE. Comparações acrescentadas para postos, colaboradores e supervisores, incluindo consultas HTTP e da view. |
-| R-12 | S:1160,1640,1675. Provas de releitura atrasada, falha e duplo clique. A releitura específica do supervisor inexiste na BASE. |
-| R-13 | S:663,686,1527. Os endereços são regressões preservadas. A cobrança nova de exatamente dois quadros cai na BASE. |
-| R-14 | Regressão existente em `app/ponto/tests/test_o10d_troca_no_navegador.py:232`. Resultado [nao verificado]. |
-| R-15 | S:848,1527. Seleção, partição e ações condicionadas. |
-| R-16 | S:1192, T:212,593. Donos vistos, recusa integral, marcas e elegibilidade. |
-| R-17 | S:870,1160,1192,1542,1563,1675. Identidades, dia parcial, retorno, foco, duplo POST e arraste. |
-| R-18 | T:502,740. Igualdade das consultas ao variar o universo e trilha por alteração. |
-| R-19 | S:1039, modalidade `direta`. A BASE depende do fechamento para emitir a atualização. |
-| R-20 | P:317. Na BASE o temporizador sobrevive à troca direta para uma pessoa. Também cobre resposta já enviada e HTTP 500 atrasado. |
-| R-21 | S:1279. Na BASE a releitura submete o texto em digitação e substitui o formulário. A falha destrói o conteúdo anterior. |
-| R-22 | S:1039,1279, P:317. Guardas de cena, busca atrasada, filtros submetidos e emissão única. |
-
-## 4. Mutantes a plantar separadamente
-
-Os trechos **antes** correspondem ao código entregue ou ao escritor existente indicado. Os trechos **depois** são mutantes propostos para o Code aplicar individualmente e retirar após a prova.
-
-### R-15 — Terceiro quadro
-
-`app/templates/core/partials/_supervisores_quadros.html:56`
-
-Antes:
-
-```html
-<section class="quadro" data-quadro="postos" tabindex="-1" aria-label="Postos">
-```
-
-Depois:
-
-```html
-<section class="quadro" data-quadro="dele"></section>
-<section class="quadro" data-quadro="postos" tabindex="-1" aria-label="Postos">
-```
-
-Testemunha: S:1527.
-
-### R-15 — Contar posto já do destinatário
-
-`app/templates/core/partials/_supervisores_script.html:105`
-
-Antes:
-
-```javascript
-const marcadosParaDar = () => marcadosDe('postos').filter(posto => posto.dataset.dono !== estado.destinatario);
-```
-
-Depois:
-
-```javascript
-const marcadosParaDar = () => marcadosDe('postos');
-```
-
-Testemunha: S:848, que cobra Dar 1 com dois postos marcados, um já pertencente ao destinatário.
-
-### R-15 — Permitir Dar zero
-
-`app/templates/core/partials/_supervisores_script.html:119`
-
-Antes:
-
-```javascript
-dar.hidden = !estado.destinatario || !n;
-```
-
-Depois:
-
-```javascript
-dar.hidden = !marcados.length;
-```
-
-Para que a mutação produza Dar zero em vez de uma exceção na apresentação, substituir também a leitura do nome por `linhaDe(estado.destinatario)?.dataset.nome || ''`.
-
-Testemunha: S:848.
-
-### R-15 — Omitir Tirar
-
-`app/templates/core/partials/_supervisores_script.html:121`
-
-Antes:
-
-```javascript
-tirar.hidden = !marcadosParaTirar().length;
-```
-
-Depois:
-
-```javascript
-tirar.hidden = true;
-```
-
-Testemunha: S:848.
-
-### R-16 — Substituir dono visto pelo relido
-
-`app/colaboradores/services/estrutura.py:236`
-
-Antes:
-
-```python
-if not eventos and any(donos.get(pk) != visto for pk, visto in vistos.items()):
-    raise SupervisaoRecusada(_DONO_MUDOU)
-```
-
-Depois:
-
-```python
-vistos = {pk: donos.get(pk) for pk in vistos}
-if not eventos and any(donos.get(pk) != visto for pk, visto in vistos.items()):
-    raise SupervisaoRecusada(_DONO_MUDOU)
-```
-
-Testemunhas: T:593, S:1192.
-
-### R-16 — Aceitar lote parcial
-
-Mesmo trecho do escritor.
-
-Depois:
-
-```python
-if not eventos:
-    destinos = {pk: destino for pk, destino in destinos.items()
-                if donos.get(pk) == vistos[pk]}
-```
-
-Testemunhas: T:593, S:1192, que exigem 409 para o lote inteiro.
-
-### R-16 — Restaurar marca com dono alterado
-
-`app/templates/core/partials/_supervisores_script.html:129`
-
-Antes:
-
-```javascript
-mudaram.forEach(posto => selecao.marcados.delete(posto.dataset.posto));
-```
-
-Depois: remover essa linha.
-
-Testemunha: S:1192. Norte passa de Bruno para Dora e continua no recorte De outro. A marca precisa desaparecer pela reconciliação.
-
-### R-16 — Retirar elegibilidade
-
-`app/templates/core/partials/_supervisor_gaveta.html:19`
-
-Antes:
-
-```django
-{% if not carga.motivo %}
-```
-
-Depois:
-
-```django
-{% if carga %}
-```
-
-Testemunhas: T:147,212.
-
-### R-17 — Resposta de A sobrescrever B
-
-`app/templates/core/partials/_supervisores_script.html:580`
-
-Antes:
-
-```javascript
-if (!emCena(contexto) || pedido !== serieGaveta) return [];
-```
-
-Depois:
-
-```javascript
-if (pedido !== serieGaveta) return [];
-```
-
-Testemunha: S:1160.
-
-### R-17 — Trocar dia apaga a gaveta
-
-`app/templates/core/partials/_supervisores_script.html:707`
-
-Antes:
-
-```javascript
-atualizarAtividade(secao, url, false);
-```
-
-Depois:
-
-```javascript
-abrirDrawer(titulo.textContent, url, 760);
-```
-
-Testemunha: S:1192.
-
-### R-17 — Perder Voltar após pôr gente
-
-`app/templates/colaboradores/partials/_gaveta_posto_script.html:164`
-
-Antes:
-
-```javascript
-if (atual(raiz)) { clearTimeout(espera); corpo().innerHTML = nova; mostrarVolta(); }
-```
-
-Depois:
-
-```javascript
-if (atual(raiz)) { clearTimeout(espera); corpo().innerHTML = nova; }
-```
-
-Testemunhas: S:1563,1593.
-
-### R-17 — Suprimir releitura do supervisor
-
-`app/templates/core/partials/_supervisores_script.html:630`
-
-Antes:
-
-```javascript
-window.abrirPainelPosto(pk, null, {nome: contexto.nome, voltar: () => carregarSupervisor(contexto, pk)});
-```
-
-Depois:
-
-```javascript
-window.abrirPainelPosto(pk, null, {nome: contexto.nome, voltar: () => titulo.focus()});
-```
-
-Testemunhas: S:870,1563.
-
-### R-17 — Suprimir foco de retorno
-
-`app/templates/core/partials/_supervisores_script.html:563`
-
-Antes:
-
-```javascript
-(alvo || (atividade && local?.querySelector('[data-atividade-supervisor]')) || titulo).focus();
-```
-
-Depois:
-
-```javascript
-titulo.focus();
-```
-
-Testemunhas: S:870,1563,1593.
-
-### R-17 — Permitir segundo POST
-
-`app/templates/core/partials/_supervisores_script.html:157`
-
-Antes:
-
-```javascript
-if (gravando) return;
-```
-
-Depois: remover essa linha.
-
-Testemunha: S:1675, com dois cliques e fila de pedidos conferida.
-
-### R-17 — Reintroduzir arraste para tirar
-
-`app/templates/core/partials/_supervisores_script.html:470`
-
-Antes:
-
-```javascript
-const linha = alvo.closest('tr[data-supervisor]');
-```
-
-Depois:
-
-```javascript
-if (quadro.dataset.quadro === 'postos') {
-  const postos = arrastado.postos.filter(posto => posto.dataset.dono);
-  return postos.length ? {lugar: quadro, faz: () => tirar(postos)} : null;
-}
-const linha = alvo.closest('tr[data-supervisor]');
-```
-
-Testemunhas: S:1542,1622.
-
-### R-18 — Consulta por posto
-
-`app/core/views_painel_campo.py:157`
-
-Antes:
-
-```python
-postos = postos_com_equipe()
-```
-
-Depois:
-
-```python
-postos = postos_com_equipe()
-for linha in postos:
-    Colaborador.objects.filter(posto=linha['posto']).exists()
-```
-
-Testemunha: T:502.
-
-### R-18 — Consulta por supervisor
-
-`app/core/views_painel_campo.py:158`
-
-Antes:
-
-```python
-cargas = supervisores(postos, com_equipe=True)
-```
-
-Depois:
-
-```python
-cargas = supervisores(postos, com_equipe=True)
-for carga in cargas:
-    Colaborador.objects.filter(pk=carga['dono'].pk).exists()
-```
-
-Testemunha: T:502.
-
-### R-22 — Cena dependente do fechamento
-
-`app/templates/colaboradores/partials/_gaveta_posto_script.html:188`
-
-Antes:
-
-```javascript
-if (cena !== numeroAberturaDrawer) refazerTabela();
-```
-
-Depois:
-
-```javascript
-if (document.getElementById('drawer-geral-backdrop').style.display === 'none') refazerTabela();
-```
-
-Testemunha: S:1039, modalidade direta.
-
-### R-22 — Temporizador fora de cena
-
-`app/templates/colaboradores/partials/_gaveta_posto_script.html:92`
-
-Antes:
-
-```javascript
-if (!emCena() || !gaveta()) return;
-```
-
-Depois: remover essa linha.
-
-Testemunha: P:317, modalidade anterior aos 250 ms.
-
-### R-22 — Resposta atrasada da busca
-
-`app/templates/colaboradores/partials/_gaveta_posto_script.html:98`
-
-Antes:
-
-```javascript
-if (pedido !== serie || !atual(raiz)) return;
-```
-
-Depois:
-
-```javascript
-if (pedido !== serie) return;
-```
-
-Testemunha: P:317, modalidade `em_voo`.
-
-Mutação independente da falha atrasada, no mesmo arquivo:
-
-Antes:
-
-```javascript
-if (pedido === serie && atual(raiz)) lista.textContent = falhou('Erro na busca', erro);
-```
-
-Depois:
-
-```javascript
-if (pedido === serie) lista.textContent = falhou('Erro na busca', erro);
-```
-
-Testemunha: P:317, modalidade `falha`.
-
-### R-22 — Enviar busca em digitação
-
-`app/templates/core/partials/_supervisores_script.html:722`
-
-Antes:
-
-```javascript
-Array.from(form.elements).filter(campo => campo.name).forEach(campo => filtros.set(campo.name, campo.defaultValue));
-```
-
-Depois:
-
-```javascript
-Array.from(form.elements).filter(campo => campo.name).forEach(campo => filtros.set(campo.name, campo.value));
-```
-
-Testemunha: S:1279.
-
-### R-22 — Falha automática destrói conteúdo
-
-`app/templates/core/partials/_supervisores_script.html:695`
-
-Antes:
-
-```javascript
-avisoAtualizacao(secao, 'A atividade não atualizou: ' + causa(falha));
-```
-
-Depois:
-
-```javascript
-secao.replaceChildren();
-avisoAtualizacao(secao, 'A atividade não atualizou: ' + causa(falha));
-```
-
-Testemunha: S:1279.
-
-### R-22 — Emissão duplicada
-
-`app/templates/colaboradores/partials/_gaveta_posto_script.html:270`
-
-Antes:
-
-```javascript
-document.dispatchEvent(new CustomEvent('postos:mudaram'));
-```
-
-Depois:
-
-```javascript
-document.dispatchEvent(new CustomEvent('postos:mudaram'));
-document.dispatchEvent(new CustomEvent('postos:mudaram'));
-```
-
-Testemunha: S:1039, pela fila exata de pedidos.
-
-## 5. L-111
-
-Lápide registrada em `app/docs/LAPIDES.md:1064`.
-
-> Aval CAMPO-GAVETA-DO-SUPERVISOR-2712-0740, itens 1, 5 e 7. Pela L-111 saem o terceiro quadro `dele`, o estado `escolhido`, `escolhida`, `escolher`, `repartir` e a classe `tr.escolhido`, bem como os destinos de arraste para o quadro próprio e de volta a Postos. O destino alternativo de Excluir passa ao pé da gaveta. O molde de posto/praça é comum. Continuam com chamadores a busca de pessoas, a lista de supervisores e o script da gaveta do posto no cadastro.
-
-Texto para a sessão: **GESTAO-DE-CAMPO-PAGINA-UNICA-F2 — retirada do quadro escolhido e seus ramos exclusivos pela L-111, com lápide 84.**
-
-## 6. Testes adaptados [nao verificado]
-
-- `app/core/tests/test_supervisao_campo.py:128` — partição de três para dois lados e prova da nova leitura.
-- `app/core/tests/test_painel_campo_postos.py:103` — igualdade das fotografias da página e da gaveta.
-- `app/core/tests/test_painel_campo.py:709` — atividade da gaveta completa, parcial e PDF.
-- `app/core/tests/test_smoke_supervisao_campo.py:138` — ações e verificações anteriormente dependentes do quadro escolhido, incluindo arraste, exclusão, busca, seleção, releitura e foco.
-- `app/core/tests/test_smoke_painel_campo.py:128` — última atividade abre a gaveta completa, com troca parcial de dia.
-- `app/core/tests/test_smoke_gaveta_do_posto.py:280` — atualização imediata após gravação encerrada em outra cena.
-
-A prova de entrada efetiva utiliza o driver Chromium da casa com um adaptador temporário de CDP no teste. `app/core/tests/test_smoke_supervisao_campo.py:115`. Execução desse adaptador [nao verificado].
-
-## 7. Contagem do diff
-
-| Arquivo | Adições | Retiradas |
-|---|---:|---:|
-| `app/core/urls.py` | 1 | 0 |
-| `app/core/views_painel_campo.py` | 22 | 1 |
-| `app/templates/core/partials/_supervisores_quadros.html` | 10 | 23 |
-| `app/templates/core/partials/_supervisores_linha.html` | 1 | 1 |
-| `app/templates/core/partials/_supervisores_moldes_postos.html` | 7 | 0 |
-| `app/templates/core/partials/_supervisor_gaveta.html` | 45 | 0 |
-| `app/templates/core/partials/_painel_campo_dia.html` | 2 | 2 |
-| `app/templates/core/partials/_supervisores_script.html` | 346 | 117 |
-| `app/templates/colaboradores/partials/_gaveta_posto_script.html` | 47 | 17 |
-| `app/core/tests/test_painel_campo.py` | 12 | 0 |
-| `app/core/tests/test_painel_campo_postos.py` | 5 | 0 |
-| `app/core/tests/test_supervisao_campo.py` | 52 | 3 |
-| `app/core/tests/test_smoke_supervisao_campo.py` | 475 | 87 |
-| `app/core/tests/test_smoke_painel_campo.py` | 3 | 3 |
-| `app/core/tests/test_smoke_gaveta_do_posto.py` | 49 | 6 |
-| `app/docs/LAPIDES.md` | 9 | 0 |
-| **Total** | **1.086** | **260** |
-
-## 8. Conferência e pendências
-
-- AST dos oito arquivos Python e sintaxe dos controladores JavaScript conferidas estaticamente.
-- `git diff --check` sem apontamentos.
-- HEAD conferido na base solicitada.
-- REDs, mutantes, Chromium, contagem efetiva de consultas, recorte, regressão de troca de plantão, suíte e produção [nao verificado]. [nao verificado]
-
-O `node` está indisponível nesta cópia. A conferência sintática JavaScript foi realizada no avaliador disponível, sem executar os controladores ou as sondas.
-
-**LEI-AKITA:** origem=app/core/views_supervisao_campo.py:23-98 e app/core/atos_de_gestao.py:599-652, testemunha=app/core/views_painel_campo.py:154 e app/templates/core/partials/_supervisores_script.html:514, RED=R-1 a R-22, quem-mais-le=app/templates/colaboradores/postos.html:61, juizes novos=0, padrao=Single Source of Truth.
-
-## 27/12 11:51 · sessao ba40133255fe · FOLHA-GESTAO-ETAPA-2 · leitura · origem=Code
-
-RESUMO: achado | proximo: reduzir a sincronizacao da busca | onde: app/templates/folha/gestao.html:63
-DECISAO: reduzir | lei: CLAUDE.md:230-235,279-281
-
-## 1. Mesma classe
-
-**Sim.**
-
-- x_2, B2: “Curado apenas nos exemplos. Ainda há divergência dos filtros e perda da busca.”
-- x_3, B2: “A classe da perda de busca permanece aberta.”
-
-A segunda volta conserva dois escritores capazes de apagar texto digitado depois do pedido. app/templates/folha/gestao.html:63-74.
-
-## 2. O PRINCIPIO
-
-| Critério literal de CLAUDE.md:166-172 | B2 |
-|---|---|
-| Grava dinheiro errado | [nao verificado] |
-| Mexe em competencia exportada | [nao verificado] |
-| Corrompe ou mistura dado em silencio | Perde texto transitório, sem corrupção persistente demonstrada. app/templates/folha/gestao.html:63-74 |
-| Nao tem volta | Recuperável mediante nova digitação. app/templates/folha/gestao.html:29 |
-| Regressao criada pela volta | Sim, a regressão de sincronização registrada em x_2 persiste. app/templates/folha/gestao.html:64-72 |
-| Bug provado no caminho da fatia | Sim, há produtor pelos controles reais. app/templates/core/_filtro_campos.html:106-109 |
-| Entrega obrigatoria ou PRONTO nao cumpridos | Descumprimento independente do Pronto literal [nao verificado] |
-
-**Bloqueia pela regressão.** A pessoa perde o trecho digitado depois do primeiro pedido, até redigitá-lo. Na resposta saudável vê o texto recuar sem aviso. Na falha recebe aviso de conexão, sem informação específica sobre a perda da digitação. app/templates/folha/gestao.html:63-74; app/templates/core/_dialogo.html:73-76.
-
-No Fechamento de x_6, os lotes substituem linhas da tabela. A busca antiga, hoje escondida, filtra localmente as linhas existentes. A resposta do lote não escreve no campo. A reaplicação automática desse filtro às linhas recém-chegadas [nao verificado]. app/templates/ponto/fechamento.html:167,185-187,281,300-312.
-
-**ENTRADA (2):** alcance declarado de 581 colaboradores, zero minutos, nenhuma competência afetada financeiramente pela parte A. Quantos sofreram B2 [nao verificado]. app/docs/CORTES.md:2212.
-
-**ENTRADA (3):** o aviso existente informa a falha, mas não conserva a digitação. app/templates/core/_dialogo.html:73-76; app/templates/folha/gestao.html:72.
-
-## 3. REDUZIR
-
-**Escolho (a).** Retirar a autoridade da resposta parcial sobre o texto da busca. A busca conserva a digitação, enquanto lista, endereço e chips representam o último recorte confirmado. app/templates/folha/gestao.html:53-74; app/folha/views_gestao.py:175-183.
-
-A opção (b) exigiria registrar o texto de cada pedido e compará-lo também na falha. Acrescentaria coordenação ao mecanismo que originou a classe. CLAUDE.md:179-183; app/templates/folha/gestao.html:41-74.
-
-**Antes** — app/templates/folha/gestao.html:62-65
-
-```javascript
-} else {
-  campo.defaultValue = valor;
-  if (campo.type !== 'search' || campo !== document.activeElement) campo.value = valor;
-}
-```
-
-**Depois**
-
-```javascript
-} else if (campo.type !== 'search') {
-  campo.defaultValue = valor;
-  campo.value = valor;
-}
-```
-
-**Antes** — app/templates/folha/gestao.html:72
-
-```javascript
-document.getElementById('gestao-form').reset();
-```
-
-**Depois**
-
-```javascript
-const busca = document.getElementById('fu-q');
-busca.defaultValue = busca.value;
-document.getElementById('gestao-form').reset();
-```
-
-São seis linhas de diff de produto, contando inserções e exclusões. O `reset()` conserva o texto atual da busca como valor de repouso e restaura os demais controles. Funcionamento no navegador [nao verificado].
-
-### Percursos conferidos
-
-| Percurso | Efeito da redução |
-|---|---|
-| Voltar/avançar | A recarga integral renderiza a busca do endereço. app/templates/folha/gestao.html:7,28; app/templates/core/_filtro_campos.html:107 |
-| X do chip ou limpar | O próprio clique esvazia o campo e envia o valor vazio. app/templates/core/_filtro_ativos.html:16-27; app/templates/core/_filtro_universal.html:30-34 |
-| Pílula da barra | Navega pelo documento, carregando o recorte canônico. app/folha/retrato_folha.py:960,1088; app/templates/core/_barra_gestao.html:68 |
-| Motivo, detalhe e paginação | Os links parciais carregam o recorte confirmado que os produziu. app/folha/views_gestao.py:73-77,99-110; app/templates/folha/_gestao_lista.html:16-17,29-30,58-60 |
-| Preferência guardada | Guarda empresa. A busca vem do GET. app/folha/views_retrato.py:164-166,223 |
-| Endereço aberto com outro `q` | O documento novo renderiza esse `q`. app/folha/views_gestao.py:158-181; app/templates/core/_filtro_campos.html:107 |
-
-**Perda aceita:** a normalização visual de maiúsculas e espaços e a restauração automática da busca confirmada após falha. app/core/filtro.py:68-87; app/templates/folha/gestao.html:63-72.
-
-Existe divergência residual deliberada. Após falhar uma busca B, o campo conserva B. Um link parcial de detalhe ou página ainda pode trazer o recorte A. A lista e os chips mostram A até novo pedido bem-sucedido ou recarga. A redução preserva B para a pessoa poder reenviá-lo. app/folha/views_gestao.py:99-123; app/templates/core/_filtro_ativos.html:12-18.
-
-Esta é a redução explícita de comportamento dentro do teto, sujeita ao RED. CLAUDE.md:230-235,279-281.
-
-## 4. ENCERRAR
-
-Encerrar sem pouso atende à saída prevista no corte. Perde-se a entrega da parte A, incluindo recolhimento por motivo e pessoa, horas do fechamento, ajustes e TXT pela gaveta. app/docs/CORTES.md:2212.
-
-Escolho reduzir porque o escritor responsável pode sair mantendo essas entregas e o aviso existente. app/templates/folha/gestao.html:53-74; CLAUDE.md:272-275,279-281.
-
-## 6. BACKLOG
-
-- **B4 — FOLHA-GESTAO-SALDO:** seleção composta por URL apresenta Falta resolver 10 contra Bloqueados 13 na fixture. app/folha/tests/test_gestao_folha.py:540-554.
-- **F1 — FOLHA-GESTAO-SALDO:** empresa oculta aceita por URL ou preferência diverge do seletor. app/folha/views_retrato.py:161-173; app/folha/views_gestao.py:133.
-- **F2 — FOLHA-GESTAO-SALDO:** sessão expirada durante POST do TXT recebe aviso genérico de download. app/templates/folha/gestao.html:89-94,124-125.
-
-## 5. Pedido do construtor
-
-PAPEL: construir
-
-OBRA: FOLHA-GESTAO-ETAPA-2 — parte A, redução final.
-
-APETITE: até 6 linhas de produto e 40 de teste, somando inserções e exclusões. Redução pela ENTRADA-DE-OBRA (5), CLAUDE.md:279-281. [nao verificado]
-
-BASE: @H@
-
-COPIA: @W@ (HEAD = BASE, limpa)
-
-CASO-DE-ORIGEM: DP continua digitando enquanto uma busca está em trânsito → resposta ou falha conserva o texto posterior e o próximo GET aplica esse texto. app/templates/folha/gestao.html:53-74.
-
-ARQUIVOS
-- app/templates/folha/gestao.html
-- app/folha/tests/test_smoke_gestao_folha.py
-
-leitores:
-- Formulário, filtros, chips e recorte canônico. app/folha/views_gestao.py:162-183.
-- Histórico, limpeza e corrida no navegador. app/folha/tests/test_smoke_gestao_folha.py:474-519,733-840.
-
-escritores:
-- Resposta parcial e restauração após falha. app/templates/folha/gestao.html:53-74.
-- Limpeza explícita pelo usuário. app/templates/core/_filtro_universal.html:30-34.
-
-decisoes:
-- D1. Aplicar literalmente os dois trechos da redução acima. app/templates/folha/gestao.html:62-72.
-- D2. Adaptar somente a expectativa de R16 que exige restaurar o texto após falha. Conservar as demais verificações. app/folha/tests/test_smoke_gestao_folha.py:803-840.
-
-RED:
-- R16, sucesso: reter GET de PESSOA, acrescentar X, sair do campo e entregar a primeira resposta antes do segundo GET. Exigir PESSOAX preservado e segundo pedido, URL e lista correspondentes. Defeito plantado: restaurar o ramo original de escrita da busca. app/templates/folha/gestao.html:62-65.
-- R16, rede: reter GET de PESSOA com falha, acrescentar X mantendo foco e entregar a falha antes do segundo GET. Exigir o aviso, PESSOAX preservado e segundo pedido, URL e lista correspondentes. Defeito plantado: retirar as duas linhas anteriores ao `reset()`. app/templates/folha/gestao.html:72.
-
-perguntas de lei: 0
-
-PROIBIDO: mecanismo novo, terceira volta, ampliar escopo, corrigir fila, tocar Fechamento, Exportar, motor, menu ou parte B. app/docs/CORTES.md:2212; CLAUDE.md:279-281.
-
-ENTREGA: RED anterior à redução, ambos os mutantes mortos, conservação de R15 e R16, suíte inteira e leitura final de mão única. Import novo somente no topo do arquivo. CLAUDE.md:163-178; app/docs/CORTES.md:2212,2348. Execução, desempenho, bytes efetivos e identidade independente do HEAD [nao verificado].
-
-_7526 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7530 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
