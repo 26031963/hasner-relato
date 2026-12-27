@@ -1,7 +1,357 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 08:58** · publicado em **27/12/2026 08:59** (UTC-3)
+> Ultima resposta processada: **27/12/2026 09:05** · publicado em **27/12/2026 09:05** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 09:05 · sessao 2a3425eceea6 · SMOKE-NAVEGADOR-NAO-FECHA · leitura · origem=Code
+
+RESUMO: achado | proximo: volta 2 com escopo reduzido | onde: app/core/tests/smoke_feriado_chromium.js:75
+DECISAO: reduzir | bloqueiam: B3, B4 na garantia literal, B5 | fila: B2, B4 ampliacao, B7, B6, B8, F1-F5 | lei: CLAUDE.md:166-174,222-235,277-281
+
+## 1. MESMA CLASSE
+
+| Bloqueio | Mesma classe? | Trecho literal de x_2 | Trecho literal de x_3 |
+|---|---|---|---|
+| B2 | SIM | “Qualquer argv de Chromium entregue ao helper antigo continua permitido.” | “Ainda escapam construções equivalentes” |
+| B3 | SIM | “O primeiro sinal autoriza devolver documento ainda incompleto” | “A leitura final ainda pode perder o documento ou seu sinal” |
+| B4 | SIM | “Pedido necessário sem resposta ou com erro pode ficar verde” | “Pedido necessário continua podendo ficar verde” | [nao verificado]
+| B5 | SIM | “A observação abreviada enfraquece provas de ausência de ação” | “A observação foi recuperada parcialmente” |
+| B7 | SIM | “Os erros esperados têm quantidade exata e identidade parcial” | “Identidade dos erros continua parcial” |
+
+Fonte: anexos x_2 e x_3, respectivos blocos B2, B3, B4, B5 e B7. Correspondência confirmada no código em `app/core/tests/test_selo_smoke_processo.py:479`, `smoke_feriado_chromium.js:75,129,309` e `test_smoke_chromium.py:186`.
+
+O gatilho de classe disparou cinco vezes. A redução de oito para cinco bloqueios não o desarma. `CLAUDE.md:222-227`.
+
+## 2. ANTES E DEPOIS
+
+**A obra piorou**
+
+- **B3.** Base 442d1ab8e: aguardava a saída do navegador e extraía o nó do DOM despejado. HEAD: aceita o sinal inicial e avalia posteriormente o documento, podendo concluir durante carregamento sem nó, consumir o sinal ou aceitar uma avaliação obsoleta. A volta 1 corrigiu parte dos documentos pendentes, mas introduziu `observou`, que elimina a observação seguinte. Base `app/core/tests/test_smoke_chromium.py:115-125`; HEAD `app/core/tests/smoke_feriado_chromium.js:75-88,129-133,327-345`.
+- **B5.** Base: Folga atualizava o resultado a cada submit durante o orçamento virtual de 4.000 ms; Wizard atualizava a lista a cada POST e selecionava o último. HEAD: Folga observa 0 ou 500 ms; Wizard observa zero. Base `app/escala/tests/test_smoke_clique_folga_calendario.py:60-65,199` e `test_smoke_clique_wizard_preview.py:58-64,116,164-170`; HEAD `app/escala/tests/test_smoke_clique_folga_calendario.py:62-66,215` e `test_smoke_clique_wizard_preview.py:58-71,132,178-184`. Equivalência temporal entre milissegundos virtuais e reais [nao verificado].
+
+**Já era assim**
+
+- **B4.** A busca transformava HTTP malsucedido em lista vazia e Cancelar aceitava ausência do botão após falha da carga. Os stubs devolviam 404 para GET desconhecido e os leitores negativos aceitavam ausência de POST ou botão. Isso permanece nas duas árvores. Base/HEAD `app/templates/core/_copiloto.html:360-364,513-525`; base `app/pautas/tests/test_smoke_clique_pauta_escrever.py:50-94,178-182` e `test_smoke_clique_pauta_cancelar.py:48-77,154-161`; HEAD respectivos arquivos `:50-108,185-189` e `:47-86,160-167`.
+- A ausência de fiscalização universal de pedidos também existia no dump antigo. A resposta artificial de `/hora/` é nova, mas o produtor encontrado usa GET. Base `app/core/tests/test_smoke_chromium.py:93-125`; HEAD `app/core/tests/test_smoke_chromium.py:111-125`, `app/static/pwa.js:86`.
+
+**A obra melhorou e não fechou**
+
+- **B2.** Base: o selo exigia o helper de processos e admitia Chromium direto por ele. HEAD: acusa helper, argumentos em variável, aliases e executável literal conhecido. Base `app/core/tests/test_selo_smoke_processo.py:1310-1317,2454-2457`; HEAD `:472-492,1359-1367,2553-2577`.
+- **B7.** Base: coletava somente linhas `:ERROR:CONSOLE`, Supervisores cobrava lista vazia e Resolver suprimia explicitamente `htmx:sendError`. HEAD: coleta eventos CDP, exige quantidade, ordem e todos os trechos declarados. Existe uma abertura para substituição de erros nos cenários com exceções esperadas. Base `app/core/tests/test_smoke_chromium.py:123-125`, `test_smoke_supervisao_campo.py:349-353`, `test_smoke_resolver_portas.py:1067-1071`; HEAD `app/core/tests/smoke_feriado_chromium.js:194-205`, `test_smoke_chromium.py:186-196`. Regressão efetiva causada por substituição de erro [nao verificado].
+
+## 3. PRODUTOR REAL
+
+- **B2:** nenhum lançamento atual pelas três construções apontadas foi encontrado. Os lançamentos Node examinados usam o driver existente, inclusive `app/core/tests/test_smoke_clique_rescisao.py:132-135` e `test_smoke_clique_ausencia_efeito.py:193-198`. A fuga do selo é dedução. Tela efetivamente prejudicada [nao verificado].
+- **B3:** produtor pertinente é `test_o_clique_NAO_troca_a_URL`, tela do fio de geofence. A sonda mede o clique, publica e o leitor exige documento presente, submit impedido e URL igual. Uma navegação posterior pode tornar a fotografia obsoleta. `app/core/tests/test_smoke_chromium_fio_geofence.py:75-90,156-171`. O verde indevido nesse teste [nao verificado]. A ausência de nó também é resultado legítimo do MORDE, `:181-198`.
+- **B4:** `test_MORDE_busca_sem_achado_nao_posta_e_nenhuma_pauta_nasce`, compositor de pautas: busca → HTTP malsucedido → datalist vazio → Enviar → nenhum POST. `app/templates/core/_copiloto.html:513-525`; `app/pautas/tests/test_smoke_clique_pauta_escrever.py:87-108,185-189`. `test_MORDE_pauta_ja_feita_nao_oferece_o_botao_e_nada_cancela`: aba → carga falha → nenhum Cancelar → aceita `SEM-BOTAO`. `app/templates/core/_copiloto.html:360-364`; `app/pautas/tests/test_smoke_clique_pauta_cancelar.py:77-86,160-167`. São deduções sobre testes reais e brechas anteriores à obra. Execução dos mutantes [nao verificado].
+- **B5:** `test_MORDE_grade_vazia_e_Cancelar_volta_sem_postar`, tela de calendário de folgas: Salvar → modal → Cancelar → sonda termina → POST indevido atrasado escapa → leitor aceita `SEM-POST`. `app/templates/escala/folga_calendario_editar.html:145-161`; `app/escala/tests/test_smoke_clique_folga_calendario.py:62-100,215,365-373`.
+- **B5 também:** `test_o_clique_na_folga_de_quarta_posta_o_preview_com_a_folga`, Wizard: clique → preview correto → preview posterior errado → leitor recebe somente o primeiro. `app/templates/escala/wizard_tipo_escala.html:469-487`; `app/escala/tests/test_smoke_clique_wizard_preview.py:58-71,132,178-198`. O teste da própria sonda Folga exige ignorar o envio de 1.500 ms em `:408-421`. Os verdes indevidos dos testes de tela são deduções, execução [nao verificado].
+- **B7:** Supervisores, Gaveta e Resolver são consumidores reais, com falhas deliberadamente provocadas e asserções sobre seus efeitos. `app/core/tests/test_smoke_supervisao_campo.py:460-485,519-542`; `app/core/tests/test_smoke_resolver_portas.py:1158-1218`. Substituição concreta de um erro esperado que encubra uma tela quebrada [nao verificado].
+
+## 4. O QUE O CONTRATO PROMETE
+
+| Bloqueio | Frase de x_1 | Natureza |
+|---|---|---|
+| B2 | “as portas que montam o proprio comando passam a chamar a mesma” | Migração literal. Reconhecer toda construção Python futura é ampliação do verificador. |
+| B3 | “espera o veredito da pagina, e nao a saida do processo”; “pagina que nao conclui” | Garantia literal de conclusão; identidade do documento é condição técnica dela. |
+| B4 | “pedido necessario sem resposta” | Literal. Rejeição universal de HTTP 4xx/5xx é ampliação. |
+| B5 | “CONTINUA VERMELHO” | Preservar a capacidade dos testes de detectar a tela quebrada decorre da promessa. A duração de observação é escolha técnica. | [nao verificado]
+| B7 | “veredito de erro” | Literal para o veredito. Identidade exata de cada mensagem de console é ampliação. |
+
+Fonte: `x_1_contrato.md:6-8`, anexo fornecido.
+
+## 5. JULGAMENTO PELO PRINCIPIO
+
+- **B3 bloqueia:** regressão da porta comum, entrega incompleta do veredito. `CLAUDE.md:166-168`.
+- **B5 bloqueia:** redução da cobertura de escritores cujo resultado ainda mudava. O próprio novo teste declara uma ação tardia fora da medição. `app/escala/tests/test_smoke_clique_folga_calendario.py:408-421`; `CLAUDE.md:167-168`.
+- **B4 bloqueia somente na garantia literal, até sua comprovação:** R7 retém `Page.navigate`, não um pedido da aplicação. Os pedidos explicitamente retidos pelo servidor de teste continuam cobrados. Base e HEAD `app/core/tests/navegador_com_portas.py:168-178`; HEAD `app/core/tests/test_smoke_veredito_encerra.py:137-140,219-221`. Basta certificar a garantia num pedido necessário de cenário existente. A fiscalização universal de rede e os falsos verdes HTTP preexistentes seguem o saldo.
+- **B2 e B7 seguem o saldo:** ampliação de defesas, sem produtor concreto demonstrando regressão nas telas por essas brechas. `CLAUDE.md:169-174,179-183`.
+- **Limite honesto do selo:** censo AST das fontes Python elegíveis, com resolução estática das formas explicitamente cobertas e contraprovas dos drivers legítimos. JavaScript já está declarado fora em `app/core/tests/test_selo_smoke_processo.py:1-2,1476-1481`. Registrar também as limitações de resolução de argv na mesma docstring, em `:1-2`, e junto de `_chromium_proprio`, `:479-492`.
+
+## 6. DECISÃO DENTRO DO TETO
+
+**DECIDIDO PELA LEI, CLAUDE.md:222-235,277-281: reduzir | contestavel.**
+
+ENTRADA-DE-OBRA (2): 536 quedas, 16 logs, 17 h 52 min de espera atribuída ao problema. `app/docs/BACKLOG.md:3065`. Trata-se de custo da ferramenta. Impacto em colaboradores, dias e competências [nao verificado].
+
+ENTRADA-DE-OBRA (3): cabe na porta de veredito, nas sondas existentes e no selo atual. `app/core/tests/test_smoke_chromium.py:133-183`; `CLAUDE.md:270-272`.
+
+- Continuar com os cinco bloqueios integrais exigiria ampliar resolução AST, classificação de rede e identidade dos erros. Escopo superior ao necessário para o caso de origem. `CLAUDE.md:179-183`.
+- Redesenhar descartaria uma cura já acompanhada de cinco grupos verdes e 14 mutantes derrubados no dado fornecido. `x_5_provas.txt:2-20`.
+- Reduzir preserva a cura, fecha regressões e a garantia literal, e dá destino ao saldo. `CLAUDE.md:167-174,231-235`.
+
+O caso de origem tem prova por dublê em `app/core/tests/test_smoke_veredito_encerra.py:189-191`. A medida_pista comparativa e o ganho líquido permanecem [nao verificado]. A inteira ainda pertence ao comboio, `x_5_provas.txt:21-22`.
+
+## 7. PEDIDO DA VOLTA 2
+
+PAPEL: construir
+
+OBRA: SMOKE-NAVEGADOR-NAO-FECHA
+
+APETITE: 1 fatia, volta 2/2, teto proposto de 220 linhas adicionadas ou alteradas, incluindo REDs. `CLAUDE.md:277-281`
+
+BASE: @H@
+
+COPIA: @W@ (HEAD = BASE, limpa)
+
+CASO-DE-ORIGEM: página escreve PASSO fim e navegador continua vivo -> veredito correto do documento final, processo recolhido, demais defeitos continuam vermelhos. `x_1_contrato.md:5-8`
+
+ARQUIVOS: driver, teste de encerramento, porta comum, sondas migradas cuja janela foi reduzida, selo existente apenas para declarar seus limites e BACKLOG para o saldo. [nao verificado]
+
+leitores:
+- Porta Python e leitores do documento final, `app/core/tests/test_smoke_chromium.py:146-183`.
+- Geofence, documento ausente legítimo, `app/core/tests/test_smoke_chromium_fio_geofence.py:181-198`.
+- Folga e Wizard, resultado final e último POST, `app/escala/tests/test_smoke_clique_folga_calendario.py:215-219`, `app/escala/tests/test_smoke_clique_wizard_preview.py:178-198`.
+- Pedidos necessários declarados, `app/core/tests/navegador_com_portas.py:168-178`.
+
+escritores:
+- Estado, binding e leitura CDP do documento principal, `app/core/tests/smoke_feriado_chromium.js:75-88,216-242,327-345`.
+- Vereditos dos cliques e republicação dos envios capturados, `app/core/tests/test_smoke_clique_excluir_feriado.py:46-54`, `app/escala/tests/test_smoke_clique_folga_calendario.py:62-66`, `app/escala/tests/test_smoke_clique_wizard_preview.py:58-71`.
+- Dublê CDP existente, `app/core/tests/test_smoke_veredito_encerra.py:48-140`.
+
+decisoes:
+- Usar documento, contexto principal e observador existentes; aceitar ausência somente após conclusão e preservar R9, R10 e o MORDE da geofence. `app/core/tests/smoke_feriado_chromium.js:216-242,327-345`.
+- Validar a identidade do documento avaliado antes de publicar e assegurar a observação do documento que concluiu. `app/core/tests/smoke_feriado_chromium.js:75-88,129-133`.
+- Conservar a capacidade anterior dos escritores vivos de medir ausência ou último envio, usando a observação existente e os orçamentos de cada teste na base. Corrigir a afirmação sobre 250 ms. `app/core/tests/test_smoke_chromium.py:61-62,146-147`.
+- Certificar um pedido necessário da aplicação sem resposta usando o cenário e stub existentes. `app/pautas/tests/test_smoke_clique_pauta_escrever.py:87-108`.
+- Declarar o limite do selo; seguir o saldo pelo dono. `app/core/tests/test_selo_smoke_processo.py:1-2,479-492`.
+
+RED:
+- Documento carregando sem nó, depois com FINAL: plantar `pendente: !!no &&` na condição corrigida. Deve devolver FINAL, nunca None. `app/core/tests/smoke_feriado_chromium.js:329`.
+- Nó pendente que desaparece definitivamente: plantar `if (veredito === null || pendente) { anterior = undefined; return; }`. Após sinal anterior legítimo, deve devolver None. `app/core/tests/smoke_feriado_chromium.js:339`.
+- Documento substituído durante avaliação: no dublê, intercalar nova navegação antes de `envia({id, result});`. Plantar publicação incondicional `publica({pronto: true, veredito: result.value.veredito});`. Deve devolver FINAL do documento corrente. `app/core/tests/test_smoke_veredito_encerra.py:132-139`; `smoke_feriado_chromium.js:88`.
+- Ordem invertida de contexto e frame: trocar a ordem de `evento('Page.frameNavigated', {frame});` e `evento('Runtime.executionContextCreated', ...)` no dublê. Deve receber o binding principal e devolver OK. `app/core/tests/test_smoke_veredito_encerra.py:68-70`.
+- Iframe publica primeiro: antecipar `filho.contexto.smokeRegistra(...)` à publicação principal e retirar o filtro `if (dom && params.executionContextId !== contextoPrincipal) return;`. Assertar ausência de conclusão antes do sinal principal. `app/core/tests/test_smoke_veredito_encerra.py:88,114`; `smoke_feriado_chromium.js:238`.
+- Pedido necessário pendente: no GET conhecido da busca trocar `return Promise.resolve(new Response(corpo, ...` por `return new Promise(() => {});`. O cenário deve permanecer vermelho por falta de conclusão, com a contraprova do GET normal. `app/pautas/tests/test_smoke_clique_pauta_escrever.py:57-61,87-108`.
+- Folga: plantar no template `if (!ok) return;` → `if (!ok) { setTimeout(() => { confirmado = true; form.requestSubmit(); }, 1500); return; }`. O MORDE de Cancelar deve cair por POST capturado. `app/templates/escala/folga_calendario_editar.html:156`; `app/escala/tests/test_smoke_clique_folga_calendario.py:365-373`. Ajustar o teste da sonda para exigir também o último envio de 1.500 ms, `:417-420`.
+- Wizard: após `htmx.trigger(document.body, 'refresh-preview');`, plantar segundo preview tardio com a folga de quarta removida. O teste deve cair pela cobrança do último POST. `app/templates/escala/wizard_tipo_escala.html:473`; `app/escala/tests/test_smoke_clique_wizard_preview.py:194-198`.
+
+perguntas de lei: 0
+
+PROIBIDO: mecanismo novo, rastreador universal de rede, expansão do interpretador AST, reabrir navegador, aumentar prazo do processo, afrouxar asserções, escrever produto na entrega ou exceder a última volta. `x_1_contrato.md:4,9`; `CLAUDE.md:175-183,277-281`.
+
+ENTREGA: diff somente dos arquivos declarados, RED antes da cura, código certo verde, cada defeito plantado derrubado pela asserção pertinente, caso de origem e medida_pista certificados, saldo registrado. Inteira verde no comboio antes do pouso. `CLAUDE.md:22-25,175-178`; `x_1_contrato.md:10`. [nao verificado]
+
+## 8. FILA
+
+Linhas propostas para o BACKLOG, vinculadas à obra existente em `app/docs/BACKLOG.md:3065`. Registro efetivo das novas linhas [nao verificado].
+
+| Dono | Texto curto da linha |
+|---|---|
+| Selo, `app/core/tests/test_selo_smoke_processo.py:479-492` | B2 — formas adicionais de argv; abrir com produtor concreto. |
+| Testes de pautas, `app/pautas/tests/test_smoke_clique_pauta_cancelar.py:77-86` | B4/B6 — distinguir falha HTTP de carga vazia e conferir identidade da pauta. |
+| Porta comum, `app/core/tests/test_smoke_chromium.py:111-125` | B4 — conferir método da resposta artificial e necessidade dos recursos. |
+| Console, `app/core/tests/test_smoke_chromium.py:186-196` | B7 — identidade individual de erros esperados. |
+| Helper de processos, `app/core/tests/smoke_processo.py:130-148` | B8 — provar recolhimento de lançamento tardio e vida útil do perfil. |
+| Sondas, `app/core/tests/test_smoke_clique_excluir_feriado.py:61-68` | F1 — revisar esperas internas remanescentes. |
+| Selo, `app/core/tests/test_selo_smoke_processo.py:1476-1481` | F2 — JavaScript fora do censo atual. |
+| Troca, `app/ponto/tests/test_o10d_troca_no_navegador.py:121-137` | F3 — respostas invertidas, erro de rede e acessibilidade. |
+| Manutenção, `app/core/tests/test_hx_nao_se_captura_no_load.py:126` | F4 — comentários antigos sobre dump e orçamento virtual. |
+| Code, `app/docs/BACKLOG.md:3065` | F5 — limites da certificação; inteira e medida_pista no portão de pouso. |
+
+A fila de ampliações segue o destino do saldo. A certificação do caso de origem, da garantia literal e a inteira verde continuam sendo entregas obrigatórias. `CLAUDE.md:167-178`. [nao verificado]
+
+A análise foi feita em cópias somente leitura. A base 442d1ab8e estava disponível por diretório identificado pelo hash; identidade Git e limpeza das cópias [nao verificado]. Nenhum novo mutante foi executado nesta leitura.
+
+## 27/12 09:02 · sessao 620b3bc1eaac · CENTRAL-DE-ACAO-LISTA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED-CERTO, mutantes e suite | onde: app/templates/chamados/partials/_js_resolver.html:202
+
+Construção entregue na cópia. Perguntas de lei: 0. Certificação pelo Code e pelo opus [nao verificado].
+
+## Decisões
+
+| Decisão | Entrega | Selo |
+|---|---|---|
+| D-1 | Posição registrada na carga inicial, na publicação e na travessia do histórico. | `app/core/tests/test_smoke_resolver_espera.py:192` |
+| D-2 | Falha retorna à entrada publicada usando `history.go`. | `app/core/tests/test_smoke_resolver_espera.py:117` |
+| D-3 | Retorno à posição publicada aposenta a busca pendente e libera os controles. | `app/core/tests/test_smoke_resolver_espera.py:207` |
+| D-4 | Tentar de novo percorre o histórico existente. | `app/core/tests/test_smoke_resolver_espera.py:120` |
+| D-5 | Recarga recupera a frase do período automático. | `app/core/tests/test_smoke_resolver_espera.py:229` |
+| D-6 | Candidatas com ato posterior chegam ao juiz temporal por subconsulta, sem junção multiplicadora. | `app/chamados/tests/test_resolver_lista_autoridades.py:62` |
+| D-7 | Os dois caminhos de avanço da gaveta compartilham a continuação. | `app/templates/chamados/partials/_js_resolver.html:322,336,495` |
+| D-8 | Lista e gaveta normalizam locais pela mesma função e por `get_postos_visiveis`. | `app/chamados/services/resolver.py:105,136,245` |
+| D-9 | Recuperadas as cobranças dos números desenhados e dos campos enviados. | `app/core/tests/test_smoke_resolver.py:42,57,95` e `app/core/tests/test_smoke_resolver_portas.py:39` |
+| D-10 | Casos pelos leitores de produção e pelas portas reais, escritos para execução pelo Code. | Selos acima, RED [nao verificado]. |
+
+## Situações de navegação
+
+Resultados esperados pelo código e cobrados pelos selos. Execução no navegador [nao verificado].
+
+| Em curso | Nova ação ou resultado | Endereço, campos e lista | Trava | Gaveta | Selo |
+|---|---|---|---|---|---|
+| Nenhuma | Busca bem-sucedida | Novo recorte publicado | Liberada | Fecha | `test_smoke_resolver.py:60` | [nao verificado]
+| Busca explícita | Falha | Recorte publicado recuperado | Liberada | Preservada | `test_smoke_resolver_espera.py:101` | [nao verificado]
+| Busca pendente | Voltar duas vezes | Destino mais recente vence | Mantida | Preservada até publicação | `test_smoke_resolver_espera.py:117` |
+| Voltar pendente | Avançar à posição publicada | Fotografia original preservada | Liberada | Preservada | `test_smoke_resolver_espera.py:207` | [nao verificado]
+| Voltar para A | Falha | Retorna a C, preservando A e B | Liberada na chegada a C | Preservada | `test_smoke_resolver_espera.py:173` |
+| Falha pelo histórico | Tentar de novo | A restaurada, B e C acessíveis | Liberada após publicação | Fecha | `test_smoke_resolver_espera.py:178` |
+| POST pendente | Voltar | GET aguarda o POST | Mantida | Resultado do ato aguardado | `test_smoke_resolver_lista.py:320` |
+| Navegação e releitura concluída | Falha ou aposentadoria | Recorte publicado, caso decidido retirado | Liberada | Avança para Bia com resultado | `test_smoke_resolver_lista.py:360` | [nao verificado]
+| Navegação e releitura concluída | Sucesso | Novo recorte publicado | Liberada | Fecha | `test_smoke_resolver_lista.py:357` | [nao verificado]
+| Continuação pendente | Fechar gaveta | Recorte publicado | Liberada | Permanece fechada | `test_smoke_resolver_lista.py:358` | [nao verificado]
+
+## RED-CERTO e defeitos a plantar
+
+Trechos literais para o Code substituir individualmente. Mordida esperada por leitura estática [nao verificado].
+
+| Decisão | Onde | Antes → depois | Asserção que deve cair |
+|---|---|---|---|
+| D-1 | `_js_resolver.html:129` | `posicaoPublicada + 1` → `posicaoPublicada` | Nova entrada tem posição seguinte, `test_smoke_resolver_espera.py:201`. |
+| D-2 | `_js_resolver.html:202` | `if (historico && Number.isInteger(posicaoDestino)) {` → `if (false) {` | Falha volta à entrada C sem sobrescrever A, `test_smoke_resolver_espera.py:174`. |
+| D-3 | `_js_resolver.html:247` | `if (evento.state?.resolverPosicao === posicaoPublicada) {` → `if (false) {` | Avançar à lista publicada aposenta sem outro GET, `test_smoke_resolver_espera.py:223`. | [nao verificado]
+| D-4 | `_js_resolver.html:759` | `else if (controle.dataset.posicao !== undefined)` → `else if (false)` | Retry conserva as entradas adiante, `test_smoke_resolver_espera.py:181`. |
+| D-5 | `_js_resolver.html:26` | `periodoInicial.hidden = false` → `periodoInicial.hidden = true` | Recarga conserva a frase, `test_smoke_resolver_espera.py:237`. |
+| D-6 | `resolver.py:190` | `candidatas = q_respondida_com_texto() \| Q(pk__in=posteriores)` → `candidatas = q_respondida_com_texto()` | Lado, resposta e espera devem ser `('resolver', 'Sim', 1)`, `test_resolver_lista_autoridades.py:82`. |
+| D-7 | `_js_resolver.html:339` | `continuacao = () => { if (gavetaVisivel(secao)) avancar(proxima, aviso, secao); };` → `continuacao = () => { avancar(proxima, aviso, secao); };` | Gaveta fechada não continua, `test_smoke_resolver_lista.py:358`. |
+| D-8 | `resolver.py:113` | `postos = get_postos_visiveis(user)` → `postos = get_postos_visiveis(user).model.objects.all()` | Posto alheio sai do filtro e das opções, `test_resolver_lista.py:200,201`. |
+
+O selo anterior que aceitava a perda da entrada, originalmente em `app/core/tests/test_smoke_resolver_espera.py:158`, agora exige o retorno à entrada C original e percorre A, B e C nos dois sentidos, nas linhas 173–188.
+
+## Contagem do diff
+
+| Categoria | Adições | Remoções |
+|---|---:|---:|
+| Produção | 70 | 26 |
+| Testes | 216 | 10 | [nao verificado]
+| Total | 286 | 36 |
+
+Nove arquivos alterados, dentro da lista autorizada.
+
+## Conferência pendente
+
+- Sintaxe Python por AST e `git diff --check` conferidas.
+- RED na base, mutantes, suíte, execução do Chromium e contagem efetiva das consultas [nao verificado]. [nao verificado]
+- Desempenho e dados de produção [nao verificado].
+
+LEI-AKITA | padrao=Single Source of Truth | Histórico pela posição publicada, resposta por `DecisaoPergunta.composta`, locais por `get_postos_visiveis` e normalização compartilhada, conforme `app/templates/chamados/partials/_js_resolver.html:184,202` e `app/chamados/services/resolver.py:105,192,245`.
+
+## 27/12 09:01 · sessao 4d0ab64fb580 · COPILOTO-CONVERSA-POR-SESSAO · leitura · origem=Code
+
+RESUMO: achado | proximo: redesenhar a validade da aba na ultima volta | onde: app/templates/core/_copiloto.html:157
+DECISAO: redesenhar | classe B1 sim | classe B2 sim | classe B3 sim | lei: CLAUDE.md:166-171,222-235,277-281
+
+## 1. Mesma classe
+
+| Bloqueio | Mesma classe | Trechos literais dos laudos |
+|---|---|---|
+| B1 | **Sim**, x_2 B1 e B2 | x_2: “A aba antiga continua mostrando a conversa de outra conta.” x_3: “A aba antiga ainda pode expor texto de outra conta”. `_copiloto.html:157-188` |
+| B2 | **Sim**, x_2 B1 | x_2: “Uma resposta atrasada continua aparecendo na aba antiga, mesmo quando `guardar()` recusa sua persistência.” x_3: “`propor()` pode receber uma resposta depois de `conferir()` apagar o painel.” `_copiloto.html:209-210,249-280` |
+| B3 | **Sim**, x_2 B3 | x_2: “Uma página desatualizada pode apagar a conversa da sessão atual.” x_3: “A própria invalidação pode destruir uma conversa válida”. `_copiloto.html:149-162`, `app/templates/login.html:152` |
+
+Em B3 mudou o escritor que provoca a perda. A classe continua sendo documento desatualizado destruindo estado válido. O gatilho por classe dispara apesar da queda de cinco para três bloqueios. `CLAUDE.md:216-227`
+
+## 2. Impacto medido
+
+Em oito dias, a sonda encontrou sete POSTs bem-sucedidos do copiloto, quatro contas usuárias e quatro pares IP+navegador. Um desses quatro pares tinha múltiplas contas. No universo geral, foram 21 de 2.481 pares (0,85%). `x_6_medida.txt:1-6`
+
+Há pelo menos duas contas associadas ao par compartilhado que usou o copiloto. O número de contas efetivamente atingidas e de navegadores físicos permanece [nao verificado].
+
+| Bloqueio | O que a pessoa vê ou perde |
+|---|---|
+| B1 | Perguntas e respostas da conta anterior. O histórico pode chegar ao core, embora seja descartado antes da mensageria. `app/templates/core/_copiloto.html:157-210`, `app/core/views_ia.py:936` |
+| B2 | Nomes, respostas, horários previstos, botão de validação e resultado de execução. `app/templates/core/_copiloto.html:249-280`, `app/chamados/views_cobrar.py:323-336` |
+| B3 | Até 40 mensagens guardadas, bolhas, rascunho, estado aberto e resposta em andamento. `app/templates/core/_copiloto.html:157-167,209-210`, `app/templates/login.html:152` |
+
+A medida não identifica trocas efetivas de sessão, abas simultâneas, chamadas de lote, exposições consumadas, perdas de conversa, colaboradores atingidos, dias ou minutos por competência. Três linhas ficaram sem leitura. `x_6_medida.txt:1-6`
+
+Quatro contas usuárias não provam o limite de menos de dez colaboradores afetados. A redução automática por impacto não está demonstrada. `CLAUDE.md:250-253,262-267`
+
+## 3. Produção anterior à obra
+
+Reconstrução pelo lado removido do patch x_5. Identidade independente da cópia com o hash solicitado [nao verificado].
+
+| Sequência | Antes da obra | Efeito da obra |
+|---|---|---|
+| B1 | A aba antiga mantém o texto e envia as seis últimas mensagens do armazenamento comum. A mensageria recebe o histórico saneado. | Melhora o armazenamento e o transporte à mensageria. A exposição no DOM antigo permanece possível. `x_5_codigo_da_obra.patch`, `app/templates/core/_copiloto.html:139-199`, `app/core/views_ia.py:931-936` |
+| B2 | A resposta de proposta já desenhava nomes, horários e botão, mesmo chegando atrasada. A execução enviava as referências com as credenciais vigentes. | A exposição já existia. A volta 1 acrescentou uma invalidação incompleta, que permite repovoar o painel depois de limpá-lo. `app/templates/core/_copiloto.html:234-280`, `app/chamados/views_cobrar.py:279-298` |
+| B3 | A tela de entrada não removia o histórico. Uma resposta de login atrasada não destruía a conversa corrente. | **Regressão criada pela volta 1.** A remoção incondicional provoca perda persistida e invalidação do DOM. `x_5_codigo_da_obra.patch`, `app/templates/login.html:152`, `app/templates/core/_copiloto.html:157-162,209-210` |
+
+## 4. Produtores reais
+
+**B1 — Sim.** A emissão do token existe em `app/api/views.py:2997-3023`. A ponte autentica outra conta e redireciona sem passar pela tela de entrada em `app/core/views.py:1241-1276`. A ciência de comunicados pode usar a casca sem copiloto em `app/comunicados/views.py:40-54`. Há ainda uma porta de retirada de setor em `app/core/views_usuarios.py:191-214`, registrada em `app/core/urls.py:87`. Reprodução da troca no mesmo navegador de produção [nao verificado].
+
+**B2 — Sim.** As portas estão registradas em `app/chamados/urls.py:44-48`. A proposta produz os dados pessoais em `app/chamados/views_cobrar.py:305-336`. A execução possui produtor real e RBAC próprio em `app/chamados/views_cobrar.py:264-298`. A ordem efetiva das respostas no navegador [nao verificado].
+
+**B3 — Sim, quanto ao produtor do documento.** A porta entrega HTML de login quando desautenticada e a limpeza executa sem condição. `app/core/views.py:45-79`, `app/templates/login.html:152`. A execução deliberadamente fora de ordem permanece [nao verificado].
+
+Nenhum dos três apresenta ausência demonstrada de produtor. Por isso não cabe despachá-los como reprodução exclusivamente em memória. A dúvida sobre as sequências bloqueia. `CLAUDE.md:166-171`
+
+## 5. Desenho
+
+Estimativas de linhas de produto para a última volta, sujeitas à contagem efetiva [nao verificado].
+
+| Saída | Custo estimado | Cobertura e saldo |
+|---|---:|---|
+| (a) Remendar três pontos | 20–35 linhas | Cobre eventos e portas enumeradas. Mantém a validade dependente do armazenamento e da cobertura das transições. `_copiloto.html:157-162,249-280` |
+| (b) Marca nas respostas das três portas | 20–30 linhas | Fecha o desenho de respostas produzidas sob outra sessão. Retirar a limpeza do login fecha B3. Ainda deixa a resposta produzida antes da troca e a aba que permanece sem fazer pedidos. `app/core/views_ia.py:931-949`, `app/chamados/views_cobrar.py:264-336` |
+| (c) Conservar somente armazenamento e histórico validados | 8–12 linhas removidas | Retira a regressão B3 e conserva C-7. Deixa B1 e B2 com exposição residual. `app/templates/core/_copiloto.html:156-162,209-210`, `app/templates/login.html:152` |
+
+**Escolha — (b), complementada por uma única conferência de atualidade no servidor.** A mesma marca já derivada em `app/core/ia_acoes.py:72-78` deve testemunhar a validade das três requisições. Uma consulta leve pela porta existente permite conferir novamente antes de exibir uma resposta produzida antes da troca e ao retomar uma aba.
+
+A conferência deve preceder também a execução do botão de lote. Conferir somente sua resposta seria tarde para a escrita já realizada. `app/chamados/views_cobrar.py:290-298`
+
+A aba perde a exposição visual ao perder foco e recupera o conteúdo somente após confirmação. O armazenamento continua servindo à persistência. A tela de entrada deixa de apagar as chaves. Custo estimado do desenho completo, por substituição das linhas de C-8 e C-9, 30–40 linhas de produto [nao verificado].
+
+Uma aba continuamente visível, sem evento nem requisição, não recebe conhecimento imediato de uma revogação remota. Fechamento universal nessa condição [nao verificado]. O último verificador precisa julgar esse limite expressamente.
+
+## 6. Decisão pela lei viva
+
+**DECIDIDO PELA LEI CLAUDE.md:166-171,222-235,277-281: redesenhar na última volta | contestavel.**
+
+A MENOS-E-MAIS elimina a multiplicação de remendos. A origem da validade já existe no servidor, conforme a LEI-AKITA 1 e 2. `CLAUDE.md:10-14,179-184`, `app/core/ia_acoes.py:72-78`
+
+A redução (c) isoladamente não serve porque deixa exposição de texto com produtores reais no caminho da fatia. Uma lista ao DP ou aviso também não impede essa exposição. `CLAUDE.md:166-171,268-270`
+
+O teto continua mandando. A estimativa não constitui autorização para ampliá-lo. Se o desenho não couber ou o último laudo continuar bloqueando, encerra-se a tentativa ou reduz-se somente ao que satisfizer o PRINCIPIO. `CLAUDE.md:231-234,277-283`
+
+A obra RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER permanece dependente da cura. A volta 2 precisa de `app/core/views_ia.py:881-889` para a conferência da porta, preservando C-7 em `app/core/views_ia.py:931-936`. O trabalho nesse arquivo deve ser serializado com a obra vizinha. `app/docs/CORTES.md:689`, `app/docs/BACKLOG.md:833`
+
+## 7. Pedido da volta 2
+
+PAPEL: construir
+
+OBRA: COPILOTO-CONVERSA-POR-SESSAO, volta 2 de 2.
+
+APETITE: ultima volta, dentro do teto de 40 linhas de produto e do saldo de testes dos contratos x_1 e x_4. Conferir o diff integral e o saldo antes de construir. Sem ampliação de teto. `CLAUDE.md:277-281` [nao verificado]
+
+BASE: @H@. COPIA: @W@ (HEAD = BASE, limpa).
+
+CASO-DE-ORIGEM: outra conta assume o navegador ou muda a autorização enquanto uma aba conserva conversa ou resposta em voo -> a aba perde a validade pelo servidor, limpa seu conteúdo e não desenha nem executa ações da autorização anterior, preservando a conversa vigente.
+
+ARQUIVOS: app/core/ia_acoes.py, app/core/views_ia.py, app/chamados/views_cobrar.py, app/templates/core/_copiloto.html, app/templates/login.html, app/core/tests/test_copiloto_conversa_por_sessao.py
+
+leitores:
+- `app/core/views_ia.py:931-936` — histórico recebido pela porta.
+- `app/templates/core/_copiloto.html:139-147,174-210` — restauração e envio.
+- `app/templates/core/_copiloto.html:249-280` — proposta e execução.
+- `app/core/context_processors_ia.py:32-33` — marca entregue ao documento.
+
+escritores:
+- `app/core/ia_acoes.py:72-78` — marca canônica da sessão e autorização.
+- `app/templates/core/_copiloto.html:149-173` — conversa persistida.
+- `app/templates/login.html:152` — remoção incondicional a retirar.
+
+decisoes:
+- C-11. Uma conferência comum, nas três portas, usa a marca existente e identifica a autorização da resposta. Documento vencido não comanda ação. Preservar RBAC, saneamento e consumidores existentes. `app/core/ia_acoes.py:72-78`, `app/core/views_ia.py:881-936`, `app/chamados/views_cobrar.py:264-336`
+- C-12. Um leitor comum de atualidade protege enviar, propor e executarLote, inclusive antes de desenhar respostas pendentes. Ocultar ao perder foco, conferir antes de restaurar a visibilidade. Marca incompatível limpa DOM, rascunho e ações antigas. `app/templates/core/_copiloto.html:157-162,190-210,249-280`
+- C-13. Retirar a limpeza incondicional da tela de entrada. A abertura de documento desatualizado não pode substituir a conversa vigente. `app/templates/login.html:152`, `app/templates/core/_copiloto.html:149-152`
+- C-14. Conservar C-7 e a continuidade da sessão válida, inclusive com armazenamento bloqueado. Nenhuma consulta adicional nas páginas comuns. `app/core/views_ia.py:931-936`, `app/core/tests/test_copiloto_conversa_por_sessao.py:117-118,157-182`
+
+RED:
+- Troca pela ponte real e retirada de permissão, sem atualizar armazenamento. Plantar conferência apenas local. `app/core/views.py:1241-1276`, `app/core/views_usuarios.py:191-214`
+- Resposta atrasada de cada uma das três portas após troca. Plantar ausência da conferência antes de desenhar, separadamente nas três respostas. `app/templates/core/_copiloto.html:209-210,249-280`
+- Executar botão produzido pela sessão anterior. Plantar aceitação da marca vencida na porta de execução. `app/chamados/views_cobrar.py:279-293`
+- Entregar login desatualizado após iniciar conversa válida. Plantar novamente a remoção incondicional. `app/templates/login.html:152`
+- Retomar documento antigo sem alterar armazenamento. Plantar restauração da visibilidade sem conferência do servidor. `app/templates/core/_copiloto.html:157-176`
+- Sessão válida com armazenamento bloqueado. Plantar invalidação baseada somente na indisponibilidade local. `app/templates/core/_copiloto.html:139-147`
+- Preservar a prova de histórico incompatível descartado pela porta. Plantar retirada da comparação da marca. `app/core/views_ia.py:936`
+
+perguntas de lei: 0
+
+PROIBIDO: arquivo fora de ARQUIVOS; outra volta; ampliar teto; mudar RBAC, regra de lote, resposta da IA ou saneamento do histórico; guardar conversa no servidor; consulta nova nas páginas comuns; apagar armazenamento na tela de entrada; alterar os trechos da recusa administrativa; migration, cache novo, polling, py_compile, suite inteira ou commit pelo construtor. [nao verificado]
+
+ENTREGA: primeira linha do r.md no formato RESUMO. Uma linha por decisão com arquivo:linha, prova pelas portas reais, RED com defeito plantado e trecho literal antes e depois, conferência do navegador nas ordens adversariais, contagem integral do diff, saldo do teto e pontos [nao verificado]. LEI-AKITA com padrao=Single Source of Truth. Sem declarar verde enquanto subsistir bloqueio pelo PRINCIPIO. `CLAUDE.md:166-171,277-281` [nao verificado]
 
 ## 27/12 08:58 · sessao a4deb30bfc8b · FOLHA-GESTAO-ETAPA-2 · verificador · origem=Code
 
@@ -1632,622 +1982,4 @@ RESUMO: bloqueia 5 | fila 1 | commit 9b2e653eec7bd5e0204abfa5dbba78fa11c4bbd6 | 
 - x_7 registra provas parciais verdes e mutantes derrubados. Os mutantes ainda correndo e a suite integral do comboio permanecem [nao verificado]. [nao verificado]
 - Confirmação independente do hash Git [nao verificado]. A leitura utilizou a cópia fornecida, sem metadados `.git`. Nenhum arquivo foi alterado ou teste executado. [nao verificado]
 
-## 27/12 08:26 · sessao a3433356f162 · GAVETA-CARREGA-UMA-VEZ-SO · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 4 | commit 4c13851b3ff3d2157f1b796f1c39bb4c9423982f | proximo: bateria de selos, suite do comboio e leitura final do pouso | onde: app/templates/core/_drawer_generico.html:135
-
-A leitura sustenta a retirada do ouvinte global. Não encontrei uma porta de produção que dependa exclusivamente dele. A execução da suíte inteira permanece [nao verificado]. A cópia também não contém metadados Git para conferência independente do hash e da base informados. [nao verificado]
-
-## 1. Quem dependia do ouvinte
-
-As duas cascas incluem a gaveta comum. O processamento explícito da abertura foi preservado. `app/templates/base.html:416`, `app/templates/base_app.html:154`, `app/templates/core/_drawer_generico.html:34-40`.
-
-### Censo das trocas pelo HTMX
-
-Todos os caminhos abaixo têm processamento nativo do HTML inserido, pelo ciclo de settle do HTMX. `app/core/tests/vendor/htmx-1.9.10.min.js:1`.
-
-| Família de trocas | Onde |
-|---|---|
-| Central, lista, paginação e Fio | `app/templates/chamados/painel_gestao.html:148,177,190,200,474,708`, `chamados/partials/_paginacao_chamados.html:6,11`, `chamados/partials/_lista_resumo.html:12,17`, `chamados/partials/modal_fio.html:50,57,141,193,200,302,322,335,346,398,413,437,551,562,573,673,689,702` |
-| Perguntas e prévia de lote | `app/templates/chamados/partials/_pergunta_card.html:111,130`, `_lote_preview.html:21` |
-| Calendário, Espelho e geolocalização | `app/templates/colaboradores/calendario_partial.html:46-64`, `colaboradores/detalhe.html:215`, `colaboradores/partials/_calendario_grade.html:87-88`, `chamados/partials/_resolver_pessoa.html:158` |
-| Painel Situacional e suas abas | `app/templates/colaboradores/partials/botao_painel_situacional.html:29-41`, `painel_situacional.html:306,319,323`, `_ps_lote.html:12`, `disponibilidade.html:4,8` |
-| Listas de colaboradores, benefícios e postos | `app/templates/colaboradores/beneficios_lista.html:24`, `partials/_lista_tabela.html:55,59`, `partials/_postos_tabela.html:45,49` |
-| Vínculo e fase de escala | `app/templates/colaboradores/partials/painel_vinculo.html:130,154,163,172-173,202`, `_fase_12x36.html:3,22-48`, `_calendario_fase.html:8-9` |
-| Wizard e tipos de escala | `app/templates/escala/tipos_lista.html:70`, `_tipos_resultado.html:16-41`, `wizard_tipo_escala.html:139,161,217` |
-| Férias | `app/templates/ferias/lista.html:23`, `_secao_colab.html:6,60,84,101,125,130,146,160,162,166` |
-| Fechamento e painel operacional | `app/templates/ponto/fechamento.html:281`, `_fech_lote.html:9`, `app/templates/core/painel_operacional.html:147`, `_painel_grid.html:6`, `_painel_lote.html:8`, `_painel_card.html:62` |
-| Folha, exportação e rescisão | `app/templates/folha/index.html:97`, `exportar.html:30,56`, `gestao.html:15`, `retrato_folha.html:43`, `_rescisao_drawer.html:5,14,17`, `_rescisao_colaborador.html:2`, `_rescisao_pagina_link.html:3-4`, `_rescisao_posicao.html:4` |
-| Holerites e relatórios | `app/templates/holerite/matriz_dp.html:29`, `_drawer_celula.html:14`, `_drawer_modo_lote.html:15-16`, `_drawer_modo_avulso.html:18-19`, `_lote_drawer.html:19`, `_envio_progresso.html:11-13`, `_lote_progresso.html:8-9,120-121`, `app/templates/relatorios/_lote_espelho_progresso.html:12-14` |
-| Troca de plantão, inclusive troca de alvo por cabeçalho | `app/templates/ponto/partials/_troca_de_plantao.html:12,24,28,35,46`, `app/ponto/views_troca_de_plantao.py:147` |
-
-As respostas OOB têm o mesmo processamento nativo. Conferi os filtros universais, as barras de gestão e retrato, o salvar vínculo, o placar operacional e os quadrinhos de holerites. `app/templates/core/_filtro_ativos.html:9`, `_filtro_estados.html:14`, `_painel_fragment.html:2`, `app/templates/folha/_gestao_barra.html:1`, `_retrato_barra.html:13`, `app/templates/colaboradores/partials/_salvar_vinculo.html:1`, `app/templates/holerite/_barra_holerite.html:6`, `_quadrinho_celula.html:11`, `app/core/tests/vendor/htmx-1.9.10.min.js:1`.
-
-### Inserções manuais com processamento explícito
-
-| Inserção | Quem processa |
-|---|---|
-| Gaveta genérica | `htmx.process(corpo)` — `app/templates/core/_drawer_generico.html:40` |
-| Espelho da ficha | `htmx.process(cont)` — `app/templates/core/_drawer_generico.html:178` |
-| Férias da ficha | `htmx.process(contf)` — `app/templates/core/_drawer_generico.html:191` |
-| Dashboard | `htmx.process(c)` e `htmx.process(corpo)` — `app/templates/core/dashboard2.html:23,40` |
-| Releitura da Resolver com `replaceWith` | `htmx.process(nova)` — `app/templates/chamados/partials/_js_resolver.html:275-276` |
-| Fio da Central | `htmx.process(cont)` — `app/templates/chamados/painel_gestao.html:567,582` |
-| Parcial interno do Situacional | `htmx.process(corpo)` — `app/templates/colaboradores/partials/painel_situacional.html:183-184` |
-| Painel de vínculo | `htmx.process(p)` — `app/templates/colaboradores/vincular.html:154-163` |
-
-### Inserções manuais sem processamento explícito
-
-| Caminho | Mecanismo encontrado |
-|---|---|
-| Arquivados e meus arquivados | Fetch e HTML convencional. `app/templates/chamados/partials/_busca_arquivados.html:68-70`, `_meus_arquivados.html:47-50` |
-| Agenda, edição do dia e modal do vínculo | Scripts próprios reinstalados pelos carregadores. `app/templates/colaboradores/partials/agenda_edit_dia.html:218-232`, `agenda_modal.html:222-239,257-273`, `app/templates/colaboradores/vincular.html:176-196` |
-| Gaveta de posto | Eventos delegados, inclusive para clones e substituições de células. `app/templates/colaboradores/partials/_gaveta_posto_script.html:44,67,78,143,180,197,231,247-280` |
-| Supervisores | Clones, `replaceChildren`, `adoptNode` e busca por script próprio. `app/templates/core/partials/_supervisores_script.html:57,66,78,99,109,132,215-233` |
-| LiveCell | A própria biblioteca instala o temporizador no novo nó. `app/static/js/live-cell.js:46-51,65-85` |
-| Atualização da lista Resolver | HTML lido com DOMParser e instalado com `replaceChildren`. Os gestos da lista usam dados e eventos delegados. `app/templates/chamados/partials/_js_resolver.html:43-51,166,193,221,525`, `app/templates/chamados/resolver.html:37-73` |
-| Fechamento, ausências, turnos, tipos e justificativas | Fetches próprios. `app/templates/ponto/fechamento.html:363-365`, `ausencias.html:232-248`, `turnos_abertos.html:137-139`, `tipos_ausencia.html:67-84`, `fila_justificativas.html:148-150` |
-| Solicitação de benefício | HTML e formulário convencional. `app/templates/colaboradores/fila_solicitacoes_beneficio.html:125,135-144` |
-| Usuários AD | Ficha por fetch e quadro montado por JS, com eventos próprios. `app/templates/core/config/usuarios_ad.html:113-115,350-381` |
-| Feed do dashboard | HTML produzido por `core/_d2_feed.html`. `app/templates/core/dashboard2.html:181`, `app/core/views.py:1175` |
-
-A busca também encontrou HTML produzido localmente para mapas, ícones, seleção de pessoas, tabelas, mensagens, folgas, controles de senha e notificações. Nessas inserções, não identifiquei um comando HTMX novo dependente do ouvinte. `app/static/js/geo-colab-map.js:40-54`, `hasner-icons.js:51`, `hasner-table.js:314`, `app/templates/relatorios/espelho_pdf_avulso.html:132-145`, `espelho_lote.html:101-154`, `historico_chamados.html:169`, `app/templates/escala/folga_calendario_editar.html:93,104,117,181`, `plano_folgas.html:149,312,329`, `wizard_tipo_escala.html:316,355,400`, `app/templates/chamados/form_abertura.html:197-226,273-295`, `meu_atendimento.html:236,319,347`, `app/templates/inteligencia/index.html:306,320`, `app/static/pwa.js:195,199,357`.
-
-O `insertAdjacentHTML` encontrado insere um ícone local. O clone do formulário de regularização acrescenta campos ao formulário existente. `app/templates/relatorios/espelho_pdf_avulso.html:142`, `app/templates/colaboradores/partials/_form_regularizar.html:23`.
-
-O HTML guardado no histórico HTMX também passa por `Ue` e pela execução das tarefas, tanto em restauração do cache quanto em cache miss. `app/core/tests/vendor/htmx-1.9.10.min.js:1`, funções `ar`, `ir` e `nr`.
-
-**Fila 1 — hospedeiro legado `#col-painel`.** Se existir, a ficha entra por `innerHTML` sem processamento, apesar de conter formulário `hx-post`. A busca encontrou a consulta ao hospedeiro, mas nenhum elemento que o produza nesta cópia. O caminho também não emitia `afterSwap` na implementação anterior. `app/templates/core/_drawer_generico.html:119-126`, `app/templates/colaboradores/partials/painel_colaborador.html:208-210`. Porta ativa e regressão desta obra [nao verificado].
-
-## 2. O HTMX de casa
-
-**Sim, nos três casos perguntados.**
-
-Na versão local 1.9.10:
-
-- `Ie` implementa `outerHTML` e chama `m`.
-- `m` percorre todas as raízes da resposta e agenda `Oe` para cada elemento inserido.
-- `Oe` chama `zt`, que processa o próprio elemento mediante `_t` e depois seus descendentes mediante `Pt`.
-- `Ht` reconhece `hx-post` e instala os gatilhos correspondentes.
-
-Fonte de todos os quatro passos: `app/core/tests/vendor/htmx-1.9.10.min.js:1`.
-
-Quando o emissor é o próprio alvo, sua remoção não elimina as tarefas agendadas para os elementos novos. O processamento também funciona com múltiplas raízes e OOB. `app/core/tests/vendor/htmx-1.9.10.min.js:1`, funções `Ie`, `m`, `Ee` e `Oe`.
-
-As duas cascas solicitam exatamente `htmx.org@1.9.10`. O navegador de teste substitui essa URL pelo vendor local. `app/templates/base.html:19`, `app/templates/base_app.html:19`, `app/core/tests/navegador_com_portas.py:90,130`. Bytes efetivamente servidos em produção [nao verificado].
-
-## 3. O caso de 27/08
-
-O botão **Corrigir (admin)** continua habilitado para POST após cada troca da seção, pela leitura do código. A primeira instalação vem do processamento explícito da aba Férias. As seguintes vêm do `outerHTML` nativo. `app/templates/core/_drawer_generico.html:191`, `app/templates/ferias/_secao_colab.html:1,146-166`, `app/core/tests/vendor/htmx-1.9.10.min.js:1`.
-
-A confirmação também continua instalada por evento delegado no corpo do documento. `app/templates/core/_dialogo.html:251-260`.
-
-A mesma conclusão vale para criar e excluir período, agendar, vender dias, enviar, editar e cancelar agendamento. `app/templates/ferias/_secao_colab.html:6,60,84,101,125,130,160-166`.
-
-O teste novo executa uma correção de datas e, após a primeira troca, um cancelamento administrativo de outro agendamento. Verifica POSTs, saldo, ausências e auditoria. Após a segunda troca, verifica a presença da mensagem e a retirada do formulário cancelado. `app/core/tests/test_smoke_gaveta_carrega_uma_vez.py:222-267`.
-
-Um terceiro POST sobre a seção resultante da segunda troca ainda não é exercitado por esse roteiro. Execução desse terceiro gesto [nao verificado].
-
-## 4. Ouvintes irmãos
-
-A retirada preserva os mecanismos próprios de inicialização e os eventos nativos emitidos pelo HTMX.
-
-| Ouvinte | Conferência |
-|---|---|
-| `contexto-volta:conteudo` | Continua emitido após os fetches e a releitura. Os consumidores fazem restauração de posição, rotulagem e atualização de estado. `app/templates/core/_drawer_generico.html:44,179`, `app/templates/chamados/partials/_js_resolver.html:277,464-471`, `app/templates/core/_posicao_volta.html:163-169` |
-| Popover | Abre por eventos próprios, observa a retirada do gatilho e devolve o painel ao nó original. `app/static/js/popover-acao.js:105-108,110-142,145-162` |
-| Calendário | Navegação HTMX nativa e submissões delegadas na Resolver. `app/templates/colaboradores/calendario_partial.html:46-64`, `app/templates/chamados/partials/_js_resolver.html:422,531-604` |
-| LiveCell | `scan` e `wire` próprios, incluindo reinicialização após substituir a célula. `app/static/js/live-cell.js:50-51,65-85` |
-| Filtro e paginador situacional | O seu `afterSwap` continua filtrado pela rota de linhas. `app/templates/colaboradores/partials/painel_situacional.html:114-123` |
-| Central | Permanecem restauração de rolagem, placar, destaque de linha e movimentação do cabeçalho do Fio. `app/templates/chamados/painel_gestao.html:304-312,369-373,589-598`, `chamados/partials/_lista_chamados.html:185-192` |
-| Outros | Reabertura de painéis, filtro operacional e autofill. `app/templates/colaboradores/vincular.html:168-172`, `app/templates/escala/tipos_lista.html:127-129`, `app/templates/core/painel_operacional.html:161-167`, `app/static/js/hasner-ui.js:121` |
-
-Um ponto conferido especificamente foi a movimentação do cabeçalho do Fio antes do settle. O parcial movido não contém emissores HTMX. `app/templates/chamados/painel_gestao.html:589-598`, `app/templates/colaboradores/partials/_cabecalho_ficha.html:6`.
-
-Não encontrei consumidor de produção que precise de uma segunda emissão de `htmx:afterProcessNode` para funcionar. Comportamento integral no navegador [nao verificado].
-
-## 5. Load, revealed e polling
-
-Censo independente dos 13 elementos com `load`.
-
-| Elementos | Comportamento esperado |
-|---|---|
-| Resolver, contagem da Central, disponibilidade e pendências | Uma carga por instalação de cada elemento. `app/templates/chamados/partials/_resolver_pessoa.html:158`, `app/templates/chamados/painel_gestao.html:17`, `app/templates/colaboradores/partials/painel_situacional.html:319,323` |
-| Seis sentinelas de paginação | Uma carga por offset, com atraso de 150 ms e substituição da sentinela. `app/templates/core/_painel_grid.html:6`, `_painel_lote.html:8`, `app/templates/ponto/fechamento.html:281`, `_fech_lote.html:9`, `app/templates/colaboradores/partials/painel_situacional.html:306`, `_ps_lote.html:12` |
-| Fase 12x36 | Uma carga inicial, seguida por parcial sem `load`. `app/templates/colaboradores/partials/painel_vinculo.html:172-173`, `_fase_12x36.html:3` |
-| Dois seletores de exportação | Uma carga inicial quando há empresa selecionada e nova carga por mudança. `app/templates/folha/exportar.html:30`, `index.html:97` |
-
-Não encontrei produtor de `hx-trigger="revealed"` na aplicação. O vendor possui implementação própria que marca o elemento revelado. `app/core/tests/vendor/htmx-1.9.10.min.js:1`, funções `Lt`, `gt` e `mt`.
-
-Os cinco pontos de polling também usam implementação nativa:
-
-- Operacional, 60 s. `app/templates/core/painel_operacional.html:147`.
-- Estado da porta da folha, 5 s. `app/templates/folha/_estado_da_porta.html:1`.
-- Lote de holerites, 3 s. `app/templates/holerite/_lote_progresso.html:8-9`.
-- Envio de holerites, 2 s. `app/templates/holerite/_envio_progresso.html:11-13`.
-- Lote de espelhos, 2 s. `app/templates/relatorios/_lote_espelho_progresso.html:12-14`.
-
-O vendor limita o `load` pelo estado `loaded`; o polling agenda o próximo ciclo e verifica se o elemento continua conectado. Reprocessar um elemento com hash de atributos alterado pode apagar esses estados. A retirada elimina essa fonte de reinicialização. `app/core/tests/vendor/htmx-1.9.10.min.js:1`, funções `qt`, `ot`, `_t`, `Ne` e `Le`.
-
-Contagens individuais de todos os gatilhos em execução [nao verificado].
-
-## 6. O texto digitado
-
-**O dado fornecido sustenta a cura da substituição indevida do calendário.**
-
-O teste abre o menu no primeiro `afterSwap`, digita antes do settle e exige a sobrevivência do mesmo menu, do mesmo campo e do texto. Também exige exatamente um GET e nenhum POST. `app/core/tests/test_smoke_gaveta_carrega_uma_vez.py:269-304`.
-
-O resultado fornecido das 12 repetições sem rolagem foi `OK`. O código do teste continua cobrando o estado desde a primeira resposta, inclusive depois de os pedidos sossegarem. `app/core/tests/test_smoke_gaveta_carrega_uma_vez.py:282-301`.
-
-## 7. Testes e sensibilidade [nao verificado]
-
-| Percurso | Leitura |
-|---|---|
-| Resolver | A volta do ouvinte deve derrubar a contagem exata de dois calendários, um por abertura e releitura. `app/core/tests/test_smoke_gaveta_carrega_uma_vez.py:124-169` |
-| Situacional | A volta do ouvinte deve derrubar a contagem exata das duas rotas automáticas. `app/core/tests/test_smoke_gaveta_carrega_uma_vez.py:171-196` |
-| Menu | A resposta excedente retira o nó original, contrariando `det.isConnected`. `app/core/tests/test_smoke_gaveta_carrega_uma_vez.py:269-304` |
-| Férias | Protege o funcionamento após a retirada do ouvinte. O mutante pertinente retira o processamento explícito da aba ou o processamento nativo do swap. `app/core/tests/test_smoke_gaveta_carrega_uma_vez.py:202-267` |
-
-O placar fornecido registra queda dos cinco defeitos plantados, inclusive nas duas cascas para os quatro percursos de navegador. `x_5_placar_dos_defeitos.txt:3-7`. A asserção exata atingida em cada mutante, além do selo de abertura, e sua reexecução no commit final [nao verificado]. [nao verificado]
-
-A troca de casca é válida para testar a infraestrutura compartilhada. A Resolver estende `base_tpl` diretamente. Central e Lista declaram `base.html` e recebem a troca do pai durante o teste. A asserção verifica qual template foi efetivamente usado. `app/templates/chamados/resolver.html:1`, `app/templates/chamados/painel_gestao.html:1`, `app/templates/colaboradores/lista.html:1`, `app/core/tests/test_smoke_gaveta_carrega_uma_vez.py:75-98`.
-
-Isso prova o funcionamento dos percursos sob a casca alternativa renderizada pelo teste. Disponibilidade dessas duas telas com a casca alternativa pela renderização normal de produção [nao verificado]. [nao verificado]
-
-**Fila 2 — lacunas da cobertura.** Faltou exercer paginação automática com múltiplos offsets no Situacional e um novo ato após a segunda troca de Férias. O teste de quiescência também não acompanha temporizadores de `load delay:150ms` ainda sem XHR. `app/core/tests/test_smoke_gaveta_carrega_uma_vez.py:39-52,171-196,259-267`, `app/templates/colaboradores/partials/painel_situacional.html:306`.
-
-O selo de prévia do lote conserva a exigência de `htmx.process` após a injeção por fetch. A alteração é textual e não muda a cobrança. `app/holerite/tests/test_selo_previa_lote.py:15-16,43-51`.
-
-## 8. Sobras
-
-Encontrei uma referência que descreve como vigente o reprocessamento pela casca. É o comentário da troca de plantão. `app/templates/ponto/partials/_troca_de_plantao.html:3`.
-
-A nota do selo de prévia e o comentário da gaveta já descrevem corretamente o processamento explícito do fetch. `app/holerite/tests/test_selo_previa_lote.py:15-16`, `app/templates/core/_drawer_generico.html:35-40`.
-
-Outras referências ao ouvinte removido como mecanismo vigente [nao verificado].
-
-## 9. O acerto dos testes [nao verificado]
-
-**Menu:** tirar a rolagem elimina a corrida demonstrada pelo dado raspado. A regra da interface fecha o popover quando ocorre rolagem fora dele. A função de fechamento devolve o mesmo painel ao `details`, sem limpar o valor dos campos. `app/static/js/popover-acao.js:145-157,196-198`.
-
-Nas quatro trilhas fornecidas, houve um único calendário, o menu fechou, o campo continuou no documento e o texto permaneceu intacto. A falha era de abertura e visibilidade, conforme a asserção composta do teste. `app/core/tests/test_smoke_gaveta_carrega_uma_vez.py:301`.
-
-Uma pessoa que rolar fora do menu também pode fechá-lo. A leitura do código indica que poderá reabri-lo com o texto preservado enquanto o calendário continuar instalado. `app/static/js/popover-acao.js:110-119,145-157,196-198`. A reabertura por gesto humano [nao verificado].
-
-Pelo diff fornecido, a regra de fechamento por rolagem já existia na main. Comparação independente do arquivo com o commit-base [nao verificado]. [nao verificado]
-
-**Fila 3 — console do Situacional.** A igualdade integral da lista de erros continua rigorosa para erros inesperados, mas ficou dependente de exatamente dois eventos de recurso inválido. Os dois inicializadores usam a mesma URL `data:image/gif;base64,@@`, e o coletor acrescenta cada evento `Log.entryAdded` recebido. `app/templates/colaboradores/partials/painel_situacional.html:217,327`, `app/core/tests/smoke_feriado_chromium.js:194-198`, `app/core/tests/test_smoke_gaveta_carrega_uma_vez.py:100,197-200`.
-
-A reutilização do recurso pode tornar essa contagem instável. Variação efetiva entre rodadas [nao verificado]. Esse é o risco mais evidente de nova queda da suíte 
-
-[truncado em 20000 de 22314 caracteres]
-
-## 27/12 08:25 · sessao 97edc34f9e9a · CENTRAL-DE-ACAO-LISTA-F2 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code conferir RED-CERTO, mutantes e suíte | onde: app/chamados/services/lista_resolver_lavrada.py:209
-
-## Entrega B2
-
-Reconstrução integral, comparação anterior ao conserto e publicação atômica construídas sobre a porta de B1. O comando simula por padrão e publica mediante `--apply`. (`app/chamados/management/commands/reconstruir_lista_resolver.py:11-31`)
-
-A conferência estática de sintaxe dos cinco arquivos passou. Execução dos testes em PostgreSQL e dos mutantes [nao verificado]. [nao verificado]
-
-## Decisões
-
-| Decisão | Implementação |
-|---|---|
-| D-1 | Trava advisory compartilhada entre frota, pessoa e caso. `lista_resolver_lavrada.py:28-38,226-228` |
-| D-2 | Transação exterior em `REPEATABLE READ`, com modo explícito de leitura. `lista_resolver_lavrada.py:230-233` |
-| D-3 | Invalidação do catálogo na entrada e saída da fotografia. `lista_resolver_lavrada.py:234,259-260` |
-| D-4 | HE, resposta e enriquecimento recebem o mesmo instante. `lista_resolver_lavrada.py:74-85` |
-| D-5 | Montagem única, enriquecimento e publicação em lotes de 50 pessoas. `lista_resolver_lavrada.py:72-85,185-192` |
-| D-6 | Comparação de chaves, duplicidades, campos, versão e completude. `lista_resolver_lavrada.py:128-173` |
-| D-7 | Comparação anterior à escrita pela porta existente. `lista_resolver_lavrada.py:245-255` |
-| D-8 | Transação única abrangendo todos os lotes, retiradas e controle. `lista_resolver_lavrada.py:230-260` |
-| D-9 | Comando manual com simulação, aplicação e recortes. `reconstruir_lista_resolver.py:14-31` |
-| D-10 | Carimbo integral registrado no selo de escritores. `app/core/tests/test_contract_escritores_estado.py:34` |
-
-## Simulação
-
-`reconstruir_lista_resolver` apresenta JSON com escopo, versão, instante, duração, contagens por tipo e diferenças por campo. Exemplo ilustrativo, conforme `reconstruir_lista_resolver.py:28-31` e `lista_resolver_lavrada.py:128-173`:
-
-```json
-{
-  "modo": "SIMULACAO",
-  "escopo": "frota",
-  "versao": 1,
-  "agora": "2026-12-23T15:00:00+00:00",
-  "duracao_s": 1.234,
-  "vivos": {"chamado": 2, "he": 0},
-  "gravados": {"chamado": 2, "he": 0},
-  "diferencas": {
-    "chamado": {
-      "faltantes": 1,
-      "excedentes": 1,
-      "competencia_mes": 1
-    }
-  }
-}
-```
-
-Com `--apply`, as diferenças continuam representando o estado anterior à correção. (`lista_resolver_lavrada.py:245-255`)
-
-## Interrupção da publicação
-
-| Ponto da interrupção | Comportamento previsto pelo código |
-|---|---|
-| Trava ocupada | Termina com `OCUPADO`. `reconstruir_lista_resolver.py:27` |
-| Durante leitura ou comparação | Publicação anterior preservada. `lista_resolver_lavrada.py:230-245` |
-| Após escrever o primeiro lote | Rollback da transação integral. `lista_resolver_lavrada.py:185-192,230` |
-| Após retirar excedentes | Rollback das inserções, atualizações e retiradas. `lista_resolver_lavrada.py:254` |
-| Após gravar o controle, antes do commit | Rollback também do controle. `lista_resolver_lavrada.py:255` | [nao verificado]
-| Após o commit | Fotografia integral publicada. Próxima execução compara novamente. `lista_resolver_lavrada.py:230-260` | [nao verificado]
-
-A prova de rollback inclui exceção após o primeiro lote e encerramento do processo publicador por `SIGKILL` antes do segundo. (`app/chamados/tests/test_reconstruir_lista_resolver.py:205-255`). Resultado efetivo [nao verificado].
-
-## RED-CERTO e mutantes
-
-Os trechos abaixo identificam o código construído e as alterações a plantar pelo Code. A mordida efetiva na BASE e a morte dos mutantes estão [nao verificado].
-
-| RED | Motivo esperado do vermelho na BASE | Mutante | Teste | [nao verificado]
-|---|---|---|---|
-| R-1 | A porta exige pessoa ou caso. BASE `lista_resolver_lavrada.py:141-142` | Interromper a enumeração após o primeiro lote. | `test_reconstruir_lista_resolver.py:52` |
-| R-2 | Ausência de publicação integral. BASE `lista_resolver_lavrada.py:134-154` | Retornar quando `lotes` estiver vazio. | `test_reconstruir_lista_resolver.py:72` |
-| R-3 | Comando e modo de simulação inexistentes. BASE `lista_resolver_lavrada.py:148-154` | Aplicação por padrão. | `test_reconstruir_lista_resolver.py:82` |
-| R-4 | Comparador inexistente. BASE `lista_resolver_lavrada.py:111-123` | Calcular o relatório após reparar. Remover também, em mutante independente, a contagem de duplicidades da fonte. | `test_reconstruir_lista_resolver.py:103` |
-| R-5 | Comparação de versão e controle inexistente. BASE `lista_resolver_lavrada.py:126-131` | Suprimir individualmente comparação da versão das linhas, do controle ou validade do carimbo. | `test_reconstruir_lista_resolver.py:128` |
-| R-6 | Reconstrução em múltiplos lotes inexistente. BASE `lista_resolver_lavrada.py:150-152` | Usar `READ COMMITTED`. | `test_reconstruir_lista_resolver.py:175` | [nao verificado]
-| R-7 | Concorrente integral inexistente. BASE `lista_resolver_lavrada.py:141-142` | Dispensar a trava na frota. | `test_reconstruir_lista_resolver.py:186` |
-| R-8 | Concorrente integral inexistente. BASE `lista_resolver_lavrada.py:134-154` | Usar chaves advisory diferentes por modalidade. | `test_reconstruir_lista_resolver.py:196` |
-| R-9 | Publicação integral inexistente. BASE `lista_resolver_lavrada.py:150-154` | Confirmar cada lote em transação independente. | `test_reconstruir_lista_resolver.py:205` |
-| R-10 | Comparação integral inexistente. BASE `lista_resolver_lavrada.py:69-76` | HE consulta o relógio de parede independentemente. | `test_reconstruir_lista_resolver.py:257` |
-| R-11 | Invalidação associada à fotografia inexistente. BASE `lista_resolver_lavrada.py:148-154` | Retirar a invalidação inicial ou a limpeza final, separadamente. | `test_reconstruir_lista_resolver.py:269` |
-| R-12 | Comando e recorte por competência inexistentes. BASE `lista_resolver_lavrada.py:134` | Buscar excedentes considerando toda a frota. | `test_reconstruir_lista_resolver.py:312` |
-
-### Trechos para plantar os defeitos
-
-**R-1 — Enumeração**
-
-Código construído (`lista_resolver_lavrada.py:81`):
-
-```python
-for inicio in range(0, len(ids), LOTE_PESSOAS):
-```
-
-Mutante:
-
-```python
-for inicio in range(0, min(len(ids), LOTE_PESSOAS), LOTE_PESSOAS):
-```
-
-**R-2 — Frota vazia**
-
-Código construído (`lista_resolver_lavrada.py:254-255`):
-
-```python
-_persistir(lotes, existentes)
-_garantir_controle(agora, controle, integral=integral)
-```
-
-Mutante:
-
-```python
-if lotes:
-    _persistir(lotes, existentes)
-    _garantir_controle(agora, controle, integral=integral)
-```
-
-**R-3 — Simulação**
-
-Código construído (`reconstruir_lista_resolver.py:15`):
-
-```python
-parser.add_argument('--apply', action='store_true')
-```
-
-Mutante:
-
-```python
-parser.add_argument('--apply', action='store_true', default=True)
-```
-
-**R-4 — Comparação anterior à correção**
-
-Código construído (`lista_resolver_lavrada.py:245`):
-
-```python
-resultado = _comparar(lotes, existentes, controle, agora)
-```
-
-Mutante, substituir o resultado retornado após a publicação por:
-
-```python
-resultado = _comparar(
-    lotes, list(CasoResolverLavrado.objects.all()),
-    AvisoResolver.objects.filter(chave_evento=CHAVE_CONTROLE).first(),
-    agora,
-)
-```
-
-Para a duplicidade, retirar separadamente a linha de `lista_resolver_lavrada.py:150`:
-
-```python
-diferentes[linha.tipo]['duplicadas_fonte'] += 1
-```
-
-**R-5 — Versão e carimbo**
-
-Retirar individualmente as verificações construídas em `lista_resolver_lavrada.py:139-142,165-166`:
-
-```python
-if linha.versao_lista != VERSAO_LISTA:
-    diferentes[linha.tipo]['versao_lista'] += 1
-if not _carimbo_valido(linha.lista_lavrada_em, agora):
-    diferentes[linha.tipo]['lista_lavrada_em'] += 1
-```
-
-```python
-if controle.versao_controle != VERSAO_LISTA:
-    diferentes['controle']['versao_controle'] += 1
-```
-
-**R-6 — Isolamento**
-
-Código construído (`lista_resolver_lavrada.py:233`):
-
-```python
-cursor.execute('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, ' + modo)
-```
-
-Mutante:
-
-```python
-cursor.execute('SET TRANSACTION ISOLATION LEVEL READ COMMITTED, ' + modo) [nao verificado]
-```
-
-**R-7 — Trava integral**
-
-Código construído (`lista_resolver_lavrada.py:226`):
-
-```python
-with publicacao_exclusiva() as pegou:
-```
-
-Mutante, importando `nullcontext`:
-
-```python
-with (publicacao_exclusiva() if individual else nullcontext(True)) as pegou:
-```
-
-**R-8 — Chave compartilhada**
-
-Código construído (`lista_resolver_lavrada.py:226`):
-
-```python
-with publicacao_exclusiva() as pegou:
-```
-
-Mutante:
-
-```python
-with publicacao_exclusiva(CHAVE_TRAVA_LISTA + int(individual)) as pegou:
-```
-
-Adaptar a aquisição e liberação para receber a chave distinta nas linhas 31 e 38 do mesmo arquivo.
-
-**R-9 — Commit intermediário** [nao verificado]
-
-Código construído (`lista_resolver_lavrada.py:189-190`):
-
-```python
-for lote in lotes:
-    retirar.difference_update(_gravar_lote(lote, antigas))
-```
-
-Mutante, retirar a publicação da transação exterior e substituir o laço por:
-
-```python
-for lote in lotes:
-    with transaction.atomic():
-        retirar.difference_update(_gravar_lote(lote, antigas))
-```
-
-A prova interrompe antes da segunda escrita, momento em que esse mutante já teria confirmado a primeira.
-
-**R-10 — Relógio**
-
-Código construído (`lista_resolver_lavrada.py:74`):
-
-```python
-he = gestao_he.pendentes_na_central(empresas_visiveis(), hoje=timezone.localdate(agora))
-```
-
-Mutante:
-
-```python
-he = gestao_he.pendentes_na_central(empresas_visiveis(), hoje=timezone.localdate())
-```
-
-**R-11 — Cache**
-
-Retirar separadamente cada chamada construída nas linhas 234 e 260:
-
-```python
-invalidar_cache()
-```
-
-O teste cobre o catálogo aquecido, a alteração por outro processo e a limpeza tanto no sucesso quanto no erro. (`test_reconstruir_lista_resolver.py:269-310`) [nao verificado]
-
-**R-12 — Alcance**
-
-Código construído (`lista_resolver_lavrada.py:239`):
-
-```python
-existentes = list(existentes)
-```
-
-Mutante:
-
-```python
-existentes = list(CasoResolverLavrado.objects.all())
-```
-
-### Idempotência da família
-
-A prova adicional verifica que uma segunda publicação integral conserva os campos de negócio e as PKs, avançando os carimbos. (`app/chamados/tests/test_porta_chamado_e3.py:121-135`)
-
-Mutante correspondente em `lista_resolver_lavrada.py:178`:
-
-```python
-linha.pk = None
-```
-
-## Contagem do diff
-
-| Arquivo | Adições | Remoções |
-|---|---:|---:|
-| `app/chamados/services/lista_resolver_lavrada.py:260` | 137 | 31 |
-| `app/chamados/management/commands/reconstruir_lista_resolver.py:31` | 31 | 0 |
-| `app/chamados/tests/test_reconstruir_lista_resolver.py:329` | 329 | 0 |
-| `app/core/tests/test_contract_escritores_estado.py:34` | 2 | 2 |
-| `app/chamados/tests/test_porta_chamado_e3.py:121` | 17 | 0 |
-| **Total** | **516** | **33** |
-
-Código de produção dentro do apetite, com 168 adições. Testes e selos somam 348 adições, 98 acima da estimativa superior, incluindo as provas de concorrência, encerramento do processo e retomada. [nao verificado]
-
-## Pendências
-
-- RED na BASE pelo motivo correto, mutantes, suíte inteira e execução dos selos [nao verificado]. [nao verificado]
-- Atomicidade, trava, isolamento e retomada efetivamente demonstrados no PostgreSQL [nao verificado].
-- Duração, memória e igualdade da frota em sombra e produção [nao verificado].
-- Declaração manual do comando pela sessão em `app/config/crons.py:843`, exigida pelo contrato `app/chamados/tests/test_contract_crons.py:229-255`.
-
-LEI-AKITA: origem=app/chamados/services/resolver.py:121, testemunha=app/chamados/services/resolver_caso.py:392 e app/ponto/services/gestao_he.py:459, RED=app/chamados/tests/test_reconstruir_lista_resolver.py:52, quem-mais-le=app/chamados/views_resolver.py:251-270, juizes novos=0, padrao=Single Source of Truth.
-
-## 27/12 08:23 · sessao 25589edff9e7 · RETRATO-PDF-CORTA-POR-QUE · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar RED-CERTO, mutantes e prova na sombra | onde: app/relatorios/tests/test_pdf_quebra_linha.py:63
-
-Construção entregue na cópia do hash `4c39d35902080edc4c76fe3b31244008f16e76a7`. A execução dos REDs permanece [nao verificado].
-
-## Decisões aplicadas [nao verificado]
-
-- **D-1.** Retrato com quebra de Colaborador, Posto, Escala, Por quê e cabeçalhos. `app/folha/views_retrato.py:468-494`
-- **D-2.** Depende de permanece `str`, com largura de 43 mm e cor do LED. Selo dos rótulos com contagem de 31 dias. `app/folha/views_retrato.py:482-494` · `app/relatorios/tests/test_pdf_quebra_linha.py:230`
-- **D-3.** Férias com nomes completos e `posto.nome`, aproveitando o `select_related` existente. `app/relatorios/services.py:314-315,353-354`
-- **D-4.** Férias com as cores vermelho, âmbar e cabeçalho branco em negrito. `app/relatorios/services.py:337-369`
-- **D-5.** HE com largura fixa, nome e posto completos, aviso quebrável e TOTAL em negrito. `app/ponto/views.py:855-879`
-- **D-6.** Inteligência com quebra das células de nome, empresa e cabeçalhos nas três listas. `app/inteligencia/views.py:565-582,619-637`
-- **D-7.** Histórico com valores e rótulos quebráveis nas duas tabelas superiores. Posto pelo nome. `app/relatorios/pdf_chamados.py:65-106`
-- **D-8.** Saldo para registro pela sessão no BACKLOG, conforme o censo fornecido. Registro efetivo [nao verificado].
-- **D-9.** Função compartilhada extraída e reutilizada pelo relatório de colaboradores. `app/relatorios/pdf_base.py:47-59` · `app/relatorios/views.py:1458-1460`
-- **D-10.** Escape único dos caracteres especiais, com quebra explícita entre segmentos dos motivos. `app/relatorios/pdf_base.py:47-59` · `app/folha/views_retrato.py:473-486`
-- **D-11.** `splitLongWords=1`, altura automática, `splitInRow=1` e repetição dos cabeçalhos aplicáveis. Selo de paginação com dois registros lógicos. `app/relatorios/pdf_base.py:53-59` · `app/relatorios/tests/test_pdf_quebra_linha.py:198-228`
-- **D-12.** Contrato dimensional sobre caracteres extraídos do PDF e associados à célula pelo MCID. `app/relatorios/tests/test_pdf_quebra_linha.py:63-173`
-
-## Larguras das tabelas
-
-Todas as medidas em mm, na ordem original das colunas.
-
-| Tabela | Antes | Depois | Soma antes → depois |
-|---|---|---|---:|
-| Retrato | 26/68/48/38/60/24 | 43/68/48/38/60/19 | 264 → 276 |
-| Férias | 45/32/40/22/15/26 | 85/75/40/22/15/26 | 180 → 263 |
-| HE | Automática | 65/29/46/12/22/20/32/25/25 | Automática → 276 |
-| Inteligência, faltosos | 90/60/25 | 90/60/25 | 175 → 175 |
-| Inteligência, scores | 90/60/25 | 90/60/25 | 175 → 175 |
-| Inteligência, férias | 90/55/30 | 90/55/30 | 175 → 175 |
-| Histórico, identificação | 35/130 | 35/130 | 165 → 165 |
-| Histórico, filtros | 40/125 | 40/125 | 165 → 165 |
-
-Fontes das medidas `app/folha/views_retrato.py:493-494` · `app/relatorios/services.py:362-363` · `app/ponto/views.py:870-871` · `app/inteligencia/views.py:619-637` · `app/relatorios/pdf_chamados.py:77-78,100-101`.
-
-## Conta em produção
-
-Conforme a sonda fornecida no anexo `x_3_conta_em_producao.txt:3-22`.
-
-| PDF | Nome | Posto | Empresa |
-|---|---:|---:|---:|
-| Retrato, acima da coluna original | 1/560 | 56/216 | — |
-| Férias, acima da coluna original | 235/560 | 216/216 | — |
-| HE, acima da largura proposta | 1/560 | 51/216 | — |
-| Inteligência, cada lista | 0/560 | — | 0/4 |
-| Histórico, identificação original | 0/560 | 3/216 | 0/4 |
-
-## REDs entregues
-
-Arquivo `app/relatorios/tests/test_pdf_quebra_linha.py`.
-
-| Selo | Motivo esperado do RED |
-|---|---|
-| Linha 186 | Invasão de nome e posto no Retrato, incluindo o caso ARCOS DOURADOS |
-| Linha 198 | Motivo comprido, dois donos, quebra explícita e paginação |
-| Linha 230 | Largura insuficiente de Depende de |
-| Linha 245 | Cortes e invasão em Férias, cores das linhas |
-| Linha 267 | Cortes, aviso comprido, dimensões e TOTAL da HE |
-| Linha 292 | Invasão nas três listas da Inteligência |
-| Linha 307 | Invasão na identificação e nos filtros do Histórico |
-
-O instrumento exige a presença das tabelas, integridade textual, quantidade de registros, dimensões, limites horizontais dos glifos e número de passagens auditáveis. `app/relatorios/tests/test_pdf_quebra_linha.py:63-173`
-
-## Defeitos a plantar individualmente
-
-Trechos literais da cura e respectivas substituições para a mutação. Execução e mordida [nao verificado].
-
-| Local | Antes de plantar | Depois de plantar |
-|---|---|---|
-| Retrato:483 | `celula_texto(_l.get('_nome') or '(cadastro ausente)', _cel)` | `_l.get('_nome') or '(cadastro ausente)'` |
-| Retrato:484 | `celula_texto(getattr(_l.get('_posto'), 'nome', '') or '', _cel)` | `getattr(_l.get('_posto'), 'nome', '') or ''` |
-| Retrato:486 | `celula_texto(_motivo, _cel)` | `_motivo` |
-| Férias:353, célula crua | `celula_texto(p.colaborador.nome or '', estilo)` | `p.colaborador.nome or ''` |
-| Férias:353, corte | `p.colaborador.nome or ''` | `(p.colaborador.nome or '')[:32]` |
-| Férias:354, corte | `p.colaborador.posto.nome if p.colaborador.posto else '-'` | `(p.colaborador.posto.nome if p.colaborador.posto else '-')[:20]` |
-| Férias:354, posto com empresa | `p.colaborador.posto.nome if p.colaborador.posto else '-'` | `str(p.colaborador.posto or '-')` |
-| HE:862, célula crua | `celula_texto(c['nome'], cel)` | `c['nome']` |
-| HE:862, corte | `c['nome']` | `c['nome'][:34]` |
-| HE:863, corte | `c['posto'] or '—'` | `(c['posto'] or '—')[:20]` |
-| HE:865, aviso cru | `celula_texto(c['he_rotulo'] or ('%.2f' % c['he_lavrada']), cel)` | `c['he_rotulo'] or ('%.2f' % c['he_lavrada'])` |
-| Inteligência:580 | `celula_texto(nome, s_normal), celula_texto(empresa, s_normal)` | `nome, empresa` |
-| Histórico:77 | `[[celula_texto(k, rotulo), celula_texto(v, valor)] for k, v in ident_data]` | `ident_data` |
-| Histórico:100 | `[[celula_texto(k, rotulo), celula_texto(v, valor)] for k, v in filtros_legivel]` | `filtros_legivel` |
-| Histórico:67 | `colab.posto.nome` | `str(colab.posto)` |
-| `pdf_base.py:59` | `splitLongWords=1` | `splitLongWords=0` |
-| `pdf_base.py:50` | `return s.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')` | `return s` |
-| Retrato:494 | `43 * _mm` | `26 * _mm` |
-| HE:870-871 | `Table(dados, repeatRows=1, splitInRow=1, colWidths=[w * _mm for w in (65, 29, 46, 12, 22, 20, 32, 25, 25)])` | `Table(dados, repeatRows=1, splitInRow=1)` |
-| Férias:351 | `textColor=cor` | `textColor=colors.black` |
-| HE:856 | `fontName='Helvetica-Bold'` | `fontName='Helvetica'` |
-| Retrato:493 | `repeatRows=1` | `repeatRows=0` |
-| Retrato:493 | `splitInRow=1` | `splitInRow=0` |
-| HE:868 | `str(vis['totais']['minutos'])` | `str(vis['totais']['minutos'] + 1)` |
-| HE:860 | `for c in vis['colabs']:` | `for c in vis['colabs'][:-1]:` |
-
-Mutantes adicionais de auditoria.
-
-- Suprimir a chamada `registrar_emissao_pdf(...)`, atribuindo `registro = None`. `app/relatorios/pdf_base.py:179-189`
-- Introduzir na Inteligência uma chamada a `registrar_emissao_pdf` após `doc.build(story)`. O selo exige uma passagem e zero novos registros auditáveis. `app/inteligencia/views.py:645` · `app/relatorios/tests/test_pdf_quebra_linha.py:145-153`
-
-## Consumidores
-
-- O relatório de colaboradores e o ranking Quem cobrar reutilizam o escape compartilhado. `app/relatorios/views.py:1557,1746`
-- Os dois testes consumidores foram ajustados exclusivamente na leitura da representação da célula. `app/folha/tests/test_retrato_pdf.py:382-386` · `app/folha/tests/test_gestao_folha.py:735-739`
-- A verificação pública continua consumindo o hash da emissão. `app/chamados/views.py:1290-1327` · `app/relatorios/pdf_base.py:176-201`
-
-## Contagem do diff
-
-| Classe | Adições | Remoções | Total |
-|---|---:|---:|---:|
-| Produto | 81 | 43 | 124 |
-| Testes | 341 | 4 | 345 | [nao verificado]
-
-Os dez arquivos da lista fechada compõem o diff. O arquivo novo tem 333 linhas.
-
-**Verificação estática:** análise de sintaxe Python dos dez arquivos e `git diff --check` sem erros.
-
-**Pendente:** execução dos REDs, mutantes, testes obrigatórios, suíte, imagem mascarada da sombra e verificação efetiva da geometria. O Python disponível na cópia não possui ReportLab instalado. [nao verificado] [nao verificado]
-
-O posto de origem foi incluído no selo. Para o maior comprimento informado pela sonda, foi utilizado um posto sintético de 47 caracteres. Identidade do posto efetivamente mais comprido e competência do incidente [nao verificado].
-
-LEI-AKITA: origem=app/relatorios/pdf_base.py:53, testemunha=portas existentes dos cinco PDFs, RED=app/relatorios/tests/test_pdf_quebra_linha.py:63, quem-mais-le=app/relatorios/views.py:1557,1746, juizes novos=0, padrao=contratos estruturais
-
-_7459 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7462 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

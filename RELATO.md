@@ -25344,3 +25344,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 08:58 colhido PAINEL-APROVA-COM-CONFIRMACAO construtor_v1/r.rc (08:58 rc=0): volta 1 construida; confere o diff.
 - 08:58 colhido SMOKE-NAVEGADOR-NAO-FECHA v1/verif2/r.rc (08:58 rc=0): segunda leitura (volta 1 de 2) bloqueia 5, fila 7.
 - 09:00 DESPACHO SMOKE-NAVEGADOR-NAO-FECHA (LACO por classe, dois verificadores seguidos): comparar os laudos e decidir a volta 2 -> Codex leitura, laco_v1. Nenhum construtor antes da decisao.
+- 09:03 PAINEL-APROVA-COM-CONFIRMACAO: volta 1 de 2 gravada em 54b22563e (a confirmacao vale so para o motivo lido); v1/r1 (2 grupos e 12 defeitos) e v1/verif largados.
+- 09:04 colhido CENTRAL-DE-ACAO-LISTA construtor_v2/r.rc (09:02 rc=0): volta 2 de 2 construida (posicao de cada entrada do historico, resposta do instante da lista, gaveta continua depois da navegacao, posto so de quem a conta ve); diff em conferencia.
+- 09:04 colhido COPILOTO-CONVERSA-POR-SESSAO laco_v1b/r.rc (09:01 rc=0): mesma classe nos 3; decisao pela lei (PRINCIPIO e ENTRADA-DE-OBRA 5): redesenhar na ultima volta -- a marca do servidor vale para as tres respostas da aba, confere antes de desenhar e antes de executar, e a tela de entrada deixa de apagar. Teto de 40 linhas mantido.
