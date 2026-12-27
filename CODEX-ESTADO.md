@@ -1,7 +1,57 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 06:50** · publicado em **27/12/2026 06:52** (UTC-3)
+> Ultima resposta processada: **27/12/2026 07:07** · publicado em **27/12/2026 07:08** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 07:07 · sessao e475d2389923 · CENTRAL-DE-ACAO-LISTA · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 12 | proximo: construir (1) em copia e aguardar a parte A para (2) | onde: x_1_aval.txt:8,11 [nao verificado]
+ITENS: 1 verde | 2 verde [nao verificado]
+
+## DIVERGENCIA
+
+Nenhuma encontrada nas regras vivas consultadas. Os cortes expressos do Ronald prevalecem dentro do escopo autorizado. `CLAUDE.md:31-32`.
+
+## OBSERVACAO
+
+**1. Item (1), a:** a cura está expressamente autorizada. Os chamadores de `itens_sem_decisao` são:
+
+- Resolver: `so_acima=True`, limite da empresa e `colab=colab_id`, opcional na lista e preenchido na gaveta. `app/chamados/services/resolver.py:68-69,105,180`.
+- Ciência em lote: `so_acima=False`, busca e colaborador opcionais. `app/ponto/views.py:600-603`.
+- Autorização por período: `so_acima=True`, busca e colaborador obrigatório. `app/ponto/views.py:671-673`.
+
+**2. Chamadores de `enriquecer`:** `itens_sem_decisao`, com limite e busca (`app/ponto/services/gestao_he.py:429`); calendário da Resolver, com retrato individual, limite e `dono='admin'` (`app/chamados/services/resolver_he.py:30-32`); PDF, com limite, busca, praça, posto, estado e dono (`app/ponto/views.py:817-823`); Gestão de HE, com esses argumentos mais `colab` (`app/ponto/views.py:966-967`).
+A Gestão depende do universo inteiro para oferecer praças e postos; os totais seguem o recorte e a ordem é pela maior espiga e nome. O corte em `itens_sem_decisao` preserva esse contrato. `app/ponto/services/gestao_he.py:237-251,378-393`.
+
+**3. Os oito testes existem**, todos pelos nomes citados: [nao verificado]
+- `app/ponto/tests/test_o214_item2_autorizar_periodo.py:1`, `app/ponto/tests/test_o214_item4_dia_do_admin.py:1`, `app/ponto/tests/test_o214_ponta_pequena.py:1`, `app/ponto/tests/test_atos_he_exigem_acao_na_entrada.py:1`.
+- `app/ponto/tests/test_tela_gestao_he_filtros.py:1`, `app/ponto/tests/test_tela_gestao_he_calendario.py:1`, `app/ponto/tests/test_feriado_um_juiz_porta.py:1`, `app/core/tests/test_volta_ao_contexto.py:1`.
+
+**4. Item (1), b:** censo direto completo: `verbos.py:34` recebe `vivo_qs`; `fio.py:756` recebe `_vivos`; `medir_passivo_slot_celula.py:206` recebe `vivos, conferir_vitalidade=True`, todos em `app/chamados/`. Há leitores indiretos adicionais: Resolver, fila, cobrança, arquivamento e ficha do colaborador. `app/chamados/services/resolver.py:39`, `app/chamados/services/fila.py:55`, `app/chamados/views_cobrar.py:85`, `app/chamados/views_arquivar.py:137`, `app/colaboradores/services/ficha.py:155`.
+
+**5. Regra dos créditos:** C6 (`app/core/juizes.py:301`), `q_vivas` como pré-filtro, veredito lavrado e confirmação opcional pelo juiz; destino vivo vence o pai, destino morto ou ausente credita o pai vivo. Resposta exige instante e texto pela L-130. `app/chamados/models.py:4239-4256`, `app/chamados/services/raiox.py:51-175`, `app/chamados/juizes.py:2301-2308`, `app/docs/LEIS.md:153`. Selo de desempenho: `app/core/tests/test_selo_performance.py:280,557-570`, teto de 12 consultas. Selo de invariantes existente: `app/chamados/tests/test_creditos_perguntas_invariantes.py:28-63`.
+
+**6. Item (1), c e d:** medida, alvo, tolerância ao desempenho e duas voltas são decisões expressas. Medição somente leitura respeita `CLAUDE.md:158` e `.claude/skills/cura-e-selos/SKILL.md:18`. O portão das três empresas é `all(competencia_entregue(e, 12, 2026, registro=False) for e in empresas_alvo)`. Cada chamada responde pela tripla empresa, mês e ano. Conta TXT vigente não invalidado. `registro=True` retorna o próprio registro ou `None`. Holerite e pagamento externo são outras perguntas. `app/folha/export.py:670-708`.
+
+**7. Item (1), e e f:** os 37 grupos do estudo entram no censo, mantendo os 31 atos anteriores e o relógio. Os atos adicionais que alteram existência, coluna ou ordem exigem prova; os exclusivos da gaveta ficam documentados. Antecipação e miolo da matriz ficam adiados pelo corte. `x_1_aval.txt:9-10`, `app/docs/CORTES.md:2479,2497-2506`, `app/docs/PLANO-PADROES.md:11`.
+
+**8. Item (2), a, b e c:** `decidir_he` aceita desligado e qualquer data válida, inclusive após desligamento. Confere estado, `autorizar_he`, motivo de autorização com mínimo de 10 caracteres, minutos positivos, idempotência, trava e trilha. Agenda recálculo individual após commit. `app/ponto/portas/he.py:110-125,178-251`.  
+A rota nova deve conferir pessoa visível, estado de desligamento, data de início da empresa, janela até desligamento/ontem, total atual do dia, limite e exclusão da GUARDA antes de chamar a porta. A casca existente usa `ver_folha` e `get_colaboradores_visiveis`. `app/folha/views_rescisao.py:51-57`, `app/colaboradores/mixins.py:238-265`, `app/ponto/portas/he.py:297-313`. A L-097 exige a porta de escrita própria, satisfeita pela chamada direta. `app/docs/LEIS.md:117`.
+
+**9. Item (2), a e d:** as quatro funções existem. `posicao` entrega o espelho recortado (`app/folha/services/rescisao.py:91-128`); `pendencias_he_da_janela` retorna uma entrada por ponta, com o total do dia repetido (`app/folha/porta_export.py:157-204`); `acima_do_limite` compara o total diário estritamente acima do cadastro (`app/ponto/portas/he.py:297-313`). Desduplicar por dia, sem somar novamente esse total.
+`estado_por_dia` retorna somente estado; os minutos gravados devem ser lidos pela mesma autoridade `DecisaoHE.objects.vigentes()`. São a fotografia da decisão. `app/ponto/services/gestao_he.py:69-95`, `app/ponto/models.py:1315-1358`. O teste confirma que a autorização pode retirar o dia da pendência (`app/ponto/tests/test_he100_dia_sem_previsto.py:125-131`). Comparar decisão vigente e número lavrado cabe na L-002/L-095, preservando a distinção entre minutos decididos e rubricas efetivamente lavradas. `app/docs/LEIS.md:60,115`.
+
+**10. Item (2), e, f e Proibido:** a falha antiga de escopo está expressamente destinada à fila; a busca atual é por PK (`app/ponto/views.py:535-542`). O comando pula TXT idêntico, enquanto a tela registra nova geração. `app/folha/management/commands/regerar_txt_dominio.py:118-129`, `app/folha/views.py:298-302`, `app/folha/models.py:204-218`. Continua obrigatório completar a lista quando o vigente ainda não a possui, conforme x_5, seção das observações de 13:51.
+
+**11. Competência exportada:** PARADA 2 exige `!` para «tocar o GRAVADO de competencia EXPORTADA» (`CLAUDE.md:193`). A regra consolidada determina «exportada SEM linha recalcula pela L-113» (`.claude/skills/dinheiro-e-exportacao/SKILL.md:36-43`, `app/docs/LEIS.md:160-161`). O aval autoriza literalmente «nas outras, mesmo com TXT ja gerado, o clique do DP recalcula so aquela pessoa» (`x_1_aval.txt:18`). Compatível. A porta grava a decisão mesmo quando a guarda barra o recálculo, portanto a rota deve barrar a competência guardada antes da escrita. Hoje a guarda contém 09/2026. `app/ponto/portas/he.py:238-250`, `app/ponto/services/fechamento.py:39-53`. O aviso ao DP permanece exigido e existe no recálculo genérico. `app/ponto/services/fechamento.py:1204-1214,1570-1571`.
+
+**12. Emendas, Proibido e Pronto:** nenhuma cláusula anterior ficou sem dono. Permanecem as 24 comparações, o escritor único, as restrições da matriz, a identidade por cadastro, as travas por pessoa, a vigência própria da rescisão, o teto e o rito integral. `app/docs/CORTES.md:2476-2487,2493-2508,2214-2217`. Atenção à data de início inclusiva do contrato, à remissão no DINHEIRO item 3 e ao registro das duas respostas. `app/docs/CORTES.md:2214-2217`, `.claude/skills/paradas-e-avais/SKILL.md:35-38`. O Pronto exige prova dos casos de origem, igualdade das leituras e testes dos atos existentes. `CLAUDE.md:46-47`.
+
+## NAO VERIFICADO
+
+- O aval atual, os estudos e o topo de 05:28 foram conferidos pelos anexos fornecidos. A identidade Git e a presença desses documentos no commit são [nao verificado]. [nao verificado]
+- **Sobreposição:** os arquivos mínimos das curas são `app/ponto/services/gestao_he.py:291-293,429` e `app/chamados/services/raiox.py:65`. A lista tem autorização para mexer em `chamados/`, mas o diff exato permanece [nao verificado]. A gaveta que carrega uma vez tem causa registrada em `_drawer_generico.html`, arquivo distinto (`app/docs/BACKLOG.md:3066`). Parte A da Folha, Gestão de campo, painel da ausência, Copiloto e testes de navegador: interseção dos diffs das cópias vivas [nao verificado].
+- Entrega efetiva da 12/2026 nas três empresas, medidas novas, execução dos testes e efeito da autorização sobre o lavrado e o TXT [nao verificado]. [nao verificado]
 
 ## 27/12 06:50 · sessao 12d36c11a5d5 · RELATO-ENXUTO-1212-1305 · construtor · origem=Code
 
@@ -1530,33 +1580,4 @@ Certificação pendente pelo Code e Opus final, conforme `CLAUDE.md:348-354`.
 
 LEI-AKITA: padrao=Single Source of Truth.
 
-## 27/12 05:46 · sessao d160aec9a7b6 · RELATO-ENXUTO-1212-1305 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code confere RED-CERTO e opus verifica | onde: bin/tests/test_hora_da_secao_nao_e_futura.sh:54
-
-- D-1. Uma chamada por fonte, com `-L` por título. Fonte sem título dispensada. `bin/tests/test_hora_da_secao_nao_e_futura.sh:63`
-- D-2. Vivo com blame simples. Diário com `-M1 -C1 -C1`. `bin/tests/test_hora_da_secao_nao_e_futura.sh:68`
-- D-3. Vereditos do x_3 preservados nas provas executadas. `bin/tests/test_hora_da_secao_nao_e_futura.sh:285`
-
-**Mutantes executados**
-
-Todos retornaram RC 1.
-
-| Defeito | Antes | Depois | Motivo do RED |
-|---|---|---|---|
-| Retirar `-C` | `else ['-M1', '-C1', '-C1']` | `else ['-M1']` | Autoria virou a da rotação. `:294` |
-| Terceiro `-C` | `else ['-M1', '-C1', '-C1']` | `else ['-M1', '-C1', '-C1', '-C1']` | Argumentos divergentes. `:298` |
-| Retirar `-L` | `*opcoes, *intervalos,` | `*opcoes,` | Argumentos divergentes. `:298` |
-| Pular formato desconhecido | `if linha.startswith('## ')` | `if any(forma.match(linha) for forma in TITULOS)` | Diagnóstico desapareceu. `:294` |
-
-Arquivo das referências da tabela: `bin/tests/test_hora_da_secao_nao_e_futura.sh`.
-
-**Medição final:** RC 0 em **12,79 s**, abaixo dos 40 s. Dois títulos julgáveis, zero futuros. `bin/tests/test_hora_da_secao_nao_e_futura.sh:368`
-
-**Diff:** +76/-19, total de **95 linhas**, somente no selo autorizado.
-
-**Pendente:** certificação pelo Code e opus. Desempenho em produção [nao verificado].
-
-LEI-AKITA padrao=Single Source of Truth — leitor comum em `app/core/esteira_vigia.py:116`, consumido em `bin/tests/test_hora_da_secao_nao_e_futura.sh:58`.
-
-_7394 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7395 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
