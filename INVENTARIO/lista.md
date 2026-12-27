@@ -1,6 +1,6 @@
 donos ESTRUTURA: 7
-deploy: 2026-12-27 03:40:08.368458 95cebc65c6d88ceea76c82c09e40ac189db77463 0
-hora: 2026-12-27T03:40:55-03:00
+deploy: 2026-12-27 10:10:54.949087 64a3328cf0c8837f52f31a8f33da9c3a3b9001d8 0
+hora: 2026-12-27T10:15:49-03:00
 
 ## Bateria
 
@@ -62,7 +62,7 @@ hora: 2026-12-27T03:40:55-03:00
 | ESC-04 | escala | espelho | app/ponto/turnos.py:255 | app/ponto/tests/test_inventario_escala.py:252 | ponto.tests.test_inventario_escala.InventarioEscalaTest.test_ESC_04_plantao_noturno_cct_pertence_a_entrada | sem suite | [nao verificado] | [nao verificado] | Conta o trabalho de um plantão noturno no dia em que a pessoa entrou. | L-085 |
 | ESC-05 | escala | espelho | app/ponto/motor_calculo_v2.py:1095 | app/ponto/tests/test_inventario_escala.py:272 | ponto.tests.test_inventario_escala.InventarioEscalaTest.test_ESC_05_plantao_noturno_clt_relogio_e_hora_reduzida | sem suite | [nao verificado] | [nao verificado] | Aplica a hora noturna reduzida a partir das marcações do plantão. | clt: art. 73 |
 | ESC-06 | escala | espelho | app/ponto/motor_calculo_v2.py:1023 | app/ponto/tests/test_inventario_escala.py:294 | ponto.tests.test_inventario_escala.InventarioEscalaTest.test_ESC_06_plantao_previsto_em_feriado | sem suite | [nao verificado] | [nao verificado] | Aplica a regra do feriado a um plantão que já estava previsto. | L-086 |
-| ESC-07 | escala | espelho | app/escala/models.py:1399 | app/ponto/tests/test_inventario_escala.py:309 | ponto.tests.test_inventario_escala.InventarioEscalaTest.test_ESC_07_feriado_na_folga_do_plantao | sem suite | [nao verificado] | [nao verificado] | Mantém a folga do plantão quando ela cai num feriado. | L-022/L-024 |
+| ESC-07 | escala | espelho | app/escala/models.py:1519 | app/ponto/tests/test_inventario_escala.py:309 | ponto.tests.test_inventario_escala.InventarioEscalaTest.test_ESC_07_feriado_na_folga_do_plantao | sem suite | [nao verificado] | [nao verificado] | Mantém a folga do plantão quando ela cai num feriado. | L-022/L-024 |
 | ESC-08 | escala | espelho | app/ponto/calculador/regras.py:418 | app/ponto/tests/test_inventario_escala.py:326 | ponto.tests.test_inventario_escala.InventarioEscalaTest.test_ESC_08_folga_comum_autorizada_em_rubrica_unica | sem suite | [nao verificado] | [nao verificado] | Lança o trabalho autorizado na folga uma só vez e no campo próprio. | L-086/L-095 |
 | ESC-09 | escala | espelho | app/docs/BACKLOG.md:2201 | app/ponto/tests/test_inventario_escala.py:350 | ponto.tests.test_inventario_escala.InventarioEscalaTest.test_ESC_09_descanso_entre_jornadas_de_22h_a_8h | sem suite | ESTRUTURA | app/docs/FILA.md:23 | Avisa quando houve menos de onze horas de descanso entre dois turnos. | clt: art. 66 |
 | ESC-09-HE50 | escala | espelho | app/docs/FILA.md:41 | app/ponto/tests/test_inventario_escala.py:382 | ponto.tests.test_inventario_escala.InventarioEscalaTest.test_ESC_09_HE50_lancamento_do_deficit | sem suite | [nao verificado] | [nao verificado] | Expõe a decisão pendente sobre pagar como extra o descanso que faltou. | sem lei: pergunta-esc-09-he50 |
