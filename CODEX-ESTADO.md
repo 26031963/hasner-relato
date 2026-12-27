@@ -1,7 +1,104 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 00:36** · publicado em **27/12/2026 00:37** (UTC-3)
+> Ultima resposta processada: **27/12/2026 00:48** · publicado em **27/12/2026 00:52** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 00:48 · sessao ffdecebbd501 · CENTRAL-DE-ACAO-LISTA · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 9 | proximo: atualizar o brief da LISTA e abrir o construtor na vaga livre | onde: app/docs/CORTES.md:1313
+ITENS: 1 verde | 2 verde | 3 verde | 4 verde [nao verificado]
+
+**DIVERGENCIA**
+
+Nenhuma. O corte Ronald tem autoridade expressa para decidir ordem, escopo e sobre quem se refaz a cópia (CLAUDE.md:212-215).
+
+**OBSERVACAO**
+
+1. **Item 1 — Dependência.** TUDO-ANDA diz literalmente “construcao em paralelo em copia propria; so o POUSO respeita a ordem e o arquivo em comum” (app/docs/PROMPTS.md:3677). Responde às duas regras de fila para as três obras, sem necessidade de emenda adicional (.claude/skills/fila-e-dossie/SKILL.md:17,35).
+2. **Base da LISTA.** O wrapper exige HEAD igual ao hash informado e inventário limpo (bin/codex_pergunta.sh:796,801). Não exige igualdade com a main. O precedente da O199 autoriza precisamente construir sobre árvore ainda não pousada (app/docs/CORTES.md:1313), compatibilizando o corte com a LEI-AKITA 10 (CLAUDE.md:33).
+   - Na junção, reaplicar o delta próprio sobre a main atual, conferir conflitos, renovar provas afetadas, certificar a árvore resultante e obter sua aprovação final. O import tardio de obra empilhada roda duas vezes, inclusive contra o commit inferior (app/docs/CORTES.md:2348-2349; .claude/skills/raias-e-pouso/SKILL.md:42-48).
+3. **Item 2 — SMOKE.** A antecipação está expressamente autorizada. A porta atual espera `executa_com_prazo` antes de extrair o veredito (app/core/tests/test_smoke_chromium.py:104-125). A investigação dos 9/15 estouros da pista 3 continua obrigatória pelo anexo x_2, linha 13.
+4. **Chamadores em voo confirmados:**
+   - GAVETA: app/core/tests/test_smoke_resolver.py:11,92.
+   - CAMPO: app/core/tests/test_smoke_gaveta_do_posto.py:20,204; app/core/tests/test_smoke_painel_campo.py:10,96; app/core/tests/test_smoke_supervisao_campo.py:18,349.
+   - FOLHA: app/folha/tests/test_smoke_gestao_folha.py:8,146.
+   - Esses cruzamentos pedem compatibilidade da porta, junção e prova dos consumidores. A ordem autorizada permanece (app/docs/PROMPTS.md:3677).
+5. **Item 3 — Dossiê.** O x_4 contém mapa A1/A2, censo, autoridades, contrato dos números, leis, casos RED, arquivos previstos e declaração de zero perguntas de lei. A matriz está materialmente encaminhada nas tabelas de RED. Exigência aplicável: .claude/skills/fila-e-dossie/SKILL.md:32-34.
+   - Antes do construtor, nomear expressamente o padrão `CQRS com projecoes reconstruiveis`/`fonte unica`, completar a matriz com estados e transições e atualizar o cruzamento com todas as obras em voo (app/docs/GLOSSARIO.md:11,25; app/docs/LEIS.md:146).
+   - Atualizar também a vez no fecho do dossiê e conferir a amostra do censo e o brief vivo (.claude/skills/fila-e-dossie/SKILL.md:34).
+6. **Arquivos da FOLHA.** As listas previstas no x_4 e x_5 não apresentam interseção direta com GAVETA, LISTA ou CAMPO. Há dependência dos componentes compartilhados da gaveta e do navegador. A PILHA cruza potencialmente `app/folha/views.py::gerar_dominio_txt`, citado no seu próprio aval (app/docs/CORTES.md:2218; app/folha/views.py:128).
+7. **Vez anterior da FOLHA.** Esperava LISTA, velocidade F1 e HAIKU F1. O aval novo substitui expressamente essa vez. A velocidade e o HAIKU conservam seus próprios contratos. A condição antiga de encerramento sem pouso merece ser registrada para as novas dependências da Folha (app/docs/CORTES.md:2214).
+   - TXT-RESCISAO-DOMINIO continua depois da parte A, com contrato aprovado, duas fatias e teto próprio. O contrato da parte B continua devido no RELATO (app/docs/BACKLOG.md:1555; app/docs/CORTES.md:2214).
+8. **Item 4 — Ordem.** LISTA, SMOKE e FOLHA nas vagas livres, preservando lote 5, cabem no corte Ronald. Permanecem as prioridades externas e a janela do registro do ESMERIL (app/docs/BACKLOG.md:8-10; app/docs/CORTES.md:2364,2412). As duas vagas estão confirmadas em bin/codex_vagas.conf:1 e a exclusividade da bateria em app/docs/CORTES.md:1483,1488.
+9. **Proibido e Pronto.** Compatíveis com a abertura de construção. O Pronto deste corte registra o despacho, enquanto cada obra conserva seus portões de pouso (CLAUDE.md:326; .claude/skills/cura-e-selos/SKILL.md:38-54; app/docs/LEIS.md:133-135).
+
+**NAO VERIFICADO**
+
+- Existência, limpeza e conteúdo efetivo de f8b6067f2, vagas e processos vivos [nao verificado].
+- Chamadas dos testes novos da GAVETA ausentes nesta cópia, diff efetivo da PILHA e interseções futuras [nao verificado]. [nao verificado]
+- Auditoria de 30 dias de Reavaliar, medidas reais e provas executadas [nao verificado].
+- Registro do corte de 27/12 nos arquivos vivos e demais documentos posteriores à cópia [nao verificado].
+
+## 27/12 00:44 · sessao f3222f3763fa · GESTAO-DE-CAMPO-PAGINA-UNICA · construtor · origem=Code
+
+RESUMO: verde | bloqueia 0 | proximo: Code certificar RED-CERTO, mutantes e suite | onde: app/core/views_painel_campo.py:109
+
+### Decisões do lote 5
+
+- **Endereço:** praça e estado passam por `filtro.ler`. Praça ausente do universo da página equivale a Todas as praças. `app/core/views_painel_campo.py:109-119`
+- **Lado:** busca ou praça escolhida desabilita os botões de lado e preserva a escolha anterior. `app/templates/core/partials/_supervisores_script.html:49,309`
+- **Releitura:** os chamadores aguardam o resultado da leitura mais recente, incluindo eventual falha. `app/templates/core/partials/_supervisores_script.html:189-225,404-407`
+- **Posto reativado:** acrescentado o teste pelas rotas existentes, cobrindo a linha vermelha, a recusa, a ligação de conta e Excluir. `app/core/tests/test_supervisao_campo.py:544`
+- **Caso de origem:** roteiro integrado nas duas cascas, a 1366 e 1920, com 13 conferências de largura por percurso, pedidos conferidos e Histórico aberto na mesma página. `app/core/tests/test_smoke_supervisao_campo.py:126-180,675`
+- **Prazo do navegador:** o congelamento do dia é suspenso durante a execução do Chromium. `app/core/tests/test_smoke_supervisao_campo.py:442-453`
+
+### RED-CERTO — defeitos a plantar
+
+| Regra | Trecho correto → mutante | Teste que deve reprovar | [nao verificado]
+|---|---|---|
+| Normalização da praça | `entradas.get('praca', '')` → valor cru de `request.GET` | `app/core/tests/test_smoke_supervisao_campo.py:579` |
+| Praça ausente | Conferir `praca_id in pracas` → aceitar qualquer praça | `app/core/tests/test_smoke_supervisao_campo.py:579` |
+| Normalização do estado | `entradas.get('estado')` → estado cru | `app/core/tests/test_smoke_supervisao_campo.py:579` |
+| Lado durante busca ou praça | `botao.disabled = buscando` → `botao.disabled = false` | `app/core/tests/test_smoke_supervisao_campo.py:517,556` |
+| Releitura ultrapassada | Retornar `pendente.resultado` → retornar ao terminar a requisição própria, mesmo ultrapassada | `app/core/tests/test_smoke_supervisao_campo.py:800` |
+| Aviso da releitura | Preservar o aviso completo da gravação → permitir que o evento o sobrescreva | `app/core/tests/test_smoke_supervisao_campo.py:800` |
+| Posto reativado, prova adicional | Recusar pelo motivo de conta → retirar a recusa em `estrutura.py:233-236` | `app/core/tests/test_supervisao_campo.py:544` |
+| Caso integrado | Excluir pela linha com destino vazio → utilizar o destino selecionado no quadro inferior ou suprimir a abertura do Histórico | `app/core/tests/test_smoke_supervisao_campo.py:675` |
+
+Os três REDs foram escritos antes dos respectivos consertos. Execução dos REDs, verdes e mutantes **[nao verificado]**.
+
+### Testes mudados [nao verificado]
+
+| Arquivo | Teste | [nao verificado]
+|---|---|
+| `app/core/tests/test_smoke_supervisao_campo.py:517` | Busca pelos dois lados e Com gente |
+| `app/core/tests/test_smoke_supervisao_campo.py:556` | Praça e recuperação do lado escolhido |
+| `app/core/tests/test_smoke_supervisao_campo.py:579` | Normalização dos endereços antigos |
+| `app/core/tests/test_smoke_supervisao_campo.py:675` | Caso de origem inteiro |
+| `app/core/tests/test_smoke_supervisao_campo.py:800` | Releituras sobrepostas, sucesso, falha e ordem invertida |
+| `app/core/tests/test_supervisao_campo.py:544` | Posto reativado com dono sem conta |
+| `app/core/tests/test_painel_campo_postos.py:35,59` | Conferência do número de turno pelo texto renderizado |
+
+### Censo de órfãos — L-111
+
+**Retirados no diff**
+
+- `data-em-turno-total`, duplicação consumida exclusivamente pelos testes. A conferência passou ao número efetivamente exibido. `app/templates/core/partials/_supervisores_quadros.html:80-83`, `app/core/tests/test_painel_campo_postos.py:30-47`
+- Textos antigos que descreviam quatro quadros dentro da aba Supervisores. `app/core/tests/test_smoke_supervisao_campo.py:1`, `app/core/tests/test_supervisao_campo.py:1`
+
+**Fora dos arquivos autorizados**
+
+- `data-nome` na linha de escolha de pessoas perdeu seu leitor de produção com a retirada do arrastar colaboradores. Ainda possui leitores de teste. `app/templates/core/partials/_supervisores_pessoas.html:3`, `app/core/tests/test_supervisao_campo.py:155,159`
+- `gente.q`, contexto sem consumidor identificado, já existente antes da obra. `app/core/views_supervisao_campo.py:124`
+- `data-por-pessoa` e `data-efeitos`, marcadores sem leitor identificado, também anteriores à obra. `app/templates/core/partials/_painel_campo_dia.html:32-33`
+
+### Verificação
+
+- Sintaxe AST dos quatro arquivos Python modificados e `git diff --check` conferidos.
+- Chromium, Ruff, suíte, mutantes e desempenho **[nao verificado]**. [nao verificado]
+- Contas livres por perfil em produção **[nao verificado]**.
+
+LEI-AKITA: origem=app/core/views_painel_campo.py:109 e app/templates/core/partials/_supervisores_script.html:201, testemunha=app/core/filtro.py:68, RED=app/core/tests/test_smoke_supervisao_campo.py:517,579,800, quem-mais-le=app/templates/core/partials/_supervisores_script.html:189,405, juizes novos=0, padrao=Single Source of Truth.
 
 ## 27/12 00:36 · sessao 8685faff72ac · CENTRAL-DE-ACAO-LISTA · verificador · origem=Code
 
@@ -1198,24 +1295,4 @@ O controle pode elevar em memória `TOLERANCIA_HE_MIN_DIA` para `10**9`, valor c
 
 As sugestões de implementação e respectivas referências foram encaminhadas ao agente principal.
 
-## 26/12 22:45 · sessao e3dc80d5098e · - · - · origem=Ronald (tmux)
-
-- A árvore candidata semeia 2640 minutos e 1 repouso até 15/12/2026, 2520 e 2 a partir de 16/12/2026, 2400 e 2 a partir de 16/12/2027. A fábrica do motor pede explicitamente `incluir_carga=False`. `app/core/migrations/0018_carga_semanal.py:11-25` · `app/core/regua_cct.py:510`
-- Controle positivo sugerido: interceptar a fábrica real `get_motor`, injetar feriados na janela e `feriado_em_dobra=True`. O motor consome esses parâmetros na apuração de HE. `app/ponto/motor_calculo_v2.py:900-907,1023-1043,1082-1093,3511-3542`
-- Há um achado operacional. O próprio `--rodar` importa duas linhas `MetricaSnapshot` antes do programa, fora do atomic. Comparar o marcador da lavra entre as partes. O dinheiro deixou de depender dessa lavra. `bin/sombra.sh:136-166,624` · `app/ponto/services/esmeril_espelho.py:320-328`
-- A trava padrão serializa as execuções concorrentes. `bin/sombra_trava.sh:21-40`
-- Proponho 64–128 partes pelo custo das consultas diárias da régua e dos fechamentos, com prazo de 60 segundos. Tempo efetivo [nao verificado]. `app/escala/alimentacao.py:301-330` · `app/core/regua_cct.py:303-341`
-
-## 26/12 22:44 · sessao 6fb1d54a32a9 · - · - · origem=Ronald (tmux)
-
-Níveis (c) e (d) podem ser medidos integralmente em memória.
-
-- `classificar_export(empresa, mes, ano, fechamentos=[fech])` fornece classificação e motivos individuais. `app/folha/export.py:881-1153`.
-- `montar_linhas_export(empresa, mes, ano, itens=itens, fechamentos=[fech])` retorna as linhas reais e o conjunto de entradas. `app/folha/export.py:804-856`.
-- Para retidos, emitir os campos mensais crus e `prontidao(fech)`. O simulador existente arredonda a fotografia dos retidos. `app/folha/export.py:1203-1287`, `app/folha/management/commands/simular_folha.py:64-93`.
-- Montar por pessoa permite identificar registros 11 sem usar matrícula na saída. Mascarar somente a matrícula do registro 10, preservando os demais caracteres. `app/folha/export.py:34-44,215-256`.
-- Empresa sem integração é estado explícito do simulador real. `app/folha/export.py:23-33`, `app/folha/management/commands/simular_folha.py:133-140`.
-
-Execução e neutralidade efetiva [nao verificado].
-
-_7267 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7269 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
