@@ -12,7 +12,7 @@ Medido em produção com a gaveta nova: abrir uma pessoa leva de 2,0 a 2,1 s (me
 PERGUNTA: (a) conserto primeiro essas duas leituras, meço, e o miolo só entra na tabela se a gaveta continuar acima de 1 s; ou (b) o miolo da gaveta já entra na tabela pronta, com as duas leituras consertadas junto. Recomendo (a): o alvo de 1 s cabe sem guardar segunda cópia do que a gaveta mostra, que teria 37 atos para manter em dia (o mapa contava 31). As duas opções mexem em leitura dentro de ponto/, que o aval de 00:15 deixou de fora, e nenhuma muda conta nem dinheiro. O estudo do Codex recomendava (b). Tudo em logs/CENTRAL-DE-ACAO-LISTA/gaveta_piscada/r.md.
 
 ESPERANDO: EC141-JORNADA-42H-1012-1110 na prova da sombra das 04:40 e na volta 2 de 2 da busca; GESTAO e LISTA no construtor | pid=4133655 | arquivo=logs/EC141-JORNADA-42H-1012-1110/txt12_l2/prova_sombra/inteira/r.rc
-AVISO: CLEAR devido desde 03:59
+AVISO: CLEAR devido desde 04:07
 RESPONDIDA por Ronald (00:56 27/12, /clear feito e "segue", retomada pelo HANDOFF-SESSAO.md): antes: AVISO: CLEAR devido desde 23:56
 
 AVISO AO RONALD (21:54 26/12): o conserto do exame noturno ENCERROU sem subir, como o seu aval mandava. A releitura aprovou os dois primeiros consertos e bloqueou no prazo: a leitura das noites antigas nao tem corte proprio, e pela conta dela 421 s ali passariam dos 32 min; medido agora, as 94 noites guardadas se leem em 0,024 s. O codigo esta guardado, e o exame segue sem relatorio de madrugada.
@@ -24966,3 +24966,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 04:01 colhido CENTRAL-DE-ACAO-LISTA construtor_l3b/r.rc (04:01 rc=0): acerto dos três lotes entregue, em leitura
 - 04:03 CENTRAL-DE-ACAO-LISTA: acerto dos três lotes gravado em d92591f50 (refs/rescaldo/lista-l3b), ruff limpo; r_final/r1 roda os cinco grupos da cura e, com eles verdes, 76 defeitos plantados, um por regra
 - 04:05 colhido RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER l1c/volta/r.rc (04:05 rc=0): suíte inteira verde em 49eb91ac3, 22.127 testes; o verificador do Codex abre sozinho
+- 04:07 CENTRAL-DE-ACAO-LISTA: junção com a main em 2a340e426 (refs/rescaldo/lista-junta1), sem conflito e com o mesmo código da obra; junta_1/volta e junta_1/verif armados atrás do r_final/r1; junta_1/tempo mede a página inteira em produção, só leitura, contra a que está no ar
+- 04:07 COMBOIO da manhã: GAVETA-CARREGA-UMA-VEZ-SO, RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER, CENTRAL-DE-ACAO-LISTA e EC141-JORNADA-42H-1012-1110 não têm conflito entre si (merge-tree dois a dois); a bateria de selos só cabe depois das 09:20, então as que estiverem verificadas até lá vão numa árvore só, com uma suíte inteira e uma bateria, e pousam em sequência
+- 04:07 SMOKE-NAVEGADOR-NAO-FECHA: na rodada final cura_nucleo caiu 1 de 140, defeito do teste novo (página de teste sem charset, texto acentuado lido torto); conserto junto do que a rodada das telas trouxer, num lote só (1g)
