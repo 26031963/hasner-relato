@@ -1,7 +1,112 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 01:10** · publicado em **27/12/2026 01:14** (UTC-3)
+> Ultima resposta processada: **27/12/2026 01:19** · publicado em **27/12/2026 01:19** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 01:19 · sessao 13b2ebe26ea1 · FOLHA-GESTAO-ETAPA-2 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED-CERTO, medir consultas e despachar verificador | onde: app/folha/views_gestao.py:136
+
+## Entrega A1
+
+Implementação nos oito caminhos explicitamente enumerados no brief, incluindo os testes R1–R14. Conferência estática de sintaxe dos quatro módulos Python e `git diff --check` concluídas. [nao verificado]
+
+A execução dos REDs, mutantes, suíte, consultas SQL e navegador permanece **[nao verificado]**, conforme as restrições desta chamada. [nao verificado]
+
+## Decisões
+
+| Decisão | Implementação | Teste | [nao verificado]
+|---|---|---|
+| D1 — Fonte única | `app/folha/views_gestao.py:138` | R1, R14 |
+| D2 — Autoridade dos números | `app/folha/views_gestao.py:149` | R1, R2 |
+| D3 — Cura das pílulas | `app/folha/retrato_folha.py:1077` | R6 |
+| D4 — Motivos recolhidos | `app/folha/views_gestao.py:68` | R1 |
+| D5 — Expansão do motivo | `app/folha/views_gestao.py:72` | R2 |
+| D6 — Pessoa e detalhe individual | `app/folha/views_gestao.py:31,42,85` | R4, R9 |
+| D7 — Paginação de 50 | `app/folha/views_gestao.py:83` | R7 |
+| D8 — Filtros cumulativos | `app/templates/folha/gestao.html:11` | R3, R8 |
+| D9 — Período | `app/folha/views_gestao.py:42` | R5 |
+| D10 — Entram e Rescisão | `app/folha/views_gestao.py:66` | R6, R7 |
+| D11 — Portas protegidas | `app/folha/urls.py:8–10`, `app/folha/views_gestao.py:173–191` | R9, R10 |
+| D12 — Histórico e estados do retrato | `app/folha/views_gestao.py:151,169`, `app/templates/folha/gestao.html:36` | R10, R11 |
+| D13 — PDF integral | `app/folha/views_gestao.py:143,166` | R12 |
+| D14 — Projeção sob demanda | `app/folha/views_gestao.py:83–100` | R13, R14 |
+| D15 — Duas cascas | `app/templates/folha/gestao.html:1` | R10, R15 devido |
+| D16 — Lote A1 | `app/folha/tests/test_gestao_folha.py:371–793` | R1–R14 escritos |
+
+## Portas
+
+| Endereço GET | Nome |
+|---|---|
+| `/folha/gestao/` | `folha:gestao_folha` |
+| `/folha/gestao/motivo/` | `folha:gestao_motivo` |
+| `/folha/gestao/pessoa/<int:colab>/` | `folha:gestao_pessoa` |
+
+Parâmetros comuns de recorte: `empresa`, `mes`, `ano`, `f`, `tipo`, `dono`, `saldo`, `de`, `ate`, `de_data`, `ate_data`, `praca`, `posto`, `escala`, `estado`, `q`, `comp`. A apresentação utiliza `aberto`, `pagina`, `pessoa`. A casca utiliza `app=1`. (`app/folha/views_gestao.py:48,136`, `app/folha/views_retrato.py:233`)
+
+As portas de fragmento redirecionam o GET direto ao documento canônico após as guardas. O HTMX recebe o parcial e `HX-Push-Url` canônico. A restauração do histórico recebe documento inteiro. (`app/folha/views_gestao.py:151–169`)
+
+## RED-CERTO — defeitos a plantar
+
+Todos os testes abaixo estão em `app/folha/tests/test_gestao_folha.py`. A falha na BASE e a morte dos mutantes são previstas por leitura do código. Execução **[nao verificado]**.
+
+| RED | Linha | Motivo do vermelho na BASE | Mutante a plantar — antes → depois |
+|---|---:|---|---|
+| R1 | 418 | Projeta as 14 pessoas imediatamente | `_linha` somente na página → projetar previamente todo `rec['vis']` |
+| R2 | 443 | Inexiste expansão manual de cabeçalho | `recortar(rec['vis'], {'tipo': tipos})` → abrir todo o recorte |
+| R3 | 457 | Limpar busca materializa toda a lista | Usar o `tipo` explícito → ampliá-lo aos tipos do motivo |
+| R4 | 472 | Detalhes vêm antecipados e escala inexiste na projeção | `_detalhe` somente na pessoa aberta → montar para todas, ou trocar a linha recebida, ou preencher Dias vazio com zero |
+| R5 | 500 | Inexiste porta de detalhe individual | `motivos_diarios` com limites → chamada sem os limites |
+| R6 | 512 | Motivos desaparecem em Entram e Rescisão | `ligado['f'] = ['bloqueado']` → remover essa atribuição |
+| R7 | 537 | Materializa toda a lista | Recortar antes de `Paginator` → paginar antes de recortar, ou repetir página 1 |
+| R8 | 571 | Inexistem página e expansão manual | `_estado_url` com recorte integral → retirar praça, período ou responsável |
+| R9 | 610 | Inexistem portas novas | Guarda com ambas as permissões → retirar uma delas, ou buscar a pessoa fora da página |
+| R10 | 637 | GET direto com `parcial=1` retorna fragmento | `rec['url'] = reverse(...)` → conservar `request.path`, ou incluir `parcial=1` no histórico |
+| R11 | 678 | Retrato velho materializa os detalhes | Incluir barra no parcial → omitir o aviso de frescor, ou chamar classificador quando ausente |
+| R12 | 701 | Inexistem página 2 e detalhe individual | `pdf_recorte` integral → acrescentar `aberto`, `pagina` ou `pessoa` ao PDF |
+| R13 | 727 | `_linha` e `motivos_diarios` chamados para todo o recorte | Projetar dentro de `for linha in pagina` → projetar antes do paginator |
+| R14 | 747 | Inexistem portas paginadas sob a guarda | Consumir `_escala` → consultar escala individualmente, ou classificar na expansão |
+
+## Custo
+
+Contagens esperadas de projeção, explicitamente exigidas pelo R13 (`app/folha/tests/test_gestao_folha.py:727`).
+
+| Estado | Linhas projetadas | Detalhes |
+|---|---:|---:|
+| Fechado, 5.000 pessoas | 0 | 0 |
+| Motivo aberto | 50 | 0 |
+| Uma pessoa aberta | 50 | 1 |
+| Última página de 51 pessoas | 1 | 0 |
+
+R14 instrumenta `CaptureQueriesContext` com preferência previamente estabelecida, discriminando consultas totais, consultas da preferência e demais consultas (`app/folha/tests/test_gestao_folha.py:760–784`).
+
+| Recorte | Consultas com 1 pessoa | Consultas com 50 pessoas |
+|---|---|---|
+| Uma empresa e competência | [nao verificado] | [nao verificado] |
+| Todas as empresas, mesma competência | [nao verificado] | [nao verificado] |
+
+O mesmo teste compara tela fechada com 1 e 5.000 pessoas. As medições ficam devidas à sessão autorizada a executar os testes. [nao verificado]
+
+## Testes existentes ajustados [nao verificado]
+
+Em `app/folha/tests/test_gestao_folha.py`:
+
+- Linha 118 — comparação dos três baldes com o Fechamento, usando o total integral e a união dos motivos abertos.
+- Linha 144 — desligar motivo verifica 14 pessoas no recorte e nenhuma linha projetada.
+- Linha 184 — preserva as asserções de posto, motivo, responsável, LED e dias mediante abertura individual.
+- Linha 200 — verifica o detalhe diário e agregado da pessoa selecionada.
+- Linha 250 — verifica o endereço da gaveta após abrir o motivo.
+- Linha 341 — permite reutilizar `recortar` na apresentação do motivo. R14 acrescenta a guarda dinâmica da porta única.
+
+## R15 — segunda chamada
+
+O teste existente `SmokeGestaoFolhaTest.test_do_numero_a_pessoa_e_ao_historico` precisa adequar a fixture de `parcial=1` para enviar `HX-Request: true` e transmitir os cabeçalhos da resposta à sonda. A fixture atual solicita o parcial sem esse cabeçalho e simula respostas XHR sem cabeçalhos. (`app/folha/tests/test_smoke_gestao_folha.py:39–43,151`)
+
+Falha prevista na atualização da barra após mudar empresa **[nao verificado]**.
+
+A prova real das quatro combinações de casca e largura permanece devida ao R15.
+
+**LEI-AKITA:** origem=app/folha/views_gestao.py:136, testemunha=app/folha/views_retrato.py:132, RED=R1–R14, quem-mais-le=Fechamento e PDF (`app/folha/views_retrato.py:297,375`), juizes novos=0, padrao=CQRS com projecoes reconstruiveis.
 
 ## 27/12 01:10 · sessao 3a59e0fef751 · EC141-JORNADA-42H-1012-1110 · construtor · origem=Code
 
@@ -998,14 +1103,4 @@ RESUMO: verde | proximo: Code rodar suite paralela e conferir mutante | onde: ap
 - Mutante: restaurar o armazenamento do objeto resposta e os leitores anteriores. RED e suíte [nao verificado]. [nao verificado]
 LEI-AKITA: origem=le:296, testemunha=navega:330, RED=queda anexada, quem-mais-le=reabre:311, juizes novos=0, padrao=n/a (instrumento).
 
-## 26/12 23:43 · sessao 96be2d556767 · GESTAO-DE-CAMPO-PAGINA-UNICA · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir smoke e mutante | onde: app/core/tests/test_smoke_painel_campo.py:19
-
-- Somente `/hora/` segue ao fetch original, preservando as opções e as asserções (app/core/tests/test_smoke_painel_campo.py:19-30,187).
-- Censo das duas cascas identificou apenas o relógio na abertura. Os demais pedidos do PWA dependem do perfil ou de interação (app/templates/base.html:20, app/templates/base_app.html:20, app/static/pwa.js:128,326,332,420).
-- RED evidenciado nas quatro voltas pelo anexo x_2_a_queda.txt.
-- Mutante proposto remove a linha 22, reintroduzindo `/hora/` na lista conferida na linha 187. Execução da suíte e morte do mutante [nao verificado]. [nao verificado]
-- LEI-AKITA: origem=app/core/tests/test_smoke_painel_campo.py:19, testemunha=app/static/pwa.js:86, RED=teste da linha 128, quem-mais-le=duas cascas, juizes novos=0, padrao=interceptação seletiva. [nao verificado]
-
-_7282 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7283 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
