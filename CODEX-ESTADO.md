@@ -1,7 +1,223 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 19:31** · publicado em **27/12/2026 19:31** (UTC-3)
+> Ultima resposta processada: **27/12/2026 19:33** · publicado em **27/12/2026 19:36** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 19:33 · sessao 384470ea9ff9 · CENTRAL-DE-ACAO-LISTA-F4 · leitura · origem=Code
+
+RESUMO: achado | proximo: construir a F4 sobre a main, com os avisos por pessoa, a reconstrução integral e a leitura da tabela | onde: app/chamados/services/lista_resolver_lavrada.py:217
+
+# CENTRAL-DE-ACAO-LISTA-F4
+
+## Parecer de entrada
+
+A tabela da F2 comporta a F4 sem migration. Já existem as identidades dos casos, os avisos por pessoa, os três estados das ocorrências e a linha de controle da publicação. A baixa pode usar os identificadores dos avisos encontrados na própria fotografia. `app/chamados/models.py:5625–5812`
+
+Há três condições técnicas importantes.
+
+1. As decisões feitas pelo calendário da gaveta atravessam também portas de `ponto/`. É possível aproveitar as transações e os sinais dessas portas com código em `chamados/`, mediante provas específicas dos ramos reais. `app/ponto/views.py:3580–3685`, `app/ponto/portas/celula.py:1726–1737`, `app/chamados/signals.py:279–291`
+2. Uma falha simultânea da emissão e de todos os sinais persistentes deixa uma limitação de observabilidade entre processos. O item (6) do x_2 prevê a recuperação desse caso pela comparação. Na F4, a volta integral exerce essa recuperação, e a conta que realizou a decisão recebe a indicação imediata de leitura viva. `app/docs/CORTES.md:2500`, `app/core/observ.py:52–84`
+3. A volta integral deve deixar de atualizar as linhas invariantes e agregar os diagnósticos repetitivos antes de entrar na grade. `app/chamados/services/lista_resolver_lavrada.py:156–215`, `app/chamados/services/materializacao.py:597–605`
+
+O aval x_1 emenda os portões ainda registrados em `app/docs/BACKLOG.md:3061–3062`. A F4 tem vez própria, com a F2 em produção, conforme o dado fornecido. O registro do aval de 18:00 na árvore atual está [nao verificado].
+
+Foram conferidas as regras de origem, leitor, escritor único, escopo literal, prova anterior ao código, mão única e papéis do Codex e do opus. `CLAUDE.md:8–63,163–177,203–207,327–334`, `.claude/skills/cura-e-selos/SKILL.md:11–54`, `.claude/skills/fila-e-dossie/SKILL.md:31–36`
+
+A cópia disponível contém os arquivos da árvore, sem o diretório Git. Identidade do HEAD, estado dos diffs em outras cópias e execução de testes estão [nao verificado]. [nao verificado]
+
+---
+
+# PARTE A — CENSO
+
+## 1. A tela de hoje
+
+A entrada é `pagina`, que recebe o relógio, determina o período, lê a disponibilidade da HE, monta a fila, escolhe uma linha por pessoa, pagina e completa a apresentação. `app/chamados/views_resolver.py:242–302`
+
+### Fonte de cada elemento
+
+| Elemento | Função atual | Resposta pela tabela |
+|---|---|---|
+| Universo dos casos | `montar_casos`, `fila` | `tipo`, `chamado_id`, `colaborador_id`, `verbo`, `lado`, `motivo`, `folha_paga`. `app/chamados/services/resolver.py:128–177` |
+| Pilulas Resolver e Cobrar | `_quadros` | Contagem de casos por `lado`, excluindo `folha_paga`. `app/chamados/views_resolver.py:196–238` |
+| Pilulas de motivo | `por_motivo`, `_quadros` | Contagem de `motivo` no lado escolhido. Motivo ativo permanece disponível mesmo zerado. `app/chamados/services/resolver.py:199–201`, `app/chamados/views_resolver.py:202–238` |
+| Folha já entregue | `fila`, `_quadros` | `folha_paga=True`, por lado, dentro do recorte. `app/chamados/services/resolver.py:168–177`, `app/chamados/views_resolver.py:228–235` |
+| Empresa | `no_recorte` | `empresa_id`. `app/chamados/services/resolver.py:95–99` |
+| Praça e posto | `locais_selecionados`, `no_recorte` | `praca_id`, `posto_id`. Catálogo visível permite conservar uma seleção legítima sem casos. `app/chamados/services/resolver.py:107–125` |
+| Busca | `filtro.aplicar` | `colaborador_id` unido ao cadastro atual para nome e CPF. `app/core/filtro.py:159–205` |
+| Período automático | `_leitura_get` | Consulta à janela atual das empresas e filtro de `dia`. `app/chamados/views_resolver.py:65–81` |
+| Ver todos | `_leitura_get`, endereço gerado por `pagina` | Retira os limites de `dia`, incluindo casos sem dia. `app/chamados/views_resolver.py:65–81,278–280` |
+| Ordem dos casos | `_antiguidade` | `dia` ou `abertura`; no empate, chamado antes da HE e PK do chamado. `app/chamados/services/resolver.py:180–184` |
+| Ordem das pessoas | `ordem_pessoa`, `por_pessoa` | Dia ou abertura do caso principal, nome atual, PK da pessoa. `app/chamados/services/resolver.py:185–197` |
+| Outros casos | `por_pessoa` | Quantidade de casos do quadro e motivo escolhidos, além do principal. `app/chamados/services/resolver.py:189–197` |
+| Total de pessoas | `pagina` | Pessoas distintas após os filtros e a seleção de lado e motivo. `app/chamados/views_resolver.py:253,291` |
+| Próxima e Anterior | `_marco`, `_vistas`, `pagina` | Conjunto assinado das pessoas vistas, lotes de 50, recuo pela ordem corrente. `app/chamados/views_resolver.py:86–107,253–267` |
+| Contados enviados à gaveta | `_contados`, `_diferenca` | Identidades dos casos vivos do recorte da pessoa, incluindo os dois lados. `app/chamados/views_resolver.py:124–137,281–287` |
+
+Campos da fotografia confirmados em `app/chamados/models.py:5625–5653`. A chave material do chamado e a da HE têm restrições próprias de unicidade. `app/chamados/models.py:5656–5660`
+
+### Colunas de apresentação
+
+| Coluna | Autoridade |
+|---|---|
+| Colaborador | Cadastro atual pela referência `colaborador_id`. `app/chamados/services/resolver.py:185–186` |
+| Posto e praça | Referências conservadas na fotografia, com nomes lidos do cadastro. `app/chamados/services/lista_resolver_lavrada.py:99–105` |
+| Supervisor | `donos_dos_postos`, resolvido em lote para a página. `app/chamados/services/resolver.py:246–251` |
+| Motivo | Campo `motivo`. `app/chamados/models.py:5636` |
+| O que falta | `frase_calculada` ou referência do ramo residual de `frase_origem` e `frase_ausencia_id`. `app/chamados/services/resolver_caso.py:152–182,395–461` |
+| Resposta | `resposta_pergunta_id` e `resposta_em`; texto pela leitura composta da pergunta. `app/chamados/services/resolver.py:209–243` |
+| Dia | `dia`; Pedido conserva sua abertura como dia mostrado. `app/chamados/services/resolver.py:85–92` |
+| Esperando há | Calculado no GET com o relógio local. HE usa o dia; chamado usa abertura; caso Resolver não-Pedido com resposta usa `resposta_em`. `app/chamados/services/resolver.py:246–258` |
+| Folha | `competencia_mes`, `competencia_ano`, apresentados no formato MM/AAAA. `app/chamados/services/resolver.py:259–263` |
+| Chegou e viu | `pergunta_exibida_id`, consultando o estado do aparelho na origem. Só aparece em Cobrar. `app/chamados/services/pergunta_no_aparelho.py:59–87`, `app/templates/chamados/resolver.html:75–107` |
+
+**Decisão técnica D-1.** Criar o leitor da fotografia em `chamados/services/`, adaptando seus campos à representação que a Resolver já utiliza. Reaproveitar seleção de locais, filtros, agrupamento, ordem, pilulas e paginação existentes. Com 7.739 linhas e leitura integral medida em 0,10 s no x_1, a primeira implementação dispensa uma segunda formulação SQL dos mesmos predicados. `app/chamados/services/resolver.py:95–125,168–201`
+
+A apresentação preparada aplica-se somente à lista. A gaveta continua conferindo os fatos vivos pela porta `pessoa`. `app/chamados/views_resolver.py:304–370`
+
+### Chave visual da HE
+
+A fotografia admite duas HE legítimas da mesma pessoa e dia, em empresas ou competências distintas. A chave visual atual `he<dia>` colapsa essas identidades no dicionário de contados. Isso é o saldo da F2 mencionado no x_7. `app/chamados/services/resolver.py:64–82,284`, `app/chamados/tests/test_reconstruir_lista_resolver.py:491–510`
+
+**D-2.** Usar a chave composta da F2 nas contagens e na diferença da lista. Conservar a navegação visual do calendário e a interpretação dos endereços antigos pelo leitor existente. Provar que duas linhas HE materiais não se fundem na contagem. `app/chamados/services/lista_resolver_lavrada.py:126–130`, `app/chamados/services/resolver_he.py:44–75`
+
+---
+
+## 2. Quem mais lê
+
+| Leitor | Função que continua viva |
+|---|---|
+| Gaveta Resolver | `da_pessoa`, calendário, apresentação dos atos e `_diferenca`. `app/chamados/services/resolver.py:266–296`, `app/chamados/views_resolver.py:128–137,304–370` |
+| Central | Universo e partição de verbos, inclusive categorias além da Resolver. `app/chamados/services/painel.py:135–153,198–235` |
+| Badge navbar | Placar lavrado próprio e leitura viva nos casos previstos pelo leitor. `app/core/context_processors.py:59–118` |
+| Placar JSON | Contagens da Central. `app/chamados/views.py:936–973` |
+| Cobrar | Partição viva e envio pelas portas atuais. `app/chamados/views_cobrar.py:77–85` |
+| Copiloto | Universo de chamados vivos e partição de verbos. `app/api/views_mensageria.py:403–408,465–466,1153–1168` |
+| Ficha da pessoa | Chamados e seus estados atuais. `app/colaboradores/services/ficha.py:108,155` |
+| Relatórios de HE | Retrato e decisões vigentes. `app/relatorios/views.py:33–52` |
+| Folha | Decisão HE e autoridades da competência. `app/folha/porta_export.py:711–720`, `app/folha/export.py:1116–1137` |
+| Escritor F2 | `fonte_lista_resolver` e partição global. `app/chamados/services/lista_resolver_lavrada.py:82–95` |
+| Testes de autoridade | Partição, dia, resposta, competência e apresentação. `app/chamados/tests/test_resolver_lista_autoridades.py:132–235,534–711` |
+
+`creditos_perguntas` depende do universo de chamados vivos para atribuir o crédito ao destino ou ao pai. Alterar sua entrada global indiscriminadamente pode modificar a resposta dos vários consumidores. `app/chamados/services/raiox.py:72–87`
+
+**D-3.** A escolha da fonte preparada fica na entrada da lista Resolver. O leitor `resolver.fila` continua disponível para leitura viva e comparação. A fonte do escritor mantém a semântica global, expressamente cobrada pelo teste de crédito. `app/chamados/tests/test_lista_resolver_lavrada.py:274–292`
+
+---
+
+## 3. HE medida ou não
+
+A entrada atual `_pendencia_de_he` aplica a permissão de ver folha ou autorizar HE. `app/chamados/views.py:846–858`
+
+O leitor existente `pendentes_na_central` percorre as empresas e suas competências elegíveis, lê os retratos e cruza os dias com as decisões vigentes. `app/ponto/services/gestao_he.py:459–527`
+
+Por empresa, há a competência corrente e, quando elegível, a anterior. Cada recorte consulta seu retrato por `ler`; quando há pessoas no retrato, consulta também os estados das decisões. `app/ponto/services/he_pendente_lavrado.py:313–346`, `app/ponto/services/gestao_he.py:475–493`
+
+O x_1 informa 0,64 s para o resumo completo das empresas. O custo individual por empresa e competência está [nao verificado].
+
+O tratamento da tela distingue:
+
+- HE ausente, com indicação **não medida**.
+- Parte medida, com o número identificado como **parcial**.
+- Período sem recorte.
+- HE indisponível para a conta sem permissão.
+- HE medida, incluindo o zero efetivamente medido.
+
+`app/chamados/views_resolver.py:140–238`
+
+**D-4.** Conservar `_pendencia_de_he` e `_medicao_he` na abertura da lista preparada. Retirar as linhas HE da conta sem permissão antes de calcular qualquer contador ou página. `app/chamados/views.py:846–858`, `app/chamados/views_resolver.py:140–173`
+
+Para o retrato que aparece depois da fotografia:
+
+1. Consultar `ler` e o seu carimbo por recorte.
+2. Se o recorte estiver ausente, aplicar a indicação atual de indisponibilidade.
+3. Se o retrato tiver surgido ou sido relavrado depois da reconstrução integral, substituir as linhas HE desse recorte pela leitura da autoridade existente.
+4. Aplicar o recorte de empresa, competência, dia e limite antes dos contadores.
+5. Se a substituição coerente falhar, usar a leitura viva para o pedido inteiro.
+
+`app/ponto/services/he_pendente_lavrado.py:238–258,287–346`, `app/chamados/services/resolver.py:64–82`, `app/chamados/views_resolver.py:140–173`
+
+O carimbo serve aqui para reconhecer uma fotografia de HE mais recente. A baixa dos avisos tem critério próprio por identidade, estabelecido no item A6.
+
+---
+
+## 4. A decisão
+
+### Portas dos atos
+
+| Ato oferecido na Resolver | Porta atual | Lugar do aviso |
+|---|---|---|
+| Validar, corrigir hora, recusar resposta | `decidir` → `processar_post_fio` → `acoes_disputa` | Dentro do atomic da decisão ou da escrita composta efetiva. `app/chamados/views_resolver.py:393–423`, `app/chamados/services/fio.py:927–1090`, `app/chamados/services/acoes_disputa.py:19–113,368` |
+| GPS aceitar, advertir, recusar | `processar_post_fio` → `acoes_chamado` | Atomic da decisão Resolver, após a alteração efetiva. `app/chamados/services/fio.py:901–924`, `app/chamados/services/acoes_chamado.py:221–341` |
+| Responder, encerrar ou reabrir permitido | Porta do fio | Avisar se alterar existência ou classificação do caso. `app/chamados/services/fio.py:1114–1169`, `app/chamados/models.py:315–350` |
+| Aprovar exceção de batida | `_aprovar_excecao` | Atomic já existente, com a guarda do contexto visto. `app/chamados/views_resolver.py:373–423` |
+| HE autorizar e dar ciência | `resolver_he.decidir` → `ponto.portas.he.decidir_he` | Após sucesso da porta e antes de sair do atomic de `chamados/`. `app/chamados/services/resolver_he.py:140–165` |
+| HE coletiva | `resolver_he.decidir` → `recusar_em_lote` | Em cada atomic de dia bem-sucedido. A parcialidade do lote já é parte do contrato. `app/chamados/services/resolver_he.py:91–135` |
+| Recusar proposta de escala | Porta do fio e propositor | Ato 33 admissível por pessoa. A oferta da gaveta muda mesmo quando os campos da lista permanecem iguais. `app/chamados/services/fio.py:879–892`, `app/escala/services/propositor.py:693–741` |
+| Aplicar proposta | Porta do fio e vínculo | Identidades realmente alteradas, na transação do fato. `app/chamados/services/fio.py:879–892`, `app/colaboradores/services/vinculo.py:478` |
+| Aprovar ou rejeitar ausência | URLs diretas de `ponto/` | Escrita efetiva da ausência, alcançada pelo sinal síncrono circunscrito ao ato Resolver. `app/chamados/services/resolver_caso.py:252–256`, `app/ponto/views.py:2777–2846,2885–2928` |
+| Aceitar folga coletiva | `detalhe_local` → `aceitar_sugestao` | Alteração do template e transições de chamados, nas respectivas transações. `app/chamados/views.py:458–464`, `app/chamados/services/limbo_folgas.py:66–104` |
+| Corroborar régua e realocar | `detalhe_local` | Trecho transacional em `chamados/` que chama a autoridade existente e emite para os atingidos. `app/chamados/views.py:465–486`, `app/colaboradores/services/vinculo.py:1156–1188` |
+| Resolver dia, inclusive coletivo | `veredito_celula_view` | Escritores efetivos de batida, ausência, célula e perguntas, por transação de dia. `app/ponto/views.py:3580–3685`, `app/ponto/services/veredito_celula.py:494–681` |
+| Resolver horário pelo calendário | `resolver_horario` | Portas de validação, justificativa e materialização efetivamente percorridas. `app/ponto/services/veredito_celula.py:261–376` |
+| Flip, retratar e desfazer retratação | Views de batida | Escrita de administração em `anotar`, que usa atomic e salva somente alteração efetiva. `app/ponto/views.py:3493–3533`, `app/ponto/registro_batida.py:337–430` |
+| Confirmar e desfazer troca | Portas de troca e permuta | Trilha obrigatória da permuta, com as duas pessoas no mesmo atomic. `app/ponto/views_troca_de_plantao.py:92–132`, `app/ponto/portas/celula.py:1380–1399,1459–1476` |
+| Cobrar dia | Porta de cobrança do dia | Emissão efetiva de pergunta/chamado. `app/chamados/views_cobrar.py:340–365`, `app/chamados/services/cobrar_dia.py:16–70` |
+| Cobrar chamado ou nota pura | Porta de cobrança e nota | Aviso quando houver mudança de fato, classificação ou referência; nota pura conserva a fotografia. `app/chamados/views_cobrar.py:24–64`, `app/chamados/services/nota.py:75–123` |
+
+A gaveta oferece reautorizar HE anteriormente recusada. Uma revogação de HE independente pela própria Resolver está [nao verificado]. A porta externa de revogação consta de `app/ponto/portas/he.py:461–540`.
+
+### Decisões feitas em rotas externas
+
+O calendário, a troca e algumas ausências aparecem dentro da gaveta, mas seus POSTs usam rotas próprias. Os envios são centralizados pelo JavaScript da Resolver. `app/templates/chamados/partials/_resolver_pessoa.html:152–160`, `app/templates/chamados/partials/_js_resolver.html:608–648,756–806`
+
+**D-5.** Aproveitar o contexto de requisição já instalado pela middleware, identificando tecnicamente os POSTs originados na Resolver. O marcador serve exclusivamente para selecionar a emissão de avisos. As permissões e guardas continuam nas portas reais. `app/core/middleware.py:57–83`, `app/core/observ.py:17–18`
+
+O produtor em `chamados/` pode receber o alcance nos sinais síncronos dos escritores efetivos:
+
+- Batida alterada por administrador, ausência e justificativa.
+- `EventoCelula` criado dentro do atomic do julgamento.
+- Chamado e pergunta nas respectivas portas, inclusive as escritas compostas.
+- Trilha obrigatória da permuta, que contém os dois envolvidos.
+- Alteração do template, expandindo os vínculos atingidos para avisos de pessoa.
+
+`app/ponto/registro_batida.py:354–395`, `app/ponto/services/ausencia.py:1325–1331`, `app/ponto/services/justificativa.py:166,446,552,791`, `app/ponto/portas/celula.py:1726–1737,1380–1399`, `app/chamados/models.py:5303–5364`, `app/escala/services/cadastro_tipo.py:388–449`
+
+Receivers precisam sair imediatamente quando não houver ato administrativo da Resolver. O registro de batida de chão permanece com zero gravação de aviso adicional. A ordem dos receivers existentes permanece sob o selo de origem. `app/ponto/tests/test_c3_ordem_dos_receivers_da_batida.py:78–109`
+
+Há uma razão para evitar envolver genericamente toda view de `ponto/` num atomic exterior. O veredito coletivo confirma dias individualmente e reconcilia posteriormente. A troca entrega a propriedade dos anexos ao callback de commit de sua transação. Alterar a fronteira de commit pode modificar essas duas respostas. `app/ponto/views.py:3627–3685`, `app/ponto/services/troca_de_plantao.py:123–156`
+
+A cobertura pelos sinais deve ser demonstrada pelos REDs das portas reais. Eventual ramo em que o fato seja gravado sem nenhuma dessas entradas precisa ser tratado no escritor já existente de `chamados/`, se houver. A completude experimental dessa cobertura está [nao verificado].
+
+### Falha do aviso
+
+O aviso entra em savepoint próprio. A falha desfaz apenas esse trecho. O produtor registra a causa e tenta gravar um sinal persistente, conforme detalhado no A14. O fato decidido permanece confirmado. `app/core/observ.py:129–145`, `app/chamados/models.py:5758–5802`
+
+### Atos de fora da Resolver
+
+A matriz x_6 continua sendo o censo da F3. Nesta F4, resposta do colaborador, batida de chão, alterações externas de cadastro, retrato, entrega da folha, ausência, alterações de competência, relatórios, decisões da Central e do copiloto entram pela reconstrução periódica. São fontes já existentes da montagem integral. `app/chamados/services/lista_resolver_lavrada.py:82–95`, `app/chamados/services/resolver.py:128–165`
+
+A cobertura completa dos 41 atos pela F3 permanece [nao verificado].
+
+---
+
+## 5. Aviso pendente
+
+O aviso é da pessoa inteira. Recusar uma pergunta pode trocar o lado do caso, eliminar esse caso, ou deixar outro caso da mesma pessoa como principal. Créditos também podem alcançar pai e destino. `app/chamados/services/raiox.py:72–87`, `app/chamados/services/lista_resolver_lavrada.py:51–79`
+
+**D-6.** Na abertura da lista:
+
+1. Ler os avisos pendentes visíveis na fotografia do pedido.
+2. Reunir pessoas distintas e fechar os vínculos necessários.
+3. Excluir as linhas antigas desses alcances.
+4. Reler os casos atuais dessas pessoas em lote, incluindo os entregues.
+5. Unir os demais casos da fotografia aos casos relidos.
+6. Só então calcular filtros, pilulas, principais, Outros casos e páginas.
+
+`app/chamados/services/lista_resolver_lavrada.py:51–95`, `app/chamados/services/resolver.py:128–201`
+
+Essa sobreposição é uma leitura. A gravação da fotografia continua no escritor único, chamado pelo processo dedicado da reconstrução a cada dez minutos. `app/core/portas.py:249–2
+
+[truncado em 20000 de 88774 caracteres]
 
 ## 27/12 19:31 · sessao a49e31f9802d · GESTAO-DE-CAMPO-PAGINA-UNICA-F2 · construtor · origem=Code
 
@@ -1061,32 +1277,4 @@ As fotografias antigas das demais origens permanecem no caso raro aceito em x_3.
 
 Execução do RED de B7, certificação dos mutantes, HEAD independente, logs da pista e ocorrência em produção [nao verificado].
 
-## 27/12 19:19 · sessao 04a91d34ab31 · ESCOPO-POR-BASE · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 11 | proximo: registrar corte e abrir ultima volta na vez | onde: app/docs/CORTES.md:2393
-
-**DIVERGENCIA**
-
-Nenhuma. A emenda literal prevalece nos limites do corte Ronald (CLAUDE.md:29-30,212-215).
-
-**OBSERVACAO**
-
-1. A opção (a) responde exatamente à pergunta das 16:58 e emenda a gravação prevista na fatia 1 (x_1_aval.txt:1; x_6_pergunta_do_topo.txt:1; app/docs/CORTES.md:2393).
-2. “Bloqueio na leitura volta a mim” é decisão literal do Ronald. Dispensa novo LAÇO nesta volta, respeita o teto de duas voltas e mantém os portões de pouso (CLAUDE.md:212-235,277-281). [nao verificado]
-3. O impacto zero admite a obra pela exceção expressa do SOLTA-O-QUE-SO-A-ORDEM-SEGURA, que exige proteção antes de conceder a tela (app/docs/CORTES.md:2375-2378).
-4. `tem_acao` é o juiz existente de permissão. Cabe nele a recusa de `editar_escalas`, sem corte de juiz novo, preservando a precedência dos perfis e das demais ações (app/docs/JUIZES.md:56; app/colaboradores/mixins.py:145-170,315-325).
-5. A recusa deve anteceder consultas ao objeto e travas. As três portas laterais de régua e proposta exigem prova própria, pois consultam `_is_gestor`, que aceita staff (app/escala/views.py:753-821; app/chamados/views.py:42-45).
-6. B8 está confirmado estaticamente. A consulta por vínculo pertence a `defeito_folga_nao_definida`; a alimentação mensal em lote já existe. Preservar a resposta dos demais consumidores (app/escala/models.py:1508-1517; app/escala/alimentacao.py:83-103).
-7. “O teto conta só as linhas que entram” está autorizado pelo novo corte e coincide com o critério registrado no TRES-RESPOSTAS. Permanece o teto de duas voltas (app/docs/PROMPTS.md:4502; app/docs/CORTES.md:2393).
-8. A fatia 2 segue integralmente aprovada pelo QUATRO-RESPOSTAS-2612-2140, item (4), somente leitura, 42 portas fechadas, perfil e permissão concedidos pelo Ronald após ambas no ar. Bases permanecem como fatia 3 registrada (app/docs/CORTES.md:2431-2434,2396).
-9. Os dois pré-requisitos originais constam resolvidos. A fila e a janela do registro continuam regidas pelos cortes vigentes (app/docs/BACKLOG.md:3074,3087; app/docs/CORTES.md:2397,2787-2790).
-10. O rito anunciado é compatível. Manter RED primeiro, mutantes na cadeia final, caso de origem no navegador, inteira certificada, bateria, opus e merge/deploy (CLAUDE.md:23-24,150-154; app/docs/CORTES.md:897,2398-2400; .claude/skills/raias-e-pouso/SKILL.md:41-49).
-11. Nenhuma outra emenda necessária. Permanece obrigatório o IMPORT-TARDIO-ANTES-DA-VM-2612-1815 antes da reserva da VM, além do registro e recibo da conferência (app/docs/CORTES.md:2361-2365; CLAUDE.md:239-242).
-
-**NAO VERIFICADO**
-
-- Registro literal do novo aval e texto integral do TRES-RESPOSTAS no CORTES.md de 27/12 [nao verificado].
-- Árvore guardada f4e2cc526, contagem final do diff e encerramento efetivo da janela do registro [nao verificado].
-- Igualdade das operações das contas atuais, ausência de gravação pelo perfil recortado e quantidade de consultas após a cura. São provas devidas na última volta [nao verificado].
-
-_7613 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7614 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
