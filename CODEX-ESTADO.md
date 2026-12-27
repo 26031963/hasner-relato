@@ -1,7 +1,171 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 02:45** · publicado em **27/12/2026 02:46** (UTC-3)
+> Ultima resposta processada: **27/12/2026 02:53** · publicado em **27/12/2026 03:01** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 02:53 · sessao a62e020ccb99 · GESTAO-DE-CAMPO-PAGINA-UNICA · construtor · origem=Code
+
+RESUMO: achado 0 | proximo: Code executar RED-CERTO, mutantes e suite | onde: app/templates/core/partials/_supervisores_script.html:201
+
+## Decisões construídas
+
+- **B1** — O seletor de praça entra na releitura. A praça escolhida permanece enquanto existir no seletor atualizado. `app/templates/core/partials/_supervisores_quadros.html:70`, `_supervisores_script.html:217-219`. Teste `app/core/tests/test_smoke_supervisao_campo.py:626`.
+- **B2** — A resolução do perfil foi extraída de `get_perfil` e compartilhada com a tela, com carregamento em lote. `app/colaboradores/mixins.py:145-172`, `app/core/views_supervisao_campo.py:52-65,80-83,120`. Testes `app/core/tests/test_supervisao_campo.py:296,367,383` e `app/colaboradores/tests/test_ligacao_conta.py:601,641`.
+- **F1** — Cancelar devolve o foco ao seletor da conta. `_supervisores_script.html:318-323`. Teste `test_smoke_supervisao_campo.py:790`. [nao verificado]
+- **F2** — A releitura conserva a criação aberta, a conta disponível e a busca. Fecha quando a conta é ocupada ou a criação é gravada. `_supervisores_script.html:182,214-230`. Teste `test_smoke_supervisao_campo.py:945`. [nao verificado]
+- **F3** — Removido `data-nome` das pessoas. Os testes leem o texto exibido. `_supervisores_pessoas.html:3`, `test_supervisao_campo.py:26-47,161-177`, `test_smoke_supervisao_campo.py:392`. [nao verificado]
+- **F4** — `pedir` recebe prazo de 60 segundos. `_supervisores_script.html:156-157`. Teste `test_smoke_supervisao_campo.py:857`. [nao verificado]
+
+## RED previsto por leitura
+
+| Regra | Motivo da falha na Base |
+|---|---|
+| B1 | Litoral permanece no seletor depois da desativação do último posto. Os postos de Curitiba continuam excluídos. `test_smoke_supervisao_campo.py:661-678` |
+| B2 | Os casos inativo, sem setor, DP criado pelo cadastro e contas em lote recebem `Sem setor`. `test_supervisao_campo.py:296-418` |
+| F1 | O botão cancelado perde a visibilidade sem devolver o foco. `test_smoke_supervisao_campo.py:204-210` |
+| F2 | A releitura fecha a criação mesmo com a conta disponível. `test_smoke_supervisao_campo.py:395-413` |
+| F3 | O atributo eliminado ainda existe na Base. `test_supervisao_campo.py:172,177` |
+| F4 | A requisição pendente não recebe sinal de aborto e a gravação permanece inerte. `test_smoke_supervisao_campo.py:34-38,339-357` |
+
+## Mutantes a plantar pelo Code
+
+Todos os trechos **antes** correspondem à cura entregue.
+
+**B1 — retirar a praça da troca de regiões.** `_supervisores_quadros.html:70`
+
+Antes
+
+```html
+<select data-regiao="pracas" data-filtro-praca aria-label="Praça" style="max-width:100%;">
+```
+
+Depois
+
+```html
+<select data-filtro-praca aria-label="Praça" style="max-width:100%;">
+```
+
+Adversarial da escolha manual em `_supervisores_script.html:218-219`.
+
+Antes
+
+```javascript
+if (!Array.from(praca.options).some(opcao => opcao.value === estado.praca)) estado.praca = '';
+praca.value = estado.praca;
+```
+
+Depois
+
+```javascript
+estado.praca = praca.value;
+```
+
+**B2 — omitir o perfil oficial.** `app/core/views_supervisao_campo.py:65`
+
+Antes
+
+```python
+perfis[conta.pk] = f'{rotulos_perfil.get(perfil, perfil)} (sem setor)'
+```
+
+Depois
+
+```python
+perfis[conta.pk] = 'Sem setor'
+```
+
+Adversarial de consulta por conta em `app/core/views_supervisao_campo.py:64`.
+
+Antes
+
+```python
+perfil = perfil_com_competencias(conta, competencias[conta.pk])
+```
+
+Depois
+
+```python
+perfil = perfil_com_competencias(conta, competencias_por_usuario([conta.pk])[conta.pk])
+```
+
+O teste de crescimento compara 2 e 20 contas livres e ligadas. `test_supervisao_campo.py:383-418`. [nao verificado]
+
+**F1 — retirar a devolução do foco.** `_supervisores_script.html:322-323`
+
+Antes
+
+```javascript
+alvo.hidden = true;
+conta.focus({preventScroll: true});
+```
+
+Depois
+
+```javascript
+alvo.hidden = true;
+```
+
+**F2 — fechar a criação em toda releitura.** `_supervisores_script.html:222`
+
+Antes
+
+```javascript
+if (criacaoAberta && (!contaEscolhida || (conta && Array.from(conta.options).some(opcao => opcao.value === contaEscolhida)))) {
+```
+
+Depois
+
+```javascript
+if (false) {
+```
+
+Adversarial da conta que saiu da lista, no mesmo sítio.
+
+```javascript
+if (criacaoAberta) {
+```
+
+**F3 — restaurar o atributo órfão.** `_supervisores_pessoas.html:3`
+
+Antes
+
+```html
+<div data-pessoa="{{ pessoa.pk }}" style="display:flex;gap:6px;align-items:center;padding:5px 10px;border-top:1px solid #f1f5f9;">
+```
+
+Depois
+
+```html
+<div data-pessoa="{{ pessoa.pk }}" data-nome="{{ pessoa.nome }}" style="display:flex;gap:6px;align-items:center;padding:5px 10px;border-top:1px solid #f1f5f9;">
+```
+
+**F4 — retirar o prazo.** `_supervisores_script.html:157`
+
+Antes
+
+```javascript
+const resposta = await fetch(url, {credentials: 'same-origin', ...opcoes, signal: AbortSignal.timeout(60000)});
+```
+
+Depois
+
+```javascript
+const resposta = await fetch(url, {credentials: 'same-origin', ...opcoes});
+```
+
+## Lote 5
+
+A leitura ultrapassada continua descartada antes da troca de regiões. A promessa compartilhada continua resolvida ou recusada pela leitura mais recente. A gravação ainda aguarda essa promessa antes de liberar a tela. `_supervisores_script.html:189-239`. O adversarial existente permanece em `test_smoke_supervisao_campo.py:886`.
+
+## Conferência pendente
+
+- HEAD conferido pelo hash informado. Diff restrito aos oito arquivos autorizados.
+- Sintaxe Python conferida por AST e `git diff --check` concluído.
+- RED, mutantes, consultas efetivas, Chromium e suíte [nao verificado]. [nao verificado]
+- Sintaxe JavaScript por Node e referência a `_js_resolver.html` [nao verificado].
+- Dados de produção e tempos comparativos [nao verificado].
+
+LEI-AKITA | padrao=Single Source of Truth | perfil em `app/colaboradores/mixins.py:150`, universo de praças em `app/core/views_painel_campo.py:109-119` e seletor atualizado em `_supervisores_script.html:217-219` | certificação pendente do Code e opus.
 
 ## 27/12 02:45 · sessao fba2fd950fb1 · FOLHA-GESTAO-ETAPA-2 · construtor · origem=Code
 
@@ -1871,36 +2035,4 @@ A transferência entre empresas foi identificada como subporta do ato 23, alcan�
 
 Nenhum arquivo alterado.
 
-## 27/12 01:59 · sessao f354eb46b719 · - · - · origem=Ronald (tmux)
-
-### 1. Precedentes
-
-- **RetratoFolha** declara fonte, escritor e reconstrução. Usa `montar_linhas`, que chama `fora_da_folha`, com um relógio por rodada. A chave é empresa, mês e ano. Guarda dados de classificação e busca o nome no cadastro. O comando usa `--apply`, oferece simulação e é idempotente. O modelo não possui campo explícito de versão do juiz. `app/folha/models.py:317-403`, `app/folha/management/commands/lavrar_retrato_folha.py:2-25,33-81`, `app/folha/retrato_folha.py:1380,1417`.
-- **EventoCelula** declara escritor `emitir_evento_celula`, consumidor e fontes do aviso. Aceita eventos repetidos, guarda identificadores inteiros, confirmação, tentativas e três índices parciais. A ausência de unicidade do pendente evita perder um fato novo durante seu processamento. O consumidor tem exclusividade por schema, limite de cinco tentativas, retenção de sete dias para processados e prazo de 45 segundos. `app/escala/models.py:2006-2040`, `app/ponto/portas/celula.py:1726-1737`, `app/chamados/reconciliador.py:1541-1603,1654-1741`.
-- **HE** usa `MetricaSnapshot`, cuja fonte é `dia['he_fora_da_janela']`, produzido pelo montador e juiz existentes. O escritor `lavrar` substitui a foto da competência e a relavra individual substitui ou retira a pessoa, conservando o carimbo do lote. Há trava mesmo antes da primeira foto. Nem o modelo nem esse escritor possuem campo explícito de versão do juiz. A reconstrução da Resolver deve ler o retrato, pois `apurar_lote` pode revogar decisões e, portanto, alteraria fatos. `app/inteligencia/models.py:81-108`, `app/ponto/services/he_pendente_lavrado.py:2-29,186-259,268-346`.
-- **Versão obrigatória**. A regra das projeções exige fonte, versão e comando. O precedente de versionamento real é `versao_para`, por dia e empresa. A nova tabela precisa carimbar a versão do conjunto de autoridades que refletem a lista, com reconstrução a cada mudança de juiz. `app/docs/PLANO-PADROES.md:11,28-34`, `app/ponto/services/cartorio.py:288-306`.
-
-### 3–4. Escritor, comando e concorrência
-
-Decisão técnica proposta: `chamados/services/lista_resolver_lavrada.py` possui a única escrita das linhas e a confirmação dos avisos. Extrair de `resolver.fila` o universo canônico anterior à separação de folhas pagas, preservando a chamada das mesmas funções. Atualmente `fila` retorna os pagos somente em contagens, insuficientes para reconstrução caso a caso. `app/chamados/services/resolver.py:99-120,170-193`.
-
-Registrar `ESCRITORES` por campos exclusivos e acrescentar selo por entidade, pois o contrato atual casa nomes de campo e não distingue a entidade. Declarar escritor e idempotência na MATRIZ. `app/core/tests/test_contract_escritores_estado.py:12-39`, `app/core/contratos_estruturais.py:90-105`.
-
-Usar uma trava advisory exclusiva por schema, adquirida antes da fotografia, compartilhada entre reconstruções e publicações individuais. Portas de fatos apenas inserem avisos. O escritor lê fontes mediante SELECT comum e toma travas próprias da projeção depois da leitura. A ordem existente, quando aplicável às portas reais, é retrato HE → colaboradores por PK → disputas → chamados → perguntas, com empresa precedendo colaboradores nas portas pertinentes. `app/chamados/reconciliador.py:1548-1577`, `app/chamados/models.py:3246-3350`, `app/ponto/portas/celula.py:1084-1093`.
-
-Para `reconstruir_lista_resolver`, escolher inicialmente lotes de 50 pessoas dentro de uma fotografia comum da frota e uma transação de publicação. Executar comparação integral antes do commit, contar diferenças por campo e tipo, confirmar somente avisos explicitamente presentes na fotografia. Em queda anterior ao commit, desfazer todas as escritas e retomar pela repetição idempotente. Essa escolha evita retomar parcialmente com fotografias de momentos diferentes. Precedente da fotografia `REPEATABLE READ` e relógio único em `app/chamados/management/commands/medir_ramo_slot_celula.py:264-279`.
-
-O x_7 soma 35,711 segundos em quatro passos, para 5.971 chamados. Usando os 556 colaboradores de x_3 apenas como hipótese de escala, seriam aproximadamente 3,21 segundos por lote de 50 e 321 segundos por 5.000 pessoas. O tempo de cada lote, da escrita, da HE, do enriquecimento e do comando completo permanece [nao verificado].
-
-O comando exige declaração em `FORA_DE_PIPELINE`, sem agenda nesta fatia. O selo B6.1 enumera todos os comandos e proíbe ausência ou duplicidade de casa. `app/config/crons.py:843-860,1533-1536`, `app/chamados/tests/test_contract_crons.py:230-255`.
-
-### 8. Arquivos e cruzamentos
-
-- Codex constrói `app/chamados/models.py`, migration, escritor, adaptação do leitor canônico, comando, testes e máscara de dados pessoais.
-- Opus altera `app/config/crons.py` e qualquer caminho com segmento `models/`. O arquivo `models.py` pode ser construído pelo Codex. `CLAUDE.md:331-334`, `bin/codex_pergunta.sh:319-329,963`.
-- DIA altera a autoridade consumida e exige reconstrução, sem demandar edição de `ponto/` pela fatia 2. `app/docs/BACKLOG.md:1946`, `app/docs/PLANO-PADROES.md:28-34`.
-- FOLHA-GESTAO e PILHA têm suas sequências próprias. `app/docs/BACKLOG.md:3059,826`.
-- CAMPO divide `app/colaboradores/services/estrutura.py` e a largura de `painel_campo.html` com a LISTA. A fatia 2 pode apenas chamar os leitores de cadastro e evitar esse conflito. `app/docs/CORTES.md:2362`, `app/docs/BACKLOG.md:3063`.
-- O rito coordena por arquivo comum. O estado efetivo dos pousos e os diffs de outras cópias estão [nao verificado]. `.claude/skills/raias-e-pouso/SKILL.md:36-39`.
-
-_7319 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7320 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

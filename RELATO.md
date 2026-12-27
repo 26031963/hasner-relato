@@ -1,3 +1,5 @@
+PAREI: censo-FOLHA-GESTAO-ETAPA-2 | espera Codex
+
 RESPONDIDA por CENSO fechado (01:31 27/12, logs/RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER/construtor/brief.md): antes: espera do censo desta obra
 
 ESPERANDO: CENTRAL-DE-ACAO-GAVETA no pouso, que abre a bateria depois do ensaio da madrugada; lote 3 da lista e etapa A2.1 da folha no construtor | pid=1610944 | arquivo=logs/CENTRAL-DE-ACAO-GAVETA/p23/pouso_v1/r.rc
@@ -19668,6 +19670,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**27/12 03:01:41 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:eaae64566e (46 car., na trilha privada)
+
+**27/12 02:57:08 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:241581d94e (4755 car., na trilha privada)
+
 **27/12 02:48:24 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:5b03589182 (5363 car., na trilha privada)
 
 **27/12 02:46:52 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:82ad310944 (785 car., na trilha privada)
@@ -24889,3 +24895,17 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 02:47 colhido CENTRAL-DE-ACAO-LISTA l2/cena2/r.rc (02:45 rc=0): com o relógio da Cena consertado, 225 testes e 27 erros; a lista vai ao construtor_l3b
 - 02:48 DESPACHO SMOKE-NAVEGADOR-NAO-FECHA: lote 1e (ruído de página aberta por arquivo: manifest, service worker e /hora/; seletor que o campo da troca de plantão herda) -> Codex construtor, sobre 0a72397af; abre quando a leitura das corridas da GAVETA voltar, para levar as duas juntas
 - 02:48 DECIDIDO (PARADA 5) SMOKE-NAVEGADOR-NAO-FECHA: o ruído se cura em renderiza(), onde a página de disco nasce, e não por lista de mensagens no classificador; o atributo herdado se cura no formulário (_troca_de_plantao.html:24), um atributo, erro de console sem efeito para quem usa | contestável
+- 02:53 colhido GESTAO-DE-CAMPO-PAGINA-UNICA construtor_l6/r.rc (02:53 rc=0): volta 1 de 2 entregue, diff em leitura
+- 02:54 GESTAO-DE-CAMPO-PAGINA-UNICA: volta 1 gravada em 0ecce6890 (refs/rescaldo/gestao-de-campo-l6), ruff limpo, zero órfão da função removida; recorte com 14 defeitos (l6/r1), suíte inteira (l6/volta) e releitura (verif_l6) armados em cadeia
+- 02:54 colhido CENTRAL-DE-ACAO-GAVETA corridas/pede3/r.rc (02:54 rc=0): provado no navegador, cada abertura da gaveta busca o calendário 3 vezes; causa em _drawer_generico.html:144, que manda o htmx reprocessar o que ele acabou de carregar
+- 02:57 superado CENTRAL-DE-ACAO-GAVETA corridas/r.rc (02:57 rc=9): leitura das duas quedas cancelada por mim antes de abrir; a pergunta se respondeu pelo código e pela medida pede3
+- 02:57 DECIDIDO PELO AVAL CENTRAL-DE-ACAO-GAVETA-ULTIMA-VOLTA-2612-1730 (O QUE BLOQUEIA: 'nem sequencia nova de clique que so incomoda, sem gravar errado nem esconder pessoa: vai para a lista do RELATO') e SOBE-2612-2230 (Proibido mudar o codigo da obra): o calendário buscado 3 vezes por abertura não segura o pouso da gaveta; a causa é da moldura comum, no ar desde 27/08 | contestável
+- 02:57 ACHADO, obra nova pela LEI-AKITA 6: GAVETA-CARREGA-UMA-VEZ-SO. Produção, 20 a 27/12: disponibilidade 98 de 113 aberturas com 3 pedidos; pendencias_disputa 33 de 105 com 3 pedidos, a 17,49 s cada. Causa em _drawer_generico.html, bloco HX-REPROCESSA-SECAO. Entrada e censo -> Codex (logs/GAVETA-CARREGA-UMA-VEZ-SO/entrada), abre quando a bateria da gaveta soltar a máquina
+- 02:57 SMOKE-NAVEGADOR-NAO-FECHA: a queda 'Outro caso' é corrida só do teste (test_smoke_resolver_portas.py:881 espera a marca na gaveta antiga, ainda travada); conserto no lote 1e
+- 03:00 colhido RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER l1b/volta/r.rc (02:59 rc=1): suíte inteira com 2 quedas em 22.127, em leitura
+- 03:00 colhido RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER l1b/verif/r.rc (02:59 rc=2): verificador não gasto, a volta não ficou verde
+- 03:01 superado FOLHA-GESTAO-ETAPA-2 a22/r1/r.rc (03:01 rc=9): recorte parado por mim; quatro testes do próprio lote e dois da A2.1 caem no código certo, refaz inteiro depois do lote A2.3
+- 03:02 DESPACHO RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER: dois testes que procuram a frase antiga -> Codex construtor (construtor_c); depois volta e verificador
+- 03:02 DESPACHO FOLHA-GESTAO-ETAPA-2: lote A2.3, seis testes que caem no código certo, nenhum por causa da tela -> Codex construtor (construtor_a23); depois o recorte dos três lotes
+- 03:02 colhido FOLHA-GESTAO-ETAPA-2 a21/r1/r.rc (03:00 rc=1): os 16 defeitos plantados caem, mas três testes caem também no código certo; os defeitos 13 a 16, e todo defeito cuja única queda seja um desses três, ficam sem prova até o recorte refeito depois do construtor_a23
+- 03:02 correção da linha de 03:02 da FOLHA-GESTAO-ETAPA-2: em cinco dos seis testes a causa lida é do teste; no do download do TXT (test_R8) os casos sem veredito seguem [nao verificado], podem ser da tela; o pedido ao Codex foi corrigido antes de abrir
