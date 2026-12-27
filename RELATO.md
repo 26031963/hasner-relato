@@ -1,4 +1,4 @@
-ESPERANDO: CENTRAL-DE-ACAO-GAVETA volta do meio e certificacao da arvore junta 0efe9e94b, 2a rodada | pid=3759527 | arquivo=logs/CENTRAL-DE-ACAO-GAVETA/p23/volta/r.rc
+ESPERANDO: CENTRAL-DE-ACAO-GAVETA conserto do roteiro do navegador que derrubou a suite inteira | pid=32582 | arquivo=logs/CENTRAL-DE-ACAO-GAVETA/construtor_v3d/r.rc
 AVISO: CLEAR devido desde 23:23
 
 AVISO AO RONALD (21:54 26/12): o conserto do exame noturno ENCERROU sem subir, como o seu aval mandava. A releitura aprovou os dois primeiros consertos e bloqueou no prazo: a leitura das noites antigas nao tem corte proprio, e pela conta dela 421 s ali passariam dos 32 min; medido agora, as 94 noites guardadas se leem em 0,024 s. O codigo esta guardado, e o exame segue sem relatorio de madrugada.
@@ -19664,6 +19664,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**26/12 23:28:54 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:248af66044 (498 car., na trilha privada)
+
 **26/12 23:14:49 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:7286874c0c (1359 car., na trilha privada)
 
 **26/12 23:04:57 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:93e285f93b (538 car., na trilha privada)
@@ -24663,3 +24665,12 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 23:22 EC141-JORNADA-42H-1012-1110 txt12_l2/r1: 2 dos defeitos de proposito passaram sem derrubar teste (o ciclo fora da comparacao e os dias sem normalizar). O codigo esta certo, faltava teste. DESPACHO EC141-JORNADA-42H-1012-1110: dois testes -> Codex construtor (construtor_txt12_l2d, sobre 7aa8e1ffd). A volta e a leitura do 7aa8e1ffd foram paradas antes de rodar e refazem no commit novo; a prova da sombra vale, porque producao nao muda
 - 23:22 colhido EC141-JORNADA-42H-1012-1110 txt12_l2/verif/r.rc (23:22 rc=9): parado por mim antes de abrir, junto com a volta; os dois refazem no commit que leva os dois testes
 - 23:23 colhido EC141-JORNADA-42H-1012-1110 txt12_l2/verif/parada_2/r.rc (23:22 rc=9): o mesmo de cima, guardado
+- 23:27 colhido EC141-JORNADA-42H-1012-1110 construtor_txt12_l2d/r.rc (23:25 rc=0): os dois testes escritos e gravados em 862f079f0 (refs/rescaldo/ec141-txt12-l2d), import tardio 0, producao igual a do 7aa8e1ffd. Correcao do que escrevi as 23:22: o tipo do ciclo nao muda na edicao (a tela so o envia ao criar); o que o teste prova e a personalizada que volta ao ciclo de 7 dias. DECISAO TECNICA: o tipo do ciclo fica na comparacao, porque a trilha do motivo guarda o cadastro inteiro de antes e de depois. No ar: txt12_l2/r2 (recorte e os dois defeitos), volta e verif no commit novo
+- 23:30 colhido CENTRAL-DE-ACAO-GAVETA p23/volta/r.rc (23:26 rc=1): 2a rodada, 22.293 testes, 4 falhas, todas no mesmo teste do navegador (validar a batida e abrir a proxima pessoa), nos casos que releem a gaveta depois de decidir. Causa provavel, lida no codigo: com o relogio parado do teste, dois chamados nascem no mesmo instante e o banco pode devolve-los em outra ordem; a assinatura da lista sai diferente da assinatura da gaveta e o roteiro nao conhece o endereco. Em uso nao muda nada. A mesma queda ja tinha aparecido as 16:09. p23/ordem prova forcando a ordem trocada
+- 23:30 colhido CENTRAL-DE-ACAO-GAVETA p23/verif/r.rc (23:26 rc=3): nao largou, a volta caiu. A bateria de selos (p23/host_v1) foi parada por mim: a arvore vai mudar
+- 23:31 colhido CENTRAL-DE-ACAO-GAVETA p23/host_v1/r.rc (23:30 rc=9): parada por mim, junto com os selos que ela tinha aberto; refaz na arvore nova
+- 23:31 colhido EC141-JORNADA-42H-1012-1110 txt12_l2/r1/r.rc (23:30 rc=1): recorte de 1.512 testes verde e 47 de 49 defeitos pegos; os 2 que passaram sao os que o r2 cobre com os testes novos do 862f079f0
+- 23:32 DESPACHO CENTRAL-DE-ACAO-GAVETA: o roteiro do navegador passa a usar a assinatura que a gaveta aberta trouxe -> Codex construtor (construtor_v3d, so app/core/tests/test_smoke_resolver.py sobre 0efe9e94b). Producao nao muda: o aval da ultima volta nao deixa e nao precisa
+- 23:32 DESPACHO GESTAO-DE-CAMPO-PAGINA-UNICA: o recorte do lote 4 caiu so no ruff, 3 avisos B023 no roteiro novo -> Codex construtor (construtor_l4b, sobre 95449bed5). A suite inteira do 95449bed5 foi cancelada por mim, ia cair no mesmo aviso; os 22 defeitos plantados seguem. O construtor_l5 foi desarmado e volta a armar no commit novo
+- 23:32 colhido GESTAO-DE-CAMPO-PAGINA-UNICA construtor_l5/parada_1/r.rc (23:31 rc=9): desarmado por mim antes de abrir, volta no commit novo
+- 23:32 colhido GESTAO-DE-CAMPO-PAGINA-UNICA l4/volta/parada_1/r.rc (23:32 rc=1): cancelada por mim por causa do ruff; refaz no commit novo
