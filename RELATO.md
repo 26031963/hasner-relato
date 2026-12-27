@@ -2,6 +2,7 @@ PAREI: censo-RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER | espera Codex
 
 ESPERANDO: CENTRAL-DE-ACAO-GAVETA comboio f8b6067f2 (gaveta, largura e registro), suite inteira de novo, na pista3 | pid=1348494 | arquivo=logs/CENTRAL-DE-ACAO-GAVETA/p23/volta/r.rc
 RESPONDIDA por Ronald (00:56 27/12, /clear feito e "segue", retomada pelo HANDOFF-SESSAO.md): antes: AVISO: CLEAR devido desde 23:56
+AVISO: DISCO-VIGIA / em 75%, volume do Postgres de prod em 75% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 74% antes, 74% depois; detalhe na secao Disco do ESTADO
 
 AVISO AO RONALD (21:54 26/12): o conserto do exame noturno ENCERROU sem subir, como o seu aval mandava. A releitura aprovou os dois primeiros consertos e bloqueou no prazo: a leitura das noites antigas nao tem corte proprio, e pela conta dela 421 s ali passariam dos 32 min; medido agora, as 94 noites guardadas se leem em 0,024 s. O codigo esta guardado, e o exame segue sem relatorio de madrugada.
 
