@@ -1,7 +1,354 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 04:01** · publicado em **27/12/2026 04:05** (UTC-3)
+> Ultima resposta processada: **27/12/2026 04:11** · publicado em **27/12/2026 04:12** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 04:11 · sessao 78198cce2697 · GESTAO-DE-CAMPO-PAGINA-UNICA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED-CERTO, mutantes e suite, seguido de opus verificador | onde: app/templates/core/partials/_supervisores_script.html:234
+
+## Decisões construídas
+
+- **D1.** Barra e quadros pertencem a `#painel-campo-conteudo`. Uma única operação substitui todos os seus filhos. Os eventos permanecem no recipiente vivo. Teste R3. `app/templates/core/painel_campo.html:15`, `app/templates/core/partials/_supervisores_script.html:234,359,516`, `app/core/tests/test_smoke_supervisao_campo.py:926`.
+- **D2.** Aviso e Desfazer conservam o nó original e a posição entre a barra e os quadros. A ausência da unidade produz o erro previsto. Testes R1 e R3. `app/templates/core/painel_campo.html:7-23`, `app/templates/core/partials/_supervisores_quadros.html:5-9`, `app/templates/core/partials/_supervisores_script.html:210`.
+- **D3.** O controlador da gaveta é carregado em toda abertura da página. A disponibilidade dos botões acompanha a releitura e a autorização continua na porta existente. Teste R2. `app/templates/core/painel_campo.html:22`, `app/colaboradores/views.py:707`, `app/core/tests/test_smoke_supervisao_campo.py:882`.
+- **D4.** A unidade inteira fica `inert` durante a gravação e sua releitura. Uma gaveta aberta é fechada antes do POST. O `finally` libera a unidade. Teste R1. `app/templates/core/partials/_supervisores_script.html:161-195`, `app/core/tests/test_smoke_supervisao_campo.py:791`.
+- **D5.** A troca conserva o estado local, as rolagens, a criação aberta, as buscas, os focos e a seleção de texto. A conta escolhida somente permanece se ainda estiver livre. Teste R4. `app/templates/core/partials/_supervisores_script.html:223-309`, `app/core/tests/test_smoke_supervisao_campo.py:978`.
+- **D6.** O desaparecimento do elemento focado leva o foco ao quadro correspondente. A gravação concluída leva o foco ao aviso. Testes R1 e R4. `app/templates/core/partials/_supervisores_script.html:195,302-309`.
+- **D7.** A divergência de perfil permanece na fila indicada pelo verificador. A alteração está restrita aos cinco arquivos autorizados. A releitura compartilhada e o descarte de respostas atrasadas conservam seus testes. `app/templates/core/partials/_supervisores_script.html:198-220`, `app/core/tests/test_smoke_supervisao_campo.py:1170`.
+
+## RED-CERTO
+
+Motivos previstos por leitura de código. A execução na Base e a certificação dos mutantes estão **[nao verificado]**.
+
+| RED | Motivo da queda na Base |
+|---|---|
+| R1 | A barra ficava fora do ancestral `inert`. A sonda usa `elementFromPoint` e dispõe do HTML real do Histórico anterior à ligação caso ocorra uma abertura antecipada. Também verifica a liberação após recusa e o fechamento de gaveta aberta. `app/core/tests/test_smoke_supervisao_campo.py:791` |
+| R2 | O botão criado pela releitura encontra `window.abrirPainelPosto` indefinida. A sonda concede e retira a permissão pela porta de cadastro. `app/core/tests/test_smoke_supervisao_campo.py:882` |
+| R3, navegador | A troca parcial deixa o recipiente anterior e seus atributos. A sonda compara o HTML imediatamente após a substituição, antes do desenho, e verifica cada alteração da resposta. `app/core/tests/test_smoke_supervisao_campo.py:926` |
+| R3, servidor | O HTML externo à unidade diverge conforme a conta e os dados. A comparação inclui os atributos do próprio recipiente estável. `app/core/tests/test_painel_campo_postos.py:199` |
+| R4 | A substituição do seletor de criação perde seu foco. A sonda também cobra as três rolagens positivas, os filtros, as marcações, a criação, o cursor e o foco de uma linha desaparecida. `app/core/tests/test_smoke_supervisao_campo.py:978` |
+
+## Mutantes para o Code plantar
+
+**M1 — Troca parcial, D1/R3.** `app/templates/core/partials/_supervisores_script.html:234`
+
+Antes:
+
+```javascript
+raiz.replaceChildren(...nova.childNodes);
+```
+
+Depois:
+
+```javascript
+um('#quadros-supervisores').replaceChildren(...nova.querySelector('#quadros-supervisores').childNodes);
+```
+
+R3 deve recusar a troca incompleta em `app/core/tests/test_smoke_supervisao_campo.py:926`.
+
+**M2 — Dado do servidor fora da unidade, D2/R3.** `app/templates/core/painel_campo.html:19-20`
+
+Antes:
+
+```django
+</div>
+{% comment %} Controladores vivem uma vez; a permissão da gaveta é conferida na sua porta. {% endcomment %}
+```
+
+Depois:
+
+```django
+</div>
+{{ cargas|length }}
+{% comment %} Controladores vivem uma vez; a permissão da gaveta é conferida na sua porta. {% endcomment %}
+```
+
+A comparação entre os dois estados do banco deve recusar o conteúdo externo variável em `app/core/tests/test_painel_campo_postos.py:199`.
+
+**M3 — Aviso fora da posição, D2/R1.** `app/templates/core/partials/_supervisores_quadros.html:8`
+
+```diff
+-  #supervisores-aviso { order:1; }
++  #supervisores-aviso { order:3; }
+```
+
+R1 deve recusar a posição da faixa. `app/core/tests/test_smoke_supervisao_campo.py:791`.
+
+**M4 — Controlador condicional, D3/R2.** `app/templates/core/painel_campo.html:22`
+
+```diff
+-{% include "colaboradores/partials/_gaveta_posto_script.html" %}
++{% if abre_posto %}{% include "colaboradores/partials/_gaveta_posto_script.html" %}{% endif %}
+```
+
+R2 deve encontrar o botão novo sem controlador. `app/core/tests/test_smoke_supervisao_campo.py:882`.
+
+**M5 — Barra acionável, D4/R1.** `app/templates/core/partials/_supervisores_script.html:163`
+
+```diff
+-    gravando = raiz.inert = true;
++    gravando = um('#quadros-supervisores').inert = true;
+```
+
+R1 deve detectar a possibilidade de abrir o Histórico durante o POST. `app/core/tests/test_smoke_supervisao_campo.py:791`.
+
+**M6 — Gaveta atravessando a gravação, D4/R1.** `app/templates/core/partials/_supervisores_script.html:164`
+
+```diff
+-    if (document.getElementById('drawer-geral-backdrop').style.display !== 'none') fecharDrawer();
++    // Gaveta permanece aberta.
+```
+
+R1 deve recusar a gaveta que continua aberta durante a gravação recusada. `app/core/tests/test_smoke_supervisao_campo.py:791`.
+
+**M7 — Perda do estado local, D5/R4.** `app/templates/core/partials/_supervisores_script.html:211`
+
+```diff
+-      trocarConteudo(nova);
++      raiz.replaceChildren(...nova.childNodes);
++      desenhar();
+```
+
+R4 deve recusar a perda da criação aberta e do foco. `app/core/tests/test_smoke_supervisao_campo.py:978`.
+
+Mutantes específicos adicionais para R4:
+
+```diff
+-    um('[data-busca-postos]').value = buscaPostos;
++    um('[data-busca-postos]').value = '';
+```
+
+`app/templates/core/partials/_supervisores_script.html:239`
+
+```diff
+-      lista.scrollTop = topo;
++      lista.scrollTop = 0;
+```
+
+`app/templates/core/partials/_supervisores_script.html:271`
+
+```diff
+-    else if (foco.cursor) alvo.setSelectionRange(...foco.cursor);
++    // Cursor permanece no valor inicial.
+```
+
+`app/templates/core/partials/_supervisores_script.html:307`
+
+**M8 — Foco perdido, D6/R4.** `app/templates/core/partials/_supervisores_script.html:306`
+
+```diff
+-    if (!alvo || document.activeElement !== alvo) quadro.focus({preventScroll: true});
++    if (!alvo || document.activeElement !== alvo) document.body.focus({preventScroll: true});
+```
+
+A remoção do supervisor deve fazer R4 recusar o foco no corpo da página. `app/core/tests/test_smoke_supervisao_campo.py:978`.
+
+**M9 — Perda do tratamento de resposta sem unidade, D1/R3.** `app/templates/core/partials/_supervisores_script.html:210`
+
+```diff
+-      if (!nova) throw new Error('a página voltou diferente');
++      // Ausência da unidade segue para a troca.
+```
+
+R3 deve recusar a ausência da mensagem contratada. `app/core/tests/test_smoke_supervisao_campo.py:926`.
+
+## Censo dos componentes
+
+As cinco operações da tela, por, tirar, desfazer, ligar ou trocar conta e excluir, convergem em `gravar()` e aguardam `reler()`. A gaveta converge na mesma releitura pelo evento `postos:mudaram`. `app/core/views_supervisao_campo.py:246-259`, `app/templates/core/partials/_supervisores_script.html:161-220,495`, `app/templates/colaboradores/partials/_gaveta_posto_script.html:240-265`.
+
+Após uma releitura bem-sucedida, a coerência de todos os componentes abaixo decorre dessa fronteira comum.
+
+| Componente | Origem e atualização |
+|---|---|
+| Barra, números de supervisores e postos soltos, atalho Histórico | Contexto atualizado da página. `app/core/views_painel_campo.py:48-60,109-122` |
+| Contas livres, nomes, perfis e disponibilidade da criação | HTML novo e validação da conta escolhida no conjunto recebido. `app/templates/core/partials/_supervisores_quadros.html:28-44`, `app/templates/core/partials/_supervisores_script.html:240-251` |
+| Lista de pessoas e resultados da busca | Lista inicial nova e nova consulta à porta de busca quando necessário. `app/templates/core/partials/_supervisores_script.html:240,257-266,325-336` |
+| Linhas de supervisores, elegibilidade, motivos, cargas, contas e última atividade | Linhas entregues pelo servidor. `app/templates/core/partials/_supervisores_quadros.html:49`, `app/templates/core/partials/_supervisores_linha.html:2-19` |
+| Supervisor selecionado, destinos e botões Dar, Tirar e Excluir | Redesenho sobre as linhas e postos novos. `app/templates/core/partials/_supervisores_script.html:29-61,108-126` |
+| Praças e opções do filtro | Opções novas, preservando a escolha quando válida. `app/templates/core/partials/_supervisores_quadros.html:71-74`, `app/templates/core/partials/_supervisores_script.html:236-238` |
+| Postos, empresa, dono, equipe, turno, disponibilidade da gaveta e atributos de busca | Molde novo fornecido pelo servidor. `app/templates/core/partials/_supervisores_quadros.html:80-86` |
+| CSRF e atributos das portas | Elemento dos quadros substituído integralmente. `app/templates/core/partials/_supervisores_quadros.html:21-25` |
+
+Em caso de falha da releitura, a tela conserva o tratamento de erro e libera os controles. A coerência com o estado remoto nessa situação é **[nao verificado]**. `app/templates/core/partials/_supervisores_script.html:185-195`.
+
+**Fora da unidade**
+
+- Aviso e Desfazer, que pertencem ao resultado da última gravação. O nó vivo permanece acessível durante a troca. `app/templates/core/painel_campo.html:10-14`.
+- Título e Voltar, determinados pelo endereço. `app/templates/core/painel_campo.html:7-9`.
+- Controladores e abertura inicial do Histórico, instalados uma vez. `app/templates/core/painel_campo.html:20-29`.
+- Gaveta da casca, cuja leitura e autorização ocorrem na própria porta. A gravação da página fecha a gaveta aberta. `app/templates/core/_drawer_generico.html:12-27,74-79`, `app/colaboradores/views.py:707`, `app/templates/core/partials/_supervisores_script.html:164`.
+
+## Conferência disponível
+
+- Os dois arquivos Python passaram pela análise sintática AST.
+- Os 24 blocos JavaScript inspecionados passaram pela análise sintática V8.
+- `git diff --check` passou. O diff contém somente os cinco arquivos autorizados. [nao verificado]
+- Execução do Chromium, geometria nas duas cascas, RED na Base, mutantes, suíte, tempos comparativos e dados adicionais de produção **[nao verificado]**. [nao verificado]
+
+A certificação permanece com o Code e o opus verificador.
+
+LEI-AKITA: origem=app/templates/core/partials/_supervisores_script.html:234, testemunha=app/core/views_painel_campo.py:109-122, RED=app/core/tests/test_smoke_supervisao_campo.py:791,882,926,978 e app/core/tests/test_painel_campo_postos.py:199, quem-mais-le=censo acima, juizes novos=0, padrao=Single Source of Truth.
+
+## 27/12 04:08 · sessao 76e1f7147a52 · RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER · verificador · origem=Code
+
+RESUMO: bloqueia 3 | fila 3 | commit 49eb91ac3aa737b922a8d9e8983c6a0125c04e2a | proximo: sanar os bloqueios, rodar bateria de selos e fazer leitura final da junção | onde: app/ponto/services/ausencia.py:79
+
+## 1. Quem recusa — verde [nao verificado]
+
+- Os vetos de criação, reabertura, precedência e edição conservam `codigo='sobreposicao'`. `app/ponto/services/ausencia.py:632,671,729,782,851`
+- A API conserva o HTTP 409. A edição conserva `X-Campo-Erro`. `app/api/views.py:1826` · `app/ponto/views.py:3044–3061`
+- O lote de aprovação continua incrementando `bloq` e pulando o item quando o gate recusa. Os contadores e a expressão de `ok` permanecem iguais, inclusive quando todos os itens são bloqueados. `app/ponto/views.py:2391–2395,2426–2427`
+
+## 2. O colaborador — bloqueio B1
+
+- A API, o push e sua trilha continuam consumindo `str(e)`. `app/api/views.py:1818–1836,1924–1928`
+- O PWA conserva sua mensagem própria e o tratamento de `str(e)`. `app/ponto/views.py:2715–2734`
+- A materialização pelo chamado conserva a porta `retornar_mesmo_tipo`. `app/chamados/services/materializacao.py:1131–1139`
+- Os envelopes administrativos agora gravam os fatos adicionais no log de recusas. O leitor do contador do Resolver publica contagens por usuário. `app/core/respostas.py:164–166,199–201` · `app/core/recusa_critica.py:70–86,118–126`
+- A prévia do copiloto permite que um colaborador com `ver_cadastro` receba o texto factual administrativo. **B1**, demonstrado na pergunta 4. `app/ponto/tests/test_recusa_diz_o_que_fazer.py:121–130`
+
+## 3. A linha certa — verde [nao verificado]
+
+| Caminho | Linha transportada |
+|---|---|
+| Criar | `_veta`. `app/ponto/services/ausencia.py:671–674` |
+| Reabrir | `_veta_r`. `app/ponto/services/ausencia.py:613–635` |
+| Editar | `_outra`. `app/ponto/services/ausencia.py:847–854` |
+| Precedência | A linha escolhida por `linha_que_veta`. `app/ponto/precedencia.py:550–558` |
+| Prévia | O próprio `conflito` devolvido pelo juiz. `app/ponto/services/checar_ausencia.py:37–40` |
+| Confirmar | A ausência transportada pela exceção da criação. `app/core/views_ia.py:1016–1023` |
+| Resolver | A mesma exceção da criação. `app/ponto/services/veredito_celula.py:621–631` |
+| Constraint | Somente tipo e data da duplicidade. `app/ponto/services/ausencia.py:780–783` |
+
+Os consumidores diretos de `VetoDePrecedencia` em férias e declaração do dia conservam a mensagem original. `app/ferias/views.py:271–275` · `app/ferias/models.py:436–437` · `app/ponto/services/declarar_dia.py:130`
+
+## 4. Permissão e empresa — bloqueios B1 e B2
+
+**B1 — Exposição dos fatos da ausência sem permissão de leitura.**
+
+Caminho concreto de produção pelo copiloto:
+
+1. `/ia/perguntar/` admite usuário com apenas `ver_cadastro`. `app/core/urls.py:18` · `app/core/ia_acoes.py:49–68`
+2. A busca da pessoa ocorre sem filtro obrigatório de empresa ou posto. `app/core/views_ia.py:327–334` · `app/core/busca.py:116–145`
+3. A prévia encaminha a ausência conflitante ao formatador. `app/core/views_ia.py:953–963`
+4. Mesmo com `abre=False`, o formatador entrega número, tipo, período, situação e presença de documento. A permissão altera somente o conselho final. `app/ponto/services/ausencia.py:84–106`
+
+O teste R6 exige expressamente que o colaborador sem `ver_ausencias` receba o número da ausência. A lista de Ausências recusaria esse usuário. `app/ponto/tests/test_recusa_diz_o_que_fazer.py:121–130` · `app/ponto/views.py:2196–2199`
+
+O mesmo defeito tem outra porta concreta, o Resolver dia, que exige `regularizar_batida` e busca o colaborador pelo PK recebido. `app/ponto/views.py:3591–3599` · `app/ponto/services/veredito_celula.py:631`
+
+**B2 — Identificação pessoal nas recusas dos lotes sem permissão de leitura.**
+
+Os três lotes exigem `editar_ausencias`, aceitam IDs recebidos no POST e acrescentam número e nome da pessoa às recusas. Um usuário sem `ver_ausencias` pode obter essa identificação mesmo sem conseguir abrir o painel. `app/ponto/views.py:2370–2395,2435–2459,2470–2495,2085–2092`
+
+Para quem possui `ver_ausencias`, o painel já permite consulta por PK sem filtro empresarial. Assim, essa amplitude específica precede a obra. `app/ponto/views.py:2085–2092,2196–2231`
+
+`tem_acao(None, ...)` é seguro e devolve `False`. `app/colaboradores/mixins.py:322–331`
+
+A distribuição efetiva dessas permissões em produção está [nao verificado].
+
+## 5. O conselho é possível — bloqueio B3
+
+- **Rejeitar:** disponível para os dois estados abertos, com `editar_ausencias`. `app/templates/ponto/partials/painel_ausencia.html:320–350` · `app/ponto/services/ausencia.py:1127,1308–1313`
+- **Cancelar:** existe na seleção da lista e aceita ausência aprovada. `app/templates/ponto/ausencias.html:123–124,151` · `app/ponto/views.py:2470–2493`
+- **Férias:** o formatador encaminha corretamente à Gestão de Férias. A porta genérica conserva sua recusa. `app/ponto/services/ausencia.py:99–100,202–207`
+
+**B3 — O novo detalhe do lote oferece uma confirmação impossível pela tela.**
+
+Uma ausência enviada pelo colaborador sem documento pode nascer em `aguardando_documento`. O lote passa a exibir o conselho literal do gate para confirmar a aprovação sem lastro. `app/ponto/services/ausencia.py:1141–1159,985–993` · `app/ponto/views.py:2391–2395`
+
+Nesse estado, o painel oculta o botão Aprovar, e o escritor exige `aguardando_decisao`. A recusa do escritor é anterior ao gate de confirmação. `app/ponto/models.py:737–745` · `app/templates/ponto/partials/painel_ausencia.html:322–343` · `app/ponto/services/ausencia.py:1305–1321`
+
+A limitação da tela é anterior à obra. O novo texto detalhado do lote precisa orientar uma ação que possa ser cumprida.
+
+**F1 — Fila.** Conferir registros legados com documento referenciado e estados diferentes entre raiz e dependente. O botão Rejeitar aponta para a raiz, enquanto o formatador examina o estado da dependente. A existência desse caso em produção está [nao verificado]. `app/templates/ponto/partials/painel_ausencia.html:344` · `app/ponto/views.py:2905` · `app/ponto/services/ausencia.py:103–106`
+
+## 6. Os lotes — verde na montagem [nao verificado]
+
+- Recusadas e bloqueadas alimentam a mesma lista de detalhes. O limite de cinco e o cálculo de `e mais N` estão corretos também quando as categorias se misturam. `app/ponto/views.py:2394,2413–2424,2430–2431`
+- A mensagem sai pelo JSON e é guardada temporariamente em `history.state`, sendo consumida após recarregar a página. `app/ponto/views.py:2426–2427` · `app/templates/ponto/ausencias.html:318–322,205–217`
+- O toast utiliza `textContent`. HTML no nome da pessoa será exibido como texto. `app/templates/core/_dialogo.html:37,245`
+
+**F2 — Fila.** O RED cobre seis bloqueadas, mas falta demonstrar com teste a mistura de bloqueadas e recusadas, incluindo nome com HTML. `app/ponto/tests/test_recusa_diz_o_que_fazer.py:77–109`
+
+## 7. Import e transação — verde por leitura [nao verificado]
+
+Os novos imports antecipam a carga do serviço. Nos módulos examinados, não encontrei dependência circular concreta de volta ao serviço de ausência. `app/ponto/services/ausencia.py:50–52` · `app/colaboradores/mixins.py:7–8` · `app/ponto/catalogo/ausencias.py:240–253`
+
+A criação possui seu próprio `atomic`. A exceção chega aos leitores do copiloto e do Resolver após a saída desse bloco, e o rollback externo é solicitado depois da formatação. `app/ponto/services/ausencia.py:531–547` · `app/core/views_ia.py:1020–1023` · `app/ponto/services/veredito_celula.py:630–634`
+
+**F3 — Fila.** O acesso tardio a `documento_referencia` merece teste com referência ainda não carregada após rollback. Não identifiquei produtor concreto de transação quebrada nesse caminho. `app/ponto/services/ausencia.py:95` · `app/ponto/tests/test_recusa_diz_o_que_fazer.py:143–152`
+
+## 8. Segunda regra — verde [nao verificado]
+
+O formatador consome a linha escolhida pelo juiz, usa `esta_aberta`, `TIPOS_EM_ABERTO`, o catálogo vigente e `tem_acao`. A falha está na aplicação da permissão de leitura, conforme B1, sem criação de outro juiz de sobreposição. `app/ponto/services/ausencia.py:79–106` · `app/ponto/models.py:694,716–723`
+
+## 9. Testes — insuficientes para liberar [nao verificado]
+
+| Decisão | Cobertura identificada |
+|---|---|
+| D1 — Linha escolhida | R3 e reabertura. `test_recusa_diz_o_que_fazer.py:57–75` |
+| D2 — Fatos completos | R1, R2 e R8. `test_recusa_diz_o_que_fazer.py:46,143` · `test_aus_salvar_erro.py:59` |
+| D3 — Orientação | R2 e R8. Falta o caso B3. `test_aus_salvar_erro.py:59` · `test_recusa_diz_o_que_fazer.py:143–152` |
+| D4 — Voz do colaborador | R7 protege a API. R6 legitima B1. `test_recusa_diz_o_que_fazer.py:121–141` |
+| D5 — Lotes | R5 e recusas de férias. `test_recusa_diz_o_que_fazer.py:77–109` |
+| D6 — Constraint | R9. `test_recusa_diz_o_que_fazer.py:154–160` |
+| D7 — Demais recusas | Cobertura parcial demonstrada pelo material fornecido. Cobertura integral [nao verificado]. |
+
+Os testes existentes alterados reforçam a identificação da recusa e conservam as verificações de não gravação. `app/colaboradores/tests/test_lote3_c6_recusa_nada_gravado.py:107–122` · `app/ponto/tests/test_aus_salvar_erro.py:45–56` · `app/ponto/tests/test_aviso_abono_portas_f2.py:447–466`
+
+O placar fornecido relata 668 testes verdes nas três baterias de cura e mutantes derrubados. Execução independente [nao verificado]. [nao verificado]
+
+## Próximo
+
+Sanar B1, B2 e B3. Acrescentar os REDs correspondentes, executar a bateria de selos e fazer a leitura final da junção com CENTRAL-DE-ACAO-GAVETA.
+
+Identidade Git da cópia, situação real dos registros #5209 e #5210 e ausência de regressão na junção com a main atual [nao verificado].
+
+## 27/12 04:07 · sessao bf376cf1c0c7 · EC141-JORNADA-42H-1012-1110 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir RED-CERTO, mutantes e suíte; opus final | onde: app/escala/views.py:110
+
+**Decisões implementadas**
+
+- W-1 — A carga permanece visível, marcada na raiz e na filha. O leitor exclui o conteúdo marcado em qualquer profundidade. R2. `app/templates/escala/_tipos_resultado.html:19,45`, `app/escala/views.py:110`.
+- W-2 — Os três caminhos compartilham o leitor. R1 cobre ambos os estados do filtro de carga. `app/escala/views.py:153,212,336,436`, `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:943`.
+- W-3 — O serviço devolve a ação. A view apresenta o nome da escala seguido do aviso completo. R3. `app/colaboradores/services/vinculo.py:420`, `app/colaboradores/views.py:562,565`.
+- W-4 — O hub apresenta o botão quando a rota resolve. R4. `app/templates/core/config/hub.html:46`, `app/core/tests/test_carga_semanal.py:354`.
+
+**Motivo esperado dos REDs na BASE**
+
+- R1 — A carga provoca os casamentos indevidos por `ana`, `dias`, `ivo` e termos combinados. O teste confere pessoas e contadores nas três portas. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:943`.
+- R2 — A BASE não possui a marca e o leitor inclui os descendentes marcados. A propriedade exige o texto marcado e preserva o restante do texto pesquisável. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:50,612`.
+- R3 — O HTMX posiciona o aviso antes do nome da escala. O ramo sem HTMX já apresenta a frase esperada na BASE e também fica coberto. `app/escala/tests/test_carga_do_tipo.py:512`.
+- R4 — O teste confirma o botão com a rota disponível e simula `NoReverseMatch` durante o pouso. A BASE propaga a exceção. `app/core/tests/test_carga_semanal.py:354`.
+
+**Mutantes a plantar pelo Code**
+
+| Regra e sítio | Antes | Depois, com defeito |
+|---|---|---|
+| W-1 — template, linhas 19 e 45, individualmente | `<span data-fora-da-busca style=` | `<span style=` |
+| W-1 — `escala/views.py:139` | `if not self.fora_da_busca:` seguido de `self.nos.append(data)` | `self.nos.append(data)` incondicional |
+| W-1 — `escala/views.py:126` | `(self.fora_da_busca or 'data-fora-da-busca' in attrs)` | `('data-fora-da-busca' in attrs)` |
+| W-2 — `escala/views.py:438` | `_filtro_tipos(request.GET)` | `{k: v for k, v in _filtro_tipos(request.GET).items() if k != 'q'}` |
+| W-3 — `colaboradores/services/vinculo.py:420` | `return acao_msg` | `return ' '.join(filter(None, (acao_msg, v.get('aviso_carga'))))` |
+| W-3 — `colaboradores/views.py:562,565`, individualmente | `v.get('aviso_carga')` | `''` |
+| W-4 — `templates/core/config/hub.html:48` | `href="{{ url_carga_semanal }}"` | `href="{% url 'core:lista_cargas_semanais' %}"`, retirando também o par `{% if url_carga_semanal %}` e `{% endif %}` |
+
+**Demais leitores do retorno do vínculo**
+
+- Defesa — `app/escala/regua_defesa.py:314`.
+- Comando de fase — `app/ponto/management/commands/censo_fase_12x36.py:428`.
+- Chat — `app/colaboradores/services/troca_pelo_chat.py:75`. A prévia do chat apresenta o aviso em `app/core/views_ia.py:990`.
+
+Esses consumidores passam a receber o texto da ação do serviço, conforme W-3.
+
+**Conferência**
+
+Alterações restritas aos oito arquivos autorizados. `git diff --check` e análise sintática dos seis arquivos Python concluídos. RED, GREEN, execução dos mutantes, suíte e certificação final [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=app/escala/views.py:110, testemunha=app/templates/escala/_tipos_resultado.html:19, RED=app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:943, quem-mais-le=app/escala/views.py:336,436, juizes novos=0, padrao=Single Source of Truth (app/docs/GLOSSARIO.md:11).
 
 ## 27/12 04:01 · sessao f0cab96da6f2 · CENTRAL-DE-ACAO-LISTA · construtor · origem=Code
 
@@ -1046,371 +1393,4 @@ RESUMO: verde | proximo: Code certificar RED, mutantes e suite | onde: app/ponto
 
 Alterações restritas aos dois arquivos autorizados. Sintaxe AST e `git diff --check` conferidos. Execução dos testes e morte dos mutantes [nao verificado]. [nao verificado]
 
-## 27/12 02:53 · sessao a62e020ccb99 · GESTAO-DE-CAMPO-PAGINA-UNICA · construtor · origem=Code
-
-RESUMO: achado 0 | proximo: Code executar RED-CERTO, mutantes e suite | onde: app/templates/core/partials/_supervisores_script.html:201
-
-## Decisões construídas
-
-- **B1** — O seletor de praça entra na releitura. A praça escolhida permanece enquanto existir no seletor atualizado. `app/templates/core/partials/_supervisores_quadros.html:70`, `_supervisores_script.html:217-219`. Teste `app/core/tests/test_smoke_supervisao_campo.py:626`.
-- **B2** — A resolução do perfil foi extraída de `get_perfil` e compartilhada com a tela, com carregamento em lote. `app/colaboradores/mixins.py:145-172`, `app/core/views_supervisao_campo.py:52-65,80-83,120`. Testes `app/core/tests/test_supervisao_campo.py:296,367,383` e `app/colaboradores/tests/test_ligacao_conta.py:601,641`.
-- **F1** — Cancelar devolve o foco ao seletor da conta. `_supervisores_script.html:318-323`. Teste `test_smoke_supervisao_campo.py:790`. [nao verificado]
-- **F2** — A releitura conserva a criação aberta, a conta disponível e a busca. Fecha quando a conta é ocupada ou a criação é gravada. `_supervisores_script.html:182,214-230`. Teste `test_smoke_supervisao_campo.py:945`. [nao verificado]
-- **F3** — Removido `data-nome` das pessoas. Os testes leem o texto exibido. `_supervisores_pessoas.html:3`, `test_supervisao_campo.py:26-47,161-177`, `test_smoke_supervisao_campo.py:392`. [nao verificado]
-- **F4** — `pedir` recebe prazo de 60 segundos. `_supervisores_script.html:156-157`. Teste `test_smoke_supervisao_campo.py:857`. [nao verificado]
-
-## RED previsto por leitura
-
-| Regra | Motivo da falha na Base |
-|---|---|
-| B1 | Litoral permanece no seletor depois da desativação do último posto. Os postos de Curitiba continuam excluídos. `test_smoke_supervisao_campo.py:661-678` |
-| B2 | Os casos inativo, sem setor, DP criado pelo cadastro e contas em lote recebem `Sem setor`. `test_supervisao_campo.py:296-418` |
-| F1 | O botão cancelado perde a visibilidade sem devolver o foco. `test_smoke_supervisao_campo.py:204-210` |
-| F2 | A releitura fecha a criação mesmo com a conta disponível. `test_smoke_supervisao_campo.py:395-413` |
-| F3 | O atributo eliminado ainda existe na Base. `test_supervisao_campo.py:172,177` |
-| F4 | A requisição pendente não recebe sinal de aborto e a gravação permanece inerte. `test_smoke_supervisao_campo.py:34-38,339-357` |
-
-## Mutantes a plantar pelo Code
-
-Todos os trechos **antes** correspondem à cura entregue.
-
-**B1 — retirar a praça da troca de regiões.** `_supervisores_quadros.html:70`
-
-Antes
-
-```html
-<select data-regiao="pracas" data-filtro-praca aria-label="Praça" style="max-width:100%;">
-```
-
-Depois
-
-```html
-<select data-filtro-praca aria-label="Praça" style="max-width:100%;">
-```
-
-Adversarial da escolha manual em `_supervisores_script.html:218-219`.
-
-Antes
-
-```javascript
-if (!Array.from(praca.options).some(opcao => opcao.value === estado.praca)) estado.praca = '';
-praca.value = estado.praca;
-```
-
-Depois
-
-```javascript
-estado.praca = praca.value;
-```
-
-**B2 — omitir o perfil oficial.** `app/core/views_supervisao_campo.py:65`
-
-Antes
-
-```python
-perfis[conta.pk] = f'{rotulos_perfil.get(perfil, perfil)} (sem setor)'
-```
-
-Depois
-
-```python
-perfis[conta.pk] = 'Sem setor'
-```
-
-Adversarial de consulta por conta em `app/core/views_supervisao_campo.py:64`.
-
-Antes
-
-```python
-perfil = perfil_com_competencias(conta, competencias[conta.pk])
-```
-
-Depois
-
-```python
-perfil = perfil_com_competencias(conta, competencias_por_usuario([conta.pk])[conta.pk])
-```
-
-O teste de crescimento compara 2 e 20 contas livres e ligadas. `test_supervisao_campo.py:383-418`. [nao verificado]
-
-**F1 — retirar a devolução do foco.** `_supervisores_script.html:322-323`
-
-Antes
-
-```javascript
-alvo.hidden = true;
-conta.focus({preventScroll: true});
-```
-
-Depois
-
-```javascript
-alvo.hidden = true;
-```
-
-**F2 — fechar a criação em toda releitura.** `_supervisores_script.html:222`
-
-Antes
-
-```javascript
-if (criacaoAberta && (!contaEscolhida || (conta && Array.from(conta.options).some(opcao => opcao.value === contaEscolhida)))) {
-```
-
-Depois
-
-```javascript
-if (false) {
-```
-
-Adversarial da conta que saiu da lista, no mesmo sítio.
-
-```javascript
-if (criacaoAberta) {
-```
-
-**F3 — restaurar o atributo órfão.** `_supervisores_pessoas.html:3`
-
-Antes
-
-```html
-<div data-pessoa="{{ pessoa.pk }}" style="display:flex;gap:6px;align-items:center;padding:5px 10px;border-top:1px solid #f1f5f9;">
-```
-
-Depois
-
-```html
-<div data-pessoa="{{ pessoa.pk }}" data-nome="{{ pessoa.nome }}" style="display:flex;gap:6px;align-items:center;padding:5px 10px;border-top:1px solid #f1f5f9;">
-```
-
-**F4 — retirar o prazo.** `_supervisores_script.html:157`
-
-Antes
-
-```javascript
-const resposta = await fetch(url, {credentials: 'same-origin', ...opcoes, signal: AbortSignal.timeout(60000)});
-```
-
-Depois
-
-```javascript
-const resposta = await fetch(url, {credentials: 'same-origin', ...opcoes});
-```
-
-## Lote 5
-
-A leitura ultrapassada continua descartada antes da troca de regiões. A promessa compartilhada continua resolvida ou recusada pela leitura mais recente. A gravação ainda aguarda essa promessa antes de liberar a tela. `_supervisores_script.html:189-239`. O adversarial existente permanece em `test_smoke_supervisao_campo.py:886`.
-
-## Conferência pendente
-
-- HEAD conferido pelo hash informado. Diff restrito aos oito arquivos autorizados.
-- Sintaxe Python conferida por AST e `git diff --check` concluído.
-- RED, mutantes, consultas efetivas, Chromium e suíte [nao verificado]. [nao verificado]
-- Sintaxe JavaScript por Node e referência a `_js_resolver.html` [nao verificado].
-- Dados de produção e tempos comparativos [nao verificado].
-
-LEI-AKITA | padrao=Single Source of Truth | perfil em `app/colaboradores/mixins.py:150`, universo de praças em `app/core/views_painel_campo.py:109-119` e seletor atualizado em `_supervisores_script.html:217-219` | certificação pendente do Code e opus.
-
-## 27/12 02:45 · sessao fba2fd950fb1 · FOLHA-GESTAO-ETAPA-2 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar RED-CERTO, mutantes, suíte e verificação Opus | onde: app/folha/tests/test_gestao_txt.py:177
-
-## Entrega A2.2
-
-Construção nos seis arquivos autorizados, sobre a BASE `08c888fe0db2127576435b7ad9214ee7b62a63be`. A conferência estática por AST e `git diff --check` passou. Certificação funcional [nao verificado].
-
-| Decisão | Implementação | Prova escrita |
-|---|---|---|
-| D1 | Mesmas portas, `app/folha/views.py:167` | R4 |
-| D2 | Guardas de acesso, `app/folha/views.py:126` | R1 |
-| D3 | Gaveta com endereço canônico, `app/folha/views_gestao.py:134` | R1, R8 |
-| D4 | Prévia tardia, `app/folha/views.py:435` | R2, R9 |
-| D5 | Formulário e PDFs, `app/folha/views.py:532` | R2 |
-| D6 | Envelope de volta validado, `app/folha/views.py:135` | R3, R6 |
-| D7 | Download, feedback e recusas, `app/templates/folha/gestao.html:42` | R8 |
-| D8 | Sequência financeira conservada, `app/folha/views.py:215` | R4, R5 |
-| D9 | Pontos de cruzamento com a PILHA, `app/folha/views.py:247`, `:256`, `:289` | R4 |
-| D10 | Encaixe posterior conforme x_2. Diff da PILHA [nao verificado] | R4 |
-| D11 | Atalho construído com o recorte disponível, `app/folha/views_gestao.py:127` | R9, R10 |
-
-## Diff da porta mensal
-
-| BASE | Cópia |
-|---|---|
-| Entrada e sanitização, linhas 139–151 | `app/folha/views.py:167–202` |
-| Recusa especial de HE, linhas 274–275 | `app/folha/views.py:314–331` |
-| Resposta de download, linhas 303–319 | `app/folha/views.py:358–381` |
-
-Comparei literalmente os trechos financeiros da trava de entrega até a montagem e da validação do layout até o registro do TXT. Ambos permanecem idênticos à BASE. `app/folha/views.py:215`, `:312`, `:333`, `:354`.
-
-## RED e mutantes
-
-Falhas esperadas por leitura da BASE. Execução dos REDs e morte dos mutantes [nao verificado].
-
-| RED | Falha esperada na BASE | Mutante |
-|---|---|---|
-| [R1](app/folha/tests/test_gestao_txt.py:177) | Atalho navega para Exportar | Retirar uma permissão ou aceitar Todas |
-| [R2](app/folha/tests/test_gestao_txt.py:224) | Prévia na gaveta ausente | Pré-calcular na abertura, limitar ao recorte pessoal ou ocultar retidos |
-| [R3](app/folha/tests/test_gestao_txt.py:262) | Recusa volta a Exportar | Dispensar carimbo, trocar competência ou devolver fragmento |
-| [R4](app/folha/tests/test_gestao_txt.py:303) | Formulário da gaveta ausente | Ler gravado, filtrar pessoas, alterar rubrica, ordem, CRLF ou aprovação com turno aberto |
-| [R5](app/folha/tests/test_gestao_txt.py:359) | Geração pela gaveta ausente | Sobrescrever histórico, alterar nome ou duplicar registro |
-| [R6](app/folha/tests/test_gestao_txt.py:383) | Parâmetro inválido não devolve a Folha | Aceitar envelope externo, seleção adulterada ou fragmento |
-| [R7](app/folha/tests/test_gestao_txt.py:441) | Recusa especial volta à Exportação | Oferecer geração sem elegíveis ou perder links da HE |
-| [R8](app/folha/tests/test_smoke_gestao_folha.py:837) | Atalho sai da Folha | Duplicar POST, perder nome do arquivo, redirecionar incorretamente ou substituir a página pela recusa |
-| [R9](app/folha/tests/test_gestao_folha.py:977) | Acionamento tardio na gaveta ausente | Pré-carregar a prévia em `_atalhos` |
-| [R10](app/folha/tests/test_gestao_txt.py:462) | Percurso pela gaveta ausente | Acionar Recalcular ou Reavaliar vazios |
-
-## Conservação financeira
-
-R4 extrai os formulários reais, fixa o relógio e usa rollback entre as duas gerações. Exige igualdade linha a linha e byte a byte, hash, matrícula, rubricas, faltas, aprovações, valores gravados, registros, carimbo e auditoria. Há também um caso pela apuração real. `app/folha/tests/test_gestao_txt.py:303`, `:348`.
-
-Resultados efetivos [nao verificado].
-
-## Custo
-
-Conta prevista pela leitura da A2.1, com `Q` representando as consultas da tela fechada. O atalho utiliza a lista de empresas já carregada. `app/folha/views_gestao.py:127`.
-
-| Estado | 1 pessoa | 50 pessoas |
-|---|---:|---:|
-| Fechada | Q | Q |
-| Motivo aberto | Q | Q |
-| Pessoa aberta | Q+1 | Q+1 |
-
-SQL e tempos efetivos da tela, prévia, polling e POST [nao verificado]. Instrumentação em `app/folha/tests/test_gestao_folha.py:977` e `app/folha/tests/test_gestao_txt.py:462`.
-
-## Navegador
-
-A prova utiliza respostas do Client com corpos e cabeçalhos reais, servidas ao Chromium por uma fixture HTTP local. Inclui download e conferência do arquivo em disco, paginação, dupla submissão, recusas e falhas de transporte. `app/folha/tests/test_smoke_gestao_folha.py:837`.
-
-| Casca | Largura | Resultado |
-|---|---:|---|
-| base.html | 1366 | [nao verificado] |
-| base.html | 1920 | [nao verificado] |
-| base_app.html | 1366 | [nao verificado] |
-| base_app.html | 1920 | [nao verificado] |
-
-**LEI-AKITA:** origem=portas mensais existentes, testemunha=app/folha/views.py:261 e :435, RED=app/folha/tests/test_gestao_txt.py:303, juízes novos=0, geradores novos=0, escritores novos=0, padrão=fonte única.
-
-Pendente a certificação pelo Code e pelo Opus verificador, conforme `CLAUDE.md:175`.
-
-## 27/12 02:43 · sessao b1bb2783f9dd · SMOKE-NAVEGADOR-NAO-FECHA · construtor · origem=Code
-
-RESUMO: achado | proximo: Code certificar RED-CERTO e opus verificar | onde: app/core/tests/smoke_processo.py:80
-
-### Decisões entregues
-
-- **D-1** — Espera após o sinal final, inclusive na falha de partida. `smoke_processo.py:62,80`. Testes em `test_smoke_processo_prazo.py:139,150`. [nao verificado]
-- **D-2** — Leitura de `pgrp`, estado e número de threads em `/proc`, com tratamento de desaparecimento e nomes com parênteses. `smoke_processo.py:85`. Testes em `test_smoke_processo_prazo.py:222,249`. [nao verificado]
-- **D-3** — Teto independente de 5 s, com diagnóstico de cenário, PID, nome e estado. `smoke_processo.py:106`. Teste em `test_smoke_processo_prazo.py:161`. [nao verificado]
-- **D-4** — Preservação da exceção original, encadeando eventual falha da espera. `smoke_processo.py:73,117`. Testes em `test_smoke_processo_prazo.py:181,206`. [nao verificado]
-- **D-5** — Consulta repetida ao grupo até sua morte ou vencimento do teto. `smoke_processo.py:112`. Testes em `test_smoke_processo_prazo.py:139,150,161`. [nao verificado]
-- **D-6** — Selo exige a espera incondicional após o sinal. `test_selo_smoke_processo.py:1027,1038`. Testes em `test_selo_smoke_processo.py:2266,2277`. [nao verificado]
-- **D-7** — Igualdade integral atualizada com os dois campos vazios. `test_smoke_feriado_encerramento.py:137`.
-
-### REDs previstos na BASE
-
-| Teste | Motivo previsto da falha | [nao verificado]
-|---|---|
-| Veredito, `test_smoke_processo_prazo.py:139` | Descendente permanece vivo quando a porta devolve. |
-| Prazo, `test_smoke_processo_prazo.py:150` | A exceção sobe enquanto o descendente permanece vivo. |
-| Teto, `test_smoke_processo_prazo.py:161` | A porta devolve sem a `AssertionError` esperada. |
-| Communicate, `test_smoke_processo_prazo.py:181` | A exceção do prazo substitui o erro original. |
-| Prazo e erro da espera, `test_smoke_processo_prazo.py:206` | Falta a causa esperada da exceção. |
-| Zumbis, `test_smoke_processo_prazo.py:222` | A consulta obrigatória a `/proc` não ocorre. |
-| Zumbi com thread viva, `test_smoke_processo_prazo.py:249` | Falta a `AssertionError` esperada. |
-| Selos, `test_selo_smoke_processo.py:2266,2277` | As chamadas de espera exigidas estão ausentes. |
-
-Todos os REDs estão **[nao verificado]**. Os sinais tardios têm uma barreira por evento para que o RED não dependa da corrida dos 300 ms (`test_smoke_processo_prazo.py:99`).
-
-### Mutantes a plantar
-
-**D-1 e D-5** — `smoke_processo.py:79`. Remover a espera após o sinal.
-
-Antes:
-
-```python
-                encerra_grupo()  # O grupo pode sobreviver ao líder que publicou o resultado.
-                _espera_grupo(processo.pid, cenario)
-```
-
-Depois:
-
-```python
-                encerra_grupo()  # O grupo pode sobreviver ao líder que publicou o resultado.
-```
-
-**D-2** — `smoke_processo.py:91,96,99`. Plantar separadamente os defeitos de leitura.
-
-```diff
--            cabecalho, _, cauda = (pasta / 'stat').read_bytes().rpartition(b')')
-+            cabecalho, _, cauda = (pasta / 'stat').read_bytes().partition(b')')
-```
-
-```diff
--        if int(campos[2]) != grupo:
-+        if False:
-```
-
-```diff
--        if estado == b'X' or (estado == b'Z' and int(campos[17]) <= 1):
-+        if estado in (b'X', b'Z'):
-```
-
-Para o desaparecimento:
-
-```diff
--            continue  # O processo morreu entre listar e ler.
-+            raise
-```
-
-**D-3** — `smoke_processo.py:114`. Apagar a falha por vencimento do teto.
-
-```diff
--                raise AssertionError(f'Grupo ainda vivo no cenário {cenario} (pid, nome, estado): {vivos}')
-+                return
-```
-
-**D-4** — `smoke_processo.py:73,120`. Plantar separadamente a substituição do erro original.
-
-```diff
--                if (expirou.is_set() or monotonic() - inicio >= limite_s) and sys.exception() is None:
-+                if expirou.is_set() or monotonic() - inicio >= limite_s:
-```
-
-```diff
--        raise erro_original from erro_espera
-+        raise
-```
-
-**D-6** — `test_selo_smoke_processo.py:2266`. As fontes adversariais removem a espera, antecipam-na ao sinal e colocam-na em ramo condicional.
-
-Antes:
-
-```python
-                encerra_grupo()  # O grupo pode sobreviver ao líder que publicou o resultado.
-                _espera_grupo(processo.pid, cenario)
-```
-
-Depois:
-
-```python
-                encerra_grupo()  # O grupo pode sobreviver ao líder que publicou o resultado.
-                if opcao:
-                    _espera_grupo(processo.pid, cenario)
-```
-
-A remoção da espera na falha de partida também está coberta em `test_selo_smoke_processo.py:2277`.
-
-**D-7** — `test_smoke_feriado_encerramento.py:138`. Reverter a expectativa ao resultado anterior.
-
-```diff
--                        'pronto': True, 'motivo': None, 'errosConsole': [], 'recursosBloqueados': [],
-+                        'pronto': True, 'motivo': None,
-```
-
-### Entrega
-
-Quatro arquivos autorizados alterados. Leitura sintática e `git diff --check` concluídos. Suite, navegador, REDs e mutantes **[nao verificado]**. [nao verificado]
-
-LEI-AKITA: origem=app/core/tests/smoke_processo.py:80, testemunha=app/core/processo_grupo.py:9, RED=app/core/tests/test_smoke_processo_prazo.py:139, quem-mais-le=app/core/tests/test_smoke_chromium.py:139 e app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:567, juizes novos=0, padrao=n/a (instrumento).
-
-_7337 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7340 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

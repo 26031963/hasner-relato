@@ -19678,6 +19678,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**27/12 04:10:05 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:74549b0835 (2114 car., na trilha privada)
+
 **27/12 03:55:10 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:ff8caa59fa (462 car., na trilha privada)
 
 **27/12 03:51:27 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:b08458a9f5 (54 car., na trilha privada)
@@ -24969,3 +24971,10 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 04:07 CENTRAL-DE-ACAO-LISTA: junção com a main em 2a340e426 (refs/rescaldo/lista-junta1), sem conflito e com o mesmo código da obra; junta_1/volta e junta_1/verif armados atrás do r_final/r1; junta_1/tempo mede a página inteira em produção, só leitura, contra a que está no ar
 - 04:07 COMBOIO da manhã: GAVETA-CARREGA-UMA-VEZ-SO, RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER, CENTRAL-DE-ACAO-LISTA e EC141-JORNADA-42H-1012-1110 não têm conflito entre si (merge-tree dois a dois); a bateria de selos só cabe depois das 09:20, então as que estiverem verificadas até lá vão numa árvore só, com uma suíte inteira e uma bateria, e pousam em sequência
 - 04:07 SMOKE-NAVEGADOR-NAO-FECHA: na rodada final cura_nucleo caiu 1 de 140, defeito do teste novo (página de teste sem charset, texto acentuado lido torto); conserto junto do que a rodada das telas trouxer, num lote só (1g)
+- 04:08 colhido EC141-JORNADA-42H-1012-1110 construtor_txt12_l2g/r.rc (04:07 rc=0): volta 2 de 2 lida, ruff limpo, gravada em 95e4ad5f6; junção com a main em 41c390a18 (refs/rescaldo/ec141-junta-g2), um conflito só, a contagem do MAPA.md; junta_g2/r1 roda o RED, 9 defeitos e os vizinhos, e a inteira abre com ele verde
+- 04:08 colhido RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER l1c/verif/r.rc (04:08 rc=0): bloqueia 3, fila 3, em triagem
+- 04:09 RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER: triagem procedente; B1 e B2 (fato da ausência e nome para quem não pode ver Ausências) sem conta que os alcance hoje, medido em prod: 26 contas com as portas, 0 sem ver_ausencias; B3 (lote manda confirmar o que a tela não oferece) é de verdade. Volta 1 de 1 em construtor_d; bloqueio na releitura = reduz pelo contrato à sobreposição
+- 04:10 CENTRAL-DE-ACAO-LISTA: medida em produção, só leitura (junta_1/tempo): abertura 16,5 a 17,8 s contra 21,4 s no ar, Cobrar 17,4 a 19,4 contra 21,0; mas ver todos 33,9 a 35,0 s contra 21,4, e o Pronto do aval pede não mais lenta nos dois. O verificador espera; junta_1/perfil acha onde vai o tempo e a cura entra antes da primeira leitura
+- 04:11 colhido GESTAO-DE-CAMPO-PAGINA-UNICA construtor_l7/r.rc (04:11 rc=0): volta 2 entregue, 5 arquivos, uma unidade só na releitura; lida pela sessão, ruff limpo, commit dbfdb01ba
+- 04:10 superado CENTRAL-DE-ACAO-LISTA junta_1/verif/r.rc (04:10 rc=9): parado por mim, espera a cura da velocidade do Ver todos
+- 04:13 GESTAO-DE-CAMPO-PAGINA-UNICA: dbfdb01ba com recorte (19 defeitos e 5 testes no código anterior), suíte inteira e releitura do verificador encadeados; é a volta 2 de 2, bloqueio novo encerra e volta ao Ronald
