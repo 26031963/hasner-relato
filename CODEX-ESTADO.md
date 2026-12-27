@@ -1,7 +1,107 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 10:24** · publicado em **27/12/2026 10:29** (UTC-3)
+> Ultima resposta processada: **27/12/2026 10:38** · publicado em **27/12/2026 10:41** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 10:38 · sessao cb7c6e8aa092 · CENTRAL-DE-ACAO-LISTA-F3 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code certificar RED-CERTO e declarar a casa do comando | onde: app/chamados/services/lista_resolver_lavrada.py:421
+
+## Entrega — bloco 1 de 4
+
+Implementação na cópia solicitada, sobre `e87dda4bc4bf844c51328bfc20bf11da1d117cf1`.
+
+### Decisões
+
+- **D-1** — Emissão, falha, consumo e retenção na porta proprietária das duas entidades. `app/core/portas.py:249-250`, `app/chamados/services/lista_resolver_lavrada.py:321`.
+- **D-2** — Cinco novos escopos, referências escalares e restrições correspondentes. `app/chamados/models.py:5748,5816`.
+- **D-3** — Horizonte do relógio, sequência, última comparação observada e registro agregado reservados para o B4. `app/chamados/models.py:5768-5804`.
+- **D-4** — UUID fornecido pelo chamador, INSERT idempotente, dois savepoints e registro das duas possíveis falhas. `app/chamados/services/lista_resolver_lavrada.py:321-346`.
+- **D-5** — Produtor independente da advisory, da montagem e de callbacks pós-commit. `app/chamados/services/lista_resolver_lavrada.py:321-346`.
+- **D-6** — Fotografia `REPEATABLE READ`, relógio recebido e invalidação do catálogo nas duas extremidades. `app/chamados/services/lista_resolver_lavrada.py:240-252`.
+- **D-7** — Seleções de 500 avisos, agrupamento de identidades e orçamento de 45 segundos, com timeout SQL e guarda antes do commit. Duração efetiva [nao verificado]. `app/chamados/services/lista_resolver_lavrada.py:26-29,430-446`.
+- **D-8** — Tentativa contabilizada após rollback da publicação. Ocorrências anteriormente falhas passam a ser selecionadas individualmente, atingindo estado de falha na quinta tentativa. `app/chamados/services/lista_resolver_lavrada.py:401-414`.
+- **D-9** — Retenção de sete dias pela data de confirmação. `app/chamados/services/lista_resolver_lavrada.py:416-418`.
+- **D-10** — Censo dos escritores, prova de idempotência, matriz estrutural e inventário pessoal atualizados. `app/core/tests/test_contract_escritores_estado.py:28-38`, `app/chamados/tests/test_porta_chamado_e3.py:44`, `app/core/contratos_estruturais.py:505-510`, `bin/sombra_regras_pessoais.py:187-192`.
+- **D-11** — Reutilização da trava, fechamento dos alcances, fonte, comparação, persistência e controle da F2. `app/chamados/services/lista_resolver_lavrada.py:33,66,255-277`.
+- **D-12** — Confirmação exclusivamente dos IDs selecionados, dentro da mesma transação da publicação. `app/chamados/services/lista_resolver_lavrada.py:433-446`.
+- **D-13** — Limite inicial de **500 pessoas** após fechamento dos alcances. Corresponde a até dez lotes de 50 pessoas da fonte e acompanha o limite inicial de avisos. Acima disso, ou no escopo frota, usa-se a publicação integral. Vazão [nao verificado]. `app/chamados/services/lista_resolver_lavrada.py:25-28,358,398`.
+- **D-14** — Comando manual, simulação padrão e aplicação por `--apply`. `app/chamados/management/commands/consumir_avisos_resolver.py:11-26`.
+
+## RED-CERTO
+
+Os doze REDs estão escritos. A BASE carece das portas de emissão e consumo, portanto sua ausência impede alcançar as asserções comportamentais. Execução efetiva do RED na BASE [nao verificado].
+
+| RED | Asserção esperada | Teste | [nao verificado]
+|---|---|---|
+| R-1 | Três emissões, duas identidades UUID. | `app/chamados/tests/test_porta_chamado_e3.py:44` |
+| R-2 | Aviso presente dentro da transação. Fato e aviso ausentes após rollback. | `app/chamados/tests/test_avisos_resolver.py:52` |
+| R-3 | Fato confirmado e aviso em `falha`. | `app/chamados/tests/test_avisos_resolver.py:69` |
+| R-4 | Fato confirmado, duas operações registradas com SQLSTATE `22012`. | `app/chamados/tests/test_avisos_resolver.py:77` |
+| R-5 | Uma chamada à fonte, três UUIDs confirmados e repetição idempotente. | `app/chamados/tests/test_avisos_resolver.py:87` |
+| R-6 | Primeiro aviso confirmado. Excedente da seleção e aviso concorrente pendentes. | `app/chamados/tests/test_avisos_resolver.py:104` |
+| R-7 | Retorno de ocupação na conexão reaproveitada e na concorrente. Aviso pendente. | `app/chamados/tests/test_avisos_resolver.py:128` |
+| R-8 | Fotografia anterior íntegra, tentativa contabilizada e publicação correta no retry. | `app/chamados/tests/test_avisos_resolver.py:135` |
+| R-9 | Ocorrência problemática em falha após cinco tentativas. Saudável confirmada. | `app/chamados/tests/test_avisos_resolver.py:160` |
+| R-10 | Confirmação antiga excluída. Confirmação recente, falha, pendente e controle preservados. | `app/chamados/tests/test_avisos_resolver.py:176` |
+| R-11 | Publicação no segundo schema enquanto o primeiro mantém sua trava e sua fotografia. | `app/chamados/tests/test_avisos_resolver.py:191` |
+| R-12 | Catálogo atualizado dentro da nova fotografia e cache invalidado ao sair. | `app/chamados/tests/test_avisos_resolver.py:228` |
+
+## Defeitos a plantar pelo Code
+
+| RED | Trecho atual → mutação proposta |
+|---|---|
+| R-1 | `chave_evento=chave_evento` → `chave_evento=uuid4()`, importando `uuid4`. `app/chamados/services/lista_resolver_lavrada.py:325` |
+| R-2 | `AvisoResolver.objects.bulk_create([aviso], ignore_conflicts=True)` → `transaction.on_commit(lambda: AvisoResolver.objects.bulk_create([aviso], ignore_conflicts=True))`. `app/chamados/services/lista_resolver_lavrada.py:333` |
+| R-3 | Remover o primeiro `with transaction.atomic():` e desindentar o INSERT. Segundo mutante, substituir o segundo bloco de INSERT por `return`. `app/chamados/services/lista_resolver_lavrada.py:332-344` |
+| R-4 | `registrar_engolido(__name__, 'sinal_aviso', causa, evento=chave_evento)` → `return`. `app/chamados/services/lista_resolver_lavrada.py:346` |
+| R-5 | Substituir `pessoas = _pessoas_dos_avisos(avisos, agora)` e a publicação subsequente por um laço `for aviso in avisos:` que chama `_pessoas_dos_avisos([aviso], agora)` e publica a cada iteração. `app/chamados/services/lista_resolver_lavrada.py:439-441` |
+| R-6 | `AvisoResolver.objects.filter(pk__in=ids).update(` → `AvisoResolver.objects.filter(colaborador_id__in=pessoas, aviso_estado='pendente').update(`. `app/chamados/services/lista_resolver_lavrada.py:443` |
+| R-7 | No ramo `if not pegou:`, inserir antes de `return None` a atualização `AvisoResolver.objects.filter(aviso_estado='pendente').update(aviso_estado='confirmado', aviso_confirmado_em=agora)`. `app/chamados/services/lista_resolver_lavrada.py:428-429` |
+| R-8 | Mover o bloco `if aplicar:` com a confirmação para antes de `_publicar_fotografia(agora=agora, pessoas=pessoas, integral=integral, aplicar=aplicar)`. O teste observa o estado dentro da publicação antes de provocar o rollback. `app/chamados/services/lista_resolver_lavrada.py:441-444` |
+| R-9 | `return candidatos[:1]` → `return []`. `app/chamados/services/lista_resolver_lavrada.py:405` |
+| R-10 | `aviso_confirmado_em__lte=agora - timedelta(days=7)` → `criado_em__lte=agora - timedelta(days=7)`. `app/chamados/services/lista_resolver_lavrada.py:418` |
+| R-11 | `chave = (CHAVE_TRAVA_LISTA, cursor.fetchone()[0])` → `chave = (CHAVE_TRAVA_LISTA, 0)`. `app/chamados/services/lista_resolver_lavrada.py:38` |
+| R-12 | Substituir `invalidar_cache()` por `pass`, separadamente na entrada e na saída da fotografia. `app/chamados/services/lista_resolver_lavrada.py:249-252` |
+
+Provas adicionais para as restrições dos novos escopos, promoção para reconstrução integral e registro de comparação. `app/chamados/tests/test_avisos_resolver.py:248-270`.
+
+**Queda efetiva dos mutantes [nao verificado].**
+
+## Migration
+
+DDL esperado para `chamados_avisoresolver`, por leitura de `app/chamados/migrations/0064_avisos_resolver.py:8-69`.
+
+- `ALTER TABLE ... ALTER COLUMN escopo TYPE varchar(16)`.
+- `ADD COLUMN` de três referências/sequências `bigint`, uma sequência adicional `bigint`, horizonte `timestamp with time zone` e resultado `jsonb`, todos anuláveis.
+- Substituição das três restrições de identidade, escopo e erro.
+- `CREATE UNIQUE INDEX aviso_resolver_comparacao` sobre `comparacao_sequencia`, condicionado ao estado `comparacao`.
+
+A migration exige trava `ACCESS EXCLUSIVE` na tabela de avisos durante o DDL. A duração da trava e o SQL efetivamente emitido pelo Django estão [nao verificado].
+
+## Contagem do diff
+
+| Grupo | Adições | Remoções |
+|---|---:|---:|
+| Produção e declarações | 401 | 61 |
+| Testes comportamentais | 280 | 0 | [nao verificado]
+| **Total** | **681** | **61** |
+
+Nove arquivos alterados ou criados. Contagem obtida por `git diff --numstat` e pelas linhas dos três arquivos novos.
+
+## Achado para a sessão
+
+O comando novo precisa de declaração pela sessão. O selo B6.1 exige que todo comando pertença à grade ou a `FORA_DE_PIPELINE`. A edição de `config/crons.py` está reservada à sessão pelo brief. `app/chamados/tests/test_contract_crons.py:238-246`, `app/config/crons.py:843`.
+
+## Conferência e pendências
+
+- AST dos nove arquivos conferida.
+- Quatro restrições da migration conferidas contra as expressões do modelo.
+- Censo estático P13 dos seis campos ativos e quatro reservados conferido. `app/core/tests/test_contract_escritores_estado.py:28-38`.
+- A declaração automática de idempotência agora alcança o novo R-1. A vinculação automática conjunta das provas anteriores da F2 permanece na fila indicada pelo verificador. `app/core/contratos_estruturais.py:505-510`.
+- Suíte, execução dos REDs, mutantes, migration, concorrência efetiva e desempenho [nao verificado]. [nao verificado]
+
+**LEI-AKITA:** origem=app/chamados/services/lista_resolver_lavrada.py:321, testemunha=app/chamados/services/resolver.py:121, RED=app/chamados/tests/test_avisos_resolver.py:52 e app/chamados/tests/test_porta_chamado_e3.py:44, quem-mais-le=app/chamados/services/lista_resolver_lavrada.py:255, juizes novos=0, padrao=Single Source of Truth.
 
 ## 27/12 10:24 · sessao 667e4a2f13b7 · CENTRAL-DE-ACAO-LISTA · construtor · origem=Code
 
@@ -1574,259 +1674,4 @@ Os achados B4 e B6 de x_8 permanecem na lista de origem. Nenhum agravamento func
 
 **[nao verificado]:** identidade Git da cópia, suíte do comboio, defeitos plantados, igualdade em sombra e produção, desempenho, reversão e portões do pouso. Esta leitura autoriza a sequência de construção prevista em x_1. A leitura final do pouso permanece pendente. [nao verificado]
 
-## 27/12 09:19 · sessao daeb0c9b1402 · COPILOTO-CONVERSA-POR-SESSAO · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar RED-CERTO, mutantes e suíte | onde: app/templates/core/_copiloto.html:156
-
-## Decisões
-
-| Decisão | Implementação |
-|---|---|
-| C-11 | Conferência pela porta existente, após o RBAC. `app/core/views_ia.py:891` |
-| C-12 | Conferência única pelo servidor. Falha de rede apresenta o aviso existente através de alerta. `app/templates/core/_copiloto.html:156-165` |
-| C-13 | Limpeza do documento vencido, bloqueio dos controles e aviso de recarga. `app/templates/core/_copiloto.html:163-164` |
-| C-14 | Conferência das três respostas e antes da execução do lote. `app/templates/core/_copiloto.html:219,265,283,288` |
-| C-15 | Marca no POST do lote e recusa 409 antes da validação. `app/templates/core/_copiloto.html:286`, `app/chamados/views_cobrar.py:291` |
-| C-16 | Ocultação e conferência no retorno à aba e no evento de armazenamento. `app/templates/core/_copiloto.html:166-172` |
-| C-17 | Removida a limpeza incondicional do login. `app/templates/login.html:152` (BASE). |
-| C-18 | Retiradas `geracao` e `marcaVista`. A validade é conferida pelo servidor. `app/templates/core/_copiloto.html:139-172` |
-
-## Quem mais lê
-
-- A marca continua servindo ao contexto do documento e ao saneamento do histórico. `app/core/context_processors_ia.py:33`, `app/core/views_ia.py:938`
-- O escritor de validação continua compartilhado pelo chat, pelo lote e pela tela de consulta. `app/core/views_ia.py:189`, `app/chamados/views_cobrar.py:296,422`
-- O guardado continua alimentando restauração e envio. `app/templates/core/_copiloto.html:173-210`
-
-## RED esperado na BASE
-
-| RED | Motivo esperado da falha | Teste | [nao verificado]
-|---|---|---|
-| R1 | Conversa antiga permanece após troca de conta. | `app/core/tests/test_copiloto_conversa_por_sessao.py:142` |
-| R2 | Revogação sem alteração do armazenamento mantém o documento utilizável. | Mesmo teste, com permissão revogada na sessão original. | [nao verificado]
-| R3 | As três respostas atrasadas voltam a desenhar conteúdo. | `app/core/tests/test_copiloto_conversa_por_sessao.py:155` |
-| R4 | O botão antigo envia o lote. A porta aceita marca vencida. | `app/core/tests/test_copiloto_conversa_por_sessao.py:165,169` |
-| R5 | Login atrasado apaga o histórico vigente. | `app/core/tests/test_copiloto_conversa_por_sessao.py:248` |
-| R6 | Falta ocultação e conferência na retomada com armazenamento bloqueado. | `app/core/tests/test_copiloto_conversa_por_sessao.py:189` |
-| R7 | Resposta é desenhada apesar da indisponibilidade da conferência. | `app/core/tests/test_copiloto_conversa_por_sessao.py:196` |
-| R8 | O pedido com `conferir` e pergunta elimina a proposta pendente. | `app/core/tests/test_copiloto_conversa_por_sessao.py:204` |
-| R9 | Contraprova de ausência de pedidos com painel vazio. A BASE já satisfaz essa condição por não possuir conferência. | `app/core/tests/test_copiloto_conversa_por_sessao.py:189` |
-
-Os REDs estão escritos. Seus resultados de execução permanecem [nao verificado].
-
-O teste anterior de saída passa a cobrar a preservação das chaves, conforme a retirada de `app/templates/login.html:152` da BASE. A prova está em `app/core/tests/test_copiloto_conversa_por_sessao.py:248`.
-
-## Mutantes para o Code plantar individualmente
-
-### M1 — Conferência pelo armazenamento
-
-`app/templates/core/_copiloto.html:159`
-
-Antes
-
-```javascript
-var r=await fetch('{% url "core:ia_perguntar" %}',{method:'POST',body:fd,credentials:'same-origin',headers:{'X-CSRFToken':csrf()}});
-```
-
-Depois
-
-```javascript
-var r={ok:true,redirected:false,json:()=>({marca:ler()?MARCA:''})};
-```
-
-Deve cair em R1, R2 e R6. `app/core/tests/test_copiloto_conversa_por_sessao.py:142,189`
-
-### M2 — Pergunta sem conferência da resposta
-
-`app/templates/core/_copiloto.html:219`
-
-Antes
-
-```javascript
-.then(async function(d){if(await conferir())bolha('IA-HASNER',d.resposta||'Sem resposta agora.','#e8f0fe');})
-```
-
-Depois
-
-```javascript
-.then(function(d){bolha('IA-HASNER',d.resposta||'Sem resposta agora.','#e8f0fe');})
-```
-
-Deve cair em R3, subcaso `perguntar`. `app/core/tests/test_copiloto_conversa_por_sessao.py:155`
-
-### M3 e M4 — Proposta e execução sem conferência da resposta
-
-Plantar separadamente em `app/templates/core/_copiloto.html:265` e `app/templates/core/_copiloto.html:288`.
-
-Antes, em cada ponto
-
-```javascript
-.then(async function(d){if(!await conferir())return;
-```
-
-Depois
-
-```javascript
-.then(function(d){
-```
-
-Devem cair, respectivamente, nos subcasos `proposta-lote` e `validar-lote` de R3. `app/core/tests/test_copiloto_conversa_por_sessao.py:155`
-
-### M5 — Porta aceita marca vencida
-
-`app/chamados/views_cobrar.py:291`
-
-Antes
-
-```python
-if 'marca' in pedido and pedido['marca'] != marca_conversa(request):
-```
-
-Depois
-
-```python
-if False:
-```
-
-Deve cair em R4 da porta. `app/core/tests/test_copiloto_conversa_por_sessao.py:169`
-
-### M6 — Botão antigo envia o lote
-
-`app/templates/core/_copiloto.html:283`
-
-Antes
-
-```javascript
-if(!await conferir()){bt.disabled=vencido;return;}
-```
-
-Depois
-
-```javascript
-if(false){bt.disabled=vencido;return;}
-```
-
-Deve cair em R4 do botão. `app/core/tests/test_copiloto_conversa_por_sessao.py:165`
-
-### M7 — Login volta a apagar o guardado
-
-`app/templates/login.html:151-152`
-
-Antes
-
-```html
-<script>
-  // PATCH_TOGGLE_SENHA - olhinho mostrar/ocultar senha
-```
-
-Depois
-
-```html
-<script>
-  try{localStorage.removeItem('hxIaFio');localStorage.removeItem('hxIaAberto');}catch(e){}
-  // PATCH_TOGGLE_SENHA - olhinho mostrar/ocultar senha
-```
-
-Deve cair em R5. `app/core/tests/test_copiloto_conversa_por_sessao.py:248`
-
-### M8 — Retorno à aba sem conferência
-
-`app/templates/core/_copiloto.html:169`
-
-Antes
-
-```javascript
-if((e.type!=='visibilitychange'||!document.hidden)&&(await conferir()||vencido)&&!document.hidden)fio.style.visibility=txt.style.visibility='';
-```
-
-Depois
-
-```javascript
-if((e.type==='visibilitychange'||await conferir()||vencido)&&!document.hidden)fio.style.visibility=txt.style.visibility='';
-```
-
-Deve cair em R1 e R2. `app/core/tests/test_copiloto_conversa_por_sessao.py:142`
-
-### M9 — Falha de rede invalida o documento
-
-`app/templates/core/_copiloto.html:162`
-
-Antes
-
-```javascript
-}catch(e){if(!vencido)window.alert('Nao consegui falar com o assistente agora ('+e.message+').');return false;}
-```
-
-Depois
-
-```javascript
-}catch(e){if(!vencido)window.alert('Nao consegui falar com o assistente agora ('+e.message+').');}
-```
-
-Deve cair em R7. `app/core/tests/test_copiloto_conversa_por_sessao.py:196`
-
-### M10 — Conferência derruba proposta
-
-`app/core/views_ia.py:891`
-
-Antes
-
-```python
-if 'conferir' in request.POST:
-    return JsonResponse({'marca': ia_acoes.marca_conversa(request)})
-```
-
-Depois
-
-```python
-if 'conferir' in request.POST:
-    request.session.pop(PROPOSTA_NA_SESSAO, None)
-    return JsonResponse({'marca': ia_acoes.marca_conversa(request)})
-```
-
-Deve cair em R8. `app/core/tests/test_copiloto_conversa_por_sessao.py:204`
-
-### M11 — Histórico de outra marca aceito
-
-`app/core/views_ia.py:938`
-
-Antes
-
-```python
-'historico': _fio_do_pedido(request) if marca and constant_time_compare(marca, request.POST.get('marca', '')) else []})
-```
-
-Depois
-
-```python
-'historico': _fio_do_pedido(request) if marca else []})
-```
-
-Deve cair no teste preservado de saneamento. `app/core/tests/test_copiloto_conversa_por_sessao.py:223`
-
-## Teto
-
-Contagem medida pelo `git diff --numstat`.
-
-| Arquivo | Adições | Remoções |
-|---|---:|---:|
-| `app/core/views_ia.py:891` | 2 | 0 |
-| `app/chamados/views_cobrar.py:290` | 3 | 0 |
-| `app/templates/core/_copiloto.html:139` | 34 | 21 |
-| `app/templates/login.html:152` | 0 | 1 |
-| `app/core/tests/test_copiloto_conversa_por_sessao.py:17` | 127 | 21 |
-| `app/core/tests/test_smoke_clique_ia_perguntar.py:62` | 2 | 0 |
-
-- Produto: **39/40**, saldo de 1 linha. Contando também a exclusão isolada do login, saldo zero.
-- Testes: **129/130**, saldo de 1 linha. [nao verificado]
-
-O smoke continua cobrando o POST original da pergunta. `app/core/tests/test_smoke_clique_ia_perguntar.py:62,156,197`
-
-## Conferência pendente
-
-- AST Python e `git diff --check` passaram.
-- Node indisponível na cópia. Sintaxe JavaScript, REDs executados, mutantes, suíte e navegador real [nao verificado]. [nao verificado]
-- Uma aba continuamente visível, sem evento nem requisição, continua sem receber notícia imediata de uma revogação remota. `app/templates/core/_copiloto.html:166-172`
-
-**LEI-AKITA:** origem=app/core/ia_acoes.py:72, testemunha=app/core/views_ia.py:891, RED=app/core/tests/test_copiloto_conversa_por_sessao.py:142-223, quem-mais-le=app/core/context_processors_ia.py:33 e app/chamados/views_cobrar.py:291, juizes novos=0, padrao=Single Source of Truth.
-
-_7488 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7489 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

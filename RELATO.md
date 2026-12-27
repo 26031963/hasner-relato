@@ -19701,6 +19701,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**27/12 10:41:10 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:354398c2da (5304 car., na trilha privada)
+
 **27/12 10:23:30 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:4060b4c22b (253 car., na trilha privada)
 
 **27/12 10:10:43 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:e948b2ff55 (495 car., na trilha privada)
@@ -25472,3 +25474,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 10:35 colhido SMOKE-NAVEGADOR-NAO-FECHA v2/r1/r.rc (10:32 rc=1): código certo verde nos cinco grupos (381 testes); 23 defeitos caíram no teste certo e 3 passaram sem teste: c12, b4_folga e b5_wizard. Os dois últimos caíam na volta 1. O LACO decidiu antes desse resultado; a leitura final recebeu os três para julgar.
 - 10:35 CENTRAL-DE-ACAO-LISTA: 57 defeitos do recorte da volta 2 não chegaram a rodar, porque o grupo deles estava vermelho pelos 2 testes já conhecidos (D-10, corrigidos na volta 3). Refeitos sobre a 871cec559 em v3/r2, presos ao grupo do v3/r1 ficar verde.
 - 10:36 CENTRAL-DE-ACAO-LISTA-F2, correção da nota das 10:33: a tabela pronta grava numa fotografia única do banco, então duas leituras dela não divergem. O registro do que a lista leu serve para outra coisa: a resposta gravada entre a hora do comando e a abertura da fotografia, que sairia em Resolver sem a resposta. O teste foi reescrito para esse caso. O r4 mostrou mais 2 defeitos sem teste (b1_14, o assunto como frase calculada; b2_09, o carimbo do controle); os dois entraram no mesmo construtor_t1, ainda na fila.
+- 10:41 colhido CENTRAL-DE-ACAO-LISTA-F3 construtor_b1/r.rc (10:38 rc=0): bloco 1 de 4, quem avisa e quem atende o aviso da tabela pronta. Gravado em f1626bd54 e junto com a volta 3 da lista em 6a1d9cb01 (refs/rescaldo/lista-f3-b1); comando consumir_avisos_resolver declarado fora da grade; ruff verde. Recorte com 18 defeitos largado em r1. Toca bin/sombra_regras_pessoais.py: o pouso pede APROVA-DIFF.
+- 10:41 SMOKE-NAVEGADOR-NAO-FECHA: leitura final do opus APROVADO, bloqueia 0 (final/laudo_s2.md, arvore=ef72ccd1c). c12, b4_folga e b5_wizard julgados equivalentes nesta árvore; três itens novos no saldo. Junção com o prazo das perguntas em 00b0ab7ad (refs/rescaldo/smoke-j4), sem conflito e sem nada fora de app/; suíte inteira largada em j4/volta. DECISAO TECNICA, contestavel: a SMOKE sobe sozinha, porque nenhuma outra obra fica pronta em 30 minutos.
+- 10:41 PAINEL-APROVA-COM-CONFIRMACAO v2/r1: cura_vizinhos vermelho, 3 falhas em test_lost_update_ausencia_c13 e _c15, só quando o alvo é o dia filho. Causa provável: o teste monta a confirmação com a raiz em memória (documento None) e a porta lê do banco (documento vazio); as telas leem do banco. Prova na pista em v2/prova_t1.
