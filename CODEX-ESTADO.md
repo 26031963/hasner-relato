@@ -1,7 +1,30 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 22:48** · publicado em **26/12/2026 22:48** (UTC-3)
+> Ultima resposta processada: **26/12/2026 22:49** · publicado em **26/12/2026 22:49** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 22:49 · sessao 51e4bee1813f · CENTRAL-DE-ACAO-GAVETA · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 7 | proximo: executar o rito corrigido | onde: x_8_rito_corrigido.txt:6 [nao verificado]
+ITENS: 1 verde | 2 verde | 3 verde | 4 verde | 5 verde [nao verificado]
+
+**DIVERGENCIA**
+
+Nenhuma pendente. D1, D2 e D3 respondidas. x_8:6-10.
+
+**OBSERVACAO**
+
+1. D3 respondida por «sobre o log e o recibo do MESMO job» e «o passo so fica verde com rc 0 dele». A reutilização da inteira certificada está autorizada pelo item 4 de RAIAS. `bin/pista_certifica.sh:54-79`, `.claude/skills/raias-e-pouso/SKILL.md:41-45`.
+2. A saída prevista em «Se o seletor recortar ou o certificador recusar um job verde» conduz à porta canônica de pouso da própria cópia. `x_8:6`, `bin/suite.sh:790-819`.
+3. Precisão técnica: a igualdade exigida é Ran = Found menos os podados pela quarentena, com rc 0 e oom=0. A exigência do rc 0 do certificador preserva integralmente esse critério. `bin/pista_certifica.sh:73-79,107-115`, x_8:6.
+4. D1 e D2 permanecem respondidas pela verificação exclusiva da junção e pela volta intermediária da árvore junta. `x_8:6,8`, `CLAUDE.md:150-154`, `.claude/skills/cura-e-selos/SKILL.md:38-54`.
+5. A dispensa da releitura do código guardado permanece respeitada. A leitura final conserva o APROVA-DIFF e a leitura integral de fio.py exigidos pelo aval. `x_8:8-9`, `app/docs/CORTES.md:2434`.
+6. «Sem ponto novo» preservado. A largura possui autorização expressa para entrar na junção, em commit próprio, se estiver pronta. `x_8:4`, `app/docs/CORTES.md:2447-2449`.
+7. A bateria paralela respeita a vez concedida. Eventuais consertos exigem novamente os portões da árvore definitiva, pela frase «POUSO so com 2 a 6 verdes no mesmo commit». `x_8:7,10-11`, `app/docs/CORTES.md:2434-2436`.
+
+**NAO VERIFICADO**
+
+Junção efetiva, seleção da inteira, precedente citado, recibos, certificação, disponibilidade das pistas, vez real da VM e execução dos portões. [nao verificado]
 
 ## 26/12 22:48 · sessao 82b5cabbdec5 · EC141-JORNADA-42H-1012-1110 · construtor · origem=Code
 
@@ -915,90 +938,4 @@ Há divergência entre o BACKLOG da cópia, que menciona 72 perguntas como PRONT
 
 A lei escrita responde ao destino da obra. Não há necessidade de uma terceira volta ou de um novo corte do Ronald. (`CLAUDE.md:231-236,277-283`)
 
-## 26/12 20:45 · sessao 9e16478af3d9 · EC141-JORNADA-42H-1012-1110 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code certificar RED-CERTO, mutantes e suíte | onde: app/escala/models.py:1003
-
-Construção do lote 2 entregue. Conferência sintática por AST em 14 arquivos Python e `git diff --check` concluídas. Certificação pela esteira [nao verificado].
-
-### Decisões implementadas
-
-- Soma nominal centralizada em `TipoEscala.carga_nominal`, com pausas, horários próprios, folgas e projeção mensal dos plantões. `app/escala/models.py:1003`
-- Julgamento único pela carga vigente e pelos repousos gerais. `app/escala/models.py:55`
-- Trava acionada exclusivamente pelos argumentos de autoria e data fornecidos pelo wizard. `app/escala/services/cadastro_tipo.py:358`
-- Comparação normalizada das alterações cadastrais. `app/escala/services/cadastro_tipo.py:330`
-- Motivo obrigatório e trilha estrita na mesma transação. `app/escala/services/cadastro_tipo.py:381`
-- Recusa com reexibição dos campos preenchidos e abertura do motivo. `app/escala/views_wizard.py:133`
-- Preview pela mesma preparação do cadastro e pelo mesmo julgamento. `app/escala/views_wizard.py:242`
-- Filtro de carga e folgas, contagem de ativos, avaliação por posto e preservação da hierarquia. `app/escala/views.py:169,190,284,312`
-- Aviso ao vincular pela data inicial e pelo posto de destino. `app/colaboradores/services/vinculo.py:91,183,420`
-- Aviso apresentado também na conversa do Haiku. `app/core/views_ia.py:993`
-
-### Defeitos a plantar
-
-Os testes abaixo estão escritos. A execução dos RED e a morte dos mutantes permanecem [nao verificado]. [nao verificado]
-
-| Defeito a plantar | Teste que deve pegar | [nao verificado]
-|---|---|
-| Desligar a trava na criação | `app/escala/tests/test_carga_do_tipo.py:115` |
-| Usar `>=` no teto | `app/escala/tests/test_carga_do_tipo.py:119` |
-| Ignorar excesso de minutos | `app/escala/tests/test_carga_do_tipo.py:123` |
-| Ignorar repousos | `app/escala/tests/test_carga_do_tipo.py:127` |
-| Aceitar motivo composto por espaços | `app/escala/tests/test_carga_do_tipo.py:131` |
-| Omitir autoria, motivo, números ou fotos | `app/escala/tests/test_carga_do_tipo.py:135` |
-| Retirar `estrito=True` ou a transação | `app/escala/tests/test_carga_do_tipo.py:148` |
-| Tramar motivo em toda edição | `app/escala/tests/test_carga_do_tipo.py:163` |
-| Comparar somente a soma semanal | `app/escala/tests/test_carga_do_tipo.py:169` |
-| Omitir campos da grade da comparação | `app/escala/tests/test_carga_do_tipo.py:174` |
-| Comparar representações sem normalizar | `app/escala/tests/test_carga_do_tipo.py:194` |
-| Ativar a trava nas demais portas | `app/escala/tests/test_carga_do_tipo.py:201,210` |
-| Ignorar duração declarada da pausa | `app/escala/tests/test_carga_do_tipo.py:31` |
-| Descontar somente a primeira pausa ou ignorar HPD | `app/escala/tests/test_carga_do_tipo.py:35` |
-| Fixar uma folga mesmo quando há duas marcadas | `app/escala/tests/test_carga_do_tipo.py:42` |
-| Inventar dia de folga em grade desigual | `app/escala/tests/test_carga_do_tipo.py:48` |
-| Medir intermitente ou horário ausente | `app/escala/tests/test_carga_do_tipo.py:56` |
-| Interpretar CSV semanal sem normalizar | `app/escala/tests/test_carga_do_tipo.py:62` |
-| Julgar plantões pela semana máxima | `app/escala/tests/test_carga_do_tipo.py:66` |
-| Suprimir aviso mensal | `app/escala/tests/test_carga_do_tipo.py:72,243` |
-| Ignorar horários próprios nos plantões | `app/escala/tests/test_carga_do_tipo.py:82` |
-| Contar dez plantões no ciclo 24x48 ou exigir motivo | `app/escala/tests/test_carga_do_tipo.py:88,249` |
-| Inventar teto quando falta vigência | `app/escala/tests/test_carga_do_tipo.py:94,258` |
-| Tornar exclusivos os fins das vigências | `app/escala/tests/test_carga_do_tipo.py:224,234` |
-| Deslocar os inícios das vigências | `app/escala/tests/test_carga_do_tipo.py:230,239` |
-| Usar a exceção de posto para reduzir repousos | `app/escala/tests/test_carga_do_tipo.py:298` |
-| Consultar a lotação atual sem vínculo vigente | `app/escala/tests/test_carga_do_tipo.py:308` |
-| Transformar aviso de vínculo em recusa | `app/escala/tests/test_carga_do_tipo.py:286` |
-| Descartar campos na recusa ou omitir motivo no wizard | `app/escala/tests/test_wizard_views.py:114` |
-| Apagar campos omitidos ao renomear tipo antigo | `app/escala/tests/test_wizard_views.py:133` |
-| Contar desligados ou consultar carga individualmente | `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:906` |
-| Excluir raiz necessária ou filha irregular sem uso | `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:939` |
-| Omitir aviso no chat | `app/core/tests/test_haiku_cirurgico.py:221` |
-
-### Consultas adicionais
-
-Contagem estática pelo caminho do código. Desempenho efetivo [nao verificado].
-
-| Caminho | Consultas adicionais |
-|---|---:|
-| Wizard, criação | +1 |
-| Wizard, edição | +2, incluindo trava da linha |
-| Preview do wizard | +1, outra quando há pai |
-| Lista completa ou HTMX | +1 por lote |
-| JSON textual ou com filtro de carga | +1 por lote |
-| JSON comum | 0 |
-| Preview do vínculo | +1 |
-| Julgamento do vínculo | +1 |
-| Execução do vínculo após julgamento | 0 |
-
-Referências: `app/escala/services/cadastro_tipo.py:358`, `app/escala/views_wizard.py:242`, `app/escala/views.py:169,190`, `app/colaboradores/services/vinculo.py:91,420`.
-
-### Testes anteriores alterados [nao verificado]
-
-- `test_wizard_salvar_leva_padrao` — acrescentado motivo para o cadastro 6x1 irregular. `app/escala/tests/test_wizard_folga_padrao.py:29`
-- `test_consultas_de_dados_constantes_com_frota_maior` — acrescentada verificação da consulta de carga em lote, com os tetos anteriores preservados. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:785`
-
-Pendente da sessão: RED-CERTO, mutantes, suíte, prova de sombra, regeneração do MAPA e APROVA-DIFF. [nao verificado] [nao verificado]
-
-LEI-AKITA: origem=app/escala/services/cadastro_tipo.py:358, testemunha=app/escala/models.py:1003, RED=app/escala/tests/test_carga_do_tipo.py:115, quem-mais-le=app/escala/views_wizard.py:242 e app/escala/views.py:169 e app/colaboradores/services/vinculo.py:91, juizes novos=1 (julgamento cadastral autorizado pelo aval, item 2), padrao=Single Source of Truth.
-
-_7252 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7253 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

@@ -1,4 +1,4 @@
-ESPERANDO: CENTRAL-DE-ACAO-GAVETA juncao p23, atras da reconferencia do aval | pid= | arquivo=logs/CENTRAL-DE-ACAO-GAVETA/p23/junta/r.rc
+ESPERANDO: CENTRAL-DE-ACAO-GAVETA juncao p23, atras da reconferencia do aval | pid=3182056 | arquivo=logs/CENTRAL-DE-ACAO-GAVETA/p23/junta/r.rc
 AVISO: CLEAR devido desde 22:04
 
 AVISO AO RONALD (21:54 26/12): o conserto do exame noturno ENCERROU sem subir, como o seu aval mandava. A releitura aprovou os dois primeiros consertos e bloqueou no prazo: a leitura das noites antigas nao tem corte proprio, e pela conta dela 421 s ali passariam dos 32 min; medido agora, as 94 noites guardadas se leem em 0,024 s. O codigo esta guardado, e o exame segue sem relatorio de madrugada.
@@ -24633,3 +24633,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 22:43 colhido CENTRAL-DE-ACAO-LISTA construtor_largura/r.rc (22:43 rc=0): li o diff: uma palavra em cada tela e o teste novo; a prova na pista abriu sozinha
 - 22:47 CENTRAL-DE-ACAO-GAVETA: cadeia p23 armada com o rito corrigido: juncao, import tardio, bateria de selos, volta do meio (que nesta arvore e a suite inteira), previa, leitura do Codex so da juncao, leitura final e pouso. O pouso so abre com os seis verdes no mesmo commit
 - 22:47 DECIDIDO PELA LEI (RAIAS item 4, SUITE UMA VEZ POR ARVORE): a volta do meio da CENTRAL-DE-ACAO-LISTA (largura das duas telas) e a do comboio, porque template manda a suite inteira e a arvore e a mesma; antes dela, a prova na pista com vizinhos, contratos e os dois defeitos plantados. Se perder o comboio, a volta roda antes da juncao propria | contestavel
+- 22:49 colhido CENTRAL-DE-ACAO-GAVETA-SOBE-2612-2230 r.rc (22:46 rc=1): segunda conferencia, D1 e D2 respondidas e uma divergencia nova: a volta do meio so vale como a inteira do pouso se o certificador da pista der rc 0 sobre o log e o recibo do mesmo job
+- 22:49 colhido CENTRAL-DE-ACAO-GAVETA p23/junta/r.rc (22:47 rc=3): nao juntou, pela mesma razao; a certificacao entrou no passo da volta e a terceira conferencia abriu 22:48
+- 22:49 colhido ESMERIL-DA-FABRICA selos_l26/r.rc (22:45 rc=0): os 16 selos verdes na a816d40da; o registro segue na janela de 27/12
