@@ -1,7 +1,138 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 04:11** · publicado em **27/12/2026 04:12** (UTC-3)
+> Ultima resposta processada: **27/12/2026 04:14** · publicado em **27/12/2026 04:17** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 04:14 · sessao d6b759eb9a43 · RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar RED-CERTO e mutantes, seguido do verificador | onde: app/ponto/services/ausencia.py:79
+
+## Decisões implementadas
+
+- **E-1 — B1:** proteção dos fatos adicionais por `ver_ausencias`. R1 cobre prévia, confirmação, Resolver e duplicidade. `ausencia.py:84` · `test_recusa_diz_o_que_fazer.py:180,208`
+- **E-2 — B2:** formatador único para os três lotes, exibindo somente o ID enviado quando falta permissão de leitura. R2 em `views.py:2438` · `test_recusa_diz_o_que_fazer.py:131`.
+- **E-3 — B3:** orientação conforme `a.pode_aprovar`. R3 em `views.py:2394` · `test_recusa_diz_o_que_fazer.py:110`.
+- **E-4 — F2:** seis bloqueadas e duas recusadas, nome com HTML literal, cinco detalhes exibidos e três excedentes. R4 em `test_recusa_diz_o_que_fazer.py:78`.
+- F1 e F3 permanecem na fila. Limite desta obra conforme o brief.
+
+## Frases finais
+
+| Caso | Mensagem literal, com campos variáveis entre chaves |
+|---|---|
+| Prévia sem permissão | `Nao da para lancar assim: ja existe {tipo} em 10/08/2026.` |
+| Confirmação sem permissão | `Nao lancou: Ja existe {tipo} em 10/08/2026 ate 14/08/2026. Procure o DP para corrigir.` |
+| Resolver sem permissão | `Nao foi possivel resolver -- 12/08: ausencia: Ja existe {tipo} em 10/08/2026 ate 14/08/2026. Procure o DP para corrigir.` |
+| Duplicidade sem permissão | `Nao lancou: Ja existe {tipo} em 10/08/2026. Procure o DP para corrigir.` |
+| Item do lote sem permissão | `#{aid}` |
+| Aguardando documento | `#{id} {nome}: Falta o documento: peça o arquivo ao colaborador ou rejeite a ausência.` |
+| Aguardando decisão | `#{id} {nome}: {tipo} sem documento anexado: peca o arquivo ao colaborador ou confirme a aprovacao sem lastro. Abra a ausência para confirmar.` |
+| Anexo com tipo que desconta | `#{id} {nome}: Anexo com tipo que desconta (falta): reclassifique em Corrigir ou confirme que e falta mesmo. Abra a ausência para confirmar.` |
+
+Fontes: `ausencia.py:84–107,675–677,784–786,978–995` · `views.py:2394–2398,2438–2441` · `test_recusa_diz_o_que_fazer.py:110–155,180–216`.
+
+Com permissão de edição e leitura, o texto do caso nominal continua:
+
+> Já existe a ausência nº {id} desta pessoa: {tipo}, de 10/08/2026 a 14/08/2026, situação Aguardando decisão do DP, com documento. Dois lançamentos não ficam no mesmo dia. Abra a nº {id} na tela de Ausências: corrija as datas dela, ou rejeite a que estiver repetida.
+
+`test_recusa_diz_o_que_fazer.py:41–45`
+
+**Particularidade de E-1:** a prévia entrega `erro=None`. A frase anterior foi recuperada do código histórico da própria cópia, `fb6111472^:app/ponto/services/checar_ausencia.py:37–38`. A confirmação e o Resolver conservam literalmente `str(erro)`, que já continha tipo e datas antes da obra. `ausencia.py:84–88,675–677`
+
+## RED-CERTO
+
+Motivos previstos por leitura. Execução [nao verificado].
+
+| RED | Motivo da queda na BASE |
+|---|---|
+| R1 | O formatador entrega fatos administrativos mesmo sem permissão. `test_recusa_diz_o_que_fazer.py:180,208` |
+| R2 | Os três lotes incluem nome e motivo no item sem permissão. `test_recusa_diz_o_que_fazer.py:131` |
+| R3 | O gate aconselha confirmar inclusive em `aguardando_documento`. Em `aguardando_decisao`, falta indicar onde confirmar. `test_recusa_diz_o_que_fazer.py:110` |
+| R4 | A mensagem literal esperada inclui a orientação de E-3. A mistura, o limite e o HTML literal já funcionavam na BASE, conforme a montagem existente. `test_recusa_diz_o_que_fazer.py:78–108` · `views.py:2418–2435` |
+
+## Mutantes a plantar
+
+**E-1 — remover a proteção de leitura.** `ausencia.py:84–89`
+
+Antes:
+
+```python
+    if not tem_acao(usuario, 'ver_ausencias'):
+        if erro is None and ausencia is not None:
+            # A prévia do copiloto recebe a linha do juiz, sem exceção.
+            return 'ja existe %s em %s.' % (ausencia.get_tipo_display(), ausencia.data.strftime('%d/%m/%Y'))
+        return str(erro)
+    edita = tem_acao(usuario, 'editar_ausencias')
+```
+
+Depois:
+
+```python
+    edita = tem_acao(usuario, 'editar_ausencias')
+```
+
+**E-2 — liberar identificação em todos os lotes.** `views.py:2438–2441`
+
+Antes:
+
+```python
+    if not tem_acao(usuario, 'ver_ausencias'):
+        return f'#{aid}'
+    return f'#{ausencia.pk} {ausencia.colaborador.nome}: {motivo}'
+```
+
+Depois:
+
+```python
+    return f'#{ausencia.pk} {ausencia.colaborador.nome}: {motivo}'
+```
+
+**E-3 — restaurar o conselho indiscriminado do gate.** `views.py:2394–2398`
+
+Antes:
+
+```python
+                if a.pode_aprovar:
+                    motivo += ' Abra a ausência para confirmar.'
+                else:
+                    motivo = 'Falta o documento: peça o arquivo ao colaborador ou rejeite a ausência.'
+                detalhes.append(_detalhe_recusa_lote(request.user, aid, a, motivo))
+```
+
+Depois:
+
+```python
+                detalhes.append(_detalhe_recusa_lote(request.user, aid, a, motivo))
+```
+
+**E-4 — perder a composição conjunta.** `views.py:2425`
+
+Antes:
+
+```python
+        _msg += ' ' + _resumo_recusas_lote(detalhes)
+```
+
+Depois:
+
+```python
+        _msg += ' ' + _resumo_recusas_lote(recusadas)
+```
+
+## Demais leitores
+
+- Copiloto e Resolver: `core/views_ia.py:960,1021` · `ponto/services/checar_ausencia.py:40` · `ponto/services/veredito_celula.py:631`.
+- Portas administrativas individuais: `views.py:2626,2789,2876,3069`.
+- Aprovação individual conserva o texto do gate: `views.py:2826` · `ausencia.py:1320`.
+- API conserva a mensagem original: `api/views.py:1819`.
+- A mensagem do lote chega ao toast por `textContent`: `templates/ponto/ausencias.html:216,321` · `templates/core/_dialogo.html:37`.
+
+## Conferência
+
+Sintaxe AST dos três arquivos e `git diff --check` conferidos. Diff restrito aos três arquivos autorizados.
+
+Suíte, REDs executados, mutantes executados, produção e comportamento no navegador [nao verificado]. A certificação cabe ao Code e ao opus verificador. [nao verificado]
+
+LEI-AKITA: padrao=Single Source of Truth — `ausencia.py:79` centraliza o texto administrativo, `views.py:2438` centraliza a identificação dos lotes e `models.py:737` fornece o predicado existente de aprovação.
 
 ## 27/12 04:11 · sessao 78198cce2697 · GESTAO-DE-CAMPO-PAGINA-UNICA · construtor · origem=Code
 
@@ -1369,28 +1500,4 @@ Usar `app/core/tests/navegador_com_portas.py:89-92,111-170`, que serve o HTMX lo
 - **Porta de teste**: `NavegadorComPortas` entrega HTMX local, atende pelo cliente Django e registra cada pedido (app/core/tests/navegador_com_portas.py:89-91,111-170). REDs novos ainda não executados [nao verificado].
 - O selo de prévia cita o ouvinte, mas exige processamento explícito da injeção por fetch (app/holerite/tests/test_selo_previa_lote.py:15-17,40-49).
 
-## 27/12 03:41 · sessao 8e0a15108df1 · RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER · construtor · origem=Code
-
-RESUMO: verde | proximo: Code certificar RED, mutantes e suite | onde: app/ponto/tests/test_aviso_abono_portas_f2.py:458
-
-**C-1 — Corrigido.** As três asserções cobram `Já existe a ausência nº {existente.pk} desta pessoa:`, com o identificador consultado no banco pelo próprio teste. [nao verificado]
-
-- `app/colaboradores/tests/test_lote3_c6_recusa_nada_gravado.py:115-119`
-- `app/ponto/tests/test_aviso_abono_portas_f2.py:449-464`
-
-**C-2 —** Ambos os arquivos foram lidos integralmente. Nenhuma outra cobrança da frase antiga encontrada.
-
-**C-3 —** A busca em `app/` e `bin/` identificou ocorrências que devem permanecer:
-
-- `app/ponto/tests/test_recusa_diz_o_que_fazer.py:139` — contrato da API do colaborador.
-- `app/colaboradores/tests/test_bug112_defeito_nao_vira_toast.py:39` — exceção simulada.
-- `app/core/tests/test_selo_erro_com_mensagem.py:32` — resposta simulada.
-
-**Mutantes para RED-CERTO**
-
-- Restaurar `return str(erro)` em `app/ponto/services/ausencia.py:79`. Ambos os testes devem falhar pela ausência da frase nova.
-- Substituir `{a.pk}` por `{a.pk + 1}` na linha 96. Ambos devem falhar pelo identificador incorreto.
-
-Alterações restritas aos dois arquivos autorizados. Sintaxe AST e `git diff --check` conferidos. Execução dos testes e morte dos mutantes [nao verificado]. [nao verificado]
-
-_7340 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7341 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

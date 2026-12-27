@@ -11,7 +11,7 @@ AVISO AO RONALD (03:52 27/12): o estudo da matriz única (aval MATRIZ-UNICA-DA-R
 Medido em produção com a gaveta nova: abrir uma pessoa leva de 2,0 a 2,1 s (metade das vezes), com 993 a 1.042 consultas. Duas leituras gastam de 1,5 a 2,0 s disso: a de hora extra lê o cadastro e a folha de 895 pessoas para mostrar uma (0,9 a 1,4 s, app/ponto/services/gestao_he.py:429), e a do prazo das perguntas (0,6 s, app/chamados/services/raiox.py). Sem as duas sobram perto de 0,6 s, por conta, não por medida.
 PERGUNTA: (a) conserto primeiro essas duas leituras, meço, e o miolo só entra na tabela se a gaveta continuar acima de 1 s; ou (b) o miolo da gaveta já entra na tabela pronta, com as duas leituras consertadas junto. Recomendo (a): o alvo de 1 s cabe sem guardar segunda cópia do que a gaveta mostra, que teria 37 atos para manter em dia (o mapa contava 31). As duas opções mexem em leitura dentro de ponto/, que o aval de 00:15 deixou de fora, e nenhuma muda conta nem dinheiro. O estudo do Codex recomendava (b). Tudo em logs/CENTRAL-DE-ACAO-LISTA/gaveta_piscada/r.md.
 
-ESPERANDO: EC141-JORNADA-42H-1012-1110 na prova da sombra das 04:40 e na volta 2 de 2 da busca; GESTAO e LISTA no construtor | pid=4133655 | arquivo=logs/EC141-JORNADA-42H-1012-1110/txt12_l2/prova_sombra/inteira/r.rc
+ESPERANDO: EC141-JORNADA-42H-1012-1110 na prova da sombra das 04:40 e na releitura da volta 2; LISTA lote 4 e SMOKE 1g no construtor; GESTAO, RECUSA e GAVETA-CARREGA nas pistas | pid=4133655 | arquivo=logs/EC141-JORNADA-42H-1012-1110/txt12_l2/prova_sombra/inteira/r.rc
 AVISO: CLEAR devido desde 04:07
 RESPONDIDA por Ronald (00:56 27/12, /clear feito e "segue", retomada pelo HANDOFF-SESSAO.md): antes: AVISO: CLEAR devido desde 23:56
 
@@ -19678,6 +19678,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**27/12 04:14:05 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:fad3317bc7 (710 car., na trilha privada)
+
 **27/12 04:10:05 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:74549b0835 (2114 car., na trilha privada)
 
 **27/12 03:55:10 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:ff8caa59fa (462 car., na trilha privada)
@@ -24978,3 +24980,10 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 04:11 colhido GESTAO-DE-CAMPO-PAGINA-UNICA construtor_l7/r.rc (04:11 rc=0): volta 2 entregue, 5 arquivos, uma unidade só na releitura; lida pela sessão, ruff limpo, commit dbfdb01ba
 - 04:10 superado CENTRAL-DE-ACAO-LISTA junta_1/verif/r.rc (04:10 rc=9): parado por mim, espera a cura da velocidade do Ver todos
 - 04:13 GESTAO-DE-CAMPO-PAGINA-UNICA: dbfdb01ba com recorte (19 defeitos e 5 testes no código anterior), suíte inteira e releitura do verificador encadeados; é a volta 2 de 2, bloqueio novo encerra e volta ao Ronald
+- 04:12 colhido CENTRAL-DE-ACAO-LISTA junta_1/tempo/r.rc (04:12 rc=0): página inteira em produção, só leitura, duas voltas alternadas: hoje 21,0 a 22,2 s (531 pessoas); nova 15,4 a 17,8 s na abertura e 32,7 a 35,2 s em Ver todos com as mesmas 531 pessoas
+- 04:13 colhido SMOKE-NAVEGADOR-NAO-FECHA censo_telas_l1e/r.rc (04:13 rc=0): 896 testes com a regra nova (erro de página derruba o teste); 18 falhas e 1 erro, em 13 testes; a lista vira o lote 1g
+- 04:14 colhido CENTRAL-DE-ACAO-LISTA junta_1/perfil/r.rc (04:14 rc=0): em Ver todos, um terço do tempo é a frase das 50 linhas, que julga de novo as perguntas mês a mês (46 cargas) e refaz o histórico de batidas que a fila já tinha lido; vira o lote 4
+- 04:14 colhido RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER construtor_d/r.rc (04:14 rc=0): volta 1 de 1 entregue; diff em leitura
+- 04:16 RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER: volta 1 de 1 lida e commitada em 99b4fde36; recorte (9 defeitos, 3 testes no código anterior), suíte e releitura encadeados; junta com a main sem conflito
+- 04:17 CENTRAL-DE-ACAO-LISTA lote 4 na vaga 1 (construtor_l4): julgar cada pergunta e cada histórico uma vez por abertura; alvo Ver todos em até 21 s, medido em produção, com a mesma tela
+- 04:17 SMOKE-NAVEGADOR-NAO-FECHA lote 1g na vaga 2 (construtor_l1g), sobre cc0ff6791: teste que provoca erro declara qual; a espera de dentro da página deixa de ter relógio próprio de 3 s; 2A a 2G passam a sair dele
