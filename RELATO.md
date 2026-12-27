@@ -19664,6 +19664,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**27/12 01:07:04 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:9b4aefa70e (453 car., na trilha privada)
+
 **27/12 01:04:34 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:890dc18cf7 (888 car., na trilha privada)
 
 **27/12 01:00:50 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:3375aacec6 (721 car., na trilha privada)
@@ -24750,3 +24752,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 01:02 DESPACHO EC141-JORNADA-42H-1012-1110: conserto dos dois vermelhos (construtor_txt12_l2e) -> Codex construtor, na 1a vaga; a FOLHA-GESTAO-ETAPA-2 (construtor_a1) espera por ele e pelo lote 5 da GESTAO-DE-CAMPO-PAGINA-UNICA
 - 01:05 colhido TOLERANCIA-SEM-LEITOR entrada_2712/r.rc (01:04 rc=0): nao abre como obra. O defeito continua (10 min fixos no motor, na V3, na grade e no lote; o cadastro do Sindicato 5/10 nao e lido, e a tela ja avisa isso), mas a cura toca o motor e depende do dia julgado. Amostra conferida em core/regua_cct.py:72 e sindicato_form.html
 - 01:05 DECIDIDO PELA LEI ENTRADA-DE-OBRA (2), (3) e (4): TOLERANCIA-SEM-LEITOR FECHADA; vira fatia da DIA-DA-BATIDA-JUIZ-UNICO depois do TXT da 12, com ! do Ronald, teto e a medida da comp 12 pela funcao real; 4 casos registrados na V3-BATERIA-DE-CASOS-PELA-REGRA-SALDO; comp 11, 4 a 8 colabs de 2 a 8 min, segue na lista ao DP | contestavel
+- 01:06 colhido SAIDA-NOTURNA-NO-DIA-CERTO entrada_d3/r.rc (01:05 rc=0): bloqueia 1, falta a medida. O defeito da fatia guardada continua na main (a supervisao nao consegue reabrir a pergunta encerrada por fato ocupado sem batida que a sustente); o vigia conta 17 na frota, igual nas tres ultimas rodadas. 0 perguntas de lei
+- 01:06 DESPACHO SAIDA-NOTURNA-NO-DIA-CERTO: de quem e de que competencia sao os 17 -> sonda so leitura em producao pelo envelope (logs/SAIDA-NOTURNA-NO-DIA-CERTO/sonda_d3/r.rc)
+- 01:08 colhido SAIDA-NOTURNA-NO-DIA-CERTO sonda_d3/r.rc (01:06 rc=1) e sonda_d3b/r.rc (01:07 rc=1): erro meu de campo na sonda, sem medida; a sonda_d3c/r.rc (01:07 rc=0) mediu, em producao e so leitura
+- 01:08 medida: 17 perguntas encerradas como se a batida existisse e sem ela no espelho, 15 colabs, 17 dias. Em competencia aberta sao 4 (tres na 11, uma na 12, em 29/11); as outras 13 sao da 08 e da 09, entregues ou trancadas. Minutos [nao medido]
+- 01:08 DECIDIDO PELA LEI ENTRADA-DE-OBRA (2) e (3) e CORTE-RESSUSCITAR-TEM-DONO: SAIDA-NOTURNA-NO-DIA-CERTO FECHADA, a fatia guardada nao abre; lista com nomes so na VM, em logs/SAIDA-NOTURNA-NO-DIA-CERTO/lista_dp/saida_sem_batida_com_nomes.md. O vigia segue contando os 17; se subir, a obra volta | contestavel
