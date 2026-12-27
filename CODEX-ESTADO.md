@@ -1,7 +1,126 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 08:28** · publicado em **27/12/2026 08:28** (UTC-3)
+> Ultima resposta processada: **27/12/2026 08:30** · publicado em **27/12/2026 08:33** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 08:30 · sessao 67b9749a25b1 · CENTRAL-DE-ACAO-LISTA-F3 · leitura · origem=Code
+
+RESUMO: achado | proximo: conferir B2 da F2 e abrir os blocos da F3 | onde: app/chamados/services/lista_resolver_lavrada.py:134
+
+# CENTRAL-DE-ACAO-LISTA-F3
+
+A construção tem quatro blocos. A publicação deve reunir os avisos antes de montar a lista, pois o escritor individual da F2 ainda consulta o universo global de chamados e HE. Publicar separadamente para cada aviso repetiria essa leitura. `app/chamados/services/lista_resolver_lavrada.py:69-76`, `app/chamados/services/resolver.py:121-131`.
+
+Há três achados que precisam entrar nos pedidos.
+
+1. O modelo de aviso já possui referências de posto e praça, mas suas restrições ainda não admitem esses escopos. `app/chamados/models.py:5747-5756,5788-5794`.
+2. A fotografia E4B precisa reconhecer as novas escritas de avisos e conferir seu alcance. Hoje ela possui uma relação fechada de tabelas fotografadas. `app/chamados/services/foto_e4b.py:18-29,281-320`.
+3. A comparação horária precisa receber um sinal do host. A montagem documentada expõe `/app` ao contêiner, enquanto as travas de ensaio e pouso residem fora dessa montagem. `app/docs/INFRA.md:34-48`, `bin/sombra_trava.sh:16`, `bin/trava.sh:64`.
+
+O B2 da F2 é considerado pelo contrato fornecido em x_6. Seu código efetivo, seus testes e seu resultado de comparação estão [nao verificado]. [nao verificado]
+
+**PERGUNTAS DE LEI abertas: 0.**
+
+---
+
+# PARTE A — CENSO
+
+## A1. Matriz dos 41 atos
+
+Convenções da matriz:
+
+- **T** — transação existente na porta.
+- **M** — precisa do menor trecho atômico que reúna a escrita original e o aviso.
+- **Herdado** — o ato atravessa uma porta já coberta por outro número.
+- As letras e números identificam decisões propostas de construção. Sua execução está [nao verificado].
+
+O produtor será uma função única no módulo que já detém as duas tabelas. As portas abaixo entregam identidade, ato e alcance. A função grava o aviso. `app/core/portas.py:249-250`, `app/chamados/services/lista_resolver_lavrada.py:126-154`.
+
+### Chamado, batida, célula e pergunta
+
+| Nº | Porta e quantidade | Mudança na lista e alcance | Transação e entrada do aviso |
+|---|---|---|---|
+| 1 | Registrar batida. Uma porta. `app/ponto/registro_batida.py:171-241` | Furo, turno, vida da pergunta, frase e HE da pessoa, inclusive véspera. | Herdado pelos atos 4 e 5. Aproveitar o julgamento existente. A porta da batida recebe zero escrita nova. `app/ponto/signals.py:97-139,168-176`, `app/docs/CORTES.md:2481` |
+| 2 | Anotar, retratar, restaurar e apagar. Várias entradas. `app/ponto/registro_batida.py:337-457` | Frase GPS, fato, dia, verbo, presença e HE. Pessoa e dias relacionados. | T. Avisar na alteração efetiva de anotação e retratação e no delete, cobrindo os efeitos que dispensam mudança de veredito da célula. Restaurar já passa pela anotação. `app/ponto/registro_batida.py:354-397,419-457` |
+| 3 | Regenerar, editar, trocar e permutar célula. Várias entradas. `app/ponto/portas/celula.py:144,693,866,1262,1407,1486,1524` | Previsto, dia, frase, vida, verbo e HE. Uma ou duas pessoas, todos os dias tocados. | T. Aviso agregado por pessoa no trecho que grava os insumos. Usar as células efetivamente tocadas. `app/ponto/portas/celula.py:367-405,758-831,1376-1398,1459-1476` |
+| 4 | Julgar, salvar, emitir evento e carimbar célula. Várias entradas. `app/ponto/portas/celula.py:1638,1726,1780,1869,1981,2040,2100` | Existência, verbo, frase, dia e competência dos chamados e HE. Pessoa e dia. | T/M conforme a escrita. Aproveitar `emitir_evento_celula` e `salvar_e_emitir`. Cobrir também geração e alteração de insumos em lote quando mudarem autoridade da lista. `app/ponto/portas/celula.py:1691-1719,1723-1804,2040-2098` |
+| 5 | Abrir chamado. Duas entradas. `app/chamados/models.py:929,1157` | Caso entra com motivo, dia, lado e referências. Pessoa e chamados vinculados. | T. Reaproveitar o `post_save` existente no nascimento, com cobertura de todo chamado relevante, inclusive GPS e dia sem célula. `app/chamados/models.py:998,1069-1080,1156-1201`, `app/chamados/signals.py:203-204` |
+| 6 | Transicionar, fechar, cancelar e reabrir. Várias entradas para escrita do estado. `app/chamados/models.py:143,505,866,1468,1830,1848` | Caso entra, sai ou troca verbo/lado. Pode liberar créditos de outro chamado. | T. Avisar após a escrita efetiva em `_gravar_estado`, incluindo reaberturas. `app/chamados/models.py:233,315-350,531-540` |
+| 7 | Arquivar e resgatar. Duas portas. `app/chamados/services/arquivo.py:141,177` | Caso sai ou retorna à lista. Pessoa. | M. Reunir gravação do estado e aviso nas duas portas. `app/chamados/services/arquivo.py:141-213` |
+| 8 | Contexto, texto e vínculo de chamado. Várias portas. `app/chamados/services/contexto.py:62-164`, `app/chamados/services/texto.py:21-37`, `app/chamados/services/vinculos.py:81-103` | Dia, motivo, frase estruturada, âncora e créditos. Pai, destino antigo e destino novo. | T. Avisar pelas escritas efetivas, levando também as identidades anteriores. Texto residual cuja referência permanece igual é lido na origem. `app/chamados/services/resolver_caso.py:151-180` |
+| 9 | Fechar, remover motivo ou reabrir disputa. Várias portas. `app/chamados/models.py:2156,2449,2637,2680,2738` | Caso troca verbo ou sai; referências podem mudar. Pessoa e chamados da disputa. | T. Avisar no salvamento efetivo da disputa, reaproveitando seus sinais. `app/chamados/models.py:2317,2524,2695,2795-2822`, `app/chamados/signals.py:20-21,132-160` |
+| 10 | Abrir pergunta ou conversa. Várias entradas que convergem no nascimento. `app/chamados/models.py:3431-3504,3692`, `app/chamados/services/disputa_emissao.py:310,526,720` | Crédito, vida, verbo e pergunta exibida. Pessoa, pai e destino. | T. Avisar após o `force_insert` da pergunta. Cobrir conversa e ausência de célula. `app/chamados/models.py:3692` |
+| 11 | Responder e corrigir resposta. Várias entradas. `app/chamados/services/disputa_emissao.py:1636,1801,1896,1944,1987` | Resposta vencedora, instante, verbo, frase e ordem. Pessoa, pai e destino. | T. Ponto comum em `DecisaoPergunta.registrar`, inclusive seu `bulk_create`. `app/chamados/models.py:5303-5364` |
+| 12 | Validar, recusar e conferir data. Várias entradas. `app/chamados/services/validacao.py:708,985,1125`, `app/chamados/models.py:3731,3751,3809,3957,4003,4074` | Verbo, vida, dia do fato, competência, referência e instante. Pessoa e destinos. | T. Aproveitar `registrar` e cobrir as escritas adicionais de estado e descarimbo, inclusive lote. `app/chamados/models.py:3934,3957,5303-5364` |
+| 13 | Reapontar, rechavear e retratar duplicata. Várias portas. `app/chamados/services/fio.py:1226,1268,1467,1982,2008,2736` | Dia, crédito, verbo, resposta e competência de mais de um chamado. | T. Em `salvar_costura` e nas escritas complementares, entregar dono e destino anteriores e atuais. `app/chamados/services/fio.py:1246-1265,1331,1493,1999-2030` |
+| 14 | Relavrar vida da pergunta. Porta individual, lote e vias de relavra. `app/chamados/veredito_lavrado.py:240-289`, `app/chamados/services/relavra_via.py:106,142,188` | Crédito e verbo mudam quando o veredito mudou. Pessoa, pai e destino. | T/M. Avisar quando muda o resultado do juiz; renovar somente o carimbo dispensa aviso. Cobrir `bulk_update`. `app/chamados/services/raiox.py:125-151` |
+| 15 | Detectar ausência e alerta de turno/GPS. Várias entradas. `app/ponto/management/commands/detectar_ausencias.py:505,576,705,845-890`, `app/ponto/management/commands/processar_alertas_turno.py:324-354`, `app/ponto/services/geofence.py:344-397` | Entrada, saída, motivo ou frase. Pessoa e dia. | Herdado pelos atos 5, 6 e 8. Os comandos continuam usando as mesmas portas de chamado, inclusive na atualização de ocorrência GPS existente. |
+
+**Limite do ato 4:** a gravação exclusiva de `FuroDiario` está em `app/ponto/portas/celula.py:2100-2128`. Leitor transitivo desse modelo que altere o conteúdo da projeção [nao verificado]. O RED precisa distinguir alteração efetiva de insumo da simples manutenção dessa contagem.
+
+### HE, ausência, cadastro, escala e folha
+
+| Nº | Porta e quantidade | Mudança na lista e alcance | Transação e entrada do aviso |
+|---|---|---|---|
+| 16 | Decidir HE individualmente, autorizar ou recusar em lote. Uma escrita comum. `app/ponto/portas/he.py:178,254,554` | HE sem decisão sai. Pessoa, dia e recorte. | T. Após `_gravar`, que reúne as decisões. `app/ponto/portas/he.py:44-89,228,622-630` |
+| 17 | Recusar ponta pequena e revogar recusa. Duas escritas comuns. `app/ponto/portas/he.py:317,461` | HE sai ou volta a ficar acionável, conforme minutos e decisão vigente. | T. `_gravar` e `_marcar_revogada` após alteração efetiva. `app/ponto/portas/he.py:409-443,540` |
+| 18 | Lavrar ou relavrar retrato HE. Duas modalidades. `app/ponto/services/he_pendente_lavrado.py:238,287` | HE entra, sai ou muda minutos. Empresa/competência ou pessoa. | T. Ponto comum em `lavrar`, recebendo o alcance parcial quando chamado por `relavrar_colaborador`. `app/ponto/services/he_pendente_lavrado.py:224-258,286-310` |
+| 19 | Criar, editar, decidir, documentar e reverter ausência. Várias portas. `app/ponto/services/ausencia.py:388,793,1156,1214,1260,1519,1590,1711,1732` | Vida da pergunta, frase, dias, competência e HE. Pessoa, inclusive trecho anterior da ausência editada. | T. Reaproveitar sinal síncrono de save/delete antes do trabalho pós-commit. `app/ponto/signals.py:292-324` |
+| 20 | Abrir e fechar chamado de ausência. Três entradas. `app/ponto/services/ausencia.py:964-1065` | Caso entra, troca estado ou sai. Pessoa. | Herdado pelos atos 5 e 6. |
+| 21 | Criar, alterar, encerrar e reabrir vínculo. Várias escritas. `app/colaboradores/services/vinculo.py:199,478,671,765,917,946,960,1065,1075,1096,1203,1220` | Dia, vida, frase, competência e HE. Pessoa e vigências anteriores e posteriores. | T/M. Avisar no DML canônico. `post_save` sozinho perde `update` e escritas em lote. `app/colaboradores/services/vinculo.py:313-317,489-518,1065-1130,1203-1245` |
+| 22 | Alterar folga, template ou agenda. Várias portas. `app/escala/folgas.py:491,601,623,799`, `app/escala/services/cadastro_tipo.py:143,376`, `app/escala/services/agenda.py:11-43` | Folga e template alteram premissas de dia, verbo, frase e HE. Pessoa ou vínculos do tipo. Efeito independente da edição de agenda [nao verificado]. | T/M. Aviso no ajuste real de folga/template; agenda usa pessoa/dia se demonstrada alteração independente. Efeitos já gravados por célula ou chamado herdam os respectivos avisos. |
+| 23 | Alterar cadastro, posto ou empresa de colaborador. Várias portas. `app/colaboradores/services/colaborador.py:126-208` | Empresa, posto, praça e premissas da pessoa. Transferência alcança recortes antigos e novos. | T/M. Avisar após DML que altere campo relevante, inclusive `atualizar_em_lote`. `app/colaboradores/views.py:1584-1640` |
+| 24 | Alterar posto ou praça. Várias portas. `app/colaboradores/services/estrutura.py:33-109` | Praça, posto ou premissa territorial. Pessoas atualmente vinculadas e pessoas com fotografia antiga nesse local. | T/M. Aviso de posto/praça quando muda relação ou premissa material. Criação vazia e mera renomeação dispensam aviso. `app/chamados/services/lista_resolver_lavrada.py:79-102` |
+| 25 | Alterar feriado do posto. Duas entradas. `app/colaboradores/services/feriado_do_posto.py:298,377` | Vida, verbo, dia e possíveis retiradas por mudança de premissa. Posto e data. | T por segmento. Avisar no segmento que grava a marca. Chamados e vínculos dos segmentos posteriores têm seus próprios avisos. `app/colaboradores/services/feriado_do_posto.py:325-375`, `app/colaboradores/services/estrutura.py:92-97` |
+| 27 | Desligar ou reativar. Várias entradas. `app/colaboradores/services/desligamento.py:137,208,315` | Casos encerrados saem, vínculos e situação mudam. Pessoa e relacionados. | T. Aviso na gravação da situação, com cobertura dos demais efeitos pelas portas de chamado, pergunta e vínculo. `app/colaboradores/services/desligamento.py:137-267,315-350` |
+| 28 | Trancar ou reabrir competência. Duas portas. `app/ponto/services/fechamento.py:1784,1816` | C6, verbo e competência podem mudar mesmo sem nova escrita da pergunta. Empresa/competência. | M. Avisar na gravação da tranca ou reabertura. Preservar os demais limites transacionais. `app/chamados/services/competencia_trancada.py:119-152,188-228` |
+| 30 | Registrar, inativar ou regerar TXT. Duas escritas comuns. `app/folha/models.py:173-219` | Folha entregue muda pelo K10; janela de HE muda pelo K6. Empresa/competência. | M, inclusive nos chamadores já atômicos. Aviso após cada registro/inativação real. `app/folha/management/commands/regerar_txt_dominio.py:65,123-127`, `app/ponto/services/gestao_he.py:459-493` |
+| 31 | Marcar ou desfazer folha paga externamente. Duas portas. `app/folha/services/competencia_paga.py:94,117` | `folha_paga` muda conservando a identidade do chamado. Empresa/competência. | T. Avisar após o DML, sob a trava existente de entrega. `app/folha/services/competencia_paga.py:93-138` |
+
+**Cuidado no ato 27:** a mudança de situação do colaborador não autoriza inventar um filtro novo da HE. A apuração do retrato procura ativos, mas a leitura de uma fotografia já existente usa seus IDs e a decisão vigente. `app/ponto/services/he_pendente_lavrado.py:156`, `app/ponto/services/gestao_he.py:258-286,428-435`.
+
+### Ampliação do censo, atos 32–41
+
+| Nº | Porta e quantidade | Mudança na lista e alcance | Transação e entrada do aviso |
+|---|---|---|---|
+| 35 | Alterar empresa. Serviço, tela e admin. `app/colaboradores/services/estrutura.py:15-30`, `app/colaboradores/views.py:597-635`, `app/colaboradores/admin.py:7-19` | Limite HE, competência e universo de empresas visíveis. Empresa e antigos recortes que saem. | M. Serviço comum e encaminhamento da gravação do admin à mesma autoridade. `app/chamados/services/resolver.py:63-81`, `app/chamados/juizes.py:2691-2699`, `app/colaboradores/queries.py:78-87` |
+| 36 | Corroborar, desfazer e atualizar régua. Uma autoridade de escrita. `app/escala/regua_defesa.py:645-764`, `app/colaboradores/services/vinculo.py:1149-1182` | Pode mudar a emissão e a transição de chamado. Desfazer corroboração rejulga furos do vínculo. | T na escrita da régua. Avisos dos atos 4, 5, 6 e 10 cobrem efeitos derivados. Alteração direta de linha da Resolver pelo carimbo isolado [nao verificado]. |
+| 37 | Alterar catálogo de ausência. Uma porta. `app/ponto/services/ausencia.py:2027-2054` | Cobertura da ausência, vida da pergunta e frase. Pessoas com aquele tipo de ausência, inclusive dias anteriores. | T. Aviso pelo ID do tipo quando muda propriedade relevante. `app/ponto/turnos.py:2616-2628`, `app/escala/servico_jornada.py:315-353` |
+| 38 | Registrar chegada de pergunta. Uma porta. `app/chamados/services/pergunta_no_aparelho.py:28,40-56` | Coluna Chegou e viu muda para a pergunta referenciada. | T. Leitura da origem pela referência persistida. Dispensa novo aviso. `app/chamados/services/lista_resolver_lavrada.py:94-99`, `app/chamados/services/pergunta_no_aparelho.py:59-87` |
+| 39 | Registrar exibição da pergunta. Mesma família. `app/chamados/services/pergunta_no_aparelho.py:34,40-56` | Mesma coluna, novo instante de visualização. | T. Mesma decisão do ato 38. |
+| 40 | Criar, editar, importar e excluir feriado geral. Várias entradas. `app/core/views_config.py:41,83,127,144,156,185` | Premissas de dia, vida, verbo e HE. Pessoas alcançadas nas datas antigas e novas. | T/M. Reaproveitar `pre_save`, `post_save` e `post_delete`, garantindo transação na porta real. `app/core/signals.py:15-43` |
+| 41 | Relógio. Mais de uma autoridade temporal. `app/chamados/veredito_lavrado.py:107-148`, `app/escala/servico_jornada.py:385-389`, `app/ponto/services/he_pendente_lavrado.py:330-346` | Vida, verbo, dia e entrada/saída de HE. Pessoas e recortes temporalmente atingidos. | Passo do consumidor, com relógio recebido e horizonte persistido. Detalhamento em A3. |
+
+### Atos retirados da matriz de avisos
+
+| Nº | Escrita, transação e prova da exclusão |
+|---|---|
+| 26 — Supervisor | `PostoSupervisor` é escrito em lote por `app/colaboradores/services/estrutura.py:250-290`. O supervisor é resolvido na leitura e não ocupa campo na fotografia. `app/chamados/services/resolver.py:230-237`, `app/chamados/services/lista_resolver_lavrada.py:79-102`. |
+| 29 — Aprovação mensal | As portas de aprovação e reabertura alteram `FechamentoMensal`. K10 consulta TXT e pagamento externo; a janela HE usa K6 e retrato. `app/ponto/services/fechamento.py:1646-1700`, `app/folha/services/competencia_paga.py:30-65`, `app/ponto/services/gestao_he.py:459-493`. |
+| 32 — Nota pura | `nota.py` grava `FollowupChamado`, com ponto de retorno próprio. A última resposta da lista vem de pergunta e decisão composta. A fusão eventual de contexto pela nota pertence ao ato 8. `app/chamados/services/nota.py:75-123`, `app/chamados/services/resolver.py:193-227`. |
+| 33 — Recusa de proposta | Registra `DecisaoProposta`; sua leitura determina oferta de atos da gaveta. Aplicar proposta de escala atravessa a porta do vínculo. `app/escala/services/propositor.py:693-741`, `app/chamados/services/resolver_caso.py:278-294`. |
+| 34 — Alerta GPS obsoleto | O comando grava `obsoleto_em`. A frase da lista vem da batida e do contexto do chamado; o alerta é lido no espelho da gaveta. `app/ponto/management/commands/reconciliar_alertas_geofence.py:33-52`, `app/chamados/services/resolver.py:311-337`, `app/chamados/services/resolver_caso.py:130-133,172-177`. |
+
+Os atos 26, 29, 32, 33 e 34 recebem provas de exclusão. Os atos 38 e 39 permanecem no contrato de frescor da coluna e serão provados pela leitura da origem. `app/chamados/services/lista_resolver_lavrada.py:79-102`, `app/templates/chamados/resolver.html:73`.
+
+---
+
+## A2. Alcances que atravessam a pessoa ou o dia
+
+| Fato | Como encontrar os atingidos |
+|---|---|
+| Chamado destino e pai | Capturar destino anterior e novo no ato de costura. Percorrer as relações por PK de chamado, disputa e pergunta, seguindo `_alcances`. `app/chamados/services/fio.py:1246-1265`, `app/chamados/services/lista_resolver_lavrada.py:38-66`. |
+| Mudança de dia | Publicar a pessoa inteira. C14 considera perguntas de outros dias e a partição usa créditos. Recortar apenas pelo dia do aviso pode perder o caso vizinho. `app/chamados/juizes.py:2742-2830`, `app/chamados/services/raiox.py:65-82`. |
+| Transferência da pessoa | Reunir a identidade atual e anterior, inclusive linhas já lavradas sob empresa ou posto anterior. `app/chamados/services/lista_resolver_lavrada.py:38-66,111-123`. |
+| Posto e praça | União das pessoas atualmente ligadas ao local com as pessoas das linhas antigas do local. Usar os índices `resolver_posto_dia` e `resolver_praca_dia`. `app/chamados/models.py:5689-5690`, `app/colaboradores/models.py:322`. |
+| Feriado | Capturar as datas anteriores e novas. Selecionar candidatos pelos dias das células e perguntas, pelos vínculos vigentes e pelos casos anteriormente lavrados. Para território, perguntar ao juiz do vínculo do dia, inclusive quando o posto atual é outro. `app/escala/models.py:1996-1998`, `app/core/feriados.py:57-67,124-167`. |
+| Competência trancada/reaberta | Selecionar pessoas da tripla, casos anteriores e perguntas da janela daquela empresa. Incluir as âncoras sem dia próprio e destinos associados. `app/chamados/services/competencia_trancada.py:97-152,264-293`, `app/chamados/juizes.py:2793-2830`. |
+| Folha entregue e HE | Usar a tripla da entrega, as identidades lavradas anteriormente e os recortes que entram ou saem pela autoridade HE. `app/folha/export.py:670-706`, `app/ponto/services/gestao_he.py:459-493`. |
+| Régua | Conhece-se o vínculo e sua pessoa. Os efeitos sobre chamados e perguntas vêm de seu rejulgamento. `app/escala/regua_defesa.py:675-724`, `app/chamados/models.py:1353-1402`. |
+| Template | Selecionar vínculos do tipo, inclusive os atingidos pela propagação do cadastro. `app/escala/services/cadastro_tipo.py:334-386`. |
+| Catálogo de ausência | Usar a identidade do tipo para selecionar
+
+[truncado em 20000 de 90691 caracteres]
 
 ## 27/12 08:28 · sessao e0f780c81815 · CENTRAL-DE-ACAO-LISTA · verificador · origem=Code
 
@@ -2251,36 +2370,4 @@ O teste Chromium existente executa HTML e JavaScript reais com respostas proveni
 
 O teste de ponto usa a página apenas como casca, portanto há caminho para preservá-lo sem alteração. (`app/ponto/tests/test_o10d_troca_no_navegador.py:235`)
 
-## 27/12 07:50 · sessao f2a98c6e61cb · - · - · origem=Ronald (tmux)
-
-**Provas e consumidores**
-
-- Os dois testes obrigatórios já leem `str` e `Paragraph` com `getPlainText`, identificando a tabela pelo cabeçalho. Podem permanecer intactos. `app/folha/tests/test_retrato_pdf_pacote.py:102-119,175-181`, `app/folha/tests/test_retrato_por_que_por_dia.py:157-162,278-294`.
-- Há dois testes adicionais que exigem adaptação da leitura para `Paragraph`, conservando as comparações exatas de nomes, recortes e quantidades. `app/folha/tests/test_retrato_pdf.py:382-400`, `app/folha/tests/test_gestao_folha.py:719-744`.
-- A célula Depende de permanece texto simples, inclusive pelo contrato já testado com dois donos. `app/folha/tests/test_retrato_porta_pelo_motivo.py:445-467`.
-- A base já tem consumidores de PDF real com `pdfplumber` e inspeção de caracteres, permitindo prova dimensional sem instalar pacote. `app/requirements.txt:22-23`, `app/ponto/tests/test_glifo_saida.py:70-73`.
-- Para medir o desenho, instrumentar as chamadas reais de desenho da célula e registrar a caixa interna fornecida ao renderizador, associando cada trecho desenhado à sua célula de origem. Comparar os limites reais dos caracteres com a caixa interna, em ambas as passagens auditáveis. As APIs de instrumentação específicas precisam de confirmação na versão instalada. [nao verificado]
-- É necessário também provar integridade textual, particularmente em férias e HE, cujos cortes atuais podem ocultar o defeito dimensional. `app/relatorios/services.py:343-356`, `app/ponto/views.py:858-872`.
-
-**Caso de origem**
-
-Usar `SOMBRA_ARVORE=<copia>/app bin/sombra.sh --rodar <script.py>`, pela porta que obtém a trava, seleciona o banco sombra e executa no tenant `juliani`. `bin/sombra.sh:182-193,612-628`. O banco e host estão fixados e o e-mail desativado. `app/config/settings/sombra.py:47-60`.
-
-Criar o request para `folha.views_retrato.retrato_pdf`, com ator autorizado, empresa, mês, ano e `f=entram`. Identificar o posto no resultado de `_recorte_da_barra`, usando o posto efetivo que `_cadastro` entrega. Selecionar o maior nome de posto desse mesmo grupo quando necessário. Gerar o papel pela função real. `app/folha/views_retrato.py:96-123,132-255,375-519`, `app/folha/retrato_folha.py:704-708,716-742`.
-
-A competência concreta e a presença do posto são [nao verificado].
-
-Converter os bytes pela biblioteca `pdfplumber`, declarada com Pillow no projeto. A operação sugerida é `page.to_image(resolution=150).save(...)`, cuja execução no ambiente permanece [nao verificado]. `app/requirements.txt:20-23`.
-
-Conservar a máscara `COLABORADOR %05d`; posto e empresa são estabelecimentos/PJ isentos. Conferir também o username do emissor antes de publicar a imagem, pois o rodapé o imprime e outros usuários da sombra conservam seu username. `bin/sombra_mascara.py:65-78`, `bin/sombra_regras_pessoais.py:191-198`, `app/relatorios/pdf_base.py:151-156`, `CLAUDE.md:159`.
-
-**Riscos**
-
-- A emissão cria novo registro com SHA-256 da primeira passagem e imprime o hash na segunda. O hash é único e o histórico usa seu prefixo no nome do arquivo. `app/relatorios/pdf_base.py:159-186`, `app/relatorios/models.py:33-37`, `app/relatorios/views.py:1017-1019`.
-- A porta pública consulta o hash inteiro ou seu prefixo. `app/chamados/views.py:1290-1327`.
-- Conservar os selos de férias, HE, histórico e retrato, inclusive contagem, filtros, competência, carimbos, IDs e registro. `app/relatorios/test_pdf_ferias.py:21-31`, `app/ponto/tests/test_tela_gestao_he_filtros.py:273-304`, `app/ponto/tests/test_k8_tela_abre_na_competencia.py:141-148`, `app/ponto/tests/test_tela_gestao_he.py:132-159`, `app/relatorios/tests_pdf_chamados.py:45-94`, `app/chamados/tests/test_rotulo_do_estado_nos_leitores.py:64-69,83,97`, `app/folha/tests/test_retrato_pdf.py:93-169`.
-- Envio automático dos cinco PDFs por e-mail e consumidores externos [nao verificado]. 
-
-Nenhum arquivo foi criado, editado ou apagado. Nenhum teste, banco ou emissão foi executado. [nao verificado]
-
-_7444 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7445 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
