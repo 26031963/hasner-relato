@@ -24866,3 +24866,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 02:34 colhido EC141-JORNADA-42H-1012-1110 txt12_l2/v1/r1/r.rc (02:34 rc=0): recorte verde e todos os defeitos plantados pegos; verificador da volta 1 abre sozinho em v1/verif
 - 02:35 colhido CENTRAL-DE-ACAO-LISTA l2/cena/r.rc (02:35 rc=0): a rodada parou sem resultado (falha que o paralelo não devolve, KeyError posto num subTest); refeita com um processo em l2/cena2
 - 02:36 colhido CENTRAL-DE-ACAO-LISTA construtor_l3/r.rc (02:35 rc=0): lote 3, a tela da lista, entregue; diff em leitura
+- 02:37 colhido EC141-JORNADA-42H-1012-1110 txt12_l2/v1/verif/r.rc (02:37 rc=0): bloqueia 0, fila 2; triagem e destino na linha seguinte
+- 02:37 CENTRAL-DE-ACAO-LISTA lote 3 gravado em a165d7aaf (refs/rescaldo/lista-l3), ruff limpo; falta o acerto do l3b (relógio dos testes, imports de ponto dentro das funções, frase do período e a linha entre as pessoas)
+- 02:41 EC141-JORNADA-42H-1012-1110: verificador da volta 1 sem bloqueio (fila 2: tela velha já na TIPO-ESCALA-EDICAO-SOBRE-TELA-VELHA; segundo par de pausa do horário próprio, zero casos em 409 tipos). DECIDIDO PELA LEI LEIS-DA-TARDE-2911-1450 item 1 e COBPARC-ARVORE-ENSAIO-1712-0057: junção com a GAVETA nasce como commit de ensaio de um pai em cópia (junta_g1/sha.txt), a trava do merge na main não muda | contestável. Suíte inteira em junta_g1/inteira
+- 02:41 colhido RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER l1/r1/r.rc (02:39 rc=1): todos os defeitos pegos e contratos verdes; a cura de vizinhos vermelha é a do commit velho, já verde em l1b/r1 (419 OK); a volta l1b segue sozinha
+- 02:41 colhido GESTAO-DE-CAMPO-PAGINA-UNICA verif_l5/r.rc (02:40 rc=0): bloqueia 2, fila 4; volta 1 de 2 pela frente
