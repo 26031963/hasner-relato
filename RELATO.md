@@ -5,6 +5,8 @@ ESPERANDO: terceiro comboio, refeito, Folha, tabela pronta, gaveta de postos e C
 
 AVISO: CLEAR devido desde 15:33
 
+PAREI: ! CENTRAL-DE-ACAO-LISTA-F3 | espera Ronald, só esta obra -- (15:58 27/12) o bloco 2 de 4 (os avisos que mantêm a tabela pronta em dia) usou a volta extra do aval SIM-PARA-TODOS-2712-1501 e ainda não fecha: 2 bloqueios na leitura e 27 testes vermelhos entre os vizinhos, a maior parte porque os testes da tabela contavam zero avisos. O laço decidiu encerrar a volta (laco_b2/r.md); a cópia fica em refs/rescaldo/lista-f3-b2v. Nada disto está no ar e nenhuma tela lê a tabela; a Resolver segue como hoje. Os blocos 3 e 4 e a fatia 4, que deixa a tela rápida, esperam este. Opções: (a) uma volta nova só para o bloco 2, com teto próprio, estimado em 70 linhas de produto e 150 de teste; (b) encerrar a F3 e ficar com a Resolver como está. Recomendo (a).
+
 PAREI: ! COPILOTO-CONVERSA-POR-SESSAO | espera Ronald, só esta obra -- (15:34 27/12) o corte COPILOTO-NAO-GUARDA-2712-1055 dá teto de "40 linhas de produto somadas". A mudança tem 19 linhas que entram e 27 que saem: 46 somando as duas, 19 contando só as que entram. Eu contei só as que entram, por uma frase minha no pedido ao construtor, e não avisei. Nenhum corte define a conta. A leitura do código não tem bloqueio. (a) sobe como está, com Folha e tabela pronta; (b) não sobe, e a obra encerra guardada. Folha e tabela pronta sobem sem esperar
 
 RESPONDIDA pelo prazo (15:32, clear nao dado, seguiu): antes: PAREI: ! CLEAR | espera Ronald -- (15:32 27/12) PRONTO PARA CLEAR: tudo que anda está destacado, nenhuma leitura do opus viva, com o passo no PROXIMO de cada obra e a RETOMADA no fim do diário
@@ -19746,6 +19748,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**27/12 16:01:05 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:965caff267 (841 car., na trilha privada)
+
 **27/12 15:45:01 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:2436c06f3e (555 car., na trilha privada)
 
 **27/12 15:39:32 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:23b1bb2851 (541 car., na trilha privada)
@@ -25823,3 +25827,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 15:53 LAÇO CENTRAL-DE-ACAO-LISTA-F3 (mesma obra, duas leituras com bloqueio) -> Codex leitura (laco_b2), antes de qualquer construtor.
 - 15:56 colhido CENTRAL-DE-ACAO-LISTA-F2 construtor_c4/r.rc (15:51 rc=0) acerto dos seis contratos: 26 linhas de produto (teto 45) e 60 de teste (teto 60), estilo limpo. Separado em dois commits, um por obra.
 - 15:56 DESPACHO FOLHA-GESTAO-ETAPA-2: comboio refeito (c4), agora com quatro elos: Folha, tabela pronta, gaveta de postos (GESTAO-DE-CAMPO-PAGINA-UNICA-F2) e Copiloto. Suíte inteira, recorte em quatro processos e quatro defeitos -> pista; bateria de selos -> VM, depois da suíte; leitura final da Folha e da tabela -> dois verificadores opus. A suíte roda na foto 4e227efee, a mesma árvore que os merges terão.
+- 15:58 colhido CENTRAL-DE-ACAO-LISTA-F3 laco_b2/r.rc (15:57 rc=0) laço do bloco 2: encerrar, mesma classe do bloqueio anterior.
+- 15:58 DECIDIDO PELA LEI ENTRADA-DE-OBRA item (5): a volta extra do bloco 2 está gasta e o acerto não cabe no que sobrou do teto (24 linhas de produto, 20 de teste) | contestavel. Só a volta das nove posições do contrato e4b_c12 pede cerca de 51 linhas.
+- 15:58 MEDIDA CENTRAL-DE-ACAO-LISTA-F3 bloco 2, código certo: tabela 128 testes com 10 vermelhos, contratos 148 com 10, vizinhos 1.239 com 27 (os grupos se repetem entre si). O laço só tinha lido quatro causas. Os defeitos plantados que faltavam foram parados por mim, para dar a pista ao comboio.
+- 15:58 LIÇÃO: os vizinhos rodam antes da leitura, não junto. O bloco 2 foi à leitura duas vezes sem eu saber que quebrava os testes da tabela.
+- 15:58 superado CENTRAL-DE-ACAO-LISTA-F3 r_b2v/r.rc (15:58 rc=9) parado por mim, volta encerrada.

@@ -1,7 +1,31 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 15:57** · publicado em **27/12/2026 15:57** (UTC-3)
+> Ultima resposta processada: **27/12/2026 16:00** · publicado em **27/12/2026 16:02** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 16:00 · sessao 316130661397 · FOLHA-GESTAO-ETAPA-2 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir RED e mutantes | onde: app/folha/views_gestao.py:51
+
+- D-1. Dicionário inicial preserva a ordem aberto, página, pessoa. `app/folha/views_gestao.py:51-56`
+- D-2. `esta_aberto` concentra a comparação e alimenta os dois leitores. `app/folha/views_gestao.py:72-74`
+- D-3. Diff restrito aos dois trechos autorizados. `app/folha/views_gestao.py:51-74`
+
+**Medição estática**
+
+- Expressões do contrato: 1 linha acusada na BASE, 0 na cópia alterada. `app/chamados/tests/test_contract_status_literal.py:41-42`
+- Ocorrências de `.update(`: 2 → 0. `app/folha/views_gestao.py:51-74`
+- Diff: 4 entradas + 5 saídas = 9 linhas de produto, 0 de teste. `app/folha/views_gestao.py:51-74`
+
+**Mutantes para o Code**
+
+- Endereço perde o aberto: trocar `estado = {'aberto': aberto} if aberto else {}` por `estado = {}`. `app/folha/views_gestao.py:51`
+- Nenhum motivo abre: trocar `esta_aberto = m['chave'] == aberto` por `esta_aberto = False`. `app/folha/views_gestao.py:72`
+- Contrato volta ao vermelho: restaurar a leitura `m.get('aberto')` na condição de `destino`. `app/folha/views_gestao.py:74`
+
+Suíte, execução dos mutantes e comportamento em tela: [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=app/folha/views_gestao.py:51-74, testemunha=app/chamados/tests/test_contract_status_literal.py:41-42, RED=app/chamados/tests/test_contract_status_literal.py:50, quem-mais-le=app/templates/folha/_gestao_lista.html:17-24 e app/folha/tests/test_gestao_folha.py:593-641, juizes novos=0, padrao=Single Source of Truth.
 
 ## 27/12 15:57 · sessao 66f4b087d42c · CENTRAL-DE-ACAO-LISTA-F3 · leitura · origem=Code
 
@@ -2835,33 +2859,4 @@ RESUMO: bloqueia 3 | fila 4 | commit 428a8af3e191200c34c931ae896be8552d0146f1 | 
 
 HEAD por Git, REDs executados, mutantes, selos, concorrência real, tempos de trava, mediana das 200 batidas e produção [nao verificado]. Leitura restrita à cópia e aos anexos fornecidos. Nenhuma execução de suíte. [nao verificado]
 
-## 27/12 12:51 · sessao 1b66298e8ede · TIPO-ESCALA-EDICAO-SOBRE-TELA-VELHA · construtor · origem=Code
-
-RESUMO: achado | proximo: Code certificar REDs, mutante e suite; opus verificar | onde: app/escala/services/cadastro_tipo.py:396
-
-- **D-1:** restaurado `select_for_update()` sem `no_key`. (`app/escala/services/cadastro_tipo.py:396`)
-- **D-2:** comentário explica a espera pela FK do vínculo novo. (`app/escala/services/cadastro_tipo.py:395`)
-- **D-3:** teste renomeado e exige SQL com `FOR UPDATE` e sem `NO KEY`. (`app/escala/tests/test_cadastro_tipo_service.py:21-27`)
-- **D-4:** teste com duas conexões, sincronização por evento, verificação da trava, regeneração do vínculo e DNA final com horário `13:15`. (`app/escala/tests/test_cadastro_tipo_service.py:144-185`)
-
-**Defeito a plantar — mutante comum aos dois REDs**
-
-Antes:
-```python
-tipo = TipoEscala.objects.select_for_update().get(pk=tipo.pk)
-```
-
-Depois:
-```python
-tipo = TipoEscala.objects.select_for_update(no_key=True).get(pk=tipo.pk)
-```
-
-Falhas esperadas no mutante: D-3 rejeita o SQL enfraquecido e D-4 detecta a ausência de espera pela FK. (`app/escala/tests/test_cadastro_tipo_service.py:27,180`) Execução [nao verificado].
-
-**Conferência:** sintaxe AST e `git diff --check` conferidos nos dois arquivos. Teto respeitado, com 3 linhas de produção e 60 de teste, contando inclusões e exclusões. [nao verificado]
-
-**Pendente:** execução dos REDs, mutante, suíte, concorrência efetiva e impacto em produção [nao verificado]. [nao verificado]
-
-LEI-AKITA: origem=app/escala/services/cadastro_tipo.py:396, testemunha=app/colaboradores/services/vinculo.py:324-373, RED=app/escala/tests/test_cadastro_tipo_service.py:21,146, quem-mais-le=app/escala/services/cadastro_tipo.py:455-485, juizes novos=0, padrao=Single Source of Truth.
-
-_7560 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7561 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
