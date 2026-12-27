@@ -19678,6 +19678,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**27/12 04:31:52 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:f4945a89dd (5519 car., na trilha privada)
+
 **27/12 04:14:05 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:fad3317bc7 (710 car., na trilha privada)
 
 **27/12 04:10:05 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:74549b0835 (2114 car., na trilha privada)
@@ -24994,3 +24996,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 04:22 CENTRAL-DE-ACAO-LISTA: acerto dos 4 testes do link da página pronto em construtor_l4b, larga com o sha do lote 4. Ordem viva conferida: fora das obras em andamento, as demais estão encerradas, no ar ou esperando a palavra do Ronald
 - 04:26 colhido CENTRAL-DE-ACAO-LISTA prod_l4_ensaio/r.rc (04:24 rc=0): comparador da tela em produção, mesma árvore duas vezes: 200 linhas de pessoa e 7 gavetas iguais; mudou só o entorno das 4 telas, e repetido em seguida saiu igual, então foi dado do momento, não a árvore. O comparador passa a dizer qual linha do entorno mudou
 - 04:28 colhido SMOKE-NAVEGADOR-NAO-FECHA construtor_l1g/r.rc (04:26 rc=0): lote 1g lido, ruff limpo, commit 1ec0bd4ac (refs/rescaldo/smoke-l1g). No recorte do 1f, dois testes param logo depois da conferência da troca de plantão, onde o 1f mexeu no produto; medida em l1g/diag diz se é o relógio curto do teste ou defeito
+- 04:29 SMOKE-NAVEGADOR-NAO-FECHA: recorte do lote 1g armado (18 defeitos e as telas dele), abre se o diagnóstico da troca passar; lotes 2A e 2B reapontados para o 1g, abrem com esse recorte verde
+- 04:32 colhido FOLHA-GESTAO-ETAPA-2 construtor_a24/r.rc (04:30 rc=0): o script de tabelas só serve tabela com cabeçalho e corpo; lido, ruff limpo, commit f61a738db (refs/rescaldo/folha-a24); recorte com 4 defeitos em a24/r1 e volta da obra inteira em a24/volta
+- 04:32 PUXADA SMOKE-NAVEGADOR-NAO-FECHA lote 2A -> vaga 2: onze telas que não dependem do diagnóstico da troca; 2B entra na sequência

@@ -1,7 +1,198 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 04:26** · publicado em **27/12/2026 04:28** (UTC-3)
+> Ultima resposta processada: **27/12/2026 04:34** · publicado em **27/12/2026 04:34** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 04:34 · sessao 60292661c32d · CENTRAL-DE-ACAO-LISTA · construtor · origem=Code
+
+RESUMO: achado | proximo: Code certificar RED-CERTO, suite e sonda dos 21 s | onde: app/chamados/tests/test_resolver_lista_autoridades.py:39
+
+### Decisões construídas
+
+- **P-1:** seleção das perguntas do dia para a frase e o aparelho, com ampliação aos outros dias quando nenhuma está viva. A competência usa o container e o corte da competência exibida. Testes R1 e R4. `app/chamados/services/resolver_caso.py:404`, `app/chamados/juizes.py:2723`.
+- **P-2:** os vereditos positivos e negativos de C6 seguem da fila ao enriquecimento pelo parâmetro `julgadas`, com o mesmo `agora`. Teste R1. `app/chamados/views_resolver.py:252`, `app/chamados/juizes.py:2695`.
+- **P-3:** `HistoricosDaLeitura` guarda os julgamentos integrais por colaborador. O mesmo julgamento serve aos recortes posteriores quando os insumos coincidem. Testes R2 e R3. `app/ponto/turnos.py:3071`, `app/ponto/turnos.py:3257`.
+- **P-4:** `com_resposta` conserva sua leitura porque consulta também respostas de perguntas mortas, necessárias à última resposta do colaborador. C6 consulta suas candidatas à vitalidade. `app/chamados/services/resolver.py:172`, `app/chamados/juizes.py:2680`.
+- **P-5:** as autoridades de dia, vitalidade, competência e folha paga continuam sendo chamadas. R3 confere frase, competência exibida, aparelho, folha paga, dia, ordem e contagem. `app/chamados/tests/test_resolver_lista_autoridades.py:112`.
+- **P-6:** a gaveta recebe os mesmos parâmetros da abertura e usa o mesmo enriquecimento. R3 compara seu primeiro caso com a linha da lista. `app/chamados/views_resolver.py:319`, `app/chamados/tests/test_resolver_lista_autoridades.py:186`. Tempo da gaveta [nao verificado].
+
+### Chamadores e parâmetros
+
+| Função | Chamadores e alimentação |
+|---|---|
+| `fila`, `da_pessoa` | `pagina` e `pessoa` entregam `julgadas` e `historico`. `app/chamados/views_resolver.py:253`, `:320` |
+| `_enriquecer`, `enriquecer_casos` | Página e gaveta entregam os mesmos objetos criados na borda. Chamadas avulsas conservam os parâmetros opcionais. `app/chamados/views_resolver.py:271`, `:323`, `app/chamados/services/resolver_caso.py:422` |
+| `_com_dia` | `fila` e `da_pessoa` entregam `historico`. `app/chamados/services/resolver.py:137`, `:235` |
+| `dias_do_fato` | `_com_dia` e `competencias_dos_chamados` encaminham `historico`. Os leitores de fila por causa, juízes do dia, propositor, feriado e comandos continuam usando o parâmetro padrão. `app/chamados/juizes.py:2756`, `app/chamados/services/fila_por_causa.py:162`, `:319`, `:367`, `app/chamados/services/juizes_do_dia.py:95`, `app/escala/services/propositor.py:633`, `app/colaboradores/services/feriado_do_posto.py:255`, `app/chamados/management/commands/nomear_marco_por_lampada.py:51`, `app/chamados/management/commands/arquivar_competencia_encerrada.py:102`, `app/colaboradores/management/commands/corrigir_escala_retroativa.py:142`, `app/ponto/management/commands/curar_residuo_bug115.py:77` |
+| `chamados_de_folha_paga` | `fila` e `da_pessoa` encaminham `julgadas` e `historico`. `app/chamados/services/resolver.py:139`, `:237` |
+| `_pergunta_viva_mais_nova`, `_dias_com_pergunta_viva` | Folha paga e seleção da competência da página encaminham os resultados já julgados. A página fornece também as candidatas já carregadas. `app/chamados/juizes.py:2747`, `:2812`, `:2823` |
+| `perguntas_vivas_em_lote`, `_perguntas_vivas_por_bloco` | Recebem o agrupamento por dia ou mês, os vereditos anteriores e o histórico da abertura. `app/chamados/services/resolver_caso.py:411`, `:416`, `app/chamados/juizes.py:2704`, `:2759`, `:2841` |
+| `competencias_dos_chamados` | `enriquecer_casos` fornece dias, ausências e as perguntas julgadas que determinam a competência exibida. `app/chamados/services/resolver_caso.py:448` |
+| `carga_da_tarefa` | O carregador de C6 usa `somente_vida=True` na abertura. Os leitores da tarefa integral usam o padrão. `app/chamados/juizes.py:2855`, `app/chamados/services/furo_sem_canal.py:94`, `app/chamados/services/vigia_fio.py:389`, `:640`, `app/chamados/services/tarefa_do_dia.py:1308`, `app/colaboradores/services/calendario.py:234`, `app/escala/services/cadastro_realidade.py:552`, `app/folha/fora_da_folha.py:67`, `app/folha/portas_retencao.py:298`, `app/folha/retrato_folha.py:1220`, `app/chamados/management/commands/diff_e3_sombra.py:134` |
+| `carga_da_vida` | O carregador de C6 fornece `historico`. Tarefa integral e calendário usam o padrão. `app/chamados/juizes.py:2858`, `app/chamados/services/tarefa_do_dia.py:702`, `app/colaboradores/services/calendario.py:282` |
+| `_dias_com_batida_da_pagina`, `_dias_com_batida` | Recebem o histórico do enriquecimento. `app/chamados/services/resolver_caso.py:373`, `:459` |
+| `dias_das_batidas_identificadas` | Recebe `historico` dos dois degraus de dia do fato e da presença na página. Os demais leitores usam o padrão. `app/chamados/juizes.py:58`, `:202`, `:233`, `app/chamados/services/resolver_caso.py:362`, `app/chamados/services/desvio_escala.py:68`, `:123`, `app/chamados/services/passivo_validado.py:644`, `app/ponto/services/flip_auto.py:59` |
+| `_carregar_dias_das_batidas` | O leitor por PK e `_turnos_e_dias` encaminham `historico`. Os demais chamadores usam o padrão. `app/ponto/turnos.py:1880`, `:3065`, `:3094`, `:3125`, `:3162`, `:3305`, `:3307`, `:3409`, `:3418`, `:3434`, `app/colaboradores/services/calendario.py:170`, `app/ponto/management/commands/reconciliar_grade.py:105` |
+| `CargaDaJanela` | `CargaDaVida` fornece `historico`. Os demais construtores usam o padrão. `app/chamados/services/carga_pergunta_viva.py:82`, `app/chamados/services/tarefa_do_dia.py:579`, `app/chamados/services/fabrica_da_celula.py:393`, `app/core/services/painel_op.py:299`, `app/relatorios/furos.py:147`, `app/api/views.py:1477`, `app/ponto/status_dia.py:275`, `app/colaboradores/services/calendario.py:429`, `app/escala/services/furos_diarios.py:274`, `app/escala/services/cadastro_realidade.py:1352`, `app/escala/services/previsto_cego.py:155`, `app/ponto/supra_juiz.py:233`, `app/ponto/services/espelho.py:181` |
+
+### Prova do reaproveitamento
+
+- **Batidas:** ambos os caminhos passam por `batidas_apuraveis`. A igualdade compara os campos das marcas, na ordem recebida pelo juiz. Um corte pode compartilhar o julgamento sem corte quando o conjunto efetivamente recebido é igual. `app/ponto/turnos.py:2997`, `:3085`, `:3192`, `:3266`.
+- **Células:** o carregador lê as células gravadas e recorta o envelope histórico da pessoa antes do julgamento. Seus campos integram a comparação, inclusive DNA e ata. `app/ponto/turnos.py:3232`, `:3257`.
+- **Vínculos:** existe diferença entre os caminhos. O leitor por PK carrega os candidatos do envelope histórico e suas geradoras. C6 fornece todos os vínculos do colaborador, inclusive vínculos fora do envelope. A igualdade compara os vínculos efetivamente apresentados e seus tipos de escala. Insumos diferentes levam a outro julgamento. `app/ponto/turnos.py:3249`, `:3370`, `:3085`, `:3266`.
+- **Período:** a resposta integral é guardada antes da seleção das PKs e dos turnos apresentados. Tentativas reapresentadas e eventos de batida ficam fora desse reaproveitamento. `app/ponto/turnos.py:3258`, `:3275`, `:3278`.
+
+R3 monta expressamente a diferença de vínculos com um vínculo inativo futuro e exige dois julgamentos. Também confere a marca posterior ao corte. `app/chamados/tests/test_resolver_lista_autoridades.py:198`.
+
+### RED-CERTO
+
+Motivos previstos para as quedas na BASE, sujeitos à execução pelo Code.
+
+| RED | Motivo da queda | Teste | [nao verificado]
+|---|---|---|
+| R1 | A folha paga julga a pergunta mais nova e o enriquecimento volta a julgá-la, juntamente com perguntas que não alteram a linha. | `app/chamados/tests/test_resolver_lista_autoridades.py:39` |
+| R2 | O histórico da mesma pessoa é pedido pelo dia identificado, pelo dia fraco, pela folha e pela apresentação. O teste conta as chamadas reais ao juiz puro a partir do GET. | `app/chamados/tests/test_resolver_lista_autoridades.py:60` |
+| R3 | A BASE julga a pergunta irrelevante do container ligada ao fio de outro chamado. O teste também confronta a apresentação com C6, C14 e dia singulares, com e sem o objeto. | `app/chamados/tests/test_resolver_lista_autoridades.py:112` |
+| R4 | A BASE abre cargas para os meses das perguntas mortas que não afetam a linha e lê os fatos da tarefa integral. O teste compara dois e doze meses. | `app/chamados/tests/test_resolver_lista_autoridades.py:81` |
+
+**Mutantes a plantar pelo Code**
+
+1. **R1, R3 e R4 — apagar a seleção das perguntas da linha.** `app/chamados/services/resolver_caso.py:441`
+
+Antes
+
+```python
+        vivas = _vivas_da_linha(casos, candidatas, agora=agora, julgadas=julgadas,
+                               historico=historico, cargas=cargas)
+```
+
+Depois
+
+```python
+        vivas = perguntas_vivas_em_lote(candidatas, agora=agora, julgadas=julgadas,
+                                        historico=historico, cargas=cargas)
+```
+
+2. **R1 — apagar o corte das perguntas da mesma competência.** `app/chamados/juizes.py:2744`
+
+Antes
+
+```python
+        if base is None or (dia > base and janela_atual(dia, empresas[ch])[1] !=
+                            janela_atual(base, empresas[ch])[1]):
+```
+
+Depois
+
+```python
+        if base is None or dia > base:
+```
+
+3. **R1 — apagar o reaproveitamento dos vereditos de C6.** `app/chamados/juizes.py:2698`
+
+Antes
+
+```python
+    pendentes = perguntas if julgadas is None else [p for p in perguntas if p.pk not in julgadas]
+```
+
+Depois
+
+```python
+    pendentes = perguntas
+```
+
+4. **R2 — apagar o reaproveitamento do histórico.** `app/ponto/turnos.py:3266`
+
+Antes
+
+```python
+            resposta = next((r for corte, entrada, r in julgados
+                             if (corte == ate or corte is None or ate is None)
+                             and entrada == insumos), None)
+```
+
+Depois
+
+```python
+            resposta = None
+```
+
+5. **R3 — permitir julgamentos compartilhados com alimentação diferente.** `app/ponto/turnos.py:3266`
+
+Antes
+
+```python
+            resposta = next((r for corte, entrada, r in julgados
+                             if (corte == ate or corte is None or ate is None)
+                             and entrada == insumos), None)
+```
+
+Depois
+
+```python
+            resposta = next((r for corte, entrada, r in julgados
+                             if (corte == ate or corte is None or ate is None)), None)
+```
+
+6. **R4 — restaurar a carga integral da tarefa para C6.** `app/chamados/juizes.py:2855`
+
+Antes
+
+```python
+        tarefa = carga_da_tarefa(list(colabs.values()), min(datas), max(datas), agora,
+                                 **({'somente_vida': True} if historico is not None else {}))
+```
+
+Depois
+
+```python
+        tarefa = carga_da_tarefa(list(colabs.values()), min(datas), max(datas), agora)
+```
+
+### Pendências de conferência
+
+- Conferência estática realizada em oito arquivos Python por AST e `git diff --check`. Execução dos REDs, mutantes e suite [nao verificado], conforme o rito solicitado. [nao verificado]
+- A competência exibida usa mês e ano. Nos casos em que outras perguntas pertencem à mesma competência, os campos internos `dia` e `fonte` do fato representativo podem diferir do julgamento integral. `app/chamados/juizes.py:2723`, `app/chamados/services/resolver.py:221`.
+- Paridade em produção quando o mapa anteriormente usado por C6 tinha vínculos diferentes do leitor canônico [nao verificado]. `app/chamados/services/resolver_caso.py:370`.
+- Quedas do anexo x_8, resultado da suite e tempo de Ver todos ≤ 21 s [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=app/chamados/juizes.py:2695 e app/ponto/turnos.py:3174, testemunha=app/core/juizes.py:301 e :309, RED=app/chamados/tests/test_resolver_lista_autoridades.py:39, :60, :81, :112, quem-mais-le=censo acima, juizes novos=0, padrao=Single Source of Truth.
+
+## 27/12 04:30 · sessao f6f82e9c2ce4 · FOLHA-GESTAO-ETAPA-2 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code certificar RED, mutante e suíte [nao verificado] | onde: app/static/js/hasner-table.js:60
+
+- **J-1** — Guarda de cabeçalho e corpo antes de marcar a inicialização. `app/static/js/hasner-table.js:54-61`
+- **J-2** — A paginação continua independente. A busca permanece vinculada às tabelas completas. `app/static/js/hasner-table.js:233,286,360`
+- **J-3** — Sonda antecipada de `error` e `unhandledrejection`, com verificação em todos os smokes do módulo. Falhas provocadas de download têm mensagens esperadas explícitas. `app/folha/tests/test_smoke_gestao_folha.py:60-88,926,1118`
+
+**RED-CERTO:** o teste nas duas cascas exige lista com pessoa, ausência de exceções, paginação funcional e inicialização da tabela posterior. `app/folha/tests/test_smoke_gestao_folha.py:726-773`
+
+**Mutante a plantar**
+
+Antes:
+
+```js
+    // O motor de colunas depende de cabeçalho e corpo.
+    if (!thead || !tbody) return;
+    table.__hx_init = true;
+```
+
+Depois:
+
+```js
+    // O motor de colunas depende de cabeçalho e corpo.
+    table.__hx_init = true;
+```
+
+O mutante deve reproduzir a exceção e impedir a inicialização da tabela posterior. [nao verificado]
+
+**Censo:** a única `.hx-table` sem `<thead>` encontrada nos templates da cópia foi `app/templates/folha/_gestao_lista.html:9`. Ocorrências dinâmicas [nao verificado].
+
+Sintaxe Python conferida. Sintaxe JavaScript, RED, mutante e suíte [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=app/static/js/hasner-table.js:54, testemunha=app/templates/folha/_gestao_lista.html:9, RED=app/folha/tests/test_smoke_gestao_folha.py:726, quem-mais-le=app/templates/base.html:84 e app/templates/base_app.html:78 e app/templates/chamados/painel_gestao.html:293, juizes novos=0, padrao=Single Source of Truth.
 
 ## 27/12 04:26 · sessao fd764b37843b · SMOKE-NAVEGADOR-NAO-FECHA · construtor · origem=Code
 
@@ -1634,25 +1825,4 @@ Usar `app/core/tests/navegador_com_portas.py:89-92,111-170`, que serve o HTMX lo
 - **Férias:** abrir ficha e aba Férias, executar uma correção que substitua `#ferias-secao`; depois clicar em Corrigir (admin) de outro agendamento e confirmar. Exigir um POST HX por ato, saldo, ausências e trilha corretos. `app/templates/ferias/_secao_colab.html:162-173`, `app/ferias/views.py:421-465`, `app/ferias/test_canc_admin_view.py:28-58`.
 - Prova de sensibilidade: restaurar o ouvinte deve derrubar a contagem de pedidos; o roteiro de Férias protege a retirada contra regressão. Execução desses REDs [nao verificado].
 
-## 27/12 03:42 · sessao c96506ad266f · - · - · origem=Ronald (tmux)
-
-- **13 elementos** com `hx-trigger` contendo `load`, todos GET. Quatro autoalvos `innerHTML`, seis sentinelas `outerHTML`, uma fase `outerHTML` e dois seletores da folha com alvos separados.
-- **Quatro sujeitos à repetição:** `_resolver_pessoa.html:158`, `painel_gestao.html:17`, `painel_situacional.html:319,323`.
-- **Sete autoalvos substituídos:** `core/_painel_grid.html:6`, `core/_painel_lote.html:8`, `ponto/fechamento.html:281`, `ponto/_fech_lote.html:9`, `painel_situacional.html:306`, `_ps_lote.html:12`, `painel_vinculo.html:172-173`. Esperado um pedido por sentinela, não medido exceto fase (7/7 no x2).
-- **Seletores com alvos distintos:** `folha/exportar.html:30` → `#preview-box`; `folha/index.html:96-99` → `#preview-exportacao`. Ambos `innerHTML` padrão. Um por load esperado, mudanças também pedem.
-- **x2:** 481 pedidos acima das aberturas agrupadas, incluindo 229 de disponibilidade, 97 de pendências, 153 de calendário, 2 da prévia, 0 de fase. 2.062,67 segundos-pedido nas três primeiras rotas. Atribuição integral ao defeito [nao verificado].
-- O calendário pode fechar a edição aberta porque o observador fecha o popover quando seu gatilho sai do DOM (`app/static/js/popover-acao.js:105-108,135-155`); o calendário contém formulários e textarea (`app/templates/colaboradores/partials/_calendario_grade.html:142`). Ocorrência durante uso real [nao verificado].
-- Nenhum POST com load no censo. HTMX remove seus listeners antigos em `Ne` antes da reinicialização (`app/core/tests/vendor/htmx-1.9.10.min.js:1`). Instalação duplicada do ouvinte global em execução [nao verificado].
-- A obra é de interface, com proposta de uma fatia e até duas voltas (`CLAUDE.md:255-283`). Coordenar com CENTRAL-DE-ACAO-GAVETA e CENTRAL-DE-ACAO-LISTA (`app/docs/BACKLOG.md:3052-3053`). O saldo do Painel Situacional está aberto (`app/docs/BACKLOG.md:3036`). Nenhuma dependência de juiz demonstrada.
-
-## 27/12 03:42 · sessao ece1d6e4cd20 · - · - · origem=Ronald (tmux)
-
-- **Causa confirmada:** o vendor 1.9.10 agenda `Oe` via `m` para cada nó inserido. `Oe` chama `zt`, que processa o nó e seus descendentes. `afterSwap` acontece antes das tarefas do settle. O reprocessamento manual altera `initHash`, limpa `loaded` e reativa `load`. `app/core/tests/vendor/htmx-1.9.10.min.js:1`, `app/templates/core/_drawer_generico.html:139-145`.
-- **Estilos:** `Fe` encaminha `innerHTML` a `Ue`, `outerHTML` a `Ie`, `afterbegin/beforebegin/beforeend/afterend` a `ke/Pe/Me/Xe`. Todos usam `m`. `none` retorna e `delete` chama `De`, sem inserção principal. OOB chama o mesmo `Fe` com as mesmas tarefas. `hx-preserve` reaproveita o nó existente, `hx-disable` impede processamento. Vendor:1.
-- **Menor cura:** remover o ouvinte global. Preservar os `htmx.process` explícitos após fetch da gaveta, Espelho e Férias. `_drawer_generico.html:34-41,184-199`.
-- **Férias:** a seção e o botão Corrigir são substituídos por `outerHTML`, portanto entram pelo processamento nativo. `_secao_colab.html:1,6,162,166`, `app/ferias/views.py:372-419,852-880`.
-- Nenhum produtor manual de `afterSwap` em código de produção encontrado. O teste `app/chamados/tests/test_bo_rotulo_encerrado.py:215-229` simula o evento para conferir rótulos de seletores. Dependência funcional do ouvinte em produção [nao verificado].
-- Fetches sem processamento explícito também não disparam `afterSwap`, portanto a manutenção do ouvinte não os sana diretamente. `_drawer_generico.html:120-126`, `app/templates/ponto/turnos_abertos.html:127-139`.
-- A citação histórica do ouvinte está em `app/holerite/tests/test_selo_previa_lote.py:15-17`. A asserção protege especificamente o processamento após fetch, nas linhas 45-51.
-
-_7342 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7344 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
