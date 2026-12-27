@@ -24592,3 +24592,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 22:03 DESPACHO GESTAO-DE-CAMPO-PAGINA-UNICA: lote 4 de 5, o Histórico na gaveta -> Codex construtor, atrás das provas do lote 3; conferir o diff e gravar -> sessão
 - 22:11 colhido GESTAO-DE-CAMPO-PAGINA-UNICA l3/r1/r.rc (22:11 rc=1): esperado; 9 defeitos do lote 3 passavam (8 com a suite verde, 1 preso) e o ruff caia, e o l3b traz os testes dos nove; dos 2 ja refeitos la, os 2 caem pelo motivo certo
 - 22:11 PRE-APROVADO (a): cancelado o job 1226211220_885b70be na pista3, defeito de proposito do l3/r1 parado no segundo teste desde 21:12 e ja refeito no l3b/r1; dividia a pista com a suite do comboio
+- 22:17 colhido EC141-JORNADA-42H-1012-1110 txt12_l2/r1/r.rc (22:16 rc=1): a cura caiu no recorte (1507 testes, 33 falhas e 11 erros) e 2 dos 45 defeitos passam (m_tela_perde_o_digitado, m_tela_perde_o_motivo)
+- 22:17 colhido EC141-JORNADA-42H-1012-1110 txt12_l2/verif/r.rc (22:16 rc=2): a leitura do verificador nao abriu, porque o recorte nao fechou verde
