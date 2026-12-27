@@ -1,7 +1,483 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 03:44** · publicado em **27/12/2026 03:45** (UTC-3)
+> Ultima resposta processada: **27/12/2026 03:49** · publicado em **27/12/2026 03:51** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 03:49 · sessao 453e01f6e945 · GESTAO-DE-CAMPO-PAGINA-UNICA · leitura · origem=Code
+
+RESUMO: mesma classe em B1, B3 e B4; dois bloqueios | proximo: volta 2/2, corrigir a fronteira da releitura | onde: app/templates/core/partials/_supervisores_script.html:212
+
+**1. Mesma classe?**
+
+- **B1 × B3 — Sim.** B1: “a releitura conserva o seletor antigo”. B3: “os postos passam a apresentar botões”, mas o script correspondente está ausente. Ambos decorrem da atualização parcial do estado da página. `x_1_laudo_1.md:5`, `x_2_laudo_2.md:5`, `app/templates/core/partials/_supervisores_script.html:212-219`.
+- **B1 × B4 — Sim.** B1 deixa a praça desatualizada. B4 registra que o supervisor “permanece ausente do Histórico aberto”. São componentes dependentes do servidor que escapam da releitura. `x_2_laudo_2.md:9`, `app/templates/core/painel_campo.html:9-14`.
+- Disparam os dois gatilhos do LAÇO, por arquivo e por classe. `CLAUDE.md:217-227`.
+
+**2. Quanto afeta?**
+
+- 745 contas ativas, 26 autorizadas a abrir a tela, zero dessas sem `ver_postos`. A quantidade de acessos efetivos e de contas sem `ver_cadastro` é [nao verificado]. `x_3_medida_contas.txt:3`, `app/core/views_painel_campo.py:121`.
+- Impacto declarado no aval: 216 postos, zero colaboradores e zero minutos. Medição por competência, dinheiro errado já exportado e ocorrência efetiva de B3/B4 em produção: [nao verificado]. `x_4_aval_da_obra.txt:3`, `app/docs/BACKLOG.md:3057`.
+- O aval expressamente determina que a pergunta (2) seja registrada sem barrar esta obra de produto. `x_4_aval_da_obra.txt:3`, `CLAUDE.md:213-214`.
+
+**3. Veredito por achado**
+
+- **B3 — Bloqueia.** O cadastro permite que outro administrador acrescente um grupo à conta staff pela rota de vínculo de setor. O grupo TI padrão reúne as três permissões necessárias. `app/core/urls.py:87`, `app/core/views_usuarios.py:191-206`, `app/colaboradores/mixins.py:315-325,365-375`.
+- A ligação passa pela rota real de gravação. O GET posterior recalcula `abre_posto`, entrega os botões, mas a releitura substitui somente as regiões marcadas. A função chamada no clique continua ausente. `app/core/urls.py:55-56`, `app/core/views_painel_campo.py:121`, `app/templates/core/painel_campo.html:14`, `app/templates/core/partials/_supervisores_script.html:212-216,331`.
+- A gaveta já possui sua própria autorização no servidor. A sequência tem produtor de produção; sua reprodução executada está [nao verificado]. A sonda de hoje demonstra frequência inicial zero para a condição específica do laudo, sem demonstrar impossibilidade futura. A dúvida bloqueia. `app/colaboradores/views.py:707-713`, `CLAUDE.md:167-171`, `app/docs/LEIS-UI.md:39-41`.
+
+- **B4 — Bloqueia.** `gravar()` torna inerte somente `#quadros-supervisores`. A barra permanece acionável e chama diretamente `abrirDrawer()`. `app/templates/core/partials/_supervisores_script.html:5,165-195`, `app/templates/core/painel_campo.html:9-11`, `app/core/views_painel_campo.py:58-59`.
+- O GET do Histórico pode acontecer antes do commit que cria `LigacaoConta`. Após o commit, os quadros são relidos e o Histórico permanece com o HTML anterior na gaveta. `app/core/views_supervisao_campo.py:249-260`, `app/colaboradores/services/estrutura.py:392-415`, `app/core/atos_de_gestao.py:599-633`.
+- Fechar e reabrir pelo atalho dispara outro GET e apresenta a lista atualizada, incluindo a nova ligação para o dia correspondente. `app/templates/core/_drawer_generico.html:12-27,87-92`, `app/core/views_painel_campo.py:73-100`.
+- A reversibilidade reduz a gravidade. O defeito pertence ao caminho obrigatório da fatia e tem produtor nas portas reais. A reprodução executada está [nao verificado]. Decide o PRINCÍPIO, `CLAUDE.md:166-174`, e o aval, `x_4_aval_da_obra.txt:11`.
+
+**4. Conserto na origem e custo**
+
+- **(i) Acrescentar regiões.** Hoje são seis regiões descobertas pelo DOM, com troca em cinco linhas. Acrescentar o script como região não garante sua execução; o Histórico é servido por outro GET e mora fora da página. Exigiria tratamento específico dos dois componentes. Três testes mínimos, B1, B3 e B4. Preserva boa parte dos filtros, mas continua expondo perdas de foco nas substituições. `app/templates/core/partials/_supervisores_script.html:212-230`, `app/templates/core/_drawer_generico.html:12-27`.
+- **(ii) Trocar uma unidade inteira de conteúdo da Gestão de campo.** Manter os controladores carregados uma vez, inclusive o da gaveta, e restaurar o estado local após substituir o conteúdo vindo do servidor. Incluir a disponibilidade da barra na mesma fronteira de gravação/releitura. É a solução que fecha a classe.
+  - A alteração alcança as 40 linhas de `reler()` e as referências/eventos da raiz. Foco, criação aberta, conta escolhida, filtros e praça válida precisam de restauração explícita. `app/templates/core/partials/_supervisores_script.html:5-9,64-86,201-240,291-361`.
+  - Estimativa de 60–100 linhas modificadas [nao verificado]. Seis grupos de testes, especificados abaixo. [nao verificado]
+- **(iii) Tornar a barra inerte durante a gravação e releitura.** Mudança pequena no trecho de 35 linhas de `gravar()`. Resolve a abertura concorrente de B4, mas B3 continua possível. Dois testes mínimos, bloqueio por clique/teclado e liberação após sucesso/erro. Preservar o aviso acessível e impedir a barra de limpar filtros durante a operação. `app/templates/core/partials/_supervisores_script.html:165-199,428-450`.
+
+A cura da classe é **(ii), incorporando a proteção temporal de (iii)**. O Histórico conserva sua porta existente, com abertura após concluída a gravação; impedir também que uma lista já aberta atravesse uma gravação. Aplicam-se L-001 e L-123, `app/docs/LEIS.md:59,146`, e a proporcionalidade de `CLAUDE.md:179-184`.
+
+**5. Decisão**
+
+`DECIDIDO PELA LEI L-001: continuar, volta 2 de 2, com a cura da fronteira de releitura | contestavel`
+
+Cabe no teto do aval. Novo bloqueio encerra a obra e devolve ao Ronald. `CLAUDE.md:277-281`, `x_4_aval_da_obra.txt:13`.
+
+**6. Contrato da última volta**
+
+ARQUIVOS previstos:
+
+- `app/templates/core/painel_campo.html:7-20`, `app/templates/core/partials/_supervisores_quadros.html:17-85`, `app/templates/core/partials/_supervisores_script.html:165-240,291-450`.
+- `app/core/views_painel_campo.py:48-60`, para integrar o atalho à proteção da tela. Preservar as restrições do aval sobre gaveta, permissões e rotas. `x_4_aval_da_obra.txt:14`.
+
+**Dois REDs novos e quatro regressões a conferir/ampliar:**
+
+1. B3: conceder e retirar permissões pela porta de cadastro entre duas leituras; verificar o clique efetivo na gaveta. `app/core/tests/test_painel_campo_postos.py:145`.
+2. B4: tentar abrir Histórico antes do commit da ligação, depois concluir e abrir a lista atualizada. Apenas atrasar a resposta de um POST já gravado não reproduz o caso. `app/core/tests/test_smoke_supervisao_campo.py:470-481,756`.
+3. Praça desaparecida e praça escolhida manualmente. `app/core/tests/test_smoke_supervisao_campo.py:626-682`.
+4. Releitura pela gaveta, preservando criação aberta, foco, conta ainda livre e busca. `app/core/tests/test_smoke_supervisao_campo.py:810`, `app/templates/core/partials/_supervisores_script.html:213-230`.
+5. Caso de origem nas duas larguras e cascas, incluindo filtros, marcações, Histórico e retorno. `app/core/tests/test_smoke_supervisao_campo.py:756-788`.
+6. Respostas fora de ordem, erro e liberação dos controles após a última releitura. `app/core/tests/test_smoke_supervisao_campo.py:857-928`.
+
+**Pergunta obrigatória ao verificador:** todo componente cujo conteúdo ou disponibilidade depende do servidor está coerente após cada porta de gravação e após a mudança pela gaveta? O que ficou fora da unidade substituída, por qual motivo e com qual garantia? `CLAUDE.md:24-25,222-227`, `app/templates/core/partials/_supervisores_script.html:165-240,419-425`.
+
+Caso de origem executado nesta leitura, tempos comparativos e resultado dos novos REDs: [nao verificado].
+
+## 27/12 03:48 · sessao d5f304cdaefb · FOLHA-GESTAO-ETAPA-2 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar os seis testes e confirmar D5 por subcaso | onde: app/folha/tests/test_smoke_gestao_folha.py:1045
+
+- **D1.** Escapei rótulo e cor na expressão regular. Continua cobrando a correspondência entre legenda e LED na barra inicial e OOB. Mutante: trocar a cor ou omitir um LED. `test_gestao_folha.py:868-876`.
+- **D2.** Atualizei o texto esperado para `▸ PESSOA 10 sem posto sem escala`. Continua barrando responsável indevido. `_gestao_lista.html:27-39`, `test_gestao_folha.py:200`.
+- **D3.** Corrigi a comparação da legenda em maiúsculas. Percorri a sequência restante e preservei as cobranças de geometria, navegação e conteúdo. Mutante: remover a legenda ou o PDF. `_retrato_legenda.html:27`, `test_smoke_gestao_folha.py:310-555`.
+- **D4.** As cinco negativas agora verificam o botão e a chamada da prévia. Mutante: remover a guarda de `editar_folha` ou de empresa única. `gestao.html:87`, `views_gestao.py:133`, `test_gestao_txt.py:86-97`.
+- **D5.** Identifiquei outro defeito da fixture. O evento `formdata` reescreve `contexto_volta`, provocando a recusa indevida do POST pelo servidor de teste. Isso explica como arquivo e HE ficam aguardando conteúdo que nunca chega, enquanto recusa aguarda navegação que não ocorre. Corrigi a comparação sem perder campos do formulário ou do recorte, desativei o service worker exclusivamente no HTML servido e substituí a espera periódica por eventos. Os 12 subcasos individuais do anexo permanecem [não verificado], pois faltam seus identificadores e pedidos. `gestao.html:58-93`, `_posicao_volta.html:99-101`, `test_smoke_gestao_folha.py:953-1056`. Mutantes: restaurar a comparação literal do envelope, perder um filtro ou permitir POST duplicado. [nao verificado]
+- **D6.** Preservadas as cobranças anteriores, incluindo permissões, endereço, feedback, conteúdo do arquivo, unicidade do POST e ausência de pedidos indevidos, nos três arquivos indicados acima.
+- **D7.** R8 cobra os quatro endereços nas duas páginas. O mutante `m_pagina_perde_o_recorte`, retirando o recorte de `fragmento_pagina`, passa a encontrar uma asserção específica para o campo perdido. `_gestao_lista.html:58-60`, `views_gestao.py:110`, `test_gestao_folha.py:609-626`.
+
+**Conferência estática:** somente os três arquivos de teste alterados. Sintaxe Python e `git diff --check` passaram. Suíte, navegador e morte dos mutantes [não verificado], conforme o rito solicitado. [nao verificado]
+
+## 27/12 03:48 · sessao fc7c606ce555 · CENTRAL-DE-ACAO-LISTA · leitura · origem=Code
+
+RESUMO: achado | bloqueia 1 | proximo: autorizar o miolo e medir a vazao do escritor | onde: app/ponto/services/gestao_he.py:428
+
+**Conferência do aval.** O desenho respeita a célula soberana, o escritor único e o padrão O-PROJECOES. A fatia 2 da lista segue autorizada. A ampliação para a gaveta espera a resposta de Ronald. O aval atual permite em `ponto/` e `folha/` somente acrescentar avisos. Curas de leitura nesses caminhos exigem autorização própria. (x₁, itens 1, 2, 4; x₃, item 6; `CLAUDE.md:19-32`; `app/docs/PLANO-PADROES.md:11`; `app/docs/CORTES.md:2175`.)
+
+## a) O que a gaveta mostra
+
+A numeração dos atos abaixo segue a ordem dos 31 registros do x₅, seção 3.
+
+**Comum aos casos**
+
+| Pedaço | Fonte | Atos do x₅ que o alteram |
+|---|---|---|
+| Pessoa, posto, escala, período | `app/chamados/views_resolver.py:199-252` | 21–27 |
+| Outros casos, motivos, dias, ordem, entregues e próxima pessoa | `app/chamados/services/resolver.py:123-210,258-262` | 1–31 e relógio |
+| Previsto, batido, faltas, marcações cruas, retratadas e GPS | `app/chamados/services/resolver.py:218-256` | 1–4, 8–15, 19, 21–25 |
+| Respostas, perguntas do dia e respectivas datas | `app/chamados/services/resolver.py:147-166,236-247` | 9–14 |
+
+**Batida**
+
+| Pedaço | Fonte | Atos |
+|---|---|---|
+| O que falta, inclusive intervalo ou dia inteiro | `_o_que_falta`, `app/chamados/services/resolver_caso.py:57-68` | 1–4, 8–15 |
+| Fala, horário, plausibilidade, confirmar, corrigir, recusar | `_da_pergunta`, `app/chamados/services/resolver_caso.py:70-101` | 10–14 |
+| Exceção, horário tentado, anuência e aprovação | `app/chamados/services/resolver_caso.py:261-268`; `app/chamados/views_resolver.py:256-271` | 1, 5, 6, 8 |
+
+**GPS**
+
+| Pedaço | Fonte | Atos |
+|---|---|---|
+| Hora, distância, localização ausente, mapa, coordenadas e raio | `_do_gps`, `app/chamados/services/resolver_caso.py:104-121`; `app/templates/chamados/partials/_resolver_pessoa.html:61-76` | 1, 2, 5, 8, 24 |
+| Ocorrências, explicações, aceitar ou recusar | `app/chamados/services/resolver_caso.py:269-271`; `app/chamados/services/acoes_chamado.py:221,301` | 2, 6, 8; extras 32 e 34 |
+
+**Escala**
+
+| Pedaço | Fonte | Atos |
+|---|---|---|
+| Classe, evidência, proposta, âncora e destino | `_da_escala`, `app/chamados/services/resolver_caso.py:193-231`; `app/chamados/services/proposta_no_fio.py:36-94` | 1–4, 8, 21–25; extras 33 e 36 |
+| Aceitar folga, corroborar, realocar, aplicar, recusar, trocar plantão | `app/chamados/services/resolver_caso.py:200-231`; `app/chamados/services/proposta_no_fio.py:124-177` | 3, 6, 21, 22; extras 33 e 36 |
+
+**Ausência**
+
+| Pedaço | Fonte | Atos |
+|---|---|---|
+| Tipo, dias cobertos, trabalho/folga, situação e documento | `_da_ausencia`, `app/chamados/services/resolver_caso.py:129-172` | 3, 4, 19–22, 25 e relógio |
+| Aviso, horários parciais, aprovar/rejeitar | `app/chamados/services/resolver_caso.py:174-189` | 19, 20; extra 37 |
+
+**Pedido**
+
+| Pedaço | Fonte | Atos |
+|---|---|---|
+| Assunto, descrição, abertura e últimas cinco mensagens | `app/chamados/services/resolver.py:78-84`; `app/chamados/services/resolver_caso.py:243,276-293` | 5–8, 11; extra 32 |
+| Responder, encerrar ou cobrar | `app/chamados/services/resolver_caso.py:124-127,276-293` | 6, 10–14; extra 32 |
+
+**HE**
+
+| Pedaço | Fonte | Atos |
+|---|---|---|
+| Minutos excedentes, pontas e previsto/batido | `app/chamados/services/resolver_he.py:56-75` | 1–4, 16–19, 21–25 |
+| Calendário, competência, estados, autorização e ciência individual/coletiva | `app/chamados/services/resolver_he.py:20-89` | 16–18, 28–31, relógio; extra 35 |
+
+**Outros**
+
+| Pedaço | Fonte | Atos |
+|---|---|---|
+| Assunto, descrição, perguntas, conversa, resposta e cobrança | `app/chamados/services/resolver_caso.py:233-294` | 5–14; extra 32 |
+
+**Atos adicionais encontrados.** A conta passa de 31 para pelo menos 37 grupos de atos, além do relógio.
+
+- 32. Acrescentar mensagem ou nota sem mudar estado. `app/chamados/services/nota.py:75-113`.
+- 33. Recusar proposta de escala. `app/escala/services/propositor.py:705-721`.
+- 34. Tornar alerta GPS obsoleto diretamente. `app/ponto/management/commands/reconciliar_alertas_geofence.py:52`.
+- 35. Alterar o cadastro da empresa, incluindo limite de HE e início da competência. `app/colaboradores/models.py:82`; `app/colaboradores/services/estrutura.py:20`; `app/colaboradores/views.py:597-634`.
+- 36. Corroborar, desfazer e atualizar a régua de confiança. `app/escala/regua_defesa.py:645-753`.
+- 37. Alterar catálogo de tipos de ausência. `app/ponto/services/ausencia.py:2027-2053`.
+- Anexar documento tem porta própria e entra explicitamente na prova do ato 19. `app/ponto/services/ausencia.py:1214-1237`.
+
+**Limite do desenho.** O calendário de HE mostra dias decididos que já saíram da lista. O espelho mostra dias sem caso, rubricas, feriados, batidas e decisões. Uma linha por caso da lista não representa integralmente esses dias. (`app/chamados/services/resolver_he.py:44-54`; `app/colaboradores/services/calendario.py:943-985`.)
+
+**Decisão técnica.** Montar os casos e seus dias pelo JSON da matriz. Completar os dias decididos de HE pela fonte viva e conservar a requisição do espelho, que já é independente. Evitar repetir uma competência inteira dentro de cada caso. (`app/templates/chamados/partials/_resolver_pessoa.html:154-158`; x₁, item 1.)
+
+## b) O que não pode ser copiado
+
+**Depende de quem olha**
+
+- Acesso à Resolver, empresas, visualização de HE e autorização. `app/chamados/views_resolver.py:38-42,220-225`; `app/chamados/views.py:846-858`.
+- Aprovação de exceção, documento e decisão de ausência, editar escala, troca, cobrança e restrição por departamento. `app/chamados/services/resolver_caso.py:157-229,263-291`.
+- Espelho, retratação, justificar, materializar saída, encerrar silêncio, editar dia e cobrar. `app/colaboradores/views.py:2205-2259`.
+- Guardar fatos e referências. Montar permissões, formulários, botões, CSRF e seleção do caso na requisição. Escopo individual por empresa ainda [nao verificado]. `app/chamados/views_resolver.py:199-252`; x₄, seção 7.
+
+**Depende do relógio**
+
+- Esperando há, silêncio e vencimento. Guardar abertura, resposta e `silenciado_ate`, calcular na leitura. `app/chamados/services/verbos.py:30-57`.
+- Competência corrente, janela HE, vida da pergunta e turno encerrado. Guardar datas e prazos dos fatos, consultar os juízes com o relógio comum. `app/ponto/services/gestao_he.py:437-493`; `app/chamados/juizes.py:936-976`.
+- Ausência indeterminada, proposta de escala e vencimento de sua recusa. Guardar datas originais, calcular extensão e janela na leitura. `app/chamados/services/resolver_caso.py:161-172`; `app/escala/services/propositor.py:382-416,693-702`.
+- As mudanças temporais que alteram colunas de filtro também acionam o escritor pelo passo do relógio. (x₁, item 3.)
+
+**Saúde e texto livre**
+
+- Ausência guarda exclusivamente tipo, dias, situação e booleano de documento. CID, descrição médica, arquivo, URL, formato e horários parciais permanecem na origem. `app/ponto/models.py:773-785`; `app/chamados/services/resolver_caso.py:157-189`.
+- Campo sorrateiro: `Chamado.descricao` recebe a descrição da ausência. `app/ponto/services/ausencia.py:964-999`.
+- Outros campos perigosos: `assunto`, `titulo`, `resposta`, `frase`, `fala`, `pergunta`, `conversa`, `motivo_anuencia`, `evidencia`, `aviso`, `proposta.evidencia_texto`, `resposta_display` e rótulos de confirmação. `app/chamados/services/resolver_caso.py:77-98,206-279`; `app/chamados/services/resolver.py:152-166,236-247`.
+- Também excluir `contexto_json` integral, formulários prontos e dados opacos de objetos. Gerar `contexto_visto` e `resposta_vista` na hora. `app/chamados/services/acoes_chamado.py:34-45`.
+- Resposta por PK de `PerguntaDisputa` e data, respeitando destino ou pai pelo `chamado_que_lista`. Conversa por `FollowupChamado` ligado ao chamado. `app/chamados/services/fio.py:98-119`; `app/chamados/models.py:1887-1894`.
+- Custo observado de `com_resposta`, em lote: 49 ms/2 consultas sem filtro, 1 ms/0 em HE, 57,3 ms/2 em Batida. Custo isolado dos textos do caso selecionado [nao verificado]. (x₂, vez 1.)
+
+## c) Quanto custa refazer uma linha
+
+Parcelas independentes da primeira execução do x₂. `PREPARO_GAVETA` excluído.
+
+| Modo | Miolo observado do caso escolhido | Tempo | Consultas | Linhas SQL |
+|---|---|---:|---:|---:|
+| Sem filtro | Dia + caso | 0,2096 s | 18 | 2.015 |
+| Batida | Dia + caso | 0,1897 s | 46 | 956 |
+| HE | Dia + HE do caso | 0,1498 s | 8 | 1.515 |
+| HE | Incluindo leitura do calendário inteiro | 0,2307 s | 36 | 1.552 |
+
+São aproximações do custo individual. A HE depende dos minutos e pontas do retrato. Seu custo marginal reaproveitando a leitura do escritor, o custo de escrita e os casos com múltiplos dias estão [nao verificado]. (`app/chamados/services/resolver_he.py:20-75`; x₂.)
+
+**O excesso da leitura atual**
+
+| Parcela | Custo sem filtro / HE / Batida |
+|---|---|
+| Pendência geral HE | 0,078 / 0,087 / 0,069 s |
+| Todos os casos da pessoa | 1,919 / 2,151 / 1,781 s |
+| HE dentro dessa leitura | 1,102 / 1,527 / 0,991 s |
+
+A HE enriquece 6 retratos com 6.557 dias e 895 cadastros, mesmo quando a pessoa não possui caso HE no filtro Batida. (x₂; `app/ponto/services/gestao_he.py:428-435`.)
+
+**A virada de turno ainda não está demonstrada.** O x₂ registra 24.074 avisos em sete dias, mediana 3/min, p95 25/min, pico 193/min, 246 pendentes. Espera mediana 41,4 s, p95 112,5 s, p99 3.560 s, máximo 93.532 s.
+
+- Pico de 193 avisos e 193 células entre 10 pessoas. Quantas linhas da matriz cada aviso invalida [nao verificado]. (x₂.)
+- Com `k` linhas por aviso, o orçamento serial é `60 ÷ (193 × k)` = **0,311/k s por linha**. O consumidor atual tem prazo de 45 s, equivalente a **0,233/k s**, antes dos demais trabalhos. `app/chamados/reconciliador.py:1544,1654-1740`.
+- Uma linha por aviso consome 36,6–44,5 s/min pelos custos acima. Duas consomem 73,2–89,1 s/min. Refazer a gaveta inteira por aviso consumiria pelo menos 350 s/min. (x₂.)
+- Decisão técnica de reunir chaves afetadas pelo mesmo lote e compartilhar leituras equivalentes. Medir quantidade de linhas por aviso, escrita, confirmação e vazão conjunta na rajada de 193/min. (`app/chamados/reconciliador.py:1683-1737`; x₃.)
+
+**Leituras a curar antes de ampliar o escritor**
+
+| Leitura | Custo observado | Quem mais usa / caminho |
+|---|---|---|
+| `enriquecer`, filtrar pessoa antes, corrigir carga de cadastro | 0,942–1,447 s, 922 consultas | Gestão e atos HE; **ponto/**. `app/ponto/services/gestao_he.py:61,234-435`; `app/ponto/views.py:600,671,817,966` |
+| Crédito das perguntas | 0,567–0,587 s | Central, navbar, Copiloto; chamados/. `app/chamados/services/raiox.py:65-176`; `app/core/context_processors.py:90`; `app/api/views_mensageria.py:408` |
+| Histórico de marcações, compartilhar carga equivalente | 0,063–0,146 s | Calendário, PDF; **ponto/**. `app/ponto/turnos.py:3154-3247`; `app/colaboradores/services/calendario.py:455`; `app/relatorios/pdf_espelho.py:264` |
+| Folha paga e vida das perguntas | 0,015–0,075 s | Resolver e demais leitores de competência; cura em chamados/, consulta folha/. `app/chamados/juizes.py:2676-2753` |
+
+Tempos das parcelas pelo x₂. Ganho efetivo das curas [nao verificado]. Prioridade HE e créditos, preservando os juízes existentes.
+
+## d) Carregar a próxima pessoa
+
+A tela já conhece a próxima pessoa, nomeia o botão e avança automaticamente após resolver a atual. A requisição começa no momento da abertura. `app/templates/chamados/partials/_js_resolver.html:99-159,245-280,455-470`; `app/templates/core/_drawer_generico.html:13-45`.
+
+Antecipar pode esconder os atuais 1,8–2,58 s durante a decisão. Cada abandono da próxima pessoa desperdiçaria uma abertura de 993–1.042 consultas, pela leitura atual. (x₂.)
+
+Decisão técnica de antecipar somente após a matriz entrar em uso. Carregar uma pessoa adiante, conferir chave, filtros, versão e pendências ao avançar. Permissões, respostas e disponibilidade dos atos envelhecem e devem ser conferidas na leitura. Ganho real [nao verificado]. (`app/templates/chamados/partials/_js_resolver.html:245-280`; x₁, item 4.)
+
+## e) Tempo esperado, tamanho e fatias
+
+| Parcela em segundos | Sem filtro | HE | Batida |
+|---|---:|---:|---:|
+| Mediana atual das três execuções | 2,140 | 1,956 | 2,135 |
+| Orçamento de consulta à matriz | 0,100 | 0,100 | 0,100 |
+| Resposta viva, referência atual | 0,049 | 0,001 | 0,057 |
+| Leitura do caso e permissões, referência atual | 0,099 | 0,0001 | 0,118 |
+| Calendário HE complementar | — | 0,081 | — |
+| Render + restante da view | 0,084 | 0,108 | 0,095 |
+| Reserva adicional | 0,150 | 0,150 | 0,150 |
+| **Tempo projetado [nao verificado]** | **0,482** | **0,440** | **0,520** |
+
+Referência x₂, primeira execução e medianas. A projeção é um orçamento condicional. O p95 inferior a 1 s exige prova com 46 mil casos, incluindo textos vivos, permissões e escrita concorrente. O espelho HTMX tem tempo adicional [nao verificado]. (`app/templates/chamados/partials/_resolver_pessoa.html:154-158`; x₃, item 2.)
+
+**Tamanho estimado [nao verificado].** Reservando 2 KiB de JSON e 0,5 KiB de colunas por linha, 46 mil casos ocupam aproximadamente 112 MiB lógicos. Com JSON entre 1 e 4 KiB, 67–202 MiB. Medir `pg_column_size`, índices, TOAST e maiores casos multidias. (x₃, volume de teste.) [nao verificado]
+
+**Reconstrução.** Repetir isoladamente 0,19–0,23 s por linha projetaria 2h25–2h57 para 46 mil casos. Por isso a reconstrução e a comparação horária precisam compartilhar cargas em lote. Duração efetiva [nao verificado]. (x₂; x₁, item 3.)
+
+**Encaixe após autorização.** Fatia 2 recebe o JSON pelo escritor único, fatia 3 prova os 37 grupos e o relógio, fatia 4 adota o leitor. Se a fatia 2 já tiver pousado, acrescentar o miolo como complemento posterior. Antecipação depois. Vale até duas voltas corretivas por fatia. (x₁, itens 1–3; x₃, QUEM E COMO.)
+
+A fatia 4 exige 24 comparações horárias seguidas sem diferença, incluindo viradas da manhã e noite e o bloco de crons da manhã, conforme o tratamento de avisos pendentes determinado pelo x₁, item 3.
+
+## f) Pergunta para Ronald
+
+**Você autoriza acrescentar o miolo da gaveta à matriz, incluindo as curas de leitura necessárias para a fila aguentar, ou prefere terminar primeiro a lista pronta e deixar o miolo para depois?**
+
+- **A. Autorizar agora.** Ganho projetado de aproximadamente 1,5–1,7 s por abertura, condicionado à prova de vazão e à cura de HE em `ponto/`. (x₂.)
+- **B. Completar primeiro a lista.** Conserva a gaveta com medianas atuais de 1,96–2,14 s e posterga o custo da ampliação do escritor. (x₂; x₁, item 2.)
+
+**Recomendo A**, com a medição da vazão antes de entregar o miolo à tela. A lista autorizada continua andando enquanto essa prova é feita. (x₁, itens 1–2.)
+
+## 27/12 03:47 · sessao 9478cd899894 · SMOKE-NAVEGADOR-NAO-FECHA · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar RED-CERTO, mutantes e suite | onde: app/core/tests/test_smoke_chromium.py:88
+
+### Decisões entregues
+
+- **D-1.** Manifest removido em `renderiza`, com a constante `SEM_SERVICE_WORKER` compartilhada pelas duas portas. Prova em `app/core/tests/test_smoke_chromium.py:257` e compartilhamento em `app/core/tests/navegador_com_portas.py:133`.
+- **D-2.** Resposta local exclusiva para `/hora/`, obtida da própria view e injetada antes dos scripts. Prova em `app/core/tests/test_smoke_chromium.py:257-270`.
+- **D-3.** Comparação das chaves com a resposta real de `core:hora`. Classificador preservado. `app/core/tests/test_smoke_chromium.py:273` e `app/core/tests/smoke_feriado_chromium.js:102`.
+- **D-4.** Herança interrompida no formulário da troca. O htmx confirma essa semântica em `app/core/tests/vendor/htmx-1.9.10.min.js:1`. O formulário irmão tem o botão presente e nenhum campo com pedido próprio (`app/templates/ponto/partials/_troca_de_plantao.html:12-18`). Prova do console e do botão desabilitado em `app/ponto/tests/test_o10d_troca_no_navegador.py:92,164`.
+- **D-5.** Espera pela gaveta substituída, marcada e desocupada. Prova em `app/core/tests/test_smoke_resolver_portas.py:907-913`.
+- **D-6.** Espera pelo calendário que contém `f.diaEspelho`. Prova em `app/core/tests/test_smoke_resolver_portas.py:1045-1051`.
+- **D-7.** Retenção e liberação pelas portas existentes, com avaliação explícita dos candidatos incorretos nas duas corridas. `app/core/tests/test_smoke_resolver_portas.py:92-109,908-912,1034-1050`.
+
+### REDs esperados na BASE
+
+| Regra | Motivo da queda prevista |
+|---|---|
+| D-1 | Manifest, registro do SW e relógio produzem erros na página de disco. `test_smoke_chromium.py:257` |
+| D-2 | Controle adversarial previsto verde na BASE. A resposta indiscriminada elimina as recusas esperadas. `test_smoke_chromium.py:262` | [nao verificado]
+| D-3 | O relógio de disco não devolve o objeto JSON com as chaves da porta. `test_smoke_chromium.py:273` |
+| D-4 | A conferência herda o seletor de um botão ainda ausente. `test_o10d_troca_no_navegador.py:164` |
+| D-5 | A condição antiga aceita a gaveta ocupada com a marca de reenvio. `test_smoke_resolver_portas.py:910-912` |
+| D-6 | A condição antiga aceita a repetição do calendário de janeiro. `test_smoke_resolver_portas.py:1050` |
+
+Resultados dos REDs e mutantes **[nao verificado]**.
+
+### Defeitos a plantar
+
+**Manifest — `app/core/tests/test_smoke_chromium.py:108`.**
+
+Entregue:
+
+```python
+    html = re.sub(r'<link\b(?=[^>]*\srel\s*=\s*["\']manifest["\'])[^>]*>', '', html, flags=re.I)
+```
+
+Mutante: apagar essa linha. Deve derrubar `test_file_nao_pede_manifest_sw_nem_hora_por_http`.
+
+**Service worker — `app/core/tests/test_smoke_chromium.py:60`.**
+
+Entregue:
+
+```python
+SEM_SERVICE_WORKER = '<script>delete Navigator.prototype.serviceWorker;</script>'
+```
+
+Mutante:
+
+```python
+SEM_SERVICE_WORKER = ''
+```
+
+Mesmo RED de D-1.
+
+**Relógio exclusivo — `app/core/tests/test_smoke_chromium.py:116`.**
+
+Entregue:
+
+```javascript
+        if (url === '/hora/') return Promise.resolve(new Response({hora}, {{
+```
+
+Mutante:
+
+```javascript
+        if (true) return Promise.resolve(new Response({hora}, {{
+```
+
+Deve derrubar `test_file_preserva_fetch_recusado_e_erro_da_pagina`. Apagar o bloco condicional inteiro deve derrubar o RED de D-1.
+
+**Contrato do relógio — `app/core/tests/test_smoke_chromium.py:111`.**
+
+Entregue:
+
+```python
+    hora = json.dumps(hora_servidor(pedido).content.decode())
+```
+
+Mutante:
+
+```python
+    hora = json.dumps('{}')
+```
+
+Deve derrubar `test_file_relogio_tem_as_chaves_da_porta_real`.
+
+**Herança htmx — `app/templates/ponto/partials/_troca_de_plantao.html:24`.**
+
+Entregue:
+
+```html
+hx-disabled-elt="#troca-confirmar" hx-disinherit="hx-disabled-elt"
+```
+
+Mutante:
+
+```html
+hx-disabled-elt="#troca-confirmar"
+```
+
+Deve derrubar o console limpo. Em mutação independente, apagar `hx-disabled-elt="#troca-confirmar"` deve derrubar a prova do botão desabilitado (`app/ponto/tests/test_o10d_troca_no_navegador.py:92,164`).
+
+**Gaveta — `app/core/tests/test_smoke_resolver_portas.py:907`.**
+
+Entregue:
+
+```javascript
+          const releituraPronta = () => secao() !== antiga && um('[data-reenvio-incerto]') && !secao().hasAttribute('aria-busy');
+```
+
+Mutante:
+
+```javascript
+          const releituraPronta = () => um('[data-reenvio-incerto]');
+```
+
+Deve cair na asserção da gaveta antiga ocupada.
+
+**Calendário — `app/core/tests/test_smoke_resolver_portas.py:1047`.**
+
+Entregue:
+
+```javascript
+            return novo && novo !== calendario && novo.querySelector('#' + f.diaEspelho);
+```
+
+Mutante:
+
+```javascript
+            return novo && novo !== calendario;
+```
+
+Deve cair na asserção da repetição de janeiro.
+
+### Quedas de x_2 fora da cura
+
+As seis ocorrências abaixo apresentam divergência no formato do veredito do dublê CDP. A cópia já espera as quatro chaves mostradas no dado (`app/core/tests/test_smoke_feriado_encerramento.py:133-139`).
+
+- `test_MORDE_fetch_pendente_no_encerramento_proprio` — `('', 'pendente')`.
+- `test_MORDE_fetch_pendente_no_encerramento_proprio` — `('', 'quadro-tardio')`.
+- `test_MORDE_fetch_pendente_no_encerramento_proprio` — `('', 'erro-no-pipe')`.
+- `test_MORDE_fetch_pendente_no_encerramento_proprio` — `('/lista', 'pendente')`.
+- `test_MORDE_fetch_pendente_no_encerramento_proprio` — `('/lista', 'quadro-tardio')`.
+- `test_MORDE_fetch_pendente_no_encerramento_proprio` — `('/lista', 'erro-no-pipe')`.
+
+`test_troca_perde_resposta_com_outra_gaveta_aberta_e_pessoa_reabre` recebe a cura D-4, mas também simula uma desconexão HTTP deliberada. O motivo específico da queda em x_2 está **[nao verificado]** (`app/core/tests/test_smoke_resolver_portas.py:1083-1152`).
+
+Os testes de página de x_2 examinados usam `renderiza`. Inclusive R8 e o smoke do feriado (`app/core/tests/test_smoke_veredito_encerra.py:260`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:559`). Quantidade efetivamente recuperada das 103 quedas **[nao verificado]**.
+
+### Conferência da entrega
+
+Alterações restritas aos cinco arquivos autorizados. AST dos quatro Python e `git diff --check` passaram. Suite, navegador, mutantes e sintaxe JavaScript **[nao verificado]**. [nao verificado]
+
+LEI-AKITA: origem=app/core/tests/test_smoke_chromium.py:88 e app/templates/ponto/partials/_troca_de_plantao.html:24, testemunha=app/core/views.py:16 e app/core/tests/vendor/htmx-1.9.10.min.js:1, RED=test_smoke_chromium.py:257-279 e test_o10d_troca_no_navegador.py:151-164, quem-mais-le=66 arquivos de teste e navegador_com_portas.py:133, juizes novos=0, padrao=Single Source of Truth.
+
+## 27/12 03:46 · sessao 1649fb739fc0 · - · - · origem=Ronald (tmux)
+
+**c) Custo por linha.** X₂, primeira execução, somando exclusivamente etapas independentes que produzem o detalhe escolhido:
+
+| Modo | Etapas | Tempo | Consultas | Linhas SQL |
+|---|---|---:|---:|---:|
+| Sem filtro | Dia + caso | 0,2096 s | 18 | 2.015 |
+| HE | Dia + calendário + caso | 0,2307 s | 36 | 1.552 |
+| Batida | Dia + caso | 0,1897 s | 46 | 956 |
+
+O custo marginal real, incluindo escrita, eventual extensão a vários dias e exclusão dos textos e permissões, permanece [nao verificado]. `app/chamados/services/resolver.py:225-250`, `app/chamados/services/resolver_he.py:20-38,63-89`.
+
+O pico de 193 avisos/min concede 0,233 s/aviso com o prazo de 45 s do consumidor existente. Para uma linha/aviso, os três custos consomem respectivamente 40,45, 44,53 e 36,61 s. Com duas linhas/aviso, todos excedem 45 s. Se o consumidor ocupar os 30 s registrados na grade, restam aproximadamente 0,078 s por aviso. Fanout, custo existente sob pico e escrita [nao verificado]. `app/chamados/reconciliador.py:1544,1654-1740`, `app/config/crons.py:446`, `app/config/crons_duracao.json:15`, X₂.
+
+Curar primeiro HE, que enriquece a competência inteira antes de filtrar a pessoa, 0,942–1,447 s e 922 consultas. Compartilhar o recorte antecipado já utilizado no calendário. `app/ponto/services/gestao_he.py:61,234,428-435`, `app/chamados/services/resolver_he.py:29-32`. Essa cura toca `ponto/`, também beneficia os atos em lote `app/ponto/views.py:600,671,817,966`. Requer aval próprio conforme X₃(6).
+
+Também examinar os créditos, 0,567–0,587 s, `app/chamados/services/raiox.py:65-176`, e a carga histórica, 0,063–0,146 s, `app/ponto/turnos.py:3131-3247`. O primeiro atende Central, navbar e Copiloto, o segundo calendário e PDF. `app/chamados/services/painel.py:230`, `app/core/context_processors.py:90`, `app/api/views_mensageria.py:408`, `app/colaboradores/services/calendario.py:455`, `app/relatorios/pdf_espelho.py:264`.
+
+**e) Orçamento de abertura.** X₂ fornece medianas atuais de 2,1401 s, 1,9559 s e 2,1351 s. Com 100 ms reservados para leitura indexada, os custos observados de resposta, caso, calendário HE, próprio da view e render dão aproximadamente 0,332 s, 0,290 s e 0,370 s. Reserva adicional de 150 ms implica orçamento de 0,48 s, 0,44 s e 0,52 s. A matriz e o p95 de abertura continuam [nao verificado]. O espelho externo HTMX precisa de medida separada. `app/templates/chamados/partials/_resolver_pessoa.html:154-158`.
+
+Orçamento de 2 KiB de JSON e 0,5 KiB de colunas por linha implica aproximadamente 112 MiB lógicos em 46 mil casos. Faixa de 1–4 KiB JSON implica 67–202 MiB. Medir tamanho real, TOAST e índices no sintético [nao verificado].
+
+A HE apresenta dias decididos no calendário, embora não sejam casos pendentes da lista. Conservar leitura contextual desses dias, sem repetir calendários inteiros nas linhas pendentes. `app/chamados/services/resolver_he.py:44-54`, `app/ponto/services/gestao_he.py:355-371`, `app/chamados/services/resolver.py:68-76`.
+
+Até duas voltas por fatia, após primeira verificação. X₃. Nenhum arquivo alterado.
+
+## 27/12 03:46 · sessao c42ae17db399 · - · - · origem=Ronald (tmux)
+
+A gaveta inteira foi mapeada e encaminhada ao responsável pela consolidação, com referências e os atos adicionais.
+
+Achados estruturais:
+
+- A HE permite abrir dias decididos que já saíram da lista. O calendário também depende da existência de pendências na competência. `app/chamados/services/resolver_he.py:20-54`
+- O espelho semanal ou da competência é carregado em requisição própria. Seu custo não está discriminado no x_2. `app/templates/chamados/partials/_resolver_pessoa.html:154-162`
+- A proposta de escala depende de uma janela móvel e da decisão de recusar. O código prevê somente uma dica para apresentação, com recálculo na decisão. `app/escala/services/propositor.py:382-416,693-721`
+- Foram identificados atos adicionais relacionados a notas, proposta recusada, alertas GPS obsoletos, parâmetros de HE, régua de confiança e catálogo de ausência. `app/chamados/services/nota.py:75-113`, `app/escala/services/propositor.py:705`, `app/ponto/management/commands/reconciliar_alertas_geofence.py:52`, `app/colaboradores/models.py:82`, `app/escala/regua_defesa.py:645`, `app/ponto/services/ausencia.py:2027`
+
+Nenhum arquivo foi alterado.
+
+## 27/12 03:46 · sessao 2a6b5b5f06ef · - · - · origem=Ronald (tmux)
+
+**b) Restrições da matriz**
+
+- Permissões avaliadas na leitura, incluindo acesso à Resolver, visualização e autorização de HE, aprovação de exceção, documentos e decisão de ausência, edição de escala, troca de plantão, cobrança e departamento. Referências: `app/chamados/views_resolver.py:38,220-227`, `app/chamados/views.py:846-858`, `app/chamados/services/resolver_caso.py:157-189,202-229,286-291`.
+- Guardar datas de abertura, resposta, silêncio, fato, competência e limites de ausência. Calcular idade, vencimento e extensão de ausência indeterminada na leitura. `app/chamados/services/verbos.py:30-57`, `app/chamados/juizes.py:936-976`, `app/chamados/services/resolver_caso.py:161-172`.
+- Ausência: somente tipo, dias, situação e presença de documento. A descrição do chamado pode conter a própria descrição médica da ausência. `app/ponto/services/ausencia.py:984-999`. Excluir URL, formato do arquivo, horários parciais e texto livre. `app/chamados/services/resolver_caso.py:157-189`.
+- Outros campos que podem reproduzir texto livre: `resposta`, `assunto`, `titulo`, `descricao`, `motivo_anuencia`, `fala`, `conversa`, `pergunta`, `aviso`, `evidencia`, `proposta.evidencia_texto`, rótulos de ações e contexto integral. `app/chamados/services/resolver.py:152-166,236-247`, `app/chamados/services/resolver_caso.py:77-98,206-279`, `app/templates/chamados/partials/_resolver_pessoa.html:59-121`.
+- Respostas por PK de `PerguntaDisputa`, data e referência do chamado de destino ou pai, lendo decisões vigentes em lote. Conversa por `FollowupChamado`. `app/chamados/services/fio.py:98-119`, `app/chamados/services/resolver.py:147-166`, `app/chamados/services/apresentacao_resposta.py:16-53`, `app/chamados/models.py:1887-1894`. A medida x₂ registra 49 ms/2 consultas sem filtro, 1 ms/0 HE, 57,3 ms/2 Batida. Custo isolado das referências [nao verificado].
+
+**d) Antecipação**
+
+A tela identifica a próxima pessoa, nomeia o botão e avança após decisão. O GET começa na abertura. `app/templates/chamados/partials/_js_resolver.html:99-159,245-280,455-470`, `app/templates/core/_drawer_generico.html:13-45`.
+
+Antecipar o miolo pode ocultar a latência durante a decisão, mas uma abertura desperdiçada custa atualmente 993–1.042 consultas e aproximadamente 1,8–2,58 s (x₂). Recomendo antecipar somente após adoção da matriz, validando filtros, versão, permissões, pendências e resposta atual no avanço [nao verificado]. O espelho da competência ou semana já tem GET independente, cujo tempo está fora da medição fornecida. `app/templates/chamados/partials/_resolver_pessoa.html:155-158`.
 
 ## 27/12 03:44 · sessao 50d97fa1699b · GESTAO-DE-CAMPO-PAGINA-UNICA · verificador · origem=Code
 
@@ -924,784 +1400,4 @@ Os trechos de origem abaixo pertencem aos arquivos entregues. Morte efetiva dos 
 
 LEI-AKITA: origem=app/templates/chamados/partials/_js_resolver.html:100, testemunha=app/chamados/views_resolver.py:277 + primeiro enriquecido em :306, RED=app/core/tests/test_smoke_resolver_lista.py:65, quem-mais-le=lista + gaveta + barra compartilhada, juizes novos=0, padrao=Single Writer Principle (app/docs/GLOSSARIO.md:12).
 
-## 27/12 02:26 · sessao 272637039199 · SMOKE-NAVEGADOR-NAO-FECHA · construtor · origem=Code
-
-RESUMO: achado | proximo: Code conferir RED-CERTO e verificador decidir sobre o selo fora da fatia | onde: app/core/tests/test_smoke_feriado_encerramento.py:137
-
-**Achado:** esse selo compara o resultado integral com `{'pronto': True, 'motivo': None}`. Os dois campos exigidos por C-2 e C-4 alteram essa igualdade. O selo está fora dos ARQUIVOS autorizados. A queda é prevista pela leitura, sem execução. `app/core/tests/smoke_feriado_chromium.js:56`
-
-### Decisões construídas
-
-- **C-1:** coleta de console, exceções e erros de Log pelo CDP. `app/core/tests/smoke_feriado_chromium.js:185` — E1, E2, E3 e E4.
-- **C-2:** ambos os leitores consomem `errosConsole` do resultado. `app/core/tests/test_smoke_chromium.py:149`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:570` — E1 e E6.
-- **C-3:** formatação com origem, argumentos e localização disponível. `app/core/tests/smoke_feriado_chromium.js:88` — E1 e E2.
-- **C-4:** classificação por origem de rede, URL e código de falha. `app/core/tests/smoke_feriado_chromium.js:102` — E4, E6 e R11.
-- **C-5:** acumulação durante toda a sessão, preservando ocorrências repetidas. `app/core/tests/smoke_feriado_chromium.js:36`, `:176` — R6, R9 e R11.
-- **C-6:** a sonda do feriado registra o motivo. A asserção consome a lista do protocolo uma única vez. `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:43`, `:579` — E6.
-- **C-7:** R6 e R9 recebem eventos CDP do dublê. `app/core/tests/test_smoke_veredito_encerra.py:39`, `:92`, `:98`.
-
-### Canais do protocolo
-
-A conferência documental ficou pendente devido à proibição de rede. A documentação CDP não foi localizada na cópia.
-
-| Canal | Contrato implementado | Referência para conferência |
-|---|---|---|
-| `Runtime.consoleAPICalled` | Chamadas da API console com seus argumentos | [Runtime.consoleAPICalled](https://chromedevtools.github.io/devtools-protocol/tot/Runtime/#event-consoleAPICalled) |
-| `Runtime.exceptionThrown` | Exceções JavaScript, incluindo rejeições de promessas | [Runtime.exceptionThrown](https://chromedevtools.github.io/devtools-protocol/tot/Runtime/#event-exceptionThrown) |
-| `Log.entryAdded` | Entradas de log do navegador, incluindo falhas de recursos | [Log.entryAdded](https://chromedevtools.github.io/devtools-protocol/tot/Log/#event-entryAdded) |
-
-A ausência de duplicação entre esses canais permanece **[nao verificado]** no navegador real.
-
-### RED esperado na BASE
-
-| RED | Motivo previsto | Selo |
-|---|---|---|
-| E1 | Lista vazia, apesar do `console.error` | `test_smoke_chromium.py:242` |
-| E2 | Lista vazia, apesar das duas exceções | `test_smoke_chromium.py:248` |
-| E3 | Controle negativo integrado ao RED de E1–E4 | `test_smoke_chromium.py:254` |
-| E4 | Ausência do erro local e do campo de recursos bloqueados | `test_smoke_chromium.py:256` |
-| E5 | O filtro antigo não consome os eventos CDP do dublê | `test_smoke_veredito_encerra.py:206`, `:217`, `:234` |
-| E6 | `_mede` não devolve o erro registrado pela página | `test_smoke_clique_feriado_vira_trabalho.py:615` |
-
-Execução dos REDs **[nao verificado]**.
-
-### Mutantes para o Code
-
-**C-1 — apagar a captura de `console.error`.** `smoke_feriado_chromium.js:185`
-
-```diff
--  if (method === 'Runtime.consoleAPICalled' && ['error', 'assert'].includes(params.type)) {
-+  if (method === 'Runtime.consoleAPICalled' && params.type === 'assert') {
-```
-
-Mutantes adicionais independentes, nas linhas 189 e 294.
-
-```diff
--  if (method === 'Runtime.exceptionThrown') {
-+  if (false) {
-```
-
-```diff
--  await comando('Log.enable', {}, sessionId);
-+  // Log desativado pelo mutante.
-```
-
-**C-1/E3 — aceitar mensagens informativas.** `smoke_feriado_chromium.js:185`
-
-```diff
--  if (method === 'Runtime.consoleAPICalled' && ['error', 'assert'].includes(params.type)) {
-+  if (method === 'Runtime.consoleAPICalled') {
-```
-
-**C-2 — restaurar a leitura antiga.** `test_smoke_chromium.py:149`
-
-```diff
--    return resultado['veredito'], resultado['errosConsole']
-+    return resultado['veredito'], [l for l in p.stderr.splitlines() if ':ERROR:CONSOLE' in l]
-```
-
-**C-3 — perder os argumentos seguintes.** `smoke_feriado_chromium.js:186`
-
-```diff
--    errosConsole.push(linhaErro('console', params.args.map(argumentoConsole).join(' '), [nao verificado]
-+    errosConsole.push(linhaErro('console', argumentoConsole(params.args[0]), [nao verificado]
-```
-
-**C-4 — perder a separação dos recursos bloqueados.** `smoke_feriado_chromium.js:196`
-
-```diff
--    const destino = recursoBloqueado(entry) ? recursosBloqueados : errosConsole;
-+    const destino = errosConsole;
-```
-
-**C-5 — descartar eventos durante a observação.** `smoke_feriado_chromium.js:176`
-
-```diff
--    if (method && sessionId === sessao) recebeEvento(method, params);
-+    if (method && sessionId === sessao && !assentando) recebeEvento(method, params);
-```
-
-**C-5 — apagar ocorrências do documento anterior.** `smoke_feriado_chromium.js:208`
-
-```diff
-   if (method === 'Page.frameNavigated' && !params.frame.parentId) {
-+    errosConsole.length = 0;
-```
-
-**C-5 — deduplicar ocorrências legítimas.** `smoke_feriado_chromium.js:56`
-
-```diff
--  veredito = {...veredito, errosConsole, recursosBloqueados};
-+  veredito = {...veredito, errosConsole: [...new Set(errosConsole)], recursosBloqueados};
-```
-
-**C-6 — voltar a contar a lista duas vezes.** `test_smoke_clique_feriado_vira_trabalho.py:579`
-
-```diff
--        self.assertEqual(erros, [], 'Erro de console durante o smoke')
-+        self.assertEqual([*erros, *medidas['errosConsole']], [], 'Erro de console durante o smoke')
-```
-
-**C-7 — devolver o erro tardio ao stderr.** `test_smoke_veredito_encerra.py:92`
-
-```diff
--        setTimeout(() => erroConsole(inicial.executionContextId, 'erro depois do veredito', 'file:///pagina.html'), 1000);
-+        setTimeout(() => fs.writeSync(2, '[DUBLE:ERROR:CONSOLE] erro depois do veredito\n'), 1000);
-```
-
-### Entrega
-
-Duas novas aberturas reais previstas pelos testes, uma compartilhada por E1–E4 e outra por E6. `test_smoke_chromium.py:215`, `test_smoke_clique_feriado_vira_trabalho.py:615` [nao verificado]
-
-Os cinco arquivos autorizados foram editados. Validação estática Python e `git diff --check` concluídos. Sintaxe JavaScript, suite e mutantes **[nao verificado]**. [nao verificado]
-
-LEI-AKITA: origem=CDP (`app/core/tests/smoke_feriado_chromium.js:182`), testemunha=resultado do driver (`:56`), RED=E1–E6 e R11, quem-mais-le=abre_por_veredito e _mede, juizes novos=0, padrao=n/a (instrumento).
-
-## 27/12 02:23 · sessao 336e6e7673c4 · PECA-E-PISTA-1312-2100 · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 4 | commit 29befa30ca25cbf9b58ac0a028cf0c37cca833aa | proximo: suite inteira e bateria de selos de host | onde: CLAUDE.md:150-154
-
-Os seis arquivos conferem com os hashes de conteúdo do diff x_4. O commit e a base Git são [nao verificado], pois a cópia não contém `.git`. [nao verificado]
-
-## 1. Fidelidade das quatro regras
-
-| Regra | Laudo | Onde mora |
-|---|---|---|
-| Peça padrão | Conforme. O item (7) preserva o alcance e a obrigação de adotar a peça existente. | `CLAUDE.md:288-289` |
-| Inteira de pre-opus | Conforme. Preserva a condição de pista cheia e exige os dois verdes da mesma volta. | `.claude/skills/suite-e-pistas/SKILL.md:28` |
-| Fila livre | Conforme, incluindo as precedências e reservas aprovadas em x_3. | `.claude/skills/fila-e-dossie/SKILL.md:30` |
-| Cancelamento | Conforme. Preserva a identidade da volta e acrescenta o host do aceite. | `.claude/skills/paradas-e-avais/SKILL.md:53` |
-
-As quatro regras estão nos arquivos determinados pela tabela `ONDE MORA CADA BLOCO`. Não identifiquei ampliação ou redução textual indevida. `CLAUDE.md:105,113-116`
-
-## 2. Compatibilidade com as regras vivas
-
-Há sobreposições, resolvidas pelo alcance específico das novas regras.
-
-- **Regra 1.** A L-123 exige nomear o padrão realizado pela cura. A pergunta (7) exige verificar se existe uma peça de mercado que possa ser adotada. São obrigações distintas. `app/docs/LEIS.md:146`, `CLAUDE.md:288-289`
-- **Regra 2.** A VOLTA DO MEIO já exige recorte antes do verificador e da inteira. A nova regra condiciona também o despacho da inteira ao verificador verde quando as duas pistas estão cheias. `CLAUDE.md:150-154`, `.claude/skills/suite-e-pistas/SKILL.md:28`
-- **Regra 3.** VAGA-NUNCA-OCIOSA manda puxar obra pronta na hora, e CODEX-ASSUME manda preencher as vagas livres. A ressalva local para pista cheia permite cumprir essas regras com entrada e dossiê. `.claude/skills/fila-e-dossie/SKILL.md:16-24,30`
-- **Regra 4.** A autorização anterior já dizia “cancelar job na fila ou rodando de VOLTA SUPERADA da mesma obra”. O complemento torna obrigatório o ato imediato. Ambas estão na mesma linha. `.claude/skills/paradas-e-avais/SKILL.md:53`
-
-O corte posterior manda expressamente seguir a PECA-E-PISTA como está, respeitando as reservas da ORDEM VIVA. `app/docs/CORTES.md:967,1007-1008`
-
-## 3. ENTRADA-DE-OBRA
-
-Conforme o diff x_4, os itens (1) a (6) permanecem letra por letra. O fechamento foi deslocado para depois do item (7). Os hashes das duas linhas deslocadas continuam presentes nas referências. `CLAUDE.md:260-291`, `bin/tests/claude_md_linhas.ref:55,628`
-
-As remissões por número continuam corretas. Existe uma remissão histórica a `CLAUDE.md:233` que já estava desatualizada antes deste diff. `CLAUDE.md:251,263,281,284`, `app/docs/CORTES.md:991`
-
-## 4. Significado de pista cheia
-
-**Fila 1 — A medida de ocupação precisa ser conciliada com a PISTA-PESO.**
-
-Os dois textos usam exatamente a mesma condição. Uma pista fora do ar não conta como ocupada, conforme a decisão registrada. `app/docs/RELATO.md:11357`, `.claude/skills/suite-e-pistas/SKILL.md:28`, `.claude/skills/fila-e-dossie/SKILL.md:30`
-
-Hoje coexistem duas medidas:
-
-- `bin/suite.sh` consulta `ping` e `estado` de cada host. Considera haver vaga quando `rodando + fila < 2`. `bin/suite.sh:496-516`
-- O servidor da pista admite jobs pela soma dos pesos em relação aos núcleos disponíveis. Seu `ping` publica `nucleos`, `peso_voo` e `peso_fila`. `bin/pista.sh:85-101,178-185,309-315`
-
-A PISTA-PESO foi registrada como instalada nas duas pistas em 24/12. `app/docs/CORTES.md:449,938`
-
-Uma pista de dez núcleos com uma inteira de peso oito não comporta outra inteira de peso oito, embora o estimador antigo indique vaga. A interpretação registrada em 13/12 precisa ser atualizada para esse caso.
-
-As consultas existentes são `ssh pista3 ping`, `ssh pista3 estado`, `ssh pista ping` e `ssh pista estado`. `bin/suite.sh:394,501-505,553`
-
-O estado efetivo das pistas é [nao verificado].
-
-## 5. Cancelamento
-
-O comando `ssh <host-do-aceite> cancela <id>` atua sobre um pedido identificado individualmente.
-
-- O aceite fornece host, ID e SHA. `bin/suite.sh:670-678`
-- O servidor procura o ID exato. `bin/pista.sh:77-82,326-327`
-- O cancelamento grava no diretório daquele pedido e, se estiver rodando, tenta matar apenas o container `pista_<id>`. `bin/pista.sh:254-273`
-
-O comando não autentica a pertença do ID à obra. Cabe à sessão retirar o host e o ID do aceite da volta superada. Um `kill` sem confirmação conserva a reserva. `bin/pista.sh:257,269-273`
-
-A primeira aplicação registrada cancelou o job `1213202749_4a743f01`, com rc 0, quando ainda estava na fila. `app/docs/RELATO.md:11340`
-
-## 6. Listas de referência
-
-**Conforme.** Recalculei os hashes das seis linhas afetadas, segundo a normalização do selo.
-
-| Linha | Hash novo, abreviado |
-|---|---|
-| `CLAUDE.md:288` | `e106def1` |
-| `CLAUDE.md:289` | `d049f0b0` |
-| `suite-e-pistas/SKILL.md:28` | `94f6be4f` |
-| `fila-e-dossie/SKILL.md:30` | `8f25dc9f` |
-| `paradas-e-avais/SKILL.md:53` | `95c7bb53` |
-
-Correspondem às cinco inclusões em `bin/tests/claude_md_linhas.ref:537,555,557,787,855`.
-
-A única retirada, `169efc1b`, corresponde exatamente à redação anterior da linha de cancelamento. A lista de nomes ganhou somente `PECA-E-PISTA-1312-2100`. `bin/tests/claude_md_regras.ref:153`
-
-Nenhuma regra antiga foi retirada pelo diff apresentado. O procedimento de atualização corresponde ao especificado pelo selo. `bin/tests/test_claude_md_regras_preservadas.sh:118-138,149-150`
-
-## 7. Escritores e leitores
-
-| Componente | Papel | Referência |
-|---|---|---|
-| Codex construtor | Escreve CLAUDE.md e skills pelo rito da pétrea. | `CLAUDE.md:350-355` |
-| Wrapper | Transporta CLAUDE.md e aplica as guardas de escrita e classificação da pétrea. | `bin/codex_pergunta.sh:274-307,345-358` |
-| Selo de preservação | Compõe CLAUDE.md e skills, lê os nomes e hashes, regenera a referência de linhas. | `bin/tests/test_claude_md_regras_preservadas.sh:54-68,93-96,122-138` |
-| Hook Stop | Lê BACKLOG e identifica o topo da ORDEM VIVA. | `bin/hook_stop_fila1.py:227-242,266` |
-| Disjuntor | Controla agentes, espera, polling e gravação do recibo de conferência. | `bin/disjuntor.py:3686-3738,4167,4290` |
-| Gerador do ESTADO | Lê os medidores de raias e interrupções, compondo o documento publicado. | `bin/gerar_estado.py:195-218,398`, `bin/relato.sh:53` |
-
-Os selos examinados procuram títulos, comandos, cláusulas específicas ou hashes. Nenhum dos leitores examinados depende da posição antiga de “Passou pelas perguntas = obra”. `bin/tests/test_suite_sh.sh:20-35`, `bin/tests/test_agente_no_modelo.sh:357-369`, `bin/tests/test_teto_construtores_fonte_unica.sh:15-19`, `bin/tests/test_segredo_fora_do_argv.sh:34-40`
-
-**Fila 2 — Aplicação da regra 2 nas cadeias automáticas.** A ACORDA pode despachar uma inteira já armada assim que o passo anterior ficar verde, sem verificar a ocupação das pistas ou a conclusão do verificador. A sessão precisa evitar armar essa sequência incompatível com a nova condição. O wrapper permite escolher a ordem das etapas. `bin/acorda.py:85-102`, `bin/codex_pergunta.sh:637-644`
-
-O anexo x_5 informa 12 selos verdes e quatro defeitos plantados corretamente recusados. Execução independente e bateria integral [nao verificado].
-
-## 8. Completude do aval
-
-**Fila 3 — Completar a descrição dos três baldes no BACKLOG.** A linha existente registra três baldes com horas, mas não nomeia “troca por padrão”, “necessário” e “morto”. Além disso, a condição de realizar a leitura depois do pouso da PAR-PELO-TURNO ficou pendente, pois a candidata foi encerrada sem pouso. `app/docs/BACKLOG.md:3406,2198`
-
-**Fila 4 — Completar as provas de aplicação.** As primeiras aplicações das regras 3 e 4 estão registradas no RELATO. `app/docs/RELATO.md:11424,11340`
-
-Primeiras aplicações das regras 1 e 2, contrato de instrumento de cinco linhas e recibo gravado pelo disjuntor [nao verificado]. São exigências de conclusão documentadas em `app/docs/BACKLOG.md:3406`, `app/docs/PISTA.md:174-179` e `CLAUDE.md:239-242`.
-
-**Conclusão:** nenhuma das quatro redações constitui bloqueio identificado. Restam as quatro observações de fila acima, a suite inteira, a bateria integral de host e, posteriormente, o rito de leitura final da pétrea. `CLAUDE.md:150-154,354-357` [nao verificado]
-
-## 27/12 02:15 · sessao 684b92d874a9 · FOLHA-GESTAO-ETAPA-2 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar RED-CERTO, mutantes e suite na pista | onde: app/folha/tests/test_gestao_folha.py:804
-
-## Entrega A2.1
-
-Construção realizada sobre `fa27ee84a1fef8bd6ac988d5b12d2aa2bcd993ab`, nos nove arquivos autorizados. Sintaxe Python conferida por AST e `git diff --check` limpo. Certificação funcional [nao verificado].
-
-## Decisões implementadas
-
-| Decisão | Implementação | Teste | [nao verificado]
-|---|---|---|
-| D1 | Recorte compartilhado — `app/folha/views_gestao.py:142` | R2, R8, R9 |
-| D2 | Coluna Escala — `app/templates/folha/_gestao_lista.html:25` | R1 |
-| D3 | Raio-X integral — `app/folha/views_gestao.py:171` | R2 |
-| D4 | Legenda da autoridade — `app/folha/retrato_folha.py:1341` | R3 |
-| D5 | Quadro Dias e seleção cumulativa — `app/folha/retrato_folha.py:1102` | R4, R5 |
-| D6 | Saldo do período — `app/folha/retrato_folha.py:1528` | R5 |
-| D7 | Quatro horas gravadas, consultadas na expansão — `app/folha/views_gestao.py:97` | R6, R7 |
-| D8 | Vocabulário do PDF por origem — `app/folha/views_retrato.py:438` | R8 |
-| D9 | PDF integral e auditável — `app/folha/views_retrato.py:505` | R8, R12 da A1 |
-| D10 | Quebra opcional da barra — `app/templates/core/_barra_gestao.html:63` | R10 |
-| D11 | Sete colunas e horas no detalhe — `app/templates/folha/_gestao_lista.html:10` | R10 |
-| D12 | Componentes existentes de LED, legenda e gaveta — `app/templates/folha/_gestao_barra.html:8` | R3, R10 |
-| D13 | Paginação anterior à projeção e consulta mensal dirigida — `app/folha/views_gestao.py:83` | R9 |
-| D14 | Atalhos operacionais da A1 — `app/folha/views_gestao.py:128` | R9 |
-
-## RED e mutantes
-
-Motivos esperados de falha por leitura da BASE. Execução e morte efetiva dos mutantes [nao verificado].
-
-| RED | Falha esperada na BASE | Mutante a executar |
-|---|---|---|
-| [R1](app/folha/tests/test_gestao_folha.py:804) | Escala dentro de Posto | Escolher vínculo antigo ou inativo. Consultar escala individualmente. |
-| [R2](app/folha/tests/test_gestao_folha.py:824) | Ausência do botão Raio-X | Omitir saldo do endereço ou limitar aos IDs da página. |
-| [R3](app/folha/tests/test_gestao_folha.py:853) | Legenda ausente | Fixar cores no template ou retirar legenda do parcial. |
-| [R4](app/folha/tests/test_gestao_folha.py:878) | Quadro Dias ausente | Contar datas, incluir Entram e Rescisão ou atribuir um dia ao bloqueado sem dias conhecidos. |
-| [R5](app/folha/tests/test_gestao_folha.py:900) | Saldo direto sem pílula | Exigir balde bloqueado, ignorar período ou limpar os outros filtros. |
-| [R6](app/folha/tests/test_gestao_folha.py:940) | Horas ausentes | Trocar pessoa, competência ou substituir o mensal por soma dos dias. |
-| [R7](app/folha/tests/test_gestao_folha.py:956) | Apto sem expansão e horas ausentes | Transformar ausência em zero ou ler mensal antes de verificar pertencimento. |
-| [R8](app/folha/tests/test_retrato_pdf.py:355) | PDF sem origem e com vocabulário antigo | Aplicar palavras novas globalmente, ampliar Folga para Escala ou limitar o PDF à página. |
-| [R9](app/folha/tests/test_gestao_folha.py:973) | Ausência da consulta mensal individual | Carregar mensais da página, consultar escalas individualmente ou calcular Raio-X na abertura. |
-| [R10](app/folha/tests/test_smoke_gestao_folha.py:619) | Coluna, legenda, Dias e Raio-X ausentes | Retirar quebra, aumentar largura mínima ou esconder Escala. |
-
-## Custo
-
-Conta estática prevista pelo contrato, com `Q = 5 + 2C + S + P`. A consulta adicional está em `app/folha/views_gestao.py:97`.
-
-| Estado | BASE 1 | BASE 50 | A2.1 1 | A2.1 50 |
-|---|---:|---:|---:|---:|
-| Fechada | Q | Q | Q | Q |
-| Motivo aberto | Q | Q | Q | Q |
-| Pessoa aberta | Q | Q | Q+1 | Q+1 |
-
-SQL efetivo e tempos nas duas modalidades de empresa, documento e parcial [nao verificado]. Instrumentados em `app/folha/tests/test_gestao_folha.py:973`.
-
-## Geometria
-
-| Casca | Largura | Medida |
-|---|---:|---|
-| base.html | 1366 | [nao verificado] |
-| base.html | 1920 | [nao verificado] |
-| base_app.html | 1366 | [nao verificado] |
-| base_app.html | 1920 | [nao verificado] |
-| Ambas | 500, Atalhos | [nao verificado] |
-
-Sondas em `app/folha/tests/test_smoke_gestao_folha.py:299`, `:619` e `:665`.
-
-Impacto declarado no aval de 25/12 de 581 colaboradores, zero minutos e nenhuma competência com dinheiro alterado — `app/docs/CORTES.md:2214`. Confirmação empírica [nao verificado].
-
-**LEI-AKITA:** origem=RetratoFolha e FechamentoMensal gravados, testemunha=app/folha/views_gestao.py:97 e app/folha/views_retrato.py:132, RED=app/folha/tests/test_gestao_folha.py:804, quem-mais-le=Fechamento/PDF/Raio-X, juizes novos=0, padrao=CQRS e fonte unica.
-
-Pendente a certificação pelo Code e Opus final, conforme `CLAUDE.md:175`.
-
-## 27/12 02:12 · sessao a002df4a6e70 · SMOKE-NAVEGADOR-NAO-FECHA · censo · origem=Code
-
-RESUMO: achado | perguntas de lei 0 | proximo: construir lote 2A e seguir por app | onde: app/core/tests/test_smoke_chromium.py:120
-
-## Censo fechado
-
-As **31 portas de x_2 continuam presentes**, com os mesmos orçamentos virtuais. São 20 em core, 3 em chamados, 3 em escala, 4 em pautas e 1 em ponto. A porta comum já está disponível em `app/core/tests/test_smoke_chromium.py:120-149`. Os 31 lançamentos estão discriminados nos pedidos abaixo.
-
-Convenção dos pedidos:
-
-- **DIRETA** — o resultado termina no próprio evento ou a primeira escrita já é definitiva.
-- **PENDENTE** — existe texto provisório antes da conclusão. A sonda precisa sinalizar expressamente quando terminou.
-- **AGREGAR** — a porta comum devolve um nó, e o leitor atual precisa de várias medidas. A própria sonda deve reuni-las num veredito terminal.
-
-A distinção decorre do protocolo em `app/core/tests/smoke_feriado_chromium.js:67-92,260-274`.
-
-## Pedidos de construtor
-
-<<<BRIEF 2A-CORE-CLIQUES-SINCRONOS
-
-PAPEL: construir  
-OBRA: SMOKE-NAVEGADOR-NAO-FECHA, lote 2A  
-BASE: @H@. COPIA: @W@  
-APETITE: uma passada neste sublote, dentro da única fatia de x_1.
-
-ARQUIVOS: app/core/tests/test_smoke_clique_comunicado_confirmar.py, app/core/tests/test_smoke_clique_comunicado_criar.py, app/core/tests/test_smoke_clique_comunicado_encerrar.py, app/core/tests/test_smoke_clique_console_sininho.py, app/core/tests/test_smoke_clique_criar_setor_ad.py, app/core/tests/test_smoke_clique_criar_usuario_ad.py, app/core/tests/test_smoke_clique_feriado_form.py, app/core/tests/test_smoke_clique_grupo_criar.py, app/core/tests/test_smoke_clique_grupo_salvar.py, app/core/tests/test_smoke_clique_sindicato_p5h.py, app/core/tests/test_smoke_clique_vincular_setor_usuario.py
-
-CASO-DE-ORIGEM:
-
-- A sonda já capturou o gesto e o processo fica vivo. A leitura deve terminar pela porta de veredito existente. `app/core/tests/test_smoke_chromium.py:120-149`.
-
-decisoes:
-
-- Migrar as onze funções para `abre_por_veredito(caminho, id_veredito=VEREDITO, cenario=..., observacao_ms=0)`. Preservar o prazo, as montagens, os POSTs reais reenviados pelo Client e a decodificação existente. `app/core/tests/test_smoke_chromium.py:120-149`.
-- As onze sondas escrevem mais de uma vez, mas completam a captura síncrona do gesto no evento de load. As Promises devolvidas pelos stubs de fetch são posteriores à captura do pedido. Conservar essa captura. `app/core/tests/test_smoke_clique_criar_setor_ad.py:43-63`, `app/templates/core/config/usuarios_ad.html:288-333`.
-- Os onze leitores extraem somente o texto do nó final do DOM. Nenhum cobra console tardio. Todos os helpers admitem `None` se o nó estiver ausente, mas os testes cobram um veredito presente ou um texto negativo determinado. O desaparecimento do nó depois da publicação continua sendo tratado pela porta comum. `app/core/tests/smoke_feriado_chromium.js:67-74`.
-
-leitores:
-
-- `app/core/tests/test_smoke_clique_comunicado_confirmar.py:66` — `clica` — DIRETA, 4000 ms virtuais, quatro aberturas. Lê action, método e campos do submit, nas duas cascas e com dois comunicados. Mutante: perder `app=1`, reprovado em `:131-153`.
-- `app/core/tests/test_smoke_clique_comunicado_criar.py:65` — `clica` — DIRETA, 4000 ms, duas aberturas. Lê o formulário de publicação e o bloqueio por título vazio. Mutante: omitir o título capturado, `:99-119`.
-- `app/core/tests/test_smoke_clique_comunicado_encerrar.py:66` — `clica` — DIRETA, 4000 ms, duas aberturas. Lê o POST do comunicado escolhido e `SEM-BOTAO`. Mutante: selecionar a outra linha, `:101-123`.
-- `app/core/tests/test_smoke_clique_console_sininho.py:68` — `clica` — DIRETA, 4000 ms, duas aberturas. Lê título, corpo, CSRF e voltar. Mutante: perder voltar, `:108-132`.
-- `app/core/tests/test_smoke_clique_criar_setor_ad.py:69` — `clica` — DIRETA, 4000 ms, três aberturas. Lê empresa, competência, nome e URL. Mutante: escolher sempre a primeira empresa, `:126-140`.
-- `app/core/tests/test_smoke_clique_criar_usuario_ad.py:71` — `clica` — DIRETA, 4000 ms, quatro aberturas. Lê perfil, senha e demais campos. Mutante: postar sem perfil, `:124-151`.
-- `app/core/tests/test_smoke_clique_feriado_form.py:69` — `clica` — DIRETA, 4000 ms, três aberturas. Lê criação, edição e base legal. Mutante: omitir fonte, `:119-143`.
-- `app/core/tests/test_smoke_clique_grupo_criar.py:71` — `clica` — DIRETA, 4000 ms, duas aberturas. Lê nome e membro marcado. Mutante: perder membro, `:113-135`.
-- `app/core/tests/test_smoke_clique_grupo_salvar.py:77` — `clica` — DIRETA, 4000 ms, três aberturas. Lê nome, membros alterados e pré-marcados. Mutante: descartar membro pré-marcado, `:141-154`.
-- `app/core/tests/test_smoke_clique_sindicato_p5h.py:80` — `clica` — DIRETA, 4000 ms, duas aberturas. Lê o checkbox marcado/desmarcado. Mutante: sempre enviar `on`, `:139-168`.
-- `app/core/tests/test_smoke_clique_vincular_setor_usuario.py:64` — `clica` — DIRETA, 4000 ms, três aberturas. Lê o setor escolhido e impedimentos. Mutante: enviar setor vazio, `:108-128`.
-- Os orçamentos de 4000 ms constituem a janela antiga para o DOM após os cliques. A necessidade individual de quatro segundos virtuais não aparece nesses escritores. `app/core/tests/test_smoke_clique_comunicado_criar.py:39-79`, `app/core/tests/test_smoke_clique_vincular_setor_usuario.py:38-79`.
-
-escritores:
-
-- `app/core/tests/test_smoke_clique_comunicado_confirmar.py:44-60` — SEM-FORM, SEM-SUBMIT, SEM-BOTAO ou JSON no submit.
-- `app/core/tests/test_smoke_clique_comunicado_criar.py:39-59` — SEM-FORM, SEM-POST ou JSON no submit.
-- `app/core/tests/test_smoke_clique_comunicado_encerrar.py:39-60` — SEM-LINHA, SEM-BOTAO, SEM-POST ou JSON no submit.
-- `app/core/tests/test_smoke_clique_console_sininho.py:40-62` — SEM-FORM, SEM-POST ou JSON no submit.
-- `app/core/tests/test_smoke_clique_criar_setor_ad.py:40-63` — SEM-BOTAO, SEM-EMPRESA, SEM-POST ou JSON no fetch. A Promise propositalmente pendente impede reload. Preservá-la.
-- `app/core/tests/test_smoke_clique_criar_usuario_ad.py:40-65` — SEM-BOTAO, SEM-POST ou JSON no fetch.
-- `app/core/tests/test_smoke_clique_feriado_form.py:42-63` — SEM-FORM, SEM-POST ou JSON no submit.
-- `app/core/tests/test_smoke_clique_grupo_criar.py:42-65` — SEM-FORM, SEM-POST ou JSON no submit.
-- `app/core/tests/test_smoke_clique_grupo_salvar.py:44-71` — SEM-FORM, SEM-POST ou JSON no submit.
-- `app/core/tests/test_smoke_clique_sindicato_p5h.py:53-74` — SEM-CONTROLE, SEM-POST, SEM-BOTAO ou JSON no submit.
-- `app/core/tests/test_smoke_clique_vincular_setor_usuario.py:38-58` — SEM-FICHA, SEM-POST, SEM-BOTAO ou JSON no fetch.
-
-leis lidas:
-
-- Origem única, RED e contraprova. `CLAUDE.md:11-23`.
-- Prazo original de 120 s. `app/core/tests/smoke_processo.py:12`.
-- Protocolo terminal e observação configurável. `app/core/tests/test_smoke_chromium.py:120-149`.
-- Os testes de console tardio continuam com a observação padrão. `app/core/tests/test_smoke_veredito_encerra.py:187-192`.
-
-perguntas de lei: 0
-
-PROIBIDO: arquivo fora de ARQUIVOS; codigo de producao; afrouxar, pular ou apagar teste; mudar o que cada teste cobra; repetir abertura; aumentar prazo; except novo que engula erro; rodar suite ou navegador; py_compile e __pycache__; commit. [nao verificado]
-
-ENTREGA: uma linha por porta com arquivo:linha, o que mudou, o mutante que prova que o teste ainda morde e a contagem de aberturas. São 30 aberturas neste sublote pela contagem dos leitores acima. Execução e equivalência dos resultados aguardam a sessão. [nao verificado]
-
-BRIEF>>>
-
-<<<BRIEF 2B-CORE-CLIQUES-ASSINCRONOS-E-GEOMETRIA
-
-PAPEL: construir  
-OBRA: SMOKE-NAVEGADOR-NAO-FECHA, lote 2B  
-BASE: @H@. COPIA: @W@  
-APETITE: uma passada neste sublote.
-
-ARQUIVOS: app/core/tests/test_selo_popover_acao.py, app/core/tests/test_smoke_clique_excluir_feriado.py, app/core/tests/test_smoke_clique_ficha_setor_acao.py, app/core/tests/test_smoke_clique_ficha_usuario_acao.py, app/core/tests/test_smoke_clique_ia_perguntar.py, app/core/tests/test_smoke_clique_quadro_setores_api.py, app/core/tests/test_smoke_retratar_1366.py, app/core/tests/test_tela_do_colab_navegador_chromium.py, app/core/tests/test_volta_ao_contexto_chromium.py
-
-CASO-DE-ORIGEM:
-
-- Encerrar o navegador depois da medição completa, inclusive quando a sonda atravessa eventos, Promises, modais, frames ou vários painéis. `app/core/tests/smoke_feriado_chromium.js:87-92,260-274`.
-
-decisoes:
-
-- Usar `abre_por_veredito` com ID, cenário, dimensões e prazo originais. Depois da conclusão explícita das sondas, usar `observacao_ms=0`. Os leitores abaixo cobram a medida produzida pela própria sonda. `app/core/tests/test_smoke_chromium.py:120-149`.
-- Nas sondas com texto provisório marcar `data-smoke-pendente` antes de anexar o nó. Retirar a marca somente depois do último gesto, captura e etapa de observação necessários. Finalizar também os caminhos SEM-* legítimos. `app/core/tests/smoke_feriado_chromium.js:260-274`.
-- Uma Promise necessária que deixou de resolver deve continuar derrubando o teste. Não confundir conclusão negativa observada com ausência de medição. `app/core/tests/test_smoke_veredito_encerra.py:172-196`.
-- Priorizar os eventos já existentes. Quando a ausência de um efeito ou a expiração de um intervalo fizer parte da medida, conservar o checkpoint correspondente.
-
-leitores:
-
-- `app/core/tests/test_selo_popover_acao.py:156` — `_mede` — DIRETA, 3000 ms virtuais. Três aberturas. Geometria após `toggle`, dimensões 1366×768 e 1024×768. Exige medida presente. Mutante: componente ausente com painel cravado, `:174-199`.
-- `app/core/tests/test_smoke_clique_excluir_feriado.py:71` — `clica` — PENDENTE, 4000 ms. Três aberturas. Confirmação, cancelamento e ausência de botão. Lê JSON ou SEM-*. Mutante: cancelar e postar, `:128-134`.
-- `app/core/tests/test_smoke_clique_ficha_setor_acao.py:84` — `clica` — PENDENTE, 4000 ms. Seis aberturas. Renomear, ativar/desativar, excluir, cancelar. Mutante: cancelar e excluir, `:175-178`.
-- `app/core/tests/test_smoke_clique_ficha_usuario_acao.py:84` — `clica` — PENDENTE, 4000 ms. Seis aberturas. Dados, ativo e troca de senha. Mutante: cancelar e desativar, `:164-171`.
-- `app/core/tests/test_smoke_clique_ia_perguntar.py:134` — `sonda_no_chromium` — PENDENTE, 6000 ms. Quatro aberturas. Pedido, bolhas, Enter durante espera, conclusão com sucesso/erro e novo Enter. Mutante: destravar antes de concluir, `:203-222`.
-- `app/core/tests/test_smoke_clique_quadro_setores_api.py:72` — `clica` — PENDENTE, 4000 ms. Cinco aberturas. Montagem do quadro, concessão, revogação, ausência de setor inativo e trilha. Mutante: inverter valor do checkbox, `:130-145`.
-- `app/core/tests/test_smoke_retratar_1366.py:95` — `_abre` — DIRETA, 4000 ms. Duas aberturas. Lê todos os popovers percorridos, ações, bordas e scroll. Exige JSON. Mutante: retirar a marcação do painel de retratar, `:167-178`.
-- `app/core/tests/test_tela_do_colab_navegador_chromium.py:22` — `_rodar` — DIRETA, 2500 ms virtuais, prazo externo de **60 s**. Onze aberturas. Lê submit único, restauração, iframe recarregado, formulário sem script, conclusões de onboarding e quatro falhas recuperáveis. Mutante: manter botão desabilitado após recusa, `:395-412`.
-- `app/core/tests/test_volta_ao_contexto_chromium.py:13` — `test_envio_nativo_e_programatico_preservam_o_recorte_e_o_scroll` — DIRETA, 2500 ms, prazo externo de **60 s**. Uma abertura. Lê scroll e três envelopes. Passar a URI `file:` inteira com query e fragmento, que a porta aceita. Mutante: omitir o envelope programático, `:81-95`.
-- Todos leem a medida final. Os cinco helpers de clique podem devolver `None` quando ausente; seus testes exigem JSON ou texto negativo explícito. Os outros quatro exigem a presença da medida. `app/core/tests/test_smoke_clique_ia_perguntar.py:149-153,175-222`, `app/core/tests/test_selo_popover_acao.py:167-192`, `app/core/tests/test_smoke_retratar_1366.py:103-107`, `app/core/tests/test_tela_do_colab_navegador_chromium.py:34-37`, `app/core/tests/test_volta_ao_contexto_chromium.py:78-95`.
-
-escritores:
-
-- `app/core/tests/test_selo_popover_acao.py:139-151` — escreve MEDIDA uma vez depois de `await toggle`. Já usa o evento correto. Nenhuma espera fixa necessária.
-- `app/core/tests/test_smoke_clique_excluir_feriado.py:43-65` — SEM-BOTAO, SEM-CAIXA, SEM-POST e JSON no submit. Espera de 50 ms antes de responder à caixa. Pode conservar os 50 ms e concluir após a resposta e suas microtarefas. A caixa abre sincronamente e confirma por Promise. `app/templates/core/_dialogo.html:172-195,224-242`.
-- `app/core/tests/test_smoke_clique_ficha_setor_acao.py:49-78` — textos SEM-* e JSON do fetch. Confirmações esperam 50 ms; renomear é imediato. Mesmo protocolo de modal.
-- `app/core/tests/test_smoke_clique_ficha_usuario_acao.py:47-78` — mesma sequência. Preservar captura de fetch e conclusão do Cancelar. Custo de até 50 ms por abertura com confirmação.
-- `app/core/tests/test_smoke_clique_ia_perguntar.py:69-126` — publica SEM-COPILOTO inicialmente, depois da espera de 400 ms publica JSON; a segunda sonda atravessa a resposta adiada. Pode publicar pela conclusão real observada nas bolhas e no atributo `disabled` do botão. A cadeia real termina em `env.disabled=false`. `app/templates/core/_copiloto.html:173-191`. Para espaços, observar a ausência de envio. Se mantiver a espera, custa 1,6 s nas quatro aberturas.
-- `app/core/tests/test_smoke_clique_quadro_setores_api.py:41-66` — SEM-BOTAO, SEM-CAIXA, SEM-POST e JSON; espera 300 ms pelo quadro. Pode observar `drawerBody` ser preenchido, inclusive quando concluído sem a caixa do setor inativo. `app/templates/core/config/usuarios_ad.html:341-378`. Espera preservada custa 1,5 s nas cinco aberturas.
-- `app/core/tests/test_smoke_retratar_1366.py:43-83` — publica JSON uma vez, após percorrer todos os `details`, com 30 ms por painel. Trocar a espera pelo `toggle` de abertura e garantir o fechamento antes de avançar. O componente posiciona no próprio evento. `app/static/js/popover-acao.js:162-169`. Se mantiver a espera, custa 0,03 s por painel por abertura; quantidade renderizada [nao verificado].
-- `app/core/tests/test_tela_do_colab_navegador_chromium.py:104-190,226-247,299-306,363-391` — nó inicialmente vazio, uma escrita final por cenário. Usa MessageChannel, microtarefas, load de iframe e temporizadores controlados pelo teste. Não substituir essa simulação por espera real.
-- `app/core/tests/test_volta_ao_contexto_chromium.py:39-64` — nó vazio, preenchido uma vez após executar os quadros agendados e três gestos. Preservar o controle de `requestAnimationFrame`.
-
-leis lidas:
-
-- `CLAUDE.md:11-23`.
-- Conservação do primeiro sinal terminal e releitura do documento principal. `app/core/tests/test_smoke_chromium.py:120-149`.
-- Veredito provisório, erro, prazo e navegação. `app/core/tests/test_smoke_veredito_encerra.py:168-216`.
-
-perguntas de lei: 0
-
-PROIBIDO: arquivo fora de ARQUIVOS; codigo de producao; afrouxar, pular ou apagar teste; mudar o que cada teste cobra; repetir abertura; aumentar prazo; except novo que engula erro; rodar suite ou navegador; py_compile e __pycache__; commit. [nao verificado]
-
-ENTREGA: uma linha por porta com arquivo:linha, o que mudou, quando fica terminal, o custo de espera ainda presente e o mutante que prova que o teste ainda morde. Total de 41 aberturas pelos leitores acima. [nao verificado]
-
-BRIEF>>>
-
-<<<BRIEF 2C-CHAMADOS
-
-PAPEL: construir  
-OBRA: SMOKE-NAVEGADOR-NAO-FECHA, lote 2C  
-BASE: @H@. COPIA: @W@  
-APETITE: uma passada neste sublote.
-
-ARQUIVOS: app/chamados/tests/test_smoke_clique_regularizacao_add_item.py, app/chamados/tests/test_smoke_clique_regularizacao_criar.py, app/chamados/tests/test_smoke_clique_regularizacao_del_item.py
-
-CASO-DE-ORIGEM:
-
-- O navegador já capturou o formulário de regularização e a leitura depende da sua saída. Usar a porta terminal comum. `app/core/tests/test_smoke_chromium.py:120-149`.
-
-decisoes:
-
-- As três migrações são DIRETAS. O submit é capturado durante o gesto no load. Usar `id_veredito=VEREDITO`, `observacao_ms=0`, cenário e prazo originais. Manter o reenvio para a view real.
-- As três usavam 4000 ms virtuais como janela antiga do dump. Nenhum escritor tem temporizador próprio. `app/chamados/tests/test_smoke_clique_regularizacao_add_item.py:38-86`, `app/chamados/tests/test_smoke_clique_regularizacao_criar.py:39-79`, `app/chamados/tests/test_smoke_clique_regularizacao_del_item.py:40-76`.
-
-leitores:
-
-- `app/chamados/tests/test_smoke_clique_regularizacao_add_item.py:72` — `clica`, três aberturas. Lê inclusão, validação de data e lote fechado. Mutante: permitir submit sem data, `:130-140`.
-- `app/chamados/tests/test_smoke_clique_regularizacao_criar.py:65` — `clica`, duas aberturas. Lê motivo e criação do lote. Mutante: permitir motivo vazio, `:120-125`.
-- `app/chamados/tests/test_smoke_clique_regularizacao_del_item.py:62` — `clica`, três aberturas. Lê action da linha escolhida e remoção exclusiva daquele dia. Mutante: selecionar sempre o primeiro item, `:124-135`.
-- Os três leitores extraem o nó final e devolvem `None` se ausente. Os testes positivos exigem o pedido e os negativos exigem texto SEM-* determinado. `app/chamados/tests/test_smoke_clique_regularizacao_add_item.py:85-86,113-140`, `app/chamados/tests/test_smoke_clique_regularizacao_criar.py:78-79,108-125`, `app/chamados/tests/test_smoke_clique_regularizacao_del_item.py:75-76,113-135`.
-
-escritores:
-
-- `app/chamados/tests/test_smoke_clique_regularizacao_add_item.py:38-68` — SEM-FORM, SEM-SUBMIT, SEM-BOTAO, JSON no submit.
-- `app/chamados/tests/test_smoke_clique_regularizacao_criar.py:39-61` — mesmos estados, com preenchimento do motivo.
-- `app/chamados/tests/test_smoke_clique_regularizacao_del_item.py:40-58` — mesmos estados, com clique do item escolhido.
-
-leis lidas:
-
-- `CLAUDE.md:11-23`.
-- `app/core/tests/test_smoke_chromium.py:120-149`.
-- `app/core/tests/smoke_processo.py:12`.
-
-perguntas de lei: 0
-
-PROIBIDO: arquivo fora de ARQUIVOS; codigo de producao; afrouxar, pular ou apagar teste; mudar o que cada teste cobra; repetir abertura; aumentar prazo; except novo que engula erro; rodar suite ou navegador; py_compile e __pycache__; commit. [nao verificado]
-
-ENTREGA: uma linha por porta com arquivo:linha, o que mudou e o mutante que prova que o teste ainda morde. Oito aberturas. [nao verificado]
-
-BRIEF>>>
-
-<<<BRIEF 2D-ESCALA
-
-PAPEL: construir  
-OBRA: SMOKE-NAVEGADOR-NAO-FECHA, lote 2D  
-BASE: @H@. COPIA: @W@  
-APETITE: uma passada neste sublote, após o pouso da EC141-JORNADA-42H quanto ao O122. [nao verificado]
-
-ARQUIVOS: app/escala/tests/test_o122_etapa2_clique.py, app/escala/tests/test_smoke_clique_folga_calendario.py, app/escala/tests/test_smoke_clique_wizard_preview.py
-
-CASO-DE-ORIGEM:
-
-- Estas portas observam trocas HTMX, confirmações sucessivas e pedidos disparados por temporizadores. A conclusão deve representar a conclusão desses gestos. `app/escala/tests/test_o122_etapa2_clique.py:69-129`, `app/escala/tests/test_smoke_clique_folga_calendario.py:50-98`, `app/escala/tests/test_smoke_clique_wizard_preview.py:46-86`.
-
-decisoes:
-
-- O122 — manter pendente o nó `o122-veredito` até `registra`. A recarga acontece antes do primeiro veredito terminal. A espera de `htmx:afterSettle` já é por evento. Preservar a leitura do documento recarregado, a acusação de pedido inesperado e a distinção entre afterSwap e afterSettle. `app/escala/tests/test_o122_etapa2_clique.py:32-129`.
-- Folga — AGREGAR. Hoje `_dom` devolve stdout completo, e `clica` extrai quatro nós. A porta comum devolve um só. Reunir na sonda um JSON terminal contendo veredito do POST, primeiro modal, segundo modal e grades visíveis. Preservar a assinatura e os valores devolvidos por `clica` e `repete`, inclusive os `None` internos. `app/escala/tests/test_smoke_clique_folga_calendario.py:192-244`.
-- Na folga, terminar somente depois de todas as etapas agendadas. Capturar o primeiro POST não encerra a sonda. O teste da autorização barrada pelo required precisa medir o segundo modal. `app/escala/tests/test_smoke_clique_folga_calendario.py:79-96,380-392`.
-- Wizard — PENDENTE. A sonda esc
-
-[truncado em 20000 de 36425 caracteres]
-
-## 27/12 02:12 · sessao f8ed6bdb79f0 · PECA-E-PISTA-1312-2100 · construtor · origem=Code
-
-RESUMO: verde | proximo: verificador Codex e opus final com APROVA-DIFF | onde: CLAUDE.md:288 [nao verificado]
-
-### Entrega
-
-**P-1 — `CLAUDE.md:288-291`**
-
-> (7) PECA PADRAO (PECA-E-PISTA-1312-2100)? Obra de bin/, .claude/, hook, wrapper, pista ou rito de pouso responde se ja existe peca padrao de mercado que faz isso. Existindo, a obra e adota-la. [nao verificado]
-
-Fechamento deslocado literalmente para depois do item (7).
-
-**P-2 — `.claude/skills/suite-e-pistas/SKILL.md:28`**
-
-> PISTA CHEIA (PECA-E-PISTA-1312-2100): com as vagas de pista3 e da pista 2 todas ocupadas, a inteira de pre-opus so entra depois do recorte e do verificador Codex verdes da mesma volta. A inteira de pouso segue a regra propria. [nao verificado]
-
-**P-3 — `.claude/skills/fila-e-dossie/SKILL.md:30`**
-
-> PISTA CHEIA (PECA-E-PISTA-1312-2100): com as vagas de pista3 e da pista 2 todas ocupadas, a fila livre, respeitados o topo, as precedencias e as reservas da ORDEM VIVA vigente, segue com entrada e dossie no Codex, mas nao lanca construtor nem suite de obra nova. Obra em voo segue. [nao verificado]
-
-**P-4 — `.claude/skills/paradas-e-avais/SKILL.md:53`**
-
-> (declarada a volta superada, a suite dela que ainda roda se cancela no ato, pelo cancela da pista no host do aceite, PECA-E-PISTA-1312-2100) [nao verificado]
-
-**P-5 — Referências**
-
-- `bin/tests/claude_md_regras.ref:153` — inserido `PECA-E-PISTA-1312-2100` em ordem lexical.
-- `bin/tests/claude_md_linhas.ref:537` — regenerado pelo selo existente. Cinco hashes acrescentados, um substituído pela alteração autorizada do P-4.
-
-**P-6 —** Os três baldes constam em `app/docs/BACKLOG.md:3406`.
-
-### RED-CERTO
-
-| Arquivo | Base | Cura | Mutante |
-|---|---:|---:|---:|
-| `CLAUDE.md:288` | 0 | 1 | 0 |
-| `suite-e-pistas/SKILL.md:28` | 0 | 1 | 0 |
-| `fila-e-dossie/SKILL.md:30` | 0 | 1 | 0 |
-| `paradas-e-avais/SKILL.md:53` | 0 | 1 | 0 |
-
-Mutantes exercitados em memória por `grep -c`: retirada do item (7), retirada individual das duas linhas PISTA CHEIA e retirada do parêntese de cancelamento.
-
-### Saída do selo
-
-`bin/tests/test_claude_md_regras_preservadas.sh:138` e `:223`, executado com a cópia temporária do `CLAUDE.md`, rc 0.
-
-```text
-claude_md_linhas.ref: 941 linhas
-/bin/grep: write error: Broken pipe
-test_claude_md_regras: OK (207 nomes de regra preservados em CLAUDE.md+skills+PISTA.md; 16 skills com gatilho e no indice; 17 blocos de pista literais e com linha nos dois arquivos; ponteiros ancorados; 941 linhas de lei congeladas; 8 MORDE vermelhos)
-```
-
-O selo também emitiu o aviso informativo de nomes fora da referência (`bin/tests/test_claude_md_regras_preservadas.sh:149-150`).
-
-Certificação final pelo Code e opus [nao verificado].
-
-## 27/12 02:09 · sessao a2bb9c008d40 · CENTRAL-DE-ACAO-LISTA · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar RED-CERTO e conferir os testes antigos de exceção sem dia | onde: app/chamados/views_resolver.py:67
-
-## Entrega
-
-Construção do lote 2 concluída nos quatro arquivos abaixo, com 19 testes cobrindo os REDs 2.1 a 2.17. [nao verificado]
-
-- `app/chamados/services/resolver.py:61`
-- `app/chamados/views_resolver.py:67`
-- `app/chamados/tests/test_resolver.py:161`
-- `app/chamados/tests/test_resolver_lista.py:100`
-
-Validação sintática por AST concluída. Execução dos REDs, mutantes, suíte e custo SQL efetivo [nao verificado]. [nao verificado]
-
-## Achado para o Code
-
-O período inicial autorizado também exclui, na gaveta, exceções de batida cujo contexto contém somente o tipo e a hora da tentativa, sem dia datado. Há testes anteriores, fora dos arquivos autorizados, que abrem essas exceções sem `ver_todos=1` e esperam encontrá-las. A compatibilidade dessas montagens precisa ser conferida pelo Code. [nao verificado]
-
-- `app/chamados/tests/test_resolver_decide.py:511`
-- `app/chamados/tests/test_resolver_lista_autoridades.py:180`
-- `app/chamados/tests/test_resolver_atos.py:51,69,195`
-
-A queda efetiva desses testes [nao verificado]. [nao verificado]
-
-## Decisões
-
-| Decisão | Implementação | RED |
-|---|---|---|
-| 2.1 / L-4 | Menor início de `janela_anterior` das empresas visíveis, exclusivamente na leitura GET. `app/chamados/views_resolver.py:67` | `app/chamados/tests/test_resolver_lista.py:100,111,118,135,302` |
-| 2.2 | Conservação de posto e praça existentes pelo cadastro, com `int_ou`. `app/chamados/services/resolver.py:104` | `app/chamados/tests/test_resolver_lista.py:147,160` |
-| 2.3 / L-1 | Dia original preservado em `dia_do_fato`, competência da HE vinda do recorte e enriquecimento após a paginação. `app/chamados/services/resolver.py:78,87`; `app/chamados/views_resolver.py:109,260` | `app/chamados/tests/test_resolver_lista.py:229,294,327` |
-| L-2 | Resposta e instante obtidos da mesma leitura composta, no corte da requisição. Idade calculada em dias. `app/chamados/services/resolver.py:176,207` | `app/chamados/tests/test_resolver_lista.py:206,229` |
-| L-3 | Uma carga de supervisores pelo leitor `donos_dos_postos`. Nome curto composto pelo primeiro e último nome. `app/chamados/services/resolver.py:207` | `app/chamados/tests/test_resolver_lista.py:170,327` |
-| 2.4 | Disponibilidade de HE por empresa e período, com número conhecido separado do texto de apresentação. `app/chamados/views_resolver.py:138,169,191` | `app/chamados/tests/test_resolver_lista.py:253` |
-| 2.5 | Contagem dos casos no universo recortado, agrupados por pessoa. `app/chamados/services/resolver.py:119,157` | `app/chamados/tests/test_resolver_lista.py:271` |
-| 2.6 / x_4 | Bitmap em base64 dentro do marco assinado, com salt novo e Anterior pela ordem vigente. `app/chamados/views_resolver.py:82,85,95,256` | `app/chamados/tests/test_resolver_lista.py:394,411,423` |
-| 2.7 | Fotografia assinada de todos os casos vivos da pessoa e enriquecimento do primeiro sobrevivente. `app/chamados/views_resolver.py:268,306` | `app/chamados/tests/test_resolver_lista.py:187` |
-| L-5 | Campos estáveis disponibilizados ao contexto da lista e da gaveta. `app/chamados/views_resolver.py:277,292` | `app/chamados/tests/test_resolver_lista.py:170,187,229,253` |
-| L-6 | Enriquecimento limitado aos casos principais da página e leitura coletiva dos supervisores. `app/chamados/views_resolver.py:260`; `app/chamados/services/resolver.py:207` | `app/chamados/tests/test_resolver_lista.py:327,360` |
-
-## Contrato para o lote 3
-
-Campos de `pagina[].caso` e de `primeiro` na gaveta.
-
-| Campo | Tipo e ausência | Fonte |
-|---|---|---|
-| `colab`, `posto`, `praca` | Objetos do cadastro. Posto e praça podem ser `None`. | `app/chamados/services/resolver.py:47` |
-| `dia`, `abertura` | `date`. Dia pode ser `None`. | `app/chamados/services/resolver.py:82` |
-| `frase` | `str`, conforme apresentador comum. | `app/chamados/services/resolver_caso.py:399` |
-| `resposta_lista` | `str`, `-` para ausência, HE e Pedido. | `app/chamados/services/resolver.py:197` |
-| `resposta` | `str`, apresentação usada pelos casos internos da gaveta. | `app/chamados/services/resolver.py:198` |
-| `resposta_em` | `datetime` ou `None`. | `app/chamados/services/resolver.py:196` |
-| `supervisor` | `str`, com fallback `sem supervisor`. | `app/chamados/services/resolver.py:207` |
-| `esperando_desde` | `datetime` para chamado ou `date` para HE. | `app/chamados/services/resolver.py:215` |
-| `esperando_dias` | `int`. | `app/chamados/services/resolver.py:219` |
-| `competencia`, `folha` | Competência do apresentador ou `None`, acompanhada de texto `MM/AAAA` ou `-`. | `app/chamados/services/resolver.py:220` |
-| `no_aparelho` | `str`, vazio quando inaplicável ou fora de Cobrar. | `app/chamados/services/resolver_caso.py:441`; `app/chamados/services/resolver.py:222` |
-
-Contexto geral da página, em `app/chamados/views_resolver.py:277`:
-
-- `filtros.de_data`, `filtros.ate_data` e `filtros.ver_todos`: strings, vazias quando inaplicáveis.
-- `periodo_abertura`: `date` ou `None` sem empresas visíveis.
-- `ver_todos_url`, `url_atual`, `limpar` e `busca`: strings de navegação.
-- `proxima_pagina`, `pagina_anterior`: marcos assinados, vazios quando inaplicáveis.
-- `he_medicao`: `medida`, `mista`, `ausente`, `sem_recorte` ou `sem_permissao`.
-- `he_casos`: inteiro de casos conhecidos.
-- `he_ausentes`: lista de nomes de empresas, possivelmente vazia.
-- `quadros[].itens[].numero`: inteiro para contagens e deltas.
-- `quadros` de Motivo, `itens[].numero_texto`: texto de apresentação da medição, em `app/chamados/views_resolver.py:198`.
-
-A gaveta entrega `primeiro=None` quando esgotada e `diferenca` serializada, conforme `app/chamados/views_resolver.py:126,306,351`.
-
-## REDs e mutantes
-
-Os motivos de queda na BASE abaixo decorrem da leitura do código. A execução e a morte efetiva dos mutantes [nao verificado].
-
-| RED | Motivo de queda esperado na BASE | Mutante a plantar na construção |
-|---|---|---|
-| 2.1 — `app/chamados/tests/test_resolver_lista.py:100` | Período ilimitado. | Em `views_resolver.py:78`, apagar `entradas['de_data'] = inicio.isoformat()`. |
-| 2.2 — `app/chamados/tests/test_resolver_lista.py:111` | Ausência do início automático pelo menor corte visível. | Em `views_resolver.py:75`, calcular o mínimo somente pela empresa selecionada. |
-| 2.3 — `app/chamados/tests/test_resolver_lista.py:118` | A marca `ver_todos` desaparece da busca. | Em `views_resolver.py:118`, retirar `'ver_todos': ver_todos`. |
-| 2.4 — `app/chamados/tests/test_resolver_lista.py:135` | Ausência do contrato normalizado de `ver_todos`. | Em `views_resolver.py:77`, substituir `sem_data` por `'de_data' not in entradas`, preenchendo De apesar de Até explícito. |
-| 2.5 — `app/chamados/tests/test_resolver_lista.py:147` | Objeto que perdeu seu caso volta a Todos. | Em `services/resolver.py:130`, retirar a inclusão das opções selecionadas pelo cadastro e recuperar o filtro pelas opções da fila. |
-| 2.6 — `app/chamados/tests/test_resolver_lista.py:160` | Gaveta direta conserva filtro inexistente. | Em `services/resolver.py:109`, substituir `int_ou(..., minimo=1)` por `int(...)`. |
-| 2.7 — `app/chamados/tests/test_resolver_lista.py:170,187` | Campos enriquecidos ausentes da linha e da fotografia. | Em `services/resolver.py:209`, substituir a autoridade por vínculos ativos sem excluir donos desligados. Em `views_resolver.py:306`, substituir `_enriquecer(casos[:1], agora)` por `casos[:1]`. |
-| 2.8 — `app/chamados/tests/test_resolver_lista.py:206` | Resposta da lista sem o instante associado à apresentação. | Em `services/resolver.py:182`, retirar `agora=agora` de `DecisaoPergunta.composta`, permitindo resposta posterior ao corte. |
-| 2.9 — `app/chamados/tests/test_resolver_lista.py:229` | Idade, folha e resposta específica da lista ausentes. | Em `services/resolver.py:216`, retirar a condição do lado Resolver. Em `:78`, substituir competência do recorte pelo mês civil do dia. Em `views_resolver.py:112`, passar o dia exibido ao C14. |
-| 2.10 — `app/chamados/tests/test_resolver_lista.py:253` | Disponibilidade de HE ausente do contexto. | Em `views_resolver.py:159`, substituir o registro de recorte ausente por `medidos = True`. |
-| 2.11 — `app/chamados/tests/test_resolver_lista.py:271` | Contagens de abertura incluem casos antigos e sem dia. | Em `services/resolver.py:139`, apagar o recorte pelo dia antes da contagem. |
-| 2.12 — `app/chamados/tests/test_resolver_lista.py:294` | Frase comum ausente da página. | Em `services/resolver.py:44`, admitir os verbos `None` como Resolver, tornando `gps_ausente` acionável. |
-| 2.13 — `app/chamados/tests/test_resolver_lista.py:302` | `ver_todos` ausente da busca da gaveta. | Em `views_resolver.py:432`, substituir `_leitura(request.POST)['entradas']` pela leitura GET que injeta período. A prova inspeciona as entradas do ato real e a recusa de minutos obsoletos. |
-| 2.14 — `app/chamados/tests/test_resolver_lista.py:327,360` | Enriquecedor ainda não acionado pela lista. | Em `views_resolver.py:113`, chamar `enriquecer_casos` separadamente para cada caso. Em `services/resolver.py:209`, mover a consulta de supervisão para dentro do laço. |
-| 2.15 — `app/chamados/tests/test_resolver_lista.py:394` | Busca assinada sem distinção de `ver_todos`. | Em `views_resolver.py:100`, retirar `if filtro_anterior == busca`. |
-| 2.16 — `app/chamados/tests/test_resolver_lista.py:411` | Marco compacto e seu leitor ausentes. | Em `views_resolver.py:85,95`, restaurar a lista de PKs em lugar do bitmap, nos dois lados da serialização. |
-| 2.17 — `app/chamados/tests/test_resolver_lista.py:423` | Anterior usa ordem histórica dos vistos, inclusive depois de alteração da ordem vigente. | Em `views_resolver.py:258`, substituir `[-recuo:]` por `[:recuo]`. |
-
-## Consultas de 1 e 50 pessoas
-
-Orçamento pela leitura do código, no cenário homogêneo autorizado.
-
-| Componente | 1 pessoa | 50 pessoas |
-|---|---:|---:|
-| Enriquecedor do lote 1 | C | C |
-| Supervisor | 1 | 1 |
-| Idade e formatação da folha | 0 | 0 |
-| Disponibilidade dos retratos de HE | K | K |
-
-`C` corresponde à carga coletiva do apresentador e `K` às consultas de competência por empresa para distinguir os retratos ausentes dos atalhos de zero omitidos pela Central. Ambas são independentes da quantidade de linhas no cenário homogêneo. `app/chamados/services/resolver_caso.py:399`; `app/chamados/services/resolver.py:207`; `app/chamados/views_resolver.py:138`; `app/ponto/services/gestao_he.py:505`.
-
-A prova captura as consultas do enriquecedor, do supervisor e da tela completa para 1, 50 e 51 pessoas, exigindo que somente 50 sejam enriquecidas. Há também comparação com motivos, empresas e competências misturados. `app/chamados/tests/test_resolver_lista.py:327,360`.
-
-Totais absolutos e igualdade efetivamente medida [nao verificado].
-
-## Testes existentes alterados pelo aval [nao verificado]
-
-Exclusivamente os previstos na tabela de x_3, localizados em `app/chamados/tests/test_resolver.py:161,171,188,236,265,276,331,362,438,544,550`.
-
-LEI-AKITA: origem=app/chamados/services/resolver.py:119 e app/chamados/views_resolver.py:67, testemunha=dias_do_fato + enriquecer_casos + DecisaoPergunta.composta + donos_dos_postos + janela_anterior, RED=app/chamados/tests/test_resolver_lista.py:100, quem-mais-le=lista e gaveta, juizes novos=0, padrao=Single Source of Truth / Clock Injection (app/docs/GLOSSARIO.md:11,20).
-
-## 27/12 02:07 · sessao 5fa18e4db914 · PECA-E-PISTA-1312-2100 · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | proximo: construtor Codex com as correcoes abaixo | onde: CLAUDE.md:255 [nao verificado]
-
-## 1. As duas dúvidas
-
-- **Pista fora:** resposta correta. O código distingue pista fora de pista ocupada. As regras 2 e 3 exigem ocupação confirmada nas duas pistas, com `rodando + na fila >= 2` em cada uma. `bin/suite.sh:504` `bin/suite.sh:514` `app/docs/RELATO.md:11357`
-- **Topo da ORDEM VIVA:** resposta correta, observadas as precedências e reservas posteriores da ORDEM VIVA vigente. A aplicação à fila livre já foi registrada como decisão pela lei. `.claude/skills/fila-e-dossie/SKILL.md:25` `app/docs/RELATO.md:11358` `app/docs/CORTES.md:967` `app/docs/CORTES.md:1007`
-
-## 2. As quatro regras
-
-**(1) ENTRADA-DE-OBRA — aprovada com ajuste de posição.**
-
-O número (7) está correto. Nesta cópia, porém, `Passou pelas perguntas = obra` aparece **antes** do item (6). Insira o texto proposto após `CLAUDE.md:289` e mova as duas linhas de fechamento, `CLAUDE.md:282–283`, para depois do (7), preservando seus textos. [nao verificado]
-
-Os três baldes já constam na linha da obra no BACKLOG. A PAR-PELO-TURNO foi posteriormente encerrada sem pouso. Portanto, a condição original para realizar a leitura continua pendente. `app/docs/BACKLOG.md:3406` `app/docs/BACKLOG.md:2198`
-
-**(2) Inteira de pre-opus — aprovada como proposta.**
-
-Lugar e alcance corretos. Recorte e verificador verdes da mesma volta condicionam o despacho quando ambas as pistas estão cheias. `.claude/skills/suite-e-pistas/SKILL.md:20` `CLAUDE.md:150` `app/docs/PROMPTS.md:3906`
-
-**(3) Fila livre — aprovada com ressalva explícita.**
-
-Texto mínimo corrigido para inserir após `.claude/skills/fila-e-dossie/SKILL.md:29`:
-
-> PISTA CHEIA (PECA-E-PISTA-1312-2100): com as vagas de pista3 e da pista 2 todas ocupadas, a fila livre, respeitados o topo, as precedencias e as reservas da ORDEM VIVA vigente, segue com entrada e dossie no Codex, mas nao lanca construtor nem suite de obra nova. Obra em voo segue. [nao verificado]
-
-Fundamento em `.claude/skills/fila-e-dossie/SKILL.md:16`, `app/docs/CORTES.md:967` e `app/docs/CORTES.md:1007`.
-
-**(4) Volta superada — aprovada com complemento literal.**
-
-No item (a), em `.claude/skills/paradas-e-avais/SKILL.md:53`, usar o parêntese:
-
-> (declarada a volta superada, a suite dela que ainda roda se cancela no ato, pelo cancela da pista no host do aceite, PECA-E-PISTA-1312-2100) [nao verificado]
-
-A porta de cancelamento já existe e o host e job são identificados no aceite. `bin/pista.sh:254` `bin/suite.sh:678`
-
-## 3. Compatibilidade com as regras vivas
-
-| Regra | Resultado |
-|---|---|
-| VAGA-NUNCA-OCIOSA | Ressalva local resolve. `.claude/skills/fila-e-dossie/SKILL.md:16` |
-| CODEX-ASSUME | Ressalva local resolve. `.claude/skills/fila-e-dossie/SKILL.md:22` |
-| ROTA-PISTA3 | Compatível. A nova condição precede o despacho pela rota existente. `.claude/skills/suite-e-pistas/SKILL.md:16` |
-| VOLTA DO MEIO | Compatível. `CLAUDE.md:150` |
-| ORDEM-VIVA-1912-1012 | A ressalva proposta preserva as precedências e reservas. `app/docs/CORTES.md:967` |
-| CORTES.md:1008 | Compatível. O item imediatamente anterior manda aplicar a PECA-E-PISTA como está. Trata-se de registrar conduta anteriormente aprovada. `app/docs/CORTES.md:1007` |
-
-O CONTRATO-DE-INSTRUMENTO permanece exigível para regra de pista, inclusive com cinco linhas no RELATO. Cumprimento [nao verificado]. `.claude/skills/fila-e-dossie/SKILL.md:36` `app/docs/PISTA.md:174`
-
-A reconferência verde está prevista expressamente no rito do AVAL-CONFERIDO. `CLAUDE.md:237–241` [nao verificado]
-
-## 4. Selos e referências
-
-O selo principal dos quatro arquivos é `bin/tests/test_claude_md_regras_preservadas.sh:93`, que compõe CLAUDE.md e todas as skills.
-
-Outros selos que leem esse conjunto:
-
-- `bin/tests/test_teto_construtores_fonte_unica.sh:15`
-- `bin/tests/test_agente_no_modelo.sh:357`
-- `bin/tests/test_segredo_fora_do_argv.sh:34`
-- `bin/tests/test_suite_sh.sh:20`
-
-**Referências no mesmo commit** [nao verificado]
-
-- `claude_md_linhas.ref` — regenerar pelo `--escrever-linhas`, incorporando as inserções e a linha alterada do item (a). Mover linhas intactas preserva seus hashes. `bin/tests/test_claude_md_regras_preservadas.sh:116–138`
-- `claude_md_regras.ref` — acrescentar `PECA-E-PISTA-1312-2100` em ordem lexical. O selo informa nomes novos e orienta sua inclusão no commit. `bin/tests/claude_md_regras.ref:152–155` `bin/tests/test_claude_md_regras_preservadas.sh:149–150`
-- `pista_blocos.ref` — nenhuma alteração necessária, pois os blocos de PISTA.md permanecem intactos. `bin/tests/test_claude_md_regras_preservadas.sh:76–85`
-
-A bateria de host é exigível pelo escopo deste diff. `CLAUDE.md:150–153`
-
-## 5. PRONTO e pendências
-
-- **Regra 4:** o RELATO já registra o cancelamento da inteira_j1, na pista 2, job `1213202749_4a743f01`, com rc 0. Registra que estava na fila no momento do cancelamento. `app/docs/RELATO.md:11340`
-- **Regra 3:** aplicação já registrada às 22:13. `app/docs/RELATO.md:11424`
-- **Regras 1 e 2:** comprovação da primeira aplicação [nao verificado].
-- Hash Git da cópia, estado atual das pistas, recibo da reconferência e resultado dos selos [nao verificado].
-
-**Conclusão:** o texto pode seguir para construção com as correções indicadas, pelo rito integral da pétrea. `CLAUDE.md:348–357`
-
-_7326 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7333 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

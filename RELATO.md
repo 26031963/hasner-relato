@@ -1,3 +1,5 @@
+PAREI: censo-GESTAO-DE-CAMPO-PAGINA-UNICA | espera Codex
+
 PAREI: censo-GAVETA-CARREGA-UMA-VEZ-SO | RESPONDIDA por brief corrigido (03:44) -- a recusa era de forma (faltava a linha do escritor); CENSO fechado, construtor na fila de vaga
 
 PAREI: censo-FOLHA-GESTAO-ETAPA-2 | RESPONDIDA por brief corrigido (03:02) -- a recusa era de forma (texto no rotulo decisoes); CENSO fechado, construtor_a23 na fila de vaga
@@ -19672,6 +19674,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**27/12 03:51:27 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:b08458a9f5 (54 car., na trilha privada)
+
 **27/12 03:44:31 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:30e0a4de06 (51 car., na trilha privada)
 
 **27/12 03:01:41 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:eaae64566e (46 car., na trilha privada)
@@ -24932,3 +24936,12 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 03:44 colhido GESTAO-DE-CAMPO-PAGINA-UNICA verif_l6/r.rc (03:44 rc=0): releitura da volta 1 bloqueia 2 e fila 2, em triagem
 - 03:45 GESTAO-DE-CAMPO-PAGINA-UNICA: medida em prod, 26 contas ativas abrem a tela e nenhuma está sem ver_postos, o estado inicial do B3
 - 03:45 DESPACHO GESTAO-DE-CAMPO-PAGINA-UNICA: LACO disparado, mesmo arquivo no onde (_supervisores_script.html), contagem 2 e 2, classe repetida pelo próprio laudo -> Codex leitura (laco_v2); sem construtor novo até a decisão
+- 03:47 colhido SMOKE-NAVEGADOR-NAO-FECHA construtor_l1e/r.rc (03:47 rc=0): lote 1e entregue, em leitura
+- 03:48 colhido EC141-JORNADA-42H-1012-1110 junta_g1/inteira_b/r.rc (03:48 rc=0): suíte inteira da junção verde, 22.377 testes em 4737bc4bc; o teste que tinha parado passou 3 de 3 sozinho e na suíte
+- 03:48 SMOKE-NAVEGADOR-NAO-FECHA lote 1e em c5be9d55f, só testes; a tela da troca saiu do lote porque o conserto que eu pedi tirava a trava do Confirmar durante a conferência; vai certa no lote 1f, com a volta do prazo; censo das telas refeito em censo_telas_l1e
+- 03:49 colhido RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER l1c/r1/r.rc (03:48 rc=0): código certo verde e os dois defeitos plantados pegos nos dois testes; suíte inteira larga sozinha
+- 03:49 colhido FOLHA-GESTAO-ETAPA-2 construtor_a23/r.rc (03:48 rc=0): conserto dos testes entregue, em leitura
+- 03:49 colhido CENTRAL-DE-ACAO-LISTA gaveta_piscada/r.rc (03:48 rc=0): leitura da lista pronta, achado, em leitura
+- 03:49 FOLHA-GESTAO-ETAPA-2 A2.3 em c49fedfe1, só testes; recorte com 38 defeitos dos três lotes, vizinhos e contratos largado (a23/r1)
+- 03:49 colhido GESTAO-DE-CAMPO-PAGINA-UNICA laco_v2/r.rc (03:49 rc=0): mesma classe nos dois laudos; B3 e B4 procedem
+- 03:49 DECIDIDO PELA LEI L-001: GESTAO-DE-CAMPO-PAGINA-UNICA continua, volta 2 de 2, trocando a releitura por pedaços por UMA unidade inteira da página, com a barra parada durante a gravação | contestavel
