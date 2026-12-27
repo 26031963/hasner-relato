@@ -1,7 +1,7 @@
 PAREI: censo-GESTAO-DE-CAMPO-PAGINA-UNICA | RESPONDIDA por brief corrigido (03:52) -- a recusa era de forma (interrogação na lista de respostas); CENSO fechado, construtor_l7 na fila de vaga
 
 PAREI: censo-GAVETA-CARREGA-UMA-VEZ-SO | RESPONDIDA por brief corrigido (03:44) -- a recusa era de forma (faltava a linha do escritor); CENSO fechado, construtor na fila de vaga
-AVISO: DISCO-VIGIA / em 77%, volume do Postgres de prod em 77% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 77% antes, 77% depois; detalhe na secao Disco do ESTADO
+AVISO: DISCO-VIGIA / em 76%, volume do Postgres de prod em 76% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 77% antes, 77% depois; detalhe na secao Disco do ESTADO
 
 PAREI: censo-FOLHA-GESTAO-ETAPA-2 | RESPONDIDA por brief corrigido (03:02) -- a recusa era de forma (texto no rotulo decisoes); CENSO fechado, construtor_a23 na fila de vaga
 
@@ -19680,6 +19680,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**27/12 06:20:57 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:0eb8c590d2 (758 car., na trilha privada)
+
+**27/12 06:19:30 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:ffa56f0c03 (2369 car., na trilha privada)
+
 **27/12 05:11:18 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:fe7285c287 (2908 car., na trilha privada)
 
 **27/12 05:05:46 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:bdcbf4622a (49 car., na trilha privada)
@@ -25096,3 +25100,14 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 06:10 DESPACHO PAINEL-DA-AUSENCIA-SEM-CONFIRMACAO (achado do verificador da RECUSA-DO-ADMIN): a -> Codex leitura, perguntas da ENTRADA-DE-OBRA (entrada_confirmacao). Medido em producao pela porta real (app/ponto/services/ausencia.py::gate_aprovacao_ausencia): 228 ausencias abertas, 92 seriam recusadas pedindo confirmacao (58 pessoas), 84 delas com o botao Aprovar na tela; nas 2.170 aprovadas desde 16/09, nenhuma pediria.
 - 06:15 FOLHA-GESTAO-ETAPA-2 a26/r1: a bateria da folha passou (112) e o navegador caiu num teste so (R15), nas duas cascas. Nao e defeito da tela: o teste cancela um pedido de proposito e o leitor de console novo da SMOKE passou a enxergar o aviso do htmx; o antigo nao lia console nenhum. O teste passa a exigir exatamente esse par de avisos.
 - 06:15 PUXADA FOLHA-GESTAO-ETAPA-2 -> vaga (construtor_a27, so teste, sobre 06a2f4803).
+- 06:16 colhido RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER entrada_confirmacao/r.rc (06:14 rc=0): passou nas cinco perguntas e virou obra propria, PAINEL-APROVA-COM-CONFIRMACAO (BACKLOG). A regra escrita manda oferecer a confirmacao e a gaveta da Resolver ja oferece; o painel nao. PUXA PAINEL-APROVA-COM-CONFIRMACAO -> RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER: as duas mexem em app/ponto/views.py, entao abre depois do pouso dela.
+- 06:16 colhido EC141-JORNADA-42H-1012-1110 junta_g3/r1/r.rc (06:14 rc=0): 1.546 testes verdes na juncao com a main e os quatro defeitos no alvo; suite inteira na pista.
+- 06:17 colhido FOLHA-GESTAO-ETAPA-2 construtor_a27/r.rc (06:16 rc=0): 5 linhas, so teste; gravado em c620138af. Recorte (mais um defeito: tirar a troca de pedido), suite e verificador encadeados.
+- 06:17 CENTRAL-DE-ACAO-LISTA: o 4F deixou a lista abaixo do que esta no ar. Processador em producao, so leitura, duas voltas alternadas: periodo de abertura 12,6 a 12,8 s contra 17,1 a 17,5; Ver todos 16,3 a 16,7 contra os mesmos 17,1 a 17,5 (a tela de hoje mostra tudo). Tela identica linha a linha nas 11.807 linhas comparadas. Lote 4 achatado e juntado com a SMOKE em 0dbbd1f44; recorte com 89 defeitos, suite e verificador encadeados.
+- 06:18 LIMPEZA-3-ORIGEM: 41 copias antigas de seis obras de hoje removidas (limpas, com referencia em refs/rescaldo ou ramo, sem processo; sem forcar); ficam as duas mais novas de cada obra, as em uso e duas com arquivo solto. Disco em 76%.
+- 06:19 colhido SMOKE-NAVEGADOR-NAO-FECHA j2/volta/r.rc (06:18 rc=1): a suite inteira parou no teste da resposta atrasada (core), que monta a sonda da Resolver por conta e deixa o prazo sem trocar. Defeito do lote, nao da pista. Conserto de duas linhas no construtor (construtor_2h). O recorte so cobria 38 dos 75 modulos de teste com navegador, e por isso nao viu: os outros 36 rodam agora (j2/navegador_fora) antes de gastar outra suite.
+- 06:19 superado SMOKE-NAVEGADOR-NAO-FECHA j2/verif/r.rc (06:18 rc=2): suite nao verde. As suites da lista, da folha e da gaveta, empilhadas na SMOKE, foram seguras antes de comecar; os recortes delas seguem, porque o conserto toca um arquivo que nenhum usa.
+- 06:19 PUXADA SMOKE-NAVEGADOR-NAO-FECHA -> vaga (construtor_2h).
+- 06:19 colhido RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER l1e/volta/r.rc (06:19 rc=0): suite inteira verde em d7cd28485, 22.127 testes; verificador do Codex aberto sozinho. Verde = juncao por cima da SMOKE, leitura final do opus (toca ponto/) e comboio.
+- 06:21 colhido SMOKE-NAVEGADOR-NAO-FECHA construtor_2h/r.rc (06:20 rc=0): o teste da resposta atrasada monta a sonda pela porta comum, duas linhas; gravado em 61525a7e5. Recorte (o teste, o defeito e os 36 modulos de navegador que faltavam), suite inteira e verificador encadeados em j3.
+- 06:21 CENTRAL-DE-ACAO-LISTA: terceira volta da medida em producao fechada. Media do processador por volta, Ver todos novo contra a tela no ar: 16,4 x 17,3; 16,6 x 17,3; 16,6 x 17,0. Na terceira, uma das duas leituras novas (16,82) empatou com a menor do ar (16,79); a media ficou abaixo nas tres.
