@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 27/12/2026 14:15:10.** Transcript: `1706461f-e34c-4fe8-91d4-390fe4560969.jsonl` (5.5 MB). Acoes na janela: **163**.
+**Medido em 27/12/2026 14:20:47.** Transcript: `1706461f-e34c-4fe8-91d4-390fe4560969.jsonl` (5.6 MB). Acoes na janela: **165**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 14:15:10 | Bash | Espera única: acorda no próximo resultado de obra | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
+| 14:15:09 | Bash |  | `O=$PWD/logs/CENTRAL-DE-ACAO-LISTA-F2; D=$O/medida_s1; mkdir $D \|\| exit 1; cp $O/sonda_s1/lista_f2_igualdade.py logs/sombra/lista_f2_igualdade.py && cmp $O/sonda_s1/lista_f2_igualdade.py logs/sombra/lista_f2_igualdade.py && V=/tmp/claude-1001/s/268804335576/scratchpad/lista-f2-18b2 # a copia da arvore e a que a leitura final julgou? T=$(cd $V && GIT_DIR=/home/ronald/saas-hasner/.git GIT_INDEX_FIL ...` |
 | 14:14:51 | Bash |  | `P=/home/ronald/saas-hasner/logs/CENTRAL-DE-ACAO-LISTA-F2/sonda_s1/lista_f2_igualdade.py; sed -n '565,740p;1402,1537p;1913,2094p' $P` |
 | 14:14:50 | Bash |  | `P=/home/ronald/saas-hasner/logs/CENTRAL-DE-ACAO-LISTA-F2/sonda_s1/lista_f2_igualdade.py; sed -n '57,160p;193,400p' $P` |
 | 14:14:48 | Bash |  | `S=logs/CENTRAL-DE-ACAO-LISTA-F2/sonda_s1; P=$S/lista_f2_igualdade.py; awk '/^```python/{p=1;next} /^```/{p=0} p' $S/r.md > $P; python3 - <<EOF import ast s=open('$P',encoding='utf-8').read(); t=ast.parse(s); print(len(s.splitlines()),'linhas, sintaxe ok') for n in t.body: if isinstance(n,(ast.FunctionDef,ast.ClassDef)): print(n.lineno,n.end_lineno,n.name) else: print(n.lineno,n.end_lineno,type(n). ...` |
