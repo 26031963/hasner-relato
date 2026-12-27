@@ -19740,6 +19740,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**27/12 14:51:41 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:fc0f3b58af (5048 car., na trilha privada)
+
 **27/12 14:28:51 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:26a98d7833 (702 car., na trilha privada)
 
 **27/12 14:10:15 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:9ecec178bb (41 car., na trilha privada)
@@ -25775,3 +25777,4 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 14:46 leitura final da CENTRAL-DE-ACAO-LISTA-F2: APROVADA, bloqueia 0, fila 8 (final/laudo_j8.md), árvore b0c3164da. A trava da reprovação de 13:35 segura só o merge; pedido no topo.
 - 14:46 pergunta do Ronald, pelo aplicativo: se o arquivo e o link que o testador já tem servem para a versão 2. Não servem: a versão 2 é outra página. Enviado o arquivo novo (logs/GESTAO-DE-CAMPO-CELULAR/prototipo_v2/gestao-de-campo-versao-2.html); trocar a página do link antigo espera o sim dele. Ele está sem terminal: só avais.
 - 14:48 colhido COPILOTO-CONVERSA-POR-SESSAO r_c3/r.rc (14:48 rc=0): 211 e 148 testes verdes; 17 de 17 defeitos pegos no teste certo, inclusive os dois novos da volta da memória. Falta a leitura (verif_c3); depois junção, suíte, bateria e pouso no comboio c3.
+- 14:51 colhido ESCOPO-POR-BASE r_f1/r.rc (14:51 rc=0): 365 e 148 testes verdes, 22 de 22 defeitos pegos no teste certo. Falta a leitura (verif_f1, depois da bateria) e a medida das contas de hoje. DESPACHO ESCOPO-POR-BASE: roteiro da medida, só leitura -> Codex sonda (sonda_f1).
