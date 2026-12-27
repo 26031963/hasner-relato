@@ -1,7 +1,7 @@
 PAREI: censo-CENTRAL-DE-ACAO-LISTA-F2 | RESPONDIDA por brief corrigido (07:45) -- a recusa era de forma (lista depois da linha de perguntas); CENSO fechado, construtor_b1 na vaga 1 desde 07:48
 
 PAREI: censo-GESTAO-DE-CAMPO-PAGINA-UNICA | RESPONDIDA por brief corrigido (03:52) -- a recusa era de forma (interrogação na lista de respostas); CENSO fechado, construtor_l7 na fila de vaga
-AVISO: DISCO-VIGIA / em 76%, volume do Postgres de prod em 76% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 76% antes, 76% depois; detalhe na secao Disco do ESTADO
+AVISO: DISCO-VIGIA / em 77%, volume do Postgres de prod em 77% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 77% antes, 77% depois; detalhe na secao Disco do ESTADO
 
 PAREI: censo-GAVETA-CARREGA-UMA-VEZ-SO | RESPONDIDA por brief corrigido (03:44) -- a recusa era de forma (faltava a linha do escritor); CENSO fechado, construtor na fila de vaga
 
@@ -25260,3 +25260,35 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 08:10 colhido COPILOTO-CONVERSA-POR-SESSAO logs/COPILOTO-CONVERSA-POR-SESSAO/construtor_v1/r.rc (08:07 rc=0): volta 1 entregue; diff em leitura.
 - 08:11 COPILOTO-CONVERSA-POR-SESSAO: volta 1 de 2 gravada em 5d8cc4e2f (diff lido, ruff limpo); recorte com 7 defeitos, suite inteira e verificador em logs/COPILOTO-CONVERSA-POR-SESSAO/v1/.
 - 08:12 CENTRAL-DE-ACAO-LISTA-F2: bloco 1 gravado em 97814918f (diff lido, ruff limpo); PUXADA bloco 2 -> vaga 1; prova do bloco 1 em recorte_b1/.
+- 08:13 colhido CENTRAL-DE-ACAO-LISTA gaveta_medida/r.rc (08:12 rc=0): medida oficial em leitura no RELATO a seguir.
+- 08:13 colhido HE-DECIDE-SO-DA-EMPRESA-DA-CONTA medida/r.rc (08:12 rc=0): 1.274 atos em 90 dias, 0 fora da empresa da conta.
+- 08:13 colhido COPILOTO-CONVERSA-POR-SESSAO v1/volta/r.rc (08:12 rc=1): import novo dentro de funcao; conserto em curso.
+- 08:13 colhido COPILOTO-CONVERSA-POR-SESSAO v1/verif/r.rc (08:12 rc=2): nao rodou, esperava a suite.
+- 08:14 COPILOTO-CONVERSA-POR-SESSAO: a trava do import tardio acusou a marca importada dentro da funcao; subiu para o topo em 9f99d2f85, checador limpo; provas refeitas em v1b/, v1/ parado por mim e superado.
+- 08:15 CENTRAL-DE-ACAO-LISTA, medida oficial da gaveta (aval GAVETA-E-RESCISAO-2712-0700 item (1) c), logs/CENTRAL-DE-ACAO-LISTA/gaveta_medida/resumo.txt): produção, só leitura, 08:03 a 08:12, dez pessoas (43, 40, 38, 36, 6, 6, 6, 1, 1 e 1 casos), três voltas alternadas. Mediana das dez, sem filtro, por HE e por Batida: hoje 2,02, 1,95 e 2,07 s; só com o prazo das perguntas 1,70, 1,48 e 1,71 s; com os dois consertos 0,56, 0,35 e 0,61 s. Alvo (menos de 1 s na mediana e em 9 de 10): ATINGIDO com os dois, 10 de 10 pessoas nos três recortes, pior pessoa 0,90 s; uma abertura de 90 passou de 1 s (1,035). Só com o prazo não atinge. Mesmo número de casos e mesmo tamanho de página nas três versões. A pergunta do miolo não nasce agora; a parte da HE só pousa com a 12/2026 entregue nas três empresas.
+- 08:15 HE-DECIDE-SO-DA-EMPRESA-DA-CONTA, ENTRADA-DE-OBRA item (2): em 90 dias, 1.274 decisões, 0 de pessoa fora da empresa que a conta enxerga; 26 contas ativas decidem hora extra, 5 delas com recorte de empresa. Defeito confirmado no código (app/ponto/portas/he.py:194), sem caso real nem dinheiro errado. Saída: não abre como obra; fica como item do BACKLOG à espera do Ronald, porque muda quem pode decidir.
+- 08:15 colhido RETRATO-PDF-CORTA-POR-QUE conta/r.rc (08:12 rc=0): produção, 560 nomes e 216 postos. Férias hoje: 49 nomes e 216 de 216 postos cortados ou largos demais; na largura proposta 0 nomes e 1 posto quebram linha, 0 cortados. HE na proposta: 51 postos em duas linhas, 0 exibidos fora. Papel de antes gerado na sombra (logs/sombra/pdf_quebra_linha_antes.png). PUXADA RETRATO-PDF-CORTA-POR-QUE -> vaga 2, construtor desde 08:12.
+- 08:15 FOLHA-GESTAO-ETAPA-2: o defeito "recusa só recarrega a página" passou no a27/r1; o teste da recusa ganhou um endereço diferente do de volta, 1321990bf; a prova dele vai no recorte depois da junção com a SMOKE nova.
+- 08:15 superado COPILOTO-CONVERSA-POR-SESSAO v1/r1/r.rc (08:14 rc=9): parado por mim, refeito em v1b/.
+- 08:16 CENTRAL-DE-ACAO-LISTA, hora extra (70023ff68): he2/{r1,volta,verif} parados por mim para ceder a pista. Medido agora em produção, só leitura: competencia_entregue(12/2026) é falso em todas as empresas; o pouso dela não sai hoje. Volta quando a pista esvaziar.
+- 08:16 superado CENTRAL-DE-ACAO-LISTA he2/r1/r.rc (08:15 rc=9): parado por mim para ceder a pista.
+- 08:16 superado CENTRAL-DE-ACAO-LISTA he2/volta/r.rc (08:15 rc=9): parado por mim para ceder a pista.
+- 08:16 superado CENTRAL-DE-ACAO-LISTA he2/verif/r.rc (08:15 rc=9): parado por mim para ceder a pista.
+- 08:17 DESPACHO CENTRAL-DE-ACAO-LISTA-F3: dossie (censo dos 41 atos e pedidos de construcao) -> Codex leitura; construcao -> Codex quando o verificador da F2 voltar sem bloqueio.
+- 08:17 colhido GESTAO-DE-CAMPO-PAGINA-UNICA l7f/volta/r.rc (08:17 rc=1): 22.383 testes, 4 falhas; em leitura.
+- 08:17 colhido GESTAO-DE-CAMPO-PAGINA-UNICA l7f/verif/r.rc (08:17 rc=2): nao rodou, esperava a suite.
+- 08:19 superado SMOKE-NAVEGADOR-NAO-FECHA v1/volta/r.rc (08:19 rc=9): parado por mim, a suite vai no comboio.
+- 08:19 superado SMOKE-NAVEGADOR-NAO-FECHA v1/verif/r.rc (08:19 rc=9): parado por mim, a suite vai no comboio.
+- 08:19 superado GAVETA-CARREGA-UMA-VEZ-SO j2/volta/r.rc (08:19 rc=9): parado por mim, a suite vai no comboio.
+- 08:19 superado GAVETA-CARREGA-UMA-VEZ-SO j2/verif/r.rc (08:19 rc=9): parado por mim, a suite vai no comboio.
+- 08:19 superado COPILOTO-CONVERSA-POR-SESSAO v1b/volta/r.rc (08:19 rc=9): parado por mim, a suite vai no comboio.
+- 08:19 superado COPILOTO-CONVERSA-POR-SESSAO v1b/verif/r.rc (08:19 rc=9): parado por mim, a suite vai no comboio.
+- 08:19 superado PAINEL-APROVA-COM-CONFIRMACAO l1b/volta/r.rc (08:19 rc=9): parado por mim, a suite vai no comboio.
+- 08:19 superado PAINEL-APROVA-COM-CONFIRMACAO l1b/verif/r.rc (08:19 rc=9): parado por mim, a suite vai no comboio.
+- 08:19 superado CENTRAL-DE-ACAO-LISTA prazo2/volta/r.rc (08:19 rc=9): parado por mim, a suite vai no comboio.
+- 08:19 superado CENTRAL-DE-ACAO-LISTA prazo2/verif/r.rc (08:19 rc=9): parado por mim, a suite vai no comboio.
+- 08:19 SUITE-UMA-VEZ-POR-ARVORE (RAIAS item 4): oito obras esperavam cada uma a sua suite inteira (20 min cada). Passa a valer: recorte -> verificador Codex -> UMA arvore com as obras juntas (EC141 + SMOKE + GAVETA + COPILOTO + PAINEL + GESTAO + prazo; LISTA e FOLHA entram se verdes a tempo) -> UMA suite inteira -> leitura final das de mao unica -> pousos em sequencia. Vermelho separa.
+- 08:19 GESTAO-DE-CAMPO-PAGINA-UNICA: as 4 falhas da suite eram um teste so (largura, 2 cascas x 2 larguras); acerto em 68ef1091d, junto com a SMOKE nova em 8afd8c763; l7g/{r1,verif} largados. Pedido da F2 pronto.
+- 08:20 CENTRAL-DE-ACAO-LISTA: lista + espera visivel + SMOKE nova em 4dae2ffd8; primeira leitura do verificador em junta_3/verif/. FOLHA-GESTAO-ETAPA-2 parte A: 9b2e653ee com a SMOKE nova; a29/{r1,verif} largados.
+- 08:20 superado FOLHA-GESTAO-ETAPA-2 a27/r1/r.rc (08:20 rc=9): parado por mim, so faltava um defeito, que foi para o a29/r1.
+- 08:21 ensaio de juncao em memoria (EC141, SMOKE, GAVETA, COPILOTO, PAINEL, prazo, LISTA, GESTAO, FOLHA): so dois conflitos, em test_smoke_painel_campo.py (fica o da GESTAO com a checagem de largura da LISTA) e _barra_gestao.html (a barra quebra linha por resolver_controles ou barra_quebra).
