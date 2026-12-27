@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 27/12/2026 18:33:55.** Transcript: `77a5f045-c17d-4e91-9093-b0797b56b338.jsonl` (0.9 MB). Acoes na janela: **16**.
+**Medido em 27/12/2026 18:38:43.** Transcript: `77a5f045-c17d-4e91-9093-b0797b56b338.jsonl` (1.0 MB). Acoes na janela: **18**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 18:33:57 | Bash |  | `tail -12 /tmp/claude-1001/-home-ronald-saas-hasner/af21eb55-7084-4f5a-bb42-4c260fe26c41/tasks/bgmb5mo81.output \| cut -c1-300; date` |
+| 18:33:56 | Bash | Colhe a espera anterior e espera a bateria de selos | `cd /home/ronald/saas-hasner; tail -15 /tmp/claude-1001/-home-ronald-saas-hasner/af21eb55-7084-4f5a-bb42-4c260fe26c41/tasks/bgmb5mo81.output \| cut -c1-300; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?;  ...` |
 | 18:28:50 | Bash | Espera o veredito da bateria de selos do registro | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]; echo "= ...` |
 | 18:28:42 | Bash | Registra a colheita da suíte e acerta o script do marco | `cd /home/ronald/saas-hasner; h=$(date +%H:%M) cat >> app/docs/RELATO.md <<E - $h colhido ESMERIL-DA-FABRICA inteira_reg9/r.rc (18:28 rc=0) suíte inteira do registro verde na pista3: 22.674 testes, 0 vermelhos. Falta a bateria de selos (host_reg9), que larga sozinha na VM; verde = pouso na hora. E python3 - <<'E' import datetime h=datetime.datetime.now().strftime('%H:%M') p='logs/ESMERIL-DA-FABRICA ...` |
 | 18:28:32 | Bash |  | `cd /home/ronald/saas-hasner; grep -v 'Permission denied' /tmp/claude-1001/-home-ronald-saas-hasner/af21eb55-7084-4f5a-bb42-4c260fe26c41/tasks/bge2ebz3a.output \| tail -12 \| cut -c1-400; echo "== $(date)"; python3 bin/rc_sem_colher.py; echo juiz=$?; for d in inteira_reg9 host_reg9; do echo "$d: $(cat logs/ESMERIL-DA-FABRICA/$d/r.rc 2>/dev/null \|\| echo sem rc)"; done; tail -4 logs/ESMERIL-DA-FABR ...` |
