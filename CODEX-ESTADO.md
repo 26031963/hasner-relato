@@ -1,7 +1,22 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 01:08** · publicado em **27/12/2026 01:09** (UTC-3)
+> Ultima resposta processada: **27/12/2026 01:10** · publicado em **27/12/2026 01:14** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 01:10 · sessao 3a59e0fef751 · EC141-JORNADA-42H-1012-1110 · construtor · origem=Code
+
+RESUMO: achado 1 | proximo: Code certificar RED, mutantes e suite | onde: app/templates/escala/wizard_tipo_escala.html:461
+
+- Marcos lidos de `CelulaDia.chaves_do_turno()`, incluindo o segundo par de pausa (app/escala/services/cadastro_tipo.py:350).
+- Campo `posto` inicializado com `Posto.objects.none()` (app/core/views_config.py:457).
+- Caso de origem e dado estranho cobertos por `test_hpd_so_mudanca_de_marco_exige_motivo`, incluindo a trilha (app/escala/tests/test_carga_do_tipo.py:243).
+- Mutante: restaurar a tupla literal. Detectores: teste novo e `test_MORDE_a_ordem_do_turno_tem_UM_dono` (app/escala/tests/test_celula_segundo_intervalo.py:209).
+- Mutante: percorrer todos os campos do dia. O dado estranho dispararia indevidamente a exigência de motivo (app/escala/tests/test_carga_do_tipo.py:253).
+- Mutante: restaurar `queryset=None`. Detector: `test_mypy_zero` (app/core/tests/test_contract_mypy.py:19).
+- O segundo par por dia passa a influenciar a comparação e a trilha, enquanto a soma e a validação continuam lendo o primeiro par (app/escala/services/cadastro_tipo.py:392, app/escala/models.py:362,735,1041).
+- **Achado:** o wizard serializa somente quatro marcos. Se houver segundo par gravado no HPD, salvar pela tela poderá removê-lo e exigir motivo. Existência desse cadastro em produção [nao verificado] (app/templates/escala/wizard_tipo_escala.html:461).
+- Sintaxe dos três arquivos conferida. RED, mutantes e suite [nao verificado]. [nao verificado]
+- LEI-AKITA: origem=app/escala/models.py:1928, testemunha=app/escala/services/cadastro_tipo.py:350, RED=app/escala/tests/test_carga_do_tipo.py:243, quem-mais-le=app/escala/models.py:735, juizes novos=0, padrao=fonte unica.
 
 ## 27/12 01:08 · sessao e83ca9a09a33 · GESTAO-DE-CAMPO-PAGINA-UNICA · construtor · origem=Code
 
@@ -993,19 +1008,4 @@ RESUMO: verde | proximo: Code conferir smoke e mutante | onde: app/core/tests/te
 - Mutante proposto remove a linha 22, reintroduzindo `/hora/` na lista conferida na linha 187. Execução da suíte e morte do mutante [nao verificado]. [nao verificado]
 - LEI-AKITA: origem=app/core/tests/test_smoke_painel_campo.py:19, testemunha=app/static/pwa.js:86, RED=teste da linha 128, quem-mais-le=duas cascas, juizes novos=0, padrao=interceptação seletiva. [nao verificado]
 
-## 26/12 23:43 · sessao bedc2764e88a · CENTRAL-DE-ACAO-GAVETA · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir RED, mutantes e suite | onde: app/core/tests/test_smoke_resolver.py:314
-
-- Reabertura pelo `data-primeiro-url` e releitura pela assinatura da gaveta. `app/core/tests/test_smoke_resolver.py:309-316`.
-- Todas as cascas e paginações contempladas, inclusive HE e Pedido. `app/core/tests/test_smoke_resolver.py:350-456`.
-- A inversão de x_2 deixa de invalidar os endereços esperados pela sonda. Confirmação no navegador [nao verificado].
-- Espera reduzida para 300 voltas. GET inesperado registrado como erro. `app/core/tests/test_smoke_resolver.py:157-170`.
-- Mutante proposto: restaurar a assinatura da lista na releitura, sob a inversão de x_2.
-- Dependência semelhante encontrada em `SmokeResolverTest`, que prepara a assinatura antes de consultar as duas cascas. `app/core/tests/test_smoke_resolver.py:102-109`.
-- `test_smoke_resolver_portas.py` encaminha os pedidos reais ao Django. `app/core/tests/navegador_com_portas.py:111-127`.
-- Sintaxe e diff conferidos. Suite e mutantes [nao verificado]. [nao verificado]
-
-LEI-AKITA: origem=app/core/tests/test_smoke_resolver.py:314, testemunha=gaveta, RED=queda x_2 fornecida, quem-mais-le=roteiros da classe, juizes novos=0, padrao=endereco real.
-
-_7281 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7282 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
