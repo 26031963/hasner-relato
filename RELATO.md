@@ -24816,3 +24816,7 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 01:56 colhido SMOKE-NAVEGADOR-NAO-FECHA l1/r1/r.rc (01:55 rc=9): parado por mim com 5 dos 9 defeitos corridos, todos pegos; telas 172 e outras 123 OK, 1 queda na porta (pagina que navegou). O conserto muda o mesmo codigo e refaz o recorte inteiro; PUXADA SMOKE-NAVEGADOR-NAO-FECHA -> vaga 1
 - 01:56 DESPACHO CENTRAL-DE-ACAO-LISTA: dossie da fatia 2 da lista pronta (aval RESOLVER-NUMA-PISCADA-2712-0015) -> Codex leitura
 - 01:57 DESPACHO FOLHA-GESTAO-ETAPA-2: pedido do construtor da A2 (o que falta da tela antiga), sobre a A1 pronta -> Codex censo (brief_a2)
+- 02:02 colhido CENTRAL-DE-ACAO-GAVETA final/laudo_p23.md: leitura final APROVADA na arvore 8f12ca32e, nenhum bloqueio; 2 pontos de saldo na CENTRAL-DE-ACAO-DEPOIS; texto da mensagem do merge acertado (tres pedacos de tela do ponto mudam so dentro da gaveta)
+- 02:02 CENTRAL-DE-ACAO-GAVETA: pouso largado (p23/pouso_v1); abre o merge depois do ensaio da madrugada e da bateria de selos
+- 02:04 colhido SMOKE-NAVEGADOR-NAO-FECHA construtor_l1b/r.rc (02:02 rc=0): a porta le o documento que ficou no ar no fim da observacao; diff lido, commit 7a19ad86a na copia (refs/rescaldo/smoke-l1b); recorte inteiro com 11 defeitos largado em l1b/r1
+- 02:04 DESPACHO TIPO-ESCALA-EDICAO-SOBRE-TELA-VELHA: entrada de obra com sonda so leitura -> Codex sonda; nos 9 registros de acesso guardados, nenhuma edicao de tipo de escala pelo assistente
