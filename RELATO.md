@@ -6,6 +6,7 @@ ESPERANDO: terceiro comboio, só a Folha e a tabela pronta (FOLHA-GESTAO-ETAPA-2
 
 AVISO: CLEAR devido desde 15:33
 
+PAREI: ! GESTAO-DE-CAMPO-PAGINA-UNICA-F2 | espera Ronald, só esta obra -- (16:33 27/12) a gaveta que dá e tira postos usou a última volta do aval SIM-PARA-TODOS-2712-1501 (item 5) e o código certo caiu na pista: 27 falhas em 5 testes de 144. A leitura (diag_v3) acha 1 defeito de tela: quem abre o Dia a dia do supervisor durante uma transferência continua vendo a atividade antiga; nenhum dono errado é gravado. Os outros 4 testes estão desatualizados ou frágeis. O acerto pede 2 linhas de produto (30, teto 30) e 11 de teste (120, teto 110). Opções: (a) mais uma volta, só para isso, com teto de 130 em teste; (b) encerrar, e a gaveta não sobe.
 PAREI: ! CENTRAL-DE-ACAO-LISTA-F3 | espera Ronald, só esta obra -- (15:58 27/12) o bloco 2 de 4 (os avisos que mantêm a tabela pronta em dia) usou a volta extra do aval SIM-PARA-TODOS-2712-1501 e ainda não fecha: 2 bloqueios na leitura e 27 testes vermelhos entre os vizinhos, a maior parte porque os testes da tabela contavam zero avisos. O laço decidiu encerrar a volta (laco_b2/r.md); a cópia fica em refs/rescaldo/lista-f3-b2v. Nada disto está no ar e nenhuma tela lê a tabela; a Resolver segue como hoje. Os blocos 3 e 4 e a fatia 4, que deixa a tela rápida, esperam este. Opções: (a) uma volta nova só para o bloco 2, com teto próprio, estimado em 70 linhas de produto e 150 de teste; (b) encerrar a F3 e ficar com a Resolver como está. Recomendo (a).
 
 PAREI: ! COPILOTO-CONVERSA-POR-SESSAO | espera Ronald, só esta obra -- (15:34 27/12) o corte COPILOTO-NAO-GUARDA-2712-1055 dá teto de "40 linhas de produto somadas". A mudança tem 19 linhas que entram e 27 que saem: 46 somando as duas, 19 contando só as que entram. Eu contei só as que entram, por uma frase minha no pedido ao construtor, e não avisei. Nenhum corte define a conta. A leitura do código não tem bloqueio. (a) sobe como está, com Folha e tabela pronta; (b) não sobe, e a obra encerra guardada. Folha e tabela pronta sobem sem esperar
@@ -19749,6 +19750,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**27/12 16:30:39 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:5b797522a7 (2773 car., na trilha privada)
+
 **27/12 16:18:34 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:56e544144b (2531 car., na trilha privada)
 
 **27/12 16:18:05 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:18ccf7b689 (1969 car., na trilha privada)
@@ -25882,3 +25885,12 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 16:29 RETOMADA pelo HANDOFF-SESSAO.md (clear_auto) e RETOMA-VAGA: o juiz não tem nada a colher; comboio c6 andando (suíte na pista3, bateria atrás do Codex vivo). As duas perguntas do topo seguem sem resposta: nem a retomada nem o RETOMA-VAGA autorizam a volta do bloco 2 ou o teto do Copiloto.
 - 16:29 DESPACHO CHAMADOS-NAO-LIDO-FORA-DA-TELA: passo 2 no Codex construtor desde 16:29, sem esperar a prova do passo 1, porque a bateria do comboio vai ocupar a VM; passo 1 vermelho refaz a base antes de qualquer leitura. A segunda vaga fica para o lote B1c do TXT-RESCISAO-DOMINIO, com o pedido no Codex (pedido_b1c).
 - 16:29 parcial ESCOPO-POR-BASE r_f1v1b: código certo verde, 369 testes e 168 de contratos; os 34 defeitos andam e a segunda leitura abriu.
+- 16:31 colhido TXT-RESCISAO-DOMINIO pedido_b1c/r.rc (16:25 rc=0) pedido do lote B1c pronto, sem pergunta de lei. Decisão técnica minha (PARADA 5): hora extra autorizada depois da última conta do dia aparece com essa frase, porque o dia lavrado não guarda de onde vieram os minutos (app/ponto/services/dia_pago.py:596-615).
+- 16:31 DESPACHO TXT-RESCISAO-DOMINIO: lote B1c (somar só o lavrado até a saída e montar as linhas de uma pessoa) -> Codex construtor (construtor_b1c), em cópia sobre f669417ed, com o B1b ainda em prova; B1b vermelho refaz a base antes de qualquer leitura. Teto do lote: 180 linhas de produto e 420 de teste. As duas vagas estão ocupadas.
+- 16:31 acerto CHAMADOS-NAO-LIDO-FORA-DA-TELA: o rc=9 das 16:29 em construtor_p2 era do lançador que encerrei, não do construtor, que segue vivo; guardado como lancador_encerrado_1629.txt.
+- 16:33 colhido GESTAO-DE-CAMPO-PAGINA-UNICA-F2 diag_v3/r.rc (16:31 rc=0) um defeito de produto (_supervisores_script.html:762, modo linha) e quatro testes; a causa das 6 quedas de mouse segue sem prova; a pergunta está no topo.
+- 16:33 colhido HE-GAVETA-CABECALHO-LEGIVEL verif_v1/r.rc (16:31 rc=0) bloqueia 0, fila 2 (medir também a altura do texto; larguras abaixo de 500 px); código certo verde, 37 testes e 84 de contratos; falta o defeito plantado.
+- 16:33 import tardio contra o ar: TXT-RESCISAO-DOMINIO B1b (f669417ed) e CHAMADOS-NAO-LIDO-FORA-DA-TELA passo 1 (4e253b34e), zero acusado nos dois.
+- 16:34 colhido ESCOPO-POR-BASE verif_f1v1b/r.rc (16:33 rc=0) bloqueia 4, fila 6; segunda leitura seguida com bloqueio, vai ao LACO antes de construtor.
+- 16:35 DESPACHO ESCOPO-POR-BASE: LACO da fatia 1 (mesma classe? quais bloqueiam? continuar ou reduzir tirando a gravação do supervisor?) -> Codex leitura (laco_f1v1), armado; abre quando a bateria do comboio soltar a VM.
+- 16:35 DESPACHO GESTAO-DE-CAMPO-PAGINA-UNICA-F2: ensaio do acerto proposto, em foto descartável, só para a pergunta do topo ter número provado -> pista (ensaio_acerto); não é volta e não vira commit da obra.
