@@ -24915,3 +24915,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 03:19 EC141-JORNADA-42H-1012-1110: pedido da leitura final escrito em final/q_g1.md; abre quando a suíte da junção e a prova da sombra fecharem verdes
 - 03:22 colhido EC141-JORNADA-42H-1012-1110 junta_g1/inteira/r.rc (03:22 rc=1): suíte da junção com 1 queda em 22.377, em leitura
 - 03:23 EC141-JORNADA-42H-1012-1110: a queda foi o navegador do teste que não terminou em 120 s em test_aviso_e_confirmacao_de_reenvio (Resolver, fora do diff da obra), a classe da SMOKE-NAVEGADOR-NAO-FECHA; o teste sozinho 3 vezes e, passando em 2 ou mais, a suíte inteira de novo na mesma árvore, em junta_g1/inteira_b
+- 03:31 colhido GESTAO-DE-CAMPO-PAGINA-UNICA l6/volta/r.rc (03:30 rc=0): suíte inteira verde em 0ecce6890, 22.130 testes; a releitura do verificador (verif_l6) espera a bateria soltar a máquina
+- 03:31 SMOKE-NAVEGADOR-NAO-FECHA: 22 defeitos dos lotes 1c e 1d largados na pista 2, que estava livre, sobre 0a72397af, em r_cde/r1; os do lote 1e entram depois do construtor_l1e
