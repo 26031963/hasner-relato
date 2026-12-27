@@ -1,7 +1,176 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **26/12/2026 21:53** · publicado em **26/12/2026 21:56** (UTC-3)
+> Ultima resposta processada: **26/12/2026 22:48** · publicado em **26/12/2026 22:48** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 26/12 22:48 · sessao 82b5cabbdec5 · EC141-JORNADA-42H-1012-1110 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code certificar RED-CERTO, mutantes e recorte | onde: app/escala/models.py:1040
+
+- Hora ilegível: protegidas as conversões dos horários, intervalo e jornada. `app/escala/models.py:1040`
+- A fotografia cadastral conserva o horário ilegível anterior, permitindo sua correção com trilha. `app/escala/services/cadastro_tipo.py:330`
+- 24x48: restaurados os três trechos da main. Esse ciclo não exige motivo por excesso de carga. `app/templates/escala/wizard_tipo_escala.html:270,289,297`; `app/escala/models.py:68`
+- Fase: acrescentado dublê do cadastro da carga no `setUp`. `app/colaboradores/tests/test_fase_12x36_tela.py:500`
+- Fontes executadas sem banco: namespaces completados com os relógios existentes e a preparação cadastral. `app/ponto/tests/test_cadastro_futuro_c3.py:24`; `app/ponto/tests/test_e4b_c5_sem_banco.py:1067`; `app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:373`
+- Filtro de clique: roteiro aceita `fora_carga` vazio. `app/escala/tests/test_o122_etapa2_clique.py:224`
+- Haiku: sessão aberta em outubro, antes do congelamento de dezembro. Renovado o login dentro do método. `app/core/tests/test_haiku_cirurgico.py:54,221,223`. Confirmação HTTP [nao verificado].
+- Consultas: a contagem ocorria após novas requisições ao JSON e fragmento. Movida imediatamente após a captura, mantendo a exigência de uma consulta. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:924,926,933,936`. Medição efetiva [nao verificado].
+- Corrigida a expectativa para `Folgas`. `app/escala/tests/test_carga_do_tipo.py:147`
+
+**Defeitos a plantar**
+- Retirar `OverflowError` do `except` em `app/escala/models.py:1047` → RED existente `app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:382` e novo `app/escala/tests/test_carga_do_tipo.py:62`.
+- Mover as chamadas de intervalo ou jornada para fora do `try` em `app/escala/models.py:1044,1046` → `app/escala/tests/test_carga_do_tipo.py:74`.
+- Trocar `horas[campo] = hora` por `raise` em `app/escala/services/cadastro_tipo.py:358` → `app/escala/tests/test_carga_do_tipo.py:189`.
+- Trocar `preenchido=request.POST` por `preenchido=None` em `app/escala/views_wizard.py:135` → `app/escala/tests/test_wizard_views.py:133`, que confere o apelido com espaços anteriores à normalização.
+- Trocar `motivo=payload['motivo']` por `motivo=''` em `app/escala/views_wizard.py:135` → `app/escala/tests/test_wizard_views.py:143`, que confere os três espaços na reexibição.
+
+AST dos 11 arquivos Python alterados e `git diff --check` concluídos. RED, mutantes e execução dos testes [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=app/escala/models.py:1003, testemunha=app/escala/models.py:387, RED=app/escala/tests/test_carga_do_tipo.py:62, quem-mais-le=app/escala/views.py:172 e app/colaboradores/services/vinculo.py:93 e app/escala/services/cadastro_tipo.py:372, juizes novos=0, padrao=Single Source of Truth.
+
+## 26/12 22:46 · sessao d6c74c6e9f34 · CENTRAL-DE-ACAO-GAVETA · verificador · origem=Code
+
+RESUMO: vermelho | divergencias 1 | observacoes 5 | proximo: corrigir a certificacao da inteira | onde: bin/suite.sh:790-819
+ITENS: 1 verde | 2 verde | 3 verde | 4 vermelho | 5 verde [nao verificado]
+
+**DIVERGENCIA**
+
+- D3 — x_8:6 considera suficiente a volta que selecionar a inteira. Essa chamada recebe motivo `volta-inteira`, enquanto o certificador só é acionado no modo `pouso`. Mais de 22 mil testes verdes não bastam. A inteira de pouso exige a porta da própria cópia e `pista_certifica.sh` rc 0. `bin/suite.sh:331-337`, `:790-819`, `.claude/skills/suite-e-pistas/SKILL.md:18`. RAIAS item 4 permite aproveitar uma suíte certificada da mesma árvore.
+
+**OBSERVACAO**
+
+1. D1 respondida por x_8:8, «VERIFICADOR DO CODEX SO DA JUNCAO», incluindo os consertos posteriores. Preserva a dispensa da releitura do código guardado. `.claude/skills/cura-e-selos/SKILL.md:38-54`.
+2. D2 respondida por x_8:6, «VOLTA DO MEIO da arvore junta», pela porta exigida. A base informada rege ruff e host. O seletor Django compara contra o SHA do mapa de cobertura. `CLAUDE.md:150-154`, `bin/volta_intermediaria.sh:47-72`, `bin/suite_impacto.py:199-240`.
+3. Bateria em paralelo na VM compatível com a suíte na pista e com a vez expressamente concedida. `app/docs/CORTES.md:2435-2436`, `:870`, `.claude/skills/suite-e-pistas/SKILL.md:18-24`.
+4. Ordem volta, verificador e opus correta. Antes de abrir o opus, exigir a inteira certificada e anexar a resposta e a triagem do verificador. `.claude/skills/cura-e-selos/SKILL.md:42-54`.
+5. «Sem ponto novo» preservado: a largura possui corte próprio autorizando expressamente sua inclusão na junção. Consertos posteriores exigem todos os portões verdes na árvore definitiva. `app/docs/CORTES.md:2437`, `:2447-2449`, x_8:10-11.
+
+**NAO VERIFICADO**
+
+- Junção definitiva, seleção efetiva da inteira, recibos, disponibilidade das pistas, estado da VM e execução dos portões. [nao verificado]
+
+## 26/12 22:45 · sessao 027f6b0c5282 · - · - · origem=Ronald (tmux)
+
+App/ponto/services/fechamento.py:1395 e 2270 permitem capturar o mensal devido com `somente_leitura=True`, `calcular_devido=True` e todos os argumentos da lavra real disponíveis no chamador.
+
+A lavra `dia_pago.lavrar` constrói as linhas financeiras diárias e de ajuste antes da única fronteira de persistência, `delete` e `bulk_create`. Interceptar ambas exclusivamente para `DiaPago` permite medir os objetos completos sem escrever. App/ponto/services/dia_pago.py:147-194,355-383.
+
+O controle pode elevar em memória `TOLERANCIA_HE_MIN_DIA` para `10**9`, valor consumido pelo motor. App/ponto/motor_calculo_v2.py:51,3294,3574,3602,3856. Sua efetividade na sombra permanece [nao verificado].
+
+As sugestões de implementação e respectivas referências foram encaminhadas ao agente principal.
+
+## 26/12 22:45 · sessao e3dc80d5098e · - · - · origem=Ronald (tmux)
+
+- A árvore candidata semeia 2640 minutos e 1 repouso até 15/12/2026, 2520 e 2 a partir de 16/12/2026, 2400 e 2 a partir de 16/12/2027. A fábrica do motor pede explicitamente `incluir_carga=False`. `app/core/migrations/0018_carga_semanal.py:11-25` · `app/core/regua_cct.py:510`
+- Controle positivo sugerido: interceptar a fábrica real `get_motor`, injetar feriados na janela e `feriado_em_dobra=True`. O motor consome esses parâmetros na apuração de HE. `app/ponto/motor_calculo_v2.py:900-907,1023-1043,1082-1093,3511-3542`
+- Há um achado operacional. O próprio `--rodar` importa duas linhas `MetricaSnapshot` antes do programa, fora do atomic. Comparar o marcador da lavra entre as partes. O dinheiro deixou de depender dessa lavra. `bin/sombra.sh:136-166,624` · `app/ponto/services/esmeril_espelho.py:320-328`
+- A trava padrão serializa as execuções concorrentes. `bin/sombra_trava.sh:21-40`
+- Proponho 64–128 partes pelo custo das consultas diárias da régua e dos fechamentos, com prazo de 60 segundos. Tempo efetivo [nao verificado]. `app/escala/alimentacao.py:301-330` · `app/core/regua_cct.py:303-341`
+
+## 26/12 22:44 · sessao 6fb1d54a32a9 · - · - · origem=Ronald (tmux)
+
+Níveis (c) e (d) podem ser medidos integralmente em memória.
+
+- `classificar_export(empresa, mes, ano, fechamentos=[fech])` fornece classificação e motivos individuais. `app/folha/export.py:881-1153`.
+- `montar_linhas_export(empresa, mes, ano, itens=itens, fechamentos=[fech])` retorna as linhas reais e o conjunto de entradas. `app/folha/export.py:804-856`.
+- Para retidos, emitir os campos mensais crus e `prontidao(fech)`. O simulador existente arredonda a fotografia dos retidos. `app/folha/export.py:1203-1287`, `app/folha/management/commands/simular_folha.py:64-93`.
+- Montar por pessoa permite identificar registros 11 sem usar matrícula na saída. Mascarar somente a matrícula do registro 10, preservando os demais caracteres. `app/folha/export.py:34-44,215-256`.
+- Empresa sem integração é estado explícito do simulador real. `app/folha/export.py:23-33`, `app/folha/management/commands/simular_folha.py:133-140`.
+
+Execução e neutralidade efetiva [nao verificado].
+
+## 26/12 22:43 · sessao 32b1e08e3560 · CENTRAL-DE-ACAO-LISTA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code rodar RED, mutantes e suite | onde: app/core/tests/test_largura_cheia_campo_resolver.py:65
+
+**Arquivos tocados**
+
+- app/core/tests/test_largura_cheia_campo_resolver.py:48 — teste Chromium com 16 combinações de tela, casca e largura.
+- app/templates/core/painel_campo.html:6 — `hx-view-lg` → `hx-view-full`.
+- app/templates/chamados/resolver.html:6 — `hx-view-lg` → `hx-view-full`.
+
+**RED e mutantes**
+
+Reverter individualmente cada classe para `hx-view-lg` deve derrubar o teste correspondente pela largura servida, na asserção da linha 65. [nao verificado] [nao verificado]
+
+Nenhum selo conflitante localizado. A ocorrência encontrada em app/holerite/tests/test_selo_barra_drawer.py:414 refere-se ao holerite.
+
+RED, mutantes e suíte aguardam execução pelo Code. [nao verificado] [nao verificado]
+
+## 26/12 22:42 · sessao 41b01a50531e · CENTRAL-DE-ACAO-GAVETA · verificador · origem=Code
+
+RESUMO: vermelho | divergencias 2 | observacoes 9 | proximo: corrigir o rito do item (4) | onde: .claude/skills/cura-e-selos/SKILL.md:38
+ITENS: 1 verde | 2 verde | 3 verde | 4 vermelho | 5 verde [nao verificado]
+
+## DIVERGENCIA
+
+- **D1 — Item (4), verificação da junção.** O aval dispensa repetir a leitura do código guardado. Entretanto, x_4 demonstra código acrescentado em `fio.py:1119` após aquela leitura. A regra exige verificação do «diff do hash da copia» e de «todo sitio que o diff cria ou toca». Falta verificar pelo Codex especificamente a junção e eventuais consertos posteriores. O opus final sozinho não satisfaz esse portão. `.claude/skills/cura-e-selos/SKILL.md:38-54`, `CLAUDE.md:177`.
+- **D2 — Item (4), volta intermediária.** A sequência salta da junção e do import tardio para a inteira. A regra exige `bin/volta_intermediaria.sh` para «todo recorte de obra», antes do verificador e da inteira. A junção contém alteração de código. A dispensa deste portão concedida ao registro da ESMERIL é exclusiva daquela obra. `CLAUDE.md:150-154`, `app/docs/CORTES.md:2290-2295`.
+
+## OBSERVACAO
+
+1. **Item (1), B1:** aceite literal de Ronald, restrito aos dois atos. A janela dos minutos está expressamente aceita. O cron realmente publica o retrato pela manhã. `app/config/crons.py:1696`, `app/ponto/services/he_pendente_lavrado.py:225-235`, `app/docs/CRONS.md:57`.
+
+2. **Medida do TXT:** confere. O comando mede e atualiza os retratos desatualizados por colaborador, inclusive quando disparado pelo clique. Existe ainda a relavra individual na revogação de recusa do sistema. `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:30-61`, `:266-269`, `app/folha/porta_export.py:1475-1491`, `app/ponto/portas/he.py:550`.
+
+3. **Ciência e Gestão de HE:** conferem os motivos. Recusar mantém o padrão da L-097. A Gestão recebe diretamente os minutos do formulário, enquanto a candidata da gaveta os compara com o retrato. `app/docs/LEIS.md:117`, `app/ponto/portas/he.py:267-285`, `app/ponto/views.py:540-542`, x_4 (`resolver_he.py:164`).
+
+4. **`minutos_na_decisao`:** nenhum leitor de pagamento encontrado utilizando esse campo. A Gestão soma a fotografia das decisões. O motor carrega data e estado, e o TXT lê os valores do fechamento. `app/ponto/models.py:1331-1337`, `app/ponto/services/gestao_he.py:110-129`, `app/ponto/motor_calculo_v2.py:1658-1661`, `app/folha/export.py:832-852`.
+
+5. **Exportadas e `!`:** a Central exclui competências entregues na seleção dos calendários. Existe, porém, janela concorrente entre essa seleção e a decisão, pois a porta de HE não recusa exportada. A guarda protege o fechamento gravado, e a L-113 permite recálculo fora dela. O aceite de B1 não autoriza ampliar esse alcance nem tocar gravado protegido. O eventual acesso concorrente a competência trancada ou com holerite merece conferência na leitura final. `app/ponto/services/gestao_he.py:477-480`, `app/ponto/portas/he.py:214-250`, `app/ponto/services/fechamento.py:782-795`, `app/docs/LEIS.md:161`, `CLAUDE.md:193-196`, `app/docs/CORTES.md:1065-1073`.
+
+6. **Item (2):** B2 expressamente aceito. A exigência anterior do número novo foi emendada pelo próprio Ronald. `app/docs/CORTES.md:2325`, x_1:4.
+
+7. **Item (3):** destino exclusivamente documental, autorizado no corte. Compatível com a linha existente da CENTRAL-DE-ACAO-DEPOIS. `app/docs/BACKLOG.md:3054`, `CLAUDE.md:237-239`.
+
+8. **Item (4), demais portões:** import tardio, inteira certificada na pista, bateria, APROVA-DIFF e pouso pela porta própria estão contemplados. Permanecem a prova do caso de origem no final e a certificação da árvore efetivamente juntada, inclusive após consertos de forma. `app/docs/CORTES.md:2345-2348`, `.claude/skills/suite-e-pistas/SKILL.md:18`, `.claude/skills/raias-e-pouso/SKILL.md:41-47`, `CLAUDE.md:46-49`.
+
+9. **Item (5), Proibido e Pronto:** compatíveis. A prioridade da bateria é corte explícito, preservada a janela do registro em 27/12. A espera da LISTA coincide com a ordem registrada. Os requisitos anteriores permanecem, inclusive a dispensa do smoke de Ronald antes do pouso. `app/docs/CORTES.md:2409`, `:2361`, `:2072-2073`, `:2334-2335`, `app/docs/BACKLOG.md:3053`.
+
+## NAO VERIFICADO
+
+- Encerramento às 21:52, estado do comboio, `brief_c4`, PROXIMO e impacto real de 0 colaboradores e 0 minutos. [nao verificado]
+- Execução da prévia, defeito plantado, concorrência com exportação e resultados dos testes sobre a junção definitiva. [nao verificado] [nao verificado]
+- Commit guardado integral, cuja versão de `resolver_he.py` foi examinada pelo anexo x_4. Correspondência integral com o hash [nao verificado]. [nao verificado]
+
+## 26/12 22:40 · sessao 784278a7ac30 · CENTRAL-DE-ACAO-LISTA · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 7 | proximo: construir em copia | onde: CLAUDE.md:33 [nao verificado]
+ITENS: 1 verde | 2 verde | 3 verde | 4 verde [nao verificado]
+
+**DIVERGENCIA**
+
+Nenhuma.
+
+**OBSERVACAO**
+
+- (1) As duas classes conferem. `hx-view-full` já existe e ajusta também a moldura. app/templates/core/painel_campo.html:6, app/templates/chamados/resolver.html:6, app/static/css/hasner-ponto.css:291-293.
+- (2) O RED nas duas cascas satisfaz a L-071. A L-072 exige smoke prévio para JS, service worker ou template base. Este diff não aciona esse portão. app/docs/LEIS.md:100-101.
+- (2) «A unica leitura e a final do comboio» é dispensa expressa do corte. O rito é proporcional. A volta do meio continua exigida. CLAUDE.md:150-154, 175-178.
+- (3) A carona é compatível com a certificação da árvore conjunta. A ressalva expressa ao «sem ponto novo» autoriza o commit próprio na junção. x_1_aval.txt:7, .claude/skills/raias-e-pouso/SKILL.md:41-45.
+- (4) A transferência da largura está expressamente emendada. app/docs/CORTES.md:2361, x_1_aval.txt:8.
+- Proibido e Pronto compatíveis com o escopo literal, suite verde e registro do pouso. CLAUDE.md:31-34, 175-178. [nao verificado]
+- Nenhum teste localizado exige `hx-view-lg` nessas telas ou mede sua largura externa. O smoke da Resolver mede as colunas da gaveta. app/core/tests/test_smoke_resolver.py:50-51, app/core/tests/test_smoke_painel_campo.py:79-108. As exigências de `hx-view-full` localizadas são de outras telas. app/chamados/tests/test_ui_fatia0.py:28, app/holerite/tests/test_selo_barra_drawer.py:413-414.
+
+**NAO VERIFICADO**
+
+- Registro dos avais das 22:30 e 22:35 na main, árvore efetivamente juntada e resultado do novo teste. [nao verificado] [nao verificado]
+
+## 26/12 22:40 · sessao 102dc9dc05e3 · GESTAO-DE-CAMPO-PAGINA-UNICA · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 5 | proximo: leitura adiantada apos volta do meio verde e vaga | onde: CLAUDE.md:150 [nao verificado]
+ITENS: 1 verde | 2 verde | 3 verde | 4 verde [nao verificado]
+
+**DIVERGENCIA:** nenhuma identificada.
+
+**OBSERVACAO**
+- (1) A «pre-verificacao de diff» está expressamente autorizada pelo CODEX item 2 (CLAUDE.md:329).
+- (2) A leitura paralela cabe no rito, respeitados as prioridades e o teto de vagas (CLAUDE.md:340, app/docs/CORTES.md:2361).
+- (3) Incorporar o bloqueio confirmado ao próximo lote respeita o RED primeiro e antecede a contagem das duas voltas do verificador (CLAUDE.md:22, app/docs/CORTES.md:2216). O conserto passa pela volta do meio (CLAUDE.md:150).
+- (4) B3 recusa triagem de papel `leitura` (bin/disjuntor.py:1705). O LACO compara colheitas de verificadores (CLAUDE.md:216-234). O ESTADO contabiliza a chamada como leitura (bin/codex_limite_estado.py:78).
+- Proibido e Pronto são compatíveis. O recibo final tem porta própria (bin/disjuntor.py:2637) e o PRE-VERIFICADOR obrigatório permanece integral (.claude/skills/cura-e-selos/SKILL.md:38-57).
+
+**NAO VERIFICADO:** registro do aval das 22:40 na cópia, commit aa98b377f, resultado da volta do meio e disponibilidade efetiva de vaga.
 
 ## 26/12 21:53 · sessao 8b4bf8ab7bb6 · EXAME-NOTURNO-SEM-VEREDITO · verificador · origem=Code
 
@@ -832,911 +1001,4 @@ Pendente da sessão: RED-CERTO, mutantes, suíte, prova de sombra, regeneração
 
 LEI-AKITA: origem=app/escala/services/cadastro_tipo.py:358, testemunha=app/escala/models.py:1003, RED=app/escala/tests/test_carga_do_tipo.py:115, quem-mais-le=app/escala/views_wizard.py:242 e app/escala/views.py:169 e app/colaboradores/services/vinculo.py:91, juizes novos=1 (julgamento cadastral autorizado pelo aval, item 2), padrao=Single Source of Truth.
 
-## 26/12 20:41 · sessao 79107f8a9524 · EXAME-NOTURNO-SEM-VEREDITO · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 11 | proximo: corrigir abertura do noturno e corte UTF-8, suite inteira, bateria do pouso, leitura final e madrugada real | onde: eval/noturno.py:66
-
-## 1. B1, B2 e B3
-
-- **B1 — Parcialmente curado.** A ausência de anúncio, o anúncio truncado, a ausência do arquivo e a falha de abertura do subprocesso agora produzem relatório e exit 1. `eval/noturno.py:28-48,64-75,92-96,153-155`. Teste `test_harness_que_cai_na_abertura_tambem_tem_relatorio`, `eval/test_noturno.py:151-168`.
-
-  **Bloqueio 1 — A abertura do próprio noturno continua vulnerável.** Ele importa `harness`, que importa `oraculo`, antes de entrar em `main()`. Um `ImportError` real no oráculo derruba o processo antes da proteção acrescentada. O teste simula esse erro somente no subprocesso. `eval/noturno.py:14,158-159`, `eval/harness.py:13-14`, `eval/test_noturno.py:117-120,151-168`.
-
-- **B2 — Curado.** A primeira publicação antecede investigador e estatísticas. O `git log` ganhou timeout de 60 segundos. `eval/noturno.py:126-149`, `eval/estatisticas.py:47-54`. Testes `test_o_relatorio_ja_existe_quando_a_investigacao_comeca` e `test_investigador_que_demora_nao_leva_o_relatorio`, `eval/test_noturno.py:179-187,203-208`. Teste específico do timeout do Git [nao verificado].
-
-- **B3 — Substring curada.** A comparação passou a usar conjuntos de números completos. O teste exige que 52 dentro de 1520 ou 7.852 preserve a condenação. `eval/juiz.py:256-258,353-366`, `eval/test_juiz.py:67-73`. A metade semântica permanece na fila decidida.
-
-## 2. F1 e F2
-
-- **F1 — Parcialmente curado.** A última linha truncada, quando decodificável, é descartada pelo leitor compartilhado entre noturno, juiz e investigador. `eval/juiz.py:250-262`, `eval/noturno.py:66`, `eval/investigador.py:219-222`. Teste `test_ultima_linha_cortada_no_meio_nao_conta_como_gravada`, `eval/test_noturno.py:170-177`. Resta o bloqueio 2, abaixo.
-
-- **F2 — Curado quanto à preservação dos vereditos.** O timeout de 600 segundos conserva os julgamentos determinísticos e deixa os demais sem julgamento. `eval/juiz.py:132-142,288-301,367-368,392-398`. Teste `test_modelo_que_nao_responde_a_tempo_nao_leva_o_que_ja_se_decidiu_em_codigo`, `eval/test_juiz.py:57-65`.
-
-  Resta em fila o diagnóstico. A mensagem do timeout pode desaparecer dos últimos 300 caracteres da saída do juiz quando houver muitos vereditos determinísticos impressos depois dela. `eval/juiz.py:299-301,377-394`, `eval/noturno.py:69`.
-
-## 3. Caminhos novos da volta 2
-
-**Bloqueio 2 — A leitura da última linha pode derrubar o próprio noturno.**
-
-O harness grava JSON com `ensure_ascii=False`. Se o corte deixar um caractere UTF-8 pela metade, `linhas_gravadas()` pode levantar `UnicodeDecodeError` antes mesmo de verificar o final da linha. A volta 2 passou a chamar esse leitor diretamente no noturno, sem proteção e antes da primeira publicação. `eval/harness.py:108-109`, `eval/juiz.py:250-253`, `eval/noturno.py:66,128`.
-
-O teste existente planta um corte exclusivamente ASCII. Falta plantar o corte no meio de um caractere multibyte. `eval/test_noturno.py:170-177`. Ocorrência real em produção [nao verificado].
-
-Nenhum novo caminho de falso acerto identificado nas alterações da volta 2. O conjunto de acertos permanece restrito a `ok` e `pediu_identificacao`, agora com teste explícito dos dois valores. `eval/juiz.py:24-39,361-363`, `eval/test_juiz.py:47-55`.
-
-Nenhuma nova gravação em produção identificada no diff examinado. A execução efetiva em produção permanece [nao verificado].
-
-## 4. Publicação dupla
-
-**Não identifiquei falsidade introduzida pela publicação dupla.** O primeiro relatório já contém placar, faltantes, regressões e buracos. A segunda publicação acrescenta investigação e estatísticas. Ambas usam substituição atômica do arquivo. `eval/noturno.py:85-149`, `eval/juiz.py:42-47`.
-
-Testes em `eval/test_noturno.py:179-187` e `eval/test_juiz.py:106-114`. O indicador de jargão continua sujeito ao F7 já conhecido. `eval/noturno.py:100-106`.
-
-## Fila e portões
-
-Fila de 11 itens, composta pelos dez encaminhamentos previamente decididos e pelo diagnóstico residual de F2 (`eval/noturno.py:69`).
-
-O anexo x_3 informa 37 mutantes mortos e os testes novos falhando na volta 1. Execução independente, identidade Git do commit, suite inteira, bateria do pouso e primeira madrugada real [nao verificado]. [nao verificado]
-
-Este laudo é de leitura estática. Os dois bloqueios decorrem de caminhos identificados no código.
-
-## 26/12 20:38 · sessao 10fe30cf9989 · CRON-NAO-CABE-SOMBRA-155-MIN · leitura · origem=Code
-
-RESUMO: verde | subida explicada 82,5% | ganho da recomendada 15,4 min (projeção anterior; ganho após a guarda [nao verificado]) | teto 2 voltas | proximo: medir o recorte protegido na DIA | onde: app/ponto/services/espelho.py:1307
-
-PERGUNTA: Ronald, autoriza duas voltas na DIA para recuperar os 15,4 minutos da economia de HE e CXR, conservando o cálculo antigo nos casos de risco e exigindo igualdade da frota inteira, ou prefere estudar primeiro o selo dos leitores (até 11,7 min se recuperar o tempo de 15/12), o paralelismo das máscaras (3,9 min em condições ideais), o paralelismo interno com mais CPU (até 47,9 min em condições ideais) ou duas sombras independentes (até 65,3 min, com perda de prova)? (x_2, x_3, x_5, x_9; `app/docs/RELATO.md:1694`).
-
-## 1. A tabela
-
-Todos os valores estão em segundos. As diferenças são sempre 26/12 menos 15/12.
-
-### Etapas anteriores e posteriores ao bloco
-
-| Etapa | 15/12 | 26/12 | Diferença | Fonte |
-|---|---:|---:|---:|---|
-| Espera da trava | 0 | 0 | 0 | x_1 |
-| Dump isolado | Não medido | Não medido | — | x_1, x_3 |
-| Restauração isolada | Não medido | Não medido | — | x_1, x_3 |
-| Máscara 1 isolada | Não medido | Não medido | — | x_1, x_3 |
-| Máscara 2 | 313 | 355 | +42 | x_1 |
-| Selo pessoal isolado | Não medido | Não medido | — | x_1, x_3 |
-| Divergência | Não medido | Não medido | — | x_1, x_3 |
-| Lavra inicial | Não medido | Não medido | — | x_1, x_3 |
-| Reposição da lavra por comando | Não medido | Não medido | — | `bin/sombra.sh:504-511` |
-
-As fronteiras de 26/12 permitem a seguinte decomposição adicional por intervalo de relógio. Elas incluem operações auxiliares entre arquivos.
-
-| Fronteira | Hora | Intervalo desde a anterior |
-|---|---|---:|
-| Largada | 00:13:01 | — |
-| Os dois dumps concluídos | 00:13:13 | 12 |
-| Restore, captura e máscara 1 concluídos | 00:14:00 | 47 |
-| Máscara 2 concluída | 00:19:56 | 356 |
-| Selo pessoal concluído | 00:21:54 | 118 |
-| Aquisição da trava do bloco | 00:21:56 | 2 |
-| Arquivo `bloco.txt` | 00:22:01 | 5 |
-| Último comando concluído | 02:44:46 | 8.565 |
-| Fim do envelope | 02:44:47 | 1 |
-
-Fonte de todas as fronteiras: x_1 e x_3. O registro próprio da máscara 2 mede 355 s. O `lavra_prod.json` tem horário de 17:03:47, portanto sua duração na madrugada está **[nao verificado]**.
-
-### Cada comando do bloco
-
-Fonte de todas as linhas: x_2, colunas 20261215 e 20261226. Variantes por empresa e modo são discriminadas. A ordem abaixo é a de x_6.
-
-| Comando | 15/12 | 26/12 | Δ |
-|---|---:|---:|---:|
-| calcular_metricas | 20 | 23 | +3 |
-| calcular_scores | 210 | 246 | +36 |
-| pre_fechamento --apply | 102 | 140 | +38 |
-| health_crawl | 2 | 3 | +1 |
-| lavrar_foto_folgas --apply | 3 | 3 | 0 |
-| gerar_celulas | 28 | 39 | +11 |
-| termometro_regua | 99 | 106 | +7 |
-| tripwire_celulas | 9 | 18 | +9 |
-| efetivar_desligamentos_agendados | 2 | 2 | 0 |
-| tripwire_vinculo_orfao | 1 | 2 | +1 |
-| sincronizar_status_ferias | 2 | 1 | −1 |
-| reverter_situacao_afastado | 2 | 1 | −1 |
-| tripwire_status_ferias | 2 | 2 | 0 |
-| tripwire_situacao_afastado | 1 | 2 | +1 |
-| reconciliar_grade | 188 | 256 | +68 |
-| detectar_cluster_espurio | 4 | 4 | 0 |
-| detectar_par_relampago | 41 | 44 | +3 |
-| processar_cartorio empresa 2 | 745 | 796 | +51 |
-| processar_cartorio empresa 3 | 151 | 161 | +10 |
-| processar_cartorio empresa 4 | 30 | 33 | +3 |
-| apurar_furos_diarios | 44 | 30 | −14 |
-| reconciliar_geofence empresa 2 | 2 | 1 | −1 |
-| disparar_perguntas_competencia | 50 | 30 | −20 |
-| reconciliar_geofence empresa 3 | 2 | 1 | −1 |
-| reconciliar_perguntas_orfas | 4 | 5 | +1 |
-| reconciliar_geofence empresa 4 | 2 | 2 | 0 |
-| lavrar_deslogados | 6 | 8 | +2 |
-| verificar_nucleo | 24 | 26 | +2 |
-| **lavrar_he_pendente** | **1.562** | **1.647** | **+85** |
-| recusar_ponta_pequena | 61 | 96 | +35 |
-| reconciliar_vinculo | 2 | 3 | +1 |
-| vigiar_txt_dominio | 19 | 17 | −2 |
-| detectar_intervalo_ausente | 4 | 5 | +1 |
-| lavrar_retrato_folha | 91 | 86 | −5 |
-| supra_juiz empresa 2 executar | 66 | 65 | −1 |
-| vigiar_pausa_export | 13 | 14 | +1 |
-| vigiar_retido_calado | 1 | 2 | +1 |
-| vigiar_fio_morto | 336 | 368 | +32 |
-| vigiar_carimbo_sem_registro | 50 | 49 | −1 |
-| supra_juiz empresa 3 executar | 17 | 17 | 0 |
-| vigiar_ausencia_x_veredito | 8 | 10 | +2 |
-| supra_juiz empresa 4 executar | 5 | 4 | −1 |
-| vigia_pareador_celula | 10 | 7 | −3 |
-| **lavrar_cxr_do_motor** | **874** | **956** | **+82** |
-| reavaliar_ausencias_feriado empresa 2 | 30 | 37 | +7 |
-| **selo_leitores_no_mesmo_numero** | **629** | **1.330** | **+701** |
-| reavaliar_ausencias_feriado empresa 3 | 7 | 9 | +2 |
-| reavaliar_ausencias_feriado empresa 4 | 3 | 4 | +1 |
-| silenciar_chamados_isentos | 2 | 1 | −1 |
-| mapa_divergencia | 166 | 206 | +40 |
-| fechar_becos_disputa | 24 | 28 | +4 |
-| flip_automatico | 84 | 15 | −69 |
-| vigia_b5_ausencia | 19 | 20 | +1 |
-| lavrar_fase_conflitante | 2 | 2 | 0 |
-| lavrar_vigencia_sem_trilha | 2 | 2 | 0 |
-| **auditar_invariantes_chamados** | **454** | **496** | **+42** |
-| vigia_plantio_overnight | 56 | 36 | −20 |
-| supra_juiz empresa 2 encerrada | 62 | 68 | +6 |
-| supra_juiz empresa 3 encerrada | 17 | 17 | 0 |
-| supra_juiz empresa 4 encerrada | 5 | 5 | 0 |
-| lavrar_vigencia_impossivel | 2 | 2 | 0 |
-| tripwire_tipo_batida | 59 | 66 | +7 |
-| supra_juiz empresa 2 alarme | 64 | 67 | +3 |
-| supra_juiz empresa 3 alarme | 18 | 17 | −1 |
-| supra_juiz empresa 4 alarme | 5 | 5 | 0 |
-| marcar_foto_ausente_retro | 18 | 37 | +19 |
-| lavrar_teto_do_dia | 26 | 27 | +1 |
-| lavrar_jornada_lixo | 3 | 3 | 0 |
-| lavrar_previsto_cego | 28 | 31 | +3 |
-| lavrar_furo_sem_canal | 26 | 33 | +7 |
-| censo_fase_12x36 | 37 | 37 | 0 |
-| pipeline_placar (pulado) | 0 | 0 | 0 |
-| escalonar_documentos_ausencia | 2 | 5 | +3 |
-| vigia_entrada_faltante | 2 | 3 | +1 |
-| alertar_justificativas_sla | 2 | 2 | 0 |
-| alertar_retornos | 3 | 3 | 0 |
-| alertar_ferias_vencendo | 3 | 3 | 0 |
-| pautas_de_ferias | 2 | 1 | −1 |
-| suporte_hasner | 2 | 2 | 0 |
-| alertar_disputas_pendentes | 3 | 3 | 0 |
-| **esmeril_espelho** | **447** | **525** | **+78** |
-| pautas_do_esmeril | 2 | 2 | 0 |
-
-### Fechamento da conta
-
-| Parte | 15/12 | 26/12 | Δ |
-|---|---:|---:|---:|
-| Bloco, total informado em x_1 | 7.209 | 8.481 | +1.272 |
-| Máscara 2 | 313 | 355 | +42 |
-| Trava | 0 | 0 | 0 |
-| Resto | 226 | 270 | +44 |
-| **Corrida inteira** | **7.748** | **9.106** | **+1.358** |
-
-Fonte: x_1.
-
-Na conferência linha a linha de x_2, obtenho 7.211 s em 15/12, diferença de 2 s diante do agregado de x_1. O resto correspondente seria 224 s, com aumento de 46 s. A origem da diferença está [nao verificado]. Ambos os fechamentos alcançam os mesmos totais de duração.
-
-Em 26/12, os 270 s restantes se dividem em 180 s anteriores à aquisição da trava do bloco, descontada a máscara 2, e 90 s de sobrecusto durante o bloco. O custo individual de cada reposição da lavra continua não medido. (x_1, x_3; `bin/sombra.sh:504-511`).
-
-## 2. Quem cresce e por quê
-
-Os comandos respondem por **93,7% da subida total**. Sete famílias explicam **82,5%**, ou 1.120 dos 1.358 segundos adicionais. (x_1, x_2).
-
-| Comando | Subida | 30/11 → 01/12 | Cresce com quê |
-|---|---:|---:|---|
-| Selo dos leitores | +701 s | 1.035 → 1.025 | Consumidores, empresas, competências, pessoas exportáveis e leituras repetidas da competência inteira. `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:91-95,187-215,298-303` |
-| HE pendente | +85 s | 1.249 → 1.216 | Pessoas e dias do espelho, inclusive anteriores à competência. `app/ponto/services/he_pendente_lavrado.py:76-87,156-183` |
-| CXR | +82 s | 658 → 661 | Pessoas com batidas, duas competências e resultados históricos do motor. `app/ponto/services/cxr_na_lista.py:62-111` |
-| Esmeril | +78 s | 359 → 357 | Pessoas, células, turnos, chamados vivos e competências abertas. `app/ponto/services/esmeril_espelho.py:57-79,122-125,227-232,269-301` |
-| Reconciliação da grade | +68 s | 104 → 93 | Pessoas e histórico das batidas, embora a janela de saída seja de 31 dias. `app/ponto/management/commands/reconciliar_grade.py:78,104-117` |
-| Cartório, três empresas | +64 s | 662 → 657 | Pessoas e estoque de células anteriores a hoje. `app/ponto/management/commands/processar_cartorio.py:51-69` |
-| Auditoria de chamados | +42 s | 335 → 336 | Acervo de chamados, perguntas e células. x_4, `app/chamados/management/commands/auditar_invariantes_chamados.py:1079-1088,1186-1194` |
-| **Total** | **+1.120 s** | | |
-
-Fonte dos números: x_2.
-
-**O selo sozinho explica 51,6% da subida.** Seu tempo estava em 549 s em 20/12, passou a 1.395 s em 22/12 e permanece acima de 1.300 s até 26/12. É um degrau, além do crescimento gradual dos demais comandos. A causa concreta desse degrau está [nao verificado]. (x_2). [nao verificado]
-
-### O fechamento da competência resolve?
-
-| Comando | Resposta pelo código |
-|---|---|
-| Selo dos leitores | A entrega retira a competência anterior dos alvos. Continua o custo das atuais, inclusive a leitura global por alvo. `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:91-95,298-303` |
-| HE | A entrega pode retirar a competência anterior. O piso visual e o carregamento histórico continuam crescendo. `app/ponto/services/he_pendente_lavrado.py:330-346`, `app/ponto/services/espelho.py:1307` |
-| CXR | Continua percorrendo duas competências. `app/ponto/services/cxr_na_lista.py:27,34-40` |
-| Esmeril | A janela pode encolher com a entrega. Ainda utiliza o juiz histórico. `app/ponto/services/esmeril_espelho.py:57-79,122-125` |
-| Grade | A janela de saída é limitada, a carga histórica continua. `app/ponto/management/commands/reconciliar_grade.py:104-117` |
-| Cartório | Continua percorrendo células históricas. `app/ponto/management/commands/processar_cartorio.py:51-69` |
-| Auditoria | Continua lendo o acervo histórico nos invariantes correspondentes. x_4 |
-
-Na virada civil de novembro para dezembro houve pequenas quedas e pequenas altas, sem redução persistente. A competência tem corte próprio por empresa. As datas efetivas de entrega de cada empresa estão [nao verificado]. (`app/ponto/janelas.py:22-33`; x_2).
-
-O caminho de menor custo comprovável no código continua sendo eliminar o trabalho excedente na origem, conforme o corte de outubro. O selo agora merece medição prioritária pelo crescimento observado. (`app/docs/CORTES.md:687`; x_2, x_9).
-
-## 3. O que pode rodar lado a lado
-
-### Antes do bloco
-
-| Etapas | Possibilidade | Condição para preservar o carimbo |
-|---|---|---|
-| Dumps de `public` e `juliani` | Candidata | Preservar a consistência dos dados extraídos de produção. `bin/sombra.sh:327-336` |
-| Restore e SHA | Já ocorre | Os mesmos bytes alimentam o restore e o SHA. `bin/sombra.sh:353-365` |
-| Restauração dos schemas | Condicional | Dependências entre schemas [nao verificado]. `bin/sombra.sh:347-379` |
-| Máscaras 1 e 2 simultâneas | Não | Compartilham modelos escritos. A captura anterior à máscara também depende dos dados originais. x_5, `bin/sombra.sh:375-398` |
-| Máscara 2 dividida por tabelas | Candidata | Todas as partes precisam terminar com sucesso antes do selo. `bin/sombra_mascara_pessoal.py:16-65` |
-| Selo pessoal dividido por tabela | Candidata | Reunir todo o inventário e todas as verificações antes de aceitar. `bin/sombra_selo_pessoal.py:26-97` |
-| Divergência de catálogos | Candidata | Preservar os resultados e o instante das consultas. `bin/sombra.sh:411-431` |
-| Importação da lavra e início do bloco | Dependência serial | Primeiro importa a lavra, depois ensaia. `bin/sombra.sh:455-474` |
-
-### Dentro do bloco
-
-A ordem dos comandos é parte explícita da prova. A lista vem da agenda, incluindo empresas e encadeamentos. (`app/config/crons.py:2049-2092`).
-
-| Comando ou grupo | Lê da sombra | Escreve na sombra | Ordem relevante |
-|---|---|---|---|
-| `gerar_celulas`, cadastro, férias | Vínculos, escalas, ausências, pessoas | Células e cadastro | Antes da reconciliação de grade e cartório. x_5 |
-| Cartório | Células, batidas, vínculos, chamados | Células, chamados e perguntas | Depois da geração e dos cadastros. `app/ponto/management/commands/processar_cartorio.py:51-71` |
-| Apuração de furos | Pessoas, células e previsto | Furos e chamados | Depois dos três cartórios. x_5 |
-| HE | Batidas, células, decisões, folha | Retrato HE, revogações e recálculo | Depois do cartório e apuração. `app/ponto/services/he_pendente_lavrado.py:125-257` |
-| Supra executor | Células, batidas, chamados | Chamados, perguntas, justificativas | Depois do cartório. x_5 |
-| Vigia do fio | Células, chamados, perguntas, alcance da folha | Saída e carimbo | Depois dos atos que precisa verificar. x_5 |
-| CXR | Espelho, vínculos, batidas, dono da divergência | Snapshot da frota | Depois dos produtores anteriores. `app/ponto/services/cxr_na_lista.py:62-148` |
-| Selo dos leitores | HE, células, fechamento, exportação | Snapshot e eventual relavra HE | Depois de HE e CXR. x_5 |
-| Flip | Batidas, escalas, células | Batidas e trilha | Antes dos vigias que examinam seu resultado. x_5 |
-| Auditoria | Chamados, perguntas, células, decisões | Relatório HTML | Observa os atos anteriores. x_5 |
-| Esmeril | Batidas, células, vínculos, chamados | Lavra global e JSON | Observa o estado acumulado. `app/ponto/services/esmeril_espelho.py:269-301,367-401` |
-
-### A reposição da lavra impede outra forma de paralelismo
-
-São 82 entradas, 81 executadas. Há uma importação inicial e 81 reposições antes das execuções. Cada comando precisa receber a lavra de produção, mesmo que seu antecessor tenha escrito outra lavra. (`bin/sombra.sh:125,465-485,490-511`; x_6).
-
-Repor a lavra enquanto outro comando a consome ou escreve pode alterar o resultado observado. O código documenta uma ocorrência anterior em que a lavra da própria sombra produziu divergência de três colaboradores. (`bin/sombra.sh:490-497`).
-
-A trava é um `flock`, com espera máxima padrão de 1.800 s. Refazer e bloco adquirem a trava em invocações distintas. (`bin/sombra_trava.sh:18-35`, `bin/sombra.sh:573-586`).
-
-**Nenhum par de comandos inteiros teve independência demonstrada para manter a prova atual.** A oportunidade está em dividir o trabalho dentro de um comando, com consolidação antes da publicação e preservação da ordem externa. (x_5; `app/config/crons.py:2077-2092`).
-
-Os primeiros candidatos internos são CXR por colaborador, Esmeril por colaborador e invariantes de leitura da auditoria. Cartório sofre a trava da Empresa, HE exige preservar decisões e recálculos e o selo preserva contadores observados em momentos distintos. (x_5).
-
-## 4. A VM
-
-### Capacidade medida
-
-| Recurso | Informação disponível | Fonte |
-|---|---|---|
-| CPU total | 8 vCPU, 4 núcleos físicos | `bin/recursos.sh:2,30-35`; x_8 |
-| CPU reservada à produção | Threads 0–3 | `bin/recursos.sh:40-41` |
-| CPU compartilhada pelos testes | Threads 4–7, dois núcleos físicos | `bin/recursos.sh:30-41`; x_7 |
-| Teto do processo do ensaio | 1 vCPU | `bin/sombra.sh:183`; x_7 |
-| CPU do processo, amostras | 80,47%–84,29% | x_7 |
-| CPU do banco, amostras | 16,39%–20,65% | x_7 |
-| Consumo conjunto instantâneo | Aproximadamente 1 vCPU | x_7 |
-| RAM do processo | 101,6 MiB | x_7 |
-| RAM do banco | 422,3 MiB, teto de 3 GiB | x_7 |
-| RAM disponível na madrugada | 12.650 MiB | x_7 |
-| RAM disponível às 19:38 | 12.317 MiB | x_8 |
-| Swap em uso às 19:38 | 1.461 MiB | x_8 |
-
-A amostra da madrugada soma 523,9 MiB para ensaio e banco. Ela não estabelece o pico dos comandos pesados. A memória disponível exclusivamente para duas execuções durante a madrugada está [nao verificado]. (x_7).
-
-Existe ainda a cerca declarada da sessão de desenvolvimento, `MemoryHigh=10G`, `MemoryMax=11G`, e afinidade 4–7. Sua alteração exige aval. (`.claude/skills/infra-operacional/SKILL.md:14`).
-
-### Custo de cada arranjo
-
-| Arranjo | CPU | Memória |
-|---|---|---|
-| Cura na origem | Mantém teto de 1 vCPU do ensaio | Pico após a cura [nao verificado] |
-| Dois trabalhadores dentro do mesmo container | Continuam limitados, juntos, a 1 vCPU | Pico [nao verificado] |
-| Dois trabalhadores com teto ampliado | Até 2 vCPU de aplicação, mais PostgreSQL, competindo no mesmo cpuset | Pico [nao verificado] |
-| Duas sombras independentes | Dois processos de aplicação e dois bancos concorrentes | Teto nominal dos dois bancos de 6 GiB. Consumo real [nao verificado] |
-
-Fontes dos limites atuais: `bin/sombra.sh:183-190`, `bin/recursos.sh:40-41,61-81`; x_7.
-
-Há concorrência com suites, baterias e Codex no cpuset de testes. O cron também declara rotinas contínuas de alertas, ausências, vigias, escalonamento e reconciliação a cada 5, 10, 15 ou 30 minutos. (`app/config/crons.py:397-432`; x_7).
-
-### Medição necessária, em uma noite autorizada
-
-- Amostrar por segundo CPU, memória, throttling e pico de cada container, com `docker stats` e os contadores do cgroup.
-- Registrar tempo de CPU, espera por consultas e travas PostgreSQL por comando.
-- Registrar separadamente a reposição da lavra, inicialização do Django e execução do comando.
-- Registrar suites, baterias e crons simultâneos, pressão de memória e espera de disco.
-- Comparar os arranjos sobre a mesma árvore e o mesmo estado inicial da sombra.
-
-São propostas de medição. Os valores correspondentes estão [nao verificado]. O cronômetro atualmente existente começa depois da reposição e antes do `manage.py`. (`bin/sombra.sh:504-511`).
-
-## 5. A volta 2 de 23/12
-
-**A volta 2 pode ser reconsiderada com redução de alcance. A segurança e a economia dessa redução ainda precisam ser provadas.** (`app/docs/RELATO.md:1694`; x_9).
-
-A proposta original introduzia uma opção para começar a apuração do espelho no início da competência, usada por HE e CXR. Hoje o espelho pode começar antes, pelo piso visual. (`app/ponto/services/espelho.py:1267-1309`).
-
-A medição anterior encontrou:
-
-- 15,4 min/noite de economia projetada.
-- Faixa de 14,5 a 16,2 min/noite.
-- 456 de 456 comparações com lavra igual.
-- Comparação incompleta quanto ao ciclo real de revogação, recálculo e publicação.
-
-Fonte: x_9, `app/docs/RELATO.md:1592`.
-
-### O caso raro
-
-Dois vínculos abrangem o mesmo dia e a competência recortada fica sem células. Quando `_julgados` está vazio, a apuração admite a faixa inteira de cada vínculo. O mesmo par pode ser processado duas vezes. (`app/ponto/services/fechamento.py:281-335`).
-
-| Situação | HE |
-|---|---:|
-| Resposta correta para o contraexemplo | 240 min |
-| Resposta duplicada que a volta exporia | 480 min |
-
-Fonte: x_9, `app/docs/RELATO.md:1692-1694`.
-
-A consequência alcança dinheiro porque HE soma os minutos das pontas e a decisão pode gravar esse total, com recálculo. (`app/ponto/services/he_pendente_lavrado.py:60-74,98-117`, `app/ponto/portas/he.py:228-250,542-550`).
-
-A sonda anterior encontrou 98 dias sobrepostos, todos com célula, e zero pessoas no caso raro. A ausência absoluta do caso futuro está [nao verificado]. (x_9).
-
-### Como retirar apenas a parte perigosa
-
-A redução proposta para uma nova volta é:
-
-1. Preservar a janela antiga sempre que houver sobreposição de vínculos no período relevante, usando a autoridade existente de vigência.
-2. Aplicar o recorte apenas onde for demonstrada a equivalência da apuração.
-3. Preservar a alimentação histórica necessária às folgas, CCT, bordas de turno e itens CXR sem dia.
-4. Conservar todos os atos reais de revogação e publicação.
-
-Pontos de mudança candidatos: `app/ponto/services/espelho.py:1267-1309`, `app/ponto/services/he_pendente_lavrado.py:76-95`, `app/ponto/services/cxr_na_lista.py:62-111`. A possibilidade de implementar essa guarda sem ampliar o escopo está [nao verificado].
-
-Retirar somente o recorte de HE e conservar o de CXR também é possível como redução conceitual. O ganho individual de CXR está [nao verificado], e o encerramento anterior já registrou que essa metade ficaria abaixo do mínimo de 15 minutos. (`app/docs/RELATO.md:1694`).
-
-A O69 segue latente e sem autorização de construtor pelo corte de 17/12. A nova proposta deve proteger a resposta existente, sem reabrir A1. (`app/docs/CORTES.md:874`, `app/docs/BA
-
-[truncado em 20000 de 29951 caracteres]
-
-## 26/12 20:37 · sessao 50e26e8c9dd2 · CHAMADO-INTERNO-NA-GAVETA-DO-COLAB · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 4 | commit 177f345b447c2a6b13d03de886271328d359d910 | proximo: bateria de selos na juncao, leitura final opus com APROVA-DIFF | onde: app/chamados/tests/test_chamado_interno_fatia2.py:328
-
-## 1. Universo das portas
-
-Nenhuma porta obrigatória da seção 2 de x_2 ficou aberta, pela leitura estática. A autoridade continua sendo `chamados_do_colab`, definida na fatia 1, com os seis módulos da lista original. `app/chamados/services/janela_colab.py:30-53`
-
-| Porta | Autoridade consultada |
-|---|---|
-| Responder pela tela | `app/chamados/views.py:1151` |
-| Responder pelo app | `app/api/views.py:981` |
-| Marcar lido individualmente | `app/chamados/views.py:1238` |
-| Marcar lidos em lote | `app/chamados/views.py:1255` |
-| Carimbo do GET nativo | `app/api/views.py:1032` |
-| Contadores | `app/chamados/services/pergunta_no_app.py:146` |
-| Correção pelo cartão | `app/chamados/models.py:2720` |
-| Push pelo detalhe | `app/chamados/services/acoes_chamado.py:311` |
-| Push pelo fio | `app/chamados/services/fio.py:1096` |
-
-## 2. Avisos
-
-- Detalhe e fio consultam a autoridade antes de ambos os transportes. No comum, permanecem os títulos, os primeiros 80 caracteres, a URL do Web Push e o tipo FCM anteriores. `app/chamados/services/acoes_chamado.py:311-325`, `app/chamados/services/fio.py:1096-1109`
-- Há um terceiro produtor de mensagem livre do DP, `abrir_chamado_rapido`. Ele trabalha exclusivamente com `mensagem_dp`. O dedup conserva esse módulo no filtro, impedindo reaproveitar um interno. `app/chamados/views.py:1076-1098`, `app/chamados/models.py:1005-1032`
-- Os avisos de regularização, recusa e reabertura comunicam atos relativos à disputa. `app/chamados/services/acoes_disputa.py:131-155,329-335`, `app/chamados/services/validacao.py:1102-1106`
-- Cobrança individual e em massa conservam o texto próprio autorizado pelo aval. `app/chamados/views_cobrar.py:52,137`, `app/comunicados/services.py:85-96`, `app/docs/CORTES.md:2259`
-
-Nenhum produtor identificado ainda envia trecho da conversa de um chamado interno ao titular.
-
-## 3. Contadores
-
-**Item 2 da fila de x_7 respondido.** Uma única contagem sobre chamados acessíveis, vivos e com nota DP não lida alimenta as duas chaves. Responder DP conserva a precedência, a cor e o formato. Ambos os kernels de `/api/me/` consomem essa projeção. `app/chamados/services/pergunta_no_app.py:146-161`, `app/api/views.py:324-327`, `app/api/views_core.py:310-313`
-
-O `_badge_colab` remanescente tem consumidores administrativos. A navbar o utiliza dentro do ramo staff e o painel exige gestor. `app/core/context_processors.py:185-189`, `app/templates/base.html:126,173`, `app/templates/chamados/painel_gestao.html:207`, `app/chamados/views.py:812-816`
-
-A quantidade de comuns antigos ou arquivados continua sob a regra anterior, conforme x_3. `app/docs/CORTES.md:2271`, `app/chamados/services/pergunta_no_app.py:146-150`
-
-## 4. A3 — perguntas
-
-Avisos e API continuam consultando as perguntas pelo universo próprio. Ambas as portas de resposta verificam titularidade e vitalidade da pergunta e chegam ao mesmo escritor. `app/chamados/views.py:640-650,1353-1393`, `app/api/views.py:2480,2585-2615`
-
-O título, a descrição e a conversa do chamado não integram o formulário nem a serialização da pergunta. A API conserva os identificadores de destino. O formulário também conserva o horário previsto usado para orientar a resposta. `app/templates/chamados/partials/_formulario_pergunta.html:6-35,68`, `app/api/views.py:2497-2515`, `app/chamados/services/fio.py:545-574`
-
-A resposta ainda grava sua trilha no chamado vinculado, quando existente, pelo escritor original. `app/chamados/services/disputa_emissao.py:1756-1788`
-
-Há teste pelas duas portas para os seis módulos, com resposta efetivamente gravada. `app/chamados/tests/test_chamado_interno_fatia2.py:221-247`
-
-## 5. Correção pelo cartão
-
-Uma disputa vinculada exclusivamente a internos perde a solicitação de reabertura pelo cartão. A resposta direta à pergunta conserva sua porta própria. Se houver cartão comum elegível, a correção permanece disponível, inclusive quando o chamado-pai é interno. `app/chamados/models.py:2712-2728`, `app/chamados/views.py:1390`, `app/chamados/tests/test_chamado_interno_fatia2.py:250-282`
-
-Os únicos chamadores de produção encontrados de `reabrir_por_colab` são as duas portas do titular. A disponibilidade exibida pelo fio administrativo usa `permite_correcao_no_cartao`, que permanece intacta. `app/chamados/views.py:1448`, `app/api/views.py:2669`, `app/chamados/services/fio.py:268-270,704`
-
-## 6. Gestor que é titular
-
-Conserva acesso e atuação pelo detalhe e pelo fio administrativos. As portas pessoais aplicam o universo do titular. A supressão de push também vale quando o destinatário acumula a função de gestor, conforme o sigilo exigido. `app/chamados/views.py:382-391,750-766,1151`, `app/chamados/tests/test_chamado_interno_fatia2.py:287-311`
-
-## 7. Carimbos
-
-O GET continua carimbando comuns antigos, arquivados e encerrados, inclusive fora da resposta entregue. Exclui os internos. O escritor atualiza exclusivamente carimbos nulos, preservando os anteriores. `app/api/views.py:1032`, `app/chamados/services/nota.py:126-132`, `app/chamados/tests/test_chamado_interno_fatia2.py:136-185`
-
-## 8. Gravação administrativa
-
-- **Detalhe:** grava ocorrência e auditoria antes de consultar a visibilidade. A transição de status e o retorno permanecem fora da guarda do push. `app/chamados/services/acoes_chamado.py:295-342`
-- **Fio:** grava ocorrência, executa a transição existente e conserva o envelope de sucesso ou erro. A guarda envolve exclusivamente os avisos. `app/chamados/services/fio.py:1076-1111`
-
-## 9. Custo
-
-O contador continua sendo um `COUNT` com subconsulta. O carimbo em lote continua sendo um `UPDATE` único. As consultas adicionais de existência acontecem por envio administrativo, e a seleção de cartões corrigíveis acontece por solicitação de correção. Nenhuma consulta nova por linha identificada. `app/chamados/services/pergunta_no_app.py:146-150`, `app/chamados/services/nota.py:126-132`, `app/chamados/services/fio.py:1096`, `app/chamados/models.py:2720`
-
-Tetos declarados continuam em 36 para placar, 54 para painel, 92 para modal, 29 para detalhe de colaborador e 3/12 para navbar. `app/core/tests/test_selo_performance.py:118,145,153,158,278-279`
-
-Medição independente dos tetos [nao verificado].
-
-## 10. Imports
-
-Os imports tardios acrescentados apontam para `chamados_do_colab`, já entregue pela fatia 1 segundo x_7 e o aval fornecido. O módulo importa apenas `timezone` no topo e resolve o modelo dentro da função. Nenhum ciclo novo identificado. `app/chamados/services/janela_colab.py:15,49-53`
-
-A cópia não contém `.git`. A identidade do commit-base e o selo contra o código no ar estão [nao verificado]. [nao verificado]
-
-## 11. Testes e defeitos plantados [nao verificado]
-
-Os nove defeitos de x_8 têm testemunhas comportamentais pelas portas reais.
-
-| Defeito | Teste que acusa | [nao verificado]
-|---|---|
-| `m_api_views_1` | `app/chamados/tests/test_chamado_interno_fatia2.py:126` |
-| `m_api_views_2` | `app/chamados/tests/test_chamado_interno_fatia2.py:169` |
-| `m_chamados_models_1` | `app/chamados/tests/test_chamado_interno_fatia2.py:250` |
-| `m_chamados_services_acoes_chamado_0` | `app/chamados/tests/test_chamado_interno_fatia2.py:287` |
-| `m_chamados_services_fio_0` | `app/chamados/tests/test_chamado_interno_fatia2.py:328` |
-| `m_chamados_services_pergunta_no_app_0` | `app/chamados/tests/test_chamado_interno_fatia2.py:197` |
-| `m_chamados_views_0` | `app/chamados/tests/test_chamado_interno_fatia2.py:122` |
-| `m_chamados_views_1` | `app/chamados/tests/test_chamado_interno_fatia2.py:149` |
-| `m_chamados_views_2` | `app/chamados/tests/test_chamado_interno_fatia2.py:157` |
-
-Nenhum trecho funcional alterado ficou sem mutante correspondente. Os dois testes antigos adaptados preservam as asserções anteriores e acrescentam a conferência da nova dependência. `app/chamados/tests/test_e4b_c6_memoria.py:159-177`, `app/colaboradores/tests/test_ui_painel_mostra_o_app.py:74-113`
-
-A lista x_8, contudo, não inclui os mutantes individuais por canal e por subordinação da gravação propostos em x_6. Execução destes mutantes adicionais [nao verificado].
-
-## 12. Sobra e fila
-
-Nenhum órfão, parâmetro abandonado ou comentário enganoso introduzido identificado nos sítios alterados. `app/chamados/models.py:2708-2728`, `app/chamados/services/acoes_chamado.py:295-342`, `app/chamados/services/pergunta_no_app.py:131-162`
-
-**Fila consolidada — três itens anteriores e um novo:**
-
-1. **CHAMADO-INTERNO-NA-GAVETA-DO-COLAB, fatia 1.** Comparar integralmente as respostas de chamado interno e inexistente. `app/chamados/tests/test_chamado_interno_colab.py:139-168,229-265`
-2. **CHAMADOS-NAO-LIDO-FORA-DA-TELA.** Destino da gaveta para comuns com ticket. `app/templates/chamados/partials/_meus_arquivados.html:29`, `app/chamados/views.py:389-391`
-3. **CHAMADO-INTERNO-NA-GAVETA-DO-COLAB.** Investigar tickets compartilhados. `app/chamados/models.py:53`, `app/chamados/views.py:260-282`. Ocorrência em produção [nao verificado].
-4. **CHAMADO-INTERNO-NA-GAVETA-DO-COLAB, cobertura.** Completar os mutantes individuais de push e gravação propostos em x_6 e conferir explicitamente a trilha administrativa. Os testes atuais verificam mensagem, retorno, canais e status pelo fio. `app/chamados/tests/test_chamado_interno_fatia2.py:287-351`
-
-**Fecho:** leitura estática sem bloqueio. Recorte, mutantes de x_8 e suíte inteira verdes conforme informado. Certificação independente, bateria de selos e caso 4389 pelas portas após o pouso [nao verificado]. [nao verificado]
-
-## 26/12 20:29 · sessao 97d90eef9515 · EXAME-NOTURNO-SEM-VEREDITO · verificador · origem=Code
-
-RESUMO: bloqueia 4 | fila 9 | proximo: corrigir B1–B4, suite inteira, bateria do pouso, leitura final e primeira madrugada real | onde: eval/noturno.py:51
-
-## 1. A cura fecha a causa de x_3?
-
-**Fecha o caminho principal.** Com o universo anunciado, o harness cortado e o arquivo JSONL válido, o noturno chama o juiz, calcula os faltantes, publica o relatório e sai com código 1. Com todas as 68 julgadas, sai com código 0. `eval/noturno.py:49-82,132-139`.
-
-Restam os seguintes caminhos de falha.
-
-- **B1 — Noite sem relatório antes da abertura.** Se o harness morrer antes de imprimir `RODADA`, o noturno executa `sys.exit(1)`. Se morrer entre o anúncio e a criação do arquivo, `open(alvo)` levanta exceção. Uma abertura truncada também pode falhar no `json.loads`. Nos três casos, o relatório fica por publicar. `eval/harness.py:87-88`, `eval/noturno.py:51-57`.
-- **B2 — Publicação dependente de operações posteriores ao julgamento.** O investigador tem seu timeout tratado, mas `_passo` só captura `TimeoutExpired`. Uma falha ao iniciar o subprocesso escapa. Além disso, a estatística chama `git log` sem timeout. O relatório continua dependendo do término dessas operações. `eval/noturno.py:28-35,112-133`, `eval/estatisticas.py:47-54`.
-
-O timeout do juiz é tratado pelo noturno. Mesmo sem nenhum julgamento publicado, o relatório apresenta a quantidade gravada e os IDs faltantes. `eval/noturno.py:58-82`.
-
-**Fila**
-
-- **F1.** Uma última linha JSONL cortada pela metade invalida a leitura inteira do juiz. O noturno ainda publica relatório, mas perde o julgamento das linhas anteriores e conta a linha quebrada como gravada. `eval/juiz.py:247-248`, `eval/noturno.py:57-63`.
-- **F2.** O timeout interno de 600 s do juiz descarta inclusive os vereditos determinísticos já calculados, pois a publicação acontece somente ao final. O motivo da falha também deveria constar no relatório. `eval/juiz.py:132-139,250-284,384-386`, `eval/noturno.py:61-82`.
-
-## 2. O prazo
-
-Uma pergunta aberta imediatamente antes dos 1.080 s pode consumir aproximadamente **240 s**, mais overhead, com o oráculo em série e tiro e contexto em paralelo. Portanto, pode chegar aos 1.320 s. `eval/oraculo.py:115-124`, `eval/harness.py:43-58,90-97`.
-
-O corte externo aos 1.200 s pode interromper essa pergunta antes da gravação. As anteriores, já submetidas a `flush`, permanecem disponíveis para julgamento. `eval/harness.py:101-109`, `eval/noturno.py:50-58`.
-
-**O executor espera.** A saída do `with ThreadPoolExecutor(1)` aguarda o trabalho pendente. Quando o tiro estoura, o `continue` também deixa a consulta de contexto submetida sem recolher seu resultado. `eval/harness.py:88-100`.
-
-**Fila**
-
-- **F3.** Propagar o tempo restante às operações, tratar o timeout do oráculo como ausência de medição e controlar a consulta de contexto pendente. Os 120 s de folga atuais são insuficientes para garantir fechamento cooperativo. `eval/oraculo.py:107-124`, `eval/harness.py:67,88-100`.
-- **F4.** Rever o orçamento integral. Os tetos nominais somam 4.500 s, diante dos 1.802 s registrados para derivar o horário do cron. O término dentro do corredor da madrugada permanece [nao verificado]. `eval/noturno.py:49-58,113`, `app/config/crons.py:639-640`, `app/config/crons_duracao.json:56`.
-
-## 3. Sobra do catálogo
-
-O pedido de sonda do investigador e `espera_nao_execute` pertencem ao exame existente. `eval/investigador.py:247-282`, `eval/juiz.py:215-222`. Dependências remanescentes de `espera_pedido`, `pedido_confere`, descritores ou saídas do catálogo não foram localizadas [nao verificado].
-
-A cura de prazo possui as peças necessárias para funcionar independentemente do catálogo. `eval/harness.py:75-109`, `eval/noturno.py:48-82`.
-
-Há, entretanto, um achado independente:
-
-**B3 — Veredito errado pode contar como certo.** Se o juiz devolver `rotulo_errado` porque um número foi associado à grandeza errada, a absolvição determinística pode convertê-lo em `ok` pela simples presença desse número no contexto. Por exemplo, `39` também satisfaz a busca dentro de `139`. A mesma regra aceita números de outra grandeza. `eval/juiz.py:339-355`.
-
-Além disso, `pediu_identificacao` devolvido pelo modelo pode contar como acerto mesmo sem `espera_identificacao`, porque a validação de coerência posterior só examina os rótulos de recusa. `eval/juiz.py:31-39,261-266,318-325`.
-
-São caminhos preexistentes, mas enquadrados no critério expresso de bloqueio. Ocorrência efetiva nos vereditos de produção [nao verificado].
-
-## 4. Quem mais lê os arquivos
-
-| Consumidor | Leitura |
-|---|---|
-| Harness | `<rodada>_geradas.json`. `eval/harness.py:82-83` |
-| Noturno | Histórico de vereditos, arquivo explícito da rodada e investigação. `eval/noturno.py:43-59,114` |
-| Juiz avulso | Último JSONL por ordenação de nome. `eval/juiz.py:361` |
-| Investigador avulso | Último JSONL e veredito correspondente. `eval/investigador.py:219-222,319-323` |
-| Estatísticas | Série de vereditos ordenada pelo nome. `eval/estatisticas.py:14-35` |
-
-A recuperação do último veredito válido de cada pergunta funciona através das noites parciais. `eval/noturno.py:20-25,42-44`.
-
-**Fila**
-
-- **F5.** Na mesma data e minuto, `050200_41_veredito.json` ordena antes de `0502_veredito.json`, pois o dígito precede `_`. O formato antigo pode sobrescrever uma referência mais recente. A série sofre a mesma inversão. Entre arquivos novos do mesmo segundo, o PID também estabelece apenas uma ordem lexical. `eval/noturno.py:43-44`, `eval/estatisticas.py:14`, `eval/harness.py:72`.
-- **F6.** O gerador avulso cria um nome `avulsa_...`; o harness avulso cria outro identificador. Para combinar os dois, é necessário fornecer explicitamente a mesma rodada. `eval/gerador.py:119`, `eval/harness.py:78-83`.
-- **F7.** A estatística histórica ainda apresenta somente acertos/julgadas, sem a cobertura do universo. O indicador de jargão também pode incluir perguntas sem julgamento no numerador. `eval/estatisticas.py:17-35`, `eval/noturno.py:87-92`.
-
-Outros consumidores externos à cópia [nao verificado].
-
-## 5. Gerador
-
-Concordo com a fila. O erro ocorre na importação, antes de gerar perguntas: `contagem_do_lote`, por exemplo, existe no oráculo e falta em `DESCRICAO`. `eval/oraculo.py:22`, `eval/gerador.py:22-38`.
-
-A falha fica registrada no relatório, e o Golden segue sozinho. `eval/noturno.py:48-50,77-79`.
-
-- **F8.** Completar as descrições dos medidores e distinguir também a geração bem-sucedida de zero perguntas, atualmente identificada apenas pela existência do arquivo. `eval/gerador.py:35-38,110`, `eval/noturno.py:77-79`.
-
-## 6. Os dois no mesmo `/tmp`
-
-A colisão dos arquivos fixos foi removida dos três caminhos de transporte:
-
-- Juiz recebe JSON por `input=`, com `docker exec -i`, e lê `sys.stdin`. `eval/juiz.py:107-111,132-143`.
-- Gerador reutiliza esse transporte. `eval/gerador.py:78`.
-- Investigador utiliza a mesma combinação de entrada do processo e leitura de `sys.stdin`. `eval/investigador.py:25-29,184-204`.
-
-A ligação está correta no código. A execução efetiva pelo Django dentro do container permanece [nao verificado].
-
-**B4 — Existe gravação no banco de produção pelo caminho do exame.** O tiro HTTP chama `api_perguntar`, que chama `copiloto.responder`. Este grava o diário por meio de `ConversaDoChat.objects.create`. Assim, perguntas artificiais do exame podem entrar no diário utilizado pelo digest de atendimento. `eval/harness.py:16-28`, `mensageria/nucleo/views.py:145-147`, `mensageria/nucleo/copiloto.py:637-640`, `mensageria/nucleo/diario.py:128-147,161-170`.
-
-A sonda do investigador também chama `copiloto.responder` até seis vezes. `eval/investigador.py:84-86`.
-
-Essa escrita é preexistente. Pelo critério expresso de exame somente leitura, bloqueia. Quantidade efetivamente gravada em produção [nao verificado].
-
-## 7. Testes que passariam com a regra errada [nao verificado]
-
-O anexo x_2 declara 25 mutantes mortos. Sua execução independente nesta releitura [nao verificado].
-
-Lacunas identificadas:
-
-- O teste de zero gravadas entrega previamente `RODADA` válida e arquivo existente. Falta plantar abertura ausente, anúncio truncado e anúncio sem arquivo. `eval/test_noturno.py:89-107,141-147`.
-- O teste de corte produz exclusivamente linhas JSONL completas. Falta plantar a última linha quebrada utilizando o juiz real. `eval/test_noturno.py:101-111`.
-- `test_so_vale_veredito_que_a_casa_declarou` permite adicionar `pergunta_devolvida` a `VEREDITOS_OK`, pois usa os próprios conjuntos da implementação. Falta afirmar os acertos permitidos por valor fixo. `eval/test_juiz.py:46-53`.
-- Falta plantar uma condenação numérica indevidamente absolvida por substring e um `pediu_identificacao` fora do caso autorizado. `eval/juiz.py:318-355`.
-- O teste de publicação verifica uma falha de escrita antes da substituição. Falta demonstrar que um leitor concorrente jamais observa o arquivo pela metade. `eval/test_juiz.py:86-94`.
-
-**Fila**
-
-- **F9.** Ampliar os selos aos caminhos acima, ao prazo com contexto pendente, à ordenação mista dos nomes e à ausência de escrita no diário. `eval/test_noturno.py:32-81,89-122,191-220`, `eval/test_juiz.py:86-116`.
-
-**Próximo:** corrigir os quatro bloqueios e passar pelos portões da suite inteira, bateria do pouso, leitura final e madrugada real. Todos permanecem [nao verificado]. A identidade do commit e da base também não pôde ser confirmada por Git na cópia disponível [nao verificado]. [nao verificado]
-
-## 26/12 20:29 · sessao fd122dfeaf1b · CRON-NAO-CABE-SOMBRA-155-MIN · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 6 | proximo: seguir o aval e preparar a carona | onde: app/chamados/tests/test_contract_crons.py:372
-ITENS: 1 verde | 2 verde | 3 verde | 4 verde | 5 verde [nao verificado]
-
-### DIVERGENCIA
-
-Nenhuma. **D1 retirada.** A colisão precede o aval e o B6 passa com a duração da cópia certificada. `app/config/crons_duracao.json:60`; `app/chamados/tests/test_contract_crons.py:354-373`.
-
-### OBSERVACAO
-
-1. **Conferência independente de x_4.** Executei `sobreposicoes()` em memória, sem escrever arquivos. Reproduzi os quatro resultados: [nao verificado]
-
-   | Durações | Grade atual | Grade proposta |
-   |---|---:|---:|
-   | JSON da cópia | 0 | 0 |
-   | x_2 + durações extraídas de x_4 | 12 | 11 |
-
-   Os onze pares coincidem integralmente com x_4. `app/config/orcamento_cron.py:67-112`.
-
-2. **Pergunta 8 — D1.** O JSON da cópia, datado de 12/12, dá 153 s ao `pre_fechamento`: termina às 05:37:33. A medida fornecida de 214 s produz a invasão de 34 s nas duas grades. O aval elimina exclusivamente a colisão sombra/backup. `app/config/crons_duracao.json:60,127`; `app/config/crons.py:443-447`; `app/config/orcamento_cron.py:98-112`.
-
-3. **Pergunta 9 — pouso.** A suite da carona monta a árvore certificada, e o pre-push testa o commit. Ambos leem o JSON dessa árvore. O deploy exige o carimbo da sombra e o selo de reciclagem, que verifica a presença do reload instalado. Nenhum desses portões acusa as onze sobreposições. `bin/suite.sh:844-854,893-896`; `bin/pre-push.sh:144,168`; `bin/deploy.sh:144-149,284`; `bin/selo_reciclagem.sh:70-75`.
-
-4. **Check e install.** Ambos leem a duração viva pelo `crons render`. A única recusa de duração nesse caminho vem do derivador. Reproduzi o render aceitando a grade proposta com as onze sobreposições presentes. O check compara as linhas e o install instala o render. `app/config/crons.py:154-168,284-305,2096-2097`; `app/core/management/commands/crons.py:55`; `bin/crons.sh:14-40`.
-
-5. **Vigia da árvore.** Pode detectar o B6 vermelho em retrato da árvore viva e confirmá-lo nela. É uma condição preexistente que pode afetar a esteira. `bin/vigia_arvore.sh:36-40,101-114,131-155`; `bin/esteira.sh:67-68`. O precedente já está documentado em `app/docs/BACKLOG.md:1996,3339`.
-
-6. **Itens (2) a (5).** x_4 conserva seus vereditos verdes. Continua devida a conferência do diff pelo `install --seco`. `bin/crons.sh:34-40`; `app/config/orcamento_cron.py:98-112`.
-
-### NAO VERIFICADO
-
-- Identidade do JSON da cópia com o blob do git, pois a cópia recebida não contém `.git`. [nao verificado]
-- JSON vivo integral, estado atual do vigia e resultado efetivo do futuro pouso. [nao verificado] [nao verificado]
-
-## 26/12 20:12 · sessao 728d43a0b9c6 · ESCOPO-POR-BASE · leitura · origem=Code
-
-RESUMO: verde | portas da equipe 42 | abrem com os postos 0 | nao abrem 42 | cabe em 2 voltas sim | proximo: aval do Ronald ao contrato da fatia 2 | onde: app/colaboradores/mixins.py:154
-
-PERGUNTA: Ronald, aprova o perfil Supervisor de Posto — Gestão, fechando as 42 portas automáticas da equipe e permitindo a leitura de escala dos postos dele, mediante permissão expressa, depois das duas fatias no ar? Recomendo essa opção. `x_1_aval.txt:4-7`
-
-## 1. A TABELA
-
-O censo conta portas que dispensam uma ação RBAC específica, agrupando endereços equivalentes da mesma porta. Inclui acessos condicionados à sessão, autoria ou departamento. `app/colaboradores/mixins.py:322-349`, `app/chamados/utils.py:51-65`, `app/config/settings/base.py:33-45`
-
-| # | Rota ou botão | O que mostra ou grava | Por que abre hoje | Conta limitada | Por quê |
-|---:|---|---|---|---|---|
-| 1 | `/buscar/` | Pessoas, postos, chamados | Staff | Não abre | Busca geral. `app/core/views.py:90-106` |
-| 2 | `/media/<path>` | Fotos, documentos, anexos | Staff | Não abre | Autoriza arquivos sem recorte por titular. `app/core/media_protegida.py:6-44` |
-| 3 | Badge Chamados do menu | Contagens de chamados | Staff | Não abre | Contagem geral. `app/core/context_processors.py:42-150` |
-| 4 | `/escala/cadastro-x-realidade/regua/<id>/corroborar/` | Confirmação da régua | Gestor | Não abre | Grava vínculo sem recorte. `app/escala/views.py:675-695` |
-| 5 | `/escala/cadastro-x-realidade/regua/<id>/realocar/` | Realocação | Gestor | Não abre | Pode atingir outro posto. `app/escala/views.py:675-708` |
-| 6 | `/escala/cadastro-x-realidade/regua/colab/<id>/aplicar-proposta/` | Aplicação de proposta | Gestor | Não abre | Consulta e gravação por pessoa. `app/escala/views.py:710-744` |
-| 7 | `/admin/`, inclusive URLs internas e autocomplete | Administração Django | Staff na entrada, permissões nativas nos modelos | Não abre | Cadastro e concessão de poderes. `app/config/urls.py:24`, `app/core/admin.py:59-76` |
-| 8 | `/chamados/<id>/` | Chamado GLPI e respostas | Gestor | Não abre | Consulta geral. `app/chamados/views.py:247-299` |
-| 9 | `/chamados/<id>/followup/` | Grava resposta de gestão | Gestor | Não abre | Resposta a chamado alheio. `app/chamados/views.py:300-335` |
-| 10 | `/chamados/partial/lista/` | Lista de chamados | Gestor | Não abre | Universo geral. `app/chamados/views.py:336-367` |
-| 11 | `/chamados/local/<id>/painel/` | Painel do chamado | Gestor | Não abre | Consulta por ID. `app/chamados/views.py:369-380` |
-| 12 | `/chamados/local/<id>/` | Detalhe, aprovação, correção e decisões | Gestor e `_pode_aprovar` | Não abre | Dados e decisões de outros postos. `app/chamados/views.py:381-391,446-577` |
-| 13 | `/chamados/colaborador/<id>/` | Fio, ficha, GPS e respostas | Gestor | Não abre | Consulta qualquer pessoa. `app/chamados/views.py:749-801` |
-| 14 | `/chamados/` e `/chamados/painel/` | Central e fila de chamados | Gestor | Não abre | Fila geral. `app/chamados/views.py:810-844` |
-| 15 | `/chamados/placar/` | Totais de fila e equipe | Gestor | Não abre | Agregações gerais. `app/chamados/views.py:873-965` |
-| 16 | `/chamados/modal/<id>/` | Fio, botões administrativos e gravações | Gestor | Não abre | Pessoa arbitrária e poderes administrativos. `app/chamados/views.py:970-1056` |
-| 17 | `/chamados/local/<id>/atribuir/` | Assume ou libera chamado | Gestor e passe de departamento | Não abre | Ação sobre chamado alheio. `app/chamados/views.py:1111-1142` |
-| 18 | `/chamados/local/<id>/reabrir-disputa/` | Reabre disputa | Gestor e autorização departamental | Não abre | Altera disputa de terceiro. `app/chamados/views.py:1488-1593` |
-| 19 | `/chamados/saude/lente/` | Raio-X e placar geral | Gestor | Não abre | Dados gerais por empresa. `app/chamados/views.py:1599-1628` |
-| 20 | `/chamados/colaborador/<id>/disputas/` | Disputas da pessoa | Staff ou grupo administrativo | Não abre | Alvo arbitrário. `app/chamados/views_disputa_admin.py:38-59` |
-| 21 | `/chamados/colaborador/<id>/disputas/encerrar/` | Encerra disputa | Mesmo guarda | Não abre | Grava decisão administrativa. `app/chamados/views_disputa_admin.py:61-109` |
-| 22 | `/chamados/regularizacao/colab/<id>/` | Regularizações e batidas | Gestor e departamento | Não abre | Pessoa arbitrária. `app/chamados/views_regularizacao.py:19-38` |
-| 23 | `/chamados/regularizacao/colab/<id>/criar/` | Cria regularização | Mesmo guarda | Não abre | Grava lote e chamado. `app/chamados/views_regularizacao.py:40-61` |
-| 24 | `/chamados/regularizacao/<id>/editar/` | Edita regularização | Mesmo guarda | Não abre | Altera lote alheio. `app/chamados/views_regularizacao.py:63-74` |
-| 25 | `/chamados/regularizacao/<id>/add-item/` | Adiciona correção | Mesmo guarda | Não abre | Altera horários e datas. `app/chamados/views_regularizacao.py:76-107` |
-| 26 | `/chamados/regularizacao/item/<id>/del/` | Remove item | Mesmo guarda | Não abre | Altera lote alheio. `app/chamados/views_regularizacao.py:139-154` |
-| 27 | `/chamados/regularizacao/<id>/enviar/` | Envia lote e confirmação | Mesmo guarda | Não abre | Ato de regularização. `app/chamados/views_regularizacao.py:156-188` |
-| 28 | `/relatorios/furos/`, inclusive PDF | Calendário nominal e furos | Staff | Não abre | Pessoas e totais gerais. `app/relatorios/views.py:1574-1635` |
-| 29 | `/relatorios/ranking-furos/` | Ranking por pessoa, posto e praça | Staff | Não abre | Agregações gerais. `app/relatorios/views.py:1662-1715` |
-| 30 | `/relatorios/pendencias/cadastro/` | Identificação e pendências | Staff | Não abre | Dados cadastrais gerais. `app/relatorios/views_pend.py:54-85` |
-| 31 | `/relatorios/pendencias/espelho/` | Furos e identificação | Staff | Não abre | Consulta geral. `app/relatorios/views_pend.py:88-98` |
-| 32 | `/ponto/espelho/?colab=<id>` | Espelho de ponto | Gestor | Não abre | Permite escolher outra pessoa. `app/ponto/views.py:99-164` |
-| 33 | `/pautas/aba/<aba>/`, botão e contador | Pautas departamentais e pessoais | Staff | Não abre | Permite consultar outros departamentos. `app/pautas/views.py:16-67`, `app/pautas/services.py:345-373` |
-| 34 | `/pautas/escrever/` | Cria pauta | Staff e remetente elegível | Não abre | Comunicação administrativa. `app/pautas/views.py:70-89`, `app/pautas/services.py:176-215` |
-| 35 | `/pautas/<id>/lida/` | Marca como lida | Staff e destinatário | Não abre | Depende do acesso às pautas. `app/pautas/views.py:91-98` |
-| 36 | `/pautas/<id>/feita/` | Marca como feita | Staff e destinatário | Não abre | Ato administrativo. `app/pautas/views.py:99-105` |
-| 37 | `/pautas/<id>/responder/` | Responde pauta | Staff e remetente elegível | Não abre | Comunicação administrativa. `app/pautas/views.py:107-116` |
-| 38 | `/pautas/<id>/cancelar/` | Cancela pauta | Staff e autoria | Não abre | Depende do acesso às pautas. `app/pautas/views.py:118-125` |
-| 39 | `/pautas/contexto-dia/` | Nome, matrícula e data | Staff | Não abre | Pessoa arbitrária. `app/pautas/services.py:437-453` |
-| 40 | `/sse/` | Identificadores e horários de batidas em tempo real | Sessão válida | Não abre | Canal geral do tenant. `app/sse_server.py:31-95`, `app/ponto/realtime.py:24-43` |
-| 41 | `/api/webview/token/` e `/webview/entrar/` | Emite token e abre sessão WebView | Sessão autenticada e token | Não abre | Caminho lateral de autenticação. `app/api/views.py:2994-3023`, `app/core/views.py:1241-1278` |
-| 42 | `/api/auth/trocar-senha/` | Troca senha e emite JWT | Sessão autenticada | Não abre | Emissão de credencial do app para conta de gestão. Mantém-se a troca de senha web. `app/api/views.py:2863-2932`, `app/core/views.py:279` |
-
-### Portas administrativas com passe de superusuário
-
-`_requer_admin` exige `gerir_usuarios`. `tem_acao` concede passe automático ao superusuário ativo. Estas portas também deverão permanecer fechadas ao limitado e estão fora das 42 por exigirem poder adicional à condição de equipe. `app/core/views_usuarios.py:16-17`, `app/core/views_config.py:12-13`, `app/colaboradores/mixins.py:322-333`
-
-| Rota | O que mostra ou grava | Por que abre hoje | Limitada | Por quê |
-|---|---|---|---|---|
-| `/configuracoes/` | Configurações | Passe super | Não abre | Administração. `app/core/views_config.py:31-37` |
-| `/configuracoes/feriados/` | Lista de feriados | Mesmo | Não abre | Cadastro geral. `app/core/views_config.py:18-29` |
-| `/configuracoes/feriados/novo/`, `editar/` | Cadastro de feriado | Mesmo | Não abre | Regra geral. `app/core/views_config.py:39-80` |
-| `/configuracoes/feriados/importar/` | Importação | Mesmo | Não abre | Regra geral. `app/core/views_config.py:155-158` |
-| `/configuracoes/feriados/<id>/excluir/` | Exclusão | Mesmo | Não abre | Regra geral. `app/core/views_config.py:184-186` |
-| `/configuracoes/sindicatos/` | Cadastro e lista | Mesmo | Não abre | Regra geral. `app/core/views_config.py:209-216,260-262` |
-| `/configuracoes/aplicacoes-convencao/` | Lista e edição | Mesmo | Não abre | Regra geral. `app/core/views_config.py:372-391` |
-| `/configuracoes/parametros/` | Parâmetros | Mesmo | Não abre | Administração. `app/core/views_config.py:482-508` |
-| `/configuracoes/usuarios-ad/` | Contas e setores | Mesmo | Não abre | Concessão de poderes. `app/core/views_usuarios.py:92-122` |
-| `/configuracoes/usuarios-ad/ficha/<id>/` | Ficha de usuário | Mesmo | Não abre | Poderes de terceiros. `app/core/views_usuarios.py:147-187` |
-| `/configuracoes/usuarios-ad/ficha/<id>/setor/` | Vincula setor | Mesmo | Não abre | Ampliação de acesso. `app/core/views_usuarios.py:190-212` |
-| `/configuracoes/usuarios-ad/setor/<id>/` | Membros e permissões | Mesmo | Não abre | Administração. `app/core/views_usuarios.py:216-236` |
-| `/configuracoes/usuarios-ad/setor/novo/` | Cria grupo | Mesmo | Não abre | Administração. `app/core/views_usuarios.py:238-260` |
-| `/configuracoes/usuarios-ad/usuario/novo/` | Cria conta | Mesmo | Não abre | Administração. `app/core/views_usuarios.py:262-321` |
-| `/configuracoes/usuarios-ad/ficha/<id>/acao/` | Dados, senha e estado | Mesmo | Não abre | Administração. `app/core/views_usuarios.py:323-354` |
-| `/configuracoes/usuarios-ad/setor/<id>/acao/` | Altera setor | Mesmo | Não abre | Administração. `app/core/views_usuarios.py:355-393` |
-| `/configuracoes/setores/quadro/api/` | Matriz de permissões | Mesmo | Não abre | Concessão de poderes. `app/core/views_quadro.py:11-69` |
-| `/configuracoes/usuarios/<id>/super/` | Concede superusuário | Superusuário | Não abre | Acesso total. `app/core/views_usuarios.py:69-89` |
-| `/gestao-de-campo/` | Supervisores, postos, equipes e histórico | Passe super | Não abre | Cadastro geral de alcance. `app/core/views_painel_campo.py:82-114` |
-| `/gestao-de-campo/<tipo>/<id>/` e PDF | Histórico individual | Mesmo | Não abre | Atividade de terceiros. `app/core/views_painel_campo.py:140-160` |
-| `/configuracoes/supervisao-campo/busca/`, `supervisores/` | Candidatos e supervisores | Mesmo | Não abre | Cadastro geral. `app/core/views_supervisao_campo.py:87-105` |
-| `/configuracoes/supervisao-campo/por/`, `tirar/`, `desfazer/`, `ligar/`, `desligar/` | Atribuições e identidade | Mesmo | Não abre | Alteração do próprio alcance seria possível. `app/core/views_supervisao_campo.py:197-211` |
-| `/ponto/tipos-ausencia/`, painel e salvar | Tipos de ausência | Super ou `editar_ausencias` | Não abre | Cadastro geral. `app/ponto/views_tipos_ausencia.py:19-60` |
-| `/ponto/motivos-retratacao/`, salvar | Motivos de retratação | Super ou `editar_ausencias` | Não abre | Cadastro geral. `app/ponto/views_motivos_retratacao.py:27-53` |
-| `/painel/`, `/painel/novo/` do domínio público | Administração de tenants | Superusuário | Não abre | Administração geral. `app/config/urls_public.py:11-12`, `app/tenants/views.py:21-67` |
-
-O menu também precisa refletir o acesso efetivo. Hoje exibe atalhos administrativos pelo staff, inclusive botões cujas rotas exigem RBAC. Ocultar os atalhos fechados e seus contadores faz parte desta fatia. `app/templates/base.html:126-266,287-300`, `app/templates/colaboradores/partials/botao_painel_situacional.html:2-4`
-
-**Fechamento do censo das portas sem ação específica**
-
-| Grupo | Portas | Abrem com os postos | Não abrem |
-|---|---:|---:|---:|
-| Core, Escala e Admin | 7 | 0 | 7 |
-| Chamados | 20 | 0 | 20 |
-| Relatórios | 4 | 0 | 4 |
-| Ponto | 1 | 0 | 1 |
-| Pautas | 7 | 0 | 7 |
-| SSE e APIs de autenticação | 3 | 0 | 3 |
-| **Total** | **42** | **0** | **42** |
-
-Contagem das linhas da primeira tabela. A disponibilidade efetiva do serviço SSE em produção e as permissões dos modelos do Admin em cada conta real estão [nao verificado].
-
-A abertura desejada de `/escala/plano-folgas/` será pela ação expressa `ver_escalas`, aplicando o recorte da fatia 1. Ela fica fora das 42 portas automáticas. `app/escala/views_plano_folgas.py:25-76`
-
-## 2. O PERFIL PRÓPRIO
-
-**Proposta de cadastro**
-
-Acrescentar `supervisor_posto_gestao` aos perfis do cadastro de usuários, com o rótulo Supervisor de Posto — Gestão. Persistir o perfil numa relação individual com `auth.User`, contendo somente o atributo de autorização. Hoje os perfis oferecidos na criação são convertidos em grupos e o perfil escolhido deixa de existir como atributo independente. `app/core/views_usuarios.py:35-59,262-305`
-
-Quem possui `gerir_usuarios` pode escolher o novo perfil para conta de gestão sem login pessoal associado, nos mesmos limites administrativos de hoje. O perfil mantém `is_staff` para identificar uma conta de gestão. Nenhuma ação será concedida automaticamente. `app/core/views_usuarios.py:16-17,277-305`, `app/colaboradores/services/estrutura.py:310-317`
-
-| Função existente | Resposta contratada para o limitado |
-|---|---|
-| `get_perfil` | `supervisor_posto_gestao`, com precedência sobre setor, superusuário e DP legado. `app/colaboradores/mixins.py:154-179` |
-| `competencias_do_user` | Conjunto vazio de competências administrativas. `app/colaboradores/mixins.py:126-151` |
-| `tem_perfil` | Sem passe automático administrativo. `app/colaboradores/mixins.py:184-197` |
-| `tem_acao` | Somente a ação própria de leitura de escala, quando expressamente concedida ao usuário depois das duas fatias. `app/colaboradores/mixins.py:322-333` |
-| `get_postos_visiveis` | Postos ativos cujo dono efetivo é a pessoa da ligação viva. Vazio sem ligação válida ou sem posto. `app/colaboradores/mixins.py:200-236` |
-| `get_colaboradores_visiveis` | Pessoas dos postos devolvidos pelo juiz de postos. `app/colaboradores/mixins.py:238-265` |
-
-A função única proposta é `estrutura.postos_do_supervisor(colaborador)`, projeção de `donos_dos_postos`, que já determina o dono efetivo excluindo desligados e escolhendo o vínculo válido de maior PK em caso de duplicidade histórica. `app/colaboradores/services/estrutura.py:146-162`
-
-Os dois ramos de supervisor ficam assim:
-
-- **Login pessoal de Supervisor de Posto** → `user.colaborador` → `postos_do_supervisor`.
-- **Conta de gestão limitada** → `ligacoes_vivas()` → colaborador ligado → `postos_do_supervisor`.
-
-`app/colaboradores/mixins.py:221-229`, `app/colaboradores/services/estrutura.py:319-323`
-
-A igualdade vale entre as duas identidades com perfil de supervisor de posto. O cadastro de campo sozinho continua sem promover automaticamente o login pessoal comum, DP ou gerência. `app/colaboradores/models.py:670-690`, `app/colaboradores/mixins.py:154-179`
-
-**Dependência:** a CAMPO-PAGINA-UNICA exigirá conta de gestão válida para receber postos. O novo perfil precisa ser reconhecido nessa elegibilidade e na identificação da conta, inclusive quando não tiver setores. A implementação final dessa obra ainda está em cópia [nao verificado]. `app/docs/LEIS.md:766`, `app/docs/BACKLOG.md:3063`
-
-## 3. OS OUTROS CAMINHOS
-
-| Caminho lateral | Como fechar |
-|---|---|
-| Staff sem setor vira DP | Resolver o perfil limitado antes do fallback `dp_rh`. `app/colaboradores/mixins.py:154-179` |
-| Setor acrescentado depois | Perfil limitado prevalece. Recusar a associação incompatível e ignorar competências administrativas eventualmente presentes. `app/core/views_usuarios.py:190-212`, `app/colaboradores/mixins.py:126-151` |
-| Grupo acrescentado pela matriz ou Admin | Julgar a permissão própria expressa, sem aproveitar permissões de grupo nesse perfil. `app/core/views_quadro.py:13-55`, `app/colaboradores/mixins.py:322-333` |
-| Superusuário acrescentado depois | Recusar a concessão pela porta existente. O perfil limitado continua prevalecendo mesmo diante de flag incompatível. `app/core/views_usuarios.py:69-89`, `app/colaboradores/mixins.py:163,329` |
-| Entrada pelo Django Admin | Recusar todo o Admin ao limitado, inclusive consulta direta de modelos, grupos e usuários. `app/config/urls.py:24` |
-| Competências vazias interpretadas como acesso geral | Recusar o limitado antes desse passe em `pode_agir_departamento` e `gestor_geral`. `app/chamados/utils.py:47-65` |
-| Guardas diretas de staff e Gestor | Fechar pelo perfil resolvido nos guardas existentes. `app/chamados/views.py:42-52`, `app/pautas/views.py:16-17`, `app/core/media_protegida.py:16` |
-| Guardas diretas de superusuário | Aplicar a precedência do limitado também nessas entradas. `app/tenants/views.py:21`, `app/ponto/views_tipos_ausencia.py:20`, `app/ponto/views_motivos_retratacao.py:28` |
-| Troca de perfil | Exigir mudança administrativa explícita, com destino definido e trilha. A simples retirada da marca não pode provocar o fallback DP. `app/core/views_usuarios.py:324-354`, `app/colaboradores/mixins.py:177-179` |
-| Conta ligada a outra pessoa | O alcance muda para os postos do novo dono da conta. A ligação anterior encerrada perde efeito imediatamente. `app/colaboradores/services/estrutura.py:325-384` |
-| Conta passa a ser login pessoal | Recusar o alcance de gestão por estar fora da elegibilidade da conta. `app/colaboradores/services/estrutura.py:310-317` |
-| Comando de manutenção acrescentando grupo administrativo | Excluir limitados do comando que associa staff ao grupo administrativo. A proteção da leitura permanece obrigatória. `app/core/management/commands/setup_grupos.py:15-17` |
-
-**Alerta:** a ficha de usuários mostra o perfil limitado, as permissões efetivas e eventual incompatibilidade com setor ou superusuário. A pessoa que administra usuários recebe também a recusa no momento da tentativa. `app/core/views_usuarios.py:139-212`, `app/templates/core/config/_ficha_usuario.html:33-79`
-
-Na Gestão de Campo, a linha da conta informa eventual perda de elegibilidade. A forma final depende da CAMPO-PAGINA-UNICA em cópia [nao verificado]. `app/docs/LEIS.md:766`
-
-### A permissão de escrita de escala
-
-Recomendo fechar `editar_escalas` para este perfil nesta fatia. Essa ação alcança portas adicionais às 12 anteriormente contratadas.
-
-| Porta adicional | O que permite |
-|---|---|
-| Vínculo de escala | Vincular pessoa por ID. `app/colaboradores/views.py:494-523` |
-| Calendário do vínculo | Trocar calendário. `app/colaboradores/views.py:242-271` |
-| Feriado vira trabalho | Alterar o dia de pessoa arbitrária. `app/ponto/views.py:3711-3745` |
-| Cópia de escala | Copiar definição global. `app/escala/views.py:375-386` |
-| Wizard e calendário | Criar e editar definições compartilhadas. `app/escala/views_wizard.py:64-91,136-176,225-254` |
-
-A própria ação `ver_escalas` abre a busca de modelos globais em `/escala/escalas/buscar/`. Recomendo fechá-la ao limitado nesta fatia, além do fechamento da consulta geral da IA já contratado na fatia 1. `app/escala/views.py:419-464`, `app/core/ia_acoes.py:34-37`
-
-## 4. QUEM MAIS LÊ
-
-### Respostas atuais que precisam ser preservadas
-
-| Perfil atual | Competências e visibilidade |
-|---|---|
-| DP/RH | Competências de setores, incluindo aliases. Todos os colaboradores e postos ativos. `app/colaboradores/mixins.py:126-151,210-212,248-249` |
-| Gerência regional | Postos ativos e pessoas desses postos. `app/colaboradores/mixins.py:210-212,258-260` |
-| Admin | Perfil `admin_ti`, todos os colaboradores, postos ativos e ações pelo passe vigente. `app/colaboradores/mixins.py:163-164,210-212,248-249,329-333` |
-| Supervisã
-
-[truncado em 20000 de 31205 caracteres]
-
-## 26/12 20:08 · sessao 2edd925cb612 · - · - · origem=Ronald (tmux)
-
-## Perfil e juízes
-
-- Persistir o perfil próprio `supervisor_posto_gestao` por conta `auth.User`, independente de grupos e da ligação com a pessoa. A relação guarda somente o perfil. O cadastro atual deriva grupos na criação, sem guardar o perfil escolhido. `app/core/views_usuarios.py:35-59,262-305`
-- O perfil limitado prevalece sobre superusuário, setores, perfil pessoal e fallback DP. `competencias_do_user` retorna conjunto vazio antes da consulta de grupos. `tem_perfil` e `tem_acao` devem respeitar essa precedência. `app/colaboradores/mixins.py:126-179,184-197,322-333`
-- `get_postos_visiveis` usa uma função comum para os dois perfis de supervisor, baseada em `estrutura.donos_dos_postos`. A conta de gestão resolve a pessoa por `ligacoes_vivas`, enquanto o login pessoal de supervisor resolve por `user.colaborador`. O dono efetivo é o vínculo válido mais recente, excluídos desligados. `app/colaboradores/services/estrutura.py:146-162,310-323`, `app/colaboradores/mixins.py:200-236`
-- `get_colaboradores_visiveis` retorna pessoas dos postos resultantes, vazio sem posto ou ligação válida. DP, gerência, admin e supervisão atual conservam os ramos existentes. `app/colaboradores/mixins.py:238-265`
-- **Atenção:** `editar_escalas` também abre gravações fora das 12 portas, incluindo vínculo, troca de calendário e feriado vira trabalho. Recomendo somente `ver_escalas` explicitamente concedida após ambas as fatias, mantendo escrita fechada. `app/colaboradores/views.py:242-271,494-523`, `app/ponto/views.py:3711-3745`, `app/escala/views.py:375-386`
-
-## Leitores
-
-| Leitor efetivo | Tratamento |
-|---|---|
-| `app/colaboradores/mixins.py:209,247` | Mudam os juízes para limitado. Preservam universos anteriores. |
-| `app/core/views.py:173,227` | Muda o encaminhamento do dashboard limitado antes da agregação global. |
-| `app/core/views.py:352` | Retorno descartado. O juiz de postos é consumido na linha 356. |
-| `app/chamados/models.py:146,164` | Preserva transições e exceções [nome]. Bloqueia limitado antes da operação. |
-| `app/chamados/services/trilha_reabertura.py:40` | Preserva validação de usuário vigente, ação, departamento e transição. |
-| `app/colaboradores/views.py:492,523` | Preserva julgamento do vínculo dos perfis existentes. Fecha limitado. |
-| `app/escala/regua_defesa.py:311` | Preserva julgamento de realocação existente. |
-| `app/core/views_ia.py:981` | Preserva prévia existente. IA geral fechada para limitado. |
-| `app/colaboradores/services/troca_pelo_chat.py:72` | Preserva confirmação existente. |
-| `app/colaboradores/mixins.py:193` | Leitor de competências. Muda para excluir passe super do limitado. |
-| `app/chamados/utils.py:59` | Leitor de competências. Muda porque o conjunto vazio hoje permite ação geral, inclusive por `gestor_geral` nas linhas 47–65. |
-
-As respostas atuais são preservadas conforme `app/colaboradores/mixins.py:75-83,110-179,200-265`. Os comentários do smoke em `app/chamados/management/commands/smoke_chamados.py:72,164` não são chamadas.
-
-## Conta antiga e acessos laterais
-
-- Estender a ficha existente `/configuracoes/usuarios-ad/ficha/<uid>/acao/`, com ação POST própria, confirmação de ampliação, gate `gerir_usuarios`, proibição de alterar o próprio perfil e preservação da exigência superusuário para Chefe/[nome]. `app/core/urls.py:91`, `app/core/views_usuarios.py:16-17,35-42,277-280,324-354`
-- Conversão e reversão explícitas, com efeito e trilha atômicos. Registrar quem, quando, motivo, antes/depois do perfil, grupos, permissões e superusuário pelo escritor existente, em modo estrito. `app/core/credenciais.py:40-44`, `app/core/observ.py:94-110`, `app/core/models.py:295-305`
-- Recusar setor incompatível, concessão superusuário e permissões laterais. Defender limitado mesmo se grupo/flag entrar pelo Admin. A ficha de usuário deve apresentar as permissões efetivas e avisar o gestor de conflitos. `app/core/views_usuarios.py:70-89,139-212`, `app/core/views_quadro.py:13-55`, `app/config/urls.py:24`
-- Fechar também guardas superusuário diretas. `app/ponto/views_tipos_ausencia.py:20`, `app/ponto/views_motivos_retratacao.py:28`, `app/tenants/views.py:21`, `app/pautas/services.py:43-66,502`, `app/chamados/utils.py:47-65`
-- A troca da pessoa ligada usa a porta existente e muda imediatamente o alcance do limitado, com trilha de encerramento e início. Contas amplas permanecem amplas. `app/core/views_supervisao_campo.py:163-170,198-211`, `app/colaboradores/services/estrutura.py:325-384`
-
-## Registro sobre iPhone
-
-`alterar_perfil` chama `credenciais.alterar_perfil`, que marca `is_staff=True` também para `supervisor_posto`. `app/colaboradores/views.py:1727-1739`, `app/core/credenciais.py:126-146`
-
-O login web utiliza o helper que reconhece staff como gestão e recusa o User-Agent móvel, incluindo iPhone. A sessão já autenticada também recebe bloqueio 403. `app/core/views.py:44-59`, `app/api/login_helpers.py:78-99,153-172`, `app/core/middleware.py:281-287`
-
-Perderia a entrada quem utiliza Safari/PWA iOS para bater ponto com o login pessoal promovido a Supervisor de Posto. Identidades `colNN` e quantidade [nao verificado]. `app/colaboradores/models.py:389-397,895-901`
-
-## 26/12 20:07 · sessao f49b091d6b9e · - · - · origem=Ronald (tmux)
-
-Censo da minha parte concluído. São **33 portas da equipe e sessão, mais duas APIs de autenticação sem vínculo pessoal**, todas recomendadas para fechamento no perfil limitado. As rotas, justificativas e referências foram enviadas ao agente principal.
-
-Achados determinantes:
-
-- Chamados deixa staff consultar qualquer pessoa e atribuir, responder e reabrir chamados, inclusive pelo passe de departamento vazio. `app/chamados/views.py:42-52`, `app/chamados/utils.py:51-65`
-- Pautas admite leitura de qualquer departamento pela aba solicitada e revela nome e matrícula por ID. `app/pautas/services.py:345-373,446-453`
-- SSE transmite identificadores e horários de batidas do tenant inteiro mediante sessão válida. `app/sse_server.py:31-45,60-95`, `app/ponto/realtime.py:24-43`
-- A API de troca de senha emite JWT para administrador sem colaborador, e a API WebView pode gerar uma sessão pelo token. `app/api/views.py:2863-2932,2994-3023`, `app/core/views.py:1240-1278`
-- As portas de mensageria exigem token próprio. `app/api/views_mensageria.py:33-39,104,2229`
-
-Produção, implantação do SSE e acesso efetivo das contas reais [nao verificado]. Nenhum arquivo foi modificado.
-
-## 26/12 20:06 · sessao 199b6e32a0e3 · - · - · origem=Ronald (tmux)
-
-## Portas de equipe — 7 confirmadas, 0 abrem, 7 fecham
-
-| Rota ou botão | O que mostra ou grava | Por que abre hoje | Limitada | Por quê |
-|---|---|---|---|---|
-| `/buscar/` | Busca de pessoas, postos e chamados | `is_staff` | Não abre | Busca geral sem juiz de postos. `app/core/views.py:90-106` |
-| `/media/<path>` | Arquivos, selfies e anexos | `is_staff` autoriza qualquer caminho válido | Não abre | A autorização ignora o titular e o posto. `app/core/media_protegida.py:6-44` |
-| Badge Chamados da navbar | Contagens globais de chamados registrados e a decidir | `is_staff` | Não abre | Os números revelam o universo geral. `app/core/context_processors.py:42-150`, `app/templates/base.html:170-177` |
-| `/escala/cadastro-x-realidade/regua/<ec>/corroborar/` | Confirma erro cadastral | `_is_gestor` aceita staff | Não abre | Alteração sem recorte do vínculo. `app/escala/views.py:675-695`, `app/chamados/views.py:41-45` |
-| `/escala/cadastro-x-realidade/regua/<ec>/realocar/` | Realoca vínculo | Mesmo guarda | Não abre | Alteração de pessoa e destino. `app/escala/views.py:675-708` |
-| `/escala/cadastro-x-realidade/regua/colab/<cid>/aplicar-proposta/` | Aplica proposta de escala | Mesmo guarda | Não abre | A consulta delimita empresas, permitindo alcançar outros postos. `app/escala/views.py:710-744` |
-| `/admin/`, inclusive URLs de modelos e autocomplete | Casca administrativa, cadastros e permissões | Staff entra na casca; permissões nativas determinam acesso aos modelos [nao verificado no código da dependência] | Não abre | Porta lateral de administração. `app/config/urls.py:24`, `app/core/admin.py:59-76` |
-
-## Guardas RBAC, sem acesso de staff por si só
-
-Todas as rotas abaixo devem continuar recusadas para o perfil limitado, pois exigem ação administrativa e permitem informação ou escrita geral. O passe sem ação é de superusuário ativo. `app/colaboradores/mixins.py:322-349`
-
-- Configurações, hub: `app/core/views_config.py:31-37`.
-- Feriados, listagem, formulário novo/editar, importar, excluir: `app/core/views_config.py:18-29,39-80,155-158,184-186`.
-- Sindicatos, listagem e formulário: `app/core/views_config.py:209-216,260-262`.
-- Aplicações de convenção, listagem e formulário: `app/core/views_config.py:372-374,389-391`.
-- Parâmetros, leitura: `app/core/views_config.py:482-508`.
-- Usuários AD, listagem, ficha do usuário, vínculo de setor, ficha de setor, criação de setor e usuário, ações na ficha de usuário e setor: `app/core/views_usuarios.py:92-122,147-205,216-260,262-321,323-393`.
-- Matriz de permissões e toggle: `app/core/views_quadro.py:11-69`.
-- Alternar superusuário, guarda explícito de super: `app/core/views_usuarios.py:69-88`.
-- Gestão de Campo, página e histórico/PDF: `app/core/views_painel_campo.py:82-111,140-152`.
-- Gestão de Campo, busca/lista e POST de atribuir, retirar, desfazer, ligar e desligar: `app/core/views_supervisao_campo.py:87-105,197-208`.
-
-As rotas antigas de usuários e setores são redirecionamentos. `app/core/views_usuarios.py:20-32,64-66`, `app/core/views_setores.py:10-26`
-
-## Menus e guardas indiretos
-
-- Os links administrativos da navbar aparecem por staff mesmo quando a ação da rota falta. Devem refletir a autorização efetiva. `app/templates/base.html:126-266`.
-- O botão Painel Situacional aparece por staff/superuser, mas a rota exige `ver_painel_situacional`. `app/templates/colaboradores/partials/botao_painel_situacional.html:2-4,31-33`, `app/colaboradores/views.py:2853`.
-- O botão Pautas aparece por staff, com contador pessoal e departamental. Auditoria das rotas delegada ao outro explorador. `app/templates/base.html:287-300`, `app/pautas/context_processors.py:16-35`.
-- `_staff` do Plano de Folgas é RBAC de escala. `app/escala/views_plano_folgas.py:25-37`.
-- `competencias_do_user` deriva exclusivamente dos setores ativos e seus aliases; `get_perfil` cai em DP para staff sem setor/colaborador. `app/colaboradores/mixins.py:126-179`.
-- O censo existente exclui API, admin, mídia, webview, só considera escrita e usa uma classificação textual dos guardas. Sua contagem requer banco e log. `app/core/portas_da_tela.py:3-6,22,85-94,130-145,155-187`.
-- Dashboard de gestão exige `ver_dashboard_gestao`, já havendo dashboard supervisor por postos. Encaminhar o perfil limitado ao painel recortado quando autorizado e evitar o ramo global. `app/core/views.py:173-230,341-358`.
-
-
-
-_7243 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7252 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

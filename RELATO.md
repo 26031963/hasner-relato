@@ -1,4 +1,4 @@
-ESPERANDO: PWA-CIRCULO-TEXTO-INTERVALO bateria de selos do comboio | pid=2226002 | arquivo=logs/PWA-CIRCULO-TEXTO-INTERVALO/p2/host_v1/r.rc
+ESPERANDO: CENTRAL-DE-ACAO-GAVETA juncao p23, atras da reconferencia do aval | pid= | arquivo=logs/CENTRAL-DE-ACAO-GAVETA/p23/junta/r.rc
 AVISO: CLEAR devido desde 22:04
 
 AVISO AO RONALD (21:54 26/12): o conserto do exame noturno ENCERROU sem subir, como o seu aval mandava. A releitura aprovou os dois primeiros consertos e bloqueou no prazo: a leitura das noites antigas nao tem corte proprio, e pela conta dela 421 s ali passariam dos 32 min; medido agora, as 94 noites guardadas se leem em 0,024 s. O codigo esta guardado, e o exame segue sem relatorio de madrugada.
@@ -19664,6 +19664,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**26/12 22:46:43 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:e58ca650e0 (1744 car., na trilha privada)
+
+**26/12 22:39:43 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:3f19e7d59e (937 car., na trilha privada)
+
 **26/12 22:37:04 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:78fae17b26 (1529 car., na trilha privada)
 
 **26/12 22:28:11 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:ad20336c6a (700 car., na trilha privada)
@@ -24615,3 +24619,17 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 22:39 DESPACHO CAMPO-LEITURA-ADIANTADA-2612-2240: conferencia do aval -> Codex verificador | leitura dos lotes 1 a 3 -> Codex leitura (GESTAO-DE-CAMPO-PAGINA-UNICA, leitura_l3) | conferir cada bloqueio no codigo e levar ao lote -> sessao
 - 22:39 LARGURA-CHEIA-VAI-JA-2612-2235 armada: a conferencia abre com a bateria da PWA fechada, depois o construtor e a prova na pista (com a palavra velha em cada tela tem de cair). A p22/junta da GAVETA foi trocada por uma que leva a largura em commit proprio se ela estiver pronta na hora, e segue sem ela se nao estiver; ensaiada dos dois jeitos. O construtor sai da frente se a bateria da GAVETA reservar a VM. Os tres lancadores que segurei as 22:29 seguem parados
 - 22:39 CAMPO-LEITURA-ADIANTADA-2612-2240 armada: conferencia, e depois a leitura dos lotes 1 a 3 (leitura_l3) com l3b/volta verde e sem bateria na VM; o construtor_l4 nao espera por ela
+- 22:40 grade da madrugada, diferenca do crontab antes de instalar (bin/crons.sh install --seco): so os cinco horarios, 25 min depois e nenhum comando mudado: backup_all 04:00 -> 04:25, crons check --medir 04:05 -> 04:30, calcular_metricas 04:07 -> 04:32, calcular_scores 04:09 -> 04:34, deploy --reload-agendado 04:16 -> 04:41
+- 22:40 colhido PWA-CIRCULO-TEXTO-INTERVALO p2/inteira_v1/r.rc (22:11 rc=0): suite inteira, 22114 testes, 0 vermelhos em 33c83ff05
+- 22:40 colhido PWA-CIRCULO-TEXTO-INTERVALO p2/host_v1/r.rc (22:38 rc=0): 145 selos verdes na mesma arvore
+- 22:40 colhido PWA-CIRCULO-TEXTO-INTERVALO p2/pouso_v1/r.rc (22:39 rc=0): NO AR em 9d486fc17, 9 arquivos, deploy ok
+- 22:40 grade da madrugada instalada por bin/crons.sh install: cinco horarios, 25 minutos depois, nenhum comando mudado; o check depois do install nao acusa diferenca. Para voltar: crontab logs/crontab_backup_<data_hora>.txt. Pronto dela: a primeira madrugada com o ensaio e o backup terminados
+- 22:40 MARCO: "Volta do intervalo" cabe no circulo de bater do app, e o ensaio da madrugada ganhou 25 minutos. Medida: 9 pousos nas ultimas 24 h
+- 22:41 colhido CAMPO-LEITURA-ADIANTADA-2612-2240 r.rc (22:40 rc=0): conferencia verde, 0 divergencias, 5 observacoes, recibo gravado; a leitura espera a volta do meio do lote 3
+- 22:41 colhido LARGURA-CHEIA-VAI-JA-2612-2235 r.rc (22:40 rc=0): conferencia verde, 0 divergencias, 7 observacoes, recibo gravado; o construtor abriu em seguida
+- 22:43 colhido CENTRAL-DE-ACAO-GAVETA-SOBE-2612-2230 r.rc (22:42 rc=1): conferencia vermelha so no item (4), 2 divergencias de rito: falta a leitura do Codex na juncao escrita a mao em fio.py e falta a volta do meio da arvore juntada; os itens (1), (2), (3) e (5) verdes
+- 22:43 colhido CENTRAL-DE-ACAO-GAVETA p22/junta/r.rc (22:42 rc=3): nao juntou, porque a conferencia nao liberou; os tres lancadores que eu segurava voltaram a andar
+- 22:43 DECIDIDO PELA LEI (cura-e-selos item 5 e VOLTA DO MEIO do CLAUDE.md): os dois portoes entram na cadeia, nenhum e dispensado, e o aval se reconfere com o rito corrigido | contestavel
+- 22:43 colhido CENTRAL-DE-ACAO-LISTA construtor_largura/r.rc (22:43 rc=0): li o diff: uma palavra em cada tela e o teste novo; a prova na pista abriu sozinha
+- 22:47 CENTRAL-DE-ACAO-GAVETA: cadeia p23 armada com o rito corrigido: juncao, import tardio, bateria de selos, volta do meio (que nesta arvore e a suite inteira), previa, leitura do Codex so da juncao, leitura final e pouso. O pouso so abre com os seis verdes no mesmo commit
+- 22:47 DECIDIDO PELA LEI (RAIAS item 4, SUITE UMA VEZ POR ARVORE): a volta do meio da CENTRAL-DE-ACAO-LISTA (largura das duas telas) e a do comboio, porque template manda a suite inteira e a arvore e a mesma; antes dela, a prova na pista com vizinhos, contratos e os dois defeitos plantados. Se perder o comboio, a volta roda antes da juncao propria | contestavel
