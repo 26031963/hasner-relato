@@ -1,9 +1,9 @@
-PAREI: ! CLEAR | espera Ronald
+RESPONDIDA por clear_auto (10:23 27/12, clear feito, fila retomada pelo HANDOFF-SESSAO.md): antes: PAREI: ! CLEAR | espera Ronald
 
 RESPONDIDA por Ronald (10:05 27/12, /clear feito e "segue", retomada pelo HANDOFF-SESSAO.md): antes: PAREI: ! CLEAR | espera Ronald
+AVISO: DISCO-VIGIA / em 78%, volume do Postgres de prod em 78% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 78% antes, 78% depois; detalhe na secao Disco do ESTADO
 
 RESPONDIDA por clear_auto (09:37 27/12, clear feito, fila retomada pelo HANDOFF-SESSAO.md): antes: PAREI: ! CLEAR | espera Ronald
-AVISO: DISCO-VIGIA / em 78%, volume do Postgres de prod em 78% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 77% antes, 77% depois; detalhe na secao Disco do ESTADO
 
 RESPONDIDA por REARMA B3 CENTRAL-DE-ACAO-LISTA (27/12 10:19:30 por ronald, trilha logs/sessao/disjuntor.log): antes: PAREI: ! CENTRAL-DE-ACAO-LISTA B3 | espera Ronald -- a trava fechou às 09:18 por três leituras da lista nova com bloqueio, já em conserto na volta 3. O pedido é para outro pedaço da mesma obra, o prazo das perguntas (1d94d74d7): suíte inteira verde com 22.389 testes e leitura final aprovada, bloqueia 0. Pelo caminho dos arquivos o portão deixaria passar, mas o aval GAVETA-E-RESCISAO-2712-0700, item (1) d, chama esta parte de mão única, então o pouso espera o rearme. Só segura esse pouso; construir, provar e ler seguem.
 
@@ -19696,6 +19696,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**27/12 10:23:30 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:4060b4c22b (253 car., na trilha privada)
 
 **27/12 10:10:43 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:e948b2ff55 (495 car., na trilha privada)
 
