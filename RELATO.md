@@ -25077,3 +25077,11 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 05:52 colhido CENTRAL-DE-ACAO-LISTA prod_l4e/r.rc (05:50 rc=0): tela igual em 11.807 linhas; Ver todos 17,4 s contra 16,9 s de processador, 1.184 consultas contra 1.017 na abertura. Nao fecha o Pronto; perfil em curso.
 - 05:54 GAVETA-CARREGA-UMA-VEZ-SO armada por cima da SMOKE em 0a48c848e, os tres arquivos iguais aos ja provados; recorte, suite e verificador abrem sozinhos quando logs/SMOKE-NAVEGADOR-NAO-FECHA/j2/r1/r.rc sair verde. Vagas de construtor livres: nenhuma outra obra da ordem tem passo andavel (todas travadas por SMOKE, GESTAO, EC141 ou LISTA).
 - 05:55 colhido CENTRAL-DE-ACAO-LISTA perfil_l4e/r.rc (05:54 rc=0): em Ver todos, a ultima resposta (com_resposta, app/chamados/services/resolver.py:177) leva 2,3 s; medindo se e a consulta com OU entre duas tabelas.
+- 06:01 avais RETOMA-VAGA e COLHE-AUTO cumpridos: colhido tudo o que chegou e as duas vagas despachadas.
+- 06:01 colhido GESTAO-DE-CAMPO-PAGINA-UNICA l7b/r1/r.rc (05:55 rc=1): curas verdes (289 e 58 testes) e 23 de 24 defeitos pegos; o que tira a volta do destino escolhido passou, entao falta teste, nao codigo. Suite e verificador nao gastaram pista (05:55 rc=2 os dois).
+- 06:01 superado GESTAO-DE-CAMPO-PAGINA-UNICA l7b/volta/r.rc (05:55 rc=2): recorte nao verde.
+- 06:01 superado GESTAO-DE-CAMPO-PAGINA-UNICA verif_l7b/r.rc (05:55 rc=2): recorte nao verde.
+- 06:01 PUXADA GESTAO-DE-CAMPO-PAGINA-UNICA -> vaga (construtor_l7c, so teste).
+- 06:01 DECIDIDO PELA LEI (L-130, app/chamados/juizes.py:1801, face de consulta do juiz da resposta): a lista busca so as perguntas respondidas; medido em producao, a face e a leitura composta concordam nas 70.888 perguntas, e Ver todos cai cerca de 0,9 s de processador, abaixo do que esta no ar | contestavel.
+- 06:01 PUXADA CENTRAL-DE-ACAO-LISTA -> vaga (construtor_l4f, sobre c0ecd8541).
+- 06:02 colhido RELATO-ENXUTO-1212-1305 construtor_1f/selos/r.rc (06:01 rc=1): seis selos verdes na copia e os quatro novos caem no codigo antigo; o setimo (trava vencida) caia ja na juncao dos lotes 1C e 1E, porque so copiava modulos de bin/, e foi consertado no mesmo lote. Gravado em 32776a5d7.

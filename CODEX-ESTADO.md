@@ -1,7 +1,38 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 05:50** · publicado em **27/12/2026 05:52** (UTC-3)
+> Ultima resposta processada: **27/12/2026 06:03** · publicado em **27/12/2026 06:02** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 06:03 · sessao 76d0d861abd8 · GESTAO-DE-CAMPO-PAGINA-UNICA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code certificar base e RED nas duas cascas | onde: app/core/tests/test_smoke_supervisao_campo.py:979
+
+- T-1. Cobra destino padrão vazio, escolha de Bruno e sua preservação após a primeira releitura (`:993-1009`, `:1080`).
+- T-2. Cobra Bruno antes da última releitura e destino vazio após sua saída (`:1049-1052`, `:1075-1081`).
+- T-3. Todas as expectativas anteriores foram preservadas (`:1079-1087`).
+
+**Mutante** em `app/templates/core/partials/_supervisores_script.html:254-256`.
+
+Antes:
+```js
+    const seletorDestino = um('[data-destino]');
+    if (Array.from(seletorDestino.options).some(opcao => opcao.value === destino)) seletorDestino.value = destino;
+    const buscaEmCurso = manterCriacao && buscaPessoas.trim();
+```
+
+Depois:
+```js
+    const seletorDestino = um('[data-destino]');
+    const buscaEmCurso = manterCriacao && buscaPessoas.trim();
+```
+
+RED esperado em `destino_relido`, nas duas cascas (`:1009`, `:1080`) [nao verificado].
+
+Diff: **9 inserções, 0 exclusões, 1 arquivo**. `git diff --check` limpo.
+
+Base, suíte e mutante pendentes de certificação [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=_supervisores_script.html:255, testemunha=test_smoke_supervisao_campo.py:1009, RED=test_releitura_da_gaveta_preserva_estado_rolagens_e_foco, quem-mais-le=_supervisores_script.html:118, juizes novos=0, padrao=Single Source of Truth.
 
 ## 27/12 05:50 · sessao b370bdfa3ce7 · RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER · construtor · origem=Code
 
@@ -1612,82 +1643,4 @@ O selo de publicação já percorre os arquivos rastreados pelo Git, incluindo n
 
 [truncado em 20000 de 21566 caracteres]
 
-## 27/12 05:03 · sessao d244f6b76f79 · EC141-JORNADA-42H-1012-1110 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir RED-CERTO, mutantes e suite | onde: app/colaboradores/services/troca_pelo_chat.py:75
-
-### Decisões
-
-- **H-1.** Aviso do mesmo julgamento acrescentado à ação, preservando a frase original quando não há aviso. R1 e R2. `app/colaboradores/services/troca_pelo_chat.py:75`, `app/escala/regua_defesa.py:317`.
-- **H-2.** Alvo do patch corrigido para `django.urls.reverse`, preservando ambas as verificações. R3. `app/core/tests/test_carga_semanal.py:354`.
-- **H-3.** Teste da conversa preservado. Acrescentado teste da frase inteira da realocação, com e sem aviso, verificando também a gravação do vínculo. `app/core/tests/test_haiku_cirurgico.py:221`, `app/escala/tests/test_carga_do_tipo.py:538`.
-
-### RED e mutantes
-
-**R1 — Conversa.** A BASE perde o aviso após a confirmação, conforme x_3. O teste exige `44h00` na resposta final. `app/core/tests/test_haiku_cirurgico.py:221`.
-
-Mutante em `app/colaboradores/services/troca_pelo_chat.py:75`.
-
-Antes:
-
-```python
-    msg = executar_vinculo(request, colaborador, v)
-    aviso = v.get('aviso_carga')
-    if aviso:
-        msg = f'{msg.rstrip(".")}. {aviso}'
-    return msg
-```
-
-Depois:
-
-```python
-    return executar_vinculo(request, colaborador, v)
-```
-
-**R2 — Realocação.** Na BASE, falta a frase do aviso após `Escala vinculada`. A igualdade da mensagem completa deve falhar no caso de 44h. `app/escala/tests/test_carga_do_tipo.py:538`. RED [nao verificado].
-
-Mutante em `app/escala/regua_defesa.py:317`.
-
-Antes:
-
-```python
-    aviso = v.get('aviso_carga')
-    if aviso:
-        msg = f'{msg.rstrip(".")}. {aviso}'
-    return True, 'Vinculo realocado para %s a partir de %s.%s' % (te.codigo or te.descricao, hoje.strftime('%d/%m'),
-                                                                 (' ' + msg) if msg else '')
-```
-
-Depois:
-
-```python
-    return True, 'Vinculo realocado para %s a partir de %s.%s' % (te.codigo or te.descricao, hoje.strftime('%d/%m'),
-                                                                 (' ' + msg) if msg else '')
-```
-
-**R3 — Hub.** A BASE apresenta `AttributeError` no alvo do patch, conforme x_3. Com o alvo corrigido, o mutante abaixo deve provocar `NoReverseMatch` durante a abertura do hub. `app/core/tests/test_carga_semanal.py:368`.
-
-Mutante em `app/templates/core/config/hub.html:46`.
-
-Antes:
-
-```django
-        {% url 'core:lista_cargas_semanais' as url_carga_semanal %}
-        {% if url_carga_semanal %}
-        <a href="{{ url_carga_semanal }}" class="hx-btn justify-start">Carga semanal</a>
-        {% endif %}
-```
-
-Depois:
-
-```django
-        <a href="{% url 'core:lista_cargas_semanais' %}" class="hx-btn justify-start">Carga semanal</a>
-```
-
-### Conferência
-
-Sintaxe AST e `git diff --check` passaram nos quatro arquivos autorizados. Execução dos testes, REDs, mutantes e suite [nao verificado]. Certificação pendente pelo Code e opus verificador. [nao verificado]
-
-LEI-AKITA: origem=app/colaboradores/services/vinculo.py:91, testemunha=mesmo julgamento em app/colaboradores/services/vinculo.py:183, RED=R1/R2/R3 acima, quem-mais-le=app/colaboradores/views.py:562 e app/ponto/management/commands/censo_fase_12x36.py:428, juizes novos=0, padrao=Single Source of Truth.
-
-_7377 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7378 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
