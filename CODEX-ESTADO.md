@@ -1,7 +1,33 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 16:39** · publicado em **28/12/2026 16:39** (UTC-3)
+> Ultima resposta processada: **28/12/2026 16:44** · publicado em **28/12/2026 16:44** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 16:44 · sessao 04a080f7c251 · ESCOPO-POR-BASE · verificador · origem=Code
+
+RESUMO: vermelho | divergencias 1 | observacoes 13 | proximo: corrigir o plano e registrar o corte | onde: app/docs/CORTES.md:565
+
+**DIVERGENCIA**
+- D1 — O aval manda preservar o acesso do colaborador. O plano omite o replay obrigatório de 50 credenciais na sombra, exigido pela ACESSO-NUNCA-EM-LOTE. Acrescentar ao item 4: “replay antes e depois da fatia, sem regressão”. app/docs/CORTES.md:565; app/config/crons.py:1055-1060.
+
+**OBSERVACAO**
+- O1 — As emendas à CHAVE e ao proibido de mudar senha antes da virada são expressas e suficientes. app/docs/CORTES.md:2886,2896,3169.
+- O2 — As duas divergências anteriores foram corrigidas: import tardio e APROVA-DIFF. app/docs/CORTES.md:2385-2387; .claude/skills/codex-e-agentes/SKILL.md:28-32.
+- O3 — O pedido deve conservar também as perguntas da ENTRADA-DE-OBRA e os tetos somados da T1/T2 de 250/300 linhas, conforme x_1; CLAUDE.md:255-279.
+- O4 — Confirmado: o login consulta a obrigação antes de chamar `login()`, e o juiz usa `last_login` vazio para conta sem colaborador. app/core/views.py:58-73; app/colaboradores/mixins.py:269-288.
+- O5 — Redefinir apaga o último acesso. Criar conta também usa esse campo como marca. app/core/credenciais.py:185-193; app/core/views_usuarios.py:283-305.
+- O6 — A troca pelo dono deixa trilha, com origem documentada em 10/09. app/core/credenciais.py:220-228; app/core/tests/test_bug116_credencial_deixa_trilha.py:1,146-153.
+- O7 — A primeira linha em CredencialUsuario, com `desde` nulo, preserva tokens legados. Uma versão posteriormente alterada pode derrubá-los. A tabela própria é adequada. app/api/credencial.py:79-135.
+- O8 — As duas APIs emitem tokens no login e na troca de senha, e possuem renovadores próprios. app/api/views.py:28,78,232,2945; app/api/views_core.py:21,128,212,1251.
+- O9 — A WebView possui outra entrada de sessão, e o `/admin/` usa o Django. Ambos precisam entrar no censo. app/core/views.py:1243-1260; app/config/urls.py:24.
+- O10 — O SSE consulta diretamente a sessão e sua validade temporal. O pedido precisa prever a publicação desse processo separado, pois o deploy recarrega somente três cascas. app/sse_server.py:31-71; bin/deploy.sh:335-338.
+- O11 — Confirmado: desligamento imediato e agendado chegam ao mesmo serviço, que bloqueia `Colaborador.usuario`, sem consultar LigacaoConta. app/colaboradores/services/desligamento.py:185,231; app/colaboradores/management/commands/efetivar_desligamentos_agendados.py:45; app/core/credenciais.py:100-113.
+- O12 — A trilha atual de credenciais pode engolir falhas. O bloqueio novo exige trilha estrita. app/core/auditoria.py:18-25; app/core/observ.py:94-110.
+- O13 — Sem ciclo na dependência proposta sobre as migrations existentes. A CHAVE protege o login pessoal e o item (5) trata a conta de gestão ligada, preservando acesso integral conforme x_4. app/core/migrations/0018_carga_semanal.py:37-40; app/colaboradores/migrations/0059_ligacao_conta.py:8-11; app/colaboradores/services/estrutura.py:325-337.
+
+**NAO VERIFICADO**
+- [nao verificado] Registro de x_1, UAC-NO-DESENHO, pedidos T1/T2, ref da CHAVE e migrations futuras do miolo.
+- [nao verificado] Implementação interna do sinal Django, data efetiva da primeira trilha em produção e contagens além das fornecidas.
 
 ## 28/12 16:39 · sessao e77d6ccc291f · PILHA-DA-BATIDA-RECALCULO-INLINE · construtor · origem=Code
 
@@ -680,18 +706,4 @@ RESUMO: cabe | produto 50, teste 145 | perguntas de lei: 0 | onde: app/folha/ser
 
 Estimativa de 10–14 linhas de produto e 28–38 de teste, compartilhando a verificação de proveniência com o caso 3. [nao verificado] [nao verificado]
 
-## 28/12 15:56 · sessao f87715e4c715 · - · - · origem=Ronald (tmux)
-
-**Caso 3.** A hora da conta do motor não está gravada separadamente. `evento_origem` identifica o ato, `versao_motor` identifica a régua, `detalhe` guarda parcelas explicativas e `lavrado_em` registra a última escrita. `app/ponto/models.py:310-322,379-385` · `app/ponto/services/dia_pago.py:354-382`
-
-O retrato conserva o dinheiro anterior e atualiza origem e carimbo. A apuração aditiva de furo também atualiza o carimbo, conservando a origem. Assim, uma HE positiva e um carimbo recente não comprovam a autorização. `app/ponto/services/dia_pago.py:552-568,604-611,738-750`
-
-Cura mínima exclusivamente na montagem: recusar retratos com autorização vigente quando faltar prova. Isso necessariamente recusa também os retratos bons legados com autorização anterior à conta. Quantidade [nao verificado]. `app/folha/services/rescisao_txt.py:40-52` · `app/folha/tests/test_rescisao_txt.py:431-443`
-
-Para distinguir contas futuras, pode-se preservar a hora da lavra do motor no JSON `detalhe`, sem migration. O comparador de fechamento precisa desconsiderar esse carimbo temporal para evitar divergências artificiais. `app/ponto/services/dia_pago.py:354-382` · `app/ponto/management/commands/recalcular_fechamento.py:82-105,172`
-
-**RED:** HE antiga de 60 minutos, autorização posterior de 30 minutos, falha na relavra e retrato atualizando o carimbo. Exigir recusa e TXT vazio. Guarda de conta boa comprovada após autorização, inclusive quando a HE é zero por absorção na jornada. `app/folha/tests/test_rescisao_txt.py:431-488`
-
-Estimativa com prova adicional: 18 linhas de produto e 45 de teste [nao verificado]. [nao verificado]
-
-_8030 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8031 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
