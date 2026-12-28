@@ -1,7 +1,83 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 05:04** · publicado em **28/12/2026 05:06** (UTC-3)
+> Ultima resposta processada: **28/12/2026 05:11** · publicado em **28/12/2026 05:11** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 05:11 · sessao 1f19d33bb821 · PILHA-DA-BATIDA-RECALCULO-INLINE · construtor · origem=Code
+
+RESUMO: achado | produto 299 de 480, teste 620 de 620 | proximo: Code ajustar os dublês fora da lista e executar RED-CERTO | onde: app/ponto/services/conta_pendente.py:8
+
+Diff entregue na cópia, sem commit. Análise sintática dos 22 arquivos alterados e `git diff --check` concluídos. Certificação pelo Code **[nao verificado]**. [nao verificado]
+
+## Decisões
+
+| Decisão | Construção |
+|---|---|
+| F2-1 | Pergunta única em lote, usando os dias da obrigação e o cadastro vigente. `app/ponto/services/conta_pendente.py:8` |
+| F2-2 | Obrigações financeiras sem baixa, inclusive excepcionais e esgotadas. Deduplicação por pessoa e competência. `app/ponto/services/conta_pendente.py:33` |
+| F2-3 | Juiz registrado com o corte literal autorizado. `app/core/juizes.py:330` |
+| F2-4 | Quarta trava antes das saídas antecipadas do classificador. `app/folha/export.py:962` |
+| F2-5 | Reconferência da aprovação sob Empresa e Colaborador, com nomes dos pulados. `app/ponto/services/fechamento.py:1658`, `app/ponto/views.py:1397` |
+| F2-6 | Tranca consulta toda a empresa dentro da transação, inclusive pessoas sem mensal. `app/ponto/services/fechamento.py:1820` |
+| F2-7 | TXT conserva sua montagem, com o número efetivamente carimbado na trilha e a frase condicional na recusa. `app/folha/views.py:249`, `app/folha/views.py:345` |
+| F2-8 | Recuperáveis excluídos da cobertura estrutural dos dois laços e do cartão, com contador persistido. Esgotados permanecem medidos. `app/folha/porta_export.py:547`, `app/folha/porta_export.py:710`, `app/folha/porta_export.py:830` |
+
+A coleta de HE necessária ao retrato foi preservada durante a exclusão estrutural, pois esse retrato participa da decisão de entrada no TXT. `app/folha/porta_export.py:555`, `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:47`
+
+## RED e mutantes
+
+Provas escritas. Motivo efetivo do RED e morte dos mutantes **[nao verificado]**.
+
+| Prova | Defeito literal a plantar |
+|---|---|
+| Financeiro vivo, morto, baixado e ordinário. `app/ponto/tests/test_conta_pendente.py:34` | Acrescentar `.filter(esgotado=False)` à consulta financeira. |
+| Falha dupla, cinco tentativas e exclusão. `app/ponto/tests/test_conta_pendente.py:48` | `batidas = list(...)` → `batidas = []`. Separadamente, `exclusoes = list(...)` → `exclusoes = []`. |
+| Deduplicação por competência. `app/ponto/tests/test_conta_pendente.py:64` | `competencia_do_fato(cadastro[cid], dia)` → `(dia.month, dia.year)`. |
+| Transferência com desdobramento. `app/ponto/tests/test_conta_pendente.py:73` | Filtrar os pedidos por `pedido_recalculo__empresa_id` original. |
+| Aprovação individual, cega e selecionada. `app/ponto/tests/test_aprovacao_conta_pendente.py:58` | `IGNORA_NO_SELECIONADO = ('conta_vazia',)` → `('conta_vazia', 'conta_pendente')`. |
+| Travas coexistentes. `app/ponto/tests/test_aprovacao_conta_pendente.py:66` | Mover `'conta_pendente'` para o fim de `ORDEM_TRAVA`. |
+| Tranca com obrigação de pessoa sem mensal. `app/ponto/tests/test_aprovacao_conta_pendente.py:76` | Retirar `raise ContaPendente(nomes)`. |
+| TXT durante a espera. `app/folha/tests/test_txt_conta_pendente.py:86` | Acrescentar `'conta_pendente'` a `TRAVAS_FORA_DO_CARIMBO_DO_TXT` ou fazê-la alterar `item['status']` para `'fora'`. |
+| Guarda sem mensal elegível. `app/folha/tests/test_txt_conta_pendente.py:96` | Retirar `if conta_pendente(...)`, tornando a frase incondicional. |
+| Cobertura com recuperável e morto. `app/folha/tests/test_porta_conta_pendente.py:50` | `if estado == RECUPERAVEL` → `if estado == ESGOTADA`. |
+| Segundo universo e cartão. `app/folha/tests/test_porta_conta_pendente.py:50`, `:58` | `_com_dado - _vistos - recuperaveis` → `_com_dado - _vistos`. Separadamente, retirar o `continue` do cartão. |
+| Persistência do contador. `app/folha/tests/test_porta_conta_pendente.py:67` | `'contas_chegando': r.get('contas_chegando', 0)` → `'contas_chegando': 0`. |
+| Custo com 1 e 300 pessoas. `app/ponto/tests/test_conta_pendente.py:81` | Substituir a consulta em lote por consultas dentro de um laço por pessoa. |
+
+## Concorrência e TXT
+
+- **Concorrência:** `TransactionTestCase`, conexões independentes e barreiras com prazo. Foram escritas as intercalações de batida primeiro, obrigação sem pedido primeiro e aprovação primeiro. Mutantes: `pendentes = conta_pendente(...)` → `pendentes = {}`, antecipar a consulta para antes de `travar_entrega` ou deslocar a escrita para fora do `atomic`. `app/ponto/tests/test_aprovacao_conta_pendente.py:127`
+- **Dois TXT:** isolamento por rollback integral entre os cliques, confrontando conteúdo, matrícula, rubrica, quantidade, tentativa e carimbo. A prova também consulta a HE nova pela L-097 e exige mudança efetiva de veredito. Mutantes: retirar `transaction.set_rollback(True)`, conferir apenas a fotografia anterior ou omitir a mudança de veredito. `app/folha/tests/test_txt_conta_pendente.py:115`
+- **Caso de origem:** col707, 24/12/2026, 07:00:07, competência 01/2027. A fixture sintética foi ampliada com rubrica exportável conhecida e aprovação durante a espera. Valores reais de produção **[nao verificado]**. `app/ponto/tests/test_batida_recalculo_fila_igualdade.py:199`
+
+Execução PostgreSQL, igualdade efetiva dos TXT e medição das consultas **[nao verificado]**.
+
+## Testes vizinhos [nao verificado]
+
+- Quarta trava e mensagem nominal. `app/ponto/tests/test_botao_aprovar_le_o_juiz.py:125`
+- Trava antes da saída antecipada do classificador. `app/folha/tests/test_contrato_export_um_juiz.py:153`
+- Carimbo do TXT sem dispensa da pendência. `app/folha/tests/test_txt_le_a_celula_e_o_juiz.py:284`
+- Quantidade efetivamente aprovada. `app/folha/tests/test_porta_folha.py:44`
+- Reconferência sob as duas travas. `app/ponto/tests/test_recalculo_apaga_aprovacao.py:271`
+- Exibição condicional da exclusão medida. `app/folha/tests/test_porta_do_export.py:589`
+
+## Achado fora da lista autorizada
+
+Três fixtures sem banco precisam fornecer a nova resposta do juiz por meio de seus dublês:
+
+- `app/ponto/tests/test_ramo2b_porta_7a_testemunha.py:11`
+- `app/folha/tests/test_ferias_com_batida.py:116`, compartilhada também por `app/folha/tests/test_retrato_portas_ferias_com_batida.py:81`
+- `app/folha/tests/test_raiox_dias_deriva.py:26`
+
+Esses arquivos estão fora da lista desta entrega. O efeito na suíte permanece **[nao verificado]**. [nao verificado]
+
+## O que os lotes 2 e 3 recebem
+
+Mapa por `(colaborador_id, mês, ano)`, com estados `RECUPERAVEL` e `ESGOTADA`, disponível para os leitores financeiros e suas telas. `app/ponto/services/conta_pendente.py:4`
+
+**Pendente de certificação:** RED-CERTO, mutantes, suíte inteira, concorrência, igualdade dos TXT, custos efetivos e opus final **[nao verificado]**. [nao verificado]
+
+LEI-AKITA: origem=app/ponto/services/conta_pendente.py:8, testemunha=EventoCelula.pedido_recalculo e marca da batida, RED=os do lote 1, quem-mais-le=aprovação, TXT, medida e telas, juizes novos=conta_pendente (CORTES.md:2244), padrao=Single Source of Truth
 
 ## 28/12 05:04 · sessao f41ac44dcfd7 · FOLHA-GESTAO-ETAPA-3 · leitura · origem=Code
 
@@ -1588,52 +1664,4 @@ Dias 5, 15 e 18 apresentam ambiguidades de enquadramento. Dia 2 exige verificar 
 
 Caminhos das fontes: `app/docs/LEIS.md` e `app/docs/CORTES.md`. O corte de 17/12 restringe a antecipação computada aos turnos que cruzam a meia-noite (`app/docs/CORTES.md:916`). A regra de unir pares foi emendada, convertendo o teto previsto + 4h em aviso (`app/docs/CORTES.md:911`). O noturno legal depende de cadastro da empresa e convenção, ausentes nos anexos (`app/docs/LEIS.md:84–86`).
 
-## 28/12 04:21 · sessao 26578ae8e496 · - · - · origem=Ronald (tmux)
-
-47 A · 298/0 · 18:33–00:31, retorno faltante, pausa pré-assinalada60; atraso362 pelo teto. LEIS.md:79,82,113.
-
-48 sem resposta · 60/null · 15:09–16:09; última marca junto à pausa, saída definitiva depende de resposta. CORTES.md:675.
-
-49 nenhuma · 498/0 · 13:30–22:47, pausa59; folga sem desconto de pontualidade. LEIS.md:80,113.
-
-50 B · 258/0 · Entrada faltante; pausa72, bloco comprovado 13:09–17:27; atraso [nao verificado]. LEIS.md:652.
-
-51 A · 485/0 · 07:58–17:01, pausa58, intermitente. LEIS.md:80,113.
-
-52 B · 536/0 · 08:40–18:40, pausa64, horário cadastrado distante nas duas pontas, HE autorizada. LEIS.md:118; CORTES.md:916.
-
-53 A · 226/0 · Entrada faltante, pausa160, bloco 14:40–18:27; atraso [nao verificado]. LEIS.md:652.
-
-54 B · 300/0 · 08:36–18:00, início computável12:00, pausa60. LEIS.md:117; CORTES.md:916.
-
-55 sem resposta · 249/0 · 03:00–11:09, início computável07:00; papéis das duas saídas incertos, pausa possível51. LEIS.md:121,122.
-
-56 nenhuma · 348/12 · 10:57–20:46, início computável14:00; pausa58 devida70, déficit12 indenizável. LEIS.md:80; CORTES.md:916.
-
-57 B · 602/0 · 08:00–19:01; última marca junto à saída, retorno faltante, pausa pré-assinalada60. LEIS.md:79,82,121.
-
-58 B · 466/0 · 07:43–16:45, início computável08:00, retorno faltante, pausa pré-assinalada60; teto real limita antecipação. LEIS.md:82,113,117.
-
-59 B · 337/0 · 17:23–23:02, término computável23:00, pausa prevista anterior à entrada; atraso limitado321. LEIS.md:113,117; CORTES.md:916.
-
-60 A · 505/0 · 19:36–05:00, pausa60, antecipação absorvida pelo teto; jornada do início. LEIS.md:113,119; CORTES.md:916.
-
-61 A · 665/0 · 18:52–06:55, pausa58; cadastro duração0 diverge dos marcos60, sem déficit indenizável. LEIS.md:80,119; CORTES.md:916.
-
-62 A · 303/0 · 07:59–17:03, início computável11:00, pausa61. LEIS.md:117; CORTES.md:916.
-
-63 A · 352/0 · 15:00–20:52, pausa prevista anterior à entrada; marca intermediária não define saída final. LEIS.md:82,121.
-
-64 nenhuma · 395/0 · Primeiro par 19:11–01:45 pertence19; segundo 02:52–06:55 pertence20 pela troca de vínculo. LEIS.md:119,155.
-
-65 A · 419/0 · 14:49–22:49, pausa60, HE autorizada; antecipação11 limitada a1. LEIS.md:113; CORTES.md:1122.
-
-66 B · 440/0 · 06:55–15:55; computável07:00–15:50, retorno faltante, pausa pré-assinalada90. LEIS.md:79,82,117; CORTES.md:916.
-
-67 A · 644/0 · 06:14–18:01, pausa63, intermitente sem marcos. LEIS.md:80,113.
-
-68 B nos campos decididos · 912/0 · Pares06:42–07:40 e09:23–23:36; vão103, união excede teto sem ponta ancorada. LEIS.md:79; CORTES.md:871.
-
-As contas 50 e 53 acertam o bloco comprovado, mas lançam atraso sem entrada conhecida. Se o atraso declarado for critério eliminatório, ambos os dias ficam “nenhuma”. LEIS.md:652.
-
-_7860 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7861 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
