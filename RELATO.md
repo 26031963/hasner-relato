@@ -1,3 +1,4 @@
+PAREI: ! CLEAR | espera Ronald
 RESPONDIDA por clear_auto (20:02): PAREI: ! CLEAR | espera Ronald
 RESPONDIDA por construtor_1d (18:50, censo fechado): PAREI: censo-PROVA-NA-MEMORIA | espera Codex
 
@@ -27606,3 +27607,14 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 19:59 PROVA-NA-MEMORIA item (3): medidor pronto (foto descartável, fora do código); a suíte medida entra sozinha numa máquina parada há 5 min, sem passar na frente de ninguém
 - 20:00 fim de marco: medida da parte (2) colhida e as duas últimas voltas da DIA largadas; todo trabalho vivo está destacado; estado completo em logs/sessao/CONTINUA-2812-2000.md
 - 20:02 retomada pelo handoff (clear_auto) e RETOMA-VAGA: os dois construtores da DIA (construtor_p2b e construtor_m1g) e a leitura p2/motor_pausa estão na fila do Codex; nenhum abre agora porque a bateria do c27 é a segunda rodada (a primeira caiu 19:24) e o CODEX-COM-BATERIA-2312-0040 item (2) manda rodar com a máquina só dela; abrem sozinhos quando ela acabar
+- 20:10 superado DIA-DA-BATIDA-JUIZ-UNICO r_p2a/r.rc (20:10 rc=9) por construtor_p2b: a primeira volta da parte (2) já tem substituta; ponto e colaboradores lidos, folha e contratos rodam na segunda volta
+- 20:10 superado DIA-DA-BATIDA-JUIZ-UNICO r_m1f0/r.rc (20:10 rc=9) por construtor_m1g: a versão da fatia 1 já tem substituta; os três grupos de ponto lidos
+- 20:10 PRE-APROVADO (a) cancelar job de volta superada da mesma obra: as duas provas acima ocupavam a pista 2 inteira havia 28 min; canceladas por mim, para a parte (1) entrar. Obra DIA-DA-BATIDA-JUIZ-UNICO, trabalhos 1228194111 e 1228194231
+- 20:10 VEZ do DIA-NA-FRENTE-2812-1755: seis provas que ainda não abriram ficam em pausa (avisos da Resolver, data digitada, releitura só da pessoa, senha, tela no desenho, TXT de rescisão) até a prova r_p6 da parte (1) terminar; lista em logs/DIA-DA-BATIDA-JUIZ-UNICO/vez_p6/pausados.txt. As exceções do aval (falta com abono e Folha) seguem
+- 20:12 colhido PILHA-DA-BATIDA-RECALCULO-INLINE volta_f2v3c/r.rc (20:08 rc=1): a suíte inteira da volta curta passou em 22.877 de 22.884 testes; as 7 quedas são de registro e de dublê antigo (chave da tela sem declaração, módulo novo sem cabeçalho no mapa, diagrama por regravar, linha de pendente com o texto velho, dois dublês); nenhum dos dois pontos do seu aval voltou bloqueado e a trilha do recálculo barrado continua gravada, agora pela chamada estrita. Primeira vez que caem: não é laço
+- 20:12 colhido PILHA-DA-BATIDA-RECALCULO-INLINE verif_f2v3c/r.rc (20:08 rc=75): não abriu porque a volta não fechou verde
+- 20:12 DESPACHO PILHA-DA-BATIDA-RECALCULO-INLINE: acerto dos sete testes, zero linha de comportamento (construtor_f2v3d) -> Codex construtor, depois da DIA; em seguida os módulos que caíram, a volta e o verificador só dos dois pontos
+- 20:12 colhido FOLHA-GESTAO-ETAPA-3 r_t2/r.rc (20:09 rc=0): a tela Folha nova com os testes novos: 2.006 testes verdes e os 4 defeitos plantados pegos; a prova da troca no menu (r_m1) entra em seguida, com volta_m1 e verif_m1 já armadas
+- 20:12 a pausa do TXT de rescisão segurou a trava da pista 3 por 2 minutos (20:10 a 20:12); solto por mim, sem perda; a prova dele segue na fila
+- 20:12 colhido DIA-DA-BATIDA-JUIZ-UNICO r_p7/r.rc (20:12 rc=0): parte (1), o teste velho do relógio riscado acertado passa, com os contratos do juiz da batida; falta a r_p6 (código certo e 17 defeitos), que entrou na pista 2 às 20:12
+- 20:13 fim de marco: prova da Folha e prova curta da parte (1) colhidas, acerto da fila da batida largado; todo trabalho vivo está destacado; estado em logs/sessao/CONTINUA-2812-2000.md
