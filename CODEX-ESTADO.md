@@ -1,7 +1,236 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 02:24** · publicado em **28/12/2026 02:24** (UTC-3)
+> Ultima resposta processada: **28/12/2026 02:32** · publicado em **28/12/2026 02:32** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 02:32 · sessao c99ae0f9e053 · - · - · origem=Ronald (tmux)
+
+**1 — BLOQUEIA.** Escalada herdada da main, conforme x_4. A promoção mantém o hash anterior em `app/core/views_usuarios.py:96-97`. O administrador nativo também preserva a senha na alteração de privilégio, delegando o formulário em `app/core/admin.py:151-157`. O corte cobre literalmente ambas as portas (`app/docs/CORTES.md:2871`).
+
+Cura proposta, estimada em 25 linhas de produto:
+
+- `app/core/credenciais.py:236` — gerar senha aleatória e reutilizar `resetar_senha_de_sistema`; para conta ligada a colaborador, reutilizar `definir_senha_temporaria`, que grava a flag de troca obrigatória (`:100-114`), mantendo a ordem Colaborador→User (`:62-67`).
+- `app/core/views_usuarios.py:97` — acrescentar `senha_temp = credenciais.senha_de_promocao(user, request) if user.is_superuser else None`. Em `:103`, devolver JSON com a senha apenas na promoção.
+- `app/templates/core/config/usuarios_ad.html:180-195` — interpretar JSON e renderizar o aviso com a senha gerada, reaproveitando a apresentação existente em `:219-225`.
+- `app/core/admin.py:157` — acrescentar `save_model`, chamar a implementação nativa e, quando `change and obj.is_superuser and 'is_superuser' in form.changed_data`, chamar o mesmo escritor e mostrar a senha via `message_user`. Funcionamento nativo em execução [nao verificado].
+
+A sessão web anterior cai na próxima requisição pelo hash da senha (`app/core/credenciais.py:255-262`). JWT carimbado também cai (`app/api/credencial.py:106-117,186-199`). A existência de JWT legado em produção permanece [nao verificado]. A troca obrigatória pelo fluxo web existente depende de `last_login=None` ou da flag do colaborador (`app/colaboradores/mixins.py:269-288`, `app/core/views.py:58-74`). Sua aplicação pelo login nativo do `/admin/` está [nao verificado].
+
+RED10/59 e RED33 (`app/core/tests/test_chave_contas.py:143,352,534`): C redefine senha de T, autentica uma sessão, S promove, senha conhecida e sessão anterior passam a ser recusadas, senha exibida funciona. Revogação conserva a senha. Plantar `senha_temp = None` na promoção web e `if False and change ...:` no Admin. Ambos os REDs devem cair.
+
+Observação: o token WebView pendente sobrevive à troca de senha durante seu TTL de 120 segundos (`app/core/models.py:391`, `app/core/views.py:1253-1258`). A existência concreta desse token em produção está [nao verificado].
+
+## 28/12 02:31 · sessao 6bf0a5632fed · - · - · origem=Ronald (tmux)
+
+- **2 — SALDO, herdado.** EmpresaAdmin conserva a exclusão nativa, que elimina setores e, pelo sinal, seus grupos e vínculos. A sonda mede zero contas comuns com `delete_empresa`. A concessão está protegida nas telas de Usuários, Grupos e quadro. Porta vizinha, com risco condicionado a concessão futura. `app/colaboradores/admin.py:7-19`, `app/colaboradores/models.py:604-607`, `app/colaboradores/signals.py:35-43`, `app/core/admin.py:113-146,185-201`, `app/core/views_quadro.py:15-26`.
+
+- **3 — SALDO, herdado.** A alteração/exclusão administrativa de aparelhos permanece possível mediante permissão nativa. A sonda mede zero comuns com essas permissões e zero colaboradores vinculados diretamente a superusuários. A permissão de adicionar aparelhos permanece [nao verificado]. `app/colaboradores/admin.py:74-97`, `app/colaboradores/models.py:902-904`, `app/core/admin.py:113-146`.
+
+- **6 — BLOQUEIA, regressão criada.** A obra introduziu `User.select_for_update` antes da desvinculação por `SET_NULL`, enquanto o desligamento trava Colaborador antes de User. Existe um staff ligado a colaborador na sonda. A simultaneidade efetiva permanece [nao verificado]. `app/core/admin.py:136-138,168-180`, `app/colaboradores/models.py:351`, `app/colaboradores/services/desligamento.py:160-186`, `CLAUDE.md:166-171`.
+
+Cura proposta para 6, aproximadamente 12 linhas de produto e 25 de teste. Reutilizar `credenciais._travar`, que delega a ordem dos colaboradores ao escritor único, antes de travar contas. Aplicar somente à exclusão individual e em massa. `app/core/credenciais.py:62-67`, `app/colaboradores/services/colaborador.py:72-81`, `app/chamados/models.py:3246-3258,3306-3311`.
+
+RED em `app/core/tests/test_chave_contas.py:384-393`, com usuários efetivamente ligados e POST administrativo individual e coletivo. Capturar SQL conforme `app/colaboradores/tests/test_ligacao_conta.py:153-163`, exigir trava da tabela Colaborador antes da tabela User e comprovar exclusão com `usuario_id=None`. Plantar novamente a chamada individual `_travar_objeto(request, object_id)` sem trava precedente e, no lote, `contas = list(queryset.select_for_update().order_by('pk'))`.
+
+Nenhum arquivo alterado. Uma janela de leitura de `app/core/admin.py:42-205` ultrapassou o limite solicitado.
+
+## 28/12 02:31 · sessao 2b1d1c73359e · - · - · origem=Ronald (tmux)
+
+**4 — BLOQUEIA. Regressão criada pela obra.** O cron diário passa `v=None` e ator ausente. A nova trava recusa o alvo superusuário, interrompendo o lote antes dos próximos colaboradores. A BASE consumava essa intenção sem ator. `app/config/crons.py:497-500`, `app/colaboradores/management/commands/efetivar_desligamentos_agendados.py:34-58`, `app/colaboradores/services/desligamento.py:163-186,233`, `app/core/credenciais.py:53-67`, x_4.
+
+A consumação deve preservar a autorização do agendamento. A intenção já foi conferida, sob trava, pelo dia, motivo e registro histórico. O sistema pode consumá-la sem inventar um ator. `app/colaboradores/services/desligamento.py:163-166,174,194-209`, `app/colaboradores/models.py:580-583`.
+
+**Cura proposta — 18 linhas de produto estimadas [nao verificado].**
+
+- `credenciais.py:53-67,135-158` — propagar parâmetro interno `intencao_confirmada=False` pela trava e pelo escritor de acesso. Conferência `if usuario.is_superuser and not intencao_confirmada and not tem_acao(ator):`. No escritor, permitir a exceção exclusivamente para bloqueio, com `intencao_confirmada=intencao_confirmada and not ativo`.
+- `desligamento.py:186-187,211,233` — propagar `intencao_confirmada=proposta is None`, exclusivamente após a comprovação existente da intenção.
+- `efetivar_desligamentos_agendados.py:45` — envolver a chamada com `except ContaProtegida as recusa:`, escrever a recusa em `stderr` e executar `continue`.
+
+**RED:** ampliar o teste em `app/core/tests/test_chave_contas.py:250-259`. Agendar alvo superusuário por S e um segundo alvo comum por C. Na data, executar `_rodar({'apply': True})`, comprovar ambos desligados, contas bloqueadas, histórico efetivo com autor ausente e segunda execução com zero atos. Plantar a remoção do argumento `intencao_confirmada` na trava ou no escritor. Provar continuidade do lote simulando uma recusa específica no primeiro alvo e deixando o executor real processar o segundo. Plantar remoção do `except ContaProtegida`.
+
+Preservar a prova de ausência de autor na efetivação e a de DRY. `app/colaboradores/tests/test_desligamento_liquida_fio.py:251-277`, `app/colaboradores/tests/test_selo_bug96_demissao_no_futuro.py:124-151`.
+
+A queda dos testes e a execução em produção permanecem [nao verificado]. O dado raspado registra um agendamento vivo e zero `Colaborador.usuario` superusuário. A identidade do agendamento permanece [nao verificado]. [nao verificado]
+
+## 28/12 02:31 · sessao fb4af10899da · PILHA-DA-BATIDA-RECALCULO-INLINE · censo · origem=Code
+
+RESUMO: achado | perguntas de lei 0 | proximo: construir a fatia 1 em tres lotes sobre a main | onde: app/ponto/registro_batida.py:171
+
+# 1. Conferência antes do construtor
+
+## a) O que mudou desde 26/12
+
+| Âncora do pedido anterior | Situação na main de hoje |
+|---|---|
+| Cadastro da empresa | `form_empresa` conserva as duas chamadas aos escritores. Continua sendo a porta de entrada da chave. `app/colaboradores/views.py:597-654` |
+| Escritores da empresa | Passaram para as linhas 17 e 22. O restante da obra de gestão de campo acrescentou funções de supervisão e contas. `app/colaboradores/services/estrutura.py:17-27,188,340` |
+| `ParametroSistema` | Passou para a linha 251, depois do novo cadastro `CargaSemanal`. A representação chave/valor por empresa continua disponível. `app/core/models.py:190-277` |
+| `LogAuditoria` | Passou para a linha 349. Conserva identidade do objeto, JSON e instante. `app/core/models.py:349-380` |
+| `EventoCelula` | Passou para a linha 2129. Conserva `pedido_recalculo` e `recalculado_em`. `app/escala/models.py:2129-2151` |
+| Saúde do Sistema | A âncora antiga, linha 513, agora pertence ao salvamento da carga semanal. O leitor correto é `saude_sistema`, na linha 595. `app/core/views_config.py:484,513,595` |
+| Cron do consumidor e do vigia | As âncoras passaram para 446 e 447. As periodicidades continuam sendo um e quinze minutos. `app/config/crons.py:446-447` |
+| `calendario_ponto` | Existe na linha 2205, mas é dispensável para esta construção. A chave pertence a `form_empresa`. `app/colaboradores/views.py:597,2205` |
+| Julgamento com savepoint | `_julgar_dias` já possui isolamento opcional. Falta utilizá-lo no receiver da criação da batida quando estiver no novo atomic. `app/ponto/signals.py:97-114,168-173` |
+| Pedido financeiro da REGEN | Já possui emissão, autoria, baixa financeira e consumidor próprio. Reaproveitar essa estrutura. `app/ponto/portas/celula.py:1740-1768`, `app/chamados/reconciliador.py:1744-1769` |
+
+A main ainda grava a batida antes de agendar sua conta. O reenvio retorna a marca existente antes do agendamento. A perda que originou a obra continua possível pelo desenho do código. `app/ponto/registro_batida.py:189-202,229-236`, `app/ponto/services/fechamento.py:2420-2433`.
+
+## b) BASE
+
+**Recomendação única: construir sobre a main de hoje.** Os pontos de encontro abaixo podem ser reconciliados posteriormente por função. O ingresso das obras x_6 e x_7 continua condicionado à entrega da competência 12/2026, conforme o dado fornecido. A data efetiva desse ingresso está [nao verificado]. `app/docs/CORTES.md:2605`, `app/docs/BACKLOG.md:826`.
+
+### x_6 — Avisos da Tabela
+
+- **Encontro direto:** `emitir_evento_celula`. O patch acrescenta `avisar=True` e uma escrita de aviso dentro da transação. O pedido exclusivamente financeiro da batida deverá usar `avisar=False` quando essa obra pousar. `app/ponto/portas/celula.py:1726-1737`.
+- **Encontro direto:** `_emitir_pedido_recalculo`. Ambas as obras alcançam a representação do pedido financeiro. Conservar a distinção entre pedido da REGEN e pedido da batida. `app/ponto/portas/celula.py:1748-1768`.
+- **Encontro direto no selo:** o cenário de três chamados vivos que ficam tem teto atual de 225. x_6 propõe 226, além de descontar SQL de avisos comprovados. A leitura da chave precisa ser medida à parte; os deltas dos dois patches não podem ser somados mecanicamente. `app/ponto/tests/test_selo_chokepoint_escrita.py:291,501-534`.
+- **Mesmo arquivo:** `regenerar_celulas_vinculo`, `editar_dia`, `permutar_plantoes`, `desfazer_permuta`, `reverter_regeneracao_dia`, `gerar_celulas_periodo`, `_emitir_eventos_das_folgas_reescritas`, `salvar_e_emitir` e `carimbar_insumos_em_lote` recebem avisos em x_6. A alteração financeira desta fatia concentra-se nos dois escritores anteriores. `app/ponto/portas/celula.py:144,693,1262,1407,1524,1638,1771,1780,2079`.
+- **Mesmo arquivo, funções distintas no pedido anterior:** x_6 altera `anotar` e `apagar`, enquanto x_2 altera `registrar_batida` e `_fechamento_por_evento`. A proteção da recuperação em caso de exclusão física, proposta adiante, acrescenta um encontro em `apagar`. `app/ponto/registro_batida.py:171,274,337,431`.
+
+### x_7 — TXT de rescisão
+
+- **Encontro direto:** `criar_empresa` e `atualizar_empresa`. x_7 introduz atomic, ator, validação do corte sob trava de entrega e trilha. Ao integrar a chave, conservar essas garantias. `app/colaboradores/services/estrutura.py:17-27`.
+- **Encontro direto:** `form_empresa`, tanto na edição quanto na criação. O patch altera os argumentos enviados aos escritores. `app/colaboradores/views.py:624-651`.
+- **Mesma declaração:** `DECLARACAO` recebe outro campo consumido. As entradas são independentes. `app/core/configuracao_efeito.py:215-245`.
+- **Mesmo formulário:** os campos de rescisão e da chave são independentes. `app/templates/colaboradores/empresa_form.html:40-59`.
+
+### x_8 — Chave das contas
+
+- **Mesmo arquivo:** `ligar_conta`, `desligar_conta` e a proteção das contas em x_8, enquanto esta fatia altera `criar_empresa` e `atualizar_empresa`. `app/colaboradores/services/estrutura.py:17,22,396,435`.
+- **Mesmo arquivo:** as proteções de credenciais de x_8 alcançam edição, desligamento, reativação, perfil, senha e onboarding do colaborador. Esta fatia alcança `form_empresa`. `app/colaboradores/views.py:597,1476,1669,1690,1727,1744,1761,1784,1804,1826,1853`.
+- Os patches apresentados não estabelecem dependência funcional para construir a chave financeira sobre x_8. `app/colaboradores/services/estrutura.py:17-27`.
+
+## c) Juiz do turno em obra
+
+| Porta | Efeito do candidato x_9 |
+|---|---|
+| `dia_do_turno_da_batida` | Conserva nome, assinatura e formato de retorno. A resposta do dia pode mudar pelo novo pareamento. `app/ponto/turnos.py:3084-3108` |
+| `julgar_evento_da_batida` | Conserva interface. Os dias devolvidos podem mudar quando muda o turno que reivindica a marca. `app/ponto/turnos.py:3260-3293` |
+| `dias_do_salvamento` | Conserva interface e reaproveitamento do julgamento. `app/ponto/turnos.py:3295-3307` |
+| `competencia_do_fato` | O candidato não altera a função. Ela recebe o dia e resolve a competência pelo cadastro. `app/ponto/services/fechamento.py:2010-2017` |
+| `_fechamento_por_evento` | O candidato não altera a função. Conserva a união dos dias julgados, dias lavrados e `data_turno` recebido. `app/ponto/registro_batida.py:274-283` |
+
+A alteração semântica de x_9 está no pareamento, nos limites da classe e no reconhecimento das pausas. A fatia financeira deve consumir a resposta dessas autoridades. Retire do pedido qualquer tentativa de reproduzir o dia do turno, calcular competência pela data civil ou conhecer os limites internos do pareador. `app/ponto/turnos.py:1177,1526,1890,3238`, `CLAUDE.md:273-276`.
+
+O pouso do candidato continua [nao verificado]. A construção financeira pode seguir como consumidora das portas existentes. `app/docs/BACKLOG.md:1949`, `app/ponto/registro_batida.py:274-283`.
+
+## d) Falha tripla
+
+**Escolha: usar a própria batida como testemunha durável, com quitação pela trilha que já existe, recuperada pelo consumidor atual.** `app/ponto/models.py:27-33,84`, `app/core/models.py:349-380`, `app/chamados/reconciliador.py:1654`.
+
+A main não possui um carimbo financeiro individual na batida. `FechamentoMensal.derivado_em` informa quando o mensal foi derivado, mas sozinho não distingue todas as competências atingidas, o veto definitivo da guarda e o mensal inexistente. `app/ponto/models.py:469`, `app/ponto/services/fechamento.py:1402,1452,1608-1625`.
+
+Proposta de implementação sem migration:
+
+1. Reservar `FILA` em `Batida.tipo_registro` como modalidade de registro das novas batidas do app com a chave ligada. Gravá-la no próprio INSERT da batida. O campo já comporta cinco caracteres. A disponibilidade desse valor nas linhas antigas está [nao verificado]. `app/ponto/models.py:33`, `app/ponto/registro_batida.py:229-236`.
+2. Usar `LogAuditoria`, pelo escritor estrito existente, para registrar os dias da obrigação quando necessário e sua quitação depois de atendidas todas as competências. A modalidade gravada na batida permanece como informação do nascimento. `app/core/observ.py:94-152`.
+3. A tarefa pesquisa batidas dessa modalidade sem quitação. Consulta proposta, usando exclusivamente colunas existentes [nao verificado]. `app/ponto/models.py:27-33`, `app/core/models.py:349-380`.
+
+```python
+Batida.objects.filter(
+    origem="app",
+    tipo_registro="FILA",
+).annotate(
+    quitada=Exists(LogAuditoria.objects.filter(
+        modelo="Batida",
+        objeto_id=OuterRef("pk"),
+        acao="quitar_recalculo_batida",
+    ))
+).filter(quitada=False).order_by("criado_em", "pk")
+```
+
+4. Sob as travas Empresa e Colaborador, conferir os pedidos existentes. Quando nenhum pedido nem testemunha excepcional tiver sobrevivido, pedir novamente os dias a `julgar_evento_da_batida`, com a versão anterior ausente, e resolver as competências pela autoridade vigente. O RED deve demonstrar a cobertura inclusive quando fatos posteriores mudaram o turno. `app/ponto/turnos.py:3260-3293`, `app/ponto/services/fechamento.py:2010-2017`.
+5. Materializar os pedidos faltantes pelo escritor único ou executar a conta quando faltar representante. Quitar somente após a lavra ou veto definitivo. Preservar a obrigação antes de qualquer exclusão física da marca. `app/ponto/portas/celula.py:1726-1745`, `app/ponto/registro_batida.py:431-458`.
+6. Conservar a quitação independentemente da retenção de sete dias do `EventoCelula`. A busca deve continuar funcionando depois de desligar a chave ou trocar a pessoa de empresa. `app/chamados/reconciliador.py:1543,1740`, `app/ponto/services/fechamento.py:2457-2476`.
+
+**Condição para aceitar esse desenho:** confirmar no ensaio a disponibilidade da modalidade `FILA`, preservar o significado dos registros antigos e provar que a recuperação cobre todos os dias atingidos. Se falhar qualquer dessas provas, a fatia tem bloqueio técnico. A solução ainda não está construída nem provada [nao verificado].
+
+## e) Nascimento de `conta_pendente`
+
+**Nasce na fatia 2**, junto aos primeiros leitores que fazem a pergunta financeira. A fatia 1 deixa a obrigação identificável por pessoa e competência, inclusive quando esgota as tentativas. `app/escala/models.py:2142-2151`, `app/chamados/reconciliador.py:1579-1599`.
+
+O selo extrai as funções registradas em `app/core/juizes.py`, compara com sua base e procura literalmente no `app/docs/CORTES.md`:
+
+`corte Ronald: juiz conta_pendente nasce`
+
+A frase **já está registrada** em `app/docs/CORTES.md:2244`. Falta, na fatia 2, registrar em `JUIZES` a função que efetivamente responderá à pergunta. `bin/tests/test_juiz_novo_tem_corte.sh:28-44`, `app/core/juizes.py:191`, `CLAUDE.md:74-76`.
+
+# 2. Pedido integral ao construtor
+
+**Padrão:** Transactional Outbox, O-OUTBOX. Fato e pedido comprometidos juntos, consumidor idempotente e escritor financeiro único. `app/docs/GLOSSARIO.md:17`, `app/docs/PLANO-PADROES.md:10-23`, `app/docs/CORTES.md:727`.
+
+**Base:** main `3935de20b16474e7781a46296672be8d99656c94`, conforme o dado fornecido [nao verificado].
+
+**Escopo:** fatia 1 de 2, chave desligada na entrega. Mão única, RED antes, mutantes, suíte inteira, verificador e leitura final opus. O contrato tem duas voltas por fatia. `app/docs/CORTES.md:2244`, `CLAUDE.md:163-178,277-283`.
+
+## Lote 1 — Chave, gravação e obrigação durável
+
+**ARQUIVOS:**
+
+- `app/colaboradores/views.py` — `form_empresa`. `app/colaboradores/views.py:597`.
+- `app/colaboradores/services/estrutura.py` — `criar_empresa`, `atualizar_empresa`. `app/colaboradores/services/estrutura.py:17-27`.
+- `app/templates/colaboradores/empresa_form.html` — campo da chave. `app/templates/colaboradores/empresa_form.html:34-59`.
+- `app/core/configuracao_efeito.py` — declaração do leitor. `app/core/configuracao_efeito.py:65`.
+- `app/ponto/registro_batida.py` — `registrar_batida`, `_fechamento_por_evento`, `_proteger_fechamento_por_evento`, `apagar`. `app/ponto/registro_batida.py:171,251,274,431`.
+- `app/ponto/portas/celula.py` — `emitir_evento_celula`, `_emitir_pedido_recalculo`. `app/ponto/portas/celula.py:1726,1748`.
+- `app/ponto/signals.py`, `app/ponto/realtime.py` — isolamento dos efeitos defensivos. `app/ponto/signals.py:19,97,168,246,269`, `app/ponto/realtime.py:22`.
+- `app/ponto/services/fechamento.py` — percurso estrito da conta imediata. `app/ponto/services/fechamento.py:2318-2433`.
+- `app/ponto/tests/test_batida_recalculo_fila.py`, `app/colaboradores/tests/test_empresa_recalculo_fila.py` — arquivos novos propostos [nao verificado].
+- `app/ponto/tests/test_selo_chokepoint_escrita.py` — prova de custo OFF. `app/ponto/tests/test_selo_chokepoint_escrita.py:314,343,380-414`.
+
+### Construção
+
+- Chave `batida_recalculo_na_fila` em `ParametroSistema`, por empresa, ausência equivalente a desligada. POST antigo sem o campo conserva a escolha existente. Usar a porta da empresa e o precedente `app_solicitacoes`. `app/core/models.py:251-277`, `app/core/configuracao_efeito.py:65`, `app/chamados/services/solicitacoes_no_app.py:10-21`.
+- A bifurcação vale exclusivamente para `origem='app'`, pelas duas APIs e pela PWA. OFF conserva o percurso atual, com a leitura adicional da chave. `app/api/views.py:667`, `app/api/views_core.py:656`, `app/ponto/services/triagem_batida.py:721`.
+- ON abre atomic externo, adquire Empresa e Colaborador nessa ordem, relê o cadastro e executa a deduplicação sob trava. A batida e os pedidos nascem nessa mesma transação. `app/ponto/registro_batida.py:189-236`, `app/ponto/services/fechamento.py:2457-2476`.
+- Transportar a união entregue por `_fechamento_por_evento`. Emitir um pedido por competência, com identidade da batida, pessoa, empresa original, competência original, dias julgados, motivo e autoria no JSON existente. `app/ponto/registro_batida.py:274-283`, `app/escala/models.py:2150`, `app/ponto/portas/celula.py:1748-1768`.
+- Usar a célula do dia atingido ou outra da mesma pessoa na competência resolvida pela porta oficial. Sem representante, executar a conta imediata. Os demais pedidos da batida conservam suas identidades. `app/ponto/services/fechamento.py:2010-2017`, `app/ponto/portas/celula.py:1748-1768`.
+- Isolar a emissão inteira por savepoint. O erro sobe à fronteira defensiva existente, que preserva a batida. A conta imediata usa a autoridade financeira em modo estrito. Falhando também essa conta, permanece a obrigação descrita em 1.d. `app/ponto/registro_batida.py:251-259`, `app/ponto/services/fechamento.py:1579-1593,2420-2433`.
+- Isolar cada efeito defensivo da criação antes de sua captura existente. `_julgar_dias` já oferece o savepoint necessário. Condicionar o custo adicional ao novo percurso. `app/ponto/signals.py:19-33,97-114,168-173,246-276`, `app/ponto/realtime.py:22-46`.
+
+### RED e defeito plantado
+
+Os REDs abaixo pertencem ao novo `app/ponto/tests/test_batida_recalculo_fila.py`, salvo o primeiro, também no teste de cadastro [nao verificado].
+
+| RED — dado, ato e esperado | Defeito plantado |
+|---|---|
+| Empresa antiga sem parâmetro, empresa recém-criada e duas empresas editadas pela tela. Somente a empresa explicitamente ligada no ensaio entra no caminho ON. `app/core/models.py:251-277` | Default ligado ou chave global. |
+| Chave ausente e explicitamente OFF. Executar as três portas reais, nas mesmas condições da main. Mesma resposta, mesmo conjunto e ordem de consultas, mesmos callbacks e mesma conta, admitida a leitura da chave. `app/ponto/registro_batida.py:171-236` | Abrir atomic adicional ou tomar trava financeira em OFF. |
+| Chave ON, entrada comum. Observar de outra conexão o commit. Batida e pedido tornam-se visíveis juntos e a conta mensal ainda espera a tarefa. `app/ponto/registro_batida.py:229-236` | Mover a emissão para `on_commit`. |
+| Reenvio da mesma marca seguido de segunda marca válida. A primeira conserva o ID e a segunda tem pedido próprio. `app/ponto/registro_batida.py:189-202` | Deduplicar pedidos por célula pendente. |
+| Dia sem célula, com outra célula da mesma competência. A nova batida usa a representante e conserva os dias verdadeiros. `app/ponto/portas/celula.py:1748-1768` | Escolher célula de outra competência. |
+| Pessoa sem célula na competência. A marca fica e o mensal sai imediatamente. `app/ponto/services/fechamento.py:2318-2383` | Condicionar a conta à existência de célula. |
+| Duas competências, INSERT do segundo pedido falha. A tentativa inteira de emissão é desfeita, a batida fica e ambas são atendidas pela conta imediata. `app/ponto/services/fechamento.py:2420-2433` | Um savepoint independente por INSERT. |
+| Erro SQL real, separadamente na recomposição, cartório, notificação, reconciliação e adesão. A batida fica e a transação continua utilizável. `app/ponto/signals.py:19-33,97-114,246-276`, `app/ponto/realtime.py:22-46` | Remover um savepoint de cada vez. |
+| Falham emissão, conta imediata e gravação da testemunha excepcional. Encerrar a execução. A batida comprometida continua encontrada pela consulta de recuperação. `app/ponto/models.py:27-33,84` | Registrar a modalidade somente depois do INSERT da batida. |
+| Empresa ON; registro manual e batida de chão em competência guardada. Preservar as regras atuais do manual, a marca de chão e a guarda financeira. `app/ponto/registro_batida.py:203-236`, `app/docs/LEIS.md:78,160-161` | Aplicar a chave a todas as origens ou transformar veto financeiro em recusa da marca. |
+
+### Testes atuais [nao verificado]
+
+- Os cenários de `test_selo_chokepoint_escrita.py` usam `origem='selo_chk'`. Conservá-los e acrescentar o cenário APP/OFF. A frase autorizadora é “com a chave desligada, a resposta e as consultas da batida são as de hoje, salvo ler a chave”. Aferir o delta real, sem aumento arbitrário do teto. `app/ponto/tests/test_selo_chokepoint_escrita.py:380-414,481-485,521`.
+- Preservar deduplicação e colisões de `RegistrarBatidaGuardTest`. Frase do aval “nenhuma batida é barrada”. `app/ponto/tests/test_registrar_batida.py:32-67`.
+- Preservar a atomicidade e autoria dos pedidos da REGEN. `app/ponto/tests/test_e4b_c42_recalculo_regen.py:87-125`.
+- Conferir os contratos de cadastro após acrescentar a chave, inclusive escrita pela porta e existência de leitor. `app/colaboradores/tests/test_porta_cadastro.py:26-36`, `app/core/tests/test_selo_contratos_estruturais.py:169-182`.
+
+## Lote 2 — Consumidor, recuperação e concorrência
+
+**ARQUIVOS:**
+
+- `app/chamados/reconciliador.py` — `consumir_eventos_celula`, `_consumir_recalculo_da_regen`, `_processar_eventos_do_colaborador`. `app/chamados/reconciliador.py:1654,1744,1772`.
+- `app/chamados/management/commands/consumir_eventos_celula.py` — `_rodar`. `app/chamados/management/commands/consumir_eventos_celula.py:25`.
+- `app/ponto/services/fechamento.py` — `recalcular_fechamento_mes`, `_colaborador_do_evento_travado`. `app/ponto/services/fechamento.py:654,2457`.
+- `app/ponto/portas/celula.py` — `baixar_pedido_recalculo`. `app/ponto/portas/celula.py:1740`.
+- `app/ponto/tests/test_o_outbox_celula.py`. `app/ponto/tests/test_o_outbox_celula.py:481-565`.
+- `app/ponto/tests/test_ponta_pequena_prazo_evento.py`. `app/ponto/tests/test_ponta_pequena_prazo_evento.py:159-199,342-383`.
+- `app/ponto/tests/test_batida_recalculo_fila_concorrencia.py`, `app/ponto/tests/test_batida_recalculo_fila_igualdade.py` — arquivos novos propostos [nao verificado].
+
+### Construção
+
+- Selecionar primeiro as obrigações financeiras vivas e sem baixa, inclusive as da REGEN, por `criado_em, pk`. A prioridade vale entre colaboradores, e os eventos ordinários continuam avançando. `app/chamados/reconciliador.py:1582,1680-1718`.
+- Retirar o corte temporal fixo e a saída por fila vazia. Consultar novamente até o prazo da execução, usando relógio monotônico e espera curta quando estiver vazia. Preservar inicialmente o orçamento real de 45 segundos dentro do cron de um minuto. `app/chamados/reconciliador.py:1544,1680-1689,1738-1742`, `app/config/crons.py:446`.
+- Atualizar o instante de jul
+
+[truncado em 20000 de 39474 caracteres]
 
 ## 28/12 02:24 · sessao 4ff38e5bba6a · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
 
@@ -863,224 +1092,4 @@ RESUMO: bloqueia 1 | fila 1 | commit 679e8fd1de7a67399abf26dd9050f779638e0e8f | 
 
 Identidade Git da cópia, execução independente dos testes e comportamento efetivo em produção [nao verificado]. Nenhum arquivo foi alterado. [nao verificado]
 
-## 28/12 01:49 · sessao 2a2292b09a1e · TXT-RESCISAO-DOMINIO · leitura · origem=Code
-
-RESUMO: verde | mesma classe: sim | decisao: reduzir | itens na volta 2: 6 | perguntas de lei: 0 | proximo: reconferir e despachar o construtor da volta 2 | onde: CLAUDE.md:250 [nao verificado]
-
-## 1. MESMA CLASSE?
-
-| Bloqueio novo | Anterior em x_1 | Mesma classe? |
-|---|---|---|
-| x_2.1 — «PDF ainda mistura cadastros» | B1b — «lista mensal pode divergir do arquivo» | **Sim.** Fotografia cadastral incoerente. `app/folha/pdf_export.py:145-150` |
-| x_2.2 — «correções com dias sobrepostos» | B1d/B1c — «dois desligamentos na mesma competência podem repetir dinheiro» | **Sim.** `app/folha/services/rescisao_veredito.py:133-145` |
-| x_2.3 — «retrato pode encobrir dia sem conta lavrada» | B1c — «HE autorizada desaparece [...] sem incorporação ao dinheiro lavrado» | **Sim.** Retrato tomado como prova de lavratura monetária. `app/ponto/services/dia_pago.py:538-557` |
-| x_3.1 — «dois arquivos vigentes podem pagar os mesmos dias» | B1d/B1c — «podem repetir dinheiro» | **Sim.** `app/ponto/services/dia_pago.py:869-874` |
-| x_3.2 — «a correção pode escolher o anterior errado» | B1d/B1c — «uma correção da data da saída [pode ser] tratada como geração nova» | **Sim.** Vigência decidida pelo recorte errado. `app/folha/models.py:286-290` |
-| x_3.3 — «prova obrigatória da ordem inversa ausente» | B1d/B1c — «dois desligamentos [...] podem repetir dinheiro» | **Não.** Falta de prova obrigatória, relacionada à duplicidade, cuja falha funcional permanece [nao verificado]. `app/folha/tests/test_rescisao_emissao.py:158-164` |
-
-Dispara o laço por classe, com cinco dos seis bloqueios recorrentes. `CLAUDE.md:222-229`.
-
-## 2. QUANTO AFETA?
-
-Contagem de x_6, conforme o anexo fornecido:
-
-| Competência | Desligados | Dias de retrato na rescisão | Dias de retrato nascidos sem conta | Pessoas atingidas |
-|---|---:|---:|---:|---:|
-| 09/2026 | 39 | 347 | 0 | 0 |
-| 10/2026 | 44 | [nao verificado] | [nao verificado] | [nao verificado] |
-| 11/2026 | 52 | [nao verificado] | [nao verificado] | [nao verificado] |
-| 12/2026 | 37 | [nao verificado] | [nao verificado] | [nao verificado] |
-| 07/2027 | 1 | [nao verificado] | [nao verificado] | [nao verificado] |
-
-Fonte: `x_6_contagem_em_producao.md:6-14` (anexo). Total de 173 desligados e 9.844 linhas de retrato na competência 09/2026.
-
-- **Corte:** sete empresas com corte 21, 724 registros de empresa, zero referências a mudanças do corte. Mudanças sem trilha [nao verificado]. `x_6_contagem_em_producao.md:6-7`.
-- **Segunda saída:** sete pessoas entre 332 com saída no histórico, seis pares de saídas separados por até 45 dias. Distribuição por competência, dias sobrepostos e minutos duplicáveis [nao verificado]. `x_6_contagem_em_producao.md:8`.
-- **PDF:** zero edições registradas do código desde 01/10 e quatro códigos repetidos na mesma empresa. Pessoas efetivamente apresentadas incorretamente, dias e minutos [nao verificado]. `x_6_contagem_em_producao.md:9-10`.
-- **Dinheiro exportado pela obra:** zero colaboradores, zero dias pagos pelo novo TXT, zero minutos, nenhuma competência. O aval declara que nenhum arquivo rescisório foi gerado. `x_5_aval_segunda_saida.txt:3`.
-
-**DECIDIDO PELA LEI LACO-MEDE-IMPACTO e ENTRADA-DE-OBRA (2)(3): reduzir | contestavel.** Os casos medidos comportam validação, aviso e lista ao DP. As lacunas da contagem permanecem explícitas. Os bloqueios de dinheiro e de entrega obrigatória continuam exigindo cura. `CLAUDE.md:166-182,250-274`.
-
-## 3. TETO
-
-O contrato determina literalmente «Duas fatias, 2 voltas de correção cada» e «Bloqueio na segunda volta encerra e volta ao Ronald». `x_4_contrato.md`, seção “Vez e teto” (numeração local [nao verificado]).
-
-Resta uma volta na fatia 1. Depois dela, cabem redução ou encerramento. A fatia 2 tem seu próprio teto. `CLAUDE.md:232-234,277-281`.
-
-## 4. DECISÃO DOS SEIS BLOQUEIOS
-
-**(a) Três bloqueios, uma causa — mudança do corte.**
-
-A edição altera o corte cadastral; as janelas passam a usar imediatamente o novo valor. A rescisão procura vigência por data ou competência, enquanto a soma usa datas civis. `app/colaboradores/services/estrutura.py:39-49` · `app/ponto/janelas.py:22-45` · `app/folha/services/rescisao_veredito.py:133-145` · `app/ponto/services/dia_pago.py:869-874`.
-
-As quatro sequências que a cura precisa fechar:
-
-- Corte 21→15, saídas 18/12 e 23/12, ambas corrigidas. O recorte comum inclui 15–18/12. `app/folha/services/rescisao_veredito.py:133-145` (x_2.2).
-- Corte 28→21, rescisões de 27/12 e 29/12. Janeiro pode repetir a HE de 26/12. `app/folha/services/rescisao_txt.py:59-110` (x_3.1).
-- Mensal vigente de dezembro, corte 28→21, rescisão de janeiro. A consulta mensal omite dezembro. `app/folha/services/rescisao_veredito.py:25-39` (x_3.1).
-- Duas rescisões vigentes, corte 28→21 e correção para 27/12. Escolhe A pela data e disputa janeiro com B. A restrição física atual impede dois vigentes naquela competência, mas a prévia autoriza uma operação que termina em erro. `app/folha/services/rescisao_emissao.py:86-95` · `app/folha/models.py:286-290` (x_3.2).
-
-| Saída | Consequência |
-|---|---|
-| **Recusar a mudança cadastral** | Fecha as quatro sequências na origem. Basta consultar a vigência existente antes de alterar o corte. `CLAUDE.md:179-182` |
-| Recusar na geração | Exigiria descobrir quais arquivos anteriores foram atingidos pelo novo recorte, inclusive mensais legados sem lista ou corte histórico. Também deixaria aberta a mudança do cadastro que alimenta os demais leitores. `app/folha/models.py:125-140,248-280` · `app/ponto/janelas.py:48-76` |
-
-**Escolhida a primeira saída.** Em `app/colaboradores/services/estrutura.py:39`, `atualizar_empresa`, travar a entrega também na edição do corte, reler o valor e recusar mudança efetiva havendo mensal ou participante rescisório vigente atingido. Usar a autoridade `competencia_entregue` e a vigência rescisória existente. Considerar também participantes identificados em outra empresa cujo recorte dependa do cadastro alterado. `app/folha/export.py:605-624,674-709` · `app/folha/models.py:286-290`.
-
-A tela e o Django Admin devolvem aviso inteligível. Cadastro novo, edição sem mudança efetiva e empresa sem arquivo atingido continuam permitidos. Quem realmente precisar mudar o corte terá de acertar o acervo com o DP e trazer eventual mudança de regra ao Ronald. Na prática, um mensal histórico vigente pode impedir a alteração, pois o corte atual determina também janelas passadas. `app/colaboradores/views.py:599-647` · `app/colaboradores/admin.py:22-31` · `app/ponto/janelas.py:66-76` · `CLAUDE.md:196-207`.
-
-Reler também a empresa após a trava em `gerar_dominio_txt`, fechando a corrida com edição que preceda a primeira entrega. **Teto: 70 linhas de produto.** RED: quatro sequências pelas portas reais, incluindo Admin, recusa sem alterar cadastro ou acervo e concorrência. `app/folha/views.py:193-216`.
-
-**(b) PDF de validação.** A releitura pelo código já existia, conforme o próprio contrato descreve o tradutor de hoje. A execução no ar e a piora efetiva de incidência estão [nao verificado]. A volta estabilizou classificação e linhas, deixando a releitura do nome no tradutor. `app/folha/validacao_pdf.py:66-74` · `app/folha/pdf_export.py:145-150`.
-
-Cura: fornecer ao tradutor a identidade materializada na classificação, buscar referências da célula por PK dessa fotografia e avisar quando um código identificar ambiguamente participantes. Os quatro códigos repetidos seguem ao DP. Recusa a associação silenciosa de valores de uma pessoa ao nome de outra. **Teto: 35 linhas.** RED em `test_pdf_valida_as_linhas_da_mesma_leitura`, conferindo nome, referência e ambiguidade. `app/folha/tests/test_lista_do_mensal.py:305-310`.
-
-**(c) Retrato.** A origem cria uma linha sem conta, com rubricas zeradas e `detalhe` explícito de ausência de lavratura. O leitor aceita qualquer linha como cobertura. `app/ponto/services/dia_pago.py:538-550` · `app/folha/services/rescisao_txt.py:99-106`.
-
-Cura em `montar_rescisao_txt`: excluir da cobertura comprovada as linhas com aquele marcador de criação, usando a recusa existente `dia_esperado_sem_lavra`. O marcador sobrevive às atualizações do retrato. Preservar a cobertura das linhas anteriormente lavradas. **Teto: 8 linhas.** RED: `test_rescisao_recusa_buraco_diario`, acrescentando retrato real antes da geração e controle positivo de linha legitimamente lavrada. `app/ponto/services/dia_pago.py:604-615` · `app/folha/tests/test_rescisao_txt.py:124-146`.
-
-**(d) Ordem inversa.** O H12 já exclui do mensal o desligado até o fim da janela. Falta provar essa resposta pela porta real depois de uma rescisão vencedora. **Zero linhas de produto adicionais.** RED de entrega: rescisão vence, mensal espera, TXT mensal inclui outra pessoa elegível e exclui a desligada de suas linhas e lista. `app/folha/export.py:1003-1008` · `app/folha/tests/test_rescisao_emissao.py:116-134,158-164`.
-
-## 5. FILA
-
-- **Entra — rubrica não homologada.** Já existe a autoridade mensal. Reusar `_codigos_nao_homologados` com as faltas recortadas fornecidas pela rescisão. A cura fica junto da montagem do item (c). `app/folha/export.py:1184-1208` · `app/folha/services/rescisao_txt.py:117-130`.
-- **Entra — fotografia malformada.** Validar a estrutura necessária ao recibo e devolver recusa inteligível, depois da conferência de acesso, sem gravação. `app/folha/services/rescisao_emissao.py:44-70` · `app/folha/services/rescisao_veredito.py:101-105`.
-- **Registrado — `NOVO_` órfão.** Achado repetido, em outro escritor. Impacto efetivo [nao verificado]. `app/folha/management/commands/regerar_txt_dominio.py:109-137`.
-- **Registrado — `furo_apurado`.** Interseção com rescisões elegíveis [nao verificado]. `app/ponto/services/dia_pago.py:738-750`.
-
-## 6. LISTA FECHADA PARA O CONSTRUTOR — VOLTA 2
-
-Tetos propostos para esta volta, sob `CLAUDE.md:179-182,277-281`.
-
-| Item | Arquivo e mudança | Teste exigido | Produto | Teste | [nao verificado]
-|---|---|---|---:|---:|
-| 1 | `colaboradores/services/estrutura.py:39`, `views.py:643`, `admin.py:22`, `folha/views.py:215` — guarda do corte e releitura sob trava | Quatro sequências, duas portas cadastrais e concorrência | 70 | 110 |
-| 2 | `folha/validacao_pdf.py:59`, `pdf_export.py:69` — identidade da fotografia e aviso de código ambíguo | `test_lista_do_mensal.py:305` — nome e referência corretos | 35 | 35 |
-| 3 | `folha/services/rescisao_txt.py:104` — retrato criado sem conta recusa | `test_rescisao_txt.py:124` — buraco antes/depois do retrato | 8 | 35 |
-| 4 | `folha/tests/test_rescisao_emissao.py:158` — prova pela porta mensal real | Ordem inversa, H12 e ausência de duplicidade | 0 | 60 |
-| 5 | `folha/export.py:1184`, `services/rescisao_txt.py:117` — mesma homologação e recorte | Rubrica mapeada fora do catálogo; falta posterior à saída | 20 | 30 |
-| 6 | `folha/services/rescisao_emissao.py:52`, `rescisao_veredito.py:101` — recusa da fotografia inválida | Chave ausente, estrutura inválida, autorização e acervo intacto | 20 | 25 |
-| | **Teto total** | | **153** | **295** |
-
-Caminhos da tabela relativos a `app/`. Os REDs são especificações para o construtor, cuja execução permanece [nao verificado].
-
-A lista cobre os seis bloqueios e a fila incorporável dos dois laudos. O resultado de `verif_e3c` ainda precisa ser colhido e incorporado antes do despacho definitivo [nao verificado].
-
-## 7. PERGUNTAS DE LEI
-
-**0.** O PRINCIPIO exige eliminar os bloqueios, MENOS-E-MAIS determina a trava cadastral, L-002 e L-095 determinam a fonte dos números, L-080 protege a identidade e o aval x_5.1 resolve a segunda saída sem conta de intervalo. `CLAUDE.md:166-182,200-207` · `app/docs/LEIS.md:60,109,115` · `x_5_aval_segunda_saida.txt:5`.
-
-Leitura estática concluída. Hash independente do checkout, execução dos testes e estado efetivo de produção [nao verificado]. [nao verificado]
-
-## 28/12 01:45 · sessao 814b276126f3 · TXT-RESCISAO-DOMINIO · leitura · origem=Code
-
-RESUMO: verde | mudancas de corte: 0 | pessoas com 2 saidas: 7 | dias de retrato com trabalho e sem conta: 0 | proximo: laco | onde: app/colaboradores/models.py:46
-
-```text
-sonda_leitura: sonda.py [332593f4d58fff33] no cpuset 4-7, lendo saas_hasner como leitor (LEITURA)
-
-EMPRESAS por dia de corte [(21, 7)]
-REGISTROS DE EMPRESA 724 CITAM O CORTE 0 COM VALOR DIFERENTE 0 DATAS []
-PESSOAS COM SAIDA NO HISTORICO 332 COM 2 OU MAIS DATAS 7 PARES A ATE 45 DIAS 6 PRIMEIRO REGISTRO 2023-11-12
-EDICOES DO CODIGO DOMINIO DESDE 01/10 0
-CODIGOS REPETIDOS NA MESMA EMPRESA HOJE 4
-LINHAS DE RETRATO POR COMPETENCIA [((2026, 9), 9844)]
-DESLIGADOS DESDE 21/08 173 POR COMPETENCIA [((2026, 9), 39), ((2026, 10), 44), ((2026, 11), 52), ((2026, 12), 37), ((2027, 7), 1)]
-NA JANELA DA RESCISAO: competencia, linhas de retrato, criadas sem conta, criadas com trabalho e rubrica zero, pessoas
-   (2026, 9) 347 0 0 0
-```
-
-**Portas de edição**
-
-- Configurações → Empresas → Editar ou Nova empresa. Campo de corte editável. `app/templates/colaboradores/empresa_form.html:53-55` · `app/colaboradores/urls.py:27-29`.
-- Permissão `editar_cadastro`, concedida por padrão ao DP e TI, além de superusuários ativos. `app/colaboradores/views.py:597-600` · `app/colaboradores/mixins.py:322-335,374-386`.
-- Essa tela salva o corte sem trilha específica de alteração. `app/colaboradores/services/estrutura.py:22-26`.
-- Django Admin → Empresas também permite editar o corte, mediante permissões nativas do admin. `app/colaboradores/admin.py:7-19`. Gravação efetiva da trilha nativa em produção [nao verificado].
-
-**Limite da contagem:** zero mudanças registradas no dado fornecido. Mudanças sem trilha e reexecução independente da sonda [nao verificado].
-
-## 28/12 01:42 · sessao d542a97a10f8 · TXT-RESCISAO-DOMINIO · verificador · origem=Code
-
-RESUMO: bloqueia 3 | fila 1 | commit 351f7412c1a6dcb4bc5907de137f7525e8135f45 | proximo: volta B1e | onde: app/folha/services/rescisao_veredito.py:143
-
-### Bloqueios
-
-**1. Dois arquivos vigentes podem pagar os mesmos dias após mudança do corte da empresa.**
-
-- Sequência: corte 28, saída em 27/12, emissão de dezembro com HE de 26/12. Reativar, mudar o corte para 21, desligar novamente em 29/12, com dia lavrado em 28/12. A geração de janeiro inclui novamente 26/12. Ambos os participantes ficam vigentes. `app/colaboradores/services/desligamento.py:315-339`, `app/colaboradores/views.py:643-647`, `app/ponto/janelas.py:22-45`.
-- O veredito procura a data da saída ou a competência atual. A soma lê por intervalo civil, inclusive linhas lavradas sob a competência anterior. `app/folha/services/rescisao_veredito.py:133-145`, `app/ponto/services/dia_pago.py:869-874`.
-- A mesma lacuna permite repetir dias de um mensal vigente de dezembro na rescisão de janeiro após mudança do corte. `_mensais` consulta exclusivamente o mês e ano atuais. `app/folha/services/rescisao_veredito.py:25-38`.
-- Teste que falharia: emissão real das duas saídas, com mudança do corte, exigindo ausência de sobreposição. Variante com mensal vigente anterior. `app/folha/tests/test_rescisao_emissao.py:84-94` cobre somente competências sem esse recorte sobreposto.
-
-**2. A correção pode escolher o anterior errado e terminar em IntegrityError.**
-
-- Emitir A, saída 27/12, competência dezembro. Reativar e emitir B, saída 29/12, competência janeiro, ainda com corte 28. Alterar o corte para 21 e corrigir a saída para 27/12, com lavratura suficiente e motivo. Agora 27/12 pertence a janeiro, mas o veredito escolhe A pela data exata, ignorando B. `app/folha/services/rescisao_veredito.py:137-159`.
-- A prévia permite gerar. O escritor substitui A e tenta liberar o sucessor em janeiro, onde B continua vigente. A restrição física impede o ato e o atomic desfaz a gravação. `app/folha/services/rescisao_emissao.py:86-95`, `app/folha/models.py:288-290`.
-- Teste que falharia: ampliar o caso de preferência pela mesma data para executar a correção pela porta e exigir resposta de negócio conforme o aval. Hoje o teste encerra antes da escrita. `app/folha/tests/test_rescisao_veredito.py:218-228`, `x_4_aval_da_segunda_saida.txt:5`.
-
-**3. Prova obrigatória da ordem inversa ausente.**
-
-- Com cadastro estável, H12 exclui do mensal quem tem desligamento até o fim da janela. Contudo, a tela mensal carrega a empresa antes da trava de entrega. A conservação dessa resposta sob alteração concorrente do corte permanece [nao verificado]. `app/folha/export.py:1003-1008`, `app/folha/views.py:193-216`.
-- O teste existente fabrica o mensal vencedor e verifica somente a espera da emissão rescisória. Falta emissão vencedora seguida da porta mensal real, conferindo H12 e ausência de duplicidade, conforme exigido no pedido E2b. `app/folha/tests/test_rescisao_emissao.py:158-164`, `app/folha/tests/test_rescisao_veredito.py:37-43`.
-- Bloqueio por entrega obrigatória incompleta, nos termos de `CLAUDE.md:166-171`. Falha funcional da ordem inversa com cadastro estável [nao verificado].
-
-### Demais verificações
-
-- **Dobro:** dois operadores e correções sucessivas são serializados. Trocas de código e empresa preservam a identificação por PK no mensal da mesma competência. `app/folha/services/rescisao_veredito.py:25-38,148-159,233-247`.
-- **Fotografia:** compara integralmente identidade, recorte, linhas ordenadas, exclusões, avisos, recusas, situação, referências mensais, marca e vigente. As linhas gravadas vêm da montagem relida, com CRLF da fonte única. `app/folha/services/rescisao_veredito.py:72-98`, `app/folha/services/rescisao_emissao.py:60-90`, `app/folha/export.py:571`.
-- Histórico completo, instante da consulta e opções do ato ficam fora da fotografia. As opções são guardadas separadamente no recibo. Uma fotografia válida de outra pessoa diverge pelo PK. `app/folha/services/rescisao_veredito.py:78-105`.
-- **Repetição:** a recomposição exige sucessor ainda vigente e vínculo com a versão-base. Motivo diferente sozinho permite a mesma cópia. `_mesmo_conteudo` compara identidade, recorte, linhas e informativos, após as guardas atuais. `app/folha/services/rescisao_veredito.py:148-161`, `app/folha/services/rescisao_emissao.py:27-31,60-77`.
-- Correção sem mudança devolve `status='copia'`, sem novo arquivo ou trilha. B1f dispõe dessa resposta para informar o DP. `app/folha/services/rescisao_emissao.py:23-24,75-77`.
-- **Vigência:** a troca intermediária respeita a restrição condicional. Falha no último passo ou na trilha desfaz toda a operação. O bloqueio 2 impede a conclusão da correção, mas preserva o acervo anterior. `app/folha/services/rescisao_emissao.py:34,86-101`.
-- **Travas:** empresas por PK crescente, depois pessoa. Marca paga, cartório e HE seguem ordem compatível. A edição cadastral trava a pessoa antes do save. Nenhum ciclo adicional identificado nesses caminhos. `app/folha/services/rescisao_veredito.py:222-247`, `app/folha/services/competencia_paga.py:101`, `app/ponto/services/cartorio.py:1073-1099`, `app/ponto/portas/he.py:151-167`, `app/colaboradores/services/colaborador.py:152-161`.
-- **Permissão e trilha:** conta inexistente, inativa, ação retirada ou pessoa invisível antes da releitura são barradas. Geração e correção registram ator, anterior, sucessor, recibo e motivo, com trilha estrita no atomic. `app/colaboradores/mixins.py:231-258,315-325`, `app/folha/services/rescisao_emissao.py:44-58,97-101`, `app/core/observ.py:110,137-152`.
-- **Migration 0015:** aditiva sobre a 0014, com reversão de estado preservando acervo físico. Uma instalação física da versão antiga da 0015 seria recusada por falta do recibo ou divergência da restrição. Existência dessa instalação em produção [nao verificado]. `app/folha/migrations/0015_rescisao_e_quem_saiu_no_mensal.py:12-51,74-143`.
-- **Mensal e exportada:** o escritor novo grava exclusivamente as entidades rescisórias e a trilha. Conservação de linhas, bytes e hash tem teste próprio, cuja execução nesta leitura está [nao verificado]. `app/folha/services/rescisao_emissao.py:83-101`, `app/folha/tests/test_lista_do_mensal.py:240`.
-- **Contrato B1f:** estão disponíveis recusa, prévia modificada, emissão e cópia, com dados para identificar o arquivo anterior e os dias a acertar. Os bloqueios 1 e 2 deixam decisões de vigência sem resposta segura do servidor. `app/folha/services/rescisao_emissao.py:35-101`, `app/folha/services/rescisao_veredito.py:195-204`.
-- **Testes:** as asserções de identidade, unicidade, correção integral, repetição, permissão e rollback correspondem ao pedido. O conserto do relógio usa `montar_cena` nas classes vizinhas. RED executado e mutantes mortos, por conferência independente, [nao verificado]. `app/folha/tests/test_rescisao_emissao.py:64-198`, `app/folha/tests/test_rescisao_esquema.py:82-101`, `app/folha/tests/test_rescisao_txt.py:31-37`.
-
-### Fila
-
-- **B1f — fotografia malformada:** ausência de `rescisao_vigente` ou estrutura inválida pode levantar exceção antes da autorização e da resposta de negócio. Nenhuma gravação ocorre nesse caminho. A borda precisa devolver recusa inteligível. `app/folha/services/rescisao_emissao.py:51-58`, `app/folha/services/rescisao_veredito.py:101-105`.
-
-Impacto em produção, quantidade de pessoas atingidas e minutos duplicáveis [nao verificado].
-
-## 28/12 01:41 · sessao 4b1aec10cb1b · TXT-RESCISAO-DOMINIO · verificador · origem=Code
-
-RESUMO: bloqueia 3 | fila 3 | commit 332c0bef7bc6b521ca569799c24e16918993f20f | proximo: encerra a fatia e volta ao Ronald | onde: app/folha/validacao_pdf.py:70
-
-**Bloqueios**
-
-1. **B1b — PDF ainda mistura cadastros. Mesma classe do bloqueio 1 de x_4.** Abrir o PDF com Ana, código 127. Após a classificação, editar Ana para 456 e atribuir 127 a outra pessoa sem fechamento. O TXT conserva a linha de Ana, mas o tradutor consulta novamente o cadastro e apresenta o nome da outra pessoa junto dos valores e da referência de Ana. `app/colaboradores/views.py:1589-1598` · `app/folha/pdf_export.py:145-150` · `app/folha/validacao_pdf.py:66-74,103-118`.
-   - RED: ampliar `test_pdf_valida_as_linhas_da_mesma_leitura` para conferir também nome e referência apresentados. Hoje o teste confere somente o texto entregue ao tradutor. `app/folha/tests/test_lista_do_mensal.py:305-310`.
-
-2. **B1d — mudança do corte permite correções com dias sobrepostos. Mesma classe do bloqueio 4 de x_4.** Com corte 21, gerar saída de 18/12 na competência 12 e, após reativação, saída de 23/12 na competência 01. Mudar o corte para 15 e recalcular. Corrigir a saída de 18/12 substitui o primeiro arquivo, pela preferência da mesma data, e passa a emitir na competência 01. Corrigir depois a saída de 23/12 substitui o segundo arquivo e inclui novamente 15–18/12. Os dois participantes podem permanecer vigentes. `app/colaboradores/views.py:613-646,1683-1720` · `app/ponto/views.py:1254-1280` · `app/folha/services/rescisao_veredito.py:80-140` · `app/folha/models.py:286-289`.
-   - RED: ampliar `test_mesma_data_em_outra_competencia` com os dois arquivos e as duas correções, havendo rubrica lavrada no intervalo comum. O aval não fecha essa combinação. Dúvida de dinheiro bloqueia. `app/folha/tests/test_rescisao_veredito.py:200-208` · `CLAUDE.md:166-172`.
-
-3. **B1c — retrato pode encobrir dia sem conta lavrada. Mesma classe do bloqueio 3 de x_4.** Mensal entregue sem a pessoa desligada, com fechamento, batida e grade num dia sem lavratura. O comando `lavrar_dias_pagos` pode criar nesse dia uma linha de retrato com rubricas zeradas. A rescisão considera preenchida a cobertura pela existência da linha e, havendo outra rubrica emitível, libera o TXT. `app/ponto/management/commands/lavrar_dias_pagos.py:120-125` · `app/ponto/services/dia_pago.py:538-550` · `app/folha/services/rescisao_txt.py:93-125`.
-   - RED: ampliar `test_rescisao_recusa_buraco_diario`, executando o retrato antes da montagem e mantendo a expectativa de recusa por dia sem lavratura. `app/folha/tests/test_rescisao_txt.py:120-142`.
-
-**Fila**
-
-- **B1b:** permanece o arquivo `NOVO_` em disco quando falha a gravação da lista. `app/folha/management/commands/regerar_txt_dominio.py:109-137`.
-- **B1c:** permanece a emissão de rubrica mapeada fora do catálogo homologado. Efeito na importação [nao verificado]. `app/folha/export.py:1123-1129` · `app/folha/services/rescisao_txt.py:117-125`.
-- **B1c:** `furo_apurado` ainda pode avançar o carimbo sem incorporar HE. Caso expressamente excluído da volta em x_5. A interseção com desligamentos elegíveis após retroceder a data de início está [nao verificado]. `app/ponto/services/dia_pago.py:738-750` · `app/folha/services/rescisao_txt.py:35-40`.
-
-**Demais conferências**
-
-- **Bloqueio 1:** fechou na montagem mensal e no escritor da lista, inclusive para participantes sem linha. Comando, PDF quanto às linhas, vigia e simulador compartilham os fechamentos materializados. A tela mensal já compartilhava a apuração. `app/folha/export.py:808-873` · `app/folha/views.py:268,311` · `app/folha/management/commands/regerar_txt_dominio.py:92-94` · `app/folha/services/vigia_txt.py:231-233` · `app/folha/management/commands/simular_folha.py:134-154`.
-- **Bloqueio 2:** fechado na classe. Ausência em lista retrospectiva permanece desconhecida. Presença continua reconhecida. `app/folha/services/rescisao_veredito.py:34-39,93-106`.
-- **Bloqueio 3:** fechado no caso original. Retrato conserva a HE excluída. Lavratura posterior retira a autorização do informativo, inclusive quando absorvida pela jornada normal. Retrato posterior a uma lavratura legítima também conserva o aviso de incorporação incerta, conforme x_5. `app/folha/services/rescisao_txt.py:33-43` · `app/folha/tests/test_rescisao_txt.py:325-365`.
-- **Bloqueio 4:** fechado com corte estável. Outra saída recusa, devolve o participante vigente e informa o intervalo. Correção exige motivo, monta a pessoa inteira e continua sujeita ao mensal vigente. Mesma data conserva a preferência pela segunda via. `app/folha/services/rescisao_veredito.py:86-140`.
-- **Mensal:** ordem SQL equivalente para competência fixa, mesmas rubricas, CRLF e SHA-256. O simulador ordena suas linhas e conserva seu hash próprio. Igualdade de bytes para empates de nome e para o acervo real [nao verificado]. `app/ponto/models.py:489` · `app/folha/export.py:557-584,808-873` · `app/folha/management/commands/simular_folha.py:142-154`.
-- **Ordem dos itens:** Python pode alterar a associação de matrícula repetida no PDF e no motivo do vigia, pois ambos sobrescrevem a chave. Diferença efetiva de ordenação no banco [nao verificado]. `app/folha/export.py:924-926` · `app/folha/validacao_pdf.py:72-74` · `app/folha/services/vigia_txt.py:110-116`.
-- **Anterior:** preservada a decisão pelo mensal e a busca da rescisão pela mesma data. Recebe legitimamente a correção da incerteza histórica. `app/folha/services/rescisao_veredito.py:80-116`.
-- **E1:** edição pela permissão `editar_cadastro`. Aceita retroceder a data, registra ator, antes e depois, preserva campo omitido e limpa mediante vazio explícito. Falha da trilha desfaz a alteração. `app/colaboradores/views.py:599-602,630-665` · `app/colaboradores/services/estrutura.py:19-49`.
-- **Admin:** nenhum campo editável do formulário foi perdido na criação. Os campos concretos presentes em `cleaned_data` seguem pela porta. Os dois campos protegidos conservam seus defaults. Migration aditiva, anulável e sem preenchimento retroativo. `app/colaboradores/admin.py:20-31` · `app/colaboradores/tests/test_empresa_data_inicio_rescisao.py:99-117` · `app/colaboradores/migrations/0060_empresa_data_inicio_rescisao.py:4-12`.
-- **Trava:** atualização da data e veredito travado usam a mesma trava da empresa. O leitor recebe o cadastro relido após as travas. `app/colaboradores/services/estrutura.py:39-49` · `app/folha/services/rescisao_veredito.py:148-161`.
-- **Exportada:** nenhuma nova escrita monetária encontrada. A complementação dos metadados da lista legada permanece a exceção autorizada. `app/folha/models.py:233-245` · `app/folha/services/rescisao_veredito.py:60-140`.
-- **Testes:** os REDs fornecidos cobram as respostas literais dos quatro casos originais, e o E1 cobre permissão, auditoria, omissão e precedência. As lacunas decisivas são as extensões indicadas nos três bloqueios. `app/folha/tests/test_lista_do_mensal.py:217-330` · `app/folha/tests/test_rescisao_veredito.py:73-87,141-229` · `app/colaboradores/tests/test_empresa_data_inicio_rescisao.py:49-198`.
-
-Execução dos REDs, mutantes, produção e confirmação independente do commit [nao verificado]. Leitura somente, conforme solicitado. [nao verificado]
-
-_7807 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7811 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
