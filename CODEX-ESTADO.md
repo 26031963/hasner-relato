@@ -1,7 +1,290 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 17:31** · publicado em **28/12/2026 17:32** (UTC-3)
+> Ultima resposta processada: **28/12/2026 17:36** · publicado em **28/12/2026 17:37** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 17:36 · sessao dcfee9771d3b · FOLGA-NO-RESOLVER-DIA · leitura · origem=Code
+
+RESUMO: achado | As portas existentes comportam o botão de abono e o Desfazer | proximo: preparar o pedido do construtor após FALTA-COM-ABONO | onde: app/ponto/services/veredito_celula.py:625-650
+
+## 1. A marca no tipo
+
+- Modelo `TipoAusencia`, com `codigo`, `nome`, `efeito`, `exige_documento` e `ativo`. A condição é `efeito='abona'` e `exige_documento=False`. `app/ponto/models.py:567-626`.
+- Cadastro administrativo em `app/templates/ponto/tipos_ausencia.html:43` e `app/templates/ponto/partials/painel_tipo_ausencia.html:28-40`. O cadastro existe somente na casca administrativa, conforme `app/ponto/tests/test_smoke_clique_tipo_ausencia.py:15-16`.
+- O POST recebe os campos em `app/ponto/views_tipos_ausencia.py:65-79`. Validar a marca e a edição de tipo anteriormente marcado dentro de `gravar_tipo_ausencia`, que já tem transação e trava da linha. `app/ponto/services/ausencia.py:2026-2054`.
+- O Django admin desta cópia não registra `TipoAusencia`. `app/ponto/admin.py:1-48`.
+- Próxima migration **0083**, aditiva, com marca inicialmente falsa. `app/ponto/migrations/0082_semente_desconta_parcial.py:19-21`. Conflitos com migrations de cópias vivas [nao verificado].
+- Declarar o consumo do campo no contrato de configuração. `app/core/configuracao_efeito.py:129-139,253`.
+
+## 2. O juiz de hoje
+
+| Função | Pergunta atual |
+|---|---|
+| `resolver_dia_oferecido` | Dia passado, sem veto de precedência, com pergunta aberta ou último recurso e status que pede decisão? `app/colaboradores/services/calendario.py:94-104` |
+| `_pode_ultimo_recurso` | Dia anterior à competência corrente, sem pergunta viva respondida? `app/colaboradores/services/calendario.py:250-255` |
+| `_ofertas_da_competencia_corrente` | Quais dias passados da competência corrente têm pergunta viva sem resposta e status que pede decisão? `app/colaboradores/services/calendario.py:258-290` |
+
+Leitores completos ao final deste levantamento.
+
+**Novo juiz:** `abono_oferecido_no_dia`, junto ao carimbo atual em `app/colaboradores/services/calendario.py:1002`. Aproveitar a carga existente:
+
+- Turnos e batidas, linhas 446-449 e 533-536.
+- Células e vínculos, linhas 529-530.
+- Perguntas e decisões projetadas, linhas 690-710.
+- Cobertura para cobrança e folha, linhas 714-719 e 763-768.
+- Fatos da precedência e status lavrado, linhas 733-746 e 818-819.
+
+Todas essas referências são de `app/colaboradores/services/calendario.py`. Alimentar também o histórico de ausências rejeitadas em lote, pois `decididos_do_periodo` guarda somente a vencedora. `app/ponto/services/dia_decidido.py:588-621`.
+
+## 3. As condições da oferta
+
+| Condição | Autoridade existente |
+|---|---|
+| Trabalho previsto | `fatos_do_periodo`, campo `era_dia_previsto`, pela célula ou cálculo do vínculo. `app/ponto/precedencia.py:418-437,475-488` |
+| Sem batida | Carga de turnos até o instante consultado, com batidas agrupadas pelo dia do turno. `app/colaboradores/services/calendario.py:446-449,533-536` |
+| Respondeu que faltou | Decisão composta, `projecao_temporal_da_pergunta`, `pergunta_respondida` e `FALTA_DIA`. `app/chamados/juizes.py:1596-1615,1769-1779`; `app/chamados/services/materializacao.py:1307-1312` |
+| Nenhuma pergunta | Ausência de linha na carga, antes do filtro de perguntas vivas. `app/colaboradores/services/calendario.py:690-710` |
+| Ausência viva de outro tipo | Conjunto de ausências dos fatos da precedência, inclusive as que perderam a cobertura. `app/ponto/precedencia.py:293-300,411-414,475-488` |
+| Hoje, após a entrada | `_marcos_do_dia` e `_abs_marcos`, pelo DNA do dia e vínculo. `app/ponto/services/veredito_celula.py:27-81` |
+
+Fuso `America/Sao_Paulo`. `app/config/settings/base.py:94-96`.
+
+Guardar a presença e a resposta de falta antes do descarte pelo juiz de pergunta viva. A pergunta materializada pode estar encerrada. `app/chamados/juizes.py:1621-1649`; `app/colaboradores/services/calendario.py:690-708`.
+
+## 4. O clique
+
+Caminho atual do Justificado:
+
+1. Formulário com `tipo_ausencia`, `motivo` e `veredito`. `app/templates/ponto/partials/_veredito_dia.html:47-60`.
+2. URL e `veredito_celula_view`, que lê o POST e chama o serviço por dia. `app/ponto/urls.py:59`; `app/ponto/views.py:3580-3642`.
+3. `veredito_celula`, com transação, travas e guardas. `app/ponto/services/veredito_celula.py:494-544`.
+4. `criar_ausencia` aprovada, fecho do fio e rollback na recusa. `app/ponto/services/veredito_celula.py:625-650`.
+5. `fechar_o_fio_do_dia` encerra perguntas, lavra a célula e fecha chamados. `app/ponto/services/veredito_celula.py:183-258`.
+6. Trilha por `registrar_log`. `app/ponto/services/veredito_celula.py:675-677`.
+
+**Mudança recomendada:** distinguir o botão marcado no POST avulso, conferir novamente marca, oferta e motivo preenchido no serviço, com `ato_humano=True`. Registrar o motivo na descrição da ausência e na trilha. Hoje o motivo é condicionado à pergunta aberta e `ato_humano` ao Trabalhou avulso. `app/ponto/services/veredito_celula.py:532-544,625-677`; `app/ponto/views.py:3638`.
+
+A guarda `motivo_que_barra_ato_humano` cobre holerite, TXT, tranca e competência guardada. `app/ponto/services/fechamento.py:2043-2105`.
+
+## 5. Sobre a falta
+
+`abona_sobre_falta` permite sobrepor tipo abonador à falta. `linha_que_veta` verifica todas as sobreposições. `app/ponto/precedencia.py:136-179`.
+
+A cópia ainda soma faltas aprovadas. `app/folha/export.py:125-143`. A cobertura integral já tem autoridade em `dias_com_ausencia_de_dia_inteiro`. `app/ponto/turnos.py:2817-2830`.
+
+**Única pergunta à função da obra dependente:** esta data, pela competência desta empresa, está alcançada pela regra que exclui o desconto da falta coberta por abono integral?
+
+Nome final, assinatura e estado da função em construção [nao verificado].
+
+## 6. Desfazer
+
+A tela já permite cancelar por `decidir`. `app/ponto/views.py:2938-2965`; `app/ponto/services/ausencia.py:1259-1345`.
+
+Sequências propostas, dentro da mesma transação:
+
+| Caso | Chamadas |
+|---|---|
+| Falta aprovada por baixo | `decidir(rejeitada, cancelar=True)` para o abono; `lavrar_veredito(faltou, via='admin')`. `app/ponto/services/ausencia.py:1259-1345`; `app/ponto/portas/celula.py:1928-1959` |
+| Sem falta por baixo | `decidir(rejeitada, cancelar=True)`; conservar `justificado` humano; oferecer novamente pelo juiz novo. Mesmas portas, com histórico em `app/ponto/services/dia_decidido.py:588-621` |
+| Clicar novamente | `criar_ausencia` reabre a rejeitada como aguardando decisão; `decidir(aprovada)`; fechar o fio. Vale para refazer Não trabalhou. `app/ponto/services/ausencia.py:519-605,1109-1126,1277-1283,1549-1581` |
+| Falta mais nova que o abono reaberto | Aprovar o abono, cancelar a falta por `decidir`, fechar o fio. `app/ponto/services/ausencia.py:1259-1345`; `app/ponto/turnos.py:2906-2922` |
+
+A vencedora é o maior par `(data, pk)`. A implementação encontrada é `cobertura_ausencia_periodo` com `_cobertura_pura`. `app/ponto/turnos.py:2872-2922`. Função literalmente chamada `vencedora_da_cobertura` [nao verificado].
+
+**Reabertura de pergunta e tarefa hoje:**
+
+- O sinal pós-confirmação chama `devolver_absorvidas_da_ausencia_rejeitada`. `app/ponto/signals.py:289-312`.
+- Essa função reabre perguntas absorvidas quando desaparece a cobertura viva pertinente. Aprovar o abono antes de cancelar a falta preserva a cobertura. `app/chamados/services/materializacao.py:1351-1420`.
+- O encerramento administrativo por silêncio permanece sem ação. Um dia vencido sem cobertura nem pergunta pode voltar à tarefa sistêmica. `app/chamados/services/tarefa_do_dia.py:193-203,307-358`.
+- O resultado funcional após Desfazer ainda precisa de prova [nao verificado].
+
+## 7. A tela
+
+- Perfil da pessoa: `app/colaboradores/views.py:2205-2234,2260`; `app/templates/colaboradores/calendario_partial.html:72-73`.
+- Gaveta: `app/colaboradores/services/drawer.py:137-179`; `app/templates/colaboradores/partials/_drawer_diagnostico.html:37-38`.
+- Grade comum às duas cascas: `app/templates/colaboradores/partials/_calendario_grade.html:10-11,152-163`.
+- Botões: `app/templates/ponto/partials/_veredito_dia.html:42-60`.
+- Link existente para ausência por `?registro=pk`, aproveitável para Desfazer. `app/templates/colaboradores/partials/_calendario_grade.html:110`; `app/ponto/views.py:2195-2228`.
+
+Frases propostas conforme x_1:
+
+- “Abona o dia, a empresa paga. Se trabalhar depois num dia de folga da escala, esse dia paga 100%.” `app/docs/LEIS.md:120,123`.
+- “Cancele a falta na tela de ausências.” Antes do alcance da regra dependente [nao verificado].
+- Mostrar o fato que impede o lançamento, conforme o veto existente. `app/ponto/precedencia.py:545-556,587-606`.
+
+Recomendo limitar a alteração da tela aos contextos e templates locais. Há componente comum às duas cascas, permitindo dispensar mudanças em static, service worker e template base. `app/templates/colaboradores/partials/_calendario_grade.html:10-11,152-163`.
+
+## 8. Quem pode
+
+| Ação | Direito e cobrança |
+|---|---|
+| Resolver dia | `regularizar_batida`, `app/ponto/views.py:3584` |
+| Exibir Resolver | `app/colaboradores/views.py:2219`; `app/colaboradores/services/drawer.py:21` |
+| Marcar tipo | `editar_ausencias`, `app/ponto/views_tipos_ausencia.py:19-20,55-59` |
+| Cancelar ausência | `editar_ausencias`, `app/ponto/views.py:2943,2465` |
+| Consultar ausências | `ver_ausencias`, `app/ponto/views.py:2075-2088,2195-2198` |
+
+Direitos da conta citada no aval [nao verificado].
+
+## 9. Testes e contratos [nao verificado]
+
+**Testes atuais a preservar** [nao verificado]
+
+- Predicado do juiz e template sem segunda regra. `app/chamados/tests/test_o261_vigia_fio.py:1063-1103`.
+- Respostas da competência corrente, projeção temporal e consultas em lote. `app/chamados/tests/test_e4c_f8_matriz.py:110-143`.
+- Falta aprovada e Justificado exige tipo. `app/ponto/tests/test_veredito_celula.py:77-91`.
+- Justificado, reabertura, avisos e rollback. `app/ponto/tests/test_veredito_view.py:110-221`.
+- Permissões, calendário e lote. `app/ponto/tests/test_veredito_view.py:225-280`.
+- Outra cobertura viva impede devolução da pergunta. `app/chamados/tests/test_o261_e1_ausencia_rejeitada_devolve.py:118-129`.
+
+**Contratos**
+
+- Portas e escritores: `app/core/tests/test_contract_portas.py:31-50`; `app/core/tests/test_contract_escritores_estado.py:60-68,223-239`.
+- Ausência e tipo com escritor único: `app/ponto/tests/test_chokepoint_ausencia_gate.py:51-68`.
+- Juízes: `app/core/juizes.py:754-769`; `app/ponto/tests/test_contract_juiz_ausencia.py:36-54`.
+- Inscrição de juiz novo: `app/core/tests/test_selo_mapa_contrato.py:41-49`; `CLAUDE.md:74-76`.
+
+**Moldes para navegador real**
+
+- 5x2: `app/core/tests/test_smoke_retratar_1366.py:109-131`.
+- 6x1: `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:512-538`.
+- 12x36: fixture em `app/chamados/tests/test_resolver_gaveta.py:63-80`.
+- Clique chegando ao POST real nas duas cascas: `app/core/tests/test_smoke_resolver_portas.py:180-215,371-409`.
+
+Reutilizar esses moldes para provar falta respondida, sem resposta, Desfazer, Não trabalhou e abono novamente. Cobrar também ausência de consultas adicionais por dia pelo molde de `app/core/tests/test_selo_performance.py:439-493`.
+
+## 10. Tamanho
+
+Estimativa de linhas adicionais por seção, sem contar duas vezes os mesmos trechos [nao verificado].
+
+| Item | Produto | Teste | [nao verificado]
+|---|---:|---:|
+| 1. Marca | 40 | 45 |
+| 2. Juiz | 24 | 30 |
+| 3. Condições | 29 | 45 |
+| 4. Clique | 47 | 65 |
+| 5. Falta | 8 | 20 |
+| 6. Desfazer | 55 | 100 |
+| 7. Tela | 34 | 35 |
+| 8. Direitos | 0 | 15 |
+| 9. Contratos e complemento de navegador | 5 | 30 |
+| **Total estimado** | **242 / 260** | **385 / 400** |
+
+Cabe apertado, mediante reutilização das portas, cargas e moldes encontrados. O tamanho efetivo depende do diff [nao verificado]. O teto e a volta única vêm de x_1 [nao verificado].
+
+**leitores:**
+
+- `resolver_dia_oferecido` — `app/colaboradores/services/calendario.py:287,1002`.
+- `_pode_ultimo_recurso` — `app/colaboradores/services/calendario.py:965`.
+- `_ofertas_da_competencia_corrente` — `app/colaboradores/services/calendario.py:317`.
+- Campo publicado, apresentação e consulta plural — `app/colaboradores/services/calendario.py:192,200,333`.
+- Grade — `app/templates/colaboradores/partials/_calendario_grade.html:155`.
+- Tarefa do dia — `app/chamados/services/tarefa_do_dia.py:785-799`.
+- Registro TT11 — `app/core/juizes.py:767`.
+- Novo juiz previsto, somente grade e gravação [nao verificado].
+
+**escritores:**
+
+- Tipo — `gravar_tipo_ausencia`, `app/ponto/services/ausencia.py:2026-2054`.
+- Ausência — `criar_ausencia`, `app/ponto/services/ausencia.py:519-605`.
+- Decisão da ausência — `decidir`, `app/ponto/services/ausencia.py:1259-1345`.
+- Veredito da célula — `lavrar_veredito`, `app/ponto/portas/celula.py:1869-1959`.
+- Fecho do fio — `fechar_o_fio_do_dia`, `app/ponto/services/veredito_celula.py:183-258`.
+
+**decisoes:**
+
+- Registrar a autorização literal do juiz novo no CORTES, conforme `CLAUDE.md:74-76`.
+- Usar configuração do tipo e validação na porta existente. `CLAUDE.md:26-38`.
+- Compartilhar o novo juiz entre apresentação e gravação. `app/docs/LEIS-UI.md:23-29`.
+- Preservar o DNA da escala e a natureza do abono cadastrado. `app/docs/LEIS.md:71`; `app/docs/BACKLOG.md:1334`.
+- Aguardar a dependência de dinheiro. A inconsistência já está registrada em `app/docs/BACKLOG.md:2310`.
+
+**perguntas de lei: 1**
+
+- **Falta manual mais nova abrangendo vários dias.** Se aparecer entre Desfazer e refazer, como cancelar somente o dia que a folga deve cobrir? A porta atual decide o registro inteiro, e existe teste com falta de vários dias. `app/ponto/services/ausencia.py:1328-1345`; `app/ponto/tests/test_criar_ausencia.py:56-59`. A candidata L-088 define o significado e o custo da falta por dia, mas não define o fracionamento de um registro. `app/docs/LEIS.md:122`. Os itens de x_1 sobre cancelamento e preservação dos outros dias precisam de interpretação conjunta nesse caso. Ocorrência em produção [nao verificado].
+
+## 28/12 17:34 · sessao a17e5f25252c · - · - · origem=Ronald (tmux)
+
+Itens 4 e 6 conferidos e comunicados.
+
+- **Clique:** formulário → `veredito_celula_view` → `veredito_celula` → `criar_ausencia` → `fechar_o_fio_do_dia` → trilha. O botão novo deve exigir motivo e guarda do ato humano dentro da transação. `app/templates/ponto/partials/_veredito_dia.html:47-60`, `app/ponto/views.py:3580-3642`, `app/ponto/services/veredito_celula.py:494-544,625-677`.
+- **Desfazer:** pela porta `decidir`. Refazer exige `criar_ausencia` para reabrir a linha rejeitada, seguido de `decidir(aprovada)`. Na falta mais nova, aprovar o abono antes de cancelar a falta. `app/ponto/services/ausencia.py:604,1259-1345,1549-1581`, `app/ponto/turnos.py:2872-2922`.
+- **Reabertura:** o consumidor pós-commit devolve perguntas absorvidas somente quando nenhuma outra ausência viva cobre o dia. A decisão de silêncio do administrador permanece encerrada na tarefa. `app/ponto/signals.py:289-312`, `app/chamados/services/materializacao.py:1351-1420`, `app/chamados/services/tarefa_do_dia.py:193-203`.
+- **Questão residual:** falta manual mais nova de vários dias, porque cancelá-la pela porta existente altera o período inteiro. O fluxo normal do Não trabalhou cria um único dia. `app/ponto/tests/test_editar_cancelar_ausencia.py:51-63`, `app/ponto/services/veredito_celula.py:626`.
+- **Estimativa:** 85–125 linhas de produto e 160–230 de testes para estes dois itens. [nao verificado]. [nao verificado]
+
+## 28/12 17:34 · sessao e9a60bbdda12 · - · - · origem=Ronald (tmux)
+
+2. TT11 preservado. `resolver_dia_oferecido` exige passado, status que pede decisão, ausência de recusa de precedência e pergunta aberta ou último recurso. `_pode_ultimo_recurso` limita o recurso à competência anterior. `_ofertas_da_competencia_corrente` consulta C6 e D4 em lote para perguntas sem resposta. `app/colaboradores/services/calendario.py:94–104,250–290`.
+
+Leitores de produção:
+
+- Calendário e apresentação C19. `app/colaboradores/services/calendario.py:192,200,287,965,1002`.
+- Consulta plural e tarefa do dia. `app/colaboradores/services/calendario.py:317,333`; `app/chamados/services/tarefa_do_dia.py:785–799`.
+- Grade compartilhada. `app/templates/colaboradores/partials/_calendario_grade.html:155`.
+- Registro do juiz. `app/core/juizes.py:752,767`.
+
+Novo juiz junto ao carimbo de `1002`, alimentado pela carga de turnos, células, vínculos, perguntas, precedência e coberturas já existentes. `app/colaboradores/services/calendario.py:446–449,529–536,690–719,733–768,818–819`.
+
+3. Condições:
+
+- Trabalho previsto mediante `era_dia_previsto`, vindo da célula soberana ou cálculo do vínculo. `app/ponto/precedencia.py:418–437,475–488`.
+- Sem batida mediante turnos do dia até o instante da consulta. `app/ponto/status_dia.py:283`; `app/colaboradores/services/calendario.py:533–536`.
+- Resposta de falta pela decisão composta, projeção temporal, `pergunta_respondida` e escape `FALTA_DIA`, antes do descarte de perguntas mortas pelo C6. `app/colaboradores/services/calendario.py:690–710`; `app/chamados/juizes.py:1596–1649,1769–1779`; `app/chamados/services/materializacao.py:1307–1312`.
+- Nenhuma pergunta pela ausência de linha na mesma carga de perguntas. `app/colaboradores/services/calendario.py:690–692`.
+- Qualquer ausência viva pelo conjunto de tipos da A2, inclusive as que perderam na precedência. `app/ponto/precedencia.py:293–300,411–414,475–488`. Veto pela porta existente, que nomeia a ausência ou folga avulsa. `app/ponto/precedencia.py:545–556,587–606`.
+- Entrada prevista mediante `_marcos_do_dia(carga=)` e `_abs_marcos`, usando o DNA e o vínculo do dia. `app/ponto/services/veredito_celula.py:27–81`. Fuso `America/Sao_Paulo`. `app/config/settings/base.py:94`.
+
+5. `abona_sobre_falta` permite abono sobre falta, e `linha_que_veta` exige que todas as sobreposições sejam permitidas. `app/ponto/precedencia.py:136–179`. A pergunta à obra dependente é se a data, pela competência da empresa, está alcançada pela regra de exclusão da falta coberta por abono integral. Assinatura entregue [nao verificado]. A cópia ainda soma faltas aprovadas. `app/folha/export.py:125–143`.
+
+A cobertura integral aceita tipo que admite horas quando o lançamento não tem minutos parciais. `app/ponto/turnos.py:2678–2693,2817–2830`.
+
+Testes de preservação do juiz em `app/colaboradores/tests/test_e4cal_l1_r8_resolver_pela_lavra.py:59–101`, `app/colaboradores/tests/test_calendario_eh_trabalho_le_a_celula.py:62–78` e `app/chamados/tests/test_e3_degrau_dono_e_porta.py:832–907`. Performance atual cobre calendário e diferença entre um e três dias pendentes, com fixture 12x36. `app/core/tests/test_selo_performance.py:439–493`.
+
+## 28/12 17:34 · sessao 891fbecc8b2a · - · - · origem=Ronald (tmux)
+
+- **Marca do tipo:** `efeito='abona'` e `exige_documento=False`, em `app/ponto/models.py:586-589,624-626`. Validar criação e edição na porta atômica `gravar_tipo_ausencia`, em `app/ponto/services/ausencia.py:2026-2054`.
+- **Cadastro:** `app/ponto/views_tipos_ausencia.py:55-97`, `app/templates/ponto/partials/painel_tipo_ausencia.html:28-40`. Existe somente na casca administrativa, conforme `app/ponto/tests/test_smoke_clique_tipo_ausencia.py:15-16`. Não encontrei registro de `TipoAusencia` no Django admin (`app/ponto/admin.py:1-48`).
+- **Migration:** próxima 0083, a partir de `app/ponto/migrations/0082_semente_desconta_parcial.py:19-21`. Nenhuma 0083 encontrada nos caminhos examinados das outras cópias. Estado vivo e conflitos futuros [nao verificado].
+- **Tela:** grade compartilhada pelas duas cascas (`app/templates/colaboradores/partials/_calendario_grade.html:10-11,152-163`), botões em `app/templates/ponto/partials/_veredito_dia.html:42,59-60`. Contextos do perfil e da gaveta em `app/colaboradores/views.py:2219-2234` e `app/colaboradores/services/drawer.py:151-179`. Link existente para ausência por registro na grade, linha 110.
+- **Direitos:** resolver `regularizar_batida` (`app/ponto/views.py:3584`), marcar tipo `editar_ausencias` (`app/ponto/views_tipos_ausencia.py:19-20,57-59`), cancelar `editar_ausencias` (`app/ponto/views.py:2943`), consultar `ver_ausencias` (`app/ponto/views.py:2075-2088`). Direitos da conta real [nao verificado].
+- **Estimativas:** item 1, 35–45 linhas produto e 40–55 teste. Item 7, 30–42 produto e 30–50 teste. Item 8, 0–3 produto e 15–25 teste. Estimativas de construção [nao verificado]. [nao verificado]
+
+## 28/12 17:34 · sessao eed85c1d7781 · ORDEM-VIVA-1912-1012 · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 10 | proximo: acertar a fila | onde: .claude/skills/paradas-e-avais/SKILL.md:40
+
+**DIVERGENCIA**
+
+Nenhuma encontrada. A retirada das esperas está expressamente autorizada pelo aval fornecido e respeita o escopo literal (CLAUDE.md:31-32).
+
+**OBSERVACAO**
+
+1. A ordem por dependência de código está autorizada. Preservar os tetos, os casos de origem, os mutantes e os censos obrigatórios (CLAUDE.md:46-48,176-178).
+
+2. Aplicar o POUSO-REGRAVA a todo pouso que mudar conta de folha. Dia anteriormente correto que passe a errado continua segurando o pouso (.claude/skills/dinheiro-e-exportacao/SKILL.md:30-35; CLAUDE.md:166-170).
+
+3. A marca de pagamento da 12 libera a espera para gerar rescisões elegíveis. A própria competência 12 permanece excluída dos arquivos de rescisão pela regra de prevenção de pagamento duplicado (app/docs/CORTES.md:2253).
+
+4. Conferir também a leitura de HE da gaveta da Resolver e o descanso depois da meia-noite, ambos alcançados pela EMENDA (app/docs/CORTES.md:2573; app/docs/BACKLOG.md:2961).
+
+5. Não encontrei outra espera viva fora do alcance do plano. As esperas da janela do registro constam como cumpridas, e as listas ao DP continuam úteis (app/docs/CORTES.md:2780-2785,2808-2812,1020,1495).
+
+6. Caminho da tela: Administração → Folha → Competências pagas fora do sistema → Adicionar (app/config/urls.py:24; app/folha/models.py:93; app/folha/admin.py:42).
+
+7. Sem TXT vigente, `competencia_entregue` responde falso. A marca externa faz `competencia_ja_paga` responder verdadeiro e retira a cobrança da folha paga (app/folha/export.py:670-709; app/folha/services/competencia_paga.py:58-62; app/chamados/services/cobranca_folha.py:78-82).
+
+8. A guarda contém somente a 09/2026. A porta do TXT da competência seguinte exige o carimbo da própria competência, sem exigir a entrega da anterior (app/ponto/services/fechamento.py:39-53; app/folha/porta_export.py:1377-1417).
+
+9. O cron continua medindo a competência anterior enquanto estiver sem TXT vigente, inclusive depois da marca de pagamento. Mede a anterior antes da corrente (app/ponto/services/he_pendente_lavrado.py:330-346; app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:85-95).
+
+10. Existe risco de o ensaio ultrapassar o corredor de 250 minutos. O código recusa o render quando a duração medida excede o espaço disponível (app/config/crons.py:242-249,291-309).
+
+**NAO VERIFICADO**
+
+- Os avais FALTA-COM-ABONO, AVISOS-ULTIMA-VOLTA, TXT-ULTIMA-VOLTA e DIA-PARTE-UM de 28/12 não foram localizados na cópia. [nao verificado]
+- Dependência efetiva entre as cópias, estado atual das provas e do comboio. [nao verificado]
+- Marcações existentes em produção, duração real do ensaio e quantas noites ainda cabem. [nao verificado]
 
 ## 28/12 17:31 · sessao 53aef5adca18 · CENTRAL-DE-ACAO-LISTA-F3 · construtor · origem=Code
 
@@ -650,378 +933,4 @@ Nenhuma encontrada na conferência do aval e do plano corrigido.
 **NAO VERIFICADO**
 Registro do corte DATA-DIGITADA na cópia, reprodução no Chromium, impacto em produção, censo completo dos campos e cumprimento futuro do teto. [nao verificado]
 
-## 28/12 17:00 · sessao b8baf1c78733 · DATA-DIGITADA · verificador · origem=Code
-
-RESUMO: vermelho | divergencias 1 | observacoes 5 | proximo: ajustar o item 3 e seguir | onde: CLAUDE.md:177
-
-**DIVERGENCIA**
-
-- O item 3 condiciona o opus final à mão única. Isso vale pelo x_1 para a correção das datas, mas B8 acrescenta uma cura de concorrência, sem dispensa própria. A regra exige opus também por concorrência. Menor correção: acrescentar «ou quando incluir a cura B8». `CLAUDE.md:175-178`, `.claude/skills/cura-e-selos/SKILL.md:54-57`, `app/docs/CORTES.md:3019`.
-
-**OBSERVACAO**
-
-1. A divergência anterior foi sanada. O segundo commit reúne o campo do Dia a dia e B8, conforme `app/docs/CORTES.md:3019` e `app/docs/BACKLOG.md:3078`.
-2. Os três campos confirmam o defeito no código.
-   - Vínculo: `change` troca o próprio painel. `app/templates/colaboradores/partials/_fase_12x36.html:47-50`.
-   - Histórico: `change` envia o formulário e substitui o conteúdo da gaveta. `app/templates/core/partials/_painel_campo_historico.html:2-8`, `app/templates/core/_drawer_generico.html:24-34`.
-   - Dia a dia: `change` provoca substituição da seção ou da gaveta. `app/templates/core/partials/_painel_campo_dia.html:8-10`, `app/templates/core/partials/_supervisores_script.html:735-756`.
-3. O painel Vincular Escala não tem campo de fim. Existem telas com início e fim em outros pontos, cuja inclusão depende do levantamento do defeito. `app/templates/colaboradores/partials/painel_vinculo.html:150-191`, `app/templates/ponto/submeter_ausencia.html:37-42`.
-4. FRONT SEM SMOKE NÃO SOBE não alcança diretamente os três parciais. Alcançará eventual alteração em include das bases. A prova nas duas cascas continua obrigatória pelo aval. `app/docs/LEIS.md:100-101`, `.claude/skills/front-ui/SKILL.md:15-16`, `x_1_aval.txt:12`.
-5. O rito de pouso confere. A bateria de host é obrigatória no pouso. Registrar também os minutos da bateria e se o pouso foi conjunto ou sozinho. `.claude/skills/suite-e-pistas/SKILL.md:21-23`, `app/docs/CORTES.md:3120-3129`.
-
-**NAO VERIFICADO**
-
-- Registro do DATA-DIGITADA no CORTES.md, levantamento completo dos campos, reprodução no Chromium, impacto em produção e execução dos testes. [nao verificado] [nao verificado]
-
-## 28/12 16:59 · sessao eb0fdab95929 · DATA-DIGITADA · leitura · origem=Code
-
-RESUMO: achado | 3 campos com defeito em 76 campos de tela, mais 2 declarações de formulário | proximo: RED de teclado e clique direto em Salvar nas duas cascas | onde: app/templates/colaboradores/partials/_fase_12x36.html:47-50
-
-## 1. A lista
-
-Contagem por campo na fonte, independentemente de quantas vezes um template seja renderizado.
-
-| Classificação | Campos |
-|---|---:|
-| TEM O DEFEITO | 3 |
-| TEM MUDANÇA MAS NÃO TROCA O PRÓPRIO CAMPO | 13 |
-| NÃO TEM — HTML sem gatilho | 53 |
-| NÃO TEM — widgets implícitos do Django admin | 7 |
-| Declarações Django sem renderização localizada | 2 |
-| **Total inventariado** | **78** |
-
-As referências abaixo sustentam a contagem.
-
-### TEM O DEFEITO — 3
-
-| Arquivo | Campo e tela | Mudança |
-|---|---|---|
-| app/templates/colaboradores/partials/_fase_12x36.html:47-50 | `data_declarada`, Vincular Escala | GET, `change`, troca `#fase` inteiro |
-| app/templates/core/partials/_painel_campo_historico.html:2-7 | `dia`, Histórico | `requestSubmit()` abre novamente a gaveta |
-| app/templates/core/partials/_painel_campo_dia.html:8-10 | Dia, sem `name`, Dia a dia | `campoTrocarDia()` substitui a seção ou a gaveta |
-
-### TEM MUDANÇA MAS NÃO TROCA O PRÓPRIO CAMPO — 13
-
-| Arquivo | Campo e tela | Mudança |
-|---|---|---|
-| app/templates/chamados/partials/_formulario_pergunta.html:79 | `resposta`, pergunta com data/hora | Marca resposta tocada. `_script_formulario_pergunta.html:101-107` |
-| app/templates/chamados/resolver.html:40-41 | `de_data`, `ate_data`, Resolver (2) | GET e atualização da lista, preservando formulário. `partials/_js_resolver.html:79-99,228-241` |
-| app/templates/core/painel_operacional.html:216,220 | `subst-dt-inicio`, `subst-dt-fim`, substituição (2) | Atualiza disponíveis. `painel_operacional.html:313-314,336-379` |
-| app/templates/core/_filtro_campos.html:43,48 | `de_data`, `ate_data`, filtro universal (2) | GET com `change` implícito; alvo herdado da caixa. `core/_filtro_universal.html:20-22` |
-| app/templates/ferias/lista.html:41,43 | `de`, `ate`, lista de férias (2) | Formulário com gatilho `change`, alvo `#ferias-tabela`. `ferias/lista.html:23-24,48` |
-| app/templates/ferias/_secao_colab.html:65 | `data_inicio`, agendamento | `oninput` atualiza previsão de fim e retorno. `_secao_colab.html:192-205` |
-| app/templates/ponto/partials/_troca_de_plantao.html:35 | `outro_dia`, troca de plantão | GET atualiza conferência separada. `_troca_de_plantao.html:43` |
-| app/templates/ponto/lancar_ausencia.html:39 | `data`, lançar ausência | `onchange` atualiza validade e duração. `lancar_ausencia.html:112-137` |
-| app/templates/colaboradores/partials/painel_vinculo.html:182 | `data_inicio`, início da apuração | `change from:#vinc-inicio-*`, alvo `#fase`, externo ao campo. `_fase_12x36.html:3-5` |
-
-Dois cuidados na classificação:
-
-- O Resolver preserva os inputs, mas os desabilita durante a consulta. Possível perda de foco [nao verificado]. `app/templates/chamados/partials/_js_resolver.html:46-99`.
-- A Gestão da Folha intercepta a troca OOB dos filtros e preserva seus elementos. `app/templates/folha/gestao.html:53-67`.
-
-### NÃO TEM — 53 campos HTML sem gatilho de mudança
-
-Prefixo dos arquivos desta lista: `app/templates/`. Cada linha agrupa os campos da respectiva tela. Alterar o campo não dispara consulta ou troca automática.
-
-| Arquivo e linha | Campos | Nº |
-|---|---|---:|
-| chamados/regularizacao_editar.html:53 | `data` | 1 |
-| chamados/partials/_busca_arquivados.html:14,19 | `arq-de`, `arq-ate` | 2 |
-| chamados/partials/_meus_arquivados.html:22,27 | `ma-de`, `ma-ate` | 2 |
-| chamados/form_abertura.html:150,165 | `data_fato`, `prazo` | 2 |
-| colaboradores/admitir.html:67,118 | `data_admissao`, `data_nascimento` | 2 |
-| colaboradores/detalhe.html:158,160 | `de`, `ate` — GPS | 2 |
-| colaboradores/editar.html:77,94,275 | `data_admissao`, `data_nascimento`, `data_demissao` | 3 |
-| colaboradores/partials/_form_regularizar.html:18 | `item_data` | 1 |
-| core/_copiloto.html:114 | `hx-pauta-prazo` | 1 |
-| core/config/feriado_form.html:16 | `data` | 1 |
-| core/config/sindicato_form.html:28,32 | `cct_vigencia_inicio`, `cct_vigencia_fim` | 2 |
-| core/log_auditoria.html:35,36 | `data_ini`, `data_fim` | 2 |
-| ferias/_secao_colab.html:11,17,27,29,133,150 | Admissão desabilitada, `data_admissao`, `gozo_inicio`, `gozo_fim`, dois `data_inicio` | 6 |
-| ferias/agendar.html:18 | `data_inicio` | 1 |
-| ferias/agendar_lote.html:18,19 | `vence_ate`, `data_inicio` | 2 |
-| ferias/cancelar_admin_massa.html:20,21 | `ini_de`, `ini_ate` | 2 |
-| ferias/criar_periodo.html:14,18 | Admissão desabilitada, `data_admissao` | 2 |
-| ferias/solicitar.html:14 | `data_inicio` | 1 |
-| inteligencia/index.html:30,33 | `data_inicio`, `data_fim` | 2 |
-| ponto/ausencias.html:74,75 | `de`, `ate` | 2 |
-| ponto/justificativa_form.html:61 | `saida_informada` | 1 |
-| ponto/materializar_saida_retroativa.html:43 | `hora_saida` | 1 |
-| ponto/partials/painel_ausencia.html:155 | `data` | 1 |
-| ponto/regularizar_retorno.html:28 | `hora_saida` | 1 |
-| ponto/submeter_ausencia.html:37,42 | `data_inicio`, `data_fim` | 2 |
-| relatorios/espelho_lote.html:37,38 | `data_ini`, `data_fim` | 2 |
-| relatorios/espelho_pdf_avulso.html:68,73 | `data_ini`, `data_fim` | 2 |
-| relatorios/furos.html:13,14 | `data_ini`, `data_fim` | 2 |
-| relatorios/historico_chamados.html:33,39 | `data_ini`, `data_fim` | 2 |
-| **Total** | | **53** |
-
-### Django — 9 entradas
-
-| Arquivo | Campo | Classificação |
-|---|---|---|
-| app/colaboradores/admin.py:7-19 | Empresa, `janela_he_desde` | NÃO TEM — 1 |
-| app/colaboradores/admin.py:74-97 | Dispositivo, `revogado_em` | NÃO TEM — 1 |
-| app/escala/admin.py:19-27 | Tipo de escala, `data_ancora` | NÃO TEM — 1 |
-| app/ponto/admin.py:30-34 | Alerta geográfico, `obsoleto_em` | NÃO TEM — 1 |
-| app/ferias/admin.py:4-14 | Afastamento, `data_inicio`, `data_retorno_estimada`, `data_retorno_real` | NÃO TEM — 3 |
-| app/ponto/forms.py:49-50 | `data`, `data_fim` de `AusenciaForm` | Renderização [nao verificado] — 2 |
-
-Os sete campos do admin são inferidos pelas declarações dos modelos e respectivos registros. `app/colaboradores/models.py:117,951`, `app/escala/models.py:191`, `app/ponto/models.py:253`, `app/ferias/models.py:514-519`.
-
-Nenhum campo adicional `month`, `week` ou criado por JavaScript foi localizado [nao verificado].
-
-## 2. Caminho dos três defeitos
-
-**Vincular Escala — data declarada.**
-
-- `change` → GET `fase_12x36` com data declarada, escala, mês e ano → projeção → `outerHTML` de `#fase`, contendo o próprio campo. `app/templates/colaboradores/partials/_fase_12x36.html:47-50`, `app/colaboradores/urls.py:15`, `app/colaboradores/views_fase.py:37-135`.
-- A consulta calcula calendário, âncora, furos e recusa do piso. A gravação acontece pelo POST posterior. `app/escala/services/fase_na_tela.py:188-238`, `app/colaboradores/views.py:524-539`.
-
-**Histórico da Gestão de campo.**
-
-- `change` → `requestSubmit()` → `onsubmit` → `abrirDrawer()` → GET `?aba=historico&parcial=1&dia=...`. `app/templates/core/partials/_painel_campo_historico.html:2-7`.
-- A gaveta substitui seu conteúdo por “Carregando...” imediatamente e depois pelo HTML recebido. O campo desaparece antes mesmo da resposta. `app/templates/core/_drawer_generico.html:24-34`.
-- A porta lê os atos do dia e renderiza o histórico. `app/core/urls.py:48`, `app/core/views_painel_campo.py:74-82,85-103`.
-
-**Dia a dia da Gestão de campo.**
-
-- `change` → `campoTrocarDia()` → GET do dia escolhido. `app/templates/core/partials/_painel_campo_dia.html:8-9`, `app/templates/core/partials/_supervisores_script.html:710,750-756`.
-- Na gaveta do supervisor, `secao.replaceWith(nova)` substitui o campo e tenta devolver o foco a outro elemento. Nas demais entradas, `abrirDrawer()` troca o corpo inteiro. `app/templates/core/partials/_supervisores_script.html:722-747,755`.
-- A porta consulta pessoa, conta e atos do dia. `app/core/views_painel_campo.py:127-150,173-183`.
-
-As três mudanças são consultas de leitura. A reprodução de oito dígitos com apenas um aceito está relatada no anexo fornecido, sem nova execução [nao verificado].
-
-## 3. Início e fim
-
-**Nenhuma das três telas com o defeito possui um par de início e fim.** `app/templates/colaboradores/partials/_fase_12x36.html:47-50`, `app/templates/core/partials/_painel_campo_historico.html:7`, `app/templates/core/partials/_painel_campo_dia.html:8-9`.
-
-Nas telas relacionadas à escala do colaborador:
-
-| Tela | Campos |
-|---|---|
-| Vínculo | Dois modos de informar o início. `app/templates/colaboradores/partials/painel_vinculo.html:182`, `_fase_12x36.html:47` |
-| Folgas | Seletor de calendário. `app/templates/colaboradores/partials/painel_vinculo.html:204-228` |
-| Calendário | Dias clicáveis. `app/templates/colaboradores/partials/_calendario_grade.html:139-158` |
-| Submeter ausência | **Início e fim**, sem defeito de troca. `app/templates/ponto/submeter_ausencia.html:37,42` |
-| Lançar ausência | Data e duração. `app/templates/ponto/lancar_ausencia.html:39,64` |
-| Lista de ausências | Filtros de e até, sem o defeito. `app/templates/ponto/ausencias.html:74-75` |
-| Troca de plantão | Uma data editável, `outro_dia`. `app/templates/ponto/partials/_troca_de_plantao.html:26,35` |
-| Admin de vínculo | Início e fim somente para leitura. `app/escala/admin.py:32-46`, `app/core/admin.py:53-75` |
-
-**AVISO:** pedir o print da tela relatada com início e fim. Sua identidade permanece [nao verificado].
-
-## 4. O Salvar do vínculo
-
-| Valor | Origem |
-|---|---|
-| `data_inicio` | Input externo à fase, preenchido pelo script da projeção. `app/templates/colaboradores/partials/painel_vinculo.html:182`, `_fase_12x36.html:55` |
-| `data_ancora` | Hidden dentro da fase. `_fase_12x36.html:20` |
-| `modo_inicio` | Rádio da opção escolhida. `_fase_12x36.html:34-44` |
-| `data_declarada` | Campo visível da data. `_fase_12x36.html:47` |
-| `confirm_txt` | Hidden preenchido pelo `onclick` de Salvar, com datas e furos da projeção. `painel_vinculo.html:178`, `_salvar_vinculo.html:5` |
-
-O formulário envia POST para `colaboradores:vincular_escala`. `app/templates/colaboradores/partials/painel_vinculo.html:151-154`.
-
-O juiz do POST consome `data_inicio`, `data_ancora`, `modo` e `confirm_txt`. `modo_inicio` e `data_declarada` alimentam a projeção GET. `app/colaboradores/views.py:524-539`, `app/colaboradores/services/vinculo.py:96-184`, `app/colaboradores/views_fase.py:86-100`.
-
-A gravação compreende:
-
-- Vigência e âncora em `EscalaColaborador`. `app/colaboradores/services/vinculo.py:297-336`.
-- Histórico com de/para, data, vigência, autor, motivo, texto de confirmação e impacto calculado. `app/colaboradores/services/vinculo.py:383-391`, `app/colaboradores/services/historico_vinculo.py:7-17`.
-- Auditoria com fotografia dos valores criados ou alterados. `app/colaboradores/services/vinculo.py:402-416`, `app/core/auditoria.py:8-24`.
-
-**Ordem do htmx 1.9.10**
-
-1. Troca OOB do botão Salvar.
-2. Troca do bloco da fase.
-3. `htmx:afterSwap`.
-4. Execução do script durante o settle, com atraso padrão de 20 ms.
-5. `htmx:afterSettle`.
-
-Fonte da implementação examinada: `app/core/tests/vendor/htmx-1.9.10.min.js:1`.
-
-Existe, portanto, uma janela em que o botão está atualizado e `data_inicio` ainda contém o valor anterior. `app/templates/colaboradores/partials/_salvar_vinculo.html:1-5`, `_fase_12x36.html:55,61`.
-
-As duas cascas carregam htmx 1.9.10 pela CDN. `app/templates/base.html:19`, `app/templates/base_app.html:19`.
-
-## 5. As duas cascas
-
-- **Vínculo dedicado:** `/colaboradores/vincular/`, estende `base.html` e carrega o painel por `fetch`, executando scripts e `htmx.process`. `app/templates/colaboradores/vincular.html:1,136-163`.
-- **Vínculo nas duas cascas:** retrato da folha e portas de retenção abrem pelo drawer comum. `app/folha/retrato_folha.py:1162-1164`, `app/folha/portas_retencao.py:38`, `app/templates/core/_drawer_generico.html:12-40`, `base.html:416`, `base_app.html:154`.
-- **Histórico:** `/gestao-de-campo/`, com `base_tpl`, botão Histórico ou endereço antigo com `aba=historico`. `app/core/urls.py:48`, `app/templates/core/painel_campo.html:1,26-32`, `app/core/views_painel_campo.py:36-61`.
-- **Dia a dia:** clique no nome do Histórico ou na última atividade do supervisor. `app/templates/core/partials/_painel_campo_abrir.html:1`, `_supervisores_linha.html:14`, `_supervisores_script.html:414-416`.
-
-**Molde para o RED do vínculo 12x36**
-
-- `CaixaAlternaNoNavegadorTest.test_a_caixa_alterna_o_bloco_pelos_carregadores_reais_nas_DUAS_cascas` fornece a fixture e os carregadores. `app/colaboradores/tests/test_ui_vinculo_mostra_calendario.py:388-445`.
-- `NavegadorComPortas` serve HTTP local, registra GET/POST reais e permite reter respostas para reproduzir a corrida. `app/core/tests/navegador_com_portas.py:104-174`.
-- O molde de teclado e mouse reais já existe em `test_gaveta_do_supervisor_caso_de_origem_com_mouse_e_teclado_reais`, com `com_entrada_chromium`. `app/core/tests/test_smoke_supervisao_campo.py:116-139,883-965`.
-- Node/CDP e htmx local estão em `app/core/tests/test_smoke_chromium.py:59,146-185` e `app/core/tests/smoke_feriado_chromium.js:22-25,337-363`.
-
-## 6. Testes que cobram os templates [nao verificado]
-
-| Teste | O que cobra | [nao verificado]
-|---|---|
-| app/colaboradores/tests/test_fase_12x36_tela.py:320-348,416-432 | Calendário, `hx-target="this"`, âncora, três opções e projeções, script literal do início |
-| Mesmo arquivo:535-578,634-648,893-915 | Slot OOB único, um Salvar, `onclick`, `furosAntes`, `vinc-confirm-txt`, zero botão quando há recusa |
-| app/colaboradores/tests/test_o207_vinculo_inicio_declarado.py:146-218 | Três rádios, três projeções, data declarada igual ao início e à âncora, vigência gravada |
-| app/colaboradores/tests/test_o308_a_reabertura_le_o_gravado.py:66-119 | Uma linha de vínculo gravado, um hidden de âncora, rádio marcado e script literal |
-| app/colaboradores/tests/test_ui_vinculo_mostra_calendario.py:125-228,438-461 | Dias de folga, calendário selecionado, padrão, link, `onchange`, mutante e carregadores reais |
-| Mesmo arquivo:466-498 | Contrato de fonte dos seis leitores da rota do vínculo |
-| app/core/tests/test_painel_campo.py:619-734,768-785 | Permissões, parcial, textos, contagem, atributos de navegação, dia normalizado, PDF e limite de nove consultas |
-| app/core/tests/test_painel_campo_postos.py:232-253 | Contagem de `data-dia-a-dia`, script e cascas |
-| app/core/tests/test_smoke_painel_campo.py:53-56,133-205 | Abertura nas duas cascas, mudança de data, Enter na busca, volta, PDF e pedidos |
-| app/core/tests/test_smoke_supervisao_campo.py:1057-1170,1191-1287,1487-1528 | Respostas atrasadas, releitura, dia vazio, falha, preservação da busca e retorno |
-| app/core/tests/test_smoke_gaveta_do_posto.py:294-317 | Formulário de data, tabela e sequência de pedidos |
-| app/core/tests/test_largura_cheia_campo_resolver.py:71-79 | Contagem única do painel e largura nas duas cascas |
-
-Contratos transversais de fonte:
-
-- `app/core/tests/test_contract_template_bem_formado.py:140,162-207` — HTML, atributos, comentários e escape.
-- `app/core/tests/test_hx_nao_se_captura_no_load.py:67-79` — resolução de funções `window.hx*` na hora do uso.
-- `app/core/tests/test_contract_l8_dialogo.py:80-97,116-162` — diálogos da casa.
-- `app/core/tests/test_selo_js_por_posicao.py:14-36` — localização de elementos sem depender da posição.
-- `app/core/tests/test_tripwire_modo_app.py:50-71` — autoridade da casca.
-- `app/holerite/tests/test_selo_csrf_no_drawer.py:54-80` — CSRF nos formulários HTMX POST.
-
-Os testes atuais de mudança de data usam também `change` sintético. O RED novo precisa digitar tecla por tecla. `app/core/tests/test_smoke_painel_campo.py:53-56`, `app/core/tests/test_smoke_supervisao_campo.py:1201-1203,1246-1248`.
-
-Resultado da execução da suíte [nao verificado]. [nao verificado]
-
-## 7. Estilo e regras
-
-- Não foi localizada política proibindo `onchange` ou `hx-on` na configuração examinada. `Caddyfile:7-19`, `app/config/settings/base.py:54-66`, `app/core/selo_js.py:29-31`. Política efetivamente entregue em produção [nao verificado].
-- **L2:** tela e ação consultam a mesma função. `app/docs/LEIS-UI.md:23-25`.
-- **L4:** botão só existe quando pode agir. `app/docs/LEIS-UI.md:39-55`.
-- **L5:** ação lenta trava o botão e informa o progresso; erro recebe mensagem. `app/docs/LEIS-UI.md:56-66`.
-- **L6:** campos do filtro universal seguem contrato único. `app/docs/LEIS-UI.md:68-75`.
-- **L8:** diálogo nativo por `alert`, `confirm`, `prompt` ou `hx-confirm` é proibido. `app/docs/LEIS-UI.md:87-90`.
-
-Para erro dentro do formulário existe o padrão `.hx-alert.hx-alert-error` com `role="alert"`. `app/templates/colaboradores/partials/painel_posto.html:28`, `app/static/css/hasner-ponto.css:476-480`.
-
-O componente comum também oferece `showToast(texto, 'erro')` e tratamento de erros HTMX nas duas cascas. `app/templates/core/_dialogo.html:26-74`, `app/templates/base.html:405`, `app/templates/base_app.html:145`.
-
-## leitores:
-
-- Projeção do vínculo — `app/colaboradores/views_fase.py:37-135`.
-- Calendário e impacto projetado — `app/escala/services/fase_na_tela.py:188-238`.
-- Histórico e dia a dia — `app/core/views_painel_campo.py:74-103,127-150,173-183`.
-- Fatos da trilha — `app/core/atos_de_gestao.py:517-519,603`.
-
-## escritores:
-
-- POST do vínculo — `app/colaboradores/views.py:524-539`.
-- Vigência e âncora — `app/colaboradores/services/vinculo.py:297-336`.
-- Histórico — `app/colaboradores/services/historico_vinculo.py:7-17`.
-- Auditoria — `app/colaboradores/services/vinculo.py:402-416`, `app/core/auditoria.py:8-24`.
-
-## decisoes:
-
-Proposta técnica para caber no teto de 60 linhas de produto. Tamanho efetivo [nao verificado].
-
-1. Marcar os três campos identificados e usar tratamento comum no JavaScript existente, carregado por ambas as cascas. `app/static/js/hasner-ui.js`, `app/templates/base.html:83`, `app/templates/base_app.html:77`.
-2. Durante a digitação, acumular a alteração. Na saída do campo ou Enter, disparar uma única consulta válida. Na seleção pelo calendário, disparar imediatamente. `app/templates/colaboradores/partials/_fase_12x36.html:47-50`, `app/templates/core/partials/_painel_campo_historico.html:7`, `_painel_campo_dia.html:9`.
-3. Cancelar o comportamento de submit do Enter no campo de data. Recusar valor incompleto com mensagem da casa. `app/templates/colaboradores/partials/painel_vinculo.html:151-154`, `app/templates/core/_dialogo.html:26-45`.
-4. Guardar a intenção de Salvar no formulário estável, inclusive quando o clique começa antes da perda de foco. Aguardar `htmx:afterSettle` da projeção correspondente à data digitada. `app/templates/colaboradores/partials/_salvar_vinculo.html:1-5`, `app/core/tests/vendor/htmx-1.9.10.min.js:1`.
-5. Após o settle, conferir início, âncora e data declarada, reler o botão atualizado e gerar a confirmação pelo mecanismo existente. Enviar uma vez, se a projeção estiver válida. `app/templates/colaboradores/partials/_fase_12x36.html:20,55`, `_salvar_vinculo.html:5`.
-6. O RED deve reter a resposta GET, clicar diretamente em Salvar e comprovar no POST e na trilha a data de 15/12/2026. Repetir com calendário e data incompleta nas duas cascas. `app/core/tests/navegador_com_portas.py:104-174`, `app/colaboradores/services/vinculo.py:383-416`.
-
-Não há decisão nova de regra de negócio necessária para essa correção. `app/colaboradores/services/vinculo.py:96-184`.
-
-**perguntas de lei: 0**
-
-## 28/12 16:58 · sessao 387caae5f43c · - · - · origem=Ronald (tmux)
-
-Inventário estático consolidado, por definição de campo:
-
-- **81 campos de tela**: 69 tags HTML, cinco widgets em templates Django e sete campos implícitos no admin. Há duas declarações adicionais em `app/ponto/forms.py:49-50` sem renderização encontrada.
-- Três campos têm o defeito, 13 apresentam mudança sem troca do próprio campo e 65 não apresentam gatilho.
-- A lista completa por arquivo, os caminhos de troca e os cinco widgets descobertos foram enviados ao agente principal.
-
-Nenhuma das três telas com defeito possui um par início/fim. O formulário de ausência tem esse par sem gatilho, em `app/templates/ponto/submeter_ausencia.html:37,42`.
-
-O Resolver preserva os próprios campos, mas os desabilita temporariamente durante o GET. O efeito dessa desabilitação sobre a digitação está [nao verificado]. `app/templates/chamados/partials/_js_resolver.html:46-99,228-241`.
-
-## 28/12 16:57 · sessao ed9cb0c30d63 · - · - · origem=Ronald (tmux)
-
-### 5. Cascas e navegador
-
-- Vínculo dedicado em `/colaboradores/vincular/`, na `base.html`, abre o painel por `carregarPainel`, `fetch`, inserção de HTML, execução dos scripts e `htmx.process`. `app/templates/colaboradores/vincular.html:1,136-163`.
-- Nas duas cascas, o retrato da folha abre o vínculo pelo drawer genérico. `app/templates/base.html:416`, `app/templates/base_app.html:154`, `app/templates/core/_drawer_generico.html:12-40`, `app/folha/retrato_folha.py:1162-1164`, `app/templates/folha/_retrato_o_que_fazer.html:79`.
-- Gestão de campo usa `/gestao-de-campo/` com `base_tpl` e atalho Histórico. O nome na lista abre o dia a dia e a última atividade do supervisor também abre a gaveta. `app/core/urls.py:48-51`, `app/templates/core/painel_campo.html:1,26-32`, `app/core/views_painel_campo.py:36-61,91-103`, `app/templates/core/partials/_painel_campo_abrir.html:1`, `_supervisores_linha.html:14`.
-- Molde do vínculo 12x36 nas três entradas existentes, `CaixaAlternaNoNavegadorTest.test_a_caixa_alterna_o_bloco_pelos_carregadores_reais_nas_DUAS_cascas`. Carrega o painel e fase das views reais, verifica um GET de fase, visibilidade e console. `app/colaboradores/tests/test_ui_vinculo_mostra_calendario.py:388-445`.
-- Molde para teclado e mouse reais pelo CDP, `test_gaveta_do_supervisor_caso_de_origem_com_mouse_e_teclado_reais`, com adaptador `com_entrada_chromium`. `app/core/tests/test_smoke_supervisao_campo.py:116-139,883-965`.
-- `NavegadorComPortas` usa HTTP local e Client Django na thread do teste, registra GET/POST, campos, status, usuário e templates, permite atrasar respostas. `app/core/tests/navegador_com_portas.py:104-174`. Molde de isolamento e verificação dos POSTs nas duas cascas em `app/core/tests/test_smoke_resolver_portas.py:155-228`.
-- Driver Chromium headless via Node/CDP, htmx local 1.9.10. `app/core/tests/test_smoke_chromium.py:59,146-185`, `app/core/tests/smoke_feriado_chromium.js:22-25,337-363`.
-
-### 6. Testes relevantes [nao verificado]
-
-- `test_fase_12x36_tela.py` exige calendário abaixo do select, alvo próprio, âncora, um botão Salvar, três opções/projeções, valor literal do script, slot OOB único, `onclick`, `furosAntes` e `vinc-confirm-txt`. `app/colaboradores/tests/test_fase_12x36_tela.py:320-348,416-432,535-540,634-648,893-915`.
-- `test_o207_vinculo_inicio_declarado.py` exige três rádios/projeções, sugestão derivada, data declarada no início e âncora, uma vigência gravada. `app/colaboradores/tests/test_o207_vinculo_inicio_declarado.py:146-218`.
-- `test_o308_a_reabertura_le_o_gravado.py` exige linha única do vínculo gravado com datas, âncora hidden única, script literal e rádio marcado. `app/colaboradores/tests/test_o308_a_reabertura_le_o_gravado.py:66-119`.
-- `test_ui_vinculo_mostra_calendario.py` verifica dias, calendário selecionado/padrão, link, `onchange` das folgas, mutante e a fonte dos seis carregadores da rota. `app/colaboradores/tests/test_ui_vinculo_mostra_calendario.py:125-228,438-498`.
-- `test_painel_campo.py` exige parcial sem cascas, linhas e números, textos de vazio e filtro, atributos/URLs normalizados, retorno, PDF e nome escapado. `app/core/tests/test_painel_campo.py:652-734`. Parcial limitado a nove consultas. `:768-785`.
-- `test_smoke_painel_campo.py` verifica ambas as cascas, abertura pelo botão/endereço antigo, troca de data, busca Enter, pessoa/conta/supervisor, volta, PDF, sequência de pedidos e console. Usa mudança sintética de data. `app/core/tests/test_smoke_painel_campo.py:53-56,133-205`.
-- `test_smoke_supervisao_campo.py` verifica releitura após gravação, respostas atrasadas, dia vazio, manutenção das marcações e falhas da atualização, preservação do texto digitado e retorno. `app/core/tests/test_smoke_supervisao_campo.py:1057-1170,1191-1287,1487-1528`.
-- `test_smoke_gaveta_do_posto.py` abertura do Histórico após cancelar busca, form de data e tabela presentes. `app/core/tests/test_smoke_gaveta_do_posto.py:294-317`.
-
-Contratos de fonte transversais incluem `test_contract_template_bem_formado.py:140,162-207` (markup e escape), `test_hx_nao_se_captura_no_load.py:67-79` (resolução de `window.hx*` no uso), `test_contract_l8_dialogo.py:80-97,116-162` (diálogos da casa), `test_tripwire_modo_app.py:50-71` (autoridade da casca), todos em `app/core/tests/`. Também `app/holerite/tests/test_selo_csrf_no_drawer.py:54-80` (CSRF em todo form HTMX POST).
-
-Leitura realizada sem alterar arquivos; execução dos testes [nao verificado]. [nao verificado]
-
-## 28/12 16:57 · sessao 34149d8ae060 · ESCOPO-POR-BASE · construtor · origem=Code
-
-RESUMO: verde | produto 120 de 120, teste 190 de 190 | proximo: Code certificar RED, mutantes, suíte e smoke | onde: app/core/views_contas_setores.py:205
-
-**Decisões**
-
-- D-1 — Leitor compartilhado por Atividades e Gestão de campo. `app/core/atos_de_gestao.py:586,658`
-- D-2 — Atos em ordem decrescente, com conta e pessoa no instante, consultas em lote por tipo. `app/core/atos_de_gestao.py:440,586,598`
-- D-3 — Acessos provenientes do LogAuditoria, com assunto, cor e frase próprios. `app/core/atos_de_gestao.py:38,79,606`
-- D-4 — Área Atividades na mesma porta de leitura, com atalho ativo. `app/core/views_contas_setores.py:29,48,83,232`
-- D-5 — Dia pelo `_dia` existente. `app/core/views_contas_setores.py:237`
-- D-6 — Filtros cumulativos pela conta, busca e assunto. `app/core/views_contas_setores.py:206`
-- D-7 — Pílulas contadas antes do filtro de assunto. `app/core/views_contas_setores.py:219`
-- D-8 — Tabela nas quatro proporções previstas, com empilhamento no celular. `app/templates/core/config/contas_setores.html:23,28`
-- D-9 — Textos de vazio e rodapé. `app/core/views_contas_setores.py:227`
-- D-10 — Link Atividades na gaveta, preservando a casca. `app/templates/core/config/_contas_setores_conta.html:31`, `app/core/views_contas_setores.py:290`
-- D-11 — Formulário GET e envio ao mudar o dia. `app/templates/core/config/_contas_setores_atividades.html:3`
-
-**RED-CERTO**
-
-Mutantes propostos para execução pelo Code. Resultado de cada RED e mutante [nao verificado].
-
-| RED | Trecho correto | Defeito literal a plantar |
-|---|---|---|
-| A1 | `linhas.extend(Linha(ACESSO, usuario, instante, {}, {}, {}) ...` | Remover o `linhas.extend(...)`. Desaparecem os dois acessos. |
-| A2 | `LogAuditoria.objects.filter(ACESSO.quando, usuario_id__in=usuarios, ...)` | `LogAuditoria.objects.filter(usuario_id__in=usuarios, ...)`. Entram registros indevidos. |
-| A3 | `atos.atividades(dia, [escolhida] if escolhida else contas)` | `atos.atividades(dia, atos.contas_do_historico())`. Exclui a conta com ficha própria. |
-| A4 | `if ligacao.inicio <= instante and (ligacao.fim is None or instante < ligacao.fim):` | `if ligacao.fim is None:`. Atribui os atos à pessoa atual. |
-| A5 | `numeros = Counter(a['assunto'] for a in linhas)` | `numeros = Counter(a['assunto'] for a in filtro.aplicar(linhas, {'estado': estado}, leitor=leitor))`. Contadores ficam restritos ao assunto ativo. |
-| A6 | `fuso = timezone.get_default_timezone()` | `fuso = timezone.get_fixed_timezone(0)`. O acesso das 23h30 sai do dia civil. |
-| A7 | `nomes[dono[1]]` | `LigacaoConta.objects.filter(colaborador_id=dono[1]).first().colaborador.nome`. Introduz consultas por ato. |
-| A8 | `'Nenhuma atividade neste dia com esse filtro.' if campos or escolhida else atos.DIA_VAZIO.capitalize()` | `atos.DIA_VAZIO.capitalize()`. Perde o vazio filtrado. |
-| A9 | `extra={'app': '1'} if modo_app(request) else {}` | `extra={}`. Perde a casca app. |
-| A10 | `onchange="this.form.requestSubmit()"` | Remover o atributo `onchange`. Mudar o dia deixa de navegar. |
-
-A1–A9 estão em `app/core/tests/test_contas_setores_atividades.py:43`. A10 amplia o smoke existente em `app/core/tests/test_smoke_contas_setores.py:66,121`.
-
-**Testes antigos alterados** [nao verificado]
-
-- `test_R9_U9_compara_e_recarrega_nas_duas_cascas`, ampliado para percorrer Atividades em 1440 e 375 px, nas duas cascas. `app/core/tests/test_smoke_contas_setores.py:121`
-
-**Vizinhos**
-
-- Histórico, gaveta e PDF da Gestão de campo continuam consumindo `dia_a_dia`. `app/core/views_painel_campo.py:76,135,188`
-- `_ler_atos` conserva sua assinatura. `app/core/atos_de_gestao.py:527`
-- Nenhum ajuste adicional identificado nas enumerações consultadas. Compatibilidade integral [nao verificado].
-
-**Conferência pendente**
-
-- AST dos quatro arquivos Python conferido e `git diff --check` sem apontamentos.
-- Execução dos RED, mutantes, igualdade das consultas, suíte, navegador real e comparação visual [nao verificado]. [nao verificado]
-
-LEI-AKITA: origem=app/core/atos_de_gestao.py:586, testemunha=leitor compartilhado da Gestão de campo, RED=A1 a A10, quem-mais-le=Histórico, gaveta, PDF e Atividades, juizes novos=0, padrao=Single Source of Truth.
-
-_8059 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8064 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
