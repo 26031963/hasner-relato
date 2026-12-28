@@ -27313,3 +27313,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 15:54 colhido TXT-ULTIMA-VOLTA-2812-1540 r.rc (15:50 rc=0): verde, 6 observações; o laço de desenho já corre em TXT-RESCISAO-DOMINIO/laco_v4
 - 15:54 colhido ESCOPO-POR-BASE r_m2a/r.rc (15:50 rc=0): lote 1 do miolo, código certo verde e os defeitos plantados pegos (placar em r_m2a/placar.txt)
 - 15:55 dois avais repetidos (chave das Contas (b) e DIA (a), ambos de 15:41): já em andamento, nada refeito; o 3º caso da chave (/admin/ do painel da Hasner) segue esperando a palavra dele, e a cura se prepara em cópia
+- 16:02 colhido TXT-RESCISAO-DOMINIO laco_v4/r.rc (15:57 rc=0): os três casos cabem em 50 linhas de produto, sem migration e sem mexer em ponto/; construtor_v4 armado, na vez dele
+- 16:02 colhido CHAVE-SOBE-COM-DOIS-2812-1541 r.rc (15:58 rc=1): vermelho certo, escrever a cura do /admin/ antes da resposta do Ronald seria volta nova sem aval; plano corrigido, a sessão só espera, e o texto volta à conferência
+- 16:02 colhido ESCOPO-POR-BASE construtor_chave8/r.rc (15:58 rc=75): não abriu, como devia; só com a palavra do Ronald
+- 16:02 ESCOPO-POR-BASE: lote 2 do miolo gravado em 0ac0627bd (refs/rescaldo/escopo-m2b), 326 linhas de produto; travas, tipos, ruff e import tardio limpos; prova r_m2b com 20 defeitos. Achado meu na revisão: o /admin/ do painel da Hasner cairia também aqui, porque a reserva de nome lê tabela que só existe no cliente; vai ao lote 3 com a conta de preparação que não aceita titular
+- 16:02 colhido CHAVE-SOBE-COM-DOIS-2812-1541 r.rc (16:01 rc=0): verde na 3ª conferência; a chave sobe em pouso próprio, depois da palavra do Ronald sobre o /admin/ do painel da Hasner
