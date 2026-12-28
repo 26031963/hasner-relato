@@ -6,10 +6,11 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 28/12/2026 13:26:25.** Transcript: `0469b8fe-9fb8-49ad-9f4d-fbe96fc81a5c.jsonl` (26.4 MB). Acoes na janela: **728**.
+**Medido em 28/12/2026 13:31:53.** Transcript: `0469b8fe-9fb8-49ad-9f4d-fbe96fc81a5c.jsonl` (26.4 MB). Acoes na janela: **729**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 13:27:42 | Bash | Esperar o próximo resultado de qualquer obra | `cd /home/ronald/saas-hasner; ls logs/ESCOPO-POR-BASE/r_chave11/*.v \| wc -l; tail -c 300 logs/CHAMADOS-NAO-LIDO-FORA-DA-TELA/c21/host/volta.out \| tail -3; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 285 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?;  ...` |
 | 13:22:50 | Bash | Esperar o próximo resultado de qualquer obra | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 285 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; date +%T; find logs -mindepth ...` |
 | 13:22:41 | Bash | Registrar a suíte que caiu com o banco e o próximo passo | `cd /home/ronald/saas-hasner; python3 - <<'E' import time H=time.strftime('%H:%M') with open('app/docs/RELATO.md','a',encoding='utf-8') as f: f.write(f'- {H} colhido CENTRAL-DE-ACAO-LISTA-F4 c23/volta/r.rc (13:21 rc=1): a suíte da árvore 8569e641d não vale. O banco da máquina pista reiniciou no meio, e 578 dos 598 vermelhos são conexão recusada; os outros 20 têm sinal de relógio de teste parado dep ...` |
 | 13:22:37 | Bash |  | `cd /home/ronald/saas-hasner; grep -nE 'postgres\|tmpfs\|--memory\|-c (shared\|max\|work\|fsync)' bin/pista_roda.sh \| cut -c1-240 \| head -14; for x in TXT-RESCISAO-DOMINIO/r_v3b/cura_gaveta PILHA-DA-BATIDA-RECALCULO-INLINE/r_f2v2a/cura_folha; do echo "== $x"; cat logs/$x.log.job 2>/dev/null \| cut -c1-120; tail -2 logs/$x.erro 2>/dev/null \| cut -c1-200; done; ls -t logs/PILHA-DA-BATIDA-RECALCULO ...` |
