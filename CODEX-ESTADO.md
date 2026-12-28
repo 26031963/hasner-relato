@@ -1,7 +1,32 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 17:40** · publicado em **28/12/2026 17:43** (UTC-3)
+> Ultima resposta processada: **28/12/2026 17:50** · publicado em **28/12/2026 17:53** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 17:50 · sessao 389433ff3291 · FOLHA-GESTAO-ETAPA-3 · construtor · origem=Code
+
+RESUMO: entregue | testes 100 linhas (+2 removidas) | sonda 330 linhas | proximo: Code roda | onde: app/folha/tests/test_gestao_volta1.py:137
+
+**Decisões entregues**
+
+- D-1 e D-2. As seis situações e o desaparecimento da pessoa. `app/folha/tests/test_gestao_volta1.py:137,204`
+- D-3. 0% vermelho e ausência de cálculo no W5. `app/folha/tests/test_gestao_volta1.py:231`
+- D-4 a D-12. Sonda dos dois pares pelo HTML, paginação, três exceções, releitura, transação somente leitura, erro plantado e saída JSON. `app/folha/tests/_sonda_pares_da_folha.py:20,92,107,175,217,257,270,295,306`
+
+**Defeitos a plantar para o RED**
+
+| Teste | Mutante no produto | [nao verificado]
+|---|---|
+| D-1 | Em `app/folha/views_gestao.py:169`, substituir o teste de pertinência pela conservação exclusiva de `sem_escala`. |
+| D-2 | Em `app/folha/views_gestao.py:169`, limpar `estado['situacao']` quando a pessoa desaparecer do recorte. |
+| D-3, 0% | Em `app/templates/folha/_gestao_pessoa.html:9`, trocar `elif r.pront` por `elif r.pront and r.pront.pct`. |
+| D-3, sem cálculo | Em `app/templates/folha/_gestao_pessoa.html:14`, retirar o aviso `sem cálculo`. |
+
+**Verificação.** Sintaxe conferida em memória nos dois arquivos. Execução dos testes, mutantes e sonda [nao verificado]. [nao verificado]
+
+**Ficou de fora.** Nenhuma entrega prevista. Zero linhas de produto alteradas. A sessão deve levar a sonda para logs.
+
+LEI-AKITA: origem=folha/views_gestao.py:163, testemunha=ponto/services/fechamento_lista.py:52, RED=folha/tests/test_gestao_volta1.py:137, quem-mais-le=folha/views_retrato.py:298 e ponto/views.py:1121, juizes novos=0, padrao=n/a (instrumento)
 
 ## 28/12 17:40 · sessao f7ebfd67e40e · FOLHA-GESTAO-ETAPA-3 · verificador · origem=Code
 
@@ -955,28 +980,4 @@ RESUMO: vermelho | divergencias 1 | observacoes 4 | proximo: antecipar o checado
 
 **NAO VERIFICADO** — Entrega da competência 12/2026, contagens de produção e resultados das provas informadas. [nao verificado]
 
-## 28/12 17:15 · sessao 047e55502833 · AUSENCIA-UMA-VIGENTE · verificador · origem=Code
-
-RESUMO: vermelho | divergencias 2 | observacoes 7 | proximo: acertar o plano e fazer o censo | onde: app/docs/CORTES.md:1404
-
-**DIVERGENCIA**
-
-1. POUSO-REGRAVA: o passo 6 prevê regravação e RELATO. A regra exige também medir a porta depois e excluir competência com TXT vigente, tranca, guarda ou holerite publicado. Acrescentar essas condições e publicar a medida da porta e a lista ao DP. app/docs/CORTES.md:1404; .claude/skills/dinheiro-e-exportacao/SKILL.md:27-35.
-2. IMPORT TARDIO: o passo 5 coloca o checador no pouso. A regra exige rodá-lo logo depois do commit do construtor, antes da reserva da VM. Antecipar essa execução e manter o selo na bateria do pouso. app/docs/CORTES.md:2385-2389.
-
-**OBSERVACAO**
-
-1. L-092, L-113 e L-121: o horizonte, a proteção da 09, as fotos da 10 e 11 e a exclusão da 12 entregue respeitam o corte expresso. app/docs/LEIS.md:127,144,160-161; x_1_aval.txt:9-11.
-2. Férias: hoje a contagem é por registro aprovado do tipo `falta`. A tabela do art. 130 permanece intacta. A inclusão de suspensão prevista na O157 é questão anterior, expressamente preservada pelo aval. app/ferias/models.py:52-62,144-150; app/docs/BACKLOG.md:1627.
-3. Minutos e datas: confirmado. Ambos leem todos os registros aprovados dos tipos que descontam. A exclusão nova precisa atingir somente o tipo `falta`, preservando os demais descontos e o rateio. app/folha/export.py:85-142,157-181.
-4. Cobertura: confirmado. Vence a maior data de início e, no empate, o maior PK. Ausência ainda não aprovada **não pode vencer para folha**, pois o filtro exige aprovação. app/ponto/turnos.py:2604-2613,2893-2920.
-5. DSR: confirmado no fechamento. A cobertura alimenta as datas justificadas e suprimidas que entram no motor. Basta provar o comportamento existente. app/ponto/services/fechamento.py:933-992; app/ponto/motor_calculo_v2.py:3028-3033,3922-3923.
-6. Explicitar no pedido do construtor os testes dos itens (2) a (5), o caso de origem, a linha de BACKLOG dos dias intermediários do atestado e o aviso final exigido pelo aval. x_1_aval.txt:4-9,16; CLAUDE.md:46-47. [nao verificado]
-7. Os números dos anexos fecham: 10 dias, 9 pessoas, 5.540 minutos, dos quais 1.100 na competência 12. Férias: zero mudança de faixa informada. x_2_a_medida.txt:4-20.
-
-**NAO VERIFICADO**
-
-- Registro literal do aval de 28/12 nos documentos da cópia. A obra consta em app/docs/BACKLOG.md:2310.
-- Execução em produção, casos adicionais do item (2), censo completo dos leitores e estratificação da ENTRADA-DE-OBRA. [nao verificado]
-
-_8066 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8067 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
