@@ -1,7 +1,76 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 22:58** · publicado em **27/12/2026 23:02** (UTC-3)
+> Ultima resposta processada: **27/12/2026 23:04** · publicado em **27/12/2026 23:07** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 23:04 · sessao 2de4736f9bc5 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir REDs, plantar mutantes e certificar a suíte | onde: app/chamados/views_cobrar.py:55
+
+Construção entregue na cópia da BASE `2adb50f27e9d8a1f41f77648a2a5113a164327cb`. O verde refere-se à construção e à conferência estática. A certificação dos testes permanece **[nao verificado]**.
+
+## Decisões
+
+| Decisão | Implementação |
+|---|---|
+| D-1 | Recorte preparado pela F4, antes do agrupamento e da paginação, entregue à cobrança compartilhada. `app/chamados/services/resolver_lavrado.py:170`, `app/chamados/views_resolver.py:351`, `app/chamados/views_cobrar.py:133` |
+| D-2 | Individual admite chamado sem data; massa exige verbo Cobrar e competência elegível. `app/chamados/views_cobrar.py:55-85` |
+| D-3 | Reserva diária sob trava do colaborador, com transação confirmada antes do push. `app/chamados/views_cobrar.py:59-89` |
+| D-4 | Resultado desconhecido conserva a reserva. Não envio comprovado permite nova tentativa. `app/chamados/views_cobrar.py:34-51,91-113` |
+| D-5 | Nota legada, desfecho, sumário e contagens de exclusão, inclusive incertos. `app/chamados/views_cobrar.py:98-113,183-192`, `app/core/atos_de_gestao.py:350`, `app/templates/chamados/painel_gestao.html:83` |
+| D-6 | Recorte e destinatários autenticados pelo servidor. A confirmação relê verbo, área e folha dos candidatos. `app/chamados/views_resolver.py:319`, `app/chamados/views_cobrar.py:138-190` |
+| D-7 | Imports no topo e referência de patch do push preservada. `app/chamados/views_cobrar.py:5-20` |
+| D-8 | Aviso NOTA após nota efetivamente registrada. Atualização da lista pelo mecanismo existente. `app/chamados/services/lista_resolver_lavrada.py:296`, `app/chamados/views_cobrar.py:100-113`, `app/templates/chamados/partials/_js_resolver.html:713` |
+
+## RED-CERTO
+
+Os testes abaixo foram escritos. As quedas na BASE e as mortes dos mutantes ainda estão **[nao verificado]**. [nao verificado]
+
+Arquivo dos REDs: `app/chamados/tests/test_resolver_cobrar_massa.py`.
+
+| RED | Teste e queda esperada na BASE | Mutante a plantar, antes → depois | [nao verificado]
+|---|---|---|
+| C1 | Linha 74. Recorte com 52 destinatários, filtros combinados e pessoas além da primeira página. A BASE carece da porta Resolver. | `for c in cobraveis` → `for c in cobraveis[:50]`. |
+| C2 | Linhas 98, 124. Alterações posteriores à prévia e pessoa que ganha token depois dela. | Reusar mapa velho: `ids = [cid for cid, verbo in part['mapa'].items() if verbo == 'cobrar']` → `ids = list(recorte) if recorte is not None else [cid for cid, verbo in part['mapa'].items() if verbo == 'cobrar']`. Na releitura sob trava, `if particionar_verbos(vivos)['mapa'].get(ch.pk) != 'cobrar':` → `if not vivos.filter(pk=ch.pk).exists():`. Para ampliação dos destinatários, `if confirmados is not None and pessoa not in confirmados:` → `if False:`. |
+| C3 | Linha 139. Mesmos destinatários da Central, em três recortes, sem DML ou push na prévia. | `'a_enviar': len(destinatarios)` → `'a_enviar': len(ids)`. | [nao verificado]
+| C4 | Linha 160. Individual sem data e sem pergunta aceita, exclusões preservadas. | `if massa or motivo != 'sem_data':` → `if True:`. |
+| C5 | Linhas 248, 251, 254. Três corridas em `TransactionTestCase`, conexões distintas, dois gestores e chamados diferentes da mesma pessoa. | `PerguntaDisputa.trava_do_colaborador(ch.colaborador_id)` → `PerguntaDisputa.trava_na_ordem(None, chamados=[ch.pk])`. |
+| C6 | Linhas 258, 281. Resposta perdida e falha ao gravar desfecho. Na BASE a primeira escrita sucede ao push. | Mover `reserva = evento('cobranca_reserva', ...)` para dentro do `with transaction.atomic():` posterior ao push, junto ao desfecho. | [nao verificado]
+| C7 | Linha 290. Falha na reserva exige zero push. | No escritor da reserva, `estrito=True` → `estrito=False`. | [nao verificado]
+| C8 | Linha 297. Nota legada bloqueia ambas as modalidades e produz a trilha humana da recusa. | Remover `estados.update({pessoa: 'ja_cobrados' for pk, pessoa in notas.items() if pk not in notas_novas})`. |
+| C9 | Linhas 307, 322. Pessoas distintas, não envio comprovado, dia seguinte e virada da meia-noite com duas notas legítimas. | `acao='cobranca_reserva', valor_depois__dia=hoje.isoformat()` → `acao='cobranca_reserva'`. Para a identidade da nota, `objeto_ref=hoje.isoformat()` → `objeto_ref=timezone.localdate().isoformat()`. |
+| C10 | Linha 338. Sumário completo, leitor da gestão e nova tentativa após resultado incerto. | No evento `cobrar_massa`, `depois=resultado` → `depois={'enviados': resultado['enviados']}`. |
+| C11 | Linha 372. Uma nota real gera um aviso; repetição recusada conserva um aviso. | Remover `lavra.avisar_ato_resolver(origem, AvisoResolver.TipoAto.NOTA, ch.colaborador_id, chamado_id=ch.pk)`, junto da condição que o envolve. |
+| C12 | Linha 382. Prévia sem reserva; confirmação com publicador ocupado e escritor integral interditado pelo teste. | Antes do retorno da prévia, inserir `evento('cobranca_reserva', 'Colaborador', destinatarios[0], depois={'dia': timezone.localdate().isoformat()}, ator=request.user, estrito=True)`. | [nao verificado]
+
+As corridas incluem barreira e observação da espera pelo bloqueio no PostgreSQL. A primeira tentativa fica suspensa antes do INSERT, permitindo distinguir trava por pessoa de trava por chamado. `app/chamados/tests/test_resolver_cobrar_massa.py:177-246`.
+
+## Teto
+
+Contagem das linhas inseridas conforme `git diff --numstat`, incluindo o arquivo novo.
+
+| Categoria | Inseridas | Teto |
+|---|---:|---:|
+| Produto | 248 | 320 |
+| Testes | 420 | 420 | [nao verificado]
+
+## Imports e testes vizinhos [nao verificado]
+
+- `app/chamados/views_cobrar.py:5-20` — `signing`, `transaction`, `AvisoResolver`, `PerguntaDisputa`, `lavra`, `_nota`, `_muda_a_folha`, `particionar_verbos`, `pode_agir_chamado`, `recusa_de_area`, `LogAuditoria` e `evento`.
+- `app/chamados/views_resolver.py:27` — `cobrar_massa`.
+- `app/chamados/tests/test_resolver_cobrar_massa.py:2-23` — dependências das fixtures, auditoria, relógio, concorrência e captura de consultas.
+- `app/chamados/tests/test_e5b_cobrar_massa.py:52-63` — teste vizinho passa a confirmar pelo envelope da prévia e a repetir exatamente a mesma confirmação. O teste de filtro direto permanece disponível na linha 66.
+
+## Conferência e pendências
+
+- Sintaxe dos oito arquivos Python conferida por AST e `git diff --check` sem achados.
+- O contrato textual do teste vizinho de competência foi conferido estaticamente. `app/chamados/tests/test_cobrar_so_o_que_muda_a_folha.py:127-146`.
+- O POST legado da Central conserva a seleção pelos filtros existentes. A nova interface confirma pelo envelope autenticado. `app/chamados/views_cobrar.py:138-150`, `app/templates/chamados/painel_gestao.html:78`.
+- Na virada da meia-noite, a reserva conserva o dia da tentativa. A marca histórica da Central continua lendo o dia de criação da nota. Comportamento visual nessa virada **[nao verificado]**. `app/chamados/views_cobrar.py:81-107`, `app/chamados/services/painel.py:351-359`.
+- REDs executados, mutantes executados, Ruff, mypy, suíte inteira, navegador e tempo de resposta **[nao verificado]**. [nao verificado]
+- Commit e certificação ficam com a sessão. [nao verificado]
+
+**LEI-AKITA:** origem=app/chamados/views_cobrar.py:55, testemunha=app/chamados/services/resolver_lavrado.py:170, RED=C1-C12, quem-mais-le=Central, trilha de gestão e nota, juízes novos=0, padrão=Single Source of Truth.
 
 ## 27/12 22:58 · sessao add04a0a5b33 · TXT-RESCISAO-DOMINIO · construtor · origem=Code
 
@@ -1225,17 +1294,4 @@ Contagem de adições do diff local.
 
 Essas verificações são estáticas. A cura permanece pendente de homologação pelo Code e pelo opus, conforme `.claude/skills/cura-e-selos/SKILL.md:34-54`.
 
-## 27/12 22:04 · sessao 6b5df9e71959 · - · - · origem=Ronald (tmux)
-
-E1 exige o campo persistido, tela, escritor com trilha, proteção do admin, declaração no censo e leitor real do B1d. O nome proposto é `Empresa.data_inicio_rescisao`, `DateField(null=True, blank=True)`, sem preenchimento automático. `app/colaboradores/models.py:40-175`, `app/folha/services/rescisao_veredito.py:55,135-149`.
-
-Achados relevantes:
-
-- O escritor existente atualiza a empresa usando `save()` sem trilha. Deve preservar o novo campo quando ausente no pedido e registrar autoria, antes/depois e rollback da gravação quando a trilha falhar. `app/colaboradores/services/estrutura.py:17-32`, `app/core/observ.py:94-140`.
-- O admin deixaria o novo campo editável. Acrescentar o campo ao `readonly_fields` e conservar a porta existente de cadastro. `app/colaboradores/admin.py:7-19`.
-- O censo exige declarar a chave como `CONSUMIDO`, com a autoridade real da rescisão. A contagem literal deverá passar de 45 para 46 campos consumidos e de 72 para 73 declarações. `app/core/configuracao_efeito.py:201-236`, `app/core/tests/test_contract_configuracao_nao_mente.py:93-123,230-263`.
-- A migration própria seria `0060` na cópia. A de folha existente é `0015`, dependente da `0059` de colaboradores. Os números do lado `952cabf7b` estão [nao verificado]. `app/colaboradores/migrations/0059_ligacao_conta.py:7-15`, `app/folha/migrations/0015_rescisao_e_quem_saiu_no_mensal.py:73-77`.
-
-Leitura realizada sem gravações ou testes. [nao verificado]
-
-_7716 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7717 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
