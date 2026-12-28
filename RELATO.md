@@ -19779,6 +19779,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**27/12 22:04:59 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:b397f5e543 (2648 car., na trilha privada)
+
+**27/12 22:04:06 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:e24b631709 (2653 car., na trilha privada)
+
 **27/12 21:55:36 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:3e7438c63d (324 car., na trilha privada)
 
 **27/12 21:42:00 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:38f0d3716e (50 car., na trilha privada)
@@ -26264,3 +26268,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 22:00 colhido CENTRAL-DE-ACAO-LISTA-F4 r_b1/r.rc (21:58 rc=0) bloco 1: código certo verde nos quatro recortes e 19 de 19 defeitos pegos
 - 22:00 colhido CENTRAL-DE-ACAO-LISTA-F5 sonda_alcance/r.rc (21:58 rc=0) alcance de hoje, na sombra, pelas funções reais, sem parte incompleta: validar num clique alcança 329 pessoas e 1.655 dias de pessoa; reabrir, 337 pessoas; reenviar, 152; regularizar, 19; conferir data, 114; perguntar, 462. Passa do piso de 10 pessoas da ENTRADA-DE-OBRA, item (2)
 - 22:00 TXT-RESCISAO-DOMINIO: checagem do import tardio verde em 6284adc57 (0 acusados)
+- 22:04 colhido CENTRAL-DE-ACAO-LISTA-F4 r_b2/r.rc (21:51 rc=1) bloco 2: vermelhos só de teste, já no conserto; o chamados inteiro (7.000 testes) trouxe mais quatro, da mesma família: três do fio pelo carregador compartilhado e a contagem de asserts
+- 22:04 colhido CENTRAL-DE-ACAO-LISTA-F4 construtor_b5/r.rc (22:01 rc=0) conserto em 4b27883dd (refs/rescaldo/lista-f4-b5): 37 de 40 linhas de produto e 41 de 45 de teste; ruff limpo. As consultas de vínculo valem para todas as pessoas de uma vez
+- 22:04 colhido CENTRAL-DE-ACAO-LISTA-F4 r_b3/r.rc (22:02 rc=1) bloco 3: cinco vermelhos além dos já curados, todos de teste: permissão que some com o banco limpo, pílula lida pela posição, pergunta repetida no mesmo dia, contagem de asserts e registro do censo do turno. Defeitos do bloco 3 não rodaram; entram na prova final
+- 22:04 DESPACHO CENTRAL-DE-ACAO-LISTA-F4: acerto dos cinco testes (construtor_b6) -> Codex construtor; r_b5t -> pista, módulos do bloco. TXT-RESCISAO-DOMINIO: os dois pedidos do B1e -> Codex leitura
+- 22:04 TXT-RESCISAO-DOMINIO r_b1d, parcial: os dois vermelhos do código certo vêm da base 46e383e5a, não do lote; o de chamados já foi curado na main em 453e83244 e os dois somem na junção
