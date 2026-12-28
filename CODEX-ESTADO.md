@@ -1,7 +1,210 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 12:33** · publicado em **28/12/2026 12:33** (UTC-3)
+> Ultima resposta processada: **28/12/2026 12:53** · publicado em **28/12/2026 12:54** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 12:53 · sessao 531e0059bbdc · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+RESUMO: achado | dias curados 14 de 14 | produto 65 de 90, teste 170 de 170 | proximo: Code certificar RED-CERTO, mutantes, suite e medida dos acertos | onde: app/ponto/turnos.py:1466
+
+Os **14 dias tiveram a geometria corrigida** em memória, com atas reconstruídas. A validação financeira permanece [nao verificado].
+
+Diff entregue na cópia, com HEAD na BASE `df1dfea4f83fc0026eb044364be8a94c38e077a5`.
+
+- [Relatório completo r.md](/tmp/tmp.Bat6SxkTur/r.md)
+- [Produto](ponto/turnos.py:907)
+- [Testes](ponto/tests/test_cirurgia_juiz_do_turno.py:253)
+
+## Curas
+
+| Causa | Alteração | Onde |
+|---|---|---|
+| G1 | A L-084 considera a saída definitiva quando existe continuidade comprovada. | `turnos.py:1466` |
+| G2 | A luz sem papel deixa de interromper uma pausa interna. O retorno reconhecido conserva a jornada. | `turnos.py:1342` |
+| G3 | A pós-passagem considera o separador da classe ao julgar a entrada seguinte em dia sem marcos. | `turnos.py:979` |
+| G4 | A vigência antecede a propriedade da ata. O carimbo de ata incompleta preserva os pares recuperados na folha. | `turnos.py:1199`, `:1575` |
+
+### Guardas identificadas em G2
+
+| Dia | Guarda de BASE |
+|---|---|
+| col516 23/11 | `outra_entrada`, quando a S01:31 recebe papel interno `Ei`. `turnos.py:1361` |
+| col992 03/11 | L-084 aplicada à S01:07 antes do retorno 02:03. `turnos.py:1467` | [nao verificado]
+| col922 04/11 | `outra_entrada` na E04:00, após vão de 288 minutos. `turnos.py:1361` |
+| col922 07/11 | A mesma guarda, após vão de 277 minutos. `turnos.py:1361` |
+
+As lâmpadas históricas não constam de x_4. A identificação de G2 foi reproduzida com atas reconstruídas a partir das marcas e células fornecidas. `test_cirurgia_juiz_do_turno.py:335`. Publicação histórica exata [nao verificado].
+
+## Os 14 dias
+
+Valores em minutos trabalhados / pausa paga. O traço indica rubrica ausente de x_4 [nao verificado].
+
+| Dia | BASE | Lei | Esperado | Linha do RED |
+|---|---:|---:|---:|---:|
+| col288 22/10 | 60 / — | 351 / 0 | 351 / 0 | 378 |
+| col288 23/12 | 61 / — | 337 / 0 | 337 / 0 | 383 |
+| col465 21/09 | 391 / 60 | 360 / 0 | 360 / 0 | 388 |
+| col355 25/10 | 54 / — | 352 / 0 | 352 / 0 | 393 |
+| col320 18/12 | 61 / — | 355 / 0 | 355 / 0 | 398 |
+| col898 30/11 | 358 / — | 298 / 0 | 298 / 0 | 403 |
+| col1074 09/12 | 554 / 70 | 300 / 0 | 300 / 0 | 408 |
+| col516 23/11 | 711 / 60 | 651 / 0 | 651 / 0 | 414 |
+| col992 03/11 | 368 / 60 | 368 / 0 | 368 / 0 | 419 |
+| col922 04/11 | 458 / 60 | 398 / 0 | 398 / 0 | 425 |
+| col922 07/11 | 459 / 60 | 399 / 0 | 399 / 0 | 432 |
+| col934 16/10 | 1378 / — | 420 / 0 | 420 / 0 | 439 |
+| col489 27/08 | 419 / — | Sem rubrica | S órfã, sem período | 452 |
+| col489 28/08 | 420 / — | 839 / 0 | 839 / 0 | 455 |
+
+Os REDs estão em `app/ponto/tests/test_cirurgia_juiz_do_turno.py`, com asserções financeiras nas linhas 375–376.
+
+## Mutantes para o Code
+
+**G1** — `turnos.py:1466`.
+
+BASE:
+
+```python
+cadastro_descreve = not (
+    _dist_marco(cur["entrada"].timestamp, [hi]) > MotorBase.CADASTRO_NAO_DESCREVE_MIN
+    and _dist_marco(b.timestamp, [hf]) > MotorBase.CADASTRO_NAO_DESCREVE_MIN)
+```
+
+Cura:
+
+```python
+fim = proxima if saida_seguinte else b
+cadastro_descreve = retorno_seguinte or not (
+    _dist_marco(cur["entrada"].timestamp, [hi]) > MotorBase.CADASTRO_NAO_DESCREVE_MIN
+    and _dist_marco(fim.timestamp, [hf]) > MotorBase.CADASTRO_NAO_DESCREVE_MIN)
+```
+
+Mutante G1 troca `fim.timestamp` por `b.timestamp`, mantendo a correção G2.
+
+**G2** — `turnos.py:1358,1362,1467`.
+
+Mutante remove os trechos acrescidos:
+
+```python
+if perna_interna and _pa_b is None and b._dono_ata != dia_cur:
+    b._dono_ata = None
+```
+
+```python
+and not perna_interna
+```
+
+Para col992, restaura `cadastro_descreve = not (`. O teste suplementar da luz sem papel está na linha 253. [nao verificado]
+
+**G3** — `turnos.py:979`.
+
+BASE:
+
+```python
+_mc = marcos_por_dia.get(data_local(cand.timestamp))
+if _mc and _mc[0]:
+```
+
+Cura:
+
+```python
+_mc = marcos_por_dia.get(data_local(cand.timestamp))
+if (intra_max_s > 0 and _m[0] != _m[1] and not (_mc and _mc[0])
+        and (cand.timestamp - t.batidas[-1].timestamp).total_seconds() > intra_max_s):
+    _mc = _m
+if _mc and _mc[0]:
+```
+
+Mutante suprime o `if` acrescido.
+
+**G4** — `turnos.py:1199`.
+
+BASE:
+
+```python
+b._dono_ata = donos.get(minuto, luzes[minuto]) if intra_max_s and minuto in luzes else None
+```
+
+Mutante restaura essa atribuição isolada, removendo a guarda de vigência acrescentada e o veto da véspera em `turnos.py:1256`. Para a substituição financeira, remove também o bloco de `atas_curtas` iniciado em `turnos.py:1575`.
+
+A morte financeira dos mutantes permanece [nao verificado].
+
+## Contraprovas
+
+As quatro reconstruções de acertos de x_7 conservaram os pares.
+
+| Causa | Acerto preservado na geometria | Lei | Linha do teste | [nao verificado]
+|---|---|---:|---:|
+| G1 | col947 05/12 | 602 / 0 | 459 |
+| G2 | col992 22/12 | 505 / 0 | 463 |
+| G3 | col468 21/11 | 418 / 0 | 467 |
+| G4 | col474 24/12 | 509 / 0 | 471 |
+
+O cadastro completo e as marcas intermediárias dessas contraprovas foram reconstruídos como fixtures. Seus resultados financeiros permanecem [nao verificado].
+
+**Caso de origem preservado.** col922 20/12 apresentou uma jornada única, do dia 20, com 525,2 minutos líquidos na geometria em memória. A expectativa de pausa paga zero está no teste do fechamento. `test_cirurgia_juiz_do_turno.py:58,475`. [nao verificado]
+
+## G5
+
+col988 16/10 apresenta outra figura. A fixture existente contém uma saída órfã, quatro entradas consecutivas e a saída pertencente ao dia seguinte. Cada entrada consecutiva abre outro turno, produzindo cinco turnos na reconstrução geométrica. `test_cirurgia_juiz_do_turno.py:204`; `turnos.py:1509,1525,1048`.
+
+O pareamento definitivo e a composição financeira dos 925 minutos informados em x_6 estão [nao verificado]. G5 fica reservado.
+
+## Catracas
+
+Contagens pelos instrumentos AST existentes, sem execução de métodos de teste. [nao verificado]
+
+| Medida | BASE | Cura |
+|---|---:|---:|
+| Dívida dia da batida (J) | 23 | 23 |
+| Sítios totais | 164 | 164 |
+| Sítios novos / obsoletos | 0 / 0 | 0 / 0 |
+| Pareadores | 9 | 9 |
+| Derivações de dia | 45 | 45 |
+| Universo cru | 0 | 0 |
+| Copiadores | 4 | 4 |
+
+Fontes: `app/ponto/tests/test_contract_no_batida_date.py:406`, `app/core/medida_turno_do_par.py:335`, `app/ponto/tests/test_tripwire_b5j_universo_de_apuracao.py:112`.
+
+**Pendente de certificação:** suíte, RED financeiro, mutantes, 54 acertos e 28 dias da leitura cega [nao verificado]. [nao verificado]
+
+Diff pronto para o Code, sem commit e sem fecho. Apenas os dois arquivos autorizados foram alterados. [nao verificado]
+
+## 28/12 12:52 · sessao 699b8699b48a · PILHA-DA-BATIDA-RECALCULO-INLINE · construtor · origem=Code
+
+RESUMO: achado | produto 160, teste 278 | proximo: Code executar RED, mutantes e suite, depois opus | onde: app/relatorios/management/commands/pdf_x_espelho_divergentes.py:58
+
+Diff entregue na cópia, sem commit, dentro dos dois tetos. [Relato completo — r.md](/tmp/tmp.JFkpXe5Cv3/r.md). [nao verificado]
+
+### Construído
+
+- **R1.** Terceiro estado da medida para esgotadas sem referência gravada, com contador na empresa e na competência. `app/folha/porta_export.py:538,825,1495`
+- **R2.** Aprovação selecionada respeita o recorte do clique e a empresa vigente, preservando a reconferência sob trava. `app/ponto/views.py:1368,1441`
+- **R3.** Identificação dos emissores efetivos no PDF, com aviso de ambiguidade. `app/folha/export.py:858` e `app/folha/validacao_pdf.py:103`
+- **R4.** Primeira conta incluída na prévia e no Raio-X. O botão depende da existência de elegíveis. `app/folha/views.py:461,579,730`
+- **R5.** Aviso agregado no PDF dos retidos, quantidade individual vazia e evidência preservada. `app/folha/retidos_pdf.py:53,74,99`
+- **R6.** Aviso e agregados qualificados na prévia da proposta, em HTML e CSV. `app/folha/previa.py:68` e `app/folha/views.py:889,937`
+
+### RED entregues
+
+| RED | Teste | Mutante | [nao verificado]
+|---|---|---|
+| R1 | `app/folha/tests/test_porta_conta_pendente.py:143` | Tornar `return []` de `referencias_ausentes` incondicional. |
+| R2 | `app/ponto/tests/test_aprovacao_conta_pendente.py:108,126,144` | Retirar `and not _sel`, retirar o filtro de empresa ou restaurar `_contas = recusa.nomes`. |
+| R3 | `app/folha/tests/test_pdf_export_conservacao.py:360` | Restaurar o mapa por matrícula com todos os itens, inclusive retidos. |
+| R4 | `app/folha/tests/test_txt_conta_pendente.py:105` | Retornar somente `presentes` em `contas_da_competencia` ou restaurar o botão fixo. |
+| R5 | `app/folha/tests/test_classificar_export.py:198,240` | Apagar o agregado do PDF. |
+| R6 | `app/folha/tests/test_retrato_conta_pendente.py:192,215` | Retornar somente `presentes` ou omitir o resumo CSV. |
+
+A tabela completa, com trechos literais antes/depois, testes existentes modificados e estimativa de consultas para 1 e 300 pessoas, consta no [r.md](/tmp/tmp.JFkpXe5Cv3/r.md). Execução dos RED e mutantes [nao verificado]. [nao verificado]
+
+### Achados fora da lista
+
+- O comando isolado PDF x espelho ainda mede o universo do mensal sem declarar as pessoas sem referência. `app/relatorios/management/commands/pdf_x_espelho_divergentes.py:58,113`
+- A pauta do dia em aberto ainda agrega pessoas e dias sem aviso de conta chegando. `app/ponto/services/dias_em_aberto.py:107,133`
+- O varredor retornou rc 1 por uma ocorrência em `app/chamados/reconciliador.py:1849`, arquivo da base sem alteração neste lote. O contexto chamado possui `atomic` em `app/ponto/services/fechamento.py:2531`.
+
+**Verificação estática concluída:** AST válida e `git diff --check` sem achados. Suíte, RED executados, mutantes, igualdade efetiva dos TXT, conservação do histórico e custo SQL efetivo permanecem [nao verificado]. [nao verificado]
 
 ## 28/12 12:33 · sessao b3597ed9cabe · ESCOPO-POR-BASE · verificador · origem=Code
 
@@ -1101,264 +1304,4 @@ O filtro Praça é cumulativo com os demais. Uma conta associada a duas praças 
 
 [truncado em 20000 de 37031 caracteres]
 
-## 28/12 12:09 · sessao e9efb9f80fa5 · TXT-RESCISAO-DOMINIO · construtor · origem=Code
-
-RESUMO: achado | produto 68 de 70, teste 157 de 170 | proximo: Code executar RED-CERTO, mutantes e suíte | onde: app/folha/services/rescisao_txt.py:119
-
-## Decisões construídas
-
-- **D-1 (B1)** — Guarda do corte alcança participantes de mensais de outras empresas, arquivos legados e pagamentos externos da origem. `app/colaboradores/services/estrutura.py:34`
-- **D-2 (B2)** — Montagem recusa dia duplicado, informa a data, as competências e o caminho para refazer a conta antiga. `app/folha/services/rescisao_txt.py:119`
-- **D-3 (B3)** — Montagem recusa HE gravada acima da parcela legítima e reconhece HE autorizada já lavrada em retrato. `app/folha/services/rescisao_txt.py:38`
-- **D-4 (B3)** — Fotografia inclui `he_dias` e admite a segunda via do recibo anterior. `app/folha/services/rescisao_veredito.py:82`, `app/folha/services/rescisao_emissao.py:63`
-
-## RED e mutantes
-
-| RED | Defeito literal a reintroduzir | Sítio do teste | [nao verificado]
-|---|---|---|
-| R1 | Restaurar `ExportacaoDominio.objects.filter(empresa_id=empresa.pk)` como universo dos mensais. | `app/colaboradores/tests/test_empresa_corte_com_arquivo.py:58` |
-| R2a | Retirar `or (a.empresa_id in origens and a.lista_participantes_em is None)`. | `app/colaboradores/tests/test_empresa_corte_com_arquivo.py:79` |
-| R2b | Trocar `empresa_id__in=empresas` por `empresa_id=empresa.pk` na consulta da marca externa. | `app/colaboradores/tests/test_empresa_corte_com_arquivo.py:79` |
-| R3 | Retirar o bloco `if repetidos:` que recusa antes da soma. | `app/folha/tests/test_rescisao_txt.py:394` |
-| R4a | Retirar `recusas.append({'motivo': 'he_conta_por_refazer', 'data': data})`. | `app/folha/tests/test_rescisao_gaveta_he.py:63` |
-| R4b | Retirar `he_dias=montagem.get('he_dias', {})` da fotografia. | `app/folha/tests/test_rescisao_emissao.py:121` |
-| R5 | Substituir a comparação das horas gravadas com as devidas por `decisao.atualizada_em > linha.lavrado_em` para a decisão negativa. | `app/folha/tests/test_rescisao_txt.py:412`, `app/folha/tests/test_rescisao_emissao.py:146` |
-| R6 | Restaurar `elif linha.evento_origem == 'retrato':`. | `app/folha/tests/test_rescisao_txt.py:429` |
-
-Execução dos RED e dos mutantes [nao verificado].
-
-## Três conferências
-
-- **D-2 — Refazer resolve pela leitura do código.** O fechamento usa a janela vigente, o motor exclui os períodos de fora dela e a lavratura substitui as linhas da competência antiga. `app/ponto/services/fechamento.py:875`, `app/ponto/motor_calculo_v2.py:2848`, `app/ponto/services/dia_pago.py:380`. Execução pelo teste [nao verificado].
-- **D-3 — Parcela legítima.** A extra declarada desloca o marco mesmo sem autorização da ponta excedente. A comparação usa as rubricas dos períodos já calculados pelo espelho. `app/ponto/motor_calculo_v2.py:1958`, `app/ponto/services/espelho.py:816`, `app/folha/services/rescisao_txt.py:53`.
-- **D-4 — Recibo antigo.** A repetição reconhecida recompõe a versão guardada e admite a fotografia anterior ao campo. O download continua lendo o conteúdo armazenado. `app/folha/services/rescisao_emissao.py:63`, `app/folha/services/rescisao_emissao.py:87`, `app/folha/views_rescisao.py:326`.
-
-## Achados nos vizinhos
-
-Há seis expectativas antigas de emissão com HE gravada no mesmo dia excluído. Pela nova regra, passam a receber recusa. Previsão por leitura [nao verificado].
-
-- `app/folha/tests/test_rescisao_txt.py:499`
-- `app/folha/tests/test_rescisao_veredito.py:284`
-- `app/folha/tests/test_rescisao_emissao.py:75`
-- `app/folha/tests/test_rescisao_gaveta_he.py:127`
-- `app/folha/tests/test_rescisao_gaveta_txt.py:159`
-- `app/folha/tests/test_rescisao_previa.py:44`
-
-A identificação da empresa de origem no histórico depende do nome textual registrado pelo cadastro. Alterações históricas desse nome não são comprováveis por PK nesse campo. `app/colaboradores/views.py:1661`, `app/colaboradores/services/estrutura.py:38`
-
-O RED da autorização revogada usa uma fixture direta. A porta existente limita a revogação à recusa do sistema. `app/ponto/portas/he.py:521`
-
-## Conferência da entrega
-
-- AST dos nove arquivos modificados e `git diff --check` passaram.
-- Acréscimo estimado por leitura de até duas consultas no corte e uma na prévia. `app/colaboradores/services/estrutura.py:34`, `app/folha/services/rescisao_txt.py:55`. Medição [nao verificado].
-- Igualdade byte a byte do mensal prevista no teste `app/colaboradores/tests/test_empresa_corte_com_arquivo.py:58`. Execução [nao verificado].
-- Certificação da cura, suíte e incidência na produção [nao verificado]. [nao verificado]
-
-LEI-AKITA: origem=app/folha/services/rescisao_txt.py::montar_rescisao_txt, testemunha=DiaPago e DecisaoHE vigente, RED=R1 a R6, quem-mais-le=gaveta, fotografia, recibo e telas da empresa, juizes novos=0, padrao=Single Source of Truth
-
-## 28/12 12:08 · sessao 789a6ed41596 · ESCOPO-POR-BASE · leitura · origem=Code
-
-RESUMO: achado | leitores 76 | obedecem 5 | faltam 71 | pousos 7 | perguntas 5 | proximo: medir as sondas e levar o contrato ao Ronald | onde: app/colaboradores/mixins.py:198
-
-## 1. Os leitores na main de hoje
-
-Os 69 leitores anteriores continuam localizáveis. Outros sete passaram a ter portas próprias na main depois de 26/12. A base propriamente dita ainda não existe nos dois juízes de visibilidade. `app/colaboradores/mixins.py:198-265`, `app/docs/BACKLOG.md:3058,3069,3076`, `app/docs/CORTES.md:2331-2335`
-
-**Como ler a classificação:**
-
-- **SIM** — consulta os juízes existentes para determinar as pessoas ou os postos visíveis.
-- **NÃO** — consulta sem esses juízes, usa somente uma parte deles ou possui outro universo autorizado.
-- **FECHADO** — já recusa o Supervisor de Posto pessoal. Conta como NÃO no censo literal de consumidores dos dois juízes.
-
-As cinco consultas protegidas da escala ainda condicionam o recorte ao perfil pessoal `supervisor_posto`. A futura conta SUP de base precisará entrar no recorte de leitura, preservando a diferença entre suas permissões de edição e as do Campo. `app/escala/escopo.py:8-24`, `app/colaboradores/mixins.py:192-194,322-335`, `app/docs/CORTES.md:2845,2877`
-
-A coluna de destino descreve o contrato proposto para uma conta de uma base, quando ela tiver permissão para abrir a respectiva tela.
-
-### Core — 12 leitores
-
-| Nº | Tela ou leitor | Hoje | Destino para uma base | Onde |
-|---:|---|---|---|---|
-| 1 | Painel Operacional — indicadores de cobertura | NÃO | Postos cobertos, descobertos e sem escala da base | `app/core/views.py:627-656` |
-| 2 | Painel Operacional — TV | NÃO | Postos, turnos, equipe e cobertura da base | `app/core/views.py:845-897` |
-| 3 | Painel Operacional — grade e lotes | NÃO | Grade, presença e alertas da base | `app/core/services/painel_op.py:232-282`, `app/core/views.py:595-624` |
-| 4 | Busca | NÃO | Pessoas, postos e chamados autorizados | `app/core/busca.py:116-177,207-216` |
-| 5 | Saúde do Sistema | NÃO | Porta administrativa com universo geral | `app/core/views_config.py:595-618` |
-| 6 | Gestão de Campo — Supervisores e Postos | NÃO | Equipes e postos da base, conforme módulo | `app/core/views_painel_campo.py:86-124` |
-| 7 | Gestão de Campo — busca de candidatos | NÃO | Cadastro e atribuição pela gerência autorizada | `app/core/views_supervisao_campo.py:127-133,149-154` |
-| 8 | Gestão de Campo — escolha de supervisor | NÃO | Gerência autorizada; transferência protegida | `app/core/views_supervisao_campo.py:136-145` |
-| 9 | Gestão de Campo — Histórico | NÃO | Atos relativos aos alvos autorizados | `app/core/views_painel_campo.py:66-101` |
-| 10 | Gestão de Campo — Dia a dia e PDF | NÃO | Histórico autorizado; recusa de alvo externo | `app/core/views_painel_campo.py:127-149,173-211` |
-| 11 | Painel de Gestão | NÃO | Pessoas, empresas, turnos, batidas e alertas da base | `app/core/views.py:141-220,1152-1197` |
-| 12 | Painel de Gestão — detalhe da batida | NÃO | Detalhe autorizado; ID externo recusado | `app/core/views.py:971-1020` |
-
-### Colaboradores — 22 leitores
-
-| Nº | Tela ou leitor | Hoje | Destino para uma base | Onde |
-|---:|---|---|---|---|
-| 13 | Vínculos — gaveta | NÃO | Pessoas e postos autorizados | `app/colaboradores/views.py:316-325,363-397` |
-| 14 | Postos | NÃO | Postos e respectivos efetivos da base | `app/colaboradores/views.py:871-902` |
-| 15 | Postos — gaveta e semana | NÃO | Equipe, posto e escala autorizados | `app/colaboradores/services/gaveta_posto.py:28-68` |
-| 16 | Admitir colaborador | NÃO | DP autorizado; destino validado pelo juiz quando houver edição limitada | `app/colaboradores/views.py:1334-1338` |
-| 17 | Editar colaborador | NÃO | Pessoa e destino autorizados | `app/colaboradores/views.py:1476-1481` |
-| 18 | Benefícios VA/VT | NÃO | Pessoas e totais da base, se autorizado | `app/colaboradores/views.py:1929-1965,2017-2035` |
-| 19 | Empresas | NÃO | Empresas presentes na base e respectivas contagens | `app/templates/colaboradores/empresas.html:40-41` |
-| 20 | Praças | NÃO | Praças e postos da base | `app/colaboradores/views.py:662-667`, `app/templates/colaboradores/pracas.html:31` |
-| 21 | Administração Django — Postos | NÃO | Administração global autorizada | `app/colaboradores/admin.py:33-44` |
-| 22 | Administração Django — Aparelhos e autocomplete | NÃO | Administração global autorizada | `app/colaboradores/admin.py:75-93` |
-| 23 | Revisão semanal — cercas dos postos | NÃO | Diagnóstico técnico geral, preservado para o serviço | `app/colaboradores/services/geofence_raios.py:35-101` |
-| 24 | Vínculos — lista | NÃO | Pessoas, pendências e postos autorizados | `app/colaboradores/views.py:33-66,94-150` |
-| 25 | Colaboradores | NÃO | Cadastro nominal da base | `app/colaboradores/views.py:1241-1315` |
-| 26 | Postos — adicionar colaborador | NÃO | Candidatos autorizados para aquele posto | `app/colaboradores/views.py:738-759` |
-| 27 | Administração Django — Colaboradores | NÃO | Administração global autorizada | `app/colaboradores/admin.py:48-51` |
-| 28 | Gestão de Usuários | NÃO | Cadastro de contas reservado ao módulo correspondente | `app/colaboradores/views.py:1713-1724` |
-| 29 | Painel Situacional — Saúde da Frota | NÃO | Pessoas e indicadores da base, incluindo os lotes seguintes | `app/colaboradores/views.py:2865-3115` |
-| 30 | Disponibilidade | NÃO | Pessoas disponíveis, afastadas e voltando da base | `app/colaboradores/views.py:3118-3238` |
-| 31 | Pendências de disputas | NÃO | Pessoas e pendências da base | `app/colaboradores/views.py:3304-3323` |
-| 32 | Lançar Benefício | NÃO | Seletor de pessoas autorizadas | `app/colaboradores/views.py:2037-2083` |
-| 33 | Benefícios — exportar CSV | NÃO | Arquivo do DP preservado; eventual relatório de base identificado | `app/colaboradores/views.py:2159-2187` |
-| 34 | Solicitações VA/VT | NÃO | Pedidos e pessoas autorizados, inclusive na gaveta | `app/colaboradores/views.py:2315-2345` |
-
-### Escala — 15 leitores
-
-| Nº | Tela ou leitor | Hoje | Destino para uma base | Onde |
-|---:|---|---|---|---|
-| 35 | Plano de Folgas | **SIM** | Postos, vínculos, pessoas e folgas autorizados | `app/escala/views_plano_folgas.py:40-90` |
-| 36 | Plano de Escalas | **SIM** | Escalas visíveis e contagens da base | `app/escala/views.py:214-257,352-450` |
-| 37 | Plano de Escalas — pessoas por escala | **SIM** | Pessoas e total autorizado | `app/escala/views.py:455-465` |
-| 38 | Plano de Escalas — busca de candidatos | **SIM** | Pessoas visíveis, aptas ao vínculo | `app/escala/views.py:567-591` |
-| 39 | Calendários de Folga | **SIM** | Calendários visíveis, pessoas e contagens da base | `app/escala/views.py:624-651` |
-| 40 | Excluir escala | FECHADO | Exclusão compartilhada protegida; nenhuma contagem externa revelada | `app/escala/views.py:488-511` |
-| 41 | Plano de Folgas — alteração individual | FECHADO | Somente ação autorizada sobre vínculo da base | `app/escala/views_plano_folgas.py:150-193` |
-| 42 | Plano de Folgas — aplicar em lote | FECHADO | Lote misto recusado integralmente | `app/escala/views_plano_folgas.py:197-271` |
-| 43 | Plano de Escalas — desvincular pessoa | FECHADO | Somente pessoa e vínculo autorizados | `app/escala/views.py:595-619` |
-| 44 | Calendários — aplicar | FECHADO | Recusa se alcançar vínculos externos | `app/escala/views.py:716-765` |
-| 45 | Calendários — editar | FECHADO | Cadastro compartilhado protegido | `app/escala/views.py:656-712` |
-| 46 | Plano de Escalas — editor | FECHADO | Recusa de alteração que alcance outra base | `app/escala/views_wizard.py:121-156` |
-| 47 | Semana do posto — ranking | NÃO | Ranking da base quando consultado por conta limitada; serviço geral preservado | `app/escala/services/semana_do_posto.py:232-259` |
-| 48 | Cadastro x Realidade — tela e PDF | NÃO | Relatório operacional de base, se autorizado, com universo explicitado | `app/escala/views.py:853-878` |
-| 49 | Administração Django — Escalas de colaboradores | NÃO | Administração global autorizada | `app/escala/admin.py:32-48` |
-
-As portas 40 a 46 já recusam o perfil pessoal pelo tratamento de `editar_escalas`. Para SUP de base, que poderá ter o nível Faz na Escala, é necessário validar o alcance do ato pelos juízes existentes. `app/colaboradores/mixins.py:322-335`, `app/docs/CORTES.md:2845,2877`
-
-### Ponto — dois leitores
-
-| Nº | Tela ou leitor | Hoje | Destino para uma base | Onde |
-|---:|---|---|---|---|
-| 50 | Inconsistências por posto | NÃO | Postos, lacunas, pessoas e chamados autorizados | `app/ponto/worklist.py:38-78`, `app/colaboradores/views.py:3326-3343` |
-| 51 | Painel Operacional — disponíveis para cobertura | NÃO | Posto de destino e candidatos autorizados | `app/ponto/views.py:3283-3331` |
-
-### Demais aplicativos — 18 leitores
-
-| Nº | Tela ou leitor | Hoje | Destino para uma base | Onde |
-|---:|---|---|---|---|
-| 52 | Comunicados | NÃO | Pessoas, postos e destinatários autorizados | `app/comunicados/views.py:105-135` |
-| 53 | Gestão de Férias | NÃO | Pessoas, saldos, agenda e indicadores da base | `app/ferias/views.py:24-104` |
-| 54 | Inteligência Operacional | NÃO | Indicadores operacionais da base | `app/inteligencia/views.py:55-137` |
-| 55 | Inteligência Operacional — gavetas dos indicadores | NÃO | Listas e números correspondentes à base | `app/inteligencia/views.py:202-319` |
-| 56 | Cartões-ponto — busca de postos e escalas | NÃO | Opções e pessoas autorizadas | `app/relatorios/views.py:865-921` |
-| 57 | Gerador de relatório — seletor de postos | NÃO | Postos autorizados | `app/relatorios/views.py:1563-1568` |
-| 58 | Gerador de relatório — CSV e PDF | NÃO | Relatório com universo e totais da base | `app/relatorios/views.py:1495-1562` |
-| 59 | Quem cobrar — furos no espelho | NÃO | Ranking e percentuais da base | `app/relatorios/views.py:1637-1715` |
-| 60 | Cartões-ponto — busca de pessoa | NÃO | Somente pessoas autorizadas | `app/relatorios/views.py:841-862` |
-| 61 | Retrato da folha — tela e PDF | NÃO | Documento integral por empresa e competência | `app/folha/views_retrato.py:199-246,297-353` |
-| 62 | Folha | NÃO | Universo integral da empresa e competência | `app/folha/views_gestao.py:26-29,59-101,142-185` |
-| 63 | Holerite — gaveta da competência | NÃO | Universo oficial e documentos individuais preservados | `app/holerite/views.py:252-295,415-487` |
-| 64 | Meu atendimento — pergunta sobre posto | NÃO | Mantém as opções do atendimento pessoal | `app/chamados/services/disputa_emissao.py:353-362` |
-| 65 | Resolver — lista | NÃO | Casos, pessoas, postos e contadores da base | `app/chamados/views_resolver.py:242-300` |
-| 66 | Resolver — gaveta | NÃO | Caso e pessoa autorizados | `app/chamados/views_resolver.py:304-370` |
-| 67 | IA — saúde | NÃO | Diagnóstico geral do serviço, com acesso administrativo próprio | `app/api/views_mensageria.py:596-667` |
-| 68 | IA — pendências de cadastro | NÃO | Consulta limitada quando houver autorização por ferramenta | `app/api/views_mensageria.py:1221-1326` |
-| 69 | IA — semana do posto | NÃO | Somente posto autorizado na consulta de uma conta | `app/api/views_mensageria.py:2082-2155` |
-
-A Resolver chega a consultar `get_postos_visiveis`, mas somente para uma opção de filtro. O universo dos casos continua sem o recorte completo. Por isso o nº 65 permanece NÃO. `app/chamados/services/resolver.py:107-175`
-
-### Os sete leitores adicionais
-
-| Nº | Tela ou leitor | Hoje | Destino | Onde |
-|---:|---|---|---|---|
-| 70 | Gestão de Campo — gaveta do supervisor | NÃO | Supervisor e postos autorizados; gerência mantém a gestão geral | `app/core/views_painel_campo.py:154-168` |
-| 71 | Carga semanal — lista de vigências | NÃO | Cadastro administrativo das regras | `app/core/views_config.py:475-480` |
-| 72 | Carga semanal — vigência, encerramento e desativação | NÃO | Cadastro administrativo, com validação do alvo | `app/core/views_config.py:455-471,484-496` |
-| 73 | Folha — abrir motivo | NÃO | Detalhamento do retrato integral autorizado | `app/folha/views_gestao.py:196-197` |
-| 74 | Folha — abrir pessoa | NÃO | Detalhamento autorizado do retrato | `app/folha/views_gestao.py:200-205` |
-| 75 | Resolver — decidir | NÃO | Validar pessoa e caso antes do ato | `app/chamados/views_resolver.py:393-421` |
-| 76 | Resolver — decidir HE | NÃO | Validar pessoa e dias antes do ato | `app/chamados/views_resolver.py:425-446` |
-
-Os nº 71 e 72 pertencem à carga semanal construída anteriormente e incorporada depois do censo. Os nº 70, 73 a 76 pertencem às novas apresentações de Gestão de Campo, Folha e Resolver. `app/docs/CORTES.md:2331-2335,2636`, `app/docs/BACKLOG.md:3058,3069,3076`
-
-### Leitores que mudaram de lugar e outras portas
-
-- A Gestão de Campo virou uma página com os quadros Supervisores e Postos. O endereço antigo de configuração redireciona para a nova apresentação. Os leitores 6 a 10 permanecem e a gaveta nº 70 foi acrescentada. `app/core/views_supervisao_campo.py:103-106`, `app/docs/BACKLOG.md:3075-3076`
-- A IA geral já recusa o perfil pessoal Supervisor de Posto. Essa porta era tratada separadamente dos 69 na fatia 1. `app/core/ia_acoes.py:69-71`
-- O Dashboard do Supervisor, o diagnóstico da gaveta, as rescisões e a troca de plantão continuam consumindo os juízes. Já estavam fora da contagem original. `app/core/views.py:342-358`, `app/colaboradores/views.py:3246-3247`, `app/folha/views_rescisao.py:29-109`, `app/ponto/views_troca_de_plantao.py:49`
-- A busca de modelos de escala também passou a usar o recorte de catálogo. Era uma porta adicional conhecida no contrato da conta limitada. `app/escala/views.py:518-562`, `app/escala/escopo.py:18-24`
-
-**Achado adicional.** O censo de 26/12 já deixava portas laterais de fora. Entre elas estão a gaveta cadastral de colaborador, Turnos abertos, Gestão de HE, Justificativas, Ausências, PDF de Férias, PDF de Inteligência e Raio-X da folha. Todas precisam entrar nas provas da fatia correspondente. A data de nascimento de cada uma após 26/12 está [nao verificado]. `app/colaboradores/views.py:1144-1169`, `app/ponto/views.py:382-421,782-975,1694-1748,2195-2358`, `app/ferias/views.py:761-791`, `app/inteligencia/views.py:496-608`, `app/folha/views_retrato.py:523-588`
-
-### Fechamento da conta
-
-| Grupo | Leitores | Obedecem aos juízes | Faltam |
-|---|---:|---:|---:|
-| Core | 12 | 0 | 12 |
-| Colaboradores | 22 | 0 | 22 |
-| Escala | 15 | 5 | 10 |
-| Ponto | 2 | 0 | 2 |
-| Demais aplicativos | 18 | 0 | 18 |
-| Adicionais | 7 | 0 | 7 |
-| **Total** | **76** | **5** | **71** |
-
-Dos 71, sete já estão fechados ao perfil pessoal. Há, portanto, cinco leitores recortados, sete portas de edição protegidas pela recusa e 64 outros leitores a tratar. A conta resulta das tabelas acima.
-
-Para o perfil futuro de base, a ativação ainda precisa chegar aos cinco leitores que já consomem os juízes. `app/escala/escopo.py:8-24`, `app/colaboradores/mixins.py:192-194`
-
-## 2. Quem fica sem base
-
-| Caso | Resposta de hoje | Contrato proposto |
-|---|---|---|
-| SUP sem base | Vê as empresas dos setores de supervisão | Aviso **Sem base cadastrada**, sem acesso operacional geral |
-| Campo sem ligação viva ou sem posto | O perfil pessoal sem posto de supervisão recebe universo vazio | Campo recebe universo vazio e aviso |
-| DP | Juiz de colaboradores integral | DP conserva o universo necessário ao cadastro, folha e contadores oficiais |
-| Gerência | Todos os postos ativos; pessoas dos postos visíveis | Geral, incluindo pendências de atribuição |
-| Financeiro | Juízes gerais | Preservar até a definição de sua conta na virada. O catálogo futuro não tem setor financeiro próprio |
-| Sistema e TI | Juízes gerais | Saúde, auditoria e funcionamento técnico preservados no universo administrativo |
-| Posto sem praça | A praça é obrigatória no modelo | Tratar eventual inconsistência cadastral pela gerência |
-| Posto em A definir ou T | Pode aparecer no universo amplo | Destaque para gerência. Fora da atribuição de uma base |
-| Pessoa sem posto | DP pode vê-la; o recorte por posto a exclui | Cadastro e pendência do DP; gerência acompanha a atribuição |
-| Pessoa com vínculos em duas bases | Tem um posto cadastral e pode ter vínculos de escala em postos distintos | A regra de escala existente exige pessoa autorizada e posto do vínculo autorizado |
-
-Fontes `app/colaboradores/mixins.py:145-265`, `app/colaboradores/models.py:230,321-322`, `app/escala/models.py:1127-1135`, `app/escala/escopo.py:8-15`, `app/docs/CORTES.md:2877-2882`, `x_1_aval.txt:7`, `x_2_escopo_por_base_1118.txt:1`.
-
-Vale distinguir uma pessoa que **trabalha** em postos de duas bases de um supervisor que **supervisiona** postos de duas bases. A atribuição do Campo vem dos postos de que aquela pessoa é dona efetiva. A atribuição de SUP de base virá das bases cadastradas na conta. `app/colaboradores/services/estrutura.py:148-162`, `app/colaboradores/models.py:646-664`, `x_2_escopo_por_base_1118.txt:1`
-
-Quantas pessoas e contas caem em cada situação [nao verificado].
-
-## 3. Os totais que mudam de sentido
-
-A mesma consulta autorizada precisa alimentar a lista, a paginação, a gaveta, o contador e a exportação. `CLAUDE.md:19-20,31-32`
-
-| Tela ou arquivo | Números que passam a ser da base | Rótulo proposto e fonte |
-|---|---|---|
-| Painel Operacional e TV | Postos, cobertos, descobertos, sem escala, turnos, previsto, presente, alertas e percentuais | **Cobertura da base**. `app/core/views.py:627-656,845-897` |
-| Painel de Gestão | Colaboradores, empresas, batidas, justificativas, turnos e alertas | **Movimento da base no período**. `app/core/views.py:182-220,1152-1197` |
-| Gestão de Campo | Supervisores, postos, equipes, pessoas em turno e carga | **Equipe da base**. `app/core/views_painel_campo.py:86-124` |
-| Postos, Empresas e Praças | Quantidades de postos e colaboradores | **Postos e colaboradores da base**. `app/colaboradores/views.py:871-902`, `app/templates/colaboradores/empresas.html:40-41` |
-| Vínculos e Cadastro | Total cadastral, pessoas sem vínculo, sem escala e completos | **Cadastro visível da base**. `app/colaboradores/views.py:33-66,1241-1315` |
-| Saúde da Frota | Ativos, logaram, fora do posto, push, dormentes, em turno e justificativas | **Situação da base**. `app/colaboradores/views.py:2865-3115` |
-| Disponibilidade | Disponíveis, parados, voltando e dias | **Disponibilidade da base**. `app/colaboradores/views.py:3118-3238` |
-| Benefícios VA/VT | Com lançamento, sem lançamento, cancelados, solicitações e valores exibidos | **Benefícios da base**. `app/colaboradores/views.py:1929-1965,2017-2035` |
-| Disputas | Pessoas, casos e dias | **Pendências da base**. `app/colaboradores/views.py:3304-3323` |
-| Plano de Escalas | Pessoas por tipo, total em uso, filhos e pessoas afetadas | **Pessoas da base nesta escala**. `app/escala/views.py:352-465` |
-| Calendários de Folga | Pessoas vinculadas | **Pessoas da base neste calendário**. `app/escala/views.py:624-651` |
-| Semana do posto | Buracos, extras, explicados e pares | **Semana dos postos da base**. `app/escala/services/semana_do_posto.py:232-259` |
-| Cadastro x Realidade | Pessoas, ocorrências, ranking, anomalias e previsto sem explicação | **Cadastro x Realidade da base**. `app/escala/services/cadastro_realidade.py:949-967,1261-1285` |
-| Inconsistências por posto | Lacunas, postos, chamados e sem classificação | **Inconsistências da base**. `app/ponto/worklist.py:38-78` |
-| Cobertura | Quantidade de candidatos | **Disponíveis da base**. `app/ponto/views.py:3283-3331` |
-| Comunicados | Destinatários e leituras | **Destinatários da base**, quando houver recorte. `app/comunicados/views.py:105-121` |
-| Gestão de Férias e PDF | Em gozo, começam em 30 dias, avisos, vencendo, vencidas, sem agendar, gozadas e solicitações | **Férias da base**. `app/ferias/views.py:33-43`, `app/relatorios/services.py:298-318` |
-| Inteligência Operacional e PDF | Pessoas por situação, postos sem equipe/GPS, inconsistências, HE, DSR, alertas, médias, rankings e benefícios | **Indicadores da base**. `app/inteligencia/views.py:64-155,496-608` |
-| Gerador de relatório — PDF/CSV
-
-[truncado em 20000 de 35399 caracteres]
-
-_7980 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7982 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
