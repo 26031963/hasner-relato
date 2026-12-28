@@ -1,7 +1,53 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 08:45** · publicado em **28/12/2026 08:48** (UTC-3)
+> Ultima resposta processada: **28/12/2026 08:51** · publicado em **28/12/2026 08:50** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 08:51 · sessao 25dc2c8faa40 · PILHA-DA-BATIDA-RECALCULO-INLINE · leitura · origem=Code
+
+RESUMO: CSF com conversa preservada | pessoas 12 | eventos 617 | alguém perde algo: não | destino: fatia | onde: app/chamados/reconciliador.py:1938
+
+Perda efetiva em produção [nao verificado]. Números da sonda raspada fornecida.
+
+**1. Impedimentos**
+
+| Impedimento | Pessoas | Eventos retidos no grupo | Passa sozinho? |
+|---|---:|---:|---|
+| `CSF_COM_CONVERSA_PRESERVADO` | 11 | 613 | Não. Aguarda decisão sobre resposta já recebida. `app/chamados/models.py:2140-2148` |
+| `COBRANCA_ORFA_REGENERACAO` | 1 | 120, incluídos nos 613 | Não. A reescrita é posterior à cobrança. `app/escala/services/regeneracao.py:108-155` |
+| Outro, col556 | 1 | 4 | [nao verificado] |
+
+- Conversa exclusivamente, em 10 pessoas. Eventos/dias informados: col1086 98/14, col902 95/13, col814 73/14, col874 60/12, col1067 49/14, col392 48/6, col161 30/5, col1099 26/5, col109 9/3, col575 5/2.
+- Ambos os impedimentos: col1039, 120 eventos/34 dias. Outro: col556, 4 eventos/1 dia. A sonda não individualiza o impedimento por evento. `app/chamados/reconciliador.py:1786-1793`
+- Só o `CSF_AGUARDA_RELOGIO` e o `TETO` das perguntas órfãs podem desaparecer exclusivamente pela passagem do tempo. `app/ponto/supra_juiz.py:698-710`; `app/chamados/reconciliador.py:1403-1420`
+
+**2. O que acorda novamente a tarefa**
+
+- **Resposta ou decisão do DP:** `DecisaoPergunta.registrar` chama `PerguntaDisputa.acordar_celulas`, incluindo os dias das cobranças de origem e destino. O save avulso também emite pelo signal. `app/chamados/services/disputa_emissao.py:1735-1737`; `app/chamados/services/validacao.py:166-180`; `app/chamados/models.py:4025-4071,5361`; `app/chamados/signals.py:279-291`.
+- **Célula refeita:** regeneração, edição e reversão têm portas de emissão. A alteração de ata/veredito também emite. `app/ponto/portas/celula.py:405,827,1594,1810-1828`. A mera reescrita posterior mantém a cobrança órfã. `app/escala/services/regeneracao.py:118-127`.
+- **Ressalva da órfã:** uma alteração exclusivamente no contexto que esvazie `marcos_faltantes` libera o impedimento sem emitir evento pela própria porta. Dar baixa antecipadamente poderia perder essa retratação. Alcance desse caminho em produção [nao verificado]. `app/escala/services/regeneracao.py:148-155`; `app/chamados/services/contexto.py:90-105`; `app/chamados/signals.py:204-209`.
+- **Competência entregue:** registrar o TXT não emite `EventoCelula`. A conversa continua protegida mesmo sob tranca (`ignorar_tranca=True`). Trancar tem sua própria porta de encerramento e encaminhamento ao DP. `app/folha/models.py:204-217`; `app/ponto/supra_juiz.py:757`; `app/chamados/services/competencia_trancada.py:209-240`.
+
+**3. Efeito sobre pessoas e admin**
+
+- O adiamento impede a baixa após executar retratações, perguntas, fábrica e decisão de HE. A conta possui despacho financeiro próprio. O desperdício de processamento está comprovado. `app/chamados/reconciliador.py:1739-1749,1769-1793,1883-1901`.
+- O admin possui a Central de Chamados, com **Validar** e **Decidir**, e a lista diagnóstica de respondidos aguardando decisão. A localização individual dos chamados da sonda nessas telas depende de filtros e créditos das perguntas [nao verificado]. `app/chamados/views.py:812-839`; `app/chamados/catalogo/natureza.py:41-64`; `app/chamados/services/fila_por_causa.py:214-227`.
+- Para cobranças órfãs existe `fila_de_orfas`; sua exposição numa tela [nao verificado]. `app/escala/services/regeneracao.py:158-195`.
+
+**4. ENTRADA-DE-OBRA**
+
+1. **Já faz ou é produção?** Defeito de produção na baixa da fila, comprovado pela sonda. `app/chamados/reconciliador.py:1937-1939`; `CLAUDE.md:259-261`.
+2. **Quanto afeta?** 12 colaboradores, 617 eventos. O detalhamento contém 21 chamados em 21 pares colaborador/dia, distribuídos por 11 datas. O total declarado de 22 conversas diverge dos 21 detalhados. Também há divergência entre os 21 dias do cabeçalho e os 34 de col1039. Minutos por competência, universo completo e competência anterior [nao verificado]. `CLAUDE.md:262-269`.
+3. **Cabe em saída existente?** As decisões humanas cabem na Central. A retenção repetida exige cura no consumidor. `app/chamados/views.py:812-839`; `CLAUDE.md:270-273`.
+4. **Depende de juiz em obra?** A cura usa os impedimentos existentes. O brief preserva os juízes de dia e competência. `app/docs/RELATO.md:24554`.
+5. **Apetite:** segunda volta da fatia 1, dentro do contrato de duas voltas. Bug provado no caminho bloqueia o pouso. `app/docs/BACKLOG.md:826`; `CLAUDE.md:167-169,278-282`.
+
+**5. Menor conserto demonstrável**
+
+- Uma linha em `app/chamados/reconciliador.py:1938`: `adiar |= any(m != 'CSF_COM_CONVERSA_PRESERVADO' for m in impedimentos)`. Autoriza a baixa quando só a conversa impede, mantendo-a preservada. As portas de decisão já acordam a cobrança novamente. Potencial de liberar 493 eventos de 10 pessoas pela sonda.
+- Manter relógio, TETO e os demais impedimentos até provar suas portas de reativação, especialmente a alteração isolada do contexto da órfã. `app/chamados/reconciliador.py:1895`; `app/ponto/supra_juiz.py:692-712`.
+- **Quem mais lê:** o consumidor, o contador `adiados` do comando e os selos existentes. `app/chamados/reconciliador.py:1883-1895`; `app/chamados/management/commands/consumir_eventos_celula.py:31-35`; `app/ponto/tests/test_e4b_c5_sem_banco.py:344-365`.
+- **RED:** consumir um grupo com conversa preservada, exigir baixa com chamado vivo, decidir pela porta real, exigir evento novo e retratação na rodada seguinte. Preservar o teste da virada e acrescentar o caso misto com relógio. Os selos atuais esperam retenção da conversa e precisam ser ajustados a essa prova. `app/ponto/tests/test_e4b_c5_sem_banco.py:346-365,430-454`; `app/chamados/tests/e4b_c7_mutantes.py:231-233`. RED executado [nao verificado].
 
 ## 28/12 08:45 · sessao 69b33a727a96 · PILHA-DA-BATIDA-RECALCULO-INLINE · leitura · origem=Code
 
@@ -775,38 +821,4 @@ Pela ENTRADA-DE-OBRA:
 
 A regra exige prioridade imediata e suite verde (`CLAUDE.md:175-178`). O pouso separado é a decisão técnica recomendada. A regra delegada admite comboio se ambas as raias ficarem prontas em até 30 minutos (`.claude/skills/raias-e-pouso/SKILL.md:41-47`), condição [nao verificado].
 
-## 28/12 07:26 · sessao 095ea539b16d · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
-
-RESUMO: achado | produto 10 de 30, teste 80 de 80 | proximo: alinhar dois testes legados, executar REDs, mutantes e suite pelo Code | onde: app/chamados/services/declaracao_texto.py:747
-
-**Curas entregues na cópia**
-
-- V2-C: divergência entre a hora confirmada e a resposta vigente provoca recusa integral sob a trava, com estado `declaracao_divergente`. `app/chamados/services/declaracao_texto.py:745-754`.
-- V2-D: o leitor exclui a nota automática do retorno pelo prefixo literal do produtor. `app/chamados/services/declaracao_texto.py:26,641`; `app/ponto/services/regularizacao.py:137`.
-
-**RED-CERTO**
-
-| RED | Defeito literal a plantar | Prova esperada |
-|---|---|---|
-| H1 | Manter `aceita = perg.resposta_colab or ''` e retirar a comparação e a recusa subsequentes. | Central e Resolver recusam 08:03, preservando 08:12 sem validação nem nova batida. `test_resolver_mais_fio.py:195,200`. |
-| H2 | Trocar `if hora_vigente != p['hora']:` por `if True:`. | A confirmação de 08:12 precisa gravar 08:12. `test_resolver_mais_fio.py:209`. |
-| H3 | Trocar a condição por `if hora_vigente and hora_vigente != p['hora']:`. | Resposta ilegível recebe a recusa específica. `test_resolver_mais_fio.py:216`. |
-| H4 | Remover `.exclude(conteudo__startswith=_PREFIXO_NOTA_RETORNO)`. | A nota produzida pelo retorno reaparece indevidamente nas propostas do dia anterior. `test_resolver_mais_fio.py:226-239`. |
-| H5 | Substituir a exclusão por `.exclude(criado_em__date__in=ch.followups.filter(conteudo__startswith=_PREFIXO_NOTA_RETORNO).values_list('criado_em__date', flat=True))`. | A exclusão excessiva esconde a nota humana do mesmo dia. `test_resolver_mais_fio.py:240-242`. |
-
-H2 e H5 são os controles positivos contra os respectivos mutantes. Execução dos REDs e mutantes [nao verificado].
-
-**Dois testes legados exigem alinhamento fora da lista autorizada** [nao verificado]
-
-- `app/chamados/tests/test_e4c_f5_voltaB_sitios.py:224-236` confirma 07:14 e espera validar 07:13. A proposta deve passar a 07:13, preservando a prova da resposta vigente.
-- `app/chamados/tests/test_e4c_f5_voltaD_portas.py:123-136` confirma 07:18 diante da resposta corrigida para 07:14. Ajustar a nota para 07:14 preserva a prova do carimbo composto.
-
-**Conferência**
-
-Diff restrito aos dois arquivos autorizados. Sintaxe AST e `git diff --check` conferidos. Suíte, mutantes, navegador e impacto em produção [nao verificado]. [nao verificado]
-
-A porta de IA indicada no brief encaminha declarações de dias por outro escritor. `app/core/views_ia.py:775-797`.
-
-LEI-AKITA: origem=app/chamados/services/declaracao_texto.py:641,747, testemunha=resposta vigente da pergunta, RED=H1 a H5, quem-mais-le=app/chamados/services/fio.py:696,959,1103, juizes novos=0, padrao=Single Writer Principle.
-
-_7910 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7911 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
