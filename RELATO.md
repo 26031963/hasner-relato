@@ -1,4 +1,4 @@
-PAREI: ! CLEAR | espera Ronald -- PRONTO PARA CLEAR (10:05 28/12): nenhum agente vivo, trabalhos destacados com resultado em r.rc; retomar pelos PROXIMO.md e pela linha RETOMADA do fim do diário
+RESPONDIDA por clear do Ronald (10:09): PAREI: ! CLEAR | espera Ronald -- PRONTO PARA CLEAR (10:05 28/12): nenhum agente vivo, trabalhos destacados com resultado em r.rc; retomar pelos PROXIMO.md e pela linha RETOMADA do fim do diário
 RESPONDIDA por clear do Ronald (10:02): PAREI: ! CLEAR | espera Ronald -- PRONTO PARA CLEAR (09:51 28/12): nenhum agente vivo, trabalhos destacados com resultado em r.rc; retomar pelos PROXIMO.md e pela linha RETOMADA do fim do diário
 RESPONDIDA por clear_auto (09:45): PAREI: ! CLEAR | espera Ronald
 RESPONDIDA por construtor_v1 (22:39, censo fechado): PAREI: censo-TXT-RESCISAO-DOMINIO | espera Codex
@@ -19800,6 +19800,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**28/12 10:15:56 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:8f2bba9ffa (644 car., na trilha privada)
+
 **28/12 09:37:41 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:2149cbd723 (463 car., na trilha privada)
 
 **28/12 09:29:00 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:28c76abf8d (774 car., na trilha privada)
@@ -26970,3 +26972,13 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 10:04 colhido PILHA-DA-BATIDA-RECALCULO-INLINE r_f1w2/r.rc (10:04 rc=0): o defeito l02, refeito tirando as duas proteções da chave, cai na linha certa; com os 66 da r_f1w1, 67 de 67. A releitura está armada (verif_f1w2)
 - 10:04 colhido CENTRAL-DE-ACAO-LISTA-F5 c19s/volta/r.rc (10:04 rc=0): suíte inteira da cobrança verde em c90a0557f, 22.748 testes, 0 vermelhos; falta a bateria de selos, que abre depois da do c18 e da janela do Codex
 - 10:05 RETOMADA depois do clear, na ordem em que acorda: bateria do c18 (desde 09:25) e o pouso dela; na janela do Codex, a conferência do DEZ-RESPOSTAS-2812-0920, a conta dos motivos da HORA, os construtores CHAMADOS construtor_p6 e HORA construtor_2, a comparação da FOLHA (laco_v1), os 30 dias da DIA (le_4445), a lista da fatia 2 da PILHA (lista_f2v1) e as releituras EVENTO verif_v1 e PILHA verif_f1w2; a medida da F4 (medida_decidir), que decide a leitura final nova; depois a bateria e o pouso da cobrança da Central (c19s, suíte já verde). Em fila: chave das Contas, quatro pontos, TXT construtor_v3, F3 construtor_b2y e a medida_f1w2 da PILHA. Volta 2 da FOLHA: os dois bloqueios de verif_v1e já lidos, só espera o laco_v1
+- 10:11 retomado depois do clear do Ronald ("segue"): nada parado, fila armada como na RETOMADA das 10:05
+- 10:11 colhido SMOKE-NAVEGADOR-NAO-FECHA-SALDO c18/host/r.rc (10:10 rc=0): bateria de selos do c18 verde, 146 selos e 168 defeitos executados
+- 10:11 colhido SMOKE-NAVEGADOR-NAO-FECHA-SALDO c18/pouso/r.rc (10:11 rc=0): item 18 no ar em c588ed2ab, deploy com as três rotas provadas e nenhum erro de importação; suíte inteira de 22.724 testes verde em da9cab893
+- 10:15 colhido DEZ-RESPOSTAS-2812-0920 r.rc (10:13 rc=0): conferência do aval verde nos dez itens, recibo gravado; os construtores da CHAMADOS e da HORA abriram às 10:13
+- 10:15 colhido HORA-ESCRITA-LE-O-MES confere_1076/r.rc (10:10 rc=0): a correção do Ronald está inteira em produção: 188126 e 188125 retratadas, e o dia 14/12 com 08:00, 13:00, 14:12 e 18:00
+- 10:15 colhido HORA-ESCRITA-LE-O-MES motivos_1/r.rc (10:13 rc=0): 282 notas do formulário de 18/08 a 25/12, todas com um dos motivos fixos, nenhuma com texto livre. A primeira ida (10:10 rc=4) caiu porque a minha sonda lia um campo que não existe; corrigida e repetida pela sessão, com a parte do código lida junto
+- 10:15 colhido CENTRAL-DE-ACAO-LISTA-F4 medida_decidir/r.rc (10:11 rc=1): a medida caiu na primeira tela, sem número, porque o roteiro não montava os arquivos estáticos; defeito do roteiro, não da obra. Corrigido e largado de novo às 10:13
+- 10:15 colhido FOLHA-GESTAO-ETAPA-3 laco_v1/r.rc (10:13 rc=0): dos dois bloqueios da volta 1, um é da mesma classe do anterior (Todas as empresas) e o outro não (filtro que se perde ao recarregar)
+- 10:15 DECIDIDO PELA LEI LACO-MEDE-IMPACTO-1712-1530, FOLHA-GESTAO-ETAPA-3: o caso da empresa inativa sai da volta 2 e fica registrado. Medido em produção às 10:14, por `universo_da_competencia`: 0 pessoas em empresa inativa ou de teste nas competências 09, 10, 11 e 12/2026, e não toca dinheiro | contestável
+- 10:15 DESPACHO FOLHA-GESTAO-ETAPA-3: volta 2 de 3, o filtro que se perde e duas diferenças de leitura (nome da empresa e cores do percentual) -> Codex construtor (construtor_v2), armado depois dos quatro pontos; teto de 25 linhas de produto e 60 de teste
