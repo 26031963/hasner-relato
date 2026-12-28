@@ -1,7 +1,153 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 22:15** · publicado em **27/12/2026 22:16** (UTC-3)
+> Ultima resposta processada: **27/12/2026 22:18** · publicado em **27/12/2026 22:21** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 22:18 · sessao fe078bac0aac · CHAMADOS-NAO-LIDO-FORA-DA-TELA · construtor · origem=Code
+
+RESUMO: A e B entregues na cópia | próximo: RED-CERTO, mutantes e verificação pela sessão | onde: app/api/views.py:1180
+
+## A — Confirmação de leitura
+
+**A1.** O GET grava os carimbos da fotografia, consulta a quantidade restante e renderiza a resposta dentro da mesma transação. Uma exceção durante a montagem provoca rollback. `app/api/views.py:1180-1193`
+
+**A2.** As confirmações unitária e em lote constroem o JSON dentro de `transaction.atomic()`. O lote conserva o número efetivamente atualizado pelo escritor. `app/chamados/views.py:1253-1268`
+
+**A3.** Os detalhes local e GLPI continuam utilizando o confirmador existente após a renderização. `app/chamados/views.py:249-254,307,587`
+
+### REDs A
+
+Todos os resultados de execução abaixo estão [nao verificado]. As quedas são previstas por inspeção.
+
+| RED | Queda esperada na BASE | Mutante a plantar |
+|---|---|---|
+| A-R1 | M1 permanece carimbada após falha do renderizador. `test_chamado_interno_fatia2.py:235` | Trocar `with transaction.atomic():` por `if True:` no GET. `app/api/views.py:1180` |
+| A-R2 | A fotografia já era protegida na BASE. O teste combinado com B-R4 falha pela ausência do número posterior. `test_chamado_interno_fatia2.py:248` | Retirar `pk__in=followup_ids` do escritor. Em mutação separada, retirar `**{campo + '__isnull': True}` do escritor canônico. `app/api/views.py:1182`, `app/chamados/services/nota.py:138` |
+| A-R3 | A mensagem fica carimbada quando `JsonResponse` lança exceção. `test_chamado_interno_fatia2.py:283` | Trocar `with transaction.atomic():` por `if True:` na unitária. `app/chamados/views.py:1253` |
+| A-R4 | A falha do JSON deixa o lote carimbado. `test_chamado_interno_fatia2.py:291` | Trocar `with transaction.atomic():` por `if True:` no lote. `app/chamados/views.py:1265` |
+
+O teste de A-R2 também exige uma única chamada ao escritor, uma única renderização e preservação do primeiro carimbo após a repetição. `app/chamados/tests/test_chamado_interno_fatia2.py:248-281`
+
+## B — Seleção, gaveta e número
+
+- **B1.** O predicado compartilhado exige autoria DP/RH humana e carimbo nulo. A seleção parte do universo autorizado e conta chamados distintos, independentemente do estado. `app/chamados/services/pergunta_no_app.py:134-160`
+- **B2.** Os cartões e as abas utilizam as mensagens previamente carregadas, avaliadas pelo mesmo predicado. `app/chamados/services/fio.py:621-625`, `app/chamados/views.py:696,739-740`
+- **B3 e B4.** A gaveta apresenta primeiro todos os marcados. O histórico recebe os filtros de data, o limite de 50 e os chamados correntes com notas legadas. Ambos utilizam o destino local ou GLPI. `app/chamados/views_arquivar.py:209-224`, `app/templates/chamados/partials/_meus_arquivados.html:8-42`
+- **B5.** O GET conserva a novidade da fotografia entregue e inclui `chamados_nao_lidos` calculado após o carimbo. `app/api/views.py:1117-1132,1180-1193`
+- **B6 e B7.** Android 35 e PWA recebem a quantidade verdadeira. Os dois kernels entregam zero na chave legada e preservam o badge de perguntas. A projeção mantém a prioridade consumida pelo painel do colaborador. `app/api/painel_do_app.py:49-50`, `app/core/views.py:253-273`, `app/api/views.py:329-387`, `app/api/views_core.py:311-367`, `app/chamados/services/pergunta_no_app.py:160-171`
+
+### REDs B
+
+| RED | Queda esperada na BASE e teste | Mutante literal proposto | [nao verificado]
+|---|---|---|
+| B-R1 | Número diferente de 4. `app/chamados/tests/test_chamado_interno_fatia2.py:358` | Substituir a contagem de chamados pela contagem dos followups elegíveis. Separadamente, acrescentar `status_local__in=VIVOS`, substituir `chamados_do_colab(colab)` por `ChamadoColaborador.objects.all()` ou retirar `origem_mensagem_dp='pessoa'`. `app/chamados/services/pergunta_no_app.py:136-160` |
+| B-R2 | Seção de marcados ausente. `app/chamados/tests/test_c3_meus_arquivados.py:73` | Aplicar os filtros `criado_em__date__gte` e `criado_em__date__lte` aos marcados, acrescentar `[:50]` à seleção superior ou retirar `.exclude(pk__in=[c.pk for c in marcados])` do histórico. `app/chamados/views_arquivar.py:209-224` |
+| B-R3 | Número inicial e seção superior ausentes. `app/chamados/tests/test_chamado_interno_fatia2.py:372` | Trocar o seletor de destino da seção superior por `{% url 'chamados:detalhe_local' c.pk as detalhe %}`. Separadamente, acrescentar uma exclusão de `ENCERRADOS` à confirmação de leitura do detalhe. `app/templates/chamados/partials/_meus_arquivados.html:11`, `app/chamados/views.py:249-254` |
+| B-R4 | `chamados_nao_lidos` ausente da resposta. `app/chamados/tests/test_chamado_interno_fatia2.py:248` | Mover a expressão `chamados_nao_lidos_do_colab(colab).count()` para antes do escritor ou retirar `pk__in=followup_ids`. Outra mutação consiste em atribuir o número a `resposta.data` após `resposta.render()`. `app/api/views.py:1180-1193` |
+| B-R5 | O renderizador deixa de receber o número posterior esperado. `app/chamados/tests/test_chamado_interno_fatia2.py:301` | Trocar `with transaction.atomic():` por `if True:`. `app/api/views.py:1180` |
+| B-R6 | Mensagens automáticas ou legadas recebem marcador. `app/chamados/tests/test_meu_atendimento_caracterizacao.py:94` | Trocar `fu.novo_colaborador` por `fu.autor_tipo == 'dp_rh' and not fu.lido_colaborador_em`. Separadamente, restaurar a supressão persistente por `chamLidos` após o primeiro POST bem-sucedido. `app/templates/chamados/partials/_card_atendimento.html:61`, `app/templates/chamados/meu_atendimento.html:170-191` |
+| B-R7 | Ícone Chamados recebe zero e chaves legadas apresentam a conta anterior. `app/core/tests/test_dashboard_badge.py:83` | Trocar `numero=chamados` por `numero=avisos` ou `numero=0`. Restaurar `'chamados_nao_lidos': chamados_nao_lidos` nos kernels. `app/api/painel_do_app.py:50`, `app/api/views.py:372`, `app/api/views_core.py:354` |
+| B-R8 | A autoria indeterminada entra na conta antiga. `app/core/tests/test_dashboard_badge.py:83` | Retirar `origem_mensagem_dp='pessoa'` do predicado ou substituir `chamados_nao_lidos_do_colab(colab).count()` por `0` na projeção. `app/chamados/services/pergunta_no_app.py:136,160` |
+
+Execução dos REDs e morte dos mutantes [nao verificado].
+
+### Controles
+
+Os testes abrangem os seis módulos internos, titular alheio, titular gestor, consulta administrativa, pergunta vinculada a interno, repetição da leitura e preservação de carimbos antigos. `app/chamados/tests/test_chamado_interno_fatia2.py:167-202,248-281,358-444`
+
+A gaveta tem uma comparação de quantidade de consultas com um e 53 chamados marcados. O custo efetivo está [nao verificado]. `app/chamados/tests/test_c3_meus_arquivados.py:85-108`
+
+## Testes vizinhos alterados de propósito [nao verificado]
+
+| Arquivo | Alteração autorizada pelo aval |
+|---|---|
+| `app/chamados/tests/test_chamado_interno_fatia2.py:77,235-445` | Autoria humana, confirmação transacional, alcance e supressão legada. “O carimbo do GET do app valer so para o que ele entregou.” |
+| `app/chamados/tests/test_c3_meus_arquivados.py:73` | Marcados visíveis independentemente das datas e do limite do histórico. “Mostra em cima, marcados [...] de qualquer data.” |
+| `app/chamados/tests/test_meu_atendimento_caracterizacao.py:86-117` | Segunda mensagem humana volta a marcar. “Mensagem nova em chamado ja visto na lista tambem marca.” |
+| `app/chamados/tests/test_e3_app_orm.py:28-78` | Encerrados incluídos, conta verdadeira e apresentação legada suprimida. “O numero [...] e so o que a pessoa consegue achar e zerar.” |
+| `app/core/tests/test_dashboard_badge.py:42-138` | Chamados e Avisos apresentam suas quantidades, com dois chamados e três perguntas. “O numero volta ao icone Chamados no app e na PWA.” |
+| `app/core/tests/test_tela_do_colab_navegador_chromium.py:59-85,274` | Fotografia dos dublês com autoria humana, registros automáticos e legados. “Texto que o sistema escreve sozinho [...] nao conta.” |
+| `app/api/tests/test_painel_do_app.py:145-158` | Número verdadeiro no painel 35 e supressão legada. “O numero volta ao icone Chamados no app.” |
+| `app/colaboradores/tests/test_ui_painel_mostra_o_app.py:74-110,141-188` | Extração AST da seleção compartilhada e equivalência dos kernels. “O numero conta as escritas depois do pouso.” |
+| `app/colaboradores/tests/test_ui_painel_mostra_o_app_orm.py:115-191` | Painel com quantidade verdadeira e contratos legados revistos. Mesmo aval do número alcançável. |
+| `app/colaboradores/tests/ui_painel_fontes.py:31-35` | Atualização dos alvos literais dos mutantes de precedência, acompanhando as chaves legadas. |
+| `app/core/tests/test_tripwire_contagem_de_pendencia.py:81,141,371-377` | Declaração de contagem por estado retirada e teto reduzido de 24 para 23, conforme a inclusão de encerrados e a regra do próprio selo. |
+
+O alvo de autoria da E3 continua situado dentro de uma definição de função, compatível com seu instrumento de mutação. `app/chamados/services/pergunta_no_app.py:134-136`, `app/chamados/tests/e3_mutantes.py:89-90,181-192`
+
+## Apetite
+
+Contagem por `git diff --numstat`, com registro de A antes da construção de B.
+
+| Parte | Produção entram | Produção saem | Testes entram | Testes saem | [nao verificado]
+|---|---:|---:|---:|---:|
+| A | 22/45 | 12 | 35/100 | 1 |
+| B | 78/200 | 47 | 256/350 | 68 |
+| Total | 100 | 59 | 291 | 69 |
+
+## Conferência e entrega
+
+- Análise sintática dos arquivos Python alterados, equivalência AST dos dois `api_me` e `git diff --check` conferidos por inspeção estática.
+- A instalação local do DRF não estava disponível ao interpretador. O projeto declara a versão 3.17.1. A integração efetiva da renderização está [nao verificado]. `app/requirements.txt:14`
+- Caso de origem em produção, consultas efetivas, RED antecedente, mutantes, navegador e suíte inteira [nao verificado]. [nao verificado]
+
+**LEI-AKITA.** Origem em `app/chamados/services/pergunta_no_app.py:134-160`, testemunha em `app/chamados/services/janela_colab.py:49-53`, escritor em `app/chamados/services/nota.py:132-139`. Juízes novos = 0.
+
+Próximo portão da sessão conforme `CLAUDE.md:150-177` e `app/docs/CORTES.md:2279-2281`.
+
+## 27/12 22:18 · sessao 8e278cd6a88f · CENTRAL-DE-ACAO-LISTA-F4 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir RED 54 e 71, mutante e suite | onde: app/chamados/services/resolver.py:82
+
+- **D1.** `folha_paga=False` nasce em `casos_de_he`. Removido o laço de `montar_casos`. Um escritor para a marca da HE. (`resolver.py:80-82,168-169`)
+- **D2.** Conferidos todos os campos consumidos por `_linha`. Nenhum outro campo obrigatório ausente. (`lista_resolver_lavrada.py:153-176`)
+- **D3.** Procurei comparações do dicionário inteiro nos testes de Resolver, gaveta, lavra e reconstrução. Encontrei comparações de campos selecionados, sem necessidade de ajuste. (`test_resolver.py:279-281`, `test_resolver_lavrado.py:31-41`, `test_resolver_lista_autoridades.py:936-952`, `test_lista_resolver_lavrada.py:65-109`) [nao verificado]
+
+**D2 — campos conferidos**
+
+| Campo | Origem |
+|---|---|
+| `colab`, `posto`, `praca`, `chamado` | `_caso`, resolver.py:50-53 |
+| `lado`, `motivo`, `dia`, `abertura` | `casos_de_he`, resolver.py:80 |
+| `empresa_id`, `minutos`, `competencia_he` | `casos_de_he`, resolver.py:81 |
+| `folha_paga` | `casos_de_he`, resolver.py:82 |
+| `resposta_pergunta_id`, `resposta_em` | `preencher_resposta`, resolver.py:256-258 |
+| `competencia` | `enriquecer_casos`, resolver_caso.py:433 |
+| `pergunta_exibida_id` | `enriquecer_casos`, resolver_caso.py:430 |
+| `frase_calculada`, `frase_origem`, `frase_ausencia_id` | `frase_do_caso`, resolver_caso.py:157-158 |
+| `verbo`, `dia_do_fato` | Opcionais na HE, lidos por `.get`, lista_resolver_lavrada.py:161-162 |
+
+**RED**
+
+- 54 — queda na BASE demonstrada pelo anexo x_2 em `test_resolver_lavrado.py:311`.
+- 71 — escrito com relógio congelado, retrato anterior à publicação e entrada da competência na virada local do dia. Exige os 35 minutos e a indicação de tabela atualizada. (`test_resolver_lavrado.py:653-663`)
+
+**Defeito a plantar**
+
+Antes, `resolver.py:81-82`:
+
+```python
+competencia_he=(recorte['mes'], recorte['ano']),
+folha_paga=False)
+```
+
+Depois:
+
+```python
+competencia_he=(recorte['mes'], recorte['ano']))
+```
+
+Falha esperada nos testes 54 e 71: `KeyError: 'folha_paga'` em `lista_resolver_lavrada.py:165`. [nao verificado]
+
+**Teto**
+
+- Produção — 2/6 linhas inseridas.
+- Teste — 12/12 linhas inseridas. [nao verificado]
+- `git diff --check` sem erros.
+
+RED 71, GREEN, mutante, suite e comportamento em produção [nao verificado]. Certificação pelo Code e opus. [nao verificado]
+
+LEI-AKITA: origem=resolver.py:64-83, testemunha=lista_resolver_lavrada.py:165, RED=test_resolver_lavrado.py:302,653, quem-mais-le=resolver.py:182-184,296-298 e resolver_lavrado.py:98-99, juizes novos=0, padrao=Single Source of Truth.
 
 ## 27/12 22:15 · sessao 669a8bdb4363 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
 
@@ -1617,18 +1763,4 @@ RESUMO: bloqueia 1 | fila 2 | commit 8aaab57f11f39b72b79bbc39024f01fb9a7dc7a0 | 
 
 HEAD independente, execução do RED de B8, mutantes, pista, demais selos e produção [nao verificado].
 
-## 27/12 21:47 · sessao 848571e163a0 · - · - · origem=Ronald (tmux)
-
-- `perguntas_prontas_da_disputa` é leitor puro da carga do plantio. A guarda adicional da regularização exige que todas as perguntas vivas estejam respondidas. `app/chamados/services/materializacao.py:2445-2458`, `app/chamados/services/acoes_disputa.py:161-188`.
-- `data_do_fato_de` calcula divergência de datas por leitura. A porta de conferência grava e deve ficar de fora. `app/chamados/services/fio.py:40-116`, `app/chamados/services/validacao.py:1166-1183`.
-- `propostas_do_chamado` lê e retorna propostas, inclusive as recusadas. Emite aviso com identificador quando falta ata. Suprimir logging no processo da sonda evita essa emissão. `app/chamados/services/declaracao_texto.py:64-73,623-669`.
-- Encerramento administrativo pode ter candidatos aferidos pelos leitores C6 e `sem_veredito_entre`. A aceitação final pelo carimbo permanece [nao verificado]. `app/chamados/models.py:2112-2143,2278-2301,2359-2389`.
-
-## 27/12 21:47 · sessao becac909a8a9 · - · - · origem=Ronald (tmux)
-
-- O carregador integral atingido é único: `app/ponto/tests/test_resolver_passa_na_frente.py:108–117,173–182,222`. Complete o dublê `chamados.models` com `AvisoResolver.TipoAto.DECIDIR_PERGUNTA` (valor 12, `app/chamados/models.py:5715`) e acrescente o módulo sintético `chamados.services.lista_resolver_lavrada`, com `requisicao_resolver()` retornando `None` e emissor instrumentado para acusar emissão indevida.
-- Consumidores: `app/ponto/tests/test_resolver_f1a.py:63–66,186`, `app/ponto/tests/test_saida_noturna_c48_sem_banco.py:17–20`, `app/ponto/tests/test_resolver_f1a_grade.py:113–117`, `app/chamados/tests/test_fio_k6_sem_banco.py:14–20`.
-- Imports equivalentes também existem em `app/chamados/services/resolver_he.py:12–15`, `app/chamados/services/limbo_folgas.py:14–16`, `app/chamados/signals.py:15–16,410` e `app/chamados/views.py:22,29`.
-- Os extratores AST, por construção, compilam declarações selecionadas, sem executar imports do módulo (`app/chamados/tests/e4_apoio.py:8–19,52–75`). Nenhum dos extratores encontrados exercita os novos ramos que dependem desses imports. Todos os resultados de execução posteriores ficam [nao verificado].
-
-_7703 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7705 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
