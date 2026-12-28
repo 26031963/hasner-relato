@@ -1,7 +1,31 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 21:20** · publicado em **27/12/2026 21:22** (UTC-3)
+> Ultima resposta processada: **27/12/2026 21:28** · publicado em **27/12/2026 21:28** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 21:28 · sessao 3ae8308c8061 · HAIKU-OPERADOR-PERGUNTA · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 15 | proximo: fechar o contrato e construir na vez | onde: x_9_tres_respostas_2125.txt:5 [nao verificado]
+ITENS: (1) verde | (2) verde | (3) verde | (4) verde | (5) verde | (6) verde | (7) verde | (8) verde | (9) verde | (10) verde | EMENDA verde | VEZ verde | Proibido verde | Pronto verde. x_8_terceira_conferencia.md:2; x_5_texto_corrigido.txt:3-10; x_9_tres_respostas_2125.txt:5. [nao verificado]
+
+### DIVERGENCIA
+
+Nenhuma. D1 e D2 encerradas. CLAUDE.md:26-32,238-243; x_9_tres_respostas_2125.txt:5; app/docs/CORTES.md:2268.
+
+### OBSERVACAO
+
+- **Correção 2 aprovada.** A dispensa agora é expressa e restrita à mensageria antiga ou inacessível. O prazo interno de 2,9 s, a folga de rede e o registro imediato preservam a obrigação nas demais quedas. x_5_texto_corrigido.txt:6-10; x_9_tres_respostas_2125.txt:5.
+- O escritor canônico permanece `diario.gravar`. A construção deve evitar duplicação quando o caminho de hoje também chegar a `copiloto.responder`. mensageria/nucleo/diario.py:128-147; mensageria/nucleo/copiloto.py:624-640.
+- **Correção 1 permanece aprovada.** Conserva a exceção cadastral e a referência temporal do pedido. app/docs/CORTES.md:2268,2898.
+- As correções não introduzem divergência nova. CLAUDE.md:26-32; x_5_texto_corrigido.txt:3-10.
+- Incorporar integralmente as doze observações de x_6 e as observações 13 a 15 de x_8 ao contrato. x_6_primeira_conferencia.md:11-22; x_8_terceira_conferencia.md:17-19.
+- Na observação 13, provar escrita efetiva, ausência de duplicação e conservação da hora original, respeitando a dispensa de entrega posterior. A demora do modelo deve produzir registro no diário. mensageria/nucleo/diario.py:128-147; mensageria/nucleo/models.py:217; x_5_texto_corrigido.txt:7-10.
+- A medida está aceita pelo Ronald, inclusive o prazo de 2,9 s. x_9_tres_respostas_2125.txt:5.
+- Registrar `RESPONDIDA por TRES-RESPOSTAS-2712-2125`, fechar o contrato com censo e teto de duas voltas, respeitar a vez atualizada e o encerramento sem LACO. x_9_tres_respostas_2125.txt:9; app/docs/CORTES.md:2902-2903,2940,2961; .claude/skills/fila-e-dossie/SKILL.md:34.
+
+### NAO VERIFICADO
+
+- Execução independente da medida, conteúdo da referência guardada, estado dos pousos e vagas, registro do x_9 no commit, implementação futura, notas e selos [nao verificado]. [nao verificado]
 
 ## 27/12 21:20 · sessao cc780b4daca1 · ESMERIL-DA-FABRICA · construtor · origem=Code
 
@@ -1830,133 +1854,4 @@ RESUMO: achado | bloqueia 0 | proximo: plantar na VM | onde: bin/acorda.py:607
 - A queda pelo motivo certo dos 20 casos permanece [nao verificado]. A execução dos selos exige criação de arquivos nas montagens.
 - Nenhum arquivo criado, editado ou apagado durante esta leitura.
 
-## 27/12 20:52 · sessao 01f092454f33 · ESMERIL-DA-FABRICA · verificador · origem=Code
-
-RESUMO: bloqueia 7 | fila 1 | proximo: cura na segunda volta, defeitos plantados em paralelo, nova verificacao | onde: bin/acorda.py:547
-
-## Bloqueios
-
-### 1. Uma volta verde pode virar divergência durante a recuperação [nao verificado]
-
-Ordem possível pelas portas de produção:
-
-1. A ACORDA fotografa o registro com uma abertura ainda sem fechamento. `bin/acorda.py:487,524`
-2. A unidade termina verde, o gancho grava o fechamento e o lançador termina. `bin/tentativa.py:83-88,154-168`
-3. A ACORDA encontra as travas livres e a unidade encerrada, usando a fotografia anterior. `bin/acorda.py:547-558`
-4. Publica divergência por ausência de fechamento e a conserva nas passagens seguintes. `bin/acorda.py:559,520-522`
-
-O sucessor fica impedido e a sessão recebe uma divergência apesar do fechamento válido. A mesma corrida existe quando a fotografia antecede a abertura e o lançador termina antes da conferência das travas. `bin/acorda.py:529-541`
-
-### 2. GO confirmado do sucessor pode virar GO incerto
-
-A primeira leitura em `bin/acorda.py:583` pode ocorrer antes da publicação do PID. Entre essa leitura e a conferência da trava, o relé pode publicar PID e RC e terminar. A segunda condição encontra a trava livre e declara divergência, embora o sucessor tenha sido efetivamente aberto. `bin/acorda.py:425-430,582-589`
-
-O verde deixa de ser reconhecido pelo juiz da espera. `bin/rc_sem_colher.py:450-459`
-
-### 3. Registro ilegível cala as demais obras
-
-Uma escrita incompleta tem produtor real no registro. `bin/tentativa.py:32-41`
-
-Depois de colhida a divergência do registro, o juiz devolve zero antecipadamente. Todas as demais listas ficam sem avaliação, inclusive recibos vermelhos de outras obras, avais, obras paradas e defeitos das raias. A ACORDA também deixa de despachar os planos legados. `bin/rc_sem_colher.py:997-1026; bin/acorda.py:621-622`
-
-B18 demonstra a persistência desse silêncio global após a marca V6. `bin/tests/test_acorda.sh:1180-1187`
-
-É regressão desta fatia.
-
-### 4. Uma volta verde sem sucessor imediato não consegue armar o próximo passo pela colheita [nao verificado]
-
-O plano admite volta sem sucessor. O fechamento verde gera o recibo convencional e fica para a sessão. `bin/acorda.py:253-267,574-590`
-
-Quando a sessão apresenta um novo plano armado sobre esse `r.rc`, a porta de colheita constrói a fotografia do candidato e exige seu reconhecimento pelo juiz. `bin/colher_rc.py:106-113`
-
-`vai_consumir` encontra a reserva histórica, entra no tratamento especial e devolve falso porque a identidade do plano anterior está ausente do candidato. A pendência legítima do novo plano sequer chega a ser consultada. A publicação é recusada. `bin/rc_sem_colher.py:460-485,656; bin/colher_rc.py:112-113`
-
-A porta real de colheita fica impedida de dar continuidade à obra.
-
-### 5. Pausa depois do GO pode terminar sem recusa 71
-
-O titular publica PID após criar o executor. O relé libera `lanca.lock` após receber a indicação de resposta. A pausa pode então adquirir a trava antes que o executor chamado faça sua conferência. `bin/codex_admissao.py:295-301; bin/acorda.py:419-425; bin/pausar.sh:33-41,74-91`
-
-Nesse intervalo, `_abre_volta` encontra a pausa ou geração alterada e retorna normalmente, sem abrir tentativa, sem registrar 71. A passagem seguinte ignora a reserva fora da geração corrente. `bin/acorda.py:433-449,534-535`
-
-B16 começa a pausa depois do início da unidade simulada e deixa essa janela descoberta. `bin/tests/test_acorda.sh:1300-1318`
-
-### 6. Recusa efetiva do lançador pode deixar uma reserva indefinidamente calada
-
-O titular possui um retorno real `ERRO executor nao subiu`, produzido quando a abertura do executor falha. `bin/codex_admissao.py:286-300`
-
-O relé publica essa resposta em uma única linha. A recuperação trata como divergência `INDEFINIDO` ou resposta com linhas adicionais. Uma recusa persistente de uma linha fica sujeita a repetição, sem diagnóstico próprio para a sessão. `bin/acorda.py:425-430,529-545`
-
-Enquanto isso, o juiz continua considerando o gatilho a consumir, sem vencimento da reserva. O aviso de obra ociosa alcança somente cabeças de raia. `bin/rc_sem_colher.py:473-485,898-925`
-
-Existe, portanto, caminho de produção para uma reserva que permanece sem abertura e sem aviso específico.
-
-### 7. A lease pode acabar antes da unidade registrada
-
-A continuidade da lease depende de `tentativa.py` permanecer como executor do titular. Se o cliente `systemd-run --wait` terminar enquanto a unidade continua ativa, `tentativa.py` relê o registro, devolve 90 na ausência de fechamento e termina. O relé encerra o protocolo e o titular libera a lease. `bin/tentativa.py:154-168; bin/acorda.py:427-430; bin/codex_admissao.py:148-165,301-306`
-
-A recuperação, ao encontrar a unidade ativa, apenas espera. Não há continuidade comprovada da lease nesse estado. `bin/acorda.py:547-558`
-
-O comportamento efetivo da unidade real após a morte desse cliente está [nao verificado]. A possibilidade de perder a vaga durante uma volta ainda viva deixa dúvida material sobre a entrega obrigatória. `CLAUDE.md:166-171`
-
-## Conferência dos nove pontos
-
-| Ponto | Veredito |
-|---|---|
-| Caso de origem | O caminho nominal publica o código do registro e despacha o sucessor somente no zero. O vermelho chega à espera com tentativa e evidência. Os bloqueios 1 e 2 quebram a garantia do verde. `bin/acorda.py:564-601; bin/rc_sem_colher.py:1027-1035` |
-| Uma vez só | A reserva durável, a exclusão global, a exclusão da abertura e o GO persistido protegem contra repetição na mesma autorização. Nenhuma abertura dupla demonstrada. Recuperação falha nos bloqueios 1, 2 e 6. `bin/acorda.py:441-477,507-559,582-620` |
-| Verde falso | Abertura órfã, SHA divergente, identidade incompatível, duplicidade e código diferente de zero são recusados. A consulta à pista não promove tentativa a verde. `bin/acorda.py:302-327,369-392,570-594` |
-| Demais passos | Os planos legados continuam passando por `_passo` e pela admissão existente, porém sofrem as regressões dos bloqueios 3 e 4. `bin/acorda.py:125-143,621-635` |
-| Pausa e SHA | As duas variáveis são nomeadas na chamada do registro e repassadas por `--setenv`. A suite confere SHA, pausa e geração, recusando 71. Resta a janela do bloqueio 5. `bin/acorda.py:450-456; bin/tentativa.py:160; bin/suite.sh:417-430` |
-| Proibidos | O diff fornecido toca os três arquivos de código e os quatro selos autorizados. Não aparece novo cron, timer permanente, alteração do wrapper, Stop, registro ou suite. A admissão e as decisões existentes são reutilizadas. `bin/acorda.py:120-123,184-223,450-477` |
-| Prova real | Ver seção abaixo. |
-| Selos | Ver conferência abaixo. |
-| Classes anteriores | O código da porta prevalece pelo fechamento do supervisor. Permanecem um escritor da trilha e o juiz da espera existente. As corridas de confirmação e o silêncio global reprovam esta entrega. `bin/tentativa.py:73-96,116-126; bin/acorda.py:146-151,329-331; bin/rc_sem_colher.py:997-1017` |
-
-O acesso efetivamente realizado pela sessão construtora à árvore viva está [nao verificado].
-
-## B01 a B18
-
-Os seis selos completos retornaram zero na VM para o hash informado, conforme `x_6_selos_na_vm.txt:1-7`. O RED individual e os defeitos plantados continuam sujeitos à conferência.
-
-| Caso | O que o selo efetivamente exercita |
-|---|---|
-| B01 | Exclusão da reserva e dois despachantes reais na fixture. `bin/tests/test_acorda.sh:1189-1205` |
-| B02 | Queda antes do GO e lançador atrasado sob trava. `bin/tests/test_acorda.sh:1020-1040` |
-| B03 | Recuperação após abertura e continuidade da lease com dublê. `bin/tests/test_acorda.sh:1042-1051,1299-1313` |
-| B04 | Recibo antigo, SHA incompatível, abertura ausente e passo incompatível. `bin/tests/test_acorda.sh:1053-1066` |
-| B05 | Unidade viva e ausente por resposta simulada. Consulta real ao systemd [nao verificado]. `bin/tests/test_acorda.sh:1068-1072` |
-| B06 | Aberturas e fechamentos duplicados. `bin/tests/test_acorda.sh:1074-1083` |
-| B07 | Código 1 preservado apesar de descendente verde. `bin/tests/test_acorda.sh:1085-1089,1242-1244` |
-| B08 | Consulta ao ID aceito com SSH simulado retornando 255. `bin/tests/test_acorda.sh:1091-1105` |
-| B09 | Admissão recusada e liberada por dublê. A ocupação efetiva da vaga nesse caso está [nao verificado]. `bin/tests/test_acorda.sh:1107-1109` |
-| B10 | Preservação dos códigos 75, 1, 3 e 71. `bin/tests/test_acorda.sh:1112-1117` |
-| B11 | Interrupções da publicação e do GO. Falta a corrida entre as leituras do GO confirmada no bloqueio 2. `bin/tests/test_acorda.sh:1119-1153` |
-| B12 | Obra encerrada e sucessor interditado por dublê do juiz mecânico. `bin/tests/test_acorda.sh:1156-1162` |
-| B13 | Verde nominal e espera até o teto. As corridas dos bloqueios 1 e 2 ficam descobertas. `bin/tests/test_acorda.sh:996-1007,1360-1398` |
-| B14 | Vermelho com código, tentativa e evidência na espera. `bin/tests/test_acorda.sh:1010-1018,1360-1399` |
-| B15 | Pausa anterior à reserva. `bin/tests/test_acorda.sh:1164-1167` |
-| B16 | Pausa e pulso de geração depois do início da unidade. `bin/tests/test_acorda.sh:1315-1318,1351-1354` |
-| B17 | SHA incompatível e controle autorizado, usando a função extraída da suite. `bin/tests/test_acorda.sh:1246-1253,1356-1358` |
-| B18 | Registro truncado e diagnóstico único. Confirma também o comportamento que origina o bloqueio 3. `bin/tests/test_acorda.sh:1169-1187` |
-
-### Fila 1
-
-B13/B14 da espera usam teto de dois segundos e corte de 1,8 segundo. Máquina suficientemente lenta pode produzir RED por duração, independentemente do resultado funcional. Os ensaios de unidade também possuem prazos finitos de oito segundos e aproximadamente quatro segundos para recuperação. `bin/tests/test_acorda.sh:1267-1273,1321-1323,1379-1394`
-
-## Prova real e tamanho
-
-O systemd real pode revelar diferenças no término do cliente, na sobrevivência da unidade, na execução do `ExecStopPost` e no repasse do ambiente. `bin/tentativa.py:154-168`
-
-A ausência isolada dessa execução real fica para a conferência prevista no aval. O bloqueio 7 decorre da janela concreta de perda da lease, além da limitação do dublê. `x_2_aval.txt:5,12`
-
-O volume de código excede a estimativa inicial do dossiê, mas o aval fixa expressamente o teto em voltas de construção. A quantidade efetiva de voltas realizadas e a contagem independente do diff estão [nao verificado]. `x_2_aval.txt:5; bin/acorda.py:250-603; bin/rc_sem_colher.py:338-504`
-
-## Próximo
-
-- Segunda volta de construção para os sete bloqueios, conforme o teto do aval. `x_2_aval.txt:5,10`
-- Defeitos plantados, junção, suite inteira, bateria de host, leitura final com APROVA-DIFF, semana de uma porta e pouso seguem como portões posteriores. `x_2_aval.txt:9-10` [nao verificado]
-
-Resultado desses portões e comportamento observado em produção [nao verificado].
-
-_7660 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7661 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
