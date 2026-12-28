@@ -1,7 +1,186 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 09:07** · publicado em **28/12/2026 09:11** (UTC-3)
+> Ultima resposta processada: **28/12/2026 09:19** · publicado em **28/12/2026 09:21** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 09:19 · sessao 07a326298846 · PILHA-DA-BATIDA-RECALCULO-INLINE · verificador · origem=Code
+
+RESUMO: achado | bloqueia 8 | fila 1 | commit 51016562c2e700e45ce14148d263787c2f95f4f8 | proximo: corrigir e reconferir | onde: app/ponto/services/conta_pendente.py:33
+
+## BLOQUEIOS
+
+**1. CLASSE — regressão com a chave desligada.**
+
+- **Contra-exemplo:** alterar a vigência de um vínculo com cobrança existente. A regeneração emite um pedido financeiro antigo, independentemente da chave. O novo juiz considera esse pedido pendente e o botão passa a recusar a aprovação da pessoa. [app/escala/signals.py:73](/home/ronald/codex_ws/51016562c2e700e45ce14148d263787c2f95f4f8/app/escala/signals.py:73), app/ponto/portas/celula.py:303,437,1793, app/chamados/reconciliador.py:1603, app/ponto/services/fechamento.py:1681.
+- O teste novo cristaliza essa mudança usando um pedido de regeneração. O aval fornecido não autoriza expressamente esse novo impedimento. app/folha/tests/test_porta_folha.py:43.
+- **Cura menor:** delimitar no juiz o alcance autorizado do pedido financeiro, preservando as obrigações de batidas anteriormente enfileiradas.
+
+**2. CLASSE — medida financeira falsamente verde depois da quinta falha.** [nao verificado]
+
+- **Contra-exemplo:** mensal gravado com 2h de HE, apuração atual com 3h e pedido esgotado. O contador volta a incluir a pessoa, mas o cartão passa a ler as mesmas 2h gravadas que o comparador usa como referência. A diferença de 1h desaparece da comparação. app/relatorios/management/commands/cartao_x_txt_divergentes.py:63, app/relatorios/cartao_pela_celula.py:70-83,255-278.
+- O teste da quinta falha substitui o comparador por uma resposta artificial. Por isso, não detecta o defeito. app/folha/tests/test_porta_conta_pendente.py:35-54.
+- **Cura menor:** manter a apresentação marcada e devolver à medição das esgotadas a comparação entre as duas fontes existentes.
+
+**3. CLASSE — medida incompleta das pessoas que aguardam conta.**
+
+- **Contra-exemplo:** empresa com mensais existentes e uma nova pessoa com batida enfileirada, ainda sem mensal e sem `DiaPago`. A pessoa fica fora do universo medido e também do contador de exclusões. app/folha/porta_export.py:542-550,699-709,744.
+- O contador cartão × TXT abrange todas as empresas ativas. A quantidade publicada de excluídos abrange somente a empresa medida. Uma pendência em outra empresa pode, portanto, reduzir a cobertura do contador sem aparecer no aviso. app/folha/porta_export.py:719-724,780,809, app/relatorios/management/commands/cartao_x_txt_divergentes.py:58-66.
+- **Cura menor:** contabilizar as exclusões pelo mesmo universo de cada medida e publicar seu alcance.
+
+**4. CLASSE — aprovação em lote omite pessoa pendente sem mensal.**
+
+- **Contra-exemplo:** A aguarda sua primeira conta, B tem turno aberto e C pode ser aprovado. O lote aprova C e informa B. A não aparece na mensagem porque o universo inicial contém somente mensais abertos e a presença de B dispensa a conferência final da tranca. app/ponto/views.py:1312-1338,1361-1387,1411-1434.
+- **Cura menor:** no lote da competência inteira, incluir na mensagem as pessoas pendentes sem mensal consultando o mesmo juiz.
+
+**5. CLASSE — leitores de produção sem a marca obrigatória.**
+
+| Porta | Contra-exemplo |
+|---|---|
+| Validação do TXT em PDF | Uma pessoa pendente tem rubrica gravada diferente da apuração atual. O PDF monta o TXT pelo gravado e apresenta seus valores sem a marca. app/folha/urls.py:35, app/folha/validacao_pdf.py:65-66,110-115, app/folha/export.py:832-836. |
+| Retidos em PDF | Uma pessoa retida por furo e com conta pendente continua aparecendo com o número de dias retidos. app/folha/retidos_pdf.py:94-105. |
+| Relatório de pendências do espelho | Uma pessoa pendente com furos existentes continua aparecendo com a quantidade de dias, sem marca. app/relatorios/views_pend.py:14-33,88-96, app/templates/relatorios/pendencias_espelho.html:50. |
+| Espelho individual | A marca acompanha o total de trabalhadas. Os totais de noturnas e extras continuam em cartões próprios sem a marca. app/templates/ponto/espelho.html:40,60,64. |
+
+- **Cura menor:** transportar a resposta do juiz até esses leitores e aplicar a apresentação prevista para cada um.
+
+**6. CLASSE — gestão de HE incompleta.**
+
+- **Contra-exemplo:** uma pessoa tem conta pendente, mas ainda não consta do retrato de HE. A tela e o PDF sequer perguntam por ela. Com retrato vazio, o serviço retorna antes de consultar o juiz. app/ponto/services/gestao_he.py:259-273, app/ponto/views.py:815,958-986.
+- Quando a pessoa consta do retrato, a marca aparece, mas a linha ainda publica quantidades de dias e decisões. app/templates/ponto/gestao_he.html:123-130, app/ponto/views.py:861-864.
+- **Cura menor:** completar o universo da apresentação com as pessoas pendentes e ocultar seus números nas linhas, preservando as portas de decisão.
+
+**7. CLASSE — custo cresce com as obrigações excepcionais e com os leitores da medida.**
+
+- **Contra-exemplo:** várias batidas sem pedido materializado após falha dupla. O juiz chama o julgador individualmente para cada batida, e cada julgamento carrega históricos, células e vínculos. app/ponto/services/conta_pendente.py:65-69, app/chamados/reconciliador.py:1812, app/ponto/turnos.py:3268,3154-3235.
+- Na medida da porta, mesmo com o mapa já carregado, o espelho de cada pessoa volta a consultar o juiz. app/folha/porta_export.py:538,560,568, app/ponto/services/espelho.py:1369-1370.
+- **Cura menor:** compartilhar o mapa carregado entre as testemunhas e alimentar em lote o julgamento das obrigações excepcionais pela autoridade existente.
+
+**8. CLASSE — prova insuficiente para encerrar a fatia.**
+
+- O teste dos dois TXT contempla igualdade de conteúdo, mudança de veredito, HE nova, isolamento entre cliques e conservação do carimbo. app/folha/tests/test_txt_conta_pendente.py:116-182.
+- Os resultados da pista, os mutantes e as declarações dos construtores, anexos x_5 e x_6, não constam do dado recebido. A cópia também não contém metadados Git para confirmar o hash. [nao verificado].
+- **Cura menor:** fornecer essas evidências para conferir a execução dos testes, as regressões plantadas e a identidade da cópia. [nao verificado]
+
+## FILA
+
+**1. Código sem leitor de produção encontrado.** `_dias_compactos` ainda possui testes, mas a busca encontrou somente sua definição e referências de teste. É código preexistente, sem porta de produção encontrada, por isso fica em fila. app/relatorios/services.py:146, app/relatorios/tests/test_pdf_realizado_do_dia.py:132-136, app/relatorios/tests/test_resumo_espelho_morto.py:38-48.
+
+## RESPOSTAS ÀS DEZ PERGUNTAS
+
+1. **Uma pergunta só — parcial.** Os leitores implementados centralizam a pendência em `conta_pendente`. O esgotado entra e o recuperável prevalece. Há leitores que ignoram a resposta ou sequer consultam o juiz, conforme B5 e B6. app/ponto/services/conta_pendente.py:48-73, app/chamados/reconciliador.py:1543,1603-1604.
+
+2. **Chave desligada — regressão.** Pedidos antigos de regeneração passam a impedir aprovação, conforme B1. app/ponto/portas/celula.py:1793-1807, app/ponto/services/fechamento.py:1681-1688.
+
+3. **Aprovar — parcial.** Individual e lote consultam novamente sob trava e pulam as pendentes com mensal. O lote pode omitir a pendente sem mensal, conforme B4. app/ponto/services/fechamento.py:1668-1716, app/ponto/views.py:1411-1434.
+
+4. **TXT — caminho principal coerente, prova integral pendente.** O gerador recalcula em leitura, monta o arquivo pelos mesmos objetos e usa a pendência como trava do carimbo. A exceção da empresa sem mensal está implementada. Não encontrei alteração direta na decisão de entrada provocada pela nova trava. app/folha/views.py:248-315,345, app/folha/export.py:958-974. Igualdade executada na pista [nao verificado].
+
+5. **Medida — falha.** Recuperáveis são retiradas do denominador principal, mas há perda da capacidade de detectar divergência nas esgotadas e lacunas na contagem das exclusões. app/folha/porta_export.py:538-566,709,744, app/relatorios/cartao_pela_celula.py:70-83,255-278.
+
+6. **Telas, PDF e cartão — incompleto.** Calendário, espelho, cartão e retrato receberam a marca. Permanecem as portas de B5 e B6. A retirada da marca após baixa decorre do filtro `recalculado_em__isnull=True` e está contemplada no teste do retrato. app/chamados/reconciliador.py:1603, app/folha/tests/test_retrato_conta_pendente.py:31-42.
+
+7. **Competência guardada/exportada — leitura financeira preservada no gerador.** A autoridade de leitura continua usando o gravado da guardada. As projeções de tela podem ocultar números enquanto houver pendência. A relavra da entregue fica sob a decisão L-113 fornecida. app/ponto/services/fechamento.py:663,804-806,2326-2334, app/ponto/services/fechamento_lista.py:122-131. Integridade efetiva dos arquivos anteriores na pista [nao verificado].
+
+8. **Custo — parcial.** Três consultas sem obrigações, quatro com pedidos materializados comuns. O caminho excepcional cresce por batida e a medida volta a perguntar por pessoa, conforme B7. app/ponto/tests/test_conta_pendente.py:81-111, app/ponto/services/conta_pendente.py:33-69.
+
+9. **Proibido — sem infração demonstrada no diff fornecido quanto a motor, migration, nova função mensal, aplicativo ou acionamento automático da chave.** A nova apuração auxiliar do calendário reutiliza a autoridade existente. app/ponto/services/espelho.py:191-197, app/ponto/registro_batida.py:171-189. Conferência independente do diff completo [nao verificado].
+
+10. **Testes e juiz — parcial.** O teto 58 é o já autorizado. O teste da medida esgotada não protege contra o comparador tautológico. O novo juiz cadastrado é `conta_pendente`, e seus auxiliares têm consumidores identificados. app/core/tests/test_selo_performance.py:260-264, app/folha/tests/test_porta_conta_pendente.py:35-54, app/core/juizes.py:330, app/chamados/reconciliador.py:1837,1870.
+
+**Dependência da fatia 1:** a igualdade do TXT depende de a decisão de HE e o veredito já estarem efetivos enquanto o mensal aguarda a fila. A fatia 2 lê essas respostas existentes. app/folha/export.py:1118-1134, app/folha/tests/test_txt_conta_pendente.py:137-182. Resultado após a correção da fatia 1 [nao verificado].
+
+## 28/12 09:17 · sessao 9b7158f54c5d · FOLHA-GESTAO-ETAPA-3 · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 4 | commit 425afd1a7468da68406759168c6a67155d9dddd2 | proximo: volta 2, corrigir B3 e completar B4 | onde: app/folha/views_gestao.py:163
+
+## Bloqueio por bloqueio
+
+- **B1 — Fechou a classe.** Guarda e alcance cadastral deixaram de impedir a oferta. Permissão e tranca permanecem. V1, V2 e a matriz das guardas cobram essas condições. `app/folha/services/gestao_fechamento.py:130-142`, `app/folha/tests/test_gestao_volta1.py:31-46`, `app/folha/tests/test_gestao_atos.py:321`
+- **B2 — Fechou a classe.** Oferta e porta consultam `fechamento_lido`. V4 cobre as duas direções da divergência entre gravado e lido. V5 cobre ausência de leitura. `app/folha/services/gestao_fechamento.py:139-142`, `app/ponto/views.py:1528-1558`, `app/folha/tests/test_gestao_volta1.py:47-77`
+- **B3 — Fechou o caso original, criou outro defeito de navegação.** V6 exige atualização do contador, etiqueta e pessoa aberta após aprovação em outra sessão. `app/folha/tests/test_gestao_volta1.py:78-98`
+- **B4 — Fechou o juiz e o filtro no universo comum.** V7 distingue rescisão vigente da fotografia e demissão posterior à janela. Falta igualdade em Todas quando existe empresa inativa. `app/folha/services/gestao_fechamento.py:57-103`, `app/folha/tests/test_gestao_volta1.py:100-109`
+- **B5 — Fechou a oferta enganosa.** V8 derruba a retirada da condição que esconde PDF e Raio-X nas colunas. `app/templates/folha/_gestao_barra.html:7-13`, `app/folha/tests/test_gestao_volta1.py:111-121`
+
+## Dois bloqueios restantes
+
+**B3 — Recarregar elimina um filtro que continua válido.**
+
+- Reprodução pelas portas: abrir Sem escala na Folha, aprovar por outra sessão uma pessoa sem escala e clicar na seta da primeira sessão. A pessoa continua pertencendo a Sem escala, mas `retorno_ato=1` substitui esse filtro por Aprovados. `app/folha/views_gestao.py:163-178,224-227`, `app/folha/services/gestao_fechamento.py:34-45`
+- RED que falharia: ampliar V6 com Sem escala, exigindo depois do `HX-Redirect` a mesma pessoa, contador atualizado e conservação de `situacao=sem_escala`. O V6 atual cobre somente Total e Pendentes. `app/folha/tests/test_gestao_volta1.py:78-98`
+- Bloqueia por regressão criada nesta volta. `CLAUDE.md:166-171`
+
+**B4 — Todas pode omitir rescisões que a tela anterior conta.**
+
+- Reprodução pelas portas: desligar uma pessoa dentro da janela, desativar sua empresa pelo formulário cadastral e consultar a mesma competência em Todas nas duas telas. A anterior inclui essa pessoa no universo. A Folha exclui a empresa inativa. `app/colaboradores/views.py:1690,597-638`, `app/colaboradores/services/estrutura.py:22-26`, `app/ponto/views.py:1141,1243`, `app/folha/services/gestao_fechamento.py:61-63`, `app/colaboradores/queries.py:78-86`
+- RED que falharia: ampliar V7 com a desativação pela porta cadastral e comparar o contador e as identidades em Todas. Hoje V7 cobre empresas ativas. `app/folha/tests/test_gestao_volta1.py:100-109`, `app/folha/tests/test_gestao_folha.py:45-48`
+- Bloqueia pela igualdade obrigatória da leitura. Ocorrência desse cenário em produção [nao verificado]. `app/docs/CORTES.md:2967`, `CLAUDE.md:166-171`
+
+## Demais perguntas
+
+- **Oferta e porta:** permanece a recusa por 12x36 sem âncora, que a tela anterior também permitia tentar. Conta vazia continua dispensada no ato individual. A tranca mantém a diferença expressamente determinada pelo corte. `app/templates/ponto/partials/painel_fechamento.html:80-104`, `app/ponto/views.py:1492-1494,1547-1564`, `app/docs/CORTES.md:2960`
+- **Custo:** uma leitura online por pessoa aberta elegível, zero por linha fechada. Reabrir dispensa essa leitura. O recalculador recebe somente o PK individual e `somente_leitura=True`. `app/folha/views_gestao.py:190`, `app/folha/services/gestao_fechamento.py:134-142`, `app/ponto/services/fechamento.py:2277-2284`
+- **Seta:** conserva empresa, competência, filtros cadastrais, grupos e ordenação. Reencontra a página da pessoa. Pode substituir Situação, conforme B3. Não há laço de redirecionamento, pois o destino é a tela inteira, sem `vista`. `app/folha/views_gestao.py:158-198,224-227,312-321`
+- **Rescisão:** contador e filtro consultam o mesmo predicado e o fim da janela da empresa. Igualdade demonstrada por inspeção para o universo comum. Ressalva B4. `app/folha/export.py:54-60`, `app/ponto/services/fechamento_lista.py:122`, `app/folha/services/gestao_fechamento.py:91-103`
+- **PDF e Raio-X:** perde-se a emissão direta em colunas. Recupera-se a fotografia por Ver por motivos, conservando os filtros comuns. O Raio-X dia a dia continua em Mais, com empresa escolhida. `app/templates/folha/_gestao_barra.html:7-15`, `app/folha/views_gestao.py:283-284,355-361`
+
+## Itens da tabela
+
+| Item | Conferência |
+|---|---|
+| R08 | Retorno ao endereço canônico recuperado. `app/folha/views_gestao.py:294`, `app/folha/tests/test_gestao_volta1.py:129-132` |
+| A49/A50 | Explicações e indicação de Reavaliar recuperadas. `app/templates/folha/_gestao_pessoa.html:7-9`, `app/templates/folha/_gestao_colunas.html:28-31` |
+| A74 | Empresa recuperada no detalhe, com ressalva de grafia na fila. `app/templates/folha/_gestao_pessoa.html:25` |
+| A83–A85 | Vermelho no saldo negativo e etiquetas coloridas recuperados. `app/templates/folha/_gestao_pessoa.html:41-43` |
+| A87/A88 | Destaques por estado recuperados. `app/templates/folha/_gestao_pessoa.html:47-52` |
+| A91 | Carimbo com destaque verde recuperado. `app/templates/folha/_gestao_pessoa.html:27` |
+
+## Regressões e fila
+
+- Retrato, PDF e Raio-X conservam o leitor compartilhado. Seus corpos ficaram fora do diff da volta. `app/folha/views_retrato.py:306,418,552`
+- Os leitores de escala conservam carga completa por padrão. A equivalência dos cinco vínculos ganhou asserção explícita. `app/escala/alimentacao.py:155-168,382-403`, `app/escala/tests/test_carregadores_contrato.py:164`
+- Nenhum afrouxamento material identificado nos testes vizinhos. O selo SQL isola o leitor individual e o teste TXT cobra duas leituras reais, somente de leitura. `app/folha/tests/test_gestao_folha.py:1021,1075-1078`, `app/folha/tests/test_gestao_txt.py:273-277`
+- A retirada da condição redundante de HE permanece equivalente pelos produtores atuais. Fotografias históricas divergentes [nao verificado]. `app/folha/views_gestao.py:55-66`, `app/folha/portas_retencao.py:67-68`
+
+**Fila — quatro itens**
+
+1. A49 — cores do percentual e da etiqueta de vigência. Construtor Folha. `app/templates/ponto/_fech_linha.html:7-13`
+2. A74 — o detalhe pode apresentar nome fantasia onde o anterior mostrava razão social. Construtor Folha. `app/colaboradores/models.py:165`, `app/templates/ponto/partials/painel_fechamento.html:7`
+3. V10 — custo com crescimento da própria fotografia ainda sem medição. Construtor, testes. `app/folha/tests/test_gestao_volta1.py:143-163`
+4. A65 — persistência da preferência de ordenação. Ronald. `app/static/js/hasner-table.js:192-219`
+
+**Limite:** execução independente dos testes, hash Git, tempos efetivos e dados de produção [nao verificado]. Os portões posteriores ficam fora dos dois bloqueios. [nao verificado]
+
+## 28/12 09:17 · sessao bed2bc6ac2f7 · EVENTO-PRESO-PELA-CONVERSA · construtor · origem=Code
+
+RESUMO: verde | produto 6 de 8, teste 110 de 110 | proximo: Code certificar RED-CERTO e opus conferir diff | onde: app/chamados/reconciliador.py:1842
+
+A cura foi construída. A conversa exclusivamente dependente de decisão humana libera o evento. Os demais impedimentos continuam adiando a baixa. `app/chamados/reconciliador.py:1842-1844`
+
+### REDs para certificação
+
+| RED | Trecho correto → mutante | Testemunha esperada |
+|---|---|---|
+| E1 | `adiar |= (...)` → `adiar = True` | Baixa do evento, chamado vivo, conversa intacta e zero nota. `test_evento_preso_pela_conversa.py:30` |
+| E2 | `PerguntaDisputa.acordar_celulas(eventos)` → `pass` | A validação deixa de emitir o novo evento. `test_evento_preso_pela_conversa.py:39` |
+| E3 | `impedimentos != [CSF_COM_CONVERSA_PRESERVADO]` → `CSF_COM_CONVERSA_PRESERVADO not in impedimentos` | Baixa indevida na presença de relógio ou órfã. `test_e4b_c5_sem_banco.py:362` |
+| E4 | `adiar = adiar_csf or _orf['adiadas'] > 0` → `adiar = _orf['adiadas'] > 0` | Perda da reentrega na virada. `test_e4b_c5_sem_banco.py:449` |
+| E5 | `adiar \|= (...)` → `adiar = (...)` | O último chamado libera indevidamente o grupo. `test_e4b_c5_sem_banco.py:362` |
+| E6 | Remover `or not perguntas_que_seguram_csf(ch)` | Baixa prematura diante de decisão adiantada. `test_evento_preso_pela_conversa.py:74` |
+| E7 | `not perguntas_que_seguram_csf(ch)` → `set(perguntas_que_seguram_csf(ch)) != set(perguntas_que_seguram_csf(ch, agora=agora))` | Retenção indevida enquanto outra pergunta ainda depende de decisão humana. `test_evento_preso_pela_conversa.py:77` |
+
+### Selos existentes ajustados
+
+- `app/ponto/tests/test_e4b_c5_sem_banco.py:339,360` — passam a exigir a baixa do evento.
+- `app/ponto/tests/test_e4b_c12_conversa.py:188` — exige baixa após o teto.
+- `app/chamados/tests/e4b_c7_mutantes.py:82,231` — âncoras atualizadas.
+
+As afirmações existentes sobre a preservação dos chamados foram mantidas.
+
+### Conferência
+
+Os seis arquivos autorizados estão no diff. A análise sintática AST, a unicidade das âncoras alteradas e o `git diff --check` passaram.
+
+Suíte, execução dos REDs, morte dos mutantes e efeito em produção [nao verificado]. Diff entregue sem commit. [nao verificado]
 
 ## 28/12 09:07 · sessao 03827bf34e92 · EVENTO-PRESO-PELA-CONVERSA · construtor · origem=Code
 
@@ -842,65 +1021,4 @@ Sintaxe dos oito arquivos conferida por AST. Contagem de linhas reconstruída a 
 
 Diff entregue na cópia, sem commit. Certificação reservada ao Code e ao opus verificador. [nao verificado]
 
-## 28/12 07:37 · sessao 085737965d51 · CENTRAL-DE-ACAO-LISTA-F5 · leitura · origem=Code
-
-RESUMO: aprovar a candidata para as mudanças medidas e encaminhar as duas batidas ao DP | candidata certa sim | competencia das batidas 01/2027 e 12/2026 entregue nao | onde: app/chamados/services/declaracao_texto.py:25-41
-
-**1. A candidata lê certo?**
-
-Sim, pelo critério da sonda. Das 21.595 notas, mudam 283 (1 livre e 282 formulários), envolvendo 133 pessoas, com **zero divergências** contra a leitura com a data retirada.
-
-- Nota livre: `08:15` → `15:00`.
-- Notas 139814 e 132915: `12:08` → `08:00`.
-
-Nenhum contra-exemplo entre as divergências. Existe um falso positivo preexistente que permanece na nota de sistema 140906, onde `24.5h` é lido como `05:00`. As propostas consideram somente notas de colaboradores. (`app/chamados/services/declaracao_texto.py:25-41,640`)
-
-**2. As duas batidas de col1076**
-
-| Dado da sonda | 188125 | 188126 |
-|---|---|---|
-| Dia | 21/12/2026 | 14/12/2026 |
-| Declaração original | Entrada 08:00 | Entrada 08:00 |
-| Nota original | 139814 | 132915 |
-| Batida gravada | Saída 12:08 | Saída 12:08 |
-| Pergunta de intervalo | 75438 | 75400 |
-| Competência | 01/2027 | 12/2026 |
-| Entregue/trancada/guardada | Não/Não/Não | Não/Não/Não |
-| DiaPago motor | 248 min | 248 min |
-| DiaPago oráculo | 0 min | 248 min |
-| Fechamento | Aberto, 4,13 / 0,00 / 1 | Aberto, 109,73 / 0,00 / 0 |
-
-O formato das declarações originais vem do formulário de horário. (`app/chamados/services/declaracao_texto.py:448-455`)
-
-Ambas foram materializadas em 21/12 pelo ato de validação `val_perg_disp`, após `resp_pergunta_gravada`, pelo usuário 28. A trilha é compatível com **Aplicar e validar** uma proposta extraída incorretamente. O clique exato está [nao verificado]. (`app/chamados/services/declaracao_texto.py:736-749`, `app/chamados/services/validacao.py:853-923`, `app/chamados/services/materializacao.py:1753-1763`)
-
-As duas marcações formam pares de 248 minutos com suas respectivas entradas. A divergência motor/oráculo é de **248 minutos na primeira e zero na segunda**. O oráculo calcula sobre as batidas existentes. Para medir o efeito efetivo da correção no DiaPago e no fechamento, falta conhecer a saída verdadeira ou decidir pela retratação e recalcular cada competência por rubrica. (`app/ponto/services/fechamento.py:1262-1269,1518-1555`)
-
-**3. Caminho existente para o DP**
-
-- **Retirar a saída indevida:** pelo Espelho, `POST /ponto/batida/<id>/retratar/`, para os IDs 188125 e 188126. Exige permissão `regularizar_batida`, motivo cadastrado ativo e observação opcional. Retira a batida da apuração e dispara recálculo. (`app/ponto/urls.py:67`, `app/ponto/services/retratar_humano.py:159-191`, `app/ponto/registro_batida.py:399-409`)
-- **Corrigir para a saída verdadeira:** Regularização Externa, ação `corrigir`, informando ID da batida, data, motivo e hora real da saída. Exige confirmação do colaborador e atuação pela supervisão. Disputa aberta impede a materialização. Seu estado atual está [nao verificado]. (`app/chamados/views_regularizacao.py:78-136,192-235`, `app/chamados/services/regularizacao_ext.py:121-168`)
-
-A porta `corrigir_resposta` está impedida para ambas porque as perguntas já foram validadas. Pela sonda, nenhuma das competências está entregue, trancada ou guardada. (`app/chamados/services/acoes_disputa.py:345-359`)
-
-**4. Outro leitor precisa da cura?**
-
-Não. A busca no código encontrou uma única definição dessa expressão e um único consumidor direto de `extrair_hora`, em `propostas_do_chamado`. A troca central alcança a geração e a reaplicação das propostas. (`app/chamados/services/declaracao_texto.py:25-41,640,680-693`)
-
-## 28/12 07:37 · sessao 4a9218d13279 · - · - · origem=Ronald (tmux)
-
-- **Retratar as duas batidas:** pelo Espelho, `POST /ponto/batida/<id>/retratar/`, com permissão `regularizar_batida`, motivo cadastrado ativo e observação opcional. A batida sai da apuração e dispara recálculo, sem exigir substituta. `app/ponto/urls.py:67`, `app/ponto/views.py:3510-3519`, `app/ponto/services/retratar_humano.py:159-191`, `app/ponto/registro_batida.py:399-409`.
-- **Corrigir para uma saída real:** Regularização Externa, com motivo, `acao=corrigir`, respectivos IDs 188125 e 188126, datas 21/12 e 14/12 e horário real de saída. Exige confirmação do colaborador e atuação pela supervisão. Disputa aberta impede materialização [nao verificado]. `app/chamados/views_regularizacao.py:19-23,42-61,78-136,192-235`, `app/chamados/services/regularizacao_ext.py:121-168`.
-- **Corrigir resposta** exige hora correta e motivo, mas recusa perguntas já validadas, condição das duas perguntas na sonda. `app/chamados/services/acoes_disputa.py:345-359,402-418`. O horário real de saída permanece [nao verificado].
-
-## 28/12 07:36 · sessao a76f53f98aed · - · - · origem=Ronald (tmux)
-
-1. As notas 139814 e 132915 documentam ENTRADA às 08:00 nos dias 21 e 14/12, correspondendo ao formato produzido pelo formulário em `app/chamados/services/declaracao_texto.py:448-455`.
-
-2. O caminho compatível com a trilha é `aplicar_declaracao_texto`, que extrai a hora da nota, associa ao marco faltante, grava resposta e valida (`app/chamados/services/acoes_disputa.py:13-16`, `app/chamados/services/declaracao_texto.py:640-665,736-749`). A identificação do clique exato permanece [nao verificado]. A validação materializa a batida aprovada e associa a pergunta (`app/chamados/services/validacao.py:853-896`, `app/chamados/services/materializacao.py:1753-1763,1811-1819`).
-
-3. Pela sonda, ambas as saídas foram gravadas às 12:08, com entrada às 08:00, perfazendo 248 minutos. A 188125 pertence à competência 01/2027 e a 188126 à 12/2026. Ambas estão abertas, sem entrega, tranca ou guarda. A competência é determinada pelo dia do fato (`app/ponto/services/fechamento.py:2010-2017`).
-
-4. Na 188125, motor 248 minutos e oráculo zero, diferença de 248 minutos. Na 188126, ambos 248 minutos, diferença zero. A comparação entre versões não mede o efeito da correção, pois o oráculo usa as batidas atuais (`app/ponto/services/fechamento.py:1518-1555`). Faltam declaração verdadeira da saída ou decisão de retratação e recálculo contrafactual das rubricas para medir o efeito mensal. O fechamento soma períodos, órfãos e demais parcelas, arredondando as horas (`app/ponto/services/fechamento.py:1262-1269`).
-
-_7915 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7918 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
