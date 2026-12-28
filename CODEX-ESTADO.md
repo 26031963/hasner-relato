@@ -1,7 +1,388 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 21:28** · publicado em **27/12/2026 21:28** (UTC-3)
+> Ultima resposta processada: **27/12/2026 21:33** · publicado em **27/12/2026 21:33** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 21:33 · sessao 688dd8e08d36 · - · - · origem=Ronald (tmux)
+
+Conferência de leitura concluída, sem alteração de arquivos.
+
+- **Link:** utilizar a rota existente, sem contador, com retorno pelos filtros efetivos publicados nos parciais da Central e pelo envelope de navegação da casa. Preservar o envelope durante as trocas da lista. `app/chamados/urls.py:31`, `app/templates/chamados/partials/_lista_resumo.html:4`, `app/core/templatetags/nav_extras.py:60-103`, `app/chamados/views_resolver.py:118-121,196-200`.
+- **Conversa:** POST próprio, sob a guarda da Resolver, restrito ao chamado selecionado. O GET do modal Central marca todas as mensagens do colaborador, portanto não serve à Resolver. Existem também GETs que marcam pelo lado do colaborador na API e na porta individual. `app/chamados/views.py:985-996,1246-1255`, `app/api/views.py:960-1032`, `app/chamados/services/nota.py:126-133`.
+- **Telefone:** usar diretamente o telefone cadastrado, seguindo o link `tel:` da Central. Sem telefone, omitir o link. `app/colaboradores/models.py:339`, `app/templates/chamados/partials/_lista_chamados.html:57`.
+- **Avisos:** os sinais atuais cobrem os atos sobre perguntas, disputas, chamados e batidas. A nota tem tipo de aviso declarado, mas falta produtor nesta cópia. Acrescentar as portas da F5 ao reconhecimento de origem e cobrir as escritas em lote que não disparam sinais. `app/chamados/signals.py:413-489`, `app/chamados/models.py:5735`, `app/chamados/services/lista_resolver_lavrada.py:280-319`.
+- **Frescor:** reaproveitar a diferença devolvida pelo servidor e a reconciliação futura da F4. O escritor da tabela exige transação própria, portanto fica fora do clique. `app/templates/chamados/partials/_js_resolver.html:398-498,573-600`, `app/chamados/services/lista_resolver_lavrada.py:383-436`.
+
+Os resultados detalhados, referências aos testes e REDs correspondentes foram enviados à consolidação. Os blocos 3 e 4 da F4 permanecem [nao verificado]. [nao verificado]
+
+## 27/12 21:33 · sessao 14a6ad98230c · - · - · origem=Ronald (tmux)
+
+Validação em lote e validação integral da disputa têm guardas, universos e critérios distintos. Podem compartilhar o executor mecânico, conservando os leitores e as portas existentes (`app/chamados/views_cobrar.py:159-244,370-424`, `app/chamados/services/validacao.py:1212-1300`).
+
+O cuidado adicional é o par de intervalo. A porta pode validar automaticamente a irmã, mas sua trava estrutural não identifica alterações no conteúdo da resposta. A confirmação precisa abranger as duas respostas quando ambas forem atingidas pelo ato, com releitura sob trava e recusa explícita se o alcance confirmado mudou (`app/chamados/services/materializacao.py:198-255,2388-2443`, `app/chamados/services/validacao.py:662-710`).
+
+Os sete atos de Mais e suas permissões, ofertas, recusas, devolutivas, leitores e REDs foram enviados ao agente principal. Nenhum arquivo foi criado, editado ou apagado. Resultados de execução e comportamento futuro da F4 permanecem [nao verificado].
+
+## 27/12 21:33 · sessao 8e90e2f0f497 · ESMERIL-DA-FABRICA · verificador · origem=Code
+
+RESUMO: bloqueia 5 | fila 1 | commit 6beac8929e55caa924934395091ab3504aedbd94 | proximo: Ronald decidir o destino da obra | onde: bin/acorda.py:444
+
+### Os sete bloqueios anteriores
+
+1. **B19 — fechado na origem.** Releitura depois da exclusão dos escritores e da consulta à unidade, com fotografia da espera protegida. `bin/acorda.py:554-571; bin/rc_sem_colher.py:1028-1033`
+2. **B20 — fechado na origem.** A confirmação do PID agora é lida depois da sondagem da trava. `bin/acorda.py:627-634`
+3. **B18/B21 — cura parcial.** As listas independentes voltaram, mas consumo anteriormente confirmado pode voltar à lista. Bloqueio C abaixo. `bin/rc_sem_colher.py:482-486,1051-1068`
+4. **B22 — fechado na origem.** Recibo histórico válido permite publicar novo plano legado. `bin/rc_sem_colher.py:507-527`
+5. **B23 — fechado quanto à recusa 71.** Resta a impossibilidade de nova autorização após a divergência. Bloqueio D. `bin/acorda.py:470-471,536-542,579-581`
+6. **B24 — cura parcial.** O ERRO respondido tem teto. A ausência persistente de resposta escapa dele. Bloqueio A. `bin/acorda.py:434-442,558-591`
+7. **B25 — cura parcial.** Conserva a lease enquanto a unidade vive, mas pode conservá-la indefinidamente depois do término. Bloqueio B. `bin/acorda.py:444-451`
+
+### Cinco bloqueios da segunda volta
+
+- **A. GO sem resposta.** Relé publica INDEFINIDO, bloqueia em `readline` e conserva a trava. A recuperação encontra o lançador ocupado e pula o teto; o juiz continua calando o gatilho. B24 falharia com executor que permanece sem responder. `bin/acorda.py:434-442,558-591; bin/codex_admissao.py:286-301; bin/rc_sem_colher.py:515-523`
+- **B. Vaga presa.** Após RC, registro ilegível, estado derivado `divergencia` ou consulta systemd inconclusiva impedem para sempre a saída do laço, enquanto persistirem. Escritura incompleta tem produtor real. O titular aguarda EOF conservando a lease. Registro ilegível gera aviso global; divergência gera recibo; consulta inconclusiva gera apenas stderr. B25 falharia exigindo destino finito nesses três casos. `bin/acorda.py:362-379,444-451,528-530,558-574; bin/tentativa.py:32-41; bin/codex_admissao.py:301-306`
+- **C. Verde consumido reaparece.** Volta verde, sucessor confirmado, outra tentativa corrompe o registro, diagnóstico colhido por V6. `_volta_valida` invalida também o consumo histórico e o antigo `r.rc` volta à lista. B18+B13 falhariam exigindo que apenas o diagnóstico novo acordasse a sessão. `bin/rc_sem_colher.py:276-278,482-491,628-638; bin/tentativa.py:32-41`
+- **D. Nova autorização impossível após recusa.** B23 produz divergência 71 sem `resultado`. A sessão publica nova autorização para a mesma etapa. O despachante recusa pela reserva antiga sem resultado, enquanto o juiz considera o novo gatilho utilizável. B23 seguido de nova autorização falharia. `bin/acorda.py:536-542,579-581; bin/rc_sem_colher.py:515-523; bin/colher_rc.py:106-134`
+- **E. Vermelho pode perder a evidência na espera.** A volta publica vermelho; antes da consulta, o construtor publica outro `.rc` mais recente na mesma obra. O juiz escolhe somente o último, inclusive depois da marca V6 dele. B14 falharia exigindo a evidência da volta nesse ordenamento. `bin/acorda.py:612-622; bin/codex_pergunta.sh:869-880; bin/rc_sem_colher.py:276-278,628-638`
+
+### Demais perguntas
+
+- **Caso de origem:** nominalmente correto. C permite acordada pelo verde já consumido; E permite silêncio sobre o vermelho. `bin/tests/test_acorda.sh:996-1018`
+- **Uma vez só:** exclusão global, reserva durável e trava de abertura protegem contra duplicação na mesma autorização. Quedas recuperáveis cobertas; A e D deixam passos sem abertura. `bin/acorda.py:463-485,535-546,627-645`
+- **Registro ilegível:** legado independente e antecedente continuam despacháveis. Recibos registrados antes consumidos podem retornar; diagnóstico V6 é separado. `bin/acorda.py:665-680; bin/rc_sem_colher.py:373-378,482-491,1055-1064`
+- **Legados e travas:** caminho legado preservado, sujeito à vaga retida em B. A ordem inversa entre abertura e `lanca.lock` não demonstrou deadlock, pois a sondagem da abertura sob a trava global é não bloqueante. `bin/acorda.py:353-359,465-468,558,669-680`
+- **Proibidos:** diff restrito aos três arquivos de código e quatro selos. Cron existente, unidade transitória e juízes existentes. Wrapper, Stop, tentativa e suite fora das alterações. Acesso efetivo da construção à árvore viva [nao verificado]. `x_1_diff.patch; app/config/crons.py:363; bin/tentativa.py:154-162`
+
+### Selos e fila
+
+- B18, B19, B19_espera, B20, B21, B22, B23, B24 e B25 apresentam RED pelo motivo contratado. B21 substitui predicados de listas por dublês; B24 injeta ERRO respondido; B25 simula unidade que termina e responde à consulta. `x_8_red_por_caso.txt:1-9; bin/tests/test_acorda.sh:1504-1535,1582-1638`
+- Seis selos completos verdes e 28 defeitos plantados apanhados, conforme dado fornecido. `x_6_selos_na_vm.txt:1-6; x_7_defeitos.txt:26-53`
+- **Fila 1 — destino: selos.** Dependência da velocidade permanece em B13/B14_espera, B23 e B25, com cortes temporais e prazos reais. `bin/tests/test_acorda.sh:1304-1310,1426-1431,1575,1625`
+
+**Portão encerrado com bloqueio**, pelo princípio de regressão, entrega obrigatória incompleta e dúvida material. `CLAUDE.md:166-171`
+
+## 27/12 21:33 · sessao 7a03bd671f81 · CENTRAL-DE-ACAO-LISTA-F4 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar os REDs e plantar os mutantes | onde: app/chamados/tests/test_resolver_lavrado.py:63
+
+## Decisões implementadas
+
+| Decisão | Onde |
+|---|---|
+| D-1 | Adaptação da fotografia e reutilização dos filtros e contadores. `app/chamados/services/resolver_lavrado.py:102–169` |
+| D-2 | Identidade composta nos contados da lista e compatibilidade com a chave visual do calendário. `app/chamados/services/resolver.py:225,308–311` |
+| D-3, D-26 | Escolha da fonte na entrada da lista. A gaveta conserva `da_pessoa`. `app/chamados/views_resolver.py:263,328–341` |
+| D-4 | Disponibilidade e atualização dos recortes de HE pela autoridade existente. `app/chamados/services/resolver_lavrado.py:68–99` |
+| D-6, D-7 | União dos alcances pendentes e montagem global compartilhada, antes dos filtros. `app/chamados/services/resolver_lavrado.py:34–61,156–169` |
+| D-13 | Validade por pedido e transação `REPEATABLE READ, READ ONLY`. `app/chamados/services/resolver_lavrado.py:19–26,147–155`, `app/chamados/views_resolver.py:243–251` |
+| D-14 | Origem e geração no marco assinado. `app/chamados/views_resolver.py:86–107,265–284` |
+| D-16 | Recuperação da resposta composta e conferência do instante. `app/chamados/services/resolver_lavrado.py:127–145` |
+| D-27, D-28 | Horário integral, indicação de leitura viva, aviso de reinício e atualização parcial por seletor de ID. `app/templates/chamados/resolver.html:27–30`, `app/templates/chamados/partials/_js_resolver.html:155` |
+| D-29 | Exclusão da HE antes da contagem e retirada da pílula sem permissão. `app/chamados/services/resolver_lavrado.py:72–73`, `app/chamados/views_resolver.py:219–236` |
+| D-30 | Imports de `ponto` locais às funções. `app/chamados/services/resolver_lavrado.py:69,174` |
+
+## REDs escritos
+
+Falhas previstas na BASE por leitura estática. Execução e morte dos mutantes **[nao verificado]**.
+
+Todas as referências `T` abaixo correspondem a `app/chamados/tests/test_resolver_lavrado.py`.
+
+| RED | Asserção que deve cair na BASE | Teste | [nao verificado]
+|---|---|---|
+| 37 | Horário integral presente e fonte global não chamada | T:63 |
+| 38 | Igualdade dos recortes pela fonte preparada | T:76 |
+| 39 | Navegação e recuo com horário da geração preparada | T:94 |
+| 40 | Indicação de leitura viva em cada condição inválida | T:108 |
+| 41 | GPS e demais contadores da fonte viva | T:136 |
+| 42 | Retorno à primeira página quando a validade muda | T:153 |
+| 43 | Dois casos remanescentes após sobreposição | T:167 |
+| 44 | Caso transferido para Cobrar e contadores da união | T:181–188 |
+| 45 | Principal deslocado para a segunda página | T:433 |
+| 46 | Aviso falho seleciona leitura viva | T:190 |
+| 47 | Contadores vivos durante aviso falho | T:136 |
+| 48 | Aviso falho invalida o avanço anterior | T:153 |
+| 49 | Página pela geração confirmada durante publicação ocupada | T:317 |
+| 50 | GPS, contador e horário da mesma fotografia durante commit concorrente | T:350–361 | [nao verificado]
+| 51 | Reinício após mudança da geração | T:365–369 |
+| 52 | HE excluída dos casos, números e pílulas | T:198 |
+| 53 | Distinção entre retrato ausente e zero medido | T:212–229 |
+| 54 | Novo retrato aparece mantendo a origem preparada | T:218–223 |
+| 55 | Duas identidades HE nos contados | T:231 |
+| 56 | Resposta histórica coerente e tratamento do empate | T:371 |
+| 57 | Supervisor atual e espera avançando à meia-noite | T:248 |
+| 58 | Uma partição global e fechamento do alcance do destino | T:263 |
+| 59 | Sessão conserva leitura viva após falha das emissões e elimina marcador reconciliado | T:284 |
+| 60 | Lista antiga preparada e gaveta pela autoridade atual | T:308 |
+
+## Defeitos para plantar
+
+Fragmentos vigentes → mutantes propostos para certificação.
+
+**R** = `app/chamados/services/resolver_lavrado.py`  
+**V** = `app/chamados/views_resolver.py`  
+**S** = `app/chamados/services/resolver.py`
+
+| RED | Local e alteração literal |
+|---|---|
+| 37 | V:266 — `if dados is None:` → `if True:` |
+| 38 | V:216 — `vivos = dados['vivos']` → `vivos = resolver.do_quadro(dados['vivos'], lado, motivo)` |
+| 39 | V:284 — `vistas_ordenadas[-recuo:]` → `vistas_ordenadas[:recuo]` |
+| 40a | R:21 — `controle is None` → `False`, retirando também os acessos ao controle ausente nesse ramo |
+| 40b | R:21 — `controle.aviso_estado != 'controle_completo'` → `False` |
+| 40c | R:21 — `controle.versao_controle != lavra.VERSAO_LISTA` → `False` |
+| 40d | R:24 — `lavra._carimbo_valido(instante, agora)` → `instante is not None` |
+| 40e | R:24 — `agora - instante <= timedelta(minutes=25)` → `True` |
+| 40f | R:153 — `if not linhas or any(any(lavra._metadados_invalidos(l, agora)) for l in linhas):` → `if any(any(lavra._metadados_invalidos(l, agora)) for l in linhas):` |
+| 40g | R:153 — `any(any(lavra._metadados_invalidos(l, agora)) for l in linhas)` → `False` |
+| 41, 47 | V:216 — `vivos = dados['vivos']` → `vivos = resolver_lavrado._adaptar(list(resolver_lavrado.CasoResolverLavrado.objects.all()))` |
+| 42, 48, 51 | V:101 — `if filtro_anterior == busca and geracao_anterior == geracao:` → `if filtro_anterior == busca:` |
+| 43 | R:61 — `return [l for l in linhas if l.colaborador_id not in alcance] + atuais` → `return [l for l in linhas if l.colaborador_id not in alcance]` |
+| 44 | R:61 — `return [l for l in linhas if l.colaborador_id not in alcance] + atuais` → `return [l for l in linhas if l.colaborador_id not in alcance] + [l for l in atuais if l.lado == resolver.RESOLVER]` |
+| 45 | R:61 — `+ atuais` → `+ atuais[:50]`, conjuntamente deslocando a seleção do universo para antes da sobreposição, conforme M15 |
+| 46 | R:37 — `a.aviso_estado == 'falha'` → `False` |
+| 49 | R:149 — `geracao = _controle(agora)` → aquisição de `lavra.publicacao_exclusiva()` antes de `_controle(agora)`, devolvendo leitura viva quando ocupada |
+| 50 | V:250 — `'SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY'` → `'SET TRANSACTION ISOLATION LEVEL READ COMMITTED, READ ONLY'` | [nao verificado]
+| 52 | R:72–73 — `if he_central is None: return chamados` → `if he_central is None: return linhas` |
+| 53 | V:298 — `he_medicao, he_ausentes = _medicao_he(he_central, empresas, filtros, timezone.localdate(agora))` → `he_medicao, he_ausentes = ('medida' if any(c['motivo'] == resolver.MOTIVO_HE for c in dados['vivos']) else 'ausente'), []` |
+| 54 | R:91 — `if hora > geracao or (relavra is not None and relavra > geracao) or mudou_janela:` → `if False:` |
+| 55 | V:306 — `resolver.chave_contada(c)` → `c['chave']` |
+| 56 | R:137 — `DecisaoPergunta.composta(p, agora=max(linha.lista_lavrada_em, linha.resposta_em))` → `DecisaoPergunta.composta(p)` |
+| 57 | R:192 — `return resolver.apresentar_linhas(casos, agora=agora)` → `return resolver.apresentar_linhas(casos, agora=casos[0]['lavrada'].lista_lavrada_em)` |
+| 57, supervisor | S:271 — `donos = estrutura.donos_dos_postos({c['posto'].pk for c in casos if c['posto']})` → `donos = {}` |
+| 58 | R:50 — `for lote in lavra.fonte_lista_resolver(agora=agora, pessoas=alcance)` → `for pessoa in pessoas for lote in lavra.fonte_lista_resolver(agora=agora, pessoas={pessoa})` |
+| 59 | R:36 — `falhas = sessao.get('resolver_leitura_viva', {})` → `falhas = {}` |
+| 59, limpeza | R:58 — `sessao.pop('resolver_leitura_viva')` → `pass` |
+| 60 | V:340 — substituir a leitura de `resolver.da_pessoa` pelo recorte preparado da pessoa |
+
+## Apetite
+
+| Categoria | Linhas que entram | Teto |
+|---|---:|---:|
+| Produção | 292 | 380 |
+| Testes | 450 | 450 | [nao verificado]
+
+Contagem dos sete arquivos alterados, por `git diff --numstat` e contagem integral dos dois arquivos novos. Referências principais em `app/chamados/services/resolver_lavrado.py:1–192` e `app/chamados/tests/test_resolver_lavrado.py:1–447`.
+
+## Saldos para certificação
+
+- A sobreposição utiliza uma montagem canônica global compartilhada, com fechamento de alcances individuais. Seu custo para uma, cinco e vinte pessoas permanece **[nao verificado]**. `app/chamados/services/resolver_lavrado.py:44–51`
+- A compatibilidade do token da gaveta conserva a chave antiga para HE de identidade visual singular. As colisões recebem chaves compostas. `app/chamados/services/resolver.py:308–311`
+- Os mutantes de paginação antecipada do RED 45 e mudança de leitor da gaveta do RED 60 precisam de confirmação experimental da mordida. **[nao verificado]**
+- AST dos cinco Python alterados e `git diff --check` passaram. Execução dos REDs, concorrência PostgreSQL, smoke de clique nas duas cascas, suíte e tempos de produção **[nao verificado]**. [nao verificado]
+
+**LEI-AKITA:** origem=app/chamados/views_resolver.py:243, testemunha=app/chamados/services/lista_resolver_lavrada.py:121 e app/chamados/services/resolver.py:141, RED=37–60, quem-mais-le=app/chamados/views_resolver.py:328 e app/core/context_processors.py:59, juizes novos=0, padrao=Single Source of Truth.
+
+## 27/12 21:33 · sessao 30bf00fbeb53 · CENTRAL-DE-ACAO-LISTA-F3 · leitura · origem=Code
+
+RESUMO: achado | cabe no teto: nao | proximo: Ronald decidir o saldo da volta | onde: app/ponto/portas/celula.py:1753
+
+## 1. Censo das quedas
+
+**Ponto — 194 quedas.** A distribuição de x_6 é 120 erros, 59 falhas da catraca do relógio, sete falhas dos contratos SQL e oito falhas do OS6. Os três últimos grupos correspondem aos testes abaixo. [nao verificado]
+
+| Grupo de erros | Quantidade | Causa |
+|---|---:|---|
+| Cadastro futuro, sem banco e variantes C3, C3 folgas, C4, C5, C5b, C5d, C5e | 81 | Dublê sem os avisos importados em `app/ponto/portas/celula.py:405,809,1603,1688,1753`. |
+| Juiz único eventos | 17 | Mesmo problema em anotar e apagar batidas. `app/ponto/registro_batida.py:388,461`. |
+| Justificativas C10, C13 e C14 | 10 | Módulo sintético sem o aviso da vinculação. `app/chamados/services/vinculos.py:90-91`. |
+| E4b C5 | 8 | Imports novos no nascimento do chamado e nas portas da célula. `app/chamados/signals.py:215`, `app/ponto/portas/celula.py:405,1753`. |
+| Razão sobra | 2 | Imports novos na geração e anotação. `app/ponto/portas/celula.py:1688`, `app/ponto/registro_batida.py:388`. |
+| Reversão exportada | 2 | Aviso e atributos ausentes na montagem sintética. `app/ponto/portas/celula.py:1603-1604`, `app/ponto/tests/test_reverter_exportada_sem_banco.py:500-521`. |
+
+Os imports ausentes são defeitos dos dublês durante os testes e defeitos de integração do produto perante a trava do pouso. O rastro individual dos casos posteriores ao corte de x_7, assim como os números 118 e 13 atribuídos às exceções, está [nao verificado]. [nao verificado]
+
+**As 59 falhas da catraca são defeito do produto.** Foram acrescentadas três leituras de relógio nos interiores de `regenerar_celulas_vinculo`, `gerar_celulas_periodo` e `salvar_e_emitir`. Todos os mutantes consultam o censo integral e encontram também essas violações. `app/ponto/portas/celula.py:406,1730,1814`, `app/ponto/tests/test_cadastro_futuro_c5e.py:373-386,586-605,624-649`.
+
+**Os sete contratos SQL** são os quatro cenários de batida com furos, gravação de estado, gate da premissa e fronteira da transição. O custo do aviso já tem cobrança própria de INSERT, SAVEPOINT e RELEASE. Os deltas individuais e a atribuição integral dos excessos estão [nao verificado]. `app/ponto/tests/test_selo_chokepoint_escrita.py:343-354,389-405,435-440,468-472,509-552,587-595`.
+
+**Chamados — as 12 quedas de x_6.**
+
+| Queda | Diagnóstico |
+|---|---|
+| `test_C11_reuso_acorda_origem_depois_do_save_no_trecho_real` | **Teste e produto.** A montagem deixa escapar uma consulta ao ORM real. A nova consulta também contraria a captura anterior em memória, sob trava, que o teste protege. `app/chamados/tests/test_e4_expand.py:387-411`, `app/chamados/models.py:3654-3658`, `app/chamados/services/fio.py:1256`. |
+| `test_RED_reapontar_ignora_validacao_da_concorrente_posterior_ao_corte` | **Teste.** Falta o aviso no módulo sintético e a fotografia do alcance anterior. `app/chamados/tests/test_os6_relogio_memoria.py:339-363`, `app/chamados/services/fio.py:1251-1263`. |
+| `test_RED_s2_lavra_o_slot_da_resposta_anterior_no_corte` | **Teste.** Falta `veredito_lavrado` na pergunta compartilhada. `app/chamados/tests/duble_pergunta.py:45-50`, `app/chamados/veredito_lavrado.py:290`. |
+| `test_custo_do_evento_no_recompute_e_2_queries_e_so_quando_fecha` | O delta 5 em vez de 2 é explicado pelos três SQL do aviso. **Teste com orçamento anterior à obra.** Deve conservar a cobrança dos dois SQL originais e cobrar os três novos separadamente. `app/chamados/tests/test_c20_juiz3_outbox.py:179-194`, `app/chamados/services/lista_resolver_lavrada.py:380-389`. |
+| `test_custo_do_evento_queries_e_tempo` | **Regressão de custo do produto.** 340 contra 300. O caminho da religação ganhou avisos. A decomposição dos 40 SQL está [nao verificado]. `app/chamados/tests/test_e2_celula_regenerada_reavalia.py:236-257`, `app/chamados/rejuncao.py:98-108`, `app/chamados/services/vinculos.py:95-106`. |
+| `test_MORDE_sem_o_atomic_proprio`, P3 e P4 (2) | **Teste.** O atomic interno de `salvar_costura` mascara a retirada do atomic exterior. Ajustar os positivos e mutantes para conservar a cobrança da transação exterior. `app/chamados/services/fio.py:1255,1335,1493`, `app/chamados/tests/test_e1_v15g_portas.py:119,123,194,200`. |
+| `test_nenhuma_funcao_de_modulo_nova` | **Produto.** Três escritores novos nasceram em models, contrariando o contrato. `app/chamados/models.py:1887-1909`, `app/chamados/tests/test_contract_deus_objeto.py:19-28`. |
+| `test_RED_zero_escrita_antes_da_trava_na_disputa` | **Produto.** Três blocos atômicos fazem save sem adquirir a trava da ordem. `app/chamados/models.py:2471-2472,2641-2642,2660-2661`, `app/chamados/tests/test_e1_v9.py:532-538`. |
+| `test_contagem_dos_asserts_igual_ao_main` | **Teste.** Quatro cobranças de aviso foram acrescentadas. Atualizar a igualdade de 72 para 76 conserva o selo. `app/chamados/tests/test_e4c_f5_duble_conforme.py:34,88-98`, `app/chamados/tests/test_e4b_c4v7_memoria.py:443,518-524`. |
+| `test_porta_do_lote_repassa_os_campos_ao_update` | **Teste.** O UPDATE conserva `**outros`, mas seu resultado agora passa pela variável `n` antes do retorno. `app/chamados/models.py:4142-4151`, `app/chamados/tests/test_e4c_f5_selo_par_ato_coluna.py:859-871`. |
+| `test_C11_reversao_emite_dentro_do_atomic_do_DNA` | **Teste.** Mudou o argumento da chamada, conforme item 3. `app/chamados/tests/test_e4_expand.py:335-344`. |
+
+**Escala — duas quedas.**
+
+- `test_RED_L3_calendario_sem_foto_confirma_e_grava_pela_edicao`: dublê sem aviso, mesma família do cadastro futuro. `app/escala/tests/test_escala_nao_descreve_c5_sem_banco.py:50,181`, `app/ponto/portas/celula.py:405`. Exceção individual [nao verificado].
+- `test_o_censo_e_a_lista_congelada_nos_dois_sentidos`: defeito de produto. O alcance do aviso reproduziu o predicado SQL de vigência. Deve recorrer à autoridade existente, preservando o alcance conservador das pessoas afetadas. `app/chamados/services/lista_resolver_lavrada.py:431-437`, `app/escala/alimentacao.py:227-237`, `app/escala/tests/test_contract_juiz_escala.py:370-381`.
+
+**BASE 952cabf7b:** a cópia não contém metadados Git acessíveis. Nenhuma queda efetivamente reproduzida na BASE [nao verificado]. As causas dependentes dos novos avisos estão identificadas acima. Queda comprovadamente alheia à obra [nao verificado].
+
+## 2. Os oito OS6 — defeito mais grave
+
+1. O teste substitui `chamados.models` por um objeto sem `avisar_resolver`. `app/ponto/tests/test_os6_turno_aberto_saida.py:473-476`.
+2. A gravação da saída dispara `_nucleo_post_save_batida`, que chama o recompute. `app/ponto/tests/test_os6_turno_aberto_saida.py:367-373`, `app/ponto/signals.py:19-48`.
+3. O recompute detecta o turno que fechou e tenta emitir seu evento no mesmo atomic. `app/ponto/nucleo.py:61-70,90-97`.
+4. O **ImportError** acontece antes do INSERT do EventoCelula. O import é incondicional, inclusive com `avisar=False`. `app/ponto/portas/celula.py:1753-1758`.
+5. `_recompute_around` captura a exceção, registra `_log.exception` e deixa prosseguir a gravação da batida. A cobrança de `[(12, dia)]` encontra `[]`. `app/ponto/signals.py:19-33`, `app/ponto/tests/test_os6_turno_aberto_saida.py:569`.
+
+A exceção efetivamente registrada em cada um dos oito testes está [nao verificado]. O percurso acima demonstra a falha determinística do ambiente montado. [nao verificado]
+
+**Há também percurso real de produto.** Na janela de pouso, o arquivo novo pode pedir o símbolo ao módulo antigo ainda em memória. A transação do recompute é desfeita, levando consigo o fato da célula, enquanto a batida prossegue. É precisamente a família de incidente documentada pela trava. `bin/import_tardio_contra_o_ar.py:3-17`, `app/ponto/nucleo.py:61-70`, `app/ponto/signals.py:19-33`.
+
+Ocorrência efetiva desta perda em produção [nao verificado].
+
+As falhas ordinárias dos INSERTs do aviso têm savepoints próprios e registro de causa. O defeito acima ocorre antes dessa proteção. `app/chamados/services/lista_resolver_lavrada.py:375-402`.
+
+## 3. C11 — ordem dentro da transação
+
+A reversão conserva a ordem requerida: UPDATE condicional do DNA, aviso 3 e emissão do EventoCelula sem duplicar o aviso. Tudo dentro do mesmo atomic. `app/ponto/portas/celula.py:1584-1605`.
+
+O teste procura literalmente `emitir_evento_celula(cel)` entre as expressões desse bloco. Proponho duas linhas de teste, cobrando a sequência aviso/evento com `avisar=False` e a precedência do UPDATE. Mutantes que retirem, antecipem ou movam o evento para fora do atomic devem cair. `app/chamados/tests/test_e4_expand.py:335-344`.
+
+## 4. Conta das duas curas
+
+**(a) Ensinar os dublês existentes.**
+
+- Uma linha em `duble_pergunta.py` resolve o campo `veredito_lavrado` para as perguntas compartilhadas. `app/chamados/tests/duble_pergunta.py:45-50`.
+- Os nomes importados tardiamente exigem cerca de oito linhas nos ambientes do ponto e escala. Existem montagens e substituições independentes de `sys.modules`. `app/ponto/tests/test_cadastro_futuro_sem_banco.py:393,464`, `app/ponto/tests/test_juiz_unico_eventos.py:135`, `app/ponto/tests/test_e4b_c5_sem_banco.py:102`, `app/escala/tests/test_escala_nao_descreve_c5_sem_banco.py:50`.
+- Mais quatro ou cinco linhas para completar os objetos sintéticos. `app/ponto/tests/test_justificativa_entrada_c13.py:63-75`, `app/ponto/tests/test_justificativa_celula_c14.py:16-19`, `app/ponto/tests/test_e4b_c5_sem_banco.py:1005-1007`, `app/ponto/tests/test_reverter_exportada_sem_banco.py:500-502`.
+
+**Conta proposta: 0 produto / 12–13 teste**, somente nesses ambientes. Com OS6, reaponte histórico, dublê da pergunta e C11, chega a 20–21 linhas de teste, excedendo o saldo em 8–9, ainda com outros vermelhos pendentes. A trava do pouso também permanece. `bin/import_tardio_contra_o_ar.py:168-203`.
+
+**(b) Serviço próprio dos avisos, com transporte síncrono.**
+
+Mover os três emissores para serviço independente e ligar o escritor real no carregamento de `chamados.signals`, pelo `ready` existente. Os chamadores importam a porta no topo. O sinal explícito conserva também os atos em lote. `app/chamados/apps.py:8-10`, `app/chamados/models.py:1887-1909`, `app/ponto/portas/celula.py:2122-2125`.
+
+Conta proposta de produto:
+
+| Alteração | Inclusões |
+|---|---:|
+| Serviço com emissores e sinal | até 29 |
+| Imports de topo nos 11 chamadores e models | 12 |
+| Imports mistos que conservam nomes antigos | 3 |
+| Chamada `_modelos.avisar_pergunta_resolver` | 1 |
+| Ligação síncrona ao escritor existente | 5 |
+| Três ajustes de carimbo de aviso | 3 |
+| **Subtotal** | **53/62** |
+
+Referências: `app/chamados/models.py:1887-1909`, `app/chamados/services/fio.py:1251,2012`, `app/chamados/signals.py:135,215,294`, `app/ponto/portas/celula.py:406,1730,1814`. Conta da edição construída [nao verificado].
+
+Essa rota cura também o contrato Deus-objeto e os imports tardios. Os executores AST precisam receber os nomes novos explicitamente, pois omitem imports de topo. Duas inclusões nos pontos compartilhados de montagem, mais o import de `Mock`, atenderiam vários ambientes. `app/chamados/tests/e4_apoio.py:8-19,23-39`.
+
+**Saldo insuficiente para a cura inteira:** mesmo com essa economia, a proposta abaixo consome 12 linhas de teste. Restariam pelo menos outras 16 na estimativa desta rota, além da solução integral do custo SQL e das três travas. Total efetivo [nao verificado]. [nao verificado]
+
+## 5. PEDIDO PARCIAL — condicionado ao corte do Ronald
+
+PAPEL: construir
+
+OBRA: CENTRAL-DE-ACAO-LISTA-F3, bloco 2 de 4, mesma volta.
+
+APETITE: uma passada, até 53 linhas de produto e 12 de teste, contando as que entram. A conclusão integral permanece bloqueada pelas pendências acima. [nao verificado] [nao verificado]
+
+BASE: @H@. COPIA: @W@ (HEAD = BASE, limpa)
+
+CASO-DE-ORIGEM: saída fecha turno, grava o fato da célula e avisa a tabela pronta dentro da transação. `app/ponto/nucleo.py:61-70`.
+
+ARQUIVOS: produto, `chamados/models.py`, `chamados/signals.py`, `chamados/veredito_lavrado.py`, `chamados/services/{avisos_resolver,fio,relavra_via,arquivo,validacao,vinculos,contexto,texto}.py`, `ponto/portas/celula.py`, `ponto/registro_batida.py`, todos sob `app/`. Testes, exclusivamente os de D-3 a D-9.
+
+leitores:
+- `app/ponto/nucleo.py:61-97` — fato do turno fechado.
+- `app/chamados/tests/test_e4_expand.py:335-344` — atomic do DNA.
+- `bin/import_tardio_contra_o_ar.py:64-82,168-203` — imports contra o ar.
+
+escritores:
+- `app/chamados/models.py:1887-1909` — emissores a transferir.
+- `app/chamados/services/lista_resolver_lavrada.py:370-402` — escritor único do aviso.
+- `app/ponto/portas/celula.py:1753-1758` — emissão do fato.
+
+decisoes:
+- D-1. Transferir os emissores e ligar síncronamente o escritor existente, preservando escopo, instante, UUID, atomicidade e registro de falhas. `app/chamados/models.py:1887-1909`, `app/chamados/services/lista_resolver_lavrada.py:370-402`.
+- D-2. Conservar a autoridade do relógio. Usar carimbo já disponível ou o instante próprio da emissão do aviso. `app/ponto/portas/celula.py:406,1730,1814,2082-2085`.
+- D-3. Completar os ambientes AST compartilhados com os três avisos, respeitando dublês explícitos — 3 linhas. `app/chamados/tests/e4_apoio.py:8-39`.
+- D-4. Completar o ambiente importado do juiz único — 1 linha. `app/ponto/tests/test_juiz_unico_eventos.py:122-151`.
+- D-5. Completar célula e ambiente da reversão — 2 linhas. `app/ponto/tests/test_reverter_exportada_sem_banco.py:500-525`.
+- D-6. Completar o veredito no dublê compartilhado e a leitura do alcance anterior no OS6 — 2 linhas. `app/chamados/tests/duble_pergunta.py:45-50`, `app/ponto/tests/test_os6_turno_aberto_saida.py:225`.
+- D-7. Completar o instante do evento sintético — 1 linha. `app/ponto/tests/test_e4b_c5_sem_banco.py:1005-1007`.
+- D-8. Ajustar o endereço do patch que isola as chaves explícitas — 1 linha. `app/chamados/tests/test_avisos_resolver.py:33`.
+- D-9. Cobrar a ordem UPDATE, aviso, evento no atomic da reversão — 2 linhas. `app/chamados/tests/test_e4_expand.py:335-344`.
+
+RED:
+- Os oito OS6 devem recuperar o fato 12 e conservar a cobrança de zero engolidos. `app/ponto/tests/test_os6_turno_aberto_saida.py:103-124,569,666-668`.
+- Falha do INSERT do aviso conserva o fato e registra a causa. `app/chamados/tests/test_avisos_resolver.py:70-130`.
+- Retirar o evento ou deslocá-lo para fora do atomic derruba C11. `app/chamados/tests/test_e4_expand.py:335-344`.
+
+perguntas de lei: 0
+
+PROIBIDO: py_compile, criar `__pycache__`, `except` que engula erro, afrouxar ou pular teste, retirar cobrança, mexer nos selos C12, subir teto do relógio, rodar suite ou migrate, commit. [nao verificado]
+
+ENTREGA: conta das inclusões, mutantes literais, pendências individualizadas e código guardado. O reaponte histórico, C11 reuso, contagem de asserts, selo par ato/coluna, P3/P4, custos SQL, cobertura de escala e travas da disputa ficam fora deste pedido parcial, conforme referências do censo. A leitura do verificador só abre depois de resolvidas as pendências e comprovados os vizinhos verdes [nao verificado].
+
+## 27/12 21:30 · sessao 7f1ccb61043f · - · - · origem=Ronald (tmux)
+
+- **120 erros em ponto**, agrupados: cadastro futuro sem banco 26, C3 8, C3 folgas 6, C4 10, C5 12, C5b 12, C5d 5, C5e 2; juiz único eventos 17; C10 2, C13 5, C14 3; E4b C5 8; razão sobra 2; reversão exportada 2. Os rastros individuais depois do corte de x7 são [nao verificado].
+- **74 falhas**: 59 da catraca de relógio, sete dos tetos SQL e oito OS6. As 59 compartilham o censo integral, inclusive durante mutantes de um único arquivo. `app/ponto/tests/test_cadastro_futuro_c5e.py:586-605,624-649`.
+- **Relógio, produto:** três novas leituras nos interiores anteriormente congelados. `app/ponto/portas/celula.py:406,1730,1814`. A última pode usar `cel.insumos_em`, gravado por `carimbar`: `:2082-2085`. O restante exige preservar a injeção do relógio e o carimbo do aviso.
+- **Escala, produto:** duplicação da forma ORM da vigência em `app/chamados/services/lista_resolver_lavrada.py:432`, detectada por `app/core/censo_pergunta2.py:63-99`. O juiz `app/escala/alimentacao.py:227-237` também exclui vínculo inativo sem fim, diferença a preservar conscientemente no alcance conservador.
+- **Sete tetos SQL:** `app/ponto/tests/test_selo_chokepoint_escrita.py:435-440,468-472,509-552,587-595`. Já existe cobrança explícita das três consultas adicionais do aviso `:389-405`. Seus deltas individuais [nao verificado].
+- **Dublês:** mínimo estático proposto de oito linhas para nomes dos avisos, quatro ou cinco para atributos e relógio, antes dos demais reparos. `app/ponto/tests/test_cadastro_futuro_sem_banco.py:393,464`, `app/escala/tests/test_escala_nao_descreve_c5_sem_banco.py:50`, `app/ponto/tests/test_juiz_unico_eventos.py:135`, `app/ponto/tests/test_e4b_c5_sem_banco.py:102,1005`, `app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:80,276`, `app/ponto/tests/test_justificativa_entrada_c13.py:63-75`, `app/ponto/tests/test_justificativa_celula_c14.py:16-19`, `app/ponto/tests/test_reverter_exportada_sem_banco.py:500-521`. Os auxiliares `app/chamados/tests/duble_pergunta.py:11-15,40-46` e `app/chamados/tests/e4_apoio.py:14-39,51-77` não compartilham a instalação dos módulos falsos.
+- **Produto, opção b:** aproximadamente 39 linhas físicas só para transferência das funções e importações, antes das demais curas. Os extratores AST não executam importações de topo. Sinal real de gravação pode eliminar dependência dos dublês, mas não cobre sozinho `bulk_update` ou todos os dias de reavaliação. `app/ponto/portas/celula.py:405-421,2124`, `app/chamados/tests/e4_apoio.py:14-39`. A trava também reprova módulo local novo em import tardio. `bin/import_tardio_contra_o_ar.py:64-82,168-199`.
+- A BASE não está disponível em Git nesta cópia. Quedas efetivas nela [nao verificado]. Nenhuma execução de testes nem escrita de arquivos realizada. [nao verificado] [nao verificado]
+
+## 27/12 21:30 · sessao 7b12cc3c1972 · - · - · origem=Ronald (tmux)
+
+- **Deus-objeto:** defeito do produto. Os três emissores novos violam a casa do escritor definida no teste. Movê-los para serviço, preservando reexportações necessárias. `app/chamados/models.py:1887-1909`, `app/chamados/tests/test_contract_deus_objeto.py:19-28`.
+- **Censo escala:** defeito do produto. A janela de vigência foi reproduzida. Substituir por `q_vinculo_cobre_a_data(dia)`, com import no topo, duas linhas de produto. `app/chamados/services/lista_resolver_lavrada.py:431-433`, `app/escala/alimentacao.py:227-237`, `app/core/censo_pergunta2.py:64-96`, `app/escala/tests/test_contract_juiz_escala.py:370-380`.
+- **C11 reversão:** defeito do teste. O evento permanece no atomic do UPDATE do DNA, depois do aviso 3. Uma linha de teste compara a sequência dos dois calls, incluindo `avisar=False`. `app/ponto/portas/celula.py:1584-1605`, `app/chamados/tests/test_e4_expand.py:335-344`.
+- **C11 reuso:** o teste compila a porta real, mas não instala o seu `self.modules`, por isso o SELECT chega ao ORM real. A consulta é também desnecessária no produto: antes da mutação já existe a fotografia em memória da pergunta, sob trava. Preservar o contrato original sem consulta, capturando o alcance anterior antes de alterar a pergunta. `app/chamados/tests/test_e4_expand.py:387-411`, `app/chamados/models.py:3654-3658,3701-3702`, `app/chamados/services/fio.py:1248-1263`. Os outros três chamadores podem capturar o alcance antes da mutação. `app/chamados/services/fio.py:1346,1500`, `app/chamados/rejuncao.py:151-153`.
+- **Dois mutantes de atomic:** defeito da medição. O helper `salvar_costura` acrescenta uma profundidade, inclusive com `savepoint=False`. Os dois atomic exteriores continuam presentes. Quatro linhas de teste para comparar `x > ent + 1` nos positivos e mutantes, conservando o número de saves. `app/chamados/services/fio.py:1255,1335,1493,1999`, `app/chamados/tests/test_e1_v15g_portas.py:119,123,194,200`.
+- **Travas:** defeito do produto. Três métodos de Disputa agora salvam dentro de atomic sem adquirir a trava da ordem antes da escrita. Corrigir a ordem e avaliar a releitura sob trava. `app/chamados/models.py:2471-2472,2641-2642,2660-2661,3274-3284`, `app/chamados/tests/test_e1_v7_catracas.py:353-384`, `app/chamados/tests/test_e1_v9.py:532-538`.
+- **Custo recompute:** aviso acrescenta INSERT, SAVEPOINT e RELEASE, explicando o delta 5 em lugar de 2. Cobrar os dois antigos e os três adicionais, inclusive um único INSERT de aviso. `app/ponto/portas/celula.py:1754-1759`, `app/chamados/services/lista_resolver_lavrada.py:380-389`, `app/chamados/tests/test_c20_juiz3_outbox.py:179-194`.
+- **Custo E2:** o callback religa cada chamado vivo, cuja porta passou a emitir aviso. O excesso medido é 40 consultas. Quantidade efetiva de INSERTs e decomposição do excesso [nao verificado]. Preservar o teto original das operações de negócio e cobrar separadamente os avisos, sem simplesmente aumentar 15 para 17. `app/ponto/portas/celula.py:644-659`, `app/chamados/rejuncao.py:98-108`, `app/chamados/services/vinculos.py:95-106`, `app/chamados/tests/test_e2_celula_regenerada_reavalia.py:221-257`.
+- **Contagem de asserts:** uma linha de teste, 72 → 76, conservando a igualdade e o mutante de retirada de assert. Os quatro asserts adicionais tratam dos avisos. `app/chamados/tests/test_e4c_f5_duble_conforme.py:34,88-98`, `app/chamados/tests/test_e4b_c4v7_memoria.py:443,518-524`.
+
+A mudança do caminho dos avisos deve considerar que os executores AST isolados não carregam imports de topo e que um emissor real tentaria consultar o banco durante esses testes. `app/chamados/tests/e4_apoio.py:7-19`. O teste das chaves explicitamente emitidas também usa patch no caminho antigo. `app/chamados/tests/test_avisos_resolver.py:33`. A trava acusa inclusive import tardio de módulo novo. `bin/import_tardio_contra_o_ar.py:168-203`.
+
+Comparação com a BASE indisponível na cópia sem metadados Git. Quedas efetivas na BASE [nao verificado].
+
+## 27/12 21:30 · sessao c34736911f5c · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 9 | proximo: registrar as respostas e seguir as tres obras nas respectivas vezes | onde: CLAUDE.md:189 [nao verificado]
+ITENS: (1) verde — HAIKU | (2) verde — FOLHA | (3) verde — CENTRAL. Fundamento: CLAUDE.md:29 e CLAUDE.md:193. [nao verificado]
+
+**DIVERGENCIA**
+
+Nenhuma no texto do aval fornecido, consideradas suas emendas expressas (x_1_aval.txt:5-8).
+
+**OBSERVACAO**
+
+1. HAIKU: a emenda resolve a indisponibilidade do diário, que reside na mensageria e opera em best-effort. A medida aceita respeita o limite anterior de 3 s. (mensageria/nucleo/diario.py:128-147; app/docs/CORTES.md:2899).
+2. FOLHA: o juiz existente é `frescor_dos_retratos`. Ele já fornece o rótulo, a hora da foto e a comparação com o fechamento. A frase complementar cabe na apresentação. (app/folha/retrato_folha.py:1620-1680).
+3. FOLHA: preservar a condição visual anterior de Reabrir. A tela esconde o botão em período trancado, embora a porta aceite o ato. (app/templates/ponto/_fech_linha.html:61; app/ponto/views.py:1474).
+4. CENTRAL, linha 2: **não amplia permissões**. Quem abre a Resolver já satisfaz `_is_gestor`, exigido pela Central, além de `ver_saude_sistema`. A Central hoje marca todas as mensagens daquele colaborador. A nova ação restringe ao chamado escolhido, com `lado='dp'` e `autor_tipo='colaborador'`. (app/chamados/views_resolver.py:40; app/chamados/views.py:975-982; app/chamados/services/nota.py:126).
+5. CENTRAL, linha 1: existem o seletor `_disputa_do_chamado`, que delega a `disputas_do_chamado_em_lote`, e a porta `validar_inline`, que chama `acao_validar_pergunta` e exige `gerir_chamados` e área. O alcance é a disputa aberta eleita, inclusive por chamado-destino. (app/chamados/services/fio.py:121,165; app/chamados/views_cobrar.py:159-244).
+6. CENTRAL, linha 1: o contrato deve aproveitar `resposta_vista`, conferida sob trava na validação individual. A prévia deve contemplar também a irmã que a porta possa validar atomicamente, preservando o par. (app/chamados/services/fio.py:1009; app/chamados/services/validacao.py:659-706).
+7. CENTRAL: os dez destinos correspondem à parada fornecida. O telefone já é opcional no cadastro e condiciona o atalho da Central. Os dois lotes informados satisfazem a condição de Regularizar batidas. (x_2_as_tres_paradas.txt:3; app/colaboradores/models.py:339; app/templates/chamados/partials/_lista_chamados.html:57; app/docs/CORTES.md:2936).
+8. DINHEIRO: o aval não autoriza alteração de competência exportada, escala, vínculo ou tabela nova. Os atos posteriores do administrador conservam suas portas existentes, inclusive o carimbo de aprovação em competência entregue. (x_1_aval.txt:8; CLAUDE.md:193; app/ponto/services/fechamento.py:1658-1699).
+9. RITO: compatível com dossiê, RED, teto, verificador, certificação da inteira, opus final e merge/deploy. (CLAUDE.md:277; .claude/skills/fila-e-dossie/SKILL.md:32-34; .claude/skills/suite-e-pistas/SKILL.md:14-23; .claude/skills/cura-e-selos/SKILL.md:39-55; app/docs/LEIS.md:135).
+
+**NAO VERIFICADO**
+
+Registro do TRES-RESPOSTAS-2712-2125 no CORTES, estado das paradas no RELATO, medições independentes de produção e resultados dos futuros testes. [nao verificado] [nao verificado]
+
+## 27/12 21:29 · sessao 5db540d34fd8 · - · - · origem=Ronald (tmux)
+
+- **Os oito OS6:** `chamados.models` sintético não fornece `avisar_resolver` (`app/ponto/tests/test_os6_turno_aberto_saida.py:473-476`). A gravação chama o receiver real, que executa o recompute (`app/ponto/signals.py:46-48`, `app/ponto/nucleo.py:61-70,90-97`). O import incondicional falha antes do INSERT de EventoCelula (`app/ponto/portas/celula.py:1753-1758`). `_recompute_around` absorve a exceção e registra `_log.exception` (`app/ponto/signals.py:19-33`). Os oito param na primeira cobrança de evento `[(12,dia)]` (`app/ponto/tests/test_os6_turno_aberto_saida.py:569`), antes da cobrança de zero engolidos (`:666-668`).
+
+- **Defeito real de produto:** a janela de implantação com disco novo e módulo antigo carregado reproduz o ImportError, conforme o caso histórico documentado em `bin/import_tardio_contra_o_ar.py:3-17`. Nesse percurso, o fechamento materializado e seu evento são desfeitos juntos, enquanto o receiver deixa a gravação da batida prosseguir. `app/ponto/nucleo.py:61-70`, `app/ponto/signals.py:19-33`. Ocorrência concreta nesta produção [nao verificado]. Falhas ordinárias dos INSERTs do aviso são tratadas com savepoints próprios e rastros (`app/chamados/services/lista_resolver_lavrada.py:375-402`).
+
+- **Outros defeitos de teste que aparecerão após corrigir o import:** falta a leitura `.values().get()` do estado anterior no dublê OS6 (`app/ponto/tests/test_os6_turno_aberto_saida.py:39-58,225`, `app/chamados/services/fio.py:1256`). Uma linha implementando o `values` no gerente sintético resolve essa ausência. Falta `veredito_lavrado` no dublê comum (`app/chamados/tests/duble_pergunta.py:45-50`), lido incondicionalmente em `app/chamados/veredito_lavrado.py:290`. Uma linha `campos.setdefault('veredito_lavrado', '')` antes do `return` atende vários casos e preserva valores explícitos. No reaponte histórico, também faltam `chamado_destino_id=None` e a fotografia explícita do resultado do `values().get()` (`app/chamados/tests/test_os6_relogio_memoria.py:339-350,363`). Duas linhas, além da solução do import.
+
+- **Selo par ato/coluna:** o UPDATE conserva `**outros`, mas passou a ser atribuído a `n` antes do aviso e do retorno. O teste exige pai AST `Return`. Ajustar para cobrar a atribuição ao resultado posteriormente retornado, mantendo a cobrança de todos os campos. Uma a duas linhas propostas. `app/chamados/models.py:4142-4151`, `app/chamados/tests/test_e4c_f5_selo_par_ato_coluna.py:861-871`.
+
+- **Relógio:** as 57 falhas da catraca têm causa comum nas leituras adicionais de relógio em `app/ponto/portas/celula.py:406,1730,1814`. O teste exige lista exata de violações, inclusive em cada mutante (`app/ponto/tests/test_cadastro_futuro_c5e.py:329-393,603-681`). São defeitos do produto perante a catraca. A cura deve receber o instante da borda ou aproveitar carimbo real pertinente, conservando o teto e as cobranças.
+
+- BASE 952cabf7b sem metadados Git acessíveis nesta cópia. Execução e comparação direta [nao verificado].
 
 ## 27/12 21:28 · sessao 3ae8308c8061 · HAIKU-OPERADOR-PERGUNTA · verificador · origem=Code
 
@@ -1401,457 +1782,4 @@ A resposta da porta deve alimentar os controles exibidos, usando `tem_acao` como
 
 [truncado em 20000 de 54694 caracteres]
 
-## 27/12 20:57 · sessao dc9b46d79115 · - · - · origem=Ronald (tmux)
-
-Confirmados 1, 2, 5 e 6.
-
-- **1 e 2:** aplicar prova negativa sob `lanca.lock`, sondando as travas pertinentes antes de reler registro/GO, incluindo após consulta de unidade inativa. Vinculação positiva durante execução permanece permitida. `bin/acorda.py:487,524-559,582-589,607-620`
-- **5:** distinguir revogação após GO de alteração estrutural do plano. Ler geração e pausa sob trava global, devolver explicitamente 71 pelo executor e pela CLI, recuperar `PID… RC 71` mesmo da geração anterior e publicar recusa pré-unidade com evidência, uma vez. Não fabricar resultado de tentativa. `bin/acorda.py:394-404,425-449,529-545,659-660; bin/codex_admissao.py:295-306`
-- **6:** primeira recusa efetiva inicia janela durável de 180 segundos. Reconsiderar dentro desse prazo com a mesma reserva. Vencida, publicar divergência com a causa comprovada e impedir novos GO automáticos. A referência legada é a janela de três passagens de recuperação, sem importar o vencimento de identidade para a volta. `bin/rc_sem_colher.py:76-86,158,394-410,473-485`
-
-Casos e alterações dos mutantes encaminhados ao orquestrador. Execução dos casos e contagem efetiva [nao verificado]. Nenhum arquivo criado, editado ou apagado.
-
-## 27/12 20:57 · sessao 2f7e37757833 · - · - · origem=Ronald (tmux)
-
-**B3 confirmado.** O erro global interrompe a ACORDA antes dos planos legados e o juiz antes das demais listas. A cura deve bloquear exclusivamente decisões dependentes do registro, preservar a avaliação dos recibos independentes e contabilizar o diagnóstico único na saída normal do juiz. A chave especial precisa poder ser colhida pela porta real, preservando o plano da volta. `bin/acorda.py:488-502,621-635; bin/rc_sem_colher.py:355-367,465-504,997-1052; bin/colher_rc.py:104-125`
-
-**B4 confirmado.** A pesquisa da reserva histórica intercepta `vai_consumir` antes da consulta à pendência nova. Separar a prova do fechamento registrado da intenção de despacho atual, permitindo o novo gatilho somente após validar o recibo histórico. Ajustar conjuntamente `consumiu`, `vai_consumir` e `colheu`, mantendo a exclusão por identidade da abertura original. `bin/rc_sem_colher.py:429-504; bin/acorda.py:507-518; bin/colher_rc.py:106-113`
-
-**Corrida adicional no juiz.** A trilha pode ser fotografada antes de gravar o resultado, enquanto a leitura posterior do registro e do recibo encontra o verde recém-publicado. O resultado ausente na fotografia faz o juiz acordar indevidamente. Colher uma fotografia coerente sob a trava compartilhada existente, incluindo o RELATO, sem adquirir novamente a trava nos chamadores que já a detêm. Reutilizar texto e mtime da fotografia do recibo. `bin/rc_sem_colher.py:337,355,258-272,450-457,990-1026; bin/acorda.py:566-577,607-620; bin/colher_rc.py:155-168`
-
-**Controles corretos.** A leitura de JSON das vagas ocorre sob a meta-trava e precede a sondagem das respectivas leases. RC, PROXIMO e recibos de aval usam texto e mtime do mesmo descritor. A colheita repete a preparação sob a trava exclusiva. `bin/rc_sem_colher.py:258-262,371-385,620-628,834-862; bin/colher_rc.py:149-168`
-
-**Testes.** Ampliar B18 com legado despachável, vermelho independente, aval, outras listas, colheita real do diagnóstico e recuperação integral do registro. Acrescentar caso de publicação real de plano novo após volta verde sem sucessor, com controle de recibo adulterado e abertura única. O mutante 18 exige reancoragem. O mutante 10 conserva a regra de integridade global. `bin/tests/test_acorda.sh:1169-1186; bin/tests/test_colher_rc.sh:606-631`
-
-Estimativa de 45–75 linhas novas e 12–25 retiradas no juiz, 4–15 novas na porta se necessário para a chave especial, 60–95 de testes [nao verificado]. [nao verificado]
-
-Nenhum arquivo foi criado, editado ou apagado. Uma janela de leitura de `bin/rc_sem_colher.py:559-702` ultrapassou o limite solicitado.
-
-## 27/12 20:57 · sessao c8ffffb7d3ef · - · - · origem=Ronald (tmux)
-
-**B7 confirmado como caminho condicional.** O cliente `systemd-run` executa em sessão própria e seu retorno é seguido pela leitura do registro. Sem fechamento, `tentativa.py` retorna 90. O titular colhe o executor, informa RC e aguarda EOF, que ocorre quando o relé termina. Nessa altura a vaga fica livre, mesmo que a unidade sobreviva. A sobrevivência efetiva na VM está [nao verificado]. `bin/tentativa.py:91-96,154-168; bin/codex_admissao.py:148-176,295-306; bin/acorda.py:406-430`.
-
-**Cura mínima:** conservar o relé e a lease depois do RC do lançador, reconciliando a tentativa exclusiva até provar término da unidade. Preservar o lock do lançador e liberar meta/global normalmente. Distinguir unidade viva, finalizada e consulta indisponível, com recuo entre consultas. Fechamento registrado determina o resultado, enquanto ausência ou estado terminal confirmado determina a liberação da vaga. `bin/acorda.py:302-327,347-368,406-430; bin/codex_admissao.py:166-176`.
-
-Manter o executor em `_abre_volta`, substituindo `execv` por supervisão do subprocesso, conserva também o lock de abertura e os descritores herdados. A espera no relé cobre inclusive a morte do executor enquanto o titular sobrevive. A proteção contra morte do próprio relé exigiria outro desenho, pois EOF manda matar o grupo executor. `bin/acorda.py:441-456; bin/codex_admissao.py:139-165,295-306`.
-
-**RED B03_cliente_morto:** dublê com unidade separada, matar apenas `systemd-run`, provar flock ocupado enquanto ela estiver viva e livre após término comprovado. Uma abertura e um fechamento. O mutante novo retira a espera pós-RC. A montagem existente mata somente a ACORDA. `bin/tests/test_acorda.sh:1226-1245,1299-1313,1347`.
-
-O ensaio concreto de VM isolado, enviado ao agente principal, usa cópia de `tentativa.py` em `/tmp`, porta fictícia `sleep 12`, unidade com identificação exclusiva, SIGKILL somente no cliente, consulta de estado e conferência do gancho, com teto externo de 45 segundos.
-
-O corte permite conservar a vaga por essa mecânica existente. Alterar `bin/tentativa.py` implica repetir seus casos na VM. `app/docs/CORTES.md:2239,2242-2245`. Nenhum ensaio executado e nenhum arquivo alterado nesta leitura.
-
-## 27/12 20:54 · sessao 2a6ac6f2be1f · - · - · origem=Ronald (tmux)
-
-Censo A1–A3 entregue ao agente principal, com as referências da árvore e as seguintes contagens:
-
-- 19 perguntas literais a `gerir_usuarios`, correspondentes a 37 sítios funcionais após expandir os dois helpers.
-- 33 direitos cadastrados, com 288 pares direito–linha em 279 linhas explícitas distintas. Há também consultas indiretas identificadas.
-- 55 linhas leitoras de `is_staff`, agrupadas por finalidade.
-- Dois templates consultam permissões RBAC diretamente para liberar ações.
-- `ver_escala` singular está ausente do catálogo de migrations.
-- A equivalência dos novos direitos deve nascer exclusivamente em `tem_acao`, preservando seu comportamento atual até a virada. `app/colaboradores/mixins.py:315-325`
-
-A relação individual das 27 contas e seus direitos efetivos está [nao verificado]. Nenhum arquivo alterado.
-
-## 27/12 20:54 · sessao c3cb646ce49f · - · - · origem=Ronald (tmux)
-
-### Censo complementar da chave
-
-| Porta | Hoje | Exigência e recusa |
-|---|---|---|
-| Alterar perfil de colaborador | `gerir_usuarios`; grava perfil e `is_staff`. `app/colaboradores/views.py:1727-1737`, `app/core/credenciais.py:126-145` | Somente superusuário, antes de ambas as gravações. |
-| Reset para CPF | `gerir_usuarios`. `app/colaboradores/views.py:1744-1754` | Preservar alvo comum; superusuário como alvo exige ator superusuário. |
-| Senha manual | `gerir_usuarios`. `app/colaboradores/views.py:1827-1846` | Mesma proteção por alvo, antes de senha e flag. |
-| Bloqueio/desbloqueio | `toggle_acesso`. `app/colaboradores/views.py:1852-1861` | Preservar direito atual para alvo comum; proteger alvo superusuário. |
-| CPF que muda login | `editar_cadastro`. `app/colaboradores/views.py:1476-1477`, `1533-1553`, `1585-1587` | Recusar alteração de login de alvo superusuário por comum, antes da transação. |
-| Reset onboarding | `gerir_usuarios`. `app/colaboradores/views.py:1759-1773`, `app/core/credenciais.py:150-182` | Preservar fluxo comum e proteger reset de dispositivos/token de alvo superusuário. |
-| Admissão | `editar_cadastro`, cria login CPF e senha CPF, sem atribuição de staff/grupos. `app/colaboradores/views.py:1334-1335`, `1415-1446` | Preservar integralmente; promoção posterior somente pelo superusuário. |
-| Desligamento e reativação | `editar_cadastro`. `app/colaboradores/views.py:1669-1699`, `app/colaboradores/services/desligamento.py:231,329` | Preservar comuns; alvo superusuário protegido antes dos efeitos da cascata. Cron efetiva intenção vencida em `app/colaboradores/management/commands/efetivar_desligamentos_agendados.py:45`. |
-| Ligar conta de gestão | `gerir_usuarios`, conta superusuária também elegível. `app/core/views_supervisao_campo.py:58-59,212-220,255-263`, `app/colaboradores/services/estrutura.py:330-331,396-418` | Preservar contas comuns, somente superusuário liga conta superusuária. |
-| Desligar/trocar/excluir supervisor com conta | `gerir_usuarios`. `app/core/views_supervisao_campo.py:207-243,255-263`, `app/colaboradores/services/estrutura.py:435-450` | Proteger conta atual e substituta superusuárias. Manter atomicidade, histórico e recusa de desligar quem ainda tem postos. |
-| Administração Django | Dependência Django 5.2.14, `app/requirements.txt:13`; instalada em `app/config/settings/base.py:10-13`; três URLs em `app/config/urls.py:24`, `urls_ci.py:6`, `urls_public.py:7`. Nenhum UserAdmin/GroupAdmin personalizado encontrado; comportamento interno da biblioteca [nao verificado]. | Guardar add/change/delete, alteração de senha, permissões diretas, grupos, flags e ações em massa. Preservar edição de dados comuns e acesso de leitura conforme permissões atuais. |
-| `setup_grupos` | Cria grupos soltos e atribui `admin_ti` a todo staff. `app/core/management/commands/setup_grupos.py:8-16` | Somente ator superusuário comprovado, sem execução anônima. |
-| `suporte_hasner --instalar` | Cria setor e vincula `--por`, sem verificar privilégio. `app/pautas/management/commands/suporte_hasner.py:41-94` | Separar quem autoriza de quem recebe a conta. Usar autenticação existente, recusar sem ator superusuário. `--fila` do cron permanece leitura, `app/config/crons.py:827`. |
-| Resets por comando | `app/colaboradores/management/commands/regerar_senhas_iniciais.py:21-25,62-70`, `diagnostico_login.py:23-34`, ambos chamam credenciais com request ausente. | Preservar comuns, nunca resetar/desbloquear superusuário sem autor identificado. |
-| Normalização de usuário sistema | Pode desativar e retirar superuser pelo nome `sistema`. `app/core/management/commands/garantir_user_sistema.py:12-41` | Recusar se o registro existente for superusuário, sem retirar privilégio automaticamente. |
-| Bootstrap tenant | UI já tem `superuser_required`, `app/tenants/views.py:21,42-61`; cria setores/admin em `app/tenants/bootstrap.py:13-38`. CLI `app/tenants/management/commands/criar_cliente.py:23-30`. | Preservar bootstrap controlado em tenant vazio, que constitui a primeira identidade. Acesso operacional ao shell [nao verificado]. |
-| Signal de Setor | Cria, renomeia, semeia e remove Group. `app/colaboradores/signals.py:9-43`, `app/colaboradores/mixins.py:391` | Autorizar na origem, preservar efeito derivado e semeadura. |
-| Migrações históricas | `app/colaboradores/migrations/0034_catalogo_acoes_rbac.py:37-50`, `0035_catalogo_acoes_rbac_2.py:29-41`, `0036_acao_ver_relatorios.py:9-14`, `0037_acoes_folha_ferias_comunicados.py:27-38`, `0038_acoes_classe2_residuais.py:31-38`, `0055_acao_autorizar_he.py:35-43`, `0058_acao_gestao_campo.py:9-14`; `app/core/migrations/0003_user_sistema.py:8-9`. | Permanecem históricas, sem migração nesta fatia. |
-| Máscara da sombra | Altera logins e dados, protegida por nome de banco configurado e real. `bin/sombra_mascara.py:36-40,55-77` | Preservar isolamento do ambiente. |
-| Smoke de chamados | Superusuário temporário, banco de teste e rollback obrigatório. `app/chamados/management/commands/smoke_chamados.py:31-45,69-72` | Preservar, sem choque de arquivo necessário. |
-| Troca de senha pelo dono | Exige senha atual, em ambos kernels. `app/api/views.py:2864-2880,2915-2928`, `app/api/views_core.py:1187-1203,1238-1251`; web `app/core/views.py:299-309`. | Preservar para o próprio usuário, com trilha e invalidadores existentes. |
-
-**Achado de concorrência.** O `save()` inteiro em `app/colaboradores/services/colaborador.py:152-161` e a reativação em `184-200` podem sobrescrever um perfil anteriormente lido, após o superusuário alterá-lo. Chamadas em `app/colaboradores/views.py:434,1584,1640` e `app/colaboradores/services/desligamento.py:327`. Preservar os campos de autorização vigentes sob trava e acrescentar RED de objeto desatualizado.
-
-**Escalada.** A alteração do CPF de perfil vinculado muda o login; o reset CPF ou manual muda a senha; uma conta comum conseguindo ambos para alvo superusuário alcança o superusuário. `app/colaboradores/views.py:1585-1587,1754,1846`. O token WebView em `app/api/views.py:2996-3017` é emitido para o próprio usuário e consumido em `app/core/views.py:1242-1259`; não encontrei rota de recuperação de senha. Sessão antiga de comum precisa recusar cada porta pela autorização vigente. Sessão de superusuário previamente comprometida [nao verificado].
-
-**Telas.** Perfil seletor em `app/templates/colaboradores/gestao_usuarios.html:33-38`; senha e bloqueio `60-67`; senha/reset/onboarding em `app/templates/colaboradores/editar.html:231,237,253,260`. Gestão de campo `app/core/views_painel_campo.py:107,115`, `app/core/views_supervisao_campo.py:77-96,117-124`; nova conta e troca em `app/templates/core/partials/_supervisores_quadros.html:30-37`, `_supervisores_linha.html:7-15`; POST JS em `_supervisores_script.html:354,388,392`. Manter alvo super legível e retirar seus controles de troca/exclusão de comuns. Não cortar `contas_de_gestao()` global pois `app/colaboradores/services/estrutura.py:340-366` usa a população para julgar elegibilidade de postos.
-
-**Selos.** `app/core/tests/test_bug116_credencial_deixa_trilha.py:156-215` cobre escrita de senha/ativo/dispositivos e trilha de todas as funções públicas. Estender o fechamento para alterações de autorização e admin sem ampliar exceções. Molde de introspecção/admin em `app/core/tests/test_admin_so_leitura.py:70-120,143-150`; testar administrador comum com também as permissões nativas de Django concedidas para evitar falso verde. `app/colaboradores/tests/test_colab_views_s109.py:281-293` tem nome de teste DP promovendo para [nome], mas ator é superusuário na fixture `36-38`; fica verde. `app/pautas/tests/test_suporte_hasner.py:40-42,59` vincula conta comum, deve passar com superusuário comprovado como autor distinto. Preservar testes dos fluxos autorizados `app/colaboradores/tests/test_editar_cpf.py:34-39`, `test_reativar_colaborador.py:41-54`, `test_colab_views_s109.py:54-76,194-229`, `test_ligacao_conta.py:126,148,165,189,206,214,649`.
-
-Não executei testes ou escrevi arquivos. [nao verificado]
-
-## 27/12 20:54 · sessao fe85b5be01ce · - · - · origem=Ronald (tmux)
-
-Leitura A4–A6 concluída e referências enviadas ao agente principal. Destaques obrigatórios:
-
-- `LigacaoConta` conserva unicidade por conta e por colaborador, histórico por intervalo e escritor único. A pessoa externa deve ter nome no próprio registro e nenhuma associação com postos. `app/colaboradores/models.py:670-692`, `app/colaboradores/services/estrutura.py:396-462`.
-- Gestão de campo exclui pessoas externas da lista de supervisores, mas considera suas contas ocupadas. Histórico e atos precisam distinguir a autoria externa por ligação. `app/core/views_supervisao_campo.py:70-125`, `app/core/atos_de_gestao.py:565-653`.
-- A virada deve cobrir também as credenciais JWT, tokens WebView e SSE. A conexão SSE atual verifica somente a existência e prazo da sessão e permanece aberta sem revalidação. `app/api/credencial.py:105-146,185-199`, `app/core/views.py:1241-1265`, `app/sse_server.py:31-95`.
-- Os 34 tipos de chamados foram mapeados para os módulos, respeitando a autoria do catálogo. Áreas antigas sem correspondente explícito nos cinco setores exigem decisão registrada antes da virada. `app/chamados/catalogo/modulos.py:105-198`, `app/chamados/utils.py:24-72`.
-- A conta `admin` aparece como autora padrão em três comandos. A identidade efetiva em produção está [nao verificado]. `app/pautas/management/commands/pauta_dia_em_aberto.py:68,82-84`, `app/pautas/management/commands/suporte_hasner.py:50-58`, `app/colaboradores/management/commands/pauta_aparelhos_compartilhados.py:34-39`.
-
-Leitura realizada sem alteração de arquivos.
-
-## 27/12 20:53 · sessao 92d7d58e776a · CENTRAL-DE-ACAO-LISTA-F3 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code provar código certo, vizinhos e mutantes | onde: app/chamados/tests/test_avisos_resolver_chamados.py:208
-
-Construção concluída nos sete arquivos autorizados. Conferência estática por AST e `git diff --check` sem erros. Prova dos testes em execução [nao verificado]. [nao verificado]
-
-## Quatro vermelhos
-
-- **R-1:** cobra recusa C6 com `07:00`, aceitação com `17:00` e conserva os avisos 11 e 12 pelo ato pedido. `app/chamados/tests/test_avisos_resolver_chamados.py:239`
-- **R-2:** cobra `cobrar/cobrar` inicialmente, `validar/resolver` após a resposta e igualdade integral na correção. Conserva as cobranças da resposta de fato. `app/chamados/tests/test_avisos_resolver_chamados.py:208`
-- **R-3:** acrescenta escrita na ata da célula, confere nascimento do aviso e cobra rollback de ambos, além das cobranças existentes. `app/chamados/tests/test_e4b_c4_orm.py:218`
-- **R-4:** completa o ambiente da porta real com o dublê do aviso. Conserva o selo da projeção vigente. `app/chamados/tests/test_os6_relogio_memoria.py:112`
-
-## Mutantes para o Code
-
-**R-1 — retirar a recusa C6.** `app/chamados/models.py:3939`
-
-```diff
--            if pergunta_viva(self, **corte):
-+            if False:
-```
-
-Mordida esperada na recusa de `07:00`. Mutante adicional para a classificação pelo ato. `app/chamados/models.py:3967`
-
-```diff
--                                         tipo_aviso={'validar': 12, 'responder': 11}.get(resposta))
-+                                         tipo_aviso=11)
-```
-
-Mordida esperada no aviso 12. `app/chamados/tests/test_avisos_resolver_chamados.py:270`
-
-**R-2 — retirar a precedência da validação.** `app/chamados/catalogo/natureza.py:48`
-
-```diff
-     if tem_resp_nao_validada:
--        return 'admin_validar'
-+        return 'colab'
-```
-
-Mordida esperada na mudança de lado após a primeira resposta. `app/chamados/tests/test_avisos_resolver_chamados.py:220`
-
-**R-3 — permitir a retomada.** `app/chamados/services/foto_e4b.py:64`
-
-```diff
-     executar = (
-         (signals._becos_post_save_pergunta, '_fechar'),
-         (signals._isentos_post_save_colaborador, '_silenciar'),
-         (signals._isentos_post_save_chamado, '_silenciar'),
-+        (signals.retoma_regularizacoes_ao_fechar_disputa, '_retomar'),
-     )
-     recusar = (
--        (signals.retoma_regularizacoes_ao_fechar_disputa, '_retomar'),
-```
-
-Mordida esperada na cobrança do callback recusado pelo nome. `app/chamados/tests/test_e4b_c4_orm.py:239`
-
-**R-4 — mutante histórico S143.** `app/chamados/tests/test_e4c_f5_volta3_selos.py:79`
-
-Seletor `F5_VOLTA3_MUTANTE=s143_coluna_diverge_do_vigente`.
-
-```diff
-+                if validar:
-+                    self.validada_em = quando
-+                    campos.append('validada_em')
-                 DecisaoPergunta.registrar(lote_do_carimbo, projecao=(self, campos),
-```
-
-Mordida esperada na igualdade entre coluna gravada e validação vigente. `app/chamados/tests/test_os6_relogio_memoria.py:185`
-
-**R-5 — retirar o aviso do registro bem-sucedido.** `app/chamados/models.py:5385`
-
-```diff
--                avisar_pessoas_resolver(tipo_aviso, max(d.ato_em for d in criadas),
--                                        ((cid, dia) for _cel, cid, dia in eventos))
-+                pass
-```
-
-Mordida esperada em `assert_called_once()`. `app/chamados/tests/test_e4_expand.py:446`
-
-A execução e o motivo efetivo de cada RED estão [nao verificado].
-
-## Conta das inclusões
-
-| Arquivo | Produto | Teste | [nao verificado]
-|---|---:|---:|
-| `app/chamados/tests/test_avisos_resolver_chamados.py:208` | 0 | 14 |
-| `app/chamados/tests/test_e4b_c4_orm.py:218` | 0 | 7 |
-| `app/chamados/tests/test_os6_relogio_memoria.py:112` | 0 | 1 |
-| `app/chamados/tests/test_e4_expand.py:413` | 0 | 7 |
-| `app/chamados/tests/test_carimbo_colisao_d2_sem_banco.py:37` | 0 | 1 |
-| `app/ponto/tests/test_os6_turno_aberto_saida.py:193` | 0 | 1 |
-| `app/chamados/tests/test_e4_backfill_porta_c3.py:590` | 0 | 5 |
-| **Total medido** | **0/62** | **36/48** |
-| **Saldo** | **62** | **12** |
-
-Uma inclusão acima da proposta de 35, dentro do teto.
-
-## Pendências
-
-- Provar os quatro vermelhos, os vizinhos do censo de x_2 e os mutantes na pista [nao verificado].
-- Executar os dois selos C12 indicados no brief [nao verificado].
-- Abrir a leitura do verificador após as provas. Bloqueio devolve a obra ao Ronald, conforme x_3.
-
-LEI-AKITA: origem=app/chamados/models.py:3966, testemunha=app/chamados/catalogo/natureza.py:44, RED=app/chamados/tests/test_avisos_resolver_chamados.py:208, quem-mais-le=censo x_2, juizes novos=0, padrao=Single Source of Truth.
-
-## 27/12 20:53 · sessao 1d4743f9b285 · - · - · origem=Ronald (tmux)
-
-Conferência final de lei e cruzamentos, somente leitura.
-
-### Correções e observações de x₂/x₃
-
-| Item | Resposta contratual |
-|---|---|
-| Divergência 1 | Ícone móvel somente na fatia em que Minha equipe ler postos reais. A referência correta na árvore atual é `app/docs/CORTES.md:1674`. |
-| Divergência 2 | Virada futura com teto de uma volta após a primeira leitura, conforme x₂ e a exigência de teto em `CLAUDE.md:277-281`. |
-| Divergência 3 | O corte literal e posterior autoriza obra de produto, com impacto declarado de zero colaboradores e minutos. Os dados raspados fundamentam a abertura, sem verificação independente da produção. `CLAUDE.md:214-215,255-269`, `app/docs/CORTES.md:2866-2869`. |
-| Divergência 4 | JSP06 torna-se o caso obrigatório em cada sombra, com data, competência nenhuma, setor SUP e origem demonstrada de cada módulo. `CLAUDE.md:46-49`, `app/docs/CORTES.md:2869,2873-2875`. |
-| Observação 1 | A Chave antecede o restante e cobre credenciais, Django Admin e perfil. `app/docs/CORTES.md:2871`. |
-| Observação 2 | Manter `tem_acao` como autoridade, inclusive para equivalências. `app/docs/JUIZES.md:56`, `CLAUDE.md:74-76`. |
-| Observação 3 | Declarar as autoridades existentes pelo rito de identidade de predicado e universo. `tem_acao` consta do mapa. Seu registro em `core/juizes.py` não foi encontrado. `.claude/skills/paradas-e-avais/SKILL.md:40-45,62-63`, `app/docs/JUIZES.md:56`. |
-| Observação 4 | Período e autoria pela LigacaoConta vigente preservados. Pessoa externa autorizada. `app/docs/CORTES.md:2872,2875`, `app/colaboradores/models.py:670-690`. |
-| Observação 5 | Continuar a recusa de desligar conta de pessoa com postos, pelo escritor existente. `app/docs/LEIS.md:766`, `app/docs/CORTES.md:2241,2642`. |
-| Observação 6 | Confirmar catálogo e pergunta singular no censo, mantendo a regra expressa da virada. `app/docs/CORTES.md:2873`. |
-| Observação 7 | Portas sem dono explícito são atribuídas pelo item 4, registradas no RELATO. `app/docs/CORTES.md:2874`. |
-| Observação 8 | Fazer Ponto e Fazer Escala na revisão de batida. Duas respostas de `tem_acao` conjugadas. `app/docs/CORTES.md:2873`, `app/colaboradores/mixins.py:315-325`. |
-| Observação 9 | Gestão de campo muda expressamente de direito. Conferir cada entrada da Resolver na virada, pois o corte anterior reservou sua abertura ao Ronald. F5 mantém a autorização vigente. `app/docs/CORTES.md:2242,2872-2873,2932`. |
-| Observação 10 | Gaveta, botões condicionais, filtros cumulativos, resposta a erros e smoke das duas cascas. `app/docs/LEIS-UI.md:13-93`, `.claude/skills/front-ui/SKILL.md:15-17`. |
-| Observação 11 | Campo mantém contrato das 42 portas, teto de duas voltas, escolha individual e Escala somente leitura. Virada condicionada às três empresas entregues e sim do Ronald. `app/docs/CORTES.md:2398-2406,2841,2870,2877-2878`. |
-| Observação 12 | Entrada de produto, corte literal, tetos 1/2/2 e dependências obrigatórias. Dossiê antes da vaga, uma mão, suíte inteira e opus final. `CLAUDE.md:255-281`, `.claude/skills/fila-e-dossie/SKILL.md:32-35`, `.claude/skills/cura-e-selos/SKILL.md:32-57`. |
-
-### UI e prova
-
-- Gaveta existente `app/templates/core/_drawer_generico.html:2-43,88-101`. `abrirDrawer` busca fragmento, processa HTMX e descarta resposta aposentada. Escape fecha a gaveta. As duas cascas incluem o componente em `app/templates/base.html:416` e `app/templates/base_app.html:154`.
-- Reaproveitar hub, rotas e componentes em `app/core/views_config.py:37-40`, `app/templates/core/config/hub.html:13,26,46-48,65`, `app/core/urls.py:44,81-100`.
-- Teclado pelo botão da coluna e gaveta com opções; arrastar é atalho para o mesmo POST. Padrão anterior de produto exige prova de mouse e teclado, resposta obsoleta recusada e atualização da gaveta. `app/docs/CORTES.md:2640-2643`.
-- Smoke e selos existentes `app/core/tests/test_smoke_chromium.py:18,279,292,437`, `app/core/tests/test_selo_modal_nao_nasce_vazio.py:86-98`.
-- Padrões da casa `Single Source of Truth`, `Single Writer Principle`, `Parallel Change / Expand-Contract` e `Clock Injection`. `app/docs/GLOSSARIO.md:11-12,19-20`, `app/docs/PLANO-PADROES.md:89-95`. Linha LEI-AKITA no commit obrigatória. `CLAUDE.md:62-70`.
-
-### Cruzamentos
-
-| Obra | Arquivos/fronteira |
-|---|---|
-| Fatia 1 ESCOPO | `colaboradores/mixins.py`, leitores de escala e IA. Recenso depois do pouso. `app/docs/CORTES.md:2402,2841,2880`. |
-| GESTAO-DE-CAMPO-PAGINA-UNICA-F2 | Escritor estrutura, ações de ligação e gaveta/painel de supervisão. Integrar depois da última volta, sem restaurar quadro antigo. `app/docs/CORTES.md:2640-2643,2865,2880`. |
-| CENTRAL-DE-ACAO-LISTA-F4 | Views, serviços e templates da Resolver. Preservar a guarda `ver_saude_sistema` até a virada e conferir após o pouso. `app/docs/CORTES.md:2843-2857,2880`. |
-| CHAMADOS-NAO-LIDO-FORA-DA-TELA | `chamados/views.py`, `chamados/views_arquivar.py`, API, templates e contadores. Recenso após integração; preservar sigilo do titular. `app/docs/CORTES.md:2286,2291`, `app/docs/BACKLOG.md:3044-3045`. |
-
-### Perguntas de lei
-
-**Zero para Miolo e Tela.** Lei literal já determina os autores, os limites, a origem dos direitos, a retenção das portas de Campo e o portão futuro. As decisões de modelagem, concorrência e reversão são técnicas. A permissão efetiva da Resolver permanece entre os itens que Ronald precisa aprovar na tabela da virada, conforme a decisão já reservada em `app/docs/CORTES.md:2242,2878,2932`. Rito de perguntas `CLAUDE.md:202-207`, `app/docs/LEIS.md:140`, `.claude/skills/paradas-e-avais/SKILL.md:40-45`.
-
-O corte inteiro encontra-se em `app/docs/CORTES.md:2866-2886`. As referências de x₃ a cortes anteriores estão deslocadas em relação à árvore atual. As permissões e pessoas das 27 contas reais, além do caso e exemplos de código presentes no corte, estão [nao verificado]. O desenho HTML fornecido contém exemplos, insuficientes para formar a tabela de produção. Nenhum arquivo foi alterado.
-
-## 27/12 20:53 · sessao 004b33422de8 · ESMERIL-DA-FABRICA · leitura · origem=Code
-
-RESUMO: achado | bloqueia 0 | proximo: plantar na VM | onde: bin/acorda.py:607
-
-```json
-[
-  {
-    "n": 1,
-    "arquivo": "bin/acorda.py",
-    "antes": "    with (registro / 'lanca.lock').open('a') as trava:\n        fcntl.flock(trava, fcntl.LOCK_EX)\n        seq = registro / 'geracao'",
-    "depois": "    with (registro / 'lanca.lock').open('a') as trava:\n        seq = registro / 'geracao'",
-    "caso": "B01",
-    "selo": "test_acorda.sh",
-    "regra": "Exclusão global da reserva. bin/acorda.py:607-609; bin/tests/test_acorda.sh:1189-1203."
-  },
-  {
-    "n": 2,
-    "arquivo": "bin/acorda.py",
-    "antes": "                reserva = dict(dados, passo='orq-' + uuid.uuid4().hex)\n                _duravel(trilha, reserva)\n                reservas[identidade] = reserva\n    for identidade, reserva in reservas.items():\n        if reserva.get('divergencia'):\n            _divergencia(raiz, trilha, reserva, reserva['divergencia'])\n            continue\n        em_plano = identidade in declaradas and reserva['obra'] not in impedidas\n        estado, fato = _estado_volta(raiz, reserva, eventos)\n        rc = (raiz/reserva['lanca']).with_name('r.rc')\n        if estado == 'divergencia':\n            _divergencia(raiz, trilha, reserva, fato)\n            continue\n        if estado == 'reservada':\n            resposta = registro / (reserva['passo'] + '.lancador.go')\n            if resposta.is_file() and resposta.read_text().startswith('INDEFINIDO'):\n                _divergencia(raiz, trilha, reserva, 'GO da volta sem confirmacao')\n                continue\n            if not em_plano:\n                continue\n            if os.path.lexists(rc):\n                _divergencia(raiz, trilha, reserva, 'recibo sem abertura da reserva')\n            elif em_plano and not pausada and not _ocupada(raiz, reserva, 'lancador') and not _ocupada(raiz, reserva, 'abertura'):\n                if resposta.is_file() and resposta.read_text().splitlines()[1:]:\n                    _divergencia(raiz, trilha, reserva, 'lancador terminou sem abertura registrada: ' + resposta.read_text().strip().replace('\\n', ' '))\n                    continue\n                env = dict(os.environ, ACORDA_GERACAO=reserva['geracao'], ACORDA_SHA=reserva['sha'])\n                with _admissao(raiz, raiz/reserva['lanca'], env, filhos) as titular:\n                    if titular is not None:\n                        _despacha_volta(titular, raiz, reserva, filhos, trava_global)\n            continue",
-    "depois": "                reserva = dict(dados, passo='orq-' + uuid.uuid4().hex)\n                reservas[identidade] = reserva\n    for identidade, reserva in reservas.items():\n        if reserva.get('divergencia'):\n            _divergencia(raiz, trilha, reserva, reserva['divergencia'])\n            continue\n        em_plano = identidade in declaradas and reserva['obra'] not in impedidas\n        estado, fato = _estado_volta(raiz, reserva, eventos)\n        rc = (raiz/reserva['lanca']).with_name('r.rc')\n        if estado == 'divergencia':\n            _divergencia(raiz, trilha, reserva, fato)\n            continue\n        if estado == 'reservada':\n            resposta = registro / (reserva['passo'] + '.lancador.go')\n            if resposta.is_file() and resposta.read_text().startswith('INDEFINIDO'):\n                _divergencia(raiz, trilha, reserva, 'GO da volta sem confirmacao')\n                continue\n            if not em_plano:\n                continue\n            if os.path.lexists(rc):\n                _divergencia(raiz, trilha, reserva, 'recibo sem abertura da reserva')\n            elif em_plano and not pausada and not _ocupada(raiz, reserva, 'lancador') and not _ocupada(raiz, reserva, 'abertura'):\n                if resposta.is_file() and resposta.read_text().splitlines()[1:]:\n                    _divergencia(raiz, trilha, reserva, 'lancador terminou sem abertura registrada: ' + resposta.read_text().strip().replace('\\n', ' '))\n                    continue\n                env = dict(os.environ, ACORDA_GERACAO=reserva['geracao'], ACORDA_SHA=reserva['sha'])\n                with _admissao(raiz, raiz/reserva['lanca'], env, filhos) as titular:\n                    if titular is not None:\n                        _despacha_volta(titular, raiz, reserva, filhos, trava_global)\n                if identidade not in ac.trilha.voltas:\n                    _duravel(trilha, reserva)\n            continue",
-    "caso": "B02",
-    "selo": "test_acorda.sh",
-    "regra": "Persistência anterior ao GO. bin/acorda.py:516-546; bin/tests/test_acorda.sh:1020-1040."
-  },
-  {
-    "n": 3,
-    "arquivo": "bin/acorda.py",
-    "antes": "        if estado == 'aberta':\n            if reserva.get('tentativa') != fato['tentativa']:",
-    "depois": "        if estado == 'aberta':\n            from datetime import datetime\n            try:\n                idade = time.time() - datetime.fromisoformat(fato['hora']).timestamp()\n            except (ValueError, OverflowError, OSError):\n                idade = 0\n            if idade > 180 and em_plano and not pausada:\n                _duravel(trilha, dict(declaradas[identidade], passo='orq-' + uuid.uuid4().hex))\n                continue\n            if reserva.get('tentativa') != fato['tentativa']:",
-    "caso": "B03",
-    "selo": "test_acorda.sh",
-    "regra": "Recuperação do passo original mesmo após 180 s da abertura. bin/acorda.py:547-551; bin/tentativa.py:32-34; bin/tests/test_acorda.sh:1042-1050."
-  },
-  {
-    "n": 4,
-    "arquivo": "bin/acorda.py",
-    "antes": "            elif em_plano and not pausada and not _ocupada(raiz, reserva, 'lancador') and not _ocupada(raiz, reserva, 'abertura'):",
-    "depois": "            elif em_plano and not pausada and not _ocupada(raiz, reserva, 'abertura'):",
-    "caso": "B02",
-    "selo": "test_acorda.sh",
-    "regra": "Exclusão do lançador atrasado. bin/acorda.py:538; bin/tests/test_acorda.sh:1033-1040."
-  },
-  {
-    "n": 5,
-    "arquivo": "bin/acorda.py",
-    "antes": "            any(linhas[0].get(k) != v for k, v in dict(obra=reserva['obra'], passo=passo, tipo='volta',",
-    "depois": "            any(linhas[0].get(k) != v for k, v in dict(obra=reserva['obra'], tipo='volta',",
-    "caso": "B04",
-    "selo": "test_acorda.sh",
-    "regra": "Igualdade do passo declarado na abertura, subcaso autorizacao. bin/acorda.py:317; bin/tests/test_acorda.sh:1053-1065."
-  },
-  {
-    "n": 6,
-    "arquivo": "bin/acorda.py",
-    "antes": "                arvore=reserva['sha'], evidencia=evidencia, teto=reserva['teto']).items()) or",
-    "depois": "                evidencia=evidencia, teto=reserva['teto']).items()) or",
-    "caso": "B04",
-    "selo": "test_acorda.sh",
-    "regra": "Igualdade do SHA da abertura, subcaso sha. bin/acorda.py:318; bin/tests/test_acorda.sh:1053-1065."
-  },
-  {
-    "n": 7,
-    "arquivo": "bin/acorda.py",
-    "antes": "    evidencia = f'logs/{reserva[\"obra\"]}/{passo}/{id_}.out'\n    if (not re.fullmatch(re.escape(passo) + r'-[0-9]{14}-[0-9a-f]{8}', id_) or",
-    "depois": "    evidencia = f'logs/{reserva[\"obra\"]}/{passo}/{id_}.out'\n    if (len(linhas) == 1 and linhas[0]['evento'] == 'fechou'\n            and re.fullmatch(re.escape(passo) + r'-[0-9]{14}-[0-9a-f]{8}', id_)\n            and reserva.get('tentativa', id_) == id_):\n        fim = linhas[0]\n        codigo = 0 if T.verde([fim], True) else T.codigo_saida([fim], True)\n        return 'fechada', dict(tentativa=id_, evidencia=evidencia, codigo=codigo, fechamento=fim)\n    if (not re.fullmatch(re.escape(passo) + r'-[0-9]{14}-[0-9a-f]{8}', id_) or", [nao verificado]
-    "caso": "B04",
-    "selo": "test_acorda.sh",
-    "regra": "Obrigatoriedade de abertura anterior ao fechamento, subcaso orfa. bin/acorda.py:314-326; bin/tests/test_acorda.sh:1053-1065."
-  },
-  {
-    "n": 8,
-    "arquivo": "bin/acorda.py",
-    "antes": "            if viva:\n                continue\n            _divergencia(raiz, trilha, reserva, f'sem fim {fato[\"tentativa\"]} {fato[\"evidencia\"]}: {_pista(raiz, reserva)}')",
-    "depois": "            if viva:\n                if em_plano and not pausada:\n                    _duravel(trilha, dict(declaradas[identidade], passo='orq-' + uuid.uuid4().hex))\n                continue\n            _divergencia(raiz, trilha, reserva, f'sem fim {fato[\"tentativa\"]} {fato[\"evidencia\"]}: {_pista(raiz, reserva)}')",
-    "caso": "B05",
-    "selo": "test_acorda.sh",
-    "regra": "Unidade viva deve aguardar com o mesmo passo. O mutante permite nova abertura. bin/acorda.py:557-559; bin/tests/test_acorda.sh:1068-1071."
-  },
-  {
-    "n": 9,
-    "arquivo": "bin/acorda.py",
-    "antes": "            reserva.get('tentativa', id_) != id_ or len(linhas) > 2 or linhas[0]['evento'] != 'abriu' or",
-    "depois": "            reserva.get('tentativa', id_) != id_ or\n            (len(linhas) > 2 and not (len(linhas) == 3 and linhas[1]['evento'] == linhas[2]['evento'] == 'fechou')) or\n            linhas[0]['evento'] != 'abriu' or",
-    "caso": "B06",
-    "selo": "test_acorda.sh",
-    "regra": "Fechamento único. O mutante admite dois fechamentos e usa o primeiro. bin/acorda.py:316-326; bin/tests/test_acorda.sh:1074-1082."
-  },
-  {
-    "n": 10,
-    "arquivo": "bin/acorda.py",
-    "antes": "            except (ValueError, TypeError, KeyError, AttributeError):\n                return {}, f'registro: linha {numero} ilegivel'",
-    "depois": "            except (ValueError, TypeError, KeyError, AttributeError):\n                continue",
-    "caso": "B18",
-    "selo": "test_acorda.sh",
-    "regra": "Integridade global do registro. O mutante ignora a linha ilegível. bin/acorda.py:296-299; bin/tests/test_acorda.sh:1169-1186."
-  },
-  {
-    "n": 11,
-    "arquivo": "bin/acorda.py",
-    "antes": "    fim = linhas[1]\n    codigo = 0 if T.verde([fim], True) else T.codigo_saida([fim], True)\n    return 'fechada', dict(tentativa=id_, evidencia=evidencia, codigo=codigo, fechamento=fim)", [nao verificado]
-    "depois": "    fim = linhas[1]\n    go = raiz / 'logs/acorda' / (passo + '.lancador.go')\n    lancador_confirmado = go.is_file() and re.match(r'^PID [0-9]+\\n', go.read_text())\n    codigo = 0 if lancador_confirmado or T.verde([fim], True) else T.codigo_saida([fim], True)\n    return 'fechada', dict(tentativa=id_, evidencia=evidencia, codigo=codigo, fechamento=fim)",
-    "caso": "B07",
-    "selo": "test_acorda.sh",
-    "regra": "Preservação do código original. O mutante toma a resposta PID do lançador como verde, exercitada pela montagem B07-pai. bin/acorda.py:324-327,425-429; bin/tests/test_acorda.sh:1085-1088,1317-1335."
-  },
-  {
-    "n": 12,
-    "arquivo": "bin/acorda.py",
-    "antes": "            if resposta.startswith('PID '):\n                fim = sai.readline().decode()  # RC da porta, a verdade vem do registro\n                _publica_rc(recibo, resposta + '\\n' + fim)",
-    "depois": "            if resposta.startswith('PID '):\n                pai = os.getppid()\n                if pai != 1:\n                    try:\n                        pfd = os.pidfd_open(pai)\n                    except ProcessLookupError:\n                        pfd = None\n                    if pfd is not None:\n                        try:\n                            prontas = select.select([sai, pfd], [], [], reserva['teto'] + 65)[0]\n                            if sai in prontas and pfd not in prontas:\n                                fim = os.read(sai.fileno(), 4096).decode()\n                                _publica_rc(recibo, resposta + '\\n' + fim)\n                        finally:\n                            os.close(pfd)",
-    "caso": "B03_lease",
-    "selo": "test_acorda.sh",
-    "regra": "Continuidade da lease após morte do despachante. O mutante encerra o relé ao detectar a morte do pai, com espera limitada. bin/acorda.py:427-429; bin/codex_admissao.py:148-165,295-306; bin/tests/test_acorda.sh:1299-1310,1347."
-  },
-  {
-    "n": 13,
-    "arquivo": "bin/acorda.py",
-    "antes": "            _divergencia(raiz, trilha, reserva, f'sem fim {fato[\"tentativa\"]} {fato[\"evidencia\"]}: {_pista(raiz, reserva)}')",
-    "depois": "            _divergencia(raiz, trilha, reserva, f'sem fim {fato[\"tentativa\"]} {fato[\"evidencia\"]}')",
-    "caso": "B08",
-    "selo": "test_acorda.sh",
-    "regra": "Consulta do ID remoto aceito antes de resolver sem fim. bin/acorda.py:370-389,559; bin/tests/test_acorda.sh:1091-1104."
-  },
-  {
-    "n": 14,
-    "arquivo": "bin/acorda.py",
-    "antes": "                with _admissao(raiz, raiz/reserva['lanca'], env, filhos) as titular:\n                    if titular is not None:\n                        _despacha_volta(titular, raiz, reserva, filhos, trava_global)",
-    "depois": "                with _admissao(raiz, raiz/reserva['lanca'], env, filhos) as titular:\n                    _despacha_volta(titular, raiz, reserva, filhos, trava_global)",
-    "caso": "B09",
-    "selo": "test_acorda.sh",
-    "regra": "Despacho condicionado à admissão. bin/acorda.py:543-545; bin/tests/test_acorda.sh:1107-1109."
-  },
-  {
-    "n": 15,
-    "arquivo": "bin/acorda.py",
-    "antes": "    fim = linhas[1]\n    codigo = 0 if T.verde([fim], True) else T.codigo_saida([fim], True)\n    return 'fechada', dict(tentativa=id_, evidencia=evidencia, codigo=codigo, fechamento=fim)", [nao verificado]
-    "depois": "    fim = linhas[1]\n    codigo = 0 if T.verde([fim], True) else T.codigo_saida([fim], True)\n    if codigo == 75:\n        codigo = 1\n    return 'fechada', dict(tentativa=id_, evidencia=evidencia, codigo=codigo, fechamento=fim)", [nao verificado]
-    "caso": "B10",
-    "selo": "test_acorda.sh",
-    "regra": "Preservação de 75. O mutante converte falta de vez em vermelho de prova. bin/acorda.py:325-327; bin/tests/test_acorda.sh:1112-1116."
-  },
-  {
-    "n": 16,
-    "arquivo": "bin/acorda.py",
-    "antes": "        if 'sucessor' not in reserva:\n            if os.path.lexists((raiz/reserva['depois'][1]).with_name('r.rc')):",
-    "depois": "        if reserva.get('sucessor') != 'GO':\n            if os.path.lexists((raiz/reserva['depois'][1]).with_name('r.rc')):",
-    "caso": "B11",
-    "selo": "test_acorda.sh",
-    "regra": "Consumo único após a confirmação LANCADO. bin/acorda.py:582-601; bin/tests/test_acorda.sh:1119-1153."
-  },
-  {
-    "n": 17,
-    "arquivo": "bin/acorda.py",
-    "antes": "    return bool(depois and _mecanico(raiz, depois[0], reserva['sha']) and _arquivo(raiz / depois[1]))",
-    "depois": "    return bool(depois and _arquivo(raiz / depois[1]))",
-    "caso": "B12",
-    "selo": "test_acorda.sh",
-    "regra": "Consulta do juiz mecânico do sucessor, subcaso bloqueada. bin/acorda.py:480; bin/tests/test_acorda.sh:1156-1161."
-  },
-  {
-    "n": 18,
-    "arquivo": "bin/rc_sem_colher.py",
-    "antes": "        if reserva is not None and Path(caminho).name == 'r.rc':\n            return self._volta_consumiu(reserva, rc_txt)",
-    "depois": "        if reserva is not None and Path(caminho).name == 'r.rc':\n            return self._volta_consumiu(reserva, rc_txt) or not _zero(rc_txt)",
-    "caso": "B14_espera",
-    "selo": "test_rc_sem_colher.sh",
-    "regra": "Vermelho registrado deve acordar a sessão. bin/rc_sem_colher.py:269,500-501; bin/tests/test_acorda.sh:1360-1399; bin/tests/test_rc_sem_colher.sh:86-89."
-  },
-  {
-    "n": 19,
-    "arquivo": "bin/acorda.py",
-    "antes": "                   '--teto', str(reserva['teto']), '--pasta', str(raiz), '--env', 'ACORDA_GERACAO',\n                   '--env', 'ACORDA_SHA', '--', reserva['copia'], reserva['base'],",
-    "depois": "                   '--teto', str(reserva['teto']), '--pasta', str(raiz),\n                   '--env', 'ACORDA_SHA', '--', reserva['copia'], reserva['base'],",
-    "caso": "B16",
-    "selo": "test_acorda.sh",
-    "regra": "Repasse de geração para detectar pausa e pulso. bin/acorda.py:452-453; bin/suite.sh:420-425; bin/tests/test_acorda.sh:1351-1353."
-  },
-  {
-    "n": 20,
-    "arquivo": "bin/acorda.py",
-    "antes": "                   '--env', 'ACORDA_SHA', '--', reserva['copia'], reserva['base'],",
-    "depois": "                   '--', reserva['copia'], reserva['base'],",
-    "caso": "B17",
-    "selo": "test_acorda.sh",
-    "regra": "Repasse de SHA autorizado. bin/acorda.py:453; bin/suite.sh:420-421; bin/tests/test_acorda.sh:1356-1358."
-  }
-]
-```
-
-**Conferência e pendências**
-
-- 20/20 trechos escritos. Cada ANTES ocorre exatamente uma vez e cada DEPOIS compilou isoladamente em memória, nos sítios citados.
-- O defeito 13 retira a consulta obrigatória. A repetição efetiva do pedido remoto permanece [nao verificado]. `bin/tests/test_acorda.sh:1091-1104`.
-- A identidade literal com os mutantes históricos de x_5 permanece [nao verificado].
-- A queda pelo motivo certo dos 20 casos permanece [nao verificado]. A execução dos selos exige criação de arquivos nas montagens.
-- Nenhum arquivo criado, editado ou apagado durante esta leitura.
-
-_7661 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7670 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
