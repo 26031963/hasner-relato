@@ -1,7 +1,129 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 10:36** · publicado em **28/12/2026 10:36** (UTC-3)
+> Ultima resposta processada: **28/12/2026 10:41** · publicado em **28/12/2026 10:41** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 10:41 · sessao dedba144b573 · FOLHA-GESTAO-ETAPA-3 · construtor · origem=Code
+
+RESUMO: verde | produto 4 de 25, teste 50 de 60 | proximo: Code executar RED-CERTO e mutantes | onde: app/folha/views_gestao.py:165
+
+1. **B3** — Conserva a situação escolhida enquanto a pessoa pertence a ela. `app/folha/views_gestao.py:165`
+2. **A74** — Exibe a razão social ou `—`. `app/templates/folha/_gestao_pessoa.html:25`
+3. **A49** — Recupera as quatro cores e o destaque das etiquetas no parcial compartilhado. `app/templates/folha/_gestao_pessoa.html:7-11`
+
+### RED-CERTO
+
+| RED | Mutante literal (antes → depois) | Falha esperada |
+|---|---|---|
+| W1 | `if linha is not None and estado['situacao'] not in linha['situacoes']:` → `if linha is not None:` | Recarga troca Sem escala por Aprovados. `test_gestao_volta1.py:111` |
+| W2 | Mesmo mutante de W1 | Retorno do ato perde Sem escala. `test_gestao_volta1.py:130` |
+| W3 | Condição de W1 → `if False:` | V6 acusa ausência da troca em Total e Pendentes. `test_gestao_volta1.py:78` |
+| W4 | `{{ r.colaborador.empresa.razao_social\|default:"—" }}` → `{{ r.colaborador.empresa }}` | Exibe o nome fantasia. `test_gestao_volta1.py:137` |
+| W5 | `r.pront.pct >= 80` → `r.pront.pct > 80` | Cor incorreta aos 80%. `test_gestao_volta1.py:146` |
+| W5 | `color:#7c3aed` → `color:#64748b` | Destaque incorreto nas duas etiquetas. `test_gestao_volta1.py:146` |
+
+**B4:** registrado conforme o dado fornecido, zero pessoas em empresas inativas ou de teste nas competências 09–12/2026. Medição independente [nao verificado]. [nao verificado]
+
+**Conferência pendente:** execução dos REDs, mutantes, suíte e navegador [nao verificado]. [nao verificado]
+
+Diff entregue na cópia, sem commit. [nao verificado]
+
+LEI-AKITA: origem=app/folha/views_gestao.py:165, testemunha=fechamento gravado, RED=W1 a W5, quem-mais-le=retorno do ato e recarga da pessoa, juizes novos=0, padrao=Single Source of Truth.
+
+## 28/12 10:40 · sessao 8f5997d6ccf1 · EVENTO-PRESO-PELA-CONVERSA · construtor · origem=Code
+
+RESUMO: verde | produto 5 de 5, teste 80 de 80 | proximo: Code certificar REDs, mutantes e suite | onde: app/chamados/reconciliador.py:1842
+
+**Condição**
+
+A conversa isolada mantém o evento pendente quando uma pergunta que segura o CSF chega exclusivamente pelo destino e tem dia diferente ou nulo. A consulta reutiliza os IDs retornados pelo CSF sem corte de relógio. `app/chamados/reconciliador.py:1842-1845`
+
+**Custo**
+
+Uma consulta `exists()` adicional por chamado cujo único impedimento seja a conversa e cuja lista de perguntas pendentes seja não vazia. `app/chamados/reconciliador.py:1842-1845`
+
+**RED-CERTO**
+
+| RED | Trecho antes do mutante | Trecho depois | Falha esperada |
+|---|---|---|---|
+| R1 | Condição completa das linhas 1843-1845 | `adiar |= not perguntas` | Baixa prematura de D+1. `app/chamados/tests/test_evento_preso_pela_conversa.py:111` |
+| R2 | `.exclude(disputa__chamado_id=ch.pk).exclude(data_evento=dia)` | `.exclude(data_evento=dia)` | Retenção indevida quando a origem é própria. `app/chamados/tests/test_evento_preso_pela_conversa.py:131` |
+| R3 | `.exclude(data_evento=dia).exists()` | `.exists()` | Retenção indevida no mesmo dia. `app/chamados/tests/test_evento_preso_pela_conversa.py:138` |
+| R4 | `.exclude(data_evento=dia).exists()` | `.exclude(data_evento=dia).exclude(data_evento__isnull=True).exists()` | Baixa indevida da pergunta sem dia. `app/chamados/tests/test_evento_preso_pela_conversa.py:145` |
+
+**Testes existentes** [nao verificado]
+
+- As expectativas da volta 1 foram preservadas. `app/chamados/tests/test_evento_preso_pela_conversa.py:31,75,78`
+- Os dublês foram adaptados para representar os campos da consulta adicional. `app/ponto/tests/test_e4b_c5_sem_banco.py:103,212,507,1140`
+
+**Conferência**
+
+Diff entregue na cópia, sem commit. Análise sintática e `git diff --check` passaram nos três arquivos autorizados. [nao verificado]
+
+Execução dos testes, resultado dos mutantes, suite e efeito em produção **[nao verificado]**. A certificação cabe ao Code e ao opus verificador. [nao verificado]
+
+## 28/12 10:37 · sessao b510c5de37d8 · CHAMADOS-NAO-LIDO-FORA-DA-TELA · verificador · origem=Code
+
+RESUMO: vermelho | divergencias 1 | observacoes 4 | proximo: acertar a ordem da suite e da leitura final | onde: .claude/skills/cura-e-selos/SKILL.md:50-51
+ITENS: 1 verde (x_1_aval.txt:1), 2 verde (x_1_aval.txt:1), 3 vermelho (.claude/skills/cura-e-selos/SKILL.md:50-51), 4 verde (.claude/skills/raias-e-pouso/SKILL.md:41-48), 5 verde (CLAUDE.md:158).
+
+**DIVERGENCIA**
+
+- Item 3: a leitura final deve ocorrer depois da suíte inteira verde da árvore definitiva do comboio. O aval libera uma leitura nova, sem dispensar essa ordem. (.claude/skills/cura-e-selos/SKILL.md:50-51, x_1_aval.txt:1)
+
+**OBSERVACAO**
+
+- O acerto confere: 4 linhas adicionadas, 1 removida, saldo de 3. Somente testes, com as duas curas pedidas e nenhuma conferência afrouxada. (x_4_as_linhas.patch:9-10,22-24) [nao verificado]
+- A releitura restrita aos dois testes está expressamente autorizada. (x_1_aval.txt:1) [nao verificado]
+- A leitura final deve trazer `ERRO-BOBO` para liberar o B3 por ACHADO e `APROVA-DIFF` da árvore que efetivamente pousará. (.claude/skills/paradas-e-avais/SKILL.md:24-27, .claude/skills/codex-e-agentes/SKILL.md:28-32)
+- O caso de origem também deve ser conferido na sombra antes da leitura final. (CLAUDE.md:46-49)
+
+**NAO VERIFICADO**
+
+- Os avais de 28/12 COMBOIO-PELA-REGRA e DEZ-RESPOSTAS não foram encontrados na cópia, inclusive a exceção específica à L-105 para o inventário. [nao verificado]
+- Hash da junção, conflito com a F4, execução dos 40 testes, certificação, bateria e efeito em produção. [nao verificado] [nao verificado]
+
+## 28/12 10:37 · sessao 386ae1f5d611 · ESCOPO-POR-BASE · construtor · origem=Code
+
+RESUMO: verde | produto 26 de 45, teste 78 de 130 | proximo: Code comprovar REDs, mutantes e suíte, seguido do opus verificador | onde: app/colaboradores/views.py:363
+
+- **D-1.** Calendários direto e padrão passam pelo catálogo recortado com `vinculos_visiveis`. A ausência desses calendários não quebra o painel. `app/colaboradores/views.py:363`, `app/escala/escopo.py:25`.
+- **D-2.** Carimbo antes da renderização, condicionado à recusa efetiva do aceite de folga. `app/chamados/views.py:987`, `app/chamados/services/fio.py:876`.
+- **D-3.** Guardas de gravação indicadas consultam novamente as competências pelo juiz existente. `app/colaboradores/mixins.py:192`, `:145`.
+
+### RED-CERTO
+
+| RED | Defeito literal / mutante | Regra corrigida | Falha esperada |
+|---|---|---|---|
+| R1 | Restaurar `if recortado and escala_ativa:` com a união original dos calendários. | `calendarios = catalogo_visivel(request.user, catalogo, 'folga_calendario_id')` | Exposição do calendário alheio. `app/escala/tests/test_escopo_do_supervisor.py:243`. |
+| R2 | Substituir a condição do carimbo por `if request.method != 'POST':` ou `if True:`. | `if not getattr(request, '_aceite_de_folga_recusado', False):` | Resposta comum permanece não lida ou aceite recusado carimba indevidamente. `app/chamados/tests/test_o199_aceite_de_folga_decide_o_dia.py:261`. |
+| R3 | Restaurar `if recortado_por_posto(autor):`. | `if recortado_por_posto(autor, sem_cache=True):` | Permissão vencida aceita a folga após a retirada do setor DP. `app/chamados/tests/test_o199_aceite_de_folga_decide_o_dia.py:238`. |
+
+Mordida dos mutantes e motivo efetivo dos REDs [nao verificado].
+
+### Guardas de gravação
+
+**Passaram a consultar novamente**
+
+- Aceite de folga. `app/chamados/services/validacao.py:546`.
+- Declaração em texto. `app/chamados/services/declaracao_texto.py:707`.
+- Aceitar folga limbo, corroborar e realocar régua. `app/chamados/views.py:457`.
+
+**Já consultavam na entrada das respectivas portas**
+
+- Corroborar e realocar na lista do termômetro. `app/escala/views.py:790`.
+- Aplicar proposta da lista. `app/escala/views.py:832`.
+
+### Resultado vizinho
+
+O caso de cadastro no posto próprio com vínculo de escala em posto alheio perde o calendário direto, conforme o recorte solicitado. A expectativa no próprio R1 foi atualizada. `app/escala/tests/test_escopo_do_supervisor.py:249`.
+
+### Conferência pendente
+
+- Consultas efetivas das telas e regressões dos perfis amplos [nao verificado].
+- Suite, execução dos REDs e mutantes [nao verificado]. [nao verificado]
+
+Construção entregue para certificação pelo Code e verificação final pelo opus.
 
 ## 28/12 10:36 · sessao d0dc3a99afe0 · CHAMADOS-NAO-LIDO-FORA-DA-TELA · verificador · origem=Code
 
@@ -750,150 +872,4 @@ RESUMO: verde | produto 12 de 14, teste 30 de 45 | proximo: Code executar RED-CE
 
 **Pendente de certificação:** execução da suíte, RED e mutantes [nao verificado]. H3 e H4 são controles de preservação do comportamento da base. `app/chamados/tests/test_declaracao_texto.py:32,51`
 
-## 28/12 10:15 · sessao ab1c12c8cbb8 · PILHA-DA-BATIDA-RECALCULO-INLINE · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 1 | commit 7c4ae140bf791525109514b708d6e6df380b23ea | proximo: volta 2 da fatia 1 | onde: app/chamados/reconciliador.py:1807
-
-## BLOQUEIO B4 — A chegada contínua de regenerações pode impedir o término da passada
-
-Regressão criada nesta volta, bloqueável pelo PRINCÍPIO. `CLAUDE.md:167-171`.
-
-**Sequência reproduzível por porta de produção**
-
-1. O consumidor lê dois grupos ordinários e vence seu prazo durante a primeira entrega.
-2. Uma correção de vínculo de outro colaborador, com cobrança viva e célula alterada, gera pedido financeiro de regeneração. A porta de produção permite essa sequência. `app/colaboradores/management/commands/corrigir_escala_retroativa.py:231`, `app/ponto/portas/celula.py:303,430-437`.
-3. A reconsulta incorpora esse novo colaborador a `por_colab`. Repetindo a chegada antes de cada entrega, o conjunto nunca esvazia e o prazo nunca encerra a passada. `app/chamados/reconciliador.py:1724-1755,1807-1808`.
-4. Enquanto isso, outras execuções do cron são recusadas e nenhuma recuperação sem pedido é descoberta. `app/chamados/management/commands/consumir_eventos_celula.py:18-31`, `app/chamados/reconciliador.py:1730`.
-
-**RED necessário:** ampliar P1 com regenerações sucessivas para colaboradores fora dos grupos inicialmente lidos, prazo vencido e produtor ainda ativo. Exigir término da passada e preservação das obrigações restantes. O código atual falharia nessa condição. `app/ponto/tests/test_batida_recalculo_fila_igualdade.py:80-98`. Execução [nao verificado].
-
-**Cura menor:** limitar a expansão dos grupos após o prazo, preservando a prioridade financeira e a entrega ordinária devida.
-
-## FILA
-
-1. **Construtor — fortalecer a prova das trilhas.** F8 verifica que houve registro de erro, mas não exige o texto do erro original. F7 verifica a auditoria bem-sucedida, mas não injeta falha para provar o rollback da chave. `app/ponto/tests/test_batida_recalculo_fila.py:189-211`, `app/colaboradores/tests/test_empresa_recalculo_fila.py:34-36`.
-
-## CONFERÊNCIA
-
-**1. B1 fechado.** Censo dos sete leitores de cobertura ordinária:
-
-- Órfãs, absolvidos e os dois caminhos de semeadura. `app/chamados/reconciliador.py:1529,1653,1675,1688`.
-- Prazo da HE, lastro, premissa/pergunta/rejunção. `app/ponto/services/vigia_de_hora.py:107`, `app/ponto/services/lastro.py:522`, `app/chamados/management/commands/reconciliar_chamados.py:69`.
-
-Os demais leitores tratam consumo, saúde, retenção, quitação, recuperação ou fotografia integral. Nenhum leitor de cobertura ordinária esquecido foi identificado. `app/chamados/reconciliador.py:1583-1641,1721,1795,1809,1821-1826`, `app/ponto/portas/celula.py:1755`, `app/ponto/registro_batida.py:363`, `app/chamados/services/foto_e4b.py:281`, `app/chamados/management/commands/consumir_eventos_celula.py:36`.
-
-Regenerações com ou sem `tipo` continuam contando. O `exclude` do Django sobre o campo anulável preserva o NULL SQL no Postgres. A semeadura e o teste F4 cobrem essa distinção. `app/escala/models.py:2149`, `app/chamados/reconciliador.py:1586-1588`, `app/chamados/tests/test_recalculo_nao_e_entrega.py:12-27`.
-
-**2. HE fechada.** Pedido de batida pendente ou baixado não cobre o prazo. As duas provas exigem emissão às 18h50 e decisão às 18h51. `app/ponto/services/vigia_de_hora.py:107-124`, `app/ponto/tests/test_ponta_pequena_prazo_evento.py:216-237`.
-
-**3. B2 fechado.** Criação e edição exigem superusuário ativo para mudar a chave. O formulário velho não a religa e o DP salva os demais campos. Mudança e auditoria estrita estão no mesmo atomic. `app/colaboradores/services/estrutura.py:18-47`, `app/core/observ.py:94-140`, `app/colaboradores/tests/test_empresa_recalculo_fila.py:14-67`.
-
-Nenhuma porta alternativa de escrita foi encontrada na API, no admin ou nos comandos. A configuração genérica recusa POST; a chave reside em `ParametroSistema`, fora dos campos editáveis de Empresa. `app/core/views_config.py:565-581`, `app/core/models.py:251-271`, `app/colaboradores/admin.py:7-20`, `app/chamados/management/commands/marcar_corte_sla.py:30-32`. Permissões reais de shell e banco [nao verificado].
-
-**4. Recuperação fechada.** Falhando recuperação e auditoria, o tratador externo recebe a exceção encadeada, registra o erro e continua. A obrigação permanece descobrível pela batida ou pela trilha de exclusão. `app/chamados/reconciliador.py:1766-1806`, `app/ponto/registro_batida.py:354-395`, `app/ponto/tests/test_batida_recalculo_fila.py:189-211`.
-
-**5. OFF.** O percurso direto da batida conserva a bifurcação anterior. O consumidor compartilhado ganha consultas financeiras entre grupos também com a chave desligada. `app/ponto/registro_batida.py:171-190`, `app/chamados/reconciliador.py:1724-1731`. Igualdade histórica integral [nao verificado].
-
-**6. Regressão e chamadores.** O consumidor é chamado pelo comando do cron. Semeadura, órfãs, absolvidos e lastro conservam seus respectivos comandos. `app/chamados/management/commands/consumir_eventos_celula.py:26-31`, `app/ponto/management/commands/reconciliar_perguntas_orfas.py:30-31`, `app/chamados/management/commands/reconciliar_chamados.py:115`, `app/ponto/management/commands/fechar_cobranca_com_lastro.py:77`. Os dois dublês de lastro somente trocaram o leitor simulado. `app/ponto/tests/test_e4b_c5_sem_banco.py:175`, `app/ponto/tests/test_o231_lastro_mede_uma_vez.py:46`. Nenhum órfão novo identificado.
-
-**7. Proibido.** Nos diffs fornecidos, nenhum toque em motor, migration, app, guarda, retenção do TXT ou segunda função mensal. A conta continua usando `recalcular_fechamento_mes`. `app/chamados/reconciliador.py:1830-1845`. A ativação continua dependendo de ação explícita autorizada. `app/colaboradores/services/estrutura.py:21-28`.
-
-**8. Laço.**
-
-- Uma seleção por evento por passada, inclusive adiados e falhos, preservada por `lidos`. `app/chamados/reconciliador.py:1739-1743`.
-- Regeneração espera sua etapa financeira. `falhas_regen` atravessa as voltas e impede a entrega ordinária correspondente. `app/chamados/reconciliador.py:1719,1759-1793`.
-- Chegada contínua de pedidos exclusivamente de batida não amplia os grupos ordinários. Regenerações ampliam, conforme B4. `app/chamados/reconciliador.py:1745-1755`.
-- A baixa usa instante igual ou posterior à criação de todos os eventos do grupo. Pode superar a criação de evento ainda não lido, pois não representa uma fronteira global da fila. `app/chamados/reconciliador.py:1722-1729,1749-1758,1802`.
-- Sem prazo explícito, continua saindo no vazio e usando o teto padrão de 45 segundos, sujeito ao B4. `app/chamados/reconciliador.py:1545,1714-1715,1732-1738`.
-- `eventos` conta seleções uma única vez. `colabs` conta trabalhos concluídos segundo a convenção anterior do comando. `app/chamados/reconciliador.py:1743,1803-1806`, `app/chamados/management/commands/consumir_eventos_celula.py:32-36`.
-- Recuperação chegada durante o lote aguarda a próxima leitura integral. Com B4, essa espera pode ser indefinida. `app/chamados/reconciliador.py:1730-1731`.
-
-Identidade Git independente, resultados individuais dos mutantes, medida da sombra, suíte inteira e pouso [nao verificado]. [nao verificado]
-
-## 28/12 10:14 · sessao adb7f739da53 · CHAMADOS-NAO-LIDO-FORA-DA-TELA · construtor · origem=Code
-
-RESUMO: verde | proximo: Code rodar selo e mutante, Opus verificar | onde: bin/sombra_regras_pessoais.py:188
-
-D-1. Incluída a isenção com o motivo exato. Os escritores gravam apenas pessoa, sistema ou nulo (app/chamados/models.py:1897, app/chamados/services/nota.py:90-95).
-
-D-2. Nenhuma outra coluna criada ou alterada pela obra ficou fora do inventário (app/chamados/migrations/0064_origem_mensagem_dp.py:8, bin/sombra_regras_pessoais.py:164-188).
-
-RED. Mutante: retirar exclusivamente a linha 188. O selo deverá acusar a coluna ausente (bin/inventario_pessoal_dos_modelos.py:78-92, bin/tests/test_inventario_pessoal_no_commit.sh:44-48). Execução do selo, mutante e ensaio da sombra [nao verificado].
-
-Entrega: uma linha de produto, zero de teste. [nao verificado]
-
-## 28/12 10:13 · sessao 811c3cc08a69 · CHAMADOS-NAO-LIDO-FORA-DA-TELA · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 6 | proximo: seguir a ordem avalizada | onde: CLAUDE.md:31-32 [nao verificado]
-ITENS: 1 verde | 2 verde | 3 verde | 4 verde | 5 verde | 6 verde | 7 verde | 8 verde | 9 verde | 10 verde [nao verificado]
-
-**DIVERGENCIA**
-
-Nenhuma encontrada. As dez escolhas correspondem às opções do aval fornecido.
-
-1. **Hora:** a cura menor respeita o formato integral produzido pelo formulário. O sufixo livre do contraexemplo fica excluído. app/chamados/services/declaracao_texto.py:160-161,452-454.
-2. **F4:** pouso autorizado com os dois bloqueios aceitos. O desempenho abaixo do alvo também tem saída prevista. x_2_as_dez_paradas.txt:7, app/docs/CORTES.md:2859-2864.
-3. **F5:** cobrança primeiro, uma volta dos botões limitada aos casos (3) e (4), pouso posterior à F4. x_2_as_dez_paradas.txt:1, app/docs/CORTES.md:2943-2944.
-4. **Chamados:** a linha do inventário acompanha a migration que introduz o campo, conforme a cura avalizada. x_2_as_dez_paradas.txt:10, bin/sombra_regras_pessoais.py:164-168.
-5. **Contas:** cinco casos, tetos e leitura final preservados. x_2_as_dez_paradas.txt:4, app/docs/CORTES.md:2875,2883.
-6. **Quatro pontos:** depois da chave, com nova contagem de contas antes dos pousos. x_2_as_dez_paradas.txt:3, app/docs/CORTES.md:3009.
-7. **Rescisão:** somente os três casos, mantendo a espera da competência 12. x_2_as_dez_paradas.txt:8, app/docs/BACKLOG.md:1558.
-8. **F3:** escopo, tetos e espera da competência 12 respeitados. x_2_as_dez_paradas.txt:6, app/docs/CORTES.md:2835-2838.
-9. **Dia da batida:** leitura cega primeiro, construção limitada às causas dos 14 dias, sem pouso. x_1_aval.txt:10, x_2_as_dez_paradas.txt:5, CLAUDE.md:123. [nao verificado]
-10. **Esmeril:** bancada limitada aos sete itens, em cópia, atrás do produto. x_1_aval.txt:11, x_2_as_dez_paradas.txt:9.
-
-**OBSERVACAO**
-
-1. **APROVA-DIFF:** a correção das 09:25 está certa. Os itens 2, 3, 4 e 5 estão cobertos pelo rito corrigido. app/docs/CORTES.md:2860,2943,2883, bin/disjuntor.py:2587-2605.
-2. **Dinheiro:** nenhum dos quatro bloqueios aceitos de F4 e F5 demonstra gravação de dinheiro errado ou alteração de competência exportada. Há perda de trilha e aviso duplicado que o revert não desfaz. São consequências expressamente aceitas. x_2_as_dez_paradas.txt:1,7.
-3. **Hora:** incluir entre os sufixos fixos o literal `sem motivo informado`, também produzido pelo formulário. app/chamados/services/declaracao_texto.py:454.
-4. **Chamados:** conferir a liberação do B3 por aprovação independente da árvore curada e atualizar o resumo antigo que ainda acusa um bloqueio. .claude/skills/paradas-e-avais/SKILL.md:24-34.
-5. **F3:** explicitar a prova e a releitura dos três casos na ordem do construtor, como exige a opção aceita. x_2_as_dez_paradas.txt:6.
-6. **Construtores:** Codex pode escrever o inventário e os arquivos comuns de app/ e migrations. São exclusivos do opus `app/config/crons.py`, caminhos com segmento `models/` e os residuais do wrapper. O motor exige aval explícito. bin/codex_pergunta.sh:317-359, CLAUDE.md:123.
-
-**NAO VERIFICADO**
-
-- Contratos de 28/12 ausentes da cópia, listas completas de arquivos das voltas futuras e identidade dos commits citados. [nao verificado] [nao verificado]
-- Motivos das 282 notas, contagem atual de supervisores, entrega da competência 12, recibos finais e resultados das provas futuras. [nao verificado]
-
-## 28/12 10:13 · sessao 573ce1d3df99 · FOLHA-GESTAO-ETAPA-3 · leitura · origem=Code
-
-RESUMO: achado | mesma classe sim | decisao continuar | proximo: REDs da volta 2 | onde: app/folha/services/gestao_fechamento.py:62
-
-**B3 — mesma classe? nao**
-
-- x_1 B3: “conserva o contador Pendentes da página”. `app/folha/views_gestao.py:213-235` (1ccff5778).
-- x_2 B3: “substitui esse filtro por Aprovados”. `app/folha/views_gestao.py:163-178` (425afd1a7).
-- Antes, a atualização parcial deixava o contador velho. Agora, o redirecionamento atualiza a página, mas aciona a substituição incondicional do filtro, que já existia no retorno dos atos. São erros de desenho distintos. `app/folha/views_gestao.py:164-168,213-235` (x_1) e `:162-167,224-227` (x_2).
-- A cura fica em `_lista_colunas`, preservando o filtro quando a pessoa ainda pertence a ele. `app/folha/views_gestao.py:163-167`.
-
-**B4 — mesma classe? sim**
-
-- x_1 B4: “a pessoa só pode ser filtrada pelo balde da fotografia”. `app/folha/services/gestao_fechamento.py:18-24` (1ccff5778).
-- x_2 B4: “A Folha exclui a empresa inativa”. `app/folha/services/gestao_fechamento.py:61-63` (425afd1a7).
-- Origem comum: subordinar a leitura vigente ao universo da fotografia. Os dois commits restringem o universo da competência às empresas visíveis no seletor. `app/folha/services/gestao_fechamento.py:58-60` (x_1) e `:61-63` (x_2).
-- A cura fica em `ler_fechamentos`, usando o universo da competência e as janelas das empresas efetivamente presentes nele. O detalhe individual também precisa respeitar esse universo. `app/folha/services/gestao_fechamento.py:57-103,108-113`; `app/ponto/services/fechamento.py:561-572`.
-
-**Impacto**
-
-- B3: afeta quem abre uma pessoa cujo estado mudou em outra sessão e permanece no filtro escolhido. `app/folha/views_gestao.py:163-167,224-227`.
-- B4: afeta quem consulta Rescisão em Todas, quando há desligados na janela pertencentes a empresas inativas. `app/folha/services/gestao_fechamento.py:61-63,91-103`.
-- Atualmente a Folha exige `ver_folha` e `ver_saude_sistema`. Usuários efetivos, quantidade de afetados, dias, minutos por competência e existência atual do cenário B4 [nao verificado]. `app/folha/views_gestao.py:31-34`.
-
-**DECIDIDO PELA LEI PARADA 3 — continuar | contestavel**
-
-A regressão B3 e a igualdade obrigatória B4 impedem o pouso. A redução por impacto inferior a dez colaboradores carece de medição. Ambas as correções cabem no desenho existente e no teto de três voltas. `CLAUDE.md:166-171,221-235,250-281`; `app/docs/CORTES.md:2964-2967`; `app/docs/LEIS.md:59-60,813`.
-
-**Contrato da volta 2**
-
-1. B3 — corrigir `_lista_colunas` para conservar o filtro vigente quando a pessoa ainda pertence a ele. `app/folha/views_gestao.py:163-167`.
-2. RED B3 — ampliar V6 com Sem escala: aprovação em outra sessão, mesma pessoa aberta, filtro conservado, etiqueta Aprovado e contador atualizado. `app/folha/tests/test_gestao_volta1.py:78-98`.
-3. B4 — corrigir `ler_fechamentos` para usar o universo anterior em Todas, carregando as janelas por empresa em lote. `app/folha/services/gestao_fechamento.py:57-103`.
-4. Garantir que a seta individual abra também a pessoa admitida nesse universo. `app/folha/views_gestao.py:212-227`; `app/folha/services/gestao_fechamento.py:108-113`.
-5. RED B4 — ampliar V7, desligando e desativando pelas portas cadastrais. Contador e identidades iguais aos da tela anterior, inclusive no detalhe. `app/folha/tests/test_gestao_volta1.py:100-109`; `app/colaboradores/views.py:597-638,1690`.
-6. Preservar os juízes existentes, atos, permissões, fotografia, PDF, Raio-X, TXT, motor e telas antigas. `app/docs/CORTES.md:2960-2966,2978`.
-7. RED primeiro, defeitos plantados, verificador, suíte inteira e leitura final. Pouso somente após a entrega da 12/2026. `app/docs/CORTES.md:2964-2965`.
-
-Código conferido nas duas cópias. Hash Git independente e execução dos testes [nao verificado]. [nao verificado]
-
-_7939 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7943 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
