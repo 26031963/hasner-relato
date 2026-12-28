@@ -19818,6 +19818,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**28/12 16:37:30 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:9ecec178bb (41 car., na trilha privada)
+
 **28/12 16:07:42 disjuntor (NEGOU CHAVE)** -- agente principal -- Bash -- alvo sha1:ce95699523 (1359 car., na trilha privada)
 
 **28/12 16:07:21 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:206c7eb2bf (299 car., na trilha privada)
@@ -27357,3 +27359,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 16:30 colhido ESCOPO-POR-BASE r_ch8/r.rc (16:29 rc=0): a chave das Contas com a cura do /admin/ da Hasner passa na prova, e os 2 defeitos plantados caem. Segue para a junção do comboio seguinte
 - 16:32 colhido PILHA-VOLTA-CURTA-2812-1626 r.rc (16:31 rc=0): conferência refeita verde, com o placar em pouso próprio depois do produto (L-105)
 - 16:33 colhido ESCOPO-POR-BASE construtor_uac4/r.rc (16:33 rc=0): a tela Contas e setores no desenho, lote 1, com 247 linhas de produto de 290 e 263 de teste de 330; ruff e mypy limpos. Falta gravar, provar com defeitos e escrever o lote 2, Atividades
+- 16:35 recebido UAC-SENHA-E-BLOQUEIO-2812-1630 (corte Ronald; literal em logs/avais/UAC-SENHA-E-BLOQUEIO-2812-1630/x_1_aval.txt): fatia nova da ESCOPO-POR-BASE, senha e bloqueio da conta de gestão, antes da T1. IMPACTO: 0 colabs, 0 min, comp nenhuma; 27 contas da equipe (AVISO das 15:22). Vaga: depois da tela no desenho e do miolo; pouso próprio depois da chave no ar
+- 16:35 DESPACHO UAC-SENHA-E-BLOQUEIO-2812-1630: conferência, censo e construtor -> Codex | verificador -> Codex | prova, junção, sonda de produção e pouso -> sessão | leitura final -> opus
+- 16:35 ENTRADA-DE-OBRA UAC-SENHA-E-BLOQUEIO-2812-1630 (registra e não barra, por ordem do corte): (1) o sistema erra hoje, a marca some no login seguinte e a conta ligada a quem saiu segue aberta; (2) 27 contas, 0 colabs; (3) não cabe em lista; (4) consome a chave, que sobe antes; (5) teto 400 linhas de produto, 550 de teste e 1 volta
+- 16:38 ESCOPO-POR-BASE construtor_uac5 (Atividades): recusado às 16:37 antes de abrir, porque o corte novo UAC-SENHA-E-BLOQUEIO-2812-1630 ainda está em conferência; armado de novo, abre sozinho com o verde dela
+- 16:40 colhido ESCOPO-POR-BASE r_uac4/r.rc (16:39 rc=1): 44 de 45 testes passam, a tela em 1440 px passa nas duas cascas; em 375 px o navegador de teste abria com 500, e o teste parou ali. Acertado o navegador, uma condição, e a prova largada de novo em r_uac4b, com os outros testes que pedem tela estreita

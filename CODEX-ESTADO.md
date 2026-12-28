@@ -1,7 +1,70 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 16:33** · publicado em **28/12/2026 16:34** (UTC-3)
+> Ultima resposta processada: **28/12/2026 16:39** · publicado em **28/12/2026 16:39** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 16:39 · sessao e77d6ccc291f · PILHA-DA-BATIDA-RECALCULO-INLINE · construtor · origem=Code
+
+RESUMO: achado | proximo: Code certificar RED-CERTO, mutantes e suite; opus verificar | onde: app/ponto/views.py:1450
+
+## Entrega
+
+**30 linhas adicionadas de produto e 90 de testes**, respectivamente 22 e 3 removidas no diff. [nao verificado]
+
+- A conferência conta a lavratura sem mensal uma vez por pessoa, excluindo a recuperável. A porta preserva a competência entregue. `app/relatorios/cartao_pela_celula.py:221`, `app/folha/porta_export.py:540`
+- O ramo órfão de `divergencia` saiu. `_totais_da_lavratura` conserva seu outro leitor. `app/relatorios/cartao_pela_celula.py:273`, `app/relatorios/cartao_pela_celula.py:422`
+- O placar publica o contador ausente usando a saída existente. `bin/placar_code.sh:330-334`
+- Aprovar todos ou a última conta aberta permite a tranca pelo escritor existente. `app/ponto/views.py:1450-1452`
+
+## RED-CERTO
+
+REDs escritos antes da cura. Execução na BASE e nos mutantes **[nao verificado]**.
+
+| RED esperado | Teste | Mutante literal | [nao verificado]
+|---|---|---|
+| Lavratura sem mensal conta 1 | `app/folha/tests/test_porta_conta_pendente.py:205` | Apagar a linha `ids.update(...)` em `app/relatorios/cartao_pela_celula.py:228`. |
+| Recuperável conta 0 | `app/folha/tests/test_porta_conta_pendente.py:210` | Apagar a linha `ids.difference_update(...)` em `app/relatorios/cartao_pela_celula.py:229`. |
+| Entregue mantém o resultado da porta | `app/folha/tests/test_porta_conta_pendente.py:217-222` | Substituir a atribuição de `exportadas` por `exportadas = []` em `app/folha/porta_export.py:541`. |
+| Placar publica 1 | `app/folha/tests/test_porta_conta_pendente.py:234` | Substituir o `echo` de `bin/placar_code.sh:334` por `:`. |
+| Todos aprovados, tranca e chamado encerrado | `app/ponto/tests/test_recalculo_apaga_aprovacao.py:236` | Trocar `empresa_id and not (_pulados or _contas)` por `empresa_id and not _sel and not (_pulados or _contas)` em `app/ponto/views.py:1450`. |
+| Uma de duas permanece aberta | `app/ponto/tests/test_recalculo_apaga_aprovacao.py:256` | Apagar `and not abertos_empresa.exists()` em `app/ponto/views.py:1450`. |
+| Botão para mês aprovado | `app/ponto/tests/test_recalculo_apaga_aprovacao.py:270` | Restaurar `pode_aprovar = any(trava_do_grupo(r['travas']) is None for r in _abertos)` em `app/ponto/views.py:1220`. |
+| POST sem seleção tranca | `app/ponto/tests/test_recalculo_apaga_aprovacao.py:271-272` | Apagar `and not _so_trancar` em `app/ponto/views.py:1400` e `:1411`. |
+| Mês vazio permanece aberto, POST repetido é idempotente | `app/ponto/tests/test_recalculo_apaga_aprovacao.py:264`, `:273` | Apagar `and aprovados_empresa.exists()` dos predicados em `app/ponto/views.py:1399`, `:1450`, ou apagar a guarda `and not _fech.periodo_trancado(empresa_id, mes, ano)` em `:1399`. |
+
+**Teste da BASE restaurado:** antes cobrava `aviso`, período aberto e `assertIsNone`; agora cobra `sucesso`, período bloqueado e `assertIsNotNone`. `app/ponto/tests/test_recalculo_apaga_aprovacao.py:226-228`
+
+O teste do placar requer a cópia contendo `bin/`. `app/folha/tests/test_porta_conta_pendente.py:228-229`
+
+Testes, mutantes, compilação e comportamento em produção **[nao verificado]**, conforme o brief. [nao verificado]
+
+LEI-AKITA: origem=app/relatorios/cartao_pela_celula.py:221 e app/ponto/views.py:1450, testemunha=app/ponto/services/fechamento.py:1820 e :1929, RED=app/folha/tests/test_porta_conta_pendente.py:189 e app/ponto/tests/test_recalculo_apaga_aprovacao.py:236, quem-mais-le=app/folha/porta_export.py:540 e app/relatorios/management/commands/cartao_x_txt_divergentes.py:62 e bin/placar_code.sh:333 e app/templates/ponto/fechamento.html:223, juizes novos=0, padrao=juiz unico / escritor unico (app/docs/GLOSSARIO.md:12)
+
+## 28/12 16:39 · sessao dc85e64e9413 · ESCOPO-POR-BASE · verificador · origem=Code
+
+RESUMO: vermelho | divergencias 2 | observacoes 11 | proximo: acertar o rito e registrar o corte | onde: app/docs/CORTES.md:2385
+
+**DIVERGENCIA**
+- 1. O plano omite o checador de import tardio. A regra exige sua execução antes de reservar a VM. Acrescentar a conferência contra o commit no ar e, se ainda empilhada, contra a CHAVE (app/docs/CORTES.md:2385-2387).
+- 2. O plano prevê laudo `APROVADO`. A migration exige também `APROVA-DIFF` com o digest do pouso. Acrescentar o recibo literal (.claude/skills/codex-e-agentes/SKILL.md:29-32).
+
+**OBSERVACAO**
+- 1. O texto do aval preserva o escritor único, o juiz existente e as emendas autorizadas (CLAUDE.md:26-28; app/docs/CORTES.md:2886,2896,3168).
+- 2. O item (5) é compatível com a CHAVE: bloqueia automaticamente a conta comum e avisa sobre a integral. O bloqueio original do login pessoal continua devido (app/docs/CORTES.md:2886; app/core/credenciais.py:103-115).
+- 3. Registrar as perguntas de entrada, o brief e o acréscimo de teto compartilhado pelas T1/T2. Incluir os itens (6)-(10) no Pronto delas (CLAUDE.md:255-283; x_1_aval.txt:20,22).
+- 4. Explicitar as provas de Exigir, desligamento comum e integral, e contrato intacto da troca de senha do app (x_1_aval.txt:22).
+- 5. O AVISO exige, além das cinco contagens, os casos anteriores a 10/09 excluídos da marca e as contas integrais poupadas do bloqueio (x_1_aval.txt:6,10,22).
+- 6. O site consulta a troca antes de `login()` e novamente no dashboard. Redefinir apaga `last_login` (app/core/views.py:58-60,144-146; app/core/credenciais.py:185-189).
+- 7. A trilha da troca pelo dono está documentada desde 10/09 e tem teste próprio (app/core/credenciais.py:1,224-227; app/core/tests/test_bug116_credencial_deixa_trilha.py:145-153).
+- 8. Desligamento imediato e agendado convergem no mesmo serviço. Hoje bloqueiam o usuário pessoal. A trilha do novo bloqueio precisa ser estrita (app/colaboradores/services/desligamento.py:230-231; app/colaboradores/management/commands/efetivar_desligamentos_agendados.py:45; app/core/observ.py:94-110).
+- 9. Linha nova em `CredencialUsuario`, por si só, não derruba o app. A recusa depende da versão ou de `desde` posterior ao token (app/api/credencial.py:78-97,109-135).
+- 10. Ambas as APIs emitem e renovam JWT. Incluir a ponte WebView no censo. O SSE abre diretamente pela sessão do banco, fora do middleware Django (app/api/views.py:28,78,3014; app/api/views_core.py:21,128; app/core/views.py:1260; app/sse_server.py:31-82).
+- 11. Na cópia atual, a nova dependência de colaboradores não fecha ciclo. Já existe dependência nesse sentido; a ligação está em 0059 (app/core/migrations/0018_carga_semanal.py:37-40; app/colaboradores/migrations/0059_ligacao_conta.py:8-11).
+
+**NAO VERIFICADO**
+- A cópia não contém `.git`. `git show refs/rescaldo/c26-chave` falhou. Implementação da CHAVE, árvore futura do miolo e pedidos T1/T2 [nao verificado].
+- Implementação do sinal `update_last_login` dentro da biblioteca Django e cobertura histórica de todas as portas de troca [nao verificado].
+- Cortes posteriores ao conteúdo da cópia, contagens de produção e eventual sobreposição entre contas integrais e logins pessoais [nao verificado].
 
 ## 28/12 16:33 · sessao abe09ea5040b · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
 
@@ -631,36 +694,4 @@ Para distinguir contas futuras, pode-se preservar a hora da lavra do motor no JS
 
 Estimativa com prova adicional: 18 linhas de produto e 45 de teste [nao verificado]. [nao verificado]
 
-## 28/12 15:56 · sessao 16efce7e0dc8 · - · - · origem=Ronald (tmux)
-
-**Caso 1 — cura mínima.** Na montagem, comparar cada `DiaPago` motor do recorte com o mês e ano da competência vigente. Recusar a pessoa quando divergirem. O caso de 21–27/12 lavrado em 12/2026 e alcançado pela rescisão de 01/2027 passa a ser detectado independentemente de renomeação, homônimos ou transferência direta pelo cadastro. [app/folha/services/rescisao_txt.py:115-129; app/folha/services/rescisao.py:14-18; app/ponto/janelas.py:22-45]
-
-- `DiaPago` e `FechamentoMensal` guardam a pessoa e a competência, sem empresa histórica. A marca externa identifica empresa e competência, sem pessoa. A lista mensal nova identifica os três por PK. [app/ponto/models.py:320-328,410-415; app/folha/models.py:78-102,248-258]
-- A divergência demonstra risco, ainda que o mensal antigo esteja por pagar. A recusa mais ampla pode bloquear essa conta legítima. Também não identifica pagamento anterior quando a linha antiga já foi apagada ou relavrada. [app/ponto/services/dia_pago.py:364-381] Incidências [nao verificado].
-- A lei manda reconhecer participantes por cadastro, admite confirmação para legado e proíbe juiz novo. [app/docs/CORTES.md:2215-2216]
-- Mensagem em `_MOTIVOS`: “A conta deste dia pertence a outra competência. Confira se já foi paga e acerte na Domínio antes de gerar.” [app/folha/views_rescisao.py:91-92]
-
-**REDs:** renomeação da origem, homônimos, transferência pelo cadastro sem histórico, todos com dia gravado em competência anterior, e variantes de marca externa e mensal legado. Guarda com competência coerente e empresa terceira marcada continua gerando. [app/colaboradores/tests/test_empresa_corte_com_arquivo.py:79-102; app/folha/tests/test_rescisao_txt.py:70-90,396-412] Estimativa de 8 linhas de produto e 45 de teste [nao verificado].
-
-A recusa administrativa excessiva por homônimos mora em `validar_corte_empresa`, cuja correção não decorre da guarda de montagem. [app/colaboradores/services/estrutura.py:34-56, anexo x_5]
-
-Leitores da montagem: veredito, fotografia e gaveta. [app/folha/services/rescisao_veredito.py:74-90,213-222; app/folha/views_rescisao.py:146-172]
-
-## 28/12 15:50 · sessao e54933d91127 · TXT-RESCISAO-DOMINIO · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 6 | proximo: decisao do LACO antes do construtor | onde: app/docs/CORTES.md:1734
-
-**DIVERGENCIA:** nenhuma. O plano respeita o escopo literal do aval. (x_1_aval.txt:1; app/docs/LEIS.md:62)
-
-**OBSERVACAO 1:** correspondência correta dos casos autorizados com os bloqueios 1, 3 e 5. Os bloqueios 4 e 2 ficam na lista. (x_2_a_pergunta.txt:1; x_3_a_releitura.md:5-28)
-**OBSERVACAO 2:** escalada ao opus suspensa até 30/12 às 18h. A dispensa da pergunta de impacto para esta obra consta do corte anterior. (app/docs/CORTES.md:1734,2251)
-**OBSERVACAO 3:** a prova anterior ao verificador deve passar pela `volta_intermediaria.sh`. O desenho deve declarar padrão e censo dos sítios tocados. (CLAUDE.md:150-154,177; app/docs/LEIS.md:146)
-**OBSERVACAO 4:** defeitos plantados uma vez na cadeia final. Import tardio após o commit. Bateria de host já incluída na volta de pouso. (app/docs/CORTES.md:921,2385; bin/volta_intermediaria.sh:75-79)
-**OBSERVACAO 5:** ordem, última volta e condição de subida respeitam o aval. Lei e `!` continuam sendo travas. (x_1_aval.txt:1)
-**OBSERVACAO 6:** reconciliar os 173 desligados da primeira sonda com os 172 da segunda. Houve 134 montagens, 54 com recusa, 80 sem recusa e 38 erros. (x_4_as_medidas.txt:5,13-14)
-
-**NAO VERIFICADO:** registro do aval das 15:40 e da pergunta das 15:33 nos documentos da cópia.
-**NAO VERIFICADO:** código do commit 38ae84360, suas duas migrations e reprodução independente dos cinco bloqueios.
-**NAO VERIFICADO:** incidência específica dos casos (2) e (3) em produção pela sonda fornecida.
-
-_8028 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8030 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
