@@ -1,7 +1,72 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 04:49** · publicado em **28/12/2026 04:51** (UTC-3)
+> Ultima resposta processada: **28/12/2026 04:56** · publicado em **28/12/2026 04:56** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 04:56 · sessao d7a890ab284f · - · - · origem=Ronald (tmux)
+
+- A tarefa usa `prazo_s=45` e trava exclusiva por esquema, com isolamento entre bancos. `app/chamados/reconciliador.py:1545-1576`, `app/config/crons.py:446`.
+- O preparo deve omitir `prazo_s` para evitar esperar os 2.700 segundos mesmo após drenar a fila. `app/chamados/reconciliador.py:1708-1728`.
+- O commit pode ser observado com `transaction.on_commit` registrado após o INSERT da batida. `criado_em` antecede o commit. `app/ponto/models.py:84`, `app/ponto/registro_batida.py:177-187`.
+- `recalculado_em` recebe o horário do início do lote. Conservar também a latência até a visibilidade da baixa. `app/chamados/reconciliador.py:1716,1824`, `app/ponto/portas/celula.py:1747-1748`.
+- O teste `SeloAppOffTest.test_RED_tres_portas_off_mesmo_percurso` confere resposta, sequência SQL, leitura adicional da chave, callbacks e mensal nas três portas. `app/ponto/tests/test_selo_chokepoint_escrita.py:587-631`. Comparação direta com o commit 3935de20b [nao verificado].
+
+## 28/12 04:55 · sessao 46dd7495da1b · - · - · origem=Ronald (tmux)
+
+- Identidade das perguntas por colaborador, dia, motivo, instância e episódio. Compare também resposta, estado, via de resolução e presença dos carimbos. Normalize o episódio por timestamp/tipo da batida para evitar dependência da sequência de PKs. `app/chamados/models.py:3033-3060,3173-3214,4310-4326`.
+- Identidade das decisões de HE por colaborador/dia, estado, minutos decididos, origem e condição de revogação. `app/ponto/models.py:1353-1409`.
+- Retorne somente os hashes das projeções ordenadas, incluindo os campos textuais no digest.
+- O carimbo `recalculado_em` representa o instante tomado pelo consumidor antes da lavra. A visibilidade pós-commit continua relevante como medida complementar. `app/chamados/reconciliador.py:1714-1718,1796-1824`.
+
+## 28/12 04:52 · sessao 8dcbc3e9c7d6 · BOTAO-PRESO-NO-ENVIANDO · leitura · origem=Code
+
+RESUMO: E | mesma classe: sim | sobra no ar: 3 | perguntas de lei: 0 | onde: CLAUDE.md:166-174
+
+1. **Mesma classe? Sim.** Perda da trava durante um POST por recriação do botão.
+
+   - x_3, bloqueio 2 — “recria o botão habilitado, enquanto o POST original continua”. `app/templates/holerite/_celula_parcial.html:8`
+   - x_4, bloqueio 3 — “criando botões habilitados e uma fila independente enquanto o POST anterior continua”. `app/templates/core/_drawer_generico.html:24-40`
+
+2. **Impacto.** Em 120 dias, 6 eventos de envio e 1 de disparo de job, segundo x_5. Podem corresponder ao mesmo envio. `app/holerite/servicos.py:134-141`, `app/holerite/views.py:671-678`
+
+   - Pessoas afetadas e minutos perdidos por competência [nao verificado].
+   - Impacto direto sobre o cálculo da folha: zero, pelo alcance da cura. `app/templates/holerite/_celula_lista.html:27-41`
+   - Enquadramento abaixo de dez colaboradores [nao verificado]. `CLAUDE.md:263-269`
+
+3. **R1 — Sim, quanto às regressões introduzidas pela fila.** Sem `hx-sync`, emissores distintos disparam pedidos independentes. Desaparece o descarte pela fila compartilhada. Permanece a corrida preexistente pela ordem das respostas. `app/templates/holerite/_drawer_celula.html:16`, `app/core/tests/vendor/htmx-1.9.10.min.js:1`
+
+4. **R2 — Sim.** A regra que devolve opacidade `.75` e cursor `progress` ao Ver mais independe da fila. `app/templates/holerite/_drawer_celula.html:65`, `app/templates/holerite/_celula_lista.html:160-163`
+
+5. **R3 — Os dois defeitos são preexistentes**, considerando a base fornecida em x_1. Identidade Git do commit de produção [nao verificado]. [nao verificado]
+
+   | Percurso | Produção, conforme x_1 | Cura reduzida |
+   |---|---|---|
+   | Filtro | GET → POST → GET substitui a lista → botão novo habilitado → segundo POST possível. | Mesmo percurso. O formulário conserva o indicador, mas o botão novo está habilitado e mostra repouso. |
+   | Reabertura | POST → fechar → reabrir por `fetch` → formulário novo → segundo POST possível. | Mesmo percurso. O indicador pertence ao formulário antigo. |
+
+   Evidências: `app/templates/core/_filtro_universal.html:20-24`, `app/templates/holerite/_celula_parcial.html:8`, `app/templates/core/_drawer_generico.html:13-40,87-94`, `app/templates/holerite/_drawer_celula.html:61-65`.
+
+   Nos estados descritos, a redução não agrava os dois defeitos. A proteção perdida continua sendo a do elemento recriado. Demais estados e execução independente [nao verificado].
+
+6. **R4 — Proteção no servidor.**
+
+   - **Validar e enviar:** exclui holerites já avisados. `app/holerite/servicos.py:92-93,144-157`
+   - **Reenviar:** exclui os já lidos e os avisados nas últimas 24 horas. `app/holerite/servicos.py:17,103-108`
+   - **Sem proteção:** dois pedidos concorrentes podem carregar o mesmo estado anterior ao carimbo. O push precede a atualização de `avisado_em`. O caminho por job também admite disparos concorrentes. `app/holerite/servicos.py:109-115`, `app/holerite/views.py:553-584,635-649`
+
+   Duplicidade efetiva em produção [nao verificado].
+
+7. **R5 — Bloqueiam a cura reduzida.** A distinção legal é explícita.
+
+   - Bloqueio — “Bloqueiam a regressao criada pela volta, o bug provado no caminho da fatia”. `CLAUDE.md:167-168`
+   - Saldo — “Reproducao so em memoria, com ausencia de produtor nas portas de producao pertinentes demonstrada, segue o destino do saldo”. `CLAUDE.md:170`
+   - Persistindo dúvida — “Duvida bloqueia”. `CLAUDE.md:171`
+
+   Os dois percursos têm produtores nas próprias portas dos botões curados e contrariam a trava exigida pela L5. A ausência de duplicidade medida não demonstra ausência desses produtores. `app/docs/LEIS-UI.md:56-60`, `app/holerite/views.py:605-619,734-747`
+
+8. **DECIDIDO PELA LEI PRINCIPIO + ENTRADA-DE-OBRA (5): E — ENCERRAR | contestavel.** O teto gasto permite redução somente se satisfeitos os bloqueios vigentes. `CLAUDE.md:277-281`
+
+   **Registro de saldo proposto:** BOTAO-PRESO-NO-ENVIANDO — encerrada sem pouso, cópia a guardar. Permanecem o defeito original nos dois botões e os dois percursos de perda da trava. Pendência estrutural de envio concorrente registrada para futura entrada, conforme `CLAUDE.md:283-284` e `app/holerite/servicos.py:92-115`.
 
 ## 28/12 04:49 · sessao da84d2271e90 · BOTAO-PRESO-NO-ENVIANDO · verificador · origem=Code
 
@@ -1142,135 +1207,4 @@ O percurso original foi preservado. `app/core/tests/test_smoke_holerite_botao_en
 
 LEI-AKITA: origem=app/templates/holerite/_drawer_celula.html:16, testemunha=pedido em curso do htmx, RED=a/b/c/d, quem-mais-le=só a gaveta, juizes novos=0, padrao=Single Writer Principle.
 
-## 28/12 04:14 · sessao 8e327c2e23a4 · CENTRAL-DE-ACAO-LISTA-F4 · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 0 | commit a6718802fa77e1a4638a7a23d50b0b926b04d498 | proximo: encerrar sem pouso | onde: app/chamados/services/lista_resolver_lavrada.py:333
-
-**B1 — Classe ainda aberta.** Mesmo bloqueio de x_5, pela perda da proteção contra o reaparecimento de decisões. CLAUDE.md:166–172.
-
-1. Com trilha gravada, duas abas, novo login e outra conta estão cobertos. A consulta independe da sessão. Sem trilha, a cobertura depende da marca de emergência. app/chamados/services/resolver_lavrado.py:112–118.
-2. **Sequência bloqueante:** POST `decidir` → falham os avisos, a invalidação e a auditoria → decisão confirma → falha o INSERT da marca no `on_commit` → outra conta abre Resolver e encontra o caso antigo na tabela pronta. Existe ainda uma janela entre o commit e a gravação bem-sucedida da marca. app/chamados/views_resolver.py:430–447, app/chamados/services/lista_resolver_lavrada.py:324–343.
-3. RED faltante: `test_B1_login_novo_sem_trilha_e_marca_acaba`, atingindo também o INSERT em `django_session`. O ato permanece gravado, mas falham a resposta de sucesso e a garantia de leitura viva. app/chamados/tests/test_resolver_lavrado.py:422–457.
-4. A marca contém somente `resolver=True`, sem identidade autenticada. A invalidação de sessões por login exige `_auth_user_id`. Abertura ou derrubada de sessão por colisão com chave autenticada [nao verificado]. app/chamados/services/lista_resolver_lavrada.py:332–334, app/core/views.py:29–42.
-5. **Isolamento entre clientes incompleto.** A tabela é compartilhada e o CRC32 admite colisão. Conferi em memória que `cliente_16wtkpz` e `cliente_1v8pxjl` produzem `d428c0dd`. Ambos são nomes admitidos pela porta de provisionamento. Uma marca de um cliente força leitura viva no outro. O `test_B1_marca_de_outro_cliente` falharia com esse par. app/config/settings/saas.py:22–53, app/tenants/views.py:43–54, app/tenants/services.py:5–11, app/chamados/tests/test_resolver_lavrado.py:511–518.
-6. Com relógios concordantes, a montagem iniciada antes do commit conserva a marca, ainda que termine depois. A expiração de 30 minutos supera a validade de 25 minutos da geração antiga. Limpeza efetiva das sessões [nao verificado]. app/chamados/services/lista_resolver_lavrada.py:333–343, app/chamados/services/resolver_lavrado.py:20–27.
-7. Com relógios divergentes, um publicador dois minutos adiantado pode carimbar uma fotografia anterior ao commit com hora posterior à marca. A comparação libera a tabela cedo demais. O teste das duas abas falharia com essa divergência. app/chamados/services/lista_resolver_lavrada.py:271–282,341–343, app/chamados/tests/test_resolver_lavrado.py:464–509.
-8. A trilha recebe baixa por UUID e usuário na próxima integral bem-sucedida que a enxergar. O cron dispara a cada dez minutos. Falha persistente da baixa estrita pode manter todos no ao vivo indefinidamente, pois desfaz a publicação e inexiste prazo alternativo. Tempo efetivo [nao verificado]. app/chamados/services/lista_resolver_lavrada.py:346–352,438–478, app/config/crons.py:431–432.
-
-**B4 — Classe ainda aberta.** A recusa de deadlock prevista em x_6 continua incompleta. CLAUDE.md:166–172.
-
-9. O `40P01` propagado e aquele capturado diretamente por `salvar_tipo` recebem rollback e a frase inteira. A mudança para `FOR NO KEY UPDATE` elimina a incompatibilidade anterior com a FK do vínculo novo. app/chamados/services/limbo_folgas.py:101–144, app/escala/services/cadastro_tipo.py:440–444.
-10. **Sequência bloqueante:** POST `aceitar_folga_limbo` → grava template → fechamento do LIMBO → `40P01` dentro de uma operação protegida pelo best-effort do S143 ou da auditoria → savepoint local desfaz essa operação → aceite continua e confirma. A exceção jamais chega ao tratamento exterior. app/chamados/views.py:464–467, app/chamados/services/limbo_folgas.py:120–144, app/chamados/signals.py:117–135, app/core/observ.py:138–154.
-11. RED faltante: ampliar `test_B4_deadlock_engolido`, empregando a mesma injeção SQL real de `40P01` na auditoria do aceite. Falharia a exigência de `RECUSA` e fotografia intacta. app/chamados/tests/test_resolver_decide.py:1747–1766, app/core/auditoria.py:17–26.
-12. O `40P01` eventualmente levantado pelo callback da marca após o commit também cairia na captura exterior, produzindo a frase «Nada foi gravado» depois da confirmação. app/chamados/services/lista_resolver_lavrada.py:333–334, app/chamados/services/limbo_folgas.py:99–144.
-13. O fechamento mantém as travas do template e das empresas durante os chamados, adquirindo também travas de colaborador, disputa, chamado e eventualmente contador DP. A consulta dos LIMBO segue a ordenação decrescente de criação. app/chamados/services/limbo_folgas.py:99–140, app/chamados/models.py:120,798–799, app/chamados/services/fecho_runtime.py:131–143.
-14. Há caminho para push síncrono durante esse fechamento. O LIMBO nasce com `data_inicio`, o receiver julga a célula do dia e o cartório pode abrir cobrança com push. Uma falha posterior no aceite pode desfazer essa cobrança após o envio. Incidência concreta [nao verificado]. app/ponto/management/commands/detectar_ausencias.py:223–234,790–799, app/chamados/signals.py:235–247, app/ponto/services/cartorio.py:2177–2182.
-15. Na Central antiga, `registrar_log` captura suas próprias exceções. As validações explícitas da escrita de pauta recebem departamento, âncora e texto válidos por construção. Nenhuma porta alcançável de `ValidationError` após `salvar_tipo` foi identificada. app/core/auditoria.py:17–26, app/chamados/services/fecho_runtime.py:58–84,124–143, app/pautas/services.py:176–188.
-
-**Retiradas e testes** [nao verificado]
-
-- Não encontrei leitor ou escritor remanescente de `resolver_leitura_viva`, `chave_sessao_resolver` ou `_semantica`. A proteção migrou para trilha e marca. Existência de sessões antigas cuja única proteção fosse o dicionário [nao verificado]. app/chamados/services/resolver_lavrado.py:30–45,112–120, app/chamados/services/lista_resolver_lavrada.py:324–352.
-- Os REDs de B1 exercitam a perda de proteção por sessão. Os de B4 distinguem `40P01` de `22012` e exercitam concorrência por duas conexões. A fotografia B4 não inclui auditoria, notas ou push. app/chamados/tests/test_resolver_lavrado.py:439–518, app/chamados/tests/test_resolver_decide.py:1737–1820.
-- O acerto de `test_B4_editor_legado` endureceu a prova. O editor permanece travado até a resposta, que deve chegar em quatro segundos com a mensagem inteira. Permanecem as verificações de ausência de gravação e sucesso na repetição. app/chamados/tests/test_resolver_decide.py:1674–1715.
-- As barreiras das duas conexões são explícitas. B1 congela e avança o relógio deliberadamente. B4 admite ambas as vítimas do deadlock na transferência. Há limites de execução sujeitos ao escalonamento, sem depender de coincidência temporal para estabelecer a ordem. app/chamados/tests/test_resolver_lavrado.py:464–509, app/chamados/tests/test_resolver_decide.py:1774–1820.
-
-A cópia contém os trechos examinados, mas não possui metadados Git. Identidade independente do commit, execução das provas e ocorrências em produção [nao verificado]. [nao verificado]
-
-## 28/12 04:10 · sessao e93d0ee1e19a · PILHA-DA-BATIDA-RECALCULO-INLINE · construtor · origem=Code
-
-RESUMO: verde | produto 64 de 110, teste 220 de 220 | proximo: Code executar RED-CERTO, mutantes e suíte | onde: app/chamados/reconciliador.py:1599
-
-Diff entregue na cópia, sem commit. Análise sintática e `git diff --check` concluídos. Certificação dos testes pelo Code **[nao verificado]**. [nao verificado]
-
-## Decisões
-
-- **L3-1** — Predicado compartilhado de idade superior a 600 segundos ou cinco falhas. Inclui obrigações sem pedido e exclusões sem quitação. `app/chamados/reconciliador.py:1599`
-- **L3-2** — Vigia alarma e identifica colaborador, batida e evento pelos IDs. `app/chamados/management/commands/reconciliar_chamados.py:134`
-- **L3-3** — Deduplicação pelos IDs dos eventos mortos. `app/chamados/management/commands/reconciliar_chamados.py:116`
-- **L3-4** — Listagem nominal protegida por `ver_saude_sistema`, com mensagem para lista vazia. `app/core/views_config.py:595,612`, `app/templates/core/config/saude.html:24`
-- **L3-5** — Dublê em memória adaptado às dependências do lote 2, preservando suas asserções. `app/ponto/tests/test_os6_turno_aberto_saida.py:82,165,351,480,529,560`
-
-## RED e mutantes
-
-Provas escritas. Motivo efetivo dos REDs e morte dos mutantes **[nao verificado]**.
-
-| Prova | Defeito literal proposto |
-|---|---|
-| Idades 599, 600 e 601. `app/ponto/tests/test_batida_recalculo_fila_vigia.py:53` | `criado_em__lt` → `criado_em__lte`. Alternativamente, retirar `+ contas_adicionais` da soma. |
-| Cinco falhas em 20 segundos. `app/ponto/tests/test_batida_recalculo_fila_vigia.py:58` | `\| Q(esgotado=True)` → `& Q(esgotado=True)`. |
-| Financeiro baixado, ordinário morto. `app/ponto/tests/test_batida_recalculo_fila_vigia.py:64` | `recalculado_em__isnull=True` → `processado_em__isnull=True`. |
-| Alarme persiste após falha e desaparece com baixa. `app/ponto/tests/test_batida_recalculo_fila_vigia.py:70` | Acrescentar `tentativas=0` ao filtro dos pedidos alarmáveis. |
-| Falha tripla e exclusão sem quitação. `app/ponto/tests/test_batida_recalculo_fila_vigia.py:83` | Retirar, individualmente, os `casos.extend(...)` de `batidas` e `excluidas`. Retirar `~Exists(quitacao)` do leitor de exclusões. |
-| Obrigação jovem com cinco falhas. `app/ponto/tests/test_batida_recalculo_fila_vigia.py:104` | Substituir `.filter(alarme)` das batidas excepcionais por `.filter(criado_em__lt=agora - timedelta(seconds=600))`. |
-| Permissão e sigilo nominal. `app/ponto/tests/test_batida_recalculo_fila_vigia.py:114` | `if not tem_acao(request.user, 'ver_saude_sistema'):` → `if False:`. Separadamente, acrescentar o nome do colaborador à saída do comando. |
-| L3-3, contagem única. `app/ponto/tests/test_batida_recalculo_fila_vigia.py:122` | `contas_adicionais = sum(conta['evento_id'] not in mortos_ids for conta in contas)` → `contas_adicionais = len(contas)`. |
-| Tela vazia. `app/ponto/tests/test_batida_recalculo_fila_vigia.py:128` | Retirar o bloco `{% empty %}` e sua mensagem. |
-
-## Caso de origem
-
-**col707, 24/12/2026, 07:00:07, competência 01/2027.**
-
-A prova usa a porta real do app, duas conexões e relógio congelado. O cadastro sintético estabelece previamente o esperado pela regra para uma entrada ainda sem par, com zero minutos trabalhados, HE, noturno e atraso, e um turno aberto. `app/ponto/tests/test_batida_recalculo_fila_igualdade.py:195`
-
-| Defeito | Mutante literal |
-|---|---|
-| Conta antes da resposta | Inserir `contar(dias)` no início da tentativa de emissão, em `app/ponto/registro_batida.py:328`. |
-| Perda da obrigação no commit | `_pedir_conta_da_batida(batida, dias, quando, motivo)` → `transaction.on_commit(lambda: _pedir_conta_da_batida(batida, dias, quando, motivo))`. `app/ponto/registro_batida.py:306` |
-
-Minutos reais e cadastro de produção de col707 **[nao verificado]**.
-
-## Testes vizinhos [nao verificado]
-
-- Vigia ampliado para provar o alarme e preservar o caráter de leitor. `app/ponto/tests/test_o_outbox_celula.py:557`
-- Dublê OS6 atualizado para ordenação, obrigações excepcionais, travas e relógio do consumidor. `app/ponto/tests/test_os6_turno_aberto_saida.py:82`
-
-## O que a fatia 2 recebe
-
-- Pedidos financeiros identificáveis, inclusive após cinco falhas. `app/chamados/reconciliador.py:1614`
-- Obrigações excepcionais e exclusões identificáveis até a quitação. `app/ponto/registro_batida.py:354,373`
-- Alarme financeiro compartilhado entre os leitores operacionais e a tela autorizada. `app/chamados/reconciliador.py:1599`
-
-A idade das exclusões utiliza o instante registrado na trilha da exclusão, cujo conteúdo preserva colaborador e dias atingidos. `app/ponto/registro_batida.py:379,562`
-
-**Pendente de certificação:** RED-CERTO, mutantes, suíte inteira, concorrência PostgreSQL, caso de origem na sombra e medição do tempo da conta **[nao verificado]**. [nao verificado]
-
-LEI-AKITA: origem=app/chamados/reconciliador.py::eventos_mortos, testemunha=EventoCelula.pedido_recalculo e marca da batida, RED=os do lote 3, quem-mais-le=vigia e Saúde do Sistema, juizes novos=0, padrao=Single Source of Truth
-
-## 28/12 04:10 · sessao 4e9b37824681 · BOTAO-PRESO-NO-ENVIANDO · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 2 | commit dd9b5bbe037e823bad71a02ed1ff044929082440 | proximo: devolver ao construtor | onde: app/templates/holerite/_drawer_celula.html:62
-
-### Bloqueios
-
-**1. Regressão no botão Ver mais.** A regra retirada também dava feedback à paginação.
-
-- Abrir uma célula com mais de 50 pessoas, clicar em Ver mais e aguardar a resposta. O htmx marca o próprio botão, que permanece habilitado. A regra antiga aplicava opacidade `.75` e cursor `progress`. A nova perdeu esse efeito. `app/holerite/views.py:529`, `app/templates/holerite/_celula_lista.html:160-163`, `app/templates/holerite/_drawer_celula.html:59-62` (x_1).
-- Teste que falharia: usar a população de `app/holerite/tests/test_selo_barra_drawer.py:221-235`, reter o GET e conferir os estilos computados durante a espera.
-
-**2. O filtro pode destravar o envio ainda em andamento.** Defeito preexistente no caminho da fatia, que viola a própria L5. `CLAUDE.md:166-171`, `app/docs/LEIS-UI.md:56-60`.
-
-- Mudar a praça, clicar em Validar e enviar antes da resposta do filtro e deixar o GET terminar primeiro. A resposta substitui a lista e recria o botão habilitado, enquanto o POST original continua. Outro clique pode disparar novo POST. Vale também para Reenviar. `app/templates/core/_filtro_campos.html:75-80`, `app/templates/core/_filtro_universal.html:20-24`, `app/templates/holerite/_celula_parcial.html:7-9`, `app/core/tests/vendor/htmx-1.9.10.min.js:1`.
-- Teste que falharia: ampliar o percurso de `app/core/tests/test_smoke_holerite_botao_envio.py:41-50` para entregar o GET 200 com o POST pendente e exigir a continuidade da trava, do rótulo de espera e um único POST.
-
-### Demais verificações
-
-1. **Causa original fechada nos dois botões.** Indicador e desabilitado têm contadores distintos. `onload` (500 e 204), `onerror`, `ontimeout` e `onabort` executam `lr()`. O htmx tem timeout padrão zero. `app/templates/holerite/_celula_lista.html:31,39`, `app/core/tests/vendor/htmx-1.9.10.min.js:1`. Exceções durante o processamento da resposta antes de `lr()` têm ocorrência em produção [nao verificado].
-
-2. **Indicador compartilhado.** Filtros e paginação marcam seus próprios emissores. Dois POSTs compartilham o contador do formulário, com cada botão desabilitado individualmente. Outros produtores de botões desabilitados dentro desse formulário [nao verificado]. O cursor dos botões de envio continua sujeito ao `not-allowed !important`. `app/templates/holerite/_drawer_celula.html:42-62`, `app/core/tests/vendor/htmx-1.9.10.min.js:1`, `app/static/css/hasner-ponto.css:547-557`.
-
-3. **Clique duplo imediato:** um POST. Clicar no outro botão dispara outro POST, comportamento já existente. `app/templates/holerite/_celula_lista.html:27-41` (x_1).
-
-4. **Swap normal:** formulário e botões retornam em repouso após o assentamento. O teste cobre ambas as cascas, forçando `base_app.html` no segundo percurso. A página DP efetiva estende `base.html`. `app/core/tests/test_smoke_holerite_botao_envio.py:52-55,76-84`, `app/templates/holerite/matriz_dp.html:1`.
-
-5. **Outros consumidores:** Resolver e gaveta do posto controlam seus rótulos por JS próprio. Estão fora dos seletores alterados. A paginação é a regressão identificada no bloqueio 1. `app/templates/chamados/partials/_js_resolver.html:50-69`, `app/templates/colaboradores/partials/_gaveta_posto_script.html:152-153`.
-
-6. **Selo fortalecido.** Passou a exigir os atributos dos dois botões e as duas regras de troca. O navegador cairia no código antigo pelo rótulo preso após 500/rede, mesmo com `disabled` retirado. `app/holerite/tests/test_selo_feedback_envio.py:85-110`, `app/core/tests/test_smoke_holerite_botao_envio.py:103-110`.
-
-### Fila
-
-- **Holerite/serviços:** concorrência preexistente entre os dois verbos, com possibilidade de ambos lerem o estado anterior ao carimbo. Duplicidade efetiva [nao verificado]. `app/holerite/views.py:553-581`, `app/holerite/servicos.py:92-115`.
-- **Testes Holerite:** cobrir POST 204, timeout, cancelamento e ausência da classe residual. O 204 atual é do filtro. `app/core/tests/test_smoke_holerite_botao_envio.py:30-50,103-110`.
-
-Execução dos testes e identidade Git da cópia [nao verificado]. [nao verificado]
-
-_7854 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7857 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
