@@ -1,7 +1,52 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 18:24** · publicado em **28/12/2026 18:23** (UTC-3)
+> Ultima resposta processada: **28/12/2026 18:30** · publicado em **28/12/2026 18:31** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 18:30 · sessao d6dc030783e8 · PROVA-NA-MEMORIA · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 7 | proximo: item (1) e seguir a fila | onde: .claude/skills/infra-operacional/SKILL.md:14
+
+**DIVERGENCIA**
+
+Nenhuma. O item 4 revisado fecha as duas divergências anteriores (x_3_primeira_leitura.md:5-6, x_4_segunda_leitura.md:5-7).
+
+**OBSERVACAO**
+
+1. A montagem temporária de 1 GB, a leitura do pico pelo núcleo e a parada obrigatória sem prova dos dois limites atendem ao item (3) do aval (x_1_aval.txt:7, CLAUDE.md:29-33).
+2. A cerca da VM foi preservada inteira, inclusive o teto padrão de 2 GB. Se impedir a prova, cabe a medição pelo titular do aval na pista 2 vazia, antes da instalação (bin/recursos.sh:68,81, .claude/skills/infra-operacional/SKILL.md:14).
+3. A rota pela VM respeita a indisponibilidade das duas pistas e a espera dentro do limite (bin/suite.sh:589-606).
+4. O certificador confere os argumentos do `manage.py test`. A opção `--tmpfs` não altera seus critérios de aceitação. O leitor de CPUSET também permanece compatível (bin/pista_certifica.sh:48-115, app/core/tests/test_ambiente_do_run.py:30-56, bin/tests/test_cpuset_de_teste.sh:41-44).
+5. `bin/pista_roda.sh` está fora da lista fechada. O Codex construtor pode escrever o executor e o selo previsto (bin/codex_pergunta.sh:329-358, CLAUDE.md:330-332).
+6. Recuperação, instalação, comparação e volta atrás permanecem dentro do aval. As portas necessárias existem (x_1_aval.txt:5-15, bin/pista.sh:254-287).
+7. Nenhuma ampliação de escopo identificada na terceira leitura (x_1_aval.txt:6-14, x_4_segunda_leitura.md:14-15).
+
+**NAO VERIFICADO**
+
+- Limites efetivos do núcleo, swap, faltas de memória, paralelismo e estado atual das pistas. [nao verificado]
+- Registro do novo aval na main e ordem efetiva da fila de 28/12. [nao verificado]
+
+## 28/12 18:27 · sessao 42e22ab327e6 · PROVA-NA-MEMORIA · verificador · origem=Code
+
+RESUMO: vermelho | divergencias 1 | observacoes 5 | proximo: executar item (1) e corrigir a medida na VM | onde: .claude/skills/infra-operacional/SKILL.md:14
+
+**DIVERGENCIA**
+
+1. O novo item 4 exige «as mesmas opcoes da funcao suite». Esse executor não define CPUSET, enquanto a lei viva exige que toda suíte na VM respeite `$TESTE_DOCKER`. A configuração padrão da VM também limita cada contêiner a 2 GB. O aval não dispensa essa cerca. (bin/pista_roda.sh:83-90, bin/recursos.sh:60-81, x_1_aval.txt:7).
+   
+   Correção mínima: preservar a cerca de recursos da VM e, se ela impedir a medição nas condições exigidas, parar antes da instalação. (.claude/skills/infra-operacional/SKILL.md:14).
+
+**OBSERVACAO**
+
+1. O novo método responde à falha da primeira leitura ao impor limites de 1 GB e 5 GB durante a execução. A amostragem fica informativa, condicionada à comprovação dos limites efetivos pelo núcleo. (x_3_primeira_leitura.md:5-6, CLAUDE.md:29-33).
+2. A rota pela VM exige que ambas as pistas estejam indisponíveis ou sem previsão de vaga dentro do limite. (bin/suite.sh:589-606).
+3. O certificador examina os argumentos do `manage.py test`. A nova opção do Docker não altera seus critérios. (bin/pista_certifica.sh:48-110, app/core/tests/test_ambiente_do_run.py:30-56).
+4. `bin/pista_roda.sh` está fora da lista fechada. O Codex construtor pode escrevê-lo. (bin/codex_pergunta.sh:329-358, bin/mao_unica.py:155-169).
+5. Nenhuma outra mudança de escopo identificada nesta segunda leitura. A recuperação imediata continua autorizada. (x_1_aval.txt:5, bin/pista.sh:254-273).
+
+**NAO VERIFICADO**
+
+- Limites efetivos do núcleo, swap, contador cumulativo de OOM, capacidade de paralelismo da VM e medições reais das pistas. [nao verificado]
 
 ## 28/12 18:24 · sessao aca2922f61a8 · PROVA-NA-MEMORIA · verificador · origem=Code
 
@@ -993,59 +1038,4 @@ Tetos preservados em `app/ponto/tests/test_selo_chokepoint_escrita.py:110-111,21
 
 **Conferência:** diff sem erros de whitespace e sintaxe AST dos três arquivos alterados. Suíte, REDs executados, mutantes, latência, atomicidade e produção [nao verificado]. [nao verificado]
 
-## 28/12 17:30 · sessao 51603cefc66f · ORDEM-VIVA-1912-1012 · verificador · origem=Code
-
-RESUMO: vermelho | divergencias 3 | observacoes 10 | proximo: completar o plano | onde: x_1_aval.txt:4
-
-**DIVERGENCIA**
-
-1. O item 1 do plano omite a dispensa do prazo de estar no ar antes do TXT. O aval o derruba expressamente. Acrescentar essa dispensa. x_1_aval.txt:4; CLAUDE.md:31.
-2. Faltam duas entregas obrigatórias do aval: a linha com o caminho da tela de pagamento externo e o aviso no topo do RELATO com obras, pendências e ordem. Acrescentar ambas. x_1_aval.txt:8; x_1_aval.txt:15.
-3. A medida da madrugada precisa informar também quantas noites ainda cabem. Completar o item 6. x_1_aval.txt:10.
-
-**OBSERVACAO**
-
-1. O corte em si é compatível com a lei viva. Preserva os `!`, as provas e a decisão técnica da ordem. CLAUDE.md:194; .claude/skills/paradas-e-avais/SKILL.md:40.
-2. Preservar os trabalhos em andamento e o comboio já montado. x_1_aval.txt:9; x_1_aval.txt:12.
-3. A conta de admitido depois ainda precisa passar pela ENTRADA-DE-OBRA. app/docs/CORTES.md:2742.
-4. Outra espera viva fora da EMENDA e da fila nominal do plano: TOLERANCIA-SEM-LEITOR, incorporada à obra do juiz do turno. Já alcançada pelo item (1) do aval. app/docs/BACKLOG.md:1870.
-5. A ordem entre Folha e rescisão precisa respeitar a dependência efetiva das cópias. app/docs/CORTES.md:2976.
-6. Todo pouso que mudar conta deve cumprir o POUSO-REGRAVA. Dia anteriormente certo que passe a errado continua bloqueando. .claude/skills/dinheiro-e-exportacao/SKILL.md:30; x_1_aval.txt:7.
-7. A guarda contém somente 09/2026. A porta de exportação consulta o carimbo da própria competência. A ausência do TXT da 12 não bloqueia diretamente a 01. app/ponto/services/fechamento.py:39; app/folha/porta_export.py:1393.
-8. O cron mede a competência corrente e a anterior enquanto esta não tiver TXT vigente. A 12 permanece nessa varredura até deixar de ser a anterior imediata. app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:92; app/ponto/services/he_pendente_lavrado.py:344.
-9. A marca de pagamento externo responde pelo K10 e retira a cobrança. O K6 continua sem entrega. A trava da rescisão mantém a exclusão dos valores já pagos. app/folha/services/competencia_paga.py:58; app/chamados/services/cobranca_folha.py:79; app/docs/CORTES.md:2253.
-10. O risco automático é o tempo do ensaio. Se a duração ultrapassar o corredor, o render do cron recusa e a falta de ensaio verde pode barrar o deploy. app/config/crons.py:302; bin/deploy.sh:144.
-
-**NAO VERIFICADO**
-
-- Textos integrais de FALTA-COM-ABONO, AVISOS-ULTIMA-VOLTA, TXT-ULTIMA-VOLTA e DIA-PARTE-UM de 28/12. [nao verificado]
-- Estado real das cópias, duração atual do ensaio e selos em produção. [nao verificado]
-
-## 28/12 17:29 · sessao 6075a33b7537 · FOLGA-NO-RESOLVER-DIA · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 10 | proximo: registrar o corte e preparar o pedido do construtor | onde: CLAUDE.md:255 [nao verificado]
-
-**DIVERGENCIA**
-
-Nenhuma encontrada nas regras vivas conferidas. (CLAUDE.md:74,130,197 e 255)
-
-**OBSERVACAO**
-
-1. O-FOLGA-DIA-ERRADO permanece respeitada. O abono cadastrado não altera a escala nem cria veredito de folga. (app/docs/BACKLOG.md:1334)
-2. A célula soberana permanece respeitada. `lavrar_veredito` permite trocar a decisão humana sem alterar o DNA da escala. (app/ponto/portas/celula.py:1928–1959)
-3. O juiz novo está expressamente autorizado. Registrar sua frase literal e preservar todos os leitores do juiz anterior, inclusive a tarefa do dia. (CLAUDE.md:74; app/chamados/services/tarefa_do_dia.py:785)
-4. As duas funções de oferta confirmam o relato do aval. Na competência corrente, a oferta depende de pergunta viva sem resposta. `FALTA_DIA` materializa falta aprovada. (app/colaboradores/services/calendario.py:250–290; app/chamados/services/materializacao.py:1310)
-5. O Justificado cria ausência aprovada e fecha o fio. Hoje o motivo só é obrigatório com pergunta aberta, e a guarda `motivo_que_barra_ato_humano` depende de `ato_humano`. Os botões novos precisam das duas garantias. (app/ponto/services/veredito_celula.py:532–544,625–650)
-6. O rito da ausência aprovada cabe nas portas existentes. `abona_sobre_falta` permite a sobreposição, mas o desconto ainda soma faltas aprovadas nesta cópia. (app/ponto/precedencia.py:136–164; app/folha/export.py:125–143)
-7. Refazer é possível hoje mediante duas operações na mesma transação: `criar_ausencia` reabre a mesma linha como aguardando decisão, depois `decidir` aprova. A aprovação direta da rejeitada é recusada pela porta. Vale também para refazer Não trabalhou. (app/ponto/services/ausencia.py:604,1126,1277,1567)
-8. A ordem do item (6) está correta. Vence o maior par `(data, pk)`. Aprovar o abono antes de cancelar a falta mais nova também preserva a proteção contra reabertura das perguntas absorvidas. (app/ponto/turnos.py:2887–2922; app/chamados/services/materializacao.py:1362–1377)
-9. Os direitos existentes são `regularizar_batida` e `editar_ausencias`. (app/ponto/views.py:3584,2943)
-10. O rito do plano é compatível com a construção e o pouso. Se a cópia estiver empilhada, executar o import tardio com as duas bases previstas no corte vigente. (CLAUDE.md:330–333; app/docs/CORTES.md:2385)
-
-**NAO VERIFICADO**
-
-- Conteúdo do item (5) do FALTA-COM-ABONO-2812-1710, estado das dependências e ordem real da fila. [nao verificado]
-- Direitos da conta citada, cadastro real e números das sondas. [nao verificado]
-- Resultado funcional do caso de origem e do Desfazer, reservado à prova da construção. [nao verificado]
-
-_8076 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8078 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
