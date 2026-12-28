@@ -26788,3 +26788,9 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 06:22 ACHADO ESCOPO-POR-BASE, fora da volta: o painel do vínculo abre qualquer pessoa pelo número para quem tem ver_cadastro (app/colaboradores/views.py:327), e a administração do vínculo lista tipos de escala sem recorte (app/escala/admin.py:46). 0 contas com o perfil hoje; anotado na linha da obra para antes da primeira conta
 - 06:23 colhido ESCOPO-POR-BASE r_quatro6/r.rc (06:23 rc=1): 123 de 124; o teste do fio comparava a abertura que aquece a casca com a segunda. Acertado o teste; r_quatro7 e verif_quatro7 armadas
 - 06:23 superado ESCOPO-POR-BASE verif_quatro6/r.rc (06:23 rc=75): esperava a r_quatro6
+- 06:30 colhido CENTRAL-DE-ACAO-LISTA-F5 verif_v4c9b/r.rc (06:25 rc=0): leitura da conversa, 4 bloqueios
+- 06:30 colhido CENTRAL-DE-ACAO-LISTA-F5 verif_vA9b/r.rc (06:25 rc=0): releitura de Validar várias e Cobrar todos, 8 dos 11 fechados, 3 ficam
+- 06:30 colhido CENTRAL-DE-ACAO-LISTA-F5 verif_v5c9b/r.rc (06:25 rc=0): Perguntar, Regularizar e a hora da conversa, 3 bloqueios
+- 06:30 colhido CENTRAL-DE-ACAO-LISTA-F5 verif_v6c9b/r.rc (06:25 rc=0): os demais botões do Mais, 4 bloqueios. Ao todo 14; resta a volta 2, a última
+- 06:30 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: laço (continua, reduz ou encerra) -> Codex, laco_v2; depois a volta 2 em lotes -> Codex construtor
+- 06:30 colhido FOLHA-GESTAO-ETAPA-3 construtor_b7/r.rc (06:28 rc=0): o caso de origem no navegador, 238 linhas só de teste, em b7c7af44d (folha-e3-b7); r_b7 na pista com 4 defeitos

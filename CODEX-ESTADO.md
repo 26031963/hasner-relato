@@ -1,7 +1,28 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 06:25** · publicado em **28/12/2026 06:26** (UTC-3)
+> Ultima resposta processada: **28/12/2026 06:28** · publicado em **28/12/2026 06:32** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 06:28 · sessao 2a7a49491311 · FOLHA-GESTAO-ETAPA-3 · construtor · origem=Code
+
+RESUMO: verde | produto 0, teste 238 de 240 | proximo: Code executar RED-CERTO e mutantes | onde: app/folha/tests/test_smoke_gestao_atos.py:127
+
+Entregue [test_smoke_gestao_atos.py](folha/tests/test_smoke_gestao_atos.py), sem commit.
+
+**D-1.** Escolhi `TestCase` com fila HTTP atendida na thread principal, para conservar a conexão do banco e executar os pedidos pelo Client autenticado. (`app/folha/tests/test_smoke_gestao_atos.py:148-224`)
+
+### RED e mutantes propostos
+
+| RED | Trecho literal a retirar | Falha esperada |
+|---|---|---|
+| 7.1 | `history.replaceState(history.state, '', '{{ canonica\|escapejs }}');` — `app/templates/folha/gestao.html:45` | Situação incorreta no endereço após o ato. |
+| 7.2 | `botao.disabled = true;` — `app/templates/folha/gestao.html:136` | Segundo envio destravado. |
+| 7.3 | `if(msg) showToast(msg, tipo);` — `app/templates/core/_dialogo.html:52` | Recusa ausente da tela. |
+| 7.4 | `overflow-wrap:anywhere;` — `app/templates/folha/_gestao_pessoa.html:18` | Evidência cortada na pessoa aberta. |
+
+**Conferência:** sintaxe Python validada. Chromium, execução dos REDs, mutantes e comportamento efetivo do produto [nao verificado].
+
+LEI-AKITA: origem=app/templates/folha/gestao.html, testemunha=fechamento gravado e tela devolvida, RED=7.1 a 7.4, quem-mais-le=n/a, juizes novos=0, padrao=n/a (medida).
 
 ## 28/12 06:25 · sessao d01f871243be · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
 
@@ -1366,68 +1387,4 @@ RESUMO: achado | linhas mudadas 139 | tempo estimado da rodada inteira 45 min | 
 - Rodada extra dispensada pelo teste `SeloAppOffTest.test_RED_tres_portas_off_mesmo_percurso`. Confere resposta, consultas, callbacks e mensal. `app/ponto/tests/test_selo_chokepoint_escrita.py:587-631`. Comparação direta com `3935de20b` [nao verificado].
 - O instante do commit é aproximado pela confirmação ao cliente. Aplicabilidade do diff, execução, contagem de linhas e duração efetiva [nao verificado]. [nao verificado]
 
-## 28/12 04:58 · sessao c2b634454a02 · FOLHA-GESTAO-ETAPA-3 · construtor · origem=Code
-
-RESUMO: verde | produto 115 de 180, teste 196 de 220 | proximo: Code conferir REDs, mutantes e suite | onde: app/folha/views_gestao.py:256
-
-Diff entregue na cópia, sem commit. Verde da conferência estática dos arquivos Python e do `git diff --check`. Certificação funcional [nao verificado]. [nao verificado]
-
-## Decisões
-
-- D-1. Mais integrado ao quadro Atalhos, com os cinco destinos e suas permissões existentes. `app/folha/views_gestao.py:256-294`
-- D-2. Quem cobrar recebe a janela explícita da competência da empresa. `app/folha/views_gestao.py:288-290`
-- D-3. Folha/Exportação utiliza o formulário vigente após troca HTMX. `app/templates/folha/gestao.html:4-5`
-- D-4. Salto de página utiliza endereços canônicos nos dois modos. `app/folha/views_gestao.py:144,199`
-- D-5. Janela, rescisão e permissão do espelho consumidas pelas autoridades existentes. `app/folha/views_gestao.py:14-29,224-232`
-- HE por motivos utiliza os dias, minutos e endereços publicados na fotografia. `app/folha/views_gestao.py:56-69,119`
-
-## REDs e mutantes
-
-Morte dos mutantes e execução dos REDs na BASE [nao verificado].
-
-| RED | Teste em `app/folha/tests/test_gestao_atalhos.py` | Mutante literal antes → depois |
-|---|---|---|
-| 3.1 | :36 | `'folha:raiox_export'` → `'folha:retrato_raiox'` |
-| 3.2 | :40 | `'folha:exportar'` → `'folha:preview_exportacao'` |
-| 3.3 | :47 | `data_ini=ini.isoformat(), data_fim=fim.isoformat()` → `**competencia` |
-| 3.4 | :57 | `link('Rubricas', 'folha:lista_rubricas', **empresa)` → `link('Rubricas', 'folha:lista_rubricas')` |
-| 3.5 | :61 | `link('Tela anterior', 'ponto:fechamento', **selecao)` → `link('Tela anterior', 'ponto:fechamento', **empresa)` |
-| 3.6 | :84 | `{% block menu_folha_form %}gestao-form{% endblock %}` → `{% block menu_folha_form %}retrato-form{% endblock %}` |
-| 3.7 | :100 | `{% voltar rotulo='Painel de Gestão' %}` → `{% voltar fallback='folha:index' rotulo='Folha de Pagamento' %}` |
-| 3.8 | :109 | `r.colaborador.data_demissao` → `r.colaborador.data_admissao` |
-| 3.9 | :122 | `href="{{ dia.href }}"` → `href="{{ dia.href\|cut:'&dia=' }}"`. Mutante da leitura visível `{{ dia.dia_minutos }}` → vazio. |
-| 3.10 | :143 | `endereco(pagina=n)` → `rec['url'] + '?' + urlencode({'pagina': n})`. Nos motivos, `link_pagina(n)` → `rota + '?' + urlencode({'pagina': n})`. |
-| 3.11 | :168 | `{% if ver_espelho and r.colaborador %}` → `{% if ver_espelho and r.colaborador and abre_pessoa %}` |
-| 3.12 | :184 | `r.escala.data_inicio` → `r.colaborador.escalas.first.data_inicio` |
-| Permissões de Mais | :76 | `if pode_editar:` → `if True:` nos atalhos de Exportar e Rubricas, individualmente. |
-
-## Comparação x_4
-
-| ID | Leitura | Onde ficou | Testemunha |
-|---|---|---|---|
-| R75 | Menu com recorte | `app/templates/folha/gestao.html:4-5` | RED 3.6 |
-| A02 | Voltar com contexto | `app/templates/folha/gestao.html:10-12` | RED 3.7 |
-| A03 | Fallback Painel de Gestão | `app/templates/folha/gestao.html:14` | RED 3.7 |
-| A09 | Total clicável | `app/folha/views_gestao.py:243-247` | Bloco 1 |
-| A21 | Total do universo | `app/folha/services/gestao_fechamento.py:89` | RED 1.14 |
-| A22 | Ativos | `app/folha/services/gestao_fechamento.py:96` | RED 1.14 |
-| A23 | Desligados | `app/folha/services/gestao_fechamento.py:96` | RED 1.14 |
-| A24 | Afastados/férias | `app/folha/services/gestao_fechamento.py:96` | RED 1.14 |
-| A48 | Selo de desligamento | `app/templates/folha/_gestao_colunas.html:19-22` | RED 3.8 |
-| A51 | HE com link, dia e minutos | `app/templates/folha/_gestao_pessoa.html:1-4,23` | RED 3.9 |
-| A70 | Seletor de página | `app/templates/folha/_gestao_colunas.html:2-8` | RED 3.10 |
-| A77 | Ver espelho | `app/templates/folha/_gestao_pessoa.html:19-22` | RED 3.11 |
-| A97 | Início da escala de referência | `app/templates/folha/_gestao_colunas.html:38` | RED 3.12 |
-| A98 | Menu com recorte após HTMX | `app/templates/folha/gestao.html:5,16-25` | RED 3.6 |
-| R39 | LED clicável | `app/templates/folha/_gestao_lista.html:40` | `app/folha/tests/test_gestao_situacao.py:329` |
-| A66 | Largura persistente | `app/templates/folha/gestao.html:60` | `app/folha/tests/test_gestao_situacao.py:329` |
-
-## Pendências
-
-REDs na BASE, morte dos mutantes, suíte, navegador em 1920 e 1366, desempenho e igualdade com produção [nao verificado]. [nao verificado]
-
-Compilação dos templates [nao verificado], pois o ambiente local não disponibilizou `django.conf`.
-
-LEI-AKITA: origem `app/folha/views_gestao.py:256`, testemunhas `app/ponto/janelas.py:66` e rotas existentes, REDs em `app/folha/tests/test_gestao_atalhos.py:36-196`, quem-mais-lê Folha, juízes novos 0, padrão Single Source of Truth.
-
-_7877 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7878 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
