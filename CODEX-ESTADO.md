@@ -1,7 +1,85 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 22:34** · publicado em **27/12/2026 22:36** (UTC-3)
+> Ultima resposta processada: **27/12/2026 22:41** · publicado em **27/12/2026 22:41** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 22:41 · sessao 16c9072356f7 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir V1-V14, plantar mutantes e certificar a suite | onde: app/chamados/services/validacao.py:1257
+
+## Decisões
+
+- **D-1.** Classificação restrita à abertura da marcação e às respostas da página. `app/chamados/views_resolver.py:265,368`
+- **D-2.** Reutilização de `_pode_validar_lote` com a guarda da Resolver. `app/chamados/views_resolver.py:294,302`
+- **D-3.** Envelope assinado com usuário, recorte, pergunta, disputa, cartão, colaborador, instante e `resposta_vista`. `app/chamados/views_resolver.py:259`; `app/chamados/services/validacao.py:1212,1252`
+- **D-4.** Validação integral pela disputa aberta eleita para o chamado, incluindo respostas destinadas a outros cartões dela. `app/chamados/services/validacao.py:1220,1227`; `app/chamados/views_cobrar.py:176,233`
+- **D-5.** Executor comum para os itens confirmados, com classe A exigida na marcação da lista. `app/chamados/services/validacao.py:1257,1351`
+- **D-6.** Reconferência da principal e da irmã sob a trava do plantio, com identificação das confirmações e materializações. `app/chamados/services/validacao.py:1328,1345,1393`
+- **D-7.** Trilha `validou_lote_tela` compartilhada, com quantidades e resultados individuais. `app/chamados/views_cobrar.py:405,426`
+- **D-8.** Reutilização de `RespostaParaTela`, `resposta_vista`, assinatura Django e autoridades do plantio. `app/chamados/views_resolver.py:9,22`; `app/chamados/services/validacao.py:1212,1277`
+- **D-9.** Endereços fornecidos pela view, conservação de `contexto_volta`, prévias e atualização da lista. `app/chamados/views_resolver.py:286,390,467`; `app/templates/chamados/partials/_js_resolver.html:654,682`
+
+## Encaixe com a F4
+
+A BASE contém a leitura coerente da resposta lavrada em `app/chamados/services/resolver_lavrado.py:128,138,144`. A marcação compara essa leitura com a identidade da resposta corrente. `app/chamados/views_resolver.py:275`
+
+A rota nova entra no reconhecimento dos avisos por ato da F4. `app/chamados/services/lista_resolver_lavrada.py:296,305`; `app/chamados/signals.py:424`
+
+## RED-CERTO
+
+Os testes foram escritos. As quedas na BASE abaixo são previstas por leitura estática. A execução dos REDs e dos mutantes está **[nao verificado]**. [nao verificado]
+
+Todos os testes estão em `app/chamados/tests/test_resolver_validacao_lote.py`.
+
+| RED | Asserção e queda prevista na BASE | Defeito a plantar |
+|---|---|---|
+| V1 | Botão presente sem chamada ao classificador. `:79` | `marcando = pode_marcar and request.GET.get('marcar') == '1'` → `marcando = pode_marcar`. `views_resolver.py:368` |
+| V2 | DP exclusiva recebe 403, ausência de acesso Resolver recebe 404 e supervisão valida. `:83` | `_fora = recusa_de_area(request.user, departamento='supervisao')` → `_fora = None`. `views_cobrar.py:368` |
+| V3 | Três respostas validadas, três identidades aceitas, baixa da lista, pílulas e trilha. `:109` | `for ref in refs:` → `for ref in refs[:1]:`. `services/validacao.py:1296` |
+| V4 | Somente A da página aparece e pode ser executada. `:124` | `confirmados = {pk: identidade for pk, identidade in itens if str(pk) in escolhidas}` → `confirmados = {p.pk: validacao.identidade_confirmada(RespostaParaTela(p)) for p in PerguntaDisputa.objects.filter(pk__in=escolhidas)}`. `views_resolver.py:307` |
+| V5 | Resposta alterada durante a aquisição da trava é recusada, outras duas seguem. `:146` | `_recusa_confirmacao(request, perg, confirmados, chamado)` → `_recusa_confirmacao(request, achadas[ref], confirmados, chamado)`. `services/validacao.py:1338` |
+| V6 | Envelope adulterado recusado e texto distinto com instante igual recusado. `:162` | Remover `resposta_vista(tela)` da lista retornada por `identidade_confirmada`. `services/validacao.py:1216` |
+| V7 | Duas respostas fora de A são validadas pela porta integral, inclusive outro destino. `:215` | `if chamado is None and classe_do_lote(perg)[0] != LOTE_A:` → `if classe_do_lote(perg)[0] != LOTE_A:`. `services/validacao.py:1351` |
+| V8 | Disputa fechada, desvinculada ou alheia recebe recusa. Confirmação indevida de implausibilidade recebe o motivo da porta. `:224,233,246` | Trocar `d = _disputa_do_chamado(chamado)` por `d = DisputaSupervisao.objects.filter(chamado_id=chamado.pk).first()` ou por `d = DisputaSupervisao.objects.filter(colaborador_id=chamado.colaborador_id, fechada_em__isnull=True).first()`. Para implausibilidade, remover os dois `request.POST.pop(...)`. `services/validacao.py:1223,1356` |
+| V9 | Resposta nova após a prévia permanece sem validação. `:268` | Substituir a seleção assinada por `confirmados = {p.pk: validacao.identidade_confirmada(RespostaParaTela(p)) for p in validacao.pendentes_inline(validacao.disputa_do_inline(chamado))}` no integral. `views_resolver.py:307` |
+| V10 | As duas metades confirmadas gravam e contam como aceitas. `:293` | Remover `if ref in pelo_par: validadas += 1; continue`. `services/validacao.py:1297` |
+| V11 | Irmã fora da seleção impede o ato dependente. `:300` | `if recusa or (chamado is None and classe_do_lote(q)[0] != LOTE_A):` → `if chamado is None and classe_do_lote(q)[0] != LOTE_A:`. `services/validacao.py:1346` |
+| V12 | Irmã alterada após prévia impede o par. `:306` | `recusa = _recusa_confirmacao(request, q, confirmados, chamado)` → `recusa = None if q.pk in confirmados else 'Resposta fora da confirmação.'`. `services/validacao.py:1345` |
+| V13 | Recusa do escritor conserva motivo e contagem pelo carimbo, incluindo caso real de paridade. `:173,313` | `if validada:` → `if True:` e `if resultado.get('tipo') != 'sucesso':` → `if False:`. `services/validacao.py:1381,1384` |
+| V14 | Aviso presente ao término de cada ato real, sem lavra integral no clique. `:183` | Retirar `'chamados:resolver_validar'` de `_PORTAS_RESOLVER` e emitir os avisos somente depois de `resultado = validacao.validar_lote_classe_a(...)`. `services/lista_resolver_lavrada.py:296`; `views_resolver.py:308` |
+
+## Teto
+
+| Arquivo | Entradas | Retiradas |
+|---|---:|---:|
+| `app/chamados/services/validacao.py` | 110 | 10 |
+| `app/chamados/views_resolver.py` | 81 | 4 |
+| `app/chamados/views_cobrar.py` | 18 | 15 |
+| `app/chamados/services/lista_resolver_lavrada.py` | 1 | 1 |
+| `app/chamados/urls.py` | 1 | 0 |
+| `app/templates/chamados/resolver.html` | 14 | 2 |
+| `app/templates/chamados/partials/_resolver_pessoa.html` | 14 | 0 |
+| `app/templates/chamados/partials/_js_resolver.html` | 49 | 0 |
+| **Produto** | **288** | **32** |
+| **Testes** | **324** | **0** | [nao verificado]
+
+Contagem obtida pelo diff e pelo tamanho do arquivo novo. Produto com **320 linhas de alteração total** e testes com **324/400 linhas**. [nao verificado]
+
+## Imports e leitores
+
+- Imports de apresentação, assinatura e guardas em `app/chamados/views_resolver.py:9,12,22,24,27`.
+- Imports locais de identidade, seletor da disputa e trava do plantio em `app/chamados/services/validacao.py:1212,1220,1234,1277`.
+- Extração dos leitores e da trilha compartilhada em `app/chamados/views_cobrar.py:176,405`.
+
+Os testes vizinhos permanecem com suas expectativas originais. A Central e a IA conservam suas chamadas legadas ao executor. `app/chamados/views_cobrar.py:289,425`; `app/core/views_ia.py:145,186`
+
+## Conferência pendente
+
+HEAD conferido em `ae669b74f656690259d842c5dd0b15f57d0b7ee3`. Análise sintática Python por AST e `git diff --check` concluídos.
+
+**[nao verificado]** Execução dos REDs, mutantes, testes vizinhos, suíte inteira, navegador, desempenho e import tardio contra o ar. [nao verificado]
+
+LEI-AKITA: origem=app/chamados/services/validacao.py:1257 (BASE:1212), testemunha=app/chamados/services/lista_resolver_lavrada.py:305, RED=V1-V14, quem-mais-le=fila antiga/fio/IA, juizes novos=0, padrao=Single Source of Truth.
 
 ## 27/12 22:34 · sessao f5364b46f8f6 · TXT-RESCISAO-DOMINIO · leitura · origem=Code
 
@@ -1394,28 +1472,4 @@ A inspeção AST dos 37 arquivos alterados encontrou zero imports tardios dos em
 
 LEI-AKITA: origem=app/chamados/models.py:1887 (BASE), testemunha=app/chamados/services/lista_resolver_lavrada.py:371, juizes novos=0, padrao=Single Source of Truth.
 
-## 27/12 21:53 · sessao 4e85cb5386de · ESCOPO-POR-BASE · leitura · origem=Code
-
-RESUMO: verde | contas julgadas supervisor de posto: 0 | proximo: parada ao Ronald | onde: app/colaboradores/mixins.py:192
-
-```text
-CONTAS ATIVAS 745 DA EQUIPE 27
-JULGADAS SUPERVISOR DE POSTO 0 DA EQUIPE 0
-SUPERVISOR COM editar_escalas 0 COM ver_escalas 0
-SUPERVISOR QUE AGE NO DEPARTAMENTO DO CHAMADO 0
-SUPERVISOR COM add/change_tipoescala NO ADMIN 0
-EQUIPE SEM SUPERUSER COM add/change_tipoescala 0
-CADASTRO COM PERFIL supervisor_posto 0
-VINCULOS POSTO-SUPERVISOR 37
-EXISTE rbac_ver_escala False
-PROVA DO FILTRO: perfis das contas da equipe ['admin_ti', 'dp', 'dp_rh', 'supervisao']
-```
-
-- **Quem pode atribuir:** superusuário ativo ou conta com `rbac_gerir_usuarios`, concedida por padrão aos setores DP e TI. `app/colaboradores/mixins.py:315–325,357–367`
-- **Tela:** Gestão de Usuários, em `/colaboradores/usuarios/`. `app/colaboradores/urls.py:56–57`, `app/templates/colaboradores/gestao_usuarios.html:33–38`
-- **Efeito:** grava `supervisor_posto` e concede `is_staff`, sem conceder permissões de escala. `app/core/credenciais.py:126–147`
-- Setores administrativos têm precedência sobre o perfil pessoal. `app/colaboradores/mixins.py:159–168`
-
-Quantidade de contas autorizadas a atribuir o perfil e execução independente da sonda [nao verificado]. Utilizada a saída raspada fornecida.
-
-_7712 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7713 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
