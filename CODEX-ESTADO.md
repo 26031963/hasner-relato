@@ -1,7 +1,41 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 07:18** · publicado em **28/12/2026 07:20** (UTC-3)
+> Ultima resposta processada: **28/12/2026 07:26** · publicado em **28/12/2026 07:25** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 07:26 · sessao 095ea539b16d · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
+
+RESUMO: achado | produto 10 de 30, teste 80 de 80 | proximo: alinhar dois testes legados, executar REDs, mutantes e suite pelo Code | onde: app/chamados/services/declaracao_texto.py:747
+
+**Curas entregues na cópia**
+
+- V2-C: divergência entre a hora confirmada e a resposta vigente provoca recusa integral sob a trava, com estado `declaracao_divergente`. `app/chamados/services/declaracao_texto.py:745-754`.
+- V2-D: o leitor exclui a nota automática do retorno pelo prefixo literal do produtor. `app/chamados/services/declaracao_texto.py:26,641`; `app/ponto/services/regularizacao.py:137`.
+
+**RED-CERTO**
+
+| RED | Defeito literal a plantar | Prova esperada |
+|---|---|---|
+| H1 | Manter `aceita = perg.resposta_colab or ''` e retirar a comparação e a recusa subsequentes. | Central e Resolver recusam 08:03, preservando 08:12 sem validação nem nova batida. `test_resolver_mais_fio.py:195,200`. |
+| H2 | Trocar `if hora_vigente != p['hora']:` por `if True:`. | A confirmação de 08:12 precisa gravar 08:12. `test_resolver_mais_fio.py:209`. |
+| H3 | Trocar a condição por `if hora_vigente and hora_vigente != p['hora']:`. | Resposta ilegível recebe a recusa específica. `test_resolver_mais_fio.py:216`. |
+| H4 | Remover `.exclude(conteudo__startswith=_PREFIXO_NOTA_RETORNO)`. | A nota produzida pelo retorno reaparece indevidamente nas propostas do dia anterior. `test_resolver_mais_fio.py:226-239`. |
+| H5 | Substituir a exclusão por `.exclude(criado_em__date__in=ch.followups.filter(conteudo__startswith=_PREFIXO_NOTA_RETORNO).values_list('criado_em__date', flat=True))`. | A exclusão excessiva esconde a nota humana do mesmo dia. `test_resolver_mais_fio.py:240-242`. |
+
+H2 e H5 são os controles positivos contra os respectivos mutantes. Execução dos REDs e mutantes [nao verificado].
+
+**Dois testes legados exigem alinhamento fora da lista autorizada** [nao verificado]
+
+- `app/chamados/tests/test_e4c_f5_voltaB_sitios.py:224-236` confirma 07:14 e espera validar 07:13. A proposta deve passar a 07:13, preservando a prova da resposta vigente.
+- `app/chamados/tests/test_e4c_f5_voltaD_portas.py:123-136` confirma 07:18 diante da resposta corrigida para 07:14. Ajustar a nota para 07:14 preserva a prova do carimbo composto.
+
+**Conferência**
+
+Diff restrito aos dois arquivos autorizados. Sintaxe AST e `git diff --check` conferidos. Suíte, mutantes, navegador e impacto em produção [nao verificado]. [nao verificado]
+
+A porta de IA indicada no brief encaminha declarações de dias por outro escritor. `app/core/views_ia.py:775-797`.
+
+LEI-AKITA: origem=app/chamados/services/declaracao_texto.py:641,747, testemunha=resposta vigente da pergunta, RED=H1 a H5, quem-mais-le=app/chamados/services/fio.py:696,959,1103, juizes novos=0, padrao=Single Writer Principle.
 
 ## 28/12 07:18 · sessao 8c176d555f7b · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
 
@@ -1158,30 +1192,4 @@ RESUMO: bloqueia 3 | fila 1 | commit 02748b72ccd53d86fb05061e91036639f60ad5d6 | 
 
 Classificação conforme `CLAUDE.md:166–171`. Identidade Git da cópia, execução dos testes e contagem atual de contas em produção [nao verificado]. [nao verificado]
 
-## 28/12 05:59 · sessao e6337d0d8251 · FOLHA-GESTAO-ETAPA-3 · construtor · origem=Code
-
-RESUMO: verde | produto 2 de 15, teste 50 de 50 | proximo: Code conferir RED-CERTO | onde: app/folha/views_retrato.py:105
-
-As duas cargas de `_cadastro` usam `.only()`, retirando os campos excedentes e o JOIN da empresa. Posto, praça e tipo de escala continuam inteiros. A montagem do resultado foi preservada. (`app/folha/views_retrato.py:103-125`)
-
-**Quem mais lê**
-
-- Folha e filtros cadastrais — `app/folha/views_gestao.py:299,336`.
-- Pessoas ausentes do retrato — `app/folha/services/gestao_fechamento.py:71`.
-- Retrato, PDF e Raio-X — `app/folha/views_retrato.py:306,418,552`.
-
-**RED-CERTO — resultados esperados**
-
-| RED | BASE esperada | Mutante literal a plantar |
-|---|---|---|
-| 6.1 | Falha por campos excedentes | Remover cada `.only(...)` separadamente. `test_gestao_situacao.py:257` |
-| 6.2 | Passa | Trocar `'tipo_escala'` por `'tipo_escala__codigo'` no `.only()`, provocando consultas por pessoa. `test_gestao_situacao.py:265` |
-| 6.3 | Passa | Remover `.order_by('data_inicio')`, fazendo prevalecer o vínculo mais antigo. `test_gestao_situacao.py:289` |
-
-**Conferido:** sintaxe AST e `git diff --check` dos dois arquivos, dentro do apetite.
-
-**Pendente:** execução dos REDs, mutantes, suíte e nova medição na sombra contra os 176 ms e 193 ms do caso de origem. [nao verificado] [nao verificado]
-
-LEI-AKITA: origem=app/folha/views_retrato.py:89, testemunha=cadastro e vínculo ativo, RED=6.1 a 6.3, quem-mais-le=tela do Retrato, juizes novos=0, padrao=Single Source of Truth
-
-_7890 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7891 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
