@@ -1,7 +1,31 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 07:26** · publicado em **28/12/2026 07:25** (UTC-3)
+> Ultima resposta processada: **28/12/2026 07:32** · publicado em **28/12/2026 07:31** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 07:32 · sessao af4518f23f5e · - · - · origem=Ronald (tmux)
+
+A sonda confirma 292 notas com leitura errada, quatro associações nota/pergunta, três perguntas distintas, duas validadas e duas batidas gravadas. A origem causal de cada associação e a cobertura histórica integral permanecem [nao verificado], pois o código da sonda não foi localizado.
+
+Central e fio convergem em `aplicar_declaracao` (`app/chamados/views.py:503-505`, `app/chamados/services/fio.py:952-954`). A IA valida respostas existentes pela mesma porta do lote da Central (`app/core/views_ia.py:179-190`, `app/chamados/views_cobrar.py:410-423`). O parser só é chamado por `app/chamados/services/declaracao_texto.py:640`.
+
+A conferência deve incluir respostas antigas substituídas e reabertas (`app/chamados/models.py:4823-4838`, `app/chamados/services/disputa_emissao.py:1691-1740,1871-1891`), batidas inclusive retratadas e a FK de origem (`app/ponto/models.py:45-49`, `app/ponto/registro_batida.py:399-407`).
+
+O formulário grava diretamente a hora fornecida antes de gerar a nota (`app/chamados/services/declaracao_texto.py:448-455`). Assim, uma nota lida errado não implica resposta gravada errada. A aplicação administrativa também preserva respostas existentes (`app/chamados/services/declaracao_texto.py:733-747`).
+
+## 28/12 07:31 · sessao 17f33369fd3b · - · - · origem=Ronald (tmux)
+
+**Pouso próprio pequeno, prioritário.** `CLAUDE.md:24-25` determina “cura na hora, nao enfileira”. `CLAUDE.md:166-171` estabelece que o bug provado por dado real bloqueia o pouso da F5. [nao verificado]
+
+Pela ENTRADA-DE-OBRA:
+
+- (1) Há erro do sistema que exige cura (`CLAUDE.md:260-262`).
+- (2) O impacto em colaboradores distintos, minutos por competência e dinheiro exportado permanece [nao verificado] (`CLAUDE.md:263-269`).
+- (3) A reparação das batidas cabe na lista ao DP ou porta administrativa existente (`CLAUDE.md:270-272`).
+- (4) Dependência de juiz em outra obra [nao verificado] (`CLAUDE.md:273-275`).
+- (5) Cabe reduzir o escopo à cura pequena, respeitando os portões vigentes (`CLAUDE.md:277-283`).
+
+A regra exige prioridade imediata e suite verde (`CLAUDE.md:175-178`). O pouso separado é a decisão técnica recomendada. A regra delegada admite comboio se ambas as raias ficarem prontas em até 30 minutos (`.claude/skills/raias-e-pouso/SKILL.md:41-47`), condição [nao verificado].
 
 ## 28/12 07:26 · sessao 095ea539b16d · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
 
@@ -1123,73 +1147,4 @@ RESUMO: bloqueia 4 | fila 3 | commit b6d7926c52ccf3c32fb01cf06ebad42172f60f66 | 
 
 A cópia não contém metadados Git acessíveis. Identidade criptográfica da árvore, execução dos REDs, mutantes e prova r_v11 [nao verificado].
 
-## 28/12 06:21 · sessao 18d75dfd8e6c · ESCOPO-POR-BASE · construtor · origem=Code
-
-RESUMO: achado | produto 33 de 45, teste 127 de 130 | proximo: Code executar RED-CERTO, suite e verificação final | onde: app/chamados/views.py:987
-
-## Bloqueios tratados
-
-- **D-1.** POST do supervisor recortado deixa de carimbar mensagens como lidas. GET e demais perfis preservam o comportamento anterior. `app/chamados/views.py:987`.
-- **D-2.** Painel recorta calendários e projeções, preserva os calendários ligados ao vínculo aberto e apresenta as folgas em leitura. `app/colaboradores/views.py:362`, `app/templates/colaboradores/partials/painel_vinculo.html:200`.
-- **D-3.** Admin de TipoEscala consulta o catálogo autorizado pelo juiz existente. `app/escala/admin.py:25`.
-- **D-4.** Resultado de `recortado_por_posto` guardado no objeto do usuário durante o pedido. `app/colaboradores/mixins.py:192`.
-
-## RED e mutantes para o Code
-
-| RED | Teste | Mutante a plantar | [nao verificado]
-|---|---|---|
-| 1.1 | `test_modal_recusa_sem_carimbar_e_preserva_a_leitura` — `app/chamados/tests/test_o199_aceite_de_folga_decide_o_dia.py:218` | Retornar à chamada incondicional `_nota.marcar_lidas(...)`. |
-| 2.1 | `test_painel_vinculo_recorta_calendarios_e_so_le_folgas` — `app/escala/tests/test_escopo_do_supervisor.py:206` | Substituir o recorte por `calendarios = catalogo`. Separadamente, remover a união do calendário vinculado ou fixar `'folgas_somente_leitura': False`. |
-| 2.2 | `test_admin_tipo_escala_recorta_lista_e_objeto` — `app/escala/tests/test_escopo_do_supervisor.py:251` | `return super().get_queryset(request)` |
-| 3.1 | `test_fio_dp_consultas_a_setores_constantes_com_cartoes_de_celula` — `app/chamados/tests/test_resolver_decide.py:1182` | Restaurar `return user is not None and get_perfil(user) == 'supervisor_posto'`. O mesmo mutante alcança o teste de releitura do grupo em `app/escala/tests/test_escopo_do_supervisor.py:277`. |
-
-## Achados fora da cura
-
-- O admin de EscalaColaborador ainda lista tipos de escala sem recorte próprio, para contas com permissão nativa de visualização. `app/escala/admin.py:46-55`. Exposição efetiva [nao verificado].
-- O painel do vínculo aceita o identificador do colaborador mediante `ver_cadastro`; a resolução por PK ainda permite solicitar outro vínculo. `app/colaboradores/views.py:322-328`. Exposição efetiva [nao verificado].
-
-## Conferência
-
-Diff entregue nos oito arquivos autorizados, sem commit. `git diff --check` e análise sintática AST dos sete arquivos Python passaram. [nao verificado]
-
-RED, mutantes, suite, contagem efetiva de consultas e regressões anteriores [nao verificado]. A certificação fica com o Code e o opus verificador. [nao verificado]
-
-LEI-AKITA: origem=app/colaboradores/mixins.py e app/escala/escopo.py, testemunha=get_postos_visiveis, RED=1.1 a 3.1, quem-mais-le=o fio, a Resolver e as portas de escala, juizes novos=0, padrao=Policy Enforcement Point
-
-## 28/12 06:08 · sessao b49b1b32a5b1 · ESCOPO-POR-BASE · verificador · origem=Code
-
-RESUMO: bloqueia 3 | fila 1 | commit 02748b72ccd53d86fb05061e91036639f60ad5d6 | proximo: devolver ao Ronald | onde: app/chamados/views.py:986
-
-**BLOQUEIOS**
-
-1. **Recusa com gravação.** Deixe uma mensagem do colaborador não lida e mande `validar_pergunta` para uma folga contestada pelo POST de `/chamados/modal/<id>/`. Antes da recusa, a view grava `lido_dp_em` em todos os followups correspondentes. Viola a entrega de banco igual ao anterior. `app/chamados/views.py:986`, `app/chamados/services/nota.py:126`.
-   - Falharia `test_folga_contestada_recortado` com uma mensagem não lida na preparação do caso. `app/chamados/tests/test_o199_aceite_de_folga_decide_o_dia.py:183`.
-
-2. **Nome do calendário alheio ainda exposto por duas portas.**
-   - Supervisor com `ver_cadastro` abre `/colaboradores/vincular/<id>/painel/`. Recebe todos os calendários no seletor, inclusive os exclusivos de outros postos, e o botão Salvar folgas, que o servidor recusa. `app/colaboradores/views.py:322`, `app/colaboradores/views.py:359`, `app/templates/colaboradores/partials/painel_vinculo.html:209`, `app/templates/colaboradores/partials/painel_vinculo.html:228`, `app/colaboradores/views.py:246`.
-   - Supervisor staff com permissão nativa de visualizar TipoEscala abre `/admin/escala/tipoescala/<id>/change/` de tipo alheio. O cadastro permanece consultável sem recorte e inclui o calendário padrão, cujo rótulo é o nome. `app/escala/admin.py:21`, `app/escala/models.py:145`, `app/escala/models.py:1836`.
-   - Falharia `test_calendario_padrao_oculto` estendido aos dois GETs. O teste entregue cobre somente a lista de calendários. `app/escala/tests/test_escopo_do_supervisor.py:189`.
-
-3. **Regressão de consultas no fio para perfis amplos.** Com DP autorizado, abra o modal de uma pessoa com vários chamados vinculados a células. Cada botão Trocar volta a consultar os setores do usuário. `tem_acao` chama `recortado_por_posto`, que usa `get_perfil` sem aproveitar o cache das competências. O mesmo ocorre nas novas guardas de folga contestada. `app/templates/chamados/partials/modal_fio.html:94`, `app/ponto/services/troca_de_plantao.py:32`, `app/colaboradores/mixins.py:115`, `app/colaboradores/mixins.py:145`, `app/colaboradores/mixins.py:333`, `app/chamados/services/fio.py:483`.
-   - Falharia uma conferência de consultas constantes com 1 e 20 cartões, ampliando `test_troca_no_mesmo_lugar_e_botao_legado_identico`. `app/chamados/tests/test_resolver_decide.py:1155`. Medição executada [nao verificado].
-
-**DEMAIS PONTOS**
-
-- **1.** As três gravações diretas estão barradas. O aceite contestado chega à guarda comum antes de materializar. A declaração textual verifica a resposta reaproveitada antes da emissão. `app/chamados/views.py:457`, `app/chamados/services/validacao.py:546`, `app/chamados/services/declaracao_texto.py:707`.
-- Lote classe A exclui folga contestada. IA exige `editar_escalas`. O app encaminha a contestação para decisão humana. `app/chamados/services/validacao.py:1331`, `app/chamados/services/validacao.py:1383`, `app/core/intake.py:80`, `app/core/views_ia.py:785`, `app/chamados/services/disputa_emissao.py:1719`.
-- **2.** Fora o carimbo de leitura do modal, as guardas examinadas antecedem os escritores. A casca devolve aviso quando `ok=False`. Push efetivamente emitido [nao verificado]. `app/chamados/services/validacao.py:546`, `app/chamados/services/acoes_disputa.py:62`.
-- **3.** Administração de TipoEscala fecha inclusão, alteração e exclusão, inclusive a ação nativa em massa. Preserva as permissões nativas dos perfis amplos. EscalaColaborador já é somente leitura. `app/escala/admin.py:25`, `app/escala/admin.py:42`, `app/core/admin.py:66`, `app/escala/tests/test_intervalo_piso_art71_cadastro.py:578`.
-- **4.** Validação mista conserva o botão quando há resposta diferente de folga. Troca usa o mesmo gate da rota. Superusuário ativo continua autorizado. `app/chamados/templatetags/chamados_tags.py:320`, `app/ponto/views_troca_de_plantao.py:38`, `app/colaboradores/mixins.py:329`.
-- **5.** A lista considera calendário direto e padrão. Wizard e edição exigem autorização de escrita. PDF e demais textos de recusa [nao verificado]. `app/escala/escopo.py:21`, `app/escala/views_wizard.py:81`, `app/escala/views.py:658`.
-- **6.** Posto obrigatório desde a migration inicial. Os ramos retirados são inalcançáveis em vínculos persistidos sob esse schema. Estado efetivo do banco [nao verificado]. `app/escala/migrations/0001_initial.py:43`, `app/escala/models.py:1129`.
-- **7.** Lista de chamados consulta o recorte uma vez e retorna cedo para perfis amplos. O fio tem a regressão do bloqueio 3. `app/templates/chamados/partials/_lista_chamados.html:30`, `app/chamados/templatetags/chamados_tags.py:314`.
-- **8.** Os testes dos quatro POSTs exigem recusa e igualdade do retrato, com controle positivo autorizado. Mordida efetiva [nao verificado]. `app/chamados/tests/test_limbo_folgas.py:97`, `app/chamados/tests/test_resolver_decide.py:982`, `app/chamados/tests/test_o199_aceite_de_folga_decide_o_dia.py:183`.
-- **9.** Escritores principais preservados e recusa pessoal da escala mantida. `app/chamados/views.py:462`, `app/chamados/services/validacao.py:602`, `app/chamados/services/acoes_chamado.py:177`.
-
-**FILA — 1, dono Code**
-
-- RED textual contra a base falha primeiro pela chave `folga` inexistente na proposta, antes de alcançar o POST. A mordida específica da guarda depende do mutante entregue. `app/chamados/tests/test_o199_aceite_de_folga_decide_o_dia.py:326`, `app/chamados/services/declaracao_texto.py:707`.
-
-Classificação conforme `CLAUDE.md:166–171`. Identidade Git da cópia, execução dos testes e contagem atual de contas em produção [nao verificado]. [nao verificado]
-
-_7891 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7893 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
