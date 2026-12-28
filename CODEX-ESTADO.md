@@ -1,7 +1,66 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 09:06** · publicado em **28/12/2026 09:06** (UTC-3)
+> Ultima resposta processada: **28/12/2026 09:07** · publicado em **28/12/2026 09:11** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 09:07 · sessao 03827bf34e92 · EVENTO-PRESO-PELA-CONVERSA · construtor · origem=Code
+
+RESUMO: parou | produto 0 de 6, teste 0 de 80 | proximo: resolver a reativação pelo relógio | onde: app/chamados/models.py:5265
+
+## Passo 0 — censo
+
+| Verificação | Resultado | Fonte |
+|---|---|---|
+| Histórico `git log -S` | Encontrei a origem da retenção na E4B, commit `02323526d`. O corte exige preservar o chamado diante da conversa. Obrigação independente de preservar o evento [nao verificado]. | `app/docs/PROMPTS.md:3504` |
+| Resposta validada | Emite pelo `registrar`. | `app/chamados/services/validacao.py:177`, `app/chamados/models.py:5361` |
+| Resposta recusada ou apagada | Emite por `reabrir_para_correcao`. | `app/chamados/services/disputa_emissao.py:1871,1891` |
+| Resposta trocada | Emite pelo `registrar`. | `app/chamados/services/disputa_emissao.py:1736` |
+| Resposta materializada | Emite pelo `registrar` ou pelo signal do save. | `app/chamados/models.py:3938`, `app/chamados/signals.py:291` |
+| Pergunta repassada | Emite para o destino anterior e o atual. | `app/chamados/services/fio.py:1415-1422,2859` |
+| Pergunta encerrada | Emite pela porta do carimbo. | `app/chamados/models.py:3990,5361` |
+| Disputa encerrada | Recusa resposta sem veredito. O encerramento das perguntas admitidas emite. | `app/chamados/models.py:2287,2371` |
+| Desligamento | Não emite na cascata. A própria cascata encerra os chamados. | `app/chamados/models.py:5358-5361`, `app/colaboradores/services/desligamento.py:251-254` |
+| Pergunta ou disputa apagada | Nenhuma porta operacional encontrada. Perguntas com atos possuem proteção contra exclusão. Exclusão de legado em produção [nao verificado]. | `app/chamados/models.py:3022,4859,4967` |
+| Dia reapontado | Emite pelo save e acorda a célula anterior quando vinculada. | `app/chamados/services/fio.py:1532-1534` |
+| Chamado reaberto | Emite pelo signal para chamado de turno vinculado à célula. A ressuscitação de perguntas também emite. | `app/chamados/signals.py:216-232`, `app/chamados/models.py:1793` |
+| Competência trancada | Não emite diretamente. A guarda da conversa usa `ignorar_tranca=True`. | `app/ponto/services/fechamento.py:1804-1812`, `app/ponto/supra_juiz.py:758` |
+| Competência destrancada | As reaberturas de perguntas e chamados passam pelas respectivas portas de emissão. | `app/chamados/services/competencia_trancada.py:283,294` |
+| **Relógio alcança ato compensador ou carimbo futuro** | **Não emite na passagem do instante.** | `app/chamados/models.py:5056,5265`, `app/chamados/juizes.py:1608-1616` |
+
+## Impedimento à construção — passo 0(c)
+
+O código de produção admite expressamente carimbos adiantados que aguardam o relógio alcançá-los. `app/chamados/models.py:1777-1778`
+
+O cenário de perda é dedutível por leitura:
+
+1. Uma compensação pode receber instante futuro pela regra `max(agora, ultimo ato)`. `app/chamados/models.py:5265`
+2. Seu evento é emitido imediatamente. `app/chamados/models.py:5361`
+3. O consumidor pode ler esse evento antes de a compensação se tornar vigente. A conversa ainda impede a retirada. `app/chamados/reconciliador.py:1682-1684`, `app/chamados/models.py:5056,2140`
+4. Se o evento receber baixa, alcançar o instante futuro não provoca nova emissão. `app/chamados/reconciliador.py:1732`, `app/chamados/juizes.py:1596-1616`
+
+A função que decide adiar recebe apenas a lista de impedimentos. O mesmo `CSF_COM_CONVERSA_PRESERVADO` representa a espera por decisão humana e a espera pela vigência de uma decisão já gravada. Não há informação suficiente nessa lista para distinguir os casos em uma condição. `app/chamados/reconciliador.py:1836-1841`, `app/ponto/supra_juiz.py:713-715`
+
+Ocorrência desse cenário entre os 617 eventos da sonda [nao verificado].
+
+## REDs
+
+Pela parada obrigatória do passo 0(c), nenhum RED foi escrito ou executado.
+
+| RED | Defeito literal a provar |
+|---|---|
+| E1 | `adiar = True` — `app/chamados/reconciliador.py:1841` |
+| E2 | Suprimir `PerguntaDisputa.acordar_celulas(eventos)` — `app/chamados/models.py:5361` |
+| E3 | Adiar somente quando a conversa estiver ausente da lista — `app/chamados/reconciliador.py:1840-1841` |
+| E4 | Suprimir `adiar_csf` da composição do adiamento — `app/chamados/reconciliador.py:1798` |
+| E5 | Substituir a acumulação do adiamento pela atribuição do resultado do último chamado — `app/chamados/reconciliador.py:1831-1841` |
+
+## Selos existentes
+
+- `app/ponto/tests/test_e4b_c5_sem_banco.py:338,359` — esperam evento pendente exclusivamente pela conversa.
+- `app/ponto/tests/test_e4b_c5_sem_banco.py:446-447` — preservam a reentrega pela virada.
+- **Fora da lista autorizada:** `app/ponto/tests/test_e4b_c12_conversa.py:188` também exige evento pendente depois do teto, enquanto aguarda a conversa. A linha precisaria acompanhar a nova regra.
+
+A cópia termina sem alterações. Suite, REDs, mutantes e incidência efetiva da saída temporal em produção [nao verificado]. [nao verificado]
 
 ## 28/12 09:06 · sessao b7ce0122a6f9 · HOLERITE-UM-ENVIO-POR-VEZ · leitura · origem=Code
 
@@ -844,68 +903,4 @@ Não. A busca no código encontrou uma única definição dessa expressão e um 
 
 4. Na 188125, motor 248 minutos e oráculo zero, diferença de 248 minutos. Na 188126, ambos 248 minutos, diferença zero. A comparação entre versões não mede o efeito da correção, pois o oráculo usa as batidas atuais (`app/ponto/services/fechamento.py:1518-1555`). Faltam declaração verdadeira da saída ou decisão de retratação e recálculo contrafactual das rubricas para medir o efeito mensal. O fechamento soma períodos, órfãos e demais parcelas, arredondando as horas (`app/ponto/services/fechamento.py:1262-1269`).
 
-## 28/12 07:33 · sessao fb5fd28ca6bf · CENTRAL-DE-ACAO-LISTA-F5 · leitura · origem=Code
-
-RESUMO: curar o parser imediatamente e encaminhar as duas batidas ao DP após conferir a competência | notas erradas 292 | batidas gravadas 2 | pouso: sozinho | onde: CLAUDE.md:24-25,166-171; app/chamados/services/declaracao_texto.py:25-41.
-
-**1. A sonda mede o que diz?**
-
-Os resultados são coerentes com o defeito. A cobertura integral permanece [nao verificado], pois o arquivo `sonda.py` não foi localizado na cópia.
-
-- **Central e fio:** convergem em `aplicar_declaracao` pelo mesmo escritor (`app/chamados/views.py:503-505`, `app/chamados/services/fio.py:952-954`).
-- **IA:** pode validar uma resposta errada já existente pela mesma porta de validação em lote da Central (`app/core/views_ia.py:179-190`, `app/chamados/views_cobrar.py:410-423`).
-- **Formulário:** grava diretamente a hora informada antes de escrever a nota. Isso explica por que 282 notas mal interpretadas não significam 282 respostas erradas (`app/chamados/services/declaracao_texto.py:448-455`).
-
-Falta confirmar se a sonda examinou respostas posteriormente corrigidas ou reabertas, batidas retratadas e a vinculação pela pergunta de origem (`app/chamados/services/disputa_emissao.py:1691-1740,1871-1891`, `app/ponto/registro_batida.py:399-407`, `app/ponto/models.py:45-49`). A causalidade de cada associação permanece [nao verificado].
-
-**2. Quantidade e competência**
-
-Pelo dado fornecido na sonda:
-
-- **292 notas erradas:** 282 do formulário e 10 de texto livre.
-- **4 associações nota/pergunta:** correspondem a **3 perguntas distintas**, pois a 20655 aparece duas vezes.
-- **2 perguntas validadas e 2 batidas gravadas.**
-- **4 ofertas erradas ainda acionáveis**, em três dos nove chamados vivos examinados.
-
-| Batida | Colaborador | Dia | Gravada | Correta | Competência entregue/exportada |
-|---|---|---|---|---|---|
-| 188126 | col1076 | 14/12/2026 | 12:08 S | 08:00 S | [nao verificado] |
-| 188125 | col1076 | 21/12/2026 | 12:08 S | 08:00 S | [nao verificado] |
-
-A conferência restante em produção é identificar a competência de cada fato pela janela da empresa, verificar o TXT vigente, o fechamento individual e a trava da competência (`app/chamados/services/materializacao.py:872-885`, `app/chamados/services/vigia_fio.py:839-861`, `app/folha/export.py:670-708`, `app/ponto/services/fechamento.py:1905-1937`).
-
-**3. Pouso** [nao verificado]
-
-**Sozinho, prioritariamente.** A LEI-AKITA 6 determina literalmente «cura na hora, nao enfileira» (`CLAUDE.md:24-25`). O PRINCIPIO estabelece que o defeito provado bloqueia o pouso (`CLAUDE.md:166-171`). [nao verificado]
-
-Pela ENTRADA-DE-OBRA:
-
-- (1) Erro do sistema exige cura (`CLAUDE.md:260-262`).
-- (2) Falta medir integralmente pessoas, dias, minutos e dinheiro exportado (`CLAUDE.md:263-269`).
-- (3) A reparação cabe na saída existente para o DP (`CLAUDE.md:270-272`).
-- (4) Dependência de outra obra [nao verificado] (`CLAUDE.md:273-275`).
-- (5) Cabe limitar o tamanho da cura (`CLAUDE.md:277-283`).
-
-A cura deve passar pelos portões de teste existentes (`CLAUDE.md:175-178`). A possibilidade excepcional de comboio depende da prontidão das duas raias em até 30 minutos, condição [nao verificado] (`.claude/skills/raias-e-pouso/SKILL.md:41-47`).
-
-**4. Saída existente para as batidas erradas**
-
-- **Competência aberta:** encaminhar os dois registros ao DP para usar **Corrigir batida existente**, informando a batida e a hora correta, com confirmação e trilha de auditoria (`app/templates/chamados/regularizacao_editar.html:50-59`, `app/chamados/services/regularizacao_ext.py:37-56,127-168`).
-- **Competência entregue/exportada:** encaminhar à Pauta DP, preservando o gravado (`CLAUDE.md:193-201`, `app/templates/colaboradores/partials/_calendario_grade.html:155-163`).
-
-A porta de regularização exige conferência prévia da competência, pois não contém essa guarda automática (`app/chamados/services/regularizacao_ext.py:97-102`).
-
-**5. Regressão da cura**
-
-Sim. A guarda contra barra tem um contraexemplo:
-
-| Texto | Regex atual | Com guarda contra barra |
-|---|---|---|
-| `ENTRADA de 24/12: 07:00` | 12:07 | 07:00 |
-| `Entrada/07:00` | 07:00 | `None` |
-
-Conferido por simulação da guarda `(?<!/)` sobre a expressão de `app/chamados/services/declaracao_texto.py:25-41`.
-
-Nesta cópia, a linha 25 ainda contém a expressão antiga. A implementação efetiva da cura mencionada permanece [nao verificado].
-
-_7914 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7915 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

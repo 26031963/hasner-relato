@@ -26921,3 +26921,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 09:04 DESPACHO HOLERITE-UM-ENVIO-POR-VEZ: as cinco perguntas da entrada, com sonda em produção -> Codex leitura (entrada_1)
 - 09:04 superado HOLERITE-UM-ENVIO-POR-VEZ entrada_1/r.rc (09:04 rc=2): o lançador pedia anexo que não existia e o Codex não abriu; refeito em entrada_2
 - 09:06 colhido HOLERITE-UM-ENVIO-POR-VEZ entrada_2/r.rc (09:06 rc=0): não é obra. O caminho que avisa duas vezes existe, mas em produção houve 0 envios ao mesmo tempo e 0 pessoas nos dois; fica só o registro, e reabre se um aviso em dobro atingir 10 pessoas
+- 09:08 colhido EVENTO-PRESO-PELA-CONVERSA construtor_v1/r.rc (09:07 rc=0): parou antes de escrever, como o pedido mandava. De 14 saídas da conversa, uma não acorda a tarefa: a decisão gravada com hora adiantada. Resolvido com a leitura que já existe: se a conversa segura também sem o relógio, falta gente e o evento recebe baixa; se não, ele segue retido. Volta ao construtor, ainda na volta 1
+- 09:08 DESPACHO EVENTO-PRESO-PELA-CONVERSA: construção com o censo respondido -> Codex construtor (construtor_v1b)
