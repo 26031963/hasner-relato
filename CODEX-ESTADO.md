@@ -1,7 +1,43 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 13:40** · publicado em **28/12/2026 13:42** (UTC-3)
+> Ultima resposta processada: **28/12/2026 14:10** · publicado em **28/12/2026 14:10** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 14:10 · sessao b3eded854d11 · ESCOPO-POR-BASE · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 1 | commit 7de94606ee4177720879f239418ea930c820a590 | proximo: voltar ao aval | onde: app/core/views.py:309
+
+**Bloqueios pelo PRINCÍPIO — CLAUDE.md:166–173**
+
+1. **Senha própria — a promoção ainda perde a troca obrigatória.** A conta comum troca sua senha. O escritor termina o atomic. Antes de a view limpar `deve_trocar_senha`, o superusuário promove a conta, grava a provisória e marca a troca obrigatória. A primeira requisição prossegue e grava a flag como falsa. A provisória permanece, mas o próximo login deixa de exigir sua troca. As três portas permitem essa sequência. `app/core/credenciais.py:119–125,293–318`, `app/core/views.py:300–309`, `app/api/views.py:2917–2925`, `app/api/views_core.py:1239–1247`, `app/colaboradores/mixins.py:269–285`.
+   - Mesma classe de restauração silenciosa dos bloqueios 4 e 5 de x_4. RED que falharia: variante de `test_r1_promocao_entre_conferencia_e_troca_do_dono`, intercalando a promoção imediatamente depois do retorno do escritor e exigindo a sobrevivência da flag. `app/core/tests/test_chave_contas.py:228–258`. Execução [nao verificado].
+
+2. **WebView — exclusão concorrente da conta.** O bridge encontra o token. Pelo Admin, um superusuário exclui a conta sem vínculos impeditivos, levando seus tokens em cascata. O bridge tenta travar o usuário desaparecido e recebe `User.DoesNotExist` sem tratamento. A sequência introduz uma saída 500 onde o consumo deveria recusar o link. `app/core/views.py:1255–1265`, `app/core/credenciais.py:57–62`, `app/core/admin.py:176–182`, `app/core/models.py:394–396`.
+   - Classe distinta dos cinco bloqueios de x_4. RED que falharia: variante intercalada de `test_consume_token_ruim_rejeita`, exigindo redirecionamento ao login após exclusão real pelo Admin. `app/core/tests/test_webview_bridge.py:59`, `app/core/tests/test_chave_contas.py:582–585`. Execução [nao verificado].
+
+**Conferência dos cinco casos**
+
+- **1. Senha:** promoção entre conferência e gravação da senha agora preserva a provisória e retorna “Senha atual incorreta.” nas três portas. Troca comum e primeiro acesso têm contraprovas. `app/core/credenciais.py:308–311`, `app/core/tests/test_chave_contas.py:228–258,908–925`, `app/core/tests/test_contrato_trocar_senha.py:97–112`.
+- **2. Link:** emissão compara o hash sob trava. Consumo trava o usuário antes de reivindicar o token. Promoção invalida os pendentes. Dois consumos concorrentes disputam a mesma linha e somente um pode reivindicá-la. TTL de 120 segundos preservado. `app/api/views.py:3022–3027`, `app/core/views.py:1259–1266`, `app/core/credenciais.py:271`, `app/core/models.py:391`.
+- A ordem encontrada é User → token; promoção e exclusão seguem essa ordem quanto ao token. Os sinais do login consultam o colaborador e invalidam sessões. Ciclo adicional demonstrado nenhum. Concorrência efetiva [nao verificado]. `app/core/admin.py:137–141,176–191`, `app/core/signals.py:46–53,72–81`.
+- **3. Tela:** promoção e reset passam pelo mesmo `mostrarSenha`. Titular e senha passam por `hxEsc`. A ficha atrasada é descartada enquanto a provisória está sendo exibida. `app/templates/core/config/usuarios_ad.html:111–130,201,230`, `app/static/js/hasner-ui.js:81–87`.
+- **4. Agendamento:** conferidos os três chamadores de produção de `salvar_inteiro`: vincular posto, editar cadastro e transferir posto. Nenhum atribui data ou motivo de desligamento. Agendamento, efetivação e reativação conservam suas gravações próprias. `app/colaboradores/views.py:430–438,1606,1663–1666`, `app/colaboradores/services/desligamento.py:205,233,325–331`.
+- **5. CPF:** formulário antigo sem intenção de troca preserva o valor atual. Troca intencional sincroniza pessoa e conta no mesmo atomic. Conflito com os valores confirmados recebe a frase de recarga. `app/colaboradores/services/colaborador.py:164–178`, `app/colaboradores/views.py:1603–1611`.
+- CPF digitado com pontos é normalizado antes da comparação com o valor canônico mostrado. Formulário sem campo novo aceita CPF igual ao gravado, recusa CPF diferente e preserva CPF omitido. `app/core/identifiers.py:24–41`, `app/colaboradores/views.py:1549–1572`, `app/colaboradores/services/colaborador.py:170–178`.
+- **5b. Recusa:** os dados cadastrais ficam intactos. Os valores digitados e o CPF originalmente mostrado voltam ao formulário. Arquivo de foto precisa ser selecionado novamente. O registro da recusa segue o envelope habitual. `app/colaboradores/views.py:1509–1520,1603–1611`, `app/core/reexibir.py:36–46`, `app/core/respostas.py:164–171`.
+- **Travas:** todos os chamadores de produção encontrados têm atomic externo. Incluem credenciais, Admin, desligamento, reativação, edição, onboarding, WebView e gestão de campo. A conferência preliminar de exclusão usa `travar=False`. `app/core/credenciais.py:57–85,96,118,136,153,184,212,249,275,292`, `app/core/admin.py:153–191`, `app/colaboradores/services/desligamento.py:157,324`, `app/colaboradores/views.py:1603,1823,1849`, `app/colaboradores/services/estrutura.py:414–460`, `app/core/views_supervisao_campo.py:232`.
+- **Regressão:** as operações ordinárias de conta comum, DP e aplicativo possuem contraprovas. As regressões e lacunas encontradas são as explicitadas nesta leitura. `app/core/tests/test_chave_contas.py:806–869,908–925`, `app/core/tests/test_webview_bridge.py:22–66`.
+
+**Provas**
+
+- R1, R2a, R2b, R3, R4 e R5 têm testemunhas pertinentes à falha antiga: sobrevivência da provisória, emissão recusada, sessão recusada, identificação e preservação da senha na tela, agendamento preservado e CPF preservado, respectivamente. `app/core/tests/test_chave_contas.py:228–336,675–721`.
+- O navegador condiciona a entrega às promessas e ao DOM. Os temporizadores fazem polling e sinalizam a entrega, sem decidir a ordem da intercalação. `app/core/tests/test_chave_contas.py:305–329`.
+- Os dois testes vizinhos conservam suas asserções. O campo mostrado exercita a troca intencional; o CPF da própria pessoa permite testar a remoção do telefone. O import no topo restaura a paridade exigida pelo contrato. `app/colaboradores/tests/test_editar_cpf.py:29–53`, `app/colaboradores/tests/test_obrigatorios_cadastro.py:109–116`, `app/api/tests/test_contract_paridade_kernels.py:26–37`.
+- **m33:** explicação confirmada. A promoção passa por `senha_de_promocao`, que chega à releitura protegida da conta; a recusa desfaz a promoção pelo atomic do Admin. Retiradas ambas as proteções, `test_red33_admin_super` deve detectar a alteração no retrato. `app/core/admin.py:153–174`, `app/core/credenciais.py:70–85,119–125,250–272`, `app/core/tests/test_chave_contas.py:83–87,550–554`.
+
+**Fila 1 — dono Cadastro/DP.** Pessoa com CPF gravado vazio não consegue preenchê-lo pela edição, pois o valor mostrado vazio vira `None`. Valor antigo gravado com pontuação também merece conferência. A admissão valida e normaliza; o comando de normalização pode produzir vazio a partir de dado malformado preexistente. Existência desse dado e produtor original em produção [nao verificado]. Outra porta enviando esse formulário sem o campo novo [nao verificado]. `app/colaboradores/views.py:1360–1375,1550`, `app/colaboradores/services/colaborador.py:170–175`, `app/colaboradores/management/commands/normalizar_identificadores.py:30–43,109`.
+
+Resultados efetivos de `n4a`, `m33b`, suíte e mutantes, identidade Git da cópia e exploração em produção [nao verificado]. [nao verificado]
 
 ## 28/12 13:40 · sessao e1ec678fd2ea · ESCOPO-POR-BASE · verificador · origem=Code
 
@@ -1006,36 +1042,4 @@ Reduzir preservaria parte do trabalho, mas deixaria a proteção incompleta. `ap
 Encerrar adia a entrega dos quatro pontos e impede a exposição pelo perfil. `CLAUDE.md:271`.
 A chave das Contas segue adiante. `app/docs/LEIS.md:809`.
 
-## 28/12 12:12 · sessao eeb7ff2d9f9b · ESCOPO-POR-BASE · construtor · origem=Code
-
-RESUMO: verde | produto 5 de 8, teste 12 de 20 | proximo: Code conferir RED, mutantes e suíte | onde: app/core/regra_contas_setores.py:32
-
-A ressalva foi declarada na regra e aplicada exclusivamente à coluna Campo, conforme app/docs/CORTES.md:2878.
-
-**Defeitos para contraprova**
-
-1. Tirar a ressalva do template (app/templates/core/config/_contas_setores_setores.html:13).
-
-   Antes: `<li>{{ nome }}{% if ressalva %} ({{ ressalva }}){% endif %}</li>`
-
-   Mutante: `<li>{{ nome }}</li>`
-
-   R10 deve falhar pela ausência do texto.
-
-2. Estender a ressalva à Supervisão (app/core/regra_contas_setores.py:32).
-
-   Acrescentar ao dicionário a entrada `('SUP', 'Faltas e atestados'): 'só os dias, sem motivo médico'`.
-
-   R10 deve falhar pela ocorrência duplicada.
-
-**Guarda**
-
-R7 compara as listas de Só vê em app/core/tests/test_contas_setores_sombra.py:215. A estrutura original foi preservada em app/core/views_contas_setores.py:119, sem alterar R7.
-
-R10 cobre ambas as cascas (app/core/tests/test_contas_setores_sombra.py:265).
-
-LEI-AKITA: origem=app/core/regra_contas_setores.py:32, testemunha=app/core/views_contas_setores.py:116, RED=app/core/tests/test_contas_setores_sombra.py:265, quem-mais-le=só esta tela, juizes novos=0, padrao=Single Source of Truth
-
-`git diff --check` passou. RED executado, mutantes, suíte e navegador [nao verificado], conforme o rito do construtor. [nao verificado]
-
-_7983 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7984 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
