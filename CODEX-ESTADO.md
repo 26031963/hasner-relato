@@ -1,7 +1,58 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 20:44** · publicado em **28/12/2026 20:45** (UTC-3)
+> Ultima resposta processada: **28/12/2026 20:47** · publicado em **28/12/2026 20:50** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 20:47 · sessao 7163344d9e20 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+RESUMO: verde | casos 10 de 10 | produto 24 de 35, teste 100 de 100, contra 46dcf80d3 | proximo: Code conferir RED-CERTO, mutante e suite | onde: app/ponto/motor_calculo_v2.py:3011
+
+## Decisões cumpridas
+
+| Decisão | Alteração | Onde |
+|---|---|---|
+| Q1 | A conta do dia aberto recebe `dia_jornada=_d_a`. | `app/ponto/motor_calculo_v2.py:3011` |
+| Q2 | Seis chamadas E3 recebem `date`. Permanecem as cobranças 15/60/0 e 60/160/15. | `app/ponto/tests/test_e3_metade_intervalo_cadastrado.py:85,88,90,131,136,142` |
+| Q2 | A conta avulsa recebe `dia_jornada=DIA`. Permanece `(391,360,60,60)`. | `app/ponto/tests/test_entrada_antes_do_marco.py:171-177` |
+| Q3 | Primeiro par 22:00–00:00, dublê retorna 120. Permanecem HE=120 e reflexo=2. | `app/ponto/tests/test_ramo2_heranca_vao.py:494-501` |
+| Q4 | Atualizado exclusivamente o SHA-256 do partido. Ambos os hashes conferidos por leitura estática. | `app/ponto/tests/test_ramo2b_c2u_escopo.py:75-76` |
+| Q5 | Caudas 02:00–09:00 e DNA seguinte 02:00–08:00. Permanecem 60 minutos de HE por par nos dois testes A6. | `app/ponto/tests/test_esmeril_espelho.py:184-204` |
+| Q6 | Observador suspenso durante o cálculo avulso exclusivamente no Comercial. Preservadas as asserções financeiras e de quantidade de capturas. | `app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:111-126,151-159` |
+| Q7 | O diff contra a BASE contém uma única alteração de produto, em Q1. | `app/ponto/motor_calculo_v2.py:3011` |
+
+## Caso novo e mutante
+
+Par inicial 22:00–00:00, pausa posicional até 01:00 e cauda fechada até 09:00. O juiz entrega D, mas a volta gravada como S não entra no mapa de entradas. O teste exige previsto 480, pausa 60, limite 540 e crédito de 480 minutos no período aberto. `app/ponto/tests/test_previsto_pelo_dia_da_jornada.py:67-76`
+
+**Mutante:** retirar `dia_jornada=_d_a` da chamada em `app/ponto/motor_calculo_v2.py:3011`.
+
+Na leitura estática, o mutante perde o dia, recorre aos 720 minutos do template e lê pausa zero. O resultado previsto é `(720,0,720)` diante dos `(480,60,540)` exigidos. `app/ponto/motor_calculo_v2.py:927,997-1008,1063,1520-1535,3223,3326-3333`
+
+Execução do RED na BASE e morte do mutante [nao verificado].
+
+## Conservação dos nove casos
+
+Referências ao arquivo `app/ponto/tests/test_previsto_pelo_dia_da_jornada.py`.
+
+| Casos | Cobrança preservada | Linha |
+|---|---|---:|
+| 01 e 07 | Mínimo 60, contador zero, mapa do juiz e dia explícito | 24-29 |
+| 02 | Previsto 480, pausa 60, limite 540, HE zero | 30-35 |
+| 03 | Previsto zero, pausa zero, HE zero e contador zero | 36-38 |
+| 04 e 09 | Vizinho zero e dois pares com seus respectivos previstos no mesmo motor | 39-44 |
+| 05 | Mínimo 60 e indenização zero | 45-55 |
+| 06 | Ausência de juiz, pausa zero, contador, cadastro e nenhuma consulta | 56-61 |
+| 08 | Igualdade integral de `PeriodoCalculo` e contador zero | 62-66 |
+
+O arquivo passou de 98 para 76 linhas pela retirada de espaços e docstring, reunião dos casos em matrizes e agrupamento de asserções. Os dez casos estão representados. `app/ponto/tests/test_previsto_pelo_dia_da_jornada.py:1-76`
+
+## Teto e entrega
+
+- Produto: **24/35**. `app/ponto/motor_calculo_v2.py:3011`
+- Testes: **100/100**, sendo 76 do arquivo novo, 22 das adaptações antigas e duas já gastas em `app/core/tests/test_medida_turno_do_par.py:140-141`.
+- Todos os ajustes solicitados couberam no teto.
+
+Diff entregue na cópia, sem commit. Análise sintática e `git diff --check` concluídos. Suíte, RED-CERTO, mutantes executados e impacto conjunto na frota [nao verificado]. [nao verificado]
 
 ## 28/12 20:44 · sessao 0af09cde5a80 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
 
@@ -711,37 +762,4 @@ RESUMO: decidido 35 | em aberto 27 | sem lei 0 | cadastro 24 | mudaram 37 | prox
 
 Estimativa das curas conjuntas: substituir a antecipação de consumo `turnos.py:1271–1274,1297–1330` por reservas de pares e carimbos antes da continuidade, reutilizando `:1285–1295` e a prioridade `:760–772`. Cerca de 20–30 linhas novas, com a remoção do bloco sobreposto [nao verificado].
 
-## 28/12 19:33 · sessao b9db70fee02b · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-RESUMO: verde | produto 2 linhas, teste 27 de 30 | proximo: Code executar BASE, mutante m14 e suite | onde: app/ponto/calculador/alimentacao.py:47
-
-**P1 — Guarda morta demonstrada e removida**
-
-- O desconto fechado deixa `intra_descontada` em zero. Ambos os leitores recebem pausas vazias. (`app/ponto/motor_calculo_v2.py:3243`, `:3711`, `app/ponto/calculador/alimentacao.py:35`, `:156`, `app/ponto/calculador/periodo.py:764`)
-- Com desconto aberto, a soma zero implica ausência de recortes positivos entre a entrada da base e a saída efetiva. O filtro `z > e_he` já exclui as pausas anteriores ao marco. (`app/ponto/motor_calculo_v2.py:2311`, `:2335`, `:3237`, `:3707`, `app/ponto/calculador/alimentacao.py:47`)
-- Na segunda releitura, o desconto fechado continua zero. A recuperação da entrada impede a reposição incondicional dos intervalos crus. (`app/ponto/calculador/periodo.py:764`, `:765`, `:793`)
-- A pré-assinalação abre o desconto e usa o mesmo recorte. A cauda utiliza a saída efetiva para a soma anterior à recuperação, preservando a demonstração. (`app/ponto/motor_calculo_v2.py:2254`, `:3237`, `:3243`, `:3707`, `:3711`)
-
-**P2 — Teste acrescentado** [nao verificado]
-
-Cadastro de 540 minutos, entrada às 22:30, marco às 23:00, saída efetiva às 06:30 e duração cadastrada de 60 minutos. (`app/ponto/tests/test_teto_pausa_batida.py:449`)
-
-| Pausa | Desconto anterior | Trabalhado | Duração elegível | Teto esperado |
-|---|---:|---:|---:|---:|
-| 22:35–22:45 | 0 | 470 | 0 | 60 |
-| 22:55–23:05 | 5 | 470 | 60 | 5 |
-
-Contas escritas no teste, conforme `app/ponto/motor_calculo_v2.py:2093` e `:1416`.
-
-- Inteira antes do marco: `540 − 0 − 470 − 10 = 60`.
-- Cruzando o marco: `540 − 60 − 470 − 5 = 5`.
-
-**RED m14**
-
-O mutante substitui a pausa anterior à recuperação pela pausa integral e suprime o recorte da janela. No primeiro caso, a asserção de `app/ponto/tests/test_teto_pausa_batida.py:473` deverá receber **0 em vez de 60**. O m13 foi eliminado pela remoção da guarda.
-
-Diff conferido, restrito aos dois arquivos autorizados. Execução na BASE, mutante e suite reservadas ao Code [nao verificado]. [nao verificado]
-
-LEI-AKITA: origem=entrada_e_pausas_da_base, testemunha=pausa gravada pelo motor, RED=app/ponto/tests/test_teto_pausa_batida.py:449, quem-mais-le=segmentos_do_motor, releitura e teto da pontualidade, juizes novos=0, padrao=Single Source of Truth.
-
-_8128 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8129 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
