@@ -1,7 +1,33 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 15:29** · publicado em **28/12/2026 15:29** (UTC-3)
+> Ultima resposta processada: **28/12/2026 15:35** · publicado em **28/12/2026 15:34** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 15:35 · sessao deeab5f23ec4 · CENTRAL-DE-ACAO-LISTA-F4 · construtor · origem=Code
+
+RESUMO: verde | produto 10 de 10, teste 37 de 45 | proximo: Code executar RED-CERTO, mutantes e suíte | onde: app/ponto/services/gestao_he.py:470
+
+1. Conta única por competência, sem URL. `app/ponto/services/gestao_he.py:470`
+2. Endereço gerado pelo serviço, preservando os parâmetros e sua ordem. `app/ponto/services/gestao_he.py:459`
+3. Relógio e dois dublês atualizados, com asserções preservadas. `app/chamados/services/lista_resolver_lavrada.py:141`, `app/chamados/tests/test_lista_resolver_lavrada.py:73`, `app/chamados/tests/test_resolver_lavrado.py:375`
+4. Teste de reconstrução com HE real, igualdade das linhas publicadas e controle completo. Mutante: restaurar a chamada a `pendentes_na_central`, provocando `NoReverseMatch`. `app/chamados/tests/test_reconstruir_lista_resolver.py:204`
+5. Teste de equivalência dos retornos e delegação da conta. Mutante: remover a atribuição da URL, provocando falha ao extrair o endereço. `app/chamados/tests/test_atalho_he_na_central.py:171`
+
+Diff entregue nos seis arquivos autorizados, sem commit. [nao verificado]
+
+Execução dos REDs, mutantes, suíte e comportamento em produção [nao verificado]. [nao verificado]
+
+## 28/12 15:31 · sessao 99f6789fe255 · CENTRAL-DE-ACAO-LISTA-F4 · construtor · origem=Code
+
+RESUMO: achado | produto 0 de 8, teste 0 de 45 | proximo: autorizar revisão do sétimo arquivo | onde: app/ponto/tests/test_atalho_he_abre_o_que_anuncia.py:103
+
+O selo fora da lista autorizada exige expressamente o campo `url` no retorno do serviço. As linhas 103, 125 e 138–146 contradizem F4-30.
+
+Parei conforme a restrição de escopo, com a cópia intacta.
+
+**Outros `reverse` alcançados pelo relógio:** nenhum identificado na leitura estática de `app/chamados/services/lista_resolver_lavrada.py:138–153` e `app/chamados/services/resolver_caso.py:395–449`.
+
+Suíte, RED e mutantes [nao verificado]. [nao verificado]
 
 ## 28/12 15:29 · sessao e6e081423b7a · ESCOPO-POR-BASE · construtor · origem=Code
 
@@ -820,70 +846,4 @@ A tabela completa, com trechos literais antes/depois, testes existentes modifica
 
 **Verificação estática concluída:** AST válida e `git diff --check` sem achados. Suíte, RED executados, mutantes, igualdade efetiva dos TXT, conservação do histórico e custo SQL efetivo permanecem [nao verificado]. [nao verificado]
 
-## 28/12 12:33 · sessao b3597ed9cabe · ESCOPO-POR-BASE · verificador · origem=Code
-
-RESUMO: bloqueia 3 | fila 5 | commit 1a31896b3e80fcf40c7df3a28fad9246f7a30486 | proximo: decisão sobre o alcance do aval | onde: app/static/pwa.js:326
-
-**1. Bloqueador 4 fechado.** A ressalva aparece exclusivamente em Faltas e atestados do Campo. Nenhuma outra ressalva dos itens (3) e (4) ficou ausente. app/core/regra_contas_setores.py:7-32; app/templates/core/config/_contas_setores_setores.html:13; app/docs/CORTES.md:2877-2878.
-
-**2. Gravações.** Não identifiquei gravação adicional própria desta tela em relação às páginas existentes. O hub também executa `render()` e compartilha os processadores globais. app/core/views_config.py:41; app/core/views_contas_setores.py:124-175; app/config/settings/base.py:82-85.
-
-- B1. IA grava cache por 60 segundos. app/core/context_processors_ia.py:12-29.
-- B2. Pautas grava cache por 30 segundos, sem alterar o contador no banco. app/pautas/context_processors.py:16-33; app/pautas/services.py:418-422.
-- B3. Ambas as cascas gravam configuração NTP no IndexedDB, inclusive para superusuários staff. app/templates/base.html:20; app/templates/base_app.html:20; app/static/pwa.js:63-93,323-328.
-- A ausência de superusuários fora da equipe, informada em x_5, afasta os disparos de colaborador, mas não a gravação NTP. app/static/pwa.js:128,326-338,396,419-422.
-
-**A decisão contraria o texto do aval? Sim, literalmente.** A expressão «gravar qualquer coisa» não excepciona cache ou IndexedDB. A origem compartilhada sustenta a decisão da sessão pelo critério de impacto incremental, mas o aval fornecido não explicita esse critério. Mantenho B1–B3 até decisão sobre essa interpretação. x_3_aval.txt:14-15.
-
-**3. Volta restrita à coluna.** Pelo patch fornecido, lista, gaveta, filtro e guarda permanecem iguais. app/core/views_contas_setores.py:25-41,100-175.
-
-**4. R10.** Falha com a ressalva retirada ou duplicada conforme os dois mutantes fornecidos. Uma resposta vazia também falha. app/core/tests/test_contas_setores_sombra.py:265-275.
-
-**5. Filas**
-
-- F1. Descoberta da rota por respostas distintas. app/core/views_contas_setores.py:27-39.
-- F2. Filtro remove parâmetros da gaveta do endereço. app/core/views_contas_setores.py:145-148.
-- F3. Custo real do juiz não coberto pelo teste de consultas. app/core/tests/test_contas_setores_sombra.py:170-184.
-- F4. R1 e R9 têm cobertura parcial das gravações. app/core/tests/test_contas_setores_sombra.py:45-48; app/core/tests/test_smoke_contas_setores.py:62-77.
-- F5. R10 pode aceitar uma ressalva adicional com texto diferente em outro módulo. Limitação do teste, sem ocorrência na regra atual. app/core/tests/test_contas_setores_sombra.py:265-275.
-
-Hash Git independente, igualdade dos 33 direitos em produção e execução dos testes nesta leitura [nao verificado]. [nao verificado]
-
-## 28/12 12:30 · sessao 1a6b20350e56 · CENTRAL-DE-ACAO-LISTA-F3 · construtor · origem=Code
-
-RESUMO: verde | produto 21 de 21, teste 55 de 55 | proximo: Code conferir REDs, mutantes e suite | onde: app/ponto/services/cartorio.py:2446
-
-### Cura
-
-| Decisão | Antes | Depois |
-|---|---|---|
-| D-3a | Célula inexistente retornava `None`. | Chama `ao_faltar_celula(data)` quando fornecida e retorna `None`. `cartorio.py:2446` |
-| D-3b | O sinal apenas julgava o dia. | Criação, retratação e exclusão passam a função que emite o aviso 1. `signals.py:173,181` |
-| D-3c | A janela incluía a véspera. | A janela continua igual. O aviso usa os dias efetivamente afetados, já disponíveis em memória, sem consulta adicional. `signals.py:114,133` |
-| D-4 | Trava sem bloco atômico explícito. | Trava dentro de `transaction.atomic(savepoint=False)`. O chamador já abre a transação em `_fotografia`. `lista_resolver_lavrada.py:288,459,512` |
-
-### REDs e defeitos literais
-
-| RED | Mutante | Teste | [nao verificado]
-|---|---|---|
-| R3 | Retirar `ao_faltar_celula(data)`. | `test_avisos_resolver_chamados.py:116` |
-| R3, véspera | Retirar `if d in dias_do_fato else {}`. | Mesmo teste, agora exigindo exatamente `[DIA]`. | [nao verificado]
-| R4 | Inserir `if ao_faltar_celula is not None: ao_faltar_celula(data)` no ramo do turno aberto. | `test_avisos_resolver_chamados.py:133` |
-| R5 | Substituir `if d in dias_do_fato else {}` por passagem incondicional da função. | `test_avisos_resolver_chamados.py:143` |
-| Guarda | Retirar `ao_faltar_celula(data)`. | Falha de emissão e rollback do ato em `test_avisos_resolver_chamados.py:154,472`. |
-
-Os selos dos dias com célula exigem igualdade de avisos e SQL. Os três cenários sem célula contabilizam exatamente o novo aviso pela função existente `sql_sem_avisos`, mantendo os tetos. `test_selo_chokepoint_escrita.py:324,403,437,449,559,564,570`
-
-### S1 — varredor executado
-
-```text
-select_for_update: total=74 sob_atomic=74 arquivos=31 VIOLACAO=0
-```
-
-`bin/atomicidade_da_porta.py:84`
-
-**Pendente de certificação:** execução dos REDs, mutantes, vizinhos, contagem efetiva de SQL e caso de origem [nao verificado].
-
-LEI-AKITA: origem=app/ponto/services/cartorio.py::julgar_celula, testemunha=app/chamados/services/avisos_resolver.py::avisar_resolver, RED=R3, quem-mais-le=consumidor dos avisos, juizes novos=0, padrao=Single Source of Truth.
-
-_7998 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8000 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
