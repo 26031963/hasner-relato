@@ -1,7 +1,166 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 01:42** · publicado em **28/12/2026 01:44** (UTC-3)
+> Ultima resposta processada: **28/12/2026 01:50** · publicado em **28/12/2026 01:50** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 01:50 · sessao 61c8a0ba643d · CHAMADOS-NAO-LIDO-FORA-DA-TELA · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 1 | commit 679e8fd1de7a67399abf26dd9050f779638e0e8f | proximo: Ronald | onde: app/core/tests/testes_sem_relogio.txt:36
+
+**Bloqueio — D-5, retirada prematura da lista.** Entrega obrigatória incompleta, conforme CLAUDE.md:167-173.
+
+- `test_c3_meus_arquivados.py` conserva relógio solto em `_cria` e `test_filtro_por_periodo`. Apenas o teste da gaveta está congelado. (app/chamados/tests/test_c3_meus_arquivados.py:31-36,48-73)
+- `test_meu_atendimento_caracterizacao.py` conserva relógio solto em três testes. (app/chamados/tests/test_meu_atendimento_caracterizacao.py:64,79,124)
+- O selo passa indevidamente porque qualquer ocorrência de `freeze_time` dispensa a análise do arquivo inteiro. (app/core/tests/test_selo_teste_sem_relogio.py:28-35)
+- `test_filtro_por_periodo` pode falhar na virada do dia, entre a criação e o cálculo da data pesquisada. Reprodução efetiva [nao verificado]. (app/chamados/tests/test_c3_meus_arquivados.py:34,63-71)
+
+**Demais conferências**
+
+1. **D-1/D-2 — fechados.** Baixa da pendência exata, com motivo e ponteiro existente. Contagem estática de 106 entradas, contra 107 inferidas na BASE pelo diff. Teto reduzido exatamente em uma unidade. (app/core/juizes.py:775-1066; app/chamados/tests/test_chamado_interno_fatia2.py:372; app/core/tests/test_contract_juiz_tela.py:88-93)
+2. **D-3 — fechado.** Escritor e três leitores renomeados. Busca no app inteiro encontrou o nome antigo apenas em referências à pauta. Chaves das abas preservadas. (app/chamados/services/fio.py:625; app/chamados/views.py:696,739-740; app/templates/chamados/meu_atendimento.html:72,78)
+3. **D-4 — fechado.** A migração compara fotografias do estoque. A segunda classe já herdava congelamento e agora troca o dia 23 pelo 27. As asserções de origem e identidade permanecem. (app/chamados/tests/test_origem_mensagem_dp.py:24-59,91-110; app/chamados/tests/test_resolver.py:38-44)
+4. **Mapa.** Conferem 106 pendências, 35 sítios template/JS e nove entradas de `_TT8`. Os totais 212/187 das portas têm conferência independente [nao verificado]. (app/docs/MAPA.md:218-240; app/docs/ARQUITETURA.mmd:361; app/core/juizes.py:775-1066)
+5. **Escopo.** O diff fornecido contém os cinco acertos e os dois documentos gerados. A renomeação preserva a expressão que calcula os números exibidos. (app/chamados/services/fio.py:625; app/chamados/views.py:696,739-740)
+
+**Fila 1 herdada de x_2.** Exceção de fixture em app/ponto/tests/test_resolver_passa_na_frente.py:173. Situação atual [nao verificado].
+
+Identidade Git da cópia, execução independente dos testes e comportamento efetivo em produção [nao verificado]. Nenhum arquivo foi alterado. [nao verificado]
+
+## 28/12 01:49 · sessao 2a2292b09a1e · TXT-RESCISAO-DOMINIO · leitura · origem=Code
+
+RESUMO: verde | mesma classe: sim | decisao: reduzir | itens na volta 2: 6 | perguntas de lei: 0 | proximo: reconferir e despachar o construtor da volta 2 | onde: CLAUDE.md:250 [nao verificado]
+
+## 1. MESMA CLASSE?
+
+| Bloqueio novo | Anterior em x_1 | Mesma classe? |
+|---|---|---|
+| x_2.1 — «PDF ainda mistura cadastros» | B1b — «lista mensal pode divergir do arquivo» | **Sim.** Fotografia cadastral incoerente. `app/folha/pdf_export.py:145-150` |
+| x_2.2 — «correções com dias sobrepostos» | B1d/B1c — «dois desligamentos na mesma competência podem repetir dinheiro» | **Sim.** `app/folha/services/rescisao_veredito.py:133-145` |
+| x_2.3 — «retrato pode encobrir dia sem conta lavrada» | B1c — «HE autorizada desaparece [...] sem incorporação ao dinheiro lavrado» | **Sim.** Retrato tomado como prova de lavratura monetária. `app/ponto/services/dia_pago.py:538-557` |
+| x_3.1 — «dois arquivos vigentes podem pagar os mesmos dias» | B1d/B1c — «podem repetir dinheiro» | **Sim.** `app/ponto/services/dia_pago.py:869-874` |
+| x_3.2 — «a correção pode escolher o anterior errado» | B1d/B1c — «uma correção da data da saída [pode ser] tratada como geração nova» | **Sim.** Vigência decidida pelo recorte errado. `app/folha/models.py:286-290` |
+| x_3.3 — «prova obrigatória da ordem inversa ausente» | B1d/B1c — «dois desligamentos [...] podem repetir dinheiro» | **Não.** Falta de prova obrigatória, relacionada à duplicidade, cuja falha funcional permanece [nao verificado]. `app/folha/tests/test_rescisao_emissao.py:158-164` |
+
+Dispara o laço por classe, com cinco dos seis bloqueios recorrentes. `CLAUDE.md:222-229`.
+
+## 2. QUANTO AFETA?
+
+Contagem de x_6, conforme o anexo fornecido:
+
+| Competência | Desligados | Dias de retrato na rescisão | Dias de retrato nascidos sem conta | Pessoas atingidas |
+|---|---:|---:|---:|---:|
+| 09/2026 | 39 | 347 | 0 | 0 |
+| 10/2026 | 44 | [nao verificado] | [nao verificado] | [nao verificado] |
+| 11/2026 | 52 | [nao verificado] | [nao verificado] | [nao verificado] |
+| 12/2026 | 37 | [nao verificado] | [nao verificado] | [nao verificado] |
+| 07/2027 | 1 | [nao verificado] | [nao verificado] | [nao verificado] |
+
+Fonte: `x_6_contagem_em_producao.md:6-14` (anexo). Total de 173 desligados e 9.844 linhas de retrato na competência 09/2026.
+
+- **Corte:** sete empresas com corte 21, 724 registros de empresa, zero referências a mudanças do corte. Mudanças sem trilha [nao verificado]. `x_6_contagem_em_producao.md:6-7`.
+- **Segunda saída:** sete pessoas entre 332 com saída no histórico, seis pares de saídas separados por até 45 dias. Distribuição por competência, dias sobrepostos e minutos duplicáveis [nao verificado]. `x_6_contagem_em_producao.md:8`.
+- **PDF:** zero edições registradas do código desde 01/10 e quatro códigos repetidos na mesma empresa. Pessoas efetivamente apresentadas incorretamente, dias e minutos [nao verificado]. `x_6_contagem_em_producao.md:9-10`.
+- **Dinheiro exportado pela obra:** zero colaboradores, zero dias pagos pelo novo TXT, zero minutos, nenhuma competência. O aval declara que nenhum arquivo rescisório foi gerado. `x_5_aval_segunda_saida.txt:3`.
+
+**DECIDIDO PELA LEI LACO-MEDE-IMPACTO e ENTRADA-DE-OBRA (2)(3): reduzir | contestavel.** Os casos medidos comportam validação, aviso e lista ao DP. As lacunas da contagem permanecem explícitas. Os bloqueios de dinheiro e de entrega obrigatória continuam exigindo cura. `CLAUDE.md:166-182,250-274`.
+
+## 3. TETO
+
+O contrato determina literalmente «Duas fatias, 2 voltas de correção cada» e «Bloqueio na segunda volta encerra e volta ao Ronald». `x_4_contrato.md`, seção “Vez e teto” (numeração local [nao verificado]).
+
+Resta uma volta na fatia 1. Depois dela, cabem redução ou encerramento. A fatia 2 tem seu próprio teto. `CLAUDE.md:232-234,277-281`.
+
+## 4. DECISÃO DOS SEIS BLOQUEIOS
+
+**(a) Três bloqueios, uma causa — mudança do corte.**
+
+A edição altera o corte cadastral; as janelas passam a usar imediatamente o novo valor. A rescisão procura vigência por data ou competência, enquanto a soma usa datas civis. `app/colaboradores/services/estrutura.py:39-49` · `app/ponto/janelas.py:22-45` · `app/folha/services/rescisao_veredito.py:133-145` · `app/ponto/services/dia_pago.py:869-874`.
+
+As quatro sequências que a cura precisa fechar:
+
+- Corte 21→15, saídas 18/12 e 23/12, ambas corrigidas. O recorte comum inclui 15–18/12. `app/folha/services/rescisao_veredito.py:133-145` (x_2.2).
+- Corte 28→21, rescisões de 27/12 e 29/12. Janeiro pode repetir a HE de 26/12. `app/folha/services/rescisao_txt.py:59-110` (x_3.1).
+- Mensal vigente de dezembro, corte 28→21, rescisão de janeiro. A consulta mensal omite dezembro. `app/folha/services/rescisao_veredito.py:25-39` (x_3.1).
+- Duas rescisões vigentes, corte 28→21 e correção para 27/12. Escolhe A pela data e disputa janeiro com B. A restrição física atual impede dois vigentes naquela competência, mas a prévia autoriza uma operação que termina em erro. `app/folha/services/rescisao_emissao.py:86-95` · `app/folha/models.py:286-290` (x_3.2).
+
+| Saída | Consequência |
+|---|---|
+| **Recusar a mudança cadastral** | Fecha as quatro sequências na origem. Basta consultar a vigência existente antes de alterar o corte. `CLAUDE.md:179-182` |
+| Recusar na geração | Exigiria descobrir quais arquivos anteriores foram atingidos pelo novo recorte, inclusive mensais legados sem lista ou corte histórico. Também deixaria aberta a mudança do cadastro que alimenta os demais leitores. `app/folha/models.py:125-140,248-280` · `app/ponto/janelas.py:48-76` |
+
+**Escolhida a primeira saída.** Em `app/colaboradores/services/estrutura.py:39`, `atualizar_empresa`, travar a entrega também na edição do corte, reler o valor e recusar mudança efetiva havendo mensal ou participante rescisório vigente atingido. Usar a autoridade `competencia_entregue` e a vigência rescisória existente. Considerar também participantes identificados em outra empresa cujo recorte dependa do cadastro alterado. `app/folha/export.py:605-624,674-709` · `app/folha/models.py:286-290`.
+
+A tela e o Django Admin devolvem aviso inteligível. Cadastro novo, edição sem mudança efetiva e empresa sem arquivo atingido continuam permitidos. Quem realmente precisar mudar o corte terá de acertar o acervo com o DP e trazer eventual mudança de regra ao Ronald. Na prática, um mensal histórico vigente pode impedir a alteração, pois o corte atual determina também janelas passadas. `app/colaboradores/views.py:599-647` · `app/colaboradores/admin.py:22-31` · `app/ponto/janelas.py:66-76` · `CLAUDE.md:196-207`.
+
+Reler também a empresa após a trava em `gerar_dominio_txt`, fechando a corrida com edição que preceda a primeira entrega. **Teto: 70 linhas de produto.** RED: quatro sequências pelas portas reais, incluindo Admin, recusa sem alterar cadastro ou acervo e concorrência. `app/folha/views.py:193-216`.
+
+**(b) PDF de validação.** A releitura pelo código já existia, conforme o próprio contrato descreve o tradutor de hoje. A execução no ar e a piora efetiva de incidência estão [nao verificado]. A volta estabilizou classificação e linhas, deixando a releitura do nome no tradutor. `app/folha/validacao_pdf.py:66-74` · `app/folha/pdf_export.py:145-150`.
+
+Cura: fornecer ao tradutor a identidade materializada na classificação, buscar referências da célula por PK dessa fotografia e avisar quando um código identificar ambiguamente participantes. Os quatro códigos repetidos seguem ao DP. Recusa a associação silenciosa de valores de uma pessoa ao nome de outra. **Teto: 35 linhas.** RED em `test_pdf_valida_as_linhas_da_mesma_leitura`, conferindo nome, referência e ambiguidade. `app/folha/tests/test_lista_do_mensal.py:305-310`.
+
+**(c) Retrato.** A origem cria uma linha sem conta, com rubricas zeradas e `detalhe` explícito de ausência de lavratura. O leitor aceita qualquer linha como cobertura. `app/ponto/services/dia_pago.py:538-550` · `app/folha/services/rescisao_txt.py:99-106`.
+
+Cura em `montar_rescisao_txt`: excluir da cobertura comprovada as linhas com aquele marcador de criação, usando a recusa existente `dia_esperado_sem_lavra`. O marcador sobrevive às atualizações do retrato. Preservar a cobertura das linhas anteriormente lavradas. **Teto: 8 linhas.** RED: `test_rescisao_recusa_buraco_diario`, acrescentando retrato real antes da geração e controle positivo de linha legitimamente lavrada. `app/ponto/services/dia_pago.py:604-615` · `app/folha/tests/test_rescisao_txt.py:124-146`.
+
+**(d) Ordem inversa.** O H12 já exclui do mensal o desligado até o fim da janela. Falta provar essa resposta pela porta real depois de uma rescisão vencedora. **Zero linhas de produto adicionais.** RED de entrega: rescisão vence, mensal espera, TXT mensal inclui outra pessoa elegível e exclui a desligada de suas linhas e lista. `app/folha/export.py:1003-1008` · `app/folha/tests/test_rescisao_emissao.py:116-134,158-164`.
+
+## 5. FILA
+
+- **Entra — rubrica não homologada.** Já existe a autoridade mensal. Reusar `_codigos_nao_homologados` com as faltas recortadas fornecidas pela rescisão. A cura fica junto da montagem do item (c). `app/folha/export.py:1184-1208` · `app/folha/services/rescisao_txt.py:117-130`.
+- **Entra — fotografia malformada.** Validar a estrutura necessária ao recibo e devolver recusa inteligível, depois da conferência de acesso, sem gravação. `app/folha/services/rescisao_emissao.py:44-70` · `app/folha/services/rescisao_veredito.py:101-105`.
+- **Registrado — `NOVO_` órfão.** Achado repetido, em outro escritor. Impacto efetivo [nao verificado]. `app/folha/management/commands/regerar_txt_dominio.py:109-137`.
+- **Registrado — `furo_apurado`.** Interseção com rescisões elegíveis [nao verificado]. `app/ponto/services/dia_pago.py:738-750`.
+
+## 6. LISTA FECHADA PARA O CONSTRUTOR — VOLTA 2
+
+Tetos propostos para esta volta, sob `CLAUDE.md:179-182,277-281`.
+
+| Item | Arquivo e mudança | Teste exigido | Produto | Teste | [nao verificado]
+|---|---|---|---:|---:|
+| 1 | `colaboradores/services/estrutura.py:39`, `views.py:643`, `admin.py:22`, `folha/views.py:215` — guarda do corte e releitura sob trava | Quatro sequências, duas portas cadastrais e concorrência | 70 | 110 |
+| 2 | `folha/validacao_pdf.py:59`, `pdf_export.py:69` — identidade da fotografia e aviso de código ambíguo | `test_lista_do_mensal.py:305` — nome e referência corretos | 35 | 35 |
+| 3 | `folha/services/rescisao_txt.py:104` — retrato criado sem conta recusa | `test_rescisao_txt.py:124` — buraco antes/depois do retrato | 8 | 35 |
+| 4 | `folha/tests/test_rescisao_emissao.py:158` — prova pela porta mensal real | Ordem inversa, H12 e ausência de duplicidade | 0 | 60 |
+| 5 | `folha/export.py:1184`, `services/rescisao_txt.py:117` — mesma homologação e recorte | Rubrica mapeada fora do catálogo; falta posterior à saída | 20 | 30 |
+| 6 | `folha/services/rescisao_emissao.py:52`, `rescisao_veredito.py:101` — recusa da fotografia inválida | Chave ausente, estrutura inválida, autorização e acervo intacto | 20 | 25 |
+| | **Teto total** | | **153** | **295** |
+
+Caminhos da tabela relativos a `app/`. Os REDs são especificações para o construtor, cuja execução permanece [nao verificado].
+
+A lista cobre os seis bloqueios e a fila incorporável dos dois laudos. O resultado de `verif_e3c` ainda precisa ser colhido e incorporado antes do despacho definitivo [nao verificado].
+
+## 7. PERGUNTAS DE LEI
+
+**0.** O PRINCIPIO exige eliminar os bloqueios, MENOS-E-MAIS determina a trava cadastral, L-002 e L-095 determinam a fonte dos números, L-080 protege a identidade e o aval x_5.1 resolve a segunda saída sem conta de intervalo. `CLAUDE.md:166-182,200-207` · `app/docs/LEIS.md:60,109,115` · `x_5_aval_segunda_saida.txt:5`.
+
+Leitura estática concluída. Hash independente do checkout, execução dos testes e estado efetivo de produção [nao verificado]. [nao verificado]
+
+## 28/12 01:45 · sessao 814b276126f3 · TXT-RESCISAO-DOMINIO · leitura · origem=Code
+
+RESUMO: verde | mudancas de corte: 0 | pessoas com 2 saidas: 7 | dias de retrato com trabalho e sem conta: 0 | proximo: laco | onde: app/colaboradores/models.py:46
+
+```text
+sonda_leitura: sonda.py [332593f4d58fff33] no cpuset 4-7, lendo saas_hasner como leitor (LEITURA)
+
+EMPRESAS por dia de corte [(21, 7)]
+REGISTROS DE EMPRESA 724 CITAM O CORTE 0 COM VALOR DIFERENTE 0 DATAS []
+PESSOAS COM SAIDA NO HISTORICO 332 COM 2 OU MAIS DATAS 7 PARES A ATE 45 DIAS 6 PRIMEIRO REGISTRO 2023-11-12
+EDICOES DO CODIGO DOMINIO DESDE 01/10 0
+CODIGOS REPETIDOS NA MESMA EMPRESA HOJE 4
+LINHAS DE RETRATO POR COMPETENCIA [((2026, 9), 9844)]
+DESLIGADOS DESDE 21/08 173 POR COMPETENCIA [((2026, 9), 39), ((2026, 10), 44), ((2026, 11), 52), ((2026, 12), 37), ((2027, 7), 1)]
+NA JANELA DA RESCISAO: competencia, linhas de retrato, criadas sem conta, criadas com trabalho e rubrica zero, pessoas
+   (2026, 9) 347 0 0 0
+```
+
+**Portas de edição**
+
+- Configurações → Empresas → Editar ou Nova empresa. Campo de corte editável. `app/templates/colaboradores/empresa_form.html:53-55` · `app/colaboradores/urls.py:27-29`.
+- Permissão `editar_cadastro`, concedida por padrão ao DP e TI, além de superusuários ativos. `app/colaboradores/views.py:597-600` · `app/colaboradores/mixins.py:322-335,374-386`.
+- Essa tela salva o corte sem trilha específica de alteração. `app/colaboradores/services/estrutura.py:22-26`.
+- Django Admin → Empresas também permite editar o corte, mediante permissões nativas do admin. `app/colaboradores/admin.py:7-19`. Gravação efetiva da trilha nativa em produção [nao verificado].
+
+**Limite da contagem:** zero mudanças registradas no dado fornecido. Mudanças sem trilha e reexecução independente da sonda [nao verificado].
 
 ## 28/12 01:42 · sessao d542a97a10f8 · TXT-RESCISAO-DOMINIO · verificador · origem=Code
 
@@ -1160,286 +1319,4 @@ A main também registra a prova adicional de 50 perguntas reais trazidas por Ron
 
 Inventário dos símbolos, censo de arquivos, seis guardas e mutantes literais enviados ao agente principal. A verificação independente da referência guardada não foi possível [nao verificado].
 
-## 28/12 00:48 · sessao 18e60baa279a · TXT-RESCISAO-DOMINIO · leitura · origem=Code
-
-RESUMO: achado | lotes 2 | produto 400 testes 400 | perguntas ao Ronald 0 | proximo: despachar E3a | onde: app/folha/services/rescisao_emissao.py:35-101
-
-Os números do resumo são tetos de inclusões. Estimativa E3a de 190/190 e E3b de 170/185 [nao verificado].
-
-## 1. Mapa da gaveta
-
-A entrada atual já serve às duas telas. Falta ligá-la ao veredito e ao escritor.
-
-| Componente | Situação atual |
-|---|---|
-| Abertura, lista e busca | Escopo de pessoas visíveis, permissão `ver_folha`. `app/folha/views_rescisao.py:26-47` |
-| Posição individual | Empresa e estado do desligamento carregados. `app/folha/views_rescisao.py:49-57` |
-| Lista | 20 pessoas por página, mais sentinela. `app/folha/services/rescisao.py:35-51` |
-| Espelho, faltas, férias, banco | Leitura existente conservada. `app/folha/services/rescisao.py:91-139` |
-| Histórico | Emissões de PDF, com escopo individual. `app/folha/services/rescisao.py:54-70` |
-| Prévia TXT | Acrescentar bloco próprio à posição existente. `app/templates/folha/_rescisao_posicao.html:1-21` |
-
-### O que cada resposta mostra
-
-Nos caminhos abaixo, `V` significa `app/folha/services/rescisao_veredito.py` e `M` significa `app/folha/services/rescisao_txt.py`.
-
-| Estado | Conteúdo da gaveta | Autoridade |
-|---|---|---|
-| Parcial | “Parcial, até dd/mm”, motivo, linhas disponíveis e exclusões | `momento`, `motivos`, `montagem.data_final`, `montagem.linhas`. V:42-53,208-219 |
-| Agendada ou somente data registrada | Estado cadastral, prévia parcial, indisponibilidade dos dias sem decisão quando aplicável | `app/colaboradores/services/desligamento.py:104-121`, M:70-71 |
-| Nenhum dia encerrado | Mensagem explícita | `montagem.recusas`, M:87-89 |
-| Final | Linhas traduzidas e Gerar TXT quando autorizado | `momento`, `pode_gerar`, V:209-219 |
-| Já gerada | Arquivo, data, autor, conteúdo guardado e download | `rescisao_vigente`, `historico`, V:133-146,195-202 |
-| Não gera | Motivos e diagnósticos disponíveis | `motivos`, `montagem.recusas`, V:127-132,176-192,217 |
-| Confirmação | Mensal identificado ou incerteza, confirmação e motivo escrito | `exige_confirmacao`, `mensais`, `transferencia_empresa`, V:173-186 |
-| Corrigir | Cópia anterior, prévia nova, motivo e aviso de retirada do lançamento anterior na Domínio | V:195-219, `app/folha/services/rescisao_emissao.py:79-95` |
-| Outra saída na competência | Data anterior, arquivo guardado e intervalo a acertar | `rescisao_vigente`, `dias_a_acertar`, V:143-145,195-201 |
-| Nada a pagar | “Não há evento a lançar”, sem geração | `sem_evento_a_lancar`, M:123-124 |
-| Competência anterior | Encaminhamento ao mensal ou identificação do mensal vigente | `destino`, `mensais`, V:139-142,192-194 |
-| Reativada | Aviso de rescisão anterior existente, mesmo sem data atual de saída | `historico`, V:127-136 |
-
-A prévia mostra também `he_de_fora`, `dias_sem_decisao`, `avisos` e diagnósticos com data. O informativo da saída sem célula já chega pela leitura existente. `app/folha/services/rescisao_txt.py:101-110`, `app/folha/export.py:1409-1422,1480-1490`.
-
-### Achados que precisam entrar no pedido
-
-1. **Confirmação altera a fotografia.** O veredito sem confirmação ou motivo difere do veredito autorizado. Um formulário que simplesmente acrescentasse esses campos no clique final receberia `previa_mudou`. `app/folha/services/rescisao_veredito.py:72-98,184-185,205-219`, `app/folha/services/rescisao_emissao.py:51-70`.
-
-2. **O download TXT ainda não tem rota.** A rota rescisória existente entrega PDF. A mensal consulta outra entidade. `app/folha/urls.py:13-19,28-29`, `app/folha/views_rescisao.py:105-111`, `app/folha/views.py:665-680`.
-
-3. **O episódio efetivo continua indistinguível em determinados casos.** A unicidade atual é pessoa/competência e há fallback para outra data nessa competência. A correção de data é expressamente testada, mas dois desligamentos efetivos distintos após reativação não têm discriminador. A ocorrência em produção está [nao verificado]. `app/folha/models.py:285-290`, `app/folha/services/rescisao_veredito.py:143-146`, `app/folha/tests/test_rescisao_emissao.py:84-94`.
-
-4. A remissão específica ao corte da rescisão continua faltando ao lado do DINHEIRO item 3. É pendência do fechamento da fatia, pela porta própria da sessão. `.claude/skills/dinheiro-e-exportacao/SKILL.md:46-50`, `app/docs/CORTES.md:2216`.
-
-## 2. Tradução da linha
-
-O menor encaixe é acrescentar `*, pessoa=None` a `traduzir_texto`. Quando fornecida, preencher o nome com `pessoa.nome`, dispensando a consulta de matrícula. Preservar o caminho padrão do PDF. `app/folha/pdf_export.py:63-69,144-153`.
-
-- Prévia nova: `conteudo_do_txt(montagem['linhas'])`, empresa da pessoa e pessoa já carregada. `app/folha/export.py:557-570`, `app/folha/services/rescisao_txt.py:115-127`.
-- Já gerada: linhas do conteúdo guardado pelos `indices_linhas`, empresa usada na participação e pessoa do cadastro. `app/folha/models.py:261-283`.
-- Exibir rubricas, quantidades, datas e diagnósticos do tradutor. Conservar registros 11 posicionais e linhas sem interpretação. `app/folha/pdf_export.py:111-142,159-169`.
-
-## 3. Fotografia e POST
-
-O precedente exato é `signing.dumps`/`signing.loads` do Resolver, com sal próprio e conferência do alvo. `app/chamados/views_resolver.py:124-137`.
-
-Proposta de envelope:
-
-```python
-[ator_id, colaborador_id, opcoes, fotografia_rescisao(veredito)]
-```
-
-Assinar com `salt='folha.rescisao.previa'`, verificar assinatura, ator, pessoa e opções. A rota fornece seu próprio `agora` e delega ao escritor. `app/folha/services/rescisao_veredito.py:72-105`, `app/folha/services/rescisao_emissao.py:35-70`.
-
-Para confirmação ou correção, usar um passo de preparação sem gravação. Recebe motivo e confirmação, apresenta a prévia produzida com essas opções e assina o conjunto. O clique Gerar TXT transmite o envelope daquela prévia. `app/folha/services/rescisao_veredito.py:108-116,184-219`.
-
-| Resposta do escritor | Tratamento |
-|---|---|
-| `previa_mudou` | Renderizar foto/veredito devolvidos na própria gaveta, com “A prévia mudou. Confira novamente antes de gerar.” |
-| `recusa` | Exibir os motivos devolvidos |
-| `emissao` / `copia` | Exibir arquivo guardado e link de download |
-| `PermissionDenied` | Recusar acesso, sem conteúdo da pessoa |
-
-Autoridade dessas respostas: `app/folha/services/rescisao_emissao.py:35-101`. O precedente de comparação transacional está em `app/ponto/services/autorizacao_he_periodo.py:330-357`.
-
-## 4. HE na própria gaveta
-
-O leitor já entrega uma entrada por dia, com minutos e motivo. A autorização posterior ainda sem lavratura também já aparece. `app/folha/services/rescisao_txt.py:22-43`.
-
-A rota Folha deve conferir, antes da decisão:
-
-- Pessoa visível, efetivamente desligada e abrangida pela data inicial da empresa. `app/colaboradores/mixins.py:231-259`, `app/folha/services/rescisao_veredito.py:117-132`.
-- Dia dentro do recorte encerrado, com pendência relida e minutos iguais aos exibidos. `app/folha/services/rescisao_txt.py:50-82,106-107`.
-- Acima do limite pela função existente e competência fora da guarda. `app/ponto/portas/he.py:297-314`, `app/ponto/services/fechamento.py:39-53,2010-2017`.
-- `ver_folha` e `autorizar_he` conferidos separadamente. `tem_acao` com duas ações responde OU. `app/colaboradores/mixins.py:315-340`.
-
-A porta HE aceita os minutos fornecidos e não os mede novamente. A validação pelo leitor relido é indispensável. `app/ponto/portas/he.py:178-229`.
-
-Reaproveitar `veredito_rescisao_travado` no ato HE, com callback de acesso e modo de correção para obter a montagem inclusive quando já existe arquivo. A trava da pessoa é reentrante. `app/folha/services/rescisao_veredito.py:203-219,226-247`, `app/chamados/models.py:3246-3263`.
-
-Após `decidir_he`, concluir a transação e refazer a prévia. A porta já agenda o recálculo. Enquanto não houver lavratura correspondente, a HE continua entre as exclusões, com o motivo existente. `app/ponto/portas/he.py:230-251`, `app/folha/services/rescisao_txt.py:32-41`.
-
-## 5. Marca na lista
-
-A leitura pertence a `rescisao.lista`, aplicada aos IDs efetivamente paginados. `app/folha/services/rescisao.py:35-51`.
-
-| Consulta | Conteúdo |
-|---|---|
-| 1, existente | Página de desligados |
-| 2 | Participações vigentes dessas pessoas, exclusões e `arquivo.gerado_em` |
-| 3 | Decisões HE vigentes, autorizadas, dos pares pessoa/dia pertinentes |
-
-Cruzar em memória por pessoa e dia, verificando autorização posterior à emissão e dia presente nas exclusões guardadas. O template recebe `precisa_correcao`. `app/folha/models.py:261-289`, `app/ponto/models.py:1301-1320,1342-1369`.
-
-Teto proposto: duas consultas quando não há participações pertinentes, três quando há. Histórico conserva uma. O custo efetivo está [nao verificado]. A guarda atual exige exatamente uma por lista e histórico, em 10 e 200 pessoas. `app/folha/tests/test_rescisao.py:841-879`.
-
-## 6. Nome, cascas e download
-
-Alterar somente `gaveta('Rescisão', 'folha:rescisao_drawer')` para `gaveta('Gerar rescisão', ...)`. A função usa o mesmo texto no rótulo e título. `app/folha/views_gestao.py:127-132`.
-
-O clique de navegador correto está em `app/folha/tests/test_smoke_gestao_folha.py:243`. Os cliques em :548-554 são da pílula Rescisão, conservada. A tela antiga mantém seu atalho. `app/templates/folha/index.html:14-16`.
-
-As duas cascas incluem o drawer genérico, que limita a largura e processa HTMX. `app/templates/base.html:416`, `app/templates/base_app.html:154`, `app/templates/core/_drawer_generico.html:4-40`.
-
-Usar formulários com CSRF, `hx-post`, alvo `#rescisao-conteudo`, desabilitação do submit durante a requisição e resultado na própria gaveta. Download por GET normal. O JavaScript mensal existente intercepta exclusivamente seu próprio formulário. `app/templates/folha/gestao.html:78-127`.
-
-A extensão mínima da rota de arquivo rescisório é um caminho TXT explicitamente tipado, com PK da participação, reutilizando `ver_folha` e o filtro por pessoas visíveis da view atual. Conteúdo e nome vêm do registro guardado. `app/folha/views_rescisao.py:105-111`, `app/folha/models.py:261-289`.
-
-Duplo clique e resposta perdida devem repetir o mesmo envelope. A garantia de cópia está no escritor, inclusive após mudança para `ja_gerada`. `app/folha/services/rescisao_emissao.py:51-77`, `app/folha/services/rescisao_veredito.py:147-159`.
-
----
-
-## 7. Pedido pronto — E3a
-
-PAPEL: construir
-
-OBRA: TXT-RESCISAO-DOMINIO, fatia 1, lote B1f, E3a — prévia, emissão, correção e cópia.
-
-APETITE: até 200 linhas de produto e 200 de teste, somente inclusões. Estimativa 190/190 [nao verificado]. [nao verificado]
-
-BASE: @H@. COPIA: @W@ (HEAD = BASE, limpa).
-
-x_1 contrato aprovado; x_2 emenda da prévia; x_3 decisões da sessão; x_4 entrega E2b; x_5 seção “O que fica para B1f”.
-
-CASO-DE-ORIGEM: desligado elegível fora do mensal vigente → prévia final → Gerar TXT → arquivo guardado → mesma cópia ao repetir → correção motivada integral, com anterior preservado. `app/folha/tests/test_rescisao_emissao.py:54-94`.
-
-ARQUIVOS:
-
-- `app/folha/views_rescisao.py:49-57,105-111`.
-- `app/folha/urls.py:13-19`.
-- `app/folha/pdf_export.py:69-169`.
-- `app/templates/folha/_rescisao_posicao.html:1-101`.
-- `app/templates/folha/_rescisao_previa.html` (novo, proposto).
-- `app/folha/views_gestao.py:127-132`.
-- `app/folha/tests/test_rescisao_gaveta_txt.py` (novo, proposto).
-- `app/folha/tests/test_smoke_gestao_folha.py:243`.
-
-leitores:
-
-- Veredito e fotografia — `app/folha/services/rescisao_veredito.py:56-219`.
-- Montagem única — `app/folha/services/rescisao_txt.py:46-127`.
-- Tradutor e serialização — `app/folha/pdf_export.py:69-169`, `app/folha/export.py:557-584`.
-- Arquivo e participação — `app/folha/models.py:261-289`.
-- Escopo e permissões — `app/colaboradores/mixins.py:231-259,315-340`.
-
-escritores:
-
-- Único escritor do TXT individual — `app/folha/services/rescisao_emissao.py:35-101`.
-- Travas chamadas pelo escritor — `app/folha/services/rescisao_veredito.py:226-247`.
-
-decisoes:
-
-- E3a-1. Abrir prévia pelo veredito, mantendo espelho e PDF existentes. Apresentar os estados, razões, exclusões e competência anterior pelos campos mapeados. `app/folha/views_rescisao.py:53-57`, `app/folha/services/rescisao_veredito.py:120-219`.
-- E3a-2. Traduzir a pessoa pronta, com empresa correspondente. Preservar assinatura compatível e comportamento do PDF atual. `app/folha/pdf_export.py:69-153`.
-- E3a-3. Ler já gerada pelo acervo, incluindo nome, autor, data, linhas, exclusões e substituição. Exibir acervo também após reativação. `app/folha/models.py:261-289`, `app/folha/services/rescisao_veredito.py:127-136`.
-- E3a-4. Preparar confirmação/correção em leitura, mostrando cópia anterior e prévia nova lado a lado, responsivas. Exigir opções reais para assinar a fotografia emitível. Avisar sobre retirada do lançamento anterior na Domínio. `app/folha/services/rescisao_veredito.py:184-219`, `app/folha/services/rescisao_emissao.py:51-95`.
-- E3a-5. Envelope assinado, vinculado a ator, pessoa, opções e foto integral. POST de geração exige edição e delega ao escritor, com relógio da borda. `app/chamados/views_resolver.py:124-137`, `app/folha/services/rescisao_emissao.py:35-70`.
-- E3a-6. Tratar `recusa`, `previa_mudou`, `emissao` e `copia` na própria gaveta. Reassinar a foto devolvida. Se a mudança atingir condição que exige confirmação, colher nova confirmação. `app/folha/services/rescisao_emissao.py:61-101`.
-- E3a-7. Download TXT pela extensão tipada da view de arquivo rescisória, com escopo individual relido. Entregar literal guardado e nome original. Rota PDF preservada. `app/folha/views_rescisao.py:105-111`, `app/folha/models.py:261-289`.
-- E3a-8. Renomear atalho/título no literal único. Manter pílula, História e tela antiga. `app/folha/views_gestao.py:127-132`, `app/folha/tests/test_smoke_gestao_folha.py:243,548-554`.
-- E3a-9. Exibir outra saída e dias a acertar segundo a autoridade existente. Registrar a lacuna de identidade do episódio e exigir sua conferência na certificação da fatia. `app/folha/models.py:285-290`, `app/folha/services/rescisao_veredito.py:143-146,195-206`.
-
-RED:
-
-Os trechos a seguir são âncoras propostas para os mutantes do código novo [nao verificado].
-
-| Resposta pela regra | Defeito a plantar |
-|---|---|
-| Parcial no dia da saída, agendamento e turno vivo: sem gerar; final em folga ou dia sem célula/batida: pode gerar. `app/folha/services/rescisao_veredito.py:42-53,208-219` | `if veredito['pode_gerar']` → `if veredito['montagem']` |
-| Prévia e TXT têm as mesmas linhas; rubrica e pessoa corretas mesmo com código duplicado. `app/folha/pdf_export.py:144-153` | Retirar `pessoa=colaborador` da chamada |
-| Arquivo já gerado continua igual após mudança cadastral ou de lavratura. `app/folha/models.py:261-283` | `arquivo.conteudo` → `conteudo_do_txt(montagem['linhas'])` |
-| Mensal vigente, legado, paga fora, corte inicial e vazio mostram motivos; anterior segue mensal. `app/folha/services/rescisao_veredito.py:127-219` | `veredito['motivos']` → `[]` |
-| Confirmação e motivo são exigidos; prévia preparada gera sem falsa mudança. `app/folha/services/rescisao_emissao.py:51-70` | Assinar foto anterior à preparação |
-| Token adulterado, outra pessoa, ator ou modo são recusados. `app/chamados/views_resolver.py:124-137` | Retirar `pessoa_id != colaborador_id` da validação |
-| Mudança só nas exclusões ou situação retorna prévia nova e zero emissão. `app/folha/tests/test_rescisao_emissao.py:104-111` | Ignorar `status == 'previa_mudou'` e exibir sucesso |
-| Clique repetido entrega mesmo PK e bytes. `app/folha/services/rescisao_emissao.py:72-77` | Substituir o envelope apresentado por uma prévia relida no POST |
-| Conta sem edição não gera; download alheio recusa. `app/folha/views_rescisao.py:105-111`, `app/folha/services/rescisao_emissao.py:43-49` | Remover escopo individual do queryset de download |
-| Abrir ou preparar prévia grava zero. `app/folha/tests/test_rescisao_veredito.py:315-320` | Chamar `emitir_rescisao` na preparação |
-
-GUARDA: provas do escritor, veredito, fotografia, montagem única, PDF do TXT, bytes mensais, escopo individual e Histórico. `app/folha/tests/test_rescisao_emissao.py:46-197`, `app/folha/tests/test_rescisao_previa.py:42-160`, `app/folha/tests/test_lista_do_mensal.py:240-271`.
-
-perguntas de lei: 0
-
-PROIBIDO: motor_calculo_v2, escala/, conta ou alteração em ponto/, competência exportada, mudar linha ou byte do mensal, segunda montagem, conta na tela ou template, segunda porta de emissão, identificar pessoa pelo código Domínio, alterar regra de vigência, várias pessoas, py_compile, criar __pycache__, except que engula erro, afrouxar ou pular teste, relógio solto, import novo dentro de função, rodar suíte ou migrate, commit. [nao verificado]
-
-ENTREGA: decisões com arquivo:linha e RED pela regra, mutantes literais, inclusões separadas, consultas antes/depois, pendências [nao verificado]. Manter E3a e E3b no mesmo pouso. Certificação do escritor e remissão DINHEIRO pela sessão antes de fechar a fatia. `app/docs/CORTES.md:2216`, `app/folha/tests/test_rescisao_emissao.py:104-197`.
-
----
-
-## 8. Pedido pronto — E3b
-
-PAPEL: construir
-
-OBRA: TXT-RESCISAO-DOMINIO, fatia 1, lote B1f, E3b — decidir HE, marca de correção e navegador.
-
-APETITE: até 200 linhas de produto e 200 de teste, somente inclusões. Estimativa 170/185 [nao verificado]. [nao verificado]
-
-BASE: @H@ (E3a aceito). COPIA: @W@ (HEAD = BASE, limpa).
-
-x_1 contrato; x_2 P-12; x_3 aval GAVETA-E-RESCISAO-2712-0700; x_4 escritor; entrega E3a.
-
-CASO-DE-ORIGEM: HE de 30 minutos excluída → decisão individual na gaveta → lavratura pela porta existente → prévia refeita → correção integral ou primeira emissão. `app/folha/tests/test_rescisao_emissao.py:71-83`.
-
-ARQUIVOS:
-
-- `app/folha/views_rescisao.py:49-57`.
-- `app/folha/urls.py:13-19`.
-- `app/folha/services/rescisao.py:19-51`.
-- `app/templates/folha/_rescisao_previa.html` (E3a).
-- `app/templates/folha/_rescisao_lista.html:7-13`.
-- `app/templates/folha/_rescisao_busca.html:1-4`.
-- `app/folha/tests/test_rescisao_gaveta_he.py` (novo, proposto).
-- `app/folha/tests/test_rescisao.py:841-879`.
-- `app/folha/tests/test_smoke_gestao_folha.py:1186-1197`.
-
-leitores:
-
-- Exclusões por dia — `app/folha/services/rescisao_txt.py:22-43`.
-- Espelho e predicado de limite — `app/folha/porta_export.py:157-220`, `app/ponto/portas/he.py:297-314`.
-- Intervalo/travas — `app/folha/services/rescisao_veredito.py:226-247`.
-- Competência protegida — `app/ponto/services/fechamento.py:39-53,2010-2017`.
-- Decisões vigentes e acervo — `app/ponto/models.py:1301-1369`, `app/folha/models.py:261-289`.
-
-escritores:
-
-- `decidir_he` — `app/ponto/portas/he.py:177-251`.
-- Recálculo acionado pela porta — `app/ponto/services/fechamento.py:2318-2430`.
-- Emissão/correção conservada — `app/folha/services/rescisao_emissao.py:35-101`.
-
-decisoes:
-
-- E3b-1. Exibir dias, minutos, motivo e decisão diária. Controle HE somente para pendência decidível e conta autorizada. Na já gerada, decisões novas aparecem na prévia de correção. `app/folha/services/rescisao_txt.py:22-43`, `app/folha/services/rescisao_veredito.py:195-219`.
-- E3b-2. POST com CSRF, acesso de folha e autorização HE. Sob travas existentes, reler pessoa, empresa, situação, data inicial, recorte, competência protegida e pendência. Exigir igualdade dos minutos e limite estrito. `app/folha/services/rescisao_veredito.py:226-247`, `app/ponto/portas/he.py:178-229,297-314`.
-- E3b-3. Chamar somente `decidir_he`, com ator e motivo. Repetição sem pendência devolve prévia atual sem novo ato. Tratar recusa específica da porta. Refazer prévia depois da transação, mantendo aviso de autorização ainda sem lavratura. `app/ponto/portas/he.py:193-251`, `app/folha/services/rescisao_txt.py:32-41`.
-- E3b-4. Marcar necessidade de correção com leitura de participações e decisões em lote. Cruzar pessoa, dia excluído e autorização posterior à emissão vigente. Não carregar conteúdo dos arquivos na lista. `app/folha/services/rescisao.py:35-51`, `app/folha/models.py:261-289`, `a
-
-[truncado em 20000 de 25984 caracteres]
-
-## 28/12 00:46 · sessao 28a69bfb8323 · - · - · origem=Ronald (tmux)
-
-**HE e marca de correção — achados para E3b.**
-
-- A montagem já fornece os minutos por dia, exclui pontas duplicadas e distingue autorização sem lavratura. A gaveta pode exibir diretamente `montagem.he_de_fora`. `app/folha/services/rescisao_txt.py:22-41,106-107`.
-- Para decidir HE, reutilizar `veredito_rescisao_travado` em modo correção, dentro de `atomic`. Conferir pessoa visível, desligamento efetivo, data de início, recorte encerrado, competência fora da guarda, minutos relidos e limite. O modo correção permite obter a montagem inclusive quando existe arquivo anterior. `app/folha/services/rescisao_veredito.py:194-219,226-247`.
-- A porta `decidir_he` confere autorização, motivo, estado, minutos positivos, trava e idempotência. A igualdade dos minutos com o espelho e o limite são responsabilidades da rota da Folha. `app/ponto/portas/he.py:178-251,297-314`.
-- A reativação utiliza a mesma trava da pessoa, permitindo recusar após releitura caso ela tenha vencido a corrida. `app/colaboradores/services/colaborador.py:72-83,184-202`.
-- A lista deve marcar pessoa com participação vigente, dia excluído no arquivo e autorização vigente posterior à emissão. Carregar participantes e decisões em lote, acrescentando até duas consultas por página. `app/folha/models.py:261-289`, `app/ponto/models.py:1315-1320,1342-1369`, `app/folha/services/rescisao.py:35-51`.
-- Atualizar expressamente a guarda de consultas que hoje exige uma por lista e histórico, provando custo constante com 10 e 200 pessoas e preservando uma consulta no histórico. `app/folha/tests/test_rescisao.py:841-879`.
-
-Apetite sugerido para E3b — até 175 linhas de produto e 190 de teste [nao verificado]. Nenhuma pergunta ao Ronald. As decisões de HE foram respondidas em x_3 e são compatíveis com `app/docs/LEIS.md:60,65,115,117,138,140` e `app/docs/CORTES.md:723`.
-
-## 28/12 00:45 · sessao 983a41642c50 · - · - · origem=Ronald (tmux)
-
-**Dois lotes recomendados**, E3a prévia, geração, correção, download e nome; E3b decisões HE, indicador de correção e provas de navegador. Estimativas 190/190 e 170/185 linhas de produto/teste [nao verificado]. [nao verificado]
-
-Achados que condicionam E3a:
-
-- Foto e consentimento são interdependentes. Preparar a prévia com as mesmas opções do clique, incluindo confirmação/motivo, pois o escritor compara fotografia antes de verificar autorização de geração. `app/folha/services/rescisao_veredito.py:72-98,178-206`, `app/folha/services/rescisao_emissao.py:51-70`.
-- Download TXT rescisório ainda não tem rota. A rota mensal consulta outro modelo. A rescisão precisa GET explícito, escopo individual e conteúdo guardado, seguindo o controle do PDF atual. `app/folha/urls.py:13-28`, `app/folha/views.py:665-680`, `app/folha/views_rescisao.py:105-111`.
-- O cadastro fornece diretamente a pessoa ao tradutor por argumento opcional, preservando a chamada e procura por matrícula atuais para o PDF mensal. `app/folha/pdf_export.py:63-69,145-150`, `app/folha/tests/test_lista_do_mensal.py:305-310`.
-- O nome muda em um único literal compartilhado pelo atalho e título. O smoke que efetivamente clica no atalho está em `app/folha/tests/test_smoke_gestao_folha.py:243`. A pílula Rescisão continua com o mesmo nome. `app/folha/views_gestao.py:127-132`, `app/folha/tests/test_smoke_gestao_folha.py:548-554`.
-- A outra saída na mesma competência expõe o arquivo anterior, dias a acertar e correção motivada da competência inteira. Os testes da cópia definem esse comportamento. `app/folha/tests/test_rescisao_veredito.py:161-178`, `app/folha/tests/test_rescisao_emissao.py:84-94`.
-- Ambas as cascas incluem o drawer genérico com processamento HTMX. O formulário mensal interceptado por JavaScript é específico para `folha:gerar_txt`. A rescisão deve usar fragmento HTMX, resposta na gaveta e GET autenticado para baixar. `app/templates/base.html:416`, `app/templates/base_app.html:154`, `app/templates/core/_drawer_generico.html:13-40`, `app/templates/folha/gestao.html:78-111`.
-
-Mapa detalhado e testes vizinhos enviados ao pai. Nenhuma gravação ou execução de teste efetuada. [nao verificado]
-
-_7789 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7792 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
