@@ -1,7 +1,268 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 03:48** · publicado em **28/12/2026 03:52** (UTC-3)
+> Ultima resposta processada: **28/12/2026 04:00** · publicado em **28/12/2026 04:03** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 04:00 · sessao 7f6b3361e98a · PILHA-DA-BATIDA-RECALCULO-INLINE · construtor · origem=Code
+
+RESUMO: achado | produto 187 de 280, teste 340 de 340 | proximo: Code conferir a fixture fora da lista, executar RED-CERTO e mutantes | onde: app/ponto/tests/test_os6_turno_aberto_saida.py:468
+
+Diff construído na cópia, sem commit. Análise sintática dos nove arquivos e `git diff --check` concluídos. Certificação dos testes **[nao verificado]**. [nao verificado]
+
+## Decisões
+
+| Decisão | Construção |
+|---|---|
+| L2-1 | Prioridade financeira por chegada, entre colaboradores, seguida dos eventos comuns. `app/chamados/reconciliador.py:1683` |
+| L2-2 | Tarefa com prazo de 45 segundos, relógio monotônico, nova consulta após o vazio e exclusão dos eventos já lidos. `app/chamados/reconciliador.py:1674` |
+| L2-3 | Empresa → Colaborador → pedido, com releitura sob trava. `app/chamados/reconciliador.py:1769` |
+| L2-4 | Competências resolvidas pelos dias do pedido e pelo cadastro vigente. Percurso da REGEN preservado. `app/chamados/reconciliador.py:1779` |
+| L2-5 | Lavra e baixa na mesma transação, com propagação de falha técnica. `app/chamados/reconciliador.py:1783` |
+| L2-6 | Recuperação da obrigação sem pedido, inclusive da exclusão preservada na trilha e após desligar a chave. `app/chamados/reconciliador.py:1794` |
+| L2-7 | Pedido financeiro da batida excluído da entrega aos leitores ordinários. `app/chamados/reconciliador.py:1700` |
+| L2-8 | Fronteira de falha por colaborador e exclusividade do consumidor por cliente. `app/chamados/reconciliador.py:1732`, `app/chamados/management/commands/consumir_eventos_celula.py:18` |
+
+A espera de 45 segundos é informada pelo comando da tarefa. As chamadas diretas conservam a drenagem imediata, inclusive nos testes existentes com relógio congelado. `app/chamados/management/commands/consumir_eventos_celula.py:31`, `app/chamados/reconciliador.py:1655`
+
+## RED e defeito plantado
+
+Provas escritas. Motivo efetivo dos REDs e morte dos mutantes **[nao verificado]**.
+
+| Prova | Mutante literal proposto |
+|---|---|
+| Prioridade entre pessoas. `app/ponto/tests/test_batida_recalculo_fila_igualdade.py:36` | Retirar `Case(When(...), default=1)` do `order_by`, deixando `order_by('criado_em', 'pk')`. |
+| Chegada após o vazio. `app/ponto/tests/test_ponta_pequena_prazo_evento.py:159` | Substituir o ramo de espera por `break`, ou mover `agora = timezone.now()` para antes do laço. |
+| Cinco tentativas. `app/ponto/tests/test_batida_recalculo_fila_igualdade.py:49` | Retirar `.exclude(pk__in=lidos)` ou acrescentar `vivos.filter(tentativas__gte=5).update(recalculado_em=agora)` após a tentativa. |
+| Duas batidas, 300 minutos e zero HE. `app/ponto/tests/test_batida_recalculo_fila_igualdade.py:57` | Após `batidas = list(_bap(colab, inicio_busca, fim_busca))`, filtrar as marcas por `b.timestamp <= pedido_regen.criado_em`. |
+| Batida retratada. `app/ponto/tests/test_batida_recalculo_fila_igualdade.py:70` | Reintroduzir a marca antes da conta com `Batida.objects.filter(colaborador=colab, retratada_em__isnull=False).update(retratada_em=None, aprovada=True)`. |
+| Turno atravessando o corte. `app/ponto/tests/test_batida_recalculo_fila_igualdade.py:78` | Substituir os dias julgados pela data civil da batida. |
+| Corte alterado. `app/ponto/tests/test_batida_recalculo_fila_igualdade.py:93` | Substituir o conjunto de competências por `[(pedido['mes'], pedido['ano'])]`. |
+| Guardada e entregue fora da guarda. `app/ponto/tests/test_batida_recalculo_fila_igualdade.py:101` | Acrescentar `if competencia_entregue(colab.empresa_id, mes, ano): continue` antes da lavra. |
+| Recusa por falta do dia da jornada. `app/ponto/tests/test_batida_recalculo_fila_igualdade.py:109` | Passar `lavras_completas=completas` e substituir `if not lavrados` por `if not completas` na condição de falha. |
+| Erro técnico e veto transitório. `app/ponto/tests/test_batida_recalculo_fila_igualdade.py:120` | Substituir `propagar_falha=True` por `False` e permitir `baixar_pedido_recalculo(evento, agora)` independentemente do resultado. |
+| Recuperação da falha dupla, tripla e exclusão. `app/ponto/tests/test_batida_recalculo_fila_igualdade.py:128` | `recuperacoes = obrigacoes_sem_pedido_recalculo(...)` → `recuperacoes = []`. |
+| Retenção após quitação. `app/ponto/tests/test_batida_recalculo_fila_igualdade.py:147` | Retirar `quitar_recalculo_batida(pedido['batida_id'], dias)` da baixa financeira. |
+| Igualdade OFF/ON, HE, perguntas, veredito e representante. `app/ponto/tests/test_batida_recalculo_fila_igualdade.py:156` | `if not so_financeiro:` → `if True:`, ou retirar `perguntar_por_eventos(colab, lote, agora)`. |
+
+## Concorrência
+
+As sete intercalações foram escritas com `TransactionTestCase`, conexões independentes e barreiras. Execução PostgreSQL **[nao verificado]**.
+
+| Intercalação | Mutante literal proposto |
+|---|---|
+| Empresa antes do pedido. `app/ponto/tests/test_batida_recalculo_fila_concorrencia.py:35` | Antecipar a leitura por `.select_for_update()` do pedido para antes de `_colaborador_do_evento_travado`. |
+| Segunda batida durante a conta. `app/ponto/tests/test_batida_recalculo_fila_concorrencia.py:55` | Inserir, antes da emissão, `if EventoCelula.objects.filter(celula_id=cel.pk, processado_em__isnull=True, pedido_recalculo__isnull=False).exists(): continue`. |
+| Reenvio simultâneo. `app/ponto/tests/test_batida_recalculo_fila_concorrencia.py:70` | Antecipar `mesma = janela.filter(tipo=tipo).first()` e `mesma_chave = Batida.objects.filter(...).first()` para antes da trava, reutilizando esses resultados dentro dela. |
+| Edição concorrente. `app/ponto/tests/test_batida_recalculo_fila_concorrencia.py:77` | Inverter `travar_entrega(empresa_id)` e `PerguntaDisputa.trava_na_ordem(colaborador_id)`. |
+| Transferência entre descoberta e trava. `app/ponto/tests/test_batida_recalculo_fila_concorrencia.py:90` | Retirar a releitura `colaborador = consulta.get(pk=colaborador_id)` posterior às travas. |
+| Commit após fila vazia. `app/ponto/tests/test_batida_recalculo_fila_concorrencia.py:107` | Substituir a espera pelo `break` imediato. |
+| Falha entre lavra e baixa. `app/ponto/tests/test_batida_recalculo_fila_concorrencia.py:121` | Mover `baixar_pedido_recalculo(evento, agora)` para depois da saída do contexto transacional da lavra. |
+
+## Testes vizinhos [nao verificado]
+
+- Ordem de travas ampliada conforme o aval “Empresa, depois Colaborador, depois o pedido, na batida e na tarefa”. A trava do pedido recebe prova concorrente própria. `app/ponto/tests/test_o_outbox_celula.py:481`, `app/ponto/tests/test_batida_recalculo_fila_concorrencia.py:35`
+- Prazo e nova consulta controlados conforme “a tarefa olha a fila de novo até o fim do minuto dela”. `app/ponto/tests/test_o_outbox_celula.py:508`, `app/ponto/tests/test_o_outbox_celula.py:520`
+- Evento posterior ao encerramento passa a chegar após a primeira consulta vazia, conservando a asserção da decisão de HE. `app/ponto/tests/test_ponta_pequena_prazo_evento.py:159`
+
+## Achado fora da lista autorizada
+
+O teste em memória de `app/ponto/tests/test_os6_turno_aberto_saida.py:352` extrai o consumidor por AST. Sua fixture fornece apenas `F` e `Q`, além de uma versão simulada do módulo de fechamento. Os novos leitores, `Case`, `When` e o ajudante de travas exigem atualização dessa fixture. `app/ponto/tests/test_os6_turno_aberto_saida.py:468`, `app/ponto/tests/test_os6_turno_aberto_saida.py:517`
+
+A adaptação desse arquivo está fora da lista autorizada. O efeito sobre a execução do selo permanece **[nao verificado]**.
+
+## O que o lote 3 recebe
+
+- Quitação financeira durável, independente da retenção ordinária dos eventos. `app/ponto/portas/celula.py:1740`
+- Consulta das obrigações excepcionais e das exclusões ainda sem quitação. `app/ponto/registro_batida.py:354`, `app/ponto/registro_batida.py:373`
+- Tentativas excepcionais registradas na trilha e limite de cinco na recuperação. `app/chamados/reconciliador.py:1743`, `app/ponto/registro_batida.py:383`
+
+**Pendente de certificação:** RED-CERTO, mutantes, concorrência efetiva, suíte inteira, igualdade financeira e medida do caso de origem na sombra **[nao verificado]**. [nao verificado]
+
+## 28/12 03:59 · sessao c524aad6478b · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar REDs, mutantes e medida da volta 2 | onde: app/ponto/turnos.py:1520
+
+## 1. Decisões
+
+| Decisão | Entrega | Onde |
+|---|---|---|
+| E1 | Publicação separada das atas curtas, preservando períodos e intervalos na folha. | `app/ponto/turnos.py:1520`, `app/ponto/adaptador_motor.py:54` |
+| E2 | Gabarito corrigido para 19,28 minutos de atraso, com contraprova de dois turnos efetivos. | `app/ponto/tests/test_cirurgia_juiz_do_turno.py:435`, `:454` |
+| E3 | Permanecem os cinco sítios excedentes da composição, conforme a ressalva autorizada. | `app/ponto/turnos.py:1546` |
+| E4 | Limite residual da véspera identificado, com exemplo abaixo. | `app/ponto/turnos.py:197` |
+
+## 2. Caso de origem — #148, col922
+
+Caminho previsto pelo código entregue:
+
+1. O pareador recebe as quatro batidas e reúne a jornada do dia 20, incluindo a pausa. `app/ponto/turnos.py:1353`.
+2. As luzes históricas são coletadas por dia. `app/ponto/turnos.py:1695`.
+3. A entrada 23:36 é a primeira luz. A saída 09:21 é posterior à última luz, 06:05, e está apagada nas atas dos dois dias. O pareador publica o dia 20 em `atas_curtas`. `app/ponto/turnos.py:1520-1531`.
+4. O adaptador comunica a recusa à folha e conserva a jornada e seu intervalo. `app/ponto/adaptador_motor.py:54-82`.
+5. O leitor da ata responde `desalinhado=True` diante da recusa. O motor conserva o período recebido do pareador. `app/ponto/juiz_batida.py:348`, `app/ponto/motor_calculo_v2.py:676-697`.
+
+Resultado exigido pelo RED mensal, com a ata histórica de x_3:
+
+- Trabalhado de **525,20 minutos**.
+- Intrajornada indenizada igual a zero.
+- Dia 21 sem período repetido.
+
+`app/ponto/tests/test_cirurgia_juiz_do_turno.py:324-336`. Execução [nao verificado].
+
+## 3. RED-CERTO
+
+Os valores anteriores são os apresentados na medida de x_3 e x_7. A reprodução numérica sobre a BASE desta chamada permanece [nao verificado].
+
+| Caso | Medida anterior | Lei exigida | Teste | [nao verificado]
+|---|---:|---:|---|
+| #148 | 389,26 trab.; 60 paga | 525,20 trab.; zero paga | `test_cirurgia_juiz_do_turno.py:324` |
+| #50 | 396,96 trab.; 60 paga | 430,43 trab.; zero paga | `test_cirurgia_juiz_do_turno.py:346` |
+| #52 | 419,53 trab.; 60 paga | 487,93 trab.; zero paga | `test_cirurgia_juiz_do_turno.py:355` |
+| #71 | 264,97 trab. | 504,93 trab.; zero paga | `test_cirurgia_juiz_do_turno.py:368` |
+| #21 | 23,94 atraso no cálculo anterior | 19,28 atraso | `test_cirurgia_juiz_do_turno.py:435` |
+
+Todos os testes acima estão em `app/ponto/tests/`. [nao verificado]
+
+**Contraprovas**
+
+- Segunda reivindicação continua excluindo o período. `app/ponto/tests/test_cirurgia_juiz_do_turno.py:150`.
+- Ata completa continua habilitando a substituição pela ata. Jornada aberta permanece fora da recusa por ata curta. `app/ponto/tests/test_cirurgia_juiz_do_turno.py:125`.
+- #10 conserva as pontas, o intervalo e os aproximadamente 637 minutos líquidos da geometria. O teste mensal também exige trabalhado positivo de pelo menos 636 minutos. A igualdade numérica da valoração mensal com a BASE está [nao verificado]. `app/ponto/tests/test_cirurgia_juiz_do_turno.py:381`.
+- Dois turnos efetivos continuam fora da dedução por pausa de duração, conforme TETO-PAUSA-BATIDA-2212-0110. `app/ponto/tests/test_cirurgia_juiz_do_turno.py:454`, `app/docs/CORTES.md:1119-1123`.
+
+### Mutantes para o Code
+
+**E1 — apagar a publicação das atas curtas.** `app/ponto/turnos.py:1531`.
+
+Entregue:
+
+```python
+return _TurnosComAta(turnos, recusadas, batidas, atas_curtas)
+```
+
+Mutante:
+
+```python
+return _TurnosComAta(turnos, recusadas, batidas)
+```
+
+Devem cair os REDs #148, #50, #52 e #71 e a asserção da publicação em `test_e1_recusas_distintas_e_ata_completa`.
+
+**E1 — retirar a comunicação da recusa à folha.** `app/ponto/adaptador_motor.py:56`.
+
+Entregue:
+
+```python
+periodos = _PeriodosComAta(getattr(turnos, 'batidas', ()), set(recusadas) | set(atas_curtas))
+```
+
+Mutante:
+
+```python
+periodos = _PeriodosComAta(getattr(turnos, 'batidas', ()), recusadas)
+```
+
+Devem cair os mesmos REDs mensais.
+
+**E1 — voltar a excluir períodos por qualquer recusa.** `app/ponto/adaptador_motor.py:58`.
+
+Entregue:
+
+```python
+if t.entrada is not None and t.data_turno in recusadas:
+```
+
+Mutante:
+
+```python
+if t.entrada is not None and t.data_turno in periodos.atas_recusadas:
+```
+
+Deve cair a asserção de preservação dos períodos e intervalos.
+
+**E2 — apagar hipoteticamente a dedução vigente.** `app/ponto/motor_calculo_v2.py:1395`.
+
+Vigente:
+
+```python
+deducao = decidir_pausa(dia, ps, prev, dia in dias_ft) if callable(decidir_pausa) else 0.0
+```
+
+Mutante:
+
+```python
+deducao = 0.0
+```
+
+O teste D7 deve perder a resposta de 19,28. A fórmula autorizada é `500 − 70 − 410,72 = 19,28`, conforme x_7 e `app/docs/CORTES.md:1122`.
+
+Queda dos REDs e dos mutantes [nao verificado].
+
+## 4. E3 — composição
+
+Os cinco sítios excedentes foram identificados pelo detector existente:
+
+- `app/ponto/turnos.py:1546` — `_limites_da_classe`.
+- `app/ponto/motor_calculo_v2.py:4119` — `get_motor`.
+- `app/escala/servico_jornada.py:159` — `eh_turno_partido_do_tipo`.
+- `app/escala/servico_jornada.py:130` — `eh_turno_partido`.
+- `app/escala/servico_jornada.py:117` — `_minuto_do_dia`.
+
+Os três chamadores de `_limites_da_classe` recebem a escala e dependem da resolução da classe. O chamador financeiro que já dispõe do motor está fora dos arquivos autorizados para edição. `app/ponto/turnos.py:1571`, `:2018`, `:2371`, `app/ponto/motor_calculo_v2.py:994`.
+
+Foi aplicada a ressalva de E3, preservando a resolução vigente. [nao verificado]
+
+## 5. E4 — limite na véspera
+
+O previsto mais quatro horas ainda decide a atribuição de uma saída órfã ou de uma entrada de madrugada sem propriedade comprovada, quando a entrada estiver mais próxima do fim previsto da véspera. `app/ponto/turnos.py:197-214`, `:276-291`, `:301`.
+
+Exemplo com previsão das 21h às 05h e entrada às 02h:
+
+- Saída às 08h59 pertence à véspera.
+- Saída às 09h01 pertence ao dia civil da entrada.
+
+O envelope termina às 09h. `app/ponto/turnos.py:90`, `:212-214`.
+
+Ocorrência individual desse ramo nos 174 casos [nao verificado].
+
+## 6. Outros leitores da ata histórica
+
+| Leitor | Efeito possível |
+|---|---|
+| Espelho | A grade pode continuar exibindo as luzes da ata curta. `app/ponto/services/espelho.py:545`, `app/escala/services/leitor_celula.py:177` |
+| Calendário | Lê os minutos realizados registrados na ata. `app/colaboradores/services/calendario.py:564`, `:580` |
+| Folha | A substituição financeira recebe a recusa publicada pelo adaptador. `app/ponto/motor_calculo_v2.py:676` |
+| Exportação | A grade histórica ainda alimenta o cálculo subsidiário de prontidão e a avaliação de furos. `app/folha/export.py:1272`, `:1326`, `app/ponto/services/dia_pago.py:410` |
+
+A exibição efetiva do caso de origem nesses leitores permanece [nao verificado].
+
+## 7. Catracas e teto
+
+Contagens estáticas pelos detectores existentes, referenciados em `app/core/tests/test_medida_turno_do_par.py:502` e `app/ponto/tests/test_contract_no_batida_date.py:425`.
+
+| Catraca | BASE | Entregue |
+|---|---:|---:|
+| Projeção civil | 164 | 164 |
+| Sítios civis novos | 0 | 0 |
+| Sítios civis obsoletos | 0 | 0 |
+| Composição | 59 | 59 |
+| Pareadores | 9 | 9 |
+| Derivações de dia | 45 | 45 |
+
+| Teto | Linhas acrescentadas | Limite |
+|---|---:|---:|
+| Produto | 19 | 90 |
+| Testes | 118 | 120 | [nao verificado]
+
+Contagem por `git diff --numstat`. Os três arquivos autorizados passaram pela análise sintática AST e por `git diff --check`.
+
+## 8. Fecho
+
+A construção está entregue. A composição permanece excedente em cinco sítios pela ressalva de E3. `app/ponto/turnos.py:1546`.
+
+A aprovação da origem, a preservação dos 46 acertos, o resultado dos 174 casos, as guardas das demais classes e a medida da frota ficam [nao verificado].
+
+Certificação pendente com o Code e o opus verificador.
 
 ## 28/12 03:48 · sessao f39fb6bc39ae · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
 
@@ -1125,98 +1386,4 @@ AST dos Python alterados, pares de tags dos templates e `git diff --check` confe
 
 **LEI-AKITA:** origem=portas do chamado; testemunha=`app/colaboradores/mixins.py:192`; RED=tabela acima; quem-mais-le=seção D do x_1; juízes novos=0; padrão=porta/gate do pai.
 
-## 28/12 02:38 · sessao 9c57d25b29ec · ESCOPO-POR-BASE · leitura · origem=Code
-
-[resposta retida: senha_atribuida -- nao se publica credencial nem caminho de segredo]
-
-## 28/12 02:34 · sessao de4bcd6bd99f · CENTRAL-DE-ACAO-LISTA-F5 · leitura · origem=Code
-
-RESUMO: achado | mesma classe: sim | decisao: encerrar | perguntas de lei: 0 | proximo: guardar o item (1) e liberar o segundo pouso | onde: app/templates/chamados/painel_gestao.html:528
-
-### 1. MESMA CLASSE? Sim.
-
-- x_2.1: «Lado ou empresa anteriores durante o HTMX».
-- x_1.2: «O caso de origem ainda admite a empresa anterior».
-- x_1.3: «Abrir em outra aba pelo menu nativo contorna a espera».
-
-A mesma divergência entre o filtro selecionado e o filtro de destino permanece. `app/templates/chamados/painel_gestao.html:393-445,519-541`.
-
-Há também repetição da classe de indisponibilidade da pílula. x_2.3 dizia «Espera presa quando a navegação é cancelada». x_1.1 diz «Espera sem prazo». Mudou o mecanismo que produz o bloqueio. `app/templates/chamados/painel_gestao.html:410-446`.
-
-O LAÇO dispara também pelo arquivo igual e pela contagem de 3 bloqueios nos dois laudos. `CLAUDE.md:215-227`.
-
-### 2. QUANTO AFETA?
-
-**0 colaboradores, 0 minutos, nenhuma competência**, conforme o corte. Medição independente em produção [nao verificado]. `app/docs/CORTES.md:2929`.
-
-| Achado | O que a pessoa vê e perde |
-|---|---|
-| x_1.1 | Pílula presa em «Atualizando…». Perde o acesso pela pílula enquanto o pedido permanecer pendente. `app/templates/chamados/painel_gestao.html:410-439` |
-| x_1.2 | Seletor B, lista A, Resolver abre A. Precisa selecionar B novamente. `app/templates/chamados/painel_gestao.html:185-195,393-405` |
-| x_1.3 | Cobrar aceso, menu nativo abre a Resolver com o lado anterior. Precisa trocar de lado. Reprodução no navegador [nao verificado]. `app/templates/chamados/painel_gestao.html:256,438-445,519-541` |
-
-Os três caminhos envolvem navegação. A abertura consulta os filtros em transação de leitura, e os atos de decisão têm porta POST própria. `app/chamados/views_resolver.py:240-270,420-454`.
-
-A troca de lado é feita com um clique e a de empresa com uma alteração do seletor. `app/chamados/views_resolver.py:224-230`, `app/templates/chamados/resolver.html:43-46`, `app/templates/chamados/partials/_js_resolver.html:237-240,747-755`.
-
-Frequência, pessoas que desistiriam, tempo perdido e eventuais decisões posteriores sobre empresa equivocada [nao verificado].
-
-### 3. BLOQUEIA PELO PRINCÍPIO?
-
-| Achado | Julgamento |
-|---|---|
-| x_1.1 | **Sim.** «Bloqueiam a regressao criada pela volta». A volta introduziu o `Set` que pode permanecer ocupado indefinidamente. `CLAUDE.md:167-168`, `app/templates/chamados/painel_gestao.html:410-437`, `app/core/tests/vendor/htmx-1.9.10.min.js:1` |
-| x_1.2 | **Sim, pela entrega obrigatória do link.** A empresa selecionada pode diferir da empresa levada. A inversão das respostas da lista já era possível antes da volta. `CLAUDE.md:167-168`, `app/docs/CORTES.md:2932`, `app/templates/chamados/painel_gestao.html:185-195,272,519-541` |
-| x_1.3 | **Sim, pela entrega obrigatória.** O endereço disponível pode levar o lado anterior. A reprodução real permanece sob «Duvida bloqueia». `CLAUDE.md:168-172`, `app/docs/CORTES.md:2932`, `app/templates/chamados/painel_gestao.html:256,438-445` |
-
-As curas de x_2.2 e x_2.3 existem na cópia. A ausência do marcador tem guarda, e o clique de navegação já não ocupa o conjunto de pedidos. `app/templates/chamados/painel_gestao.html:393-396,410-446`.
-
-### 4. A ESPERA É NECESSÁRIA?
-
-O endereço acompanha o último parcial instalado, pois `aplicarFiltros()` relê `#filtros-efetivos` após a troca. `app/templates/chamados/painel_gestao.html:272,393-405,449-450`.
-
-Se a pílula abrir imediatamente o recorte da lista instalada:
-
-- x_1.1 desaparece, pois deixa de existir o bloqueio por pedidos pendentes.
-- x_1.2 permanece como divergência entre seletor e lista.
-- x_1.3 e x_2.1 passam a abrir normalmente o recorte anterior enquanto a resposta não chega.
-
-`app/templates/chamados/painel_gestao.html:185-195,393-447,519-541`.
-
-**O dado decisivo é qual lado aparece aceso.** Ao clicar em Cobrar, o código apaga os contornos anteriores e executa:
-
-```javascript
-btn.style.outline = '2px solid #0078d4';
-```
-
-Isso acontece na linha 528, antes do pedido HTMX da linha 541. Durante a troca, Cobrar já aparece aceso e a lista pode ainda ser de Validar. `app/templates/chamados/painel_gestao.html:519-541`.
-
-Se «lado aceso» significasse o recorte da lista instalada, a abertura imediata atenderia essa interpretação. A indicação visual existente, porém, dá outro resultado. Portanto, tirar a espera ainda deixa descumprida a letra do item (1). `app/docs/CORTES.md:2932`.
-
-### 5. REDUZIR SEM CONSTRUIR DE NOVO?
-
-A retirada mecânica da espera é possível: **37 linhas sairiam, zero entrariam**, de `const pedidos = new Set();` até o registro de `pageshow`, inclusive. Permaneceriam a inicialização do endereço, a guarda do marcador e a atualização após o parcial. `app/templates/chamados/painel_gestao.html:393-450`.
-
-Essa retirada seria uma redução de código, autorizável em princípio. Entretanto, a redução continuaria descumprindo a entrega literal. `CLAUDE.md:231-234,277-281`, `app/docs/CORTES.md:2932`.
-
-A solução que assegurasse o lado aceso e a empresa selecionada exigiria outra alteração de comportamento. O teto está gasto. A autorização de outra volta ou a aceitação de um comportamento diferente é palavra do Ronald. `CLAUDE.md:29-30,277-281`, `app/docs/CORTES.md:2939`.
-
-### 6. ENCERRAR O PRIMEIRO POUSO [nao verificado]
-
-**DECIDIDO PELA LEI CLAUDE.md:273-281: encerrar o item (1) sem pouso | contestavel.** [nao verificado]
-
-- Guardar como referência as duas versões fornecidas, seus laudos, testes e patches. Existência dos commits no Git [nao verificado]. [nao verificado]
-- O usuário fica sem o atalho contextual da Central para a Resolver e sua volta com o mesmo filtro.
-- A saída existente é abrir a Resolver pela porta atual e escolher seus filtros, orientação que cabe em aviso simples. `CLAUDE.md:270-273`, `app/chamados/urls.py:31`, `app/templates/chamados/resolver.html:24-46`.
-
-**O segundo pouso pode seguir.** Os itens (2) a (7) operam dentro da Resolver e pelas portas existentes. O link da Central é dispensável para essas funcionalidades. `app/docs/CORTES.md:2933-2940`.
-
-O trecho inicial do caso de origem, que exige clicar na nova pílula da Central, fica pendente com o encerramento do item (1). `app/docs/CORTES.md:2930,2942`.
-
-### 7. PERGUNTAS DE LEI: 0.
-
-O PRINCÍPIO determina os bloqueios. O corte determina a entrega literal. A ENTRADA-DE-OBRA determina a saída quando o teto acaba. As três regras respondem ao caso. `CLAUDE.md:166-172,270-281`, `app/docs/CORTES.md:2932,2939`.
-
-Nenhum arquivo alterado. Testes, acesso à produção e identidade Git da cópia [nao verificado]. [nao verificado]
-
-_7831 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7833 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
