@@ -1,7 +1,134 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 18:51** · publicado em **28/12/2026 18:52** (UTC-3)
+> Ultima resposta processada: **28/12/2026 19:01** · publicado em **28/12/2026 19:03** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 19:01 · sessao 8fa803d858b1 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+RESUMO: achado | casos 9 de 9 | produto 23 de 35, teste 100 de 100 | proximo: Code certificar RED, mutantes e suite | onde: app/ponto/motor_calculo_v2.py:1460
+
+## Decisões executadas
+
+- **P1.** J10 e J11 recebem o dia da jornada diretamente. `app/ponto/motor_calculo_v2.py:1460`, `:1565`
+- **P2.** A chamada avulsa consulta o segundo elemento de J09. Dia desconhecido devolve `None` no previsto e `0` no intervalo descontado. A jornada do cadastro continua pela porta existente. `app/ponto/motor_calculo_v2.py:1484`, `:1531`, `:1571`, `:3223`, `:3686`
+- **P3.** O partido consulta o dia do laço que agrupa as pernas. `app/ponto/motor_calculo_v2.py:3466`
+- **P4.** J09, herança, pontualidade e fechamento foram preservados pelo diff. `app/ponto/motor_calculo_v2.py:1049`, `:3287`, `:3746`
+- **P5.** As duas catracas desceram dois lugares. `app/ponto/tests/test_contract_no_batida_date.py:301`, `app/core/tests/test_medida_turno_do_par.py:140`
+
+## Nove casos
+
+Valores deduzidos por leitura do código e confrontados com x_3. Execução dos testes [nao verificado]. [nao verificado]
+
+| Caso | BASE | Lei | Resultado esperado da cura | Teste | [nao verificado]
+|---|---|---|---|---|
+| 1 | Mínimo 15 | 60 | 60 | `test_previsto_pelo_dia_da_jornada.py:28` |
+| 2 | Previsto 360, pausa descontada 0 | 480 e 60 | Limite ajustado 540, HE zero | `test_previsto_pelo_dia_da_jornada.py:36` |
+| 3 | Leitura direta de D retorna 0 e 0 | 0 e 0 | 0 e 0 | `test_previsto_pelo_dia_da_jornada.py:46` |
+| 4 | Previsto 0, pausa 0 | 480 e 60 | 480 e 60 | `test_previsto_pelo_dia_da_jornada.py:52` |
+| 5 | Mínimo 15 | 60 | 60, indenização zero | `test_previsto_pelo_dia_da_jornada.py:56` |
+| 6 | Previsto 300 | Desconhecido | `None`, pausa 0, cadastro e contador 1 | `test_previsto_pelo_dia_da_jornada.py:71` |
+| 7 | Mínimo 15 | 60 | 60 | `test_previsto_pelo_dia_da_jornada.py:80` |
+| 8 | 480 trabalhados, pausa 60 | Igual à BASE | Comparação integral do `PeriodoCalculo` | `test_previsto_pelo_dia_da_jornada.py:85` |
+| 9 | Ambos consultam 100 e 0 | Primeiro 480/60, segundo 100/0 | Cada par consulta sua jornada | `test_previsto_pelo_dia_da_jornada.py:94` |
+
+Todos os testes estão em [app/ponto/tests/test_previsto_pelo_dia_da_jornada.py](ponto/tests/test_previsto_pelo_dia_da_jornada.py).
+
+**Achado no gabarito.** O caso 7 também deve produzir RED na BASE, porque o mínimo recebia `e` mesmo com `dia_jornada=D` informado. A previsão é de sete REDs e duas guardas. `app/ponto/motor_calculo_v2.py:3252` (BASE). Certificação [nao verificado].
+
+No caso 5, o mínimo é observado pelo método real, pois uma pausa gozada de 60 minutos produziria indenização zero tanto com mínimo 15 quanto com mínimo 60. `app/ponto/tests/test_previsto_pelo_dia_da_jornada.py:56`
+
+## Chamadores
+
+Todas as referências abaixo são de `app/ponto/motor_calculo_v2.py`.
+
+| Chamador | Linha | Dia entregue |
+|---|---:|---|
+| Teto da pontualidade → J10 | 1391 | `dia` |
+| Jornada do dia → J10 | 1531 | `dia` |
+| Dia sem previsto fora da janela → J10 | 1712 | `dia` |
+| Limite com suprimido → J11 | 2165 | `dia` |
+| Mínimo da pausa → J10 | 2187 | `dia` |
+| Soma dos previstos | 1552 | `d` |
+| Mensal → cálculo do período | 2916 | `data_jornada` |
+| 12x36, resolução do dia | 3223 | `dia_jornada` ou resposta crua de J09 |
+| 12x36, mínimo | 3255 | `dia_previsto` |
+| 12x36, jornada | 3326 | `dia_previsto` |
+| 12x36, limite | 3331 | `dia_previsto` |
+| Partido, mínimo entre pernas | 3466 | `dia` |
+| Partido, jornada e limite diário | 3593, 3609 | `dia` |
+| Comercial, resolução do dia | 3686 | `dia_jornada` ou resposta crua de J09 |
+| Comercial, mínimo | 3726 | `dia_previsto` |
+| Comercial, limite | 3766 | `dia_previsto` |
+| Comercial, fechamento diário | 3866, 3869, 3897 | `dia` |
+| Plantão e 12x36 com escala | 4030, 4042 | Delegam `dia_jornada` |
+
+## Mutantes para o Code
+
+Cada linha proposta deve ser trocada isoladamente em `app/ponto/motor_calculo_v2.py`. Resultado dos mutantes [nao verificado].
+
+| Caso | Linha | Antes → depois |
+|---|---:|---|
+| 1 | 3223 e 3686, separadamente | `dia_previsto = dia_jornada or self._dia_do_turno_do_par(entrada)[1]` → `dia_previsto = localizar(entrada).date()` |
+| 2 | 2165 | `return (limite or 0) + min(_supr, self._intervalo_descontado_no_dia(dia))` → `return limite or 0` |
+| 3 | 1492 | `return None if v is None else (v or 0)` → `return v or None` |
+| 4 | 3326 | `_prev_dia = self._jornada_do_dia(dia_previsto)` → `_prev_dia = self._jornada_do_dia(localizar(entrada).date())` |
+| 5 | 3466 | `_min2 = self._intra_minima(dia, _bruto_dia)` → `_min2 = self._intra_minima(localizar(p_atual.saida).date(), _bruto_dia)` |
+| 6 | 3223 | `dia_previsto = dia_jornada or self._dia_do_turno_do_par(entrada)[1]` → `dia_previsto = dia_jornada or self._dia_do_turno_do_par(entrada)[0]` |
+| 7 | 3223 | `dia_previsto = dia_jornada or self._dia_do_turno_do_par(entrada)[1]` → `dia_previsto = self._dia_do_turno_do_par(entrada)[1]` |
+| 8 | 3223 | `dia_previsto = dia_jornada or self._dia_do_turno_do_par(entrada)[1]` → `dia_previsto = None` |
+| 9 | 3223 | `dia_previsto = dia_jornada or self._dia_do_turno_do_par(entrada)[1]` → `dia_previsto = localizar(entrada).date()` |
+
+O caso 6 também cobra a ausência de consulta ao banco quando o dia é desconhecido. Mutar `if dia is None:` para `if False:` em `:1484` e `:1571`, separadamente. `app/ponto/tests/test_previsto_pelo_dia_da_jornada.py:71`
+
+## Catracas
+
+| Medida | BASE | Diff |
+|---|---:|---:|
+| Contrato, linhas J | 19 | 17 |
+| Contrato, ocorrências J | 23 | 21 |
+| Medida, B1 | 42 | 40 |
+| Medida, `derivacoes_de_dia` | 45 | 43 |
+| Medida, ocorrências | 95 | 93 |
+
+Conferência estática dos registros em `app/ponto/tests/test_contract_no_batida_date.py:301` e `app/core/tests/test_medida_turno_do_par.py:140`, `:230`, `:284`.
+
+## Testes existentes para a próxima lista [nao verificado]
+
+**19 testes avulsos identificados por leitura**, com previsto alimentado e sem dia explicitamente informado. A ocorrência de falhas nas respectivas asserções permanece [nao verificado]. [nao verificado]
+
+Nos testes abaixo, deve-se informar `dia_jornada=DIA` ou o `dia` da fixture ao chamar `calcular_periodo`. [nao verificado]
+
+| Arquivo em `app/ponto/tests/` | Testes e linhas | [nao verificado]
+|---|---|
+| `test_entrada_antes_do_marco.py` | `test_duas_pontas_trabalhadas_e_base_de_marco_a_marco`:41; `test_23h_05h_desconto_zero`:82; `test_entrada_nao_abre_portao_da_pausa`:95; `test_pausa_batida_que_cruza_marco_de_entrada`:106; `test_guardas_da_janela`:117; `test_par_inteiro_antes_do_marco_conserva_teto`:162; `test_split_da_he_conserva_a_base`:171 |
+| `test_ramo2b_c2_base_da_he.py` | `test_RED_12x36_e_comercial_trabalham_o_bruto_e_medem_a_base_no_marco`:437; `test_RED_pausa_que_cruza_o_marco_abate_so_a_parte_da_base`:509; `test_RED_pausa_que_cruza_o_marco_com_previsto_zero_preserva_a_base_bruta`:524; `test_a_pausa_que_comeca_ou_termina_no_marco_fica_do_lado_certo`:535 |
+| `test_ramo2b_c2h_saida.py` | `test_grade_de_pausas_dentro_do_par`:139; `test_pausa_colada_na_entrada_efetiva_e_a_mesma_do_motor`:247; `test_segmentos_descontam_a_pausa_colada_na_entrada_efetiva`:266 |
+| `test_ramo2b_c2u_escopo.py` | `test_intermitente_para_no_marco`:31; `test_releitura_e_alimentacao_seguem_desconto_do_motor`:38 |
+| `test_ramo2b_c2l_red_motor.py` | `test_he_noturna_termina_no_fim_da_base`:162 |
+| `test_ramo2b_c2t_motor.py` | `test_plantao_trabalhado_noturno_e_base_param_no_marco`:14 |
+| `test_ramo2b_motor_reds.py` | `test_intermitente_mantem_o_recorte_no_marco`:69 |
+
+**Quatro testes adicionais** alimentam o memo e chamam diretamente o leitor com `datetime`. Devem informar um `date`. [nao verificado]
+
+- `test_RED_col638_mudar_a_flag_NAO_move_o_minimo_do_intervalo` — `app/ponto/tests/test_e3_completa_o_marco_manda.py:179`.
+- `test_v3_o_PISO_vem_do_JUIZ_por_dia_e_NUNCA_de_minutos_jornada` — `app/ponto/tests/test_e3_metade_intervalo_cadastrado.py:70`.
+- `test_MORDE_o_PerfilApuracao_vence_ate_o_piso` — `app/ponto/tests/test_e3_metade_intervalo_cadastrado.py:107`.
+- `test_RED_o_CADASTRO_pode_dar_MAIS_que_a_lei_NUNCA_MENOS` — `app/ponto/tests/test_e3_metade_intervalo_cadastrado.py:117`.
+
+Há ainda um teste que chama o leitor com instante, mas com memo vazio. `test_MORDE_o_dia_sem_previsto_usa_o_FATO_e_CONTA`, `app/ponto/tests/test_e3_metade_intervalo_cadastrado.py:93`.
+
+### Dois achados adicionais
+
+- A guarda de hash da classe `MotorTurnoPartido` precisa ser ajustada à mudança autorizada. O hash da BASE coincide com o registrado. O hash do candidato é `3c38a80def9579e6a18696ec7ad2a29eaee33ec749c9cc7b79bf3608ca3ee512`. `app/ponto/tests/test_ramo2b_c2u_escopo.py:72-79`
+- Uma guarda da herança usa um dublê que distingue jornadas pela igualdade com o instante da entrada da cauda. Precisa rever o dublê e sua expectativa pela lei do dia da jornada. `app/ponto/tests/test_ramo2_heranca_vao.py:490-501`
+
+## Entrega
+
+Os quatro arquivos autorizados estão na cópia, sem commit. A análise sintática dos quatro arquivos e `git diff --check` passaram. [nao verificado]
+
+- RED, GREEN, mutantes, suíte e verificação opus [nao verificado]. [nao verificado]
+- A medida conjunta da frota permanece [nao verificado]. Os anexos x_1, x_2 e x_4 fornecem a referência anterior de zero pessoas e zero minutos.
+- Próximo passo do Code: certificar os nove casos e tratar os testes existentes listados em uma volta autorizada. [nao verificado]
 
 ## 28/12 18:51 · sessao 58c4af8744f6 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
 
@@ -895,35 +1022,4 @@ print('FIM')
 
 **Pendência da sessão:** RED na BASE, mutantes, H1–H17, suíte e DIFF financeiro na sombra [nao verificado]. Nenhum commit realizado. [nao verificado]
 
-## 28/12 18:08 · sessao 2e2b467fb31e · CENTRAL-DE-ACAO-LISTA-F4 · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 8 | proximo: abrir construtor na vez do aval | onde: app/chamados/services/resolver_lavrado.py:30
-
-**DIVERGENCIA**
-
-Nenhuma encontrada. Escopo, teto, ordem e rito respeitam os cortes e as leis vigentes. (x_1_aval.txt:11-14; CLAUDE.md:175-178; app/docs/CORTES.md:921,3120-3126)
-
-**OBSERVACAO**
-
-1. Crédito — `particionar_verbos` consulta o universo vivo para decidir quem recebe a pergunta. Destino vivo prevalece sobre o chamado pai, inclusive entre pessoas diferentes. `_alcances` percorre ambos os vínculos até estabilizar. Cobre essa dependência. (app/chamados/services/verbos.py:30-46; app/chamados/services/raiox.py:178-186; app/chamados/services/lista_resolver_lavrada.py:104-135)
-
-2. Âncora — a resposta e a pergunta exibida seguem o destino ou o chamado pai. `_alcances` cobre ambos e os vínculos guardados na projeção. (app/chamados/services/fio.py:98-118; app/chamados/services/resolver.py:231-254; app/chamados/services/lista_resolver_lavrada.py:115-135)
-
-3. Transferência — o alcance reúne o dono atual do chamado e o dono registrado na lista anterior. Existe teste envolvendo três pessoas e destino encerrado. Incluir também destino vivo de outra pessoa na prova. (app/chamados/services/lista_resolver_lavrada.py:107-134; app/chamados/tests/test_resolver_lavrado.py:746-761)
-
-4. Deduplicação — o crédito usa conjuntos de IDs, e a montagem produz uma linha por chamado. O encerramento por duplicata é lido do estado da pergunta. Nenhuma dependência adicional entre pessoas foi encontrada nessa etapa. (app/chamados/services/raiox.py:178-186; app/chamados/services/resolver.py:56-61; app/chamados/models.py:4243-4288)
-
-5. Fonte comum — tela `_reconciliar` → `fonte_lista_resolver` → `montar_casos`. Comando `handle` → `lavrar_lista_resolver` → a mesma fonte. O parâmetro desligado por padrão protege a reconstrução integral e individual. O teste exigido verifica expressamente a partição global. (app/chamados/services/resolver_lavrado.py:30-46; app/chamados/services/lista_resolver_lavrada.py:138-144,443-455; app/chamados/management/commands/reconstruir_lista_resolver.py:73; app/chamados/tests/test_lista_resolver_lavrada.py:275-283)
-
-6. HE — evitar tanto `pendentes_na_central` quanto a montagem descartada de `casos_de_he`. Preservar `_he_atual` e conferir a permissão de visualização. (app/chamados/services/lista_resolver_lavrada.py:140-144; app/chamados/services/resolver.py:152; app/chamados/services/resolver_lavrado.py:48-56)
-
-7. Prova — explicitar a comparação do alcance inteiro de cada lote e a saída dos cinco casos decididos, inclusive depois da troca de motivo. São condições literais do aval. (x_1_aval.txt:4,8,14)
-
-8. Rito — por estar empilhada sobre o conserto do relógio, fazer a dupla checagem de import tardio. Preservar também o `cmp` da árvore certificada e a linha LEI-AKITA no commit. (app/docs/CORTES.md:2386; .claude/skills/raias-e-pouso/SKILL.md:41-42; CLAUDE.md:62-69)
-
-**NAO VERIFICADO**
-
-- Presença do commit 012abac2f na árvore candidata, estado atual do comboio, vagas e volta do relógio em produção. [nao verificado]
-- Igualdade efetiva na sombra, tempos dos cliques, aprovação dos testes e cumprimento dos portões de pouso. [nao verificado] [nao verificado]
-
-_8091 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8092 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
