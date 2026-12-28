@@ -1,7 +1,360 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 21:13** · publicado em **27/12/2026 21:17** (UTC-3)
+> Ultima resposta processada: **27/12/2026 21:20** · publicado em **27/12/2026 21:22** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 21:20 · sessao cc780b4daca1 · ESMERIL-DA-FABRICA · construtor · origem=Code
+
+RESUMO: achado | proximo: Code conferir RED-CERTO e executar os portoes da VM | onde: bin/acorda.py:554
+
+## Entrega
+
+As sete curas e a fila 1 foram implementadas na cópia autorizada.
+
+| Caso | Sítio da cura |
+|---|---|
+| B19 — reconciliação do registro e fotografia da espera | `bin/acorda.py:554`, `bin/rc_sem_colher.py:1028` |
+| B20 — confirmação do GO | `bin/acorda.py:628` |
+| B21/B18 — isolamento do registro ilegível e colheita V6 | `bin/acorda.py:510`, `bin/colher_rc.py:110` |
+| B22 — nova autorização sobre resultado histórico | `bin/rc_sem_colher.py:481` |
+| B23 — recusa 71 após GO revogado | `bin/acorda.py:463` |
+| B24 — recuperação finita do executor | `bin/acorda.py:583` |
+| B25 — continuidade da lease até término da unidade | `bin/acorda.py:444` |
+| Fila 1 — prazos dos ensaios | `bin/tests/test_acorda.sh:1305,1359,1419,1426` |
+
+[Diff completo](/tmp/tmp.ABG7XlpzUg/orq.diff)
+
+### Contagem
+
+| Arquivo | Linhas acrescentadas | Linhas retiradas |
+|---|---:|---:|
+| bin/acorda.py | 111 | 66 |
+| bin/rc_sem_colher.py | 95 | 51 |
+| bin/colher_rc.py | 10 | 4 |
+| bin/tests/test_acorda.sh | 253 | 13 |
+| bin/tests/test_colher_rc.sh | 8 | 0 |
+| bin/tests/test_rc_sem_colher.sh | 2 | 2 |
+| **Código** | **216 / 250** | **121** |
+| **Testes** | **263 / 270** | **15** | [nao verificado]
+
+Contagem registrada em [orq-numstat.txt](/tmp/tmp.ABG7XlpzUg/orq-numstat.txt:1).
+
+## RED sobre a BASE
+
+| Caso | Falha observada |
+|---|---|
+| B18 | Registro ilegível cala legado independente e antecedente |
+| B19 | Fechamento perdido durante a reconciliação |
+| B19_espera | Fotografia permite escritor entre trilha e recibo |
+| B20 | PID publicado vira GO incerto | [nao verificado]
+| B21 | Registro ilegível cala listas independentes |
+| B22 | Verde histórico impede plano novo | [nao verificado]
+| B23 | GO revogado sem RC 71 |
+| B24 | ERRO persistente sem diagnóstico |
+| B25 | Lease solta com unidade viva |
+
+Os nove ensaios retornaram rc 1 sobre a BASE. [Registro dos REDs](/tmp/tmp.ABG7XlpzUg/red-base-final.log:1).
+
+## GREEN local
+
+| Ensaio | Resultado |
+|---|---|
+| `test_acorda.sh --volta` | 29/29, rc 0, 14 s |
+| `test_rc_sem_colher.sh --volta` | 9/9, rc 0 |
+| `test_colher_rc.sh` | 23/23, rc 0 |
+| Mutantes novos e reancorados | 18/18 deram RED |
+
+Evidências em [ACORDA](/tmp/tmp.ABG7XlpzUg/green-acorda-volta.log:1), [juiz](/tmp/tmp.ABG7XlpzUg/green-juiz.log:1), [colheita](/tmp/tmp.ABG7XlpzUg/green-colher.log:1) e [mutantes](/tmp/tmp.ABG7XlpzUg/orq-mutantes.log:1).
+
+**Pendências de conferência**
+
+- C15 passou. O selo retornou rc 1 na conferência posterior do barramento systemd, indisponível no ambiente. [Saída](/tmp/tmp.ABG7XlpzUg/green-c15.log:1). [nao verificado]
+- Os selos legados completos da ACORDA e do juiz criam commits nas fixtures, ação vedada nesta chamada. `bin/tests/test_acorda.sh:69`, `bin/tests/test_rc_sem_colher.sh:113`.
+- Prova da cura da lease com systemd real, selos completos na VM, certificação RED-CERTO pelo Code, inteira, bateria, verificador, APROVA-DIFF e semana [nao verificado].
+
+## Defeitos a plantar
+
+Dez defeitos anteriores reancorados, sete novos e um complemento específico para a fotografia da espera. Cada trecho `antes` ocorre uma única vez no código curado. Os 18 mutantes foram exercitados isoladamente. [JSON completo](/tmp/tmp.ABG7XlpzUg/orq-mutantes.json:1) · [Resultados](/tmp/tmp.ABG7XlpzUg/orq-mutantes.log:1).
+
+```json
+[
+  {
+    "n": 2,
+    "arquivo": "bin/acorda.py",
+    "linha": 544,
+    "antes": "                reserva = dict(dados, passo='orq-' + uuid.uuid4().hex)\n                _duravel(trilha, reserva)\n                reservas[identidade] = reserva",
+    "depois": "                reserva = dict(dados, passo='orq-' + uuid.uuid4().hex)\n                reservas[identidade] = reserva",
+    "caso": "B02",
+    "selo": "test_acorda.sh",
+    "regra": "Reserva persistida antes de GO."
+  },
+  {
+    "n": 3,
+    "arquivo": "bin/acorda.py",
+    "linha": 554,
+    "antes": "        if estado in ('reservada', 'aberta') or fato == 'tentativa vinculada ausente':\n            if estado == 'aberta' and reserva.get('tentativa') != fato['tentativa']:",
+    "depois": "        if estado in ('reservada', 'aberta') or fato == 'tentativa vinculada ausente':\n            if estado == 'aberta':\n                from datetime import datetime\n                idade = time.time() - datetime.fromisoformat(fato['hora']).timestamp()\n                if idade > 180 and em_plano and not pausada:\n                    _duravel(trilha, dict(declaradas[identidade], passo='orq-' + uuid.uuid4().hex))\n                    continue\n            if estado == 'aberta' and reserva.get('tentativa') != fato['tentativa']:",
+    "caso": "B03",
+    "selo": "test_acorda.sh",
+    "regra": "Preservar a identidade apos 180 segundos."
+  },
+  {
+    "n": 4,
+    "arquivo": "bin/acorda.py",
+    "linha": 558,
+    "antes": "            if _ocupada(raiz, reserva, 'lancador') or _ocupada(raiz, reserva, 'abertura'):",
+    "depois": "            if _ocupada(raiz, reserva, 'abertura'):",
+    "caso": "B02",
+    "selo": "test_acorda.sh",
+    "regra": "Excluir o lancador atrasado."
+  },
+  {
+    "n": 8,
+    "arquivo": "bin/acorda.py",
+    "linha": 564,
+    "antes": "                if _unidade_viva(raiz, fato['tentativa']) is not False:\n                    continue",
+    "depois": "                if _unidade_viva(raiz, fato['tentativa']) is not False:\n                    if em_plano and not pausada:\n                        _duravel(trilha, dict(declaradas[identidade], passo='orq-' + uuid.uuid4().hex))\n                    continue",
+    "caso": "B05",
+    "selo": "test_acorda.sh",
+    "regra": "Unidade viva conserva o passo."
+  },
+  {
+    "n": 10,
+    "arquivo": "bin/acorda.py",
+    "linha": 298,
+    "antes": "        except (ValueError, TypeError, KeyError, AttributeError):\n            return {}, f'registro: linha {numero} ilegivel'",
+    "depois": "        except (ValueError, TypeError, KeyError, AttributeError):\n            continue",
+    "caso": "B18",
+    "selo": "test_acorda.sh",
+    "regra": "Integridade global do registro."
+  },
+  {
+    "n": 12,
+    "arquivo": "bin/acorda.py",
+    "linha": 441,
+    "antes": "            if resposta.startswith('PID '):\n                fim = sai.readline().decode()  # RC da porta, a verdade vem do registro",
+    "depois": "            if resposta.startswith('PID '):\n                pai = os.getppid()\n                if pai == 1:\n                    return\n                try:\n                    pfd = os.pidfd_open(pai)\n                except ProcessLookupError:\n                    return\n                try:\n                    if pfd in select.select([sai, pfd], [], [], reserva['teto'] + 65)[0]:\n                        return\n                finally:\n                    os.close(pfd)\n                fim = sai.readline().decode()  # RC da porta, a verdade vem do registro",
+    "caso": "B03_lease",
+    "selo": "test_acorda.sh",
+    "regra": "Lease apos morte da ACORDA."
+  },
+  {
+    "n": 13,
+    "arquivo": "bin/acorda.py",
+    "linha": 604,
+    "antes": "            _divergencia(raiz, trilha, reserva, f'sem fim {fato[\"tentativa\"]} {fato[\"evidencia\"]}: {_pista(raiz, reserva)}')",
+    "depois": "            _divergencia(raiz, trilha, reserva, f'sem fim {fato[\"tentativa\"]} {fato[\"evidencia\"]}')",
+    "caso": "B08",
+    "selo": "test_acorda.sh",
+    "regra": "Consultar o pedido remoto comprovado."
+  },
+  {
+    "n": 14,
+    "arquivo": "bin/acorda.py",
+    "linha": 599,
+    "antes": "                with _admissao(raiz, raiz/reserva['lanca'], env, filhos) as titular:\n                    if titular is not None:\n                        _despacha_volta(titular, raiz, reserva, filhos, trava_global)",
+    "depois": "                with _admissao(raiz, raiz/reserva['lanca'], env, filhos) as titular:\n                    _despacha_volta(titular, raiz, reserva, filhos, trava_global)",
+    "caso": "B09",
+    "selo": "test_acorda.sh",
+    "regra": "Despacho condicionado a admissao."
+  },
+  {
+    "n": 16,
+    "arquivo": "bin/acorda.py",
+    "linha": 637,
+    "antes": "        if 'sucessor' not in reserva:\n            if os.path.lexists((raiz/reserva['depois'][1]).with_name('r.rc')):",
+    "depois": "        if reserva.get('sucessor') != 'GO':\n            if os.path.lexists((raiz/reserva['depois'][1]).with_name('r.rc')):",
+    "caso": "B11",
+    "selo": "test_acorda.sh",
+    "regra": "Consumo unico apos LANCADO."
+  },
+  {
+    "n": 18,
+    "arquivo": "bin/rc_sem_colher.py",
+    "linha": 540,
+    "antes": "        return _zero(rc_txt) and (self.consumiu(\n            caminho, mtime, plano_publicado=self.plano_do(caminho), rc_txt=rc_txt,\n        ) or self.vai_consumir(caminho, rc_txt))",
+    "depois": "        if (Path(caminho).name == 'r.rc' and not _zero(rc_txt)\n                and str(Path(os.path.relpath(caminho, self.raiz)).with_name('lanca.sh')) in self.reservas_volta):\n            return True\n        return _zero(rc_txt) and (self.consumiu(\n            caminho, mtime, plano_publicado=self.plano_do(caminho), rc_txt=rc_txt,\n        ) or self.vai_consumir(caminho, rc_txt))",
+    "caso": "B14_espera",
+    "selo": "test_rc_sem_colher.sh",
+    "regra": "Vermelho registrado acorda a sessao."
+  },
+  {
+    "n": 21,
+    "arquivo": "bin/acorda.py",
+    "linha": 560,
+    "antes": "            # A ausencia so vale depois de excluir os escritores e, se aberta, a unidade.\n            eventos, erro = _registro_voltas(raiz)\n            estado, fato = _estado_volta(raiz, reserva, eventos)",
+    "depois": "            # A ausencia so vale depois de excluir os escritores e, se aberta, a unidade.",
+    "caso": "B19",
+    "selo": "test_acorda.sh",
+    "regra": "Reler registro apos excluir escritores."
+  },
+  {
+    "n": 22,
+    "arquivo": "bin/acorda.py",
+    "linha": 628,
+    "antes": "            ocupado = _ocupada(raiz, reserva, 'sucessor')\n            if go.is_file() and re.match(r'^PID [0-9]+\\n', go.read_text()):",
+    "depois": "            confirmado = go.is_file() and re.match(r'^PID [0-9]+\\n', go.read_text())\n            ocupado = _ocupada(raiz, reserva, 'sucessor')\n            if confirmado:",
+    "caso": "B20",
+    "selo": "test_acorda.sh",
+    "regra": "Confirmar GO na foto posterior a exclusao."
+  },
+  {
+    "n": 23,
+    "arquivo": "bin/rc_sem_colher.py",
+    "linha": 1051,
+    "antes": "    vivas = list(_obras_vivas(raiz, agora, ac))  # a UNICA passagem por logs/: as quatro listas leem esta foto",
+    "depois": "    if ac.registro_voltas[1]:\n        return 0\n    vivas = list(_obras_vivas(raiz, agora, ac))  # a UNICA passagem por logs/: as quatro listas leem esta foto",
+    "caso": "B21",
+    "selo": "test_rc_sem_colher.sh",
+    "regra": "Erro do registro nao cala listas independentes."
+  },
+  {
+    "n": 24,
+    "arquivo": "bin/rc_sem_colher.py",
+    "linha": 510,
+    "antes": "            if reserva.get('sucessor') != 'LANCADO' and self._volta_consumiu(reserva, rc_txt):\n                return True\n            if reserva.get('sucessor') == 'GO':\n                return False",
+    "depois": "            return reserva.get('sucessor') != 'LANCADO' and self._volta_consumiu(reserva, rc_txt)",
+    "caso": "B22",
+    "selo": "test_colher_rc.sh",
+    "regra": "Resultado historico valido permite novo plano."
+  },
+  {
+    "n": 25,
+    "arquivo": "bin/acorda.py",
+    "linha": 471,
+    "antes": "                return 71\n            eventos, erro = _registro_voltas(raiz)",
+    "depois": "                return 0\n            eventos, erro = _registro_voltas(raiz)",
+    "caso": "B23",
+    "selo": "test_acorda.sh",
+    "regra": "Revogacao apos GO retorna 71."
+  },
+  {
+    "n": 26,
+    "arquivo": "bin/acorda.py",
+    "linha": 583,
+    "antes": "                if 'primeiro_erro' not in reserva:",
+    "depois": "                if True:",
+    "caso": "B24",
+    "selo": "test_acorda.sh",
+    "regra": "Janela de ERRO nao se renova."
+  },
+  {
+    "n": 27,
+    "arquivo": "bin/acorda.py",
+    "linha": 444,
+    "antes": "                if nome == 'lancador':\n                    while True:\n                        eventos, erro = _registro_voltas(raiz)\n                        estado, fato = _estado_volta(raiz, reserva, eventos)\n                        if not erro and (estado == 'reservada' or\n                                estado in ('aberta', 'fechada') and _unidade_viva(raiz, fato['tentativa']) is False):\n                            break\n                        time.sleep(.2)\n",
+    "depois": "",
+    "caso": "B25",
+    "selo": "test_acorda.sh",
+    "regra": "Lease ate prova terminal da unidade."
+  },
+  {
+    "n": 28,
+    "arquivo": "bin/rc_sem_colher.py",
+    "linha": 1032,
+    "antes": "                fcntl.flock(arquivo, fcntl.LOCK_SH)\n                return _julga(raiz, relato, min_idade, resumo)",
+    "depois": "                return _julga(raiz, relato, min_idade, resumo)",
+    "caso": "B19_espera",
+    "selo": "test_rc_sem_colher.sh",
+    "regra": "Fotografia da espera exclui escritor."
+  }
+]
+```
+
+A certificação permanece com o Code e o opus verificador, conforme `.claude/skills/codex-e-agentes/SKILL.md:22-23`.
+
+## 27/12 21:19 · sessao deb02556b7f3 · CENTRAL-DE-ACAO-LISTA-F4 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar os REDs, conferir os mutantes e fechar os saldos de cobertura | onde: app/chamados/tests/test_avisos_resolver.py:204
+
+Construção entregue na cópia autorizada, sobre a BASE `d623bbf8206eae8fb66de9d105f1a175b8fc5df7`.
+
+## Decisões
+
+- **D-5:** marcador `X-Resolver` nos POSTs comuns e HTMX, com delimitação pelas rotas existentes. `app/templates/chamados/partials/_js_resolver.html:529,757` e `app/chamados/services/lista_resolver_lavrada.py:291`
+- **D-5a:** emissão síncrona pelos sinais dos escritores efetivos, utilizando o produtor do B1. `app/chamados/signals.py:423`
+- **D-5b:** emissão da HE dentro de cada atomic existente, conferindo o resultado da porta. `app/chamados/services/resolver_he.py:118,134,168`
+- **D-5c:** alcance dos dois participantes da troca e do desfazer pela trilha da permuta. `app/chamados/signals.py:478–486`
+- **D-5d:** alcance dos colaboradores vinculados ao template alterado. `app/chamados/services/limbo_folgas.py:90–102`
+- **D-5e:** fotografia E4B inclui os avisos e exige correspondência com o alcance efetivo do fato. `app/chamados/services/foto_e4b.py:155–178,329–339`
+- **D-22:** invalidação do controle com `nowait=True`. Na falha dos três sinais, o B3 recebe `request.session['resolver_leitura_viva']`, contendo os identificadores afetados e seus instantes, registrados após o commit. `app/chamados/services/lista_resolver_lavrada.py:307–326`
+- **D-23:** saída antecipada dos receivers fora do contexto Resolver. Provas de contagem SQL escritas, execução [nao verificado]. `app/chamados/signals.py:425,480` e `app/chamados/tests/test_avisos_resolver.py:222–263`
+- **D-24:** conferência estática dos imports A16 nos arquivos alterados passou. `app/core/tests/test_contract_direcao_a16.py:68–110`
+- **D-25:** nenhuma alteração em `ponto/` ou `folha/`. A completude experimental das fronteiras externas permanece [nao verificado].
+
+## REDs
+
+As falhas na BASE abaixo são previstas pela leitura. Execução e morte dos mutantes [nao verificado].
+
+| RED | Asserção que deve cair na BASE | Teste | [nao verificado]
+|---|---|---|
+| 17 | Aviso 12 pendente dentro do atomic da validação | `app/chamados/tests/test_avisos_resolver.py:106` |
+| 18 | Aviso 12 da pergunta recusada | `app/chamados/tests/test_resolver_decide.py:273–274` |
+| 19 | Aviso somente após confirmação da data ou correção | `app/chamados/tests/test_resolver_decide.py:284–306` |
+| 20 | Alcance após aceitar, advertir e retratar GPS | `app/chamados/tests/test_resolver_decide.py:87,112,135` |
+| 21 | Aviso da exceção aprovada e ausência dele no rollback | `app/chamados/tests/test_resolver_decide.py:464,473` |
+| 22 | Aviso 6 ao encerrar, zero aviso na nota pura | `app/chamados/tests/test_resolver_decide.py:215,221` |
+| 23 | Dois UUIDs próprios na decisão e reautorização HE | `app/chamados/tests/test_resolver_decide.py:761` |
+| 24 | Primeiro dia conserva fato e aviso após falha do segundo | `app/chamados/tests/test_avisos_resolver.py:180` |
+| 25 | Aviso 33 da proposta recusada | `app/chamados/tests/test_resolver_decide.py:1211` |
+| 26 | Avisos dos irmãos aprovados e rollback do conjunto | `app/chamados/tests/test_resolver_decide.py:892,898` |
+| 27 | Alcance das duas pessoas vinculadas ao template | `app/chamados/tests/test_resolver_decide.py:1092` |
+| 28 | Avisos 36 da régua e 21 da realocação | `app/chamados/tests/test_resolver_decide.py:1108,1149` |
+| 29 | Primeiro dia do lote conserva ausência e aviso | `app/chamados/tests/test_avisos_resolver.py:362` |
+| 30 | Avisos da devolução de horário e das justificativas | `app/chamados/tests/test_resolver_decide.py:308,1069` |
+| 31 | Novos UUIDs no flip, retratação e desfazer | `app/chamados/tests/test_avisos_resolver.py:204` |
+| 32 | Ida e volta alcançam ambos, rollback elimina avisos e arquivos | `app/chamados/tests/test_avisos_resolver.py:321,336` |
+| 33 | Decisão confirmada com publicação ocupada, avisos pendentes e falhas | `app/chamados/tests/test_avisos_resolver.py:131,170` |
+| 34 | Zero aviso externo e emissão no controle positivo Resolver | `app/chamados/tests/test_resolver_decide.py:173` |
+| 35 | Mesmo número de consultas com os receivers conectados e desconectados | `app/chamados/tests/test_avisos_resolver.py:222` |
+| 36 | Aviso permitido na foto e alcance de terceiro recusado | `app/chamados/tests/test_e4b_c4v7_memoria.py:502` |
+
+## Defeitos para plantar
+
+| RED | Trecho vigente → mutante |
+|---|---|
+| 17 | `if campos & {'validada_em', 'data_conferida_em'}:` → `if campos & {'data_conferida_em'}:` |
+| 18 | `if n and (origem := requisicao_resolver()) is not None:` → `if False:` |
+| 19 | Em `conferir_data_do_fato`, emitir antes de `if not just:`, inclusive sem justificativa. |
+| 20 | `ato = _Ato.RETRATAR_BATIDA if 'retratada_em' in campos else _Ato.REGISTRAR_BATIDA` → retornar quando `retratada_em` estiver nos campos. |
+| 21 | Inserir emissão antes de `limpeza_fotos = ExitStack()` na decisão de exceção. |
+| 22 | Em `processar_post_fio`, emitir ato 6 após `_anotar()` mesmo quando só houve resposta livre. |
+| 23 | `if not resultado['no_op'] and (origem := requisicao_resolver()) is not None:` → condicionar também a `resultado['criada']`. |
+| 24 | Envolver o laço `for dia, visto in dias:` em atomic exterior. |
+| 25 | `_Ato.RECUSAR_PROPOSTA if instance.estado == sender.RECUSADA else _Ato.ALTERAR_VINCULO` → `_Ato.TRANSICIONAR_CHAMADO`. |
+| 26 | Transferir a emissão do receiver de ausência para depois do retorno da view. |
+| 27 | `for cid in ids:` → `for cid in [chamado.colaborador_id]:` |
+| 28 | Suprimir `avisar_ato_resolver(origem, AvisoResolver.TipoAto.REGUA_CONFIANCA, _ec.colaborador_id)`. |
+| 29 | Envolver o laço de dias de `veredito_celula_view` em atomic exterior. |
+| 30 | Suprimir a emissão explícita após `reabrir_para_correcao`. |
+| 31 | Na chamada de `emitir_aviso_resolver`, acrescentar `chave_evento=UUID(int=colaborador_id)`. |
+| 32 | `for cid in sorted({lado['colaborador_id'] for lado in dados['celulas'].values()}):` → emitir somente para a pessoa do endereço. |
+| 33 | Exigir controle completo antes da emissão, reutilizar UUID por pessoa, propagar a falha do produtor ou substituir `nowait=True` por `nowait=False`. |
+| 34 | `request = requisicao_resolver()` → `request = REQUISICAO_DA_TRILHA.get()`. |
+| 35 | `if request is None or raw:` → `if raw or (request is None and sender._meta.model_name != 'batida'):` |
+| 36 | `if not linha['aviso_do_colaborador']:` → `if False:` |
+
+Sítios dos mutantes em `app/chamados/signals.py:423–486`, `app/chamados/services/validacao.py:1090–1094,1125–1187`, `app/chamados/services/resolver_he.py:118–168`, `app/chamados/services/limbo_folgas.py:99–102`, `app/chamados/views.py:475–484`, `app/chamados/services/lista_resolver_lavrada.py:307–326` e `app/chamados/services/foto_e4b.py:155–178`. Os mutantes de fronteira adicionalmente referenciam `app/chamados/views_resolver.py:406–420`, `app/chamados/services/fio.py:1140–1169` e `app/ponto/views.py:3627–3685`.
+
+## Apetite
+
+| Categoria | Linhas que entram | Teto |
+|---|---:|---:|
+| Produção | 230 | 300 |
+| Testes | 420 | 420 | [nao verificado]
+
+Contagem por `git diff --numstat`. AST dos Python alterados e `git diff --check` passaram.
+
+## Saldos
+
+- RED 25 ainda precisa da prova específica de que recusar uma proposta sobre chamado vivo conserva seus fatos.
+- RED 30 ainda precisa exercitar individualmente os demais ramos de horário pelo calendário.
+- RED 31 ainda precisa completar os cinco estados da matriz.
+- RED 36 possui prova da fotografia e da cerca em memória. Falta exercitar o rollback promovido pelo comando E4B para aviso de terceiro.
+
+Esses saldos, os REDs executados, a concorrência PostgreSQL, os números efetivos de consultas e a suíte inteira permanecem [nao verificado]. [nao verificado]
+
+**LEI-AKITA:** origem=app/chamados/views_resolver.py:393, testemunha=app/chamados/signals.py:423 e app/ponto/portas/celula.py:1380, RED=17–36 acima, quem-mais-le=app/chamados/services/lista_resolver_lavrada.py:329, juizes novos=0, padrao=Single Source of Truth.
 
 ## 27/12 21:13 · sessao 119056a7f945 · FOLHA-GESTAO-ETAPA-3 · leitura · origem=Code
 
@@ -1606,37 +1959,4 @@ O volume de código excede a estimativa inicial do dossiê, mas o aval fixa expr
 
 Resultado desses portões e comportamento observado em produção [nao verificado].
 
-## 27/12 20:51 · sessao 9f664b9cecb0 · - · - · origem=Ronald (tmux)
-
-**Resumo da lei e dos contratos**
-
-- O corte vigente autoriza a chave imediatamente, sem migration, e mantém o teto de uma volta. A autorização, a mão única, a precedência e a entrega constam de `app/docs/CORTES.md:2871,2879-2882`.
-- `tem_acao(user)` sem argumentos já distingue o superusuário autenticado e ativo. Para conta comum, o conjunto de ações fica vazio e a resposta é falsa. `acao_required()` reutiliza essa avaliação e a recusa existente. É possível preservar integralmente as 33 respostas sem criar outro juiz. `app/colaboradores/mixins.py:315-341`.
-- O mapa reconhece `tem_acao` como autoridade de permissão de tela. A declaração formal da autoridade existente obedece ao rito JUIZ ANTES DO SÍTIO, com a intervenção da sessão prevista na PARADA 5. `app/docs/JUIZES.md:56`, `.claude/skills/paradas-e-avais/SKILL.md:40-44,62-63`, `bin/tests/test_juiz_novo_tem_corte.sh:24-44`.
-- Usar o escritor existente para credenciais e a mesma pergunta de autorização nas portas e no contexto das telas. O selo de credenciais já detecta escritas fora do chokepoint e funções públicas sem trilha. Estendê-lo às novas exigências. `app/core/tests/test_bug116_credencial_deixa_trilha.py:157-215`.
-- No Django Admin, aproveitar o molde de recusa de add/change/delete e readonly derivado do modelo, com a condição do superusuário aplicada especificamente a usuários e grupos. O selo existente demonstra como detectar uma classe registrada sem proteção. `app/core/admin.py:43-75`, `app/core/tests/test_admin_so_leitura.py:83-156`.
-- A documentação da entrega deve conter fonte, unidade, universo, exclusões, escala, escritores, leitores, RED, padrão e conflitos de arquivos. `.claude/skills/fila-e-dossie/SKILL.md:32-35`. Padrão existente `fonte unica`, `app/docs/GLOSSARIO.md:11`.
-- Preservar o trabalho da fatia 1, da Gestão de campo F2 e da Central F4, respectivamente `app/docs/CORTES.md:2841,2632-2645,2843-2852`. O uso atual de `tem_acao` sem argumentos permite evitar modificações em `mixins.py` e `app/escala/`. A Gestão de campo mantém `gerir_usuarios` em `app/core/views_painel_campo.py:86,153,168`, e a ligação de conta preserva a recusa relativa aos postos em `app/colaboradores/services/estrutura.py:435-450`.
-
-**Prova após o pouso** [nao verificado]
-
-Executar em leitura, sobre as mesmas contas ativas da equipe aglutinadas pelo seletor `app/core/views_usuarios.py:98`, com identificação interna estável e pseudônimos na publicação. Chamar individualmente `tem_acao(user, acao)` para as 33 ações. Havendo as 27 contas informadas pelo aval, serão 891 respostas em cada fotografia. Conferir igualdade do universo, do catálogo e dos booleanos, além de publicar o total de divergências, esperado zero. `app/colaboradores/mixins.py:315-325`, migrations `0034:8-16`, `0035:6-12`, `0036:9`, `0037:6-10`, `0038:6-14`, `0055:21` e `0058:9`. Dado efetivo e resultado depois do pouso [nao verificado].
-
-**Perguntas de lei: 0.** O corte específico posterior já estabelece as permissões de escrita, a preservação das leituras, a ausência de novo juiz e os limites temporais. `app/docs/CORTES.md:2871,2880-2882`. A antiga RBAC-ESCRITA-POR-PAPEL foi encerrada sem alteração. `app/docs/BACKLOG.md:2005`.
-
-## 27/12 20:51 · sessao ec70d050e2dd · - · - · origem=Ronald (tmux)
-
-Censo de Core entregue ao agente principal, com portas, UI, comandos, testes afetados e selos. [nao verificado]
-
-Achados adicionais relevantes:
-
-- O decorador `superuser_required` já existe em `app/tenants/views.py:21`.
-- `setup_grupos` concede `admin_ti` a todos os usuários staff sem verificar um autor (`app/core/management/commands/setup_grupos.py:8-17`).
-- `suporte_hasner --instalar` cria setor e vincula usuário sem verificar superusuário (`app/pautas/management/commands/suporte_hasner.py:69-94`).
-- `health_crawl` cria sessões autenticadas diretamente e seleciona contas por grupos (`app/core/management/commands/health_crawl.py:77-103`). É chamado pelo cron (`app/config/crons.py:461`).
-- O contrato das portas exclui explicitamente API e Django Admin (`app/core/tests/test_contract_portas.py:32-43`). O contrato de credenciais cobre apenas parte das escritas que a chave deve alcançar (`app/core/tests/test_bug116_credencial_deixa_trilha.py:156-213`).
-- A ligação de uma pessoa a uma conta é gravada pelo escritor estrutural, que aceita contas superusuárias elegíveis e preserva a troca atômica e a recusa quando ainda há postos (`app/colaboradores/services/estrutura.py:325-332,396-451`).
-
-Nenhum arquivo alterado. [nao verificado] quanto ao estado de produção.
-
-_7658 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7660 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
