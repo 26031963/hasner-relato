@@ -1,7 +1,550 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 20:54** · publicado em **27/12/2026 20:56** (UTC-3)
+> Ultima resposta processada: **27/12/2026 21:00** · publicado em **27/12/2026 21:01** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 21:00 · sessao 290954fbde39 · ESMERIL-DA-FABRICA · leitura · origem=Code
+
+RESUMO: achado | cabe em uma volta: sim | proximo: sonda isolada da vaga e segunda volta de construcao | onde: bin/acorda.py:483
+
+Confirmo seis bloqueios pelo código. O sétimo tem caminho demonstrado até a liberação da vaga, condicionado à sobrevivência da unidade real após a morte do cliente. Essa sobrevivência está [nao verificado]. O desenho proposto cabe nos sete arquivos autorizados pelo corte. O tamanho e a execução das curas estão [nao verificado]. `app/docs/CORTES.md:2239-2245`
+
+## 1. Os sete bloqueios
+
+| Bloqueio | Ordem que o produz | Cura na origem |
+|---|---|---|
+| 1. Fechamento perdido | Fotografa registro → unidade fecha → lançador solta travas → ACORDA encontra travas livres e usa fotografia antiga. `bin/acorda.py:487,524-559` | Confirmado. Provar quiescência, reler registro e classificar novamente antes de decidir ausência de abertura ou fechamento. |
+| 2. GO confirmado tomado por incerto | Lê `.sucessor.go` → relé publica PID e RC → relé solta trava → ACORDA declara divergência. `bin/acorda.py:425-430,582-589` | Confirmado. Reler resposta depois da trava livre. PID válido comprova GO. |
+| 3. Registro ilegível | Leitura falha → sinal global → retorno antecipado do despachante e do juiz. `bin/acorda.py:483-502,621-622; bin/rc_sem_colher.py:997-1016` | Confirmado. Interditar as decisões dependentes do registro e incluir o diagnóstico nas listas normais do juiz. |
+| 4. Verde sem sucessor | Volta fecha → sessão arma novo plano sobre seu `r.rc` → reserva histórica intercepta a consulta ao plano novo. `bin/rc_sem_colher.py:450-485; bin/colher_rc.py:106-113` | Confirmado. Separar prova do resultado histórico e pendência da autorização atual. |
+| 5. Pausa depois do GO | Titular cria executor → PID publicado → trava global solta → pausa/pulso → `_abre_volta` retorna normalmente. `bin/codex_admissao.py:295-305; bin/acorda.py:419-449,659-660` | Confirmado. Reconhecer a revogação depois do GO, devolver 71 e colher essa recusa mesmo fora da geração corrente. |
+| 6. Executor não subiu | Titular responde ERRO → relé publica uma linha → recuperação admite nova tentativa indefinidamente → juiz conserva pendência. `bin/codex_admissao.py:286-300; bin/acorda.py:425-430,529-545; bin/rc_sem_colher.py:473-485` | Confirmado. Aplicar janela de recuperação de 180 s à recusa efetiva e entregar diagnóstico ao vencer. |
+| 7. Vaga perdida | Cliente termina → tentativa devolve 90 sem fechamento → titular publica RC → relé fecha pipe → titular libera vaga. `bin/tentativa.py:154-168; bin/acorda.py:427-430; bin/codex_admissao.py:148-176,301-306` | Confirmado condicionalmente. Conservar o relé e a lease até prova do término da unidade. Sobrevivência real [nao verificado]. |
+
+### Regra comum de 1, 2 e 5
+
+**A prova negativa precisa ser posterior à exclusão do escritor que poderia produzir o fato faltante.** A prova positiva de uma abertura íntegra pode servir para vincular uma tentativa ainda viva. `bin/acorda.py:347-368,547-559,582-589`
+
+Lista fechada dos pontos examinados:
+
+- `_passagem_voltas`, fotografia inicial do registro — válida para vinculação positiva. Para ausência, divergência por falta de abertura ou novo despacho, reler sob exclusão. `bin/acorda.py:487,524-546`
+- Resposta `INDEFINIDO` — incorreto tratá-la como definitiva antes de conferir o lançador. Ela é publicada antes da resposta efetiva do titular. `bin/acorda.py:419-429,531-533`
+- `r.rc` existente sem abertura — reconferir o registro antes de declarar recibo órfão. `bin/acorda.py:529-539`
+- Abertura sem fechamento — sondar as duas travas, consultar a unidade e reler o registro após a resposta de unidade encerrada. Falha de consulta não prova encerramento. `bin/acorda.py:347-368,547-559`
+- Fechamento e publicação de resultado — a prova positiva vem do registro. Conservar publicação durável antes do recibo e do GO, com fotografia atualizada para avançar. `bin/acorda.py:560-579,592-601`
+- GO do sucessor — PID válido pode confirmar abertura. Ausência de resposta e `INDEFINIDO` exigem nova leitura após a trava livre. `bin/acorda.py:582-589`
+- `_despacha_volta` — correto adquirir a trava do lançador antes de criar o relé e transferir-lhe o descritor. `bin/acorda.py:459-477`
+- `_go_rele` — correto conservar a exclusão até receber a resposta do titular. A publicação intermediária exige a correção acima em seus leitores. `bin/acorda.py:406-430`
+- `_abre_volta` — correta a leitura do registro dentro da trava de abertura. Corrigir a prova de pausa/geração sob `lanca.lock`, liberando-a antes de executar a porta. `bin/acorda.py:433-456; bin/suite.sh:417-430`
+
+No juiz da espera:
+
+- Há corrida adicional da mesma classe. A trilha pode ser lida sem resultado, depois a ACORDA publica resultado e `r.rc`, e o juiz lê esse recibo novo contra a reserva antiga. A sessão acorda indevidamente. `bin/rc_sem_colher.py:258-272,337,355,450-457; bin/acorda.py:566-577`
+- Colher a fotografia da espera sob `lanca.lock` compartilhado, desde RELATO e planos. Nos chamadores ACORDA e colheita, aproveitar a exclusão já tomada. Se a trava ainda não existir, conferir sua ausência ao final e repetir a fotografia caso tenha surgido. `bin/rc_sem_colher.py:990-1026; bin/acorda.py:607-620; bin/colher_rc.py:155-168`
+- Pausa/geração fotografadas e pausa relida posteriormente permitem misturar gerações. Usar a mesma fotografia em toda a decisão. `bin/rc_sem_colher.py:391-404,462-485`
+- `colheu` recebe o conteúdo do recibo, mas `vai_consumir` pode abrir novamente o caminho. Reutilizar texto e mtime da fotografia válida, inclusive na preparação da colheita. `bin/rc_sem_colher.py:465-476,494-504; bin/colher_rc.py:94-113`
+- Correto: JSON da vaga lido sob a trava meta, seguido da prova do flock. `bin/rc_sem_colher.py:834-862`
+- Corretos: recibos e plano lidos com metadata do próprio descritor, evitando combinar conteúdo novo e stat antigo. `bin/rc_sem_colher.py:258-262,371-385,620-628`
+- Corretos quanto a essa classe: provas de espera/processo e filtros de lease das listas de paradas e ociosas. A lease é consultada como filtro independente. `bin/rc_sem_colher.py:735-751,865-895,920`
+- Correta: a colheita descarta sua preparação preliminar e repete a conferência sob a trava exclusiva antes da publicação. `bin/colher_rc.py:149-168`
+
+## 2. Registro ilegível — B3
+
+| Leitor | Hoje | Curado |
+|---|---|---|
+| ACORDA | Publica diagnóstico e interrompe também os legados. `bin/acorda.py:488-502,621-635` | Conserva a interdição das voltas e sucessores dependentes. Despacha os passos legados independentes, inclusive os antecedentes de uma volta. |
+| Juiz da espera | Retorna antes das listas, inclusive quando o diagnóstico está colhido ou seu ponteiro ainda está ausente. `bin/rc_sem_colher.py:997-1052` | Soma o diagnóstico V6 às listas. Recibos independentes, avais, paradas, sem próxima, ociosas e defeito de raia seguem julgados. |
+| Porta de colheita | `vai_consumir` e `colheu` recusam globalmente; candidato legado armado também pode ser recusado. `bin/rc_sem_colher.py:468-469,496-497; bin/colher_rc.py:104-125` | Admite candidatos independentes. Preserva plano de volta vigente e permite marcar V6 do diagnóstico pela porta real, sem mudar esse plano nem liberar a volta. |
+
+A classe inclui falha de abertura e falha durante a leitura. Nenhuma fotografia parcial deve sobreviver ao erro. O tratamento atual começa em `bin/acorda.py:274-299`.
+
+Um diagnóstico por episódio ilegível, com identidade V6 estável enquanto durar. Leitura íntegra encerra o episódio. Nova corrupção recebe nova chave, inclusive no mesmo minuto. O sinal antigo não entra na seleção comum dos recibos. `bin/acorda.py:489-502; bin/rc_sem_colher.py:1000-1015`
+
+O filtro de dependência deve operar pelo recibo/etapa, pois pode existir um vermelho independente na própria obra de uma volta. A corrupção não torna esse vermelho invisível. `bin/rc_sem_colher.py:355-367,581-600`
+
+**B18 passa a cobrar conjuntamente** duas voltas interditadas, um diagnóstico com a linha ilegível, um legado independente despachado, vermelho independente e demais listas preservadas, colheita V6 pela porta real, silêncio apenas daquele diagnóstico e recuperação única após reparo. Hoje a fixture escreve a própria marca e cobra silêncio global. `bin/tests/test_acorda.sh:1169-1187`
+
+## 3. Verde histórico e autorização nova — B4 [nao verificado]
+
+Separar três perguntas no juiz:
+
+1. O `r.rc` corresponde exatamente ao fechamento íntegro da reserva histórica? `bin/rc_sem_colher.py:450-457`
+2. A intenção do sucessor daquela reserva foi consumida, permanece pendente ou nunca existiu? `bin/rc_sem_colher.py:458-463`
+3. O plano atual autoriza outra etapa usando esse recibo como gatilho? `bin/rc_sem_colher.py:473-485`
+
+A terceira pergunta deve ser alcançada quando o resultado histórico estiver provado e não houver GO antigo incerto. Ajustar conjuntamente `consumiu`, `vai_consumir`, `colheu` e `plano_util`. Preservar a exclusão da abertura original pela identidade da reserva. `bin/rc_sem_colher.py:429-504; bin/acorda.py:507-518`
+
+A porta real precisa aceitar o plano novo e a ACORDA abrir a etapa autorizada uma vez. Recibo adulterado, identidade antiga e GO incerto continuam interditados. `bin/colher_rc.py:106-125; bin/acorda.py:302-327,582-601`
+
+## 4. Recusa persistente do executor — B6
+
+A régua existente é de **180 segundos**. O legado guarda `RESERVADO` antes do lançamento, exclui a pendência durante a janela e deixa de proteger um plano envelhecido. `bin/acorda.py:633-635; bin/rc_sem_colher.py:76-86,158,394-410,483-485`
+
+Aplicação à volta:
+
+- Primeiro `ERRO executor nao subiu (...)` comprovado, sem abertura, inicia janela durável de 180 s.
+- Reconsiderar em passagens posteriores dentro da janela, pela admissão existente e com a mesma reserva.
+- Ao vencer, persistir a causa e publicar uma divergência única pelo procedimento existente. O juiz acorda a sessão e reconhece V6. `bin/acorda.py:394-404; bin/rc_sem_colher.py:473-479,1027-1035`
+
+O relógio começa no primeiro ERRO confirmado, pois a reserva pode ter passado mais de 180 s esperando vaga legitimamente. Repetições não renovam esse relógio. A reserva continua válida como identidade histórica, com o despacho automático interditado ao vencer a recuperação. `app/docs/CORTES.md:2239; bin/rc_sem_colher.py:473-485`
+
+Distinguir ausência de resposta recuperável de erro explícito pré-executor, GO incerto e recusa 71 comprovada. Uma linha arbitrária de resposta não autoriza repetição. `bin/acorda.py:419-430,529-545; bin/codex_admissao.py:286-306`
+
+## 5. Vaga e unidade — B7
+
+O titular permanece com os descritores da lease quando entrega o RC do executor e entra em `_segura`, que espera pelo pipe. Logo, a continuidade do relé existente basta para proteger a vaga na morte do cliente `systemd-run`. `bin/codex_admissao.py:166-176,254-269,301-306`
+
+**Menor cura:** no relé, conservar pipe e trava do lançador depois do RC e até prova de término da unidade identificada pela reserva. A trava global e a meta continuam liberadas. A consulta passa a distinguir unidade viva, encerrada/ausente e resposta desconhecida, com recuo entre consultas. Fechamento prova resultado; estado terminal prova liberação da vaga. `bin/acorda.py:302-327,347-368,406-430`
+
+A proteção contra morte simultânea dos próprios guardiões da lease está [nao verificado]. A perda do pipe faz o titular matar o grupo executor, enquanto a unidade tem gerenciamento próprio. `bin/codex_admissao.py:139-165; bin/tentativa.py:154-163`
+
+### Ensaio para a sessão na VM, somente em raiz própria
+
+Executar da cópia, com o mesmo gerenciador `--user` da porta real. O ensaio abaixo tem teto de 45 s mais 5 s de encerramento e conserva a evidência em `/tmp`. Execução [nao verificado]. `bin/tentativa.py:139-168`
+
+```bash
+timeout -k 5s 45s bash -s -- bin/tentativa.py <<'SH'
+set -eu
+r=$(mktemp -d /tmp/orq-b7.XXXXXX)
+f="$r/logs/tentativas/registro.jsonl"; p=
+id() { python3 -B -c 'import json,sys;print(json.loads(open(sys.argv[1]).readline())["tentativa"])' "$f"; }
+limpa() {
+  if [[ -s $f ]]; then
+    timeout 4s systemctl --user stop "tentativa-$(id).service" || echo 'stop: conferir estado'
+  fi
+  [[ -z $p ]] || kill "$p" 2>/dev/null || echo 'cliente ja terminou'
+}
+trap limpa EXIT
+mkdir "$r/bin"
+cp "$1" "$r/bin/tentativa.py"
+printf ': > iniciada\nsleep 12\nexit 0\n' > "$r/bin/volta_intermediaria.sh"
+python3 -B "$r/bin/tentativa.py" lanca --obra PROVA --passo lease \
+  --tipo volta --pasta "$r" --teto 16 -- & p=$!
+for i in {1..60}; do [[ ! -f $r/iniciada ]] || break; sleep .1; done
+[[ -f $r/iniciada ]]
+u="tentativa-$(id).service"
+c=$(ps --ppid "$p" -o pid=,comm= | awk '$2=="systemd-run"{print $1}')
+[[ $c =~ ^[0-9]+$ ]]; kill -KILL "$c"
+rc=0; wait "$p" || rc=$?; p=; echo "RC=$rc"
+systemctl --user show -p LoadState -p ActiveState "$u" || echo 'consulta falhou'
+cat "$f"
+for i in {1..180}; do [[ $(wc -l < "$f") -lt 2 ]] || break; sleep .1; done
+systemctl --user show -p LoadState -p ActiveState "$u" || echo 'consulta falhou'
+cat "$f"
+SH
+```
+
+- RC 90, unidade ativa e apenas abertura — demonstra a janela. Exige conservar a lease até a unidade terminar.
+- Unidade deactivation/ativa com fechamento já presente — também exige esperar o término.
+- Unidade encerrada antes do RC — a janela não foi reproduzida nessa execução. Conservar a prova terminal como condição de soltura.
+- Consulta indisponível ou resultado inconclusivo — manter o bloqueio da prova e a vaga até reconciliação. `bin/tentativa.py:164-168; bin/codex_admissao.py:166-176; bin/acorda.py:360-368`
+
+## 6. Fila 1 — folga dos ensaios
+
+| Ponto | Hoje | Proposta |
+|---|---:|---:|
+| Espera B13/B14 | 2 s | 6 s |
+| Limite verde/vermelho | 1,8 s | 5,5 s, contado após consulta inicial comprovada | [nao verificado]
+| `communicate` | 5 s | 9 s |
+| `aguarda` da unidade | 8 s | 12 s |
+| Reconciliação da unidade | 200 × 0,02 s | prazo monotônico de 8 s |
+
+`bin/tests/test_acorda.sh:1267-1273,1321-1323,1379-1394`
+
+Os prazos são máximos, com saída imediata ao satisfazer o predicado. Preservar a cobrança de espera até o teto no verde e saída antecipada com evidência no vermelho. Medir o selo completo na VM, exigindo menos de 60 s. Duração efetiva [nao verificado]. `bin/tests/test_acorda.sh:1391-1394,1401-1428`
+
+## 7. REDs e defeitos plantados
+
+| Caso novo | Selo | Simulação que deve morder esta cópia |
+|---|---|---|
+| B19_foto_registro | test_acorda.sh | Publicar abertura/fechamento durante a sondagem das travas e após consulta de unidade encerrada. Exigir verde e sucessor único. Incluir fotografia da espera anterior à publicação do resultado. `bin/acorda.py:524-559; bin/rc_sem_colher.py:450-457` |
+| B20_foto_go | test_acorda.sh | Publicar PID+RC entre primeira leitura e comprovação de trava livre, inclusive `INDEFINIDO` intermediário. `bin/acorda.py:582-589` |
+| B21_registro_isolamento | test_acorda.sh, test_rc_sem_colher.sh, test_colher_rc.sh | Ampliação de B18 conforme seção 2. `bin/tests/test_acorda.sh:1169-1187` |
+| B22_plano_apos_volta | test_colher_rc.sh | Volta verde sem sucessor, publicação do novo plano pela colheita, despacho único e controle com recibo adulterado. `bin/tests/test_colher_rc.sh:606-631` |
+| B23_pausa_pre_abertura | test_acorda.sh | Prender abertura, confirmar PID, pausar ou pulsar geração, soltar abertura. Exigir RC 71 do executor, diagnóstico com evidência, nenhuma abertura/pedido/repetição. `bin/acorda.py:433-449,659-660` |
+| B24_executor_recusado | test_acorda.sh | Resposta real de formato ERRO, recuperação transitória e outra persistente até 179/180 s, inclusive plano antigo por espera de vaga. Controlar relógio. `bin/acorda.py:529-545` |
+| B25_cliente_morto | test_acorda.sh | Dublê com unidade em processo separado. Matar somente cliente; flock ocupado durante unidade viva, livre após término, uma abertura/fechamento e nenhuma promoção pelo RC do cliente. `bin/tests/test_acorda.sh:1226-1245,1299-1313` |
+
+Em B23, propagar `_abre_volta` pela saída da CLI, colher `PID… RC 71` depois das travas e publicar `divergencia.rc` com código 71 e evidência do lançador. Trata-se de recusa pré-unidade, sem fabricar um fechamento registrado. `bin/acorda.py:394-404,425-429,659-660`
+
+**x_7:** reescrever necessariamente os trechos de 2, 4, 8, 12 e 18. Reancorar 3, 10, 13, 14 e 16 nas transições resultantes se mudarem de sítio. O 10 conserva a integridade global e passa a ser pego pelo B18 ampliado. O 19 continua cobrando repasse de geração; B23 recebe mutante próprio. `bin/acorda.py:296-299,427-429,516-559,582-601; bin/rc_sem_colher.py:499-504`
+
+Os demais defeitos conservam suas regras. Correspondência literal futura [nao verificado].
+
+```json
+[
+  {"arquivo":"bin/acorda.py","antes":"do codigo curado","depois":"usar a fotografia inicial para decidir ausência após as travas livres","caso":"B19_foto_registro","selo":"test_acorda.sh","regra":"Prova negativa posterior à exclusão. bin/acorda.py:524-559"},
+  {"arquivo":"bin/acorda.py","antes":"do codigo curado","depois":"retirar a releitura da resposta GO depois da trava livre","caso":"B20_foto_go","selo":"test_acorda.sh","regra":"Confirmação atual do GO. bin/acorda.py:582-589"},
+  {"arquivo":"bin/rc_sem_colher.py","antes":"do codigo curado","depois":"retornar antecipadamente ao encontrar erro global do registro","caso":"B21_registro_isolamento","selo":"test_rc_sem_colher.sh","regra":"Diagnóstico isolado das demais listas. bin/rc_sem_colher.py:997-1026"},
+  {"arquivo":"bin/rc_sem_colher.py","antes":"do codigo curado","depois":"retornar o julgamento histórico antes de consultar o novo gatilho","caso":"B22_plano_apos_volta","selo":"test_colher_rc.sh","regra":"Nova autorização sobre resultado histórico válido. bin/rc_sem_colher.py:465-485"},
+  {"arquivo":"bin/acorda.py","antes":"do codigo curado","depois":"devolver zero quando a pausa revoga despacho com GO confirmado","caso":"B23_pausa_pre_abertura","selo":"test_acorda.sh","regra":"Recusa 71 após GO. bin/acorda.py:433-449,659-660"},
+  {"arquivo":"bin/acorda.py","antes":"do codigo curado","depois":"renovar o instante inicial da recusa a cada novo ERRO","caso":"B24_executor_recusado","selo":"test_acorda.sh","regra":"Janela finita de recuperação sem expirar reserva. bin/acorda.py:529-545"},
+  {"arquivo":"bin/acorda.py","antes":"do codigo curado","depois":"encerrar o relé logo após RC do executor mesmo com unidade ativa","caso":"B25_cliente_morto","selo":"test_acorda.sh","regra":"Continuidade da lease até término da unidade. bin/acorda.py:427-430; bin/codex_admissao.py:166-176"}
+]
+```
+
+## 8. Contagem da segunda volta
+
+Estimativa de linhas que entram, incluindo substituições, e retirada de linhas da primeira volta [nao verificado].
+
+| Arquivo | Entram código | Entram teste | Saem código | [nao verificado]
+|---|---:|---:|---:|
+| bin/acorda.py | 90–135 | — | 25–40 |
+| bin/rc_sem_colher.py | 55–90 | — | 15–30 |
+| bin/colher_rc.py | 15–25 | — | 0–5 |
+| bin/tests/test_acorda.sh | — | 150–190 | — |
+| bin/tests/test_rc_sem_colher.sh | — | 10–25 | — |
+| bin/tests/test_colher_rc.sh | — | 35–55 | — |
+| bin/tests/test_tentativa.sh | — | 0 | — |
+| **Total** | **160–250** | **195–270** | **40–75** |
+
+Retirar os ramos de retorno global, as leituras repetidas do GO e a intercepção incondicional pela reserva histórica. Compartilhar a reconciliação negativa. `bin/acorda.py:529-559,582-589,621-622; bin/rc_sem_colher.py:465-504,997-1016`
+
+## 9. PEDIDO
+
+PAPEL: construir  
+OBRA: ESMERIL-DA-FABRICA — orquestrador, fatia 1, segunda e última volta.  
+APETITE: uma volta de construção. Curar os sete bloqueios e a fila 1, segundo o teto de `app/docs/CORTES.md:2239,2244`.  
+BASE: @H@. COPIA: @W@ (HEAD = BASE, limpa).  
+CASO-DE-ORIGEM: volta verde com sucessor armado abre uma vez e a sessão continua esperando; vermelha acorda com evidência. `app/docs/CORTES.md:2237`
+
+ARQUIVOS: `bin/acorda.py`, `bin/rc_sem_colher.py`, `bin/colher_rc.py`, `bin/tests/test_acorda.sh`, `bin/tests/test_rc_sem_colher.sh`, `bin/tests/test_colher_rc.sh`, `bin/tests/test_tentativa.sh` (censo C15). Outro arquivo só mediante motivo demonstrado. `bin/tests/test_tentat
+
+[truncado em 20000 de 22806 caracteres]
+
+## 27/12 20:58 · sessao 3f5510072e5b · CENTRAL-DE-ACAO-LISTA-F4 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir RED-CERTO, plantar mutantes e rodar a suite | onde: app/chamados/services/lista_resolver_lavrada.py:345
+
+Construção do bloco 1 entregue na cópia. A conferência é estática, sem certificação dos testes. [nao verificado]
+
+## Decisões
+
+- **D-8:** seleção de avisos pendentes e falhos dentro da fotografia, com confirmação por IDs no mesmo commit. `app/chamados/services/lista_resolver_lavrada.py:378,400`
+- **D-9:** retenção de sete dias pela confirmação, com `skip_locked=True`. `app/chamados/services/lista_resolver_lavrada.py:337`
+- **D-11:** publicação diferencial, preservando PK e carimbo das linhas iguais e renovando o controle integral. `app/chamados/services/lista_resolver_lavrada.py:229–267`
+- **D-12:** resultados distintos `APLICADO`, `SIMULADO`, `OCUPADO` e `ERRO`. `app/chamados/management/commands/reconstruir_lista_resolver.py:60–80`
+- **D-13b:** conferência da sessão detentora da advisory e proteção contra reentrada. `app/chamados/services/lista_resolver_lavrada.py:43–87`
+- **D-15:** agregação dos diagnósticos sintéticos no comando, preservando as demais operações e o contador original. `app/chamados/management/commands/reconstruir_lista_resolver.py:16–47`
+- **D-17:** três tentativas isoladas por savepoints. O produtor retorna `True` quando existe testemunha persistida e `False` quando o chamador precisa indicar leitura viva. `app/chamados/services/lista_resolver_lavrada.py:291–329`
+- **D-18:** invalidação concorrente do controle protegida pela serialização do PostgreSQL em `REPEATABLE READ`. `app/chamados/services/lista_resolver_lavrada.py:280–288,368–402`
+- **D-19:** simulação padrão preservada. A declaração do relógio fica para o opus. `app/chamados/management/commands/reconstruir_lista_resolver.py:54`
+- **D-20:** utilizados os campos e estados existentes. `app/chamados/models.py:5747–5812`
+- **D-21:** imports novos agrupados no topo, com os imports de `ponto` locais. `app/chamados/services/lista_resolver_lavrada.py:11–24,352`
+- **Censo:** escritores ativos declarados e prova de idempotência vinculada à família chamado. `app/core/tests/test_contract_escritores_estado.py:16–35`, `app/core/contratos_estruturais.py:507–510`
+
+## REDs e defeitos a plantar
+
+Os motivos de RED abaixo são previstos pela leitura do código. Execução na BASE e morte dos mutantes [nao verificado].
+
+| RED | Asserção ou motivo da falha na BASE | Teste | [nao verificado]
+|---|---|---|
+| 1 | Linha integralmente igual, inclusive carimbo | `app/chamados/tests/test_porta_chamado_e3.py:130` |
+| 2 | Somente os IDs alterado e incompatível entram no `bulk_update` | `app/chamados/tests/test_reconstruir_lista_resolver.py:65` |
+| 3 | Controle incompleto durante a escrita e aviso confirmado ao final | `app/chamados/tests/test_reconstruir_lista_resolver.py:85` |
+| 4 | Primeiro aviso confirmado, segundo pendente e confirmação antiga preservada | `app/chamados/tests/test_reconstruir_lista_resolver.py:108` |
+| 5 | Conjunto de UUIDs igual a `{a, b}`. Produtor ausente na BASE | `app/chamados/tests/test_porta_chamado_e3.py:46` |
+| 6 | Aviso presente dentro do atomic e ausente após rollback. Produtor ausente na BASE | `app/chamados/tests/test_avisos_resolver.py:40` |
+| 7 | Fato persistido e aviso em `('falha', 'inesperado')` | `app/chamados/tests/test_avisos_resolver.py:59` |
+| 8 | Fato persistido, controle `('controle_incompleto', None)` | `app/chamados/tests/test_avisos_resolver.py:69` |
+| 9 | Retorno falso, fato persistido e três causas registradas | `app/chamados/tests/test_avisos_resolver.py:81` |
+| 10 | Aviso falho confirmado e erro limpo | `app/chamados/tests/test_reconstruir_lista_resolver.py:85` |
+| 11 | `modo == 'OCUPADO'` com fotografia anterior preservada | `app/chamados/tests/test_reconstruir_lista_resolver.py:332` |
+| 12 | Fotografia anterior preservada após queda antes do commit | `app/chamados/tests/test_reconstruir_lista_resolver.py:382` |
+| 13 | Somente confirmados antigos e destravados expurgados | `app/chamados/tests/test_avisos_resolver.py:91` |
+| 14 | Nenhum lote gravado após perda da advisory ou sessão | `app/chamados/tests/test_reconstruir_lista_resolver.py:141,160` |
+| 15 | Um registro agregado com total 8, duas perguntas e duas direções | `app/chamados/tests/test_avisos_resolver.py:156` |
+| 16 | Exceção da ata registrada individualmente, resumo emitido e coletor removido | `app/chamados/tests/test_avisos_resolver.py:170` |
+| 17 | Publicação incompatível revertida, controle incompleto | `app/chamados/tests/test_reconstruir_lista_resolver.py:122` |
+
+### Mutantes para a sessão plantar
+
+| RED | Trecho vigente → defeito a plantar |
+|---|---|
+| 1 | `if list(_metadados_invalidos(anterior, linha.lista_lavrada_em)) or next(_campos_divergentes(linha, anterior), None):` → `if True:` |
+| 2 | `if linha.versao_lista != VERSAO_LISTA:` → `if False:` |
+| 3 | Inverter a ordem de `_persistir(lotes, existentes)` e `_garantir_controle(agora, controle, integral=integral)`. |
+| 4 | `filter(pk__in=ids)` → `filter(colaborador_id__in=AvisoResolver.objects.filter(pk__in=ids).values('colaborador_id'))`. A confirmação antiga da mesma pessoa denuncia o alcance indevido. |
+| 5 | `chave_evento = uuid4() if chave_evento is None else UUID(str(chave_evento))` → `chave_evento = uuid4()` |
+| 6 | Primeiro `AvisoResolver.objects.bulk_create([aviso], ignore_conflicts=True)` → `transaction.on_commit(lambda: AvisoResolver.objects.bulk_create([aviso], ignore_conflicts=True))` |
+| 7 | Primeiro `with transaction.atomic():` do produtor → `with transaction.atomic(savepoint=False):` |
+| 8 | Segundo `with transaction.atomic():` do produtor → `with transaction.atomic(savepoint=False):` |
+| 9 | `return False` no final do produtor → `return True` |
+| 10 | `aviso_estado__in=('pendente', 'falha')` → `aviso_estado='pendente'` |
+| 11 | `escrever({}, 'OCUPADO')` → `escrever({}, 'APLICADO')` | [nao verificado]
+| 12 | `_confirmar_avisos(ids, agora)` → `transaction.on_commit(lambda: _confirmar_avisos(ids, agora))` |
+| 13 | `aviso_confirmado_em__lte=agora - timedelta(days=7)` → `criado_em__lte=agora - timedelta(days=7)` |
+| 14 | `conferir()` imediatamente antes de `_persistir(lotes, existentes)` → `pass`. |
+| 15 | `grupos[motivo, '/'.join(direcao.groups())][int(pergunta)] += 1` → executar essa linha somente quando a pergunta já existe no coletor ou quando o coletor está vazio. |
+| 16 | Primeiro `return True` de `coletar` → `return False`, suprimindo operações individuais. |
+| 17 | `cursor.execute('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, ' + modo)` → `cursor.execute('SET TRANSACTION ISOLATION LEVEL READ COMMITTED, ' + modo)` | [nao verificado]
+
+Sítios dos mutantes 1–14 e 17 em `app/chamados/services/lista_resolver_lavrada.py:175–402`, exceto 11, em `app/chamados/management/commands/reconstruir_lista_resolver.py:77–80`. Mutantes 15–16 em `app/chamados/management/commands/reconstruir_lista_resolver.py:21–33`.
+
+Mutantes complementares da trava:
+
+- `if chave not in travadas:` → `if True:`
+- Suprimir a conferência `if connection.connection is not sessao or sessao.closed:` de `conferir()`.
+
+Ambos cobrados por `app/chamados/tests/test_avisos_resolver.py:120`.
+
+## Apetite
+
+Linhas que entram, incluindo o arquivo novo.
+
+| Categoria | Linhas | Teto |
+|---|---:|---:|
+| Produto e contrato estrutural | 218 | 300 |
+| Testes e censo | 349 | 350 | [nao verificado]
+
+Contagem obtida por `git diff --numstat` e pelas 183 linhas de `app/chamados/tests/test_avisos_resolver.py`.
+
+## Conferência pendente
+
+- AST válido nos sete arquivos alterados e `git diff --check` sem ocorrências.
+- RED executado, mutantes mortos, suíte inteira e OPUS final [nao verificado]. [nao verificado]
+- Comportamento concorrente efetivo em PostgreSQL, duração da publicação e resumo dos 377 registros reais [nao verificado].
+- Validação e instalação do cron [nao verificado].
+
+**LEI-AKITA:** origem=app/chamados/services/lista_resolver_lavrada.py:345, testemunha=app/chamados/services/resolver.py:128, RED=1–17 acima, quem-mais-le=app/chamados/services/resolver.py:168 e bin/cron_run.sh:19, juizes novos=0, padrao=Single Source of Truth.
+
+## 27/12 20:58 · sessao c1d944c5e1be · ESCOPO-POR-BASE · leitura · origem=Code
+
+RESUMO: achado | proximo: construir A CHAVE com o censo ampliado, na vez do aval, depois de declarar a autoridade existente | onde: app/docs/CORTES.md:2871-2882.
+
+# PARTE A — Dossiê
+
+## 1. Regra da fatia
+
+O corte vigente restringe a escrita das permissões e dos dados da conta superusuária, preserva as demais operações e fixa uma volta depois da primeira leitura. `app/docs/CORTES.md:2871`.
+
+Há três classes de operação:
+
+- **Escrita de privilégio:** exige superusuário.
+- **Escrita de credencial ou dados de conta:** exige superusuário quando o alvo é superusuário. Para alvo comum, mantém a autorização atual.
+- **Operações ordinárias de colaboradores:** conservam as autorizações atuais, inclusive quando produzem alterações derivadas na conta comum.
+
+Fonte das três classes: `app/docs/CORTES.md:2871,2881`.
+
+### Autoridade existente
+
+A casa já responde à pergunta necessária em `tem_acao(user)` sem argumentos. Um usuário autenticado, ativo e superusuário obtém `True`. Uma conta comum obtém `False`, porque o conjunto de ações procuradas fica vazio. O decorador `acao_required()` reutiliza essa função. `app/colaboradores/mixins.py:315-341`.
+
+Essa será a pergunta da chave. Preserva as 33 ações existentes, dispensa um codename novo e evita tocar `mixins.py`, que está na raia da fatia 1. `app/colaboradores/mixins.py:315-325`, `app/docs/CORTES.md:2841,2881`.
+
+A cópia não contém metadados Git utilizáveis. A identidade entre o HEAD e o hash informado, assim como a limpeza da cópia, ficam **[nao verificado]**.
+
+## 2. Censo dos escritores
+
+O censo seguiu escritas de `User`, `Group`, `Permission`, `Setor`, perfil, relações M2M, credenciais e sessões, incluindo serviços, administração e comandos. O contrato estrutural atual já identifica famílias `Colaborador`, `LigacaoConta` e `Setor`, mas sua cobertura precisa ser ampliada para as escritas nativas de autenticação. `app/core/portas.py:458-468`, `app/core/censo_escritas.py:41-76`.
+
+Nas tabelas seguintes:
+
+- **G** significa a autorização atual por `gerir_usuarios`.
+- **S** significa `tem_acao(ator)` verdadeiro.
+- **A** significa a autorização atual da operação, acrescida de S quando o alvo for superusuário.
+
+A exigência decorre de `app/docs/CORTES.md:2871` e a implementação da pergunta de `app/colaboradores/mixins.py:315-325`.
+
+### 2.1. Contas, setores e quadro
+
+| Porta | Escrita e autorização atual | Exigência |
+|---|---|---|
+| E01 | Vincular ou desvincular setor de conta. G, com restrição ao próprio usuário. `app/core/views_usuarios.py:191-215` | S, preservada a restrição ao próprio usuário. |
+| E02 | Conceder ou retirar direito no quadro. GET e POST usam G. `app/core/views_quadro.py:13-69` | GET continua G. POST exige S. |
+| E03 | Criar setor, com semeadura pelo sinal. G. `app/core/views_usuarios.py:239-260` | S. |
+| E04 | Renomear setor. G. `app/core/views_usuarios.py:356-373` | S. |
+| E05 | Ativar ou desativar setor. G. `app/core/views_usuarios.py:374-380` | S. |
+| E06 | Excluir setor. G. `app/core/views_usuarios.py:381-388` | S, com as recusas existentes. |
+| E07 | Criar conta da equipe, gravando senha, grupos, `is_staff` e eventualmente `is_superuser`. G. Hoje há restrição adicional apenas para determinados perfis. `app/core/views_usuarios.py:262-321` | S para todos os perfis. |
+| E08 | Conceder ou revogar superusuário. Já exige a marca `is_superuser` e impede alteração de si próprio. `app/core/views_usuarios.py:70-89` | S, mantendo as recusas atuais. Nenhuma revogação de produção pela implantação. |
+| E09 | Alterar nome, sobrenome e e-mail da conta. G. `app/core/views_usuarios.py:324-340` | A. |
+| E10 | Emitir senha provisória de conta da equipe. G. `app/core/views_usuarios.py:341-346`, `app/core/credenciais.py:185-194` | A. |
+| E11 | Bloquear ou desbloquear conta da equipe. G. `app/core/views_usuarios.py:347-353`, `app/core/credenciais.py:196-204` | A. |
+
+As portas de escrita acima devem recusar antes de alterar o objeto, relações, senha ou trilha de sucesso. Nas portas JSON, a recusa é HTTP 403 com mensagem. Nas portas HTML e HTMX, usa-se a resposta de ação existente, observando que o 204 de HTMX pode transportar uma mensagem de erro. `app/core/views_quadro.py:13-15`, `app/core/respostas.py:123-180`.
+
+Os antigos endereços de listagem, edição, reset e criação de usuário redirecionam para a tela atual. Devem continuar sem constituir escritores independentes. `app/core/views_usuarios.py:21-32,64-66`, `app/core/urls.py:82-100`.
+
+### 2.2. Cadastro e aplicativo do colaborador
+
+| Porta | Escrita e autorização atual | Exigência |
+|---|---|---|
+| E12 | Alterar perfil do colaborador e `User.is_staff`. G. `app/colaboradores/views.py:1727-1737`, `app/core/credenciais.py:126-147` | S, inclusive para colaborador sem conta. |
+| E13 | Alterar CPF, sincronizando `User.username`. `editar_cadastro`. `app/colaboradores/views.py:1476-1477,1533-1553,1584-1587` | A para a mudança de login. Cadastro ordinário preservado. |
+| E14 | Redefinir senha para CPF. G. `app/colaboradores/views.py:1744-1754`, `app/core/credenciais.py:47-64` | A. |
+| E15 | Definir senha provisória manual. G. `app/colaboradores/views.py:1827-1846`, `app/core/credenciais.py:67-81` | A. |
+| E16 | Bloquear ou desbloquear acesso do colaborador. `toggle_acesso`. `app/colaboradores/views.py:1852-1861`, `app/core/credenciais.py:84-97` | A. |
+| E17 | Resetar onboarding, foto, token e dispositivos. G. `app/colaboradores/views.py:1759-1773`, `app/core/credenciais.py:150-182` | A. |
+| E18 | Disparar onboarding individual e em massa. G. `app/colaboradores/views.py:1783-1818` | G para comuns. S para alteração de alvo superusuário. No lote, informar alvos protegidos recusados. |
+| E19 | Desligar colaborador e bloquear sua conta por dentro. `editar_cadastro`. `app/colaboradores/views.py:1669-1699`, `app/colaboradores/services/desligamento.py:208-232` | Manter desligamento comum. Proteger previamente a alteração de uma eventual conta superusuária vinculada. |
+| E20 | Reativar colaborador e liberar a conta. `editar_cadastro`. `app/colaboradores/services/desligamento.py:315-345` | Manter reativação comum. Mesma proteção do alvo superusuário. |
+| E21 | Admitir colaborador e criar conta pessoal com senha inicial. `editar_cadastro`. `app/colaboradores/views.py:1334-1335,1415-1446` | Preservar. A conta nasce sem privilégio de equipe. |
+| E22 | Trocar a própria senha na web e nos dois caminhos da API. `app/core/views.py:279-323`, `app/api/views.py:2864-2928`, `app/api/views_core.py:1187-1251` | Preservar autenticação do dono, senha atual e tratamento da sessão. |
+
+**Achado adicional de concorrência:** `salvar_inteiro()` e `salvar_reativacao()` fazem `save()` completo. Um objeto carregado antes de uma alteração autorizada de perfil pode regravar o perfil antigo. O escritor deve preservar no banco os campos de privilégio que a operação ordinária não modifica. `app/colaboradores/services/colaborador.py:152-161,184-200`.
+
+A mesma precaução vale para saves completos de `User` nos escritores de senha. `app/core/credenciais.py:54-55,70-71,222-223`.
+
+### 2.3. Ligação da pessoa à conta
+
+A ligação é dado da conta e aceita contas de gestão superusuárias. A associação, hoje, não concede direitos nem troca senha. `app/colaboradores/services/estrutura.py:325-332,396-419`, `app/core/views_supervisao_campo.py:52-65`, `app/colaboradores/tests/test_ligacao_conta.py:214`.
+
+| Porta | Hoje | Exigência |
+|---|---|---|
+| E23 | Ligar conta livre a uma pessoa. G. `app/core/views_supervisao_campo.py:212-220,253-263`, `app/colaboradores/services/estrutura.py:396-419` | A sobre a conta escolhida. |
+| E24 | Desligar ou trocar conta vinculada. G. `app/colaboradores/services/estrutura.py:435-451` | A sobre a conta atual e sobre a substituta. |
+| E25 | Excluir supervisor, redistribuindo postos e encerrando ligação. G. `app/core/views_supervisao_campo.py:224-243,253-263` | A sobre a conta que será desligada, antes da primeira alteração de postos. |
+
+A recusa por postos ainda vinculados, a atomicidade da troca e as unicidades permanecem exigidas. `app/colaboradores/services/estrutura.py:340-366,435-451`, `app/colaboradores/models.py:670-690`, `app/docs/CORTES.md:2235`.
+
+A ocorrência concreta de superusuário ligado a colaborador em produção é **[nao verificado]**.
+
+### 2.4. Django Admin
+
+O `/admin/` está montado nas configurações principal, CI e pública. A aplicação instala `django.contrib.auth`. `app/config/urls.py:24`, `app/config/urls_ci.py:6`, `app/config/urls_public.py:7`, `app/config/settings/base.py:10-11`.
+
+O censo da cópia não encontrou substituição própria de `UserAdmin` e `GroupAdmin`. O funcionamento exato dos formulários e das permissões nativas da dependência instalada fica **[nao verificado]**. A árvore declara Django 5.2.14. `app/requirements.txt:13`.
+
+O contrato precisa provar estas portas reais com o Django carregado na cópia de construção:
+
+| Porta | Escrita abrangida | Exigência |
+|---|---|---|
+| E26 | Adicionar usuário pelo admin. | S para criação administrativa de conta da equipe. |
+| E27 | Alterar `groups`, inclusive setor e grupos soltos. | S. |
+| E28 | Alterar `user_permissions`, inclusive permissões administrativas nativas. | S. |
+| E29 | Alterar `is_staff`. | S. |
+| E30 | Alterar `is_superuser`. | S. |
+| E31 | Alterar login, e-mail, nome ou outros dados de alvo superusuário. | S. |
+| E32 | Alterar senha, inclusive pela página específica de senha do admin. | A. |
+| E33 | Alterar `is_active`. | A. |
+| E34 | Excluir usuário, individualmente ou em massa. | S quando houver superusuário ou retirada de relações de privilégio. |
+| E35 | Criar, editar ou excluir Group, incluindo permissões e membros. | S. |
+| E36 | Inline, M2M reversa ou ação em massa que produza qualquer das escritas anteriores. | Mesma exigência do dado escrito. |
+
+Fundamento das exigências: `app/docs/CORTES.md:2871,2881`. Molde local das recusas de escrita no Django Admin: `app/core/admin.py:46-75`.
+
+A abertura das fichas nativas conserva a autorização de leitura já existente. A fatia não concede acesso administrativo a quem hoje não o possui. Os campos protegidos devem aparecer em leitura, e o POST forjado deve ser recusado. `app/core/admin.py:32-75`, `app/docs/CORTES.md:2871,2881`.
+
+Já existe proteção integral de leitura para `ColaboradorAdmin`, incluindo perfil e usuário relacionado. Deve continuar assim. `app/colaboradores/admin.py:47-71`.
+
+### 2.5. Comandos, sinais, automações e cargas
+
+| Porta | Hoje | Exigência |
+|---|---|---|
+| E37 | `setup_grupos` cria `dp_rh`, `admin_ti`, `gestor` e acrescenta `admin_ti` a todos os staff, sem ator Django. `app/core/management/commands/setup_grupos.py:8-17` | Autenticação explícita de S antes de qualquer escrita. |
+| E38 | `suporte_hasner --instalar` cria setor e acrescenta o usuário indicado ao grupo. `--por` identifica um usuário sem comprovar sua autorização. `app/pautas/management/commands/suporte_hasner.py:41-94` | Autor S autenticado, separado do usuário beneficiário. |
+| E39 | `diagnostico_login --reset` chama o escritor de senha. `app/colaboradores/management/commands/diagnostico_login.py:23-35` | Manter comuns. Recusar alvo super sem S autenticado. |
+| E40 | `regerar_senhas_iniciais --apply` redefine senhas em lote. `app/colaboradores/management/commands/regerar_senhas_iniciais.py:21-25,40-73` | Mesma proteção por alvo. Informar recusas e preservar o dry-run. |
+| E41 | `garantir_user_sistema` cria conta técnica e pode normalizar `is_active`, `is_staff` e `is_superuser` de conta existente. `app/core/management/commands/garantir_user_sistema.py:13-43` | Preservar garantia da conta técnica comum. Recusar normalização que retire superusuário. |
+| E42 | `health_crawl` cria sessão diretamente com ID e hash do usuário, escolhendo contas pelos grupos. `app/core/management/commands/health_crawl.py:77-103` | Excluir superusuários da seleção automática e proteger a criação de sessão diretamente. Preservar crawler comum. |
+| E43 | Efetivação agendada do desligamento. `app/colaboradores/management/commands/efetivar_desligamentos_agendados.py:45-56` | Manter execução comum e respeitar a autorização do ato original quando houver alvo protegido. |
+| E44 | Provisionamento de tenant pela web, criando setores e primeiro superusuário. Já tem guarda de superusuário. `app/tenants/views.py:21,42-67`, `app/tenants/bootstrap.py:13-42` | Conservar guarda e bootstrap atômico. |
+| E45 | Provisionamento do tenant vazio pela CLI. `app/tenants/management/commands/criar_cliente.py:7-37`, `app/tenants/bootstrap.py:19-24` | Conservar a inicialização de infraestrutura e a recusa de execução sobre tenant já inicializado. |
+
+Um parâmetro com nome de usuário não autentica o ator do comando. A decisão técnica é reutilizar autenticação Django e entrada protegida da senha, cujo molde de prompt já aparece no provisionamento. `app/api/login_helpers.py:130-165`, `app/tenants/management/commands/criar_cliente.py:21`.
+
+O acesso efetivo de uma conta comum ao shell, ao processo de deploy ou ao banco é **[nao verificado]**. [nao verificado]
+
+#### Escritas derivadas e históricas
+
+- O sinal de `Setor` cria ou atualiza Group, semeia permissões e remove Group na exclusão. Fecha-se a origem que permite a escrita do setor, preservando o sinal como escritor derivado. `app/colaboradores/signals.py:9-43`, `app/colaboradores/mixins.py:347-392`.
+- As migrations históricas semeiam permissões e grupos. Algumas reversões excluem permissões. Permanecem intactas. `app/colaboradores/migrations/0034_catalogo_acoes_rbac.py:29-50`, `app/colaboradores/migrations/0035_catalogo_acoes_rbac_2.py:22-41`, `app/colaboradores/migrations/0036_acao_ver_relatorios.py:4-14`, `app/colaboradores/migrations/0037_acoes_folha_ferias_comunicados.py:20-38`, `app/colaboradores/migrations/0038_acoes_classe2_residuais.py:24-38`, `app/colaboradores/migrations/0055_acao_autorizar_he.py:28-43`, `app/colaboradores/migrations/0058_acao_gestao_campo.py:5-16`.
+- A criação histórica da conta técnica está em `app/core/migrations/0003_user_sistema.py:9-17`.
+- A máscara da sombra altera nomes, login e e-mail. Tem verificação do banco configurado e do banco efetivo. Preservar essa delimitação. `bin/sombra_mascara.py:36-39,60-77`.
+- A carga semanal grava regras de jornada com `gerir_usuarios`. Não grava conta, setor ou permissão. `app/core/services/carga_semanal.py:24-31,64-132`.
+- O copiloto entrega propostas para aplicação pelo usuário autenticado. Seu despachante atual enumera operações de férias, escala, declarações, cobrança, ausência e lote de chamados. Nenhum escritor da chave foi identificado nesse despachante. `app/core/views_ia.py:7-11,159-174`.
+- O smoke de chamados cria usuários de teste e exige banco de teste. Preservá-lo. `app/chamados/management/commands/smoke_chamados.py:31-45,69-72`.
+
+Outras importações externas, fixtures operacionais fora da árvore ou manipulações SQL em produção são **[nao verificado]**.
+
+## 3. O que não muda
+
+| Operação preservada | Sítio em que um corte largo quebraria a operação |
+|---|---|
+| Lista da equipe, ficha de usuário, ficha de setor e quadro em leitura | Colocar S em `_requer_admin` ou no início de `quadro_setores_api` também fecharia o GET. `app/core/views_usuarios.py:16-17,93-125,148-187,217-236`, `app/core/views_quadro.py:13-69`. |
+| Lista de usuários colaboradores | Trocar G por S na leitura da página. `app/colaboradores/views.py:1713-1721`. |
+| Dados ordinários, senha e bloqueio de conta comum da equipe | Colocar S antes do despacho inteiro de `ficha_usuario_acao`. `app/core/views_usuarios.py:324-353`. |
+| Reset para CPF, senha provisória e bloqueio de conta pessoal comum | Colocar S incondicionalmente em `credenciais.py`. `app/core/credenciais.py:47-123`. |
+| Onboarding comum, individual e em massa | Restringir por inteiro as portas atuais de G. `app/colaboradores/views.py:1759-1818`. |
+| Admissão e senha inicial do colaborador | Barrar genericamente `User.objects.create_user`. `app/colaboradores/views.py:1415-1446`. |
+| Desligamento imediato e agendado | Barrar `definir_acesso` sem considerar alvo e a origem do ato. O desligamento efetivo chama o serviço com `request=None`. `app/colaboradores/services/desligamento.py:231`. |
+| Reativação | Barrar `definir_acesso` ou o save de situação. `app/colaboradores/services/desligamento.py:315-345`. |
+| Troca da própria senha | Barrar genericamente `set_password`. `app/core/credenciais.py:207-231`. |
+| Ligação comum, retirada comum, troca comum e gestão dos postos | Restrição global de G para S na Gestão de campo. `app/core/views_supervisao_campo.py:189-263`. |
+| Carga semanal | Redefinir globalmente a resposta de `gerir_usuarios`. `app/core/services/carga_semanal.py:24-31`. |
+
+Na admissão, o escritor cria o login pessoal com CPF e senha inicial, associa o colaborador e marca a troca obrigatória. A chamada exibida não concede grupo, `is_staff` ou `is_superuser`. `app/colaboradores/views.py:1415-1446`.
+
+## 4. Escalada em dois passos
+
+| Caminho | Fechamento |
+|---|---|
+| Alterar senha de superusuário, autenticar-se com a senha recém-definida | Proteger o alvo em todas as portas de reset, inclusive cadastro e admin. `app/core/views_usuarios.py:341-346`, `app/core/credenciais.py:47-81,185-194`. |
+| Alterar e-mail ou login de superusuário, usar recuperação ou autenticação | Proteger ambos os campos, inclusive CPF que sincroniza login. `app/core/views_usuarios.py:334-340`, `app/colaboradores/views.py:1585-1587`. |
+| Obter primeiro uma conta pessoal, depois promovê-la | Admissão permanece acessível. A promoção de perfil e `is_staff` exige S. `app/colaboradores/views.py:1415-1446,1727-1737`, `app/core/credenciais.py:126-147`. |
+| Conceder a si direito direto ou grupo com permissões administrativas, depois alterar outro usuário | Proteger Group, `user_permissions`, `groups` e flags no admin; testar com permissões nativas de administração já concedidas ao atacante. `app/config/urls.py:24`, `app/docs/CORTES.md:2871`. |
+| Obter grupo solto por comando e usar a posição administrativa | Proteger `setup_grupos` e `suporte_hasner --instalar`. `app/core/management/commands/setup_grupos.py:8-17`, `app/pautas/management/commands/suporte_hasner.py:69-94`. |
+| Usar sessão comum aberta antes da chave | Perguntar novamente ao ator vigente em cada POST. Uma sessão anterior não dá resposta S. `app/colaboradores/mixins.py:315-325`, `app/config/settings/base.py:57-60`. |
+| Produzir sessão de superusuário pelo crawler | Retirar superusuário da seleção e recusar criação direta de sua sessão sem autorização. `app/core/management/commands/health_crawl.py:77-103`. |
+| Carregar objeto comum, outro ator promover a conta, salvar objeto antigo por cima | Trava e releitura do alvo antes da escrita protegida, atualização somente dos campos da operação. `app/core/credenciais.py:54-55,70-71,222-223`, `app/colaboradores/services/colaborador.py:152-161`. |
+
+O link WebView encontrado é de autenticação temporária do próprio usuário, com consumo e login. Não é redefinição de senha. `app/api/views.py:2996-3017`, `app/core/views.py:1242-1259`.
+
+Uma porta externa de recuperação de senha por e-mail e sessões superusuárias previamente comprometidas são **[nao verificado]**.
+
+## 5. A tela
+
+A resposta da porta deve alimentar os controles exibidos, usando `tem_acao` como autoridade. `app/docs/LEIS-UI.md:23-25`, `app/colaboradores/mixins.py:315-325`.
+
+| Tela | Para conta comum com G |
+|---|---|
+| Contas da equipe | Retirar criação de conta e setor. Preservar tabela e gavetas. `app/templates/core/config/usuarios_ad.html:8-42,91-98`. |
+| Ficha da conta | Retirar vincular/desvincular setor. Para alvo superusuário, dados em leitura e sem senha provisória ou bloqueio. `app/templates/core/config/_ficha_usuario.html:15-65`. |
+| Ficha de setor | Nome, estado, matriz e membros em leitura. Retirar edição, exclusão e alternância do quadro. `app/templates/core/config/_ficha_setor.html:10-39,50-62`. |
+| Quadro geral | Manter matriz visível, sem controle editável de direitos. `app/templates/core/config/usuarios_ad.html:361
+
+[truncado em 20000 de 54694 caracteres]
+
+## 27/12 20:57 · sessao dc9b46d79115 · - · - · origem=Ronald (tmux)
+
+Confirmados 1, 2, 5 e 6.
+
+- **1 e 2:** aplicar prova negativa sob `lanca.lock`, sondando as travas pertinentes antes de reler registro/GO, incluindo após consulta de unidade inativa. Vinculação positiva durante execução permanece permitida. `bin/acorda.py:487,524-559,582-589,607-620`
+- **5:** distinguir revogação após GO de alteração estrutural do plano. Ler geração e pausa sob trava global, devolver explicitamente 71 pelo executor e pela CLI, recuperar `PID… RC 71` mesmo da geração anterior e publicar recusa pré-unidade com evidência, uma vez. Não fabricar resultado de tentativa. `bin/acorda.py:394-404,425-449,529-545,659-660; bin/codex_admissao.py:295-306`
+- **6:** primeira recusa efetiva inicia janela durável de 180 segundos. Reconsiderar dentro desse prazo com a mesma reserva. Vencida, publicar divergência com a causa comprovada e impedir novos GO automáticos. A referência legada é a janela de três passagens de recuperação, sem importar o vencimento de identidade para a volta. `bin/rc_sem_colher.py:76-86,158,394-410,473-485`
+
+Casos e alterações dos mutantes encaminhados ao orquestrador. Execução dos casos e contagem efetiva [nao verificado]. Nenhum arquivo criado, editado ou apagado.
+
+## 27/12 20:57 · sessao 2f7e37757833 · - · - · origem=Ronald (tmux)
+
+**B3 confirmado.** O erro global interrompe a ACORDA antes dos planos legados e o juiz antes das demais listas. A cura deve bloquear exclusivamente decisões dependentes do registro, preservar a avaliação dos recibos independentes e contabilizar o diagnóstico único na saída normal do juiz. A chave especial precisa poder ser colhida pela porta real, preservando o plano da volta. `bin/acorda.py:488-502,621-635; bin/rc_sem_colher.py:355-367,465-504,997-1052; bin/colher_rc.py:104-125`
+
+**B4 confirmado.** A pesquisa da reserva histórica intercepta `vai_consumir` antes da consulta à pendência nova. Separar a prova do fechamento registrado da intenção de despacho atual, permitindo o novo gatilho somente após validar o recibo histórico. Ajustar conjuntamente `consumiu`, `vai_consumir` e `colheu`, mantendo a exclusão por identidade da abertura original. `bin/rc_sem_colher.py:429-504; bin/acorda.py:507-518; bin/colher_rc.py:106-113`
+
+**Corrida adicional no juiz.** A trilha pode ser fotografada antes de gravar o resultado, enquanto a leitura posterior do registro e do recibo encontra o verde recém-publicado. O resultado ausente na fotografia faz o juiz acordar indevidamente. Colher uma fotografia coerente sob a trava compartilhada existente, incluindo o RELATO, sem adquirir novamente a trava nos chamadores que já a detêm. Reutilizar texto e mtime da fotografia do recibo. `bin/rc_sem_colher.py:337,355,258-272,450-457,990-1026; bin/acorda.py:566-577,607-620; bin/colher_rc.py:155-168`
+
+**Controles corretos.** A leitura de JSON das vagas ocorre sob a meta-trava e precede a sondagem das respectivas leases. RC, PROXIMO e recibos de aval usam texto e mtime do mesmo descritor. A colheita repete a preparação sob a trava exclusiva. `bin/rc_sem_colher.py:258-262,371-385,620-628,834-862; bin/colher_rc.py:149-168`
+
+**Testes.** Ampliar B18 com legado despachável, vermelho independente, aval, outras listas, colheita real do diagnóstico e recuperação integral do registro. Acrescentar caso de publicação real de plano novo após volta verde sem sucessor, com controle de recibo adulterado e abertura única. O mutante 18 exige reancoragem. O mutante 10 conserva a regra de integridade global. `bin/tests/test_acorda.sh:1169-1186; bin/tests/test_colher_rc.sh:606-631`
+
+Estimativa de 45–75 linhas novas e 12–25 retiradas no juiz, 4–15 novas na porta se necessário para a chave especial, 60–95 de testes [nao verificado]. [nao verificado]
+
+Nenhum arquivo foi criado, editado ou apagado. Uma janela de leitura de `bin/rc_sem_colher.py:559-702` ultrapassou o limite solicitado.
+
+## 27/12 20:57 · sessao c8ffffb7d3ef · - · - · origem=Ronald (tmux)
+
+**B7 confirmado como caminho condicional.** O cliente `systemd-run` executa em sessão própria e seu retorno é seguido pela leitura do registro. Sem fechamento, `tentativa.py` retorna 90. O titular colhe o executor, informa RC e aguarda EOF, que ocorre quando o relé termina. Nessa altura a vaga fica livre, mesmo que a unidade sobreviva. A sobrevivência efetiva na VM está [nao verificado]. `bin/tentativa.py:91-96,154-168; bin/codex_admissao.py:148-176,295-306; bin/acorda.py:406-430`.
+
+**Cura mínima:** conservar o relé e a lease depois do RC do lançador, reconciliando a tentativa exclusiva até provar término da unidade. Preservar o lock do lançador e liberar meta/global normalmente. Distinguir unidade viva, finalizada e consulta indisponível, com recuo entre consultas. Fechamento registrado determina o resultado, enquanto ausência ou estado terminal confirmado determina a liberação da vaga. `bin/acorda.py:302-327,347-368,406-430; bin/codex_admissao.py:166-176`.
+
+Manter o executor em `_abre_volta`, substituindo `execv` por supervisão do subprocesso, conserva também o lock de abertura e os descritores herdados. A espera no relé cobre inclusive a morte do executor enquanto o titular sobrevive. A proteção contra morte do próprio relé exigiria outro desenho, pois EOF manda matar o grupo executor. `bin/acorda.py:441-456; bin/codex_admissao.py:139-165,295-306`.
+
+**RED B03_cliente_morto:** dublê com unidade separada, matar apenas `systemd-run`, provar flock ocupado enquanto ela estiver viva e livre após término comprovado. Uma abertura e um fechamento. O mutante novo retira a espera pós-RC. A montagem existente mata somente a ACORDA. `bin/tests/test_acorda.sh:1226-1245,1299-1313,1347`.
+
+O ensaio concreto de VM isolado, enviado ao agente principal, usa cópia de `tentativa.py` em `/tmp`, porta fictícia `sleep 12`, unidade com identificação exclusiva, SIGKILL somente no cliente, consulta de estado e conferência do gancho, com teto externo de 45 segundos.
+
+O corte permite conservar a vaga por essa mecânica existente. Alterar `bin/tentativa.py` implica repetir seus casos na VM. `app/docs/CORTES.md:2239,2242-2245`. Nenhum ensaio executado e nenhum arquivo alterado nesta leitura.
 
 ## 27/12 20:54 · sessao 2a6ac6f2be1f · - · - · origem=Ronald (tmux)
 
@@ -1211,183 +1754,4 @@ Nenhuma. As três correções resolvem D1, D2 e D3 (CLAUDE.md:213-242,263-269).
 - Execução independente da sonda, cortes efetivos por empresa e identificação das três empresas do portão de entrega, diante das quatro empresas da medição [nao verificado].
 - Permanecem os pontos de produção e as provas futuras indicados na x_7 e na x_8 [nao verificado].
 
-## 27/12 20:45 · sessao 9512b711f741 · SMOKE-NAVEGADOR-NAO-FECHA-SALDO · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar recorte, REDs e mutantes | onde: app/core/runner_quarentena.py:92
-
-### Decisões
-
-- **D-1.** Subteste vermelho transportado com identificação, descrição, mensagem e parâmetros preservados. `app/core/runner_quarentena.py:72`
-- **D-2.** Falhas de serialização continuam propagadas. `app/core/runner_quarentena.py:96`
-- **D-3.** Sete sondas reutilizam o prazo da página calculado pela sonda de referência. `app/core/tests/test_smoke_gaveta_carrega_uma_vez.py:26`
-- **D-4.** Driver aguarda a saída do Chromium por até dois segundos. `app/core/tests/smoke_feriado_chromium.js:69`
-- **D-5.** A espera termina com o evento `exit`. Impacto no tempo dos testes verdes [nao verificado]. `app/core/tests/smoke_feriado_chromium.js:72`
-- **D-6.** Guarda do zumbi com outra thread viva preservada. `app/core/tests/test_smoke_processo_prazo.py:272`
-
-### RED-CERTO
-
-**R-1 — Enviar o subteste original.**
-
-Antes:
-```python
-            subtest = SubtesteRemoto(subtest)
-```
-
-Mutante:
-```python
-            subtest = subtest
-```
-
-**R-1 — Engolir a falha.**
-
-Antes:
-```python
-        super().addSubTest(test, subtest, err)
-```
-
-Mutante:
-```python
-        super().addSubTest(test, subtest, None)
-```
-
-Ambos cobrados por `test_subteste_com_mock_conserva_vermelho_no_paralelo`. `app/core/tests/test_contract_tblib_no_paralelo.py:51`
-
-**R-2 — Restaurar as 300 voltas.**
-
-Antes:
-```javascript
-    while (performance.now() < __PRAZO_ETAPA_MS__) {
-```
-
-Mutante:
-```javascript
-    for (let i = 0; i < 300; i++) {
-```
-
-Cobrado por `test_resposta_lenta_e_resposta_que_nao_chega`. `app/core/tests/test_smoke_gaveta_carrega_uma_vez.py:79`
-
-**R-3 — Sair imediatamente.**
-
-Antes:
-```javascript
-    process.stderr.write('', () => process.stdout.write(JSON.stringify(veredito), () => saida.then(() => process.exit(0))));
-```
-
-Mutante:
-```javascript
-    process.stderr.write('', () => process.stdout.write(JSON.stringify(veredito), () => process.exit(0)));
-```
-
-**R-3 — Esperar indefinidamente.**
-
-Antes:
-```javascript
-      const limite = setTimeout(resolve, 2000);
-      navegador.once('exit', () => { clearTimeout(limite); resolve(); });
-```
-
-Mutante:
-```javascript
-      navegador.once('exit', resolve);
-```
-
-Ambos cobrados por `test_dom_aguarda_saida_do_chromium_com_limite`. `app/core/tests/test_smoke_feriado_chromium_encerramento.py:530`
-
-### Recorte para o Code
-
-- `core.tests.test_contract_tblib_no_paralelo`
-- `core.tests.test_quarentena`
-- `core.tests.test_smoke_gaveta_carrega_uma_vez`
-- `core.tests.test_smoke_resolver`
-- `core.tests.test_smoke_resolver_portas`
-- `core.tests.test_smoke_gaveta_do_posto`
-- `core.tests.test_smoke_supervisao_campo`
-- `core.tests.test_smoke_painel_campo`
-- `chamados.tests.test_atalho_he_na_central`
-- `colaboradores.tests.test_ui_vinculo_mostra_calendario`
-- `core.tests.test_smoke_feriado_chromium_encerramento`
-- `core.tests.test_smoke_processo_prazo`
-
-**Contagem medida por `git diff --numstat`** — 160 linhas entram, 17 saem, 11 arquivos autorizados.
-
-**Conferência estática** — `git diff --check` e análise sintática dos arquivos Python concluídos. Execução dos REDs, mutantes, suíte e sintaxe JavaScript [nao verificado], pendentes do Code. Node indisponível no ambiente da cópia. [nao verificado]
-
-LEI-AKITA: origem=runner_quarentena.py:92; testemunha=test_smoke_resolver_portas.py:51,91; RED=test_contract_tblib_no_paralelo.py:51,test_smoke_gaveta_carrega_uma_vez.py:79,test_smoke_feriado_chromium_encerramento.py:530; quem-mais-le=sete sondas do censo; juizes novos=0; padrao=n/a (instrumento).
-
-## 27/12 20:45 · sessao 607a149ab32b · ESCOPO-POR-BASE · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 2 | proximo: registrar a reconferencia e seguir a VEZ | onde: CLAUDE.md:47 [nao verificado]
-ITENS: (1) verde | (2) verde | (3) verde | (4) verde | (5) verde | (6) verde | (7) verde | (8) verde | QUEM E COMO verde | VEZ verde | Proibido verde | Pronto verde. `x_8_segunda_conferencia.md:2`, `CLAUDE.md:46-49`. [nao verificado]
-
-**DIVERGENCIA**
-
-Nenhuma. `x_7_texto_corrigido.txt:12`, `CLAUDE.md:46-49`.
-
-**OBSERVACAO**
-
-1. **Correção 4 — verde.** A inclusão de “em 27/12/2026, comp nenhuma” satisfaz integralmente a exigência `<pessoa, dia, comp>` e preserva a data e a competência declaradas no aval. Fecha a divergência da x_9 sem alterar a decisão do Ronald. `app/docs/CORTES.md:2868-2869`, `CLAUDE.md:47`.
-2. A inclusão não cria divergência nova com o aval nem com as correções 1 a 3. Permanecem os verdes anteriores e as 12 observações da x_6. `x_7_texto_corrigido.txt:3-15`, `x_9_terceira_conferencia.md:12`.
-
-**NAO VERIFICADO**
-
-- Medições efetivas de produção, entrega da competência 12/2026, conclusão das quatro precedências e recibo válido da reconferência [nao verificado].
-
-
-
-## 27/12 20:45 · sessao 294ab9497361 · HAIKU-OPERADOR-PERGUNTA · verificador · origem=Code
-
-RESUMO: vermelho | divergencias 1 | observacoes 15 | proximo: devolver o item (3) ao Ronald | onde: app/core/views.py:29-40
-ITENS: (1) verde | (2) verde | (3) vermelho | (4) verde | (5) verde | (6) verde | (7) verde | (8) verde | (9) verde | (10) verde | EMENDA verde | VEZ verde | Proibido verde | Pronto verde. [nao verificado]
-
-### DIVERGENCIA
-
-**D2 — Item (3), ainda aberta.** A correção 2 preserva o escritor oficial, cumprindo a LEI-AKITA 7. Entretanto, condiciona a entrega ao diário à próxima chamada daquela sessão. x_5_texto_corrigido.txt:6-12; CLAUDE.md:26-28.
-
-Contraexemplo: a mensageria cai, a pendência fica na sessão e o administrador entra novamente. O sistema apaga a sessão anterior. A queda fica somente no log do core, contrariando «e o diario grava que caiu» e a LEI-AKITA 9. app/core/views.py:29-40; app/core/tests/test_sessao_unica.py:24-31; app/docs/CORTES.md:2895; CLAUDE.md:30-32.
-
-**Correção mínima:** garantir a conservação e entrega da pendência independentemente do encerramento da sessão. Mantido o desenho proposto, falta a palavra de Ronald: «Aceito que a queda sem entrega confirmada, quando a sessão terminar ou nunca voltar a chamar, fique somente no log do core.» CLAUDE.md:238-243.
-
-### OBSERVACAO
-
-- A correção 1 continua aprovada. D1 permanece encerrada, inclusive na EMENDA. app/docs/CORTES.md:2268,2892,2901.
-- Nenhuma divergência adicional identificada decorrente das correções. Permanece D2. CLAUDE.md:26-32.
-- As doze observações de x_6 entram integralmente no contrato. x_6_primeira_conferencia.md:11-22.
-- **13. Diário:** provar confirmação de escrita efetiva, reenvio sem duplicação após perda da confirmação e conservação da hora original. O escritor atual é best-effort e o campo temporal usa `auto_now_add`. mensageria/nucleo/diario.py:128-147; mensageria/nucleo/models.py:217.
-- **14. Deploy:** o script atual recarrega as três cascas juntas. A precedência da mensageria exige prova, mantendo a compatibilidade nas duas ordens. bin/deploy.sh:335-351.
-- **15. VEZ:** dois cortes posteriores acrescentam a CENTRAL-DE-ACAO-LISTA-F5 e a FOLHA-GESTAO-ETAPA-3 antes da construção do Haiku. Atualizar o rito conforme essas emendas expressas. app/docs/CORTES.md:2931,2940,2952,2961.
-
-### NAO VERIFICADO
-
-- Execução e resultados da medida informada, conteúdo da referência guardada, estado dos pousos e vagas, RETOMA-VAGA integral, notas e selos futuros [nao verificado].
-
-## 27/12 20:44 · sessao bd63e2fee8ef · FOLHA-GESTAO-ETAPA-3 · verificador · origem=Code
-
-RESUMO: vermelho | divergencias 1 | observacoes 13 | proximo: seguir a comparacao so leitura e pedir dispensa literal da pergunta (2) ao Ronald | onde: CLAUDE.md:263
-ITENS: (1) verde | (2) verde | (3) verde | (4) verde | (5) verde | (6) verde | (7) verde | EMENDA verde | VEZ verde | Proibido verde | Pronto verde | ENTRADA-DE-OBRA (2) vermelho (CLAUDE.md:263-269). [nao verificado]
-
-**DIVERGENCIA**
-
-- **D3 permanece.** A correção afirma que a pergunta (2) «se registra e nao barra». A lei determina «Vale para toda abertura, LACO e BO» (CLAUDE.md:263-269). O corte literal autoriza o produto, mas não contém essa dispensa (app/docs/CORTES.md:2948-2967).
-- Falta Ronald dizer expressamente: **«A pergunta (2) da ENTRADA-DE-OBRA se registra e nao barra: e pedido meu de produto.»** Há precedente literal em app/docs/CORTES.md:2751.
-
-**OBSERVACAO**
-
-- Correção 1 **verde**. O cálculo disparado pelo clique decorre do escopo literal autorizado. A abertura permanece lendo o retrato gravado (CLAUDE.md:213-216, app/docs/CORTES.md:2953-2955).
-- Correção 2 **verde**. Preserva a proteção da competência guardada, conforme DINHEIRO item 2 e L-113. Existe função própria para consultar essa guarda por empresa, `empresas_com_competencia_guardada` (.claude/skills/dinheiro-e-exportacao/SKILL.md:36-45, app/docs/LEIS.md:161, app/ponto/services/fechamento.py:1950-1963).
-- Nenhuma divergência nova nas três correções. A terceira conserva D3 (CLAUDE.md:263-269).
-- As 13 observações da x_7 seguem integralmente para o dossiê e o contrato, conforme o rito de entrada (.claude/skills/fila-e-dossie/SKILL.md:32-35).
-
-**NAO VERIFICADO**
-
-- O alegado verde da correção 3 de CONTAS-E-SETORES. O corte foi localizado em app/docs/CORTES.md:2866, mas essa reconferência permanece [nao verificado].
-- Medições de produção, entrega de 12/2026, desempenho e provas dos pousos [nao verificado].
-
-## 27/12 20:44 · sessao f1a5ebcec691 · - · - · origem=Ronald (tmux)
-
-Central inventariada e resultado enviado ao agente principal. Contagem de 11 entradas de gravação, envio ou acesso direto a workflow de gravação, incluindo dois efeitos implícitos de GET. Os atos internos do diagnóstico situacional e respectivos caminhos compartilhados com o espelho da Resolver foram identificados em separado. Nenhum arquivo alterado. Testes identificados por arquivo e linha, sem execução. [nao verificado]
-
-## 27/12 20:44 · sessao 8af69292f322 · - · - · origem=Ronald (tmux)
-
-Fio completo: 6 linhas, sendo Liberar, Assumir, Enviar, alterar status, Encerrar perguntas marcadas e Regularizar batidas. Gaveta `modal_fio` da Central: 28 linhas, contando os dois botões cegos, os dois atos da janela de troca e o efeito de marcar mensagens como lidas. O link telefônico do cabeçalho abre o discador externo, sem gravação no sistema demonstrada (`app/templates/colaboradores/partials/_cabecalho_ficha.html:9`). Inventário, permissões, sete portas, consumidores da auditoria e testes enviados ao agente principal. Nenhum arquivo alterado.
-
-_7647 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7653 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
