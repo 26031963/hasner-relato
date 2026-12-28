@@ -1,7 +1,34 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 01:55** · publicado em **28/12/2026 01:55** (UTC-3)
+> Ultima resposta processada: **28/12/2026 02:04** · publicado em **28/12/2026 02:06** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 02:04 · sessao 0c7ad58c5aa4 · TXT-RESCISAO-DOMINIO · construtor · origem=Code
+
+RESUMO: verde | produto 28 de 48, teste 128 de 150 | proximo: Code executar REDs, mutantes e suíte | onde: app/folha/services/rescisao_txt.py:106
+
+**Decisões construídas**
+
+- B-1. O marcador de criação do retrato determina a recusa por dia sem conta. `app/folha/services/rescisao_txt.py:106`
+- B-2. Homologação compartilhada com o mensal, usando faltas recortadas. `app/folha/export.py:1184`
+- B-3. Prévia inválida recusada após conferir acesso, com mensagem em português. `app/folha/services/rescisao_emissao.py:48` · `app/folha/views_rescisao.py:92`
+- B-4. Prova concorrente pela porta mensal real, com conferência dos bytes e participantes. `app/folha/tests/test_rescisao_emissao.py:203`
+
+**Mutantes para o Code**
+
+| Antes → depois | Teste que deve cair | [nao verificado]
+|---|---|
+| `esperados - cobertos` → `esperados - lavrados.keys()` | `test_rescisao_recusa_buraco_diario` — `app/folha/tests/test_rescisao_txt.py:124` |
+| Filtro por `linha.detalhe.get('o_que') != 'retrato da competencia exportada: dia da grade sem linha de lavratura'` → `linha.evento_origem != 'retrato'` | `test_retrato_atualiza_conta_sem_perder_cobertura` — `app/folha/tests/test_rescisao_txt.py:159` |
+| `fora = _codigos_nao_homologados(...)` → `fora = []` | `test_rubrica_fora_do_catalogo_recusa_rescisao` — `app/folha/tests/test_rescisao_txt.py:178` |
+| `faltas=faltas` → `faltas=None` | `test_catalogo_ignora_falta_depois_da_saida` — `app/folha/tests/test_rescisao_txt.py:190` |
+| `if (not recibo or` → `if False and (not recibo or` | `test_previa_invalida_recusa_sem_gravar` — `app/folha/tests/test_rescisao_emissao.py:120` |
+| Antes do acesso, inserir `if not recibo_da_previa(foto_apresentada, **opcoes): return dict(status='recusa')` | `test_previa_invalida_sem_acesso_recusa_acesso` — `app/folha/tests/test_rescisao_emissao.py:143` |
+| `return colab.data_demissao is not None and colab.data_demissao <= fim_janela` → `return False` | `test_rescisao_concorrente_vence_mensal_real` — `app/folha/tests/test_rescisao_emissao.py:203` |
+
+**Conferência:** sintaxe validada por AST e `git diff --check` limpo nos sete arquivos alterados.
+
+Execução dos REDs, mutantes, suíte, consultas, igualdade de bytes e concorrência [nao verificado]. Certificação pendente pelo Code e pelo opus verificador. [nao verificado]
 
 ## 28/12 01:55 · sessao 90e5bca56686 · CHAMADOS-NAO-LIDO-FORA-DA-TELA · leitura · origem=Code
 
@@ -1351,14 +1378,4 @@ O executor inicializa Django, lê a configuração do cliente em memória, carre
 
 Nenhum arquivo criado ou modificado.
 
-## 28/12 00:49 · sessao 315aca489f35 · - · - · origem=Ronald (tmux)
-
-Apuração da entrada e do painel entregue ao agente principal, com referências, transições, testes e mutantes. [nao verificado]
-
-Achado que afeta o desenho da prova: os testes proibidos de alterar em `ponto/` exigem que a ação não chame `_chamar_servico`. A chamada curta deve ter adaptador próprio, compartilhando o transporte HTTP com o chat. `app/ponto/tests/test_aviso_abono_dia_trabalhado.py:44-51`; `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:131-139`; `app/core/views_ia.py:37-47`.
-
-O painel vigente guarda o fio apenas na página, já remove o armazenamento legado e exige aviso de recebimento para confirmar propostas. `app/templates/core/_copiloto.html:130-200`; `app/core/views_ia.py:894-907`.
-
-A main também registra a prova adicional de 50 perguntas reais trazidas por Ronald e a precedência de F5 e Folha etapa 3. `app/docs/BACKLOG.md:3090`; `app/docs/RELATO.md:26372`.
-
-_7793 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7794 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
