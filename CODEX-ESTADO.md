@@ -1,7 +1,258 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 18:48** · publicado em **28/12/2026 18:47** (UTC-3)
+> Ultima resposta processada: **28/12/2026 18:51** · publicado em **28/12/2026 18:52** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 18:51 · sessao 58c4af8744f6 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
+
+RESUMO: falta lei 1 | teto 350/320 linhas | testes que mudam 14 | proximo: decidir prioridade fora do feriado e liberar ajuste das premissas dos testes | onde: app/ponto/motor_calculo_v2.py:2798-2826
+
+## 1. A regra hoje
+
+O motor calcula o vão entre a saída anterior e a entrada seguinte. Aceita **0 ≤ vão ≤ 6 horas**, inclusive no mesmo dia civil, independentemente de feriado e para todas as classes. Uma entrada aberta anterior não fornece saída para a herança. `app/ponto/motor_calculo_v2.py:2798-2843`
+
+Há duas exceções: cobertura do partido confirmada pelas pontas do juiz e troca de vínculo confirmada pelos dois pareamentos da borda. Fora delas, o motor substitui o dia pelo do período anterior. `app/ponto/motor_calculo_v2.py:2804-2826`
+
+O dia resultante governa competência, folga, cálculo do período, falta, DSR, pontualidade e distribuição diária, chegando ao espelho, DiaPago e exportação. `app/ponto/motor_calculo_v2.py:2847-2879,3067-3072,3122-3147`; `app/ponto/services/espelho.py:367`; `app/ponto/services/dia_pago.py:185`; `app/folha/porta_export.py:106`
+
+| Corte | Letra vigente e alcance |
+|---|---|
+| RAMO2-LEI-A | “no dia de feriado, a heranca vence a borda: intervalo menor que 6 h entre pares = mesma jornada”. Alcance expresso no feriado. `app/docs/CORTES.md:895` |
+| HERANCA-PELO-CINCO | “par em D+1 feriado ligado a D por vao < 6 h e jornada de D; D folga comum = folga comum para os dois pares, zero HE100-feriado”. Alcança D comum quando D+1 é feriado. `app/docs/PROMPTS.md:3579` |
+| RAMO2-6H-E-PISTA3 | “a regra 0 <= _gap_h <= 6 e da MotorBase e vale para todo motor”. Alcança dias comuns. A borda exata tem ticket próprio. `app/docs/PROMPTS.md:3481` |
+| QUATRO-1310, 1330, 1335 | O item (3) original foi substituído. Vigora “valor igual (borda inclusiva fica, 6 h exatas na fatia de borda do mesmo ticket)” e “PROIBIDO segundo numero de vao”. O QUATRO-C confirma o item (3) do 1335. Alcance geral. `app/docs/PROMPTS.md:3494-3498` |
+| CINCO-RESPOSTAS | “com Codex conferindo o 480+480 contra RAMO2-LEI-A e L-085”. Conserva o encaminhamento do vão ao ticket próprio, sem estabelecer outro limite. `app/docs/PROMPTS.md:3500` |
+
+## 2. O juiz cumpre
+
+A herança entra no **terceiro passo de x_2**, reconhecimento da continuidade, depois do vínculo e do papel comprovado da ata, antes de atribuir `Turno.data_turno`. `app/ponto/turnos.py:319,1328-1341,1474-1487`
+
+Predicado proposto para o juiz existente: saída anterior real e fechada; par seguinte apurável; vão entre instantes de 0 a 21.600 segundos inclusive; mesmo vínculo; nenhuma entrada comprovadamente pertencente a outra jornada; envelope de até 26 h. A borda inclusiva conserva o valor vigente. `app/ponto/motor_calculo_v2.py:2802-2843`; `app/docs/LEIS.md:155`; `app/docs/PROMPTS.md:3497`; `app/docs/CORTES.md:3074`
+
+O juiz já confronta o `hf` anterior com o `hi` candidato, protege a entrada reconhecida pela ata e distingue luz isolada de papel comprovado. O marco da célula seguinte ou a ata que identifica nova entrada prevalece sobre a presunção temporal. `app/ponto/turnos.py:976-1010,1653-1702,1747-1750`; `app/docs/LEIS.md:119,121`
+
+Em col820, x_2 registra duas jornadas preservadas pelo juiz e acréscimos indevidos de 1.228,2 e 436,7 min pelo motor. Qual marco ou papel concreto comprova cada entrada seguinte está [nao verificado]. A prova exigida é conservar as duas jornadas sem transferir minutos entre elas. `app/ponto/motor_calculo_v2.py:2826`; `app/docs/LEIS.md:119`
+
+Manter dois blocos com o mesmo dia julgado é necessário quando o vão pertence à jornada, mas não constitui pausa reconhecida. Fundir automaticamente os blocos alteraria intra e HE. `app/ponto/motor_calculo_v2.py:618-626,3310-3311`; `app/docs/PROMPTS.md:2852`
+
+## 3. Separadores por classe
+
+| Classe | Separador vigente e código | Vão inferior a 6 h |
+|---|---|---|
+| 12x36 | 3 h. `app/ponto/motor_calculo_v2.py:835,3159,3989` | Até 3 h, continuidade conforme marcas. Entre 3 e 6 h, pode conservar o dia em blocos distintos. |
+| Comercial | 3 h. `app/ponto/motor_calculo_v2.py:835,3622` | Mesmo tratamento da base. |
+| Partido | 0 h, marcos internos dividem blocos. `app/ponto/motor_calculo_v2.py:531-535,3310-3311` | Conserva os blocos; herança pode determinar o mesmo dia. |
+| Plantão | 8 h. `app/ponto/motor_calculo_v2.py:3956-3960` | Seis horas não reduzem o separador de 8 h. |
+| 5x2 e 6x1 | Conforme a classe geométrica escolhida pela fábrica. `app/ponto/motor_calculo_v2.py:4081-4143` | Aplica o separador da classe correspondente. |
+| Intermitente | Herda 3 h do 12x36. `app/ponto/motor_calculo_v2.py:4018,835` | Mesmo tratamento da base, sem transformar convocação em folga. `:2750-2754` |
+
+**Precedência:** vínculo vence pela L-132; nova jornada comprovada pela L-085/L-087; pausa comprovada pela ata independe do separador; no feriado a RAMO2 vence a borda. Fora do feriado, preservar os separadores e o dia herdado é compatível enquanto forem blocos da mesma jornada. A precedência quando o separador efetivamente declara outra jornada e falta prova conclusiva é a lacuna do item 7. `app/docs/LEIS.md:119,121,155`; `app/docs/PROMPTS.md:2852,3497`; `app/docs/CORTES.md:895,3074`
+
+## 4. Troca de vínculo
+
+- Par 22h–02h permanece inteiro no vínculo antigo, 240 min em D; par 06h–11h pertence ao novo, 300 min em D+1. A L-132 prevalece sobre a herança. `app/docs/LEIS.md:155`
+- Troca na volta da pausa: pela letra “jornada nao atravessa troca de vinculo”, 19h–04h30 fornece 570 min em D e 05h30–07h fornece 90 min em D+1. O vão de 60 min permanece sem trabalho. `app/ponto/tests/test_ramo2_heranca_vao.py:559-567`; `app/docs/LEIS.md:155`
+- A alimentação deve aproveitar o vínculo do dia já resolvido, com o mesmo lote de marcas para ambas as vigências. Atualmente o fechamento entrega dois juízos da borda ao motor. `app/ponto/services/fechamento.py:268-278,355-389`; `app/escala/alimentacao.py:287-299`
+- O alerta interjornada é determinado pela L-132, porém sua construção consta pendente. `app/docs/BACKLOG.md:2204`
+
+## 5. Testes [nao verificado]
+
+Na tabela, **P = passa sem mudar**, como exigência contratual, execução [nao verificado]. **M = muda** pela lei indicada. **P† = gabarito a preservar, mas existe incompatibilidade estrutural que impede prometer passagem literal.**
+
+Arquivo `app/ponto/tests/test_ramo2_heranca_vao.py`, nomes sem o prefixo `test_`.
+
+| Nome | Linha | Veredito |
+|---|---:|---|
+| RED_janela_de_he_libera_o_feriado_pelo_dia_da_jornada (banco) | 113 | M, premissa do juiz D/D+1 → D/D quando herda; dinheiro igual, RAMO2. |
+| RED_vao_de_5h_herda_o_dia_do_inicio_com_feriado | 123 | M, mesma premissa, RAMO2/HERANCA-PELO-CINCO. |
+| RED_janela_de_he_libera_o_feriado_pelo_dia_da_jornada | 151 | M, mesma premissa, RAMO2. |
+| RED_periodo_normal_dobra_no_feriado_do_dia_herdado | 154 | M, mesma premissa, RAMO2. |
+| RED_tela_pdf_e_lavras_leem_o_dia_herdado_na_vespera_do_feriado | 170 | P |
+| RED_ft_sem_resposta_geometrica_consulta_a_jornada_publicada | 251 | P†, simula a ausência de resposta de J09. |
+| RED_ft_atual_exige_a_chave_da_jornada_publicada | 274 | P |
+| RED_app_soma_os_dois_periodos_no_dia_publicado | 289 | P† |
+| RED_A_vinculo_unico_preserva_a_heranca_na_abertura_da_janela | 326 | P† |
+| RED_B_cada_par_conta_uma_vez_nas_duas_competencias_e_na_janela_conjunta | 338 | P†, conserva 480+480. |
+| C_volta_da_pausa_conta_no_turno_noturno | 350 | P†, conserva 660 ou 570+90 no mesmo dia. |
+| D_jornadas_distintas_nas_bordas_do_vao_e_da_fatia | 377 | P†, conserva 0, 21600 e 21601 segundos. |
+| RED_virada_quando_os_dois_pares_caem_no_mesmo_dia_civil | 424 | P, 240/240. |
+| RED_troca_de_noturno_para_diurno_nao_duplica_o_segundo_par | 445 | M, 540/0 → 240/300, L-132. |
+| RED_troca_de_diurno_para_noturno_nao_perde_o_segundo_par | 449 | M, 540/0 → 240/300, L-132. |
+| RED_comercial_e_partido_publicam_o_dia_do_corte | 453 | M, 540/0 → 240/300, L-132. |
+| RED_comercial_e_partido_leem_o_dia_herdado_sem_virada_de_vinculo | 466 | P† |
+| RED_alerta_de_folga_semanal_nomeia_o_dia_herdado | 479 | P† |
+| RED_base_reflete_as_extras_e_os_dias_de_trabalho_da_jornada | 490 | P |
+| RED_banco_comercial_desconta_extras_na_semana_do_dia_publicado | 532 | M, 540 → 240 min na fatia antiga; saldo −7,57 → −8,57 h, L-132. |
+| RED_reflexo_dsr_comercial_usa_o_corte_nas_extras_e_no_divisor | 537 | M, reflexo 4 → 0 h na fatia antiga, L-132. |
+| RED_presenca_dsr_comercial_le_o_dia_publicado | 545 | P |
+| RED_troca_na_volta_da_pausa_nao_duplica_a_cauda_do_plantao | 559 | M, 660/0 → 570/90, L-132. |
+| RED_espelho_entrega_dna_e_vinculo_da_vespera_no_pad | 569 | M, vazio → 300 min em D+1, L-132. |
+| RED_pdf_e_espelho_leem_o_mesmo_corte_quando_o_vinculo_ativo_cobre_a_vespera | 611 | M, 0/0/5 → 5/5/5 h nos três subcasos, L-132 e dono da célula. |
+| RED_pdf_comp12_le_a_apuracao_da_tela_com_a_vespera_inteira | 680 | P† |
+| RED_resumo_recorta_a_cauda_pelo_dia_publicado | 730 | M, 9/0 → 4/5 h; cards 2/0 → 1/1, L-132. |
+| RED_espelho_le_o_dia_da_jornada_sem_virada_de_vinculo | 753 | P† |
+| RED_cards_conservam_periodos_com_a_mesma_entrada | 803 | P |
+| RED_feriado_da_virada_preserva_a_cauda_e_o_dia_da_folga_trabalhada | 816 | M, 540 → 240 min na comp 11; 300 min em D+1 pelo novo vínculo, L-132. Rubrica final [nao verificado]. |
+| D_pergunta_1_sem_as_duas_pontas_do_juiz_preserva_as_bordas_legadas | 854 | P† |
+| RED_virada_exige_a_mesma_saida_nos_dois_juizos | 866 | P† |
+| E_periodo_aberto_nao_fornece_saida_para_a_heranca | 884 | P |
+| F_plantao_unico_na_borda_conta_so_na_competencia_11 | 896 | P |
+| RED_contador_de_anomalias_recorta_pelo_dia_julgado | 904 | P |
+| RED_anomalia_conta_so_no_vinculo_da_celula_do_turno | 942 | P |
+| RED_entrada_aberta_da_madrugada_conta_no_turno_da_vespera | 963 | P |
+| H_feriado_conserva_240_minutos_com_escala_certa_e_incerta | 983 | P |
+
+São 10 mudanças propostas de gabarito pela L-132 e quatro mudanças da premissa do juiz pela RAMO2. Valores derivados em leitura, execução [nao verificado]. `app/ponto/tests/test_ramo2_heranca_vao.py:68-109,437-464,503-543,559-678,730-751,816-852`
+
+**Bloqueio literal:** `conferir_juiz` exige D/D+1 nos mesmos pares que outros testes exigem D/D no dinheiro. Um único `Turno.data_turno` não pode satisfazer ambos. Os testes P† precisam conservar o gabarito financeiro e ter autorização para adequar a premissa estrutural. `app/ponto/tests/test_ramo2_heranca_vao.py:59-77,338-348,367-375,854-882`
+
+Demais leitores encontrados, em `app/ponto/tests/` salvo caminho indicado. Os nomes abaixo são identificados pelas linhas dos respectivos métodos.
+
+| Arquivo e testes | Veredito | [nao verificado]
+|---|---|
+| `test_feriado_um_juiz.py:982,990,1175,1186,1193,1259` — partição, lavra, dobra, troca e segundo par | P |
+| `test_feriado_um_juiz_porta.py:687,1240,1247,1253,1259,1264,1269,1274,1281,1285` — partido, feriado D/D+1, trocas e turno contínuo | P |
+| `test_motor_partido_dia_do_turno.py:98,101,105,110,126,140,148,152` — cobertura, feriado, vão, DNA, HE diária/semanal | P |
+| `test_motor_comercial_dia_do_turno.py:68,72,76` — volta da pausa, feriado seguinte e feriado inicial | P |
+| `test_o280_bateria_da_lei.py:1589,1609,1634,1666,1680,1696,4575` — F10d/e/h/i e V3 | P, inclusive preservação dos xfails existentes. |
+| `test_o93_dia_da_jornada.py:55,61,74,86,91,95` — plantão, cauda, intervalo e aberta | P |
+| `test_o93_dia_da_jornada.py:109` — selo do fim anterior | P†, selo exige expressão no motor. |
+| `test_dia_causa_c.py:180,213` — C6 e C9 | P |
+| `test_ultimo_dia_da_competencia.py:318,335`; `test_dupla_contagem_dia20.py:30` | P |
+| `test_dia_da_jornada_e_legivel.py:32,52,74` — publicação e consumo do mapa | P |
+| `app/relatorios/tests/test_pdf_sem_regra_propria.py:127,135` | P |
+| `test_contract_no_batida_date.py:309,427`; `app/core/tests/test_medida_turno_do_par.py:208,480,685,707` — catracas e detectores | P†, adequação estrutural obrigatória para certificar a retirada. |
+
+## 6. Contrato dos seis lugares
+
+| Lugar | Recebe → entrega; demais leitores | RED e prova exigida |
+|---|---|---|
+| J06 `motor_calculo_v2.py:635` | Turnos julgados → células pelos dias da jornada. Ata já consumida pelo juiz. `app/ponto/adaptador_motor.py:36-82` | Col200, diferença isolada e falta falsa; conferir 240 min pela lei e nenhuma duplicação. |
+| J07 `motor_calculo_v2.py:743` | Par com dia → período sem substituição de pontas pelo motor. Seleção também lê os pares. `app/ponto/selecao_periodo.py:39` | Ata incompleta, batida invertida e 14 noites partidas; mesmas pontas apuráveis do juiz. |
+| J08 `motor_calculo_v2.py:744` | Intervalos julgados do turno → intervalos do próprio período, preservando blocos. `app/ponto/adaptador_motor.py:81` | Pausa deslocada, múltiplas pausas e partido de 7 h; `test_motor_partido_dia_do_turno.py:105-110`. |
+| J09 `motor_calculo_v2.py:1060` | Dia declarado do par → janela de HE e cadastro correspondente. Leitores `:1790,3245,3700`. | Madrugada com régua diferente, mensal e avulso; nenhuma reserva civil no motor. |
+| J18 `motor_calculo_v2.py:2798` | Par e seu dia → recorte mensal e mapa publicado. Leitores `:2847-2879,3146`. | Virada de competência e vínculo nos dois sentidos, soma uma vez; `test_dupla_contagem_dia20.py:30`. | [nao verificado]
+| J19 `motor_calculo_v2.py:2826` | Jornada já julgada → apropriação sem reclassificação temporal. | Col820, 240+300, 480+480, folga/feriado, aberta e 360 min exatos; provas do item 5. |
+
+Ordem proposta: parte (2) pronta em cópia; predicado das seis horas no juiz; adaptador e J06–J08 juntos; J09; J18–J19 juntos. Uma fotografia dos fatos, inclusive para crédito parcial e seleção de períodos. `app/ponto/motor_calculo_v2.py:587-588,2734-2744,2936-2973`; `app/ponto/selecao_periodo.py:39`
+
+Teto proposto de 350 linhas de produto, incluindo a transferência da herança ao juiz, 320 de testes e uma volta. Estimativa [nao verificado]. Causa B continua fechada. `app/docs/CORTES.md:1328,1593,3077`
+
+Quatro invariantes: juiz único; ausência de default civil fora do juiz; indenização exclusivamente pela marca conforme L-031/L-032; DIFF por competência e opus final. `app/docs/CORTES.md:1011`
+
+Portão: casos MOTOR, gabaritos da parte (2), testes acima, mutantes, inteira, DIFF 10/11/12 e 01/2027 por pessoa e rubrica, competência exportada protegida. Qualquer piora pela lei ou estouro do teto encerra a volta e reverte a fatia inteira pelo SHA. `app/docs/CORTES.md:1017,1328`; `CLAUDE.md:163-177`
+
+## 7. O que falta decidir
+
+| Caso sem precedência expressa | População e opções |
+|---|---|
+| Dia comum, mesmo vínculo, vão curto, separador indica outra jornada e ata/marcos são inconclusivos. `app/docs/PROMPTS.md:2852,3497`; `app/docs/CORTES.md:3074` | [nao verificado]. Sonda futura: contar pessoas distintas por competência e classe, pares apuráveis fechados, vão ≤ 360 min, D e D+1 sem feriado, separador contrário, sem prova de outra entrada; comparar **A**, conservar apropriação legada em D, com **B**, separar em D+1. Medir HE, noturno, intra, DSR, falta, atraso e antecipada por dia e competência. |
+
+Os anexos mostram 8, 9 e 10 pessoas afetadas isoladamente por J19 em outubro, novembro e dezembro, e x_1 informa sete em janeiro. Quantas pertencem especificamente à lacuna acima está [nao verificado]. `app/ponto/motor_calculo_v2.py:2826`
+
+**Recomendação única:** confirmar a precedência do vão em dia comum sem prova de outra jornada e permitir adequar as premissas estruturais dos testes, preservando seus valores financeiros. Só então autorizar a fatia 3, dentro do teto proposto. `app/ponto/tests/test_ramo2_heranca_vao.py:59-77`; `app/docs/PROMPTS.md:3497`
+
+## 28/12 18:51 · sessao eda7cae90be0 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
+
+RESUMO: com atraso 3 | sem atraso 1 | em aberto 15 | cadastro 0 | sem lei 3 | proximo: conferir contra as duas contas | onde: app/docs/LEIS.md:652
+
+```json
+[
+  {"i":1,"dia":"col382 2026-11-10","resposta":"decidido","entrada":"11/11 00:02","saida":"11/11 07:51","atraso":2,"antecipada":0,"se_fosse_atraso":2,"motivo":"Entrada atrasada; pausa 04:10:31–05:01:26. Teto de 2min16s. L-085 e L-093, app/docs/LEIS.md:119 e app/docs/LEIS.md:113."},
+  {"i":2,"dia":"col272 2026-12-09","resposta":"em aberto","entrada":null,"saida":"10/12 05:57","atraso":null,"antecipada":null,"se_fosse_atraso":381,"motivo":"Entrada faltante; saída da pausa 00:22:58, volta 01:21:24. L-087 e L-088, app/docs/LEIS.md:121 e app/docs/LEIS.md:652."},
+  {"i":3,"dia":"col218 2026-11-21","resposta":"em aberto","entrada":null,"saida":"22/11 05:00","atraso":null,"antecipada":null,"se_fosse_atraso":322,"motivo":"Entrada faltante; pausa 02:22:01–03:22:03. Aplicação direta do corte de entrada esquecida, app/docs/LEIS.md:652."},
+  {"i":4,"dia":"col382 2026-09-30","resposta":"decidido","entrada":"01/10 01:01","saida":"01/10 07:50","atraso":57,"antecipada":0,"se_fosse_atraso":57,"motivo":"Entrada atrasada; pausa 03:55:02–04:40:58. Teto de 57min05s. L-085 e L-093, app/docs/LEIS.md:119 e app/docs/LEIS.md:113."},
+  {"i":5,"dia":"col218 2026-10-15","resposta":"em aberto","entrada":null,"saida":"16/10 05:00","atraso":null,"antecipada":null,"se_fosse_atraso":315,"motivo":"Entrada faltante; pausa 02:15:08–03:15:06. Perguntar pela entrada. app/docs/LEIS.md:122 e app/docs/LEIS.md:652."},
+  {"i":6,"dia":"col515 2026-10-09","resposta":"em aberto","entrada":null,"saida":"10/10 07:03","atraso":null,"antecipada":null,"se_fosse_atraso":416,"motivo":"Entrada faltante; saída da pausa retroativa 02:00:00; primeira batida de chão é volta 02:59:26. app/docs/LEIS.md:652."},
+  {"i":7,"dia":"col113 2026-11-01","resposta":"em aberto","entrada":null,"saida":"02/11 07:01","atraso":null,"antecipada":null,"se_fosse_atraso":419,"motivo":"Entrada faltante; pausa registrada 02:01:00–03:00:00. Todas as marcas são retroativas, lastro [nao verificado]. app/docs/LEIS.md:652."},
+  {"i":8,"dia":"col220 2026-12-18","resposta":"em aberto","entrada":null,"saida":"19/12 07:00","atraso":null,"antecipada":null,"se_fosse_atraso":240,"motivo":"Entrada faltante; pausa deslocada 03:01:26–04:00:18; tipos invertidos. app/docs/LEIS.md:121 e app/docs/LEIS.md:652."},
+  {"i":9,"dia":"col297 2026-11-19","resposta":"em aberto","entrada":null,"saida":"20/11 07:00","atraso":null,"antecipada":null,"se_fosse_atraso":189,"motivo":"Entrada faltante; pausa registrada 02:09:00–03:09:00. Todas as marcas retroativas, lastro [nao verificado]. app/docs/LEIS.md:652."},
+  {"i":10,"dia":"col037 2026-10-05","resposta":"em aberto","entrada":null,"saida":"06/10 07:01","atraso":null,"antecipada":null,"se_fosse_atraso":420,"motivo":"Entrada faltante; pausa 02:00:15–03:00:38. Corte de entrada esquecida, app/docs/LEIS.md:652."},
+  {"i":11,"dia":"col174 2026-09-23","resposta":"em aberto","entrada":null,"saida":"24/09 05:00","atraso":null,"antecipada":null,"se_fosse_atraso":324,"motivo":"Entrada faltante; pausa 02:32:11–03:24:34; tipos invertidos. app/docs/LEIS.md:121 e app/docs/LEIS.md:652."},
+  {"i":12,"dia":"col037 2026-10-09","resposta":"em aberto","entrada":null,"saida":"10/10 07:01","atraso":null,"antecipada":null,"se_fosse_atraso":419,"motivo":"Entrada faltante; pausa 02:00:04–03:00:40. Corte de entrada esquecida, app/docs/LEIS.md:652."},
+  {"i":13,"dia":"col857 2026-11-28","resposta":"sem lei","entrada":null,"saida":"29/11 07:00","atraso":null,"antecipada":null,"se_fosse_atraso":237,"motivo":"00:57:30 pode ser entrada atrasada ou marco da pausa. Corte de três marcas insuficiente para duas. app/docs/LEIS.md:121 e app/docs/LEIS.md:652."},
+  {"i":14,"dia":"col174 2026-10-24","resposta":"em aberto","entrada":null,"saida":"25/10 04:57","atraso":null,"antecipada":null,"se_fosse_atraso":332,"motivo":"Entrada faltante; pausa 02:32:15–03:31:49; tipos invertidos. app/docs/LEIS.md:121 e app/docs/LEIS.md:652."},
+  {"i":15,"dia":"col218 2026-11-30","resposta":"em aberto","entrada":null,"saida":"01/12 05:00","atraso":null,"antecipada":null,"se_fosse_atraso":329,"motivo":"Entrada faltante; pausa 02:29:01–03:29:07. Corte de entrada esquecida, app/docs/LEIS.md:652."},
+  {"i":16,"dia":"col922 2026-11-24","resposta":"sem lei","entrada":null,"saida":"25/11 07:02","atraso":null,"antecipada":null,"se_fosse_atraso":237,"motivo":"04:00 retroativa pode representar volta ou entrada atrasada; lastro [nao verificado]. Duas marcas sem desempate. app/docs/LEIS.md:121 e app/docs/LEIS.md:652."},
+  {"i":17,"dia":"col515 2026-10-11","resposta":"em aberto","entrada":null,"saida":"12/10 07:05","atraso":null,"antecipada":null,"se_fosse_atraso":411,"motivo":"Entrada faltante; saída da pausa 01:50:30, volta retroativa 03:00:00. app/docs/LEIS.md:652."},
+  {"i":18,"dia":"col200 2026-11-02","resposta":"em aberto","entrada":null,"saida":"03/11 06:00","atraso":null,"antecipada":null,"se_fosse_atraso":241,"motivo":"Entrada faltante; pausa de chão 02:00:33–03:02:17. Marca retroativa sobreposta 02:00:00, lastro [nao verificado]. app/docs/LEIS.md:652."},
+  {"i":19,"dia":"col841 2026-11-13","resposta":"decidido","entrada":"13/11 18:52","saida":"14/11 07:05","atraso":0,"antecipada":0,"se_fosse_atraso":0,"motivo":"Entrada adiantada; pausa 05:02:17–06:53:31; saída posterior ao marco. L-084 e L-115, app/docs/LEIS.md:118 e app/docs/LEIS.md:158."},
+  {"i":20,"dia":"col296 2026-11-02","resposta":"sem lei","entrada":null,"saida":"03/11 07:00","atraso":null,"antecipada":null,"se_fosse_atraso":315,"motivo":"00:15:19 e 01:29:03 fora do envelope dos marcos da pausa; entrada versus pausa sem desempate. app/docs/LEIS.md:82 e app/docs/LEIS.md:652."},
+  {"i":21,"dia":"col601 2026-11-22","resposta":"decidido","entrada":"23/11 00:25","saida":"23/11 11:00","atraso":85,"antecipada":0,"se_fosse_atraso":85,"motivo":"Entrada atrasada; pausa deslocada 02:01:07–03:00:44. Teto de 84min43s. L-084 e L-093, app/docs/LEIS.md:118 e app/docs/LEIS.md:113."},
+  {"i":22,"dia":"col113 2026-10-30","resposta":"em aberto","entrada":null,"saida":"31/10 07:02","atraso":null,"antecipada":null,"se_fosse_atraso":418,"motivo":"Entrada faltante; pausa registrada 02:00:00–03:00:00. Todas as marcas retroativas, lastro [nao verificado]. app/docs/LEIS.md:652."}
+]
+```
+
+- **Entrada atrasada comprovável — 1, 4, 21.** Uma ponta distante permite desconto, limitado pelo trabalhado real. L-084 e L-093, `app/docs/LEIS.md:118`, `app/docs/LEIS.md:113`.
+- **Sem atraso — 19.** Ambas as pontas favorecem o cumprimento da jornada. L-084 e L-115, `app/docs/LEIS.md:118`, `app/docs/LEIS.md:158`.
+- **Entrada esquecida — 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15, 17, 18, 22.** A sequência pausa, volta e saída final determina a pergunta pela entrada faltante. Corte expresso em `app/docs/LEIS.md:652`.
+- **Lei insuficiente — 13, 16.** Com duas marcações, falta critério de desempate entre entrada atrasada e retorno da pausa. `app/docs/LEIS.md:121`, `app/docs/LEIS.md:652`.
+- **Lei insuficiente — 20.** As duas primeiras marcas antecedem seus possíveis marcos de pausa em 104min41s e 90min57s. O envelope de 90 minutos não resolve o papel delas. `app/docs/LEIS.md:82`.
+- **Cadastro — nenhum.** Nenhuma jornada apresenta as duas pontas comprovadamente distantes mais de três horas. `app/docs/LEIS.md:118`.
+- **Dia da jornada.** Todas as marcações indicadas pertencem ao plantão declarado, inclusive em folga civil subsequente. L-085, `app/docs/LEIS.md:119`.
+- **Hipóteses de desconto.** Em `se_fosse_atraso`, considerei o trecho fechado após a pausa, apliquei o teto proporcional e arredondei ao minuto mais próximo no final. Esses valores são condicionais. `app/docs/LEIS.md:113`, `app/docs/CORTES.md:765`.
+- **Marcações retroativas — 6, 7, 9, 16, 17, 18, 22.** A origem admite horários provenientes de respostas humanas. O lastro individual está [nao verificado]. Os valores dependentes dessas marcações são condicionais. `app/chamados/services/materializacao.py:1562`, `app/chamados/services/materializacao.py:1567`.
+
+## 28/12 18:49 · sessao 412f0ad63a94 · - · - · origem=Ronald (tmux)
+
+Inventário entregue ao agente principal. São 38 métodos em `app/ponto/tests/test_ramo2_heranca_vao.py`.
+
+Há nove métodos com provável mudança de gabarito pela L-132, incluindo os três casos centrais de 540 → 240 + 300 minutos. Os demais preservam os valores, incluindo a volta da pausa de 660 minutos em `:559`.
+
+O impedimento literal é a fixture de `:60-77`, que exige que o juiz e o motor declarem dias diferentes para os mesmos pares. Sua adequação estrutural precisa ser distinguida da alteração de gabarito financeiro. A catraca `app/ponto/tests/test_o93_dia_da_jornada.py:109` também precisa acompanhar a mudança de autoridade.
+
+Nenhum teste executado. Nenhum arquivo alterado. [nao verificado]
+
+## 28/12 18:48 · sessao 56c2d91411d8 · - · - · origem=Ronald (tmux)
+
+**Predicado e ordem.** A herança entra no terceiro passo do desenho x_2, onde `parear_turnos` reconhece continuidade, depois do vínculo e do papel comprovado da ata, antes de atribuir o dia. Par anterior fechado, vão real por instante entre saída e entrada `0 <= gap <= 6h`, continuidade dentro de 26h, sem nova entrada comprovada nem troca de vínculo; 360 minutos exatos conservam o comportamento atual até a fatia específica. `turnos.py:1328-1341,1474-1487`, `motor_calculo_v2.py:2802-2843`, `PROMPTS.md:3481,3497-3498`.
+
+A prova da nova entrada distingue-se do mero tipo gravado. A ata comprovada tem autoridade, a luz isolada protege a marca e o `hi` da célula candidata confronta o `hf` anterior por instante. A proximidade do `hi` ou empate impede absorção. `turnos.py:976-1010,1653-1665,1697-1702,1747-1750`. Em col820, os anexos afirmam duas jornadas preservadas, mas o papel preciso das marcas e os marcos individuais permanecem [nao verificado].
+
+| Classe | Separador vigente | Fonte |
+|---|---|---|
+| 12x36 | 3h, continuidade 14h | `motor_calculo_v2.py:835-836,3159,3989` |
+| Comercial | 3h, continuidade 14h | `motor_calculo_v2.py:835-836,3622` |
+| Partido | 0h, blocos pelos marcos internos | `motor_calculo_v2.py:531-535,3310-3311` |
+| Plantão | 8h, continuidade 26h | `motor_calculo_v2.py:3956-3960` |
+| 5x2/6x1 | Segundo a geometria/base, ciclo não determina o separador | `motor_calculo_v2.py:4045-4057,4081-4143`, `servico_jornada.py:130-159` |
+| Intermitente | Herda 12x36, 3h | `motor_calculo_v2.py:4018,835-836` |
+
+Ata confirma pausa sem teto (`turnos.py:1562-1571,1830-1844`). Feriado, a herança vence a borda pela RAMO2 (`CORTES.md:895`), respeitando o vínculo e a entrada comprovada de outra jornada. Nos dias comuns, o separador de classe continua vigente (`CORTES.md:3058,3074`); preservar o dia da jornada dos blocos não autoriza transformar o vão em pausa. A prioridade entre separação efetiva em duas jornadas e herança puramente por distância sem outra evidência requer solução explícita, pois os cortes de preservação do valor coexistem com os separadores.
+
+**L-132.** Par 22–02 pertence inteiro a D, par 06–11 a D+1, respectivamente 240/300min. A troca na volta da pausa separa 19–04:30 (570min em D) de 05:30–07 (90min em D+1), hoje totalizados em 660min em D (`test_ramo2_heranca_vao.py:559-567`, `LEIS.md:155`). O alerta é citado como existente pela lei, mas a obra consta sem construção (`BACKLOG.md:2204`).
+
+**Contradição no gabarito estrutural.** `test_ramo2_heranca_vao.py:59-77,338-348,367-375` exige simultaneamente que o juiz declare D/D+1 e o motor pague D/D em cenários ordinários. A migração para `Turno.data_turno` único torna impossível preservar literalmente ambas as asserções; é preciso distinguir mudanças na premissa geométrica das mudanças nos valores financeiros. O template isolado não comprova nova jornada por dia: a fixture de vínculo único tem entrada seguinte exatamente no `hi` do template sem célula ou ata.
+
+**Mais dois testes de troca.** O helper `test_ramo2_heranca_vao.py:503-530` também exige 540min à fatia antiga, afetando os testes de banco e reflexo DSR nas linhas 532 e 537. A L-132 autoriza mudar essa premissa; os valores novos das rubricas dependem da régua aplicável. [nao verificado]
+
+**Desempate documental.** `PROMPTS.md:3498` registra QUATRO-C-0412-1340: prevalece o item (3) do 1335, preservando valor inclusive no limite de 6h (`PROMPTS.md:3497`). O item (3) original do 1310 foi inteiramente substituído. O sítio migrou posteriormente para a DIA (`BACKLOG.md:2441`, `CORTES.md:1089`).
+
+## 28/12 18:48 · sessao b4dd55d6ec4b · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 9 | proximo: fechar os gabaritos e conferir os diffs das copias | onde: app/docs/LEIS.md:138
+
+**DIVERGENCIA**
+
+Nenhuma regra viva contrariada pelo plano foi identificada. As duas correcoes desta segunda leitura atendem a L-110 e as quatro invariantes do motor (CLAUDE.md:41-45; app/docs/CORTES.md:1011).
+
+**OBSERVACAO**
+
+1. A parte (2) e a fatia 1 podem construir agora, nos tetos aprovados. As fatias 2, 3 e 4 permanecem no papel (x_1_aval.txt:5-8, anexo).
+2. As duas escolhas (A) respeitam a L-087 e a L-088. A fatia 3 precisa preservar a lei das seis horas no feriado e a separacao na troca de vinculo (app/docs/LEIS.md:121-122,155; app/docs/CORTES.md:895).
+3. **Colaborador:** `_turnos_do_colab_puro` chama o pareador com os limites padrao de 3 h e 14 h (app/ponto/turnos.py:389,1178,1963).
+4. **Motor:** `turnos_via_autoridade` passa os limites da classe, inclusive para a leitura da ata. Base 3/14 h, Partido 0/14 h, Plantao 8/26 h (app/ponto/motor_calculo_v2.py:558-563,835-837,3310-3311,3956-3960).
+5. **Igualacao:** pode ser feita em `turnos.py`, consultando a selecao existente de `get_motor`. Preservar tambem `AUT_MARCOS_INTERVALO`. Qualquer alteracao no motor pela parte (2) exigiria outro aval. A fatia 1 abre somente J10, J11 e seus chamadores (app/ponto/motor_calculo_v2.py:531-535,4078-4148; CLAUDE.md:123).
+6. **Chamada avulsa:** usar a segunda resposta de `_dia_do_turno_do_par`, que preserva `None`. Provar que dia desconhecido nao produz previsto zero nem desconto por data civil (app/ponto/motor_calculo_v2.py:1045-1060,1446-1519).
+7. **Arquivos comuns:** parte (2) em `turnos.py` e fatia 1 em `motor_calculo_v2.py` sao separaveis. A falta com abono merece conferencia especial, pois sua conta passa pelo leitor de previsto (app/ponto/motor_calculo_v2.py:1537,3046-3050).
+8. **Cobranca na virada e fila da batida:** a cobranca le o juiz por `disputa_emissao.py:803` e `servico_jornada.py:249`. A fila de recalculo tem duas copias registradas. Conferir os diffs e provar os leitores afetados antes de liberar as vagas (app/docs/BACKLOG.md:826,1949; .claude/skills/raias-e-pouso/SKILL.md:37-39).
+9. O rito deve incluir censo de leitores, propriedades fixas, certificacao da arvore integrada e mutantes na cadeia final. No pouso da parte (2), a regravacao segue o POUSO-REGRAVA, mediante o `!` previsto (CLAUDE.md:20-21,41-45,176-177; app/docs/CORTES.md:921,1404).
+
+**NAO VERIFICADO**
+
+- Conteudo dos dois gabaritos RED, ficha individual completa e diffs das copias, inclusive a base `0b65540b5`. [nao verificado]
+- Sobreposicao efetiva com a falta com abono, fila da batida e cobranca na virada. [nao verificado]
+- Registro local do aval das 18:45, estado dos pousos, entrega das listas ao DP e resultados das futuras medidas. [nao verificado]
 
 ## 28/12 18:48 · sessao acb3c635ebd4 · - · - · origem=Ronald (tmux)
 
@@ -675,327 +926,4 @@ Nenhuma encontrada. Escopo, teto, ordem e rito respeitam os cortes e as leis vig
 - Presença do commit 012abac2f na árvore candidata, estado atual do comboio, vagas e volta do relógio em produção. [nao verificado]
 - Igualdade efetiva na sombra, tempos dos cliques, aprovação dos testes e cumprimento dos portões de pouso. [nao verificado] [nao verificado]
 
-## 28/12 18:06 · sessao bca45ebbb9f9 · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
-
-RESUMO: 4 fatias | andam sem a parte (2): 2 | primeira: J10 e J11 | proximo: autorizar a fatia 1 apos pouso da parte (1) | onde: app/ponto/motor_calculo_v2.py:1470
-
-## 1. Contrato dos 17 lugares
-
-**Limites comuns**
-
-- As três fatias do motor exigem `!` próprio e seguem o rito de mão única. O fechamento fica reservado para decisão posterior. `CLAUDE.md:163-177`
-- Os números abaixo são da fotografia de 24/12, por troca isolada. O impacto conjunto de cada fatia depois da parte (1) permanece [nao verificado].
-- `Turno.data_turno` fornece o dia da jornada. `Turno.cross_meianoite` informa a virada efetivamente ocorrida num turno completo. A virada prevista continua sendo respondida por `turno_cruza_meia_noite`, inclusive nos plantões de 24 horas. `app/ponto/turnos.py:320-331`, `app/escala/servico_jornada.py:104`
-- Cada fatia conserva o portão dos casos da MOTOR, os mutantes, a suíte inteira e a prova pela lei. Competência exportada intocada. `app/docs/CORTES.md:1017`, `app/docs/LEIS.md:138`, `CLAUDE.md:172-177`
-
-### Fatia 1 — Previsto e intervalo descontado (2 lugares)
-
-| Lugar | Função e linha atual | Troca |
-|---|---|---|
-| J10 | `_previsto_do_dia` — app/ponto/motor_calculo_v2.py:1470 | Recebe o dia declarado da jornada. |
-| J11 | `_intervalo_descontado_no_dia` — app/ponto/motor_calculo_v2.py:1556 | Recebe o mesmo dia do previsto. |
-
-**Sai:** a conversão `quando.date()` nos dois leitores. Os chamadores passam a fornecer o dia, incluindo o cálculo do intervalo mínimo no partido. `app/ponto/motor_calculo_v2.py:3214`, `:3284-3289`, `:3424`, `:3681`, `:3719-3720`
-
-**ANDA SEM A PARTE (2).** O mensal já entrega `dia_jornada` a `calcular_periodo`. A fatia aproveita esse caminho, cuja origem definitiva será `Turno.data_turno`. Enquanto existir a herança, o dia recebido ainda poderá carregar seu efeito. A chamada avulsa usa a resolução existente de J09. `app/ponto/motor_calculo_v2.py:1045-1060`, `:2798-2826`, `:2878`
-
-| Competência | Pessoas | Minutos | Linha da tabela |
-|---|---:|---:|---|
-| 10/2026 | 0 | 0 | x_3, J10 e J11 |
-| 11/2026 | 0 | 0 | x_3, J10 e J11 |
-| 12/2026 | 0 | 0 | x_3, J10 e J11 |
-| 01/2027 | 0 | 0 | x_6, J10 e J11 |
-
-- **RED primeiro:** jornada da madrugada com previstos e pausas cadastradas diferentes entre dois dias; previsto zero; cálculo avulso; partido com intervalo atravessando a meia-noite. `app/ponto/motor_calculo_v2.py:1470`, `:1556`, `:3424`
-- **Testes que protegem hoje:** `app/ponto/tests/test_e3_metade_intervalo_cadastrado.py:70`, `:93`, `:107`; `app/ponto/tests/test_ramo2b_c2_base_da_he.py:343`, `:524`; catraca em `app/ponto/tests/test_contract_no_batida_date.py:301-302`.
-- **Risco:** deslocar o piso da intrajornada ou o limite da HE para o dia errado. Quais testes efetivamente cairiam está [nao verificado]. [nao verificado]
-- **Teto proposto:** 35 linhas de produto, 100 de teste, 1 volta. Estimativa [nao verificado]. [nao verificado]
-
-### Fatia 2 — Pontualidade inteira (6 lugares)
-
-Todos pertencem a `_julgar_pontualidade`, em `app/ponto/motor_calculo_v2.py:2400`.
-
-| Lugar | Linha atual | Troca |
-|---|---|---|
-| J12 | app/ponto/motor_calculo_v2.py:2441 | Marcos pelo dia da jornada. |
-| J13 | app/ponto/motor_calculo_v2.py:2481 | Entrada prevista nesse dia. |
-| J14 | app/ponto/motor_calculo_v2.py:2506 | Dia entregue à régua da volta da pausa. |
-| J15 | app/ponto/motor_calculo_v2.py:2586 | Retira o recuo manual de um dia. |
-| J16 | app/ponto/motor_calculo_v2.py:2588 | Dia inicial recebido. |
-| J17 | app/ponto/motor_calculo_v2.py:2598 | Saída prevista no próprio dia, quando o turno previsto não cruza. |
-
-**Sai:** a derivação pelas datas da entrada real e efetiva e o recuo pela comparação de horas. A saída prevista continua sendo montada pelo juiz da virada prevista. `app/ponto/motor_calculo_v2.py:2573-2602`
-
-**ANDA SEM A PARTE (2).** Comercial e 12x36 já recebem `dia_jornada` e chamam a mesma função de pontualidade. Os seis lugares precisam mudar juntos, pois J15 atualmente compensa uma derivação que será retirada. `app/ponto/motor_calculo_v2.py:3638`, `:3741`, `:3995-4006`, `:2586`
-
-| Competência | Pessoas | Minutos | Linha da tabela |
-|---|---:|---|---|
-| 10/2026 | 5 | +2.312,4 atraso | x_4, J13 `horas_atraso` |
-| 11/2026 | 7 | +1.771,2 atraso; −33 antecipada | x_4, J13 `horas_atraso` e `horas_saida_antecipada` |
-| 12/2026 | 6 | +1.716 atraso | x_4, J13 `horas_atraso` |
-| 01/2027 | 0 | 0 | x_6, J12–J17 |
-
-J12, J14, J15, J16 e J17 tiveram zero mudança isolada nas quatro competências (x_3 e x_6, respectivas linhas). O efeito dos seis juntos está [nao verificado].
-
-- **RED primeiro:** entrada após meia-noite, saída prevista em D+1, saída diurna que escorrega para D+1, volta legítima da pausa e teto L-093. `app/docs/LEIS.md:113`, `:119`
-- **Testes que protegem hoje:** `app/ponto/tests/test_noturno_v4_janela_dia_do_turno.py:190-193`; `app/ponto/tests/test_o271_pontualidade_no_comercial.py:177`, `:237`; `app/ponto/tests/test_l093_teto_pontualidade.py:90`.
-- **Risco:** aumento indevido de desconto, especialmente pelo J13. O resultado da troca conjunta e os testes que cairão estão [nao verificado]. [nao verificado]
-- **Teto proposto:** 70 linhas de produto, 140 de teste, 1 volta. Estimativa [nao verificado]. [nao verificado]
-
-### Fatia 3 — O motor recebe o par com seu dia (6 lugares)
-
-| Lugar | Função e linha atual | Troca |
-|---|---|---|
-| J06 | `_periodos_pelo_marco` — app/ponto/motor_calculo_v2.py:635 | Células pelo dia julgado. |
-| J07 | `_periodos_pelo_marco` — app/ponto/motor_calculo_v2.py:743 | Período com dia recebido. |
-| J08 | `_periodos_pelo_marco` — app/ponto/motor_calculo_v2.py:744 | Intervalo pertencente ao mesmo turno. |
-| J09 | `_dia_do_turno_do_par` — app/ponto/motor_calculo_v2.py:1060 | Dia entregue pelo juiz à janela. |
-| J18 | `calcular_mes` — app/ponto/motor_calculo_v2.py:2798 | Dia recebido com o período. |
-| J19 | `calcular_mes` — app/ponto/motor_calculo_v2.py:2826 | Retira a herança de seis horas. |
-
-**Sai:** o segundo pareamento para obter o mapa de dias, a reconstrução pela data civil, a substituição de pares pela ata dentro do motor e a herança por distância. O adaptador conserva `Turno.data_turno` junto às pontas e aos intervalos. `app/ponto/motor_calculo_v2.py:587-588`, `:976-1004`, `:2734-2736`, `:2798-2826`, `app/ponto/adaptador_motor.py:80-82`
-
-**SÓ ANDA COM A PARTE (2) PRONTA.** A parte (1) corrige minutos da entrada. O desaparecimento da herança exige que o juiz já reconheça a jornada inteira, inclusive a pausa e o papel das marcas. Além disso, os quatro motores passam pelo mesmo adaptador. `app/ponto/motor_calculo_v2.py:587`, `:3177`, `:3325`, `:3636`, `:3979`
-
-| Linha da tabela | 10/2026 | 11/2026 | 12/2026 | 01/2027 |
-|---|---|---|---|---|
-| J06 — x_3/x_4/x_6 | 0 | 1 pessoa; −240 trabalhados, −205,2 noturnos, −239,4 HE | 0 | 0 |
-| J07 e J08 — x_3/x_6 | 0 | 0 | 0 | 0 |
-| J09 — x_4/x_6 | 0 | 0 | 1 pessoa; +239,4 trabalhados, +178,2 noturnos | 0 |
-| J18 — x_3/x_6 | 0 | 4 pessoas | 7 pessoas | 0 |
-| J19 — x_3/x_4/x_6 | 8 pessoas | 9 pessoas | 10 pessoas | 7 pessoas |
-
-J06/11 também reduz HE100 e HE100 feriado em 239,4 cada e HE100 noturna em 179,4, rubricas sobrepostas da x_4. J18 muda furos, distribuição diária e DSR, sem delta mensal de minutos listado na x_4.
-
-**Minutos do J19, sem repetição:**
-
-| Competência | Trabalhados | Noturnos | Atraso | Antecipada | Demais rubricas |
-|---|---:|---:|---:|---:|---|
-| 10/2026 | +1.020,6 | +143,4 | +217,2 | +133,8 | +499,8 HE; +60 intrajornada |
-| 11/2026 | −1,2 | 0 | +53,4 | +1.350 | +63 HE; −326,8 DSR |
-| 12/2026 | −1.486,8 | −712,8 | +439,8 | +369 | +60 intrajornada |
-| 01/2027 | +1.027,2 | +484,2 | +466,2 | +87,6 | 6 furos |
-
-Fontes das quatro linhas: x_4 `J19/competência/rubrica` e x_6 `J19/2027-01`.
-
-O mês inteiro refeito da x_5 registra 31, 46 e 59 pessoas nas competências 10, 11 e 12. O resultado exclusivo desta fatia, depois das duas primeiras, e o mensal refeito de janeiro estão [nao verificado].
-
-- **RED primeiro:** as 14 noites partidas do x_2, a col200 com os 240 minutos e a falta falsa, os pares da troca de vínculo, pausa fechada com tipo invertido e duas jornadas verdadeiras próximas. `app/ponto/turnos.py:158`, `app/docs/LEIS.md:119`, `:155`, `:158`
-- **Testes que travam:** `app/ponto/tests/test_noturno_v4_janela_dia_do_turno.py:215-227`; `app/ponto/tests/test_motor_partido_dia_do_turno.py:110`; `app/ponto/tests/test_pausa_deslocada.py:46`, `:59`; `app/ponto/tests/test_o68b_papel_da_ata_no_motor.py:105`, `:168`, `:679,`; `app/ponto/tests/test_dupla_contagem_dia20.py:30`.
-- **Bloqueio confirmado no gabarito atual:** `test_ramo2_heranca_vao.py:437-464` ainda exige 540 minutos na véspera. Para a troca de vínculo descrita, a L-132 exige 240 + 300 nos respectivos dias. `app/docs/LEIS.md:155`
-- **Teto proposto:** 350 linhas de produto, 320 de teste, 1 volta. Estimativa [nao verificado]. [nao verificado]
-
-### Fatia 4 — Fechamento, somente no papel (3 lugares)
-
-| Lugar | Função e linha atual | Contrato |
-|---|---|---|
-| J21 | `apurar_por_fatia` — app/ponto/services/fechamento.py:255 | Selecionar pelo `Turno.data_turno`, conservando a borda física. |
-| J22 | `recalcular_fechamento_mes` — app/ponto/services/fechamento.py:1048 | Descobrir dias órfãos pelo dia julgado. |
-| J23 | `recalcular_fechamento_mes` — app/ponto/services/fechamento.py:1094 | Apropriar o período órfão pelo dia recebido. |
-
-Sai a projeção civil como dona do período. A carga física continua necessária para alcançar a saída do turno. `app/ponto/services/fechamento.py:255-257`, `:1048-1098`
-
-**DEPENDE DA PARTE (2) E DA FATIA 3.** O motor ainda pode reatribuir o dia de um período recebido e descartá-lo fora da janela. `app/ponto/motor_calculo_v2.py:2798-2849`
-
-Impacto isolado: zero pessoas e zero minutos nas quatro competências (x_3 e x_6, J21–J23). A medida da troca conjunta com o motor permanece [nao verificado].
-
-**RED primeiro:** perda, duplicação, fotografia simultânea de marcas e juiz e conservação do envelope O85. Os testes existentes de referência são `app/ponto/tests/test_dupla_contagem_dia20.py:30` e `app/ponto/tests/test_o85_buraco_de_vinculo.py:82-103`. Testes exatos da D na árvore atual [nao verificado].
-
-**Teto autorizado agora:** zero linhas de produto, zero de teste, zero voltas. `app/docs/CORTES.md:1484-1486`
-
-## 2. Por que a causa D parou
-
-- A última volta perdeu 300 minutos na troca noturno → diurno, manteve duas fotografias dos fatos, encurtou a janela O85 e terminou com 17 vermelhos (x_8, verif_D4b).
-- O aval encerrou D sem nova volta. Permanece o caminho de descarte pelo dia reatribuído dentro do motor. `app/docs/CORTES.md:1484-1486`, `app/ponto/motor_calculo_v2.py:2847-2850`
-- Reabrir exige parte (2) pronta, fatia 3 certificada, fotografia comum, envelope O85 preservado, REDs nos dois sentidos da troca e novo aval. `app/ponto/services/fechamento.py:1048-1098`, `app/docs/LEIS.md:155`
-
-## 3. Ordem recomendada
-
-**1 → 2 → 3 → 4**, com a origem do dia estabilizada antes da retirada da herança e com autorização própria para reabrir o fechamento. `app/docs/CORTES.md:1017`, `:1484-1486`
-
-**Ronald, autoriza a fatia 1 (J10 e J11) assim que a parte (1) estiver no ar, para passar o dia já recebido aos leitores do previsto e do intervalo, com risco de alterar o piso e a HE e teto proposto de 35 linhas de produto, 100 de teste e uma volta, conforme `app/ponto/motor_calculo_v2.py:1470` e `:1556`?**
-
-## 4. O que a DIA solta
-
-| Obra ou programa registrado | O que falta | Peça da DIA que contribui para soltar |
-|---|---|---|
-| ESPELHO-VERDADE | Geometria única, equivalência entre desenho e soma, certificação | Parte (2), fatia 3 e fechamento. `app/docs/BACKLOG.md:1536` |
-| FOLHA-ONLINE | Fechamento e leitores sobre o mesmo fato | Fatias do motor e fechamento. Programa E5 registrado em `app/docs/BACKLOG.md:1536` |
-| MOTOR-PASSA-O-TURNO-A-VOLTA | Régua recebe o turno inteiro | Parte (2) e fatia 3. `app/docs/BACKLOG.md:962` |
-| O68 — Aposentar plano B | Pareamento do dinheiro pela autoridade | Parte (2) e fatia 3. `app/docs/BACKLOG.md:1571` |
-| DIA-ULTIMO-DIA-SALDO | Pareamento auxiliar da virada e medida | Fatia 3 e fechamento. `app/docs/BACKLOG.md:1950` |
-| DIA-GUARDA-E-PISO-SALDO | Causas F/H e proteção do dia publicado | Cobrança na virada, parte (2) e fatia 3. `app/docs/BACKLOG.md:1951` |
-| JUIZ-DO-PAR-GRUPO-1 | Segundo pouso, detector | Parte (2), seguida da medida própria. `app/docs/BACKLOG.md:961` |
-| E1-A2-VAZIO-MEDIR | Origem sem dia no fecho | Fechamento, após medida própria. `app/docs/BACKLOG.md:952` |
-| BATERIA-DINHEIRO | Quarto parâmetro, após as espúrias | Conclusão das fatias do motor e demais pré-requisitos registrados. `app/docs/BACKLOG.md:2123` |
-| APOSENTA-ORACULO | Remoção após o propositor | Parte (2) e fatia 3, além das peças restantes da DIA. `app/docs/BACKLOG.md:2969` |
-| ESMERIL-V2 e O243 | Portão 20/20 e disparo autorizado | DIA completa, incluindo os lugares restantes fora deste contrato. `app/core/contratos_estruturais.py:225-230`, `app/docs/BACKLOG.md:1965`, `:1691` |
-
-A obra específica FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO está encerrada; a dependência acima pertence ao programa de fechamento online. `app/docs/BACKLOG.md:2664`, `:1536`
-
-**Situação:** contrato em papel. Tetos propostos, medidas atuais e execução dos testes [nao verificado]. [nao verificado]
-
-## 28/12 18:05 · sessao fa255270b1fb · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
-
-RESUMO: falta lei | teto 120/240 linhas | os 78 dias: sozinhos nao | proximo: responder as duas perguntas de lei | onde: app/ponto/turnos.py:1177
-
-## 1. Por que nascem as pioras
-
-A numeração da volta 3 vem do patch x_3. A numeração de hoje foi conferida diretamente na cópia. A execução de cada ramo em produção permanece [nao verificado].
-
-| Causa | Dias explicados e caso | Volta 3 | Hoje |
-|---|---|---|---|
-| Luz de ata incompleta ganha autoridade sobre o dia e interrompe a jornada em curso. | 3 pioras: col1109 21/12, col868 14/10 e 18/10. | `turnos.py:1199,1366,1768,301` | `turnos.py:319,1697,1820` |
-| Fechamento ampliado para 26 h entrega outro período à herança de até 6 h do motor. | 2 pioras: col820 05/10 e 28/10. | `turnos.py:1529`, `motor_calculo_v2.py:2819-2843` | `turnos.py:1453`, `motor_calculo_v2.py:2802-2826` |
-
-Os dois dias de col820 preservam suas jornadas originais no juiz. O motor acrescenta períodos do dia seguinte, respectivamente 1.228,2 e 436,7 minutos. Isso viola a L-085. `app/docs/LEIS.md:119`, x_5 itens 4 e 15, x_a.
-
-**As 14 jornadas longas** comportam a seguinte repartição pelo formato observado nos anexos. A contagem por ramo executado permanece [nao verificado].
-
-| Causa | Dias | Volta 3 | Hoje |
-|---|---|---|---|
-| Fechamento de entrada antes aberta pelo envelope ampliado. | 3: col451 05/10 e 23/10, col302 06/12. | `turnos.py:1058,1149,1529` | `turnos.py:1071,1162,1453` |
-| Continuidade aceita dentro de 26 h, mesmo com saída concorrente ou jornada seguinte. | 7: col879 26/09, col297 21/09, col924 13/09 e 21/09, col788 24/09 e 02/10, col627 17/12. | `turnos.py:1372-1432,1529` | `turnos.py:1328-1341,1474-1487` |
-| Fechamento ampliado com exposição à herança do motor. | 4: col820 05/10 e 28/10, col879 16/10, col788 30/09. | `turnos.py:1529`, `motor_calculo_v2.py:2819-2843` | `turnos.py:1453`, `motor_calculo_v2.py:2802-2826` |
-
-Há ainda um agravante transversal. A volta 3 transforma atas curtas em atas recusadas para o leitor do motor. A conta pode então divergir da jornada exibida. Quantos dias dependem dessa condição [nao verificado]. Volta 3 `app/ponto/turnos.py:1568-1586`, `app/ponto/adaptador_motor.py:54-56`. Hoje `app/ponto/adaptador_motor.py:54-77`, `app/ponto/motor_calculo_v2.py:673,743-748`.
-
-## 2. Um desenho só
-
-**Regra para o DP.** Cada jornada pertence ao dia em que começou. Uma pausa comprovada conserva a jornada inteira. Uma nova entrada comprovada abre outra jornada. Quando falta uma ponta e as marcas admitem mais de uma interpretação, fica uma pergunta em aberto. L-085, L-087 e L-088 (`app/docs/LEIS.md:119-122`).
-
-| Ordem da decisão | Lei | Função existente |
-|---|---|---|
-| Trabalhar com marcas apuráveis e vínculo vigente. Respeitar a troca de vínculo. | L-025 e L-132 | `app/ponto/turnos.py:2997,1930` |
-| Aproveitar o papel comprovado da ata. Luz isolada protege a marca, sem decidir sua jornada. | L-087 | `app/ponto/turnos.py:873,1653-1702` |
-| Reconhecer a continuidade pelas marcas de trabalho dos dois lados da pausa, respeitando jornadas distintas. | L-031, L-032 e corte da cirurgia | `app/ponto/turnos.py:393,1474`; `app/docs/CORTES.md:3074` |
-| Depois de pausa fechada, reconhecer a saída pela posição. | L-115 | `app/ponto/turnos.py:928` |
-| Atribuir o dia uma vez, pela entrada pertencente à jornada. | L-085 | `app/ponto/turnos.py:255,319` |
-| Aplicar os separadores existentes por classe, conservar o limite de 26 h e transformar previsto + 4 h em aviso C9. | TETO-VIRA-AVISO e PAR-PELO-TURNO-V6 | `app/docs/CORTES.md:922,3074`; `app/docs/PROMPTS.md:2852` |
-
-**Entrada:** `parear_turnos` recebe batidas, marcos, papel da ata, vínculo e limites da classe. **Saída:** os `Turno` existentes, com dia, entrada, saída, marcas da pausa e estado aberto. A pausa reconhecida segue por `intervalos_do_turno`. `app/ponto/turnos.py:1177,319,485`.
-
-A alimentação precisa usar os mesmos limites no juiz do colaborador e no caminho do motor. Hoje o primeiro usa os padrões do pareador, enquanto o segundo passa os limites da classe. `app/ponto/turnos.py:1177,1964`; `app/ponto/motor_calculo_v2.py:559-563,835-836,3310,3956`.
-
-**Como impedir jornadas falsas de mais de 18 h:** decidir primeiro a quem pertence cada ponta. Somente depois aplicar o envelope e emitir C9. Uma saída faltante permanece em aberto quando o fechamento não está comprovado. O limite de 18 h serve à conferência, pois uma jornada real pode ultrapassá-lo pela lei vigente. `app/docs/LEIS.md:122`; `app/docs/CORTES.md:922`.
-
-### O que esse desenho alcança nos casos já lidos
-
-- **174 dias:** x_6 registra 53 acertos novos, 87 certos nos dois, 22 errados nos dois, 11 à parte e 1 piora. A ficha individual completa não foi fornecida. Total que o desenho acertaria [nao verificado].
-- **Caso de origem, col922 20/12:** uma jornada, 525 trabalhados e zero de pausa paga. É o primeiro RED do desenho. `app/docs/CORTES.md:3072`.
-- **14 casos das quatro causas anteriores:** o reconhecimento da continuidade alcança C1 a C3. C4 exige resolver a pausa com tipos invertidos. O dia segue a L-085. `app/ponto/turnos.py:308,1283-1289,1389,1474-1482`; x_8.
-- **136 dias:** a volta 2 teve 54 acertos, 15 pioras, 48 erros nas duas contas, 16 sem lei e 3 de cadastro. O desenho protege os 11 dias de pausa incompleta (A/B), o dia de saída faltante (C) e os 2 de troca de vínculo (D). O dia de col820 (E) depende do motor. `app/docs/LEIS.md:82,119,122,155`; x_7. Resultado integral [nao verificado].
-- **20 dias:** dos 13 acertos da volta 3, oito envolvem a parte (1), dois a pausa incompleta e três a saída posicional. Preserva-se o gabarito de col1109. Col130 29/10 entra na prova da saída posicional. `app/docs/CORTES.md:927`; `app/docs/LEIS.md:82,119,158`; x_6.
-
-**Dependência do motor:** ainda que o juiz entregue o dia certo, a herança pode transferir o período para outro dia. Os dois casos de col820 exigem que o contrato próprio do motor elimine essa contradição. `app/ponto/motor_calculo_v2.py:2798-2826`; `app/docs/CORTES.md:3077`.
-
-### Duas perguntas que faltam à lei
-
-1. **Saída concorrente dentro de 26 h**, como col451 23/10 e col879 26/09. A L-087 define quem julga o papel da marca, mas o teto apenas limita a duração. Deve-se (A) manter o par em aberto quando duas interpretações subsistem, aguardando o DP, ou (B) aceitar a saída disponível quando nenhuma entrada concorrente foi comprovada? `app/docs/LEIS.md:121-122`; `app/docs/CORTES.md:922`.
-2. **Pausa com tipos invertidos e ata inconclusiva**, como col220 10/11 e 12/11. A L-115 exige pausa fechada. Deve-se (A) exigir confirmação dos papéis internos pelos marcos ou pela ata, ou (B) reconhecer a pausa pela posição das quatro marcas quando houver uma única interpretação temporal? `app/docs/LEIS.md:121,158`; `app/ponto/turnos.py:897-915`.
-
-**Teto proposto:** 120 linhas de produto, concentradas em `app/ponto/turnos.py`, e 240 de testes. Estimativa de construção [nao verificado]. O contrato do motor tem teto próprio.
-
-## 3. Os 78 dias saem sozinhos?
-
-**Não, com a prova disponível.** Os 14 acertos em 23 lidos são promissores, mas a mudança de pausa na volta 3 depende também do novo carimbo `_intra_posicional`, produzido pelo reconhecimento ampliado de continuidade. Isolar seu leitor não reproduz necessariamente os acertos. Volta 3 `app/ponto/turnos.py:840-843,1398-1413`; hoje `app/ponto/turnos.py:862-865`.
-
-O x_a fornecido não discrimina individualmente os 78 dias com geometria preservada. A causa comum aos 78 permanece [nao verificado].
-
-- Teto para eventual fatia independente: **20 linhas de produto e 80 de teste**, em `app/ponto/turnos.py:781`. Estimativa [nao verificado].
-- Falta provar a independência dos produtores do carimbo, ler os 55 dias restantes pela lei e demonstrar que a fatia não altera dia, pontas, vínculo ou turno aberto. `app/docs/LEIS.md:119,159`.
-
-## 4. O que o desenho não resolve
-
-| Destino | Casos |
-|---|---|
-| Cadastro | col988 16/10, col876 08/11, col820 20/10, col899 26/09 e col949 03/11. Vigências ou jornadas cadastradas incompatíveis. L-084, L-132 (`app/docs/LEIS.md:118,155`). |
-| Batida / DP | col879 26/09, col451 05/10 e 23/10, col924 13/09 e 21/09, enquanto faltar confirmação das pontas. L-087/L-088 (`app/docs/LEIS.md:121-122`). |
-| Motor | col263 24/08, col911 08/09 e col788 19/12, expressamente separados pelo corte anterior. `app/docs/CORTES.md:3076`. |
-| Motor | col879 16/10, herança e autorização de HE de outro dia. `app/docs/CORTES.md:978`; `app/ponto/motor_calculo_v2.py:2826`. |
-| Motor | Erros de pontualidade em folga, como col1026 11/11 e col865 27/12, quando a geometria já estiver correta. L-093 (`app/docs/LEIS.md:113`). |
-
-A classificação completa dos erros remanescentes dos 174 casos está [nao verificado]. O critério de destino é a L-099 (`app/docs/LEIS.md:124`).
-
-## 5. Recomendação única
-
-Ronald, aprova fechar as duas perguntas de lei antes de autorizar a construção de até 120/240 linhas no juiz existente, mantendo os 78 dias na mesma obra e a cura da herança no contrato próprio do motor? (`app/docs/CORTES.md:3077`; `app/ponto/turnos.py:1177`).
-
-## 28/12 18:04 · sessao 46e9ede36739 · CENTRAL-DE-ACAO-LISTA-F4 · verificador · origem=Code
-
-RESUMO: vermelho | divergencias 1 | observacoes 10 | proximo: acertar o rito dos mutantes e reconferir | onde: app/docs/CORTES.md:921
-
-**DIVERGENCIA**
-
-1. O plano (6) antecipa a prova dos defeitos plantados à volta intermediária. A regra viva manda: “Mutante roda UMA vez por obra, na cadeia que abre o opus final”. O aval exige os defeitos plantados, mas não dispensa essa ordem. Correção mínima: RED-CERTO e testes nas voltas intermediárias, mutantes na cadeia final. (x_1_aval.txt:12; app/docs/CORTES.md:921)
-
-**OBSERVACAO**
-
-1. Escopo, teto, prioridade, dependência do relógio e registro da próxima fatia conferem com os anexos. O padrão escolhido consta do glossário. (x_1_aval.txt:6-14; x_3_dia_na_frente.txt:11; app/docs/GLOSSARIO.md:11)
-2. Explicitar que errar o alvo de 1 s permite pousar somente com ganho de velocidade. Repetir também o caso de origem dos cinco casos decididos seguido da troca de motivo. (x_1_aval.txt:4,12-14; CLAUDE.md:46-49)
-3. A comparação deve abranger todas as pessoas do alcance expandido, campo a campo, na mesma fotografia. Diferença segura o pouso. (x_1_aval.txt:8) [nao verificado]
-4. O tempo duplicado está confirmado no código: `montar_casos` reparte todos os chamados e lê HE antes do corte. `_he_atual` descarta essas linhas de HE e as refaz. (app/chamados/services/resolver.py:151-155; app/chamados/services/resolver_lavrado.py:48-56)
-5. Caminho compartilhado: comando → `lavrar_lista_resolver` → `fonte_lista_resolver` → `montar_casos`. A tela entra na mesma fonte por `_reconciliar`. O parâmetro desligado por padrão protege ambos os modos do comando. (app/chamados/management/commands/reconstruir_lista_resolver.py:73; app/chamados/services/lista_resolver_lavrada.py:138-143,443-454; app/chamados/services/resolver_lavrado.py:43)
-6. Crédito: destino vivo vence o chamado pai. Cortar o destino indevidamente transfere o crédito ao pai. `_alcances` cobre ambos os extremos e o titular da disputa, repetindo até fechar o conjunto. (app/chamados/services/raiox.py:78-82,178-187; app/chamados/services/lista_resolver_lavrada.py:114-135)
-7. Âncora: a resposta pertence ao destino ou, na sua ausência, ao chamado da disputa. O mesmo fechamento cobre essa ligação e preserva o contexto de `lidas`. (app/chamados/services/fio.py:98-119; app/chamados/services/resolver.py:231-250; app/chamados/services/lista_resolver_lavrada.py:114-135)
-8. Transferência: o alcance consulta o dono atual, as referências dos avisos e as linhas antigas da projeção. Cobre a ligação entre origem e destino quando existe referência ao chamado. (app/chamados/services/resolver_lavrado.py:37-42; app/chamados/services/lista_resolver_lavrada.py:106-135)
-9. Deduplicação: o crédito usa conjuntos de IDs de chamados e a partição usa mapa por ID. Não encontrei deduplicação entre pessoas nesse trecho. O teste existente exige expressamente a partição global do comando. (app/chamados/services/raiox.py:178-187; app/chamados/services/verbos.py:34-56; app/chamados/tests/test_lista_resolver_lavrada.py:275-293)
-10. O restante do rito confere, incluindo import tardio, volta intermediária, certificação, pouso conjunto e limite de 30 minutos. Permanecem obrigatórios o RED evidenciado, a linha LEI-AKITA no commit e a conferência da árvore certificada. (app/docs/CORTES.md:2384-2386,3120; CLAUDE.md:62-68,150-155; .claude/skills/raias-e-pouso/SKILL.md:41-49)
-
-**NAO VERIFICADO**
-
-- Registro dos dois cortes novos na cópia, presença do commit do relógio no comboio e sua volta concluída em produção. [nao verificado] [nao verificado]
-- Igualdade na sombra, tempos efetivos e cobertura dos vínculos existentes nos dados reais. [nao verificado]
-
-## 28/12 17:54 · sessao d7865623248b · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 9 | proximo: abrir leituras e conferir arquivos do construtor H | onde: .claude/skills/raias-e-pouso/SKILL.md:36
-
-### DIVERGENCIA
-
-Nenhuma encontrada. Os avais fornecidos emendam expressamente as restrições anteriores de construção, pouso, espera da 12 e prioridade. (app/docs/CORTES.md:3077-3082; x_1_aval.txt:10-11; x_4_a_12.txt:5-8)
-
-### OBSERVACAO
-
-1. Parte (1): preservar o teto de 20 linhas de produto e todas as condições de retorno previstas no aval. (x_1_aval.txt:5)
-2. A entrada antecipada altera somente trabalhado e noturno, com pontualidade intacta e turno partido excluído. (app/docs/CORTES.md:927)
-3. O rito de prova e pouso está correto. O checador de import tardio roda após o commit do construtor. Antes do merge, conferir os arquivos contra a árvore certificada. (app/docs/CORTES.md:2385-2387; .claude/skills/raias-e-pouso/SKILL.md:41-47)
-4. A regravação exige também prova de frota depois do apply, no mesmo marco, além da medida da porta. A L-124 continua vigente. (.claude/skills/dinheiro-e-exportacao/SKILL.md:20-35; app/docs/CORTES.md:1403)
-5. Causa H: incluir no pronto a prova de redução da dívida em pelo menos dois lugares. (x_1_aval.txt:14)
-6. **Juiz da competência paga:** `competencia_ja_paga`, K10, responde pelos dois casos, TXT vigente ou marca externa ativa. (app/folha/services/competencia_paga.py:23-62)
-7. A composição existente para cobrança já consulta a competência pelo corte da empresa, chama K10 e encaminha os excluídos ao DP. (app/chamados/services/cobranca_folha.py:72-82)
-8. As leituras 6 e 7 podem abrir em paralelo, pois são somente leitura. (x_1_aval.txt:7-8,12)
-9. Os arquivos autorizados para H são `app/chamados/services/disputa_emissao.py:786` e `app/escala/servico_jornada.py:220`. Confirmar ausência de arquivo comum antes de abrir o construtor. (.claude/skills/raias-e-pouso/SKILL.md:36-38)
-
-### NAO VERIFICADO
-
-- Interseção efetiva dos arquivos das cópias vivas da falta com abono, fila da batida, avisos da Resolver e TXT da rescisão. A cópia disponível não contém seus diffs. [nao verificado]
-- Hashes dos candidatos, prova r_p2, 18 defeitos, medidas de produção e teto de 80/260 linhas da causa H. [nao verificado]
-- Registro dos cortes posteriores no repositório. A conferência considerou os anexos fornecidos. [nao verificado]
-
-## 28/12 17:50 · sessao 389433ff3291 · FOLHA-GESTAO-ETAPA-3 · construtor · origem=Code
-
-RESUMO: entregue | testes 100 linhas (+2 removidas) | sonda 330 linhas | proximo: Code roda | onde: app/folha/tests/test_gestao_volta1.py:137
-
-**Decisões entregues**
-
-- D-1 e D-2. As seis situações e o desaparecimento da pessoa. `app/folha/tests/test_gestao_volta1.py:137,204`
-- D-3. 0% vermelho e ausência de cálculo no W5. `app/folha/tests/test_gestao_volta1.py:231`
-- D-4 a D-12. Sonda dos dois pares pelo HTML, paginação, três exceções, releitura, transação somente leitura, erro plantado e saída JSON. `app/folha/tests/_sonda_pares_da_folha.py:20,92,107,175,217,257,270,295,306`
-
-**Defeitos a plantar para o RED**
-
-| Teste | Mutante no produto | [nao verificado]
-|---|---|
-| D-1 | Em `app/folha/views_gestao.py:169`, substituir o teste de pertinência pela conservação exclusiva de `sem_escala`. |
-| D-2 | Em `app/folha/views_gestao.py:169`, limpar `estado['situacao']` quando a pessoa desaparecer do recorte. |
-| D-3, 0% | Em `app/templates/folha/_gestao_pessoa.html:9`, trocar `elif r.pront` por `elif r.pront and r.pront.pct`. |
-| D-3, sem cálculo | Em `app/templates/folha/_gestao_pessoa.html:14`, retirar o aviso `sem cálculo`. |
-
-**Verificação.** Sintaxe conferida em memória nos dois arquivos. Execução dos testes, mutantes e sonda [nao verificado]. [nao verificado]
-
-**Ficou de fora.** Nenhuma entrega prevista. Zero linhas de produto alteradas. A sessão deve levar a sonda para logs.
-
-LEI-AKITA: origem=folha/views_gestao.py:163, testemunha=ponto/services/fechamento_lista.py:52, RED=folha/tests/test_gestao_volta1.py:137, quem-mais-le=folha/views_retrato.py:298 e ponto/views.py:1121, juizes novos=0, padrao=n/a (instrumento)
-
-_8086 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8091 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

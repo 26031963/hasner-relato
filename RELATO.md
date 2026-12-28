@@ -1,4 +1,4 @@
-PAREI: censo-PROVA-NA-MEMORIA | espera Codex
+RESPONDIDA por construtor_1d (18:50, censo fechado): PAREI: censo-PROVA-NA-MEMORIA | espera Codex
 
 RESPONDIDA por construtor_j2 (15:52, censo fechado): PAREI: censo-CENTRAL-DE-ACAO-LISTA-F5 | espera Codex
 
@@ -19825,6 +19825,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**28/12 18:49:46 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:246eee1364 (587 car., na trilha privada)
+
 **28/12 18:41:59 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:5a885ef25b (2261 car., na trilha privada)
 
 **28/12 18:38:37 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:b63f2f8b03 (42 car., na trilha privada)
@@ -27535,3 +27537,9 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 18:41 colhido FOLGA-NO-RESOLVER-DIA construtor_1/r.rc (18:36 rc=0): entregue, 259 de 260 linhas de produto e 374 de 400 de teste; gravada em 5a2967778 (refs/rescaldo/folga-1), importação, transação e ruff limpos; faltam mypy, a prova com defeitos e a leitura
 - 18:41 colhido PROVA-NA-MEMORIA construtor_1c/r.rc (18:38 rc=2): o portão recusou o pedido porque a linha dos escritores não levava arquivo e linha; pedido corrigido, e a vaga vai antes para a DIA
 - 18:45 colhido DIA-PARTE-DOIS-2812-1845 r.rc (18:44 rc=1): conferência vermelha por dois pontos do MEU plano (a chamada avulsa da fatia 1 tem de dizer não sei, e nunca a data civil; o gabarito dos casos RED se escreve pela lei antes do código); os dois corrigidos no pedido, segunda leitura aberta
+- 18:49 colhido DIA-PARTE-DOIS-2812-1845 r.rc (18:48 rc=0): conferência verde, recibo gravado. construtor_p2 (parte (2), 120/240) e construtor_m1f (fatia 1 do motor, 35/100) armados sobre 0b65540b5, com os dois gabaritos escritos pela lei antes do código (p2/gabarito_red_p2.md, 24 casos; p2/gabarito_red_m1.md, 9 casos)
+- 18:49 DIA-DA-BATIDA-JUIZ-UNICO: abertas as leituras p2/contrato_f3, p2/atraso_f2 (22 dias, às cegas) e p2/ficha (os 344 dias distintos dos 174, 136, 20 e 30 já lidos)
+- 18:49 ESCOPO-POR-BASE, leitura final da chave das Contas (3569bf6c1, árvore 0944cb9ae): aprova na leitura do código, sem bloqueio; o laudo se grava quando a suíte inteira fechar. Para a lista da obra: (1) no painel da Hasner, promover uma conta a superusuário dá página de erro e nada se grava (app/core/admin.py:170, app/core/credenciais.py:264, app/api/credencial.py:82); (2) entre o merge e a recarga, uma troca de CPF pode se perder dizendo que gravou: subir fora da hora do cadastro; (3) CPF gravado vazio não se preenche pela edição (app/colaboradores/services/colaborador.py:170)
+- 18:49 colhido CENTRAL-DE-ACAO-LISTA-F4 c25b/volta/r.rc (18:49 rc=0): suíte inteira verde do segundo elo do comboio de 28/12 (22.879 testes, 23 min 44 s, certificada na pista3); a bateria de selos começou na VM
+- 18:50 superado ESCOPO-POR-BASE c26/volta/r.rc (18:50 rc=9) por c26/volta_b: parei o meu lançador antes de a suíte abrir, para ela rodar só na pista 3; na pista 2 o prazo do navegador estoura
+- 18:52 colhido DIA-DA-BATIDA-JUIZ-UNICO p2/atraso_f2/r.rc (18:51 rc=0): os 22 dias da fatia 2 do motor, lidos às cegas pela lei. Em 15 a entrada não foi batida e a lei manda perguntar, não descontar (ENTRADA-ESQUECIDA-OPCAO-B-2312-1416, app/docs/LEIS.md:652); 3 são atraso de verdade (col382 30/09, 57 min; col382 10/11, 2 min; col601 22/11, 85 min); 1 não tem atraso; em 3 a lei escrita não basta. A conta de hoje desconta 0 nos 22. Como está no contrato, a fatia 2 descontaria de quem esqueceu de bater a entrada: não se constrói assim. Vai no AVISO da parte (2) com uma recomendação só
