@@ -1,7 +1,52 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 16:07** · publicado em **28/12/2026 16:06** (UTC-3)
+> Ultima resposta processada: **28/12/2026 16:16** · publicado em **28/12/2026 16:16** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 16:16 · sessao be296c381a12 · ESCOPO-POR-BASE · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 2 | commit a56fa876ff69b6c2e972c03c5bb3265b6783af4a | proximo: RED, mutante e suite | onde: app/core/tests/test_chave_contas.py:594
+
+1. **Cliente:** as três chamadas preservam a ordem colaborador → conta. `app/core/admin.py:140,187`, `app/core/views_usuarios.py:91-92`.
+   - A configuração separa as rotas do cliente das rotas públicas. `app/config/settings/saas.py:67-78`.
+   - Nenhuma chamada direta na API, comando ou cron foi encontrada. Esquema efetivo em produção [nao verificado].
+
+2. **Painel Hasner:** salvar dados comuns e trocar senha passam pela trava da conta, dispensando a tabela ausente. Nenhuma outra leitura obrigatória de tabela do cliente identificada nesses POSTs. `app/core/admin.py:137-174`, `app/core/credenciais.py:77-80`.
+   - Na renderização, existe leitura de pautas protegida por tratamento de exceção. `app/pautas/context_processors.py:25-33`.
+
+3. **Fila — dono: admin Hasner.**
+   - Excluir conta, inclusive em lote. A relação que provoca acesso à tabela ausente existe desde a migration inicial. `app/colaboradores/migrations/0001_initial.py:78`. As exclusões estão em transação atômica. `app/core/admin.py:176-191`.
+   - Promover a superusuário. Grava a conta e tenta observar a credencial em tabela exclusiva do cliente. A exceção desfaz a promoção inteira. `app/core/admin.py:153-174`, `app/api/credencial.py:81-94`, `app/config/settings/saas.py:34-50`.
+   - Ocorrência anterior à chave e origem histórica do caminho de promoção [nao verificado].
+
+4. **Poder:** a volta antecipada preserva as verificações de privilégios e as travas das contas. Nenhuma concessão indevida identificada. `app/core/admin.py:117-191`, `app/core/views_usuarios.py:87-98`.
+
+5. **Teste:** RED correto por inspeção. Renomeia fisicamente a tabela, exige resposta 302, trava SQL da conta e valores gravados, com rollback do DDL. `app/core/tests/test_chave_contas.py:594-612`.
+
+Identidade Git da cópia, execução do teste e comportamento em produção [nao verificado]. [nao verificado]
+
+## 28/12 16:15 · sessao e257b8061248 · ESCOPO-POR-BASE · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 8 | proximo: abrir construtor na vez prevista | onde: app/docs/CORTES.md:3149
+
+**DIVERGENCIA:** nenhuma incompatibilidade literal encontrada com as regras vivas consultadas (CLAUDE.md:8-76; app/docs/CORTES.md:3140-3157).
+
+**OBSERVACAO**
+
+1. A separacao de Atividades, se estourar o teto somado, esta autorizada pelo x_1. Atalho e botao devem acompanhar essa segunda fatia (app/docs/LEIS-UI.md:40).
+2. Explicitar no plano a volta intermediaria antes do verificador, o recibo APROVA-DIFF junto ao APROVADO e o brief curto com as perguntas de entrada registradas (CLAUDE.md:150-154; app/docs/CORTES.md:3149).
+3. Manter as provas herdadas: POST recusado, conta comum com 404 e conferencia dos 33 direitos por conta antes e depois do pouso. A soma de ganhos e perdas sozinha nao substitui essas provas (app/docs/CORTES.md:2897,3151).
+4. Atividades cabe no leitor existente. Ele ja carrega a conta e resolve a pessoa pelo instante. Preservar a exclusao de login dos atos e efeitos da Gestao de campo, inclusive no PDF (app/core/atos_de_gestao.py:512-574,623-643).
+5. As tres pilulas fecham: integral, comum com setor, comum sem setor. Sao grupos exclusivos que cobrem toda a equipe ativa. Sem registro cruza os tres pelo ultimo acesso (app/core/views_contas_setores.py:44-50,105-113).
+6. Os nove pares fecham. F = Faz ou Em parte, V = Ve, N = Nada. Continua fazendo FF; passa a ver FV; continua vendo VV; deixa de aparecer FN/VN; comeca a ter NF/NV/VF; linha discreta NN. Cada par aparece uma vez (app/core/views_contas_setores.py:53-97).
+7. O caso de origem fecha na matriz de teste existente: 13 fazem hoje; depois 4 fazem, 5 veem e 5 desaparecem. Ganha 1 e perde 9. Em parte deve conservar sua marca, inclusive quando passar a Faz (app/core/tests/test_contas_setores_sombra.py:23-38; app/core/views_contas_setores.py:85-95).
+8. Aplicar a excecao de Gerencia somente a conta expressamente indicada. Preservar os numeros JSP/JDP e as excecoes de nomes reservados, sem renomear contas antes da virada (app/docs/CORTES.md:3164-3168; app/core/regra_contas_setores.py:3).
+
+**NAO VERIFICADO:** total real de 27 contas, distribuicao das pilulas, direitos reais do caso de origem, soma de ganhos e perdas em producao, estado da fila e registro do x_1 na main [nao verificado].
+
+## 28/12 16:09 · sessao a3cfc8246be7 · ESCOPO-POR-BASE · construtor · origem=Code
+
+[resposta retida: senha_atribuida -- nao se publica credencial nem caminho de segredo]
 
 ## 28/12 16:07 · sessao b3fd68482093 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
 
@@ -575,63 +620,4 @@ Estado efetivo dos módulos carregados no processo em produção [nao verificado
 
 Identidade Git independente, execução da pista, suíte e situação em produção [nao verificado]. [nao verificado]
 
-## 28/12 15:44 · sessao ba17f149244a · CENTRAL-DE-ACAO-LISTA-F4 · verificador · origem=Code
-
-RESUMO: verde | fila 0 | commit 483f33d829567d47b5b85164ec7e13e5a9cc2a42 | proximo: RED-CERTO e mutantes | onde: app/chamados/tests/test_reconstruir_lista_resolver.py:204
-
-**1. Mesmo retorno. SIM.** A conta, os recortes, a ordenação, o tratamento de retratos ausentes, empresas vazias e `hoje=None` foram preservados. `app/ponto/services/gestao_he.py:480-534` (comparação com x_1).
-- A URL mantém a mesma rota, o mesmo `urlencode` e a ordem `empresa`, `mes`, `ano`, inclusive para identificadores inteiros grandes. `app/ponto/services/gestao_he.py:465-468`.
-
-**2. Caminho inteiro.** Nenhuma dependência de rota ou template encontrada nos caminhos examinados.
-- Montagem, partição e competência. `app/chamados/services/resolver.py:142-169`.
-- Resposta composta e enriquecimento. `app/chamados/services/resolver.py:231-253`, `app/chamados/services/resolver_caso.py:395-448`.
-- Os `reverse` da gaveta pertencem a outros caminhos. `app/chamados/services/resolver_caso.py:226,253,256,265,362`.
-- Publicação, controle, confirmação e purga. `app/chamados/services/lista_resolver_lavrada.py:246-283,403-413,469-481`.
-- A trilha eventualmente criada dispara um sinal que retorna na ausência de requisição POST. Nenhuma tarefa decorrente encontrada. `app/core/observ.py:152`, `app/chamados/signals.py:477-481`, `app/chamados/services/lista_resolver_lavrada.py:308-311`.
-
-**3. Outros relógios.** Nenhum consumidor adicional encontrado. Os consumidores de produção identificados são a Central e Relatórios. `app/chamados/views.py:877-880`, `app/relatorios/views.py:46-52`.
-
-**4. Leitores do campo `url`.** A tabela consome empresa, competência e pendências. Os templates continuam recebendo os endereços pelo serviço original. `app/chamados/services/resolver.py:70-84`, `app/templates/chamados/partials/_he_da_central.html:19`, `app/templates/relatorios/index.html:130-131`.
-
-**5. O teste morde. SIM.** Executa o comando real com `--apply` nas duas URLconfs. Na base, a segunda execução alcançaria o `reverse` sem namespace `ponto`, reproduzindo x_2. Confere expressamente a linha de HE de 31 minutos, a igualdade dos campos gravados e o controle completo. `app/chamados/tests/test_reconstruir_lista_resolver.py:46-49,204-219`, `app/config/urls_core.py:4-7`.
-
-**6. Entre merge e recarga.**
-- A lista antiga consegue chamar o serviço novo pela assinatura preservada. Uma execução antiga do relógio no core continua sujeita à queda original. `app/ponto/services/gestao_he.py:459-468`.
-- Lista nova com serviço antigo daria `AttributeError`. Contudo, a lista é carregada durante `AppConfig.ready()`, antes das chamadas preguiçosas ao serviço. Após o merge concluído, não identifiquei produtor dessa combinação nos processos inicializados. `app/chamados/apps.py:8-10`, `app/chamados/signals.py:16`, `app/chamados/services/lista_resolver_lavrada.py:140-141`.
-- A janela de escrita física dos arquivos durante o merge é [nao verificado].
-
-**7. Testes vizinhos.** Nenhum afrouxamento identificado em x_1. Os dois dublês mudaram de função e conservaram as asserções. `app/chamados/tests/test_lista_resolver_lavrada.py:73-80`, `app/chamados/tests/test_resolver_lavrado.py:375-384`.
-
-**Portão 7b:** nenhum achado bloqueante identificado. `CLAUDE.md:166-173`. Hash e base não conferidos independentemente por Git, execução dos testes, mutantes e resultado pós-publicação [nao verificado]. [nao verificado]
-
-## 28/12 15:42 · sessao 91ed526cbb64 · TXT-RESCISAO-DOMINIO · verificador · origem=Code
-
-RESUMO: vermelho | divergencias 1 | observacoes 5 | proximo: ajustar o rito da quarta volta | onde: .claude/skills/cura-e-selos/SKILL.md:52
-
-**DIVERGENCIA 1:** O aval permite “mais uma volta em cópia” (x_1_aval.txt:1). A regra exige escalonar ao opus após três voltas Codex, em leitura distinta da final. A terceira já consta em app/docs/RELATO.md:27162.
-Correção mínima: acrescentar o escalonamento ao opus, preservando o escopo dos três casos. .claude/skills/cura-e-selos/SKILL.md:51-54.
-
-**OBSERVACOES**
-1. Escopo, recusas, fila dos dois casos restantes, ordem e condição de subida conferem com o aval. x_1_aval.txt:1; x_2_a_pergunta.txt:1.
-2. Reservar os mutantes para a cadeia que abre a leitura final. app/docs/CORTES.md:921.
-3. Cumprir o censo obrigatório e o verificador de import tardio antes da reserva da VM. CLAUDE.md:177; app/docs/CORTES.md:2385-2386.
-4. A suíte inteira pela volta_intermediaria exige `--motivo "pouso TXT-RESCISAO-DOMINIO"`; o APROVA-DIFF deve corresponder ao diff efetivo. bin/volta_intermediaria.sh:35-36; bin/disjuntor.py:2581.
-5. A sonda registra 173 desligados inicialmente, depois 134 montagens e 38 erros, com 54 recusas entre as montagens. Conferir o universo e distinguir recusas legítimas de erros no dia da subida. x_4_as_medidas.txt:4,12-16.
-
-**NAO VERIFICADO:** o aval de 15:40 e a pergunta de 15:33 nos documentos da cópia, o hash independente, o código da volta 3 e a incidência produtiva dos cinco casos. [nao verificado]
-
-## 28/12 15:35 · sessao deeab5f23ec4 · CENTRAL-DE-ACAO-LISTA-F4 · construtor · origem=Code
-
-RESUMO: verde | produto 10 de 10, teste 37 de 45 | proximo: Code executar RED-CERTO, mutantes e suíte | onde: app/ponto/services/gestao_he.py:470
-
-1. Conta única por competência, sem URL. `app/ponto/services/gestao_he.py:470`
-2. Endereço gerado pelo serviço, preservando os parâmetros e sua ordem. `app/ponto/services/gestao_he.py:459`
-3. Relógio e dois dublês atualizados, com asserções preservadas. `app/chamados/services/lista_resolver_lavrada.py:141`, `app/chamados/tests/test_lista_resolver_lavrada.py:73`, `app/chamados/tests/test_resolver_lavrado.py:375`
-4. Teste de reconstrução com HE real, igualdade das linhas publicadas e controle completo. Mutante: restaurar a chamada a `pendentes_na_central`, provocando `NoReverseMatch`. `app/chamados/tests/test_reconstruir_lista_resolver.py:204`
-5. Teste de equivalência dos retornos e delegação da conta. Mutante: remover a atribuição da URL, provocando falha ao extrair o endereço. `app/chamados/tests/test_atalho_he_na_central.py:171`
-
-Diff entregue nos seis arquivos autorizados, sem commit. [nao verificado]
-
-Execução dos REDs, mutantes, suíte e comportamento em produção [nao verificado]. [nao verificado]
-
-_8019 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8022 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
