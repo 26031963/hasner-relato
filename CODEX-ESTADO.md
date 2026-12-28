@@ -1,7 +1,40 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 20:47** · publicado em **28/12/2026 20:50** (UTC-3)
+> Ultima resposta processada: **28/12/2026 20:51** · publicado em **28/12/2026 20:55** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 20:51 · sessao 25d2cce2344a · PILHA-DA-BATIDA-RECALCULO-INLINE · construtor · origem=Code
+
+RESUMO: achado | quedas 5 de 7 | código 4 linhas de registro + 37 de docstring, teste 15 linhas | proximo: regenerar diagrama e mapa, certificar pelo Code | onde: app/core/tests/test_selo_diagrama_do_codigo.py:44
+
+- **D1.** Declarado `fila_mostrada` como `CONSUMIDO`, identificando o leitor que recusa a alteração em tela desatualizada. `app/core/configuracao_efeito.py:219`
+- **D2.** A pendência permanece. A função `ranking_furos` ainda calcula os contadores e monta as linhas do PDF localmente. Atualizada somente a impressão registrada. `app/relatorios/views.py:1801-1817`, `app/core/juizes.py:819`
+- **D3.** Inscrito o módulo na bolha existente `folha`, com os sete campos solicitados e os leitores efetivos. Corpo funcional preservado por comparação de AST. `app/ponto/services/conta_pendente.py:1-36`
+- **D4.** Atualizado o relógio do dublê e preservadas as cobranças originais do teste. `app/ponto/tests/test_atela_pergunta_sem_par.py:329-366`
+- **D5.** A trilha permanece nos três caminhos de gravação. O teste observa `evento`, exige exatamente um evento estrito e conserva as cobranças dos 200 IDs e respectivos motivos. `app/ponto/services/fechamento.py:1608-1631`, `app/ponto/tests/test_feriado_guarda_c11n.py:278-288`
+
+**D6 — achados no mesmo dublê**
+
+Três incompatibilidades subsequentes foram corrigidas dentro das 15 linhas de teste. [nao verificado]
+
+- Empresa sem `pk`. `app/folha/previa.py:68`
+- Ausência do dublê de `conta_pendente`. `app/ponto/tests/test_atela_pergunta_sem_par.py:351`
+- Dublê de `classificar_export` sem o argumento `contas_pendentes`. `app/ponto/tests/test_atela_pergunta_sem_par.py:348`
+
+**Mutantes para certificação pelo Code**
+
+| Decisão | Mutante |
+|---|---|
+| D1 | Remover a declaração de `fila_mostrada`. `app/core/configuracao_efeito.py:219` |
+| D2 | Restaurar a impressão antiga. `app/core/juizes.py:819` |
+| D3 | Remover a inscrição da bolha. `app/ponto/services/conta_pendente.py:3` |
+| D4 | Restaurar o dublê sem `now`. `app/ponto/tests/test_atela_pergunta_sem_par.py:329` |
+| D5 | Retirar `estrito=True` da gravação. `app/ponto/services/fechamento.py:1611` |
+| Diagrama | Restaurar os artefatos divergentes da base. `app/core/tests/test_selo_diagrama_do_codigo.py:44,85` |
+
+Diff restrito aos cinco arquivos autorizados, sem alteração de comportamento e sem commit. `git diff --check` passou. [nao verificado]
+
+As duas quedas dos artefatos gerados aguardam a sessão. Suíte e mutantes [nao verificado], conforme a divisão de papéis. [nao verificado]
 
 ## 28/12 20:47 · sessao 7163344d9e20 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
 
@@ -749,17 +782,4 @@ RESUMO: decidido 35 | em aberto 27 | sem lei 0 | cadastro 24 | mudaram 37 | prox
 
 - **SEM LEI sobre duas reivindicações da órfã, 2 métodos:** `test_rf4_1_dupla_reivindicacao_preserva_os_turnos` (S24/10 07h, vínculo anterior 19–07 até 23, novo 08–17), cobra duas tuplas dias 23/24. `test_rf4b_c_sonda_le_as_duas_janelas_conjuntas` repete S21/10 07h na troca 19–07→08–17, cobra 1 PK múltiplo na janela 10+11 e outro na 11+12, este preservado. Fixtures `app/ponto/tests/test_juiz_unico_eventos.py:288-309,673-691`. L-088 e x_2(A) mandam pergunta em aberto, 0 min; L-132 trata de **par** após troca, não da representação da órfã (`app/docs/LEIS.md:122,155`). Opções são 2 reivindicações/1 PK múltiplo ou 1 órfã/0 PK múltiplo preservando a disputa da véspera. Nenhuma lei encontrada fixa cardinalidade. A queda nasce de `app/ponto/turnos.py:1228-1229`; restringir a guarda à existência de entrada preservaria os dois candidatos e a cobertura de eventos de `:3247-3265`, sem creditar minutos.
 
-## 28/12 19:33 · sessao 1654136cb97d · - · - · origem=Ronald (tmux)
-
-13 quedas em `app/ponto/tests/test_r1_pausa_de_autoridade_mista.py`.
-
-- **5 regressões por autoridade mista** (:73–114, :146–171, :281–290). Col114, escala 6x1, marcos 10/14/15/18:20, ata E/S/X/S. Dia 22, E09:58/S15:10/S17:08/E19:10 → 552−118=434, janela zero, um turno. Dia 26, E09:58/E15:15/S17:07/E19:10 → 552−112=440. `turnos.py:1300–1315,1337,1367` perde a confirmação mista e trata a ida como saída externa. Reconhecer a pausa comprovada pela ata antes de fechar a borda. L-087, L-032 e L-115 (`LEIS.md:121,82,158`; `CORTES.md:3074`).
-- **3 regressões por precedência da ata** (:173–189, :262–279, :354–358). Veto E/S preserva trabalho 14:30–15:30, pausa 15:30–16. Col438, marcos 12/16/17/20, S12/E13:03/S16/S19, ata E/X/E/S → nenhuma pausa batida, 420−60=360. Adversarial E10/S13/S14/E15/S18:20, ata E/S/Xi/Xi/S → pausa declarada 14–15. `turnos.py:1273,1300–1317` consome antes de carimbar/reservar os papéis. Reservar as pontas declaradas e preservar vetos explícitos antes da continuidade. L-087 (`LEIS.md:121`).
-- **1 regressão compartilhável com intervalo2** (:116–133). E10/S14/E14:30/S15:30/E16/S18:20, ata E/X/X/X/X/S → duas pausas de 30 min. `turnos.py:1321–1323` força 15:30 a fim por proximidade ao hf, apesar da próxima pausa. Examinar todas as pausas, inclusive intervalo2, antes do fim. `LEIS.md:82,121,158`.
-- **1 regressão de prioridade** (:292–307). Col334, 12x36, marcos 19/02/03/07, E19/S01:05/S02/E03/S07, sem ata → pausa 02–03=60. `turnos.py:1303–1304` toma duas proximidades isoladas como confirmação. Reservar par cravado e conferir papéis conjuntamente. L-087, L-085 (`LEIS.md:119,121`), x₂(1).
-- **2 testes velhos** (:191–222). E10/E14:30/E ou S15:30/S18:20, marcos 10/14/15/18:20, ata muda. A pausa 14:30–15:30 é confirmada pelos marcos em ordem, dura 60 min, jornada 440. x₂(1) e L-087 (`LEIS.md:121`) admitem confirmação pelo marco. [nao verificado]
-- **Col518** (:309–328). E06:30/E12/E12:22:53/S13:23:02, marcos 06:30/11:05/12:05/14:50, ata muda. A confirmação pelo casador vigente permite a pausa, pois ambas as pontas estão dentro de 90 min dos respectivos marcos e afastadas entre si mais de 15 min (`CORTES.md:846`; `escala/utils.py:217–255,668–688`). Nessa leitura, **TESTE VELHO**, 391 min pela unidade de minuto dos selos (`turnos.py:696–727`), janela zero. Se a confirmação exigir marco mais próximo unívoco, seriam 353/janela60. Essa restrição adicional está [nao verificado].
-
-Estimativa das curas conjuntas: substituir a antecipação de consumo `turnos.py:1271–1274,1297–1330` por reservas de pares e carimbos antes da continuidade, reutilizando `:1285–1295` e a prioridade `:760–772`. Cerca de 20–30 linhas novas, com a remoção do bloco sobreposto [nao verificado].
-
-_8129 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8130 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
