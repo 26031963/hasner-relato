@@ -19794,6 +19794,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**28/12 05:26:10 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:240ceccbe1 (696 car., na trilha privada)
+
 **28/12 05:21:05 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:07ef839a32 (5886 car., na trilha privada)
 
 **28/12 05:20:34 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:4085a6cbe4 (324 car., na trilha privada)
@@ -26745,3 +26747,7 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 05:21 colhido FOLHA-GESTAO-ETAPA-3 perfil_b123/r.rc (05:21 rc=0): as três colunas que diferem da tela anterior mudam só a escrita (acento em rescisão, vigência, não definida e horário; "✓" virou "✓ Entra"; "—" virou "sem cálculo") e, a mais, dizem se a pessoa entra na folha em 35 linhas da maior empresa em 12/2026 que a antiga deixava em branco, pelo mesmo juiz. Vai na tabela da comparação
 - 05:23 colhido ESCOPO-POR-BASE laco_chave/r.rc (05:22 rc=0): encerrar a volta e voltar ao Ronald. Mesma classe nas duas leituras; nenhuma retirada de código fecha os 5; dois pioraram com a volta e quatro já existem no ar. DECIDIDO PELA LEI PRINCIPIO e PARADA 3 (c), teto gasto: E | contestavel. Pergunta no topo. A r_quatro3 termina em cópia; o miolo não abre
 - 05:23 item 18 do teste do navegador (da9cab893) sai do comboio c15 e sobe com o próximo pouso, que deve ser a fatia 1 da PILHA-DA-BATIDA-RECALCULO-INLINE
+- 05:25 superado PILHA-DA-BATIDA-RECALCULO-INLINE r_l123f/r.rc (05:25 rc=9): o lote de 40 módulos prendeu de novo, com o item 18 por cima, então a causa não é ele; na r_l123g vai em três pedidos (navegador, metade a, metade b) para saber qual prende; verif_f1 atrás
+- 05:26 colhido FOLHA-GESTAO-ETAPA-3 r_e3/r.rc (05:25 rc=1): blocos 1 a 3 na pista, 2.441 testes da Folha, 14 quedas: 10 do teste de navegador, que compara o formulário antigo campo a campo; 2 de montagem de teste novo; 2 a apurar se são do produto (link do dia de HE por motivo e a segunda abertura depois de aprovar). Nenhum número errado
+- 05:26 superado FOLHA-GESTAO-ETAPA-3 verif_e3/r.rc (05:26 rc=75): esperava a prova verde; volta com o commit novo
+- 05:26 DESPACHO FOLHA-GESTAO-ETAPA-3: bloco 5, as 14 quedas (construtor_b5) -> Codex construtor, atrás do commit do bloco 4
