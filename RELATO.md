@@ -27249,3 +27249,4 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 14:35 superado DIA-DA-BATIDA-JUIZ-UNICO r_cir3b/r.rc (14:34 rc=9): parada por mim, a cópia encerrou
 - 14:37 colhido EVENTO-PRESO-PELA-CONVERSA r_p1/r.rc (14:36 rc=0): passo 1 (só o nome) verde, 2.606 testes de quem lê o arquivo e 124 da obra, 3 de 3 defeitos pegos. Verificador verif_p1 armado para logo depois da bateria
 - 14:37 ESCOPO-POR-BASE, DECIDIDO (técnico): o bloco M2 constrói em dois lotes na mesma volta, primeiro o titular de fora na ligação e nas telas, depois o escritor de contas com reserva de nome e praças. Lote 1 armado em construtor_miolo2a, atrás do acerto da PILHA | contestável
+- 14:46 colhido TXT-RESCISAO-DOMINIO r_v3b/r.rc (14:46 rc=0): código certo verde e todos os defeitos pegos em 38ae84360; o verificador verif_v3b já está armado e abre quando a bateria do comboio acabar
