@@ -1,7 +1,72 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 01:22** · publicado em **28/12/2026 01:22** (UTC-3)
+> Ultima resposta processada: **28/12/2026 01:29** · publicado em **28/12/2026 01:29** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 01:29 · sessao 4948c08b120e · TXT-RESCISAO-DOMINIO · construtor · origem=Code
+
+RESUMO: achado | produto 169 de 200, teste 200 de 200 | proximo: certificar RED-CERTO e completar prova de download no navegador | onde: app/folha/tests/test_rescisao_gaveta_he.py:162
+
+## Construção
+
+| Decisão | Implementação |
+|---|---|
+| E3b-1 | HE por dia, minutos, motivo e decisão vigente. `app/folha/services/rescisao_txt.py:22-51` |
+| E3b-2 | POST individual com acesso relido, travas existentes, recorte, limite, minutos e competência protegida. `app/folha/views_rescisao.py:116-219` |
+| E3b-3 | Chamada à porta `decidir_he`, repetição sem novo ato e prévia refeita. Preservação do motivo da correção. `app/folha/views_rescisao.py:214-234`, `app/templates/folha/_rescisao_previa.html:34-54` |
+| E3b-4 | Marca de correção pela autorização posterior à emissão vigente, com leitura em lote. `app/folha/services/rescisao.py:49-73` |
+| E3b-5 | Provas de custo em 10 e 200 pessoas. `app/folha/tests/test_rescisao.py:841-879`, `app/folha/tests/test_rescisao_gaveta_he.py:144-160` |
+| E3b-6 | Cliques preparados nas duas cascas, em 1920, 1366 e 375 px, incluindo conta leitora. `app/folha/tests/test_rescisao_gaveta_he.py:162-199` |
+
+## Inclusões
+
+| Arquivo | Produto | Teste | [nao verificado]
+|---|---:|---:|
+| `app/folha/views_rescisao.py` | 107 | |
+| `app/folha/services/rescisao.py` | 24 | |
+| `app/folha/services/rescisao_txt.py` | 14 | |
+| `app/folha/urls.py` | 1 | |
+| `app/templates/folha/_rescisao_previa.html` | 22 | |
+| `app/templates/folha/_rescisao_colaborador.html` | 1 | |
+| `app/folha/tests/test_rescisao_gaveta_he.py` | | 199 |
+| `app/folha/tests/test_rescisao.py:876` | | 1 |
+| **Total** | **169/200** | **200/200** |
+
+## Consultas
+
+Contagens esperadas pelos testes, com execução [nao verificado]. [nao verificado]
+
+| Leitura | Antes | Depois |
+|---|---:|---:|
+| Lista sem acervo | 1 | 2 |
+| Lista com exclusões guardadas | 1 | 3 |
+| Histórico | 1 | 1 |
+
+`app/folha/tests/test_rescisao.py:841-879`, `app/folha/tests/test_rescisao_gaveta_he.py:144-160`.
+
+## RED-CERTO
+
+Mutantes propostos. Motivo do RED e morte de cada mutante [nao verificado]. Os nomes abaixo pertencem a `app/folha/tests/test_rescisao_gaveta_he.py`.
+
+| Teste que deve cair | Mutante literal | [nao verificado]
+|---|---|
+| `test_duas_pontas_um_dia_e_ciencia` | `p['minutos_do_dia']` → `sum(x['minutos_do_dia'] for x in pontas if x['dia'] == p['dia'])`. `app/folha/services/rescisao_txt.py:29` |
+| `test_bordas_e_competencia_protegida` | `campos['minutos'] != pendencia['minutos']` → `False`. `app/folha/views_rescisao.py:214` |
+| `test_bordas_e_competencia_protegida` | `if (competencia.month, competencia.year) in GUARDA_COMPETENCIA:` → `if False:`. `app/folha/views_rescisao.py:123` |
+| `test_permissoes_e_csrf` | `if not tem_acao(ator, 'autorizar_he'):` → `if False:`. `app/folha/views_rescisao.py:210` |
+| `test_autoriza_relavra_e_corrige_na_porta` | `decidir_he(pessoa, campos['dia'], campos['estado'], minutos=campos['minutos'], autor=ator, motivo=campos['motivo_he'], request=request)` → `pass`. `app/folha/views_rescisao.py:217-218` |
+| `test_autoriza_relavra_e_corrige_na_porta` | `if decisao.estado != DecisaoHE.AUTORIZADO:` → `if True:`. `app/folha/services/rescisao_txt.py:40` |
+| `test_marca_e_custo_com_acervo` | `if gerado is not None and autorizada > gerado:` → `if gerado is not None:`. `app/folha/services/rescisao.py:62` |
+| `test_marca_e_custo_com_acervo` | Envolver a consulta de decisões em `for pessoa_id in por_pessoa:`, substituindo `colaborador_id__in=por_pessoa` por `colaborador_id=pessoa_id`. `app/folha/services/rescisao.py:58-63` |
+| `test_autoriza_relavra_e_corrige_na_porta` | `hx-target="#rescisao-conteudo"` → atributo removido na decisão HE. `app/templates/folha/_rescisao_previa.html:34` |
+
+## Pendências
+
+- Validação estática por AST dos seis arquivos Python e `git diff --check` realizada.
+- O teste de origem exercita a cópia guardada pelo cliente Django e verifica a conservação do link no navegador. A transferência efetiva pelo navegador e o duplo clique concorrente ficaram pendentes pelo teto de testes. `app/folha/tests/test_rescisao_gaveta_he.py:103-199`.
+- RED, mutantes, suíte, execução Chromium, medidas de consultas e prova na sombra [nao verificado]. [nao verificado]
+
+**LEI-AKITA:** origem=`app/folha/views_rescisao.py:184`, testemunhas=`app/ponto/portas/he.py:178` e `app/folha/services/rescisao_veredito.py:226`, RED=`app/folha/tests/test_rescisao_gaveta_he.py`, quem-mais-le=lista de rescisão e Gestão HE, juízes novos=0, padrão=Single Source of Truth.
 
 ## 28/12 01:22 · sessao 36a39d935238 · ESMERIL-DA-FABRICA · construtor · origem=Code
 
@@ -1547,37 +1612,4 @@ Quem executa é a sessão, conforme o aval. Bloqueio na volta 2 volta ao Ronald.
 
 Nenhum arquivo foi criado, editado ou apagado. Nenhum teste foi executado. [nao verificado]
 
-## 28/12 00:41 · sessao 8b8b3b935ce0 · CHAMADOS-NAO-LIDO-FORA-DA-TELA · construtor · origem=Code
-
-RESUMO: achado | proximo: sessão regerar mapa, Code provar REDs e mutantes, opus verificar | onde: app/core/tests/test_selo_diagrama_do_codigo.py:44
-
-**Decisões executadas**
-
-- **D-1:** retirada uma única pendência por `registro_baixa.aplicar`, com nota de baixa, motivo e ponteiro para o teste da cura. `app/core/juizes.py:830`
-- **D-2:** BASE com 107 pendências, teto 107, folga adicional zero. Após a baixa, 106 pendências e teto 106. Os sete grupos somam 11 + 14 + 17 + 26 + 9 + 13 + 16 = 106. `app/core/tests/test_contract_juiz_tela.py:88-93`
-- **D-3:** atributo `mensagens_novas` no único escritor e nos três leitores. A busca no app encontrou as demais ocorrências de `nao_lidas` vinculadas à pauta, inclusive em testes e templates. Chaves do contexto preservadas. `app/chamados/services/fio.py:625`, `app/chamados/views.py:696,739-740`, `app/pautas/services.py:412`
-- **D-4:** relógio de ambas as classes fixado em 27/12/2026 às 15h. A segunda utiliza o congelamento herdado de `Cena.setUpClass`, mediante `RELOGIO`. As comparações de carimbos confrontam fotografias persistidas antes e depois. Nenhuma cena precisou mudar pela leitura estática. `app/chamados/tests/test_origem_mensagem_dp.py:24,50-59,105-110,214,246`, `app/chamados/tests/test_resolver.py:38-44`
-- **D-5:** retiradas exclusivamente as duas entradas pedidas. `app/core/tests/testes_sem_relogio.txt:37,109` (BASE)
-- **D-6:** regeneração do mapa reservada à sessão. `app/core/tests/test_selo_diagrama_do_codigo.py:44`
-
-**Mutantes para o Code**
-
-| RED | Antes (cura) | Depois (mutante proposto) |
-|---|---|---|
-| `test_MORDE_pendente_curado_sai_da_lista` | `# SAIU CURADO (CHAMADOS-NAO-LIDO-FORA-DA-TELA, 28/12)` | Repor as duas linhas da entrada original com `{% if fu.autor_tipo == 'dp_rh' and not fu.lido_colaborador_em %}`. `core/juizes.py:830` |
-| `test_o_contador_e_o_tamanho_da_lista` | `assertLessEqual(len(pend), 106)` | Duplicar a entrada `_p(_TT7, 'folha/views.py', 'mes, ano = agora.month, agora.year', TELA,` com seu motivo. Total 107. `core/juizes.py:841` |
-| `test_MORDE_so_o_service_escreve_estado_de_pauta` | `ch.mensagens_novas =` | `ch.nao_lidas =`. `chamados/services/fio.py:625` |
-| `test_MORDE_teste_novo_com_relogio_solto_e_vermelho` | `@freeze_time('2026-12-27 15:00:00')` | Remover o decorador, o import de `freeze_time` e a definição de `RELOGIO`. `chamados/tests/test_origem_mensagem_dp.py:13,24,59` |
-| `test_a_lista_so_encolhe` | Entrada retirada | Reinserir `chamados/tests/test_c3_meus_arquivados.py`. `core/tests/testes_sem_relogio.txt:37` (BASE) |
-| `test_segunda_mensagem_marca_de_novo_e_consulta_nao_marca` | `if c.mensagens_novas` | `if c.nao_lidas` no cálculo de `nao_lidos_pendencias`. `chamados/views.py:739`; testemunha em `chamados/tests/test_meu_atendimento_caracterizacao.py:103` |
-
-**Apetite**
-
-- Produto: 7/25 linhas inseridas. `core/juizes.py:830`, `chamados/services/fio.py:625`, `chamados/views.py:696,739-740`.
-- Testes: 8/40 linhas inseridas. `core/tests/test_contract_juiz_tela.py:88-90`, `chamados/tests/test_origem_mensagem_dp.py:13,24,58-60`.
-
-Diff restrito aos seis arquivos autorizados. Nenhum juiz novo. `app/core/juizes.py:830`
-
-**Pendente de certificação:** suíte, execução dos mutantes, comportamento efetivo das telas e regeneração do mapa [nao verificado]. [nao verificado]
-
-_7786 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7787 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
