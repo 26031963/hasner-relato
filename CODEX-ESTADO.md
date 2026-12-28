@@ -1,7 +1,58 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 02:38** · publicado em **28/12/2026 02:38** (UTC-3)
+> Ultima resposta processada: **28/12/2026 02:42** · publicado em **28/12/2026 02:43** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 02:42 · sessao 16cfce34020c · ESCOPO-POR-BASE · construtor · origem=Code
+
+RESUMO: verde | produto 149 de 220, teste 488 de 490 | proximo: Code executar RED-CERTO, mutantes e suite | onde: app/chamados/views.py:457
+
+Construção entregue na cópia sobre a base `8af092ee400f28c9513ca0571c6d62b5d15af4d4`. A certificação dos testes permanece **[nao verificado]**.
+
+### Decisões
+
+- Q-1. Guarda conjunta dos três verbos do chamado, inclusive no próprio posto. `app/chamados/views.py:457`
+- Q-2. Recusa da folga contestada antes do carimbo. `app/chamados/services/validacao.py:546`
+- Q-3. Conferência da resposta reaproveitada sob a trava, antes da abertura ou agregação da disputa. `app/chamados/services/declaracao_texto.py:707`
+- Q-4. Permissões nativas do admin combinadas com o recorte. `app/escala/admin.py:25`
+- Q-5. Controles condicionados às autoridades existentes, preservando a validação mista. `app/escala/views.py:389`, `app/chamados/services/fio.py:481`, `app/chamados/templatetags/chamados_tags.py:311`
+- Q-6. Catálogo considera também o calendário padrão do tipo. `app/escala/escopo.py:22`
+- Q-7. Removidos os quatro ramos de posto vazio. `app/escala/escopo.py:13`, `app/escala/views.py:236`
+- Q-8. Preservada a recusa pessoal da escala. `app/chamados/services/acoes_chamado.py:177`
+
+### REDs e mutantes a plantar
+
+Cada seta indica o trecho construído → defeito deliberado. A mordida esperada ainda depende da execução pelo Code.
+
+| Teste | Mutante | [nao verificado]
+|---|---|
+| `test_limbo_recortado` — `app/chamados/tests/test_limbo_folgas.py:97` | Retirar `'aceitar_folga_limbo'` da tupla em `app/chamados/views.py:457`. |
+| `test_corroborar_recortado` — `app/chamados/tests/test_resolver_decide.py:982` | Retirar `'corroborar_regua'` da mesma tupla. |
+| `test_realocar_recortado` — `app/chamados/tests/test_resolver_decide.py:987` | Retirar `'realocar_regua'` da mesma tupla. |
+| `test_folga_contestada_recortado` — `app/chamados/tests/test_o199_aceite_de_folga_decide_o_dia.py:183` | `if recortado_por_posto(autor):` → `if False:` em `app/chamados/services/validacao.py:546`. |
+| `test_admin_tipo_recortado` — `app/escala/tests/test_intervalo_piso_art71_cadastro.py:578` | Remover individualmente `and not recortado_por_posto(request.user)` dos três overrides em `app/escala/admin.py:25`. |
+| `test_botoes_recortado` — `app/escala/tests/test_escopo_do_supervisor.py:206` | Remover `if ctx['pode_editar'] else []` em `app/escala/views.py:438` e, individualmente, as condições `pode_editar` dos templates de tipos, calendários e plano. |
+| `test_calendario_padrao_oculto` — `app/escala/tests/test_escopo_do_supervisor.py:189` | Retirar `associados \|= Q(tipo_escala__folga_calendario_padrao_id=OuterRef('pk'))` em `app/escala/escopo.py:22`. |
+
+### Complementos
+
+- Declaração textual. Trocar a condição de `app/chamados/services/declaracao_texto.py:707` por `if False:`. Teste `test_declaracao_textual_reusada_recortada`, em `app/chamados/tests/test_o199_aceite_de_folga_decide_o_dia.py:295`.
+- Folga já existente. O mutante de Q-2 também deve derrubar `test_recortado_nao_carimba_folga_ja_existente`, no mesmo arquivo, linha 341.
+- Validação mista. Trocar `return any(not _e_aceite_de_folga(p) for p in perguntas_pendentes_inline(disputa))` por `return True`. Teste `test_inline_misto_e_botoes`, no mesmo arquivo, linha 243. [nao verificado]
+- Modal, detalhe e Resolver. Retirar individualmente o argumento `user` ou `usuario` das consultas de validação. Teste `test_botoes_folga_contestada_em_cada_casca`, no mesmo arquivo, linha 218. [nao verificado]
+- Troca. Restaurar `perms.colaboradores.rbac_editar_escalas and perms.colaboradores.rbac_editar_ausencias` em `app/templates/ponto/partials/_troca_de_plantao_botao.html:3`. Teste `test_botao_recortado_e_get_forjado`, em `app/ponto/tests/test_o10d_troca_na_tela.py:579`.
+- Proposta. Remover `{% if user|pode_editar_escalas %}` em `app/templates/chamados/partials/modal_fio.html:50`. Teste `test_proposta_sem_botoes_para_recortado`, em `app/chamados/tests/test_proposta_no_fio.py:94`.
+- Preservação dos perfis amplos e da recusa departamental preexistente. `app/chamados/tests/test_resolver_decide.py:992`.
+
+O retrato dos POSTs recusados inclui escala, células, folgas, calendário, chamados, decisões, followups, batidas e auditorias. `app/chamados/tests/test_o199_aceite_de_folga_decide_o_dia.py:56`
+
+Também ajustei uma fixture existente, fora da lista inicial de testes, para fornecer a conta com a permissão real ao render da proposta. `app/chamados/tests/test_proposta_faixa_na_tela.py:35`
+
+### Conferência pendente
+
+AST dos Python alterados, pares de tags dos templates e `git diff --check` conferidos. RED, verde funcional, mordida dos mutantes, suite inteira, leitura opus e contagem atual do perfil em produção **[nao verificado]**. [nao verificado]
+
+**LEI-AKITA:** origem=portas do chamado; testemunha=`app/colaboradores/mixins.py:192`; RED=tabela acima; quem-mais-le=seção D do x_1; juízes novos=0; padrão=porta/gate do pai.
 
 ## 28/12 02:38 · sessao 9c57d25b29ec · ESCOPO-POR-BASE · leitura · origem=Code
 
@@ -1078,31 +1129,4 @@ RESUMO: achado | produto 96 de 105, teste 145 de 145 | proximo: Code ajustar fix
 
 Conferência estática realizada nos oito arquivos. Suíte, RED executado, mutantes e certificação pelo opus [nao verificado]. [nao verificado]
 
-## 28/12 02:04 · sessao 0c7ad58c5aa4 · TXT-RESCISAO-DOMINIO · construtor · origem=Code
-
-RESUMO: verde | produto 28 de 48, teste 128 de 150 | proximo: Code executar REDs, mutantes e suíte | onde: app/folha/services/rescisao_txt.py:106
-
-**Decisões construídas**
-
-- B-1. O marcador de criação do retrato determina a recusa por dia sem conta. `app/folha/services/rescisao_txt.py:106`
-- B-2. Homologação compartilhada com o mensal, usando faltas recortadas. `app/folha/export.py:1184`
-- B-3. Prévia inválida recusada após conferir acesso, com mensagem em português. `app/folha/services/rescisao_emissao.py:48` · `app/folha/views_rescisao.py:92`
-- B-4. Prova concorrente pela porta mensal real, com conferência dos bytes e participantes. `app/folha/tests/test_rescisao_emissao.py:203`
-
-**Mutantes para o Code**
-
-| Antes → depois | Teste que deve cair | [nao verificado]
-|---|---|
-| `esperados - cobertos` → `esperados - lavrados.keys()` | `test_rescisao_recusa_buraco_diario` — `app/folha/tests/test_rescisao_txt.py:124` |
-| Filtro por `linha.detalhe.get('o_que') != 'retrato da competencia exportada: dia da grade sem linha de lavratura'` → `linha.evento_origem != 'retrato'` | `test_retrato_atualiza_conta_sem_perder_cobertura` — `app/folha/tests/test_rescisao_txt.py:159` |
-| `fora = _codigos_nao_homologados(...)` → `fora = []` | `test_rubrica_fora_do_catalogo_recusa_rescisao` — `app/folha/tests/test_rescisao_txt.py:178` |
-| `faltas=faltas` → `faltas=None` | `test_catalogo_ignora_falta_depois_da_saida` — `app/folha/tests/test_rescisao_txt.py:190` |
-| `if (not recibo or` → `if False and (not recibo or` | `test_previa_invalida_recusa_sem_gravar` — `app/folha/tests/test_rescisao_emissao.py:120` |
-| Antes do acesso, inserir `if not recibo_da_previa(foto_apresentada, **opcoes): return dict(status='recusa')` | `test_previa_invalida_sem_acesso_recusa_acesso` — `app/folha/tests/test_rescisao_emissao.py:143` |
-| `return colab.data_demissao is not None and colab.data_demissao <= fim_janela` → `return False` | `test_rescisao_concorrente_vence_mensal_real` — `app/folha/tests/test_rescisao_emissao.py:203` |
-
-**Conferência:** sintaxe validada por AST e `git diff --check` limpo nos sete arquivos alterados.
-
-Execução dos REDs, mutantes, suíte, consultas, igualdade de bytes e concorrência [nao verificado]. Certificação pendente pelo Code e pelo opus verificador. [nao verificado]
-
-_7813 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7814 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
