@@ -19823,6 +19823,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**28/12 18:34:45 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:62a22573ec (377 car., na trilha privada)
+
 **28/12 18:24:58 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:161abfeed6 (290 car., na trilha privada)
 
 **28/12 18:13:07 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:7e149ec13a (391 car., na trilha privada)
@@ -27508,3 +27510,14 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 18:31 A-12-SAI-DO-CAMINHO-2812-1725 executado: a espera da 12 saiu de 9 linhas do BACKLOG e dos PROXIMO; AVISO no topo com o que falta e a ordem
 - 18:31 ENCERRADO pelo item (6) do A-12-SAI-DO-CAMINHO-2812-1725: a segunda medida das 8 pessoas no TXT da 12 (TRES-RESPOSTAS-2612-1245, item (1)) e o recálculo da col969 antes do TXT da 12 (REV1-REVERSAO-11-12), que só serviam para esse TXT. As listas ao DP com erro em dia da 12 seguem de pé
 - 18:31 DESPACHO FECHAMENTO-CONTA-ADMITIDO-DEPOIS: as perguntas da ENTRADA-DE-OBRA -> Codex leitura
+- 18:33 armadas a volta do meio (pista 3) e a leitura do Codex, cada uma atrás da prova dela: DIA parte (1) e cobrança na virada, AUSENCIA, FOLHA com a troca do menu, DATA-DIGITADA, senha da ESCOPO-POR-BASE, avisos da F3 e releitura por pessoa da F4
+- 18:34 CONTRATO DE INSTRUMENTO, PROVA-NA-MEMORIA (corte PROVA-NA-MEMORIA-2812-1825), a pasta /tmp da prova em memória, na função suite de bin/pista_roda.sh:
+  - quem chama: todo `pede` de prova, volta ou suíte, pelo executor que já existe em cada pista; nada novo nasce
+  - quem espera: os mesmos lançadores de hoje, pelo `r.rc`; nenhum verbo, prazo ou formato muda
+  - falha e limite: 1,5 GB dentro dos 6 GB que o contêiner já tem; pasta cheia dá prova vermelha, nunca verde, e a sessão diz que foi isso
+  - medida: a mesma prova com testes de tela, duas vezes antes e duas depois, na pista 2 vazia; antes de instalar, o pico da pasta até 1 GB e o do contêiner até 5 GB, com os dois limites postos pelo núcleo
+  - quem desliga: o Ronald, pelo bloco de volta que devolve o arquivo de antes; menos de 15 por cento de ganho, a linha sai da main
+- 18:34 DESPACHO PROVA-NA-MEMORIA: contrato -> Codex leitura | uma opção em bin/pista_roda.sh e o selo -> Codex construtor, na vaga que sobrou
+- 18:35 superado CENTRAL-DE-ACAO-LISTA-F4 medida_rele/r.rc (18:34 rc=1) por medida_rele2: a cópia de ensaio das 00:13 não tem a coluna que subiu hoje; as migrations entram só no banco lateral da medida
+- 18:35 colhido DIA-DA-BATIDA-JUIZ-UNICO sonda_H2/r.rc (18:32 rc=0): cobrança na virada na sombra, 5.173 chamados vivos de 471 pessoas: 0 cobrança nova (limite do aval: 30 pessoas); 2 chamados da competência 09/2026, col416 27/08 e col217 19/09, não cobram e saem em lista; a leitura do dia passa a dizer qual batida falta em 93 chamados de 38 pessoas, sem cobrar ninguém
+- 18:37 comboio seguinte (c26), primeiro elo: a chave das Contas, 3569bf6c1; leitura final no opus correndo e suíte inteira armada atrás da suíte do comboio de agora
