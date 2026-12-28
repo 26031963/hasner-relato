@@ -1,7 +1,300 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 19:11** · publicado em **28/12/2026 19:14** (UTC-3)
+> Ultima resposta processada: **28/12/2026 19:28** · publicado em **28/12/2026 19:28** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 19:28 · sessao 1d7e13fa61a3 · - · - · origem=Ronald (tmux)
+
+```json
+[
+{"n":87,"dia":"col277 2026-10-28","estado":"em aberto","jornadas":[["28 18:31","29 02:00","29 03:00","29 06:33"]],"trab":null,"paga":null,"disputada":"29 02:00","mudou":true,"motivo":"A2: intermediárias invertidas sem confirmação pelo marco de saída da pausa (app/docs/LEIS.md:121–122)."},
+{"n":88,"dia":"col278 2026-11-06","estado":"decidido","jornadas":[["06 07:44","06 14:41","06 15:41","06 15:50"]],"trab":410.5,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Pausa cumprida; entrada computada desde 08:00 (app/docs/LEIS.md:82,117)."},
+{"n":89,"dia":"col282 2026-12-26","estado":"em aberto","jornadas":[["26 19:05","27 00:00","27 07:00"]],"trab":655.1,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Marco confirma saída; retorno faltante, pré-assinalação sem trilha indenizatória (app/docs/LEIS.md:79,121–122; app/docs/CORTES.md:984)."},
+{"n":90,"dia":"col288 2026-10-22","estado":"decidido","jornadas":[["22 17:08","22 23:03"]],"trab":355.0,"paga":0.0,"disputada":null,"mudou":true,"motivo":"Pausa anterior à entrada; 18:08 órfã; RAMO2 preserva saída real (app/docs/LEIS.md:82,117,121)."},
+{"n":91,"dia":"col288 2026-12-23","estado":"decidido","jornadas":[["23 17:23","23 23:02"]],"trab":339.0,"paga":0.0,"disputada":null,"mudou":true,"motivo":"Pausa anterior à entrada; 18:24 órfã; RAMO2 preserva saída real (app/docs/LEIS.md:82,117,121)."},
+{"n":92,"dia":"col297 2026-09-21","estado":"em aberto","jornadas":[["21 23:15","22 01:56","22 02:56"]],"trab":null,"paga":null,"disputada":"21 23:15","mudou":true,"motivo":"A1: troca de vínculo; 23:15 pode fechar jornada longa ou iniciar outra (app/docs/LEIS.md:122,155)."},
+{"n":93,"dia":"col297 2026-09-22","estado":"decidido","jornadas":[["22 23:28","23 02:06","23 03:06","23 09:28"]],"trab":539.4,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Marcos confirmam pausa invertida; L115 fecha posicionalmente (app/docs/LEIS.md:121,158)."},
+{"n":94,"dia":"col297 2026-10-24","estado":"em aberto","jornadas":[["24 17:00","24 21:42","24 22:42","25 01:01"]],"trab":null,"paga":null,"disputada":"24 21:42","mudou":true,"motivo":"A2: ambos instantes intermediários mais próximos do retorno; inversão carece confirmação (app/docs/LEIS.md:121–122)."},
+{"n":95,"dia":"col297 2026-11-03","estado":"em aberto","jornadas":[["03 23:29","04 02:17","04 03:17"]],"trab":167.6,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Saída final faltante; crédito da perna fechada (app/docs/LEIS.md:122; app/docs/CORTES.md:981)."},
+{"n":96,"dia":"col297 2026-12-06","estado":"cadastro","jornadas":[["06 16:48","06 21:08","06 22:06","07 00:52"]],"trab":426.1,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Ambas pontas distantes; blocos unidos pela pausa inferior a 3h (app/docs/LEIS.md:118; app/docs/PROMPTS.md:2852)."},
+{"n":97,"dia":"col297 2026-12-16","estado":"decidido","jornadas":[["16 21:46","17 01:04"]],"trab":197.3,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Jornada atravessa meia-noite; pausa prevista não alcançada (app/docs/LEIS.md:82,119; app/docs/CORTES.md:927)."},
+{"n":98,"dia":"col297 2026-12-20","estado":"decidido","jornadas":[["20 19:57","21 02:19","21 03:19","21 05:00"]],"trab":483.5,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Pontas reais no turno noturno; pausa cumprida dentro da tolerância (app/docs/LEIS.md:80,119; app/docs/CORTES.md:927)."},
+{"n":99,"dia":"col300 2026-10-28","estado":"em aberto","jornadas":[["28 17:48","29 06:01"]],"trab":673.0,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Pausa faltante pré-assinalada sem trilha indenizatória; entrada real (app/docs/CORTES.md:927,984; app/docs/LEIS.md:79)."},
+{"n":100,"dia":"col302 2026-12-06","estado":"em aberto","jornadas":[["06 06:01","07 00:24","07 06:02"]],"trab":1381.4,"paga":0.0,"disputada":null,"mudou":true,"motivo":"Última saída no marco, retorno faltante; 26h não alcançadas (app/docs/LEIS.md:82,122; app/docs/CORTES.md:922)."},
+{"n":101,"dia":"col320 2026-12-18","estado":"em aberto","jornadas":[["18 13:05","18 19:00"]],"trab":355.2,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Entrada faltante; retorno e saída pelos marcos, 14:05 órfã (app/docs/LEIS.md:121–122)."},
+{"n":102,"dia":"col331 2026-12-20","estado":"em aberto","jornadas":[["20 19:58","21 01:13","21 07:27"]],"trab":314.6,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Saída posterior excede 26h; crédito da perna fechada (app/docs/CORTES.md:922,981)."},
+{"n":103,"dia":"col348 2026-10-12","estado":"em aberto","jornadas":[["12 06:37","12 18:35"]],"trab":658.3,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Intermitente, pausa pré-assinalada faltante; batida retratada anterior excluída (app/docs/LEIS.md:79,82,122)."},
+{"n":104,"dia":"col355 2026-10-25","estado":"decidido","jornadas":[["25 15:00","25 20:52"]],"trab":352.0,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Pausa prevista anterior à entrada; 15:54 órfã perante marco final (app/docs/LEIS.md:82,121)."},
+{"n":105,"dia":"col363 2026-12-21","estado":"em aberto","jornadas":[["21 12:30","21 13:30","21 17:00"]],"trab":null,"paga":null,"disputada":"21 12:30","mudou":true,"motivo":"A2: E equidistante dos marcos de pausa; papel inicial indefinido (app/docs/LEIS.md:121–122)."},
+{"n":106,"dia":"col369 2026-12-13","estado":"decidido","jornadas":[["13 14:03","13 19:00","13 20:01","13 21:53"]],"trab":409.7,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Antecipação conta no turno noturno; pausa integral (app/docs/LEIS.md:82; app/docs/CORTES.md:927)."},
+{"n":107,"dia":"col376 2026-12-16","estado":"em aberto","jornadas":[["16 11:57","16 13:09","16 17:27"]],"trab":258.0,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Entrada esquecida; primeira S cumpre início da pausa; crédito fechado (app/docs/LEIS.md:652; app/docs/CORTES.md:981)."},
+{"n":108,"dia":"col382 2026-10-13","estado":"decidido","jornadas":[["13 23:47","14 04:11","14 05:25","14 07:50"]],"trab":409.5,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Pausa efetiva integral; pontas reais (app/docs/LEIS.md:82,119; app/docs/CORTES.md:927)."},
+{"n":109,"dia":"col382 2026-10-26","estado":"em aberto","jornadas":[["26 23:46","27 06:00","27 07:50"]],"trab":423.4,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Retorno faltante, marco confirma saída final e pausa pré-assinalada (app/docs/LEIS.md:79,82,121–122)."},
+{"n":110,"dia":"col382 2026-10-27","estado":"em aberto","jornadas":[["27 23:47","28 04:25","28 07:51"]],"trab":423.9,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Retorno faltante; pausa pré-assinalada e pontas reais (app/docs/LEIS.md:79,82,122; app/docs/CORTES.md:927)."},
+{"n":111,"dia":"col382 2026-12-17","estado":"decidido","jornadas":[["17 19:24","18 00:07","18 00:58","18 04:58"]],"trab":523.5,"paga":0.0,"disputada":null,"mudou":true,"motivo":"Separador de 3h une pausa; folga conserva trabalhado; tolerância de 10min (app/docs/PROMPTS.md:2852; app/docs/LEIS.md:80,119)."},
+{"n":112,"dia":"col382 2026-12-18","estado":"decidido","jornadas":[["18 19:25","19 00:47","19 01:27","19 05:03"]],"trab":537.9,"paga":20.1,"disputada":null,"mudou":true,"motivo":"Separador resolve folga anterior; pausa 39:55 indeniza suprimido integral (app/docs/PROMPTS.md:2852; app/docs/LEIS.md:80,119)."},
+{"n":113,"dia":"col382 2026-12-19","estado":"decidido","jornadas":[["19 19:25","20 01:37","20 03:01","20 05:01"]],"trab":491.6,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Pausa cumprida; madrugada pertence à jornada iniciada no dia 19 (app/docs/LEIS.md:80,119)."},
+{"n":114,"dia":"col382 2026-12-20","estado":"decidido","jornadas":[["20 19:20","21 00:57","21 01:49","21 04:53"]],"trab":522.2,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Pausa suprimida de 8:12 dentro da tolerância; pontas reais (app/docs/LEIS.md:80; app/docs/CORTES.md:927)."},
+{"n":115,"dia":"col382 2026-12-21","estado":"decidido","jornadas":[],"trab":0.0,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Nenhuma jornada iniciada; madrugada pertence ao dia 20 (app/docs/LEIS.md:119)."}
+]
+```
+
+## 28/12 19:28 · sessao 201941e28b75 · - · - · origem=Ronald (tmux)
+
+Dias 202–230 conferidos. As duas remessas enviadas incluem os minutos calculados com os segundos originais, as disputas de saída pela L-088 e a retirada do teto previsto mais quatro horas, conforme `app/docs/CORTES.md:922,3058`. A correção aritmética final do dia 205 é 465,6 minutos.
+
+## 28/12 19:27 · sessao 4dfa4c84c182 · - · - · origem=Ronald (tmux)
+
+Itens 146–172 concluídos e enviados ao agente principal. São 5 decididos, 6 em aberto, 16 de cadastro e 1 resposta alterada, conforme app/docs/LEIS.md:79–82,117–122,158 e app/docs/PROMPTS.md:2852.
+
+## 28/12 19:27 · sessao 42429a5b3972 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
+
+RESUMO: pessoas sem lei 0 | dias sem lei 0 | casos lidos 42 | proximo: preservar a herança vigente e conferir os gabaritos | onde: app/docs/CORTES.md:3074
+
+**Régua da leitura**
+
+- L-085 atribui a jornada ao início. L-087 resolve os papéis pelos marcos. L-088 mantém os furos em aberto. L-132 impede herança entre vínculos. `app/docs/LEIS.md:119,121,122,155`
+- RAMO2-LEI-A e HERANCA-PELO-CINCO resolvem o feriado. RAMO2-6H-E-PISTA3 estabelece a herança geral de até 360 minutos, inclusive. `app/docs/CORTES.md:895`; `app/docs/PROMPTS.md:3579,3481`
+- Separadores de 180 min na base, 0 no partido e 480 no plantão. Pausa comprovada pela ata prevalece. O envelope de 26 h continua vigente. `app/docs/PROMPTS.md:2852`; `app/docs/CORTES.md:3074`
+- Os fatos abaixo vêm de x_3, identificados pelo número. Vãos calculados pelos instantes fornecidos, em minutos. Ata efetivamente emitida e apurabilidade em produção [nao verificado].
+
+**Leitura dos 42 casos**
+
+| Nº | Pessoa | Comp. | Classe | Vão (min) | Feriado | Vínculo | Resposta da lei e destino |
+|---:|---|---|---|---:|---|---|---|
+| 16 | col1011 | 11 | 12x36 | 334,63 | Não | Mesmo | Entrada sem saída comprovada. L-087/L-088, `app/docs/LEIS.md:121,122`. **FALTA BATIDA** |
+| 33 | col1052 | 12 | 12x36 | 71,05 | Sim | Mesmo | RAMO2 resolve o dia, falta fechar a entrada das 06:11. `app/docs/CORTES.md:895`; `app/docs/LEIS.md:122`. **FALTA BATIDA** |
+| 34 | col1052 | 12 | 12x36 | 239,40 | Não | Mesmo | Entrada das 11h sem saída comprovada. L-088, `app/docs/LEIS.md:122`. **FALTA BATIDA** |
+| 48 | col1069 | 12 | 12x36 | 71,52 | Não | Mesmo | Horário real diverge nas duas pontas. L-084/L-087, `app/docs/LEIS.md:118,121`. **CADASTRO** |
+| 53 | col1102 | 12 | 12x36 | 60,62 | Não | Mesmo | Horário real e natureza do par relâmpago pendentes. L-084/L-087, `app/docs/LEIS.md:118,121`. **CADASTRO** |
+| 58 | col1109 | 12 | 12x36 | 338,93 | Não | Outro¹ | D anterior à admissão. L-132 impede estender a jornada entre vínculos. `app/docs/LEIS.md:155`. **CADASTRO** |
+| 67 | col130 | 11 | 12x36 | 335,03 | Não | Mesmo | Papéis invertidos e encerramento incerto. L-087/L-088, `app/docs/LEIS.md:121,122`. **FALTA BATIDA** |
+| 86 | col174 | 11 | Partido | 60,58 | Sim | Mesmo | RAMO2/HERANCA-PELO-CINCO. Pausa expressamente abrangida pela parte (2). `app/docs/PROMPTS.md:3579`; `app/docs/CORTES.md:3074`. **MESMA JORNADA** |
+| 95 | col219 | 11 | 12x36 | 111,45 | Não | Mesmo | Saídas excedentes, retorno incerto. L-087/L-088, `app/docs/LEIS.md:121,122`. **FALTA BATIDA** |
+| 96 | col220 | 11 | Partido | 89,12² | Não | Mesmo | Encerramento pertence a 10/11 conforme x_2. L-085/L-087/L-115, `app/docs/LEIS.md:119,121,158`. **MESMA JORNADA** |
+| 98 | col220 | 12 | Partido | 150,12² | Não | Mesmo | Encerramento pertence a 19/12 conforme x_2. L-085/L-087/L-115, `app/docs/LEIS.md:119,121,158`. **MESMA JORNADA** |
+| 107 | col250 | 11 | 12x36 | 119,35 | Não | Mesmo | Jornada fecha às 06:01, entrada posterior aberta. L-088, `app/docs/LEIS.md:122`. **FALTA BATIDA** |
+| 109 | col250 | 12 | 12x36 | 119,65 | Não | Mesmo | Jornada fecha às 06:00, entrada posterior aberta. L-088, `app/docs/LEIS.md:122`. **FALTA BATIDA** |
+| 114 | col277 | 10 | 12x36 | 21,97 | Não | Mesmo | Papel da marca adicional não demonstrado. L-087/L-088, `app/docs/LEIS.md:121,122`. **FALTA BATIDA** |
+| 115 | col277 | 10 | 12x36 | 24,10 | Não | Mesmo | Dia certo no x_2, entrada adicional sem fechamento demonstrado. L-088, `app/docs/LEIS.md:122`. **FALTA BATIDA** |
+| 122 | col297 | 10 | Comercial/partido | 209,82² | Não | Outro | Troca V1→V2, papéis incertos. L-132/L-087, `app/docs/LEIS.md:155,121`. **FALTA BATIDA** |
+| 123 | col297 | 10 | Comercial/partido | [nao verificado] | Não | Outro | Encadeamento de marcas através da troca. L-132/L-087, `app/docs/LEIS.md:155,121`. **FALTA BATIDA** |
+| 162 | col382 | 12 | Partido | 51,08 | Não | Mesmo | Cauda do turno iniciado em 17/12, conforme x_2. L-085, `app/docs/LEIS.md:119`. **MESMA JORNADA** |
+| 163 | col382 | 12 | Partido | 39,92 | Não | Mesmo | Cauda do turno de 18/12. L-085, `app/docs/LEIS.md:119`. **MESMA JORNADA** |
+| 164 | col382 | 12 | Partido | 84,62 | Não | Mesmo | Cauda do turno de 19/12. L-085, `app/docs/LEIS.md:119`. **MESMA JORNADA** |
+| 165 | col382 | 12 | Partido | 51,80 | Não | Mesmo | Cauda do turno de 20/12. L-085, `app/docs/LEIS.md:119`. **MESMA JORNADA** |
+| 170 | col439 | 10 | 12x36 | 322,62 / 224,20 | Não | Mesmo | Marcas manuais e jornada noturna conflitantes. L-087/L-088, `app/docs/LEIS.md:121,122`. **FALTA BATIDA** |
+| 203 | col474 | 12 | Partido | 60,03 | Não | Mesmo | Pausa expressamente resolvida pela parte (2). L-085, `app/docs/CORTES.md:3074`. **MESMA JORNADA** |
+| 204 | col474 | 12 | Partido | 60,00 | Não | Mesmo | Repetição da jornada de 18/12. L-085, `app/docs/LEIS.md:119`. **MESMA JORNADA** |
+| 205 | col474 | 12 | Partido | 59,58 | Não | Mesmo | Jornada iniciada na folga de 19/12. L-085, `app/docs/LEIS.md:119`. **MESMA JORNADA** |
+| 206 | col474 | 12 | Partido | 60,20 | Não | Mesmo | Cauda do turno de 20/12. L-085, `app/docs/LEIS.md:119`. **MESMA JORNADA** |
+| 226 | col515 | 11 | 12x36 | 9,70 | Não | Mesmo | Entrada adicional sem saída demonstrada, embora haja justificativa aprovada. L-088, `app/docs/LEIS.md:122`. **FALTA BATIDA** |
+| 228 | col516 | 10 | 12x36 | 0,70 | Não | Mesmo | Marca adicional sem papel confirmado. L-087/L-088, `app/docs/LEIS.md:121,122`. **FALTA BATIDA** |
+| 239 | col627 | 12 | 12x36 | 9,55 | Não | Mesmo | Vão inferior ao separador de 180 min; envelope de 24h03. O teto previsto+4 h deixou de separar. RAMO2-6H/PAR-V6, `app/docs/PROMPTS.md:3481,2852`; `app/docs/CORTES.md:3074`. **MESMA JORNADA** |
+| 245 | col788 | 10 | 12x36 | 358,27 / 67,00 | Não | Mesmo | Sequência e fechamento incertos. L-087/L-088, `app/docs/LEIS.md:121,122`. **FALTA BATIDA** |
+| 246 | col820 | 10 | Partido | 168,90 | Não | Mesmo³ | Saída faltante e papel de 00:11 pendente. L-087/L-088, `app/docs/LEIS.md:121,122`. **FALTA BATIDA** |
+| 248 | col820 | 11 | Partido | 192,17 | Não | Mesmo³ | Entrada de 00:32 sem saída comprovada. L-088, `app/docs/LEIS.md:122`. **FALTA BATIDA** |
+| 308 | col879 | 10 | Partido | 180,00 | Não | Mesmo | Envelope reunido superior a 26 h. Há corte específico atribuindo a jornada ao dia 16, mas x_2 exige confirmar o bloco de 21h27. `app/docs/CORTES.md:978,3074`. **FALTA BATIDA** |
+| 314 | col922 | 10 | Partido | 309,27 | Não | Mesmo | Entrada de 12:09 sem saída. L-088, `app/docs/LEIS.md:122`. **FALTA BATIDA** |
+| 316 | col922 | 11 | Partido | 220,03 | Não | Mesmo | Par aparente superior a 16 h, papéis pendentes. L-087, `app/docs/LEIS.md:121`; `app/docs/CORTES.md:1601`. **FALTA BATIDA** |
+| 317 | col922 | 11 | Partido | 264,53 | Não | Mesmo | Sequência incerta e envelope reunido superior a 26 h. `app/docs/LEIS.md:121`; `app/docs/CORTES.md:3074`. **FALTA BATIDA** |
+| 318 | col922 | 11 | Partido | 191,13 | Não | Mesmo | Papéis de 07:02 e 23:06 pendentes. L-087, `app/docs/LEIS.md:121`. **FALTA BATIDA** |
+| 319 | col922 | 11 | Partido | 301,27 | Não | Mesmo | Bloco intermediário incerto e envelope reunido superior a 26 h. `app/docs/LEIS.md:121`; `app/docs/CORTES.md:3074`. **FALTA BATIDA** |
+| 323 | col922 | 12 | Partido | 65,47 | Não | Mesmo | Entrada de 05:51 sem saída. L-088, `app/docs/LEIS.md:122`. **FALTA BATIDA** |
+| 324 | col922 | 12 | Partido | 116,50 | Não | Mesmo | Par aparente superior a 16 h, papéis pendentes. L-087, `app/docs/LEIS.md:121`; `app/docs/CORTES.md:1617`. **FALTA BATIDA** |
+| 325 | col922 | 12 | Partido | 59,32 | Não | Mesmo | Retorno da pausa da jornada de 18/12. L-085, `app/docs/LEIS.md:119`. **MESMA JORNADA** |
+| 326 | col922 | 12 | Partido | 59,53 | Não | Mesmo | Caso de origem expressamente resolvido. `app/docs/CORTES.md:3072,3074`. **MESMA JORNADA** |
+
+¹ Ausência de vínculo anterior. ² Vão aparente pelos tipos gravados, sujeito à L-087. ³ Mesmo vínculo nas células fornecidas, com vigências sobrepostas na ficha. Dono efetivo [nao verificado].
+
+**1. Contagem SEM LEI**
+
+| Competência | 12x36 pessoas/dias | Partido pessoas/dias | Comercial pessoas/dias | Plantão pessoas/dias | Casos lidos |
+|---|---:|---:|---:|---:|---:|
+| 10/2026 | 0/0 | 0/0 | 0/0 | 0/0 | 10 |
+| 11/2026 | 0/0 | 0/0 | 0/0 | 0/0 | 12 |
+| 12/2026 | 0/0 | 0/0 | 0/0 | 0/0 | 20 |
+| **Total distinto** | | | | | **0 pessoas / 0 dias em 42 casos** |
+
+**2. As duas opções.** No dado real fornecido, nenhum caso demonstrado satisfaz integralmente a seção 7. A fatia 3 dispensa nova resposta de lei para essa população. Fora do recorte [nao verificado]. `app/docs/PROMPTS.md:2852,3481,3497`
+
+- **A — mais segura:** conservar o dia anterior quando os pares estiverem apurados e não houver prova contrária. Preserva a herança inclusiva vigente. Se o papel ou marco estiver em aberto, perguntar ao DP conforme L-087/L-088. `app/docs/PROMPTS.md:3497`; `app/docs/LEIS.md:121,122`
+- **B:** atribuir ao dia próprio pelo separador quando houver prova de nova jornada. Aplicar B automaticamente diante de papéis inconclusivos carece da precedência discutida na seção 7. `app/docs/PROMPTS.md:2852,3481`; `app/docs/LEIS.md:119`
+
+**3. Impacto das opções:** nenhuma pessoa confirmada na lacuna. Diferenças financeiras para fatos ainda pendentes [nao verificado].
+
+**4. Conferência do juiz errado**
+
+O x_2 contém 11 registros no grupo antigo, incluindo 207 da competência 01/2027, e 13 registros na relação detalhada abrangidos por x_3. Abaixo estão todos, para evitar excluir um dia. Vereditos pelo desenho da parte (2) mais o predicado de seis horas, execução [nao verificado].
+
+| Caso | Dá o dia certo? | Por quê |
+|---|---|---|
+| 86 | Sim | 14/11, pausa reconhecida e herança na véspera de feriado. `app/docs/CORTES.md:3074`; `app/docs/PROMPTS.md:3579` |
+| 96 | Sim | 10/11, desde que reconhecidos os papéis invertidos conforme x_2. L-087/L-115, `app/docs/LEIS.md:121,158` |
+| 98 | Sim | 19/12, mesma condição de reconhecimento dos papéis. L-087/L-115, `app/docs/LEIS.md:121,158` |
+| 162 | Sim | 17/12, pausa de 51,08 min, continuação noturna. `app/docs/LEIS.md:119`; `app/docs/CORTES.md:3074` |
+| 163 | Sim | 18/12, pausa de 39,92 min. `app/docs/LEIS.md:119`; `app/docs/CORTES.md:3074` |
+| 164 | Sim | 19/12, pausa de 84,62 min. `app/docs/LEIS.md:119`; `app/docs/CORTES.md:3074` |
+| 165 | Sim | 20/12, pausa de 51,80 min. `app/docs/LEIS.md:119`; `app/docs/CORTES.md:3074` |
+| 203 | Sim | 17/12, caso explicitamente contemplado pela parte (2). `app/docs/CORTES.md:3074` |
+| 204 | Sim | 18/12, repetição do 203. `app/docs/LEIS.md:119`; `app/docs/CORTES.md:3074` |
+| 205 | Sim | 19/12, mantém a jornada na folga de origem. `app/docs/LEIS.md:119` |
+| 206 | Sim | 20/12, pausa de 60,20 min. `app/docs/LEIS.md:119`; `app/docs/CORTES.md:3074` |
+| 207 | Sim | Mesmas marcas do conjunto 205/206 para 21 e 22/12. Recorte da competência 01/2027 [nao verificado]. `app/docs/LEIS.md:119` |
+| 325 | Sim | 18/12, pausa de 59,32 min. `app/docs/LEIS.md:119`; `app/docs/CORTES.md:3074` |
+| 326 | Sim | 20/12, caso de origem: 525 min trabalhados e zero de pausa paga. `app/docs/CORTES.md:3072,3074` |
+
+**Conclusão:** zero pessoas e zero dias comprovadamente SEM LEI. A herança vigente é a opção A; os papéis pendentes continuam sujeitos à pergunta prevista na L-088. `app/docs/PROMPTS.md:3497`; `app/docs/LEIS.md:122`
+
+## 28/12 19:27 · sessao 3577ec456989 · - · - · origem=Ronald (tmux)
+
+Dias 259–280 conferidos. Decididos 15, em aberto 5, cadastro 2, sem lei 0, mudanças 5. Itens JSON enviados integralmente ao agente principal.
+
+Referências centrais:
+
+- Separador de jornadas: `app/docs/PROMPTS.md:2852`.
+- Vínculo absorvido: `app/colaboradores/services/vinculo.py:275-284`.
+- Pontas noturnas: `app/docs/CORTES.md:927`.
+- Encaminhamento do caso 268 ao DP: `app/docs/CORTES.md:978`.
+
+## 28/12 19:27 · sessao bae8809007da · - · - · origem=Ronald (tmux)
+
+[
+{"n":303,"dia":"col934 2026-10-16","estado":"em aberto","jornadas":[["16 06:59","16 14:00","16 14:59"]],"trab":null,"paga":0.0,"disputada":null,"mudou":true,"motivo":"Total antigo era parcial; falta saída após retorno. L-088/L-031 app/docs/LEIS.md:122,80"},
+{"n":304,"dia":"col940 2026-12-21","estado":"em aberto","jornadas":[["21 12:00","21 13:00","21 14:54"]],"trab":null,"paga":0.0,"disputada":null,"mudou":true,"motivo":"114 minutos eram trecho parcial; entrada falta, total indeterminado. L-088 app/docs/LEIS.md:122"},
+{"n":305,"dia":"col941 2026-10-01","estado":"cadastro","jornadas":[["01 07:42","01 14:09","01 15:11","01 17:00"]],"trab":494.7,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Marcos reais da pausa divergentes; pausa efetiva integral. L-031/L-085 app/docs/LEIS.md:80,119"},
+{"n":306,"dia":"col944 2026-09-27","estado":"cadastro","jornadas":[["27 06:57","27 12:31","27 13:31","27 15:10"]],"trab":433.5,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Ambas pontas distantes; horas reais preservadas. L-084 app/docs/LEIS.md:118"},
+{"n":307,"dia":"col944 2026-10-25","estado":"cadastro","jornadas":[["25 06:50","25 12:02","25 13:01","25 15:03"]],"trab":433.4,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Ambas pontas distantes, HE recusada não altera jornada real incompatível. L-084 app/docs/LEIS.md:118"},
+{"n":308,"dia":"col944 2026-10-27","estado":"cadastro","jornadas":[["27 07:11","27 12:54","27 13:54","27 15:21"]],"trab":430.1,"paga":0.0,"disputada":null,"mudou":true,"motivo":"Vão separa jornadas; ambas pontas distantes. app/docs/PROMPTS.md:2852; L-084 app/docs/LEIS.md:118"},
+{"n":309,"dia":"col945 2026-10-22","estado":"decidido","jornadas":[["22 08:13","22 16:18"]],"trab":424.5,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Marcos confirmam saída invertida; pausa pré-assinalada. L-087/L-032 app/docs/LEIS.md:121,82"},
+{"n":310,"dia":"col946 2026-10-06","estado":"cadastro","jornadas":[["06 12:57","06 17:36","06 18:47","06 21:23"]],"trab":435.3,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Marcos reais da pausa divergentes; duração batida cumprida. L-031/L-085 app/docs/LEIS.md:80,119"},
+{"n":311,"dia":"col947 2026-12-05","estado":"decidido","jornadas":[["05 08:00","05 12:00","05 19:01"]],"trab":601.6,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Marco confirma saída invertida; retorno faltante, pausa pré-assinalada. L-087/L-032/L-033 app/docs/LEIS.md:121,82,83"},
+{"n":312,"dia":"col949 2026-11-03","estado":"em aberto","jornadas":[["03 13:13","03 14:09","03 18:01"]],"trab":null,"paga":null,"disputada":"03 14:09","mudou":true,"motivo":"Vínculo antigo absorvido; entrada e papéis incertos. app/colaboradores/services/vinculo.py:275-284; L-088 app/docs/LEIS.md:122"},
+{"n":313,"dia":"col962 2026-09-27","estado":"cadastro","jornadas":[["27 07:18","27 12:50","27 13:51","27 15:23"]],"trab":423.7,"paga":0.0,"disputada":null,"mudou":true,"motivo":"Vão separa jornadas; ambas pontas distantes. app/docs/PROMPTS.md:2852; L-084 app/docs/LEIS.md:118"},
+{"n":314,"dia":"col962 2026-11-22","estado":"cadastro","jornadas":[["22 07:53","22 13:01","22 14:00","22 15:28"]],"trab":395.0,"paga":0.0,"disputada":null,"mudou":true,"motivo":"Vão separa jornadas; ambas pontas distantes. app/docs/PROMPTS.md:2852; L-084 app/docs/LEIS.md:118"},
+{"n":315,"dia":"col962 2026-12-06","estado":"cadastro","jornadas":[["06 07:55","06 13:04","06 14:06","06 15:20"]],"trab":382.8,"paga":0.0,"disputada":null,"mudou":true,"motivo":"Vão separa jornadas; ambas pontas distantes. app/docs/PROMPTS.md:2852; L-084 app/docs/LEIS.md:118"},
+{"n":316,"dia":"col967 2026-10-01","estado":"decidido","jornadas":[["01 11:59","01 15:29","01 16:28","01 20:36"]],"trab":298.3,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Jornada diurna, entrada computável pelo marco; pausa dentro da tolerância. L-097/L-031 app/docs/LEIS.md:117,80"},
+{"n":317,"dia":"col967 2026-10-07","estado":"decidido","jornadas":[["07 12:00","07 15:44","07 16:48","07 20:30"]],"trab":286.4,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Jornada diurna, entrada computável pelo marco; pausa integral. L-097/L-031 app/docs/LEIS.md:117,80"},
+{"n":318,"dia":"col968 2026-12-20","estado":"decidido","jornadas":[["20 06:58","20 13:00","20 14:00","20 19:00"]],"trab":660.3,"paga":0.0,"disputada":null,"mudou":true,"motivo":"HE recusada, entrada diurna computável às 07:00; pausa efetiva. L-097 app/docs/LEIS.md:117"},
+{"n":319,"dia":"col975 2026-11-01","estado":"decidido","jornadas":[["01 06:14","01 12:12","01 13:15","01 18:01"]],"trab":644.5,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Intermitente sem marcos; jornada real e pausa integral. L-085/L-031 app/docs/LEIS.md:119,80"},
+{"n":320,"dia":"col986 2026-12-18","estado":"decidido","jornadas":[["18 13:59","18 15:01","18 23:00"]],"trab":420.5,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Pausa pré-assinalada, saída diurna computável até marco, HE pendente. app/docs/LEIS.md:82,117; app/docs/CORTES.md:927"},
+{"n":321,"dia":"col988 2026-10-15","estado":"em aberto","jornadas":[["15 03:00","15 11:09","15 12:00"]],"trab":null,"paga":null,"disputada":"15 12:00","mudou":true,"motivo":"Fechamento e papel das saídas sem confirmação, furo aberto. L-087/L-088 app/docs/LEIS.md:121,122"},
+{"n":322,"dia":"col988 2026-10-16","estado":"em aberto","jornadas":[["16 15:38","16 19:06","16 20:03","16 23:51"]],"trab":null,"paga":null,"disputada":"17 12:00","mudou":true,"motivo":"Saída disputada e possível pausa invertida sem confirmação; A1/A2, L-087/L-088 app/docs/LEIS.md:121,122"},
+{"n":323,"dia":"col988 2026-10-17","estado":"cadastro","jornadas":[["17 15:39","17 18:55","17 19:52","17 22:48"]],"trab":371.4,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Pausa fechada confirma saída posicional; ambas pontas distantes. L-115/L-084 app/docs/LEIS.md:158,118"},
+{"n":324,"dia":"col988 2026-10-25","estado":"decidido","jornadas":[["25 08:54","25 15:14","25 16:15","25 18:46"]],"trab":529.8,"paga":0.0,"disputada":null,"mudou":true,"motivo":"HE autorizada; segundos reais dão 529,8 minutos, antes 531. L-097/L-031 app/docs/LEIS.md:117,80"}
+]
+
+Grupos em aberto 303,304,312,321,322. Cadastro 305,306,307,308,310,313,314,315,323. Sem lei nenhum. Mudaram 10.
+
+## 28/12 19:27 · sessao d4f5cd240039 · - · - · origem=Ronald (tmux)
+
+Dias 231–258 conferidos e enviados ao agente principal, incluindo cálculos com segundos, pendências A1/A2, vínculos sobrepostos e referências legais. Nenhum arquivo foi gravado.
+
+## 28/12 19:27 · sessao 153b6362d6ef · - · - · origem=Ronald (tmux)
+
+[
+{"n":281,"dia":"col922 2026-11-07","estado":"decidido","jornadas":[["07 23:22","08 04:00","08 07:01"]],"trab":398.7,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-032: pausa incompleta pré-assinalada, HE recusada. app/docs/LEIS.md:79-82,117"},
+{"n":282,"dia":"col922 2026-11-10","estado":"decidido","jornadas":[["10 23:07","11 04:00","11 06:56"]],"trab":409.6,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-031/085: jornada noturna com pausa incompleta pré-assinalada. app/docs/LEIS.md:79,119"},
+{"n":283,"dia":"col922 2026-11-26","estado":"decidido","jornadas":[["26 23:03","27 04:00","27 07:06"]],"trab":422.7,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-031/097: pausa pré-assinalada, saída real conta apesar da HE recusada. app/docs/LEIS.md:79,117"},
+{"n":284,"dia":"col922 2026-12-18","estado":"em aberto","jornadas":[["18 23:51","19 05:16","19 06:16","19 09:23"]],"trab":null,"paga":null,"disputada":"18 09:24","mudou":true,"motivo":"A1/L-088: saída matinal disputa duas jornadas possíveis; noturno definido. app/docs/LEIS.md:119,122"},
+{"n":285,"dia":"col922 2026-12-19","estado":"decidido","jornadas":[],"trab":0.0,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-085: madrugada pertence à jornada iniciada dia 18. app/docs/LEIS.md:119"},
+{"n":286,"dia":"col922 2026-12-20","estado":"decidido","jornadas":[["20 23:36","21 06:05","21 07:05","21 09:21"]],"trab":525.2,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-031/085: pausa real tolerada, jornada única conforme caso de origem. app/docs/CORTES.md:3072"},
+{"n":287,"dia":"col922 2026-12-23","estado":"decidido","jornadas":[["23 23:40","24 06:34","24 07:36","24 09:25"]],"trab":522.7,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-031/085: pausa cumprida, cauda pertence ao início. app/docs/LEIS.md:80,119"},
+{"n":288,"dia":"col922 2026-12-25","estado":"em aberto","jornadas":[["25 06:42","25 07:40","25 09:23"]],"trab":null,"paga":null,"disputada":"25 23:36","mudou":true,"motivo":"A1/L-088: saída proposta coincide com entrada de outro turno; papel disputado. app/docs/LEIS.md:121-122"},
+{"n":289,"dia":"col923 2026-09-18","estado":"decidido","jornadas":[["18 23:19","19 04:04","19 04:59","19 09:20"]],"trab":544.6,"paga":0.0,"disputada":null,"mudou":false,"motivo":"A2/L-087: marcos confirmam pausa invertida; L-115 fecha pela posição. app/docs/LEIS.md:121,158"},
+{"n":290,"dia":"col923 2026-12-16","estado":"cadastro","jornadas":[["16 19:34","17 00:00","17 01:03","17 06:42"]],"trab":605.0,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Marcos reais divergentes; L-085 e entrada noturna real. app/docs/LEIS.md:119 app/docs/CORTES.md:927"},
+{"n":291,"dia":"col923 2026-12-17","estado":"cadastro","jornadas":[["17 19:33","18 00:00","18 00:59","18 05:01"]],"trab":508.6,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Marcos reais divergentes; L-031/085, pausa tolerada. app/docs/LEIS.md:80,119 app/docs/CORTES.md:927"},
+{"n":292,"dia":"col923 2026-12-18","estado":"cadastro","jornadas":[["18 19:32","19 00:07","19 01:29","19 05:10"]],"trab":494.8,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Marcos reais divergentes; L-031/085, pausa efetiva. app/docs/LEIS.md:80,119 app/docs/CORTES.md:927"},
+{"n":293,"dia":"col923 2026-12-19","estado":"decidido","jornadas":[["19 19:25","20 01:15","20 02:14","20 05:07"]],"trab":523.7,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-031/085: pausa tolerada e entrada noturna real. app/docs/LEIS.md:80,119 app/docs/CORTES.md:927"},
+{"n":294,"dia":"col923 2026-12-24","estado":"decidido","jornadas":[["24 19:34","25 01:01","25 02:00","25 05:06"]],"trab":513.3,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-085: novo turno, pausa tolerada, entrada antecipada conta. app/docs/LEIS.md:80,119 app/docs/CORTES.md:927"},
+{"n":295,"dia":"col923 2026-12-26","estado":"decidido","jornadas":[["26 19:26","27 02:01","27 04:29","27 05:01"]],"trab":427.2,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-031/085: pausa real de 148,5 minutos, entrada noturna conta. app/docs/LEIS.md:80,119 app/docs/CORTES.md:927"},
+{"n":296,"dia":"col924 2026-09-03","estado":"cadastro","jornadas":[["03 13:01","03 15:56","03 16:57","03 21:24"]],"trab":441.8,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-020: células ausentes; tempo observável pelos pares. app/docs/LEIS.md:71,80,119"},
+{"n":297,"dia":"col924 2026-09-14","estado":"cadastro","jornadas":[],"trab":null,"paga":null,"disputada":null,"mudou":false,"motivo":"L-020/085: células ausentes, início da sequência atravessando a virada indeterminado. app/docs/LEIS.md:71,119"},
+{"n":298,"dia":"col924 2026-09-15","estado":"cadastro","jornadas":[["15 13:14","15 16:09","15 17:08","15 21:19"]],"trab":425.9,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-020: células ausentes; jornada real pelos pares. app/docs/LEIS.md:71,80,119"},
+{"n":299,"dia":"col924 2026-10-08","estado":"decidido","jornadas":[["08 12:01","08 15:20","08 16:20","08 22:20"]],"trab":399.9,"paga":0.0,"disputada":null,"mudou":true,"motivo":"L-097: entrada diurna computável às 14:40, contra 559 anteriores. app/docs/LEIS.md:117"},
+{"n":300,"dia":"col926 2026-09-05","estado":"decidido","jornadas":[["05 11:01","05 12:06","05 12:59","05 20:01"]],"trab":488.1,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-031/085: folga trabalhada com pausa de 52 minutos tolerada. app/docs/LEIS.md:80,119"},
+{"n":301,"dia":"col926 2026-10-22","estado":"decidido","jornadas":[["22 08:01","22 12:02","22 14:01","22 18:06"]],"trab":307.3,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-097: entrada diurna computável às 11:00, pausa real. app/docs/LEIS.md:80,117"},
+{"n":302,"dia":"col926 2026-12-23","estado":"decidido","jornadas":[["23 07:59","23 12:00","23 13:01","23 17:03"]],"trab":302.8,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-097: entrada diurna computável às 11:00, pausa real. app/docs/LEIS.md:80,117"}
+]
+
+Em aberto: 284, 288.
+Cadastro: 290, 291, 292, 296, 297, 298.
+Sem lei: nenhum.
+Mudaram: 284, 288, 299.
+
+## 28/12 19:26 · sessao 6794921089cd · PROVA-NA-MEMORIA · construtor · origem=Code
+
+RESUMO: entregue | produto 1 linhas | testes 24 linhas | proximo: Code roda | onde: bin/pista_roda.sh:85
+
+### Decisões
+
+- D-1. Adicionado `--tmpfs /tmp:rw,exec,size=1536m,mode=1777`, mantendo `--memory 6g`. `bin/pista_roda.sh:84-85`.
+- D-2. Limpeza preservada. `bin/pista_roda.sh:65`.
+- D-3. O caso25 confere os argumentos das duas chamadas. `bin/tests/test_pista_admissao.sh:1110-1127`.
+- D-4. Confere saída com `rc=1` e `FAILED`. `bin/tests/test_pista_admissao.sh:1128-1129`.
+- D-5. Casos anteriores preservados. `bin/tests/test_pista_admissao.sh:1132`.
+
+### RED — defeitos a plantar
+
+| Troca no produto | Falha esperada no selo |
+|---|---|
+| Apagar a linha 85 de `bin/pista_roda.sh` | Linha 1122 |
+| Retirar `exec` da linha 85 | Linha 1123 |
+| Trocar `1536m` por `2048m` na linha 85 | Linha 1123 |
+| Trocar `6g` por `8g` na linha 84 | Linha 1125 |
+| Acrescentar o mesmo `--tmpfs` à limpeza na linha 66 | Linha 1127 |
+| Trocar `mode=1777` por `mode=0755` na linha 85 | Linha 1123 |
+| Trocar `rc_run` por `0` na atribuição da linha 106 | Linha 1116 |
+
+Todos os pontos de falha referem-se a `bin/tests/test_pista_admissao.sh`. Mutantes e RED em execução [nao verificado].
+
+### Verificação e saldo
+
+Sintaxe Shell e Python conferida em memória nos dois arquivos. Diff dentro do apetite, com 23 inserções e uma remoção no selo.
+
+A classificação de infraestrutura sem resumo válido continua prevista pelo contrato (`bin/suite.sh:803-805`). Medição de memória, desempenho e instalação [nao verificado].
+
+LEI-AKITA: origem=bin/pista_roda.sh:85, testemunha=bin/tests/test_pista_admissao.sh:83, RED=bin/tests/test_pista_admissao.sh:1110, quem-mais-le=bin/pista_certifica.sh:76 e bin/pista.sh:217, juizes novos=0, padrao=n/a (instrumento).
+
+## 28/12 19:26 · sessao ba250eb939f6 · - · - · origem=Ronald (tmux)
+
+Dias 173–194 são cadastro, com uma jornada das quatro marcações de cada dia. A distância das duas pontas afasta os marcos, conforme `app/docs/LEIS.md:118–119`. Nenhum mudou de resposta. Pausa paga 0 em todos, conforme `app/docs/LEIS.md:80`.
+
+| n | estado | trab | paga |
+|---:|---|---:|---:|
+| 173 | cadastro | 384.9 | 0.0 |
+| 174 | cadastro | 441.7 | 0.0 |
+| 175 | cadastro | 440.1 | 0.0 |
+| 176 | cadastro | 441.9 | 0.0 |
+| 177 | cadastro | 440.1 | 0.0 |
+| 178 | cadastro | 443.8 | 0.0 |
+| 179 | cadastro | 438.7 | 0.0 |
+| 180 | cadastro | 445.7 | 0.0 |
+| 181 | cadastro | 441.1 | 0.0 |
+| 182 | cadastro | 447.9 | 0.0 |
+| 183 | cadastro | 456.3 | 0.0 |
+| 184 | cadastro | 443.1 | 0.0 |
+| 185 | cadastro | 445.9 | 0.0 |
+| 186 | cadastro | 438.4 | 0.0 |
+| 187 | cadastro | 446.2 | 0.0 |
+| 188 | cadastro | 442.5 | 0.0 |
+| 189 | cadastro | 441.8 | 0.0 |
+| 190 | cadastro | 443.1 | 0.0 |
+| 191 | cadastro | 445.5 | 0.0 |
+| 192 | cadastro | 442.7 | 0.0 |
+| 193 | cadastro | 448.8 | 0.0 |
+| 194 | cadastro | 440.5 | 0.0 |
+| 195 | decidido | 661.6 | 0.0 |
+| 196 | decidido | 666.2 | 0.0 |
+| 197 | decidido | 211.2 | 0.0 |
+| 198 | cadastro | 660.8 | 0.0 |
+| 199 | decidido | 655.8 | 0.0 |
+| 200 | decidido | 297.4 | 0.0 |
+| 201 | decidido | 1323.1 | 0.0 |
+
+195–199, alcance da virada conforme `app/docs/CORTES.md:927` e `app/ponto/janela_he.py:174–189`. 198, ambas pontas distantes, `app/docs/LEIS.md:118`. 200, janela diurna, `app/docs/LEIS.md:117`. 201, oito marcas na jornada do dia 17, vão de 9:33 integra trabalhado pelo piso de 15 minutos, `app/ponto/turnos.py:479` e `app/docs/PROMPTS.md:2852`.
+
+Todos têm disputada null e mudou false. Nos 179–185, 199 e 201, consta HE não.
 
 ## 28/12 19:11 · sessao 11e697a78fd1 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
 
@@ -592,454 +885,4 @@ RESUMO: vermelho | proximo: ajustar contrato | onde: bin/suite.sh:803
 
 **Bloqueio:** a alteração isolada do `docker run` não garante a promessa de vermelho por pasta cheia em todos os caminhos atuais (bin/suite.sh:803-805; bin/pista_roda.sh:141-145).
 
-## 28/12 18:36 · sessao d88d639d4b71 · FOLGA-NO-RESOLVER-DIA · construtor · origem=Code
-
-RESUMO: entregue | produto 259 linhas | testes 374 linhas | proximo: Code roda | onde: app/ponto/services/veredito_celula.py:498
-
-### Decisões entregues
-
-- **D-1** — Marca no cadastro e migration aditiva 0083. `app/ponto/models.py:590`, `app/ponto/services/ausencia.py:2069`.
-- **D-2 e D-3** — Juiz novo compartilhado pela grade e gravação, com leitura em lote. `app/colaboradores/services/calendario.py:114` e `:1041`.
-- **D-4 e D-5** — Motivo obrigatório, trilha, guarda da competência e alcance da falta coberta por abono. `app/ponto/services/veredito_celula.py:512`, `app/folha/export.py:129`.
-- **D-6** — Desfazer e refazer pelas portas existentes, com recusa de cancelamento de falta de vários dias. `app/ponto/services/ausencia.py:1308`, `app/ponto/services/veredito_celula.py:658`.
-- **D-7** — Botões e link Desfazer na grade comum. `app/templates/ponto/partials/_veredito_dia.html:74`, `app/templates/colaboradores/partials/_calendario_grade.html:155`.
-- **D-8 e D-9** — Testes de serviço e navegador escritos, campo e juiz inscritos nos contratos. `app/ponto/tests/test_folga_no_resolver_dia.py:92`, `app/core/tests/test_smoke_folga_no_resolver_dia.py:18`, `app/core/juizes.py:768`.
-
-### RED-CERTO
-
-Os 19 testes têm os respectivos defeitos a plantar e os motivos esperados do RED descritos no [r.md](/tmp/tmp.PToWn7cTB8/r.md), incluindo arquivo, trecho e troca. [nao verificado]
-
-**Verificação:** leitura de sintaxe Python em memória e balanceamento dos blocos dos templates. Execução dos testes, mutantes, navegador e resultado financeiro [nao verificado]. [nao verificado]
-
-**Ficou de fora:** a troca de folga por outro dia, conforme x_1, item 8. Direitos da conta real e resultado em produção [nao verificado].
-
-LEI-AKITA: origem=app/colaboradores/services/calendario.py:114, testemunha=app/folha/export.py:129, RED=app/ponto/tests/test_folga_no_resolver_dia.py:92, quem-mais-le=app/chamados/services/tarefa_do_dia.py:785, juizes novos=abono_oferecido_no_dia (app/docs/CORTES.md:3186), padrao=Single Source of Truth.
-
-## 28/12 18:36 · sessao a7ab50e991a4 · FECHAMENTO-CONTA-ADMITIDO-DEPOIS · leitura · origem=Code
-
-RESUMO: achado 1 | proximo: rodar sonda e emitir aviso simples | onde: app/ponto/services/fechamento.py:558
-
-## A. ENTRADA-DE-OBRA
-
-**1. O sistema já faz certo?**
-
-O achado procede. `universo_da_competencia` exclui desligados anteriores ao início da janela, mas inclui admitidos posteriores ao fim dela. A janela respeita o corte de cada empresa. `app/ponto/services/fechamento.py:511-572`, `app/ponto/janelas.py:66-69`.
-
-É uma inconsistência do universo mensal, com efeito comprovado na contagem e na criação de fechamentos vazios. O caso de col1076 é, separadamente, uma conferência de cadastro pelo DP. `app/docs/BACKLOG.md:3088`.
-
-| Leitor | Efeito para o admitido depois da competência |
-|---|---|
-| Escritor do fechamento | Percorre o universo e pode gravar FM aberto, inclusive sem movimento. `app/ponto/services/fechamento.py:758-763,1197-1218,1383-1407` |
-| Tela anterior de cálculo | Inclui no total, na lista e nos contadores de situação. Pode aparecer como sem cálculo enquanto não houver FM. `app/ponto/views.py:1141-1232` |
-| Exportar | Classifica o FM gravado. Conta vazia é trava de aprovação, mas permite classificação como `entra`. `app/folha/export.py:905-968`, `app/folha/views.py:442-486` |
-| Retenção diária | Já recorta pela admissão. Quando a janela colapsa, devolve zero motivos e zero dias retidos. `app/folha/export.py:1436-1442` |
-| TXT | Apura em memória pelo mesmo fechamento. Descarta eventos de valor zero e considera separadamente faltas. `app/folha/views.py:256-269`, `app/folha/export.py:830-859` |
-| Aprovação pelo TXT | Pode carimbar FM vazio classificado como `entra`, caso as demais condições permitam. Se ocorreu com os 42, [nao verificado]. `app/folha/export.py:875`, `app/folha/views.py:293-345` |
-| Retrato | Grava uma linha por item classificado, conservando situação e motivo. `app/folha/retrato_folha.py:1434-1487` |
-| Folha atual do menu e Folha nova | Ambas leem o retrato e contam essas pessoas em **Entram** e no total, quando presentes na foto. `app/folha/retrato_folha.py:998-1020,1090-1100` |
-| Selos | A comparação entre leitores inclui os elegíveis, mesmo sem evento emitido. `app/folha/porta_export.py:537-551,683-697` |
-| Crons | O recálculo por evento de batida ou célula pode gravar FM; `gerar_celulas` também provoca esse caminho. A origem específica das 43 gravações [nao verificado]. `app/config/crons.py:1262-1272` |
-| Cron do retrato | Atualiza a competência anterior e a atual. `app/folha/retrato_folha.py:1602-1617`, `app/config/crons.py:1797-1799` |
-| Vigia do TXT | Compara as linhas do arquivo vigente com as montadas atualmente. Uma pessoa sem linha não produz divergência por sua mera inclusão no universo. `app/folha/services/vigia_txt.py:226-232` |
-
-**2. Quanto afeta?**
-
-Na medição fornecida de 11/2026, houve 42 pessoas admitidas depois da janela entre 43 FM novos. As 43 gravações distribuíram-se entre empresa 2 (41) e empresa 3 (2). `app/docs/BACKLOG.md:3088`.
-
-Para as 42 pessoas, o registro demonstra **zero minutos trabalhados, zero linhas no TXT e zero centavos exportados por essas linhas**. Outros campos do FM, pagamentos externos e demais competências [nao verificado]. `app/docs/CORTES.md:2742`.
-
-**3. Cabe em saída existente?**
-
-Sim. Um aviso simples esclarecendo que **Entram significa pessoas classificadas como aptas, inclusive aquelas sem eventos a exportar** resolve o problema imediato de interpretação do contador. A ajuda atual associa o número diretamente ao TXT. `app/folha/retrato_folha.py:41`, `CLAUDE.md:269-271`.
-
-A **FOLHA-GESTAO-ETAPA-3** acrescenta o quadro Situação e as colunas que reutilizam a leitura da tela anterior. Portanto, além de Entram e total já existentes na Folha nova, seus contadores de situação poderão incluir essas pessoas. A implementação específica da etapa 3 está em outra cópia [nao verificado]. `app/docs/BACKLOG.md:3093`, `app/docs/CORTES.md:2969-2971`.
-
-A presença dos 42 na foto de 20/12 [nao verificado]. O registro informa que as novas gravações ocorreram em 22/12. `app/docs/CORTES.md:2737,2742`.
-
-**4. Depende de obra viva?**
-
-Não identifiquei dependência da unificação do juiz do dia da batida. O predicado em questão é cadastral e mensal. `app/ponto/services/fechamento.py:558-572`, `app/docs/BACKLOG.md:1949`.
-
-A obra relacionada é **UI-RESCISAO-UNIVERSO-FM**, que prevê levar leitores e escritores ao mesmo juiz do universo. A unificação original desse universo pertenceu à O48, já pousada. `app/docs/BACKLOG.md:2434,1526`.
-
-**5. Teto, se abrisse**
-
-Estimativa para uma cura restrita do universo e seus leitores de FM já gravados: até 30 linhas de produto, 100 de teste, uma fatia e uma volta. O teste deve cobrir admissão no último dia e no dia seguinte, por corte de empresa, aproveitando a bateria existente. `app/ponto/tests/test_fechamento_tela_escopo.py:180-203`, `CLAUDE.md:276-280`.
-
-**Recomendação única — NÃO ABRE. Sai por aviso simples**, com a sonda abaixo para dimensionar o alcance real e col1076 na lista já destinada ao DP. O caso conhecido supera dez pessoas, mas o problema demonstrado é de contagem, sem dinheiro errado exportado. `app/docs/BACKLOG.md:3088`, `CLAUDE.md:262-271`.
-
-## B. Sonda de leitura
-
-Usa o universo real e o fim da janela de cada empresa. Consulta FM gravados e o TXT vigente pelo juiz `competencia_entregue`, interpretando-o com o parser oficial. `app/ponto/services/fechamento.py:511-572`, `app/ponto/janelas.py:66-69`, `app/folha/export.py:224-255,670-708`.
-
-Minutos líquidos, realizados, previstos, abonados e demais rubricas saem individualmente, evitando somar grandezas sobrepostas. `app/ponto/models.py:417-473`.
-
-Código Domínio ausente, inválido ou duplicado produz erro individual. A correspondência histórica de códigos alterados [nao verificado].
-
-Para execução em produção, salvar a sonda em arquivo próprio e passar seu caminho a `bin/sonda_leitura.sh /tmp/sonda.py`. `bin/sonda_leitura.sh:54-90`.
-
-```python
-from collections import Counter
-from decimal import Decimal
-
-from colaboradores.models import Colaborador, Empresa
-from colaboradores.services.cadastro import codigo_dominio_e_numerico
-from folha.export import competencia_entregue, partes_da_linha
-from ponto.janelas import janela_fechamento
-from ponto.models import FechamentoMensal
-from ponto.services.fechamento import universo_da_competencia
-
-COMPETENCIAS = [(10, 2026), (11, 2026), (12, 2026), (1, 2027)]
-
-HORAS = tuple(
-    campo.name for campo in FechamentoMensal._meta.fields
-    if campo.name.startswith("horas_")
-) + ("saldo_banco_horas",)
-
-MINUTOS = (
-    "minutos_realizados",
-    "minutos_previstos",
-    "minutos_abonados",
-)
-
-CHAVES = (
-    "universo_admitidos_depois", "gravados", "sem_fm",
-    "erro_fm", "txt_sim", "txt_nao", "sem_txt", "erro_txt",
-)
-
-
-def contador():
-    return Counter({chave: 0 for chave in CHAVES})
-
-
-def codigo_normalizado(codigo):
-    return (codigo or "").strip().zfill(10)
-
-
-total = contador()
-total_minutos = Counter()
-total_nulos = Counter()
-pessoas_distintas = set()
-erros_recorte = 0
-
-for mes, ano in COMPETENCIAS:
-    for empresa in Empresa.objects.order_by("pk"):
-        prefixo = f"emp{empresa.pk} {mes:02d}/{ano}"
-        cont = contador()
-        minutos = Counter()
-        nulos = Counter()
-
-        try:
-            _, fim = janela_fechamento(mes, ano, empresa)
-            alvos = list(
-                universo_da_competencia(mes, ano, empresa_id=empresa.pk)
-                .filter(data_admissao__gt=fim)
-                .order_by("pk")
-                .values_list("pk", "codigo_dominio")
-            )
-        except Exception as exc:
-            print(prefixo, "ERRO universo", type(exc).__name__)
-            erros_recorte += 1
-            continue
-
-        erro_txt = None
-        vigente = None
-        matriculas = set()
-        codigos = Counter()
-
-        try:
-            vigente = competencia_entregue(
-                empresa.pk, mes, ano, registro=True
-            )
-            if vigente is not None:
-                partes = [
-                    partes_da_linha(linha)
-                    for linha in vigente.conteudo.splitlines()
-                ]
-                if (
-                    not partes
-                    or any(p is None for p in partes)
-                    or len(partes) != vigente.total_linhas
-                ):
-                    erro_txt = "conteudo vigente incompleto ou invalido"
-                else:
-                    matriculas = {
-                        p["matricula"] for p in partes
-                        if p["reg"] == "10"
-                    }
-
-                codigos = Counter(
-                    codigo_normalizado(codigo)
-                    for codigo in Colaborador.objects.filter(
-                        empresa_id=empresa.pk
-                    ).values_list("codigo_dominio", flat=True)
-                )
-        except Exception as exc:
-            erro_txt = "leitura TXT: " + type(exc).__name__
-
-        for cid, codigo in alvos:
-            identificador = f"{prefixo} col{cid}"
-            cont["universo_admitidos_depois"] += 1
-            pessoas_distintas.add(cid)
-            valores = {}
-            fm = "NAO"
-
-            try:
-                registro = FechamentoMensal.objects.values(
-                    *HORAS, *MINUTOS
-                ).get(colaborador_id=cid, mes=mes, ano=ano)
-
-                cont["gravados"] += 1
-                fm = "SIM"
-
-                for campo in HORAS + MINUTOS:
-                    valor = registro[campo]
-                    if valor is None:
-                        nulos[campo] += 1
-                        continue
-                    chave = (
-                        f"{campo}_em_minutos"
-                        if campo in HORAS else campo
-                    )
-                    numero = Decimal(str(valor))
-                    if campo in HORAS:
-                        numero *= 60
-                    valores[chave] = numero
-
-                minutos.update(valores)
-
-            except FechamentoMensal.DoesNotExist:
-                cont["sem_fm"] += 1
-            except Exception as exc:
-                cont["erro_fm"] += 1
-                fm = "ERRO"
-                print(identificador, "ERRO FM", type(exc).__name__)
-
-            codigo = (codigo or "").strip()
-            chave = codigo_normalizado(codigo)
-
-            if erro_txt:
-                estado_txt = "erro_txt"
-                print(identificador, "ERRO TXT", erro_txt)
-            elif vigente is None:
-                estado_txt = "sem_txt"
-            elif (
-                not codigo_dominio_e_numerico(codigo)
-                or len(codigo) > 10
-                or codigos[chave] != 1
-            ):
-                estado_txt = "erro_txt"
-                print(
-                    identificador,
-                    "ERRO TXT codigo ausente, invalido ou duplicado"
-                )
-            else:
-                estado_txt = (
-                    "txt_sim" if chave in matriculas else "txt_nao"
-                )
-
-            cont[estado_txt] += 1
-            print(
-                identificador,
-                "FM=" + fm,
-                estado_txt,
-                "minutos=",
-                {k: str(v) for k, v in valores.items()},
-            )
-
-        print(prefixo, "RESUMO", dict(cont))
-        print(
-            prefixo, "MINUTOS",
-            {k: str(v) for k, v in minutos.items()},
-            "NULOS", dict(nulos),
-        )
-
-        total.update(cont)
-        total_minutos.update(minutos)
-        total_nulos.update(nulos)
-
-print("TOTAL pessoa-competencia", dict(total))
-print("TOTAL pessoas distintas", len(pessoas_distintas))
-print("TOTAL minutos", {k: str(v) for k, v in total_minutos.items()})
-print("TOTAL campos nulos", dict(total_nulos))
-print("TOTAL recortes com erro", erros_recorte)
-```
-
-**Por que nada grava:** a sonda executa consultas, interpretação do TXT armazenado e agregações em memória. A porta existente usa uma role sem privilégios de escrita, transação de leitura por padrão e montagem do código `:ro`. `bin/sonda_leitura.sh:139-178,235-240`.
-
-A sonda não foi executada em produção. Resultados das quatro competências [nao verificado].
-
-## 28/12 18:34 · sessao 709984433e67 · - · - · origem=Ronald (tmux)
-
-- Exportar conta classificados como `entra` e total de FM gravados, mesmo sem linha TXT. O item nasce apto; zero horas é trava de aprovação, não exclusão automática. `app/folha/export.py:903-969`, `app/folha/fora_da_folha.py:151-157`, `app/folha/views.py:442-447,484-486`.
-- A tela anterior de cálculo lê diretamente o universo, inclusive quem ainda não possui FM. Conta total e situação cadastral, além de sem cálculo/sem escala quando aplicáveis. `app/ponto/views.py:1140-1149,1163-1177,1185-1232`, `app/ponto/services/fechamento_lista.py:94-137`.
-- Retrato grava uma linha por item classificado, conservando status e motivo. O admitido depois soma em Entram e total quando o respectivo item estiver na foto. `app/folha/retrato_folha.py:128-159,1431-1487`.
-- Tanto a Folha atual do menu Fechamento quanto a nova usam essa mesma foto. Ambas contam Entram e total no topo. A presença efetiva dos 42 na foto de 20/12 está [nao verificado]. `app/templates/base.html:153`, `app/folha/views_retrato.py:198-235,343-345`, `app/folha/views_gestao.py:144-155`, `app/folha/retrato_folha.py:998-1020,1090-1100`.
-- Etapa 3 acrescenta quadro Situação, colunas, aprovação e reabertura. A cópia examinada ainda contém os quadros Folha/Motivo/Responsável/Dias. A contagem específica do futuro quadro Situação está [nao verificado]. `app/docs/BACKLOG.md:3093`, `app/folha/retrato_folha.py:1068-1108`.
-- O juiz diário já corta pela admissão e retorna vazio se a admissão está após o fim da janela. `app/folha/export.py:1435-1443`.
-- Saída simples proposta: esclarecer que Entram conta aptos, inclusive quem tem zero evento. Hoje a ajuda promete pessoas que entram no TXT. `app/folha/retrato_folha.py:41`, `app/folha/views.py:484`.
-
-## 28/12 18:34 · sessao 4038f6990b3c · - · - · origem=Ronald (tmux)
-
-Sonda deve usar diretamente `universo_da_competencia(mes, ano, empresa_id=emp.pk)` e filtrar `data_admissao__gt=janela_fechamento(mes, ano, emp)[1]` (app/ponto/services/fechamento.py:511-572; app/ponto/janelas.py:23-33,66-69).
-
-- Consultar `FechamentoMensal` por colaborador, mês e ano, chave única (app/ponto/models.py:410-415,490).
-- Somar `Decimal(str(f.horas_trabalhadas))*60`. Separar adicionais, descontos e outros campos horários para evitar dupla contagem; `minutos_realizados` é nullable e mede outro relógio (app/ponto/models.py:417-450,472-473).
-- Ler TXT por `competencia_entregue(emp.pk,mes,ano,registro=True)` (app/folha/export.py:670-708), desmontar `conteudo.splitlines()` com `partes_da_linha` e verificar matrícula nos registros `10`, correspondente ao código Domínio atual normalizado com `strip().zfill(10)` (app/folha/export.py:224-255,843,1121-1127). Código ausente, inválido, duplicado ou TXT ilegível deve produzir indeterminação e erro por id. Alterações históricas do código [nao verificado].
-- A sonda executa somente consultas e agregações locais. A porta usa role de leitura e mounts `:ro` (bin/sonda_leitura.sh:139-163,178-179,235-240). A infraestrutura da porta mantém credencial, grants e arquivos de apoio (bin/sonda_leitura.sh:28-29,115-187).
-- `classificar_export` lê FM gravados, inicia com status `entra`; zero hora aciona a trava `conta_vazia` sem excluir por si só. Caso haja jornada provada e nenhum previsto, pode sair por `cadastro_zero` (app/folha/export.py:880-908,950-968,1032-1097). O gerador não emite eventos de valor zero, mas considera também bloco de faltas (app/folha/export.py:837-856).
-
-## 28/12 18:34 · sessao b25179dc474f · - · - · origem=Ronald (tmux)
-
-- O achado confirma-se. O universo seleciona quem não está desligado ou cuja demissão é igual ou posterior ao início da janela, sem condição sobre admissão. `app/ponto/services/fechamento.py:558-572`.
-- O escritor itera esse universo, consulta batidas e ausências, cria o fechamento e, mesmo sem movimento, contabiliza inconsistência. `app/ponto/services/fechamento.py:758-763,864-893,1197-1218,1383-1407`.
-- A tela Fechamento usa o mesmo universo, incluindo a pessoa na lista, nos totais por situação e no saldo de pendentes ou sem cálculo. `app/ponto/views.py:1104-1112,1141-1148,1162-1186,1201-1232`.
-- A retenção por espelho recorta a janela pela admissão e devolve zero motivos quando a janela colapsa. `app/folha/export.py:1436-1442`.
-- O retrato copia o status de cada item do Exportar, incluindo os que entram com zero horas. Sua rodada automática cobre as competências anterior e atual. `app/folha/retrato_folha.py:1431-1488,1602-1617`.
-- O selo mede elegíveis, incluindo quem está retido apenas por HE. O universo adicional de comparação mensal abrange todos com FM ou DiaPago. `app/folha/porta_export.py:537-551,683-697`.
-- O recálculo integral não possui cron. Eventos de batida ou célula, inclusive `gerar_celulas`, agendam o mensal. A origem específica das 43 folhas permanece [nao verificado]. `app/config/crons.py:1262-1272` e `app/ponto/portas/celula.py:1621-1634,1715-1717`.
-- A decisão sobre incluir admitidos depois da janela independe do juiz de atribuição das batidas e da fila do recálculo. `app/docs/BACKLOG.md:826,1949`; `app/ponto/services/fechamento.py:558-572`.
-- Os testes atuais do universo cobrem desligamentos e cortes por empresa. O cenário de admissão posterior cabe como regressão do mesmo contrato. `app/ponto/tests/test_fechamento_tela_escopo.py:180-203`.
-
-## 28/12 18:30 · sessao d6dc030783e8 · PROVA-NA-MEMORIA · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 7 | proximo: item (1) e seguir a fila | onde: .claude/skills/infra-operacional/SKILL.md:14
-
-**DIVERGENCIA**
-
-Nenhuma. O item 4 revisado fecha as duas divergências anteriores (x_3_primeira_leitura.md:5-6, x_4_segunda_leitura.md:5-7).
-
-**OBSERVACAO**
-
-1. A montagem temporária de 1 GB, a leitura do pico pelo núcleo e a parada obrigatória sem prova dos dois limites atendem ao item (3) do aval (x_1_aval.txt:7, CLAUDE.md:29-33).
-2. A cerca da VM foi preservada inteira, inclusive o teto padrão de 2 GB. Se impedir a prova, cabe a medição pelo titular do aval na pista 2 vazia, antes da instalação (bin/recursos.sh:68,81, .claude/skills/infra-operacional/SKILL.md:14).
-3. A rota pela VM respeita a indisponibilidade das duas pistas e a espera dentro do limite (bin/suite.sh:589-606).
-4. O certificador confere os argumentos do `manage.py test`. A opção `--tmpfs` não altera seus critérios de aceitação. O leitor de CPUSET também permanece compatível (bin/pista_certifica.sh:48-115, app/core/tests/test_ambiente_do_run.py:30-56, bin/tests/test_cpuset_de_teste.sh:41-44).
-5. `bin/pista_roda.sh` está fora da lista fechada. O Codex construtor pode escrever o executor e o selo previsto (bin/codex_pergunta.sh:329-358, CLAUDE.md:330-332).
-6. Recuperação, instalação, comparação e volta atrás permanecem dentro do aval. As portas necessárias existem (x_1_aval.txt:5-15, bin/pista.sh:254-287).
-7. Nenhuma ampliação de escopo identificada na terceira leitura (x_1_aval.txt:6-14, x_4_segunda_leitura.md:14-15).
-
-**NAO VERIFICADO**
-
-- Limites efetivos do núcleo, swap, faltas de memória, paralelismo e estado atual das pistas. [nao verificado]
-- Registro do novo aval na main e ordem efetiva da fila de 28/12. [nao verificado]
-
-## 28/12 18:27 · sessao 42e22ab327e6 · PROVA-NA-MEMORIA · verificador · origem=Code
-
-RESUMO: vermelho | divergencias 1 | observacoes 5 | proximo: executar item (1) e corrigir a medida na VM | onde: .claude/skills/infra-operacional/SKILL.md:14
-
-**DIVERGENCIA**
-
-1. O novo item 4 exige «as mesmas opcoes da funcao suite». Esse executor não define CPUSET, enquanto a lei viva exige que toda suíte na VM respeite `$TESTE_DOCKER`. A configuração padrão da VM também limita cada contêiner a 2 GB. O aval não dispensa essa cerca. (bin/pista_roda.sh:83-90, bin/recursos.sh:60-81, x_1_aval.txt:7).
-   
-   Correção mínima: preservar a cerca de recursos da VM e, se ela impedir a medição nas condições exigidas, parar antes da instalação. (.claude/skills/infra-operacional/SKILL.md:14).
-
-**OBSERVACAO**
-
-1. O novo método responde à falha da primeira leitura ao impor limites de 1 GB e 5 GB durante a execução. A amostragem fica informativa, condicionada à comprovação dos limites efetivos pelo núcleo. (x_3_primeira_leitura.md:5-6, CLAUDE.md:29-33).
-2. A rota pela VM exige que ambas as pistas estejam indisponíveis ou sem previsão de vaga dentro do limite. (bin/suite.sh:589-606).
-3. O certificador examina os argumentos do `manage.py test`. A nova opção do Docker não altera seus critérios. (bin/pista_certifica.sh:48-110, app/core/tests/test_ambiente_do_run.py:30-56).
-4. `bin/pista_roda.sh` está fora da lista fechada. O Codex construtor pode escrevê-lo. (bin/codex_pergunta.sh:329-358, bin/mao_unica.py:155-169).
-5. Nenhuma outra mudança de escopo identificada nesta segunda leitura. A recuperação imediata continua autorizada. (x_1_aval.txt:5, bin/pista.sh:254-273).
-
-**NAO VERIFICADO**
-
-- Limites efetivos do núcleo, swap, contador cumulativo de OOM, capacidade de paralelismo da VM e medições reais das pistas. [nao verificado]
-
-## 28/12 18:24 · sessao aca2922f61a8 · PROVA-NA-MEMORIA · verificador · origem=Code
-
-RESUMO: vermelho | divergencias 1 | observacoes 7 | proximo: executar item (1) e corrigir a medicao antes de instalar | onde: bin/pista_roda.sh:83
-
-**DIVERGENCIA**
-
-1. O aval exige medir «o pico com ela» antes da instalação (x_1_aval.txt:7). A fotografia usa o executor instalado, cuja `/tmp` ainda está em disco. A amostragem de 5 s também pode perder picos. A LEI-AKITA exige medição na fonte e cumprimento das condições do aval (CLAUDE.md:28-33, bin/pista.sh:167, bin/pista_roda.sh:83-89).
-   Correção mínima: estabelecer um limite superior comprovado para o pico de memória com a `/tmp` em memória. Se a medição não permitir demonstrar os limites de segurança, parar antes da instalação.
-
-**OBSERVACAO**
-
-1. A recuperação pelo `cancela` está autorizada. Se o pedido já tiver rc terminal, a porta apenas informa que terminou. Conferir o estado antes do job curto (x_1_aval.txt:5, bin/pista.sh:254-273).
-2. A instalação deve adaptar o molde, trocando somente `roda.sh`. As portas existentes `--fecha` e `--abre` permitem drenar a pista sem alterar `pista.sh` nem migrar seu histórico (bin/pista.sh:147-148,281-300).
-3. O certificador não examina opções do `docker run`. Confere camadas, SHA, recibo, OOM, rótulos e contagem de testes. O `argv` registrado pertence ao `manage.py test`. A opção proposta não altera esses critérios (bin/pista_certifica.sh:48-115, app/core/tests/test_ambiente_do_run.py:30-56).
-4. `bin/pista_roda.sh` está fora da lista fechada. O Codex construtor pode escrevê-lo e construir o selo nos limites do wrapper (bin/codex_pergunta.sh:329-358, CLAUDE.md:330-332).
-5. O rito proposto respeita o pouso próprio de instrumento, a volta intermediária, os mutantes uma vez e o APROVA-DIFF. O import tardio antecipado é facultativo nesta fatia de `bin/` (app/docs/LEIS.md:133, CLAUDE.md:150-154, app/docs/CORTES.md:921,2381-2384).
-6. O selo deve demonstrar a presença da montagem e a propagação do vermelho por pasta cheia. O executor já conserva o rc do processo, mas o selo atual simula retornos genéricos (bin/pista_roda.sh:96-115, bin/tests/test_pista_admissao.sh:473-483).
-7. Registrar o contrato de instrumento antes da construção. Após o pouso, manter a obra como pendente de efeito até a comparação real. Se o ganho ficar abaixo do limite, retirar a linha da main e restaurar o executor instalado (x_1_aval.txt:9, .claude/skills/fila-e-dossie/SKILL.md:36, .claude/skills/raias-e-pouso/SKILL.md:68-72).
-
-**NAO VERIFICADO**
-
-- Estado atual das pistas, medições de disco e memória, ordem efetiva de 28/12 e registro do novo aval na main. [nao verificado]
-- A moratória foi expressamente excepcionada para esta fatia pelo texto fornecido (x_1_aval.txt:11). Nenhuma outra divergência identificada.
-
-## 28/12 18:21 · sessao acd02f9b3da8 · CENTRAL-DE-ACAO-LISTA-F4 · construtor · origem=Code
-
-RESUMO: entregue | produto 28 linhas | testes 101 linhas | proximo: Code roda | onde: app/chamados/services/resolver_lavrado.py:43
-
-### Decisões
-
-- D-1/D-2. A releitura usa o alcance completo de `_alcances` e filtra os chamados antes da partição, em lote. `reler_alcance` está desligado por padrão. (app/chamados/services/resolver_lavrado.py:41, app/chamados/services/resolver.py:42)
-- D-3. A reconciliação dispensa a leitura e a montagem de HE. A tela continua montando a HE em `_he_atual`. (app/chamados/services/lista_resolver_lavrada.py:141, app/chamados/services/resolver.py:156, app/chamados/services/resolver_lavrado.py:48)
-- D-4/D-5. O comando mantém o comportamento original e o escritor único. O teste `test_credito_global_e_ancora_do_destino` permanece intacto. (app/chamados/services/lista_resolver_lavrada.py:456,472, app/chamados/tests/test_lista_resolver_lavrada.py:275)
-- D-6. Três testes novos cobrem igualdade campo a campo, alcance, HE, cinco decisões, troca de motivo e quantidade de consultas. (app/chamados/tests/test_resolver_lavrado.py:766,800,826)
-- D-7. O observador existente aceita o novo parâmetro por `wraps`. Ajustei também a expectativa de partição global do teste 58 ao alcance autorizado. (app/chamados/tests/test_resolver_lavrado.py:758,420)
-
-### RED — defeitos a plantar
-
-| Arquivo e linha | Troca do mutante | Teste que deve derrubá-lo | [nao verificado]
-|---|---|---|
-| resolver_lavrado.py:43 | `pessoas=alcance` por `pessoas=pessoas` | 766 |
-| resolver.py:45 | Remover o filtro anterior à partição | 404, 766, 826 |
-| lista_resolver_lavrada.py:456 | Acrescentar `reler_alcance=True` no comando | 800 |
-| lista_resolver_lavrada.py:142 | Retirar a condição e executar a leitura de HE sempre | 800 |
-| resolver.py:156 | Executar `casos_de_he(he_central)` sempre | 800 |
-| lista_resolver_lavrada.py:141 | Manter `he = None` e retirar a leitura do comando | 800 |
-| resolver.py:46 | Consultar os IDs separadamente por pessoa antes de reuni-los | 826 |
-| resolver_lavrado.py:45 | Trocar o retorno por `return linhas` | 826 |
-
-Os testes estão em `app/chamados/tests/test_resolver_lavrado.py`. Resultado dos REDs e mutantes [nao verificado].
-
-### Verificação
-
-Sintaxe em memória conferida nos quatro arquivos alterados. O teto foi respeitado, com 17 adições e 11 remoções de produto, 99 adições e duas remoções de teste. [nao verificado]
-
-Nenhum item de construção ficou de fora. Suite, mutantes, igualdade na sombra, tempos dos cliques e verificação final ficam para o rito do Code [nao verificado]. [nao verificado]
-
-LEI-AKITA: origem=app/chamados/services/resolver.py:42, testemunha=app/chamados/services/painel.py:135, RED=app/chamados/tests/test_resolver_lavrado.py:766,800,826, quem-mais-le=app/chamados/services/resolver.py:176,299 e app/chamados/services/lista_resolver_lavrada.py:456, juizes novos=0, padrao=Single Source of Truth.
-
-## 28/12 18:14 · sessao a407bca07b05 · FOLHA-GESTAO-ETAPA-3 · construtor · origem=Code
-
-RESUMO: entregue | produto 8 linhas | testes 89 linhas | proximo: Code roda | onde: app/templates/base.html:150
-
-## Decisões
-
-- D-1 e D-2. O item passa a se chamar Folha e aponta para `/folha/gestao/`. A guarda exige somente `ver_folha`. `app/templates/base.html:137-156`, `app/folha/views_gestao.py:31-34`.
-- D-3. Teste com conta de gestão que só vê, cobrindo a ausência dos botões e a recusa das três portas de gravação. `app/folha/tests/test_gestao_folha.py:247-279`.
-- D-4. Retrato e tela anterior preservados. O teste segue o endereço de Tela anterior em Mais e exige 200. `app/folha/tests/test_gestao_folha.py:264-267`.
-- D-5 e D-6. Selos do menu atualizados, incluindo a casca do colaborador e a unicidade do item. `app/folha/tests/test_o48_passo6_menu_abre_o_retrato.py:113-185`.
-- D-7. Smoke Chromium escrito para clicar no menu a partir do retrato e da Folha, com a conta que só tem `ver_folha`. `app/folha/tests/test_smoke_gestao_folha.py:609-633`.
-- D-8. Diff restrito aos sete arquivos autorizados. Entrega sem commit. [nao verificado]
-
-## RED — defeitos a plantar pelo Code
-
-| Defeito a plantar | Teste que deve derrubá-lo | [nao verificado]
-|---|---|
-| Voltar o href para `folha:retrato_folha` em `base.html:150` | `test_o48_passo6_menu_abre_o_retrato.py:113` |
-| Restaurar Fechamento no title ou sr-only em `base.html:150-154` | `test_o48_passo6_menu_abre_o_retrato.py:153` |
-| Duplicar o item em `base.html:138-156` | `test_o48_passo6_menu_abre_o_retrato.py:113-136` |
-| Fazer o leitor retornar somente o primeiro item em `test_o48_passo6_menu_abre_o_retrato.py:76` | `test_o48_passo6_menu_abre_o_retrato.py:138` |
-| Acrescentar o item Folha em `base_app.html` | `test_o48_passo6_menu_abre_o_retrato.py:179` |
-| Restaurar a exigência de `ver_saude_sistema` em `views_gestao.py:33` | `test_gestao_folha.py:97`, `test_smoke_gestao_folha.py:609` |
-| Retirar a guarda de `views_gestao.py:33-34` | `test_gestao_folha.py:97,665` |
-| Retirar `and pode_editar` de `views_gestao.py:264` | `test_gestao_folha.py:247` |
-| Retirar a guarda de edição em `folha/services/gestao_fechamento.py:134` | `test_gestao_folha.py:268-279` |
-| Retirar a exigência de edição em `folha/views.py:132` ou `ponto/views.py:1487,1512` | `test_gestao_folha.py:262-279` |
-| Suprimir o link Tela anterior em `views_gestao.py:293` | `test_gestao_folha.py:264-267` |
-
-## Verificação e saldo
-
-- Apetite respeitado contando as linhas acrescentadas ou substituídas. Foram retiradas 11 linhas de produto e 42 de testes. [nao verificado]
-- Sintaxe Python conferida em memória nos seis arquivos Python alterados. Sintaxe Django e JavaScript [nao verificado].
-- Nenhuma decisão funcional ficou de fora. Suite, Chromium, RED executado, mutantes e comparação em produção [nao verificado]. [nao verificado]
-
-LEI-AKITA: origem=app/templates/base.html:150 e app/folha/views_gestao.py:31, testemunha=app/docs/CORTES.md:2974, RED=app/folha/tests/test_gestao_folha.py:97, quem-mais-le=app/folha/views_gestao.py:298,394,402 e app/folha/views.py:131, juizes novos=0, padrao=Single Source of Truth.
-
-_8093 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8103 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
