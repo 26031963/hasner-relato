@@ -1,7 +1,27 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 16:19** · publicado em **28/12/2026 16:23** (UTC-3)
+> Ultima resposta processada: **28/12/2026 16:29** · publicado em **28/12/2026 16:28** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 16:29 · sessao b4970cc721e3 · PILHA-DA-BATIDA-RECALCULO-INLINE · verificador · origem=Code
+
+RESUMO: vermelho | divergencias 1 | observacoes 5 | proximo: corrigir o plano de pouso | onde: app/docs/LEIS.md:133
+
+DIVERGENCIA 1 — O aval libera “só os dois pontos”. O P4 inclui `bin/placar_code.sh`, mas a L-105 exige “produto pousa primeiro, instrumento em pouso próprio”. A menor correção é prever pouso próprio do placar, depois do produto. A exceção de 28/12 é nominal para outro arquivo. (app/docs/LEIS.md:133, app/docs/CORTES.md:3125, bin/placar_code.sh:330-332)
+
+OBSERVACAO 1 — A volta adicional, o teto de 30 linhas e a releitura restrita estão expressamente liberados pelo x_1. O teto de teste é decisão técnica. (CLAUDE.md:31-32, .claude/skills/paradas-e-avais/SKILL.md:40-44)
+
+OBSERVACAO 2 — Preservar a porta da competência entregue e reutilizar o juiz existente respeita a proteção do gravado. (app/docs/LEIS.md:127, app/folha/export.py:670)
+
+OBSERVACAO 3 — A aprovação e a tranca devem seguir pelos escritores existentes. (app/ponto/services/fechamento.py:1646,1784)
+
+OBSERVACAO 4 — Manter a prova completa dos mutantes antes do opus final e a certificação da árvore de cada pouso. (app/docs/CORTES.md:921, .claude/skills/raias-e-pouso/SKILL.md:42-49)
+
+OBSERVACAO 5 — O rito inteiro conserva as provas originais do TXT, do horário de pico e da chave desligada. (app/docs/CORTES.md:2255,2257)
+
+NAO VERIFICADO — Registro do aval das 16:26 no RELATO, hash 26abb8c2d e implementação de `referencias_ausentes` na base indicada, ausentes da cópia consultada. [nao verificado]
+
+NAO VERIFICADO — Números de produção recebidos em x_2, sem confirmação independente. [nao verificado]
 
 ## 28/12 16:19 · sessao b562db7b2cf9 · TXT-RESCISAO-DOMINIO · construtor · origem=Code
 
@@ -558,77 +578,4 @@ RESUMO: vermelho | divergencias 1 | observacoes 6 | proximo: corrigir item 0 e r
 
 - Registro do aval das 15h40 nos documentos da cópia, conteúdo do commit 38ae84360 e incidência produtiva dos três defeitos [nao verificado].
 
-## 28/12 15:45 · sessao 97d0bd79e702 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
-
-RESUMO: verde | produto 3 de 25, teste 58 de 60 | proximo: Code conferir RED, mutantes e suite | onde: app/chamados/tests/test_resolver_cobrar_massa.py:100
-
-**Construção concluída.** As 25 marcas foram resolvidas. `git diff --check` passou e o HEAD permanece na base solicitada. A contagem inclui linhas repetidas além das existentes nos dois lados. [nao verificado]
-
-## Resolução das 25 marcas
-
-Cada item indica a linha original, a decisão e a localização resultante.
-
-1. `fio.py:259` — ambos os imports preservados. `fio.py:259`
-2. `fio.py:1296` — origem `'pessoa'` e aviso à tabela. `fio.py:1294`
-3. `validacao.py:1220` — cópia, guarda da confirmação. `validacao.py:1220`
-4. `validacao.py:1279` — cópia, assinatura compatível com ambas as portas. `validacao.py:1276`
-5. `views.py:18` — união dos imports, eliminando duplicação. `views.py:18`
-6. `views.py:34` — ambos os imports preservados. `views.py:30`
-7. `views_cobrar.py:12` — união dos imports. `views_cobrar.py:12`
-8. `views_cobrar.py:131` — origem `'sistema'` do ar e aviso da Resolver. `views_cobrar.py:126`
-9. `atos_de_gestao.py:354` — cópia, leitura da trilha da resposta. `atos_de_gestao.py:354`
-10. `test_resolver_cobrar_massa.py:9` — união dos imports. `:9`
-11. `test_resolver_cobrar_massa.py:23` — união dos imports. `:18`
-12. `test_resolver_cobrar_massa.py:52` — cópia, acesso à tela. `:40`
-13. `test_resolver_cobrar_massa.py:69` — ambos os pares de auxiliares, cada qual pela sua porta. `:54`
-14. `test_resolver_cobrar_massa.py:108` — ar, origem da cobrança de sistema. `:96`
-15. `test_resolver_cobrar_massa.py:119` — ambas as prévias e asserções. `:100`
-16. `test_resolver_cobrar_massa.py:132` — confirmação também pela Resolver. `:111`
-17. `test_resolver_cobrar_massa.py:140` — cópia, recorte integral. `:116`
-18. `test_resolver_cobrar_massa.py:173` — ambas as portas exercitadas. `:141`
-19. `test_resolver_cobrar_massa.py:216` — ambas as portas exercitadas. `:184`
-20. `test_resolver_cobrar_massa.py:229` — cópia, equivalência das prévias sem DML. `:208`
-21. `test_resolver_cobrar_massa.py:389` — interrupção testada pelas duas portas. `:362`
-22. `test_resolver_cobrar_massa.py:583` — ambos os casos C11, incluindo vencimento diário. `:562`
-23. `test_resolver_cobrar_massa.py:606` — ambos os casos C12. `:587`
-24. `tenants/test_isolamento.py:53` — envelopes da Central e da Resolver testados. `:45`
-25. `tenants/test_isolamento.py:74` — cópia, isolamento da conversa. `:71`
-
-## Cobrança e testes [nao verificado]
-
-| Revisão | Métodos |
-|---|---:|
-| Ar | 22 |
-| Cópia | 24 |
-| Resultado | **29** |
-
-Todos os métodos originais e suas chamadas de asserção foram conferidos por AST. Três cenários comuns ganharam execuções independentes pela Resolver. `app/chamados/tests/test_resolver_cobrar_massa.py:145`, `:188`, `:366`.
-
-A cobrança preserva a reserva sob trava do ar, a confirmação pelo envelope e acrescenta o aviso condicionado à origem Resolver. `app/chamados/views_cobrar.py:66`, `:126`, `:169`.
-
-## Junções sem marca
-
-- Corrigida a fixture de conversa para declarar a origem da mensagem humana do DP. `app/chamados/tests/test_resolver_conversa.py:32`
-- Conferida a assinatura atual da leitura da tabela pronta, já corretamente integrada. `app/chamados/views_resolver.py:362`, `app/chamados/services/resolver_lavrado.py:104`
-- Conferidas a origem da recobrança e a assinatura do escritor de notas. `app/chamados/services/disputa_emissao.py:2065`, `app/chamados/services/nota.py:75`
-- A leitura estática dos 16 arquivos indicados passou, incluindo símbolos, imports e chamadas examinadas. [nao verificado em execução] [nao verificado]
-
-## RED e mutantes para o Code
-
-| Caso | Mutante a eliminar |
-|---|---|
-| C2 Resolver, releitura | Remover a guarda de área em `views_cobrar.py:189`. |
-| C2 Resolver, confirmação | Aceitar destinatário ausente dos confirmados em `views_cobrar.py:220`. |
-| C6 Resolver, interrupção | Remover o registro parcial em `views_cobrar.py:223`. |
-| C11, aviso da tabela | Remover a emissão do aviso em `views_cobrar.py:131`. |
-| C5, concorrência da Central | Remover a trava por colaborador em `views_cobrar.py:71`. |
-| Isolamento | Remover a conferência do schema em `views_resolver.py:346` ou `views_cobrar.py:169`. |
-| Validação confirmada | Remover a comparação da identidade em `validacao.py:1260`. |
-
-**Pendente de certificação:** RED, execução dos mutantes, suite e caso de origem no navegador. [nao verificado] [nao verificado]
-
-Diff entregue na cópia, sem commit e sem execução de suite ou migration. [nao verificado]
-
-LEI-AKITA: origem=app/chamados/views_resolver.py:304, testemunha=escritores existentes, RED=testes dos dois lados, quem-mais-le=Central, Resolver e trilha, juizes novos=0, padrao=Single Source of Truth. [nao verificado]
-
-_8024 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8025 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
