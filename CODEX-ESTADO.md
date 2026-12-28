@@ -1,7 +1,63 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 15:24** · publicado em **28/12/2026 15:24** (UTC-3)
+> Ultima resposta processada: **28/12/2026 15:29** · publicado em **28/12/2026 15:29** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 15:29 · sessao e6e081423b7a · ESCOPO-POR-BASE · construtor · origem=Code
+
+RESUMO: verde | produto 90 de 220, teste 319 de 320 | proximo: Code executar REDs, mutantes e suíte | onde: app/colaboradores/services/estrutura.py:439
+
+**Construção concluída dentro do teto.** Verde de construção estática. Certificação funcional [nao verificado]. [nao verificado]
+
+### Decisões
+
+- **D-1:** Escritores `ligar_externo` e `desligar_externo`, com validação, transação, trava e recusa de ocupação. `app/colaboradores/services/estrutura.py:439,495`
+- **D-2:** Trilha estrita com nome externo e frases do Histórico adaptadas. `app/colaboradores/services/estrutura.py:510`, `app/core/atos_de_gestao.py:434`
+- **D-3:** Conta ocupada recusa indicando o titular. `app/colaboradores/services/estrutura.py:459`
+- **D-4:** Supervisores exclusivamente com ficha. Contas de externos continuam ocupadas. `app/core/views_supervisao_campo.py:80,120`, `app/colaboradores/services/estrutura.py:348`
+- **D-5:** Identidade externa pela PK da ligação, com atribuição temporal dos atos, gaveta e PDF. `app/core/atos_de_gestao.py:571,605`, `app/core/views_painel_campo.py:131`
+- **D-6:** Nome e horário do externo na visão da conta. `app/core/atos_de_gestao.py:641`
+- **D-7:** Função comum `titular_da_ligacao` fornece nome e chave histórica. `app/colaboradores/services/estrutura.py:341`
+- **D-8:** Nomes e vínculos consultados em lote. Contagem efetiva de consultas [nao verificado]. `app/core/views_painel_campo.py:66`, `app/core/atos_de_gestao.py:434,614`
+
+### RED-CERTO
+
+Mutantes prescritos para execução pelo Code. Os resultados abaixo ainda estão [nao verificado].
+
+| RED | Teste | Trecho correto → defeito literal | [nao verificado]
+|---|---|---|
+| R1 | `app/core/tests/test_painel_campo_externo.py:35` | Restaurar `ligacoes_vivas = estrutura.ligacoes_vivas()`. Na base, a carga recebe `dono=None` em `app/core/views_supervisao_campo.py:85` e chega a `pessoa.situacao` em `app/colaboradores/services/estrutura.py:361`. |
+| R2 | `app/core/tests/test_supervisao_campo.py:129` | `.filter(colaborador_id__isnull=False)` → retirar o filtro do quadro. |
+| R3 | `app/core/tests/test_supervisao_campo.py:150` | `ligacoes_vivas().values('usuario_id')` → `ligacoes_vivas().filter(colaborador_id__isnull=False).values('usuario_id')`. |
+| R4 | `app/core/tests/test_painel_campo_externo.py:68` | `('externo', ligacao.pk)` → `('externo', ligacao.nome_externo)`. |
+| R5 | `app/core/tests/test_painel_campo_externo.py:83` | `if ligacao.inicio <= instante and (ligacao.fim is None or instante < ligacao.fim):` → `if ligacao.fim is None:`. |
+| R6 | `app/colaboradores/tests/test_ligacao_conta.py:315` | Retirar ambas as chamadas `_conta_ja_e_dela(usuario_id, None)` de `ligar_externo`. |
+| R7 | `app/colaboradores/tests/test_ligacao_conta.py:458,468` | `except IntegrityError:` com releitura e `raise` → `except IntegrityError: return None`. Para o clique serializado, engolir `SupervisaoRecusada` da primeira conferência e devolver `None`. |
+| R8 | `app/colaboradores/tests/test_ligacao_conta.py:326` | Desindentar `_trilhar_conta(...)` para fora de `with transaction.atomic():`, nas duas funções. |
+| R9 | `app/colaboradores/tests/test_ligacao_conta.py:340` | Retirar `_conferir_conta_protegida(...)` de cada função nova. |
+| R10 | `app/colaboradores/tests/test_ligacao_conta.py:349` | Inserir `ligacao.usuario.user_permissions.clear()` antes do retorno de cada escritor. |
+| R11 | `app/core/tests/test_painel_campo_externo.py:126` | Trocar o `in_bulk` dos externos por `LigacaoConta.objects.get(pk=pk)` individualmente. No quadro, acrescentar uma consulta individual por ligação externa. |
+
+Selos complementares e seus mutantes:
+
+- Normalização e período. `nome.strip()` → `nome`. `app/colaboradores/tests/test_ligacao_conta.py:276`
+- Validação. Retirar a conferência de nome ou de `contas_de_gestao()`. `app/colaboradores/tests/test_ligacao_conta.py:298`
+- Identidade inválida. `if nome is None: raise Http404` → `nome = nome or 'Sem nome'`. `app/core/tests/test_painel_campo_externo.py:111`
+- Frase da trilha. `'nome': nome` → `'nome': None` na projeção de `LigacaoConta`. `app/core/tests/test_painel_campo_externo.py:120`
+
+### Guarda dos vizinhos
+
+- `app/core/portas.py:467` já identifica o escritor pelo módulo `estrutura.py`.
+- `app/core/urls.py:47` já aceita tipo e PK no endereço existente.
+- `app/core/management/commands/gerar_diagrama.py:45` possui lista explícita de portas que já omite os escritores de ligação. Regeneração e selo do diagrama [nao verificado]. `app/core/tests/test_selo_diagrama_do_codigo.py:44`
+
+### Conferência pendente
+
+Sintaxe AST dos sete arquivos Python e `git diff --check` conferidos. Os oito arquivos autorizados compõem a entrega.
+
+Execução dos REDs, mutantes, suíte, caso no navegador, igualdade dos 33 direitos e consultas efetivas [nao verificado]. Certificação pelo Code e opus pendente. [nao verificado]
+
+LEI-AKITA: origem=app/colaboradores/services/estrutura.py::ligar_conta, testemunha=LigacaoConta por ligacoes_vivas, RED=R1 a R11, quem-mais-le=os seis leitores do brief, juizes novos=0, padrao=Parallel Change.
 
 ## 28/12 15:24 · sessao 2f30ee00e14d · CENTRAL-DE-ACAO-LISTA-F3 · construtor · origem=Code
 
@@ -830,22 +886,4 @@ select_for_update: total=74 sob_atomic=74 arquivos=31 VIOLACAO=0
 
 LEI-AKITA: origem=app/ponto/services/cartorio.py::julgar_celula, testemunha=app/chamados/services/avisos_resolver.py::avisar_resolver, RED=R3, quem-mais-le=consumidor dos avisos, juizes novos=0, padrao=Single Source of Truth.
 
-## 28/12 12:29 · sessao c4928476acbc · HORA-ESCRITA-LE-O-MES · verificador · origem=Code
-
-RESUMO: achado | bloqueia 1 | saldo 0 | onde: app/chamados/services/declaracao_texto.py:665-668
-
-1. Para notas reconhecidas pelo `fullmatch`, sim. Tipo e dia são filtrados antes do casamento por proximidade, respeitada a tolerância de quatro horas. (`declaracao_texto.py:154-162,665-668`)
-
-   **Bloqueio:** o formulário aceita dígitos Unicode pelo POST, mas a expressão que ativa o filtro exige dígitos ASCII. Uma nota de ENTRADA às `٠٨:٠٣`, em 08/07, pode cair no leitor livre como 07:08 e oferecer uma SAÍDA às 11:00. A porta real aceita e conserva essa grafia. (`chamados/views.py:1190-1196`; `declaracao_texto.py:25-43,148-149,167-171,329,463-465,665-668`; `disputa_emissao.py:1621-1622`)
-
-2. Sim. Escritor e leitor usam o dia do marco, inclusive na saída noturna. Os faltantes vêm do dia do chamado ou da véspera, impossibilitando dois DD/MM iguais de anos distintos na mesma lista. (`declaracao_texto.py:105-146,463-465,667`). Mudança do ano do próprio chamado [nao verificado].
-
-3. Sim, para texto livre que não reproduza integralmente o formato da nota. O caminho anterior permanece. (`declaracao_texto.py:29-43,665-668`)
-
-4. A medida registra 78 ofertas com hora e tipo corretos. Todas permanecem se o dia também coincidir. Perdas por divergência de dia [nao verificado]. (`x_5_medida_em_producao.txt:5-34`; `declaracao_texto.py:665-668`)
-
-5. Sim. A aplicação recalcula as propostas antes e sob a trava. Fio e modal usam a mesma porta. A validação direta da pergunta é outro caminho, baseado na resposta já registrada. (`declaracao_texto.py:694-708`; `acoes_disputa.py:13-30`; `views.py:503-505`; `fio.py:952-954`)
-
-6. Pela leitura, sim. T1 mata a retirada do tipo; T2, o filtro tardio; T3, a retirada do dia; T4, a comparação pelo dia do chamado; T5, a exclusão do texto livre. Todos têm controles positivos. (`app/chamados/tests/test_declaracao_texto.py:92-139`). Execução independente dos mutantes e identidade Git [nao verificado].
-
-_7997 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7998 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
