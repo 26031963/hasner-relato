@@ -1,7 +1,195 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 06:41** · publicado em **28/12/2026 06:40** (UTC-3)
+> Ultima resposta processada: **28/12/2026 06:47** · publicado em **28/12/2026 06:48** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 06:47 · sessao 985aadf96e14 · PILHA-DA-BATIDA-RECALCULO-INLINE · construtor · origem=Code
+
+RESUMO: achado | produto 13 de 40, teste 251 de 260 | proximo: Code conferir os achados e executar RED-CERTO | onde: app/relatorios/views.py:1754
+
+## 1. Quedas de x_5
+
+| Queda | Alteração |
+|---|---|
+| 1 — 37 testes | Carga vazia, funções auxiliares do espelho e identificação da empresa nos dublês. `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:195`, `:214`, `:512` |
+| 2 — 3 testes | Incluídas as funções de apresentação e a carga vazia no ambiente em memória. `app/ponto/tests/test_feriado_l097_c11.py:239` |
+| 3 — 2 testes | Carga vazia no extrato e repasse de `contas={}`, preservando a asserção do período. `app/relatorios/tests/test_razao_sobra_extrato_sem_banco.py:38`, `:53` |
+| 4 | Dublê da autoridade `conta_pendente` devolve mapa vazio. `app/ponto/tests/test_razao_sobra_c6_txt_sem_banco.py:44` |
+| 5 | Incluído o dublê de `evento` para o caminho da guarda. `app/ponto/tests/test_razao_sobra_fechamento.py:132` |
+| 6 — 2 testes | Ambas as imitações aceitam e repassam `contas_pendentes`. `app/ponto/tests/test_tela_fechamento_le_o_juiz.py:123`, `:144` |
+| 7 — 2 testes | Pedido compartilhado recebe `motivo`, `autor_id` e `ator`, conforme o escritor. `app/ponto/tests/test_espelho_conta_pendente.py:44`, `app/ponto/portas/celula.py:1785` |
+| 8 — col707 | A preparação explícita dos dias fica como responsável pela fixture, evitando a segunda criação pelo signal de vigência. O esperado continua `(210, 0, 0, 30, 1)`. `app/folha/tests/test_txt_conta_pendente.py:38`, `app/escala/signals.py:35`, `app/ponto/tests/test_batida_recalculo_fila_igualdade.py:205` |
+| 9 | Citação do PDF atualizada com `**carga_contas`, exigindo ainda `periodo_exato=True`. `app/relatorios/tests/test_falta_um_significado.py:165` |
+
+Resultado das 50 execuções após as correções **[nao verificado]**.
+
+## 2. Tabela dos RED e mutantes
+
+Numeração F2-14 a F2-19 adotada pela ordem das seis provas em x_2. Correspondência nominal dos identificadores [nao verificado].
+
+As substituições abaixo descrevem os mutantes para o Code executar individualmente.
+
+| Decisão | Teste e origem | Trecho do produto → mutante | [nao verificado]
+|---|---|---|
+| F2-14 | `test_fotografia_preservada_e_numero_volta_apos_baixa` — base, `app/folha/tests/test_retrato_conta_pendente.py:30` | `return None if linha.get('conta_chegando') else linha.get('dias')` → `return linha.get('dias')`. `app/folha/retrato_folha.py:164` |
+| F2-14 | `test_RED_projecao_preserva_fato_e_tira_saldo_da_ordem` — novo, `app/folha/tests/test_retrato_conta_pendente.py:77` | `dict(l, **marca_da_conta())` → `(l.update(marca_da_conta()) or l)`. Outro mutante elimina o `return ''` da pendência em `saldo_da_linha`. `app/folha/retrato_folha.py:160`, `:576` |
+| F2-15 | `test_pessoa_sem_mensal_e_sem_foto_aparece` — base, `app/folha/tests/test_retrato_conta_pendente.py:44` | `linhas = [*linhas, *({'colab': cid} for cid in sorted(ids - presentes))]` → `linhas = list(linhas)`. `app/folha/retrato_folha.py:159` |
+| F2-15 | `test_RED_sem_foto_pendente_entra_ao_lado_da_foto_limpa` — novo, `app/folha/tests/test_retrato_conta_pendente.py:91` | `pessoas=get_colaboradores_visiveis(request.user).order_by().values('pk')` → `pessoas=[l['colab'] for l in _linhas]`. `app/folha/views_retrato.py:211` |
+| F2-16 | `test_tela_raiox_e_papel_tem_mesmo_contador` — base, `app/folha/tests/test_retrato_conta_pendente.py:54` | `_n_contas = contar_contas_do_retrato(_vis)` → `_n_contas = 0`. Segundo mutante usa `_recorte_da_barra(request)['vis']` no contador do PDF, duplicando a consulta. `app/folha/views_retrato.py:475` |
+| F2-16 | `test_RED_pdf_e_raiox_tiram_o_numero_e_o_pdf_tira_da_ordem` — novo, `app/folha/tests/test_retrato_conta_pendente.py:105` | `numero_do_retrato(_l) is None, -(numero_do_retrato(_l) or 0)` → `_l.get('dias') is None, -(_l.get('dias') or 0)`. Outro mutante troca `'dias': numero_do_retrato(_l)` por `'dias': _l.get('dias')` no Raio-X. `app/folha/views_retrato.py:439`, `:580` |
+| F2-17 | `test_linha_e_painel_sem_numero_nem_aprovacao` — base ampliada, `app/ponto/tests/test_fechamento_lista_conta_pendente.py:11` | `not r.conta_chegando and r.fechamento` → `r.fechamento`. Outro mutante elimina `and not contas` da leitura do painel. `app/templates/ponto/_fech_linha.html:4`, `app/ponto/views.py:1028` |
+| F2-17 | `test_RED_prontidao_antiga_sai_da_ordem_e_dos_filtros` — novo, `app/ponto/tests/test_fechamento_lista_conta_pendente.py:71` | `if (fech and empresa_id and not pendente)` → `if (fech and empresa_id)`. Outro mutante elimina `contas_pendentes=contas` da chamada ao classificador. `app/ponto/services/fechamento_lista.py:95`, `:105` |
+| F2-17 | `test_gestao_mostra_marca_no_detalhe_sem_mensal_numerico` — base, `app/folha/tests/test_retrato_conta_pendente.py:67` | `.first() if not linha.get('conta_chegando') else None` → `.first()`. `app/folha/views_gestao.py:103` |
+| F2-17 | `test_caso_de_origem_depois_do_consumo_numero_reaparece` — base, `app/ponto/tests/test_fechamento_lista_conta_pendente.py:28` | `if pendente and fech:` → `if fech:`. `app/ponto/services/fechamento_lista.py:122` |
+| F2-17 | `test_he_sem_decisao_continua_com_dia_e_porta` — base, `app/ponto/tests/test_fechamento_lista_conta_pendente.py:50` | `linha['he_lavrada'], linha['he_rotulo'] = None, linha['conta_chegando']` → eliminação dessa atribuição. `app/ponto/services/gestao_he.py:381` |
+| F2-17 | `test_RED_fio_mostra_marca_em_vez_do_numero_antigo` — novo, `app/ponto/tests/test_fechamento_lista_conta_pendente.py:100` | Eliminar `e.marca_conta = marca_da_conta()['marca_conta']`. `app/inteligencia/resumo.py:51` |
+| F2-17 | `test_RED_fio_competencia_sem_mensal_mostra_conta_chegando` — novo, `app/ponto/tests/test_fechamento_lista_conta_pendente.py:113` | `competencias=competencias \| {atual}` → `competencias=competencias`. Segundo mutante elimina a inclusão do espelho pendente sem mensal. `app/inteligencia/resumo.py:48`, `:52` |
+| F2-18 | `test_horas_html_csv_e_total_excluem_valor_antigo` — base, `app/relatorios/tests/test_relatorios_conta_pendente.py:16` | `return [f for f in linhas if f.colaborador_id not in ids] + pendentes` → `return linhas + pendentes`. No CSV, `f.horas_trabalhadas` → `FechamentoMensal.objects.get(colaborador=c, mes=mes, ano=ano).horas_trabalhadas`. `app/relatorios/views.py:86`, `:133` |
+| F2-18 | `test_inconsistencias_antigas_nao_vazam_no_csv_nem_no_filtro` — base, `app/relatorios/tests/test_relatorios_conta_pendente.py:142` | `f.inconsistencias is None` → `f.inconsistencias is not None` na ordenação. `app/relatorios/views.py:194` |
+| F2-18 | `test_mensal_ausente_tem_marca_e_zero_real_tem_numero` — base, `app/relatorios/tests/test_relatorios_conta_pendente.py:128` | `if faltantes:` → `if False:`. Outro mutante troca `f.horas_trabalhadas` por `f.horas_trabalhadas or ''` no CSV. `app/relatorios/views.py:81`, `:133` |
+| F2-18 | `test_RED_inteligencia_soma_e_detalhe_excluem_he_antiga` — novo, `app/relatorios/tests/test_relatorios_conta_pendente.py:36` | `qs_fech.exclude(colaborador_id__in=[c.pk for c in pendentes])` → `qs_fech`. Segundo mutante troca `limpas.filter(...)` por `qs.filter(...)`. `app/inteligencia/views.py:66`, `:75` |
+| F2-18 | `test_RED_extrato_tira_lavra_antiga_da_soma_e_csv` — novo, `app/relatorios/tests/test_relatorios_conta_pendente.py:55` | `pendente = conta_no_intervalo(colab, _ini_d, _fim_d, contas)` → `pendente = False`. `app/relatorios/views.py:606` |
+| F2-18 | `test_RED_ranking_furos_linha_sem_numero_e_agregado_limpo` — novo, `app/relatorios/tests/test_relatorios_conta_pendente.py:77` | Eliminar a reordenação que põe os pendentes ao final. Segundo mutante troca `l.fur\|default_if_none:''` por `l.fur\|default:0`. `app/relatorios/views.py:1767`, `app/templates/relatorios/ranking_furos.html:68` |
+| F2-19 | `test_he_antiga_nao_ocupa_limite_nem_soma` — base, `app/folha/tests/test_ranking_conta_pendente.py:12` | Eliminar `if (x.colaborador_id, mes, ano) in contas: continue`. Segundo mutante troca `'posicao': None` por `'posicao': 1`. `app/folha/services/ranking_he.py:166`, `:170` |
+| F2-19 | `test_pessoa_sem_mensal_e_zero_limpo_ficam_distintos` — base, `app/folha/tests/test_ranking_conta_pendente.py:26` | `if faltantes:` → `if False:`. `app/folha/services/ranking_he.py:139` |
+| F2-19 | `test_RED_mensageria_conta_antes_do_limite_e_sem_posicao` — novo, `app/folha/tests/test_ranking_conta_pendente.py:37` | `'linhas': fora[:limite] + pendentes` → `'linhas': (fora + pendentes)[:limite]`. Segundo mutante troca `len(pendentes)` por `len(pendentes[:limite])`. `app/folha/services/ranking_he.py:196`, `:197` |
+| F2-19 | `test_RED_mensageria_apuracao_pendente_nao_le_a_conta` — novo, `app/folha/tests/test_ranking_conta_pendente.py:60` | `if conta_pendente(pessoas=[c.pk], competencias={(mes, ano)}, agora=agora):` → `if False:`. `app/folha/services/ranking_he.py:240` |
+
+### Provas complementares da base
+
+| Teste | Mutante | [nao verificado]
+|---|---|
+| `test_previa_e_raiox_export_conservam_entrada_e_numeros` e `test_previa_pessoa_elegivel_continua_entrando_com_marca` — `app/folha/tests/test_retrato_conta_pendente.py:149`, `:169` | Atribuir `status='fora'` aos itens pendentes na prévia ou eliminar `'contas_chegando': pendentes`. `app/folha/previa.py:114`, `:156` |
+| `test_custo_do_recorte_limpo_com_um_e_trezentos` — `app/folha/tests/test_retrato_conta_pendente.py:121` | Substituir a consulta do juiz por uma consulta por pessoa. `app/folha/views_retrato.py:211` |
+| `test_custo_lista_e_html_limpo_com_um_e_trezentos` — `app/ponto/tests/test_fechamento_lista_conta_pendente.py:133` | Repetir `conta_pendente` individualmente na montagem. `app/ponto/services/fechamento_lista.py:78` |
+| `test_csv_limpo_e_custo_fixo_com_um_e_trezentos` — `app/relatorios/tests/test_relatorios_conta_pendente.py:104` | Consultar as pendências individualmente. `app/relatorios/views.py:77` |
+| `test_custo_adicional_fixo_e_json_limpo` — `app/folha/tests/test_ranking_conta_pendente.py:88` | Consultar as pendências individualmente. `app/folha/services/ranking_he.py:136` |
+
+Mordida dos RED e dos mutantes [nao verificado].
+
+## 3. Conferência dos leitores
+
+| Tela ou saída | Resultado da leitura |
+|---|---|
+| Espelho individual e do gestor | Tem a marca no dia gravado e no total. `app/ponto/services/espelho.py:188`, `:1446`, `app/templates/ponto/espelho.html:40`, `:295` |
+| Espelho dentro do app | Tem a marca pela mesma página servida. `app/api/painel_do_app.py:44` |
+| Calendário individual | Tem a marca no produtor e na grade. `app/colaboradores/services/calendario.py:986`, `app/templates/colaboradores/partials/_calendario_grade.html:164` |
+| Gaveta, inclusive Gestão de campo | Tem a marca pela grade compartilhada. `app/colaboradores/services/drawer.py:141`, `app/templates/colaboradores/partials/_drawer_diagnostico.html:37` |
+| Resolver dia | Tem a marca no calendário que oferece a porta. `app/colaboradores/views.py:2227`, `:2266` |
+| PDF individual, avulso, chamado e lote | Tem a marca pelo coletor e pelo gerador compartilhados. `app/relatorios/services.py:72`, `:110`, `:267`, `app/relatorios/pdf_espelho.py:452`, `:698` |
+| Cartão e resumo mensal | Tem a marca junto ao gravado. `app/relatorios/cartao_pela_celula.py:69`, `:83`, `:405` |
+| Relatório de furos | HTML tem a marca pela grade. PDF operacional conserva os dias irregulares e seus estados. `app/templates/relatorios/furos.html:44`, `app/relatorios/furos_pdf.py:74` |
+| Fechamento e linhas paginadas | Tem a marca, linha sem número e atributos financeiros vazios. Ressalva na ordenação comum indicada abaixo. `app/ponto/services/fechamento_lista.py:122`, `app/ponto/views.py:1123`, `:1237`, `app/templates/ponto/_fech_linha.html:49` |
+| Painel de fechamento | Tem a marca, sem número financeiro. `app/ponto/views.py:1028`, `app/templates/ponto/partials/painel_fechamento.html:27` |
+| Folha atual e detalhe | Tem a marca, sem número. `app/folha/views_gestao.py:38`, `:103`, `:180` |
+| Retrato | Tem a marca, inclusive para pessoa sem fotografia. `app/folha/retrato_folha.py:159`, `app/folha/views_retrato.py:341` |
+| Retrato PDF e Raio-X | Tem a marca e retira o número da apresentação. `app/folha/views_retrato.py:439`, `:475`, `:497`, `:580` |
+| Prévia e Raio-X do export | Tem a marca. Conserva a classificação do TXT. `app/folha/views.py:503`, `:777`, `:921`, `:884` |
+| Rescisão, posição, saldo e PDF | Tem a marca junto aos valores existentes. `app/folha/services/rescisao.py:98`, `app/templates/folha/_rescisao_posicao.html:30`, `:39`, `app/relatorios/pdf_espelho.py:522` |
+| Horas do mês, HTML e CSV | Tem a marca, sem número e sem contribuição financeira à soma. `app/relatorios/views.py:119`, `:134`, `:146` |
+| Inconsistências, HTML e CSV | Tem a marca, sem número. `app/relatorios/views.py:192`, `:204` |
+| Extrato parcial, HTML e CSV | Tem a marca e exclui o número da soma. `app/relatorios/views.py:631`, `:635`, `:658` |
+| Ranking de furos e PDF | Tem a marca nas linhas e no agregado principal. **Achado nos filtros de posto e praça.** `app/relatorios/views.py:1754`, `:1762`, `:1798`, `:1803` |
+| Gestão de HE, PDF e prévia de autorização | Tem a marca. Preserva as decisões diárias de HE. `app/ponto/services/gestao_he.py:379`, `app/ponto/views.py:855`, `app/templates/ponto/gestao_he_periodo_previa.html:21` |
+| Ranking HE e `api_mensageria_ranking_he` | Tem a marca, HE e posição nulas. A API repassa a resposta completa. `app/folha/services/ranking_he.py:166`, `:196`, `app/api/views_mensageria.py:1657` |
+| Apuração individual e `api_mensageria_apuracao_colab` | Tem a marca, sem campos financeiros enquanto pendente. A API repassa a resposta. `app/folha/services/ranking_he.py:240`, `app/api/views_mensageria.py:1681` |
+| Ficha do copiloto | Tem a marca no resumo repassado. `app/colaboradores/services/ficha.py:212`, `app/api/views_mensageria.py:1150` |
+| Painel de supervisão | Tem a marca, sem número na linha pendente. `app/core/views.py:441`, `app/templates/core/dashboard_supervisor.html:115` |
+| Detalhe 360 | Tem a marca em lugar da HE mensal. `app/colaboradores/services/detalhe.py:124`, `app/templates/colaboradores/detalhe.html:48` |
+| Fio da pessoa | Tem a marca no histórico gravado e agora também na competência corrente antes do primeiro mensal. `app/inteligencia/resumo.py:48`, `:52`, `app/templates/chamados/fio_colaborador.html:52` |
+| Inteligência, agregados, JSON e PDF | Tem a marca, números pendentes excluídos do agregado e células nulas no detalhamento. `app/inteligencia/views.py:66`, `:397`, `:411`, `:595` |
+| Aprovação, TXT e medição | Conta pendente permanece trava de aprovação. O TXT conserva sua classificação e a medição exclui recuperáveis. `app/folha/export.py:962`, `app/folha/views.py:271`, `app/folha/porta_export.py:539` |
+| Leitores de entrada e retenção | Não mudam, porque leem `status` e `motivo` do classificador. `app/folha/fora_da_folha.py:151`, `app/relatorios/views_pend.py:59`, `app/api/views_mensageria.py:292`, `app/inteligencia/calculadores.py:208` |
+| Validação do PDF do export | Não muda, porque compara a composição do TXT com a referência da célula. `app/folha/validacao_pdf.py:29`, `:65` |
+| Holerite publicado, TXT gravado e tradução em PDF | Não mudam, porque leem documentos publicados ou conteúdo gravado. `app/api/views.py:1181`, `app/folha/views.py:980` |
+| API nativa do espelho | Não muda a apresentação nativa. Continua lendo o número pela autoridade diária e mensal existente. `app/api/views.py:1578`, `:1664` |
+
+### Achados de produto pendentes
+
+1. **Ranking de furos:** `_pilulas(linhas)` calcula os percentuais de posto e praça antes da retirada dos números pendentes. Esses percentuais aparecem nos seletores. `app/relatorios/views.py:1685`, `:1754`, `app/templates/relatorios/ranking_furos.html:25`.
+2. **Ordenação comum:** o JavaScript converte uma célula financeira vazia em zero por `parseFloat(_n) || 0`. Isso ainda mistura ausência de número e zero na ordenação interativa. `app/static/js/hasner-table.js:194`, `:196`.
+
+A cura desses dois achados requer arquivos de produto fora da lista autorizada.
+
+## 4. Entrega ao Code
+
+Diff na cópia, HEAD na base indicada, 14 arquivos alterados. Contagem de entradas conferida por `git diff --numstat`. Inspeção sintática por AST e `git diff --check` concluídas. [nao verificado por execução Django]
+
+- Suíte, RED executados e mutantes mortos [nao verificado]. [nao verificado]
+- Renderização real, igualdade dos TXT, números de produção e tempos do caso col707 [nao verificado].
+- Certificação pelo Code e opus final [nao verificado].
+
+## 28/12 06:47 · sessao 164f4abeac84 · PILHA-DA-BATIDA-RECALCULO-INLINE · verificador · origem=Code
+
+RESUMO: achado | bloqueia 3 | fila 4 | commit 9d330305338cc5dd806afd780179d4da007642df | proximo: corrigir os bloqueios e certificar a fatia 1 | onde: app/ponto/services/vigia_de_hora.py:108
+
+## BLOQUEIOS
+
+### B1 — O pedido financeiro pode impedir a decisão de HE
+
+**CLASSE:** regressão por porta de produção.
+
+**Contra-exemplo:** uma batida offline em dia sem célula usa como representante outra célula da competência cujo turno já encerrou. O vigia considera esse pedido financeiro como prova de que o prazo daquela célula foi atendido. Entretanto, o consumidor exclui expressamente o pedido financeiro da decisão de HE.
+
+A ponta pequena pode ficar sem decisão mesmo depois de a conta financeira ter sido baixada.
+
+- Produtor: `app/api/views_core.py:656`, `app/ponto/portas/celula.py:1776-1790`.
+- Supressão do evento de prazo: `app/ponto/services/vigia_de_hora.py:108-125`.
+- Exclusão da decisão ordinária: `app/chamados/reconciliador.py:1735-1739`, `1760-1766`.
+- A semeadura e os vigias de chamados também confundem pedido financeiro com cobertura ordinária: `app/chamados/reconciliador.py:1529`, `1648`, `1670`, `1683`.
+
+**Cura menor:** restringir os leitores que dependem da entrega ordinária aos eventos que efetivamente passam por essa entrega. Preservar os pedidos financeiros no consumidor e no alarme financeiro.
+
+### B2 — O cadastro permite ligar a chave sem autorização exclusiva do Ronald
+
+**CLASSE:** contrato e Proibido de x_2.
+
+**Contra-exemplo:** um usuário do DP com `editar_cadastro` envia `batida_recalculo_na_fila=1` pelo formulário de empresa. A chave fica ligada. Um formulário aberto antes do desligamento também pode religá-la ao salvar outra alteração cadastral.
+
+O DP recebe essa permissão na configuração padrão. `app/colaboradores/mixins.py:366-374`.
+
+A porta aceita e grava o valor sem autorização específica para a chave. `app/colaboradores/views.py:599-605`, `630-640`, `app/colaboradores/services/estrutura.py:29-37`, `app/templates/colaboradores/empresa_form.html:58-61`.
+
+**Cura menor:** exigir autorização específica para alterar a chave e impedir que uma atualização cadastral comum reaplique um valor desatualizado.
+
+### B3 — A fila escreve em competência exportada fora da guarda
+
+**CLASSE:** bloqueio pelo critério expresso desta revisão.
+
+**Contra-exemplo:** uma batida retroativa alcança competência com TXT vigente, fora da guarda de setembro de 2026. O consumidor chama o fechamento mensal, que pode atualizar o gravado daquela competência.
+
+- Porta retroativa: `app/api/views_core.py:546`, `656`.
+- Consumidor: `app/chamados/reconciliador.py:1812-1826`.
+- Guarda: `app/ponto/services/fechamento.py:39-53`, `1955-1967`.
+- Escrita: `app/ponto/services/fechamento.py:1423`.
+- O próprio teste exige lavra em outubro exportado: `app/ponto/tests/test_batida_recalculo_fila_igualdade.py:106-114`.
+
+Há uma distinção importante. A escrita fora da guarda segue a L-113 já descrita na função existente. `app/ponto/services/fechamento.py:705-719`. O critério desta revisão determina bloquear competência exportada mexida.
+
+**Cura menor:** resolver com Ronald essa divergência de alcance antes de alterar a guarda financeira existente.
+
+## FILA
+
+1. **Certificação do contrato.** O teste de col707 emprega cadastro sintético e relógio congelado. A medida efetiva do pico, o tempo de chegada da conta, os REDs, os mutantes e a suíte permanecem [nao verificado]. O tempo medido continua sendo condição para fechar a fatia 1. `app/ponto/tests/test_batida_recalculo_fila_igualdade.py:199-249`.
+2. **Falha na gravação da tentativa excepcional.** Se a recuperação falha e sua trilha estrita também falha, a exceção pode interromper o lote antes das demais pessoas. Fila porque falta demonstrar um produtor concreto dessa segunda falha em produção, além da reprodução por injeção. `app/chamados/reconciliador.py:1767-1785`.
+3. **Cobertura OFF incompleta.** O selo novo compara o escritor público com o corpo extraído da própria versão atual. Os ensaios dedup e OS6 também conseguem contornar a nova bifurcação. Falta comparação histórica e cobertura das portas menos comuns. Fila porque a lacuna de teste, isoladamente, não demonstra regressão em produção. `app/ponto/tests/test_selo_chokepoint_escrita.py:589-634`, `app/ponto/tests/test_dedup_retratada_c1.py:45-58`, `app/ponto/tests/test_os6_turno_aberto_saida.py:413`.
+4. **Custo operacional.** Durante a espera, o consumidor consulta também as obrigações excepcionais a cada nova passada. O custo real dessas consultas sobre o estoque de batidas e auditoria permanece [nao verificado]. `app/chamados/reconciliador.py:1714-1728`, `app/ponto/registro_batida.py:354-394`.
+
+## RESPOSTAS ÀS NOVE PERGUNTAS
+
+| Pergunta | Veredito |
+|---|---|
+| **1. Chave desligada** | O percurso normal conserva o escritor anterior, acrescentando uma leitura da chave nas origens `app`, inclusive retroativas. Manual e regularização seguem pelo corpo comum. Foto e retratação continuam pelas respectivas portas. A exclusão de uma batida anteriormente marcada `FILA` ganha tratamento adicional mesmo após desligar. Igualdade histórica integral [nao verificado]. `app/ponto/registro_batida.py:177-187`, `295-311`, `509-518`, `559-572`, `577-588`. |
+| **2. Chave ligada** | Batida e pedidos ficam juntos no percurso normal. Falha de emissão desfaz os pedidos do savepoint e tenta a conta imediata. Se ambos falharem, a batida pode permanecer gravada sem pedido e sem conta, mas a marca `FILA` permite descobrir a obrigação posteriormente, inclusive sem a testemunha excepcional. `app/ponto/registro_batida.py:181-185`, `249-255`, `314-370`. |
+| **3. Mesmo número** | A fila usa `recalcular_fechamento_mes`, com os dias julgados e as competências resolvidas pelo cadastro vigente. A janela e as batidas apuráveis continuam na autoridade existente. Segunda função de cálculo mensal no diff fornecido: nenhuma identificada. Igualdade numérica executada [nao verificado]. `app/chamados/reconciliador.py:1812-1826`, `app/ponto/services/fechamento.py:654`, `750-765`, `877-886`. |
+| **4. Concorrência** | Batida e consumidor financeiro seguem Empresa → Colaborador → pedido. A baixa financeira acompanha a transação da lavra. Regeneração da célula não elimina o evento, cujo identificador é inteiro. O consumidor continua após desligamento, e cinco falhas tornam o pedido alarmável. Há o defeito de cobertura ordinária de B1. Ordem universal e intercalações efetivas [nao verificado]. `app/ponto/services/fechamento.py:2475-2498`, `app/chamados/reconciliador.py:1804-1828`, `app/escala/models.py:2141-2151`. |
+| **5. Guardada ou exportada** | A guarda vigente impede a lavra financeira de setembro de 2026 quando há exportação. Competências exportadas fora da guarda podem receber escrita, conforme B3. `app/ponto/services/fechamento.py:39-53`, `1124-1149`, `app/ponto/tests/test_batida_recalculo_fila_igualdade.py:106-114`. |
+| **6. Fila atrasada** | Vigia e Saúde usam `contas_paradas`, com limite de idade superior a 600 segundos ou cinco tentativas. O vigia imprime IDs e a tela autorizada acrescenta nomes. Falha financeira ordinária fica localizada na pessoa, com a ressalva da F2. `app/chamados/reconciliador.py:1599-1632`, `1767-1789`, `app/chamados/management/commands/reconciliar_chamados.py:116-150`, `app/core/views_config.py:595-615`. |
+| **7. Empresas e clientes** | A chave é filtrada por empresa e possui unicidade por empresa/chave. Em SaaS, `core` pertence aos aplicativos do tenant. Vazamento entre empresas não identificado nesses caminhos. Ensaio real de dois clientes [nao verificado]. `app/ponto/registro_batida.py:171-174`, `app/core/models.py:251-271`, `app/config/settings/saas.py:34-51`. |
+| **8. Proibido** | Motor, migration, segunda função mensal, código do app e retenção do TXT por conta pendente não aparecem como alterações no diff fornecido. Os pontos de ativação e competência exportada estão em B2 e B3. A integridade completa do diff histórico [nao verificado]. |
+| **9. Testes e código sem uso** | Outbox fortalece a prova da ordem de travas. Ponta pequena conserva a asserção da decisão de HE, mas não cobre B1. OS6 adapta o relógio e reserva eventos posteriores. Juiz único força OFF na fixture. Chokepoint tem a limitação de F3. Código de produto órfão não identificado nas funções examinadas. `app/ponto/tests/test_o_outbox_celula.py:498-525`, `app/ponto/tests/test_ponta_pequena_prazo_evento.py:159-192`, `app/ponto/tests/test_os6_turno_aberto_saida.py:628-632`, `app/ponto/tests/test_juiz_unico_eventos.py:838-843`, `app/ponto/tests/test_selo_chokepoint_escrita.py:589-634`. |
+
+**Limite da verificação:** a cópia não contém metadados Git acessíveis. A identidade do commit e a comparação independente com a main ficam [nao verificado]. A análise foi estática, sem execução da suíte, gravação de arquivos ou acesso à produção. [nao verificado]
 
 ## 28/12 06:41 · sessao cea1023ec0f1 · CENTRAL-DE-ACAO-LISTA-F5 · leitura · origem=Code
 
@@ -817,119 +1005,4 @@ Estimativas de cura, ainda [nao verificado]:
 
 **E**, pois a redução não encerra os bloqueios remanescentes. `CLAUDE.md:166-171`.
 
-## 28/12 05:17 · sessao e2a4aa6bfc02 · ESCOPO-POR-BASE · verificador · origem=Code
-
-RESUMO: bloqueia 5 | fila 8 | commit 3124030f54ebc542abe2501e436014887eda4e72 | proximo: voltar ao Ronald | onde: app/core/credenciais.py:298
-
-## Bloqueios
-
-1. **P1 — Troca da própria senha durante a promoção.** C redefine a senha de T, entra como T e inicia uma troca de senha. S promove T depois da conferência da senha atual e antes da gravação. C prossegue, sobrescreve a provisória e consegue entrar como superusuário. O escritor não relê a credencial sob trava. Mesma classe do bloqueio 1 de x_4. `app/core/views.py:286-299`, `app/core/credenciais.py:298-306`, `app/api/views.py:2880-2915`, `app/api/views_core.py:1203-1238`. RED faltante: intercalar a promoção no RED70 e exigir a sobrevivência da provisória.
-
-2. **P1 — WebView atravessa a promoção.** C autentica a emissão do link como T. S promove T e inutiliza os tokens existentes. C conclui a emissão depois disso e consome o novo link. O bridge autentica com a conta já promovida. Também há janela entre marcar o token consumido e carregar seu usuário. Mesma classe do bloqueio 1 de x_4. `app/api/views.py:2995-3024`, `app/core/credenciais.py:267`, `app/core/views.py:1252-1259`. RED faltante: intercalar a promoção nos dois momentos do bridge real.
-
-3. **P2 — Provisória apresentada na ficha errada.** S confirma a promoção de T, seleciona outra conta enquanto o POST está pendente e recebe a resposta depois de carregar a segunda ficha. A senha de T substitui essa ficha sem identificar T. O reset anterior identifica expressamente o titular. Regressão da volta. `app/templates/core/config/usuarios_ad.html:112-125,185-192,220-228`. RED faltante: variante do navegador da linha 191 com resposta retida e seleção de outra conta.
-
-4. **P3 — Agendamento substituído pode voltar.** C agenda T para D1 e inicia edição ordinária do cadastro. S promove T e substitui o agendamento por D2. C conclui o save antigo, restaurando D1 e seu motivo. O histórico de D1 continua existente e o cron aceita essa intenção antiga, bloqueando T. Mesma classe de corrupção silenciosa do bloqueio 5 de x_4, agravada pela dispensa de ator na efetivação. `app/colaboradores/views.py:1601-1606`, `app/colaboradores/services/colaborador.py:159-168`, `app/colaboradores/services/desligamento.py:161-187,200-209`. RED faltante: variante intercalada do RED22.
-
-5. **P5 — Formulário antigo ainda restaura CPF.** C abre a edição de uma conta comum com CPF A. S altera para B. C envia o formulário antigo depois da alteração. A view carrega B, interpreta A como troca intencional e grava novamente A na pessoa e na conta. O teste atual intercala somente depois da leitura da instância. Mesma classe do bloqueio 5 de x_4. `app/templates/colaboradores/editar.html:48`, `app/colaboradores/views.py:1492-1496,1561-1569,1601-1606`. RED faltante: GET anterior à alteração e POST posterior, exigindo preservação de B.
-
-## Demais conferências
-
-- **P1:** promoção sequencial troca a senha dentro do atomic. Rebaixamento conserva a senha. Senha anterior, sessão anterior, JWT carimbado e token WebView pendente têm provas sequenciais. `app/core/views_usuarios.py:83-105`, `app/core/tests/test_chave_contas.py:151-189`.
-- **Admin:** criação por comum recusada. Promoção de conta existente troca a senha dentro da transação. `app/core/admin.py:117-118,153-174`. Troca obrigatória pelo login nativo [nao verificado].
-- **Sigilo:** a provisória fica fora dos valores da trilha e da URL construída. A prova consulta LogAuditoria e LogEntry. Vazamento por infraestrutura, cookies ou logs externos [nao verificado]. `app/core/credenciais.py:112-126,244-268`, `app/core/tests/test_chave_contas.py:187-189`.
-- **P2:** promoção, rebaixamento e recusa sequenciais coerentes. Os demais chamadores encontrados são testes. `app/core/views_usuarios.py:84-105`, `app/templates/core/config/usuarios_ad.html:179-195`, `app/core/tests/test_u1_niveis.py:37-56`.
-- **P3:** agendar conta já superusuária exige a chave. O POST manual entrega sempre uma proposta. O cron passa `None`. `app/colaboradores/services/desligamento.py:173-175`, `app/colaboradores/views.py:1719-1721`, `app/colaboradores/management/commands/efetivar_desligamentos_agendados.py:45`.
-- **P4:** as quatro portas do Admin e a promoção adquirem Colaborador antes de User. Admissão cria User novo e a gaveta trabalha com LigacaoConta. Nenhum ciclo adicional demonstrado nesses caminhos. `app/core/admin.py:137-191`, `app/core/views_usuarios.py:91-92`, `app/colaboradores/views.py:1419-1449`, `app/colaboradores/services/estrutura.py:370-459`.
-- **P5:** os três chamadores de produção de `salvar_inteiro` foram contemplados. A releitura protege a instância antiga e a troca expressa sincroniza o login. `app/colaboradores/views.py:438,1603-1606,1660`, `app/colaboradores/services/colaborador.py:163-168`.
-- **P6:** contraprovas de leitura, senha, acesso, CPF intencional, desligamento e reativação comuns presentes. `app/core/tests/test_chave_contas.py:643-699`.
-- **P7:** os REDs sequenciais têm motivo de queda no código antigo. O navegador espera condições do DOM e troca o cliente antes de entregar a ficha, sem atraso fixo para acertar a recusa. Execução [nao verificado]. `app/core/tests/test_chave_contas.py:151-221,323-342,481-494,546-560`, `app/core/tests/navegador_com_portas.py:164-171`.
-
-## x_7 e defeito plantado
-
-- **Selo:** passou a aceitar trilha por chamada transitiva no mesmo arquivo. A retirada da trilha de `_gravar_acesso` continua acusando `definir_acesso`. A análise é existencial, sem garantia por ramo. `app/core/tests/test_bug116_credencial_deixa_trilha.py:199-224`.
-- **Travas:** o lote agora trava todos os PKs capturados ainda existentes, inclusive conta que deixou de satisfazer o filtro original. A exclusão conserva o filtro e o limite dos PKs. `app/core/admin.py:185-191`, `app/core/credenciais.py:61-62`.
-- **Teste sem banco:** a porta simulada recebe a credencial e continua examinando a cascata do desligamento. `app/chamados/tests/test_os6_relogio_memoria.py:225-274`.
-- **P8:** retiradas as duas menções a `is_superuser`, a guarda de `senha_de_promocao` ainda relê a conta promovida e recusa o ator comum. Isso alcança também a autopromoção. O atomic externo desfaz a gravação. Retirada também essa última guarda, o RED33 deve cair na comparação do retrato. `app/core/admin.py:153-174`, `app/core/credenciais.py:65-80,248-263`, `app/core/tests/test_chave_contas.py:83-87,437-441`. Falta prova isolada das guardas administrativas.
-
-**Fila:** sete saldos herdados, incluindo a gaveta retirada pelo teto, conforme x_5 e x_6, mais a prova isolada do P8, dono Testes. Persistência dos saldos no registro [nao verificado]. [nao verificado]
-
-Identidade Git, exploração em produção e resultados de execução [nao verificado]. Os bloqueios decorrem das portas de produção identificadas no código, pelo PRINCÍPIO de `CLAUDE.md:166-173`.
-
-## 28/12 05:11 · sessao 1f19d33bb821 · PILHA-DA-BATIDA-RECALCULO-INLINE · construtor · origem=Code
-
-RESUMO: achado | produto 299 de 480, teste 620 de 620 | proximo: Code ajustar os dublês fora da lista e executar RED-CERTO | onde: app/ponto/services/conta_pendente.py:8
-
-Diff entregue na cópia, sem commit. Análise sintática dos 22 arquivos alterados e `git diff --check` concluídos. Certificação pelo Code **[nao verificado]**. [nao verificado]
-
-## Decisões
-
-| Decisão | Construção |
-|---|---|
-| F2-1 | Pergunta única em lote, usando os dias da obrigação e o cadastro vigente. `app/ponto/services/conta_pendente.py:8` |
-| F2-2 | Obrigações financeiras sem baixa, inclusive excepcionais e esgotadas. Deduplicação por pessoa e competência. `app/ponto/services/conta_pendente.py:33` |
-| F2-3 | Juiz registrado com o corte literal autorizado. `app/core/juizes.py:330` |
-| F2-4 | Quarta trava antes das saídas antecipadas do classificador. `app/folha/export.py:962` |
-| F2-5 | Reconferência da aprovação sob Empresa e Colaborador, com nomes dos pulados. `app/ponto/services/fechamento.py:1658`, `app/ponto/views.py:1397` |
-| F2-6 | Tranca consulta toda a empresa dentro da transação, inclusive pessoas sem mensal. `app/ponto/services/fechamento.py:1820` |
-| F2-7 | TXT conserva sua montagem, com o número efetivamente carimbado na trilha e a frase condicional na recusa. `app/folha/views.py:249`, `app/folha/views.py:345` |
-| F2-8 | Recuperáveis excluídos da cobertura estrutural dos dois laços e do cartão, com contador persistido. Esgotados permanecem medidos. `app/folha/porta_export.py:547`, `app/folha/porta_export.py:710`, `app/folha/porta_export.py:830` |
-
-A coleta de HE necessária ao retrato foi preservada durante a exclusão estrutural, pois esse retrato participa da decisão de entrada no TXT. `app/folha/porta_export.py:555`, `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:47`
-
-## RED e mutantes
-
-Provas escritas. Motivo efetivo do RED e morte dos mutantes **[nao verificado]**.
-
-| Prova | Defeito literal a plantar |
-|---|---|
-| Financeiro vivo, morto, baixado e ordinário. `app/ponto/tests/test_conta_pendente.py:34` | Acrescentar `.filter(esgotado=False)` à consulta financeira. |
-| Falha dupla, cinco tentativas e exclusão. `app/ponto/tests/test_conta_pendente.py:48` | `batidas = list(...)` → `batidas = []`. Separadamente, `exclusoes = list(...)` → `exclusoes = []`. |
-| Deduplicação por competência. `app/ponto/tests/test_conta_pendente.py:64` | `competencia_do_fato(cadastro[cid], dia)` → `(dia.month, dia.year)`. |
-| Transferência com desdobramento. `app/ponto/tests/test_conta_pendente.py:73` | Filtrar os pedidos por `pedido_recalculo__empresa_id` original. |
-| Aprovação individual, cega e selecionada. `app/ponto/tests/test_aprovacao_conta_pendente.py:58` | `IGNORA_NO_SELECIONADO = ('conta_vazia',)` → `('conta_vazia', 'conta_pendente')`. |
-| Travas coexistentes. `app/ponto/tests/test_aprovacao_conta_pendente.py:66` | Mover `'conta_pendente'` para o fim de `ORDEM_TRAVA`. |
-| Tranca com obrigação de pessoa sem mensal. `app/ponto/tests/test_aprovacao_conta_pendente.py:76` | Retirar `raise ContaPendente(nomes)`. |
-| TXT durante a espera. `app/folha/tests/test_txt_conta_pendente.py:86` | Acrescentar `'conta_pendente'` a `TRAVAS_FORA_DO_CARIMBO_DO_TXT` ou fazê-la alterar `item['status']` para `'fora'`. |
-| Guarda sem mensal elegível. `app/folha/tests/test_txt_conta_pendente.py:96` | Retirar `if conta_pendente(...)`, tornando a frase incondicional. |
-| Cobertura com recuperável e morto. `app/folha/tests/test_porta_conta_pendente.py:50` | `if estado == RECUPERAVEL` → `if estado == ESGOTADA`. |
-| Segundo universo e cartão. `app/folha/tests/test_porta_conta_pendente.py:50`, `:58` | `_com_dado - _vistos - recuperaveis` → `_com_dado - _vistos`. Separadamente, retirar o `continue` do cartão. |
-| Persistência do contador. `app/folha/tests/test_porta_conta_pendente.py:67` | `'contas_chegando': r.get('contas_chegando', 0)` → `'contas_chegando': 0`. |
-| Custo com 1 e 300 pessoas. `app/ponto/tests/test_conta_pendente.py:81` | Substituir a consulta em lote por consultas dentro de um laço por pessoa. |
-
-## Concorrência e TXT
-
-- **Concorrência:** `TransactionTestCase`, conexões independentes e barreiras com prazo. Foram escritas as intercalações de batida primeiro, obrigação sem pedido primeiro e aprovação primeiro. Mutantes: `pendentes = conta_pendente(...)` → `pendentes = {}`, antecipar a consulta para antes de `travar_entrega` ou deslocar a escrita para fora do `atomic`. `app/ponto/tests/test_aprovacao_conta_pendente.py:127`
-- **Dois TXT:** isolamento por rollback integral entre os cliques, confrontando conteúdo, matrícula, rubrica, quantidade, tentativa e carimbo. A prova também consulta a HE nova pela L-097 e exige mudança efetiva de veredito. Mutantes: retirar `transaction.set_rollback(True)`, conferir apenas a fotografia anterior ou omitir a mudança de veredito. `app/folha/tests/test_txt_conta_pendente.py:115`
-- **Caso de origem:** col707, 24/12/2026, 07:00:07, competência 01/2027. A fixture sintética foi ampliada com rubrica exportável conhecida e aprovação durante a espera. Valores reais de produção **[nao verificado]**. `app/ponto/tests/test_batida_recalculo_fila_igualdade.py:199`
-
-Execução PostgreSQL, igualdade efetiva dos TXT e medição das consultas **[nao verificado]**.
-
-## Testes vizinhos [nao verificado]
-
-- Quarta trava e mensagem nominal. `app/ponto/tests/test_botao_aprovar_le_o_juiz.py:125`
-- Trava antes da saída antecipada do classificador. `app/folha/tests/test_contrato_export_um_juiz.py:153`
-- Carimbo do TXT sem dispensa da pendência. `app/folha/tests/test_txt_le_a_celula_e_o_juiz.py:284`
-- Quantidade efetivamente aprovada. `app/folha/tests/test_porta_folha.py:44`
-- Reconferência sob as duas travas. `app/ponto/tests/test_recalculo_apaga_aprovacao.py:271`
-- Exibição condicional da exclusão medida. `app/folha/tests/test_porta_do_export.py:589`
-
-## Achado fora da lista autorizada
-
-Três fixtures sem banco precisam fornecer a nova resposta do juiz por meio de seus dublês:
-
-- `app/ponto/tests/test_ramo2b_porta_7a_testemunha.py:11`
-- `app/folha/tests/test_ferias_com_batida.py:116`, compartilhada também por `app/folha/tests/test_retrato_portas_ferias_com_batida.py:81`
-- `app/folha/tests/test_raiox_dias_deriva.py:26`
-
-Esses arquivos estão fora da lista desta entrega. O efeito na suíte permanece **[nao verificado]**. [nao verificado]
-
-## O que os lotes 2 e 3 recebem
-
-Mapa por `(colaborador_id, mês, ano)`, com estados `RECUPERAVEL` e `ESGOTADA`, disponível para os leitores financeiros e suas telas. `app/ponto/services/conta_pendente.py:4`
-
-**Pendente de certificação:** RED-CERTO, mutantes, suíte inteira, concorrência, igualdade dos TXT, custos efetivos e opus final **[nao verificado]**. [nao verificado]
-
-LEI-AKITA: origem=app/ponto/services/conta_pendente.py:8, testemunha=EventoCelula.pedido_recalculo e marca da batida, RED=os do lote 1, quem-mais-le=aprovação, TXT, medida e telas, juizes novos=conta_pendente (CORTES.md:2244), padrao=Single Source of Truth
-
-_7880 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7882 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
