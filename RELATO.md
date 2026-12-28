@@ -26524,3 +26524,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 02:04 DESPACHO TXT-RESCISAO-DOMINIO volta 2, parte C (o botão da gaveta) -> Codex construtor, na vaga que abrir
 - 02:05 BUG visto no caminho, registrado como BOTAO-PRESO-NO-ENVIANDO: os botões "Validar e enviar" e "Reenviar" do holerite e o de abrir pessoa na Gestão têm o mesmo par do htmx e ficam presos em "Enviando…" se a resposta falhar. A gaveta da rescisão cura já; os três no ar esperam a entrada responder
 - 02:05 CENTRAL-DE-ACAO-LISTA-F4: 1 dos 62 defeitos não é pego (t04) e é equivalente, porque a trava do banco já garante a mesma resposta; a leitura recebe a explicação e confere
+- 02:08 colhido TXT-RESCISAO-DOMINIO construtor_v2a/r.rc (02:07 rc=0): trava do dia de corte na tela e no Django Admin, trilha da mudança e PDF de validação com uma foto só; 96 de 105 linhas de produto. Lido por mim; na junção entram seis testes antigos que mudam o corte sem dizer quem, e a função da referência do espelho deixa de ter duas portas
+- 02:08 colhido TXT-RESCISAO-DOMINIO construtor_v2b/r.rc (02:04 rc=0): retrato sem conta, rubrica fora do catálogo, prévia inválida e ordem inversa; 28 de 48 linhas de produto. Lido por mim
+- 02:09 colhido CENTRAL-DE-ACAO-LISTA-F4 r_c2/r.rc (02:09 rc=1): códigos certos verdes e 61 dos 62 defeitos pegos; o t04 não é pego por ser equivalente (a trava do banco já garante). A leitura do Codex abriu com a explicação
+- 02:09 colhido CENTRAL-DE-ACAO-LISTA-F5 r_v3c/r.rc (02:09 rc=0): verde em f3b6fb37b
+- 02:09 TXT-RESCISAO-DOMINIO: partes A e B da volta 2 juntas em 80dfe3210 (refs/rescaldo/txt-v2ab), ruff limpo; prova curta na pista (r_v2ab). A parte C segue no construtor
