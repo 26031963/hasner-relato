@@ -1,6 +1,6 @@
 {
-  "deploy": "2026-12-27 20:35:35.184554 4fec7b2776a1b2846a4861617964848e3cc1fa3f 0",
-  "hora": "2026-12-27T20:41:05-03:00",
+  "deploy": "2026-12-27 23:53:44.850340 b8e0c002fa14a49db6a111e66ae0e94911ff74af 0",
+  "hora": "2026-12-28T00:01:51-03:00",
   "casos": [
     {
       "classe": "CMP-01",
@@ -734,7 +734,7 @@
       "classe": "ESC-07",
       "família": "escala",
       "frente": "espelho",
-      "nascente": "app/escala/models.py:1519",
+      "nascente": "app/escala/models.py:1522",
       "caso em": "app/ponto/tests/test_inventario_escala.py:309",
       "teste": "ponto.tests.test_inventario_escala.InventarioEscalaTest.test_ESC_07_feriado_na_folga_do_plantao",
       "dono": "[nao verificado]",
