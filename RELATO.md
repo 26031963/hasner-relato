@@ -1,4 +1,4 @@
-PAREI: ! CLEAR | espera Ronald
+RESPONDIDA por clear (20:39): PAREI: ! CLEAR | espera Ronald
 RESPONDIDA por clear_auto (20:33): PAREI: ! CLEAR | espera Ronald
 RESPONDIDA por clear (20:26): PAREI: ! CLEAR | espera Ronald
 RESPONDIDA por clear_auto (20:02): PAREI: ! CLEAR | espera Ronald
@@ -19830,6 +19830,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**28/12 20:43:25 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:fb2ea941dc (418 car., na trilha privada)
+
+**28/12 20:43:08 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:2667fc58cb (241 car., na trilha privada)
+
 **28/12 20:09:05 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:0abe709d37 (1164 car., na trilha privada)
 
 **28/12 20:08:23 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:5f54548b31 (2191 car., na trilha privada)
@@ -27631,3 +27635,10 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 20:34 DESPACHO DIA-DA-BATIDA-JUIZ-UNICO: o import da cobrança na virada (construtor_H3, até 2 linhas) -> Codex construtor, abre quando a bateria do c27 soltar a máquina; depois volta_h3 e verif_h3
 - 20:34 colhido ESCOPO-POR-BASE r_uac7/r.rc (20:27 rc=0): tela no desenho, 29 testes verdes e os 2 defeitos que tinham escapado agora caem no teste certo; volta_uac7 na pista 3 desde 20:32, verif_uac7 armada atrás
 - 20:38 fim de marco: volta da cobrança na virada colhida e o acerto armado; commit, prova e leitura das duas fatias da DIA prontos em construtor_p1u/fecha.sh e construtor_H3/fecha.sh; todo trabalho vivo está destacado; estado em logs/sessao/CONTINUA-2812-2000.md
+- 20:39 retomada pelo handoff ("segue"): o pouso do c27 já corria sozinho
+- 20:40 colhido CENTRAL-DE-ACAO-LISTA-F4 c27/host/r.rc (20:39 rc=0): bateria do comboio na segunda rodada, 146 selos verdes
+- 20:41 colhido CENTRAL-DE-ACAO-LISTA-F4 c27/pouso/r.rc (20:40 rc=0): três obras no ar, um merge e um deploy por obra: EVENTO-PRESO-PELA-CONVERSA passo 1 em 53f6a0887 (20:39:41), o conserto do relógio da Resolver em 0dd55b810 (20:40:18) e a chave das Contas em 46c9bb0d0 (20:40:55); suíte inteira de 22.952 testes na árvore de cima; 0 erro 5xx nas três cascas nos 20 minutos até 20:41
+- 20:41 superado DIA-DA-BATIDA-JUIZ-UNICO construtor_p1u/r.rc e construtor_p2b/r.rc (20:39 rc=4): os dois acordaram no mesmo segundo e escolheram o mesmo nome de cópia; nada foi perdido. Relançados às 20:40 com o nome da cópia nascendo sob trava, um por segundo; o p1u abriu às 20:41
+- 20:42 colhido DIA-DA-BATIDA-JUIZ-UNICO construtor_H3/r.rc (20:41 rc=0): cobrança na virada, o import desce para a função que o usa; commit 519cfc4ea (refs/rescaldo/dia-h3), ruff limpo, os 6 testes do contrato e o selo do import tardio verdes na cópia
+- 20:42 DESPACHO DIA-DA-BATIDA-JUIZ-UNICO: volta_h3 (suíte inteira na pista 3) e verif_h3 -> Codex leitura, encadeadas
+- 20:44 CENTRAL-DE-ACAO-LISTA-F4: vigia depois do pouso (depois_c27), só leitura: três voltas do relógio, o tempo dos cliques em produção, a tela contra a leitura ao vivo e os 5xx

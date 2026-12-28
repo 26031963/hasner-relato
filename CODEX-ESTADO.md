@@ -1,7 +1,220 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 19:47** · publicado em **28/12/2026 19:46** (UTC-3)
+> Ultima resposta processada: **28/12/2026 20:44** · publicado em **28/12/2026 20:45** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 20:44 · sessao 0af09cde5a80 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+RESUMO: verde | produto 0 linhas, teste 16 de 30 | proximo: Code conferir o RED na pista | onde: app/ponto/tests/test_entrada_antes_do_marco.py:179
+
+HE 100% noturna, em minutos, sem pausa anterior → com pausa anterior:
+
+- Motor12x36 — BASE 360 → 360; m15 360 → 350.
+- MotorComercial — BASE 240 → 240; m15 240 → 230.
+
+**RED:** a igualdade de `minutos_extra_100_noturna` cai nos dois motores (`app/ponto/tests/test_entrada_antes_do_marco.py:193`).
+
+**Mutante:** substituir `if _inicio_base is not None:` por `if False:` em `app/ponto/motor_calculo_v2.py:1151`.
+
+Prova pontual executada em memória com suporte mínimo de Django via `unittest`. Execução pelo runner Django oficial e certificação pelo Code [nao verificado].
+
+## 28/12 20:43 · sessao f855314cabfd · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
+
+RESUMO: A ata velha [antiguidade não verificada] | B sempre sai | linhas de motor 2 | recomendação: incluir na fatia 3, mediante `!`, com teto de 4 linhas de motor | onde: app/ponto/motor_calculo_v2.py:3206,3671
+
+**Limite da leitura:** a cópia não contém `.git` nem `logs/`. As referências abaixo correspondem aos arquivos disponíveis. O commit `c95cc727` e o contrato específico da fatia 3 estão [nao verificado].
+
+## A. O corte pela ata
+
+### A1. De onde vem a saída errada
+
+Confirmado. `_periodos_pelo_marco` substitui o período do motor pelo devolvido de `periodos_do_dia`. Esta função lê as lâmpadas da ata e toma a lâmpada `hf` como saída. A hora de 06:05 vem, portanto, da autoridade gravada na célula. `app/ponto/motor_calculo_v2.py:668-750`, `app/ponto/juiz_batida.py:240-244,321-352`.
+
+O escritor **já pergunta ao juiz do turno**:
+
+- Pré-pareia a jornada e seleciona o turno fechado. `app/escala/utils.py:1604-1628,1761-1769`.
+- Passa esse turno ao casamento dos marcos quando há ida e volta cadastradas. `app/escala/utils.py:1874-1876`.
+- Atribui a última batida ao marco final pela posição, respeitadas as guardas. `app/escala/utils.py:450-487,524-605`.
+- Grava as lâmpadas resultantes na ata. `app/escala/utils.py:770-787`.
+
+Assim, uma relavra que receba o turno correto pode colocar 09:21 na saída. Há condições que ainda fazem o escritor recorrer ao casamento por custo, e o julgamento posterior só recupera pontas faltantes. Que a ata específica seja antiga e que a relavra resolva o caso estão [nao verificado]. `app/escala/utils.py:628-704,2178-2181`.
+
+### A2. Porta de relavra existente
+
+| Pergunta | Resposta | Fonte |
+|---|---|---|
+| Qual porta? | `julgar_celula(colab, data, apply_=True, forcar=True)` | `app/ponto/services/cartorio.py:2423-2447` |
+| Quem a chama? | Batidas, ausências, justificativas, chamados e reescrita da grade | `app/ponto/signals.py:90-203`, `app/chamados/signals.py:205-243`, `app/ponto/portas/celula.py:555-573` |
+| Existe lote? | `processar_cartorio --apply --forcar` | `app/ponto/management/commands/processar_cartorio.py:27-29,61-71` |
+| Só mudar código relavra? | Não. A rotina diária roda sem força. A versão explícita participa da impressão dos insumos. | `app/config/crons.py:694`, `app/ponto/services/cartorio.py:504-534,1657-1684` |
+| A sombra pode medir e desfazer? | Sim. Existe precedente de relavra, recálculo e classificação dentro de transação revertida. | `app/ponto/management/commands/celula_veredito_velho.py:155-190` |
+
+A relavra forçada ainda respeita a proteção da ata entregue em casos de ponta sem par. `app/ponto/services/cartorio.py:1675-1681`.
+
+### A3. Por que a guarda não pega
+
+`_dentro > _acesas` conta as marcas dentro do próprio período recortado pela ata. Se ele acaba às 06:05, as marcas de 07:05 e 09:21 ficam fora da contagem. `app/ponto/motor_calculo_v2.py:717-732`.
+
+A menor intervenção inicialmente indicada é **zero linhas de motor para A**, usando a porta existente. Se uma ata recém-lavrada continuar cortando o turno correto, a alternativa é proteger o período fechado fornecido pelo juiz antes da substituição, com cerca de três linhas novas e o deslocamento de uma linha. Essa alternativa depende da alimentação efetiva pelo juiz na fatia 3 [nao verificado]. `app/ponto/motor_calculo_v2.py:733-750`, `app/ponto/adaptador_motor.py:71-82`.
+
+### A4. Os 93 dias
+
+O mesmo total de minutos em p1 e p2a não demonstra que todos os 93 tinham a mesma geometria. O anexo x_3 registra dez dias cortados em p1. A causa individual dos demais está [nao verificado]. `x_3_dias_cortados.txt:2-13`.
+
+**col263 em 01/09/2026** tem, pelos horários apresentados:
+
+- 08:51–15:11 = 380 minutos.
+- 16:11–19:01 = 170 minutos.
+- Total devido = **550 minutos trabalhados**.
+
+A diferença entre o turno reconhecido e o período utilizado pelo motor é estrutural pela L-099. Eventual erro adicional de cadastro e a origem dos 60 minutos pagos estão [nao verificado]. `x_3_dias_cortados.txt:21`, `app/docs/LEIS.md:82,118,124`.
+
+## B. A pausa que não sai do trabalhado
+
+### B1. A lei
+
+**Toda pausa reconhecida e gozada sai do trabalhado.**
+
+- **L-032:** o intervalo cadastrado sempre sai da jornada. `app/docs/LEIS.md:82`.
+- **L-031:** o cadastro decide a indenização do intervalo suprimido, com as condições e tolerâncias previstas. `app/docs/LEIS.md:79-81`.
+- **Art. 71, §2º, da CLT:** os intervalos de descanso não são computados na duração do trabalho. O próprio teste F7b registra expressamente que isso vale para qualquer duração da jornada. `app/ponto/tests/test_o280_bateria_da_lei.py:2055-2067`.
+- **ENTRADA-IGUAL-SAIDA-V2-1712-1915:** os minutos anteriores ao marco integram o trabalhado e o noturno nos turnos abrangidos pelo corte. `app/docs/CORTES.md:927`.
+
+Não encontrei corte que autorize pagar como trabalho a pausa gozada em jornada de até seis horas. O F7c registra precisamente esse defeito no 12x36. `app/ponto/tests/test_o280_bateria_da_lei.py:2086-2110`.
+
+### B2. Menor mudança
+
+| Motor | Mudança proposta | Linhas |
+|---|---|---:|
+| 12x36 | `if pre_assinalada or intervalos or _liq > 360:` | 1 |
+| Comercial | `if pre_assinalada or intervalos or _liq > 240:` | 1 |
+
+Fontes: `app/ponto/motor_calculo_v2.py:3206,3671`.
+
+As guardas internas de indenização permanecem nas linhas 3213 e 3679. Na cópia disponível, ampliar a guarda externa para descontar o intervalo real não cria uma nova indenização nos dias curtos. `app/ponto/motor_calculo_v2.py:2021-2044,3206-3221,3671-3679`.
+
+No partido, o vão entre pares já fica fora do trabalhado. Caso o juiz entregue uma pausa interna ao mesmo par, cabem duas linhas adicionais para registrar `intra_descontada` e deduzi-la de `minutos_trabalhados`. `app/ponto/motor_calculo_v2.py:3341-3346,3388-3417`.
+
+**Total obrigatório: 2 linhas. Teto com partido: 4.** A função `_recuperar_entrada` citada no pedido não existe na cópia disponível. O recorte da pausa na janela recuperada do commit solicitado está [nao verificado]. [nao verificado]
+
+### B3. Resposta de cada dia do x_2
+
+Valores em minutos, pela subtração da pausa reconhecida da presença informada. Fontes legais: `app/docs/LEIS.md:79-82`, `app/ponto/tests/test_o280_bateria_da_lei.py:2055-2067`.
+
+| Colaborador | Dia | Presença | Pausa | Trabalhado devido | Fonte x_2 |
+|---|---|---:|---:|---:|---:|
+| col382 | 25/08 | 334 | 65 | **269** | 4 |
+| col820 | 01/09 | 480 | 60 | **420** | 5 |
+| col859 | 18/09 | 300 | 59 | **241** | 6 |
+| col415 | 13/10 | 228 | 154 | **74** | 7 |
+| col961 | 16/10 | 216 | 155 | **61** | 8 |
+| col868 | 16/11 | 693 | 57 | **636** | 9 |
+| col879 | 13/11 | 330 | 66 | **264** | 10 |
+| col923 | 18/11 | 349 | 58 | **291** | 11 |
+| col949 | 24/10 | 720 | 59 | **661** | 12 |
+| col067 | 12/12 | 309 | 62 | **247** | 13 |
+| col382 | 18/12 | 578 | 40 | **538** | 14 |
+| col382 | 19/12 | 576 | 85 | **491** | 15 |
+| col382 | 20/12 | 574 | 52 | **522** | 16 |
+| col701 | 23/11 | 233 | 163 | **70** | 17 |
+| col923 | 17/12 | 567 | 59 | **508** | 18 |
+| col923 | 18/12 | 577 | 82 | **495** | 19 |
+| col923 | 19/12 | 582 | 58 | **524** | 20 |
+| col382 | 26/12 | 571 | 58 | **513** | 21 |
+| col923 | 24/12 | 573 | 60 | **513** | 22 |
+| col923 | 25/12 | 571 | 59 | **512** | 23 |
+| col923 | 26/12 | 576 | 148 | **428** | 24 |
+
+Fonte das linhas: `x_2_dias_sem_o_desconto.txt`, conforme o texto raspado.
+
+**col868 e col949 merecem RED próprio.** Com mínimo devido de 60 minutos, as supressões seriam de três e um minuto, respectivamente, dentro da tolerância da L-031. A pausa paga seria zero. O cadastro efetivo e a causa dos 60 minutos pagos estão [nao verificado]. `app/docs/LEIS.md:80`, `x_2_dias_sem_o_desconto.txt:9,12`.
+
+## C. Onde entra
+
+**Recomendação única: fatia 3, com `!` próprio, relavra experimental de A antes da medida e teto de quatro linhas para B.**
+
+A substituição do período julgado pela ata e a guarda que impede o desconto da pausa são heranças estruturais do motor. O corte anterior já destina o motor, o fechamento e a retirada da herança à mesma etapa, mediante autorização própria. `app/docs/CORTES.md:3074-3081`.
+
+A compatibilidade exata com o DIA-PARTE-DOIS-2812-1845, item (7), e `logs/DIA-DA-BATIDA-JUIZ-UNICO/p2/contrato_f3/r.md` está [nao verificado].
+
+### REDs indispensáveis
+
+| Caso | Resposta da regra | Fonte |
+|---|---|---|
+| col922 20/12 | **525 trabalhados, 0 pausa paga** | `app/docs/CORTES.md:3072` |
+| col174 14/11 | **662 trabalhados** | `x_3_dias_cortados.txt:64`, `app/docs/LEIS.md:82` |
+| col263 01/09 | **550 trabalhados** | `x_3_dias_cortados.txt:21` |
+| Jornada curta 12x36 e comercial | 330 − 60 = **270 trabalhados** | `app/ponto/tests/test_o280_bateria_da_lei.py:2055-2110` |
+| Ata que completa corretamente um período curto | **419 trabalhados** | `app/ponto/tests/test_selo_motor_nao_pareia_pelo_tipo_gravado.py:95-118` |
+| 21 dias de x_2 | Valores da tabela B3 | `x_2_dias_sem_o_desconto.txt:4-24` |
+
+Dos seis dias que perderam minutos, col988 23/12, col474 24/12 e 17/12, e col922 23/12 precisam do mesmo RED de preservação da jornada fechada. Seus valores absolutos pela lei estão [nao verificado].
+
+### Quem mais lê o que muda
+
+- **Ata e períodos:** juiz do turno, chamados, cadastro versus realidade e retenção da folha. `app/ponto/turnos.py:1645`, `app/chamados/juizes.py:1091-1093`, `app/escala/services/cadastro_realidade.py:286-301`, `app/folha/export.py:1321-1326`.
+- **Trabalhado e pausa descontada:** fechamento, DiaPago, esmeril e calculador de conferência. `app/ponto/services/fechamento.py:1283-1292`, `app/ponto/services/dia_pago.py:184`, `app/ponto/services/esmeril_espelho.py:197-208`, `app/ponto/calculador/alimentacao.py:144-157`.
+
+Nenhum arquivo foi alterado. Nenhuma suíte ou medida foi executada. [nao verificado]
+
+## 28/12 20:42 · sessao a6c06255c8c4 · - · - · origem=Ronald (tmux)
+
+**A: a hora sai da ata.** A leitura de `periodos_do_dia` usa a luz gravada em `hf`, preservando HH:MM e reconstruindo somente a data. A antiguidade da ata de col922 e o resultado da relavratura são [nao verificado]. (`app/ponto/juiz_batida.py:89-121,240-244,321-352`)
+
+O escritor consulta o juiz do turno e coloca suas bordas nos primeiros e últimos marcos quando recebe um único turno fechado, com pausa fixa, e o alinhamento é compatível com as guardas. Fora dessas condições pode ocorrer novo casamento por custo. A reconciliação posterior só corrige uma ponta apagada, deixando intacta uma ponta indevidamente acesa. (`app/escala/utils.py:450-487,537-605,628-704,1604-1628,1761-1769,1874-1876,2178-2181`)
+
+O motor troca os períodos e pausas do dia integralmente. A guarda conta apenas batidas dentro do intervalo já encurtado. Portanto, 07:05 e 09:21 ficam fora. (`app/ponto/motor_calculo_v2.py:717-745`)
+
+A relavra existente é `julgar_celula(apply_=True, forcar=True)` ou `julgar_colab` em janela completa. O cron ordinário usa `--apply` sem `--forcar`, e a impressão considera insumos e versão declarada da regra. Uma alteração isolada de código não garante relavra. (`app/ponto/services/cartorio.py:1015-1037,1668-1685,2423-2426,2510-2513`; `app/config/crons.py:694`)
+
+Se a relavra seguida de medida em transação desfeita ainda truncar, a guarda mínima na fatia 3 custa três linhas novas e o deslocamento de `_dmap` de `:741` para antes de `:733`. Recusar substituição que exclua qualquer trecho fechado do mesmo dia já julgado pela autoridade, preservando também seus intervalos. A aplicação é condicionada a os períodos serem efetivamente os do juiz, pois o código atual ainda admite parâmetros `AUT_*` próprios do motor. (`app/ponto/motor_calculo_v2.py:733-745,976-991`; `app/ponto/adaptador_motor.py:71-82`)
+
+O RED contrário precisa manter a correção da ata invertida de 07:01 a 14:59, com pausa de 59 minutos e 419 minutos trabalhados. (`app/ponto/tests/test_selo_motor_nao_pareia_pelo_tipo_gravado.py:95-118`)
+
+Col263 em 01/09 tem **550 minutos** pelo dado fornecido, na precisão das horas exibidas: 08:51–15:11 = 380, 16:11–19:01 = 170. A classificação do cadastro exige os marcos ausentes do anexo. A perda de trabalho reconhecido pelo juiz é uma divergência estrutural mesmo quando existe cadastro inadequado. (`app/docs/LEIS.md:118,124,158`; segundos e cadastro [nao verificado]).
+
+Todas as referências foram conferidas na cópia local de leitura. A correspondência exata com o commit solicitado ficou [nao verificado] por ausência dos objetos Git. [nao verificado]
+
+## 28/12 20:42 · sessao a55752ba6da6 · - · - · origem=Ronald (tmux)
+
+**B — sempre sai.** A regra está expressa em `app/ponto/tests/test_o280_bateria_da_lei.py:2055-2067` e `:2086-2110`: o Art. 71 §2 exclui a pausa gozada mesmo em jornada curta. L-031 e L-032 constam em `app/docs/LEIS.md:79-82`. A indenização de 4–6 h é objeto próprio da O270, `app/docs/BACKLOG.md:1773`.
+
+**Motor:** duas linhas obrigatórias, acrescentando `or intervalos` às guardas de `app/ponto/motor_calculo_v2.py:3206` e `:3671`. Não nasce indenização porque as guardas internas de `:3213` e `:3679` continuam exigindo base superior a 360 minutos, e a base termina até a saída integral (`:2041-2044`).
+
+Partido: duas linhas adicionais caso comprovada pausa interna julgada, registrando `periodo.intra_descontada` e subtraindo-a de `duracao` em `:3343`. O noturno já recebe os intervalos (`:3346`, `:1109-1113`), e a HE usa a soma dos minutos trabalhados (`:3388-3390`, `:3548-3567`). O vão normal entre blocos já fica excluído (`:3310-3318`).
+
+**x_2:** minutos líquidos calculados na ordem fornecida: 269, 420, 241, 74, 61, 636, 264, 291, 661, 247, 538, 491, 522, 70, 508, 495, 524, 513, 513, 512, 428. Valores arredondados dos anexos. Col868 e col949 têm causa adicional provável: com mínimo de 60 minutos e pausas de 57/59, as supressões de 3/1 seriam cobertas pela tolerância de 10 minutos (`:3213-3230`). Cadastro, recorte e intervalo efetivamente recebido pelo motor desses dias [nao verificado].
+
+O compromisso indicado não pôde ser lido via Git. A cópia local não contém `_recuperar_entrada` ou a variável `desconta_pausa`. A aplicação das duas linhas à versão exata dessa função permanece [nao verificado].
+
+## 28/12 20:41 · sessao 945f1f91f400 · - · - · origem=Ronald (tmux)
+
+A2. Existe porta unitária `julgar_celula(colab,data,apply_=True,forcar=True)`, que chama `julgar_colab` e força o rejulgamento mesmo com impressão igual. Ela rejeita datas futuras ou células inexistentes. `app/ponto/services/cartorio.py:2423-2447,2510-2513`.
+
+- A rotina diária chama o lote `processar_cartorio --apply`, sem `--forcar`. Batidas, ausências, justificativas, mudanças de estado de chamado e reescritas da grade também acionam o cartório. `app/config/crons.py:694`, `app/ponto/signals.py:167-203`, `app/chamados/signals.py:205-243`, `app/ponto/portas/celula.py:555-573`.
+- Alterar o código sozinho não invalida a impressão. Existe versionamento explícito por competência em `REGRA_VERSOES`. `app/ponto/services/cartorio.py:162-171,288-307,504-534,1657-1684`.
+- Existe precedente implementado de relavrar, medir recálculo e classificação dentro do mesmo `atomic` e desfazer tudo. `app/ponto/management/commands/celula_veredito_velho.py:155-192`. O envelope de sonda verifica o rollback com canário. `bin/sondas_rollback.py:49-72`. Nenhuma execução foi realizada.
+- A força respeita a preservação da ata entregue em casos de ponta sem par. `app/ponto/services/cartorio.py:1675-1681`.
+
+C. Recomendo incluir as causas comprovadas do motor na fatia 3, mediante autorização específica. O corte anterior prevê motor e fechamento (14+3 lugares) com a retirada da herança e autorização própria. O caso de origem tem resposta expressa de 525 minutos trabalhados e zero de pausa paga. `app/docs/CORTES.md:3072-3077,3079-3081`.
+
+O corte `DIA-PARTE-DOIS-2812-1845` e o contrato `logs/DIA-DA-BATIDA-JUIZ-UNICO/p2/contrato_f3/r.md` estão indisponíveis nesta cópia. Enquadramento contratual exato [nao verificado].
+
+Outros leitores de `periodos_do_dia` são `app/ponto/turnos.py:1645`, `app/chamados/juizes.py:1091-1093`, `app/escala/services/cadastro_realidade.py:286-301` e `app/folha/export.py:1321-1326`. O resultado monetário segue para fechamento, DiaPago e esmeril. `app/ponto/services/fechamento.py:419,1283,1292,1472,1538`, `app/ponto/services/dia_pago.py:184`, `app/ponto/services/esmeril_espelho.py:197-208`.
+
+Commit solicitado [nao verificado]. A cópia não possui `.git`, portanto as referências são aos arquivos disponíveis no diretório entregue. [nao verificado]
+
+## 28/12 20:41 · sessao 37a648d21e6b · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+RESUMO: verde | produto 2 linhas de 2, teste 0 | proximo: certificar RED, mutante e suíte | onde: app/chamados/services/disputa_emissao.py:811
+
+Nenhum outro import de `ponto` no topo de `chamados`, conforme varredura AST e critério de `app/core/tests/test_contract_direcao_a16.py:73`.
+
+Mutante: devolver `from ponto import janelas` ao topo deve reproduzir o RED da linha 116 do contrato.
+
+Diff na cópia, sem commit. Suíte e caso de origem [nao verificado] nesta volta. [nao verificado]
+
+LEI-AKITA: origem=app/chamados/services/disputa_emissao.py:811, testemunha=contrato de direção, RED=app/core/tests/test_contract_direcao_a16.py:112, quem-mais-le=motivo_fora_da_fabrica:910, juizes novos=0, padrao=Single Source of Truth.
 
 ## 28/12 19:47 · sessao 660885fc7d62 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
 
@@ -531,307 +744,4 @@ Diff conferido, restrito aos dois arquivos autorizados. Execução na BASE, muta
 
 LEI-AKITA: origem=entrada_e_pausas_da_base, testemunha=pausa gravada pelo motor, RED=app/ponto/tests/test_teto_pausa_batida.py:449, quem-mais-le=segmentos_do_motor, releitura e teto da pontualidade, juizes novos=0, padrao=Single Source of Truth.
 
-## 28/12 19:32 · sessao 2f0bc37bfa0f · - · - · origem=Ronald (tmux)
-
-**5 regressões, 2 testes velhos, 0 sem lei.** [nao verificado]
-
-- **4 regressões, competência.** `test_ultimo_dia_da_competencia.py:23-28,50-59,144-224`: col924, comercial 6x1, LIMBO, marcos 14:40/18:00/19:00/23:00, E10:02:53 S13:09:50 E14:11:16 S18:27:10, posterior 23/11 07:30. Dois pares, 442,85 min (teste cobra 442,84 ±1s), saída nas duas S. Volta casa a entrada e última S casa intervalo. L-087/088, LEIS.md:121-122, CORTES.md:1250,1257 e x3 §2. Os três testes de lote dependem dessa mesma geometria para consultar col924 antes de col43: dois MAX, alteração intercalada da posterior, 236,30 min quando gravada e zero aberto quando retratada (col43 E07:05:31 S11:01:49, marcos 07:30/12:00/13:00/16:30). L-025/073/113, LEIS.md:76,102,160. [nao verificado]
-- Causa comum `turnos.py:1297-1325`, em especial 1315 e 1321-1323, consome pausa e fixa saída sem conferir pertencimento das pontas. Exigir prova da continuidade que preserve entrada concorrente e não considere saída a marca de intervalo sem confirmação posterior. Estimativa de 6–10 linhas [nao verificado].
-- **1 regressão, O95.** `test_o95_pausa_so_absorve_quem_voltou.py:98-109`: noturno, 23:50/03:50/04:50/07:50, E23:53 S03:55 E05:00 S05:28 S07:50. Cobra um turno fechado às 07:50. L-032 e L-115, LEIS.md:82,158. `turnos.py:1321-1323` fixa 05:28 e ignora S que casa borda; julgar a ponta final antes de fechar, preservando 05:28 como interna. Agrupável com a cura anterior.
-- **TESTE VELHO** `test_acima_do_teto_da_jornada`, `test_ultimo_dia_da_competencia.py:289-301`: E01:30 S12:00, folga, DNA 07:30/12:00/13:00/13:30, posterior. Cobra zero aberto; correto 570 min fechados (630−60), aviso C9. L-032, LEIS.md:82; CORTES.md:922. [nao verificado]
-- **TESTE VELHO de registro** `test_contract_no_batida_date.py:1,350-362,427-433`: AST cobra zero sítios novos/obsoletos. L-085, LEIS.md:119. Atualizar o cadastro P para os dois usos geométricos em `turnos.py:1306` e retirar o sítio obsoleto; a asserção permanece (0,0). Sem fixture de batidas ou escala. [nao verificado]
-
-## 28/12 19:31 · sessao 958cc356c9c0 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
-
-RESUMO: decidido 28 | em aberto 24 | sem lei 0 | cadastro 34 | mudaram 19 | proximo: juntar as partes | onde: app/docs/CORTES.md:3058
-
-```json
-[
-  {"n":173,"dia":"col592 2026-10-04","estado":"cadastro","jornadas":[["04 08:59","04 13:06","04 14:08","04 16:26"]],"trab":384.9,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-084/085: ambas as pontas distantes; app/docs/LEIS.md:118-119"},
-  {"n":174,"dia":"col592 2026-10-05","estado":"cadastro","jornadas":[["05 07:59","05 12:17","05 13:17","05 16:21"]],"trab":441.7,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-084/085: ambas as pontas distantes; app/docs/LEIS.md:118-119"},
-  {"n":175,"dia":"col592 2026-10-06","estado":"cadastro","jornadas":[["06 08:02","06 12:13","06 13:13","06 16:21"]],"trab":440.1,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-084/085: ambas as pontas distantes; app/docs/LEIS.md:118-119"},
-  {"n":176,"dia":"col592 2026-10-08","estado":"cadastro","jornadas":[["08 07:58","08 12:10","08 13:11","08 16:21"]],"trab":441.9,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-084/085: ambas as pontas distantes; app/docs/LEIS.md:118-119"},
-  {"n":177,"dia":"col592 2026-10-14","estado":"cadastro","jornadas":[["14 08:01","14 12:23","14 13:25","14 16:23"]],"trab":440.1,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-084/085: jornada diurna identificável, marcos distantes; app/docs/LEIS.md:118-119"},
-  {"n":178,"dia":"col592 2026-10-17","estado":"cadastro","jornadas":[["17 07:59","17 12:40","17 13:40","17 16:24"]],"trab":443.8,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-084/085: jornada diurna identificável, marcos distantes; app/docs/LEIS.md:118-119"},
-  {"n":179,"dia":"col592 2026-10-22","estado":"cadastro","jornadas":[["22 08:05","22 13:21","22 14:20","22 16:22"]],"trab":438.7,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-084: ambas as pontas distantes, HE recusada; app/docs/LEIS.md:117-119"},
-  {"n":180,"dia":"col592 2026-10-24","estado":"cadastro","jornadas":[["24 07:56","24 12:24","24 13:22","24 16:20"]],"trab":445.7,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-084: ambas as pontas distantes, HE recusada; app/docs/LEIS.md:117-119"},
-  {"n":181,"dia":"col592 2026-10-28","estado":"cadastro","jornadas":[["28 07:59","28 12:26","28 13:26","28 16:20"]],"trab":441.1,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-084: ambas as pontas distantes, HE recusada; app/docs/LEIS.md:117-119"},
-  {"n":182,"dia":"col592 2026-10-30","estado":"cadastro","jornadas":[["30 07:57","30 12:26","30 13:25","30 16:25"]],"trab":447.9,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-084: ambas as pontas distantes, HE recusada; app/docs/LEIS.md:117-119"},
-  {"n":183,"dia":"col592 2026-10-31","estado":"cadastro","jornadas":[["31 05:55","31 12:38","31 13:35","31 14:27"]],"trab":456.3,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-084 e L-031: marcos distantes, déficit tolerado, HE recusada; app/docs/LEIS.md:80,118"},
-  {"n":184,"dia":"col592 2026-11-09","estado":"cadastro","jornadas":[["09 07:58","09 12:16","09 13:17","09 16:23"]],"trab":443.1,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-084: ambas as pontas distantes, HE recusada; app/docs/LEIS.md:117-119"},
-  {"n":185,"dia":"col592 2026-11-18","estado":"cadastro","jornadas":[["18 07:58","18 12:55","18 13:54","18 16:23"]],"trab":445.9,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-084: ambas as pontas distantes, HE recusada; app/docs/LEIS.md:117-119"},
-  {"n":186,"dia":"col592 2026-11-27","estado":"cadastro","jornadas":[["27 08:05","27 12:10","27 13:13","27 16:27"]],"trab":438.4,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-084/085: ambas as pontas distantes; app/docs/LEIS.md:118-119"},
-  {"n":187,"dia":"col592 2026-11-28","estado":"cadastro","jornadas":[["28 07:56","28 12:17","28 13:16","28 16:22"]],"trab":446.2,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-084/085: ambas as pontas distantes; app/docs/LEIS.md:118-119"},
-  {"n":188,"dia":"col592 2026-11-30","estado":"cadastro","jornadas":[["30 07:59","30 12:46","30 13:43","30 16:19"]],"trab":442.5,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-084/085: ambas as pontas distantes; app/docs/LEIS.md:118-119"},
-  {"n":189,"dia":"col592 2026-12-02","estado":"cadastro","jornadas":[["02 07:58","02 12:09","02 13:10","02 16:21"]],"trab":441.8,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-084/085: ambas as pontas distantes; app/docs/LEIS.md:118-119"},
-  {"n":190,"dia":"col592 2026-12-04","estado":"cadastro","jornadas":[["04 08:00","04 12:22","04 13:23","04 16:23"]],"trab":443.1,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-084/085: ambas as pontas distantes; app/docs/LEIS.md:118-119"},
-  {"n":191,"dia":"col592 2026-12-05","estado":"cadastro","jornadas":[["05 07:57","05 13:41","05 14:41","05 16:22"]],"trab":445.5,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-084/085: ambas as pontas distantes; app/docs/LEIS.md:118-119"},
-  {"n":192,"dia":"col592 2026-12-07","estado":"cadastro","jornadas":[["07 08:01","07 12:41","07 13:42","07 16:25"]],"trab":442.7,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-084/085: ambas as pontas distantes; app/docs/LEIS.md:118-119"},
-  {"n":193,"dia":"col592 2026-12-08","estado":"cadastro","jornadas":[["08 07:58","08 12:26","08 13:22","08 16:24"]],"trab":448.8,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-084/085: ambas as pontas distantes; app/docs/LEIS.md:118-119"},
-  {"n":194,"dia":"col592 2026-12-11","estado":"cadastro","jornadas":[["11 08:03","11 12:12","11 13:12","11 16:23"]],"trab":440.5,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-084/085: ambas as pontas distantes; app/docs/LEIS.md:118-119"},
-  {"n":195,"dia":"col592 2026-12-17","estado":"decidido","jornadas":[["17 12:00","17 15:02","17 16:02","18 00:02"]],"trab":501.8,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-097: entrada limitada pelo turno previsto, saída após meia-noite conta; app/docs/PROMPTS.md:2928; app/docs/CORTES.md:927"},
-  {"n":196,"dia":"col592 2026-12-21","estado":"decidido","jornadas":[["21 11:58","21 15:15","21 16:13","22 00:02"]],"trab":504.7,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-097: entrada limitada pelo turno previsto, saída após meia-noite conta; app/docs/PROMPTS.md:2928; app/docs/CORTES.md:927"},
-  {"n":197,"dia":"col598 2026-12-24","estado":"decidido","jornadas":[["24 14:29","24 18:01"]],"trab":211.2,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Entrada antecipada conta no turno que cruza; saída anterior à pausa; app/docs/CORTES.md:927"},
-  {"n":198,"dia":"col599 2026-10-04","estado":"cadastro","jornadas":[["04 11:28","04 17:00","04 18:01","04 23:30"]],"trab":660.8,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-084: ambas as pontas distantes, jornada real preservada; app/docs/LEIS.md:118"},
-  {"n":199,"dia":"col601 2026-12-22","estado":"decidido","jornadas":[["22 22:54","23 02:02","23 03:02","23 10:50"]],"trab":655.8,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-031/085: pausa deslocada efetiva, HE recusada; app/docs/LEIS.md:80,119; app/docs/CORTES.md:927"},
-  {"n":200,"dia":"col618 2026-10-30","estado":"decidido","jornadas":[["30 07:03","30 12:00","30 13:00","30 17:00"]],"trab":297.4,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-097: janela diurna até 13:00, pausa efetiva; app/docs/LEIS.md:117"},
-  {"n":201,"dia":"col627 2026-12-17","estado":"decidido","jornadas":[["17 18:56","18 02:00","18 03:00","18 06:56","18 07:06","18 13:03","18 14:03","18 19:00"]],"trab":1323.1,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Duas pausas válidas, interrupção curta integra trabalhado, HE recusada; app/ponto/turnos.py:478-482; app/docs/PROMPTS.md:2852"},
-  {"n":202,"dia":"col634 2026-12-19","estado":"em aberto","jornadas":[["19 20:05","19 21:00","20 03:05"]],"trab":360.0,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-031/088: retorno faltante, pausa pré-assinalada, HE recusada; app/docs/LEIS.md:79,122"},
-  {"n":203,"dia":"col638 2026-10-01","estado":"cadastro","jornadas":[["01 06:59","01 13:10","01 14:37","01 15:53"]],"trab":447.2,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-084: ambas as pontas distantes; app/docs/LEIS.md:118"},
-  {"n":204,"dia":"col638 2026-10-19","estado":"em aberto","jornadas":[["19 06:56","19 22:14"]],"trab":450.0,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-031/088/097: pausa ausente pré-assinalada, HE pendente; app/docs/LEIS.md:79,117,122"},
-  {"n":205,"dia":"col642 2026-12-15","estado":"em aberto","jornadas":[["15 06:29","15 13:06","15 15:57"]],"trab":465.6,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-031/088: retorno confirmado pelo marco, saída da pausa ausente; app/docs/LEIS.md:79,121-122"},
-  {"n":206,"dia":"col642 2026-12-16","estado":"em aberto","jornadas":[["16 06:33","16 15:52"]],"trab":460.6,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-031/088: pausa ausente pré-assinalada; app/docs/LEIS.md:79,122"},
-  {"n":207,"dia":"col642 2026-12-17","estado":"em aberto","jornadas":[["17 06:30","17 17:39"]],"trab":516.0,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-031/088/097: pausa ausente pré-assinalada, HE pendente; app/docs/LEIS.md:79,117,122"},
-  {"n":208,"dia":"col670 2026-11-22","estado":"em aberto","jornadas":[["22 12:38","22 13:30","22 20:02"]],"trab":420.0,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-031/088: retorno faltante, sobreposição da pausa prevista, HE recusada; app/docs/LEIS.md:79,122"},
-  {"n":209,"dia":"col707 2026-10-03","estado":"decidido","jornadas":[["03 10:00","03 12:02","03 13:03","03 22:07"]],"trab":666.8,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-085/093: folga trabalhada, jornada real, HE recusada; app/docs/LEIS.md:113,119"},
-  {"n":210,"dia":"col709 2026-11-13","estado":"em aberto","jornadas":[["13 07:10","13 17:03"]],"trab":517.0,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-031/088: pausa ausente pré-assinalada, HE recusada; app/docs/LEIS.md:79,122"},
-  {"n":211,"dia":"col712 2026-12-16","estado":"em aberto","jornadas":[["16 11:01","16 12:04","16 17:04"]],"trab":295.6,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-031/088: entrada faltante, retorno utilizável, déficit tolerado, HE recusada; app/docs/LEIS.md:80,122"},
-  {"n":212,"dia":"col735 2026-11-16","estado":"em aberto","jornadas":[["16 09:44","16 13:27","16 17:04"]],"trab":380.2,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-031/087/088: retorno faltante, marco confirma saída, pré-assinalação; app/docs/LEIS.md:79,121-122"},
-  {"n":213,"dia":"col751 2026-09-21","estado":"decidido","jornadas":[["21 07:58","21 12:00","21 12:58","21 17:01"]],"trab":485.1,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-031/093: intermitente sem marcos, pausa tolerada; app/docs/LEIS.md:80,113"},
-  {"n":214,"dia":"col769 2026-09-08","estado":"cadastro","jornadas":[["08 06:54","08 10:20","08 11:16","08 18:58"]],"trab":667.0,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-084: ambas as pontas distantes, déficit tolerado; app/docs/LEIS.md:80,118"},
-  {"n":215,"dia":"col769 2026-09-10","estado":"decidido","jornadas":[["10 07:10","10 10:14","10 11:13","10 19:03"]],"trab":484.9,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-097: entrada limitada a 10:00, pausa efetiva; app/docs/LEIS.md:117"},
-  {"n":216,"dia":"col769 2026-09-18","estado":"decidido","jornadas":[["18 07:02","18 10:12","18 11:06","18 19:05"]],"trab":491.3,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-097: entrada limitada a 10:00, déficit da pausa tolerado; app/docs/LEIS.md:80,117"},
-  {"n":217,"dia":"col787 2026-12-15","estado":"em aberto","jornadas":[["15 07:43","15 12:40","15 16:45"]],"trab":465.6,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-031/087/088: retorno faltante, pré-assinalação, saída pelo marco; app/docs/LEIS.md:79,121-122"},
-  {"n":218,"dia":"col788 2026-09-24","estado":"em aberto","jornadas":[],"trab":null,"paga":null,"disputada":"24 04:04","mudou":true,"motivo":"A1/L-088: saída disputada por entradas de 23 e 24; app/docs/LEIS.md:122"},
-  {"n":219,"dia":"col788 2026-09-25","estado":"em aberto","jornadas":[],"trab":null,"paga":null,"disputada":"25 05:26","mudou":true,"motivo":"A1/L-088: saída disputada entre entradas de 24 e 25; app/docs/LEIS.md:122"},
-  {"n":220,"dia":"col788 2026-09-28","estado":"cadastro","jornadas":[["28 07:00","28 12:46","28 13:43","28 15:00"]],"trab":422.4,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-084: ambas as pontas distantes, jornada real; app/docs/LEIS.md:118"},
-  {"n":221,"dia":"col788 2026-09-30","estado":"em aberto","jornadas":[],"trab":null,"paga":null,"disputada":"30 06:11","mudou":true,"motivo":"A1/L-088: saída disputada entre entradas de 29 e 30; app/docs/LEIS.md:122"},
-  {"n":222,"dia":"col788 2026-10-01","estado":"decidido","jornadas":[["01 03:48","01 04:46","01 06:00","01 22:58"]],"trab":1075.5,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-031/085: folga trabalhada, pausa válida; app/docs/LEIS.md:80,119"},
-  {"n":223,"dia":"col788 2026-10-02","estado":"decidido","jornadas":[["02 05:29","02 06:25","02 07:04","02 22:58"]],"trab":480.0,"paga":20.8,"disputada":null,"mudou":true,"motivo":"Teto antigo revogado; marco confirma saída, pausa curta indenizável; app/docs/CORTES.md:3058; app/docs/LEIS.md:80,117"},
-  {"n":224,"dia":"col788 2026-10-05","estado":"em aberto","jornadas":[],"trab":null,"paga":null,"disputada":"05 06:29","mudou":true,"motivo":"A1/L-088: saída disputada entre entradas de 04 e 05; app/docs/LEIS.md:122"},
-  {"n":225,"dia":"col788 2026-10-12","estado":"em aberto","jornadas":[],"trab":null,"paga":null,"disputada":"12 17:25","mudou":true,"motivo":"A1/L-088: marca pode fechar jornada anterior ou iniciar outra; app/docs/LEIS.md:121-122"},
-  {"n":226,"dia":"col788 2026-11-02","estado":"em aberto","jornadas":[],"trab":null,"paga":null,"disputada":"02 04:48","mudou":true,"motivo":"A1/L-088: saída disputada entre entradas consecutivas; app/docs/LEIS.md:122"},
-  {"n":227,"dia":"col788 2026-11-09","estado":"em aberto","jornadas":[],"trab":null,"paga":null,"disputada":"09 15:41","mudou":true,"motivo":"A1/L-088: possível fechamento anterior ou entrada seguinte, HE recusada; app/docs/LEIS.md:121-122"},
-  {"n":228,"dia":"col788 2026-12-19","estado":"decidido","jornadas":[["19 13:11","19 18:52","19 19:40","19 22:17"]],"trab":346.3,"paga":12.4,"disputada":null,"mudou":false,"motivo":"L-031/097: pausa efetiva deslocada, suprimido indenizado, janela diurna; app/docs/LEIS.md:80,117"},
-  {"n":229,"dia":"col788 2026-12-23","estado":"decidido","jornadas":[["23 13:27","23 19:19","23 20:07","23 22:24"]],"trab":351.4,"paga":11.2,"disputada":null,"mudou":true,"motivo":"L-031: pausa deslocada válida resolve caso antes tratado como cadastro, HE recusada; app/docs/CORTES.md:3058"},
-  {"n":230,"dia":"col789 2026-09-05","estado":"decidido","jornadas":[["05 07:30","05 14:44","05 15:44","05 15:51"]],"trab":412.1,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-097/115: entrada pelo marco, última marca fecha turno; app/docs/LEIS.md:117,158"},
-  {"n":231,"dia":"col789 2026-09-06","estado":"decidido","jornadas":[["06 07:59","06 15:16","06 16:17","06 19:22"]],"trab":439.3,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-097/115: janela diurna, pausa efetiva, saída posicional; app/docs/LEIS.md:117,158"},
-  {"n":232,"dia":"col789 2026-09-09","estado":"decidido","jornadas":[["09 07:30","09 14:54","09 15:54","09 16:00"]],"trab":420.8,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-097/132: janela do vínculo vigente no início da jornada; app/docs/LEIS.md:117,155"},
-  {"n":233,"dia":"col789 2026-12-07","estado":"decidido","jornadas":[["07 07:30","07 11:26","07 12:26","07 15:50"]],"trab":439.2,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-085/093: folga trabalhada, pausa efetiva; app/docs/LEIS.md:113,119"},
-  {"n":234,"dia":"col789 2026-12-18","estado":"decidido","jornadas":[["18 08:00","18 13:59","18 14:59","18 20:20"]],"trab":439.7,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-097: janela diurna das 10:00 às 18:20; app/docs/LEIS.md:117"},
-  {"n":235,"dia":"col814 2026-12-24","estado":"decidido","jornadas":[["24 11:58","24 15:55","24 16:53","24 18:13"]],"trab":315.8,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-031/097: janela diurna, déficit tolerado, HE recusada; app/docs/LEIS.md:80,117"},
-  {"n":236,"dia":"col820 2026-08-31","estado":"cadastro","jornadas":[["31 16:01","31 20:07","31 21:07","01 00:01"]],"trab":420.1,"paga":0.0,"disputada":null,"mudou":true,"motivo":"Vínculos sobrepostos; teto de 26h impede fechamento anterior pela saída de 01; app/docs/PROMPTS.md:2852"},
-  {"n":237,"dia":"col820 2026-09-01","estado":"cadastro","jornadas":[["01 16:19","01 18:38","01 19:39","02 00:19"]],"trab":420.0,"paga":0.0,"disputada":null,"mudou":true,"motivo":"Jornada real decidida, vigências conflitantes exigem cadastro; L-020/021/085, app/docs/LEIS.md:71-72,119"},
-  {"n":238,"dia":"col820 2026-09-06","estado":"cadastro","jornadas":[["06 16:19","06 18:44","06 19:46","07 00:09"]],"trab":408.2,"paga":0.0,"disputada":null,"mudou":true,"motivo":"Vigências sobrepostas tornam folga declarada incerta; L-021/085, app/docs/LEIS.md:72,119"},
-  {"n":239,"dia":"col820 2026-10-05","estado":"em aberto","jornadas":[["05 20:14","05 21:22"]],"trab":null,"paga":null,"disputada":"06 00:11","mudou":true,"motivo":"A1/L-088: saída possível ou entrada seguinte, HE recusada; app/docs/LEIS.md:121-122"},
-  {"n":240,"dia":"col820 2026-10-20","estado":"em aberto","jornadas":[["20 16:54","20 21:37"]],"trab":null,"paga":null,"disputada":"21 00:15","mudou":true,"motivo":"A1/L-088: além do cadastro conflitante, possível saída ou nova entrada; app/docs/LEIS.md:121-122"},
-  {"n":241,"dia":"col820 2026-10-28","estado":"cadastro","jornadas":[["28 19:06","28 23:28"]],"trab":173.7,"paga":0.0,"disputada":null,"mudou":true,"motivo":"Vigências simultâneas, jornada identificável pela célula, HE recusada; app/docs/LEIS.md:71-72,117"},
-  {"n":242,"dia":"col829 2026-11-21","estado":"cadastro","jornadas":[["21 06:57","21 12:57","21 14:28","21 16:01"]],"trab":453.1,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-084: ambas as pontas distantes, jornada real preservada; app/docs/LEIS.md:118"},
-  {"n":243,"dia":"col836 2026-11-06","estado":"decidido","jornadas":[["06 08:20","06 08:25","06 08:38","06 12:00","06 13:03","06 14:36"]],"trab":312.7,"paga":0.0,"disputada":null,"mudou":true,"motivo":"Interrupção de 13 minutos integra trabalhado pelo piso de 15; app/ponto/turnos.py:478-482"},
-  {"n":244,"dia":"col840 2026-09-19","estado":"decidido","jornadas":[["19 07:02","19 13:34","19 14:34","19 17:00"]],"trab":180.6,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-084/097: uma ponta distante, entrada limitada ao marco; app/docs/LEIS.md:117-118"},
-  {"n":245,"dia":"col841 2026-11-13","estado":"decidido","jornadas":[["13 18:52","14 05:02","14 06:53","14 07:05"]],"trab":621.8,"paga":0.0,"disputada":null,"mudou":true,"motivo":"L-031: pausa deslocada válida resolve cadastro anterior, HE recusada; app/docs/CORTES.md:3058"},
-  {"n":246,"dia":"col841 2026-11-19","estado":"decidido","jornadas":[["19 18:51","20 01:37","20 02:39","20 06:54"]],"trab":661.5,"paga":0.0,"disputada":null,"mudou":false,"motivo":"A2/L-087: marcos confirmam pausa invertida, HE recusada; app/docs/LEIS.md:121,158"},
-  {"n":247,"dia":"col843 2026-11-14","estado":"decidido","jornadas":[["14 18:59","15 03:00","15 04:00","15 07:00"]],"trab":660.1,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-085/097: pontas reais do turno noturno, HE recusada; app/docs/CORTES.md:927"},
-  {"n":248,"dia":"col849 2026-10-09","estado":"cadastro","jornadas":[["09 11:00","09 17:00","09 18:04","09 19:00"]],"trab":416.3,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-084: ambas as pontas distantes; app/docs/LEIS.md:118"},
-  {"n":249,"dia":"col849 2026-12-13","estado":"em aberto","jornadas":[["13 14:00","13 17:06","13 18:00","13 19:17"]],"trab":null,"pa
-
-[truncado em 20000 de 23349 caracteres]
-
-## 28/12 19:31 · sessao 60d1e446d6a5 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
-
-RESUMO: decidido 44 | em aberto 16 | sem lei 0 | cadastro 26 | mudaram 29 | proximo: juntar as partes | onde: app/docs/LEIS.md:119
-
-```json
-[
-{"n":259,"dia":"col868 2026-11-16","estado":"decidido","jornadas":[["16 19:16","17 03:39","17 04:35","17 06:49"]],"trab":636.8,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-031/085: pausa tolerada e cauda no dia inicial. app/docs/LEIS.md:80,119"},
-{"n":260,"dia":"col868 2026-11-18","estado":"decidido","jornadas":[["18 19:03","19 06:46"]],"trab":643.2,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-031/032: intervalo pré-assinalado, pontas reais. app/docs/LEIS.md:79-82"},
-{"n":261,"dia":"col868 2026-11-22","estado":"decidido","jornadas":[["22 18:58","23 06:49"]],"trab":650.8,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-031/097: pausa pré-assinalada, HE recusada preserva trabalhado noturno. app/docs/LEIS.md:79,117"},
-{"n":262,"dia":"col868 2026-11-24","estado":"decidido","jornadas":[["24 19:06","25 03:30","25 04:33","25 08:04"]],"trab":715.3,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-031/085: intervalo efetivo integral, cauda no dia inicial. app/docs/LEIS.md:80,119"},
-{"n":263,"dia":"col868 2026-11-26","estado":"decidido","jornadas":[["26 19:00","27 07:02"]],"trab":661.6,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-031/097: pré-assinalação, HE recusada preserva trabalhado noturno. app/docs/LEIS.md:79,117"},
-{"n":264,"dia":"col868 2026-11-28","estado":"decidido","jornadas":[["28 19:12","29 07:00"]],"trab":647.7,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-031/085: pontas fechadas com pausa pré-assinalada. app/docs/LEIS.md:79,119"},
-{"n":265,"dia":"col872 2026-09-14","estado":"decidido","jornadas":[["14 09:58","14 13:08","14 14:09","14 18:31"]],"trab":329.9,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-097: entrada computável ao marco diurno, pausa real. app/docs/LEIS.md:80,117"},
-{"n":266,"dia":"col876 2026-11-08","estado":"decidido","jornadas":[],"trab":0.0,"paga":0.0,"disputada":null,"mudou":true,"motivo":"Não aprovadas retratadas excluídas, vínculos absorvidos nunca vigentes. L-025/132 app/docs/LEIS.md:76,155 app/colaboradores/services/vinculo.py:275"},
-{"n":267,"dia":"col879 2026-09-26","estado":"em aberto","jornadas":[],"trab":null,"paga":null,"disputada":"27 07:07","mudou":true,"motivo":"A1/L-088: início indeterminado, três entradas possíveis e fechamento disputado. app/docs/LEIS.md:121-122"},
-{"n":268,"dia":"col879 2026-10-16","estado":"em aberto","jornadas":[["16 19:55","17 00:00","17 01:00","17 05:00"]],"trab":484.6,"paga":0.0,"disputada":null,"mudou":true,"motivo":"L-085/097: autorização do dia 17 não cobre 16. DP redecide 747 minutos. app/docs/CORTES.md:978"},
-{"n":269,"dia":"col898 2026-11-30","estado":"decidido","jornadas":[["30 18:33","30 19:29","01 00:31"]],"trab":298.2,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-031/033: saída fecha, retorno faltante, pausa pré-assinalada. app/docs/LEIS.md:79-83"},
-{"n":270,"dia":"col899 2026-09-26","estado":"cadastro","jornadas":[["26 11:00","26 12:59","26 14:01","26 21:00"]],"trab":537.7,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-084/115: ambas pontas distantes, última E fecha após pausa. app/docs/LEIS.md:118,158"},
-{"n":271,"dia":"col899 2026-11-15","estado":"decidido","jornadas":[["15 10:06","15 13:00","15 14:00","15 20:00"]],"trab":533.5,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-025/097: folga feriada trabalhada, não aprovada retratada anterior excluída. app/docs/LEIS.md:76,117"},
-{"n":272,"dia":"col907 2026-09-22","estado":"decidido","jornadas":[["22 18:57","23 01:30","23 02:39","23 07:01"]],"trab":655.8,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-031/097: pausa integral, HE recusada preserva pontas noturnas. app/docs/LEIS.md:80 app/docs/CORTES.md:927"},
-{"n":273,"dia":"col911 2026-09-08","estado":"decidido","jornadas":[["08 09:58","08 12:41","08 13:38","08 22:05"]],"trab":461.2,"paga":12.4,"disputada":null,"mudou":false,"motivo":"L-031/097: déficit 12,4, pontas diurnas limitadas. app/docs/LEIS.md:80,117"},
-{"n":274,"dia":"col911 2026-10-22","estado":"decidido","jornadas":[["22 06:56","22 14:00","22 19:20"]],"trab":500.0,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-031/087/097: retorno confirmado, E11 excedente, pausa pré-assinalada. app/docs/LEIS.md:79,117,121"},
-{"n":275,"dia":"col915 2026-10-11","estado":"em aberto","jornadas":[["11 08:48","11 16:34","11 17:22"]],"trab":null,"paga":11.2,"disputada":null,"mudou":false,"motivo":"L-088: última perna aberta, parcela fechada 114,1, pausa conhecida. app/docs/LEIS.md:80,122"},
-{"n":276,"dia":"col915 2026-10-12","estado":"decidido","jornadas":[["12 13:03","12 15:01","12 15:57","12 21:23"]],"trab":347.2,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-085/097: jornada independente, entrada computável 14:40. app/docs/LEIS.md:117,119"},
-{"n":277,"dia":"col915 2026-10-15","estado":"cadastro","jornadas":[["15 08:04","15 12:15","15 13:10","15 16:23"]],"trab":444.3,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-084: ambas pontas distantes, horas reais. app/docs/LEIS.md:118"},
-{"n":278,"dia":"col922 2026-10-12","estado":"em aberto","jornadas":[["12 23:10","13 04:27","13 07:03"]],"trab":null,"paga":null,"disputada":"13 23:07","mudou":true,"motivo":"A1/L-088: S23:07 pode fechar anterior ou iniciar seguinte. app/docs/LEIS.md:121-122"},
-{"n":279,"dia":"col922 2026-10-25","estado":"em aberto","jornadas":[["25 23:06","26 03:20","26 07:00"]],"trab":null,"paga":null,"disputada":"26 23:10","mudou":true,"motivo":"A1/L-088: S23:10 pode fechar anterior ou iniciar seguinte. app/docs/LEIS.md:121-122"},
-{"n":280,"dia":"col922 2026-11-04","estado":"decidido","jornadas":[["04 23:11","05 04:00","05 06:49"]],"trab":397.8,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-031/033/087: retorno reconhecido pelo marco, pausa pré-assinalada. app/docs/LEIS.md:79-83,121"},
-{"n":281,"dia":"col922 2026-11-07","estado":"decidido","jornadas":[["07 23:22","08 04:00","08 07:01"]],"trab":398.7,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-032: pausa incompleta pré-assinalada, HE recusada. app/docs/LEIS.md:79-82,117"},
-{"n":282,"dia":"col922 2026-11-10","estado":"decidido","jornadas":[["10 23:07","11 04:00","11 06:56"]],"trab":409.6,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-031/085: jornada noturna com pausa incompleta pré-assinalada. app/docs/LEIS.md:79,119"},
-{"n":283,"dia":"col922 2026-11-26","estado":"decidido","jornadas":[["26 23:03","27 04:00","27 07:06"]],"trab":422.7,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-031/097: pausa pré-assinalada, saída real conta apesar da HE recusada. app/docs/LEIS.md:79,117"},
-{"n":284,"dia":"col922 2026-12-18","estado":"em aberto","jornadas":[["18 23:51","19 05:16","19 06:16","19 09:23"]],"trab":null,"paga":null,"disputada":"18 09:24","mudou":true,"motivo":"A1/L-088: saída matinal disputa duas jornadas possíveis, noturno definido. app/docs/LEIS.md:119,122"},
-{"n":285,"dia":"col922 2026-12-19","estado":"decidido","jornadas":[],"trab":0.0,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-085: madrugada pertence à jornada iniciada dia 18. app/docs/LEIS.md:119"},
-{"n":286,"dia":"col922 2026-12-20","estado":"decidido","jornadas":[["20 23:36","21 06:05","21 07:05","21 09:21"]],"trab":525.2,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-031/085: pausa real tolerada, jornada única. app/docs/LEIS.md:80,119"},
-{"n":287,"dia":"col922 2026-12-23","estado":"decidido","jornadas":[["23 23:40","24 06:34","24 07:36","24 09:25"]],"trab":522.7,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-031/085: pausa cumprida, cauda pertence ao início. app/docs/LEIS.md:80,119"},
-{"n":288,"dia":"col922 2026-12-25","estado":"em aberto","jornadas":[["25 06:42","25 07:40","25 09:23"]],"trab":null,"paga":null,"disputada":"25 23:36","mudou":true,"motivo":"A1/L-088: saída proposta coincide com entrada de outro turno. app/docs/LEIS.md:121-122"},
-{"n":289,"dia":"col923 2026-09-18","estado":"decidido","jornadas":[["18 23:19","19 04:04","19 04:59","19 09:20"]],"trab":544.6,"paga":0.0,"disputada":null,"mudou":false,"motivo":"A2/L-087: marcos confirmam pausa invertida, L-115 fecha pela posição. app/docs/LEIS.md:121,158"},
-{"n":290,"dia":"col923 2026-12-16","estado":"cadastro","jornadas":[["16 19:34","17 00:00","17 01:03","17 06:42"]],"trab":605.0,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Marcos reais divergentes, L-085 e entrada noturna real. app/docs/LEIS.md:119 app/docs/CORTES.md:927"},
-{"n":291,"dia":"col923 2026-12-17","estado":"cadastro","jornadas":[["17 19:33","18 00:00","18 00:59","18 05:01"]],"trab":508.6,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Marcos reais divergentes, L-031/085, pausa tolerada. app/docs/LEIS.md:80,119 app/docs/CORTES.md:927"},
-{"n":292,"dia":"col923 2026-12-18","estado":"cadastro","jornadas":[["18 19:32","19 00:07","19 01:29","19 05:10"]],"trab":494.8,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Marcos reais divergentes, L-031/085, pausa efetiva. app/docs/LEIS.md:80,119 app/docs/CORTES.md:927"},
-{"n":293,"dia":"col923 2026-12-19","estado":"decidido","jornadas":[["19 19:25","20 01:15","20 02:14","20 05:07"]],"trab":523.7,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-031/085: pausa tolerada e entrada noturna real. app/docs/LEIS.md:80,119 app/docs/CORTES.md:927"},
-{"n":294,"dia":"col923 2026-12-24","estado":"decidido","jornadas":[["24 19:34","25 01:01","25 02:00","25 05:06"]],"trab":513.3,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-085: novo turno, pausa tolerada, entrada antecipada conta. app/docs/LEIS.md:80,119 app/docs/CORTES.md:927"},
-{"n":295,"dia":"col923 2026-12-26","estado":"decidido","jornadas":[["26 19:26","27 02:01","27 04:29","27 05:01"]],"trab":427.2,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-031/085: pausa real de 148,5 minutos, entrada noturna conta. app/docs/LEIS.md:80,119 app/docs/CORTES.md:927"},
-{"n":296,"dia":"col924 2026-09-03","estado":"cadastro","jornadas":[["03 13:01","03 15:56","03 16:57","03 21:24"]],"trab":441.8,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-020: células ausentes, tempo observável pelos pares. app/docs/LEIS.md:71,80,119"},
-{"n":297,"dia":"col924 2026-09-14","estado":"cadastro","jornadas":[],"trab":null,"paga":null,"disputada":null,"mudou":false,"motivo":"L-020/085: células ausentes, início da sequência atravessando a virada indeterminado. app/docs/LEIS.md:71,119"},
-{"n":298,"dia":"col924 2026-09-15","estado":"cadastro","jornadas":[["15 13:14","15 16:09","15 17:08","15 21:19"]],"trab":425.9,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-020: células ausentes, jornada real pelos pares. app/docs/LEIS.md:71,80,119"},
-{"n":299,"dia":"col924 2026-10-08","estado":"decidido","jornadas":[["08 12:01","08 15:20","08 16:20","08 22:20"]],"trab":399.9,"paga":0.0,"disputada":null,"mudou":true,"motivo":"L-097: entrada diurna computável às 14:40, contra 559 minutos anteriores. app/docs/LEIS.md:117"},
-{"n":300,"dia":"col926 2026-09-05","estado":"decidido","jornadas":[["05 11:01","05 12:06","05 12:59","05 20:01"]],"trab":488.1,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-031/085: folga trabalhada com pausa de 52 minutos tolerada. app/docs/LEIS.md:80,119"},
-{"n":301,"dia":"col926 2026-10-22","estado":"decidido","jornadas":[["22 08:01","22 12:02","22 14:01","22 18:06"]],"trab":307.3,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-097: entrada diurna computável às 11:00, pausa real. app/docs/LEIS.md:80,117"},
-{"n":302,"dia":"col926 2026-12-23","estado":"decidido","jornadas":[["23 07:59","23 12:00","23 13:01","23 17:03"]],"trab":302.8,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-097: entrada diurna computável às 11:00, pausa real. app/docs/LEIS.md:80,117"},
-{"n":303,"dia":"col934 2026-10-16","estado":"em aberto","jornadas":[["16 06:59","16 14:00","16 14:59"]],"trab":null,"paga":0.0,"disputada":null,"mudou":true,"motivo":"Total antigo era parcial, falta saída após retorno. L-088/031 app/docs/LEIS.md:122,80"},
-{"n":304,"dia":"col940 2026-12-21","estado":"em aberto","jornadas":[["21 12:00","21 13:00","21 14:54"]],"trab":null,"paga":0.0,"disputada":null,"mudou":true,"motivo":"114 minutos eram trecho parcial, falta entrada. L-088 app/docs/LEIS.md:122"},
-{"n":305,"dia":"col941 2026-10-01","estado":"cadastro","jornadas":[["01 07:42","01 14:09","01 15:11","01 17:00"]],"trab":494.7,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Marcos reais da pausa divergentes, pausa efetiva integral. L-031/085 app/docs/LEIS.md:80,119"},
-{"n":306,"dia":"col944 2026-09-27","estado":"cadastro","jornadas":[["27 06:57","27 12:31","27 13:31","27 15:10"]],"trab":433.5,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Ambas pontas distantes, horas reais preservadas. L-084 app/docs/LEIS.md:118"},
-{"n":307,"dia":"col944 2026-10-25","estado":"cadastro","jornadas":[["25 06:50","25 12:02","25 13:01","25 15:03"]],"trab":433.4,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Ambas pontas distantes, HE recusada não altera jornada real incompatível. L-084 app/docs/LEIS.md:118"},
-{"n":308,"dia":"col944 2026-10-27","estado":"cadastro","jornadas":[["27 07:11","27 12:54","27 13:54","27 15:21"]],"trab":430.1,"paga":0.0,"disputada":null,"mudou":true,"motivo":"Vão separa jornadas, ambas pontas distantes. app/docs/PROMPTS.md:2852 L-084 app/docs/LEIS.md:118"},
-{"n":309,"dia":"col945 2026-10-22","estado":"decidido","jornadas":[["22 08:13","22 16:18"]],"trab":424.5,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Marcos confirmam saída invertida, pausa pré-assinalada. L-087/032 app/docs/LEIS.md:121,82"},
-{"n":310,"dia":"col946 2026-10-06","estado":"cadastro","jornadas":[["06 12:57","06 17:36","06 18:47","06 21:23"]],"trab":435.3,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Marcos reais da pausa divergentes, duração batida cumprida. L-031/085 app/docs/LEIS.md:80,119"},
-{"n":311,"dia":"col947 2026-12-05","estado":"decidido","jornadas":[["05 08:00","05 12:00","05 19:01"]],"trab":601.6,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Marco confirma saída invertida, retorno faltante, pausa pré-assinalada. L-087/032/033 app/docs/LEIS.md:121,82,83"},
-{"n":312,"dia":"col949 2026-11-03","estado":"em aberto","jornadas":[["03 13:13","03 14:09","03 18:01"]],"trab":null,"paga":null,"disputada":"03 14:09","mudou":true,"motivo":"Vínculo anterior absorvido, entrada e papéis incertos. app/colaboradores/services/vinculo.py:275-284 L-088 app/docs/LEIS.md:122"},
-{"n":313,"dia":"col962 2026-09-27","estado":"cadastro","jornadas":[["27 07:18","27 12:50","27 13:51","27 15:23"]],"trab":423.7,"paga":0.0,"disputada":null,"mudou":true,"motivo":"Vão separa jornadas, ambas pontas distantes. app/docs/PROMPTS.md:2852 L-084 app/docs/LEIS.md:118"},
-{"n":314,"dia":"col962 2026-11-22","estado":"cadastro","jornadas":[["22 07:53","22 13:01","22 14:00","22 15:28"]],"trab":395.0,"paga":0.0,"disputada":null,"mudou":true,"motivo":"Vão separa jornadas, ambas pontas distantes. app/docs/PROMPTS.md:2852 L-084 app/docs/LEIS.md:118"},
-{"n":315,"dia":"col962 2026-12-06","estado":"cadastro","jornadas":[["06 07:55","06 13:04","06 14:06","06 15:20"]],"trab":382.8,"paga":0.0,"disputada":null,"mudou":true,"motivo":"Vão separa jornadas, ambas pontas distantes. app/docs/PROMPTS.md:2852 L-084 app/docs/LEIS.md:118"},
-{"n":316,"dia":"col967 2026-10-01","estado":"decidido","jornadas":[["01 11:59","01 15:29","01 16:28","01 20:36"]],"trab":298.3,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Jornada diurna, entrada computável pelo marco, pausa tolerada. L-097/031 app/docs/LEIS.md:117,80"},
-{"n":317,"dia":"col967 2026-10-07","estado":"decidido","jornadas":[["07 12:00","07 15:44","07 16:48","07 20:30"]],"trab":286.4,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Jornada diurna, entrada computável pelo marco, pausa integral. L-097/031 app/docs/LEIS.md:117,80"},
-{"n":318,"dia":"col968 2026-12-20","estado":"decidido","jornadas":[["20 06:58","20 13:00","20 14:00","20 19:00"]],"trab":660.3,"paga":0.0,"disputada":null,"mudou":true,"motivo":"HE recusada, entrada diurna computável às 07:00, pausa efetiva. L-097 app/docs/LEIS.md:117"},
-{"n":319,"dia":"col975 2026-11-01","estado":"decidido","jornadas":[["01 06:14","01 12:12","01 13:15","01 18:01"]],"trab":644.5,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Intermitente sem marcos, jornada real e pausa integral. L-085/031 app/docs/LEIS.md:119,80"},
-{"n":320,"dia":"col986 2026-12-18","estado":"decidido","jornadas":[["18 13:59","18 15:01","18 23:00"]],"trab":420.5,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Pausa pré-assinalada, saída diurna computável até marco, HE pendente. app/docs/LEIS.md:82,117 app/docs/CORTES.md:927"},
-{"n":321,"dia":"col988 2026-10-15","estado":"em aberto","jornadas":[["15 03:00","15 11:09","15 12:00"]],"trab":null,"paga":null,"disputada":"15 12:00","mudou":true,"motivo":"A1: fechamento e papel das saídas sem confirmação. L-087/088 app/docs/LEIS.md:121,122"},
-{"n":322,"dia":"col988 2026-10-16","estado":"em aberto","jornadas":[["16 15:38","16 19:06","16 20:03","16 23:51"]],"trab":null,"paga":null,"disputada":"17 12:00","mudou":true,"motivo":"A1/A2: saída disputada e possível pausa invertida sem confirmação. L-087/088 app/docs/LEIS.md:121,122"},
-{"n":323,"dia":"col988 2026-10-17","estado":"em aberto","jornadas":[["17 15:39","17 18:55","17 19:52"]],"trab":null,"paga":0.0,"disputada":"17 22:48","mudou":true,"motivo":"A1: última E pode fechar jornada ou iniciar outra, fechamento seguinte possível. L-088 app/docs/LEIS.md:122"},
-{"n":324,"dia":"col988 2026-10-25","estado":"decidido","jornadas":[["25 08:54","25 15:14","25 16:15","25 18:46"]],"trab":529.8,"paga":0.0,"disputada":null,"mudou":true,"motivo":"HE autorizada, segundos reais dão 529,8 minutos, antes 531. L-097/031 app/docs/LEIS.md:117,80"},
-{"n":325,"dia":"col988 2026-10-29","estado":"em aberto","jornadas":[["29 13:25","29 18:01","29 18:45"]],"trab":null,"paga":16.1,"disputada":"29 22:46","mudou":true,"motivo":"A1: última E disputada, pode iniciar jornada fechada no dia seguinte. HE pendente. app/docs/LEIS.md:80,122"},
-{"n":326,"dia":"col988 2026-11-09","estado":"cadastro","jornadas":[["09 08:40","09 12:18","09 13:22","09 18:40"]],"trab":535.8,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-084: ambas pontas distantes, jornada real e HE autorizada. app/docs/LEIS.md:118"},
-{"n":327,"dia":"col988 2026-11-13","estado":"cadastro","jornadas":[["13 09:02","13 14:20","13 15:07","13 18:52"]],"trab":543.1,"paga":13.5,"disputada":null,"mudou":false,"motivo":"L-084/031: ambas pontas distantes, déficit integral indenizável, HE autorizada. app/docs/LEIS.md:80,118"},
-{"n":328,"dia":"col988 2026-11-21","estado":"cadastro","jornadas":[["21 07:46","21 11:03","21 11:58","21 18:59"]],"trab":618.4,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-084/031: ambas pontas distantes, pausa tolerada, HE autorizada. app/docs/LEIS.md:80,118"},
-{"n":329,"dia":"col988 2026-11-24","estado":"cadastro","jornadas":[["24 08:50","24 14:03","24 15:00","24 18:54"]],"trab":548.0,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-084/031: ambas pontas distantes, pausa tolerada. app/docs/LEIS.md:80,118"},
-{"n":330,"dia":"col988 2026-11-26","estado":"cadastro","jornadas":[["26 09:28","26 14:02","26 15:04","26 16:53"]],"trab":383.8,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-084/085: escala incompatível com jornada diurna real. app/docs/LEIS.md:118,119"},
-{"n":331,"dia":"col988 2026-12-17","estado":"decidido","jornadas":[["17 13:31","17 16:00","17 16:59","17 22:47"]],"trab":497.2,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-085/031: folga trabalhada após troca de vínculo, pausa tolerada. app/docs/LEIS.md:80,119,155"},
-{"n":332,"dia":"col988 2026-12-23","estado":"decidido","jornadas":[["23 17:46","23 23:15","24 00:09","24 05:58"]],"trab":678.5,"paga":0.0,"disputada":null,"mudou":true,"motivo":"Teto provisório virou aviso, folga trabalhada reúne ambas pernas. app/docs/CORTES.md:922,
-
-[truncado em 20000 de 23977 caracteres]
-
-## 28/12 19:31 · sessao 838b7a01e7f0 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
-
-RESUMO: decidido 49 | em aberto 22 | sem lei 1 | cadastro 14 | mudaram 20 | proximo: juntar as partes | onde: app/docs/LEIS.md:119
-
-```json
-[
-  {"n":1,"dia":"col060 2026-11-02","estado":"cadastro","jornadas":[["02 10:05","02 15:20","02 16:20","02 22:01"]],"trab":655.9,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-084: ambas pontas distantes; dois períodos trabalhados. app/docs/LEIS.md:118"},
-  {"n":2,"dia":"col080 2026-09-27","estado":"decidido","jornadas":[["27 18:53","28 06:54"]],"trab":720.9,"paga":60.0,"disputada":null,"mudou":false,"motivo":"L-031: pausa indenizável ausente; pontas reais. app/docs/LEIS.md:79; app/docs/CORTES.md:927"},
-  {"n":3,"dia":"col081 2026-11-24","estado":"decidido","jornadas":[["24 15:57","24 18:33","24 19:34","24 23:59"]],"trab":420.6,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Entrada antecipada integra turno que cruza meia-noite. app/docs/CORTES.md:927"},
-  {"n":4,"dia":"col082 2026-10-12","estado":"cadastro","jornadas":[["12 06:58","12 13:30","12 14:30","12 15:51"]],"trab":472.6,"paga":0.0,"disputada":null,"mudou":true,"motivo":"L-084: ambas pontas distantes exigem classificação cadastro. app/docs/LEIS.md:118"},
-  {"n":5,"dia":"col082 2026-10-14","estado":"cadastro","jornadas":[["14 07:06","14 13:37","14 15:01","14 16:00"]],"trab":450.8,"paga":0.0,"disputada":null,"mudou":true,"motivo":"L-084: ambas pontas distantes exigem classificação cadastro. app/docs/LEIS.md:118"},
-  {"n":6,"dia":"col082 2026-10-27","estado":"cadastro","jornadas":[["27 06:56","27 13:03","27 14:31","27 15:50"]],"trab":446.5,"paga":0.0,"disputada":null,"mudou":true,"motivo":"L-084: ambas pontas distantes exigem classificação cadastro. app/docs/LEIS.md:118"},
-  {"n":7,"dia":"col087 2026-09-27","estado":"decidido","jornadas":[["27 10:16","27 14:01","27 15:00","27 18:23"]],"trab":423.8,"paga":10.7,"disputada":null,"mudou":false,"motivo":"L-031/L-097: saída limitada ao marco; supressão superior a dez minutos. app/docs/LEIS.md:80,117"},
-  {"n":8,"dia":"col087 2026-10-19","estado":"decidido","jornadas":[["19 13:00","19 15:00","19 15:59","19 21:11"]],"trab":372.9,"paga":11.6,"disputada":null,"mudou":false,"motivo":"L-097: entrada computável às 14h; pausa suprimida indenizável. app/docs/LEIS.md:80,117"},
-  {"n":9,"dia":"col087 2026-10-25","estado":"decidido","jornadas":[["25 10:23","25 13:56","25 14:57","25 18:16"]],"trab":410.7,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-031: supressão dentro da tolerância; conta pelos segundos fornecidos. app/docs/LEIS.md:80"},
-  {"n":10,"dia":"col087 2026-10-28","estado":"decidido","jornadas":[["28 12:48","28 15:05","28 16:04","28 21:10"]],"trab":371.1,"paga":10.9,"disputada":null,"mudou":false,"motivo":"L-097: entrada computável às 14h; supressão indenizável. app/docs/LEIS.md:80,117"},
-  {"n":11,"dia":"col087 2026-11-20","estado":"decidido","jornadas":[["20 10:56","20 15:04","20 16:01","20 19:27"]],"trab":454.8,"paga":13.2,"disputada":null,"mudou":false,"motivo":"L-097: feriado trabalhado; L-031 indeniza déficit da pausa. app/docs/LEIS.md:80,117"},
-  {"n":12,"dia":"col087 2026-12-11","estado":"decidido","jornadas":[["11 10:55","11 14:03","11 15:01","11 19:22"]],"trab":265.1,"paga":12.6,"disputada":null,"mudou":false,"motivo":"L-097 limita entrada ao marco; L-031 indeniza supressão. app/docs/LEIS.md:80,117"},
-  {"n":13,"dia":"col087 2026-12-18","estado":"decidido","jornadas":[["18 10:57","18 15:04","18 16:04","18 19:27"]],"trab":449.9,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-093: folga trabalhada; pausa dentro da tolerância. app/docs/LEIS.md:80,113"},
-  {"n":14,"dia":"col087 2026-12-26","estado":"decidido","jornadas":[["26 10:57","26 15:02","26 16:00","26 20:46"]],"trab":347.9,"paga":11.8,"disputada":null,"mudou":false,"motivo":"L-097 limita entrada às 14h; L-031 indeniza supressão. app/docs/LEIS.md:80,117"},
-  {"n":15,"dia":"col1010 2026-11-05","estado":"decidido","jornadas":[["05 17:58","06 00:42","06 01:43","06 06:26"]],"trab":687.2,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-025 exclui retratada não aprovada; L-085 atribui madrugada anterior à véspera. app/docs/LEIS.md:76,119"},
-  {"n":16,"dia":"col1026 2026-11-11","estado":"decidido","jornadas":[["11 14:47","11 18:00","11 19:00","11 22:50"]],"trab":422.3,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-093: folga trabalhada com pausa praticamente integral. app/docs/LEIS.md:80,113"},
-  {"n":17,"dia":"col1051 2026-12-09","estado":"em aberto","jornadas":[["09 11:52","09 13:12","09 17:05"]],"trab":233.5,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-088: entrada esquecida; somente período após retorno comprovado. app/docs/LEIS.md:122,652"},
-  {"n":18,"dia":"col1052 2026-11-27","estado":"em aberto","jornadas":[["27 21:00"]],"trab":null,"paga":null,"disputada":"28 05:03","mudou":true,"motivo":"A1/L-088: saída pode fechar duas entradas; folga sem marcos. app/docs/LEIS.md:122"},
-  {"n":19,"dia":"col1066 2026-12-19","estado":"decidido","jornadas":[["19 17:57","19 20:39"]],"trab":162.1,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Separador de plantão de oito horas; jornada curta sem pausa. app/docs/PROMPTS.md:2852; app/docs/CORTES.md:920"},
-  {"n":20,"dia":"col1069 2026-12-08","estado":"cadastro","jornadas":[["08 18:04","08 23:54","09 01:05","09 05:58"]],"trab":642.4,"paga":0.0,"disputada":null,"mudou":true,"motivo":"L-084: marcos deslocados; separador de plantão mantém retorno na jornada. app/docs/LEIS.md:118; app/docs/PROMPTS.md:2852"},
-  {"n":21,"dia":"col1069 2026-12-09","estado":"cadastro","jornadas":[],"trab":0.0,"paga":0.0,"disputada":null,"mudou":true,"motivo":"L-085: retorno pertence ao plantão anterior; cadastro daquele plantão divergente. app/docs/LEIS.md:118,119"},
-  {"n":22,"dia":"col1069 2026-12-21","estado":"decidido","jornadas":[["21 12:20","21 19:50","21 20:59","21 23:55"]],"trab":625.3,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-093: folga trabalhada; pausa integral. app/docs/LEIS.md:80,113"},
-  {"n":23,"dia":"col107 2026-10-06","estado":"cadastro","jornadas":[["06 06:59","06 12:57","06 14:29","06 15:52"]],"trab":440.2,"paga":0.0,"disputada":null,"mudou":true,"motivo":"L-084: ambas pontas distantes exigem classificação cadastro. app/docs/LEIS.md:118"},
-  {"n":24,"dia":"col1074 2026-12-09","estado":"em aberto","jornadas":[["09 09:46","09 14:40","09 19:00"]],"trab":300.2,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-032/L-088: pausa pré-assinalada de 70 minutos; retorno faltante. app/docs/LEIS.md:82,122"},
-  {"n":25,"dia":"col1100 2026-12-24","estado":"decidido","jornadas":[["24 09:24","24 14:01","24 15:01","24 17:07"]],"trab":402.6,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-115: última marca encerra jornada após pausa fechada. app/docs/LEIS.md:158"},
-  {"n":26,"dia":"col1102 2026-12-18","estado":"cadastro","jornadas":[["18 10:35","18 10:41"],["18 18:56","19 00:00","19 01:00","19 06:55"]],"trab":664.0,"paga":0.0,"disputada":null,"mudou":true,"motivo":"Separador de oito horas; par curto preservado; marcos divergentes. app/docs/PROMPTS.md:2852; app/docs/LEIS.md:78,118"},
-  {"n":27,"dia":"col1102 2026-12-19","estado":"cadastro","jornadas":[],"trab":0.0,"paga":0.0,"disputada":null,"mudou":true,"motivo":"L-085: retorno pertence ao plantão anterior apesar dos marcos divergentes. app/docs/LEIS.md:118,119"},
-  {"n":28,"dia":"col1102 2026-12-20","estado":"cadastro","jornadas":[["20 18:57","21 01:01","21 02:01","21 06:51"]],"trab":654.7,"paga":0.0,"disputada":null,"mudou":true,"motivo":"L-084: marcos divergentes; pausa permanece na jornada iniciada dia 20. app/docs/LEIS.md:118,119"},
-  {"n":29,"dia":"col1102 2026-12-22","estado":"cadastro","jornadas":[["22 18:55","23 00:00","23 01:01","23 06:50"]],"trab":653.8,"paga":0.0,"disputada":null,"mudou":true,"motivo":"L-084: marcos divergentes; pausa permanece na jornada iniciada dia 22. app/docs/LEIS.md:118,119"},
-  {"n":30,"dia":"col1102 2026-12-26","estado":"cadastro","jornadas":[["26 18:52","27 00:01","27 01:00","27 06:55"]],"trab":665.3,"paga":0.0,"disputada":null,"mudou":true,"motivo":"L-084: ambas pontas distantes; duração de pausa cadastrada zero. app/docs/LEIS.md:80,118"},
-  {"n":31,"dia":"col1105 2026-12-18","estado":"em aberto","jornadas":[["18 17:57"]],"trab":null,"paga":null,"disputada":null,"mudou":false,"motivo":"L-085/L-088: madrugada anterior pertence à véspera; saída faltante. app/docs/LEIS.md:119,122"},
-  {"n":32,"dia":"col1105 2026-12-23","estado":"decidido","jornadas":[["23 17:54","24 02:06","24 03:04","24 06:03"]],"trab":672.3,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Entrada antecipada computável; supressão tolerada. app/docs/CORTES.md:927; app/docs/LEIS.md:80"},
-  {"n":33,"dia":"col1105 2026-12-25","estado":"decidido","jornadas":[["25 17:54","26 01:54","26 03:03","26 06:04"]],"trab":660.3,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-085: jornada noturna integral com pausa cumprida. app/docs/LEIS.md:119; app/docs/CORTES.md:927"},
-  {"n":34,"dia":"col1109 2026-12-21","estado":"decidido","jornadas":[],"trab":0.0,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-085: marcas matinais pertencem à jornada anterior; papel da pausa anterior em aberto. app/docs/LEIS.md:119,121"},
-  {"n":35,"dia":"col114 2026-11-04","estado":"decidido","jornadas":[["04 12:50","04 17:00","04 18:00","04 21:11"]],"trab":268.4,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-097: saída computável até 18:20; pausa real. app/docs/LEIS.md:82,117"},
-  {"n":36,"dia":"col118 2026-12-09","estado":"em aberto","jornadas":[["09 12:01","09 14:40","09 18:27"]],"trab":226.4,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-088: entrada faltante; período fechado após retorno comprovado. app/docs/LEIS.md:122,652"},
-  {"n":37,"dia":"col121 2026-11-03","estado":"em aberto","jornadas":[["03 18:58","04 00:52","04 01:55"]],"trab":354.0,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-088: última saída faltante; primeiro período comprovado. app/docs/LEIS.md:122"},
-  {"n":38,"dia":"col125 2026-11-05","estado":"decidido","jornadas":[["05 18:58","06 06:58"]],"trab":719.7,"paga":60.0,"disputada":null,"mudou":false,"motivo":"L-031: pausa indenizável ausente; entrada real. app/docs/LEIS.md:79; app/docs/CORTES.md:927"},
-  {"n":39,"dia":"col129 2026-09-07","estado":"decidido","jornadas":[["07 17:30","08 06:30"]],"trab":779.5,"paga":60.0,"disputada":null,"mudou":false,"motivo":"L-085/L-031: jornada única noturna; pausa indenizável ausente. app/docs/LEIS.md:79,119"},
-  {"n":40,"dia":"col129 2026-10-11","estado":"decidido","jornadas":[["11 17:31","12 06:31"]],"trab":780.1,"paga":60.0,"disputada":null,"mudou":false,"motivo":"TETO-VIRA-AVISO: jornada única; pausa indenizável ausente. app/docs/CORTES.md:922; app/docs/LEIS.md:79"},
-  {"n":41,"dia":"col129 2026-10-25","estado":"decidido","jornadas":[["25 17:30","26 06:30"]],"trab":780.3,"paga":60.0,"disputada":null,"mudou":false,"motivo":"TETO-VIRA-AVISO: jornada única; pausa indenizável ausente. app/docs/CORTES.md:922; app/docs/LEIS.md:79"},
-  {"n":42,"dia":"col129 2026-11-01","estado":"decidido","jornadas":[["01 17:30","02 06:30"]],"trab":780.0,"paga":60.0,"disputada":null,"mudou":false,"motivo":"TETO-VIRA-AVISO: jornada única; pausa indenizável ausente. app/docs/CORTES.md:922; app/docs/LEIS.md:79"},
-  {"n":43,"dia":"col129 2026-11-02","estado":"decidido","jornadas":[["02 17:31","03 06:30"]],"trab":779.0,"paga":60.0,"disputada":null,"mudou":false,"motivo":"TETO-VIRA-AVISO: jornada única; pausa indenizável ausente. app/docs/CORTES.md:922; app/docs/LEIS.md:79"},
-  {"n":44,"dia":"col129 2026-11-08","estado":"decidido","jornadas":[["08 17:30","09 06:30"]],"trab":780.3,"paga":60.0,"disputada":null,"mudou":false,"motivo":"TETO-VIRA-AVISO: jornada única; pausa indenizável ausente. app/docs/CORTES.md:922; app/docs/LEIS.md:79"},
-  {"n":45,"dia":"col129 2026-11-15","estado":"decidido","jornadas":[["15 17:30","16 06:30"]],"trab":780.0,"paga":60.0,"disputada":null,"mudou":false,"motivo":"TETO-VIRA-AVISO: jornada única; pausa indenizável ausente. app/docs/CORTES.md:922; app/docs/LEIS.md:79"},
-  {"n":46,"dia":"col129 2026-11-29","estado":"decidido","jornadas":[["29 17:32","30 06:32"]],"trab":780.0,"paga":60.0,"disputada":null,"mudou":false,"motivo":"TETO-VIRA-AVISO: jornada única; pausa indenizável ausente. app/docs/CORTES.md:922; app/docs/LEIS.md:79"},
-  {"n":47,"dia":"col130 2026-10-29","estado":"em aberto","jornadas":[["29 18:56","30 00:33","30 01:31","30 07:06"]],"trab":null,"paga":null,"disputada":"30 00:33","mudou":true,"motivo":"A2/L-087: pausa invertida fora do envelope dos marcos; ata [nao verificado]. app/docs/LEIS.md:121,158"},
-  {"n":48,"dia":"col130 2026-11-18","estado":"em aberto","jornadas":[["18 18:55","19 00:30","19 07:04"]],"trab":669.0,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-032/L-088: retorno faltante; desconto pré-assinalado de 60 minutos. app/docs/LEIS.md:82,122"},
-  {"n":49,"dia":"col130 2026-12-16","estado":"em aberto","jornadas":[["16 18:57","17 01:05","17 07:03"]],"trab":665.9,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-032/L-088: retorno faltante; desconto pré-assinalado de 60 minutos. app/docs/LEIS.md:82,122"},
-  {"n":50,"dia":"col152 2026-12-27","estado":"decidido","jornadas":[["27 07:26","27 13:02","27 14:00","27 16:25"]],"trab":480.7,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-093: folga trabalhada; pausa dentro da tolerância. app/docs/LEIS.md:80,113"},
-  {"n":51,"dia":"col155 2026-10-04","estado":"decidido","jornadas":[["04 17:29","05 06:31"]],"trab":782.3,"paga":60.0,"disputada":null,"mudou":false,"motivo":"TETO-VIRA-AVISO: jornada única; pausa indenizável ausente. app/docs/CORTES.md:922; app/docs/LEIS.md:79"},
-  {"n":52,"dia":"col155 2026-10-18","estado":"decidido","jornadas":[["18 17:29","19 06:33"]],"trab":784.0,"paga":60.0,"disputada":null,"mudou":false,"motivo":"TETO-VIRA-AVISO: jornada única; pausa indenizável ausente. app/docs/CORTES.md:922; app/docs/LEIS.md:79"},
-  {"n":53,"dia":"col155 2026-10-25","estado":"decidido","jornadas":[["25 17:28","26 06:29"]],"trab":781.0,"paga":60.0,"disputada":null,"mudou":false,"motivo":"TETO-VIRA-AVISO: jornada única; pausa indenizável ausente. app/docs/CORTES.md:922; app/docs/LEIS.md:79"},
-  {"n":54,"dia":"col155 2026-11-01","estado":"decidido","jornadas":[["01 17:29","02 06:31"]],"trab":781.7,"paga":60.0,"disputada":null,"mudou":false,"motivo":"TETO-VIRA-AVISO: jornada única; pausa indenizável ausente. app/docs/CORTES.md:922; app/docs/LEIS.md:79"},
-  {"n":55,"dia":"col155 2026-11-15","estado":"decidido","jornadas":[["15 17:29","16 06:32"]],"trab":782.8,"paga":60.0,"disputada":null,"mudou":false,"motivo":"TETO-VIRA-AVISO: jornada única; pausa indenizável ausente. app/docs/CORTES.md:922; app/docs/LEIS.md:79"},
-  {"n":56,"dia":"col155 2026-11-22","estado":"decidido","jornadas":[["22 17:30","23 06:28"]],"trab":778.8,"paga":60.0,"disputada":null,"mudou":false,"motivo":"TETO-VIRA-AVISO: jornada única; pausa indenizável ausente. app/docs/CORTES.md:922; app/docs/LEIS.md:79"},
-  {"n":57,"dia":"col155 2026-11-29","estado":"decidido","jornadas":[["29 17:28","30 06:29"]],"trab":780.1,"paga":60.0,"disputada":null,"mudou":false,"motivo":"TETO-VIRA-AVISO: jornada única; pausa indenizável ausente. app/docs/CORTES.md:922; app/docs/LEIS.md:79"},
-  {"n":58,"dia":"col173 2026-11-02","estado":"em aberto","jornadas":[["02 18:49","03 06:51"]],"trab":662.2,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Marca indenizável sem trilha conforme leitura fornecida; pausa descontada, pergunta aberta. app/docs/CORTES.md:984"},
-  {"n":59,"dia":"col174 2026-10-24","estado":"em aberto","jornadas":[["25 02:32","25 03:31","25 04:57"]],"trab":null,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-088: entrada esquecida; limpeza pelo DP [nao verificado]. app/docs/LEIS.md:122,652"},
-  {"n":60,"dia":"col174 2026-10-25","estado":"em aberto","jornadas":[["26 02:27"]],"trab":0.0,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-085/L-088: entrada atribuída ao plantão, sem par fechado. app/docs/LEIS.md:119,122"},
-  {"n":61,"dia":"col174 2026-10-26","estado":"em aberto","jornadas":[["27 02:39","27 03:40","27 05:01"]],"trab":null,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-088: entrada esquecida; limpeza pelo DP [nao verificado]. app/docs/LEIS.md:122,652"},
-  {"n":62,"dia":"col174 2026-11-01","estado":"em aberto","jornadas":[["02 02:47","02 03:47","02 05:09"]],"trab":null,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-088: entrada esquecida; limpeza pelo DP [nao verificado]. app/docs/LEIS.md:122,652"},
-  {"n":63,"dia":"col174 2026-11-11","estado":"decidido","jornadas":[["11 18:59","12 02:50","12 03:50","12 07:01"]],"trab":661.7,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-085: pontas reais do turno noturno; pausa integral. app/docs/LEIS.md:119; app/docs/CORTES.md:927"},
-  {"n":64,"dia":"col174 2026-11-14","estado":"decidido","jornadas":[["14 18:31","15 04:30","15 05:30","15 06:33"]],"trab":661.3,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-085/L-115: pausa fechada e saída na madrugada seguinte. app/docs/LEIS.md:119,158"},
-  {"n":65,"dia":"col189 2026-10-20","estado":"decidido","jornadas":[["20 18:07","20 23:59","21 02:03","21 06:04"]],"trab":592.3,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-031/L-085: pausa superior à devida; entrada real noturna. app/docs/LEIS.md:80,119; app/docs/CORTES.md:927"},
-  {"n":66,"dia":"col202 2026-11-26","estado":"decidido","jornadas":[["26 07:00","26 12:25","26 12:37","26 16:01"]],"trab":528.0,"paga":48.7,"disputada":null,"mudou":true,"motivo":"L-097: HE recusada limita saída diurna às 16h; L-031 indeniza supressão. app/docs/LEIS.md:80,117"},
-  {"n":67,"dia":"col217 2026-09-29","estado":"decidido","jornadas":[["29 21:56","30 01:55","30 02:02","30 05:58"]],"trab":475.0,"paga":53.0,"disputada":null,"mudou":false,"motivo":"L-031/L-085: pausa de sete minutos; supressão integral indenizada. app/docs/LEIS.md:80,119"},
-  {"n":68,"dia":"col219 2026-11-13","estado":"decidido","jornadas":[["13 19:07","14 02:00","14 04:11","14 05:11","14 07:03","14 07:04"]],"trab":473.4,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-087: marcos confirmam primeira pausa; demais marcas formam períodos fechados. app/docs/LEIS.md:121,158"},
-  {"n":69,"dia":"col220 2026-11-10","estado":"em aberto","jornadas":[["10 21:54","11 03:35","11 04:31","11 06:00"]],"trab":null,"paga":null,"disputada":"11 04:31","mudou":true,"motivo":"A2/L-087: retorno invertido fora do envelope; ata [nao verificado]. app/docs/LEIS.md:121,158"},
-  {"n":70,"dia":"col220 2026-11-12","estado":"em aberto","jornadas":[["12 21:59","13 04:01","13 05:00","13 06:00"]],"trab":null,"paga":null,"disputada":"13 05:00","mudou":true,"motivo":"A2/L-087: retorno invertido fora do envelope; ata [nao verificado]. app/docs/LEIS.md:121,158"},
-  {"n":71,"dia":"col220 2026-12-19","estado":"em aberto","jornadas":[["19 21:30","20 03:08","20 04:30","20 07:00"]],"trab":null,"paga":null,"disputada":"20 04:30","mudou":true,"motivo":"A2/L-087: retorno invertido excede envelope de 90 minutos; ata [nao verificado]. app/docs/LEIS.md:121,158"},
-  {"n":72,"dia":"col220 2026-12-20","estado":"em aberto","jornadas":[["20 22:13","21 03:00","21 04:32","21 07:00"]],"trab":null,"paga":null,"disputada":"21 03:00","mudou":true,"motivo":"A2/L-087: pausa invertida sem confirmação inequívoca dos marcos; ata [nao verificado]. app/docs/LEIS.md:121,158"},
-  {"n":73,"dia":"col226 2026-11-24","estado":"decidido","jornadas":[["24 18:53","25 02:06","25 03:06","25 07:02"]],"trab":669.9,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-031: supressão tolerada; pontas reais noturnas. app/docs/LEIS.md:80; app/docs/CORTES.md:927"},
-  {"n":74,"dia":"col241 2026-11-08","estado":"decidido","jornadas":[["08 18:51","08 22:02","08 23:02","09 07:00"]],"trab":668.9,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Entrada antecipada computável e pausa integral. app/docs/CORTES.md:927; app/docs/LEIS.md:80"},
-  {"n":75,"dia":"col24
-
-[truncado em 20000 de 23668 caracteres]
-
-## 28/12 19:29 · sessao b189ae7c9bfd · - · - · origem=Ronald (tmux)
-
-Itens 116–145 consolidados e enviados. São 16 decididos, 7 em aberto, 7 de cadastro e 10 alterações substantivas, conforme L-031, L-084–088, L-097, L-115, L-132 e o separador por classe (app/docs/LEIS.md:79–82,117–122,155,158; app/docs/PROMPTS.md:2852; app/docs/CORTES.md:927,3058).
-
-## 28/12 19:28 · sessao 1d7e13fa61a3 · - · - · origem=Ronald (tmux)
-
-```json
-[
-{"n":87,"dia":"col277 2026-10-28","estado":"em aberto","jornadas":[["28 18:31","29 02:00","29 03:00","29 06:33"]],"trab":null,"paga":null,"disputada":"29 02:00","mudou":true,"motivo":"A2: intermediárias invertidas sem confirmação pelo marco de saída da pausa (app/docs/LEIS.md:121–122)."},
-{"n":88,"dia":"col278 2026-11-06","estado":"decidido","jornadas":[["06 07:44","06 14:41","06 15:41","06 15:50"]],"trab":410.5,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Pausa cumprida; entrada computada desde 08:00 (app/docs/LEIS.md:82,117)."},
-{"n":89,"dia":"col282 2026-12-26","estado":"em aberto","jornadas":[["26 19:05","27 00:00","27 07:00"]],"trab":655.1,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Marco confirma saída; retorno faltante, pré-assinalação sem trilha indenizatória (app/docs/LEIS.md:79,121–122; app/docs/CORTES.md:984)."},
-{"n":90,"dia":"col288 2026-10-22","estado":"decidido","jornadas":[["22 17:08","22 23:03"]],"trab":355.0,"paga":0.0,"disputada":null,"mudou":true,"motivo":"Pausa anterior à entrada; 18:08 órfã; RAMO2 preserva saída real (app/docs/LEIS.md:82,117,121)."},
-{"n":91,"dia":"col288 2026-12-23","estado":"decidido","jornadas":[["23 17:23","23 23:02"]],"trab":339.0,"paga":0.0,"disputada":null,"mudou":true,"motivo":"Pausa anterior à entrada; 18:24 órfã; RAMO2 preserva saída real (app/docs/LEIS.md:82,117,121)."},
-{"n":92,"dia":"col297 2026-09-21","estado":"em aberto","jornadas":[["21 23:15","22 01:56","22 02:56"]],"trab":null,"paga":null,"disputada":"21 23:15","mudou":true,"motivo":"A1: troca de vínculo; 23:15 pode fechar jornada longa ou iniciar outra (app/docs/LEIS.md:122,155)."},
-{"n":93,"dia":"col297 2026-09-22","estado":"decidido","jornadas":[["22 23:28","23 02:06","23 03:06","23 09:28"]],"trab":539.4,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Marcos confirmam pausa invertida; L115 fecha posicionalmente (app/docs/LEIS.md:121,158)."},
-{"n":94,"dia":"col297 2026-10-24","estado":"em aberto","jornadas":[["24 17:00","24 21:42","24 22:42","25 01:01"]],"trab":null,"paga":null,"disputada":"24 21:42","mudou":true,"motivo":"A2: ambos instantes intermediários mais próximos do retorno; inversão carece confirmação (app/docs/LEIS.md:121–122)."},
-{"n":95,"dia":"col297 2026-11-03","estado":"em aberto","jornadas":[["03 23:29","04 02:17","04 03:17"]],"trab":167.6,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Saída final faltante; crédito da perna fechada (app/docs/LEIS.md:122; app/docs/CORTES.md:981)."},
-{"n":96,"dia":"col297 2026-12-06","estado":"cadastro","jornadas":[["06 16:48","06 21:08","06 22:06","07 00:52"]],"trab":426.1,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Ambas pontas distantes; blocos unidos pela pausa inferior a 3h (app/docs/LEIS.md:118; app/docs/PROMPTS.md:2852)."},
-{"n":97,"dia":"col297 2026-12-16","estado":"decidido","jornadas":[["16 21:46","17 01:04"]],"trab":197.3,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Jornada atravessa meia-noite; pausa prevista não alcançada (app/docs/LEIS.md:82,119; app/docs/CORTES.md:927)."},
-{"n":98,"dia":"col297 2026-12-20","estado":"decidido","jornadas":[["20 19:57","21 02:19","21 03:19","21 05:00"]],"trab":483.5,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Pontas reais no turno noturno; pausa cumprida dentro da tolerância (app/docs/LEIS.md:80,119; app/docs/CORTES.md:927)."},
-{"n":99,"dia":"col300 2026-10-28","estado":"em aberto","jornadas":[["28 17:48","29 06:01"]],"trab":673.0,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Pausa faltante pré-assinalada sem trilha indenizatória; entrada real (app/docs/CORTES.md:927,984; app/docs/LEIS.md:79)."},
-{"n":100,"dia":"col302 2026-12-06","estado":"em aberto","jornadas":[["06 06:01","07 00:24","07 06:02"]],"trab":1381.4,"paga":0.0,"disputada":null,"mudou":true,"motivo":"Última saída no marco, retorno faltante; 26h não alcançadas (app/docs/LEIS.md:82,122; app/docs/CORTES.md:922)."},
-{"n":101,"dia":"col320 2026-12-18","estado":"em aberto","jornadas":[["18 13:05","18 19:00"]],"trab":355.2,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Entrada faltante; retorno e saída pelos marcos, 14:05 órfã (app/docs/LEIS.md:121–122)."},
-{"n":102,"dia":"col331 2026-12-20","estado":"em aberto","jornadas":[["20 19:58","21 01:13","21 07:27"]],"trab":314.6,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Saída posterior excede 26h; crédito da perna fechada (app/docs/CORTES.md:922,981)."},
-{"n":103,"dia":"col348 2026-10-12","estado":"em aberto","jornadas":[["12 06:37","12 18:35"]],"trab":658.3,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Intermitente, pausa pré-assinalada faltante; batida retratada anterior excluída (app/docs/LEIS.md:79,82,122)."},
-{"n":104,"dia":"col355 2026-10-25","estado":"decidido","jornadas":[["25 15:00","25 20:52"]],"trab":352.0,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Pausa prevista anterior à entrada; 15:54 órfã perante marco final (app/docs/LEIS.md:82,121)."},
-{"n":105,"dia":"col363 2026-12-21","estado":"em aberto","jornadas":[["21 12:30","21 13:30","21 17:00"]],"trab":null,"paga":null,"disputada":"21 12:30","mudou":true,"motivo":"A2: E equidistante dos marcos de pausa; papel inicial indefinido (app/docs/LEIS.md:121–122)."},
-{"n":106,"dia":"col369 2026-12-13","estado":"decidido","jornadas":[["13 14:03","13 19:00","13 20:01","13 21:53"]],"trab":409.7,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Antecipação conta no turno noturno; pausa integral (app/docs/LEIS.md:82; app/docs/CORTES.md:927)."},
-{"n":107,"dia":"col376 2026-12-16","estado":"em aberto","jornadas":[["16 11:57","16 13:09","16 17:27"]],"trab":258.0,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Entrada esquecida; primeira S cumpre início da pausa; crédito fechado (app/docs/LEIS.md:652; app/docs/CORTES.md:981)."},
-{"n":108,"dia":"col382 2026-10-13","estado":"decidido","jornadas":[["13 23:47","14 04:11","14 05:25","14 07:50"]],"trab":409.5,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Pausa efetiva integral; pontas reais (app/docs/LEIS.md:82,119; app/docs/CORTES.md:927)."},
-{"n":109,"dia":"col382 2026-10-26","estado":"em aberto","jornadas":[["26 23:46","27 06:00","27 07:50"]],"trab":423.4,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Retorno faltante, marco confirma saída final e pausa pré-assinalada (app/docs/LEIS.md:79,82,121–122)."},
-{"n":110,"dia":"col382 2026-10-27","estado":"em aberto","jornadas":[["27 23:47","28 04:25","28 07:51"]],"trab":423.9,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Retorno faltante; pausa pré-assinalada e pontas reais (app/docs/LEIS.md:79,82,122; app/docs/CORTES.md:927)."},
-{"n":111,"dia":"col382 2026-12-17","estado":"decidido","jornadas":[["17 19:24","18 00:07","18 00:58","18 04:58"]],"trab":523.5,"paga":0.0,"disputada":null,"mudou":true,"motivo":"Separador de 3h une pausa; folga conserva trabalhado; tolerância de 10min (app/docs/PROMPTS.md:2852; app/docs/LEIS.md:80,119)."},
-{"n":112,"dia":"col382 2026-12-18","estado":"decidido","jornadas":[["18 19:25","19 00:47","19 01:27","19 05:03"]],"trab":537.9,"paga":20.1,"disputada":null,"mudou":true,"motivo":"Separador resolve folga anterior; pausa 39:55 indeniza suprimido integral (app/docs/PROMPTS.md:2852; app/docs/LEIS.md:80,119)."},
-{"n":113,"dia":"col382 2026-12-19","estado":"decidido","jornadas":[["19 19:25","20 01:37","20 03:01","20 05:01"]],"trab":491.6,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Pausa cumprida; madrugada pertence à jornada iniciada no dia 19 (app/docs/LEIS.md:80,119)."},
-{"n":114,"dia":"col382 2026-12-20","estado":"decidido","jornadas":[["20 19:20","21 00:57","21 01:49","21 04:53"]],"trab":522.2,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Pausa suprimida de 8:12 dentro da tolerância; pontas reais (app/docs/LEIS.md:80; app/docs/CORTES.md:927)."},
-{"n":115,"dia":"col382 2026-12-21","estado":"decidido","jornadas":[],"trab":0.0,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Nenhuma jornada iniciada; madrugada pertence ao dia 20 (app/docs/LEIS.md:119)."}
-]
-```
-
-_8122 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8128 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
