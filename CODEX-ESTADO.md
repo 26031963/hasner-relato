@@ -1,7 +1,209 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 04:33** · publicado em **28/12/2026 04:33** (UTC-3)
+> Ultima resposta processada: **28/12/2026 04:38** · publicado em **28/12/2026 04:40** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 04:38 · sessao cd1882547eb5 · PILHA-DA-BATIDA-RECALCULO-INLINE · censo · origem=Code
+
+RESUMO: achado | perguntas de lei 0 | proximo: entregar os tres lotes ao construtor, na ordem de dependencia | onde: app/ponto/services/fechamento.py:1650
+
+## 1. Conferência da fatia 1
+
+- A cópia contém o produto da fatia 1, inclusive seus testes de concorrência, recuperação e caso de origem. A identificação criptográfica do commit não pôde ser conferida porque a cópia não contém `.git`. Nenhuma suíte foi executada. `app/ponto/tests/test_batida_recalculo_fila_igualdade.py:198` [nao verificado].
+
+### A pergunta única
+
+| Fonte existente | O que entrega | Referência |
+|---|---|---|
+| `batidas_sem_pedido_recalculo` | Batidas da fila sem pedido materializado e sem quitação | `app/ponto/registro_batida.py:354-370` |
+| `exclusoes_sem_quitacao` | Obrigações sobreviventes à exclusão da batida | `app/ponto/registro_batida.py:373-380` |
+| `obrigacoes_sem_pedido_recalculo` | Obrigações recuperáveis pelo consumidor, limitadas e com tentativas disponíveis | `app/ponto/registro_batida.py:383-395` |
+| `eventos_pendentes` | Eventos vivos | `app/chamados/reconciliador.py:1580` |
+| `filtro_evento_morto` | Eventos que esgotaram tentativas | `app/chamados/reconciliador.py:1586` |
+| `contas_paradas` | Obrigações financeiras alarmáveis, materializadas ou excepcionais | `app/chamados/reconciliador.py:1599-1631` |
+| `baixar_pedido_recalculo` | Confirmação da quitação financeira | `app/ponto/portas/celula.py:1740` |
+
+**Achado principal:** `obrigacoes_sem_pedido_recalculo` sozinho é insuficiente para `conta_pendente`. Ele exclui os mortos, limita o universo e devolve somente identidades, sem competência. `contas_paradas` também é insuficiente sozinho, pois exclui contas jovens ainda recuperáveis. As fontes primárias necessárias já existem. `app/ponto/registro_batida.py:383-395`, `app/chamados/reconciliador.py:1615-1631`.
+
+O construtor deve compartilhar os predicados financeiros existentes e a determinação dos dias hoje feita pelo consumidor. Assim, a pergunta terá uma única origem e nenhuma regra paralela de apuração. `app/chamados/reconciliador.py:1796-1860`.
+
+A resposta precisa distinguir:
+
+- Pendente recuperável.
+- Pendente com tentativas esgotadas.
+- Quitado.
+- Evento ordinário sem obrigação financeira.
+
+A aprovação e as telas consideram os dois primeiros pendentes. A medição exclui temporariamente somente quem possui obrigação recuperável. Se coexistirem um pedido morto e outro vivo, permanece uma conta recuperável naquela competência. `app/docs/CORTES.md:2244`, `app/chamados/reconciliador.py:1615-1628`.
+
+### Identidade da competência
+
+O consumidor já relê o cadastro atual e determina as competências pelos dias do pedido. Para REGEN anterior, usa a data do evento. Para batida, usa os dias registrados no JSON. A pergunta precisa compartilhar essa resolução, inclusive quando uma troca de corte desdobra a competência original. `app/chamados/reconciliador.py:1807-1818`, `app/ponto/tests/test_batida_recalculo_fila_igualdade.py:98`.
+
+Para obrigação sem pedido, compartilhar também a união dos dias julgados, dos dias da exclusão e dos dias registrados na trilha da falha. A identidade original permanece disponível para diagnóstico. `app/chamados/reconciliador.py:1830-1860`.
+
+## 2. BRIEF PARA O CONSTRUTOR
+
+### Lote 1 — Juiz, aprovação, TXT e medição
+
+**ARQUIVOS de produção**
+
+- `app/ponto/services/conta_pendente.py` — novo módulo proposto. Origem dos predicados em `app/ponto/registro_batida.py:354-395` e `app/chamados/reconciliador.py:1599-1631`.
+- `app/core/juizes.py` — registrar a autoridade `conta_pendente`, ao lado da família financeira. O corte literal está presente na cópia. `app/core/juizes.py:330-339`, `app/docs/CORTES.md:2244`.
+- `app/ponto/registro_batida.py`, `app/chamados/reconciliador.py` — compartilhar as fontes de obrigação, tentativas e resolução de competência com recuperação e vigia. `app/ponto/registro_batida.py:354-395`, `app/chamados/reconciliador.py:1830-1860`.
+- `app/ponto/services/fechamento.py` — `aprovar`, `aprovar_lote`, coordenação com `trancar_periodo`, reutilizando `_colaborador_do_evento_travado`. `app/ponto/services/fechamento.py:1650-1691`, `app/ponto/services/fechamento.py:1788`, `app/ponto/services/fechamento.py:2475`.
+- `app/ponto/views.py` — `ORDEM_TRAVA`, `trava_do_grupo`, `aprovar_fechamento`, `aprovar_colaborador`. `app/ponto/views.py:43-55`, `app/ponto/views.py:1285-1403`, `app/ponto/views.py:1489-1545`.
+- `app/folha/export.py` — `classificar_export`, acrescentar `conta_pendente` às travas de aprovação de todos os itens pertinentes. `app/folha/export.py:881-974`.
+- `app/folha/views.py` — `gerar_dominio_txt`, recusa sem mensal elegível, quantidade efetivamente carimbada e resultado da aprovação. `app/folha/views.py:248-269`, `app/folha/views.py:294-343`.
+- `app/folha/porta_export.py`, `app/templates/folha/_estado_da_porta.html`, `app/relatorios/management/commands/cartao_x_txt_divergentes.py` — `medir`, `lavrar`, `bloco_do_estado` e a testemunha cartão × TXT. `app/folha/porta_export.py:537-551`, `app/folha/porta_export.py:681-804`, `app/folha/porta_export.py:1430-1456`, `app/relatorios/management/commands/cartao_x_txt_divergentes.py:48-74`.
+
+**Construção**
+
+1. `conta_pendente` recebe o recorte de pessoas, empresas e competências, responde em lote e informa se há obrigação recuperável ou esgotada. O chamador reutiliza a resposta em seus produtores internos. Compartilhar a identificação de dias e competências com o consumidor existente. `app/chamados/reconciliador.py:1796-1860`.
+
+2. A pergunta financeira termina na baixa financeira, mesmo quando restarem efeitos ordinários do evento. A existência de vários pedidos da mesma pessoa resulta em uma pessoa pendente no contador da competência. `app/chamados/reconciliador.py:1615-1622`, `app/escala/models.py:2142-2151`.
+
+3. Acrescentar a trava antes das saídas antecipadas de `classificar_export`. Ela deve estar presente também quando coexistir com conta vazia, turno aberto, falta de âncora ou retenção ordinária. Nenhuma dispensa do modo selecionado ou do carimbo automático pode dispensá-la. `app/folha/export.py:942-967`, `app/folha/export.py:875`, `app/ponto/views.py:43-55`.
+
+4. No escritor de aprovação, adquirir Empresa e Colaborador na ordem existente, reler as linhas candidatas e perguntar novamente usando o instante da gravação. Devolver os efetivamente aprovados e os pulados ao chamador, preservando os retornos exigidos pelos consumidores atuais. O nome de quem ficou pendente aparece na resposta do clique. `app/ponto/services/fechamento.py:1650-1687`, `app/ponto/services/fechamento.py:2475-2498`, `app/folha/tests/test_porta_folha.py:33-36`.
+
+5. Manter a decisão de trancar dentro da mesma proteção transacional do ato. Uma conta pendente descoberta na reconferência impede a tranca daquela empresa e competência. Considerar também obrigação da pessoa que ainda não tem mensal. `app/ponto/views.py:1390-1399`, `app/ponto/services/fechamento.py:1788-1818`, `app/docs/CORTES.md:2244`.
+
+6. No TXT, conservar o caminho atual de `somente_leitura=True`, a classificação de entrada e a montagem das rubricas pelos mesmos objetos recalculados. Usar a pendência exclusivamente no carimbo e na frase da guarda sem mensal elegível. O contador da trilha de aprovação deve vir da quantidade efetivamente gravada. `app/folha/views.py:248-343`.
+
+7. Na medição, retirar os recuperáveis de ambos os universos antes de incrementar denominadores ou executar testemunhas. O segundo laço e o comando cartão × TXT também devem consumir a exclusão. Persistir a quantidade de pessoas temporariamente excluídas no resultado da medição e mostrá-la no bloco de estado quando positiva. `app/folha/porta_export.py:537-551`, `app/folha/porta_export.py:681-804`, `app/folha/porta_export.py:807-833`, `app/relatorios/management/commands/cartao_x_txt_divergentes.py:48-74`.
+
+8. O carimbo e a tentativa continuam regidos pelo estado atual da porta. A chegada de um pedido financeiro, por si, não dispara nova medição nem recusa o TXT. `app/folha/porta_export.py:1377-1417`, `app/docs/CORTES.md:2246`.
+
+**RED e mutantes**
+
+Arquivos novos propostos em cada linha. [nao verificado].
+
+| Dado e ato | Esperado pela regra | Mutante | Teste | [nao verificado]
+|---|---|---|---|
+| Evento ordinário, financeiro vivo, morto e baixado | Somente financeiro sem baixa permanece pendente | Incluir evento ordinário ou excluir morto | `app/ponto/tests/test_conta_pendente.py` |
+| Falha dupla sem pedido, depois cinco falhas e exclusão da batida | Obrigação continua identificável até quitação | Ler apenas `EventoCelula` | Mesmo arquivo |
+| Duas obrigações da mesma pessoa e uma de outra competência | Uma pessoa no contador do mês correto | Contar pedidos ou usar mês civil | Mesmo arquivo |
+| Troca de empresa ou corte, inclusive desdobramento | Resposta acompanha as competências que o consumidor vai liquidar | Usar apenas empresa/mês original do JSON | Mesmo arquivo |
+| Individual, lote cego e selecionado com uma pessoa pendente e uma limpa | Pendente conserva carimbo, resposta diz seu nome, limpa segue | Dispensar trava no modo selecionado | `app/ponto/tests/test_aprovacao_conta_pendente.py` |
+| Pendente com conta vazia ou turno aberto | Mensagem identifica conta chegando e conserva as outras travas | Primeira trava esconde pendência | Mesmo arquivo |
+| TXT com mensal aberto, pessoa elegível e conta pendente | Rubricas corretas no TXT, carimbo antigo preservado | Retirar pessoa do TXT ou carimbar pelo recálculo lido | `app/folha/tests/test_txt_conta_pendente.py` |
+| Empresa sem mensal elegível e com conta chegando | Recusa atual acrescida da frase; após a conta, TXT correto | Aplicar frase indiscriminadamente ou remover guarda | Mesmo arquivo |
+| Medição com pessoa limpa, recuperável e morta | Recuperável fora da cobertura; morta volta a ser medida | Medir vivo, excluir morto ou contar excluído como certo | `app/folha/tests/test_porta_conta_pendente.py` |
+| Pessoa pendente exclusiva do segundo universo ou cartão × TXT | Também excluída, uma vez por pessoa | Filtrar apenas primeiro laço | Mesmo arquivo |
+
+Referências das regras dos RED acima: `app/docs/CORTES.md:2244`, `app/docs/CORTES.md:2246`, `app/ponto/registro_batida.py:373-395`, `app/chamados/reconciliador.py:1796-1860`, `app/folha/export.py:942-967`, `app/folha/porta_export.py:681-804`.
+
+#### Concorrência real da aprovação
+
+Acrescentar `TransactionTestCase` em `app/ponto/tests/test_aprovacao_conta_pendente.py`, seguindo o precedente das duas conexões da fatia 1. `app/ponto/tests/test_batida_recalculo_fila_concorrencia.py:20-53`.
+
+- **Conexão A:** consulta de aprovação vê pessoa limpa e para antes da aquisição das travas do escritor.
+- **Conexão B:** registra pelo chokepoint real uma batida do app, com chave ligada, e confirma a transação com o pedido durável.
+- **Conexão A:** retoma a aprovação real, adquire as travas e refaz a pergunta. Deve pular a pessoa, mostrar seu nome e conservar o carimbo anterior. No lote, aprova as demais e deixa a competência aberta.
+- Repetir com ordem inversa. A aprovação que adquiriu as travas primeiro pode terminar antes da nova batida. A batida posterior permanece livre e durável.
+- Repetir a primeira ordem para obrigação sem pedido materializado.
+- Usar barreiras com prazo, conexões independentes, commits reais e as travas reais. Mutantes: retirar a reconferência, antecipá-la para antes da trava e soltar a trava antes da escrita. [nao verificado]
+
+Fundamento: `app/docs/CORTES.md:2244`, `app/ponto/services/fechamento.py:1650-1687`, `app/ponto/services/fechamento.py:2475-2498`, `app/ponto/tests/test_batida_recalculo_fila_concorrencia.py:55-77`.
+
+#### CASO-DE-ORIGEM e prova dos dois TXT
+
+- **CASO-DE-ORIGEM: col707, 24/12/2026, 07:00:07, competência 01/2027 → resposta antes da conta mensal, pedido durável, TXT correto durante a espera e mesmo resultado financeiro após consumo.** A fatia 1 já contém a entrada sintética correspondente, com mensal aberto, dia lavrado e corte 21. `app/ponto/tests/test_batida_recalculo_fila_igualdade.py:198-249`. A confirmação dos valores individuais reais de produção está [nao verificado].
+
+- Estender esse teste e acrescentar a prova por `app/folha/tests/test_txt_conta_pendente.py`. O caso sintético atual tem zero minutos nas rubricas verificadas e um turno aberto. Para exigir presença física no TXT, preparar também rubrica exportável conhecida pela regra e demonstrar o valor esperado da matrícula. `app/ponto/tests/test_batida_recalculo_fila_igualdade.py:199-205`, `app/folha/export.py:842-855`.
+
+- Preparar duas bases de teste independentes com os mesmos cadastros, batidas, mensais, TXT vigente e carimbo verde. Na A, gerar o TXT com pedidos pendentes. Na B, consumir completamente os pedidos e posteriormente gerar pela mesma porta. Comparar conteúdo integral, matrícula, rubrica, quantidade e inclusão de pessoas. Conferir a tentativa e o carimbo iniciais e finais. `app/docs/CORTES.md:2246`, `app/folha/porta_export.py:1377-1417`.
+
+**Os três cuidados obrigatórios:**
+
+- Independência das duas execuções, pois o primeiro TXT altera `matriculas_entregues`, que participa do crivo de HE do segundo. Mutante: executar os dois cliques sequencialmente sobre a mesma base. `app/folha/export.py:1121-1129`.
+- Caso de HE genuinamente nova antes ou depois do marco, acima do limite aplicável. Conferir os minutos, sua exclusão do pagamento sem decisão e a pendência pela L-097, além da igualdade dos arquivos. Mutante: ambos os TXT concordarem lendo o mesmo retrato antigo. `app/docs/LEIS.md:117`, `app/folha/export.py:1129-1149`.
+- Caso com veredito efetivamente diferente após a batida. Assertar os valores anterior e posterior do veredito e o resultado de `_dias_sem_decisao`. Mutante: escolher um caso cujo veredito permaneça igual. `app/folha/export.py:1428-1487`, `app/docs/CORTES.md:2246`.
+
+Empresa sem mensal fica em prova própria, incluindo a variante em que existem mensais, todos fora dos estados elegíveis. `app/folha/views.py:233-249`, `app/docs/CORTES.md:2246`.
+
+Qualquer alteração de linha, inclusão ou exclusão causada pela conta pendente interrompe a obra e volta ao responsável pelo aval. `app/docs/CORTES.md:2246`.
+
+**Testes atuais a estender** [nao verificado]
+
+- `app/ponto/tests/test_botao_aprovar_le_o_juiz.py:107` — o teste dos três crivos ganha cenário com a quarta trava, conforme “Aprovar, um ou em lote, pula a pessoa e diz o nome”. `app/docs/CORTES.md:2244`.
+- `app/folha/tests/test_txt_le_a_celula_e_o_juiz.py:252` e `app/folha/tests/test_contrato_export_um_juiz.py:143-218` — acrescentar pendência às travas sem alterar `status` e `motivo` de entrada. Os casos atuais sem obrigação conservam as expectativas. `app/docs/CORTES.md:2244`.
+- `app/folha/tests/test_porta_folha.py:33-36` e `app/ponto/tests/test_recalculo_apaga_aprovacao.py:234-271` — conservar idempotência, carimbos e comportamento de reabertura, acrescentando reconferência sob trava. `app/docs/CORTES.md:2244`.
+- `app/folha/tests/test_porta_do_export.py:226-597` — acrescentar exclusão temporária da cobertura sem enfraquecer divergência efetiva, validade do carimbo ou tentativa. `app/docs/CORTES.md:2244`.
+- `app/ponto/tests/test_batida_recalculo_fila_igualdade.py:198` — completar o CASO-DE-ORIGEM com a geração do TXT durante a espera. `app/docs/CORTES.md:2246`.
+
+**Tamanho estimado:** 380–540 linhas de produção e 450–620 de teste. [nao verificado]. [nao verificado]
+
+---
+
+### Lote 2 — Dia, total, espelho, calendário, PDF, cartão e página do app
+
+**ARQUIVOS de produção**
+
+- `app/ponto/services/espelho.py` — `horas_do_dia`, `montar_dias`, `espelho_do_colab`. `app/ponto/services/espelho.py:122-138`, `app/ponto/services/espelho.py:800-854`, `app/ponto/services/espelho.py:1267`.
+- `app/relatorios/cartao_pela_celula.py` — `_ler_folha`, `_totais_do_fechamento`, `folha_manda`. `app/relatorios/cartao_pela_celula.py:54-100`, `app/relatorios/cartao_pela_celula.py:292-386`.
+- `app/relatorios/pdf_espelho.py` — `_coletar_dados_espelho`, `_coletar_dados_espelho_mes`, `_build_story`. `app/relatorios/pdf_espelho.py:176`, `app/relatorios/pdf_espelho.py:314`, `app/relatorios/pdf_espelho.py:363`.
+- `app/colaboradores/services/calendario.py`, `app/colaboradores/services/drawer.py`, `app/colaboradores/views.py` — `contexto_calendario`, `contexto_drawer`, `calendario_ponto`. `app/colaboradores/services/calendario.py:365`, `app/colaboradores/services/calendario.py:871-906`, `app/colaboradores/services/drawer.py:141-142`, `app/colaboradores/views.py:2211`.
+- `app/relatorios/furos.py`, `app/ponto/views.py` — consumidores do calendário em `dataset_furos` e do espelho em `espelho_ponto`. `app/relatorios/furos.py:122-184`, `app/ponto/views.py:100-214`, `app/ponto/views.py:3701-3728`.
+- `app/templates/ponto/espelho.html`, `app/templates/colaboradores/calendario_partial.html`, `app/templates/colaboradores/partials/_calendario_grade.html`, `app/templates/colaboradores/partials/painel_colaborador.html`, `app/templates/relatorios/furos.html`. `app/templates/ponto/espelho.html:290`, `app/templates/colaboradores/calendario_partial.html:69-73`, `app/colaboradores/views.py:3254-3256`, `app/relatorios/views.py:1634`.
+- `app/folha/services/rescisao.py`, `app/templates/folha/_rescisao_posicao.html` — `posicao` e `saldo_banco_da_rescisao`. `app/folha/services/rescisao.py:73-127`, `app/folha/views_rescisao.py:53-57`.
+- `app/colaboradores/services/ficha.py` — propagar a marca do resumo já consumido por `ficha_do_colab`. `app/colaboradores/services/ficha.py:198-211`.
+
+**Construção**
+
+- Levantar a carga de `conta_pendente` uma vez por pessoa e pelas competências abrangidas pela janela. Reusar o mapa no calendário, espelho, totais e PDF. A associação de dia e competência vem da autoridade existente. `app/ponto/services/fechamento.py:2014-2020`, `app/ponto/services/dia_pago.py:786`.
+
+- Dia com `DiaPago` existente, inclusive zero, conserva o número lavrado. Acrescentar a marca **conta chegando** junto da informação financeira. Dia sem lavratura usa `horas_do_dia` e o rótulo **sem apuração ainda**, com a fonte discriminada. `app/ponto/services/espelho.py:122-138`, `app/docs/CORTES.md:2246`.
+
+- O total mensal correspondente recebe a marca. Reutilizar o mapeamento financeiro existente. O PDF conserva a mesma resposta do produtor, inclusive quando a janela cruza competências. `app/relatorios/cartao_pela_celula.py:77-100`, `app/relatorios/pdf_espelho.py:298-299`, `app/relatorios/pdf_espelho.py:448-515`.
+
+- A página `/ponto/espelho/` servida dentro do aplicativo consome o mesmo template web. O JSON nativo mantém sua apresentação contratada. `app/api/painel_do_app.py:41-46`, `app/api/views.py:1328`, `app/docs/CORTES.md:2246`.
+
+- Rescisão que apresenta o período e o saldo individual transporta a marca pela competência efetiva do número mostrado. O cálculo e a emissão do TXT de rescisão ficam sob a obra própria. `app/folha/services/rescisao.py:73-127`, `app/docs/BACKLOG.md:1558`.
+
+**RED e mutantes**
+
+| Dado e ato | Esperado | Mutante | Teste | [nao verificado]
+|---|---|---|---|
+| Dia lavrado com número antigo e batida nova na fila | Número antigo e marca no dia | Substituir pelo cálculo instantâneo | `app/ponto/tests/test_espelho_conta_pendente.py` |
+| Dia lavrado em zero, cálculo atual positivo | Zero gravado com marca | Tratar zero como ausência | Mesmo arquivo |
+| Dia sem `DiaPago` | Número de `horas_do_dia` e rótulo sem apuração | Mostrar zero ou apresentar número como lavrado | Mesmo arquivo |
+| Janela com duas competências e pendência em uma delas | Marca no recorte afetado e total correspondente | Usar mês civil ou marcar competência alheia | Mesmo arquivo |
+| Abrir espelho, PDF e cartão antes e depois do consumo | Mesma marca antes, retirada após baixa e número novo | Omitir marca em um dos três | `app/relatorios/tests/test_cartao_conta_pendente.py` |
+| Calendário individual, gaveta e relatório de furos | Mesma marca na informação financeira comum | Marcar apenas a página principal | `app/colaboradores/tests/test_calendario_conta_pendente.py`
+
+[truncado em 20000 de 47094 caracteres]
+
+## 28/12 04:37 · sessao 736c0c703c6a · ESCOPO-POR-BASE · construtor · origem=Code
+
+RESUMO: verde | produto 16 de 25, teste 17 de 60 | proximo: Code conferir os sete REDs, mutantes e suite | onde: app/chamados/services/declaracao_texto.py:665
+
+### Sete quedas
+
+- `test_declaracao_textual_reusada_recortada` — pergunta duplicada. Antecipei a montagem à emissão do cartório e acrescentei a conferência da identidade reaproveitada. `app/chamados/tests/test_o199_aceite_de_folga_decide_o_dia.py:312`.
+- `test_inline_misto_e_botoes` — entrada já emitida. Reaproveitei essa pergunta, mantendo a contestação no marco da saída. `app/chamados/tests/test_o199_aceite_de_folga_decide_o_dia.py:274`.
+- `test_a_fila_do_supervisor_gateia_o_aplicar_pelo_aceita` — procura pelo antigo `if`. Agora exige o `elif` e verifica os limites do ramo, incluindo o formulário. `app/chamados/tests/test_o318_dia_misto_projecao_por_marco.py:300`.
+- `test_RED_reapontar_ignora_validacao_da_concorrente_posterior_ao_corte` — import no topo incompatível com o módulo isolado. Restaurei o import anterior e coloquei os novos imports nos consumidores. `app/chamados/services/fio.py:232,478,491`.
+- `test_producao_respeita_catraca` — atribuição condicional não reconhecida pela catraca. As duas leituras agora usam atribuição direta do compositor. `app/chamados/services/declaracao_texto.py:667,708`.
+- `test_MORDE_get_do_app_com_pergunta_crua` — consequência da mesma infração. Cura por R-1. `app/chamados/tests/test_e4c_f5_voltaB_sitios.py:37`.
+- `test_MORDE_par_do_intervalo_com_pergunta_crua` — consequência da mesma infração. Cura por R-1. `app/chamados/tests/test_e4c_f5_voltaC_sitios.py:33`.
+
+### Defeitos a plantar
+
+| Teste | Trecho corrigido → mutante | [nao verificado]
+|---|---|
+| Três testes da catraca | `resposta = DecisaoPergunta.composta(canonica)` → `resposta = DecisaoPergunta.composta(canonica) if canonica is not None else None`. Plantar em cada sítio separadamente. `declaracao_texto.py:667,708` | [nao verificado]
+| OS6 | `from chamados.models import ChamadoColaborador` → `from chamados.models import ChamadoColaborador, DecisaoPergunta, perguntas_vivas_de` no topo. `fio.py:232` |
+| O318 | Mover o formulário contendo `Aplicar {{ pt.hora }} e validar` para depois do `{% endif %}` que fecha o ramo. `modal_fio.html:142–154` |
+| O199 inline | `hora = PerguntaDisputa.do_fato(c.pk, 'saida_sem_entrada', self._dia()).get()` → restaurar o `PerguntaDisputa.objects.create(...)` da base para o mesmo fato. `test_o199_aceite_de_folga_decide_o_dia.py:274` |
+| O199 textual | Mover `ch, d, (p,) = self._questionario(c, dia, ['FOLGA_CONTESTA'])` para depois de `call_command('processar_cartorio', '--empresa', str(self.emp.pk), '--apply', verbosity=0)`. `test_o199_aceite_de_folga_decide_o_dia.py:313–318` |
+
+O teste textual exige a mesma identidade do marco para provar o reaproveitamento. Por isso, antecipei a criação da pergunta e acrescentei a conferência do seu PK após o cartório. `app/chamados/tests/test_o199_aceite_de_folga_decide_o_dia.py:319`.
+
+**LEI-AKITA:** origem=app/chamados/services/declaracao_texto.py:665, testemunha=DecisaoPergunta.composta, RED=sete quedas de x_1, quem-mais-le=seção D do dossiê, juízes novos=0, padrão=Policy Enforcement Point.
+
+**Conferência:** AST dos quatro arquivos e `git diff --check` passaram. Contagem pelas linhas adicionadas. Execução dos REDs, mordida dos mutantes e suite [nao verificado]. [nao verificado]
 
 ## 28/12 04:33 · sessao 30400c8ad89a · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
 
@@ -1080,361 +1282,4 @@ A adaptação desse arquivo está fora da lista autorizada. O efeito sobre a exe
 
 **Pendente de certificação:** RED-CERTO, mutantes, concorrência efetiva, suíte inteira, igualdade financeira e medida do caso de origem na sombra **[nao verificado]**. [nao verificado]
 
-## 28/12 03:59 · sessao c524aad6478b · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar REDs, mutantes e medida da volta 2 | onde: app/ponto/turnos.py:1520
-
-## 1. Decisões
-
-| Decisão | Entrega | Onde |
-|---|---|---|
-| E1 | Publicação separada das atas curtas, preservando períodos e intervalos na folha. | `app/ponto/turnos.py:1520`, `app/ponto/adaptador_motor.py:54` |
-| E2 | Gabarito corrigido para 19,28 minutos de atraso, com contraprova de dois turnos efetivos. | `app/ponto/tests/test_cirurgia_juiz_do_turno.py:435`, `:454` |
-| E3 | Permanecem os cinco sítios excedentes da composição, conforme a ressalva autorizada. | `app/ponto/turnos.py:1546` |
-| E4 | Limite residual da véspera identificado, com exemplo abaixo. | `app/ponto/turnos.py:197` |
-
-## 2. Caso de origem — #148, col922
-
-Caminho previsto pelo código entregue:
-
-1. O pareador recebe as quatro batidas e reúne a jornada do dia 20, incluindo a pausa. `app/ponto/turnos.py:1353`.
-2. As luzes históricas são coletadas por dia. `app/ponto/turnos.py:1695`.
-3. A entrada 23:36 é a primeira luz. A saída 09:21 é posterior à última luz, 06:05, e está apagada nas atas dos dois dias. O pareador publica o dia 20 em `atas_curtas`. `app/ponto/turnos.py:1520-1531`.
-4. O adaptador comunica a recusa à folha e conserva a jornada e seu intervalo. `app/ponto/adaptador_motor.py:54-82`.
-5. O leitor da ata responde `desalinhado=True` diante da recusa. O motor conserva o período recebido do pareador. `app/ponto/juiz_batida.py:348`, `app/ponto/motor_calculo_v2.py:676-697`.
-
-Resultado exigido pelo RED mensal, com a ata histórica de x_3:
-
-- Trabalhado de **525,20 minutos**.
-- Intrajornada indenizada igual a zero.
-- Dia 21 sem período repetido.
-
-`app/ponto/tests/test_cirurgia_juiz_do_turno.py:324-336`. Execução [nao verificado].
-
-## 3. RED-CERTO
-
-Os valores anteriores são os apresentados na medida de x_3 e x_7. A reprodução numérica sobre a BASE desta chamada permanece [nao verificado].
-
-| Caso | Medida anterior | Lei exigida | Teste | [nao verificado]
-|---|---:|---:|---|
-| #148 | 389,26 trab.; 60 paga | 525,20 trab.; zero paga | `test_cirurgia_juiz_do_turno.py:324` |
-| #50 | 396,96 trab.; 60 paga | 430,43 trab.; zero paga | `test_cirurgia_juiz_do_turno.py:346` |
-| #52 | 419,53 trab.; 60 paga | 487,93 trab.; zero paga | `test_cirurgia_juiz_do_turno.py:355` |
-| #71 | 264,97 trab. | 504,93 trab.; zero paga | `test_cirurgia_juiz_do_turno.py:368` |
-| #21 | 23,94 atraso no cálculo anterior | 19,28 atraso | `test_cirurgia_juiz_do_turno.py:435` |
-
-Todos os testes acima estão em `app/ponto/tests/`. [nao verificado]
-
-**Contraprovas**
-
-- Segunda reivindicação continua excluindo o período. `app/ponto/tests/test_cirurgia_juiz_do_turno.py:150`.
-- Ata completa continua habilitando a substituição pela ata. Jornada aberta permanece fora da recusa por ata curta. `app/ponto/tests/test_cirurgia_juiz_do_turno.py:125`.
-- #10 conserva as pontas, o intervalo e os aproximadamente 637 minutos líquidos da geometria. O teste mensal também exige trabalhado positivo de pelo menos 636 minutos. A igualdade numérica da valoração mensal com a BASE está [nao verificado]. `app/ponto/tests/test_cirurgia_juiz_do_turno.py:381`.
-- Dois turnos efetivos continuam fora da dedução por pausa de duração, conforme TETO-PAUSA-BATIDA-2212-0110. `app/ponto/tests/test_cirurgia_juiz_do_turno.py:454`, `app/docs/CORTES.md:1119-1123`.
-
-### Mutantes para o Code
-
-**E1 — apagar a publicação das atas curtas.** `app/ponto/turnos.py:1531`.
-
-Entregue:
-
-```python
-return _TurnosComAta(turnos, recusadas, batidas, atas_curtas)
-```
-
-Mutante:
-
-```python
-return _TurnosComAta(turnos, recusadas, batidas)
-```
-
-Devem cair os REDs #148, #50, #52 e #71 e a asserção da publicação em `test_e1_recusas_distintas_e_ata_completa`.
-
-**E1 — retirar a comunicação da recusa à folha.** `app/ponto/adaptador_motor.py:56`.
-
-Entregue:
-
-```python
-periodos = _PeriodosComAta(getattr(turnos, 'batidas', ()), set(recusadas) | set(atas_curtas))
-```
-
-Mutante:
-
-```python
-periodos = _PeriodosComAta(getattr(turnos, 'batidas', ()), recusadas)
-```
-
-Devem cair os mesmos REDs mensais.
-
-**E1 — voltar a excluir períodos por qualquer recusa.** `app/ponto/adaptador_motor.py:58`.
-
-Entregue:
-
-```python
-if t.entrada is not None and t.data_turno in recusadas:
-```
-
-Mutante:
-
-```python
-if t.entrada is not None and t.data_turno in periodos.atas_recusadas:
-```
-
-Deve cair a asserção de preservação dos períodos e intervalos.
-
-**E2 — apagar hipoteticamente a dedução vigente.** `app/ponto/motor_calculo_v2.py:1395`.
-
-Vigente:
-
-```python
-deducao = decidir_pausa(dia, ps, prev, dia in dias_ft) if callable(decidir_pausa) else 0.0
-```
-
-Mutante:
-
-```python
-deducao = 0.0
-```
-
-O teste D7 deve perder a resposta de 19,28. A fórmula autorizada é `500 − 70 − 410,72 = 19,28`, conforme x_7 e `app/docs/CORTES.md:1122`.
-
-Queda dos REDs e dos mutantes [nao verificado].
-
-## 4. E3 — composição
-
-Os cinco sítios excedentes foram identificados pelo detector existente:
-
-- `app/ponto/turnos.py:1546` — `_limites_da_classe`.
-- `app/ponto/motor_calculo_v2.py:4119` — `get_motor`.
-- `app/escala/servico_jornada.py:159` — `eh_turno_partido_do_tipo`.
-- `app/escala/servico_jornada.py:130` — `eh_turno_partido`.
-- `app/escala/servico_jornada.py:117` — `_minuto_do_dia`.
-
-Os três chamadores de `_limites_da_classe` recebem a escala e dependem da resolução da classe. O chamador financeiro que já dispõe do motor está fora dos arquivos autorizados para edição. `app/ponto/turnos.py:1571`, `:2018`, `:2371`, `app/ponto/motor_calculo_v2.py:994`.
-
-Foi aplicada a ressalva de E3, preservando a resolução vigente. [nao verificado]
-
-## 5. E4 — limite na véspera
-
-O previsto mais quatro horas ainda decide a atribuição de uma saída órfã ou de uma entrada de madrugada sem propriedade comprovada, quando a entrada estiver mais próxima do fim previsto da véspera. `app/ponto/turnos.py:197-214`, `:276-291`, `:301`.
-
-Exemplo com previsão das 21h às 05h e entrada às 02h:
-
-- Saída às 08h59 pertence à véspera.
-- Saída às 09h01 pertence ao dia civil da entrada.
-
-O envelope termina às 09h. `app/ponto/turnos.py:90`, `:212-214`.
-
-Ocorrência individual desse ramo nos 174 casos [nao verificado].
-
-## 6. Outros leitores da ata histórica
-
-| Leitor | Efeito possível |
-|---|---|
-| Espelho | A grade pode continuar exibindo as luzes da ata curta. `app/ponto/services/espelho.py:545`, `app/escala/services/leitor_celula.py:177` |
-| Calendário | Lê os minutos realizados registrados na ata. `app/colaboradores/services/calendario.py:564`, `:580` |
-| Folha | A substituição financeira recebe a recusa publicada pelo adaptador. `app/ponto/motor_calculo_v2.py:676` |
-| Exportação | A grade histórica ainda alimenta o cálculo subsidiário de prontidão e a avaliação de furos. `app/folha/export.py:1272`, `:1326`, `app/ponto/services/dia_pago.py:410` |
-
-A exibição efetiva do caso de origem nesses leitores permanece [nao verificado].
-
-## 7. Catracas e teto
-
-Contagens estáticas pelos detectores existentes, referenciados em `app/core/tests/test_medida_turno_do_par.py:502` e `app/ponto/tests/test_contract_no_batida_date.py:425`.
-
-| Catraca | BASE | Entregue |
-|---|---:|---:|
-| Projeção civil | 164 | 164 |
-| Sítios civis novos | 0 | 0 |
-| Sítios civis obsoletos | 0 | 0 |
-| Composição | 59 | 59 |
-| Pareadores | 9 | 9 |
-| Derivações de dia | 45 | 45 |
-
-| Teto | Linhas acrescentadas | Limite |
-|---|---:|---:|
-| Produto | 19 | 90 |
-| Testes | 118 | 120 | [nao verificado]
-
-Contagem por `git diff --numstat`. Os três arquivos autorizados passaram pela análise sintática AST e por `git diff --check`.
-
-## 8. Fecho
-
-A construção está entregue. A composição permanece excedente em cinco sítios pela ressalva de E3. `app/ponto/turnos.py:1546`.
-
-A aprovação da origem, a preservação dos 46 acertos, o resultado dos 174 casos, as guardas das demais classes e a medida da frota ficam [nao verificado].
-
-Certificação pendente com o Code e o opus verificador.
-
-## 28/12 03:48 · sessao f39fb6bc39ae · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-RESUMO: achado | proximo: devolver a volta 2 ao Ronald com os bloqueios D1, D4 e D7 | onde: app/ponto/adaptador_motor.py:54
-
-**AVISO AO RONALD:** construção parcial entregue. A origem ainda tem um bloqueio no adaptador. Os números da frota após a volta 2, a preservação dos 46 acertos e as regressões estão [nao verificado].
-
-## 1. Decisões
-
-| Decisão | Entrega | Onde |
-|---|---|---|
-| D1 | Geometria da saída posicional corrigida. Recusa da ata curta bloqueada pelo comportamento do adaptador. RED mensal escrito. | `app/ponto/turnos.py:1353`, `app/ponto/adaptador_motor.py:54` |
-| D2 | Proteção das marcas acesas de outro dia, das entradas de outra jornada e da saída comprovada após a segunda pausa. | `app/ponto/turnos.py:1191`, `1315`, `1370` |
-| D3 | A continuidade consulta os vínculos vigentes, inclusive quando só uma das jornadas tem dono na ata. | `app/ponto/turnos.py:1341`, `1972` |
-| D4 | A continuidade comprovada pode superar o envelope cadastral. Permanece o limite residual na atribuição ambígua da véspera. | `app/ponto/turnos.py:1362`, `197` |
-| D5 | Uma entrada recuperada deixa de acionar `com_cauda` para os demais pares do dia. | `app/ponto/calculador/periodo.py:622` |
-| D6 | Restabelecidas as entradas anteriores na alimentação da HE noturna. | `app/ponto/motor_calculo_v2.py:1149`, `app/ponto/calculador/alimentacao.py:126` |
-| D7 | RED mensal escrito. Causa individual e correção pendentes. | `app/ponto/tests/test_cirurgia_juiz_do_turno.py:329` |
-| D8 | A geometria empregada na atribuição dos dias recebe os papéis da ata já alimentada. RED mensal para o par repetido. | `app/ponto/turnos.py:1564`, `app/ponto/tests/test_cirurgia_juiz_do_turno.py:322` |
-
-## 2. Os cinco casos prioritários
-
-### #148 — col922, 20/12
-
-1. As quatro marcas permitem formar o turno até 09:21:02.
-2. A pausa de 59:32 resulta em 525:12 trabalhados.
-3. A ata histórica termina às 06:05:33.
-4. O adaptador exclui os períodos e intervalos de todos os dias publicados como recusados. [nao verificado]
-5. Para conservar os 525:12, é necessário distinguir a recusa por ata encurtada da recusa por reivindicação concorrente.
-
-O bloqueio está em `app/ponto/adaptador_motor.py:54-81`. Esse arquivo ficou fora da lista autorizada. A ampliação pontual do escopo foi solicitada e não recebeu autorização durante a volta.
-
-O RED contém a ata histórica e as órfãs de 21/12. `app/ponto/tests/test_cirurgia_juiz_do_turno.py:283`.
-
-### #44 — col174, 25/10
-
-1. A entrada de 26/10 às 02:27 pertence à ata do dia 25.
-2. A entrada de 27/10 às 02:39 pertence à ata seguinte.
-3. A nova guarda interrompe o consumo da jornada anterior.
-4. A entrada de 02:27 deve permanecer aberta.
-5. Espera-se eliminar os 60 minutos indenizados produzidos pelo fechamento indevido. Rubrica final [nao verificado].
-
-`app/ponto/turnos.py:1191`, `1315`, `1041`. RED em `app/ponto/tests/test_cirurgia_juiz_do_turno.py:149`.
-
-### #159 — col946, 06/10
-
-1. A entrada de 05/10 às 21:15 permanece aberta.
-2. A entrada de 06/10 às 12:57 inicia sua própria jornada.
-3. As marcas de 17:36 e 18:47 formam a pausa.
-4. A saída de 21:23 fecha a jornada do dia 6.
-5. O dia 8 deve apresentar seu par uma única vez.
-
-`app/ponto/turnos.py:1315`, `1341`, `1564`. RED mensais em `app/ponto/tests/test_cirurgia_juiz_do_turno.py:313`, `322`. Resultado [nao verificado].
-
-### #165 — col988, 16/10
-
-1. A entrada de 23:51 permanece aberta na ausência de saída própria.
-2. A saída das 12:00 do dia 17 tem dono na ata daquele dia.
-3. A guarda impede sua apropriação pela jornada de 16/10.
-4. O fechamento artificial deixa de ser admissível também na pós-passagem do pareador.
-5. A quantidade final de jornadas pagas precisa da medida mensal.
-
-`app/ponto/turnos.py:1191`, `1315`, `1041`. RED em `app/ponto/tests/test_cirurgia_juiz_do_turno.py:163`.
-
-### #21 — col087, 25/10
-
-Os números do anexo permitem identificar a conta de 19,28 minutos:
-
-`500 − 70 − 410,72 = 19,28`
-
-A dedução de 70 minutos depende da elegibilidade da pausa para o teto. O motor consulta os turnos atribuídos ao próprio dia e aplica essa dedução antes de calcular a pontualidade. `app/ponto/motor_calculo_v2.py:1159-1188`, `1393-1412`.
-
-A alteração da elegibilidade entre as duas medidas e sua relação causal com as pausas vizinhas permanecem [nao verificado]. O fechamento mensal utiliza a pontualidade do motor antes da alimentação do calculador. `app/ponto/services/fechamento.py:1279-1288`.
-
-O RED exige a preservação dos 23,94 minutos anteriores, dentro da margem do gabarito. `app/ponto/tests/test_cirurgia_juiz_do_turno.py:329`.
-
-## 3. Demais casos de x_3
-
-Respostas esperadas pela leitura do código. A execução individual permanece [nao verificado].
-
-| Caso | Expectativa | Onde |
-|---|---|---|
-| #167 | Entrada de 29/10 às 22:46 aberta. Saída de 30/10 às 14:31 preservada em seu dia. | `app/ponto/turnos.py:1041`, `1315` |
-| #48 | Resíduo de trabalhado ainda pendente. | `app/ponto/motor_calculo_v2.py:3705-3724` |
-| #50 | Juiz pode fechar até 06:00 com pausa. A ata curta ainda pode substituir o resultado. | `app/ponto/turnos.py:1353`, `app/ponto/motor_calculo_v2.py:744` |
-| #51 | Mesmo mecanismo, com saída posicional às 06:00. | `app/ponto/turnos.py:1353` |
-| #52 | Juiz pode fechar até 07:00. Persiste o bloqueio da recusa da ata curta. | `app/ponto/turnos.py:1353`, `app/ponto/adaptador_motor.py:79` |
-| #71 | Jornada integral preservada no juiz, sujeita à substituição pela ata na folha. | `app/ponto/turnos.py:1345`, `app/ponto/motor_calculo_v2.py:744` |
-| #10 | Pausa reconhecida pelo juiz. Valoração residual pendente. | `app/ponto/motor_calculo_v2.py:3226-3251` |
-| #13 | Permanece o problema da ata encurtada. | `app/ponto/adaptador_motor.py:54-81` |
-| #60 | Geometria da jornada conservada. Indenização residual pendente. | `app/ponto/motor_calculo_v2.py:3713-3717` |
-| #78 | Correção dos tipos invertidos ainda pendente. | `app/ponto/turnos.py:1353` |
-| #158 | Jornadas vizinhas conservadas separadamente. | `app/ponto/turnos.py:1345`, `1387` |
-| #161 | Mesmo tratamento de propriedade de jornadas. | `app/ponto/turnos.py:1315`, `1341` |
-| #172 | Mesmo tratamento, inclusive a entrada aberta do dia seguinte. | `app/ponto/turnos.py:1315`, `1341` |
-| col964, 11/10 | Entrada das 12:00 permanece aberta ante a nova jornada de 12/10. | `app/ponto/turnos.py:1315` |
-| col988, 15/10 | Saídas da ata seguinte ficam protegidas. Valoração do próprio dia pendente. | `app/ponto/turnos.py:1041` |
-| col1001, 24/12 | Divergência de trabalhado com geometria igual permanece por discriminar. | `app/ponto/motor_calculo_v2.py:3705-3724` |
-| col114, 03/11 | A entrada do dia 3 deve ser preservada diante do aberto do dia 2. | `app/ponto/turnos.py:1315` |
-
-## 4. RED-CERTO e mutantes para o Code
-
-Todos os testes novos estão em `app/ponto/tests/test_cirurgia_juiz_do_turno.py`. As respostas da BASE abaixo são as informadas nos anexos ou inferidas pelo código. A queda efetiva dos RED e dos mutantes está [nao verificado].
-
-| Decisão | BASE → gabarito | Teste | [nao verificado]
-|---|---|---|
-| D1 | 389,26 trabalhados e 60 pagos → 525,20 e zero | Linha 283 |
-| D1 posicional | Fechamento na segunda S → saída posicional posterior | Linha 134 |
-| D2 | Apropriação de marcas vizinhas → abertos e jornadas preservados | Linhas 125, 149, 163, 178, 313 |
-| D3 | Jornada reunida → dois pares de 240 minutos | Linha 192 |
-| D4 | Dia civil → véspera com continuidade comprovada | Linha 204 |
-| D5 | 300 trabalhados no primeiro par → 270 | Linha 425 |
-| D6 | 40 minutos no split original do candidato → 70 | Linha 440 |
-| D7 | 19,28 de atraso → aproximadamente 23,94 | Linha 329 |
-| D8 | Duas cópias do par → uma | Linha 322 |
-
-### Defeitos a plantar
-
-- **D2, propriedade das marcas** — substituir `if b._dono_ata not in (None, dia_cur) or outra_entrada:` por `if False:`. Na pós-passagem, retirar `if getattr(o.saida, '_dono_ata', None) not in (None, t.data_turno): break`. `app/ponto/turnos.py:1315`, `1041`.
-- **D2, segunda pausa** — retirar de `segue` a exigência `(papeis[_i + 4][0] or proximas[1].tipo) == "S"`. `app/ponto/turnos.py:1370`.
-- **D1, saída posicional** — substituir `gravados == ("S", "S", "E")` por `tipos == ("S", "S", "E")` e restaurar as exigências `_pa_b is None` e `papeis[_i + 1][0] is None`. `app/ponto/turnos.py:1353`.
-- **D3** — substituir a atribuição de `troca` por `troca = False`. `app/ponto/turnos.py:1342`.
-- **D4** — retirar `cur["dia_comprovado"] = dia_cur`. `app/ponto/turnos.py:1362`.
-- **D5** — restaurar `com_cauda = any(getattr(p, 'saida_da_base_da_he', None) is not None for p, _ft in _ps)`. `app/ponto/calculador/periodo.py:622`.
-- **D6** — restaurar `entrada=getattr(periodo, "entrada_da_base_da_he", None) or periodo.entrada` e a alimentação da HE por `_e_ponta`. `app/ponto/motor_calculo_v2.py:1149`, `app/ponto/calculador/alimentacao.py:126`.
-- **D8** — retirar `papel_por_minuto=ato.papeis if ato is not None and intra else None` e restaurar a absorção da entrada vizinha. `app/ponto/turnos.py:1564`, `1315`.
-
-D1 mensal e D7 ainda carecem de mutantes da cura completa, pois as respectivas correções estão pendentes.
-
-## 5. Catracas e teto
-
-Contagem estática dos detectores existentes, sem executar testes. [nao verificado]
-
-| Medida | BASE | Entregue |
-|---|---:|---:|
-| Projeção civil | 165 | **164** |
-| Sítios civis novos ou obsoletos frente ao registro | — | **0** |
-| Composição | 59 | 59 |
-| Pareadores | 9 | 9 |
-| Derivações de dia | 45 | 45 |
-
-`app/ponto/tests/test_contract_no_batida_date.py:425`, `app/core/tests/test_medida_turno_do_par.py:502`.
-
-A composição continua acima dos 54 sítios registrados devido à resolução da classe pela fábrica. O bloqueio permanece em `app/ponto/turnos.py:1534`.
-
-| Teto | Linhas acrescentadas | Limite |
-|---|---:|---:|
-| Produto | 92 | 200 |
-| Testes | 242 | 260 | [nao verificado]
-
-Contagem por `git diff --numstat` sobre BASE. Arquivos alterados em `app/ponto/turnos.py:294`, `app/ponto/motor_calculo_v2.py:1149`, `app/ponto/calculador/alimentacao.py:126`, `app/ponto/calculador/periodo.py:622` e `app/ponto/tests/test_cirurgia_juiz_do_turno.py:125`.
-
-## 6. Testes existentes e lista do motor [nao verificado]
-
-O teste mensal anterior da origem foi adaptado para compartilhar a fixture. Conserva as asserções de 525,2 trabalhados e indenização zero. `app/ponto/tests/test_cirurgia_juiz_do_turno.py:275`. Os demais testes da volta 1 não foram editados. Sua aprovação está [nao verificado].
-
-Continuam na lista do motor:
-
-- **#54 e #143:** o mínimo devido e o gozo utilizado na base financeira são decididos pelo recorte e pela valoração do motor. `app/ponto/motor_calculo_v2.py:3234-3245`.
-- **#129:** a indenização depende do gatilho aplicado à duração após o desconto da pausa. `app/ponto/motor_calculo_v2.py:3713-3717`.
-- **#148:** a substituição histórica tem causa demonstrada em `app/ponto/motor_calculo_v2.py:726-748`. A entrega da recusa exige a correção do adaptador descrita acima.
-
-A atribuição individual dos três primeiros casos foi dada no aval. A reprodução numérica exata permanece [nao verificado].
-
-## 7. Fecho
-
-Os arquivos passam pela análise sintática AST e pelo `git diff --check`. A execução de suíte, RED e mutantes fica com o Code. [nao verificado]
-
-**A volta permanece aberta para julgamento, sem condição de verde.** A origem continua bloqueada pelo adaptador, D7 permanece sem cura demonstrada e a composição ainda não coincide com o registro. `app/ponto/adaptador_motor.py:54-81`, `app/ponto/motor_calculo_v2.py:1159`, `app/core/tests/test_medida_turno_do_par.py:502`.
-
-Nenhuma medida posterior da frota, dos 174 casos ou das guardas financeiras foi obtida [nao verificado].
-
-_7850 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7852 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
