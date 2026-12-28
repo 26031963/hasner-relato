@@ -26874,3 +26874,9 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 08:03 CENTRAL-DE-ACAO-LISTA-F5: o leitor da hora volta ao que está no ar nas duas árvores, para a cura parada não subir por outra porta; provas curtas r_v2ih e r_c17h
 - 08:03 colhido PILHA-DA-BATIDA-RECALCULO-INLINE r_f2p/r.rc (08:02 rc=0): os dois defeitos que estavam apontados para o teste errado caem no teste próprio deles; na lista da fatia 2 valem estes
 - 08:03 DESPACHO PILHA-DA-BATIDA-RECALCULO-INLINE: volta 1 da fatia 1 gravada em 3477bca76, com dois dublês acertados pela sessão; prova r_f1v1 na pista com 61 defeitos e 226 módulos vizinhos; releitura a armar atrás
+- 08:07 colhido CENTRAL-DE-ACAO-LISTA-F5 construtor_n1/r.rc (08:04 rc=0): cinco percursos do navegador escritos (validar três, duas de três, cobrar todos com posto, dois cliques, recusa na linha); gravados na junção que sobe, d2645470f, e em prova com cinco defeitos em r_n1
+- 08:07 CENTRAL-DE-ACAO-LISTA-F5: primeiro pouso separado em bf1d98cf6, um pai só sobre a main com o item 18: só a cobrança e os testes dela; prova r_p1 com o app chamados inteiro e 12 defeitos. Só sobe com a leitura da volta 2 verde
+- 08:07 colhido FOLHA-GESTAO-ETAPA-3 r_v1b/r.rc (08:06 rc=1): 2.590 de 2.591 verdes; cai um teste do Gerar TXT que proibia ler a pessoa aberta, leitura que esta volta criou de propósito (o botão Aprovar segue a regra da porta). Teste ajustado em 3edb2ff07, produto igual; os 73 defeitos rodam em r_v1c
+- 08:07 superado FOLHA-GESTAO-ETAPA-3 verif_v1/r.rc (08:06 rc=75): a prova não saiu verde; a leitura foi rearmada em verif_v1c, atrás de r_v1c
+- 08:08 superado FOLHA-GESTAO-ETAPA-3 r_v1c/r.rc (08:07 rc=1): erro meu, a pasta nasceu sem o remendo do item 18; nada rodou. Refeita em r_v1d
+- 08:08 superado FOLHA-GESTAO-ETAPA-3 verif_v1c/r.rc (08:07 rc=75): a leitura foi rearmada em verif_v1d, atrás de r_v1d
