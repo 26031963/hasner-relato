@@ -1,7 +1,198 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 18:05** · publicado em **28/12/2026 18:04** (UTC-3)
+> Ultima resposta processada: **28/12/2026 18:08** · publicado em **28/12/2026 18:10** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 18:08 · sessao 2e2b467fb31e · CENTRAL-DE-ACAO-LISTA-F4 · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 8 | proximo: abrir construtor na vez do aval | onde: app/chamados/services/resolver_lavrado.py:30
+
+**DIVERGENCIA**
+
+Nenhuma encontrada. Escopo, teto, ordem e rito respeitam os cortes e as leis vigentes. (x_1_aval.txt:11-14; CLAUDE.md:175-178; app/docs/CORTES.md:921,3120-3126)
+
+**OBSERVACAO**
+
+1. Crédito — `particionar_verbos` consulta o universo vivo para decidir quem recebe a pergunta. Destino vivo prevalece sobre o chamado pai, inclusive entre pessoas diferentes. `_alcances` percorre ambos os vínculos até estabilizar. Cobre essa dependência. (app/chamados/services/verbos.py:30-46; app/chamados/services/raiox.py:178-186; app/chamados/services/lista_resolver_lavrada.py:104-135)
+
+2. Âncora — a resposta e a pergunta exibida seguem o destino ou o chamado pai. `_alcances` cobre ambos e os vínculos guardados na projeção. (app/chamados/services/fio.py:98-118; app/chamados/services/resolver.py:231-254; app/chamados/services/lista_resolver_lavrada.py:115-135)
+
+3. Transferência — o alcance reúne o dono atual do chamado e o dono registrado na lista anterior. Existe teste envolvendo três pessoas e destino encerrado. Incluir também destino vivo de outra pessoa na prova. (app/chamados/services/lista_resolver_lavrada.py:107-134; app/chamados/tests/test_resolver_lavrado.py:746-761)
+
+4. Deduplicação — o crédito usa conjuntos de IDs, e a montagem produz uma linha por chamado. O encerramento por duplicata é lido do estado da pergunta. Nenhuma dependência adicional entre pessoas foi encontrada nessa etapa. (app/chamados/services/raiox.py:178-186; app/chamados/services/resolver.py:56-61; app/chamados/models.py:4243-4288)
+
+5. Fonte comum — tela `_reconciliar` → `fonte_lista_resolver` → `montar_casos`. Comando `handle` → `lavrar_lista_resolver` → a mesma fonte. O parâmetro desligado por padrão protege a reconstrução integral e individual. O teste exigido verifica expressamente a partição global. (app/chamados/services/resolver_lavrado.py:30-46; app/chamados/services/lista_resolver_lavrada.py:138-144,443-455; app/chamados/management/commands/reconstruir_lista_resolver.py:73; app/chamados/tests/test_lista_resolver_lavrada.py:275-283)
+
+6. HE — evitar tanto `pendentes_na_central` quanto a montagem descartada de `casos_de_he`. Preservar `_he_atual` e conferir a permissão de visualização. (app/chamados/services/lista_resolver_lavrada.py:140-144; app/chamados/services/resolver.py:152; app/chamados/services/resolver_lavrado.py:48-56)
+
+7. Prova — explicitar a comparação do alcance inteiro de cada lote e a saída dos cinco casos decididos, inclusive depois da troca de motivo. São condições literais do aval. (x_1_aval.txt:4,8,14)
+
+8. Rito — por estar empilhada sobre o conserto do relógio, fazer a dupla checagem de import tardio. Preservar também o `cmp` da árvore certificada e a linha LEI-AKITA no commit. (app/docs/CORTES.md:2386; .claude/skills/raias-e-pouso/SKILL.md:41-42; CLAUDE.md:62-69)
+
+**NAO VERIFICADO**
+
+- Presença do commit 012abac2f na árvore candidata, estado atual do comboio, vagas e volta do relógio em produção. [nao verificado]
+- Igualdade efetiva na sombra, tempos dos cliques, aprovação dos testes e cumprimento dos portões de pouso. [nao verificado] [nao verificado]
+
+## 28/12 18:06 · sessao bca45ebbb9f9 · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
+
+RESUMO: 4 fatias | andam sem a parte (2): 2 | primeira: J10 e J11 | proximo: autorizar a fatia 1 apos pouso da parte (1) | onde: app/ponto/motor_calculo_v2.py:1470
+
+## 1. Contrato dos 17 lugares
+
+**Limites comuns**
+
+- As três fatias do motor exigem `!` próprio e seguem o rito de mão única. O fechamento fica reservado para decisão posterior. `CLAUDE.md:163-177`
+- Os números abaixo são da fotografia de 24/12, por troca isolada. O impacto conjunto de cada fatia depois da parte (1) permanece [nao verificado].
+- `Turno.data_turno` fornece o dia da jornada. `Turno.cross_meianoite` informa a virada efetivamente ocorrida num turno completo. A virada prevista continua sendo respondida por `turno_cruza_meia_noite`, inclusive nos plantões de 24 horas. `app/ponto/turnos.py:320-331`, `app/escala/servico_jornada.py:104`
+- Cada fatia conserva o portão dos casos da MOTOR, os mutantes, a suíte inteira e a prova pela lei. Competência exportada intocada. `app/docs/CORTES.md:1017`, `app/docs/LEIS.md:138`, `CLAUDE.md:172-177`
+
+### Fatia 1 — Previsto e intervalo descontado (2 lugares)
+
+| Lugar | Função e linha atual | Troca |
+|---|---|---|
+| J10 | `_previsto_do_dia` — app/ponto/motor_calculo_v2.py:1470 | Recebe o dia declarado da jornada. |
+| J11 | `_intervalo_descontado_no_dia` — app/ponto/motor_calculo_v2.py:1556 | Recebe o mesmo dia do previsto. |
+
+**Sai:** a conversão `quando.date()` nos dois leitores. Os chamadores passam a fornecer o dia, incluindo o cálculo do intervalo mínimo no partido. `app/ponto/motor_calculo_v2.py:3214`, `:3284-3289`, `:3424`, `:3681`, `:3719-3720`
+
+**ANDA SEM A PARTE (2).** O mensal já entrega `dia_jornada` a `calcular_periodo`. A fatia aproveita esse caminho, cuja origem definitiva será `Turno.data_turno`. Enquanto existir a herança, o dia recebido ainda poderá carregar seu efeito. A chamada avulsa usa a resolução existente de J09. `app/ponto/motor_calculo_v2.py:1045-1060`, `:2798-2826`, `:2878`
+
+| Competência | Pessoas | Minutos | Linha da tabela |
+|---|---:|---:|---|
+| 10/2026 | 0 | 0 | x_3, J10 e J11 |
+| 11/2026 | 0 | 0 | x_3, J10 e J11 |
+| 12/2026 | 0 | 0 | x_3, J10 e J11 |
+| 01/2027 | 0 | 0 | x_6, J10 e J11 |
+
+- **RED primeiro:** jornada da madrugada com previstos e pausas cadastradas diferentes entre dois dias; previsto zero; cálculo avulso; partido com intervalo atravessando a meia-noite. `app/ponto/motor_calculo_v2.py:1470`, `:1556`, `:3424`
+- **Testes que protegem hoje:** `app/ponto/tests/test_e3_metade_intervalo_cadastrado.py:70`, `:93`, `:107`; `app/ponto/tests/test_ramo2b_c2_base_da_he.py:343`, `:524`; catraca em `app/ponto/tests/test_contract_no_batida_date.py:301-302`.
+- **Risco:** deslocar o piso da intrajornada ou o limite da HE para o dia errado. Quais testes efetivamente cairiam está [nao verificado]. [nao verificado]
+- **Teto proposto:** 35 linhas de produto, 100 de teste, 1 volta. Estimativa [nao verificado]. [nao verificado]
+
+### Fatia 2 — Pontualidade inteira (6 lugares)
+
+Todos pertencem a `_julgar_pontualidade`, em `app/ponto/motor_calculo_v2.py:2400`.
+
+| Lugar | Linha atual | Troca |
+|---|---|---|
+| J12 | app/ponto/motor_calculo_v2.py:2441 | Marcos pelo dia da jornada. |
+| J13 | app/ponto/motor_calculo_v2.py:2481 | Entrada prevista nesse dia. |
+| J14 | app/ponto/motor_calculo_v2.py:2506 | Dia entregue à régua da volta da pausa. |
+| J15 | app/ponto/motor_calculo_v2.py:2586 | Retira o recuo manual de um dia. |
+| J16 | app/ponto/motor_calculo_v2.py:2588 | Dia inicial recebido. |
+| J17 | app/ponto/motor_calculo_v2.py:2598 | Saída prevista no próprio dia, quando o turno previsto não cruza. |
+
+**Sai:** a derivação pelas datas da entrada real e efetiva e o recuo pela comparação de horas. A saída prevista continua sendo montada pelo juiz da virada prevista. `app/ponto/motor_calculo_v2.py:2573-2602`
+
+**ANDA SEM A PARTE (2).** Comercial e 12x36 já recebem `dia_jornada` e chamam a mesma função de pontualidade. Os seis lugares precisam mudar juntos, pois J15 atualmente compensa uma derivação que será retirada. `app/ponto/motor_calculo_v2.py:3638`, `:3741`, `:3995-4006`, `:2586`
+
+| Competência | Pessoas | Minutos | Linha da tabela |
+|---|---:|---|---|
+| 10/2026 | 5 | +2.312,4 atraso | x_4, J13 `horas_atraso` |
+| 11/2026 | 7 | +1.771,2 atraso; −33 antecipada | x_4, J13 `horas_atraso` e `horas_saida_antecipada` |
+| 12/2026 | 6 | +1.716 atraso | x_4, J13 `horas_atraso` |
+| 01/2027 | 0 | 0 | x_6, J12–J17 |
+
+J12, J14, J15, J16 e J17 tiveram zero mudança isolada nas quatro competências (x_3 e x_6, respectivas linhas). O efeito dos seis juntos está [nao verificado].
+
+- **RED primeiro:** entrada após meia-noite, saída prevista em D+1, saída diurna que escorrega para D+1, volta legítima da pausa e teto L-093. `app/docs/LEIS.md:113`, `:119`
+- **Testes que protegem hoje:** `app/ponto/tests/test_noturno_v4_janela_dia_do_turno.py:190-193`; `app/ponto/tests/test_o271_pontualidade_no_comercial.py:177`, `:237`; `app/ponto/tests/test_l093_teto_pontualidade.py:90`.
+- **Risco:** aumento indevido de desconto, especialmente pelo J13. O resultado da troca conjunta e os testes que cairão estão [nao verificado]. [nao verificado]
+- **Teto proposto:** 70 linhas de produto, 140 de teste, 1 volta. Estimativa [nao verificado]. [nao verificado]
+
+### Fatia 3 — O motor recebe o par com seu dia (6 lugares)
+
+| Lugar | Função e linha atual | Troca |
+|---|---|---|
+| J06 | `_periodos_pelo_marco` — app/ponto/motor_calculo_v2.py:635 | Células pelo dia julgado. |
+| J07 | `_periodos_pelo_marco` — app/ponto/motor_calculo_v2.py:743 | Período com dia recebido. |
+| J08 | `_periodos_pelo_marco` — app/ponto/motor_calculo_v2.py:744 | Intervalo pertencente ao mesmo turno. |
+| J09 | `_dia_do_turno_do_par` — app/ponto/motor_calculo_v2.py:1060 | Dia entregue pelo juiz à janela. |
+| J18 | `calcular_mes` — app/ponto/motor_calculo_v2.py:2798 | Dia recebido com o período. |
+| J19 | `calcular_mes` — app/ponto/motor_calculo_v2.py:2826 | Retira a herança de seis horas. |
+
+**Sai:** o segundo pareamento para obter o mapa de dias, a reconstrução pela data civil, a substituição de pares pela ata dentro do motor e a herança por distância. O adaptador conserva `Turno.data_turno` junto às pontas e aos intervalos. `app/ponto/motor_calculo_v2.py:587-588`, `:976-1004`, `:2734-2736`, `:2798-2826`, `app/ponto/adaptador_motor.py:80-82`
+
+**SÓ ANDA COM A PARTE (2) PRONTA.** A parte (1) corrige minutos da entrada. O desaparecimento da herança exige que o juiz já reconheça a jornada inteira, inclusive a pausa e o papel das marcas. Além disso, os quatro motores passam pelo mesmo adaptador. `app/ponto/motor_calculo_v2.py:587`, `:3177`, `:3325`, `:3636`, `:3979`
+
+| Linha da tabela | 10/2026 | 11/2026 | 12/2026 | 01/2027 |
+|---|---|---|---|---|
+| J06 — x_3/x_4/x_6 | 0 | 1 pessoa; −240 trabalhados, −205,2 noturnos, −239,4 HE | 0 | 0 |
+| J07 e J08 — x_3/x_6 | 0 | 0 | 0 | 0 |
+| J09 — x_4/x_6 | 0 | 0 | 1 pessoa; +239,4 trabalhados, +178,2 noturnos | 0 |
+| J18 — x_3/x_6 | 0 | 4 pessoas | 7 pessoas | 0 |
+| J19 — x_3/x_4/x_6 | 8 pessoas | 9 pessoas | 10 pessoas | 7 pessoas |
+
+J06/11 também reduz HE100 e HE100 feriado em 239,4 cada e HE100 noturna em 179,4, rubricas sobrepostas da x_4. J18 muda furos, distribuição diária e DSR, sem delta mensal de minutos listado na x_4.
+
+**Minutos do J19, sem repetição:**
+
+| Competência | Trabalhados | Noturnos | Atraso | Antecipada | Demais rubricas |
+|---|---:|---:|---:|---:|---|
+| 10/2026 | +1.020,6 | +143,4 | +217,2 | +133,8 | +499,8 HE; +60 intrajornada |
+| 11/2026 | −1,2 | 0 | +53,4 | +1.350 | +63 HE; −326,8 DSR |
+| 12/2026 | −1.486,8 | −712,8 | +439,8 | +369 | +60 intrajornada |
+| 01/2027 | +1.027,2 | +484,2 | +466,2 | +87,6 | 6 furos |
+
+Fontes das quatro linhas: x_4 `J19/competência/rubrica` e x_6 `J19/2027-01`.
+
+O mês inteiro refeito da x_5 registra 31, 46 e 59 pessoas nas competências 10, 11 e 12. O resultado exclusivo desta fatia, depois das duas primeiras, e o mensal refeito de janeiro estão [nao verificado].
+
+- **RED primeiro:** as 14 noites partidas do x_2, a col200 com os 240 minutos e a falta falsa, os pares da troca de vínculo, pausa fechada com tipo invertido e duas jornadas verdadeiras próximas. `app/ponto/turnos.py:158`, `app/docs/LEIS.md:119`, `:155`, `:158`
+- **Testes que travam:** `app/ponto/tests/test_noturno_v4_janela_dia_do_turno.py:215-227`; `app/ponto/tests/test_motor_partido_dia_do_turno.py:110`; `app/ponto/tests/test_pausa_deslocada.py:46`, `:59`; `app/ponto/tests/test_o68b_papel_da_ata_no_motor.py:105`, `:168`, `:679,`; `app/ponto/tests/test_dupla_contagem_dia20.py:30`.
+- **Bloqueio confirmado no gabarito atual:** `test_ramo2_heranca_vao.py:437-464` ainda exige 540 minutos na véspera. Para a troca de vínculo descrita, a L-132 exige 240 + 300 nos respectivos dias. `app/docs/LEIS.md:155`
+- **Teto proposto:** 350 linhas de produto, 320 de teste, 1 volta. Estimativa [nao verificado]. [nao verificado]
+
+### Fatia 4 — Fechamento, somente no papel (3 lugares)
+
+| Lugar | Função e linha atual | Contrato |
+|---|---|---|
+| J21 | `apurar_por_fatia` — app/ponto/services/fechamento.py:255 | Selecionar pelo `Turno.data_turno`, conservando a borda física. |
+| J22 | `recalcular_fechamento_mes` — app/ponto/services/fechamento.py:1048 | Descobrir dias órfãos pelo dia julgado. |
+| J23 | `recalcular_fechamento_mes` — app/ponto/services/fechamento.py:1094 | Apropriar o período órfão pelo dia recebido. |
+
+Sai a projeção civil como dona do período. A carga física continua necessária para alcançar a saída do turno. `app/ponto/services/fechamento.py:255-257`, `:1048-1098`
+
+**DEPENDE DA PARTE (2) E DA FATIA 3.** O motor ainda pode reatribuir o dia de um período recebido e descartá-lo fora da janela. `app/ponto/motor_calculo_v2.py:2798-2849`
+
+Impacto isolado: zero pessoas e zero minutos nas quatro competências (x_3 e x_6, J21–J23). A medida da troca conjunta com o motor permanece [nao verificado].
+
+**RED primeiro:** perda, duplicação, fotografia simultânea de marcas e juiz e conservação do envelope O85. Os testes existentes de referência são `app/ponto/tests/test_dupla_contagem_dia20.py:30` e `app/ponto/tests/test_o85_buraco_de_vinculo.py:82-103`. Testes exatos da D na árvore atual [nao verificado].
+
+**Teto autorizado agora:** zero linhas de produto, zero de teste, zero voltas. `app/docs/CORTES.md:1484-1486`
+
+## 2. Por que a causa D parou
+
+- A última volta perdeu 300 minutos na troca noturno → diurno, manteve duas fotografias dos fatos, encurtou a janela O85 e terminou com 17 vermelhos (x_8, verif_D4b).
+- O aval encerrou D sem nova volta. Permanece o caminho de descarte pelo dia reatribuído dentro do motor. `app/docs/CORTES.md:1484-1486`, `app/ponto/motor_calculo_v2.py:2847-2850`
+- Reabrir exige parte (2) pronta, fatia 3 certificada, fotografia comum, envelope O85 preservado, REDs nos dois sentidos da troca e novo aval. `app/ponto/services/fechamento.py:1048-1098`, `app/docs/LEIS.md:155`
+
+## 3. Ordem recomendada
+
+**1 → 2 → 3 → 4**, com a origem do dia estabilizada antes da retirada da herança e com autorização própria para reabrir o fechamento. `app/docs/CORTES.md:1017`, `:1484-1486`
+
+**Ronald, autoriza a fatia 1 (J10 e J11) assim que a parte (1) estiver no ar, para passar o dia já recebido aos leitores do previsto e do intervalo, com risco de alterar o piso e a HE e teto proposto de 35 linhas de produto, 100 de teste e uma volta, conforme `app/ponto/motor_calculo_v2.py:1470` e `:1556`?**
+
+## 4. O que a DIA solta
+
+| Obra ou programa registrado | O que falta | Peça da DIA que contribui para soltar |
+|---|---|---|
+| ESPELHO-VERDADE | Geometria única, equivalência entre desenho e soma, certificação | Parte (2), fatia 3 e fechamento. `app/docs/BACKLOG.md:1536` |
+| FOLHA-ONLINE | Fechamento e leitores sobre o mesmo fato | Fatias do motor e fechamento. Programa E5 registrado em `app/docs/BACKLOG.md:1536` |
+| MOTOR-PASSA-O-TURNO-A-VOLTA | Régua recebe o turno inteiro | Parte (2) e fatia 3. `app/docs/BACKLOG.md:962` |
+| O68 — Aposentar plano B | Pareamento do dinheiro pela autoridade | Parte (2) e fatia 3. `app/docs/BACKLOG.md:1571` |
+| DIA-ULTIMO-DIA-SALDO | Pareamento auxiliar da virada e medida | Fatia 3 e fechamento. `app/docs/BACKLOG.md:1950` |
+| DIA-GUARDA-E-PISO-SALDO | Causas F/H e proteção do dia publicado | Cobrança na virada, parte (2) e fatia 3. `app/docs/BACKLOG.md:1951` |
+| JUIZ-DO-PAR-GRUPO-1 | Segundo pouso, detector | Parte (2), seguida da medida própria. `app/docs/BACKLOG.md:961` |
+| E1-A2-VAZIO-MEDIR | Origem sem dia no fecho | Fechamento, após medida própria. `app/docs/BACKLOG.md:952` |
+| BATERIA-DINHEIRO | Quarto parâmetro, após as espúrias | Conclusão das fatias do motor e demais pré-requisitos registrados. `app/docs/BACKLOG.md:2123` |
+| APOSENTA-ORACULO | Remoção após o propositor | Parte (2) e fatia 3, além das peças restantes da DIA. `app/docs/BACKLOG.md:2969` |
+| ESMERIL-V2 e O243 | Portão 20/20 e disparo autorizado | DIA completa, incluindo os lugares restantes fora deste contrato. `app/core/contratos_estruturais.py:225-230`, `app/docs/BACKLOG.md:1965`, `:1691` |
+
+A obra específica FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO está encerrada; a dependência acima pertence ao programa de fechamento online. `app/docs/BACKLOG.md:2664`, `:1536`
+
+**Situação:** contrato em papel. Tetos propostos, medidas atuais e execução dos testes [nao verificado]. [nao verificado]
 
 ## 28/12 18:05 · sessao fa255270b1fb · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
 
@@ -1011,32 +1202,4 @@ RESUMO: verde | divergencias 0 | observacoes 9 | proximo: censo de leitores e br
 - Registro do aval de 28/12 na cópia. [nao verificado]
 - Casos do item (2), estratificação sem falsos positivos ou negativos, entrega atual da 12 e dependência de outra obra viva. O dado fornecido não comprova esses pontos. [nao verificado]
 
-## 28/12 17:16 · sessao 84e1c9b10016 · - · - · origem=Ronald (tmux)
-
-- PASSA A LER A REGRA: fechamento `app/ponto/services/fechamento.py:933-951,1181-1183` possui cobertura folha e empresa/competência. Passar cobertura à porta, total gravado em :1288, mapa diário para lavratura em :1474 e :1540.
-- JA SEGUE A COBERTURA: `app/ponto/services/efeito_ausencia.py:29-65`, `app/escala/utils.py:1289-1350`. Abono inteiro exige efeito ABONA e não parcial, `app/ponto/turnos.py:2808-2829`. DSR considera dias previstos sem trabalho e sem justificativa, `app/ponto/motor_calculo_v2.py:3028-3058,3905-3930`. Prova existente em `app/ponto/tests/test_fechamento_ausencia_pela_autoridade.py:57-75`.
-- LE O GRAVADO: `app/ponto/services/dia_pago.py:149-164,292-294` recebe e grava mapa. `app/ponto/status_dia.py:288-305` prefere status lavrado quando disponível. `app/folha/retrato_folha.py:135-159,1364-1384` lê retrato e causa gravada. `app/ponto/services/fechamento.py:2277-2285` lê fechamento guardado, recalcula os demais.
-- PASSA A LER A REGRA: `app/relatorios/cartao_pela_celula.py:418-475` deve manter dias retirados da falta no conjunto de decisões humanas. `app/ponto/services/dia_decidido.py:348-357` subtrai decididas da união de furos, órfãs e turnos abertos. `app/ponto/services/dias_em_aberto.py:80-142` herda resultado do PDF. No período livre, conferir aplicação dos totais em `app/relatorios/cartao_pela_celula.py:324-400`.
-- JA SEGUE A COBERTURA/LE O GRAVADO: calendário lê cobertura cobrança para ícone, folha para palavra, D4 para estado e DiaPago para rubrica, `app/colaboradores/services/calendario.py:718-768,867-891,1010-1024`. Espelho repassa totais e decisões, `app/ponto/services/espelho.py:609,909,1376-1395`. API app `app/api/views.py:1560-1617` lê D4 e flag de pendência. Verificar status lavrado dos dois dias, pois pode envelhecer.
-- PASSA A LER A REGRA: `app/inteligencia/resumo.py:40-58` conta registros de desconto aprovados, histórico e score gravados. `app/chamados/views.py:799-800`, `app/templates/chamados/fio_colaborador.html:62` apresenta faltas injustificadas. Preservar unidade registro, retirando registro só quando não sobrar dia efetivo. `app/relatorios/views.py:189-231` absenteísmo conta ocorrências e dias aprovados por tipo, janela civil, empresa carregada e cobertura ausente. Filtrar dias efetivos de falta; ocorrência permanece enquanto sobrar dia.
-- `app/inteligencia/management/commands/calcular_scores.py:7-26,68-94` penaliza registros não rejeitados e não abonados, incluindo os pendentes. Aplicar porta apenas à falta aprovada coberta, preservando o restante. Pontualidade herda fechamento_lido. `app/inteligencia/management/commands/gerar_alertas.py:51-69` mesmo filtro para recorrência 3+. Confirmar se alerta deve contar ausência efetiva ou inventário de atos.
-- NAO MUDA: ranking atual conta todos os tipos/status, coluna Ausências, `app/inteligencia/views.py:239-246,539-540`. Copiloto inventaria por tipo/status, `app/api/views_mensageria.py:709-786,1043-1100`. Lista administrativa por vigência/PK e chips por efeito do registro `app/ponto/views.py:2195-2230,2253-2310`. GET app de últimos registros `app/api/views.py:1867-1895`. Detalhe 360 `app/colaboradores/services/detalhe.py:104-118`. Situacional `app/colaboradores/services/situacional.py:117-216`, supervisor `app/core/views.py:390-410` medem presença, não desconto decidido.
-- Pendente jamais retira falta aprovada: `app/ponto/turnos.py:2604-2613`. Vencedor maior (data, pk) em :2872-2924. Lote de cobertura uma query por finalidade para todas as pessoas em :3426-3439.
-- Atenção à porta: `app/folha/export.py:140-143,159-162` hoje soma minutos por dia mas lista datas preservando duplicações de diversos registros. Resposta única deve preservar parcelas por registro e dia, inclusive dias de zero minutos e datas repetidas, e o conjunto cru de decididas.
-- Testes: `app/relatorios/test_espelho_ausencia_pela_autoridade.py:43-63` vencedor de cobertura; reforçar segunda ordem com zero falta após corte. `app/relatorios/tests/test_falta_um_significado.py:121-142` e `app/relatorios/tests/test_s3_cartao_le_dia_pago.py:292-328` separam furo e falta decidida. `app/ponto/tests/test_aus_espelho_2.py:28-50` resumo, filtros de score/alerta e dias do absenteísmo. `app/ponto/tests/test_h12h06b_parcial_pelo_juiz.py:140-177` DSR com abono 720/0 e parcial 479.
-- Contratos: `app/ponto/tests/test_contract_juiz_ausencia.py:38-62,105-112` autoridades, proibição de regra própria, lista e total. `app/ponto/tests/test_s3_leitor_nao_chama_motor.py:234-282` leitores do motor. `app/core/juizes.py:264-292,465-488,885-919,979-1018,1047-1052` autoridades e censo.
-- Estimativa, além porta e férias: 2–4 linhas fechamento, 5–12 espelho/cartão, 3–8 decididas, 6–12 resumo, 8–15 absenteísmo, 5–10 score, 8–15 alerta se for penalidade. 45–80 linhas de testes associados [nao verificado]. [nao verificado]
-
-## 28/12 17:16 · sessao 91c5a562bbdb · - · - · origem=Ronald (tmux)
-
-**Férias.** `faltas_periodo` conta registros aprovados cujo início está no período aquisitivo. `aplicar_art130` converte essa contagem em dias de direito e grava quando há mudança. Recomendo preservar a unidade por registro e excluir somente quando o início e todos os dias estiverem alcançados pela regra, com cobertura integral vencedora. Uma seleção de faltas e, havendo candidatas elegíveis, uma consulta de cobertura para toda a janela. `app/ferias/models.py:144-164`, `app/ferias/services.py:367-413`, `app/ponto/turnos.py:2872-2944`.
-
-**Reversão.** Existe instrumento reutilizável. O snapshot O263 guarda mensal, DiaPago motor e oráculo, inclusive ajustes, e identifica mensais inexistentes antes do recálculo. A restauração conjunta é transacional, possui DRY com conferência e precisa receber a proteção adicional contra empresa entregue exigida pelo corte. Os IDs artificiais de DiaPago são recriados e o carimbo mensal é renovado. `bin/snapshot_o263_comp10.py:20-25,98-154`, `bin/restore_o263_comp10.py:122-176`.
-
-**Gravado.** O recálculo regrava todas as rubricas mensais, previsão, abono, realização, DSR, banco e ambas as versões de DiaPago. A célula e a ata são fontes lidas pela grade. `app/ponto/services/fechamento.py:1423-1453,1465-1555`, `app/ponto/services/dia_pago.py:381-382`, `app/folha/export.py:329-339`.
-
-**Testes existentes.** A tabela do art.130 e a idempotência da sincronização permanecem. O teste de reversão conjunta já cobre restauração, linhas nascidas após a foto, isolamento do alvo e rollback. `app/ferias/test_art130.py:6-17`, `app/ponto/tests/test_porta_ausencia_ferias.py:135-143`, `app/ponto/tests/test_reversao_mensal.py:212-283`.
-
-**Cartão e resumo.** O cartão mistura datas recalculadas com horas do fechamento ou da lavratura. No período livre comum ainda publica valores de falta do motor. O resumo de inteligência conta registros aprovados de todos os tipos descontáveis. Esses caminhos precisam consumir a mesma regra, conservando as datas retiradas da falta no conjunto usado para descontar os dias decididos dos dias em aberto. `app/relatorios/cartao_pela_celula.py:85-108,140-178,419-429,473-477`, `app/ponto/services/espelho.py:1354-1378`, `app/inteligencia/resumo.py:41-46`.
-
-_8070 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8072 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
