@@ -26674,3 +26674,18 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 04:24 DESPACHO PILHA-DA-BATIDA-RECALCULO-INLINE: plano da fatia 2 (quem espera a conta e o que as telas mostram), só leitura -> Codex (brief_f2)
 - 04:24 ESCOPO-POR-BASE: cópia do comboio c15 montada com o item 18 e a chave das Contas (junção 651a2b563, refs/rescaldo/escopo-c15); a suíte inteira só larga com a r_chave5 verde, a releitura sem bloqueio e a leitura final
 - 04:24 FOLHA-GESTAO-ETAPA-3: pedido do bloco 2 pronto (construtor_b2), abre com o bloco 1 gravado
+- 04:26 colhido PILHA-DA-BATIDA-RECALCULO-INLINE r_l1c/r.rc (04:25 rc=0): lote 1 fechado, 20 de 20 defeitos pegos e o código certo verde
+- 04:26 superado PILHA-DA-BATIDA-RECALCULO-INLINE r_l1/r.rc (04:25 rc=1): as 4 quedas eram de testes vizinhos, já acertados na r_l1c
+- 04:26 colhido CENTRAL-DE-ACAO-LISTA-F3 r_b2x/r.rc (04:25 rc=0): o defeito que escapava foi pego; 61 de 61 com a r_b2w; a leitura (verif_b2x) está no Codex
+- 04:26 colhido DIA-DA-BATIDA-JUIZ-UNICO cirurgia/le_cir2/as_cegas_1/r.rc (04:25 rc=0): 68 dias: 32 a conta nova acerta e a de hoje erra, 7 a de hoje acerta e a nova erra, 21 nenhuma das duas, 8 sem resposta ou cadastro; falta a outra metade
+- 04:27 colhido PILHA-DA-BATIDA-RECALCULO-INLINE r_l3/r.rc (04:26 rc=1): 105 de 107; as duas quedas eram dos testes (versão do dia e o corte antigo da fila). Acertados em c0ddc000f (refs/rescaldo/pilha-l3b)
+- 04:27 superado PILHA-DA-BATIDA-RECALCULO-INLINE r_l123/r.rc (04:26 rc=1): esperava a r_l3; refeita como r_l123b, com os testes novos na frente
+- 04:28 colhido DIA-DA-BATIDA-JUIZ-UNICO cirurgia/le_cir2/as_cegas_2/r.rc (04:27 rc=0): com a outra metade, 136 dias: 54 a conta nova acerta e a de hoje erra, 15 a de hoje acerta e a nova erra, 48 nenhuma das duas, 16 sem lei escrita, 3 cadastro; o verificador confere os 15 (verif_cir2)
+- 04:28 superado DIA-DA-BATIDA-JUIZ-UNICO r_cir2/r.rc (04:28 rc=9): parei a prova na pista, porque os dias piorados já decidem e ela não tinha começado
+- 04:31 colhido ESCOPO-POR-BASE r_chave4/r.rc (04:31 rc=1): 3.602 testes no código certo, 1 queda, a do teste da trilha de credencial, já acertada
+- 04:31 superado ESCOPO-POR-BASE r_chave5/r.rc (04:29 rc=9): a prova dos quatro pontos mostrou 2 quedas em chamados que são da chave; acertadas em f4c98dc31, prova refeita na r_chave6
+- 04:31 superado ESCOPO-POR-BASE verif_chave4/r.rc (04:29 rc=9): relida como verif_chave6
+- 04:31 superado ESCOPO-POR-BASE verif_chave5/r.rc (04:29 rc=9): relida como verif_chave6
+- 04:31 colhido ESCOPO-POR-BASE r_quatro1/r.rc (04:31 rc=9): 9 quedas em 6.977 testes de chamados, 2 da chave e 7 dos quatro pontos; construtor_quatro2 acerta as 7, sem gastar volta, porque ninguém leu ainda
+- 04:31 superado ESCOPO-POR-BASE verif_quatro1/r.rc (04:31 rc=9): a leitura espera a prova nova
+- 04:31 colhido FOLHA-GESTAO-ETAPA-3 construtor_b1/r.rc (04:29 rc=0): Situação e ver em colunas em bff05cc5a (refs/rescaldo/folha-e3-b1), 284 linhas de produto; prova r_b1 na pista e bloco 2 no Codex
