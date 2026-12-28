@@ -1,7 +1,129 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 07:58** · publicado em **28/12/2026 07:58** (UTC-3)
+> Ultima resposta processada: **28/12/2026 08:01** · publicado em **28/12/2026 08:03** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 08:01 · sessao e3c722e43d89 · HORA-ESCRITA-LE-O-MES · leitura · origem=Code
+
+RESUMO: encerrar | cura 0 notas de 0 pessoas | piora 1 | onde: app/chamados/services/declaracao_texto.py:29
+
+### 1. Números da sonda
+
+| Medida | Total |
+|---|---:|
+| Notas lidas | 21.602 |
+| Notas classificadas como formulário | 282 |
+| Prefixo fora do formato | 0 |
+| Notas que mudam | 282 |
+| Pessoas afetadas | 132 |
+| Chamados afetados | 255 |
+| Notas de texto livre que mudam | 0 |
+| Notas que passam a não oferecer | 0 |
+
+Fonte: DADO RASPADO:3-4.
+
+### 2. Regressão
+
+**Existe outro contraexemplo**, aceito inclusive pelo `fullmatch` proposto.
+
+```text
+[Declaracao de horario] ENTRADA de 24/12: 07:00 - exemplo errado, minha hora foi doze horas e sete minutos
+```
+
+| Leitor | Hora |
+|---|---|
+| Atual | 12:07 |
+| Redução | 07:00 |
+
+O sufixo `\D*` aceita a correção escrita por extenso. O leitor atual captura `12:07` a partir da data. A redução devolve a hora expressamente corrigida pelo autor. (app/chamados/services/declaracao_texto.py:25-41)
+
+A API aceita esse conteúdo e o leitor o consome. Havendo um único marco faltante às 10:00, ambas as horas são oferecíveis. (app/api/views.py:976-983, app/chamados/services/declaracao_texto.py:145-160,640-667)
+
+O formulário verdadeiro escreve motivos fixos, enquanto a expressão proposta aceita qualquer sufixo sem dígitos. A procedência da nota não é persistida pelo campo `tipo`. (app/chamados/services/declaracao_texto.py:168-169,452-454, app/chamados/services/nota.py:75-108)
+
+O **piora 1** do resumo corresponde a esse contraexemplo demonstrado por leitura. Sua ocorrência em produção é [nao verificado].
+
+### 3. Teto gasto
+
+A redução de escopo é expressamente permitida pelo item (5) e pela PARADA 3 (c). Entretanto, continua sujeita ao PRINCIPIO, que bloqueia regressões alcançáveis por porta de produção. (CLAUDE.md:166-171,228-234,277-281)
+
+### 4. Decisão
+
+**DECIDIDO PELA LEI — PRINCIPIO e ENTRADA-DE-OBRA (5): encerrar | contestavel.** (CLAUDE.md:166-171,277-281)
+
+As 132 pessoas justificam o impacto da obra, mas a redução proposta ainda contém regressão bloqueante. A saída existente é a validação administrativa da resposta diretamente pela pergunta do formulário. (DADO RASPADO:4, app/templates/chamados/partials/modal_fio.html:224,324-327)
+
+A nota de texto livre residual vai para a lista ao DP, com solicitação de resposta pelo formulário e o aviso existente. (CLAUDE.md:268-272, app/chamados/services/aviso_pendencia.py:12-19)
+
+As duas saídas já gravadas, relatadas no anexo, seguem para decisão humana pela porta de retratação do Espelho. (app/ponto/urls.py:67, app/ponto/services/retratar_humano.py:159-191)
+
+Minutos por competência, correção individual das 282 notas e situação das duas saídas quanto à exportação: [nao verificado].
+
+## 28/12 07:59 · sessao 86c3445557bb · PILHA-DA-BATIDA-RECALCULO-INLINE · construtor · origem=Code
+
+RESUMO: achado | produto 50 de 50, teste 120 de 120 | proximo: ajustar os dois dublês fora da lista e certificar RED-CERTO | onde: app/ponto/tests/test_e4b_c5_sem_banco.py:175
+
+## Curas construídas
+
+- **Entrega ordinária:** leitor único exclui pedidos do tipo `batida`, inclusive baixados. Os sete sítios de cobertura ordinária passam a usá-lo. `app/chamados/reconciliador.py:1586`
+- **Chave:** autorização exclusiva do superusuário, comparação do valor mostrado sob trava da empresa e auditoria estrita da mudança. `app/colaboradores/services/estrutura.py:18`
+- **Consumidor:** a gravação da tentativa de recuperação passa para dentro do isolamento por colaborador. A exceção chega ao tratador existente. `app/chamados/reconciliador.py:1756`
+
+## Censo dos leitores de EventoCelula
+
+| Sítio | Pergunta |
+|---|---|
+| `app/chamados/reconciliador.py:1586` | Entrega ordinária, pendente ou histórica? |
+| `app/ponto/services/vigia_de_hora.py:107` | O dia encerrado já recebeu entrega ordinária? |
+| `app/chamados/reconciliador.py:1529` | Há entrega ordinária para a pergunta órfã? |
+| `app/chamados/reconciliador.py:1653` | Há entrega ordinária para o chamado absolvido? |
+| `app/chamados/reconciliador.py:1675` | A célula do chamado precisa de semeadura? |
+| `app/chamados/reconciliador.py:1688` | A célula da pergunta precisa de semeadura? |
+| `app/ponto/services/lastro.py:522` | Há entrega ordinária que fechará a cobrança? |
+| `app/chamados/management/commands/reconciliar_chamados.py:69` | Há entrega ordinária para premissa, pergunta ou rejunção? |
+| `app/chamados/reconciliador.py:1580` | Quais eventos estão pendentes, de ambos os tipos? |
+| `app/chamados/reconciliador.py:1600` | Quais eventos esgotaram as tentativas? |
+| `app/chamados/reconciliador.py:1619` | Quais pedidos de conta precisam de alarme? |
+| `app/chamados/reconciliador.py:1641` | Qual a idade do pendente mais antigo? |
+| `app/chamados/reconciliador.py:1720` | Quais eventos o consumidor deve processar? |
+| `app/chamados/reconciliador.py:1786` | Quais eventos recebem tentativa ou baixa? |
+| `app/chamados/reconciliador.py:1800` | Quais eventos baixados expiraram? |
+| `app/chamados/reconciliador.py:1812` | Quem é o dono do pedido financeiro? |
+| `app/chamados/reconciliador.py:1816` | O pedido financeiro continua pendente sob trava? |
+| `app/ponto/portas/celula.py:1755` | Todos os pedidos da batida receberam baixa? |
+| `app/ponto/registro_batida.py:363` | A obrigação da batida possui pedido registrado? |
+| `app/chamados/services/foto_e4b.py:281` | Qual a fotografia integral dos eventos? |
+| `app/chamados/management/commands/consumir_eventos_celula.py:36` | Quantos eventos estão pendentes? |
+| `app/chamados/management/commands/reconciliar_chamados.py:132` | Qual a saúde da fila completa? |
+
+Os dois arquivos adicionais autorizados pelo censo foram `app/ponto/services/lastro.py:522` e `app/chamados/management/commands/reconciliar_chamados.py:69`.
+
+## RED-CERTO
+
+Mutantes propostos para certificação pelo Code. Execução [nao verificado].
+
+| RED | Defeito literal a restaurar |
+|---|---|
+| F1 | `eventos_entrega_ordinaria(pendentes=False).filter(...)` → `EventoCelula.objects.filter(...)`, restaurando também o import. `app/ponto/tests/test_ponta_pequena_prazo_evento.py:233` |
+| F2 | `exclude(pedido_recalculo__contains={'tipo': 'batida'})` → `exclude(pedido_recalculo__contains={'tipo': 'batida'}, processado_em__isnull=True)`. `app/ponto/tests/test_ponta_pequena_prazo_evento.py:236` |
+| F3 | Restaurar `eventos_pendentes()` em cada um dos quatro sítios, individualmente. `app/chamados/reconciliador.py:1529`, `1653`, `1675`, `1688`. Testes em `app/chamados/tests/test_recalculo_nao_e_entrega.py:12` e `:29`. |
+| F4 | Substituir a exclusão por tipo por `filter(pedido_recalculo__isnull=True)`. O teste cobre regeneração com e sem `tipo` explícito. `app/chamados/tests/test_recalculo_nao_e_entrega.py:23` |
+| F5 | `if nova is None or not (...)` → `if nova is None`. `app/colaboradores/tests/test_empresa_recalculo_fila.py:51` |
+| F6 | `if not desatualizada and atual != nova:` → `if atual != nova:`. `app/colaboradores/tests/test_empresa_recalculo_fila.py:37` |
+| F7 | Remover a chamada `evento('alterar_batida_recalculo_na_fila', ...)`. `app/colaboradores/tests/test_empresa_recalculo_fila.py:34` |
+| F8 | Restaurar `evento('tentativa_recalculo_batida', ...)` no bloco de baixa posterior ao `except` existente. `app/ponto/tests/test_batida_recalculo_fila.py:189` |
+| F9 | Selo existente exige exatamente uma leitura da chave e igualdade das demais consultas, respostas e callbacks. Mutante: substituir a condição de leitura por `if False:`. `app/ponto/tests/test_selo_chokepoint_escrita.py:589` e `:630` |
+
+## Testes atuais e achado [nao verificado]
+
+- O teste de cadastro existente passou a enviar `fila_mostrada` nas alterações intencionais e ganhou os subtestes F6 e F7. `app/colaboradores/tests/test_empresa_recalculo_fila.py:29`
+- **Pendência:** dois dublês do lastro ainda fornecem `eventos_pendentes`. Precisam fornecer `eventos_entrega_ordinaria`. Esses arquivos ficaram fora da lista autorizada. `app/ponto/tests/test_e4b_c5_sem_banco.py:175` e `app/ponto/tests/test_o231_lastro_mede_uma_vez.py:46`
+
+Conferência estática concluída, com AST válido e `git diff --check` limpo. Diff entregue na cópia, sem commit. [nao verificado]
+
+RED executado, mutantes mortos, suíte, igualdade histórica das consultas e comportamento em produção [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=app/chamados/reconciliador.py:1586, testemunha=tipo do pedido gravado, RED=F1 a F9, quem-mais-le=vigia de hora, semeadura, vigias e consumidor, juizes novos=0, padrao=Transactional Outbox.
 
 ## 28/12 07:58 · sessao d8464e99463a · HORA-ESCRITA-LE-O-MES · leitura · origem=Code
 
@@ -764,73 +886,4 @@ RESUMO: bloqueia 5 | fila 8 | commit 1ccff577855bda0921c43df67cd8bb4a4a993e1b | 
 
 **Limite da leitura:** hash Git independente [nao verificado]. Suíte, navegador, sombra, junção, leitura final e pouso permanecem nas etapas posteriores determinadas pelo solicitante. Nenhum desses portões entrou na contagem dos cinco bloqueios. [nao verificado]
 
-## 28/12 07:07 · sessao 23e7468fc22a · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
-
-RESUMO: verde | produto 68 de 70, teste 130 de 130 | proximo: Code conferir RED-CERTO, mutantes e suíte | onde: app/chamados/services/fio.py:882
-
-Diff entregue na cópia, sem commit. [Relatório r.md](/tmp/tmp.JU0hlClBHM/r.md). [nao verificado]
-
-### Quatro curas
-
-- Perguntar exclui os atendimentos com todos os marcos já perguntados. O repasse avisa somente quando nasce pergunta. `app/chamados/services/disputa_emissao.py:1461,1609`.
-- Reenviar e encerrar mudas conferem também a identidade da resposta vigente. `app/chamados/services/fio.py:922`.
-- Recobrança conta pelo leitor das perguntas pendentes vivas. `app/chamados/services/disputa_emissao.py:2053`.
-- A auditoria da resposta registra o estado relido sob trava, preservando a resposta pelo fio legado. `app/chamados/services/fio.py:1280,1323`.
-
-### RED e mutantes
-
-| RED | Teste | Defeito literal a plantar | [nao verificado]
-|---|---|---|
-| Q1 | [Oferta repetida](chamados/tests/test_resolver_repasse_sem_reenvio.py:45) | Trocar `return orfaos_com_marcos_a_perguntar(colaborador, orfaos)` por `return orfaos`. |
-| Q2 | [Marco faltante](chamados/tests/test_resolver_repasse_sem_reenvio.py:50) | Trocar o filtro final por `return [ch for ch in orfaos if ch.pk not in fatos or not vivas[fatos[ch.pk][0]]]`. |
-| Q3 | [Repasse direto](chamados/tests/test_resolver_repasse_sem_reenvio.py:68) | Restaurar `if notificar_repasse:`. |
-| Q4 | [Resposta alterada](chamados/tests/test_resolver_repasse_sem_reenvio.py:73) | Restaurar `return _confirmacao_mais(sorted((p.pk, p.data_evento) for p in perguntas))`. |
-| Q5 | [Quantidade viva](chamados/tests/test_recobrar_questionario.py:144) | Restaurar `PerguntaDisputa.objects.filter(q_nao_respondida(), disputa=disputa).count()`, com o respectivo import. |
-| Q6 | [Estado concorrente](chamados/tests/test_resolver_repasse_sem_reenvio.py:92) | Restaurar `anterior = chamado.status_local` antes do `atomic` e reler o estado somente em `if tipo == 'erro':`. |
-| Q7 | [Terminal legado](chamados/tests/test_resolver_repasse_sem_reenvio.py:106) | Inserir antes da nota `if chamado.status_local in ENCERRADOS: return resp_final('erro', 'Este chamado já foi decidido.')`. |
-
-Q2 e Q7 são contraprovas de preservação, com falha esperada nos respectivos mutantes. Execução e motivo efetivo das quedas [nao verificado].
-
-### Chamadores do repasse
-
-Permanecem a ação manual, Cobrar dia, o passivo, os alertas e o detector de ausências. A geração conserva seus caminhos existentes e o delta sob trava governa o aviso. `app/chamados/services/acoes_disputa.py:260`, `app/chamados/services/cobrar_dia.py:49`, `app/chamados/services/pergunta_no_app.py:299`, `app/ponto/management/commands/processar_alertas_turno.py:385`, `app/ponto/management/commands/detectar_ausencias.py:818,830`, `app/ponto/management/commands/processar_alertas_avancados.py:192`.
-
-### Conferência
-
-- Dublê existente adaptado. `app/chamados/tests/test_saida_noturna_c45_sem_banco.py:380`.
-- AST dos cinco arquivos e `git diff --check` sem erros.
-- Suíte, REDs executados, mutantes, concorrência real e custo das consultas [nao verificado]. [nao verificado]
-
-LEI-AKITA: origem=app/chamados/services/disputa_emissao.py, testemunha=a pergunta viva do dia, RED=Q1 a Q7, quem-mais-le=gaveta, fio e fábrica, juizes novos=0, padrao=Single Source of Truth.
-
-## 28/12 06:55 · sessao 7c1544c92e55 · ESCOPO-POR-BASE · verificador · origem=Code
-
-RESUMO: bloqueia 3 | fila 3 | commit 71b1eccb73351e8cce3cef680e4de4b8268de52d | proximo: devolver ao Ronald (teto de 1 volta) | onde: app/colaboradores/views.py:364
-
-**BLOQUEIOS**
-
-1. **Calendário alheio continua exposto.** Supervisor com `ver_cadastro` solicita `/colaboradores/vincular/<cid-alheio>/painel/`. A busca irrestrita pelo PK permite abrir o colaborador alheio. A união acrescentada pela volta reincorpora seus calendários direto e padrão, exibindo nomes e dias. `app/colaboradores/views.py:327`, `app/colaboradores/views.py:364`, `app/templates/colaboradores/partials/painel_vinculo.html:213`.
-   - Falharia `test_painel_vinculo_recorta_calendarios_e_so_le_folgas` estendido ao GET de `self.ecs[5].colaborador_id`. `app/escala/tests/test_escopo_do_supervisor.py:206`.
-
-2. **Regressão no POST autorizado do supervisor.** Abra o modal, receba outra mensagem do colaborador e envie uma resposta normal. A resposta é gravada, mas a mensagem recebida permanece não lida. A condição nova abrange qualquer POST do supervisor. `app/chamados/views.py:987`, `app/chamados/services/fio.py:1117`, `app/chamados/services/painel.py:365`.
-   - Falharia `test_modal_recusa_sem_carimbar_e_preserva_a_leitura` ampliado com POST autorizado de resposta comum. `app/chamados/tests/test_o199_aceite_de_folga_decide_o_dia.py:218`.
-
-3. **Cache permite autorização vencida durante o pedido.** Supervisor acumulando setor DP inicia POST de aceite de folga no modal. Após a primeira consulta do recorte, outro admin remove seu setor pela porta `vincular_setor_usuario`. Retomado o primeiro pedido, a guarda de escrita reutiliza `False`, embora o perfil efetivo já seja supervisor de posto. `app/chamados/views.py:987`, `app/core/views_usuarios.py:210`, `app/colaboradores/mixins.py:197`, `app/chamados/services/validacao.py:546`.
-   - Falharia `test_folga_contestada_recortado` com os dois POSTs intercalados antes da guarda de escrita, exigindo recusa e ausência de folga nova. `app/chamados/tests/test_o199_aceite_de_folga_decide_o_dia.py:183`.
-
-**DEMAIS RESPOSTAS**
-
-- O POST recusado do modal deixa de carimbar a leitura. GET e carimbo dos perfis amplos conservam o comportamento anterior. `app/chamados/views.py:987`.
-- A recusa ainda emite a trilha obrigatória de log e o aviso da resposta. Sem HTMX, encaminha também mensagem Django. Persistência efetiva em sessão e emissão de push [nao verificado]. `app/core/respostas.py:199`, `app/core/recusa_critica.py:83`.
-- O calendário direto e o padrão do vínculo próprio continuam disponíveis. A lista e o objeto de TipoEscala no admin recebem o recorte. Os perfis amplos conservam o catálogo e os controles anteriores. `app/colaboradores/views.py:362`, `app/escala/admin.py:25`, `app/escala/escopo.py:18`.
-- A repetição da consulta de perfil por cartão foi eliminada. O teste entregue confirma deliberadamente que o mesmo objeto mantém a resposta velha após mudança de grupo. Produtor equivalente em comando ou cron [nao verificado]. `app/colaboradores/mixins.py:197`, `app/escala/tests/test_escopo_do_supervisor.py:277`, `app/chamados/tests/test_resolver_decide.py:1182`.
-
-**FILA — dono Code**
-
-- Admin de EscalaColaborador conserva a listagem e o filtro de tipos alheios, fora do cadastro TipoEscala alterado nesta fatia. `app/escala/admin.py:46`.
-- Painel conserva o botão de vincular escala recusado pelo servidor e a consulta de fase por `template_id` irrestrito, anteriores à volta. `app/templates/colaboradores/partials/painel_vinculo.html:151`, `app/colaboradores/views.py:508`, `app/colaboradores/views_fase.py:50`.
-- Saldo do RED textual registrado em x_1. Mordida específica contra a base [nao verificado]. `app/chamados/tests/test_o199_aceite_de_folga_decide_o_dia.py:324`.
-
-Classificação pelo `CLAUDE.md:166`. Identidade Git da cópia, execução dos testes e contagem atual de contas [nao verificado]. [nao verificado]
-
-_7906 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7908 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
