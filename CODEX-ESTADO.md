@@ -1,7 +1,52 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 14:23** · publicado em **28/12/2026 14:26** (UTC-3)
+> Ultima resposta processada: **28/12/2026 14:27** · publicado em **28/12/2026 14:31** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 14:27 · sessao ca1ff237c149 · PILHA-DA-BATIDA-RECALCULO-INLINE · construtor · origem=Code
+
+RESUMO: achado | produto 5 de 20, teste 50 de 60 | proximo: Code conferir C1 e C2 e levar o achado a Ronald | onde: app/templates/chamados/resolver.html:88
+
+## Entrega
+
+- **C1.** Pílula exibe o aviso no texto e no `title`, preservando o contador de dias. `app/templates/chamados/painel_gestao.html:119,121`.
+- **C2.** A marca existente acompanha o calendário da competência até seu título. `app/chamados/services/resolver_he.py:35,73`, `app/templates/chamados/partials/_resolver_pessoa.html:22`.
+- F2-15 respeitada. Nenhuma consulta, cálculo ou juiz acrescentado. `app/chamados/services/resolver_he.py:32-36`.
+
+## RED-CERTO
+
+| RED | Trecho curado | Defeito literal | Falha esperada |
+|---|---|---|---|
+| C1 | `{% if he_central.n_conta_chegando %} {{ he_central.n_conta_chegando }} pessoas com a conta chegando.{% endif %}` e `{% if he_central.n_conta_chegando %} &middot; {{ he_central.n_conta_chegando }} pessoas com a conta chegando{% endif %}` | Remover ambos os trechos. | Aviso ausente na pílula com zero dias a decidir. `app/chamados/tests/test_atalho_he_na_central.py:409` |
+| C2 | `'marca_conta': cal['marca_conta'],` | Remover esse trecho do dicionário em `app/chamados/services/resolver_he.py:73`. | Título da competência pendente perde a marca. A prova também confere 122 minutos gravados e, após relavra e baixa, 149 minutos sem marca. `app/chamados/tests/test_resolver_gaveta.py:90,114-117` |
+
+## Censo dos leitores de produção
+
+| Leitor | Estado |
+|---|---|
+| Gestão de HE, HTML. `app/ponto/views.py:977`, `app/templates/ponto/gestao_he.html:100,125` | tem marca |
+| Gestão de HE, PDF. `app/ponto/views.py:818,856-867` | tem marca |
+| Central, pílula. `app/chamados/views.py:838,858`, `app/templates/chamados/painel_gestao.html:119,121` | tem marca |
+| Central, gaveta. `app/chamados/views.py:865-869`, `app/templates/chamados/partials/_he_da_central.html:3,21` | tem marca |
+| Relatórios, atalho. `app/relatorios/views.py:52`, `app/templates/relatorios/index.html:129,133` | tem marca |
+| Resolver, calendário da pessoa. `app/chamados/services/resolver_he.py:35,73` | tem marca |
+| Resolver, ato individual e coletivo. `app/chamados/views_resolver.py:442` | tem marca no calendário recebido |
+| Gestão de HE, seleção para atos. `app/ponto/services/gestao_he.py:455-460`, `app/ponto/views.py:600,671` | falta na saída operacional, composta por dias e minutos |
+| Resolver, lista e contadores. `app/chamados/services/resolver.py:70-83`, `app/chamados/views_resolver.py:174-194`, `app/templates/chamados/resolver.html:88` | falta |
+| Resolver, fotografia da lista. `app/chamados/services/lista_resolver_lavrada.py:85,113-118` | falta |
+
+## Achado fora da lista autorizada
+
+A lista principal da Resolver também exibe a frase com os minutos gravados de HE sem a marca. O transporte perde a informação ao montar os casos. É outro leitor da mesma classe. `app/chamados/services/resolver.py:75-83`, `app/chamados/services/resolver_caso.py:165`, `app/templates/chamados/resolver.html:88`.
+
+## Conferência
+
+- AST dos três arquivos Python alterados conferida.
+- Igualdade byte a byte do template-base conferida ao suprimir os dois ramos condicionais. `app/templates/chamados/painel_gestao.html:119,121`.
+- Diff entregue nos cinco arquivos autorizados, sem commit. [nao verificado]
+- Execução dos RED, mutantes, suíte, HTML renderizado e comportamento em produção [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=`app/ponto/services/conta_pendente.py:8`, testemunha=`conta_pendente`, RED=C1 e C2, juízes novos=0, padrão=Single Source of Truth.
 
 ## 28/12 14:23 · sessao d6405c6ac598 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
 
@@ -1014,24 +1059,4 @@ Queda esperada na asserção de `RuntimeError`, linha 986, porque o `atomic` int
 
 Diff restrito aos três arquivos autorizados, com 12 adições e 3 remoções de produto, 13 adições e 2 remoções de teste. [nao verificado]
 
-## 28/12 12:24 · sessao d3598947dd8c · - · - · origem=Ronald (tmux)
-
-B1 e B5 conferem. Ambos são entregas obrigatórias incompletas, com produtor de produção. B5 também é regressão da volta 1. CLAUDE.md:166-171.
-
-- B1. A pessoa sem mensal e sem `DiaPago` sai dos dois universos. O comparador devolve `{}` se falta mensal, antes de examinar `ESGOTADA`. app/folha/export.py:904-909, app/folha/porta_export.py:537-566,699-712, app/relatorios/cartao_pela_celula.py:255-269. RED: recuperável = 1 esperando; quinta falha = 0 esperando, 1 sem referência, medida FALHOU. app/folha/porta_export.py:1282-1287. Estimativa 25–40 linhas de produto, 25–45 de teste [nao verificado].
-- B5. O PDF sobrescreve o ID por matrícula, inclusive com retidos. O parser também sobrescreve o nome pelo último cadastro. app/folha/validacao_pdf.py:68-75,105-113, app/folha/pdf_export.py:120-124,149-154. A edição aceita código numérico sem unicidade. app/colaboradores/views.py:1512-1514,1581-1590, app/colaboradores/models.py:311-315. RED: pendente emissora e retida com mesma matrícula, marca e referência da emissora; duas emissoras, ambiguidade declarada. Transportar proveniência de quem efetivamente produziu linhas, app/folha/export.py:830-855. Estimativa 25–45 linhas de produto, 35–60 de teste [nao verificado].
-
-Censo adicional:
-
-- Retrato, PDF, Raio-X, gestão e gaveta pessoal, sim. app/folha/views_retrato.py:210-214,341-351,497,580-597, app/folha/views_gestao.py:68-83,100-103,180.
-- Ranking HE e apuração individual, sim. app/folha/services/ranking_he.py:134-197,238-245.
-- Rescisão HTML/PDF, sim. app/templates/folha/_rescisao_posicao.html:30-39,52-54, app/folha/views_rescisao.py:90-103.
-- Horas, inconsistências, extrato parcial HTML/CSV, sim. app/relatorios/views.py:65-84,116-161,192-217,595-663.
-- Ranking furos HTML/PDF, sim. app/relatorios/views.py:1757-1808,1825-1831.
-- Pendências cadastro/espelho, sim para linhas existentes. A seleção antecede a marca, portanto omite pendentes sem outro motivo. app/relatorios/views_pend.py:35-47,84-105, app/relatorios/pendencias.py:123-134,169-180.
-- Prévia TXT/Raio-X/retidos, não para primeira conta. O universo só contém mensais. app/folha/fora_da_folha.py:147-151, app/folha/views.py:412-422,505,780. A tela sem mensal recusa genericamente, sem botão que alcance o POST com a frase correta. app/folha/views.py:248-253,577-590. RED: GET da empresa sem mensal, aviso conta chegando, zero elegíveis, botão ausente; após baixa, botão disponível.
-- Prévia de proposta tem marca na linha/CSV, mas inclui os números no agregado e omite pendente sem mensal. app/folha/previa.py:50-57,119-151, app/folha/views.py:886-903,929-937,949-961.
-- Central e relatórios, contador HE e gaveta, não. A fotografia ignora `conta_pendente`. app/ponto/services/gestao_he.py:484-542, app/chamados/views.py:846-869. Manter o recorte do ato de decidir pelo produtor real, app/ponto/services/gestao_he.py:422-452.
-- Prontidão API e inteligência contam elegibilidade do TXT como antes, sem aviso de espera. app/api/views_mensageria.py:265-319, app/inteligencia/calculadores.py:208-231,269-291. Alcance contratual de novo aviso nesses leitores [nao verificado].
-
-_7991 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7992 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
