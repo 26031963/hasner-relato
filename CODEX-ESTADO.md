@@ -1,7 +1,66 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 14:27** · publicado em **28/12/2026 14:31** (UTC-3)
+> Ultima resposta processada: **28/12/2026 14:32** · publicado em **28/12/2026 14:36** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 14:32 · sessao 125c692e7a82 · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
+
+RESUMO: encerra e volta | pioras confirmadas 5 de 18 | commit 7e13b7c1b64d62c345c7b815862eb5cf064fcc5e | proximo: devolver a lista | onde: app/ponto/turnos.py:1366
+
+**1. Os 18 dias pela lei**
+
+1. **col1109 21/12 — piora confirmada.** A jornada começou em 20/12 às 19:15. O dia 21 deve receber zero. A nova cria 395,1 min trabalhados e 60 pagos indevidamente. L-085, `app/docs/LEIS.md:119`.
+2. **col879 26/09 — sem resposta da lei.** Três entradas concorrentes e duas possíveis saídas. O envelope permite 1.469,1 min, mas não determina qual marca fecha a jornada. L-087, `app/docs/LEIS.md:121`, `app/docs/CORTES.md:911`.
+3. **col988 16/10 — cadastro.** Jornada cadastrada de 720 min contra marcos 07–15. A queda de 728,5 para zero não pode ser certificada como acerto. L-084, `app/docs/LEIS.md:118`.
+4. **col820 28/10 — piora confirmada.** Devido 19:06–22:00 = 173,7 min pela janela do dia. A nova soma 436,7 min pertencentes ao dia 29, exatamente 480 menos 43,3 de pausa. L-085/L-097, `app/docs/LEIS.md:117-119`.
+5. **col297 21/09 — ambas erram.** A jornada iniciada às 23:15 está sem fechamento comprovado. Hoje atribui-lhe o agrupamento errado, com zero trabalhado. A nova fica 1.100,4 min mais longe do zero comprovável e cria 620,1 de HE. L-085/L-087/L-132, `app/docs/LEIS.md:119,121,155`.
+6. **col868 14/10 — piora confirmada.** As marcas matinais pertencem à jornada iniciada em 13/10 às 19:05. Devido no dia 14: zero. Nova: 293,3. `app/docs/LEIS.md:119`.
+7. **col868 18/10 — piora confirmada.** Mesma figura, jornada iniciada em 17/10 às 18:59. Devido no dia 18: zero. Nova: 280,7. `app/docs/LEIS.md:119`.
+8. **col924 13/09 — sem resposta da lei.** Sem célula, não está determinado se 23:01 encerra a jornada ou inicia outra. A nova incorpora trabalho até 14/09 às 21:23, acrescentando 74,4 de trabalhado e 134,4 de HE. `app/docs/LEIS.md:121,158`, `app/docs/CORTES.md:911`.
+9. **col924 21/09 — sem resposta da lei.** Se a S das 13:04 do dia 22 realmente encerra o dia 21, o par cabe nas 26 h. Seu papel permanece indeterminado. A nova acrescenta 1.189,8 trabalhados e 845,9 de HE. A marca retratada não participa. `app/docs/LEIS.md:76,121`, `app/docs/CORTES.md:911`.
+10. **col451 05/10 — sem resposta da lei.** A E das 06:56 pode pertencer ao plantão anterior ou iniciar o par de 24 h que a nova remunera. Falta pausa fechada para aplicar L-115. `app/docs/LEIS.md:158`.
+11. **col451 23/10 — sem resposta da lei.** Mesma ambiguidade. Este dia já foi expressamente destinado à lista do admin. `app/docs/CORTES.md:908`.
+12. **col788 24/09 — ambas erram.** Hoje inclui 57,9 min adicionais ao bloco de 480. A nova elimina esse acréscimo, mas indeniza 60 min apesar da pausa registrada superar 60 min. Fica 57,9 min mais perto no trabalhado e piora 60 na pausa paga. `app/docs/LEIS.md:79-82,117`.
+13. **col788 30/09 — ambas erram.** Há pausa de 113,9 min e fechamento às 21:59. Pela janela 14–22, o trabalhado fica entre 419,2 e 479,2, conforme a incidência do desconto da pausa já fora da janela. A nova, 959,2, fica entre 54,4 e 174,4 min mais longe e cria 120 de pausa paga. Recorte exato [nao verificado]. `app/docs/LEIS.md:79-82,117`.
+14. **col788 02/10 — sem resposta da lei sobre o agrupamento.** Se todas as pernas formassem uma jornada, 1.536,3 brutos menos 164,8 de pausas dariam os 1.371,5 da nova. A pertença do bloco iniciado às 00:02 ao dia anterior exige confirmação. Os 951,5 de HE não se justificam pelo teto. `app/docs/LEIS.md:117,119`, `app/docs/CORTES.md:911`.
+15. **col820 05/10 — piora confirmada.** O par fechado comprovado é 20:14–21:22 = 68,9 min. A E isolada posterior não tem pausa fechada que autorize L-115. A nova acrescenta 1.228,2 trabalhados e 748,2 de HE. `app/docs/LEIS.md:119,158`.
+16. **col879 16/10 — ambas erram.** 19:55:22–05:00 menos 60 = 484,6 min. Hoje: 480. Nova: 1.771,6, incluindo os 1.287 min do par seguinte. Fica 1.282,4 min mais longe e cria 747 de HE expressamente vedados neste dia. `app/docs/CORTES.md:916,967`.
+17. **col302 06/12 — ambas erram na leitura fornecida.** Se a última S encerra o par, devido 1.441,4 − 60 = 1.381,4, pausa paga zero. A nova fica 1.321,4 min mais perto no trabalhado, mas paga 60 indevidos. Confirmação do fechamento [nao verificado]. `app/docs/LEIS.md:79-82`, `app/docs/CORTES.md:908,911`.
+18. **col627 17/12 — ambas erram.** Devido 660,4 min no dia 17 e 653,2 no dia 18. Hoje acumula os dois; a nova também funde as jornadas e fica mais 13 min distante. O segundo plantão já consta como jornada própria em `app/docs/CORTES.md:1078`. L-085, `app/docs/LEIS.md:119`.
+
+**2. Causas agrupadas no produto x_2**
+
+- **Dias 1, 6 e 7:** regressão na atribuição do dia. `papel_por_minuto_da_ata` passa a publicar donos também pelas luzes; `parear_turnos` interrompe o turno por dono diferente ou outra entrada; `_mk` privilegia esse dono. `app/ponto/turnos.py:1768,1199,1362-1369,301`.
+- **Dias 4, 15, 16 e 18:** persiste a herança de até seis horas do motor, capaz de sobrepor o dia reconhecido pelo juiz. Já existia e o candidato amplia sua exposição. `MotorBase.calcular_mes`, `app/ponto/motor_calculo_v2.py:2819-2843`.
+- **Dias 5, 8–14 e 17:** a combinação do fecho até 26 h com reconhecimento de continuidade e dispensa da ata curta amplia os pares aceitos. A remoção do teto antigo é autorizada. O agrupamento incorreto é o risco da implementação. `parear_turnos`, `app/ponto/turnos.py:1372-1432,1529,1568-1586`.
+- `periodos_de_turnos` entrega `atas_curtas` como recusadas ao leitor do motor, embora preserve os períodos geométricos. Isso permite que a conta divirja dos turnos apresentados. `app/ponto/adaptador_motor.py:54-56`, `app/ponto/motor_calculo_v2.py:676,744-748`.
+- A passagem exata de cada marca pelos ramos acima, sem a ata completa e sem rastreio da execução, permanece [nao verificado].
+
+**3. Jornada de 24 horas**
+
+- TETO-VIRA-AVISO: “o teto previsto+4h deixa de cortar o par e vira aviso; o corte de 26 h continua”. E “jornada longa vira aviso para conferir, nao HE automatica”. `app/docs/CORTES.md:911`.
+- As 26 h continuam como limite de fecho. Dentro dele, a existência de um par ainda depende do papel das marcas. `app/docs/PROMPTS.md:2852`, `app/ponto/turnos.py:367,1058-1066`.
+- L-115 determina: “essa batida e a SAIDA do turno pela posicao, qualquer que seja o tipo GRAVADO”, depois de pausa fechada. Sem essa condição, não resolve a concorrência entre saída de ontem e entrada de hoje. `app/docs/LEIS.md:158`.
+
+**4. Critério de fechamento**
+
+**Encerra.** O x_1, item (4), exige “nenhum dia que hoje esta certo pela lei passa a errado” e determina “se ainda piora alguem [...] encerra e volta a mim com a lista”. `x_1_aval.txt:8`.
+
+O caso de origem tem gabarito de 525 min trabalhados e zero pausa paga. Seu resultado específico nesta volta [nao verificado].
+
+**5. Proibido**
+
+- Catraca e placar: nenhum arquivo correspondente no diff x_2. Juiz novo independente não identificado. `app/ponto/turnos.py:1164,1601`.
+- O diff altera reconhecimento de pausas, base de HE e releitura do calculador. Os limites numéricos das classes e o raio de 90 min são preservados. `app/ponto/turnos.py:891,1235,1601`, `app/ponto/motor_calculo_v2.py:838,3339,3997`.
+- O alcance financeiro exclusivamente restrito à entrada antes do marco não está demonstrado. `reler`, `app/ponto/calculador/periodo.py:622,765-790`.
+
+**6. Parte aproveitável e parte que carrega as pioras**
+
+- Acertos observados na entrada antes do marco e preservação de sua base financeira. `app/ponto/motor_calculo_v2.py:2054-2079`, `app/ponto/calculador/alimentacao.py:182-187`.
+- Acertos observados no reconhecimento de pausa e saída posicional. `app/ponto/turnos.py:840-843,1398-1413`.
+- O aviso C9 é coerente com o corte. `app/ponto/turnos.py:173-194,1557-1564`.
+- As pioras concentram-se na atribuição do dia, no fecho e na continuidade ampliados, com exposição da herança legada. `app/ponto/turnos.py:1366-1432`, `app/ponto/motor_calculo_v2.py:2819-2843`.
+- A segurança de cada mudança isoladamente [nao verificado]. Os acertos foram medidos sobre o candidato conjunto.
 
 ## 28/12 14:27 · sessao ca1ff237c149 · PILHA-DA-BATIDA-RECALCULO-INLINE · construtor · origem=Code
 
@@ -977,86 +1036,4 @@ A chave controla apenas emissão app. Pedido financeiro esgotado e regeneração
 
 REDs e estimativas encaminhados à coordenação. Testes sem foto e sem pedido devem voltar em `app/ponto/tests/test_tela_gestao_he.py:100-116`, `app/ponto/tests/test_tela_gestao_he_filtros.py:299-325`.
 
-## 28/12 12:24 · sessao 082b8a012358 · ESCOPO-POR-BASE · construtor · origem=Code
-
-RESUMO: verde | produto 15 de 15, teste 15 de 15 | proximo: Code certificar RED-CERTO e opus verificar diff | onde: app/core/credenciais.py:57
-
-### Cura
-
-- As três travas exigem transação aberta e executam dentro de `transaction.atomic(savepoint=False)`.
-- Preservados os casos sem trava, a ordem das consultas e as mensagens existentes, por leitura do diff.
-
-Referências: `app/core/credenciais.py:57–67`, `app/colaboradores/services/estrutura.py:397–405`.
-
-### Varredor
-
-Antes, rc 1.
-
-```text
-select_for_update: total=76 sob_atomic=73 arquivos=32 VIOLACAO=3
-```
-
-Depois, rc 0.
-
-```text
-select_for_update: total=76 sob_atomic=76 arquivos=32 VIOLACAO=0
-```
-
-Testemunha: `bin/atomicidade_da_porta.py:97`.
-
-### Chamadores
-
-| Chamador | Transação |
-|---|---|
-| `_travar_alvo` — `app/core/credenciais.py:71` | Herdada dos chamadores abaixo |
-| `trocar_senha_do_dono` — `app/core/credenciais.py:308` | Decorador:292 |
-| `executar_desligamento` — `app/colaboradores/services/desligamento.py:186` | Bloco:157 |
-| `ContasAdmin._travar_objeto` — `app/core/admin.py:141` | Decoradores:153,162,176 |
-| `api_webview_token` — `app/api/views.py:3023` | Bloco:3022 |
-| `entrar_webview` — `app/core/views.py:1259` | Decorador:1244 |
-| `ContasAdmin.delete_queryset` — `app/core/admin.py:188` | Decorador:184 |
-| `ligar_conta` — `app/colaboradores/services/estrutura.py:419` | Bloco:414 |
-| `desligar_conta` — `app/colaboradores/services/estrutura.py:460` | Bloco:450 |
-| `_excluir` — `app/core/views_supervisao_campo.py:232` | `travar=False`; `gravar` abre transação:261 |
-
-Chamadores indiretos de `_travar_usuario` via `_travar_alvo` e `_travar_alvo_colaborador`:
-
-| Chamador | Transação |
-|---|---|
-| `resetar_para_cpf` — `app/core/credenciais.py:103` | Decorador:96 |
-| `definir_senha_temporaria` — `app/core/credenciais.py:121` | Decorador:118 |
-| `alternar_acesso` — `app/core/credenciais.py:139` | Decorador:136 |
-| `definir_acesso` — `app/core/credenciais.py:161` | Decorador:153 |
-| `alterar_perfil` — `app/core/credenciais.py:193` | Decorador:184 |
-| `resetar_onboarding` — `app/core/credenciais.py:219` | Decorador:212 |
-| `resetar_senha_de_sistema` — `app/core/credenciais.py:252` | Decorador:249 |
-| `alternar_ativo_de_sistema` — `app/core/credenciais.py:278` | Decorador:275 |
-| `ficha_usuario_acao` — `app/core/views_usuarios.py:361` | Decorador:350 |
-| `executar_desligamento` — `app/colaboradores/services/desligamento.py:174,187` | Bloco:157 |
-| `executar_reativacao` — `app/colaboradores/services/desligamento.py:325` | Bloco:324 |
-| `editar_colaborador` — `app/colaboradores/views.py:1605` | Bloco:1603 |
-| `disparar_onboarding` — `app/colaboradores/views.py:1824` | Bloco:1823 |
-| `disparar_onboarding_massa` — `app/colaboradores/views.py:1850` | Bloco:1849 |
-
-Nenhum chamador de produção sem transação na leitura estática acima.
-
-### RED-CERTO
-
-T1 em `app/core/tests/test_chave_contas.py:981–989`.
-
-**Mutante literal:** retirar esta linha de `app/core/credenciais.py:59`.
-
-```python
-if not transaction.get_connection().in_atomic_block: raise RuntimeError('A trava das contas exige uma transação aberta.')
-```
-
-Queda esperada na asserção de `RuntimeError`, linha 986, porque o `atomic` interno passaria a permitir a chamada fora de transação. [nao verificado]
-
-### Pendências de certificação
-
-- T1, RED na base, morte do mutante e selo completo `bin/tests/test_atomicidade_da_porta.sh:27`. [nao verificado]
-- Contagem efetiva de consultas e comportamento das telas em execução. [nao verificado]
-
-Diff restrito aos três arquivos autorizados, com 12 adições e 3 remoções de produto, 13 adições e 2 remoções de teste. [nao verificado]
-
-_7992 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7993 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
