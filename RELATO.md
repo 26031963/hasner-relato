@@ -27091,3 +27091,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 11:18 DESPACHO UAC-DOIS-NOMES-E-PRACA-2812-1115: conferência do aval, emenda do contrato dos itens (1) a (3) e contrato do item (4) -> Codex leitura | registro e pedidos dos blocos fechados -> sessão
 - 11:18 UAC-DOIS-NOMES-E-PRACA-2812-1115: as três leituras esperam a bateria da cobrança soltar a VM; a tela em sombra, as vagas de construtor e o miolo M1 armado não mudam, como o aval manda
 - 11:19 colhido EVENTO-PRESO-PELA-CONVERSA r_v2/r.rc (11:19 rc=0): a cura reduzida (196675887) verde na pista, com os leitores e os defeitos plantados; a leitura do Codex (verif_v2) abre quando a VM soltar
+- 11:30 PILHA-DA-BATIDA-RECALCULO-INLINE fatia 2: r_f2l2 acusou 1 teste vermelho entre 1.421, um dublê que não conhecia duas funções novas; acertado em b44585a36, só teste, uma linha; refaz só a metade que caiu (r_f2l2b) e a leitura verif_f2l2 passa a esperar por ela
+- 11:30 superado PILHA-DA-BATIDA-RECALCULO-INLINE verif_f2l2/r.rc (11:30 rc=9): lançador antigo parado pela sessão para esperar a r_f2l2b; o novo está armado
+- 11:35 colhido ESCOPO-POR-BASE r_quatro8/r.rc (11:35 rc=0): os 3 casos dos quatro pontos (84434f72a) verdes na pista, 10.481 testes e os 17 defeitos pegos; a leitura do Codex (verif_quatro8) espera a VM; sobe depois da chave
