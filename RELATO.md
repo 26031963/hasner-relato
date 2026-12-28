@@ -1,4 +1,4 @@
-PAREI: ! CLEAR | espera Ronald
+RESPONDIDA por clear_auto (20:33): PAREI: ! CLEAR | espera Ronald
 RESPONDIDA por clear (20:26): PAREI: ! CLEAR | espera Ronald
 RESPONDIDA por clear_auto (20:02): PAREI: ! CLEAR | espera Ronald
 RESPONDIDA por construtor_1d (18:50, censo fechado): PAREI: censo-PROVA-NA-MEMORIA | espera Codex
@@ -27625,3 +27625,7 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 20:29 DESPACHO DIA-DA-BATIDA-JUIZ-UNICO: o teste do m15 (construtor_p1u, primeiro da vez) -> Codex construtor, abre quando a bateria do c27 soltar a máquina; a volta do meio (volta_p7b, 46dcf80d3) já pede a pista 3
 - 20:29 VEZ: soltas as cinco provas que estavam em pausa pela r_p6 (avisos da Resolver, data digitada, releitura só da pessoa, senha, tela no desenho); seguem em pausa só r_m2b do ESCOPO e r_j3 da F5
 - 20:30 fim de marco: a prova da parte (1) colhida, o teste que falta e a volta largados; todo trabalho vivo está destacado; estado em logs/sessao/CONTINUA-2812-2000.md
+- 20:34 colhido DIA-DA-BATIDA-JUIZ-UNICO volta_h2/r.rc (20:32 rc=1): cobrança na virada, suíte inteira com 22.903 testes e 1 vermelho, o contrato que recusa `ponto` importado no topo de `chamados` (disputa_emissao.py:6). O módulo já existe no ar e só uma função o usa; o import desce para ela, sem mudar regra
+- 20:34 superado DIA-DA-BATIDA-JUIZ-UNICO verif_h2/r.rc (20:32 rc=75): não abriu porque a volta teve vermelho; refaz no commit novo
+- 20:34 DESPACHO DIA-DA-BATIDA-JUIZ-UNICO: o import da cobrança na virada (construtor_H3, até 2 linhas) -> Codex construtor, abre quando a bateria do c27 soltar a máquina; depois volta_h3 e verif_h3
+- 20:34 colhido ESCOPO-POR-BASE r_uac7/r.rc (20:27 rc=0): tela no desenho, 29 testes verdes e os 2 defeitos que tinham escapado agora caem no teste certo; volta_uac7 na pista 3 desde 20:32, verif_uac7 armada atrás
