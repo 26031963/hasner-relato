@@ -1,7 +1,272 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 21:08** · publicado em **27/12/2026 21:10** (UTC-3)
+> Ultima resposta processada: **27/12/2026 21:13** · publicado em **27/12/2026 21:17** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 21:13 · sessao 119056a7f945 · FOLHA-GESTAO-ETAPA-3 · leitura · origem=Code
+
+RESUMO: achado | proximo: decidir as divergencias de situacao e frescor, mantendo os blocos independentes despachaveis na sua vez | onde: app/docs/CORTES.md:2953-2963
+
+# PARTE A — Dossiê FOLHA-GESTAO-ETAPA-3
+
+## Abertura da obra
+
+O corte literal FOLHA-IGUAL-A-ANTIGA-2712-2015 autoriza os itens (1) a (5), com as correções de x_4 incorporadas. A troca do menu é outro pouso. `app/docs/CORTES.md:2948-2964`.
+
+A comparação x_5 é o inventário de referência desta obra, com 173 itens. Seus resultados passam aos pedidos de construção abaixo. A reprodução integral da comparação foi dispensada no pedido.
+
+A cópia contém os arquivos de produto das etapas 1 e 2. O BACKLOG registra a etapa 1 no ar em `6cea42d80` e a parte A da etapa 2 em `b0e567457`. `app/docs/BACKLOG.md:3065-3068`.
+
+O hash informado é `952cabf7ba879fdb5eb5a93b071195bc1ad6bd6e`. A confirmação independente do HEAD está [nao verificado], pois a árvore fornecida não possui o diretório Git.
+
+### Entrada de obra
+
+| Pergunta | Resposta |
+|---|---|
+| Já faz | Parcialmente. A Folha possui motivos, pessoas, horas gravadas, PDF, Raio-X do recorte, TXT, rescisão e histórico. Faltam as leituras e atos do corte. `app/folha/views_gestao.py:59-179` |
+| Quanto afeta | 609 pessoas em dezembro e 661 em novembro, conforme x_6, pela autoridade `app/ponto/services/fechamento.py:511-571`. |
+| Cabe em saída existente | Sim. Reutilizar leitores, portas de aprovação e reabertura, filtros, paginação e atalhos existentes. `app/docs/CORTES.md:2953-2957` |
+| Depende de juiz em obra | Os juízes necessários já existem, com ressalva da apresentação da situação e da atualização do retrato. `app/ponto/services/fechamento_lista.py:52-143`, `app/docs/BACKLOG.md:2842`. |
+| Apetite | Três blocos, um pouso, teto global de três voltas nos itens (1) a (5). `app/docs/CORTES.md:2960-2961`. |
+
+Os números fornecidos satisfazem o limite de impacto da ENTRADA-DE-OBRA. A conferência independente da sonda permanece [nao verificado]. `CLAUDE.md:255-281`.
+
+---
+
+## 1. De onde sai cada dado
+
+A autoridade da lista anterior é `montar_resumos(qs_colab, fech_por_colab, mes, ano, empresa_id)`. Retorna a lista ordenada e o mapa de vínculos de referência. A primeira página e os lotes seguintes usam essa mesma função. `app/ponto/services/fechamento_lista.py:52-59,67-143`, `app/ponto/views.py:1104-1118,1163-1183`.
+
+| Dado | Fonte e representação |
+|---|---|
+| Colaborador | Cadastro do universo da competência, uma linha por pessoa. `app/ponto/services/fechamento_lista.py:75,94-120` |
+| Posto | Posto do cadastro da pessoa. `app/templates/ponto/_fech_linha.html:34` |
+| Escala | Vínculo de referência que responde pela janela da competência, com tipo e início. `app/escala/alimentacao.py:346-393` |
+| Situação | `FechamentoMensal.status`, existência do mensal e turnos abertos gravados. `app/templates/ponto/_fech_linha.html:59-75` |
+| Prontidão | `prontidao(fech, rows=...)`, retorna percentual, previsto, trabalhado e condição de medição. `app/folha/export.py:1203-1285` |
+| Entra na folha | `classificar_export`, adaptado por `_folha_do_juiz`. Veredito e motivo. `app/ponto/services/fechamento_lista.py:33-49,85-92` |
+| Causa provável | `FechamentoMensal.causa_espelho`, JSON materializado no fechamento. `app/ponto/services/fechamento.py:1347-1360` |
+| Evidência | Campo `evidencia` do mesmo JSON. `app/templates/ponto/_fech_linha.html:35-39` |
+| Trabalhadas | `horas_trabalhadas`, horas decimais gravadas. `app/ponto/models.py:417` |
+| Noturnas | `horas_noturnas`, horas decimais gravadas. `app/ponto/models.py:418` |
+| Extras | `horas_extras`, horas decimais gravadas. `app/ponto/models.py:419` |
+| DSR | `horas_reflexo_dsr`, horas decimais gravadas. `app/ponto/models.py:472` |
+| Turnos abertos | `turnos_abertos`, quantidade inteira de turnos gravada. `app/ponto/models.py:434`, `app/ponto/services/fechamento_lista.py:123` |
+| Inconsistências | `inconsistencias`, quantidade gravada. `app/ponto/models.py:474` |
+| Banco de horas | `saldo_banco_horas`, horas decimais com sinal. `app/ponto/models.py:473` |
+| Aprovado quando | `aprovado_em`, data e hora do carimbo. `app/ponto/models.py:480` |
+| Ausências | Registros da pessoa dentro da janela da empresa, de todos os estados, ordenados por data. Quantidade e lista. `app/ponto/views.py:1023-1031` |
+| Justificativas | Registros pela data do turno dentro da janela, até dez, mais recentes primeiro. O contador do painel é o comprimento dessa lista limitada. `app/ponto/views.py:1023-1027`, `app/templates/ponto/partials/painel_fechamento.html:62-73` |
+
+### Particularidades do percentual
+
+O percentual é limitado a 100. O numerador usa o relógio realizado acrescido do abono, em minutos, e o denominador usa os minutos previstos. A coluna Trabalhadas expressa as horas líquidas do fechamento. Os valores têm significados diferentes. `app/folha/export.py:1253-1285`, `app/ponto/models.py:445-450`.
+
+Há condições de espelho cego, ausência de vigência, afastamento e falta de cálculo. Devem conservar as apresentações correspondentes da tela anterior, inclusive a ausência de percentual em Todas as empresas. `app/folha/export.py:1203-1258`, `app/templates/ponto/_fech_linha.html:5-28`.
+
+### Decisão técnica da pessoa aberta
+
+Usar o mensal gravado também para banco, inconsistências, situação, causa e turno aberto. As quatro horas já seguem essa fonte na etapa 2. `app/folha/views_gestao.py:92-97`.
+
+O painel anterior usa `fechamento_lido`, que pode derivar valores em memória nas competências sem guarda. Essa é uma diferença existente entre painel e lista anterior. `app/ponto/views.py:1016-1019`, `app/ponto/services/fechamento.py:804-818,2277-2285`.
+
+Para cumprir o item (3), a nova apresentação deve consultar `prontidao` somente para a pessoa aberta, ler sua causa gravada e usar as consultas de ausências e justificativas já praticadas. `app/docs/CORTES.md:2955`, `app/folha/export.py:1203-1285`, `app/ponto/views.py:1023-1031`.
+
+Há uma limitação importante no reaproveitamento integral de `montar_resumos`. Mesmo recebendo uma pessoa, a função chama `classificar_export` para toda a empresa. O juiz já aceita `fechamentos=[fechamento]`, conforme a própria porta individual de aprovação demonstra. Usar essa entrada individual quando necessário é o menor encaixe técnico disponível. `app/ponto/services/fechamento_lista.py:85-92`, `app/folha/export.py:881-917`, `app/ponto/views.py:1530-1533`.
+
+A situação ainda possui um problema de autoridade, tratado no item seguinte.
+
+---
+
+## 2. Os nomes de situação
+
+O modelo admite três valores de fechamento, `aberto`, `aprovado` e `exportado`. A ausência de fechamento constitui uma quarta condição de apresentação. `app/ponto/models.py:403-415`.
+
+### Estado gravado, etiqueta e quadro
+
+| Estado | Turnos | Etiqueta anterior | Quadro pelo corte |
+|---|---:|---|---|
+| aberto | 0 | Pendente | Pendentes |
+| aberto | > 0 | T. Aberto | Turno aberto |
+| aprovado | 0 | Aprovado | Aprovados |
+| aprovado | > 0 | Aprovado | Aprovados e Turno aberto |
+| exportado | 0 | Pendente | Nenhum desses três |
+| exportado | > 0 | T. Aberto | Turno aberto |
+| Sem fechamento | — | Sem dados | Sem cálculo |
+
+Fonte de todas as linhas: `app/templates/ponto/_fech_linha.html:59-75`, `app/ponto/views.py:1185,1202,1238-1239`, `app/docs/CORTES.md:2954`.
+
+Os demais rótulos são condições independentes.
+
+| Rótulo | Predicado existente |
+|---|---|
+| Sem escala | Ausência de vínculo de referência na janela. `app/ponto/views.py:1203-1206` |
+| Sem âncora | Fechamento aberto cujo `trava_do_grupo(travas)` resulta em `sem_ancora_12x36`. `app/ponto/views.py:43-55,1196-1201` |
+| Sem cálculo | Pessoa pertencente ao universo, sem mensal gravado. `app/ponto/views.py:1202` |
+
+Uma pessoa pode pertencer a mais de uma pílula. A soma das pílulas de Situação pode exceder o Total. `app/ponto/views.py:1185-1206,1238-1239`.
+
+### Achado A2.1 — Pendentes
+
+A conta expressa no corte é:
+
+**Pendentes = fechamento existente, status aberto, turnos abertos iguais a zero.**
+
+O filtro `pronto` da tela anterior já usa esse predicado. `app/templates/ponto/fechamento.html:118-134`.
+
+O contador escondido usa outra conta, `len(resumos) - total_aprovados`, e inclui pessoas com turno aberto e sem cálculo. O filtro antigo por etiqueta usa o texto da célula. `app/ponto/views.py:1224`, `app/templates/ponto/fechamento.html:298-312,350-354`.
+
+Portanto, a igualdade exigida com todas as etiquetas Pendente é verdadeira para aberto sem turno e falha para exportado sem turno. A linha exportada pode ainda ficar fora das seis pílulas caso tenha escala e nenhuma outra condição. Nesse caso a tela anterior continua mostrando Pendente. `app/templates/ponto/_fech_linha.html:59-75`.
+
+### Achado A2.2 — Derivador único
+
+Não há função Python única de situação na árvore atual. `montar_resumos` devolve os fatos e o template escolhe a etiqueta. O painel repete a escolha. `app/ponto/services/fechamento_lista.py:118-136`, `app/templates/ponto/_fech_linha.html:59-75`, `app/templates/ponto/partials/painel_fechamento.html:9-13`.
+
+A Folha pode compartilhar uma única projeção entre suas pílulas, colunas e pessoa aberta. Para que também exista uma única implementação do rótulo entre as duas telas, seria necessário extrair a apresentação antiga e fazê-la ler a projeção comum. O corte proíbe alterar a tela anterior e `ponto/`, salvo a volta das ações. `app/docs/CORTES.md:2962`.
+
+Levar as duas divergências às perguntas de lei 1 e 2.
+
+### Medida do caso fornecido
+
+Todos os fechamentos da sonda x_6 estão abertos. Aplicando o predicado acima:
+
+| Competência | Empresa | Universo | Com mensal | Pendentes | Turno aberto | Sem cálculo |
+|---|---:|---:|---:|---:|---:|---:|
+| 12/2026 | 1 | 3 | 3 | 2 | 1 | 0 |
+| 12/2026 | 2 | 484 | 480 | 328 | 152 | 4 |
+| 12/2026 | 3 | 102 | 102 | 76 | 26 | 0 |
+| 12/2026 | 4 | 20 | 20 | 13 | 7 | 0 |
+| **12/2026** | **Total** | **609** | **605** | **419** | **186** | **4** |
+| 11/2026 | 1 | 3 | 3 | 3 | 0 | 0 |
+| 11/2026 | 2 | 522 | 518 | 404 | 114 | 4 |
+| 11/2026 | 3 | 115 | 115 | 86 | 29 | 0 |
+| 11/2026 | 4 | 21 | 21 | 17 | 4 | 0 |
+| **11/2026** | **Total** | **661** | **657** | **510** | **147** | **4** |
+
+Fonte dos dados: x_6, sonda fornecida. Predicado: `app/docs/CORTES.md:2954`, `app/templates/ponto/fechamento.html:118-134`.
+
+Aprovados são zero nas duas competências medidas. Sem escala, Sem âncora e a existência de exportados em outras competências estão [nao verificado].
+
+---
+
+## 3. O universo e a junção
+
+| Universo | Autoridade |
+|---|---|
+| Tela anterior | `universo_da_competencia`. Inclui pessoas que não estão desligadas e desligados com demissão a partir do início da janela da empresa. Inclui afastados e férias. `app/ponto/services/fechamento.py:511-571` |
+| Retrato | Itens de `classificar_export`, pela chamada `fora_da_folha(com_itens=True)`, gravados pelo lavrador. `app/folha/retrato_folha.py:1394-1487`, `app/folha/export.py:903-911` |
+
+A função anterior ainda inclui admitidos depois do fim da competência. Existe registro específico para essa questão, FECHAMENTO-CONTA-ADMITIDO-DEPOIS. `app/docs/CORTES.md:2727`.
+
+### Diferenças possíveis
+
+| Diferença | Explicação |
+|---|---|
+| Anterior menos retrato | Pessoas sem fechamento na lavratura, pessoas adicionadas depois da fotografia. `app/folha/export.py:903-911`, `app/folha/retrato_folha.py:1431-1487` |
+| Retrato menos anterior | Mensais de pessoas que deixaram o universo da competência e divergências decorrentes de alteração posterior do cadastro. `app/ponto/services/fechamento.py:559-571`, `app/folha/export.py:903-911` |
+
+Os IDs e tamanhos efetivos das duas diferenças estão [nao verificado]. Os quatro sem cálculo de cada competência em x_6 não comprovam a ausência de fotografia anterior dessas pessoas.
+
+### Decisão técnica D-1
+
+Manter os três baldes e motivos com a autoridade do retrato. O modo colunas e o quadro Situação usam o universo da tela anterior.
+
+Juntar por `colaborador_id`, com empresa e competência preservadas no contexto. O registro mensal tem unicidade por colaborador, mês e ano. Pessoas exclusivas do retrato continuam consultáveis nos motivos e pessoas exclusivas do universo anterior aparecem nas colunas. Nenhuma pessoa recebe dois mensais ou dois valores da mesma competência. `app/ponto/models.py:486-493`, `app/folha/views_gestao.py:59-97`, `app/docs/CORTES.md:2954-2955`.
+
+Há diferença adicional em Todas as empresas. A função antiga percorre todas as empresas cadastradas, enquanto a nova utiliza `empresas_visiveis`, que exclui inativas e empresas de diagnóstico. A decisão técnica é conservar o alcance da Folha em sombra e conferir a igualdade por empresa visível, conforme o Pronto. `app/ponto/services/fechamento.py:559-571`, `app/colaboradores/queries.py:78-86`, `app/folha/views_retrato.py:154-173`.
+
+O filtro universal continua usando o recorte existente. No universo acrescentado, filtros cadastrais devem consultar os mesmos atributos. Filtros de motivo, responsável e dias retidos somente têm resposta para quem possui a informação do retrato. `app/folha/views_retrato.py:224-251`, `app/folha/views_gestao.py:59-83`.
+
+---
+
+## 4. Custo e desempenho
+
+### Custo da leitura anterior
+
+A página inicial mostra 30 pessoas; os próximos lotes mostram 100. Cada lote reconstrói e ordena o universo completo antes de cortar a página. `app/ponto/views.py:1085,1104-1118,1183,1211-1214`.
+
+| Operação | Custo |
+|---|---|
+| Carregar mensais | Uma consulta por recorte. `app/ponto/views.py:1163-1179` |
+| Cadastro e escalas históricas | Duas consultas principais em lote. `app/ponto/services/fechamento_lista.py:67-83` |
+| Vínculos de referência | Duas a três consultas por passagem, com possível segunda passagem para vínculos sem referência inicial. `app/escala/alimentacao.py:346-393` |
+| Prontidão | Uma chamada por mensal, com empresa escolhida. Aritmética com minutos materializados. Fallback para grade quando necessário. `app/folha/export.py:1203-1285` |
+| Juiz do TXT | Uma chamada por empresa e requisição, sobre todos os mensais da empresa. `app/ponto/services/fechamento_lista.py:85-92` |
+| Insumos do juiz | Mensais, catálogo, rubricas, férias, âncoras e configuração. `app/folha/export.py:903-934,1156-1197` |
+| Caminhos condicionais por pessoa | Batidas em férias, verificação de conta zerada, jornada prevista, células e HE. `app/folha/export.py:478-533,1032-1153,1352-1495` |
+| Pessoa aberta | Um mensal, uma leitura de ausências, uma de justificativas, além da prontidão individual e dos insumos condicionais. `app/ponto/views.py:1016-1031`, `app/folha/export.py:1203-1285` |
+
+A medição histórica de 0,076 s para 570 resumos precede a inclusão de `classificar_export`. Seu custo atual permanece [nao verificado]. `app/ponto/services/fechamento_lista.py:9-17`.
+
+Pelos tamanhos de x_6, percorrer uma vez todos os lotes antigos de cada empresa produz o seguinte volume teórico de trabalho:
+
+| Competência | Resumos construídos | Chamadas de prontidão | Chamadas do juiz |
+|---|---:|---:|---:|
+| 12/2026 | 3.131 | 3.107 | 10 |
+| 11/2026 | 3.386 | 3.362 | 10 |
+
+Fonte: x_6 e fórmula dos lotes em `app/ponto/views.py:1085,1104-1118,1183`.
+
+Em Todas, os volumes correspondentes são 4.263 e 5.288 resumos, com zero chamadas de prontidão e classificação por esse caminho. `app/ponto/services/fechamento_lista.py:85-101`.
+
+### Decisão técnica D-2
+
+A Folha já pagina 50 pessoas. Manter esse tamanho, com ordenação sobre o conjunto antes de paginar. Evitar a segunda construção do mesmo lote dentro da requisição. `app/folha/views_gestao.py:76-83`, `app/ponto/services/fechamento_lista.py:138-143`.
+
+| Estado da tela | Trabalho autorizado |
+|---|---|
+| Abertura e lista por motivo | Retrato gravado. Contagens leves em lote do mensal e universo, sem juiz de TXT ou prontidão. `app/docs/CORTES.md:2953-2954` |
+| Situação inicial | Aprovados, Pendentes, Turno aberto, Sem cálculo e Sem escala por vínculo de referência em lote. `app/ponto/views.py:1185-1206,1238-1239` |
+| Colunas abertas | `montar_resumos`, percentual, veredito do TXT e Sem âncora. `app/ponto/services/fechamento_lista.py:85-143` |
+| Pessoa aberta | Leitura individual dos campos adicionais. `app/docs/CORTES.md:2955` |
+
+**Sem âncora é o contador pesado.** Ele precisa do veredito e da precedência de `trava_do_grupo`. A pílula aparece depois da leitura das colunas, quando positiva, e nunca em Todas. `app/ponto/views.py:43-55,1196-1201`.
+
+Sem escala tem carregamento em lote, com fallback de referência na janela. Seu custo efetivo inicial é [nao verificado]. Se a prova demonstrar que esse fallback prejudica a abertura, medir também Sem escala no clique, conforme a autorização expressa para contas pesadas. `app/escala/alimentacao.py:346-393`, `app/docs/CORTES.md:2954`.
+
+### Selo existente e prova exigida
+
+- `test_abrir_nao_calcula` e `test_consultas_nao_crescem_por_pessoa` prendem a abertura. `app/folha/tests/test_gestao_folha.py:361-376`.
+- O selo de projeção exige trabalho correspondente à página e à pessoa aberta, inclusive com 5.000 pessoas. `app/folha/tests/test_gestao_folha.py:760-823`.
+- `test_A2_R9_sql_e_tempo_por_estado` fixa a leitura de quatro campos e as consultas mensais por estado. A emenda de x_4 requer atualizar esse contrato somente para as novas leituras autorizadas. Devem permanecer as provas de custo independente de N e ausência de cálculo pesado na abertura. `app/folha/tests/test_gestao_folha.py:1002-1076`.
+- O selo geral de desempenho da tela anterior fixa 24 consultas. O tempo é informativo nesse teste. `app/core/tests/test_selo_performance.py:162-171,351-372,435-437`.
+
+O tempo antes e depois desta obra está [nao verificado]. O selo SQL é necessário, e a medida real de abertura continua sendo condição do Pronto. `app/docs/CORTES.md:2963`.
+
+---
+
+## 5. Aprovar e reabrir
+
+### Portas vigentes
+
+| Aspecto | Aprovar | Reabrir |
+|---|---|---|
+| Rota | `ponto:aprovar_colaborador` | `ponto:reabrir_colaborador` |
+| Referência | `app/ponto/urls.py:34` | `app/ponto/urls.py:35` |
+| Permissão | Login, POST e `editar_folha` | Login, POST e `editar_folha` |
+| Guarda | `app/ponto/views.py:1488-1493` | `app/ponto/views.py:1461-1468` |
+| Identidade do ato | PK do mensal e competência dessa linha | PK do mensal e competência dessa linha |
+| Condição | Mensal lido disponível, sem turno aberto e sem âncora impeditiva, pelo juiz | Status atual aprovado |
+| Referência | `app/ponto/views.py:1498-1544` | `app/ponto/views.py:1469-1485` |
+| Conta vazia | Dispensada na aprovação individual | Sem condição correspondente |
+| Trilha | Status, aprovado_por e aprovado_em | Limpeza do carimbo e auditoria `reabrir_fech_colab` |
+| Referência | `app/ponto/services/fechamento.py:1658-1686` | `app/ponto/services/fechamento.py:1694-1700`, `app/ponto/views.py:1480-1482` |
+| Resposta | Mensagem de sucesso ou motivo de recusa | Mensagem de sucesso ou mensal não aprovado |
+| Referência | `app/ponto/views.py:1513,1541-1544` | `app/ponto/views.py:1476-1485` |
+
+A reabertura não ganhou motivo obrigatório nem trilha integral anterior/posterior. Permanecem O24 e O39, expressamente excluídas desta fatia. `app/docs/CORTES.md:2949`.
+
+### Tranca e guarda
+
+A tranca é uma condição de apresentação na tela anterior. A porta individual de reabrir retirou expressamente a recusa por tranca no corte O44. A aprovação individual também não consulta a tranca. `app/ponto/views.py:1472-1475,1489-1544`.
+
+Aplicar a condição visual por empresa da pessoa, usando `periodo_trancado`. Isso evita a falha antiga de contexto ausente em Todas e nos lotes posteriores. `app/ponto/services/fechamento.py:1848-1855`, `app/ponto/views.py:1111-1118,1154`.
+
+Para a correção 2 de x_4, usar `empresas_com_competencia_guardada`. A função já combina a existência da guarda e a exportação vigente. Mostrar situação e retirar a oferta dos dois atos nas empresas protegidas. `app/ponto/services/fechamento.py:1951-1962`.
+
+**DECIDIDO PELA LEI DINHEIRO 2:** a distinção entre competência entregue e competência guardada permanece. A guarda de apresentação determinada por x_4 preserva a competência de
+
+[truncado em 20000 de 64776 caracteres]
 
 ## 27/12 21:08 · sessao 1d8f4c7a0440 · - · - · origem=Ronald (tmux)
 
@@ -1374,70 +1639,4 @@ Achados adicionais relevantes:
 
 Nenhum arquivo alterado. [nao verificado] quanto ao estado de produção.
 
-## 27/12 20:50 · sessao d1b38a0d52cc · ESCOPO-POR-BASE · construtor · origem=Code
-
-RESUMO: achado | proximo: Code conferir suite e mutantes e sessao resolver teto | onde: app/colaboradores/services/estrutura.py:14
-
-**Decisões**
-
-- D-1. Import localizado em `get_postos_visiveis`. `estrutura.py` restaurado byte a byte conforme o commit indicado, com identidade de blob conferida. [mixins.py:207](app/colaboradores/mixins.py:207), [estrutura.py:14](app/colaboradores/services/estrutura.py:14).
-- D-2. Seleção da seção pelo atributo correspondente, preservando a conferência e a mensagem de erro. `app/templates/core/partials/_supervisores_script.html:727`.
-- D-3. Teste das quatro portas com 403 nos dois sentidos, conferindo células, cartas, fotos e trilha. Preservado o teste de visibilidade com ANA, perfil `colaborador` e permissões individuais, cujo alcance é somente ela própria. `app/ponto/tests/test_o10d_troca_na_tela.py:499`, `:524`, `app/colaboradores/mixins.py:263`, `:322`.
-
-**R-1 — Mutante da escala**
-
-Em `app/colaboradores/mixins.py:332`, antes:
-
-```python
-    permitidas = alvo & user.get_all_permissions()
-    if 'colaboradores.rbac_editar_escalas' in permitidas and recortado_por_posto(user):
-        permitidas.remove('colaboradores.rbac_editar_escalas')
-    return bool(permitidas)
-```
-
-Depois:
-
-```python
-    permitidas = alvo & user.get_all_permissions()
-    return bool(permitidas)
-```
-
-RED esperado em `test_P04_supervisor_de_posto_nao_troca_nem_desfaz`, na comparação com 403. `app/ponto/tests/test_o10d_troca_na_tela.py:510`. [não verificado por execução]
-
-**R-2 — Mutante da gaveta**
-
-Em `app/templates/core/partials/_supervisores_script.html:727`, antes:
-
-```javascript
-const nova = new DOMParser().parseFromString(html, 'text/html').querySelector(manterFormulario ? '[data-painel-campo-historico]' : '[data-painel-campo-dia]');
-if (!nova?.matches(manterFormulario ? '[data-painel-campo-historico]' : '[data-painel-campo-dia]'))
-  throw new Error('a atividade voltou diferente');
-```
-
-Depois:
-
-```javascript
-const nova = new DOMParser().parseFromString(html, 'text/html').querySelector('section');
-if (!nova)
-  throw new Error('a atividade voltou diferente');
-```
-
-Nenhum teste de navegador identificado que mate esse mutante. Os casos de falha examinados simulam HTTP 500. `app/core/tests/test_smoke_supervisao_campo.py:1273`, `:1520`, `:1524`. [não verificado por execução]
-
-**Linhas que entram**
-
-| Arquivo | Produção | Teste | [nao verificado]
-|---|---:|---:|
-| `colaboradores/mixins.py:207` | 1 | 0 |
-| `colaboradores/services/estrutura.py:14` | 6 | 0 |
-| `templates/core/partials/_supervisores_script.html:727` | 1 | 0 |
-| `ponto/tests/test_o10d_troca_na_tela.py:499` | 0 | 24 |
-| **Total** | **8** | **24** |
-
-**Achado de teto.** A restauração literal exigida por D-1 contabiliza seis entradas no diff. Com os demais ajustes, são oito entradas de produção frente ao teto de três. Preservei a restauração expressa. `app/colaboradores/services/estrutura.py:14`.
-
-**Conferência.** AST dos três arquivos Python e `git diff --check` passaram. Carga Django, suíte, navegador e execução dos mutantes [não verificado], conforme o rito solicitado. [nao verificado]
-
-LEI-AKITA: juizes novos=0 | padrao=Single Source of Truth. `app/colaboradores/mixins.py:322`, `app/ponto/services/troca_de_plantao.py:32`.
-
-_7657 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7658 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
