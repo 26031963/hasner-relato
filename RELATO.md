@@ -19807,6 +19807,14 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**28/12 12:43:37 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:346ad0ff50 (321 car., na trilha privada)
+
+**28/12 12:42:47 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:bc5c518a1c (296 car., na trilha privada)
+
+**28/12 12:40:40 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:c900f97835 (1408 car., na trilha privada)
+
+**28/12 12:40:29 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:d28704afa2 (169 car., na trilha privada)
+
 **28/12 12:38:46 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:3868b91af1 (3138 car., na trilha privada)
 
 **28/12 12:28:05 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:e54c411df2 (14332 car., na trilha privada)
@@ -27163,3 +27171,7 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 12:36 colhido ESCOPO-POR-BASE verif_uac3/r.rc (12:33 rc=0): a ressalva fechou; a releitura mantém 3 bloqueios, todos da moldura comum do sistema (cache da IA, cache das pautas, relógio no navegador), e diz que a leitura da sessão contraria a letra do aval. Escopo de aval é literal (LEI-AKITA 9): a tela sai do comboio c23 e vira pergunta no topo; a chave e o miolo seguem
 - 12:36 HORA-ESCRITA-LE-O-MES: leitura final sem bloqueio, em rascunho, árvore 60f75ea83; o laudo se grava com a suíte verde em 8569e641d. A suíte única do c23 passou para essa árvore: Resolver, EVENTO e HORA sobre a CHAMADOS
 - 12:38 HORA-ESCRITA-LE-O-MES, medido em produção, só leitura, a pergunta da leitura final: das 77 ofertas que a cura faria, 72 apontam a batida mais perto da hora declarada e 5 apontam outra do mesmo tipo. Das 5, 3 estão em chamado encerrado e 2 em chamado aberto (16723 e 17955, de 22 e 27/08), as duas na competência 09/2026 já entregue, onde a validação recusa antes de carimbar. Nenhum minuto muda; o caso vai para a lista da obra (outra_batida/saida5.txt e botao.txt)
+- 12:41 colhido ESCOPO-POR-BASE mede_m1/r.rc (12:41 rc=0): a migration do miolo (colaboradores/0060), medida três vezes num banco lateral da sombra, já apagado: 0,8 a 0,9 s ao todo; a tabela das ligações fica presa até 0,6 s, e a das contas, que o login usa, 17 ms; a volta leva 0,7 s e as ligações ficam. Prova r_miolo1 armada com 21 defeitos, atrás do comboio e da chave
+- 12:44 colhido ESCOPO-POR-BASE r_miolo1/r.rc (12:43 rc=1): 149 de 150 verdes; o vermelho era do próprio teste, que gravava uma palavra de 8 letras num campo de 4. Uma linha de teste acertada (7afde45e4) e a prova refeita; verif_miolo1 (12:43 rc=75) reaberta atrás dela
+- 12:44 colhido CENTRAL-DE-ACAO-LISTA-F4 r_selo/r.rc (12:40 rc=0): 7.786 testes verdes e o defeito da trava pego; a suíte inteira do comboio c23 abriu às 12:40 na árvore de cima, 8569e641d; os 54 selos que leem o código deram verde antes dela (c23/selos)
+- 12:44 comboio c23: bateria e pouso montados em duas formas (c23/arma.py). Se a bateria da CHAMADOS não tiver começado quando a suíte fechar, as quatro obras dividem uma só; se já tiver, sobem as três de cima depois dela. Nada que roda se para
