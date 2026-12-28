@@ -1,7 +1,49 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 18:36** · publicado em **28/12/2026 18:36** (UTC-3)
+> Ultima resposta processada: **28/12/2026 18:48** · publicado em **28/12/2026 18:47** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 18:48 · sessao acb3c635ebd4 · - · - · origem=Ronald (tmux)
+
+- `RAMO2-LEI-A` determina que, no feriado, o vão inferior a 6 h conserva a jornada anterior. `app/docs/CORTES.md:895`.
+- `HERANCA-PELO-CINCO` alcança também D de folga comum quando D+1 é feriado, conservando ambos os pares em D e zerando HE100-feriado. `app/docs/PROMPTS.md:3579`.
+- `RAMO2-6H-E-PISTA3` explicita alcance geral: “a regra 0 <= _gap_h <= 6 e da MotorBase e vale para todo motor”. `app/docs/PROMPTS.md:3481`.
+- O item (3) original do QUATRO foi substituído integralmente. Vigora o 1335, confirmado pelo 1340: “valor igual (borda inclusiva fica, 6 h exatas na fatia de borda do mesmo ticket)”. O CINCO conserva essa decisão. `app/docs/PROMPTS.md:3494,3496-3498,3500`.
+- A regra anterior geral está documentada literalmente no motor: “periodo que comeca ate 6 h DEPOIS DA SAIDA do anterior herda o dia dele”. Exige saída real anterior. `app/ponto/motor_calculo_v2.py:2829-2837`.
+- V6 preserva Base 3 h, partido 0, plantão 8 h e pausa comprovada pela ata sem teto. Preserva o corte de 26 h. `app/docs/PROMPTS.md:2852`, `app/docs/CORTES.md:922,3074`.
+- Uma nova jornada comprovada vence a presunção temporal por L-085/L-087; a troca de vínculo vence por L-132. `app/docs/LEIS.md:119,121,155`.
+- Lacuna possível: fora de feriado, diante de vão curto, separador contrário e ausência de prova individual de continuidade, os cortes não explicitam precedência. A contagem é [nao verificado]. Sonda por competência e classe, restringindo pares fechados consecutivos, mesmo vínculo, separador contrário, 0 ≤ vão ≤ 360 min, ausência de marco/ata conclusivos, D/D+1 sem feriado, com DIFF de apropriação diária e rubricas entre conservar e separar.
+- Quatro invariantes literais em `app/docs/CORTES.md:1011`; causa B fechada em `app/docs/CORTES.md:1593`, `app/docs/LEIS.md:646`; teto de uma volta e portões em `app/docs/CORTES.md:1328`; rito de reversão em `CLAUDE.md:163-177`.
+
+## 28/12 18:44 · sessao ca1fc969f8d0 · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
+
+RESUMO: vermelho | divergencias 2 | observacoes 7 | proximo: corrigir os dois pontos e seguir os itens liberados | onde: app/docs/LEIS.md:138
+
+**DIVERGENCIA**
+
+1. Fatia 1: o contrato diz «a chamada avulsa usa a resolução existente de J09». J09 devolve a data civil quando o juiz não responde. A invariante vigente exige «sem dia = nao sei». Correção: explicitar que a chamada avulsa preserva o desconhecido quando o juiz não responde. `app/ponto/motor_calculo_v2.py:1045-1060`, `app/docs/PROMPTS.md:3700`.
+
+2. Ficha: o aval exige gabarito antes da medida. A L-110 exige também os casos respondidos pela lei **antes do código**. O plano deixa essa ordem descoberta. Correção: fechar os gabaritos dos respectivos REDs antes de construir. `x_1_aval.txt:9`, `app/docs/LEIS.md:138`.
+
+**OBSERVACAO**
+
+1. Limites do colaborador: `_turnos_do_colab_puro` omite os limites e recebe os padrões de 3 h e 14 h. Também fazem isso `turnos_de_batidas` e o turno aberto. `app/ponto/turnos.py:1177-1178,1544,1963-1965,2315-2317`.
+
+2. Limites do motor: `turnos_via_autoridade` passa `AUT_INTRA_MAX_S` e `AUT_CONT_MAX_S`. Base 3/14 h, Partido 0/14 h, Plantão 8/26 h. O mapa auxiliar do próprio motor passa por `turnos_de_batidas`. `app/ponto/motor_calculo_v2.py:559-563,835-837,991,3310-3311,3956-3960`.
+
+3. É possível igualar a alimentação no juiz usando a seleção de classe existente, sem editar o motor. Qualquer mudança necessária no motor para essa finalidade exige outro `!`. A fatia 1 libera exclusivamente J10/J11 e seus chamadores. As duas cópias podem ter arquivos de produto distintos. `app/ponto/motor_calculo_v2.py:4078-4145,1446,1550`, `CLAUDE.md:194-196`.
+
+4. Fatia 3: explicitar que somente L-132 ou RAMO2-LEI-A podem justificar alteração de teste, incluindo a troca na volta da pausa, a regra fora do feriado e as duas opções com número de pessoas quando faltar lei. `x_1_aval.txt:7`, `app/docs/LEIS.md:155`, `app/docs/CORTES.md:895`, `app/docs/PROMPTS.md:3497-3498,3579`.
+
+5. Prova: registrar o efeito novo sobre col988, preservar o gabarito em aberto fora das pioras e listar os casos do motor que continuam errados, cobrando-os na fatia 3. Preservar os contraexemplos RED da MOTOR. `x_1_aval.txt:9-10`, `app/docs/CORTES.md:978,1017`.
+
+6. Falta com abono: o caminho atual usa o mesmo previsto que J10 modifica. Preservar sua vez e conferir os arquivos das cópias antes de abrir a fatia 1. Fila da batida: a sequência offline também depende do pareador, exigindo prova de regressão. `app/ponto/motor_calculo_v2.py:1516-1537,3039-3049`, `app/api/views.py:566-572`, `app/ponto/turnos.py:2460-2468`.
+
+7. Cobrança na virada: os dois arquivos autorizados são leitores do juiz. Conferir sobreposição antes de construir em paralelo. Preservar as exceções de prioridade e a separação do comboio da parte (1) e da falta com abono. `x_2_dia_na_frente.txt:5-6,11`, `app/chamados/services/disputa_emissao.py:802-803`, `app/escala/servico_jornada.py:402-405`, `.claude/skills/raias-e-pouso/SKILL.md:37-38`.
+
+**NAO VERIFICADO**
+
+- Commit 0b65540b5, estado das vagas, inventário das cópias concorrentes, avais posteriores ausentes da árvore e resultados das medidas em produção. [nao verificado]
 
 ## 28/12 18:36 · sessao bf94bf2cf738 · PROVA-NA-MEMORIA · leitura · origem=Code
 
@@ -956,89 +998,4 @@ RESUMO: entregue | testes 100 linhas (+2 removidas) | sonda 330 linhas | proximo
 
 LEI-AKITA: origem=folha/views_gestao.py:163, testemunha=ponto/services/fechamento_lista.py:52, RED=folha/tests/test_gestao_volta1.py:137, quem-mais-le=folha/views_retrato.py:298 e ponto/views.py:1121, juizes novos=0, padrao=n/a (instrumento)
 
-## 28/12 17:40 · sessao f7ebfd67e40e · FOLHA-GESTAO-ETAPA-3 · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 10 | proximo: abrir construtor na vez autorizada | onde: app/docs/CORTES.md:2974
-
-**DIVERGENCIA**
-
-Nenhuma contradição comprovada com lei viva não dispensada. (CLAUDE.md:31, app/docs/LEIS.md:813)
-
-**OBSERVACAO**
-
-1. A retirada da espera da 12 e o segundo pouso próprio respeitam as emendas expressas de x_1 e x_3. O limite de 30 minutos permanece. (.claude/skills/raias-e-pouso/SKILL.md:41-45)
-2. A comparação entre telas é prova de equivalência de apresentação, compatível com a L-110 enquanto nenhuma conta for alterada. (app/docs/LEIS.md:60,138)
-3. Fechamento mora em `app/templates/base.html:153`, com rótulo na linha 157. A casca do colaborador não possui esse item. (app/folha/tests/test_o48_passo6_menu_abre_o_retrato.py:167-192)
-4. A troca toca obrigatoriamente o template base e exige smoke de clique nas duas cascas antes do pouso. O código permite realizar a troca sem alterar static ou service worker. (.claude/skills/front-ui/SKILL.md:15, app/templates/base.html:153-157)
-5. **Permissão:** quem possui `ver_folha` já acessa ambas as telas antigas. A nova apresenta dados dessas mesmas fontes. Histórico e rescisão também possuem portas anteriores com essa permissão. Não identifiquei categoria adicional de dado acessível. (app/ponto/views.py:1123, app/folha/views_retrato.py:302, app/folha/views.py:651, app/folha/views_rescisao.py:61-77)
-6. Aprovar e reabrir continuam exigindo `editar_folha`. A tela anterior esconde Reabrir quando trancada, embora a porta aceite o ato. Preservar essa distinção. (app/ponto/views.py:1467-1493, app/templates/ponto/_fech_linha.html:61)
-7. A sonda precisa interceptar somente a gravação da preferência. O usuário de leitura não pode escrever nem dentro de transação posteriormente desfeita. (bin/sonda_leitura.sh:9-16, app/folha/views_retrato.py:164, app/colaboradores/models.py:212-217)
-8. Comparar efetivamente todos os lotes. A tela anterior entrega contextos diferentes na primeira página e nos lotes seguintes. (app/ponto/views.py:1113-1118,1207-1214)
-9. Permanecem obrigatórios o caso de origem no navegador a 1920 e 1366, a tabela de inventário das telas, o teto de três voltas do primeiro pouso e a abertura sem aumento de tempo. (app/docs/CORTES.md:2975-2978)
-10. Preservar a emenda sobre retrato desatualizado, explicando que a situação é atual e a lista por motivo pertence à foto. (app/docs/CORTES.md:2989)
-
-**NAO VERIFICADO**
-
-- Registro dos dois cortes de 28/12 nos documentos da cópia. [nao verificado]
-- Conteúdo exato do commit cc1e1bce3, os dois testes pedidos e a releitura. [nao verificado]
-- Equivalência em produção, permissões efetivamente atribuídas aos usuários e tempos de abertura. [nao verificado]
-
-## 28/12 17:38 · sessao af007b4213c0 · AUSENCIA-UMA-VIGENTE · construtor · origem=Code
-
-RESUMO: achado | produto 150 de 160, teste 293 de 320 | proximo: Code executar REDs, mutantes e suite | onde: app/folha/export.py:139
-
-Diff entregue na cópia, dentro dos dois tetos, sem commit ou `git add`. [nao verificado]
-
-## Decisões
-
-| Decisão | Entrega |
-|---|---|
-| D-1 | Fonte única por registro e dia, compartilhada entre minutos e datas. `app/folha/export.py:139,185,228` |
-| D-2 | Exclusão exclusiva da falta aprovada coberta por abono integral vencedor. `app/folha/export.py:150` |
-| D-3 | Horizonte 12/2026, competência da empresa, mapa vazio de exceções por CNPJ e respeito à guarda. `app/folha/export.py:126,130` |
-| D-4 | Rateio anterior à exclusão, preservando parcelas e multiplicidade das datas. `app/folha/export.py:148,228` |
-| D-5 | Reutilização dos dias inteiros carregados pelo fechamento e pelo espelho. `app/ponto/services/fechamento.py:1182`, `app/ponto/services/espelho.py:1380` |
-| D-6 | Preservação dos dias decididos e apresentação do desconto histórico no cartão livre. `app/relatorios/cartao_pela_celula.py:427,443`, `app/ponto/services/espelho.py:1399` |
-| D-7 | Férias contam o registro pela data inicial e examinam sua extensão inteira. `app/ferias/models.py:144`, `app/folha/export.py:170` |
-| D-8 | Resumo, absenteísmo, ranking, score e alertas migrados. `app/inteligencia/resumo.py:44`, `app/relatorios/views.py:214`, `app/inteligencia/views.py:15`, `app/inteligencia/management/commands/calcular_scores.py:12`, `app/inteligencia/management/commands/gerar_alertas.py:54` |
-| D-9 | Exclusão aplicada na leitura das parcelas. `app/folha/export.py:139` |
-
-## REDs e mutantes propostos
-
-Testes escritos em `app/folha/tests/test_falta_coberta_por_abono.py`.
-
-| RED | Defeito literal na BASE | Mutante proposto | Teste | [nao verificado]
-|---|---|---|---|
-| F1 | `out[d] = out.get(d, 0.0) + m` — export.py:142 | Suprimir a condição de exclusão da parcela. | :75 |
-| F2 | `for a in ausencias_na_janela(...)` — export.py:140 | Considerar qualquer abono aprovado, ignorando o vencedor. | :110 |
-| F3 | `for d, m in _rateio_por_dia(a, ini, fim).items()` — export.py:141 | Retirar o dia antes de calcular o denominador. | :121 |
-| F4 | `descontam_vigentes()` — export.py:181 | Estender a retirada aos demais tipos descontáveis ou aos abonos parciais. | :131 |
-| F5 | `return _datas_ausencia_tipo_janela(...)` — export.py:182 | Eliminar a vigência, a exceção por empresa ou a guarda. | :148 |
-| F6 | `datas_decididas = _fx_falta_janela(...)` — cartao_pela_celula.py:419 | Usar somente datas descontáveis no conjunto dos decididos ou omitir a atualização do recorte livre. | :168 |
-| F7 | `.count()` — ferias/models.py:152 | Contar todos os registros ou limitar a prova de cobertura ao período aquisitivo. | :187 |
-| F8 | `_min_falta_por_dia(colab, _data_ini, _data_fim)` — fechamento.py:1182 | Descartar a cobertura recebida e consultá-la novamente. | :205 |
-| F9 | `out[d] = out.get(d, 0.0) + m` — export.py:142 | Consultar cobertura para cobrança, admitindo pendentes, ou restaurar o desconto integral. | :236,244 |
-| D8 | `.exclude(tipo__in=sorted(abonam_vigentes())).count()` — calcular_scores.py:13 | Restaurar a contagem dos registros brutos. | :264 |
-
-## Verificação
-
-- Sintaxe AST dos 14 arquivos e `git diff --check` conferidos.
-- Em memória, as funções extraídas da cópia reproduziram o defeito da BASE e a resposta esperada para F1–F5, F7, F8 e F9. O mutante central restaurou o desconto indevido. `app/folha/export.py:139`
-- Em memória, F6 preservou o dia decidido no recorte livre. O mutante que retira o dia abonado do conjunto dos decididos voltou a abri-lo. `app/relatorios/cartao_pela_celula.py:427`
-- Os três testes de `app/folha/tests/test_rescisao_periodo.py:10` passaram.
-- A execução dos novos testes Django foi bloqueada pela ausência de `django.contrib`. Suíte, RED-CERTO completo, PDF, DSR e contagem real de consultas **[nao verificado]**. [nao verificado]
-
-## Vizinhos que precisam de ajuste
-
-Conforme a guarda do brief, permanecem para o Code:
-
-- `app/folha/tests/_inventario_c3_mutantes.py:625` — o mutante AST precisa acompanhar a nova fonte das parcelas.
-- `app/relatorios/tests/test_lavratura_parcial.py:33`, `app/relatorios/tests/test_ramo2_c15_pdf.py:197`, `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:279` e `app/chamados/tests/e3_lu3_apoio.py:181` — os dublês precisam expor a nova resposta por registro e dia.
-
-Nenhuma decisão D-1 a D-8 ficou de fora. A certificação permanece pendente.
-
-**AVISO AO RONALD** — A medida fornecida indica dois dias e 1.100 minutos potencialmente corrigíveis em dezembro, zero em janeiro e zero mudanças de faixa de férias. A medida na sombra após a cura permanece [nao verificado].
-
-LEI-AKITA: origem=app/folha/export.py:139, testemunha=app/ponto/turnos.py:2817,2872, RED=app/folha/tests/test_falta_coberta_por_abono.py:75, quem-mais-le=folha, rescisão, fechamento, espelho, cartão, férias e inteligência, juizes novos=0, padrao=Single Source of Truth.
-
-_8084 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8086 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
