@@ -6,10 +6,11 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 28/12/2026 11:23:58.** Transcript: `0469b8fe-9fb8-49ad-9f4d-fbe96fc81a5c.jsonl` (14.6 MB). Acoes na janela: **393**.
+**Medido em 28/12/2026 11:29:30.** Transcript: `0469b8fe-9fb8-49ad-9f4d-fbe96fc81a5c.jsonl` (14.6 MB). Acoes na janela: **394**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 11:24:24 | Bash | Esperar o próximo resultado das obras | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; date +%T; for f in CENTRAL-DE ...` |
 | 11:19:13 | Bash | Esperar o próximo resultado das obras | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; date +%T; [ $r = 0 -o $r = 3  ...` |
 | 11:19:11 | Bash | Colher a prova do evento preso | `cd /home/ronald/saas-hasner; E=logs/EVENTO-PRESO-PELA-CONVERSA; cat $E/r_v2/r.rc; cut -c1-170 $E/r_v2/placar.txt; ls $E/verif_v2; head -30 $E/verif_v2/q.md \| cut -c1-600; head -3 $E/PROXIMO.md \| cut -c1-500; H=$(date +%H:%M); printf -- "- %s colhido EVENTO-PRESO-PELA-CONVERSA r_v2/r.rc (11:19 rc=0): a cura reduzida (196675887) verde na pista, com os leitores e os defeitos plantados; a leitura do ...` |
 | 11:19:02 | Bash | Armar as duas leituras atrás da conferência | `cd /home/ronald/saas-hasner setsid bash logs/ESCOPO-POR-BASE/emenda_nomes/lanca.sh > logs/ESCOPO-POR-BASE/emenda_nomes/setsid.out 2>&1 < /dev/null & setsid bash logs/ESCOPO-POR-BASE/contrato_bases/lanca.sh > logs/ESCOPO-POR-BASE/contrato_bases/setsid.out 2>&1 < /dev/null & sleep 1; date +%T; python3 -B bin/rc_sem_colher.py; head -2 logs/avais/UAC-DOIS-NOMES-E-PRACA-2812-1115/codex.out 2>/dev/null; ...` |
