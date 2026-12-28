@@ -1,7 +1,91 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 01:01** · publicado em **28/12/2026 01:01** (UTC-3)
+> Ultima resposta processada: **28/12/2026 01:02** · publicado em **28/12/2026 01:06** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 01:02 · sessao 80cea8252871 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
+
+RESUMO: verde | proximo: sessão executar RED-CERTO, mutantes e certificação | onde: app/chamados/services/resolver_caso.py:313
+
+Construção concluída dentro do teto, com **270/338 linhas de produto e 445/457 linhas de teste**. Análise sintática Python e `git diff --check` concluídos. Certificação funcional [nao verificado]. [nao verificado]
+
+## Decisões
+
+| Decisão | Implementação |
+|---|---|
+| D-1 | Reenviar conserva autorização alternativa, disputa e contagem, com confirmação do alcance sob trava. `app/chamados/views.py:68,1555,1591` |
+| D-2 | Conferência reutiliza a porta existente e o envelope `resposta_acao`. `app/chamados/views.py:1437`, `app/chamados/services/fio.py:920` |
+| D-3 | Encerramento preserva perguntas selecionadas e discrimina o resultado efetivo. `app/chamados/views_disputa_admin.py:86,98,128` |
+| D-4 | Regularizar batidas usa o endereço e a guarda existentes. `app/chamados/services/resolver_caso.py:356`, `app/chamados/views_regularizacao.py:19` |
+| D-5 | Reconhecimento das duas portas compartilhadas e avisos para os donos atingidos pela escrita em lote. `app/chamados/services/lista_resolver_lavrada.py:303`, `app/chamados/models.py:4121` |
+| D-6 | Imports e leitores das portas incorporados à gaveta. `app/chamados/services/resolver_caso.py:18,317` |
+| D-7 | Origem Resolver exige a guarda completa de acesso existente. `app/chamados/views.py:56,60` |
+| D-8 | Autorização TI, elegibilidade e eleição da fechada compartilhadas entre oferta e porta. `app/chamados/services/acoes_disputa.py:265`, `app/chamados/models.py:2636`, `app/chamados/services/fio.py:221` |
+| D-9 | PK e instante do fechamento confirmados sob trava. `app/chamados/services/acoes_disputa.py:304` |
+| D-10 | Guardas de gestor e área preservadas e cobertas por M27. `app/chamados/services/resolver_caso.py:314,368` |
+
+## REDs e mutantes
+
+Quedas na BASE e mordidas descritas abaixo são esperadas. Execução [nao verificado].
+
+| RED e teste | Queda esperada na BASE | Defeito literal antes → depois | [nao verificado]
+|---|---|---|
+| M1 — `app/chamados/tests/test_resolver_mais_fio.py:227` | Oferta ausente | `max(fechadas, key=lambda d: (d.fechada_em, d.pk), default=None)` → `min(fechadas, key=lambda d: (d.fechada_em, d.pk), default=None)`. `app/chamados/services/fio.py:210` |
+| M2 — `app/chamados/tests/test_resolver_mais_fio.py:260` | Oferta ausente | Mutantes independentes `if not pode_admin_disputa(request.user):` → `if False:` e `return user.is_staff or user.groups.filter(name='admin_ti').exists()` → `return True`. `app/chamados/services/acoes_disputa.py:265,279` |
+| M2 — mesma prova | Oferta ausente | `if aberta_do_container(aberta, ch.pk):` → `if False:`. `return None if confirmar and not disputa_do_colaborador(ch, eleita) else eleita` → `return eleita`. `app/chamados/services/fio.py:226,229` |
+| M2 — mesma prova | Oferta ausente | Substituir individualmente por `if False:` as condições `if desligado:`, `if self.fechada_em is None:`, `if (self.reaberturas_admin or 0) >= 2:` e `if not user:`. `app/chamados/models.py:2641-2647` |
+| M2 — mesma prova | Oferta ausente | Substituir individualmente `if motivo not in motivos_validos:` e `if len(justificativa) < 20:` por `if False:`. `app/chamados/services/acoes_disputa.py:284,286` |
+| M3 — `app/chamados/tests/test_resolver_mais_fio.py:301` | Confirmação ausente | Substituir a condição composta que compara `disputa_anunciada` e `fechada_em_vista` por `if d_fec is None:`. `app/chamados/services/acoes_disputa.py:306` |
+| M27 — `app/chamados/tests/test_resolver_mais_fio.py:315` | Guarda já prevista na BASE | `if not gestor:` → `if False:`. Separadamente, `if recusa_de_area(usuario, chamado):` → `if False:`. `app/chamados/services/resolver_caso.py:314,368` |
+| M7 — `app/chamados/tests/test_resolver_mais_portas.py:55` | Controle ausente | `if n:` → `if True:` no despacho de reabertura e recobrança. `app/chamados/views.py:1602` |
+| M8 — `app/chamados/tests/test_resolver_mais_portas.py:80,98` | Oferta positiva ausente | `if alcance:` → `if True:`. Separadamente, `if propria and pode_reenviar_questionario(...)` → `if disputa and pode_reenviar_questionario(...)`. `app/chamados/services/resolver_caso.py:323,326` |
+| M8 — autorização alternativa | Oferta ausente | `tem_acao(user, 'gerir_chamados') or pode_agir_chamado(user, chamado)` → `tem_acao(user, 'gerir_chamados') and pode_agir_chamado(user, chamado)`. `app/chamados/views.py:69` |
+| M9 — `app/chamados/tests/test_resolver_mais_portas.py:119` | Confirmação Resolver ausente | `if str(n) != corrigiveis_anunciadas:` → `if False:`. Retirar separadamente `or str(fresca.pk) != disputa_anunciada` e `or request.POST.get('alcance_visto') != previa_perguntas(alcance)`. `app/chamados/views.py:1591,1600`, `app/chamados/services/acoes_disputa.py:123` |
+| M13 — `app/chamados/tests/test_resolver_mais_portas.py:136,149` | Controle ausente | `p.save(update_fields=['data_conferida_em', 'data_conferida_por'])` → `pass`. `app/chamados/services/validacao.py:1182` |
+| M14 — `app/chamados/tests/test_resolver_mais_portas.py:158` | Oferta positiva ausente | Substituir individualmente `if not just:`, `if p.encerrada_no_desligamento():` e `if not diverge:` por `if False:`. `app/chamados/services/validacao.py:1164,1172,1175` |
+| M15 — `app/chamados/tests/test_resolver_mais_portas.py:181` | Controle ausente | `if p.data_conferida_em is not None:` → `if False:`. `app/chamados/services/validacao.py:1178` |
+| M19 — `app/chamados/tests/test_resolver_mais_portas.py:200` | Controle ausente | `perguntas=request.POST.getlist('perguntas')` → `perguntas=None`. `app/chamados/views_disputa_admin.py:98` |
+| M20 — `app/chamados/tests/test_resolver_mais_portas.py:217` | Fluxo Resolver ausente | Substituir individualmente `if not _escolhidas:`, `if _alheias:`, `if _pend:` e `if not texto:` por `if False:`. `app/chamados/models.py:2223,2227,2287,2426`. Separadamente, `if not pode_admin_disputa(user):` → `if False:`. `app/chamados/views_disputa_admin.py:46` |
+| M21 — `app/chamados/tests/test_resolver_mais_portas.py:238` | Confirmação ausente | Retirar `or request.POST.get('alcance_visto') != previa_perguntas(mudas)` da guarda. `app/chamados/views_disputa_admin.py:96` |
+| M22 — `app/chamados/tests/test_resolver_mais_portas.py:250` | Link ausente | `reverse('chamados:regularizacao_painel', ...)` → `reverse('chamados:regularizacao_criar', ...)`. `app/chamados/services/resolver_caso.py:358` |
+| M23 — `app/chamados/tests/test_resolver_mais_portas.py:264` | Oferta positiva ausente | `if _gate(SimpleNamespace(user=usuario)):` → `if True:`. `app/chamados/services/resolver_caso.py:356` |
+| M24 — `app/chamados/tests/test_resolver_mais_portas.py:250` | Link ausente | `ato['link'] = True` → `ato['link'] = False`. `app/chamados/services/resolver_caso.py:359` |
+| M25 — `app/chamados/tests/test_resolver_mais_portas.py:275` | Retorno legado | `if resolver:` → `if False:` nos envelopes finais de reenviar e encerrar. Na conferência, usar `reverse('chamados:painel_gestao')` incondicionalmente, conservando a chamada de guarda. `app/chamados/views.py:1455,1555`, `app/chamados/views_disputa_admin.py:139` |
+| M26 — `app/chamados/tests/test_resolver_mais_portas.py:304` | Avisos ausentes | `for pid, dono, dono_disputa in afetadas:` → `for pid, dono, dono_disputa in afetadas[:1]:`. Separadamente, retirar cada uma das duas novas rotas compartilhadas. `app/chamados/models.py:4131`, `app/chamados/services/lista_resolver_lavrada.py:303` |
+
+## Linhas que entram
+
+| Arquivo | Linhas |
+|---|---:|
+| `app/chamados/models.py` | 30 |
+| `app/chamados/services/acoes_disputa.py` | 19 |
+| `app/chamados/services/fio.py` | 57 |
+| `app/chamados/services/lista_resolver_lavrada.py` | 1 |
+| `app/chamados/services/resolver_caso.py` | 58 |
+| `app/chamados/views.py` | 46 |
+| `app/chamados/views_disputa_admin.py` | 39 |
+| `app/templates/chamados/partials/_js_resolver.html` | 1 |
+| `app/templates/chamados/partials/_resolver_pessoa.html` | 19 |
+| **Produto / teto** | **270 / 338** |
+| `app/chamados/tests/test_resolver_mais_fio.py` | 123 |
+| `app/chamados/tests/test_resolver_mais_portas.py` | 322 |
+| **Teste / teto** | **445 / 457** | [nao verificado]
+
+## Imports e testes vizinhos [nao verificado]
+
+- Imports de topo de guardas, modelos e envelope em `app/chamados/views.py:29-35`, `app/chamados/views_disputa_admin.py:1-19`, `app/chamados/services/resolver_caso.py:10-26` e `app/chamados/services/fio.py:256`.
+- Imports locais nas dependências entre modelos, serviços e views, seguindo os ciclos existentes. `app/chamados/models.py:2637,4121`, `app/chamados/services/resolver_caso.py:317`, `app/chamados/services/fio.py:221,897,908,920`.
+- Acrescentados M1–M3 e M27 ao arquivo do pedido anterior. `app/chamados/tests/test_resolver_mais_fio.py:227`.
+- Os demais REDs estão no arquivo novo. `app/chamados/tests/test_resolver_mais_portas.py:1`.
+
+## Conferência pendente
+
+- Análise sintática dos nove arquivos Python modificados ou novos e conferência de espaços no diff concluídas.
+- Suíte, motivo efetivo dos REDs, mutantes, Ruff, mypy, navegador e desempenho [nao verificado]. [nao verificado]
+- Uso de Regularizar batidas informado no anexo x_4. Medição independente [nao verificado].
+- Commit 5 e certificação ficam com a sessão. [nao verificado]
+
+LEI-AKITA: origem=app/chamados/services/resolver_caso.py:313, testemunha=app/chamados/services/validacao.py:1131 e app/chamados/models.py:2418,2652, RED=M1–M3/M27/M7–M9/M13–M15/M19–M26, quem-mais-le=Central, conferência, tela da disputa e Regularizar batidas, juizes novos=0, padrao=Single Source of Truth.
 
 ## 28/12 01:01 · sessao a862cb925587 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
 
@@ -1313,24 +1397,4 @@ LEI-AKITA: origem=app/chamados/services/fio.py:909, testemunha=app/chamados/serv
 
 [resposta retida: caminho_de_segredo -- nao se publica credencial nem caminho de segredo]
 
-## 28/12 00:32 · sessao 18e53232a096 · CHAMADOS-NAO-LIDO-FORA-DA-TELA · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 7 | proximo: abrir terceira e ultima volta | onde: x_1_aval.txt:1 [nao verificado]
-
-ITENS: (1) verde — aval expresso; (2) verde — app/pautas/tests/test_contract_um_escritor.py:37; (3) verde — app/core/tests/test_selo_teste_sem_relogio.py:67; (4) verde — mesmo arquivo:72; (5) verde — app/core/tests/test_selo_diagrama_do_codigo.py:44.
-
-**OBSERVACAO 1.** O aval amplia o teto de duas para três voltas exclusivamente para os cinco acertos, com releitura limitada a eles. O plano respeita esse alcance. (x_1_aval.txt:1; app/docs/CORTES.md:2295)
-
-**OBSERVACAO 2.** A baixa da pendência está expressamente autorizada. Deve conservar motivo e ponteiro, conforme a O141. Todos os cinco acertos podem ser escritos pelo Codex construtor em cópia própria. (x_2_a_pergunta.txt:1; .claude/skills/relato-e-pendentes/SKILL.md:24-27; .claude/skills/codex-e-agentes/SKILL.md:36-44)
-
-**OBSERVACAO 3.** O dublê de `ponto/` foi informado na pergunta que recebeu o aval. Registrar a exceção ao corte original. (x_2_a_pergunta.txt:1; app/docs/CORTES.md:2296)
-
-**OBSERVACAO 4.** O gerador deve atualizar `ARQUITETURA.mmd` e `MAPA.md`. Os seis vermelhos correspondem aos cinco acertos descritos. (app/core/management/commands/gerar_diagrama.py:923; x_4_prova_do_core.txt:1-2)
-
-**OBSERVACAO 5.** O rito inclui volta intermediária antes do verificador, checagem de import tardio antes da reserva da VM e certificação da inteira. (CLAUDE.md:150-153; app/docs/CORTES.md:2374; .claude/skills/paradas-e-avais/SKILL.md:16)
-
-**OBSERVACAO 6.** A migration exige recibo `APROVA-DIFF` do opus final sobre a árvore juntada. A reversão, se necessária, inclui novo deploy. O opus final começa pela sonda do caso de origem na sombra. (.claude/skills/codex-e-agentes/SKILL.md:28-32; .claude/skills/raias-e-pouso/SKILL.md:62-64; CLAUDE.md:46-49)
-
-**OBSERVACAO 7.** A cópia de leitura ainda contém a impressão antiga no template. A identidade da cópia 5a3405aec, a migration 0064, os resultados independentes das provas, o registro do novo aval nos documentos e o caso de produção ficam [nao verificado]. (app/templates/chamados/partials/_card_atendimento.html:53)
-
-_7781 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7782 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
