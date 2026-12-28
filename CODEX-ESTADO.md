@@ -1,7 +1,65 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 02:42** · publicado em **28/12/2026 02:43** (UTC-3)
+> Ultima resposta processada: **28/12/2026 02:45** · publicado em **28/12/2026 02:48** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 02:45 · sessao 3da9e40fd305 · CENTRAL-DE-ACAO-LISTA-F4 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code certificar RED-CERTO, mutantes e suite, seguido do opus verificador | onde: app/chamados/services/lista_resolver_lavrada.py:324
+
+### Decisões implementadas
+
+- **D1.** Falha de aviso sem baixa determina leitura viva para qualquer conta. Baixa por UUID preservada. `app/chamados/services/resolver_lavrado.py:114`, `app/chamados/services/lista_resolver_lavrada.py:474`.
+- **D2.** Retirados o dicionário da sessão, `_semantica` e os parâmetros associados. `app/chamados/services/resolver_lavrado.py:30,104`, `app/chamados/views_resolver.py:263`.
+- **D3.** Marca de emergência individual por UUID, com CRC32 do cliente e validade calculada após o commit. `app/chamados/services/lista_resolver_lavrada.py:324–343`.
+- **D4.** As duas consultas de falha compartilham o tratamento de erro que determina leitura viva. `app/chamados/services/resolver_lavrado.py:112–118`.
+- **D5.** Tratamento específico de `40P01`, inclusive quando engolido pela regeneração histórica. Estendi o atomic do aceite ao fechamento dos chamados para cumprir a integralidade do ato. `app/escala/services/cadastro_tipo.py:440–444`, `app/chamados/services/limbo_folgas.py:121–144`.
+- **D6.** Trava do modelo alterada para `select_for_update(no_key=True)`. `app/chamados/services/limbo_folgas.py:101`.
+
+### RED-CERTO
+
+| RED | Teste e resultado exigido | Trecho correto → mutante a plantar | [nao verificado]
+|---|---|---|
+| 1 | Duas abas sem trilha, fotografia intermediária, ambos os casos fora da lista. `test_resolver_lavrado.py:459` | `chave.hex[:24]` → `"0" * 24` e `timezone.now() + timedelta(minutes=30)` → `agora + timedelta(minutes=30)` |
+| 2 | Novo login com trilha, caso fora da lista. `test_resolver_lavrado.py:439` | `falhas_resolver_pendentes().exists()` → `falhas_resolver_pendentes().filter(objeto_id=user.pk, valor_depois__sessao=chave_sessao_resolver(sessao)).exists()`, restaurando as dependências originais de sessão |
+| 3 | Novo login sem trilha, marca sobrevivente. `test_resolver_lavrado.py:456` | `{'resolver': True}` → `{'resolver': True, '_auth_user_id': str(request.user.pk)}` |
+| 4 | Marca estrangeira mantém a leitura preparada. `test_resolver_lavrado.py:511` | `session_key__startswith=_prefixo_emergencia()` → `session_key__startswith='resolver'` |
+| 5 | Integral posterior encerra a leitura viva. `test_resolver_lavrado.py:456` | `expire_date__gte=geracao + timedelta(minutes=30)` → `expire_date__isnull=False` |
+| 6 | `40P01` na futura, recusa íntegra e repetição bem-sucedida. `test_resolver_decide.py:1744` | `return False, 'Outra pessoa estava mudando esta escala. Nada foi gravado. Tente novamente.'` → `raise` |
+| 7 | `40P01` histórico engolido, mesma garantia. `test_resolver_decide.py:1762` | `raise falha` → `pass` |
+| 8 | `22012` escapa da porta. `test_resolver_decide.py:1765` | `if origem is None or _sqlstate(exc) != '40P01':` → `if origem is None:` |
+| 9 | Novo vínculo confirma enquanto o aceite espera Empresa. `test_resolver_decide.py:1771` | `TipoEscala.objects.select_for_update(no_key=True)` → `TipoEscala.objects.select_for_update()` |
+| 10 | Transferência concorrente, aceite integral ou recusa integral. `test_resolver_decide.py:1768` | Antes do `try` exterior, inserir `TipoEscala.objects.filter(pk=tipo.pk).update(folga_dia_semana=','.join(map(str, dias)))`, antecipando indevidamente a escrita da folga |
+
+Os REDs 3 e 5 compartilham o mesmo cenário, com asserções antes e depois da integral. Os testes concorrentes B4 usam espera de oito segundos e `deadlock_timeout` local de sete segundos na segunda conexão para favorecer a detecção pelo aceite. `app/chamados/tests/test_resolver_lavrado.py:439–457`, `app/chamados/tests/test_resolver_decide.py:1795–1810`.
+
+### Saldo contra o teto
+
+| Escopo | Entram | Saem | Teto |
+|---|---:|---:|---:|
+| Produto B1 | 30 | 52 | |
+| Produto B4 | 28 | 16 | |
+| **Produto total** | **58** | **68** | **60** |
+| **Testes** | **200** | **70** | **200** | [nao verificado]
+
+O produto ficou acima do alvo aproximado de 45 linhas pela inclusão do fechamento dos chamados no atomic do aceite. `app/chamados/services/limbo_folgas.py:130–140`.
+
+### Testes vizinhos [nao verificado]
+
+- `test_59`, `test_B1` e `test_69` passaram a verificar a lista apresentada à pessoa, seguindo o item (4) do corte. `app/chamados/tests/test_resolver_lavrado.py:439,459,741`.
+- A prova de baixa da ocorrência fotografada permanece no cenário compartilhado das duas abas. `app/chamados/tests/test_resolver_lavrado.py:503–509`.
+- O teste do publicador ocupado verifica caso decidido fora da lista, leitura viva e recuperação após integral. `app/chamados/tests/test_avisos_resolver.py:132–176`.
+- O leitor tinha **uma consulta de falhas** e passa a ter **duas** quando ambas são necessárias. O teto específico foi ajustado em exatamente uma consulta. Total efetivo do GET [nao verificado]. `app/chamados/tests/test_resolver_lavrado.py:172–175`.
+
+### Conferência
+
+- AST dos oito arquivos alterados e `git diff --check` passaram.
+- HEAD permanece em `c053de445c96e85bc260507e6a56b3994ee161ad`.
+- Execução dos REDs, morte dos mutantes, permissões efetivas do PostgreSQL de teste, suíte, desempenho e comportamento em produção [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=app/chamados/services/lista_resolver_lavrada.py:324, testemunha=app/chamados/services/resolver_lavrado.py:104, RED=1 a 10, quem-mais-le=a lista e a integral, juizes novos=0, padrao=Single Source of Truth
+
+Diff entregue na cópia, sem commit. A certificação permanece com o Code e o opus verificador. [nao verificado]
 
 ## 28/12 02:42 · sessao 16cfce34020c · ESCOPO-POR-BASE · construtor · origem=Code
 
@@ -1119,14 +1177,4 @@ RESUMO: verde | produto 11 de 15, teste 32 de 40 | proximo: Code executar RED e 
 
 `git diff --check` e análise sintática Python concluídos. Navegador, suíte, RED e mutantes [nao verificado]. [nao verificado]
 
-## 28/12 02:07 · sessao 9f1d5357acd1 · TXT-RESCISAO-DOMINIO · construtor · origem=Code
-
-RESUMO: achado | produto 96 de 105, teste 145 de 145 | proximo: Code ajustar fixtures legadas e colher RED, mutantes e suite | onde: app/colaboradores/services/estrutura.py:66
-
-[Relatório completo r.md](/tmp/tmp.gpjR7VeCYe/r.md), com as sete decisões, os onze casos de RED e seus mutantes literais.
-
-**Achado ao atingir o teto:** seis chamadas de testes antigos mudam o corte sem ator. Duas delas simulam a alteração após um mensal vigente, situação agora recusada pela regra A-2. As fixtures precisam de adequação preservando suas asserções. `app/chamados/tests/test_o317_b1_lavra_unica.py:460,543` · `app/colaboradores/services/estrutura.py:25-49`.
-
-Conferência estática realizada nos oito arquivos. Suíte, RED executado, mutantes e certificação pelo opus [nao verificado]. [nao verificado]
-
-_7814 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7815 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
