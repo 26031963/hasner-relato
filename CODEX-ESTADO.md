@@ -1,7 +1,583 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 21:49** · publicado em **27/12/2026 21:49** (UTC-3)
+> Ultima resposta processada: **27/12/2026 21:53** · publicado em **27/12/2026 21:54** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 21:53 · sessao 4e85cb5386de · ESCOPO-POR-BASE · leitura · origem=Code
+
+RESUMO: verde | contas julgadas supervisor de posto: 0 | proximo: parada ao Ronald | onde: app/colaboradores/mixins.py:192
+
+```text
+CONTAS ATIVAS 745 DA EQUIPE 27
+JULGADAS SUPERVISOR DE POSTO 0 DA EQUIPE 0
+SUPERVISOR COM editar_escalas 0 COM ver_escalas 0
+SUPERVISOR QUE AGE NO DEPARTAMENTO DO CHAMADO 0
+SUPERVISOR COM add/change_tipoescala NO ADMIN 0
+EQUIPE SEM SUPERUSER COM add/change_tipoescala 0
+CADASTRO COM PERFIL supervisor_posto 0
+VINCULOS POSTO-SUPERVISOR 37
+EXISTE rbac_ver_escala False
+PROVA DO FILTRO: perfis das contas da equipe ['admin_ti', 'dp', 'dp_rh', 'supervisao']
+```
+
+- **Quem pode atribuir:** superusuário ativo ou conta com `rbac_gerir_usuarios`, concedida por padrão aos setores DP e TI. `app/colaboradores/mixins.py:315–325,357–367`
+- **Tela:** Gestão de Usuários, em `/colaboradores/usuarios/`. `app/colaboradores/urls.py:56–57`, `app/templates/colaboradores/gestao_usuarios.html:33–38`
+- **Efeito:** grava `supervisor_posto` e concede `is_staff`, sem conceder permissões de escala. `app/core/credenciais.py:126–147`
+- Setores administrativos têm precedência sobre o perfil pessoal. `app/colaboradores/mixins.py:159–168`
+
+Quantidade de contas autorizadas a atribuir o perfil e execução independente da sonda [nao verificado]. Utilizada a saída raspada fornecida.
+
+## 27/12 21:52 · sessao 89e1f792eb1a · ESCOPO-POR-BASE · leitura · origem=Code
+
+RESUMO: vermelho | saída da sonda sem contagem [nao verificado] | proximo: obter saída completa da sonda | onde: bin/sonda_leitura.sh:221–240
+
+```text
+sonda_leitura: sonda.py [92e7f7338c44e5e6] no cpuset 4-7, lendo saas_hasner como leitor (LEITURA)
+```
+
+- **Quem pode atribuir:** superusuários e contas ativas com `rbac_gerir_usuarios`, semeada por padrão nos setores DP e TI. `app/colaboradores/mixins.py:320–325,357–367`
+- **Tela:** Gestão de Usuários, `/colaboradores/usuarios/`, seletor Perfil → Supervisor de Posto → OK. `app/colaboradores/urls.py:56–57`, `app/templates/colaboradores/gestao_usuarios.html:33–41`
+- **Permissões de escala:** nenhuma concedida automaticamente. A alteração grava o perfil e ativa `is_staff`. `app/core/credenciais.py:126–147`
+- **Perfil efetivo:** superusuário e competência de setor ativo têm precedência sobre o perfil pessoal. `app/colaboradores/mixins.py:145–172`
+- **Quantidade atual em produção e eventual erro da sonda:** [nao verificado].
+
+## 27/12 21:51 · sessao 35727d981192 · CENTRAL-DE-ACAO-LISTA-F5 · leitura · origem=Code
+
+RESUMO: achado | proximo: rodar a sonda | onde: app/chamados/views_cobrar.py:421-424
+
+```python
+def main():
+    import logging
+    import signal
+    from collections import defaultdict
+    from datetime import date, timedelta
+    from unittest.mock import patch
+
+    from django.db import connection, transaction
+    from django.db.models import Q
+    from django.utils import timezone
+
+    agora = timezone.now()
+    hoje = timezone.localdate(agora)
+    janelas = {60: agora - timedelta(days=60),
+               90: agora - timedelta(days=90)}
+
+    from colaboradores.models import Empresa
+    from colaboradores.services.desligamento import esta_desligado
+    from core.models import LogAuditoria
+    from chamados.models import (
+        ChamadoColaborador, DecisaoPergunta, DisputaSupervisao,
+        FollowupChamado, PerguntaDisputa, RegularizacaoExterna,
+    )
+    from chamados.catalogo.motor import VIVOS
+    from chamados.catalogo.modulos import (
+        MOTIVOS, MOTIVOS_APOSENTADOS, CALADOS_POR_ISENCAO,
+    )
+    from chamados.juizes import (
+        dias_do_fato, _dia_de_turno_da_pergunta,
+        perguntas_vivas_em_lote, perguntas_corrigiveis,
+        pergunta_respondida, q_respondida_com_texto,
+        q_nao_respondida, tranca_da_consulta,
+        motivo_implausivel_validacao,
+    )
+    from chamados.services.validacao import (
+        fila_validar_classificada, LOTE_A,
+    )
+    from chamados.services.fio import (
+        disputas_do_chamado_em_lote,
+        disputa_fechada_da_reabertura_admin,
+        data_do_fato_de,
+    )
+    from chamados.services.disputa_emissao import motivo_fora_da_fabrica
+    from chamados.services.materializacao import perguntas_prontas_da_disputa
+    from chamados.services.declaracao_texto import propostas_do_chamado
+    from chamados.services.verbos import particionar_verbos
+    from chamados.services.cobranca_folha import (
+        dia_do_chamado, muda_a_folha,
+    )
+    from folha.services.competencia_paga import competencias_ja_pagas
+    from ponto.janelas import janela_atual
+
+    motivos = set(dict(DisputaSupervisao.MOTIVOS_CHOICES))
+    modulos = set(MOTIVOS) | set(MOTIVOS_APOSENTADOS)
+    causas_externas = set(dict(RegularizacaoExterna.MOTIVO_CATEGORIA_CHOICES))
+    empresas = {}
+    secao = 'INICIO'
+
+    def causa_pergunta(p):
+        return p.motivo if p.motivo in motivos else 'outro_motivo'
+
+    def causa_chamado(m):
+        return m if m in modulos else 'outro_modulo'
+
+    def competencia(emp, dia):
+        if emp not in empresas or dia is None:
+            return 'indeterminada'
+        fim = janela_atual(dia, empresas[emp])[1]
+        return '%04d-%02d' % (fim.year, fim.month)
+
+    def acumulador():
+        return defaultdict(lambda: [set() for _ in range(8)])
+
+    def contar(t, periodo, ato, causa, ref, pessoa=None, dia=None,
+               emp=None, incompleta=False, excluida=False,
+               autor=None, materializada=False):
+        comp = competencia(emp, dia)
+        incompleta = incompleta or pessoa is None or comp == 'indeterminada'
+
+        for chave in (
+            (periodo, ato, causa, comp),
+            (periodo, ato, 'TOTAL', 'TOTAL'),
+        ):
+            atos, pessoas, dias, pares, faltas, exclusoes, autores, mats = t[chave]
+            atos.add(ref)
+            if pessoa is not None:
+                pessoas.add(pessoa)
+            if dia is not None:
+                dias.add(dia)
+                if pessoa is not None:
+                    pares.add((pessoa, dia))
+            if incompleta:
+                faltas.add(ref)
+            if excluida:
+                exclusoes.add(ref)
+            if autor is not None:
+                autores.add(autor)
+            if materializada:
+                mats.add(ref)
+
+    def contar_pergunta(t, ato, ref, p, causa=None, excluida=False):
+        contar(
+            t, 'atual', ato, causa or causa_pergunta(p), ref,
+            p.disputa.colaborador_id, _dia_de_turno_da_pergunta(p),
+            p.disputa.colaborador.empresa_id, excluida=excluida,
+        )
+
+    def imprimir(t):
+        linhas = [
+            '== ' + secao,
+            'periodo|ato|causa|competencia|atos|pessoas|dias|pares|'
+            'refs_incompletas|exclusoes|autores|materializacoes',
+        ]
+        for chave, grupos in sorted(t.items()):
+            linhas.append('|'.join(
+                list(chave) + [str(len(grupo)) for grupo in grupos]
+            ))
+        if not t:
+            linhas.append('TOTAL|0|0|0|0|0|0|0|0')
+        print('\n'.join(linhas), flush=True)
+
+    def periodos(instante):
+        return [str(n) + 'd' for n, inicio in janelas.items()
+                if inicio <= instante <= agora]
+
+    def data_iso(valor):
+        try:
+            return date.fromisoformat(valor) if isinstance(valor, str) else None
+        except ValueError:
+            return None
+
+    def perguntas_com_relacoes(qs):
+        return qs.select_related(
+            'disputa__colaborador__empresa',
+            'disputa__chamado__celula',
+            'chamado_destino__celula',
+            'celula',
+        ).prefetch_related('decisoes')
+
+    class LimiteDaSonda(BaseException):
+        pass
+
+    def limite(signum, frame):
+        raise LimiteDaSonda()
+
+    # Limite de tempo e supressao de avisos com identificadores.
+    # Apenas configuracao em memoria deste processo.
+    log_anterior = logging.root.manager.disable
+    sinal_anterior = signal.signal(signal.SIGALRM, limite)
+    logging.disable(logging.CRITICAL)
+    signal.setitimer(signal.ITIMER_REAL, 58)
+
+    try:
+        with patch.object(timezone, 'now', return_value=agora):
+            with transaction.atomic():
+                with connection.cursor() as cursor:
+                    cursor.execute(
+                        'SET TRANSACTION ISOLATION LEVEL '
+                        'REPEATABLE READ, READ ONLY'
+                    )
+                    cursor.execute("SET LOCAL statement_timeout = '55s'")
+
+                empresas = Empresa.objects.in_bulk()
+
+                # 1. Notas de cobranca. Dia do envio.
+                # views_cobrar.py:63,137-155
+                secao = 'COBRANCA HISTORICA'
+                t = acumulador()
+
+                prefixes = {
+                    'cobrar_todos_notas':
+                        '[COBRANCA] Push de cobranca (em massa) enviado por ', [nao verificado]
+                    'cobrar_um_notas':
+                        '[COBRANCA] Push de cobranca enviado por ', [nao verificado]
+                }
+
+                for ato, prefixo in prefixes.items():
+                    notas = FollowupChamado.objects.filter(
+                        criado_em__range=(janelas[90], agora),
+                        autor_tipo='dp_rh',
+                        conteudo__startswith=prefixo,
+                    ).order_by().values_list(
+                        'pk', 'chamado__colaborador_id',
+                        'chamado__colaborador__empresa_id',
+                        'chamado__modulo_origem',
+                        'criado_em', 'autor_user_id',
+                    )
+                    for ref, pessoa, emp, modulo, quando, autor in notas:
+                        for periodo in periodos(quando):
+                            contar(
+                                t, periodo, ato, causa_chamado(modulo),
+                                ref, pessoa, timezone.localdate(quando), emp,
+                                incompleta=autor is None, autor=autor,
+                            )
+                imprimir(t)
+
+                # 2. Lotes externos criados nos periodos.
+                # models.py:5472-5534
+                secao = 'REGULARIZACAO EXTERNA HISTORICA'
+                t = acumulador()
+
+                linhas = RegularizacaoExterna.objects.filter(
+                    criada_em__range=(janelas[90], agora),
+                ).order_by().values_list(
+                    'pk', 'colaborador_id', 'colaborador__empresa_id',
+                    'criada_por_id', 'motivo_categoria', 'criada_em',
+                    'materializada_em', 'itens__data',
+                )
+
+                for ref, pessoa, emp, autor, causa, quando, mat, dia in linhas:
+                    causa = causa if causa in causas_externas else 'sem_causa_tipificada'
+                    for periodo in periodos(quando):
+                        contar(
+                            t, periodo, 'regularizar_batidas', causa,
+                            ref, pessoa, dia, emp,
+                            incompleta=autor is None, autor=autor,
+                            materializada=bool(mat and mat <= agora),
+                        )
+                imprimir(t)
+
+                # 3. Auditoria humana.
+                secao = 'ATOS HUMANOS HISTORICOS'
+                t = acumulador()
+
+                acoes = {
+                    ('validou_lote_tela', 'PerguntaDisputa'):
+                        'validar_lote_clique',
+                    ('val_perg_disp', 'PerguntaDisputa'):
+                        'validacao_individual_trilha',
+                    ('recobrar_questionario', 'DisputaSupervisao'):
+                        'reenviar_questionario',
+                    ('reabrir_disputa', 'DisputaSupervisao'):
+                        'reabrir_supervisao',
+                    ('reabrir_disputa_admin', 'DisputaSupervisao'):
+                        'reabrir_TI',
+                    ('regularizar_disputa_granular', 'DisputaSupervisao'):
+                        'regularizar_disputa',
+                    ('iniciar_disputa_orfaos', 'DisputaSupervisao'):
+                        'perguntar_orfaos',
+                    ('pedir_conf_ancora', 'ChamadoColaborador'):
+                        'perguntar_ancora',
+                    ('conferir_data', 'PerguntaDisputa'):
+                        'conferir_data',
+                    ('encerrar_disputa_admin', 'DisputaSupervisao'):
+                        'encerrar_disputa_TI',
+                    ('pergunta_encerrada_pelo_admin', 'PerguntaDisputa'):
+                        'encerramento_item_TI_trilha',
+                }
+
+                logs = list(LogAuditoria.objects.filter(
+                    usuario__isnull=False,
+                    criado_em__range=(janelas[90], agora),
+                    acao__in={acao for acao, modelo in acoes},
+                ).order_by().values_list(
+                    'pk', 'acao', 'modelo', 'objeto_id',
+                    'criado_em', 'usuario_id', 'valor_depois',
+                ))
+
+                logs = [l for l in logs if (l[1], l[2]) in acoes]
+
+                ids_p = {l[3] for l in logs
+                         if l[2] == 'PerguntaDisputa' and l[3]}
+                ids_d = {l[3] for l in logs
+                         if l[2] == 'DisputaSupervisao' and l[3]}
+                ids_c = {l[3] for l in logs
+                         if l[2] == 'ChamadoColaborador' and l[3]}
+
+                pd_hist = {}
+                por_disputa = defaultdict(list)
+
+                for p in PerguntaDisputa.objects.filter(
+                    Q(pk__in=ids_p) | Q(disputa_id__in=ids_d)
+                ).select_related('disputa__colaborador'):
+                    pd_hist[p.pk] = p
+                    por_disputa[p.disputa_id].append(p)
+
+                ds_hist = DisputaSupervisao.objects.select_related(
+                    'colaborador'
+                ).in_bulk(ids_d)
+
+                ch_hist = ChamadoColaborador.objects.select_related(
+                    'colaborador', 'celula'
+                ).in_bulk(ids_c)
+
+                dias_hist = dias_do_fato(ch_hist.values())
+
+                for ref, acao, modelo, objeto, quando, autor, depois in logs:
+                    ato = acoes[(acao, modelo)]
+                    depois = depois if isinstance(depois, dict) else {}
+
+                    for periodo in periodos(quando):
+                        if acao == 'validou_lote_tela':
+                            contar(
+                                t, periodo, ato, 'lote_sem_refs_individuais',
+                                ref, incompleta=True, autor=autor,
+                            )
+                            continue
+
+                        if modelo == 'PerguntaDisputa':
+                            p = pd_hist.get(objeto)
+                            if p is None:
+                                contar(t, periodo, ato, 'referencia_ausente',
+                                       ref, incompleta=True, autor=autor)
+                                continue
+
+                            dia = (
+                                data_iso(depois.get('data_evento'))
+                                if acao == 'conferir_data'
+                                else _dia_de_turno_da_pergunta(p)
+                            )
+                            contar(
+                                t, periodo, ato, causa_pergunta(p), ref,
+                                p.disputa.colaborador_id, dia,
+                                p.disputa.colaborador.empresa_id,
+                                incompleta=acao != 'conferir_data',
+                                autor=autor,
+                            )
+
+                        elif modelo == 'ChamadoColaborador':
+                            ch = ch_hist.get(objeto)
+                            if ch is None:
+                                contar(t, periodo, ato, 'referencia_ausente',
+                                       ref, incompleta=True, autor=autor)
+                                continue
+
+                            contar(
+                                t, periodo, ato, causa_chamado(ch.modulo_origem),
+                                ref, ch.colaborador_id, dias_hist[ch.pk],
+                                ch.colaborador.empresa_id,
+                                incompleta=True, autor=autor,
+                            )
+
+                        else:
+                            d = ds_hist.get(objeto)
+                            if d is None:
+                                contar(t, periodo, ato, 'referencia_ausente',
+                                       ref, incompleta=True, autor=autor)
+                                continue
+
+                            ps = por_disputa[d.pk]
+                            if acao == 'encerrar_disputa_admin':
+                                ids = depois.get('perguntas_encerradas')
+                                if isinstance(ids, list):
+                                    ps = [p for p in ps if p.pk in ids]
+                                else:
+                                    ps = []
+
+                            if not ps:
+                                contar(
+                                    t, periodo, ato, 'sem_perguntas_referidas',
+                                    ref, d.colaborador_id,
+                                    emp=d.colaborador.empresa_id,
+                                    incompleta=True, autor=autor,
+                                )
+
+                            for p in ps:
+                                contar(
+                                    t, periodo, ato,
+                                    'ref_atual/' + causa_pergunta(p), ref,
+                                    d.colaborador_id,
+                                    _dia_de_turno_da_pergunta(p),
+                                    d.colaborador.empresa_id,
+                                    incompleta=True, autor=autor,
+                                )
+                imprimir(t)
+
+                # Universo atual: chamados vivos, sem filtro de operador.
+                qs = ChamadoColaborador.objects.filter(status_local__in=VIVOS)
+                chamados = list(qs.select_related(
+                    'colaborador__empresa', 'celula',
+                ).order_by('criado_em', 'pk'))
+                ids_ch = {ch.pk for ch in chamados}
+
+                # 4. Cobrar todos: universo global antes da guarda de area.
+                # views_cobrar.py:69-131
+                secao = 'COBRAR TODOS ATUAL'
+                t = acumulador()
+
+                mapa_verbos = particionar_verbos(qs, agora=agora)['mapa']
+                cobrar = [ch for ch in chamados
+                          if mapa_verbos.get(ch.pk) == 'cobrar']
+
+                datas = {ch.pk: dia_do_chamado(ch) for ch in cobrar}
+                triplas = set()
+                for ch in cobrar:
+                    dia = datas[ch.pk]
+                    emp = ch.colaborador.empresa_id
+                    if dia is not None:
+                        fim = janela_atual(dia, empresas.get(emp))[1]
+                        triplas.add((emp, fim.month, fim.year))
+
+                pagamentos = competencias_ja_pagas(triplas, fontes=True)
+                por_pessoa = {}
+
+                for ch in cobrar:
+                    dia = datas[ch.pk]
+                    emp = ch.colaborador.empresa_id
+                    recusas = {}
+
+                    if not muda_a_folha(ch, contador=recusas, cache=pagamentos):
+                        causa = next(
+                            (c for c in ('exportada', 'paga_fora', 'sem_data')
+                             if recusas.get(c)), 'recusa'
+                        )
+                        contar(
+                            t, 'atual', 'cobrar_todos_exclusoes',
+                            causa + '/' + causa_chamado(ch.modulo_origem),
+                            ch.pk, ch.colaborador_id, dia, emp, excluida=True,
+                        )
+                        continue
+
+                    por_pessoa.setdefault(ch.colaborador_id, ch)
+
+                ja_cobrados = set(FollowupChamado.objects.filter(
+                    chamado__colaborador_id__in=por_pessoa,
+                    criado_em__date=hoje,
+                    conteudo__startswith='[COBRANCA]',
+                ).order_by().values_list('chamado__colaborador_id', flat=True))
+
+                for pessoa, ch in por_pessoa.items():
+                    causa = (
+                        'ja_cobrado' if pessoa in ja_cobrados else
+                        'sem_app' if not ch.colaborador.fcm_token else
+                        'a_enviar'
+                    )
+                    contar(
+                        t, 'atual', 'cobrar_todos_previa',
+                        causa + '/' + causa_chamado(ch.modulo_origem),
+                        pessoa, pessoa, datas[ch.pk],
+                        ch.colaborador.empresa_id,
+                        excluida=causa != 'a_enviar',
+                    )
+                imprimir(t)
+
+                # 5. Divergencia efetiva de datas.
+                secao = 'CONFERIR DATA ATUAL'
+                t = acumulador()
+
+                candidatas = perguntas_com_relacoes(
+                    PerguntaDisputa.objects.filter(
+                        Q(chamado_destino_id__in=ids_ch) |
+                        Q(disputa__chamado_id__in=ids_ch),
+                        data_conferida_em__isnull=True,
+                    )
+                )
+
+                for p in candidatas:
+                    if p.encerrada_no_desligamento():
+                        continue
+                    ev, diverge, turno = data_do_fato_de(p)
+                    if diverge:
+                        contar(
+                            t, 'atual', 'conferir_data', causa_pergunta(p),
+                            p.pk, p.disputa.colaborador_id, ev,
+                            p.disputa.colaborador.empresa_id,
+                        )
+                imprimir(t)
+
+                # 6. C6 em lote, reutilizado pelos atos subsequentes.
+                secao = 'DISPUTAS ATUAIS'
+                t = acumulador()
+
+                eleicao = disputas_do_chamado_em_lote(ids_ch)
+                eleitas = {
+                    ch.pk: eleicao[ch.pk] for ch in chamados
+                    if ch.pk in eleicao
+                    and eleicao[ch.pk].colaborador_id == ch.colaborador_id
+                }
+                disputas = {d.pk: d for d in eleitas.values()}
+
+                qs_vivas = PerguntaDisputa.objects.filter(
+                    PerguntaDisputa.q_vivas()
+                )
+                vivas = perguntas
+
+[truncado em 20000 de 33245 caracteres]
+
+## 27/12 21:51 · sessao 0e1c8e57f332 · CHAMADOS-NAO-LIDO-FORA-DA-TELA · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 0 | commit 40f45fbd2cfdbd963d7042f8b29b159d863112cc | proximo: corrigir passo 3, volta 2 | onde: app/api/views.py:1182
+
+**Bloqueio — B-R2**
+
+O GET constrói `Response`, grava os carimbos e retorna para o DRF renderizar a resposta. Se essa renderização falhar, as mensagens estarão carimbadas sem entrega. O teste existente injeta falha somente no construtor de `Response`. A garantia de entrega obrigatória permanece incompleta. (app/api/views.py:1178-1184; app/chamados/tests/test_chamado_interno_fatia2.py:230-236; CLAUDE.md:167-171)
+
+RED que falharia: pela mesma porta GET, provocar falha em `JSONRenderer.render` e conferir que M1 permanece com carimbo nulo. Execução e ocorrência em produção [nao verificado].
+
+**Demais verificações**
+
+1. **Dois bloqueios anteriores fechados na origem.** O titular gestor recebe e carimba suas mensagens nas duas rotas. A abertura escolhe o detalhe pelo ticket efetivamente vinculado, inclusive quando coincide com outro PK local. Ambas as gavetas usam essa escolha. (app/chamados/views.py:220,248-305,583-587; app/chamados/utils.py:4-7)
+
+2. **Fotografia do GET.** A carga prévia dos followups delimita os IDs carimbados. Chegada concorrente posterior à carga e chamado ausente da janela permanecem não lidos. `novo` e `nao_lidos` conservam o estado anterior ao carimbo. (app/api/views.py:1009-1010,1117-1131,1182-1184)
+
+3. **Portas unitária e lote.** Ambas exigem POST, restringem titularidade, IDs e autoria DP/RH. Internos ficam excluídos e carimbos antigos são preservados. A chave legada `ids` produz zero escritas, inclusive na coincidência de PKs. (app/chamados/views.py:1242-1268; app/chamados/services/janela_colab.py:49-53; app/chamados/services/nota.py:132-139)
+
+4. **Compatibilidade.** A estrutura JSON nativa foi conservada. A página antiga perde temporariamente a confirmação pela chave legada até recarregar. Comportamento efetivo dos binários instalados [nao verificado]. (app/api/views.py:1125-1184; app/chamados/views.py:1242-1268)
+
+5. **Tela.** Abre a aba antes de coletar seus IDs. As caixas ficam disponíveis para nova tentativa após falha HTTP, transporte, JSON ou recusa. Mensagens da aba fechada ficam fora do POST. Visualização física de cada mensagem [nao verificado]. (app/templates/chamados/meu_atendimento.html:156-191; app/templates/chamados/partials/_card_atendimento.html:61-66)
+
+6. **Sigilo.** Lista, gaveta, GET nativo, contador e push continuam respeitando o universo autorizado. Poderes administrativos permanecem disponíveis. (app/chamados/services/janela_colab.py:49-76; app/chamados/views_arquivar.py:207; app/chamados/services/pergunta_no_app.py:146; app/chamados/services/acoes_chamado.py:362; app/chamados/views.py:260,399)
+
+**REDs e escopo**
+
+Por inspeção, as quedas na base correspondem aos defeitos pedidos: gestor, rota GLPI, carimbo global, GET unitário, chave legada e deduplicação por chamado. (app/chamados/tests/test_chamado_interno_colab.py:282,405,448; app/chamados/tests/test_abrir_chamado_caracterizacao.py:118; app/chamados/tests/test_chamado_interno_fatia2.py:162-250; app/core/tests/test_tela_do_colab_navegador_chromium.py:266)
+
+A fila anterior da gaveta administrativa foi resolvida. A alteração em folha limita-se à fixture do serializador. (app/templates/chamados/partials/_busca_arquivados.html:42-44; app/folha/tests/test_os6_botao_do_dia_c6.py:313-326)
+
+Execução independente dos 22 defeitos e identidade Git da cópia [nao verificado].
+
+## 27/12 21:51 · sessao 7ea3726d7ff7 · ESMERIL-DA-FABRICA · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 5 | proximo: registrar o encerramento e conferir o quadro | onde: app/docs/BACKLOG.md:3029
+ITENS: (1) verde | (2) verde | (3) verde | (4) verde — x_1_aval.txt:5-9 [nao verificado]
+
+**DIVERGENCIA**
+- Nenhuma regra viva contrariada pelos quatro itens.
+
+**OBSERVACAO**
+- Item (1): encerramento autorizado após o segundo bloqueio. Registrar como ENCERRADA SEM POUSO respeita o INSTRUMENTO-SO-COM-EFEITO-0312-1515. app/docs/CORTES.md:2253; .claude/skills/raias-e-pouso/SKILL.md:68-72.
+- Item (2): permanecem os 7 dias, 20 voltas e a saída por reprovação. A semana perde expressamente o papel de portão do orquestrador. app/docs/CORTES.md:2252; x_1_aval.txt:6-9.
+- Item (3): registro de desenho futuro autorizado, sem abertura de construtor. O contrato de instrumento será exigível se houver retomada. .claude/skills/fila-e-dossie/SKILL.md:36.
+- Item (4): as seis etapas, a atualização pela sessão, as provas e a contagem pelo painel são compatíveis com o corte vigente. app/docs/CORTES.md:2915-2921.
+- O1. **DIAL-CODEX-2-1812-1805** fica com condição pendurada: voltar a quatro vagas somente após o orquestrador no ar e novo corte Ronald. Permanecem duas vagas até nova decisão. app/docs/CORTES.md:957; bin/codex_vagas.conf:1.
+- O2. **ESTOQUE-PARADO-1812-1700**, itens (1) e (3): ficam pendurados o destino dos saldos na etapa 3 e a condição temporal do cron. O novo aval determina a permanência do cron. app/docs/CORTES.md:954; x_1_aval.txt:11.
+- O3. As demais referências estão absorvidas ou cumpridas: a medida do ESMERIL-REGISTRO-FECHA-2612-1500 item (8) foi guardada, e a precedência do Haiku era condicional à construção. app/docs/RELATO.md:24489; app/docs/CORTES.md:2319.
+- O4. BACKLOG: somente ESMERIL-DA-FABRICA e ACORDA-FATIA2-0612 mencionam literalmente os portões pesquisados. Ambas estão contempladas pelo aval. Nenhuma outra obra fica presa por esses termos. app/docs/BACKLOG.md:2438,3029.
+- O5. O item (3) tem 510 caracteres, excluída a numeração. Cabe inteiro na coluna **obra**, reservando a coluna **portao** para o estado de até 300 caracteres. app/docs/BACKLOG.md:1378; app/docs/LEIS.md:137; bin/backlog_estado.py:51-58.
+- Estado sugerido: `SEMANA EM CURSO (7 dias/20 voltas); registro no ar em 35f123573; orquestrador encerrado sem pouso em 27/12, guardado em 6beac8929; desenho futuro registrado na coluna obra.` Assim se preserva a atividade da semana. bin/hook_stop_fila1.py:176-188.
+- Publicação documental no próximo marco conforme L-106. app/docs/LEIS.md:134.
+
+**NAO VERIFICADO**
+- Parada efetivamente respondida, ausência de lançadores/jobs armados, existência efetiva da ref guardada e apresentação do quadro no painel. São conferências da sessão executora [nao verificado].
 
 ## 27/12 21:49 · sessao 5166721dab05 · CENTRAL-DE-ACAO-LISTA-F4 · leitura · origem=Code
 
@@ -913,72 +1489,4 @@ F4 específica indisponível nesta cópia. `app/config/crons.py:845-852` declara
 
 Com cinco linhas para C11, a conta é **47 + 5 + 3 + 2 + 5 = 62**. Construção e testes [nao verificado]. [nao verificado]
 
-## 27/12 21:39 · sessao ffefd01c34aa · - · - · origem=Ronald (tmux)
-
-Estimativa atualizada de **99 linhas de teste**, incluindo 20 para regressões e mutantes. O total efetivo depende da medição focal dos sete contratos SQL [nao verificado]. [nao verificado]
-
-Pontos adicionais ao x_3:
-
-- Loaders AST próprios precisam receber os emissores em `test_cadastro_futuro_c5.py:84`, `test_cadastro_futuro_c5b.py:74`, `test_e3_nb_impressao_memoria.py:56` e `e4_apoio.py:57`.
-- O teste histórico executa `fio.py` inteiro, exigindo dublê explícito do novo serviço em `test_os6_relogio_memoria.py:367`. [nao verificado]
-- Conservar as quatro cobranças de atomicidade, ajustadas à profundidade exigida pelo atomic externo. `test_e1_v15g_portas.py:119,123,194,200`.
-- Separar o custo dos avisos, contabilizando cada tripla SQL completa. Preservar tetos e callbacks. `test_selo_chokepoint_escrita.py:343,389`.
-- Reduzir de 9 para 8 a cobrança exata da vinculação, justificando o SELECT eliminado. `test_porta_vinculos.py:75-87`.
-- A função de medição da batida é reutilizada pelo C12. Qualquer novo auxiliar deve ficar acessível nesse percurso. `test_e4b_c12_uma_entrada.py:22-35`.
-
-Nenhum arquivo alterado.
-
-## 27/12 21:38 · sessao 4403c7a20fb3 · - · - · origem=Ronald (tmux)
-
-**Conta proposta: 62 linhas de produto**, sem execução dos testes [nao verificado]. [nao verificado]
-
-- Serviço de avisos em 25 linhas, poupando quatro das 29 reservadas em x_3, mantendo os três emissores de `app/chamados/models.py:1887-1909`. Subtotal da rota (b): 49.
-- Três travas da disputa: +3. `app/chamados/models.py:2471,2641,2660`.
-- Custo da religação: +4. `app/chamados/services/feriado_reavaliar.py:21`, `app/chamados/signals.py:202-207`.
-- Vigência: +2, importação da autoridade e substituição do predicado. `app/chamados/services/lista_resolver_lavrada.py:431-433`, `app/escala/alimentacao.py:227-237`.
-- C11 reuso: +4. `app/chamados/services/fio.py:1248,1256`, `app/chamados/models.py:3658,3701`.
-
-**Religação.** Cada vivo acrescenta uma consulta de célula, nove da porta, uma de carregamento tardio da célula e seis da precedência. São 17 × 20 = 340. Os avisos acrescentaram 60 consultas, das quais 20 cabiam na folga anterior. A decomposição é estática, sem captura individual de SQL. `app/chamados/rejuncao.py:88-89`, `app/chamados/tests/test_porta_vinculos.py:75-82`, `app/chamados/juizes.py:103-104`, `app/ponto/precedencia.py:349-400`.
-
-Cura em quatro linhas:
-
-- Acrescentar `celula` ao `select_related` existente. `app/chamados/services/feriado_reavaliar.py:21`.
-- No pre-save, após a guarda de criação, testar se `update_fields` contém `celula` e omite `status_local`, copiar `instance.status_local` para `_b5_status_antes` e retornar. Três linhas. Os consumidores desse atributo preservam as transições reais. `app/chamados/signals.py:93,202-218,343,404`.
-
-Economia esperada de duas consultas por vivo, mantendo o teto 300. O custo unitário da porta passa de nove para oito. Os savepoints e os avisos individuais permanecem necessários para o teste de isolamento de falhas. `app/chamados/tests/test_porta_vinculos.py:160-190,376-389`. Resultado medido [nao verificado].
-
-**C11.** Acrescentar parâmetro opcional `anterior` ao escritor, usar a consulta atual exclusivamente quando esse parâmetro estiver ausente, capturar o dicionário dos três campos antes de alterar `ex` e passá-lo ao escritor. Quatro linhas. `app/chamados/services/fio.py:1248,1256`, `app/chamados/models.py:3658,3701`. O teste deve extrair também a captura acrescentada, fornecer `julgado_em` ao dublê e cobrar os avisos dos destinos anterior e posterior após o save, preservando a ordem do evento. `app/chamados/tests/test_e4_expand.py:387-411`.
-
-## 27/12 21:34 · sessao ae610e4f8735 · - · - · origem=Ronald (tmux)
-
-**Cobrança e trilha:** viáveis sem migration, tabela nova ou juiz novo.
-
-- Compartilhar `cobrar_massa` entre as duas telas, conservando a seleção da Central e recebendo internamente o queryset restrito aos chamados selecionados pelos filtros da Resolver. Conferir o verbo vivo, área, competência e deduplicação antes da prévia e do envio (`app/chamados/views_cobrar.py:76-155`). O individual conserva a elegibilidade atual (`app/chamados/views_cobrar.py:24-40`).
-- Reservar por pessoa e dia local, sob a trava existente, com evento estrito de auditoria confirmado antes do push (`app/chamados/models.py:3237-3246`, `app/core/observ.py:94-153`). Resultado incerto mantém a reserva e impede repetição. Ausência comprovada de envio pode encerrá-la por novo evento. A nota de sucesso permanece exclusiva do envio confirmado (`app/chamados/services/nota.py:75-111`, `app/chamados/fcm_utils.py:85-106`).
-- Registrar o resultado completo por tentativa e os totais por clique. Para responder, usar `responder_admin`, preservando a interpretação de `responder` como fala do colaborador pelo detector (`app/chamados/canal.py:19-50`). Incorporar os atos humanos ao leitor existente (`app/core/atos_de_gestao.py:350-351`).
-- Usar o aviso `NOTA` existente, explícito na transação da nota ou do carimbo de leitura. A origem da Resolver ainda precisa reconhecer a nova rota de massa (`app/chamados/models.py:5735`, `app/chamados/services/lista_resolver_lavrada.py:281-319`, `app/chamados/signals.py:417-489`).
-- A sonda histórica não pode atribuir com precisão pessoas e dias aos 57 lotes, pois a auditoria guarda `objeto_id=0` e somente quantidades. Deve complementar os totais fornecidos com os casos atualmente elegíveis pelo leitor real, agregados por pessoa, dia e competência, além das notas de cobrança em massa, sem exportar identidades (`app/chamados/views_cobrar.py:421-424,146-148`, `app/chamados/services/validacao.py:1458`, `app/chamados/services/resolver.py:125-178`). Uso humano recente por rota e impacto histórico completo **[nao verificado]**.
-
-As citações adicionais, os REDs de concorrência, os contratos existentes, a proposta da sonda e as dependências da F4 foram encaminhados à consolidação. Nenhum arquivo foi alterado e nenhum teste foi executado. [nao verificado]
-
-## 27/12 21:33 · sessao 688dd8e08d36 · - · - · origem=Ronald (tmux)
-
-Conferência de leitura concluída, sem alteração de arquivos.
-
-- **Link:** utilizar a rota existente, sem contador, com retorno pelos filtros efetivos publicados nos parciais da Central e pelo envelope de navegação da casa. Preservar o envelope durante as trocas da lista. `app/chamados/urls.py:31`, `app/templates/chamados/partials/_lista_resumo.html:4`, `app/core/templatetags/nav_extras.py:60-103`, `app/chamados/views_resolver.py:118-121,196-200`.
-- **Conversa:** POST próprio, sob a guarda da Resolver, restrito ao chamado selecionado. O GET do modal Central marca todas as mensagens do colaborador, portanto não serve à Resolver. Existem também GETs que marcam pelo lado do colaborador na API e na porta individual. `app/chamados/views.py:985-996,1246-1255`, `app/api/views.py:960-1032`, `app/chamados/services/nota.py:126-133`.
-- **Telefone:** usar diretamente o telefone cadastrado, seguindo o link `tel:` da Central. Sem telefone, omitir o link. `app/colaboradores/models.py:339`, `app/templates/chamados/partials/_lista_chamados.html:57`.
-- **Avisos:** os sinais atuais cobrem os atos sobre perguntas, disputas, chamados e batidas. A nota tem tipo de aviso declarado, mas falta produtor nesta cópia. Acrescentar as portas da F5 ao reconhecimento de origem e cobrir as escritas em lote que não disparam sinais. `app/chamados/signals.py:413-489`, `app/chamados/models.py:5735`, `app/chamados/services/lista_resolver_lavrada.py:280-319`.
-- **Frescor:** reaproveitar a diferença devolvida pelo servidor e a reconciliação futura da F4. O escritor da tabela exige transação própria, portanto fica fora do clique. `app/templates/chamados/partials/_js_resolver.html:398-498,573-600`, `app/chamados/services/lista_resolver_lavrada.py:383-436`.
-
-Os resultados detalhados, referências aos testes e REDs correspondentes foram enviados à consolidação. Os blocos 3 e 4 da F4 permanecem [nao verificado]. [nao verificado]
-
-## 27/12 21:33 · sessao 14a6ad98230c · - · - · origem=Ronald (tmux)
-
-Validação em lote e validação integral da disputa têm guardas, universos e critérios distintos. Podem compartilhar o executor mecânico, conservando os leitores e as portas existentes (`app/chamados/views_cobrar.py:159-244,370-424`, `app/chamados/services/validacao.py:1212-1300`).
-
-O cuidado adicional é o par de intervalo. A porta pode validar automaticamente a irmã, mas sua trava estrutural não identifica alterações no conteúdo da resposta. A confirmação precisa abranger as duas respostas quando ambas forem atingidas pelo ato, com releitura sob trava e recusa explícita se o alcance confirmado mudou (`app/chamados/services/materializacao.py:198-255,2388-2443`, `app/chamados/services/validacao.py:662-710`).
-
-Os sete atos de Mais e suas permissões, ofertas, recusas, devolutivas, leitores e REDs foram enviados ao agente principal. Nenhum arquivo foi criado, editado ou apagado. Resultados de execução e comportamento futuro da F4 permanecem [nao verificado].
-
-_7688 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7693 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
