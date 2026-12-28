@@ -1,3 +1,4 @@
+PAREI: ! CHAMADOS-NAO-LIDO-FORA-DA-TELA a junção com a cobrança derrubou dois testes | espera Ronald, só esta obra -- (10:29 28/12) o aviso de mensagem não lida está pronto, e a leitura final do opus disse que o produto está certo. Ao juntar com a cobrança da Central, que sobe antes dela, dois testes caem: um grava uma nota do DP sem dizer a origem, que a obra passou a exigir; o outro cobra uma pessoa sem o aplicativo, que a cobrança nova passou a pular. O acerto são 4 linhas, só em teste, nenhuma de produto e nenhuma conferência afrouxada; já está em cópia, e os dois arquivos passam na pista, 40 testes. A sua resposta das 09:20 deu uma volta só para a linha do ensaio da sombra, então isto não sobe sem a sua palavra. Opção (a), que recomendo: vale o acerto dos dois testes, com releitura só deles e leitura final nova, e a obra divide a suíte e a bateria do próximo comboio. Opção (b): encerra sem subir, e o app segue como hoje
 RESPONDIDA por clear do Ronald (10:09): PAREI: ! CLEAR | espera Ronald -- PRONTO PARA CLEAR (10:05 28/12): nenhum agente vivo, trabalhos destacados com resultado em r.rc; retomar pelos PROXIMO.md e pela linha RETOMADA do fim do diário
 RESPONDIDA por clear do Ronald (10:02): PAREI: ! CLEAR | espera Ronald -- PRONTO PARA CLEAR (09:51 28/12): nenhum agente vivo, trabalhos destacados com resultado em r.rc; retomar pelos PROXIMO.md e pela linha RETOMADA do fim do diário
 RESPONDIDA por clear_auto (09:45): PAREI: ! CLEAR | espera Ronald
@@ -19800,6 +19801,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**28/12 10:31:12 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:a3e8acbbec (2897 car., na trilha privada)
+
 **28/12 10:17:54 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:2a59bfa381 (322 car., na trilha privada)
 
 **28/12 10:15:56 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:8f2bba9ffa (644 car., na trilha privada)
@@ -27008,3 +27011,16 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 10:24 colhido COMBOIO-PELA-REGRA-2812-1016 r.rc (10:23 rc=0): conferência verde nos seis itens, recibo gravado. A HORA, mão dupla, sobe com a leitura do Codex; a cobrança, a F4 e a CHAMADOS, com a leitura final do opus
 - 10:24 colhido DIA-DA-BATIDA-JUIZ-UNICO cirurgia/le_4445/r.rc (10:16 rc=0): dos 30 dias sorteados do grupo de 4.445, lidos às cegas, a conta nova acerta 28 e a de hoje erra nos mesmos 28; 1 dá certo nas duas; 1 é cadastro com dois vínculos sobrepostos (col820 em 07/09). Nenhum piora. A diferença é a entrada antes do marco, que conta no trabalhado (ENTRADA-IGUAL-SAIDA-V2-1712-1915)
 - 10:24 DESPACHO DIA-DA-BATIDA-JUIZ-UNICO: volta 3, só em cópia, causas dos 14 dias fora do motor -> Codex construtor (construtor_cir3), até 90 linhas de produto e 170 de teste | contestável: abre em vaga livre, sem passar na frente das Contas, dos quatro pontos, do TXT e da F3, que esperam uma pela outra e não por vaga
+- 10:28 colhido HORA-ESCRITA-LE-O-MES verif_3/r.rc (10:24 rc=0): bloqueia 2, saldo 1. O primeiro, dígito que não é ASCII, não tem produtor. O segundo é real
+- 10:28 colhido HORA-ESCRITA-LE-O-MES tipo_oposto/r.rc (10:27 rc=0): medido em produção, só leitura, pela função real: com a cura, 19 notas de 13 pessoas ofereceriam a hora declarada na batida oposta (declarou entrada às 10:00, falta só a saída, e a Central ofereceria saída às 10:00); 4 estão em chamado em análise. A cura também acerta a hora de dezenas de ofertas que hoje saem erradas
+- 10:28 DESPACHO HORA-ESCRITA-LE-O-MES: laço, reduzir ou encerrar -> Codex leitura (laco_3); proposta: a nota do formulário só é oferecida em batida do mesmo tipo que ela declara
+- 10:28 colhido EVENTO-PRESO-PELA-CONVERSA laco_v1/r.rc (10:24 rc=0): decisão reduzir: a baixa nova não vale quando a pergunta que segura é de outro dia e só aponta para o chamado
+- 10:28 superado EVENTO-PRESO-PELA-CONVERSA reduzida/r.rc (10:27 rc=1): a sonda importava um nome que só existe na cópia; corrigida e repetida às 10:27
+- 10:28 colhido EVENTO-PRESO-PELA-CONVERSA reduzida/r.rc (10:27 rc=0): medido em produção: 618 eventos pendentes de 12 pessoas; a cura reduzida baixa 498, de 11 pessoas, os mesmos da cheia; 1 pessoa, com 120, segue presa por cobrança órfã nas duas; o caso que a redução segura não existe hoje
+- 10:28 DECIDIDO PELA LEI ENTRADA-DE-OBRA-1112-1620 item (5), EVENTO-PRESO-PELA-CONVERSA: teto gasto, reduzir | contestável
+- 10:28 DESPACHO EVENTO-PRESO-PELA-CONVERSA: a cura reduzida -> Codex construtor (construtor_v2), até 5 linhas de produto e 80 de teste
+- 10:28 CHAMADOS-NAO-LIDO-FORA-DA-TELA: a leitura final do opus (laudo_c20) reprovou por dois testes que a junção com a cobrança quebrou; o produto está certo. Os dois caíram de verdade na pista (r_c20/antes_dois) e passam com 4 linhas de teste (ad6a15185); o resto do app em prova
+- 10:28 DESPACHO CHAMADOS-NAO-LIDO-FORA-DA-TELA: o acerto dos dois testes cabe no aval ou é volta nova? -> Codex leitura (lei_c20)
+- 10:29 colhido CHAMADOS-NAO-LIDO-FORA-DA-TELA lei_c20/r.rc (10:27 rc=0): lado B: o aval liberou uma volta limitada à linha do ensaio, e o acerto dos dois testes precisa de aval. Pergunta no topo
+- 10:29 CHAMADOS-NAO-LIDO-FORA-DA-TELA: os dois testes que caem na árvore reprovada passam com o acerto (r_c20: 40 de 40); a prova do resto do app segue, para a resposta não esperar por ela
+- 10:29 colhido ESCOPO-POR-BASE construtor_chave5/r.rc (10:24 rc=0): os 5 casos da chave das Contas curados, 83 de 90 linhas de produto e 165 de 165 de teste; dois testes vizinhos de colaboradores precisam mandar o campo novo do CPF

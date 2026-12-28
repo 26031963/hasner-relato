@@ -1,7 +1,117 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 10:24** · publicado em **28/12/2026 10:26** (UTC-3)
+> Ultima resposta processada: **28/12/2026 10:30** · publicado em **28/12/2026 10:31** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 10:30 · sessao f1707576c1ff · PILHA-DA-BATIDA-RECALCULO-INLINE · construtor · origem=Code
+
+RESUMO: verde | produto 4 de 8, teste 80 de 80 | proximo: Code conferir RED-CERTO e suíte | onde: app/chamados/reconciliador.py:1728
+
+## Cura
+
+```python
+if monotonic() - inicio >= prazo_s:
+    pendentes = pendentes.filter(pedido_recalculo__tipo='batida')
+```
+
+A condição atua exclusivamente na releitura entre grupos já enfileirados. `app/chamados/reconciliador.py:1724-1729`.
+
+### Por que a passada acaba
+
+Após o prazo, somente pedidos de batida são incorporados. Eles não ampliam `por_colab`. Cada iteração retira um grupo ordinário e, quando o último sai, a condição de término existente encerra a passada. `app/chamados/reconciliador.py:1743-1756,1810-1811`.
+
+### RED-CERTO
+
+| RED | Defeito literal proposto para o mutante | Falha esperada |
+|---|---|---|
+| P7 | Remover `if monotonic() - inicio >= prazo_s:` e seu filtro | Entrega mais de dois grupos. `app/ponto/tests/test_batida_recalculo_fila_igualdade.py:168` |
+| P8 | `pendentes.filter(pedido_recalculo__tipo='batida')` → `pendentes.none()` | Perde a prioridade da batida. `app/ponto/tests/test_batida_recalculo_fila_igualdade.py:176` |
+| P9 | Antes do filtro, inserir `pendentes.exclude(pedido_recalculo__contains={'tipo': 'batida'}).update(processado_em=agora)` | A próxima passada perde uma regeneração. `app/ponto/tests/test_batida_recalculo_fila_igualdade.py:183` |
+| P10 | Retirar o `if` e manter o filtro de batida incondicionalmente | Inverte a ordem esperada antes do prazo. `app/ponto/tests/test_batida_recalculo_fila_igualdade.py:194` |
+| F7 | Desindentar `empresa.chave_fila_desatualizada = _gravar_chave_fila(empresa, batida_recalculo_na_fila, fila_mostrada, ator)` para fora do `atomic` | A chave permanece alterada apesar da falha da auditoria. `app/colaboradores/services/estrutura.py:40-47`, `app/colaboradores/tests/test_empresa_recalculo_fila.py:53` |
+| F8 | `('%s: %s' % (type(exc).__name__, exc))[:500]` → `type(exc).__name__` | A trilha perde o texto original do erro. `app/chamados/reconciliador.py:1775`, `app/ponto/tests/test_batida_recalculo_fila.py:212` |
+
+Execução dos REDs e mutantes [nao verificado].
+
+## Testes existentes [nao verificado]
+
+Os auxiliares de P1 a P6 passaram a aceitar quantidade de grupos e relógio simulado, preservando seus valores padrão e suas asserções. `app/ponto/tests/test_batida_recalculo_fila_igualdade.py:53-62`.
+
+F7 e F8 ganharam exclusivamente testes. [nao verificado]
+
+## Conferência
+
+- Diff restrito aos quatro arquivos autorizados.
+- Sintaxe AST e `git diff --check` conferidos.
+- Resultados da suíte, mutantes, comportamento em produção e medida de tempo [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=app/chamados/reconciliador.py::consumir_eventos_celula, testemunha=pedido gravado no evento, RED=P7 a P10, F7 e F8, quem-mais-le=app/chamados/management/commands/consumir_eventos_celula.py:31 e testes da fila, juizes novos=0, padrao=Transactional Outbox. [nao verificado]
+
+## 28/12 10:29 · sessao 836e3b7432f2 · HORA-ESCRITA-LE-O-MES · leitura · origem=Code
+
+RESUMO: achado | mesma classe sim | decisao encerrar | proximo: usar a resposta da pergunta | onde: app/chamados/services/declaracao_texto.py:664
+
+**1. Mesma classe — sim.** O leitor transforma uma declaração em oferta incorreta.
+
+- x_2: “A volta fabrica 07:00”. (x_2_leitura_2.md:45)
+- x_1: “agora oferece 08:00 como ENTRADA, contrariando a declaração”. (x_1_leitura_3.md:5)
+
+**2. Bloqueios.**
+
+- Segundo: bloqueia pelo PRINCÍPIO. São 19 notas de 13 pessoas, com 18 propostas aplicáveis e uma recusada. (CLAUDE.md:166-169; x_3_medida_em_producao.txt:35-54)
+- Primeiro: o erro é anterior à cura. A ausência de produtor, porém, não foi demonstrada. A porta aceita `\d`, o casamento usa `int` e o escritor conserva a hora recebida. Pelo PRINCÍPIO, permanece bloqueio do contrato integral. Seria saldo com ausência de produtor demonstrada. (app/chamados/views.py:1190-1196; app/chamados/services/declaracao_texto.py:148-150,328,462-464; CLAUDE.md:169-171)
+
+**3. A redução por tipo.**
+
+- Fecha o segundo bloqueio na classe. Casando primeiro e descartando o tipo oposto, mantém 78 ofertas corretas (49 aplicáveis, 29 recusadas), retira 19 incorretas e perde zero corretas **quanto a hora e tipo**. (x_3_medida_em_producao.txt:5-34)
+- **Filtrar antes de casar é mais correto.** Com ENTRADA declarada às 10:00, faltando E às 08:00 e S às 10:00, o casamento atual escolhe S. Filtrando antes, oferece E às 10:00, dentro da tolerância. (app/chamados/services/declaracao_texto.py:26,154-162,663-668)
+- Quantas ofertas adicionais esse filtro recuperaria em produção: [nao verificado].
+
+**4. Dia declarado.**
+
+Pode oferecer para outro dia. O escritor grava o dia do marco casado, mas o leitor ignora essa parte da nota. Os faltantes podem mudar para a véspera. (app/chamados/services/declaracao_texto.py:139-146,462-464,645-667)
+
+Ocorrências em produção: [nao verificado]. Uma cura da classe completa precisa conferir também o `DD/MM` do marco candidato, preservando a saída noturna legítima. (app/chamados/services/declaracao_texto.py:139-146,168,463)
+
+**5. DECIDIDO PELA LEI ENTRADA-DE-OBRA (5): encerrar | contestavel.**
+
+- Impacto informado: 282 notas, 132 pessoas. O corte de dez pessoas não determina o encerramento. Minutos por competência e dinheiro afetado: [nao verificado]. (x_6_a_pergunta_respondida.txt:1; CLAUDE.md:263-269)
+- O aval concedeu uma volta, já consumida. A redução exige outra alteração e outra leitura. A lei permite redução que caiba no teto disponível. (x_5_aval.txt:2; x_6_a_pergunta_respondida.txt:1; CLAUDE.md:231-242,277-281; app/docs/CORTES.md:1077; app/docs/LEIS.md:593)
+- Existe saída pela validação da resposta da pergunta, conforme o dado fornecido. Encerra pela saída existente do item (3). (x_6_a_pergunta_respondida.txt:1; CLAUDE.md:270-272)
+
+Identidade Git e execução dos testes: [nao verificado]. [nao verificado]
+
+Dieta de leitura: excedi a janela pedida em CLAUDE.md:162-289 e app/chamados/services/declaracao_texto.py:13-173.
+
+## 28/12 10:27 · sessao 29368ced1490 · CHAMADOS-NAO-LIDO-FORA-DA-TELA · leitura · origem=Code
+
+RESUMO: achado | lado B | proximo: pedir aval para os dois acertos | onde: CLAUDE.md:31-32
+
+**1. A lei escrita**
+
+- O item 4 autorizou literalmente uma volta limitada à linha do inventário. O aval do comboio preservou os tetos e as opções. x_3_a_pergunta_respondida.txt:1, x_5_aval_do_comboio.txt:8.
+- O PRINCÍPIO considera regressão um bloqueio e exige suíte verde. CLAUDE.md:166-177. [nao verificado]
+- O CODEX manda voltar à cura quando a leitura final reprova. A ENTRADA-DE-OBRA limita novas voltas ao teto autorizado. .claude/skills/cura-e-selos/SKILL.md:43-51, CLAUDE.md:277-281.
+- A PARADA 2 preserva o escopo literal. A PARADA 3 permite decidir pela lei escrita. A PARADA 5 permite decidir o encaixe técnico. CLAUDE.md:193-215, .claude/skills/paradas-e-avais/SKILL.md:40-46.
+- RAIAS E POUSO determina separar o comboio diante de vermelho ou conflito. O pouso pré-aprovado exige suíte verde. .claude/skills/raias-e-pouso/SKILL.md:41-50.
+- Há precedentes expressos para acertos de testes dentro do teto e para refazer cópia sem consumir volta. São autorizações de obras específicas. app/docs/CORTES.md:1341,1862,2195,2460-2462.
+- A frase de x_7 confirma a conduta anunciada. A obrigação decorre da lei e do limite do aval. x_7_o_que_a_sessao_disse_que_faria.md:23, CLAUDE.md:31-32.
+
+**2. Os testes** [nao verificado]
+
+- C8 preserva as asserções de cobrança única, reserva e concorrência. A origem `sistema` mantém válida a chamada à porta real. Ressalva: a nota criada agora tem origem preenchida, enquanto uma nota histórica pode ter origem nula. app/chamados/tests/test_resolver_cobrar_massa.py:65-74,333-359, app/chamados/views_cobrar.py:35-52.
+- E16 preserva integralmente a prova de envio, autoria e origem da mensagem. O token torna a pessoa elegível à cobrança. app/chamados/tests/test_origem_mensagem_dp.py:65-69,234-241, app/chamados/views_cobrar.py:215-226.
+
+**3. Outra saída**
+
+- Mantendo ambos os testes intactos, não identifiquei saída legítima. Seria necessário contornar a guarda de origem ou a seleção de pessoas com aparelho. app/chamados/services/nota.py:90-95, app/chamados/views_cobrar.py:102-104,215.
+- Resultado da suíte após os acertos: [nao verificado]. [nao verificado]
+
+**4. Pergunta para aval**
+
+- (a) Autorizar uma volta adicional limitada aos dois testes, quatro linhas, seguida de releitura, suíte, selos e leitura final. [nao verificado]
+- (b) Encerrar a obra sem pousar, mantendo o comportamento atual.
+- Custo de (a): uma nova rodada de provas. Tempo em minutos: [nao verificado]. Escopo e portões: CLAUDE.md:175-177,277-281.
 
 ## 28/12 10:24 · sessao bbce2112c54a · EVENTO-PRESO-PELA-CONVERSA · leitura · origem=Code
 
@@ -835,156 +945,4 @@ RESUMO: achado | bloqueia 8 | fila 1 | commit 51016562c2e700e45ce14148d263787c2f
 
 **Dependência da fatia 1:** a igualdade do TXT depende de a decisão de HE e o veredito já estarem efetivos enquanto o mensal aguarda a fila. A fatia 2 lê essas respostas existentes. app/folha/export.py:1118-1134, app/folha/tests/test_txt_conta_pendente.py:137-182. Resultado após a correção da fatia 1 [nao verificado].
 
-## 28/12 09:17 · sessao 9b7158f54c5d · FOLHA-GESTAO-ETAPA-3 · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 4 | commit 425afd1a7468da68406759168c6a67155d9dddd2 | proximo: volta 2, corrigir B3 e completar B4 | onde: app/folha/views_gestao.py:163
-
-## Bloqueio por bloqueio
-
-- **B1 — Fechou a classe.** Guarda e alcance cadastral deixaram de impedir a oferta. Permissão e tranca permanecem. V1, V2 e a matriz das guardas cobram essas condições. `app/folha/services/gestao_fechamento.py:130-142`, `app/folha/tests/test_gestao_volta1.py:31-46`, `app/folha/tests/test_gestao_atos.py:321`
-- **B2 — Fechou a classe.** Oferta e porta consultam `fechamento_lido`. V4 cobre as duas direções da divergência entre gravado e lido. V5 cobre ausência de leitura. `app/folha/services/gestao_fechamento.py:139-142`, `app/ponto/views.py:1528-1558`, `app/folha/tests/test_gestao_volta1.py:47-77`
-- **B3 — Fechou o caso original, criou outro defeito de navegação.** V6 exige atualização do contador, etiqueta e pessoa aberta após aprovação em outra sessão. `app/folha/tests/test_gestao_volta1.py:78-98`
-- **B4 — Fechou o juiz e o filtro no universo comum.** V7 distingue rescisão vigente da fotografia e demissão posterior à janela. Falta igualdade em Todas quando existe empresa inativa. `app/folha/services/gestao_fechamento.py:57-103`, `app/folha/tests/test_gestao_volta1.py:100-109`
-- **B5 — Fechou a oferta enganosa.** V8 derruba a retirada da condição que esconde PDF e Raio-X nas colunas. `app/templates/folha/_gestao_barra.html:7-13`, `app/folha/tests/test_gestao_volta1.py:111-121`
-
-## Dois bloqueios restantes
-
-**B3 — Recarregar elimina um filtro que continua válido.**
-
-- Reprodução pelas portas: abrir Sem escala na Folha, aprovar por outra sessão uma pessoa sem escala e clicar na seta da primeira sessão. A pessoa continua pertencendo a Sem escala, mas `retorno_ato=1` substitui esse filtro por Aprovados. `app/folha/views_gestao.py:163-178,224-227`, `app/folha/services/gestao_fechamento.py:34-45`
-- RED que falharia: ampliar V6 com Sem escala, exigindo depois do `HX-Redirect` a mesma pessoa, contador atualizado e conservação de `situacao=sem_escala`. O V6 atual cobre somente Total e Pendentes. `app/folha/tests/test_gestao_volta1.py:78-98`
-- Bloqueia por regressão criada nesta volta. `CLAUDE.md:166-171`
-
-**B4 — Todas pode omitir rescisões que a tela anterior conta.**
-
-- Reprodução pelas portas: desligar uma pessoa dentro da janela, desativar sua empresa pelo formulário cadastral e consultar a mesma competência em Todas nas duas telas. A anterior inclui essa pessoa no universo. A Folha exclui a empresa inativa. `app/colaboradores/views.py:1690,597-638`, `app/colaboradores/services/estrutura.py:22-26`, `app/ponto/views.py:1141,1243`, `app/folha/services/gestao_fechamento.py:61-63`, `app/colaboradores/queries.py:78-86`
-- RED que falharia: ampliar V7 com a desativação pela porta cadastral e comparar o contador e as identidades em Todas. Hoje V7 cobre empresas ativas. `app/folha/tests/test_gestao_volta1.py:100-109`, `app/folha/tests/test_gestao_folha.py:45-48`
-- Bloqueia pela igualdade obrigatória da leitura. Ocorrência desse cenário em produção [nao verificado]. `app/docs/CORTES.md:2967`, `CLAUDE.md:166-171`
-
-## Demais perguntas
-
-- **Oferta e porta:** permanece a recusa por 12x36 sem âncora, que a tela anterior também permitia tentar. Conta vazia continua dispensada no ato individual. A tranca mantém a diferença expressamente determinada pelo corte. `app/templates/ponto/partials/painel_fechamento.html:80-104`, `app/ponto/views.py:1492-1494,1547-1564`, `app/docs/CORTES.md:2960`
-- **Custo:** uma leitura online por pessoa aberta elegível, zero por linha fechada. Reabrir dispensa essa leitura. O recalculador recebe somente o PK individual e `somente_leitura=True`. `app/folha/views_gestao.py:190`, `app/folha/services/gestao_fechamento.py:134-142`, `app/ponto/services/fechamento.py:2277-2284`
-- **Seta:** conserva empresa, competência, filtros cadastrais, grupos e ordenação. Reencontra a página da pessoa. Pode substituir Situação, conforme B3. Não há laço de redirecionamento, pois o destino é a tela inteira, sem `vista`. `app/folha/views_gestao.py:158-198,224-227,312-321`
-- **Rescisão:** contador e filtro consultam o mesmo predicado e o fim da janela da empresa. Igualdade demonstrada por inspeção para o universo comum. Ressalva B4. `app/folha/export.py:54-60`, `app/ponto/services/fechamento_lista.py:122`, `app/folha/services/gestao_fechamento.py:91-103`
-- **PDF e Raio-X:** perde-se a emissão direta em colunas. Recupera-se a fotografia por Ver por motivos, conservando os filtros comuns. O Raio-X dia a dia continua em Mais, com empresa escolhida. `app/templates/folha/_gestao_barra.html:7-15`, `app/folha/views_gestao.py:283-284,355-361`
-
-## Itens da tabela
-
-| Item | Conferência |
-|---|---|
-| R08 | Retorno ao endereço canônico recuperado. `app/folha/views_gestao.py:294`, `app/folha/tests/test_gestao_volta1.py:129-132` |
-| A49/A50 | Explicações e indicação de Reavaliar recuperadas. `app/templates/folha/_gestao_pessoa.html:7-9`, `app/templates/folha/_gestao_colunas.html:28-31` |
-| A74 | Empresa recuperada no detalhe, com ressalva de grafia na fila. `app/templates/folha/_gestao_pessoa.html:25` |
-| A83–A85 | Vermelho no saldo negativo e etiquetas coloridas recuperados. `app/templates/folha/_gestao_pessoa.html:41-43` |
-| A87/A88 | Destaques por estado recuperados. `app/templates/folha/_gestao_pessoa.html:47-52` |
-| A91 | Carimbo com destaque verde recuperado. `app/templates/folha/_gestao_pessoa.html:27` |
-
-## Regressões e fila
-
-- Retrato, PDF e Raio-X conservam o leitor compartilhado. Seus corpos ficaram fora do diff da volta. `app/folha/views_retrato.py:306,418,552`
-- Os leitores de escala conservam carga completa por padrão. A equivalência dos cinco vínculos ganhou asserção explícita. `app/escala/alimentacao.py:155-168,382-403`, `app/escala/tests/test_carregadores_contrato.py:164`
-- Nenhum afrouxamento material identificado nos testes vizinhos. O selo SQL isola o leitor individual e o teste TXT cobra duas leituras reais, somente de leitura. `app/folha/tests/test_gestao_folha.py:1021,1075-1078`, `app/folha/tests/test_gestao_txt.py:273-277`
-- A retirada da condição redundante de HE permanece equivalente pelos produtores atuais. Fotografias históricas divergentes [nao verificado]. `app/folha/views_gestao.py:55-66`, `app/folha/portas_retencao.py:67-68`
-
-**Fila — quatro itens**
-
-1. A49 — cores do percentual e da etiqueta de vigência. Construtor Folha. `app/templates/ponto/_fech_linha.html:7-13`
-2. A74 — o detalhe pode apresentar nome fantasia onde o anterior mostrava razão social. Construtor Folha. `app/colaboradores/models.py:165`, `app/templates/ponto/partials/painel_fechamento.html:7`
-3. V10 — custo com crescimento da própria fotografia ainda sem medição. Construtor, testes. `app/folha/tests/test_gestao_volta1.py:143-163`
-4. A65 — persistência da preferência de ordenação. Ronald. `app/static/js/hasner-table.js:192-219`
-
-**Limite:** execução independente dos testes, hash Git, tempos efetivos e dados de produção [nao verificado]. Os portões posteriores ficam fora dos dois bloqueios. [nao verificado]
-
-## 28/12 09:17 · sessao bed2bc6ac2f7 · EVENTO-PRESO-PELA-CONVERSA · construtor · origem=Code
-
-RESUMO: verde | produto 6 de 8, teste 110 de 110 | proximo: Code certificar RED-CERTO e opus conferir diff | onde: app/chamados/reconciliador.py:1842
-
-A cura foi construída. A conversa exclusivamente dependente de decisão humana libera o evento. Os demais impedimentos continuam adiando a baixa. `app/chamados/reconciliador.py:1842-1844`
-
-### REDs para certificação
-
-| RED | Trecho correto → mutante | Testemunha esperada |
-|---|---|---|
-| E1 | `adiar |= (...)` → `adiar = True` | Baixa do evento, chamado vivo, conversa intacta e zero nota. `test_evento_preso_pela_conversa.py:30` |
-| E2 | `PerguntaDisputa.acordar_celulas(eventos)` → `pass` | A validação deixa de emitir o novo evento. `test_evento_preso_pela_conversa.py:39` |
-| E3 | `impedimentos != [CSF_COM_CONVERSA_PRESERVADO]` → `CSF_COM_CONVERSA_PRESERVADO not in impedimentos` | Baixa indevida na presença de relógio ou órfã. `test_e4b_c5_sem_banco.py:362` |
-| E4 | `adiar = adiar_csf or _orf['adiadas'] > 0` → `adiar = _orf['adiadas'] > 0` | Perda da reentrega na virada. `test_e4b_c5_sem_banco.py:449` |
-| E5 | `adiar \|= (...)` → `adiar = (...)` | O último chamado libera indevidamente o grupo. `test_e4b_c5_sem_banco.py:362` |
-| E6 | Remover `or not perguntas_que_seguram_csf(ch)` | Baixa prematura diante de decisão adiantada. `test_evento_preso_pela_conversa.py:74` |
-| E7 | `not perguntas_que_seguram_csf(ch)` → `set(perguntas_que_seguram_csf(ch)) != set(perguntas_que_seguram_csf(ch, agora=agora))` | Retenção indevida enquanto outra pergunta ainda depende de decisão humana. `test_evento_preso_pela_conversa.py:77` |
-
-### Selos existentes ajustados
-
-- `app/ponto/tests/test_e4b_c5_sem_banco.py:339,360` — passam a exigir a baixa do evento.
-- `app/ponto/tests/test_e4b_c12_conversa.py:188` — exige baixa após o teto.
-- `app/chamados/tests/e4b_c7_mutantes.py:82,231` — âncoras atualizadas.
-
-As afirmações existentes sobre a preservação dos chamados foram mantidas.
-
-### Conferência
-
-Os seis arquivos autorizados estão no diff. A análise sintática AST, a unicidade das âncoras alteradas e o `git diff --check` passaram.
-
-Suíte, execução dos REDs, morte dos mutantes e efeito em produção [nao verificado]. Diff entregue sem commit. [nao verificado]
-
-## 28/12 09:07 · sessao 03827bf34e92 · EVENTO-PRESO-PELA-CONVERSA · construtor · origem=Code
-
-RESUMO: parou | produto 0 de 6, teste 0 de 80 | proximo: resolver a reativação pelo relógio | onde: app/chamados/models.py:5265
-
-## Passo 0 — censo
-
-| Verificação | Resultado | Fonte |
-|---|---|---|
-| Histórico `git log -S` | Encontrei a origem da retenção na E4B, commit `02323526d`. O corte exige preservar o chamado diante da conversa. Obrigação independente de preservar o evento [nao verificado]. | `app/docs/PROMPTS.md:3504` |
-| Resposta validada | Emite pelo `registrar`. | `app/chamados/services/validacao.py:177`, `app/chamados/models.py:5361` |
-| Resposta recusada ou apagada | Emite por `reabrir_para_correcao`. | `app/chamados/services/disputa_emissao.py:1871,1891` |
-| Resposta trocada | Emite pelo `registrar`. | `app/chamados/services/disputa_emissao.py:1736` |
-| Resposta materializada | Emite pelo `registrar` ou pelo signal do save. | `app/chamados/models.py:3938`, `app/chamados/signals.py:291` |
-| Pergunta repassada | Emite para o destino anterior e o atual. | `app/chamados/services/fio.py:1415-1422,2859` |
-| Pergunta encerrada | Emite pela porta do carimbo. | `app/chamados/models.py:3990,5361` |
-| Disputa encerrada | Recusa resposta sem veredito. O encerramento das perguntas admitidas emite. | `app/chamados/models.py:2287,2371` |
-| Desligamento | Não emite na cascata. A própria cascata encerra os chamados. | `app/chamados/models.py:5358-5361`, `app/colaboradores/services/desligamento.py:251-254` |
-| Pergunta ou disputa apagada | Nenhuma porta operacional encontrada. Perguntas com atos possuem proteção contra exclusão. Exclusão de legado em produção [nao verificado]. | `app/chamados/models.py:3022,4859,4967` |
-| Dia reapontado | Emite pelo save e acorda a célula anterior quando vinculada. | `app/chamados/services/fio.py:1532-1534` |
-| Chamado reaberto | Emite pelo signal para chamado de turno vinculado à célula. A ressuscitação de perguntas também emite. | `app/chamados/signals.py:216-232`, `app/chamados/models.py:1793` |
-| Competência trancada | Não emite diretamente. A guarda da conversa usa `ignorar_tranca=True`. | `app/ponto/services/fechamento.py:1804-1812`, `app/ponto/supra_juiz.py:758` |
-| Competência destrancada | As reaberturas de perguntas e chamados passam pelas respectivas portas de emissão. | `app/chamados/services/competencia_trancada.py:283,294` |
-| **Relógio alcança ato compensador ou carimbo futuro** | **Não emite na passagem do instante.** | `app/chamados/models.py:5056,5265`, `app/chamados/juizes.py:1608-1616` |
-
-## Impedimento à construção — passo 0(c)
-
-O código de produção admite expressamente carimbos adiantados que aguardam o relógio alcançá-los. `app/chamados/models.py:1777-1778`
-
-O cenário de perda é dedutível por leitura:
-
-1. Uma compensação pode receber instante futuro pela regra `max(agora, ultimo ato)`. `app/chamados/models.py:5265`
-2. Seu evento é emitido imediatamente. `app/chamados/models.py:5361`
-3. O consumidor pode ler esse evento antes de a compensação se tornar vigente. A conversa ainda impede a retirada. `app/chamados/reconciliador.py:1682-1684`, `app/chamados/models.py:5056,2140`
-4. Se o evento receber baixa, alcançar o instante futuro não provoca nova emissão. `app/chamados/reconciliador.py:1732`, `app/chamados/juizes.py:1596-1616`
-
-A função que decide adiar recebe apenas a lista de impedimentos. O mesmo `CSF_COM_CONVERSA_PRESERVADO` representa a espera por decisão humana e a espera pela vigência de uma decisão já gravada. Não há informação suficiente nessa lista para distinguir os casos em uma condição. `app/chamados/reconciliador.py:1836-1841`, `app/ponto/supra_juiz.py:713-715`
-
-Ocorrência desse cenário entre os 617 eventos da sonda [nao verificado].
-
-## REDs
-
-Pela parada obrigatória do passo 0(c), nenhum RED foi escrito ou executado.
-
-| RED | Defeito literal a provar |
-|---|---|
-| E1 | `adiar = True` — `app/chamados/reconciliador.py:1841` |
-| E2 | Suprimir `PerguntaDisputa.acordar_celulas(eventos)` — `app/chamados/models.py:5361` |
-| E3 | Adiar somente quando a conversa estiver ausente da lista — `app/chamados/reconciliador.py:1840-1841` |
-| E4 | Suprimir `adiar_csf` da composição do adiamento — `app/chamados/reconciliador.py:1798` |
-| E5 | Substituir a acumulação do adiamento pela atribuição do resultado do último chamado — `app/chamados/reconciliador.py:1831-1841` |
-
-## Selos existentes
-
-- `app/ponto/tests/test_e4b_c5_sem_banco.py:338,359` — esperam evento pendente exclusivamente pela conversa.
-- `app/ponto/tests/test_e4b_c5_sem_banco.py:446-447` — preservam a reentrega pela virada.
-- **Fora da lista autorizada:** `app/ponto/tests/test_e4b_c12_conversa.py:188` também exige evento pendente depois do teto, enquanto aguarda a conversa. A linha precisaria acompanhar a nova regra.
-
-A cópia termina sem alterações. Suite, REDs, mutantes e incidência efetiva da saída temporal em produção [nao verificado]. [nao verificado]
-
-_7934 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7937 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
