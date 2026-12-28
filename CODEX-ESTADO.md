@@ -1,7 +1,33 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 07:44** · publicado em **28/12/2026 07:45** (UTC-3)
+> Ultima resposta processada: **28/12/2026 07:48** · publicado em **28/12/2026 07:52** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 07:48 · sessao 95c650d0ec7f · HORA-ESCRITA-LE-O-MES · leitura · origem=Code
+
+RESUMO: cura favorável pelos casos exibidos | notas que mudam 283 | para pior 0 observadas | sem oferta 0 (DADO RASPADO:3–5)
+
+**1. Contagem da sonda**
+
+- Notas lidas: 21.602.
+- Notas alteradas: 283, de 133 pessoas.
+- Formulário: 282.
+- Texto livre: 1.
+- Sem oferta: 0.
+
+Fonte: DADO RASPADO:5.
+
+**2. Regressões**
+
+- **Formulário:** nenhuma regressão relatada. A correção individual das 282 notas está [nao verificado].
+- **Texto livre:** nenhuma piora. O único caso mudou de `08:15` para `15:00`, corrigindo a captura indevida do mês pela expressão regular. (`app/chamados/services/declaracao_texto.py:25`, DADO RASPADO:3–4).
+
+Forma do texto:
+
+```text
+x x x dia 03/08 :
+15:00x
+```
 
 ## 28/12 07:44 · sessao f2167e4dd1ec · PILHA-DA-BATIDA-RECALCULO-INLINE · construtor · origem=Code
 
@@ -868,14 +894,4 @@ Achados que merecem destaque:
 - A30 — o novo filtro inclui aprovados com turno aberto, enquanto o filtro oculto anterior consultava a etiqueta individual. Ocorrência em produção [nao verificado]. `app/folha/services/gestao_fechamento.py:32-43`, `app/templates/ponto/fechamento.html:300-313`.
 - A49–A50 — números e vereditos preservados, com redução dos textos explicativos dos indicadores. `app/templates/folha/_gestao_pessoa.html:5-14`, `app/templates/folha/_gestao_colunas.html:27-33`, `app/templates/ponto/_fech_linha.html:5-26`.
 
-## 28/12 06:49 · sessao 3d35f3457517 · - · - · origem=Ronald (tmux)
-
-R01–R75 conferidos. 75 itens, 0 SUMIU, 23 diferenças de apresentação ou navegação e 52 iguais, conforme tabela encaminhada.
-
-R08 merece atenção porque o atalho Tela anterior conserva a empresa e a competência, mas perde o contexto de retorno existente no retrato. `app/templates/folha/_retrato_barra.html:93`, `app/folha/views_gestao.py:276-293`.
-
-As diferenças de gravação da preferência são zero. A nova continua usando o mesmo escritor. `app/folha/views_gestao.py:297-299`, `app/folha/views_retrato.py:159-165`.
-
-Execução, navegador e produção [nao verificado].
-
-_7902 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7903 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

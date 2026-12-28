@@ -26847,3 +26847,16 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 07:41 colhido CENTRAL-DE-ACAO-LISTA-F5 r_hora/r.rc (07:39 rc=0): cura da hora verde (42 e 24 testes) e 4 de 4 defeitos pegos; a leitura da HORA-ESCRITA-LE-O-MES abriu
 - 07:41 colhido CENTRAL-DE-ACAO-LISTA-F5 r_v2ef/r.rc (07:40 rc=0): lote 4 da volta 2 verde e 8 de 8 defeitos pegos
 - 07:41 colhido CENTRAL-DE-ACAO-LISTA-F5 construtor_v2c/r.rc (07:38 rc=0): lote 3 pronto; os quatro lotes juntos em 4eb1d77aa, prova com 36 defeitos na pista (r_v2int) e a dos dois clientes na VM
+- 07:48 colhido HORA-ESCRITA-LE-O-MES verif_1/r.rc (07:44 rc=0): 2 bloqueios, data colada na hora ainda virava hora e a cura fabricava horário quando havia segundos; volta 1 de 1 feita, a data sai do texto antes e texto ambíguo não vira oferta
+- 07:48 superado HORA-ESCRITA-LE-O-MES c16/volta/r.rc (07:44 rc=2): parou sozinha pela leitura; refeita na junção nova
+- 07:48 superado HORA-ESCRITA-LE-O-MES c16/host/r.rc (07:44 rc=2): idem
+- 07:48 superado HORA-ESCRITA-LE-O-MES c16/pouso/r.rc (07:44 rc=2): idem, nada subiu
+- 07:48 colhido CENTRAL-DE-ACAO-LISTA-F5 r_v2bb/r.rc (07:41 rc=0): lote 2 verde (54 e 7.144 testes) e 7 de 7 defeitos pegos
+- 07:48 colhido FOLHA-GESTAO-ETAPA-3 construtor_v1/r.rc (07:42 rc=0): volta 1 de 3 pronta em 8224a765d; prova com 73 defeitos na pista (r_v1)
+- 07:48 DESPACHO RETOMA-VAGA 07:46: conta da batida fatia 1 e junção da Resolver -> Codex construtor (as duas vagas) | releitura da hora -> Codex | provas -> pista
+- 07:49 colhido HORA-ESCRITA-LE-O-MES hora_do_mes_3/r.rc (07:48 rc=0): em produção, só leitura, das 21.602 notas mudam 283, de 133 pessoas; 0 para pior e 0 sem oferta com a volta 1
+- 07:49 colhido CENTRAL-DE-ACAO-LISTA-F5 dois_clientes2/r.rc (07:48 rc=0): conversa separada por cliente provada na VM, código certo verde e sem o cliente cai
+- 07:49 colhido FOLHA-GESTAO-ETAPA-3 r_v1/r.rc (07:46 rc=1): erro meu, dois nomes de teste colados na lista; nenhum teste da obra caiu; refeita em r_v1b
+- 07:49 colhido PILHA-DA-BATIDA-RECALCULO-INLINE construtor_f2l3d/r.rc (07:44 rc=0): arremate da fatia 2 gravado em c4db0553f; prova com 77 defeitos na pista (r_f2n)
+- 07:53 colhido HORA-ESCRITA-LE-O-MES r_v1/r.rc (07:52 rc=0): volta 1 verde, 9 de 9 defeitos pegos; releitura no Codex e suíte inteira abrindo atrás
+- 07:53 colhido PILHA-DA-BATIDA-RECALCULO-INLINE r_f2n/r.rc (07:52 rc=1): 177 de 178; um teste da rescisão ainda esperava a chamada sem o mapa das contas; acertado, refeita em r_f2o
