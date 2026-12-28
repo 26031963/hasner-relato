@@ -1,7 +1,27 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 12:53** · publicado em **28/12/2026 12:54** (UTC-3)
+> Ultima resposta processada: **28/12/2026 13:40** · publicado em **28/12/2026 13:42** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 13:40 · sessao e1ec678fd2ea · ESCOPO-POR-BASE · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 2 | proximo: registrar a conferencia e aguardar aval para a fatia de bases | onde: x_1_aval.txt:8-10 [nao verificado]
+ITENS: 1 verde | 2 verde | 3 verde | 4 verde | 5 verde | 6 verde [nao verificado]
+
+1. Cadastro próprio de Bases cumpre TUDO-TEM-CADASTRO. Praça como etiqueta respeita o corte de 28/12. `CLAUDE.md:37-38`, `x_2_dois_nomes_1115.txt:7`, `app/docs/BACKLOG.md:2950`.
+2. Praça exclusiva de uma base complementa o cadastro original e evita sobreposição. `x_4_escopo_por_base_1118.txt:1`, `CLAUDE.md:29-30`.
+3. Exigir ambas as bases é coerente com a autoridade dos dois juízes. A lista da gerência também é compatível. `app/escala/escopo.py:8-15`, `app/docs/BACKLOG.md:2950`.
+4. O histórico acompanha a visibilidade atual da pessoa, preservando os fatos gravados. Compatível com o item 3. `app/colaboradores/mixins.py:258-260`, `CLAUDE.md:130-135`.
+5. Autorização adicional para Folha complementa expressamente a regra de empréstimo. `app/docs/CORTES.md:2879`.
+6. Edição de modelos pela conta SUP de base respeita o módulo Escala e a recusa de edição do perfil pessoal Supervisor de Posto. `app/docs/CORTES.md:2877,2845`.
+
+DIVERGENCIA: nenhuma encontrada nos seis itens.
+
+OBSERVACAO 1: as seis respostas escritas em x_5, seção 6, correspondem ao aval integralmente. O resumo inicial e a frase “Restam cinco decisões” ficaram desatualizados. `x_1_aval.txt:2-7`.
+
+OBSERVACAO 2: o item 5 só terá efeito quando existir conta SUP com alcance por base. O miolo segue com empréstimo de módulo inteiro por setor. Convém explicitar que a fatia de bases aguarda novo aval, pois as demais fatias já estão autorizadas. `app/docs/CORTES.md:2876,2879,2881`, `x_1_aval.txt:6,8`.
+
+NAO VERIFICADO: incorporação dos registros de 28/12 aos documentos, atualização do BACKLOG e marcação do AVISO como RESPONDIDA. A cópia contém o registro anterior em `app/docs/BACKLOG.md:2950`. Ausência dos documentos novos não constitui divergência.
 
 ## 28/12 12:53 · sessao 531e0059bbdc · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
 
@@ -1018,290 +1038,4 @@ LEI-AKITA: origem=app/core/regra_contas_setores.py:32, testemunha=app/core/views
 
 `git diff --check` passou. RED executado, mutantes, suíte e navegador [nao verificado], conforme o rito do construtor. [nao verificado]
 
-## 28/12 12:09 · sessao ce9c51e587ee · ESCOPO-POR-BASE · leitura · origem=Code
-
-RESUMO: achado | portas de login 4 | comandos que acham conta pelo nome 38 | perguntas de lei 0 | proximo: incorporar E1–E7 ao contrato e aos pedidos ainda fechados | onde: app/docs/CORTES.md:2876-2882
-
-## E1. DOIS NOMES — B5.1, trecho novo do login
-
-A virada troca o identificador da conta de equipe pelo código aprovado, conservando a mesma PK, senha, titular e histórico. Durante 90 dias, tanto o nome anterior quanto o código novo identificam essa mesma conta. Nos dois identificadores, maiúsculas e minúsculas são equivalentes. As demais contas continuam com a identificação vigente. `x_1_aval.txt:5`, `app/docs/CORTES.md:2882`, `app/core/identifiers.py:81-95`
-
-### Portas de entrada
-
-| Porta | Função que resolve o nome hoje |
-|---|---|
-| Site `/login/` | `login_view` → `autenticar_colaborador` → `username_para_login`. `app/core/urls.py:23`, `app/core/views.py:45-60` |
-| API `/api/auth/login/`, casca UI | `api.views.api_login` → `autenticar_colaborador` → `username_para_login`. `app/api/urls.py:60`, `app/api/views.py:212-219` |
-| API `/api/auth/login/`, núcleo | `api.views_core.api_login` → `autenticar_colaborador` → `username_para_login`. `app/api/urls_core.py:9`, `app/api/views_core.py:196-203` |
-| Django `/admin/login/` | Autenticação nativa do Django, pela rota `admin.site.urls`. `app/config/urls.py:24`, `app/config/urls_ci.py:6`, `app/config/urls_public.py:7` |
-
-São quatro implementações de entrada com nome e senha. As duas APIs possuem o mesmo endereço em configurações distintas. `app/config/urls.py:37`, `app/config/urls_core.py:6`
-
-A WebView reaproveita o login do site quando precisa pedir nome e senha. Sua entrada direta utiliza token associado à conta. Deve receber prova própria do aviso após a entrada. `app/core/views.py:1241-1258`, `app/api/views.py:2994-3024`
-
-### Fonte única
-
-O resolvedor dos dois nomes ficará em `app/core/identifiers.py`, junto à normalização existente. Ele consulta a chave da virada, a reserva dos nomes e o prazo. O resultado é o identificador vigente da mesma conta.
-
-- Site e duas APIs chegam ao resolvedor por `autenticar_colaborador`. `app/api/login_helpers.py:130-145`
-- O Admin recebe um formulário de autenticação que chama o mesmo resolvedor antes da autenticação Django, preservando suas guardas. Arquivo proposto `app/core/admin.py`. `app/config/urls.py:24`
-- O formulário do Admin público conserva o comportamento anterior, pois seu esquema possui configuração distinta das tabelas de negócio do cliente. `app/config/settings/saas.py:22-53`
-- A validação de senha permanece na autenticação existente. `app/api/login_helpers.py:145`
-
-**DIVERGÊNCIA — entrada administrativa pelo celular.** A API recusa contas administrativas no aplicativo nativo e no navegador móvel. O corte anterior também estabelece essa recusa. A expressão «toda porta» do novo aval deve ser aplicada à equivalência dos identificadores, observadas as admissões já existentes. Uma autorização de entrada administrativa no aplicativo contrariaria a lei vigente. `app/api/login_helpers.py:153-174`, `app/core/middleware.py:240-285`, `app/docs/CORTES.md:2403`
-
----
-
-## E2. O PRAZO
-
-A mesma linha persistida que guarda o estado da virada recebe `primeira_ativacao_em`, uma data civil local. O escritor da chave preenche esse campo somente na primeira ativação confirmada. Desligar e religar altera o estado da chave, preservando a data original. `x_1_aval.txt:5`, `app/docs/CORTES.md:2882`, `app/config/settings/base.py:94-96`
-
-A aceitação temporária do nome antigo resulta da comparação:
-
-`primeira_ativacao_em ≤ hoje < primeira_ativacao_em + 90 dias`
-
-A comparação acontece na entrada. A projeção para a tela utiliza a mesma regra. Não haverá cron. `CLAUDE.md:12-14,26-29`, `x_1_aval.txt:5`
-
-### Caso de origem
-
-| Data, virada ligada | JSP01 | SUP01 |
-|---|---|---|
-| 28/12/2026, dia 1 | Entra | Entra |
-| 27/03/2027, dia 90 | Entra | Entra |
-| 28/03/2027, dia 91 | Recusa | Entra |
-
-Datas calculadas pelo prazo de 90 dias do caso fornecido. `x_1_aval.txt:4-5`
-
-Com a chave desligada, JSP01 volta a ser o identificador vigente, com o comportamento legado. Se a chave for religada depois de 27/03/2027, somente SUP01 ingressa pelo mecanismo novo. `x_1_aval.txt:5`, `app/docs/CORTES.md:2882`
-
-### Aviso
-
-Após uma entrada bem-sucedida, enquanto durar a transição:
-
-> Seu login agora é SUP01. O antigo vale até 27/03/2027.
-
-O aviso web utiliza o evento de login bem-sucedido e as mensagens das cascas existentes. Nas APIs, o aviso integra exclusivamente a resposta de sucesso. O cliente nativo que apresenta esse retorno está [nao verificado]. `app/core/signals.py:47-76`, `app/templates/base.html:338`, `app/templates/base_app.html:92`, `app/api/views.py:221-257`, `app/api/views_core.py:205-241`
-
-### Coluna da lista de contas
-
-**Ainda entra pelo antigo**
-
-| Situação | Apresentação |
-|---|---|
-| Virada ligada, prazo válido e conta admitida | Sim — até DD/MM/AAAA |
-| Prazo vencido | Não — prazo encerrado |
-| Conta impedida de entrar | Não — conta impedida |
-| Virada desligada | Vigente — Legado |
-| Conta cujo nome permanece igual | — |
-
-A coluna consulta a projeção do resolvedor de entrada e o estado vigente da conta. Seu significado é possibilidade de entrada pelo identificador antigo, independentemente de alguém ter usado esse identificador recentemente. `x_1_aval.txt:5`, `app/api/login_helpers.py:130-174`, `CLAUDE.md:12-14`
-
----
-
-## E3. NOMES QUE NÃO SE REPETEM
-
-A unicidade de `ContaEquipe.codigo` prevista no contrato é necessária. Hoje a tela antiga consulta `username__iexact` e cria o usuário em operações distintas, deixando uma janela de concorrência. `app/core/views_usuarios.py:275,291`
-
-### Reserva permanente
-
-Acrescentar ao M2 uma tabela `NomeReservadoConta`, com:
-
-- Identificador normalizado, único no banco.
-- Grafia de apresentação.
-- Conta proprietária.
-- Indicação de nome anterior ou código gerado.
-
-O código e o nome anterior ficam reservados à mesma identidade. A reserva sobrevive ao prazo, ao retorno ao Legado e à exclusão eventual da conta. Nesse último caso, permanece como reserva histórica sem possibilidade de nova atribuição. `x_1_aval.txt:5`, `CLAUDE.md:26-29`
-
-### Trava no banco
-
-A migration própria da reserva instala a restrição de unicidade e uma proteção PostgreSQL sobre inserções e alterações de `auth_user.username`, inclusive aquelas feitas fora da Tela nova.
-
-A proteção consulta a reserva e impede apropriação por outra conta. A criação de uma reserva também verifica os usernames atuais, incluindo contas inativas, com a comparação normalizada correspondente. A aplicação apresenta a recusa amigavelmente. O banco garante a integridade. `app/config/settings/prod.py:9-21`, `app/config/settings/saas.py:83-94`, `CLAUDE.md:26-29`
-
-A necessidade de proteger a tabela de usuários diretamente decorre destes escritores:
-
-- Criação da conta de equipe. `app/core/views_usuarios.py:262-309`
-- Criação e alteração do identificador pessoal. `app/colaboradores/views.py:1409-1416,1549,1586`
-- Admin nativo. `app/config/urls.py:24`
-- Criação do usuário técnico. `app/core/utils.py:19`
-- Criação do primeiro administrador do cliente. `app/tenants/bootstrap.py:34-37`
-
-### Duas contas nascendo juntas
-
-O escritor do M2 trava a linha do contador e da revisão, verifica o candidato, reserva o nome e cria a conta na mesma transação. As operações concorrentes de reserva e de escrita em `auth_user` usam a mesma trava do espaço de nomes do cliente.
-
-A segunda criação espera a primeira finalizar e recebe o próximo código livre. Se houver colisão numa conversão obrigatória da tabela da virada, a ativação fica impedida até sua resolução na tabela aprovada. `app/colaboradores/services/estrutura.py:370-462`, `app/core/services/carga_semanal.py:39`, `CLAUDE.md:26-29`
-
-Uma eventual diferença de caixa entre nomes legados alheios à migração deve conservar seu comportamento atual. Existência dessas colisões em produção [nao verificado].
-
-**A sessão mede:** quais nomes antigos e códigos novos colidem, inclusive quando comparados sem distinção de maiúsculas, com qualquer outra conta ativa, inativa ou pessoal? Entregar os identificadores raspados das contas envolvidas. [nao verificado]
-
----
-
-## E4. A TABELA DA VIRADA
-
-### Conversões obrigatórias
-
-| Nome anterior | Código novo |
-|---|---|
-| JSP seguido de número | SUP com o mesmo número |
-| JDP seguido de número | DP com o mesmo número |
-| GERENCIAJULIANI | GER01 |
-| admin | admin |
-| sistema | sistema |
-
-`x_1_aval.txt:6`, `app/docs/CORTES.md:2882`
-
-A tabela individual conserva a PK e acrescenta nome anterior, código reservado, pessoa ligada, setor, praças, direitos perdidos e ganhos, comandos dependentes, substituição da referência e estado da prova de cada comando. A classificação dos demais nomes integra a aprovação individual. `app/docs/CORTES.md:2876,2882`, `x_1_aval.txt:6-7`
-
-### Comandos que procuram contas
-
-Foram identificados 38 comandos, sendo 26 com procura direta e 12 que consultam a identidade técnica pelos auxiliares existentes. Os 20 comandos parametrizados podem receber o nome de uma conta que venha a mudar. `app/core/utils.py:7-19`, `app/pautas/services.py:72-93` e respectivos sítios abaixo.
-
-Nos comandos a seguir, trocar o argumento de autoria baseado em username por PK estável. Preservar a validação de atividade, departamento e demais requisitos do autor. Os valores padrão de contas técnicas ficam ligados a suas identidades protegidas. `CLAUDE.md:26-29`
-
-#### Procura por argumento digitado ou valor padrão
-
-| Arquivo:linha | Nome procurado hoje | Mudança anterior à renomeação |
-|---|---|---|
-| `app/pautas/management/commands/suporte_hasner.py:50,55` | `admin`, padrão, ou `--por` digitado | PK do autor |
-| `app/pautas/management/commands/pauta_dia_em_aberto.py:68,84` | `admin`, padrão, ou `--por` digitado | PK do autor |
-| `app/colaboradores/management/commands/pauta_aparelhos_compartilhados.py:34,89` | `admin`, padrão, ou `--por` digitado | PK do autor |
-| `app/colaboradores/management/commands/marcar_feriado_do_posto.py:34,118` | Identificador TI literal raspado ou `--por` digitado | PK aprovada do autor |
-| `app/chamados/management/commands/arquivar_sem_dia_irrecuperavel.py:40,84` | Identificador TI literal raspado ou `--autor` digitado | PK aprovada do autor |
-| `app/chamados/management/commands/arquivar_competencia_encerrada.py:71,86,98` | Identificador TI literal raspado ou `--autor` digitado | PK aprovada do autor |
-| `app/chamados/management/commands/encerrar_perguntas_com_fato.py:24,64` | Identificador TI literal raspado ou `--por` digitado | PK aprovada do autor |
-| `app/chamados/management/commands/bug_par_103.py:34,134` | `--autor` digitado | PK do autor |
-| `app/chamados/management/commands/estoque_l130_instante_sem_texto.py:26,121` | `--autor` digitado | PK do autor |
-| `app/chamados/management/commands/materializar_passivo_validado.py:53,193` | `--autor` digitado | PK do autor |
-| `app/chamados/management/commands/validar_classe_a.py:51,105` | `--por` digitado | PK do autor |
-| `app/folha/management/commands/pre_fechamento.py:38,82` | `--autor` digitado, padrão superusuário | PK do autor, conservando o padrão |
-| `app/folha/management/commands/regerar_txt_dominio.py:39,57` | `--usuario` digitado | PK do autor |
-| `app/ponto/management/commands/aplicar_janela_he_total.py:57,115` | `--usuario` digitado | PK do autor |
-| `app/ponto/management/commands/rederivar_minutos_h06_comp11.py:203,214` | `--por` digitado | PK do autor |
-| `app/core/management/commands/semear_aplicacao_convencao.py:43,87-88` | `--usuario` digitado, padrão `sistema` | PK ou identidade técnica |
-| `app/ferias/management/commands/realinhar_concedidos_ferias.py:99,106` | `--por` digitado | PK do autor |
-| `app/ferias/management/commands/pautas_de_ferias.py:44-45,102` | `--autor` digitado, padrão superusuário | PK do autor, conservando o padrão |
-| `app/escala/management/commands/propostas_de_escala.py:20,53` | `--por` digitado | PK do autor |
-| `app/escala/management/commands/corrigir_vinculo_vigencia.py:41,67` | `--usuario` digitado | PK do autor |
-
-#### Procura por nome técnico fixo
-
-| Arquivo:linha | Nome literal | Tratamento |
-|---|---|---|
-| `app/chamados/management/commands/backfill_fio_morto_e4b.py:458` | `sistema` | Identidade protegida |
-| `app/chamados/management/commands/diff_e3_sombra.py:113` | `sistema` | Identidade protegida |
-| `app/chamados/management/commands/smoke_chamados.py:69-71` | `sistema`, `_smoke_admin` | Identidade técnica e conta de teste |
-| `app/ponto/management/commands/flip_automatico.py:60` | `sistema` | Identidade protegida |
-| `app/ponto/management/commands/marcar_abandono_provisorio.py:36-39` | `sistema_bot` | Conferir identidade técnica na tabela antes de qualquer mudança |
-| `app/core/management/commands/garantir_user_sistema.py:14` | `sistema` | Identidade protegida |
-
-#### Procura pelos auxiliares de identidade técnica
-
-Cada comando abaixo chega ao nome literal `sistema` por `get_user_sistema` ou `autor_sistema`. O segundo também pode selecionar um superusuário ativo conforme a regra de autoria existente. `app/core/utils.py:7-19`, `app/pautas/services.py:72-93`
-
-| Arquivo:linha | Tratamento |
-|---|---|
-| `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:197` | Preservar auxiliar |
-| `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:132` | Preservar auxiliar |
-| `app/chamados/management/commands/dedup_perguntas_fato.py:106` | Preservar auxiliar |
-| `app/chamados/management/commands/backfill_veredito_lavrado.py:161` | Preservar auxiliar |
-| `app/chamados/management/commands/arquivar_prescritos.py:89` | Preservar auxiliar |
-| `app/chamados/management/commands/migrar_data_evento_dia_do_turno.py:444,510` | Preservar auxiliar |
-| `app/chamados/management/commands/silenciar_chamados_isentos.py:49` | Preservar auxiliar |
-| `app/chamados/management/commands/fechar_becos_disputa.py:31` | Preservar auxiliar |
-| `app/ponto/management/commands/reconciliar_vinculo.py:64` | Preservar auxiliar |
-| `app/ponto/management/commands/reconciliar_fantasmas.py:172` | Preservar auxiliar |
-| `app/core/management/commands/alarme_arvore.py:47` | Preservar auxiliar |
-| `app/core/management/commands/alarme_esteira.py:51` | Preservar auxiliar |
-
-### Outros consumidores de identificadores
-
-Estes sítios ficam na conferência da virada, além dos 38 comandos de procura de conta.
-
-| Arquivo:linha | O que faz |
-|---|---|
-| `app/chamados/management/commands/auditar_invariantes_chamados.py:1089` | Filtra autoria pelos nomes técnicos `sistema` e `sistema_bot`. Conferir por identidade estável. |
-| `app/colaboradores/management/commands/diagnostico_login.py:56-57` | Testa o identificador pessoal. Preservar comportamento. |
-| `app/ponto/management/commands/testar_pwa.py:135-145,403` | Testa credencial pessoal. Preservar comportamento. |
-| `app/chamados/services/painel.py:262` | Filtra autoria de `sistema`. Preservar identidade técnica. |
-| `app/chamados/services/verbos.py:267,276` | Filtra autoria de `sistema`. Preservar identidade técnica. |
-| `app/colaboradores/queries.py:17-44` | Distingue logins pessoais por formato do identificador. Os novos códigos continuam textuais. |
-
-### Crons e scripts
-
-| Arquivo:linha | Consumidor e tratamento |
-|---|---|
-| `app/config/crons.py:444` | `reconciliar_fantasmas`, identidade técnica pelo auxiliar |
-| `app/config/crons.py:465` | `pre_fechamento`, seleção padrão do autor |
-| `app/config/crons.py:549` | `reconciliar_vinculo`, identidade técnica pelo auxiliar |
-| `app/config/crons.py:600` | `auditar_invariantes_chamados`, autoria técnica |
-| `app/config/crons.py:679` | `silenciar_chamados_isentos`, identidade técnica pelo auxiliar |
-| `app/config/crons.py:737` | `fechar_becos_disputa`, identidade técnica pelo auxiliar |
-| `app/config/crons.py:774` | `flip_automatico`, `sistema` |
-| `app/config/crons.py:779` | `pautas_de_ferias`, seleção padrão do autor |
-| `app/config/crons.py:827` | `suporte_hasner`, modo de leitura da fila |
-| `app/config/crons.py:935,941,1305,1314,1543,1589` | Registro dos comandos manuais e técnicos correspondentes |
-| `bin/placar_code.sh:229-231` | Consulta de leitura `suporte_hasner` |
-| `bin/vigia_arvore.sh:173,182` | Executa `alarme_arvore` |
-| `bin/sombra_mascara.py:60-76,97` | Trata identificadores pessoais e temporários. Conferir compatibilidade da reserva em prova futura. |
-| `ops/smoke_migracao.sh:43` | Entrada de teste por credencial pessoal |
-
-A sessão deve medir quais agendamentos instalados e operadores passam nomes aos 20 comandos parametrizados. A configuração real fora da cópia está [nao verificado].
-
-### Telas
-
-| Arquivo:linha | Tratamento |
-|---|---|
-| `app/core/views_usuarios.py:262-295` | Criação pelo nome digitado. Submeter à reserva permanente. |
-| `app/templates/core/config/usuarios_ad.html:19,289-296` | Campo de nome da criação antiga. Preservar até a limpeza contratada. |
-| `app/colaboradores/views.py:1409-1417,1549,1586-1587` | Identificador pessoal vindo do cadastro. Submeter à proteção do banco. |
-| `app/config/urls.py:24` | Admin nativo. Submeter criação e edição à proteção do banco. |
-| `app/core/views_usuarios.py:98,228,230` | Ordena por username e identifica membros por PK. |
-| `app/templates/core/config/_ficha_usuario.html:25,28,39,59` | Ações identificadas pela PK. Username como apresentação. |
-| `app/templates/core/config/_ficha_setor.html:50,59` | Conta identificada pela PK. |
-| `app/templates/core/log_auditoria.html:20` | Filtro por ID da conta. |
-| `app/core/atos_de_gestao.py:430-431` | Username na apresentação do histórico. Preservar identidade do registro. |
-
-**A sessão mede:** quais PKs correspondem aos quatro valores padrão TI raspados, a `admin`, `sistema` e `sistema_bot`? Quais contas da tabela aprovada dependem de algum desses comandos? [nao verificado]
-
----
-
-## E5. A PRAÇA DA CONTA
-
-### Cadastro e fonte
-
-A lista será a devolvida por `colaboradores.queries.pracas_visiveis()`, excluídas as praças chamadas `A definir` e `T`. É a fonte de praças ativas usada pelos filtros atuais. `app/colaboradores/queries.py:90-94`, `app/relatorios/views.py:129`, `app/chamados/services/painel.py:439,545`, `x_1_aval.txt:7`
-
-A relação verdadeira de praças ativas em produção [nao verificado].
-
-### Banco e escrita
-
-No M2, em migration própria posterior à do M1, criar `ContaPraca`, com:
-
-- FK protegida para `ContaEquipe`.
-- FK protegida para `Praca`.
-- Restrição única para o par conta/praça.
-
-A praça pertence à conta. Trocar a pessoa ligada conserva as praças da conta. `x_1_aval.txt:7`, `app/colaboradores/models.py:177-193,670-690`
-
-O escritor coordenador `contas_setores.py` substitui o conjunto de praças em uma única transação, sob revisão. Aceita uma ou mais praças cadastradas e elegíveis, por PK. Registra conta, ator, instante, conjunto anterior e posterior em auditoria estrita. `app/core/observ.py:94-145`, `app/core/models.py:349-380`, `CLAUDE.md:26-29`
-
-A migration nasce sem atribuições inventadas às contas atuais. Durante a preparação, a ausência de escolha aparece como **A escolher**. A configuração completa exige uma ou mais praças válidas. Praça posteriormente inativada conserva sua referência histórica, com indicação de inativa. `app/colaboradores/services/estrutura.py:40-44`, `x_1_aval.txt:7`
-
-### Tela T1
-
-Exemplo de apresentação:
-
-**SUP07 — colNN — Curitiba**
-
-O código é gerado e imutável. O nome vem da ficha da pessoa da ligação viva ou do nome externo registrado nessa ligação. Conta sem pessoa apresenta **Vaga**. As praças vêm da relação cadastrada da conta. `app/colaboradores/models.py:320,670-692`, `app/colaboradores/services/estrutura.py:334-337`, `x_1_aval.txt:7`
-
-O filtro Praça é cumulativo com os demais. Uma conta associada a duas praças aparece no resultado de cada uma e uma única vez na relação geral. Estender a pertinência por PK no aplicador universal, que hoje compara um valor escalar. `app/core/filtro.py:145-205`, `app/templates/core/_filtro_campos.html:75-79`, `app/docs/LEIS-UI.md:64-73`
-
-**Texto obrigatório 
-
-[truncado em 20000 de 37031 caracteres]
-
-_7982 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7983 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
