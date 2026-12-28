@@ -1,3 +1,4 @@
+PAREI: ! CLEAR | espera Ronald
 RESPONDIDA por clear_auto (20:33): PAREI: ! CLEAR | espera Ronald
 RESPONDIDA por clear (20:26): PAREI: ! CLEAR | espera Ronald
 RESPONDIDA por clear_auto (20:02): PAREI: ! CLEAR | espera Ronald
@@ -27629,3 +27630,4 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 20:34 superado DIA-DA-BATIDA-JUIZ-UNICO verif_h2/r.rc (20:32 rc=75): não abriu porque a volta teve vermelho; refaz no commit novo
 - 20:34 DESPACHO DIA-DA-BATIDA-JUIZ-UNICO: o import da cobrança na virada (construtor_H3, até 2 linhas) -> Codex construtor, abre quando a bateria do c27 soltar a máquina; depois volta_h3 e verif_h3
 - 20:34 colhido ESCOPO-POR-BASE r_uac7/r.rc (20:27 rc=0): tela no desenho, 29 testes verdes e os 2 defeitos que tinham escapado agora caem no teste certo; volta_uac7 na pista 3 desde 20:32, verif_uac7 armada atrás
+- 20:38 fim de marco: volta da cobrança na virada colhida e o acerto armado; commit, prova e leitura das duas fatias da DIA prontos em construtor_p1u/fecha.sh e construtor_H3/fecha.sh; todo trabalho vivo está destacado; estado em logs/sessao/CONTINUA-2812-2000.md
