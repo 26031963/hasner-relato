@@ -1,4 +1,5 @@
 PAREI: ! CLEAR | espera Ronald
+RESPONDIDA por clear (20:26): PAREI: ! CLEAR | espera Ronald
 RESPONDIDA por clear_auto (20:02): PAREI: ! CLEAR | espera Ronald
 RESPONDIDA por construtor_1d (18:50, censo fechado): PAREI: censo-PROVA-NA-MEMORIA | espera Codex
 
@@ -27618,3 +27619,9 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 20:12 a pausa do TXT de rescisão segurou a trava da pista 3 por 2 minutos (20:10 a 20:12); solto por mim, sem perda; a prova dele segue na fila
 - 20:12 colhido DIA-DA-BATIDA-JUIZ-UNICO r_p7/r.rc (20:12 rc=0): parte (1), o teste velho do relógio riscado acertado passa, com os contratos do juiz da batida; falta a r_p6 (código certo e 17 defeitos), que entrou na pista 2 às 20:12
 - 20:13 fim de marco: prova da Folha e prova curta da parte (1) colhidas, acerto da fila da batida largado; todo trabalho vivo está destacado; estado em logs/sessao/CONTINUA-2812-2000.md
+- 20:29 colhido DIA-DA-BATIDA-JUIZ-UNICO r_p6/r.rc (20:24 rc=1): parte (1), o código certo passou (361 testes e a tela, 11) e 16 dos 17 defeitos plantados caíram; o m15 escapou. A linha que ele apaga é viva (motor_calculo_v2.py:1151, só age quando o extra é a base inteira e a pausa de dentro não foi descontada, como no feriado que dobra): falta o teste, e o produto não muda
+- 20:29 superado DIA-DA-BATIDA-JUIZ-UNICO volta_p7/r.rc (20:24 rc=75) por volta_p7b
+- 20:29 superado DIA-DA-BATIDA-JUIZ-UNICO verif_p7/r.rc (20:24 rc=75): refaz no commit com o teste novo
+- 20:29 DESPACHO DIA-DA-BATIDA-JUIZ-UNICO: o teste do m15 (construtor_p1u, primeiro da vez) -> Codex construtor, abre quando a bateria do c27 soltar a máquina; a volta do meio (volta_p7b, 46dcf80d3) já pede a pista 3
+- 20:29 VEZ: soltas as cinco provas que estavam em pausa pela r_p6 (avisos da Resolver, data digitada, releitura só da pessoa, senha, tela no desenho); seguem em pausa só r_m2b do ESCOPO e r_j3 da F5
+- 20:30 fim de marco: a prova da parte (1) colhida, o teste que falta e a volta largados; todo trabalho vivo está destacado; estado em logs/sessao/CONTINUA-2812-2000.md
