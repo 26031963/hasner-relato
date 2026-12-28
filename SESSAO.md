@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 28/12/2026 13:48:33.** Transcript: `0469b8fe-9fb8-49ad-9f4d-fbe96fc81a5c.jsonl` (27.4 MB). Acoes na janela: **780**.
+**Medido em 28/12/2026 13:53:29.** Transcript: `0469b8fe-9fb8-49ad-9f4d-fbe96fc81a5c.jsonl` (27.5 MB). Acoes na janela: **782**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 13:49:03 | Bash |  | `cd /home/ronald/saas-hasner; cat logs/ESCOPO-POR-BASE/sonda_sombra/sonda.py \| cut -c1-220 \| head -70; for m in pista pista3; do echo "== $m"; timeout 20 ssh -n $m estado 2>/dev/null \| grep rodando; done; cat logs/ESCOPO-POR-BASE/r_miolo1/*.v 2>/dev/null \| cut -c1-160 \| tail -8` |
+| 13:49:03 | Bash | Esperar o próximo resultado de qualquer obra | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 285 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; date +%T; find logs -mindepth ...` |
 | 13:44:08 | Bash | Colher a prova curta da chave e esperar o próximo resultado | `cd /home/ronald/saas-hasner; cat logs/ESCOPO-POR-BASE/r_chave11b/placar.txt \| cut -c1-300; H=$(date +%H:%M); echo "- $H colhido ESCOPO-POR-BASE r_chave11b/r.rc (13:43 rc=0): os dois defeitos em aberto da chave foram pegos; a segunda porta explica o m33. A leitura verif_chave11 abre quando a bateria do comboio soltar a VM" >> app/docs/RELATO.md; sed -i "1i - $H: chave das Contas com prova fechada  ...` |
 | 13:43:41 | Bash | Validar o pedido no portão do censo e esperar o próximo resultado | `cd /home/ronald/saas-hasner; O=logs/PILHA-DA-BATIDA-RECALCULO-INLINE; D=$O/construtor_f2v2l2; S=$(cat $D/base.txt); W=$(cat $D/wt.txt); sed -e "s\|@H@\|$S\|g" -e "s\|@W@\|$W\|g" $D/brief.modelo > $D/brief.md; python3 bin/disjuntor.py --censo PILHA-DA-BATIDA-RECALCULO-INLINE --raiz $PWD --pid $$ --hash $S --texto-de $D/brief.md -- $D/x_* ; echo "rc=$?"; M=$(mktemp); touch -d @$(( $(date +%s) - 180  ...` |
 | 13:43:35 | Bash |  | `cd /home/ronald/saas-hasner; grep -n 'CENSO fechado' bin/*.sh bin/*.py \| cut -c1-200; grep -n 'def .*censo.*brief\\|def censo_\\|--censo' bin/disjuntor.py \| cut -c1-160 \| head; pgrep -af 'codex_pergunta\|codex exec\|volta_intermediaria.sh --somente' \| cut -c1-150 \| head -4; date +%T` |
