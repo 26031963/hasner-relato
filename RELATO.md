@@ -19819,6 +19819,12 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**28/12 17:57:31 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:ef05d3d907 (1033 car., na trilha privada)
+
+**28/12 17:56:38 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:568c66a6da (531 car., na trilha privada)
+
+**28/12 17:55:39 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:4dfbdf8e23 (909 car., na trilha privada)
+
 **28/12 17:31:38 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:17677196aa (1236 car., na trilha privada)
 
 **28/12 16:59:59 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:8d76e215ec (4653 car., na trilha privada)
@@ -27440,3 +27446,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 17:52 superado PILHA-DA-BATIDA-RECALCULO-INLINE verif_f2v3/r.rc (17:47 rc=75): não correu, refeita em verif_f2v3b
 - 17:51 recebido DIA-NA-FRENTE-2812-1755 (corte Ronald; literal em logs/avais/DIA-NA-FRENTE-2812-1755/x_1_aval.txt): a DIA passa na frente de tudo o que não abriu, menos a chave das Contas, a falta com abono e a Folha nova; o ! do motor e do pouso da parte (1) está dado, com 0 dia certo que piora
 - 17:51 DESPACHO DIA-DA-BATIDA-JUIZ-UNICO: conferência -> Codex | cobrança na virada (causa H) -> Codex construtor | desenho da parte (2) -> Codex leitura | contrato do motor e do fechamento, com a tabela do que a DIA solta -> Codex leitura | prova, medida na sombra -> sessão | verificador -> Codex | leitura final com APROVA-DIFF -> opus
+- 18:00 recebido RESOLVER-RELE-SO-A-PESSOA-2812-1805 (corte Ronald; literal em logs/avais/RESOLVER-RELE-SO-A-PESSOA-2812-1805/x_1_aval.txt): depois de uma decisão, a Resolver relê só a pessoa mexida, e não a casa inteira; construtor depois da cobrança na virada da DIA, pouso só com o relógio da lista no ar e uma volta dele terminada em produção
+- 18:00 DESPACHO CENTRAL-DE-ACAO-LISTA-F4: conferência do aval -> Codex | corte pelas pessoas no caminho da tela, com RED e defeitos -> Codex construtor | prova na pista, igualdade na sombra e medida dos cliques -> sessão | verificador -> Codex | leitura final com APROVA-DIFF -> opus

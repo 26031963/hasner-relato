@@ -1,7 +1,33 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 17:50** · publicado em **28/12/2026 17:53** (UTC-3)
+> Ultima resposta processada: **28/12/2026 17:54** · publicado em **28/12/2026 17:59** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 17:54 · sessao d7865623248b · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 9 | proximo: abrir leituras e conferir arquivos do construtor H | onde: .claude/skills/raias-e-pouso/SKILL.md:36
+
+### DIVERGENCIA
+
+Nenhuma encontrada. Os avais fornecidos emendam expressamente as restrições anteriores de construção, pouso, espera da 12 e prioridade. (app/docs/CORTES.md:3077-3082; x_1_aval.txt:10-11; x_4_a_12.txt:5-8)
+
+### OBSERVACAO
+
+1. Parte (1): preservar o teto de 20 linhas de produto e todas as condições de retorno previstas no aval. (x_1_aval.txt:5)
+2. A entrada antecipada altera somente trabalhado e noturno, com pontualidade intacta e turno partido excluído. (app/docs/CORTES.md:927)
+3. O rito de prova e pouso está correto. O checador de import tardio roda após o commit do construtor. Antes do merge, conferir os arquivos contra a árvore certificada. (app/docs/CORTES.md:2385-2387; .claude/skills/raias-e-pouso/SKILL.md:41-47)
+4. A regravação exige também prova de frota depois do apply, no mesmo marco, além da medida da porta. A L-124 continua vigente. (.claude/skills/dinheiro-e-exportacao/SKILL.md:20-35; app/docs/CORTES.md:1403)
+5. Causa H: incluir no pronto a prova de redução da dívida em pelo menos dois lugares. (x_1_aval.txt:14)
+6. **Juiz da competência paga:** `competencia_ja_paga`, K10, responde pelos dois casos, TXT vigente ou marca externa ativa. (app/folha/services/competencia_paga.py:23-62)
+7. A composição existente para cobrança já consulta a competência pelo corte da empresa, chama K10 e encaminha os excluídos ao DP. (app/chamados/services/cobranca_folha.py:72-82)
+8. As leituras 6 e 7 podem abrir em paralelo, pois são somente leitura. (x_1_aval.txt:7-8,12)
+9. Os arquivos autorizados para H são `app/chamados/services/disputa_emissao.py:786` e `app/escala/servico_jornada.py:220`. Confirmar ausência de arquivo comum antes de abrir o construtor. (.claude/skills/raias-e-pouso/SKILL.md:36-38)
+
+### NAO VERIFICADO
+
+- Interseção efetiva dos arquivos das cópias vivas da falta com abono, fila da batida, avisos da Resolver e TXT da rescisão. A cópia disponível não contém seus diffs. [nao verificado]
+- Hashes dos candidatos, prova r_p2, 18 defeitos, medidas de produção e teto de 80/260 linhas da causa H. [nao verificado]
+- Registro dos cortes posteriores no repositório. A conferência considerou os anexos fornecidos. [nao verificado]
 
 ## 28/12 17:50 · sessao 389433ff3291 · FOLHA-GESTAO-ETAPA-3 · construtor · origem=Code
 
@@ -962,22 +988,4 @@ Os testes foram escritos antes da cura. A execução dos RED e mutantes permanec
 
 **LEI-AKITA:** origem=app/templates/core/_data_digitada.html:1, testemunha=projeção do servidor, RED=T1 a T8 preparados, T9 adiado, quem-mais-le=vínculo, Histórico, Dia a dia e Resolver, juizes novos=0, padrao=Single Source of Truth.
 
-## 28/12 17:16 · sessao c663a9169e94 · CENTRAL-DE-ACAO-LISTA-F3 · verificador · origem=Code
-
-RESUMO: vermelho | divergencias 1 | observacoes 4 | proximo: antecipar o checador de import tardio | onde: app/docs/CORTES.md:2384
-
-**DIVERGENCIA 1** — O plano deixa o checador para a fase do pouso. O aval manda «segue a fila», e a regra exige conferência «logo depois do commit na copia e antes de reservar a VM para bateria de host ou volta». Correção mínima: antecipar o checador para antes da volta intermediária. (x_1_aval.txt:1; app/docs/CORTES.md:2384)
-
-**OBSERVACAO 1** — Escopo, tetos de 15/40, releitura limitada e destino dos achados novos correspondem ao aval literal. (x_1_aval.txt:1; CLAUDE.md:31)
-
-**OBSERVACAO 2** — D-2 exige cuidado especial com o receptor de onboarding, que grava sem captura local de exceção. Se não houver isolamento seguro dentro do teto, aplicar D-4 e devolver a pendência. (app/colaboradores/signals.py:87-102; app/docs/LEIS.md:78)
-
-**OBSERVACAO 3** — V4 deve provar também a persistência do sinal de falha consumido pela tela. O registro do erro sozinho é insuficiente. (app/docs/CORTES.md:2519; app/chamados/services/lista_resolver_lavrada.py:385; app/chamados/services/resolver_lavrado.py:119)
-
-**OBSERVACAO 4** — As condições de pouso, medição de desempenho, suíte certificada, leitura final e APROVA-DIFF respeitam as regras vigentes. (app/docs/CORTES.md:2519-2522; app/docs/CORTES.md:2616; app/docs/LEIS.md:135)
-
-**NAO VERIFICADO** — Base 486558267, registro do aval das 17:10 e código específico dos dois defeitos. A cópia apresenta versão anterior da F3. (app/docs/BACKLOG.md:3064; app/ponto/services/cartorio.py:2446)
-
-**NAO VERIFICADO** — Entrega da competência 12/2026, contagens de produção e resultados das provas informadas. [nao verificado]
-
-_8067 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8068 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
