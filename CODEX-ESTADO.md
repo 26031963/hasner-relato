@@ -1,7 +1,195 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 06:21** · publicado em **28/12/2026 06:21** (UTC-3)
+> Ultima resposta processada: **28/12/2026 06:25** · publicado em **28/12/2026 06:26** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 06:25 · sessao d01f871243be · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
+
+RESUMO: bloqueia 4 | fila 2 | commit b6d7926c52ccf3c32fb01cf06ebad42172f60f66 | proximo: volta 2 do segundo pouso | onde: app/chamados/services/fio.py:921
+
+### Bloqueios
+
+**B1 — Reenviar apaga resposta posterior à confirmação.**
+
+- A prévia identifica perguntas somente por PK e dia. Uma resposta nova na mesma pergunta conserva a assinatura e a contagem. `app/chamados/services/fio.py:921`, `app/chamados/views.py:1591-1605`.
+- Reprodução pela porta de produção. Colaborador responde 08:00, gestor abre Mais, colaborador corrige para 09:00 pela porta `responder_pergunta_disputa`, gestor confirma a oferta antiga. A resposta de 09:00 volta a pendente. `app/chamados/views.py:1376-1433`, `app/chamados/services/disputa_emissao.py:1700-1738`.
+- RED derivado de M9 deve exigir recusa, preservação de 09:00 e ausência de push. O M9 atual muda dia e quantidade, deixando esse caso descoberto. `app/chamados/tests/test_resolver_mais_portas.py:119`.
+
+**B2 — Conferir data aceita pergunta de outro atendimento.**
+
+- A oferta identifica o chamado, mas a porta ignora `chamado_id` e entrega somente a PK da pergunta ao escritor. `app/chamados/services/resolver_caso.py:338-345`, `app/chamados/views.py:1455-1463`.
+- Reprodução. Abrir uma divergência da pessoa A e postar o formulário na URL de uma pergunta divergente da pessoa B, conservando o chamado anunciado de A. O escritor carimba B e registra a justificativa. `app/chamados/services/validacao.py:1159-1189`.
+- RED derivado de M13 deve exigir recusa e ausência de carimbo nas duas perguntas. `app/chamados/tests/test_resolver_mais_portas.py:136`.
+
+**B3 — Recobrança anuncia um universo e registra outro.**
+
+- A oferta conta somente perguntas mudas vivas. O escritor da recobrança conta todas as não respondidas, inclusive encerradas. `app/chamados/services/fio.py:913-918`, `app/chamados/services/disputa_emissao.py:2012-2036`.
+- Reprodução. Duas mudas, encerrar somente uma pelo Mais e reenviar o questionário. A prévia e o retorno dizem uma pergunta, enquanto a ocorrência e a auditoria registram duas. `app/chamados/models.py:2360-2394`, `app/chamados/views.py:1608-1615`.
+- RED composto de M19 e M7 deve exigir igualdade entre quantidade anunciada, retorno e trilha. `app/chamados/tests/test_resolver_mais_portas.py:55,200`.
+
+**B4 — A tela nova expõe números de registro nas recusas.**
+
+- O formulário permite enviar seleção vazia. A porta devolve a frase com número interno da disputa, literalmente reapresentada pela Resolver. `app/templates/chamados/partials/_resolver_pessoa.html:201-210`, `app/chamados/models.py:2223-2228`, `app/chamados/views_disputa_admin.py:69`.
+- RED derivado de M20 deve conferir também a frase recebida na gaveta. O teste atual confere somente o tipo `erro`. `app/chamados/tests/test_resolver_mais_portas.py:217-226`.
+
+### Fila
+
+1. **ESMERIL — Guarda TI duplicada pela volta 1.** Oferta e porta de encerramento possuem predicados equivalentes, escritos separadamente. Divergência funcional [nao verificado]. `app/chamados/services/acoes_disputa.py:272`, `app/chamados/views_disputa_admin.py:36`.
+2. **ESMERIL — Aviso em acervo com donos divergentes.** A volta 1 retirou o aviso explícito ao dono da disputa. A criação normal exige igualdade dos donos. O código contempla legado divergente, mas ocorrência real e produtor pelas portas pertinentes [nao verificado]. `app/chamados/models.py:4123-4129,4408-4413`, `app/chamados/services/disputa_emissao.py:1052-1061`.
+
+### Demais conferências
+
+- **1. Reenviar.** A eleição, contagem e guarda de desligamento são relidas sob trava. Mudança de disputa, quantidade ou dia recusa antes da reabertura. B1 e B3 permanecem. `app/chamados/services/acoes_disputa.py:120-131`, `app/chamados/views.py:1587-1615`.
+- **2. Conferir data.** Conserva permissão, justificativa, carimbo único e auditoria dos dois dias. A identidade anunciada falha em B2. `app/chamados/services/validacao.py:1159-1189`.
+- **3. Encerrar.** O `atomic` externo mantém a conferência e o encerramento juntos. Recusa de negócio propaga até fora dele. Seleção vazia, alheia e resposta superveniente têm guardas. A devolutiva discrimina as efetivamente carimbadas e recusadas. `app/chamados/services/acoes_disputa.py:277-312`, `app/chamados/models.py:2222-2228,2285-2295,2382-2394`.
+- **4. Reabertura TI.** A fechada mais recente, com desempate por PK, usa o mesmo seletor. Eleição, instante, limite e desligamento são conferidos sob trava na Resolver. O cartão antigo conserva a seleção anterior. `app/chamados/services/fio.py:196-229,649-663`, `app/chamados/services/acoes_disputa.py:337-357`, `app/chamados/models.py:2636-2668,2710-2715`.
+- **5. Regularizar batidas.** Oferta e tela usam `_gate`. A abertura consulta os lotes e renderiza, sem criar lote. `app/chamados/services/resolver_caso.py:356-360`, `app/chamados/views_regularizacao.py:19-37`.
+- **6. Permissões.** As três portas compartilhadas conferem a origem antes do ato. A reabertura TI pela Resolver passa por `_exige_acesso`. `app/chamados/views.py:56-71,1455,1547`, `app/chamados/views_disputa_admin.py:51`, `app/chamados/views_resolver.py:578-580`.
+- **7. Avisos.** Há um aviso por pergunta escrita, dentro da transação do escritor. Duas perguntas da mesma pessoa produzem dois avisos distintos. A reconciliação reúne os donos em conjunto. Fora da origem Resolver, o lote conserva a escrita anterior. `app/chamados/models.py:4122-4132`, `app/chamados/services/disputa_emissao.py:1848-1894`, `app/chamados/services/resolver_lavrado.py:34-50`.
+- **8. Tela antiga.** As devolutivas legadas de reenviar, reabrir TI e encerrar permanecem nas respectivas ramificações. Equivalência integral de renderização [nao verificado]. `app/chamados/views.py:1555-1564,1614-1649`, `app/chamados/services/acoes_disputa.py:295-312,398`.
+- **9. Tela nova.** O JS trava novos cliques durante o envio e exige confirmação de reenvio incerto. Os envelopes com origem Resolver atendem HTMX e redirecionamento. Celular no navegador [nao verificado]. `app/templates/chamados/partials/_js_resolver.html:589-674`, `app/core/respostas.py:175-191`.
+- **10. Custo.** No caminho com TI, disputa própria aberta e corrigíveis, há oito consultas adicionais de carregamento quando existem candidatas à conferência. Três das corrigíveis, duas das divergências, duas das mudas e uma nova eleição. Somam-se guardas e juízes avulsos por pergunta. O pedido 7 troca o `exists` por chamado por um prefetch único, com predicado equivalente na mesma fotografia. Total medido [nao verificado]. `app/chamados/services/resolver_caso.py:321-382`, `app/chamados/juizes.py:1725,1986`, `app/chamados/services/fio.py:884-894,902-938`, `app/chamados/services/disputa_emissao.py:860-862`.
+
+### Testes e alcance da leitura [nao verificado]
+
+- M21 passou a escolher a irmã ainda muda. Assim distingue a recusa por mudança da prévia da recusa antiga por resposta sem veredito. `app/chamados/tests/test_resolver_mais_portas.py:238-249`.
+- M26 verifica multiplicidade com uma pergunta por dono, por chamada direta ao escritor. Equivalência de um lote misto por porta de produção [nao verificado]. `app/chamados/tests/test_resolver_mais_portas.py:305-325`.
+- Os ajustes vizinhos examinados acompanham os adaptadores introduzidos. O selo AST permite as novas delegações sem retirar a exigência de chamar `admin_encerra` e capturar somente `RecusaDaPorta`. `app/chamados/tests/test_c7_tela_admin_encerra.py:786-810`, `app/chamados/tests/test_saida_noturna_c45_sem_banco.py:349-381`, `app/folha/tests/test_os6_botao_do_dia_c2.py:183`.
+- Motivo efetivo das quedas na BASE, mutantes e identidade Git da cópia [nao verificado]. A leitura foi feita sobre os arquivos disponibilizados, sem executar suíte. [nao verificado]
+
+Os quatro bloqueios têm sequência por porta de produção e correspondem a defeitos no caminho da fatia ou requisito obrigatório de entrega. `CLAUDE.md:167-173`, `app/docs/CORTES.md:2935-2938`.
+
+## 28/12 06:25 · sessao 9e31d5147636 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
+
+RESUMO: bloqueia 3 | fila 0 | commit b6d7926c52ccf3c32fb01cf06ebad42172f60f66 | proximo: volta 2 do segundo pouso | onde: app/chamados/services/declaracao_texto.py:744
+
+### Bloqueios
+
+**B1. A hora aplicada pode ser diferente da confirmada.** O colaborador declara 08:03 pelo formulário de horário e depois corrige para 08:12. Ambas as declarações ficam na conversa. O admin confirma 08:03 na Resolver, mas a porta reaproveita a resposta vigente de 08:12 e valida essa hora. `app/chamados/views.py:1228-1243`, `app/chamados/services/declaracao_texto.py:446-455,732-749`.
+
+RED derivado de M16, pelas duas portas reais: confirmar a primeira declaração e exigir 08:03 gravada ou recusa integral. O teste atual começa com duas notas sem resposta previamente declarada. `app/chamados/tests/test_resolver_mais_fio.py:166-184`.
+
+**B2. A hora da conversa pode ser atribuída ao dia errado.** Com dois turnos abertos, o colaborador regulariza o mais recente pela porta de retorno. Essa porta copia a nota com data e hora da saída para todos os chamados vivos dos módulos selecionados. Ao abrir o chamado do turno anterior, a proposta extrai somente a hora e a associa ao dia desse outro atendimento. `app/ponto/views.py:3417-3455`, `app/ponto/services/regularizacao.py:127-140`, `app/chamados/services/declaracao_texto.py:29-39,633-664`.
+
+RED derivado de M16: regularizar o turno mais recente e exigir ausência de oferta daquela declaração no turno anterior. A batida indevida é bloqueio pelo PRINCIPIO. `CLAUDE.md:166-171`.
+
+**B3. Perguntar permite repetir o encaminhamento já executado.** Emitir a pergunta de um furo passado com marco nomeado na ata. Sem resposta do colaborador, abrir novamente o Mais. O chamado continua elegível, a pergunta existente é deduplicada e o repasse pode retornar sucesso e enviar outro push. A confirmação também desconsidera a existência da pergunta. `app/chamados/services/fio.py:882-899`, `app/chamados/services/disputa_emissao.py:859-860,930-935,1245,1335-1344,1458-1461`.
+
+RED derivado de M4: confirmar o repasse, repetir o mesmo POST e exigir recusa sem novo push. Conferir novamente a oferta após o primeiro sucesso. `app/chamados/tests/test_resolver_mais_fio.py:69-83`.
+
+### Demais conferências
+
+- **Perguntar:** desligamento conferido novamente sob trava. O dia reservado à lista do admin passa pelo mesmo leitor na oferta e no repasse. O filtro em lote do pedido 7 equivale ao `exists()` anterior sobre a mesma fotografia. `app/chamados/services/fio.py:882-893,1042-1054`, `app/chamados/services/disputa_emissao.py:861-863,1171-1186`.
+- **Regularizar:** oferta e ato compartilham as prontas. A confirmação contém a identidade da disputa eleita, respostas, dias, universo da trava e destinos do fecho direto. O POST recusa disputa de outra pessoa. `app/chamados/services/fio.py:941-952,1203-1227`, `app/chamados/services/materializacao.py:2450-2458,2534-2565`.
+- **Alcance residual da regularização:** a cascata contribui com dias, enquanto as identidades confirmadas são as das prontas e seu fecho direto. Equivalência integral dos demais atendimentos alcançados e ausência de ciclos entre portas concorrentes [nao verificado]. `app/chamados/services/materializacao.py:2402-2440,2461-2501`, `app/chamados/services/fio.py:941-952`.
+- **Autor da hora:** confere chamado, identidade da mensagem e `autor_tipo='colaborador'`. A igualdade entre `autor_user` e o usuário do colaborador [nao verificado]. `app/chamados/services/fio.py:955-963,1086-1102`.
+- **Tela antiga:** os três despachos conservam as chamadas e as frases antigas no caminho sem `estado_primeiro`. Equivalência integral dos demais controles [nao verificado]. `app/chamados/services/fio.py:1055-1059,1097-1103,1246-1259`.
+- **Recusa:** a transação externa cobre trava e ato, com rollback para `erro`. A regularização parcial conserva sua devolutiva de `aviso`. Os pushes existentes são síncronos e anteriores ao commit externo. `app/chamados/views_resolver.py:589-609`, `app/chamados/services/fio.py:1243-1259`, `app/chamados/services/acoes_disputa.py:139-163`.
+- **Tabela pronta:** a rota está reconhecida e os sinais registram avisos por fato. Os testes com `alcance()` verificam conjuntos de pessoas, portanto não certificam emissão exatamente uma vez. `app/chamados/services/lista_resolver_lavrada.py:296-333`, `app/chamados/signals.py:423-468`, `app/chamados/tests/test_resolver_decide.py:58-63`.
+- **Tela:** Mais pode aparecer em chamado encerrado ou de outra área para o repasse coletivo da pessoa. HE usa outro leitor. Regularização e hora passam pelo filtro de área. `app/chamados/services/resolver_caso.py:360-394,447-458`, `app/chamados/views_resolver.py:485-489`.
+- **Dois cliques e resposta perdida:** o JS trava a gaveta durante o envio e sinaliza reenvio incerto para Perguntar. O bloqueio B3 permanece no servidor. `app/templates/chamados/partials/_js_resolver.html:589-673`.
+- **Custo:** o lote de órfãos acrescenta duas consultas de carga, com leitura adicional por atendimento elegível no filtro do admin. A regularização cresce com perguntas, candidatas e destinos. A hora consulta mensagens e memoriza o julgamento por fato distinto. Número total de consultas e tempo [nao verificado]. `app/chamados/services/fio.py:882-893,941-963`, `app/chamados/services/disputa_emissao.py:1023-1049`, `app/chamados/services/declaracao_texto.py:640-669`.
+- **REDs:** os nove testes cobrem os caminhos previstos nos anexos, com as lacunas demonstradas acima. O preparo alterado nos pedidos posteriores silencia os emissores e afirma inexistência inicial de perguntas. Execução dos REDs e mutantes [nao verificado]. `app/chamados/tests/test_resolver_mais_fio.py:46-220`.
+
+Conferência estática. Identidade do HEAD [nao verificado], pois a cópia disponibilizada não contém metadados Git acessíveis.
+
+## 28/12 06:25 · sessao 96395884d6ca · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
+
+RESUMO: bloqueia 3 | fila 5 | commit b6d7926c52ccf3c32fb01cf06ebad42172f60f66 | proximo: volta 2 de 2 | onde: app/chamados/services/validacao.py:1309
+
+### Os 11 bloqueios
+
+**Pedido 2 — Validar várias**
+
+- **B1 — Fechou a classe.** Oferta e confirmação têm assinaturas distintas. A confirmação contém somente a seleção apresentada e suas irmãs elegíveis. `app/chamados/views_resolver.py:262-325`. REDs `app/chamados/tests/test_resolver_validacao_lote.py:87,94`.
+- **B2 — Fechou a mudança de data_evento.** A data integra a identidade reconferida sob trava. `app/chamados/services/validacao.py:1216,1252,1348`. RED em `app/chamados/tests/test_resolver_validacao_lote.py:103`.
+- **B3 — Fechou a classe de reapontamento da âncora.** A marcação confronta o chamado apresentado com o atual. `app/chamados/views_resolver.py:276`. RED em `app/chamados/tests/test_resolver_validacao_lote.py:117`.
+- **B4 — Fechou o caso e a classe de pares elegíveis.** A irmã entra na prévia e ambas são reconferidas pelo seletor existente. `app/chamados/views_resolver.py:286-293`; `app/chamados/services/validacao.py:1351-1363`. REDs em `app/chamados/tests/test_resolver_validacao_lote.py:369,396`.
+- **B5 — BLOQUEIA.** Fechou o cenário de três respostas independentes. A trilha incompleta ainda pode divergir dos fatos gravados. `app/chamados/services/validacao.py:1309,1393`. REDs em `app/chamados/tests/test_resolver_validacao_lote.py:232,235`.
+
+**Pedido 3 — Cobrar todos**
+
+- **B1 — Fechou.** A partição antecede o corte dos IDs confirmados e considera os demais chamados vivos das pessoas selecionadas. `app/chamados/views_cobrar.py:172-180`. RED em `app/chamados/tests/test_resolver_cobrar_massa.py:154`.
+- **B2 — Fechou a classe dos filtros assinados.** Central conserva seus filtros e Resolver reaplica os seus, inclusive sob trava. `app/chamados/views_cobrar.py:56-64,76-95,166-180`. RED em `app/chamados/tests/test_resolver_cobrar_massa.py:77`.
+- **B3 — Fechou.** A confirmação vence na mudança do dia local, inclusive na conferência individual da massa. `app/chamados/views_cobrar.py:96-98,169`. RED em `app/chamados/tests/test_resolver_cobrar_massa.py:428-439`.
+- **B4 — Fechou.** Oferta e confirmação vinculadas ao schema e usuário. `app/chamados/views_resolver.py:344-348`; `app/chamados/views_cobrar.py:169`. RED em `app/tenants/test_isolamento.py:45`.
+- **B5 — BLOQUEIA por dúvida.** A convivência entre versões durante o HUP permanece possível. O fechamento depende de qual versão estará atendendo imediatamente antes do pouso. `bin/deploy.sh:302-305,330-345`. Compatibilidade do worker anterior com a reserva [nao verificado].
+- **B6 — BLOQUEIA.** O cenário de falha no segundo desfecho fechou. A trilha ainda atribui um envio incerto a qualquer exceção da cobrança individual. `app/chamados/views_cobrar.py:214-219`. RED em `app/chamados/tests/test_resolver_cobrar_massa.py:323`.
+
+### Reprodução dos três bloqueios restantes
+
+1. **Validação parcial.** Pela Central, validar um par elegível, seguido de outro item que estoura. As duas metades podem ficar gravadas, porém `pelo_par` só é preenchido com `confirmados`. Além disso, uma falha na releitura posterior ao commit omite o próprio item já gravado. `app/chamados/services/validacao.py:694-698,1373-1397`. RED faltante: variantes de V5 Central com par e com falha na releitura pós-commit, exigindo a contagem das gravações reais. `app/chamados/tests/test_resolver_validacao_lote.py:213,369`.
+2. **Recarga.** Worker anterior consulta ausência de cobrança e demora no envio. Durante a drenagem, worker novo reserva a mesma pessoa e envia. RED faltante: C5 cruzando as duas versões pelas portas individual e massa. `bin/deploy.sh:302-305,330-338`; `app/chamados/tests/test_resolver_cobrar_massa.py:287`. A versão anterior efetivamente presente no pouso [nao verificado].
+3. **Cobrança parcial.** Confirmar três destinatários, gravar o primeiro e falhar na reserva do segundo. A exceção ocorre antes do push, mas a trilha acrescenta um incerto. `app/chamados/views_cobrar.py:107-109,219`. RED faltante: combinar C6 com C7, exigindo um enviado, zero incertos e uma interrupção. `app/chamados/tests/test_resolver_cobrar_massa.py:323,346`.
+
+Os três enquadram-se no PRINCIPIO, pela entrega obrigatória da trilha fiel, pela cobrança única ou pela dúvida expressa. `CLAUDE.md:166-171`.
+
+### Prévia, trilha e Central
+
+- Validação da Resolver assina usuário, schema, disputa, chamado, colaborador, data, instante e identidade do texto. A lista assina também a seleção expandida do par. `app/chamados/views_resolver.py:262-293`; `app/chamados/services/validacao.py:1216`; `app/chamados/services/acoes_chamado.py:40-45`.
+- Envelope de validação de ontem ainda passa se a identidade e as guardas permanecerem válidas. O recorte da validação é transportado, sem reconferência dos filtros. A Central conserva suas referências legadas. `app/chamados/views_resolver.py:307-325`; `app/chamados/views_cobrar.py:502-503`.
+- Cobrança rejeita confirmação de ontem, outro usuário, outro schema ou outra tela. `app/chamados/views_cobrar.py:166-170`.
+- A exceção original sobe mesmo se o registro da interrupção falhar. A trilha bem-sucedida sai uma vez por interrupção tratada, com as lacunas dos bloqueios acima. `app/chamados/services/validacao.py:1257-1265`; `app/chamados/views_cobrar.py:488-504`.
+- A Central mantém o formato normal das respostas. O registro coletivo da validação ficou estrito e detalhado, conforme B5. O POST legado e o contador de chamados permanecem disponíveis. `app/chamados/views_cobrar.py:159-180,200-230,480-505`.
+- Equivalência de destinatários nas três prévias exigidas é coberta por C3. Igualdade integral do JSON permanece [nao verificado]. `app/chamados/tests/test_resolver_cobrar_massa.py:172-190`.
+
+### Encerrar e demais consumidores
+
+- Encerrar conserva a transação, a trava inicial do colaborador, a releitura, a eleição e as frases. Sem origem Resolver, usa `nullcontext` e segue diretamente para `admin_encerra`, sem consulta adicional de conferência. `app/chamados/views_disputa_admin.py:51-97`; `app/chamados/services/acoes_disputa.py:277-311`.
+- Lote legado e IA continuam usando o executor sem confirmação ou trilha parcial nova. Cobrar um continua usando a reserva comum. `app/chamados/views_cobrar.py:143,364`; `app/core/views_ia.py:186`.
+- Os outros três consumidores de `descarimbar_em_lote` conservam os campos e o retorno do update. O dono único do aviso é coerente com a identidade do modelo. `app/chamados/models.py:1790,4125-4133,4408-4413`; `app/chamados/services/disputa_emissao.py:1892`; `app/chamados/services/validacao.py:488`.
+- A chave `encerrada_quando` tem produtor e consumidor correspondentes. `app/chamados/services/resolver_caso.py:377`; `app/templates/chamados/partials/_resolver_pessoa.html:196`.
+
+### Testes [nao verificado]
+
+- V1 direto, âncora, transferência, crédito no destino, vencimento, isolamento e interrupção da cobrança têm asserções pertinentes aos respectivos defeitos. `app/chamados/tests/test_resolver_validacao_lote.py:87,117`; `app/chamados/tests/test_resolver_cobrar_massa.py:77,154,323,428`; `app/tenants/test_isolamento.py:45`.
+- V2 data, V4 par e V5 Resolver, contra o produto antigo integral, podem cair antes da causa específica pela ausência do protocolo `previa_validacao`. Os mutantes individuais isolam essas causas. `app/chamados/tests/test_resolver_validacao_lote.py:66-74,103,213,369`. Motivo efetivo das quedas em r_v11 [nao verificado].
+- M21 foi fortalecido. M26 exige multiplicidade, mas o conjunto de donos do código anterior já eliminava duplicatas quando ambos coincidiam. `app/chamados/tests/test_resolver_mais_portas.py:238-249,305-321`.
+- O selo C7 ampliou somente os dois adaptadores autorizados. Os dublês e o cadastro de `TipoAusencia` ajustam a preparação dos testes. X99 recompõe o contador declarado. `app/chamados/tests/test_c7_tela_admin_encerra.py:802`; `app/chamados/tests/test_saida_noturna_c45_sem_banco.py:349,378`; `app/folha/tests/test_os6_botao_do_dia_c2.py:183`; `app/chamados/tests/test_avisos_resolver.py:377`; `app/chamados/views_cobrar.py:200`.
+
+### Fila — 5
+
+- **F4/avisos:** atualização redundante após validação devolvida. `app/chamados/services/validacao.py:180,314`.
+- **Chamados/UI:** Central conserva confirmação vazia e concorrência das prévias. Resolver já impede a confirmação com zero destinatários. `app/templates/chamados/painel_gestao.html:65-88`; `app/templates/chamados/partials/_js_resolver.html:699`.
+- **Chamados:** diferença entre dia da reserva e dia da nota na virada da meia-noite. `app/chamados/tests/test_resolver_cobrar_massa.py:378`; `app/chamados/services/painel.py:356`.
+- **Chamados/Comunicados:** texto do push pode mudar pelo console entre apresentação e envio. Condição anterior à volta, comum às duas telas. `app/comunicados/views.py:207-220`; `app/chamados/views_cobrar.py:109`; `app/templates/chamados/resolver.html:77-78`.
+- **Sessão:** permanece a ressalva de escopo sobre o smoke vizinho e sua exceção transacional. `app/core/tests/test_smoke_resolver_portas.py:184-187`.
+
+**Limite:** identidade Git da cópia, execução dos testes e ocorrência em produção [nao verificado]. [nao verificado]
+
+## 28/12 06:25 · sessao 2354a6c94168 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
+
+RESUMO: bloqueia 4 | fila 3 | commit b6d7926c52ccf3c32fb01cf06ebad42172f60f66 | proximo: volta 2 | onde: app/chamados/views_resolver.py:537
+
+**Bloqueios — CLAUDE.md:165-172**
+
+1. **Envelope reutilizável entre contas e tenants.** A conta A abre a gaveta, guarda o envelope e a conta B, com acesso à Resolver, repete o POST. A assinatura contém apenas colaborador, chamado e chave do caso. Entre tenants com IDs coincidentes, pode carimbar a conversa de outra pessoa. Também aceita envelope antigo depois de encerrado o chamado. `app/chamados/views_resolver.py:523,537-551`, `app/config/settings/saas.py:34-38`. RED que falharia: ampliar R3 para outra conta e reproduzir o isolamento de schema de `app/tenants/test_isolamento.py:45`.
+
+2. **Telefone fora da autorização de cadastro.** Conta staff com apenas `ver_saude_sistema` abre diretamente a gaveta de pessoa sem chamados e recebe seu telefone. A consulta exige somente o acesso à Resolver e o PK da pessoa. O cadastro exige `ver_cadastro`. `app/chamados/views_resolver.py:459-460,521`, `app/templates/chamados/partials/_resolver_pessoa.html:18-21`, `app/colaboradores/views.py:569-577`. RED que falharia: R5 com essa conta e pessoa sem casos, exigindo ausência do telefone (`app/chamados/tests/test_resolver_conversa.py:120`).
+
+3. **Leitura sem exibição.** Clicar em Ver a conversa, concluir o POST e perder sua resposta antes de chegar ao navegador deixa mensagens carimbadas e o destaque da Central removido, embora a conversa integral nunca tenha aparecido. R9 cobre falha de renderização no servidor, anterior ao commit. `app/chamados/views_resolver.py:546-551`, `app/templates/chamados/partials/_js_resolver.html:528,656-657`, `app/chamados/services/painel.py:364-370`. RED que falharia: R9 com perda da resposta após commit, exigindo preservação dos não lidos (`app/chamados/tests/test_resolver_conversa.py:148`).
+
+4. **Trilha administrativa pode registrar estado posterior falso.** No fio legado, A começa Só responder em chamado aberto. B encerra o chamado enquanto A está entre a consulta e a gravação da nota. A grava a mensagem e registra `aberto` antes e depois, embora o banco esteja resolvido. A releitura ocorre somente na Resolver ou na recusa. `app/chamados/services/fio.py:1267-1281,1316-1348`. RED que falharia: ampliar R7 com dois POSTs intercalados e confrontar `valor_depois` com o estado persistido (`app/chamados/tests/test_resolver_conversa.py:167`).
+
+**Conferência dos demais pontos**
+
+- **Quem lê:** o filtro por IDs materializados, chamado e autor colaborador preserva as mensagens concorrentes posteriores à seleção. GET, navegação entre casos e releitura da gaveta não chamam o carimbo novo. `app/chamados/services/resolver_caso.py:305-310`, `app/chamados/services/nota.py:126-133`, `app/chamados/views_resolver.py:452-534`.
+- **Quem pode:** perda da permissão Resolver impede novo POST. Área restringe decisão, enquanto a visualização é permitida ao gestor. Posto e praça funcionam como filtros da gaveta. O envelope não reconfere esse recorte vivo. `app/chamados/views_resolver.py:45-48,537-545`, `app/chamados/utils.py:68-73`, `app/chamados/services/resolver.py:289-308`.
+- **Central:** preserva a nota na recusa de encerramento por `ValueError` ou `UniversoMudouSobATrava`. Falha estrita da nova trilha desfaz nota e transição. O push ocorre após o atomic. `app/chamados/services/fio.py:1316-1351`.
+- **Resolver:** ações reconhecidas continuam nos seus caminhos anteriores, sob atomic externo, inclusive quando recebem conteúdo. A limpeza de fotos conserva o `ExitStack` e o cancelamento após commit. `app/chamados/services/fio.py:996-1263`, `app/chamados/views_resolver.py:589-612`.
+- **Trilha:** a recusa inicial por área registra quantidade zero. O leitor humano reconhece `responder_admin`; o canal textual continua filtrando `responder`, e o vigia de estado continua filtrando `estado_chamado`. `app/chamados/services/fio.py:1312-1315`, `app/core/atos_de_gestao.py:354-357`, `app/chamados/canal.py:19-35`, `app/chamados/services/vigia_loop.py:28-32`. Demais efeitos na IA [nao verificado].
+- **Tabela pronta:** NOTA nasce dentro da transação do efeito. Repetição da leitura sem novos carimbos não emite outro aviso. A reconciliação alcança a pessoa e o chamado. `app/chamados/views_resolver.py:546-551`, `app/chamados/services/fio.py:1283-1288`, `app/chamados/services/resolver_lavrado.py:34-52`.
+- **Tela:** conteúdo usa escape do template e a inserção da conversa verifica o ID do chamado. A releitura imediatamente posterior preserva a conversa no mesmo caso. `app/templates/chamados/partials/_resolver_pessoa.html:3-6`, `app/templates/chamados/partials/_js_resolver.html:468-501`. Celular e navegador real [nao verificado].
+- **Custo:** telefone e assinatura não acrescentam consultas próprias ao GET. Conversa integral materializa todas as notas e atualiza os IDs selecionados. A leitura em lote do x_8 mantém o predicado de existência de pergunta materializada para o mesmo conjunto de destinos. `app/chamados/views_resolver.py:521-523`, `app/chamados/services/resolver_caso.py:305-310`, `app/chamados/services/fio.py:884-892`, `app/chamados/services/disputa_emissao.py:860-862`. Tempos e equivalência medida [nao verificado].
+- **Testes:** R1–R9 têm expectativas pertinentes. A mudança vizinha de Só responder decorre do aviso NOTA aprovado. Faltam os quatro casos dos bloqueios acima. `app/chamados/tests/test_resolver_conversa.py:48-213`, `app/chamados/tests/test_resolver_decide.py:217-222`, `app/docs/CORTES.md:2938`.
+
+**Fila — dono CENTRAL-DE-ACAO-LISTA-F5**
+
+1. Telefone não vazio com formato inválido produz `tel:` inválido; o campo aceita texto livre. `app/colaboradores/models.py:339`, `app/templates/chamados/partials/_resolver_pessoa.html:21`.
+2. Leitura da conversa em modo de marcação remove o checkbox da pessoa mesmo sem alterar a elegibilidade. `app/templates/chamados/partials/_js_resolver.html:440-442`.
+3. Releitura posterior por outro ato perde a conversa integral anteriormente aberta. `app/templates/chamados/partials/_js_resolver.html:468-501`.
+
+A cópia não contém metadados Git acessíveis. Identidade criptográfica da árvore, execução dos REDs, mutantes e prova r_v11 [nao verificado].
 
 ## 28/12 06:21 · sessao 18d75dfd8e6c · ESCOPO-POR-BASE · construtor · origem=Code
 
@@ -1242,113 +1430,4 @@ Compilação dos templates [nao verificado], pois o ambiente local não disponib
 
 LEI-AKITA: origem `app/folha/views_gestao.py:256`, testemunhas `app/ponto/janelas.py:66` e rotas existentes, REDs em `app/folha/tests/test_gestao_atalhos.py:36-196`, quem-mais-lê Folha, juízes novos 0, padrão Single Source of Truth.
 
-## 28/12 04:56 · sessao d7a890ab284f · - · - · origem=Ronald (tmux)
-
-- A tarefa usa `prazo_s=45` e trava exclusiva por esquema, com isolamento entre bancos. `app/chamados/reconciliador.py:1545-1576`, `app/config/crons.py:446`.
-- O preparo deve omitir `prazo_s` para evitar esperar os 2.700 segundos mesmo após drenar a fila. `app/chamados/reconciliador.py:1708-1728`.
-- O commit pode ser observado com `transaction.on_commit` registrado após o INSERT da batida. `criado_em` antecede o commit. `app/ponto/models.py:84`, `app/ponto/registro_batida.py:177-187`.
-- `recalculado_em` recebe o horário do início do lote. Conservar também a latência até a visibilidade da baixa. `app/chamados/reconciliador.py:1716,1824`, `app/ponto/portas/celula.py:1747-1748`.
-- O teste `SeloAppOffTest.test_RED_tres_portas_off_mesmo_percurso` confere resposta, sequência SQL, leitura adicional da chave, callbacks e mensal nas três portas. `app/ponto/tests/test_selo_chokepoint_escrita.py:587-631`. Comparação direta com o commit 3935de20b [nao verificado].
-
-## 28/12 04:55 · sessao 46dd7495da1b · - · - · origem=Ronald (tmux)
-
-- Identidade das perguntas por colaborador, dia, motivo, instância e episódio. Compare também resposta, estado, via de resolução e presença dos carimbos. Normalize o episódio por timestamp/tipo da batida para evitar dependência da sequência de PKs. `app/chamados/models.py:3033-3060,3173-3214,4310-4326`.
-- Identidade das decisões de HE por colaborador/dia, estado, minutos decididos, origem e condição de revogação. `app/ponto/models.py:1353-1409`.
-- Retorne somente os hashes das projeções ordenadas, incluindo os campos textuais no digest.
-- O carimbo `recalculado_em` representa o instante tomado pelo consumidor antes da lavra. A visibilidade pós-commit continua relevante como medida complementar. `app/chamados/reconciliador.py:1714-1718,1796-1824`.
-
-## 28/12 04:52 · sessao 8dcbc3e9c7d6 · BOTAO-PRESO-NO-ENVIANDO · leitura · origem=Code
-
-RESUMO: E | mesma classe: sim | sobra no ar: 3 | perguntas de lei: 0 | onde: CLAUDE.md:166-174
-
-1. **Mesma classe? Sim.** Perda da trava durante um POST por recriação do botão.
-
-   - x_3, bloqueio 2 — “recria o botão habilitado, enquanto o POST original continua”. `app/templates/holerite/_celula_parcial.html:8`
-   - x_4, bloqueio 3 — “criando botões habilitados e uma fila independente enquanto o POST anterior continua”. `app/templates/core/_drawer_generico.html:24-40`
-
-2. **Impacto.** Em 120 dias, 6 eventos de envio e 1 de disparo de job, segundo x_5. Podem corresponder ao mesmo envio. `app/holerite/servicos.py:134-141`, `app/holerite/views.py:671-678`
-
-   - Pessoas afetadas e minutos perdidos por competência [nao verificado].
-   - Impacto direto sobre o cálculo da folha: zero, pelo alcance da cura. `app/templates/holerite/_celula_lista.html:27-41`
-   - Enquadramento abaixo de dez colaboradores [nao verificado]. `CLAUDE.md:263-269`
-
-3. **R1 — Sim, quanto às regressões introduzidas pela fila.** Sem `hx-sync`, emissores distintos disparam pedidos independentes. Desaparece o descarte pela fila compartilhada. Permanece a corrida preexistente pela ordem das respostas. `app/templates/holerite/_drawer_celula.html:16`, `app/core/tests/vendor/htmx-1.9.10.min.js:1`
-
-4. **R2 — Sim.** A regra que devolve opacidade `.75` e cursor `progress` ao Ver mais independe da fila. `app/templates/holerite/_drawer_celula.html:65`, `app/templates/holerite/_celula_lista.html:160-163`
-
-5. **R3 — Os dois defeitos são preexistentes**, considerando a base fornecida em x_1. Identidade Git do commit de produção [nao verificado]. [nao verificado]
-
-   | Percurso | Produção, conforme x_1 | Cura reduzida |
-   |---|---|---|
-   | Filtro | GET → POST → GET substitui a lista → botão novo habilitado → segundo POST possível. | Mesmo percurso. O formulário conserva o indicador, mas o botão novo está habilitado e mostra repouso. |
-   | Reabertura | POST → fechar → reabrir por `fetch` → formulário novo → segundo POST possível. | Mesmo percurso. O indicador pertence ao formulário antigo. |
-
-   Evidências: `app/templates/core/_filtro_universal.html:20-24`, `app/templates/holerite/_celula_parcial.html:8`, `app/templates/core/_drawer_generico.html:13-40,87-94`, `app/templates/holerite/_drawer_celula.html:61-65`.
-
-   Nos estados descritos, a redução não agrava os dois defeitos. A proteção perdida continua sendo a do elemento recriado. Demais estados e execução independente [nao verificado].
-
-6. **R4 — Proteção no servidor.**
-
-   - **Validar e enviar:** exclui holerites já avisados. `app/holerite/servicos.py:92-93,144-157`
-   - **Reenviar:** exclui os já lidos e os avisados nas últimas 24 horas. `app/holerite/servicos.py:17,103-108`
-   - **Sem proteção:** dois pedidos concorrentes podem carregar o mesmo estado anterior ao carimbo. O push precede a atualização de `avisado_em`. O caminho por job também admite disparos concorrentes. `app/holerite/servicos.py:109-115`, `app/holerite/views.py:553-584,635-649`
-
-   Duplicidade efetiva em produção [nao verificado].
-
-7. **R5 — Bloqueiam a cura reduzida.** A distinção legal é explícita.
-
-   - Bloqueio — “Bloqueiam a regressao criada pela volta, o bug provado no caminho da fatia”. `CLAUDE.md:167-168`
-   - Saldo — “Reproducao so em memoria, com ausencia de produtor nas portas de producao pertinentes demonstrada, segue o destino do saldo”. `CLAUDE.md:170`
-   - Persistindo dúvida — “Duvida bloqueia”. `CLAUDE.md:171`
-
-   Os dois percursos têm produtores nas próprias portas dos botões curados e contrariam a trava exigida pela L5. A ausência de duplicidade medida não demonstra ausência desses produtores. `app/docs/LEIS-UI.md:56-60`, `app/holerite/views.py:605-619,734-747`
-
-8. **DECIDIDO PELA LEI PRINCIPIO + ENTRADA-DE-OBRA (5): E — ENCERRAR | contestavel.** O teto gasto permite redução somente se satisfeitos os bloqueios vigentes. `CLAUDE.md:277-281`
-
-   **Registro de saldo proposto:** BOTAO-PRESO-NO-ENVIANDO — encerrada sem pouso, cópia a guardar. Permanecem o defeito original nos dois botões e os dois percursos de perda da trava. Pendência estrutural de envio concorrente registrada para futura entrada, conforme `CLAUDE.md:283-284` e `app/holerite/servicos.py:92-115`.
-
-## 28/12 04:49 · sessao da84d2271e90 · BOTAO-PRESO-NO-ENVIANDO · verificador · origem=Code
-
-RESUMO: bloqueia 3 | fila 2 | commit 59c21acf111400f44094725402763471e8eb0871 | proximo: devolver ao construtor | onde: app/templates/holerite/_drawer_celula.html:16
-
-**Os dois bloqueios anteriores fecharam.**
-
-- O Ver mais recuperou opacidade `.75` e cursor `progress` durante o GET. `app/templates/holerite/_drawer_celula.html:65`.
-- Filtro e envio deixaram de correr simultaneamente na mesma gaveta. `app/templates/holerite/_drawer_celula.html:16`.
-
-**Bloqueios desta leitura**
-
-1. **Envio clicado desaparece silenciosamente.** Regressão criada pela volta, sujeita ao `CLAUDE.md:166-171`.
-   - Mudar a praça, clicar em Validar e enviar durante o GET e receber o filtro 200. O botão antigo desaparece, nenhum POST sai e o novo botão aparece em repouso. Vale para Reenviar. `app/templates/holerite/_celula_parcial.html:8`, `app/core/tests/vendor/htmx-1.9.10.min.js:1`.
-   - Se houver outra mudança de filtro antes da resposta, `queue last` também elimina o envio pendente. Antes, o POST era efetivamente disparado. `app/templates/holerite/_drawer_celula.html:16`, `app/core/tests/vendor/htmx-1.9.10.min.js:1`.
-   - RED necessário no caso `a`, exigindo que o primeiro clique tenha desfecho perceptível. O teste atual aceita expressamente zero POSTs e precisa clicar novamente. `app/core/tests/test_smoke_holerite_botao_envio.py:69-83`.
-
-2. **Filtro visível diverge permanentemente da lista.** Regressão com risco de ação sobre público diferente daquele apresentado. `CLAUDE.md:166-171`.
-   - Mudar a praça, reter o GET, mudar a faixa de nomes e clicar em Todos. A fila conserva apenas Todos. A primeira resposta substitui essa pílula por OOB, descartando também seu pedido. A faixa permanece alterada enquanto a lista e os contadores refletem o primeiro GET. `app/templates/core/_filtro_campos.html:59-80`, `app/templates/core/_filtro_estados.html:14-23`, `app/templates/holerite/_celula_parcial.html:8-10`, `app/core/tests/vendor/htmx-1.9.10.min.js:1`.
-   - O próximo envio lê os campos atuais e pode alcançar pessoas diferentes das exibidas. Antes, os emissores distintos disparavam seus GETs, sujeitos à corrida de respostas. `app/templates/holerite/_celula_lista.html:30-39`, `app/holerite/views.py:560-581`.
-   - RED necessário no percurso de concorrência, conferindo campos, lista, contador e parâmetros do POST após os três gestos. `app/core/tests/test_smoke_holerite_botao_envio.py:46-84`.
-
-3. **Fechar e reabrir a mesma célula contorna a trava.** Bug preexistente no caminho da fatia. `CLAUDE.md:166-171`.
-   - Iniciar envio, fechar pelo X, reabrir o quadrinho antes da resposta e clicar novamente. A abertura usa `fetch` e substitui o conteúdo, criando botões habilitados e uma fila independente enquanto o POST anterior continua. `app/templates/core/_drawer_generico.html:13-38`, `app/templates/core/_drawer_generico.html:87-94`, `app/templates/holerite/_quadrinho_celula.html:17`.
-   - RED necessário após `pendente('POST', 1)`, fechando, reabrindo e repetindo o clique. Duplicidade efetiva em produção [nao verificado]. `app/core/tests/test_smoke_holerite_botao_envio.py:73-74`.
-
-**Alcance e funcionamento da fila**
-
-- Todos os pedidos HTMX internos herdam a fila, incluindo filtro, links superiores, pílulas, Ver mais e ambos os envios. O alvo próprio do filtro não interfere na herança. `app/templates/holerite/_drawer_celula.html:16-53`, `app/templates/core/_filtro_universal.html:20-24`, `app/templates/holerite/_celula_lista.html:27-39`, `app/templates/holerite/_celula_lista.html:160-163`, `app/core/tests/vendor/htmx-1.9.10.min.js:1`.
-- Ficam fora a abertura externa por `fetch`, a navegação para PDFs e a tela de progresso com polling próprio. `app/templates/core/_drawer_generico.html:25-38`, `app/templates/core/_btn_pdf.html:34-45`, `app/templates/holerite/_envio_progresso.html:11-13`.
-- No 200 com troca inteira, `Ne()` limpa os dados internos da gaveta antiga, inclusive a fila. A nova nasce limpa. No caso `c`, o segundo envio desaparece e a pessoa recebe somente o resultado do primeiro. `app/core/tests/vendor/htmx-1.9.10.min.js:1`, `app/core/tests/test_smoke_holerite_botao_envio.py:73-77`.
-- Esperar mais de 30 segundos é aceitável pela L5 enquanto o envio permanece travado e identificado. O filtro enfileirado fica sem feedback próprio. Acima do corte de 50, há caminho por job. O timeout padrão é zero. Duração efetiva em produção [nao verificado]. `app/docs/LEIS-UI.md:56-60`, `app/holerite/views.py:600-649`, `app/core/tests/vendor/htmx-1.9.10.min.js:1`.
-
-**Testes** [nao verificado]
-
-- O percurso original permanece inteiro, nas duas cascas. Cairia na base pelo rótulo preso após 500 ou queda de rede. Os casos `a/b/c` detectam ausência de serialização e `d` detecta a regressão visual da volta anterior. `app/core/tests/test_smoke_holerite_botao_envio.py:56-103`, `app/core/tests/test_smoke_holerite_botao_envio.py:133-188`.
-- Os casos `a/c` consolidam o descarte silencioso como comportamento esperado, deixando passar o bloqueio 1. `app/core/tests/test_smoke_holerite_botao_envio.py:75-83`, `app/core/tests/test_smoke_holerite_botao_envio.py:171-178`.
-
-**Fila**
-
-- Holerite/serviços — concorrência entre abas ou sessões distintas sobre os mesmos holerites. `app/holerite/servicos.py:92-115`.
-- Testes Holerite — conferir repouso após POST 204, timeout, cancelamento e ausência de classe residual. `app/core/tests/test_smoke_holerite_botao_envio.py:83`, `app/core/tests/test_smoke_holerite_botao_envio.py:183-188`.
-
-Identidade Git da cópia, execução dos REDs e resultado independente de r_3 [nao verificado].
-
-_7873 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7877 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
