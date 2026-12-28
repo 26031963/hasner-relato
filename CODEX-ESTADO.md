@@ -1,7 +1,184 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 22:29** · publicado em **27/12/2026 22:31** (UTC-3)
+> Ultima resposta processada: **27/12/2026 22:34** · publicado em **27/12/2026 22:36** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 22:34 · sessao f5364b46f8f6 · TXT-RESCISAO-DOMINIO · leitura · origem=Code
+
+RESUMO: achado | bloqueios confirmados 3 de 4 | perguntas de lei 1 | produto 7, testes 3 | proximo: construir volta 1 | onde: app/folha/management/commands/regerar_txt_dominio.py:92
+
+## 1. Os quatro bloqueios
+
+### B1 — Lista mensal diferente do arquivo. CONFIRMADO.
+
+A sequência é possível pelas portas existentes:
+
+1. O comando trava a empresa. `app/folha/management/commands/regerar_txt_dominio.py:65-70`
+2. O classificador consulta os fechamentos e guarda o código Domínio 127 no item. `app/folha/export.py:922-928,978`
+3. A edição do cadastro pode trocar o código para 456, travando o colaborador. `app/colaboradores/views.py:1575-1584`, `app/colaboradores/services/colaborador.py:72-91,152-162`
+4. O montador consulta novamente os fechamentos, lê 456 e emite a linha. `app/folha/export.py:844-857`
+5. O escritor guarda 127 na lista e 456 no arquivo. `app/folha/management/commands/regerar_txt_dominio.py:131-133`, `app/folha/models.py:224-240`
+
+Isso viola a obrigação de guardar o código e a empresa usados na emissão. `app/docs/CORTES.md:2216`
+
+**Cura na origem:** materializar uma única leitura dos fechamentos com seus colaboradores e entregar os mesmos objetos ao classificador e ao montador. Preservar a ordenação e os filtros existentes. `app/folha/export.py:844-857,922-928`, `app/ponto/models.py:489`
+
+Quem mais faz essas leituras:
+
+| Chamador | Situação | Onde |
+|---|---|---|
+| Tela mensal | Já compartilha os objetos | `app/folha/views.py:258-269,311,365` |
+| Comando | Duas leituras | `app/folha/management/commands/regerar_txt_dominio.py:92-93` |
+| PDF de validação | Duas leituras | `app/folha/validacao_pdf.py:65-73` |
+| Vigia do TXT | Duas leituras | `app/folha/services/vigia_txt.py:231-232` |
+| Simulação pelo gravado | Duas leituras e outra para os retidos | `app/folha/management/commands/simular_folha.py:64-88,120-134,153` |
+| Montagem sem argumentos | Duas leituras internamente | `app/folha/export.py:842-851` |
+
+A prévia mensal atual consulta o classificador, mas constrói um informativo de dias e motivos. A gaveta de rescisão atual ainda apresenta a posição do espelho. `app/folha/previa.py:45-105`, `app/folha/views_rescisao.py:53-58`
+
+A simulação pelo lido e o comando de materialização do passivo já fornecem os fechamentos em mãos. `app/folha/management/commands/simular_folha.py:129-134`, `app/chamados/management/commands/materializar_passivo_validado.py:291-293`
+
+### B2 — Lista posterior transforma incerteza em ausência. CONFIRMADO.
+
+- Uma pessoa pode participar do mensal sem produzir linha. `app/folha/tests/test_lista_do_mensal.py:31,119-133`
+- Depois do desligamento, o classificador a exclui. Os bytes podem permanecer idênticos. `app/folha/export.py:1004-1009`
+- O comando completa o registro legado com a seleção atual e a origem `comando`. `app/folha/management/commands/regerar_txt_dominio.py:122-125`, `app/folha/models.py:233-245`
+- `_mensais` olha a existência da lista e da pessoa, ignorando a origem. A falsa ausência elimina a exigência de confirmação. `app/folha/services/rescisao_veredito.py:34-38,85-99`
+
+O contrato x₂, seção **O que barra**, responde expressamente ao caso da pessoa desligada entre as duas gerações. A incerteza do arquivo antigo permanece, conforme `app/docs/CORTES.md:2216`.
+
+| Origem da lista | Pessoa presente | Pessoa ausente |
+|---|---|---|
+| `geracao` | Participação registrada | Ausência comprovada |
+| `comando` posterior | Participação reconhecida pelo contrato | Desconhecido |
+| Sem lista | Desconhecido | Desconhecido |
+
+Fontes da distinção: `app/folha/models.py:134-141,228-245`, `app/docs/CORTES.md:2216`, contrato x₂ fornecido.
+
+O único leitor funcional encontrado da tabela nova é `_mensais`. O comando consulta o carimbo para decidir se completa a lista. `app/folha/services/rescisao_veredito.py:25-38`, `app/folha/management/commands/regerar_txt_dominio.py:123`
+
+### B3 — HE autorizada desaparece do informativo. CONFIRMADO.
+
+1. A porta grava a autorização e agenda o recálculo após o ato. `app/ponto/portas/he.py:232-250`
+2. A autorização pode permanecer gravada enquanto o recálculo está pendente ou falhou. `app/ponto/services/fechamento.py:2408-2430`
+3. O comando de lavratura, na exportada, chama `retratar_exportada`. `app/ponto/management/commands/lavrar_dias_pagos.py:117-128`
+4. O retrato atualiza os minutos da grade, a origem e `lavrado_em`, preservando as rubricas diárias de dinheiro. `app/ponto/services/dia_pago.py:551-557,604-611`
+5. `_he_de_fora` considera suficiente o carimbo posterior à autorização. `app/folha/services/rescisao_txt.py:33-40`
+
+**A prova monetária** está nas rubricas do `DiaPago` da versão motor, do colaborador e do dia correspondente:
+
+- HE50 e HE100, lidas por `rubricas_do_dia`, sem somar novamente os subconjuntos noturno e feriado. `app/ponto/services/dia_pago.py:917-940,994-1021`
+- Folga trabalhada, quando for essa a rubrica que contém a hora autorizada. `app/ponto/services/dia_pago.py:951-961`, `app/folha/export.py:457-463`
+
+O carimbo também é atualizado pela apuração isolada de furo. Acrescentar somente um teste de `evento_origem` seria insuficiente. `app/ponto/services/dia_pago.py:738-750`
+
+A quantidade lavrada precisa sustentar a incorporação da HE. Uma HE anterior de outra origem, mesmo com minutos suficientes, não prova por si só a incorporação dessa autorização. O modelo guarda totais diários e a decisão guarda a fotografia dos minutos autorizados. Lastro individual ligando aqueles minutos à lavratura [nao verificado]. `app/ponto/models.py:333-385,1355-1368`
+
+Quando a incorporação estiver incerta, conservar a informação dos minutos excluídos. A autoridade do dinheiro continua sendo a lavratura. `app/docs/LEIS.md:115`, `app/docs/CORTES.md:2214`
+
+### B4 — Dois desligamentos na mesma competência. RISCO CONFIRMADO EM MEMÓRIA.
+
+A leitura integral do contrato x₂, dos cortes e das leis dá estas respostas:
+
+- Uma montagem e uma fonte para os números. `app/docs/LEIS.md:60,115`
+- Identidade da pessoa pelo cadastro. `app/docs/LEIS.md:109`, `app/docs/CORTES.md:2216`
+- Vigência por pessoa e desligamento, correção com motivo escrito. `app/docs/CORTES.md:2214-2215`
+
+Sequência:
+
+1. Desligar grava a data da saída. `app/colaboradores/services/desligamento.py:230`
+2. Reativar volta a pessoa para ativa e limpa essa data. `app/colaboradores/services/desligamento.py:315-337`
+3. Desligar novamente aceita outra data. `app/colaboradores/services/desligamento.py:57-99`
+4. O veredito reconhece apenas o episódio da data atual. `app/folha/services/rescisao_veredito.py:72-76,109-118`
+5. A montagem volta ao início da competência e soma os dias inclusive. `app/folha/services/rescisao_txt.py:50,97`, `app/ponto/services/dia_pago.py:869-874`
+
+**O mensal:** a pessoa reativada pode voltar à seleção normal, pois o veto de rescisão olha a data de demissão atual. O classificador não consulta a tabela de rescisões. O contrato manda preservar esse comportamento. `app/folha/export.py:57-63,1004-1009`
+
+**Aplicação do princípio 7b:** esta cópia possui os modelos e a leitura individual, mas ainda não possui escritor de arquivo de rescisão. As rotas existentes geram o PDF do espelho. O único produtor encontrado dos registros de rescisão é a preparação dos testes. `app/folha/models.py:261-289`, `app/folha/urls.py:13-19`, `app/folha/views_rescisao.py:90-104`, `app/folha/tests/test_rescisao_veredito.py:39-44`
+
+B4 perde a condição de bloqueio por reprodução com produtor existente. B2 e B3 têm produtores reais dos estados que provocam os defeitos e contrariam entregas expressas do contrato. Nenhuma emissão indevida de rescisão em produção foi demonstrada. `CLAUDE.md:166-173`
+
+### Pergunta de lei única
+
+Para uma pessoa, na mesma competência, dois desligamentos em datas diferentes podem admitir duas rescisões vigentes. Em uma janela com corte fixo há de 28 a 31 datas distintas, e o banco limita a vigência por pessoa e data da saída. Frequência real [nao verificado]. `app/ponto/janelas.py:23-47`, `app/folha/models.py:286-289`
+
+Exemplo com 60 minutos já incluídos na primeira rescisão e 30 minutos adicionais antes da segunda: o desenho atual permite emitir 60 e depois 90, totalizando 150 minutos em arquivos referentes a 90 minutos lavrados. `app/folha/services/rescisao_txt.py:50,97`, `app/ponto/services/dia_pago.py:869-874`
+
+- **A. Recusar nova rescisão de outro episódio na mesma competência**, informando o arquivo anterior. Custo potencial de 30 minutos a acertar pelo DP.
+- **B. Permitir uma segunda rescisão com recorte exclusivo após a primeira saída.** Custo de tratar os intervalos, alterações de datas e vigências, exigindo regra adicional aprovada.
+
+A opção A é a guarda mais restritiva que pode ser construída para impedir os 60 minutos duplicados. A decisão definitiva sobre o tratamento desses episódios permanece [nao verificado]. `CLAUDE.md:166-173`, `app/docs/CORTES.md:2214`
+
+## 2. Fila
+
+- **NOVO_ em disco.** Confirmado. O comando grava o arquivo antes da operação transacional da lista. O rollback do banco não desfaz essa escrita. Fila do comando mensal, cujo arquivo também serve à conferência em leitura. Consequência operacional em produção [nao verificado]. `app/folha/management/commands/regerar_txt_dominio.py:108-136`
+- **Rubrica fora do catálogo homologado.** Fila da homologação da Folha, a conferir antes da emissão efetiva da rescisão. O mensal tem o crivo, enquanto a rescisão passa diretamente pela montagem e pela validação de layout. Exigência específica e ocorrência real na rescisão [nao verificado]. `app/folha/export.py:1123-1129,1185-1210`, `app/folha/services/rescisao_txt.py:115-125`
+
+## 3. PEDIDO DA CONSTRUÇÃO
+
+PAPEL: construir  
+OBRA: TXT-RESCISAO-DOMINIO — fatia 1, volta 1 de 2  
+APETITE: produto 7 arquivos, testes 3 arquivos, exclusivamente o recorte abaixo.   [nao verificado]
+BASE: @H@  
+COPIA: @W@ (HEAD = BASE, limpa)
+
+CASO-DE-ORIGEM: fotografia divergente no mensal, falso conhecimento retroativo, HE autorizada ainda sem dinheiro incorporado e proteção provisória contra segunda rescisão sobreposta. `app/folha/management/commands/regerar_txt_dominio.py:92-125`, `app/folha/services/rescisao_txt.py:33-40`, `app/folha/services/rescisao_veredito.py:72-99`
+
+ARQUIVOS:
+
+- `app/folha/export.py:807` — compartilhar a leitura dos fechamentos.
+- `app/folha/management/commands/regerar_txt_dominio.py:92` — usar essa leitura.
+- `app/folha/validacao_pdf.py:65` — usar essa leitura.
+- `app/folha/services/vigia_txt.py:231` — usar essa leitura.
+- `app/folha/management/commands/simular_folha.py:120` — compartilhar a leitura no ramo gravado, inclusive com os retidos.
+- `app/folha/services/rescisao_veredito.py:34` — preservar a incerteza e recusar provisoriamente outro episódio sobreposto.
+- `app/folha/services/rescisao_txt.py:33` — conferir a incorporação monetária da HE.
+- `app/folha/tests/test_lista_do_mensal.py:153,231,251`.
+- `app/folha/tests/test_rescisao_veredito.py:61,125`.
+- `app/folha/tests/test_rescisao_txt.py:323`.
+
+leitores:
+
+- Tela mensal — `app/folha/views.py:268,311`.
+- Comando, PDF, vigia e simulador — `app/folha/management/commands/regerar_txt_dominio.py:92`, `app/folha/validacao_pdf.py:65`, `app/folha/services/vigia_txt.py:231`, `app/folha/management/commands/simular_folha.py:133`.
+- Veredito mensal por pessoa — `app/folha/services/rescisao_veredito.py:25-38`.
+- Dinheiro diário — `app/ponto/services/dia_pago.py:917,994`.
+
+escritores:
+
+- Mensal e participantes — `app/folha/models.py:214-245`.
+- Cadastro — `app/colaboradores/services/colaborador.py:152-162`.
+- Decisão de HE — `app/ponto/portas/he.py:232-250`.
+- Lavratura monetária e retrato — `app/ponto/services/dia_pago.py:147,478`.
+- Futuro escritor de rescisão — previsto em `app/folha/models.py:261-289`.
+
+decisoes:
+
+- Preservar a fotografia originais de código, empresa e pessoa, inclusive participantes sem linha. `app/docs/CORTES.md:2216`.
+- Ausência histórica incerta exige confirmação e motivo. `app/folha/services/rescisao_veredito.py:90-99`, contrato x₂.
+- Conservar a HE autorizada sem incorporação comprovada. `app/docs/LEIS.md:115`, `app/docs/CORTES.md:2214`.
+- Guarda provisória do B4 por pessoa, mês e ano, entre empresas, sem retirar a segunda via nem a correção do mesmo episódio. `app/folha/services/rescisao_veredito.py:72-76,109-114`.
+- Preservar o campo E1 na cópia indicada e sua precedência. `app/folha/services/rescisao_veredito.py:66-70,149`.
+
+RED:
+
+1. **B1.** Regra escrita: lista e linha têm o cadastro da mesma leitura. Alterar código 127 para 456 entre classificação e montagem, pelo caminho do comando. Conferir linha literal, hash e participante. Repetir a prova nos leitores afetados. Defeito a plantar: `linhas, _ = montar_linhas_export(e, MES, ANO, itens=itens)` com releitura do gravado. `app/folha/management/commands/regerar_txt_dominio.py:93`, `app/folha/tests/test_lista_do_mensal.py:231-285`.
+
+2. **B2.** Regra escrita: completar lista retrospectiva não comprova a ausência. Gerar mensal legado com participante sem linha, desligá-lo, completar pelo comando idêntico, exigir confirmação e motivo. Provar também ausência com origem `geracao` e presença com origem `comando`. Defeito a plantar: `'ausente' if not a.participou else` ignorando a origem. `app/folha/services/rescisao_veredito.py:36`, `app/folha/tests/test_lista_do_mensal.py:153`, `app/folha/tests/test_rescisao_veredito.py:61`.
+
+3. **B3.** Regra escrita: autorização permanece no informativo até haver incorporação monetária demonstrada. Caso de 30 minutos, com outra rubrica emitível, autorização, retrato apenas da grade, HE preexistente e posterior lavratura monetária efetiva. Após mudar somente a grade, trocar a expectativa `{}` pela permanência dos 30 minutos, pois nenhuma rubrica da HE mudou. Defeito a plantar: `if linha is None or decisao.atualizada_em > linha.lavrado_em:`. `app/folha/services/rescisao_txt.py:35`, `app/folha/tests/test_rescisao_txt.py:323-347`.
+
+4. **B4.** Regra provisória restritiva antes do escritor: uma primeira vigência sobreposta impede nova emissão de outro episódio. Criar o histórico inicial, exercer reativação e novo desligamento, conferir recusa explícita e preservação da correção do mesmo episódio. Provar também competência distinta. Defeito a plantar: `p.data_demissao == saida and p.substituido_por_id is None` como única pesquisa de vigência impeditiva. `app/folha/services/rescisao_veredito.py:75`, `app/folha/tests/test_rescisao_veredito.py:125`.
+
+GUARDA: mesmo mensal, mesmas linhas na mesma ordem, mesmos bytes CRLF com terminador final, mesmo SHA-256, mesma seleção, nome e carimbo de aprovação. Preservar o teste literal do mensal. `app/folha/export.py:556-584`, `app/folha/tests/test_lista_do_mensal.py:31,113-117,212-229`.
+
+perguntas de lei: 1 — disposição definitiva da segunda rescisão na mesma competência.
+
+PROIBIDO: motor_calculo_v2, qualquer escrita em competência exportada além da lista legada já aprovada, py_compile, criar __pycache__, except que engula erro, afrouxar ou pular teste, relógio solto, import novo dentro de função, rodar suite ou migrate, commit, incluir os dois itens da fila, alterar a regra do mensal. [nao verificado]
+
+ENTREGA: diff dos arquivos autorizados, REDs literais, defeitos plantados e restaurados, guarda mensal e censo dos chamadores. A decisão definitiva do B4 precede a abertura do escritor de rescisão. `CLAUDE.md:166-177`
+
+**Limite da conferência:** leitura estática. A cópia fornecida não contém metadados Git acessíveis para conferir HEAD ou árvore limpa. Hash do checkout, execução dos REDs, igualdade de bytes em produção e frequência dos quatro casos [nao verificado].
 
 ## 27/12 22:29 · sessao 182c192cde78 · CENTRAL-DE-ACAO-LISTA-F3 · leitura · origem=Code
 
@@ -1241,18 +1418,4 @@ PROVA DO FILTRO: perfis das contas da equipe ['admin_ti', 'dp', 'dp_rh', 'superv
 
 Quantidade de contas autorizadas a atribuir o perfil e execução independente da sonda [nao verificado]. Utilizada a saída raspada fornecida.
 
-## 27/12 21:52 · sessao 89e1f792eb1a · ESCOPO-POR-BASE · leitura · origem=Code
-
-RESUMO: vermelho | saída da sonda sem contagem [nao verificado] | proximo: obter saída completa da sonda | onde: bin/sonda_leitura.sh:221–240
-
-```text
-sonda_leitura: sonda.py [92e7f7338c44e5e6] no cpuset 4-7, lendo saas_hasner como leitor (LEITURA)
-```
-
-- **Quem pode atribuir:** superusuários e contas ativas com `rbac_gerir_usuarios`, semeada por padrão nos setores DP e TI. `app/colaboradores/mixins.py:320–325,357–367`
-- **Tela:** Gestão de Usuários, `/colaboradores/usuarios/`, seletor Perfil → Supervisor de Posto → OK. `app/colaboradores/urls.py:56–57`, `app/templates/colaboradores/gestao_usuarios.html:33–41`
-- **Permissões de escala:** nenhuma concedida automaticamente. A alteração grava o perfil e ativa `is_staff`. `app/core/credenciais.py:126–147`
-- **Perfil efetivo:** superusuário e competência de setor ativo têm precedência sobre o perfil pessoal. `app/colaboradores/mixins.py:145–172`
-- **Quantidade atual em produção e eventual erro da sonda:** [nao verificado].
-
-_7711 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7712 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
