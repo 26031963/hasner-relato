@@ -1,7 +1,23 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 03:27** · publicado em **28/12/2026 03:28** (UTC-3)
+> Ultima resposta processada: **28/12/2026 03:30** · publicado em **28/12/2026 03:31** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 03:30 · sessao 421805ca25d7 · BOTAO-PRESO-NO-ENVIANDO · construtor · origem=Code
+
+**Cura entregue na cópia.** O indicador dos dois botões agora é `#form-celula`. Somente o botão desabilitado troca de rótulo. (`app/templates/holerite/_celula_lista.html:31,39`, `_drawer_celula.html:60–62`)
+
+**Apetite respeitado:** 10/12 linhas de produto e 120/120 linhas de teste. [nao verificado]
+
+**RED-CERTO**
+
+- Smoke nas duas cascas, cobrindo HTTP 500, queda de rede, retentativa, sucesso, clique duplo, filtro e número prometido. (`app/core/tests/test_smoke_holerite_botao_envio.py:41–55,80–110`)
+- Mutante 1: restaurar `hx-indicator="this"` e os seletores originais deve reproduzir o rótulo preso após a falha.
+- Mutante 2: retirar `button:disabled` dos seletores deve trocar também o rótulo do botão vizinho.
+
+Sintaxe Python conferida. RED, mutantes, execução no navegador e suíte **[nao verificado]**, conforme o rito do construtor. [nao verificado]
+
+`LEI-AKITA: origem=app/templates/holerite/_celula_lista.html:31,39, testemunha=app/core/tests/vendor/htmx-1.9.10.min.js:1, RED=app/core/tests/test_smoke_holerite_botao_envio.py:67, quem-mais-le=duas cascas, juizes novos=0, padrao=Single Source of Truth`
 
 ## 28/12 03:27 · sessao 4d872bf49cae · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
 
@@ -1006,22 +1022,4 @@ RED em `app/core/tests/test_chave_contas.py:384-393`, com usuários efetivamente
 
 Nenhum arquivo alterado. Uma janela de leitura de `app/core/admin.py:42-205` ultrapassou o limite solicitado.
 
-## 28/12 02:31 · sessao 2b1d1c73359e · - · - · origem=Ronald (tmux)
-
-**4 — BLOQUEIA. Regressão criada pela obra.** O cron diário passa `v=None` e ator ausente. A nova trava recusa o alvo superusuário, interrompendo o lote antes dos próximos colaboradores. A BASE consumava essa intenção sem ator. `app/config/crons.py:497-500`, `app/colaboradores/management/commands/efetivar_desligamentos_agendados.py:34-58`, `app/colaboradores/services/desligamento.py:163-186,233`, `app/core/credenciais.py:53-67`, x_4.
-
-A consumação deve preservar a autorização do agendamento. A intenção já foi conferida, sob trava, pelo dia, motivo e registro histórico. O sistema pode consumá-la sem inventar um ator. `app/colaboradores/services/desligamento.py:163-166,174,194-209`, `app/colaboradores/models.py:580-583`.
-
-**Cura proposta — 18 linhas de produto estimadas [nao verificado].**
-
-- `credenciais.py:53-67,135-158` — propagar parâmetro interno `intencao_confirmada=False` pela trava e pelo escritor de acesso. Conferência `if usuario.is_superuser and not intencao_confirmada and not tem_acao(ator):`. No escritor, permitir a exceção exclusivamente para bloqueio, com `intencao_confirmada=intencao_confirmada and not ativo`.
-- `desligamento.py:186-187,211,233` — propagar `intencao_confirmada=proposta is None`, exclusivamente após a comprovação existente da intenção.
-- `efetivar_desligamentos_agendados.py:45` — envolver a chamada com `except ContaProtegida as recusa:`, escrever a recusa em `stderr` e executar `continue`.
-
-**RED:** ampliar o teste em `app/core/tests/test_chave_contas.py:250-259`. Agendar alvo superusuário por S e um segundo alvo comum por C. Na data, executar `_rodar({'apply': True})`, comprovar ambos desligados, contas bloqueadas, histórico efetivo com autor ausente e segunda execução com zero atos. Plantar a remoção do argumento `intencao_confirmada` na trava ou no escritor. Provar continuidade do lote simulando uma recusa específica no primeiro alvo e deixando o executor real processar o segundo. Plantar remoção do `except ContaProtegida`.
-
-Preservar a prova de ausência de autor na efetivação e a de DRY. `app/colaboradores/tests/test_desligamento_liquida_fio.py:251-277`, `app/colaboradores/tests/test_selo_bug96_demissao_no_futuro.py:124-151`.
-
-A queda dos testes e a execução em produção permanecem [nao verificado]. O dado raspado registra um agendamento vivo e zero `Colaborador.usuario` superusuário. A identidade do agendamento permanece [nao verificado]. [nao verificado]
-
-_7828 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7829 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
