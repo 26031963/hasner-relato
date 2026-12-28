@@ -1,7 +1,29 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 17:00** · publicado em **28/12/2026 17:01** (UTC-3)
+> Ultima resposta processada: **28/12/2026 17:04** · publicado em **28/12/2026 17:06** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 17:04 · sessao cd273cb300ca · DATA-DIGITADA · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 6 | proximo: escrever pedido do construtor | onde: app/docs/CORTES.md:3019
+
+**DIVERGENCIA**
+Nenhuma encontrada na conferência do aval e do plano corrigido.
+
+**OBSERVACAO**
+
+1. O plano respeita o teto, a ordem das vagas, a dispensa de contrato e o rito de pouso. x_1_aval.txt:9-12; app/docs/CORTES.md:3120.
+2. B8 ficou corretamente incluído, com RED próprio e leitura final do opus. Se exceder o teto, preservar a gaveta inteira. O censo da concorrência também é obrigatório. app/docs/CORTES.md:3019; CLAUDE.md:175-178.
+3. Os três fatos técnicos conferem:
+   - `data_declarada` troca o próprio bloco ao mudar. app/templates/colaboradores/partials/_fase_12x36.html:47-49.
+   - Histórico reabre a gaveta ao mudar. app/templates/core/partials/_painel_campo_historico.html:2-7.
+   - Dia a dia substitui a seção que contém o campo. app/templates/core/partials/_painel_campo_dia.html:8-9; app/templates/core/partials/_supervisores_script.html:736,750-755.
+4. O painel de vínculo não tem campo de fim. Existem pares de datas em outras telas, cuja inclusão depende do defeito. app/templates/colaboradores/partials/painel_vinculo.html:145-188; app/templates/relatorios/espelho_lote.html:37-38.
+5. FRONT SEM SMOKE NAO SOBE não alcança diretamente os três parciais. Se a peça comum alterar um include das cascas base, o smoke humano passa a ser obrigatório. .claude/skills/front-ui/SKILL.md:15; app/docs/LEIS.md:101.
+6. Explicitar no pedido: saída do campo, Enter sem gravar, calendário imediato, Salvar direto e recusa de data incompleta. Se a espera exceder um segundo, travar o botão e mostrar o andamento. x_1_aval.txt:5-6; app/docs/LEIS-UI.md:56-60.
+
+**NAO VERIFICADO**
+Registro do corte DATA-DIGITADA na cópia, reprodução no Chromium, impacto em produção, censo completo dos campos e cumprimento futuro do teto. [nao verificado]
 
 ## 28/12 17:00 · sessao b8baf1c78733 · DATA-DIGITADA · verificador · origem=Code
 
@@ -973,24 +995,4 @@ OBSERVACAO 5. P2 e P3 respeitam a autoridade existente de competência entregue 
 NAO VERIFICADO: registro do aval das 16:26, pergunta das 16:16, base 26abb8c2d e código correspondente. A cópia disponível é anterior e não contém `referencias_ausentes` nem `conta_pendente.py` [nao verificado].
 NAO VERIFICADO: números de produção, resultado das provas e preservação efetiva do estado da porta. A conferência é do plano, antes da construção [nao verificado].
 
-## 28/12 16:29 · sessao b4970cc721e3 · PILHA-DA-BATIDA-RECALCULO-INLINE · verificador · origem=Code
-
-RESUMO: vermelho | divergencias 1 | observacoes 5 | proximo: corrigir o plano de pouso | onde: app/docs/LEIS.md:133
-
-DIVERGENCIA 1 — O aval libera “só os dois pontos”. O P4 inclui `bin/placar_code.sh`, mas a L-105 exige “produto pousa primeiro, instrumento em pouso próprio”. A menor correção é prever pouso próprio do placar, depois do produto. A exceção de 28/12 é nominal para outro arquivo. (app/docs/LEIS.md:133, app/docs/CORTES.md:3125, bin/placar_code.sh:330-332)
-
-OBSERVACAO 1 — A volta adicional, o teto de 30 linhas e a releitura restrita estão expressamente liberados pelo x_1. O teto de teste é decisão técnica. (CLAUDE.md:31-32, .claude/skills/paradas-e-avais/SKILL.md:40-44)
-
-OBSERVACAO 2 — Preservar a porta da competência entregue e reutilizar o juiz existente respeita a proteção do gravado. (app/docs/LEIS.md:127, app/folha/export.py:670)
-
-OBSERVACAO 3 — A aprovação e a tranca devem seguir pelos escritores existentes. (app/ponto/services/fechamento.py:1646,1784)
-
-OBSERVACAO 4 — Manter a prova completa dos mutantes antes do opus final e a certificação da árvore de cada pouso. (app/docs/CORTES.md:921, .claude/skills/raias-e-pouso/SKILL.md:42-49)
-
-OBSERVACAO 5 — O rito inteiro conserva as provas originais do TXT, do horário de pico e da chave desligada. (app/docs/CORTES.md:2255,2257)
-
-NAO VERIFICADO — Registro do aval das 16:26 no RELATO, hash 26abb8c2d e implementação de `referencias_ausentes` na base indicada, ausentes da cópia consultada. [nao verificado]
-
-NAO VERIFICADO — Números de produção recebidos em x_2, sem confirmação independente. [nao verificado]
-
-_8044 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8045 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
