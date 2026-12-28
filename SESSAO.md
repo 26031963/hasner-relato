@@ -6,10 +6,11 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 27/12/2026 21:10:17.** Transcript: `cdd1f218-9792-4126-8c42-47ecaa9ec9fe.jsonl` (6.5 MB). Acoes na janela: **138**.
+**Medido em 27/12/2026 21:11:51.** Transcript: `cdd1f218-9792-4126-8c42-47ecaa9ec9fe.jsonl` (6.5 MB). Acoes na janela: **139**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 21:10:24 | Bash |  | `cd /home/ronald/saas-hasner; date; python3 bin/rc_sem_colher.py \| cut -c1-160; cut -c1-230 /tmp/claude-1001/-home-ronald-saas-hasner/af21eb55-7084-4f5a-bb42-4c260fe26c41/tasks/b7admgnrl.output \| grep -v "^g0\\|^e03" ; for x in ESCOPO-POR-BASE/c12/volta_meio ESCOPO-POR-BASE/c12/r_acerto CENTRAL-DE-ACAO-LISTA-F3/pedido_b2s CENTRAL-DE-ACAO-LISTA-F4/construtor_b2 CHAMADOS-NAO-LIDO-FORA-DA-TELA/r_p3; ...` |
 | 21:07:26 | Bash | Espera o próximo resultado das obras | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]; for x in ESCOPO-POR ...` |
 | 21:07:22 | Bash | Para a prova antiga dos testes de tela e marca no RELATO | `cd /home/ronald/saas-hasner; kill -TERM -- -1417441; /usr/bin/sleep 2; ps -eo pgid,pid,cmd \| awk '$1==1417441'; cat logs/SMOKE-NAVEGADOR-NAO-FECHA-SALDO/r_i18/r.rc; python3 -B - <<'E' import time,os R='/home/ronald/saas-hasner/'; h=time.strftime('%H:%M'); f=R+'logs/SMOKE-NAVEGADOR-NAO-FECHA-SALDO/r_i18/r.rc' m=time.strftime('%H:%M',time.localtime(os.stat(f).st_mtime)); rc=open(f).read().split()[0 ...` |
 | 21:07:13 | Bash |  | `cd /home/ronald/saas-hasner; grep -ls "r_i18/r.rc" logs/*/*/lanca.sh logs/*/*/*/lanca.sh 2>/dev/null; P=$(pgrep -of "^bash logs/SMOKE-NAVEGADOR-NAO-FECHA-SALDO/r_i18/lanca.sh"); G=$(ps -o pgid= -p $P \| tr -d ' '); echo "pid=$P pgid=$G"; ps -eo pgid,pid,cmd \| awk -v g=$G '$1==g' \| cut -c1-150; ls logs/SMOKE-NAVEGADOR-NAO-FECHA-SALDO/r_i18/d03*.job logs/SMOKE-NAVEGADOR-NAO-FECHA-SALDO/r_i18/d05*. ...` |
