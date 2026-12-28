@@ -1,7 +1,7 @@
 RESPONDIDA por construtor_v1 (22:39, censo fechado): PAREI: censo-TXT-RESCISAO-DOMINIO | espera Codex
 
 RESPONDIDA por construtor_b2s2 (21:44, censo fechado): PAREI: censo-CENTRAL-DE-ACAO-LISTA-F3 | espera Codex
-AVISO: DISCO-VIGIA / em 76%, volume do Postgres de prod em 76% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 80% antes, 76% depois; detalhe na secao Disco do ESTADO
+AVISO: DISCO-VIGIA / em 75%, volume do Postgres de prod em 75% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 80% antes, 76% depois; detalhe na secao Disco do ESTADO
 
 AVISO: CLEAR devido desde 23:04
 RESPONDIDA por clear_auto (21:38): PAREI: ! CLEAR | espera Ronald
@@ -26359,3 +26359,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 23:16 dos 17 defeitos do pedido 2, 14 caíram no teste certo; V2, V12 e V13b rodam de novo. V13b é pego por test_RED_lote_rele_ato_escrito_em_outra_instancia; V12 em diagnóstico (d_v12)
 - 23:16 r_v3 e construtor_v4 da CENTRAL-DE-ACAO-LISTA-F5 parados por mim antes de começar (rc=9): iam herdar as 5 quedas. Refaço os dois sobre o commit com os testes acertados
 - 23:16 superado CENTRAL-DE-ACAO-LISTA-F5 r_v3/r.rc (23:15 rc=9) e superado CENTRAL-DE-ACAO-LISTA-F5 construtor_v4/r.rc (23:15 rc=9)
+- 23:17 colhido CENTRAL-DE-ACAO-LISTA-F5 d_v12/r.rc (23:16 rc=0) o defeito V12 não caía porque o gravador antigo tem uma segunda recusa para a metade sozinha; o teste passa a cobrar o motivo inteiro da conferência nova
+- 23:17 pedidos 2 e 3 da CENTRAL-DE-ACAO-LISTA-F5 juntos em b8e263fb0 (refs/rescaldo/lista-f5-v3): prova r_v3 na pista, 20 defeitos; construtor_v4 de volta à fila do Codex. Com verde, verif_v2 e verif_v3
