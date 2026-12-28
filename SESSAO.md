@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 28/12/2026 08:24:23.** Transcript: `bcc6c45e-1e1d-4db2-9a32-a0507cb726cf.jsonl` (76.8 MB). Acoes na janela: **1902**.
+**Medido em 28/12/2026 08:29:24.** Transcript: `bcc6c45e-1e1d-4db2-9a32-a0507cb726cf.jsonl` (76.8 MB). Acoes na janela: **1904**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 08:26:32 | Bash | Espera única dos resultados das obras | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 3 )) $M; timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ]` |
+| 08:26:31 | Bash |  | `cut -c1-300 /tmp/claude-1001/-home-ronald-saas-hasner/af21eb55-7084-4f5a-bb42-4c260fe26c41/tasks/bw3437glt.output; bash /tmp/claude-1001/s/593750919266/scratchpad/colhe.sh '2026-12-28 08:21:28'` |
 | 08:21:25 | Bash | Espera única dos resultados das obras | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 3 )) $M; timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ]` |
 | 08:21:24 | Bash | Marcar as colheitas e ver o que saiu | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/593750919266/scratchpad; cut -c1-300 /tmp/claude-1001/-home-ronald-saas-hasner/af21eb55-7084-4f5a-bb42-4c260fe26c41/tasks/bndf8ebx7.output python3 $S/marca.py <<'FIM' R\|colhido CENTRAL-DE-ACAO-LISTA-F5 r_meio/r.rc (08:19 rc=1): 314 de 316; a única queda, nas duas formas, é do teste do navegador, que não estava pronto para a cobrança que grava a re ...` |
 | 08:20:58 | Bash | Regravar o primeiro pouso, refazer provas e rearmar o comboio | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/593750919266/scratchpad; L=$PWD/logs/CENTRAL-DE-ACAO-LISTA-F5; W=$(cat $L/p1_wt.txt); b0=bf1d98cf68ffa1eacf33888bbf72df3c204fffe3; t0=8046a58981f5c507cf7b3ead8c5dd2d7cbad64b5 git -C $W log -1 --format=%B > $S/m_p1b.txt; python3 - $S/m_p1b.txt <<'FIM' import sys p=sys.argv[1]; t=open(p,encoding='utf-8').read() for a,b in (('dois cliques em Cobrar to ...` |
