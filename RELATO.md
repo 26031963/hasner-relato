@@ -19802,6 +19802,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**28/12 10:51:06 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:75668fab4a (218 car., na trilha privada)
+
+**28/12 10:47:25 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:59b0340f6a (317 car., na trilha privada)
+
 **28/12 10:43:30 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:d8799e365e (484 car., na trilha privada)
 
 **28/12 10:37:32 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:d9e9f8d670 (2135 car., na trilha privada)
@@ -27059,3 +27063,11 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 10:46 colhido EVENTO-PRESO-PELA-CONVERSA construtor_v2/r.rc (10:40 rc=0): 5 linhas de produto e 80 de teste; commit de cópia 196675887 e prova r_v2 na pista, com 12 defeitos
 - 10:46 colhido FOLHA-GESTAO-ETAPA-3 construtor_v2/r.rc (10:41 rc=0): volta 2 de 3, 4 linhas de produto e 50 de teste; commit de cópia cc1e1bce3; a prova espera a dos quatro pontos e a do EVENTO, porque esta obra só sobe com a 12/2026 entregue
 - 10:46 leitura da chave das Contas (verif_chave8): o anexo dos testes estava vazio e os testes vinham junto do produto; refeito antes de a leitura abrir
+- 10:48 colhido HORA-FILTRO-TIPO-E-DIA-2812-1043 r.rc (10:46 rc=0): conferência verde; o construtor da volta (construtor_3) abre na próxima vaga
+- 10:48 colhido CENTRAL-DE-ACAO-LISTA-F4 medida_decidir/r.rc (10:46 rc=0): 60 cliques em produção, só leitura, com decisão de mentira desfeita no fim. Hoje: 14,7 a 20,5 s por clique, sem e com 20 decisões. Com a tabela pronta: 1,6 a 1,8 s sem decisão, 4,5 a 5,3 s com 1 a 5, 6,2 a 6,6 s com 20, pior clique 7,3 s. Mais rápido que hoje em todos os casos: a F4 segue para a leitura final na junção nova, sobre a CHAMADOS
+- 10:48 fila das vagas: a volta curta da HORA na frente do miolo M1 (construtor_miolo1, armado sobre a cópia da chave); o lote 2 da PILHA pegou a segunda vaga com as conferências ainda abertas
+- 10:54 colhido CHAMADOS-NAO-LIDO-FORA-DA-TELA origem_sombra/r.rc (10:51 rc=0): caso de origem em banco lateral da sombra, com a migration 0064 aplicada lá. Antes: 430 chamados com mensagem não lida, 279 fora da tela, de 197 pessoas. Com as mensagens marcadas como de pessoa: 238 contam no app e 41 internos não contam; 60 gavetas abertas mostram todos os que contam, e em 50 conversas abertas o número caiu um, cada uma. Zero divergências; o banco lateral saiu no fim. A 1a tentativa parou antes de medir, por montagem de pasta
+- 10:54 colhido ESCOPO-POR-BASE r_chave8/r.rc (10:51 rc=1): contratos, 1 vermelho já curado em 25c13481f; core, segunda metade, 33 vermelhos de 3 testes. Um é defeito da volta: a recusa nova do CPF em editar_colaborador não devolve o que a pessoa digitou. Os outros dois são testes com dublê que a trava nova da conta quebrou
+- 10:54 colhido ESCOPO-POR-BASE r_chave9/r.rc (10:53 rc=9): parada por mim, provava o mesmo commit com os 3 vermelhos; refaz sobre o conserto
+- 10:54 colhido ESCOPO-POR-BASE verif_chave8/r.rc (10:53 rc=9): parada por mim antes de abrir; a leitura vem sobre o conserto
+- 10:54 DESPACHO ESCOPO-POR-BASE: o conserto dos 3 vermelhos da chave, dentro do teto da mesma volta (84 de 90 e 165 de 165 usados) -> Codex construtor (construtor_chave6), atrás da HORA e na frente do miolo M1, que nasce da mesma chave
