@@ -1,7 +1,66 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 18:14** · publicado em **28/12/2026 18:15** (UTC-3)
+> Ultima resposta processada: **28/12/2026 18:24** · publicado em **28/12/2026 18:23** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 18:24 · sessao aca2922f61a8 · PROVA-NA-MEMORIA · verificador · origem=Code
+
+RESUMO: vermelho | divergencias 1 | observacoes 7 | proximo: executar item (1) e corrigir a medicao antes de instalar | onde: bin/pista_roda.sh:83
+
+**DIVERGENCIA**
+
+1. O aval exige medir «o pico com ela» antes da instalação (x_1_aval.txt:7). A fotografia usa o executor instalado, cuja `/tmp` ainda está em disco. A amostragem de 5 s também pode perder picos. A LEI-AKITA exige medição na fonte e cumprimento das condições do aval (CLAUDE.md:28-33, bin/pista.sh:167, bin/pista_roda.sh:83-89).
+   Correção mínima: estabelecer um limite superior comprovado para o pico de memória com a `/tmp` em memória. Se a medição não permitir demonstrar os limites de segurança, parar antes da instalação.
+
+**OBSERVACAO**
+
+1. A recuperação pelo `cancela` está autorizada. Se o pedido já tiver rc terminal, a porta apenas informa que terminou. Conferir o estado antes do job curto (x_1_aval.txt:5, bin/pista.sh:254-273).
+2. A instalação deve adaptar o molde, trocando somente `roda.sh`. As portas existentes `--fecha` e `--abre` permitem drenar a pista sem alterar `pista.sh` nem migrar seu histórico (bin/pista.sh:147-148,281-300).
+3. O certificador não examina opções do `docker run`. Confere camadas, SHA, recibo, OOM, rótulos e contagem de testes. O `argv` registrado pertence ao `manage.py test`. A opção proposta não altera esses critérios (bin/pista_certifica.sh:48-115, app/core/tests/test_ambiente_do_run.py:30-56).
+4. `bin/pista_roda.sh` está fora da lista fechada. O Codex construtor pode escrevê-lo e construir o selo nos limites do wrapper (bin/codex_pergunta.sh:329-358, CLAUDE.md:330-332).
+5. O rito proposto respeita o pouso próprio de instrumento, a volta intermediária, os mutantes uma vez e o APROVA-DIFF. O import tardio antecipado é facultativo nesta fatia de `bin/` (app/docs/LEIS.md:133, CLAUDE.md:150-154, app/docs/CORTES.md:921,2381-2384).
+6. O selo deve demonstrar a presença da montagem e a propagação do vermelho por pasta cheia. O executor já conserva o rc do processo, mas o selo atual simula retornos genéricos (bin/pista_roda.sh:96-115, bin/tests/test_pista_admissao.sh:473-483).
+7. Registrar o contrato de instrumento antes da construção. Após o pouso, manter a obra como pendente de efeito até a comparação real. Se o ganho ficar abaixo do limite, retirar a linha da main e restaurar o executor instalado (x_1_aval.txt:9, .claude/skills/fila-e-dossie/SKILL.md:36, .claude/skills/raias-e-pouso/SKILL.md:68-72).
+
+**NAO VERIFICADO**
+
+- Estado atual das pistas, medições de disco e memória, ordem efetiva de 28/12 e registro do novo aval na main. [nao verificado]
+- A moratória foi expressamente excepcionada para esta fatia pelo texto fornecido (x_1_aval.txt:11). Nenhuma outra divergência identificada.
+
+## 28/12 18:21 · sessao acd02f9b3da8 · CENTRAL-DE-ACAO-LISTA-F4 · construtor · origem=Code
+
+RESUMO: entregue | produto 28 linhas | testes 101 linhas | proximo: Code roda | onde: app/chamados/services/resolver_lavrado.py:43
+
+### Decisões
+
+- D-1/D-2. A releitura usa o alcance completo de `_alcances` e filtra os chamados antes da partição, em lote. `reler_alcance` está desligado por padrão. (app/chamados/services/resolver_lavrado.py:41, app/chamados/services/resolver.py:42)
+- D-3. A reconciliação dispensa a leitura e a montagem de HE. A tela continua montando a HE em `_he_atual`. (app/chamados/services/lista_resolver_lavrada.py:141, app/chamados/services/resolver.py:156, app/chamados/services/resolver_lavrado.py:48)
+- D-4/D-5. O comando mantém o comportamento original e o escritor único. O teste `test_credito_global_e_ancora_do_destino` permanece intacto. (app/chamados/services/lista_resolver_lavrada.py:456,472, app/chamados/tests/test_lista_resolver_lavrada.py:275)
+- D-6. Três testes novos cobrem igualdade campo a campo, alcance, HE, cinco decisões, troca de motivo e quantidade de consultas. (app/chamados/tests/test_resolver_lavrado.py:766,800,826)
+- D-7. O observador existente aceita o novo parâmetro por `wraps`. Ajustei também a expectativa de partição global do teste 58 ao alcance autorizado. (app/chamados/tests/test_resolver_lavrado.py:758,420)
+
+### RED — defeitos a plantar
+
+| Arquivo e linha | Troca do mutante | Teste que deve derrubá-lo | [nao verificado]
+|---|---|---|
+| resolver_lavrado.py:43 | `pessoas=alcance` por `pessoas=pessoas` | 766 |
+| resolver.py:45 | Remover o filtro anterior à partição | 404, 766, 826 |
+| lista_resolver_lavrada.py:456 | Acrescentar `reler_alcance=True` no comando | 800 |
+| lista_resolver_lavrada.py:142 | Retirar a condição e executar a leitura de HE sempre | 800 |
+| resolver.py:156 | Executar `casos_de_he(he_central)` sempre | 800 |
+| lista_resolver_lavrada.py:141 | Manter `he = None` e retirar a leitura do comando | 800 |
+| resolver.py:46 | Consultar os IDs separadamente por pessoa antes de reuni-los | 826 |
+| resolver_lavrado.py:45 | Trocar o retorno por `return linhas` | 826 |
+
+Os testes estão em `app/chamados/tests/test_resolver_lavrado.py`. Resultado dos REDs e mutantes [nao verificado].
+
+### Verificação
+
+Sintaxe em memória conferida nos quatro arquivos alterados. O teto foi respeitado, com 17 adições e 11 remoções de produto, 99 adições e duas remoções de teste. [nao verificado]
+
+Nenhum item de construção ficou de fora. Suite, mutantes, igualdade na sombra, tempos dos cliques e verificação final ficam para o rito do Code [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=app/chamados/services/resolver.py:42, testemunha=app/chamados/services/painel.py:135, RED=app/chamados/tests/test_resolver_lavrado.py:766,800,826, quem-mais-le=app/chamados/services/resolver.py:176,299 e app/chamados/services/lista_resolver_lavrada.py:456, juizes novos=0, padrao=Single Source of Truth.
 
 ## 28/12 18:14 · sessao a407bca07b05 · FOLHA-GESTAO-ETAPA-3 · construtor · origem=Code
 
@@ -989,323 +1048,4 @@ Nenhuma encontrada nas regras vivas conferidas. (CLAUDE.md:74,130,197 e 255)
 - Direitos da conta citada, cadastro real e números das sondas. [nao verificado]
 - Resultado funcional do caso de origem e do Desfazer, reservado à prova da construção. [nao verificado]
 
-## 28/12 17:25 · sessao 4c54b914f3ef · ESCOPO-POR-BASE · construtor · origem=Code
-
-RESUMO: achado | produto 376 de 400, teste 549 de 550 | proximo: Code conferir RED, mutantes e suíte | onde: app/core/credenciais.py:271
-
-### Construção
-
-| Decisão | Entrega |
-|---|---|
-| D-1 | Modelo de marca persistente, escritor exclusivo e migration aditiva. `app/core/models.py:386`, `app/core/portas.py:468` |
-| D-2 | Semeadura em lote com corte de 10/09/2026 e reversão. `app/core/migrations/0019_troca_obrigatoria_da_conta.py:9` |
-| D-3 | Juiz existente consulta a marca e conserva a regra pessoal e a exceção public. `app/colaboradores/mixins.py:271` |
-| D-4 | Carimbo na sessão pelo sinal de login e pelo diagnóstico. `app/core/signals.py:82`, `app/core/management/commands/health_crawl.py:88` |
-| D-5 | Middleware de cobrança e encaminhamento da troca pelo admin. `app/core/middleware.py:7`, `app/config/urls.py:25` |
-| D-6 | Tela de troca com estrutura própria, Sair visível e sem pedidos de fundo dispensáveis. `app/core/views.py:330`, `app/templates/core/trocar_senha.html:7` |
-| D-7 | Guardas no login, renovação e emissão WebView. `app/api/views.py:129,236,3045`, `app/api/views_core.py:179,216` |
-| D-8 | SSE consulta a marca na sessão persistida e verifica a sobrevivência da sessão durante a conexão. `app/sse_server.py:35,105` |
-| D-9 | Redefinir e Exigir implementados no serviço, preservando `last_login`. **Pendente a apresentação da recusa na tela antiga.** `app/core/credenciais.py:277,303,324` |
-| D-10 | Criação digitada e gerada com marca, nas duas portas. `app/core/views_usuarios.py:322`, `app/core/admin.py:193` |
-| D-11 | Mínimo e diferença da senha centralizados. `app/core/credenciais.py:61,67` |
-| D-12 | Bloqueio da conta ligada, trilha estrita, retorno e histórico do desligamento. `app/core/credenciais.py:352`, `app/colaboradores/services/desligamento.py:244,271` |
-| D-13 | Guarda de privilégio preservada nos novos atos. `app/core/credenciais.py:90,277,352` |
-
-### RED-CERTO
-
-Testes escritos para certificação pelo Code. Execução do RED, mutantes e GREEN **[nao verificado]**. [nao verificado]
-
-| RED | Defeito literal antes | Cura e mutante a aplicar |
-|---|---|---|
-| S1 | `user.last_login = None` | Restaurar essa atribuição no reset ou suprimir a cobrança do middleware. `app/core/tests/test_senha_da_conta_de_gestao.py:60`, `app/core/tests/test_smoke_senha_da_conta.py:63` |
-| S2 | `return user.last_login is None` | Restaurar a expressão no juiz do tenant em lugar da consulta à marca. `app/colaboradores/mixins.py:280`, `app/core/tests/test_senha_da_conta_de_gestao.py:80` |
-| S3 | `return self.get_response(request)` sem guarda de troca | Antecipar esse retorno no middleware, inserir consulta incondicional no caminho sem marca e retirar `not dados.get('troca_obrigatoria_conta')` no SSE. `app/core/middleware.py:7`, `app/sse_server.py:60`, `app/core/tests/test_senha_da_conta_de_gestao.py:88,111,126` |
-| S4 | Serviço Exigir inexistente na BASE | Suprimir `_marcar_troca(user, request)` ou o `evento('exigir_troca_senha_adm', ...)`. `app/core/credenciais.py:303`, `app/core/tests/test_senha_da_conta_de_gestao.py:141` |
-| S5 | Reset sem invalidação explícita das sessões | Suprimir `revogar_acesso_web(user)` ou a recusa de login pessoal. `app/core/credenciais.py:277,324`, `app/core/tests/test_senha_da_conta_de_gestao.py:155` |
-| S6 | `u.last_login = None` como marca de criação | Retirar `credenciais.marcar_conta_criada(...)` de cada porta de criação. `app/core/views_usuarios.py:322`, `app/core/admin.py:193`, `app/core/tests/test_senha_da_conta_de_gestao.py:180` |
-| S7 | `len(senha_nova) < 6` | Fixar o mínimo em `6`, eliminar a comparação com a senha atual ou impor `8` ao colaborador. `app/core/credenciais.py:56,67`, `app/core/tests/test_senha_da_conta_de_gestao.py:202,228` |
-| S8 | `tokens = get_tokens(user)` sem guarda da marca | Eliminar as guardas `colab is None and _precisa_trocar_senha(user)` nas duas APIs, ou a guarda equivalente no WebView. `app/api/views.py:129,236,3045`, `app/core/tests/test_senha_da_conta_de_gestao.py:259` |
-| S9 | Semeadura inexistente na BASE | Retirar o filtro do corte, a exclusão do colaborador, a retirada por troca posterior ou a inclusão por acesso nulo. `app/core/migrations/0019_troca_obrigatoria_da_conta.py:9`, `app/core/tests/test_senha_da_conta_de_gestao.py:294` |
-| S10 | `credenciais._gravar_acesso(conta, colaborador, False, request, 'desligamento')` como único bloqueio | Suprimir o bloqueio ligado, trocar `estrito=True` por `estrito=False` ou retirar as proteções especiais. `app/core/credenciais.py:352`, `app/colaboradores/tests/test_desligamento_bloqueia_conta.py:52,55,58,73,80` |
-| S11 | Ausência da nova prova de sigilo | Incluir `senha_temp` na trilha ou devolver a senha digitada na mensagem de erro. `app/core/credenciais.py:324`, `app/core/tests/test_senha_da_conta_de_gestao.py:278` |
-
-### Testes antigos ajustados [nao verificado]
-
-- `app/core/tests/test_criar_usuario_senha.py:29` — marca nas duas criações e limites de senha.
-- `app/core/tests/test_novo_usuario_admin.py:88` — prova da marca persistente.
-- `app/core/tests/test_u3c_ficha_acoes.py:28` — preservação do último acesso após Redefinir.
-- `app/core/tests/test_chave_contas.py:166,347` — recusa do reset híbrido, preservação da prova da promoção e inclusão da marca no retrato das escritas.
-
-### Achados e vizinhos
-
-- **Recusa na tela antiga.** O servidor devolve a indicação do cadastro da pessoa. O JavaScript exibe literalmente `showToast('Falha ao redefinir.', 'erro')`, descartando a mensagem recebida. Falta ajustar `app/templates/core/config/usuarios_ad.html:228`, caminho fora da lista autorizada.
-- **Ordem de travas.** `ligar_conta` consulta a situação antes de travar a conta. `desligar_conta` trava a ligação antes das contas. Ambos permanecem pendências de concorrência conforme D-12. `app/colaboradores/services/estrutura.py:408,448-461`.
-- **Leitor de Atividades.** O verbo `exigir_troca_senha_adm` precisa entrar no registro previsto para a T1/T2. `app/core/atos_de_gestao.py:376-382`.
-- **Inventário e selos.** Conferência pendente do modelo novo e da rota de troca do admin. `app/core/tests/test_censo_escritas.py:326`, `app/core/tests/test_contract_portas.py:38`, `bin/inventario_pessoal_dos_modelos.py:52`.
-- **SSE.** A leitura mínima decodifica o JSON base64, inclusive comprimido, da sessão assinada obtida diretamente do banco. A assinatura criptográfica não é verificada pelo processo SSE. `app/sse_server.py:35-60`.
-
-### Conferência
-
-- AST dos 25 arquivos Python analisado e `git diff --check` sem apontamentos.
-- Suíte, RED pelo motivo certo, mutantes, migration aplicada, Chromium, contagens de produção e APROVA-DIFF **[nao verificado]**. [nao verificado]
-
-A entrega permanece abaixo dos dois tetos. O achado da mensagem da tela antiga impede declarar D-9 integralmente concluída. `app/templates/core/config/usuarios_ad.html:228`.
-
-## 28/12 17:19 · sessao c535eeeff7b3 · AUSENCIA-UMA-VIGENTE · leitura · origem=Code
-
-RESUMO: achado | A folha soma registros de falta que perderam na cobertura do dia; há leitores diretos, leitores do gravado e um caminho adicional no cartão de período livre | proximo: unificar a leitura em uma porta de folha, com vigência fixa por empresa | onde: app/folha/export.py:125
-
-## 1. Os leitores
-
-### Folha, rescisão e cartão
-
-| Sítio | O que lê hoje e contexto disponível | Veredito |
-|---|---|---|
-| app/folha/export.py:71 | Registros aprovados que intersectam o período. | NAO MUDA. Conserva a seleção de registros. |
-| app/folha/export.py:125 | Soma minutos dos tipos que descontam. Recebe período, precisa receber empresa e cobertura. | PASSA A LER A REGRA. |
-| app/folha/export.py:169 | Expande e lista todas as datas descontáveis. Período livre. | PASSA A LER A REGRA. |
-| app/folha/export.py:184 | Converte empresa e competência em janela. | PASSA A LER A REGRA pela porta anterior. |
-| app/folha/export.py:215,853 | Monta 8792 com `len(datas)` e uma linha 11 por data. Recalcula datas ao emitir. | PASSA A LER A REGRA. A montagem permanece. |
-| app/folha/export.py:1183 | Homologação da rubrica de falta. Empresa e competência disponíveis. | PASSA A LER A REGRA. |
-| app/folha/export.py:419,467 | Rubricas de horas do fechamento. O reflexo do DSR é calculado no Domínio. | NAO MUDA. |
-| app/folha/services/rescisao.py:103,128 | Datas descontáveis do início da competência até o desligamento, limitadas aos dias encerrados. Empresa disponível. | PASSA A LER A REGRA. |
-| app/folha/services/rescisao.py:107,129 | Relação histórica de ausências aprovadas. | NAO MUDA. |
-| app/relatorios/cartao_pela_celula.py:73,85 | Datas recalculadas e horas fornecidas pelo fechamento. Empresa e competência disponíveis. | PASSA A LER A REGRA nas datas. |
-| app/relatorios/cartao_pela_celula.py:119,140,178 | Datas recalculadas e horas da lavratura diária. Aceita período livre. | PASSA A LER A REGRA nas datas. |
-| app/relatorios/cartao_pela_celula.py:419,425,473 | Datas de falta, resumo parcial e dias em aberto. | PASSA A LER A REGRA, preservando os dias decididos. |
-| app/relatorios/pdf_espelho.py:241,479 | Recebe o espelho e imprime dias e horas. | PASSA A LER A REGRA por `folha_manda`. |
-
-**Rescisão e TXT:** o TXT mensal exclui quem sai pelo módulo próprio da rescisão. As rotas encontradas na cópia oferecem posição, lista, histórico e PDF. TXT específico da rescisão [nao verificado]. app/folha/export.py:54,985; app/folha/urls.py:13.
-
-### Ponto, telas e app
-
-| Sítio | O que pergunta | Veredito |
-|---|---|---|
-| app/ponto/services/fechamento.py:933,1181 | Minutos de falta por dia. Já possui empresa, competência, cobertura folha e dias inteiros. | PASSA A LER A REGRA, entregando a cobertura carregada. |
-| app/ponto/services/dia_pago.py:149,292 | Recebe o mapa de faltas e grava horas. | LE O GRAVADO nos consumidores. O escritor recebe o mapa corrigido. |
-| app/ponto/services/dia_decidido.py:348 | Dias com furo, órfãs ou turno aberto ainda sem decisão. | NAO MUDA o derivador. Corrigir o conjunto recebido. |
-| app/ponto/services/efeito_ausencia.py:29 | Dias justificados, suprimidos, inteiros e abono parcial. | JA SEGUE A COBERTURA. |
-| app/escala/utils.py:1289 | Classificação do dia pela ausência vencedora. | JA SEGUE A COBERTURA. |
-| app/ponto/status_dia.py:288,307 | Estado lavrado da célula e classificação do dia. | LE O GRAVADO ou JA SEGUE A COBERTURA, conforme a entrada. |
-| app/colaboradores/services/calendario.py:718,867,1010 | Palavra do dia, rubricas lavradas e contagem de estados. | JA SEGUE A COBERTURA e LE O GRAVADO. |
-| app/ponto/services/espelho.py:609,1354,1376 | Cobertura do dia e totais, incluindo caminho de período livre. | PASSA A LER A REGRA por `folha_manda`. |
-| app/colaboradores/services/situacional.py:117 | Presença, adesão, turnos, disputas e justificativas pendentes. | NAO MUDA. |
-| app/folha/retrato_folha.py:135,1364 | Retrato e causas gravadas. | LE O GRAVADO. |
-| app/api/views.py:1560 | Estado do dia e palavra do espelho para o app. | JA SEGUE A COBERTURA e LE O GRAVADO. |
-| app/api/views.py:1867 | Últimos registros de ausência, status e minutos originais. | NAO MUDA. Histórico de atos. |
-| app/ponto/views.py:2195,2253 | Lista administrativa de ausências e seus efeitos individuais. | NAO MUDA. Permite ao DP localizar os registros. |
-| app/ponto/services/dias_em_aberto.py:80 | Conta os dias em aberto publicados pelo espelho/PDF. | PASSA A LER A REGRA indiretamente. |
-
-### Inteligência, comandos e férias
-
-| Sítio | Pergunta e unidade atual | Veredito recomendado |
-|---|---|---|
-| app/inteligencia/resumo.py:40,44 | Quantidade de registros aprovados que descontam, sem janela de competência. | PASSA A LER A REGRA. Registro continua contado enquanto tiver dia descontável. |
-| app/inteligencia/management/commands/calcular_scores.py:7 | Penalidade de assiduidade por registro não rejeitado e não abonado. Inclui pendentes. | PASSA A LER A REGRA para o subconjunto de faltas aprovadas. |
-| app/inteligencia/management/commands/calcular_scores.py:24,91 | Horas de falta e atraso para pontualidade. Lê `fechamento_lido`. | PASSA A LER A REGRA indiretamente. |
-| app/inteligencia/management/commands/gerar_alertas.py:54 | Recorrência de três ou mais registros não rejeitados e não abonados. | PASSA A LER A REGRA para faltas aprovadas integralmente cobertas. |
-| app/inteligencia/views.py:239,539 | Ranking denominado «Top faltosos», atualmente conta todos os registros, inclusive abonos e pendentes. | PASSA A LER A REGRA apenas para retirar faltas aprovadas alcançadas. A correção geral do ranking fica fora. |
-| app/inteligencia/views.py:128 | Inventário de registros por tipo. | NAO MUDA. |
-| app/relatorios/views.py:206,227 | Absenteísmo por quantidade de registros e dias aprovados, em mês civil. Empresa carregada. | PASSA A LER A REGRA. Retira dias efetivos de falta e mantém ocorrência enquanto sobrar dia. |
-| app/api/views_mensageria.py:709,1043 | Copiloto, inventário de ausências por tipo/status. | NAO MUDA. |
-| app/colaboradores/services/detalhe.py:104,115 | Histórico 360 e fechamento mensal. | NAO MUDA o histórico. LE O GRAVADO no fechamento. |
-| app/ferias/models.py:144 | Registros aprovados de falta no período aquisitivo. | PASSA A LER A REGRA especial do item (4). |
-| app/ferias/services.py:405 | Converte quantidade de faltas em dias de direito. | PASSA A LER A REGRA pelo modelo. |
-| app/ponto/management/commands/rejulgar_ausencia_em_folga.py:24 | Diagnóstico de ausência em folga. | NAO MUDA. |
-| app/ponto/management/commands/ausencias_sem_efeito_na_celula.py:29,51 | Diagnóstico de ausência e efeito na célula. | NAO MUDA. |
-
-Os comandos de score, alerta, ranking e absenteísmo trabalham com registros ou janelas civis. Precisam receber a competência da empresa e cobertura para a parcela alcançada. O impacto nesses indicadores não consta da sonda [nao verificado].
-
-**Lista de juízes:** autoridades de ausência e férias em `app/core/juizes.py:264`, leitores de espelho/cartão em `:885`, score e copiloto em `:979`, relatórios em `:1047`. A obra migra leitores das autoridades existentes.
-
-## 2. O ponto único
-
-Recomendo uma porta interna em `app/folha/export.py:125`, compartilhada pelas funções públicas atuais:
-
-```python
-faltas_na_janela(
-    colaborador, ini, fim, *,
-    empresa=None, competencia=None,
-    cobertura=None, dias_inteiros=None,
-)
-```
-
-A resposta precisa conservar parcelas por registro e dia, com minutos e indicação de desconto efetivo. Isso permite produzir:
-
-- Mapa de minutos somados por dia.
-- Lista ordenada de datas descontáveis, inclusive multiplicidade.
-- Conjunto de datas originalmente decididas.
-- Registros que ainda possuem algum dia descontável.
-
-Hoje os minutos são agregados em mapa e as datas são acrescentadas a uma lista. Transformar diretamente as chaves do mapa em datas alteraria a contagem quando coexistem registros descontáveis no mesmo dia. app/folha/export.py:140,159.
-
-**Consultas**
-
-- Com empresa carregada, `janela_atual` resolve a competência sem SQL por dia. Pode-se percorrer competência por competência, como já faz `competencias_do_intervalo`. app/ponto/janelas.py:48,71; app/ponto/services/dia_pago.py:786.
-- Fechamento entrega `_dias_aus_inteira` ou `_cob_folha` já calculados. app/ponto/services/fechamento.py:936.
-- Espelho entrega os dias inteiros de `_aut.efeitos` no recorte correspondente. app/ponto/services/espelho.py:1358; app/ponto/services/efeito_ausencia.py:65.
-- Para os demais leitores, consultar cobertura somente quando existir falta em dia elegível. `None` significa cobertura ainda não consultada. Um mapa vazio também é resposta. A carga em lote existente faz uma consulta para todos os colaboradores da janela por finalidade. app/ponto/turnos.py:3426.
-
-Meta de custo adicional no fechamento e no cartão com cobertura carregada: **zero consultas de cobertura**. A confirmação por testes de consultas ainda está [nao verificado]. [nao verificado]
-
-## 3. Desde quando
-
-Há três fatos distintos no código.
-
-- Competência do dia é o mês/ano do fim da janela de apuração da empresa. app/ponto/janelas.py:48,71.
-- `GUARDA_COMPETENCIA` possui atualmente a linha 09/2026. A guarda efetiva de escrita também exige exportação vigente. app/ponto/services/fechamento.py:39,1951.
-- `competencia_entregue` verifica existência de TXT vigente e não invalidado. Possui entrada para exportações previamente carregadas. app/folha/export.py:670,696.
-
-**Decisão recomendada:** declarar a vigência da falta em um único lugar na porta de exportação. No pouso, fixar início em 12/2026 e cadastrar as empresas com início em 01/2027 caso já tenham entregue dezembro. Reaproveitar o precedente do horizonte literal, que permanece independente de quando o TXT é gerado. app/ponto/services/cartorio.py:288; app/docs/LEIS.md:147.
-
-O estado de entrega na hora da leitura não pode determinar novamente o início, pois `competencia_entregue` responde ao estado vigente do arquivo naquele momento. app/folha/export.py:704.
-
-| Dia no cartão livre | Resposta pretendida pelo corte |
-|---|---|
-| Competência 11/2026 | Conta antiga da falta. |
-| Competência 12/2026, empresa elegível | Conta nova, excluindo exclusivamente falta coberta por abono integral vencedor. |
-| Competência 12/2026, empresa que entregou antes do pouso | Conta antiga. | [nao verificado]
-| Competência 12/2026, empresa que entregar depois do pouso | Mantém a conta nova. | [nao verificado]
-
-A tabela expressa o aval fornecido. A configuração por empresa ainda precisa ser determinada no pouso [nao verificado]. [nao verificado]
-
-## 4. Falta de vários dias
-
-O rateio usa a expansão completa do registro como denominador, mesmo quando o recorte pega apenas parte dele. app/folha/export.py:95,117.
-
-Exemplo proposto para teste: falta de três dias com 1.440 minutos. Um dia coberto deixa de descontar, e os outros dois continuam com 480 minutos cada. [nao verificado]
-
-- O rateio ocorre antes da exclusão.
-- A competência é avaliada para cada dia.
-- Se o registro cruza 11 e 12, seus dias antigos conservam a parcela original.
-- Falta descoberta com zero minutos continua contando como data.
-
-Fundamento: app/folha/export.py:95,125; app/folha/tests/test_bug8792_rateio_da_falta_por_dia.py:70,101.
-
-## 5. O que não muda
-
-O catálogo vigente é consultado em `app/ponto/catalogo/ausencias.py:269,336`. A sonda fornecida informa seis tipos descontáveis em produção [nao verificado independentemente].
-
-| Caso de sobreposição | Conta atual | Conta do corte |
-|---|---|---|
-| Falta e abono integral vencedor | Desconta falta. | Retira falta no dia elegível. |
-| Falta vencedora | Desconta falta. | Conserva o desconto. |
-| Falta e abono parcial | Desconta falta. | Conserva o desconto. |
-| Falta e vencedora INSS ou feriado em folga com efeito SUPRIME | Desconta o registro de falta. | Conserva o desconto. |
-| Atraso, saída antecipada, suspensão, desligamento ou declaração de acompanhante sem abono, com abono integral vencedor | Desconta os registros cujo efeito é DESCONTA. | Conserva esses registros. |
-
-Fundamento: app/folha/export.py:140,181; app/ponto/turnos.py:2678,2808; app/folha/export.py:465.
-
-A suspensão merece RED próprio. Seu valor no catálogo estático é SUPRIME, enquanto a sonda informa DESCONTA no catálogo vigente. app/ponto/catalogo/ausencias.py:89,269.
-
-A porta comum permite lançamento de abono sobre falta. Existe também caminho de criação com `retornar_mesmo_tipo`, e a restrição do modelo diferencia tipo e data inicial. Assim, a coexistência de outros tipos é representável no armazenamento. app/ponto/precedencia.py:136,514; app/ponto/services/ausencia.py:607; app/ponto/models.py:842.
-
-Casos reais em produção envolvendo os outros cinco tipos, INSS, feriado em folga ou parcial sobre a falta [nao verificado].
-
-## 6. Status
-
-`cobertura_ausencia_periodo(..., para='folha')` considera ausências aprovadas. A cobertura para cobrança admite ausências ainda não rejeitadas. app/ponto/turnos.py:2604.
-
-**Pendente não retira falta aprovada.** A retirada exige a vencedora da cobertura folha, efeito ABONA e cobertura integral, segundo `dias_com_ausencia_de_dia_inteiro`. app/ponto/turnos.py:2808,2872.
-
-O desempate continua por data inicial mais recente e PK maior. A falta lançada no meio de um atestado iniciado anteriormente pode continuar vencendo. app/ponto/turnos.py:2880,2912.
-
-## 7. Tela e folha do mesmo dia
-
-**Primeira borda: dias em aberto.** Hoje `datas_falta_janela` também fornece o conjunto de dias decididos que `datas_em_aberto_de` subtrai dos furos, órfãs e turnos abertos. Retirar uma data dos descontos e do conjunto de decisões pode reabrir indevidamente o dia. app/relatorios/cartao_pela_celula.py:419,473; app/ponto/services/dia_decidido.py:348.
-
-Recomendação: conservar no subtraendo as datas de falta retiradas pelo abono. A falta financeira desaparece e a decisão humana permanece.
-
-**Segunda borda: cartão livre.** Fora de uma competência exata, o caminho comum ainda pode publicar `dias_falta` e `horas_falta` vindos do motor, mesmo tendo consultado as datas decididas da folha. app/ponto/services/espelho.py:1354; app/relatorios/cartao_pela_celula.py:380,419,421.
-
-O construtor precisa aplicar a mesma resposta de falta ao trecho elegível do período livre. O RED que cruza 11 e 12 deve provar também a preservação do trecho antigo. Uma diferença adicional nesse trecho bloqueia o pouso pelo aval [nao verificado]. [nao verificado]
-
-**Terceira borda: gravado desatualizado.** Estado da célula e dinheiro do dia podem ser lidos do gravado. Provar após a relavratura a concordância entre calendário, espelho, cartão, PDF, app e fechamento. app/ponto/status_dia.py:288; app/colaboradores/services/calendario.py:867.
-
-**DSR:** já considera datas justificadas e suprimidas obtidas da cobertura. Há teste das duas ordens de lançamento: falta vencedora perde o DSR, abono vencedor preserva. app/ponto/services/fechamento.py:936; app/ponto/motor_calculo_v2.py:3028,3905; app/ponto/tests/test_fechamento_ausencia_pela_autoridade.py:57,67.
-
-## 8. Férias
-
-`faltas_periodo` conta registros cuja data inicial pertence ao período aquisitivo. O registro pode possuir vários dias e vale uma unidade. app/ferias/models.py:144.
-
-`aplicar_art130` converte essa quantidade em 30, 24, 18, 12 ou zero dias de direito. `sincronizar_status_periodo` chama o cálculo e grava o período. app/ferias/models.py:52; app/ferias/services.py:367,405.
-
-Recomendação para o item (4):
-
-1. Preservar a seleção dos registros pela data inicial.
-2. Verificar se o início está em competência elegível.
-3. Expandir todos os dias do registro, inclusive os que ultrapassam o período aquisitivo.
-4. Excluir uma unidade somente se todos os dias estiverem integralmente cobertos pela regra.
-
-Fundamento: app/ferias/models.py:144; app/ponto/turnos.py:2927; app/folha/export.py:95.
-
-**Consultas estimadas**
-
-- Hoje: um `COUNT`.
-- Proposta: um `SELECT` de registros.
-- Havendo candidatos: uma consulta de cobertura para toda a janela necessária, reaproveitável.
-- Colaborador e empresa não carregados: até duas consultas adicionais. Catálogo frio: mais uma leitura.
-
-app/ferias/models.py:147; app/ferias/services.py:490; app/ponto/turnos.py:2893; app/ponto/catalogo/ausencias.py:240. Contagem executada [nao verificado].
-
-Saldo, venda e situação das férias leem `dias_direito` gravado. Também existe edição administrativa desse campo. app/ferias/models.py:219,237; app/ferias/situacao.py:179; app/ferias/services.py:846.
-
-A sonda fornecida encontrou **13 períodos e zero mudanças de faixa** [nao verificado independentemente].
-
-## 9. O gravado
-
-A chamada recomendada para uma pessoa é:
-
-```python
-recalcular_fechamento_mes(
-    mes, ano,
-    empresa_id=empresa_id,
-    colaborador_ids=[colab_id],
-    propagar_falha=True,
-    retornar_barrados=True,
-)
-```
-
-A porta aceita esse escopo em `app/ponto/services/fechamento.py:654,731`.
-
-Ela regrava:
-
-- Horas trabalhadas, extras, noturnas, atraso, saída, falta e intrajornada.
-- DSR, saldo de banco, previsão, abono e realização.
-- Inconsistências, causas e carimbos.
-- `DiaPago`, versões motor e oráculo.
-
-app/ponto/services/fechamento.py:1423,1465,1540; app/ponto/services/dia_pago.py:381.
-
-A célula é lida pela grade. Escrita direta de célula, cadastro de autorização de HE ou lançamento independente de banco nesta porta [nao verificado]. app/ponto/services/fechamento.py:849,1003; app/folha/export.py:329.
-
-**Antes, depois e reversão**
-
-- Reutilizar `bin/snapshot_o263_comp10.py:98,123` para fotografar o mensal e ambas as versões diárias, inclusive ausências de linha antes da aplicação.
-- Ensaiar a restauração conjunta existente em `bin/restore_o263_comp10.py:122,140`. A ferramenta possui transação, conferência e modo DRY.
-- Adaptar o escopo para 12/2026 e 01/2027, com veto às empresas já entregues. A restauração recria IDs artificiais de DiaPago e renova o carimbo mensal, comportamento documentado em `bin/snapshot_o263_comp10.py:20`.
-- Comparar rubrica por rubrica, dia por dia, TXT, células e hashes das competências protegidas antes e depois. Fundamento: `.claude/skills/dinheiro-e-exportacao/SKILL.md:21,36`.
-
-Há teste de reversão conjunta, remoção de mensal nascido depois da foto e rollback em falha. app/ponto/tests/test_reversao_mensal.py:212,231,268.
-
-Pouso e ensaio de reversão desta obra [nao verificado]. [nao verificado]
-
-## 10. Testes existentes e REDs [nao verificado]
-
-| Teste na cópia | O que afirma | Destino | [nao verificado]
-|---|---|---|
-| app/folha/tests/test_export_range.py:27,40 | `test_falta_range_expande_todos_os_dias`, `test_range_cruzando_borda_da_janela_recorta` | Preservar e acrescentar exclusão de um dia. |
-| app/folha/tests/test_integracao.py:74,92 | `test_bloco_8792_e_datas`, `test_janela_status_tipo_ordem` | Preservar layout, status e ordem. |
-| app/folha/tests/test_bug8792_rateio_da_falta_por_dia.py:53,70,82,101 | Rateio completo, cruzamento, frações e data com zero minutos. | Preservar. |
-| app/folha/tests/test_inventario_folha.py:219,242 | `test_FOL_07_falta_decidida_na_rubrica`, `test_FOL_08_falta_e_dsr_ficam_em_rubricas_distintas` | Preservar. |
-| app/relatorios/test_espelho_ausencia_pela_autoridade.py:43,56 | Falta ou atestado vence conforme ordem. | Acrescentar a prova financeira de 12 em diante. |
-| app/ponto/tests/test_fechamento_ausencia_pela_autoridade.py:57,67 | Ordem da cobertura decide DSR. | Preservar DSR e provar a falta zerada. |
-| app/relatorios/tests/test_falta_um_significado.py:121 | `test_MORDE_o_furo_sem_decisao_nao_vira_falta_e_nao_some` | Acrescentar abono vencedor sem reabrir decisão. |
-| app/ponto/tests/test_h12h06b_parcial_pelo_juiz.py:140 | Abono integral restitui DSR e parcial não restitui. | Preservar. |
-| app/folha/tests/test_rescisao.py:287,322 | PDF parcial distingue falta decidida, abono lavrado e furo. | Acrescentar sobreposição. |
-| app/ponto/tests/test_aus_espelho_2.py:28,43 | Resumo, score, alertas e absenteísmo. | Adaptar contratos da chamada e manter unidades. |
-| app/ferias/test_art130.py:6 | Faixas de direito por quantidade de 
-
-[truncado em 20000 de 25992 caracteres]
-
-_8074 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8076 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
