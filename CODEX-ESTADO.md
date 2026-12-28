@@ -1,7 +1,76 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 00:32** · publicado em **28/12/2026 00:33** (UTC-3)
+> Ultima resposta processada: **28/12/2026 00:38** · publicado em **28/12/2026 00:39** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 00:38 · sessao e115399b3f9f · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
+
+RESUMO: achado | proximo: autorizar a extração das guardas de reabertura e completar M1–M3 | onde: app/chamados/models.py:2654
+
+Construídas três das quatro ofertas previstas. A reabertura TI ficou pendente porque suas guardas de limite e autorização estão em arquivos fora dos ARQUIVOS permitidos. Copiá-las violaria a D-2. `app/chamados/models.py:2637-2654`, `app/chamados/services/acoes_disputa.py:265-287`.
+
+### Decisões
+
+- **D-1.** Reutilizado `processar_post_fio` com o callback `veredito`. `app/chamados/views_resolver.py:563-578`.
+- **D-2.** Ofertas de perguntar, regularizar e aplicar hora leem os predicados existentes. `app/chamados/services/resolver_caso.py:309-337`.
+- **D-3.** Prévia coletiva identificada por alcance, dias e respostas, reconferida sob trava. `app/chamados/services/fio.py:870-895,994-1000,1147-1159`.
+- **D-4.** Resolução, identidade da mensagem e confirmação do alcance entregues nos formulários. `app/chamados/services/resolver_caso.py:316-334`.
+- **D-5.** Imports segundo as dependências dos módulos. `app/chamados/services/fio.py:228-238`, `app/chamados/services/resolver_caso.py:22-24`.
+- **D-6.** Mais aparece quando há oferta. Reutiliza o envio e a atualização da gaveta, com `contexto_volta` condicional. `app/templates/chamados/partials/_resolver_pessoa.html:181-199`, `app/templates/chamados/partials/_js_resolver.html:532,624,669`.
+
+### REDs e mutantes a plantar
+
+Referências dos REDs em `app/chamados/tests/test_resolver_mais_fio.py`. Quedas na BASE e mordidas esperadas, com execução [nao verificado].
+
+| RED | Queda esperada na BASE | Defeito literal antes → depois |
+|---|---|---|
+| M1–M3 | Pendentes | Extração das guardas bloqueada pelo escopo de arquivos. `models.py:2654`, `acoes_disputa.py:275` |
+| M4, linha 63 | Oferta ausente | `orfaos = fio.orfaos_para_perguntar(chamado.colaborador)` → `orfaos = [chamado]`. `resolver_caso.py:313` |
+| M5, linha 79 | Controle positivo ausente | `if orfaos:` → `if chamado.modulo_origem == 'batida_ausente':`. `resolver_caso.py:314` |
+| M6, linha 88 | Confirmação ausente | `if not orfaos or request.POST.get('alcance_visto') != previa_dos_orfaos(orfaos)[0]:` → `if not orfaos:`. `fio.py:999` |
+| M10, linha 111 | Oferta ausente | `resultado = materializar_perguntas_validadas_da_disputa(d, request.user, resolucao_pedida=resolucao)` → `resultado = {'materializadas': 2, 'pendentes': 0, 'erros': [], 'disputa_fechada': True}`. `fio.py:1180` |
+| M11, linha 128 | Controle positivo ausente | `if disputa_tem_pergunta_muda(d):` → `if False:`. `fio.py:1170` |
+| M12, linha 141 | Confirmação ausente | `if not prontas or request.POST.get('alcance_visto') != previa_da_regularizacao(d, prontas)[0]:` → `if not prontas:`. `fio.py:1158` |
+| M16, linha 164 | Oferta ausente | `followup_id=proposta['followup_id']` → `followup_id=fio.propostas_aceitas_no_fio(chamado)[0][0]['followup_id']`. `resolver_caso.py:334` |
+| M17, linha 179 | Controle positivo ausente | `[p for p in propostas_do_chamado(chamado) if p['aceita']]` → `list(propostas_do_chamado(chamado))`. `fio.py:902` |
+| M18, linha 199 | Confirmação ausente | Retirar `and visto == request.POST.get('alcance_visto')` da conferência da proposta. `fio.py:1041-1042` |
+
+### Linhas que entram
+
+| Arquivo | Linhas |
+|---|---:|
+| `app/chamados/services/fio.py:228` | 109 |
+| `app/chamados/services/resolver_caso.py:22` | 34 |
+| `app/templates/chamados/partials/_resolver_pessoa.html:181` | 18 |
+| `app/templates/chamados/partials/_js_resolver.html:624` | 1 |
+| **Produto / teto** | **162 / 260** |
+| **Teste / teto** (`app/chamados/tests/test_resolver_mais_fio.py:1`) | **213 / 340** |
+
+### Imports novos
+
+- Topo de `fio.py:228-238` — `json`, `sha256`, `FollowupChamado`, `contexto_visto`, `esta_desligado`.
+- Topo de `resolver_caso.py:22-24` — `fio`, `perguntas_prontas_da_disputa`.
+- Imports locais dos leitores e travas de disputa, seguindo as dependências existentes do fio. `fio.py:861-900,990,1025,1147`.
+
+### Conferência e pendências
+
+- Nove REDs escritos, com mocks dos serviços de push. `app/chamados/tests/test_resolver_mais_fio.py:21-213`.
+- Nenhum teste vizinho alterado. O arquivo novo concentra os REDs entregues. `app/chamados/tests/test_resolver_mais_fio.py:1`.
+- O reconhecimento da rota Resolver pelos avisos F4 já existe. `app/chamados/services/lista_resolver_lavrada.py:296-311`, `app/chamados/signals.py:423-468`.
+- AST dos arquivos Python conferida e `git diff --check` sem apontamentos.
+- Suíte, execução dos REDs, mutantes, navegador, desempenho e certificação dos avisos [nao verificado]. [nao verificado]
+
+**Pendência de construção:** compartilhar as guardas de reabertura TI e confirmar a disputa fechada eleita sob trava. M1–M3 precisam dessa extensão autorizada de escopo. `app/chamados/models.py:2637-2706`, `app/chamados/services/acoes_disputa.py:265-306`.
+
+LEI-AKITA: origem=app/chamados/services/fio.py:909, testemunha=app/chamados/services/resolver_caso.py:309, RED=M4–M6/M10–M12/M16–M18, quem-mais-le=Central (`views.py:832`), fio e modal (`views.py:785,1079`), detalhe (`views.py:515,525`), juizes novos=0, padrao=Single Source of Truth.
+
+## 28/12 00:37 · sessao 74789447bed8 · ESMERIL-DA-FABRICA · verificador · origem=Code
+
+[resposta retida: caminho_de_segredo -- nao se publica credencial nem caminho de segredo]
+
+## 28/12 00:35 · sessao 20f41958a6c9 · ESMERIL-DA-FABRICA · verificador · origem=Code
+
+[resposta retida: caminho_de_segredo -- nao se publica credencial nem caminho de segredo]
 
 ## 28/12 00:32 · sessao 18e53232a096 · CHAMADOS-NAO-LIDO-FORA-DA-TELA · verificador · origem=Code
 
@@ -1590,215 +1659,4 @@ Fontes de cada linha são os respectivos casos de x_7. Regras aplicáveis em `ap
 
 [truncado em 20000 de 27343 caracteres]
 
-## 28/12 00:14 · sessao 9453d5687ab5 · - · - · origem=Ronald (tmux)
-
-B1 procede e bloqueia. A regressão exige que o último marcador da sessão sobreviva para um ato já observado pelo relógio, enquanto outro ato confirmado depois da fotografia perde o marcador. Nesse cenário, `_reconciliar` elimina o marcador sobrevivente e devolve o caso antigo. `app/chamados/services/resolver_lavrado.py:34–61`.
-
-A cura recomendada é uma ocorrência independente em `LogAuditoria`, usando o escritor existente `core.observ.evento`, com confirmação também independente pelo relógio, dentro da mesma fotografia e transação que publica os casos. `app/core/observ.py:95–153`, `app/chamados/services/lista_resolver_lavrada.py:421–453`.
-
-O RED precisa de dois POSTs, uma sessão compartilhada, três falhas SQL seletivas e uma publicação entre os commits. A última gravação da sessão deve sobrescrever precisamente o marcador do ato que o relógio ainda não observou. `app/chamados/tests/test_resolver_lavrado.py:376–398`, `app/chamados/tests/test_avisos_resolver.py:49–59`.
-
-Execução, custo efetivo e ocorrência em produção [nao verificado]. Nenhum arquivo alterado.
-
-## 28/12 00:14 · sessao a61251393dd0 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
-
-RESUMO: separador por classe supera a regra das 11 h | dos 9 vaos: 9 respondidos pelo separador, com ressalva da ata | dos 3 dias: 0 respondidos integralmente | das 4 perguntas: 3 respondidas pela regra, 1 para o Ronald | proximo: confirmar os dados faltantes com o DP e decidir o par continuo na troca de vinculo | onde: app/docs/PROMPTS.md:2852, app/docs/LEIS.md:155
-
-## 1. Os nove vãos
-
-**A regra vigente**
-
-- O previsto mais 4 h vira aviso. As 26 h continuam cortando. `app/docs/CORTES.md:911`.
-- O separador é Base 3 h, Partido 0 h, Plantão 8 h. A pausa reconhecida pela ata não tem esse teto. `app/docs/PROMPTS.md:2852`.
-- A jornada pertence ao dia em que começou, pela L-085. `app/docs/LEIS.md:119`.
-- A V3 dizia que somente vão de 11 h ou mais separava jornadas. A V4 substituiu a V3, a V5 substituiu a V4 e a V6 substituiu integralmente a V5. `app/docs/PROMPTS.md:2829,2839,2844,2852`.
-- Embora o aval de 17/12 às 17:05 ainda citasse a V3, o das 18:05 determinou expressamente a prevalência da V6 como regra de negócio. `app/docs/CORTES.md:908,911`.
-
-**Aplicação aos casos do anexo x_3.** Todos os nove vãos superam 8 h. Portanto, pelo separador exclusivamente por duração, todos separam nas três classes. As duas jornadas abaixo são a resposta para esse enquadramento. Os papéis individuais das marcas, a classe cadastrada, a existência de pausa reconhecida pela ata e eventuais divisões internas adicionais estão [nao verificado]. `app/docs/PROMPTS.md:2852`, `app/docs/LEIS.md:119,121`.
-
-| Caso | Jornada anterior | Jornada seguinte | Vão |
-|---|---|---|---|
-| 158 col944 | 26/10 — 13:57, 20:58 | 27/10 — 07:11, 12:54, 13:54, 15:21 | 10h13 |
-| 160 col962 | 26/09 — 12:42, 17:00, 18:00, 21:01 | 27/09 — 07:18, 12:50, 13:51, 15:23 | 10h17 |
-| 161 col962 | 21/11 — 12:46, 17:01, 18:01, 21:00 | 22/11 — 07:53, 13:01, 14:00, 15:28 | 10h53 |
-| 162 col962 | 05/12 — 12:53, 17:13, 21:02 | 06/12 — 07:55, 13:04, 14:06, 15:20 | ≈10h53 |
-| 170 col990 | 24/10 — 12:40, 17:04, 18:01, 21:00 | 25/10 — 07:00, 12:00, 13:03, 14:00 | 10h |
-| 171 col990 | 07/11 — 12:40, 17:11, 18:11, 21:00 | 08/11 — 07:00, 11:38, 12:38, 14:00 | ≈10h |
-| 172 col990 | 21/11 — 12:40, 17:30, 18:30, 21:01 | 22/11 — 07:00, 11:17, 12:16, 14:00 | ≈9h59 |
-| 173 col990 | 10/12 — 12:40, 17:43, 18:43, 21:00 | 11/12 — 07:00, 13:19, 14:19, 15:20 | 10h |
-| 174 col990 | 19/12 — 12:40, 17:01, 18:00, 21:01 | 20/12 — 07:00, 11:00, 12:00, 14:02 | ≈9h59 |
-
-Fonte de todas as linhas: marcas do anexo x_3; separação pela V6 (`app/docs/PROMPTS.md:2852`) e atribuição do dia pela L-085 (`app/docs/LEIS.md:119`).
-
-**Conferência adicional das 26 h.** A reunião integral dos casos 160, 161, 162 e 173 produziria jornadas de, respectivamente, 26h41, 26h42, 26h27 e 26h40, pelas marcas fornecidas. O limite absoluto também impede essas reuniões integrais. `app/docs/CORTES.md:911`.
-
-Nos outros cinco, a reunião cabe nas 26 h, mas encontra o separador por classe. Para afastar definitivamente a exceção da ata, falta a própria ata desses dias [nao verificado]. `app/docs/PROMPTS.md:2852`.
-
-**Consequência para o contrato:** a atribuição ao dia seguinte, nesses nove vãos, deixa de ser automaticamente um erro dos candidatos. Os demais papéis e valores precisam de prova própria. `app/docs/LEIS.md:138`.
-
-## 2. Os três dias das horas — col174
-
-A regra ENTRADA-ESQUECIDA-OPCAO-B determina que, havendo três marcas correspondentes à saída da pausa, retorno e saída final, a entrada fica faltando, o chamado pede a entrada e a folha segura. Sua aplicação foi condicionada à limpeza da lista pelo DP. `app/docs/LEIS.md:652`, `app/docs/CORTES.md:1618`.
-
-Pelos marcos cadastrados no anexo x_6 (21:00–05:00, pausa 02:00–03:00), as três sequências são compatíveis com essa figura. A L-087 permite corrigir os papéis pelo marco. `app/docs/LEIS.md:121`.
-
-| Caso | Dia da jornada | Marcas da madrugada seguinte | Pausa observável | Trecho após retorno |
-|---|---|---|---|---|
-| 43 | 24/10 | 02:32:15, 03:31:49, 04:57:35 | 59min34s | 85min46s |
-| 45 | 26/10 | 02:39:56, 03:40:39, 05:01:23 | 60min43s | 80min44s |
-| 46 | 01/11 | 02:47:25, 03:47:24, 05:09:11 | 59min59s | 81min47s |
-
-Fonte: anexo x_6, interpretação pela `app/docs/LEIS.md:119,121,652`.
-
-- **43:** as quatro marcas anteriores pertencem à jornada de 23/10. A entrada de 24/10 continua faltando. `app/docs/LEIS.md:119,652`.
-- **45:** a marca de 26/10 às 02:27:46 pertence à jornada anterior, conforme o anexo x_3. Sua utilização como entrada da jornada de 26/10 contraria a atribuição informada. `app/docs/LEIS.md:119`.
-- **46:** as cinco marcas anteriores pertencem à jornada de 31/10. O papel das duas entradas iniciais continua [nao verificado]. `app/docs/LEIS.md:121`.
-
-Se confirmada a figura da entrada esquecida, a pausa indenizada é zero nos três casos, pois a supressão fica dentro dos 10 minutos de tolerância. `app/docs/LEIS.md:80`.
-
-**Resultado:** 248min17s observáveis após os retornos, condicionados à confirmação dos papéis. A duração integral das três jornadas continua [nao verificado].
-
-Faltam as entradas reais e a confirmação da limpeza da lista pelo DP. Os três casos permanecem sem resposta integral das horas, embora a conduta esteja decidida pela regra. `app/docs/LEIS.md:88,124,652`, `app/docs/CORTES.md:1618`.
-
-## 3. As quatro perguntas do parecer de 24/12
-
-### Pergunta 1 — Dois plantões completos com menos de 11 h entre eles
-
-**Regra responde.**
-
-| Candidata | Resposta |
-|---|---|
-| L-085 | Determina o dia depois de estabelecida a separação. `app/docs/LEIS.md:119` |
-| L-031 e L-032 | Determinam o tratamento da pausa reconhecida. Dependem de sua identificação. `app/docs/LEIS.md:79,80,82` |
-| L-115 | Determina a saída depois de pausa fechada. Não determina a união dos dois plantões. `app/docs/LEIS.md:158` |
-| L-132 | Depende de troca de vínculo, ausente na descrição desses casos. `app/docs/LEIS.md:155` |
-| ENTRADA-IGUAL-SAIDA-V2 | Determina o tratamento dos minutos antecipados. `app/docs/CORTES.md:916` |
-| TETO-VIRA-AVISO | Responde que previsto mais 4 h não separa e que 26 h continuam cortando. `app/docs/CORTES.md:911` |
-| Separador V6 | Responde diretamente pela classe e pela pausa da ata. `app/docs/PROMPTS.md:2852` |
-
-**Caso a caso, pelo anexo x_5:**
-
-- **63 — col129:** jornada de 31/10, 21:34–06:34; jornada de 01/11, 17:30–06:30. Vão de 10h56, superior aos três separadores. A reunião integral teria 32h56. Separam também pelas 26 h. `app/docs/PROMPTS.md:2852`, `app/docs/CORTES.md:911`.
-- **66 — col129:** jornada descrita de 13/12, 17:30–06:32; outra de 14/12, 21:33–06:33. Separam pelo vão de 15h01. As marcas do plantão de 12/12 faltam, portanto a separação entre 12 e 13/12 permanece [nao verificado]. `app/docs/PROMPTS.md:2852`.
-- **68 — col131:** jornada de 12/12, 21:26–08:02; jornada de 13/12, 18:26–06:26. Vão de 10h24. A reunião integral teria 33 h. Separam pelas duas condições. `app/docs/PROMPTS.md:2852`, `app/docs/CORTES.md:911`.
-- **239 — col627:** 17/12, 18:56, 02:00, 03:00, 06:56; 18/12, 07:06, 13:03, 14:03, 19:00. Vão de 10 minutos. A extensão total de 24h04 cabe nas 26 h. Em Base ou Plantão o separador por duração admite reunião, enquanto Partido separa os blocos. A ata pode determinar o papel dessas marcas. Classe e ata [nao verificado]. `app/docs/PROMPTS.md:2852`, `app/docs/CORTES.md:911`, `app/docs/LEIS.md:121`.
-
-No caso 239, a regra está determinada. Falta o cadastro para aplicá-la conclusivamente. `app/docs/LEIS.md:124,126`.
-
-### Pergunta 2 — Papéis trocados em folga sem marcos e troca de vínculo
-
-**Regra responde ao encaminhamento. A atribuição final depende dos papéis reais.**
-
-| Candidata | Resposta |
-|---|---|
-| L-085 | Responde pelo dia de início da jornada identificada. `app/docs/LEIS.md:119` |
-| L-087 | Exige a ata contra o DNA para determinar papéis. Sem esses elementos, não permite deduzi-los pelo tipo gravado. `app/docs/LEIS.md:121` |
-| L-031 e L-032 | Dependem da pausa identificada e do cadastro correspondente. `app/docs/LEIS.md:79,80,82` |
-| L-115 | Responde se houver pausa fechada comprovada. `app/docs/LEIS.md:158` |
-| L-132 | Responde que um par iniciado depois da troca pertence à jornada nova. `app/docs/LEIS.md:155` |
-| V6 e TETO-VIRA-AVISO | Respondem à separação temporal, mas dependem dos papéis e da classe para aplicá-la. `app/docs/PROMPTS.md:2852`, `app/docs/CORTES.md:911` |
-| ENTRADA-IGUAL-SAIDA-V2 | Depende de marco de entrada e turno identificado. `app/docs/CORTES.md:916` |
-
-**Caso a caso, pelo anexo x_5:**
-
-- **122 — col297:** se 20/09 às 22:56 for a entrada e 02:26–03:26 a pausa, com saída às 06:56, existe uma jornada de 20/09 com 420 minutos. O grupo iniciado em 21/09 às 23:15 fica incompleto. Papéis e instante da troca [nao verificado]. `app/docs/LEIS.md:119,121,122,155`.
-- **123 — col297:** a mesma condição atribui o primeiro grupo a 20/09. O grupo de 22/09, 23:28–09:28, com pausa 02:06–03:06, pertence a 22/09 e representa 540 minutos, se confirmados os papéis. `app/docs/LEIS.md:119,121,155`.
-
-O que falta confirmar pertence ao dado BATIDA/CADASTRO e segue ao DP pela L-099. A regra de atribuição já existe. `app/docs/LEIS.md:124`.
-
-### Pergunta 3 — Único par contínuo atravessando a troca de vínculo
-
-**Lacuna de lei no caso 185, col451.**
-
-| Candidata | Resposta |
-|---|---|
-| L-085 | Manda atribuir a jornada ao dia de início. `app/docs/LEIS.md:119` |
-| L-132 | Proíbe atravessar a troca de vínculo. Seu exemplo trata de dois pares distintos, com o segundo iniciado depois da troca. Não especifica como atribuir um único par contínuo que atravessa a troca. `app/docs/LEIS.md:155` |
-| L-031, L-032 e L-115 | Tratam de pausa e saída posicional. O caso contém um par contínuo. `app/docs/LEIS.md:79,82,158` |
-| V6 e TETO-VIRA-AVISO | Tratam de duração e separação de jornadas. Não resolvem a atribuição do par contínuo entre vínculos. `app/docs/PROMPTS.md:2852`, `app/docs/CORTES.md:911` |
-| ENTRADA-IGUAL-SAIDA-V2 | Determina quais minutos antecipados entram nas horas. `app/docs/CORTES.md:916` |
-
-O teste existente de troca de vínculo também usa dois pares separados. `app/ponto/tests/test_ramo2_heranca_vao.py:437`.
-
-**Pergunta ao Ronald, pelo rito de `CLAUDE.md:235`:**
-
-Uma pessoa, uma jornada contínua, dois dias civis envolvidos e 723 minutos entre 18:55 e 06:58, conforme anexo x_5, caso 185.
-
-- **Opção A:** atribuir os 723 minutos integralmente ao dia e vínculo de início, pela L-085. Custo: esclarecer a exceção à L-132 para o par contínuo.
-- **Opção B:** distribuir o trabalho entre os vínculos no instante da troca. Se a troca ocorreu à meia-noite, seriam 305 minutos no primeiro e 418 no segundo. Custo: deslocar 418 minutos para o outro dia e definir o tratamento do par sem fabricar batidas.
-
-Instante efetivo da troca, datas exatas do primeiro par e impacto nas rubricas [nao verificado]. A vedação à fabricação de batidas consta em `app/docs/LEIS.md:78`.
-
-### Pergunta 4 — Par curto isolado no mesmo dia civil
-
-**Regra responde se o par for válido e seu dia de início estiver identificado.**
-
-- A V6 separa jornadas pelo vão. Um vão de 11 h ou mais supera os três separadores. `app/docs/PROMPTS.md:2852`.
-- A L-085 atribui cada jornada ao seu próprio dia de início. `app/docs/LEIS.md:119`.
-- O realizado do dia seleciona todos os turnos pelo `data_turno` e soma os minutos líquidos dos fechados. `app/ponto/turnos.py:690,705,753`.
-- Existe regra específica para par de zero ou um minuto, que o considera marco sobrando. `app/docs/PROMPTS.md:1259`, `app/ponto/turnos.py:124,1493`.
-- L-031/L-032 decidem o desconto das pausas; L-115 decide a última saída após pausa fechada; L-132 depende da troca de vínculo; ENTRADA-IGUAL-SAIDA-V2 e L-097 tratam dos minutos nas pontas. Nenhuma dessas disposições cria exclusão geral de um segundo par válido do mesmo dia de jornada. `app/docs/LEIS.md:79,80,82,117,155,158`, `app/docs/CORTES.md:916`.
-
-| Caso | Pessoa | Resposta |
-|---|---|---|
-| 413 | col451 | Soma se for par válido com início no mesmo dia da outra jornada. |
-| 414 | col455 | Mesma regra. |
-| 415 | col467 | Mesma regra. |
-| 450 | col824 | Mesma regra. |
-
-Para as quatro linhas: `app/docs/LEIS.md:119`, `app/ponto/turnos.py:705,753`, `app/docs/PROMPTS.md:1259`.
-
-O anexo x_4 identifica os quatro casos, mas não fornece datas, marcas nem duração dos pares. O anexo x_5 reproduz somente os sete casos sem lei dos 346. A aplicação individual e os minutos dos quatro restantes estão [nao verificado].
-
-## 4. Os seis casos da ficha, em folga sem marcos
-
-O separador V6 permite resolver a geometria mesmo sem uma pausa declarada, se a classe e os papéis forem conhecidos. A L-085 determina o dia. A L-087 exige cuidado com papéis indeterminados. `app/docs/PROMPTS.md:2852`, `app/docs/LEIS.md:119,121`.
-
-| Pessoa e dia | Resposta pelo dado disponível |
-|---|---|
-| col382 17/12 | 19:24:21 E → 00:07:54 S → 00:58:59 E → 04:58:53 S. Vão interno de 51min05s. Em Base ou Plantão, uma jornada de 17/12. |
-| col382 18/12 | 19:25:15 E → 00:47:37 S → 01:27:32 E → 05:03:05 S. Vão interno de 39min55s. Em Base ou Plantão, uma jornada de 18/12. |
-| col438 09/09 | Marcas e cadastro [nao verificado]. |
-| col444 06/12 | Marcas e cadastro [nao verificado]. |
-| col474 19/12 | O anexo x_5 informa a cauda de 20/12 às 01:00 e 05:00 atribuída a 19/12. Sequência integral [nao verificado]. |
-| col474 20/12 | O anexo x_5 informa a cauda de 21/12 às 01:00 e 05:00 atribuída a 20/12. Sequência integral [nao verificado]. |
-
-Para as duas primeiras linhas, dados do anexo x_6 e aplicação de `app/docs/PROMPTS.md:2852`, `app/docs/LEIS.md:119`. Para as quatro restantes, faltam os fatos necessários à aplicação das mesmas regras.
-
-**Divergência no dado:** col382 em 18/12 possui marcos cadastrados 23:50–07:50, com pausa 03:50–04:50, no anexo x_6. Portanto, sua descrição como folga sem marcos precisa ser conferida. O fundamento para identificar esses papéis está em `app/docs/LEIS.md:121`.
-
-**Saldo dos seis:** duas respostas condicionadas à classe, duas com atribuição anterior informada pelo anexo e duas sem marcas disponíveis. Nenhuma decisão integral adicional certificável pelo material recebido. `app/docs/LEIS.md:138`.
-
-## 5. Fecho da parte zero
-
-- Os nove vãos têm resposta pelo separador vigente, ressalvada a identificação de pausa pela ata. `app/docs/PROMPTS.md:2852`.
-- Os três dias de entrada esquecida têm conduta definida e horas totais dependentes do DP. `app/docs/LEIS.md:652`.
-- Das quatro perguntas, três têm regra de encaminhamento ou decisão aplicável. Somente a atribuição do par contínuo entre vínculos exige esclarecimento de lei. `app/docs/LEIS.md:119,124,155`, `app/docs/PROMPTS.md:2852`.
-
-**A prova integral do contrato permanece pendente dos dados faltantes e da resposta sobre o caso 185.** `app/docs/LEIS.md:138`, `CLAUDE.md:235`.
-
-## 28/12 00:12 · sessao 56251cae78d9 · - · - · origem=Ronald (tmux)
-
-**B3 — PROCEDE e bloqueia.** A F4 introduziu a captura global de avisos na fotografia E4B. A publicação concorrente altera controle, confirma avisos e purga os antigos. A cerca atribui essas alterações ao ato fotografado, encontra alcance indeterminado e desfaz o savepoint. `app/chamados/services/foto_e4b.py:154–190,327–338`, `app/chamados/services/lista_resolver_lavrada.py:268–280,384–394,450–453`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:505,549–565`.
-
-**Cura mínima — duas linhas de produto que entram.**
-
-- Restaurar `('core', 'LogAuditoria'))}` em `foto_e4b.py:27`.
-- Restaurar `DecisaoPergunta, FollowupChamado)` em `foto_e4b.py:248`.
-- Remover os blocos `152–176` e `327–338`.
-
-O E4B é um comando sob ordem, sem requisição HTTP. As emissões legítimas exigem POST da Resolver. A retirada simultânea da fotografia e da lista de tabelas permitidas mantém qualquer DML do próprio ato em `AvisoResolver` proibido pelo coletor da conexão, inclusive em terceiro. `app/config/crons.py:910–912`, `app/core/observ.py:19`, `app/core/middleware.py:76–82`, `app/chamados/services/lista_resolver_lavrada.py:305–318`, `app/chamados/services/foto_e4b.py:97–123`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:493–495,558–565`.
-
-**RED e mutantes**
-
-- `test_e4b_c4_orm.py:309–325`. Reutilizar a fixture E4B em `TransactionTestCase` e a porta `emitir_evento_celula`. Intercalar publicação integral em outra conexão entre fotografias. Exigir evento persistido, controle renovado, aviso pendente confirmado e antigo purgado.
-- Mutante: reintroduzir `from chamados.models import AvisoResolver` e `guardar('avisos_resolver', AvisoResolver.objects.all(), lambda x: [])` antes do bloco das pautas.
-- `test_e4b_c4_orm.py:296–307`. Injetar emissão para terceiro pelo próprio ato e exigir rollback por `escrita_fora_da_foto:chamados_avisoresolver`.
-- Mutante: substituir `('core', 'LogAuditoria'))}` por `('core', 'LogAuditoria'), ('chamados', 'AvisoResolver'))}`.
-- Atualizar os testes sintéticos de `test_e4b_c4v7_memoria.py:441,503–527` preservando os cinco asserts e o total 77 de `test_e4c_f5_duble_conforme.py:35`. Corte x1(4), aviso dos atos na Resolver. O comando E4B continua sem emissor legítimo. [nao verificado]
-
-O marcador de auditoria proposto para B1, com modelo `AvisoResolver`, fica fora da fotografia seletiva dos sujeitos E4B e não aciona novamente o receiver de avisos. `foto_e4b.py:358–371`, `signals.py:478–489`.
-
-Estimativa de 60–80 linhas de teste. Contagem final e execução [nao verificado]. O diff x3 comprova a introdução da captura global pela F4. Identidade independente da main 952cabf7b [nao verificado].
-
-_7762 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7765 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
