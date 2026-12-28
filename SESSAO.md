@@ -6,10 +6,15 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 28/12/2026 08:29:24.** Transcript: `bcc6c45e-1e1d-4db2-9a32-a0507cb726cf.jsonl` (76.8 MB). Acoes na janela: **1904**.
+**Medido em 28/12/2026 08:34:30.** Transcript: `bcc6c45e-1e1d-4db2-9a32-a0507cb726cf.jsonl` (76.9 MB). Acoes na janela: **1909**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 08:32:32 | Bash | Marcar a colheita da junção dos botões | `python3 /tmp/claude-1001/s/593750919266/scratchpad/marca.py <<'FIM' R\|colhido CENTRAL-DE-ACAO-LISTA-F5 r_c17/r.rc (08:32 rc=0): a junção dos botões sem a tabela pronta passou no app chamados inteiro, 7.515 testes verdes, mais 287 da obra; faltam o caso de origem no navegador (r_n1) e a leitura da volta 2 FIM date` |
+| 08:32:26 | Bash | Espera única dos resultados das obras | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 3 )) $M; timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ]` |
+| 08:32:25 | Bash |  | `cut -c1-300 /tmp/claude-1001/-home-ronald-saas-hasner/af21eb55-7084-4f5a-bb42-4c260fe26c41/tasks/btsboum6q.output; bash /tmp/claude-1001/s/593750919266/scratchpad/colhe.sh '2026-12-28 08:21:28'` |
+| 08:31:41 | Bash | Espera única dos resultados das obras | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 3 )) $M; timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ]` |
+| 08:31:40 | Bash |  | `cut -c1-300 /tmp/claude-1001/-home-ronald-saas-hasner/af21eb55-7084-4f5a-bb42-4c260fe26c41/tasks/b8cdui0lc.output; bash /tmp/claude-1001/s/593750919266/scratchpad/colhe.sh '2026-12-28 08:21:28'; cd /home/ronald/saas-hasner; ls -la --time-sort=yes logs/CENTRAL-DE-ACAO-LISTA-F5/r_p1b/*.log* logs/PILHA-DA-BATIDA-RECALCULO-INLINE/r_f1v1b/*.log* 2>/dev/null \| head -5; tail -c 300 logs/PILHA-DA-BATIDA- ...` |
 | 08:26:32 | Bash | Espera única dos resultados das obras | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 3 )) $M; timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ]` |
 | 08:26:31 | Bash |  | `cut -c1-300 /tmp/claude-1001/-home-ronald-saas-hasner/af21eb55-7084-4f5a-bb42-4c260fe26c41/tasks/bw3437glt.output; bash /tmp/claude-1001/s/593750919266/scratchpad/colhe.sh '2026-12-28 08:21:28'` |
 | 08:21:25 | Bash | Espera única dos resultados das obras | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 3 )) $M; timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ]` |
