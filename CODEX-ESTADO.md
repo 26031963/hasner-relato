@@ -1,7 +1,211 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 06:50** · publicado em **28/12/2026 06:53** (UTC-3)
+> Ultima resposta processada: **28/12/2026 06:55** · publicado em **28/12/2026 06:58** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 06:55 · sessao 7c1544c92e55 · ESCOPO-POR-BASE · verificador · origem=Code
+
+RESUMO: bloqueia 3 | fila 3 | commit 71b1eccb73351e8cce3cef680e4de4b8268de52d | proximo: devolver ao Ronald (teto de 1 volta) | onde: app/colaboradores/views.py:364
+
+**BLOQUEIOS**
+
+1. **Calendário alheio continua exposto.** Supervisor com `ver_cadastro` solicita `/colaboradores/vincular/<cid-alheio>/painel/`. A busca irrestrita pelo PK permite abrir o colaborador alheio. A união acrescentada pela volta reincorpora seus calendários direto e padrão, exibindo nomes e dias. `app/colaboradores/views.py:327`, `app/colaboradores/views.py:364`, `app/templates/colaboradores/partials/painel_vinculo.html:213`.
+   - Falharia `test_painel_vinculo_recorta_calendarios_e_so_le_folgas` estendido ao GET de `self.ecs[5].colaborador_id`. `app/escala/tests/test_escopo_do_supervisor.py:206`.
+
+2. **Regressão no POST autorizado do supervisor.** Abra o modal, receba outra mensagem do colaborador e envie uma resposta normal. A resposta é gravada, mas a mensagem recebida permanece não lida. A condição nova abrange qualquer POST do supervisor. `app/chamados/views.py:987`, `app/chamados/services/fio.py:1117`, `app/chamados/services/painel.py:365`.
+   - Falharia `test_modal_recusa_sem_carimbar_e_preserva_a_leitura` ampliado com POST autorizado de resposta comum. `app/chamados/tests/test_o199_aceite_de_folga_decide_o_dia.py:218`.
+
+3. **Cache permite autorização vencida durante o pedido.** Supervisor acumulando setor DP inicia POST de aceite de folga no modal. Após a primeira consulta do recorte, outro admin remove seu setor pela porta `vincular_setor_usuario`. Retomado o primeiro pedido, a guarda de escrita reutiliza `False`, embora o perfil efetivo já seja supervisor de posto. `app/chamados/views.py:987`, `app/core/views_usuarios.py:210`, `app/colaboradores/mixins.py:197`, `app/chamados/services/validacao.py:546`.
+   - Falharia `test_folga_contestada_recortado` com os dois POSTs intercalados antes da guarda de escrita, exigindo recusa e ausência de folga nova. `app/chamados/tests/test_o199_aceite_de_folga_decide_o_dia.py:183`.
+
+**DEMAIS RESPOSTAS**
+
+- O POST recusado do modal deixa de carimbar a leitura. GET e carimbo dos perfis amplos conservam o comportamento anterior. `app/chamados/views.py:987`.
+- A recusa ainda emite a trilha obrigatória de log e o aviso da resposta. Sem HTMX, encaminha também mensagem Django. Persistência efetiva em sessão e emissão de push [nao verificado]. `app/core/respostas.py:199`, `app/core/recusa_critica.py:83`.
+- O calendário direto e o padrão do vínculo próprio continuam disponíveis. A lista e o objeto de TipoEscala no admin recebem o recorte. Os perfis amplos conservam o catálogo e os controles anteriores. `app/colaboradores/views.py:362`, `app/escala/admin.py:25`, `app/escala/escopo.py:18`.
+- A repetição da consulta de perfil por cartão foi eliminada. O teste entregue confirma deliberadamente que o mesmo objeto mantém a resposta velha após mudança de grupo. Produtor equivalente em comando ou cron [nao verificado]. `app/colaboradores/mixins.py:197`, `app/escala/tests/test_escopo_do_supervisor.py:277`, `app/chamados/tests/test_resolver_decide.py:1182`.
+
+**FILA — dono Code**
+
+- Admin de EscalaColaborador conserva a listagem e o filtro de tipos alheios, fora do cadastro TipoEscala alterado nesta fatia. `app/escala/admin.py:46`.
+- Painel conserva o botão de vincular escala recusado pelo servidor e a consulta de fase por `template_id` irrestrito, anteriores à volta. `app/templates/colaboradores/partials/painel_vinculo.html:151`, `app/colaboradores/views.py:508`, `app/colaboradores/views_fase.py:50`.
+- Saldo do RED textual registrado em x_1. Mordida específica contra a base [nao verificado]. `app/chamados/tests/test_o199_aceite_de_folga_decide_o_dia.py:324`.
+
+Classificação pelo `CLAUDE.md:166`. Identidade Git da cópia, execução dos testes e contagem atual de contas [nao verificado]. [nao verificado]
+
+## 28/12 06:54 · sessao e3abb4b52d7e · FOLHA-GESTAO-ETAPA-3 · leitura · origem=Code
+
+RESUMO: achado | itens 173 | sumiu 0 | na escrita diferente 84 | commit 1ccff577855bda0921c43df67cd8bb4a4a993e1b | proximo: resolver as diferenças que retiram leitura ou impedem gravação | onde: app/folha/services/gestao_fechamento.py:125-129
+| Nº e nome | Na nova: arquivo:linha | Comparação |
+|---|---|---|
+| R01 Competência anterior | app/templates/folha/_gestao_barra.html:3 | igual |
+| R02 Competência atual | app/templates/folha/_gestao_barra.html:4 | igual |
+| R03 Competência seguinte | app/templates/folha/_gestao_barra.html:5 | igual |
+| R04 Atualizado | app/templates/folha/_gestao_barra.html:6 | igual |
+| R05 Aviso de retrato desatualizado | app/folha/views_gestao.py:344-347 | na escrita diferente, acrescenta situação atual e hora da foto, conforme resposta x_3(3) |
+| R06 PDF | app/folha/views_retrato.py:439-455 | na escrita diferente, termos da Folha e responsáveis com zero omitidos |
+| R07 Raio-X | app/templates/folha/_gestao_barra.html:8-11 | igual |
+| R08 Tela anterior | app/folha/views_gestao.py:276-293 | na escrita diferente, em Mais > Tela anterior, item (5), preserva empresa e competência, perde contexto de retorno |
+| R09 Folha — total | app/folha/retrato_folha.py:1099 | igual |
+| R10 Entram | app/folha/retrato_folha.py:1090-1093 | igual |
+| R11 Bloqueados | app/folha/retrato_folha.py:1090-1095 | na escrita diferente, Falta resolver, com subtotal isolado dos bloqueados |
+| R12 Rescisão | app/folha/retrato_folha.py:1093 | igual |
+| R13 Admin | app/folha/retrato_folha.py:1097-1098 | igual |
+| R14 Colab | app/folha/retrato_folha.py:1049,1097 | na escrita diferente, Colaborador |
+| R15 Hoje | app/folha/retrato_folha.py:1097-1098 | na escrita diferente, aparece se positivo ou selecionado |
+| R16 Sem ação disponível | app/folha/retrato_folha.py:1097-1098 | na escrita diferente, aparece se positivo ou selecionado |
+| R17 Sem leitura (sistema) | app/folha/retrato_folha.py:1097-1098 | na escrita diferente, aparece se positivo ou selecionado |
+| R18 1 dia | app/folha/retrato_folha.py:1103-1107 | na escrita diferente, aparece também com saldo selecionado pelo endereço |
+| R19 2 a 5 | app/folha/retrato_folha.py:1103-1107 | na escrita diferente, aparece também com saldo selecionado pelo endereço |
+| R20 6 ou mais | app/folha/retrato_folha.py:1103-1107 | na escrita diferente, aparece também com saldo selecionado pelo endereço |
+| R21 Cadastro | app/folha/retrato_folha.py:1103-1107 | na escrita diferente, aparece também com saldo selecionado pelo endereço |
+| R22 Tipo | app/folha/retrato_folha.py:716-740,1036-1043,1079-1089 | na escrita diferente, Motivo com tipos agrupados |
+| R23 Legenda das cores | app/folha/retrato_folha.py:1049; app/templates/folha/_gestao_barra.html:20 | na escrita diferente, Colaborador |
+| R24 Empresa / Todas as empresas | app/templates/folha/_gestao_empresa.html:1-6 | igual |
+| R25 Dias que seguram, de | app/templates/core/_filtro_campos.html:43; app/templates/folha/gestao.html:34 | igual |
+| R26 Dias que seguram, até | app/templates/core/_filtro_campos.html:48; app/templates/folha/gestao.html:34 | igual |
+| R27 Nomes de A a Z, de | app/templates/core/_filtro_campos.html:59; app/templates/folha/gestao.html:34 | igual |
+| R28 Nomes de A a Z, até | app/templates/core/_filtro_campos.html:65; app/templates/folha/gestao.html:34 | igual |
+| R29 Praça | app/templates/core/_filtro_campos.html:75; app/templates/folha/gestao.html:34 | igual |
+| R30 Posto | app/templates/core/_filtro_campos.html:84; app/templates/folha/gestao.html:34 | igual |
+| R31 Escala | app/templates/core/_filtro_campos.html:93; app/templates/folha/gestao.html:34 | igual |
+| R32 Nome ou CPF | app/templates/core/_filtro_campos.html:106; app/templates/folha/gestao.html:34 | igual |
+| R33 Número do total filtrado | app/templates/core/_filtro_ativos.html:11 | igual |
+| R34 Filtro ativo e × | app/templates/core/_filtro_ativos.html:12-19 | igual |
+| R35 Sem filtro | app/templates/core/_filtro_ativos.html:20-22 | igual |
+| R36 Limpar filtros | app/templates/core/_filtro_ativos.html:24-29 | igual |
+| R37 Sem retrato lavrado | app/templates/folha/_gestao_lista.html:3-4 | na escrita diferente, aviso resumido, sem explicação de lavratura |
+| R38 Coluna LED | app/templates/folha/_gestao_lista.html:27,40 | na escrita diferente, LED acompanhado do texto Responsável |
+| R39 Clique no LED que filtra pelo dono ou balde | app/templates/folha/_gestao_lista.html:40; app/folha/views_gestao.py:42-43 | igual |
+| R40 Colaborador | app/templates/folha/_gestao_lista.html:27,36 | igual |
+| R41 Nome abre gaveta | app/templates/folha/_gestao_lista.html:36; app/folha/views_gestao.py:356 | na escrita diferente, link oculto para quem não possui permissão de cadastro |
+| R42 Posto | app/templates/folha/_gestao_lista.html:37 | na escrita diferente, sem posto quando ausente |
+| R43 Escala | app/templates/folha/_gestao_lista.html:38 | na escrita diferente, sem escala quando ausente |
+| R44 Por quê | app/templates/folha/_gestao_lista.html:39,46 | na escrita diferente, Motivo na linha e detalhe na seta |
+| R45 Dias que seguram | app/templates/folha/_gestao_lista.html:27,41 | na escrita diferente, cabeçalho Dias |
+| R46 Nenhuma pessoa no recorte | app/templates/folha/_gestao_lista.html:5-8,49-50 | na escrita diferente, mensagem adicional Nenhum motivo neste recorte |
+| R47 Ordem por balde, saldo e desempate | app/folha/views_gestao.py:81-105 | na escrita diferente, abertura agrupada por motivo, ordem preservada dentro dos grupos |
+| R48 Total no Raio-X | app/templates/folha/_retrato_raiox.html:28-29; app/folha/views_gestao.py:360 | igual |
+| R49 Ontem × hoje | app/templates/folha/_retrato_raiox.html:31-33 | igual |
+| R50 Enviadas hoje | app/templates/folha/_retrato_raiox.html:41 | igual |
+| R51 Enviadas 7d | app/templates/folha/_retrato_raiox.html:41 | igual |
+| R52 Abertas hoje | app/templates/folha/_retrato_raiox.html:42 | igual |
+| R53 Abertas 7d | app/templates/folha/_retrato_raiox.html:42 | igual |
+| R54 Respondidas hoje | app/templates/folha/_retrato_raiox.html:43 | igual |
+| R55 Respondidas 7d | app/templates/folha/_retrato_raiox.html:43 | igual |
+| R56 Tipo e quantidade | app/templates/folha/_retrato_raiox.html:54-55 | igual |
+| R57 LED do Raio-X | app/templates/folha/_retrato_raiox.html:67 | igual |
+| R58 Nome abre gaveta | app/templates/folha/_retrato_raiox.html:68-72 | igual |
+| R59 Motivo e detalhe | app/templates/folha/_retrato_raiox.html:74 | igual |
+| R60 Dias | app/templates/folha/_retrato_raiox.html:74 | igual |
+| R61 Nenhuma pessoa | app/templates/folha/_retrato_raiox.html:79-80 | igual |
+| R62 O que fazer · folha, competência | app/templates/folha/_retrato_o_que_fazer.html:28 | igual |
+| R63 Por quê | app/templates/folha/_retrato_o_que_fazer.html:33-39 | igual |
+| R64 Depende de | app/templates/folha/_retrato_o_que_fazer.html:33-39 | igual |
+| R65 O que destrava | app/templates/folha/_retrato_o_que_fazer.html:33-39 | igual |
+| R66 Tipo | app/templates/folha/_retrato_o_que_fazer.html:33-39 | igual |
+| R67 Dias | app/templates/folha/_retrato_o_que_fazer.html:33-39 | igual |
+| R68 Datas | app/templates/folha/_retrato_o_que_fazer.html:44-50 | igual |
+| R69 Sem porta | app/templates/folha/_retrato_o_que_fazer.html:47 | igual |
+| R70 Sem leitura | app/templates/folha/_retrato_o_que_fazer.html:47 | igual |
+| R71 Sem batida (rescisão) | app/templates/folha/_retrato_o_que_fazer.html:57-61 | igual |
+| R72 Links por dia, data e motivo | app/templates/folha/_retrato_o_que_fazer.html:67-87 | igual |
+| R73 Estado do dia e rótulo | app/templates/folha/_retrato_o_que_fazer.html:92-94 | igual |
+| R74 Legenda da gaveta | app/templates/folha/_retrato_o_que_fazer.html:102 | igual |
+| R75 Folha/Exportação do menu preservando o recorte | app/templates/folha/gestao.html:4-5; app/templates/base.html:346-356 | igual |
+| A01 Fechamento Mensal | app/templates/folha/gestao.html:16 | na escrita diferente, Folha |
+| A02 Voltar | app/templates/folha/gestao.html:10-12 | igual |
+| A03 Painel de Gestão | app/templates/folha/gestao.html:13-15 | igual |
+| A04 Competência anterior | app/templates/folha/_gestao_barra.html:3 | igual |
+| A05 Mês/ano atual | app/templates/folha/_gestao_barra.html:4 | na escrita diferente, MM/AAAA |
+| A06 Competência seguinte | app/templates/folha/_gestao_barra.html:5 | igual |
+| A07 Empresa / Todas as empresas | app/templates/folha/_gestao_empresa.html:1-5; app/folha/views_retrato.py:162-170 | na escrita diferente, guarda preferência da empresa |
+| A08 Filtrar | app/templates/folha/_gestao_empresa.html:1-2 | na escrita diferente, seleção automática, sem botão separado |
+| A09 Total, clique limpa filtro | app/folha/views_gestao.py:239-247 | na escrita diferente, Total do recorte de busca e motivos, limpa situação |
+| A10 Aprovados | app/folha/services/gestao_fechamento.py:40-42; app/folha/views_gestao.py:249-252 | na escrita diferente, zero oculto, item (2), filtro global |
+| A11 Turno aberto | app/folha/services/gestao_fechamento.py:32-34; app/folha/views_gestao.py:249-252 | na escrita diferente, zero oculto, item (2), filtro global |
+| A12 Sem ancora | app/folha/services/gestao_fechamento.py:35-36,82-90 | na escrita diferente, Sem âncora, contado ao abrir colunas, item (2) |
+| A13 Sem escala | app/folha/services/gestao_fechamento.py:30-31,86-88 | na escrita diferente, contador também abre lista filtrada |
+| A14 † Rescisao | app/folha/retrato_folha.py:1090-1093; app/templates/folha/_gestao_colunas.html:19-21 | na escrita diferente, balde da fotografia, perde contador e filtro vivo da tela anterior |
+| A15 Sem calculo | app/folha/services/gestao_fechamento.py:37-39; app/folha/views_gestao.py:249-252 | na escrita diferente, Sem cálculo, agora filtra a lista |
+| A16 Folha / Exportar | app/folha/views_gestao.py:285-286 | na escrita diferente, em Mais, link condicionado à permissão de exportar |
+| A17 Raio-X da competencia | app/folha/views_gestao.py:283-284 | na escrita diferente, Raio-X dia a dia, em Mais |
+| A18 Quem cobrar | app/folha/views_gestao.py:287-290 | na escrita diferente, transmite intervalo da competência e exige permissão de equipe para exibir |
+| A19 Reavaliar vazios | app/folha/views_gestao.py:293; app/templates/ponto/fechamento.html:91-98 | a um clique em Mais > Tela anterior, item (5) |
+| A20 Recalcular | app/folha/views_gestao.py:293; app/templates/ponto/fechamento.html:102-111 | a um clique em Mais > Tela anterior, item (5) |
+| A21 Total, card | app/folha/views_gestao.py:239-247 | na escrita diferente, quadro Situação, total do recorte |
+| A22 Ativos | app/folha/services/gestao_fechamento.py:24,97 | na escrita diferente, quadro Situação, zero omitido |
+| A23 Deslig. na janela | app/folha/services/gestao_fechamento.py:24,97 | na escrita diferente, Desligados |
+| A24 Afast./ferias | app/folha/services/gestao_fechamento.py:24,97 | na escrita diferente, Afast./férias, agora visível no quadro |
+| A25 Aprovados, card | app/folha/views_gestao.py:249-252 | na escrita diferente, quadro Situação, zero omitido |
+| A26 Pendentes, card | app/folha/services/gestao_fechamento.py:43-47 | na escrita diferente, somente aberto sem turno aberto, item (2) |
+| A27 Buscar... | app/templates/ponto/fechamento.html:167,185-187; app/docs/CORTES.md:2962 | não vem, item (6), busca antiga |
+| A28 Todos | app/folha/views_gestao.py:239-247 | na escrita diferente, Total abre colunas sem filtro de situação |
+| A29 Pendente | app/folha/services/gestao_fechamento.py:43-50 | na escrita diferente, Pendentes, definição literal de aberto |
+| A30 T. Aberto | app/folha/services/gestao_fechamento.py:32-43 | na escrita diferente, Turno aberto inclui aprovados com turno aberto |
+| A31 Aprovado | app/folha/views_gestao.py:249-252 | na escrita diferente, Aprovados, quadro Situação |
+| A32 Com Inc. | app/templates/ponto/fechamento.html:167,193; app/docs/CORTES.md:2962 | não vem, item (6), filtro de inconsistência |
+| A33 <50% | app/templates/ponto/fechamento.html:167,196; app/docs/CORTES.md:2962 | não vem, item (6), faixa |
+| A34 50–79 | app/templates/ponto/fechamento.html:167,197; app/docs/CORTES.md:2962 | não vem, item (6), faixa |
+| A35 80–99 | app/templates/ponto/fechamento.html:167,198; app/docs/CORTES.md:2962 | não vem, item (6), faixa |
+| A36 ✓ 100% | app/templates/ponto/fechamento.html:167,199; app/docs/CORTES.md:2962 | não vem, item (6), faixa |
+| A37 Cego | app/templates/ponto/fechamento.html:167,200; app/docs/CORTES.md:2962 | não vem, item (6), faixa |
+| A38 Recalcular, duplicado | app/folha/views_gestao.py:293; app/templates/ponto/fechamento.html:102-111 | a um clique em Mais > Tela anterior, item (5), pelo botão visível |
+| A39 ⚠ Sem cálculo | app/folha/views_gestao.py:249-252 | na escrita diferente, contador no quadro Situação |
+| A40 ⚠ Sem escala | app/folha/views_gestao.py:249-252 | na escrita diferente, contador no quadro Situação |
+| A41 Fechar período | app/templates/ponto/fechamento.html:167,223-234; app/docs/CORTES.md:2962 | não vem, item (6), fechar mês |
+| A42 Período fechado | app/templates/ponto/fechamento.html:167,236-237; app/docs/CORTES.md:2962 | não vem, item (6), bloco fechar mês |
+| A43 Motivo (obrigatório) | app/templates/ponto/fechamento.html:167,244-245; app/docs/CORTES.md:2962 | não vem, item (6), reabrir mês |
+| A44 Reabrir período | app/templates/ponto/fechamento.html:167,238-248; app/docs/CORTES.md:2962 | não vem, item (6), reabrir mês |
+| A45 Mensagens e avisos do ato | app/templates/base.html:338; app/templates/base_app.html:92 | na escrita diferente, mensagem flutuante, sem bloco próprio |
+| A46 Colaborador, nome e clique na linha | app/templates/folha/_gestao_colunas.html:10-17 | na escrita diferente, seta abre pessoa, nome abre cadastro |
+| A47 Caixa de seleção | app/templates/ponto/_fech_linha.html:4; app/docs/CORTES.md:2962 | não vem, item (6), aprovar selecionados |
+| A48 † Data do desligamento | app/templates/folha/_gestao_colunas.html:19-22 | igual |
+| A49 Prontidao, %, barra e horas previstas/apuradas | app/templates/folha/_gestao_pessoa.html:5-14 | na escrita diferente, explicações ao passar o mouse reduzidas |
+| A50 ✓ entra, espelho, sem cod, cód. inválido, rescisao, não medido | app/templates/folha/_gestao_colunas.html:27-33 | na escrita diferente, coluna própria e explicações reduzidas |
+| A51 Link HE sem decisão, dia e minutos | app/templates/folha/_gestao_colunas.html:32; app/templates/folha/_gestao_pessoa.html:1-4,23 | igual |
+| A52 Posto | app/templates/folha/_gestao_colunas.html:34 | igual |
+| A53 Escala e A definir | app/templates/folha/_gestao_colunas.html:35-39 | igual |
+| A54 Causa provavel, com evidência | app/templates/folha/_gestao_colunas.html:41-43; app/templates/folha/_gestao_pessoa.html:28-29 | na escrita diferente, Causa provável, também na pessoa aberta |
+| A55 Trabalhadas | app/templates/folha/_gestao_colunas.html:44 | igual |
+| A56 Noturnas | app/templates/folha/_gestao_colunas.html:45 | igual |
+| A57 Extras | app/templates/folha/_gestao_colunas.html:46 | igual |
+| A58 DSR | app/templates/folha/_gestao_colunas.html:47 | igual |
+| A59 T.Ab. | app/templates/folha/_gestao_colunas.html:48; app/folha/services/gestao_fechamento.py:157 | na escrita diferente, T. abertos |
+| A60 Status — Aprovado, T. Aberto, Pendente, Sem dados | app/templates/folha/_gestao_colunas.html:49; app/folha/services/gestao_fechamento.py:37-51 | na escrita diferente, exportado fica sem etiqueta, conforme x_3(1) |
+| A61 Reabrir pessoa | app/templates/folha/_gestao_pessoa.html:53-75; app/folha/services/gestao_fechamento.py:123-129 | na escrita diferente, exige abrir pessoa, dispensa confirmação, oculta ato em competência guardada e para pessoa fora do escopo cadastral |
+| A62 Nenhum colaborador | app/templates/folha/_gestao_colunas.html:57-58 | na escrita diferente, Nenhuma pessoa neste recorte |
+| A63 Carregando mais N | app/templates/folha/_gestao_colunas.html:76-81; app/folha/views_gestao.py:185 | na escrita diferente, páginas de 50, avanço manual |
+| A64 Ordem pior para melhor | app/folha/services/gestao_fechamento.py:83-84,165-169; app/ponto/services/fechamento_lista.py:138-143 | igual |
+| A65 Ordenar pelas 11 colunas | app/templates/folha/_gestao_colunas.html:63-67; app/folha/services/gestao_fechamento.py:146-169 | na escrita diferente, 12 colunas, ordenação global, sem persistência local da ordem |
+| A66 Redimensionar coluna e ajuste por duplo clique | app/templates/folha/gestao.html:53-66; app/static/js/hasner-table.js:131-190 | na escrita diferente, mesma operação, preferência de largura própria da nova tabela |
+| A67 ← Página | app/templates/folha/_gestao_colunas.html:77 | na escrita diferente, Anterior |
+| A68 Página N de N, N registros | app/templates/folha/_gestao_colunas.html:78 | na escrita diferente, pessoas |
+| A69 → Página | app/templates/folha/_gestao_colunas.html:79 | na escrita diferente, Próxima |
+| A70 Seletor de página | app/templates/folha/_gestao_colunas.html:3-7,80 | igual |
+| A71 Selecione um colaborador | app/templates/folha/_gestao_colunas.html:12-17 | na escrita diferente, seta na linha, sem frase inicial |
+| A72 Carregando... | app/templates/folha/gestao.html:9,36 | na escrita diferente, Carregando… |
+| A73 Nome da pessoa no painel | app/templates/folha/_gestao_colunas.html:11-17,51-54 | na escrita diferente, nome permanece na linha acima do detalhe |
+| A74 Empresa no painel | app/templates/folha/_gestao_colunas.html:17; app/templates/colaboradores/partials/_cabecalho_drawer.html:38 | na escrita diferente, empresa na gaveta de cadastro, ausente no detalhe da seta |
+| A75 Posto no painel | app/templates/folha/_gestao_colunas.html:34,51-54 | na escrita diferente, posto permanece na linha acima do detalhe |
+| A76 Status no painel | app/templates/folha/_gestao_pessoa.html:25; app/folha/services/gestao_fechamento.py:107-114 | na escrita diferente, situação pelo fechamento gravado |
+| A77 Ver espelho, link direto | app/templates/folha/_gestao_pessoa.html:19-22; app/folha/views_gestao.py:357 | na escrita diferente, link direto condicionado à condição de gestor |
+| A78 Perfil | app/templates/folha/_gestao_colunas.html:17; app/templates/colaboradores/partials/painel_colaborador.html:147-154 | na escrita diferente, pela gaveta de cadastro |
+| A79 Trabalhadas no painel | app/templates/folha/_gestao_pessoa.html:33 | na escrita diferente, fechamento gravado, item (3) |
+| A80 Noturnas no painel | app/templates/folha/_gestao_pessoa.html:34 | na escrita diferente, fechamento gravado, item (3) |
+| A81 Extras no painel | app/templates/folha/_gestao_pessoa.html:35 | na escrita diferente, fechamento gravado, item (3) |
+| A82 DSR no painel | app/templates/folha/_gestao_pessoa.html:36 | na escrita diferente, fechamento gravado, item (3) |
+| A83 Banco H. | app/templates/folha/_gestao_pessoa.html:42 | na escrita diferente, Banco de horas gravado, sem vermelho no negativo |
+| A84 Turnos abertos | app/templates/folha/_gestao_pessoa.html:40 | na escrita diferente, número gravado, sem etiqueta colorida |
+| A85 Inconsistências | app/templates/folha/_gestao_pessoa.html:41 | na escrita diferente, número gravado, sem etiqueta colorida |
+| A86 Aprovado em | app/templates/folha/_gestao_pessoa.html:26 | igual |
+| A87 Ausências, quantidade, data, tipo e status | app/templates/folha/_gestao_pessoa.html:46-48 | na escrita diferente, exibe inclusive zero e sem mensal, status em texto |
+| A88 Justificativas, quantidade, data, tipo e status | app/templates/folha/_gestao_pessoa.html:49-51 | na escrita diferente, exibe inclusive zero e sem mensal, status em texto |
+| A89 Resolva os N turnos abertos antes de aprovar | app/templates/folha/_gestao_pessoa.html:69-71 | na escrita diferente, aviso pelo número gravado |
+| A90 Aprovar fechamento | app/templates/folha/_gestao_pessoa.html:61-75; app/folha/services/gestao_fechamento.py:123-129 | na escrita diferente, restrições adicionais na exibição do botão, porta preservada |
+| A91 Fechamento aprovado em data/hora | app/templates/folha/_gestao_pessoa.html:25-26 | na escrita diferente, Situação Aprovado e Aprovado em
+
+[truncado em 20000 de 35649 caracteres]
 
 ## 28/12 06:50 · sessao f01c6ac00308 · - · - · origem=Ronald (tmux)
 
@@ -909,178 +1113,4 @@ RED-CERTO, mutantes, suíte, igualdade OFF, medidas de consultas, consumo financ
 
 **LEI-AKITA** — origem=`app/ponto/services/espelho.py:178`, testemunha=`conta_pendente` e número gravado, RED=os do lote 2, quem-mais-le=cartão, PDF, calendário, furos, app e rescisão, juízes novos=0, padrão=Single Source of Truth.
 
-## 28/12 05:32 · sessao 3785919bf7f2 · FOLHA-GESTAO-ETAPA-3 · construtor · origem=Code
-
-RESUMO: achado | produto 90 de 90, teste 150 de 150 | proximo: Code confere REDs, mutantes e sonda | onde: app/folha/retrato_folha.py:1643
-
-**Decisões construídas**
-
-- D-1 — Carga restrita a pessoa, dia e geradora. A carga direta continua completa. `app/escala/alimentacao.py:54-83`.
-- D-2 — A escolha continua em `vinculo_do_dia`, incluindo a alimentação das geradoras pelo `mais=`. `app/escala/alimentacao.py:248,376-379`.
-- D-3 — Frescor em duas consultas para todo o universo, preservando ordem e rótulos. `app/folha/retrato_folha.py:1643-1674`.
-- D-4 — Corte adicional dos campos e junções dos vínculos na abertura por motivos. O clique individual continua recebendo o vínculo completo. `app/folha/views_gestao.py:216,320`, `app/escala/alimentacao.py:155-158`.
-
-**Consultas**
-
-Pelo anexo x_2, saem 14 consultas do frescor (16 → 2). A redução prevista para dezembro é empresa 2 de 37 → 23 e Todas de 36 → 22. `app/folha/retrato_folha.py:1652-1657`. [nao verificado]
-
-**RED-CERTO**
-
-| RED | BASE prevista | Teste | [nao verificado]
-|---|---|---|
-| 4.1 | Cai, 5 contra 17 consultas | `app/folha/tests/test_frescor_do_retrato.py:165` |
-| 4.2 | Passa | `app/folha/tests/test_frescor_do_retrato.py:183` |
-| 4.3 | Cai pela presença do DNA no SQL | `app/escala/tests/test_carregadores_contrato.py:146` |
-| 4.4 | Passa | `app/escala/tests/test_carregadores_contrato.py:159` |
-| 4.5 | Passa, pela leitura estática | `app/folha/tests/test_gestao_situacao.py:220` |
-
-Execução dos REDs [nao verificado].
-
-**Mutantes para o Code aplicar**
-
-- **4.1** — `app/folha/retrato_folha.py:1661-1662`
-
-  Antes:
-  ```python
-  _lav = _lavras.get((_eid, _m, _an))
-  _novo = _fechamentos.get((_eid, _m, _an))
-  ```
-
-  Depois:
-  ```python
-  _r = RetratoFolha.objects.filter(empresa_id=_eid, mes=_m, ano=_an).first()
-  _lav = _r.lavrado_em if _r is not None else None
-  _novo = FechamentoMensal.objects.filter(
-      colaborador__empresa_id=_eid, mes=_m, ano=_an
-  ).aggregate(_x=Max('atualizado_em'))['_x']
-  ```
-
-- **4.2** — `app/folha/retrato_folha.py:1655-1662`
-
-  Trocar `.values_list('colaborador__empresa_id', 'mes', 'ano')` por `.values_list('mes', 'ano')`, a chave do mapa por `(_m, _an)` e a leitura por `_fechamentos.get((_m, _an))`.
-
-- **4.3** — `app/escala/alimentacao.py:376`
-
-  `_cels = celulas_do_periodo(_ids, _ini, _fim, somente_geradora=True)` → `_cels = celulas_do_periodo(_ids, _ini, _fim)`.
-
-- **4.4** — `app/escala/alimentacao.py:290`
-
-  `ger = getattr(cel, 'escala_geradora_id', None)` → `ger = None`.
-
-- **4.5** — `app/folha/services/gestao_fechamento.py:82`
-
-  `por_id = {f.colaborador_id: f for f in mensais}` → `por_id = {c.pk: f for c in pessoas if (f := mensais.filter(colaborador_id=c.pk).first()) is not None}`.
-
-- **D-4**, guarda adicional em `app/folha/tests/test_gestao_situacao.py:353` — trocar `somente_vigencia=not colunas` por `somente_vigencia=False` em `app/folha/views_gestao.py:321`.
-
-**Guardas existentes**
-
-Os carregadores mantêm os argumentos anteriores. Conferir especialmente os dublês de aridade fixa em `app/ponto/tests/test_juiz_unico_eventos.py:168` e `app/ponto/tests/test_ramo2_heranca_vao.py:585,640`, caso alcancem o novo argumento `somente_geradora`. [nao verificado]
-
-**Entrega e pendências**
-
-Diff de sete arquivos, com 57 inclusões e 33 exclusões de produto e 147 inclusões e três exclusões de testes. Leitura sintática por AST e `git diff --check` passaram. [nao verificado]
-
-Suite, mutantes, igualdade dos números nos dez recortes e metas de 202 ms e 262 ms [nao verificado]. [nao verificado]
-
-LEI-AKITA: origem=app/escala/alimentacao.py:376, testemunha=CelulaDia.escala_geradora por vinculo_do_dia, RED=4.1–4.5, quem-mais-le=app/ponto/services/fechamento_lista.py:83, app/folha/services/ranking_he.py:141, app/folha/fora_da_folha.py:227, juizes novos=0, padrao=Single Source of Truth.
-
-## 28/12 05:22 · sessao eb35b1517a60 · ESCOPO-POR-BASE · leitura · origem=Code
-
-RESUMO: E | mesma classe: sim | regressao da volta: 2 | ja no ar hoje: 4 | perguntas de lei: 0 | onde: CLAUDE.md:277
-
-**Contagem:** P3 e P4 são regressões em relação à versão anterior à volta. Somente P3 é inédito em relação ao ar. P4 reabre uma falha herdada. `app/templates/core/config/usuarios_ad.html:191`, `app/colaboradores/services/desligamento.py:186-188`.
-
-As comparações foram feitas pelas cópias dos três hashes. A identidade Git delas está [nao verificado].
-
-## 1. Mesma classe? Sim.
-
-- x_2, bloqueio 1: “Escalada em dois passos”. x_4, bloqueios 1 e 2: acesso superusuário mediante credencial anterior à promoção. `app/core/credenciais.py:257-267,298-306`.
-- x_2, bloqueio 5: “CPF antigo regravado silenciosamente”. x_4, bloqueios 4 e 5: restauração silenciosa de dados antigos. `app/colaboradores/services/colaborador.py:163-168`.
-
-O gatilho do LAÇO por classe está satisfeito. `CLAUDE.md:223-227`.
-
-## 2. Impacto
-
-| Bloqueio x_4 | Universo e frequência conhecidos |
-|---|---|
-| 1. Senha própria | 16 comuns com `gerir_usuarios`, 17 comuns ativos potencialmente promovíveis. 20 resets por comuns e uma promoção em 180 dias. Coincidência e exploração [nao verificado]. `x_5_producao_hoje.txt:2,10,15-16` |
-| 2. WebView | Mesmo universo. Uma promoção em 180 dias. Quantidade de links emitidos e intercalações [nao verificado]. `x_5_producao_hoje.txt:2,10,15` |
-| 3. Ficha errada | 10 superusuários podem promover. Uma promoção em 180 dias. Trocas de ficha durante a resposta [nao verificado]. `x_5_producao_hoje.txt:2,15` |
-| 4. Agendamento | Um agendamento vivo. Zero colaboradores diretamente ligados a superusuário. Uma conta da equipe diretamente ligada a colaborador. A identidade do agendamento e sua frequência de substituição [nao verificado]. `x_5_producao_hoje.txt:12-15` |
-| 5. Formulário antigo | 16 comuns podem editar postos. Número de editores de cadastro, contas expostas e frequência de alteração do documento [nao verificado]. `x_5_producao_hoje.txt:11-13` |
-
-Colaboradores efetivamente afetados, minutos por competência e dinheiro exportado errado [nao verificado]. A medida disponível não permite dispensar a proteção expressamente exigida pelo corte. `CLAUDE.md:250-253`, `app/docs/CORTES.md:2871`.
-
-## 3. Comparação com o ar
-
-`3935:` identifica a versão no ar. Referências sem prefixo identificam a volta.
-
-| Bloqueio | Hoje | Passos no ar | Passos na volta |
-|---|---|---|---|
-| 1 | **Pior** | Comum redefine senha de super diretamente. Também pode redefinir senha de comum antes da promoção, que conserva a senha. `3935:app/core/views_usuarios.py:70-89,324-352` | Reset direto recusado. Promoção troca senha. Troca da própria senha iniciada anteriormente sobrescreve a provisória. `app/core/credenciais.py:65-69,257-267,298-306` |
-| 2 | **Pior** | Promoção conserva credencial e links. Usuário autenticado emite e consome link com a conta promovida. `3935:app/core/views_usuarios.py:82-83`, `3935:app/api/views.py:2995-3023`, `3935:app/core/views.py:1252-1259` | Promoção invalida links pendentes. Emissão iniciada antes pode terminar depois. Consumo iniciado antes também pode carregar a conta já promovida. `app/core/credenciais.py:266`, `app/api/views.py:2995-3023`, `app/core/views.py:1252-1259` |
-| 3 | **Não existe** | Promoção somente recarrega a ficha. `3935:app/templates/core/config/usuarios_ad.html:177-192` | Super promove uma conta, seleciona outra e recebe a primeira senha na segunda ficha, sem identificação do titular. `app/templates/core/config/usuarios_ad.html:112-125,185-192` |
-| 4 | **Igual no efeito** | Cadastro antigo restaura agendamento substituído. Cron aceita o histórico anterior e bloqueia a conta. `3935:app/colaboradores/services/colaborador.py:152-161`, `3935:app/colaboradores/services/desligamento.py:160-166,230-231` | Cadastro continua restaurando data e motivo anteriores. Cron reconhece a intenção antiga e efetiva sem conferir o privilégio do autor. `app/colaboradores/services/colaborador.py:163-168`, `app/colaboradores/services/desligamento.py:161-188,233-234` |
-| 5 | **Igual** | Formulário aberto com valor A, alteração para B, envio do formulário antigo. A é gravado novamente no cadastro e no login. `3935:app/colaboradores/views.py:1545-1552,1584-1587` | Repete os passos porque A é interpretado como alteração expressa. `app/colaboradores/views.py:1562-1569,1601-1606` |
-
-**O que a chave efetivamente fecha:**
-
-| Poder da conta comum hoje | Porta fechada pela chave |
-|---|---|
-| Alterar setor de conta, criar, editar ou excluir setor | `3935:app/core/views_usuarios.py:191-206,239-254,356-385` → `app/core/views_usuarios.py:217-227,268-278,388-411` |
-| Conceder e retirar direitos | `3935:app/core/views_quadro.py:14-45` → `app/core/views_quadro.py:22-23` |
-| Criar conta da equipe | `3935:app/core/views_usuarios.py:262-280,309-316` → `app/core/views_usuarios.py:289-290,335-345` |
-| Alterar perfil de colaborador | `3935:app/colaboradores/views.py:1727-1737` → `app/core/credenciais.py:186-197` |
-| Editar dados, redefinir senha e bloquear diretamente superusuário | `3935:app/core/credenciais.py:185-204` → `app/core/credenciais.py:65-69,245-253,270-280` |
-
-Nenhum dos cinco demonstra ampliação de autorização direta frente ao ar. P3 cria uma possibilidade nova de entregar senha superusuária à pessoa errada, que passaria a ter acesso indevido. Entrega efetiva [nao verificado]. `app/templates/core/config/usuarios_ad.html:185-192`.
-
-## 4. Julgamento pelo PRINCÍPIO
-
-| Bloqueio | No ar | Na volta |
-|---|---|---|
-| 1 | Bug herdado | «Entrega obrigatoria [...] nao cumprida». Proteção da senha superusuária incompleta. |
-| 2 | Bug herdado | «Entrega obrigatoria [...] nao cumprida». A credencial anterior ainda permite alcançar a conta protegida. |
-| 3 | Inexistente | «Regressao criada pela volta». |
-| 4 | Corrupção herdada | «Corrompe ou mistura dado em silencio». A volta também reabre a efetivação que a primeira construção recusava. |
-| 5 | Corrupção herdada | «Corrompe ou mistura dado em silencio» e «bug provado no caminho da fatia». |
-
-Fundamento dos cinco: `CLAUDE.md:166-171`, `app/docs/CORTES.md:2871,2882`. Nenhum reúne as condições para saldo elegível de ESTRUTURA. `CLAUDE.md:169-173`.
-
-## 5. Decisão E — encerrar
-
-A redução possível por mera retirada de código não fecha o portão.
-
-| Retirada examinada | Consequência |
-|---|---|
-| Apresentação da senha nova em `app/templates/core/config/usuarios_ad.html:179-195` | Elimina P3, mas deixa a senha provisória sem entrega ao promotor. |
-| Troca de senha acrescentada em `app/core/credenciais.py:257-267`, `app/core/views_usuarios.py:99` e `app/core/admin.py:170-174` | Reabre x_2 nº 1, que já existe no ar. P1 e P2 voltam inclusive na sequência simples. |
-| Dispensa de autorização do cron em `app/colaboradores/services/desligamento.py:186-188,234` | Reabre x_2 nº 4, interrupção do lote, inexistente no ar. Permanece a restauração silenciosa do agendamento. |
-| Proteção acrescentada em `app/colaboradores/services/colaborador.py:163-168` | Reabre x_2 nº 5, existente no ar. P5 continua. |
-
-A cura de x_2 nº 6, ordem das travas administrativas, pode permanecer. `app/core/admin.py:137-191`. Sua permanência não resolve os cinco bloqueios.
-
-**DECIDIDO PELA LEI — CLAUDE.md:277-281, PRINCÍPIO: E | contestavel.**
-
-Teto gasto, entrega obrigatória incompleta e nenhuma redução admissível demonstrada. Perguntas de lei: zero. Outra volta exige novo aval de escopo. `CLAUDE.md:203-207,231-236`.
-
-## 6. As duas opções
-
-- **Encerrar e guardar a cópia.** Zero linhas novas. Continuam abertas as portas atuais de alteração de contas e direitos. `3935:app/core/views_usuarios.py:324-352`.
-- **Autorizar mais uma volta.** Estimativa de 50–86 linhas de produto e 105–165 de teste, a confirmar [nao verificado]. Até a prova final, permanece o risco de acesso indevido e restauração de dados antigos. `CLAUDE.md:166-171`. [nao verificado]
-- P1: 18–30 + 30–45 linhas. `app/core/credenciais.py:298`, `app/core/views.py:286`, `app/api/views.py:2880`, `app/api/views_core.py:1203`.
-- P2: 20–32 + 35–50. `app/api/views.py:2995`, `app/core/views.py:1252`.
-- P3: 3–6 + 10–20. `app/templates/core/config/usuarios_ad.html:191`.
-- P4: 1–3 + 15–25. `app/colaboradores/services/colaborador.py:163`.
-- P5: 8–15 + 15–25. `app/templates/colaboradores/editar.html:48`, `app/colaboradores/views.py:1562`.
-- Provas concentradas em `app/core/tests/test_chave_contas.py:191,323,546,752` e `app/core/tests/test_webview_bridge.py:22`. Contagem efetiva [nao verificado].
-
-## 7. Quatro pontos e miolo
-
-- **Quatro pontos:** nenhuma dependência da chave demonstrada nos respectivos caminhos. Podem construir e pousar independentemente, respeitados os próprios avais e portões. `app/chamados/views.py:458-478`, `app/chamados/services/resolver_caso.py:270-290`, `app/escala/admin.py:20-28`, `app/escala/views_wizard.py:166-178`. Conteúdo efetivo de `refs/rescaldo/escopo-quatro3` [nao verificado].
-- **Miolo:** pode construir em cópia expressamente. A chave no ar não é condição literal para seu pouso. Este depende da ordem e da equivalência comprovada dos 33 direitos. Contrato e prova efetiva [nao verificado]. `app/docs/CORTES.md:2872,2879-2882`, `app/docs/PROMPTS.md:3677`.
-
-O setor Campo espera o miolo. A virada espera a competência entregue e o aval específico. `app/docs/CORTES.md:2870,2877-2878`.
-
-_7885 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7887 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
