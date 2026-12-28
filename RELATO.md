@@ -27347,3 +27347,4 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 16:17 colhido ESCOPO-POR-BASE construtor_miolo3/r.rc (16:17 rc=0): lote 3 do miolo em cópia, 239 linhas de produto de 330 e 478 de teste; a trava antiga do /admin/ que ele aponta é a que a cura a56fa876f já fecha. Revisão, commit e prova em seguida
 - 16:17 colhido ESCOPO-POR-BASE verif_ch8/r.rc (16:16 rc=0): RESUMO: achado / bloqueia 0 / fila 2 / commit a56fa876ff69b6c2e972c03c5bb3265b6783af4a / proximo: RED, mutante e suite / onde: app/core/tests/test_chave_contas.py:594
 - 16:17 ESCOPO-POR-BASE construtor_uac4 aberto às 16:17, na vaga que o miolo3 deixou
+- 16:21 CENTRAL-DE-ACAO-LISTA-F5, botões: gravados em 4d7567438 sobre o topo do comboio (012abac2f), sem a chave; ruff, mypy e atomicidade limpos; prova r_j2 armada (código certo e 8 defeitos), atrás das suítes do comboio

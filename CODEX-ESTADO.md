@@ -1,7 +1,59 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 16:17** · publicado em **28/12/2026 16:18** (UTC-3)
+> Ultima resposta processada: **28/12/2026 16:19** · publicado em **28/12/2026 16:23** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 16:19 · sessao b562db7b2cf9 · TXT-RESCISAO-DOMINIO · construtor · origem=Code
+
+RESUMO: achado | produto 57 de 70, teste 168 de 170 | proximo: Code certificar REDs, mutantes e conflitos com a BASE | onde: app/folha/services/rescisao_txt.py:29
+
+## Decisões
+
+- **D-1** — Recusa do dia lavrado em outra competência, com a data. `app/folha/services/rescisao_txt.py:169`
+- **D-2** — Recusa da ciência administrativa posterior à conta com parcela suscetível. `app/folha/services/rescisao_txt.py:70`
+- **D-3** — Recusa da autorização sem prova de inclusão na conta, inclusive após apuração de furo. `app/folha/services/rescisao_txt.py:75`
+- **D-4** — Prova compartilhada em `_conta_lavrada_em`. `app/folha/services/rescisao_txt.py:29`
+- **D-5** — Três frases aprovadas, acompanhadas da data. `app/folha/views_rescisao.py:92-94,110`
+- **D-6** — Dia e ajuste lidos na mesma consulta. `app/folha/services/rescisao_txt.py:153`
+
+O veredito incorpora as recusas e a emissão bloqueia a geração. `app/folha/services/rescisao_veredito.py:213,221` · `app/folha/services/rescisao_emissao.py:84`
+
+## REDs e mutantes para o Code
+
+| RED | Teste | Troca literal no produto que deve derrubá-lo | [nao verificado]
+|---|---|---|
+| C1a — Renomeação | `test_rescisao_txt.py:463` | `if divergentes:` → `if False:` |
+| C1b — Homônimos | `test_rescisao_txt.py:466` | Idem |
+| C1c — Cadastro | `test_rescisao_txt.py:469` | Idem |
+| C2 — Folga desautorizada | `test_rescisao_gaveta_he.py:86` | `recusas.append({'motivo': 'he_decisao_posterior', 'data': decisao.data})` → `pass` |
+| C3a — Retrato | `test_rescisao_txt.py:521` | `if not retrato and not carimbo_de_furo_incerto:` → `if True:` |
+| C3b — Apuração de furo | `test_rescisao_txt.py:530` | Idem |
+| C3 — Ajuste retratado | `test_rescisao_txt.py:538` | Remover `and ajustes[0].evento_origem != 'retrato'` |
+
+Mutantes em `app/folha/services/rescisao_txt.py:38,73,171,174`. REDs escritos antes da cura. Resultado de execução [nao verificado].
+
+## Vizinhos afetados
+
+D-3 conflita com duas expectativas da BASE, identificadas por leitura.
+
+- O teste que aceita HE positiva em retrato sem ajuste original deverá receber recusa. `app/folha/tests/test_rescisao_txt.py:554-566`
+- O teste que aceita emitir apenas o atraso após retratar uma autorização sem prova deverá receber recusa. `app/folha/tests/test_rescisao_txt.py:568-594`
+
+As duas asserções foram preservadas. Execução [nao verificado].
+
+## Recusas conservadoras
+
+- Dia de competência antiga ainda não paga. `app/folha/services/rescisao_txt.py:169`
+- Ciência inicial posterior à conta com adicional noturno legítimo. `app/folha/services/rescisao_txt.py:70`
+- Retrato ou apuração de furo com autorização correta, mas sem ajuste íntegro que comprove a data da conta. `app/folha/services/rescisao_txt.py:29-43`
+
+## Conferência pendente
+
+- Guarda de igualdade byte a byte escrita em `app/folha/tests/test_rescisao_txt.py:472`.
+- Sintaxe dos quatro arquivos conferida por AST.
+- Suíte, REDs executados, mutantes, igualdade geral do mensal e incidência em produção [nao verificado]. [nao verificado]
+
+Diff entregue na cópia, sem commit. Os três casos cabem no apetite. [nao verificado]
 
 ## 28/12 16:17 · sessao 0fb74d669d07 · ESCOPO-POR-BASE · construtor · origem=Code
 
@@ -579,80 +631,4 @@ Diff entregue na cópia, sem commit e sem execução de suite ou migration. [nao
 
 LEI-AKITA: origem=app/chamados/views_resolver.py:304, testemunha=escritores existentes, RED=testes dos dois lados, quem-mais-le=Central, Resolver e trilha, juizes novos=0, padrao=Single Source of Truth. [nao verificado]
 
-## 28/12 15:45 · sessao 8cf512986836 · ESCOPO-POR-BASE · construtor · origem=Code
-
-RESUMO: achado | produto 326 de 420, teste 443 de 480 | proximo: Code verificar RED-CERTO, mutantes e suite, resolver a ligação da conta de preparação | onde: app/colaboradores/services/estrutura.py:333
-
-## Decisões
-
-- **D-1.** Escritor único com autorização por `tem_acao`, trava da revisão, transação, conferência de revisão, auditoria estrita e incremento. `app/colaboradores/services/contas_setores.py:126`
-- **D-2.** Classificação expressa, código permanente, preservação do número nas famílias JSP/SUP e JDP/DP e conferência dos nomes existentes, inclusive inativos. `app/colaboradores/services/contas_setores.py:40,67,148`
-- **D-3.** Conta de preparação criada inativa, com senha inutilizável e sem concessão de permissões. Campo recusado. `app/colaboradores/services/contas_setores.py:58,166`
-- **D-4.** Reserva normalizada única, grafia, tipo e proprietária anulável na exclusão do usuário. `app/colaboradores/models.py:766`
-- **D-5.** Conferência central da reserva nas quatro portas de escrita de nome. `app/colaboradores/services/contas_setores.py:29`
-- **D-6.** Reserva e escrita de nome usam a mesma trava da revisão. `app/colaboradores/services/contas_setores.py:22`
-- **D-7.** Conjunto de praças da conta, substituído integralmente e validado pela lista elegível. `app/colaboradores/services/contas_setores.py:89,178`, `app/colaboradores/queries.py:98`
-- **D-8.** Pôr, trocar e retirar titular pelas operações existentes de `estrutura.py`, preservando os períodos e a recusa de quem tem postos. **Pendência:** as operações de ligação existentes exigem conta ativa. Isso impede associar titular a uma conta de preparação inativa. A restrição permanece respeitada. `app/colaboradores/services/contas_setores.py:186`, `app/colaboradores/services/estrutura.py:333,416,440,474`
-- **D-9.** Duas migrations exclusivamente de criação de tabelas, reversíveis, sem atribuições iniciais ou permissões novas. `app/colaboradores/migrations/0061_nome_reservado_conta.py:12`, `app/colaboradores/migrations/0062_conta_praca.py:8`
-
-**Decisão técnica contestável:** o número legado é preservado quando o setor expressamente escolhido corresponde à família antiga. Em outro setor escolhido, aplica-se a geração normal. `app/colaboradores/services/contas_setores.py:67`
-
-## Escritores de username
-
-| Escritor | Comportamento |
-|---|---|
-| Tela antiga | Consulta reserva antes de criar usuário. `app/core/views_usuarios.py:303` |
-| Admissão pela ficha | Consulta reserva dentro da transação de criação. `app/colaboradores/views.py:1418` |
-| Troca de CPF | Consulta reserva depois de reler e travar a conta vinculada. `app/colaboradores/views.py:1606` |
-| Admin | Formulários de inclusão e edição consultam reserva, considerando a proprietária. `app/core/admin.py:115,177` |
-| Escritor novo | Gera e reserva o código da preparação na mesma transação. `app/colaboradores/services/contas_setores.py:166` |
-| Bootstrap | Exceção expressamente mantida. `app/tenants/bootstrap.py:34` |
-| Usuário técnico | Exceção expressamente mantida. `app/core/utils.py:19`, `app/core/management/commands/garantir_user_sistema.py:13` |
-
-**Caminhos adicionais fora da conferência:** criação de `sistema_bot` e usuários das fixtures do comando de smoke. Permanecem fora do recorte autorizado. `app/ponto/management/commands/marcar_abandono_provisorio.py:36`, `app/chamados/management/commands/smoke_chamados.py:69,164`
-
-## RED-CERTO
-
-Testes escritos. Execução dos RED, GREEN e mutantes pendente de certificação pelo Code. **[nao verificado]** [nao verificado]
-
-| RED | Prova escrita | Mutante literal a aplicar |
-|---|---|---|
-| R1 | JSP06 conserva login, senha, grupos e as 33 respostas, reserva JSP06/SUP06 e recebe Curitiba. `app/colaboradores/tests/test_contas_setores_escritor.py:58` | Após `_reservar(codigo, usuario, 'codigo')`, inserir `usuario.username = codigo` e `usuario.save(update_fields=['username'])`. |
-| R2 | Colisão com `sup01` inativo, salto para SUP02, GER01 e preservação do número JDP. `app/colaboradores/tests/test_contas_setores_escritor.py:83,95` | Retirar `if any(atual.casefold() == normalizado for atual in usuarios.values_list('username', flat=True).iterator()):` e seu retorno. |
-| R3 | Duas criações concorrentes e disputa entre a reserva e a tela antiga. A revisão obsoleta exige nova tentativa. `app/colaboradores/tests/test_contas_setores_escritor.py:304,344` | `RevisaoContas.objects.select_for_update().get_or_create(pk=1)` → `RevisaoContas.objects.get_or_create(pk=1)`. |
-| R4 | Recusa amigável nas quatro portas, incluindo inclusão e alteração no Admin. `app/colaboradores/tests/test_contas_setores_escritor.py:109,125,133,150` | Retirar, individualmente, os blocos condicionados a `erro_nome_reservado(username)`, `erro_nome_reservado(cpf_limpo)`, `erro_nome_reservado(_cpf_novo, colaborador.usuario_id)` e `erro_nome_reservado(nome, self.instance.pk)`. |
-| R5 | Proprietária consegue salvar seu nome. `app/colaboradores/tests/test_contas_setores_escritor.py:162` | Retirar `if usuario_id is not None:` e `reservas = reservas.exclude(dona_id=usuario_id)`. |
-| R6 | Reserva permanece após exclusão e recusa grafias diferentes. `app/colaboradores/tests/test_contas_setores_escritor.py:166` | `on_delete=models.SET_NULL` → `on_delete=models.CASCADE` na proprietária da reserva, com equivalente na migration. |
-| R7 | Duas praças, substituição integral e recusa de cada entrada inválida. `app/colaboradores/tests/test_contas_setores_escritor.py:178` | `for pk in ids` → `for pk in ids[:1]`. Separadamente, retirar `or not ids`, a conferência de tipo, `if elegiveis != set(ids):`, `filter(ativa=True)`, `exclude(nome__iexact='A definir')` e `exclude(nome__iexact='T')`. |
-| R8 | Segunda tela com revisão velha recusada. `app/colaboradores/tests/test_contas_setores_escritor.py:192` | Retirar `or linha.revisao != revisao`. |
-| R9 | Falha da trilha desfaz usuário, classificação, reserva, praça, contador e revisão. `app/colaboradores/tests/test_contas_setores_escritor.py:200` | Retirar `@transaction.atomic` de `executar`, envolver as escritas em `with transaction.atomic():` e deslocar `observ.evento(...)` para depois desse bloco. |
-| R10 | Troca entre titular de ficha e externo, histórico, praças, senha, sessão e recusa por postos. Retirada e rollback de troca inválida. `app/colaboradores/tests/test_contas_setores_escritor.py:216,240` | Inserir `ContaPraca.objects.filter(conta=conta).delete()` ao encerrar a ligação. Separadamente, retirar a chamada de encerramento do período anterior. |
-| R11 | Comum com `gerir_usuarios` e superusuário inativo recusados em todos os atos. `app/colaboradores/tests/test_contas_setores_escritor.py:254` | Retirar `if not tem_acao(ator):` e seu `raise`. |
-| R12 | Preparação sem privilégios e recusada no site, API e Admin, inclusive com senha conhecida plantada no teste. `app/colaboradores/tests/test_contas_setores_escritor.py:272` | `is_active=False` → `is_active=True`. |
-| R13 | Ida, volta, ida, ausência de atribuições e restrições das tabelas novas. `app/colaboradores/tests/test_contas_setores_migration.py:13` | Individualmente, `operations = []`, retirada de `unique=True`, retirada de `UniqueConstraint` e acréscimo de `migrations.RunPython(migrations.RunPython.noop)` sem reversão. |
-
-Prova complementar da trilha com ator, fotografias e revisão. Mutante: `ator=ator` → `ator=None` ou `antes=None`. `app/colaboradores/tests/test_contas_setores_escritor.py:292`
-
-## Migrations e travas
-
-- **0061:** índice único de `nome_normalizado` em `colaboradores_nomereservadoconta`, FK para `auth_user` e preservação da reserva por `SET_NULL` na exclusão pelo ORM. `app/colaboradores/migrations/0061_nome_reservado_conta.py:14`
-- **0062:** unicidade do par conta/praça em `colaboradores_contapraca`, com ambas as referências protegidas. `app/colaboradores/migrations/0062_conta_praca.py:10`
-
-A serialização entre escritores usa a linha única de `colaboradores_revisaocontas`. `app/colaboradores/services/contas_setores.py:22`
-
-## Vizinhos para conferência
-
-- `app/colaboradores/tests/test_contas_setores_catalogo.py:383,407` — o teste de reversão do M1 restaura somente 0060 em sua limpeza. Precisa restaurar também as migrations posteriores.
-- `app/core/tests/test_chave_contas.py:524,833,955,993` — retrato das portas antigas, matriz dos 33 direitos e censo de privilégios. Precisa ser conferido diante do escritor acrescentado.
-- `app/core/tests/test_censo_escritas.py:313,354` — conferência dos novos modelos e das portas declaradas em `app/core/portas.py:470`.
-- `app/core/management/commands/gerar_diagrama.py:45`, `app/docs/ARQUITETURA.mmd:159`, `app/docs/MAPA.md:12` — incorporar o escritor à representação arquitetural.
-
-## Conferência pendente
-
-- Análise sintática dos 11 arquivos e `git diff --check` concluídos. Execução funcional dos testes, migrations, concorrência PostgreSQL e mutantes **[nao verificado]**. [nao verificado]
-- Caso de origem em execução e igualdade dos 33 direitos em produção **[nao verificado]**.
-- Associação de titular à preparação inativa pendente pela recusa existente de `estrutura.py`. `app/colaboradores/services/estrutura.py:333`
-
-**LEI-AKITA:** origem=app/core/views_usuarios.py::_criar_usuario_sistema, testemunha=NomeReservadoConta e RevisaoContas, RED=R1 a R13, quem-mais-le=as quatro portas que escrevem username, juizes novos=0, padrao=Parallel Change.
-
-_8023 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8024 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
