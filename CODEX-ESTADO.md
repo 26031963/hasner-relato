@@ -1,7 +1,138 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 04:06** · publicado em **28/12/2026 04:09** (UTC-3)
+> Ultima resposta processada: **28/12/2026 04:14** · publicado em **28/12/2026 04:14** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 04:14 · sessao 8e327c2e23a4 · CENTRAL-DE-ACAO-LISTA-F4 · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 0 | commit a6718802fa77e1a4638a7a23d50b0b926b04d498 | proximo: encerrar sem pouso | onde: app/chamados/services/lista_resolver_lavrada.py:333
+
+**B1 — Classe ainda aberta.** Mesmo bloqueio de x_5, pela perda da proteção contra o reaparecimento de decisões. CLAUDE.md:166–172.
+
+1. Com trilha gravada, duas abas, novo login e outra conta estão cobertos. A consulta independe da sessão. Sem trilha, a cobertura depende da marca de emergência. app/chamados/services/resolver_lavrado.py:112–118.
+2. **Sequência bloqueante:** POST `decidir` → falham os avisos, a invalidação e a auditoria → decisão confirma → falha o INSERT da marca no `on_commit` → outra conta abre Resolver e encontra o caso antigo na tabela pronta. Existe ainda uma janela entre o commit e a gravação bem-sucedida da marca. app/chamados/views_resolver.py:430–447, app/chamados/services/lista_resolver_lavrada.py:324–343.
+3. RED faltante: `test_B1_login_novo_sem_trilha_e_marca_acaba`, atingindo também o INSERT em `django_session`. O ato permanece gravado, mas falham a resposta de sucesso e a garantia de leitura viva. app/chamados/tests/test_resolver_lavrado.py:422–457.
+4. A marca contém somente `resolver=True`, sem identidade autenticada. A invalidação de sessões por login exige `_auth_user_id`. Abertura ou derrubada de sessão por colisão com chave autenticada [nao verificado]. app/chamados/services/lista_resolver_lavrada.py:332–334, app/core/views.py:29–42.
+5. **Isolamento entre clientes incompleto.** A tabela é compartilhada e o CRC32 admite colisão. Conferi em memória que `cliente_16wtkpz` e `cliente_1v8pxjl` produzem `d428c0dd`. Ambos são nomes admitidos pela porta de provisionamento. Uma marca de um cliente força leitura viva no outro. O `test_B1_marca_de_outro_cliente` falharia com esse par. app/config/settings/saas.py:22–53, app/tenants/views.py:43–54, app/tenants/services.py:5–11, app/chamados/tests/test_resolver_lavrado.py:511–518.
+6. Com relógios concordantes, a montagem iniciada antes do commit conserva a marca, ainda que termine depois. A expiração de 30 minutos supera a validade de 25 minutos da geração antiga. Limpeza efetiva das sessões [nao verificado]. app/chamados/services/lista_resolver_lavrada.py:333–343, app/chamados/services/resolver_lavrado.py:20–27.
+7. Com relógios divergentes, um publicador dois minutos adiantado pode carimbar uma fotografia anterior ao commit com hora posterior à marca. A comparação libera a tabela cedo demais. O teste das duas abas falharia com essa divergência. app/chamados/services/lista_resolver_lavrada.py:271–282,341–343, app/chamados/tests/test_resolver_lavrado.py:464–509.
+8. A trilha recebe baixa por UUID e usuário na próxima integral bem-sucedida que a enxergar. O cron dispara a cada dez minutos. Falha persistente da baixa estrita pode manter todos no ao vivo indefinidamente, pois desfaz a publicação e inexiste prazo alternativo. Tempo efetivo [nao verificado]. app/chamados/services/lista_resolver_lavrada.py:346–352,438–478, app/config/crons.py:431–432.
+
+**B4 — Classe ainda aberta.** A recusa de deadlock prevista em x_6 continua incompleta. CLAUDE.md:166–172.
+
+9. O `40P01` propagado e aquele capturado diretamente por `salvar_tipo` recebem rollback e a frase inteira. A mudança para `FOR NO KEY UPDATE` elimina a incompatibilidade anterior com a FK do vínculo novo. app/chamados/services/limbo_folgas.py:101–144, app/escala/services/cadastro_tipo.py:440–444.
+10. **Sequência bloqueante:** POST `aceitar_folga_limbo` → grava template → fechamento do LIMBO → `40P01` dentro de uma operação protegida pelo best-effort do S143 ou da auditoria → savepoint local desfaz essa operação → aceite continua e confirma. A exceção jamais chega ao tratamento exterior. app/chamados/views.py:464–467, app/chamados/services/limbo_folgas.py:120–144, app/chamados/signals.py:117–135, app/core/observ.py:138–154.
+11. RED faltante: ampliar `test_B4_deadlock_engolido`, empregando a mesma injeção SQL real de `40P01` na auditoria do aceite. Falharia a exigência de `RECUSA` e fotografia intacta. app/chamados/tests/test_resolver_decide.py:1747–1766, app/core/auditoria.py:17–26.
+12. O `40P01` eventualmente levantado pelo callback da marca após o commit também cairia na captura exterior, produzindo a frase «Nada foi gravado» depois da confirmação. app/chamados/services/lista_resolver_lavrada.py:333–334, app/chamados/services/limbo_folgas.py:99–144.
+13. O fechamento mantém as travas do template e das empresas durante os chamados, adquirindo também travas de colaborador, disputa, chamado e eventualmente contador DP. A consulta dos LIMBO segue a ordenação decrescente de criação. app/chamados/services/limbo_folgas.py:99–140, app/chamados/models.py:120,798–799, app/chamados/services/fecho_runtime.py:131–143.
+14. Há caminho para push síncrono durante esse fechamento. O LIMBO nasce com `data_inicio`, o receiver julga a célula do dia e o cartório pode abrir cobrança com push. Uma falha posterior no aceite pode desfazer essa cobrança após o envio. Incidência concreta [nao verificado]. app/ponto/management/commands/detectar_ausencias.py:223–234,790–799, app/chamados/signals.py:235–247, app/ponto/services/cartorio.py:2177–2182.
+15. Na Central antiga, `registrar_log` captura suas próprias exceções. As validações explícitas da escrita de pauta recebem departamento, âncora e texto válidos por construção. Nenhuma porta alcançável de `ValidationError` após `salvar_tipo` foi identificada. app/core/auditoria.py:17–26, app/chamados/services/fecho_runtime.py:58–84,124–143, app/pautas/services.py:176–188.
+
+**Retiradas e testes** [nao verificado]
+
+- Não encontrei leitor ou escritor remanescente de `resolver_leitura_viva`, `chave_sessao_resolver` ou `_semantica`. A proteção migrou para trilha e marca. Existência de sessões antigas cuja única proteção fosse o dicionário [nao verificado]. app/chamados/services/resolver_lavrado.py:30–45,112–120, app/chamados/services/lista_resolver_lavrada.py:324–352.
+- Os REDs de B1 exercitam a perda de proteção por sessão. Os de B4 distinguem `40P01` de `22012` e exercitam concorrência por duas conexões. A fotografia B4 não inclui auditoria, notas ou push. app/chamados/tests/test_resolver_lavrado.py:439–518, app/chamados/tests/test_resolver_decide.py:1737–1820.
+- O acerto de `test_B4_editor_legado` endureceu a prova. O editor permanece travado até a resposta, que deve chegar em quatro segundos com a mensagem inteira. Permanecem as verificações de ausência de gravação e sucesso na repetição. app/chamados/tests/test_resolver_decide.py:1674–1715.
+- As barreiras das duas conexões são explícitas. B1 congela e avança o relógio deliberadamente. B4 admite ambas as vítimas do deadlock na transferência. Há limites de execução sujeitos ao escalonamento, sem depender de coincidência temporal para estabelecer a ordem. app/chamados/tests/test_resolver_lavrado.py:464–509, app/chamados/tests/test_resolver_decide.py:1774–1820.
+
+A cópia contém os trechos examinados, mas não possui metadados Git. Identidade independente do commit, execução das provas e ocorrências em produção [nao verificado]. [nao verificado]
+
+## 28/12 04:10 · sessao e93d0ee1e19a · PILHA-DA-BATIDA-RECALCULO-INLINE · construtor · origem=Code
+
+RESUMO: verde | produto 64 de 110, teste 220 de 220 | proximo: Code executar RED-CERTO, mutantes e suíte | onde: app/chamados/reconciliador.py:1599
+
+Diff entregue na cópia, sem commit. Análise sintática e `git diff --check` concluídos. Certificação dos testes pelo Code **[nao verificado]**. [nao verificado]
+
+## Decisões
+
+- **L3-1** — Predicado compartilhado de idade superior a 600 segundos ou cinco falhas. Inclui obrigações sem pedido e exclusões sem quitação. `app/chamados/reconciliador.py:1599`
+- **L3-2** — Vigia alarma e identifica colaborador, batida e evento pelos IDs. `app/chamados/management/commands/reconciliar_chamados.py:134`
+- **L3-3** — Deduplicação pelos IDs dos eventos mortos. `app/chamados/management/commands/reconciliar_chamados.py:116`
+- **L3-4** — Listagem nominal protegida por `ver_saude_sistema`, com mensagem para lista vazia. `app/core/views_config.py:595,612`, `app/templates/core/config/saude.html:24`
+- **L3-5** — Dublê em memória adaptado às dependências do lote 2, preservando suas asserções. `app/ponto/tests/test_os6_turno_aberto_saida.py:82,165,351,480,529,560`
+
+## RED e mutantes
+
+Provas escritas. Motivo efetivo dos REDs e morte dos mutantes **[nao verificado]**.
+
+| Prova | Defeito literal proposto |
+|---|---|
+| Idades 599, 600 e 601. `app/ponto/tests/test_batida_recalculo_fila_vigia.py:53` | `criado_em__lt` → `criado_em__lte`. Alternativamente, retirar `+ contas_adicionais` da soma. |
+| Cinco falhas em 20 segundos. `app/ponto/tests/test_batida_recalculo_fila_vigia.py:58` | `\| Q(esgotado=True)` → `& Q(esgotado=True)`. |
+| Financeiro baixado, ordinário morto. `app/ponto/tests/test_batida_recalculo_fila_vigia.py:64` | `recalculado_em__isnull=True` → `processado_em__isnull=True`. |
+| Alarme persiste após falha e desaparece com baixa. `app/ponto/tests/test_batida_recalculo_fila_vigia.py:70` | Acrescentar `tentativas=0` ao filtro dos pedidos alarmáveis. |
+| Falha tripla e exclusão sem quitação. `app/ponto/tests/test_batida_recalculo_fila_vigia.py:83` | Retirar, individualmente, os `casos.extend(...)` de `batidas` e `excluidas`. Retirar `~Exists(quitacao)` do leitor de exclusões. |
+| Obrigação jovem com cinco falhas. `app/ponto/tests/test_batida_recalculo_fila_vigia.py:104` | Substituir `.filter(alarme)` das batidas excepcionais por `.filter(criado_em__lt=agora - timedelta(seconds=600))`. |
+| Permissão e sigilo nominal. `app/ponto/tests/test_batida_recalculo_fila_vigia.py:114` | `if not tem_acao(request.user, 'ver_saude_sistema'):` → `if False:`. Separadamente, acrescentar o nome do colaborador à saída do comando. |
+| L3-3, contagem única. `app/ponto/tests/test_batida_recalculo_fila_vigia.py:122` | `contas_adicionais = sum(conta['evento_id'] not in mortos_ids for conta in contas)` → `contas_adicionais = len(contas)`. |
+| Tela vazia. `app/ponto/tests/test_batida_recalculo_fila_vigia.py:128` | Retirar o bloco `{% empty %}` e sua mensagem. |
+
+## Caso de origem
+
+**col707, 24/12/2026, 07:00:07, competência 01/2027.**
+
+A prova usa a porta real do app, duas conexões e relógio congelado. O cadastro sintético estabelece previamente o esperado pela regra para uma entrada ainda sem par, com zero minutos trabalhados, HE, noturno e atraso, e um turno aberto. `app/ponto/tests/test_batida_recalculo_fila_igualdade.py:195`
+
+| Defeito | Mutante literal |
+|---|---|
+| Conta antes da resposta | Inserir `contar(dias)` no início da tentativa de emissão, em `app/ponto/registro_batida.py:328`. |
+| Perda da obrigação no commit | `_pedir_conta_da_batida(batida, dias, quando, motivo)` → `transaction.on_commit(lambda: _pedir_conta_da_batida(batida, dias, quando, motivo))`. `app/ponto/registro_batida.py:306` |
+
+Minutos reais e cadastro de produção de col707 **[nao verificado]**.
+
+## Testes vizinhos [nao verificado]
+
+- Vigia ampliado para provar o alarme e preservar o caráter de leitor. `app/ponto/tests/test_o_outbox_celula.py:557`
+- Dublê OS6 atualizado para ordenação, obrigações excepcionais, travas e relógio do consumidor. `app/ponto/tests/test_os6_turno_aberto_saida.py:82`
+
+## O que a fatia 2 recebe
+
+- Pedidos financeiros identificáveis, inclusive após cinco falhas. `app/chamados/reconciliador.py:1614`
+- Obrigações excepcionais e exclusões identificáveis até a quitação. `app/ponto/registro_batida.py:354,373`
+- Alarme financeiro compartilhado entre os leitores operacionais e a tela autorizada. `app/chamados/reconciliador.py:1599`
+
+A idade das exclusões utiliza o instante registrado na trilha da exclusão, cujo conteúdo preserva colaborador e dias atingidos. `app/ponto/registro_batida.py:379,562`
+
+**Pendente de certificação:** RED-CERTO, mutantes, suíte inteira, concorrência PostgreSQL, caso de origem na sombra e medição do tempo da conta **[nao verificado]**. [nao verificado]
+
+LEI-AKITA: origem=app/chamados/reconciliador.py::eventos_mortos, testemunha=EventoCelula.pedido_recalculo e marca da batida, RED=os do lote 3, quem-mais-le=vigia e Saúde do Sistema, juizes novos=0, padrao=Single Source of Truth
+
+## 28/12 04:10 · sessao 4e9b37824681 · BOTAO-PRESO-NO-ENVIANDO · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 2 | commit dd9b5bbe037e823bad71a02ed1ff044929082440 | proximo: devolver ao construtor | onde: app/templates/holerite/_drawer_celula.html:62
+
+### Bloqueios
+
+**1. Regressão no botão Ver mais.** A regra retirada também dava feedback à paginação.
+
+- Abrir uma célula com mais de 50 pessoas, clicar em Ver mais e aguardar a resposta. O htmx marca o próprio botão, que permanece habilitado. A regra antiga aplicava opacidade `.75` e cursor `progress`. A nova perdeu esse efeito. `app/holerite/views.py:529`, `app/templates/holerite/_celula_lista.html:160-163`, `app/templates/holerite/_drawer_celula.html:59-62` (x_1).
+- Teste que falharia: usar a população de `app/holerite/tests/test_selo_barra_drawer.py:221-235`, reter o GET e conferir os estilos computados durante a espera.
+
+**2. O filtro pode destravar o envio ainda em andamento.** Defeito preexistente no caminho da fatia, que viola a própria L5. `CLAUDE.md:166-171`, `app/docs/LEIS-UI.md:56-60`.
+
+- Mudar a praça, clicar em Validar e enviar antes da resposta do filtro e deixar o GET terminar primeiro. A resposta substitui a lista e recria o botão habilitado, enquanto o POST original continua. Outro clique pode disparar novo POST. Vale também para Reenviar. `app/templates/core/_filtro_campos.html:75-80`, `app/templates/core/_filtro_universal.html:20-24`, `app/templates/holerite/_celula_parcial.html:7-9`, `app/core/tests/vendor/htmx-1.9.10.min.js:1`.
+- Teste que falharia: ampliar o percurso de `app/core/tests/test_smoke_holerite_botao_envio.py:41-50` para entregar o GET 200 com o POST pendente e exigir a continuidade da trava, do rótulo de espera e um único POST.
+
+### Demais verificações
+
+1. **Causa original fechada nos dois botões.** Indicador e desabilitado têm contadores distintos. `onload` (500 e 204), `onerror`, `ontimeout` e `onabort` executam `lr()`. O htmx tem timeout padrão zero. `app/templates/holerite/_celula_lista.html:31,39`, `app/core/tests/vendor/htmx-1.9.10.min.js:1`. Exceções durante o processamento da resposta antes de `lr()` têm ocorrência em produção [nao verificado].
+
+2. **Indicador compartilhado.** Filtros e paginação marcam seus próprios emissores. Dois POSTs compartilham o contador do formulário, com cada botão desabilitado individualmente. Outros produtores de botões desabilitados dentro desse formulário [nao verificado]. O cursor dos botões de envio continua sujeito ao `not-allowed !important`. `app/templates/holerite/_drawer_celula.html:42-62`, `app/core/tests/vendor/htmx-1.9.10.min.js:1`, `app/static/css/hasner-ponto.css:547-557`.
+
+3. **Clique duplo imediato:** um POST. Clicar no outro botão dispara outro POST, comportamento já existente. `app/templates/holerite/_celula_lista.html:27-41` (x_1).
+
+4. **Swap normal:** formulário e botões retornam em repouso após o assentamento. O teste cobre ambas as cascas, forçando `base_app.html` no segundo percurso. A página DP efetiva estende `base.html`. `app/core/tests/test_smoke_holerite_botao_envio.py:52-55,76-84`, `app/templates/holerite/matriz_dp.html:1`.
+
+5. **Outros consumidores:** Resolver e gaveta do posto controlam seus rótulos por JS próprio. Estão fora dos seletores alterados. A paginação é a regressão identificada no bloqueio 1. `app/templates/chamados/partials/_js_resolver.html:50-69`, `app/templates/colaboradores/partials/_gaveta_posto_script.html:152-153`.
+
+6. **Selo fortalecido.** Passou a exigir os atributos dos dois botões e as duas regras de troca. O navegador cairia no código antigo pelo rótulo preso após 500/rede, mesmo com `disabled` retirado. `app/holerite/tests/test_selo_feedback_envio.py:85-110`, `app/core/tests/test_smoke_holerite_botao_envio.py:103-110`.
+
+### Fila
+
+- **Holerite/serviços:** concorrência preexistente entre os dois verbos, com possibilidade de ambos lerem o estado anterior ao carimbo. Duplicidade efetiva [nao verificado]. `app/holerite/views.py:553-581`, `app/holerite/servicos.py:92-115`.
+- **Testes Holerite:** cobrir POST 204, timeout, cancelamento e ausência da classe residual. O 204 atual é do filtro. `app/core/tests/test_smoke_holerite_botao_envio.py:30-50,103-110`.
+
+Execução dos testes e identidade Git da cópia [nao verificado]. [nao verificado]
 
 ## 28/12 04:06 · sessao e10d708ea572 · TXT-RESCISAO-DOMINIO · verificador · origem=Code
 
@@ -1202,195 +1333,4 @@ Diff entregue na cópia, sem commit. Os oito arquivos Python alterados passaram 
 
 
 
-## 28/12 02:53 · sessao 651831805d79 · ESCOPO-POR-BASE · construtor · origem=Code
-
-RESUMO: verde | produto 58 de 60, teste 120 de 120 | proximo: Code executar RED-CERTO, mutantes e suíte | onde: app/core/credenciais.py:253
-
-## Entrega
-
-- **P1:** promoção troca a senha na mesma transação, apresenta a provisória ao promotor e invalida tokens WebView pendentes. Rebaixamento conserva a senha. `app/core/views_usuarios.py:99`, `app/core/admin.py:170`, `app/core/credenciais.py:253`
-- **P2:** sucesso devolve JSON e o clique apresenta a senha ou recarrega a ficha. `app/core/views_usuarios.py:105`, `app/templates/core/config/usuarios_ad.html:190`
-- **P3:** cron consuma a intenção gravada pelo escritor compartilhado de acesso. `app/colaboradores/services/desligamento.py:186`, `app/core/credenciais.py:156`
-- **P4:** as quatro portas do Admin travam Colaborador antes de User. `app/core/admin.py:137,154,163,177,185`
-- **P5:** CPF relido sob trava, com exceção da alteração expressa pelo cadastro. `app/colaboradores/services/colaborador.py:164`, `app/colaboradores/views.py:1603`
-- **P6:** retirado pelo teto de testes, conforme a ordem do brief. `app/templates/colaboradores/partials/painel_colaborador.html:163`
-
-## REDs e mutantes para plantar
-
-Todos os resultados de execução abaixo estão **[nao verificado]**.
-
-| Prova | Trecho da cura | Defeito a plantar |
-|---|---|---|
-| P1 · Promoção web, teste linha 160 | `senha_temp = credenciais.senha_de_promocao(user, request) if user.is_superuser else None` | `senha_temp = None` | [nao verificado]
-| P1 · Promoção Admin, teste linha 160 | `if change and obj.is_superuser and 'is_superuser' in form.changed_data:` | `if False and change and obj.is_superuser and 'is_superuser' in form.changed_data:` | [nao verificado]
-| P1 · WebView, teste linha 160 | `atual.tokens_webview.filter(usado_em__isnull=True).update(usado_em=timezone.now())` | Retirar essa linha | [nao verificado]
-| P1 · Sigilo, teste linha 160 | `depois={'mecanismo': 'temporaria_gerada'}` | `depois={'mecanismo': 'temporaria_gerada', 'senha': senha_temp}` | [nao verificado]
-| P1 · Rebaixamento, teste linha 151 | `senha_temp = credenciais.senha_de_promocao(user, request) if user.is_superuser else None` | `senha_temp = credenciais.senha_de_promocao(user, request)` | [nao verificado]
-| P2 · Navegador, teste linha 191 | `return JsonResponse({'ok': True, 'username': user.username, 'senha_temp': senha_temp})` | `return resposta_acao(request, ok=True, msg='Nivel de ' + user.username + ' atualizado.', redirect_url=reverse('core:editar_usuario_admin', args=[uid]))` | [nao verificado]
-| P3 · Cron, teste linha 323 | Escolha de `conta` em `desligamento.py:186-187` | `conta = credenciais._travar_alvo(dono.usuario_id, ator)` | [nao verificado]
-| P4 · Individual, teste linha 481 | `credenciais._travar_colaboradores_das_contas([obj.pk])` | Retirar a chamada e seu `if obj is not None:` | [nao verificado]
-| P4 · Lote, teste linha 481 | Aquisição em `admin.py:186-188` | Substituir as três linhas por `contas = list(queryset.select_for_update().order_by('pk'))` | [nao verificado]
-| P5 · CPF antigo, teste linha 546 | `reservados.add('cpf')` | Substituir por `pass` | [nao verificado]
-| P5 · CPF intencional, teste linha 677 | `salvar_inteiro(colaborador, 'cadastro', cpf_trocou=_cpf_trocou)` | `salvar_inteiro(colaborador, 'cadastro')` | [nao verificado]
-
-Referências dos testes na tabela relativas a `app/core/tests/test_chave_contas.py`.
-
-## Testes vizinhos [nao verificado]
-
-- RED10 exige agora HTTP 200 no sucesso e conserva 302 na recusa. `app/core/tests/test_chave_contas.py:151`
-- RED22 foi ampliado para executar o comando duas vezes na data agendada. `app/core/tests/test_chave_contas.py:323`
-- As contraprovas de credenciais comuns, CPF intencional e desligamento/reativação permanecem disponíveis ao Code. `app/core/tests/test_chave_contas.py:650,677,687`
-
-## Conferência
-
-- HEAD conferido na BASE `8af092ee400f28c9513ca0571c6d62b5d15af4d4`. Diff na cópia, sem commit.
-- Sintaxe Python conferida por AST. `git diff --check` sem ocorrências.
-- Censo de escritas de privilégio com contagens iguais às da base. `app/core/portas.py:548-565`
-- Suíte, REDs efetivos, mutantes, Chromium, concorrência de emissão/consumo WebView e troca obrigatória no login nativo do Django Admin **[nao verificado]**. [nao verificado]
-
-Certificação pendente do Code e do opus final.
-
-## 28/12 02:50 · sessao 550825264943 · ESMERIL-DA-FABRICA · verificador · origem=Code
-
-RESUMO: bloqueia 7 | fila 3 | commit 395aee579de17dde6832c2e0eb0bd3c759fc866d | proximo: segunda volta do construtor | onde: bin/runner_bancada/teste.py:186
-
-## 1. Os 12 casos
-
-| Caso | Laudo de origem | Veredito da leitura |
-|---|---|---|
-| 01 | x_5 §1, `acorda.py:547-559` | **Falha.** O fechamento ocorre antes da primeira leitura da recuperação. A corrida da fotografia antiga fica descoberta. `teste.py:192-200` | [nao verificado]
-| 02 | x_5 §2, `acorda.py:582-589` | Passa. Fechamento anterior à confirmação do lançamento. `teste.py:203-211` | [nao verificado]
-| 03 | x_5 §3, `rc_sem_colher.py:997-1026` | Passa. Registro inválido, vermelho independente e despacho de terceira obra. `teste.py:214-219` | [nao verificado]
-| 04 | x_5 §4, `rc_sem_colher.py:460-485` | **Falha.** Publica verde inicial sem reserva histórica, justamente a condição que provocava a recusa antiga. `teste.py:222-228` | [nao verificado]
-| 05 | x_5 §5, `acorda.py:433-449` | Passa. Pausa posterior à criação do processo, anterior à abertura, com recusa 71. `teste.py:231-250` | [nao verificado]
-| 06 | x_5 §6, `acorda.py:529-545` | Passa. Falha efetiva do Popen, destino e aviso. `orquestrador.py:255-265`, `teste.py:253-256` | [nao verificado]
-| 07 | x_5 §7, `tentativa.py:154-168` | **Falha.** Mata o pai depois da saída da execução, solta imediatamente o fechamento e não sustenta a disputa pela vaga. `trabalho.py:88-90`, `teste.py:259-272` | [nao verificado]
-| 08 | x_6 A, `acorda.py:434-442,558-591` | Passa. Filho sem resposta sobrevive à morte do pai, vence e tenta abrir tarde. `teste.py:275-285` | [nao verificado]
-| 09 | x_6 B, `acorda.py:444-451` | **Falha.** Inválido e contraditório percorrem a mesma finalização atômica. Inconclusivo simplesmente termina. A recuperação diante de condição persistentemente inconclusiva fica descoberta. `trabalho.py:38-40,74-83`, `teste.py:288-294` | [nao verificado]
-| 10 | x_6 C, `rc_sem_colher.py:482-491` | Passa pelo equivalente contratado. Consumo, estrago posterior, reconhecimento e tentativa de reutilização. `teste.py:297-308` | [nao verificado]
-| 11 | x_6 D, `acorda.py:536-542` | Passa. Nova autorização sobre o mesmo verde após recusa. `teste.py:311-316` | [nao verificado]
-| 12 | x_6 E, `rc_sem_colher.py:276-278,628-638` | Passa. Resultado posterior reconhecido e evidência vermelha anterior preservada. `teste.py:319-333` | [nao verificado]
-
-**Bloqueio 1.** Os casos 01, 04, 07 e 09 admitem implementações com os defeitos equivalentes antigos. A conta de 12 casos demonstrados é indevida. `teste.py:186-200,222-228,259-272,288-294,578-582` [nao verificado]
-
-## 2. Quedas e contagem
-
-**Bloqueio 2.** A descoberta omite as fronteiras particulares de publicação posterior, reconhecimento do estrago, reutilização do verde, retomada após pausa, nova autorização após recusa e concorrência entre dois orquestradores. Exclui expressamente as gravações do ator teste. `teste.py:455-493,601-605` [nao verificado]
-
-**Bloqueio 3.** A máquina pode contabilizar uma queda fora do ponto e aprovar um destino incorreto.
-
-- Se o pai original já terminou, `pulsa` cria outro e o mata sem esperar sua chegada à barreira. Registra o ponto como atingido. `teste.py:95-105` [nao verificado]
-- A procura aceita eventos históricos. Uma ocorrência anterior pode satisfazer a próxima queda, e a deduplicação ignora o caminho de recuperação. `teste.py:95,585-589` [nao verificado]
-- Uma queda anterior ao commit da reserva pode terminar indevidamente em `ABERTURA_INCERTA` e passar. A mesma tolerância alcança uma autorização independente do cenário misto. `teste.py:478-485` [nao verificado]
-- A conferência após quedas encadeadas ocorre somente ao final da cadeia. O aviso de `SEM_FIM` após abertura também escapa à conferência genérica. `teste.py:146-163,477-493` [nao verificado]
-- Entre o Popen efetivo e a gravação do rastro existe uma janela sem observação independente da criação. `orquestrador.py:259-266`
-
-Os 173 pontos e zero falhas são a saída fornecida. Quantos correspondem efetivamente à fronteira anunciada [nao verificado]. `x_4_rodada.txt:1`
-
-## 3. Sete regras e banco
-
-**Bloqueio 4 — prazo na abertura.** Suspender o filho em `abrir/antes_commit`, matar o pai, religar, manter a transação suspensa até vencer a reserva e liberar o filho. Ele confirma abertura e consumo vencidos, depois sai sem executar. A recuperação pode ter saído 81 enquanto aguardava a transação. `trabalho.py:21-27,64-68`, `orquestrador.py:131-145,216-220,299-305`
-
-**Bloqueio 5 — erro do banco perdido pelo pai.** Suspender o pai após Popen e o filho no nascimento. Ocupar o banco, liberar o filho e aguardar sua saída 81. Liberar banco e pai. O pai confirma o lançamento, descarta o código de saída do filho, encerra posteriormente a reserva e pode sair zero. A mesma perda de diagnóstico alcança erros 82 e 83 do filho. `trabalho.py:56-59,103-104`, `orquestrador.py:267-293,299-305`
-
-| Regra | Conferência |
-|---|---|
-| Uma abertura por autorização | Transações e chaves protegem a disputa entre duas cópias. Duplicação pelo caminho normal [nao verificado]. `orquestrador.py:29-37,241-252`, `trabalho.py:12-27` |
-| Reserva termina com destino | Bloqueios 4 e 6. `orquestrador.py:206-220` |
-| Vermelho sempre avisa | Aviso individual e fechamento atômico. Violação adicional [nao verificado]. `orquestrador.py:194-202`, `trabalho.py:36-44` |
-| Verde consumido não volta | Histórico protegido e exclusão da lista. Violação adicional [nao verificado]. `orquestrador.py:117-125,189-191` | [nao verificado]
-| Estrago individual não cala outras | O exame continua após registro inválido. Violação adicional [nao verificado]. `orquestrador.py:194-203` |
-| Nova autorização após recusa | A exclusividade abrange estados ativos. Violação adicional [nao verificado]. `orquestrador.py:29-31,223-237` |
-| Pausado nada abre | Pausa e abertura disputam a mesma escrita transacional. Violação adicional [nao verificado]. `orquestrador.py:177-182`, `trabalho.py:12-27` |
-
-## 4. Prazo após reinicialização
-
-**Bloqueio 6.** Reservar após longa duração da máquina e reiniciá-la antes do fechamento. O prazo monotônico persistido pertence à inicialização anterior. Com o relógio reiniciado, a reserva pode bloquear a vaga por dias, excedendo os três segundos contratados. `orquestrador.py:15,211-220,236-237`, `trabalho.py:58,65`
-
-## 5. ABERTURA_INCERTA
-
-Aceita pelo contrato, seção C, linhas da tabela «Depois do intento, antes do lançamento» e «Limite inevitável». Exige aviso, vencimento e ausência de relançamento. Implementada em `orquestrador.py:218-220,246-252`. O contrato interpreta o corte, cujo item (2) delega essa decisão.
-
-## 6. Mutantes
-
-- M01–M06, M08–M10 têm provas direcionadas às regras contratadas. `teste.py:342-395,507-527` [nao verificado]
-- **Fila 1.** M07 combina duas alterações. O RED comprova a falha conjunta, e o M03 usa também um vermelho avulso adicional. A rodada divulga somente o prefixo da falha. A asserção efetivamente atingida [nao verificado]. `teste.py:319-333,520-522,547-549` [nao verificado]
-
-## 7. Proibido
-
-**Bloqueio 7.** `fecha` chama `killpg` mesmo sobre processos anteriormente recolhidos. Se o grupo original desapareceu e seu identificador foi reaproveitado, pode matar processos alheios à bancada. `teste.py:77-80,121-127,165-172` [nao verificado]
-
-Os arquivos operacionais ficam na raiz temporária no percurso nominal. A leitura dos três fontes da cópia é prevista. Um `eventos` preexistente como link simbólico permite escrita externa quando fornecida uma raiz marcada artificialmente. Ocorrência na rodada [nao verificado]. `orquestrador.py:61-81`, `teste.py:177-183,536-544` [nao verificado]
-
-## 8. Tamanho
-
-- **Fila 2.** Sobram a lista `atingidas`, o contador `numero` do rastro e a acumulação de `casos_falha` posteriormente sobrescrita. `teste.py:41,103,581,613`, `orquestrador.py:75-80` [nao verificado]
-- **Fila 3.** O teto global depende de chamadas a `pulsa` e da conferência posterior ao lote. O encerramento efetivo aos 600 segundos permanece sem demonstração. `teste.py:107,545-546,552-555,614-617` [nao verificado]
-
-## 9. Conta para Ronald
-
-**Rodada informada:** 12 passaram, 0 falharam, 0 adiados, 173 pontos, 78,832 segundos. `x_4_rodada.txt:1`
-
-**Verificação:** 8 casos aceitos, 4 reprovados, 0 para etapa 3. Código com 424 linhas e teste com 625. `orquestrador.py:320`, `trabalho.py:104`, `teste.py:625` [nao verificado]
-
-Nenhum teste reexecutado. Identidade Git da cópia e comportamento efetivo das sequências apontadas [nao verificado]. [nao verificado]
-
-## 28/12 02:45 · sessao 3da9e40fd305 · CENTRAL-DE-ACAO-LISTA-F4 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code certificar RED-CERTO, mutantes e suite, seguido do opus verificador | onde: app/chamados/services/lista_resolver_lavrada.py:324
-
-### Decisões implementadas
-
-- **D1.** Falha de aviso sem baixa determina leitura viva para qualquer conta. Baixa por UUID preservada. `app/chamados/services/resolver_lavrado.py:114`, `app/chamados/services/lista_resolver_lavrada.py:474`.
-- **D2.** Retirados o dicionário da sessão, `_semantica` e os parâmetros associados. `app/chamados/services/resolver_lavrado.py:30,104`, `app/chamados/views_resolver.py:263`.
-- **D3.** Marca de emergência individual por UUID, com CRC32 do cliente e validade calculada após o commit. `app/chamados/services/lista_resolver_lavrada.py:324–343`.
-- **D4.** As duas consultas de falha compartilham o tratamento de erro que determina leitura viva. `app/chamados/services/resolver_lavrado.py:112–118`.
-- **D5.** Tratamento específico de `40P01`, inclusive quando engolido pela regeneração histórica. Estendi o atomic do aceite ao fechamento dos chamados para cumprir a integralidade do ato. `app/escala/services/cadastro_tipo.py:440–444`, `app/chamados/services/limbo_folgas.py:121–144`.
-- **D6.** Trava do modelo alterada para `select_for_update(no_key=True)`. `app/chamados/services/limbo_folgas.py:101`.
-
-### RED-CERTO
-
-| RED | Teste e resultado exigido | Trecho correto → mutante a plantar | [nao verificado]
-|---|---|---|
-| 1 | Duas abas sem trilha, fotografia intermediária, ambos os casos fora da lista. `test_resolver_lavrado.py:459` | `chave.hex[:24]` → `"0" * 24` e `timezone.now() + timedelta(minutes=30)` → `agora + timedelta(minutes=30)` |
-| 2 | Novo login com trilha, caso fora da lista. `test_resolver_lavrado.py:439` | `falhas_resolver_pendentes().exists()` → `falhas_resolver_pendentes().filter(objeto_id=user.pk, valor_depois__sessao=chave_sessao_resolver(sessao)).exists()`, restaurando as dependências originais de sessão |
-| 3 | Novo login sem trilha, marca sobrevivente. `test_resolver_lavrado.py:456` | `{'resolver': True}` → `{'resolver': True, '_auth_user_id': str(request.user.pk)}` |
-| 4 | Marca estrangeira mantém a leitura preparada. `test_resolver_lavrado.py:511` | `session_key__startswith=_prefixo_emergencia()` → `session_key__startswith='resolver'` |
-| 5 | Integral posterior encerra a leitura viva. `test_resolver_lavrado.py:456` | `expire_date__gte=geracao + timedelta(minutes=30)` → `expire_date__isnull=False` |
-| 6 | `40P01` na futura, recusa íntegra e repetição bem-sucedida. `test_resolver_decide.py:1744` | `return False, 'Outra pessoa estava mudando esta escala. Nada foi gravado. Tente novamente.'` → `raise` |
-| 7 | `40P01` histórico engolido, mesma garantia. `test_resolver_decide.py:1762` | `raise falha` → `pass` |
-| 8 | `22012` escapa da porta. `test_resolver_decide.py:1765` | `if origem is None or _sqlstate(exc) != '40P01':` → `if origem is None:` |
-| 9 | Novo vínculo confirma enquanto o aceite espera Empresa. `test_resolver_decide.py:1771` | `TipoEscala.objects.select_for_update(no_key=True)` → `TipoEscala.objects.select_for_update()` |
-| 10 | Transferência concorrente, aceite integral ou recusa integral. `test_resolver_decide.py:1768` | Antes do `try` exterior, inserir `TipoEscala.objects.filter(pk=tipo.pk).update(folga_dia_semana=','.join(map(str, dias)))`, antecipando indevidamente a escrita da folga |
-
-Os REDs 3 e 5 compartilham o mesmo cenário, com asserções antes e depois da integral. Os testes concorrentes B4 usam espera de oito segundos e `deadlock_timeout` local de sete segundos na segunda conexão para favorecer a detecção pelo aceite. `app/chamados/tests/test_resolver_lavrado.py:439–457`, `app/chamados/tests/test_resolver_decide.py:1795–1810`.
-
-### Saldo contra o teto
-
-| Escopo | Entram | Saem | Teto |
-|---|---:|---:|---:|
-| Produto B1 | 30 | 52 | |
-| Produto B4 | 28 | 16 | |
-| **Produto total** | **58** | **68** | **60** |
-| **Testes** | **200** | **70** | **200** | [nao verificado]
-
-O produto ficou acima do alvo aproximado de 45 linhas pela inclusão do fechamento dos chamados no atomic do aceite. `app/chamados/services/limbo_folgas.py:130–140`.
-
-### Testes vizinhos [nao verificado]
-
-- `test_59`, `test_B1` e `test_69` passaram a verificar a lista apresentada à pessoa, seguindo o item (4) do corte. `app/chamados/tests/test_resolver_lavrado.py:439,459,741`.
-- A prova de baixa da ocorrência fotografada permanece no cenário compartilhado das duas abas. `app/chamados/tests/test_resolver_lavrado.py:503–509`.
-- O teste do publicador ocupado verifica caso decidido fora da lista, leitura viva e recuperação após integral. `app/chamados/tests/test_avisos_resolver.py:132–176`.
-- O leitor tinha **uma consulta de falhas** e passa a ter **duas** quando ambas são necessárias. O teto específico foi ajustado em exatamente uma consulta. Total efetivo do GET [nao verificado]. `app/chamados/tests/test_resolver_lavrado.py:172–175`.
-
-### Conferência
-
-- AST dos oito arquivos alterados e `git diff --check` passaram.
-- HEAD permanece em `c053de445c96e85bc260507e6a56b3994ee161ad`.
-- Execução dos REDs, morte dos mutantes, permissões efetivas do PostgreSQL de teste, suíte, desempenho e comportamento em produção [nao verificado]. [nao verificado]
-
-LEI-AKITA: origem=app/chamados/services/lista_resolver_lavrada.py:324, testemunha=app/chamados/services/resolver_lavrado.py:104, RED=1 a 10, quem-mais-le=a lista e a integral, juizes novos=0, padrao=Single Source of Truth
-
-Diff entregue na cópia, sem commit. A certificação permanece com o Code e o opus verificador. [nao verificado]
-
-_7834 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7837 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
