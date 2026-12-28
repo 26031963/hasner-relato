@@ -19794,6 +19794,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**28/12 06:53:57 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:1abfd582dc (261 car., na trilha privada)
+
 **28/12 06:02:01 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:e2edaf71ca (1842 car., na trilha privada)
 
 **28/12 05:39:16 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:e624f3f6eb (1737 car., na trilha privada)
@@ -26808,3 +26810,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 06:48 DECIDIDO PELA LEI L-113: a conta da fila continua recalculando competência com TXT gerado fora da guarda, como a conta de hoje faz, pela mesma função (app/ponto/services/fechamento.py:705); a guardada segue intocada | contestável
 - 06:48 DESPACHO PILHA-DA-BATIDA-RECALCULO-INLINE: fatia 1, volta 1 de 2 -> Codex construtor (construtor_f1v1), sobre 9d3303053
 - 06:49 colhido PILHA-DA-BATIDA-RECALCULO-INLINE construtor_f2l3b/r.rc (06:47 rc=0): 14 arquivos, 13 linhas de produto; as quedas de ponto, relatórios e TXT acertadas e a competência sem mensal com a marca no fio. Achado novo: percentual por posto do ranking de furos somava número velho, foi para a construtor_f2l3c. Saldo: a ordenação de tabela trata célula vazia como zero
+- 06:50 colhido CENTRAL-DE-ACAO-LISTA-F5 dois_clientes1/r.rc (06:50 rc=0): os 3 testes de dois clientes verdes na volta 1 (b6d7926c5), inclusive o envelope da cobrança que não passa de um cliente para o outro. Roda de novo na volta 2
+- 06:52 colhido ESCOPO-POR-BASE r_quatro7/r.rc (06:51 rc=0): os quatro pontos em 71b1eccb7, código certo verde (10.481 testes) e os 13 defeitos pegos; verif_quatro7 abre sozinha. Bloqueio nela encerra a volta única e volta ao Ronald
+- 06:53 colhido PILHA-DA-BATIDA-RECALCULO-INLINE r_f2b/r.rc (06:53 rc=1): 126 de 127; cai a prova dos dois TXT, que antes nem chegava a rodar: a segunda pessoa não sai no primeiro clique. diag_txt1 diz se é o preparo do teste ou o produto; se for o produto, é o caso de parar e voltar ao Ronald
