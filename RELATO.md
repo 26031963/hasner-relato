@@ -19783,6 +19783,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**28/12 00:11:21 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:fb3dd53bc2 (816 car., na trilha privada)
+
 **27/12 23:52:50 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:9ecec178bb (41 car., na trilha privada)
 
 **27/12 23:46:47 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:afe8ac7170 (527 car., na trilha privada)
@@ -26397,3 +26399,7 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 00:06 colhido CENTRAL-DE-ACAO-LISTA-F4 r_curta/r.rc (00:00 rc=0): 95 e 1.379 testes verdes, os dois defeitos caem no teste certo
 - 00:06 colhido CENTRAL-DE-ACAO-LISTA-F4 r_gaveta/r.rc (00:02 rc=0): a gaveta passou duas vezes na obra e duas no código do ar; os três casos de prazo eram carga da pista. Leitura do Codex (verif_1) aberta
 - 00:06 colhido CENTRAL-DE-ACAO-LISTA-F5 construtor_v4/r.rc (00:03 rc=0): Ver a conversa, telefone e trilha de responder, 132 de 150 linhas de produto; commit 13f88d0ca (refs/rescaldo/lista-f5-v4) sobre f3b6fb37b. Prova r_v4 em cinco partes e 14 defeitos, com verif_v4 atrás
+- 00:10 colhido DIA-CONTRATO-UNICO-2812-0010 r.rc (00:05 rc=0): conferência verde, 0 divergências e 10 observações, recibo gravado
+- 00:10 DESPACHO DIA-DA-BATIDA-JUIZ-UNICO contrato único: lista única por script, 174 pessoa e dia de 55 pessoas (logs/DIA-DA-BATIDA-JUIZ-UNICO/contrato_unico/casos.json; as listas somadas davam 230), 19 na frente porque um candidato piorou ou zerou, 12 a responder de novo. Parte 0 (a lei: 9 vãos de 10 h, 3 dias das horas, as 4 perguntas) e parte 1 (o desenho) -> Codex leitura. Depois os 23 lugares, a prova em lotes e o fecho
+- 00:10 colhido GESTAO-DE-CAMPO-CELULAR-F1 dossie/r.rc (00:04 rc=0): 14 leitores e 5 escritores, 795 linhas de produto e 630 de teste estimadas. DECIDIDO PELA LEI COBERTURA-BASE-2712-2310 itens (1) e (3): a caminho vai do início até a hora combinada, e a cobertura de quem chegou termina sozinha no fim do horário; a saída que falta segue no ponto | contestável. A outra pergunta (hora de início igual à de fim) espera a medida: o item (6) já barra cadastro que não diz a hora. Medida só leitura em produção rodando em medida/
+- 00:10 colhido CENTRAL-DE-ACAO-LISTA-F4 verif_1/r.rc (00:07 rc=0): BLOQUEIA 4 na primeira leitura (duas abas com o aviso falhando; retrato de HE confirmado depois da fotografia; a cerca do E4B; travas entre duas empresas no Aceitar folga). Abre a volta 1 de 2: o pedido vai no Codex em pedido_c1
