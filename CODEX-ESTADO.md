@@ -1,7 +1,82 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 11:12** · publicado em **28/12/2026 11:13** (UTC-3)
+> Ultima resposta processada: **28/12/2026 12:01** · publicado em **28/12/2026 12:01** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 12:01 · sessao 93c99f72d507 · ESCOPO-POR-BASE · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 4 | commit 84434f72aeef763a8d83e3523a0fb20a9428b53f | proximo: devolver ao Ronald | onde: app/chamados/views.py:988
+
+**BLOQUEIOS**
+
+1. **Outra ação proibida passa a carimbar leitura.** O POST `aplicar_proposta_escala` é recusado por falta de permissão, mas o envelope grava `lido_dp_em`. A recusa contextual de um aceite de folga também pode ocorrer antes da criação do sinalizador. Regressão desta volta. `app/chamados/services/proposta_no_fio.py:136`, `app/chamados/services/fio.py:904`, `app/chamados/services/fio.py:963`, `app/chamados/views.py:988`.
+
+2. **Permissão vencida ainda utilizável.** Em `/ponto/troca-de-plantao/confirmar/`, a guarda inicial preenche o cache do recorte. Retirado o setor administrativo, a guarda de `permutar_plantoes` reutiliza o mesmo cache por `tem_acao`. A cura da autorização vencida ficou incompleta. `app/ponto/views_troca_de_plantao.py:42`, `app/ponto/services/troca_de_plantao.py:35`, `app/ponto/portas/celula.py:1299`, `app/colaboradores/mixins.py:342`.
+
+**RESPOSTAS**
+
+1. Calendários exclusivos alheios saíram do catálogo e dos blocos HTML. Direto e padrão próprios permanecem disponíveis. As ausências são tratadas por `.get()`. `app/escala/escopo.py:12`, `app/colaboradores/views.py:363`, `app/colaboradores/views.py:375`, `app/templates/colaboradores/partials/painel_vinculo.html:213`.
+
+2. Resposta comum grava a mensagem e carimba antes da construção do contexto. Aceite recusado especificamente pela guarda de perfil preserva a leitura. `app/chamados/services/fio.py:1129`, `app/chamados/views.py:991`, `app/chamados/services/validacao.py:546`.
+
+3. Reconsultam explicitamente as competências:
+   - Aceite de folga. `app/chamados/services/validacao.py:546`.
+   - Declaração textual. `app/chamados/services/declaracao_texto.py:707`.
+   - Aceite limbo, corroborar e realocar régua. `app/chamados/views.py:457`.
+   - Lista do termômetro e aplicação de proposta consultam na entrada, usando o cache quando preenchido. `app/escala/views.py:790`, `app/escala/views.py:832`.
+   - Admin e RBAC de edição continuam consumindo o cache. A regra central de perfil permanece única. `app/escala/admin.py:30`, `app/colaboradores/mixins.py:192`, `app/colaboradores/mixins.py:342`.
+
+4. Perfis amplos conservam catálogo e autorização de escala. O instante do carimbo mudou também para eles. Uma declaração textual pode criar nota durante o POST e agora essa nota já sair lida. `app/escala/escopo.py:18`, `app/chamados/services/declaracao_texto.py:755`, `app/chamados/services/disputa_emissao.py:1784`, `app/chamados/views.py:991`. Consultas adicionais medidas [nao verificado].
+
+5. Correto pelo recorte decidido. O cadastro próprio conserva sua visibilidade, mas o vínculo em posto alheio fica fora do catálogo. `app/escala/escopo.py:12`, `app/escala/tests/test_escopo_do_supervisor.py:250`.
+
+6. Os três REDs principais têm asserções capazes de detectar os defeitos indicados. `app/escala/tests/test_escopo_do_supervisor.py:243`, `app/chamados/tests/test_o199_aceite_de_folga_decide_o_dia.py:238`, `app/chamados/tests/test_o199_aceite_de_folga_decide_o_dia.py:278`.
+
+**FILA — dono Code**
+
+- A agenda do painel ainda expõe dias de folga efetivamente materializados de vínculo alheio, por caminho anterior à volta. `app/colaboradores/views.py:349`, `app/escala/models.py:1582`, `app/templates/colaboradores/partials/painel_vinculo.html:243`.
+- Admin de EscalaColaborador mantém listagem alheia. `app/escala/admin.py:46`.
+- Botão de vincular escala e consulta de fase irrestrita permanecem. `app/templates/colaboradores/partials/painel_vinculo.html:151`, `app/colaboradores/views_fase.py:50`.
+- Falta mordida específica para o cache nas guardas irmãs e o carimbo da recusa textual pelo modal. O teste textual usa a porta de detalhe. `app/chamados/tests/test_o199_aceite_de_folga_decide_o_dia.py:384`.
+
+Identidade Git da cópia, execução dos REDs, suíte e prova da pista informada [nao verificado]. [nao verificado]
+
+## 28/12 12:01 · sessao f84615dd11a4 · ESCOPO-POR-BASE · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 6 | proximo: despachar as duas leituras | onde: CLAUDE.md:325 [nao verificado]
+ITENS: (1) verde | (2) verde | (3) verde | (4) verde [nao verificado]
+
+**Conferência por item**
+
+- (1) A regra única de entrada respeita a LEI-AKITA 1 e 2. A alteração do B5.1 é expressa. O prazo por data dispensa cron. CLAUDE.md:10-15, app/config/settings/base.py:94-96.
+- (2) A troca de identificador preservando a conta respeita o corte anterior. app/docs/CORTES.md:2882.
+- (3) Praça cadastrada, com trilha e escritor único, respeita as leis L-006 e L-007. A emenda ao item (7) é expressa. app/docs/LEIS.md:64-65, app/docs/CORTES.md:2881.
+- (4) A abertura exclusiva para contrato é compatível com a ordem anterior e o rito de leitura. app/docs/CORTES.md:2409-2412, CLAUDE.md:325-330.
+
+**DIVERGENCIA**
+
+Nenhuma encontrada.
+
+**OBSERVACAO**
+
+1. **Plano de trabalho.** Está dentro do aval. Explicitar nos pedidos a reserva permanente dos nomes antigos, aviso após autenticação, lista de nomes ainda válidos, retorno e religação sem reiniciar prazo. Na fatia 3, incluir contas sem base, totais, quantidade de pousos e comparação das duas opções de cadastro. São exigências do anexo x_1, itens (1) e (4). CLAUDE.md:31-32.
+
+2. **Portas de entrada.** Nenhuma quarta porta de nome e senha da equipe encontrada. Site e API compartilham `autenticar_colaborador`. O `/admin/` tem entrada própria. app/core/views.py:45-56, app/api/login_helpers.py:130-145, app/config/urls.py:24.
+   A API tem duas implementações que precisam de prova, inclusive a servida pelo core. app/api/views.py:212-220, app/api/views_core.py:196-204, Caddyfile:8-9.
+   WebView usa token. O schema público e a mensageria também possuem `/admin/`, em contextos próprios. app/core/views.py:1241-1258, app/config/urls_public.py:7, mensageria/config/urls.py:17, mensageria/config/settings.py:30-36.
+
+3. **Credenciais.** Preservar as recusas atuais de gestão no celular e a lei ACESSO-NUNCA-EM-LOTE, incluindo a prova dos tokens válidos. app/api/login_helpers.py:150-174, app/api/credencial.py:57-69, app/docs/CORTES.md:554-560.
+
+4. **Comandos.** Existem buscas pelo nome informado, além das contas reservadas. Exemplos: app/escala/management/commands/propostas_de_escala.py:53, app/folha/management/commands/regerar_txt_dominio.py:57, app/chamados/management/commands/validar_classe_a.py:105. O contrato deve censar todos.
+
+5. **Alcance.** Nenhum juiz identificado mudaria o alcance apenas pela nova etiqueta. Perfil, grupos, competências, postos e permissões são as fontes atuais. app/colaboradores/mixins.py:123-258,322-335, app/chamados/utils.py:47-65. A lista de praças ativas já tem fonte própria em app/colaboradores/queries.py:90-94.
+
+6. **M2 e T1.** Registrar a migration própria e a escrita auditada, incluindo filtro cumulativo por praça e conta com várias praças. A construção continua sujeita ao rito de mão única. CLAUDE.md:164-178, app/docs/LEIS-UI.md:68-75.
+
+**NAO VERIFICADO**
+
+- Registro dos cortes de 28/12 na cópia e estado atual das vagas. [nao verificado]
+- Relação individual das 27 contas, colisões de nomes, entrega da competência 12/2026 e distribuição atual dos 69 leitores. [nao verificado]
 
 ## 28/12 11:12 · sessao b18bfec01636 · PILHA-DA-BATIDA-RECALCULO-INLINE · construtor · origem=Code
 
@@ -588,53 +663,4 @@ NAO VERIFICADO
 - Classificação efetiva do diff da HORA e seu contrato específico.
 - Hashes, lançador, horários, resultados das provas, conflito resolvido e linha nova da sombra na árvore candidata.
 
-## 28/12 10:21 · sessao cf37058afd59 · PILHA-DA-BATIDA-RECALCULO-INLINE · leitura · origem=Code
-
-RESUMO: achado | mesma classe nao | decisao continuar | proximo: volta 2 da fatia 1 | onde: app/chamados/reconciliador.py:1724
-
-**1. Mesma classe? nao**
-
-- x_1, B1: “o vigia considera esse pedido financeiro como prova de que o prazo daquela célula foi atendido”. Erro de cobertura da entrega ordinária. `app/ponto/services/vigia_de_hora.py:108-125`.
-- x_2, B4: “a reconsulta incorpora esse novo colaborador a `por_colab`”. Erro de término do laço. `app/chamados/reconciliador.py:1745-1755,1807`.
-- B2 era autorização cadastral e B3 era escrita em competência exportada. `app/colaboradores/views.py:599-605`, `app/ponto/services/fechamento.py:1955-1967`.
-
-**2. Pior caso**
-
-- O produtor real exige correção de vínculo com `--apply`, cobrança viva e alteração de célula. Cada ato pode emitir pedidos por competência. `app/colaboradores/management/commands/corrigir_escala_retroativa.py:158-162,231-235`, `app/ponto/portas/celula.py:291-303,371-387,430-437,1793-1803`.
-- Pelo dado fornecido, houve 14 pedidos em sete dias, até 30 s cada e zero mortos. Quantos chegaram consecutivamente [nao verificado].
-- Concentrando os 14 pedidos entre entregas, haveria até 14 grupos adicionais, totalizando 16 com os dois iniciais. Cessadas as chegadas, a passada termina. `app/chamados/reconciliador.py:1750-1753,1807`.
-- Para N pessoas distintas regeneradas uma vez, o limite é N grupos. O número real de pessoas elegíveis [nao verificado].
-- O código limita cada seleção a 500 eventos, mas permite reinserir uma pessoa já entregue mediante novo evento. Portanto, o tamanho da população não garante o término sob chegadas sucessivas. `app/chamados/reconciliador.py:1695,1729,1739-1753`.
-
-**3. B4 bloqueia.**
-
-É regressão da volta com produtor demonstrado em porta de produção. O PRINCÍPIO determina expressamente esse bloqueio. `CLAUDE.md:166-171`.
-
-**4. DECIDIDO PELA LEI CLAUDE.md §7b: continuar | contestavel**
-
-- O impacto real em pessoas, dias e minutos por competência está [nao verificado]. O corte da obra registra impacto final de 0 pessoas e 0 minutos, pois muda a hora da conta. `app/docs/CORTES.md:2244`.
-- A cura cabe na segunda volta, dentro do teto de duas por fatia. Novo bloqueio na segunda encerra a obra conforme o corte. `CLAUDE.md:201-207,228-235,277-281`, `app/docs/CORTES.md:2244`.
-- A correção preserva a entrega pela fila prevista na lei viva. `app/docs/LEIS.md:765`.
-
-**5. Contrato da volta 2**
-
-- Com `por_colab` preenchido e prazo vencido, restringir a reconsulta a `pedido_recalculo__tipo='batida'`. `app/chamados/reconciliador.py:1724-1729`.
-- Preservar a prioridade financeira da batida e entregar os grupos de regeneração já lidos. `app/chamados/reconciliador.py:1745-1755`.
-- Regenerações novas ficam pendentes, fora de `lidos`, para a próxima passada. `app/chamados/reconciliador.py:1739-1743`.
-- RED: ampliar P1 com duas entregas iniciais e regenerações novas sucessivas após o prazo. Esperado: 2 entregas ordinárias, batida prioritária, zero regenerações tardias consumidas e todas preservadas para a próxima passada. `app/ponto/tests/test_batida_recalculo_fila_igualdade.py:80-98`.
-- F7: provar rollback da chave quando falha a auditoria. `app/colaboradores/tests/test_empresa_recalculo_fila.py:34-36`.
-- F8: exigir na trilha o texto do erro original. `app/ponto/tests/test_batida_recalculo_fila.py:189-211`.
-
-Execução dos REDs, mutantes e suíte [nao verificado]. [nao verificado]
-
-## 28/12 10:21 · sessao 91f864f7c74c · CHAMADOS-NAO-LIDO-FORA-DA-TELA · verificador · origem=Code
-
-RESUMO: verde | bloqueia 0 | fila 0 | commit 82f78660cf1dd99b92179c15df31a675b78d03d0 | proximo: devolver ao orquestrador | onde: app/chamados/views_cobrar.py:126
-
-1. Sim. A gravação foi unificada em `_cobrar_pessoa`, com origem `sistema`. Os dois tipos e respectivos textos foram preservados (app/chamados/views_cobrar.py:121-126,140,221).
-2. Nenhuma perda identificada na resolução. Permanecem a reserva, o envio, o desfecho e a declaração de origem acrescentada pela obra (app/chamados/views_cobrar.py:106-130).
-3. Nenhum outro gravador DP sem origem declarada encontrado. A porta também rejeita essa omissão (app/chamados/services/nota.py:90-113).
-
-Identidade Git da cópia e execução dos testes [nao verificado]. [nao verificado]
-
-_7948 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7950 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
