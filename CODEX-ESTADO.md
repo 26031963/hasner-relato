@@ -1,7 +1,156 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 18:08** · publicado em **28/12/2026 18:10** (UTC-3)
+> Ultima resposta processada: **28/12/2026 18:14** · publicado em **28/12/2026 18:15** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 18:14 · sessao a407bca07b05 · FOLHA-GESTAO-ETAPA-3 · construtor · origem=Code
+
+RESUMO: entregue | produto 8 linhas | testes 89 linhas | proximo: Code roda | onde: app/templates/base.html:150
+
+## Decisões
+
+- D-1 e D-2. O item passa a se chamar Folha e aponta para `/folha/gestao/`. A guarda exige somente `ver_folha`. `app/templates/base.html:137-156`, `app/folha/views_gestao.py:31-34`.
+- D-3. Teste com conta de gestão que só vê, cobrindo a ausência dos botões e a recusa das três portas de gravação. `app/folha/tests/test_gestao_folha.py:247-279`.
+- D-4. Retrato e tela anterior preservados. O teste segue o endereço de Tela anterior em Mais e exige 200. `app/folha/tests/test_gestao_folha.py:264-267`.
+- D-5 e D-6. Selos do menu atualizados, incluindo a casca do colaborador e a unicidade do item. `app/folha/tests/test_o48_passo6_menu_abre_o_retrato.py:113-185`.
+- D-7. Smoke Chromium escrito para clicar no menu a partir do retrato e da Folha, com a conta que só tem `ver_folha`. `app/folha/tests/test_smoke_gestao_folha.py:609-633`.
+- D-8. Diff restrito aos sete arquivos autorizados. Entrega sem commit. [nao verificado]
+
+## RED — defeitos a plantar pelo Code
+
+| Defeito a plantar | Teste que deve derrubá-lo | [nao verificado]
+|---|---|
+| Voltar o href para `folha:retrato_folha` em `base.html:150` | `test_o48_passo6_menu_abre_o_retrato.py:113` |
+| Restaurar Fechamento no title ou sr-only em `base.html:150-154` | `test_o48_passo6_menu_abre_o_retrato.py:153` |
+| Duplicar o item em `base.html:138-156` | `test_o48_passo6_menu_abre_o_retrato.py:113-136` |
+| Fazer o leitor retornar somente o primeiro item em `test_o48_passo6_menu_abre_o_retrato.py:76` | `test_o48_passo6_menu_abre_o_retrato.py:138` |
+| Acrescentar o item Folha em `base_app.html` | `test_o48_passo6_menu_abre_o_retrato.py:179` |
+| Restaurar a exigência de `ver_saude_sistema` em `views_gestao.py:33` | `test_gestao_folha.py:97`, `test_smoke_gestao_folha.py:609` |
+| Retirar a guarda de `views_gestao.py:33-34` | `test_gestao_folha.py:97,665` |
+| Retirar `and pode_editar` de `views_gestao.py:264` | `test_gestao_folha.py:247` |
+| Retirar a guarda de edição em `folha/services/gestao_fechamento.py:134` | `test_gestao_folha.py:268-279` |
+| Retirar a exigência de edição em `folha/views.py:132` ou `ponto/views.py:1487,1512` | `test_gestao_folha.py:262-279` |
+| Suprimir o link Tela anterior em `views_gestao.py:293` | `test_gestao_folha.py:264-267` |
+
+## Verificação e saldo
+
+- Apetite respeitado contando as linhas acrescentadas ou substituídas. Foram retiradas 11 linhas de produto e 42 de testes. [nao verificado]
+- Sintaxe Python conferida em memória nos seis arquivos Python alterados. Sintaxe Django e JavaScript [nao verificado].
+- Nenhuma decisão funcional ficou de fora. Suite, Chromium, RED executado, mutantes e comparação em produção [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=app/templates/base.html:150 e app/folha/views_gestao.py:31, testemunha=app/docs/CORTES.md:2974, RED=app/folha/tests/test_gestao_folha.py:97, quem-mais-le=app/folha/views_gestao.py:298,394,402 e app/folha/views.py:131, juizes novos=0, padrao=Single Source of Truth.
+
+## 28/12 18:12 · sessao 5726c11175c1 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+RESUMO: achado | proximo: sessão certificar RED, F1–F8 e DIFF na sombra | onde: app/chamados/services/disputa_emissao.py:797
+
+### Cura entregue na cópia
+
+- D-1 a D-4 implementadas. O carimbo corrigido ou desconhecido segue a proteção do turno aberto concorrente. Instantes equivalentes em fusos distintos casam. A saída órfã integra a fonte legada. `app/chamados/services/disputa_emissao.py:800-834`
+- D-5 implementada com reaproveitamento da carga de turnos, inclusive em lote. `app/escala/servico_jornada.py:256-268,372-415`
+- D-7 implementada pelo juiz `competencia_ja_paga`, com a causa `competencia_paga_na_virada` e dono `admin`. `app/chamados/services/disputa_emissao.py:835-842`; `app/chamados/services/pergunta_no_app.py:42`
+
+**Teto respeitado.** Produto: 55 adições e 25 remoções, total 80. Testes: 145 adições e 6 remoções, total 151. Zero novos tratamentos `except`, conferido por AST. `app/chamados/services/disputa_emissao.py:804`
+
+### RED-CERTO
+
+Resultados esperados na BASE por inspeção. Execução ORM [nao verificado].
+
+| Prova | Resposta esperada na BASE | Teste | [nao verificado]
+|---|---|---|
+| R1 | `None`, falha na igualdade com `VIRADA`. | `app/chamados/tests/test_guard_cross_meianoite.py:212` |
+| R2 | Verde, controle que derruba F2. | `app/chamados/tests/test_guard_cross_meianoite.py:228` |
+| R3 | `None` para o fechado, falha na igualdade com `VIRADA`. | `app/chamados/tests/test_guard_cross_meianoite.py:239` |
+| R4 | `VIRADA`, falha em `assertIsNone`. | `app/chamados/tests/test_guard_cross_meianoite.py:247` |
+| R5 | `(None, None, None)`, falha na comparação com `('S', 'orfao_14h', 'SAIU')`. | `app/escala/tests/test_noturno_completo_intervalo.py:71` |
+| R6 | Verde, controle que derruba F6. | `app/escala/tests/test_noturno_completo_intervalo.py:96` |
+| R7 | `None` na competência entregue, falha na igualdade com a causa nova. | `app/chamados/tests/test_guard_cross_meianoite.py:256` |
+
+H13 invertido conforme D-1 e H16 com relógio congelado. `app/chamados/tests/test_guard_cross_meianoite.py:286,298`
+
+### Defeitos plantados para a sessão
+
+| Mutante | Patch a aplicar individualmente | Prova |
+|---|---|---|
+| F1 | Após resolver `chave`, retornar `None` quando `carimbo` existe e `chave` é `None`. `disputa_emissao.py:815` | R1, H13 |
+| F2 | Substituir `furo_sem_identidade` por `False`. `disputa_emissao.py:816` | R2 |
+| F3 | Restaurar `chave_do_turno` nas duas comparações de identidade. `disputa_emissao.py:815,831` | R3 |
+| F4 | Excluir `t.entrada is None` de `fontes_legadas`. `disputa_emissao.py:823` | R4 |
+| F5 | Remover o veto por furo e restaurar a seleção do turno próprio ou da véspera. `servico_jornada.py:258-261` | R5 |
+| F6 | Usar somente `candidatos = do_dia`. `servico_jornada.py:261` | R6 |
+| F7 | Substituir `if fechado_antes:` por `if False:`. `disputa_emissao.py:838` | R7 |
+| F8 | Substituir `if fechado_antes:` por `if True:`. `disputa_emissao.py:838` | R7, cobrança preexistente |
+
+Morte dos oito mutantes [nao verificado].
+
+### Catracas
+
+Conferidas localmente pelos instrumentos estáticos, sem inicializar Django.
+
+| Medida | Resultado |
+|---|---:|
+| J na main `fe233b5b6` | 23 |
+| J na BASE | 21 |
+| J na cópia | **21** |
+| B1 na cópia | 42 |
+| Ocorrências da catraca de derivações | 95 |
+
+`app/ponto/tests/test_contract_no_batida_date.py:173-174,406,427`; `app/core/tests/test_medida_turno_do_par.py:140-141,211,267`
+
+### Alcance e lei
+
+LEI-AKITA: origem=disputa_emissao.py:797 e servico_jornada.py:220, testemunha=ponto/turnos.py:319,1864, RED=R1–R7, quem-mais-le=repasse, fio, modal, alertas, detector e passivo, juizes novos=0, padrao=Single Source of Truth.
+
+Leitores adicionais conferidos em `app/chamados/services/acoes_disputa.py:250`, `app/chamados/services/fio.py:759`, `app/chamados/views.py:1012`, `app/ponto/management/commands/processar_alertas_turno.py:382`, `app/ponto/management/commands/processar_alertas_avancados.py:189` e `app/ponto/management/commands/detectar_ausencias.py:815`.
+
+D-6. Nenhum consumidor direto de cálculo de folha localizado para as duas funções. Os consumidores encontrados decidem cobrança, vitalidade e emissão. `app/chamados/services/disputa_emissao.py:1394,1427`; `app/chamados/juizes.py:813,1693`; `app/chamados/detector_anomalias.py:47`. Minutos na frota e efeitos indiretos de regularização [nao verificado].
+
+### Sonda somente leitura
+
+```python
+import json
+from chamados.catalogo.motor import VIVOS
+from chamados.models import (
+    ChamadoColaborador,
+    MAPA_CATEGORIA_PARA_MOTIVO_DISPUTA,
+    MAPA_SUBCATEGORIA_PARA_MOTIVO_DISPUTA,
+)
+from chamados.juizes import dia_do_fato
+from chamados.services.disputa_emissao import motivo_fora_da_fabrica
+from escala.servico_jornada import classificar_falta
+from ponto.janelas import janela_atual
+
+qs = (
+    ChamadoColaborador.objects.filter(status_local__in=VIVOS)
+    .select_related('colaborador__empresa', 'celula')
+    .order_by('pk')
+)
+
+for ch in qs.iterator(chunk_size=500):
+    cat = (ch.categoria or '').lower().strip()
+    sub = (ch.subcategoria or '').lower().strip()
+    motivo = (
+        MAPA_CATEGORIA_PARA_MOTIVO_DISPUTA.get(cat)
+        or MAPA_SUBCATEGORIA_PARA_MOTIVO_DISPUTA.get(sub)
+    )
+    if motivo not in ('orfao_14h', 'saida_sem_entrada'):
+        continue
+    c = ch.colaborador
+    dia = dia_do_fato(ch)
+    comp = janela_atual(dia, c.empresa_id)[1] if dia else None
+    print(json.dumps({
+        'colab': f'col{c.pk:03d}',
+        'ch': ch.pk,
+        'dia': dia.isoformat() if dia else None,
+        'comp': comp.strftime('%Y-%m') if comp else None,
+        'empresa': c.empresa_id,
+        'fabrica': motivo_fora_da_fabrica(ch),
+        'falta': classificar_falta(c, dia) if dia else None,
+    }, ensure_ascii=False))
+print('FIM')
+```
+
+**Pendência da sessão:** RED na BASE, mutantes, H1–H17, suíte e DIFF financeiro na sombra [nao verificado]. Nenhum commit realizado. [nao verificado]
 
 ## 28/12 18:08 · sessao 2e2b467fb31e · CENTRAL-DE-ACAO-LISTA-F4 · verificador · origem=Code
 
@@ -1159,47 +1308,4 @@ Pouso e ensaio de reversão desta obra [nao verificado]. [nao verificado]
 
 [truncado em 20000 de 25992 caracteres]
 
-## 28/12 17:19 · sessao a196759fa3f8 · CENTRAL-DE-ACAO-LISTA-F3 · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 6 | proximo: abrir construtor | onde: app/docs/CORTES.md:2519
-
-DIVERGENCIA: nenhuma identificada entre o aval fornecido e as regras vivas localizadas.
-
-OBSERVACAO 1: escopo, teto de 15/40, releitura restrita e destino dos novos achados respeitam o aval literal. Permanecem as travas de lei e ! (x_1_aval.txt:1; CLAUDE.md:31).
-
-OBSERVACAO 2: D-2 exige conferir também os receptores externos à lista, especialmente o onboarding e a publicação em tempo real. Se a segurança exigir alterar arquivo fora do aval, aplica-se D-4 (app/colaboradores/signals.py:86; app/ponto/realtime.py:22).
-
-OBSERVACAO 3: V3 pode desfazer o ato ainda não confirmado. Erro recuperável exige preservar a batida e gravar o sinal de falha, conforme V4 e a lei (app/docs/CORTES.md:2519; app/chamados/services/lista_resolver_lavrada.py:379).
-
-OBSERVACAO 4: a prova deve demonstrar também a mudança do caso na tabela pela porta real, conforme o caso de origem (app/docs/CORTES.md:2517).
-
-OBSERVACAO 5: import tardio, volta intermediária, inteira certificada, opus final, APROVA-DIFF e deploy estão contemplados (app/docs/CORTES.md:2385,2522; CLAUDE.md:150; .claude/skills/raias-e-pouso/SKILL.md:47).
-
-OBSERVACAO 6: entrega da competência nas três empresas, pouso separado e limite de 20 ms respeitam integralmente o corte (app/docs/CORTES.md:2519,2616).
-
-NAO VERIFICADO: registro do aval das 17:10, identidade da base 486558267 e alterações específicas dessa base.
-NAO VERIFICADO: contagens de produção, resultados da pista e segurança efetiva da futura D-2.
-
-## 28/12 17:19 · sessao 5bbfac4c9446 · AUSENCIA-UMA-VIGENTE · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 9 | proximo: censo de leitores e brief do construtor | onde: x_1_aval.txt:12 [nao verificado]
-
-**DIVERGENCIA**
-- Nenhuma regra viva contrariada sem dispensa expressa do corte. (app/docs/LEIS.md:144,161,630)
-
-**OBSERVACAO**
-1. Medida confere com o corte: 10 dias, 9 pessoas, 5.540 minutos. Na 12, dois dias e 1.100 minutos. Férias: zero mudanças de faixa. (x_2_a_medida.txt:4-20)
-2. POUSO-REGRAVA, L-092, L-113 e L-121 respeitadas. O corte mantém 10 e 11 como foto e preserva a 09. Acrescentar a prova de hash das guardadas e explicitar que o item (7) não alcança a 12 já entregue. (.claude/skills/dinheiro-e-exportacao/SKILL.md:20-44; x_1_aval.txt:9-11)
-3. Férias: o art.130 manda contar falta e suspensão, mas o código conta apenas registros de falta. A O157 foi fechada sem obra. O corte preserva expressamente os demais tipos. (app/docs/BACKLOG.md:1627; app/ferias/models.py:144-150; x_1_aval.txt:6-8)
-4. Minutos e datas confirmados: ambos percorrem todas as ausências aprovadas dos tipos que descontam. Datas preservam repetições. (app/folha/export.py:86,140-181)
-5. Cobertura confirmada: uma ausência por dia, maior data e, no empate, maior PK. Ausência pendente **não pode vencer para folha**, que filtra somente aprovadas. (app/ponto/turnos.py:2604-2613,2872-2897,2906-2923)
-6. DSR já recebe as datas abonadas pela cobertura. Basta provar o comportamento. (app/ponto/services/fechamento.py:934-953,992; app/ponto/motor_calculo_v2.py:3910-3925)
-7. A regra única precisa alimentar minutos, datas e contagem por registro, preservando o rateio e os demais tipos. Incluir inteligência, férias, rescisão e cartão no censo. (app/folha/export.py:96-181; app/inteligencia/resumo.py:44; app/ferias/models.py:144; app/folha/services/rescisao.py:128; app/relatorios/cartao_pela_celula.py:419)
-8. Explicitar no brief os itens (3) a (5) do corte: início da falta para férias, todos os dias cobertos, competência da empresa e reaproveitamento da cobertura carregada. (x_1_aval.txt:7-9; app/ponto/services/fechamento.py:2020)
-9. Rito previsto está alinhado. A prova na sombra mede impacto e os testes certificam pela regra, com RED e mutantes. (CLAUDE.md:22-23,39-45,150-154; app/docs/LEIS.md:776)
-
-**NAO VERIFICADO**
-- Registro do aval de 28/12 na cópia. [nao verificado]
-- Casos do item (2), estratificação sem falsos positivos ou negativos, entrega atual da 12 e dependência de outra obra viva. O dado fornecido não comprova esses pontos. [nao verificado]
-
-_8072 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8074 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

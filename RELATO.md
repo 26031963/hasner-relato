@@ -19820,6 +19820,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**28/12 18:13:07 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:7e149ec13a (391 car., na trilha privada)
+
+**28/12 18:11:41 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:580f280faf (794 car., na trilha privada)
+
 **28/12 18:09:44 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:ad7b77e5ec (747 car., na trilha privada)
 
 **28/12 17:57:31 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:ef05d3d907 (1033 car., na trilha privada)
@@ -27457,3 +27461,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 18:06 colhido AUSENCIA-UMA-VIGENTE medida_1/r.rc (18:05 rc=1): a leitura do depois não abriu, porque as duas abriram no mesmo segundo; refeita em medida_1b, na mesma fotografia
 - 18:06 colhido RESOLVER-RELE-SO-A-PESSOA-2812-1805 r.rc (18:04 rc=1): 1 divergência do meu plano, que plantava os defeitos antes da volta; a regra é uma vez por obra, na cadeia da leitura final. Pedido corrigido e refeito
 - 18:06 a pista 2 prendeu as duas suítes do comboio c25b (15:52 a 17:56, sem veredito); canceladas por mim e refeitas na pista3; r_m2b e r_j3, que ainda não tinham aberto, em pausa para a DIA passar
+- 18:11 colhido RESOLVER-RELE-SO-A-PESSOA-2812-1805 r.rc (18:08 rc=0): conferência verde na segunda leitura; o construtor abre na vaga que a cobrança na virada (construtor_H2) deixar
+- 18:11 colhido AUSENCIA-UMA-VIGENTE medida_1b/r.rc (18:06 rc=1): na sombra, na mesma fotografia, 09/2026 a 01/2027, mudam só os 2 dias da lista, na 12: col991 06/12 (440 min) e col1034 11/12 (660 min); férias 0 em 237 períodos. O rc=1 é da sonda: col510 sem conta do mês na 09 e na 10, igual antes e depois
+- 18:11 ESCOPO-POR-BASE, senha das contas: commit 873198bc3 (refs/rescaldo/senha-s1), checagens limpas; prova r_s1 com 26 defeitos na fila da pista, depois da DIA, da falta com abono e da Folha. CENTRAL-DE-ACAO-LISTA-F3: prova r_b2ab com 4 defeitos na mesma fila
+- 18:11 FOLHA-GESTAO-ETAPA-3: construtor_m1 aberto 18:07, a troca do item Fechamento por Folha no menu, em pouso próprio
+- 18:11 ROTA VM: os testes novos da falta com abono e da Folha rodam na VM pela trava (bin/suite.sh), com a pista 2 fora e a fila da pista 3 acima de 30 min
