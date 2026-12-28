@@ -1,7 +1,139 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 19:01** · publicado em **28/12/2026 19:03** (UTC-3)
+> Ultima resposta processada: **28/12/2026 19:11** · publicado em **28/12/2026 19:14** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 19:11 · sessao 11e697a78fd1 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+RESUMO: achado | casos 24 de 24 | produto 120 de 120, teste 240 de 240 | proximo: Code conferir RED, dependencias do motor e segunda volta | onde: app/ponto/turnos.py:1152
+
+## 1. Entrega
+
+Diff na cópia, sem commit. [nao verificado]
+
+- [turnos.py](ponto/turnos.py) — 120 linhas acrescentadas, 133 retiradas.
+- [test_juiz_do_turno_parte_dois.py](ponto/tests/test_juiz_do_turno_parte_dois.py) — 24 casos escritos em 21 métodos de teste.
+- `test_tripwire_b5j_universo_de_apuracao.py:191` — catraca preservada em 8.
+
+A leitura sintática dos arquivos passou. RED, mutantes, suíte e medida de produção permanecem [nao verificado]. [nao verificado]
+
+**A primeira volta alcançou os tetos de construção. Há pendências de P1, P2 e P4 que impedem declarar a obra pronta.**
+
+## 2. Decisões
+
+| Decisão | Construção |
+|---|---|
+| P1 | `parear_turnos` consulta `batidas_apuraveis` e reconhece a continuidade antes do fecho. Ainda existem as duas passagens posteriores de fechamento. A ordem única permanece incompleta. `turnos.py:1180,1297,1464` |
+| P2 | A continuidade conserva a entrada original. A atribuição à véspera respeita a troca de vínculo. Permanece a guarda antiga para entrada atrasada cujo fechamento ultrapassa o envelope cadastrado. `turnos.py:228,1216,1318` |
+| P3 | A prova de trabalho dos dois lados permite reconhecer pausas próximas das bordas, respeitando os limites recebidos. `turnos.py:1297-1325` |
+| P4 | Marcas ambíguas recebem `_em_disputa` e permanecem em turno aberto. A concorrência entre entradas próximas do mesmo marco ainda exige cobertura adicional. `turnos.py:1326-1338,1427-1434` |
+| P5 | A inversão exige confirmação das duas pontas pelos marcos ou pela ata. O raio vem de `RAIO_DO_MARCO_MIN`. `turnos.py:1178,1302-1327` |
+| P6 | Os três caminhos consultam a classe escolhida por `get_motor` e leem seus atributos `AUT_*`. `turnos.py:1489,1512,1942,2295` |
+| P7 | O pareador carimba a volta reconhecida. `_pares_marcados` consome esse carimbo, entregando o intervalo ao adaptador existente. `turnos.py:837,1318`; `adaptador_motor.py:81` |
+| P8 | Dependências financeiras do motor e do adaptador ficaram para a obra correspondente. `motor_calculo_v2.py:2800-2858`; `adaptador_motor.py:72-81` |
+| P9 | Retiradas as duas condições antigas e concorrentes de continuidade e o predicado local `_absorvivel`. O pareamento permanece em `parear_turnos`. `turnos.py:1152,1297` |
+
+### Limites da classe e importação
+
+O import do módulo `motor_calculo_v2` ocorre dentro das funções consumidoras. A dependência inversa, em `turnos_via_autoridade`, também utiliza import local. Conferência estática em `turnos.py:1489-1492` e `motor_calculo_v2.py:513-519`. Importação em execução [nao verificado].
+
+## 3. Gabarito dos 24 casos
+
+A coluna BASE distingue o dado fornecido e a leitura estática. Todos os resultados do candidato aguardam certificação.
+
+| Nº | BASE | Lei | Resultado exigido pelo teste | [nao verificado]
+|---|---|---|---|
+| 1 | Jornada partida, x_6 caso 326 | L-085/L-032 | Dia 20, 525,2 min, paga 0 |
+| 2 | Jornada partida, x_6 caso 325 | L-085 | Dia 18 integral |
+| 3 | Jornada partida, x_6 caso 86 | L-085 | Dia 14 integral |
+| 4 | Saída absorvível, x_6 caso 163 | L-032 | Dia 19, 491,6 min, paga 0 |
+| 5 | Pausa próxima da borda, x_6 caso 164 | L-032 | Dia 20, 522,2 min, paga 0 |
+| 6 | Jornada partida, x_6 casos 205–207 | L-085 | Dia 20 integral |
+| 7 | [nao verificado] | L-032 | Uma jornada, 351 min, paga 0 |
+| 8 | [nao verificado] | L-032 | Uma jornada, 360 min, paga 0 |
+| 9 | [nao verificado] | L-032 | Dia 23, 651 min, paga 0 |
+| 10 | [nao verificado] | L-032 | Dia 4, 398 min, paga 0 |
+| 11 | Dia 21 sem jornada, x_7 item 1 | L-085 | Madrugada no dia 20, dia 21 igual a zero |
+| 12 | [nao verificado] | L-088 | Primeiro par fechado, volta aberta, 420 min, paga 0 |
+| 13 | [nao verificado] | L-025/L-088 | Retratada excluída, volta aberta, 368 min, paga 0 |
+| 14 | Par 19:06–23:28, x_7 item 4 | L-085 | Preservar o par do dia 28 |
+| 15 | [nao verificado] | L-132 | Duas jornadas no dia 28, 839,3 min, paga 0 |
+| 16 | Jornada aberta, x_7 item 11 | A1 | Aberta, 06:52:47 apontada |
+| 17 | Entradas abertas e saída órfã, x_7 item 2 | A1 | Sem par, duas saídas apontadas |
+| 18 | 68,9 min, x_7 item 15 | A1/L-085 | Preservar par e apontar 00:11:52 |
+| 19 | [nao verificado] | A2/L-115 | Pausa 59 min, trabalho 421, paga 0 |
+| 20 | Partição pelo tipo, x_6 caso 96 | A2 | Aberta sem confirmação. Com ata, 430,4 min, paga 0 |
+| 21 | [nao verificado] | Separador da classe | Dois plantões |
+| 22 | [nao verificado] | Separador Partido | Duas jornadas |
+| 23 | Teto previsto + 4 h corta, BASE `turnos.py:1453` | TETO-VIRA-AVISO | Jornada fechada com C9 |
+| 24 | [nao verificado] | TURNO-G5 | Mesma sequência e próximo tipo |
+
+Testes em `test_juiz_do_turno_parte_dois.py:105-240`. Os casos 1, 3, 11 e 15 comparam a geometria dos dois caminhos. [nao verificado]
+
+## 4. Mutantes para o RED-CERTO
+
+Mutantes descritos para execução pelo Code. Mordida efetiva [nao verificado].
+
+| Decisão | Defeito literal | Linha a substituir no mutante | Caso |
+|---|---|---|---|
+| P1 | Retratada participa do pareamento | `batidas = batidas_apuraveis(None, batidas=batidas)` → `batidas = list(batidas)` | 13 |
+| P2 | Entrada do vínculo novo volta à véspera | Guarda da troca de vínculo em `_vespera` → `if False:` | 15 |
+| P3 | Pausa próxima da borda perde continuidade | `b._intra_dur = volta._intra_dur = True` → `b._intra_dur = volta._intra_dur = False`, retirando também o consumo correspondente | 1–6 |
+| P4 | Marca disputada deixa de ser apontada | `b._em_disputa = True` → `b._em_disputa = False` | 17 |
+| P5 | Inversão aceita sem testemunha | Expressão de `confirma` → `confirma = True` | 20 |
+| P6 | Todos os leitores usam limites da Base | Seleção em `_limites_da_classe` → `motor = motor_calculo_v2.MotorBase` | 21–22 |
+| P7 | Intervalo reconhecido se perde na leitura | Retirar `or getattr(b, '_volta_da_pausa', None) is nx` | 19 |
+| C9 | Teto cadastrado volta a impedir o fechamento | Limite de fechamento de 26 h → `_teto_s_da_jornada(...)` | 23 |
+
+Sítios em `turnos.py:1180,1216,1297-1338,1440,1489,837`.
+
+Os casos de guarda de x_3 podem estar verdes na BASE. A certificação deve distinguir essas guardas dos RED de defeito. Resultados da BASE [nao verificado].
+
+## 5. Dependências financeiras
+
+- **Caso 12.** A cobrança de pausa paga zero precisa ser conferida com a jornada em aberto. O cálculo avulso pode aplicar o mínimo de intrajornada ao primeiro par fechado. `motor_calculo_v2.py:3718-3729`.
+- **Caso 13.** O juiz conserva a perna trabalhada e a volta aberta. O adaptador entrega o turno aberto com saída `None`. A cobrança de 368 minutos permanece pendente desse caminho. `turnos.py:565`; `adaptador_motor.py:72-81`.
+- **Casos 14 e 18.** A herança legada continua presente. A BASE já contém guardas introduzidas pela parte (1), cuja cobertura efetiva sobre esses casos precisa ser medida. `motor_calculo_v2.py:2800-2858`.
+
+Os números do gabarito foram preservados nos testes. [nao verificado]
+
+## 6. Testes existentes para a próxima lista [nao verificado]
+
+Conflitos identificados por leitura, com resultado efetivo da suíte [nao verificado]. [nao verificado]
+
+| Teste | Antes | Depois exigido | Lei | [nao verificado]
+|---|---|---|---|
+| `test_col129_par_separado_pelo_teto.py:57` | 780 min separados em aberto e órfã | Par fechado com C9 | TETO-VIRA-AVISO |
+| `test_o280_bateria_da_lei.py:2291` | 1.020 min devem ficar em aberto | Par comprovado fechado com aviso | TETO-VIRA-AVISO |
+| `test_saida_pela_posicao_entre_turnos.py:286` | Recusa por previsto + 4 h | Fechamento quando comprovada a posição e dentro de 26 h | L-115 e TETO-VIRA-AVISO |
+| `test_ultimo_dia_da_competencia.py:289` | Zero por teto de 10 h | Par comprovado de 10h30 com aviso. Valor financeiro a conferir | TETO-VIRA-AVISO |
+
+Também requer conferência o dono do C9 em `test_col129_teto_vira_lista.py:209,216`. Essas asserções nasceram da geometria aberta e órfã.
+
+O contraexemplo de continuidade em `test_pausa_deslocada.py:59` exige atenção na segunda volta. Seu primeiro trecho pode deixar de ser uma jornada separada mesmo quando a asserção atual passa.
+
+## 7. Marca em disputa
+
+Campo **`Turno.batidas[*]._em_disputa`**, gravado na instância da batida durante o pareamento. O turno permanece `aberto=True`. `turnos.py:1326-1338,1427-1434`.
+
+O campo é alcançável pelos leitores do objeto `Turno`:
+
+- `turno_aberto_de`, em `turnos.py:2319`.
+- `turnos_abertos_de`, em `turnos.py:2346`.
+- `sequencia_na_jornada`, em `turnos.py:2446`.
+
+A apresentação explícita da marca ao DP e a retenção depois da expiração do turno vivo precisam de conferência. `turnos.py:1957` [nao verificado].
+
+## 8. Pendências da segunda volta
+
+- Completar a atribuição antes das duas passagens de fechamento, inclusive a concorrência entre entradas plausíveis. `turnos.py:1297,1464-1465`.
+- Resolver a atribuição de entradas atrasadas cujo fechamento ultrapassa o envelope previsto. `turnos.py:228`.
+- Atualizar a descrição do C9 nos leitores da lista. Os textos atuais ainda dizem que o par foi separado. `ponto/services/teto_na_lista.py:105`; `escala/services/cadastro_realidade.py:439`. Esses arquivos estão fora do recorte autorizado.
+- Certificar os casos financeiros 12 e 13 e medir os casos dependentes da herança. `adaptador_motor.py:72-81`; `motor_calculo_v2.py:3718-3729,2800-2858`.
+
+As atas incompletas dos fixtures são construções sintéticas apoiadas nos marcos e nas batidas fornecidos. A ata integral de produção, o censo dos 78 dias de pausa, a leitura dos 40 dias novos e a quantidade de perguntas por competência permanecem [nao verificado].
+
+O candidato está entregue para conferência do Code dentro do teto da primeira volta.
 
 ## 28/12 19:01 · sessao 8fa803d858b1 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
 
@@ -910,116 +1042,4 @@ RESUMO: entregue | produto 8 linhas | testes 89 linhas | proximo: Code roda | on
 
 LEI-AKITA: origem=app/templates/base.html:150 e app/folha/views_gestao.py:31, testemunha=app/docs/CORTES.md:2974, RED=app/folha/tests/test_gestao_folha.py:97, quem-mais-le=app/folha/views_gestao.py:298,394,402 e app/folha/views.py:131, juizes novos=0, padrao=Single Source of Truth.
 
-## 28/12 18:12 · sessao 5726c11175c1 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-RESUMO: achado | proximo: sessão certificar RED, F1–F8 e DIFF na sombra | onde: app/chamados/services/disputa_emissao.py:797
-
-### Cura entregue na cópia
-
-- D-1 a D-4 implementadas. O carimbo corrigido ou desconhecido segue a proteção do turno aberto concorrente. Instantes equivalentes em fusos distintos casam. A saída órfã integra a fonte legada. `app/chamados/services/disputa_emissao.py:800-834`
-- D-5 implementada com reaproveitamento da carga de turnos, inclusive em lote. `app/escala/servico_jornada.py:256-268,372-415`
-- D-7 implementada pelo juiz `competencia_ja_paga`, com a causa `competencia_paga_na_virada` e dono `admin`. `app/chamados/services/disputa_emissao.py:835-842`; `app/chamados/services/pergunta_no_app.py:42`
-
-**Teto respeitado.** Produto: 55 adições e 25 remoções, total 80. Testes: 145 adições e 6 remoções, total 151. Zero novos tratamentos `except`, conferido por AST. `app/chamados/services/disputa_emissao.py:804`
-
-### RED-CERTO
-
-Resultados esperados na BASE por inspeção. Execução ORM [nao verificado].
-
-| Prova | Resposta esperada na BASE | Teste | [nao verificado]
-|---|---|---|
-| R1 | `None`, falha na igualdade com `VIRADA`. | `app/chamados/tests/test_guard_cross_meianoite.py:212` |
-| R2 | Verde, controle que derruba F2. | `app/chamados/tests/test_guard_cross_meianoite.py:228` |
-| R3 | `None` para o fechado, falha na igualdade com `VIRADA`. | `app/chamados/tests/test_guard_cross_meianoite.py:239` |
-| R4 | `VIRADA`, falha em `assertIsNone`. | `app/chamados/tests/test_guard_cross_meianoite.py:247` |
-| R5 | `(None, None, None)`, falha na comparação com `('S', 'orfao_14h', 'SAIU')`. | `app/escala/tests/test_noturno_completo_intervalo.py:71` |
-| R6 | Verde, controle que derruba F6. | `app/escala/tests/test_noturno_completo_intervalo.py:96` |
-| R7 | `None` na competência entregue, falha na igualdade com a causa nova. | `app/chamados/tests/test_guard_cross_meianoite.py:256` |
-
-H13 invertido conforme D-1 e H16 com relógio congelado. `app/chamados/tests/test_guard_cross_meianoite.py:286,298`
-
-### Defeitos plantados para a sessão
-
-| Mutante | Patch a aplicar individualmente | Prova |
-|---|---|---|
-| F1 | Após resolver `chave`, retornar `None` quando `carimbo` existe e `chave` é `None`. `disputa_emissao.py:815` | R1, H13 |
-| F2 | Substituir `furo_sem_identidade` por `False`. `disputa_emissao.py:816` | R2 |
-| F3 | Restaurar `chave_do_turno` nas duas comparações de identidade. `disputa_emissao.py:815,831` | R3 |
-| F4 | Excluir `t.entrada is None` de `fontes_legadas`. `disputa_emissao.py:823` | R4 |
-| F5 | Remover o veto por furo e restaurar a seleção do turno próprio ou da véspera. `servico_jornada.py:258-261` | R5 |
-| F6 | Usar somente `candidatos = do_dia`. `servico_jornada.py:261` | R6 |
-| F7 | Substituir `if fechado_antes:` por `if False:`. `disputa_emissao.py:838` | R7 |
-| F8 | Substituir `if fechado_antes:` por `if True:`. `disputa_emissao.py:838` | R7, cobrança preexistente |
-
-Morte dos oito mutantes [nao verificado].
-
-### Catracas
-
-Conferidas localmente pelos instrumentos estáticos, sem inicializar Django.
-
-| Medida | Resultado |
-|---|---:|
-| J na main `fe233b5b6` | 23 |
-| J na BASE | 21 |
-| J na cópia | **21** |
-| B1 na cópia | 42 |
-| Ocorrências da catraca de derivações | 95 |
-
-`app/ponto/tests/test_contract_no_batida_date.py:173-174,406,427`; `app/core/tests/test_medida_turno_do_par.py:140-141,211,267`
-
-### Alcance e lei
-
-LEI-AKITA: origem=disputa_emissao.py:797 e servico_jornada.py:220, testemunha=ponto/turnos.py:319,1864, RED=R1–R7, quem-mais-le=repasse, fio, modal, alertas, detector e passivo, juizes novos=0, padrao=Single Source of Truth.
-
-Leitores adicionais conferidos em `app/chamados/services/acoes_disputa.py:250`, `app/chamados/services/fio.py:759`, `app/chamados/views.py:1012`, `app/ponto/management/commands/processar_alertas_turno.py:382`, `app/ponto/management/commands/processar_alertas_avancados.py:189` e `app/ponto/management/commands/detectar_ausencias.py:815`.
-
-D-6. Nenhum consumidor direto de cálculo de folha localizado para as duas funções. Os consumidores encontrados decidem cobrança, vitalidade e emissão. `app/chamados/services/disputa_emissao.py:1394,1427`; `app/chamados/juizes.py:813,1693`; `app/chamados/detector_anomalias.py:47`. Minutos na frota e efeitos indiretos de regularização [nao verificado].
-
-### Sonda somente leitura
-
-```python
-import json
-from chamados.catalogo.motor import VIVOS
-from chamados.models import (
-    ChamadoColaborador,
-    MAPA_CATEGORIA_PARA_MOTIVO_DISPUTA,
-    MAPA_SUBCATEGORIA_PARA_MOTIVO_DISPUTA,
-)
-from chamados.juizes import dia_do_fato
-from chamados.services.disputa_emissao import motivo_fora_da_fabrica
-from escala.servico_jornada import classificar_falta
-from ponto.janelas import janela_atual
-
-qs = (
-    ChamadoColaborador.objects.filter(status_local__in=VIVOS)
-    .select_related('colaborador__empresa', 'celula')
-    .order_by('pk')
-)
-
-for ch in qs.iterator(chunk_size=500):
-    cat = (ch.categoria or '').lower().strip()
-    sub = (ch.subcategoria or '').lower().strip()
-    motivo = (
-        MAPA_CATEGORIA_PARA_MOTIVO_DISPUTA.get(cat)
-        or MAPA_SUBCATEGORIA_PARA_MOTIVO_DISPUTA.get(sub)
-    )
-    if motivo not in ('orfao_14h', 'saida_sem_entrada'):
-        continue
-    c = ch.colaborador
-    dia = dia_do_fato(ch)
-    comp = janela_atual(dia, c.empresa_id)[1] if dia else None
-    print(json.dumps({
-        'colab': f'col{c.pk:03d}',
-        'ch': ch.pk,
-        'dia': dia.isoformat() if dia else None,
-        'comp': comp.strftime('%Y-%m') if comp else None,
-        'empresa': c.empresa_id,
-        'fabrica': motivo_fora_da_fabrica(ch),
-        'falta': classificar_falta(c, dia) if dia else None,
-    }, ensure_ascii=False))
-print('FIM')
-```
-
-**Pendência da sessão:** RED na BASE, mutantes, H1–H17, suíte e DIFF financeiro na sombra [nao verificado]. Nenhum commit realizado. [nao verificado]
-
-_8092 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8093 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
