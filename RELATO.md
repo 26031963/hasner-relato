@@ -19795,6 +19795,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**28/12 07:36:34 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:55a185b69c (668 car., na trilha privada)
+
 **28/12 06:53:57 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:1abfd582dc (261 car., na trilha privada)
 
 **28/12 06:02:01 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:e2edaf71ca (1842 car., na trilha privada)
@@ -26836,3 +26838,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 07:27 colhido CENTRAL-DE-ACAO-LISTA-F5 construtor_v2b/r.rc (07:26 rc=0): lote 2, a hora escrita, gravado em cópia; dois testes antigos esperavam validar hora diferente da confirmada, que é o defeito do bloqueio: agora provam a recusa e a hora igual; r_v2b prova com 6 defeitos
 - 07:29 colhido CENTRAL-DE-ACAO-LISTA-F5 r_v2b/r.rc (07:27 rc=1): os testes novos da hora caíram por um defeito que já está no ar: a nota do próprio formulário, ENTRADA de 24/12: 07:00, é lida como 12:07, porque o mês entra como hora; curado no leitor dentro do lote 2, r_v2bb prova com 7 defeitos
 - 07:29 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: hora_do_mes -> Codex leitura com sonda de produção: quantas notas foram lidas assim, quantas viraram batida, e se a cura sobe sozinha
+- 07:32 colhido CENTRAL-DE-ACAO-LISTA-F5 r_v2ed/r.rc (07:32 rc=1): 7.120 de 7.121 no app chamados; a única queda era um teste sem banco cuja imitação não tinha a trava nova do lote 4; imitação completada e conferindo a trava; r_v2ef roda os 8 defeitos
+- 07:34 colhido CENTRAL-DE-ACAO-LISTA-F5 hora_do_mes/r.rc (07:33 rc=0): 292 notas lidas errado (282 do formulário), 4 ofertas erradas na tela hoje em 3 chamados e 2 batidas gravadas às 12:08 no lugar de 08:00 (188125 de 21/12 e 188126 de 14/12, a mesma pessoa); DECIDIDO PELA LEI LEI-AKITA 6: a cura sobe sozinha, já, em pouso próprio | contestável
