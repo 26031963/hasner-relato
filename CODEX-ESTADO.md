@@ -1,7 +1,154 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 01:10** · publicado em **28/12/2026 01:11** (UTC-3)
+> Ultima resposta processada: **28/12/2026 01:22** · publicado em **28/12/2026 01:22** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 01:22 · sessao 36a39d935238 · ESMERIL-DA-FABRICA · construtor · origem=Code
+
+RESUMO: achado | proximo: execução pela sessão e conferência da cobertura de quedas | onde: bin/runner_bancada/teste.py:574
+
+**AVISO AO RONALD:** 424 linhas de código e 625 de teste. Os 12 casos foram escritos, com 0 destinados à etapa 3. Pontos efetivamente derrubados, casos aprovados, mutantes mortos e duração da rodada [nao verificado]. [nao verificado]
+
+### Entrega
+
+| Arquivo novo | Linhas |
+|---|---:|
+| [orquestrador.py](../bin/runner_bancada/orquestrador.py) | 320 |
+| [trabalho.py](../bin/runner_bancada/trabalho.py) | 104 |
+| [teste.py](../bin/runner_bancada/teste.py) | 625 |
+
+### Decisões
+
+1. SQLite da biblioteca padrão. `orquestrador.py:8,17`
+2. Raiz temporária e banco parametrizados. `orquestrador.py:61`
+3. Transações, chaves históricas e índices de exclusividade. `orquestrador.py:29-57,117-148`
+4. Intento anterior ao Popen e abertura com consumo atômico. `orquestrador.py:241`, `trabalho.py:12`
+5. Recuperação por vencimento e confirmação tardia. `orquestrador.py:206,267`
+6. Prazos de 1, 3 e 1 segundo. `orquestrador.py:15`
+7. Trabalhos fictícios com interrupção efetiva prevista. `trabalho.py:51-92`
+8. Avisos individuais e códigos próprios de erro de banco. `orquestrador.py:150,299`
+9. Instrumentação, descoberta e SIGKILL. `orquestrador.py:77`, `teste.py:80-107,455` [nao verificado]
+10. Doze casos e quatro classes de rodadas extras, com duas corrupções independentes. `teste.py:186-335,599` [nao verificado]
+11. Processos Python com `-B` e `PYTHONDONTWRITEBYTECODE=1`. `teste.py:21,60`, `orquestrador.py:255` [nao verificado]
+12. Teste entregue para execução pela sessão [nao verificado quanto ao resultado]. [nao verificado]
+
+### Casos escritos
+
+| Caso | Teste | [nao verificado]
+|---|---|
+| 01 | `caso01_verde_na_chegada` — `teste.py:186` | [nao verificado]
+| 02 | `caso02_confirmacao_tardia` — `teste.py:203` | [nao verificado]
+| 03 | `caso03_obra_estragada` — `teste.py:214` | [nao verificado]
+| 04 | `caso04_colheita_posterior` — `teste.py:222` | [nao verificado]
+| 05 | `caso05_pausa` — `teste.py:243` | [nao verificado]
+| 06 | `caso06_lancador_recusado` — `teste.py:253` | [nao verificado]
+| 07 | `caso07_vaga` — `teste.py:259` | [nao verificado]
+| 08 | `caso08_sem_resposta` — `teste.py:275` | [nao verificado]
+| 09 | `caso09_vaga_presa` — `teste.py:288` | [nao verificado]
+| 10 | `caso10_verde_consumido` — `teste.py:297` | [nao verificado]
+| 11 | `caso11_nova_autorizacao` — `teste.py:311` | [nao verificado]
+| 12 | `caso12_vermelho_encoberto` — `teste.py:319` | [nao verificado]
+
+### Defeitos plantados
+
+| Mutante | Troca literal | RED exigido |
+|---|---|---|
+| M01 | `return` após `if aberta is None:` → `aberta = a` | F1 — `teste.py:508` | [nao verificado]
+| M02 | `elif agora >= a['prazo']:` → `elif agora >= a['prazo'] and a['estado'] != 'INTENTO':` | F2 — `teste.py:510` | [nao verificado]
+| M03 | `SELECT * FROM resultados ORDER BY rowid` → seleção pelo `max(rowid)` de cada obra | F3 — `teste.py:512` | [nao verificado]
+| M04 | `AND NOT EXISTS(SELECT 1 FROM consumos c WHERE c.resultado=r.id)` → condição que readmite consumo quando existe registro inválido da obra | F4 — `teste.py:514` | [nao verificado]
+| M05 | `continue` após aviso de registro inválido → `return False` | F5 — `teste.py:516` | [nao verificado]
+| M06 | `or verdes.get(a['entrada']) != a['obra']:` → mesma condição acrescida de busca por recusa histórica do passo | F6 — `teste.py:518` | [nao verificado]
+| M07 | `if pausa:` → `if False:` e retirada da pausa e geração da condição de abertura | F7 — `teste.py:520-522` | [nao verificado]
+| M08 | `timeout=BANCO` → `timeout=5` | D1 — `teste.py:523` | [nao verificado]
+| M09 | Após `agora = time.monotonic()`, inserir atualização de `prazo` para `agora+RESERVA` | D2 — `teste.py:524-525` | [nao verificado]
+| M10 | `signal.setitimer(signal.ITIMER_REAL, max(.000001, limite - time.monotonic()))` → `signal.setitimer(signal.ITIMER_REAL, 0)` | Teto — `teste.py:526-527` | [nao verificado]
+
+Os dez trechos completos estão em `teste.py:508-527`. A conferência estática encontrou uma ocorrência de cada trecho original e sintaxe válida nas substituições. A morte efetiva dos mutantes permanece [nao verificado]. [nao verificado]
+
+### Teto e instrumento
+
+- Quem chama — teste da bancada. [nao verificado]
+- Quem espera — ninguém.
+- Falha e limite — duas voltas e 600 segundos por rodada. `x_1_aval.txt:8`, `teste.py:20,614` [nao verificado]
+- Medida — pontos, falhas, casos e duração por lote. `teste.py:552,616` [nao verificado]
+- Quem desliga — recolhimento dos processos pelo teste. `teste.py:164` [nao verificado]
+
+### Pendência
+
+A descoberta automática utiliza cenários operacionais próprios, com respostas previamente fixadas, enquanto os 12 casos A têm funções específicas. Falta demonstrar a cobertura de todas as fronteiras particulares desses 12 casos pela máquina de quedas. `teste.py:186-335,449-490` [nao verificado]
+
+A execução, o RED-CERTO, a contagem de pontos e o cumprimento do teto permanecem [nao verificado]. A certificação cabe à sessão e ao verificador.
+
+## 28/12 01:14 · sessao a9c4c4bd9ced · TXT-RESCISAO-DOMINIO · construtor · origem=Code
+
+RESUMO: achado | produto 200 de 200, teste 200 de 200 | proximo: certificação RED-CERTO e E3b no mesmo pouso | onde: app/folha/services/rescisao_veredito.py:143-146
+
+## Entrega E3a
+
+| Decisão | Implementação |
+|---|---|
+| E3a-1 | Prévia pelo veredito, integrada à posição existente. `app/folha/views_rescisao.py:107-131` |
+| E3a-2 | Tradutor recebe a pessoa identificada pelo cadastro e a empresa correspondente. `app/folha/pdf_export.py:69,145-153` |
+| E3a-3 | Acervo guardado, autoria, exclusões, substituição e download. `app/templates/folha/_rescisao_previa.html:5-18` |
+| E3a-4 | Preparação em leitura e comparação responsiva entre versões. `app/templates/folha/_rescisao_previa.html:4-50` |
+| E3a-5 | Envelope assinado, autorização e chamada ao escritor existente. `app/folha/views_rescisao.py:113-158` |
+| E3a-6 | Tratamento dos retornos do escritor e nova confirmação quando exigida. `app/folha/views_rescisao.py:158-169` |
+| E3a-7 | Download com conteúdo literal, nome guardado e escopo individual. `app/folha/views_rescisao.py:220-229` |
+| E3a-8 | Atalho e título **Gerar rescisão**. `app/folha/views_gestao.py:131` |
+| E3a-9 | Exibição dos dias a acertar e do arquivo anterior. `app/templates/folha/_rescisao_previa.html:9-22` |
+
+**Caso de origem:** abrir, conferir a prévia, gerar, baixar, repetir e corrigir integralmente, com conservação da primeira cópia. Teste de cliente escrito em `app/folha/tests/test_rescisao_gaveta_txt.py:62-94`. Execução [nao verificado].
+
+## Inclusões
+
+| Arquivo | Produto | Teste | [nao verificado]
+|---|---:|---:|
+| `app/folha/views_rescisao.py` | 122 | |
+| `app/folha/pdf_export.py` | 5 | |
+| `app/folha/urls.py` | 3 | |
+| `app/folha/views_gestao.py` | 1 | |
+| `app/templates/folha/_rescisao_posicao.html` | 1 | |
+| `app/templates/folha/_rescisao_previa.html` | 59 | |
+| `app/templates/folha/_rescisao_txt_linhas.html` | 5 | |
+| `app/templates/folha/_rescisao_mensais.html` | 4 | |
+| `app/folha/tests/test_rescisao_gaveta_txt.py` | | 199 |
+| `app/folha/tests/test_smoke_gestao_folha.py:243` | | 1 |
+| **Total** | **200** | **200** |
+
+## RED-CERTO — mutantes literais
+
+Os testes novos estão escritos. O RED executado na BASE e a morte dos mutantes permanecem [nao verificado]. [nao verificado]
+
+As referências abreviadas da tabela correspondem a `app/folha/views_rescisao.py` e `app/folha/tests/test_rescisao_gaveta_txt.py`.
+
+| Teste que deve cair | Antes → depois | [nao verificado]
+|---|---|
+| `test_parcial_e_final_na_porta` — teste:95 | `if edita and v['pode_gerar'] and not reconfirmar:` → `if edita and v['montagem'] and not reconfirmar:`. View:113. | [nao verificado]
+| `test_porta_previa_baixa_repete_e_corrige` — teste:62 | `traduzir_texto(conteudo_do_txt(linhas), v['empresa_id'], len(linhas), pessoa=colaborador)` → `traduzir_texto(conteudo_do_txt(linhas), v['empresa_id'], len(linhas))`. View:129. | [nao verificado]
+| `test_acervo_e_permissoes` — teste:178 | `linhas = p.arquivo.conteudo.splitlines()` → `linhas = conteudo_do_txt(montagem.get('linhas', [])).splitlines()`. View:119. | [nao verificado]
+| `test_motivos_e_competencia_anterior` — teste:122 | `motivos=[_rotulo(m) for m in v['motivos']]` → `motivos=[]`. View:128. | [nao verificado]
+| `test_confirmacao_preparada_sem_escrita` — teste:139 | `foto if foto is not None else fotografia_rescisao(v)` → `foto if foto is not None else fotografia_rescisao(_ler(colaborador, agora))`. View:114. | [nao verificado]
+| `test_envelope_adulterado_alvo_ator_e_opcoes` — teste:149 | `(ator, pessoa, assinadas) != (request.user.pk, colaborador_id, opcoes)` → `(ator, assinadas) != (request.user.pk, opcoes)`. View:154. | [nao verificado]
+| `test_mudou_exclusao_e_confirmacao` — teste:159 | `mudou = resultado['status'] == 'previa_mudou'` → `mudou = False`. View:166. | [nao verificado]
+| `test_porta_previa_baixa_repete_e_corrige` — teste:62 | `foto_apresentada=foto` → `foto_apresentada=fotografia_rescisao(_ler(colaborador, agora, **opcoes))`. View:158. | [nao verificado]
+| `test_acervo_e_permissoes` — teste:178 | `pk=registro_id, colaborador_id__in=colabs.values('pk')` → `pk=registro_id`. View:224. | [nao verificado]
+| `test_confirmacao_preparada_sem_escrita` — teste:139 | `return _render_posicao(request, colaborador, agora, opcoes=opcoes)` → `emitir_rescisao(colaborador_id, ator_id=request.user.pk, foto_apresentada=fotografia_rescisao(_ler(colaborador, agora, **opcoes)), agora=agora, **opcoes); return _render_posicao(request, colaborador, agora, opcoes=opcoes)`. View:149. | [nao verificado]
+
+## Consultas e guardas
+
+- A posição passa a consultar o veredito atual e, havendo data de saída, o anterior. A tradução de cada arquivo guardado lê o catálogo de rubricas. `app/folha/views_rescisao.py:107-131`, `app/folha/pdf_export.py:84-103`.
+- Contagens e duração de consultas antes/depois [nao verificado].
+- Guardas do escritor, fotografia, mensal e PDF aguardam execução. `app/folha/tests/test_rescisao_emissao.py:46-197`, `app/folha/tests/test_rescisao_previa.py:42-160`, `app/folha/tests/test_lista_do_mensal.py:240-271`.
+- Conferências estáticas realizadas por AST, contagem de inclusões e `git diff --check`. A execução Django e a certificação permanecem [nao verificado].
+
+## Pendências para fechar a fatia
+
+- **Identidade do episódio efetivo.** A unicidade atual é por pessoa e competência. Dois desligamentos efetivos distintos nessa competência podem ser confundidos. Exige conferência na certificação. `app/folha/models.py:285-290`, `app/folha/services/rescisao_veredito.py:143-146`. Ocorrência em produção [nao verificado].
+- E3b, decisões de HE, marca de correção e navegador nas duas cascas [nao verificado].
+- Certificação do escritor pelo Code, opus final e remissão DINHEIRO pela sessão. `app/docs/CORTES.md:2216`.
+
+**LEI-AKITA:** origem=app/folha/views_rescisao.py:107, testemunha=app/folha/services/rescisao_veredito.py::veredito_rescisao, RED=app/folha/tests/test_rescisao_gaveta_txt.py, quem-mais-le=acervo da rescisão e PDF do TXT, juizes novos=0, padrao=Single Source of Truth (`app/docs/GLOSSARIO.md:11`).
 
 ## 28/12 01:10 · sessao 0e3cfc304e87 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
 
@@ -1433,151 +1580,4 @@ Diff restrito aos seis arquivos autorizados. Nenhum juiz novo. `app/core/juizes.
 
 **Pendente de certificação:** suíte, execução dos mutantes, comportamento efetivo das telas e regeneração do mapa [nao verificado]. [nao verificado]
 
-## 28/12 00:41 · sessao 81d58d76ba1c · TXT-RESCISAO-DOMINIO · construtor · origem=Code
-
-## TXT-RESCISAO-DOMINIO — E2b
-
-Escritor construído na cópia da BASE `44a0f43f49d7dc48f42bc07541497c68323f2a19`, com 15 testes novos e registro da porta única. `app/folha/services/rescisao_emissao.py:35`, `app/folha/tests/test_rescisao_emissao.py:46`.
-
-**Certificação RED-CERTO pendente** [nao verificado].
-
-### Diff e apetite
-
-| Arquivo | Inclusões |
-|---|---:|
-| [rescisao_emissao.py](folha/services/rescisao_emissao.py) | 101 |
-| [rescisao_veredito.py](folha/services/rescisao_veredito.py) | 4 |
-| [portas.py](core/portas.py) | 3 |
-| **Produto** | **108/200** |
-| [test_rescisao_emissao.py](folha/tests/test_rescisao_emissao.py) | 197 |
-| [test_chokepoint_folha_gate.py](folha/tests/test_chokepoint_folha_gate.py) | 3 |
-| **Testes** | **200/200** | [nao verificado]
-
-### Implementação
-
-- Autorização relida e comparação integral da fotografia sob as travas existentes. `app/folha/services/rescisao_emissao.py:34-70`.
-- Repetição da emissão e correção de conteúdo equivalente devolvem o arquivo guardado. `app/folha/services/rescisao_emissao.py:23-31,72-77`.
-- Correção integral, conservação do arquivo anterior e troca de vigência atômica. `app/folha/services/rescisao_emissao.py:79-95`.
-- Trilha estrita na mesma transação. `app/folha/services/rescisao_emissao.py:97-101`.
-- As duas entidades rescisórias inscritas no mesmo escritor. `app/core/portas.py:77,520-521`.
-
-### RED e mutantes propostos
-
-O módulo de emissão inexiste na BASE. Os testes novos dependem dessa porta. O RED executado e a morte de cada mutante estão [nao verificado]. [nao verificado]
-
-| Teste e localização | Defeito a plantar, antes → depois | [nao verificado]
-|---|---|
-| `test_servico_recusa_sem_botao` — teste `:46` | `if not atual['pode_gerar']:` → `if False:`. Escritor `:69`. | [nao verificado]
-| `test_mensal_sai_rescisao_individual_tambem` — `:54` | `if no_vigente:` → `if arquivos:`. Veredito `:176`. |
-| `test_legado_exige_confirmacao_motivo` — `:59` | `confirmado and motivo` → `confirmado`. Veredito `:184`. |
-| `test_repetir_emissao_entrega_mesmo_arquivo` — `:64` | Retirar `return _copia(sucessor)`. Escritor `:74`. |
-| `test_correcao_inteira_com_motivo` — `:71` | `linhas = montagem['linhas']` → linhas com o valor anterior subtraído do valor atual. Escritor `:81`. |
-| `test_outra_saida_e_correcao_de_data` — `:84` | `(p.mes, p.ano) == (competencia.month, competencia.year)` → `p.data_demissao == saida`. Veredito `:145`. |
-| `test_correcao_ignora_marca_mas_recusa_mensal_vigente` — `:95` | `if marca and not (correcao and vigente and not anterior):` → `if marca:`. Veredito `:190`. |
-| `test_previa_linhas_exclusoes_ou_situacao_mudaram` — `:104` | `if foto_atual != foto_apresentada:` → `if foto_atual['linhas'] != foto_apresentada['linhas']:`. Escritor `:61`. |
-| `test_duplo_clique_um_vigente` — `:135` | Suprimir as aquisições de trava da entrada travada. Veredito `:235-240`. |
-| `test_duas_correcoes_mesma_versao` — `:139` | Retirar `rescisao_vigente` dos dois operandos da comparação integral. Escritor `:61`. |
-| `test_mensal_concorrente_vence` — `:158` | `for empresa_id in empresas:` → iterar somente pela empresa atual da pessoa. Veredito `:235`. |
-| `test_marca_paga_concorrente_vence` — `:164` | Antecipar a chamada de `veredito_rescisao` para antes das travas. Veredito `:235-247`. |
-| `test_permissao_relida_sob_trava` — `:169` | `tem_acao(ator, 'editar_folha')` → `True`. Escritor `:46`. |
-| `test_correcao_falha_desfaz_tudo` — `:183` | `estrito=True` → `estrito=False`. Escritor `:98`. |
-| `test_fotografia_guardada_identifica_linhas` — `:190` | `colaborador=colaborador` → `colaborador=Colaborador.objects.filter(codigo_dominio=atual['codigo_dominio']).order_by('pk').first()`. Escritor `:87`. |
-
-As referências abreviadas da tabela correspondem a `rescisao_emissao.py`, `rescisao_veredito.py` e `test_rescisao_emissao.py` nos caminhos do diff.
-
-### Contrato para B1f
-
-```python
-emitir_rescisao(
-    colaborador_id,
-    ator_id=ator_id,
-    foto_apresentada=foto,
-    agora=agora,
-    correcao=False,
-    confirmado=False,
-    motivo='',
-)
-```
-
-| Resposta | Conteúdo |
-|---|---|
-| `recusa` | `veredito`, `foto` |
-| `previa_mudou` | `veredito`, `foto` |
-| `emissao` | `arquivo`, `participante` |
-| `copia` | `arquivo`, `participante` |
-| `PermissionDenied` | Recusa de acesso |
-
-Contrato implementado em `app/folha/services/rescisao_emissao.py:35-101`. Adotei o nome `RescisaoDominio_<pessoa>_<mes><ano>.txt`. `app/folha/services/rescisao_emissao.py:84`.
-
-### Verificação e pendências
-
-A análise por AST dos cinco arquivos e a conferência estática do diff passaram. [nao verificado] por execução Django.
-
-- Concorrência, unicidade física, rollback, fotografia e trilha têm testes escritos, pendentes de execução. `app/folha/tests/test_rescisao_emissao.py:116-197`.
-- O teste da ordem inversa entre emissão rescisória e mensal, com H12, ficou fora pelo teto de inclusões [nao verificado]. [nao verificado]
-- Consultas antes/depois, RED na BASE, mutantes, suíte e certificação final pelo Code e opus [nao verificado]. [nao verificado]
-
-**Entrega dentro do apetite, com a pendência de prova inversa explicitada.**
-
-## 28/12 00:38 · sessao e115399b3f9f · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
-
-RESUMO: achado | proximo: autorizar a extração das guardas de reabertura e completar M1–M3 | onde: app/chamados/models.py:2654
-
-Construídas três das quatro ofertas previstas. A reabertura TI ficou pendente porque suas guardas de limite e autorização estão em arquivos fora dos ARQUIVOS permitidos. Copiá-las violaria a D-2. `app/chamados/models.py:2637-2654`, `app/chamados/services/acoes_disputa.py:265-287`.
-
-### Decisões
-
-- **D-1.** Reutilizado `processar_post_fio` com o callback `veredito`. `app/chamados/views_resolver.py:563-578`.
-- **D-2.** Ofertas de perguntar, regularizar e aplicar hora leem os predicados existentes. `app/chamados/services/resolver_caso.py:309-337`.
-- **D-3.** Prévia coletiva identificada por alcance, dias e respostas, reconferida sob trava. `app/chamados/services/fio.py:870-895,994-1000,1147-1159`.
-- **D-4.** Resolução, identidade da mensagem e confirmação do alcance entregues nos formulários. `app/chamados/services/resolver_caso.py:316-334`.
-- **D-5.** Imports segundo as dependências dos módulos. `app/chamados/services/fio.py:228-238`, `app/chamados/services/resolver_caso.py:22-24`.
-- **D-6.** Mais aparece quando há oferta. Reutiliza o envio e a atualização da gaveta, com `contexto_volta` condicional. `app/templates/chamados/partials/_resolver_pessoa.html:181-199`, `app/templates/chamados/partials/_js_resolver.html:532,624,669`.
-
-### REDs e mutantes a plantar
-
-Referências dos REDs em `app/chamados/tests/test_resolver_mais_fio.py`. Quedas na BASE e mordidas esperadas, com execução [nao verificado].
-
-| RED | Queda esperada na BASE | Defeito literal antes → depois |
-|---|---|---|
-| M1–M3 | Pendentes | Extração das guardas bloqueada pelo escopo de arquivos. `models.py:2654`, `acoes_disputa.py:275` |
-| M4, linha 63 | Oferta ausente | `orfaos = fio.orfaos_para_perguntar(chamado.colaborador)` → `orfaos = [chamado]`. `resolver_caso.py:313` |
-| M5, linha 79 | Controle positivo ausente | `if orfaos:` → `if chamado.modulo_origem == 'batida_ausente':`. `resolver_caso.py:314` |
-| M6, linha 88 | Confirmação ausente | `if not orfaos or request.POST.get('alcance_visto') != previa_dos_orfaos(orfaos)[0]:` → `if not orfaos:`. `fio.py:999` |
-| M10, linha 111 | Oferta ausente | `resultado = materializar_perguntas_validadas_da_disputa(d, request.user, resolucao_pedida=resolucao)` → `resultado = {'materializadas': 2, 'pendentes': 0, 'erros': [], 'disputa_fechada': True}`. `fio.py:1180` |
-| M11, linha 128 | Controle positivo ausente | `if disputa_tem_pergunta_muda(d):` → `if False:`. `fio.py:1170` |
-| M12, linha 141 | Confirmação ausente | `if not prontas or request.POST.get('alcance_visto') != previa_da_regularizacao(d, prontas)[0]:` → `if not prontas:`. `fio.py:1158` |
-| M16, linha 164 | Oferta ausente | `followup_id=proposta['followup_id']` → `followup_id=fio.propostas_aceitas_no_fio(chamado)[0][0]['followup_id']`. `resolver_caso.py:334` |
-| M17, linha 179 | Controle positivo ausente | `[p for p in propostas_do_chamado(chamado) if p['aceita']]` → `list(propostas_do_chamado(chamado))`. `fio.py:902` |
-| M18, linha 199 | Confirmação ausente | Retirar `and visto == request.POST.get('alcance_visto')` da conferência da proposta. `fio.py:1041-1042` |
-
-### Linhas que entram
-
-| Arquivo | Linhas |
-|---|---:|
-| `app/chamados/services/fio.py:228` | 109 |
-| `app/chamados/services/resolver_caso.py:22` | 34 |
-| `app/templates/chamados/partials/_resolver_pessoa.html:181` | 18 |
-| `app/templates/chamados/partials/_js_resolver.html:624` | 1 |
-| **Produto / teto** | **162 / 260** |
-| **Teste / teto** (`app/chamados/tests/test_resolver_mais_fio.py:1`) | **213 / 340** |
-
-### Imports novos
-
-- Topo de `fio.py:228-238` — `json`, `sha256`, `FollowupChamado`, `contexto_visto`, `esta_desligado`.
-- Topo de `resolver_caso.py:22-24` — `fio`, `perguntas_prontas_da_disputa`.
-- Imports locais dos leitores e travas de disputa, seguindo as dependências existentes do fio. `fio.py:861-900,990,1025,1147`.
-
-### Conferência e pendências
-
-- Nove REDs escritos, com mocks dos serviços de push. `app/chamados/tests/test_resolver_mais_fio.py:21-213`.
-- Nenhum teste vizinho alterado. O arquivo novo concentra os REDs entregues. `app/chamados/tests/test_resolver_mais_fio.py:1`.
-- O reconhecimento da rota Resolver pelos avisos F4 já existe. `app/chamados/services/lista_resolver_lavrada.py:296-311`, `app/chamados/signals.py:423-468`.
-- AST dos arquivos Python conferida e `git diff --check` sem apontamentos.
-- Suíte, execução dos REDs, mutantes, navegador, desempenho e certificação dos avisos [nao verificado]. [nao verificado]
-
-**Pendência de construção:** compartilhar as guardas de reabertura TI e confirmar a disputa fechada eleita sob trava. M1–M3 precisam dessa extensão autorizada de escopo. `app/chamados/models.py:2637-2706`, `app/chamados/services/acoes_disputa.py:265-306`.
-
-LEI-AKITA: origem=app/chamados/services/fio.py:909, testemunha=app/chamados/services/resolver_caso.py:309, RED=M4–M6/M10–M12/M16–M18, quem-mais-le=Central (`views.py:832`), fio e modal (`views.py:785,1079`), detalhe (`views.py:515,525`), juizes novos=0, padrao=Single Source of Truth.
-
-_7784 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7786 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
