@@ -1,7 +1,137 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 05:17** · publicado em **28/12/2026 05:17** (UTC-3)
+> Ultima resposta processada: **28/12/2026 05:22** · publicado em **28/12/2026 05:22** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 05:22 · sessao eb35b1517a60 · ESCOPO-POR-BASE · leitura · origem=Code
+
+RESUMO: E | mesma classe: sim | regressao da volta: 2 | ja no ar hoje: 4 | perguntas de lei: 0 | onde: CLAUDE.md:277
+
+**Contagem:** P3 e P4 são regressões em relação à versão anterior à volta. Somente P3 é inédito em relação ao ar. P4 reabre uma falha herdada. `app/templates/core/config/usuarios_ad.html:191`, `app/colaboradores/services/desligamento.py:186-188`.
+
+As comparações foram feitas pelas cópias dos três hashes. A identidade Git delas está [nao verificado].
+
+## 1. Mesma classe? Sim.
+
+- x_2, bloqueio 1: “Escalada em dois passos”. x_4, bloqueios 1 e 2: acesso superusuário mediante credencial anterior à promoção. `app/core/credenciais.py:257-267,298-306`.
+- x_2, bloqueio 5: “CPF antigo regravado silenciosamente”. x_4, bloqueios 4 e 5: restauração silenciosa de dados antigos. `app/colaboradores/services/colaborador.py:163-168`.
+
+O gatilho do LAÇO por classe está satisfeito. `CLAUDE.md:223-227`.
+
+## 2. Impacto
+
+| Bloqueio x_4 | Universo e frequência conhecidos |
+|---|---|
+| 1. Senha própria | 16 comuns com `gerir_usuarios`, 17 comuns ativos potencialmente promovíveis. 20 resets por comuns e uma promoção em 180 dias. Coincidência e exploração [nao verificado]. `x_5_producao_hoje.txt:2,10,15-16` |
+| 2. WebView | Mesmo universo. Uma promoção em 180 dias. Quantidade de links emitidos e intercalações [nao verificado]. `x_5_producao_hoje.txt:2,10,15` |
+| 3. Ficha errada | 10 superusuários podem promover. Uma promoção em 180 dias. Trocas de ficha durante a resposta [nao verificado]. `x_5_producao_hoje.txt:2,15` |
+| 4. Agendamento | Um agendamento vivo. Zero colaboradores diretamente ligados a superusuário. Uma conta da equipe diretamente ligada a colaborador. A identidade do agendamento e sua frequência de substituição [nao verificado]. `x_5_producao_hoje.txt:12-15` |
+| 5. Formulário antigo | 16 comuns podem editar postos. Número de editores de cadastro, contas expostas e frequência de alteração do documento [nao verificado]. `x_5_producao_hoje.txt:11-13` |
+
+Colaboradores efetivamente afetados, minutos por competência e dinheiro exportado errado [nao verificado]. A medida disponível não permite dispensar a proteção expressamente exigida pelo corte. `CLAUDE.md:250-253`, `app/docs/CORTES.md:2871`.
+
+## 3. Comparação com o ar
+
+`3935:` identifica a versão no ar. Referências sem prefixo identificam a volta.
+
+| Bloqueio | Hoje | Passos no ar | Passos na volta |
+|---|---|---|---|
+| 1 | **Pior** | Comum redefine senha de super diretamente. Também pode redefinir senha de comum antes da promoção, que conserva a senha. `3935:app/core/views_usuarios.py:70-89,324-352` | Reset direto recusado. Promoção troca senha. Troca da própria senha iniciada anteriormente sobrescreve a provisória. `app/core/credenciais.py:65-69,257-267,298-306` |
+| 2 | **Pior** | Promoção conserva credencial e links. Usuário autenticado emite e consome link com a conta promovida. `3935:app/core/views_usuarios.py:82-83`, `3935:app/api/views.py:2995-3023`, `3935:app/core/views.py:1252-1259` | Promoção invalida links pendentes. Emissão iniciada antes pode terminar depois. Consumo iniciado antes também pode carregar a conta já promovida. `app/core/credenciais.py:266`, `app/api/views.py:2995-3023`, `app/core/views.py:1252-1259` |
+| 3 | **Não existe** | Promoção somente recarrega a ficha. `3935:app/templates/core/config/usuarios_ad.html:177-192` | Super promove uma conta, seleciona outra e recebe a primeira senha na segunda ficha, sem identificação do titular. `app/templates/core/config/usuarios_ad.html:112-125,185-192` |
+| 4 | **Igual no efeito** | Cadastro antigo restaura agendamento substituído. Cron aceita o histórico anterior e bloqueia a conta. `3935:app/colaboradores/services/colaborador.py:152-161`, `3935:app/colaboradores/services/desligamento.py:160-166,230-231` | Cadastro continua restaurando data e motivo anteriores. Cron reconhece a intenção antiga e efetiva sem conferir o privilégio do autor. `app/colaboradores/services/colaborador.py:163-168`, `app/colaboradores/services/desligamento.py:161-188,233-234` |
+| 5 | **Igual** | Formulário aberto com valor A, alteração para B, envio do formulário antigo. A é gravado novamente no cadastro e no login. `3935:app/colaboradores/views.py:1545-1552,1584-1587` | Repete os passos porque A é interpretado como alteração expressa. `app/colaboradores/views.py:1562-1569,1601-1606` |
+
+**O que a chave efetivamente fecha:**
+
+| Poder da conta comum hoje | Porta fechada pela chave |
+|---|---|
+| Alterar setor de conta, criar, editar ou excluir setor | `3935:app/core/views_usuarios.py:191-206,239-254,356-385` → `app/core/views_usuarios.py:217-227,268-278,388-411` |
+| Conceder e retirar direitos | `3935:app/core/views_quadro.py:14-45` → `app/core/views_quadro.py:22-23` |
+| Criar conta da equipe | `3935:app/core/views_usuarios.py:262-280,309-316` → `app/core/views_usuarios.py:289-290,335-345` |
+| Alterar perfil de colaborador | `3935:app/colaboradores/views.py:1727-1737` → `app/core/credenciais.py:186-197` |
+| Editar dados, redefinir senha e bloquear diretamente superusuário | `3935:app/core/credenciais.py:185-204` → `app/core/credenciais.py:65-69,245-253,270-280` |
+
+Nenhum dos cinco demonstra ampliação de autorização direta frente ao ar. P3 cria uma possibilidade nova de entregar senha superusuária à pessoa errada, que passaria a ter acesso indevido. Entrega efetiva [nao verificado]. `app/templates/core/config/usuarios_ad.html:185-192`.
+
+## 4. Julgamento pelo PRINCÍPIO
+
+| Bloqueio | No ar | Na volta |
+|---|---|---|
+| 1 | Bug herdado | «Entrega obrigatoria [...] nao cumprida». Proteção da senha superusuária incompleta. |
+| 2 | Bug herdado | «Entrega obrigatoria [...] nao cumprida». A credencial anterior ainda permite alcançar a conta protegida. |
+| 3 | Inexistente | «Regressao criada pela volta». |
+| 4 | Corrupção herdada | «Corrompe ou mistura dado em silencio». A volta também reabre a efetivação que a primeira construção recusava. |
+| 5 | Corrupção herdada | «Corrompe ou mistura dado em silencio» e «bug provado no caminho da fatia». |
+
+Fundamento dos cinco: `CLAUDE.md:166-171`, `app/docs/CORTES.md:2871,2882`. Nenhum reúne as condições para saldo elegível de ESTRUTURA. `CLAUDE.md:169-173`.
+
+## 5. Decisão E — encerrar
+
+A redução possível por mera retirada de código não fecha o portão.
+
+| Retirada examinada | Consequência |
+|---|---|
+| Apresentação da senha nova em `app/templates/core/config/usuarios_ad.html:179-195` | Elimina P3, mas deixa a senha provisória sem entrega ao promotor. |
+| Troca de senha acrescentada em `app/core/credenciais.py:257-267`, `app/core/views_usuarios.py:99` e `app/core/admin.py:170-174` | Reabre x_2 nº 1, que já existe no ar. P1 e P2 voltam inclusive na sequência simples. |
+| Dispensa de autorização do cron em `app/colaboradores/services/desligamento.py:186-188,234` | Reabre x_2 nº 4, interrupção do lote, inexistente no ar. Permanece a restauração silenciosa do agendamento. |
+| Proteção acrescentada em `app/colaboradores/services/colaborador.py:163-168` | Reabre x_2 nº 5, existente no ar. P5 continua. |
+
+A cura de x_2 nº 6, ordem das travas administrativas, pode permanecer. `app/core/admin.py:137-191`. Sua permanência não resolve os cinco bloqueios.
+
+**DECIDIDO PELA LEI — CLAUDE.md:277-281, PRINCÍPIO: E | contestavel.**
+
+Teto gasto, entrega obrigatória incompleta e nenhuma redução admissível demonstrada. Perguntas de lei: zero. Outra volta exige novo aval de escopo. `CLAUDE.md:203-207,231-236`.
+
+## 6. As duas opções
+
+- **Encerrar e guardar a cópia.** Zero linhas novas. Continuam abertas as portas atuais de alteração de contas e direitos. `3935:app/core/views_usuarios.py:324-352`.
+- **Autorizar mais uma volta.** Estimativa de 50–86 linhas de produto e 105–165 de teste, a confirmar [nao verificado]. Até a prova final, permanece o risco de acesso indevido e restauração de dados antigos. `CLAUDE.md:166-171`. [nao verificado]
+- P1: 18–30 + 30–45 linhas. `app/core/credenciais.py:298`, `app/core/views.py:286`, `app/api/views.py:2880`, `app/api/views_core.py:1203`.
+- P2: 20–32 + 35–50. `app/api/views.py:2995`, `app/core/views.py:1252`.
+- P3: 3–6 + 10–20. `app/templates/core/config/usuarios_ad.html:191`.
+- P4: 1–3 + 15–25. `app/colaboradores/services/colaborador.py:163`.
+- P5: 8–15 + 15–25. `app/templates/colaboradores/editar.html:48`, `app/colaboradores/views.py:1562`.
+- Provas concentradas em `app/core/tests/test_chave_contas.py:191,323,546,752` e `app/core/tests/test_webview_bridge.py:22`. Contagem efetiva [nao verificado].
+
+## 7. Quatro pontos e miolo
+
+- **Quatro pontos:** nenhuma dependência da chave demonstrada nos respectivos caminhos. Podem construir e pousar independentemente, respeitados os próprios avais e portões. `app/chamados/views.py:458-478`, `app/chamados/services/resolver_caso.py:270-290`, `app/escala/admin.py:20-28`, `app/escala/views_wizard.py:166-178`. Conteúdo efetivo de `refs/rescaldo/escopo-quatro3` [nao verificado].
+- **Miolo:** pode construir em cópia expressamente. A chave no ar não é condição literal para seu pouso. Este depende da ordem e da equivalência comprovada dos 33 direitos. Contrato e prova efetiva [nao verificado]. `app/docs/CORTES.md:2872,2879-2882`, `app/docs/PROMPTS.md:3677`.
+
+O setor Campo espera o miolo. A virada espera a competência entregue e o aval específico. `app/docs/CORTES.md:2870,2877-2878`.
+
+## 28/12 05:21 · sessao ea45d196496e · - · - · origem=Ronald (tmux)
+
+- Chave fecha a concessão de direitos, criação e alteração de setores, criação de contas da equipe, alteração de perfil e edição/reset/bloqueio de superusuários. A conta comum pode hoje exercer essas operações pelas portas de `app/core/views_usuarios.py:191-389`, `app/core/views_quadro.py:14-45` e `app/colaboradores/views.py:1727-1737` da base. Na volta, as recusas estão em `app/core/views_usuarios.py:217,268,289,361,388`, `app/core/views_quadro.py:22` e `app/core/credenciais.py:65-69,186-187`.
+- Miolo pode construir em cópia expressamente. A letra não estabelece a chave como condição explícita de pouso do miolo, embora exija respeito à ordem e igualdade dos direitos. `app/docs/CORTES.md:2872,2879-2882`; `app/docs/PROMPTS.md:3677`. Campo espera o miolo e a virada espera a competência entregue e autorização. `app/docs/CORTES.md:2870,2877-2878`.
+- Os arquivos dos quatro pontos identificados em x_3 são iguais entre a base e a volta, inclusive o juiz de acesso. Não há dependência demonstrada da chave. A autorização específica, o conteúdo da referência e seus portões de pouso permanecem [nao verificado]. `app/chamados/views.py:458-478`, `app/chamados/services/resolver_caso.py:270-290`, `app/escala/admin.py:20-28`, `app/escala/views_wizard.py:166-178`. Dois saldos continuam registrados em `app/docs/BACKLOG.md:882-883`, conforme `app/docs/CORTES.md:2885`.
+
+## 28/12 05:20 · sessao 7dfd03854440 · - · - · origem=Ronald (tmux)
+
+- **#1 — No ar, pior.** A conta comum com `gerir_usuarios` pode redefinir diretamente a senha de uma conta superusuária, editar seus dados e bloquear seu acesso. A promoção conserva a senha conhecida. No ar, `app/core/views_usuarios.py:16-17,70-89,324-352` e `app/core/credenciais.py:185-203`. Na volta, a proteção recusa reset direto, e a promoção troca a senha, mas a troca própria ainda pode sobrescrevê-la depois dessa promoção (`app/core/credenciais.py:65-69,257-267,283-306`). A gravação restrita à senha já existia antes da volta (`8af092ee/app/core/credenciais.py:268`). A intercalação idêntica no ar pode inclusive desfazer a promoção pelo save completo, embora o ataque sequencial já baste (`3935de20b/app/core/credenciais.py:222-223`).
+- **#2 — No ar, pior.** A promoção mantém senha e tokens anteriores. A emissão e o consumo do link têm o mesmo código no ar e na volta (`app/api/views.py:2995-3023`, `app/core/views.py:1252-1259`). A volta invalida os links pendentes, mas deixa as duas janelas concorrentes (`app/core/credenciais.py:266`). Conta staff sem vínculo pessoal também pode obter os tokens pelo login desktop da API (`app/api/login_helpers.py:88-99,145-162`, `app/api/views.py:217-257`).
+- Ambos bloqueiam pela frase “o bug provado no caminho da fatia e a entrega obrigatoria […] nao cumpridos” (`CLAUDE.md:167-171`). Retirar a rotação de senha reabre x2 #1. Retirar a invalidação do link permite novamente seu uso sequencial. Nenhuma redução resolve esses dois.
+- Impacto potencial de 16 comuns contra 17 contas comuns promovíveis, com uma promoção e 20 resets por comuns em 180 dias. No ar, há dez superusuários diretamente alcançáveis pelo reset. Ocorrência e frequência das intercalações [nao verificado]. `x_5_producao_hoje.txt:2,10-15`.
+- Estimativa de cura de #1, 18–30 linhas de produto em `core/credenciais.py`, `core/views.py` e nos dois kernels da API, mais 30–45 de teste (`core/tests/test_chave_contas.py:752-772`). #2, 20–32 de produto em `api/views.py` e `core/views.py`, mais 35–50 de teste (`core/tests/test_webview_bridge.py:22-51`). Contagem efetiva e execução [nao verificado].
+
+## 28/12 05:20 · sessao 184a97e1ec04 · - · - · origem=Ronald (tmux)
+
+Dos três bloqueios examinados, dois reproduzem falhas que já existem no ar e um é regressão da volta.
+
+| Bloqueio x_4 | Estado no ar | Efeito da redução |
+|---|---|---|
+| 3. Senha na ficha errada | Não existe. A promoção anterior apenas recarrega a ficha. `3935:app/templates/core/config/usuarios_ad.html:177-192` | Retirar a apresentação elimina a mistura, mas perde a entrega da senha provisória. Retirar a troca de senha reabre x_2 #1. `app/core/views_usuarios.py:97-105` |
+| 4. Agendamento restaurado | Igual. O cadastro grava todos os campos e o cron aceita a intenção anterior. `3935:app/colaboradores/services/colaborador.py:152-161`, `3935:app/colaboradores/services/desligamento.py:160-166,230-231` | Retirar a dispensa da autorização na efetivação reabre x_2 #4, inexistente no ar. `app/colaboradores/services/desligamento.py:186-188,234` |
+| 5. Formulário antigo restaura identificador | Igual. O formulário antigo é interpretado como alteração expressa. `3935:app/colaboradores/views.py:1545-1552,1584-1587` | Retirar a proteção da gravação reabre x_2 #5, já existente no ar. `app/colaboradores/services/colaborador.py:163-168` |
+
+Estimativas de cura, ainda [nao verificado]:
+
+- #3: 3–6 linhas de produto e 10–20 de teste. `app/templates/core/config/usuarios_ad.html:191`, `app/core/tests/test_chave_contas.py:191-221`.
+- #4: 1–3 linhas de produto e 15–25 de teste. `app/colaboradores/services/colaborador.py:163-168`, `app/core/tests/test_chave_contas.py:323-342`.
+- #5: 8–15 linhas de produto e 15–25 de teste. `app/templates/colaboradores/editar.html:48`, `app/colaboradores/views.py:1562-1606`, `app/core/tests/test_chave_contas.py:546-560`.
+
+**E**, pois a redução não encerra os bloqueios remanescentes. `CLAUDE.md:166-171`.
 
 ## 28/12 05:17 · sessao e2a4aa6bfc02 · ESCOPO-POR-BASE · verificador · origem=Code
 
@@ -1515,162 +1645,4 @@ RESUMO: so A 16 | so B 14 | as duas 0 | nenhuma 27 | sem resposta 11 | proximo: 
 
 **Critério da comparação:** considerei rubricas omitidas em contas fechadas como zero. Essa convenção do anexo, a trilha da indenização ausente e os parâmetros empresariais necessários à apuração integral de HE e noturno estão [nao verificado].
 
-## 28/12 04:25 · sessao 5cc81cf04fb3 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
-
-RESUMO: so A 17 | so B 22 | as duas 0 | nenhuma 21 | sem resposta 8 | proximo: conferir a chave | onde: app/docs/LEIS.md:138
-
-```json
-[
-  {"i":1,"dia":"col829 2026-11-21","certa":"B","trab":453,"paga":0,"motivo":"06:57–16:01, pausa91. Ambas pontas distantes, pontualidade zero. app/docs/LEIS.md:80,118"},
-  {"i":2,"dia":"col789 2026-12-18","certa":"B","trab":440,"paga":0,"motivo":"08:00–20:20, pausa60, cômputo10:00–18:20 pela janela diurna. app/docs/LEIS.md:117; app/docs/CORTES.md:916"},
-  {"i":3,"dia":"col789 2026-12-07","certa":"nenhuma","trab":439,"paga":0,"motivo":"07:30–15:50, pausa60. Folga impõe atraso e antecipada zero. app/docs/LEIS.md:113"},
-  {"i":4,"dia":"col288 2026-10-22","certa":"A","trab":351,"paga":0,"motivo":"17:08–23:03, pausa prevista anterior à entrada, cômputo até23:00, atraso limitado305. Atraso em A [nao verificado]. app/docs/LEIS.md:82,113,117"},
-  {"i":5,"dia":"col297 2026-09-21","certa":"sem resposta","trab":null,"paga":null,"motivo":"Troca de vínculo na virada, marcas invertidas e período superior a16h. Pareamento indeterminado. app/docs/LEIS.md:155; app/docs/CORTES.md:1604"},
-  {"i":6,"dia":"col968 2026-12-20","certa":"A","trab":662,"paga":0,"motivo":"06:58–19:00, pausa60. Duas pontas distantes, jornada única, pontualidade zero. app/docs/LEIS.md:80,118"},
-  {"i":7,"dia":"col407 2026-12-25","certa":"B","trab":504,"paga":0,"motivo":"Folga, 13:11–22:35, pausa60, pontualidade zero. Trabalhado informado por B [nao verificado]. app/docs/LEIS.md:80,113"},
-  {"i":8,"dia":"col082 2026-10-14","certa":"B","trab":451,"paga":0,"motivo":"07:06–16:00, pausa83. Ambas pontas distantes, pontualidade zero. app/docs/LEIS.md:80,118"},
-  {"i":9,"dia":"col638 2026-10-19","certa":"nenhuma","trab":450,"paga":0,"motivo":"06:56–22:14, cômputo11:00–20:00, pausa prevista90 pré-assinalada, flag falsa. app/docs/LEIS.md:79,82,117"},
-  {"i":10,"dia":"col638 2026-10-01","certa":"B","trab":447,"paga":0,"motivo":"06:59–15:53, pausa87. Ambas pontas distantes, pontualidade zero. app/docs/LEIS.md:80,118"},
-  {"i":11,"dia":"col634 2026-12-19","certa":"nenhuma","trab":360,"paga":0,"motivo":"20:05–03:05 seguinte, retorno faltante, pré-assinalação60, atraso limitado300. app/docs/LEIS.md:79,82,113,119"},
-  {"i":12,"dia":"col082 2026-10-12","certa":"A","trab":473,"paga":0,"motivo":"06:58–15:51, pausa60, diferença inferior a10; ambas pontas distantes. app/docs/LEIS.md:80,118"},
-  {"i":13,"dia":"col282 2026-12-26","certa":"nenhuma","trab":655,"paga":0,"motivo":"19:05–07:00 seguinte, última E no marco hf. Retorno faltante, pré-assinalação60. app/docs/LEIS.md:121; app/docs/CORTES.md:973"},
-  {"i":14,"dia":"col820 2026-10-20","certa":"cadastro","trab":null,"paga":null,"motivo":"Vigências sobrepostas em outubro. Vínculo efetivo indeterminado. app/docs/LEIS.md:72"},
-  {"i":15,"dia":"col087 2026-12-18","certa":"nenhuma","trab":450,"paga":0,"motivo":"Folga, 10:57–19:27, pausa60. Pontualidade zero. app/docs/LEIS.md:80,113"},
-  {"i":16,"dia":"col949 2026-11-03","certa":"cadastro","trab":null,"paga":null,"motivo":"Vigências sobrepostas com escalas diurna e noturna incompatíveis. app/docs/LEIS.md:72"},
-  {"i":17,"dia":"col468 2026-11-21","certa":"B","trab":418,"paga":0,"motivo":"08:57–18:00, pausa82. Última E fecha posicionalmente, cômputo09:00–17:20. app/docs/LEIS.md:117,158"},
-  {"i":18,"dia":"col922 2026-12-23","certa":"nenhuma","trab":523,"paga":0,"motivo":"23:40–09:25 seguinte, pausa62. Cauda pertence ao dia23; atraso limitado a zero. app/docs/LEIS.md:80,113,119"},
-  {"i":19,"dia":"col922 2026-10-25","certa":"sem resposta","trab":null,"paga":null,"motivo":"254 minutos fechados; retorno07:00 e marca23:10 coincidente com próxima jornada deixam fechamento incerto. app/docs/LEIS.md:119,122; app/docs/CORTES.md:1604"},
-  {"i":20,"dia":"col735 2026-11-16","certa":"B","trab":380,"paga":0,"motivo":"09:44–17:04, retorno faltante, pré-assinalação60; atraso104, antecipada55. app/docs/LEIS.md:82,121"},
-  {"i":21,"dia":"col474 2026-12-24","certa":"B","trab":509,"paga":0,"motivo":"19:31–05:00 seguinte, pausa60. Teto pontualidade zero, cauda pertence ao dia24. app/docs/LEIS.md:113,119"},
-  {"i":22,"dia":"col926 2026-10-22","certa":"B","trab":307,"paga":0,"motivo":"08:01–18:06, pausa119, início computável11:00. Trabalho real486 zera pontualidade. app/docs/LEIS.md:113,117; app/docs/CORTES.md:916"},
-  {"i":23,"dia":"col465 2026-09-21","certa":"A","trab":360,"paga":0,"motivo":"12:58–19:39, cômputo até19:30, sobreposição da pausa prevista31, atraso limitado290. app/docs/LEIS.md:82,113,117"},
-  {"i":24,"dia":"col491 2026-10-17","certa":"B","trab":420,"paga":0,"motivo":"22:50–06:50 seguinte, pausa60. Entrada antecipada integra trabalhado; teto pontualidade zero. app/docs/CORTES.md:916; app/docs/LEIS.md:113"},
-  {"i":25,"dia":"col297 2026-09-22","certa":"nenhuma","trab":539,"paga":0,"motivo":"23:28–09:28 seguinte, pausa61, última E fecha. Marcas01:56 e02:56 pertencem ao dia21. app/docs/LEIS.md:119,158"},
-  {"i":26,"dia":"col446 2026-12-06","certa":"B","trab":441,"paga":0,"motivo":"Folga, 11:00–19:20, pausa60, pontualidade zero. Trabalhado informado por B [nao verificado]. app/docs/LEIS.md:80,113"},
-  {"i":27,"dia":"col915 2026-10-11","certa":"nenhuma","trab":114,"paga":11,"motivo":"08:48–16:34, início computável14:40, pausa49, retorno17:22 aberto. Total pendente. app/docs/LEIS.md:80,122; app/docs/CORTES.md:916,970"},
-  {"i":28,"dia":"col474 2026-12-25","certa":"A","trab":507,"paga":0,"motivo":"19:33–05:00 seguinte, pausa60. Madrugada pertence ao dia25; pontualidade zero pelo teto. app/docs/LEIS.md:113,119"},
-  {"i":29,"dia":"col1105 2026-12-18","certa":"nenhuma","trab":null,"paga":null,"motivo":"05:59 pertence à jornada anterior; entrada17:57 aberta. Total trabalhado [nao verificado]. app/docs/LEIS.md:119,122"},
-  {"i":30,"dia":"col670 2026-11-22","certa":"nenhuma","trab":420,"paga":0,"motivo":"12:38–20:02, cômputo até20:00, sobreposição da pausa prevista22; retorno faltante. app/docs/LEIS.md:79,82,117"},
-  {"i":31,"dia":"col087 2026-09-27","certa":"B","trab":424,"paga":11,"motivo":"10:16–18:23, cômputo até18:20, pausa59. Teto líquido430 menos427 reais: atraso3. app/docs/LEIS.md:80,113; app/docs/CORTES.md:1122"},
-  {"i":32,"dia":"col836 2026-11-06","certa":"nenhuma","trab":300,"paga":0,"motivo":"08:20–14:36, três pares, pausas13 e63, atraso20, antecipada144. app/docs/LEIS.md:113,154"},
-  {"i":33,"dia":"col934 2026-10-16","certa":"B","trab":420,"paga":0,"motivo":"06:59–14:00, pausa59, retorno14:59 aberto. Próxima entrada após16h de vão. app/docs/CORTES.md:908,970"},
-  {"i":34,"dia":"col255 2026-11-02","certa":"nenhuma","trab":633,"paga":0,"motivo":"18:27–06:00 seguinte, última E coincide com hf, pausa60 pré-assinalada. app/docs/LEIS.md:121; app/docs/CORTES.md:973"},
-  {"i":35,"dia":"col618 2026-10-30","certa":"A","trab":297,"paga":0,"motivo":"07:03–17:00, pausa60, cômputo limitado a13:00 pela janela diurna. app/docs/LEIS.md:117; app/docs/CORTES.md:916"},
-  {"i":36,"dia":"col219 2026-11-13","certa":"nenhuma","trab":473,"paga":0,"motivo":"19:07–07:04 seguinte, pausas132 e111; três pares, atraso8. As seis marcas pertencem ao dia13. app/docs/LEIS.md:119,121,154"},
-  {"i":37,"dia":"col152 2026-12-27","certa":"nenhuma","trab":481,"paga":0,"motivo":"Folga, 07:26–16:25, pausa59, pontualidade zero. app/docs/LEIS.md:80,113"},
-  {"i":38,"dia":"col087 2026-10-28","certa":"A","trab":371,"paga":11,"motivo":"12:48–21:10, início computável14:00, pausa59. Real443 supera previsto líquido430; antecipada zero. app/docs/LEIS.md:80,117; app/docs/CORTES.md:1122"},
-  {"i":39,"dia":"col516 2026-11-23","certa":"A","trab":651,"paga":0,"motivo":"19:14–07:05 seguinte, retorno faltante, pré-assinalação60. Atraso limitado9. app/docs/LEIS.md:79,82,113,119"},
-  {"i":40,"dia":"col986 2026-12-18","certa":"nenhuma","trab":420,"paga":0,"motivo":"13:59–23:00, cômputo até22:00, pausa60 pré-assinalada; atraso limitado180. app/docs/LEIS.md:79,82,113,117"},
-  {"i":41,"dia":"col988 2026-11-24","certa":"B","trab":548,"paga":0,"motivo":"08:50–18:54, pausa57. Ambas pontas distantes, pontualidade zero. app/docs/LEIS.md:80,118"},
-  {"i":42,"dia":"col407 2026-12-26","certa":"B","trab":500,"paga":0,"motivo":"13:16–22:36, pausa61. Ambas pontas distantes, pontualidade zero. app/docs/LEIS.md:80,118"},
-  {"i":43,"dia":"col599 2026-10-04","certa":"A","trab":661,"paga":0,"motivo":"11:28–23:30, pausa61. Ambas pontas distantes, pontualidade zero. app/docs/LEIS.md:80,118"},
-  {"i":44,"dia":"col899 2026-09-26","certa":"cadastro","trab":null,"paga":null,"motivo":"Vínculos 6x1 e 12x36 sobrepostos, intervalos distintos. app/docs/LEIS.md:72"},
-  {"i":45,"dia":"col788 2026-09-24","certa":"sem resposta","trab":null,"paga":null,"motivo":"Entradas consecutivas, marcas órfãs e possível par de17h01. Papéis e fechamento indeterminados. app/docs/LEIS.md:121,122; app/docs/CORTES.md:1604"},
-  {"i":46,"dia":"col866 2026-09-29","certa":"nenhuma","trab":660,"paga":0,"motivo":"05:54–21:58, cômputo06:00–18:00, pausa60 pré-assinalada por duração. HE recusada. app/docs/LEIS.md:117; app/docs/CORTES.md:973"},
-  {"i":47,"dia":"col898 2026-11-30","certa":"A","trab":298,"paga":0,"motivo":"18:33–00:31 seguinte, retorno faltante, pré-assinalação60, atraso limitado362. app/docs/LEIS.md:79,82,113,119"},
-  {"i":48,"dia":"col995 2026-12-27","certa":"sem resposta","trab":60,"paga":null,"motivo":"15:09–16:09, parte fechada60. Última marca junto ao intervalo, saída definitiva incerta. app/docs/LEIS.md:122; app/docs/CORTES.md:675"},
-  {"i":49,"dia":"col865 2026-12-27","certa":"nenhuma","trab":498,"paga":0,"motivo":"Folga, 13:30–22:47, pausa59. Pontualidade zero. app/docs/LEIS.md:80,113"},
-  {"i":50,"dia":"col376 2026-12-16","certa":"nenhuma","trab":258,"paga":0,"motivo":"Entrada faltante, pausa72, bloco fechado13:09–17:27. Atraso efetivo [nao verificado]; ambas atribuem atraso. app/docs/LEIS.md:652"},
-  {"i":51,"dia":"col751 2026-09-21","certa":"A","trab":485,"paga":0,"motivo":"07:58–17:01, pausa58, intermitente sem marcos. Pontualidade zero. app/docs/LEIS.md:80,113"},
-  {"i":52,"dia":"col988 2026-11-09","certa":"B","trab":536,"paga":0,"motivo":"08:40–18:40, pausa64, ambas pontas distantes, HE autorizada. app/docs/LEIS.md:118; app/docs/CORTES.md:916"},
-  {"i":53,"dia":"col118 2026-12-09","certa":"nenhuma","trab":226,"paga":0,"motivo":"Entrada faltante, pausa160, bloco fechado14:40–18:27. Atraso efetivo [nao verificado]; ambas atribuem atraso. app/docs/LEIS.md:652"},
-  {"i":54,"dia":"col991 2026-12-23","certa":"B","trab":300,"paga":0,"motivo":"08:36–18:00, início computável12:00, pausa60; trabalho real zera pontualidade. app/docs/LEIS.md:113,117; app/docs/CORTES.md:916"},
-  {"i":55,"dia":"col988 2026-10-15","certa":"sem resposta","trab":null,"paga":null,"motivo":"03:00, duas saídas11:09 e12:00; papéis de pausa e fechamento incertos. app/docs/LEIS.md:121,122"},
-  {"i":56,"dia":"col087 2026-12-26","certa":"nenhuma","trab":348,"paga":12,"motivo":"10:57–20:46, início computável14:00, pausa58 devida70. Déficit indenizável12. app/docs/LEIS.md:80; app/docs/CORTES.md:916"},
-  {"i":57,"dia":"col947 2026-12-05","certa":"B","trab":602,"paga":0,"motivo":"08:00–19:01, retorno faltante, pausa60 pré-assinalada, antecipada58. app/docs/LEIS.md:79,82,121"},
-  {"i":58,"dia":"col787 2026-12-15","certa":"B","trab":466,"paga":0,"motivo":"07:43–16:45, início computável08:00, retorno faltante, pausa60 pré-assinalada, antecipada limitada58. app/docs/LEIS.md:82,113,117"},
-  {"i":59,"dia":"col288 2026-12-23","certa":"B","trab":337,"paga":0,"motivo":"17:23–23:02, cômputo até23:00, pausa prevista anterior à entrada, atraso limitado321. app/docs/LEIS.md:82,113,117"},
-  {"i":60,"dia":"col992 2026-12-22","certa":"A","trab":505,"paga":0,"motivo":"19:36–05:00 seguinte, pausa60, antecipada limitada a zero. app/docs/LEIS.md:113,119; app/docs/CORTES.md:916"},
-  {"i":61,"dia":"col1102 2026-12-26","certa":"A","trab":665,"paga":0,"motivo":"18:52–06:55 seguinte, pausa58; duração cadastrada0 diverge dos marcos60, ambas pontas distantes. app/docs/LEIS.md:80,118,119"},
-  {"i":62,"dia":"col926 2026-12-23","certa":"A","trab":303,"paga":0,"motivo":"07:59–17:03, início computável11:00, pausa61. Trabalho real484 zera pontualidade. app/docs/LEIS.md:113,117; app/docs/CORTES.md:916"},
-  {"i":63,"dia":"col355 2026-10-25","certa":"A","trab":352,"paga":0,"motivo":"15:00–20:52, pausa prevista anterior à entrada. Atraso limitado308, rubrica em A [nao verificado]. app/docs/LEIS.md:82,113,121"},
-  {"i":64,"dia":"col868 2026-10-19","certa":"nenhuma","trab":395,"paga":0,"motivo":"Primeiro par19:11–01:45 pertence ao dia19; segundo02:52–06:55 ao dia20 pela troca de vínculo. app/docs/LEIS.md:119,155"},
-  {"i":65,"dia":"col865 2026-11-21","certa":"A","trab":419,"paga":0,"motivo":"14:49–22:49, pausa60, HE autorizada; antecipada11 limitada a1 pelo teto líquido. app/docs/LEIS.md:113; app/docs/CORTES.md:1122"},
-  {"i":66,"dia":"col996 2026-10-23","certa":"B","trab":440,"paga":0,"motivo":"06:55–15:55, cômputo07:00–15:50, retorno faltante, pausa90 pré-assinalada. app/docs/LEIS.md:79,82,117"},
-  {"i":67,"dia":"col975 2026-11-01","certa":"A","trab":644,"paga":0,"motivo":"06:14–18:01, pausa63, intermitente sem marcos. Pontualidade zero. app/docs/LEIS.md:80,113"},
-  {"i":68,"dia":"col922 2026-12-25","certa":"B","trab":912,"paga":0,"motivo":"06:42–23:36, pausa103, duas pontas distantes. Jornada longa gera aviso. app/docs/LEIS.md:118; app/docs/CORTES.md:911"}
-]
-```
-
-**Causas agrupadas**
-
-- **Pausa efetivamente gozada tratada como suprimida:** 1, 6, 8, 10, 12, 17, 18, 27, 32, 38, 41, 42, 56, 68. Complemento cadastrado com tolerância de 10 minutos. `app/docs/LEIS.md:80` e `app/docs/CORTES.md:2208`.
-- **Pausa pré-assinalada e retorno faltante:** 9, 11, 13, 20, 23, 30, 34, 39, 40, 46, 47, 57, 58, 66. `app/docs/LEIS.md:79`, `app/docs/LEIS.md:82` e `app/docs/CORTES.md:973`.
-- **Entrada antecipada e saída prorrogada:** 2, 4, 17, 22, 24, 25, 27, 31, 35, 38, 46, 54, 56, 59, 60, 62, 66. O corte escrito restringe a emenda aos turnos que cruzam a meia-noite, no 12x36 e Comercial. `app/docs/LEIS.md:117` e `app/docs/CORTES.md:916`.
-- **Horário cadastrado distante da jornada real:** 1, 6, 8, 10, 12, 41, 42, 43, 52, 61, 68. Afastamento das duas pontas superior a três horas. `app/docs/LEIS.md:118`.
-- **Madrugada atribuída ao dia errado:** 18, 21, 25, 28, 29, 34, 36, 39, 47, 64. A L-085 inclui expressamente a entrada que escorrega para depois da meia-noite. A troca de vínculo tem a exceção da L-132. `app/docs/LEIS.md:119` e `app/docs/LEIS.md:155`.
-- **Tipo gravado e saída posicional:** 4, 13, 17, 20, 23, 25, 34, 57, 58, 59, 63, 66. `app/docs/LEIS.md:121` e `app/docs/LEIS.md:158`.
-- **Pontualidade indevida em folga ou superior ao déficit real:** 3, 7, 15, 26, 31, 37, 38, 49, 65. `app/docs/LEIS.md:113` e `app/docs/CORTES.md:1122`.
-- **Entrada faltante:** 50 e 53. Os minutos apresentados correspondem ao bloco comprovadamente fechado. `app/docs/LEIS.md:652`.
-- **Cadastro conflitante:** 14, 16 e 44. Incluídos nos oito casos sem resposta do resumo. `app/docs/LEIS.md:72`.
-- **Pareamento ou fechamento indeterminado:** 5, 19, 45, 48 e 55. `app/docs/LEIS.md:122` e `app/docs/CORTES.md:675`.
-- **Limites da comparação:** campos omitidos por A ou B, composição de HE, regime do noturno e trilha cadastral da indenização permanecem [nao verificado]. Os vereditos favoráveis consideram os campos efetivamente apresentados.
-
-## 28/12 04:22 · sessao b734fbacad1d · - · - · origem=Ronald (tmux)
-
-| Dia | Certa | Trab | Paga | Motivo |
-|---|---|---:|---:|---|
-| 47 | A | 174 | 0 | Par 19:06–23:28, limite diurno 22:00. L097, CORTES.md:916. Pertencimento de 00:43 incerto. |
-| 48 | sem resposta | null | null | Dois pares fechados, pausa114, extensão superior ao teto padrão; cadastro empresarial omitido. CORTES.md:871. |
-| 49 | B | 500 | 0 | Entrada efetiva10:00, retorno14:00, saída19:20, intervalo preassinalado60. LEIS.md:82,117,121. |
-| 50 | nenhuma | 673 | 0 | Bruto733, pausa por duração ausente descontada sem indenização. CORTES.md:916,973. |
-| 51 | nenhuma | 435 | 0 | 07:00 pertence à véspera. Jornada22:13–07:00, pausa92. LEIS.md:119,158. |
-| 52 | B | 427 | 0 | 19:26–05:01, pausa148. LEIS.md:80, CORTES.md:916. |
-| 53 | B | 483 | 0 | 19:57–05:00, pausa60. CORTES.md:916, LEIS.md:80. |
-| 54 | A | 403 | 0 | Pausa59, antecipação inexistente, atraso limitado a1 pelo trabalhado real419. CORTES.md:916,1122. |
-| 55 | A | 1001 | 27 | Folga, pausa33, 23:52 aberta. LEIS.md:80,113. |
-| 56 | A | 511 | 0 | 08:52–18:31, pausa68, vínculo inativo sem fim excluído. CORTES.md:916, LEIS.md:80. |
-| 57 | B | 300 | 0 | 12:50–19:00, retorno faltante, preassinalação70. LEIS.md:82,83,117. |
-| 58 | A | null | null | 27/08 só saída órfã; pares de28 pertencem ao novo vínculo. LEIS.md:155. |
-| 59 | nenhuma | 214 | 0 | 10:00–13:33 efetivo, pausa139, retorno15:52 aberto. LEIS.md:80,117. |
-| 60 | nenhuma | 296 | 0 | Entrada faltante, retorno12:04–17:00 efetivo, pausa63. LEIS.md:80,117,121. |
-| 61 | A | null | null | Folga27 sem marco, entrada21:00 aberta; madrugada28 sem herança. CORTES.md:562. |
-| 62 | sem resposta | null | null | Extensão superior ao teto padrão, duas saídas, retorno faltante. CORTES.md:871. |
-| 63 | A | 399 | 0 | 23:22–07:01, retorno04:00, pausa preassinalada60, atraso limitado21. LEIS.md:82,113,121. |
-| 64 | nenhuma | 376 | 0 | Retorno13:26–19:42, entrada faltante, papel de14:26 incerto. LEIS.md:79,121. |
-| 65 | sem resposta | null | null | Par hipotético1447 minutos excede teto padrão; cadastro empresarial omitido. CORTES.md:871. |
-| 66 | B | 672 | 0 | 06:04 pertence à véspera; 17:54–06:03, pausa57. LEIS.md:80,119; CORTES.md:916. |
-| 67 | nenhuma | 371 | 0 | 15:39–22:48, pausa58, última E é saída posicional. LEIS.md:118,158. |
-| 68 | nenhuma | 513 | 0 | 19:24–04:58 bruto573, pausa fixa ausente descontada60. LEIS.md:82; CORTES.md:916. |
-
-## 28/12 04:21 · sessao 92653de0114e · - · - · origem=Ronald (tmux)
-
-Dias 24–46, pela leitura das marcações e leis:
-
-| Dia | Certa | Trab. | Paga | Motivo |
-|---|---|---:|---:|---|
-| 24 | B | 373 | 12 | Pausa 58, entrada efetiva 14h, teto sobre realizado bruto. LEIS:80,113,117; CORTES:1122. |
-| 25 | nenhuma | 625 | 0 | Folga, 12:20–23:55, pausa 69, pontualidade zero. LEIS:80,113. |
-| 26 | sem resposta | null | null | Saída isolada, quatro entradas consecutivas e possível par excessivamente longo no dia seguinte. LEIS:121,158; CORTES:871. |
-| 27 | sem resposta | null | null | Blocos 05:29–06:25 e 07:04–22:58 excedem teto de jornada, pausa 39. CORTES:871. |
-| 28 | A | 447 | 0 | 06:56–15:50, pausa 88, ambas pontas distantes. LEIS:80,118. |
-| 29 | B | 662 | 0 | 18:59–07:01, pausa 61, antecipação noturna integra trabalhado. CORTES:916. |
-| 30 | B | 403 | 0 | 09:24–17:07, pausa 60, atraso 25, saída antecipada 233. LEIS:82,158. |
-| 31 | nenhuma | 275 | 0 | 00:22–05:57 pertence ao dia 9, pausa incompleta pré-assinalada 60. LEIS:79,82,119; CORTES:562. |
-| 32 | A | 839 | 0 | Troca de vínculo atribui pares 00:00–08:00 ao dia 28, segunda jornada 22:00–06:00. LEIS:155; CORTES:562,871. |
-| 33 | A | 660 | 0 | 17:54–06:04, pausa 70, antecipação noturna integra trabalhado. CORTES:916. |
-| 34 | B | 411 | 0 | 10:23–18:16, pausa 61, atraso limitado a 19 pelo teto líquido. LEIS:113; CORTES:754,1122. |
-| 35 | nenhuma | 662 | 0 | 18:31–06:33, pausa 02:00–03:00 reconhecida independentemente dos tipos invertidos. LEIS:80,121. |
-| 36 | sem resposta | null | null | Duas marcas disputam os papéis do intervalo, entrada efetiva indeterminada. LEIS:121,158. |
-| 37 | cadastro | null | null | Vigências sobrepostas. LEIS:72. |
-| 38 | nenhuma | 455 | 13 | 10:56–19:27, pausa 57, feriado nacional; calendário efetivo [nao verificado]. LEIS:80,117; app/core/views_config.py:126. |
-| 39 | nenhuma | 423 | 0 | 23:46–07:50, pausa incompleta pré-assinalada 60, antecipação noturna preservada. LEIS:79,82; CORTES:916. |
-| 40 | nenhuma | 907 | 0 | 12:56–05:03, pausa não batida pré-assinalada 60. LEIS:79,82; CORTES:916. |
-| 41 | nenhuma | 265 | 13 | 10:55–19:22, pausa 57, entrada diurna recortada às 14h. LEIS:80,117,118. |
-| 42 | B | 398 | 0 | 23:11–06:49, pausa incompleta pré-assinalada 60, atraso 11, saída antes 11. LEIS:79,82,121. |
-| 43 | sem resposta | null | null | Sucessão de blocos e tipos invertidos extrapola limite da jornada. CORTES:871. |
-| 44 | cadastro | null | null | Vigências abertas coincidentes. LEIS:72. Isoladamente, 618 trabalhados e pausa54, indenização zero. LEIS:80. |
-| 45 | nenhuma | 658 | 0 | 06:37–18:35, pausa cadastrada 60, marca retratada excluída. LEIS:76,79,82; CORTES:891. |
-| 46 | A | 504 | 0 | 13:36–23:00, pausa 60, escala atravessa meia-noite. CORTES:916. |
-
-Ressalvas: no dia 27, a pausa de 39 implicaria indenização de 21 minutos se reconhecida na mesma jornada (LEIS:80). No dia 38, no cenário sem feriado efetivo, o trabalhado seria 271 (LEIS:117). No dia 32, as duas jornadas têm pausas efetivas de aproximadamente 60 minutos cada (LEIS:80; CORTES:871).
-
-## 28/12 04:21 · sessao da2f5b54a7d6 · - · - · origem=Ronald (tmux)
-
-Dias 1–23 conferidos, com resultados e referências enviados para consolidação.
-
-Correção relevante do dia 17: nenhuma. Trabalhado 662 minutos e pausa paga zero, conforme app/docs/CORTES.md:973 e :916.
-
-Dias 5, 15 e 18 apresentam ambiguidades de enquadramento. Dia 2 exige verificar a saída antecipada de aproximadamente 10 minutos, conforme app/docs/LEIS.md:113.
-
-_7862 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7866 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
