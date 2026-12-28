@@ -1,7 +1,455 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 17:04** · publicado em **28/12/2026 17:06** (UTC-3)
+> Ultima resposta processada: **28/12/2026 17:19** · publicado em **28/12/2026 17:19** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 17:19 · sessao c535eeeff7b3 · AUSENCIA-UMA-VIGENTE · leitura · origem=Code
+
+RESUMO: achado | A folha soma registros de falta que perderam na cobertura do dia; há leitores diretos, leitores do gravado e um caminho adicional no cartão de período livre | proximo: unificar a leitura em uma porta de folha, com vigência fixa por empresa | onde: app/folha/export.py:125
+
+## 1. Os leitores
+
+### Folha, rescisão e cartão
+
+| Sítio | O que lê hoje e contexto disponível | Veredito |
+|---|---|---|
+| app/folha/export.py:71 | Registros aprovados que intersectam o período. | NAO MUDA. Conserva a seleção de registros. |
+| app/folha/export.py:125 | Soma minutos dos tipos que descontam. Recebe período, precisa receber empresa e cobertura. | PASSA A LER A REGRA. |
+| app/folha/export.py:169 | Expande e lista todas as datas descontáveis. Período livre. | PASSA A LER A REGRA. |
+| app/folha/export.py:184 | Converte empresa e competência em janela. | PASSA A LER A REGRA pela porta anterior. |
+| app/folha/export.py:215,853 | Monta 8792 com `len(datas)` e uma linha 11 por data. Recalcula datas ao emitir. | PASSA A LER A REGRA. A montagem permanece. |
+| app/folha/export.py:1183 | Homologação da rubrica de falta. Empresa e competência disponíveis. | PASSA A LER A REGRA. |
+| app/folha/export.py:419,467 | Rubricas de horas do fechamento. O reflexo do DSR é calculado no Domínio. | NAO MUDA. |
+| app/folha/services/rescisao.py:103,128 | Datas descontáveis do início da competência até o desligamento, limitadas aos dias encerrados. Empresa disponível. | PASSA A LER A REGRA. |
+| app/folha/services/rescisao.py:107,129 | Relação histórica de ausências aprovadas. | NAO MUDA. |
+| app/relatorios/cartao_pela_celula.py:73,85 | Datas recalculadas e horas fornecidas pelo fechamento. Empresa e competência disponíveis. | PASSA A LER A REGRA nas datas. |
+| app/relatorios/cartao_pela_celula.py:119,140,178 | Datas recalculadas e horas da lavratura diária. Aceita período livre. | PASSA A LER A REGRA nas datas. |
+| app/relatorios/cartao_pela_celula.py:419,425,473 | Datas de falta, resumo parcial e dias em aberto. | PASSA A LER A REGRA, preservando os dias decididos. |
+| app/relatorios/pdf_espelho.py:241,479 | Recebe o espelho e imprime dias e horas. | PASSA A LER A REGRA por `folha_manda`. |
+
+**Rescisão e TXT:** o TXT mensal exclui quem sai pelo módulo próprio da rescisão. As rotas encontradas na cópia oferecem posição, lista, histórico e PDF. TXT específico da rescisão [nao verificado]. app/folha/export.py:54,985; app/folha/urls.py:13.
+
+### Ponto, telas e app
+
+| Sítio | O que pergunta | Veredito |
+|---|---|---|
+| app/ponto/services/fechamento.py:933,1181 | Minutos de falta por dia. Já possui empresa, competência, cobertura folha e dias inteiros. | PASSA A LER A REGRA, entregando a cobertura carregada. |
+| app/ponto/services/dia_pago.py:149,292 | Recebe o mapa de faltas e grava horas. | LE O GRAVADO nos consumidores. O escritor recebe o mapa corrigido. |
+| app/ponto/services/dia_decidido.py:348 | Dias com furo, órfãs ou turno aberto ainda sem decisão. | NAO MUDA o derivador. Corrigir o conjunto recebido. |
+| app/ponto/services/efeito_ausencia.py:29 | Dias justificados, suprimidos, inteiros e abono parcial. | JA SEGUE A COBERTURA. |
+| app/escala/utils.py:1289 | Classificação do dia pela ausência vencedora. | JA SEGUE A COBERTURA. |
+| app/ponto/status_dia.py:288,307 | Estado lavrado da célula e classificação do dia. | LE O GRAVADO ou JA SEGUE A COBERTURA, conforme a entrada. |
+| app/colaboradores/services/calendario.py:718,867,1010 | Palavra do dia, rubricas lavradas e contagem de estados. | JA SEGUE A COBERTURA e LE O GRAVADO. |
+| app/ponto/services/espelho.py:609,1354,1376 | Cobertura do dia e totais, incluindo caminho de período livre. | PASSA A LER A REGRA por `folha_manda`. |
+| app/colaboradores/services/situacional.py:117 | Presença, adesão, turnos, disputas e justificativas pendentes. | NAO MUDA. |
+| app/folha/retrato_folha.py:135,1364 | Retrato e causas gravadas. | LE O GRAVADO. |
+| app/api/views.py:1560 | Estado do dia e palavra do espelho para o app. | JA SEGUE A COBERTURA e LE O GRAVADO. |
+| app/api/views.py:1867 | Últimos registros de ausência, status e minutos originais. | NAO MUDA. Histórico de atos. |
+| app/ponto/views.py:2195,2253 | Lista administrativa de ausências e seus efeitos individuais. | NAO MUDA. Permite ao DP localizar os registros. |
+| app/ponto/services/dias_em_aberto.py:80 | Conta os dias em aberto publicados pelo espelho/PDF. | PASSA A LER A REGRA indiretamente. |
+
+### Inteligência, comandos e férias
+
+| Sítio | Pergunta e unidade atual | Veredito recomendado |
+|---|---|---|
+| app/inteligencia/resumo.py:40,44 | Quantidade de registros aprovados que descontam, sem janela de competência. | PASSA A LER A REGRA. Registro continua contado enquanto tiver dia descontável. |
+| app/inteligencia/management/commands/calcular_scores.py:7 | Penalidade de assiduidade por registro não rejeitado e não abonado. Inclui pendentes. | PASSA A LER A REGRA para o subconjunto de faltas aprovadas. |
+| app/inteligencia/management/commands/calcular_scores.py:24,91 | Horas de falta e atraso para pontualidade. Lê `fechamento_lido`. | PASSA A LER A REGRA indiretamente. |
+| app/inteligencia/management/commands/gerar_alertas.py:54 | Recorrência de três ou mais registros não rejeitados e não abonados. | PASSA A LER A REGRA para faltas aprovadas integralmente cobertas. |
+| app/inteligencia/views.py:239,539 | Ranking denominado «Top faltosos», atualmente conta todos os registros, inclusive abonos e pendentes. | PASSA A LER A REGRA apenas para retirar faltas aprovadas alcançadas. A correção geral do ranking fica fora. |
+| app/inteligencia/views.py:128 | Inventário de registros por tipo. | NAO MUDA. |
+| app/relatorios/views.py:206,227 | Absenteísmo por quantidade de registros e dias aprovados, em mês civil. Empresa carregada. | PASSA A LER A REGRA. Retira dias efetivos de falta e mantém ocorrência enquanto sobrar dia. |
+| app/api/views_mensageria.py:709,1043 | Copiloto, inventário de ausências por tipo/status. | NAO MUDA. |
+| app/colaboradores/services/detalhe.py:104,115 | Histórico 360 e fechamento mensal. | NAO MUDA o histórico. LE O GRAVADO no fechamento. |
+| app/ferias/models.py:144 | Registros aprovados de falta no período aquisitivo. | PASSA A LER A REGRA especial do item (4). |
+| app/ferias/services.py:405 | Converte quantidade de faltas em dias de direito. | PASSA A LER A REGRA pelo modelo. |
+| app/ponto/management/commands/rejulgar_ausencia_em_folga.py:24 | Diagnóstico de ausência em folga. | NAO MUDA. |
+| app/ponto/management/commands/ausencias_sem_efeito_na_celula.py:29,51 | Diagnóstico de ausência e efeito na célula. | NAO MUDA. |
+
+Os comandos de score, alerta, ranking e absenteísmo trabalham com registros ou janelas civis. Precisam receber a competência da empresa e cobertura para a parcela alcançada. O impacto nesses indicadores não consta da sonda [nao verificado].
+
+**Lista de juízes:** autoridades de ausência e férias em `app/core/juizes.py:264`, leitores de espelho/cartão em `:885`, score e copiloto em `:979`, relatórios em `:1047`. A obra migra leitores das autoridades existentes.
+
+## 2. O ponto único
+
+Recomendo uma porta interna em `app/folha/export.py:125`, compartilhada pelas funções públicas atuais:
+
+```python
+faltas_na_janela(
+    colaborador, ini, fim, *,
+    empresa=None, competencia=None,
+    cobertura=None, dias_inteiros=None,
+)
+```
+
+A resposta precisa conservar parcelas por registro e dia, com minutos e indicação de desconto efetivo. Isso permite produzir:
+
+- Mapa de minutos somados por dia.
+- Lista ordenada de datas descontáveis, inclusive multiplicidade.
+- Conjunto de datas originalmente decididas.
+- Registros que ainda possuem algum dia descontável.
+
+Hoje os minutos são agregados em mapa e as datas são acrescentadas a uma lista. Transformar diretamente as chaves do mapa em datas alteraria a contagem quando coexistem registros descontáveis no mesmo dia. app/folha/export.py:140,159.
+
+**Consultas**
+
+- Com empresa carregada, `janela_atual` resolve a competência sem SQL por dia. Pode-se percorrer competência por competência, como já faz `competencias_do_intervalo`. app/ponto/janelas.py:48,71; app/ponto/services/dia_pago.py:786.
+- Fechamento entrega `_dias_aus_inteira` ou `_cob_folha` já calculados. app/ponto/services/fechamento.py:936.
+- Espelho entrega os dias inteiros de `_aut.efeitos` no recorte correspondente. app/ponto/services/espelho.py:1358; app/ponto/services/efeito_ausencia.py:65.
+- Para os demais leitores, consultar cobertura somente quando existir falta em dia elegível. `None` significa cobertura ainda não consultada. Um mapa vazio também é resposta. A carga em lote existente faz uma consulta para todos os colaboradores da janela por finalidade. app/ponto/turnos.py:3426.
+
+Meta de custo adicional no fechamento e no cartão com cobertura carregada: **zero consultas de cobertura**. A confirmação por testes de consultas ainda está [nao verificado]. [nao verificado]
+
+## 3. Desde quando
+
+Há três fatos distintos no código.
+
+- Competência do dia é o mês/ano do fim da janela de apuração da empresa. app/ponto/janelas.py:48,71.
+- `GUARDA_COMPETENCIA` possui atualmente a linha 09/2026. A guarda efetiva de escrita também exige exportação vigente. app/ponto/services/fechamento.py:39,1951.
+- `competencia_entregue` verifica existência de TXT vigente e não invalidado. Possui entrada para exportações previamente carregadas. app/folha/export.py:670,696.
+
+**Decisão recomendada:** declarar a vigência da falta em um único lugar na porta de exportação. No pouso, fixar início em 12/2026 e cadastrar as empresas com início em 01/2027 caso já tenham entregue dezembro. Reaproveitar o precedente do horizonte literal, que permanece independente de quando o TXT é gerado. app/ponto/services/cartorio.py:288; app/docs/LEIS.md:147.
+
+O estado de entrega na hora da leitura não pode determinar novamente o início, pois `competencia_entregue` responde ao estado vigente do arquivo naquele momento. app/folha/export.py:704.
+
+| Dia no cartão livre | Resposta pretendida pelo corte |
+|---|---|
+| Competência 11/2026 | Conta antiga da falta. |
+| Competência 12/2026, empresa elegível | Conta nova, excluindo exclusivamente falta coberta por abono integral vencedor. |
+| Competência 12/2026, empresa que entregou antes do pouso | Conta antiga. | [nao verificado]
+| Competência 12/2026, empresa que entregar depois do pouso | Mantém a conta nova. | [nao verificado]
+
+A tabela expressa o aval fornecido. A configuração por empresa ainda precisa ser determinada no pouso [nao verificado]. [nao verificado]
+
+## 4. Falta de vários dias
+
+O rateio usa a expansão completa do registro como denominador, mesmo quando o recorte pega apenas parte dele. app/folha/export.py:95,117.
+
+Exemplo proposto para teste: falta de três dias com 1.440 minutos. Um dia coberto deixa de descontar, e os outros dois continuam com 480 minutos cada. [nao verificado]
+
+- O rateio ocorre antes da exclusão.
+- A competência é avaliada para cada dia.
+- Se o registro cruza 11 e 12, seus dias antigos conservam a parcela original.
+- Falta descoberta com zero minutos continua contando como data.
+
+Fundamento: app/folha/export.py:95,125; app/folha/tests/test_bug8792_rateio_da_falta_por_dia.py:70,101.
+
+## 5. O que não muda
+
+O catálogo vigente é consultado em `app/ponto/catalogo/ausencias.py:269,336`. A sonda fornecida informa seis tipos descontáveis em produção [nao verificado independentemente].
+
+| Caso de sobreposição | Conta atual | Conta do corte |
+|---|---|---|
+| Falta e abono integral vencedor | Desconta falta. | Retira falta no dia elegível. |
+| Falta vencedora | Desconta falta. | Conserva o desconto. |
+| Falta e abono parcial | Desconta falta. | Conserva o desconto. |
+| Falta e vencedora INSS ou feriado em folga com efeito SUPRIME | Desconta o registro de falta. | Conserva o desconto. |
+| Atraso, saída antecipada, suspensão, desligamento ou declaração de acompanhante sem abono, com abono integral vencedor | Desconta os registros cujo efeito é DESCONTA. | Conserva esses registros. |
+
+Fundamento: app/folha/export.py:140,181; app/ponto/turnos.py:2678,2808; app/folha/export.py:465.
+
+A suspensão merece RED próprio. Seu valor no catálogo estático é SUPRIME, enquanto a sonda informa DESCONTA no catálogo vigente. app/ponto/catalogo/ausencias.py:89,269.
+
+A porta comum permite lançamento de abono sobre falta. Existe também caminho de criação com `retornar_mesmo_tipo`, e a restrição do modelo diferencia tipo e data inicial. Assim, a coexistência de outros tipos é representável no armazenamento. app/ponto/precedencia.py:136,514; app/ponto/services/ausencia.py:607; app/ponto/models.py:842.
+
+Casos reais em produção envolvendo os outros cinco tipos, INSS, feriado em folga ou parcial sobre a falta [nao verificado].
+
+## 6. Status
+
+`cobertura_ausencia_periodo(..., para='folha')` considera ausências aprovadas. A cobertura para cobrança admite ausências ainda não rejeitadas. app/ponto/turnos.py:2604.
+
+**Pendente não retira falta aprovada.** A retirada exige a vencedora da cobertura folha, efeito ABONA e cobertura integral, segundo `dias_com_ausencia_de_dia_inteiro`. app/ponto/turnos.py:2808,2872.
+
+O desempate continua por data inicial mais recente e PK maior. A falta lançada no meio de um atestado iniciado anteriormente pode continuar vencendo. app/ponto/turnos.py:2880,2912.
+
+## 7. Tela e folha do mesmo dia
+
+**Primeira borda: dias em aberto.** Hoje `datas_falta_janela` também fornece o conjunto de dias decididos que `datas_em_aberto_de` subtrai dos furos, órfãs e turnos abertos. Retirar uma data dos descontos e do conjunto de decisões pode reabrir indevidamente o dia. app/relatorios/cartao_pela_celula.py:419,473; app/ponto/services/dia_decidido.py:348.
+
+Recomendação: conservar no subtraendo as datas de falta retiradas pelo abono. A falta financeira desaparece e a decisão humana permanece.
+
+**Segunda borda: cartão livre.** Fora de uma competência exata, o caminho comum ainda pode publicar `dias_falta` e `horas_falta` vindos do motor, mesmo tendo consultado as datas decididas da folha. app/ponto/services/espelho.py:1354; app/relatorios/cartao_pela_celula.py:380,419,421.
+
+O construtor precisa aplicar a mesma resposta de falta ao trecho elegível do período livre. O RED que cruza 11 e 12 deve provar também a preservação do trecho antigo. Uma diferença adicional nesse trecho bloqueia o pouso pelo aval [nao verificado]. [nao verificado]
+
+**Terceira borda: gravado desatualizado.** Estado da célula e dinheiro do dia podem ser lidos do gravado. Provar após a relavratura a concordância entre calendário, espelho, cartão, PDF, app e fechamento. app/ponto/status_dia.py:288; app/colaboradores/services/calendario.py:867.
+
+**DSR:** já considera datas justificadas e suprimidas obtidas da cobertura. Há teste das duas ordens de lançamento: falta vencedora perde o DSR, abono vencedor preserva. app/ponto/services/fechamento.py:936; app/ponto/motor_calculo_v2.py:3028,3905; app/ponto/tests/test_fechamento_ausencia_pela_autoridade.py:57,67.
+
+## 8. Férias
+
+`faltas_periodo` conta registros cuja data inicial pertence ao período aquisitivo. O registro pode possuir vários dias e vale uma unidade. app/ferias/models.py:144.
+
+`aplicar_art130` converte essa quantidade em 30, 24, 18, 12 ou zero dias de direito. `sincronizar_status_periodo` chama o cálculo e grava o período. app/ferias/models.py:52; app/ferias/services.py:367,405.
+
+Recomendação para o item (4):
+
+1. Preservar a seleção dos registros pela data inicial.
+2. Verificar se o início está em competência elegível.
+3. Expandir todos os dias do registro, inclusive os que ultrapassam o período aquisitivo.
+4. Excluir uma unidade somente se todos os dias estiverem integralmente cobertos pela regra.
+
+Fundamento: app/ferias/models.py:144; app/ponto/turnos.py:2927; app/folha/export.py:95.
+
+**Consultas estimadas**
+
+- Hoje: um `COUNT`.
+- Proposta: um `SELECT` de registros.
+- Havendo candidatos: uma consulta de cobertura para toda a janela necessária, reaproveitável.
+- Colaborador e empresa não carregados: até duas consultas adicionais. Catálogo frio: mais uma leitura.
+
+app/ferias/models.py:147; app/ferias/services.py:490; app/ponto/turnos.py:2893; app/ponto/catalogo/ausencias.py:240. Contagem executada [nao verificado].
+
+Saldo, venda e situação das férias leem `dias_direito` gravado. Também existe edição administrativa desse campo. app/ferias/models.py:219,237; app/ferias/situacao.py:179; app/ferias/services.py:846.
+
+A sonda fornecida encontrou **13 períodos e zero mudanças de faixa** [nao verificado independentemente].
+
+## 9. O gravado
+
+A chamada recomendada para uma pessoa é:
+
+```python
+recalcular_fechamento_mes(
+    mes, ano,
+    empresa_id=empresa_id,
+    colaborador_ids=[colab_id],
+    propagar_falha=True,
+    retornar_barrados=True,
+)
+```
+
+A porta aceita esse escopo em `app/ponto/services/fechamento.py:654,731`.
+
+Ela regrava:
+
+- Horas trabalhadas, extras, noturnas, atraso, saída, falta e intrajornada.
+- DSR, saldo de banco, previsão, abono e realização.
+- Inconsistências, causas e carimbos.
+- `DiaPago`, versões motor e oráculo.
+
+app/ponto/services/fechamento.py:1423,1465,1540; app/ponto/services/dia_pago.py:381.
+
+A célula é lida pela grade. Escrita direta de célula, cadastro de autorização de HE ou lançamento independente de banco nesta porta [nao verificado]. app/ponto/services/fechamento.py:849,1003; app/folha/export.py:329.
+
+**Antes, depois e reversão**
+
+- Reutilizar `bin/snapshot_o263_comp10.py:98,123` para fotografar o mensal e ambas as versões diárias, inclusive ausências de linha antes da aplicação.
+- Ensaiar a restauração conjunta existente em `bin/restore_o263_comp10.py:122,140`. A ferramenta possui transação, conferência e modo DRY.
+- Adaptar o escopo para 12/2026 e 01/2027, com veto às empresas já entregues. A restauração recria IDs artificiais de DiaPago e renova o carimbo mensal, comportamento documentado em `bin/snapshot_o263_comp10.py:20`.
+- Comparar rubrica por rubrica, dia por dia, TXT, células e hashes das competências protegidas antes e depois. Fundamento: `.claude/skills/dinheiro-e-exportacao/SKILL.md:21,36`.
+
+Há teste de reversão conjunta, remoção de mensal nascido depois da foto e rollback em falha. app/ponto/tests/test_reversao_mensal.py:212,231,268.
+
+Pouso e ensaio de reversão desta obra [nao verificado]. [nao verificado]
+
+## 10. Testes existentes e REDs [nao verificado]
+
+| Teste na cópia | O que afirma | Destino | [nao verificado]
+|---|---|---|
+| app/folha/tests/test_export_range.py:27,40 | `test_falta_range_expande_todos_os_dias`, `test_range_cruzando_borda_da_janela_recorta` | Preservar e acrescentar exclusão de um dia. |
+| app/folha/tests/test_integracao.py:74,92 | `test_bloco_8792_e_datas`, `test_janela_status_tipo_ordem` | Preservar layout, status e ordem. |
+| app/folha/tests/test_bug8792_rateio_da_falta_por_dia.py:53,70,82,101 | Rateio completo, cruzamento, frações e data com zero minutos. | Preservar. |
+| app/folha/tests/test_inventario_folha.py:219,242 | `test_FOL_07_falta_decidida_na_rubrica`, `test_FOL_08_falta_e_dsr_ficam_em_rubricas_distintas` | Preservar. |
+| app/relatorios/test_espelho_ausencia_pela_autoridade.py:43,56 | Falta ou atestado vence conforme ordem. | Acrescentar a prova financeira de 12 em diante. |
+| app/ponto/tests/test_fechamento_ausencia_pela_autoridade.py:57,67 | Ordem da cobertura decide DSR. | Preservar DSR e provar a falta zerada. |
+| app/relatorios/tests/test_falta_um_significado.py:121 | `test_MORDE_o_furo_sem_decisao_nao_vira_falta_e_nao_some` | Acrescentar abono vencedor sem reabrir decisão. |
+| app/ponto/tests/test_h12h06b_parcial_pelo_juiz.py:140 | Abono integral restitui DSR e parcial não restitui. | Preservar. |
+| app/folha/tests/test_rescisao.py:287,322 | PDF parcial distingue falta decidida, abono lavrado e furo. | Acrescentar sobreposição. |
+| app/ponto/tests/test_aus_espelho_2.py:28,43 | Resumo, score, alertas e absenteísmo. | Adaptar contratos da chamada e manter unidades. |
+| app/ferias/test_art130.py:6 | Faixas de direito por quantidade de 
+
+[truncado em 20000 de 25992 caracteres]
+
+## 28/12 17:19 · sessao a196759fa3f8 · CENTRAL-DE-ACAO-LISTA-F3 · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 6 | proximo: abrir construtor | onde: app/docs/CORTES.md:2519
+
+DIVERGENCIA: nenhuma identificada entre o aval fornecido e as regras vivas localizadas.
+
+OBSERVACAO 1: escopo, teto de 15/40, releitura restrita e destino dos novos achados respeitam o aval literal. Permanecem as travas de lei e ! (x_1_aval.txt:1; CLAUDE.md:31).
+
+OBSERVACAO 2: D-2 exige conferir também os receptores externos à lista, especialmente o onboarding e a publicação em tempo real. Se a segurança exigir alterar arquivo fora do aval, aplica-se D-4 (app/colaboradores/signals.py:86; app/ponto/realtime.py:22).
+
+OBSERVACAO 3: V3 pode desfazer o ato ainda não confirmado. Erro recuperável exige preservar a batida e gravar o sinal de falha, conforme V4 e a lei (app/docs/CORTES.md:2519; app/chamados/services/lista_resolver_lavrada.py:379).
+
+OBSERVACAO 4: a prova deve demonstrar também a mudança do caso na tabela pela porta real, conforme o caso de origem (app/docs/CORTES.md:2517).
+
+OBSERVACAO 5: import tardio, volta intermediária, inteira certificada, opus final, APROVA-DIFF e deploy estão contemplados (app/docs/CORTES.md:2385,2522; CLAUDE.md:150; .claude/skills/raias-e-pouso/SKILL.md:47).
+
+OBSERVACAO 6: entrega da competência nas três empresas, pouso separado e limite de 20 ms respeitam integralmente o corte (app/docs/CORTES.md:2519,2616).
+
+NAO VERIFICADO: registro do aval das 17:10, identidade da base 486558267 e alterações específicas dessa base.
+NAO VERIFICADO: contagens de produção, resultados da pista e segurança efetiva da futura D-2.
+
+## 28/12 17:19 · sessao 5bbfac4c9446 · AUSENCIA-UMA-VIGENTE · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 9 | proximo: censo de leitores e brief do construtor | onde: x_1_aval.txt:12 [nao verificado]
+
+**DIVERGENCIA**
+- Nenhuma regra viva contrariada sem dispensa expressa do corte. (app/docs/LEIS.md:144,161,630)
+
+**OBSERVACAO**
+1. Medida confere com o corte: 10 dias, 9 pessoas, 5.540 minutos. Na 12, dois dias e 1.100 minutos. Férias: zero mudanças de faixa. (x_2_a_medida.txt:4-20)
+2. POUSO-REGRAVA, L-092, L-113 e L-121 respeitadas. O corte mantém 10 e 11 como foto e preserva a 09. Acrescentar a prova de hash das guardadas e explicitar que o item (7) não alcança a 12 já entregue. (.claude/skills/dinheiro-e-exportacao/SKILL.md:20-44; x_1_aval.txt:9-11)
+3. Férias: o art.130 manda contar falta e suspensão, mas o código conta apenas registros de falta. A O157 foi fechada sem obra. O corte preserva expressamente os demais tipos. (app/docs/BACKLOG.md:1627; app/ferias/models.py:144-150; x_1_aval.txt:6-8)
+4. Minutos e datas confirmados: ambos percorrem todas as ausências aprovadas dos tipos que descontam. Datas preservam repetições. (app/folha/export.py:86,140-181)
+5. Cobertura confirmada: uma ausência por dia, maior data e, no empate, maior PK. Ausência pendente **não pode vencer para folha**, que filtra somente aprovadas. (app/ponto/turnos.py:2604-2613,2872-2897,2906-2923)
+6. DSR já recebe as datas abonadas pela cobertura. Basta provar o comportamento. (app/ponto/services/fechamento.py:934-953,992; app/ponto/motor_calculo_v2.py:3910-3925)
+7. A regra única precisa alimentar minutos, datas e contagem por registro, preservando o rateio e os demais tipos. Incluir inteligência, férias, rescisão e cartão no censo. (app/folha/export.py:96-181; app/inteligencia/resumo.py:44; app/ferias/models.py:144; app/folha/services/rescisao.py:128; app/relatorios/cartao_pela_celula.py:419)
+8. Explicitar no brief os itens (3) a (5) do corte: início da falta para férias, todos os dias cobertos, competência da empresa e reaproveitamento da cobertura carregada. (x_1_aval.txt:7-9; app/ponto/services/fechamento.py:2020)
+9. Rito previsto está alinhado. A prova na sombra mede impacto e os testes certificam pela regra, com RED e mutantes. (CLAUDE.md:22-23,39-45,150-154; app/docs/LEIS.md:776)
+
+**NAO VERIFICADO**
+- Registro do aval de 28/12 na cópia. [nao verificado]
+- Casos do item (2), estratificação sem falsos positivos ou negativos, entrega atual da 12 e dependência de outra obra viva. O dado fornecido não comprova esses pontos. [nao verificado]
+
+## 28/12 17:16 · sessao 84e1c9b10016 · - · - · origem=Ronald (tmux)
+
+- PASSA A LER A REGRA: fechamento `app/ponto/services/fechamento.py:933-951,1181-1183` possui cobertura folha e empresa/competência. Passar cobertura à porta, total gravado em :1288, mapa diário para lavratura em :1474 e :1540.
+- JA SEGUE A COBERTURA: `app/ponto/services/efeito_ausencia.py:29-65`, `app/escala/utils.py:1289-1350`. Abono inteiro exige efeito ABONA e não parcial, `app/ponto/turnos.py:2808-2829`. DSR considera dias previstos sem trabalho e sem justificativa, `app/ponto/motor_calculo_v2.py:3028-3058,3905-3930`. Prova existente em `app/ponto/tests/test_fechamento_ausencia_pela_autoridade.py:57-75`.
+- LE O GRAVADO: `app/ponto/services/dia_pago.py:149-164,292-294` recebe e grava mapa. `app/ponto/status_dia.py:288-305` prefere status lavrado quando disponível. `app/folha/retrato_folha.py:135-159,1364-1384` lê retrato e causa gravada. `app/ponto/services/fechamento.py:2277-2285` lê fechamento guardado, recalcula os demais.
+- PASSA A LER A REGRA: `app/relatorios/cartao_pela_celula.py:418-475` deve manter dias retirados da falta no conjunto de decisões humanas. `app/ponto/services/dia_decidido.py:348-357` subtrai decididas da união de furos, órfãs e turnos abertos. `app/ponto/services/dias_em_aberto.py:80-142` herda resultado do PDF. No período livre, conferir aplicação dos totais em `app/relatorios/cartao_pela_celula.py:324-400`.
+- JA SEGUE A COBERTURA/LE O GRAVADO: calendário lê cobertura cobrança para ícone, folha para palavra, D4 para estado e DiaPago para rubrica, `app/colaboradores/services/calendario.py:718-768,867-891,1010-1024`. Espelho repassa totais e decisões, `app/ponto/services/espelho.py:609,909,1376-1395`. API app `app/api/views.py:1560-1617` lê D4 e flag de pendência. Verificar status lavrado dos dois dias, pois pode envelhecer.
+- PASSA A LER A REGRA: `app/inteligencia/resumo.py:40-58` conta registros de desconto aprovados, histórico e score gravados. `app/chamados/views.py:799-800`, `app/templates/chamados/fio_colaborador.html:62` apresenta faltas injustificadas. Preservar unidade registro, retirando registro só quando não sobrar dia efetivo. `app/relatorios/views.py:189-231` absenteísmo conta ocorrências e dias aprovados por tipo, janela civil, empresa carregada e cobertura ausente. Filtrar dias efetivos de falta; ocorrência permanece enquanto sobrar dia.
+- `app/inteligencia/management/commands/calcular_scores.py:7-26,68-94` penaliza registros não rejeitados e não abonados, incluindo os pendentes. Aplicar porta apenas à falta aprovada coberta, preservando o restante. Pontualidade herda fechamento_lido. `app/inteligencia/management/commands/gerar_alertas.py:51-69` mesmo filtro para recorrência 3+. Confirmar se alerta deve contar ausência efetiva ou inventário de atos.
+- NAO MUDA: ranking atual conta todos os tipos/status, coluna Ausências, `app/inteligencia/views.py:239-246,539-540`. Copiloto inventaria por tipo/status, `app/api/views_mensageria.py:709-786,1043-1100`. Lista administrativa por vigência/PK e chips por efeito do registro `app/ponto/views.py:2195-2230,2253-2310`. GET app de últimos registros `app/api/views.py:1867-1895`. Detalhe 360 `app/colaboradores/services/detalhe.py:104-118`. Situacional `app/colaboradores/services/situacional.py:117-216`, supervisor `app/core/views.py:390-410` medem presença, não desconto decidido.
+- Pendente jamais retira falta aprovada: `app/ponto/turnos.py:2604-2613`. Vencedor maior (data, pk) em :2872-2924. Lote de cobertura uma query por finalidade para todas as pessoas em :3426-3439.
+- Atenção à porta: `app/folha/export.py:140-143,159-162` hoje soma minutos por dia mas lista datas preservando duplicações de diversos registros. Resposta única deve preservar parcelas por registro e dia, inclusive dias de zero minutos e datas repetidas, e o conjunto cru de decididas.
+- Testes: `app/relatorios/test_espelho_ausencia_pela_autoridade.py:43-63` vencedor de cobertura; reforçar segunda ordem com zero falta após corte. `app/relatorios/tests/test_falta_um_significado.py:121-142` e `app/relatorios/tests/test_s3_cartao_le_dia_pago.py:292-328` separam furo e falta decidida. `app/ponto/tests/test_aus_espelho_2.py:28-50` resumo, filtros de score/alerta e dias do absenteísmo. `app/ponto/tests/test_h12h06b_parcial_pelo_juiz.py:140-177` DSR com abono 720/0 e parcial 479.
+- Contratos: `app/ponto/tests/test_contract_juiz_ausencia.py:38-62,105-112` autoridades, proibição de regra própria, lista e total. `app/ponto/tests/test_s3_leitor_nao_chama_motor.py:234-282` leitores do motor. `app/core/juizes.py:264-292,465-488,885-919,979-1018,1047-1052` autoridades e censo.
+- Estimativa, além porta e férias: 2–4 linhas fechamento, 5–12 espelho/cartão, 3–8 decididas, 6–12 resumo, 8–15 absenteísmo, 5–10 score, 8–15 alerta se for penalidade. 45–80 linhas de testes associados [nao verificado]. [nao verificado]
+
+## 28/12 17:16 · sessao 91c5a562bbdb · - · - · origem=Ronald (tmux)
+
+**Férias.** `faltas_periodo` conta registros aprovados cujo início está no período aquisitivo. `aplicar_art130` converte essa contagem em dias de direito e grava quando há mudança. Recomendo preservar a unidade por registro e excluir somente quando o início e todos os dias estiverem alcançados pela regra, com cobertura integral vencedora. Uma seleção de faltas e, havendo candidatas elegíveis, uma consulta de cobertura para toda a janela. `app/ferias/models.py:144-164`, `app/ferias/services.py:367-413`, `app/ponto/turnos.py:2872-2944`.
+
+**Reversão.** Existe instrumento reutilizável. O snapshot O263 guarda mensal, DiaPago motor e oráculo, inclusive ajustes, e identifica mensais inexistentes antes do recálculo. A restauração conjunta é transacional, possui DRY com conferência e precisa receber a proteção adicional contra empresa entregue exigida pelo corte. Os IDs artificiais de DiaPago são recriados e o carimbo mensal é renovado. `bin/snapshot_o263_comp10.py:20-25,98-154`, `bin/restore_o263_comp10.py:122-176`.
+
+**Gravado.** O recálculo regrava todas as rubricas mensais, previsão, abono, realização, DSR, banco e ambas as versões de DiaPago. A célula e a ata são fontes lidas pela grade. `app/ponto/services/fechamento.py:1423-1453,1465-1555`, `app/ponto/services/dia_pago.py:381-382`, `app/folha/export.py:329-339`.
+
+**Testes existentes.** A tabela do art.130 e a idempotência da sincronização permanecem. O teste de reversão conjunta já cobre restauração, linhas nascidas após a foto, isolamento do alvo e rollback. `app/ferias/test_art130.py:6-17`, `app/ponto/tests/test_porta_ausencia_ferias.py:135-143`, `app/ponto/tests/test_reversao_mensal.py:212-283`.
+
+**Cartão e resumo.** O cartão mistura datas recalculadas com horas do fechamento ou da lavratura. No período livre comum ainda publica valores de falta do motor. O resumo de inteligência conta registros aprovados de todos os tipos descontáveis. Esses caminhos precisam consumir a mesma regra, conservando as datas retiradas da falta no conjunto usado para descontar os dias decididos dos dias em aberto. `app/relatorios/cartao_pela_celula.py:85-108,140-178,419-429,473-477`, `app/ponto/services/espelho.py:1354-1378`, `app/inteligencia/resumo.py:41-46`.
+
+## 28/12 17:16 · sessao b4d95920bb29 · - · - · origem=Ronald (tmux)
+
+- **Folha:** `app/folha/export.py:71-92` conserva o seletor de registros aprovados. `:95-122` rateia pelo total de dias do registro. `:125-143` soma minutos e `:146-185` lista datas, preservando multiplicidade. Ambos passam pela mesma porta proposta, que descarta exclusivamente as parcelas de registros `falta` cobertas por abono integral em competência elegível. Chaves com zero minutos continuam válidas.
+- **TXT:** `app/folha/export.py:832-857` consulta as datas ao vivo, `:215-221` monta 8792 e registros 11, `:1166-1189` verifica homologação. Todos passam pela porta. Eventos-horas gravados e atraso/saída seguem `:419-475`. DSR reflexo calculado pelo Domínio, `:467-474`.
+- **Rescisão:** `app/folha/services/rescisao.py:12-16,103-108,128` usa período até desligamento e datas até ontem. Passa pela porta. Saldo banco gravado `:73-88`; ausências aprovadas listadas como histórico `:107-108,129`, `app/templates/folha/_rescisao_posicao.html:64-72`. PDF via `app/folha/views_rescisao.py:90-102`. TXT próprio [nao verificado]. Mensal exclui rescisão em `app/folha/export.py:54-60`; rotas próprias somente lista, posição, histórico e PDF em `app/folha/urls.py:13-19`.
+- **Fechamento e DSR:** `app/ponto/services/fechamento.py:936-954` já tem cobertura e dias abonados integrais. Passa esses mapas à porta chamada em `:1181-1183`. DSR já segue cobertura por datas justificadas/suprimidas. `app/ponto/motor_calculo_v2.py:3008-3055,3909-3928`. Selo de ambas as ordens em `app/ponto/tests/test_fechamento_ausencia_pela_autoridade.py:57-74`.
+- **Vigência:** `app/ponto/janelas.py:48-75` resolve corte por empresa. `app/ponto/services/dia_pago.py:786-803` percorre competências, sem consulta por dia com empresa carregada. `app/ponto/services/fechamento.py:39-53` guarda atual apenas 09 e `:1951-1963` guarda efetiva exige linha e entrega. `app/folha/export.py:670-708` responde entrega vigente. Fixar início de regra por empresa no pouso, com exceções janeiro para quem já entregou dezembro. Precedente de horizonte literal em `app/ponto/services/cartorio.py:190-197,288-307`. A futura entrega conserva a regra de desconto. Efeito de futura guarda sobre competência que já aplicou a regra [nao verificado].
+- **Consultas:** cobertura somente quando a janela contém falta alcançada; receber mapa já carregado e respeitar `{}` como resposta. `app/ponto/turnos.py:3426-3439` carrega cobertura de lote em uma consulta. Entrega no pouso pode ser fotografada em lote, `app/folha/models.py:222-259` e `app/folha/export.py:696-708`.
+- **Tipos:** o catálogo vigente é o banco, `app/ponto/catalogo/ausencias.py:269-286,336-338`, e a lista fornecida pela sonda contém os seis tipos. A regra só retira `falta`. Os demais tipos continuam descontando mesmo com abono vencedor. Suspensão possui efeito SUPRIME no catálogo estático, `:89`, mas DESCONTA no dado raspado. INSS e feriado em folga estáticos SUPRIME, `:92-94`. Abono parcial mantém falta. Critério em `app/ponto/turnos.py:2678-2695,2807-2829`. Pendente não cobre folha, `:2604-2613`. Desempate por início, depois PK, `:2880-2895,2912-2924`.
+- **Sobreposição:** porta comum permite abono sobre falta exclusivamente, `app/ponto/precedencia.py:136-178,514-554`. Modo `retornar_mesmo_tipo` permite tipos distintos, `app/ponto/services/ausencia.py:607-616`. Constraint apenas colaborador, tipo e início vivos, `app/ponto/models.py:842-846`. Coexistência dos outros cinco tipos com abono em produção [nao verificado].
+- **Testes:** `app/folha/tests/test_export_range.py:27-51` expansão e cruzamento. `test_integracao.py:74-97` 8792, registros 11, status, tipos, ordem. `test_bug8792_rateio_da_falta_por_dia.py:53-119` divisão, janela, frações, zero e fora da janela, `:129-146` contrato do escritor. `test_aus_folha_pelo_juiz.py:14-45` juízes e catálogo. `test_inventario_folha.py:219-267` 240 minutos, uma data e DSR separado, atraso 8069. `test_rescisao.py:287-320` distingue furo de falta e abono gravado. Casos pré-corte continuam válidos. `test_gestao_txt.py:488-523` mock de assinatura precisa encaminhar os novos argumentos. `_inventario_c3_mutantes.py:625-656` mutante AST deve acompanhar a porta conservando a prova de férias fora da 8792.
+- **Estimativa:** 45–65 linhas para a porta central e vigência, 5–15 para chamadas folha/fechamento/rescisão, 90–130 testes centrais, [nao verificado]. [nao verificado]
+
+Leis candidatas `app/docs/LEIS.md:89` L-039, `:115` L-095, `:122` L-088, `:127` L-092, `:147` L-124, `:160-161` L-113 e guarda. O novo corte especializa a L-039 e o horizonte deve ser declarado conforme cartório. A questão de guarda introduzida depois do pouso pode requerer decisão se pretenderem voltar à conta antiga.
+
+## 28/12 17:16 · sessao 7af60b2ec312 · DATA-DIGITADA · construtor · origem=Code
+
+RESUMO: achado | produto 58 de 60, teste 120 de 120 | proximo: executar RED, mutantes e diagnóstico do Resolver na pista | onde: app/colaboradores/tests/test_smoke_data_digitada.py:88
+
+### Entrega
+
+**Parte 1**
+
+- D-1 — Tratamento comum de teclado, saída, Enter e calendário. `app/templates/core/_data_digitada.html:1`
+- D-2 — Data declarada passa a usar a peça comum. `app/templates/colaboradores/partials/_fase_12x36.html:47`
+- D-3 — Intenção de Salvar guardada no formulário, aguardando o settle da projeção correspondente. `app/templates/colaboradores/partials/_fase_12x36.html:59`
+- D-4 — Bloqueio e mensagem de data incompleta. `app/templates/colaboradores/partials/_fase_12x36.html:91`
+- D-5 — Histórico usa a peça comum. Resolver aguarda diagnóstico no navegador. `app/templates/core/partials/_painel_campo_historico.html:7`
+
+**Parte 2 — integralmente adiada pelo teto de testes.** Zero linhas acrescentadas nos três arquivos: [nao verificado]
+
+- `app/templates/core/partials/_painel_campo_dia.html:8`
+- `app/templates/core/partials/_supervisores_script.html:633`
+- `app/core/tests/test_smoke_supervisao_campo.py:1057`
+
+### RED-CERTO
+
+Os testes foram escritos antes da cura. A execução dos RED e mutantes permanece [nao verificado]. [nao verificado]
+
+| RED | Trecho anterior | Regra introduzida e mutante proposto |
+|---|---|---|
+| T1 | `hx-trigger="change"` | `hx-trigger="data-digitada"`. Remover a marca de digitação. Teste: `test_smoke_data_digitada.py:71` | [nao verificado]
+| T2 | `hx-trigger="change"` | `event.preventDefault()`. Remover o tratamento de Enter. Teste: `:72` | [nao verificado]
+| T3 | `hx-trigger="change"` | `onclick="delete this.dataset.digitando"`. Remover o reconhecimento do calendário. Teste: `:63` | [nao verificado]
+| T4 | `var di=f.querySelector('input[name=data_inicio]').value` | Guarda `salvarDataDeclarada()`. Remover a guarda. Teste: `:74` | [nao verificado]
+| T5 | `return true;` | Bloqueio por validade e mensagem visível. Remover a condição de data incompleta. Teste: `:67` | [nao verificado]
+| T6 | `onclick="var f=this.form;` | `limpar()` após settle. Remover essa limpeza. Teste: `:78` | [nao verificado]
+| T7 | `onchange="this.form.requestSubmit()"` | Include da peça comum. Restaurar o onchange direto. Teste: `:42` | [nao verificado]
+| T8 | `controle.disabled = true` | Diagnóstico preparado. Cura e mutante pendentes. Teste: `:49` | [nao verificado]
+| T9 | `onchange="if(this.value)window.campoTrocarDia(this)"` | Adiado integralmente com D-6. |
+
+### Conferência pendente
+
+- Chromium e Node indisponíveis nesta execução. Resultado dos testes reais nas duas cascas [nao verificado]. [nao verificado]
+- Resolver preservado até a medição do cursor. `app/templates/chamados/partials/_js_resolver.html:46`
+- O teste de calendário simula a escolha mediante `change`, incluindo clique real após digitação. `app/colaboradores/tests/test_smoke_data_digitada.py:63`
+- O teste do vínculo na casca app fornece o alvo do POST na fixture. A gravação pela gaveta original permanece [nao verificado]. `app/colaboradores/tests/test_smoke_data_digitada.py:55`
+- AST Python, leitura estática dos atributos da peça e `git diff --check` passaram. Renderização Django e testes vizinhos [nao verificado]. [nao verificado]
+
+**LEI-AKITA:** origem=app/templates/core/_data_digitada.html:1, testemunha=projeção do servidor, RED=T1 a T8 preparados, T9 adiado, quem-mais-le=vínculo, Histórico, Dia a dia e Resolver, juizes novos=0, padrao=Single Source of Truth.
+
+## 28/12 17:16 · sessao c663a9169e94 · CENTRAL-DE-ACAO-LISTA-F3 · verificador · origem=Code
+
+RESUMO: vermelho | divergencias 1 | observacoes 4 | proximo: antecipar o checador de import tardio | onde: app/docs/CORTES.md:2384
+
+**DIVERGENCIA 1** — O plano deixa o checador para a fase do pouso. O aval manda «segue a fila», e a regra exige conferência «logo depois do commit na copia e antes de reservar a VM para bateria de host ou volta». Correção mínima: antecipar o checador para antes da volta intermediária. (x_1_aval.txt:1; app/docs/CORTES.md:2384)
+
+**OBSERVACAO 1** — Escopo, tetos de 15/40, releitura limitada e destino dos achados novos correspondem ao aval literal. (x_1_aval.txt:1; CLAUDE.md:31)
+
+**OBSERVACAO 2** — D-2 exige cuidado especial com o receptor de onboarding, que grava sem captura local de exceção. Se não houver isolamento seguro dentro do teto, aplicar D-4 e devolver a pendência. (app/colaboradores/signals.py:87-102; app/docs/LEIS.md:78)
+
+**OBSERVACAO 3** — V4 deve provar também a persistência do sinal de falha consumido pela tela. O registro do erro sozinho é insuficiente. (app/docs/CORTES.md:2519; app/chamados/services/lista_resolver_lavrada.py:385; app/chamados/services/resolver_lavrado.py:119)
+
+**OBSERVACAO 4** — As condições de pouso, medição de desempenho, suíte certificada, leitura final e APROVA-DIFF respeitam as regras vigentes. (app/docs/CORTES.md:2519-2522; app/docs/CORTES.md:2616; app/docs/LEIS.md:135)
+
+**NAO VERIFICADO** — Base 486558267, registro do aval das 17:10 e código específico dos dois defeitos. A cópia apresenta versão anterior da F3. (app/docs/BACKLOG.md:3064; app/ponto/services/cartorio.py:2446)
+
+**NAO VERIFICADO** — Entrega da competência 12/2026, contagens de produção e resultados das provas informadas. [nao verificado]
+
+## 28/12 17:15 · sessao 047e55502833 · AUSENCIA-UMA-VIGENTE · verificador · origem=Code
+
+RESUMO: vermelho | divergencias 2 | observacoes 7 | proximo: acertar o plano e fazer o censo | onde: app/docs/CORTES.md:1404
+
+**DIVERGENCIA**
+
+1. POUSO-REGRAVA: o passo 6 prevê regravação e RELATO. A regra exige também medir a porta depois e excluir competência com TXT vigente, tranca, guarda ou holerite publicado. Acrescentar essas condições e publicar a medida da porta e a lista ao DP. app/docs/CORTES.md:1404; .claude/skills/dinheiro-e-exportacao/SKILL.md:27-35.
+2. IMPORT TARDIO: o passo 5 coloca o checador no pouso. A regra exige rodá-lo logo depois do commit do construtor, antes da reserva da VM. Antecipar essa execução e manter o selo na bateria do pouso. app/docs/CORTES.md:2385-2389.
+
+**OBSERVACAO**
+
+1. L-092, L-113 e L-121: o horizonte, a proteção da 09, as fotos da 10 e 11 e a exclusão da 12 entregue respeitam o corte expresso. app/docs/LEIS.md:127,144,160-161; x_1_aval.txt:9-11.
+2. Férias: hoje a contagem é por registro aprovado do tipo `falta`. A tabela do art. 130 permanece intacta. A inclusão de suspensão prevista na O157 é questão anterior, expressamente preservada pelo aval. app/ferias/models.py:52-62,144-150; app/docs/BACKLOG.md:1627.
+3. Minutos e datas: confirmado. Ambos leem todos os registros aprovados dos tipos que descontam. A exclusão nova precisa atingir somente o tipo `falta`, preservando os demais descontos e o rateio. app/folha/export.py:85-142,157-181.
+4. Cobertura: confirmado. Vence a maior data de início e, no empate, o maior PK. Ausência ainda não aprovada **não pode vencer para folha**, pois o filtro exige aprovação. app/ponto/turnos.py:2604-2613,2893-2920.
+5. DSR: confirmado no fechamento. A cobertura alimenta as datas justificadas e suprimidas que entram no motor. Basta provar o comportamento existente. app/ponto/services/fechamento.py:933-992; app/ponto/motor_calculo_v2.py:3028-3033,3922-3923.
+6. Explicitar no pedido do construtor os testes dos itens (2) a (5), o caso de origem, a linha de BACKLOG dos dias intermediários do atestado e o aviso final exigido pelo aval. x_1_aval.txt:4-9,16; CLAUDE.md:46-47. [nao verificado]
+7. Os números dos anexos fecham: 10 dias, 9 pessoas, 5.540 minutos, dos quais 1.100 na competência 12. Férias: zero mudança de faixa informada. x_2_a_medida.txt:4-20.
+
+**NAO VERIFICADO**
+
+- Registro literal do aval de 28/12 nos documentos da cópia. A obra consta em app/docs/BACKLOG.md:2310.
+- Execução em produção, casos adicionais do item (2), censo completo dos leitores e estratificação da ENTRADA-DE-OBRA. [nao verificado]
+
+## 28/12 17:13 · sessao 718b070c2a70 · CENTRAL-DE-ACAO-LISTA-F3 · verificador · origem=Code
+
+RESUMO: vermelho | divergencias 1 | observacoes 5 | proximo: completar portão de pouso e reconferir | onde: app/docs/CORTES.md:2616
+
+**DIVERGENCIA 1** — O aval libera «mais uma volta em cópia, só os dois pontos». A regra vigente exige entrega da 12/2026 nas três empresas pelo juiz `competencia_entregue` e proíbe pouso junto da PILHA-DA-BATIDA-RECALCULO-INLINE. Completar o item 3 do plano com essas condições. app/docs/CORTES.md:2519,2616.
+
+**OBSERVACOES**
+- 1. Escopo, tetos, releitura restrita e destino dos achados novos respeitam a autorização literal de x_1:1.
+- 2. A D-4 protege a lei da batida. Se a D-2 não fechar com segurança, devolver o ponto pendente antes de autorizar pouso. CLAUDE.md:124. [nao verificado]
+- 3. O V3 deve distinguir queda antes da confirmação de erro SQL recuperável. A batida precisa sobreviver ao segundo. app/docs/CORTES.md:2519.
+- 4. O V4 precisa preservar também o sinal de falha que a tela consome. O escritor existente já prevê sua gravação. app/chamados/services/lista_resolver_lavrada.py:385.
+- 5. O rito previsto está correto. O teto é aumento máximo de 20 ms na mediana, e o APROVA-DIFF é obrigatório nesta fatia. CLAUDE.md:150-154; app/docs/CORTES.md:2519,2522.
+
+**NAO VERIFICADO**
+- [nao verificado] O hash 486558267 e a limpeza da cópia. O código disponível ainda retorna sem aviso quando não há célula. app/ponto/services/cartorio.py:2445-2447.
+- [nao verificado] Registro do novo aval nos documentos locais, números de produção e resultados das provas futuras.
 
 ## 28/12 17:04 · sessao cd273cb300ca · DATA-DIGITADA · verificador · origem=Code
 
@@ -713,286 +1161,4 @@ Se ultrapassar o teto mesmo com esse desenho, separar a infraestrutura pública 
 
 [truncado em 20000 de 21462 caracteres]
 
-## 28/12 16:51 · sessao 985824298236 · - · - · origem=Ronald (tmux)
-
-- Registro do escritor em `app/core/portas.py:9-16,40,82-90,458-477`, declarando a entidade em `FAMILIA_DE` e `PORTAS['cadastro']`.
-- Selos de modelos e escritores em `app/core/tests/test_censo_escritas.py:298-335,354-359`, `app/colaboradores/tests/test_chokepoint_cadastro_gate.py:52-72` e `app/core/tests/test_bug116_credencial_deixa_trilha.py:159-220`.
-- Migração seguinte 0019, dependente de core 0018 e colaboradores 0059. Usar modelos históricos e alias da conexão, conforme `app/core/migrations/0018_carga_semanal.py:20-40,98` e `app/colaboradores/migrations/0059_ligacao_conta.py:8-11`.
-- Semear em lote pela última ocorrência de `reset_senha_adm` ou `criar_usuario_adm`, confrontada com `senha_trocada_pelo_dono`, usando modelo `User`, objeto_id e criado_em. `app/core/credenciais.py:91-95,252-261,315-318`, `app/core/views_usuarios.py:324-329`, `app/core/models.py:349-379`.
-- Impedimento de esquema público. Core e colaboradores são exclusivamente tenant; deploy migra somente tenant. O painel público não tem rota de troca própria nem tabela de colaboradores. `app/config/settings/saas.py:22-53,93`, `bin/deploy.sh:166-187,295`, `app/config/urls_public.py:1-13`, `app/core/tests/test_chave_contas.py:594-612`. É necessário decidir a migração seletiva da marca em public e o correspondente deploy.
-- Selos adicionais de trilha, middleware, verbos, inventário e migrations em `app/core/tests/test_contract_trilha.py:57-68`, `test_contract_settings_herdam.py:66-110`, `test_selo_erro_com_mensagem.py:31-90`, `test_auditoria_seletor_de_acao.py:32-59`, `test_acesso_nunca_em_lote.py:116-157`, `bin/inventario_pessoal_dos_modelos.py:52-93`, `bin/sombra.sh:404-426`, `bin/tests/test_suite_impacto.py:579-585`.
-- Contrato do colaborador permanece integralmente válido, incluindo seis caracteres, mensagem de CPF, códigos, ordem das recusas, renovação e tokens antigos invalidados. `app/core/tests/test_contrato_trocar_senha.py:17-28,63-124,134-168`. O BUG116 conserva trilha, sigilo e queda da sessão anterior. `app/core/tests/test_bug116_credencial_deixa_trilha.py:65-153`.
-
-Contagens de produção [nao verificado].
-
-## 28/12 16:51 · sessao 1324625e7f26 · - · - · origem=Ronald (tmux)
-
-- A cobrança atual só existe em `login_view` e `dashboard`. Glossário, manual e busca escapam. Foram contadas 353 funções decoradas com `login_required` e 429 declarações de rotas em módulos de tela. Número exato de páginas acessíveis por uma conta marcada [nao verificado]. `app/core/views.py:60-76,92-108,142-148,336-343`.
-- Recomendo aproveitar o sinal que já guarda o colaborador na sessão, acrescentando middleware após autenticação. A entrada sintética de `health_crawl` também precisa do carimbo. `app/core/signals.py:53-81; app/config/settings/base.py:54-67; app/core/management/commands/health_crawl.py:78-88`.
-- O schema public tem autenticação e painel próprios. Core e colaboradores são exclusivos dos tenants na configuração atual. A tabela e a tela de troca pública exigem tratamento específico. `app/config/settings/saas.py:22-49,78,93; app/config/urls_public.py:7-12; app/tenants/views.py:21-43`.
-- O SSE precisa conferir a marca na sessão e tratar conexões abertas. Hoje só verifica expiração na abertura. JWT carimbado cai pela mudança de hash; legado depende da versão observada. Token WebView pendente precisa ser consumido como já se faz na promoção. `app/sse_server.py:31-47,68-101; app/api/credencial.py:105-137; app/core/credenciais.py:264-275`.
-- Inventário completo dos leitores, escritores, portas e comportamento dos pedidos de fundo enviado ao agente principal. Nenhum arquivo alterado.
-
-## 28/12 16:50 · sessao 6de41fb0efda · - · - · origem=Ronald (tmux)
-
-- **Gestão** — `is_admin_user` reconhece staff, superusuário ou grupos administrativos. `contas_de_gestao` acrescenta atividade e ausência de `Colaborador.usuario`. A ligação pela `LigacaoConta` identifica quem usa a conta. `app/api/login_helpers.py:88-99; app/colaboradores/services/estrutura.py:326-337; app/colaboradores/models.py:670-690`.
-- **Desligamento** — incluir o bloqueio junto a `_gravar_acesso`, em `_efetivar`, dentro da transação comum ao desligamento imediato e agendado. `app/colaboradores/services/desligamento.py:156-186,212-232`.
-- **Travas** — colaborador, contas por PK e ligação viva. Harmonizar os escritores existentes, pois atualmente `ligar_conta` verifica situação sem travá-la e `desligar_conta` trava ligação antes da conta. `app/colaboradores/services/estrutura.py:408-433,448-467; app/core/credenciais.py:64-85`.
-- **Trilha e retorno** — usar `evento(..., estrito=True)`, seguindo o histórico já produzido pela efetivação. Retornar as contas bloqueadas ou poupadas à mensagem final da view. `app/core/observ.py:94-110; app/colaboradores/services/desligamento.py:259-270; app/colaboradores/views.py:1726-1735`.
-- **Reativação** — conservar a reabertura do login pessoal, sem reabrir a conta da ligação. `app/colaboradores/services/desligamento.py:318-339`.
-- **Public** — exige desenho explícito. `core` e `colaboradores` estão apenas em `TENANT_APPS`, e a configuração pública possui `/admin/` e `/painel/`, sem rota da casa para trocar senha. `app/config/settings/saas.py:22-50; app/config/urls_public.py:1-13`.
-
-Demais referências dos itens 5 e 10 encaminhadas ao agente principal. Nenhum arquivo alterado.
-
-## 28/12 16:47 · sessao 28d1862bd1cf · ESCOPO-POR-BASE · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 10 | proximo: registrar o corte e atualizar os pedidos | onde: app/docs/CORTES.md:2886
-
-**DIVERGENCIA:** nenhuma encontrada. As emendas expressas cobrem as restrições anteriores de senha, acesso e desligamento (app/docs/CORTES.md:2886,3168).
-
-**OBSERVACAO**
-1. O plano corrigido contempla o import tardio, o APROVA-DIFF e o replay das 50 credenciais. Rito compatível com app/docs/LEIS.md:63, .claude/skills/codex-e-agentes/SKILL.md:30 e app/docs/CORTES.md:565.
-2. O login consulta a troca obrigatória antes de chamar `login()`. O dashboard consulta novamente o juiz, que usa `last_login` vazio para contas sem colaborador (app/core/views.py:59-60,145; app/colaboradores/mixins.py:269-288).
-3. Redefinir realmente apaga `last_login`. O teste indicado exige isso. A criação também usa esse campo como marca (app/core/credenciais.py:188-189; app/core/tests/test_u3c_ficha_acoes.py:32; app/core/views_usuarios.py:284-297).
-4. A trilha da troca pelo dono está comprovada no código e o BUG 116 consta como feito em 10/09. A cobertura histórica do `/admin/` merece conferência (app/core/credenciais.py:207-231; app/docs/TICKETS.md:492; app/config/urls.py:24).
-5. O desligamento imediato e o agendado convergem no mesmo serviço, que bloqueia `Colaborador.usuario`. A ligação de gestão é distinta (app/colaboradores/services/desligamento.py:231; app/colaboradores/management/commands/efetivar_desligamentos_agendados.py:45; app/colaboradores/models.py:670-677).
-6. A CHAVE e o item (5) são compatíveis. Preservar as travas do login pessoal e acrescentar o bloqueio pela ligação de gestão, pulando acesso integral inclusive quando o autor for superusuário (x_4, app/colaboradores/services/desligamento.py:183-190).
-7. A trilha atual de credenciais pode engolir falhas. O bloqueio novo precisa da trilha estrita existente (app/core/auditoria.py:23; app/core/observ.py:94-110).
-8. Uma linha nova de `CredencialUsuario` nasce aceitando o token legado. O risco está em mudar sua versão ou `desde`. Correta a tabela separada (app/api/credencial.py:79-135).
-9. Ambas as APIs emitem pelo `get_tokens`, no login e na troca, e renovam por `HasnerTokenRefreshView` (app/api/views.py:28,78,232,2945; app/api/views_core.py:21,128,212,1251).
-10. A ponte WebView chama `login()` diretamente; o SSE valida apenas existência e vencimento da sessão, inclusive sem revalidação durante o streaming. Ambos precisam entrar na prova de cobrança e derrubada (app/core/views.py:1256-1260; app/sse_server.py:31-44,88-99).
-
-**Migration:** a dependência proposta não fecha ciclo no grafo atual. Já existe dependência de core para colaboradores, e a 0059 depende da 0058 e de auth (app/core/migrations/0018_carga_semanal.py:37-41; app/colaboradores/migrations/0059_ligacao_conta.py:8-11).
-
-**NAO VERIFICADO:** fonte interna do sinal Django que atualiza `last_login`, dados de produção, RELATO das 16:35, pedidos T1/T2, corte UAC-NO-DESENHO e ref da CHAVE. [nao verificado]
-
-## 28/12 16:44 · sessao 04a080f7c251 · ESCOPO-POR-BASE · verificador · origem=Code
-
-RESUMO: vermelho | divergencias 1 | observacoes 13 | proximo: corrigir o plano e registrar o corte | onde: app/docs/CORTES.md:565
-
-**DIVERGENCIA**
-- D1 — O aval manda preservar o acesso do colaborador. O plano omite o replay obrigatório de 50 credenciais na sombra, exigido pela ACESSO-NUNCA-EM-LOTE. Acrescentar ao item 4: “replay antes e depois da fatia, sem regressão”. app/docs/CORTES.md:565; app/config/crons.py:1055-1060.
-
-**OBSERVACAO**
-- O1 — As emendas à CHAVE e ao proibido de mudar senha antes da virada são expressas e suficientes. app/docs/CORTES.md:2886,2896,3169.
-- O2 — As duas divergências anteriores foram corrigidas: import tardio e APROVA-DIFF. app/docs/CORTES.md:2385-2387; .claude/skills/codex-e-agentes/SKILL.md:28-32.
-- O3 — O pedido deve conservar também as perguntas da ENTRADA-DE-OBRA e os tetos somados da T1/T2 de 250/300 linhas, conforme x_1; CLAUDE.md:255-279.
-- O4 — Confirmado: o login consulta a obrigação antes de chamar `login()`, e o juiz usa `last_login` vazio para conta sem colaborador. app/core/views.py:58-73; app/colaboradores/mixins.py:269-288.
-- O5 — Redefinir apaga o último acesso. Criar conta também usa esse campo como marca. app/core/credenciais.py:185-193; app/core/views_usuarios.py:283-305.
-- O6 — A troca pelo dono deixa trilha, com origem documentada em 10/09. app/core/credenciais.py:220-228; app/core/tests/test_bug116_credencial_deixa_trilha.py:1,146-153.
-- O7 — A primeira linha em CredencialUsuario, com `desde` nulo, preserva tokens legados. Uma versão posteriormente alterada pode derrubá-los. A tabela própria é adequada. app/api/credencial.py:79-135.
-- O8 — As duas APIs emitem tokens no login e na troca de senha, e possuem renovadores próprios. app/api/views.py:28,78,232,2945; app/api/views_core.py:21,128,212,1251.
-- O9 — A WebView possui outra entrada de sessão, e o `/admin/` usa o Django. Ambos precisam entrar no censo. app/core/views.py:1243-1260; app/config/urls.py:24.
-- O10 — O SSE consulta diretamente a sessão e sua validade temporal. O pedido precisa prever a publicação desse processo separado, pois o deploy recarrega somente três cascas. app/sse_server.py:31-71; bin/deploy.sh:335-338.
-- O11 — Confirmado: desligamento imediato e agendado chegam ao mesmo serviço, que bloqueia `Colaborador.usuario`, sem consultar LigacaoConta. app/colaboradores/services/desligamento.py:185,231; app/colaboradores/management/commands/efetivar_desligamentos_agendados.py:45; app/core/credenciais.py:100-113.
-- O12 — A trilha atual de credenciais pode engolir falhas. O bloqueio novo exige trilha estrita. app/core/auditoria.py:18-25; app/core/observ.py:94-110.
-- O13 — Sem ciclo na dependência proposta sobre as migrations existentes. A CHAVE protege o login pessoal e o item (5) trata a conta de gestão ligada, preservando acesso integral conforme x_4. app/core/migrations/0018_carga_semanal.py:37-40; app/colaboradores/migrations/0059_ligacao_conta.py:8-11; app/colaboradores/services/estrutura.py:325-337.
-
-**NAO VERIFICADO**
-- [nao verificado] Registro de x_1, UAC-NO-DESENHO, pedidos T1/T2, ref da CHAVE e migrations futuras do miolo.
-- [nao verificado] Implementação interna do sinal Django, data efetiva da primeira trilha em produção e contagens além das fornecidas.
-
-## 28/12 16:39 · sessao e77d6ccc291f · PILHA-DA-BATIDA-RECALCULO-INLINE · construtor · origem=Code
-
-RESUMO: achado | proximo: Code certificar RED-CERTO, mutantes e suite; opus verificar | onde: app/ponto/views.py:1450
-
-## Entrega
-
-**30 linhas adicionadas de produto e 90 de testes**, respectivamente 22 e 3 removidas no diff. [nao verificado]
-
-- A conferência conta a lavratura sem mensal uma vez por pessoa, excluindo a recuperável. A porta preserva a competência entregue. `app/relatorios/cartao_pela_celula.py:221`, `app/folha/porta_export.py:540`
-- O ramo órfão de `divergencia` saiu. `_totais_da_lavratura` conserva seu outro leitor. `app/relatorios/cartao_pela_celula.py:273`, `app/relatorios/cartao_pela_celula.py:422`
-- O placar publica o contador ausente usando a saída existente. `bin/placar_code.sh:330-334`
-- Aprovar todos ou a última conta aberta permite a tranca pelo escritor existente. `app/ponto/views.py:1450-1452`
-
-## RED-CERTO
-
-REDs escritos antes da cura. Execução na BASE e nos mutantes **[nao verificado]**.
-
-| RED esperado | Teste | Mutante literal | [nao verificado]
-|---|---|---|
-| Lavratura sem mensal conta 1 | `app/folha/tests/test_porta_conta_pendente.py:205` | Apagar a linha `ids.update(...)` em `app/relatorios/cartao_pela_celula.py:228`. |
-| Recuperável conta 0 | `app/folha/tests/test_porta_conta_pendente.py:210` | Apagar a linha `ids.difference_update(...)` em `app/relatorios/cartao_pela_celula.py:229`. |
-| Entregue mantém o resultado da porta | `app/folha/tests/test_porta_conta_pendente.py:217-222` | Substituir a atribuição de `exportadas` por `exportadas = []` em `app/folha/porta_export.py:541`. |
-| Placar publica 1 | `app/folha/tests/test_porta_conta_pendente.py:234` | Substituir o `echo` de `bin/placar_code.sh:334` por `:`. |
-| Todos aprovados, tranca e chamado encerrado | `app/ponto/tests/test_recalculo_apaga_aprovacao.py:236` | Trocar `empresa_id and not (_pulados or _contas)` por `empresa_id and not _sel and not (_pulados or _contas)` em `app/ponto/views.py:1450`. |
-| Uma de duas permanece aberta | `app/ponto/tests/test_recalculo_apaga_aprovacao.py:256` | Apagar `and not abertos_empresa.exists()` em `app/ponto/views.py:1450`. |
-| Botão para mês aprovado | `app/ponto/tests/test_recalculo_apaga_aprovacao.py:270` | Restaurar `pode_aprovar = any(trava_do_grupo(r['travas']) is None for r in _abertos)` em `app/ponto/views.py:1220`. |
-| POST sem seleção tranca | `app/ponto/tests/test_recalculo_apaga_aprovacao.py:271-272` | Apagar `and not _so_trancar` em `app/ponto/views.py:1400` e `:1411`. |
-| Mês vazio permanece aberto, POST repetido é idempotente | `app/ponto/tests/test_recalculo_apaga_aprovacao.py:264`, `:273` | Apagar `and aprovados_empresa.exists()` dos predicados em `app/ponto/views.py:1399`, `:1450`, ou apagar a guarda `and not _fech.periodo_trancado(empresa_id, mes, ano)` em `:1399`. |
-
-**Teste da BASE restaurado:** antes cobrava `aviso`, período aberto e `assertIsNone`; agora cobra `sucesso`, período bloqueado e `assertIsNotNone`. `app/ponto/tests/test_recalculo_apaga_aprovacao.py:226-228`
-
-O teste do placar requer a cópia contendo `bin/`. `app/folha/tests/test_porta_conta_pendente.py:228-229`
-
-Testes, mutantes, compilação e comportamento em produção **[nao verificado]**, conforme o brief. [nao verificado]
-
-LEI-AKITA: origem=app/relatorios/cartao_pela_celula.py:221 e app/ponto/views.py:1450, testemunha=app/ponto/services/fechamento.py:1820 e :1929, RED=app/folha/tests/test_porta_conta_pendente.py:189 e app/ponto/tests/test_recalculo_apaga_aprovacao.py:236, quem-mais-le=app/folha/porta_export.py:540 e app/relatorios/management/commands/cartao_x_txt_divergentes.py:62 e bin/placar_code.sh:333 e app/templates/ponto/fechamento.html:223, juizes novos=0, padrao=juiz unico / escritor unico (app/docs/GLOSSARIO.md:12)
-
-## 28/12 16:39 · sessao dc85e64e9413 · ESCOPO-POR-BASE · verificador · origem=Code
-
-RESUMO: vermelho | divergencias 2 | observacoes 11 | proximo: acertar o rito e registrar o corte | onde: app/docs/CORTES.md:2385
-
-**DIVERGENCIA**
-- 1. O plano omite o checador de import tardio. A regra exige sua execução antes de reservar a VM. Acrescentar a conferência contra o commit no ar e, se ainda empilhada, contra a CHAVE (app/docs/CORTES.md:2385-2387).
-- 2. O plano prevê laudo `APROVADO`. A migration exige também `APROVA-DIFF` com o digest do pouso. Acrescentar o recibo literal (.claude/skills/codex-e-agentes/SKILL.md:29-32).
-
-**OBSERVACAO**
-- 1. O texto do aval preserva o escritor único, o juiz existente e as emendas autorizadas (CLAUDE.md:26-28; app/docs/CORTES.md:2886,2896,3168).
-- 2. O item (5) é compatível com a CHAVE: bloqueia automaticamente a conta comum e avisa sobre a integral. O bloqueio original do login pessoal continua devido (app/docs/CORTES.md:2886; app/core/credenciais.py:103-115).
-- 3. Registrar as perguntas de entrada, o brief e o acréscimo de teto compartilhado pelas T1/T2. Incluir os itens (6)-(10) no Pronto delas (CLAUDE.md:255-283; x_1_aval.txt:20,22).
-- 4. Explicitar as provas de Exigir, desligamento comum e integral, e contrato intacto da troca de senha do app (x_1_aval.txt:22).
-- 5. O AVISO exige, além das cinco contagens, os casos anteriores a 10/09 excluídos da marca e as contas integrais poupadas do bloqueio (x_1_aval.txt:6,10,22).
-- 6. O site consulta a troca antes de `login()` e novamente no dashboard. Redefinir apaga `last_login` (app/core/views.py:58-60,144-146; app/core/credenciais.py:185-189).
-- 7. A trilha da troca pelo dono está documentada desde 10/09 e tem teste próprio (app/core/credenciais.py:1,224-227; app/core/tests/test_bug116_credencial_deixa_trilha.py:145-153).
-- 8. Desligamento imediato e agendado convergem no mesmo serviço. Hoje bloqueiam o usuário pessoal. A trilha do novo bloqueio precisa ser estrita (app/colaboradores/services/desligamento.py:230-231; app/colaboradores/management/commands/efetivar_desligamentos_agendados.py:45; app/core/observ.py:94-110).
-- 9. Linha nova em `CredencialUsuario`, por si só, não derruba o app. A recusa depende da versão ou de `desde` posterior ao token (app/api/credencial.py:78-97,109-135).
-- 10. Ambas as APIs emitem e renovam JWT. Incluir a ponte WebView no censo. O SSE abre diretamente pela sessão do banco, fora do middleware Django (app/api/views.py:28,78,3014; app/api/views_core.py:21,128; app/core/views.py:1260; app/sse_server.py:31-82).
-- 11. Na cópia atual, a nova dependência de colaboradores não fecha ciclo. Já existe dependência nesse sentido; a ligação está em 0059 (app/core/migrations/0018_carga_semanal.py:37-40; app/colaboradores/migrations/0059_ligacao_conta.py:8-11).
-
-**NAO VERIFICADO**
-- A cópia não contém `.git`. `git show refs/rescaldo/c26-chave` falhou. Implementação da CHAVE, árvore futura do miolo e pedidos T1/T2 [nao verificado].
-- Implementação do sinal `update_last_login` dentro da biblioteca Django e cobertura histórica de todas as portas de troca [nao verificado].
-- Cortes posteriores ao conteúdo da cópia, contagens de produção e eventual sobreposição entre contas integrais e logins pessoais [nao verificado].
-
-## 28/12 16:33 · sessao abe09ea5040b · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
-
-RESUMO: so A 12 | so B 11 | as duas 4 | nenhuma 3 | sem resposta 0 | proximo: conferir a chave | onde: app/docs/LEIS.md:138
-
-```json
-[
-  {"i":1,"dia":"col080 2026-09-27","certa":"A","trab":720.9,"paga":60.0,"perto":null,"motivo":"27 18:53:22–28 06:54:15; sem pausa batida. Entrada e saída reais. app/docs/CORTES.md:927; app/docs/LEIS.md:79,117"},
-  {"i":2,"dia":"col992 2026-11-29","certa":"A","trab":424.6,"paga":0,"perto":null,"motivo":"29 22:55:28–30 07:00:09; pausa 03:00:10–04:00:13. Entrada real. app/docs/CORTES.md:927; app/docs/LEIS.md:82,119"},
-  {"i":3,"dia":"col491 2026-10-05","certa":"A","trab":418.6,"paga":0,"perto":null,"motivo":"05 22:51:27–06 06:50:03; pausa 02:00:04–03:00:04. Entrada real. app/docs/CORTES.md:927; app/docs/LEIS.md:82"},
-  {"i":4,"dia":"col247 2026-12-19","certa":"as duas","trab":664.8,"paga":0,"perto":"A","motivo":"19 18:59:27–20 07:01:05; pausa 00:00:21–00:57:11. Supressão tolerada. app/docs/LEIS.md:80,117; app/docs/CORTES.md:927"},
-  {"i":5,"dia":"col297 2026-11-03","certa":"as duas","trab":167.6,"paga":0,"perto":"B","motivo":"03 23:29:24–04 02:17:02; pausa até 03:17:16; jornada aberta. app/docs/CORTES.md:927,981; app/docs/LEIS.md:119"},
-  {"i":6,"dia":"col129 2026-09-07","certa":"B","trab":779.5,"paga":60.0,"perto":null,"motivo":"07 17:30:39–08 06:30:10; sem pausa. Saída anterior pertence ao dia 06. app/docs/LEIS.md:79,119; app/docs/CORTES.md:927"},
-  {"i":7,"dia":"col598 2026-12-24","certa":"A","trab":211.2,"paga":0,"perto":null,"motivo":"24 14:29:53–18:01:06; saída antes do intervalo; antecipada 208,8. app/docs/LEIS.md:113; app/docs/CORTES.md:927"},
-  {"i":8,"dia":"col121 2026-11-03","certa":"A","trab":354.0,"paga":0,"perto":null,"motivo":"03 18:58:34–04 00:52:35; pausa até 01:55:08; falta saída. app/docs/CORTES.md:927,981; app/docs/LEIS.md:119"},
-  {"i":9,"dia":"col382 2026-10-13","certa":"A","trab":409.5,"paga":0,"perto":null,"motivo":"13 23:47:01–14 07:50:47; pausa 04:11:32–05:25:50. Pontas reais. app/docs/LEIS.md:82,117; app/docs/CORTES.md:927"},
-  {"i":10,"dia":"col843 2026-11-14","certa":"as duas","trab":660.1,"paga":0,"perto":"A","motivo":"14 18:59:54–15 07:00:09; pausa 03:00:04–04:00:15. Pontas reais. app/docs/LEIS.md:82,117; app/docs/CORTES.md:927"},
-  {"i":11,"dia":"col923 2026-09-18","certa":"B","trab":544.6,"paga":0,"perto":null,"motivo":"18 23:19:55–19 09:20:17; pausa 04:04:05–04:59:54. Saída posicional apesar do tipo E. app/docs/LEIS.md:121,158; app/docs/CORTES.md:927"},
-  {"i":12,"dia":"col1010 2026-11-05","certa":"nenhuma","trab":687.2,"paga":0,"perto":null,"motivo":"05 17:58:49–06 06:26:13; pausa 00:42:55–01:43:07. Madrugada anterior pertence ao dia 04. app/docs/LEIS.md:76,119,158"},
-  {"i":13,"dia":"col879 2026-10-16","certa":"B","trab":484.6,"paga":0,"perto":null,"motivo":"16 19:55:22–17 05:00:00; pausa 00:00–01:00. Entrada 08:00 inicia outra jornada. app/docs/LEIS.md:119,158; app/docs/CORTES.md:927"},
-  {"i":14,"dia":"col174 2026-11-14","certa":"nenhuma","trab":661.3,"paga":0,"perto":null,"motivo":"14 18:31:37–15 06:33:31; pausa 04:30:15–05:30:50. Pausa deslocada e saída fechada. app/docs/LEIS.md:80,158; app/docs/CORTES.md:3058"},
-  {"i":15,"dia":"col992 2026-12-01","certa":"B","trab":426.1,"paga":0,"perto":null,"motivo":"01 22:55:03–02 07:00:43; pausa 03:00:09–03:59:42. Entrada real; teto zera antecipada. app/docs/CORTES.md:927; app/docs/LEIS.md:113"},
-  {"i":16,"dia":"col081 2026-11-24","certa":"A","trab":420.6,"paga":0,"perto":null,"motivo":"24 15:57:14–23:59:11; pausa 18:33:26–19:34:47. Previsto líquido. app/docs/CORTES.md:927,1133; app/docs/LEIS.md:80"},
-  {"i":17,"dia":"col627 2026-12-17","certa":"nenhuma","trab":1323.1,"paga":0,"perto":null,"motivo":"17 18:56:33–18 19:00:03; duas pausas válidas; interrupção 9,55 minutos integra trabalhado. app/docs/PROMPTS.md:2852; app/ponto/turnos.py:479"},
-  {"i":18,"dia":"col601 2026-12-22","certa":"A","trab":655.8,"paga":0,"perto":null,"motivo":"22 22:54:48–23 10:50:14; pausa 02:02:48–03:02:28. Pausa real deslocada. app/docs/LEIS.md:80; app/docs/CORTES.md:927,3058"},
-  {"i":19,"dia":"col499 2026-08-24","certa":"as duas","trab":240.8,"paga":0,"perto":"B","motivo":"24 18:59:17–23:00:03; pausa até 25 00:00:00; aberta. Marcos recuperáveis do vínculo. app/escala/models.py:1365; app/docs/CORTES.md:981"},
-  {"i":20,"dia":"col189 2026-10-20","certa":"B","trab":592.3,"paga":0,"perto":null,"motivo":"20 18:07:45–21 06:04:17; pausa 23:59:33–02:03:45; antecipada 55,7. app/docs/CORTES.md:927; app/docs/LEIS.md:80,113"},
-  {"i":21,"dia":"col331 2026-12-20","certa":"B","trab":314.6,"paga":0,"perto":null,"motivo":"20 19:58:34–21 01:13:10; retorno 07:27:19. Saída posterior excede 26h; aberta. app/docs/CORTES.md:922,981"},
-  {"i":22,"dia":"col522 2026-10-25","certa":"A","trab":412.8,"paga":0,"perto":null,"motivo":"25 15:45:02–23:45:04; pausa 19:53:02–21:00:17; antecipada 7,2. app/docs/CORTES.md:927,1133"},
-  {"i":23,"dia":"col245 2026-11-07","certa":"B","trab":426.2,"paga":0,"perto":null,"motivo":"07 15:51:57–23:59:00; pausa 20:00:29–21:01:23. Entrada real. app/docs/CORTES.md:927; app/docs/LEIS.md:82"},
-  {"i":24,"dia":"col297 2026-12-16","certa":"A","trab":197.3,"paga":0,"perto":null,"motivo":"16 21:46:45–17 01:04:05; pausa não alcançada; antecipada limitada a 222,7. app/docs/CORTES.md:927; app/docs/LEIS.md:113"},
-  {"i":25,"dia":"col907 2026-09-22","certa":"B","trab":655.8,"paga":0,"perto":null,"motivo":"22 18:57:18–23 07:01:31; pausa 01:30:51–02:39:19. Pontas reais. app/docs/CORTES.md:927; app/docs/LEIS.md:80,117"},
-  {"i":26,"dia":"col1066 2026-12-19","certa":"B","trab":162.1,"paga":0,"perto":null,"motivo":"19 17:57:37–20:39:42; jornada curta sem pausa; antecipada 557,9. Retorno após 8h pertence ao dia 20. app/docs/CORTES.md:920; app/docs/PROMPTS.md:2852"},
-  {"i":27,"dia":"col253 2026-11-01","certa":"B","trab":719.8,"paga":60.0,"perto":null,"motivo":"01 18:57:09–02 06:56:58; sem pausa batida. Antecipação integra trabalhado. app/docs/LEIS.md:79; app/docs/CORTES.md:927"},
-  {"i":28,"dia":"col125 2026-11-05","certa":"A","trab":719.7,"paga":60.0,"perto":null,"motivo":"05 18:58:24–06 06:58:08; sem pausa batida. Pontas reais. app/docs/CORTES.md:927; app/docs/LEIS.md:79,117"},
-  {"i":29,"dia":"col226 2026-11-24","certa":"A","trab":669.9,"paga":0,"perto":null,"motivo":"24 18:53:14–25 07:02:54; pausa 02:06:16–03:06:01. Pontas reais. app/docs/CORTES.md:927; app/docs/LEIS.md:80,117"},
-  {"i":30,"dia":"col988 2026-12-17","certa":"B","trab":497.2,"paga":0,"perto":null,"motivo":"17 13:31:46–22:47:53; pausa 16:00:40–16:59:37. Jornada única; teto zera antecipada. app/docs/CORTES.md:927,3058; app/docs/LEIS.md:113"}
-]
-```
-
-- **Entrada real:** 1–11, 13, 15–16, 18–30. ENTRADA-IGUAL-SAIDA-V2 inclui a antecipação no trabalhado e no noturno dos turnos que cruzam a meia-noite. `app/docs/CORTES.md:927`.
-- **Saída real:** a emenda RAMO2 inclui a prorrogação no trabalhado. A decisão de HE classifica seu pagamento. `app/docs/LEIS.md:117`.
-- **Pausa real:** 2–5, 8–16, 18–20, 22–23, 25, 29–30. Descontar sua duração efetiva. Supressão de até 10 minutos não indeniza. `app/docs/LEIS.md:80,82`.
-- **Dia da jornada:** as marcas da madrugada pertencem ao início previsto do plantão, inclusive quando a entrada atrasa para depois da meia-noite. L-085. `app/docs/LEIS.md:119`.
-- **6:** B acerta os minutos, mas suas jornadas exibidas estão erradas. A saída de 07 às 06:30 encerra o plantão de 06. `app/docs/LEIS.md:119`.
-- **12:** as marcas de 05 às 01:04 e 05:59 pertencem à jornada iniciada em 04. A marca retratada fica excluída. `app/docs/LEIS.md:76,119`.
-- **11, 14:** a última marca após pausa fechada constitui saída, inclusive longe do marco. L-115. `app/docs/LEIS.md:158`.
-- **13:** às 05:00 termina a jornada de 16. A entrada às 08:00 pertence à jornada seguinte, cuja saída ultrapassaria 26h se anexada à anterior. `app/docs/CORTES.md:922`.
-- **17:** jornada de 24h03min30s, com pausas válidas somando 120,4 minutos. A interrupção de 9,55 minutos mantém a continuidade e integra o trabalhado. `app/docs/PROMPTS.md:2852`; `app/ponto/turnos.py:479`.
-- **21:** a saída de 22 às 10:03:30 excede o envelope de 26h, inclusive contado desde o retorno. Somente 314,6 minutos estão fechados. `app/docs/CORTES.md:922,981`.
-- **26:** a segunda jornada, de 41 segundos, pertence ao dia 20, pois o descanso anterior supera 8h. `app/docs/PROMPTS.md:2852`.
-- **Pontualidade:** antecipadas de 7, 20, 22, 24 e 26 conforme os valores indicados; demais jornadas fechadas resultam em zero. Jornadas abertas têm saída definitiva [nao verificado]. `app/docs/LEIS.md:113,118`; `app/docs/CORTES.md:1133`; `app/ponto/motor_calculo_v2.py:60`.
-- **Troca de vínculo:** nenhuma troca dentro de jornada está demonstrada no dado. Aplicação adicional da L-132 [nao verificado]. `app/docs/LEIS.md:155`.
-- **Ressalva de cadastro — 1, 6, 27, 28:** usei a flag indenizável fornecida como declaração válida. Sua trilha [nao verificado]. Sem trilha, o corte determina desconto da pausa e indenização zero, alterando os quatro vereditos para nenhuma. `app/docs/LEIS.md:79`; `app/docs/CORTES.md:984`.
-
-## 28/12 16:33 · sessao f300ba7086b6 · ESCOPO-POR-BASE · construtor · origem=Code
-
-RESUMO: achado | produto 247 de 290, teste 263 de 330 | proximo: Code conferir RED, mutantes e suíte | onde: app/core/views_contas_setores.py:141
-
-Lote 1 construído nos oito arquivos autorizados. A área Atividades fica para o lote 2. A execução dos testes está **[não verificado]**, conforme o rito do construtor. [nao verificado]
-
-### Decisões
-
-| Decisão | Implementação |
-|---|---|
-| D-1 | Guarda, rota e GET preservados. `app/core/views_contas_setores.py:28` |
-| D-2 | Etiqueta de avaliação e dois quadros da barra da casa. `app/templates/core/config/contas_setores.html:29` |
-| D-3 | Pílulas e filtro compartilham a mesma função, com preservação de `grupo` e `app`. `app/core/views_contas_setores.py:76,202` |
-| D-4 | Quatro colunas, pessoa ligada, setor por extenso e busca pelo novo código. `app/templates/core/config/_contas_setores_contas.html:3` |
-| D-5 | Prefixos numéricos e exceção exata GERENCIAJULIANI. `app/core/regra_contas_setores.py:3` e `app/core/views_contas_setores.py:59` |
-| D-6 | Barra e frase derivadas dos mesmos 14 módulos. `app/core/views_contas_setores.py:164` |
-| D-7 | Último acesso local e destaque de Sem registro. `app/templates/core/config/_contas_setores_contas.html:26` |
-| D-8 | Cinco botões de setor, seleção, endereço e foco. `app/templates/core/config/contas_setores.html:70` |
-| D-9 | Cinco blocos exclusivos e linha discreta, com tratamento de Em parte. `app/core/views_contas_setores.py:141` |
-| D-10 | Mensagens de acesso integral e setor indefinido. `app/templates/core/config/_contas_setores_conta.html:14` |
-| D-11 | Uso, pessoa ligada e último acesso. `app/templates/core/config/_contas_setores_conta.html:31` |
-| D-12 | Direitos acompanhados, descrições e ressalva do Campo. `app/templates/core/config/_contas_setores_conta.html:36` |
-| D-13 | Cinco colunas de setores, contagens, cartões e notas. `app/templates/core/config/_contas_setores_setores.html:2` |
-| D-14 | Lista e setores responsivos, gaveta com largura adaptável. `app/templates/core/config/contas_setores.html:5,83`. Aparência no navegador [não verificado]. |
-| D-15 | Botões de setor com uma palavra e ação de comparação. `app/templates/core/config/_contas_setores_conta.html:10` |
-| D-16 | Acrescentado o ícone `contas`, com duas pessoas. Setores reutiliza `lote`. `app/templates/core/_icone_barra.html:8` |
-| D-17 | Preservada a leitura de direitos e pessoas em lote. Consultas efetivas [não verificado]. `app/core/views_contas_setores.py:104,173,213` |
-
-### RED-CERTO
-
-Defeitos identificados na BASE e mutantes propostos para execução pelo Code. Resultados de execução [não verificado].
-
-| RED | Antes → depois | Mutante a conferir |
-|---|---|---|
-| U1 | `Ganha` e `Perde` → `Hoje mexe em 13, depois faz 4, só vê 5 e 5 não aparecem`, quatro blocos conferidos pelo nome. `app/core/tests/test_contas_setores_sombra.py:283` | Classificar `('Nada', 'Vê')` em Passa a só ver. |
-| U2 | `return modulos` → `blocos_da_virada(modulos)`, com fechamento dos nove pares. `app/core/tests/test_contas_setores_sombra.py:313` | Classificar `('Vê', 'Vê')` em Passa a só ver. |
-| U3 | Filtro somente `setor`, `q` → `_filtrar_grupo(contas, grupo)`. `app/core/tests/test_contas_setores_sombra.py:343` | Construir a lista com todas as contas, ignorando o grupo escolhido. |
-| U4 | `startswith(prefixo)` → `CODIGOS_EXATOS` e sufixo numérico. `app/core/tests/test_contas_setores_sombra.py:378` | Retirar a exceção exata de Gerência ou a condição `numero.isdigit()`. |
-| U5 | Coluna `Hoje` → marca `hoje em parte`, Tem e Falta. `app/core/tests/test_contas_setores_sombra.py:407` | Retirar `Em parte` da contagem de mexe. |
-| U6 | `pessoas.get(conta.pk, 'Vaga')` → pessoa vazia e `Falta dizer quem é` na gaveta. `app/core/tests/test_contas_setores_sombra.py:419` | Restaurar o valor padrão `Vaga`. |
-| U7 | GERENCIAJULIANI indefinida → cenário de teste `(12, 0)`. `app/core/tests/test_contas_setores_sombra.py:436` | Contar como ganho apenas módulos cujo nível anterior era Nada, eliminando ganhos de Vê para Faz. |
-| U8 | `Ainda não tem conta` e lista simples → cartões, contagens e notas. `app/core/tests/test_contas_setores_sombra.py:445` | Substituir `numeros[setor]` por zero ou eliminar as notas específicas. |
-| U9 | `#comparar-setor`, larguras 1366 e 480 → botões, quatro combinações de casca e largura, comparação e recarga. `app/core/tests/test_smoke_contas_setores.py:107` | Retirar a regra responsiva de empilhamento da lista ou a atualização de `ver_como` no endereço. |
-
-### Testes antigos ajustados [nao verificado]
-
-| Teste | Antes → depois | [nao verificado]
-|---|---|
-| DadosContas | Acrescentadas JSP04 e GERENCIAJULIANI. `app/core/tests/test_contas_setores_sombra.py:51` |
-| R3 | Descrição dos direitos parciais → descrição e marca `hoje em parte`. `app/core/tests/test_contas_setores_sombra.py:126` |
-| R5 | Campo recusado → Campo aceito, setor desconhecido ainda recusado e novas mensagens. `app/core/tests/test_contas_setores_sombra.py:150` |
-| R7 | Lista de nomes → nomes extraídos dos cartões com notas, conservando a matriz esperada. `app/core/tests/test_contas_setores_sombra.py:191` |
-| R8 | `Ainda não tem conta` → `Nenhuma conta ainda`. `app/core/tests/test_contas_setores_sombra.py:247` |
-| R9 | Seletor JSP06 → botões JSP04, recarga e verificações em 1440 e 375. `app/core/tests/test_smoke_contas_setores.py:107` |
-| R10 | Ressalva dentro de `<li>` → ressalva no pé da coluna Campo, com ausência em Supervisão. `app/core/tests/test_contas_setores_sombra.py:270` |
-
-Preservados os testes de guarda, dos 33 direitos e das consultas. `app/core/tests/test_contas_setores_sombra.py:88,140,175`
-
-### Achado em vizinho
-
-`app/folha/tests/test_retrato_folha_duas_cascas.py:96,127` enumera telas da barra apenas quando o `extends` referencia uma casca literal. A tela Contas e setores usa `base_tpl`, portanto escapa dessa enumeração. O selo vizinho precisa contemplar as duas cascas dinâmicas. Mantido conforme a guarda do brief.
-
-### Conferência pendente
-
-- Sintaxe Python conferida por AST nos quatro arquivos Python alterados. `git diff --check` sem erros.
-- RED, mutantes, suíte, consultas efetivas, navegador e sonda das 27 contas de produção [não verificado]. [nao verificado]
-- Sintaxe JavaScript por Node [não verificado]. Executável indisponível na cópia.
-- O smoke exige viewport de exatamente 375 px. A entrega dessa largura pelo navegador do executor precisa ser conferida. `app/core/tests/smoke_feriado_chromium.js:28,341`
-
-LEI-AKITA: origem=app/core/views_contas_setores.py:141, testemunha=app/colaboradores/mixins.py::tem_acao, RED=U1 a U9, quem-mais-le=só esta tela, juizes novos=0, padrao=Single Source of Truth.
-
-## 28/12 16:31 · sessao a9a2fef2c3c2 · PILHA-DA-BATIDA-RECALCULO-INLINE · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 5 | proximo: gravar a conferencia e abrir a volta curta | onde: CLAUDE.md:31 [nao verificado]
-
-DIVERGENCIA: nenhuma identificada. A separação do pouso do placar atende à L-105 (app/docs/LEIS.md:133).
-
-OBSERVACAO 1. Uma volta, dois pontos, teto de 30 linhas de produto, releitura restrita e parada se algum deles continuar bloqueado respeitam o aval (x_1_aval.txt:1; x_2_a_pergunta.txt:1). O teto de teste é definição técnica (.claude/skills/paradas-e-avais/SKILL.md:43).
-OBSERVACAO 2. A regra sobre achados novos foi expressamente autorizada (x_1_aval.txt:1).
-OBSERVACAO 3. A prova, a volta intermediária, a suíte certificada e a leitura final preservam o rito. Cabe também executar o verificador de import tardio antes de reservar a VM (CLAUDE.md:150-179; app/docs/CORTES.md:2385-2387).
-OBSERVACAO 4. Os dois passos do produto já estão previstos no BACKLOG. O instrumento terá pouso próprio e primeiro efeito medido (app/docs/BACKLOG.md:826; .claude/skills/raias-e-pouso/SKILL.md:46-49,67-72).
-OBSERVACAO 5. P2 e P3 respeitam a autoridade existente de competência entregue e a retirada de código órfão (app/folha/export.py:670; app/docs/LEIS.md:127,139).
-
-NAO VERIFICADO: registro do aval das 16:26, pergunta das 16:16, base 26abb8c2d e código correspondente. A cópia disponível é anterior e não contém `referencias_ausentes` nem `conta_pendente.py` [nao verificado].
-NAO VERIFICADO: números de produção, resultado das provas e preservação efetiva do estado da porta. A conferência é do plano, antes da construção [nao verificado].
-
-_8045 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8055 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
