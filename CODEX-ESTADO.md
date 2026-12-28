@@ -1,7 +1,79 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 15:45** · publicado em **28/12/2026 15:45** (UTC-3)
+> Ultima resposta processada: **28/12/2026 15:50** · publicado em **28/12/2026 15:51** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 15:50 · sessao e54933d91127 · TXT-RESCISAO-DOMINIO · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 6 | proximo: decisao do LACO antes do construtor | onde: app/docs/CORTES.md:1734
+
+**DIVERGENCIA:** nenhuma. O plano respeita o escopo literal do aval. (x_1_aval.txt:1; app/docs/LEIS.md:62)
+
+**OBSERVACAO 1:** correspondência correta dos casos autorizados com os bloqueios 1, 3 e 5. Os bloqueios 4 e 2 ficam na lista. (x_2_a_pergunta.txt:1; x_3_a_releitura.md:5-28)
+**OBSERVACAO 2:** escalada ao opus suspensa até 30/12 às 18h. A dispensa da pergunta de impacto para esta obra consta do corte anterior. (app/docs/CORTES.md:1734,2251)
+**OBSERVACAO 3:** a prova anterior ao verificador deve passar pela `volta_intermediaria.sh`. O desenho deve declarar padrão e censo dos sítios tocados. (CLAUDE.md:150-154,177; app/docs/LEIS.md:146)
+**OBSERVACAO 4:** defeitos plantados uma vez na cadeia final. Import tardio após o commit. Bateria de host já incluída na volta de pouso. (app/docs/CORTES.md:921,2385; bin/volta_intermediaria.sh:75-79)
+**OBSERVACAO 5:** ordem, última volta e condição de subida respeitam o aval. Lei e `!` continuam sendo travas. (x_1_aval.txt:1)
+**OBSERVACAO 6:** reconciliar os 173 desligados da primeira sonda com os 172 da segunda. Houve 134 montagens, 54 com recusa, 80 sem recusa e 38 erros. (x_4_as_medidas.txt:5,13-14)
+
+**NAO VERIFICADO:** registro do aval das 15:40 e da pergunta das 15:33 nos documentos da cópia.
+**NAO VERIFICADO:** código do commit 38ae84360, suas duas migrations e reprodução independente dos cinco bloqueios.
+**NAO VERIFICADO:** incidência específica dos casos (2) e (3) em produção pela sonda fornecida.
+
+## 28/12 15:49 · sessao 7620022ea318 · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 5 | proximo: construtor em copia nova | onde: app/docs/CORTES.md:927
+
+DIVERGENCIA: nenhuma comprovada. A opção (a) autoriza separar a entrada antecipada e guardar o restante, inclusive o caso de origem. app/docs/RELATO.md:3; x_1_aval.txt:1.
+
+OBSERVACAO 1: A regra única deve aproveitar o mesmo predicado da saída, incluindo a opção e a flag do motor. Testar somente se cruza a meia-noite seria insuficiente para excluir Partido, Plantão e Intermitente. app/ponto/motor_calculo_v2.py:2016-2027.
+
+OBSERVACAO 2: A base da HE hoje guarda apenas o limite da saída. A entrada antecipada exige preservar também o limite inicial, publicado pelo motor e consumido pelos dois leitores. app/ponto/motor_calculo_v2.py:2058; app/ponto/calculador/periodo.py:778; app/ponto/calculador/alimentacao.py:178.
+
+OBSERVACAO 3: A pontualidade já usa trabalhado mais minutos fora da janela. A prova deve garantir que a entrada antecipada não seja contada duas vezes. app/ponto/motor_calculo_v2.py:1400.
+
+OBSERVACAO 4: Acrescentar à prova zero dias mudados no Partido que cruza. Os 30 dias novos complementam os casos já respondidos pela lei. app/docs/CORTES.md:927; app/docs/LEIS.md:138.
+
+OBSERVACAO 5: Manter o AVISO no RELATO, o PROXIMO e o BACKLOG em dia. O pouso continua sujeito ao rito de mão única e ao aval posterior ao TXT. app/docs/CORTES.md:3082; CLAUDE.md:175-177.
+
+NAO VERIFICADO: registro do aval DIA-PARTE-UM-2812-1541 na cópia, conteúdo das refs, resultados do futuro candidato e cumprimento dos critérios de fechamento. [nao verificado]
+
+## 28/12 15:48 · sessao b841f2798a22 · ESCOPO-POR-BASE · verificador · origem=Code
+
+RESUMO: vermelho | divergencias 1 | observacoes 4 | proximo: separar a chave do c25 | onde: .claude/skills/raias-e-pouso/SKILL.md:45
+
+**DIVERGENCIA 1** — O aval diz “no próximo comboio” (anexo x_1_aval.txt:1), mas a regra determina “conflito de merge = fora do comboio”. O conflito de import também está sujeito a essa regra. Correção mínima: pousar a chave separadamente, sobre a árvore atualizada e certificada. (.claude/skills/raias-e-pouso/SKILL.md:41-45; app/docs/CORTES.md:3120)
+
+**OBSERVACAO 1** — Os dois achados estão expressamente liberados para a lista da obra. A dispensa vale para esses dois casos. (anexo x_1_aval.txt:1; app/docs/RELATO.md:4)
+
+**OBSERVACAO 2** — Subir o import ao topo está autorizado. (app/docs/CORTES.md:2387)
+
+**OBSERVACAO 3** — Exigir suíte verde certificada, APROVA-DIFF, conferência da árvore e merge `--no-ff --no-commit` seguido de deploy no mesmo ato. (app/docs/CORTES.md:2894; .claude/skills/raias-e-pouso/SKILL.md:41-48)
+
+**OBSERVACAO 4** — Miolo em cópia, chave sem migration e virada condicionada à entrega da 12/2026 e ao sim expresso conferem. (app/docs/CORTES.md:2886-2897,3146)
+
+**NAO VERIFICADO** — Identidade do commit, diff da junção, execução das provas, dados de produção e registro do novo aval. A cópia contém o PAREI anterior e código anterior à volta. (app/docs/RELATO.md:4; app/core/credenciais.py:207-224; app/core/views.py:1255-1260)
+
+## 28/12 15:47 · sessao 106a3d78d31d · TXT-RESCISAO-DOMINIO · verificador · origem=Code
+
+RESUMO: vermelho | divergencias 1 | observacoes 6 | proximo: corrigir item 0 e reconferir | onde: app/docs/CORTES.md:1734
+
+**DIVERGENCIA**
+
+1. Item 0 manda abrir opus antes do construtor. O aval x_1:1 não libera essa leitura. A regra das três voltas está suspensa até 30/12 às 18h: “a obra vai a decisao do LACO no Codex e o opus olha so na leitura final”. Correção mínima: substituir o opus antecipado pelo LACO no Codex. app/docs/CORTES.md:1722,1734.
+
+**OBSERVACAO**
+
+1. Os três casos, as duas entradas no BACKLOG, a ordem da fila e o limite dos novos achados respeitam o aval. x_1_aval.txt:1; x_3_a_releitura.md:5-28.
+2. A recusa sem recalcular respeita a L-095. app/docs/LEIS.md:115.
+3. RED primeiro, recorte pela volta_intermediaria e mutantes uma vez na cadeia final, preservada a lista completa. CLAUDE.md:23-24,150-154; app/docs/CORTES.md:921.
+4. O import tardio após o commit está correto. app/docs/CORTES.md:2385-2387.
+5. A volta_intermediaria com motivo de pouso já executa a bateria de host. Basta uma bateria, seguida da leitura final completa e do APROVA-DIFF. bin/volta_intermediaria.sh:75-80; app/docs/CORTES.md:907; .claude/skills/codex-e-agentes/SKILL.md:29-34.
+6. O anexo conta 173 desligados, mas registra 134 montagens e 38 erros, totalizando 172. Conferir essa diferença antes do pouso. x_4_as_medidas.txt:4,12-16. [nao verificado]
+
+**NAO VERIFICADO**
+
+- Registro do aval das 15h40 nos documentos da cópia, conteúdo do commit 38ae84360 e incidência produtiva dos três defeitos [nao verificado].
 
 ## 28/12 15:45 · sessao 97d0bd79e702 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
 
@@ -634,165 +706,4 @@ Os dois casos de cadastro estão incluídos nos três sem resposta do resumo.
 
 No dia 20, se a correção do agrupamento e do desconto de pausa também determinar o veredito, somente B está integralmente certa. O total de trabalho é idêntico nas duas contas.
 
-## 28/12 14:21 · sessao 86cb9e76bbea · - · - · origem=Ronald (tmux)
-
-| Dia | Certa | Trab | Paga | Fundamentação |
-|---|---|---:|---:|---|
-| 8 | cadastro | null | null | Cadastro de 720 minutos incompatível com marcos 07–15 e pausa de 60. LEIS:118,124. |
-| 9 | B | 668,2 | 0 | Entrada e saída reais, 60 minutos pré-assinalados. LEIS:79,82,117; CORTES:916. |
-| 10 | B | 423,9 | 0 | Entrada e saída reais, pausa sem par descontada. LEIS:79,82,117; CORTES:916. |
-| 11 | B, condicional | 430,4 | 0 | Pausa de 55,6 minutos, supressão tolerada, última E como saída posicional. LEIS:80,121,158. |
-| 12 | cadastro | null | null | Vínculos potencialmente sobrepostos e marcações retratadas excluídas. LEIS:71–76. |
-| 13 | A, condicional | 421,4 | 0 | Pausa de 59,8 minutos, supressão tolerada, última E como saída posicional. LEIS:80,121,158. |
-| 14 | B | 659,2 | 0 | Entrada e saída reais, pausa sem par descontada. LEIS:79,82,117; CORTES:916. |
-
-Nos dias 11 e 13, a conclusão depende de reconhecer como pausa fechada as duas marcações intermediárias, mesmo fora do raio de 90 minutos. A L-115 rege a saída uma vez reconhecida a pausa, e CORTES:2228 registra perguntas em aberto sobre o trabalhado com pausa parcial. Portanto, a leitura estrita admite “sem resposta” para esses dois dias.
-
-## 28/12 14:21 · sessao 2145ddd721d8 · - · - · origem=Ronald (tmux)
-
-| Dia | Certa | Trabalhado | Pausa paga | Fundamentação |
-|---|---|---:|---:|---|
-| 1 | B | 409,6 | 0 | 23:07:19–06:56:53, descontados 60 minutos. |
-| 2 | B | 669,0 | 0 | 18:55:35–07:04:33, descontados 60 minutos. |
-| 3 | A | 422,7 | 0 | 23:03:26–07:06:05, descontados 60 minutos. |
-| 4 | A | 665,9 | 0 | 18:57:28–07:03:21, descontados 60 minutos. |
-| 5 | nenhuma | 1381,4 | 0 | 06:01:29–06:02:52 do dia seguinte, descontados 60 minutos. A última marca encerra a jornada. |
-| 6 | A | 423,4 | 0 | 23:46:45–07:50:10, descontados 60 minutos. |
-| 7 | B | 0 | 0 | As jornadas efetivas começam nos dias 20 e 22. Nenhuma pertence ao dia 21. |
-
-As pontas reais contam conforme L-097 e ENTRADA-IGUAL-SAIDA-V2 (app/docs/LEIS.md:117; app/docs/CORTES.md:916). A pausa incompleta, com cadastro não indenizável, é preassinalada e demanda pergunta (app/docs/LEIS.md:79–82).
-
-O dia 5 admite jornada longa inferior ao limite de 26 horas. Previsto mais quatro horas vira aviso. A separação exige vão de 11 horas (app/docs/CORTES.md:908,911).
-
-O dia 7 segue a atribuição ao início da jornada, incluindo as marcas após meia-noite (app/docs/LEIS.md:119).
-
-## 28/12 14:20 · sessao 461663844364 · PILHA-DA-BATIDA-RECALCULO-INLINE · construtor · origem=Code
-
-RESUMO: achado | produto 82, teste 286 | proximo: Code conferir os RED e devolver a Ronald os leitores fora da lista | onde: app/templates/chamados/painel_gestao.html:117
-
-## Entrega por item
-
-1. **Espelho:** os dois alertas separados recebem a marca da conta. `app/templates/ponto/espelho.html:88,93`.
-2. **Auditoria:** HTML e PDF exibem todas as evidências da pendente. A limpa conserva o limite de 12 e o aviso de excedentes. `app/templates/relatorios/furos.html:46`, `app/relatorios/furos_pdf.py:76`.
-3. **Gestão de HE:** os filtros operacionais excluem pessoas sem dias. O botão coletivo e sua confirmação contam as pessoas com dias sem decisão. `app/ponto/services/gestao_he.py:378,413`, `app/templates/ponto/gestao_he.html:85,349`.
-4. **Central de HE — parcial:** o campo `n_conta_chegando` alimenta a gaveta e o atalho de Relatórios, preservando `pendentes`. A pílula principal está fora da lista autorizada. `app/ponto/services/gestao_he.py:534,557`, `app/templates/chamados/partials/_he_da_central.html:3`, `app/templates/relatorios/index.html:129`.
-5. **Ranking:** composição corrigida, classificação pendente retirada e filtro compartilhado pelo HTML e PDF. `app/relatorios/views.py:1761,1801,1826`.
-6. **Pendências do espelho:** inclusão da pendente sem fotografia ou furo, com quantidade vazia. `app/relatorios/views_pend.py:101`.
-7. **Transação:** trava dentro de `transaction.atomic(savepoint=False)`. Varredor executado com **VIOLACAO=0**, 72 de 72 travas sob transação. `app/chamados/reconciliador.py:1849`, `bin/atomicidade_da_porta.py:97`.
-8. **CSV:** escrita em buffer e um único `write`. `app/folha/views.py:884,913`.
-9. **Botão fixo:** igualdade byte a byte de `index.html` com a versão de `6855bafea` conferida. Teste agora verifica a recusa do POST. `app/templates/folha/index.html:87`, `app/folha/tests/test_txt_conta_pendente.py:122`.
-10. **Cenários:** IDs e resposta financeira acrescentados aos dublês, preservando as conferências existentes. `app/folha/tests/test_fechamento_para_folha.py:140,173`, `app/folha/tests/test_volta_do_fechamento.py:187`, `app/folha/tests/test_raiox_dias_deriva.py:68`.
-
-## RED-CERTO
-
-Defeitos propostos para o Code plantar. Execução dos testes e dos mutantes [nao verificado]. [nao verificado]
-
-| RED | Trecho curado → defeito literal | Porta da prova |
-|---|---|---|
-| R1 | `{% if resumo_mes.conta_chegando %} {{ resumo_mes.marca_conta }}{% endif %}` → remover de qualquer um dos dois alertas. | `app/ponto/tests/test_espelho_conta_pendente.py:85`, `app/api/tests/test_conta_pendente_webview.py:11` |
-| R2 | `fur = card['furos'] if card.get('conta_chegando') else card['furos'][:12]` → `fur = card['furos'][:12]`. No HTML, restaurar o `slice:':12'` incondicional. | `app/relatorios/tests/test_furos_pdf_vocabulario.py:201` |
-| R3 | `if (estado in ESTADOS or dono in DONOS) and not linha['dias']:` → recolocar `if not linha['dias']:` dentro de `if len(linha['dias']) != _n_antes:`. | `app/ponto/tests/test_tela_gestao_he_filtros.py:339` |
-| R4 | `totais.colabs_sem_decisao` → `totais.colabs` no botão e na confirmação. | `app/ponto/tests/test_tela_gestao_he_filtros.py:361` |
-| R5 | `pessoas_esperando.update(cid for cid, _, _ in contas)` → `pessoas_esperando.update(cid for cid, m, a in contas if itens_empresa[(m, a)]['pendentes'] is not None)`. | `app/chamados/tests/test_atalho_he_na_central.py:361` |
-| R6 | Remover `classe='conta_chegando'` de `l.update(...)`, deixando a pessoa na classe apurada. | `app/relatorios/tests/test_relatorios_conta_pendente.py:77` |
-| R7 | `and (l['chave'], fim.month, fim.year) in contas` → acrescentar `and l['fur']`. | `app/relatorios/tests/test_pendencias.py:73` |
-| R8 | Remover `'n_conta_chegando': 0` do retorno vazio de `enriquecer`. | `app/ponto/tests/test_tela_gestao_he.py:118`, `app/ponto/tests/test_tela_gestao_he_filtros.py:324` |
-| R9 | `w = _csv.writer(buffer, delimiter=';')` → `w = _csv.writer(resp, delimiter=';')`, retirando o `resp.write(buffer.getvalue())`. | `app/folha/tests/test_previa_csv_uma_marca.py:14` |
-| R10 | Retirar novamente `<form method="post" action="{% url 'folha:gerar_txt' %}">`, seu fechamento e botão. | `app/folha/tests/test_volta_do_fechamento.py:125`, `app/folha/tests/test_fechamento_para_folha.py:134` |
-
-**S1:** o defeito é retirar o `with transaction.atomic(savepoint=False):` que envolve a trava. A versão entregue passou pelo varredor permitido. `app/chamados/reconciliador.py:1849`.
-
-## Testes existentes ajustados [nao verificado]
-
-- Webview: cenário com intrajornada e turno aberto, elevando a contagem esperada de cinco para sete marcas e preservando as conferências do JSON. `app/api/tests/test_conta_pendente_webview.py:11`.
-- Ranking: ampliação da prova da composição, do filtro e da classificação pendente. `app/relatorios/tests/test_relatorios_conta_pendente.py:77`.
-- Central: cenário sem banco responde à pergunta financeira. Teto anterior acrescido das três consultas financeiras em lote por empresa sem obrigação. `app/chamados/tests/test_atalho_he_na_central.py:167,501`.
-- Folha: alteração da conferência do botão fixo para a recusa do POST, conforme item 9. Dublês dos três arquivos do item 10 completados. `app/folha/tests/test_txt_conta_pendente.py:122`, `app/folha/tests/test_raiox_dias_deriva.py:68`, `app/folha/tests/test_fechamento_para_folha.py:140`, `app/folha/tests/test_volta_do_fechamento.py:187`.
-- Os dois testes preexistentes do CSV permanecem intactos. `app/folha/tests/test_retrato_conta_pendente.py:149,192`.
-
-## Consultas adicionais
-
-Contagem prevista por leitura do código, para uma empresa. Medição pela suíte [nao verificado]. [nao verificado]
-
-| Caminho | 1 pessoa | 300 pessoas | Onde |
-|---|---:|---:|---|
-| Central, sem obrigação | +3 | +3 | `app/ponto/services/gestao_he.py:533`, `app/ponto/services/conta_pendente.py:33` |
-| Central, pedidos materializados | +4 | +4 | `app/ponto/services/conta_pendente.py:33,42` |
-| Pendências do espelho | +0 a +1 | +0 a +1 | `app/relatorios/pendencias.py:106`, `app/relatorios/views_pend.py:107` |
-| Demais alterações | +0 | +0 | `app/ponto/services/gestao_he.py:378,413`, `app/relatorios/views.py:1801`, `app/folha/views.py:884` |
-
-O cenário de custo para uma e 300 pessoas foi incorporado ao RED R5. `app/chamados/tests/test_atalho_he_na_central.py:391`. Custo das obrigações excepcionais [nao verificado].
-
-## Lugares da mesma classe fora da lista
-
-- **Pílula principal da Central:** recebe `he_central`, mas imprime exclusivamente o contador antigo. Falta consumir o novo campo. `app/templates/chamados/painel_gestao.html:117-121`.
-- **Gaveta da Resolver:** `enriquecer` fornece a marca, mas o transporte do calendário conserva semanas e dias e descarta a marca da pessoa. O caso de HE continua exibindo os minutos da fotografia. `app/chamados/services/resolver_he.py:33-35,68-80`, `app/templates/chamados/partials/_resolver_pessoa.html:22`. Manifestação em produção [nao verificado].
-
-Ambos estão fora da lista autorizada. Constituem o achado desta entrega.
-
-## Conferência final
-
-- Teto respeitado: 82/190 linhas de produto e 286/290 de teste. [nao verificado]
-- Sintaxe Python conferida por AST, igualdade de `index.html` conferida e varredor com `VIOLACAO=0`. `app/templates/folha/index.html:87`, `bin/atomicidade_da_porta.py:97`.
-- HEAD permanece em `7606791506f74880c046d65660d30ab3e7650753`. Diff entregue sem commit.
-- Suíte, execução dos RED, mutantes, igualdade dos TXT em execução e comportamento em produção [nao verificado]. [nao verificado]
-
-A certificação permanece com o Code e o verificador.
-
-## 28/12 14:16 · sessao 9d0b936cedb8 · ESCOPO-POR-BASE · leitura · origem=Code
-
-RESUMO: E | mesma classe: B1 sim, B2 nao | regressao da volta: 1 | ja no ar hoje: 1 | perguntas de lei: 0 | onde: app/core/views.py:1259
-
-### 1. Mesma classe?
-
-- **B1 — Sim.** x_2: “S promove T depois da conferência da senha atual e antes da gravação.” x_3: “A primeira requisição prossegue e grava a flag como falsa.” Nos dois casos, um pedido iniciado antes da promoção altera credenciais depois dela. (`x_2_leitura_anterior.md:5`, `x_3_releitura_de_agora.md:5`)
-- **B2 — Não.** x_2: “O bridge autentica com a conta já promovida.” x_3: “recebe `User.DoesNotExist` sem tratamento.” São, respectivamente, passagem indevida de privilégio e falha durante exclusão. (`x_2_leitura_anterior.md:7`, `x_3_releitura_de_agora.md:8`)
-
-### 2. Comparação com o ar
-
-| Achado | Ar (`db3409176`) | Volta (`7de94606`) |
-|---|---|---|
-| B1 | **Não existe pela promoção.** A promoção conserva a senha anterior. (`app/core/views_usuarios.py:82-89`) | Grava a provisória e marca a troca obrigatória. A requisição anterior apaga essa marca. (`app/core/credenciais.py:119-125,262-272`, `app/core/views.py:300-309`) |
-| B2 | **Igual quanto ao erro 500.** A janela fica depois de marcar o link como usado. (`app/core/views.py:1255-1260`) | A janela passa a existir antes de marcar o link como usado. (`app/core/views.py:1255-1266`) |
-
-**B1, passo a passo**
-
-- Ar: troca a senha, promoção altera o nível, troca termina limpando a marca. A promoção nunca gravou provisória. Existe uma falha equivalente quando uma redefinição de senha ocorre nesse intervalo. (`app/core/credenciais.py:67-81,222-230`, `app/core/views_usuarios.py:82-83`, `app/core/views.py:300-307`)
-- Volta: a senha é gravada sob trava, a trava termina, ocorre a promoção com provisória, a requisição antiga limpa a marca. As três portas conservam essa janela. (`app/core/credenciais.py:293-318`, `app/core/views.py:300-309`, `app/api/views.py:2917-2925`, `app/api/views_core.py:1239-1247`)
-
-**B2, passo a passo**
-
-- Ar: se a exclusão antecede a marcação, nenhuma linha é encontrada e o link é recusado. Se ocorrer depois da marcação, desaparece também o token. A consulta seguinte pode lançar `TokenAcessoWeb.DoesNotExist` ou, na leitura do usuário, `User.DoesNotExist`. Ambas ficam sem tratamento. (`app/core/views.py:1255-1260`, `app/core/models.py:394-396`)
-- Volta: encontra o token, o Admin exclui a conta e seus tokens, a tentativa de travar o usuário desaparecido lança a exceção. A sequência anterior à marcação regrediu. (`app/core/views.py:1255-1266`, `app/core/admin.py:176-182`, `app/core/credenciais.py:57-62`)
-
-### 3. Impacto
-
-| | Frequência e produtor | Janela necessária |
-|---|---|---|
-| B1 | Uma promoção em 180 dias. Uma conta da equipe ligada a colaborador, nenhuma superusuária ligada. O titular inicia a troca e um superusuário promove. (`x_4_producao_hoje.txt:11-15`, `app/core/views_usuarios.py:84-105`) | Entre o retorno do escritor e a limpeza da marca. Duração [nao verificado]. (`app/core/views.py:300-309`) |
-| B2 | Zero exclusões de contas pelo Admin no levantamento. Nenhuma conta comum tem `delete_user`. O aplicativo abre o link enquanto um superusuário exclui a conta. (`x_4_producao_hoje.txt:5,16`, `app/core/admin.py:131-135,176-182`) | Entre encontrar o token e travar a conta. O link válido dura 120 segundos. Duração da janela [nao verificado]. (`app/core/views.py:1255-1266`, `app/core/models.py:391`) |
-
-Colaboradores efetivamente atingidos, frequência das coincidências e minutos por competência [nao verificado]. Os caminhos examinados gravam credenciais e tokens. (`app/core/credenciais.py:308-315`, `app/core/views.py:1263-1266`)
-
-### 4. Classificação pelo PRINCÍPIO
-
-- **B1 — Bloqueia.** O item obrigatório protege também os dados da conta promovida. A requisição antiga altera sua marca de segurança. O defeito já era alcançável em x_2, portanto antecede a última volta. Aplica-se “a entrega obrigatoria ou o PRONTO da fatia nao cumpridos”. (`app/docs/CORTES.md:2871`, `CLAUDE.md:167-168`, x_2 `app/core/views.py:299-305`)
-- **B2 — Bloqueia.** Aplica-se “a regressao criada pela volta”. A exclusão antes da marcação recebia recusa em x_2 e agora pode produzir 500. (`CLAUDE.md:167`, x_2 `app/core/views.py:1253-1258`, x_3 `app/core/views.py:1255-1266`)
-
-Os dois laudos indicam sequências pelas portas de produção, mas os novos REDs ainda são propostos. Reprodução executada [nao verificado]. A lei exige reprodução pela porta de produção ou dado real e determina **“Duvida bloqueia”**. Nenhum dos dois está liberado como saldo de ESTRUTURA. (`CLAUDE.md:169-174`)
-
-### 5. Decisão — E, parar com a cópia guardada
-
-- **S:** vedada pelos bloqueios. O limite de impacto respeita os portões vigentes. (`CLAUDE.md:166-174,250-253`)
-- **R:** o diff bruto entre x_2 e x_3 soma 96 linhas de produto acrescentadas, seis acima das 90 autorizadas. Retirar a última proteção economizaria sete em `app/core/credenciais.py:57-67` e cinco em `app/colaboradores/services/estrutura.py:399-403`, deixando seis disponíveis, mas retiraria a proteção comprovada pelo teste de transação. (`app/core/tests/test_chave_contas.py:982-990`). Redução segura [nao verificado].
-- **E:** o teto de voltas terminou. A lei manda encerrar ou reduzir dentro do teto, sujeitos ao PRINCÍPIO. A decisão está respondida pela lei escrita. (`CLAUDE.md:231-236,277-283`, `x_5_a_parada_e_a_resposta.txt:1`)
-
-### 6. As duas opções
-
-**(a) Recomendada:** autorizar mais uma volta, limitada aos dois defeitos.  
-B1 pede cerca de 12–18 linhas novas, B2 cerca de 4. Estimativa [nao verificado].  
-O risco é mexer novamente na troca de senha e na entrada pelo aplicativo. (`app/core/credenciais.py:293-318`, `app/core/views.py:1255-1266`)  
-**(b)** Encerrar com a cópia guardada, sem gastar mais linhas.  
-As 16 contas comuns continuam com os poderes atuais. (`x_5_a_parada_e_a_resposta.txt:1`)
-
-_8005 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8009 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
