@@ -1,7 +1,254 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 00:49** · publicado em **28/12/2026 00:50** (UTC-3)
+> Ultima resposta processada: **28/12/2026 00:56** · publicado em **28/12/2026 00:55** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 00:56 · sessao fcaf88b809c0 · - · - · origem=Ronald (tmux)
+
+**Causa das duas quedas de custo:** produto do pedido 5. `_mais` consulta todos os chamados do colaborador (`app/chamados/services/resolver_caso.py:313`, `app/chamados/services/fio.py:861-867`) e paga um `.exists()` por chamado (`app/chamados/services/disputa_emissao.py:860`). A fixture tem categoria e subcategoria `x`, rejeitadas somente depois dessa consulta (`app/chamados/tests/test_resolver.py:69-82`, `app/chamados/services/disputa_emissao.py:873-886`).
+
+Correção mínima proposta, em `fio.py:862-867`:
+
+```diff
+-    from chamados.models import chamado_orfao_e_regularizavel
++    from django.db.models import Prefetch
++    from chamados.models import PerguntaDisputa, chamado_orfao_e_regularizavel
+-    return [ch for ch in ChamadoColaborador.objects.filter(colaborador=colaborador).order_by('pk')
++    campos = PerguntaDisputa.objects.only('chamado_destino_id', 'materializada_em')
++    chamados = (ChamadoColaborador.objects.filter(colaborador=colaborador).select_related('celula', 'colaborador')
++                .prefetch_related(Prefetch('perguntas_que_resolvem', queryset=campos, to_attr='_perguntas_do_lote'))
++                .order_by('pk'))
++    return [ch for ch in chamados
+             if chamado_orfao_e_regularizavel(ch) and not dia_na_lista_do_admin(colaborador, ch)]
+```
+
+Em `disputa_emissao.py:860`:
+
+```diff
+-    if chamado.perguntas_que_resolvem.filter(materializada_em__isnull=False).exists():
++    perguntas = getattr(chamado, '_perguntas_do_lote', None)
++    if (any(p.materializada_em is not None for p in perguntas) if perguntas is not None
++            else chamado.perguntas_que_resolvem.filter(materializada_em__isnull=False).exists()):
+```
+
+Produto 11 linhas novas/substitutas e 4 retiradas. Teste 0. O prefetch paga uma consulta por lote, preservando o juízo original e a guarda da lâmpada. Previsão 62/62, execução [nao verificado]. Permanecem os tetos de 75 e a leitura única (`test_resolver.py:688-713`, `test_resolver_decide.py:448-468`), o selo de vitalidade (`test_contract_leitores_vitalidade.py:68,347-367`) e os testes de lâmpada (`test_o261_fabrica_le_a_lampada.py:59-83`). [nao verificado]
+
+Os leitores do lote são a gaveta e as releituras antes/depois da trava (`resolver_caso.py:313`, `fio.py:994,998`). O fecho usa PKs (`disputa_emissao.py:1064-1093`). O executor consulta novos objetos (`acoes_disputa.py:249-252`), portanto mantém a leitura viva.
+
+Órfãos efetivamente elegíveis também podem consultar turno e célula (`disputa_emissao.py:806,1040`), com custo constante geral [nao verificado].
+
+## 28/12 00:55 · sessao 201ce4e86745 · - · - · origem=Ronald (tmux)
+
+- E08, quatro testes, regressão de registro do pedido 4. O escritor permanece em `processar_post_fio`, com 47 espaços na continuação da chamada, contra 39 no manifesto. Atualizar `original_atual` e `novo`, sem mudar `funcao`, `original` ou `linha_base`. A comparação literal e a mutação explicam a quebra, inclusive sob a base congelada. `app/chamados/services/fio.py:1274-1275`, `app/chamados/tests/e4b_c12_sitios.json:436-442`, `app/chamados/tests/e4b_c12_verificar.py:87-98,139-160`.
+- A cerca e trilha seguem presentes em vínculo, RBAC, releitura, coletor e evento estrito. `app/chamados/services/fio.py:1209,1222,1253-1275,1290`, `app/chamados/services/fecho_runtime.py:146-185`. Os leitores são fio/modal e Resolver. `app/chamados/views.py:785,1079`, `app/chamados/views_resolver.py:571,578`.
+- C6, pedido 4, dublês anteriores às novas dependências. Mover `from chamados.models import AvisoResolver` de `fio.py:1214` para dentro de `if origem:` em `fio.py:1230`; acrescentar dublês de `AtoDoPlantioMudou` e `lista_resolver_lavrada` ao preparo em `test_e4b_c6_memoria.py:162`. As provas de pauta e pushes permanecem em `test_e4b_c6_memoria.py:175-177`; aviso real e trilha em `test_resolver_conversa.py:166-219`. [nao verificado]
+- OS6, pedido 5, import de `FollowupChamado` dispensável na carga do módulo. Retirá-lo do import de `fio.py:234` e importá-lo no ramo de aplicação de declaração em `fio.py:1024`, onde tem uso exclusivo em `1029`. O teste histórico permanece integral em `test_os6_relogio_memoria.py:336-380`; a aplicação da nota segue cobrada em `test_resolver_mais_fio.py:164,199`. [nao verificado]
+
+Total proposto para estes seis testes, 4 linhas de produto e 5 de teste tocadas. O pedido 6 pode ter mexido nos três locais de `fio.py`. [nao verificado]
+
+## 28/12 00:55 · sessao 4e9401798128 · - · - · origem=Ronald (tmux)
+
+**M4 e M17 — preparo contraditório introduzido no pedido 5.** `furos()` executa o cartório com `--apply` antes da confirmação, e o cartório já chama a fábrica de perguntas. [test_resolver_mais_fio.py:44–61] [ponto/management/commands/processar_cartorio.py:69–71] [ponto/services/cartorio.py:1172–1191]
+
+- M4 espera aviso `ABRIR_PERGUNTA`, mas a pergunta existente é reutilizada. O sinal distingue nascimento (`created=True`) de alteração. [test_resolver_mais_fio.py:75–77] [models.py:3587–3590,3673–3675] [signals.py:429–438]
+- M17 tenta inserir outra pergunta para a mesma identidade. O helper usa `.create()` e a restrição de unicidade corretamente recusa a duplicata. [test_resolver_mais_fio.py:184–185] [test_resolver.py:76–81] [models.py:4442–4447]
+
+**Correção comum**, em `test_resolver_mais_fio.py:48–49`, mantendo todas as asserções:
+
+```diff
+-        gerar_celulas_periodo(min(dias), max(dias), hoje=timezone.localdate(), colaborador_id=self.ana.pk)
+-        call_command('processar_cartorio', '--empresa', str(self.sul.pk), '--apply', verbosity=0)
++        with patch('chamados.services.fabrica_da_celula.perguntar_pela_celula', return_value=[]):
++            gerar_celulas_periodo(min(dias), max(dias), hoje=timezone.localdate(), colaborador_id=self.ana.pk)
++            call_command('processar_cartorio', '--empresa', str(self.sul.pk), '--apply', verbosity=0)
+```
+
+Antes de `return chamados`, acrescentar:
+
+```python
+self.assertFalse(PerguntaDisputa.objects.filter(colaborador=self.ana, data_evento__in=dias).exists())
+```
+
+A fábrica volta ao funcionamento real antes do POST. Sua emissão automática e idempotência continuam cobradas em `test_fabrica_por_evento.py:34–43,60–74`. Outros leitores da fixture são M5, M6, M16 e M18. [test_resolver_mais_fio.py:79–99,164–177,199–213]
+
+**Tamanho:** zero linhas de produto, quatro linhas no trecho novo de teste, duas substituídas. Resultado de execução [nao verificado]. [nao verificado]
+
+## 28/12 00:52 · sessao 762abdabf137 · HAIKU-OPERADOR-PERGUNTA · leitura · origem=Code
+
+RESUMO: achado | blocos 6 | produto 3170 testes 5020 | perguntas ao Ronald 0 | proximo: fechar o contrato e aguardar a vez | onde: app/docs/BACKLOG.md:3090
+
+## 1. Contrato consolidado
+
+O desenho está aprovado. Os achados desta leitura são dependências do código guardado ausentes na main, o censo incompleto dos arquivos guardados e uma prova adicional registrada posteriormente. Nenhum exige nova decisão de Ronald. app/docs/CORTES.md:2892-2912; app/docs/BACKLOG.md:3090.
+
+- **RESPONDIDA por TRES-RESPOSTAS-2712-2125.** A medida aceita é 29/30, mediana 1,47 s, prazo 2,9 s. A terceira conferência verde encerra D1 e D2. app/docs/RELATO.md:14,26194; app/docs/CORTES.md:2977.
+- A construção espera F4, TXT, chave das Contas, F5 e Folha etapa 3. Miolo e tela das Contas seguem independentemente. app/docs/CORTES.md:2906,2944,2965.
+- A main registra ainda 50 perguntas reais do DP e da supervisão, sem nomes, que Ronald fornecerá para prova antes do pouso. Seus textos estão [nao verificado]. app/docs/BACKLOG.md:3090; app/docs/RELATO.md:26372.
+- A cópia recebida é um arquivo exportado, sem `.git`. HEAD, limpeza da árvore e conteúdo integral de `refs/guardado/haiku-operador-pergunta` estão [nao verificado].
+
+### As 15 observações incorporadas
+
+| Nº | Obrigação do contrato |
+|---|---|
+| 1 | Haiku interpreta intenção. Autoridades de domínio permanecem as existentes. CLAUDE.md:14-16,74-76. |
+| 2 | Preservar intake, proposta, lembrete e tratamento de `capacidade_ausente`. app/core/views_ia.py:129,292,347,912-950; mensageria/nucleo/views.py:149. |
+| 3 | Retirar os classificadores guardados. Recuperar seletivamente o restante. app/docs/CORTES.md:2896. |
+| 4 | Escolha com escritor único, código, referência e conferência no servidor. CLAUDE.md:26-28; app/docs/CORTES.md:2899. |
+| 5 | Abertura pelo pedido validado, declarando também o universo somado. app/docs/CORTES.md:2148,2900. |
+| 6 | Dia da resposta para todos os assuntos, auditoria de recusa uniforme. app/docs/CORTES.md:2268,2901. |
+| 7 | Chamada curta com modelo configurado e prazo aceito. mensageria/nucleo/ia.py:79-99; app/docs/RELATO.md:26194. |
+| 8 | Exame por entrada no contêiner, sem diário, nomes reais ou chave exposta. CLAUDE.md:158-159; app/docs/CORTES.md:2903. |
+| 9 | RED, mutantes, volta intermediária, verificador, inteira, host, Opus e árvore certificada. CLAUDE.md:150-153; .claude/skills/raias-e-pouso/SKILL.md:42-49. |
+| 10 | Quatro origens, três combinações inéditas, tipo médico cadastrado, raízes, períodos inteiros e tempos antes/depois. app/docs/CORTES.md:2145-2160,2265-2281. |
+| 11 | Dispensa específica da ENTRADA-DE-OBRA, impacto zero informado, duas voltas. CLAUDE.md:255-283; app/docs/CORTES.md:2143,2905. |
+| 12 | Escritores atuais, confirmação recebida, auditoria estrita e smoke das duas cascas. app/core/views_ia.py:894-907; .claude/skills/front-ui/SKILL.md:15-17. |
+| 13 | Diário com confirmação efetiva, idempotência e hora original. Dispensa apenas para mensageria antiga/inacessível. mensageria/nucleo/diario.py:128-147; app/docs/CORTES.md:2977. |
+| 14 | Compatibilidade nas duas ordens de deploy, com mensageria preparada primeiro. bin/deploy.sh:335-351; app/docs/CORTES.md:2156. |
+| 15 | F5 e Folha etapa 3 acrescentadas à vez. app/docs/CORTES.md:2944,2965. |
+
+### Arquivos em comum e precedência
+
+| Obra | Arquivos identificados ou previstos pelo corte |
+|---|---|
+| F4 | `app/chamados/views_resolver.py:251`, `app/chamados/services/resolver.py:64,128`, novo `resolver_lavrado.py`, cron e testes. app/docs/RELATO.md:26308-26311. |
+| TXT | `app/folha/export.py:54,1391`, `app/folha/views_rescisao.py:90`, `app/folha/services/rescisao.py:91`, `app/folha/urls.py:13-19`, `app/colaboradores/admin.py:27`, cadastro de empresa. app/docs/RELATO.md:26315,26336,26376. |
+| Chave | `app/core/views_usuarios.py:191,239,309,324,356`, `app/core/views_setores.py:16`, `app/core/views_quadro.py:13`, `app/core/credenciais.py:126`, `app/colaboradores/views.py:1727`, administração Django e respectivos templates/testes. app/docs/CORTES.md:2875. |
+
+O conjunto exato dos diffs futuros das três obras está [nao verificado]. Particular atenção a `core/urls.py`, administração de contas e leitores de permissão. Repetir o censo sobre o HEAD de abertura. app/core/urls.py:18,82-101.
+
+Também conferir `eval/golden.py` com CONTADOR-ELEGIVEIS-DA-11 e `app/relatorios/views.py` com O30-F3-CONSTRUIR. São os dois cruzamentos já identificados anteriormente. app/docs/RELATO.md:24817.
+
+## 2. O que fica e o que sai do guardado
+
+As referências desta tabela marcadas **G** são posições da tentativa guardada, demonstradas pelo anexo x_a1 ou pelo laudo x_7. Os demais apontamentos são da cópia atual.
+
+| Arquivo | Funções e decisão |
+|---|---|
+| `app/core/busca.py` | **Ficam** `parecidos` e `qs_colaborador` com universo `visiveis` opcional. Busca geral conserva o comportamento atual. Catálogo aceita nome ou CPF, veta matrícula/ref digitada. app/core/busca.py:93-149; G:116-157. |
+| `app/core/ia_acoes.py` | **Fica** `ACOES_CATALOGO`, seis entradas correspondentes aos quatro direitos. Preservar `pode_usar_a_ia` atual. app/core/ia_acoes.py:69-71; G:50-62. |
+| `app/core/ia_catalogo.py` | **Ficam** `resolver_periodo`, `_periodo_json`, `_periodos_json`, `_situacao`, `_texto_valor`, `_valor_da_tabela`, `_projetar`, `_pessoa`, `_quem`, `_quando`. G:45-179. |
+| Mesmo arquivo | **Ficam** `_projetar_ausencia`, `_ler_ausencias`, `_ler_ferias`, `_nome_escala`, `_ler_escalas`, `_ler_cadastro`. G:180-484. |
+| Mesmo arquivo | **Ficam** `_conselho_escala`, `_colegas_por_dia`, `_conselho_ferias`, `_tipos_de_ausencia`, `CATALOGO`, `descritor`. G:485-780. |
+| Mesmo arquivo | **Ficam** `marca_da_consulta`, `_tabela_saldos`, `texto_da_consulta`, `formatos_da_consulta`, `tabelas_da_consulta`. Acrescentar abertura pelo pedido validado. G:781-824; app/docs/CORTES.md:2900. |
+| Mesmo arquivo | **Ficam, corrigidos**, `_recusa`, `_lista_de_textos`, `_validar`, `_auditar`, `_reconhecidos`, `_recorte_auditavel`, `recusar`, `_recusar_pedido_invalido`, `_pedido_canonico`, `faltam_acoes`, `_buscar_pessoas`, `consultar`. Separar validação de execução, corrigir B04, identidade e `dia_leitura`. G:825-1141. |
+| `app/core/intake.py` | **Fica** extração compartilhada `defaults_ferias`. **Saem** `_FLEXOES_COM_ANEXO`, `pede_relatorio` e sua chamada em `intencao_da_frase`. app/core/intake.py:191-210; app/core/views_ia.py:502-532; G:193-249. |
+| `app/core/views_ia.py` | **Ficam, adaptados**, envelopes de catálogo, guarda dos parâmetros do arquivo, pedido anterior e referência resolvida. **Sai** `_escolher_pessoa_catalogo` nominal. Guardas de sim e intake provêm da main. G:906-1140; app/core/views_ia.py:881-950. |
+| `app/templates/core/_copiloto.html` | **Saem** armazenamento, retirada por índice e remendos B02 do guardado. Usa-se o painel atual com botões de escolha e arquivo. G:142-164,228-252; main:130-251. |
+| `app/relatorios/views.py` e `app/core/urls.py` | Recuperar porta de arquivo autorizada e apresentação compartilhada. G:1551-1573; main app/relatorios/views.py:1431,1539-1561; app/core/urls.py:18. Implementação integral guardada [nao verificado]. |
+| `app/core/censo_pergunta2.py` | Aplicar troca singular/plural somente se a refatoração do leitor oficial for recuperada. app/core/censo_pergunta2.py:52. |
+| `mensageria/nucleo/catalogo.py` | **Saem** `e_do_catalogo`, todas as listas de destino, extração de nome da frase, `diz_os_assuntos`, `continua_o_pedido`. Recuperar apenas transporte/interpretação estruturada aproveitável. G:22-272; app/docs/CORTES.md:2896. |
+| `mensageria/nucleo/views.py`, `copiloto.py` | Aproveitar integração com diário e contrato do pedido. A porta curta será separada. app/mensageria/nucleo/views.py [nao verificado]; mensageria/nucleo/views.py:122-149; mensageria/nucleo/copiloto.py:624-640. |
+| `eval/` | Aproveitar quatro pedidos esperados e validação determinística de período. A prova agora mede destino e descritor. Cura do exame noturno permanece em obra própria. G:eval/juiz.py:252-318; app/docs/BACKLOG.md:1422. |
+| Testes guardados | `test_ia_catalogo.py` (1524 linhas), `test_ia_catalogo_arquivo.py` (626), `test_ia_catalogo_chat.py` (935 no cabeçalho do patch). Preservar provas de domínio; substituir as de roteamento lexical, escolha nominal e histórico armazenado. G:x_a1; os últimos trechos estão [nao verificado]. | [nao verificado]
+
+**Achado de integração.** O catálogo guardado importa `situacoes_de_ferias`, `avisos_de_agendamentos` e `celulas_do_periodo(..., campos=...)`. A main tem os leitores singulares e a assinatura sem `campos`. Também possui CSV inline e `_pdf_colaboradores`, enquanto o guardado usa geradores genéricos. app/ferias/situacao.py:138,309; app/escala/alimentacao.py:54; app/relatorios/views.py:1431,1539-1561.
+
+Recuperar a implementação guardada desses auxiliares, se identificada, ou adaptar pelos leitores existentes, com provas de equivalência e carga. A implementação integral desses auxiliares está [nao verificado].
+
+**Mudança do painel:** o copiloto atual apaga armazenamento legado, vive na página, limpa no encerramento e exige `respondeu=1` para confirmar. Preservar os comportamentos dos testes R1–R10. app/templates/core/_copiloto.html:130-200; app/core/views_ia.py:894-907; app/core/tests/test_copiloto_nao_guarda.py:103-283.
+
+## 3. Entrada e transições
+
+Porta atual: POST `core:ia_perguntar`, autenticação, `pode_usar_a_ia`, proposta, intake, mensageria e envelope de resposta. app/core/urls.py:18; app/core/views_ia.py:879-950.
+
+A seguinte é a tabela contratada para a construção. Os testes são pedidos futuros [nao verificado]. [nao verificado]
+
+| Estado/entrada | Destino e resposta esperada | Teste | [nao verificado]
+|---|---|---|
+| Sem autorização | Recusa antes de qualquer serviço. | T01, POST sem gate. views_ia.py:885. |
+| Sim, proposta viva, resposta recebida | Escritor atual executa uma vez. | T02, sim repetido. views_ia.py:894-907. |
+| Sim sem recebimento | Recusa; zero escrita. | T03, omitir `respondeu`. views_ia.py:897-899. |
+| Cancelar ação | Cancela pela porta atual. | T04. views_ia.py:919-924. |
+| Botão válido | Consulta pela referência oferecida. | T05, Haiku não chamado. CORTES.md:2899. |
+| Número sozinho com escolha aberta | Resolve a lista, se foi a última pergunta. | T06, escolha posterior à ação. CORTES.md:2899. |
+| Número, CPF ou data sozinho com ação aberta | Completa intake se a ação pediu por último. | T07. views_ia.py:347-384. |
+| Demais frases, inclusive com ação aberta | Chamada curta com estado aberto informado. | T08, chamada obrigatória. CORTES.md:2896. |
+| `consultar`, pedido válido | Core consulta, abre assunto/pessoas/período, lista e arquivos. | T09. CORTES.md:2897,2900. |
+| Consulta inválida | Segunda tentativa; persistindo erro, esclarecimento e assuntos. | T10, nenhuma chamada ao chat. CORTES.md:2897. |
+| Consulta sem permissão ou pessoa invisível | Recusa terminal auditada. | T11, leitor não chamado. CORTES.md:2904. |
+| Consulta mais ação | Consulta responde, pede ação em outra frase, preserva ação aberta e lembrete. | T12. CORTES.md:2897; intake_conversa.py:70. |
+| `acao` com ação aberta | Tenta completar a existente; segue prévia e sim atuais. | T13. views_ia.py:347,438. |
+| `acao` sem complemento reconhecido | Intake atual; se recusar, chat atual. | T14. views_ia.py:292-310,930-937. |
+| `chat`, intake completa ou reconhece | Prevalece ação atual. | T15, proposta e nenhuma escrita. CORTES.md:2897. |
+| `chat`, intake recusa | Chat atual; se `capacidade_ausente`, acrescentar assuntos. | T16. mensageria/nucleo/views.py:149. |
+| Chamada curta inicial falha ou prazo acaba | Diário da queda na mensageria nova; intake/chat atuais. | T17, timeout controlado. CORTES.md:2977. |
+| IA desligada ou sem chave | Mesmo caminho anterior, motivo próprio no diário. | T18. mensageria/nucleo/copiloto.py:643-650. |
+| Mensageria antiga ou inacessível | Log core com hora/motivo; segue caminho anterior. | T19, 404, conexão e prazo. CORTES.md:2977. |
+| Nova frase com escolha aberta | Encerra escolha, leva pedido pendente como anterior. | T20, nome digitado vira nova pergunta. CORTES.md:2899. |
+
+Uma consulta já escolhida conserva esse destino durante a correção. Erro na segunda chamada não autoriza fuga ao chat. app/docs/CORTES.md:2897.
+
+## 4. Chamada curta e diário
+
+**Contrato proposto da porta** `POST /api/escolher/`, em `mensageria/nucleo/catalogo.py`, autenticada pela mesma autoridade de `/api/perguntar/`. mensageria/nucleo/views.py:111-149; mensageria/config/urls.py:14-15. Implementação [nao verificado].
+
+- `consultar` recebe o descritor do core. Campos `assunto`, `pessoas`, `recorte`, `periodo`, `saida`, `colunas` opcional, indicador explícito de mesmas pessoas e indicador de ação também pedida. Referências internas permanecem no core. G:app/core/ia_catalogo.py:750-889; app/docs/CORTES.md:2896-2897.
+- `acao` e `chat` têm objetos vazios. API exige exatamente uma ferramenta, por `tool_choice` obrigatório. O modelo permanece o configurado. mensageria/nucleo/ia.py:79-99; app/docs/CORTES.md:2896,2907.
+- Enviar pergunta, descritor, estado de ação aberta, pedido anterior e últimas frases do admin. Reusar o limite do fio de seis turnos de até 400 caracteres, mascarando CPF anterior independentemente da bolha vizinha. app/core/views_ia.py:69-83; G:views_ia.py:92-108.
+- CPF da frase atual pode identificar a pessoa conforme os testes guardados. Pedido canônico, histórico seguinte, diário e auditoria ficam sem CPF cru. G:test_ia_catalogo_chat.py:404-426; mensageria/nucleo/diario.py:68.
+- Core verifica nomes palavra por palavra, sem acento e caixa, nas fontes admitidas. Usa `palavras_do_nome`. A busca parcial oficial entra depois dessa prova textual. app/core/busca.py:59-64,143.
+- Mesma pessoa exige última resposta de catálogo naquele fio e referência resolvida, com recorte atual. Nome inventado termina em pergunta de quem se trata; nunca vira consulta geral. app/docs/CORTES.md:2896.
+- Prazo absoluto de 2,9 s na mensageria por chamada, com folga de rede proposta de 0,5 s no core. A segunda tentativa tem prazo próprio. Manter os 60 s do chat atual. app/docs/CORTES.md:2977; app/core/views_ia.py:37-47. Folga proposta [nao verificado].
+
+**Diário:** uma chave por POST, reutilizada na segunda tentativa e no chat que sucede a queda. O escritor continua `diario.gravar`. Consulta grava assuntos e metadados seguros; queda grava motivo antes do ACK. O chat subsequente conserva essa linha e a hora original. mensageria/nucleo/diario.py:128-147; mensageria/nucleo/copiloto.py:624-640.
+
+Decisão técnica proposta sem migration: identificador de correlação na faixa negativa da PK inteira existente, por POST, com unicidade da PK, conferência do cliente e `get_or_create` transacional no escritor. Atualização de metadados da mesma linha preserva `em`. A confirmação ocorre após escrita efetiva. Colisão é erro explícito. mensageria/nucleo/migrations/0012_conversadochat.py:17; mensageria/nucleo/models.py:217,237-240. Implementação e prova concorrente [nao verificado].
+
+Provar perda do ACK, reenvio, duas perguntas textualmente iguais, retry inválido/válido e timeout. Consulta legítima repetida não pode contar como falha do digest. mensageria/nucleo/diario.py:89-125,150-211.
+
+## 5. Os seis bloqueios e os botões
+
+| Bloqueio | Guarda e prova determinística pela porta | Defeito literal a plantar |
+|---|---|---|
+| Pessoa errada | Referência exata ofertada, consulta sempre restrita ao universo atual. Mover candidata de nome curto para fora do alcance, manter nome longo. G:app/core/ia_catalogo.py:1072-1115. | Trocar `escolhida = next((p for p in candidatos if p.pk == escolhas[chave]), None)` por `escolhida = candidatos[0] if candidatos else None`. |
+| Vazamento | `tem_acao` para todos os assuntos antes de leitores; `get_colaboradores_visiveis` antes do nome. app/colaboradores/mixins.py:238,322. | `visiveis = Colaborador.objects.all()`. |
+| Conta divergente | Congelar dia da resposta para todos os assuntos; reconferir PDF/CSV na virada com mesmos dados. G:app/core/ia_catalogo.py:1128-1133. | Restaurar `dia_leitura = (dia_da_resposta if dia_da_resposta and (a == 'ausencia' or (a == 'escala' and periodos[a] is None)) else hoje)`. |
+| Arquivo sem auditoria | Falha de `observ.evento` impede qualquer bytes/attachment. app/core/observ.py:94-110. | `estrito=False`. |
+| Saúde | Projeção de tipo, dias, situação e existência de documento. Sentinelas de CID, texto e nome de arquivo ausentes no JSON/PDF/CSV. G:app/core/ia_catalogo.py:180-188,252-296. | `'documento': lambda: representante.documento.name`. |
+| Ação sem sim | Modelo, prévia e clique de pessoa jamais escrevem ação; sim recebido e proposta viva escrevem uma vez. app/core/views_ia.py:894-907; app/core/tests/test_ia_escreve_com_sim.py:73-195. | `if proposta and _e_um_sim(pergunta):` → `if proposta:`. |
+
+A exceção cadastral permite dado novo no download quando a origem mudou. app/docs/CORTES.md:2268.
+
+**Botões.** Cada oferta tem código opaco e referências, vinculados ao usuário, sessão e identificador da página. A página guarda sua identidade em memória. Cada nova oferta invalida o código anterior. O servidor mantém somente o estado necessário do pedido. app/docs/CORTES.md:2899,2901; app/templates/core/_copiloto.html:130-200.
+
+| Prova | Resultado escrito antes do código |
+|---|---|
+| 2 a 8 candidatos | Botões com nome e posto, sem CPF. |
+| 9 candidatos | Pedir nome completo. |
+| Código anterior, outra aba, ref adulterada ou clique repetido | Recusa auditada, nenhum modelo ou leitor de resultado. |
+| Candidata saiu do alcance | Recusa, nenhuma substituição pela outra. |
+| Número isolado | Mesma referência do botão, inclusive recusa de zero e fora da lista. |
+| Escolha e ação abertas | Número atende a última pergunta. |
+| Nome digitado ou frase com ordinal | Nova pergunta, pendência anterior segue no descritor. |
+
+Todos esses resultados decorrem de app/docs/CORTES.md:2899. Implementação [nao verificado].
+
+## 6. Prova das aproximadamente 150 frases
+
+| Fonte disponível | Quantidade e situação |
+|---|---|
+| `eval/golden.py:5-347` | 68 entradas, preservar antigos destinos corretos. |
+| x_7, último laudo | 4 frases explícitas dos contraexemplos B01/B07; demais são cenários temporais e de estado. |
+| V2 | 4 origens. app/docs/CORTES.md:2145. |
+| Testes guardados | 13 bases de relatórios e 20 entradas da matriz de ações, antes da deduplicação. G:test_ia_catalogo_chat.py:115-185. | [nao verificado]
+| Medida das 30 frases | Contagem e resultado disponíveis. Textos [nao verificado]. app/docs/RELATO.md:26194. |
+| Outros dois laudos | Conteúdo integral e quantidade [nao verificado]. |
+| Fernando | Frases ainda não fornecidas [nao verificado]. app/docs/CORTES.md:2903. |
+| Ronald | 50 reais prometidas; textos [nao verificado]. app/docs/BACKLOG.md:3090. |
+
+Com as 68 do golden, 4 do último laudo e 4 origens, há 76 entradas brutas. Com as 50 de Ronald, 126. Completar com 24 casos distintos derivados das matrizes, continuidade e contraexemplos; deduplicar e completar eventual diferença. Sem as 50, seriam necessárias 74 entradas adicionais. Quantidade efetivamente distinta [nao verificado].
+
+**Gabarito prévio:** `id | fonte:linha | frase | fio | pedido_anterior | acao_aberta | escolha_aberta | ferramenta_esperada | destino_final | pessoas | periodo | assuntos | saida`. Fixar antes das rodadas. Resultado acrescenta rodada, observado, duração e erro. app/docs/CORTES.md:2903.
+
+Execução futura pela sessão, usando a fonte nova de escolha e o gabarito enviados pela entrada:
+
+```bash
+docker exec -i -e PYTHONDONTWRITEBYTECODE=1 mensageria python -B -c '<executor de eval/escolha.py>' < pacote-escolha.json
+```
+
+O executor inicializa Django, lê a configuração do cliente em memória, carrega a função nova recebida por stdin e chama exclusivamente o intérprete. Nenhum POST de produto, diário, arquivo publicado, impressão de cliente/chave ou traceback com credenciais. docker-compose.mensageria.yml:2-24; mensageria/nucleo/ia.py:79-99. O harne
+
+[truncado em 20000 de 32442 caracteres]
 
 ## 28/12 00:49 · sessao 4f2041aa9a55 · - · - · origem=Ronald (tmux)
 
@@ -1124,96 +1371,4 @@ Os 27 da seção 3. Os consumidores de C9 em `app/ponto/services/teto_na_lista.p
 
 [truncado em 20000 de 28854 caracteres]
 
-## 28/12 00:25 · sessao 73b611eb5402 · - · - · origem=Ronald (tmux)
-
-Censo entregue ao agente principal em 27 unidades funcionais, das quais 14 mudam o minuto, intervalo factual ou sinalização visual no exemplo controlado.
-
-A alteração exige preservar a entrada financeira independente da entrada factual, incluindo os leitores do calculador e o saldo de banco do Comercial. `app/ponto/motor_calculo_v2.py:289,2037,2058,3766`, `app/ponto/calculador/alimentacao.py:177`, `app/ponto/calculador/periodo.py:778`.
-
-O caso N12 exige preservar o insumo de 90 minutos da pontualidade e o desconto de 570 minutos quando o trabalhado passa de zero a 60. `app/ponto/motor_calculo_v2.py:1400`, `app/docs/RELATO.md:14003`.
-
-Nenhuma construção ou execução de testes realizada. [nao verificado]
-
-## 28/12 00:25 · sessao b48f9ee14da1 · - · - · origem=Ronald (tmux)
-
-**Testes e sonda** [nao verificado]
-
-- `test_janela_he_saida.py:82-105` altera 666→675 e 660→669 minutos trabalhados, preservando HE zero pela entrada antes do marco autorizada em `app/docs/CORTES.md:916`.
-- `test_ramo2b_turno_que_cruza.py:109-117,291-302` altera 710→720, 746→748 e a soma de folha correspondente. `test_noturno_v4_janela_dia_do_turno.py:80-106` altera 720→725 e 746→748. Os controles diurnos permanecem.
-- `test_ramo2b_c2h_saida.py:247-283` e `test_ramo2b_c2u_escopo.py:38-58` precisam distinguir trabalho factual, gozo de pausa e base financeira preservada. A volta anterior conservou os gatilhos 360/240 e o recorte da pausa em `_e_he` (`RELATO.md:4143`). A discrepância de pausa que exigir intervenção adicional pertence à lista do motor.
-- `test_ramo2b_c2_base_da_he.py:492` precisa acompanhar eventual mudança de aridade, preservando as asserções. A ocorrência anterior produziu seis erros de fixture (`RELATO.md:4126`).
-- N12: `test_o280_bateria_da_lei.py:5058-5078` verifica inversão e ausência de rubricas negativas. Acrescentar asserção explícita de antecipada 570 e trabalho factual 60. O teto anterior é 660−0−90=570 (`RELATO.md:14003`). O candidato anterior produziu indevidamente 600 (`RELATO.md:4186`).
-- As catracas comparam contagens e sítios sem depender da linha física (`app/core/tests/test_medida_turno_do_par.py:558-577`, `app/ponto/tests/test_contract_no_batida_date.py:111-145,427-433`). Deslocamento simples passa.
-
-**Medida:** `turnos_do_colab` (`turnos.py:1864`), `dia_das_batidas` (`:3041`), `intervalos_do_turno` (`:485`), `autoridade_do_periodo` (`services/espelho.py:1031,1262`) e `ResultadoMes.dia_da_jornada` (`motor_calculo_v2.py:321,3146`). Extrair trabalho, pausa descontada e indenizada por dia, incluindo `periodos_ft`. Comparar também `rubricas_por_dia` (`calculador/alimentacao.py:436`).
-
-Para a frota, `recalcular_fechamento_mes` com `somente_leitura=True`, `lavrar_dias_pagos=False`, `propagar_falha=True` e mesmo `agora` nas duas versões (`services/fechamento.py:654-679`). Competência 09 excluída pelo aval. A execução em produção está [nao verificado].
-
-BASE e estado limpo do Git estão [nao verificado]. A cópia fornecida não contém metadados Git acessíveis nesta leitura. Nenhum arquivo alterado.
-
-## 28/12 00:25 · sessao 539b930d7b73 · - · - · origem=Ronald (tmux)
-
-Leitura concluída, sem gravação.
-
-- **Teto:** `app/ponto/turnos.py:73-89,1440-1463` transforma previsto+4 h em aviso C9, conservando 26 h. Os fechamentos posteriores em `:1071-1082,1162-1174` também precisam aplicar o limite de 26 h. A atribuição à véspera em `:237,305-309` exige preservar a guarda da jornada diurna de col616 (`test_o195_dia_do_turno_por_envelope.py:77-84`).
-- **Continuidade:** retirar como separadores os vetos em `turnos.py:1329,1356-1362,1416-1418,1474,1480-1482`. Exigir quatro marcas ordenadas, trabalho antes e depois da pausa, separador por classe, vínculo único, 26 h e exclusão de ecos e pares degenerados. O candidato deve examinar eventual segunda pausa antes de determinar a saída definitiva.
-- **Ata:** o candidato x_2 veta `not borda_ata`, impedindo 86, 203 e 326. A classificação atual está em `turnos.py:895,1299-1314`. Usar a prova completa de continuidade para reclassificar as marcas internas. Retirar a publicação adicional de `_pausa_sem_batida`, preservando a recusa de propriedade real em `:1809-1815`.
-- **Classe:** o juiz histórico e vivo ainda recebem os defaults em `turnos.py:1910,1963,2315` e `:1544`. As classes e seus separadores já existem em `motor_calculo_v2.py:835,3310,3956`; a seleção por geometria está em `:4078-4155`.
-- **C9:** adaptar o carimbo e seu leitor atual em `turnos.py:172-222` ao par fechado acima do previsto+4 h. A lista consome em `ponto/services/teto_na_lista.py:68-86`. Corrigir também os textos em `escala/services/cadastro_realidade.py:105-107,431-443`.
-- **Testes que precisam revisão pela regra nova:** `test_col129_par_separado_pelo_teto.py:58-70,92-124`, `test_col129_teto_vira_lista.py:71-80,209-252`, `test_h_portao_teto_do_dia.py:32-36`, `test_o280_bateria_da_lei.py:2291-2320`, `test_saida_pela_posicao_entre_turnos.py:286-289`, `test_ultimo_dia_da_competencia.py:289-301`. As expectativas financeiras completas permanecem [nao verificado]. [nao verificado]
-- **Guardas:** conservar `test_pausa_deslocada.py:46-66`, inclusive col301, cujo teste exige primeira saída fechada e admite uma jornada reunida fechada. Preservar `test_eco_flush_mesmo_turno.py:29-39`, pois o teto de identificação de eco não deve consumir a entrada verdadeira do dia seguinte. [nao verificado]
-
-## 28/12 00:22 · sessao 78be514e4ee3 · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 10 | proximo: leitura da origem e brief do construtor | onde: x_1_aval.txt:5 [nao verificado]
-ITENS: (1) verde | (2) verde | (3) verde | (4) verde | (5) verde | QUEM E VEZ verde | ! DO MOTOR verde | EMENDA verde | Proibido verde. x_1_aval.txt:5-13. [nao verificado]
-
-## DIVERGENCIA
-
-Nenhuma regra viva não emendada apresentou conflito comprovado com o aval.
-
-## OBSERVACAO
-
-**1. Item (1) — verde.** Aproveitar o mapa, o parecer e os casos existentes é compatível com o DIA-TABELA-PAR-COM-DIA. Completar o censo dos leitores da entrada efetiva atende à LEI-AKITA 5. `app/docs/CORTES.md:1662`, `CLAUDE.md:22-23`.
-
-**2. Item (2) — verde. Os cortes citados conferem.** [nao verificado]
-
-- V6 mantém Base 3 h, Partido 0 h, Plantão 8 h e pausa declarada pela ata sem teto próprio. Previsto+4 h vira aviso e 26 h permanece como corte. `app/docs/PROMPTS.md:2852`.
-- TETO-VIRA-AVISO reafirma essa regra mesmo após o encerramento da PAR. Nenhum corte posterior encontrado substitui esses limites. `app/docs/CORTES.md:911`.
-- Os limites temporais valem dentro do mesmo vínculo. A troca de vínculo continua separando jornadas pela L-132. `app/docs/LEIS.md:155`.
-- ENTRADA-IGUAL-SAIDA-V2 recupera trabalhado e noturno somente no 12x36 e Comercial que cruzam a meia-noite, preservando a regra de HE e pontualidade. `app/docs/CORTES.md:916`, `app/docs/PROMPTS.md:14`.
-- A NOTURNO encerrou sem publicar essa cura. Seu encerramento não revogou a regra. `app/docs/BACKLOG.md:2165`, x_02_DUAS-RESPOSTAS-2612-0805.txt.
-
-**3. Item (3) — verde.** Gabarito pela lei, frota pela função real, leitura cega das mudanças adicionais e exclusão da comp 09 são compatíveis com a L-110. O minuto de arredondamento vale para comparação, conforme o próprio aval. `CLAUDE.md:27-29,41-46`, `app/docs/LEIS.md:138`, `x_1_aval.txt:7`. A composição dos 174 casos está [nao verificado].
-
-**4. Item (4) — verde.** O portão certifica o candidato em cópia. A origem que depender de intervenção no motor além da entrada exige causa demonstrada e registro. O portão do caso de origem para eventual pouso continua devido. `x_1_aval.txt:8,14`, `CLAUDE.md:47-49`. [nao verificado]
-
-**5. Item (5) — verde.** Os lugares registrados somam 23: 2+1+14+3+1+1+1. A tolerância vem depois. Nenhuma dessas peças ganha construtor agora. `x_1_aval.txt:9`, `app/docs/BACKLOG.md:1870`.
-
-**6. QUEM E VEZ e ! DO MOTOR — verdes. O Codex pode construir.**
-
-- O aval explícito satisfaz a zona inviolável do motor. `CLAUDE.md:123`.
-- O motor saiu expressamente da lista proibida ao Codex. `bin/codex_pergunta.sh:318-337`.
-- O motor também está fora da lista fechada da cláusula pétrea. `CLAUDE.md:344-351`, `bin/codex_pergunta.sh:344-358`.
-- O Codex construtor é o responsável pela implementação autorizada, inclusive em `janela_he.py` se necessário. `CLAUDE.md:329-335`, `x_1_aval.txt:6,11`.
-- A precedência das obras em andamento e do ensaio da sombra permanece respeitada. `x_1_aval.txt:10`, `app/docs/BACKLOG.md:8-9`.
-
-**7. Proibido — verde. Catracas.** [nao verificado]
-
-- `test_CATRACA_linhas_reais_congeladas_exigem_registro_no_mesmo_commit` conserva o nome antigo, mas compara contagens por função e padrão. O teste `test_MORDE_deslocar_ocorrencias_sem_mudar_contagem_passa` confirma expressamente que deslocar linhas passa. `app/core/tests/test_medida_turno_do_par.py:558-577`.
-- A catraca de dia civil registra função, expressão AST e ordinal. Linhas físicas servem para diagnóstico. `app/ponto/tests/test_contract_no_batida_date.py:111-145,427-433`.
-- A cópia deve preservar essas catracas. Se mudar efetivamente algum sítio registrado, composição ou contagem, o vermelho precisa ser apresentado ao Ronald. `app/core/tests/test_medida_turno_do_par.py:503-564`, `x_1_aval.txt:13`.
-- O resultado dos testes sobre o candidato ainda está [nao verificado]. [nao verificado]
-
-**8. EMENDA — verde. Registros anteriores encontrados:** [nao verificado]
-
-- `app/docs/CORTES.md:1317,1330` devolvia herança à VAO e propositor à bateria V3. Emenda expressa em `x_1_aval.txt:12`.
-- `app/docs/CORTES.md:1674` ainda menciona a herança com a VAO, no histórico da medida.
-- `app/docs/BACKLOG.md:2441` já registra a transferência do sítio :2691 à DIA e mantém o restante da VAO condicionado ao 20/20. Compatível com a transferência parcial.
-- A nova destinação consta no recorte vivo entregue. Outra linha vigente com comando contrário não foi encontrada. `x_13_recorte_vivo.md:2-7`.
-
-**9. Efeito sobre outras obras.** A APOSENTA-ORACULO perde a espera pela INTERVALO e TOLERANCIA e passa a ser a peça posterior ao propositor. A parte restante da VAO conserva sua condição. Nenhuma outra construção é liberada ou estacionada pelo aval. `x_1_aval.txt:9,10,12`, `x_13_recorte_vivo.md:3-4`.
-
-**10. Rito da execução.** Evidenciar RED antes da cura, executar a volta intermediária com os contratos estruturais e conferir o aviso C9, cujo leitor atual consome pares separados pelo teto. A suíte inteira e o opus final pertencem ao eventual pouso, sujeito a novo aval. `CLAUDE.md:22-23,150-154,176-177`, `app/docs/CORTES.md:910`, `app/ponto/services/teto_na_lista.py:68`, `x_1_aval.txt:14`.
-
-_7775 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7779 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

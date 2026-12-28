@@ -26466,3 +26466,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 00:50 superado TXT-RESCISAO-DOMINIO verif_e2/r.rc (00:49 rc=9): reapontada para a verif_e2b
 - 00:50 DECIDIDO PELA SESSAO (PARADA 5) TXT-RESCISAO-DOMINIO: quatro classes de teste chamavam o setUp de outra classe congelada e deixavam o relógio preso em 29/12 para tudo que rodasse depois no processo. Acertado em 351f7412c, só teste. A prova do código certo passa a recusar duração impossível. | contestável
 - 00:50 DESPACHO TXT-RESCISAO-DOMINIO: E3a (a tela) -> Codex construtor | ESCOPO-POR-BASE: leitura da chave -> Codex verificador | CENTRAL-DE-ACAO-LISTA-F3: leitura do bloco 2 -> Codex verificador
+- 00:52 DESPACHO ESCOPO-POR-BASE: a fatia dos quatro pontos -> Codex construtor (construtor_quatro1), armada atrás da leitura da chave, como manda o TRES-RESPOSTAS-2712-2255 item (3)
+- 00:53 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: 11 testes caem no código certo dos pedidos 4 e 5 na pista (r_v4, r_v5) -> Codex leitura das causas e do conserto mínimo (quedas_v5); o conserto nasce sobre o pedido 6
+- 00:53 colhido HAIKU-OPERADOR-PERGUNTA contrato_v4/r.rc (00:52 rc=0): contrato com as 15 observações dentro, seis blocos com pedido pronto (estimativa 3.170 linhas de produto e 5.020 de teste), nenhuma pergunta. Espera a vez
