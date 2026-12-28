@@ -1,7 +1,114 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 14:10** · publicado em **28/12/2026 14:10** (UTC-3)
+> Ultima resposta processada: **28/12/2026 14:16** · publicado em **28/12/2026 14:15** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 14:16 · sessao 9d0b936cedb8 · ESCOPO-POR-BASE · leitura · origem=Code
+
+RESUMO: E | mesma classe: B1 sim, B2 nao | regressao da volta: 1 | ja no ar hoje: 1 | perguntas de lei: 0 | onde: app/core/views.py:1259
+
+### 1. Mesma classe?
+
+- **B1 — Sim.** x_2: “S promove T depois da conferência da senha atual e antes da gravação.” x_3: “A primeira requisição prossegue e grava a flag como falsa.” Nos dois casos, um pedido iniciado antes da promoção altera credenciais depois dela. (`x_2_leitura_anterior.md:5`, `x_3_releitura_de_agora.md:5`)
+- **B2 — Não.** x_2: “O bridge autentica com a conta já promovida.” x_3: “recebe `User.DoesNotExist` sem tratamento.” São, respectivamente, passagem indevida de privilégio e falha durante exclusão. (`x_2_leitura_anterior.md:7`, `x_3_releitura_de_agora.md:8`)
+
+### 2. Comparação com o ar
+
+| Achado | Ar (`db3409176`) | Volta (`7de94606`) |
+|---|---|---|
+| B1 | **Não existe pela promoção.** A promoção conserva a senha anterior. (`app/core/views_usuarios.py:82-89`) | Grava a provisória e marca a troca obrigatória. A requisição anterior apaga essa marca. (`app/core/credenciais.py:119-125,262-272`, `app/core/views.py:300-309`) |
+| B2 | **Igual quanto ao erro 500.** A janela fica depois de marcar o link como usado. (`app/core/views.py:1255-1260`) | A janela passa a existir antes de marcar o link como usado. (`app/core/views.py:1255-1266`) |
+
+**B1, passo a passo**
+
+- Ar: troca a senha, promoção altera o nível, troca termina limpando a marca. A promoção nunca gravou provisória. Existe uma falha equivalente quando uma redefinição de senha ocorre nesse intervalo. (`app/core/credenciais.py:67-81,222-230`, `app/core/views_usuarios.py:82-83`, `app/core/views.py:300-307`)
+- Volta: a senha é gravada sob trava, a trava termina, ocorre a promoção com provisória, a requisição antiga limpa a marca. As três portas conservam essa janela. (`app/core/credenciais.py:293-318`, `app/core/views.py:300-309`, `app/api/views.py:2917-2925`, `app/api/views_core.py:1239-1247`)
+
+**B2, passo a passo**
+
+- Ar: se a exclusão antecede a marcação, nenhuma linha é encontrada e o link é recusado. Se ocorrer depois da marcação, desaparece também o token. A consulta seguinte pode lançar `TokenAcessoWeb.DoesNotExist` ou, na leitura do usuário, `User.DoesNotExist`. Ambas ficam sem tratamento. (`app/core/views.py:1255-1260`, `app/core/models.py:394-396`)
+- Volta: encontra o token, o Admin exclui a conta e seus tokens, a tentativa de travar o usuário desaparecido lança a exceção. A sequência anterior à marcação regrediu. (`app/core/views.py:1255-1266`, `app/core/admin.py:176-182`, `app/core/credenciais.py:57-62`)
+
+### 3. Impacto
+
+| | Frequência e produtor | Janela necessária |
+|---|---|---|
+| B1 | Uma promoção em 180 dias. Uma conta da equipe ligada a colaborador, nenhuma superusuária ligada. O titular inicia a troca e um superusuário promove. (`x_4_producao_hoje.txt:11-15`, `app/core/views_usuarios.py:84-105`) | Entre o retorno do escritor e a limpeza da marca. Duração [nao verificado]. (`app/core/views.py:300-309`) |
+| B2 | Zero exclusões de contas pelo Admin no levantamento. Nenhuma conta comum tem `delete_user`. O aplicativo abre o link enquanto um superusuário exclui a conta. (`x_4_producao_hoje.txt:5,16`, `app/core/admin.py:131-135,176-182`) | Entre encontrar o token e travar a conta. O link válido dura 120 segundos. Duração da janela [nao verificado]. (`app/core/views.py:1255-1266`, `app/core/models.py:391`) |
+
+Colaboradores efetivamente atingidos, frequência das coincidências e minutos por competência [nao verificado]. Os caminhos examinados gravam credenciais e tokens. (`app/core/credenciais.py:308-315`, `app/core/views.py:1263-1266`)
+
+### 4. Classificação pelo PRINCÍPIO
+
+- **B1 — Bloqueia.** O item obrigatório protege também os dados da conta promovida. A requisição antiga altera sua marca de segurança. O defeito já era alcançável em x_2, portanto antecede a última volta. Aplica-se “a entrega obrigatoria ou o PRONTO da fatia nao cumpridos”. (`app/docs/CORTES.md:2871`, `CLAUDE.md:167-168`, x_2 `app/core/views.py:299-305`)
+- **B2 — Bloqueia.** Aplica-se “a regressao criada pela volta”. A exclusão antes da marcação recebia recusa em x_2 e agora pode produzir 500. (`CLAUDE.md:167`, x_2 `app/core/views.py:1253-1258`, x_3 `app/core/views.py:1255-1266`)
+
+Os dois laudos indicam sequências pelas portas de produção, mas os novos REDs ainda são propostos. Reprodução executada [nao verificado]. A lei exige reprodução pela porta de produção ou dado real e determina **“Duvida bloqueia”**. Nenhum dos dois está liberado como saldo de ESTRUTURA. (`CLAUDE.md:169-174`)
+
+### 5. Decisão — E, parar com a cópia guardada
+
+- **S:** vedada pelos bloqueios. O limite de impacto respeita os portões vigentes. (`CLAUDE.md:166-174,250-253`)
+- **R:** o diff bruto entre x_2 e x_3 soma 96 linhas de produto acrescentadas, seis acima das 90 autorizadas. Retirar a última proteção economizaria sete em `app/core/credenciais.py:57-67` e cinco em `app/colaboradores/services/estrutura.py:399-403`, deixando seis disponíveis, mas retiraria a proteção comprovada pelo teste de transação. (`app/core/tests/test_chave_contas.py:982-990`). Redução segura [nao verificado].
+- **E:** o teto de voltas terminou. A lei manda encerrar ou reduzir dentro do teto, sujeitos ao PRINCÍPIO. A decisão está respondida pela lei escrita. (`CLAUDE.md:231-236,277-283`, `x_5_a_parada_e_a_resposta.txt:1`)
+
+### 6. As duas opções
+
+**(a) Recomendada:** autorizar mais uma volta, limitada aos dois defeitos.  
+B1 pede cerca de 12–18 linhas novas, B2 cerca de 4. Estimativa [nao verificado].  
+O risco é mexer novamente na troca de senha e na entrada pelo aplicativo. (`app/core/credenciais.py:293-318`, `app/core/views.py:1255-1266`)  
+**(b)** Encerrar com a cópia guardada, sem gastar mais linhas.  
+As 16 contas comuns continuam com os poderes atuais. (`x_5_a_parada_e_a_resposta.txt:1`)
+
+## 28/12 14:14 · sessao 42e5e3f8baa9 · ESCOPO-POR-BASE · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 3 | commit 7afde45e448a9af28c2c32a44d06b48ec8671655 | proximo: suite inteira, bateria e leitura final | onde: app/colaboradores/mixins.py:341
+
+**1. Acesso igual**
+
+- Os 14 direitos convergem para a mesma permissão legada. As guardas de superusuário ativo, inativo e anônimo conservam a resposta. `app/colaboradores/mixins.py:323-355`
+- As permissões nativas, a ficha de usuários, o quadro e os templates continuam consumindo o catálogo antigo. As tabelas novas não geram permissões Django. `app/core/views_usuarios.py:177`, `app/core/views_quadro.py:17-19`, `app/templates/escala/tipos_lista.html:53`, `app/colaboradores/models.py:713-793`
+- As perguntas indiretas da IA, das células vivas e das operações de ponto conservam seus direitos anteriores. `app/core/ia_acoes.py:24-71`, `app/core/live_cell.py:13-29`, `app/ponto/views.py:3610-3611`
+
+**2. Recorte**
+
+- `editar_escalas` continua sendo retirado das permissões efetivas para o recortado. A interseção seguida de `bool` preserva o OU, inclusive ao misturar direitos antigos e novos. `app/colaboradores/mixins.py:350-355`
+- A revisão de batida conserva suas duas exigências cumulativas. `app/ponto/services/par_relampago_na_lista.py:413`
+
+**3. Migration**
+
+- Três idas entre 847 e 939 ms, com trava da ligação entre 374 e 584 ms. Três voltas entre 611 e 666 ms. `x_7_tempo_da_migration.txt:3-8`
+- Toda ligação admitida pela 0059 satisfaz a nova restrição de titular, pois o colaborador era obrigatório e o nome externo nasce nulo. `app/colaboradores/migrations/0059_ligacao_conta.py:21-24`, `app/colaboradores/migrations/0060_contas_e_setores.py:265-280`
+- A volta preserva as ligações antigas e descarta o catálogo novo. Depois de gravar titulares externos, a volta à 0059 encontrará a exigência de colaborador obrigatório. `app/colaboradores/migrations/0060_contas_e_setores.py:265-288`
+- A semente usa a conexão da migration, com colaboradores entre os aplicativos de cada cliente. Um segundo esquema vazio recebe a mesma fábrica pelo código. Prova em segundo esquema e espera sob concorrência real [nao verificado]. `app/config/settings/saas.py:34-49`, `app/colaboradores/migrations/0060_contas_e_setores.py:29-44`
+
+**4. Travas**
+
+- Restaurar a fábrica, retirar empréstimo, trocar titular encerrando seu período e registrar outra cobertura são compatíveis com as restrições. `app/colaboradores/migrations/0060_contas_e_setores.py:61-147,245-252`
+- A proteção adicional contra excluir usuário depende de existir `ContaEquipe`. A semente registra zero contas classificadas. `app/colaboradores/models.py:751-764`, `x_7_tempo_da_migration.txt:9`
+
+**5. Fila com dono**
+
+- **F1 — M2, titular externo.** Uma ligação externa derruba a lista de supervisores, pode causar `KeyError` no histórico, derruba o detalhe da conta e a mensagem de conta ocupada. A identidade histórica também converge indevidamente para `('pessoa', None)`. `app/core/views_supervisao_campo.py:85-96`, `app/core/views_painel_campo.py:74-80`, `app/core/atos_de_gestao.py:565-569,611,635-637`, `app/colaboradores/services/estrutura.py:439-444`
+  - A porta atual de ligação exige colaborador ativo e grava seu identificador. O Admin não registra `LigacaoConta`. O defeito fica sem produtor demonstrado no M1. `app/colaboradores/services/estrutura.py:408-425`, `app/colaboradores/admin.py:7-74`
+- **F2 — M2, escritor.** Inserção direta permite um 15º módulo, código de conta incompatível com setor/número e reclassificação mediante exclusão e recriação de conta sem cobertura. Também permite alterar a ligação de uma cobertura existente para outra válida. Nenhum produtor dessas operações foi encontrado no M1. `app/colaboradores/migrations/0060_contas_e_setores.py:89-136,191-252`
+- **F3 — M2, censos.** Registrar entidades, escritor administrativo e ampliar o retrato da CHAVE quando nascerem suas gravações. O censo atual exige que as entidades declaradas existam. A LEI-AKITA 12 cobra cadastro com leitor para regra variável, e o corte autoriza expressamente o catálogo em paralelo. `app/core/tests/test_censo_escritas.py:312-334`, `app/core/tests/test_chave_contas.py:76-85`, `CLAUDE.md:37-38`, `app/docs/CORTES.md:2872`
+
+**6. Testes** [nao verificado]
+
+- R8 compara a resposta com duas perguntas distintas ao juiz vigente. No ramo legado substitui a pergunta esperada por `gerir_usuarios`. A asserção da primeira chamada faz o código antigo falhar pela pergunta incorreta. É uma comparação da fonte legada simulada dentro da porta atual. `app/colaboradores/tests/test_contas_setores_catalogo.py:290-325`
+- R2 e R3 testam equivalência e OU. R7 compara períodos, unicidades e fotografia legada. O código antigo também falha pela ausência dos modelos novos. `app/colaboradores/tests/test_contas_setores_catalogo.py:98-151,381-431`
+
+**7. Corte conferido, módulo por módulo**
+
+Dono → módulo → setores Vê, todos concordantes com `app/docs/CORTES.md:2873-2875` e `app/colaboradores/migrations/0060_contas_e_setores.py:6-26`.
+
+- DP — Cadastro: SUP/GER; Faltas e Férias: SUP/CAMPO; Benefícios e Folha: GER.
+- SUP — Ponto e Hora extra: DP/GER; Escala e Postos: DP/GER/CAMPO.
+- GER — Gestão de campo: SUP; Reabrir período: DP; Contas da equipe: TI.
+- TI — Sistema: GER. CAMPO — Minha equipe: SUP/GER.
+- Os demais níveis nascem em Nada. Contas da equipe, Sistema e Minha equipe têm empréstimo vedado. `app/colaboradores/migrations/0060_contas_e_setores.py:23-44`
+
+**Conclusão:** nenhum bloqueio demonstrado segundo `CLAUDE.md:166-171`. Equivalência conta a conta em produção e identidade Git da cópia [nao verificado]. Revisão realizada somente por leitura.
 
 ## 28/12 14:10 · sessao b3eded854d11 · ESCOPO-POR-BASE · verificador · origem=Code
 
@@ -951,95 +1058,4 @@ RESUMO: achado | bloqueia 6 | fila 2 | commit 6855bafea8d27d15a5a1e055bebb87b935
 
 A cópia disponibilizada não contém metadados Git nem os diretórios de pista informados. Identidade independente do commit, placares, execução dos 44 defeitos plantados e resultados da suíte [nao verificado]. B1 e B8 permanecem encerrados conforme a triagem fornecida. [nao verificado]
 
-## 28/12 12:13 · sessao 89eaf3b04e7e · FOLHA-GESTAO-ETAPA-3 · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 3 | commit cc1e1bce31d1d00efe763f2864edd0b43b451289 | proximo: suíte inteira e leitura final | onde: app/docs/CORTES.md:2964
-
-### 1. B3 — Filtro conferido por inspeção
-
-| Situação | Resultado no retorno do ato ou da seta |
-|---|---|
-| Sem escala | Conservada enquanto faltar escala. |
-| Rescisão | Conservada enquanto pertencer à rescisão. |
-| Pendentes | Conservada enquanto aberto sem turno aberto. |
-| Aprovados | Ao reabrir, passa à situação vigente. |
-| Turno aberto | Conservado enquanto houver turno aberto. |
-| Sem âncora | Conservada enquanto persistir a trava. |
-| Sem cálculo | Conservado até existir fechamento. |
-
-As sete situações obedecem ao mesmo teste de pertinência, inclusive quando sobrepostas. `app/folha/services/gestao_fechamento.py:28-54`, `app/folha/views_gestao.py:163-178`
-
-Pessoa desaparecida do recorte conserva o filtro, fecha o detalhe e apresenta a lista atualizada. `app/folha/views_gestao.py:164-198,224-227`
-
-### 2. Segunda sessão
-
-- Total e Pendentes continuam levando a Aprovados após aprovação externa, conforme V6. Contadores, linha e detalhe são reconstruídos. `app/folha/tests/test_gestao_volta1.py:78-98`, `app/folha/views_gestao.py:319-325`
-- Sem escala conserva o filtro e atualiza os mesmos elementos. `app/folha/tests/test_gestao_volta1.py:111-135`
-- F5 no endereço canônico conserva o filtro e relê os dados. A troca automática de situação pertence ao retorno do ato e da seta. `app/folha/views_gestao.py:162-198`
-
-### 3. Empresa e cores
-
-- Razão social e traço iguais aos da tela anterior. Empresa é vínculo obrigatório, e o leitor também protege o detalhe ausente. `app/templates/folha/_gestao_pessoa.html:25`, `app/templates/ponto/partials/painel_fechamento.html:7`, `app/colaboradores/models.py:321`, `app/folha/services/gestao_fechamento.py:123-125`
-- Limites conferidos: 0 vermelho, 50 âmbar, 80 verde-lima, 100 verde. Espelho cego recebe roxo, ausência de cálculo conserva sua apresentação. `app/templates/folha/_gestao_pessoa.html:6-14`, `app/templates/ponto/_fech_linha.html:6-28`
-- O parcial atende às colunas e ao detalhe por motivo da própria Folha. `app/templates/folha/_gestao_colunas.html:25,53`, `app/templates/folha/_gestao_lista.html:45`
-
-### 4. Empresa inativa
-
-A exclusão em Todas permanece. Existe o registro relacionado FOLHA-EMPRESA-ESCONDIDA. A medição de zero pessoas nas quatro competências foi fornecida pelo solicitante. Comprovação independente [nao verificado]. `app/docs/BACKLOG.md:3071`, `app/folha/services/gestao_fechamento.py:61-63`
-
-### 5. Testes e fila [nao verificado]
-
-W1, W2, W4 e W5 acusariam a retirada das respectivas curas. V6 acusa a supressão da troca necessária. `app/folha/tests/test_gestao_volta1.py:78-159`
-
-1. **Construtor, testes:** uma condição que preservasse exclusivamente Sem escala ainda satisfaria W1, W2 e V6. Falta selar as demais sobreposições e o desaparecimento da pessoa. `app/folha/tests/test_gestao_volta1.py:78-135`
-2. **Construtor, testes:** W5 cobre 49%, 50%, 80%, 100% e espelho cego. Faltam 0% e ausência de cálculo. `app/folha/tests/test_gestao_volta1.py:146-159`
-3. **Sessão:** vincular ao registro a dispensa específica de B4 em Todas. Registro dessa dispensa na cópia [nao verificado].
-
-**Limites:** hash independente, execução da pista, suíte, navegador e produção [nao verificado]. [nao verificado]
-
-## 28/12 12:13 · sessao d6547e5deed1 · ESCOPO-POR-BASE · leitura · origem=Code
-
-RESUMO: achado | mesma classe sim | decisao encerrar | proximo: guardar a copia e manter o perfil fechado | onde: CLAUDE.md:280
-
-**1. Mesma classe entre os laudos**
-
-- Bloqueio 1 — **sim**. x_2: “a mensagem recebida permanece não lida”. x_1: “Outra ação proibida passa a carimbar leitura”. São erros no mesmo carimbo. `app/chamados/views.py:988`.
-- Bloqueio 2 — **sim**. x_2: “Cache permite autorização vencida durante o pedido”. x_1: “Permissão vencida ainda utilizável”. A segunda leitura encontrou outra porta da mesma classe. `app/colaboradores/mixins.py:342`.
-
-**2. Carimbo de leitura**
-
-- `71b1eccb7` — recusas em POST do supervisor não carimbavam. Para o DP, o carimbo ocorria antes da ação. Anexo x_3, trecho removido de `app/chamados/views.py:987`.
-- `84434f72a` — carimba também nas recusas, salvo quando o sinalizador específico de folga foi preenchido. `app/chamados/views.py:988`.
-- `0b4fe795c` — o comportamento histórico indicado é carimbar ao abrir o modal. A comparação exata do POST no commit em produção ficou [nao verificado]. `app/chamados/tests/test_selo_modal_pior_caso.py:18`.
-- A regressão da recusa do supervisor está provada contra a cópia anterior. Contra o AR, [nao verificado].
-- O DP também sofre uma mudança de comportamento. Uma nota criada durante o POST pode sair carimbada, pois a leitura agora acontece depois da ação. `app/chamados/services/declaracao_texto.py:755`, `app/chamados/views.py:992`.
-- O DP perde o aviso de mensagem não lida. A mensagem continua no histórico, mas sai da contagem compartilhada. Se alguém efetivamente a leu, [nao verificado]. `app/chamados/services/painel.py:368`.
-
-**3. Permissão vencida**
-
-- A janela demonstrada pelo código é de um mesmo pedido HTTP, entre a guarda inicial e a escrita. `app/ponto/views_troca_de_plantao.py:42`, `app/ponto/views_troca_de_plantao.py:104`, `app/ponto/portas/celula.py:1299`.
-- O cache já existia em `71b1eccb7`, conforme x_3. Sua existência no AR e a persistência entre pedidos estão [nao verificado].
-- O caso específico do recorte exige uma conta cujo perfil efetivo passe a Supervisor de Posto. O dado fornecido informa zero dessas contas em 27/12. `app/colaboradores/mixins.py:145`, `app/colaboradores/mixins.py:200`.
-
-**4. Classificação pelo PRINCÍPIO**
-
-- **Bloqueio 1.** Regressão da volta e alteração silenciosa do estado de leitura. `CLAUDE.md:166`.
-- **Bloqueio 2.** A cura ficou incompleta e contraria a exigência de recusar edição pelo servidor. Reprodução executada [nao verificado]. A dúvida bloqueia. `CLAUDE.md:168`, `CLAUDE.md:171`, `app/docs/LEIS.md:805`.
-- Impacto atual dos quatro pontos em produção, segundo o dado fornecido, é zero. Minutos e competências afetáveis [nao verificado].
-
-**5. DECIDIDO PELA LEI — ENCERRAR | contestável**
-
-- O teto gasto permite reduzir ou encerrar pela saída existente. `CLAUDE.md:231`, `CLAUDE.md:271`, `CLAUDE.md:280`.
-- Reduzir retirando o novo carimbo e seus sinalizadores poderia restaurar o comportamento anterior, mas deixaria a recusa com gravação de leitura. A permissão vencida na troca também continuaria aberta. `app/chamados/views.py:988`, `app/colaboradores/mixins.py:342`.
-- A retirada pura cabe como redução, sem nova volta de construção, sujeita aos bloqueios e às provas exigidas. `CLAUDE.md:176`, `CLAUDE.md:280`.
-- O restante não cumpriria integralmente o pedido de somente leitura. Encerrar pela trava de cadastro, mantendo o código guardado e o perfil indisponível. `app/docs/CORTES.md:2841`, `CLAUDE.md:271`.
-- A chave das Contas segue sua ordem própria. `app/docs/LEIS.md:809`.
-
-**6. Em português simples**
-
-O aviso de mensagem não lida pode desaparecer após uma ação recusada. `app/chamados/views.py:988`.
-Reduzir preservaria parte do trabalho, mas deixaria a proteção incompleta. `app/colaboradores/mixins.py:342`.
-Encerrar adia a entrega dos quatro pontos e impede a exposição pelo perfil. `CLAUDE.md:271`.
-A chave das Contas segue adiante. `app/docs/LEIS.md:809`.
-
-_7984 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7986 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
