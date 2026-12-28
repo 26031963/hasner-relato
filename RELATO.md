@@ -26699,3 +26699,16 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 04:36 DESPACHO PILHA-DA-BATIDA-RECALCULO-INLINE: leitura da fatia 1 -> Codex verificador, atrás da r_l123b
 - 04:38 colhido ESCOPO-POR-BASE construtor_quatro2/r.rc (04:37 rc=0): as 7 quedas dos quatro pontos acertadas em c75040703 (refs/rescaldo/escopo-quatro2), 16 linhas de produto; r_quatro2 (34 defeitos) e verif_quatro2 atrás da prova da chave
 - 04:38 PILHA-DA-BATIDA-RECALCULO-INLINE: 1 queda em 1.981 testes vizinhos, um evento de mentira sem o pedido que o de verdade tem; só teste, acertada em 2e362b6ec (refs/rescaldo/pilha-l3c); r_l123c fecha o placar com a r_l123b
+- 04:46 colhido ESCOPO-POR-BASE r_chave6/r.rc (04:44 rc=1): 6.967 testes de chamados, 1 queda, o dublê do teste do desligamento sem a conta da pessoa; só teste, acertado em 3124030f5 (refs/rescaldo/escopo-chave7). r_chave7 roda os 57 defeitos
+- 04:46 superado ESCOPO-POR-BASE verif_chave6/r.rc (04:44 rc=75): relida como verif_chave7
+- 04:46 superado ESCOPO-POR-BASE r_quatro2/r.rc (04:46 rc=9): refeita como r_quatro3 (ee92ccf52), que aproveita os testes que já estavam na pista
+- 04:46 superado ESCOPO-POR-BASE verif_quatro2/r.rc (04:46 rc=9): relida como verif_quatro3
+- 04:46 colhido PILHA-DA-BATIDA-RECALCULO-INLINE brief_f2/r.rc (04:38 rc=0): plano da fatia 2 em três lotes, 0 perguntas de lei; abre depois da leitura da fatia 1
+- 04:46 colhido PILHA-DA-BATIDA-RECALCULO-INLINE r_l123c/r.rc (04:46 rc=9): mais 7 quedas em 1.154 testes, todas do mesmo dublê antigo; só teste, acertado em b8366fbf2 (refs/rescaldo/pilha-l3d); r_l123d e verif_f1 atrás
+- 04:47 DESPACHO PILHA-DA-BATIDA-RECALCULO-INLINE: lote 1 da fatia 2 (conta_pendente, aprovação, TXT e medida), em cópia por cima da fatia 1 -> Codex construtor; se a leitura da fatia 1 bloquear, o acerto entra antes da prova da 2
+- 04:47 colhido BOTAO-PRESO-NO-ENVIANDO r_3/r.rc (04:46 rc=0): código certo verde e 7 de 7 defeitos pegos em 59c21acf1; a releitura (verif_3) abriu no Codex
+- 04:48 colhido FOLHA-GESTAO-ETAPA-3 construtor_b2/r.rc (04:47 rc=0): bloco 2 em f90dca7a5 (refs/rescaldo/folha-e3-b2), 300 linhas de produto e 369 de teste; ruff limpo; aprovar e reabrir pelas portas de hoje, só a volta muda
+- 04:48 superado FOLHA-GESTAO-ETAPA-3 r_b1/r.rc (04:48 rc=9): não chegou a entrar na pista; a r_b2 cobre os blocos 1 e 2 num pedido só
+- 04:48 DESPACHO FOLHA-GESTAO-ETAPA-3: bloco 3 (Mais e as leituras que faltam) -> Codex construtor
+- 04:50 colhido BOTAO-PRESO-NO-ENVIANDO verif_3/r.rc (04:49 rc=0): os 2 bloqueios anteriores fecharam; 3 novos, 2 deles nascidos da fila que a volta pôs e 1 que já está no ar (fechar e reabrir a gaveta durante o envio)
+- 04:50 LACO BOTAO-PRESO-NO-ENVIANDO: teto de 1 volta gasto, mesmo arquivo com bloqueio nas duas leituras -> Codex leitura decide entre reduzir (tirar a fila) e encerrar (laco_1). Sai do comboio c15 até a decisão

@@ -1,7 +1,131 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 04:38** · publicado em **28/12/2026 04:40** (UTC-3)
+> Ultima resposta processada: **28/12/2026 04:49** · publicado em **28/12/2026 04:51** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 04:49 · sessao da84d2271e90 · BOTAO-PRESO-NO-ENVIANDO · verificador · origem=Code
+
+RESUMO: bloqueia 3 | fila 2 | commit 59c21acf111400f44094725402763471e8eb0871 | proximo: devolver ao construtor | onde: app/templates/holerite/_drawer_celula.html:16
+
+**Os dois bloqueios anteriores fecharam.**
+
+- O Ver mais recuperou opacidade `.75` e cursor `progress` durante o GET. `app/templates/holerite/_drawer_celula.html:65`.
+- Filtro e envio deixaram de correr simultaneamente na mesma gaveta. `app/templates/holerite/_drawer_celula.html:16`.
+
+**Bloqueios desta leitura**
+
+1. **Envio clicado desaparece silenciosamente.** Regressão criada pela volta, sujeita ao `CLAUDE.md:166-171`.
+   - Mudar a praça, clicar em Validar e enviar durante o GET e receber o filtro 200. O botão antigo desaparece, nenhum POST sai e o novo botão aparece em repouso. Vale para Reenviar. `app/templates/holerite/_celula_parcial.html:8`, `app/core/tests/vendor/htmx-1.9.10.min.js:1`.
+   - Se houver outra mudança de filtro antes da resposta, `queue last` também elimina o envio pendente. Antes, o POST era efetivamente disparado. `app/templates/holerite/_drawer_celula.html:16`, `app/core/tests/vendor/htmx-1.9.10.min.js:1`.
+   - RED necessário no caso `a`, exigindo que o primeiro clique tenha desfecho perceptível. O teste atual aceita expressamente zero POSTs e precisa clicar novamente. `app/core/tests/test_smoke_holerite_botao_envio.py:69-83`.
+
+2. **Filtro visível diverge permanentemente da lista.** Regressão com risco de ação sobre público diferente daquele apresentado. `CLAUDE.md:166-171`.
+   - Mudar a praça, reter o GET, mudar a faixa de nomes e clicar em Todos. A fila conserva apenas Todos. A primeira resposta substitui essa pílula por OOB, descartando também seu pedido. A faixa permanece alterada enquanto a lista e os contadores refletem o primeiro GET. `app/templates/core/_filtro_campos.html:59-80`, `app/templates/core/_filtro_estados.html:14-23`, `app/templates/holerite/_celula_parcial.html:8-10`, `app/core/tests/vendor/htmx-1.9.10.min.js:1`.
+   - O próximo envio lê os campos atuais e pode alcançar pessoas diferentes das exibidas. Antes, os emissores distintos disparavam seus GETs, sujeitos à corrida de respostas. `app/templates/holerite/_celula_lista.html:30-39`, `app/holerite/views.py:560-581`.
+   - RED necessário no percurso de concorrência, conferindo campos, lista, contador e parâmetros do POST após os três gestos. `app/core/tests/test_smoke_holerite_botao_envio.py:46-84`.
+
+3. **Fechar e reabrir a mesma célula contorna a trava.** Bug preexistente no caminho da fatia. `CLAUDE.md:166-171`.
+   - Iniciar envio, fechar pelo X, reabrir o quadrinho antes da resposta e clicar novamente. A abertura usa `fetch` e substitui o conteúdo, criando botões habilitados e uma fila independente enquanto o POST anterior continua. `app/templates/core/_drawer_generico.html:13-38`, `app/templates/core/_drawer_generico.html:87-94`, `app/templates/holerite/_quadrinho_celula.html:17`.
+   - RED necessário após `pendente('POST', 1)`, fechando, reabrindo e repetindo o clique. Duplicidade efetiva em produção [nao verificado]. `app/core/tests/test_smoke_holerite_botao_envio.py:73-74`.
+
+**Alcance e funcionamento da fila**
+
+- Todos os pedidos HTMX internos herdam a fila, incluindo filtro, links superiores, pílulas, Ver mais e ambos os envios. O alvo próprio do filtro não interfere na herança. `app/templates/holerite/_drawer_celula.html:16-53`, `app/templates/core/_filtro_universal.html:20-24`, `app/templates/holerite/_celula_lista.html:27-39`, `app/templates/holerite/_celula_lista.html:160-163`, `app/core/tests/vendor/htmx-1.9.10.min.js:1`.
+- Ficam fora a abertura externa por `fetch`, a navegação para PDFs e a tela de progresso com polling próprio. `app/templates/core/_drawer_generico.html:25-38`, `app/templates/core/_btn_pdf.html:34-45`, `app/templates/holerite/_envio_progresso.html:11-13`.
+- No 200 com troca inteira, `Ne()` limpa os dados internos da gaveta antiga, inclusive a fila. A nova nasce limpa. No caso `c`, o segundo envio desaparece e a pessoa recebe somente o resultado do primeiro. `app/core/tests/vendor/htmx-1.9.10.min.js:1`, `app/core/tests/test_smoke_holerite_botao_envio.py:73-77`.
+- Esperar mais de 30 segundos é aceitável pela L5 enquanto o envio permanece travado e identificado. O filtro enfileirado fica sem feedback próprio. Acima do corte de 50, há caminho por job. O timeout padrão é zero. Duração efetiva em produção [nao verificado]. `app/docs/LEIS-UI.md:56-60`, `app/holerite/views.py:600-649`, `app/core/tests/vendor/htmx-1.9.10.min.js:1`.
+
+**Testes** [nao verificado]
+
+- O percurso original permanece inteiro, nas duas cascas. Cairia na base pelo rótulo preso após 500 ou queda de rede. Os casos `a/b/c` detectam ausência de serialização e `d` detecta a regressão visual da volta anterior. `app/core/tests/test_smoke_holerite_botao_envio.py:56-103`, `app/core/tests/test_smoke_holerite_botao_envio.py:133-188`.
+- Os casos `a/c` consolidam o descarte silencioso como comportamento esperado, deixando passar o bloqueio 1. `app/core/tests/test_smoke_holerite_botao_envio.py:75-83`, `app/core/tests/test_smoke_holerite_botao_envio.py:171-178`.
+
+**Fila**
+
+- Holerite/serviços — concorrência entre abas ou sessões distintas sobre os mesmos holerites. `app/holerite/servicos.py:92-115`.
+- Testes Holerite — conferir repouso após POST 204, timeout, cancelamento e ausência de classe residual. `app/core/tests/test_smoke_holerite_botao_envio.py:83`, `app/core/tests/test_smoke_holerite_botao_envio.py:183-188`.
+
+Identidade Git da cópia, execução dos REDs e resultado independente de r_3 [nao verificado].
+
+## 28/12 04:47 · sessao 5445cfc2f6df · FOLHA-GESTAO-ETAPA-3 · construtor · origem=Code
+
+RESUMO: verde | produto 300 de 300, teste 369 de 380 | proximo: Code conferir REDs, mutantes e suite | onde: app/folha/services/gestao_fechamento.py:100
+
+Bloco 2 entregue na cópia, sem commit. O verde corresponde à conferência estática dos seis arquivos Python alterados e ao `git diff --check`. A certificação dos testes permanece [nao verificado]. [nao verificado]
+
+## Decisões
+
+- **D-1.** Detalhe pelo mensal gravado e pela projeção do bloco 1. O clique nas colunas atualiza somente a linha individual e seu detalhe. `app/folha/services/gestao_fechamento.py:100,132`
+- **D-2.** Tranca, guarda e permissão controlam a oferta dos atos pela empresa da pessoa. `app/folha/services/gestao_fechamento.py:123-128`
+- **D-3.** POST normal pelas portas existentes, com envelope de retorno validado. `app/templates/folha/_gestao_pessoa.html:52`, `app/ponto/views.py:1461`
+- **D-4.** A volta encontra a situação e a página vigentes da pessoa, inclusive após uma recusa. `app/folha/views_gestao.py:137-178`
+- **D-5.** Submissão desabilitada enquanto o POST está pendente. `app/templates/folha/gestao.html:122-137`
+- **D-6.** Importação das autoridades de leitura no serviço próprio. `app/folha/services/gestao_fechamento.py:4-17`
+- **Resposta 3.** A frase acompanha o aviso existente, usando `lavrado_em` do juiz de frescor. `app/folha/views_gestao.py:284-291`
+
+## REDs e mutantes
+
+Os mutantes abaixo ficam descritos para execução pelo Code. Sua morte permanece [nao verificado].
+
+| RED | Teste em `app/folha/tests/test_gestao_atos.py` | Trecho antes → depois |
+|---|---|---|
+| 2.1 | :74 | `FechamentoMensal.objects.filter(...).order_by().first()` → `fechamento_lido(colab, mes, ano)` |
+| 2.2 | :92 | `<span data-causa-evidencia>{{ r.causa.evidencia }}</span>` → vazio |
+| 2.3 | :97 | `.order_by('-criado_em')[:10]` → `.order_by('-criado_em')` e, separadamente, `data_turno__range=janela` → `criado_em__range=janela` |
+| 2.4 | :117 | `ler_fechamentos(rec, colunas=False)` → `ler_fechamentos(rec, colunas=True)` |
+| 2.5 | :138 | `estado['situacao'] = next(...)` → `pass` |
+| 2.6 | :157 | `redirect_url=_destino_ato_colaborador(...)` na recusa → `redirect_url=f"/ponto/fechamento/?mes={mes}&ano={ano}&empresa={empresa_id}"` |
+| 2.7 | :169 | `_t not in IGNORA_NO_SELECIONADO` → `True` e, separadamente, `_t not in IGNORA_NO_SELECIONADO and _t != 'sem_ancora_12x36'` |
+| 2.8 | :186 | `periodo_trancado(empresa_id, mes, ano)` → `periodo_trancado(rec['emp'].pk if rec['emp'] else None, mes, ano)` |
+| 2.9 | :198 | `empresas_com_competencia_guardada(mes, ano, empresa_id)` → `empresas_com_competencia_guardada(mes, ano)` |
+| 2.10 | :208 | `tem_acao(user, 'editar_folha')` → `tem_acao(user, 'ver_folha')` |
+| 2.11 | :217 | `botao.disabled = true` → `botao.disabled = false` |
+| 2.12 | :235 | `return caminho + '?' + urlencode(estado)` → `return dict(parse_qsl(contexto_volta(request)))['destino']` |
+| 2.13 | :249 | `fechamento_lido(fechamento.colaborador, fechamento.mes, fechamento.ano)` → `fechamento_lido(fechamento.colaborador, int(mes), int(ano))` |
+| 2.14 | :261 | `for f in rec['frescor_aviso']` → `for f in ([] if request.GET.get('retorno_ato') == '1' else rec['frescor_aviso'])` |
+| 2.16 | :261 | `timezone.localtime(f['lavrado_em'])` → `timezone.localtime(timezone.now())`. Mutante de exibição permanente: `for f in rec['frescor_aviso']` → `for f in rec['frescor_aviso'] or [dict(rotulo_admin='', lavrado_em=rec['atualizado'])]` |
+
+### RED 2.15 — matriz A10
+
+As células T4, T5 e T6 estão identificadas por `subTest`, com prova das ofertas, desabilitação e resultados pelas portas reais. `app/folha/tests/test_gestao_atos.py:283`
+
+| Estado | T4: mutante da etiqueta | T5 e T6: oferta esperada |
+|---|---|---|
+| S0 | `'Sem dados'` → `'Pendente'` | Ambas ausentes |
+| S1 | `'Pendente'` → `'Aprovado'` | Aprovar disponível |
+| S2 | `'T. Aberto'` → `'Pendente'` | Aprovar desabilitado |
+| S3 | `'Aprovado'` → `'Pendente' if not turnos else 'Aprovado'` | Reabrir disponível |
+| S4 | `'Aprovado'` → `'T. Aberto' if turnos else 'Aprovado'` | Reabrir disponível |
+| S5 | `''` → `'Pendente' if not turnos else ''` | Aprovar disponível |
+| S6 | `''` → `'T. Aberto' if turnos else ''` | Aprovar desabilitado |
+
+Mutantes de oferta e resultado, aplicáveis individualmente às células da matriz:
+
+- Oferta sem mensal: `{% if r.ato %}` → `{% if r.ato or not r.fechamento %}`. `app/templates/folha/_gestao_pessoa.html:46`
+- Inversão da oferta: `'reabrir' if mensal.status == 'aprovado' else 'aprovar'` → `'aprovar' if mensal.status == 'aprovado' else 'reabrir'`. `app/folha/services/gestao_fechamento.py:128`
+- Desabilitação: `disabled` → vazio. `app/templates/folha/_gestao_pessoa.html:63`
+- Resultado da aprovação: `_fech.aprovar(fechamento, por=request.user)` → `pass`. `app/ponto/views.py:1563`
+- Resultado da reabertura: `_fech.reabrir(f)` → `pass`. `app/ponto/views.py:1500`
+
+A matriz também percorre os sete estados sob tranca, guarda e ausência da permissão de edição. `app/folha/tests/test_gestao_atos.py:309`
+
+## Duas sessões
+
+O teste prepara duas sessões com a mesma leitura inicial e submete os atos sucessivamente. `app/folha/tests/test_gestao_atos.py:338`
+
+- Segunda reabertura: recusa pelo estado já aberto. `app/ponto/views.py:1495`
+- Segunda aprovação: `ValueError` pelo UPDATE condicionado existente. `app/ponto/services/fechamento.py:1671-1686`
+- Reaberturas efetivamente simultâneas, ambas lendo aprovado antes da gravação: unicidade da auditoria [nao verificado].
+
+## Encadeamento
+
+O bloco 3 recebe o detalhe compartilhado, os endereços canônicos com pessoa aberta e as colunas com fragmento individual. `app/templates/folha/_gestao_pessoa.html:1`, `app/folha/views_gestao.py:181-209`
+
+O selo SQL foi atualizado para cobrar as leituras individuais autorizadas, mantendo a prova de custo independente da quantidade de pessoas. O leitor visual da tranca foi declarado no selo O44. `app/folha/tests/test_gestao_folha.py:1060-1088`, `app/chamados/tests/test_o44_tranca_nao_barra_o_toque.py:403`
+
+**Pendências de verificação:** REDs na BASE, morte dos mutantes, suíte, navegador em 1920 e 1366, custo SQL efetivo e igualdade com produção [nao verificado]. A compilação dos templates também permanece [nao verificado], pois o ambiente local não disponibilizou `django.template`. [nao verificado]
+
+LEI-AKITA: origem=`app/folha/services/gestao_fechamento.py:100`, testemunha=mensal gravado e portas individuais, RED=`app/folha/tests/test_gestao_atos.py:74`, quem-mais-le=Folha, juizes novos=0, padrao=Single Writer Principle.
 
 ## 28/12 04:38 · sessao cd1882547eb5 · PILHA-DA-BATIDA-RECALCULO-INLINE · censo · origem=Code
 
@@ -1149,137 +1273,4 @@ RESUMO: bloqueia 2 | fila 2 | commit dd9b5bbe037e823bad71a02ed1ff044929082440 | 
 
 Execução dos testes e identidade Git da cópia [nao verificado]. [nao verificado]
 
-## 28/12 04:06 · sessao e10d708ea572 · TXT-RESCISAO-DOMINIO · verificador · origem=Code
-
-RESUMO: bloqueia 3 | fila 3 | commit 8b177bb8d1c9617aaeca5bd842ca277e94022534 | proximo: devolver ao Ronald pelo teto da volta 2 | onde: app/colaboradores/services/estrutura.py:30
-
-## A. Os seis itens da volta 2
-
-1. **Corte — NÃO CURADO integralmente.** As quatro sequências originais ficam barradas quando os arquivos pertencem à empresa editada. Restam dois caminhos de duplicação descritos abaixo. `app/colaboradores/services/estrutura.py:25-37`
-2. **PDF — CURADO.** Nome, código e PK vêm da classificação materializada. Referência por PK e aviso explícito de código repetido. `app/folha/validacao_pdf.py:66-77,106-119`
-3. **Retrato sem lavratura — CURADO.** O marcador de nascimento sem conta deixa de comprovar cobertura. A linha anteriormente lavrada conserva a cobertura. `app/folha/services/rescisao_txt.py:104-110`
-4. **Ordem inversa — CURADO na prova escrita.** Mensal pela rota real, espera pela trava, comparação dos bytes e participantes, rescisão vencedora. `app/folha/tests/test_rescisao_emissao.py:149-172,203-225`. Execução [nao verificado].
-5. **Homologação — CURADO.** Mesma autoridade mensal, recebendo as faltas recortadas até a saída. `app/folha/export.py:1184-1208` · `app/folha/services/rescisao_txt.py:125-132`
-6. **Fotografia inválida — CURADO para os casos exigidos.** Acesso conferido antes do recibo, validação das chaves e tipos, recusa antes da gravação. `app/folha/services/rescisao_emissao.py:44-71`
-
-## Três bloqueios
-
-**B1 — Mensal vigente de outra empresa escapa da guarda do corte.**
-
-- Gerar dezembro na empresa A, corte 28, incluindo determinada pessoa. Transferi-la pelo cadastro para B, inicialmente também com corte 28. Alterar B para 21, estando B sem arquivos próprios. A alteração passa porque a consulta mensal verifica somente arquivos de B. `app/folha/views.py:363-366` · `app/colaboradores/views.py:1573-1609` · `app/colaboradores/services/estrutura.py:30-37`.
-- Desligar a pessoa em 29/12 e emitir a rescisão após o encerramento do dia. Janeiro passa a começar em 21/12, enquanto o mensal de A cobriu até 27/12. A consulta rescisória procura somente janeiro e a soma alcança novamente os dias já pagos. `app/ponto/janelas.py:22-45` · `app/folha/services/rescisao_veredito.py:25-39` · `app/ponto/services/dia_pago.py:869-874`
-
-**B2 — Um corte permitido pode duplicar dinheiro dentro do primeiro TXT.**
-
-- Empresa sem arquivo, corte 28, com HE lavrada em 26/12. Alterar o corte para 21 e recalcular janeiro pelo fechamento. Ambas as operações são permitidas. `app/colaboradores/services/estrutura.py:25-38` · `app/ponto/views.py:1254-1281`
-- A nova lavratura escreve janeiro e conserva dezembro. A unicidade inclui mês e ano, permitindo duas linhas do mesmo dia. Ao desligar em 29/12, a rescisão soma ambas; a conferência de cobertura por dicionário não detecta a duplicidade. `app/ponto/services/fechamento.py:1469-1474` · `app/ponto/services/dia_pago.py:380-383,869-874,939-940` · `app/ponto/models.py:391-392`
-
-**B3 — HE cuja decisão mudou pode sair com dinheiro da decisão anterior.**
-
-- Autorizar HE e deixar a conta diária ser lavrada. Trocar a decisão para ciência pelo POST da Gestão HE. Enquanto a relavratura estiver pendente, ou se falhar, abrir e gerar a rescisão. A porta permite a troca e conserva a decisão mesmo quando o recálculo falha. `app/ponto/views.py:508-551` · `app/ponto/portas/he.py:212-251` · `app/ponto/services/fechamento.py:2417-2430`
-- A montagem soma a HE anteriormente lavrada, mostra ciência registrada e ignora a defasagem da decisão negativa. A fotografia também omite `he_dias`. Assim, inclusive a aba anterior pode continuar válida com dinheiro já desautorizado. `app/folha/services/rescisao_txt.py:35-48,111-124` · `app/folha/services/rescisao_veredito.py:77-96`
-- Há outra inconsistência no mesmo tratamento. Um retrato que conserva HE legitimamente lavrada pode classificá-la como excluída, embora a soma continue pagando-a. `app/ponto/management/commands/lavrar_dias_pagos.py:121-125` · `app/ponto/services/dia_pago.py:605-611` · `app/folha/services/rescisao_txt.py:43-48`
-
-## B e C. Portas cadastrais e efeitos da volta
-
-- Tela e Admin passam pela guarda. Cadastro novo, corte efetivamente igual e edição sem o campo permanecem permitidos. Outra porta produtiva que grave diretamente o campo [nao verificado]. `app/colaboradores/admin.py:9-44` · `app/colaboradores/views.py:643-666` · `app/colaboradores/services/estrutura.py:59-83`
-- Mensal da tela relê a empresa sob trava; comando já fazia essa releitura. Homologação mensal conserva a chamada anterior. `app/folha/views.py:215-218` · `app/folha/management/commands/regerar_txt_dominio.py:67-70` · `app/folha/export.py:1122,1201`
-- O teste cadastral tem 118 linhas diante do teto de 110 de x_8. `app/colaboradores/tests/test_empresa_corte_com_arquivo.py:118`
-
-## Conferência da gaveta
-
-1. **Fotografia e abas.** Assinatura vincula conta, pessoa e opções. Alteração das linhas, exclusões ou condições de geração provoca nova prévia. Repetição válida devolve a cópia. Não há prazo de expiração configurado no token. A exceção monetária é B3. `app/folha/views_rescisao.py:154-156,255-273` · `app/folha/services/rescisao_emissao.py:72-90`
-2. **Decisão HE.** Mesma porta e trilha da Gestão HE. Dia, total diário e limite são relidos; decisões vigentes impedem novo ato na gaveta, revogadas deixam de valer. Competência protegida é recusada antes da porta; exportada fora da guarda segue o recálculo individual autorizado. `app/folha/views_rescisao.py:118-136,205-225` · `app/ponto/models.py:1315-1319` · `app/ponto/portas/he.py:212-251`
-3. **Travas.** Empresas em PK crescente, colaborador, decisão. Mensal, marca paga e cadastro examinado conservam ordem compatível. Ciclo adicional [nao verificado]. A resposta relê após o atomic e detecta autorização posterior à lavratura, ressalvado B3. `app/folha/services/rescisao_veredito.py:237-250` · `app/folha/services/competencia_paga.py:101,123` · `app/ponto/portas/he.py:167,212-213` · `app/folha/views_rescisao.py:228-235`
-4. **Correção automática.** Oferece preparar correção do mesmo desligamento sem solicitação anterior. O motivo continua obrigatório e a emissão exige opções assinadas. A marca paga deixa de barrar a correção conforme o contrato. `app/folha/views_rescisao.py:142-156` · `app/folha/services/rescisao_veredito.py:190-211`
-5. **Marca de correção.** Exige autorização vigente posterior ao arquivo, dia previamente excluído e mesma saída. Ciência, revogação, segunda saída e arquivo substituído ficam fora. Readmissão normal limpa a data. Há a lacuna F1 abaixo. `app/folha/services/rescisao.py:49-64` · `app/colaboradores/services/desligamento.py:323`
-6. **Permissões.** Leitura, emissão e decisão têm controles distintos. Escrita relê ator e pessoa sob trava. Download filtra novamente o recorte atual. `app/folha/views_rescisao.py:148-155,194-220,240-264,324-331` · `app/folha/services/rescisao_emissao.py:44-51` · `app/colaboradores/mixins.py:231-257`
-7. **Cópia.** Conteúdo guardado diretamente, em UTF-8 como no mensal. Sem remontagem no download. `app/folha/views_rescisao.py:327-331` · `app/folha/views.py:350,679`
-8. **HTMX.** Cada formulário desabilita seu botão, indica o pedido no formulário e atualiza o mesmo alvo. HE inclui as opções pertinentes. As duas cascas incluem o tratamento global de 403/500. Geometria efetiva em 375 px [nao verificado]. `app/templates/folha/_rescisao_previa.html:3-7,41-76` · `app/templates/core/_dialogo.html:61-76` · `app/templates/base.html:405,416` · `app/templates/base_app.html:145,154`
-9. **Testes.** Os testes cadastrais não exercitam B1 ou B2. O teste de HE simula a relavratura e atualiza manualmente o dia pago; não prova B3. O navegador consome respostas 200/204 gravadas, sem provar o POST real, recálculo, 403/500 ou concorrência no servidor. `app/colaboradores/tests/test_empresa_corte_com_arquivo.py:39-118` · `app/folha/tests/test_rescisao_gaveta_he.py:124-139,162-231`
-10. **Escopo.** A volta altera a permissão cadastral de mudar corte e a releitura do mensal sob trava. A decisão HE continua delegada à porta existente. `app/colaboradores/services/estrutura.py:25-38` · `app/folha/views.py:215-218` · `app/folha/views_rescisao.py:219-221`
-
-## Fila
-
-- **F1.** HE autorizada antes do arquivo, mas ainda excluída quando ele sai, continua sem marca após a relavratura. Também ocorre ao corrigir antes da conclusão do recálculo. `app/folha/services/rescisao.py:49-64`
-- **F2.** POST anônimo, quando chega à view, devolve texto com HTTP 200. Diverge do redirecionamento para login usado pelo decorador da casa. `app/folha/views_rescisao.py:194-195,241-242` · `app/colaboradores/mixins.py:328-340`
-- **F3.** Mudança concorrente do catálogo de empresas é tratada no POST de HE, mas pode resultar em 500 no POST de emissão. `app/folha/services/rescisao_veredito.py:237-247` · `app/folha/views_rescisao.py:225-226,261-264`
-
-**Limite da verificação:** leitura estática concluída. Hash independente, execução dos 45 defeitos, incidência dos bloqueios em produção e prova do caso de origem na sombra [nao verificado].
-
-## 28/12 04:00 · sessao 7f6b3361e98a · PILHA-DA-BATIDA-RECALCULO-INLINE · construtor · origem=Code
-
-RESUMO: achado | produto 187 de 280, teste 340 de 340 | proximo: Code conferir a fixture fora da lista, executar RED-CERTO e mutantes | onde: app/ponto/tests/test_os6_turno_aberto_saida.py:468
-
-Diff construído na cópia, sem commit. Análise sintática dos nove arquivos e `git diff --check` concluídos. Certificação dos testes **[nao verificado]**. [nao verificado]
-
-## Decisões
-
-| Decisão | Construção |
-|---|---|
-| L2-1 | Prioridade financeira por chegada, entre colaboradores, seguida dos eventos comuns. `app/chamados/reconciliador.py:1683` |
-| L2-2 | Tarefa com prazo de 45 segundos, relógio monotônico, nova consulta após o vazio e exclusão dos eventos já lidos. `app/chamados/reconciliador.py:1674` |
-| L2-3 | Empresa → Colaborador → pedido, com releitura sob trava. `app/chamados/reconciliador.py:1769` |
-| L2-4 | Competências resolvidas pelos dias do pedido e pelo cadastro vigente. Percurso da REGEN preservado. `app/chamados/reconciliador.py:1779` |
-| L2-5 | Lavra e baixa na mesma transação, com propagação de falha técnica. `app/chamados/reconciliador.py:1783` |
-| L2-6 | Recuperação da obrigação sem pedido, inclusive da exclusão preservada na trilha e após desligar a chave. `app/chamados/reconciliador.py:1794` |
-| L2-7 | Pedido financeiro da batida excluído da entrega aos leitores ordinários. `app/chamados/reconciliador.py:1700` |
-| L2-8 | Fronteira de falha por colaborador e exclusividade do consumidor por cliente. `app/chamados/reconciliador.py:1732`, `app/chamados/management/commands/consumir_eventos_celula.py:18` |
-
-A espera de 45 segundos é informada pelo comando da tarefa. As chamadas diretas conservam a drenagem imediata, inclusive nos testes existentes com relógio congelado. `app/chamados/management/commands/consumir_eventos_celula.py:31`, `app/chamados/reconciliador.py:1655`
-
-## RED e defeito plantado
-
-Provas escritas. Motivo efetivo dos REDs e morte dos mutantes **[nao verificado]**.
-
-| Prova | Mutante literal proposto |
-|---|---|
-| Prioridade entre pessoas. `app/ponto/tests/test_batida_recalculo_fila_igualdade.py:36` | Retirar `Case(When(...), default=1)` do `order_by`, deixando `order_by('criado_em', 'pk')`. |
-| Chegada após o vazio. `app/ponto/tests/test_ponta_pequena_prazo_evento.py:159` | Substituir o ramo de espera por `break`, ou mover `agora = timezone.now()` para antes do laço. |
-| Cinco tentativas. `app/ponto/tests/test_batida_recalculo_fila_igualdade.py:49` | Retirar `.exclude(pk__in=lidos)` ou acrescentar `vivos.filter(tentativas__gte=5).update(recalculado_em=agora)` após a tentativa. |
-| Duas batidas, 300 minutos e zero HE. `app/ponto/tests/test_batida_recalculo_fila_igualdade.py:57` | Após `batidas = list(_bap(colab, inicio_busca, fim_busca))`, filtrar as marcas por `b.timestamp <= pedido_regen.criado_em`. |
-| Batida retratada. `app/ponto/tests/test_batida_recalculo_fila_igualdade.py:70` | Reintroduzir a marca antes da conta com `Batida.objects.filter(colaborador=colab, retratada_em__isnull=False).update(retratada_em=None, aprovada=True)`. |
-| Turno atravessando o corte. `app/ponto/tests/test_batida_recalculo_fila_igualdade.py:78` | Substituir os dias julgados pela data civil da batida. |
-| Corte alterado. `app/ponto/tests/test_batida_recalculo_fila_igualdade.py:93` | Substituir o conjunto de competências por `[(pedido['mes'], pedido['ano'])]`. |
-| Guardada e entregue fora da guarda. `app/ponto/tests/test_batida_recalculo_fila_igualdade.py:101` | Acrescentar `if competencia_entregue(colab.empresa_id, mes, ano): continue` antes da lavra. |
-| Recusa por falta do dia da jornada. `app/ponto/tests/test_batida_recalculo_fila_igualdade.py:109` | Passar `lavras_completas=completas` e substituir `if not lavrados` por `if not completas` na condição de falha. |
-| Erro técnico e veto transitório. `app/ponto/tests/test_batida_recalculo_fila_igualdade.py:120` | Substituir `propagar_falha=True` por `False` e permitir `baixar_pedido_recalculo(evento, agora)` independentemente do resultado. |
-| Recuperação da falha dupla, tripla e exclusão. `app/ponto/tests/test_batida_recalculo_fila_igualdade.py:128` | `recuperacoes = obrigacoes_sem_pedido_recalculo(...)` → `recuperacoes = []`. |
-| Retenção após quitação. `app/ponto/tests/test_batida_recalculo_fila_igualdade.py:147` | Retirar `quitar_recalculo_batida(pedido['batida_id'], dias)` da baixa financeira. |
-| Igualdade OFF/ON, HE, perguntas, veredito e representante. `app/ponto/tests/test_batida_recalculo_fila_igualdade.py:156` | `if not so_financeiro:` → `if True:`, ou retirar `perguntar_por_eventos(colab, lote, agora)`. |
-
-## Concorrência
-
-As sete intercalações foram escritas com `TransactionTestCase`, conexões independentes e barreiras. Execução PostgreSQL **[nao verificado]**.
-
-| Intercalação | Mutante literal proposto |
-|---|---|
-| Empresa antes do pedido. `app/ponto/tests/test_batida_recalculo_fila_concorrencia.py:35` | Antecipar a leitura por `.select_for_update()` do pedido para antes de `_colaborador_do_evento_travado`. |
-| Segunda batida durante a conta. `app/ponto/tests/test_batida_recalculo_fila_concorrencia.py:55` | Inserir, antes da emissão, `if EventoCelula.objects.filter(celula_id=cel.pk, processado_em__isnull=True, pedido_recalculo__isnull=False).exists(): continue`. |
-| Reenvio simultâneo. `app/ponto/tests/test_batida_recalculo_fila_concorrencia.py:70` | Antecipar `mesma = janela.filter(tipo=tipo).first()` e `mesma_chave = Batida.objects.filter(...).first()` para antes da trava, reutilizando esses resultados dentro dela. |
-| Edição concorrente. `app/ponto/tests/test_batida_recalculo_fila_concorrencia.py:77` | Inverter `travar_entrega(empresa_id)` e `PerguntaDisputa.trava_na_ordem(colaborador_id)`. |
-| Transferência entre descoberta e trava. `app/ponto/tests/test_batida_recalculo_fila_concorrencia.py:90` | Retirar a releitura `colaborador = consulta.get(pk=colaborador_id)` posterior às travas. |
-| Commit após fila vazia. `app/ponto/tests/test_batida_recalculo_fila_concorrencia.py:107` | Substituir a espera pelo `break` imediato. |
-| Falha entre lavra e baixa. `app/ponto/tests/test_batida_recalculo_fila_concorrencia.py:121` | Mover `baixar_pedido_recalculo(evento, agora)` para depois da saída do contexto transacional da lavra. |
-
-## Testes vizinhos [nao verificado]
-
-- Ordem de travas ampliada conforme o aval “Empresa, depois Colaborador, depois o pedido, na batida e na tarefa”. A trava do pedido recebe prova concorrente própria. `app/ponto/tests/test_o_outbox_celula.py:481`, `app/ponto/tests/test_batida_recalculo_fila_concorrencia.py:35`
-- Prazo e nova consulta controlados conforme “a tarefa olha a fila de novo até o fim do minuto dela”. `app/ponto/tests/test_o_outbox_celula.py:508`, `app/ponto/tests/test_o_outbox_celula.py:520`
-- Evento posterior ao encerramento passa a chegar após a primeira consulta vazia, conservando a asserção da decisão de HE. `app/ponto/tests/test_ponta_pequena_prazo_evento.py:159`
-
-## Achado fora da lista autorizada
-
-O teste em memória de `app/ponto/tests/test_os6_turno_aberto_saida.py:352` extrai o consumidor por AST. Sua fixture fornece apenas `F` e `Q`, além de uma versão simulada do módulo de fechamento. Os novos leitores, `Case`, `When` e o ajudante de travas exigem atualização dessa fixture. `app/ponto/tests/test_os6_turno_aberto_saida.py:468`, `app/ponto/tests/test_os6_turno_aberto_saida.py:517`
-
-A adaptação desse arquivo está fora da lista autorizada. O efeito sobre a execução do selo permanece **[nao verificado]**.
-
-## O que o lote 3 recebe
-
-- Quitação financeira durável, independente da retenção ordinária dos eventos. `app/ponto/portas/celula.py:1740`
-- Consulta das obrigações excepcionais e das exclusões ainda sem quitação. `app/ponto/registro_batida.py:354`, `app/ponto/registro_batida.py:373`
-- Tentativas excepcionais registradas na trilha e limite de cinco na recuperação. `app/chamados/reconciliador.py:1743`, `app/ponto/registro_batida.py:383`
-
-**Pendente de certificação:** RED-CERTO, mutantes, concorrência efetiva, suíte inteira, igualdade financeira e medida do caso de origem na sombra **[nao verificado]**. [nao verificado]
-
-_7852 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7854 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
