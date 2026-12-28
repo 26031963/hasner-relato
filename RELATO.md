@@ -19819,6 +19819,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**28/12 17:31:38 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:17677196aa (1236 car., na trilha privada)
+
 **28/12 16:59:59 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:8d76e215ec (4653 car., na trilha privada)
 
 **28/12 16:37:30 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:9ecec178bb (41 car., na trilha privada)
@@ -27415,3 +27417,11 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 17:26 recebido FOLGA-NO-RESOLVER-DIA-2812-1700 (corte Ronald; literal em logs/avais/FOLGA-NO-RESOLVER-DIA-2812-1700/x_1_aval.txt): obra nova e pequena, a folga num clique no Resolver dia; construtor depois da falta com abono e pouso só com ela no ar
 - 17:26 DESPACHO FOLGA-NO-RESOLVER-DIA-2812-1700: conferência, levantamento e construtor -> Codex | verificador -> Codex | caso na sombra, prova no navegador e pouso -> sessão | leitura final com APROVA-DIFF -> opus
 - 17:26 ENTRADA-DE-OBRA FOLGA-NO-RESOLVER-DIA: (1) o sistema já abona pela tela de ausências, mas no mês corrente o Resolver dia some quando a pessoa responde que faltou; (2) 4 pessoas e 4.800 min na 12 pelo Resolver dia, e 62 dias de falta aprovada em 44 pessoas: abaixo de 10, e é obra porque o corte a pede para a rotina do admin; (3) não cabe em aviso: falta o botão; (4) depende da falta com abono, por isso a vez é atrás dela; (5) teto 260 linhas de produto, 400 de teste e 1 volta
+- 17:31 colhido FOLGA-NO-RESOLVER-DIA logs/avais/FOLGA-NO-RESOLVER-DIA-2812-1700/r.rc (17:29 rc=0): conferência verde, 0 divergências; o Desfazer e o refazer cabem nas portas que existem, em duas operações na mesma transação. DESPACHO FOLGA-NO-RESOLVER-DIA: levantamento (censo_1) -> Codex
+- 17:31 colhido ORDEM-VIVA-1912-1012 logs/avais/A-12-SAI-DO-CAMINHO-2812-1725/r.rc (17:30 rc=1): a conferência não achou lei contra o corte; faltavam três coisas no meu plano (o prazo que cai, o caminho da tela com o aviso, e quantas noites ainda cabem). Plano completo e conferência refeita
+- 17:31 colhido CENTRAL-DE-ACAO-LISTA-F5 r_j2/r.rc (17:25 rc=1): 655 testes, 9 quedas, nenhuma de produto: três testes que não acompanhavam a volta, o mapa do código por refazer e o teste de dois clientes, que pede outra configuração. Acertado em 920e272c4 (refs/rescaldo/f5-j3); prova r_j3, dois clientes à parte (dois_clientes_j3), volta e releitura armadas
+- 17:31 superado CENTRAL-DE-ACAO-LISTA-F5 volta_j2/r.rc (17:25 rc=75): não correu, a prova caiu
+- 17:31 superado CENTRAL-DE-ACAO-LISTA-F5 verif_j2/r.rc (17:25 rc=75): não correu, a prova caiu
+- 17:31 colhido DIA-DA-BATIDA-JUIZ-UNICO r_p1/r.rc (17:27 rc=1): 288 testes, uma queda, num teste que fotografava a entrada cortada no marco; com a parte (1) os 9 minutos de antes contam, 744 no lugar de 735, e o extra segue 11. Acertado em 0b65540b5; prova r_p2 armada
+- 17:31 colhido ESCOPO-POR-BASE construtor_s1/r.rc (17:25 rc=0): a senha marcada e o bloqueio no desligamento prontos em cópia, 376 linhas de produto e 549 de teste, dentro do teto; falta a tela antiga dizer por que recusou, acerto de uma linha
+- 17:31 colhido ESCOPO-POR-BASE sonda_uac6: produção, só leitura: 27 contas nas duas versões da tela, só a conta 28 muda de setor, como o aval manda; e em 14 dias Atividades mostra os mesmos 735 atos da Gestão de campo, nenhum a mais e nenhum a menos, com 8 a 12 consultas por dia

@@ -1,7 +1,122 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 17:25** · publicado em **28/12/2026 17:26** (UTC-3)
+> Ultima resposta processada: **28/12/2026 17:31** · publicado em **28/12/2026 17:32** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 17:31 · sessao 53aef5adca18 · CENTRAL-DE-ACAO-LISTA-F3 · construtor · origem=Code
+
+RESUMO: achado | produto 12 de 15, teste 36 de 40 | proximo: Code executar RED-CERTO da D-1 e encaminhar saldo da D-2 | onde: app/ponto/signals.py:175
+
+## Decisões
+
+- **D-1 — Implementada.** O aviso 1 exige nascimento ou alteração efetiva de campo da apuração. A comparação reaproveita a versão anterior já carregada. O julgamento da célula continua em todos os casos. `app/ponto/signals.py:43-45,175-186`.
+- **D-2 — Pendente pelo aval da D-4.** O INSERT continua na transação original da porta. `app/ponto/registro_batida.py:230-233`.
+- **D-3 — Censo dos cinco receptores realizado.** Resultado abaixo.
+- **D-4 — Aplicada pelos seguintes três motivos.** [nao verificado]
+  1. O `SELECT pg_notify` tem erro engolido sem savepoint próprio. `app/ponto/realtime.py:42-46`.
+  2. O receptor de onboarding, fora da lista autorizada, pode propagar erro SQL e desfazer a batida. `app/colaboradores/signals.py:87-102`.
+  3. O atomic externo prolongaria as travas das escritas do núcleo e dos reconciliadores. `app/ponto/nucleo.py:61-64`, `app/chamados/services/fecho_runtime.py:164-172`.
+
+## D-3 — Receptores de `post_save`
+
+Consequências previstas caso se acrescentasse somente o atomic externo da D-2.
+
+| Receptor | Consequência de falha SQL para a batida |
+|---|---|
+| Núcleo | Risco de rollback por falha na leitura anterior ao atomic interno. `app/ponto/nucleo.py:45,61`, `app/ponto/signals.py:20-34`. |
+| Realtime | Risco de transação abortada após erro SQL engolido. `app/ponto/realtime.py:42-46`. |
+| Cartório | O juiz pode abortar a transação. O INSERT do aviso possui isolamento próprio. `app/ponto/signals.py:105-120`, `app/chamados/services/lista_resolver_lavrada.py:383-401`. |
+| Reconciliador | Tanto a reconciliação quanto o fechamento de adesão têm caminhos de erro engolido sem isolamento integral. Risco de rollback. `app/ponto/signals.py:269-292`. |
+| Onboarding | Erro propagado desfaria o INSERT da batida. `app/colaboradores/signals.py:87-102`, `app/colaboradores/services/colaborador.py:126-137`. |
+
+## RED-CERTO
+
+| RED | Defeito literal anterior | Resultado exigido após a cura |
+|---|---|---|
+| V1 | `com_fato=True` na gravação da selfie. `app/ponto/signals.py:177` da base. | Foto gravada e avisos iguais a `[dia]`. `app/api/tests/test_api_bater_pwa.py:108-112`. |
+| V2 | `batida=True` incondicional. `app/ponto/signals.py:178` da base. | Anotações conservam `avisos.count() == 1`. Mudanças de tipo e horário acrescentam avisos. `app/chamados/tests/test_avisos_resolver_chamados.py:133-158`. |
+| V3 | `with _batida_que_agenda_mensal(colaborador, timestamp)` sem atomic. `app/ponto/registro_batida.py:230`. | Pendente pela D-4. O teste existente fornece atomic externo. `app/chamados/tests/test_avisos_resolver_chamados.py:499-504`. |
+| V4 | `usando_savepoint=None` no julgamento da batida. `app/ponto/signals.py:100,185-186`. | Pendente pela D-4. Existe guarda de falha SQL do aviso na retratação. `app/chamados/tests/test_avisos_resolver_chamados.py:181-197`. |
+| V5 | Contagem existente de `3 * esperado` para SQL dos avisos. `app/ponto/tests/test_selo_chokepoint_escrita.py:334`. | Acréscimo previsto de zero consultas com a D-1. Medição efetiva [nao verificado]. |
+
+### Mutantes para o Code
+
+- **V1 e V2:** substituir o cálculo de `fato` por `fato = True`. Deve ressurgir o aviso duplicado. `app/ponto/signals.py:183-184`.
+- **V2:** substituir por `fato = created`. Devem faltar os avisos das alterações reais. `app/chamados/tests/test_avisos_resolver_chamados.py:153-158`.
+- **V2:** retirar `campos &= update_fields`. A alteração em memória excluída da gravação parcial produzirá aviso indevido. `app/ponto/signals.py:182`, `app/chamados/tests/test_avisos_resolver_chamados.py:147-152`.
+
+### V5 — Tetos antes e depois
+
+| Cenário | Antes | Depois previsto |
+|---|---:|---:|
+| Sem pergunta | 26 | 26 |
+| Três perguntas | 62 | 62 |
+| Órfã vetada | 32 | 32 |
+| Um furo fecha | 254 | 254 |
+| Três furos fecham | 318 | 318 |
+| Um furo fica | 148 | 148 |
+| Três furos ficam | 226 | 226 |
+
+Tetos preservados em `app/ponto/tests/test_selo_chokepoint_escrita.py:110-111,218,254,277,293,298`. A contagem executada antes e depois está [nao verificado].
+
+**LEI-AKITA:** origem=app/ponto/signals.py:175, testemunha=aviso 1, RED=V1 a V5 conforme D-4, quem-mais-le=app/chamados/services/lista_resolver_lavrada.py:459, juízes novos=0, padrão=Architectural Invariants + Fitness Functions.
+
+**Conferência:** diff sem erros de whitespace e sintaxe AST dos três arquivos alterados. Suíte, REDs executados, mutantes, latência, atomicidade e produção [nao verificado]. [nao verificado]
+
+## 28/12 17:30 · sessao 51603cefc66f · ORDEM-VIVA-1912-1012 · verificador · origem=Code
+
+RESUMO: vermelho | divergencias 3 | observacoes 10 | proximo: completar o plano | onde: x_1_aval.txt:4
+
+**DIVERGENCIA**
+
+1. O item 1 do plano omite a dispensa do prazo de estar no ar antes do TXT. O aval o derruba expressamente. Acrescentar essa dispensa. x_1_aval.txt:4; CLAUDE.md:31.
+2. Faltam duas entregas obrigatórias do aval: a linha com o caminho da tela de pagamento externo e o aviso no topo do RELATO com obras, pendências e ordem. Acrescentar ambas. x_1_aval.txt:8; x_1_aval.txt:15.
+3. A medida da madrugada precisa informar também quantas noites ainda cabem. Completar o item 6. x_1_aval.txt:10.
+
+**OBSERVACAO**
+
+1. O corte em si é compatível com a lei viva. Preserva os `!`, as provas e a decisão técnica da ordem. CLAUDE.md:194; .claude/skills/paradas-e-avais/SKILL.md:40.
+2. Preservar os trabalhos em andamento e o comboio já montado. x_1_aval.txt:9; x_1_aval.txt:12.
+3. A conta de admitido depois ainda precisa passar pela ENTRADA-DE-OBRA. app/docs/CORTES.md:2742.
+4. Outra espera viva fora da EMENDA e da fila nominal do plano: TOLERANCIA-SEM-LEITOR, incorporada à obra do juiz do turno. Já alcançada pelo item (1) do aval. app/docs/BACKLOG.md:1870.
+5. A ordem entre Folha e rescisão precisa respeitar a dependência efetiva das cópias. app/docs/CORTES.md:2976.
+6. Todo pouso que mudar conta deve cumprir o POUSO-REGRAVA. Dia anteriormente certo que passe a errado continua bloqueando. .claude/skills/dinheiro-e-exportacao/SKILL.md:30; x_1_aval.txt:7.
+7. A guarda contém somente 09/2026. A porta de exportação consulta o carimbo da própria competência. A ausência do TXT da 12 não bloqueia diretamente a 01. app/ponto/services/fechamento.py:39; app/folha/porta_export.py:1393.
+8. O cron mede a competência corrente e a anterior enquanto esta não tiver TXT vigente. A 12 permanece nessa varredura até deixar de ser a anterior imediata. app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:92; app/ponto/services/he_pendente_lavrado.py:344.
+9. A marca de pagamento externo responde pelo K10 e retira a cobrança. O K6 continua sem entrega. A trava da rescisão mantém a exclusão dos valores já pagos. app/folha/services/competencia_paga.py:58; app/chamados/services/cobranca_folha.py:79; app/docs/CORTES.md:2253.
+10. O risco automático é o tempo do ensaio. Se a duração ultrapassar o corredor, o render do cron recusa e a falta de ensaio verde pode barrar o deploy. app/config/crons.py:302; bin/deploy.sh:144.
+
+**NAO VERIFICADO**
+
+- Textos integrais de FALTA-COM-ABONO, AVISOS-ULTIMA-VOLTA, TXT-ULTIMA-VOLTA e DIA-PARTE-UM de 28/12. [nao verificado]
+- Estado real das cópias, duração atual do ensaio e selos em produção. [nao verificado]
+
+## 28/12 17:29 · sessao 6075a33b7537 · FOLGA-NO-RESOLVER-DIA · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 10 | proximo: registrar o corte e preparar o pedido do construtor | onde: CLAUDE.md:255 [nao verificado]
+
+**DIVERGENCIA**
+
+Nenhuma encontrada nas regras vivas conferidas. (CLAUDE.md:74,130,197 e 255)
+
+**OBSERVACAO**
+
+1. O-FOLGA-DIA-ERRADO permanece respeitada. O abono cadastrado não altera a escala nem cria veredito de folga. (app/docs/BACKLOG.md:1334)
+2. A célula soberana permanece respeitada. `lavrar_veredito` permite trocar a decisão humana sem alterar o DNA da escala. (app/ponto/portas/celula.py:1928–1959)
+3. O juiz novo está expressamente autorizado. Registrar sua frase literal e preservar todos os leitores do juiz anterior, inclusive a tarefa do dia. (CLAUDE.md:74; app/chamados/services/tarefa_do_dia.py:785)
+4. As duas funções de oferta confirmam o relato do aval. Na competência corrente, a oferta depende de pergunta viva sem resposta. `FALTA_DIA` materializa falta aprovada. (app/colaboradores/services/calendario.py:250–290; app/chamados/services/materializacao.py:1310)
+5. O Justificado cria ausência aprovada e fecha o fio. Hoje o motivo só é obrigatório com pergunta aberta, e a guarda `motivo_que_barra_ato_humano` depende de `ato_humano`. Os botões novos precisam das duas garantias. (app/ponto/services/veredito_celula.py:532–544,625–650)
+6. O rito da ausência aprovada cabe nas portas existentes. `abona_sobre_falta` permite a sobreposição, mas o desconto ainda soma faltas aprovadas nesta cópia. (app/ponto/precedencia.py:136–164; app/folha/export.py:125–143)
+7. Refazer é possível hoje mediante duas operações na mesma transação: `criar_ausencia` reabre a mesma linha como aguardando decisão, depois `decidir` aprova. A aprovação direta da rejeitada é recusada pela porta. Vale também para refazer Não trabalhou. (app/ponto/services/ausencia.py:604,1126,1277,1567)
+8. A ordem do item (6) está correta. Vence o maior par `(data, pk)`. Aprovar o abono antes de cancelar a falta mais nova também preserva a proteção contra reabertura das perguntas absorvidas. (app/ponto/turnos.py:2887–2922; app/chamados/services/materializacao.py:1362–1377)
+9. Os direitos existentes são `regularizar_batida` e `editar_ausencias`. (app/ponto/views.py:3584,2943)
+10. O rito do plano é compatível com a construção e o pouso. Se a cópia estiver empilhada, executar o import tardio com as duas bases previstas no corte vigente. (CLAUDE.md:330–333; app/docs/CORTES.md:2385)
+
+**NAO VERIFICADO**
+
+- Conteúdo do item (5) do FALTA-COM-ABONO-2812-1710, estado das dependências e ordem real da fila. [nao verificado]
+- Direitos da conta citada, cadastro real e números das sondas. [nao verificado]
+- Resultado funcional do caso de origem e do Desfazer, reservado à prova da construção. [nao verificado]
 
 ## 28/12 17:25 · sessao 4c54b914f3ef · ESCOPO-POR-BASE · construtor · origem=Code
 
@@ -909,93 +1024,4 @@ A1–A9 estão em `app/core/tests/test_contas_setores_atividades.py:43`. A10 amp
 
 LEI-AKITA: origem=app/core/atos_de_gestao.py:586, testemunha=leitor compartilhado da Gestão de campo, RED=A1 a A10, quem-mais-le=Histórico, gaveta, PDF e Atividades, juizes novos=0, padrao=Single Source of Truth.
 
-## 28/12 16:57 · sessao 944a626922b9 · CENTRAL-DE-ACAO-LISTA-F3 · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 4 | commit 4865582677e5c53dbce7eaca8609793ead0a8063 | proximo: devolver ao Ronald conforme x_1 | onde: app/ponto/signals.py:173
-
-## Bloqueios da volta
-
-1. **Selfie em dia sem célula gera aviso 1 em dobro.** O primeiro INSERT da batida emite 1. A API anexa a selfie, salva novamente a batida e dispara o cartório. O juiz dos dias inclui a própria marca mesmo quando seu dia permanece igual. O segundo aviso recebe outro UUID. `app/api/views.py:667,773`; `app/ponto/registro_batida.py:388,480`; `app/ponto/turnos.py:3272-3275`; `app/ponto/signals.py:113-117,173-178`; `app/chamados/services/avisos_resolver.py:7-11`.
-   - RED: ampliar `test_pwa_com_foto_nao_cria_disputa_de_foto`, garantindo dia sem célula, foto gravada e exatamente um aviso 1. `app/api/tests/test_api_bater_pwa.py:98-109`.
-   - Regressão da volta, no encontro dos bloqueios anteriores 2 e 3. Acrescenta uma emissão síncrona redundante no chão. `app/chamados/services/lista_resolver_lavrada.py:382-386`.
-
-2. **Aviso 1 da primeira batida pode nascer fora da transação do fato.** O POST real chama `registrar_batida` em autocommit. O contexto `_batida_que_agenda_mensal` apenas manipula um `ContextVar`. O INSERT da batida precede o sinal, cujo aviso abre outra transação. `app/config/settings/saas.py:83-92`; `app/api/views.py:400-402,667`; `app/ponto/registro_batida.py:31-39,230-233`; `app/chamados/services/lista_resolver_lavrada.py:382-386`.
-   - RED: ampliar `test_r16_aviso_dentro_da_transacao_do_ato` para executar a porta em `TransactionTestCase`, sem atomic externo, e conferir a transação dos dois INSERTs. O teste atual fornece a transação que falta na porta. `app/chamados/tests/test_avisos_resolver_chamados.py:472-477`.
-   - Classe distinta, introduzida na cura do bloqueio 3. Viola a entrega obrigatória de atomicidade do aviso. `app/docs/CORTES.md:2495`; `CLAUDE.md:166-170`.
-
-## Conferência dos três bloqueios anteriores
-
-- **Rótulo fechado na classe.** SILENCIO, REABERTURA, RETRATACAO e ABSORCAO chegam ao escritor comum e recebem 12. RESPOSTA conserva 11. As linhas auxiliares de projeção são excluídas da classificação quando existe ato efetivo. `app/chamados/models.py:2372,2567,3999,5361-5366`; `app/chamados/services/disputa_emissao.py:1871`; `app/chamados/services/materializacao.py:1265`.
-- **Selfie:** o aviso 2 indevido foi retirado. A foto recebida que resolve uma pendência continua produzindo resposta e validação pelas respectivas portas. `app/ponto/registro_batida.py:391-393`; `app/api/views.py:848-859`; `app/api/foto_recebida.py:86-97`.
-- **Dia sem escala:** o cartório reutiliza a consulta existente. Emite somente no ramo de célula inexistente, para dias do fato, preservando os retornos de futuro e turno aberto. `app/ponto/signals.py:113-142`; `app/ponto/services/cartorio.py:2443-2449,2480-2486`.
-- **Falha do aviso:** INSERT e sinal de falha têm isolamento próprio. A guarda escrita provoca erro SQL e exige preservação da retratação e da trilha. `app/chamados/services/lista_resolver_lavrada.py:382-401`; `app/chamados/tests/test_avisos_resolver_chamados.py:154-170`.
-- **Trava do consumidor:** consulta, ordem, limite e `skip_locked` preservados. O atomic interno usa `savepoint=False` dentro da fotografia já transacional. A renomeação não altera a tabela travada. `app/chamados/services/lista_resolver_lavrada.py:288-300,459-469,512-518`.
-
-## REDs
-
-- Rótulo cairia com 11 em vez de 12. Selfie cairia pela presença de 2. `app/chamados/tests/test_c7_tela_admin_encerra.py:290-296`; `app/api/tests/test_api_bater_pwa.py:98-109`.
-- Dia sem célula cairia pela frase envelhecida e ausência de 1. Retratação, exclusão, falha de emissão e rollback também cobram o novo aviso. `app/chamados/tests/test_avisos_resolver_chamados.py:116-131,154-194,472-477`.
-- R4/R5 são guardas negativas, compatíveis com o código antigo. Os selos cobram número de INSERTs, seus três SQL e os tetos restantes. `app/chamados/tests/test_avisos_resolver_chamados.py:133-152`; `app/ponto/tests/test_selo_chokepoint_escrita.py:324-335,403,437,449,564-570`.
-
-## Fila preservada — dono B2
-
-- Atribuição concorrente da fotografia consolidada. `app/chamados/management/commands/backfill_fio_morto_e4b.py:576-580`.
-- Cobertura conjunta de conflito, falha, savepoint e dois colaboradores. `app/chamados/tests/test_avisos_resolver_chamados.py:412-484`.
-- Devolução de acervo, validação conjunta e rollback da retratação. `app/chamados/tests/test_avisos_resolver_chamados.py:326-383`.
-- Agregação de INSERTs, redundâncias entre atos e cobertura dos tipos. `app/chamados/services/avisos_resolver.py:14-22`; `app/chamados/services/fio.py:2009-2012`.
-
-Execução individual dos REDs, latência, produção e identidade Git da cópia [nao verificado].
-
-## 28/12 16:56 · sessao 69190694326b · DATA-DIGITADA · verificador · origem=Code
-
-RESUMO: vermelho | divergencias 1 | observacoes 7 | proximo: conferir saldo da gaveta antes do construtor | onde: app/docs/CORTES.md:3019
-
-**DIVERGENCIA**
-
-- O aval inclui o Dia a dia no conserto. O corte anterior manda a “cura junto da proxima mudanca daquela gaveta”. O saldo continua registrado, e a gaveta inclui justamente o parcial que será alterado. Menor correção: incluir a cura pendente no escopo ou dispensá-la expressamente por corte. app/docs/CORTES.md:3019, app/docs/BACKLOG.md:3078, app/templates/core/partials/_supervisor_gaveta.html:32.
-
-**OBSERVACAO**
-
-1. A dispensa do contrato e do bloqueio pela ENTRADA-DE-OBRA é literal no aval fornecido. CLAUDE.md:255-283.
-2. Confirmado: `data_declarada` dispara `change` e substitui o próprio bloco. app/templates/colaboradores/partials/_fase_12x36.html:47-49.
-3. Confirmado também no Histórico e no Dia a dia. app/templates/core/partials/_painel_campo_historico.html:2-8, app/templates/core/partials/_painel_campo_dia.html:8-9, app/templates/core/partials/_supervisores_script.html:736-755.
-4. O painel de vínculo tem início da apuração e âncora, sem campo de fim. app/templates/colaboradores/partials/painel_vinculo.html:172-189.
-5. Há candidato com duas datas na tela Resolver. A mudança dispara busca e desabilita os campos, embora preserve o formulário. Deve entrar na investigação da classe. app/templates/chamados/resolver.html:35-41, app/templates/chamados/partials/_js_resolver.html:63-96,229-239.
-6. FRONT SEM SMOKE não alcança os três parciais citados. Alcançará eventual alteração em `static/js/`, service worker, bases ou seus includes. app/docs/LEIS.md:101, .claude/skills/front-ui/SKILL.md:15-16.
-7. O rito proposto é compatível. Nomear o padrão antes da construção e respeitar os 30 minutos do comboio, com bateria por árvore certificada. CLAUDE.md:62-70, app/docs/CORTES.md:3120-3129.
-
-**NAO VERIFICADO**
-
-- Registro do novo aval na cópia, reprodução no Chromium, impacto em produção e identidade da tela mencionada com início e fim. [nao verificado]
-
-## 28/12 16:56 · sessao 8dfbe4d5ab01 · - · - · origem=Ronald (tmux)
-
-### Vínculo, gatilho e gravação
-
-- **TEM O DEFEITO** em `data_declarada`. O `change` faz GET com `modo_inicio=declarada`, mês, ano, âncora e template, substituindo o próprio `#fase-PK` por `outerHTML`. `app/templates/colaboradores/partials/_fase_12x36.html:2-5,47-50`.
-- O campo externo `data_inicio` dispara o mesmo GET por `change from:#vinc-inicio-PK`, mas permanece fora do alvo. **TEM MUDANÇA MAS NAO TROCA O PROPRIO CAMPO**. `app/templates/colaboradores/partials/painel_vinculo.html:170-185` e `_fase_12x36.html:4`.
-- A rota GET apenas lê e projeta. `app/colaboradores/urls.py:15`, `app/colaboradores/views_fase.py:37-135`, `app/escala/services/fase_na_tela.py:188-238`.
-
-### POST e trilha
-
-- `data_inicio` vem do campo externo, atualizado pelo script após a troca. `data_ancora` vem do hidden interno. `confirm_txt` vem do hidden preenchido pelo clique em Salvar. `app/templates/colaboradores/partials/painel_vinculo.html:178-185`, `_fase_12x36.html:20,55`, `_salvar_vinculo.html:4-6`.
-- O POST passa esses valores ao juiz. `modo_inicio` e `data_declarada` são consumidos pelo GET, enquanto o POST lê `modo` e as datas já projetadas. `app/colaboradores/views.py:524-539`, `app/colaboradores/services/vinculo.py:96-184`, `app/colaboradores/views_fase.py:86-100`.
-- O executor cria ou atualiza a vigência com início e âncora explícitos. O histórico grava de/para, início, turno, autor, motivo, vigência e observações com `confirm_txt` e impacto calculado. A auditoria grava criação ou alteração com fotografia final das datas. `app/colaboradores/services/vinculo.py:297-336,383-416`, `app/colaboradores/services/historico_vinculo.py:7-17`, `app/core/auditoria.py:8-24`.
-
-### Ordem htmx
-
-As duas cascas carregam htmx 1.9.10 da CDN em `app/templates/base.html:19` e `app/templates/base_app.html:19`.
-
-A versão local de teste processa primeiro OOB (`je → Ce → Ee`), depois o alvo principal (`Fe`), e finalmente executa os scripts no settle (`m → Oe → Nt → At`) após `htmx:afterSwap`. O atraso padrão é 20 ms. `app/core/tests/vendor/htmx-1.9.10.min.js:1`.
-
-O botão novo pode aparecer antes de o script atualizar `data_inicio`. `app/templates/colaboradores/partials/_fase_12x36.html:55,61`, `_salvar_vinculo.html:1-6`. A fila de `hx-sync` também pode ser liberada antes desse settle. `app/core/tests/vendor/htmx-1.9.10.min.js:1`.
-
-### Decisões propostas
-
-- Marcar apenas os campos que se substituem. Distinguir teclado de calendário com eventos delegados, disparando a projeção na saída, no Enter ou imediatamente na escolha do calendário.
-- Enter cancela o submit e confirma a projeção. Validar a data antes do disparo.
-- Preservar a intenção de Salvar no formulário estável enquanto a projeção termina. No `htmx:afterSettle`, reler as datas, o botão OOB e a confirmação e enviar uma única vez, se a projeção válida corresponder à data digitada.
-- Data incompleta, erro ou veto impedem o POST e mostram a mensagem da casa.
-- Validar a sequência, incluindo clique direto em Salvar, com teclado e calendário no Chromium das duas cascas. Implementação e resultado desses testes [nao verificado]. [nao verificado]
-
-_8056 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8059 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
