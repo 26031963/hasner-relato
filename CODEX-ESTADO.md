@@ -1,7 +1,65 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 01:50** · publicado em **28/12/2026 01:50** (UTC-3)
+> Ultima resposta processada: **28/12/2026 01:55** · publicado em **28/12/2026 01:55** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 01:55 · sessao 90e5bca56686 · CHAMADOS-NAO-LIDO-FORA-DA-TELA · leitura · origem=Code
+
+RESUMO: verde | mesma classe: nao | decisao: i | perguntas de lei: 0 | proximo: retriar a releitura e encaminhar ao opus final | onde: CLAUDE.md:166-177 [nao verificado]
+
+### 1. Mesma classe?
+
+**Não.**
+
+- x_2: «regressão no registro de autoridades». Pendência órfã após a cura do cartão, agora retirada com nota de baixa. (app/core/juizes.py:830-832)
+- x_1: «D-5, retirada prematura da lista». Deficiência na granularidade do selo de relógio, já registrada desde 06/11. (app/core/tests/test_selo_teste_sem_relogio.py:28-35; app/docs/BACKLOG.md:2324)
+
+### 2. Os fatos de x_6 conferem?
+
+- **Sim, o selo obriga a retirada.** Qualquer ocorrência textual de `freeze_time`, inclusive no import, faz `le_relogio_solto` retornar zero antes da análise AST. (app/core/tests/test_selo_teste_sem_relogio.py:28-45)
+- Se qualquer uma das linhas voltar, `test_a_lista_so_encolhe` falhará, pois `curados = lista - soltos` deixará de ser vazio. (app/core/tests/test_selo_teste_sem_relogio.py:72-74)
+- Conferem os relógios ainda soltos e o único método congelado em cada arquivo. (app/chamados/tests/test_c3_meus_arquivados.py:34-36,63-73; app/chamados/tests/test_meu_atendimento_caracterizacao.py:64,79,93,124)
+- Contagem estática da lista atual: **426 entradas**, contra 428 informadas em x_6. Os dois nomes estão ausentes. (app/core/tests/testes_sem_relogio.txt:36-37,103-109)
+- Os totais de 2.758, 800 e 72 arquivos vêm de x_6. Medição independente na main [nao verificado].
+- Há uma divergência de contagem: x_6 situa os 72 na main entre arquivos já congelados e diz que os dois arquivos desta obra ainda não tinham congelamento naquela árvore. Portanto, a inclusão dos dois nos 72 [nao verificado].
+
+### 3. Quanto afeta?
+
+- **Achado D-5:** zero colaboradores, zero minutos por competência, zero alteração de tela, dado ou dinheiro. O comportamento afetado é o da classificação dos arquivos de teste. (app/core/tests/test_selo_teste_sem_relogio.py:48-74; x_6)
+- A obra de produto tem impacto histórico registrado de 194 pessoas e 272 chamados fora da tela. (app/docs/BACKLOG.md:3041)
+
+### 4. Bloqueios de pouso [nao verificado]
+
+Aplicação individual do PRINCÍPIO (CLAUDE.md:166-174).
+
+| Bloqueio | Resultado para D-5 |
+|---|---|
+| Dinheiro errado | Não. Selo de teste. (app/core/tests/test_selo_teste_sem_relogio.py:66-74) |
+| Competência exportada | Não. Mesmo fundamento. (app/core/tests/test_selo_teste_sem_relogio.py:66-74) |
+| Dado corrompido ou sem volta | Não. Lista textual de testes. (app/core/tests/testes_sem_relogio.txt:1-3) |
+| Regressão criada pela volta | Não. A dispensa indevida já está no selo e antecede esta volta. (app/docs/BACKLOG.md:2324; x_6) |
+| Bug provado por porta de produção ou dado real | Não. Possível falha do teste na virada do dia, reprodução [nao verificado]. (app/chamados/tests/test_c3_meus_arquivados.py:34,63-68) |
+| Entrega obrigatória | **D-5 cumprido literalmente**, conforme pedido x_5 e lista atual. (app/core/tests/testes_sem_relogio.txt:36-37,103-109) |
+| PRONTO da fatia | O achado não contradiz o resultado exigido de abrir a conversa e zerar o número, coberto pelo teste. (app/docs/CORTES.md:2279-2281; app/chamados/tests/test_chamado_interno_fatia2.py:386-402) |
+
+O saldo de 426 confirma a redução líquida de duas entradas. A ausência de outras substituições na lista contra a BASE, sem acesso ao diff original, fica [nao verificado].
+
+**Não há dúvida material sobre a classificação de D-5.** Suite inteira, identidade Git da cópia e prova efetiva do caso de origem permanecem [nao verificado] e sujeitos aos respectivos portões de pouso. (CLAUDE.md:46-49,175-178) [nao verificado]
+
+### 5. Decisão
+
+**DECIDIDO PELA LEI — PRINCÍPIO e ENTRADA-DE-OBRA (5): opção (i) | contestável.** O achado estrutural remanescente segue para a obra dona do selo, respeitando o teto esgotado. (CLAUDE.md:172-178,277-281)
+
+A opção (ii) exigiria dois decoradores de classe, com duas linhas entrando e duas antigas saindo. Os arquivos estão fora do recorte autorizado em x_5 e a volta extra acabou. O aval literal x_3 não autoriza outra construção. (CLAUDE.md:31-32,231-242; app/chamados/tests/test_c3_meus_arquivados.py:19,72; app/chamados/tests/test_meu_atendimento_caracterizacao.py:19,93)
+
+**Antes do pouso:** [nao verificado]
+
+- A sessão deve conferir e retriar x_1 como `achado | bloqueia 0 | fila 2`, preservando a fila herdada, e registrar a triagem `descartado` quanto ao bloqueio. (.claude/skills/cura-e-selos/SKILL.md:42-50; .claude/skills/codex-e-agentes/SKILL.md:61-67)
+- Anexar a decisão à leitura final do opus. A migration exige suite inteira verde e `APROVA-DIFF` da árvore correspondente antes do merge. (app/chamados/migrations/0064_origem_mensagem_dp.py:4-16; CLAUDE.md:163-177; bin/disjuntor.py:2684-2694)
+
+### 6. Nome canônico existente
+
+**SELO-SEM-RELOGIO-JULGA-ARQUIVO**, pertencente à **ESMERIL-V2**, aberto desde 06/11 e descrevendo precisamente o mesmo defeito. Registrar ali o saldo, incluindo os dois arquivos desta obra. (app/docs/BACKLOG.md:2324)
 
 ## 28/12 01:50 · sessao 61c8a0ba643d · CHAMADOS-NAO-LIDO-FORA-DA-TELA · verificador · origem=Code
 
@@ -1303,20 +1361,4 @@ O painel vigente guarda o fio apenas na página, já remove o armazenamento lega
 
 A main também registra a prova adicional de 50 perguntas reais trazidas por Ronald e a precedência de F5 e Folha etapa 3. `app/docs/BACKLOG.md:3090`; `app/docs/RELATO.md:26372`.
 
-## 28/12 00:48 · sessao 604d4f241db3 · - · - · origem=Ronald (tmux)
-
-**Catálogo e arquivos:** reaproveitar os leitores, validação, projeção, formatação, auditoria e testes do material guardado. Adaptar identidade, data de referência e colunas das recusas. CORTES.md:2896-2902. [nao verificado]
-
-**Achados da main**
-
-- Os leitores plurais de férias usados no código guardado não estão na cópia. Existem os leitores singulares em app/ferias/situacao.py:138,309. A implementação guardada dos plurais está [nao verificado].
-- `celulas_do_periodo` ainda não aceita `campos=`. O carregador oficial de vínculos está em app/escala/alimentacao.py:54,346.
-- PDF e CSV hoje são produzidos pelo Gerador em app/relatorios/views.py:1431,1495,1539-1561. Os auxiliares genéricos guardados não aparecem integralmente no anexo.
-- A permissão e visibilidade permanecem nos leitores de app/colaboradores/mixins.py:238,322.
-- O escritor estrito permanece em app/core/observ.py:94-110.
-
-**Teto proposto:** catálogo 1.650 linhas de produto e 1.900 de teste, arquivos 350 de produto e 800 de teste, incluindo as duas voltas. Estimativa de planejamento [nao verificado]. [nao verificado]
-
-Inventário dos símbolos, censo de arquivos, seis guardas e mutantes literais enviados ao agente principal. A verificação independente da referência guardada não foi possível [nao verificado].
-
-_7792 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7793 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
