@@ -26753,3 +26753,10 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 05:26 colhido FOLHA-GESTAO-ETAPA-3 r_e3/r.rc (05:25 rc=1): blocos 1 a 3 na pista, 2.441 testes da Folha, 14 quedas: 10 do teste de navegador, que compara o formulário antigo campo a campo; 2 de montagem de teste novo; 2 a apurar se são do produto (link do dia de HE por motivo e a segunda abertura depois de aprovar). Nenhum número errado
 - 05:26 superado FOLHA-GESTAO-ETAPA-3 verif_e3/r.rc (05:26 rc=75): esperava a prova verde; volta com o commit novo
 - 05:26 DESPACHO FOLHA-GESTAO-ETAPA-3: bloco 5, as 14 quedas (construtor_b5) -> Codex construtor, atrás do commit do bloco 4
+- 05:46 colhido FOLHA-GESTAO-ETAPA-3 construtor_b4/r.rc (05:32 rc=0): bloco 4 em 0b070d8a9, a célula do dia sai enxuta e o frescor faz 2 consultas no lugar de 16
+- 05:46 colhido FOLHA-GESTAO-ETAPA-3 construtor_b5/r.rc (05:42 rc=0): bloco 5 em 17a2a5bf4, as 14 quedas eram de montagem de teste, 0 linhas de produto
+- 05:46 colhido FOLHA-GESTAO-ETAPA-3 igual_b4/r.rc (05:43 rc=0): números iguais aos da tela anterior nas quatro empresas e em Todas, 12 e 11/2026; peso 343 -> 186 ms na maior empresa e 391 -> 209 ms em Todas, contra 183 e 194 de hoje na mesma rodada; peso_b4 repete alternando nova e hoje para dizer se sobra diferença
+- 05:46 colhido PILHA-DA-BATIDA-RECALCULO-INLINE construtor_f2l2/r.rc (05:35 rc=0): bloco 2 da fatia 2 em e3f927d86; derruba dublês de 7 módulos sem banco, pedido próprio construtor_f2d
+- 05:46 DESPACHO PILHA-DA-BATIDA-RECALCULO-INLINE: bloco 3 (construtor_f2l3) e dublês (construtor_f2d), sem arquivo em comum -> Codex construtor, as 2 vagas cheias
+- 05:46 CENTRAL-DE-ACAO-LISTA-F5: r_v9 com 7 quedas no código certo, 6 de montagem de teste e 1 do contador de chamados da cobrança, que tinha saído da função declarada; acertadas em b6d7926c5. A que ia e vinha tem causa: outro teste apaga o cadastro de tipos de ausência
+- 05:46 ESCOPO-POR-BASE: dos 34 defeitos dos quatro pontos, 2 passavam (lista vazia e menu do plano); teste acertado em e2edc31d6, r_quatro4 e verif_quatro4 armadas, em cópia
