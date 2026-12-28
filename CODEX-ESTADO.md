@@ -1,7 +1,46 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 05:11** · publicado em **28/12/2026 05:11** (UTC-3)
+> Ultima resposta processada: **28/12/2026 05:17** · publicado em **28/12/2026 05:17** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 05:17 · sessao e2a4aa6bfc02 · ESCOPO-POR-BASE · verificador · origem=Code
+
+RESUMO: bloqueia 5 | fila 8 | commit 3124030f54ebc542abe2501e436014887eda4e72 | proximo: voltar ao Ronald | onde: app/core/credenciais.py:298
+
+## Bloqueios
+
+1. **P1 — Troca da própria senha durante a promoção.** C redefine a senha de T, entra como T e inicia uma troca de senha. S promove T depois da conferência da senha atual e antes da gravação. C prossegue, sobrescreve a provisória e consegue entrar como superusuário. O escritor não relê a credencial sob trava. Mesma classe do bloqueio 1 de x_4. `app/core/views.py:286-299`, `app/core/credenciais.py:298-306`, `app/api/views.py:2880-2915`, `app/api/views_core.py:1203-1238`. RED faltante: intercalar a promoção no RED70 e exigir a sobrevivência da provisória.
+
+2. **P1 — WebView atravessa a promoção.** C autentica a emissão do link como T. S promove T e inutiliza os tokens existentes. C conclui a emissão depois disso e consome o novo link. O bridge autentica com a conta já promovida. Também há janela entre marcar o token consumido e carregar seu usuário. Mesma classe do bloqueio 1 de x_4. `app/api/views.py:2995-3024`, `app/core/credenciais.py:267`, `app/core/views.py:1252-1259`. RED faltante: intercalar a promoção nos dois momentos do bridge real.
+
+3. **P2 — Provisória apresentada na ficha errada.** S confirma a promoção de T, seleciona outra conta enquanto o POST está pendente e recebe a resposta depois de carregar a segunda ficha. A senha de T substitui essa ficha sem identificar T. O reset anterior identifica expressamente o titular. Regressão da volta. `app/templates/core/config/usuarios_ad.html:112-125,185-192,220-228`. RED faltante: variante do navegador da linha 191 com resposta retida e seleção de outra conta.
+
+4. **P3 — Agendamento substituído pode voltar.** C agenda T para D1 e inicia edição ordinária do cadastro. S promove T e substitui o agendamento por D2. C conclui o save antigo, restaurando D1 e seu motivo. O histórico de D1 continua existente e o cron aceita essa intenção antiga, bloqueando T. Mesma classe de corrupção silenciosa do bloqueio 5 de x_4, agravada pela dispensa de ator na efetivação. `app/colaboradores/views.py:1601-1606`, `app/colaboradores/services/colaborador.py:159-168`, `app/colaboradores/services/desligamento.py:161-187,200-209`. RED faltante: variante intercalada do RED22.
+
+5. **P5 — Formulário antigo ainda restaura CPF.** C abre a edição de uma conta comum com CPF A. S altera para B. C envia o formulário antigo depois da alteração. A view carrega B, interpreta A como troca intencional e grava novamente A na pessoa e na conta. O teste atual intercala somente depois da leitura da instância. Mesma classe do bloqueio 5 de x_4. `app/templates/colaboradores/editar.html:48`, `app/colaboradores/views.py:1492-1496,1561-1569,1601-1606`. RED faltante: GET anterior à alteração e POST posterior, exigindo preservação de B.
+
+## Demais conferências
+
+- **P1:** promoção sequencial troca a senha dentro do atomic. Rebaixamento conserva a senha. Senha anterior, sessão anterior, JWT carimbado e token WebView pendente têm provas sequenciais. `app/core/views_usuarios.py:83-105`, `app/core/tests/test_chave_contas.py:151-189`.
+- **Admin:** criação por comum recusada. Promoção de conta existente troca a senha dentro da transação. `app/core/admin.py:117-118,153-174`. Troca obrigatória pelo login nativo [nao verificado].
+- **Sigilo:** a provisória fica fora dos valores da trilha e da URL construída. A prova consulta LogAuditoria e LogEntry. Vazamento por infraestrutura, cookies ou logs externos [nao verificado]. `app/core/credenciais.py:112-126,244-268`, `app/core/tests/test_chave_contas.py:187-189`.
+- **P2:** promoção, rebaixamento e recusa sequenciais coerentes. Os demais chamadores encontrados são testes. `app/core/views_usuarios.py:84-105`, `app/templates/core/config/usuarios_ad.html:179-195`, `app/core/tests/test_u1_niveis.py:37-56`.
+- **P3:** agendar conta já superusuária exige a chave. O POST manual entrega sempre uma proposta. O cron passa `None`. `app/colaboradores/services/desligamento.py:173-175`, `app/colaboradores/views.py:1719-1721`, `app/colaboradores/management/commands/efetivar_desligamentos_agendados.py:45`.
+- **P4:** as quatro portas do Admin e a promoção adquirem Colaborador antes de User. Admissão cria User novo e a gaveta trabalha com LigacaoConta. Nenhum ciclo adicional demonstrado nesses caminhos. `app/core/admin.py:137-191`, `app/core/views_usuarios.py:91-92`, `app/colaboradores/views.py:1419-1449`, `app/colaboradores/services/estrutura.py:370-459`.
+- **P5:** os três chamadores de produção de `salvar_inteiro` foram contemplados. A releitura protege a instância antiga e a troca expressa sincroniza o login. `app/colaboradores/views.py:438,1603-1606,1660`, `app/colaboradores/services/colaborador.py:163-168`.
+- **P6:** contraprovas de leitura, senha, acesso, CPF intencional, desligamento e reativação comuns presentes. `app/core/tests/test_chave_contas.py:643-699`.
+- **P7:** os REDs sequenciais têm motivo de queda no código antigo. O navegador espera condições do DOM e troca o cliente antes de entregar a ficha, sem atraso fixo para acertar a recusa. Execução [nao verificado]. `app/core/tests/test_chave_contas.py:151-221,323-342,481-494,546-560`, `app/core/tests/navegador_com_portas.py:164-171`.
+
+## x_7 e defeito plantado
+
+- **Selo:** passou a aceitar trilha por chamada transitiva no mesmo arquivo. A retirada da trilha de `_gravar_acesso` continua acusando `definir_acesso`. A análise é existencial, sem garantia por ramo. `app/core/tests/test_bug116_credencial_deixa_trilha.py:199-224`.
+- **Travas:** o lote agora trava todos os PKs capturados ainda existentes, inclusive conta que deixou de satisfazer o filtro original. A exclusão conserva o filtro e o limite dos PKs. `app/core/admin.py:185-191`, `app/core/credenciais.py:61-62`.
+- **Teste sem banco:** a porta simulada recebe a credencial e continua examinando a cascata do desligamento. `app/chamados/tests/test_os6_relogio_memoria.py:225-274`.
+- **P8:** retiradas as duas menções a `is_superuser`, a guarda de `senha_de_promocao` ainda relê a conta promovida e recusa o ator comum. Isso alcança também a autopromoção. O atomic externo desfaz a gravação. Retirada também essa última guarda, o RED33 deve cair na comparação do retrato. `app/core/admin.py:153-174`, `app/core/credenciais.py:65-80,248-263`, `app/core/tests/test_chave_contas.py:83-87,437-441`. Falta prova isolada das guardas administrativas.
+
+**Fila:** sete saldos herdados, incluindo a gaveta retirada pelo teto, conforme x_5 e x_6, mais a prova isolada do P8, dono Testes. Persistência dos saldos no registro [nao verificado]. [nao verificado]
+
+Identidade Git, exploração em produção e resultados de execução [nao verificado]. Os bloqueios decorrem das portas de produção identificadas no código, pelo PRINCÍPIO de `CLAUDE.md:166-173`.
 
 ## 28/12 05:11 · sessao 1f19d33bb821 · PILHA-DA-BATIDA-RECALCULO-INLINE · construtor · origem=Code
 
@@ -1634,34 +1673,4 @@ Correção relevante do dia 17: nenhuma. Trabalhado 662 minutos e pausa paga zer
 
 Dias 5, 15 e 18 apresentam ambiguidades de enquadramento. Dia 2 exige verificar a saída antecipada de aproximadamente 10 minutos, conforme app/docs/LEIS.md:113.
 
-## 28/12 04:21 · sessao 3a2b562a777d · - · - · origem=Ronald (tmux)
-
-| Dia | Certa | Trab. | Paga | Motivo |
-|---:|---|---:|---:|---|
-| 24 | B | 420 | 0 | 22:50–06:50, pausa 60. Entrada antecipada conta, teto da pontualidade zero. CORTES.md:916, LEIS.md:113 |
-| 25 | nenhuma | 539 | 0 | 23:28–09:28, pausa 61. Madrugada anterior pertence ao dia 21; última E fecha pela posição. LEIS.md:119,158 |
-| 26 | B | 441 | 0 | Folga, 11:00–19:20, pausa 60, pontualidade zero. Trabalhado omitido em ambas [nao verificado]. LEIS.md:113,117 |
-| 27 | nenhuma | 114 | 11 | 14:40–16:34, pausa 49, retorno 17:22 aberto. Antecipação em turno diurno obedece L-097. CORTES.md:916,970; LEIS.md:80 |
-| 28 | A | 507 | 0 | 19:33–05:00, pausa 60. Madrugada pertence ao plantão do dia 25. LEIS.md:119 |
-| 29 | nenhuma | null | null | 17:57 aberto; 05:59 pertence ao plantão anterior. Total [nao verificado]. LEIS.md:119,122 |
-| 30 | nenhuma | 382 | 0 | 12:38–20:00, pausa incompleta pré-assinalada 60, antecipação inexistente. LEIS.md:79,82,117 |
-| 31 | B | 424 | 11 | 10:16–18:20, pausa 59. Teto líquido 430 menos 427 reais, atraso 3. CORTES.md:1122, LEIS.md:80,113 |
-| 32 | nenhuma | 300 | 0 | 08:20–14:36, pausas 13 e 63, atraso 20, antecipada 144. LEIS.md:80,113,154 |
-| 33 | B | 420 | 0 | 06:59–14:00, pausa 59, retorno 14:59 aberto. Próxima entrada após 16 horas. CORTES.md:908,970 |
-| 34 | nenhuma | 633 | 0 | 18:27–06:00, última marca coincide com HF, pausa pré-assinalada 60. LEIS.md:121, CORTES.md:973 |
-| 35 | A | 297 | 0 | 07:03–13:00, pausa 60. Bloco posterior ao marco sem autorização, turno diurno. LEIS.md:117, CORTES.md:916 |
-| 36 | nenhuma | 473 | 0 | 19:07–07:04, pausas 132 e 111, três pares. B omite duas marcas da madrugada. LEIS.md:119,121 |
-| 37 | nenhuma | 481 | 0 | Folga, 07:26–16:25, pausa 59. Pontualidade zero. LEIS.md:113 |
-| 38 | A | 371 | 11 | 14:00–21:10, pausa 59. Trabalho real 443 excede previsto líquido 430. CORTES.md:1122, LEIS.md:80 |
-| 39 | A | 651 | 0 | 19:14–07:05, pausa incompleta pré-assinalada 60, atraso limitado a 9. LEIS.md:79,113,119 |
-| 40 | nenhuma | 420 | 0 | 13:59–22:00, pausa incompleta pré-assinalada 60. Turno diurno, HE pendente. LEIS.md:79,117; CORTES.md:916 |
-| 41 | B | 548 | 0 | 08:50–18:54, pausa 57, ambas pontas longe, pontualidade zero. LEIS.md:80,118 |
-| 42 | B | 500 | 0 | 13:16–22:36, pausa 61, ambas pontas longe, pontualidade zero. LEIS.md:80,118 |
-| 43 | A | 661 | 0 | 11:28–23:30, pausa 61, turno noturno deslocado, pontualidade zero. LEIS.md:80,118 |
-| 44 | cadastro | null | null | Vínculos 6x1 e 12x36 sobrepostos com intervalos distintos. LEIS.md:71,72 |
-| 45 | sem resposta | null | null | Entradas consecutivas e turnos abertos impedem determinar pares; jornada de 17 horas suspeita. CORTES.md:1604 |
-| 46 | nenhuma | 660 | 0 | 06:00–18:00, pausa por duração pré-assinalada 60, HE recusada no turno diurno. CORTES.md:916,973 |
-
-Caminhos das fontes: `app/docs/LEIS.md` e `app/docs/CORTES.md`. O corte de 17/12 restringe a antecipação computada aos turnos que cruzam a meia-noite (`app/docs/CORTES.md:916`). A regra de unir pares foi emendada, convertendo o teto previsto + 4h em aviso (`app/docs/CORTES.md:911`). O noturno legal depende de cadastro da empresa e convenção, ausentes nos anexos (`app/docs/LEIS.md:84–86`).
-
-_7861 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7862 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
