@@ -19800,6 +19800,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**28/12 10:17:54 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:2a59bfa381 (322 car., na trilha privada)
+
 **28/12 10:15:56 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:8f2bba9ffa (644 car., na trilha privada)
 
 **28/12 09:37:41 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:2149cbd723 (463 car., na trilha privada)
@@ -26982,3 +26984,12 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 10:15 colhido FOLHA-GESTAO-ETAPA-3 laco_v1/r.rc (10:13 rc=0): dos dois bloqueios da volta 1, um é da mesma classe do anterior (Todas as empresas) e o outro não (filtro que se perde ao recarregar)
 - 10:15 DECIDIDO PELA LEI LACO-MEDE-IMPACTO-1712-1530, FOLHA-GESTAO-ETAPA-3: o caso da empresa inativa sai da volta 2 e fica registrado. Medido em produção às 10:14, por `universo_da_competencia`: 0 pessoas em empresa inativa ou de teste nas competências 09, 10, 11 e 12/2026, e não toca dinheiro | contestável
 - 10:15 DESPACHO FOLHA-GESTAO-ETAPA-3: volta 2 de 3, o filtro que se perde e duas diferenças de leitura (nome da empresa e cores do percentual) -> Codex construtor (construtor_v2), armado depois dos quatro pontos; teto de 25 linhas de produto e 60 de teste
+- 10:19 colhido CHAMADOS-NAO-LIDO-FORA-DA-TELA construtor_p6/r.rc (10:14 rc=0): a linha veio, uma só; pelo comando do selo, com ela o inventário fica verde e sem ela acusa a coluna. Gravada em c74c2ec6b
+- 10:19 CHAMADOS-NAO-LIDO-FORA-DA-TELA: junção sobre a cobrança da Central em cópia, com um conflito em app/chamados/views_cobrar.py; ficou o lado da cobrança, com a origem "sistema" na gravação única. 99 chamadas da porta de nota, nenhuma autoria do DP sem origem
+- 10:19 DESPACHO CHAMADOS-NAO-LIDO-FORA-DA-TELA: releitura só da linha e do conflito -> Codex (verif_p6); leitura final da junção -> opus, em paralelo
+- 10:19 colhido HORA-ESCRITA-LE-O-MES construtor_2/r.rc (10:16 rc=0): a cura menor, 12 linhas de produto; gravada em 1b524ce43. Prova na pista com 8 defeitos (r_v2)
+- 10:19 DESPACHO HORA-ESCRITA-LE-O-MES: leitura da cura menor -> Codex verificador (verif_3), abre com a prova verde
+- 10:19 colhido CENTRAL-DE-ACAO-LISTA-F4 medida_decidir/r.rc (10:15 rc=1): sem ninguém decidido, os cinco cliques deram de 1,65 a 1,89 s; a parte de depois da decisão caiu, porque o roteiro não criava a requisição corrente e o aviso não nascia. Defeito do roteiro; corrigido e largado às 10:17
+- 10:19 CENTRAL-DE-ACAO-LISTA-F5: bateria e pouso do c19s rearmados com o mesmo teto de antes, 10:45; abrem antes se saírem a medida da F4 e as leituras da HORA e da CHAMADOS | contestável
+- 10:19 superado CENTRAL-DE-ACAO-LISTA-F5 c19s/host/r.rc (10:18 rc=9): lançador trocado por mim no rearme, nenhuma bateria caiu
+- 10:19 colhido PILHA-DA-BATIDA-RECALCULO-INLINE verif_f1w2/r.rc (10:15 rc=0): fatia 1, volta 1: bloqueia 1, fila 1. Os quatro anteriores fecharam; o novo é uma passada que pode não acabar se chegar regeneração sem parar (app/chamados/reconciliador.py:1807); falta a triagem
