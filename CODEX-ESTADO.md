@@ -1,7 +1,58 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 10:46** · publicado em **28/12/2026 10:46** (UTC-3)
+> Ultima resposta processada: **28/12/2026 10:57** · publicado em **28/12/2026 10:56** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 10:57 · sessao d6613ebd0b67 · ESCOPO-POR-BASE · construtor · origem=Code
+
+RESUMO: verde | produto 422 de 520, teste 357 de 380 | proximo: Code confere RED, mutantes, suíte e verificador | onde: app/core/views_contas_setores.py:63
+
+### Decisões implementadas
+
+| Decisão | Entrega | Onde |
+|---|---|---|
+| D-1 | Duas rotas GET, guarda compartilhada e `never_cache`. | `app/core/urls.py:46`, `app/core/views_contas_setores.py:25` |
+| D-2 | Regra declarativa com 14 módulos e 33 direitos. | `app/core/regra_contas_setores.py:7` |
+| D-3 | Projeção consultando `tem_acao` direito por direito. | `app/core/views_contas_setores.py:53` |
+| D-4 | Comparação ordenada e direitos acompanhantes. | `app/core/views_contas_setores.py:79,167` |
+| D-5 | Prefixos JSP e JDP, demais em A decidir. | `app/core/views_contas_setores.py:48` |
+| D-6 | Acesso integral sem contagem de ganhos e perdas na lista. | `app/core/views_contas_setores.py:105` |
+| D-7 | Busca, setor optativo, contador e último acesso local. | `app/core/views_contas_setores.py:123`, `app/core/filtro.py:70` |
+| D-8 | Gaveta da casa, seletor e reabertura pelo endereço. | `app/templates/core/config/contas_setores.html:30` |
+| D-9 | Cinco colunas dos setores. | `app/templates/core/config/_contas_setores_setores.html:1` |
+| D-10 | Aviso de avaliação e controles de leitura. | `app/templates/core/config/contas_setores.html:5` |
+| D-11 | Contas e ligações consultadas em lote. | `app/core/views_contas_setores.py:100,129` |
+
+### RED-CERTO
+
+Mutantes propostos para execução pelo Code.
+
+| RED | Defeito literal a plantar | Trecho correto | Teste | [nao verificado]
+|---|---|---|---|
+| R1 | `if not usuario.is_active:` e remoção de `@require_GET` | `if not usuario.is_active or not usuario.is_superuser:` e `@require_GET` | `test_contas_setores_sombra.py:85` |
+| R2 | `if setor == dono: return 'Vê'` | `if setor == dono: return 'Faz'` | `test_contas_setores_sombra.py:109` |
+| R3 | `if any(direitos[d] for d in fazer): return 'Faz'` | `if all(direitos[d] for d in fazer): return 'Faz'` | `test_contas_setores_sombra.py:123` |
+| R4 | `conta.has_perm('colaboradores.rbac_' + d)` | `tem_acao(conta, d)` | `test_contas_setores_sombra.py:136` |
+| R5 | `PREFIXOS = {'SUP': 'SUP', 'DP': 'DP'}` | `PREFIXOS = {'JSP': 'SUP', 'JDP': 'DP'}` | `test_contas_setores_sombra.py:146` |
+| R6 | `return CAMPOS` em `_campos`; leitura individual das ligações | Inclusão condicionada ao leitor e `ligacoes_vivas().filter(usuario_id__in=...)` | `test_contract_filtro_universal.py:340`, `test_contas_setores_sombra.py:170` |
+| R7 | Retirar `'gerir_usuarios'` do fazer de Folha | `('editar_folha', 'gerir_usuarios')` | `test_contas_setores_sombra.py:186` |
+| R8 | Inserir `gerir_usuarios` literalmente no HTML ou link para `/contas-setores/acao/` | Rótulos em português e controles de leitura | `test_contas_setores_sombra.py:242` |
+| R9 | `history.replaceState(history.state, '', location.href)` | `history.replaceState(history.state, '', url)` | `test_smoke_contas_setores.py:59` |
+
+**Função da sonda de produção** — `core.views_contas_setores.acesso_hoje(conta)`. Devolve `direitos` e `modulos`. `app/core/views_contas_setores.py:63`.
+
+**Vizinhos examinados**
+
+- Censo dinâmico de rotas autenticadas em `app/core/tests/test_rota_pede_sessao.py:235`.
+- Censo de portas de escrita em `app/core/portas_da_tela.py:130`.
+- Varredura dinâmica de imports em `app/core/tests/test_contract_import_local_resolve.py:64`.
+- Nenhuma alteração adicional identificada nesses vizinhos pela leitura estática. Suíte [nao verificado]. [nao verificado]
+
+**Conferência pendente**
+
+AST dos sete arquivos Python conferido e `git diff --check` executado. RED, mutantes, suíte, navegador real, consultas e equivalência em produção aguardam certificação [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=app/core/views_contas_setores.py, testemunha=app/colaboradores/mixins.py::tem_acao, RED=R1 a R9, quem-mais-le=só esta tela, juizes novos=0, padrao=Single Source of Truth
 
 ## 28/12 10:46 · sessao 775823141db5 · HORA-ESCRITA-LE-O-MES · verificador · origem=Code
 
@@ -631,14 +682,4 @@ A alteração modifica a política de baixa do Transactional Outbox existente. L
 
 Certificação dos oito defeitos, identidade Git independente da cópia e efeito em produção [nao verificado].
 
-## 28/12 10:19 · sessao c119628e18f1 · CHAMADOS-NAO-LIDO-FORA-DA-TELA · verificador · origem=Code
-
-RESUMO: achado | bloqueia 1 | fila 0 | commit c74c2ec6b3769af80615511c47ee34a7ef024bca | proximo: conferir a cópia da junção | onde: app/chamados/views_cobrar.py:63
-
-1. **Isenção correta.** A porta aceita somente `pessoa`, `sistema` ou nulo. Nenhum escritor encontrado grava fala nessa coluna (app/chamados/services/nota.py:90-95).
-2. **Bloqueante.** A cópia ainda contém duas gravações, ambas com origem `sistema` (app/chamados/views_cobrar.py:63-65,147-149). A unificação em `_cobrar_pessoa` e a preservação dos dois lados permanecem [nao verificado]. A dúvida bloqueia (CLAUDE.md:170).
-3. A única coluna acrescentada pela migração 0064 está inventariada (app/chamados/migrations/0064_origem_mensagem_dp.py:8-14, bin/sombra_regras_pessoais.py:188).
-
-O selo e o mutante apresentados confirmam a eficácia da isenção (x_3_prova.txt:1-5). Identidade do commit da cópia [nao verificado]. [nao verificado]
-
-_7946 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7947 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
