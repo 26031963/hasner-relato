@@ -26498,3 +26498,9 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 01:36 DESPACHO CHAMADOS-NAO-LIDO-FORA-DA-TELA: core de novo -> pista | releitura dos 5 acertos -> Codex verificador | leitura final da junção -> opus
 - 01:37 colhido TXT-RESCISAO-DOMINIO r_e2c/r.rc (01:37 rc=0): gerar, corrigir e devolver o arquivo da rescisão, 21 defeitos plantados pegos, folha e colaboradores verdes; duas quedas em contratos são as que a base já trazia (test_a_classificar..., test_status_em_lote...). Leituras verif_v1cb e verif_e2b abertas no Codex
 - 01:37 vagas de construtor: as duas livres e sem obra andável. ESCOPO-POR-BASE (quatro pontos) espera a leitura da chave; FOLHA-GESTAO-ETAPA-3 e HAIKU-OPERADOR-PERGUNTA esperam F4 e TXT lidas; DIA espera a medida na sombra; PILHA-DA-BATIDA-RECALCULO-INLINE espera a LISTA no ar
+- 01:44 colhido TXT-RESCISAO-DOMINIO r_e3b/r.rc (01:41 rc=1): 104 de 107 testes da tela verdes, 3 vermelhos por causa do próprio teste (relógio do navegador congelado em dois, data esperada errada em um). Acerto só de teste em cd2104feb; prova e 20 defeitos de novo em r_e3c
+- 01:44 colhido TXT-RESCISAO-DOMINIO verif_e3/r.rc (01:41 rc=75): não abriu por falta do verde; refeita em verif_e3c
+- 01:44 colhido TXT-RESCISAO-DOMINIO verif_v1cb/r.rc (01:41 rc=0): a leitura da base bloqueia 3: o PDF de validação relê o cadastro, mudar o corte da empresa entre duas saídas pode repetir dias, e o retrato encobre dia sem conta
+- 01:44 colhido TXT-RESCISAO-DOMINIO verif_e2b/r.rc (01:42 rc=0): a leitura do escritor bloqueia 3: a mesma mudança de corte em duas sequências, e um teste obrigatório que falta (a ordem inversa entre rescisão e mensal)
+- 01:44 LACO TXT-RESCISAO-DOMINIO: segunda leitura com bloqueio, mesma classe pelo próprio laudo; nenhum construtor abre antes da decisão
+- 01:44 DESPACHO TXT-RESCISAO-DOMINIO: contagem em produção e decisão do LAÇO -> Codex leitura | prova da tela -> pista

@@ -1,7 +1,91 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 01:29** · publicado em **28/12/2026 01:29** (UTC-3)
+> Ultima resposta processada: **28/12/2026 01:42** · publicado em **28/12/2026 01:44** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 01:42 · sessao d542a97a10f8 · TXT-RESCISAO-DOMINIO · verificador · origem=Code
+
+RESUMO: bloqueia 3 | fila 1 | commit 351f7412c1a6dcb4bc5907de137f7525e8135f45 | proximo: volta B1e | onde: app/folha/services/rescisao_veredito.py:143
+
+### Bloqueios
+
+**1. Dois arquivos vigentes podem pagar os mesmos dias após mudança do corte da empresa.**
+
+- Sequência: corte 28, saída em 27/12, emissão de dezembro com HE de 26/12. Reativar, mudar o corte para 21, desligar novamente em 29/12, com dia lavrado em 28/12. A geração de janeiro inclui novamente 26/12. Ambos os participantes ficam vigentes. `app/colaboradores/services/desligamento.py:315-339`, `app/colaboradores/views.py:643-647`, `app/ponto/janelas.py:22-45`.
+- O veredito procura a data da saída ou a competência atual. A soma lê por intervalo civil, inclusive linhas lavradas sob a competência anterior. `app/folha/services/rescisao_veredito.py:133-145`, `app/ponto/services/dia_pago.py:869-874`.
+- A mesma lacuna permite repetir dias de um mensal vigente de dezembro na rescisão de janeiro após mudança do corte. `_mensais` consulta exclusivamente o mês e ano atuais. `app/folha/services/rescisao_veredito.py:25-38`.
+- Teste que falharia: emissão real das duas saídas, com mudança do corte, exigindo ausência de sobreposição. Variante com mensal vigente anterior. `app/folha/tests/test_rescisao_emissao.py:84-94` cobre somente competências sem esse recorte sobreposto.
+
+**2. A correção pode escolher o anterior errado e terminar em IntegrityError.**
+
+- Emitir A, saída 27/12, competência dezembro. Reativar e emitir B, saída 29/12, competência janeiro, ainda com corte 28. Alterar o corte para 21 e corrigir a saída para 27/12, com lavratura suficiente e motivo. Agora 27/12 pertence a janeiro, mas o veredito escolhe A pela data exata, ignorando B. `app/folha/services/rescisao_veredito.py:137-159`.
+- A prévia permite gerar. O escritor substitui A e tenta liberar o sucessor em janeiro, onde B continua vigente. A restrição física impede o ato e o atomic desfaz a gravação. `app/folha/services/rescisao_emissao.py:86-95`, `app/folha/models.py:288-290`.
+- Teste que falharia: ampliar o caso de preferência pela mesma data para executar a correção pela porta e exigir resposta de negócio conforme o aval. Hoje o teste encerra antes da escrita. `app/folha/tests/test_rescisao_veredito.py:218-228`, `x_4_aval_da_segunda_saida.txt:5`.
+
+**3. Prova obrigatória da ordem inversa ausente.**
+
+- Com cadastro estável, H12 exclui do mensal quem tem desligamento até o fim da janela. Contudo, a tela mensal carrega a empresa antes da trava de entrega. A conservação dessa resposta sob alteração concorrente do corte permanece [nao verificado]. `app/folha/export.py:1003-1008`, `app/folha/views.py:193-216`.
+- O teste existente fabrica o mensal vencedor e verifica somente a espera da emissão rescisória. Falta emissão vencedora seguida da porta mensal real, conferindo H12 e ausência de duplicidade, conforme exigido no pedido E2b. `app/folha/tests/test_rescisao_emissao.py:158-164`, `app/folha/tests/test_rescisao_veredito.py:37-43`.
+- Bloqueio por entrega obrigatória incompleta, nos termos de `CLAUDE.md:166-171`. Falha funcional da ordem inversa com cadastro estável [nao verificado].
+
+### Demais verificações
+
+- **Dobro:** dois operadores e correções sucessivas são serializados. Trocas de código e empresa preservam a identificação por PK no mensal da mesma competência. `app/folha/services/rescisao_veredito.py:25-38,148-159,233-247`.
+- **Fotografia:** compara integralmente identidade, recorte, linhas ordenadas, exclusões, avisos, recusas, situação, referências mensais, marca e vigente. As linhas gravadas vêm da montagem relida, com CRLF da fonte única. `app/folha/services/rescisao_veredito.py:72-98`, `app/folha/services/rescisao_emissao.py:60-90`, `app/folha/export.py:571`.
+- Histórico completo, instante da consulta e opções do ato ficam fora da fotografia. As opções são guardadas separadamente no recibo. Uma fotografia válida de outra pessoa diverge pelo PK. `app/folha/services/rescisao_veredito.py:78-105`.
+- **Repetição:** a recomposição exige sucessor ainda vigente e vínculo com a versão-base. Motivo diferente sozinho permite a mesma cópia. `_mesmo_conteudo` compara identidade, recorte, linhas e informativos, após as guardas atuais. `app/folha/services/rescisao_veredito.py:148-161`, `app/folha/services/rescisao_emissao.py:27-31,60-77`.
+- Correção sem mudança devolve `status='copia'`, sem novo arquivo ou trilha. B1f dispõe dessa resposta para informar o DP. `app/folha/services/rescisao_emissao.py:23-24,75-77`.
+- **Vigência:** a troca intermediária respeita a restrição condicional. Falha no último passo ou na trilha desfaz toda a operação. O bloqueio 2 impede a conclusão da correção, mas preserva o acervo anterior. `app/folha/services/rescisao_emissao.py:34,86-101`.
+- **Travas:** empresas por PK crescente, depois pessoa. Marca paga, cartório e HE seguem ordem compatível. A edição cadastral trava a pessoa antes do save. Nenhum ciclo adicional identificado nesses caminhos. `app/folha/services/rescisao_veredito.py:222-247`, `app/folha/services/competencia_paga.py:101`, `app/ponto/services/cartorio.py:1073-1099`, `app/ponto/portas/he.py:151-167`, `app/colaboradores/services/colaborador.py:152-161`.
+- **Permissão e trilha:** conta inexistente, inativa, ação retirada ou pessoa invisível antes da releitura são barradas. Geração e correção registram ator, anterior, sucessor, recibo e motivo, com trilha estrita no atomic. `app/colaboradores/mixins.py:231-258,315-325`, `app/folha/services/rescisao_emissao.py:44-58,97-101`, `app/core/observ.py:110,137-152`.
+- **Migration 0015:** aditiva sobre a 0014, com reversão de estado preservando acervo físico. Uma instalação física da versão antiga da 0015 seria recusada por falta do recibo ou divergência da restrição. Existência dessa instalação em produção [nao verificado]. `app/folha/migrations/0015_rescisao_e_quem_saiu_no_mensal.py:12-51,74-143`.
+- **Mensal e exportada:** o escritor novo grava exclusivamente as entidades rescisórias e a trilha. Conservação de linhas, bytes e hash tem teste próprio, cuja execução nesta leitura está [nao verificado]. `app/folha/services/rescisao_emissao.py:83-101`, `app/folha/tests/test_lista_do_mensal.py:240`.
+- **Contrato B1f:** estão disponíveis recusa, prévia modificada, emissão e cópia, com dados para identificar o arquivo anterior e os dias a acertar. Os bloqueios 1 e 2 deixam decisões de vigência sem resposta segura do servidor. `app/folha/services/rescisao_emissao.py:35-101`, `app/folha/services/rescisao_veredito.py:195-204`.
+- **Testes:** as asserções de identidade, unicidade, correção integral, repetição, permissão e rollback correspondem ao pedido. O conserto do relógio usa `montar_cena` nas classes vizinhas. RED executado e mutantes mortos, por conferência independente, [nao verificado]. `app/folha/tests/test_rescisao_emissao.py:64-198`, `app/folha/tests/test_rescisao_esquema.py:82-101`, `app/folha/tests/test_rescisao_txt.py:31-37`.
+
+### Fila
+
+- **B1f — fotografia malformada:** ausência de `rescisao_vigente` ou estrutura inválida pode levantar exceção antes da autorização e da resposta de negócio. Nenhuma gravação ocorre nesse caminho. A borda precisa devolver recusa inteligível. `app/folha/services/rescisao_emissao.py:51-58`, `app/folha/services/rescisao_veredito.py:101-105`.
+
+Impacto em produção, quantidade de pessoas atingidas e minutos duplicáveis [nao verificado].
+
+## 28/12 01:41 · sessao 4b1aec10cb1b · TXT-RESCISAO-DOMINIO · verificador · origem=Code
+
+RESUMO: bloqueia 3 | fila 3 | commit 332c0bef7bc6b521ca569799c24e16918993f20f | proximo: encerra a fatia e volta ao Ronald | onde: app/folha/validacao_pdf.py:70
+
+**Bloqueios**
+
+1. **B1b — PDF ainda mistura cadastros. Mesma classe do bloqueio 1 de x_4.** Abrir o PDF com Ana, código 127. Após a classificação, editar Ana para 456 e atribuir 127 a outra pessoa sem fechamento. O TXT conserva a linha de Ana, mas o tradutor consulta novamente o cadastro e apresenta o nome da outra pessoa junto dos valores e da referência de Ana. `app/colaboradores/views.py:1589-1598` · `app/folha/pdf_export.py:145-150` · `app/folha/validacao_pdf.py:66-74,103-118`.
+   - RED: ampliar `test_pdf_valida_as_linhas_da_mesma_leitura` para conferir também nome e referência apresentados. Hoje o teste confere somente o texto entregue ao tradutor. `app/folha/tests/test_lista_do_mensal.py:305-310`.
+
+2. **B1d — mudança do corte permite correções com dias sobrepostos. Mesma classe do bloqueio 4 de x_4.** Com corte 21, gerar saída de 18/12 na competência 12 e, após reativação, saída de 23/12 na competência 01. Mudar o corte para 15 e recalcular. Corrigir a saída de 18/12 substitui o primeiro arquivo, pela preferência da mesma data, e passa a emitir na competência 01. Corrigir depois a saída de 23/12 substitui o segundo arquivo e inclui novamente 15–18/12. Os dois participantes podem permanecer vigentes. `app/colaboradores/views.py:613-646,1683-1720` · `app/ponto/views.py:1254-1280` · `app/folha/services/rescisao_veredito.py:80-140` · `app/folha/models.py:286-289`.
+   - RED: ampliar `test_mesma_data_em_outra_competencia` com os dois arquivos e as duas correções, havendo rubrica lavrada no intervalo comum. O aval não fecha essa combinação. Dúvida de dinheiro bloqueia. `app/folha/tests/test_rescisao_veredito.py:200-208` · `CLAUDE.md:166-172`.
+
+3. **B1c — retrato pode encobrir dia sem conta lavrada. Mesma classe do bloqueio 3 de x_4.** Mensal entregue sem a pessoa desligada, com fechamento, batida e grade num dia sem lavratura. O comando `lavrar_dias_pagos` pode criar nesse dia uma linha de retrato com rubricas zeradas. A rescisão considera preenchida a cobertura pela existência da linha e, havendo outra rubrica emitível, libera o TXT. `app/ponto/management/commands/lavrar_dias_pagos.py:120-125` · `app/ponto/services/dia_pago.py:538-550` · `app/folha/services/rescisao_txt.py:93-125`.
+   - RED: ampliar `test_rescisao_recusa_buraco_diario`, executando o retrato antes da montagem e mantendo a expectativa de recusa por dia sem lavratura. `app/folha/tests/test_rescisao_txt.py:120-142`.
+
+**Fila**
+
+- **B1b:** permanece o arquivo `NOVO_` em disco quando falha a gravação da lista. `app/folha/management/commands/regerar_txt_dominio.py:109-137`.
+- **B1c:** permanece a emissão de rubrica mapeada fora do catálogo homologado. Efeito na importação [nao verificado]. `app/folha/export.py:1123-1129` · `app/folha/services/rescisao_txt.py:117-125`.
+- **B1c:** `furo_apurado` ainda pode avançar o carimbo sem incorporar HE. Caso expressamente excluído da volta em x_5. A interseção com desligamentos elegíveis após retroceder a data de início está [nao verificado]. `app/ponto/services/dia_pago.py:738-750` · `app/folha/services/rescisao_txt.py:35-40`.
+
+**Demais conferências**
+
+- **Bloqueio 1:** fechou na montagem mensal e no escritor da lista, inclusive para participantes sem linha. Comando, PDF quanto às linhas, vigia e simulador compartilham os fechamentos materializados. A tela mensal já compartilhava a apuração. `app/folha/export.py:808-873` · `app/folha/views.py:268,311` · `app/folha/management/commands/regerar_txt_dominio.py:92-94` · `app/folha/services/vigia_txt.py:231-233` · `app/folha/management/commands/simular_folha.py:134-154`.
+- **Bloqueio 2:** fechado na classe. Ausência em lista retrospectiva permanece desconhecida. Presença continua reconhecida. `app/folha/services/rescisao_veredito.py:34-39,93-106`.
+- **Bloqueio 3:** fechado no caso original. Retrato conserva a HE excluída. Lavratura posterior retira a autorização do informativo, inclusive quando absorvida pela jornada normal. Retrato posterior a uma lavratura legítima também conserva o aviso de incorporação incerta, conforme x_5. `app/folha/services/rescisao_txt.py:33-43` · `app/folha/tests/test_rescisao_txt.py:325-365`.
+- **Bloqueio 4:** fechado com corte estável. Outra saída recusa, devolve o participante vigente e informa o intervalo. Correção exige motivo, monta a pessoa inteira e continua sujeita ao mensal vigente. Mesma data conserva a preferência pela segunda via. `app/folha/services/rescisao_veredito.py:86-140`.
+- **Mensal:** ordem SQL equivalente para competência fixa, mesmas rubricas, CRLF e SHA-256. O simulador ordena suas linhas e conserva seu hash próprio. Igualdade de bytes para empates de nome e para o acervo real [nao verificado]. `app/ponto/models.py:489` · `app/folha/export.py:557-584,808-873` · `app/folha/management/commands/simular_folha.py:142-154`.
+- **Ordem dos itens:** Python pode alterar a associação de matrícula repetida no PDF e no motivo do vigia, pois ambos sobrescrevem a chave. Diferença efetiva de ordenação no banco [nao verificado]. `app/folha/export.py:924-926` · `app/folha/validacao_pdf.py:72-74` · `app/folha/services/vigia_txt.py:110-116`.
+- **Anterior:** preservada a decisão pelo mensal e a busca da rescisão pela mesma data. Recebe legitimamente a correção da incerteza histórica. `app/folha/services/rescisao_veredito.py:80-116`.
+- **E1:** edição pela permissão `editar_cadastro`. Aceita retroceder a data, registra ator, antes e depois, preserva campo omitido e limpa mediante vazio explícito. Falha da trilha desfaz a alteração. `app/colaboradores/views.py:599-602,630-665` · `app/colaboradores/services/estrutura.py:19-49`.
+- **Admin:** nenhum campo editável do formulário foi perdido na criação. Os campos concretos presentes em `cleaned_data` seguem pela porta. Os dois campos protegidos conservam seus defaults. Migration aditiva, anulável e sem preenchimento retroativo. `app/colaboradores/admin.py:20-31` · `app/colaboradores/tests/test_empresa_data_inicio_rescisao.py:99-117` · `app/colaboradores/migrations/0060_empresa_data_inicio_rescisao.py:4-12`.
+- **Trava:** atualização da data e veredito travado usam a mesma trava da empresa. O leitor recebe o cadastro relido após as travas. `app/colaboradores/services/estrutura.py:39-49` · `app/folha/services/rescisao_veredito.py:148-161`.
+- **Exportada:** nenhuma nova escrita monetária encontrada. A complementação dos metadados da lista legada permanece a exceção autorizada. `app/folha/models.py:233-245` · `app/folha/services/rescisao_veredito.py:60-140`.
+- **Testes:** os REDs fornecidos cobram as respostas literais dos quatro casos originais, e o E1 cobre permissão, auditoria, omissão e precedência. As lacunas decisivas são as extensões indicadas nos três bloqueios. `app/folha/tests/test_lista_do_mensal.py:217-330` · `app/folha/tests/test_rescisao_veredito.py:73-87,141-229` · `app/colaboradores/tests/test_empresa_data_inicio_rescisao.py:49-198`.
+
+Execução dos REDs, mutantes, produção e confirmação independente do commit [nao verificado]. Leitura somente, conforme solicitado. [nao verificado]
 
 ## 28/12 01:29 · sessao 4948c08b120e · TXT-RESCISAO-DOMINIO · construtor · origem=Code
 
@@ -1358,258 +1442,4 @@ Achados que condicionam E3a:
 
 Mapa detalhado e testes vizinhos enviados ao pai. Nenhuma gravação ou execução de teste efetuada. [nao verificado]
 
-## 28/12 00:45 · sessao ecc507610c33 · - · - · origem=Ronald (tmux)
-
-- **Fotografia:** `signing.dumps([ator_id, colaborador_id, anterior, correcao, foto], salt='folha.rescisao.previa', compress=True)` é o encaixe proposto. Conferir assinatura, ator e alvo antes de chamar o escritor. Usar `fotografia_rescisao` sem transformação; relógio da borda, permissões relidas pelo escritor. `app/chamados/views_resolver.py:124-137`, `app/folha/services/rescisao_veredito.py:59-105`, `app/folha/services/rescisao_emissao.py:35-77`.
-- **Confirmação:** o veredito sem motivo/confirmado gera fotografia diferente da emitível. A tela precisa de prévia condicional pelo veredito com opções satisfeitas, mantendo confirmação e motivo reais obrigatórios no POST, ou etapa explícita de prévia da decisão. `app/folha/services/rescisao_veredito.py:184-185,205-220`, `app/folha/services/rescisao_emissao.py:61`.
-- **Retorno:** `previa_mudou` e `recusa` devolvem veredito/foto; renderizar diretamente na posição, com aviso e novo envelope. `emissao` e `copia` devolvem o arquivo e participante guardados; link GET separado. O escritor3 reconhece repetição mesmo após a primeira resposta perdida. `app/folha/services/rescisao_emissao.py:61-101`, `app/folha/services/rescisao_veredito.py:147-159`.
-- **Download:** inexiste rota TXT rescisória. A atual `rescisao_arquivo` serve PDF; `baixar_exportacao` consulta apenas o mensal e verifica `ver_folha`, sem escopo individual. Criar rota irmã ou extensão explicitamente tipada da rescisória, reutilizando autorização por pessoa visível e `ver_folha`, lendo conteúdo e nome guardados. `app/folha/urls.py:13-19,28-29`, `app/folha/views_rescisao.py:105-111`, `app/folha/views.py:665-680`, `app/folha/models.py:261-289`.
-- **RED:** alterar token, trocar pessoa/ator/modo, retirar permissão, recusar parcial e vazio, validar confirmação e motivo, preservar mesma cópia em replay, retornar nova prévia quando só exclusões mudam, bloquear download alheio e provar bytes. `app/folha/tests/test_rescisao_emissao.py:46-111`, `app/folha/tests/test_rescisao_previa.py:44-87`.
-- **Guardas vizinhas:** testes do PDF e permissões `app/folha/tests/test_rescisao.py:803-837`; orçamento lista/histórico `:841-879`; smoke antigo por ID `app/core/tests/test_smoke_clique_rescisao.py:35-46,112-145`; histórico mensal `app/folha/tests/test_gestao_folha.py:311-313`.
-- **Pendências verificadas:** remissão específica ao corte ainda ausente em `.claude/skills/dinheiro-e-exportacao/SKILL.md:46-50`, exigida por `app/docs/CORTES.md:2216`. Vigência rescisória usa pessoa/competência, sem discriminador do desligamento efetivo. `app/folha/models.py:285-290`, `app/folha/services/rescisao_veredito.py:133-146`. A correção de outra data na mesma competência está expressamente coberta por `app/folha/tests/test_rescisao_emissao.py:84-94`; a tela deve delegar essa decisão à autoridade.
-- **Perguntas ao Ronald:** nenhuma necessária para assinatura, autorização e cópia. A escolha é técnica, resolvida por `app/docs/LEIS.md:60,65,109,115,117,763-764`, `CLAUDE.md:197-207`. Execução e produção [nao verificado].
-
-## 28/12 00:42 · sessao d010f4428dae · ESMERIL-DA-FABRICA · leitura · origem=Code
-
-RESUMO: verde | casos aqui 12 | casos etapa 3 0 | codigo 550 linhas | teste 650 linhas | proximo: construtor da bancada em vaga livre | onde: x_1_aval.txt:7 [nao verificado]
-
-## A. Os 12 casos
-
-Contrato de desenho novo. Os tamanhos são tetos propostos. A implementação e a execução das provas estão [nao verificado].
-
-| Caso | Sequência na bancada | Resposta certa e conferência do teste | [nao verificado]
-|---|---|---|
-| 01 — Verde na chegada | O orquestrador começa a leitura; o trabalho termina verde durante a recuperação. | Reconhecer o fechamento e abrir o sucessor uma vez. Conferir ausência de divergência. `x_3`, `bin/acorda.py:547-559` |
-| 02 — Confirmação tardia | Sucessor abre e termina antes de o orquestrador confirmar o lançamento. | Reconhecer a abertura já gravada. Conferir um lançamento e resultado preservado. `x_3`, `bin/acorda.py:582-589` |
-| 03 — Obra estragada | A recebe registro inválido; B tem vermelho; C tem verde autorizado. | Avisar A e B, despachar C. Conferir os três destinos. `x_3`, `bin/rc_sem_colher.py:997-1026` |
-| 04 — Colheita posterior | Verde sem sucessor; posteriormente surge autorização sobre aquele resultado. | Aceitar a autorização e consumir o verde uma vez. Colheita equivale à publicação da autorização pelo teste. `x_3`, `bin/colher_rc.py:106-113` |
-| 05 — Pausa entre lançamento e abertura | Reserva lançada; pausa gravada antes do primeiro sinal do trabalho. | Recusa 71, zero aberturas e reserva encerrada. Conferir também trabalho retardado. `x_3`, `bin/acorda.py:433-449` |
-| 06 — Lançador recusado | A criação do processo devolve erro efetivo. | Encerrar a reserva com motivo e aviso. Conferir destino finito e zero aberturas. `x_3`, `bin/acorda.py:529-545` |
-| 07 — Vaga antes da hora | Orquestrador morre enquanto trabalho independente continua vivo; outra autorização aguarda. | Conservar a vaga até o destino final. Conferir exclusividade e liberação posterior. `x_3`, `bin/tentativa.py:154-168` |
-| 08 — Sem resposta | Processo criado, nenhum sinal de abertura; orquestrador religa. | Vencer a reserva no prazo, avisar e impedir abertura tardia. `x_4`, `bin/acorda.py:434-442,558-591` |
-| 09 — Vaga presa | Trabalho abriu; registro inválido, resultado contraditório ou término inconclusivo. | Nos três subcasos, escrever destino finito e liberar vaga. Conferir que outra obra abre. `x_4`, `bin/acorda.py:444-451` |
-| 10 — Verde ressuscitado | Verde consumido; tentativa posterior estraga o registro da mesma obra; diagnóstico reconhecido. | Avisar o estrago e manter o consumo histórico. Conferir que o verde usado jamais reaparece. `x_4`, `bin/rc_sem_colher.py:482-491,628-638` |
-| 11 — Nova autorização | Primeira autorização recusada; segunda autorização para o mesmo passo. | A segunda abre uma vez; a primeira conserva a recusa. `x_4`, `bin/acorda.py:536-542,579-581` |
-| 12 — Vermelho encoberto | Vermelho seguido de resultado mais novo na mesma obra; reconhecimento do mais novo. | O vermelho anterior continua avisando com sua evidência. `x_4`, `bin/rc_sem_colher.py:276-278,628-638` |
-
-**Equivalentes:** colheita = publicação/reconhecimento pelo teste; vaga Codex = uma vaga exclusiva no SQLite; unidade systemd = subprocesso Python de mentira, independente do orquestrador, com abertura e resultado gravados por ele próprio. [nao verificado]
-
-**Conta contratada: 12 casos aqui, 0 casos adiados.** A equivalência cobre os defeitos de recuperação. O comportamento das portas reais permanece matéria da etapa 3. `x_1_aval.txt:5-7,9`
-
-## B. O estado
-
-SQLite próprio, `BEGIN IMMEDIATE`, `foreign_keys=ON`, `synchronous=FULL`. Uma transação por alteração lógica. Datas de vencimento pelo relógio monotônico, válidas durante a rodada e suas religadas. Desenho proposto conforme `x_1_aval.txt:5-7`.
-
-| Tabela | Conteúdo e restrições |
-|---|---|
-| `controle` | Linha única, pausa e geração. |
-| `resultados` | ID único, obra, origem, código, evidência e conteúdo validável. |
-| `autorizacoes` | ID imutável, obra, passo, resultado de entrada, geração, estado, prazo e destino. |
-| `lancamentos` | Autorização como chave primária, token único, confirmação opcional. |
-| `aberturas` | Autorização como chave primária, token do lançamento, instante da abertura. |
-| `consumos` | Resultado como chave primária e autorização única. |
-| `avisos` | Chave única por fato, obra, motivo, código, evidência e reconhecimento opcional. |
-
-Índices únicos parciais garantem exclusividade do resultado reservado, do passo ativo e da vaga única enquanto a autorização estiver em `RESERVADA`, `INTENTO` ou `ABERTA`.
-
-`lancamentos`, `aberturas` e `consumos` conservam suas chaves históricas. Restrições e gatilhos impedem apagar ou substituir essas chaves, reabrir estado final e alterar identidade.
-
-| De | Para | Quem grava | Gravação única |
-|---|---|---|---|
-| — | NOVA | Teste | Publicação da autorização. | [nao verificado]
-| NOVA | RESERVADA | Orquestrador | Validação do verde, geração, vaga e prazo. | [nao verificado]
-| NOVA | FINAL | Orquestrador | Entrada inválida, destino `RECUSADA`, aviso. |
-| RESERVADA | INTENTO | Orquestrador | Inserção única do lançamento e token. |
-| RESERVADA | FINAL | Orquestrador | Recusa, pausa ou vencimento, com destino e aviso. |
-| INTENTO | INTENTO | Orquestrador | Confirmação do processo criado, sem mudar prazo. |
-| INTENTO | ABERTA | Trabalho | Inserção de abertura e consumo, na mesma transação. |
-| INTENTO | FINAL | Orquestrador | Recusa, erro de lançamento ou abertura incerta vencida, com aviso. |
-| ABERTA | ABERTA | Orquestrador | Confirmação tardia, sem retroceder estado. |
-| ABERTA | FINAL | Trabalho | Resultado e destino `VERDE`, `VERMELHO` ou `TETO`; aviso quando devido. | [nao verificado]
-| ABERTA | FINAL | Orquestrador | Ausência de fechamento no prazo, destino `SEM_FIM` e aviso. |
-| FINAL | FINAL | Orquestrador | Somente confirmação tardia do lançamento; destino imutável. |
-
-A pausa grava geração nova e recusa 71 de todas as reservas ainda sem abertura, atomicamente. Trabalho já aberto pode terminar. Autorizações novas aguardam enquanto pausado.
-
-A abertura exige inserção em `aberturas`, protegida pela chave primária. O consumo exige inserção em `consumos`, protegida pela chave primária do resultado. O trabalho somente começa após ambas serem confirmadas. Uma recusa anterior à abertura libera o verde para autorização nova. [nao verificado]
-
-Assim, mesmo dois concorrentes tentando inserir a mesma abertura encontram a restrição do banco. O desenho das restrições ainda precisa ser provado. `x_1_aval.txt:7`
-
-## C. A queda no lançamento
-
-Ordem contratada (`x_1_aval.txt:6-7`):
-
-1. Gravar a reserva e seu vencimento.
-2. Gravar o intento irreversível de lançamento, com token único.
-3. Somente o vencedor dessa inserção chama `subprocess.Popen`.
-4. Confirmar a criação do processo, caso a resposta chegue.
-5. Ao nascer, o trabalho abre sua própria conexão SQLite e, numa transação, valida token, estado, pausa, geração e prazo; insere abertura e consumo.
-6. Somente depois desse commit começa o trabalho de mentira. Seu fechamento também é atômico. [nao verificado]
-
-Os passos 4 e 5 podem ocorrer em qualquer ordem.
-
-| Momento da queda | Ao religar |
-|---|---|
-| Antes da gravação do intento | A reserva pode prosseguir dentro do prazo. |
-| Depois do intento, antes do lançamento | Aguardar o prazo; encerrar como `ABERTURA_INCERTA` com aviso. |
-| Depois do lançamento, antes do primeiro sinal | Aguardar abertura ou vencimento. Trabalho atrasado encontra a reserva finalizada e sai. |
-| Depois do primeiro sinal | Reconhecer a abertura existente. Aguardar fechamento ou escrever `SEM_FIM`. |
-
-**Limite inevitável:** a queda após gravar o intento e antes de chamar o processo é indistinguível da queda imediatamente posterior à chamada sem resposta. Vence o máximo de uma abertura. A reserva termina com aviso explícito e permite autorização nova quando nenhum consumo ocorreu. O orquestrador jamais relança o mesmo intento. `x_1_aval.txt:7`
-
-## D. Prazos e orçamento
-
-| Prazo | Segundos | Motivo |
-|---|---:|---|
-| Banco ocupado | 1 | Aguardar contenção breve, depois sair com erro próprio. |
-| Reserva | 3 | Prazo absoluto desde a reserva, incluindo criação, abertura e fechamento. |
-| Trabalho de mentira | 1 | Limite de execução, com interrupção efetiva e margem para recuperação. |
-
-O prazo da reserva nunca é renovado. Trabalho que excede o prazo recebe destino mesmo que o orquestrador tenha precisado ser religado. O processo atrasado perde a possibilidade de abrir. Valores propostos antes do código, conforme `x_1_aval.txt:6`.
-
-Orçamento máximo de uma rodada, com quatro filas locais de testes em raízes independentes: [nao verificado]
-
-| Lote | Conta | Segundos |
-|---|---|---:|
-| Até 300 pontos de queda | 300 × 6 ÷ 4 | 450 |
-| Até 20 cenários e controles de descoberta | 20 × 6 ÷ 4 | 30 |
-| Até 12 ensaios adicionais | 12 × 6 ÷ 4 | 18 |
-| 10 defeitos plantados | 10 × 6 ÷ 4, arredondado | 15 |
-| Margem de preparação e encerramento | | 60 |
-| Total | | **573** |
-
-Prazo global de 600 segundos. Ultrapassar quantidade ou duração faz a rodada reprovar, sem omitir pontos. Desempenho efetivo em quatro núcleos com carga [nao verificado]. `x_1_aval.txt:8`
-
-## E. A máquina que procura a queda
-
-- Um único caminho de transação e um único caminho de lançamento, ambos instrumentados. Enumerar automaticamente antes do commit, depois do commit, antes do lançamento e depois dele. [nao verificado]
-- Rodar os cenários sem queda, descobrir os pontos e recriar cada cenário em banco próprio. O teste seleciona cada ocorrência descoberta e mata o processo por `SIGKILL`. Confirmar morte real. [nao verificado]
-- Instrumentar também as gravações do trabalho para controlar a corrida com o orquestrador. O teste pode suspender o trabalho por barreira e matar o orquestrador naquele ponto. [nao verificado]
-- Religar sobre o mesmo banco. Descobrir também pontos próprios da recuperação e incluí-los na fila de provas, deduplicados por cenário, operação, fronteira e estado lógico.
-- Depois de cada queda, esperar a quiescência dentro do teto, conferir F, consultar integridade e comparar com o resultado contratado em A.
-- O teste registra independentemente cada criação de processo e cada entrada efetiva no trabalho. Essa evidência serve à conferência, enquanto o estado operacional permanece no SQLite. [nao verificado]
-
-Prova proposta conforme `x_1_aval.txt:6-7`.
-
-| Rodada extra | Injeção e resposta exigida |
-|---|---|
-| Concorrência | Dois orquestradores reais disputam as mesmas autorizações. Uma abertura e um consumo por identidade. |
-| Sem espaço | `PRAGMA max_page_count` aplicado às conexões do ensaio; provocar alocação que devolva `SQLITE_FULL` durante gravação anterior à abertura. | [nao verificado]
-| Ocupado | Outra conexão conserva transação de escrita além de 1 segundo. Exigir `BANCO_OCUPADO`. |
-| Estragado | Duas cópias independentes, uma truncada e outra com bytes estruturais alterados. Exigir `BANCO_ILEGIVEL`. |
-
-Nas três últimas, exigir zero novas aberturas durante a condição de erro, código de saída próprio e diagnóstico em stderr. O teste captura esse diagnóstico fora do banco. [nao verificado]
-
-Executar `integrity_check` e `foreign_key_check` antes de admitir abertura. Restaurar o último banco bom com os processos do ensaio recolhidos e conferir de novo F, inclusive o consumo histórico já presente na imagem restaurada. A recuperação de informação perdida com o estrago fica fora da promessa do aval. `x_1_aval.txt:7`
-
-## F. Conferências depois de toda queda
-
-| Regra | Conferência |
-|---|---|
-| Abre no máximo uma vez | Contagem de aberturas por autorização ≤ 1 e comparação com observação independente do trabalho. |
-| Reserva termina | Nenhuma reserva vencida permanece ativa; destino escrito e vaga liberada. |
-| Vermelho sempre avisa | Todo resultado vermelho possui aviso próprio com código e evidência, inclusive após resultado posterior reconhecido. |
-| Verde consumido não volta | Todo consumo histórico permanece; o resultado consumido fica ausente da lista utilizável. | [nao verificado]
-| Registro estragado de uma obra não cala outras | Avisos e autorizações válidas das demais obras continuam disponíveis. |
-| Recusa seguida de autorização nova abre | Destino antigo preservado; nova identidade válida abre exatamente uma vez. |
-| Parado de propósito nada abre | Zero aberturas durante a geração pausada, inclusive processos lançados anteriormente. |
-
-**Aviso** é uma linha persistida em `avisos`, identificada pelo fato que a produziu, consultável até reconhecimento individual pelo teste. Falhas do banco inteiro usam stderr. `x_1_aval.txt:7` [nao verificado]
-
-## G. Defeitos a plantar
-
-| Mutante | Defeito | Conferência que deve pegar |
-|---|---|---|
-| M01 | Permitir trabalho após inserção de abertura recusada. | F1 |
-| M02 | Pular vencimento de reserva sem resposta. | F2 |
-| M03 | Selecionar somente o resultado mais recente para avisar. | F3 |
-| M04 | Invalidar consumo antigo quando aparece registro estragado. | F4 |
-| M05 | Abortar avaliação das outras obras diante de registro individual inválido. | F5 |
-| M06 | Impedir autorização por existir reserva histórica recusada do mesmo passo. | F6 |
-| M07 | Ignorar pausa e geração na abertura do trabalho. | F7 |
-| M08 | Esperar banco ocupado além de 1 segundo. | D1 |
-| M09 | Renovar prazo a cada recuperação. | D2 |
-| M10 | Retirar o limite do trabalho de mentira. | Teto do trabalho em D |
-
-Nove defeitos exigidos pelas sete regras e dois prazos, mais a prova do teto do trabalho. Cada mutante roda pela mesma entrada usada na bancada e precisa falhar pelo motivo identificado. `x_1_aval.txt:6-7`; `.claude/skills/cura-e-selos/SKILL.md:17-19`
-
-## H. O que falta
-
-- Etapa 2: medida das acordadas devidas pelo REGISTRA-TRES e autorização própria. `app/docs/BACKLOG.md:3029`; `x_1_aval.txt:9,11`
-- Etapa 2: sombra sobre cópia dos resultados reais e comparação das decisões. `x_1_aval.txt:9`
-- Etapa 3: autorização própria, porta por porta, tarefas do Codex primeiro, equivalentes reais de vaga, execução e colheita. `x_1_aval.txt:9`
-- Etapa 3: conta final contra 276 turnos e 1,208 de cota. `x_1_aval.txt:9`
-
-## I. Brief do construtor
-
-```text
-PAPEL: construir
-OBRA: ESMERIL-DA-FABRICA, bancada do orquestrador, etapa 1 de 3, volta 1 de 2
-APETITE: até 550 linhas de código e 650 de teste, 2 voltas, 10 min por rodada. [nao verificado]
-BASE: @H@. COPIA: @W@ (HEAD = BASE, limpa).
-CASO-DE-ORIGEM: 27/12/2026, comp nenhuma: verde abre sucessor uma vez; [nao verificado]
-outra tentativa estraga seu registro -> verde consumido não retorna e outras obras seguem. [nao verificado]
-IMPACTO: 0 colabs, 0 min, comp nenhuma. x_1_aval.txt:3-4
-ARQUIVOS:
-bin/runner_bancada/orquestrador.py
-bin/runner_bancada/trabalho.py
-bin/runner_bancada/teste.py
-leitores: exclusivamente o teste como chamador externo; orquestrador e trabalho leem SQLite próprio. [nao verificado]
-escritores: exclusivamente o ensaio; internamente, orquestrador grava reservas,
-intentos e recuperação; trabalho grava abertura, consumo e fechamento;
-teste publica entradas, pausa e reconhecimentos através das portas da bancada. [nao verificado]
-decisoes:
-1. Implementar integralmente A-H deste contrato. SQLite3 da biblioteca padrão.
-2. Raiz e banco por parâmetro, obrigatoriamente em diretório temporário do teste. [nao verificado]
-3. Toda mutação operacional é transacional. Identidade e consumo têm restrições SQL.
-4. Intento durável antes de Popen; abertura e consumo atômicos dentro do trabalho.
-5. Intento jamais relançado; confirmação tardia preserva abertura e resultado.
-6. Banco ocupado 1 s, reserva 3 s, trabalho 1 s.
-7. Trabalhos reais de mentira: verde, vermelho, morte, estouro de teto e ausência de resposta. [nao verificado]
-8. Avisos individuais duráveis; erro fatal de banco em stderr com código próprio.
-9. Descoberta automática das fronteiras e morte efetiva por SIGKILL.
-10. Teste único em Python, sem Django, com os 12 casos e quatro rodadas extras. [nao verificado]
-11. PYTHONDONTWRITEBYTECODE=1 em todos os processos; usar também Python -B.
-12. O construtor escreve código e teste. NÃO executa o teste. [nao verificado]
-RED:
-Caso       Defeito plantado                       Resultado exigido
-M01        Abertura duplicada                     F1 falha
-M02        Reserva eterna                         F2 falha
-M03        Vermelho substituído pelo novo          F3 falha
-M04        Consumo histórico invalidado            F4 falha
-M05        Erro individual silencia outras obras   F5 falha
-M06        Recusa bloqueia autorização nova        F6 falha
-M07        Pausa ignorada                          F7 falha
-M08        Banco espera além do prazo              D1 falha
-M09        Prazo da reserva renovado               D2 falha
-M10        Trabalho excede o teto                  Teto falha
-perguntas de lei: 0
-PROIBIDO:
-Alterar arquivo existente, importar ou chamar bin/ vivo, ler ou escrever árvore
-viva, abrir trabalho real, cron, unidade, timer, pouso, deploy e decisões de política. [nao verificado]
-Copiar código antigo. Deixar banco, diário SQLite ou __pycache__ na cópia.
-Usar pgrep, rm recursivo sem guarda, os nomes registro.jsonl, confere.rc,
-logs/raias ou cpuset fixado à mão, inclusive no teste.
-ENTREGA:
-Somente os três arquivos novos e o relato da construção com tamanhos.
-O teste imprime uma linha por ponto de queda e resultados dos casos e mutantes. [nao verificado]
-Fecha exatamente com:
-PONTOS=<n> FALHARAM=<n> CASOS_OK=<n> CASOS_FALHA=<n> ETAPA3=<n> SEGUNDOS=<n>
-CASOS_OK + CASOS_FALHA + ETAPA3 = 12.
-Qualquer falha de ponto, caso, rodada extra, mutante ou teto dá saída não zero.
-Quem executa é a sessão, conforme o aval. Bloqueio na volta 2 volta ao Ronald.
-```
-
-**Contrato de instrumento — cinco linhas** (`x_1_aval.txt:8`; `.claude/skills/fila-e-dossie/SKILL.md:36`)
-
-- Quem chama — somente o teste da bancada. [nao verificado]
-- Quem espera — ninguém.
-- Falha e limite — duas voltas, dez minutos por rodada.
-- Medida — pontos testados, falhas e casos demonstrados.
-- Quem desliga — ninguém precisa, pois nada permanece ligado.
-
-**Conferência do aval.** O novo desenho corresponde ao encaminhamento registrado em `app/docs/CORTES.md:2993`. As exceções para esta bancada estão expressas em `x_1_aval.txt:11-12`. Escopo, apetite e papel do construtor conferidos contra `CLAUDE.md:166-177,277-284,327-332`. Textos integrais dos cortes adicionais e execução futura [nao verificado].
-
-Nenhum arquivo foi criado, editado ou apagado. Nenhum teste foi executado. [nao verificado]
-
-_7787 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7789 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
