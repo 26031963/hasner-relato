@@ -1,7 +1,33 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 08:57** · publicado em **28/12/2026 09:01** (UTC-3)
+> Ultima resposta processada: **28/12/2026 09:06** · publicado em **28/12/2026 09:06** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 09:06 · sessao b7ce0122a6f9 · HOLERITE-UM-ENVIO-POR-VEZ · leitura · origem=Code
+
+RESUMO: não é obra | envios cruzados 0 | pessoas 0 | saída: só registro | onde: app/holerite/servicos.py:92-115
+
+**1. Portas e proteções existentes**
+
+- **Validar e enviar** — A corrida existe. Dois POSTs podem ler `avisado_em=None` e ambos disparar o push antes do carimbo. O `transaction.atomic` não serializa essa leitura. `app/holerite/views.py:605-619`, `app/holerite/servicos.py:92-115,144-157`.
+- **Reenviar** — Exclui quem já leu e aplica trava de 24 horas, mas usa o carimbo previamente carregado. Dois reenvios simultâneos podem passar. `app/holerite/views.py:734-747`, `app/holerite/servicos.py:17,96-115`.
+- **Envio em lote** — Acima de 50 alvos, cada requisição cria seu próprio `EnvioHolerite`. O estado em curso controla o progresso, sem exclusão por empresa e competência. `app/holerite/views.py:600-649`, `app/holerite/models.py:237-298`.
+- **Histórico de lotes** — Também permite duplicação. Verifica o carimbo do lote antes de enviar e grava depois. `forcar=1` permite reenvio deliberado. `app/holerite/views.py:1748-1783`, `app/holerite/urls.py:39`.
+- **Tarefa** — `lembrar_holerites` seleciona, envia e carimba depois. Pode cruzar com envio manual quando executada com `--apply`. Está fora da programação automática na cópia. `app/holerite/management/commands/lembrar_holerites.py:77-105`, `app/config/crons.py:1518`.
+- **Botão** — Desabilita o elemento durante o POST. Filtrar ou reabrir a gaveta recria o botão, permitindo outro disparo. `app/templates/holerite/_celula_lista.html:20-42`, `app/templates/core/_filtro_universal.html:20-24`, `app/templates/core/_drawer_generico.html:24-40`.
+
+**2. Cinco perguntas da ENTRADA-DE-OBRA**
+
+1. **Já faz ou é produção?** Existe caminho de produção capaz de duplicar o aviso. Ocorrência efetiva [nao verificado]. `app/holerite/urls.py:14-17`, `app/holerite/servicos.py:92-115`.
+2. **Quanto afeta?** Sonda fornecida — 1 envio concluído, 105 alvos, competência 08/2026, duração de 1 segundo, 0 pares simultâneos, 0 pessoas nos dois, 6 linhas na trilha e 419 holerites avisados. Linha da sonda [nao verificado]. Cruzamentos envolvendo requisições diretas, histórico e tarefa, assim como minutos de impacto, [nao verificado].
+   - Dois disparos bem-sucedidos representam um aviso adicional no celular e atualização do carimbo. Uma corrida com falha também pode afetar os metadados do aviso. Não há cálculo ou alteração de valores do holerite nesse caminho. `app/holerite/servicos.py:109-140`.
+3. **Cabe em saída existente?** Sim, manter o registro do risco, diante do impacto medido abaixo de 10 colaboradores. `CLAUDE.md:268-272`.
+4. **Depende de juiz em obra?** O caminho de envio não exige alteração do juiz da folha. Dependência com outra obra viva [nao verificado]. `app/holerite/servicos.py:76-140`.
+5. **Apetite?** Zero fatias e zero voltas de construção neste momento. `CLAUDE.md:277-283`.
+
+**3. Saída**
+
+Só registro. Reavaliar a abertura se forem comprovados avisos duplicados involuntários atingindo pelo menos 10 colaboradores, medidos por competência, e o caso superar as demais perguntas da entrada. `CLAUDE.md:263-283`.
 
 ## 28/12 08:57 · sessao 64abb3f6d791 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
 
@@ -882,23 +908,4 @@ Conferido por simulação da guarda `(?<!/)` sobre a expressão de `app/chamados
 
 Nesta cópia, a linha 25 ainda contém a expressão antiga. A implementação efetiva da cura mencionada permanece [nao verificado].
 
-## 28/12 07:33 · sessao 84e30f28229d · - · - · origem=Ronald (tmux)
-
-**2.** A sonda registra 292 notas erradas, quatro ocorrências de nota com resposta errada em três perguntas distintas, duas perguntas validadas e duas batidas gravadas. Dados da sonda anexa.
-
-| Batida | Dia do fato | Gravada | Correta | Entregue |
-|---|---|---|---|---|
-| 188126 | 14/12/2026 | 12:08 S | 08:00 S | [nao verificado] |
-| 188125 | 21/12/2026 | 12:08 S | 08:00 S | [nao verificado] |
-
-Falta consultar a competência efetiva de cada pergunta pela empresa e pelo dia do fato, seguindo `app/chamados/services/materializacao.py:872-885` e `app/folha/export.py:670-708`. Se o corte for 21, seriam 12/2026 e 01/2027, respectivamente. O corte efetivo está [nao verificado]. (`app/ponto/janelas.py:36-75`.)
-
-Conferir também `FechamentoMensal.status`, `PeriodoFechado.reaberto_em`, holerite publicado e guarda de competência. (`app/ponto/models.py:403-415`, `app/ponto/services/fechamento.py:1848-1864`, `app/ponto/services/fechamento.py:2043-2110`.)
-
-**4.** A saída já existente para batida em competência aberta é a regularização externa, opção **Corrigir batida existente**, informando ID e horário correto, com motivo e confirmação do colaborador. O escritor altera timestamp/tipo e deixa trilha de antes/depois. (`app/templates/chamados/regularizacao_editar.html:50-59`, `app/chamados/views_regularizacao.py:42-54`, `app/chamados/services/regularizacao_ext.py:37-56,127-168`, `app/ponto/registro_batida.py:337-395`.)
-
-Para competência entregue, listar ao DP e usar a Pauta DP ancorada ao dia. (`app/templates/colaboradores/partials/_calendario_grade.html:161`, `app/pautas/services.py:176-212`.) A regularização externa não tem veto automático à competência entregue. Portanto, depende da conferência do K6 antes da execução. (`app/chamados/services/regularizacao_ext.py:97-102`.)
-
-A correção direta de pergunta validada é recusada. A retratação existente no espelho tira a marca errada da apuração com motivo e trilha, mas não introduz a hora correta. (`app/chamados/services/acoes_disputa.py:345-359`, `app/ponto/services/retratar_humano.py:159-197`.) A existência de uma porta que corrige a pergunta validada e sua batida no mesmo ato permanece [nao verificado].
-
-_7913 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7914 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
