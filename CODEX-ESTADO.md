@@ -1,7 +1,178 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 03:36** · publicado em **28/12/2026 03:36** (UTC-3)
+> Ultima resposta processada: **28/12/2026 03:48** · publicado em **28/12/2026 03:52** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 03:48 · sessao f39fb6bc39ae · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+RESUMO: achado | proximo: devolver a volta 2 ao Ronald com os bloqueios D1, D4 e D7 | onde: app/ponto/adaptador_motor.py:54
+
+**AVISO AO RONALD:** construção parcial entregue. A origem ainda tem um bloqueio no adaptador. Os números da frota após a volta 2, a preservação dos 46 acertos e as regressões estão [nao verificado].
+
+## 1. Decisões
+
+| Decisão | Entrega | Onde |
+|---|---|---|
+| D1 | Geometria da saída posicional corrigida. Recusa da ata curta bloqueada pelo comportamento do adaptador. RED mensal escrito. | `app/ponto/turnos.py:1353`, `app/ponto/adaptador_motor.py:54` |
+| D2 | Proteção das marcas acesas de outro dia, das entradas de outra jornada e da saída comprovada após a segunda pausa. | `app/ponto/turnos.py:1191`, `1315`, `1370` |
+| D3 | A continuidade consulta os vínculos vigentes, inclusive quando só uma das jornadas tem dono na ata. | `app/ponto/turnos.py:1341`, `1972` |
+| D4 | A continuidade comprovada pode superar o envelope cadastral. Permanece o limite residual na atribuição ambígua da véspera. | `app/ponto/turnos.py:1362`, `197` |
+| D5 | Uma entrada recuperada deixa de acionar `com_cauda` para os demais pares do dia. | `app/ponto/calculador/periodo.py:622` |
+| D6 | Restabelecidas as entradas anteriores na alimentação da HE noturna. | `app/ponto/motor_calculo_v2.py:1149`, `app/ponto/calculador/alimentacao.py:126` |
+| D7 | RED mensal escrito. Causa individual e correção pendentes. | `app/ponto/tests/test_cirurgia_juiz_do_turno.py:329` |
+| D8 | A geometria empregada na atribuição dos dias recebe os papéis da ata já alimentada. RED mensal para o par repetido. | `app/ponto/turnos.py:1564`, `app/ponto/tests/test_cirurgia_juiz_do_turno.py:322` |
+
+## 2. Os cinco casos prioritários
+
+### #148 — col922, 20/12
+
+1. As quatro marcas permitem formar o turno até 09:21:02.
+2. A pausa de 59:32 resulta em 525:12 trabalhados.
+3. A ata histórica termina às 06:05:33.
+4. O adaptador exclui os períodos e intervalos de todos os dias publicados como recusados. [nao verificado]
+5. Para conservar os 525:12, é necessário distinguir a recusa por ata encurtada da recusa por reivindicação concorrente.
+
+O bloqueio está em `app/ponto/adaptador_motor.py:54-81`. Esse arquivo ficou fora da lista autorizada. A ampliação pontual do escopo foi solicitada e não recebeu autorização durante a volta.
+
+O RED contém a ata histórica e as órfãs de 21/12. `app/ponto/tests/test_cirurgia_juiz_do_turno.py:283`.
+
+### #44 — col174, 25/10
+
+1. A entrada de 26/10 às 02:27 pertence à ata do dia 25.
+2. A entrada de 27/10 às 02:39 pertence à ata seguinte.
+3. A nova guarda interrompe o consumo da jornada anterior.
+4. A entrada de 02:27 deve permanecer aberta.
+5. Espera-se eliminar os 60 minutos indenizados produzidos pelo fechamento indevido. Rubrica final [nao verificado].
+
+`app/ponto/turnos.py:1191`, `1315`, `1041`. RED em `app/ponto/tests/test_cirurgia_juiz_do_turno.py:149`.
+
+### #159 — col946, 06/10
+
+1. A entrada de 05/10 às 21:15 permanece aberta.
+2. A entrada de 06/10 às 12:57 inicia sua própria jornada.
+3. As marcas de 17:36 e 18:47 formam a pausa.
+4. A saída de 21:23 fecha a jornada do dia 6.
+5. O dia 8 deve apresentar seu par uma única vez.
+
+`app/ponto/turnos.py:1315`, `1341`, `1564`. RED mensais em `app/ponto/tests/test_cirurgia_juiz_do_turno.py:313`, `322`. Resultado [nao verificado].
+
+### #165 — col988, 16/10
+
+1. A entrada de 23:51 permanece aberta na ausência de saída própria.
+2. A saída das 12:00 do dia 17 tem dono na ata daquele dia.
+3. A guarda impede sua apropriação pela jornada de 16/10.
+4. O fechamento artificial deixa de ser admissível também na pós-passagem do pareador.
+5. A quantidade final de jornadas pagas precisa da medida mensal.
+
+`app/ponto/turnos.py:1191`, `1315`, `1041`. RED em `app/ponto/tests/test_cirurgia_juiz_do_turno.py:163`.
+
+### #21 — col087, 25/10
+
+Os números do anexo permitem identificar a conta de 19,28 minutos:
+
+`500 − 70 − 410,72 = 19,28`
+
+A dedução de 70 minutos depende da elegibilidade da pausa para o teto. O motor consulta os turnos atribuídos ao próprio dia e aplica essa dedução antes de calcular a pontualidade. `app/ponto/motor_calculo_v2.py:1159-1188`, `1393-1412`.
+
+A alteração da elegibilidade entre as duas medidas e sua relação causal com as pausas vizinhas permanecem [nao verificado]. O fechamento mensal utiliza a pontualidade do motor antes da alimentação do calculador. `app/ponto/services/fechamento.py:1279-1288`.
+
+O RED exige a preservação dos 23,94 minutos anteriores, dentro da margem do gabarito. `app/ponto/tests/test_cirurgia_juiz_do_turno.py:329`.
+
+## 3. Demais casos de x_3
+
+Respostas esperadas pela leitura do código. A execução individual permanece [nao verificado].
+
+| Caso | Expectativa | Onde |
+|---|---|---|
+| #167 | Entrada de 29/10 às 22:46 aberta. Saída de 30/10 às 14:31 preservada em seu dia. | `app/ponto/turnos.py:1041`, `1315` |
+| #48 | Resíduo de trabalhado ainda pendente. | `app/ponto/motor_calculo_v2.py:3705-3724` |
+| #50 | Juiz pode fechar até 06:00 com pausa. A ata curta ainda pode substituir o resultado. | `app/ponto/turnos.py:1353`, `app/ponto/motor_calculo_v2.py:744` |
+| #51 | Mesmo mecanismo, com saída posicional às 06:00. | `app/ponto/turnos.py:1353` |
+| #52 | Juiz pode fechar até 07:00. Persiste o bloqueio da recusa da ata curta. | `app/ponto/turnos.py:1353`, `app/ponto/adaptador_motor.py:79` |
+| #71 | Jornada integral preservada no juiz, sujeita à substituição pela ata na folha. | `app/ponto/turnos.py:1345`, `app/ponto/motor_calculo_v2.py:744` |
+| #10 | Pausa reconhecida pelo juiz. Valoração residual pendente. | `app/ponto/motor_calculo_v2.py:3226-3251` |
+| #13 | Permanece o problema da ata encurtada. | `app/ponto/adaptador_motor.py:54-81` |
+| #60 | Geometria da jornada conservada. Indenização residual pendente. | `app/ponto/motor_calculo_v2.py:3713-3717` |
+| #78 | Correção dos tipos invertidos ainda pendente. | `app/ponto/turnos.py:1353` |
+| #158 | Jornadas vizinhas conservadas separadamente. | `app/ponto/turnos.py:1345`, `1387` |
+| #161 | Mesmo tratamento de propriedade de jornadas. | `app/ponto/turnos.py:1315`, `1341` |
+| #172 | Mesmo tratamento, inclusive a entrada aberta do dia seguinte. | `app/ponto/turnos.py:1315`, `1341` |
+| col964, 11/10 | Entrada das 12:00 permanece aberta ante a nova jornada de 12/10. | `app/ponto/turnos.py:1315` |
+| col988, 15/10 | Saídas da ata seguinte ficam protegidas. Valoração do próprio dia pendente. | `app/ponto/turnos.py:1041` |
+| col1001, 24/12 | Divergência de trabalhado com geometria igual permanece por discriminar. | `app/ponto/motor_calculo_v2.py:3705-3724` |
+| col114, 03/11 | A entrada do dia 3 deve ser preservada diante do aberto do dia 2. | `app/ponto/turnos.py:1315` |
+
+## 4. RED-CERTO e mutantes para o Code
+
+Todos os testes novos estão em `app/ponto/tests/test_cirurgia_juiz_do_turno.py`. As respostas da BASE abaixo são as informadas nos anexos ou inferidas pelo código. A queda efetiva dos RED e dos mutantes está [nao verificado].
+
+| Decisão | BASE → gabarito | Teste | [nao verificado]
+|---|---|---|
+| D1 | 389,26 trabalhados e 60 pagos → 525,20 e zero | Linha 283 |
+| D1 posicional | Fechamento na segunda S → saída posicional posterior | Linha 134 |
+| D2 | Apropriação de marcas vizinhas → abertos e jornadas preservados | Linhas 125, 149, 163, 178, 313 |
+| D3 | Jornada reunida → dois pares de 240 minutos | Linha 192 |
+| D4 | Dia civil → véspera com continuidade comprovada | Linha 204 |
+| D5 | 300 trabalhados no primeiro par → 270 | Linha 425 |
+| D6 | 40 minutos no split original do candidato → 70 | Linha 440 |
+| D7 | 19,28 de atraso → aproximadamente 23,94 | Linha 329 |
+| D8 | Duas cópias do par → uma | Linha 322 |
+
+### Defeitos a plantar
+
+- **D2, propriedade das marcas** — substituir `if b._dono_ata not in (None, dia_cur) or outra_entrada:` por `if False:`. Na pós-passagem, retirar `if getattr(o.saida, '_dono_ata', None) not in (None, t.data_turno): break`. `app/ponto/turnos.py:1315`, `1041`.
+- **D2, segunda pausa** — retirar de `segue` a exigência `(papeis[_i + 4][0] or proximas[1].tipo) == "S"`. `app/ponto/turnos.py:1370`.
+- **D1, saída posicional** — substituir `gravados == ("S", "S", "E")` por `tipos == ("S", "S", "E")` e restaurar as exigências `_pa_b is None` e `papeis[_i + 1][0] is None`. `app/ponto/turnos.py:1353`.
+- **D3** — substituir a atribuição de `troca` por `troca = False`. `app/ponto/turnos.py:1342`.
+- **D4** — retirar `cur["dia_comprovado"] = dia_cur`. `app/ponto/turnos.py:1362`.
+- **D5** — restaurar `com_cauda = any(getattr(p, 'saida_da_base_da_he', None) is not None for p, _ft in _ps)`. `app/ponto/calculador/periodo.py:622`.
+- **D6** — restaurar `entrada=getattr(periodo, "entrada_da_base_da_he", None) or periodo.entrada` e a alimentação da HE por `_e_ponta`. `app/ponto/motor_calculo_v2.py:1149`, `app/ponto/calculador/alimentacao.py:126`.
+- **D8** — retirar `papel_por_minuto=ato.papeis if ato is not None and intra else None` e restaurar a absorção da entrada vizinha. `app/ponto/turnos.py:1564`, `1315`.
+
+D1 mensal e D7 ainda carecem de mutantes da cura completa, pois as respectivas correções estão pendentes.
+
+## 5. Catracas e teto
+
+Contagem estática dos detectores existentes, sem executar testes. [nao verificado]
+
+| Medida | BASE | Entregue |
+|---|---:|---:|
+| Projeção civil | 165 | **164** |
+| Sítios civis novos ou obsoletos frente ao registro | — | **0** |
+| Composição | 59 | 59 |
+| Pareadores | 9 | 9 |
+| Derivações de dia | 45 | 45 |
+
+`app/ponto/tests/test_contract_no_batida_date.py:425`, `app/core/tests/test_medida_turno_do_par.py:502`.
+
+A composição continua acima dos 54 sítios registrados devido à resolução da classe pela fábrica. O bloqueio permanece em `app/ponto/turnos.py:1534`.
+
+| Teto | Linhas acrescentadas | Limite |
+|---|---:|---:|
+| Produto | 92 | 200 |
+| Testes | 242 | 260 | [nao verificado]
+
+Contagem por `git diff --numstat` sobre BASE. Arquivos alterados em `app/ponto/turnos.py:294`, `app/ponto/motor_calculo_v2.py:1149`, `app/ponto/calculador/alimentacao.py:126`, `app/ponto/calculador/periodo.py:622` e `app/ponto/tests/test_cirurgia_juiz_do_turno.py:125`.
+
+## 6. Testes existentes e lista do motor [nao verificado]
+
+O teste mensal anterior da origem foi adaptado para compartilhar a fixture. Conserva as asserções de 525,2 trabalhados e indenização zero. `app/ponto/tests/test_cirurgia_juiz_do_turno.py:275`. Os demais testes da volta 1 não foram editados. Sua aprovação está [nao verificado].
+
+Continuam na lista do motor:
+
+- **#54 e #143:** o mínimo devido e o gozo utilizado na base financeira são decididos pelo recorte e pela valoração do motor. `app/ponto/motor_calculo_v2.py:3234-3245`.
+- **#129:** a indenização depende do gatilho aplicado à duração após o desconto da pausa. `app/ponto/motor_calculo_v2.py:3713-3717`.
+- **#148:** a substituição histórica tem causa demonstrada em `app/ponto/motor_calculo_v2.py:726-748`. A entrega da recusa exige a correção do adaptador descrita acima.
+
+A atribuição individual dos três primeiros casos foi dada no aval. A reprodução numérica exata permanece [nao verificado].
+
+## 7. Fecho
+
+Os arquivos passam pela análise sintática AST e pelo `git diff --check`. A execução de suíte, RED e mutantes fica com o Code. [nao verificado]
+
+**A volta permanece aberta para julgamento, sem condição de verde.** A origem continua bloqueada pelo adaptador, D7 permanece sem cura demonstrada e a composição ainda não coincide com o registro. `app/ponto/adaptador_motor.py:54-81`, `app/ponto/motor_calculo_v2.py:1159`, `app/core/tests/test_medida_turno_do_par.py:502`.
+
+Nenhuma medida posterior da frota, dos 174 casos ou das guardas financeiras foi obtida [nao verificado].
 
 ## 28/12 03:36 · sessao 210ad3ac447f · PILHA-DA-BATIDA-RECALCULO-INLINE · construtor · origem=Code
 
@@ -1048,21 +1219,4 @@ O PRINCÍPIO determina os bloqueios. O corte determina a entrega literal. A ENTR
 
 Nenhum arquivo alterado. Testes, acesso à produção e identidade Git da cópia [nao verificado]. [nao verificado]
 
-## 28/12 02:32 · sessao c99ae0f9e053 · - · - · origem=Ronald (tmux)
-
-**1 — BLOQUEIA.** Escalada herdada da main, conforme x_4. A promoção mantém o hash anterior em `app/core/views_usuarios.py:96-97`. O administrador nativo também preserva a senha na alteração de privilégio, delegando o formulário em `app/core/admin.py:151-157`. O corte cobre literalmente ambas as portas (`app/docs/CORTES.md:2871`).
-
-Cura proposta, estimada em 25 linhas de produto:
-
-- `app/core/credenciais.py:236` — gerar senha aleatória e reutilizar `resetar_senha_de_sistema`; para conta ligada a colaborador, reutilizar `definir_senha_temporaria`, que grava a flag de troca obrigatória (`:100-114`), mantendo a ordem Colaborador→User (`:62-67`).
-- `app/core/views_usuarios.py:97` — acrescentar `senha_temp = credenciais.senha_de_promocao(user, request) if user.is_superuser else None`. Em `:103`, devolver JSON com a senha apenas na promoção.
-- `app/templates/core/config/usuarios_ad.html:180-195` — interpretar JSON e renderizar o aviso com a senha gerada, reaproveitando a apresentação existente em `:219-225`.
-- `app/core/admin.py:157` — acrescentar `save_model`, chamar a implementação nativa e, quando `change and obj.is_superuser and 'is_superuser' in form.changed_data`, chamar o mesmo escritor e mostrar a senha via `message_user`. Funcionamento nativo em execução [nao verificado].
-
-A sessão web anterior cai na próxima requisição pelo hash da senha (`app/core/credenciais.py:255-262`). JWT carimbado também cai (`app/api/credencial.py:106-117,186-199`). A existência de JWT legado em produção permanece [nao verificado]. A troca obrigatória pelo fluxo web existente depende de `last_login=None` ou da flag do colaborador (`app/colaboradores/mixins.py:269-288`, `app/core/views.py:58-74`). Sua aplicação pelo login nativo do `/admin/` está [nao verificado].
-
-RED10/59 e RED33 (`app/core/tests/test_chave_contas.py:143,352,534`): C redefine senha de T, autentica uma sessão, S promove, senha conhecida e sessão anterior passam a ser recusadas, senha exibida funciona. Revogação conserva a senha. Plantar `senha_temp = None` na promoção web e `if False and change ...:` no Admin. Ambos os REDs devem cair.
-
-Observação: o token WebView pendente sobrevive à troca de senha durante seu TTL de 120 segundos (`app/core/models.py:391`, `app/core/views.py:1253-1258`). A existência concreta desse token em produção está [nao verificado].
-
-_7830 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7831 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
