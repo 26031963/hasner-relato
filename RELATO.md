@@ -1,3 +1,5 @@
+PAREI: censo-CENTRAL-DE-ACAO-LISTA-F3 | espera Codex
+
 RESPONDIDA por clear_auto (21:38): PAREI: ! CLEAR | espera Ronald
 PAREI: ! ESMERIL-DA-FABRICA segunda volta do orquestrador bloqueada | espera Ronald, só esta obra -- (21:36 27/12) o item (7) do RUNNER-ORQUESTRADOR-DUAS-RESPOSTAS-2612-1550 manda parar e voltar a você com bloqueio na 2a volta. Seis selos verdes e 28 de 28 defeitos pegos, mas a leitura do Codex achou 5 falhas novas, todas em caso raro (registro estragado, unidade que não responde, dois resultados quase juntos): a vaga ou a trava pode ficar presa, um verde já colhido pode voltar à lista e um vermelho pode ficar sem aviso. Nada foi ao ar. (a) guardar a cópia, encerrar a obra e seguir com a ACORDA de hoje; o registro de tentativas, que já está no ar, fica. (b) uma terceira volta só para as 5, com teto de 120 linhas de código e 160 de teste. Recomendo a (a): a fatia 1 é prova, não economia -- volta é 5% das colheitas --, e cada volta achou falha nova na recuperação (7 e agora 5)
 AVISO: DISCO-VIGIA / em 80%, volume do Postgres de prod em 80% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 80% antes, 80% depois; detalhe na secao Disco do ESTADO
@@ -19775,6 +19777,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**27/12 21:42:00 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:38f0d3716e (50 car., na trilha privada)
+
 **27/12 21:30:38 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:0165c27e5e (1805 car., na trilha privada)
 
 **27/12 20:55:38 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:1fde341e63 (698 car., na trilha privada)
@@ -26223,3 +26227,12 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 21:36 DESPACHO CENTRAL-DE-ACAO-LISTA-F4: construção do bloco 4 -> Codex | prova do bloco 3 -> pista3
 - 21:36 PARA A RETOMADA (vale no lugar da lista das 21:31): tudo destacado, nenhuma leitura do opus viva. Aberta ao Ronald: só a ESMERIL-DA-FABRICA (topo). 1) Comboio c12: bateria e pouso armados; com v6_verif e verif_c12 sem bloqueio, chamar dois agentes verificador com LEITURA FINAL, um por final/q_c12.md; bloqueio volta ao Ronald. 2) CENTRAL-DE-ACAO-LISTA-F4: construtor_b4 na vaga 1; r_b1, r_b2 e r_b3 na pista3; depois juntar refs/rescaldo/lista-f4-cron, regerar o diagrama, comparar na sombra, prova, leitura e pouso. 3) TXT-RESCISAO-DOMINIO construtor_b1dr na vaga 2. 4) CENTRAL-DE-ACAO-LISTA-F5 dossie no Codex; as 9 observações do TRES-RESPOSTAS-2712-2125 entram no contrato. 5) CENTRAL-DE-ACAO-LISTA-F3 pedido_b2t no Codex: coube em 62 linhas de produto = construtor_b2s; não coube = topo com as duas saídas. 6) Leituras que abrem sozinhas: CHAMADOS-NAO-LIDO-FORA-DA-TELA verif_p3 e SMOKE-NAVEGADOR-NAO-FECHA-SALDO verif_i18b. 7) construtor_chave abre com o c12 verde; depois construtor_m1 sobre o commit dela.
 - 21:38 retomada pelo clear_auto: 4 vagas do Codex cheias (LISTA-F4 bloco 4, TXT-RESCISAO lote B1d, LISTA-F3 pedido_b2t, LISTA-F5 dossie), volta do meio do c12 rodando na pista; nada a colher
+- 21:40 colhido SMOKE-NAVEGADOR-NAO-FECHA-SALDO r_i18b/r.rc (21:40 rc=0) item (18) em 811396a99: 154 testes de contrato e 166 de tela verdes, e os 5 defeitos plantados pegos, cada um no teste dele; a leitura do Codex abriu sozinha (verif_i18b)
+- 21:42 colhido CENTRAL-DE-ACAO-LISTA-F3 pedido_b2t/r.rc (21:41 rc=0) o conserto dos avisos cabe: 61 linhas de produto das 62 que sobram e 99 de teste. Teste passa do teto, o que pelo item (4) do TRES-RESPOSTAS-2712-1645 só vira esta linha. Amostra conferida em 34a6cb484: os emissores, a costura, as três travas e o predicado de vigência batem com o pedido
+- 21:42 PUXADA CENTRAL-DE-ACAO-LISTA-F3 -> próxima vaga do Codex que soltar: segundo conserto do bloco 2 (construtor_b2s, sobre 34a6cb484)
+- 21:42 DESPACHO CENTRAL-DE-ACAO-LISTA-F3: segundo conserto do bloco 2 -> Codex construtor | prova com os três apps inteiros e os 40 defeitos -> pista
+- 21:42 superado CENTRAL-DE-ACAO-LISTA-F3 construtor_b2s/r.rc (21:42 rc=2) recusado na abertura, minhas notas estavam no lugar errado do pedido; relargado em construtor_b2s2
+- 21:44 colhido CENTRAL-DE-ACAO-LISTA-F5 dossie/r.rc (21:41 rc=0) dossiê com 6 pedidos de construção e nenhuma pergunta de lei; contrato em logs/CENTRAL-DE-ACAO-LISTA-F5/contrato.md. O link é pouso próprio; Cobrar todos ganha uma reserva por pessoa e dia, para dois cliques não mandarem duas cobranças
+- 21:44 CENTRAL-DE-ACAO-LISTA-F4, bloco 2 vermelho na pista: 4 testes do próprio bloco e 55 de dois módulos vizinhos, estes de uma causa só, o carregador sintético que não conhece o aviso novo. Nada disso está no ar
+- 21:44 DESPACHO CENTRAL-DE-ACAO-LISTA-F4: causa e pedido do conserto do bloco 2 -> Codex leitura (pedido_b2c)
+- 21:44 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: script da sonda de alcance -> Codex leitura (sonda_escreve) | rodar a sonda -> sessão, em produção, só leitura
