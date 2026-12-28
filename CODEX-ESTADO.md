@@ -1,7 +1,34 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 22:44** · publicado em **27/12/2026 22:47** (UTC-3)
+> Ultima resposta processada: **27/12/2026 22:52** · publicado em **27/12/2026 22:52** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 22:52 · sessao 541aaaf6801f · TXT-RESCISAO-DOMINIO · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 10 | proximo: bateria de selos do c12 | onde: CLAUDE.md:166-178 [nao verificado]
+ITENS: (1) verde | (2) verde | (3) verde | (4) verde — CLAUDE.md:166-178,210-214 [nao verificado]
+
+### DIVERGENCIA
+
+Nenhuma identificada. Os quatro itens respeitam as regras vivas e os limites dos cortes anteriores. CLAUDE.md:210-214
+
+### OBSERVACAO
+
+1. **Rescisão.** O contrato já separa os casos: exige rescisão anterior **do mesmo desligamento** (x_7_contrato_da_rescisao.md:94). Guarda pessoa, desligamento e competência (linha 72). A identidade técnica do desligamento ainda carece de definição. O histórico existente registra desligamento e reativação. app/colaboradores/services/desligamento.py:260-265,330-342
+2. A recusa apenas impede outra emissão. Preserva o cálculo lavrado, o mensal vigente e o dinheiro gravado. Os dias restantes são informação ao DP. x_1_aval.txt:5; app/docs/LEIS.md:60,115
+3. Permanecem a data de início, as travas anteriores, a prévia, o motivo da correção e o pouso após a entrega da 12/2026 nas três empresas. app/docs/CORTES.md:2237-2239,2567-2568,2707-2714
+4. **Gaveta, B8.** A escrita do posto está correta segundo o laudo. Falta uma linha na apresentação do Dia a dia, recuperável mediante releitura. O aceite específico permite registrar o saldo e pousar. x_6_as_paradas_e_as_duas_leituras.md:3; CLAUDE.md:166-174
+5. **Escala, B11/B12.** São brechas reais de autorização. Alterar um template pode regenerar células de vários vínculos. Contudo, o dado fornecido registra zero supervisores de posto ativos e acesso ao admin restrito a superusuários. app/escala/services/cadastro_tipo.py:429-467; x_6_as_paradas_e_as_duas_leituras.md:4
+6. **Escala, B13/B14.** Botões recusados pelo servidor e exposição do nome de calendário. Nenhum efeito concreto de corrupção, dinheiro errado, alteração de exportada ou irreversibilidade está demonstrado pelos bloqueios aceitos. O PRINCÍPIO do 7b permite o aceite nas condições medidas. CLAUDE.md:166-174; x_6_as_paradas_e_as_duas_leituras.md:4
+7. A chave precede a fatia corretiva de quatro pontos. Continua proibido conceder o perfil prematuramente. As sondas após cada pouso preservam a condição do aceite. x_1_aval.txt:7; app/docs/CORTES.md:2407,2871
+8. **Comboio.** O rito informado é compatível com uma suíte por árvore certificada, bateria de host, leitura final independente por obra e merges com deploy imediato. Falha exige revert seguido de deploy. .claude/skills/raias-e-pouso/SKILL.md:43-48,62-64
+9. **Dial.** A cópia já contém `vagas_codex=2`. A retirada da condição do orquestrador é emenda expressa. bin/codex_vagas.conf:1; app/docs/CORTES.md:957; x_1_aval.txt:8
+10. **BACKLOG.** Nenhuma obra ganha estacionamento novo. A CENTRAL-DE-ACAO-LISTA-F4 pode seguir, e a F5 pode construir ao lado da rescisão. Permanecem as dependências anteriores da FOLHA-GESTAO-ETAPA-3 e HAIKU-OPERADOR-PERGUNTA, além da chave e das fatias seguintes da ESCOPO-POR-BASE. app/docs/BACKLOG.md:2950,3062,3087-3089
+
+### NAO VERIFICADO
+
+- Registro do novo aval no CORTES.md e contrato original na VM. Conferência feita pelos anexos fornecidos.
+- Certificação independente da árvore c12, execução da suíte, mutantes, selos pendentes e estado atual da produção. A contagem fornecida abrange contas ativas. [nao verificado] [nao verificado]
 
 ## 27/12 22:44 · sessao a1ee94dac67e · TXT-RESCISAO-DOMINIO · construtor · origem=Code
 
@@ -1393,63 +1420,4 @@ perguntas de lei: 0
 
 [truncado em 20000 de 28317 caracteres]
 
-## 27/12 22:01 · sessao f37fb1e427c1 · CENTRAL-DE-ACAO-LISTA-F4 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code certificar REDs, mutantes e suíte | onde: app/chamados/services/lista_resolver_lavrada.py:90
-
-Construção concluída sobre a BASE `4426388bf9ba493d0d44f7a168b5d585d8c47449`, dentro dos dois tetos. O verde refere-se à conferência estática.
-
-## Decisões
-
-- **D1.** Segunda pergunta criada para `self.bia`, preservando as asserções. `app/chamados/tests/test_resolver_decide.py:298`
-- **D2.** Releitura da pergunta antes do hash. `app/chamados/tests/test_avisos_resolver.py:114`
-- **D3.** Motivo próprio e ativo por cenário da matriz. `app/chamados/tests/test_avisos_resolver.py:224`
-- **D4.** FK sintética corrigida, delta exato exigido e prova de rollback preservada. `app/chamados/tests/test_e4b_c4v7_memoria.py:465,510,513`
-- **D5.** Duas dependências acrescentadas ao carregador compartilhado. `app/ponto/tests/test_resolver_passa_na_frente.py:174–178`
-- **D6.** As três consultas de vínculos operam sobre a união dos alcances a cada rodada. `app/chamados/services/lista_resolver_lavrada.py:90–132`
-- **D7.** Cada pessoa conserva seu alcance, incluindo os chamados citados nos próprios avisos. `app/chamados/services/resolver_lavrado.py:45–54`
-- **D8.** A regravação individual usa a mesma função de alcance. `app/chamados/services/lista_resolver_lavrada.py:424`
-
-## REDs e mutantes a plantar
-
-Execução experimental de todos os REDs e mutantes abaixo **[nao verificado]**.
-
-| RED | Queda esperada sobre a BASE | Trecho vigente → mutante |
-|---|---|---|
-| 68 | `self.assertEqual(custos, [custos[0]] * 3)` | `alcances = lavra._alcances(referencias)` → `alcances = {pk: lavra._alcances({pk: ids})[pk] for pk, ids in referencias.items()}`. `app/chamados/services/resolver_lavrado.py:49`, `app/chamados/tests/test_resolver_lavrado.py:612` |
-| 69 | `buscar.assert_called_once()` | Substituir ambos os `alcances[int(pk)]` por `alcance` na comparação de `restantes`. A igualdade do marcador da sessão deve cair. `app/chamados/services/resolver_lavrado.py:54`, `app/chamados/tests/test_resolver_lavrado.py:627–628` |
-| 70 | `buscar.assert_called_once()` | `if aviso.chamado_id:` → `if False:`. A igualdade do alcance contendo as três pessoas deve cair. `app/chamados/services/resolver_lavrado.py:47`, `app/chamados/tests/test_resolver_lavrado.py:641–644` |
-| 19 | Colisão da identidade da pergunta antes da asserção | `caso = self.chamado(self.bia, 'turno_aberto', DIA, contexto={` → `caso = self.chamado(self.ana, 'turno_aberto', DIA, contexto={`. `app/chamados/tests/test_resolver_decide.py:298` |
-| 17 | Asserção de retorno `'sucesso'` | Remover `p.refresh_from_db()`. `app/chamados/tests/test_avisos_resolver.py:114,124–126` |
-| 31 | Consulta do motivo antes do POST | `motivo = MotivoRetratacao.objects.create(nome=f'Motivo do teste {minuto}', ativo=True)` → `motivo = MotivoRetratacao.objects.get(nome='Espuria / engano')`. `app/chamados/tests/test_avisos_resolver.py:224` |
-| 36 | Igualdade do conjunto do delta | `chamado_destino_id=12)` seguido de `p.disputa = d` → `chamado_destino_id=12, disputa=d)`. `app/chamados/tests/test_e4b_c4v7_memoria.py:465–466,510` |
-| 55 quedas | Importação de `validacao.py`, antes das asserções de negócio | Retirar `AvisoResolver=NS(TipoAto=NS(DECIDIR_PERGUNTA=12)),` e, independentemente, retirar o módulo sintético `chamados.services.lista_resolver_lavrada`. `app/ponto/tests/test_resolver_passa_na_frente.py:174–178` |
-
-Os REDs 69 e 70 também verificam a chamada única ao resolvedor de alcances. Suas asserções semânticas protegem o comportamento existente contra os mutantes de D7. `app/chamados/tests/test_resolver_lavrado.py:627–644`
-
-### Mutantes adicionais do bloco 2
-
-| RED | Trecho vigente → mutante | Prova que deve cair |
-|---|---|---|
-| 19 | `avisar_ato_resolver(request, ato, instance.colaborador_id, pergunta_id=instance.pk)` → `return`. `app/chamados/signals.py:438` | Existência do aviso 12. `app/chamados/tests/test_resolver_decide.py:306` |
-| 17 | `if campos & {'validada_em', 'data_conferida_em'}:` → `if campos & {'data_conferida_em'}:`. `app/chamados/signals.py:434` | Existência do aviso dentro do atomic. `app/chamados/tests/test_avisos_resolver.py:120–121` |
-| 31 | `agora=agora, **referencias):` → `agora=agora, chave_evento=UUID(int=colaborador_id), **referencias):`. `app/chamados/services/lista_resolver_lavrada.py:324` | Identidades distintas dos atos. `app/chamados/tests/test_avisos_resolver.py:235–236` |
-| 36 | `if not linha['aviso_do_colaborador']:` → `if False:`. `app/chamados/services/foto_e4b.py:158` | Recusa do aviso de terceiro e rollback. `app/chamados/tests/test_e4b_c4v7_memoria.py:511,526` |
-| 36 | `if not alcances:` → `if not alcances and not chave.startswith('avisos_resolver:'):`. `app/chamados/services/foto_e4b.py:189` | Recusa do aviso sem fato. `app/chamados/tests/test_e4b_c4v7_memoria.py:511` |
-
-## Apetite
-
-Contagem pelo `git diff --numstat`.
-
-| Categoria | Linhas que entram | Teto |
-|---|---:|---:|
-| Produto | 37 | 40 |
-| Testes | 41 | 45 | [nao verificado]
-
-AST dos sete arquivos alterados e `git diff --check` passaram.
-
-**Pendências:** suíte, motivo experimental dos REDs, mordida dos mutantes, igualdade efetiva das consultas em 1, 5 e 20 pessoas, custo da regravação individual e desempenho em produção **[nao verificado]**. A certificação cabe ao Code e ao opus verificador, conforme `.claude/skills/codex-e-agentes/SKILL.md:22–23`.
-
-**LEI-AKITA:** origem=app/chamados/services/lista_resolver_lavrada.py:90, testemunha=app/chamados/services/resolver_lavrado.py:49, RED=17,19,31,36,55 quedas,68,69,70, quem-mais-le=app/chamados/services/lista_resolver_lavrada.py:424, juizes novos=0, padrao=Single Source of Truth.
-
-_7714 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7715 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
