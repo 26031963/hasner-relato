@@ -1,7 +1,34 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 09:19** · publicado em **28/12/2026 09:21** (UTC-3)
+> Ultima resposta processada: **28/12/2026 09:25** · publicado em **28/12/2026 09:26** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 09:25 · sessao 981ed7d1135b · CHAMADOS-NAO-LIDO-FORA-DA-TELA · verificador · origem=Code
+
+RESUMO: vermelho | divergencias 1 | observacoes 9 | proximo: explicitar o APROVA-DIFF nos itens exigidos | onde: app/docs/CORTES.md:2860
+ITENS: 1 verde | 2 vermelho | 3 vermelho | 4 verde | 5 vermelho | 6 verde | 7 verde | 8 verde | 9 verde | 10 verde [nao verificado]
+
+**DIVERGENCIA**
+
+- **2, 3 e 5:** o rito apresentado explicita APROVA-DIFF somente no item 4. Os contratos anteriores exigem expressamente esse aval final nos três itens. A autorização de hoje não dispensa essa exigência. Correção mínima: acrescentar «leitura final com APROVA-DIFF conforme o contrato de cada obra». app/docs/CORTES.md:2860,2943,2883.
+
+**OBSERVACAO**
+
+- **1:** cura menor autorizada. O reconhecimento integral deve incluir os três motivos cadastrados e a expressão `sem motivo informado`. O contraexemplo de x_3 fica excluído. app/chamados/services/declaracao_texto.py:160-161,452-454.
+- **2:** os dois bloqueios foram expressamente aceitos. A perda de trilha merece registro, pois o aceite de folga também alcança a regeneração de células. Dinheiro errado ou alteração de competência exportada causada especificamente pelo bloqueio [nao verificado]. x_2_as_dez_paradas.txt:7; app/escala/services/cadastro_tipo.py:425-472.
+- **3:** a cobrança duplicada tem efeito irreversível sobre o aviso já enviado, expressamente aceito no aval. Os dois defeitos dos botões continuam sujeitos à cura. Nenhum erro de dinheiro demonstrado. x_2_as_dez_paradas.txt:1; app/chamados/views_cobrar.py:137-146.
+- **4:** a linha de inventário pode acompanhar a migration, pois o selo exige cobertura no próprio commit. A nova leitura final deve liberar o B3 com `ERRO-BOBO` para a árvore aprovada. bin/tests/test_inventario_pessoal_no_commit.sh:2-14; .claude/skills/paradas-e-avais/SKILL.md:24-28.
+- **5 e 6:** voltas e tetos autorizados. Continua obrigatório manter zero contas com o perfil Supervisor de Posto até ambos os pousos e repetir a contagem. x_2_as_dez_paradas.txt:3-4; app/docs/CORTES.md:3009.
+- **7 e 8:** voltas autorizadas, com prova dos casos delimitados e pouso condicionado à entrega da 12/2026. x_2_as_dez_paradas.txt:6,8; app/docs/BACKLOG.md:3062.
+- **9:** ordem correta, leitura cega primeiro, construção depois, motor excluído. A amostra serve à investigação, conforme a lei de certificação. x_1_aval.txt:10; CLAUDE.md:37-46.
+- **10:** a volta excepcional da bancada está expressamente autorizada, em cópia, pelos sete itens e no fim da fila. x_1_aval.txt:11; x_2_as_dez_paradas.txt:9.
+- **Construtor e rito:** Codex pode escrever `bin/sombra_regras_pessoais.py` e arquivos comuns de app/ e testes. Permanecem reservados ao opus `app/config/crons.py`, pacotes `models/` e os caminhos residuais do wrapper. Preservar também a conferência de import tardio, o `cmp` antes do commit e a sonda do caso de origem. bin/codex_pergunta.sh:317-359; app/docs/CORTES.md:2374-2375; .claude/skills/raias-e-pouso/SKILL.md:41-45; CLAUDE.md:46-49.
+
+**NAO VERIFICADO**
+
+- Os avais de 28/12 anteriores citados nos anexos, a lista física dos sete itens da bancada e a identidade dos commits candidatos [nao verificado]. [nao verificado]
+- A lista completa dos arquivos das próximas voltas dos itens 5 a 9 [nao verificado].
+- A execução das provas, a situação do link da F5 e os efeitos efetivos em produção [nao verificado].
 
 ## 28/12 09:19 · sessao 07a326298846 · PILHA-DA-BATIDA-RECALCULO-INLINE · verificador · origem=Code
 
@@ -986,39 +1013,4 @@ V3 e a equivalência dos cinco vínculos são selos de conservação. Resultado 
 
 Diff entregue na cópia, sem commit. Sintaxe Python conferida por AST e `git diff --check` sem apontamentos. [nao verificado]
 
-## 28/12 07:38 · sessao c4d856ed8e02 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
-
-RESUMO: verde | produto 61 de 70, teste 138 de 140 | proximo: Code conferir RED-CERTO e mutantes | onde: app/chamados/services/validacao.py:1275
-
-### Quatro curas
-
-- **Lote:** leitura das validações dentro da transação, incluindo a irmã do intervalo. Contagem parcial incorporada após o commit, preservando o contrato do retorno completo da Central. `app/chamados/services/validacao.py:1382-1428`.
-- **Conversa:** envelope vinculado à conta e ao schema. Chamado terminal recusado sob a trava existente, antes do carimbo. `app/chamados/views_resolver.py:523,544-552`.
-- **Telefone:** exposição condicionada a `ver_cadastro`. `app/chamados/views_resolver.py:521`.
-- **Conferir data:** identidade da oferta e pertinência ao atendimento verificadas sob a trava existente. Preservada a entrada legada. `app/chamados/services/resolver_caso.py:343-345`, `app/chamados/services/validacao.py:1180-1187`.
-
-### RED-CERTO
-
-| RED | Regra e mutante a plantar | Testemunha |
-|---|---|---|
-| P1 | `if irma_validada:` → `if confirmados is not None and irma_validada:` | As duas metades gravadas devem aparecer na contagem parcial. `app/chamados/tests/test_resolver_validacao_lote.py:409` |
-| P2 | Mover `perg.refresh_from_db()` e `validada = DecisaoPergunta.composta(perg).validada_em` para depois do `with`. | A primeira validação permanece contada diante da falha posterior. `app/chamados/tests/test_resolver_validacao_lote.py:248,254` |
-| P3 | Restaurar assinatura e comparação com apenas colaborador, chamado e chave. | Recusa entre contas e schemas. `app/chamados/tests/test_resolver_conversa.py:98`, `app/tenants/test_isolamento.py:67` |
-| P4 | Retirar `acoes_chamado.reler_chamado_vivo(chamado)` e seu tratamento de recusa. | Chamado encerrado exige nova abertura da gaveta. `app/chamados/tests/test_resolver_conversa.py:107` |
-| P5 | Restaurar `'telefone': colab.telefone`. | Telefone visível somente com a permissão. `app/chamados/tests/test_resolver_conversa.py:145` |
-| P6 | Retirar `or not any(q.pk == p.pk for q, _, _ in perguntas_para_conferir_data(chamado))`. | Inclui transferência da mesma pergunta para outro atendimento, preservando os dias. `app/chamados/tests/test_resolver_mais_portas.py:150` |
-| P7 | Retirar `ev, turno` dos dois cálculos de `_confirmacao_mais`. | Mudança do dia do turno impede conferência. `app/chamados/tests/test_resolver_mais_portas.py:166` |
-| P8 | Trocar `confirmacao = None` por `confirmacao = ('', '')` na view. | Prova de compatibilidade do fio legado, esperada verde também na base. `app/chamados/tests/test_resolver_mais_portas.py:177` |
-
-### Testes existentes alterados [nao verificado]
-
-- **V5 Resolver:** ampliado para detectar releitura posterior ao commit. `app/chamados/tests/test_resolver_validacao_lote.py:248`.
-- **R3:** envelope artificial atualizado para alcançar a guarda de vínculo entre pessoa e chamado. `app/chamados/tests/test_resolver_conversa.py:88`.
-
-### Conferência pendente
-
-Sintaxe dos oito arquivos conferida por AST. Contagem de linhas reconstruída a partir das alterações. Hash, diff Git, execução dos REDs, mutantes, suíte, navegador e quantidade efetiva de consultas [nao verificado]. [nao verificado]
-
-Diff entregue na cópia, sem commit. Certificação reservada ao Code e ao opus verificador. [nao verificado]
-
-_7918 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7919 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
