@@ -19785,6 +19785,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**28/12 02:13:18 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:dd48656ae5 (1377 car., na trilha privada)
+
 **28/12 01:55:35 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:6a477cb56d (308 car., na trilha privada)
 
 **28/12 01:54:03 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:23446e745d (644 car., na trilha privada)
@@ -26529,3 +26531,12 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 02:09 colhido CENTRAL-DE-ACAO-LISTA-F4 r_c2/r.rc (02:09 rc=1): códigos certos verdes e 61 dos 62 defeitos pegos; o t04 não é pego por ser equivalente (a trava do banco já garante). A leitura do Codex abriu com a explicação
 - 02:09 colhido CENTRAL-DE-ACAO-LISTA-F5 r_v3c/r.rc (02:09 rc=0): verde em f3b6fb37b
 - 02:09 TXT-RESCISAO-DOMINIO: partes A e B da volta 2 juntas em 80dfe3210 (refs/rescaldo/txt-v2ab), ruff limpo; prova curta na pista (r_v2ab). A parte C segue no construtor
+- 02:12 colhido TXT-RESCISAO-DOMINIO construtor_v2c/r.rc (02:11 rc=0): o botão da gaveta volta ao normal depois de resposta perdida; 11 de 15 linhas de produto. Juntada às partes A e B; o teste de navegador está na pista (r_v2c)
+- 02:14 colhido CENTRAL-DE-ACAO-LISTA-F4 verif_3/r.rc (02:13 rc=0): bloqueia 2, fila 1; triagem em curso
+- 02:14 colhido CENTRAL-DE-ACAO-LISTA-F5 verif_v3b/r.rc (02:13 rc=0): bloqueia 6, fila 3, no validar várias e Cobrar todos; triagem em curso
+- 02:16 colhido CENTRAL-DE-ACAO-LISTA-F5 verif_v2b/r.rc (02:14 rc=0): bloqueia 5, fila 2, no Validar várias; vai no mesmo pedido da volta 1 (pedido_v8)
+- 02:16 superado CENTRAL-DE-ACAO-LISTA-F4 laco_1/r.rc (02:14 rc=4): a contagem caiu por nome de campo errado meu; corrigida e relargada
+- 02:16 DESPACHO CENTRAL-DE-ACAO-LISTA-F4: laço da segunda leitura, com contagem em produção -> Codex
+- 02:16 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: triagem dos 11 bloqueios e pedido do construtor -> Codex
+- 02:16 colhido TXT-RESCISAO-DOMINIO r_v2c/r.rc (02:16 rc=0): o teste de navegador da gaveta passa; depois de resposta perdida o botão volta a "Gerar TXT" e o segundo clique funciona, nas duas cascas e em três larguras
+- 02:17 DESPACHO BOTAO-PRESO-NO-ENVIANDO: perguntas da entrada, com contagem em produção -> Codex
