@@ -1,7 +1,56 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 12:18** · publicado em **28/12/2026 12:17** (UTC-3)
+> Ultima resposta processada: **28/12/2026 12:20** · publicado em **28/12/2026 12:22** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 12:20 · sessao 0df1692fd5a1 · CENTRAL-DE-ACAO-LISTA-F4 · construtor · origem=Code
+
+RESUMO: verde | produto 13 de 25, teste 15 de 15 | proximo: Code confere RED e mutantes, opus verifica | onde: bin/atomicidade_da_porta.py:97
+
+### Antes e depois
+
+| Trava | Antes | Depois | Consultas antes → depois |
+|---|---|---|---|
+| Tipo de escala | Atomic condicional | `atomic(savepoint=False)` | 1 → 1 |
+| Controle | Atomic do chamador | `@transaction.atomic` na função | 1 SELECT + 1 UPDATE → iguais |
+| Vínculos | Atomic condicional | `atomic(savepoint=False)` com `.first()` dentro | 1 → 1 |
+
+Referências: `app/chamados/services/limbo_folgas.py:101`, `app/chamados/services/lista_resolver_lavrada.py:354`, `app/chamados/views.py:487`.
+
+**Ordem e consultas preservadas por leitura estática.**
+
+- Empresas do template: 1 → 1. `limbo_folgas.py:104`
+- Trava da primeira empresa: 1 → 1. `limbo_folgas.py:109`
+- Trava `nowait` das demais: 1 → 1, com o mesmo savepoint e a mesma mensagem de recusa. `limbo_folgas.py:111`
+- Trava das demais empresas: 1 → 1 por empresa. `limbo_folgas.py:120`
+- Fora da Resolver, permanecem as consultas sem as travas condicionais. `limbo_folgas.py:99`, `views.py:483`
+
+### Varredor
+
+Antes (rc 1):
+
+```text
+select_for_update: total=77 sob_atomic=74 arquivos=33 VIOLACAO=3
+```
+
+Depois (rc 0):
+
+```text
+select_for_update: total=77 sob_atomic=77 arquivos=33 VIOLACAO=0
+```
+
+Testemunha: `bin/atomicidade_da_porta.py:97`.
+
+### RED e mutantes
+
+- **S1:** retirar individualmente cada novo `atomic` deve devolver a respectiva violação ao varredor.
+- **Teste Django:** simula uma escrita seguida de recusa da trava, exige o desfazer e verifica que a emissão devolve `False`. Retirar o decorador de `_invalidar_controle` deve fazer a versão alterada sobreviver e reprovar o teste. `app/chamados/tests/test_lista_resolver_lavrada.py:320`
+
+### Pendências de verificação
+
+Execução do teste Django, mutantes, selo integral, contagem de consultas em execução e comportamento concorrente real: [nao verificado]. [nao verificado]
+
+Certificação reservada ao Code e ao opus verificador.
 
 ## 28/12 12:18 · sessao 78a012befebb · CENTRAL-DE-ACAO-LISTA-F3 · construtor · origem=Code
 
@@ -1049,42 +1098,4 @@ Fundamento da matriz: `app/chamados/reconciliador.py:1724-1732,1842-1845`, `app/
 
 Identidade Git independente, logs da pista e execução dos mutantes [nao verificado].
 
-## 28/12 12:01 · sessao 93c99f72d507 · ESCOPO-POR-BASE · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 4 | commit 84434f72aeef763a8d83e3523a0fb20a9428b53f | proximo: devolver ao Ronald | onde: app/chamados/views.py:988
-
-**BLOQUEIOS**
-
-1. **Outra ação proibida passa a carimbar leitura.** O POST `aplicar_proposta_escala` é recusado por falta de permissão, mas o envelope grava `lido_dp_em`. A recusa contextual de um aceite de folga também pode ocorrer antes da criação do sinalizador. Regressão desta volta. `app/chamados/services/proposta_no_fio.py:136`, `app/chamados/services/fio.py:904`, `app/chamados/services/fio.py:963`, `app/chamados/views.py:988`.
-
-2. **Permissão vencida ainda utilizável.** Em `/ponto/troca-de-plantao/confirmar/`, a guarda inicial preenche o cache do recorte. Retirado o setor administrativo, a guarda de `permutar_plantoes` reutiliza o mesmo cache por `tem_acao`. A cura da autorização vencida ficou incompleta. `app/ponto/views_troca_de_plantao.py:42`, `app/ponto/services/troca_de_plantao.py:35`, `app/ponto/portas/celula.py:1299`, `app/colaboradores/mixins.py:342`.
-
-**RESPOSTAS**
-
-1. Calendários exclusivos alheios saíram do catálogo e dos blocos HTML. Direto e padrão próprios permanecem disponíveis. As ausências são tratadas por `.get()`. `app/escala/escopo.py:12`, `app/colaboradores/views.py:363`, `app/colaboradores/views.py:375`, `app/templates/colaboradores/partials/painel_vinculo.html:213`.
-
-2. Resposta comum grava a mensagem e carimba antes da construção do contexto. Aceite recusado especificamente pela guarda de perfil preserva a leitura. `app/chamados/services/fio.py:1129`, `app/chamados/views.py:991`, `app/chamados/services/validacao.py:546`.
-
-3. Reconsultam explicitamente as competências:
-   - Aceite de folga. `app/chamados/services/validacao.py:546`.
-   - Declaração textual. `app/chamados/services/declaracao_texto.py:707`.
-   - Aceite limbo, corroborar e realocar régua. `app/chamados/views.py:457`.
-   - Lista do termômetro e aplicação de proposta consultam na entrada, usando o cache quando preenchido. `app/escala/views.py:790`, `app/escala/views.py:832`.
-   - Admin e RBAC de edição continuam consumindo o cache. A regra central de perfil permanece única. `app/escala/admin.py:30`, `app/colaboradores/mixins.py:192`, `app/colaboradores/mixins.py:342`.
-
-4. Perfis amplos conservam catálogo e autorização de escala. O instante do carimbo mudou também para eles. Uma declaração textual pode criar nota durante o POST e agora essa nota já sair lida. `app/escala/escopo.py:18`, `app/chamados/services/declaracao_texto.py:755`, `app/chamados/services/disputa_emissao.py:1784`, `app/chamados/views.py:991`. Consultas adicionais medidas [nao verificado].
-
-5. Correto pelo recorte decidido. O cadastro próprio conserva sua visibilidade, mas o vínculo em posto alheio fica fora do catálogo. `app/escala/escopo.py:12`, `app/escala/tests/test_escopo_do_supervisor.py:250`.
-
-6. Os três REDs principais têm asserções capazes de detectar os defeitos indicados. `app/escala/tests/test_escopo_do_supervisor.py:243`, `app/chamados/tests/test_o199_aceite_de_folga_decide_o_dia.py:238`, `app/chamados/tests/test_o199_aceite_de_folga_decide_o_dia.py:278`.
-
-**FILA — dono Code**
-
-- A agenda do painel ainda expõe dias de folga efetivamente materializados de vínculo alheio, por caminho anterior à volta. `app/colaboradores/views.py:349`, `app/escala/models.py:1582`, `app/templates/colaboradores/partials/painel_vinculo.html:243`.
-- Admin de EscalaColaborador mantém listagem alheia. `app/escala/admin.py:46`.
-- Botão de vincular escala e consulta de fase irrestrita permanecem. `app/templates/colaboradores/partials/painel_vinculo.html:151`, `app/colaboradores/views_fase.py:50`.
-- Falta mordida específica para o cache nas guardas irmãs e o carimbo da recusa textual pelo modal. O teste textual usa a porta de detalhe. `app/chamados/tests/test_o199_aceite_de_folga_decide_o_dia.py:384`.
-
-Identidade Git da cópia, execução dos REDs, suíte e prova da pista informada [nao verificado]. [nao verificado]
-
-_7969 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7970 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
