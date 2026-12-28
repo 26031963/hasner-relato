@@ -19779,6 +19779,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**27/12 22:09:12 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:9492f343b6 (394 car., na trilha privada)
+
 **27/12 22:04:59 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:b397f5e543 (2648 car., na trilha privada)
 
 **27/12 22:04:06 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:e24b631709 (2653 car., na trilha privada)
@@ -26273,3 +26275,14 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 22:04 colhido CENTRAL-DE-ACAO-LISTA-F4 r_b3/r.rc (22:02 rc=1) bloco 3: cinco vermelhos além dos já curados, todos de teste: permissão que some com o banco limpo, pílula lida pela posição, pergunta repetida no mesmo dia, contagem de asserts e registro do censo do turno. Defeitos do bloco 3 não rodaram; entram na prova final
 - 22:04 DESPACHO CENTRAL-DE-ACAO-LISTA-F4: acerto dos cinco testes (construtor_b6) -> Codex construtor; r_b5t -> pista, módulos do bloco. TXT-RESCISAO-DOMINIO: os dois pedidos do B1e -> Codex leitura
 - 22:04 TXT-RESCISAO-DOMINIO r_b1d, parcial: os dois vermelhos do código certo vêm da base 46e383e5a, não do lote; o de chamados já foi curado na main em 453e83244 e os dois somem na junção
+- 22:06 RETOMA-VAGA e COLHE-AUTO recebidos: havia construtor (CENTRAL-DE-ACAO-LISTA-F4, b5 até 22:01 e b6 desde 22:03). Tudo colhido; vaga 2 com CHAMADOS-NAO-LIDO-FORA-DA-TELA. ESCOPO-POR-BASE e GESTAO-DE-CAMPO-PAGINA-UNICA-F2 esperam o Ronald e não ocupam vaga de construtor
+- 22:06 colhido CHAMADOS-NAO-LIDO-FORA-DA-TELA pedido_p4/r.rc (22:03 rc=0) LACO: "mesma classe? não" (antes, exclusão do titular gestor e destino errado do link; agora, a ordem do carimbo). Cabe a volta 2 de 2, junto do passo 4. DECISÃO técnica (PARADA 5): carimbo, conta e corpo da resposta numa transação só, sem refazer a resposta depois de pronta
+- 22:06 DESPACHO CHAMADOS-NAO-LIDO-FORA-DA-TELA: construtor_p4 -> Codex construtor, sobre 40f45fbd2
+- 22:06 colhido CENTRAL-DE-ACAO-LISTA-F4 r_b5t/r.rc (22:04 rc=1) 307 testes, cinco vermelhos: quatro já no construtor_b6; o quinto é o teste 68, com 58, 56 e 56 consultas para 1, 5 e 20 pessoas: não cresce mais, e as duas a mais são da primeira abertura (medida em r_custo68)
+- 22:06 colhido ESCOPO-POR-BASE construtor_chave/r.rc (22:04 rc=0) a chave das contas, parcial, em 702b0c36f (refs/rescaldo/escopo-chave-parcial): produto 391 de 400 linhas, teste 720 de 800, ruff limpo. Falta: três testes de outras telas com ator comum e o botão de excluir da gaveta de supervisores. r_chave roda core e colaboradores inteiros; a passada seguinte só abre com a resposta do Ronald
+- 22:07 colhido CENTRAL-DE-ACAO-LISTA-F4 construtor_b6/r.rc (22:06 rc=0) acerto dos testes do bloco 3 em d05d6e6c3 (refs/rescaldo/lista-f4-b6): 0 linha de produto, 14 de 30 de teste, ruff limpo; a contagem certa de asserts é 77, medida na base
+- 22:07 PUXADA CENTRAL-DE-ACAO-LISTA-F5 -> vaga de construtor: pedido 1, o link da Central para a Resolver, sobre d05d6e6c3; o que falta na F4 (teste 68 e a junção do cron) não toca os arquivos do link
+- 22:10 colhido CENTRAL-DE-ACAO-LISTA-F4 r_custo68/r.rc (22:09 rc=0) as duas consultas a mais da primeira abertura são o setor e o contador de pautas do menu do topo, que ficam guardados; a Resolver custa o mesmo com 1, 5 e 20 pessoas
+- 22:10 CENTRAL-DE-ACAO-LISTA-F4: os quatro blocos e o cron juntos em 29549e419 (refs/rescaldo/lista-f4-final), derivados regerados sem diferença; cinco cópias antigas da obra removidas. Prova final largada (r_final): chamados inteiro, 104 módulos vizinhos e 81 defeitos. O ensaio de volume (r_ensaio67) roda depois, sozinho; é ele que pega a fila viva montada em dobro
+- 22:14 colhido CENTRAL-DE-ACAO-LISTA-F4 r_final/r.rc (22:13 rc=1) 251 testes, 1 vermelho, e é defeito do produto: hora extra refeita depois da tabela derruba a tela com KeyError folha_paga (resolver_lavrado.py:99). O teste 53/54 já existia, e o erro dele na leitura da pílula escondia este. Origem: a marca é posta em montar_casos (resolver.py:168), não onde o caso de HE nasce (casos_de_he). Conserto no Codex (construtor_b7), na próxima vaga
+- 22:14 colhido TXT-RESCISAO-DOMINIO pedido_b1e/r.rc (22:09 rc=0) os dois pedidos do B1e escritos: data de início da empresa e escritor do TXT individual

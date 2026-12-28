@@ -1,7 +1,245 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 22:05** · publicado em **27/12/2026 22:04** (UTC-3)
+> Ultima resposta processada: **27/12/2026 22:09** · publicado em **27/12/2026 22:14** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 22:09 · sessao a1a3f169e917 · TXT-RESCISAO-DOMINIO · leitura · origem=Code
+
+RESUMO: achado | proximo: despachar E1 e, depois, E2 com a guarda integral da prévia e do episódio efetivo | onde: app/folha/services/rescisao_veredito.py:109-149
+
+A entrada travada do B1d existe. O escritor pode reutilizá-la. Há três encaixes que precisam constar dos pedidos: o cadastro da data de início, a repetição de um clique cujo veredito já passou a `ja_gerada` e a identificação de dois desligamentos efetivos com a mesma data civil. `app/colaboradores/models.py:40-175`, `app/folha/services/rescisao_veredito.py:72-76,109-149`, `app/colaboradores/services/desligamento.py:57-101,315-339`.
+
+A cópia foi examinada pelo caminho fornecido. Ela não contém `.git`. A identidade do HEAD e o conteúdo da main `952cabf7b` estão [nao verificado].
+
+## 1. E1 — Cadastro da data de início
+
+| Pergunta | Resposta |
+|---|---|
+| Onde mora? | Em `Empresa`. Proponho `data_inicio_rescisao`, `DateField(null=True, blank=True)`. O campo ainda inexiste. `app/colaboradores/models.py:40-175`. |
+| Quem vê o cadastro? | Usuário autenticado com `ver_cadastro`. `app/colaboradores/views.py:588-595`. |
+| Quem edita? | Usuário com `editar_cadastro`, pela tela de inclusão e edição de empresa. `app/colaboradores/views.py:595-654`, `app/colaboradores/mixins.py:315-325`. |
+| Qual tela? | `app/templates/colaboradores/empresa_form.html:12-59`. |
+| Quem grava? | `criar_empresa` e `atualizar_empresa`, da porta de estrutura. `app/colaboradores/services/estrutura.py:17-32`, `app/core/portas.py:455-461`. |
+| Qual trilha existe? | Esses dois escritores atualmente não registram autoria, antes e depois. A trilha do campo novo deve usar `evento`, com ator e modo estrito, na mesma transação. `app/colaboradores/services/estrutura.py:17-26`, `app/core/observ.py:94-155`. |
+| Empresa sem data | Campo vazio no cadastro. Na rescisão, recusa `sem_data_inicio`. `app/folha/services/rescisao_veredito.py:68-83`. |
+| Quem lê a data? | O veredito B1d exige a data explícita e a entrada travada exige um leitor aplicado à empresa relida. `app/folha/services/rescisao_veredito.py:55-57,135-149`. |
+
+O dia de entrada da tela no ar será uma data civil cadastrada. A migration deve admitir nulo e preservar os cadastros existentes. O dia efetivo desse pouso está [nao verificado]. A ausência de data já tem resposta própria no veredito. `app/folha/services/rescisao_veredito.py:68-83`.
+
+### Os dois cuidados do cadastro
+
+**Sobrescrita concorrente.** `atualizar_empresa` faz `save()` da instância inteira. Um chamador com objeto antigo pode escrever por cima da data nova mesmo sem tê-la recebido como argumento. É necessário preservar campos omitidos e obter o valor anterior verdadeiro para a trilha. `app/colaboradores/services/estrutura.py:22-26`, `app/colaboradores/views.py:619-635`.
+
+**Segunda porta pelo admin.** `EmpresaAdmin` deixa os campos editáveis por padrão, com exceção declarada para `regime_trabalhista`. O campo novo precisa ficar somente para leitura nessa porta. A gravação dos demais campos pelo admin também precisa preservar a data quando omitida. `app/colaboradores/admin.py:7-19`.
+
+### Teto de tempo
+
+O novo campo interfere exclusivamente na elegibilidade da rescisão individual, inclusive na competência anterior e na correção. A comparação é com a data da saída. `app/folha/services/rescisao_veredito.py:58-83`.
+
+| Outros leitores do cadastro | Resposta que deve ser preservada |
+|---|---|
+| `app/ponto/janelas.py:48-84` | Corte e janela da competência. |
+| `app/core/regua_cct.py:404-425` | Escolha entre piso legal e CCT. |
+| `app/ponto/motor_calculo_v2.py:1622-1638` | Vigência e parâmetros da janela de HE. |
+| `app/folha/export.py:1130-1158` | Retenção por HE no mensal. |
+| `app/colaboradores/queries.py:78-87` | Universo de empresas visíveis e ativas. |
+| `app/folha/export.py:57-63` | Destino mensal ou rescisório, H12. |
+
+O censo de configuração enumera os campos atuais da empresa. O novo campo precisa entrar como `CONSUMIDO`, com seu leitor declarado e uma prova causal pelo veredito. `app/core/configuracao_efeito.py:201-236`, `app/core/tests/test_contract_configuracao_nao_mente.py:93-123,230-263`.
+
+## 2. E2 — A transação inteira
+
+| Ordem | Ato | Porta existente ou trabalho necessário |
+|---:|---|---|
+| 1 | Abrir a transação | `transaction.atomic`, pelo escritor E2. Precedente em `app/folha/services/competencia_paga.py:93-113`. |
+| 2 | Enumerar todas as empresas por PK | `_empresas`. `app/folha/services/rescisao_veredito.py:131-132`. |
+| 3 | Travar todas, inclusive inativas e antigas | `travar_entrega`, já chamada pela entrada B1d. `app/folha/services/rescisao_veredito.py:137-143`, `app/folha/export.py:604-624`. |
+| 4 | Travar a pessoa | `PerguntaDisputa.trava_na_ordem`. `app/folha/services/rescisao_veredito.py:144`, `app/chamados/models.py:3246-3256`. |
+| 5 | Reler pessoa, empresa e catálogo | Entrada B1d, com rollback se o catálogo mudar durante a aquisição. `app/folha/services/rescisao_veredito.py:145-148`. |
+| 6 | Reler permissão e escopo | Falta encaixar nessa entrada, antes do veredito: ator fresco, `tem_acao` e `get_colaboradores_visiveis`. `app/colaboradores/mixins.py:231-259,315-326`. |
+| 7 | Reler data de início | Leitor E1, obrigatório na entrada travada. `app/folha/services/rescisao_veredito.py:149`. |
+| 8 | Reler episódio, histórico, mensal, marca e veredito | `veredito_rescisao`. `app/folha/services/rescisao_veredito.py:55-128`. |
+| 9 | Montar as linhas e exclusões | `montar_rescisao_txt`. `app/folha/services/rescisao_txt.py:44-125`. |
+| 10 | Comparar a prévia mostrada | Falta P-7. O precedente de comparação sob transação está em `app/ponto/services/autorizacao_he_periodo.py:330-357`. |
+| 11 | Gravar arquivo e participação | Modelos B1a disponíveis. Falta o escritor. `app/folha/models.py:261-289`. |
+| 12 | Gravar trilha | `core.observ.evento`, estrito. `app/core/observ.py:94-155`. |
+| 13 | Fechar a transação | Saída do mesmo `atomic`, depois da trilha. Precedente em `app/folha/services/competencia_paga.py:93-113`. |
+
+A permissão precisa ser relida sobre uma instância nova do usuário. Há cache no objeto usado para determinar as competências do perfil, além da leitura de permissões nativas. `app/colaboradores/mixins.py:123-174,315-326`.
+
+Os escritores concorrentes já conhecidos são o mensal da tela, o comando de regeração, a marca de paga fora e a edição cadastral da pessoa. `app/folha/views.py:214-218`, `app/folha/management/commands/regerar_txt_dominio.py:66-70,123-136`, `app/folha/services/competencia_paga.py:93-137`, `app/colaboradores/services/colaborador.py:152-162`.
+
+O E2 chama uma vez a entrada travada do B1d. A ordem de aquisição fica naquela função. O novo escritor mantém o `atomic` aberto até terminar a gravação. `app/folha/services/rescisao_veredito.py:135-149`.
+
+## 3. O episódio
+
+| Ato | Como a casa registra |
+|---|---|
+| Agendamento | Guarda data e motivo, conserva a situação anterior e registra histórico com `MARCA_AGENDAMENTO`. `app/colaboradores/services/desligamento.py:191-205`. |
+| Somente data registrada | `com_estado_do_desligamento` distingue essa situação do agendamento e da efetivação. `app/colaboradores/services/desligamento.py:104-121`. |
+| Efetivação | Grava situação desligada, fecha vínculo e cria histórico efetivo, cujo PK entra na trilha. `app/colaboradores/services/desligamento.py:230-232,260-266`. |
+| Reativação | Limpa a data e o motivo, volta a ativo, registra histórico de reativação. `app/colaboradores/services/desligamento.py:315-339`. |
+
+Hoje o B1a guarda `colaborador_id` e `data_demissao`, e o B1d usa esse par para encontrar a rescisão vigente. `app/folha/models.py:273-289`, `app/folha/services/rescisao_veredito.py:72-76`.
+
+**Achado H1.** A porta permite uma nova demissão com a mesma data depois de reativar a pessoa. A unicidade atual e o critério de leitura confundiriam os dois episódios. A ocorrência desse caso em produção está [nao verificado]. `app/colaboradores/services/desligamento.py:57-101,315-339`, `app/folha/models.py:285-289`.
+
+A solução técnica proposta é guardar também o PK do histórico efetivo, excluindo os agendamentos e respeitando a sequência de reativação. Há campo `criado_em` nesse histórico e o escritor da efetivação já fornece seu PK. `app/colaboradores/models.py:570-589`, `app/colaboradores/services/desligamento.py:24,260-266`.
+
+Para registros antigos sem histórico efetivo identificável, preservar a identidade disponível por pessoa e data. A compatibilidade desse caso com o acervo real está [nao verificado].
+
+## 4. Repetição e correção
+
+O B1a já oferece conteúdo integral, autoria, data, quantidade de linhas, empresa, código, HE excluída, índices das linhas, motivo e vínculo de substituição. `app/folha/models.py:261-289`.
+
+A sequência de troca está escrita no teste do B1a: [nao verificado]
+
+1. Criar o novo participante com `substituido_por=antigo`.
+2. Alterar o antigo para `substituido_por=novo`.
+3. Limpar `substituido_por` do novo.
+4. Confirmar a transação.
+
+A restrição condicional impede dois vigentes em qualquer passo. O desenho comporta um intervalo interno sem vigente. O rollback restaura o anterior. `app/folha/tests/test_rescisao_esquema.py:82-96`, `app/folha/models.py:285-289`.
+
+O mesmo desenho deve aplicar-se à identidade efetiva do episódio, com compatibilidade para os registros anteriores à nova coluna. A execução da prova de banco está [nao verificado].
+
+## 5. Prévia que mudou — P-7
+
+O clique deve transportar uma representação canônica da prévia mostrada, contendo:
+
+- Pessoa, empresa, episódio, competência, código usado e recorte. `app/folha/services/rescisao_veredito.py:61-65,77-81`, `app/folha/services/rescisao_txt.py:50-60`.
+- Linhas em ordem, HE excluída por dia, minutos e motivo, dias sem decisão, avisos e recusas. `app/folha/services/rescisao_txt.py:22-41,54-58,106-125`.
+- Momento, possibilidade de gerar, motivos, exigência de confirmação e referências mensais pertinentes. `app/folha/services/rescisao_veredito.py:85-128`.
+- Identificador da participação vigente mostrada, quando for correção. `app/folha/services/rescisao_veredito.py:72-76`.
+
+A comparação deve ocorrer dentro de H2. Para o conteúdo literal, a casa dispõe de `conteudo_do_txt` e `hash_do_txt`. A comparação integral também precisa das exclusões e da situação. `app/folha/export.py:556-584`, `app/ponto/services/autorizacao_he_periodo.py:330-357`.
+
+**Achado da repetição.** Ao encontrar vigente, o B1d devolve `ja_gerada` antes da montagem. Comparar literalmente esse retorno com a prévia final do primeiro clique faria o segundo clique idêntico ser recusado. `app/folha/services/rescisao_veredito.py:109-118`.
+
+Além disso, o esquema atual guarda a HE excluída e os índices das linhas, porém não possui uma fotografia completa da situação e das exclusões mostradas. `app/folha/models.py:270-289`.
+
+E2 deve guardar a representação canônica da emissão e a versão apresentada no clique. Assim, pode reconhecer uma repetição da mesma solicitação, recompor pela mesma autoridade sob trava e devolver o arquivo guardado quando a entrada continua equivalente. Se as linhas, exclusões ou situação mudarem, retorna a prévia atual com indicação de mudança, sem nova gravação. Essa é a implementação proposta de P-7 sobre `app/folha/services/rescisao_veredito.py:104-128,135-149`.
+
+Se a permissão deixou de existir, a resposta é de acesso recusado. `app/colaboradores/mixins.py:315-340`.
+
+## 6. O que fica para B1f
+
+| B1f | E2 deixa pronto |
+|---|---|
+| Exibir parcial, final e já gerada | Veredito, montagem e fotografia guardada. `app/folha/services/rescisao_veredito.py:55-128`. |
+| Gerar pela rota | Serviço que verifica permissão, P-7 e todas as recusas, inclusive chamada direta. `app/folha/views_rescisao.py:27-57`, `app/folha/urls.py:13-19`. |
+| Download e segunda via | Conteúdo literal guardado, nome, autoria, data e participação vigente. `app/folha/models.py:261-289`. |
+| Mostrar correção ao lado do anterior e aviso de retirada na Domínio | Cadeia de substituição e identificação do episódio. `app/folha/models.py:281-289`. |
+| Tradução das linhas | Conteúdo e índices da pessoa, empresa usada. O tradutor atual precisa receber a pessoa identificada pelo cadastro. `app/folha/pdf_export.py:69-149`. |
+| Decidir HE na gaveta | Exclusões por dia e minutos. B1f usa a porta existente. `app/folha/services/rescisao_txt.py:22-41`, `app/ponto/portas/he.py:178`. |
+| Renomear atalho e título | Alteração reservada ao pouso do botão, no ponto atual `app/folha/views_gestao.py:127-133`, com navegador em `app/folha/tests/test_smoke_gestao_folha.py:548-551`. |
+
+A remissão específica ao corte da rescisão, exigida pelo contrato para o fechamento da fatia 1, ainda está pendente ao lado do DINHEIRO item 3. `.claude/skills/dinheiro-e-exportacao/SKILL.md:46-50`, `app/docs/CORTES.md:2215-2216`.
+
+---
+
+# 7. PEDIDOS PRONTOS
+
+## E1 — Data de início da rescisão no cadastro
+
+PAPEL: construir
+
+OBRA: TXT-RESCISAO-DOMINIO, fatia 1, lote B1e, E1.
+
+APETITE: uma passada, até 180 linhas de produção e 180 de teste, total máximo de 360 inclusões. Contar somente linhas que entram. Teto proposto nesta leitura [nao verificado]. A fatia inteira conserva suas duas voltas de correção, conforme x_1. [nao verificado]
+
+BASE: @H@ (B1d aceito). COPIA: @W@ (HEAD = BASE, limpa).
+
+x_1: contrato aprovado, que manda.  
+x_2: pedido anterior B1e.  
+x_3: emenda da prévia.  
+x_4: decisões da sessão, especialmente decisão 3.  
+x_5: entrega B1d, leitor obrigatório da data.  
+x_6: modelo de forma.
+
+CASO-DE-ORIGEM: competências 10 e 11 anteriores à data de início cadastrada → rescisão recusada pela data, sem gravar marca de paga; empresa sem data também recusa. `app/folha/services/rescisao_veredito.py:68-83`, `app/docs/LEIS.md:763`.
+
+ARQUIVOS:
+
+- `app/colaboradores/models.py:40-175`.
+- `app/colaboradores/migrations/0060_empresa_data_inicio_rescisao.py` (nova, número proposto).
+- `app/colaboradores/views.py:595-654`.
+- `app/templates/colaboradores/empresa_form.html:12-59`.
+- `app/colaboradores/services/estrutura.py:17-32`.
+- `app/colaboradores/admin.py:7-19`.
+- `app/folha/services/rescisao_veredito.py:55-57,135-149`.
+- `app/core/configuracao_efeito.py:201-236`.
+- `app/core/tests/test_contract_configuracao_nao_mente.py:230-263`.
+- `app/colaboradores/tests/test_empresa_data_inicio_rescisao.py` (novo).
+
+leitores:
+- `app/folha/services/rescisao_veredito.py:55-83,135-149` — condição inicial e entrada travada que recebe o leitor obrigatório.
+- `app/colaboradores/views.py:588-654` — cadastro pela tela.
+- `app/ponto/janelas.py:48-84` — leitor da janela da competência.
+- `app/core/regua_cct.py:404-425` — leitor da régua por empresa.
+- `app/ponto/motor_calculo_v2.py:1622-1638`, `app/folha/export.py:1130-1158` — parâmetros próprios de HE.
+- `app/colaboradores/queries.py:78-87` — universo das empresas.
+
+escritores:
+- `app/colaboradores/services/estrutura.py:17-32` — escritor único da empresa.
+- `app/core/portas.py:455-461` — inscrição existente desse escritor.
+- `app/colaboradores/views.py:631-653` — chamadores da criação e edição.
+- `app/core/observ.py:94-155` — escritor único da trilha, com `estrito=True`.
+- `app/colaboradores/admin.py:7-19` — porta administrativa que precisa impedir edição direta do novo campo.
+
+decisoes:
+- E1-1. Criar `Empresa.data_inicio_rescisao`, `DateField(null=True, blank=True)`, por migration própria em colaboradores. Preservar as empresas existentes. A data de pouso será cadastrada explicitamente. `app/colaboradores/models.py:40-175`, `app/colaboradores/migrations/0030_empresa_dia_inicio_competencia.py:8-17`, `app/docs/LEIS.md:64`.
+- E1-2. Na tela da empresa, fornecer campo de data com a explicação de que, vazio, a empresa não gera TXT de rescisão. Exigir a permissão de edição cadastral existente. `app/colaboradores/views.py:595-654`, `app/templates/colaboradores/empresa_form.html:12-59`.
+- E1-3. Data inválida recusa a gravação e reexibe o formulário. Chave omitida preserva o valor cadastrado. Vazio explícito grava nulo. Aceitar data civil válida. `app/colaboradores/views.py:619-629`, `app/core/tests/test_contract_form_nao_descarta.py:59-90`.
+- E1-4. Gravar pela porta de estrutura, com ator autenticado na mudança do campo. Reler o anterior sob a trava existente da empresa, escrever apenas os campos recebidos, conservar a normalização cadastral e registrar antes/depois em ISO ou nulo. Trilha estrita na mesma transação. `app/colaboradores/services/estrutura.py:17-32`, `app/colaboradores/models.py:172-175`, `app/folha/export.py:604-624`, `app/core/observ.py:94-155`.
+- E1-5. Preservar a assinatura dos chamadores anteriores da porta. Proteger o campo no admin e impedir sobrescrita por uma instância antiga que esteja editando outros campos. `app/colaboradores/admin.py:7-19`, `app/colaboradores/services/estrutura.py:22-26`, `app/ponto/management/commands/aplicar_janela_he_total.py:119`.
+- E1-6. Disponibilizar `ler_data_inicio_rescisao(empresa)` para a entrada B1d, aplicado à empresa realmente relida. A leitura pública continua sem gravação e a travada continua exigindo leitor. `app/folha/services/rescisao_veredito.py:55-57,135-149`.
+- E1-7. Data nula ou posterior à saída recusa antes dos demais critérios. Igual à saída satisfaz essa condição. Mesma regra para competência anterior e correção. `app/folha/services/rescisao_veredito.py:66-83`.
+- E1-8. Declarar o campo como `CONSUMIDO`, família `folha/export`, com leitor real da rescisão. Atualizar os contadores literais de 45 para 46 consumidos e de 72 para 73 declarações. Provar causalmente o efeito pelo veredito. `app/core/configuracao_efeito.py:215-236`, `app/core/tests/test_contract_configuracao_nao_mente.py:239-263`.
+
+RED
+
+Os esperados abaixo vêm do contrato x_1 e da decisão 3 de x_4.
+
+| Teste | Esperado pela regra | Defeito a plantar | [nao verificado]
+|---|---|---|
+| `test_inicio_nulo_e_anterior_ao_corte` | Nulo recusa. Saída 26/12 com início 27/12 recusa. Saída 27/12 satisfaz a condição inicial. `app/folha/services/rescisao_veredito.py:68-83`. | Aceitar nulo ou trocar `>` por `>=`. |
+| `test_inicio_precede_anterior_e_correcao` | O corte inicial recusa também nesses dois atos. `app/folha/services/rescisao_veredito.py:77-83`. | Aplicar o corte apenas à primeira geração da competência atual. |
+| `test_cadastro_valida_e_preserva_ausente` | Data válida persiste, inválida recusa, POST antigo conserva, vazio explícito limpa. `app/colaboradores/views.py:619-654`. | Usar o dia corrente como default ou converter chave ausente em nulo. |
+| `test_empresa_inicio_permissao_e_trilha` | Sem `editar_cadastro`, nenhuma alteração. Com permissão, ator e valores exatos antes/depois. `app/colaboradores/mixins.py:315-340`, `app/core/observ.py:94-155`. | Retirar a guarda ou a trilha. |
+| `test_falha_da_trilha_desfaz_data` | Falha na auditoria conserva a data anterior. `app/core/observ.py:94-110`. | Engolir a falha ou gravar fora do `atomic`. |
+| `test_cadastro_antigo_nao_sobrescreve_inicio` | Objeto carregado antes de nova data, ao editar outro campo, conserva a data nova. `app/colaboradores/services/estrutura.py:22-26`. | Restaurar `save()` integral da instância antiga. |
+| `test_admin_nao_edita_inicio` | Campo novo somente para leitura no admin e gravado pela tela própria. `app/colaboradores/admin.py:7-19`. | Retirar o campo do `readonly_fields`. |
+| `test_leitor_real_sob_trava` | Data cadastrada, alterada antes da aquisição, é a data que decide. `app/folha/services/rescisao_veredito.py:135-149`. | Ler o objeto antigo antes da trava. |
+| `test_inicio_nao_altera_mensal_e_regua` | Mesma janela, mesma régua, mesma seleção, mesmas linhas e hash mensais ao variar somente a data inicial. `app/ponto/janelas.py:48-84`, `app/folha/tests/test_lista_do_mensal.py:212-225,250-271`. | Usar a data rescisória para filtrar o mensal. |
+
+GUARDA: configuração, formulário, admin, porta cadastral, B1d R8 e leitores indicados na seção 8. Datas e instantes explicitamente fixados.
+
+JUNÇÃO: na cópia, a última migration de colaboradores é `0059_ligacao_conta`, logo `0060` é a numeração proposta. Conferir a ponta real 
+
+[truncado em 20000 de 43973 caracteres]
+
+## 27/12 22:06 · sessao 5f061d24be0b · CENTRAL-DE-ACAO-LISTA-F4 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir REDs, mutantes e suite | onde: app/chamados/tests/test_resolver_lavrado.py:285
+
+- **D1.** Permissão criada na fixture do teste 52. Conferi os demais testes, que usam o superusuário de `test_resolver.py:48`, os motivos declarativos de `catalogo/modulos.py:206` e o catálogo de ausências em `ponto/catalogo/ausencias.py:269`. (`test_resolver_lavrado.py:290`)
+- **D2.** Pílula identificada pelo rótulo HE, com expectativas `não medida` e `0`. (`test_resolver_lavrado.py:306,319`)
+- **D3.** Ana e Bia distinguem os dois cenários concorrentes. Asserções preservadas. (`test_resolver_lavrado.py:471`)
+- **D4.** A função de contagem mediu **77 na BASE**. São 72 anteriores, três do aviso na foto e dois da reversão por aviso de terceiro. Registrado 77. (`test_e4c_f5_duble_conforme.py:35`, `test_e4b_c4v7_memoria.py:441,510,511,524,525`)
+- **D5.** As duas mudanças de `CLASSIFICAR` conferem com o censo real executado na BASE. (`core/tests/test_medida_turno_do_par.py:350,359`)
+
+**Teto:** 0/0 linhas de produção e 14/30 linhas de teste, distribuídas em 10 + 2 + 2 nos três arquivos autorizados. [nao verificado]
+
+**Mutantes a conferir:**
+
+- 52 — trocar `return chamados` por `return linhas`. (`resolver_lavrado.py:74`)
+- 53 — medir HE somente quando houver casos de HE. (`views_resolver.py:299`)
+- 56 — retirar `agora=` da chamada a `DecisaoPergunta.composta`. (`resolver_lavrado.py:138`)
+
+AST dos três arquivos e `git diff --check` conferidos. Suite e execução dos mutantes [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=resolver_lavrado.py:69, testemunha=views_resolver.py:140, RED=test_resolver_lavrado.py:285, quem-mais-le=core/tests/test_medida_turno_do_par.py:631, juizes novos=0, padrao=Single Source of Truth.
 
 ## 27/12 22:05 · sessao 3d4b60cf005d · - · - · origem=Ronald (tmux)
 
@@ -1361,26 +1599,4 @@ Leitores confirmados para a sonda:
 
 As referências, ressalvas e propostas de implementação foram encaminhadas ao agente principal. Tempo em produção e equivalência final das portas sob trava [nao verificado].
 
-## 27/12 21:46 · sessao e512e8ad980e · - · - · origem=Ronald (tmux)
-
-- Histórico reconstruível pelas referências em `LogAuditoria`, conforme `app/core/models.py:349-375`. Dias afetados por atos de disputa só têm referência atual, pois o log não registra o subconjunto de perguntas.
-- `encerrar_disputa_admin` registra os IDs das perguntas encerradas em `valor_depois`, quando encerra efetivamente a disputa. `app/chamados/views_disputa_admin.py:85-100`.
-- `conferir_data` registra a data do fato na própria auditoria. `app/chamados/services/validacao.py:1177-1182`.
-- `validou_lote_tela` registra objeto neutro e quantidades. `app/chamados/views_cobrar.py:421-424`. A atribuição de validações individuais a lotes específicos é [nao verificado].
-- A ação “Perguntar ao colaborador” corresponde a `iniciar_disputa_orfaos`. `app/templates/chamados/partials/modal_fio.html:674-678`.
-- A aplicação de declaração escrita termina na validação canônica sem trilha própria de aplicação. `app/chamados/services/declaracao_texto.py:670-757`. Seu alcance histórico específico está [nao verificado].
-- `dias_do_fato` é o leitor em lote e usa o mesmo juiz singular. `app/chamados/juizes.py:197-263`.
-- `janela_atual` recebe a empresa pré-carregada e calcula a competência segundo seu corte. `app/ponto/janelas.py:22-73`.
-- Cobrança em massa gera notas de sucesso com prefixo fixo. `app/chamados/views_cobrar.py:137-155`. A porta deduplica notas por referência e tipo. `app/chamados/services/nota.py:75-110`.
-- Regularização externa possui criação, criador, causa tipada, materialização e itens por data. `app/chamados/models.py:5472-5534`. Itens podem ser adicionados ou removidos posteriormente. `app/chamados/services/regularizacao_ext.py:333-348`.
-- A data da pergunta pode mudar por re-chaveamento com trilha antes/depois. `app/chamados/services/fio.py:1464-1541`.
-
-As referências detalhadas e propostas de consultas foram encaminhadas ao agente principal.
-
-## 27/12 21:46 · sessao 38ab5eab46e1 · - · - · origem=Ronald (tmux)
-
-- **TESTE — RED 19.** A fixture duplica a identidade única de `self.p`, criada em `setUp`. Trocar a pessoa do novo cenário para `self.bia` elimina a colisão e conserva a correção real de horário. `app/chamados/tests/test_resolver_decide.py:261–265,297–306`; `app/chamados/models.py:4385–4407,4443–4447`.
-- **TESTE — RED 17.** O hash usa a string do instante com UTC−03 no objeto criado e UTC na pergunta relida. A guarda anterior à validação devolve `erro` quando `resposta_vista` diverge. Acrescentar `p.refresh_from_db()` antes de calcular o hash, preservando todas as asserções transacionais. `app/chamados/tests/test_resolver.py:30–31,73–78`; `app/chamados/services/acoes_chamado.py:40–44`; `app/chamados/services/fio.py:1004–1011`; `app/chamados/tests/test_avisos_resolver.py:112–129`.
-- A fixture de horário implausível tem confirmação e motivo válidos. Existe teste irmão com os mesmos dados que exige sucesso e materialização. `app/chamados/services/validacao.py:806–819`; `app/chamados/tests/test_resolver_decide.py:569–592`. A mensagem efetivamente retornada e a execução após o conserto permanecem [nao verificado].
-
-_7700 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7702 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
