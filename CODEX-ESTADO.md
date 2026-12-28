@@ -1,7 +1,40 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 05:35** · publicado em **28/12/2026 05:36** (UTC-3)
+> Ultima resposta processada: **28/12/2026 05:42** · publicado em **28/12/2026 05:43** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 05:42 · sessao 3fb0ea2f64b4 · FOLHA-GESTAO-ETAPA-3 · construtor · origem=Code
+
+RESUMO: verde | produto 0 de 25, teste 46 de 90 | proximo: Code rodar recorte e mutantes | onde: app/folha/tests/test_gestao_atalhos.py:122
+
+**As 14 quedas**
+
+1. `test_3_12` — teste. Faltavam os horários obrigatórios da escala. `app/folha/tests/test_gestao_atalhos.py:195`.
+2. `test_2_3` — teste. Faltava `registrado_por` na ausência. `app/folha/tests/test_gestao_atos.py:102`.
+3. `test_3_9` — teste. O endereço da foto passa por JSONField, cuja ordem de chaves pode variar. A comparação agora confere integralmente endereço, parâmetros, fragmento, quantidade de links e minutos. `app/folha/models.py:383`, `app/folha/tests/test_gestao_atalhos.py:140`. Ordem efetivamente retornada pelo banco [nao verificado].
+4. `test_duas_sessoes` — teste. O segundo login staff invalidava a primeira sessão antes dos atos. Agora são duas contas independentes, com conferência da pessoa aberta e da situação. `app/core/signals.py:46`, `app/folha/tests/test_gestao_atos.py:338`.
+5. R15 `base.html`, 1366 — teste. Quatro campos ausentes na fixture. `app/folha/tests/test_smoke_gestao_folha.py:58`.
+6. R15 `base.html`, 1920 — mesma causa. `app/folha/tests/test_smoke_gestao_folha.py:58`.
+7. R15 `base_app.html`, 1366 — mesma causa. `app/folha/tests/test_smoke_gestao_folha.py:58`.
+8. R15 `base_app.html`, 1920 — mesma causa. `app/folha/tests/test_smoke_gestao_folha.py:58`.
+9. R16 `corrida` — teste. Pedido recusado pela fixture incompleta. `app/folha/tests/test_smoke_gestao_folha.py:58`.
+10. R16 `500` — mesma causa. `app/folha/tests/test_smoke_gestao_folha.py:58`.
+11. R16 `rede` — mesma causa. `app/folha/tests/test_smoke_gestao_folha.py:58`.
+12. R16 `busca-sucesso` — mesma causa. `app/folha/tests/test_smoke_gestao_folha.py:58`.
+13. R16 `busca-rede` — mesma causa. `app/folha/tests/test_smoke_gestao_folha.py:58`.
+14. `test_do_numero_a_pessoa_e_ao_historico` — teste. Mesmos quatro campos ausentes. `app/folha/tests/test_smoke_gestao_folha.py:58`.
+
+**Mutantes para o Code**
+
+- Retirar `dia` do endereço de HE. `app/chamados/services/tarefa_do_dia.py:1116`.
+- Substituir o vínculo de referência pelo atual. `app/ponto/services/fechamento_lista.py:83`.
+- Limpar os filtros no salto de página. `app/folha/views_gestao.py:128` e `:172`.
+- Retirar `data__range=janela` das ausências. `app/folha/services/gestao_fechamento.py:120`.
+- Retirar `pessoa` do endereço de retorno dos atos. `app/ponto/views.py:1474`.
+
+Diff na cópia, com 35 inserções e 11 remoções nos três arquivos de teste citados. AST e `git diff --check` conferidos. Resultado dos 2.441 testes e execução dos mutantes [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=app/folha/views_gestao.py:56, testemunha=a foto publicada e o endereço canônico, RED=as 14 quedas de x_2, quem-mais-le=só a tela Folha, juizes novos=0, padrao=Single Source of Truth. [nao verificado]
 
 ## 28/12 05:35 · sessao 4b2efe361131 · PILHA-DA-BATIDA-RECALCULO-INLINE · construtor · origem=Code
 
@@ -1565,47 +1598,4 @@ Onde concentrar eventual correção: `app/ponto/turnos.py:1314-1427,1036-1059,30
 
 A cópia contém o produto apresentado, mas não disponibiliza `.git` para conferência independente do hash e da base [nao verificado].
 
-## 28/12 04:31 · sessao e4251c67fb61 · CENTRAL-DE-ACAO-LISTA-F3 · verificador · origem=Code
-
-RESUMO: bloqueia 3 | fila 4 | commit cd0054b31628e41fdca64ba9e5e855ca5881fe92 | proximo: devolver ao Ronald conforme x_1 | onde: app/chamados/models.py:5364
-
-## Bloqueios
-
-1. **D-2 ainda aberto na classe.** O carimbo de validação pedido explicitamente foi curado. Mas `admin_encerra` → `fechar` → `fechar_por_admin` → `carimbar_identidade` registra SILENCIO e emite 11, embora seja decisão do admin. A mesma classificação incorreta alcança REABERTURA, RETRATACAO e ABSORCAO. `app/chamados/models.py:2372,3741,3755,3999,5364,5738-5739`.
-   - RED: ampliar `test_encerrar_uma_pergunta_deixa_a_irma_viva_e_a_disputa_aberta` para exigir 12 e ausência de 11. A disputa permanece aberta, portanto o aviso 9 não salva esse caminho. `app/chamados/tests/test_c7_tela_admin_encerra.py:290-302`.
-
-2. **Batida de chão com selfie ganha aviso de retratação.** A API registra a batida, chama `anexar_foto`, que chama `anotar`, que emite 2 incondicionalmente após qualquer alteração. São três SQL síncronos adicionais no caminho da batida normal. Contraria o corte do item 6. Mesma classe de classificação do D-2, com custo adicional no chão. `app/api/views.py:667,773`, `app/api/views_core.py:762`, `app/ponto/registro_batida.py:391,480`, `app/docs/CORTES.md:2495`.
-   - RED: ampliar `test_pwa_com_foto_nao_cria_disputa_de_foto` para exigir ausência do aviso 2. `app/api/tests/test_api_bater_pwa.py:95`.
-
-3. **Batida sem célula pode deixar a frase da Resolver envelhecida.** Reproduzir com chamado vivo, duas perguntas pendentes ancoradas nele, sem célula e sem batida no dia. Publicar a fotografia e registrar a primeira entrada pela porta real. A presença muda «Falta o dia inteiro» para «Falta a entrada e a saída». O cartório retorna sem célula, a primeira entrada não fecha turno anterior e as perguntas sem carimbo continuam vivas. `app/chamados/services/resolver_caso.py:84-95,424-439`, `app/ponto/registro_batida.py:233-241`, `app/ponto/services/cartorio.py:2445-2447`, `app/ponto/nucleo.py:64-71`, `app/chamados/juizes.py:1707-1708`.
-   - RED: adaptar a montagem de `test_1_1_falta_dia_inteiro_ou_as_pontas` para esse ramo e exigir igualdade incremental após `registrar_batida`. Classe distinta de D-2/D-4. Execução [nao verificado]. `app/chamados/tests/test_resolver_lista_autoridades.py:534-541`.
-
-## Demais verificações
-
-- **D-4 fechado na classe examinada.** Os quatro registros do emissor e consumidor passam causa sanitizada e `com_rastro=False`. O teste da restrição real cobra SQLSTATE, origem e ausência do conteúdo da linha. `app/chamados/services/lista_resolver_lavrada.py:360-401,484-492,534`, `app/core/observ.py:73-82`, `app/chamados/tests/test_avisos_resolver.py:121-138`.
-- **Transporte.** Um receptor com `dispatch_uid` e envio síncrono. Sem receptor registrado, o sinal não grava aviso. As configurações base e SaaS incluem chamados. Escrita durante inicialização ou em processo sem esse app pronto [nao verificado]. `app/chamados/services/avisos_resolver.py:5-11`, `app/chamados/signals.py:19`, `app/chamados/apps.py:8-10`, `app/config/settings/base.py:9-32`, `app/config/settings/saas.py:35-53`.
-- **Redundância.** A costura pode emitir 12 pelo save, 13 pela identidade e 4 pelo evento da célula. O x_6 cobra exatamente um 4 por emissão direta e zero quando suprimido. `app/chamados/signals.py:295-312`, `app/chamados/services/fio.py:1258-1263`, `app/chamados/models.py:4075-4080`, `app/chamados/tests/test_avisos_resolver_chamados.py:104-112`.
-- **Atomicidade e carga.** Edição, permuta, regeneração, insumos, vínculo e decisões têm emissão dentro das respectivas transações. Os INSERTs do aviso e da falha têm savepoints próprios. Tempo de espera do INSERT e mediana das 200 batidas [nao verificado]. `app/ponto/portas/celula.py:406,809,1399,1479,1600,1725,1749-1752,1803-1807,2115-2117`, `app/chamados/services/vinculos.py:87-104`, `app/chamados/services/lista_resolver_lavrada.py:382-401`.
-- **A16 verdadeiro.** O módulo importa UUID, Signal e relógio. A ligação ao escritor fica no módulo de sinais carregado pelo `ready`. O selo restaura `sys.modules` após provar a inércia. `app/chamados/services/avisos_resolver.py:1-5`, `app/chamados/signals.py:18-19`, `app/core/tests/test_contract_direcao_a16.py:140-172`.
-- **Consumidor.** Trava exclusiva por schema, conferência da sessão, reserva dos IDs selecionados e publicação com relógio renovado em REPEATABLE READ. Aviso novo da mesma pessoa permanece pendente se nasceu fora da seleção. Rollback da publicação conserva a tentativa e permite repetir. `app/chamados/services/lista_resolver_lavrada.py:48-94,288-300,459-474,510-529`, `app/chamados/tests/test_avisos_resolver.py:178-237,550-566`.
-- **Captura.** A chave de aviso de savepoint desfeito pode permanecer na memória, mas a linha revertida desaparece da fotografia. O teste de cerca cobra reversão conjunta da ata e do aviso. `app/chamados/services/foto_e4b.py:135-138,340-343`, `app/chamados/tests/test_e4b_c4_orm.py:218-245`.
-
-## Tetos e os 34 testes [nao verificado]
-
-- Vínculo 6→8 SQL, sendo três do aviso e um SELECT eliminado. E2 conserva 15 SQL por vivo; C20 conserva delta original 2 e cobra delta total 5. `app/chamados/tests/test_porta_vinculos.py:81,376-393`, `app/chamados/tests/test_e2_celula_regenerada_reavalia.py:256-257`, `app/chamados/tests/test_c20_juiz3_outbox.py:194-197`.
-- O teto de três furos que ficam subiu 225→226. A igualdade de 256 SQL entre base e cura está declarada, sem captura SQL fornecida para conferência independente. `app/ponto/tests/test_selo_chokepoint_escrita.py:291-293` [nao verificado].
-- **A1–A9:** os contadores exigem 8/10, 2 e 4/10 avisos conforme os cenários. Conferem quantidade e tripleto SQL, mas os tipos estão somente nos comentários. Trocar 12 por 11 pode conservar todos esses números. A correspondência integral entre cada ocorrência e a regra segue [nao verificado]. `app/ponto/tests/test_selo_chokepoint_escrita.py:324-335,489,524,559`.
-- **B1–B10:** as nove identidades correspondem aos sítios atuais. B11–B14 corrigem falso positivo da catraca: o literal do dicionário conserva a fotografia sem produzir argumento nomeado `data_evento`. `app/chamados/tests/e4b_c12_ast.py:20-28`, `app/chamados/models.py:232,338,503,710,882,902,1548,1846,1866,3637`, `app/chamados/tests/test_e1_v15_escritor_pelo_juiz.py:126`.
-- **C1–C11:** os dublês recebem os atributos exigidos pelo aviso e a assinatura real de `dias_do_salvamento`. `app/ponto/tests/test_justificativa_entrada_c13.py:58-59`, `app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:84`, `app/ponto/turnos.py:3302`.
-- **REDs:** W1, W2, W4 e x_6 mordem perda de emissão. W3 morde a forma AST, preservando a semântica da fotografia. Os motivos efetivos das 61 quedas e o total de linhas contra a base [nao verificado]. `app/chamados/veredito_lavrado.py:300-301`, `app/ponto/tests/test_selo_chokepoint_escrita.py:405-421,524`, `app/chamados/tests/test_porta_vinculos.py:243-244`.
-
-## Fila de x_3
-
-- **B2:** fotografia consolidada ainda pode atribuir mudanças concorrentes de avisos antigos ao relato. `app/chamados/management/commands/backfill_fio_morto_e4b.py:576-580`.
-- **B2:** cobertura conjunta de conflito, falha, savepoint desfeito e dois colaboradores no comando real continua incompleta. `app/chamados/tests/test_avisos_resolver_chamados.py:412-484`.
-- **B2:** devolução de acervo, validação real de duas perguntas antigas e rollback da retratação continuam sem prova integral. `app/chamados/tests/test_avisos_resolver_chamados.py:326-383`.
-- **B2:** agregação dos INSERTs e redução das emissões redundantes, incluindo prova dos tipos por cenário. `app/chamados/services/avisos_resolver.py:14-22`, `app/chamados/services/fio.py:2009-2012`.
-
-Prevalência em produção, latência efetiva e execução dos REDs aqui identificados [nao verificado].
-
-_7868 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7869 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
