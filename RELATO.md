@@ -19794,6 +19794,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**28/12 06:02:01 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:e2edaf71ca (1842 car., na trilha privada)
+
 **28/12 05:39:16 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:e624f3f6eb (1737 car., na trilha privada)
 
 **28/12 05:26:10 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:240ceccbe1 (696 car., na trilha privada)
@@ -26768,3 +26770,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 05:57 colhido ESCOPO-POR-BASE r_quatro4/r.rc (05:53 rc=0): o teste novo pega dois deles; o terceiro entrou agora, r_quatro5 e verif_quatro5 armadas
 - 05:57 superado ESCOPO-POR-BASE verif_quatro3/r.rc (05:54 rc=75) e superado ESCOPO-POR-BASE verif_quatro4/r.rc (05:54 rc=75): esperavam prova verde de commit que mudou
 - 05:57 RETOMA-VAGA e COLHE-AUTO (05:40), já recebidos: as duas vagas de construtor cheias desde 05:43 (PILHA bloco 3 e dublês; FOLHA bloco 6), nada parado sem colher; na pista a F5, os quatro pontos e o diagnóstico da PILHA; sete obras esperam o Ronald no topo
+- 06:02 colhido FOLHA-GESTAO-ETAPA-3 construtor_b6/r.rc (05:59 rc=0): duas linhas de produto, a montagem do cadastro traz só o que usa; gravado em f341f58c8, estilo e tipos limpos. Prova r_e4 na pista (código certo, 141 módulos vizinhos e 58 defeitos plantados) e leitura verif_e4 armada atrás dela
+- 06:03 DESPACHO FOLHA-GESTAO-ETAPA-3: caso de origem no navegador real, 1920 e 1366, nas duas cascas -> Codex construtor (construtor_b7, só teste, sobre f341f58c8)
+- 06:05 colhido ESCOPO-POR-BASE r_quatro5/r.rc (06:04 rc=0): código certo verde e os três defeitos que passavam agora caem; a leitura verif_quatro5 abre sobre 02748b72c
