@@ -1,7 +1,81 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 07:07** · publicado em **28/12/2026 07:09** (UTC-3)
+> Ultima resposta processada: **28/12/2026 07:18** · publicado em **28/12/2026 07:20** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 07:18 · sessao 8c176d555f7b · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
+
+RESUMO: verde | produto 40 de 70, teste 170 de 170 | proximo: Code conferir REDs, mutantes e suíte, depois opus verificador | onde: app/chamados/views_cobrar.py:35
+
+Diff entregue nos seis arquivos autorizados, sem commit. Análise sintática Python e `git diff --check` concluídos. Node indisponível nesta cópia. Execução dos testes e certificação [nao verificado]. [nao verificado]
+
+### Cinco curas
+
+1. **Não envio comprovado:** credencial, montagem e recusa HTTP 4xx liberam nova tentativa. Resultado incerto conserva a reserva. `app/chamados/fcm_utils.py:59-105`, `app/chamados/views_cobrar.py:110-117`.
+2. **Nota durável:** nota e aviso confirmam juntos antes do desfecho estrito. `app/chamados/views_cobrar.py:118-134`.
+3. **Meia-noite:** a nota do dia prevalece, eliminando a consulta que descontava notas de reservas anteriores. `app/chamados/views_cobrar.py:35-52`.
+4. **Interrupção:** a trilha conta o estado efetivamente encontrado pelo leitor diário. `app/chamados/views_cobrar.py:208-225`.
+5. **Compatibilidade:** o botão aceita as duas respostas de prévia, conserva os filtros e apresenta zero nas contagens ausentes. `app/templates/chamados/painel_gestao.html:58-83`.
+
+### RED-CERTO
+
+Motivos esperados das quedas abaixo. Execução dos REDs e dos mutantes [nao verificado].
+
+| RED | Teste | Mutante literal e queda esperada | [nao verificado]
+|---|---|---|
+| V2-1 | `test_V2_nao_envio_comprovado_libera`, `app/chamados/tests/test_resolver_cobrar_massa.py:427` | `estado, msg = 'falhas', 'Falha no envio: ' + motivo` → `estado, msg = 'incertos', 'Falha no envio: ' + motivo`. Credencial e 400 deixam de liberar a pessoa. |
+| V2-1 | `test_V2_envio_incerto_conserva_reserva`, mesmo arquivo:447 | `recusado = resposta is not None and 400 <= resposta.status_code < 500` → `recusado = True`. Timeout e 503 passam indevidamente a falhas. |
+| V2-1 | `test_V2_montagem_e_falhas_durante_envio`, `app/chamados/tests/test_push_fcm.py:234` | `tentado = False` → `tentado = True` antes da montagem. O não envio comprovado deixa de ser reconhecido. |
+| V2-2 | `test_C6_desfecho_perdido`, `app/chamados/tests/test_resolver_cobrar_massa.py:326` | Recolocar `evento('cobranca_desfecho', 'Colaborador', ch.colaborador_id, depois=resultado,` dentro do `with transaction.atomic(durable=True):` da nota. O desfecho perdido desfaz a nota. |
+| V2-3 | `test_C9_meia_noite_conserva_dia_da_tentativa`, mesmo arquivo:481 | Restaurar `notas` como dicionário de PK para pessoa e substituir `estados.update(dict.fromkeys(notas, 'ja_cobrados'))` por `estados.update({pessoa: 'ja_cobrados' for pk, pessoa in notas.items() if pk not in notas_novas})`, com a consulta anterior de `notas_novas`. A segunda cobrança envia novamente. |
+| V2-4 | `test_V2_interrupcao_antes_da_segunda_reserva`, mesmo arquivo:361 | Acrescentar `'incertos': contagens['incertos'] + 1` incondicionalmente ao sumário. Produz um incerto sem reserva. |
+| V2-4 | `test_C6_interrupcao_massa`, mesmo arquivo:338 | `contagens['enviados'] += 1` → `contagens['incertos'] += 1` no ramo `ja_cobrados`. Produz trilha de 1 enviado e 1 incerto, em vez de 2 enviados. |
+| V2-4 | `test_V2_interrupcao_no_segundo_push`, mesmo arquivo:379 | `contagens['incertos'] += 1` → `pass` no ramo `incertos`. Omite a tentativa interrompida. |
+| V2-5 | `test_C8_nota_legada`, mesmo arquivo:397 | Substituir `estados.update(dict.fromkeys(notas, 'ja_cobrados'))` por `pass`, ou `'[COBRANCA] Push de cobranca'` por `'[COBRANCA_V2] Push de cobranca'`. Rompe uma das direções da convivência. | [nao verificado]
+| V2-6 | `test_V2_previa_dos_dois_servidores`, `app/chamados/tests/test_e5b_cobrar_massa.py:93` | `if (!p.ok)` → `if (!p.ok \|\| !p.envelope_cobranca)`. A prévia antiga deixa de chegar à confirmação. |
+
+A corrida existente entre processos antigo e novo está explicitada no C8, mediante o envio antigo durante a tentativa nova, enquanto ainda inexiste nota. `app/chamados/tests/test_resolver_cobrar_massa.py:78,416-425`.
+
+O POST legado filtrado também ganhou conferência da identidade do destinatário. `app/chamados/tests/test_e5b_cobrar_massa.py:70-77`.
+
+### Censo dos consumidores de FCM
+
+A chave `nao_envio_comprovado` é aditiva. Os contratos anteriores de `ok`, `motivo`, `token_invalido` e `message_id` permanecem disponíveis. `app/chamados/fcm_utils.py:49-113`.
+
+| Consumidor | Campos utilizados |
+|---|---|
+| `app/chamados/services/cobranca.py:107-118` | `ok`, `motivo` |
+| `app/ponto/services/cobertura.py:176-185` | `ok`, `motivo` |
+| `app/holerite/views.py:1767-1778` | `ok` |
+| `app/holerite/servicos.py:38-48,109-132` | `ok`, `motivo` |
+| `app/api/views.py:1925-1928` | `ok` |
+| `app/api/views_mensageria.py:508-533` | `ok`, `motivo`, `token_invalido` |
+
+Os demais chamadores descartam o retorno.
+
+- Chamados — `app/chamados/views_regularizacao.py:182`, `app/chamados/views.py:1633`, `app/chamados/services/fio.py:1304`, `app/chamados/services/acoes_disputa.py:163,387`, `app/chamados/services/disputa_emissao.py:2027,2084`, `app/chamados/services/acoes_chamado.py:369`, `app/chamados/services/validacao.py:1114`.
+- Ponto e férias — `app/ponto/views.py:1870,2842,2924`, `app/ponto/services/justificativa.py:488,712`, `app/ponto/management/commands/processar_alertas_turno.py:267`, `app/ferias/views.py:970`.
+
+Placar, fio e atos de gestão conservam suas testemunhas. `app/chamados/services/verbos.py:300`, `app/chamados/services/painel.py:355-362`, `app/core/atos_de_gestao.py:350-353`.
+
+### Recorte do primeiro pouso sobre x_5 [nao verificado]
+
+| Arquivo e linhas finais | Trecho necessário |
+|---|---|
+| `app/chamados/views_cobrar.py:4-21,29` | Imports da cobrança |
+| `app/chamados/views_cobrar.py:32` | `SALT_COBRANCA` |
+| `app/chamados/views_cobrar.py:35-52` | `_estado_diario` |
+| `app/chamados/views_cobrar.py:55-64` | `_ids_no_recorte` |
+| `app/chamados/views_cobrar.py:66-134` | `_cobrar_pessoa` |
+| `app/chamados/views_cobrar.py:137-149` | Porta `cobrar_chamado` |
+| `app/chamados/views_cobrar.py:152-237` | Porta `cobrar_massa` |
+| `app/chamados/services/validacao.py:1257-1265` | Adaptador `com_trilha_parcial`, que propaga a exceção original |
+| `app/core/atos_de_gestao.py:350-351` | Leitor do ato individual |
+| `app/core/atos_de_gestao.py:352-353` | Leitor do ato coletivo |
+
+Completam o pouso `app/chamados/fcm_utils.py:49-113` e `app/templates/chamados/painel_gestao.html:58-88`. A composição contra o servidor publicado e a drenagem dos processos permanecem [nao verificado].
+
+**LEI-AKITA:** origem=app/chamados/views_cobrar.py:35, testemunha=a nota do dia e a reserva, RED=V2-1 a V2-6, quem-mais-le=placar, fio e atos de gestão, juizes novos=0, padrao=Transactional Outbox (`app/docs/GLOSSARIO.md:17`).
 
 ## 28/12 07:07 · sessao 7a69b1089355 · FOLHA-GESTAO-ETAPA-3 · verificador · origem=Code
 
@@ -1110,14 +1184,4 @@ As duas cargas de `_cadastro` usam `.only()`, retirando os campos excedentes e o
 
 LEI-AKITA: origem=app/folha/views_retrato.py:89, testemunha=cadastro e vínculo ativo, RED=6.1 a 6.3, quem-mais-le=tela do Retrato, juizes novos=0, padrao=Single Source of Truth
 
-## 28/12 05:53 · sessao 7fb84aa4d66b · PILHA-DA-BATIDA-RECALCULO-INLINE · construtor · origem=Code
-
-RESUMO: achado | produto 0, teste 79 de 90 | proximo: Code executar RED-CERTO e suíte | onde: app/chamados/tests/e3_lu3_apoio.py:30
-
-Diff entregue na cópia, sem commit. Sintaxe AST e `git diff --check` conferidos. [Relatório r.md](/tmp/tmp.wLD0Bk6i8f/r.md:1) [nao verificado]
-
-**Mutante:** substituir `pendente = (colab.pk, mes, ano) in contas` por `pendente = False`. O teste novo deve rejeitar as 8 h online diante das 3,25 h gravadas. `app/relatorios/cartao_pela_celula.py:69`, `app/relatorios/tests/test_ramo2_c15_pdf.py:236`.
-
-RED, morte do mutante e resultado da suíte **[nao verificado]**. [nao verificado]
-
-_7889 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7890 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
