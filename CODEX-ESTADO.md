@@ -1,7 +1,65 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 04:00** · publicado em **28/12/2026 04:03** (UTC-3)
+> Ultima resposta processada: **28/12/2026 04:06** · publicado em **28/12/2026 04:09** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 04:06 · sessao e10d708ea572 · TXT-RESCISAO-DOMINIO · verificador · origem=Code
+
+RESUMO: bloqueia 3 | fila 3 | commit 8b177bb8d1c9617aaeca5bd842ca277e94022534 | proximo: devolver ao Ronald pelo teto da volta 2 | onde: app/colaboradores/services/estrutura.py:30
+
+## A. Os seis itens da volta 2
+
+1. **Corte — NÃO CURADO integralmente.** As quatro sequências originais ficam barradas quando os arquivos pertencem à empresa editada. Restam dois caminhos de duplicação descritos abaixo. `app/colaboradores/services/estrutura.py:25-37`
+2. **PDF — CURADO.** Nome, código e PK vêm da classificação materializada. Referência por PK e aviso explícito de código repetido. `app/folha/validacao_pdf.py:66-77,106-119`
+3. **Retrato sem lavratura — CURADO.** O marcador de nascimento sem conta deixa de comprovar cobertura. A linha anteriormente lavrada conserva a cobertura. `app/folha/services/rescisao_txt.py:104-110`
+4. **Ordem inversa — CURADO na prova escrita.** Mensal pela rota real, espera pela trava, comparação dos bytes e participantes, rescisão vencedora. `app/folha/tests/test_rescisao_emissao.py:149-172,203-225`. Execução [nao verificado].
+5. **Homologação — CURADO.** Mesma autoridade mensal, recebendo as faltas recortadas até a saída. `app/folha/export.py:1184-1208` · `app/folha/services/rescisao_txt.py:125-132`
+6. **Fotografia inválida — CURADO para os casos exigidos.** Acesso conferido antes do recibo, validação das chaves e tipos, recusa antes da gravação. `app/folha/services/rescisao_emissao.py:44-71`
+
+## Três bloqueios
+
+**B1 — Mensal vigente de outra empresa escapa da guarda do corte.**
+
+- Gerar dezembro na empresa A, corte 28, incluindo determinada pessoa. Transferi-la pelo cadastro para B, inicialmente também com corte 28. Alterar B para 21, estando B sem arquivos próprios. A alteração passa porque a consulta mensal verifica somente arquivos de B. `app/folha/views.py:363-366` · `app/colaboradores/views.py:1573-1609` · `app/colaboradores/services/estrutura.py:30-37`.
+- Desligar a pessoa em 29/12 e emitir a rescisão após o encerramento do dia. Janeiro passa a começar em 21/12, enquanto o mensal de A cobriu até 27/12. A consulta rescisória procura somente janeiro e a soma alcança novamente os dias já pagos. `app/ponto/janelas.py:22-45` · `app/folha/services/rescisao_veredito.py:25-39` · `app/ponto/services/dia_pago.py:869-874`
+
+**B2 — Um corte permitido pode duplicar dinheiro dentro do primeiro TXT.**
+
+- Empresa sem arquivo, corte 28, com HE lavrada em 26/12. Alterar o corte para 21 e recalcular janeiro pelo fechamento. Ambas as operações são permitidas. `app/colaboradores/services/estrutura.py:25-38` · `app/ponto/views.py:1254-1281`
+- A nova lavratura escreve janeiro e conserva dezembro. A unicidade inclui mês e ano, permitindo duas linhas do mesmo dia. Ao desligar em 29/12, a rescisão soma ambas; a conferência de cobertura por dicionário não detecta a duplicidade. `app/ponto/services/fechamento.py:1469-1474` · `app/ponto/services/dia_pago.py:380-383,869-874,939-940` · `app/ponto/models.py:391-392`
+
+**B3 — HE cuja decisão mudou pode sair com dinheiro da decisão anterior.**
+
+- Autorizar HE e deixar a conta diária ser lavrada. Trocar a decisão para ciência pelo POST da Gestão HE. Enquanto a relavratura estiver pendente, ou se falhar, abrir e gerar a rescisão. A porta permite a troca e conserva a decisão mesmo quando o recálculo falha. `app/ponto/views.py:508-551` · `app/ponto/portas/he.py:212-251` · `app/ponto/services/fechamento.py:2417-2430`
+- A montagem soma a HE anteriormente lavrada, mostra ciência registrada e ignora a defasagem da decisão negativa. A fotografia também omite `he_dias`. Assim, inclusive a aba anterior pode continuar válida com dinheiro já desautorizado. `app/folha/services/rescisao_txt.py:35-48,111-124` · `app/folha/services/rescisao_veredito.py:77-96`
+- Há outra inconsistência no mesmo tratamento. Um retrato que conserva HE legitimamente lavrada pode classificá-la como excluída, embora a soma continue pagando-a. `app/ponto/management/commands/lavrar_dias_pagos.py:121-125` · `app/ponto/services/dia_pago.py:605-611` · `app/folha/services/rescisao_txt.py:43-48`
+
+## B e C. Portas cadastrais e efeitos da volta
+
+- Tela e Admin passam pela guarda. Cadastro novo, corte efetivamente igual e edição sem o campo permanecem permitidos. Outra porta produtiva que grave diretamente o campo [nao verificado]. `app/colaboradores/admin.py:9-44` · `app/colaboradores/views.py:643-666` · `app/colaboradores/services/estrutura.py:59-83`
+- Mensal da tela relê a empresa sob trava; comando já fazia essa releitura. Homologação mensal conserva a chamada anterior. `app/folha/views.py:215-218` · `app/folha/management/commands/regerar_txt_dominio.py:67-70` · `app/folha/export.py:1122,1201`
+- O teste cadastral tem 118 linhas diante do teto de 110 de x_8. `app/colaboradores/tests/test_empresa_corte_com_arquivo.py:118`
+
+## Conferência da gaveta
+
+1. **Fotografia e abas.** Assinatura vincula conta, pessoa e opções. Alteração das linhas, exclusões ou condições de geração provoca nova prévia. Repetição válida devolve a cópia. Não há prazo de expiração configurado no token. A exceção monetária é B3. `app/folha/views_rescisao.py:154-156,255-273` · `app/folha/services/rescisao_emissao.py:72-90`
+2. **Decisão HE.** Mesma porta e trilha da Gestão HE. Dia, total diário e limite são relidos; decisões vigentes impedem novo ato na gaveta, revogadas deixam de valer. Competência protegida é recusada antes da porta; exportada fora da guarda segue o recálculo individual autorizado. `app/folha/views_rescisao.py:118-136,205-225` · `app/ponto/models.py:1315-1319` · `app/ponto/portas/he.py:212-251`
+3. **Travas.** Empresas em PK crescente, colaborador, decisão. Mensal, marca paga e cadastro examinado conservam ordem compatível. Ciclo adicional [nao verificado]. A resposta relê após o atomic e detecta autorização posterior à lavratura, ressalvado B3. `app/folha/services/rescisao_veredito.py:237-250` · `app/folha/services/competencia_paga.py:101,123` · `app/ponto/portas/he.py:167,212-213` · `app/folha/views_rescisao.py:228-235`
+4. **Correção automática.** Oferece preparar correção do mesmo desligamento sem solicitação anterior. O motivo continua obrigatório e a emissão exige opções assinadas. A marca paga deixa de barrar a correção conforme o contrato. `app/folha/views_rescisao.py:142-156` · `app/folha/services/rescisao_veredito.py:190-211`
+5. **Marca de correção.** Exige autorização vigente posterior ao arquivo, dia previamente excluído e mesma saída. Ciência, revogação, segunda saída e arquivo substituído ficam fora. Readmissão normal limpa a data. Há a lacuna F1 abaixo. `app/folha/services/rescisao.py:49-64` · `app/colaboradores/services/desligamento.py:323`
+6. **Permissões.** Leitura, emissão e decisão têm controles distintos. Escrita relê ator e pessoa sob trava. Download filtra novamente o recorte atual. `app/folha/views_rescisao.py:148-155,194-220,240-264,324-331` · `app/folha/services/rescisao_emissao.py:44-51` · `app/colaboradores/mixins.py:231-257`
+7. **Cópia.** Conteúdo guardado diretamente, em UTF-8 como no mensal. Sem remontagem no download. `app/folha/views_rescisao.py:327-331` · `app/folha/views.py:350,679`
+8. **HTMX.** Cada formulário desabilita seu botão, indica o pedido no formulário e atualiza o mesmo alvo. HE inclui as opções pertinentes. As duas cascas incluem o tratamento global de 403/500. Geometria efetiva em 375 px [nao verificado]. `app/templates/folha/_rescisao_previa.html:3-7,41-76` · `app/templates/core/_dialogo.html:61-76` · `app/templates/base.html:405,416` · `app/templates/base_app.html:145,154`
+9. **Testes.** Os testes cadastrais não exercitam B1 ou B2. O teste de HE simula a relavratura e atualiza manualmente o dia pago; não prova B3. O navegador consome respostas 200/204 gravadas, sem provar o POST real, recálculo, 403/500 ou concorrência no servidor. `app/colaboradores/tests/test_empresa_corte_com_arquivo.py:39-118` · `app/folha/tests/test_rescisao_gaveta_he.py:124-139,162-231`
+10. **Escopo.** A volta altera a permissão cadastral de mudar corte e a releitura do mensal sob trava. A decisão HE continua delegada à porta existente. `app/colaboradores/services/estrutura.py:25-38` · `app/folha/views.py:215-218` · `app/folha/views_rescisao.py:219-221`
+
+## Fila
+
+- **F1.** HE autorizada antes do arquivo, mas ainda excluída quando ele sai, continua sem marca após a relavratura. Também ocorre ao corrigir antes da conclusão do recálculo. `app/folha/services/rescisao.py:49-64`
+- **F2.** POST anônimo, quando chega à view, devolve texto com HTTP 200. Diverge do redirecionamento para login usado pelo decorador da casa. `app/folha/views_rescisao.py:194-195,241-242` · `app/colaboradores/mixins.py:328-340`
+- **F3.** Mudança concorrente do catálogo de empresas é tratada no POST de HE, mas pode resultar em 500 no POST de emissão. `app/folha/services/rescisao_veredito.py:237-247` · `app/folha/views_rescisao.py:225-226,261-264`
+
+**Limite da verificação:** leitura estática concluída. Hash independente, execução dos 45 defeitos, incidência dos bloqueios em produção e prova do caso de origem na sombra [nao verificado].
 
 ## 28/12 04:00 · sessao 7f6b3361e98a · PILHA-DA-BATIDA-RECALCULO-INLINE · construtor · origem=Code
 
@@ -1335,55 +1393,4 @@ LEI-AKITA: origem=app/chamados/services/lista_resolver_lavrada.py:324, testemunh
 
 Diff entregue na cópia, sem commit. A certificação permanece com o Code e o opus verificador. [nao verificado]
 
-## 28/12 02:42 · sessao 16cfce34020c · ESCOPO-POR-BASE · construtor · origem=Code
-
-RESUMO: verde | produto 149 de 220, teste 488 de 490 | proximo: Code executar RED-CERTO, mutantes e suite | onde: app/chamados/views.py:457
-
-Construção entregue na cópia sobre a base `8af092ee400f28c9513ca0571c6d62b5d15af4d4`. A certificação dos testes permanece **[nao verificado]**.
-
-### Decisões
-
-- Q-1. Guarda conjunta dos três verbos do chamado, inclusive no próprio posto. `app/chamados/views.py:457`
-- Q-2. Recusa da folga contestada antes do carimbo. `app/chamados/services/validacao.py:546`
-- Q-3. Conferência da resposta reaproveitada sob a trava, antes da abertura ou agregação da disputa. `app/chamados/services/declaracao_texto.py:707`
-- Q-4. Permissões nativas do admin combinadas com o recorte. `app/escala/admin.py:25`
-- Q-5. Controles condicionados às autoridades existentes, preservando a validação mista. `app/escala/views.py:389`, `app/chamados/services/fio.py:481`, `app/chamados/templatetags/chamados_tags.py:311`
-- Q-6. Catálogo considera também o calendário padrão do tipo. `app/escala/escopo.py:22`
-- Q-7. Removidos os quatro ramos de posto vazio. `app/escala/escopo.py:13`, `app/escala/views.py:236`
-- Q-8. Preservada a recusa pessoal da escala. `app/chamados/services/acoes_chamado.py:177`
-
-### REDs e mutantes a plantar
-
-Cada seta indica o trecho construído → defeito deliberado. A mordida esperada ainda depende da execução pelo Code.
-
-| Teste | Mutante | [nao verificado]
-|---|---|
-| `test_limbo_recortado` — `app/chamados/tests/test_limbo_folgas.py:97` | Retirar `'aceitar_folga_limbo'` da tupla em `app/chamados/views.py:457`. |
-| `test_corroborar_recortado` — `app/chamados/tests/test_resolver_decide.py:982` | Retirar `'corroborar_regua'` da mesma tupla. |
-| `test_realocar_recortado` — `app/chamados/tests/test_resolver_decide.py:987` | Retirar `'realocar_regua'` da mesma tupla. |
-| `test_folga_contestada_recortado` — `app/chamados/tests/test_o199_aceite_de_folga_decide_o_dia.py:183` | `if recortado_por_posto(autor):` → `if False:` em `app/chamados/services/validacao.py:546`. |
-| `test_admin_tipo_recortado` — `app/escala/tests/test_intervalo_piso_art71_cadastro.py:578` | Remover individualmente `and not recortado_por_posto(request.user)` dos três overrides em `app/escala/admin.py:25`. |
-| `test_botoes_recortado` — `app/escala/tests/test_escopo_do_supervisor.py:206` | Remover `if ctx['pode_editar'] else []` em `app/escala/views.py:438` e, individualmente, as condições `pode_editar` dos templates de tipos, calendários e plano. |
-| `test_calendario_padrao_oculto` — `app/escala/tests/test_escopo_do_supervisor.py:189` | Retirar `associados \|= Q(tipo_escala__folga_calendario_padrao_id=OuterRef('pk'))` em `app/escala/escopo.py:22`. |
-
-### Complementos
-
-- Declaração textual. Trocar a condição de `app/chamados/services/declaracao_texto.py:707` por `if False:`. Teste `test_declaracao_textual_reusada_recortada`, em `app/chamados/tests/test_o199_aceite_de_folga_decide_o_dia.py:295`.
-- Folga já existente. O mutante de Q-2 também deve derrubar `test_recortado_nao_carimba_folga_ja_existente`, no mesmo arquivo, linha 341.
-- Validação mista. Trocar `return any(not _e_aceite_de_folga(p) for p in perguntas_pendentes_inline(disputa))` por `return True`. Teste `test_inline_misto_e_botoes`, no mesmo arquivo, linha 243. [nao verificado]
-- Modal, detalhe e Resolver. Retirar individualmente o argumento `user` ou `usuario` das consultas de validação. Teste `test_botoes_folga_contestada_em_cada_casca`, no mesmo arquivo, linha 218. [nao verificado]
-- Troca. Restaurar `perms.colaboradores.rbac_editar_escalas and perms.colaboradores.rbac_editar_ausencias` em `app/templates/ponto/partials/_troca_de_plantao_botao.html:3`. Teste `test_botao_recortado_e_get_forjado`, em `app/ponto/tests/test_o10d_troca_na_tela.py:579`.
-- Proposta. Remover `{% if user|pode_editar_escalas %}` em `app/templates/chamados/partials/modal_fio.html:50`. Teste `test_proposta_sem_botoes_para_recortado`, em `app/chamados/tests/test_proposta_no_fio.py:94`.
-- Preservação dos perfis amplos e da recusa departamental preexistente. `app/chamados/tests/test_resolver_decide.py:992`.
-
-O retrato dos POSTs recusados inclui escala, células, folgas, calendário, chamados, decisões, followups, batidas e auditorias. `app/chamados/tests/test_o199_aceite_de_folga_decide_o_dia.py:56`
-
-Também ajustei uma fixture existente, fora da lista inicial de testes, para fornecer a conta com a permissão real ao render da proposta. `app/chamados/tests/test_proposta_faixa_na_tela.py:35`
-
-### Conferência pendente
-
-AST dos Python alterados, pares de tags dos templates e `git diff --check` conferidos. RED, verde funcional, mordida dos mutantes, suite inteira, leitura opus e contagem atual do perfil em produção **[nao verificado]**. [nao verificado]
-
-**LEI-AKITA:** origem=portas do chamado; testemunha=`app/colaboradores/mixins.py:192`; RED=tabela acima; quem-mais-le=seção D do x_1; juízes novos=0; padrão=porta/gate do pai.
-
-_7833 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7834 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
