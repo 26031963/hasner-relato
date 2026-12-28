@@ -1,3 +1,4 @@
+RESPONDIDA por clear_auto (20:02): PAREI: ! CLEAR | espera Ronald
 RESPONDIDA por construtor_1d (18:50, censo fechado): PAREI: censo-PROVA-NA-MEMORIA | espera Codex
 
 RESPONDIDA por construtor_j2 (15:52, censo fechado): PAREI: censo-CENTRAL-DE-ACAO-LISTA-F5 | espera Codex
@@ -27598,3 +27599,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 19:57 colhido DIA-DA-BATIDA-JUIZ-UNICO cirurgia/medida/p2a/r.rc (19:53 rc=0): parte (2), volta 1, contra a parte (1): mudam 750 dias, 536 fora da ficha; 10 jornadas novas de mais de 18 h; abrem 33 e fecham 208. Raiz dos erros do juiz: ele compara a hora do dia do marco, e não o instante do marco daquela jornada; os dias reais estão em construtor_p2b/x_8
 - 19:57 DIA-DA-BATIDA-JUIZ-UNICO, motor: a troca pela ata corta 99 dias com a parte (2), 93 com os mesmos minutos de hoje e 6 que perdem 777 min (col988, col474, col922, col174); a pausa que não sai do trabalhado atinge 13 dias hoje e mais 21 com a parte (2)
 - 19:57 DESPACHO DIA-DA-BATIDA-JUIZ-UNICO: segunda e última volta da parte (2) (construtor_p2b) -> Codex construtor | os dois pontos do motor pela lei (p2/motor_pausa) -> Codex leitura; os dois entram quando a bateria do comboio soltar a máquina
+- 19:59 PROVA-NA-MEMORIA item (3): medidor pronto (foto descartável, fora do código); a suíte medida entra sozinha numa máquina parada há 5 min, sem passar na frente de ninguém
+- 20:00 fim de marco: medida da parte (2) colhida e as duas últimas voltas da DIA largadas; todo trabalho vivo está destacado; estado completo em logs/sessao/CONTINUA-2812-2000.md
+- 20:02 retomada pelo handoff (clear_auto) e RETOMA-VAGA: os dois construtores da DIA (construtor_p2b e construtor_m1g) e a leitura p2/motor_pausa estão na fila do Codex; nenhum abre agora porque a bateria do c27 é a segunda rodada (a primeira caiu 19:24) e o CODEX-COM-BATERIA-2312-0040 item (2) manda rodar com a máquina só dela; abrem sozinhos quando ela acabar
