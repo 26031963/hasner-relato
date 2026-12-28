@@ -26665,3 +26665,12 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 04:17 colhido DIA-DA-BATIDA-JUIZ-UNICO cirurgia/le_cir2/fatos/r.rc (04:17 rc=0): fatos crus de 136 dias que mudam (84 causas, 90 pessoas) mais os casos 77, 165 e 21; duas leituras às cegas pela lei no Codex, com a conta de hoje e a do candidato embaralhadas
 - 04:19 colhido BOTAO-PRESO-NO-ENVIANDO construtor_2/r.rc (04:17 rc=0): 4 linhas de tela e 89 de teste, gravadas em 59c21acf1 (refs/rescaldo/botao-3); r_3 na pista com o holerite inteiro e 7 defeitos; verif_3 atrás
 - 04:19 ESCOPO-POR-BASE: na r_chave4, um teste vizinho caiu: ele procura a trilha dentro da própria função e não segue a função chamada por ela. A trilha existe nos dois casos; acerto no teste, com a prova refeita, sem gastar a volta
+- 04:21 colhido CENTRAL-DE-ACAO-LISTA-F5 r_v8/r.rc (04:20 rc=1): 397 de 398 no código certo; o que caiu procurava o nome do botão na página e achava no script. Acertado só o teste em 0a034eb8b (refs/rescaldo/lista-f5-c1c); r_v9 larga já e as quatro leituras esperam por ela
+- 04:21 superado CENTRAL-DE-ACAO-LISTA-F5 verif_vA/r.rc (04:20 rc=75): esperava a r_v8; refeita como verif_vA9
+- 04:21 superado CENTRAL-DE-ACAO-LISTA-F5 verif_v4c/r.rc (04:20 rc=75): esperava a r_v8; refeita como verif_v4c9
+- 04:21 superado CENTRAL-DE-ACAO-LISTA-F5 verif_v5c/r.rc (04:20 rc=75): esperava a r_v8; refeita como verif_v5c9
+- 04:21 superado CENTRAL-DE-ACAO-LISTA-F5 verif_v6c/r.rc (04:20 rc=75): esperava a r_v8; refeita como verif_v6c9
+- 04:21 colhido PILHA-DA-BATIDA-RECALCULO-INLINE defeitos_l23/r.rc (04:19 rc=0): 30 defeitos escritos para os lotes 2 e 3, os 30 plantados; r_l123 junta os 50 da fatia e quatro partes do código certo, atrás da r_l3
+- 04:24 DESPACHO PILHA-DA-BATIDA-RECALCULO-INLINE: plano da fatia 2 (quem espera a conta e o que as telas mostram), só leitura -> Codex (brief_f2)
+- 04:24 ESCOPO-POR-BASE: cópia do comboio c15 montada com o item 18 e a chave das Contas (junção 651a2b563, refs/rescaldo/escopo-c15); a suíte inteira só larga com a r_chave5 verde, a releitura sem bloqueio e a leitura final
+- 04:24 FOLHA-GESTAO-ETAPA-3: pedido do bloco 2 pronto (construtor_b2), abre com o bloco 1 gravado
