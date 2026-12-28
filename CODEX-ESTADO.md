@@ -1,7 +1,76 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 14:21** · publicado em **28/12/2026 14:20** (UTC-3)
+> Ultima resposta processada: **28/12/2026 14:23** · publicado em **28/12/2026 14:26** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 14:23 · sessao d6405c6ac598 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
+
+RESUMO: so A 5 | so B 9 | as duas 1 | nenhuma 2 | sem resposta 3 | proximo: conferir a chave | onde: app/docs/LEIS.md:117
+
+```json
+[
+  {"i":1,"dia":"col922 2026-11-10","certa":"B","trab":409.6,"paga":0,"perto":null,"motivo":"Pausa incompleta pré-assinalada de 60 min, sem indenização. L-031/L-032, app/docs/LEIS.md:79-82."},
+  {"i":2,"dia":"col130 2026-11-18","certa":"B","trab":669.0,"paga":0,"perto":null,"motivo":"Entrada e saída reais, menos 60 minutos. app/docs/CORTES.md:916; app/docs/LEIS.md:82."},
+  {"i":3,"dia":"col922 2026-11-26","certa":"A","trab":422.7,"paga":0,"perto":null,"motivo":"Pausa pré-assinalada e saída real pela RAMO2. app/docs/LEIS.md:79-82,117."},
+  {"i":4,"dia":"col130 2026-12-16","certa":"A","trab":665.9,"paga":0,"perto":null,"motivo":"Entrada antecipada conta; pausa não completada desconta 60 minutos. app/docs/CORTES.md:916; app/docs/LEIS.md:82."},
+  {"i":5,"dia":"col302 2026-12-06","certa":"nenhuma","trab":1381.4,"paga":0,"perto":null,"motivo":"Última S encerra jornada inferior a 26 horas; desconta pausa cadastrada. app/docs/CORTES.md:911; app/docs/LEIS.md:79-82."},
+  {"i":6,"dia":"col382 2026-10-26","certa":"A","trab":423.4,"paga":0,"perto":null,"motivo":"Pontas reais e pausa pré-assinalada. app/docs/CORTES.md:916; app/docs/LEIS.md:82."},
+  {"i":7,"dia":"col1109 2026-12-21","certa":"B","trab":0,"paga":0,"perto":null,"motivo":"Jornadas começam em 20/12 e 22/12; madrugada pertence ao plantão anterior. L-085, app/docs/LEIS.md:119."},
+  {"i":8,"dia":"col988 2026-10-16","certa":"cadastro","trab":null,"paga":null,"perto":null,"motivo":"Cadastro de 720 minutos incompatível com marcos 07–15; pareamento indeterminado. L-084, app/docs/LEIS.md:118."},
+  {"i":9,"dia":"col247 2026-10-24","certa":"B","trab":668.2,"paga":0,"perto":null,"motivo":"Antecipação integra trabalhado; pausa pré-assinalada de 60 minutos. app/docs/CORTES.md:916; app/docs/LEIS.md:82."},
+  {"i":10,"dia":"col382 2026-10-27","certa":"B","trab":423.9,"paga":0,"perto":null,"motivo":"Entrada e saída reais, menos pausa cadastrada. app/docs/CORTES.md:916; app/docs/LEIS.md:82."},
+  {"i":11,"dia":"col220 2026-11-10","certa":"B","trab":430.4,"paga":0,"perto":null,"motivo":"Pausa fechada de 55,6 minutos; última E é saída; supressão tolerada. L-031/L-115, app/docs/LEIS.md:80,158."},
+  {"i":12,"dia":"col876 2026-11-08","certa":"cadastro","trab":null,"paga":null,"perto":null,"motivo":"Vigências sobrepostas, três marcas retratadas excluídas; resta entrada isolada. L-025/L-132, app/docs/LEIS.md:76,155."},
+  {"i":13,"dia":"col220 2026-11-12","certa":"A","trab":421.4,"paga":0,"perto":null,"motivo":"Pausa fechada de 59,8 minutos; última E encerra jornada. L-031/L-115, app/docs/LEIS.md:80,158."},
+  {"i":14,"dia":"col516 2026-11-21","certa":"B","trab":659.2,"paga":0,"perto":null,"motivo":"Antecipação conta e pausa incompleta desconta 60 minutos. app/docs/CORTES.md:916; app/docs/LEIS.md:82."},
+  {"i":15,"dia":"col130 2026-10-29","certa":"nenhuma","trab":671.9,"paga":0,"perto":null,"motivo":"Pausa fechada de 58 minutos; última E encerra jornada; supressão tolerada. L-031/L-115, app/docs/LEIS.md:80,158."},
+  {"i":16,"dia":"col515 2026-11-30","certa":"A","trab":662.9,"paga":0,"perto":null,"motivo":"Entrada real e pausa pré-assinalada. app/docs/CORTES.md:916; app/docs/LEIS.md:79-82."},
+  {"i":17,"dia":"col879 2026-09-26","certa":"sem resposta","trab":null,"paga":null,"perto":null,"motivo":"Três entradas possíveis; última marca pode iniciar outro plantão. app/docs/LEIS.md:118,121; app/docs/CORTES.md:1603-1606."},
+  {"i":18,"dia":"col220 2026-12-19","certa":"B","trab":487.9,"paga":0,"perto":null,"motivo":"Pausa efetiva de 81,7 minutos e saída posicional. L-031/L-115, app/docs/LEIS.md:80,158."},
+  {"i":19,"dia":"col262 2026-09-24","certa":"B","trab":677.9,"paga":0,"perto":null,"motivo":"Pontas reais e pausa pré-assinalada de 60 minutos. app/docs/CORTES.md:916; app/docs/LEIS.md:82."},
+  {"i":20,"dia":"col489 2026-08-28","certa":"as duas","trab":839.3,"paga":0,"perto":null,"motivo":"Empate no trabalhado; B reconhece corretamente as duas pausas após troca de vínculo. L-132, app/docs/LEIS.md:155."}
+]
+```
+
+**O que separa as contas**
+
+- **1 e 3:** jornadas 23:07:19–06:56:53 e 23:03:26–07:06:05. A marca intermediária isolada exige pergunta; descontam-se 60 minutos, com indenização zero. L-031/L-032, app/docs/LEIS.md:79-82.
+- **2, 4, 6, 9, 10, 14, 16 e 19:** a antecipação integra o trabalhado pela ENTRADA-IGUAL-SAIDA-V2; a prorrogação integra pela RAMO2. HE continua sujeita à decisão. app/docs/CORTES.md:916; app/docs/LEIS.md:117.
+  - 2: 18:55:35–07:04:33; 4: 18:57:28–07:03:21; 6: 23:46:45–07:50:10. Pausa pré-assinalada de 60 minutos. app/docs/LEIS.md:82.
+  - 9: 18:45:10–06:53:19; 10: 23:47:10–07:51:02; 14: 18:56:31–06:55:42. Pausa pré-assinalada de 60 minutos. app/docs/LEIS.md:82.
+  - 16: 18:55:15–06:58:06; 19: 17:50:24–06:08:16. Pausa pré-assinalada de 60 minutos. app/docs/LEIS.md:82.
+- **5:** 06/12 06:01:29–07/12 06:02:52. A última marca provavelmente encerra o plantão, descontados 60 minutos. O limite de 26 horas permite essa leitura; o caso exige confirmação administrativa. app/docs/CORTES.md:908,911.
+- **7:** as marcas da madrugada de 21 pertencem à jornada iniciada em 20. As de 23 pertencem à iniciada em 22. L-085, app/docs/LEIS.md:119.
+- **11, 13, 15 e 18:** quatro marcas, com pausa intermediária e última E exercendo papel de saída. L-087/L-115, app/docs/LEIS.md:121,158.
+  - 11: 21:54:21–06:00:25, pausa 03:35:40–04:31:18. Supressão de 4,4 minutos, tolerada. app/docs/LEIS.md:80.
+  - 13: 21:59:11–06:00:20, pausa 04:01:01–05:00:48. Supressão de 0,2 minuto, tolerada. app/docs/LEIS.md:80.
+  - 15: 18:56:30–07:06:26, pausa 00:33:22–01:31:24. Supressão de 2 minutos, tolerada. Ambas perderam a saída. app/docs/LEIS.md:80,158.
+  - 18: 21:30:36–07:00:15, pausa 03:08:25–04:30:08. Supressão zero. app/docs/LEIS.md:80.
+- **20:** duas jornadas em 28/08, 00:00:38–08:00:01 e 22:00:24–06:00:12, com pausas de 59min57s e 59min55s. Empate aritmético; B acerta também o agrupamento e o desconto total de 119,9 minutos. L-132, app/docs/LEIS.md:155; app/docs/CORTES.md:908.
+
+**Pontualidade:** diferenças brutas relevantes no dia 1, atraso de 7min19s e saída antecipada de 3min07s; dia 3, atraso de 3min26s; dia 9, saída antecipada de 6min41s; dia 14, de 4min18s. Aplicam-se tolerância e teto da L-093. app/docs/CORTES.md:754; app/docs/LEIS.md:113. O TETO-PAUSA-BATIDA trata especificamente da pausa cadastrada por duração. app/docs/CORTES.md:1119-1123.
+
+**Onde a lei não basta**
+
+- **8 e 12:** cadastro. No 12, excluídas as retratadas, resta a E isolada de 09/11 03:00, sem fechamento comprovado. app/docs/LEIS.md:76,118.
+- **17:** 27/09 07:07:22 parece ser a entrada do plantão seguinte pelo padrão das marcas; a função dessa batida e a escolha entre as três entradas anteriores são [nao verificado]. app/docs/LEIS.md:121; app/docs/CORTES.md:1603-1606.
+- **11, 13 e 15:** a conclusão numérica assume reconhecimento posicional da pausa fechada além do envelope de 90 minutos. A L-115 decide a saída após a pausa; o reconhecimento dessa pausa conserva margem de dúvida. app/docs/LEIS.md:82,158.
+- Entrada real após meia-noite herda o dia do marco de início previsto mais próximo, observada a troca de vínculo. L-085/L-132, app/docs/LEIS.md:119,155; app/docs/CORTES.md:562.
+
+Os dois casos de cadastro estão incluídos nos três sem resposta do resumo.
+
+## 28/12 14:21 · sessao f7e3bc79f915 · - · - · origem=Ronald (tmux)
+
+| Dia | Certa | Trab. | Paga | Fundamento |
+|---|---|---:|---:|---|
+| 15 | nenhuma | 671,9 | 0 | 18:56:30–07:06:26, pausa 58,0. L-031/L-115, LEIS.md:80,158; CORTES.md:2208. A identificação da pausa fora do envelope merece ressalva. |
+| 16 | A | 662,9 | 0 | 18:55:15–06:58:06, pausa incompleta pré-assinalada de 60. LEIS.md:79,82,117; CORTES.md:916. |
+| 17 | sem resposta | null | null | Três entradas possíveis. O padrão indica 27/07:07 como provável entrada seguinte, mas não determina o pareamento. LEIS.md:118,121; CORTES.md:911,1603–1606. |
+| 18 | B | 487,9 | 0 | 21:30:36–07:00:15, pausa 81,7. A última E é saída posicional. LEIS.md:80,158; CORTES.md:916. |
+| 19 | B | 677,9 | 0 | 17:50:24–06:08:16, pausa incompleta pré-assinalada de 60. LEIS.md:79,82,117; CORTES.md:916. |
+| 20 | as duas | 839,3 | 0 | Duas jornadas em 28 após troca, pausas de 60,0 e 59,9. B agrupa corretamente ambas. Empate aritmético, perto=null. LEIS.md:119,155; CORTES.md:871. |
+
+No dia 20, se a correção do agrupamento e do desconto de pausa também determinar o veredito, somente B está integralmente certa. O total de trabalho é idêntico nas duas contas.
 
 ## 28/12 14:21 · sessao 86cb9e76bbea · - · - · origem=Ronald (tmux)
 
@@ -965,66 +1034,4 @@ Censo adicional:
 - Central e relatórios, contador HE e gaveta, não. A fotografia ignora `conta_pendente`. app/ponto/services/gestao_he.py:484-542, app/chamados/views.py:846-869. Manter o recorte do ato de decidir pelo produtor real, app/ponto/services/gestao_he.py:422-452.
 - Prontidão API e inteligência contam elegibilidade do TXT como antes, sem aviso de espera. app/api/views_mensageria.py:265-319, app/inteligencia/calculadores.py:208-231,269-291. Alcance contratual de novo aviso nesses leitores [nao verificado].
 
-## 28/12 12:24 · sessao 6b47116abc6a · - · - · origem=Ronald (tmux)
-
-B4 confirmado. A rota `app/relatorios/urls.py:36` carrega todas as evidências em `app/relatorios/furos.py:156-177`, mas HTML e PDF cortam após 12 e omitem o aviso na pendência (`app/templates/relatorios/furos.html:46`, `app/relatorios/furos_pdf.py:76-78`). Regressão da volta 1 demonstrada pelo x_5. RED com 13 evidências exige todas publicadas, marca e quantidade individual vazia.
-
-Outras faltas verificadas:
-
-- Ranking de furos. Composição e indicadores de escala incompatíveis com o recorte pendente (`app/relatorios/views.py:1753-1769,1829`, `app/escala/services/furos_diarios.py:286-295`). Filtro HTML diverge do recorte servidor (`app/templates/relatorios/ranking_furos.html:106`, `app/relatorios/views.py:1770-1771`).
-- Relatório de pendências do espelho. O mapa existe antes da seleção, mas pessoa pendente sem fotografia ou furo não entra (`app/relatorios/views_pend.py:34-50,97-106`, `app/relatorios/pendencias.py:169-176`).
-
-Estimativa dos três reparos: 36–72 linhas de produto e 75–120 de testes [nao verificado]. [nao verificado]
-
-Os relatórios mensais, inconsistências e extrato CSV/HTML, painel supervisor, painel inteligência, gavetas inteligência, fio individual e PDF individual/livre apresentam a marca ou recorte financeiro conforme as referências já transmitidas à consolidação.
-
-## 28/12 12:20 · sessao 0df1692fd5a1 · CENTRAL-DE-ACAO-LISTA-F4 · construtor · origem=Code
-
-RESUMO: verde | produto 13 de 25, teste 15 de 15 | proximo: Code confere RED e mutantes, opus verifica | onde: bin/atomicidade_da_porta.py:97
-
-### Antes e depois
-
-| Trava | Antes | Depois | Consultas antes → depois |
-|---|---|---|---|
-| Tipo de escala | Atomic condicional | `atomic(savepoint=False)` | 1 → 1 |
-| Controle | Atomic do chamador | `@transaction.atomic` na função | 1 SELECT + 1 UPDATE → iguais |
-| Vínculos | Atomic condicional | `atomic(savepoint=False)` com `.first()` dentro | 1 → 1 |
-
-Referências: `app/chamados/services/limbo_folgas.py:101`, `app/chamados/services/lista_resolver_lavrada.py:354`, `app/chamados/views.py:487`.
-
-**Ordem e consultas preservadas por leitura estática.**
-
-- Empresas do template: 1 → 1. `limbo_folgas.py:104`
-- Trava da primeira empresa: 1 → 1. `limbo_folgas.py:109`
-- Trava `nowait` das demais: 1 → 1, com o mesmo savepoint e a mesma mensagem de recusa. `limbo_folgas.py:111`
-- Trava das demais empresas: 1 → 1 por empresa. `limbo_folgas.py:120`
-- Fora da Resolver, permanecem as consultas sem as travas condicionais. `limbo_folgas.py:99`, `views.py:483`
-
-### Varredor
-
-Antes (rc 1):
-
-```text
-select_for_update: total=77 sob_atomic=74 arquivos=33 VIOLACAO=3
-```
-
-Depois (rc 0):
-
-```text
-select_for_update: total=77 sob_atomic=77 arquivos=33 VIOLACAO=0
-```
-
-Testemunha: `bin/atomicidade_da_porta.py:97`.
-
-### RED e mutantes
-
-- **S1:** retirar individualmente cada novo `atomic` deve devolver a respectiva violação ao varredor.
-- **Teste Django:** simula uma escrita seguida de recusa da trava, exige o desfazer e verifica que a emissão devolve `False`. Retirar o decorador de `_invalidar_controle` deve fazer a versão alterada sobreviver e reprovar o teste. `app/chamados/tests/test_lista_resolver_lavrada.py:320`
-
-### Pendências de verificação
-
-Execução do teste Django, mutantes, selo integral, contagem de consultas em execução e comportamento concorrente real: [nao verificado]. [nao verificado]
-
-Certificação reservada ao Code e ao opus verificador.
-
-_7989 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7991 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

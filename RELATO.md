@@ -19808,6 +19808,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**28/12 14:23:35 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:37069c57af (1176 car., na trilha privada)
+
+**28/12 14:22:24 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:41470e7982 (58 car., na trilha privada)
+
 **28/12 13:42:32 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:9429f44c96 (705 car., na trilha privada)
 
 **28/12 13:39:32 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:7f732560b0 (819 car., na trilha privada)
@@ -27227,3 +27231,10 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 14:18 colhido DIA-DA-BATIDA-JUIZ-UNICO cirurgia/medida/cir3/r.rc (14:16 rc=0): volta 3 medida na sombra. Dos 15 dias que pioravam, 13 voltaram à conta de hoje, 1 mudou outra vez (col489 28/08) e 1 segue (col820 28/10, o do motor). 106 dias mudam em relação à volta 2 e 87 deles voltam a ser iguais aos de hoje; sobram 19 dias novos para a leitura às cegas, mais o caso 165 (col988 16/10), que hoje bate com a lei e na conta nova não
 - 14:19 DESPACHO DIA-DA-BATIDA-JUIZ-UNICO cirurgia/le_cir3: leitura às cegas dos 20 dias novos da volta 3 -> Codex leitura. Entram dois de jornada perto de 24 horas (col879 26/09 e col302 06/12), que pedem atenção
 - 14:21 EVENTO-PRESO-PELA-CONVERSA: passo 1 gravado em cópia (9507fbdee, refs/rescaldo/evento-passo1), 3 linhas de produto, só o nome em app/ponto/supra_juiz.py; import tardio 0 acusados. Prova r_p1 na pista, com 3 defeitos plantados
+- 14:22 colhido CENTRAL-DE-ACAO-LISTA-F4 c24/selos_akita/r.rc (14:20 rc=0): o selo que tinha passado do tempo está verde sozinho, em 152 s; os 54 selos rápidos do comboio estão verdes na árvore 059cc31c
+- 14:22 colhido PILHA-DA-BATIDA-RECALCULO-INLINE construtor_f2v2l2/r.rc (14:20 rc=0): lote 2 gravado em cópia (273e8fb19, refs/rescaldo/pilha-f2v2l2), 82 linhas de produto e 286 de teste; o botão fixo do TXT voltou e o CSV sai com uma marca só. A minha lista não trazia dois lugares da mesma classe, a pílula da Central e a gaveta da Resolver
+- 14:22 DESPACHO PILHA-DA-BATIDA-RECALCULO-INLINE construtor_f2v2l3: os dois lugares que faltavam, ainda na volta 2, antes da leitura -> Codex construtor
+- 14:22 PILHA-DA-BATIDA-RECALCULO-INLINE: o checador do import tardio acusa 72 imports na árvore da fatia, quase todos do módulo novo ponto/services/conta_pendente.py e de nomes novos em ponto/services/espelho.py e ponto/registro_batida.py. Quando ficar pronta, sobe em dois passos: primeiro os nomes, depois quem os lê
+- 14:22 PILHA-DA-BATIDA-RECALCULO-INLINE construtor_f2v2l3: a primeira largada foi recusada em 2 s porque o meu pedido tinha um ponto de interrogação fora do lugar, lido como pergunta de lei; pedido corrigido e Codex aberto, e a linha automática do topo saiu
+- 14:25 colhido DIA-DA-BATIDA-JUIZ-UNICO cirurgia/le_cir3/r.rc (14:23 rc=0): leitura às cegas dos 20 dias novos: 13 acertos novos, 1 piora (col1109 21/12, 395 minutos postos no dia errado), 2 em que nenhuma das duas acerta, 1 empate e 4 sem resposta da lei ou do cadastro
+- 14:25 DIA-DA-BATIDA-JUIZ-UNICO: a conta nova cria 14 jornadas de mais de 18 horas em 8 pessoas (algumas de 24 h, quando a saída falta e a entrada do dia seguinte é lida como saída) e 4 dias novos dentro de jornada de outro dia, em 3 pessoas. DESPACHO verif_cir3: os 18 dias um por um, a causa e o critério de fechar -> Codex verificador
