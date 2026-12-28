@@ -26478,3 +26478,7 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 01:06 colhido CENTRAL-DE-ACAO-LISTA-F5 construtor_v6/r.rc (01:02 rc=0): pedido 6 pronto, 270 de 338 linhas de produto e 445 de 457 de teste, 0 juízes novos, lint limpo; commit 8d7e9b92b. construtor_v7 solto sobre ele
 - 01:06 colhido CENTRAL-DE-ACAO-LISTA-F4 r_c1/r.rc (01:04 rc=1): 269 de 271 no primeiro grupo; os 2 que caem são de preparo do teste (a mesma conta staff em dois navegadores, e a sessão única derruba a primeira). Acerto da sessão em c053de445, só teste | contestável
 - 01:06 superado CENTRAL-DE-ACAO-LISTA-F4 verif_2/r.rc (01:04 rc=75): esperava a r_c1; vale a verif_3, atrás da r_c2
+- 01:11 colhido CENTRAL-DE-ACAO-LISTA-F5 construtor_v7/r.rc (01:08 rc=0): as 11 quedas acertadas na causa, 12 linhas de produto e 10 de teste, nenhum teto nem asserção afrouxados; commit 7ce030144. Verde só com a r_v7
+- 01:11 DECISÃO da sessão (PARADA 5): uma prova só para os pedidos 4 a 7 da F5, em vez de três; r_v4 e r_v5 aposentadas sem veredito (árvores velhas), F3 religada atrás da r_v7 | contestável
+- 01:11 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: código certo por partes, navegador e 70 defeitos -> pista, atrás do comboio, do TXT e da F4 | leitura dos pedidos 4, 5 e 6 -> Codex, atrás da prova verde
+- 01:12 DESPACHO ESMERIL-DA-FABRICA (bancada, RUNNER-BANCADA-2812-0035): construtor -> Codex, na vaga que sobrou: E3b espera a E3a, a fatia dos quatro pontos espera a leitura da chave, o juiz do turno já entregou a volta 1. Só em cópia, não pousa
