@@ -1,7 +1,7 @@
 RESPONDIDA por construtor_v1 (22:39, censo fechado): PAREI: censo-TXT-RESCISAO-DOMINIO | espera Codex
 
 RESPONDIDA por construtor_b2s2 (21:44, censo fechado): PAREI: censo-CENTRAL-DE-ACAO-LISTA-F3 | espera Codex
-AVISO: DISCO-VIGIA / em 80%, volume do Postgres de prod em 80% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 80% antes, 80% depois; detalhe na secao Disco do ESTADO
+AVISO: DISCO-VIGIA / em 76%, volume do Postgres de prod em 76% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 80% antes, 76% depois; detalhe na secao Disco do ESTADO
 
 AVISO: CLEAR devido desde 23:04
 RESPONDIDA por clear_auto (21:38): PAREI: ! CLEAR | espera Ronald
@@ -23,7 +23,7 @@ RESPONDIDA por clear do Ronald (19:57): PAREI: ! CLEAR | espera Ronald
 RESPONDIDA por clear_auto (19:51): PAREI: ! CLEAR | espera Ronald
 RESPONDIDA por clear_auto (19:44): PAREI: ! CLEAR | espera Ronald
 RESPONDIDA por clear_auto (19:31): PAREI: ! CLEAR | espera Ronald
-ESPERANDO: o pedido 3 da CENTRAL-DE-ACAO-LISTA-F5 no Codex | pid=1943185 | arquivo=logs/CENTRAL-DE-ACAO-LISTA-F5/construtor_v3/r.rc
+ESPERANDO: a bateria de selos do comboio c12, na VM | pid=1980290 | arquivo=logs/ESCOPO-POR-BASE/c12/host2/r.rc
 AVISO: CLEAR devido desde 19:18
 PAREI: ! GESTAO-DE-CAMPO-PAGINA-UNICA-F2 | RESPONDIDA por CAMPO-VOLTA-DE-UMA-LINHA-2712-1922 (19:22 27/12, corte Ronald, opção (a)) | espera Ronald, só esta obra -- (19:20 27/12) a gaveta que dá e tira postos: na pista o código certo está verde (1.338 e 144 testes) e 7 de 7 defeitos foram pegos, mas a leitura da última volta achou 1 defeito, criado por ela, e o seu corte manda voltar a você. O caso: transferir um posto, abrir o Dia a dia do supervisor antes de a transferência terminar e escolher ontem; quando ela termina, a tela volta sozinha para o dia de antes. Nada se grava errado; escolher o dia de novo resolve. O conserto é 1 linha de produto (17 de 40 no total) e uns 15 de teste (94 de 160). Opções: (a) mais uma volta só para essa linha, com pista e leitura [recomendo]; (b) sobe assim, com o defeito na fila; (c) encerra, e a gaveta não sobe. Laudo: logs/GESTAO-DE-CAMPO-PAGINA-UNICA-F2/v4_verif/r.md
 RESPONDIDA por clear_auto (18:24): PAREI: ! CLEAR | espera Ronald
@@ -26350,3 +26350,12 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 23:04 colhido CENTRAL-DE-ACAO-LISTA-F5 r_l2/r.rc (23:03 rc=0) o link da Central para a Resolver, com volta: 1.055 testes verdes e 7 de 7 defeitos pegos em a1b70da80. Leitura do Codex (verif_l1) na fila, atrás da bateria de selos
 - 23:04 pedido 4 da CENTRAL-DE-ACAO-LISTA-F5 (ver a conversa, telefone e trilha de Responder) montado; abre sobre o commit do pedido 3
 - 23:05 contagem do perfil Supervisor de Posto armada atrás do pouso do c12 (ESCOPO-POR-BASE/sonda_pos_c12, só leitura, em produção); mais de 0 vai ao topo. PILHA-DA-BATIDA-RECALCULO-INLINE conferida: segue travada pela LISTA e pela GESTAO-DE-CAMPO-PAGINA-UNICA, como no corte dela
+- 23:10 colhido CENTRAL-DE-ACAO-LISTA-F5 construtor_v3/r.rc (23:04 rc=0) Cobrar todos na Resolver e uma cobrança por pessoa por dia, com a reserva gravada antes do envio. Commit dc077ca13 (refs/rescaldo/lista-f5-v3), 254 linhas de produto. Acertei na mão: a hora voltou no "já cobrado hoje às", a confirmação mostra o texto que a pessoa recebe nas duas cascas, as contagens zeradas saíram da frase e entrou um teste da releitura sob a trava (testes em 433, teto do pedido 420). Prova r_v3 (17 defeitos) atrás da r_v2
+- 23:10 colhido CHAMADOS-NAO-LIDO-FORA-DA-TELA r_p5/r.rc (23:05 rc=1) o conserto do dublê vale: 1.454 testes verdes; o vermelho é só o k14 da r_p4, já resolvido
+- 23:10 colhido CHAMADOS-NAO-LIDO-FORA-DA-TELA r_p6/r.rc (23:05 rc=0) as três provas somadas dão verde em 5a3405aec, 18 de 18 defeitos pegos. Segunda e última leitura (verif_p4) na fila do Codex, atrás da bateria
+- 23:10 PUXADA CENTRAL-DE-ACAO-LISTA-F5 pedido 4 (ver a conversa, telefone, trilha de Responder) -> vaga de construtor, na fila atrás da bateria, sobre dc077ca13
+- 23:10 da CENTRAL-DE-ACAO-LISTA-F5 fica para a leitura: falha do serviço de envio que não prova que o push deixou de sair reserva a pessoa até o dia seguinte, como o contrato manda; antes dava para tentar de novo no mesmo dia
+- 23:16 colhido CENTRAL-DE-ACAO-LISTA-F5 r_v2/r.rc (23:13 rc=1) o pedido 2 tem 5 quedas no código certo, todas de teste: 3 no dublê do lote, que não conhecia um nome novo; 1 na conta da supervisão, que perde a permissão quando a classe limpa o banco; 1 na gaveta, que proibia a resposta de outro chamado na tela. Esta última o seu corte responde: validar todas vale para a disputa aberta e mostra as respostas antes. O teste passa a cobrar que ela só apareça nessa caixa. Produto igual
+- 23:16 dos 17 defeitos do pedido 2, 14 caíram no teste certo; V2, V12 e V13b rodam de novo. V13b é pego por test_RED_lote_rele_ato_escrito_em_outra_instancia; V12 em diagnóstico (d_v12)
+- 23:16 r_v3 e construtor_v4 da CENTRAL-DE-ACAO-LISTA-F5 parados por mim antes de começar (rc=9): iam herdar as 5 quedas. Refaço os dois sobre o commit com os testes acertados
+- 23:16 superado CENTRAL-DE-ACAO-LISTA-F5 r_v3/r.rc (23:15 rc=9) e superado CENTRAL-DE-ACAO-LISTA-F5 construtor_v4/r.rc (23:15 rc=9)
