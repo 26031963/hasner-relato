@@ -27344,3 +27344,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 16:15 ESCOPO-POR-BASE construtor_uac4 armado, primeiro da fila de construtor (as duas vagas estão no miolo3 e no TXT, que já rodavam): a tela no desenho aprovado, itens (1) a (4) e (7), 290 linhas de produto e 330 de teste; Atividades vem no lote 2, por cima, com o resto do teto
 - 16:16 colhido PILHA-DA-BATIDA-RECALCULO-INLINE mede_f2v2/r.rc (16:16 rc=0): lavratura sem conta do mês, 1 pessoa (col969, 09/2026) e 0 da 10/2026 à 01/2027; aprovação pela tela, a última em 28/09/2026, 0 aprovados da 10 em diante. A pergunta foi ao topo
 - 16:16 CENTRAL-DE-ACAO-LISTA-F4: o Ronald rearmou o B3 às 16:13; o elo da Resolver volta a poder subir com a árvore 6e45049a
+- 16:17 colhido ESCOPO-POR-BASE construtor_miolo3/r.rc (16:17 rc=0): lote 3 do miolo em cópia, 239 linhas de produto de 330 e 478 de teste; a trava antiga do /admin/ que ele aponta é a que a cura a56fa876f já fecha. Revisão, commit e prova em seguida
+- 16:17 colhido ESCOPO-POR-BASE verif_ch8/r.rc (16:16 rc=0): RESUMO: achado / bloqueia 0 / fila 2 / commit a56fa876ff69b6c2e972c03c5bb3265b6783af4a / proximo: RED, mutante e suite / onde: app/core/tests/test_chave_contas.py:594
+- 16:17 ESCOPO-POR-BASE construtor_uac4 aberto às 16:17, na vaga que o miolo3 deixou
