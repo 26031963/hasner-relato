@@ -1,7 +1,260 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 21:00** · publicado em **27/12/2026 21:01** (UTC-3)
+> Ultima resposta processada: **27/12/2026 21:08** · publicado em **27/12/2026 21:10** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 21:08 · sessao 1d8f4c7a0440 · - · - · origem=Ronald (tmux)
+
+**A5–A6 — achado.** As portas atuais podem ser reutilizadas nos limites do aval, mas a cura imediata do frescor exige decisão sobre escopo. `app/docs/CORTES.md:2956,2962`.
+
+- Aprovação individual usa `fechamento_lido` e `classificar_export`, recusa turno aberto, ausência de âncora e ausência de leitura, dispensa conta vazia. `app/ponto/views.py:36,1498-1544`.
+- Reabertura exige status aprovado, limpa os três campos do carimbo e registra `reabrir_fech_colab`. O44 removeu expressamente a recusa de servidor por tranca. `app/ponto/views.py:1462-1485`, `app/ponto/services/fechamento.py:1694-1700`.
+- A tranca deve ser lida por pessoa/empresa com `periodo_trancado`, inclusive em Todas as empresas. A guarda deve ser lida por `empresas_com_competencia_guardada`, que já combina a guarda cadastrada e exportação vigente. `app/ponto/services/fechamento.py:1848-1855,1951-1962`. Registrar o novo papel visual no selo O44, sem afrouxar sua fiscalização. `app/chamados/tests/test_o44_tranca_nao_barra_o_toque.py:360-405,435-447,465-479`.
+- A porta exige `editar_folha`; quem possui somente `ver_folha` e `ver_saude_sistema` pode consultar a Folha e deve ficar sem os atos. `app/folha/views_gestao.py:26-29`, `app/ponto/views.py:1467,1492`, `app/colaboradores/mixins.py:315-326`.
+- A segunda aprovação concorrente deve preservar o comportamento atual, inclusive `ValueError` do serviço, verificado por teste específico. Duplo clique local deve gerar uma requisição. Duas reaberturas simultâneas podem registrar duas trilhas, pois inexiste guarda atômica entre leitura e escrita. `app/ponto/tests/test_recalculo_apaga_aprovacao.py:253-269`, `app/folha/tests/test_porta_folha.py:58-72`, `app/ponto/views.py:1469-1485`.
+- A menor alteração de retorno utiliza POST normal, mensagem e redirecionamento pelo `destino_volta`, com envelope da nova tela, sanitização e preservação de empresa, mês, filtros, ordenação e pessoa. Hoje o `redirect_url` explícito impede o envelope de prevalecer. `app/core/respostas.py:80-87,185-192`, `app/folha/views.py:136-165`. Preservar a resposta HX legada de 204. `app/ponto/tests/test_porta_de_um_colab_le_o_juiz.py:99`.
+- Aprovar pode acender o aviso por alterar `atualizado_em`. Reabrir isoladamente salva apenas status, aprovador e data, sem alterar esse carimbo. `app/ponto/services/fechamento.py:1658-1686,1694-1700`, `app/ponto/models.py:484`, `app/folha/retrato_folha.py:1620-1662`.
+- O escritor único é `lavrar_retrato_folha --apply`, na corrente da manhã. Executar dentro do request conflita com desempenho e com a regra da casa sobre trabalhos longos. `app/folha/models.py:326`, `app/folha/management/commands/lavrar_retrato_folha.py:8-25,39-79`, `app/config/crons.py:1797`, `.claude/skills/infra-operacional/SKILL.md:16`. O registro de `RETRATO-POR-EVENTO` exige outbox, consumidor com debounce e mudança do juiz de frescor, fora deste corte. `app/docs/BACKLOG.md:2842`. A cura eventual pela rodada existente é possível. A autorização para aceitar esse prazo ou antecipar um disparo pós-ato do lavrador deve voltar ao Ronald. `app/docs/BACKLOG.md:1715,2842`, `app/docs/CORTES.md:2956`.
+
+A matriz de transições e suas condições, os RED, mutantes e candidatas de lei foram enviados ao agente principal com as referências da árvore. Nenhum arquivo foi escrito. Resultado de execução, concorrência real e tempo efetivo em produção [nao verificado].
+
+## 27/12 21:07 · sessao 68a9aabd9d93 · - · - · origem=Ronald (tmux)
+
+### A7–A9 — integração
+
+**Atalhos e as 14 leituras** estão mapeados nas mensagens enviadas, inclusive o menu que conserva o recorte mediante `gestao-form` (`app/templates/base.html:346-356`), os cinco destinos em Mais (`app/folha/views_gestao.py:126-139`) e a recuperação das leituras ausentes conforme x5.
+
+Para ordenar a visão em colunas, formar a ordem global antes da paginação. O JavaScript anterior ordena as linhas visíveis e poderia deslocar o detalhe da pessoa. O paginador da Gestão já oferece a infraestrutura para utilizar a ordem global. `app/static/js/hasner-table.js:192-219`, `app/folha/views_gestao.py:83-120`.
+
+**Contrato crítico:** o teste A2 R9 impede a classificação inclusive ao abrir a pessoa e exige consulta mensal com quatro campos. A correção x4(1) autoriza ampliar precisamente esse clique. Preservar as provas de abertura e substituir as asserções do detalhe pelo contrato de leitura individual, fonte gravada, igualdade com as colunas e ausência de escrita. `app/folha/tests/test_gestao_folha.py:1002-1072`.
+
+**Choques:** TXT pode tocar `folha/urls.py`, enquanto ESCOPO altera a autoridade por trás de `tem_acao`. F4 e Haiku possuem limites explícitos que excluem mudanças em `ponto/` e `folha/`. Revalidar sobre a base após os pousos definidos pelo corte. `app/docs/BACKLOG.md:1558,2950,3062,3089`, `app/docs/CORTES.md:2858,2872-2873,2904,2961`. Diffs das obras vivas [nao verificado].
+
+**Selos adicionais:** `app/core/tests/test_contract_mypy.py:19-26`, `app/core/tests/test_contract_esmeril.py:22-29` (Ruff e Vulture), `app/core/tests/test_contract_import_local_resolve.py:27-75`, `app/core/tests/test_contract_template_bem_formado.py:162-186,221`.
+
+Nenhum arquivo criado, alterado ou apagado.
+
+## 27/12 21:07 · sessao 2de5da7ca0d5 · - · - · origem=Ronald (tmux)
+
+- Fonte comum das colunas: `montar_resumos`, em `app/ponto/services/fechamento_lista.py:52-143`. Autoridades preservadas para prontidão e elegibilidade: `app/folha/export.py:881-1153,1203-1285`.
+- Divergência que exige resolução: `exportado` sem turno recebe etiqueta **Pendente** na anterior, enquanto o corte exige `aberto` sem turno. O filtro antigo por prontidão usa precisamente essa segunda condição. `app/ponto/models.py:403-415`, `app/templates/ponto/_fech_linha.html:59-75`, `app/templates/ponto/fechamento.html:118-134,298-312`.
+- Aprovados e Turno aberto podem se sobrepor. Sem escala e Sem cálculo também. O quadro representa filtros independentes. `app/ponto/views.py:1185-1206,1238-1239`.
+- Universo da competência e universo do retrato divergem pela existência de fechamento, pela data da fotografia e pelo cadastro. Todas as empresas também diverge pelo filtro de empresas visíveis. `app/ponto/services/fechamento.py:511-571`, `app/folha/retrato_folha.py:1394-1487`, `app/folha/views_retrato.py:154-173`, `app/colaboradores/queries.py:78-86`.
+- A paginação anterior constrói todos os resumos a cada lote, inicialmente 30 e depois 100. O percentual e o juiz do TXT só rodam com empresa escolhida. `app/ponto/views.py:1085,1104-1118,1183`, `app/ponto/services/fechamento_lista.py:9-17,87-101`.
+- Selos a preservar e complementar: abertura sem cálculo, SQL independente da população, projeção limitada à página e custos por estado. `app/folha/tests/test_gestao_folha.py:361-376,760-778,1002-1076`. A medição efetiva antes/depois permanece [nao verificado].
+
+Os detalhes quantitativos, decisões e mutantes foram encaminhados ao agente principal. Nenhum arquivo escrito.
+
+## 27/12 21:03 · sessao 823178893aeb · ESCOPO-POR-BASE · leitura · origem=Code
+
+RESUMO: achado | proximo: construir o MIOLO apos a CHAVE e o fechamento dos cruzamentos, com RED do caso JSP06 antes do primeiro commit | onde: app/docs/CORTES.md:2872
+
+# ESCOPO-POR-BASE — contrato do MIOLO e da TELA
+
+**BASE declarada:** `952cabf7ba879fdb5eb5a93b071195bc1ad6bd6e`. A cópia contém a árvore de produto, mas não contém os metadados Git necessários para conferir HEAD e limpeza. [nao verificado]
+
+**Veredito:** o Miolo e a Tela têm autorização para construção. A virada continua subordinada à entrega de dezembro de 2026 nas três empresas e ao sim do Ronald. A tabela individual das 27 contas ainda precisa ser levantada. `app/docs/CORTES.md:2872-2883`
+
+**Medida de origem:** 27 contas da equipe, 26 com `gerir_usuarios`, 16 com os mesmos 32 direitos e 27 vendo os 560 colaboradores. São os números fornecidos no corte, sem verificação independente em produção. `app/docs/CORTES.md:2866-2869`
+
+**Hierarquia aplicada:** x₁ consta na própria árvore. As quatro correções de x₂ e as doze observações de x₃ estão incorporadas abaixo. O contrato x₄ conserva as 42 recusas do Campo. O desenho x₅ é referência visual, subordinado ao texto do corte. `app/docs/CORTES.md:2870-2878`, `CLAUDE.md:214-215,236-242`
+
+---
+
+# PARTE A — CENSO
+
+## A1. Quem usa hoje
+
+### A1.1. `gerir_usuarios`
+
+Foram encontradas **19 perguntas literais**, que se desdobram em **37 sítios funcionais** quando se expandem os dois auxiliares utilizados pelas views. A contagem considera sítios de produto e exclui testes, comentários e cadastro do catálogo. `app/core/views_usuarios.py:17`, `app/core/views_config.py:18`, `app/colaboradores/views.py:1714-1836`
+
+| Sítios atuais | Quantidade | Destino |
+|---|---:|---|
+| `app/colaboradores/views.py:1745,1768,1788,1807,1836` | 5 | DP — Cadastro e admissão, credenciais do app e onboarding |
+| `app/colaboradores/views.py:1714` | 1 | DP — Cadastro e admissão, leitura das contas pessoais |
+| `app/colaboradores/views.py:1728` | 1 | DP — Cadastro, alteração de perfil sujeita à CHAVE |
+| `app/colaboradores/views.py:721,3003` | 2 | GER — Gestão de campo |
+| `app/core/views_painel_campo.py:86,153,168` | 3 | GER — Gestão de campo, leitura e histórico |
+| `app/core/views_supervisao_campo.py:138,150,255` | 3 | GER — Gestão de campo, busca, leitura e gravação |
+| `app/core/views_config.py:25,47,163,191` | 4 | DP — Folha e convenção, feriados |
+| `app/core/views_config.py:216,267,379,396` | 4 | DP — Folha e convenção, sindicatos e convenções |
+| `app/core/views_config.py:476,485`, `app/core/services/carga_semanal.py:27` | 3 | DP — Folha e convenção, carga semanal |
+| `app/core/views_config.py:566` | 1 | TI — Sistema, parâmetros |
+| `app/core/views_config.py:39` | 1 | Hub Configurações |
+| `app/core/views_usuarios.py:96,151,194,220,242,312,327,360` | 8 | GER — Contas da equipe |
+| `app/core/views_quadro.py:14` | 1 | GER — Contas da equipe, quadro antigo |
+| **Total** | **37** | |
+
+**Decisão:** Cadastro recebe a listagem dos logins pessoais. Contas da equipe fica com as contas de gestão. A distinção já existe na relação `Colaborador.usuario` e na seleção de contas staff da tela antiga. `app/colaboradores/models.py:351-353`, `app/core/views_usuarios.py:98`, `app/colaboradores/views.py:1714-1739`
+
+### A1.2. Grupos soltos
+
+| Família | Sítios | Tratamento obrigatório na virada |
+|---|---|---|
+| Sete guardas ou flags de gestor | `app/chamados/views.py:45,52,798,1038`, `app/chamados/views_disputa_admin.py:39`, `app/chamados/services/fio.py:836`, `app/chamados/services/acoes_disputa.py:275` | Perguntar aos juízes existentes pela ação e pelo contexto do chamado |
+| Duas formas de identificação de conta administrativa | `app/api/login_helpers.py:94,98` | Preservar a distinção entre conta de equipe e login pessoal. Campo continua impedido de entrar como administrador no celular |
+| Dois leitores de destinatários | `app/chamados/push_utils.py:82,107` | Destinatários passam a acompanhar o módulo e o dono do chamado |
+| Quatro linhas de diagnóstico | `app/core/management/commands/health_crawl.py:95-97`, `app/colaboradores/management/commands/diagnostico_login.py:53` | Atualizar o diagnóstico para mostrar a origem efetiva |
+| Escritor de grupos | `app/core/management/commands/setup_grupos.py:15-17` | Impedir que o comando amplie poderes do Campo |
+
+São **15 linhas leitoras** nessas famílias, além do escritor. Há sobreposição com os leitores de `is_staff`. `app/chamados/views.py:42-52`, `app/api/login_helpers.py:88-99`
+
+Outros leitores da associação antiga de grupos a setores:
+
+| Leitor | Destino |
+|---|---|
+| `app/colaboradores/mixins.py:101-142,209,246` | Competências, postos e colaboradores pelos setores fixos na virada |
+| `app/core/views_usuarios.py:101,154,228` | Ficha legada explicitamente identificada como configuração antiga |
+| `app/pautas/services.py:48,53,90,269,504`, `app/pautas/context_processors.py:29` | Departamentos pela autoridade contextual vigente |
+| `app/core/management/commands/alarme_arvore.py:48`, `app/core/management/commands/alarme_esteira.py:52` | Destinatários compatíveis com o novo setor |
+| `app/ponto/services/cobertura.py:341`, `app/ponto/services/afastado_avisa.py:72` | Destinatários pela origem vigente, preservada a regra do fato operacional |
+
+### A1.3. `is_staff`
+
+**55 linhas leitoras**, das quais 34 participam de guardas, superfícies ou identificação utilizada na autorização e 21 de cadastro, identidade, autoria ou diagnóstico. Há também seis linhas de escrita/serialização de estado e duas referências no scanner da casa. `app/colaboradores/mixins.py:170`, `app/core/portas_da_tela.py:90,92,182`
+
+| Família | Sítios |
+|---|---|
+| Chamados | `app/chamados/views.py:43,50,798,1038`, `app/chamados/views_disputa_admin.py:39`, `app/chamados/services/fio.py:836`, `app/chamados/services/acoes_disputa.py:275` |
+| Pautas | `app/pautas/context_processors.py:18`, `app/pautas/views.py:17` |
+| Busca e arquivos | `app/core/views.py:100`, `app/core/media_protegida.py:16` |
+| Menu, cascas e navegação | `app/templates/base.html:16,126,206,287`, `app/templates/base_app.html:16`, `app/core/context_processors.py:42`, `app/core/templatetags/url_perfil.py:15,22` |
+| Templates individuais | `app/templates/chamados/form_abertura.html:7`, `app/templates/colaboradores/conta_bancaria.html:16`, `app/templates/colaboradores/partials/botao_painel_situacional.html:2`, `app/templates/core/dashboard2.html:76`, `app/templates/ferias/lista.html:8` |
+| Relatórios | `app/relatorios/views_pend.py:76,89`, `app/relatorios/views.py:1577,1666` |
+| Escala e revisão | `app/escala/views.py:843`, `app/ponto/services/par_relampago_na_lista.py:413` |
+| Exportada | `app/ponto/portas/regen_exportada.py:98` |
+| Perfil e identificação | `app/colaboradores/mixins.py:170`, `app/api/login_helpers.py:95,97` |
+
+Os 21 leitores de identidade, autoria e diagnóstico são:
+
+| Arquivo | Linhas |
+|---|---|
+| `app/core/signals.py` | 49 |
+| `app/core/portas_da_tela.py` | 182 |
+| `app/core/views_usuarios.py` | 77,98,142,153,198,228,230,331 |
+| `app/chamados/services/verbos.py` | 266,275 |
+| `app/core/credenciais.py` | 137,145 |
+| `app/core/management/commands/setup_grupos.py` | 15 |
+| `app/core/management/commands/garantir_user_sistema.py` | 36 |
+| `app/chamados/management/commands/bug_par_103.py` | 135 |
+| `app/chamados/management/commands/materializar_passivo_validado.py` | 196 |
+| `app/chamados/management/commands/estoque_l130_instante_sem_texto.py` | 122 |
+| `app/colaboradores/management/commands/diagnostico_login.py` | 53 |
+| `app/ponto/management/commands/processar_alertas_avancados.py` | 249 |
+
+As escritas observadas estão em `app/core/credenciais.py:139,140,144`, `app/core/views_usuarios.py:295` e `app/core/management/commands/garantir_user_sistema.py:20,37`.
+
+**Decisão:** conservar `is_staff` como identificação técnica da conta de gestão. Nas 34 linhas de guarda ou superfície, conferir antes da virada se a marca está concedendo poder operacional. Cada poder passa pela pergunta pertinente já existente. As regras de identidade da sessão e de autoria conservam sua finalidade. `app/api/login_helpers.py:88-99`, `app/core/signals.py:47-73`, `app/colaboradores/mixins.py:315-325`
+
+### A1.4. Perfil
+
+| Juiz ou fonte | Leitores |
+|---|---|
+| `get_perfil` — 10 chamadas | `app/colaboradores/mixins.py:202,240`, `app/core/views.py:173,352`, `app/colaboradores/views.py:492`, `app/chamados/models.py:146`, `app/chamados/services/trilha_reabertura.py:40`, `app/escala/regua_defesa.py:311`, `app/core/views_ia.py:984`, `app/colaboradores/services/troca_pelo_chat.py:72` |
+| `tem_perfil` — 3 chamadas | `app/chamados/utils.py:49,65`, `app/escala/views.py:422` |
+| `competencias_do_user` — 2 chamadas | `app/colaboradores/mixins.py:186`, `app/chamados/utils.py:59` |
+| Competências em lote e resolução de perfil | `app/colaboradores/mixins.py:136,146-147`, `app/core/views_supervisao_campo.py:53,64` |
+| Perfil cadastral direto | `app/api/views.py:237,352`, `app/api/views_core.py:221,338`, `app/colaboradores/mixins.py:167-168`, `app/templates/base.html:207-208`, `app/templates/core/config/hub.html:16`, `app/templates/colaboradores/gestao_usuarios.html:38`, `app/ponto/utils.py:230`, `app/colaboradores/models.py:651` |
+| Escritor de perfil | `app/core/credenciais.py:126-146` |
+| Identidade administrativa | `app/api/login_helpers.py:153,170`, `app/core/middleware.py:284`, `app/core/atos_de_gestao.py:595`, `app/colaboradores/services/estrutura.py:331` |
+
+A virada deve separar o perfil funcional da conta de equipe do perfil cadastral da pessoa. O login pessoal continua ligado ao colaborador. O setor da conta passa a ser a fonte de seu papel administrativo. `app/colaboradores/models.py:351-353`, `app/colaboradores/mixins.py:145-174`, `app/docs/CORTES.md:2872-2873`
+
+### A1.5. Permissão lida diretamente
+
+| Leitor direto | Mudança exigida |
+|---|---|
+| `app/templates/escala/tipos_lista.html:53` | Manter botão de edição pela resposta de `tem_acao` |
+| `app/templates/ponto/partials/_troca_de_plantao_botao.html:3` | Preservar a conjunção de Fazer Escala e Fazer Faltas, consumindo as respostas do juiz |
+| `app/core/views_usuarios.py:157,159,160,166` | Ficha efetiva do usuário pelo juiz na virada |
+| `app/core/views_usuarios.py:223,226` | Ficha do setor antigo identificada como leitura da configuração legada |
+| `app/core/views_quadro.py:17,40-47,59-67` | Quadro antigo continua sendo configuração legada, sujeito à CHAVE |
+| `app/templates/core/config/usuarios_ad.html:345,361,363` | Consumidor da API do quadro |
+| `app/templates/core/config/_ficha_usuario.html:33-79`, `app/templates/core/config/_ficha_setor.html:1` | Apresentação das permissões e origens antigas |
+| `app/config/urls.py:24`, `app/config/urls_ci.py:6`, `app/config/urls_public.py:7` | Django Admin, inclusive acessos diretos |
+| `app/core/admin.py:59-76`, `app/folha/admin.py:27,34-43` | Conferir permissões nativas delegadas pelo Admin |
+
+Os **dois templates de autorização**, as **duas fichas administrativas** e a **API do quadro** constituem caminhos explícitos fora da consulta uniforme a `tem_acao`. Na tela antiga, o agrupamento manual contém 31 dos 33 direitos. `autorizar_he` e `gestao_campo` estão fora daquele agrupamento. `app/core/views_usuarios.py:127-136`, `app/core/views_quadro.py:17`
+
+### A1.6. Menu e telas que precisam estar coerentes antes de virar
+
+| Superfície | Sítios a conferir |
+|---|---|
+| Painel, fechamento e vínculos | `app/templates/base.html:129-174` |
+| Chamados e relatórios | `app/templates/base.html:178-202` |
+| Inteligência e auditoria | `app/templates/base.html:205-218` |
+| Cadastro, postos, empresas e praças | `app/templates/base.html:230-235` |
+| Justificativas, ausências, turnos, offline, férias, benefícios, comunicados, holerites, folha e configurações | `app/templates/base.html:249-261` |
+| Pautas | `app/templates/base.html:287-299` |
+| Hub e seus cartões | `app/templates/core/config/hub.html:13-68` |
+| Senha e onboarding | `app/templates/colaboradores/editar.html:231,237,253,260`, `app/templates/colaboradores/gestao_usuarios.html:33,60` |
+| Supervisor do posto | `app/templates/colaboradores/painel_posto.html:10-12` |
+| Supervisores | `app/templates/core/partials/_supervisores_quadros.html:21-24,38` |
+| IA | `app/core/context_processors_ia.py:30-31`, `app/core/views_ia.py:885-886`, `app/templates/base.html:300,418`, `app/templates/core/_copiloto.html:47,70,120` |
+
+**Portão da virada:** os 37 sítios de `gerir_usuarios`, os leitores de grupo, os leitores de perfil, as 34 linhas de guarda/superfície e os leitores diretos acima devem estar reconciliados com os juízes existentes. As contagens têm interseções e não podem ser somadas como se fossem portas distintas. `app/docs/CORTES.md:2872-2874`, `app/docs/LEIS-UI.md:23-25`
+
+### A1.7. As 42 portas do contrato Campo
+
+O fechamento contratual de x₄ permanece integral, mesmo para conta com grupo legado, staff ou marca administrativa incompatível. `app/docs/CORTES.md:2398-2406,2870,2877`
+
+| Família | Portas que continuam recusadas ao Campo |
+|---|---|
+| Core, Escala e Admin — 7 | Busca, media, contador Chamados, corroborar régua, realocar régua, aplicar proposta, Django Admin. `app/core/views.py:92-106`, `app/core/media_protegida.py:6-44`, `app/core/context_processors.py:42-150`, `app/escala/views.py:675-744`, `app/config/urls.py:24` |
+| Chamados — 20 | Detalhe GLPI, followup, lista parcial, painel local, detalhe local, fio, Central, placar, modal, atribuir, reabrir disputa, lente, disputas da pessoa, encerrar disputa e seis portas de regularização. `app/chamados/views.py:248,301,338,370,382,750,812,873,971,1113,1489,1599`, `app/chamados/views_disputa_admin.py:55,63`, `app/chamados/views_regularizacao.py:26,42,64,78,141,158` |
+| Relatórios — 4 | Furos, ranking, pendências de cadastro, pendências de espelho. `app/relatorios/views.py:1575,1662`, `app/relatorios/views_pend.py:75,88` |
+| Ponto — 1 | Espelho por colaborador escolhido. `app/ponto/views.py:100-164` |
+| Pautas — 7 | Aba, escrever, lida, feita, responder, cancelar, contexto do dia. `app/pautas/views.py:29,72,93,101,109,120,129` |
+| Sessão e APIs — 3 | SSE, token/entrada WebView, troca de senha que emite JWT. `app/sse_server.py:31-95`, `app/api/views.py:2863-2932,2994-3023`, `app/core/views.py:1241-1278` |
+| **Total — 42** | **42 recusas, zero aberturas automáticas.** `app/docs/CORTES.md:2398-2406` |
+
+A abertura positiva futura é a leitura de Escala recortada pelos postos, dentro do contrato x₄ e da fatia 1. A lista global de modelos e as portas de escrita de escala continuam fechadas ao Campo. `app/escala/views_plano_folgas.py:25-76`, `app/escala/views.py:419-468`, `app/docs/CORTES.md:2841,2877`
+
+---
+
+## A2. Os 33 direitos
+
+As migrations registram 33 direitos distribuídos em sete inclusões de catálogo. `app/colaboradores/migrations/0034_catalogo_acoes_rbac.py:8-16`, `0035_catalogo_acoes_rbac_2.py:6-12`, `0036_acao_ver_relatorios.py:9`, `0037_acoes_folha_ferias_comunicados.py:6-10`, `0038_acoes_classe2_residuais.py:6-14`, `0055_acao_autorizar_he.py:21`, `0058_acao_gestao_campo.py:9`
+
+O censo encontrou **288 pares direito–linha, em 279 linhas explícitas distintas**, além dos indiretos indicados abaixo. A contagem exclui testes, documentação e definição do catálogo. `app/colaboradores/mixins.py:315-349`
+
+Na tabela seguinte, os caminhos são relativos a `app/`.
+
+| Nº | Módulo | Nível | Direito | Sítios explícitos de produto |
+|---:|---|---|---|---|
+| 1 | Cadastro | Vê | `ver_cadastro` | `core/views_painel_campo.py:121`, `colaboradores/views.py:318,571,590,663,711,742,763,1105,1146,1242,1915,2415`, `colaboradores/views_fase.py:39,140`, `folha/views_gestao.py:175` |
+| 2 | Cadastro | Faz | `editar_cadastro` | `core/views.py:904`, `colaboradores/views.py:35,167,598,671,1335,1477,1671,1692,1874,1881,2445` |
+| 3 | Cadastro | Faz | `toggle_acesso` | `colaboradores/views.py:1854` |
+| 4 | Faltas | Vê | `ver_ausencias` | `chamados/views.py:1645`, `chamados/services/resolver_caso.py:224`, `relatorios/views.py:353`, `ponto/views.py:2076,2133,3059` |
+| 5 | Faltas | Faz | `editar_ausencias` | `core/views_ia.py:1013`, `ponto/portas/carta_permuta.py:25,56`, `ponto/views.py:2080,2159,2370,2425,2465,2503,2758,2862,2943,2980`, `ponto/views_tipos_ausencia.py:20`, `ponto/views_motivos_retratacao.py:28`, `templates/ponto/partials/_troca_de_plantao_botao.html:3` |
+| 6 | Férias | Vê | `ver_ferias` | `ferias/views.py:25,116,762,784,858` |
+| 7 | Férias | Faz | `editar_ferias` | `ferias/views.py:134,290,350,388,436,500,580,644,711,796,885,916,940,1026` |
+| 8 | Benefícios | Vê | `ver_beneficios` | `colaboradores/views.py:1930,2160,2192,2317,2340,2457` |
+| 9 | Benefícios | Faz | `editar_beneficios` | `colaboradores/views.py:2038,2089,2146,2351` |
+| 10 | Folha | Vê | `ver_folha` | `chamados/views.py:856`, `chamados/services/tarefa_do_dia.py:1183`, `relatorios/views.py:42,352`, `ponto/views.py:798,927,997,1081,1123`, `holerite/views.py:52,349,422,856,923,961,969,1076,1111,1245,1349`, `colaboradores/views.py:1105`, `folha/views_retrato.py:302,402,548`, `folha/views.py:397,411,577,592,651,667,694,838,963,985,1015`, `folha/views_gestao.py:28`, `folha/views_rescisao.py:27,35,43,51,61,88,106` |
+| 11 | Folha | Faz | `editar_folha` | `ponto/views.py:1256,1287,1420,1467,1492`, `holerite/views.py:611,727,736,1147,1560,1635,1680,1751,1789`, `folha/views.py:38,122,132,172,599,620,634`, `folha/views_gestao.py:132` |
+| 12 | Ponto | Vê | `ver_inconsistencias` | `colaboradores/views.py:3127,3330` |
+| 13 | Ponto | Vê | `ver_justificativas` | `ponto/views.py:1659,1696` |
+| 14 | Ponto | Faz | `regularizar_batida` | `ponto/views.py:3496,3513,3525,3563,3584`, `chamados/views_cobrar.py:348`, `colaboradores/views.py:3264` |
+| 15 | Ponto | Faz | `avaliar_justificativas` | `ponto/views.py:1765,1882,1923,1935`, `colaboradores/views.py:2248` |
+| 16 | Ponto | Faz | `materializar_saida` | `ponto/views.py:3347`, `colaboradores/views.py:2249` |
+| 17 | Escala | Vê | `ver_escalas` | `escala/views.py:334,435,497,544,596`, `escala/views_plano_folgas.py:28` |
+| 18 | Escala | Vê | `ver_agenda` | `colaboradores/views.py:2499` |
+| 19 | Escala | Faz | `editar_escalas` | `core/views_ia.py:1042`, `chamados/services/resolver_caso.py:290`, `escala/views.py:453,468,568,628,688`, `escala/views_wizard.py:81,121,168,243`, `ponto/portas/celula.py:893,1299,1432`, `escala/views_plano_folgas.py:32`, `ponto/views.py:3711`, `colaboradores/views.py:242,386,494,2237`, `templates/escala/tipos_lista.html:53`, `templates/ponto/partials/_troca_de_plantao_botao.html:3` |
+| 20 | Escala | Faz | `editar_agenda` | `colaboradores/views.py:2575,2623,2653` |
+| 21 | Escala | Faz | `editar_cobertura` | `ponto/views.py:3271,3300` |
+| 22 | Postos | Vê | `ver_postos` | `core/views_painel_campo.py:121`, `colaboradores/views.py:709,740,763,872` |
+| 23 | Postos | Faz | `editar_postos` | `colaboradores/views.py:401,722,788,841,905,1068,1616` |
+| 24 | HE | Faz | `autorizar_he` | `chamados/views.py:856`, `chamados/services/tarefa_do_dia.py:1183`, `chamados/views_resolver.py:338`, `chamados/services/resolver_he.py:144`, `relatorios/views.py:42`, `ponto/portas/he.py:197`, `ponto/views.py:177,555,683,735,927,988` |
+| 25 | Reabrir período | Faz | `reabrir_periodo` | `ponto/views.py:1552` |
+| 26 | Contas da equipe | Faz | `gerir_usuarios` | Os 19 sítios literais e 37 funcionais de A1.1 |
+| 27 | Sistema | Vê | `ver_saude_sistema` | `core/views_config.py:596`, `core/views.py:694`, `chamados/views_resolver.py:42`, `folha/views_gestao.py:28` |
+| 28 | Minha equipe | Leitura da página | `gestao_campo` | `core/views_gestao_campo.py:10`, `api/painel_do_app.py:58` |
+| 29 | Transversal | Vê ou Faz | `gerir_chamados` | `chamados/views_arquivar.py:29,59,110,171`, `chamados/views.py:86,165,1069,1419,1526`, `core/views_ia.py:182`, `chamados/services/fio.py:840`, `chamados/services/trilha_reabertura.py:38`, `chamados/services/resolver_caso.py:361`, `chamados/views_cobrar.py:25,72,163,282,315,373` |
+| 30 | Transversal | Vê ou Faz | `gerir_comunicados` | `comunica
+
+[truncado em 20000 de 89535 caracteres]
 
 ## 27/12 21:00 · sessao 290954fbde39 · ESMERIL-DA-FABRICA · leitura · origem=Code
 
@@ -1187,571 +1440,4 @@ Nenhum teste de navegador identificado que mate esse mutante. Os casos de falha 
 
 LEI-AKITA: juizes novos=0 | padrao=Single Source of Truth. `app/colaboradores/mixins.py:322`, `app/ponto/services/troca_de_plantao.py:32`.
 
-## 27/12 20:50 · sessao 4791d7b3c55a · CENTRAL-DE-ACAO-LISTA-F5 · leitura · origem=Code
-
-RESUMO: achado | acoes 64 | sem citacao 10 | proximo: Ronald decidir o destino das 10 linhas sem citacao e construir sobre a F4 | onde: app/docs/CORTES.md:2931
-**Critério da comparação**
-- Contagem por ação distinta oferecida em cada tela, incluindo links para fluxos de gravação, alterações de estado e efeitos de gravação ao abrir uma gaveta. A gaveta `modal_fio.html` pertence à Central, que a abre em `app/templates/chamados/painel_gestao.html:563`.
-- A conta inclui os links para outras telas de trabalho uma vez por entrada. Os atos internos dessas outras telas estão identificados nas respectivas linhas.
-- Nas tabelas, os caminhos começam em `app/`. As referências x_1, x_2 e x_3 correspondem aos anexos fornecidos e aos cortes registrados em `app/docs/CORTES.md:2927`, `:2059` e `:2079`, respectivamente.
-- **Gestor** significa staff ou integrante dos grupos gestores, conforme `chamados/views.py:31,42`. **Área** significa a autorização contextual do departamento responsável, incluindo gestor geral e a compatibilidade legada prevista em `chamados/utils.py:37-80`.
-- A Resolver exige também `ver_saude_sistema`, conforme `chamados/views_resolver.py:40`.
-**1. TABELA 1 — Ações que gravam, enviam ou levam a um ato**
-| Ação | Tela e arquivo:linha | Rota, view e escritor | Permissão da porta | Resolver hoje | Destino |
-|---|---|---|---|---|---|
-| C01. Validar em lote as N coerentes / Validar estas | Central, `templates/chamados/painel_gestao.html:17`, `partials/_lote_preview.html:21,27` | `chamados/urls.py:45-47`, `views_cobrar.py:410` → `services/validacao.py:1206` | Login, gerir_chamados e supervisão, `views_cobrar.py:370` | FALTA | x_1(2), x_2(2) |
-| C02. Cobrar TODOS | Central, `templates/chamados/painel_gestao.html:60-85,102` | `chamados/urls.py:41`, `views_cobrar.py:69` → push e nota `:137-149` | Login, gerir_chamados e área de cada chamado, `:72,100` | FALTA | x_1(3,6) |
-| C03. Validar respostas pendentes deste chamado | Central, `templates/chamados/partials/_lista_chamados.html:82-83,152` | `chamados/urls.py:43`, `views_cobrar.py:159` → `acao_validar_pergunta`, `:239` | Login, gerir_chamados e área, `:164-175` | Parcial. Confirma uma pergunta, `services/resolver_caso.py:114-119` | **SEM CITACAO** para validar todas as respostas do chamado num clique |
-| C04. Enviar push de cobrança | Central, `templates/chamados/partials/_lista_chamados.html:85`, `_js_cobranca.html:51` | `chamados/urls.py:35`, `views_cobrar.py:24` → push e nota `:50-65` | Login, gerir_chamados e área, `:25-33` | `services/resolver_caso.py:361-366` | x_1(3,6) |
-| C05. Resgatar | Central, `templates/chamados/partials/_lista_chamados.html:86,127` | `chamados/urls.py:37`, `views_arquivar.py:57-102` → reabrir, levantar arquivo e nota | Login, gerir_chamados e área, `:59-66` | FALTA | FICA NA CENTRAL, x_1 EMENDA |
-| C06. Nova solicitação | Central, `templates/chamados/painel_gestao.html:17` | `chamados/urls.py:12`, `views.py:151-223` → abertura local ou para colaborador, `:76-145,198` | Login, gerir_chamados para terceiro, `views.py:88` | FALTA | FICA NA CENTRAL, x_1 QUEM, x_2(5) |
-| C07. Comunicados | Central, `templates/chamados/painel_gestao.html:104-105` | `comunicados/urls.py:8-13`, `views.py:105,139-207` → criar, encerrar, grupos e sininho | `_staff`, `comunicados/views.py:88` | FALTA | FICA NA CENTRAL, x_1 QUEM, x_2(5) |
-| C08. HE / Gestão de HE | Central, `templates/chamados/painel_gestao.html:116-125`, `partials/_he_da_central.html:19` | `ponto/urls.py:18,20,22,25-26` → `ponto/portas/he.py:178,254`, autorização de período em `ponto/views.py:736` | Ver folha para consultar e autorizar_he para decidir, `chamados/views.py:846-858`, `ponto/views.py:508,556` | `chamados/views_resolver.py:428`, `services/resolver_he.py:91` | x_2(1,4), x_3(3). Autorizar período continua na Gestão de HE |
-| C09. Abrir fio, marcando mensagens lidas | Central, `templates/chamados/partials/_lista_chamados.html:43`, `_lista_resumo.html:54,61`, `painel_gestao.html:563` | `chamados/urls.py:49`, `views.py:971-982` → `nota.marcar_lidas`, `services/nota.py:126` | Gestor, `views.py:975` | Conversa existe em `services/resolver_caso.py:345-355`. FALTA o carimbo de leitura pelo DP | **SEM CITACAO** para esse carimbo específico |
-| C10. Escolher praça no Painel Situacional | Central, `templates/colaboradores/partials/botao_painel_situacional.html:3,30` | `colaboradores/urls.py:81`, `views.py:2865,2879-2883` → `PreferenciaUI.set_pref`, `models.py:212-217` | `ver_painel_situacional`, `views.py:2871` | FALTA a persistência dessa preferência | **SEM CITACAO** |
-| C11. Painel Situacional, entrada para diagnóstico e regularização | Central, `templates/chamados/painel_gestao.html:17`, `templates/colaboradores/partials/_drawer_diagnostico.html:20-25` | `colaboradores/urls.py:81,86-87`, `views.py:2865,3242,3255` → `criar_regularizacao_externa`, `chamados/services/regularizacao_ext.py:234` | Ver painel, abrir calendário, pessoa visível e regularizar_batida nas respectivas portas | Espelho compartilhado em `chamados/views_resolver.py:353`. FALTA esse fluxo situacional | **SEM CITACAO**. x_1(5) nomeia outra entrada, `regularizacao_painel` |
-| M01. Aplicar escala | Gaveta Central, `templates/chamados/partials/modal_fio.html:50-56` | `chamados/urls.py:49`, `views.py:1049` → `services/fio.py:881` → `proposta_no_fio.py:124` | Gestor e editar_escalas | `services/resolver_caso.py:292` | x_2(3), x_3(6) |
-| M02. Recusar proposta de escala | Gaveta Central, `modal_fio.html:57-66` | Mesma rota → `services/proposta_no_fio.py:158` | Gestor e editar_escalas | `services/resolver_caso.py:293` | x_2(3), x_3(6) |
-| M03. Confirmar a troca | Gaveta Central, `modal_fio.html:94`, `templates/ponto/partials/_troca_de_plantao_conferencia.html:8` | `ponto/urls.py:62`, `views_troca_de_plantao.py:92` → `services/troca_de_plantao.py:107` | Editar escalas, editar ausências e pessoas visíveis, `views_troca_de_plantao.py:38-49` | `templates/chamados/partials/_resolver_pessoa.html:153` | x_2(1), x_3(6) |
-| M04. Desfazer a troca | Gaveta Central, `modal_fio.html:94`, `templates/ponto/partials/_troca_de_plantao.html:12-19` | `ponto/urls.py:63`, `views_troca_de_plantao.py:114` → `portas/celula.py:1407` | Mesma porta de permissão da troca | `templates/chamados/partials/_resolver_pessoa.html:153` | x_2(1), x_3(6) |
-| M05. Aplicar HH:MM e validar | Gaveta Central, `modal_fio.html:141-147` | `chamados/urls.py:49`, `services/fio.py:952` → `acoes_disputa.py:13` → `declaracao_texto.py:670` | Gestor e área | FALTA | x_1(4) |
-| M06. Conferir data | Gaveta Central, `modal_fio.html:178-183` | `chamados/urls.py:21`, `views.py:1398` → `services/validacao.py:1125` | Login e gerir_chamados | FALTA | x_1(4) |
-| M07. Validar assim mesmo | Gaveta Central, `modal_fio.html:302-313` | `chamados/urls.py:49`, `services/fio.py:972-1021` → `acoes_disputa.py:19` | Gestor, área, justificativa | `services/resolver_caso.py:114-117` | x_2(1), x_3(5) |
-| M08. Validar resposta, com rótulo conforme caso | Gaveta Central, `modal_fio.html:322-328` | Mesma rota → `services/acoes_disputa.py:19` | Gestor e área | `services/resolver_caso.py:119` | x_2(1), x_3(5) |
-| M09. Rejeitar resposta | Gaveta Central, `modal_fio.html:335-344` | `chamados/urls.py:49`, `services/fio.py:1027-1046` → `acoes_disputa.py:84` | Gestor, área, motivo | `services/resolver_caso.py:125-127` | x_2(1), x_3(5) |
-| M10. Corrigir resposta | Gaveta Central, `modal_fio.html:346-358` | Mesma rota → `services/acoes_disputa.py:368` | Gestor, área, hora e motivo | `services/resolver_caso.py:122` | x_2(1), x_3(5) |
-| M11. Cobrar resposta | Gaveta Central, `modal_fio.html:394-396` | `chamados/urls.py:35`, `views_cobrar.py:24-65` | Login, gerir_chamados e área | `services/resolver_caso.py:362` | x_1(3,6) |
-| M12. Regularizar disputa e fechar | Gaveta Central, `modal_fio.html:398-405` | `chamados/urls.py:49`, `services/fio.py:1050-1104` → `materializar_perguntas_validadas_da_disputa` | Gestor e área | FALTA botão | x_1(4) |
-| M13. Reabrir questionário | Gaveta Central, `modal_fio.html:413-421` | `chamados/urls.py:23`, `views.py:1489-1596` → reabrir para correção ou recobrar | Gestor e gerir_chamados OU área, `:1510-1529` | FALTA | x_1(4) |
-| M14. Confirmar reabertura | Gaveta Central, `modal_fio.html:437-462` | `chamados/urls.py:49`, `services/fio.py:937-970` → `acoes_disputa.py:265` → `models.py:2637` | Staff ou admin_ti, além da guarda contextual do fio | FALTA | x_1(4) |
-| M15. Aceitar a batida | Gaveta Central, `modal_fio.html:551-561` | `chamados/urls.py:49`, `services/fio.py:905-925` → `acoes_chamado.py:221` | Gestor e área | `services/resolver_caso.py:184-194` | x_2(1), x_3(4) |
-| M16. Aceitar com advertência | Gaveta Central, `modal_fio.html:562-572` | Mesma rota → `acoes_chamado.py:238-259` | Gestor e área | `services/resolver_caso.py:194-195` | x_2(3), x_3(4) |
-| M17. Recusar a batida | Gaveta Central, `modal_fio.html:573-584` | Mesma rota → `acoes_chamado.py:301-340` | Gestor, área, batida pertencente e motivo | `services/resolver_caso.py:196-198` | x_2(3), x_3(4) |
-| M18. Aceitar folga | Gaveta Central, `modal_fio.html:596-603` | `chamados/urls.py:16`, `views.py:447-452` → `services/limbo_folgas.py:66` | Gestor e área | `services/resolver_caso.py:270` | x_2(3), x_3(6) |
-| M19. Confirmar cadastro errado | Gaveta Central, `modal_fio.html:612-619` | `chamados/urls.py:16`, `views.py:456-464` → `escala/regua_defesa.py:648` | Gestor e área | `services/resolver_caso.py:276` | x_2(3), x_3(6) |
-| M20. Realocar para o destino sugerido | Gaveta Central, `modal_fio.html:621-628` | `chamados/urls.py:16`, `views.py:476-480` → `escala/regua_defesa.py:324` | Gestor, área e destino aceito pela porta | `services/resolver_caso.py:280` | x_2(3), x_3(6) |
-| M21. Aprovar exceção e registrar batida | Gaveta Central, `modal_fio.html:644-651` | `chamados/urls.py:16`, `views.py:443-444` → `services/acoes_chamado.py:56` | Staff, gestor ou admin_ti, mais área, `views.py:48-52,435` | `services/resolver_caso.py:338-341` | x_2(3), x_3(5) |
-| M22. Perguntar ao colaborador | Gaveta Central, `modal_fio.html:673-680` | `chamados/urls.py:49`, `services/fio.py:928` → `acoes_disputa.py:241` → `disputa_emissao.py:1148` | Gestor na porta atual | FALTA | x_1(4) |
-| M23. Pedir confirmação ao colaborador, âncora | Gaveta Central, `modal_fio.html:689-694` | `chamados/urls.py:49`, `services/fio.py:893` → `acoes_disputa.py:209,228` | Gestor, chamado do colaborador e condições da âncora | FALTA | FICA NA CENTRAL até resolver os dois casos legados, x_2(4) |
-| M24. Enviar | Gaveta Central, `modal_fio.html:702-725` | `chamados/urls.py:49`, `services/fio.py:1106-1173` → nota e push | Gestor e área | `services/resolver_caso.py:200-202` | x_1(6), x_3(7), comunicação permanece na Central por x_2(5) |
-| M25. Mover para | Gaveta Central, `modal_fio.html:712-721` | Mesma rota → `services/fio.py:1152-1155`, `transicionar_com_pauta` | Gestor e área | Responder e encerrar, `services/resolver_caso.py:200-202` | FICA NA CENTRAL até etapa 3, x_2(4) |
-| F01. Liberar | Fio, `templates/chamados/fio_colaborador.html:216-219` | `chamados/urls.py:51`, `views.py:1113` → `services/vinculos.py:139` | Gestor e área | FALTA | FICA NA CENTRAL até etapa 3, x_2(4), retirada prevista por baixo uso |
-| F02. Assumir | Fio, `fio_colaborador.html:224-227` | Mesma rota → `services/vinculos.py:121` | Gestor e área | FALTA | FICA NA CENTRAL até etapa 3, x_2(4) |
-| F03. Enviar | Fio, `fio_colaborador.html:261-282` | `chamados/urls.py:24`, `views.py:750-766` → `services/fio.py:1106-1173` | Gestor e área | `services/resolver_caso.py:200-202` | x_1(6), x_3(7) |
-| F04. Assumir a apuração / Encerrar / Encerrar e arquivar | Fio, `fio_colaborador.html:270-277`, `services/verbos.py:132-146` | Mesma rota → `services/fio.py:1152-1155` | Gestor e área | Encerrar, `services/resolver_caso.py:202` | FICA NA CENTRAL até etapa 3, x_2(4) |
-| F05. Disputas → Encerrar perguntas marcadas com motivo | Fio, `fio_colaborador.html:13`, `templates/chamados/disputa_admin.html:16,35` | `chamados/urls.py:25-26`, `views_disputa_admin.py:63` → `models.py:2418` | Staff ou admin_ti, `views_disputa_admin.py:38-40` | FALTA | x_1(4) |
-| F06. Regularizar batidas | Fio, `fio_colaborador.html:19` | `chamados/urls.py:58-64`, `views_regularizacao.py:26,42` → `services/regularizacao_ext.py:313,351` | Gestor e supervisão, `views_regularizacao.py:21-22` | FALTA | x_1(5), entra em Mais |
-| D01. Confirmar a troca | Detalhe local, `templates/chamados/detalhe_local.html:45` | `ponto/urls.py:62`, `views_troca_de_plantao.py:92` → `services/troca_de_plantao.py:107` | Editar escalas, editar ausências e pessoas visíveis | `templates/chamados/partials/_resolver_pessoa.html:153` | x_2(1), x_3(6) |
-| D02. Desfazer a troca | Detalhe local, `detalhe_local.html:45` | `ponto/urls.py:63`, `views_troca_de_plantao.py:114` → `portas/celula.py:1407` | Mesma guarda da troca | `templates/chamados/partials/_resolver_pessoa.html:153` | x_2(1), x_3(6) |
-| D03. Responder em Meu Atendimento | Detalhe local, `detalhe_local.html:58` | `chamados/views.py:227-244` → `urls.py:20`, `views.py:1337-1394` → `responder_pergunta_disputa_core` | Titular da pergunta viva, vínculo e formato válido | FALTA, ato do titular | FICA NO DETALHE DO COLABORADOR, x_2(7) |
-| D04. Sim, confirmo a escala | Detalhe local, `detalhe_local.html:144-146` | `chamados/urls.py:16`, `views.py:490-491` → `services/acoes_chamado.py:177-220` | Titular, chamado aberto de aceite de escala | FALTA, ato do titular | FICA NO DETALHE, x_2(7) |
-| D05. Não, recuso a escala | Detalhe local, `detalhe_local.html:150-152` | Mesma porta → reversão do vínculo, `colaboradores/services/vinculo.py:1103` | Titular, aceite de escala pendente | FALTA | FICA NO DETALHE, x_2(7) |
-| D06. Sim, aceito a agenda | Detalhe local, `detalhe_local.html:181-186` | `chamados/urls.py:16`, `views.py:487-488` → `services/acoes_chamado.py:134` → `escala/services/agenda.py:39` | Titular da agenda proposta | FALTA | FICA NO DETALHE, x_2(7) |
-| D07. Não, recuso a agenda | Detalhe local, `detalhe_local.html:190-195` | Mesma porta → `escala/services/agenda.py:45` | Titular da agenda proposta | FALTA | FICA NO DETALHE, x_2(7) |
-| D08. Abrir registro e validar | Detalhe local, `detalhe_local.html:214-216` | GET `chamados/urls.py:54`, `views.py:1630-1654` → `chamado.analisar`, `models.py:893-902`, nota | `ver_ausencias` | Aprovar/rejeitar ausência existe em `services/resolver_caso.py:244-256`. Ciência automática no chamado [nao verificado] | **SEM CITACAO** para a ciência gravada pelo GET |
-| D09. Aprovar exceção e registrar batida | Detalhe local, `detalhe_local.html:235-242` | `chamados/urls.py:16`, `views.py:443-444` → `services/acoes_chamado.py:56-133` | Staff, gestor ou admin_ti e área | `services/resolver_caso.py:338-341` | x_2(3), x_3(5) |
-| D10. Autorizar sem advertência | Detalhe local, `detalhe_local.html:266` | `chamados/urls.py:16`, `views.py:565-566` → `services/acoes_chamado.py:221-285` | Gestor e área | `services/resolver_caso.py:184-194` | x_2(1), x_3(4). Batida sem localização permanece acessível na Central |
-| D11. Autorizar e emitir advertência | Detalhe local, `detalhe_local.html:267` | Mesma porta, `acoes_chamado.py:238-259` | Gestor e área | `services/resolver_caso.py:194-195` | x_2(3), x_3(4) |
-| D12. Recusar a batida | Detalhe local, `detalhe_local.html:268` | `chamados/urls.py:16`, `views.py:568-569` → `services/acoes_chamado.py:301` | Gestor, área e motivo | `services/resolver_caso.py:196-198` | x_2(3), x_3(4) |
-| D13. Validar assim mesmo | Detalhe local, `templates/chamados/partials/_pergunta_card.html:81-91` | `chamados/urls.py:16`, `views.py:506-523` → `services/acoes_disputa.py:19` | Gestor, área, pergunta do cartão e motivo | `services/resolver_caso.py:114-117` | x_2(1), x_3(5) |
-| D14. Validar resposta / atraso / saída antecipada | Detalhe local, `_pergunta_card.html:110-115`, `chamados/rotulos.py:140,161,167` | Mesma porta → `services/validacao.py:708` | Gestor, área e pergunta do cartão | `services/resolver_caso.py:119` | x_2(1), x_3(5) |
-| D15. Rejeitar | Detalhe local, `_pergunta_card.html:129-137` | `chamados/urls.py:16`, `views.py:525-545` → `services/acoes_disputa.py:84` | Gestor, área, pergunta do cartão e motivo | `services/resolver_caso.py:125-127` | x_2(1), x_3(5) |
-| D16. Regularizar disputa e tirar colaborador do limbo | Detalhe local, `detalhe_local.html:296-308` | `chamados/urls.py:16`, `views.py:494-500` → `services/acoes_disputa.py:161` | Gestor, área, disputa aberta do chamado e resolução escrita | FALTA | x_1(4) |
-| D17. Reabrir questionário para o colaborador | Detalhe local, `detalhe_local.html:326-334` | `chamados/urls.py:23`, `views.py:1489-1595` | Gestor e gerir_chamados OU área | FALTA | x_1(4) |
-| D18. Gerar e anexar espelho | Detalhe local, `detalhe_local.html:348-366` | `relatorios/urls.py:25-26`, `views.py:1029-1074` → `services.py:51-98` | `ver_relatorios`, `relatorios/views.py:22-25` | FALTA anexar | FICA NA CENTRAL, x_1 QUEM, x_2(5) |
-| D19. Responder / Enviar | Detalhe local, `detalhe_local.html:385-408` | `chamados/urls.py:16`, `views.py:571-572` → `services/acoes_chamado.py:342-391` | Gestor e área ou titular | `services/resolver_caso.py:200-202`, pela porta do fio | x_2(1), emendado por x_3(7) |
-| D20. Alterar status ao enviar | Detalhe local, `detalhe_local.html:385-408` | Mesma rota → `services/acoes_chamado.py:370-388` | Gestor e área | Encerrar em `services/resolver_caso.py:202` | FICA NA CENTRAL até etapa 3, x_2(4) |
-| G01. Responder em Meu Atendimento | Detalhe GLPI, `templates/chamados/detalhe.html:50` | `chamados/urls.py:20`, `views.py:1337-1394` → resposta tipada | Titular | FALTA, ato do titular | FICA NO DETALHE, x_2(7) |
-| G02. Responder / Enviar no GLPI | Detalhe GLPI, `detalhe.html:127-147`, alcançado pelo fio em `fio_colaborador.html:291-293` e pela gaveta em `modal_fio.html:735` | `chamados/urls.py:14`, `views.py:301-334` → `glpi_client.py:219-230`, POST de followup ao GLPI | Login, gestor ou titular autorizado | FALTA a porta GLPI. Responder da Resolver usa a porta local | **SEM CITACAO** para o escritor GLPI |
-**Fechamento da conta da Tabela 1**
-| Tela | Linhas | Total |
-|---|---|---:|
-| Central, controles próprios e entradas de trabalho | C01–C11 | 11 |
-| Central, gaveta do fio | M01–M25 | 25 |
-| Fio completo | F01–F06 | 6 |
-| Detalhe local e parciais | D01–D20 | 20 |
-| Detalhe GLPI | G01–G02 | 2 |
-| **Total** | | **64** |
-Dois controles adicionais não entram nas 64 ações porque não têm escritor. **Aplicar correção sugerida** e **Apagar a pergunta cega**, em `templates/chamados/partials/modal_fio.html:193-206`, caem em “Nada a fazer”, `chamados/services/fio.py:1174`. Ficam até a retirada prevista em x_2(4), `docs/CORTES.md:2065`.
-A entrada C11 alcança também estes atos do calendário situacional compartilhado. **Validar hora**, **Trabalhou**, **Faltou**, **Justificado** e suas variantes em lote passam por `ponto/views.py:3580-3674` e `ponto/services/veredito_celula.py:261,494`. **Cobrar este dia** passa por `chamados/views_cobrar.py:340`. **Inverter tipo**, **Retratar** e **Desfazer retratação** passam por `ponto/views.py:3493,3510,3522`. **Trocar/desfazer plantão** passa por `ponto/urls.py:60-63`. **Tornar dia de trabalho** passa por `ponto/views.py:3700-3741`. A Resolver já utiliza o calendário compartilhado em `chamados/views_resolver.py:343-353`, conforme x_3(8). O atalho adicional **DP**, para abrir Pauta, aparece fora da gaveta em `templates/colaboradores/partials/_calendario_grade.html:161`. A necessidade de reproduzir o atalho situacional inteiro na Resolver está sem citação, registrada em C11.
-**2. TABELA 2 — Leituras e controles da Central sem equivalente integral na Resolver**
-| Ação | Tela e arquivo:linha | Rota, view e leitor | Permissão | Resolver hoje | Destino |
-|---|---|---|---|---|---|
-| L01. Inconsistências por posto | `templates/chamados/painel_gestao.html:17` | `colaboradores/urls.py:84`, `views.py:3326-3343` | `ver_inconsisten
-
-[truncado em 20000 de 45573 caracteres]
-
-## 27/12 20:48 · sessao 2026e10e1688 · FOLHA-GESTAO-ETAPA-3 · leitura · origem=Code
-
-RESUMO: achado | itens 173 | sem citacao 16 | proximo: incorporar leituras omitidas e conferir as condições dos atos antes de construir | onde: app/docs/CORTES.md:2960
-**TABELA 1 — Comparação das telas**
-Referências da tabela: x1 = aval da etapa 3, em `app/docs/CORTES.md:2948-2964`; x2 = aval da etapa 2 fornecido; x3 = aval da etapa 1 fornecido. Os nomes abreviados de templates abaixo são relativos a `app/templates/`. Os caminhos de módulos Python e JavaScript são relativos a `app/`.
-**Convenções:** L = leitura; P = leitura que pode gravar a preferência de empresa existente; G = gravação no servidor; PL = gravação de preferência no navegador. O destino FALTA significa que a funcionalidade específica ainda não está na nova.
-A preferência P usa `_recorte_da_barra`, `folha/views_retrato.py:159-165`, e `PreferenciaUI.set_pref`, `colaboradores/models.py:212-216`. O retrato exige `ver_folha`, conforme `folha/views_retrato.py:296-305`. A nova usa o mesmo recorte, conforme `folha/views_gestao.py:142-145`.
-**Retrato — 75 itens**
-| Nº e nome na tela | Tela e arquivo:linha | Visibilidade | Leitura/gravação | Onde está na nova | Destino |
-|---|---|---|---|---|---|
-| R01 Competência anterior | folha/_retrato_barra.html:15 | Visível | P | folha/_gestao_barra.html:3 | x3(2) |
-| R02 Competência atual | folha/_retrato_barra.html:17 | Visível | L | folha/_gestao_barra.html:4 | x3(2) |
-| R03 Competência seguinte | folha/_retrato_barra.html:18 | Visível | P | folha/_gestao_barra.html:5 | x3(2) |
-| R04 Atualizado | folha/_retrato_barra.html:23 | Se há atualização e não há aviso | L | folha/_gestao_barra.html:6 | x3(2) |
-| R05 Aviso de retrato desatualizado | folha/_retrato_barra.html:23 | Se frescor_aviso | L | folha/_gestao_barra.html:6 | x1(4), x3(2) |
-| R06 PDF | folha/_retrato_barra.html:51 | Se há href | P, retrato_pdf, folha/urls.py:37, views_retrato.py:374-402 | folha/_gestao_barra.html:7 | x3(5) |
-| R07 Raio-X | folha/_retrato_barra.html:72-75 | Se há href | P, retrato_raiox, folha/urls.py:41, views_retrato.py:522-551 | folha/_gestao_barra.html:8-11 | x2(A2) |
-| R08 Tela anterior | folha/_retrato_barra.html:93-95 | Visível | L | FALTA | x1(5) |
-| R09 Folha — total | folha/retrato_folha.py:1017-1019 | Visível, moldura | L | folha/retrato_folha.py:1099 | x3(3) |
-| R10 Entram | folha/retrato_folha.py:998-1004 | Visível inclusive zero | P | folha/retrato_folha.py:1090-1093 | x3(3) |
-| R11 Bloqueados | folha/retrato_folha.py:998-1004 | Visível inclusive zero | P | Falta resolver, folha/retrato_folha.py:1091 | x3(3) |
-| R12 Rescisão | folha/retrato_folha.py:1000-1004 | Visível inclusive zero | P | folha/retrato_folha.py:1093 | x3(3) |
-| R13 Admin | folha/retrato_folha.py:230,1024-1031 | Visível inclusive zero | P | folha/retrato_folha.py:1097-1098 | x3(3) |
-| R14 Colab | folha/retrato_folha.py:230,1024-1031 | Visível inclusive zero | P | Colaborador, folha/retrato_folha.py:1049,1097 | x3(3) |
-| R15 Hoje | folha/retrato_folha.py:230,1024-1031 | Visível inclusive zero | P | folha/retrato_folha.py:1097-1098, se positivo ou ativo | x3(3) |
-| R16 Sem ação disponível | folha/retrato_folha.py:230,1024-1031 | Visível inclusive zero | P | folha/retrato_folha.py:1097-1098, se positivo ou ativo | x3(3) |
-| R17 Sem leitura (sistema) | folha/retrato_folha.py:230,1024-1031 | Visível inclusive zero | P | folha/retrato_folha.py:1097-1098, se positivo ou ativo | x3(3) |
-| R18 1 dia | folha/retrato_folha.py:312-313,1022-1031 | Só com Bloqueados | P | folha/retrato_folha.py:1103-1107 | x2(A2) |
-| R19 2 a 5 | folha/retrato_folha.py:312-313,1022-1031 | Só com Bloqueados | P | folha/retrato_folha.py:1103-1107 | x2(A2) |
-| R20 6 ou mais | folha/retrato_folha.py:312-313,1022-1031 | Só com Bloqueados | P | folha/retrato_folha.py:1103-1107 | x2(A2) |
-| R21 Cadastro | folha/retrato_folha.py:312-313,1022-1031 | Só com Bloqueados | P | folha/retrato_folha.py:1103-1107 | x2(A2) |
-| R22 Tipo | folha/retrato_folha.py:692-707 | Filtro por endereço, oculto na barra por GRUPOS_BARRA | P | Motivo, folha/retrato_folha.py:1035-1044,1080-1089 | x3(3) |
-| R23 Legenda das cores | folha/_retrato_barra.html:132; folha/retrato_folha.py:350-359 | Visível | L | folha/_gestao_barra.html:14 | x2(A2) |
-| R24 Empresa / Todas as empresas | folha/retrato_folha.html:39-47 | Visível | P | folha/_gestao_empresa.html:1-6 | x3(2) |
-| R25 Dias que seguram, de | core/_filtro_campos.html:33-49 | Visível | P | folha/gestao.html:22, mesmo parcial | x3(2) |
-| R26 Dias que seguram, até | core/_filtro_campos.html:50-54 | Visível | P | folha/gestao.html:22 | x3(2) |
-| R27 Nomes de A a Z, de | core/_filtro_campos.html:57-69 | Visível | P | folha/gestao.html:22 | x3(2) |
-| R28 Nomes de A a Z, até | core/_filtro_campos.html:66-73 | Visível | P | folha/gestao.html:22 | x3(2) |
-| R29 Praça | core/_filtro_campos.html:75-83 | Visível | P | folha/gestao.html:22 | x3(2) |
-| R30 Posto | core/_filtro_campos.html:85-93 | Visível | P | folha/gestao.html:22 | x3(2) |
-| R31 Escala | core/_filtro_campos.html:95-103 | Visível | P | folha/gestao.html:22 | x3(2) |
-| R32 Nome ou CPF | core/_filtro_campos.html:105-111 | Visível | P | folha/gestao.html:22 | x3(2) |
-| R33 Número do total filtrado | core/_filtro_ativos.html:11 | Visível | L | folha/gestao.html:22 | x3(2) |
-| R34 Filtro ativo e × | core/_filtro_ativos.html:12-19 | Se há filtro | P | folha/gestao.html:22 | x3(2) |
-| R35 Sem filtro | core/_filtro_ativos.html:20-22 | Se não há filtro | L | folha/gestao.html:22 | x3(2) |
-| R36 Limpar filtros | core/_filtro_ativos.html:24-29 | Se há filtro | P | folha/gestao.html:22 | x3(2) |
-| R37 Sem retrato lavrado | folha/_retrato_lista.html:17-21 | Se não há retrato | L | folha/_gestao_lista.html:1-2 | x3(2) |
-| R38 Coluna LED | folha/_retrato_lista.html:26,47 | Visível | L | folha/_gestao_lista.html:38 | x3(4), x2(A2) |
-| R39 Clique no LED que filtra pelo dono ou balde | folha/_retrato_lista.html:47; folha/retrato_folha.py:676-683 | Visível quando há href | P | FALTA, folha/views_gestao.py:36 e folha/_gestao_lista.html:38 | **SEM CITACAO** |
-| R40 Colaborador | folha/_retrato_lista.html:27,60-62 | Visível | L | folha/_gestao_lista.html:25,34 | x3(4) |
-| R41 Nome abre gaveta | folha/_retrato_lista.html:60-62 | Visível; porta exige ver_cadastro | L, colaboradores/urls.py:48, views.py:1144-1147 | folha/_gestao_lista.html:34, somente se ver_cadastro | x3(4) |
-| R42 Posto | folha/_retrato_lista.html:28,63 | Visível | L | folha/_gestao_lista.html:35 | x3(4) |
-| R43 Escala | folha/_retrato_lista.html:29,64 | Visível | L | folha/_gestao_lista.html:36 | x2(A2) |
-| R44 Por quê | folha/_retrato_lista.html:30,65 | Visível | L | folha/_gestao_lista.html:37,49 | x2(A1) |
-| R45 Dias que seguram | folha/_retrato_lista.html:31,66 | Visível | L | folha/_gestao_lista.html:39 | x3(4) |
-| R46 Nenhuma pessoa no recorte | folha/_retrato_lista.html:69 | Recorte vazio | L | folha/_gestao_lista.html:3-4,53 | x3(2) |
-| R47 Ordem por balde, saldo e desempate | folha/retrato_folha.py:868-887; folha/views_retrato.py:239 | Ordem inicial | L | folha/views_gestao.py:76-83 | x2(A1) |
-| R48 Total no Raio-X | folha/_retrato_raiox.html:28-29 | Gaveta aberta | L | Mesmo parcial, folha/views_gestao.py:178 | x2(A2) |
-| R49 Ontem × hoje | folha/_retrato_raiox.html:31-33 | Gaveta aberta | L | Mesmo parcial | x2(A2) |
-| R50 Enviadas hoje | folha/_retrato_raiox.html:41 | Recorte Colab | L | Mesmo parcial | x2(A2) |
-| R51 Enviadas 7d | folha/_retrato_raiox.html:41 | Recorte Colab | L | Mesmo parcial | x2(A2) |
-| R52 Abertas hoje | folha/_retrato_raiox.html:42 | Recorte Colab | L | Mesmo parcial | x2(A2) |
-| R53 Abertas 7d | folha/_retrato_raiox.html:42 | Recorte Colab | L | Mesmo parcial | x2(A2) |
-| R54 Respondidas hoje | folha/_retrato_raiox.html:43 | Recorte Colab | L | Mesmo parcial | x2(A2) |
-| R55 Respondidas 7d | folha/_retrato_raiox.html:43 | Recorte Colab | L | Mesmo parcial | x2(A2) |
-| R56 Tipo e quantidade | folha/_retrato_raiox.html:54-55 | Se há grupo | L | Mesmo parcial | x2(A2) |
-| R57 LED do Raio-X | folha/_retrato_raiox.html:67 | Se há linha | L | Mesmo parcial | x2(A2) |
-| R58 Nome abre gaveta | folha/_retrato_raiox.html:68-72 | Se há linha | L | Mesmo parcial | x2(A2) |
-| R59 Motivo e detalhe | folha/_retrato_raiox.html:74 | Se há linha | L | Mesmo parcial | x2(A2) |
-| R60 Dias | folha/_retrato_raiox.html:74 | Se há dias | L | Mesmo parcial | x2(A2) |
-| R61 Nenhuma pessoa | folha/_retrato_raiox.html:79-80 | Se não há grupos | L | Mesmo parcial | x2(A2) |
-| R62 O que fazer · folha, competência | folha/_retrato_o_que_fazer.html:28 | Bloco da pessoa | L | Mesma gaveta, folha/_gestao_lista.html:34 | x3(4) |
-| R63 Por quê | folha/_retrato_o_que_fazer.html:33-39; folha/retrato_folha.py:1326 | Bloco da pessoa | L | Mesma gaveta | x3(4) |
-| R64 Depende de | folha/_retrato_o_que_fazer.html:33-39; folha/retrato_folha.py:1332 | Bloco da pessoa | L | Mesma gaveta | x3(4) |
-| R65 O que destrava | folha/_retrato_o_que_fazer.html:33-39; folha/retrato_folha.py:1334 | Bloco da pessoa | L | Mesma gaveta | x3(4) |
-| R66 Tipo | folha/_retrato_o_que_fazer.html:33-39; folha/retrato_folha.py:1336 | Bloco da pessoa | L | Mesma gaveta | x3(4) |
-| R67 Dias | folha/_retrato_o_que_fazer.html:33-39; folha/retrato_folha.py:1338 | Bloco da pessoa | L | Mesma gaveta | x3(4) |
-| R68 Datas | folha/_retrato_o_que_fazer.html:44-50 | Se há datas | L | Mesma gaveta | x3(4) |
-| R69 Sem porta | folha/_retrato_o_que_fazer.html:47 | Se há dia sem porta | L | Mesma gaveta | x3(4) |
-| R70 Sem leitura | folha/_retrato_o_que_fazer.html:47 | Se há dia sem leitura | L | Mesma gaveta | x3(4) |
-| R71 Sem batida (rescisão) | folha/_retrato_o_que_fazer.html:57-61 | Se há informativo | L | Mesma gaveta | x3(4) |
-| R72 Links por dia, data e motivo | folha/_retrato_o_que_fazer.html:67-87 | Se há porta e acesso, colaboradores/views.py:1117-1140 | L | Mesma gaveta | x3(4) |
-| R73 Estado do dia e rótulo | folha/_retrato_o_que_fazer.html:92-94 | Se há rótulo | L | Mesma gaveta | x3(4) |
-| R74 Legenda da gaveta | folha/_retrato_o_que_fazer.html:102 | Bloco da pessoa | L | Mesma gaveta | x2(A2) |
-| R75 Folha/Exportação do menu preservando o recorte | folha/retrato_folha.html:28-29; base.html:259,346-356 | Menu, conforme acesso | L | Menu existe, FALTA transmitir o recorte de gestao-form, folha/gestao.html:1-25 | **SEM CITACAO** |
-As sete entradas da legenda R23/R74 são Entram, Rescisão, Admin, Colab, Hoje, Sem ação disponível e Sem leitura (sistema). Constituem uma legenda de leitura sem interação própria, conforme `app/folha/retrato_folha.py:350-359,1343-1359` e `app/templates/folha/_retrato_legenda.html:25-29`.
-Os controles gerais da gaveta, incluindo Dados, Espelho, Mensagens, Férias, Perfil, Editar, Reativar e Vincular, continuam no painel comum das duas telas, em `app/templates/colaboradores/partials/painel_colaborador.html:26-46,147-174`. As linhas R62–R74 contabilizam o bloco particular do retrato.
-**Tela anterior — 98 itens**
-| Nº e nome na tela | Tela e arquivo:linha | Visibilidade | Leitura/gravação | Onde está na nova | Destino |
-|---|---|---|---|---|---|
-| A01 Fechamento Mensal | ponto/fechamento.html:36 | Visível | L | folha/gestao.html:9, Folha | x3(1) |
-| A02 Voltar | ponto/fechamento.html:8-10 | Com contexto e sem app | L | folha/gestao.html:8, mesmo mecanismo, rótulo diferente | **SEM CITACAO** |
-| A03 Painel de Gestão | ponto/fechamento.html:11-12 | Sem contexto | L | folha/gestao.html:8, fallback diferente | **SEM CITACAO** |
-| A04 Competência anterior | ponto/fechamento.html:37-45 | Visível | L | folha/_gestao_barra.html:3 | x3(2) |
-| A05 Mês/ano atual | ponto/fechamento.html:46 | Visível | L | folha/_gestao_barra.html:4 | x3(2) |
-| A06 Competência seguinte | ponto/fechamento.html:47-48 | Visível | L | folha/_gestao_barra.html:5 | x3(2) |
-| A07 Empresa / Todas as empresas | ponto/fechamento.html:50-58 | Visível | L | folha/_gestao_empresa.html:1-5 | x3(2) |
-| A08 Filtrar | ponto/fechamento.html:59 | Visível | L | folha/_gestao_empresa.html:1, automático | x3(2) |
-| A09 Total, clique limpa filtro | ponto/fechamento.html:69,118-134 | Visível | L | FALTA total do universo anterior | **SEM CITACAO** |
-| A10 Aprovados | ponto/fechamento.html:70 | Visível inclusive zero | L | FALTA | x1(2) |
-| A11 Turno aberto | ponto/fechamento.html:77 | Visível inclusive zero | L | FALTA | x1(2) |
-| A12 Sem ancora | ponto/fechamento.html:78 | Se positivo e empresa escolhida | L | FALTA | x1(2) |
-| A13 Sem escala | ponto/fechamento.html:79 | Se positivo | L | FALTA situação | x1(2) |
-| A14 † Rescisao | ponto/fechamento.html:80 | Se positivo | L | Balde da nova, folha/retrato_folha.py:1093 | x3(3) |
-| A15 Sem calculo | ponto/fechamento.html:81 | Se positivo | L | FALTA | x1(2) |
-| A16 Folha / Exportar | ponto/fechamento.html:88 | Visível | L | FALTA link para página | x1(5) |
-| A17 Raio-X da competencia | ponto/fechamento.html:89 | Empresa escolhida | L | FALTA raiox_export | x1(5) |
-| A18 Quem cobrar | ponto/fechamento.html:90 | Empresa escolhida | L | FALTA | x1(5) |
-| A19 Reavaliar vazios | ponto/fechamento.html:91-98 | Visível, confirmação | G, POST ponto/urls.py:36, reavaliar_vazios, ponto/views.py:1411,1420, editar_folha | FALTA | x1(5), pela Tela anterior |
-| A20 Recalcular | ponto/fechamento.html:102-111 | Visível, confirmação | G, POST ponto/urls.py:32, recalcular_fechamento, ponto/views.py:1254-1257, editar_folha | FALTA | x1(5), pela Tela anterior |
-| A21 Total, card | ponto/fechamento.html:170-173 | Oculto por display:none:167 | L | FALTA total do universo anterior | **SEM CITACAO** |
-| A22 Ativos | ponto/fechamento.html:171 | Oculto:167 | L | FALTA | **SEM CITACAO** |
-| A23 Deslig. na janela | ponto/fechamento.html:171 | Oculto:167, se positivo | L | FALTA esta partição | **SEM CITACAO** |
-| A24 Afast./ferias | ponto/fechamento.html:171 | Oculto:167, se positivo | L | FALTA | **SEM CITACAO** |
-| A25 Aprovados, card | ponto/fechamento.html:174-177 | Oculto:167 | L | FALTA | x1(2) |
-| A26 Pendentes, card | ponto/fechamento.html:178-181 | Oculto:167 | L | FALTA, contador antigo tem outra definição | x1(2), pela etiqueta |
-| A27 Buscar... | ponto/fechamento.html:185-187 | Oculto:167 | L | Busca universal, folha/gestao.html:22,29 | NAO VEM — busca antiga, x1(6) |
-| A28 Todos | ponto/fechamento.html:189 | Oculto:167 | L | FALTA lista completa daquele universo | x1(1)-(2) |
-| A29 Pendente | ponto/fechamento.html:190 | Oculto:167 | L | FALTA | x1(2) |
-| A30 T. Aberto | ponto/fechamento.html:191 | Oculto:167 | L | FALTA | x1(2) |
-| A31 Aprovado | ponto/fechamento.html:192 | Oculto:167 | L | FALTA | x1(2) |
-| A32 Com Inc. | ponto/fechamento.html:193,339-347 | Oculto:167 | L | FALTA | NAO VEM — filtro inconsistência, x1(6) |
-| A33 <50% | ponto/fechamento.html:196 | Oculto:167, só empresa | L | FALTA | NAO VEM — faixas, x1(6) |
-| A34 50–79 | ponto/fechamento.html:197 | Oculto:167, só empresa | L | FALTA | NAO VEM — faixas, x1(6) |
-| A35 80–99 | ponto/fechamento.html:198 | Oculto:167, só empresa | L | FALTA | NAO VEM — faixas, x1(6) |
-| A36 ✓ 100% | ponto/fechamento.html:199 | Oculto:167, só empresa | L | FALTA | NAO VEM — faixas, x1(6) |
-| A37 Cego | ponto/fechamento.html:200 | Oculto:167, só empresa | L | FALTA | NAO VEM — faixas, x1(6) |
-| A38 Recalcular, duplicado | ponto/fechamento.html:204-213 | Oculto:167 | G, POST ponto/urls.py:32, recalcular_fechamento, ponto/views.py:1254-1257, editar_folha | FALTA | x1(5), pela Tela anterior |
-| A39 ⚠ Sem cálculo | ponto/fechamento.html:215-217 | Oculto:167, se positivo | L | FALTA | x1(2) |
-| A40 ⚠ Sem escala | ponto/fechamento.html:218-220 | Oculto:167, se positivo | L | FALTA | x1(2) |
-| A41 Fechar período | ponto/fechamento.html:223-234 | Oculto:167; empresa, pode_aprovar e sem tranca | G, POST ponto/urls.py:33, aprovar_fechamento, ponto/views.py:1285-1288, editar_folha | FALTA | NAO VEM — fechar mês, x1(6) |
-| A42 Período fechado | ponto/fechamento.html:236-237 | Oculto:167, se trancado | L | FALTA | NAO VEM — bloco fechar/reabrir mês, x1(6) |
-| A43 Motivo (obrigatório) | ponto/fechamento.html:244-245 | Oculto:167, se trancado | Campo do POST A44 | FALTA | NAO VEM — reabrir mês, x1(6) |
-| A44 Reabrir período | ponto/fechamento.html:238-248 | Oculto:167, se trancado | G, POST ponto/urls.py:37, reabrir_periodo, ponto/views.py:1548-1565, reabrir_periodo | FALTA | NAO VEM — reabrir mês, x1(6) |
-| A45 Mensagens e avisos do ato | ponto/fechamento.html:251-255 | Se há mensagem | L | base.html:338, retorno dos atos ainda FALTA | x1(4) |
-| A46 Colaborador, nome e clique na linha | ponto/fechamento.html:263; ponto/_fech_linha.html:2-4 | Visível | L | folha/_gestao_lista.html:25,29-34 | x3(4), x2(A1) |
-| A47 Caixa de seleção | ponto/_fech_linha.html:4 | Fechamento aberto | L, seleção local | FALTA | NAO VEM — aprovar selecionados, x1(6) |
-| A48 † Data do desligamento | ponto/_fech_linha.html:4 | Se rescisão | L | FALTA selo e data na linha | **SEM CITACAO** |
-| A49 Prontidao, %, barra e horas previstas/apuradas | ponto/fechamento.html:264; ponto/_fech_linha.html:5-13,28 | Valor quando medido; estados alternativos | L | FALTA | x1(1),(3) |
-| A50 ✓ entra, espelho, sem cod, cód. inválido, rescisao, não medido | ponto/_fech_linha.html:14-26 | Conforme veredito | L | FALTA coluna do veredito | x1(1) |
-| A51 Link HE sem decisão, dia e minutos | ponto/_fech_linha.html:29-32 | Se HE retida | L | FALTA link direto no detalhe, folha/_gestao_lista.html:49 | **SEM CITACAO** |
-| A52 Posto | ponto/fechamento.html:265; ponto/_fech_linha.html:34 | Visível | L | folha/_gestao_lista.html:35 | x3(4) |
-| A53 Escala e A definir | ponto/fechamento.html:266; ponto/_fech_linha.html:40-46 | Visível | L | folha/_gestao_lista.html:36 | x2(A2) |
-| A54 Causa provavel, com evidência | ponto/fechamento.html:267; ponto/_fech_linha.html:35-39 | Valor quando há causa | L | FALTA | x1(1),(3) |
-| A55 Trabalhadas | ponto/fechamento.html:268; ponto/_fech_linha.html:49 | Visível | L | folha/_gestao_lista.html:44, na pessoa aberta | x1(1), x2(A2) |
-| A56 Noturnas | ponto/fechamento.html:269; ponto/_fech_linha.html:50 | Visível | L | folha/_gestao_lista.html:45, na pessoa aberta | x1(1), x2(A2) |
-| A57 Extras | ponto/fechamento.html:270; ponto/_fech_linha.html:51 | Visível | L | folha/_gestao_lista.html:46, na pessoa aberta | x1(1), x2(A2) |
-| A58 DSR | ponto/fechamento.html:271; ponto/_fech_linha.html:52 | Visível | L | folha/_gestao_lista.html:47, na pessoa aberta | x1(1), x2(A2) |
-| A59 T.Ab. | ponto/fechamento.html:272; ponto/_fech_linha.html:53-57 | Visível | L | FALTA | x1(1) |
-| A60 Status — Aprovado, T. Aberto, Pendente, Sem dados | ponto/fechamento.html:273; ponto/_fech_linha.html:58-76 | Visível | L | FALTA | x1(1),(3) |
-| A61 Reabrir pessoa | ponto/_fech_linha.html:61-68 | Aprovado e sem periodo_fechado no contexto | G, POST ponto/urls.py:35, reabrir_colaborador, ponto/views.py:1462-1468, editar_folha | FALTA | x1(4) |
-| A62 Nenhum colaborador | ponto/fechamento.html:278-280 | Lista vazia | L | folha/_gestao_lista.html:3-6,53 | x2(A1) |
-| A63 Carregando mais N | ponto/fechamento.html:281; ponto/_fech_lote.html:9 | Se há próximo lote | L, ponto/urls.py:30 | folha/_gestao_lista.html:55-60, paginação manual | x1(1), x2(A1) |
-| A64 Ordem pior para melhor | ponto/services/fechamento_lista.py:138-143 | Ordem inicial | L | FALTA visão em colunas | x1(1) |
-| A65 Ordenar pelas 11 colunas | ponto/fechamento.html:263-273; static/js/hasner-table.js:192-219 | Clique no cabeçalho | PL, localStorage:46-50,73-85, sem rota | FALTA | x1(1) |
-| A66 Redimensionar coluna e ajuste por duplo clique | static/js/hasner-table.js:131-190 | Cabeçalhos sem data-fixed | PL, localStorage:46-50, sem rota | FALTA alças nos cabeçalhos novos | **SEM CITACAO** |
-| A67 ← Página | static/js/hasner-table.js:318-319 | Se mais de uma página | L | folha/_gestao_lista.html:58 | x2(A1) |
-| A68 Página N de N, N registros | static/js/hasner-table.js:320 | Se mais de uma página | L | folha/_gestao_lista.html:59 | x2(A1) |
-| A69 → Página | stati
-
-[truncado em 20000 de 50221 caracteres]
-
-## 27/12 20:47 · sessao 5451cae25a04 · CHAMADOS-NAO-LIDO-FORA-DA-TELA · construtor · origem=Code
-
-RESUMO: A e B construídas na cópia da base `18015247e5ecd22d23f2297ad891266997065820`. REDs preparados. Certificação pendente [nao verificado].
-
-# A — Correções do passo 2
-
-## Decisões
-
-- A1. O titular gestor recebe e carimba as próprias mensagens, inclusive no detalhe GLPI. A autorização reutiliza `chamados_do_colab` e o escritor `nota.marcar_lidas`. `app/chamados/views.py:248,291,586`
-- A2. A abertura e ambas as gavetas compartilham `url_detalhe_chamado`. Os links das gavetas passam pelo `next_para`. `app/chamados/utils.py:4`, `app/chamados/views.py:220`, `app/templates/chamados/partials/_meus_arquivados.html:29`, `app/templates/chamados/partials/_busca_arquivados.html:42`
-
-## REDs e mutantes independentes
-
-Os motivos de queda abaixo são esperados por inspeção. Execução e morte dos mutantes [nao verificado].
-
-**A-R1 — Titular gestor pelas duas rotas**
-
-Teste `test_gaveta_abre_local_e_ticket_com_origem`. Na BASE, o titular gestor abre o detalhe local e o carimbo permanece nulo. No GLPI, também falta a mensagem local no HTML. `app/chamados/tests/test_chamado_interno_colab.py:282`
-
-Mutante 1, em `app/chamados/views.py:249`.
-
-```diff
--    if request.method == 'GET' and resposta.status_code == 200 and colaborador and chamado:
-+    if request.method == 'GET' and resposta.status_code == 200 and colaborador and chamado and not _is_gestor(request.user):
-```
-
-Mutante 2, em `app/chamados/views.py:291`.
-
-```diff
--    followups_locais = []
--    if local and colaborador and (
--        not gestor or chamados_do_colab(colaborador).filter(pk=local.pk).exists()
--    ):
--        followups_locais = list(local.followups.select_related('autor_user').order_by('criado_em'))
-+    followups_locais = [] if gestor else list(local.followups.select_related('autor_user').order_by('criado_em'))
-```
-
-O primeiro deve cair na conferência do carimbo. O segundo, na presença da mensagem no HTML.
-
-**A-R2 — Guardas de leitura**
-
-Teste `test_so_get_do_titular_autorizado_carimba`. Exercita os seis internos, gestores, POST isolado, exceção durante a renderização e resposta 503. A queda esperada na BASE é a leitura positiva pelo titular gestor ao final do teste. `app/chamados/tests/test_chamado_interno_colab.py:448`
-
-Mutantes independentes em `app/chamados/views.py:249-253`.
-
-```diff
--            chamado__in=chamados_do_colab(colaborador).filter(pk=chamado.pk), autor_tipo='dp_rh')
-+            chamado=chamado, autor_tipo='dp_rh')
-```
-
-```diff
--    if request.method == 'GET' and resposta.status_code == 200 and colaborador and chamado:
-+    if resposta.status_code == 200 and colaborador and chamado:
-```
-
-```diff
--    if request.method == 'GET' and resposta.status_code == 200 and colaborador and chamado:
-+    if request.method == 'GET' and colaborador and chamado:
-```
-
-Devem cair respectivamente nos carimbos proibidos de internos/alheios, POST e resposta 503.
-
-**A-R3 — Chegada concorrente**
-
-Teste `test_detalhes_carimbam_apenas_fotografia_inclusive_com_chegada_concorrente`. Exercita os dois detalhes com titular comum e titular gestor. Na BASE, o escritor deixa de ser chamado no caso gestor. `app/chamados/tests/test_chamado_interno_colab.py:405`
-
-Mutante em `app/chamados/views.py:251`.
-
-```diff
--            lado='colaborador', pk__in=[fu.pk for fu in followups],
-+            lado='colaborador',
-```
-
-Deve cair porque a segunda mensagem, criada imediatamente antes do escritor, recebe carimbo indevido.
-
-**A-R4 — Redirecionamento da abertura GLPI**
-
-Testes `test_glpi_ok_carimba_ticket` e `test_glpi_morto_chamado_vive`. O primeiro deve cair na BASE ao abrir o destino 404, inclusive com colisão entre ticket e PK local. O segundo é o controle do detalhe local sem GLPI. `app/chamados/tests/test_abrir_chamado_caracterizacao.py:107,118`
-
-Mutante em `app/chamados/views.py:220`.
-
-```diff
--        return resposta_acao(request, ok=True, msg=_registrado(local), redirect_url=url_detalhe_chamado(local.pk, local.ticket_id_glpi))
-+        from django.urls import reverse
-+        return resposta_acao(request, ok=True, msg=_registrado(local), redirect_url=reverse('chamados:detalhe_local', args=[local.pk]))
-```
-
-**A-R5 — Arquivados administrativo**
-
-Teste `test_portas_dos_partials_de_chamados_preservam_a_origem`, ampliado para os dois tipos de chamado nas duas gavetas. Na BASE, o link administrativo do ticket aponta para o detalhe local. `app/core/tests/test_selo_volta_ao_contexto.py:504`
-
-Mutante em `app/templates/chamados/partials/_busca_arquivados.html:44`.
-
-```diff
--{% next_para detalhe herdar=True da_pagina_pai=True origem=origem_arquivo %}
-+{% next_para 'chamados:detalhe_local' c.pk herdar=True da_pagina_pai=True origem=origem_arquivo %}
-```
-
-# B — Confirmação da fotografia entregue
-
-## Decisões
-
-- B1/B7. O GET nativo reutiliza os followups pré-carregados, recolhe os IDs DP/RH serializados e chama o escritor depois de construir a resposta. `novo` e `nao_lidos` descrevem a fotografia entregue. `app/api/views.py:1009,1117,1178`
-- B2/B3. As duas portas exigem POST e compartilham a interpretação de `followup_ids`, com valores separados por vírgula ou repetidos. A unitária também restringe pelo chamado da URL. `app/chamados/views.py:1242-1270`
-- B4/B5/B6. Cada caixa de mensagem nova publica seu ID. O navegador abre a aba antes do POST e retira o identificador somente após confirmação HTTP e JSON. `app/templates/chamados/partials/_card_atendimento.html:62`, `app/templates/chamados/meu_atendimento.html:156-191`
-
-## REDs e mutantes independentes
-
-**B-R1 — GET entrega M1**
-
-Teste `test_get_app_carimba_so_fotografia_sem_desfazer_carimbos`. Na BASE, a leitura global anterior à serialização perde a novidade de M1 e carimba mensagens ausentes da resposta. `app/chamados/tests/test_chamado_interno_fatia2.py:210`
-
-Mutante em `app/api/views.py:1034,1182`.
-
-Retirar o escritor posterior:
-
-```python
-_nota.marcar_lidas(lado='colaborador', chamado__in=chamados_do_colab(colab),
-                  pk__in=followup_ids, autor_tipo='dp_rh')
-```
-
-Restaurar antes da serialização:
-
-```python
-_nota.marcar_lidas(lado='colaborador', chamado__in=chamados_do_colab(colab), autor_tipo='dp_rh')
-```
-
-**B-R2 — Falha e concorrência no GET**
-
-Teste `test_get_app_falha_na_resposta_e_chegada_concorrente`. Na BASE, uma falha na construção da resposta ocorre depois do carimbo global. `app/chamados/tests/test_chamado_interno_fatia2.py:230`
-
-Mutante 1, em `app/api/views.py:1182`.
-
-```diff
--    _nota.marcar_lidas(lado='colaborador', chamado__in=chamados_do_colab(colab),
--                      pk__in=followup_ids, autor_tipo='dp_rh')
-+    _nota.marcar_lidas(lado='colaborador', chamado__in=chamados_do_colab(colab),
-+                      autor_tipo='dp_rh')
-```
-
-Mutante 2, mover a chamada original do escritor para imediatamente antes de `resposta = Response({` em `app/api/views.py:1178`.
-
-Devem cair respectivamente pelo carimbo concorrente e pelo carimbo após falha de montagem.
-
-**B-R3 — Unitária**
-
-Testes `test_lido_unitario_interno_404_comuns_carimbados_e_carimbos_antigos_preservados` e `test_17_marcar_lido`. Na BASE, GET responde 200 onde a regra exige 405. `app/chamados/tests/test_chamado_interno_fatia2.py:162`, `app/chamados/tests/test_views.py:210`
-
-Mutantes independentes em `app/chamados/views.py:1248,1255`.
-
-```diff
--@require_POST
-```
-
-```diff
--    _nota.marcar_lidas(lado='colaborador', chamado=chamado,
--                      pk__in=_followup_ids_entregues(request), autor_tipo='dp_rh')
-+    _nota.marcar_lidas(lado='colaborador', chamado=chamado, autor_tipo='dp_rh')
-```
-
-O primeiro deve cair pelo GET 405 e o segundo pelas mensagens omitidas indevidamente carimbadas.
-
-**B-R4 — Lote misto e idempotência**
-
-Teste `test_lido_lote_misto_conta_so_comuns_preserva_internos_e_carimbos_antigos`. Na BASE, o POST com `followup_ids` devolve `n=0`, quando deve devolver `n=3`. `app/chamados/tests/test_chamado_interno_fatia2.py:179`
-
-Mutantes independentes em `app/chamados/views.py:1266`.
-
-```diff
--    n = _nota.marcar_lidas(lado='colaborador', chamado__in=chamados_do_colab(colaborador),
--                          pk__in=_followup_ids_entregues(request), autor_tipo='dp_rh')
-+    n = _nota.marcar_lidas(lado='colaborador',
-+                          pk__in=_followup_ids_entregues(request), autor_tipo='dp_rh')
-```
-
-```diff
--    n = _nota.marcar_lidas(lado='colaborador', chamado__in=chamados_do_colab(colaborador),
--                          pk__in=_followup_ids_entregues(request), autor_tipo='dp_rh')
-+    n = _nota.marcar_lidas(lado='colaborador', chamado__in=chamados_do_colab(colaborador),
-+                          autor_tipo='dp_rh')
-```
-
-Mutante do escritor canônico em `app/chamados/services/nota.py:138`, somente para a sessão verificar.
-
-```diff
--    return FollowupChamado.objects.filter(**filtro, **{campo + '__isnull': True}).update(
-+    return FollowupChamado.objects.filter(**filtro).update(
-```
-
-Devem cair pela quantidade alterada, pelas notas externas à fotografia ou pela alteração dos carimbos anteriores.
-
-**B-R5 — Fotografia vazia e chave legada**
-
-Teste `test_fotografia_vazia_ou_ids_legados_nao_carimbam_mesmo_com_pks_iguais`. Na BASE, a unitária sem fotografia carimba a mensagem. `app/chamados/tests/test_chamado_interno_fatia2.py:199`
-
-Mutante em `app/chamados/views.py:1243`.
-
-```diff
--    return [int(valor) for campo in request.POST.getlist('followup_ids')
-+    return [int(valor) for campo in (request.POST.getlist('followup_ids') or request.POST.getlist('ids'))
-```
-
-Deve cair porque um PK legado de chamado coincide com o PK da mensagem.
-
-**B-R6 — Navegador, segunda mensagem e repetição**
-
-Teste `test_leitura_por_fotografia_recarrega_e_repete_apos_falha`. Na BASE, o navegador publica IDs de chamados e conserva a deduplicação por chamado em `chamLidos`. O esperado é confirmar M1, depois M2 no mesmo cartão, repetindo após falha HTTP, de transporte, de JSON e recusa. `app/core/tests/test_tela_do_colab_navegador_chromium.py:266`
-
-Mutante 1, reintroduzir independentemente a deduplicação persistente por chamado, em `app/templates/chamados/meu_atendimento.html:173`.
-
-```diff
--      var ids = [];
-+      var vistos = JSON.parse(localStorage.getItem('chamLidos') || '[]');
-+      caixas = Array.prototype.filter.call(caixas, function(el) {
-+        return vistos.indexOf(el.closest('[data-chamado-id]').dataset.chamadoId) === -1;
-+      });
-+      var ids = [];
-```
-
-E na confirmação:
-
-```diff
--              caixas.forEach(function(el) { el.removeAttribute('data-followup-id'); });
-+              caixas.forEach(function(el) {
-+                vistos.push(el.closest('[data-chamado-id]').dataset.chamadoId); [nao verificado]
-+                el.removeAttribute('data-followup-id');
-+              });
-+              localStorage.setItem('chamLidos', JSON.stringify(vistos));
-```
-
-Deve cair porque M2 deixa de gerar POST.
-
-Mutante 2, mover `caixas.forEach(function(el) { el.removeAttribute('data-followup-id'); });` de dentro da confirmação para antes de `fetch`. Deve cair na repetição após erro de transporte ou HTTP.
-
-Mutante 3, em `app/templates/chamados/meu_atendimento.html:172`.
-
-```diff
--      var caixas = document.querySelectorAll('#aba-' + aba + ' [data-followup-id]');
-+      var caixas = document.querySelectorAll('[data-followup-id]');
-```
-
-Deve cair pelo envio de mensagens da aba fechada.
-
-Mutantes adicionais de confirmação, independentes, em `app/templates/chamados/meu_atendimento.html:182,184`.
-
-```diff
--            if (r.ok) return r.json();
-+            return r.json();
-```
-
-```diff
--            if (dados && dados.status === 'ok') {
-+            if (dados) {
-```
-
-Devem cair respectivamente no HTTP recusado e no JSON com status de erro.
-
-# Testes vizinhos alterados de propósito [nao verificado]
-
-| Teste | Frase do aval que autoriza a alteração | [nao verificado]
-|---|---|
-| Detalhes e gaveta do gestor titular | “abrir a conversa marca como lida”. `app/chamados/tests/test_chamado_interno_colab.py:282,405,448` |
-| Abertura GLPI e origem de Voltar | “chamado com ticket e chamado encerrado, se contam e onde abrem”. `app/chamados/tests/test_abrir_chamado_caracterizacao.py:107,118`, `app/core/tests/test_selo_volta_ao_contexto.py:504` |
-| Unitária, lote e navegador | “mensagem nova em chamado ja visto na lista tambem marca”. `app/chamados/tests/test_chamado_interno_fatia2.py:162,179,199`, `app/chamados/tests/test_views.py:210`, `app/core/tests/test_tela_do_colab_navegador_chromium.py:266` |
-| GET nativo | “o carimbo do GET do app valer so para o que ele entregou”. `app/chamados/tests/test_chamado_interno_fatia2.py:210,230` |
-
-A fixture do serializador passou a devolver diretamente os followups em memória, acompanhando a reutilização da carga prévia. A prova da disputa alheia continua presente. `app/folha/tests/test_os6_botao_do_dia_c6.py:313-326`
-
-# Apetite
-
-Contagem medida pelo `git diff --numstat`, separando os hunks de A e B.
-
-| Parte | Produção entra | Produção sai | Testes entram | Testes saem | [nao verificado]
-|---|---:|---:|---:|---:|
-| A | 27 / 45 | 12 | 81 / 110 | 42 |
-| B | 47 / 160 | 36 | 162 / 270 | 14 |
-| Total | 74 | 48 | 243 | 56 |
-
-A e B cabem nos tetos de linhas introduzidas. Os arquivos e seus sítios estão discriminados nas seções anteriores.
-
-`git diff --check` passou. RED-CERTO, mutantes, navegador, tetos de consultas, volta intermediária, suíte inteira e efeitos em produção [nao verificado]. A certificação cabe à sessão e ao verificador. [nao verificado]
-
-**LEI-AKITA:** origem=`app/chamados/views.py:248`, `app/api/views.py:1032`, `app/templates/chamados/meu_atendimento.html:156`; testemunha=`chamados_do_colab`, `nota.marcar_lidas`; RED=A-R1–A-R5 e B-R1–B-R6; quem-mais-le=gavetas, detalhes, GET nativo e abas de Meu Atendimento; juízes novos=0; padrão=Single Source of Truth e Single Writer Principle. `app/chamados/services/janela_colab.py:49`, `app/chamados/services/nota.py:132`
-
-**Perguntas de lei: 0.** `app/docs/CORTES.md:2279-2281`
-
-## 27/12 20:46 · sessao b58d8e2f13a7 · FOLHA-GESTAO-ETAPA-3 · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 13 | proximo: tabela da comparacao so leitura | onde: CLAUDE.md:263-269 [nao verificado]
-ITENS: (1) verde | (2) verde | (3) verde | (4) verde | (5) verde | (6) verde | (7) verde | EMENDA verde | VEZ verde | Proibido verde | Pronto verde | ENTRADA-DE-OBRA (2) verde (app/docs/CORTES.md:2948-2964; CLAUDE.md:263-269).
-
-**DIVERGENCIA**
-
-Nenhuma. As três correções resolvem D1, D2 e D3 (CLAUDE.md:213-242,263-269).
-
-**OBSERVACAO**
-
-- Correção 1 verde. O cálculo disparado pelo clique respeita o escopo autorizado (app/docs/CORTES.md:2953-2955; CLAUDE.md:213-215).
-- Correção 2 verde. Preserva a guarda por competência e empresa (.claude/skills/dinheiro-e-exportacao/SKILL.md:36-45; app/ponto/services/fechamento.py:1951-1963).
-- Correção 3 verde. A função citada é efetivamente a autoridade do universo da tela anterior (app/ponto/views.py:1137-1141,1163-1179).
-- 12/2026: 609 colaboradores, 30 dias, 0 minutos alterados no pouso (x_6_texto_corrigido.txt:10-12). [nao verificado]
-- 11/2026: 661 colaboradores, 31 dias, 0 minutos alterados no pouso (x_6_texto_corrigido.txt:11-12). [nao verificado]
-- As duas somas por empresa fecham. A população afetada corresponde ao universo integral do juiz, com medição também na competência anterior. O limite de dez colaboradores foi superado (x_6_texto_corrigido.txt:9-14; CLAUDE.md:263-269).
-- Nenhuma divergência nova. As 13 observações da x_7 seguem integralmente para o dossiê e o contrato (.claude/skills/fila-e-dossie/SKILL.md:32-35).
-- Tetos de 3 e 1 voltas preservados (app/docs/CORTES.md:2960; CLAUDE.md:277-283).
-
-**NAO VERIFICADO**
-
-- Execução independente da sonda, cortes efetivos por empresa e identificação das três empresas do portão de entrega, diante das quatro empresas da medição [nao verificado].
-- Permanecem os pontos de produção e as provas futuras indicados na x_7 e na x_8 [nao verificado].
-
-_7653 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7657 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
