@@ -27094,3 +27094,4 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 11:30 PILHA-DA-BATIDA-RECALCULO-INLINE fatia 2: r_f2l2 acusou 1 teste vermelho entre 1.421, um dublê que não conhecia duas funções novas; acertado em b44585a36, só teste, uma linha; refaz só a metade que caiu (r_f2l2b) e a leitura verif_f2l2 passa a esperar por ela
 - 11:30 superado PILHA-DA-BATIDA-RECALCULO-INLINE verif_f2l2/r.rc (11:30 rc=9): lançador antigo parado pela sessão para esperar a r_f2l2b; o novo está armado
 - 11:35 colhido ESCOPO-POR-BASE r_quatro8/r.rc (11:35 rc=0): os 3 casos dos quatro pontos (84434f72a) verdes na pista, 10.481 testes e os 17 defeitos pegos; a leitura do Codex (verif_quatro8) espera a VM; sobe depois da chave
+- 11:40 colhido CENTRAL-DE-ACAO-LISTA-F4 r_c22/r.rc (11:29 rc=0): a junção com a CHAMADOS e a cobrança verde na pista, 7.785 testes; a suíte inteira (c22/volta) corre desde então

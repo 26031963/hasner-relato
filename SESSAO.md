@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 28/12/2026 11:34:57.** Transcript: `0469b8fe-9fb8-49ad-9f4d-fbe96fc81a5c.jsonl` (14.7 MB). Acoes na janela: **402**.
+**Medido em 28/12/2026 11:40:27.** Transcript: `0469b8fe-9fb8-49ad-9f4d-fbe96fc81a5c.jsonl` (14.7 MB). Acoes na janela: **404**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 11:40:26 | Bash |  | `cd /home/ronald/saas-hasner; ls -la logs/CENTRAL-DE-ACAO-LISTA-F4/r_c22 \| awk '{print $6,$7,$8,$9}'; J=$(cat logs/CENTRAL-DE-ACAO-LISTA-F4/r_c22/*.job 2>/dev/null \| head -1); echo "$J"; set -- $J; timeout 40 ssh -o BatchMode=yes $3 log $1 60000 </dev/null 2>/dev/null > /tmp/claude-1001/s/570245605741/scratchpad/c22.log; wc -l /tmp/claude-1001/s/570245605741/scratchpad/c22.log; grep -aE '^(FAIL\| ...` |
+| 11:35:35 | Bash | Colher os quatro pontos e esperar o próximo | `cd /home/ronald/saas-hasner; tail -4 logs/ESCOPO-POR-BASE/r_quatro8/placar.txt \| cut -c1-120; H=$(date +%H:%M); printf -- "- %s colhido ESCOPO-POR-BASE r_quatro8/r.rc (11:35 rc=0): os 3 casos dos quatro pontos (84434f72a) verdes na pista, 10.481 testes e os 17 defeitos pegos; a leitura do Codex (verif_quatro8) espera a VM; sobe depois da chave\n" $H >> app/docs/RELATO.md; printf -- "- %s: quatro  ...` |
 | 11:30:44 | Bash | Limpar o aviso antigo e esperar o próximo resultado | `cd /home/ronald/saas-hasner; V=logs/PILHA-DA-BATIDA-RECALCULO-INLINE/verif_f2l2; grep -q 'lancador saiu sem veredito' $V/r.rc && mv $V/r.rc $V/parada_1.txt; H=$(date +%H:%M); printf -- "- %s superado PILHA-DA-BATIDA-RECALCULO-INLINE verif_f2l2/r.rc (11:30 rc=9): lançador antigo parado pela sessão para esperar a r_f2l2b; o novo está armado\n" $H >> app/docs/RELATO.md; python3 -B bin/rc_sem_colher.p ...` |
 | 11:30:27 | Bash |  | `cd /home/ronald/saas-hasner; sleep 10; pgrep -af 'verif_f2l2/lanca.sh\|r_f2l2b/lanca.sh' \| cut -c1-110; V=logs/PILHA-DA-BATIDA-RECALCULO-INLINE/verif_f2l2; ls -la $V \| grep -E 'r.rc\|parada'; cat $V/r.rc 2>/dev/null; cat logs/PILHA-DA-BATIDA-RECALCULO-INLINE/r_f2l2b/r.rc 2>/dev/null; python3 -B bin/rc_sem_colher.py` |
 | 11:30:14 | Bash | Largar a prova curta e registrar | `cd /home/ronald/saas-hasner setsid bash logs/PILHA-DA-BATIDA-RECALCULO-INLINE/r_f2l2b/lanca.sh > logs/PILHA-DA-BATIDA-RECALCULO-INLINE/r_f2l2b/setsid.out 2>&1 < /dev/null & setsid bash logs/PILHA-DA-BATIDA-RECALCULO-INLINE/verif_f2l2/lanca.sh > logs/PILHA-DA-BATIDA-RECALCULO-INLINE/verif_f2l2/setsid.out 2>&1 < /dev/null & sleep 1 O=PILHA-DA-BATIDA-RECALCULO-INLINE; H=$(date +%H:%M); printf -- "- % ...` |
