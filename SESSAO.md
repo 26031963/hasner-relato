@@ -6,10 +6,15 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 28/12/2026 09:51:26.** Transcript: `fd5c52eb-8bd2-4b0e-9e9b-cbc39346d3c4.jsonl` (2.1 MB). Acoes na janela: **49**.
+**Medido em 28/12/2026 09:53:51.** Transcript: `fd5c52eb-8bd2-4b0e-9e9b-cbc39346d3c4.jsonl` (2.3 MB). Acoes na janela: **54**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 09:51:53 | Bash | Acerta a hora dos registros deste turno | `sed -i -e '26900,$s/^- 09:5[24] /- 09:51 /' app/docs/RELATO.md && sed -i '1s/^- 09:52:/- 09:51:/' logs/PILHA-DA-BATIDA-RECALCULO-INLINE/PROXIMO.md && tail -9 app/docs/RELATO.md \| cut -c1-110; date +%T` |
+| 09:51:42 | Bash | Registra a retomada, gera o handoff e escreve a linha do clear | `python3 bin/rc_sem_colher.py; echo "juiz rc=$?"; cat >> app/docs/RELATO.md <<'E' - 09:54 RETOMADA depois do clear, na ordem em que acorda: bateria do c18 e o pouso dela; na janela do Codex, a conferência do DEZ-RESPOSTAS-2812-0920, a conta dos motivos da HORA, os construtores CHAMADOS construtor_p6 e HORA construtor_2, a comparação da FOLHA (laco_v1), os 30 dias da DIA (le_4445) e a lista da fatia ...` |
+| 09:51:37 | TaskStop |  | `-` |
+| 09:51:32 | ToolSearch |  | `-` |
+| 09:51:32 | Bash |  | `cd /home/ronald/.claude/projects/-home-ronald-saas-hasner/memory && tail -n +8 parei-clear-so-sem-vivo.md clear-auto-pelo-parei.md marco-fecha-com-linha-de-clear.md clear-parte-o-transcript-do-verificador-final.md \| cut -c1-900` |
 | 09:51:23 | Bash | Junta as duas fatias numa ref, larga a lista da volta 1 e registra a triagem | `P=logs/PILHA-DA-BATIDA-RECALCULO-INLINE; T=$(git merge-tree --write-tree 51016562c 7c4ae140b); C=$(git commit-tree $T -p 51016562c -p 7c4ae140b <<'E' PILHA-DA-BATIDA-RECALCULO-INLINE, fatia 2: junta a volta 1 da fatia 1, com a conta na frente entre os grupos OBRA: PILHA-DA-BATIDA-RECALCULO-INLINE Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com> Claude-Session: https://claude.ai/code/session ...` |
 | 09:50:52 | Bash |  | `for f in PILHA-DA-BATIDA-RECALCULO-INLINE/construtor_f2l3d PILHA-DA-BATIDA-RECALCULO-INLINE/brief_f2; do ls logs/$f; done; cat logs/PILHA-DA-BATIDA-RECALCULO-INLINE/brief_f2/lanca.sh \| head -14 \| cut -c1-300; cat logs/PILHA-DA-BATIDA-RECALCULO-INLINE/brief_f2/q.md \| head -60 \| cut -c1-900; python3 bin/disjuntor.py --help 2>&1 </dev/null \| head -20` |
 | 09:50:51 | Bash |  | `P=logs/PILHA-DA-BATIDA-RECALCULO-INLINE; tail -25 $P/fila_hoje/s.out \| cut -c1-260; echo == merge; git merge-base 51016562c 7c4ae140b; git merge-tree --write-tree --name-only 51016562c 7c4ae140b \| head -20; git merge-tree --write-tree --name-only da9cab893 7c4ae140b \| head; ls -la --time-style=+%H:%M $P/verif_f2/x_5* $P/verif_f2/x_6*; date +%T; ls $P/r_f1w1/*.v \| wc -l; python3 bin/rc_sem_colh ...` |
