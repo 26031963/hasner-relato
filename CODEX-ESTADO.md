@@ -1,7 +1,147 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 16:29** · publicado em **28/12/2026 16:28** (UTC-3)
+> Ultima resposta processada: **28/12/2026 16:33** · publicado em **28/12/2026 16:34** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 16:33 · sessao abe09ea5040b · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
+
+RESUMO: so A 12 | so B 11 | as duas 4 | nenhuma 3 | sem resposta 0 | proximo: conferir a chave | onde: app/docs/LEIS.md:138
+
+```json
+[
+  {"i":1,"dia":"col080 2026-09-27","certa":"A","trab":720.9,"paga":60.0,"perto":null,"motivo":"27 18:53:22–28 06:54:15; sem pausa batida. Entrada e saída reais. app/docs/CORTES.md:927; app/docs/LEIS.md:79,117"},
+  {"i":2,"dia":"col992 2026-11-29","certa":"A","trab":424.6,"paga":0,"perto":null,"motivo":"29 22:55:28–30 07:00:09; pausa 03:00:10–04:00:13. Entrada real. app/docs/CORTES.md:927; app/docs/LEIS.md:82,119"},
+  {"i":3,"dia":"col491 2026-10-05","certa":"A","trab":418.6,"paga":0,"perto":null,"motivo":"05 22:51:27–06 06:50:03; pausa 02:00:04–03:00:04. Entrada real. app/docs/CORTES.md:927; app/docs/LEIS.md:82"},
+  {"i":4,"dia":"col247 2026-12-19","certa":"as duas","trab":664.8,"paga":0,"perto":"A","motivo":"19 18:59:27–20 07:01:05; pausa 00:00:21–00:57:11. Supressão tolerada. app/docs/LEIS.md:80,117; app/docs/CORTES.md:927"},
+  {"i":5,"dia":"col297 2026-11-03","certa":"as duas","trab":167.6,"paga":0,"perto":"B","motivo":"03 23:29:24–04 02:17:02; pausa até 03:17:16; jornada aberta. app/docs/CORTES.md:927,981; app/docs/LEIS.md:119"},
+  {"i":6,"dia":"col129 2026-09-07","certa":"B","trab":779.5,"paga":60.0,"perto":null,"motivo":"07 17:30:39–08 06:30:10; sem pausa. Saída anterior pertence ao dia 06. app/docs/LEIS.md:79,119; app/docs/CORTES.md:927"},
+  {"i":7,"dia":"col598 2026-12-24","certa":"A","trab":211.2,"paga":0,"perto":null,"motivo":"24 14:29:53–18:01:06; saída antes do intervalo; antecipada 208,8. app/docs/LEIS.md:113; app/docs/CORTES.md:927"},
+  {"i":8,"dia":"col121 2026-11-03","certa":"A","trab":354.0,"paga":0,"perto":null,"motivo":"03 18:58:34–04 00:52:35; pausa até 01:55:08; falta saída. app/docs/CORTES.md:927,981; app/docs/LEIS.md:119"},
+  {"i":9,"dia":"col382 2026-10-13","certa":"A","trab":409.5,"paga":0,"perto":null,"motivo":"13 23:47:01–14 07:50:47; pausa 04:11:32–05:25:50. Pontas reais. app/docs/LEIS.md:82,117; app/docs/CORTES.md:927"},
+  {"i":10,"dia":"col843 2026-11-14","certa":"as duas","trab":660.1,"paga":0,"perto":"A","motivo":"14 18:59:54–15 07:00:09; pausa 03:00:04–04:00:15. Pontas reais. app/docs/LEIS.md:82,117; app/docs/CORTES.md:927"},
+  {"i":11,"dia":"col923 2026-09-18","certa":"B","trab":544.6,"paga":0,"perto":null,"motivo":"18 23:19:55–19 09:20:17; pausa 04:04:05–04:59:54. Saída posicional apesar do tipo E. app/docs/LEIS.md:121,158; app/docs/CORTES.md:927"},
+  {"i":12,"dia":"col1010 2026-11-05","certa":"nenhuma","trab":687.2,"paga":0,"perto":null,"motivo":"05 17:58:49–06 06:26:13; pausa 00:42:55–01:43:07. Madrugada anterior pertence ao dia 04. app/docs/LEIS.md:76,119,158"},
+  {"i":13,"dia":"col879 2026-10-16","certa":"B","trab":484.6,"paga":0,"perto":null,"motivo":"16 19:55:22–17 05:00:00; pausa 00:00–01:00. Entrada 08:00 inicia outra jornada. app/docs/LEIS.md:119,158; app/docs/CORTES.md:927"},
+  {"i":14,"dia":"col174 2026-11-14","certa":"nenhuma","trab":661.3,"paga":0,"perto":null,"motivo":"14 18:31:37–15 06:33:31; pausa 04:30:15–05:30:50. Pausa deslocada e saída fechada. app/docs/LEIS.md:80,158; app/docs/CORTES.md:3058"},
+  {"i":15,"dia":"col992 2026-12-01","certa":"B","trab":426.1,"paga":0,"perto":null,"motivo":"01 22:55:03–02 07:00:43; pausa 03:00:09–03:59:42. Entrada real; teto zera antecipada. app/docs/CORTES.md:927; app/docs/LEIS.md:113"},
+  {"i":16,"dia":"col081 2026-11-24","certa":"A","trab":420.6,"paga":0,"perto":null,"motivo":"24 15:57:14–23:59:11; pausa 18:33:26–19:34:47. Previsto líquido. app/docs/CORTES.md:927,1133; app/docs/LEIS.md:80"},
+  {"i":17,"dia":"col627 2026-12-17","certa":"nenhuma","trab":1323.1,"paga":0,"perto":null,"motivo":"17 18:56:33–18 19:00:03; duas pausas válidas; interrupção 9,55 minutos integra trabalhado. app/docs/PROMPTS.md:2852; app/ponto/turnos.py:479"},
+  {"i":18,"dia":"col601 2026-12-22","certa":"A","trab":655.8,"paga":0,"perto":null,"motivo":"22 22:54:48–23 10:50:14; pausa 02:02:48–03:02:28. Pausa real deslocada. app/docs/LEIS.md:80; app/docs/CORTES.md:927,3058"},
+  {"i":19,"dia":"col499 2026-08-24","certa":"as duas","trab":240.8,"paga":0,"perto":"B","motivo":"24 18:59:17–23:00:03; pausa até 25 00:00:00; aberta. Marcos recuperáveis do vínculo. app/escala/models.py:1365; app/docs/CORTES.md:981"},
+  {"i":20,"dia":"col189 2026-10-20","certa":"B","trab":592.3,"paga":0,"perto":null,"motivo":"20 18:07:45–21 06:04:17; pausa 23:59:33–02:03:45; antecipada 55,7. app/docs/CORTES.md:927; app/docs/LEIS.md:80,113"},
+  {"i":21,"dia":"col331 2026-12-20","certa":"B","trab":314.6,"paga":0,"perto":null,"motivo":"20 19:58:34–21 01:13:10; retorno 07:27:19. Saída posterior excede 26h; aberta. app/docs/CORTES.md:922,981"},
+  {"i":22,"dia":"col522 2026-10-25","certa":"A","trab":412.8,"paga":0,"perto":null,"motivo":"25 15:45:02–23:45:04; pausa 19:53:02–21:00:17; antecipada 7,2. app/docs/CORTES.md:927,1133"},
+  {"i":23,"dia":"col245 2026-11-07","certa":"B","trab":426.2,"paga":0,"perto":null,"motivo":"07 15:51:57–23:59:00; pausa 20:00:29–21:01:23. Entrada real. app/docs/CORTES.md:927; app/docs/LEIS.md:82"},
+  {"i":24,"dia":"col297 2026-12-16","certa":"A","trab":197.3,"paga":0,"perto":null,"motivo":"16 21:46:45–17 01:04:05; pausa não alcançada; antecipada limitada a 222,7. app/docs/CORTES.md:927; app/docs/LEIS.md:113"},
+  {"i":25,"dia":"col907 2026-09-22","certa":"B","trab":655.8,"paga":0,"perto":null,"motivo":"22 18:57:18–23 07:01:31; pausa 01:30:51–02:39:19. Pontas reais. app/docs/CORTES.md:927; app/docs/LEIS.md:80,117"},
+  {"i":26,"dia":"col1066 2026-12-19","certa":"B","trab":162.1,"paga":0,"perto":null,"motivo":"19 17:57:37–20:39:42; jornada curta sem pausa; antecipada 557,9. Retorno após 8h pertence ao dia 20. app/docs/CORTES.md:920; app/docs/PROMPTS.md:2852"},
+  {"i":27,"dia":"col253 2026-11-01","certa":"B","trab":719.8,"paga":60.0,"perto":null,"motivo":"01 18:57:09–02 06:56:58; sem pausa batida. Antecipação integra trabalhado. app/docs/LEIS.md:79; app/docs/CORTES.md:927"},
+  {"i":28,"dia":"col125 2026-11-05","certa":"A","trab":719.7,"paga":60.0,"perto":null,"motivo":"05 18:58:24–06 06:58:08; sem pausa batida. Pontas reais. app/docs/CORTES.md:927; app/docs/LEIS.md:79,117"},
+  {"i":29,"dia":"col226 2026-11-24","certa":"A","trab":669.9,"paga":0,"perto":null,"motivo":"24 18:53:14–25 07:02:54; pausa 02:06:16–03:06:01. Pontas reais. app/docs/CORTES.md:927; app/docs/LEIS.md:80,117"},
+  {"i":30,"dia":"col988 2026-12-17","certa":"B","trab":497.2,"paga":0,"perto":null,"motivo":"17 13:31:46–22:47:53; pausa 16:00:40–16:59:37. Jornada única; teto zera antecipada. app/docs/CORTES.md:927,3058; app/docs/LEIS.md:113"}
+]
+```
+
+- **Entrada real:** 1–11, 13, 15–16, 18–30. ENTRADA-IGUAL-SAIDA-V2 inclui a antecipação no trabalhado e no noturno dos turnos que cruzam a meia-noite. `app/docs/CORTES.md:927`.
+- **Saída real:** a emenda RAMO2 inclui a prorrogação no trabalhado. A decisão de HE classifica seu pagamento. `app/docs/LEIS.md:117`.
+- **Pausa real:** 2–5, 8–16, 18–20, 22–23, 25, 29–30. Descontar sua duração efetiva. Supressão de até 10 minutos não indeniza. `app/docs/LEIS.md:80,82`.
+- **Dia da jornada:** as marcas da madrugada pertencem ao início previsto do plantão, inclusive quando a entrada atrasa para depois da meia-noite. L-085. `app/docs/LEIS.md:119`.
+- **6:** B acerta os minutos, mas suas jornadas exibidas estão erradas. A saída de 07 às 06:30 encerra o plantão de 06. `app/docs/LEIS.md:119`.
+- **12:** as marcas de 05 às 01:04 e 05:59 pertencem à jornada iniciada em 04. A marca retratada fica excluída. `app/docs/LEIS.md:76,119`.
+- **11, 14:** a última marca após pausa fechada constitui saída, inclusive longe do marco. L-115. `app/docs/LEIS.md:158`.
+- **13:** às 05:00 termina a jornada de 16. A entrada às 08:00 pertence à jornada seguinte, cuja saída ultrapassaria 26h se anexada à anterior. `app/docs/CORTES.md:922`.
+- **17:** jornada de 24h03min30s, com pausas válidas somando 120,4 minutos. A interrupção de 9,55 minutos mantém a continuidade e integra o trabalhado. `app/docs/PROMPTS.md:2852`; `app/ponto/turnos.py:479`.
+- **21:** a saída de 22 às 10:03:30 excede o envelope de 26h, inclusive contado desde o retorno. Somente 314,6 minutos estão fechados. `app/docs/CORTES.md:922,981`.
+- **26:** a segunda jornada, de 41 segundos, pertence ao dia 20, pois o descanso anterior supera 8h. `app/docs/PROMPTS.md:2852`.
+- **Pontualidade:** antecipadas de 7, 20, 22, 24 e 26 conforme os valores indicados; demais jornadas fechadas resultam em zero. Jornadas abertas têm saída definitiva [nao verificado]. `app/docs/LEIS.md:113,118`; `app/docs/CORTES.md:1133`; `app/ponto/motor_calculo_v2.py:60`.
+- **Troca de vínculo:** nenhuma troca dentro de jornada está demonstrada no dado. Aplicação adicional da L-132 [nao verificado]. `app/docs/LEIS.md:155`.
+- **Ressalva de cadastro — 1, 6, 27, 28:** usei a flag indenizável fornecida como declaração válida. Sua trilha [nao verificado]. Sem trilha, o corte determina desconto da pausa e indenização zero, alterando os quatro vereditos para nenhuma. `app/docs/LEIS.md:79`; `app/docs/CORTES.md:984`.
+
+## 28/12 16:33 · sessao f300ba7086b6 · ESCOPO-POR-BASE · construtor · origem=Code
+
+RESUMO: achado | produto 247 de 290, teste 263 de 330 | proximo: Code conferir RED, mutantes e suíte | onde: app/core/views_contas_setores.py:141
+
+Lote 1 construído nos oito arquivos autorizados. A área Atividades fica para o lote 2. A execução dos testes está **[não verificado]**, conforme o rito do construtor. [nao verificado]
+
+### Decisões
+
+| Decisão | Implementação |
+|---|---|
+| D-1 | Guarda, rota e GET preservados. `app/core/views_contas_setores.py:28` |
+| D-2 | Etiqueta de avaliação e dois quadros da barra da casa. `app/templates/core/config/contas_setores.html:29` |
+| D-3 | Pílulas e filtro compartilham a mesma função, com preservação de `grupo` e `app`. `app/core/views_contas_setores.py:76,202` |
+| D-4 | Quatro colunas, pessoa ligada, setor por extenso e busca pelo novo código. `app/templates/core/config/_contas_setores_contas.html:3` |
+| D-5 | Prefixos numéricos e exceção exata GERENCIAJULIANI. `app/core/regra_contas_setores.py:3` e `app/core/views_contas_setores.py:59` |
+| D-6 | Barra e frase derivadas dos mesmos 14 módulos. `app/core/views_contas_setores.py:164` |
+| D-7 | Último acesso local e destaque de Sem registro. `app/templates/core/config/_contas_setores_contas.html:26` |
+| D-8 | Cinco botões de setor, seleção, endereço e foco. `app/templates/core/config/contas_setores.html:70` |
+| D-9 | Cinco blocos exclusivos e linha discreta, com tratamento de Em parte. `app/core/views_contas_setores.py:141` |
+| D-10 | Mensagens de acesso integral e setor indefinido. `app/templates/core/config/_contas_setores_conta.html:14` |
+| D-11 | Uso, pessoa ligada e último acesso. `app/templates/core/config/_contas_setores_conta.html:31` |
+| D-12 | Direitos acompanhados, descrições e ressalva do Campo. `app/templates/core/config/_contas_setores_conta.html:36` |
+| D-13 | Cinco colunas de setores, contagens, cartões e notas. `app/templates/core/config/_contas_setores_setores.html:2` |
+| D-14 | Lista e setores responsivos, gaveta com largura adaptável. `app/templates/core/config/contas_setores.html:5,83`. Aparência no navegador [não verificado]. |
+| D-15 | Botões de setor com uma palavra e ação de comparação. `app/templates/core/config/_contas_setores_conta.html:10` |
+| D-16 | Acrescentado o ícone `contas`, com duas pessoas. Setores reutiliza `lote`. `app/templates/core/_icone_barra.html:8` |
+| D-17 | Preservada a leitura de direitos e pessoas em lote. Consultas efetivas [não verificado]. `app/core/views_contas_setores.py:104,173,213` |
+
+### RED-CERTO
+
+Defeitos identificados na BASE e mutantes propostos para execução pelo Code. Resultados de execução [não verificado].
+
+| RED | Antes → depois | Mutante a conferir |
+|---|---|---|
+| U1 | `Ganha` e `Perde` → `Hoje mexe em 13, depois faz 4, só vê 5 e 5 não aparecem`, quatro blocos conferidos pelo nome. `app/core/tests/test_contas_setores_sombra.py:283` | Classificar `('Nada', 'Vê')` em Passa a só ver. |
+| U2 | `return modulos` → `blocos_da_virada(modulos)`, com fechamento dos nove pares. `app/core/tests/test_contas_setores_sombra.py:313` | Classificar `('Vê', 'Vê')` em Passa a só ver. |
+| U3 | Filtro somente `setor`, `q` → `_filtrar_grupo(contas, grupo)`. `app/core/tests/test_contas_setores_sombra.py:343` | Construir a lista com todas as contas, ignorando o grupo escolhido. |
+| U4 | `startswith(prefixo)` → `CODIGOS_EXATOS` e sufixo numérico. `app/core/tests/test_contas_setores_sombra.py:378` | Retirar a exceção exata de Gerência ou a condição `numero.isdigit()`. |
+| U5 | Coluna `Hoje` → marca `hoje em parte`, Tem e Falta. `app/core/tests/test_contas_setores_sombra.py:407` | Retirar `Em parte` da contagem de mexe. |
+| U6 | `pessoas.get(conta.pk, 'Vaga')` → pessoa vazia e `Falta dizer quem é` na gaveta. `app/core/tests/test_contas_setores_sombra.py:419` | Restaurar o valor padrão `Vaga`. |
+| U7 | GERENCIAJULIANI indefinida → cenário de teste `(12, 0)`. `app/core/tests/test_contas_setores_sombra.py:436` | Contar como ganho apenas módulos cujo nível anterior era Nada, eliminando ganhos de Vê para Faz. |
+| U8 | `Ainda não tem conta` e lista simples → cartões, contagens e notas. `app/core/tests/test_contas_setores_sombra.py:445` | Substituir `numeros[setor]` por zero ou eliminar as notas específicas. |
+| U9 | `#comparar-setor`, larguras 1366 e 480 → botões, quatro combinações de casca e largura, comparação e recarga. `app/core/tests/test_smoke_contas_setores.py:107` | Retirar a regra responsiva de empilhamento da lista ou a atualização de `ver_como` no endereço. |
+
+### Testes antigos ajustados [nao verificado]
+
+| Teste | Antes → depois | [nao verificado]
+|---|---|
+| DadosContas | Acrescentadas JSP04 e GERENCIAJULIANI. `app/core/tests/test_contas_setores_sombra.py:51` |
+| R3 | Descrição dos direitos parciais → descrição e marca `hoje em parte`. `app/core/tests/test_contas_setores_sombra.py:126` |
+| R5 | Campo recusado → Campo aceito, setor desconhecido ainda recusado e novas mensagens. `app/core/tests/test_contas_setores_sombra.py:150` |
+| R7 | Lista de nomes → nomes extraídos dos cartões com notas, conservando a matriz esperada. `app/core/tests/test_contas_setores_sombra.py:191` |
+| R8 | `Ainda não tem conta` → `Nenhuma conta ainda`. `app/core/tests/test_contas_setores_sombra.py:247` |
+| R9 | Seletor JSP06 → botões JSP04, recarga e verificações em 1440 e 375. `app/core/tests/test_smoke_contas_setores.py:107` |
+| R10 | Ressalva dentro de `<li>` → ressalva no pé da coluna Campo, com ausência em Supervisão. `app/core/tests/test_contas_setores_sombra.py:270` |
+
+Preservados os testes de guarda, dos 33 direitos e das consultas. `app/core/tests/test_contas_setores_sombra.py:88,140,175`
+
+### Achado em vizinho
+
+`app/folha/tests/test_retrato_folha_duas_cascas.py:96,127` enumera telas da barra apenas quando o `extends` referencia uma casca literal. A tela Contas e setores usa `base_tpl`, portanto escapa dessa enumeração. O selo vizinho precisa contemplar as duas cascas dinâmicas. Mantido conforme a guarda do brief.
+
+### Conferência pendente
+
+- Sintaxe Python conferida por AST nos quatro arquivos Python alterados. `git diff --check` sem erros.
+- RED, mutantes, suíte, consultas efetivas, navegador e sonda das 27 contas de produção [não verificado]. [nao verificado]
+- Sintaxe JavaScript por Node [não verificado]. Executável indisponível na cópia.
+- O smoke exige viewport de exatamente 375 px. A entrega dessa largura pelo navegador do executor precisa ser conferida. `app/core/tests/smoke_feriado_chromium.js:28,341`
+
+LEI-AKITA: origem=app/core/views_contas_setores.py:141, testemunha=app/colaboradores/mixins.py::tem_acao, RED=U1 a U9, quem-mais-le=só esta tela, juizes novos=0, padrao=Single Source of Truth.
+
+## 28/12 16:31 · sessao a9a2fef2c3c2 · PILHA-DA-BATIDA-RECALCULO-INLINE · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 5 | proximo: gravar a conferencia e abrir a volta curta | onde: CLAUDE.md:31 [nao verificado]
+
+DIVERGENCIA: nenhuma identificada. A separação do pouso do placar atende à L-105 (app/docs/LEIS.md:133).
+
+OBSERVACAO 1. Uma volta, dois pontos, teto de 30 linhas de produto, releitura restrita e parada se algum deles continuar bloqueado respeitam o aval (x_1_aval.txt:1; x_2_a_pergunta.txt:1). O teto de teste é definição técnica (.claude/skills/paradas-e-avais/SKILL.md:43).
+OBSERVACAO 2. A regra sobre achados novos foi expressamente autorizada (x_1_aval.txt:1).
+OBSERVACAO 3. A prova, a volta intermediária, a suíte certificada e a leitura final preservam o rito. Cabe também executar o verificador de import tardio antes de reservar a VM (CLAUDE.md:150-179; app/docs/CORTES.md:2385-2387).
+OBSERVACAO 4. Os dois passos do produto já estão previstos no BACKLOG. O instrumento terá pouso próprio e primeiro efeito medido (app/docs/BACKLOG.md:826; .claude/skills/raias-e-pouso/SKILL.md:46-49,67-72).
+OBSERVACAO 5. P2 e P3 respeitam a autoridade existente de competência entregue e a retirada de código órfão (app/folha/export.py:670; app/docs/LEIS.md:127,139).
+
+NAO VERIFICADO: registro do aval das 16:26, pergunta das 16:16, base 26abb8c2d e código correspondente. A cópia disponível é anterior e não contém `referencias_ausentes` nem `conta_pendente.py` [nao verificado].
+NAO VERIFICADO: números de produção, resultado das provas e preservação efetiva do estado da porta. A conferência é do plano, antes da construção [nao verificado].
 
 ## 28/12 16:29 · sessao b4970cc721e3 · PILHA-DA-BATIDA-RECALCULO-INLINE · verificador · origem=Code
 
@@ -523,59 +663,4 @@ RESUMO: verde | divergencias 0 | observacoes 6 | proximo: decisao do LACO antes 
 **NAO VERIFICADO:** código do commit 38ae84360, suas duas migrations e reprodução independente dos cinco bloqueios.
 **NAO VERIFICADO:** incidência específica dos casos (2) e (3) em produção pela sonda fornecida.
 
-## 28/12 15:49 · sessao 7620022ea318 · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 5 | proximo: construtor em copia nova | onde: app/docs/CORTES.md:927
-
-DIVERGENCIA: nenhuma comprovada. A opção (a) autoriza separar a entrada antecipada e guardar o restante, inclusive o caso de origem. app/docs/RELATO.md:3; x_1_aval.txt:1.
-
-OBSERVACAO 1: A regra única deve aproveitar o mesmo predicado da saída, incluindo a opção e a flag do motor. Testar somente se cruza a meia-noite seria insuficiente para excluir Partido, Plantão e Intermitente. app/ponto/motor_calculo_v2.py:2016-2027.
-
-OBSERVACAO 2: A base da HE hoje guarda apenas o limite da saída. A entrada antecipada exige preservar também o limite inicial, publicado pelo motor e consumido pelos dois leitores. app/ponto/motor_calculo_v2.py:2058; app/ponto/calculador/periodo.py:778; app/ponto/calculador/alimentacao.py:178.
-
-OBSERVACAO 3: A pontualidade já usa trabalhado mais minutos fora da janela. A prova deve garantir que a entrada antecipada não seja contada duas vezes. app/ponto/motor_calculo_v2.py:1400.
-
-OBSERVACAO 4: Acrescentar à prova zero dias mudados no Partido que cruza. Os 30 dias novos complementam os casos já respondidos pela lei. app/docs/CORTES.md:927; app/docs/LEIS.md:138.
-
-OBSERVACAO 5: Manter o AVISO no RELATO, o PROXIMO e o BACKLOG em dia. O pouso continua sujeito ao rito de mão única e ao aval posterior ao TXT. app/docs/CORTES.md:3082; CLAUDE.md:175-177.
-
-NAO VERIFICADO: registro do aval DIA-PARTE-UM-2812-1541 na cópia, conteúdo das refs, resultados do futuro candidato e cumprimento dos critérios de fechamento. [nao verificado]
-
-## 28/12 15:48 · sessao b841f2798a22 · ESCOPO-POR-BASE · verificador · origem=Code
-
-RESUMO: vermelho | divergencias 1 | observacoes 4 | proximo: separar a chave do c25 | onde: .claude/skills/raias-e-pouso/SKILL.md:45
-
-**DIVERGENCIA 1** — O aval diz “no próximo comboio” (anexo x_1_aval.txt:1), mas a regra determina “conflito de merge = fora do comboio”. O conflito de import também está sujeito a essa regra. Correção mínima: pousar a chave separadamente, sobre a árvore atualizada e certificada. (.claude/skills/raias-e-pouso/SKILL.md:41-45; app/docs/CORTES.md:3120)
-
-**OBSERVACAO 1** — Os dois achados estão expressamente liberados para a lista da obra. A dispensa vale para esses dois casos. (anexo x_1_aval.txt:1; app/docs/RELATO.md:4)
-
-**OBSERVACAO 2** — Subir o import ao topo está autorizado. (app/docs/CORTES.md:2387)
-
-**OBSERVACAO 3** — Exigir suíte verde certificada, APROVA-DIFF, conferência da árvore e merge `--no-ff --no-commit` seguido de deploy no mesmo ato. (app/docs/CORTES.md:2894; .claude/skills/raias-e-pouso/SKILL.md:41-48)
-
-**OBSERVACAO 4** — Miolo em cópia, chave sem migration e virada condicionada à entrega da 12/2026 e ao sim expresso conferem. (app/docs/CORTES.md:2886-2897,3146)
-
-**NAO VERIFICADO** — Identidade do commit, diff da junção, execução das provas, dados de produção e registro do novo aval. A cópia contém o PAREI anterior e código anterior à volta. (app/docs/RELATO.md:4; app/core/credenciais.py:207-224; app/core/views.py:1255-1260)
-
-## 28/12 15:47 · sessao 106a3d78d31d · TXT-RESCISAO-DOMINIO · verificador · origem=Code
-
-RESUMO: vermelho | divergencias 1 | observacoes 6 | proximo: corrigir item 0 e reconferir | onde: app/docs/CORTES.md:1734
-
-**DIVERGENCIA**
-
-1. Item 0 manda abrir opus antes do construtor. O aval x_1:1 não libera essa leitura. A regra das três voltas está suspensa até 30/12 às 18h: “a obra vai a decisao do LACO no Codex e o opus olha so na leitura final”. Correção mínima: substituir o opus antecipado pelo LACO no Codex. app/docs/CORTES.md:1722,1734.
-
-**OBSERVACAO**
-
-1. Os três casos, as duas entradas no BACKLOG, a ordem da fila e o limite dos novos achados respeitam o aval. x_1_aval.txt:1; x_3_a_releitura.md:5-28.
-2. A recusa sem recalcular respeita a L-095. app/docs/LEIS.md:115.
-3. RED primeiro, recorte pela volta_intermediaria e mutantes uma vez na cadeia final, preservada a lista completa. CLAUDE.md:23-24,150-154; app/docs/CORTES.md:921.
-4. O import tardio após o commit está correto. app/docs/CORTES.md:2385-2387.
-5. A volta_intermediaria com motivo de pouso já executa a bateria de host. Basta uma bateria, seguida da leitura final completa e do APROVA-DIFF. bin/volta_intermediaria.sh:75-80; app/docs/CORTES.md:907; .claude/skills/codex-e-agentes/SKILL.md:29-34.
-6. O anexo conta 173 desligados, mas registra 134 montagens e 38 erros, totalizando 172. Conferir essa diferença antes do pouso. x_4_as_medidas.txt:4,12-16. [nao verificado]
-
-**NAO VERIFICADO**
-
-- Registro do aval das 15h40 nos documentos da cópia, conteúdo do commit 38ae84360 e incidência produtiva dos três defeitos [nao verificado].
-
-_8025 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8028 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
