@@ -1,7 +1,60 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 00:21** · publicado em **28/12/2026 00:21** (UTC-3)
+> Ultima resposta processada: **28/12/2026 00:22** · publicado em **28/12/2026 00:23** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 00:22 · sessao 78be514e4ee3 · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 10 | proximo: leitura da origem e brief do construtor | onde: x_1_aval.txt:5 [nao verificado]
+ITENS: (1) verde | (2) verde | (3) verde | (4) verde | (5) verde | QUEM E VEZ verde | ! DO MOTOR verde | EMENDA verde | Proibido verde. x_1_aval.txt:5-13. [nao verificado]
+
+## DIVERGENCIA
+
+Nenhuma regra viva não emendada apresentou conflito comprovado com o aval.
+
+## OBSERVACAO
+
+**1. Item (1) — verde.** Aproveitar o mapa, o parecer e os casos existentes é compatível com o DIA-TABELA-PAR-COM-DIA. Completar o censo dos leitores da entrada efetiva atende à LEI-AKITA 5. `app/docs/CORTES.md:1662`, `CLAUDE.md:22-23`.
+
+**2. Item (2) — verde. Os cortes citados conferem.** [nao verificado]
+
+- V6 mantém Base 3 h, Partido 0 h, Plantão 8 h e pausa declarada pela ata sem teto próprio. Previsto+4 h vira aviso e 26 h permanece como corte. `app/docs/PROMPTS.md:2852`.
+- TETO-VIRA-AVISO reafirma essa regra mesmo após o encerramento da PAR. Nenhum corte posterior encontrado substitui esses limites. `app/docs/CORTES.md:911`.
+- Os limites temporais valem dentro do mesmo vínculo. A troca de vínculo continua separando jornadas pela L-132. `app/docs/LEIS.md:155`.
+- ENTRADA-IGUAL-SAIDA-V2 recupera trabalhado e noturno somente no 12x36 e Comercial que cruzam a meia-noite, preservando a regra de HE e pontualidade. `app/docs/CORTES.md:916`, `app/docs/PROMPTS.md:14`.
+- A NOTURNO encerrou sem publicar essa cura. Seu encerramento não revogou a regra. `app/docs/BACKLOG.md:2165`, x_02_DUAS-RESPOSTAS-2612-0805.txt.
+
+**3. Item (3) — verde.** Gabarito pela lei, frota pela função real, leitura cega das mudanças adicionais e exclusão da comp 09 são compatíveis com a L-110. O minuto de arredondamento vale para comparação, conforme o próprio aval. `CLAUDE.md:27-29,41-46`, `app/docs/LEIS.md:138`, `x_1_aval.txt:7`. A composição dos 174 casos está [nao verificado].
+
+**4. Item (4) — verde.** O portão certifica o candidato em cópia. A origem que depender de intervenção no motor além da entrada exige causa demonstrada e registro. O portão do caso de origem para eventual pouso continua devido. `x_1_aval.txt:8,14`, `CLAUDE.md:47-49`. [nao verificado]
+
+**5. Item (5) — verde.** Os lugares registrados somam 23: 2+1+14+3+1+1+1. A tolerância vem depois. Nenhuma dessas peças ganha construtor agora. `x_1_aval.txt:9`, `app/docs/BACKLOG.md:1870`.
+
+**6. QUEM E VEZ e ! DO MOTOR — verdes. O Codex pode construir.**
+
+- O aval explícito satisfaz a zona inviolável do motor. `CLAUDE.md:123`.
+- O motor saiu expressamente da lista proibida ao Codex. `bin/codex_pergunta.sh:318-337`.
+- O motor também está fora da lista fechada da cláusula pétrea. `CLAUDE.md:344-351`, `bin/codex_pergunta.sh:344-358`.
+- O Codex construtor é o responsável pela implementação autorizada, inclusive em `janela_he.py` se necessário. `CLAUDE.md:329-335`, `x_1_aval.txt:6,11`.
+- A precedência das obras em andamento e do ensaio da sombra permanece respeitada. `x_1_aval.txt:10`, `app/docs/BACKLOG.md:8-9`.
+
+**7. Proibido — verde. Catracas.** [nao verificado]
+
+- `test_CATRACA_linhas_reais_congeladas_exigem_registro_no_mesmo_commit` conserva o nome antigo, mas compara contagens por função e padrão. O teste `test_MORDE_deslocar_ocorrencias_sem_mudar_contagem_passa` confirma expressamente que deslocar linhas passa. `app/core/tests/test_medida_turno_do_par.py:558-577`.
+- A catraca de dia civil registra função, expressão AST e ordinal. Linhas físicas servem para diagnóstico. `app/ponto/tests/test_contract_no_batida_date.py:111-145,427-433`.
+- A cópia deve preservar essas catracas. Se mudar efetivamente algum sítio registrado, composição ou contagem, o vermelho precisa ser apresentado ao Ronald. `app/core/tests/test_medida_turno_do_par.py:503-564`, `x_1_aval.txt:13`.
+- O resultado dos testes sobre o candidato ainda está [nao verificado]. [nao verificado]
+
+**8. EMENDA — verde. Registros anteriores encontrados:** [nao verificado]
+
+- `app/docs/CORTES.md:1317,1330` devolvia herança à VAO e propositor à bateria V3. Emenda expressa em `x_1_aval.txt:12`.
+- `app/docs/CORTES.md:1674` ainda menciona a herança com a VAO, no histórico da medida.
+- `app/docs/BACKLOG.md:2441` já registra a transferência do sítio :2691 à DIA e mantém o restante da VAO condicionado ao 20/20. Compatível com a transferência parcial.
+- A nova destinação consta no recorte vivo entregue. Outra linha vigente com comando contrário não foi encontrada. `x_13_recorte_vivo.md:2-7`.
+
+**9. Efeito sobre outras obras.** A APOSENTA-ORACULO perde a espera pela INTERVALO e TOLERANCIA e passa a ser a peça posterior ao propositor. A parte restante da VAO conserva sua condição. Nenhuma outra construção é liberada ou estacionada pelo aval. `x_1_aval.txt:9,10,12`, `x_13_recorte_vivo.md:3-4`.
+
+**10. Rito da execução.** Evidenciar RED antes da cura, executar a volta intermediária com os contratos estruturais e conferir o aviso C9, cujo leitor atual consome pares separados pelo teto. A suíte inteira e o opus final pertencem ao eventual pouso, sujeito a novo aval. `CLAUDE.md:22-23,150-154,176-177`, `app/docs/CORTES.md:910`, `app/ponto/services/teto_na_lista.py:68`, `x_1_aval.txt:14`.
 
 ## 28/12 00:21 · sessao 0418efc930d9 · TXT-RESCISAO-DOMINIO · construtor · origem=Code
 
@@ -1979,69 +2032,4 @@ Todos são testes propostos, ainda não executados [nao verificado]. [nao verifi
 
 [truncado em 20000 de 39137 caracteres]
 
-## 28/12 00:03 · sessao 443f354d03e0 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
-
-RESUMO: achado | proximo: ajustar a expectativa vizinha e certificar R1–R9 pela sessão | onde: app/chamados/tests/test_resolver_decide.py:221
-
-### Decisões implementadas
-
-- **D-1.** POST exclusivo, com guarda Resolver, identidade assinada do caso e vínculo entre chamado e colaborador. `app/chamados/views_resolver.py:515`
-- **D-2.** Conversa integral, com carimbo DP restrito aos IDs apresentados e ao autor colaborador. `app/chamados/services/resolver_caso.py:300`
-- **D-3.** Telefone opcional com link `tel:`. `app/templates/chamados/partials/_resolver_pessoa.html:21`
-- **D-4.** Auditoria estrita `responder_admin`, registrando quantidade, estado e resultado efetivos. Leitor humano atualizado. `app/chamados/services/fio.py:1121`, `app/core/atos_de_gestao.py:354`
-- **D-5.** Aviso NOTA dentro da transação do efeito. `app/chamados/views_resolver.py:526`, `app/chamados/services/fio.py:1126`
-- **D-6.** Imports conforme as dependências existentes. `app/chamados/views_resolver.py:14`, `app/chamados/services/resolver_caso.py:22`, `app/chamados/services/fio.py:1112`
-- **D-7.** Formulário com contexto de volta condicional, CSRF e reaproveitamento do envio e da releitura da gaveta. `app/templates/chamados/partials/_resolver_pessoa.html:116`, `app/templates/chamados/partials/_js_resolver.html:653`
-
-### REDs e mutantes a plantar
-
-Todas as referências de testes abaixo pertencem a `app/chamados/tests/test_resolver_conversa.py`. Execução e mordida dos mutantes [nao verificado].
-
-| RED | Queda esperada na BASE | Mutante, antes → depois |
-|---|---|---|
-| R1, linha 48 | Ausência de “Ver a conversa” | Inserir `resolver_caso.conversa_integral(ch)` no GET, após a seleção do chamado. `views_resolver.py:478` |
-| R2, linha 56 | Porta ausente | `chamado=chamado, autor_tipo='colaborador', pk__in=[...]` → `chamado__colaborador=chamado.colaborador, autor_tipo='colaborador'`. `resolver_caso.py:303` |
-| R3, linha 74 | Porta ausente | Remover `_exige_acesso(request)` ou retirar `colaborador_id=colaborador_id` da consulta. `views_resolver.py:518,525` |
-| R4, linha 96 | Porta ausente | Remover `pk__in=[mensagem.pk for mensagem in mensagens]`. `resolver_caso.py:304` |
-| R5, linha 119 | Atalho ausente | Remover `{% if telefone %}` e seu `{% endif %}`. `_resolver_pessoa.html:21` |
-| R6, linha 125 | Porta ausente | Acrescentar `chamado.transicionar('resolvido', request.user)` após `conversa_integral(chamado)`. `views_resolver.py:527` |
-| R7, linha 166 | Evento administrativo ausente | `evento('responder_admin', ...)` → `evento('responder', ...)`. `fio.py:1122` |
-| R8, linha 177 | Trilha da recusa ausente | Mover `_registrar()` da linha 1190 para antes da tentativa de transição, na linha 1162, quando `tipo` ainda contém `'sucesso'`. `fio.py:1162,1190` |
-| R9, linhas 147 e 196 | Porta e produtor NOTA ausentes | Retirar `with transaction.atomic():` da conversa, desindentando seu corpo. Para Responder, mover `lavra.avisar_ato_resolver(...)` para depois da transação do escritor. `views_resolver.py:526`, `fio.py:1131,1190` |
-
-### Contagem de linhas que entram
-
-| Produto | Linhas |
-|---|---:|
-| `app/chamados/services/fio.py:1106` | 52 |
-| `app/chamados/services/lista_resolver_lavrada.py:297` | 1 |
-| `app/chamados/services/resolver_caso.py:300` | 9 |
-| `app/chamados/urls.py:35` | 1 |
-| `app/chamados/views_resolver.py:501` | 39 |
-| `app/core/atos_de_gestao.py:354` | 3 |
-| `app/templates/chamados/partials/_js_resolver.html:468` | 11 |
-| `app/templates/chamados/partials/_resolver_pessoa.html:3` | 16 |
-| **Produto / teto** | **132 / 150** |
-| **Testes / teto** (`app/chamados/tests/test_resolver_conversa.py:1`) | **212 / 230** |
-
-### Imports novos
-
-- Topo de `views_resolver.py:14,23-24` — `render_to_string`, `AvisoResolver` e `lista_resolver_lavrada`.
-- Topo de `resolver_caso.py:22` — `nota`.
-- Locais do escritor compartilhado, seguindo o padrão de dependências do fio — `evento`, `lista_resolver_lavrada`, `AvisoResolver` e `AtoDoPlantioMudou`. `app/chamados/services/fio.py:1112-1115`
-
-### Achado pendente
-
-Nenhum teste vizinho foi editado, conforme a lista fechada do brief. A expectativa abaixo precisa de ajuste autorizado antes da certificação. [nao verificado]
-
-Em `app/chamados/tests/test_resolver_decide.py:217-222`, o teste **Só responder** ainda exige `self.assertFalse(self.avisos().exists())`. A decisão D-5 exige agora um aviso NOTA quando a mensagem é registrada, mesmo mantendo o chamado aberto. O conflito é identificável por leitura do código. Sua execução está [nao verificado].
-
-### Conferência
-
-O RED de GET verifica ausência de INSERT, UPDATE e DELETE com mensagens não lidas presentes. `app/chamados/tests/test_resolver_conversa.py:48`
-
-Sintaxe Python conferida por AST e `git diff --check` sem apontamentos. Suíte, REDs executados, mutantes plantados, navegador, Ruff, mypy e desempenho [nao verificado]. [nao verificado]
-
-LEI-AKITA: origem=app/chamados/services/fio.py:1106, testemunha=app/chamados/services/nota.py:126, RED=R1–R9, quem-mais-le=Central (`app/chamados/services/painel.py:364`), canal textual (`app/chamados/canal.py:35`), trilha de gestão (`app/core/atos_de_gestao.py:354`), juizes novos=0, padrao=Single Source of Truth.
-
-_7755 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7756 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
