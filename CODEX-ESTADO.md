@@ -1,7 +1,54 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 22:09** · publicado em **27/12/2026 22:14** (UTC-3)
+> Ultima resposta processada: **27/12/2026 22:15** · publicado em **27/12/2026 22:16** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 22:15 · sessao 669a8bdb4363 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED-CERTO, verificador e opus final | onde: app/chamados/views.py:855
+
+### Entrega na cópia
+
+- Predicado de acesso compartilhado entre Central e Resolver. `app/chamados/views.py:53`, `app/chamados/views_resolver.py:42`.
+- Pílula Resolver sem número, com empresa selecionada, lado correspondente e espera visível, junto ao Raio-X. `app/templates/chamados/painel_gestao.html:252,393`.
+- Retorno integral pelos filtros efetivos dos parciais HTMX. O envelope acompanha motivo, lado, filtros e paginação, preservando a assinatura do recorte. `app/chamados/views_resolver.py:271,305,314`, `app/templates/chamados/resolver.html:40,109`.
+
+### Matriz RED e mutantes
+
+| RED | Teste e queda esperada na BASE | Mutante a plantar | [nao verificado]
+|---|---|---|
+| L1 | Pílula ausente para gestor autorizado. `app/chamados/tests/test_resolver.py:155` | Em `views.py:53`, substituir o predicado por `return _is_gestor(user)`. |
+| L2 | Link ausente para os três verbos. `app/core/tests/test_setas_voltar_origem.py:143` | Em `painel_gestao.html:401`, substituir o mapeamento de lado por `lado: 'resolver'`. |
+| L3 | Retorno pelos filtros do parcial ausente. `app/core/tests/test_setas_voltar_origem.py:156` | Em `painel_gestao.html:396`, substituir a leitura de `efetivos` por `location.search.slice(1)`. |
+| L4 | Envelope perdido na troca de motivo. `app/chamados/tests/test_resolver.py:187` | Em `views_resolver.py:314`, substituir `{**filtros, **origem}` por `filtros`. |
+| L5 | Envelope perdido após a troca de lado. `app/chamados/tests/test_resolver.py:210` | Em `core/respostas.py:89`, substituir `permitida = _destino_permitido(request, origem)` por `permitida = bool(origem)`. |
+| L6 | Pílula ausente. `app/chamados/tests/test_resolver.py:166` | Em `views.py:855`, importar `resolver` no topo e acrescentar `resolver.fila({}, '', None, timezone.now(), user=request.user)` para obter uma contagem global. |
+
+Execução dos REDs, mutantes e suíte inteira reservada ao Code e ao verificador, conforme `app/docs/CORTES.md:2939`. Resultados [nao verificado].
+
+### Apetite
+
+| Categoria | Linhas acrescentadas | Teto |
+|---|---:|---:|
+| Produto | 66 | 120 |
+| Testes | 137 | 150 | [nao verificado]
+
+Contagem por `git diff --numstat` dos seis arquivos alterados.
+
+### Imports novos
+
+Todos no topo dos módulos.
+
+- `tem_acao`, `reverse` — `app/chamados/views.py:13,19`.
+- `_pode_abrir_resolver`, `contexto_volta` — `app/chamados/views_resolver.py:25,31`.
+- `patch`, auxiliares de URL e `Pagina` — `app/chamados/tests/test_resolver.py:3,24`.
+- `ChamadoColaborador` — `app/core/tests/test_setas_voltar_origem.py:19`.
+
+### Conferência
+
+A, B e C preservados pelo envelope da casa, com validação do destino em `app/core/respostas.py:80-121`. Sintaxe Python conferida por AST e `git diff --check` sem achados. Navegador e sintaxe JavaScript por Node [nao verificado], executáveis indisponíveis na cópia.
+
+LEI-AKITA: origem=app/templates/chamados/partials/_lista_chamados.html:2, testemunha=app/core/respostas.py:80, RED=L1-L6, quem-mais-le=Central/Resolver, juizes novos=0, padrao=Single Source of Truth
 
 ## 27/12 22:09 · sessao a1a3f169e917 · TXT-RESCISAO-DOMINIO · leitura · origem=Code
 
@@ -1584,19 +1631,4 @@ HEAD independente, execução do RED de B8, mutantes, pista, demais selos e prod
 - Imports equivalentes também existem em `app/chamados/services/resolver_he.py:12–15`, `app/chamados/services/limbo_folgas.py:14–16`, `app/chamados/signals.py:15–16,410` e `app/chamados/views.py:22,29`.
 - Os extratores AST, por construção, compilam declarações selecionadas, sem executar imports do módulo (`app/chamados/tests/e4_apoio.py:8–19,52–75`). Nenhum dos extratores encontrados exercita os novos ramos que dependem desses imports. Todos os resultados de execução posteriores ficam [nao verificado].
 
-## 27/12 21:47 · sessao d06f02316b2d · - · - · origem=Ronald (tmux)
-
-Leitores confirmados para a sonda:
-
-- Validação em lote e classes. `app/chamados/services/validacao.py:1371-1412,1452-1475`.
-- Eleição de disputa por chamado em lote. `app/chamados/services/fio.py:121-195`.
-- Perguntas vivas em lote. `app/chamados/juizes.py:2717-2731,2865-2888`.
-- Corrigíveis por disputa. `app/chamados/juizes.py:1986-1992`.
-- Órfãos e causas de exclusão. `app/chamados/services/disputa_emissao.py:845-894`.
-- Dias do fato em lote. `app/chamados/juizes.py:197-256`.
-- Divergência de data. `app/chamados/services/fio.py:40-106`.
-- Cobrança e exclusões de competência. `app/chamados/services/verbos.py:30-61`, `app/chamados/services/cobranca_folha.py:29-79`.
-
-As referências, ressalvas e propostas de implementação foram encaminhadas ao agente principal. Tempo em produção e equivalência final das portas sob trava [nao verificado].
-
-_7702 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7703 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
