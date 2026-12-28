@@ -1,7 +1,64 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 03:30** · publicado em **28/12/2026 03:31** (UTC-3)
+> Ultima resposta processada: **28/12/2026 03:36** · publicado em **28/12/2026 03:36** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 03:36 · sessao 210ad3ac447f · PILHA-DA-BATIDA-RECALCULO-INLINE · construtor · origem=Code
+
+RESUMO: verde | produto 228 de 240, teste 300 de 300 | proximo: Code executar RED-CERTO, mutantes e suíte | onde: app/ponto/registro_batida.py:177
+
+Diff construído na cópia, sem commit. A análise sintática passou. A certificação dos testes permanece **[nao verificado]**. [nao verificado]
+
+## Decisões
+
+| Decisão | Construção |
+|---|---|
+| L1-1 | Chave por empresa, desligada por ausência e preservada pelo POST antigo. `app/colaboradores/services/estrutura.py:18,29` |
+| L1-2 | Consulta da chave antes da transação, exclusivamente para origem app. `app/ponto/registro_batida.py:177` |
+| L1-3 | Reutilização da ordem Empresa → Colaborador, com releitura e deduplicação sob trava. `app/ponto/services/fechamento.py:2471` |
+| L1-4 | União dos dias julgados e competência pela autoridade existente. `app/ponto/registro_batida.py:295` |
+| L1-5 | Pedido individual por batida e competência, pelo escritor único. `app/ponto/portas/celula.py:1748` |
+| L1-6 | Representante na própria competência ou conta imediata. `app/ponto/portas/celula.py:1763` |
+| L1-7 | Savepoint da emissão inteira e fallback pela autoridade financeira em modo estrito. `app/ponto/registro_batida.py:314` |
+| L1-8 | Marca no INSERT, quitação estrita e consulta das obrigações dos últimos seis dias. `app/ponto/registro_batida.py:249,345,349` |
+| L1-9 | Isolamento individual dos cinco efeitos defensivos no caminho ligado. `app/ponto/signals.py:23,174,258,278` e `app/ponto/realtime.py:26` |
+| L1-10 | Onboarding pelo callback de commit, com propagação do erro. `app/colaboradores/signals.py:88,106` |
+
+O censo encontrou cinco receivers de `post_save` da batida, um deles com dois efeitos. `app/ponto/signals.py:49,55,171,251` e `app/colaboradores/signals.py:88`.
+
+## RED e defeito plantado
+
+Todos os casos abaixo foram escritos. Execução e morte dos mutantes **[nao verificado]**.
+
+| Prova | Mutante descrito em trecho literal |
+|---|---|
+| Chave por empresa e POST antigo. `app/colaboradores/tests/test_empresa_recalculo_fila.py:12` | Remover `empresa_id=empresa_id` do filtro ou substituir o retorno por `return True`. |
+| OFF pelas três portas. `app/ponto/tests/test_selo_chokepoint_escrita.py:589` | Envolver o corpo de `registrar_batida` em `with transaction.atomic():` antes da consulta da chave. |
+| Commit conjunto e resposta anterior à conta. `app/ponto/tests/test_batida_recalculo_fila.py:64` | `_pedir_conta_da_batida(batida, dias, quando, motivo)` → `transaction.on_commit(lambda: _pedir_conta_da_batida(batida, dias, quando, motivo))`. |
+| Reenvio e segunda marca. `app/ponto/tests/test_batida_recalculo_fila.py:93` | Inserir antes da emissão `if EventoCelula.objects.filter(celula_id=cel.pk, pedido_recalculo__isnull=False, recalculado_em__isnull=True).exists(): continue`, importando o modelo. |
+| Representante da competência. `app/ponto/tests/test_batida_recalculo_fila.py:100` | `celulas.filter(data__range=janela).order_by('data').first()` → `celulas.order_by('data').first()`. |
+| Ausência de célula. `app/ponto/tests/test_batida_recalculo_fila.py:107` | `contar(faltantes)` → `pass`. |
+| Segundo INSERT falha. `app/ponto/tests/test_batida_recalculo_fila.py:112` | Trocar o `with transaction.atomic():` da emissão inteira por `with nullcontext():` e envolver cada INSERT em seu próprio `transaction.atomic()`. |
+| Recomposição, cartório, notificação, reconciliação e adesão. `app/ponto/tests/test_batida_recalculo_fila.py:132` | Cinco mutantes individuais. Substituir cada isolamento por `with nullcontext():`; no cartório, substituir `usando_savepoint=usando` por `usando_savepoint=None`. |
+| Falha tripla e marca de nascimento. `app/ponto/tests/test_batida_recalculo_fila.py:149` | Retirar `campos['tipo_registro'] = 'FILA'` do pré-INSERT e gravar a marca posteriormente. |
+| Consulta da obrigação. `app/ponto/tests/test_batida_recalculo_fila.py:149` | `~Exists(pedido), ~Exists(quitacao)` → `~Exists(quitacao)`. |
+| Sexto efeito. `app/ponto/tests/test_batida_recalculo_fila.py:173` | `transaction.on_commit(marcar)` → `marcar()`. |
+| Manual e competência guardada. `app/ponto/tests/test_batida_recalculo_fila.py:188` | Retirar `origem == 'app' and` da bifurcação ou reduzir a condição estrita para `if not processados:`. |
+| Exclusão física da obrigação excepcional. `app/ponto/tests/test_batida_recalculo_fila.py:149` | Substituir `evento('recalculo_batida_excluida', ...)` por `pass`. |
+
+## Selos vizinhos
+
+- Declaração de configuração atualizada pela frase do aval que introduz a chave no cadastro da empresa. `app/core/tests/test_contract_configuracao_nao_mente.py:253`
+- Ensaios em memória adaptados ao percurso OFF, com a frase autorizadora citada ao lado. `app/ponto/tests/test_dedup_retratada_c1.py:47`, `app/ponto/tests/test_os6_turno_aberto_saida.py:401`, `app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:101`
+- Acrescentado cenário APP/OFF que compara SQL em ordem, callbacks, resposta e mensal contra o corpo preservado da BASE. Medição efetiva do delta **[nao verificado]**. `app/ponto/tests/test_selo_chokepoint_escrita.py:589`
+
+## O que o lote 2 recebe
+
+- Pedidos identificados por `tipo='batida'`, `batida_id`, colaborador, empresa, competência, dias, motivo e autoria. `app/ponto/portas/celula.py:1770`
+- Consulta `batidas_sem_pedido_recalculo(agora=...)` e testemunhas estritas da falha dupla. `app/ponto/registro_batida.py:339,349`
+- Proteção adicional contra perda da obrigação por exclusão física. O lote 2 deverá consumir também a trilha `recalculo_batida_excluida`, com identidade e dias preservados. `app/ponto/registro_batida.py:533`
+
+**Pendente de certificação:** RED, mutantes, suíte, igualdade OFF contra a BASE histórica, commit observado pelo PostgreSQL e comportamento financeiro da guarda **[nao verificado]**. [nao verificado]
 
 ## 28/12 03:30 · sessao 421805ca25d7 · BOTAO-PRESO-NO-ENVIANDO · construtor · origem=Code
 
@@ -1008,18 +1065,4 @@ RED10/59 e RED33 (`app/core/tests/test_chave_contas.py:143,352,534`): C redefine
 
 Observação: o token WebView pendente sobrevive à troca de senha durante seu TTL de 120 segundos (`app/core/models.py:391`, `app/core/views.py:1253-1258`). A existência concreta desse token em produção está [nao verificado].
 
-## 28/12 02:31 · sessao 6bf0a5632fed · - · - · origem=Ronald (tmux)
-
-- **2 — SALDO, herdado.** EmpresaAdmin conserva a exclusão nativa, que elimina setores e, pelo sinal, seus grupos e vínculos. A sonda mede zero contas comuns com `delete_empresa`. A concessão está protegida nas telas de Usuários, Grupos e quadro. Porta vizinha, com risco condicionado a concessão futura. `app/colaboradores/admin.py:7-19`, `app/colaboradores/models.py:604-607`, `app/colaboradores/signals.py:35-43`, `app/core/admin.py:113-146,185-201`, `app/core/views_quadro.py:15-26`.
-
-- **3 — SALDO, herdado.** A alteração/exclusão administrativa de aparelhos permanece possível mediante permissão nativa. A sonda mede zero comuns com essas permissões e zero colaboradores vinculados diretamente a superusuários. A permissão de adicionar aparelhos permanece [nao verificado]. `app/colaboradores/admin.py:74-97`, `app/colaboradores/models.py:902-904`, `app/core/admin.py:113-146`.
-
-- **6 — BLOQUEIA, regressão criada.** A obra introduziu `User.select_for_update` antes da desvinculação por `SET_NULL`, enquanto o desligamento trava Colaborador antes de User. Existe um staff ligado a colaborador na sonda. A simultaneidade efetiva permanece [nao verificado]. `app/core/admin.py:136-138,168-180`, `app/colaboradores/models.py:351`, `app/colaboradores/services/desligamento.py:160-186`, `CLAUDE.md:166-171`.
-
-Cura proposta para 6, aproximadamente 12 linhas de produto e 25 de teste. Reutilizar `credenciais._travar`, que delega a ordem dos colaboradores ao escritor único, antes de travar contas. Aplicar somente à exclusão individual e em massa. `app/core/credenciais.py:62-67`, `app/colaboradores/services/colaborador.py:72-81`, `app/chamados/models.py:3246-3258,3306-3311`.
-
-RED em `app/core/tests/test_chave_contas.py:384-393`, com usuários efetivamente ligados e POST administrativo individual e coletivo. Capturar SQL conforme `app/colaboradores/tests/test_ligacao_conta.py:153-163`, exigir trava da tabela Colaborador antes da tabela User e comprovar exclusão com `usuario_id=None`. Plantar novamente a chamada individual `_travar_objeto(request, object_id)` sem trava precedente e, no lote, `contas = list(queryset.select_for_update().order_by('pk'))`.
-
-Nenhum arquivo alterado. Uma janela de leitura de `app/core/admin.py:42-205` ultrapassou o limite solicitado.
-
-_7829 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7830 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
