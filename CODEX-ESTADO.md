@@ -1,9 +1,9 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 22:58** · publicado em **27/12/2026 22:57** (UTC-3)
+> Ultima resposta processada: **27/12/2026 22:58** · publicado em **27/12/2026 23:02** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
 
-## 27/12 22:58 · sessao add04a0a5b33 · - · - · origem=Ronald (tmux)
+## 27/12 22:58 · sessao add04a0a5b33 · TXT-RESCISAO-DOMINIO · construtor · origem=Code
 
 RESUMO: verde | produto 14 de 50, teste 82 de 110 | proximo: Code conferir RED-CERTO e mutantes | onde: app/folha/services/rescisao_veredito.py:80
 
