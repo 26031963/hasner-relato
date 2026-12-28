@@ -1,7 +1,40 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 16:44** · publicado em **28/12/2026 16:44** (UTC-3)
+> Ultima resposta processada: **28/12/2026 16:50** · publicado em **28/12/2026 16:49** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 16:50 · sessao 6de41fb0efda · - · - · origem=Ronald (tmux)
+
+- **Gestão** — `is_admin_user` reconhece staff, superusuário ou grupos administrativos. `contas_de_gestao` acrescenta atividade e ausência de `Colaborador.usuario`. A ligação pela `LigacaoConta` identifica quem usa a conta. `app/api/login_helpers.py:88-99; app/colaboradores/services/estrutura.py:326-337; app/colaboradores/models.py:670-690`.
+- **Desligamento** — incluir o bloqueio junto a `_gravar_acesso`, em `_efetivar`, dentro da transação comum ao desligamento imediato e agendado. `app/colaboradores/services/desligamento.py:156-186,212-232`.
+- **Travas** — colaborador, contas por PK e ligação viva. Harmonizar os escritores existentes, pois atualmente `ligar_conta` verifica situação sem travá-la e `desligar_conta` trava ligação antes da conta. `app/colaboradores/services/estrutura.py:408-433,448-467; app/core/credenciais.py:64-85`.
+- **Trilha e retorno** — usar `evento(..., estrito=True)`, seguindo o histórico já produzido pela efetivação. Retornar as contas bloqueadas ou poupadas à mensagem final da view. `app/core/observ.py:94-110; app/colaboradores/services/desligamento.py:259-270; app/colaboradores/views.py:1726-1735`.
+- **Reativação** — conservar a reabertura do login pessoal, sem reabrir a conta da ligação. `app/colaboradores/services/desligamento.py:318-339`.
+- **Public** — exige desenho explícito. `core` e `colaboradores` estão apenas em `TENANT_APPS`, e a configuração pública possui `/admin/` e `/painel/`, sem rota da casa para trocar senha. `app/config/settings/saas.py:22-50; app/config/urls_public.py:1-13`.
+
+Demais referências dos itens 5 e 10 encaminhadas ao agente principal. Nenhum arquivo alterado.
+
+## 28/12 16:47 · sessao 28d1862bd1cf · ESCOPO-POR-BASE · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 10 | proximo: registrar o corte e atualizar os pedidos | onde: app/docs/CORTES.md:2886
+
+**DIVERGENCIA:** nenhuma encontrada. As emendas expressas cobrem as restrições anteriores de senha, acesso e desligamento (app/docs/CORTES.md:2886,3168).
+
+**OBSERVACAO**
+1. O plano corrigido contempla o import tardio, o APROVA-DIFF e o replay das 50 credenciais. Rito compatível com app/docs/LEIS.md:63, .claude/skills/codex-e-agentes/SKILL.md:30 e app/docs/CORTES.md:565.
+2. O login consulta a troca obrigatória antes de chamar `login()`. O dashboard consulta novamente o juiz, que usa `last_login` vazio para contas sem colaborador (app/core/views.py:59-60,145; app/colaboradores/mixins.py:269-288).
+3. Redefinir realmente apaga `last_login`. O teste indicado exige isso. A criação também usa esse campo como marca (app/core/credenciais.py:188-189; app/core/tests/test_u3c_ficha_acoes.py:32; app/core/views_usuarios.py:284-297).
+4. A trilha da troca pelo dono está comprovada no código e o BUG 116 consta como feito em 10/09. A cobertura histórica do `/admin/` merece conferência (app/core/credenciais.py:207-231; app/docs/TICKETS.md:492; app/config/urls.py:24).
+5. O desligamento imediato e o agendado convergem no mesmo serviço, que bloqueia `Colaborador.usuario`. A ligação de gestão é distinta (app/colaboradores/services/desligamento.py:231; app/colaboradores/management/commands/efetivar_desligamentos_agendados.py:45; app/colaboradores/models.py:670-677).
+6. A CHAVE e o item (5) são compatíveis. Preservar as travas do login pessoal e acrescentar o bloqueio pela ligação de gestão, pulando acesso integral inclusive quando o autor for superusuário (x_4, app/colaboradores/services/desligamento.py:183-190).
+7. A trilha atual de credenciais pode engolir falhas. O bloqueio novo precisa da trilha estrita existente (app/core/auditoria.py:23; app/core/observ.py:94-110).
+8. Uma linha nova de `CredencialUsuario` nasce aceitando o token legado. O risco está em mudar sua versão ou `desde`. Correta a tabela separada (app/api/credencial.py:79-135).
+9. Ambas as APIs emitem pelo `get_tokens`, no login e na troca, e renovam por `HasnerTokenRefreshView` (app/api/views.py:28,78,232,2945; app/api/views_core.py:21,128,212,1251).
+10. A ponte WebView chama `login()` diretamente; o SSE valida apenas existência e vencimento da sessão, inclusive sem revalidação durante o streaming. Ambos precisam entrar na prova de cobrança e derrubada (app/core/views.py:1256-1260; app/sse_server.py:31-44,88-99).
+
+**Migration:** a dependência proposta não fecha ciclo no grafo atual. Já existe dependência de core para colaboradores, e a 0059 depende da 0058 e de auth (app/core/migrations/0018_carga_semanal.py:37-41; app/colaboradores/migrations/0059_ligacao_conta.py:8-11).
+
+**NAO VERIFICADO:** fonte interna do sinal Django que atualiza `last_login`, dados de produção, RELATO das 16:35, pedidos T1/T2, corte UAC-NO-DESENHO e ref da CHAVE. [nao verificado]
 
 ## 28/12 16:44 · sessao 04a080f7c251 · ESCOPO-POR-BASE · verificador · origem=Code
 
@@ -637,73 +670,4 @@ RESUMO: vermelho | divergencias 1 | observacoes 5 | proximo: aguardar autorizaca
 **NAO VERIFICADO**
 - Registro do novo aval e da terceira pergunta, conteúdo do commit 7de94606e, conflito efetivo, reprodução do terceiro erro e números de produção. [nao verificado]
 
-## 28/12 15:57 · sessao 63c401b58428 · TXT-RESCISAO-DOMINIO · leitura · origem=Code
-
-RESUMO: cabe | produto 50, teste 145 | perguntas de lei: 0 | onde: app/folha/services/rescisao_txt.py:40,119
-
-1. **Empresa trocada.** Na montagem, recusar quando o mês e o ano gravados no `DiaPago` divergirem da competência calculada pelo corte vigente. Isso pega os dias 21–27/12 anteriormente lavrados em dezembro e agora alcançados por janeiro, independentemente do nome da empresa. `app/folha/services/rescisao_txt.py:115-129` · `app/ponto/janelas.py:22-45`
-
-   - `DiaPago` e `FechamentoMensal` guardam pessoa e competência, sem empresa histórica. `app/ponto/models.py:320-328,410-415`
-   - A marca externa guarda empresa e competência. O participante do mensal identifica também a pessoa. Somente este último comprova individualmente a inclusão no arquivo. `app/folha/models.py:78-102,248-258`
-   - A divergência de competência demonstra risco de duplicação. A recusa alcançará também contas antigas ainda não pagas. Não detectará uma origem apagada por relavratura. `app/ponto/services/dia_pago.py:379-381` Incidência [nao verificado].
-
-2. **Folga trabalhada.** A ciência posterior pode deixar indevidamente `horas_folga_trabalhada`, `horas_noturnas`, `horas_intra_indenizada` e dobra nas rubricas HE100. A comparação atual cobre somente HE. `app/ponto/motor_calculo_v2.py:1698-1734` · `app/ponto/services/dia_pago.py:225-263` · `app/folha/services/rescisao_txt.py:38,57-64`
-
-   Acrescentar recusa por ciência administrativa posterior à lavra monetária quando houver parcela suscetível. Preservar ciência sem dinheiro e recusa automática de ponta pequena, que deliberadamente dispensa relavratura. `app/ponto/portas/he.py:217-250,327-342`
-
-   Comparar novamente todos os campos exigiria derivar a conta, contrariando a L-095. `app/docs/LEIS.md:115`
-
-   A guarda temporal pode recusar ciência inicial sem efeito monetário. Essa população é [nao verificado]. Os **169 dias, 81 pessoas e 7 desligados** de x_4 tinham conta já refeita e devem passar quando comprovada a lavra posterior. Uma recusa indiscriminada por ciência mais HE positiva os atingiria. `x_4_as_medidas.txt:6-7`
-
-3. **Retrato com HE antiga.** `evento_origem` identifica o ato, `versao_motor` identifica a régua, `detalhe` explica parcelas e `lavrado_em` identifica a última escrita. A hora original da conta monetária não tem campo próprio. `app/ponto/models.py:310-322,379-385`
-
-   O retrato conserva dinheiro e atualiza o carimbo. A apuração de furo também atualiza o carimbo, inclusive preservando a origem anterior. `app/ponto/services/dia_pago.py:552-568,604-611,738-750`
-
-   Há uma testemunha aproveitável nas reproduções sequenciais: a linha `TIPO_AJUSTE` da mesma competência, criada junto com todos os dias pela lavra. Se conservar a origem e o carimbo do motor, permite recuperar a referência temporal da lavra conjunta. O retrato pode também tocar esse ajuste, portanto a prova deixa de valer quando ele próprio vira retrato. `app/ponto/services/dia_pago.py:367-382,573-615`
-
-   Usar essa prova quando íntegra. Recusar autorização posterior à conta comprovada ou cuja conta não possa ser comprovada, ainda que exista HE positiva. Retratos sem decisão continuam elegíveis. Retratos bons com decisão e prova perdida serão recusados conservadoramente, quantidade [nao verificado].
-
-4. **Frases da tela.** Moram em `_MOTIVOS`, com apresentação da data por `_detalhes`. `app/folha/views_rescisao.py:75-114`
-
-   - “A conta deste dia pertence a outra competência. Confira se já foi paga antes de gerar.”
-   - “A decisão mudou depois da conta do dia. Refaça a conta e confira novamente.”
-   - “Não foi possível comprovar que a conta inclui a autorização. Confira o acerto antes de gerar.”
-
-5. **Tamanho estimado** [nao verificado].
-
-   | Caso | Produto | Teste | [nao verificado]
-   |---|---:|---:|
-   | 1 | 9 | 45 |
-   | 2 | 15 | 40 |
-   | 3, incluindo a prova compartilhada com 2 | 26 | 60 |
-   | **Total** | **50** | **145** |
-
-   Cabe em 70/170 com a recusa conservadora. Uma distinção completa dos retratos legados sem prova exigiria informação hoje ausente. Registrar futuramente a revisão consumida pelo motor no JSON existente dispensaria migration, mas exigiria alterar `ponto/`, vedado pelo corte da rescisão. `app/docs/CORTES.md:2214`
-
-6. **REDs e guardas.**
-
-   - **1 — Renomeação:** marca externa ou mensal legado, corte alterado, dia gravado na competência anterior. **Homônimos:** mesma reprodução, sem associação pelo nome. **Cadastro:** troca direta sem histórico. Todos exigem recusa e linhas vazias. Guarda com competência coerente continua gerando. `app/colaboradores/tests/test_empresa_corte_com_arquivo.py:79-102` · `app/folha/tests/test_rescisao_txt.py:396-412`
-   - **2 — Folga:** autorização, lavra com folga/noturno/intra positivos e HE zerada, ciência, falha na relavratura. Exigir recusa. Relavratura bem-sucedida e ciência sem parcela indevida continuam passando. `app/folha/tests/test_rescisao_gaveta_he.py:56-84`
-   - **3 — Retrato:** HE legítima antiga de 60 minutos, autorização posterior de 30, falha na relavratura e retrato com carimbo novo. Exigir recusa, inclusive após toque de furo. Guarda com autorização anterior à lavra comprovada e retrato posterior continua passando. `app/folha/tests/test_rescisao_txt.py:431-471` · `app/ponto/services/dia_pago.py:738-750`
-
-7. **Leitores e lei viva.** A alteração fica na montagem. O veredito incorpora as recusas, a fotografia as registra, a emissão impede a geração e a gaveta apresenta o motivo. `app/folha/services/rescisao_veredito.py:72-99,213-222` · `app/folha/services/rescisao_emissao.py:62-85` · `app/folha/views_rescisao.py:151-172`
-
-   A guarda administrativa por nome permanece como limitação registrada. `app/colaboradores/services/estrutura.py:34-56` Os bloqueios 2 e 4 de x_3 ficam na lista, conforme x_1.
-
-   A recusa na montagem respeita a autoridade do gravado, a L-095, a separação estrutural da L-099 e o escopo literal do aval. Zero juiz novo. `CLAUDE.md:11-29,179-184` · `app/docs/LEIS.md:115,124` · `app/docs/CORTES.md:2214-2216`
-
-   **Portão:** medir os 172 desligados, inclusive os 38 pendentes, conforme `x_1_aval.txt:1`. REDs, contagem efetiva do diff e hash independente [nao verificado].
-
-## 28/12 15:56 · sessao 49eaebe13c8b · - · - · origem=Ronald (tmux)
-
-**Caso 2.** A troca para ciência zera o par de folga comum com escala certa quando a janela se aplica. O dinheiro antigo pode sobreviver em `horas_folga_trabalhada`, `horas_noturnas`, `horas_intra_indenizada` e nas HE de feriado/dobra. A comparação atual só alcança campo `horas_extras_*`. `app/ponto/motor_calculo_v2.py:1698-1734`; `app/ponto/services/dia_pago.py:225-263`; `app/folha/services/rescisao_txt.py:38,54-64`.
-
-- Usar a decisão vigente do admin e sua data de atualização, verificando a proveniência da conta monetária. `lavrado_em` sozinho é insuficiente porque retrato e apuração do furo atualizam esse carimbo. `app/ponto/models.py:1368-1369`; `app/ponto/services/dia_pago.py:552-611,738-750`.
-- Excluir ciência automática da recusa por anterioridade. Ela deliberadamente não relavra e não sobrescreve autorizações. Ciência inicial do admin também pode conservar dinheiro legítimo, cuja ocorrência não está medida. `app/ponto/portas/he.py:327-342`; `app/ponto/models.py:1337-1339`.
-- X4 traz 169 dias, 81 pessoas, 7 desligadas com negativa, HE gravada e conta já refeita. Esses seriam falsos positivos de uma recusa indiscriminada. A quantidade que uma comparação temporal estrita recusaria indevidamente é [nao verificado].
-- Recalcular para conferir cada campo viola a autoridade diária lavrada e exigiria reproduzir a distinção da folga e da dobra. `app/docs/LEIS.md:115`; `app/docs/CORTES.md:2214`; `CLAUDE.md:14-16`.
-- RED na cena existente, trocando o par normal por `ft_certa`, com HE zero e FT/noturno/intra positivos. A decisão vira ciência, a relavra falha, a gaveta recusa e nenhum TXT nasce. Guardas depois da relavra e ciência inicial sem parcela suscetível. `app/folha/tests/test_rescisao_gaveta_he.py:56-84`.
-
-Estimativa de 10–14 linhas de produto e 28–38 de teste, compartilhando a verificação de proveniência com o caso 3. [nao verificado] [nao verificado]
-
-_8031 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8033 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
