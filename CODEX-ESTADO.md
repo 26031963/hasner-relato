@@ -1,7 +1,40 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 06:08** · publicado em **28/12/2026 06:10** (UTC-3)
+> Ultima resposta processada: **28/12/2026 06:21** · publicado em **28/12/2026 06:21** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 06:21 · sessao 18d75dfd8e6c · ESCOPO-POR-BASE · construtor · origem=Code
+
+RESUMO: achado | produto 33 de 45, teste 127 de 130 | proximo: Code executar RED-CERTO, suite e verificação final | onde: app/chamados/views.py:987
+
+## Bloqueios tratados
+
+- **D-1.** POST do supervisor recortado deixa de carimbar mensagens como lidas. GET e demais perfis preservam o comportamento anterior. `app/chamados/views.py:987`.
+- **D-2.** Painel recorta calendários e projeções, preserva os calendários ligados ao vínculo aberto e apresenta as folgas em leitura. `app/colaboradores/views.py:362`, `app/templates/colaboradores/partials/painel_vinculo.html:200`.
+- **D-3.** Admin de TipoEscala consulta o catálogo autorizado pelo juiz existente. `app/escala/admin.py:25`.
+- **D-4.** Resultado de `recortado_por_posto` guardado no objeto do usuário durante o pedido. `app/colaboradores/mixins.py:192`.
+
+## RED e mutantes para o Code
+
+| RED | Teste | Mutante a plantar | [nao verificado]
+|---|---|---|
+| 1.1 | `test_modal_recusa_sem_carimbar_e_preserva_a_leitura` — `app/chamados/tests/test_o199_aceite_de_folga_decide_o_dia.py:218` | Retornar à chamada incondicional `_nota.marcar_lidas(...)`. |
+| 2.1 | `test_painel_vinculo_recorta_calendarios_e_so_le_folgas` — `app/escala/tests/test_escopo_do_supervisor.py:206` | Substituir o recorte por `calendarios = catalogo`. Separadamente, remover a união do calendário vinculado ou fixar `'folgas_somente_leitura': False`. |
+| 2.2 | `test_admin_tipo_escala_recorta_lista_e_objeto` — `app/escala/tests/test_escopo_do_supervisor.py:251` | `return super().get_queryset(request)` |
+| 3.1 | `test_fio_dp_consultas_a_setores_constantes_com_cartoes_de_celula` — `app/chamados/tests/test_resolver_decide.py:1182` | Restaurar `return user is not None and get_perfil(user) == 'supervisor_posto'`. O mesmo mutante alcança o teste de releitura do grupo em `app/escala/tests/test_escopo_do_supervisor.py:277`. |
+
+## Achados fora da cura
+
+- O admin de EscalaColaborador ainda lista tipos de escala sem recorte próprio, para contas com permissão nativa de visualização. `app/escala/admin.py:46-55`. Exposição efetiva [nao verificado].
+- O painel do vínculo aceita o identificador do colaborador mediante `ver_cadastro`; a resolução por PK ainda permite solicitar outro vínculo. `app/colaboradores/views.py:322-328`. Exposição efetiva [nao verificado].
+
+## Conferência
+
+Diff entregue nos oito arquivos autorizados, sem commit. `git diff --check` e análise sintática AST dos sete arquivos Python passaram. [nao verificado]
+
+RED, mutantes, suite, contagem efetiva de consultas e regressões anteriores [nao verificado]. A certificação fica com o Code e o opus verificador. [nao verificado]
+
+LEI-AKITA: origem=app/colaboradores/mixins.py e app/escala/escopo.py, testemunha=get_postos_visiveis, RED=1.1 a 3.1, quem-mais-le=o fio, a Resolver e as portas de escala, juizes novos=0, padrao=Policy Enforcement Point
 
 ## 28/12 06:08 · sessao b49b1b32a5b1 · ESCOPO-POR-BASE · verificador · origem=Code
 
@@ -1318,84 +1351,4 @@ RESUMO: bloqueia 3 | fila 2 | commit 59c21acf111400f44094725402763471e8eb0871 | 
 
 Identidade Git da cópia, execução dos REDs e resultado independente de r_3 [nao verificado].
 
-## 28/12 04:47 · sessao 5445cfc2f6df · FOLHA-GESTAO-ETAPA-3 · construtor · origem=Code
-
-RESUMO: verde | produto 300 de 300, teste 369 de 380 | proximo: Code conferir REDs, mutantes e suite | onde: app/folha/services/gestao_fechamento.py:100
-
-Bloco 2 entregue na cópia, sem commit. O verde corresponde à conferência estática dos seis arquivos Python alterados e ao `git diff --check`. A certificação dos testes permanece [nao verificado]. [nao verificado]
-
-## Decisões
-
-- **D-1.** Detalhe pelo mensal gravado e pela projeção do bloco 1. O clique nas colunas atualiza somente a linha individual e seu detalhe. `app/folha/services/gestao_fechamento.py:100,132`
-- **D-2.** Tranca, guarda e permissão controlam a oferta dos atos pela empresa da pessoa. `app/folha/services/gestao_fechamento.py:123-128`
-- **D-3.** POST normal pelas portas existentes, com envelope de retorno validado. `app/templates/folha/_gestao_pessoa.html:52`, `app/ponto/views.py:1461`
-- **D-4.** A volta encontra a situação e a página vigentes da pessoa, inclusive após uma recusa. `app/folha/views_gestao.py:137-178`
-- **D-5.** Submissão desabilitada enquanto o POST está pendente. `app/templates/folha/gestao.html:122-137`
-- **D-6.** Importação das autoridades de leitura no serviço próprio. `app/folha/services/gestao_fechamento.py:4-17`
-- **Resposta 3.** A frase acompanha o aviso existente, usando `lavrado_em` do juiz de frescor. `app/folha/views_gestao.py:284-291`
-
-## REDs e mutantes
-
-Os mutantes abaixo ficam descritos para execução pelo Code. Sua morte permanece [nao verificado].
-
-| RED | Teste em `app/folha/tests/test_gestao_atos.py` | Trecho antes → depois |
-|---|---|---|
-| 2.1 | :74 | `FechamentoMensal.objects.filter(...).order_by().first()` → `fechamento_lido(colab, mes, ano)` |
-| 2.2 | :92 | `<span data-causa-evidencia>{{ r.causa.evidencia }}</span>` → vazio |
-| 2.3 | :97 | `.order_by('-criado_em')[:10]` → `.order_by('-criado_em')` e, separadamente, `data_turno__range=janela` → `criado_em__range=janela` |
-| 2.4 | :117 | `ler_fechamentos(rec, colunas=False)` → `ler_fechamentos(rec, colunas=True)` |
-| 2.5 | :138 | `estado['situacao'] = next(...)` → `pass` |
-| 2.6 | :157 | `redirect_url=_destino_ato_colaborador(...)` na recusa → `redirect_url=f"/ponto/fechamento/?mes={mes}&ano={ano}&empresa={empresa_id}"` |
-| 2.7 | :169 | `_t not in IGNORA_NO_SELECIONADO` → `True` e, separadamente, `_t not in IGNORA_NO_SELECIONADO and _t != 'sem_ancora_12x36'` |
-| 2.8 | :186 | `periodo_trancado(empresa_id, mes, ano)` → `periodo_trancado(rec['emp'].pk if rec['emp'] else None, mes, ano)` |
-| 2.9 | :198 | `empresas_com_competencia_guardada(mes, ano, empresa_id)` → `empresas_com_competencia_guardada(mes, ano)` |
-| 2.10 | :208 | `tem_acao(user, 'editar_folha')` → `tem_acao(user, 'ver_folha')` |
-| 2.11 | :217 | `botao.disabled = true` → `botao.disabled = false` |
-| 2.12 | :235 | `return caminho + '?' + urlencode(estado)` → `return dict(parse_qsl(contexto_volta(request)))['destino']` |
-| 2.13 | :249 | `fechamento_lido(fechamento.colaborador, fechamento.mes, fechamento.ano)` → `fechamento_lido(fechamento.colaborador, int(mes), int(ano))` |
-| 2.14 | :261 | `for f in rec['frescor_aviso']` → `for f in ([] if request.GET.get('retorno_ato') == '1' else rec['frescor_aviso'])` |
-| 2.16 | :261 | `timezone.localtime(f['lavrado_em'])` → `timezone.localtime(timezone.now())`. Mutante de exibição permanente: `for f in rec['frescor_aviso']` → `for f in rec['frescor_aviso'] or [dict(rotulo_admin='', lavrado_em=rec['atualizado'])]` |
-
-### RED 2.15 — matriz A10
-
-As células T4, T5 e T6 estão identificadas por `subTest`, com prova das ofertas, desabilitação e resultados pelas portas reais. `app/folha/tests/test_gestao_atos.py:283`
-
-| Estado | T4: mutante da etiqueta | T5 e T6: oferta esperada |
-|---|---|---|
-| S0 | `'Sem dados'` → `'Pendente'` | Ambas ausentes |
-| S1 | `'Pendente'` → `'Aprovado'` | Aprovar disponível |
-| S2 | `'T. Aberto'` → `'Pendente'` | Aprovar desabilitado |
-| S3 | `'Aprovado'` → `'Pendente' if not turnos else 'Aprovado'` | Reabrir disponível |
-| S4 | `'Aprovado'` → `'T. Aberto' if turnos else 'Aprovado'` | Reabrir disponível |
-| S5 | `''` → `'Pendente' if not turnos else ''` | Aprovar disponível |
-| S6 | `''` → `'T. Aberto' if turnos else ''` | Aprovar desabilitado |
-
-Mutantes de oferta e resultado, aplicáveis individualmente às células da matriz:
-
-- Oferta sem mensal: `{% if r.ato %}` → `{% if r.ato or not r.fechamento %}`. `app/templates/folha/_gestao_pessoa.html:46`
-- Inversão da oferta: `'reabrir' if mensal.status == 'aprovado' else 'aprovar'` → `'aprovar' if mensal.status == 'aprovado' else 'reabrir'`. `app/folha/services/gestao_fechamento.py:128`
-- Desabilitação: `disabled` → vazio. `app/templates/folha/_gestao_pessoa.html:63`
-- Resultado da aprovação: `_fech.aprovar(fechamento, por=request.user)` → `pass`. `app/ponto/views.py:1563`
-- Resultado da reabertura: `_fech.reabrir(f)` → `pass`. `app/ponto/views.py:1500`
-
-A matriz também percorre os sete estados sob tranca, guarda e ausência da permissão de edição. `app/folha/tests/test_gestao_atos.py:309`
-
-## Duas sessões
-
-O teste prepara duas sessões com a mesma leitura inicial e submete os atos sucessivamente. `app/folha/tests/test_gestao_atos.py:338`
-
-- Segunda reabertura: recusa pelo estado já aberto. `app/ponto/views.py:1495`
-- Segunda aprovação: `ValueError` pelo UPDATE condicionado existente. `app/ponto/services/fechamento.py:1671-1686`
-- Reaberturas efetivamente simultâneas, ambas lendo aprovado antes da gravação: unicidade da auditoria [nao verificado].
-
-## Encadeamento
-
-O bloco 3 recebe o detalhe compartilhado, os endereços canônicos com pessoa aberta e as colunas com fragmento individual. `app/templates/folha/_gestao_pessoa.html:1`, `app/folha/views_gestao.py:181-209`
-
-O selo SQL foi atualizado para cobrar as leituras individuais autorizadas, mantendo a prova de custo independente da quantidade de pessoas. O leitor visual da tranca foi declarado no selo O44. `app/folha/tests/test_gestao_folha.py:1060-1088`, `app/chamados/tests/test_o44_tranca_nao_barra_o_toque.py:403`
-
-**Pendências de verificação:** REDs na BASE, morte dos mutantes, suíte, navegador em 1920 e 1366, custo SQL efetivo e igualdade com produção [nao verificado]. A compilação dos templates também permanece [nao verificado], pois o ambiente local não disponibilizou `django.template`. [nao verificado]
-
-LEI-AKITA: origem=`app/folha/services/gestao_fechamento.py:100`, testemunha=mensal gravado e portas individuais, RED=`app/folha/tests/test_gestao_atos.py:74`, quem-mais-le=Folha, juizes novos=0, padrao=Single Writer Principle.
-
-_7872 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7873 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
