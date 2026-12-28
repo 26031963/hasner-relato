@@ -1,7 +1,252 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 16:50** · publicado em **28/12/2026 16:49** (UTC-3)
+> Ultima resposta processada: **28/12/2026 16:53** · publicado em **28/12/2026 16:55** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 16:53 · sessao b0d956886add · ESCOPO-POR-BASE · leitura · origem=Code
+
+RESUMO: achado | A marca precisa sair de `last_login`, entrar na sessão em toda autenticação e alcançar também o painel público, cuja configuração hoje não instala o core | proximo: fechar o desenho da migration pública e construir pelo escritor único | onde: app/colaboradores/mixins.py:269-288; app/config/settings/saas.py:22-50
+
+## 1. A marca hoje
+
+**Usos como marca de senha provisória, que mudam**
+
+- Juiz `precisa_trocar_senha`, que distingue colaborador de usuário sem colaborador. `app/colaboradores/mixins.py:269-288`.
+- Redefinição administrativa apaga `last_login`. Criação de conta também o deixa nulo expressamente. `app/core/credenciais.py:252-261; app/core/views_usuarios.py:308-325`.
+- As três portas de troca pelo dono preenchem `last_login` quando vazio. `app/core/views.py:307-315; app/api/views.py:2943-2947; app/api/views_core.py:1249-1253`.
+- Testes que usam o campo como prova da obrigação. `app/core/tests/test_criar_usuario_senha.py:33; app/core/tests/test_novo_usuario_admin.py:91; app/core/tests/test_u3c_ficha_acoes.py:32`.
+
+**Usos como data de acesso**
+
+- Lista antiga e tela Contas e setores. `app/templates/core/config/usuarios_ad.html:62,78; app/core/views_contas_setores.py:113`.
+- Painel situacional, placar, ficha e vínculo. `app/colaboradores/services/situacional.py:226-227,260,266; app/core/management/commands/lavrar_placar_situacional.py:66-71; app/templates/colaboradores/partials/_ps_linha.html:10; app/templates/colaboradores/partials/painel_colaborador.html:134-137; app/templates/colaboradores/partials/painel_vinculo.html:115-118`.
+- Sinal de onboarding por primeiro acesso. `app/colaboradores/signals.py:99-102`.
+- Deslogados, pautas e levantamento por comando. `app/ponto/services/deslogados.py:73-89,177-184; app/ponto/services/pautas_dos_deslogados.py:43; app/ponto/management/commands/lavrar_deslogados.py:63`.
+- Testes de data continuam válidos. `app/core/tests/test_selo_placar_situacional.py:46-50; app/core/tests/test_contas_setores_sombra.py:56; app/colaboradores/tests/test_situacional_um_montador.py:78; app/ponto/tests/test_lista_viva_dos_deslogados.py:110-116,152,187,232`.
+- Implementação interna do Django que atualiza a data no login [nao verificado].
+
+## 2. Portas de entrada
+
+| Porta | Situação e mudança necessária |
+|---|---|
+| Site | Consulta o juiz antes de `login()`. Passar a usar o resultado guardado na sessão pelo sinal. `app/core/views.py:58-76` |
+| `/admin/` do site | Autenticação pelo Django. O sinal é a entrada comum. `app/config/urls.py:24; app/core/signals.py:53-81` |
+| `/admin/` público | Entrada também usada para `/painel/` e `/painel/novo/`. Precisa de tratamento no schema público. `app/config/urls_public.py:7-12; app/tenants/views.py:21-43` |
+| WebView | Consome token temporário, chama `login()` e grava dados da plataforma na sessão. `app/core/views.py:1247-1287` |
+| API saas_ui | Emite JWT também para gestão sem colaborador. Conferir marca antes da emissão. `app/api/views.py:216-260` |
+| API saas_core | Mesma mudança. `app/api/views_core.py:197-240` |
+| Renovação JWT | Acrescentar a conferência antes da emissão na próxima renovação, nas duas portas. `app/api/views.py:79-144; app/api/views_core.py:129-194` |
+| Troca por API | Emite novos tokens depois da troca. Limpar a marca antes dessa emissão. `app/api/views.py:2883-2957; app/api/views_core.py:1189-1263` |
+| Emissão de token WebView | Já confere a credencial sob trava. Impedir emissão para gestão marcada. `app/api/views.py:3019-3050` |
+| Personificação de diagnóstico | `health_crawl` monta sessão diretamente com usuário, backend e hash. Precisa do mesmo carimbo. `app/core/management/commands/health_crawl.py:78-101` |
+
+- Aproveitar `_guardar_colab_na_sessao`, que já consulta o colaborador no `user_logged_in`. Guardar ali também a marca, inclusive nas entradas pelo admin e WebView. `app/core/signals.py:53-81`.
+- Outro receptor existente encerra sessões anteriores de staff. `app/core/signals.py:46-52; app/core/views.py:31-44`.
+- Outra personificação oferecida ao usuário ou chamada de `login()` em produção [nao verificado].
+
+## 3. A cobrança
+
+- Hoje, a cobrança por página está no dashboard. Glossário, manual, busca e admin escapam dessa guarda. `app/core/views.py:92-108,142-148,336-343; app/config/urls.py:24`.
+- O levantamento estático encontrou 353 funções decoradas com `login_required`, das quais 351 não contêm essa cobrança explícita. Existem 429 declarações de rota nos módulos de tela, incluindo POST, JSON e gavetas. Quantidade exata de páginas HTML acessíveis por determinada conta [nao verificado].
+- **Recomendação:** middleware próprio, depois de `AuthenticationMiddleware`, lendo a marca da sessão. O middleware de plataforma tem outra política e isenta API e WebView. `app/config/settings/base.py:54-67; app/core/middleware.py:240-289`.
+
+Passagens permitidas:
+
+- Trocar senha, sair, estáticos, manifesto, service worker e `/hora/`. `app/core/urls.py:23-30; app/core/middleware.py:249; app/core/views.py:17-29`.
+- `/admin/logout/` e encaminhamento de `/admin/password_change/` à troca da casa. No public, essa rota precisa nascer. `app/config/urls.py:24; app/config/urls_public.py:7-12`.
+- Página comum recebe redirecionamento. HTMX recebe `HX-Redirect`. JSON e POST recebem recusa com motivo, sem executar a ação. Há molde de resposta HTMX em `app/core/respostas.py:176-186`.
+
+**Pedidos de fundo do template base**
+
+| Pedido | Efeito atual da recusa |
+|---|---|
+| Service worker | Erro no console na instalação ou atualização. `app/static/pwa.js:14-30` |
+| `/hora/` | Faz parse de JSON sem conferir status. Resposta sem timestamp pode produzir `NaN`. `app/static/pwa.js:83-96` |
+| Sincronização de batidas | Própria de colaborador. HTTP 400 retira da fila, 403 mantém. `app/static/pwa.js:127-177,329-346` |
+| Push, inscrição, recusa de push | Falha no console ou tratamento silencioso, conforme pedido. `app/static/pwa.js:239-270` |
+| Ping de localização | Falha silenciosa. `app/static/pwa.js:386-422` |
+| Copiloto e pautas | Pedidos disparados ao abrir ou agir no painel. Exibem erro em casos de recusa. `app/templates/core/_copiloto.html:173,219,239,328-364,502,560,636` |
+| Gaveta | Pode acusar sessão expirada ou erro HTTP em vermelho. `app/templates/core/_drawer_generico.html:25-49` |
+| Cobrança por botão | Toast de erro. `app/templates/chamados/partials/_js_cobranca.html:51-59` |
+
+- Menor saída para a tela marcada é aproveitar seu formulário e suprimir menu, copiloto e fundos dispensáveis, deixando sair visível. `app/templates/core/trocar_senha.html:1-86; app/templates/base.html:16-20,405-418`.
+- SSE precisa de guarda própria, pois roda fora do middleware Django. `app/sse_server.py:31-47,68-101`.
+
+## 4. Quem é conta de gestão
+
+Há predicados diferentes:
+
+- `is_admin_user` reconhece staff, superusuário ou grupo administrativo. Tem forma `Q` para consulta em lote. `app/api/login_helpers.py:88-99`.
+- `contas_de_gestao` acrescenta conta ativa e ausência de `Colaborador.usuario`. É o predicado mais próximo do corte. `app/colaboradores/services/estrutura.py:326-337`.
+- Atividades usa universo histórico mais amplo, incluindo contas inativas e anteriormente ligadas. `app/core/atos_de_gestao.py:593-600`.
+
+| Caso | Tratamento recomendado |
+|---|---|
+| Staff com colaborador próprio | Preservar `deve_trocar_senha`. `app/colaboradores/mixins.py:269-288` |
+| Gestão sem LigacaoConta | Entra no universo da marca. `app/colaboradores/services/estrutura.py:326-337` |
+| Conta ligada por LigacaoConta | A ligação identifica quem usa a conta de gestão. `app/colaboradores/models.py:670-690` |
+| Superusuário sem colaborador próprio | Entra na marca, sujeito à CHAVE. `app/docs/CORTES.md:2886` |
+| Admin e sistema | Preservar a proteção especial contra bloqueio. `app/docs/CORTES.md:2893; app/core/management/commands/garantir_user_sistema.py:12-39` |
+| Conta public | Gestão sem consulta à tabela de colaboradores. A CHAVE já trata essa ausência. `app/core/credenciais.py:77-80; app/core/tests/test_chave_contas.py:594-612` |
+
+## 5. Escritores de senha e conta
+
+- Criação antiga pela tela embed usa `_criar_usuario_sistema`. Aceita senha digitada de seis caracteres ou gera 12 caracteres alfanuméricos. A porta clássica redireciona. `app/core/views_usuarios.py:78-79,286-346`.
+- Criação e alteração pelo Django admin têm caminhos próprios. `app/core/admin.py:114-174`.
+- Provisionamento de tenant cria superusuário com senha digitada. Hoje exige senha presente. `app/tenants/services.py:5-19; app/tenants/bootstrap.py:14-40; app/tenants/views.py:43-65`.
+- Redefinição pela ficha chama `resetar_senha_de_sistema`. A promoção existente também usa esse escritor quando a conta não tem colaborador próprio. `app/core/views_usuarios.py:368-372; app/core/credenciais.py:252-275`.
+- A promoção de conta com colaborador próprio chama o escritor da senha temporária pessoal. Preservar esse caminho. `app/core/credenciais.py:264-275`.
+
+**Validadores atuais**
+
+| Porta | Regra atual |
+|---|---|
+| Site | Senha atual, mínimo 6, confirmação. Permite repetir. `app/core/views.py:283-305` |
+| API ui | Campos, senha atual, mínimo 6, confirmação, diferença da atual. `app/api/views.py:2883-2940` |
+| API core | Mesmas regras. `app/api/views_core.py:1189-1246` |
+| Criação antiga | Mínimo 6 para senha digitada. `app/core/views_usuarios.py:307-315` |
+| Django | Configura mínimo 8, similaridade, senhas comuns e numéricas. Execução interna dos formulários [nao verificado]. `app/config/settings/base.py:148-156` |
+
+- Mensagem do CPF aparece no formulário, na dica do campo e nas recusas do servidor. `app/templates/core/trocar_senha.html:14-22,44-51; app/core/views.py:291-294,304-305; app/api/views.py:2899-2906,2935-2937; app/api/views_core.py:1205-1212,1241-1243`.
+
+## 6. Registro de escritores e selos
+
+- Declarar o modelo em `app/core/models.py`, família `cadastro` e porta exclusiva `core/credenciais.py` no registro. `app/core/portas.py:40,82-90,458-477`.
+
+| Selo | O que cobra |
+|---|---|
+| `test_chokepoint_cadastro_gate` | Escrita apenas nas portas declaradas. `app/core/tests/test_chokepoint_cadastro_gate.py:27-39,52-72` |
+| `test_censo_escritas` | Modelo real, família válida e caminhos existentes no disco. `app/core/tests/test_censo_escritas.py:298-335,354-359` |
+| `test_bug116_credencial_deixa_trilha` | Uma porta de escrita de credencial e caminho até `_trilha`. `app/core/tests/test_bug116_credencial_deixa_trilha.py:159-220` |
+| `test_contract_trilha` | Escritor único de LogAuditoria. `app/core/tests/test_contract_trilha.py:57-68` |
+| `test_contract_settings_herdam` | Middleware herdado pelos perfis de produção. `app/core/tests/test_contract_settings_herdam.py:66-110` |
+| `test_selo_log_nao_e_cego` | Middleware de contexto presente e depois da autenticação. `app/core/tests/test_selo_log_nao_e_cego.py:103-137` |
+| `test_selo_erro_com_mensagem` | Recusas JSON com mensagem. `app/core/tests/test_selo_erro_com_mensagem.py:31-90` |
+| `test_contract_portas` e `test_rota_pede_sessao` | Guardas das portas, POST e rotas públicas declaradas. `app/core/tests/test_contract_portas.py:15-51; app/core/tests/test_rota_pede_sessao.py:255,318,333,339` |
+| `test_acesso_nunca_em_lote` | Escrita letal de credencial estreitada por identificador único. `app/core/tests/test_acesso_nunca_em_lote.py:116-157` |
+| `test_logauditoria_acao_larga` | Verbos de trilha livres dentro do campo. `app/core/tests/test_logauditoria_acao_larga.py:21-34` |
+| Inventário pessoal | Detecta novas colunas pessoais sem regra de tratamento. `bin/inventario_pessoal_dos_modelos.py:52-93; bin/tests/test_inventario_pessoal_no_commit.sh:10-28,52-63` |
+| `test_e4b_c12_selo` | Enumera migrations que escrevem `status_local`. A marca fica fora desse campo. `app/chamados/tests/test_e4b_c12_selo.py:120-165` |
+
+- Selo geral que enumere nominalmente todas as tabelas e todas as migrations, além dos controles acima [nao verificado].
+
+## 7. Migration
+
+- Próxima na cópia: **0019**, após `0018_carga_semanal`. Dependência adicional em `colaboradores.0059_ligacao_conta` e no modelo de usuário. `app/core/migrations/0018_carga_semanal.py:37-40; app/colaboradores/migrations/0059_ligacao_conta.py:8-11`.
+- Usar `apps.get_model`, alias do schema editor, consulta em lote e `bulk_create`. Há molde de semeadura e reversão em `app/core/migrations/0018_carga_semanal.py:20-33,98`.
+- A trilha usa `modelo='User'`, `objeto_id=User.pk`, `criado_em` e os verbos:
+
+  - `criar_usuario_adm`. `app/core/views_usuarios.py:324-329`.
+  - `reset_senha_adm`. `app/core/credenciais.py:252-261`.
+  - `senha_trocada_pelo_dono`. `app/core/credenciais.py:310-318`.
+
+- Proposta de semeadura: obter o universo ativo sem login pessoal, ordenar seus eventos por data e PK, marcar criação/reset a partir de 10/09/2026 sem troca posterior e unir ao conjunto com `last_login` nulo. Contar contas anteriores separadamente. Os campos e índices permitem essa leitura em lote. `app/core/models.py:349-379; app/api/login_helpers.py:88-99`.
+
+**Impedimento no public**
+
+- `core` e `colaboradores` pertencem somente a `TENANT_APPS`. O public contém auth, admin e sessões. O deploy atualmente migra com `--tenant`. `app/config/settings/saas.py:22-53,93; bin/deploy.sh:166-187,295`.
+- Recomendo roteamento seletivo da tabela nova e de seu `RunPython`, além da migration pública pela porta de deploy. A semeadura do public deve dispensar consultas a colaboradores e à trilha indisponível nesse schema. A execução e a presença física das tabelas [nao verificado]. [nao verificado]
+- Provar isolamento, aplicar, reverter e reaplicar. `app/tenants/test_isolamento.py:28-38,63-94; app/core/tests/test_carga_semanal.py:487-504`.
+
+## 8. Desligamento
+
+- Ponto único em `_efetivar`, junto ao bloqueio pessoal, dentro da transação usada tanto no imediato como no agendado. `app/colaboradores/services/desligamento.py:156-186,212-232`.
+- Ordem recomendada: colaborador, contas em ordem de PK e ligação viva. Reler o vínculo sob trava. `app/colaboradores/services/colaborador.py:72-82; app/core/credenciais.py:64-85; app/colaboradores/models.py:670-690`.
+- **Atenção à concorrência:** `ligar_conta` confere a situação antes de travar a conta, enquanto `desligar_conta` trava primeiro a ligação. Harmonizar esses caminhos com a nova ordem. `app/colaboradores/services/estrutura.py:408-433,448-467`.
+- Novo escritor de bloqueio absoluto e idempotente em `credenciais.py`, com trilha estrita `evento(..., estrito=True)`. O escritor atual de auditoria aceita falha. `app/core/credenciais.py:91-95,278-287; app/core/observ.py:94-110; app/core/auditoria.py:18-25`.
+- Mensagem final nasce na view a partir do resultado do serviço. Acrescentar a conta bloqueada ou poupada ao retorno. `app/colaboradores/views.py:1726-1735; app/colaboradores/services/desligamento.py:185-186`.
+- Histórico efetivado e trilha estrita já possuem local próprio. O cron chama o mesmo serviço. `app/colaboradores/services/desligamento.py:259-270; app/colaboradores/management/commands/efetivar_desligamentos_agendados.py:45-61`.
+- Reativação trata o login pessoal. Conservar esse alcance. `app/colaboradores/services/desligamento.py:318-339`.
+
+## 9. Derrubar sessões
+
+| Credencial | Efeito da redefinição |
+|---|---|
+| Sessão Django | Cai na próxima requisição pela mudança do hash da senha. `app/core/credenciais.py:295-321` |
+| WebView pendente | Token tem validade temporal própria. A promoção já o inutiliza expressamente. Reutilizar no reset. `app/core/models.py:386-399; app/core/credenciais.py:264-275` |
+| SSE aberto | Verifica validade temporal na abertura. Precisa de tratamento para encerrar conexão após redefinição. `app/sse_server.py:31-47,68-101` |
+| JWT carimbado | A versão baseada na credencial detecta a mudança. `app/api/credencial.py:105-117` |
+| JWT legado | Depende da observação da versão e do `iat`. `app/api/credencial.py:79-137` |
+
+- Para SSE, apagar sessões do alvo na redefinição e conferir sua sobrevivência durante a conexão. Há scanner de sessões existente. `app/core/views.py:31-44; app/sse_server.py:68-101`.
+- Publicação do processo SSE precisa entrar no pedido, pois o deploy recarrega três cascas. `bin/deploy.sh:335-338`.
+- Replay obrigatório de 50 credenciais reais na sombra, antes e depois. `app/docs/CORTES.md:565; app/config/crons.py:1055-1060`.
+
+## 10. Testes [nao verificado]
+
+| Teste | Mudança e invariantes | [nao verificado]
+|---|---|
+| `test_u3c_ficha_acoes` | Semear acesso anterior, exigir marca e preservar a data. Manter senha retornada, dados, toggle e guarda da própria conta. `app/core/tests/test_u3c_ficha_acoes.py:17-48` |
+| `test_criar_usuario_senha` | Ambas as criações nascem marcadas. Recusar seis e sete caracteres. Senhas gerada e digitada continuam autenticando. `app/core/tests/test_criar_usuario_senha.py:28-45` |
+| `test_novo_usuario_admin` | Exigir marca. Preservar grupos, guardas de superusuário e duplicidade. `app/core/tests/test_novo_usuario_admin.py:50-91` |
+| `test_contrato_trocar_senha` | Integralmente verde, inclusive mensagens de CPF do colaborador, ordem dos ramos, mínimo atual, tokens novos e antigos recusados. `app/core/tests/test_contrato_trocar_senha.py:63-168` |
+| `test_bug116_credencial_deixa_trilha` | Preservar trilha sem segredo, queda de outra sessão e escritor único. Incluir marca e bloqueio na prova de trilha. `app/core/tests/test_bug116_credencial_deixa_trilha.py:65-220` |
+| `test_chave_contas` | Preservar todas as guardas de privilégio, concorrência, admin público e revogação na promoção. Adaptar a expectativa de reset pela ficha para conta com login pessoal. `app/core/tests/test_chave_contas.py:165-195,341-344,425-477,524-628,738-754,826-851,928-944` |
+
+## 11. Tamanho
+
+Estimativa por item do aval, incluindo os selos diretamente afetados. **[nao verificado]**
+
+| Item | Produto | Testes | [nao verificado]
+|---|---:|---:|
+| 1. Marca, escritor e migration | 95–125 | 90–115 |
+| 2. Entradas, middleware, tela e SSE | 105–140 | 140–175 |
+| 3. Redefinir, Exigir e revogação | 45–65 | 65–85 |
+| 4. Validação das senhas | 30–45 | 45–60 |
+| 5. Desligamento e concorrência | 65–90 | 90–115 |
+| Roteamento e troca no public | 45–75 | 50–75 |
+| **Total** | **385–540** | **480–625** |
+
+O teto de 400/550 é apertado. Menor desenho que preserva o Pronto: reaproveitar o sinal, formulário de troca, escritor de credenciais, invalidação WebView existente e histórico de desligamento. Exigir fica como serviço. As telas T1/T2 conservam os itens reservados no aval. `app/core/signals.py:53-81; app/core/credenciais.py:264-275; app/templates/core/trocar_senha.html:1-86; app/colaboradores/services/desligamento.py:259-270`.
+
+Se ultrapassar o teto mesmo com esse desenho, separar a infraestrutura pública em pouso preparatório é o menor corte possível. Autorização para dividir o pouso definido em x_1 [nao verificado]. [nao verificado]
+
+---
+
+**leitores:**
+
+- Juiz da senha. `app/colaboradores/mixins.py:269-288`.
+- Entrada e sessão. `app/core/views.py:58-76,1247-1287; app/core/signals.py:53-81`.
+- APIs e renovação. `app/api/views.py:79-144,216-260; app/api/views_core.py:129-194,197-240`.
+- SSE. `app/sse_server.py:31-47,68-101`.
+- Gestão e ligação. `app/api/login_helpers.py:88-99; app/colaboradores/services/estrutura.py:326-337`.
+- Trilha de gestão. `app/core/atos_de_gestao.py:376-382,593-600`.
+
+**escritores:**
+
+- Credenciais e promoção. `app/core/credenciais.py:252-321`.
+- Criação atual. `app/core/views_usuarios.py:286-329`.
+- Django admin. `app/core/admin.py:151-174`.
+- Bootstrap. `app/tenants/bootstrap.py:14-40`.
+- Ligação e desligamento. `app/colaboradores/services/estrutura.py:408-475; app/colaboradores/services/desligamento.py:212-270`.
+- Trilha estrita. `app/core/observ.py:94-110`.
+
+**decisoes:**
+
+- Tabela pequena e independente, com unicidade por conta, autor e instante da marca. Escrita runtime exclusiva em `credenciais.py`. `app/core/portas.py:458-477`.
+- Compor o predicado existente de gestão com ausência de login pessoal. A marca persiste entre entradas até troca pelo dono. `app/api/login_helpers.py:
+
+[truncado em 20000 de 21462 caracteres]
+
+## 28/12 16:51 · sessao 985824298236 · - · - · origem=Ronald (tmux)
+
+- Registro do escritor em `app/core/portas.py:9-16,40,82-90,458-477`, declarando a entidade em `FAMILIA_DE` e `PORTAS['cadastro']`.
+- Selos de modelos e escritores em `app/core/tests/test_censo_escritas.py:298-335,354-359`, `app/colaboradores/tests/test_chokepoint_cadastro_gate.py:52-72` e `app/core/tests/test_bug116_credencial_deixa_trilha.py:159-220`.
+- Migração seguinte 0019, dependente de core 0018 e colaboradores 0059. Usar modelos históricos e alias da conexão, conforme `app/core/migrations/0018_carga_semanal.py:20-40,98` e `app/colaboradores/migrations/0059_ligacao_conta.py:8-11`.
+- Semear em lote pela última ocorrência de `reset_senha_adm` ou `criar_usuario_adm`, confrontada com `senha_trocada_pelo_dono`, usando modelo `User`, objeto_id e criado_em. `app/core/credenciais.py:91-95,252-261,315-318`, `app/core/views_usuarios.py:324-329`, `app/core/models.py:349-379`.
+- Impedimento de esquema público. Core e colaboradores são exclusivamente tenant; deploy migra somente tenant. O painel público não tem rota de troca própria nem tabela de colaboradores. `app/config/settings/saas.py:22-53,93`, `bin/deploy.sh:166-187,295`, `app/config/urls_public.py:1-13`, `app/core/tests/test_chave_contas.py:594-612`. É necessário decidir a migração seletiva da marca em public e o correspondente deploy.
+- Selos adicionais de trilha, middleware, verbos, inventário e migrations em `app/core/tests/test_contract_trilha.py:57-68`, `test_contract_settings_herdam.py:66-110`, `test_selo_erro_com_mensagem.py:31-90`, `test_auditoria_seletor_de_acao.py:32-59`, `test_acesso_nunca_em_lote.py:116-157`, `bin/inventario_pessoal_dos_modelos.py:52-93`, `bin/sombra.sh:404-426`, `bin/tests/test_suite_impacto.py:579-585`.
+- Contrato do colaborador permanece integralmente válido, incluindo seis caracteres, mensagem de CPF, códigos, ordem das recusas, renovação e tokens antigos invalidados. `app/core/tests/test_contrato_trocar_senha.py:17-28,63-124,134-168`. O BUG116 conserva trilha, sigilo e queda da sessão anterior. `app/core/tests/test_bug116_credencial_deixa_trilha.py:65-153`.
+
+Contagens de produção [nao verificado].
+
+## 28/12 16:51 · sessao 1324625e7f26 · - · - · origem=Ronald (tmux)
+
+- A cobrança atual só existe em `login_view` e `dashboard`. Glossário, manual e busca escapam. Foram contadas 353 funções decoradas com `login_required` e 429 declarações de rotas em módulos de tela. Número exato de páginas acessíveis por uma conta marcada [nao verificado]. `app/core/views.py:60-76,92-108,142-148,336-343`.
+- Recomendo aproveitar o sinal que já guarda o colaborador na sessão, acrescentando middleware após autenticação. A entrada sintética de `health_crawl` também precisa do carimbo. `app/core/signals.py:53-81; app/config/settings/base.py:54-67; app/core/management/commands/health_crawl.py:78-88`.
+- O schema public tem autenticação e painel próprios. Core e colaboradores são exclusivos dos tenants na configuração atual. A tabela e a tela de troca pública exigem tratamento específico. `app/config/settings/saas.py:22-49,78,93; app/config/urls_public.py:7-12; app/tenants/views.py:21-43`.
+- O SSE precisa conferir a marca na sessão e tratar conexões abertas. Hoje só verifica expiração na abertura. JWT carimbado cai pela mudança de hash; legado depende da versão observada. Token WebView pendente precisa ser consumido como já se faz na promoção. `app/sse_server.py:31-47,68-101; app/api/credencial.py:105-137; app/core/credenciais.py:264-275`.
+- Inventário completo dos leitores, escritores, portas e comportamento dos pedidos de fundo enviado ao agente principal. Nenhum arquivo alterado.
 
 ## 28/12 16:50 · sessao 6de41fb0efda · - · - · origem=Ronald (tmux)
 
@@ -595,79 +840,4 @@ OBSERVACAO 5 — O encerramento exige três voltas consecutivas do relógio sem 
 
 NAO VERIFICADO — Registro local do novo aval e da pergunta, comparação das 60 mil entradas, junção sem conflito e resultados das provas previstas [nao verificado].
 
-## 28/12 16:03 · sessao c272d392b190 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
-
-RESUMO: verde | produto 30 de 30, teste 80 de 80 | proximo: Code executar REDs, mutantes e suite | onde: app/chamados/views_resolver.py:538
-
-### Entrega
-
-- **F5-50 — Conversa.** A abertura devolve o texto integral e o recibo assinado. A leitura confirmada usa exclusivamente os IDs do recibo e o escritor `nota.marcar_lidas`. O aviso depende de carimbos efetivamente novos. `app/chamados/views_resolver.py:538`, `app/chamados/services/resolver_caso.py:305`
-- A gaveta envia o recibo após inserir a conversa. Se a entrega falhar, conserva o texto e exibe «Conversa aberta.». `app/templates/chamados/partials/_js_resolver.html:609`, `app/templates/chamados/partials/_js_resolver.html:660`
-- **F5-51 — Conferência.** A origem Resolver exige os três campos de identificação e passa pelo escritor existente. O fio antigo conserva sua condição de entrada. `app/chamados/views.py:1473`, `app/chamados/services/validacao.py:1181`
-- **Trava.** Transação explícita envolvendo a aquisição da trava e a consulta do followup. `app/chamados/services/fio.py:1094`
-
-### RED-CERTO
-
-Mutantes propostos para o certificador, com execução pendente.
-
-| RED | Defeito que deve detectar | Mutante proposto |
-|---|---|---|
-| R6 — `app/chamados/tests/test_resolver_conversa.py:173` | Perder a primeira resposta retira o destaque da Central. | Em `resolver_caso.py:309`, carimbar os IDs de `mensagens` quando `recibo` for `None`. |
-| R2/R4 — `app/chamados/tests/test_resolver_conversa.py:61,123` | Carimbar mensagem alheia ou chegada depois da captura. | Em `resolver_caso.py:309`, substituir os IDs do recibo por todos os IDs atuais do chamado. |
-| R4 — `app/chamados/tests/test_resolver_conversa.py:123` | Repetição gera novo aviso ou recarimbo. | Em `views_resolver.py:556`, trocar por `if lidas or recibo:`. Para o recarimbo, retirar o filtro de leitura nula em `nota.py:138`. |
-| Identidade — `app/chamados/tests/test_resolver_conversa.py:146` | Aceitar recibo alheio ou adulterado. | Em `views_resolver.py:545`, dispensar a comparação de identidade para recibos. Em `views_resolver.py:542`, decodificar a carga sem verificar assinatura. |
-| Cliente — `app/tenants/test_isolamento.py:89` | Aceitar recibo de outro schema. | Em `views_resolver.py:545`, excluir o schema da comparação. |
-| P6 — `app/chamados/tests/test_resolver_mais_portas.py:159` | Conferência forjada sem identificação carimba outra pergunta. | Em `views.py:1473`, restaurar `confirmacao = None`. |
-| Navegador — `app/chamados/tests/test_resolver_conversa.py:213` | Exibir texto sem confirmar a leitura ou apresentar erro quando o recibo se perde. | Suprimir o envio em `_js_resolver.html:661` ou retirar a condição `aviso.reciboPerdido` em `_js_resolver.html:609`. |
-
-### Testes acertados [nao verificado]
-
-- **R2, R4 e R6** agora exercitam os dois pedidos, preservando as verificações de alcance, idempotência, aviso e fila da Central. `app/chamados/tests/test_resolver_conversa.py:61,123,173`
-- **R9** passa a exigir ausência de carimbo inclusive dentro da renderização, mantendo as verificações após a falha. `app/chamados/tests/test_resolver_conversa.py:200`
-
-### Leitores e escritores
-
-- Gaveta — `app/templates/chamados/partials/_js_resolver.html:468`
-- Central — `app/chamados/services/painel.py:364`
-- Tabela pronta — `app/chamados/services/lista_resolver_lavrada.py:326`
-- Escritores únicos — `app/chamados/services/nota.py:132` e `app/chamados/services/validacao.py:1132`
-
-Juízes novos: **0**.
-
-### Conferência
-
-Sintaxe Python e JavaScript conferida. Diff entregue na cópia, com HEAD na base informada.
-
-A execução dos REDs, dos mutantes, do Chromium, da suite e a validação da trava em banco permanecem **[nao verificado]**, conforme o rito de certificação externa. [nao verificado]
-
-## 28/12 16:01 · sessao d6b2d45e289c · ESCOPO-POR-BASE · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 4 | proximo: aguardar resposta sobre o terceiro caso | onde: CLAUDE.md:277-283 [nao verificado]
-
-OBSERVAÇÃO 1 — O pouso próprio respeita a regra de exclusão do comboio por conflito de merge. (.claude/skills/raias-e-pouso/SKILL.md:45)
-OBSERVAÇÃO 2 — Os dois casos estão expressamente dispensados pelo aval. O terceiro permanece sujeito ao PRINCÍPIO e ao teto de voltas. (x_1_aval.txt:1, CLAUDE.md:166-174,277-283)
-OBSERVAÇÃO 3 — Se autorizada nova cura, são devidos RED, defeitos plantados, nova verificação e leitura final com APROVA-DIFF da árvore que pousará. (app/docs/CORTES.md:2894)
-OBSERVAÇÃO 4 — A espera estaciona somente a chave. O miolo e a fila independente continuam, preservada a condição da virada. (CLAUDE.md:191, app/docs/CORTES.md:2893-2895)
-
-NAO VERIFICADO — O aval novo e a terceira pergunta ainda não aparecem na cópia. A parada anterior consta em app/docs/RELATO.md:4.
-NAO VERIFICADO — A configuração confirma que colaboradores pertence aos clientes (app/config/settings/saas.py:22-37). A falha da nova trava e a medição em produção não foram verificadas.
-NAO VERIFICADO — A junção corrigida, a inclusão dos dois casos no BACKLOG e os portões do futuro pouso. A prova r_chave11b consta como verde no registro anterior (app/docs/RELATO.md:27223).
-
-## 28/12 15:58 · sessao 22f501836248 · ESCOPO-POR-BASE · verificador · origem=Code
-
-RESUMO: vermelho | divergencias 1 | observacoes 5 | proximo: aguardar autorizacao da nova volta | onde: CLAUDE.md:277-281
-
-**DIVERGENCIA**
-- Item 3. O aval diz «Sobe como esta». Preparar a cura mediante escrita das 5/20 linhas abre outra volta com o teto esgotado. A LEI-AKITA 6 não amplia o escopo literal. Correção mínima: antes da resposta, somente investigar e desenhar a cura. Construir após autorização. (x_1_aval.txt:1; CLAUDE.md:25-32,277-281; app/docs/RELATO.md:27233)
-
-**OBSERVACAO**
-- O pouso próprio resolve a divergência anterior. Conflito de merge fica fora do comboio. (.claude/skills/raias-e-pouso/SKILL.md:41-45)
-- Os dois casos podem ir ao BACKLOG sem bloquear, por aceite literal. (x_1_aval.txt:1; app/docs/BACKLOG.md:2950)
-- O terceiro caso fica fora desse aceite. A separação das tabelas por schema sustenta o risco descrito. (app/config/settings/saas.py:22-38; app/config/urls_public.py:7)
-- Permanecem obrigatórios RED primeiro, mutante, censo, APROVA-DIFF, `cmp` e deploy no mesmo ato. (CLAUDE.md:22-24,177-178; app/docs/CORTES.md:2896; .claude/skills/raias-e-pouso/SKILL.md:41-49)
-- Cada pouso deve contar novamente as contas com perfil Supervisor de Posto. A virada continua condicionada à entrega da competência e ao aceite. (app/docs/CORTES.md:3020,2895)
-
-**NAO VERIFICADO**
-- Registro do novo aval e da terceira pergunta, conteúdo do commit 7de94606e, conflito efetivo, reprodução do terceiro erro e números de produção. [nao verificado]
-
-_8033 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8036 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
