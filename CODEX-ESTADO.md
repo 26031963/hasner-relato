@@ -1,7 +1,33 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 05:53** · publicado em **28/12/2026 05:54** (UTC-3)
+> Ultima resposta processada: **28/12/2026 05:59** · publicado em **28/12/2026 05:59** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 05:59 · sessao e6337d0d8251 · FOLHA-GESTAO-ETAPA-3 · construtor · origem=Code
+
+RESUMO: verde | produto 2 de 15, teste 50 de 50 | proximo: Code conferir RED-CERTO | onde: app/folha/views_retrato.py:105
+
+As duas cargas de `_cadastro` usam `.only()`, retirando os campos excedentes e o JOIN da empresa. Posto, praça e tipo de escala continuam inteiros. A montagem do resultado foi preservada. (`app/folha/views_retrato.py:103-125`)
+
+**Quem mais lê**
+
+- Folha e filtros cadastrais — `app/folha/views_gestao.py:299,336`.
+- Pessoas ausentes do retrato — `app/folha/services/gestao_fechamento.py:71`.
+- Retrato, PDF e Raio-X — `app/folha/views_retrato.py:306,418,552`.
+
+**RED-CERTO — resultados esperados**
+
+| RED | BASE esperada | Mutante literal a plantar |
+|---|---|---|
+| 6.1 | Falha por campos excedentes | Remover cada `.only(...)` separadamente. `test_gestao_situacao.py:257` |
+| 6.2 | Passa | Trocar `'tipo_escala'` por `'tipo_escala__codigo'` no `.only()`, provocando consultas por pessoa. `test_gestao_situacao.py:265` |
+| 6.3 | Passa | Remover `.order_by('data_inicio')`, fazendo prevalecer o vínculo mais antigo. `test_gestao_situacao.py:289` |
+
+**Conferido:** sintaxe AST e `git diff --check` dos dois arquivos, dentro do apetite.
+
+**Pendente:** execução dos REDs, mutantes, suíte e nova medição na sombra contra os 176 ms e 193 ms do caso de origem. [nao verificado] [nao verificado]
+
+LEI-AKITA: origem=app/folha/views_retrato.py:89, testemunha=cadastro e vínculo ativo, RED=6.1 a 6.3, quem-mais-le=tela do Retrato, juizes novos=0, padrao=Single Source of Truth
 
 ## 28/12 05:53 · sessao 7fb84aa4d66b · PILHA-DA-BATIDA-RECALCULO-INLINE · construtor · origem=Code
 
@@ -1508,34 +1534,4 @@ Qualquer alteração de linha, inclusão ou exclusão causada pela conta pendent
 
 [truncado em 20000 de 47094 caracteres]
 
-## 28/12 04:37 · sessao 736c0c703c6a · ESCOPO-POR-BASE · construtor · origem=Code
-
-RESUMO: verde | produto 16 de 25, teste 17 de 60 | proximo: Code conferir os sete REDs, mutantes e suite | onde: app/chamados/services/declaracao_texto.py:665
-
-### Sete quedas
-
-- `test_declaracao_textual_reusada_recortada` — pergunta duplicada. Antecipei a montagem à emissão do cartório e acrescentei a conferência da identidade reaproveitada. `app/chamados/tests/test_o199_aceite_de_folga_decide_o_dia.py:312`.
-- `test_inline_misto_e_botoes` — entrada já emitida. Reaproveitei essa pergunta, mantendo a contestação no marco da saída. `app/chamados/tests/test_o199_aceite_de_folga_decide_o_dia.py:274`.
-- `test_a_fila_do_supervisor_gateia_o_aplicar_pelo_aceita` — procura pelo antigo `if`. Agora exige o `elif` e verifica os limites do ramo, incluindo o formulário. `app/chamados/tests/test_o318_dia_misto_projecao_por_marco.py:300`.
-- `test_RED_reapontar_ignora_validacao_da_concorrente_posterior_ao_corte` — import no topo incompatível com o módulo isolado. Restaurei o import anterior e coloquei os novos imports nos consumidores. `app/chamados/services/fio.py:232,478,491`.
-- `test_producao_respeita_catraca` — atribuição condicional não reconhecida pela catraca. As duas leituras agora usam atribuição direta do compositor. `app/chamados/services/declaracao_texto.py:667,708`.
-- `test_MORDE_get_do_app_com_pergunta_crua` — consequência da mesma infração. Cura por R-1. `app/chamados/tests/test_e4c_f5_voltaB_sitios.py:37`.
-- `test_MORDE_par_do_intervalo_com_pergunta_crua` — consequência da mesma infração. Cura por R-1. `app/chamados/tests/test_e4c_f5_voltaC_sitios.py:33`.
-
-### Defeitos a plantar
-
-| Teste | Trecho corrigido → mutante | [nao verificado]
-|---|---|
-| Três testes da catraca | `resposta = DecisaoPergunta.composta(canonica)` → `resposta = DecisaoPergunta.composta(canonica) if canonica is not None else None`. Plantar em cada sítio separadamente. `declaracao_texto.py:667,708` | [nao verificado]
-| OS6 | `from chamados.models import ChamadoColaborador` → `from chamados.models import ChamadoColaborador, DecisaoPergunta, perguntas_vivas_de` no topo. `fio.py:232` |
-| O318 | Mover o formulário contendo `Aplicar {{ pt.hora }} e validar` para depois do `{% endif %}` que fecha o ramo. `modal_fio.html:142–154` |
-| O199 inline | `hora = PerguntaDisputa.do_fato(c.pk, 'saida_sem_entrada', self._dia()).get()` → restaurar o `PerguntaDisputa.objects.create(...)` da base para o mesmo fato. `test_o199_aceite_de_folga_decide_o_dia.py:274` |
-| O199 textual | Mover `ch, d, (p,) = self._questionario(c, dia, ['FOLGA_CONTESTA'])` para depois de `call_command('processar_cartorio', '--empresa', str(self.emp.pk), '--apply', verbosity=0)`. `test_o199_aceite_de_folga_decide_o_dia.py:313–318` |
-
-O teste textual exige a mesma identidade do marco para provar o reaproveitamento. Por isso, antecipei a criação da pergunta e acrescentei a conferência do seu PK após o cartório. `app/chamados/tests/test_o199_aceite_de_folga_decide_o_dia.py:319`.
-
-**LEI-AKITA:** origem=app/chamados/services/declaracao_texto.py:665, testemunha=DecisaoPergunta.composta, RED=sete quedas de x_1, quem-mais-le=seção D do dossiê, juízes novos=0, padrão=Policy Enforcement Point.
-
-**Conferência:** AST dos quatro arquivos e `git diff --check` passaram. Contagem pelas linhas adicionadas. Execução dos REDs, mordida dos mutantes e suite [nao verificado]. [nao verificado]
-
-_7870 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7871 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
