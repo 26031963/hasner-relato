@@ -1,7 +1,46 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 22:52** · publicado em **27/12/2026 22:52** (UTC-3)
+> Ultima resposta processada: **27/12/2026 22:58** · publicado em **27/12/2026 22:57** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 22:58 · sessao add04a0a5b33 · - · - · origem=Ronald (tmux)
+
+RESUMO: verde | produto 14 de 50, teste 82 de 110 | proximo: Code conferir RED-CERTO e mutantes | onde: app/folha/services/rescisao_veredito.py:80
+
+### Diff entregue na cópia
+
+```text
+14  4  app/folha/services/rescisao_veredito.py
+82  4  app/folha/tests/test_rescisao_veredito.py
+```
+
+Contagem por `git diff --numstat`. `git diff --check` sem apontamentos.
+
+- Vigência por pessoa e competência, com preferência pela mesma data. [Produto:80](folha/services/rescisao_veredito.py#L80)
+- Recusa da segunda saída, com intervalo informativo e identificação do arquivo vigente. [Produto:119](folha/services/rescisao_veredito.py#L119)
+- Se houver várias rescisões vigentes de datas diferentes, foi mantida a ordem existente por desligamento mais recente. [Produto:78](folha/services/rescisao_veredito.py#L78)
+
+### RED e mutantes a plantar
+
+Todos os mutantes abaixo se aplicam a `app/folha/services/rescisao_veredito.py`.
+
+| Caso | Teste em `test_rescisao_veredito.py` | De → Para | [nao verificado]
+|---|---|---|
+| 1 | `test_outra_saida_na_competencia` (157) | L90 `vigente = vigentes[0]` → `vigente = None` |
+| 2 | `test_correcao_de_outra_data_monta_competencia_inteira` (164) | L127 `if correcao and not vigente:` → `if correcao and (not vigente or vigente.data_demissao != saida):` |
+| 2, motivo obrigatório | Mesmo teste (164) | L129 `if correcao and not motivo:` → `if correcao and not motivo and not vigente:` | [nao verificado]
+| 3 | `test_vigencia_filtra_pessoa_competencia_e_substituicao` (176) | L80 `vigentes = [p for p in historico if p.substituido_por_id is None]` → `vigentes = historico` |
+| 4 | Mesmo teste (176) e `test_mesma_data_em_outra_competencia` (200) | L86 `vigentes = [p for p in vigentes if (p.mes, p.ano) == (competencia.month, competencia.year)]` → `vigentes = vigentes[:]` | [nao verificado]
+| 5 | `test_R10_episodio_e_segunda_via` (141) | L120 `if not anterior and vigente.data_demissao != saida:` → `if not anterior:` |
+| 5, preferência | `test_saida_nova_anterior_e_preferencia_da_mesma_data` (208) | L88 `vigente = next((p for p in vigentes if p.data_demissao == saida), None)` → `vigente = next(iter(vigentes), None)` |
+| 6 | Mesmo teste (208) | L122 `if vigente.data_demissao < saida:` → `if vigente.data_demissao != saida:` | [nao verificado]
+| 7 | `test_correcao_de_outra_data_marca_e_mensal_vigente` (220) | L114 `if marca and not (correcao and vigente and not anterior):` → `if marca:` |
+| 7, mensal | Mesmo teste (220) | L100 `if no_vigente:` → `if no_vigente and not correcao:` | [nao verificado]
+| 8 | `test_vigencia_filtra_pessoa_competencia_e_substituicao` (176) | L77 `.filter(colaborador=colaborador)` → `.filter(codigo_dominio=colaborador.codigo_dominio)` |
+
+A guarda campo a campo está em `app/folha/tests/test_rescisao_veredito.py:194`. O caso sem rescisão do episódio permanece na linha 141.
+
+**Certificação pendente:** execução dos testes, motivo efetivo do RED e morte dos mutantes [nao verificado]. Cabem ao Code e ao opus verificador, conforme o brief. [nao verificado]
 
 ## 27/12 22:52 · sessao 541aaaf6801f · TXT-RESCISAO-DOMINIO · verificador · origem=Code
 
@@ -1199,225 +1238,4 @@ Achados relevantes:
 
 Leitura realizada sem gravações ou testes. [nao verificado]
 
-## 27/12 22:03 · sessao 0336d9b9dc34 · CHAMADOS-NAO-LIDO-FORA-DA-TELA · leitura · origem=Code
-
-RESUMO: achado | proximo: corrigir passo 3, volta 2 de 2, e construir passo 4 de 4 | onde: app/api/views.py:1182
-
-A cópia contém o código descrito em x_4 e x_5. A identidade Git do commit está [nao verificado], pois a cópia não contém o repositório Git. [nao verificado]
-
-## 1. O LAÇO
-
-**mesma classe? nao**
-
-- **x_6, primeiro bloqueio:** “a condição `not gestor` impede o carimbo”. Era a exclusão indevida de um titular autorizado.
-- **x_6, segundo bloqueio:** “redireciona para o detalhe local, que exige ticket nulo e responde 404”. Era um erro no destino da abertura.
-- **x_5, bloqueio atual:** “Se essa renderização falhar, as mensagens estarão carimbadas sem entrega”. É um erro na ordem da confirmação de leitura.
-
-Os dois primeiros bloqueios foram corrigidos. O terceiro exige completar a entrega do passo 3. O gatilho por classe, portanto, não dispara. Cabe a última volta autorizada pelo contrato. `app/chamados/views.py:220,248-306,583-586`, `app/api/views.py:1178-1184`, `CLAUDE.md:216-233`, `app/docs/CORTES.md:2279`
-
-### Existe conteúdo produzido pelo GET que não pode virar JSON?
-
-Não encontrei produtor de valor de tipo incompatível com JSON no caminho de produção examinado.
-
-| Conteúdo da resposta | Tipo e origem |
-|---|---|
-| Identificadores, quantidades, reaberturas | Inteiros ou `None`. `app/api/views.py:1133,1143,1173-1174` |
-| Assunto, descrição, estado, urgência | Strings de campos do modelo ou rótulos. `app/chamados/models.py:54-90`, `app/api/views.py:63-67,1134-1139` |
-| Mensagens | Strings, booleano `novo` e data formatada como string. `app/chamados/models.py:1895-1904`, `app/api/views.py:1125-1131` |
-| Datas do chamado e perguntas | Strings produzidas por `strftime` ou `isoformat`, ou `None`. `app/api/views.py:1140-1142,1157-1158,1166` |
-| Opções e resposta da pergunta | `JSONField`, texto e rótulo obtido das opções, nome do posto ou escala. `app/chamados/models.py:3056-3063,4488-4512` |
-| Marcos projetados | Dicionários de strings, booleanos e `None`. A hora do marco já nasce como string. `app/chamados/services/declaracao_texto.py:130-141,497-508`, `app/api/views.py:1087-1095` |
-| Anexo pendente e permissões | Dicionário de inteiro e strings, `None`, booleanos. `app/api/views.py:1053-1058,1144-1145,1175` |
-
-O `contexto_json` inteiro, objetos de modelo, datas cruas, querysets e arquivos não entram nesse corpo. `app/api/views.py:1040-1058,1125-1181`
-
-**Conclusão:** falha efetiva de serialização causada por um valor produzido nessas portas [nao verificado]. A ordem incorreta do carimbo está demonstrada pelo código. O RED do renderizador prova a garantia de entrega exigida pelo contrato, mesmo sem um caso real de JSON inválido identificado. `app/api/views.py:1178-1184`, `app/chamados/tests/test_chamado_interno_fatia2.py:230-250`
-
-## 2. COMO É HOJE
-
-### A. Portas de leitura
-
-| Porta | Quem abre, o que entrega e quando carimba |
-|---|---|
-| GET `/api/chamados/v2/` | Titular autenticado. Entrega a janela autorizada, com followups pré-carregados. Recolhe IDs DP/RH efetivamente serializados. Constrói `Response`, carimba e retorna para renderização. `app/api/views.py:962-975,1009-1010,1117-1131,1178-1184` |
-| Gaveta Arquivados | Titular, inclusive gestor na própria tela. Entrega links para os chamados fora da lista. Abrir a gaveta não carimba. `app/chamados/views_arquivar.py:200-222` |
-| Detalhe local | Materializa mensagens, renderiza HTML e chama o escritor posteriormente, sob guarda de GET, resposta 200 e titularidade. `app/chamados/views.py:248-253,583-586` |
-| Detalhe GLPI | Resolve o ticket, incorpora mensagens locais do titular autorizado, renderiza e chama o mesmo confirmador. `app/chamados/views.py:257-306` |
-| Unitária | POST autenticado, chamado do titular e `followup_ids`. Carimba antes de construir `JsonResponse`. `app/chamados/views.py:1242-1257` |
-| Lote | POST, colaborador vinculado, filtro pelo universo autorizado e pelos IDs apresentados. Carimba e depois monta JSON com a quantidade atualizada `n`. `app/chamados/views.py:1260-1268` |
-
-O detalhe já segue a ordem correta. Unitária e lote têm a mesma vulnerabilidade de ordenação do GET, embora seus corpos JSON sejam compostos apenas de strings e, no lote, um inteiro. A entrega das mensagens web antecede o POST confirmador. `app/chamados/views.py:248-253,1255-1268`, `app/templates/chamados/meu_atendimento.html:170-191`
-
-### B. Número e gaveta
-
-Há **dois cálculos concorrentes da quantidade de chamados não lidos**.
-
-| Leitor | Cálculo atual |
-|---|---|
-| Meu Atendimento e suas abas | Chamados da janela com qualquer followup `dp_rh` sem carimbo. Soma separadamente Pendências e Solicitações. `app/chamados/views.py:684,695-707,735-742` |
-| Projeção comum dos dois `/api/me/` e painel do colaborador | Chamados distintos do universo autorizado, somente `VIVOS`, com qualquer followup `dp_rh` sem carimbo. Perguntas pendentes têm prioridade no badge. `app/chamados/services/pergunta_no_app.py:131-162` |
-
-Os demais leitores estão assim.
-
-- **Gaveta:** complemento da lista corrente, seguido dos filtros de data, total e limite de 50. Nenhuma seção marcada. `app/chamados/views_arquivar.py:209-222`
-- **Cartão web:** qualquer nota DP/RH sem carimbo recebe destaque e publica `data-followup-id`. A aba aberta confirma seus IDs pelo lote. `app/templates/chamados/partials/_card_atendimento.html:53-66`, `app/templates/chamados/meu_atendimento.html:156-191`
-- **Cartão nativo:** `novo` e `nao_lidos` contam mensagens DP/RH da fotografia anterior ao carimbo. Falta o número geral posterior ao carimbo. `app/api/views.py:1117-1131,1143,1178-1184`
-- **App 35:** `painel` fornece número para Avisos. Chamados recebe zero pelo default de `_icone`. `app/api/painel_do_app.py:23-27,41-50`
-- **PWA:** a view fornece o número de perguntas. Somente Avisos exibe número. `app/core/views.py:237-255,265-274`, `app/templates/core/dashboard_colaborador_v2.html:74-83`
-- **Painel do colaborador:** consome a projeção e renderiza seu badge com a prioridade existente. `app/colaboradores/views.py:1169-1170`, `app/templates/colaboradores/partials/painel_colaborador.html:195-196`
-- **Android 34 e iPhone:** o servidor entrega as chaves antigas `chamados_nao_lidos` e `chamados_badge` com a conta atual. A existência de navegação utilizável até Arquivados nos binários instalados está [nao verificado]. `app/api/views.py:325-329,370-372`, `app/api/views_core.py:309-313,354-356`, `app/docs/CORTES.md:1812,1906-1908`
-
-## 3. O MENOR CAMINHO
-
-### A. Corrigir a confirmação
-
-No GET DRF, registrar a chamada de `nota.marcar_lidas` como callback posterior à renderização da própria resposta, por `add_post_render_callback`. A interface da biblioteca instalada está [nao verificado]. O construtor deve comprová-la pelo RED da porta real. O ponto de encaixe é `app/api/views.py:1178-1184`.
-
-Para a parte B, há uma particularidade: o número precisa nascer **depois do carimbo** e aparecer no corpo efetivamente enviado. O callback deve executar, numa transação:
-
-1. O escritor existente, uma vez, sobre a fotografia entregue.
-2. A leitura da conta canônica posterior ao carimbo.
-3. A atualização de `response.data` e dos bytes renderizados da resposta.
-
-Uma falha na renderização final deve desfazer a transação. Alterar somente `.data` depois da renderização deixaria o corpo entregue desatualizado. Esse encaixe técnico precisa de RED próprio. `app/api/views.py:1178-1184`, `app/chamados/services/nota.py:132-139`
-
-Na unitária, construir antecipadamente o `JsonResponse` de sucesso. No lote, envolver a escrita e a construção do JSON que contém `n` em `transaction.atomic`, para que eventual falha desfaça a leitura. O escritor canônico já devolve a quantidade efetivamente atualizada. `app/chamados/views.py:1255-1268`, `app/chamados/services/nota.py:132-139`
-
-### B. Corrigir na origem
-
-A autoridade permanece em `pergunta_no_app.py`, usando `chamados_do_colab` e o campo de autoria já entregue pelo passo 1. `app/chamados/services/pergunta_no_app.py:131-150`, `app/chamados/services/janela_colab.py:49-53`, `app/chamados/models.py:1897-1903`
-
-Extrair a seleção existente para servir aos leitores, com um único predicado:
-
-- `autor_tipo='dp_rh'`;
-- `origem_mensagem_dp='pessoa'`;
-- `lido_colaborador_em IS NULL`;
-- chamado pertencente ao universo autorizado do titular.
-
-A unidade de contagem é o chamado distinto. Retirar `VIVOS`. Reutilizar o predicado na carga dos followups para os marcadores e fotografias das abas, sem consulta por cartão ou mensagem. A projeção conta a seleção de chamados e os demais leitores consomem seus resultados. `app/chamados/services/pergunta_no_app.py:146-150`, `app/chamados/services/fio.py:588-594`, `app/api/views.py:1009-1010,1120-1122`
-
-Na gaveta, a seção marcada vem primeiro, inclusive para chamados da lista corrente. O histórico recebe o complemento da lista e os chamados correntes com notas DP/RH legadas. Excluir os destacados do histórico antes de aplicar datas e limite de 50. Reutilizar `url_detalhe_chamado` e `next_para`. `app/chamados/views_arquivar.py:209-222`, `app/templates/chamados/partials/_meus_arquivados.html:29-30`, `app/chamados/utils.py:4-7`
-
-Nos dois kernels, passar a quantidade verdadeira ao `painel` do app 35. Nas chaves de apresentação legadas, entregar zero e somente o badge de perguntas quando existir. A PWA e o painel do colaborador leem a quantidade verdadeira da projeção. `app/api/views.py:325-329,370-385`, `app/api/views_core.py:309-313,354-367`, `app/core/views.py:253-255`, `app/colaboradores/views.py:1169-1170`
-
-## 4. PEDIDO INTEGRAL DO CONSTRUTOR
-
-PAPEL: construir
-
-OBRA: CHAMADOS-NAO-LIDO-FORA-DA-TELA, correção do passo 3 na volta 2 de 2, seguida do passo 4 de 4.
-
-BASE: @H@. COPIA: @W@ (HEAD = BASE, limpa).
-
-**APETITE**
-
-| Parte | Produção, linhas que entram | Testes, linhas que entram | [nao verificado]
-|---|---:|---:|
-| A — confirmação após renderização | 45 | 100 |
-| B — seleção, gaveta e número | 200 | 350 |
-
-Tetos propostos por inspeção. Cabimento efetivo [nao verificado]. Registrar também as linhas retiradas, conforme a forma de entrega de x_4. Teto da obra continua sendo duas voltas. `app/docs/CORTES.md:2279-2281`, `CLAUDE.md:231-233`
-
-CASO-DE-ORIGEM: chamado comum antigo do grupo de 173 da sonda fornecida, com nova mensagem humana após o pouso → aparece marcado em Arquivados mesmo fora da busca por datas, número 1, abre a conversa, número 0; ID do chamado e quantidade efetiva de mensagens humanas em produção [nao verificado]. `app/docs/CORTES.md:2279`, `app/chamados/services/janela_colab.py:49-53`
-
-**ARQUIVOS**
-
-A — produção
-
-- `app/api/views.py`
-- `app/chamados/views.py`
-
-A — testes [nao verificado]
-
-- `app/chamados/tests/test_chamado_interno_fatia2.py`
-
-B — produção
-
-- `app/chamados/services/pergunta_no_app.py`
-- `app/chamados/services/fio.py`
-- `app/chamados/views.py`
-- `app/chamados/views_arquivar.py`
-- `app/api/views.py`
-- `app/api/views_core.py`
-- `app/api/painel_do_app.py`
-- `app/core/views.py`
-- `app/templates/chamados/partials/_meus_arquivados.html`
-- `app/templates/chamados/partials/_card_atendimento.html`
-- `app/templates/core/dashboard_colaborador_v2.html`
-
-B — testes e respectivos instrumentos de mutação existentes [nao verificado]
-
-- `app/chamados/tests/test_chamado_interno_fatia2.py`
-- `app/chamados/tests/test_c3_meus_arquivados.py`
-- `app/chamados/tests/test_meu_atendimento_caracterizacao.py`
-- `app/chamados/tests/test_e3_app_orm.py`
-- `app/core/tests/test_dashboard_badge.py`
-- `app/core/tests/test_tela_do_colab_navegador_chromium.py`
-- `app/api/tests/test_painel_do_app.py`
-- `app/colaboradores/tests/test_ui_painel_mostra_o_app.py`
-- `app/colaboradores/tests/test_ui_painel_mostra_o_app_orm.py`
-- `app/colaboradores/tests/ui_painel_fontes.py`
-- `app/core/tests/test_tripwire_contagem_de_pendencia.py`
-
-Conjunto proposto pelos sítios citados abaixo. Necessidade de alteração adicional [nao verificado].
-
-leitores:
-
-- Universo autorizado do titular e janela corrente. `app/chamados/services/janela_colab.py:30-76`
-- Projeção do app e prioridade das perguntas. `app/chamados/services/pergunta_no_app.py:131-162`
-- API nativa, fotografia e resposta. `app/api/views.py:1009-1010,1117-1184`
-- Os dois `/api/me/` e o painel do app 35. `app/api/views.py:325-385`, `app/api/views_core.py:309-367`, `app/api/painel_do_app.py:41-50`
-- PWA e painel do colaborador. `app/core/views.py:253-274`, `app/templates/core/dashboard_colaborador_v2.html:74-83`, `app/colaboradores/views.py:1169-1170`
-- Gaveta, detalhes, abas, cartões e confirmação web. `app/chamados/views_arquivar.py:209-222`, `app/chamados/views.py:248-253,695-742,1242-1268`, `app/templates/chamados/meu_atendimento.html:156-191`
-
-escritores:
-
-- Escritor único de `lido_colaborador_em`, com atualização restrita a campo nulo. `app/chamados/services/nota.py:132-139`
-- GET nativo, unitária, lote e detalhes chamam esse escritor. `app/api/views.py:1182`, `app/chamados/views.py:250-252,1255-1268`
-- A autoria humana ou automática já nasce explicitamente na porta de mensagens. `app/chamados/services/nota.py:75-101`, `app/chamados/models.py:1897-1903`
-
-decisoes:
-
-- A1. Transferir o carimbo do GET para depois da renderização bem-sucedida. Preservar IDs da fotografia, autoria DP/RH e universo autorizado. `app/api/views.py:1117-1131,1178-1184`
-- A2. Construir previamente o JSON unitário. Garantir atomicidade entre atualização e JSON de confirmação do lote, preservando `n` real e idempotência. `app/chamados/views.py:1242-1268`
-- A3. Reutilizar detalhes local e GLPI, que já renderizam antes de chamar o confirmador. A gaveta entrega links. `app/chamados/views.py:248-306,583-586`, `app/chamados/views_arquivar.py:219-222`
-- B1. Centralizar a seleção de mensagens humanas pós-pouso ainda não lidas na autoridade existente. Contar chamados distintos do universo A1, incluindo encerrados, antigos e arquivados. `app/chamados/services/pergunta_no_app.py:146-150`
-- B2. Alimentar as abas e marcadores com a mesma seleção, aproveitando a pré-carga dos followups. Mensagens automáticas e legadas continuam disponíveis na conversa. `app/chamados/services/fio.py:588-594`, `app/chamados/views.py:695-742`, `app/templates/chamados/partials/_card_atendimento.html:53-66`
-- B3. Separar na gaveta todos os marcados, sem recorte temporal ou limite. Histórico com datas, limite de 50 e chamados correntes que tenham notas legadas, sem duplicação da seção superior. `app/chamados/views_arquivar.py:209-222`
-- B4. Reutilizar destino local/GLPI e origem de retorno já corrigidos. `app/chamados/utils.py:4-7`, `app/templates/chamados/partials/_meus_arquivados.html:29-30`
-- B5. No GET nativo, preservar `novo` e `nao_lidos` da fotografia humana entregue. Carimbar somente IDs efetivamente serializados, inclusive as notas DP/RH de consulta entregues. Acrescentar `chamados_nao_lidos` após a escrita, garantindo rollback caso a montagem final falhe. `app/api/views.py:1117-1184`
-- B6. Entregar o número real ao ícone Chamados do Android 35 e da PWA. `app/api/painel_do_app.py:49-50`, `app/core/views.py:253-274`, `app/templates/core/dashboard_colaborador_v2.html:82`
-- B7. Suprimir a quantidade de mensagens nas chaves legadas dos dois kernels, mantendo a prioridade de perguntas. A projeção comum conserva a conta verdadeira para o painel do colaborador. `app/api/views.py:325-329,370-385`, `app/api/views_core.py:309-313,354-367`, `app/chamados/services/pergunta_no_app.py:151-162`
-
-**RED — parte A**
-
-| RED pela porta real | Esperado pela regra | Defeito a plantar |
-|---|---|---|
-| A-R1. GET com M1, falha em `JSONRenderer.render` | M1 continua nula | Mover o escritor para antes da renderização. `app/api/views.py:1178-1184` |
-| A-R2. GET bem-sucedido, chegada de M2 após a fotografia, repetição | Uma chamada ao escritor na primeira resposta; M1 lida, M2 nula; carimbo anterior preservado | Retirar o filtro pelos IDs ou escrever novamente sobre carimbo não nulo. `app/api/views.py:1182-1183`, `app/chamados/services/nota.py:138-139` |
-| A-R3. Unitária, falha de construção do JSON | M1 nula | Construir JSON depois da atualização sem rollback. `app/chamados/views.py:1255-1257` |
-| A-R4. Lote, falha de construção do JSON; lote seguinte válido e repetido | Falha mantém nulos; lote válido retorna `n=1`; repetição retorna `n=0` | Retirar a transação que protege a atualização. `app/chamados/views.py:1266-1268` |
-
-**RED — parte B**
-
-| RED pela porta real | Esperado pela regra | Defeito a plantar |
-|---|---|---|
-| B-R1. Duas mensagens humanas no mesmo chamado, mais um encerrado, um antigo e um arquivado, controles automático, legado, lido, interno e alheio | Número **4**. Avisos conserva sua conta própria | Contar mensagens, restaurar `VIVOS`, retirar guarda do titular ou aceitar autoria legada/automática. `app/chamados/services/pergunta_no_app.py:146-162` |
-| B-R2. Gaveta com marcado antigo, marcado corrente e 51 históricos recentes; busca exclui as datas dos marcados | Ambos marcados acima da busca, histórico limitado a 50, sem duplicação | Aplicar datas, limite ou complemento da lista aos marcados. `app/chamados/views_arquivar.py:209-222` |
-| B-R3. Gaveta → detalhe local e GLPI, inclusive encerrado e colisão PK/ticket → PWA e `/api/me/` | Dois chamados marcados, número 2 → 1 → 0; detalhe 200 e conteúdo correto | Reintroduzir link local para ticket ou impedir leitura do encerrado. `app/chamados/views.py:257-306,583-586`, `app/chamados/utils.py:4-7` |
-| B-R4. GET entrega M1; M2 chega após a fotografia; outro chamado antigo ficou fora | Cartão entrega `novo=True`, `nao_lidos=1`; número geral posterior=2, M1 lida e M2/antigo nulos | Contar antes do carimbo, carimbar chamado inteiro ou atualizar somente `.data`. `app/api/views.py:1117-1184` |
-| B-R5. Falha na renderização final, depois da leitura dentro da transação | M1 nula após a falha | Retirar a proteção transacional da atualização e renderização final. `app/api/views.py:1178-1184` |
-| B-R6. Abas com chamado que recebe segunda mensagem humana após primeira leitura, além de nota automática e legada | Nova mensagem volta a marcar; notas automática e legada somam zero | Restaurar `chamLidos`, usar predicado antigo ou marcar antes da confirmação | `app/chamados/views.py:695-742`, `app/templates/chamados/partials/_card_atendimento.html:53-66`, `app/templates/chamados/meu_atendimento.html:170-191` |
-| B-R7. Dois kernels, PWA e painel do colaborador, com duas conversas não lidas e três perguntas | Chamados=2 no `painel` do 35 e PWA; Avisos=3; legado `chamados_nao_lidos=0`, badge de perguntas=3; painel do colaborador mantém prioridade=3 | Usar badge de perguntas como quantidade de Chamados, manter zero no 35 ou devolver mensagens nas chaves legadas. `app/api/painel_do_app.py:49-50`, `app/chamados/services/pergunta_no_app.py:151-162`, `app/core/views.py:253-255` |
-| B-R8. Legado sem perguntas; uma conversa humana e histórico de autoria indeterminada | Chaves antigas com zero e `None`; número verdadeiro=1 na projeção, PWA e painel 35; legado consultável | Promover histórico a humano ou suprimir a conta canônica inteira. `app/chamados/models.py:1897-1903`, `app/api/views.py:370-385`, `app/api/views_core.py:354-367` |
-
-Controles obrigatórios nos REDs pertinentes: seis módulos internos, outro titular, titular gestor, consulta administrativa, pergunta de Avisos vinculada a interno, repetição da leitura e preservação de carimbos antigos. `app/chamados/services/janela_colab.py:30-53`, `app/chamados/views.py:248-260`, `app/docs/CORTES.md:2275-2276`
-
-perguntas de lei: 0
-
-**PROIBIDO:** segundo escritor, segundo juiz, segunda lista de internos, reescrita histórica, mudança da janela corrente, redução de cobertura dos testes, mudança de poderes administrativos, motor, `ponto/`, `folha/`, migration adicional, arquivos fora de ARQUIVOS, rodar suíte ou navegador pelo construtor, criar `__pycache__`, commit ou tocar produção. `app/docs/CORTES.md:2276,2280`, `CLAUDE.md:193-196`, `app/docs/LEIS.md:59-65`
-
-**ENTREGA:** `r.md` com RESUMO na primeira linha, A e B em ordem, decisões e REDs com arquivo:l
-
-[truncado em 20000 de 28317 caracteres]
-
-_7715 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7716 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
