@@ -1,7 +1,428 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 04:56** · publicado em **28/12/2026 04:56** (UTC-3)
+> Ultima resposta processada: **28/12/2026 04:58** · publicado em **28/12/2026 05:01** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 04:58 · sessao af9aa216b960 · PILHA-DA-BATIDA-RECALCULO-INLINE · leitura · origem=Code
+
+RESUMO: achado | linhas mudadas 139 | tempo estimado da rodada inteira 45 min | perguntas de lei: 0 | onde: preparo, chave da empresa, relógio, quitação e projeção final [nao verificado]
+
+```diff
+--- a/roteiro.py
++++ b/roteiro.py
+@@ -74,18 +74,19 @@
+     django.setup()
+ 
+-    from django.conf import settings
+     from django.db import connections, transaction
+     from django.db.models import Max
+     from django.utils import timezone
+ 
+     from colaboradores.models import Colaborador
+-    from ponto.models import Batida, FechamentoMensal, DiaPago
++    from colaboradores.services.estrutura import atualizar_empresa
++    from core.models import LogAuditoria
++    from chamados.models import PerguntaDisputa
++    from ponto.models import Batida, FechamentoMensal, DiaPago, DecisaoHE
+     from ponto import registro_batida as registro, turnos
+     from ponto.services import fechamento
+     from escala.models import EventoCelula
+     from chamados import reconciliador
+ 
+-    settings.PILHA_MEDIDA_FILA = jeito == "B"
+     registro.exigir_banco_de_ensaio("pilha_medida")
+ 
+     erros = Counter()
+@@ -101,6 +102,8 @@
+     dias_esperados = {}
+     mensais_a = defaultdict(list)
+     baixas_visiveis = {}
++    quitacoes_visiveis = {}
++    falhas_sem_pedido = set()
+     eventos = {}
+     cron = Counter()
+     bloqueios = Counter()
+@@ -201,7 +204,7 @@
+             # O consumidor adia alguns eventos e eles ficam na fila, como na producao: passa ate parar de baixar.
+             while len(passadas) < 8:
+                 n = reconciliador.eventos_pendentes().count()
+-                r = reconciliador.consumir_eventos_celula(limite=100, prazo_s=PRAZO_PREPARO)
++                r = reconciliador.consumir_eventos_celula(limite=max(100, n))
+                 passadas.append([n, reconciliador.eventos_pendentes().count(), r["adiados"], r["falhas"]])
+                 print("PASSADA", *passadas[-1], flush=True)
+                 if passadas[-1][1] >= n and not r["falhas"]:
+@@ -244,6 +247,12 @@
+     lote = lote[:LIMITE] if LIMITE else lote
+     n = len(lote)
+     exigir(n > 0, "fotografia sem rajada elegivel")
++
++    empresas = {b.colaborador.empresa_id: b.colaborador.empresa for b in lote}
++    for empresa in empresas.values():
++        atualizar_empresa(empresa, batida_recalculo_na_fila=jeito == "B")
++        exigir(registro.batida_recalculo_na_fila(empresa.pk) == (jeito == "B"),
++               "chave nao gravada")
+ 
+     perfil = Counter(
+         (int((b.criado_em - ini).total_seconds()),
+@@ -283,6 +292,7 @@
+     ultimo_evento = EventoCelula.objects.aggregate(
+         maior=Max("pk")
+     )["maior"] or 0
++    ultimo_log = LogAuditoria.objects.aggregate(maior=Max("pk"))["maior"] or 0
+     pendentes_iniciais = reconciliador.eventos_pendentes().count()
+ 
+     # Captura os dias entregues pela porta em ambos os jeitos.
+@@ -327,15 +337,27 @@
+         if not da_batida:
+             return mensal_real(mes, ano, *args, **kwargs)
+ 
+-        sem_dia = kwargs.setdefault("lavras_sem_dia", set())
+-        retorno = mensal_real(mes, ano, *args, **kwargs)
+-        with mutex:
+-            mensais_a[original].append(
+-                (mes, ano, bool(retorno) and not sem_dia)
+-            )
++        retorno, vetos = mensal_real(
++            mes, ano, *args, retornar_barrados=True, **kwargs)
++        def confirmar():
++            with mutex:
++                mensais_a[original].append(
++                    (mes, ano, bool(retorno) or
++                     "competencia_entregue" in vetos.values(),
++                     timezone.now()))
++        transaction.on_commit(confirmar)
+         return retorno
+ 
+     fechamento.recalcular_fechamento_mes = mensal_observado
++
++    def registrar_observado(*args, **kwargs):
++        def capturar(execute, sql, params, many, context):
++            retorno = execute(sql, params, many, context)
++            if sql.lstrip().upper().startswith('INSERT INTO "PONTO_BATIDA"'):
++                transaction.on_commit(lambda: setattr(local, "commit_em", timezone.now())) [nao verificado]
++            return retorno
++        with connections["default"].execute_wrapper(capturar):
++            return registro.registrar_batida(*args, **kwargs)
+ 
+     # N conexões da rajada, uma do cron e uma do observador.
+     N = min(n, 80)
+@@ -355,6 +377,7 @@
+                 try:
+                     colab = Colaborador.objects.get(pk=b.colaborador_id)
+                     local.original = b.pk
++                    local.commit_em = None [nao verificado]
+ 
+                     inicio = time.monotonic()
+                     with mutex:
+@@ -364,7 +387,7 @@
+                         max_ativos = max(max_ativos, ativos)
+ 
+                     try:
+-                        nova, conflito = registro.registrar_batida(
++                        nova, conflito = registrar_observado(
+                             colab, b.timestamp, b.tipo, "app",
+                             autoridade_humana=False,
+                             canal=b.canal,
+@@ -393,10 +416,11 @@
+                            and not conexao.run_on_commit,
+                            "transacao residual")
+ 
++                    exigir(local.commit_em is not None, "commit nao observado") [nao verificado]
+                     resultado.update(
+                         pk=nova.pk,
+                         cid=nova.colaborador_id,
+-                        criado_em=nova.criado_em,
++                        commit_em=local.commit_em, [nao verificado]
+                         segundos=fim_porta - inicio,
+                         atraso_disparo=max(0, inicio - previsto),
+                     )
+@@ -435,7 +459,8 @@
+ 
+                 with reconciliador.consumidor_exclusivo() as pegou:
+                     if pegou:
+-                        r = reconciliador.consumir_eventos_celula()
++                        r = reconciliador.consumir_eventos_celula(
++                            prazo_s=reconciliador.PRAZO_CONSUMO_S)
+                         with mutex:
+                             cron["disparos"] += 1
+                             cron["falhas"] += r["falhas"]
+@@ -460,7 +485,7 @@
+         # app/escala/models.py:2027-2028
+         linhas = list(EventoCelula.objects.filter(
+             pk__gt=ultimo_evento,
+-            pedido_recalculo__has_key="batida_id",
++            pedido_recalculo__tipo="batida",
+         ).values(
+             "pk", "colaborador_id", "data",
+             "pedido_recalculo", "recalculado_em",
+@@ -474,6 +499,17 @@
+             eventos[pk] = linha
+             if linha["recalculado_em"] is not None:
+                 baixas_visiveis.setdefault(pk, agora)
++
++        for pk, acao in LogAuditoria.objects.filter(
++            pk__gt=ultimo_log, modelo="Batida", acao__in=(
++                "quitar_recalculo_batida",
++                "recalculo_batida_falhou",
++                "tentativa_recalculo_batida",
++            ),
++        ).values_list("objeto_id", "acao"):
++            if acao == "quitar_recalculo_batida":
++                quitacoes_visiveis.setdefault(pk, timezone.now())
++            else:
++                falhas_sem_pedido.add(pk)
+ 
+     threads = [
+         threading.Thread(target=executar_batidas, daemon=True)
+@@ -494,7 +530,7 @@
+         pronta.wait(timeout=35)
+         verificar_sessoes(db)
+ 
+-        inicio_monotono = time.monotonic() + 1
++        inicio_monotono = time.monotonic() + 61 - (time.time() + 1) % 60
+         partida.set()
+ 
+         indice = 0
+@@ -533,6 +569,7 @@
+     except Exception:
+         errar("instrumento")
+     finally:
++        janela_fim_em = timezone.now()
+         parar.set()
+         ate_cron = time.monotonic() + PRAZO_PARADA_CRON
+         partida.set()
+@@ -601,52 +638,47 @@
+         erros["pedido_estranho"] += 1
+ 
+     atrasos = []
+-    vetos = Counter()
++    atrasos_visiveis = []
++    sem_carimbo = 0
+     censuradas = 0
+ 
+     for r in boas:
+         original = r["original"]
+         comps = esperadas.get(original, set())
+         if jeito == "A":
+-            feitas = mensais_a[original]
+-            realizadas = {(m, a) for m, a, ok in feitas if ok}
+-            if realizadas != comps:
++            feitas = [f for f in mensais_a[original] if f[3] <= janela_fim_em]
++            realizadas = {(m, a) for m, a, ok, t in feitas if ok}
++            if not comps or realizadas != comps:
+                 erros["mensal_A_incompleto"] += 1
++                censuradas += 1
++            else:
++                atrasos.append((max(f[3] for f in feitas) - r["commit_em"]).total_seconds()) [nao verificado]
+             if len(feitas) != len(comps):
+                 erros["mensal_A_repetido_ou_ausente"] += 1
+             continue
+ 
+         pedidos = por_batida[r["pk"]]
+-        realizados = set()
+-        vistos = []
+-        for e in pedidos:
+-            comp = fechamento.competencia_do_fato(
+-                colabs[r["cid"]], e["data"]
+-            )
+-            realizados.add(comp)
+-            resultado = e["pedido_recalculo"].get("resultado_medida")
+-            if (e["pk"] in baixas_visiveis and resultado == "lavra"):
+-                vistos.append(baixas_visiveis[e["pk"]])
+-            elif resultado:
+-                vetos[resultado] += 1
+-
+-        if realizados != comps or len(pedidos) != len(comps):
++        realizados = {
++            (e["pedido_recalculo"]["mes"], e["pedido_recalculo"]["ano"])
++            for e in pedidos
++        }
++        if not realizados <= comps or len(pedidos) != len(realizados):
+             erros["cobertura_B"] += 1
+ 
+-        if pedidos and len(vistos) == len(pedidos) and realizados == comps:
+-            atrasos.append(
+-                (max(vistos) - r["criado_em"]).total_seconds()
+-            )
+-        else:
++        quitada = quitacoes_visiveis.get(r["pk"])
++        if not comps or quitada is None or any(
++            e["pk"] not in baixas_visiveis for e in pedidos
++        ):
+             censuradas += 1
++            continue
++
++        atrasos_visiveis.append((quitada - r["commit_em"]).total_seconds()) [nao verificado]
++        if pedidos:
++            atrasos.append((max(e["recalculado_em"] for e in pedidos)
++                            - r["commit_em"]).total_seconds()) [nao verificado]
++        else:
++            sem_carimbo += 1
+ 
+     if jeito == "B":
+         erros["fila_incompleta"] += censuradas
+ 
+@@ -680,6 +712,25 @@
+             (cid, mes, ano, sorted(fm, key=str), sorted(dp, key=str))
+         )
+ 
++    perguntas = PerguntaDisputa.objects.filter(
++        colaborador_id__in=colabs
++    ).values_list(
++        "colaborador_id", "data_evento", "motivo", "instancia_marco",
++        "conversa", "batida_origem__timestamp", "batida_origem__tipo",
++        "origem_marco", "tipo_resposta", "opcoes", "pergunta",
++        "resposta_colab", "via_resolucao", "pendencia_admin",
++        "veredito_lavrado", "respondida_em", "validada_em", "materializada_em",
++    )
++    perguntas = [(*r[:-3], *(v is not None for v in r[-3:])) for r in perguntas]
++    decisoes = DecisaoHE.objects.filter(
++        colaborador_id__in=colabs
++    ).values_list(
++        "colaborador_id", "data", "estado", "minutos_na_decisao",
++        "origem", "motivo", "decidida_por_id", "revogada_motivo",
++        "minutos_na_revogacao", "revogada_em",
++    )
++    decisoes = [(*r[:-1], r[-1] is not None) for r in decisoes]
++
+     resultado = {
+         "universo": n,
+         "foto_total": len(foto),
+@@ -699,13 +750,21 @@
+         "atraso_disparo_s": estatistica(
+             [r["atraso_disparo"] for r in boas]
+         ),
+-        "fila_s": estatistica(atrasos),
++        "conta_s": estatistica(atrasos),
++        "fila_s": estatistica(atrasos if jeito == "B" else []),
++        "conta_visivel_s": estatistica(atrasos_visiveis if jeito == "B" else atrasos),
+         "censuradas": censuradas,
+-        "vetos": dict(vetos),
++        "contas_para_tras": censuradas,
++        "contas_sem_carimbo_quitadas": sem_carimbo,
++        "carimbos_antes_commit": sum(t < 0 for t in atrasos),
+         "competencias": digest(sorted(
+             (pk, sorted(comps)) for pk, comps in esperadas.items()
+         )),
+         "projecao_numerica": digest(projecao),
++        "projecao_perguntas": digest(sorted(perguntas, key=str)),
++        "projecao_he": digest(sorted(decisoes, key=str)),
+         "pedidos_financeiros": len(eventos),
++        "pedidos_falharam": sum(e["tentativas"] > 0 for e in eventos.values()),
++        "pedidos_para_tras": sum(e["recalculado_em"] is None for e in eventos.values()),
++        "batidas_falharam_sem_pedido": len(falhas_sem_pedido & novas),
+         "pendentes_iniciais": pendentes_iniciais,
+         "cron": dict(cron),
+         "amostras_bloqueio": dict(bloqueios),
+@@ -897,7 +956,7 @@
+                     stdout=subprocess.PIPE,
+                     stderr=subprocess.PIPE,
+                     text=True,
+-                    timeout=prazo(PRAZO_PREPARO if preparo else max(310, janela + 100)),
++                    timeout=prazo(PRAZO_PREPARO if preparo else max(370, janela + 160)),
+                 )
+                 linhas = [
+                     linha[len("RESULTADO "):]
+@@ -905,8 +964,6 @@
+                     for linha in p.stdout.splitlines()
+                     if linha.startswith("RESULTADO ")
+                 ]
+-                if len(linhas) != 1:
+-                    print("STDERR " + p.stderr[-1500:], flush=True)
+                 exigir(len(linhas) == 1, "runner sem resultado")
+                 dado = json.loads(linhas[0])
+                 rodada.update(dado)
+@@ -931,8 +988,6 @@
+             except Exception as exc:
+                 erros += 1
+                 rodada["falha"] = type(exc).__name__
+-                ate = getattr(exc, "stdout", None) or b""
+-                rodada["ate_onde"] = (ate if isinstance(ate, str) else ate.decode())[-300:]
+             finally:
+                 try:
+                     remover_runner(nome)
+@@ -963,6 +1018,7 @@
+ 
+         for campo in (
+             "identidade", "competencias", "projecao_numerica",
++            "projecao_perguntas", "projecao_he",
+             "pendentes_iniciais",
+         ):
+             if len({r[campo] for r in rodadas}) != 1:
+```
+
+- Chave `batida_recalculo_na_fila`, gravada pelo cadastro em `ParametroSistema`, lida por `registrar_batida`. A/B usam a mesma cópia. `app/colaboradores/services/estrutura.py:29-38`, `app/ponto/registro_batida.py:171-187`.
+- Sem migration na fatia. Os campos necessários existem. `app/core/models.py:251-274`, `app/ponto/models.py:32`, `app/escala/models.py:2150-2154`.
+- Obrigação gravada por competência sob o atomic da batida. `app/ponto/registro_batida.py:182-185,314-348`, `app/ponto/portas/celula.py:1763-1791`.
+- **Achado:** `recalculado_em` recebe o horário tomado antes da execução do lote. Pode subestimar a espera real. O JSON mantém também a espera até a quitação visível. `app/chamados/reconciliador.py:1716,1824`, `app/ponto/portas/celula.py:1746-1759`.
+- Tarefa a cada minuto, prazo de 45 segundos e advisory lock por esquema, isolado por banco. `app/config/crons.py:446`, `app/chamados/reconciliador.py:1545-1576`.
+- Perguntas e decisões comparadas por projeções ordenadas, publicadas somente por hash. `app/chamados/models.py:3033-3060,3173-3214`, `app/ponto/models.py:1353-1409`.
+- Rodada extra dispensada pelo teste `SeloAppOffTest.test_RED_tres_portas_off_mesmo_percurso`. Confere resposta, consultas, callbacks e mensal. `app/ponto/tests/test_selo_chokepoint_escrita.py:587-631`. Comparação direta com `3935de20b` [nao verificado].
+- O instante do commit é aproximado pela confirmação ao cliente. Aplicabilidade do diff, execução, contagem de linhas e duração efetiva [nao verificado]. [nao verificado]
+
+## 28/12 04:58 · sessao c2b634454a02 · FOLHA-GESTAO-ETAPA-3 · construtor · origem=Code
+
+RESUMO: verde | produto 115 de 180, teste 196 de 220 | proximo: Code conferir REDs, mutantes e suite | onde: app/folha/views_gestao.py:256
+
+Diff entregue na cópia, sem commit. Verde da conferência estática dos arquivos Python e do `git diff --check`. Certificação funcional [nao verificado]. [nao verificado]
+
+## Decisões
+
+- D-1. Mais integrado ao quadro Atalhos, com os cinco destinos e suas permissões existentes. `app/folha/views_gestao.py:256-294`
+- D-2. Quem cobrar recebe a janela explícita da competência da empresa. `app/folha/views_gestao.py:288-290`
+- D-3. Folha/Exportação utiliza o formulário vigente após troca HTMX. `app/templates/folha/gestao.html:4-5`
+- D-4. Salto de página utiliza endereços canônicos nos dois modos. `app/folha/views_gestao.py:144,199`
+- D-5. Janela, rescisão e permissão do espelho consumidas pelas autoridades existentes. `app/folha/views_gestao.py:14-29,224-232`
+- HE por motivos utiliza os dias, minutos e endereços publicados na fotografia. `app/folha/views_gestao.py:56-69,119`
+
+## REDs e mutantes
+
+Morte dos mutantes e execução dos REDs na BASE [nao verificado].
+
+| RED | Teste em `app/folha/tests/test_gestao_atalhos.py` | Mutante literal antes → depois |
+|---|---|---|
+| 3.1 | :36 | `'folha:raiox_export'` → `'folha:retrato_raiox'` |
+| 3.2 | :40 | `'folha:exportar'` → `'folha:preview_exportacao'` |
+| 3.3 | :47 | `data_ini=ini.isoformat(), data_fim=fim.isoformat()` → `**competencia` |
+| 3.4 | :57 | `link('Rubricas', 'folha:lista_rubricas', **empresa)` → `link('Rubricas', 'folha:lista_rubricas')` |
+| 3.5 | :61 | `link('Tela anterior', 'ponto:fechamento', **selecao)` → `link('Tela anterior', 'ponto:fechamento', **empresa)` |
+| 3.6 | :84 | `{% block menu_folha_form %}gestao-form{% endblock %}` → `{% block menu_folha_form %}retrato-form{% endblock %}` |
+| 3.7 | :100 | `{% voltar rotulo='Painel de Gestão' %}` → `{% voltar fallback='folha:index' rotulo='Folha de Pagamento' %}` |
+| 3.8 | :109 | `r.colaborador.data_demissao` → `r.colaborador.data_admissao` |
+| 3.9 | :122 | `href="{{ dia.href }}"` → `href="{{ dia.href\|cut:'&dia=' }}"`. Mutante da leitura visível `{{ dia.dia_minutos }}` → vazio. |
+| 3.10 | :143 | `endereco(pagina=n)` → `rec['url'] + '?' + urlencode({'pagina': n})`. Nos motivos, `link_pagina(n)` → `rota + '?' + urlencode({'pagina': n})`. |
+| 3.11 | :168 | `{% if ver_espelho and r.colaborador %}` → `{% if ver_espelho and r.colaborador and abre_pessoa %}` |
+| 3.12 | :184 | `r.escala.data_inicio` → `r.colaborador.escalas.first.data_inicio` |
+| Permissões de Mais | :76 | `if pode_editar:` → `if True:` nos atalhos de Exportar e Rubricas, individualmente. |
+
+## Comparação x_4
+
+| ID | Leitura | Onde ficou | Testemunha |
+|---|---|---|---|
+| R75 | Menu com recorte | `app/templates/folha/gestao.html:4-5` | RED 3.6 |
+| A02 | Voltar com contexto | `app/templates/folha/gestao.html:10-12` | RED 3.7 |
+| A03 | Fallback Painel de Gestão | `app/templates/folha/gestao.html:14` | RED 3.7 |
+| A09 | Total clicável | `app/folha/views_gestao.py:243-247` | Bloco 1 |
+| A21 | Total do universo | `app/folha/services/gestao_fechamento.py:89` | RED 1.14 |
+| A22 | Ativos | `app/folha/services/gestao_fechamento.py:96` | RED 1.14 |
+| A23 | Desligados | `app/folha/services/gestao_fechamento.py:96` | RED 1.14 |
+| A24 | Afastados/férias | `app/folha/services/gestao_fechamento.py:96` | RED 1.14 |
+| A48 | Selo de desligamento | `app/templates/folha/_gestao_colunas.html:19-22` | RED 3.8 |
+| A51 | HE com link, dia e minutos | `app/templates/folha/_gestao_pessoa.html:1-4,23` | RED 3.9 |
+| A70 | Seletor de página | `app/templates/folha/_gestao_colunas.html:2-8` | RED 3.10 |
+| A77 | Ver espelho | `app/templates/folha/_gestao_pessoa.html:19-22` | RED 3.11 |
+| A97 | Início da escala de referência | `app/templates/folha/_gestao_colunas.html:38` | RED 3.12 |
+| A98 | Menu com recorte após HTMX | `app/templates/folha/gestao.html:5,16-25` | RED 3.6 |
+| R39 | LED clicável | `app/templates/folha/_gestao_lista.html:40` | `app/folha/tests/test_gestao_situacao.py:329` |
+| A66 | Largura persistente | `app/templates/folha/gestao.html:60` | `app/folha/tests/test_gestao_situacao.py:329` |
+
+## Pendências
+
+REDs na BASE, morte dos mutantes, suíte, navegador em 1920 e 1366, desempenho e igualdade com produção [nao verificado]. [nao verificado]
+
+Compilação dos templates [nao verificado], pois o ambiente local não disponibilizou `django.conf`.
+
+LEI-AKITA: origem `app/folha/views_gestao.py:256`, testemunhas `app/ponto/janelas.py:66` e rotas existentes, REDs em `app/folha/tests/test_gestao_atalhos.py:36-196`, quem-mais-lê Folha, juízes novos 0, padrão Single Source of Truth.
 
 ## 28/12 04:56 · sessao d7a890ab284f · - · - · origem=Ronald (tmux)
 
@@ -928,283 +1349,4 @@ Leitura 1–23 enviada ao agente principal, com as contas pelas marcações, os 
 
 A emenda da entrada tem alcance expressamente restrito aos turnos que cruzam a meia-noite. Para os demais, considerei a L-097 e a exceção da L-084. [app/docs/CORTES.md:916] [app/docs/LEIS.md:117–118]
 
-## 28/12 04:19 · sessao fc9703c12408 · PILHA-DA-BATIDA-RECALCULO-INLINE · leitura · origem=Code
-
-RESUMO: achado | defeitos 30, provas sem defeito 1 | proximo: plantar na pista | onde: app/ponto/tests/test_batida_recalculo_fila_concorrencia.py:77
-
-```json
-[
-  {
-    "n": "k01_perde_prioridade_financeira",
-    "arquivo": "app/chamados/reconciliador.py",
-    "velho": "        evs = list(pendentes.filter(criado_em__lte=agora).exclude(pk__in=lidos).order_by(\n            Case(When(pedido_recalculo__isnull=False, recalculado_em__isnull=True, then=0), default=1),\n            'criado_em', 'pk')[:limite])",
-    "novo": "        evs = list(pendentes.filter(criado_em__lte=agora).exclude(pk__in=lidos).order_by('criado_em', 'pk')[:limite])",
-    "alvo": "test_prioridade_global_e_ordinarios_avancam",
-    "modulo": "ponto.tests.test_batida_recalculo_fila_igualdade"
-  },
-  {
-    "n": "k02_corte_congelado",
-    "arquivo": "app/chamados/reconciliador.py",
-    "velho": "    while True:\n        pendentes = eventos_pendentes()\n        agora = timezone.now()",
-    "novo": "    agora = timezone.now()\n    while True:\n        pendentes = eventos_pendentes()",
-    "alvo": "test_RED_evento_pos_encerramento_com_consumidor_iniciado_antes",
-    "modulo": "ponto.tests.test_ponta_pequena_prazo_evento"
-  },
-  {
-    "n": "k03_rele_evento_falho",
-    "arquivo": "app/chamados/reconciliador.py",
-    "velho": "        evs = list(pendentes.filter(criado_em__lte=agora).exclude(pk__in=lidos).order_by(",
-    "novo": "        evs = list(pendentes.filter(criado_em__lte=agora).order_by(",
-    "alvo": "test_tentativas_uma_por_execucao_e_morto_identificavel",
-    "modulo": "ponto.tests.test_batida_recalculo_fila_igualdade"
-  },
-  {
-    "n": "k04_conta_com_batidas_antigas",
-    "arquivo": "app/ponto/services/fechamento.py",
-    "velho": "        batidas = list(_bap(colab, inicio_busca, fim_busca))",
-    "novo": "        batidas = list(_bap(colab, inicio_busca, fim_busca))\n        if pedido_regen is not None:\n            batidas = [b for b in batidas if b.timestamp <= pedido_regen.criado_em]",
-    "alvo": "test_duas_batidas_regra_240_minutos",
-    "modulo": "ponto.tests.test_batida_recalculo_fila_igualdade"
-  },
-  {
-    "n": "k05_reintroduz_retratada",
-    "arquivo": "app/ponto/services/fechamento.py",
-    "velho": "        batidas = list(_bap(colab, inicio_busca, fim_busca))",
-    "novo": "        if pedido_regen is not None:\n            from ponto.models import Batida\n            Batida.objects.filter(colaborador=colab, retratada_em__isnull=False).update(retratada_em=None, aprovada=True)\n        batidas = list(_bap(colab, inicio_busca, fim_busca))",
-    "alvo": "test_retratada_antes_da_conta",
-    "modulo": "ponto.tests.test_batida_recalculo_fila_igualdade"
-  },
-  {
-    "n": "k06_dia_civil_da_batida",
-    "arquivo": "app/ponto/portas/celula.py",
-    "velho": "        por_competencia = {}\n        for dia in sorted(dias):\n            por_competencia.setdefault(competencia_do_fato(colaborador, dia), []).append(dia)",
-    "novo": "        por_competencia = {}\n        for dia in [timezone.localdate(batida.timestamp)]:\n            por_competencia.setdefault(competencia_do_fato(colaborador, dia), []).append(dia)",
-    "alvo": "test_noite_dias_do_pedido_competencia_e_nao_data_civil",
-    "modulo": "ponto.tests.test_batida_recalculo_fila_igualdade"
-  },
-  {
-    "n": "k07_competencia_original",
-    "arquivo": "app/chamados/reconciliador.py",
-    "velho": "        for mes, ano in sorted({competencia_do_fato(colab, dia) for dia in dias}):",
-    "novo": "        competencias = [(pedido['mes'], pedido['ano'])] if pedido.get('tipo') == 'batida' else sorted({competencia_do_fato(colab, dia) for dia in dias})\n        for mes, ano in competencias:",
-    "alvo": "test_corte_atual_desdobra_competencia_original",
-    "modulo": "ponto.tests.test_batida_recalculo_fila_igualdade"
-  },
-  {
-    "n": "k08_pula_toda_entregue",
-    "arquivo": "app/chamados/reconciliador.py",
-    "velho": "        for mes, ano in sorted({competencia_do_fato(colab, dia) for dia in dias}):\n            lavrados, vetos = recalcular_fechamento_mes(",
-    "novo": "        from folha.export import competencia_entregue\n        for mes, ano in sorted({competencia_do_fato(colab, dia) for dia in dias}):\n            if competencia_entregue(colab.empresa_id, mes, ano):\n                continue\n            lavrados, vetos = recalcular_fechamento_mes(",
-    "alvo": "test_guarda_definitiva_e_entregue_fora_da_guarda",
-    "modulo": "ponto.tests.test_batida_recalculo_fila_igualdade"
-  },
-  {
-    "n": "k09_recusa_diaria_impede_baixa",
-    "arquivo": "app/chamados/reconciliador.py",
-    "velho": "            lavrados, vetos = recalcular_fechamento_mes(\n                mes, ano, colaborador_ids=[colab.pk], propagar_falha=True, retornar_barrados=True, pedido_regen=evento)\n            veto = vetos.get(colab.pk)\n            if not lavrados and veto != 'competencia_entregue':",
-    "novo": "            completas = {}\n            lavrados, vetos = recalcular_fechamento_mes(\n                mes, ano, colaborador_ids=[colab.pk], propagar_falha=True, retornar_barrados=True, pedido_regen=evento,\n                lavras_completas=completas)\n            veto = vetos.get(colab.pk)\n            if not completas and veto != 'competencia_entregue':",
-    "alvo": "test_sem_dia_da_jornada_preserva_lavra_e_baixa",
-    "modulo": "ponto.tests.test_batida_recalculo_fila_igualdade"
-  },
-  {
-    "n": "k10_baixa_conta_falha",
-    "arquivo": "app/chamados/reconciliador.py",
-    "velho": "            lavrados, vetos = recalcular_fechamento_mes(\n                mes, ano, colaborador_ids=[colab.pk], propagar_falha=True, retornar_barrados=True, pedido_regen=evento)\n            veto = vetos.get(colab.pk)\n            if not lavrados and veto != 'competencia_entregue':",
-    "novo": "            lavrados, vetos = recalcular_fechamento_mes(\n                mes, ano, colaborador_ids=[colab.pk], propagar_falha=False, retornar_barrados=True, pedido_regen=evento)\n            veto = vetos.get(colab.pk)\n            if pedido.get('tipo') != 'batida' and not lavrados and veto != 'competencia_entregue':",
-    "alvo": "test_falha_tecnica_e_veto_transitorio",
-    "modulo": "ponto.tests.test_batida_recalculo_fila_igualdade"
-  },
-  {
-    "n": "k11_desliga_recuperacao",
-    "arquivo": "app/chamados/reconciliador.py",
-    "velho": "        recuperacoes = obrigacoes_sem_pedido_recalculo(agora, recuperacoes_lidas, limite, MAX_TENTATIVAS_EVENTO)",
-    "novo": "        recuperacoes = []",
-    "alvo": "test_recupera_falha_dupla_tripla_e_exclusao_mesmo_off",
-    "modulo": "ponto.tests.test_batida_recalculo_fila_igualdade"
-  },
-  {
-    "n": "k12_perde_quitacao_duravel",
-    "arquivo": "app/ponto/portas/celula.py",
-    "velho": "                quitar_recalculo_batida(pedido['batida_id'], dias)",
-    "novo": "                pass",
-    "alvo": "test_quitacao_sobrevive_retencao",
-    "modulo": "ponto.tests.test_batida_recalculo_fila_igualdade"
-  },
-  {
-    "n": "k13_financeiro_nos_leitores",
-    "arquivo": "app/chamados/reconciliador.py",
-    "velho": "            if not so_financeiro:\n                por_colab.setdefault(e.colaborador_id, []).append(e)",
-    "novo": "            if True:\n                por_colab.setdefault(e.colaborador_id, []).append(e)",
-    "alvo": "test_representante_e_igualdade_off_on",
-    "modulo": "ponto.tests.test_batida_recalculo_fila_igualdade"
-  },
-  {
-    "n": "k14_pedido_antes_da_empresa",
-    "arquivo": "app/chamados/reconciliador.py",
-    "velho": "def _consumir_recalculo_da_regen(evento_id, agora):\n    \"\"\"Descobre o dono sem trava; Empresa e C antecedem a trava do pedido.\"\"\"\n    from datetime import date\n\n    from ponto.portas.celula import baixar_pedido_recalculo\n    from ponto.services.fechamento import (_colaborador_do_evento_travado, competencia_do_fato,\n                                          recalcular_fechamento_mes)\n\n    dono = eventos_pendentes().filter(pk=evento_id, pedido_recalculo__isnull=False, recalculado_em__isnull=True).first()",
-    "novo": "@transaction.atomic\ndef _consumir_recalculo_da_regen(evento_id, agora):\n    \"\"\"Descobre o dono sem trava; Empresa e C antecedem a trava do pedido.\"\"\"\n    from datetime import date\n\n    from ponto.portas.celula import baixar_pedido_recalculo\n    from ponto.services.fechamento import (_colaborador_do_evento_travado, competencia_do_fato,\n                                          recalcular_fechamento_mes)\n\n    dono = eventos_pendentes().select_for_update().filter(pk=evento_id, pedido_recalculo__isnull=False, recalculado_em__isnull=True).first()",
-    "alvo": "test_empresa_antes_do_pedido",
-    "modulo": "ponto.tests.test_batida_recalculo_fila_concorrencia"
-  },
-  {
-    "n": "k15_suprime_segundo_pedido",
-    "arquivo": "app/ponto/portas/celula.py",
-    "velho": "            emitir_evento_celula(cel, pedido_recalculo={\n                'tipo': 'batida', 'batida_id': batida.pk, 'colaborador_id': colaborador.pk,",
-    "novo": "            from escala.models import EventoCelula\n            if EventoCelula.objects.filter(celula_id=cel.pk, processado_em__isnull=True, pedido_recalculo__isnull=False).exists():\n                continue\n            emitir_evento_celula(cel, pedido_recalculo={\n                'tipo': 'batida', 'batida_id': batida.pk, 'colaborador_id': colaborador.pk,",
-    "alvo": "test_segunda_batida_durante_a_conta",
-    "modulo": "ponto.tests.test_batida_recalculo_fila_concorrencia"
-  },
-  {
-    "n": "k16_dedup_antes_da_trava",
-    "arquivo": "app/ponto/registro_batida.py",
-    "velho": "    if origem == 'app' and batida_recalculo_na_fila(colaborador.empresa_id):\n        from ponto.services.fechamento import _colaborador_do_evento_travado\n        with _colaborador_do_evento_travado(colaborador.pk) as atual:\n            if batida_recalculo_na_fila(atual.empresa_id):\n                return _registrar_batida(atual, timestamp, tipo, origem, fila=True, **opcoes)\n        colaborador = atual",
-    "novo": "    if origem == 'app' and batida_recalculo_na_fila(colaborador.empresa_id):\n        from ponto.models import Batida\n        from ponto.services.fechamento import _colaborador_do_evento_travado\n        g = _dt.timedelta(seconds=60)\n        mesma = Batida.objects.filter(colaborador=colaborador, retratada_em__isnull=True,\n                                      timestamp__gte=timestamp - g, timestamp__lte=timestamp + g,\n                                      tipo=tipo).first()\n        mesma_chave = Batida.objects.filter(colaborador=colaborador, timestamp=timestamp).first()\n        with _colaborador_do_evento_travado(colaborador.pk) as atual:\n            if batida_recalculo_na_fila(atual.empresa_id):\n                if mesma is not None:\n                    return mesma, None\n                if mesma_chave is not None:\n                    return mesma_chave, None\n                if fato_de_chao is None:\n                    fato_de_chao = not autoridade_humana\n                if not fato_de_chao:\n                    from ponto.janelas import competencia_fechada\n                    if dia_da_guarda is ...:\n                        dia_da_guarda = data_turno\n                        if dia_da_guarda is None:\n                            from ponto.turnos import dia_do_turno_da_batida\n                            dia_da_guarda = dia_do_turno_da_batida(atual, tentativa=(timestamp, tipo))\n                    msg = competencia_fechada(atual, timestamp, data_turno=dia_da_guarda)\n                    if msg:\n                        return None, msg + f' (batida {timestamp.isoformat()})'\n                conflito = None\n                g_op, colidem = colisoes_tipo_oposto(atual, timestamp, tipo, com_batidas=True)\n                if colidem:\n                    conflito = (f'colisao tipo-oposto <{int(g_op.total_seconds())}s em {timestamp.isoformat()} '\n                                f'(origem={origem}) -- requer revisao')\n                    if not autoridade_humana:\n                        return None, ColisaoTipoOposto(conflito, g_op, colidem)\n                campos = _sanitiza_geo(campos)\n                campos['tipo_registro'] = 'FILA'\n                with _batida_que_agenda_mensal(atual, timestamp) as dias_lavrados:\n                    batida = Batida.objects.create(colaborador=atual, timestamp=timestamp, tipo=tipo, origem=origem, **campos)\n                batida.criada_neste_toque = True\n                motivo = 'batida com conflito revisado' if conflito else 'batida'\n                dia_do_evento = data_turno if data_turno is not None else timestamp\n                _fechamento_por_evento(atual, dia_do_evento, motivo, batida=batida, criada=True,\n                                      data_turno=data_turno, dias_lavrados=dias_lavrados)\n                return batida, conflito\n        colaborador = atual",
-    "alvo": "test_dedup_simultaneo",
-    "modulo": "ponto.tests.test_batida_recalculo_fila_concorrencia"
-  },
-  {
-    "n": "k17_cadastro_obsoleto",
-    "arquivo": "app/ponto/services/fechamento.py",
-    "velho": "            travar_entrega(empresa_id)\n            PerguntaDisputa.trava_na_ordem(colaborador_id)\n            colaborador = consulta.get(pk=colaborador_id)\n            if colaborador.empresa_id != empresa_id:",
-    "novo": "            travar_entrega(empresa_id)\n            PerguntaDisputa.trava_na_ordem(colaborador_id)\n            if colaborador.empresa_id != empresa_id:",
-    "alvo": "test_transferencia_entre_descoberta_e_trava",
-    "modulo": "ponto.tests.test_batida_recalculo_fila_concorrencia"
-  },
-  {
-    "n": "k18_sai_no_primeiro_vazio",
-    "arquivo": "app/chamados/reconciliador.py",
-    "velho": "        if not evs and not recuperacoes:\n            restante = prazo_s - (monotonic() - inicio)\n            if not aguardar or restante <= 0:\n                break\n            sleep(min(0.5, restante))\n            if monotonic() - inicio >= prazo_s:\n                break\n            continue",
-    "novo": "        if not evs and not recuperacoes:\n            break",
-    "alvo": "test_chegada_depois_do_vazio",
-    "modulo": "ponto.tests.test_batida_recalculo_fila_concorrencia"
-  },
-  {
-    "n": "k19_baixa_fora_da_transacao",
-    "arquivo": "app/chamados/reconciliador.py",
-    "velho": "        else:\n            baixar_pedido_recalculo(evento, agora)\n            return\n    raise erro",
-    "novo": "        else:\n            erro = None\n    if erro is not None:\n        raise erro\n    baixar_pedido_recalculo(evento, agora)",
-    "alvo": "test_rollback_entre_lavra_e_baixa",
-    "modulo": "ponto.tests.test_batida_recalculo_fila_concorrencia"
-  },
-  {
-    "n": "k20_limite_inclusivo",
-    "arquivo": "app/chamados/reconciliador.py",
-    "velho": "    alarme = Q(criado_em__lt=agora - timedelta(seconds=600)) | Q(esgotado=True)",
-    "novo": "    alarme = Q(criado_em__lte=agora - timedelta(seconds=600)) | Q(esgotado=True)",
-    "alvo": "test_RED_limite_estrito_599_600_601",
-    "modulo": "ponto.tests.test_batida_recalculo_fila_vigia"
-  },
-  {
-    "n": "k21_exige_idade_e_falhas",
-    "arquivo": "app/chamados/reconciliador.py",
-    "velho": "    alarme = Q(criado_em__lt=agora - timedelta(seconds=600)) | Q(esgotado=True)",
-    "novo": "    alarme = Q(criado_em__lt=agora - timedelta(seconds=600)) & Q(esgotado=True)",
-    "alvo": "test_RED_cinco_falhas_em_20_segundos",
-    "modulo": "ponto.tests.test_batida_recalculo_fila_vigia"
-  },
-  {
-    "n": "k22_confunde_baixas",
-    "arquivo": "app/chamados/reconciliador.py",
-    "velho": "    pedidos = EventoCelula.objects.filter(pedido_recalculo__isnull=False, recalculado_em__isnull=True).annotate(",
-    "novo": "    pedidos = EventoCelula.objects.filter(pedido_recalculo__isnull=False, processado_em__isnull=True).annotate(",
-    "alvo": "test_RED_financeiro_baixado_morto_ordinario",
-    "modulo": "ponto.tests.test_batida_recalculo_fila_vigia"
-  },
-  {
-    "n": "k23_falha_apaga_alarme",
-    "arquivo": "app/chamados/reconciliador.py",
-    "velho": "    pedidos = EventoCelula.objects.filter(pedido_recalculo__isnull=False, recalculado_em__isnull=True).annotate(",
-    "novo": "    pedidos = EventoCelula.objects.filter(pedido_recalculo__isnull=False, recalculado_em__isnull=True, tentativas=0).annotate(",
-    "alvo": "test_RED_baixa_extingue_alarme_so_depois_da_conta",
-    "modulo": "ponto.tests.test_batida_recalculo_fila_vigia"
-  },
-  {
-    "n": "k24_omite_exclusao",
-    "arquivo": "app/chamados/reconciliador.py",
-    "velho": "    casos.extend(dict(evento_id=None, colaborador_id=dados['colaborador_id'], batida_id=pk)\n                 for pk, dados in excluidas.values_list('objeto_id', 'valor_depois'))",
-    "novo": "    # Exclusoes omitidas do alarme.",
-    "alvo": "test_RED_falha_tripla_sem_pedido_e_exclusao_sem_quitacao",
-    "modulo": "ponto.tests.test_batida_recalculo_fila_vigia"
-  },
-  {
-    "n": "k25_ignora_falhas_excepcionais",
-    "arquivo": "app/chamados/reconciliador.py",
-    "velho": "    batidas = batidas_sem_pedido_recalculo(agora=agora).annotate(\n        esgotado=Exists(falhas.filter(objeto_id=OuterRef('pk'))[MAX_TENTATIVAS_EVENTO - 1:])).filter(alarme)",
-    "novo": "    batidas = batidas_sem_pedido_recalculo(agora=agora).annotate(\n        esgotado=Exists(falhas.filter(objeto_id=OuterRef('pk'))[MAX_TENTATIVAS_EVENTO - 1:])).filter(criado_em__lt=agora - timedelta(seconds=600))",
-    "alvo": "test_RED_obrigacao_jovem_cinco_falhas",
-    "modulo": "ponto.tests.test_batida_recalculo_fila_vigia"
-  },
-  {
-    "n": "k26_libera_identificacao",
-    "arquivo": "app/core/views_config.py",
-    "velho": "    if not tem_acao(request.user, 'ver_saude_sistema'):  # J3 rbac 20/07",
-    "novo": "    if False:  # J3 rbac 20/07",
-    "alvo": "test_RED_so_permissao_propria_ve_identificacao",
-    "modulo": "ponto.tests.test_batida_recalculo_fila_vigia"
-  },
-  {
-    "n": "k27_conta_morto_duas_vezes",
-    "arquivo": "app/chamados/management/commands/reconciliar_chamados.py",
-    "velho": "        contas_adicionais = sum(conta['evento_id'] not in mortos_ids for conta in contas)",
-    "novo": "        contas_adicionais = len(contas)",
-    "alvo": "test_RED_morto_financeiro_so_conta_uma_vez",
-    "modulo": "ponto.tests.test_batida_recalculo_fila_vigia"
-  },
-  {
-    "n": "k28_omite_mensagem_vazia",
-    "arquivo": "app/templates/core/config/saude.html",
-    "velho": "    {% empty %}\n    <li>Não há conta parada.</li>\n    {% endfor %}",
-    "novo": "    {% endfor %}",
-    "alvo": "test_RED_tela_vazia",
-    "modulo": "ponto.tests.test_batida_recalculo_fila_vigia"
-  },
-  {
-    "n": "k29_conta_antes_da_resposta",
-    "arquivo": "app/ponto/registro_batida.py",
-    "velho": "            faltantes = _emitir_pedido_recalculo(batida.colaborador, dias, autor=None, motivo=motivo, batida=batida)",
-    "novo": "            contar(dias)\n            faltantes = _emitir_pedido_recalculo(batida.colaborador, dias, autor=None, motivo=motivo, batida=batida)",
-    "alvo": "test_RED_entrada_24_dezembro_responde_antes_da_conta",
-    "modulo": "ponto.tests.test_batida_recalculo_fila_igualdade"
-  },
-  {
-    "n": "k30_pedido_apos_commit",
-    "arquivo": "app/ponto/registro_batida.py",
-    "velho": "            _pedir_conta_da_batida(batida, dias, quando, motivo)\n            return",
-    "novo": "            transaction.on_commit(lambda: _pedir_conta_da_batida(batida, dias, quando, motivo))\n            return",
-    "alvo": "test_RED_entrada_24_dezembro_responde_antes_da_conta",
-    "modulo": "ponto.tests.test_batida_recalculo_fila_igualdade"
-  }
-]
-```
-
-**Prova sem defeito de queda garantida**
-
-- `test_edicao_e_consumo_ordem_comum` — inverter as travas propostas permite uma intercalação em que a tarefa adquire ambas primeiro e conclui normalmente. A barreira antecede a aquisição efetiva, e a asserção verifica somente a baixa financeira. O mutante pode sobreviver. `app/ponto/tests/test_batida_recalculo_fila_concorrencia.py:46`, `app/ponto/tests/test_batida_recalculo_fila_concor
-
-[truncado em 20000 de 20183 caracteres]
-
-## 28/12 04:17 · sessao 31933e48129c · BOTAO-PRESO-NO-ENVIANDO · construtor · origem=Code
-
-RESUMO: verde | produto 4 de 8, teste 89 de 90 | proximo: certificação pelo Code e opus verificador | onde: app/templates/holerite/_drawer_celula.html:16
-
-### Decisões
-
-- V1. Fila única herdada por toda a gaveta. `app/templates/holerite/_drawer_celula.html:16`
-- V2. Feedback visual do Ver mais restaurado. `app/templates/holerite/_drawer_celula.html:65`
-- V3. Cura restrita ao template da gaveta e aos dois testes existentes. `app/templates/holerite/_drawer_celula.html:16`
-
-### RED e mutantes
-
-- **(a) e (c)** — `hx-sync="this:queue last"` → atributo removido. O teste detecta o POST concorrente. `app/core/tests/test_smoke_holerite_botao_envio.py:69`
-- **(b)** — Remover o atributo da gaveta e alterar ambos os botões de `hx-disabled-elt="this"` para `hx-disabled-elt="this" hx-sync="this:queue last"`. O GET concorrente viola a trava. `app/core/tests/test_smoke_holerite_botao_envio.py:74`
-- **(d)** — `#drawer-celula button.htmx-request:not(:disabled) { opacity: .75; cursor: progress; }` → linha removida. A comparação do estilo computado falha. `app/core/tests/test_smoke_holerite_botao_envio.py:180`
-
-A guarda exige `hx-sync` no ancestral. `app/holerite/tests/test_selo_feedback_envio.py:82`
-
-O percurso original foi preservado. `app/core/tests/test_smoke_holerite_botao_envio.py:93`
-
-**Conferência:** sintaxe Python e JavaScript válidas. Execução da suíte, RED e mutantes [nao verificado]. [nao verificado]
-
-LEI-AKITA: origem=app/templates/holerite/_drawer_celula.html:16, testemunha=pedido em curso do htmx, RED=a/b/c/d, quem-mais-le=só a gaveta, juizes novos=0, padrao=Single Writer Principle.
-
-_7857 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7859 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

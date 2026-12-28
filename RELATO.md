@@ -26718,3 +26718,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 04:52 superado ESCOPO-POR-BASE prioriza2/r.rc (04:52 rc=9): trocada pela prioriza3, que segura também a r_l123e; a prova da chave segue com a vez
 - 04:53 colhido BOTAO-PRESO-NO-ENVIANDO laco_1/r.rc (04:52 rc=0): mesma classe, sim; a lei manda encerrar
 - 04:53 DECIDIDO PELA LEI PRINCIPIO e ENTRADA-DE-OBRA (5): BOTAO-PRESO-NO-ENVIANDO encerrada sem subir | contestável. O rótulo preso segue no ar nos dois botões do holerite (some ao reabrir a gaveta); a trava de um envio por vez virou a linha HOLERITE-UM-ENVIO-POR-VEZ
+- 04:59 colhido FOLHA-GESTAO-ETAPA-3 construtor_b3/r.rc (04:58 rc=0): bloco 3 em 40734ce58 (refs/rescaldo/folha-e3-b3), 115 linhas de produto; ruff limpo; a comparação das telas fechou as 16 leituras que faltavam
+- 04:59 superado FOLHA-GESTAO-ETAPA-3 r_b2/r.rc (04:59 rc=9): não chegou a entrar na pista; a r_e3 prova os três blocos com 49 defeitos, e a verif_e3 lê atrás
+- 04:59 superado ESCOPO-POR-BASE prioriza3/r.rc (04:59 rc=9): trocada pela prioriza4, que segura também a r_e3 enquanto a prova da chave roda
+- 04:59 colhido PILHA-DA-BATIDA-RECALCULO-INLINE roteiro_f1/r.rc (04:58 rc=0): roteiro da medida adaptado ao código da fatia 1, sem remendo; medida_f1 armada para depois das 07:45, com a sombra livre: tempo de resposta e tempo da conta chegar nos dois jeitos
+- 05:00 DESPACHO ESCOPO-POR-BASE: miolo, bloco 1 (setores fixos, módulos e os 14 direitos próprios, sem ninguém ler) -> Codex construtor, armado atrás da leitura da chave sem bloqueio (construtor_m1), em cópia
