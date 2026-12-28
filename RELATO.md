@@ -19782,6 +19782,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**27/12 22:45:19 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:a012686cc3 (3335 car., na trilha privada)
+
 **27/12 22:36:22 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:188deeef10 (46 car., na trilha privada)
 
 **27/12 22:09:12 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:9492f343b6 (394 car., na trilha privada)
@@ -26310,3 +26312,7 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 22:39 colhido TXT-RESCISAO-DOMINIO pedido_v1/r.rc (22:34 rc=0) dos 4 bloqueios, 3 confirmados e vão na volta 1 de 2. O quarto, duas saídas na mesma competência, não tem lei escrita e sobe ao topo com números. O portão do censo recusou a primeira abertura porque eu tinha posto a recusa dele no pedido; tirei
 - 22:39 MEDIDO TXT-RESCISAO-DOMINIO (sonda_v1, sombra, só leitura): 130 dias de HE autorizada já refeitos pelo motor nas competências 10, 11 e 12, dos quais 64 sem HE paga, porque os minutos couberam na jornada. Por isso a prova é a conta do motor feita depois da autorização, e não o valor pago; eu tinha escrito o contrário no pedido, parei o construtor com um minuto e corrigi. Construtor no Codex desde 22:38 (construtor_v1)
 - 22:39 colhido CENTRAL-DE-ACAO-LISTA-F5 r_l1/r.rc (22:37 rc=9) parada por mim: 1 queda em 1.055 testes vizinhos, porque o filtro da Resolver passou a mandar um campo de origem vazio. Consertado numa linha (a1b70da80); prova nova em r_l2, com 7 defeitos
+- 22:46 colhido CENTRAL-DE-ACAO-LISTA-F5 construtor_v2/r.rc (22:41 rc=0) pedido 2, validar várias: 288 de 320 linhas de produto, 324 de 400 de teste. Lido, textos trocados para português simples, junto com a linha do filtro: 2adb50f27. Prova em r_v2, com o app chamados inteiro, vizinhos e 17 defeitos
+- 22:46 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: pedido 3, Cobrar todos e a cura dos dois cliques (construtor_v3, teto 320/420, sobre 2adb50f27) -> Codex
+- 22:46 CHAMADOS-NAO-LIDO-FORA-DA-TELA: no código certo, 3 erros em 7.004, todos porque o dublê de um teste não conhecia a mensagem que o serviço importa. Só teste, uma linha: dc8d95583. Prova r_p5 roda os 106 módulos que usam o dublê e soma o r_p4, que segue com os 18 defeitos
+- 22:46 CENTRAL-DE-ACAO-LISTA-F4: chamados inteiro verde na árvore final (7.028 testes, 0 queda); faltam os outros módulos e os 82 defeitos

@@ -1,7 +1,57 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 22:41** · publicado em **27/12/2026 22:41** (UTC-3)
+> Ultima resposta processada: **27/12/2026 22:44** · publicado em **27/12/2026 22:47** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 22:44 · sessao a1ee94dac67e · TXT-RESCISAO-DOMINIO · construtor · origem=Code
+
+RESUMO: verde | produto 38 de 120, teste 131 de 200 | proximo: Code certificar RED-CERTO | onde: app/folha/export.py:808
+
+Diff entregue nos sete arquivos de produto e três de teste autorizados. Verificação estática de sintaxe e `git diff --check` concluída. Execução dos REDs e mutantes [nao verificado]. [nao verificado]
+
+### Curas e mutantes
+
+**B1 — Fotografia mensal.** Uma leitura materializada alimenta a classificação, a montagem e os retidos do simulador. `app/folha/export.py:808`
+
+REDs trocam o código 127 por 456 entre classificação e montagem, conferindo os bytes literais, SHA-256 e participantes. `app/folha/tests/test_lista_do_mensal.py:282-332`
+
+Mutantes a plantar:
+
+- Comando: `linhas, _ = montar_linhas_export(e, MES, ANO, itens=itens)`.
+- PDF e vigia: retirar `fechamentos=fechamentos` da montagem.
+- Montador sem argumentos: mover a materialização para depois da classificação.
+- Simulador: retirar a materialização compartilhada ou passar `fechamentos=None` aos retidos.
+
+**B2 — Incerteza retrospectiva.** Ausência em lista de origem `comando` exige confirmação e motivo. Presença continua reconhecida. `app/folha/services/rescisao_veredito.py:35`
+
+REDs cobrem o comando idêntico e as três situações contratuais de participação. `app/folha/tests/test_lista_do_mensal.py:217`, `app/folha/tests/test_rescisao_veredito.py:73`
+
+Mutante: restaurar `situacao=('desconhecido' if a.lista_participantes_em is None else 'ausente' if not a.participou else ...)`.
+
+**B3 — HE autorizada.** O retrato conserva os 30 minutos no informativo com motivo próprio. A lavratura posterior retira a autorização do informativo, inclusive quando os minutos couberam na jornada normal. `app/folha/services/rescisao_txt.py:35`
+
+RED exercita o escritor real do retrato e as duas lavraturas posteriores. `app/folha/tests/test_rescisao_txt.py:325`
+
+Mutante: retirar o ramo `elif linha.evento_origem == 'retrato':`.
+
+### Censo dos chamadores
+
+| Chamador | Onde |
+|---|---|
+| Tela mensal | `app/folha/views.py:268,311` |
+| Comando | `app/folha/management/commands/regerar_txt_dominio.py:92` |
+| PDF | `app/folha/validacao_pdf.py:66` |
+| Vigia | `app/folha/services/vigia_txt.py:231` |
+| Simulador, incluindo retidos | `app/folha/management/commands/simular_folha.py:135,155` |
+| Montagem direta | `app/folha/export.py:814` |
+| Materialização do passivo | `app/chamados/management/commands/materializar_passivo_validado.py:293` |
+| Rescisão individual | `app/folha/services/rescisao_txt.py:117` |
+
+**Guarda mensal.** Teste literal preservado, incluindo CRLF, terminador final, hash, nome, seleção e aprovação. `app/folha/tests/test_lista_do_mensal.py:240`
+
+Precedência do E1 preservada. `app/folha/services/rescisao_veredito.py:67-71`
+
+Certificação comportamental e igualdade em produção [nao verificado].
 
 ## 27/12 22:41 · sessao 16c9072356f7 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
 
@@ -1402,74 +1452,4 @@ AST dos sete arquivos alterados e `git diff --check` passaram.
 
 **LEI-AKITA:** origem=app/chamados/services/lista_resolver_lavrada.py:90, testemunha=app/chamados/services/resolver_lavrado.py:49, RED=17,19,31,36,55 quedas,68,69,70, quem-mais-le=app/chamados/services/lista_resolver_lavrada.py:424, juizes novos=0, padrao=Single Source of Truth.
 
-## 27/12 21:56 · sessao a948a5bcedc6 · CENTRAL-DE-ACAO-LISTA-F3 · construtor · origem=Code
-
-RESUMO: vermelho | produto 62 de 62 | teste 108 | proximo: sessao resolver pendencias e medir na pista | onde: app/core/tests/test_contract_direcao_a16.py:123
-
-Código guardado na cópia. O limite de produto foi atingido.
-
-## Construção
-
-| Decisão | Alteração |
-|---|---|
-| D1 | Emissores transferidos para `app/chamados/services/avisos_resolver.py:7`. Receptor síncrono em `app/chamados/signals.py:19`. |
-| D2 | Relógio próprio da emissão e conservação do carimbo disponível. `app/ponto/portas/celula.py:406,1725,1807`. |
-| D3 | Três travas anteriores aos saves. `app/chamados/models.py:2448,2619,2639`. |
-| D4 | Duas consultas eliminadas por vivo. `app/chamados/services/feriado_reavaliar.py:21`, `app/chamados/signals.py:208`. |
-| D5 | Reuso das autoridades de vigência, incluindo vínculo desativado sem fim. `app/chamados/services/lista_resolver_lavrada.py:433`. |
-| D6 | Captura anterior em memória e consulta preservada nos demais chamadores. `app/chamados/models.py:3637,3681`, `app/chamados/services/fio.py:1257`. |
-| D7–D9 | Dublês, cobranças SQL e selos ajustados. Aprovação [nao verificado]. |
-
-## SQL
-
-Cada aviso tem uma tripla de SAVEPOINT, INSERT e RELEASE. O selo confere também a identidade do savepoint. `app/ponto/tests/test_selo_chokepoint_escrita.py:322`.
-
-| Cenário | Teto original | Avisos previstos | Teto mais avisos |
-|---|---:|---:|---:|
-| Um furo fecha | 254 | 6 | 272 |
-| Três furos fecham | 318 | 8 | 342 |
-| Um furo fica | 148 | 5 | 163 |
-| Três furos ficam | 225 | 10 | 255 |
-| Estado sem pergunta | 30 | 1 | 33 |
-| Gate fecha | 62 | 1 | 65 |
-| Fronteira | 10 | 1 | 13 |
-
-Referências `app/ponto/tests/test_selo_chokepoint_escrita.py:454,487,522,557,609`. Os quatro números de batida são estimativas estáticas cuja decomposição integral permanece [nao verificado].
-
-- **E2:** 340 − (20 × 2) = 300 consultas adicionais previstas. `app/chamados/tests/test_e2_celula_regenerada_reavalia.py:257`. [nao verificado]
-- **Vinculação:** 9 − 1 = 8 consultas, com delta diferido de 2. `app/chamados/tests/test_porta_vinculos.py:81,381`. [nao verificado]
-- **C20:** 2 SQL originais + 3 do aviso = delta 5 quando fecha. `app/chamados/tests/test_c20_juiz3_outbox.py:194`. [nao verificado]
-
-## REDs e mutantes
-
-| Prova | Mutante a plantar |
-|---|---|
-| Transporte síncrono | Desligar receptor, duplicar receptor ou emitir em `on_commit`. `app/chamados/tests/test_avisos_resolver_chamados.py:402`. |
-| Falha da emissão | Falhar INSERT inicial e depois ambos os INSERTs. `app/chamados/tests/test_avisos_resolver.py:78,86`. |
-| Vigência | Remover o ramo sem vigência declarada ou restaurar o predicado duplicado. `app/chamados/tests/test_avisos_resolver.py:381`. |
-| Status obsoleto | Retirar a guarda ou permitir que ela alcance save de status. `app/chamados/tests/test_porta_vinculos.py:381`. |
-| E2 | Restaurar isoladamente cada SELECT eliminado. `app/chamados/tests/test_e2_celula_regenerada_reavalia.py:257`. |
-| Reuso | Consultar novamente o alcance anterior, perder o destino anterior ou antecipar o evento. `app/chamados/tests/test_e4_expand.py:391`. |
-| Reversão | Retirar o evento, antecipá-lo ao UPDATE ou deslocá-lo para fora do atomic. `app/chamados/tests/test_e4_expand.py:335`. |
-| SQL | Duplicar aviso, trocar identificador do RELEASE ou acrescentar SELECT. `app/ponto/tests/test_selo_chokepoint_escrita.py:322`. |
-| P3 e P4 | Retirar separadamente o atomic exterior. `app/chamados/tests/test_e1_v15g_portas.py:123,200`. |
-| Disputa | Retirar separadamente cada uma das três travas. `app/chamados/models.py:2448,2619,2639`. |
-| Catraca do relógio | Restaurar separadamente cada leitura interior. `app/ponto/tests/test_cadastro_futuro_c5e.py:373`. |
-
-Execução dos REDs, mutantes e vizinhos [nao verificado].
-
-## Import tardio e carga
-
-A inspeção AST dos 37 arquivos alterados encontrou zero imports tardios dos emissores. O transporte depende somente de `Signal`, UUID e relógio durante a carga dos modelos. O escritor é conectado no `ready` existente, após essa carga. `app/chamados/services/avisos_resolver.py:1-5`, `app/chamados/apps.py:8-10`, `app/chamados/signals.py:18-19`.
-
-## pendencias:
-
-1. **Bloqueio A16.** O novo serviço inerte precisa entrar na lista reconhecida pela catraca. O arquivo está fora do escopo autorizado. `app/core/tests/test_contract_direcao_a16.py:39-44,123-137`.
-2. Confirmar na pista as quantidades individuais de avisos nos quatro cenários de batida e a mordida do SELECT excedente. `app/ponto/tests/test_selo_chokepoint_escrita.py:522,557`. [nao verificado]
-3. Certificar REDs, mutantes, vizinhos e abrir leitura do verificador conforme o rito. [nao verificado]
-
-**RELATO:** excedente de nove inclusões de teste sobre as 99 previstas. Produto no limite de 62 linhas. [nao verificado na pista] [nao verificado]
-
-LEI-AKITA: origem=app/chamados/models.py:1887 (BASE), testemunha=app/chamados/services/lista_resolver_lavrada.py:371, juizes novos=0, padrao=Single Source of Truth.
-
-_7713 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7714 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
