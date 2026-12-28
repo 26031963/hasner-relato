@@ -1,7 +1,126 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 03:04** · publicado em **28/12/2026 03:05** (UTC-3)
+> Ultima resposta processada: **28/12/2026 03:15** · publicado em **28/12/2026 03:15** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 03:15 · sessao ccd618bb8ff5 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
+
+RESUMO: verde | produto 100 de 100, teste 60 de 60 | proximo: Code executar RED-CERTO, mutantes e verificacao | onde: app/chamados/services/validacao.py:1257
+
+### Decisões entregues
+
+- **C.** Fechamento comum da trilha parcial nas duas portas de validação e na cobrança, com propagação da exceção original. `app/chamados/services/validacao.py:1257`, `app/chamados/views_cobrar.py:212,486`, `app/chamados/views_resolver.py:325`.
+- **S1.** Conferência do alcance, trava, transação e devolutiva transferidas ao serviço. `app/chamados/services/acoes_disputa.py:277,295`.
+- **S2.** Uma chamada a `admin_encerra` e um `except RecusaDaPorta`. `app/chamados/views_disputa_admin.py:67–68`.
+- **S3.** Aplicado o aval para acrescentar exclusivamente `origem_resolver` e `conferir_encerramento_admin` a `funcoes_http`. `app/chamados/tests/test_c7_tela_admin_encerra.py:801–803`.
+- **Q1.** Chave de apresentação `encerrada_quando`. `app/chamados/services/resolver_caso.py:377`, `app/templates/chamados/partials/_resolver_pessoa.html:196`.
+- **Q2.** Aviso pelo `colaborador_id` da pergunta. `app/chamados/models.py:4123–4129`.
+- **Q3.** Os dublês recebem as três funções reais solicitadas. `app/chamados/tests/test_saida_noturna_c45_sem_banco.py:376–378`, `app/folha/tests/test_os6_botao_do_dia_c2.py:183`.
+
+### RED-CERTO
+
+| RED | Antes → depois | Mutante a executar |
+|---|---|---|
+| V5 Resolver | `validacao.validar_lote_classe_a(...)` → `validar_lote_tela_com_trilha(...)` | Retirar `registrar_interrupcao()` |
+| V5 Central | `r = validar_lote_classe_a(request, refs)` → `r = validar_lote_tela_com_trilha(request, refs)` | Mesmo mutante |
+| C6 | `estado, _ = _cobrar_pessoa(...)` → `estado, _ = validacao.com_trilha_parcial(...)` | Mesmo mutante |
+| S | `if not pode_admin_disputa(user):` → `if not (user.is_staff or user.groups.filter(name='admin_ti').exists()):` | Restaurar a conferência de alcance dentro da view |
+| Q1 | `fechada_em=fechada.fechada_em` → `encerrada_quando=fechada.fechada_em` | Restaurar a chave antiga |
+| Q2 | `'pk', 'colaborador_id', 'disputa__colaborador_id'` → `'pk', 'colaborador_id'` | Restaurar o derivador paralelo |
+| Q3 | Importações ausentes nos dublês → funções reais carregadas por `funcao(...)` | Retirar as funções acrescentadas |
+
+V5 exige somente a primeira validação gravada, interrupção e referência da segunda pergunta. `app/chamados/tests/test_resolver_validacao_lote.py:213–236`.
+
+C6 exige duas reservas, uma nota, duas tentativas de push simulado e o sumário `(1, 1, True)`. `app/chamados/tests/test_resolver_cobrar_massa.py:322–342`.
+
+### Testes vizinhos [nao verificado]
+
+O M21 existente já exige a frase de recusa do alcance alterado e ausência de materialização nas duas perguntas. Dispensa caso novo. `app/chamados/tests/test_resolver_mais_portas.py:238–249`.
+
+As correções nos dublês de Q3 preservam as asserções existentes. `app/chamados/tests/test_saida_noturna_c45_sem_banco.py:376–378`, `app/folha/tests/test_os6_botao_do_dia_c2.py:183`.
+
+### Conferência e pendências
+
+- Sintaxe AST dos 12 arquivos Python e `git diff --check` conferidos.
+- Suite, motivo efetivo dos REDs, morte dos mutantes e comportamento no navegador [nao verificado]. [nao verificado]
+- A queda do aviso `tipo_ato=19` do dia avulso, presente em x_3, aguarda conferência do Code. `app/chamados/tests/test_avisos_resolver.py:386`.
+
+Diff entregue na cópia, sem commit. [nao verificado]
+
+LEI-AKITA: origem=app/chamados/services/validacao.py:1257 e app/chamados/views_disputa_admin.py:66, testemunha=trilha do ato coletivo, RED=V5 e C6, quem-mais-le=Central, gaveta e IA, juizes novos=0, padrao=Policy Enforcement Point.
+
+## 28/12 03:14 · sessao 0d890bf46dcb · ESMERIL-DA-FABRICA · construtor · origem=Code
+
+RESUMO: achado | codigo 478 de 550, teste 789 de 800 | proximo: Code executar a rodada e conferir os REDs | onde: bin/runner_bancada/teste.py:752
+
+## Decisões
+
+- D1 — Casos 01, 04, 07 e 09 reformulados. `teste.py:221,255,292,324` [nao verificado]
+- D2 — Descoberta ampliada para publicação, reconhecimento, reuso, retomada, nova autorização e concorrência. `teste.py:552-615` [nao verificado]
+- D3 — Identificação individual das barreiras, confirmação de morte, conferência após cada queda e tabela de destinos esperados. `teste.py:100-194,544` [nao verificado]
+- D4 — Conferência final do prazo com reversão da abertura e do consumo vencidos. `trabalho.py:12-44`
+- D5 — Propagação dos códigos 81, 82 e 83. `orquestrador.py:315-325`
+- D6 — Identidade da inicialização associada ao prazo. `orquestrador.py:71-76,262`
+- D7 — Conferência de `poll()` antes do sinal. `teste.py:193-201` [nao verificado]
+- D8 — M07 reduzido a uma troca, divulgação da asserção do RED e controle de prazo durante os lotes. `teste.py:658,703-716` [nao verificado]
+
+## Os 12 casos
+
+| Caso | Teste | Laudo de origem | [nao verificado]
+|---|---|---|
+| 01 | `caso01_verde_na_chegada` | x_3, bloqueio 1 |
+| 02 | `caso02_confirmacao_tardia` | x_3, bloqueio 2 |
+| 03 | `caso03_obra_estragada` | x_3, bloqueio 3 |
+| 04 | `caso04_colheita_posterior` | x_3, bloqueio 4 |
+| 05 | `caso05_pausa` | x_3, bloqueio 5 |
+| 06 | `caso06_lancador_recusado` | x_3, bloqueio 6 |
+| 07 | `caso07_vaga` | x_3, bloqueio 7 |
+| 08 | `caso08_sem_resposta` | x_4, A |
+| 09 | `caso09_vaga_presa` | x_4, B |
+| 10 | `caso10_verde_consumido` | x_4, C |
+| 11 | `caso11_nova_autorizacao` | x_4, D |
+| 12 | `caso12_vermelho_encoberto` | x_4, E |
+
+Definições em `teste.py:221-365`. Resultado dos 12 casos [nao verificado]. [nao verificado]
+
+## Defeitos plantados
+
+Trocas literais novas, especificadas em `teste.py:664-683`. [nao verificado]
+
+| Mutante | Antes → depois | Asserção |
+|---|---|---|
+| M11 | Releitura `a = db.execute(...).fetchone()` → `a = foto` | A01 |
+| M12 | Condição de entrada válida → condição acrescida de consulta à reserva histórica com `destino='VERDE'` | A04 | [nao verificado]
+| M13 | `if vencida(a, rastro.boot) or agora >= abertura + TRABALHO + .15:` → `if True:` | A07 |
+| M14 | Condição de vencimento → condição acrescida de `motivo != 'invalido'` | A09 |
+| M15 | Mesma condição → acrescida de `motivo != 'contraditorio'` | A09 |
+| M16 | Mesma condição → acrescida de `motivo != 'inconclusivo'` | A09 |
+| M17 | `if vencida(a, rastro.boot):` antes de `ROLLBACK TO abertura` → `if False:` | D4 |
+| M18 | `return rc` no tratamento de 81–83 → `pass` | D5 |
+| M19 | `a['boot'] != boot or time.monotonic()` → `time.monotonic()` | D6 |
+| M20 | `if p.poll() is None:` na limpeza → `if True:` | D7 |
+| M21 | `('preparo/', 'teste/')` → `('preparo/', 'teste/', 'reconhecimento/')` | D2_DESCOBERTA | [nao verificado]
+| M22 | `exige(not self.quedas, 'PONTO_AUSENTE', str(self.quedas))` → `pass` | D3_IDENTIDADE |
+
+M07 passa a trocar somente `if pausa:` por `if False:`, com asserção F7. `teste.py:658` [nao verificado]
+
+As trocas M01–M10 constam integralmente em `teste.py:646-663`. A queda efetiva de cada mutante pela asserção contratada permanece [nao verificado]. [nao verificado]
+
+## Pendências para o verificador
+
+- D3 confere o estado parcial imediatamente após cada queda e a quiescência ao término de cada percurso. A equivalência dessa prova ao contrato integral requer conferência. `teste.py:100-194` [nao verificado]
+- D5 exercita a ocupação efetiva para 81 e processos fictícios com saídas 82 e 83. Os erros reais correspondentes continuam [nao verificado]. `teste.py:451-478` [nao verificado]
+- A quantidade de pontos, os destinos observados e o teto efetivo de 600 segundos permanecem [nao verificado].
+
+## Entrega
+
+Somente os três arquivos modificados:
+
+- [orquestrador.py](../bin/runner_bancada/orquestrador.py) — 356 linhas.
+- [trabalho.py](../bin/runner_bancada/trabalho.py) — 122 linhas.
+- [teste.py](../bin/runner_bancada/teste.py) — 789 linhas.
+
+Sintaxe conferida por AST e `git diff --check` sem apontamentos. Nenhum teste executado pelo construtor. Certificação pendente. [nao verificado]
 
 ## 28/12 03:04 · sessao 5a283fc0d336 · PILHA-DA-BATIDA-RECALCULO-INLINE · construtor · origem=Code
 
@@ -1201,26 +1320,4 @@ A Resolver lê os dois atributos também em seu coordenador, com controles disti
 
 **0.** A L5 exige trava e feedback. A MENOS-E-MAIS e a ENTRADA-DE-OBRA permitem encaminhar a cura pela saída existente. `app/docs/LEIS-UI.md:56-66`; `CLAUDE.md:179-184,270-284`.
 
-## 28/12 02:19 · sessao a107c0155a87 · - · - · origem=Ronald (tmux)
-
-C1–C4 **PROCEDEM** e bloqueiam. C5 **PROCEDE MAS NÃO BLOQUEIA**, conforme `CLAUDE.md:167-175`: a janela do HUP pertence ao deploy e a corrida sem reserva já existia na Central, segundo x_3. Ocorrência real [nao verificado]. [nao verificado]
-
-A cura conjunta preserva os filtros assinados, recalcula o universo vivo completo antes de restringir os candidatos e mantém a interseção dos destinatários. Vincula também o envelope ao dia, schema, usuário e porta de origem. `app/chamados/views_cobrar.py:137-196`; `app/chamados/views_resolver.py:320-358`.
-
-O padrão existente para identidade de schema e usuário está em `app/chamados/views.py:961-962` e `app/chamados/services/painel.py:79-93`. A comparação independente com a main 3935de20b permanece [nao verificado], pois a cópia não contém metadados Git.
-
-Enviei ao agente principal os trechos literais propostos, REDs, mutantes, estimativas e referências. Nenhum arquivo foi alterado.
-
-## 28/12 02:19 · sessao f69213f4ffd4 · - · - · origem=Ronald (tmux)
-
-V5 e C6 procedem e bloqueiam a entrega da trilha coletiva (CLAUDE.md:166-171; x_1, item 6). A cura usa o saldo de cada ato e registra a interrupção antes de propagar a exceção. O erro do próprio registrador deve integrar a cadeia da exceção original.
-
-- **V5:** `app/chamados/services/validacao.py:1257-1394`, `app/chamados/views_cobrar.py:446-468`, `app/chamados/views_resolver.py:294-312`. Aproximadamente 28 linhas de produto e 13 de teste.
-- **C6:** `app/chamados/views_cobrar.py:175-196`. Aproximadamente 15 linhas de produto e 10 de teste.
-- **Fila barata:** preservar `marcar=1` no endereço publicado (`app/chamados/views_resolver.py:396-420`) e evitar confirmação de cobrança com zero destinatários (`app/templates/chamados/partials/_js_resolver.html:698-700`, `app/chamados/views_resolver.py:353-358`). Aproximadamente cinco linhas de produto e duas de teste.
-
-**Subtotal estimado:** 48 linhas de produto, 25 de teste [nao verificado]. Trechos literais e mutantes enviados ao agente principal. [nao verificado]
-
-A identificação da main `3935de20b` permanece [nao verificado], pois esta cópia não possui metadados Git acessíveis. Nenhum arquivo foi alterado.
-
-_7820 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7822 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
