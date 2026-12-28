@@ -1,7 +1,27 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **27/12/2026 22:18** · publicado em **27/12/2026 22:21** (UTC-3)
+> Ultima resposta processada: **27/12/2026 22:27** · publicado em **27/12/2026 22:26** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 27/12 22:27 · sessao 982d07858540 · - · - · origem=Ronald (tmux)
+
+B: 14 quedas explicadas, com custo de 9 linhas novas de teste e nenhuma linha adicional no diff de produto. [nao verificado]
+
+- Nove registros de `CORPO` deslocados em uma linha. O próprio contrato exige a revisão dessas posições, conservando os nove escritores nominais e a lista de exceções vazia (`app/chamados/tests/e4b_c12_ast.py:17-30,222-225`).
+- A décima queda verifica os mesmos nove registros na árvore atual (`app/chamados/tests/test_e4b_c12_base_sitio_mudou.py:54-59`). A base congelada e o manifesto permanecem válidos.
+- As quatro restantes são provocadas por `dict(data_evento=ex.data_evento, ...)`, uma leitura que a catraca interpreta como escrita (`app/chamados/models.py:3637`, `app/chamados/tests/test_e1_v15_escritor_pelo_juiz.py:126-136`). Trocar por literal de dicionário mantém a fotografia anterior e preserva a cobrança do escritor real em `models.py:3691`. Essa linha já integra as 75 entradas de produto.
+- O RED da fotografia anterior existe em `app/chamados/tests/test_e4_expand.py:391-421`, com a asserção do aviso da origem anterior.
+
+Execução dos consertos e mutantes [nao verificado].
+
+## 27/12 22:27 · sessao 9a3d5fbdacdf · - · - · origem=Ronald (tmux)
+
+- C13: cinco quedas em `app/ponto/tests/test_justificativa_entrada_c13.py:192,205,216`. C14: três em `app/ponto/tests/test_justificativa_celula_c14.py:47,66,76`. C10: duas em `app/ponto/tests/test_dia_batida_leitores_c10.py:289,293`. Todas usam o mesmo dublê `Chamado` de C13:57.
+- A porta passa a ler `atualizado_em` e `colaborador_id` para emitir o aviso 8 após o save. Ambos existem no modelo real (`app/chamados/services/vinculos.py:66,82-92`, `app/chamados/models.py:53,83`). O ORM entrega o chamado pelos caminhos de `app/ponto/services/justificativa.py:16-40,106-124`. O `auto_now` já é cobrado pelo teste ORM em `app/chamados/tests/test_porta_vinculos.py:237-242`.
+- Conserto comum, duas linhas de teste em C13:57: `colaborador_id = 7` e `atualizado_em = instante(DIA, 8)`. A primeira previne a próxima exceção que surgiria após resolver a segunda. Os três conjuntos usam colaborador 7 (`C13:120`, `C14:14`, `C10:303`). [nao verificado]
+- C15n: uma queda em `app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:214-223`. A chamada produtiva de `dias_do_salvamento(batida)` é legítima para batida existente (`app/ponto/registro_batida.py:338-346,387-392`), pois `criada=False` é o padrão real (`app/ponto/turnos.py:3302-3306`). Uma linha de teste em C15n:84, acrescentando esse padrão à lambda.
+
+Preço mínimo C: **0 produto, 3 teste**. Acrescentar duas linhas em `app/chamados/tests/test_porta_vinculos.py:242` para verificar `criado_em` do aviso 8 igual a `ch.atualizado_em` mata o mutante que suprime o aviso específico da justificativa. O aviso 2 já é cobrado pelos atos de retratar/restaurar/apagar em `app/chamados/tests/test_avisos_resolver_chamados.py:104-121`. Nenhum teste executado [nao verificado].
 
 ## 27/12 22:18 · sessao fe078bac0aac · CHAMADOS-NAO-LIDO-FORA-DA-TELA · construtor · origem=Code
 
@@ -1659,108 +1679,4 @@ PROIBIDO: arquivo fora de ARQUIVOS, mudança em produto, fallback, import tardio
 
 ENTREGA: relatório com decisões e referências atualizadas à BASE do bloco 4, cada RED e mutante literal correspondente, linhas que entram contra o teto e pendências [nao verificado]. LEI-AKITA: origem=app/chamados/views_resolver.py:435, testemunha=app/chamados/signals.py:438, quem-mais-le=app/chamados/services/lista_resolver_lavrada.py:329, juizes novos=0, padrao=Single Source of Truth.
 
-## 27/12 21:48 · sessao d3c2f5398a5e · ESCOPO-POR-BASE · verificador · origem=Code
-
-RESUMO: bloqueia 4 | fila 5 | commit 81f8c12dff39a233f0d28aba3e865ee1d94799 | proximo: decisão do Ronald | onde: app/chamados/views.py:457
-
-## BLOQUEIOS
-
-**B11 — Escrita pelo chamado contorna a recusa central.** Supervisor de posto staff, sem setor administrativo, pode enviar POST `/chamados/local/<id>/` com `aceitar_folga_limbo`, `corroborar_regua` ou `realocar_regua`. O controle departamental admite conta sem setor. `app/chamados/views.py:42,382,447–478`, `app/chamados/utils.py:61–72`
-- Com chamado LIMBO válido, grava a folga semanal do template compartilhado. Com régua válida, altera o escore ou realoca o vínculo. `app/chamados/services/limbo_folgas.py:66–84`, `app/escala/regua_defesa.py:283–310,648–670`
-- RED: repetir `app/chamados/tests/test_limbo_folgas.py:106` com supervisor staff e exigir retrato intacto. Acrescentar os dois POSTs da régua. Brecha anterior à volta, proteção obrigatória pendente. `CLAUDE.md:166–172`
-
-**B12 — Admin possui escritor independente do RBAC.** Supervisor staff com permissão nativa `escala.add_tipoescala` pode cadastrar tipo pelo admin; com `change_tipoescala`, pode editá-lo. `app/config/urls.py:24`, `app/escala/admin.py:19–28`
-- RED: repetir o POST válido de `app/escala/tests/test_intervalo_piso_art71_cadastro.py:578` com supervisor recortado e permissão nativa individual. Exigir recusa e ausência do tipo. Brecha anterior à volta.
-
-**B13 — A interface oferece edição recusada pelo servidor.** GET dos tipos e calendários com `ver_escalas` mostra criação, edição e cópia, mesmo sem `editar_escalas`. A troca apresenta botão mediante permissões nativas, embora o juiz agora recuse. Viola L4. `app/escala/views.py:427–438`, `app/templates/escala/_tipos_resultado.html:16,28,38,52–54`, `app/templates/escala/folga_calendarios_lista.html:8,16,28`, `app/templates/ponto/partials/_troca_de_plantao_botao.html:3`, `app/docs/LEIS-UI.md:39–53`
-- RED: ampliar `app/escala/tests/test_escopo_do_supervisor.py:142,179` e `app/ponto/tests/test_o10d_troca_na_tela.py:568` para exigir ausência dos controles. A divergência com permissão individual nasceu nesta volta.
-
-**B14 — Calendário de tipo oculto pode aparecer como livre.** DP cria calendário e o define como padrão de um tipo exclusivo de outro posto, cujos vínculos já possuem outro calendário. Supervisor abre `/escala/folgas/` e vê o nome do novo calendário: o recorte considera somente a FK direta dos vínculos. `app/escala/models.py:145,1146`, `app/escala/services/cadastro_tipo.py:197–208,389–445`, `app/escala/escopo.py:18–25`, `app/escala/views.py:625–649`
-- RED: ampliar `app/escala/tests/test_escopo_do_supervisor.py:179` com calendário associado exclusivamente pelo padrão do tipo oculto. Proteção incompleta desde a primeira construção.
-
-## FILA
-
-1. Fatia 2 — precedência dos setores sobre o perfil pessoal e permissões do futuro perfil limitado. `app/colaboradores/mixins.py:145–172`
-2. EC141/ESMERIL — ciclo preexistente tipo/Empresa na edição ampla. `app/escala/services/cadastro_tipo.py:396,467`, `app/colaboradores/services/vinculo.py:324,365`
-3. ESMERIL — leitores vizinhos de cadastro e fase autorizados por outra ação. `app/colaboradores/views_fase.py:37–47`
-4. ESCOPO-POR-BASE — conferir a existência em produção da permissão singular `ver_escala`, que abre Cadastro x Realidade sem recorte. `app/escala/views.py:25,864–866`, existência [nao verificado].
-5. ESMERIL — retirar os dois stubs sem consumidores do teste sem banco. `app/escala/tests/test_escala_nao_descreve_c5_sem_banco.py:103–104`
-
-## RESPOSTAS
-
-**1.** Não. Censo dos escritores encontrados:
-- Tipos, cópia, exclusão, remoção, calendário, wizard, toggle e lote passam pelo juiz central. Vincular escala, vincular folga e transformar feriado em trabalho também. `app/escala/views.py:472,487,595,656,716`, `app/escala/views_wizard.py:81,121,168,243`, `app/escala/views_plano_folgas.py:32,150,197`, `app/colaboradores/views.py:242,494`, `app/ponto/views.py:3711`
-- Troca e desfazimento exigem ambas as ações. Proposta pelo fio e IA também possuem guarda. `app/ponto/services/troca_de_plantao.py:32–35`, `app/ponto/portas/celula.py:893,1299,1432`, `app/chamados/services/proposta_no_fio.py:136,168`, `app/core/views_ia.py:885–886`
-- Sem `tem_acao('editar_escalas')`: chamados e admin (B11/B12), validação de folga contestada e recusa pessoal de mudança de escala, que reverte o vínculo. `app/chamados/views.py:490,513–526`, `app/chamados/services/validacao.py:598`, `app/chamados/services/acoes_chamado.py:189–199`
-- API de escala é leitura pessoal. Mensageria usa token próprio. Comandos de foto, régua, vigência e encerramento escrevem pela autoridade operacional. `app/api/views.py:895–910`, `app/api/views_mensageria.py:33–38`, `app/escala/management/commands/lavrar_foto_folgas.py:144`, `app/escala/management/commands/termometro_regua.py:22`, `app/escala/management/commands/corrigir_vinculo_vigencia.py:45`, `app/colaboradores/management/commands/fechar_vinculo_de_desligado.py:28`. Censo exaustivo das escritas indiretas da API [nao verificado].
-
-**2.** As três portas laterais recusam inclusive staff recortado, antes de buscar o objeto. `app/escala/views.py:788–790,797–812,830–832`
-
-**3.** Outros consumidores incluem vínculo, drawer, feriado, troca, IA, proposta no fio, resolução de caso e censo das portas. A ação composta preserva as demais permissões. Para os perfis amplos, o veredito de `tem_acao` permanece igual. `app/colaboradores/views.py:386,1137,2237`, `app/colaboradores/services/drawer.py:176`, `app/chamados/services/resolver_caso.py:279`, `app/core/portas_da_tela.py:186`, `app/colaboradores/mixins.py:322–335`
-- Custo adicional por chamada que encontra `editar_escalas`: DP e supervisão por setor +1 SELECT; gerência pessoal +1 e até +1 para carregar colaborador; superuser +0. O perfil não usa o cache de competências. Total por pedido concreto [nao verificado]. `app/colaboradores/mixins.py:110–172,329–335`
-
-**4.** Sim, B13. A linha 53 dos tipos fica dentro do quadro condicionado ao DP. Os controles gerais representam o problema mais imediato. `app/templates/escala/tipos_lista.html:29,53`, `app/escala/views.py:439–448`
-
-**5.** As onze portas restauradas correspondem a x_7, inclusive `_travar_correcao`; a decisão ampla continua passando pelos juízes originais. `app/escala/views.py:473,488,596,657,717`, `app/escala/views_wizard.py:82,122,172,244`, `app/escala/views_plano_folgas.py:132,152,199`
-
-**6.** Plano, lista, JSON por tipo, busca e contagens de vínculos diretos aplicam o recorte. Endereços forjados do Plano são recusados. Ressalvas B14 e fila 4. `app/escala/views_plano_folgas.py:50–71`, `app/escala/views.py:214–229,355–360,455–465,544,569–585,625–649`
-
-**7.** Sim, para fotografia completa do mês: ambos os caminhos perguntam pela existência de qualquer folga daquele vínculo naquele mês. Os demais chamadores conservam a consulta original. `app/escala/models.py:1508–1520`, `app/escala/alimentacao.py:83–103`, `app/escala/folgas.py:371,380`, `app/ponto/supra_juiz.py:250`, `app/folha/portas_retencao.py:355`
-
-**8.** B7, B9 e B10 desapareceram das portas restauradas pela retirada da escrita recortada. B8 recebeu a cura específica com folgas carregadas, coberta pelo RED 6x1. `app/escala/escopo.py:8–25`, `app/escala/views_plano_folgas.py:125,132,150,197`, `app/colaboradores/mixins.py:333–335`, `app/escala/tests/test_escopo_do_supervisor.py:401–434`
-
-**9.** R4 é preservação e deve passar na base. R1, R2, R3 e R5 possuem cobranças dependentes da mudança. Os stubs residuais estão na fila 5. `app/escala/tests/test_escopo_do_supervisor.py:126,200,273,289,401,479`
-
-**10.** O import local elimina a dependência de `estrutura` durante a carga de `mixins`; o corpo da trava voltou ao anterior. Ordem de carga normal coerente estaticamente, todas as ordens possíveis [nao verificado]. `app/colaboradores/mixins.py:204–207`, `app/colaboradores/services/estrutura.py:14,369–394`
-- P04 preserva as recusas cruzadas com outro ator e acrescenta a recusa integral ao supervisor, incluindo cartas, fotos e trilha. O contrato vizinho E01 ainda omite o supervisor recortado e permanece vulnerável à divergência B13. `app/ponto/tests/test_o10d_troca_na_tela.py:499–538,568–577`
-
-## NAO VERIFICADO
-
-Hash por Git, execução independente dos REDs, 19 defeitos, suíte, navegador HTTP real, resultados da sombra e impacto efetivo nas contas atuais [nao verificado]. A classificação acima decorre exclusivamente da cópia e dos anexos fornecidos, conforme `CLAUDE.md:166–172`. [nao verificado]
-
-## 27/12 21:48 · sessao 2c0ffa8bff67 · GESTAO-DE-CAMPO-PAGINA-UNICA-F2 · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 2 | commit 8aaab57f11f39b72b79bbc39024f01fb9a7dc7a0 | proximo: devolver ao Ronald pelo x_1 | onde: app/templates/core/partials/_supervisores_script.html:633
-
-## BLOQUEIOS
-
-**B8 — Duas gravações podem deixar o Dia a dia desatualizado**, pelo princípio de `CLAUDE.md:166-174`.
-
-- Pela porta: iniciar transferência de Norte pela gaveta do posto, abrir Ana pela última atividade, escolher ontem e, depois da resposta, escolher hoje. Liberar a transferência e prender a releitura automática de hoje. `_gaveta_posto_script.html:171-188`; `_supervisores_script.html:750-767`.
-- Ainda na gaveta de Ana, dar outro posto disponível e esperar a gravação. A releitura completa pede ontem, preserva a seção pendente e permite que a resposta anterior à segunda gravação entre. `_supervisores_script.html:567,613-635,660-663,723-737`.
-- O dia escolhido permanece correto, mas falta a atividade da segunda gravação da própria Ana. `atos_de_gestao.py:365,599-624`; `views_supervisao_campo.py:189-193`.
-- RED proposto: ampliar `test_historico_e_dia_a_dia_releem_a_gravacao_da_gaveta_do_posto`, prendendo essa releitura e exigindo os dois atos. `test_smoke_supervisao_campo.py:1056-1168`. Execução [nao verificado].
-- Defeito anterior à volta: a preservação da seção já existia em `_supervisores_script.html:633-635`, fora das alterações de x_6.
-
-## FILA
-
-1. Aviso recuperado pelo retorno e omissão dos nomes mudados. `_supervisores_script.html:221,574,597-598`.
-2. Perda do Desfazer válido na falha isolada da releitura. `_supervisores_script.html:140-148,785-790`.
-
-## RESPOSTAS
-
-**1. B7.** A nova linha cura a escolha do dia nas releituras parciais. `_supervisores_script.html:723-767`.
-
-- Escolha pendente ou respondida: usa o valor escolhido; escolha que falhou: usa o valor restaurado. `_supervisores_script.html:737-767`.
-- Campo vazio: usa o último dia apresentado. Dia futuro: o servidor limita a hoje. `_supervisores_script.html:767`; `views_painel_campo.py:27-33`.
-- Duas releituras parciais consecutivas ou nova escolha durante a releitura: vence a última pelo contador. A combinação com a gravação da própria gaveta tem B8. `_supervisores_script.html:723-737,613-635`.
-
-**2. Histórico.** O envio do filtro abre nova leitura, invalida a anterior e registra a releitura pendente. A digitação ainda não enviada é preservada. `_painel_campo_historico.html:2-13`; `_drawer_generico.html:14-45`; `_supervisores_script.html:730-733,763-775`.
-
-**3.** A classe de concorrência de B3 permanece em B8. As proteções de identidade, trava, Desfazer, foco e reconciliação permanecem. `_supervisores_script.html:162-233,265,580-585,616-643,726`. Definições originais de B1/B2 [nao verificado].
-
-**4.** Os dois modos novos conferem. `outro_dia` rejeita o pedido pelo dia anterior do campo; `dia_vazio` rejeita `?dia=` no mutante sem fallback. Os seis modos antigos conservam as cobranças e a comparação integral de pedidos. `test_smoke_supervisao_campo.py:31-44,577,1103-1168`.
-
-**5.** Pelos anexos x_4 e x_6, produto **18/40**, testes **100/160**. O acerto x_7 já integra as duas linhas de produto de x_6. Diff acumulado independente [nao verificado]. [nao verificado]
-
-**6.** Os dois itens anteriores seguem fila, sem agravamento identificado. `_supervisores_script.html:140-148,221,574,597-598,785-790`.
-
-**7. ACERTO.** Com duas seções ou seção aninhada, o seletor encontra a seção pedida independentemente da posição. As portas reais retornam os parciais individualmente. `_supervisores_script.html:727-737`; `views_painel_campo.py:97,182`; `_painel_campo_historico.html:1`; `_painel_campo_dia.html:3`.
-- Login redirecionado e HTTP 500 continuam recusados; corpo vazio continua dando aviso. Nenhuma gravação muda. `_supervisores_script.html:152-156,722-745`.
-- Nenhuma outra ocorrência dos padrões posicionais encontrada nos templates da fatia. `selo_js.py:13-25`; `test_selo_js_por_posicao.py:14-22`. Outros contratos de fonte [nao verificado].
-
-## NAO VERIFICADO
-
-HEAD independente, execução do RED de B8, mutantes, pista, demais selos e produção [nao verificado].
-
-_7705 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7707 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
