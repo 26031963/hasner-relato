@@ -237,7 +237,9 @@ flowchart TD
     ev_juiz(["cartorio.julgar_celula<br/>juiz UNICO do dia"])
     ev_celula["CELULA / ATA"]
     ev_juiz --> ev_celula
-    evs_Ausencia[/"Ausencia<br/>4 receiver(s)"/]
+    evs_Ausencia[/"Ausencia<br/>5 receiver(s)"/]
+    evr_aviso_post_save_fato["_aviso_post_save_fato<br/>post_save"]
+    evs_Ausencia --> evr_aviso_post_save_fato
     evr_cartorio_post_delete_ausencia["_cartorio_post_delete_ausencia<br/>post_delete"]
     evs_Ausencia --> evr_cartorio_post_delete_ausencia
     evr_cartorio_post_delete_ausencia ==>|julga| ev_juiz
@@ -248,7 +250,9 @@ flowchart TD
     evs_Ausencia --> evr_consumidor_post_delete_ausencia
     evr_consumidor_post_save_ausencia["_consumidor_post_save_ausencia<br/>post_save"]
     evs_Ausencia --> evr_consumidor_post_save_ausencia
-    evs_Batida[/"Batida<br/>7 receiver(s)"/]
+    evs_Batida[/"Batida<br/>8 receiver(s)"/]
+    evr_aviso_post_save_fato["_aviso_post_save_fato<br/>post_save"]
+    evs_Batida --> evr_aviso_post_save_fato
     evr_capturar_antes_da_batida["_capturar_antes_da_batida<br/>pre_save"]
     evs_Batida --> evr_capturar_antes_da_batida
     evr_cartorio_post_delete_batida["_cartorio_post_delete_batida<br/>post_delete"]
@@ -265,7 +269,12 @@ flowchart TD
     evs_Batida --> evr_realtime_post_save_batida
     evr_reconciliador_post_save_batida["_reconciliador_post_save_batida<br/>post_save"]
     evs_Batida --> evr_reconciliador_post_save_batida
-    evs_ChamadoColaborador[/"ChamadoColaborador<br/>6 receiver(s)"/]
+    evs_CelulaDia[/"CelulaDia<br/>1 receiver(s)"/]
+    evr_aviso_post_save_fato["_aviso_post_save_fato<br/>post_save"]
+    evs_CelulaDia --> evr_aviso_post_save_fato
+    evs_ChamadoColaborador[/"ChamadoColaborador<br/>7 receiver(s)"/]
+    evr_aviso_post_save_fato["_aviso_post_save_fato<br/>post_save"]
+    evs_ChamadoColaborador --> evr_aviso_post_save_fato
     evr_cartorio_post_save_chamado["_cartorio_post_save_chamado<br/>post_save"]
     evs_ChamadoColaborador --> evr_cartorio_post_save_chamado
     evr_cartorio_post_save_chamado ==>|julga| ev_juiz
@@ -282,14 +291,21 @@ flowchart TD
     evs_Colaborador[/"Colaborador<br/>1 receiver(s)"/]
     evr_isentos_post_save_colaborador["_isentos_post_save_colaborador<br/>post_save"]
     evs_Colaborador --> evr_isentos_post_save_colaborador
-    evs_DisputaSupervisao[/"DisputaSupervisao<br/>3 receiver(s)"/]
+    evs_DecisaoProposta[/"DecisaoProposta<br/>1 receiver(s)"/]
+    evr_aviso_post_save_fato["_aviso_post_save_fato<br/>post_save"]
+    evs_DecisaoProposta --> evr_aviso_post_save_fato
+    evs_DisputaSupervisao[/"DisputaSupervisao<br/>4 receiver(s)"/]
+    evr_aviso_post_save_fato["_aviso_post_save_fato<br/>post_save"]
+    evs_DisputaSupervisao --> evr_aviso_post_save_fato
     evr_disputa_fechada_fecha_chamado_pai["disputa_fechada_fecha_chamado_pai<br/>post_save"]
     evs_DisputaSupervisao --> evr_disputa_fechada_fecha_chamado_pai
     evr_materializa_perguntas_ao_fechar_disputa["materializa_perguntas_ao_fechar_disputa<br/>post_save"]
     evs_DisputaSupervisao --> evr_materializa_perguntas_ao_fechar_disputa
     evr_retoma_regularizacoes_ao_fechar_disputa["retoma_regularizacoes_ao_fechar_disputa<br/>post_save"]
     evs_DisputaSupervisao --> evr_retoma_regularizacoes_ao_fechar_disputa
-    evs_EscalaColaborador[/"EscalaColaborador<br/>7 receiver(s)"/]
+    evs_EscalaColaborador[/"EscalaColaborador<br/>8 receiver(s)"/]
+    evr_aviso_post_save_fato["_aviso_post_save_fato<br/>post_save"]
+    evs_EscalaColaborador --> evr_aviso_post_save_fato
     evr_ec_ancora_regenera_celulas["_ec_ancora_regenera_celulas<br/>post_save"]
     evs_EscalaColaborador --> evr_ec_ancora_regenera_celulas
     evr_ec_capturar_ancora_anterior["_ec_capturar_ancora_anterior<br/>pre_save"]
@@ -304,14 +320,24 @@ flowchart TD
     evs_EscalaColaborador --> evr_ec_vigencia_regenera_celulas
     evr_nucleo_post_save_escala["_nucleo_post_save_escala<br/>post_save"]
     evs_EscalaColaborador --> evr_nucleo_post_save_escala
+    evs_EventoCelula[/"EventoCelula<br/>1 receiver(s)"/]
+    evr_aviso_post_save_fato["_aviso_post_save_fato<br/>post_save"]
+    evs_EventoCelula --> evr_aviso_post_save_fato
     evs_Feriado[/"Feriado<br/>1 receiver(s)"/]
     evr_feriado_post_save["_feriado_post_save<br/>post_save"]
     evs_Feriado --> evr_feriado_post_save
-    evs_Justificativa[/"Justificativa<br/>1 receiver(s)"/]
+    evs_Justificativa[/"Justificativa<br/>2 receiver(s)"/]
+    evr_aviso_post_save_fato["_aviso_post_save_fato<br/>post_save"]
+    evs_Justificativa --> evr_aviso_post_save_fato
     evr_cartorio_post_save_justificativa["_cartorio_post_save_justificativa<br/>post_save"]
     evs_Justificativa --> evr_cartorio_post_save_justificativa
     evr_cartorio_post_save_justificativa ==>|julga| ev_juiz
-    evs_PerguntaDisputa[/"PerguntaDisputa<br/>2 receiver(s)"/]
+    evs_LogAuditoria[/"LogAuditoria<br/>1 receiver(s)"/]
+    evr_aviso_post_save_trilha["_aviso_post_save_trilha<br/>post_save"]
+    evs_LogAuditoria --> evr_aviso_post_save_trilha
+    evs_PerguntaDisputa[/"PerguntaDisputa<br/>3 receiver(s)"/]
+    evr_aviso_post_save_fato["_aviso_post_save_fato<br/>post_save"]
+    evs_PerguntaDisputa --> evr_aviso_post_save_fato
     evr_becos_post_save_pergunta["_becos_post_save_pergunta<br/>post_save"]
     evs_PerguntaDisputa --> evr_becos_post_save_pergunta
     evr_outbox_post_save_pergunta["_outbox_post_save_pergunta<br/>post_save"]

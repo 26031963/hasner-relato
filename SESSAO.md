@@ -6,10 +6,11 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 28/12/2026 15:13:57.** Transcript: `0469b8fe-9fb8-49ad-9f4d-fbe96fc81a5c.jsonl` (32.7 MB). Acoes na janela: **936**.
+**Medido em 28/12/2026 15:19:26.** Transcript: `0469b8fe-9fb8-49ad-9f4d-fbe96fc81a5c.jsonl` (32.7 MB). Acoes na janela: **937**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 15:15:34 | Bash | Esperar o próximo resultado de qualquer obra | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 285 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; date +%T; find logs -mindepth ...` |
 | 15:10:43 | Bash | Esperar o próximo resultado de qualquer obra | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 285 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; date +%T; find logs -mindepth ...` |
 | 15:10:34 | Bash | Desfazer o engano na pasta antiga e armar o acerto da F3 | `cd /home/ronald/saas-hasner; P=logs/CENTRAL-DE-ACAO-LISTA-F3; O=$P/construtor_b2w; D=$P/construtor_b2aa; mkdir $D \|\| exit 1; mv $O/x_2_quedas.txt $D/x_2_quedas.txt; cmp $O/x_1_entrega_que_parou.md $P/construtor_b2z/x_1_entrega_que_parou.md && rm $O/x_1_entrega_que_parou.md; echo 1d1aa2942b91edd85ae4267b4eb38844fd283d4a > $O/base.txt; echo /home/ronald/wt-codex-central-de-acao-lista-f3-000106 > $ ...` |
 | 15:10:13 | Bash |  | `cd /home/ronald/saas-hasner; P=logs/CENTRAL-DE-ACAO-LISTA-F3; D=$P/construtor_b2w; grep -nE '^BASE\|x_1\|x_2\|x_3' $D/brief.md \| cut -c1-300; cat $D/r.md.id \| head -3 \| cut -c1-200; head -3 $D/wt.out; ls -la --time-sort=yes $D 2>/dev/null \| head -20 \|\| ls -lat $D \| head -20; ls -d $P/construtor_b2*` |
