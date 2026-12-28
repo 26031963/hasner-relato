@@ -1,7 +1,101 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 02:32** · publicado em **28/12/2026 02:32** (UTC-3)
+> Ultima resposta processada: **28/12/2026 02:38** · publicado em **28/12/2026 02:38** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 02:38 · sessao 9c57d25b29ec · ESCOPO-POR-BASE · leitura · origem=Code
+
+[resposta retida: senha_atribuida -- nao se publica credencial nem caminho de segredo]
+
+## 28/12 02:34 · sessao de4bcd6bd99f · CENTRAL-DE-ACAO-LISTA-F5 · leitura · origem=Code
+
+RESUMO: achado | mesma classe: sim | decisao: encerrar | perguntas de lei: 0 | proximo: guardar o item (1) e liberar o segundo pouso | onde: app/templates/chamados/painel_gestao.html:528
+
+### 1. MESMA CLASSE? Sim.
+
+- x_2.1: «Lado ou empresa anteriores durante o HTMX».
+- x_1.2: «O caso de origem ainda admite a empresa anterior».
+- x_1.3: «Abrir em outra aba pelo menu nativo contorna a espera».
+
+A mesma divergência entre o filtro selecionado e o filtro de destino permanece. `app/templates/chamados/painel_gestao.html:393-445,519-541`.
+
+Há também repetição da classe de indisponibilidade da pílula. x_2.3 dizia «Espera presa quando a navegação é cancelada». x_1.1 diz «Espera sem prazo». Mudou o mecanismo que produz o bloqueio. `app/templates/chamados/painel_gestao.html:410-446`.
+
+O LAÇO dispara também pelo arquivo igual e pela contagem de 3 bloqueios nos dois laudos. `CLAUDE.md:215-227`.
+
+### 2. QUANTO AFETA?
+
+**0 colaboradores, 0 minutos, nenhuma competência**, conforme o corte. Medição independente em produção [nao verificado]. `app/docs/CORTES.md:2929`.
+
+| Achado | O que a pessoa vê e perde |
+|---|---|
+| x_1.1 | Pílula presa em «Atualizando…». Perde o acesso pela pílula enquanto o pedido permanecer pendente. `app/templates/chamados/painel_gestao.html:410-439` |
+| x_1.2 | Seletor B, lista A, Resolver abre A. Precisa selecionar B novamente. `app/templates/chamados/painel_gestao.html:185-195,393-405` |
+| x_1.3 | Cobrar aceso, menu nativo abre a Resolver com o lado anterior. Precisa trocar de lado. Reprodução no navegador [nao verificado]. `app/templates/chamados/painel_gestao.html:256,438-445,519-541` |
+
+Os três caminhos envolvem navegação. A abertura consulta os filtros em transação de leitura, e os atos de decisão têm porta POST própria. `app/chamados/views_resolver.py:240-270,420-454`.
+
+A troca de lado é feita com um clique e a de empresa com uma alteração do seletor. `app/chamados/views_resolver.py:224-230`, `app/templates/chamados/resolver.html:43-46`, `app/templates/chamados/partials/_js_resolver.html:237-240,747-755`.
+
+Frequência, pessoas que desistiriam, tempo perdido e eventuais decisões posteriores sobre empresa equivocada [nao verificado].
+
+### 3. BLOQUEIA PELO PRINCÍPIO?
+
+| Achado | Julgamento |
+|---|---|
+| x_1.1 | **Sim.** «Bloqueiam a regressao criada pela volta». A volta introduziu o `Set` que pode permanecer ocupado indefinidamente. `CLAUDE.md:167-168`, `app/templates/chamados/painel_gestao.html:410-437`, `app/core/tests/vendor/htmx-1.9.10.min.js:1` |
+| x_1.2 | **Sim, pela entrega obrigatória do link.** A empresa selecionada pode diferir da empresa levada. A inversão das respostas da lista já era possível antes da volta. `CLAUDE.md:167-168`, `app/docs/CORTES.md:2932`, `app/templates/chamados/painel_gestao.html:185-195,272,519-541` |
+| x_1.3 | **Sim, pela entrega obrigatória.** O endereço disponível pode levar o lado anterior. A reprodução real permanece sob «Duvida bloqueia». `CLAUDE.md:168-172`, `app/docs/CORTES.md:2932`, `app/templates/chamados/painel_gestao.html:256,438-445` |
+
+As curas de x_2.2 e x_2.3 existem na cópia. A ausência do marcador tem guarda, e o clique de navegação já não ocupa o conjunto de pedidos. `app/templates/chamados/painel_gestao.html:393-396,410-446`.
+
+### 4. A ESPERA É NECESSÁRIA?
+
+O endereço acompanha o último parcial instalado, pois `aplicarFiltros()` relê `#filtros-efetivos` após a troca. `app/templates/chamados/painel_gestao.html:272,393-405,449-450`.
+
+Se a pílula abrir imediatamente o recorte da lista instalada:
+
+- x_1.1 desaparece, pois deixa de existir o bloqueio por pedidos pendentes.
+- x_1.2 permanece como divergência entre seletor e lista.
+- x_1.3 e x_2.1 passam a abrir normalmente o recorte anterior enquanto a resposta não chega.
+
+`app/templates/chamados/painel_gestao.html:185-195,393-447,519-541`.
+
+**O dado decisivo é qual lado aparece aceso.** Ao clicar em Cobrar, o código apaga os contornos anteriores e executa:
+
+```javascript
+btn.style.outline = '2px solid #0078d4';
+```
+
+Isso acontece na linha 528, antes do pedido HTMX da linha 541. Durante a troca, Cobrar já aparece aceso e a lista pode ainda ser de Validar. `app/templates/chamados/painel_gestao.html:519-541`.
+
+Se «lado aceso» significasse o recorte da lista instalada, a abertura imediata atenderia essa interpretação. A indicação visual existente, porém, dá outro resultado. Portanto, tirar a espera ainda deixa descumprida a letra do item (1). `app/docs/CORTES.md:2932`.
+
+### 5. REDUZIR SEM CONSTRUIR DE NOVO?
+
+A retirada mecânica da espera é possível: **37 linhas sairiam, zero entrariam**, de `const pedidos = new Set();` até o registro de `pageshow`, inclusive. Permaneceriam a inicialização do endereço, a guarda do marcador e a atualização após o parcial. `app/templates/chamados/painel_gestao.html:393-450`.
+
+Essa retirada seria uma redução de código, autorizável em princípio. Entretanto, a redução continuaria descumprindo a entrega literal. `CLAUDE.md:231-234,277-281`, `app/docs/CORTES.md:2932`.
+
+A solução que assegurasse o lado aceso e a empresa selecionada exigiria outra alteração de comportamento. O teto está gasto. A autorização de outra volta ou a aceitação de um comportamento diferente é palavra do Ronald. `CLAUDE.md:29-30,277-281`, `app/docs/CORTES.md:2939`.
+
+### 6. ENCERRAR O PRIMEIRO POUSO [nao verificado]
+
+**DECIDIDO PELA LEI CLAUDE.md:273-281: encerrar o item (1) sem pouso | contestavel.** [nao verificado]
+
+- Guardar como referência as duas versões fornecidas, seus laudos, testes e patches. Existência dos commits no Git [nao verificado]. [nao verificado]
+- O usuário fica sem o atalho contextual da Central para a Resolver e sua volta com o mesmo filtro.
+- A saída existente é abrir a Resolver pela porta atual e escolher seus filtros, orientação que cabe em aviso simples. `CLAUDE.md:270-273`, `app/chamados/urls.py:31`, `app/templates/chamados/resolver.html:24-46`.
+
+**O segundo pouso pode seguir.** Os itens (2) a (7) operam dentro da Resolver e pelas portas existentes. O link da Central é dispensável para essas funcionalidades. `app/docs/CORTES.md:2933-2940`.
+
+O trecho inicial do caso de origem, que exige clicar na nova pílula da Central, fica pendente com o encerramento do item (1). `app/docs/CORTES.md:2930,2942`.
+
+### 7. PERGUNTAS DE LEI: 0.
+
+O PRINCÍPIO determina os bloqueios. O corte determina a entrega literal. A ENTRADA-DE-OBRA determina a saída quando o teto acaba. As três regras respondem ao caso. `CLAUDE.md:166-172,270-281`, `app/docs/CORTES.md:2932,2939`.
+
+Nenhum arquivo alterado. Testes, acesso à produção e identidade Git da cópia [nao verificado]. [nao verificado]
 
 ## 28/12 02:32 · sessao c99ae0f9e053 · - · - · origem=Ronald (tmux)
 
@@ -1011,85 +1105,4 @@ RESUMO: verde | produto 28 de 48, teste 128 de 150 | proximo: Code executar REDs
 
 Execução dos REDs, mutantes, suíte, consultas, igualdade de bytes e concorrência [nao verificado]. Certificação pendente pelo Code e pelo opus verificador. [nao verificado]
 
-## 28/12 01:55 · sessao 90e5bca56686 · CHAMADOS-NAO-LIDO-FORA-DA-TELA · leitura · origem=Code
-
-RESUMO: verde | mesma classe: nao | decisao: i | perguntas de lei: 0 | proximo: retriar a releitura e encaminhar ao opus final | onde: CLAUDE.md:166-177 [nao verificado]
-
-### 1. Mesma classe?
-
-**Não.**
-
-- x_2: «regressão no registro de autoridades». Pendência órfã após a cura do cartão, agora retirada com nota de baixa. (app/core/juizes.py:830-832)
-- x_1: «D-5, retirada prematura da lista». Deficiência na granularidade do selo de relógio, já registrada desde 06/11. (app/core/tests/test_selo_teste_sem_relogio.py:28-35; app/docs/BACKLOG.md:2324)
-
-### 2. Os fatos de x_6 conferem?
-
-- **Sim, o selo obriga a retirada.** Qualquer ocorrência textual de `freeze_time`, inclusive no import, faz `le_relogio_solto` retornar zero antes da análise AST. (app/core/tests/test_selo_teste_sem_relogio.py:28-45)
-- Se qualquer uma das linhas voltar, `test_a_lista_so_encolhe` falhará, pois `curados = lista - soltos` deixará de ser vazio. (app/core/tests/test_selo_teste_sem_relogio.py:72-74)
-- Conferem os relógios ainda soltos e o único método congelado em cada arquivo. (app/chamados/tests/test_c3_meus_arquivados.py:34-36,63-73; app/chamados/tests/test_meu_atendimento_caracterizacao.py:64,79,93,124)
-- Contagem estática da lista atual: **426 entradas**, contra 428 informadas em x_6. Os dois nomes estão ausentes. (app/core/tests/testes_sem_relogio.txt:36-37,103-109)
-- Os totais de 2.758, 800 e 72 arquivos vêm de x_6. Medição independente na main [nao verificado].
-- Há uma divergência de contagem: x_6 situa os 72 na main entre arquivos já congelados e diz que os dois arquivos desta obra ainda não tinham congelamento naquela árvore. Portanto, a inclusão dos dois nos 72 [nao verificado].
-
-### 3. Quanto afeta?
-
-- **Achado D-5:** zero colaboradores, zero minutos por competência, zero alteração de tela, dado ou dinheiro. O comportamento afetado é o da classificação dos arquivos de teste. (app/core/tests/test_selo_teste_sem_relogio.py:48-74; x_6)
-- A obra de produto tem impacto histórico registrado de 194 pessoas e 272 chamados fora da tela. (app/docs/BACKLOG.md:3041)
-
-### 4. Bloqueios de pouso [nao verificado]
-
-Aplicação individual do PRINCÍPIO (CLAUDE.md:166-174).
-
-| Bloqueio | Resultado para D-5 |
-|---|---|
-| Dinheiro errado | Não. Selo de teste. (app/core/tests/test_selo_teste_sem_relogio.py:66-74) |
-| Competência exportada | Não. Mesmo fundamento. (app/core/tests/test_selo_teste_sem_relogio.py:66-74) |
-| Dado corrompido ou sem volta | Não. Lista textual de testes. (app/core/tests/testes_sem_relogio.txt:1-3) |
-| Regressão criada pela volta | Não. A dispensa indevida já está no selo e antecede esta volta. (app/docs/BACKLOG.md:2324; x_6) |
-| Bug provado por porta de produção ou dado real | Não. Possível falha do teste na virada do dia, reprodução [nao verificado]. (app/chamados/tests/test_c3_meus_arquivados.py:34,63-68) |
-| Entrega obrigatória | **D-5 cumprido literalmente**, conforme pedido x_5 e lista atual. (app/core/tests/testes_sem_relogio.txt:36-37,103-109) |
-| PRONTO da fatia | O achado não contradiz o resultado exigido de abrir a conversa e zerar o número, coberto pelo teste. (app/docs/CORTES.md:2279-2281; app/chamados/tests/test_chamado_interno_fatia2.py:386-402) |
-
-O saldo de 426 confirma a redução líquida de duas entradas. A ausência de outras substituições na lista contra a BASE, sem acesso ao diff original, fica [nao verificado].
-
-**Não há dúvida material sobre a classificação de D-5.** Suite inteira, identidade Git da cópia e prova efetiva do caso de origem permanecem [nao verificado] e sujeitos aos respectivos portões de pouso. (CLAUDE.md:46-49,175-178) [nao verificado]
-
-### 5. Decisão
-
-**DECIDIDO PELA LEI — PRINCÍPIO e ENTRADA-DE-OBRA (5): opção (i) | contestável.** O achado estrutural remanescente segue para a obra dona do selo, respeitando o teto esgotado. (CLAUDE.md:172-178,277-281)
-
-A opção (ii) exigiria dois decoradores de classe, com duas linhas entrando e duas antigas saindo. Os arquivos estão fora do recorte autorizado em x_5 e a volta extra acabou. O aval literal x_3 não autoriza outra construção. (CLAUDE.md:31-32,231-242; app/chamados/tests/test_c3_meus_arquivados.py:19,72; app/chamados/tests/test_meu_atendimento_caracterizacao.py:19,93)
-
-**Antes do pouso:** [nao verificado]
-
-- A sessão deve conferir e retriar x_1 como `achado | bloqueia 0 | fila 2`, preservando a fila herdada, e registrar a triagem `descartado` quanto ao bloqueio. (.claude/skills/cura-e-selos/SKILL.md:42-50; .claude/skills/codex-e-agentes/SKILL.md:61-67)
-- Anexar a decisão à leitura final do opus. A migration exige suite inteira verde e `APROVA-DIFF` da árvore correspondente antes do merge. (app/chamados/migrations/0064_origem_mensagem_dp.py:4-16; CLAUDE.md:163-177; bin/disjuntor.py:2684-2694)
-
-### 6. Nome canônico existente
-
-**SELO-SEM-RELOGIO-JULGA-ARQUIVO**, pertencente à **ESMERIL-V2**, aberto desde 06/11 e descrevendo precisamente o mesmo defeito. Registrar ali o saldo, incluindo os dois arquivos desta obra. (app/docs/BACKLOG.md:2324)
-
-## 28/12 01:50 · sessao 61c8a0ba643d · CHAMADOS-NAO-LIDO-FORA-DA-TELA · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 1 | commit 679e8fd1de7a67399abf26dd9050f779638e0e8f | proximo: Ronald | onde: app/core/tests/testes_sem_relogio.txt:36
-
-**Bloqueio — D-5, retirada prematura da lista.** Entrega obrigatória incompleta, conforme CLAUDE.md:167-173.
-
-- `test_c3_meus_arquivados.py` conserva relógio solto em `_cria` e `test_filtro_por_periodo`. Apenas o teste da gaveta está congelado. (app/chamados/tests/test_c3_meus_arquivados.py:31-36,48-73)
-- `test_meu_atendimento_caracterizacao.py` conserva relógio solto em três testes. (app/chamados/tests/test_meu_atendimento_caracterizacao.py:64,79,124)
-- O selo passa indevidamente porque qualquer ocorrência de `freeze_time` dispensa a análise do arquivo inteiro. (app/core/tests/test_selo_teste_sem_relogio.py:28-35)
-- `test_filtro_por_periodo` pode falhar na virada do dia, entre a criação e o cálculo da data pesquisada. Reprodução efetiva [nao verificado]. (app/chamados/tests/test_c3_meus_arquivados.py:34,63-71)
-
-**Demais conferências**
-
-1. **D-1/D-2 — fechados.** Baixa da pendência exata, com motivo e ponteiro existente. Contagem estática de 106 entradas, contra 107 inferidas na BASE pelo diff. Teto reduzido exatamente em uma unidade. (app/core/juizes.py:775-1066; app/chamados/tests/test_chamado_interno_fatia2.py:372; app/core/tests/test_contract_juiz_tela.py:88-93)
-2. **D-3 — fechado.** Escritor e três leitores renomeados. Busca no app inteiro encontrou o nome antigo apenas em referências à pauta. Chaves das abas preservadas. (app/chamados/services/fio.py:625; app/chamados/views.py:696,739-740; app/templates/chamados/meu_atendimento.html:72,78)
-3. **D-4 — fechado.** A migração compara fotografias do estoque. A segunda classe já herdava congelamento e agora troca o dia 23 pelo 27. As asserções de origem e identidade permanecem. (app/chamados/tests/test_origem_mensagem_dp.py:24-59,91-110; app/chamados/tests/test_resolver.py:38-44)
-4. **Mapa.** Conferem 106 pendências, 35 sítios template/JS e nove entradas de `_TT8`. Os totais 212/187 das portas têm conferência independente [nao verificado]. (app/docs/MAPA.md:218-240; app/docs/ARQUITETURA.mmd:361; app/core/juizes.py:775-1066)
-5. **Escopo.** O diff fornecido contém os cinco acertos e os dois documentos gerados. A renomeação preserva a expressão que calcula os números exibidos. (app/chamados/services/fio.py:625; app/chamados/views.py:696,739-740)
-
-**Fila 1 herdada de x_2.** Exceção de fixture em app/ponto/tests/test_resolver_passa_na_frente.py:173. Situação atual [nao verificado].
-
-Identidade Git da cópia, execução independente dos testes e comportamento efetivo em produção [nao verificado]. Nenhum arquivo foi alterado. [nao verificado]
-
-_7811 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7813 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
