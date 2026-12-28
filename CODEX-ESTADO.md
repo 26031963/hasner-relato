@@ -1,7 +1,300 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 04:58** · publicado em **28/12/2026 05:01** (UTC-3)
+> Ultima resposta processada: **28/12/2026 05:04** · publicado em **28/12/2026 05:06** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 05:04 · sessao f41ac44dcfd7 · FOLHA-GESTAO-ETAPA-3 · leitura · origem=Code
+
+RESUMO: achado | tempo estimado 15 min [nao verificado] | perguntas de lei: 0 | onde: app/folha/views_retrato.py:164
+
+```python
+"""Sonda FOLHA-GESTAO-ETAPA-3. Django carregado. PostgreSQL de ensaio."""
+import sys
+sys.dont_write_bytecode = True
+import logging
+import os
+import re
+from html.parser import HTMLParser
+from statistics import median
+from time import perf_counter
+from urllib.parse import urlencode
+from unittest.mock import patch
+
+from django.contrib.auth import get_user_model
+from django.core.cache import cache
+from django.db import connection, transaction
+from django.test import RequestFactory, override_settings
+from django.urls import resolve, reverse
+
+from colaboradores.mixins import tem_acao
+from colaboradores.models import Empresa, PreferenciaUI
+from folha.views_gestao import gestao_folha
+
+logging.disable(logging.CRITICAL)
+RF = RequestFactory()
+ERROS = 0
+COLS = "pront folha causa trabalhadas noturnas extras dsr abertos status".split()
+ROT = dict(total="Total", ativos="Ativos", desligados="Desligados",
+           outros="Afast./férias", aprovados="Aprovados", pendentes="Pendentes",
+           turno_aberto="Turno aberto", sem_escala="Sem escala",
+           sem_ancora="Sem âncora", sem_calculo="Sem cálculo")
+GRUPOS = list(ROT)[4:]
+
+
+class No:
+    def __init__(self, tag="", attrs=()):
+        self.tag, self.a, self.c = tag, dict(attrs), []
+
+    def filhos(self, tag=None):
+        return [n for n in self.c if isinstance(n, No) and (tag is None or n.tag == tag)]
+
+    def todos(self, tag=None):
+        for n in self.filhos():
+            if tag is None or n.tag == tag:
+                yield n
+            yield from n.todos(tag)
+
+    def bruto(self):
+        return "".join(n.bruto() if isinstance(n, No) else n for n in self.c)
+
+    def txt(self):
+        return " ".join(self.bruto().split())
+
+
+class HTML(HTMLParser):
+    VAZIOS = set("area base br col embed hr img input link meta param source track wbr".split())
+
+    def __init__(self, conteudo):
+        super().__init__()
+        self.raiz = No()
+        self.pilha = [self.raiz]
+        self.feed(conteudo)
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        n = No(tag, attrs)
+        self.pilha[-1].c.append(n)
+        if tag not in self.VAZIOS:
+            self.pilha.append(n)
+
+    def handle_startendtag(self, tag, attrs):
+        self.pilha[-1].c.append(No(tag, attrs))
+
+    def handle_endtag(self, tag):
+        for i in range(len(self.pilha) - 1, 0, -1):
+            if self.pilha[i].tag == tag:
+                del self.pilha[i:]
+                break
+
+    def handle_data(self, data):
+        self.pilha[-1].c.append(data)
+
+
+def url(rota, **q):
+    return reverse(rota) + "?" + urlencode(q)
+
+
+def pedido(view, endereco):
+    r = RF.get(endereco)
+    r.user = get_user_model().objects.get(pk=USUARIO)
+    r.resolver_match = resolve(r.path_info)
+    return r
+
+
+def resposta(view, r):
+    resp = view(r)
+    if resp.status_code != 200:
+        raise RuntimeError("HTTP")
+    return resp
+
+
+def html(view, endereco):
+    resp = resposta(view, pedido(view, endereco))
+    return HTML(resp.content.decode(resp.charset)).raiz
+
+
+def linha(tr, antiga):
+    td = {n.a["data-col"]: n for n in tr.filhos("td") if "data-col" in n.a}
+    c = {k: td[k].txt() for k in COLS if k != "folha"}
+    c["_escala"] = td["escala"].txt()
+    c["_estado"] = tr.a.get("data-status", "")
+    c["status"] = next(n.txt() for n in td["status"].todos("span")
+                       if "badge" in n.a.get("class", "").split())
+    if antiga:
+        p = td["pront"].filhos("span")[0]
+        bs = p.filhos("b")
+        c["pront"] = bs[0].txt() if bs else p.txt()
+        itens = p.filhos()
+        depois = itens[itens.index(bs[0]) + 1:] if bs else []
+        c["folha"] = " ".join(n.txt() for n in depois + td["pront"].filhos("a")
+                              if n.txt())
+    else:
+        c["folha"] = td["folha"].txt()
+    return int(tr.a["data-colab" if antiga else "data-pessoa"]), c
+
+
+def paginas(view, endereco, antiga=False):
+    dados, visitadas, primeira = [], set(), None
+    while endereco:
+        if endereco in visitadas:
+            raise RuntimeError("paginacao_circular")
+        visitadas.add(endereco)
+        doc = html(view, endereco)
+        primeira = doc if primeira is None else primeira
+        marca = "data-colab" if antiga else "data-pessoa"
+        dados.extend(linha(tr, antiga) for tr in doc.todos("tr") if marca in tr.a)
+        if antiga:
+            endereco = next((tr.a["hx-get"] for tr in doc.todos("tr")
+                             if "offset=" in tr.a.get("hx-get", "")), "")
+            if endereco:
+                view = fechamento_linhas
+        else:
+            endereco = next((a.a["href"] for nav in doc.todos("nav")
+                             if nav.a.get("aria-label") == "Páginas de pessoas"
+                             for a in nav.todos("a") if a.txt() == "Próxima"), "")
+    if len(dados) != len(dict(dados)):
+        raise RuntimeError("id_repetido")
+    return primeira, dict(dados)
+
+
+def pilulas(doc, antiga=False):
+    if antiga:
+        bloco = next(n for n in doc.todos("div") if n.a.get("class") == "fc-topo")
+    else:
+        bloco = next(n for n in doc.todos("div")
+                     if any(f.txt() == "Situação" for f in n.filhos("div")))
+    out = {}
+    for n in bloco.todos("span"):
+        if "hx-stat" not in n.a.get("class", "").split() or not n.filhos("b"):
+            continue
+        b = n.filhos("b")[-1].txt()
+        rotulo = n.txt().removesuffix(b).strip()
+        out[rotulo] = (int(b.replace(".", "").replace("\xa0", "")),
+                       re.search(r"location.href='([^']+)'", n.a.get("onclick", "")))
+    return out
+
+
+def membros(dados, antigo=False):
+    from colaboradores.models import Colaborador
+    from colaboradores.services.desligamento import esta_desligado
+    m = {k: set() for k in ROT}
+    m["total"] = set(dados)
+    for c in Colaborador.objects.filter(pk__in=dados).only("situacao"):
+        m["ativos" if c.situacao == "ativo" else
+          "desligados" if esta_desligado(c) else "outros"].add(c.pk)
+    for cid, r in dados.items():
+        for k, cond in (
+            ("aprovados", r["status"] == "Aprovado"),
+            ("pendentes", r["status"] == "Pendente" and r["_estado"] != "exportado"),
+            ("turno_aberto", int(r["abertos"]) > 0),
+            ("sem_escala", r["_escala"] == "A definir"),
+            ("sem_calculo", r["status"] == "Sem dados"),
+        ):
+            if cond:
+                m[k].add(cid)
+    return m
+
+
+def comparar(emp, mes):
+    q = dict(empresa=emp, mes=mes, ano=2026)
+    qold = dict(q, empresa="" if emp == "todas" else emp)
+    velho, a = paginas(fechamento_mensal, url("ponto:fechamento", **qold), True)
+    novo, b = paginas(gestao_folha, url("folha:gestao_folha", **q, modo="colunas"))
+    motivos = html(gestao_folha, url("folha:gestao_folha", **q))
+    comuns = a.keys() & b.keys()
+    excecao = {i for i in comuns if a[i]["_estado"] == "exportado" and b[i]["status"] == ""}
+    print("LINHAS antigo/novo", len(a), len(b), "exclusivos", len(a.keys()-b.keys()), len(b.keys()-a.keys()))
+    print("ORDEM", list(a) == list(b), "EXPORTADO excecao", len(excecao), sorted(excecao)[:5])
+    for k in COLS:
+        dif = [i for i in comuns if a[i][k] != b[i][k] and not (k == "status" and i in excecao)]
+        print("COLUNA", k, len(dif), sorted(dif)[:5])
+    va, vb = membros(a, True), membros(b)
+    pa, pb, pm = pilulas(velho, True), pilulas(novo), pilulas(motivos)
+    for k, rot in ROT.items():
+        n = len(vb[k])
+        if k == "sem_ancora" and emp == "todas":
+            print("QUADRO", k, "ausente", rot not in pb and rot not in pm)
+            continue
+        if k in GRUPOS:
+            item = pb.get(rot)
+            href = item[1].group(1) if item and item[1] else url(
+                "folha:gestao_folha", **q, modo="colunas", situacao=k)
+            _, filtradas = paginas(gestao_folha, href)
+            n = len(filtradas) if k == "sem_ancora" else n
+            print("FILTRO", k, len(filtradas), "ok",
+                  set(filtradas) <= b.keys() if k == "sem_ancora" else set(filtradas) == vb[k])
+        rotold = {"sem_ancora": "Sem ancora", "sem_calculo": "Sem calculo"}.get(k, rot)
+        antigo = pa.get(rotold, (None, None))[0]
+        col = pb.get(rot, (None, None))[0]
+        mot = pm.get(rot, (None, None))[0]
+        esperado = n or None
+        print("QUADRO", k, "motivos", mot, "colunas", col, "linhas", n,
+              "antigo_visivel", antigo, "antigo_linhas", len(va[k]) if k != "sem_ancora" else None,
+              "ok_colunas", col == esperado,
+              "ok_motivos", mot == (None if k == "sem_ancora" else esperado))
+
+
+def peso(emp, mes):
+    amostras = []
+    for _ in range(3):
+        r = pedido(gestao_folha, url("folha:gestao_folha", empresa=emp, mes=mes, ano=2026))
+        consultas = []
+        def contar(execute, sql, params, many, context):
+            consultas.append(1)
+            return execute(sql, params, many, context)
+        with connection.execute_wrapper(contar):
+            t = perf_counter()
+            resposta(gestao_folha, r)
+            amostras.append((len(consultas), round((perf_counter()-t)*1000, 2)))
+    print("PESO", amostras, "MEDIANA consultas/ms", *(median(v) for v in zip(*amostras)))
+
+
+def rodar(func, recortes):
+    global ERROS
+    for emp, mes in recortes:
+        print(func.__name__, "empresa", emp, "competencia", mes, 2026)
+        try:
+            with transaction.atomic():
+                func(emp, mes)
+        except Exception as e:
+            ERROS += 1
+            print("ERRO", type(e).__name__)
+
+
+try:
+    with override_settings(ALLOWED_HOSTS=["testserver"], CACHES={
+        "default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"}
+    }), patch.object(PreferenciaUI, "set_pref", return_value=None), transaction.atomic():
+        with connection.cursor() as cursor:
+            cursor.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
+        cache.set("ia_hasner_estado", "indisponivel", timeout=None)
+        USUARIO = next(u.pk for u in get_user_model().objects.filter(is_active=True)
+                       .order_by("-is_superuser", "-is_staff", "pk")
+                       if tem_acao(u, "ver_folha") and tem_acao(u, "ver_saude_sistema"))
+        empresas = list(Empresa.objects.filter(ativa=True).order_by("pk").values_list("pk", flat=True))
+        recortes = [(e, m) for m in (12, 11) for e in empresas + ["todas"]]
+        rodar(peso, recortes)
+        if os.environ.get("SO_PESO") != "1":
+            from freezegun import freeze_time
+            from django.utils import timezone
+            from ponto.views import fechamento_mensal, fechamento_linhas
+            with freeze_time(timezone.now()):
+                rodar(comparar, recortes)
+except Exception as e:
+    ERROS += 1
+    print("ERRO GERAL", type(e).__name__)
+print("FIM ERROS", ERROS)
+```
+
+- **Paginação** antiga de 30 linhas, seguida de lotes de 100 pela sentinela HTMX. Nova de 50 linhas. `app/ponto/views.py:1085`, `app/ponto/views.py:1183`, `app/templates/ponto/_fech_lote.html:8`, `app/folha/views_gestao.py:185`.
+- **Identidade** antiga `data-colab`, nova `data-pessoa`. `app/templates/ponto/_fech_linha.html:2`, `app/templates/folha/_gestao_colunas.html:10`.
+- **Decoradores** atravessados normalmente com usuário autenticado e autorizado. `app/ponto/views.py:1066`, `app/folha/views_gestao.py:32`, `app/folha/views_gestao.py:367`.
+- **Gravação evitada** substituindo `PreferenciaUI.set_pref` durante a sonda. Cache exclusivamente em memória e transação PostgreSQL somente leitura. `app/folha/views_retrato.py:164`, `app/colaboradores/models.py:212`, `app/core/context_processors_ia.py:29`, `app/pautas/context_processors.py:33`.
+- **Achado de texto** `sem vigencia` versus `sem vigência`, `sem calculo` versus `sem cálculo` e `✓` versus `✓ Entra` contam como diferenças. `app/templates/ponto/_fech_linha.html:9`, `app/templates/ponto/_fech_linha.html:16`, `app/templates/folha/_gestao_pessoa.html:9`, `app/templates/folha/_gestao_colunas.html:28`.
+- **Sem âncora** é contado ao abrir colunas, por depender das travas do juiz. `app/folha/services/gestao_fechamento.py:35`, `app/folha/services/gestao_fechamento.py:85`.
+- **Pendentes** na tela antiga tem contador agregado oculto. A referência da sonda é a etiqueta individual, com a exceção exportado prevista em x_5. `app/templates/ponto/fechamento.html:167`, `app/templates/ponto/_fech_linha.html:72`.
+- **Todas as empresas** tem diferença potencial de universo, pois a nova restringe às empresas visíveis. `app/folha/services/gestao_fechamento.py:60`, `app/ponto/services/fechamento.py:569`.
+- Execução, `ast.parse`, resultados, duração efetiva e compatibilidade com `3935de20b` [nao verificado].
 
 ## 28/12 04:58 · sessao af9aa216b960 · PILHA-DA-BATIDA-RECALCULO-INLINE · leitura · origem=Code
 
@@ -1343,10 +1636,4 @@ Caminhos das fontes: `app/docs/LEIS.md` e `app/docs/CORTES.md`. O corte de 17/12
 
 As contas 50 e 53 acertam o bloco comprovado, mas lançam atraso sem entrada conhecida. Se o atraso declarado for critério eliminatório, ambos os dias ficam “nenhuma”. LEIS.md:652.
 
-## 28/12 04:21 · sessao 86fe31a3e4a1 · - · - · origem=Ronald (tmux)
-
-Leitura 1–23 enviada ao agente principal, com as contas pelas marcações, os casos de cadastro conflitante e as ambiguidades de pareamento.
-
-A emenda da entrada tem alcance expressamente restrito aos turnos que cruzam a meia-noite. Para os demais, considerei a L-097 e a exceção da L-084. [app/docs/CORTES.md:916] [app/docs/LEIS.md:117–118]
-
-_7859 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7860 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

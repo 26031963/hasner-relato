@@ -26723,3 +26723,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 04:59 superado ESCOPO-POR-BASE prioriza3/r.rc (04:59 rc=9): trocada pela prioriza4, que segura também a r_e3 enquanto a prova da chave roda
 - 04:59 colhido PILHA-DA-BATIDA-RECALCULO-INLINE roteiro_f1/r.rc (04:58 rc=0): roteiro da medida adaptado ao código da fatia 1, sem remendo; medida_f1 armada para depois das 07:45, com a sombra livre: tempo de resposta e tempo da conta chegar nos dois jeitos
 - 05:00 DESPACHO ESCOPO-POR-BASE: miolo, bloco 1 (setores fixos, módulos e os 14 direitos próprios, sem ninguém ler) -> Codex construtor, armado atrás da leitura da chave sem bloqueio (construtor_m1), em cópia
+- 05:04 superado PILHA-DA-BATIDA-RECALCULO-INLINE r_l123b/r.rc (05:04 rc=1): quatro lotes colhidos (só os testes já acertados caíram); o quinto ficou preso 33 min no teste do navegador, sem o conserto do item 18, e foi cancelado por mim
+- 05:04 superado PILHA-DA-BATIDA-RECALCULO-INLINE r_l123e/r.rc (05:04 rc=9): refeita como r_l123f, com o item 18 por cima e só o lote que faltava, depois os 50 defeitos; verif_f1 atrás
+- 05:05 colhido FOLHA-GESTAO-ETAPA-3 roteiro_igual/r.rc (05:04 rc=0): sonda da comparação com a tela anterior escrita e lida, só leitura; igual_b123 rodando na sombra em 40734ce58, competências 12 e 11/2026, com o peso medido também no código de hoje
