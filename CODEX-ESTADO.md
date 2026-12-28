@@ -1,7 +1,30 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 10:57** · publicado em **28/12/2026 10:56** (UTC-3)
+> Ultima resposta processada: **28/12/2026 11:12** · publicado em **28/12/2026 11:13** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 11:12 · sessao b18bfec01636 · PILHA-DA-BATIDA-RECALCULO-INLINE · construtor · origem=Code
+
+RESUMO: achado | produto 185, teste 300 | proximo: Code certificar RED e mutantes, reconferir dublê fora da lista | onde: app/ponto/tests/test_botao_aprovar_le_o_juiz.py:250
+
+Diff entregue na cópia, sem commit. Os dois tetos foram respeitados. [nao verificado]
+
+**[r.md completo](</tmp/tmp.s7nCbWQqWo/r.md>)**, com os 13 cenários RED, trechos literais dos mutantes, testes ampliados e estimativas de consultas. [nao verificado]
+
+### Implementação
+
+- Aprovação cega inclui as pendentes sem mensal e conserva a reconferência sob trava. `app/ponto/views.py:1344,1374,1431`
+- Validação, retidos, prévia, Raio-X e pendências recebem a projeção do juiz existente. `app/folha/validacao_pdf.py:113`, `app/folha/views.py:539,783,886`, `app/relatorios/views_pend.py:45`
+- Auditoria contabiliza separadamente as pendentes e oculta suas quantidades individuais. `app/relatorios/furos.py:169,175`
+- Espelho, calendário e rescisão qualificam os totais gravados. `app/templates/ponto/espelho.html:60,64`, `app/colaboradores/services/calendario.py:1046`, `app/templates/folha/_rescisao_posicao.html:32,35`
+- Gestão de HE inclui pendentes ausentes da fotografia e preserva os dias das decisões reais. `app/ponto/services/gestao_he.py:267,285,392`
+- Ordenação coloca ausências depois dos números, preservando o zero. `app/static/js/hasner-table.js:199,218`
+
+### Achado para o Code
+
+O dublê de um teste vizinho fora da lista fechada possui assinatura incompatível com o argumento `contas_pendentes` necessário à cura. Há previsão estática de `TypeError`. A execução e a certificação continuam [nao verificado]. `app/ponto/tests/test_botao_aprovar_le_o_juiz.py:250`, `app/ponto/views.py:1351`
+
+Checadas estaticamente a sintaxe Python e a estrutura dos templates alterados. Suite, RED executado, mutantes, consultas efetivas e caso de produção [nao verificado]. [nao verificado]
 
 ## 28/12 10:57 · sessao d6613ebd0b67 · ESCOPO-POR-BASE · construtor · origem=Code
 
@@ -614,72 +637,4 @@ RESUMO: verde | bloqueia 0 | fila 0 | commit 82f78660cf1dd99b92179c15df31a675b78
 
 Identidade Git da cópia e execução dos testes [nao verificado]. [nao verificado]
 
-## 28/12 10:19 · sessao 7ce16aa72d9a · EVENTO-PRESO-PELA-CONVERSA · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 2 | commit 0eeda51c557ae9da203b8b8a41dbf60400f8522f | proximo: corrigir a reentrega no reuso da pergunta | onde: app/chamados/models.py:3630
-
-**1. Comportamento do evento**
-
-- Conversa sozinha, aguardando decisão humana: baixa o evento, preserva o chamado. A decisão emite novo evento. `app/chamados/reconciliador.py:1842`, `app/chamados/models.py:5361`
-- Conversa com relógio, cobrança órfã, marco pendente ou dia não encerrado: retém. O consumidor repete a avaliação a cada minuto até cessarem os impedimentos. `app/ponto/supra_juiz.py:698`, `app/config/crons.py:446`
-- Vários chamados no grupo: basta um impedimento que exija reentrega para reter o lote inteiro. `app/chamados/reconciliador.py:1842`
-- Várias perguntas no mesmo chamado: basta uma ainda depender de decisão humana para permitir a baixa, desde que a conversa seja o único impedimento. Se todas tiverem decisões adiantadas, retém até o relógio alcançá-las. `app/chamados/reconciliador.py:1843`
-
-**2. BLOQUEIO — perda do aviso ao reutilizar pergunta com destino em outro dia**
-
-- O juiz admite que uma pergunta do dia D resolva um chamado do dia D+1 quando a jornada atravessa a meia-noite. `app/chamados/juizes.py:2629`
-- Considere esse chamado antigo impedido exclusivamente pela resposta pendente. A mudança baixa seu evento de D+1. `app/chamados/reconciliador.py:1842`
-- A porta de produção `PerguntaDisputa.abrir`, chamada pelo emissor, pode reutilizar a pergunta e transferir seu destino para outro chamado do dia D. `app/chamados/services/disputa_emissao.py:471`, `app/chamados/models.py:3664`
-- O reuso captura somente a célula anterior da **pergunta**, deixando de capturar a célula do **chamado-destino anterior**. O receiver acorda os destinos posteriores à transferência. Assim, nenhum desses dois caminhos emite para D+1. `app/chamados/models.py:3630,3674`, `app/chamados/signals.py:291`, `app/chamados/models.py:4025`
-- A passada seguinte restringe o CSF aos dias do lote. Um chamado de intervalo sem lastro aceso pode escapar também das demais varreduras. Antes da alteração, seu evento continuaria pendente. `app/chamados/reconciliador.py:1822,1837,303,1911`, `app/ponto/services/lastro.py:488`
-- O comando diário `supra_juiz --executar` pode resgatá-lo dentro da janela examinada. A reentrega pelo outbox ficou descoberta. `app/ponto/management/commands/supra_juiz.py:84,219`
-- RED faltante: baixar D+1, reutilizar a pergunta pela porta `abrir`, exigir evento novo para D+1 e retirada única. Ocorrência desse cenário nos 617 eventos [nao verificado].
-
-**Demais portas**
-
-- Central, Resolver e fio convergem em `validar_pergunta`, cuja validação chama `registrar`. `app/chamados/views_cobrar.py:240`, `app/chamados/views_resolver.py:411`, `app/chamados/services/fio.py:1011`, `app/chamados/services/validacao.py:177,854`
-- Aplicativo e comando de validação também chegam ao escritor que emite. `app/api/views.py:2604`, `app/chamados/services/disputa_emissao.py:1736`, `app/chamados/management/commands/validar_classe_a.py:132`
-- Pergunta retirada ou unida: retratação/identidade gera ato ou save que acorda a célula. `app/chamados/models.py:2564,3990`, `app/chamados/services/fio.py:2008`
-- Transferência normal pelo fio captura os destinos anteriores e posteriores. Transferência direta entre disputas por porta de produção [nao verificado]. `app/chamados/services/fio.py:1410,1420`
-- Reabertura consulta a premissa e pode ressuscitar perguntas. O retorno a vivo de chamado de turno também emite evento. `app/chamados/models.py:1453,1557,1793`, `app/chamados/signals.py:215`
-- Desligamento suprime eventos das perguntas alcançadas porque a própria cascata encerra perguntas, disputas e chamados. `app/chamados/models.py:5358`, `app/colaboradores/services/desligamento.py:235`
-- Regeneração: o evento sobrevive à troca de célula e o consumidor relê pelo dia. A reescrita emite pela porta existente. `app/escala/models.py:2139`, `app/chamados/reconciliador.py:1822`, `app/ponto/portas/celula.py:1771`
-
-**3. Estoque de 28/12**
-
-A baixa esperada das dez pessoas depende de haver conversa exclusivamente humana e nenhuma retenção adicional do lote. Relógio, órfã, marco, dia não encerrado, ato adiantado, falhas e teto das perguntas órfãs preservam eventos pendentes. `app/chamados/reconciliador.py:1727,1798,1842`. Divisão dos 617 por impedimento e quantidade residual [nao verificado].
-
-**4. Concorrência**
-
-O comando possui advisory lock por schema. A leitura ocorre sob trava do colaborador. A baixa atualiza exclusivamente os PKs selecionados anteriormente, enquanto uma decisão insere outro evento, no mesmo atomic do ato. A baixa do lote antigo não consome o aviso novo. `app/chamados/reconciliador.py:1557,1700,1724`, `app/chamados/models.py:5333,5361`, `app/ponto/portas/celula.py:1737`
-
-**5. Leitura sem `agora`**
-
-- Reduz toda a sequência de atos, incluindo passivo sintetizado, por instante e PK. Usa texto e materialização da projeção. A resposta deve ter instante e texto, sem validação nem materialização, inclusive em competência trancada. `app/chamados/models.py:5031,5056,5157,2110`
-- Sem instante: reavaliação de feriados, cobertura e comandos de detecção/reparo leem o estado integral. `app/chamados/services/feriado_reavaliar.py:50`, `app/ponto/services/cobertura.py:126,326`, `app/ponto/management/commands/detectar_intervalo_ausente.py:141`, `detectar_ausencias.py:863`, `curar_residuo_bug115.py:157`, `reconciliar_fantasmas.py:263`
-- Com instante: CSF, premissa morta, silêncio, triagem, cartório e lastro leem o estado no corte do ato. `app/ponto/supra_juiz.py:714`, `app/chamados/reconciliador.py:1936`, `app/chamados/services/silencio_ausencia.py:102`, `app/ponto/services/triagem_batida.py:614`, `app/ponto/services/cartorio.py:1146,1876,1905`, `app/ponto/services/lastro.py:234,375,499`
-- Os gates também aceitam os dois modos via `**corte`. `app/chamados/models.py:767`, `app/chamados/reconciliador.py:1305`
-
-**6. Contadores**
-
-- `adiados` e `falhas` são impressos pelo comando. O tabuleiro registra duração e código de saída. Os alarmes consultam pendentes, mortos e resíduos por suas próprias autoridades. `app/chamados/management/commands/consumir_eventos_celula.py:31`, `bin/cron_run.sh:13`, `app/chamados/management/commands/reconciliar_chamados.py:115,138`
-- **Fila 1 — dono: manutenção do comando.** A expressão “adiado pelo teto” continua imprecisa para os demais impedimentos. `app/chamados/management/commands/consumir_eventos_celula.py:35`
-
-**7. Custo**
-
-Uma consulta adicional por grupo com conversa isolada, compartilhada entre chamados enquanto o memo permanecer válido. No pior caso de invalidações sucessivas, até uma consulta adicional por chamado com conversa isolada. Medição efetiva [nao verificado]. `app/ponto/supra_juiz.py:736,780,792`, `app/chamados/juizes.py:1287`
-
-**8. Testes** [nao verificado]
-
-- As três alterações posteriores são coerentes: expectativa de baixa, filtro pela célula pertinente e constante fornecida ao dublê. O teste sem banco continua exigindo preservação do chamado. `app/ponto/tests/test_e4b_c5_sem_banco.py:1408`, `app/chamados/tests/test_evento_preso_pela_conversa.py:21`, `app/ponto/tests/test_os6_turno_aberto_saida.py:535`
-- E3/E5 e E6 também passam com a retenção antiga, isoladamente. E1 e E7 exigem efetivamente a baixa nova. `app/ponto/tests/test_e4b_c5_sem_banco.py:362`, `app/chamados/tests/test_evento_preso_pela_conversa.py:30,61,74,77`
-- **Fila 2 — dono: testes E4B.** Faltam testemunhas específicas para conversa mais marco pendente e dia não encerrado. `app/ponto/tests/test_e4b_c5_sem_banco.py:362`, `app/ponto/supra_juiz.py:698`
-- A constante nova tem escritor e leitor. Código de produto novo sem uso não identificado. `app/ponto/supra_juiz.py:675,715`, `app/chamados/reconciliador.py:1842`
-
-**9. Padrão e lei**
-
-A alteração modifica a política de baixa do Transactional Outbox existente. L-001, L-002, L-007 e L-130 protegem a origem, autoridade única, escritor e predicado de resposta. O contrato de atomicidade do outbox exige corrigir também o aviso perdido no reuso. `app/docs/LEIS.md:59,60,65,153`, `app/docs/CORTES.md:727`
-
-Certificação dos oito defeitos, identidade Git independente da cópia e efeito em produção [nao verificado].
-
-_7947 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7948 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
