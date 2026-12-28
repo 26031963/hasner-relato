@@ -1,7 +1,123 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 12:27** · publicado em **28/12/2026 12:27** (UTC-3)
+> Ultima resposta processada: **28/12/2026 12:33** · publicado em **28/12/2026 12:33** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 12:33 · sessao b3597ed9cabe · ESCOPO-POR-BASE · verificador · origem=Code
+
+RESUMO: bloqueia 3 | fila 5 | commit 1a31896b3e80fcf40c7df3a28fad9246f7a30486 | proximo: decisão sobre o alcance do aval | onde: app/static/pwa.js:326
+
+**1. Bloqueador 4 fechado.** A ressalva aparece exclusivamente em Faltas e atestados do Campo. Nenhuma outra ressalva dos itens (3) e (4) ficou ausente. app/core/regra_contas_setores.py:7-32; app/templates/core/config/_contas_setores_setores.html:13; app/docs/CORTES.md:2877-2878.
+
+**2. Gravações.** Não identifiquei gravação adicional própria desta tela em relação às páginas existentes. O hub também executa `render()` e compartilha os processadores globais. app/core/views_config.py:41; app/core/views_contas_setores.py:124-175; app/config/settings/base.py:82-85.
+
+- B1. IA grava cache por 60 segundos. app/core/context_processors_ia.py:12-29.
+- B2. Pautas grava cache por 30 segundos, sem alterar o contador no banco. app/pautas/context_processors.py:16-33; app/pautas/services.py:418-422.
+- B3. Ambas as cascas gravam configuração NTP no IndexedDB, inclusive para superusuários staff. app/templates/base.html:20; app/templates/base_app.html:20; app/static/pwa.js:63-93,323-328.
+- A ausência de superusuários fora da equipe, informada em x_5, afasta os disparos de colaborador, mas não a gravação NTP. app/static/pwa.js:128,326-338,396,419-422.
+
+**A decisão contraria o texto do aval? Sim, literalmente.** A expressão «gravar qualquer coisa» não excepciona cache ou IndexedDB. A origem compartilhada sustenta a decisão da sessão pelo critério de impacto incremental, mas o aval fornecido não explicita esse critério. Mantenho B1–B3 até decisão sobre essa interpretação. x_3_aval.txt:14-15.
+
+**3. Volta restrita à coluna.** Pelo patch fornecido, lista, gaveta, filtro e guarda permanecem iguais. app/core/views_contas_setores.py:25-41,100-175.
+
+**4. R10.** Falha com a ressalva retirada ou duplicada conforme os dois mutantes fornecidos. Uma resposta vazia também falha. app/core/tests/test_contas_setores_sombra.py:265-275.
+
+**5. Filas**
+
+- F1. Descoberta da rota por respostas distintas. app/core/views_contas_setores.py:27-39.
+- F2. Filtro remove parâmetros da gaveta do endereço. app/core/views_contas_setores.py:145-148.
+- F3. Custo real do juiz não coberto pelo teste de consultas. app/core/tests/test_contas_setores_sombra.py:170-184.
+- F4. R1 e R9 têm cobertura parcial das gravações. app/core/tests/test_contas_setores_sombra.py:45-48; app/core/tests/test_smoke_contas_setores.py:62-77.
+- F5. R10 pode aceitar uma ressalva adicional com texto diferente em outro módulo. Limitação do teste, sem ocorrência na regra atual. app/core/tests/test_contas_setores_sombra.py:265-275.
+
+Hash Git independente, igualdade dos 33 direitos em produção e execução dos testes nesta leitura [nao verificado]. [nao verificado]
+
+## 28/12 12:30 · sessao 1a6b20350e56 · CENTRAL-DE-ACAO-LISTA-F3 · construtor · origem=Code
+
+RESUMO: verde | produto 21 de 21, teste 55 de 55 | proximo: Code conferir REDs, mutantes e suite | onde: app/ponto/services/cartorio.py:2446
+
+### Cura
+
+| Decisão | Antes | Depois |
+|---|---|---|
+| D-3a | Célula inexistente retornava `None`. | Chama `ao_faltar_celula(data)` quando fornecida e retorna `None`. `cartorio.py:2446` |
+| D-3b | O sinal apenas julgava o dia. | Criação, retratação e exclusão passam a função que emite o aviso 1. `signals.py:173,181` |
+| D-3c | A janela incluía a véspera. | A janela continua igual. O aviso usa os dias efetivamente afetados, já disponíveis em memória, sem consulta adicional. `signals.py:114,133` |
+| D-4 | Trava sem bloco atômico explícito. | Trava dentro de `transaction.atomic(savepoint=False)`. O chamador já abre a transação em `_fotografia`. `lista_resolver_lavrada.py:288,459,512` |
+
+### REDs e defeitos literais
+
+| RED | Mutante | Teste | [nao verificado]
+|---|---|---|
+| R3 | Retirar `ao_faltar_celula(data)`. | `test_avisos_resolver_chamados.py:116` |
+| R3, véspera | Retirar `if d in dias_do_fato else {}`. | Mesmo teste, agora exigindo exatamente `[DIA]`. | [nao verificado]
+| R4 | Inserir `if ao_faltar_celula is not None: ao_faltar_celula(data)` no ramo do turno aberto. | `test_avisos_resolver_chamados.py:133` |
+| R5 | Substituir `if d in dias_do_fato else {}` por passagem incondicional da função. | `test_avisos_resolver_chamados.py:143` |
+| Guarda | Retirar `ao_faltar_celula(data)`. | Falha de emissão e rollback do ato em `test_avisos_resolver_chamados.py:154,472`. |
+
+Os selos dos dias com célula exigem igualdade de avisos e SQL. Os três cenários sem célula contabilizam exatamente o novo aviso pela função existente `sql_sem_avisos`, mantendo os tetos. `test_selo_chokepoint_escrita.py:324,403,437,449,559,564,570`
+
+### S1 — varredor executado
+
+```text
+select_for_update: total=74 sob_atomic=74 arquivos=31 VIOLACAO=0
+```
+
+`bin/atomicidade_da_porta.py:84`
+
+**Pendente de certificação:** execução dos REDs, mutantes, vizinhos, contagem efetiva de SQL e caso de origem [nao verificado].
+
+LEI-AKITA: origem=app/ponto/services/cartorio.py::julgar_celula, testemunha=app/chamados/services/avisos_resolver.py::avisar_resolver, RED=R3, quem-mais-le=consumidor dos avisos, juizes novos=0, padrao=Single Source of Truth.
+
+## 28/12 12:29 · sessao c4928476acbc · HORA-ESCRITA-LE-O-MES · verificador · origem=Code
+
+RESUMO: achado | bloqueia 1 | saldo 0 | onde: app/chamados/services/declaracao_texto.py:665-668
+
+1. Para notas reconhecidas pelo `fullmatch`, sim. Tipo e dia são filtrados antes do casamento por proximidade, respeitada a tolerância de quatro horas. (`declaracao_texto.py:154-162,665-668`)
+
+   **Bloqueio:** o formulário aceita dígitos Unicode pelo POST, mas a expressão que ativa o filtro exige dígitos ASCII. Uma nota de ENTRADA às `٠٨:٠٣`, em 08/07, pode cair no leitor livre como 07:08 e oferecer uma SAÍDA às 11:00. A porta real aceita e conserva essa grafia. (`chamados/views.py:1190-1196`; `declaracao_texto.py:25-43,148-149,167-171,329,463-465,665-668`; `disputa_emissao.py:1621-1622`)
+
+2. Sim. Escritor e leitor usam o dia do marco, inclusive na saída noturna. Os faltantes vêm do dia do chamado ou da véspera, impossibilitando dois DD/MM iguais de anos distintos na mesma lista. (`declaracao_texto.py:105-146,463-465,667`). Mudança do ano do próprio chamado [nao verificado].
+
+3. Sim, para texto livre que não reproduza integralmente o formato da nota. O caminho anterior permanece. (`declaracao_texto.py:29-43,665-668`)
+
+4. A medida registra 78 ofertas com hora e tipo corretos. Todas permanecem se o dia também coincidir. Perdas por divergência de dia [nao verificado]. (`x_5_medida_em_producao.txt:5-34`; `declaracao_texto.py:665-668`)
+
+5. Sim. A aplicação recalcula as propostas antes e sob a trava. Fio e modal usam a mesma porta. A validação direta da pergunta é outro caminho, baseado na resposta já registrada. (`declaracao_texto.py:694-708`; `acoes_disputa.py:13-30`; `views.py:503-505`; `fio.py:952-954`)
+
+6. Pela leitura, sim. T1 mata a retirada do tipo; T2, o filtro tardio; T3, a retirada do dia; T4, a comparação pelo dia do chamado; T5, a exclusão do texto livre. Todos têm controles positivos. (`app/chamados/tests/test_declaracao_texto.py:92-139`). Execução independente dos mutantes e identidade Git [nao verificado].
+
+## 28/12 12:29 · sessao ffaf1419009a · PILHA-DA-BATIDA-RECALCULO-INLINE · verificador · origem=Code
+
+RESUMO: verde | fila 0 | commit 164b772bec14f053fd798058fe5ffc76ac6cfed5 | proximo: medida na sombra | onde: app/chamados/reconciliador.py:1728
+
+**1. B4 fechado — a passada termina.**
+
+- Vencido o prazo, cada volta retira um grupo ordinário e nenhum novo grupo entra. `app/chamados/reconciliador.py:1724-1756`.
+- Mesmo com batidas contínuas, cada releitura admite até 500 eventos. Retirado o último grupo, a passada termina. O prazo limita as releituras, sem interromper trabalhos já selecionados. `app/chamados/reconciliador.py:1695,1732,1753,1810-1811`.
+- Os produtores reais, correção retroativa e batida pelo app, perderam a capacidade de prolongar indefinidamente o laço por novas chegadas. `app/colaboradores/management/commands/corrigir_escala_retroativa.py:231`, `app/api/views_core.py:656`, `app/chamados/reconciliador.py:1728-1755`.
+
+**2. Preservação confirmada.**
+
+- Regenerações tardias ficam com todos os campos intactos, fora de `lidos` e das atualizações por ID. P7 exige essa preservação integral e P9 exige a entrega na passada seguinte. `app/chamados/reconciliador.py:1727-1743,1795-1812`, `app/ponto/tests/test_batida_recalculo_fila_igualdade.py:168-193`.
+- Pedido de batida entra exclusivamente na etapa financeira. P8 exige sua prioridade entre as duas entregas ordinárias. `app/chamados/reconciliador.py:1749-1755`, `app/ponto/tests/test_batida_recalculo_fila_igualdade.py:176-182`.
+
+**3. Antes do prazo.** Preservada a seleção da volta anterior. `prazo_s=None` recebe 45 segundos antes da comparação, mantendo a saída imediata no vazio. P10 cobre a regeneração admitida antes do prazo. `app/chamados/reconciliador.py:1545,1714-1741`, `app/ponto/tests/test_batida_recalculo_fila_igualdade.py:194-199`.
+
+**4. Tipo confirmado.**
+
+- O escritor dos pedidos de batida sempre grava `tipo='batida'`. A recuperação calcula diretamente e registra a quitação. `app/ponto/registro_batida.py:327`, `app/ponto/portas/celula.py:1770-1790`, `app/chamados/reconciliador.py:1850-1880`.
+- Pedido sem tipo segue como regeneração e permanece elegível na seleção integral seguinte, ordenada por criação e PK. `app/ponto/portas/celula.py:1796-1803`, `app/chamados/reconciliador.py:1730-1753`.
+
+**5. F7 e F8 fechados.**
+
+- F7 injeta falha no escritor da auditoria, exige propagação da exceção e relê a chave para confirmar o rollback. `app/colaboradores/tests/test_empresa_recalculo_fila.py:53-62`, `app/colaboradores/services/estrutura.py:18-47`.
+- F8 exige o texto exato `RuntimeError: falha na recuperacao` na trilha persistida. `app/ponto/tests/test_batida_recalculo_fila.py:212-219`.
+- P1 a P6 conservam seus valores padrão e asserções, conforme o diff fornecido. `app/ponto/tests/test_batida_recalculo_fila_igualdade.py:53-142`.
+
+**6. Regressão e Proibido.** Nenhuma violação identificada no delta fornecido. A mudança está na seleção dos pedidos, preservando a função mensal existente. `app/chamados/reconciliador.py:1724-1729,1833-1846`. Bloqueios pelo PRINCÍPIO: zero. `CLAUDE.md:166-171`.
+
+Identidade Git independente, alterações fora dos diffs fornecidos, resultados individuais dos mutantes, suíte inteira, medida da sombra e pouso [nao verificado]. [nao verificado]
 
 ## 28/12 12:27 · sessao cc55d2c93e55 · ESCOPO-POR-BASE · construtor · origem=Code
 
@@ -1245,108 +1361,4 @@ A mesma consulta autorizada precisa alimentar a lista, a paginação, a gaveta, 
 
 [truncado em 20000 de 35399 caracteres]
 
-## 28/12 12:06 · sessao 08a24c55de2e · ESCOPO-POR-BASE · construtor · origem=Code
-
-RESUMO: verde | produto 84 de 90, teste 165 de 165 | proximo: Code conferir RED-CERTO e suíte | onde: app/colaboradores/views.py:1611
-
-- D-1 — Acrescentado `reexibir=_reexibir()` à recusa do CPF. `app/colaboradores/views.py:1611`.
-- D-2 — Liberado o banco de teste e dublada a trava da conta. Preservados os 16 candidatos e todas as asserções. `app/core/tests/test_destino_volta.py:16,31-35,92-116`.
-- D-3 — A recusa exige que o campo nome contenha o valor digitado. `app/core/tests/test_chave_contas.py:711`.
-- D-4 — Retiradas cinco linhas exclusivamente vazias da BASE, nas linhas 264, 284, 292, 683 e 688 de `app/core/tests/test_chave_contas.py`. A comparação da AST confirmou que a única mudança sintática foi a nova asserção.
-
-**Mutante literal** — retirar `, reexibir=_reexibir()` de `app/colaboradores/views.py:1611`. A resposta HTMX voltaria a ser 204, atingindo o contrato e a nova asserção. `app/core/respostas.py:169-183`.
-
-Teto conferido pelo `git diff --numstat` solicitado. Apenas os três arquivos autorizados foram alterados.
-
-Execução da suíte, RED e morte do mutante [nao verificado]. Certificação pendente pelo Code. [nao verificado]
-
-## 28/12 12:05 · sessao e9e5be465afb · - · - · origem=Ronald (tmux)
-
-E4 conferido na cópia.
-
-- **38 comandos** com procura explícita de conta por nome: 26 diretamente e 12 pelo auxiliar de identidade técnica.
-- Entre os 26 diretos, 20 aceitam nome digitado em argumento, inclusive sete com padrões `admin` ou uma conta TI.
-- Os seis restantes procuram identificadores técnicos fixos, incluindo `sistema_bot`, cuja identidade precisa ser preservada. `app/ponto/management/commands/marcar_abandono_provisorio.py:36-39`
-- O inventário completo, com referências individuais, crons, scripts, telas, propostas de substituição por PK e perguntas para a sonda, foi enviado ao agente principal.
-
-A criação antiga confere `username__iexact` antes de criar o usuário. Isso exige proteção transacional e reserva persistente também nas demais portas de gravação. `app/core/views_usuarios.py:275,291`
-
-Nenhuma produção, sombra, suíte ou contêiner foi acessado. Nenhum arquivo foi alterado. [nao verificado]
-
-## 28/12 12:05 · sessao 651f00329a0a · ESCOPO-POR-BASE · verificador · origem=Code
-
-RESUMO: bloqueia 4 | fila 4 | commit 4f0919a47f2926f27484881390f23f55abd5a46e | proximo: uma volta de cura e contraprova | onde: app/config/settings/base.py:84
-
-**Bloqueadores**
-
-1. **Cache da IA.** Todo `render()` das novas rotas executa `estado_ia`. Com cache vazio, consulta o serviço e grava estado compartilhado por 60 segundos. `never_cache` não impede essa escrita interna. app/core/views_contas_setores.py:144,154,167; app/config/settings/base.py:84; app/core/context_processors_ia.py:23-29.
-2. **Cache de pautas.** O mesmo caminho executa `badge_pautas`. Para superusuário staff, cache vazio provoca gravação do contador compartilhado por 30 segundos, inclusive na gaveta. app/config/settings/base.py:85; app/pautas/context_processors.py:16-33.
-3. **Efeitos da casca.** Ambas carregam `pwa.js`, que grava configuração NTP no IndexedDB ao abrir. Superusuário sem `is_staff` também recebe a marca de colaborador, podendo disparar sincronização de batidas, inscrição push e ping geográfico automaticamente. Há escritores nessas portas. app/templates/base.html:16,20; app/templates/base_app.html:16,20; app/static/pwa.js:92,128,153,246,324-338,404,419; app/ponto/views.py:1998,3214.
-4. **Regra de Campo incompleta.** O corte restringe Faltas aos dias, sem motivo médico. A coluna apresenta Faltas e atestados em Só vê sem essa restrição. x_4_corte_com_a_regra.txt, item (4); app/core/regra_contas_setores.py:30; app/templates/core/config/_contas_setores_setores.html:13-15.
-
-**1. Gravação**
-
-- As views novas diretamente consultam contas, ligações e direitos. Último acesso é leitura de `last_login`. Não há escritor próprio nem chamada de trilha. app/core/views_contas_setores.py:44-114.
-- O middleware de trilha estabelece contexto temporário. O registro operacional de acesso continua configurado. app/core/middleware.py:76-82,111-120; app/gunicorn.conf.py:42,48.
-- Efeitos do backend Django sobre sessão inválida ou expirada e sinais em execução [nao verificado].
-
-**2. Quem entra**
-
-- Ambas exigem usuário ativo e superusuário. Inativo com sessão identificável recebe 404. Colaborador e conta comum recebem 404. Superusuário sem equipe pode entrar, mas a gaveta só aceita contas staff ativas. app/core/views_contas_setores.py:25-45,158-161.
-- `app=1` escolhe casca. HTMX passa pela mesma guarda. POST, PUT, PATCH, DELETE, HEAD e OPTIONS encontram `require_GET` antes da view. O `csrf_exempt` não libera esses métodos. app/core/utils.py:84-92; app/core/views_contas_setores.py:27-41,143.
-- `never_cache`, middleware `NoStoreHTML` e `hx-history="false"` protegem a resposta. app/core/views_contas_setores.py:28; app/core/middleware.py:202-214; app/templates/core/config/contas_setores.html:4.
-- Na saas_ui, o gate de plataforma antecede a guarda. Não encontrei escape para leitura dos dados. app/config/settings/saas.py:67-77; app/core/middleware.py:253-288.
-
-**3. Direitos de hoje**
-
-- Os 33 são consultados individualmente por `tem_acao`, inclusive a exceção de editar escalas para recortado por posto. O cache de permissões fica no objeto da conta durante a leitura. app/core/views_contas_setores.py:63-68; app/colaboradores/mixins.py:322-335.
-- O catálogo da cópia tem 33 direitos, conforme migrations 0034:7, 0035:5, 0036:6, 0037:5, 0038:5, 0055:20 e 0058:9 de `app/colaboradores/migrations/`. Existe também a pergunta sem direito cadastrado `ver_escala`, expressamente tratada pelo corte. app/escala/views.py:25,864.
-- Igualdade dos 33 nas contas reais de produção [nao verificado].
-
-**4. Conferência da regra**
-
-- DP — Cadastro, Faltas, Férias, Benefícios e Folha conferem, incluindo `gerir_usuarios` em Cadastro e Folha. app/core/regra_contas_setores.py:8-12.
-- SUP — Ponto, Escala, Postos e Hora extra conferem integralmente nos direitos enumerados. app/core/regra_contas_setores.py:13-17.
-- GER — Gestão de campo, Reabrir período e Contas da equipe conferem na projeção dos direitos atuais. app/core/regra_contas_setores.py:18-20.
-- TI — Sistema confere. Auditoria e saúde usam `ver_saude_sistema`. app/core/regra_contas_setores.py:21; app/core/views.py:692-695; app/core/views_config.py:595-596.
-- CAMPO — Minha equipe confere. A ressalva de Faltas é a diferença do bloqueador 4. app/core/regra_contas_setores.py:22,30.
-- As cinco listas de Só vê conferem nos módulos enumerados. Os cinco acompanhantes e os cinco usos de `gerir_usuarios` também conferem. app/core/regra_contas_setores.py:24-32,68-74.
-
-**5. Níveis, ganhos e perdas**
-
-- Todos os direitos de fazer dão Faz, alguns dão Em parte, algum de ver dá Vê, demais dão Nada. Módulo sem ver ou com fazer único funciona pela mesma regra. app/core/views_contas_setores.py:53-60.
-- A ordem da comparação está correta. Superusuário e A decidir ficam sem contagem na lista. A gaveta permite comparação hipotética. app/core/views_contas_setores.py:20,71-114,162-173.
-- No caso de teste JSP06, com 32 direitos e sem `gestao_campo`, resulta SUP, um ganho e nove perdas. A distribuição exata dos direitos dessa conta em produção [nao verificado]. app/core/tests/test_contas_setores_sombra.py:23-38,56-57,113.
-
-**6–8. Pessoas, filtro e regressão**
-
-- JSP e JDP definem SUP e DP, sem distinguir maiúsculas de minúsculas. Outros prefixos ficam em A decidir. app/core/regra_contas_setores.py:3; app/core/views_contas_setores.py:48-50.
-- Ligação encerrada fica fora. Pessoa desligada com ligação ainda viva permanece. Sem ligação aparece Vaga. Duas ligações vivas para a mesma conta são impedidas pela constraint. app/colaboradores/services/estrutura.py:334-337; app/colaboradores/models.py:685-688; app/core/views_contas_setores.py:100-111.
-- Setor é opt-in no leitor e na apresentação. app/core/filtro.py:70-81,175-188,245-249; app/templates/core/_filtro_campos.html:73,100.
-- Telas que usam filtro e campos compartilhados — Tipos de escala, Holerite, Retrato da folha, Gestão da folha e Contas e setores. app/templates/escala/tipos_lista.html:71; app/templates/holerite/_drawer_celula.html:49; app/templates/folha/retrato_folha.html:52; app/templates/folha/gestao.html:22; app/templates/core/config/contas_setores.html:18.
-- Outros leitores do filtro incluem Painel de campo e Resolver. app/core/views_painel_campo.py:94,110; app/chamados/views_resolver.py:56; app/chamados/services/resolver.py:99.
-- Rotas novas específicas, sem colisão identificada. Hub e tela antiga mantêm a guarda por `gerir_usuarios`. app/core/urls.py:45-104; app/core/views_config.py:17,37; app/core/views_usuarios.py:16,93-98.
-
-**9. Testes e fila da obra** [nao verificado]
-
-- ORIGEM é matriz escrita à mão, independente da tela. R4 compara com o juiz real. app/core/tests/test_contas_setores_sombra.py:23-38,136-144.
-- **F1.** Login e 405 permitem descobrir a existência da rota. O 404 da guarda não garante indistinguibilidade do 404 do resolver. Na saas_ui, o gate pode antecipar um 403. app/core/views_contas_setores.py:27-41; app/core/middleware.py:283-288.
-- **F2.** Filtrar enquanto a gaveta está aberta remove `conta` e `ver_como` do endereço, comprometendo a reabertura após recarga. app/core/views_contas_setores.py:145; app/templates/core/config/contas_setores.html:30-59.
-- **F3.** Duas consultas em lote para contas e ligações. Estimativa adicional de duas a quatro por conta comum pelas permissões e pelo perfil. Superusuário tem retorno imediato. R6 substitui o juiz por mock, portanto não comprova o custo real com 40 contas. Tempo e contagem efetiva [nao verificado]. app/core/views_contas_setores.py:129-132; app/colaboradores/mixins.py:145-172,322-335; app/core/tests/test_contas_setores_sombra.py:170-184.
-- **F4.** R1 e R9 podem passar com as escritas apontadas. O instantâneo não cobre sessão, cache, IndexedDB nem registros de ponto e push. O navegador verifica métodos apenas das rotas novas. app/core/tests/test_contas_setores_sombra.py:45-48,55,85-107; app/core/tests/test_smoke_contas_setores.py:62-77.
-
-Certificação independente dos 18 mutantes, suíte, hash Git da cópia e sonda individualizada de produção [nao verificado]. [nao verificado]
-
-## 28/12 12:05 · sessao 9ad296690607 · - · - · origem=Ronald (tmux)
-
-E1–E3 conferidos. Quatro implementações de login com nome e senha, incluindo as duas variantes da API. A ponte WebView emprega token vinculado à conta e deve ser testada separadamente. `app/core/urls.py:23-24`, `app/api/urls.py:60-65`, `app/api/urls_core.py:9`, `app/config/urls.py:24`
-
-O prazo inclusivo do caso de origem termina em 27/03/2027. Em 28/03/2027, somente SUP01 continua aceito na virada. A data inicial e as reservas sobrevivem ao retorno ao Legado. Proposta baseada no aval fornecido e no fuso declarado em `app/config/settings/base.py:94-96`.
-
-A reserva exige proteção no banco que alcance tanto a criação pelo escritor novo quanto os escritores existentes. A verificação antecipada por `username__iexact` é insuficiente para impedir corridas e colisões entre tabelas. `app/core/views_usuarios.py:275,291`, `app/colaboradores/views.py:1409-1416,1549,1586`
-
-As guardas administrativas no aplicativo e celular permanecem exigíveis. A equivalência dos nomes permite autenticar a mesma identidade dentro das portas que atualmente admitem aquela conta. `app/api/login_helpers.py:153-173`, `app/core/middleware.py:240-285`
-
-Nenhum arquivo foi alterado.
-
-_7976 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7980 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
