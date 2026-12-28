@@ -1,7 +1,310 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 00:45** · publicado em **28/12/2026 00:44** (UTC-3)
+> Ultima resposta processada: **28/12/2026 00:49** · publicado em **28/12/2026 00:50** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 00:49 · sessao 4f2041aa9a55 · - · - · origem=Ronald (tmux)
+
+- 68 entradas em `eval/golden.py:5-347`, quatro origens no V2, quatro frases explícitas no laudo x_7, 13 consultas e 20 casos de ação no patch x_a1, além de 50 perguntas prometidas pelo Ronald, registradas em `app/docs/BACKLOG.md:3090`. Textos das 50, dos laudos anteriores e das 30 chamadas medidas [nao verificado]. A amostra precisa ser deduplicada antes de completar aproximadamente 150 casos.
+- Chamada curta em `/api/escolher/`, com as três ferramentas obrigatórias, prazo absoluto de 2,9 s e o modelo configurado hoje. Reutilizar a autenticação de `mensageria/nucleo/views.py:111-119` e credencial de `mensageria/nucleo/ia.py:79-99`.
+- Diário pelo escritor oficial `mensageria/nucleo/diario.py:128-147`, com correlação idempotente por POST, confirmação de escrita e preservação da hora. A PK existente permite propor uma faixa de identificadores separada da sequência, sem migration (`mensageria/nucleo/migrations/0012_conversadochat.py:17`). Implementação e compatibilidade concorrente [nao verificado].
+- Prova futura por `docker exec -i ... python -B`, recebendo código e gabarito pela entrada, chamando a função de escolha diretamente. O `eval/harness.py:13-27,67-83` atual dispara POST de produto e grava, portanto sua execução é inadequada para este exame.
+- Teto proposto da sessão: 220 linhas de produto e 320 de testes para mensageria, 90 de produto e 100 de testes para eval. Duas rodadas com `100*certas >= 95*N`, contabilizando destino após intake. Resultado futuro [nao verificado]. [nao verificado]
+
+Nenhum arquivo criado ou modificado.
+
+## 28/12 00:49 · sessao 315aca489f35 · - · - · origem=Ronald (tmux)
+
+Apuração da entrada e do painel entregue ao agente principal, com referências, transições, testes e mutantes. [nao verificado]
+
+Achado que afeta o desenho da prova: os testes proibidos de alterar em `ponto/` exigem que a ação não chame `_chamar_servico`. A chamada curta deve ter adaptador próprio, compartilhando o transporte HTTP com o chat. `app/ponto/tests/test_aviso_abono_dia_trabalhado.py:44-51`; `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:131-139`; `app/core/views_ia.py:37-47`.
+
+O painel vigente guarda o fio apenas na página, já remove o armazenamento legado e exige aviso de recebimento para confirmar propostas. `app/templates/core/_copiloto.html:130-200`; `app/core/views_ia.py:894-907`.
+
+A main também registra a prova adicional de 50 perguntas reais trazidas por Ronald e a precedência de F5 e Folha etapa 3. `app/docs/BACKLOG.md:3090`; `app/docs/RELATO.md:26372`.
+
+## 28/12 00:48 · sessao 604d4f241db3 · - · - · origem=Ronald (tmux)
+
+**Catálogo e arquivos:** reaproveitar os leitores, validação, projeção, formatação, auditoria e testes do material guardado. Adaptar identidade, data de referência e colunas das recusas. CORTES.md:2896-2902. [nao verificado]
+
+**Achados da main**
+
+- Os leitores plurais de férias usados no código guardado não estão na cópia. Existem os leitores singulares em app/ferias/situacao.py:138,309. A implementação guardada dos plurais está [nao verificado].
+- `celulas_do_periodo` ainda não aceita `campos=`. O carregador oficial de vínculos está em app/escala/alimentacao.py:54,346.
+- PDF e CSV hoje são produzidos pelo Gerador em app/relatorios/views.py:1431,1495,1539-1561. Os auxiliares genéricos guardados não aparecem integralmente no anexo.
+- A permissão e visibilidade permanecem nos leitores de app/colaboradores/mixins.py:238,322.
+- O escritor estrito permanece em app/core/observ.py:94-110.
+
+**Teto proposto:** catálogo 1.650 linhas de produto e 1.900 de teste, arquivos 350 de produto e 800 de teste, incluindo as duas voltas. Estimativa de planejamento [nao verificado]. [nao verificado]
+
+Inventário dos símbolos, censo de arquivos, seis guardas e mutantes literais enviados ao agente principal. A verificação independente da referência guardada não foi possível [nao verificado].
+
+## 28/12 00:48 · sessao 18e60baa279a · TXT-RESCISAO-DOMINIO · leitura · origem=Code
+
+RESUMO: achado | lotes 2 | produto 400 testes 400 | perguntas ao Ronald 0 | proximo: despachar E3a | onde: app/folha/services/rescisao_emissao.py:35-101
+
+Os números do resumo são tetos de inclusões. Estimativa E3a de 190/190 e E3b de 170/185 [nao verificado].
+
+## 1. Mapa da gaveta
+
+A entrada atual já serve às duas telas. Falta ligá-la ao veredito e ao escritor.
+
+| Componente | Situação atual |
+|---|---|
+| Abertura, lista e busca | Escopo de pessoas visíveis, permissão `ver_folha`. `app/folha/views_rescisao.py:26-47` |
+| Posição individual | Empresa e estado do desligamento carregados. `app/folha/views_rescisao.py:49-57` |
+| Lista | 20 pessoas por página, mais sentinela. `app/folha/services/rescisao.py:35-51` |
+| Espelho, faltas, férias, banco | Leitura existente conservada. `app/folha/services/rescisao.py:91-139` |
+| Histórico | Emissões de PDF, com escopo individual. `app/folha/services/rescisao.py:54-70` |
+| Prévia TXT | Acrescentar bloco próprio à posição existente. `app/templates/folha/_rescisao_posicao.html:1-21` |
+
+### O que cada resposta mostra
+
+Nos caminhos abaixo, `V` significa `app/folha/services/rescisao_veredito.py` e `M` significa `app/folha/services/rescisao_txt.py`.
+
+| Estado | Conteúdo da gaveta | Autoridade |
+|---|---|---|
+| Parcial | “Parcial, até dd/mm”, motivo, linhas disponíveis e exclusões | `momento`, `motivos`, `montagem.data_final`, `montagem.linhas`. V:42-53,208-219 |
+| Agendada ou somente data registrada | Estado cadastral, prévia parcial, indisponibilidade dos dias sem decisão quando aplicável | `app/colaboradores/services/desligamento.py:104-121`, M:70-71 |
+| Nenhum dia encerrado | Mensagem explícita | `montagem.recusas`, M:87-89 |
+| Final | Linhas traduzidas e Gerar TXT quando autorizado | `momento`, `pode_gerar`, V:209-219 |
+| Já gerada | Arquivo, data, autor, conteúdo guardado e download | `rescisao_vigente`, `historico`, V:133-146,195-202 |
+| Não gera | Motivos e diagnósticos disponíveis | `motivos`, `montagem.recusas`, V:127-132,176-192,217 |
+| Confirmação | Mensal identificado ou incerteza, confirmação e motivo escrito | `exige_confirmacao`, `mensais`, `transferencia_empresa`, V:173-186 |
+| Corrigir | Cópia anterior, prévia nova, motivo e aviso de retirada do lançamento anterior na Domínio | V:195-219, `app/folha/services/rescisao_emissao.py:79-95` |
+| Outra saída na competência | Data anterior, arquivo guardado e intervalo a acertar | `rescisao_vigente`, `dias_a_acertar`, V:143-145,195-201 |
+| Nada a pagar | “Não há evento a lançar”, sem geração | `sem_evento_a_lancar`, M:123-124 |
+| Competência anterior | Encaminhamento ao mensal ou identificação do mensal vigente | `destino`, `mensais`, V:139-142,192-194 |
+| Reativada | Aviso de rescisão anterior existente, mesmo sem data atual de saída | `historico`, V:127-136 |
+
+A prévia mostra também `he_de_fora`, `dias_sem_decisao`, `avisos` e diagnósticos com data. O informativo da saída sem célula já chega pela leitura existente. `app/folha/services/rescisao_txt.py:101-110`, `app/folha/export.py:1409-1422,1480-1490`.
+
+### Achados que precisam entrar no pedido
+
+1. **Confirmação altera a fotografia.** O veredito sem confirmação ou motivo difere do veredito autorizado. Um formulário que simplesmente acrescentasse esses campos no clique final receberia `previa_mudou`. `app/folha/services/rescisao_veredito.py:72-98,184-185,205-219`, `app/folha/services/rescisao_emissao.py:51-70`.
+
+2. **O download TXT ainda não tem rota.** A rota rescisória existente entrega PDF. A mensal consulta outra entidade. `app/folha/urls.py:13-19,28-29`, `app/folha/views_rescisao.py:105-111`, `app/folha/views.py:665-680`.
+
+3. **O episódio efetivo continua indistinguível em determinados casos.** A unicidade atual é pessoa/competência e há fallback para outra data nessa competência. A correção de data é expressamente testada, mas dois desligamentos efetivos distintos após reativação não têm discriminador. A ocorrência em produção está [nao verificado]. `app/folha/models.py:285-290`, `app/folha/services/rescisao_veredito.py:143-146`, `app/folha/tests/test_rescisao_emissao.py:84-94`.
+
+4. A remissão específica ao corte da rescisão continua faltando ao lado do DINHEIRO item 3. É pendência do fechamento da fatia, pela porta própria da sessão. `.claude/skills/dinheiro-e-exportacao/SKILL.md:46-50`, `app/docs/CORTES.md:2216`.
+
+## 2. Tradução da linha
+
+O menor encaixe é acrescentar `*, pessoa=None` a `traduzir_texto`. Quando fornecida, preencher o nome com `pessoa.nome`, dispensando a consulta de matrícula. Preservar o caminho padrão do PDF. `app/folha/pdf_export.py:63-69,144-153`.
+
+- Prévia nova: `conteudo_do_txt(montagem['linhas'])`, empresa da pessoa e pessoa já carregada. `app/folha/export.py:557-570`, `app/folha/services/rescisao_txt.py:115-127`.
+- Já gerada: linhas do conteúdo guardado pelos `indices_linhas`, empresa usada na participação e pessoa do cadastro. `app/folha/models.py:261-283`.
+- Exibir rubricas, quantidades, datas e diagnósticos do tradutor. Conservar registros 11 posicionais e linhas sem interpretação. `app/folha/pdf_export.py:111-142,159-169`.
+
+## 3. Fotografia e POST
+
+O precedente exato é `signing.dumps`/`signing.loads` do Resolver, com sal próprio e conferência do alvo. `app/chamados/views_resolver.py:124-137`.
+
+Proposta de envelope:
+
+```python
+[ator_id, colaborador_id, opcoes, fotografia_rescisao(veredito)]
+```
+
+Assinar com `salt='folha.rescisao.previa'`, verificar assinatura, ator, pessoa e opções. A rota fornece seu próprio `agora` e delega ao escritor. `app/folha/services/rescisao_veredito.py:72-105`, `app/folha/services/rescisao_emissao.py:35-70`.
+
+Para confirmação ou correção, usar um passo de preparação sem gravação. Recebe motivo e confirmação, apresenta a prévia produzida com essas opções e assina o conjunto. O clique Gerar TXT transmite o envelope daquela prévia. `app/folha/services/rescisao_veredito.py:108-116,184-219`.
+
+| Resposta do escritor | Tratamento |
+|---|---|
+| `previa_mudou` | Renderizar foto/veredito devolvidos na própria gaveta, com “A prévia mudou. Confira novamente antes de gerar.” |
+| `recusa` | Exibir os motivos devolvidos |
+| `emissao` / `copia` | Exibir arquivo guardado e link de download |
+| `PermissionDenied` | Recusar acesso, sem conteúdo da pessoa |
+
+Autoridade dessas respostas: `app/folha/services/rescisao_emissao.py:35-101`. O precedente de comparação transacional está em `app/ponto/services/autorizacao_he_periodo.py:330-357`.
+
+## 4. HE na própria gaveta
+
+O leitor já entrega uma entrada por dia, com minutos e motivo. A autorização posterior ainda sem lavratura também já aparece. `app/folha/services/rescisao_txt.py:22-43`.
+
+A rota Folha deve conferir, antes da decisão:
+
+- Pessoa visível, efetivamente desligada e abrangida pela data inicial da empresa. `app/colaboradores/mixins.py:231-259`, `app/folha/services/rescisao_veredito.py:117-132`.
+- Dia dentro do recorte encerrado, com pendência relida e minutos iguais aos exibidos. `app/folha/services/rescisao_txt.py:50-82,106-107`.
+- Acima do limite pela função existente e competência fora da guarda. `app/ponto/portas/he.py:297-314`, `app/ponto/services/fechamento.py:39-53,2010-2017`.
+- `ver_folha` e `autorizar_he` conferidos separadamente. `tem_acao` com duas ações responde OU. `app/colaboradores/mixins.py:315-340`.
+
+A porta HE aceita os minutos fornecidos e não os mede novamente. A validação pelo leitor relido é indispensável. `app/ponto/portas/he.py:178-229`.
+
+Reaproveitar `veredito_rescisao_travado` no ato HE, com callback de acesso e modo de correção para obter a montagem inclusive quando já existe arquivo. A trava da pessoa é reentrante. `app/folha/services/rescisao_veredito.py:203-219,226-247`, `app/chamados/models.py:3246-3263`.
+
+Após `decidir_he`, concluir a transação e refazer a prévia. A porta já agenda o recálculo. Enquanto não houver lavratura correspondente, a HE continua entre as exclusões, com o motivo existente. `app/ponto/portas/he.py:230-251`, `app/folha/services/rescisao_txt.py:32-41`.
+
+## 5. Marca na lista
+
+A leitura pertence a `rescisao.lista`, aplicada aos IDs efetivamente paginados. `app/folha/services/rescisao.py:35-51`.
+
+| Consulta | Conteúdo |
+|---|---|
+| 1, existente | Página de desligados |
+| 2 | Participações vigentes dessas pessoas, exclusões e `arquivo.gerado_em` |
+| 3 | Decisões HE vigentes, autorizadas, dos pares pessoa/dia pertinentes |
+
+Cruzar em memória por pessoa e dia, verificando autorização posterior à emissão e dia presente nas exclusões guardadas. O template recebe `precisa_correcao`. `app/folha/models.py:261-289`, `app/ponto/models.py:1301-1320,1342-1369`.
+
+Teto proposto: duas consultas quando não há participações pertinentes, três quando há. Histórico conserva uma. O custo efetivo está [nao verificado]. A guarda atual exige exatamente uma por lista e histórico, em 10 e 200 pessoas. `app/folha/tests/test_rescisao.py:841-879`.
+
+## 6. Nome, cascas e download
+
+Alterar somente `gaveta('Rescisão', 'folha:rescisao_drawer')` para `gaveta('Gerar rescisão', ...)`. A função usa o mesmo texto no rótulo e título. `app/folha/views_gestao.py:127-132`.
+
+O clique de navegador correto está em `app/folha/tests/test_smoke_gestao_folha.py:243`. Os cliques em :548-554 são da pílula Rescisão, conservada. A tela antiga mantém seu atalho. `app/templates/folha/index.html:14-16`.
+
+As duas cascas incluem o drawer genérico, que limita a largura e processa HTMX. `app/templates/base.html:416`, `app/templates/base_app.html:154`, `app/templates/core/_drawer_generico.html:4-40`.
+
+Usar formulários com CSRF, `hx-post`, alvo `#rescisao-conteudo`, desabilitação do submit durante a requisição e resultado na própria gaveta. Download por GET normal. O JavaScript mensal existente intercepta exclusivamente seu próprio formulário. `app/templates/folha/gestao.html:78-127`.
+
+A extensão mínima da rota de arquivo rescisório é um caminho TXT explicitamente tipado, com PK da participação, reutilizando `ver_folha` e o filtro por pessoas visíveis da view atual. Conteúdo e nome vêm do registro guardado. `app/folha/views_rescisao.py:105-111`, `app/folha/models.py:261-289`.
+
+Duplo clique e resposta perdida devem repetir o mesmo envelope. A garantia de cópia está no escritor, inclusive após mudança para `ja_gerada`. `app/folha/services/rescisao_emissao.py:51-77`, `app/folha/services/rescisao_veredito.py:147-159`.
+
+---
+
+## 7. Pedido pronto — E3a
+
+PAPEL: construir
+
+OBRA: TXT-RESCISAO-DOMINIO, fatia 1, lote B1f, E3a — prévia, emissão, correção e cópia.
+
+APETITE: até 200 linhas de produto e 200 de teste, somente inclusões. Estimativa 190/190 [nao verificado]. [nao verificado]
+
+BASE: @H@. COPIA: @W@ (HEAD = BASE, limpa).
+
+x_1 contrato aprovado; x_2 emenda da prévia; x_3 decisões da sessão; x_4 entrega E2b; x_5 seção “O que fica para B1f”.
+
+CASO-DE-ORIGEM: desligado elegível fora do mensal vigente → prévia final → Gerar TXT → arquivo guardado → mesma cópia ao repetir → correção motivada integral, com anterior preservado. `app/folha/tests/test_rescisao_emissao.py:54-94`.
+
+ARQUIVOS:
+
+- `app/folha/views_rescisao.py:49-57,105-111`.
+- `app/folha/urls.py:13-19`.
+- `app/folha/pdf_export.py:69-169`.
+- `app/templates/folha/_rescisao_posicao.html:1-101`.
+- `app/templates/folha/_rescisao_previa.html` (novo, proposto).
+- `app/folha/views_gestao.py:127-132`.
+- `app/folha/tests/test_rescisao_gaveta_txt.py` (novo, proposto).
+- `app/folha/tests/test_smoke_gestao_folha.py:243`.
+
+leitores:
+
+- Veredito e fotografia — `app/folha/services/rescisao_veredito.py:56-219`.
+- Montagem única — `app/folha/services/rescisao_txt.py:46-127`.
+- Tradutor e serialização — `app/folha/pdf_export.py:69-169`, `app/folha/export.py:557-584`.
+- Arquivo e participação — `app/folha/models.py:261-289`.
+- Escopo e permissões — `app/colaboradores/mixins.py:231-259,315-340`.
+
+escritores:
+
+- Único escritor do TXT individual — `app/folha/services/rescisao_emissao.py:35-101`.
+- Travas chamadas pelo escritor — `app/folha/services/rescisao_veredito.py:226-247`.
+
+decisoes:
+
+- E3a-1. Abrir prévia pelo veredito, mantendo espelho e PDF existentes. Apresentar os estados, razões, exclusões e competência anterior pelos campos mapeados. `app/folha/views_rescisao.py:53-57`, `app/folha/services/rescisao_veredito.py:120-219`.
+- E3a-2. Traduzir a pessoa pronta, com empresa correspondente. Preservar assinatura compatível e comportamento do PDF atual. `app/folha/pdf_export.py:69-153`.
+- E3a-3. Ler já gerada pelo acervo, incluindo nome, autor, data, linhas, exclusões e substituição. Exibir acervo também após reativação. `app/folha/models.py:261-289`, `app/folha/services/rescisao_veredito.py:127-136`.
+- E3a-4. Preparar confirmação/correção em leitura, mostrando cópia anterior e prévia nova lado a lado, responsivas. Exigir opções reais para assinar a fotografia emitível. Avisar sobre retirada do lançamento anterior na Domínio. `app/folha/services/rescisao_veredito.py:184-219`, `app/folha/services/rescisao_emissao.py:51-95`.
+- E3a-5. Envelope assinado, vinculado a ator, pessoa, opções e foto integral. POST de geração exige edição e delega ao escritor, com relógio da borda. `app/chamados/views_resolver.py:124-137`, `app/folha/services/rescisao_emissao.py:35-70`.
+- E3a-6. Tratar `recusa`, `previa_mudou`, `emissao` e `copia` na própria gaveta. Reassinar a foto devolvida. Se a mudança atingir condição que exige confirmação, colher nova confirmação. `app/folha/services/rescisao_emissao.py:61-101`.
+- E3a-7. Download TXT pela extensão tipada da view de arquivo rescisória, com escopo individual relido. Entregar literal guardado e nome original. Rota PDF preservada. `app/folha/views_rescisao.py:105-111`, `app/folha/models.py:261-289`.
+- E3a-8. Renomear atalho/título no literal único. Manter pílula, História e tela antiga. `app/folha/views_gestao.py:127-132`, `app/folha/tests/test_smoke_gestao_folha.py:243,548-554`.
+- E3a-9. Exibir outra saída e dias a acertar segundo a autoridade existente. Registrar a lacuna de identidade do episódio e exigir sua conferência na certificação da fatia. `app/folha/models.py:285-290`, `app/folha/services/rescisao_veredito.py:143-146,195-206`.
+
+RED:
+
+Os trechos a seguir são âncoras propostas para os mutantes do código novo [nao verificado].
+
+| Resposta pela regra | Defeito a plantar |
+|---|---|
+| Parcial no dia da saída, agendamento e turno vivo: sem gerar; final em folga ou dia sem célula/batida: pode gerar. `app/folha/services/rescisao_veredito.py:42-53,208-219` | `if veredito['pode_gerar']` → `if veredito['montagem']` |
+| Prévia e TXT têm as mesmas linhas; rubrica e pessoa corretas mesmo com código duplicado. `app/folha/pdf_export.py:144-153` | Retirar `pessoa=colaborador` da chamada |
+| Arquivo já gerado continua igual após mudança cadastral ou de lavratura. `app/folha/models.py:261-283` | `arquivo.conteudo` → `conteudo_do_txt(montagem['linhas'])` |
+| Mensal vigente, legado, paga fora, corte inicial e vazio mostram motivos; anterior segue mensal. `app/folha/services/rescisao_veredito.py:127-219` | `veredito['motivos']` → `[]` |
+| Confirmação e motivo são exigidos; prévia preparada gera sem falsa mudança. `app/folha/services/rescisao_emissao.py:51-70` | Assinar foto anterior à preparação |
+| Token adulterado, outra pessoa, ator ou modo são recusados. `app/chamados/views_resolver.py:124-137` | Retirar `pessoa_id != colaborador_id` da validação |
+| Mudança só nas exclusões ou situação retorna prévia nova e zero emissão. `app/folha/tests/test_rescisao_emissao.py:104-111` | Ignorar `status == 'previa_mudou'` e exibir sucesso |
+| Clique repetido entrega mesmo PK e bytes. `app/folha/services/rescisao_emissao.py:72-77` | Substituir o envelope apresentado por uma prévia relida no POST |
+| Conta sem edição não gera; download alheio recusa. `app/folha/views_rescisao.py:105-111`, `app/folha/services/rescisao_emissao.py:43-49` | Remover escopo individual do queryset de download |
+| Abrir ou preparar prévia grava zero. `app/folha/tests/test_rescisao_veredito.py:315-320` | Chamar `emitir_rescisao` na preparação |
+
+GUARDA: provas do escritor, veredito, fotografia, montagem única, PDF do TXT, bytes mensais, escopo individual e Histórico. `app/folha/tests/test_rescisao_emissao.py:46-197`, `app/folha/tests/test_rescisao_previa.py:42-160`, `app/folha/tests/test_lista_do_mensal.py:240-271`.
+
+perguntas de lei: 0
+
+PROIBIDO: motor_calculo_v2, escala/, conta ou alteração em ponto/, competência exportada, mudar linha ou byte do mensal, segunda montagem, conta na tela ou template, segunda porta de emissão, identificar pessoa pelo código Domínio, alterar regra de vigência, várias pessoas, py_compile, criar __pycache__, except que engula erro, afrouxar ou pular teste, relógio solto, import novo dentro de função, rodar suíte ou migrate, commit. [nao verificado]
+
+ENTREGA: decisões com arquivo:linha e RED pela regra, mutantes literais, inclusões separadas, consultas antes/depois, pendências [nao verificado]. Manter E3a e E3b no mesmo pouso. Certificação do escritor e remissão DINHEIRO pela sessão antes de fechar a fatia. `app/docs/CORTES.md:2216`, `app/folha/tests/test_rescisao_emissao.py:104-197`.
+
+---
+
+## 8. Pedido pronto — E3b
+
+PAPEL: construir
+
+OBRA: TXT-RESCISAO-DOMINIO, fatia 1, lote B1f, E3b — decidir HE, marca de correção e navegador.
+
+APETITE: até 200 linhas de produto e 200 de teste, somente inclusões. Estimativa 170/185 [nao verificado]. [nao verificado]
+
+BASE: @H@ (E3a aceito). COPIA: @W@ (HEAD = BASE, limpa).
+
+x_1 contrato; x_2 P-12; x_3 aval GAVETA-E-RESCISAO-2712-0700; x_4 escritor; entrega E3a.
+
+CASO-DE-ORIGEM: HE de 30 minutos excluída → decisão individual na gaveta → lavratura pela porta existente → prévia refeita → correção integral ou primeira emissão. `app/folha/tests/test_rescisao_emissao.py:71-83`.
+
+ARQUIVOS:
+
+- `app/folha/views_rescisao.py:49-57`.
+- `app/folha/urls.py:13-19`.
+- `app/folha/services/rescisao.py:19-51`.
+- `app/templates/folha/_rescisao_previa.html` (E3a).
+- `app/templates/folha/_rescisao_lista.html:7-13`.
+- `app/templates/folha/_rescisao_busca.html:1-4`.
+- `app/folha/tests/test_rescisao_gaveta_he.py` (novo, proposto).
+- `app/folha/tests/test_rescisao.py:841-879`.
+- `app/folha/tests/test_smoke_gestao_folha.py:1186-1197`.
+
+leitores:
+
+- Exclusões por dia — `app/folha/services/rescisao_txt.py:22-43`.
+- Espelho e predicado de limite — `app/folha/porta_export.py:157-220`, `app/ponto/portas/he.py:297-314`.
+- Intervalo/travas — `app/folha/services/rescisao_veredito.py:226-247`.
+- Competência protegida — `app/ponto/services/fechamento.py:39-53,2010-2017`.
+- Decisões vigentes e acervo — `app/ponto/models.py:1301-1369`, `app/folha/models.py:261-289`.
+
+escritores:
+
+- `decidir_he` — `app/ponto/portas/he.py:177-251`.
+- Recálculo acionado pela porta — `app/ponto/services/fechamento.py:2318-2430`.
+- Emissão/correção conservada — `app/folha/services/rescisao_emissao.py:35-101`.
+
+decisoes:
+
+- E3b-1. Exibir dias, minutos, motivo e decisão diária. Controle HE somente para pendência decidível e conta autorizada. Na já gerada, decisões novas aparecem na prévia de correção. `app/folha/services/rescisao_txt.py:22-43`, `app/folha/services/rescisao_veredito.py:195-219`.
+- E3b-2. POST com CSRF, acesso de folha e autorização HE. Sob travas existentes, reler pessoa, empresa, situação, data inicial, recorte, competência protegida e pendência. Exigir igualdade dos minutos e limite estrito. `app/folha/services/rescisao_veredito.py:226-247`, `app/ponto/portas/he.py:178-229,297-314`.
+- E3b-3. Chamar somente `decidir_he`, com ator e motivo. Repetição sem pendência devolve prévia atual sem novo ato. Tratar recusa específica da porta. Refazer prévia depois da transação, mantendo aviso de autorização ainda sem lavratura. `app/ponto/portas/he.py:193-251`, `app/folha/services/rescisao_txt.py:32-41`.
+- E3b-4. Marcar necessidade de correção com leitura de participações e decisões em lote. Cruzar pessoa, dia excluído e autorização posterior à emissão vigente. Não carregar conteúdo dos arquivos na lista. `app/folha/services/rescisao.py:35-51`, `app/folha/models.py:261-289`, `a
+
+[truncado em 20000 de 25984 caracteres]
+
+## 28/12 00:46 · sessao 28a69bfb8323 · - · - · origem=Ronald (tmux)
+
+**HE e marca de correção — achados para E3b.**
+
+- A montagem já fornece os minutos por dia, exclui pontas duplicadas e distingue autorização sem lavratura. A gaveta pode exibir diretamente `montagem.he_de_fora`. `app/folha/services/rescisao_txt.py:22-41,106-107`.
+- Para decidir HE, reutilizar `veredito_rescisao_travado` em modo correção, dentro de `atomic`. Conferir pessoa visível, desligamento efetivo, data de início, recorte encerrado, competência fora da guarda, minutos relidos e limite. O modo correção permite obter a montagem inclusive quando existe arquivo anterior. `app/folha/services/rescisao_veredito.py:194-219,226-247`.
+- A porta `decidir_he` confere autorização, motivo, estado, minutos positivos, trava e idempotência. A igualdade dos minutos com o espelho e o limite são responsabilidades da rota da Folha. `app/ponto/portas/he.py:178-251,297-314`.
+- A reativação utiliza a mesma trava da pessoa, permitindo recusar após releitura caso ela tenha vencido a corrida. `app/colaboradores/services/colaborador.py:72-83,184-202`.
+- A lista deve marcar pessoa com participação vigente, dia excluído no arquivo e autorização vigente posterior à emissão. Carregar participantes e decisões em lote, acrescentando até duas consultas por página. `app/folha/models.py:261-289`, `app/ponto/models.py:1315-1320,1342-1369`, `app/folha/services/rescisao.py:35-51`.
+- Atualizar expressamente a guarda de consultas que hoje exige uma por lista e histórico, provando custo constante com 10 e 200 pessoas e preservando uma consulta no histórico. `app/folha/tests/test_rescisao.py:841-879`.
+
+Apetite sugerido para E3b — até 175 linhas de produto e 190 de teste [nao verificado]. Nenhuma pergunta ao Ronald. As decisões de HE foram respondidas em x_3 e são compatíveis com `app/docs/LEIS.md:60,65,115,117,138,140` e `app/docs/CORTES.md:723`.
 
 ## 28/12 00:45 · sessao 983a41642c50 · - · - · origem=Ronald (tmux)
 
@@ -913,380 +1216,4 @@ Nenhuma regra viva não emendada apresentou conflito comprovado com o aval.
 
 **10. Rito da execução.** Evidenciar RED antes da cura, executar a volta intermediária com os contratos estruturais e conferir o aviso C9, cujo leitor atual consome pares separados pelo teto. A suíte inteira e o opus final pertencem ao eventual pouso, sujeito a novo aval. `CLAUDE.md:22-23,150-154,176-177`, `app/docs/CORTES.md:910`, `app/ponto/services/teto_na_lista.py:68`, `x_1_aval.txt:14`.
 
-## 28/12 00:21 · sessao 0418efc930d9 · TXT-RESCISAO-DOMINIO · construtor · origem=Code
-
-## TXT-RESCISAO-DOMINIO · E2a
-
-**Implementação entregue na cópia, dentro do apetite.** Os itens A1–A7 estão contemplados no diff. A certificação fica pendente pelo rito RED-CERTO [nao verificado].
-
-### Diff e inclusões
-
-| Arquivo | Linhas incluídas |
-|---|---:|
-| `app/folha/models.py:270` | 3 |
-| `app/folha/migrations/0015_rescisao_e_quem_saiu_no_mensal.py:120` | 2 |
-| `app/folha/services/rescisao_veredito.py:60` | 87 |
-| **Produto** | **92/200** |
-| `app/folha/tests/test_rescisao_esquema.py:56` | 17 |
-| `app/folha/tests/test_rescisao_veredito.py:41` | 10 |
-| `app/folha/tests/test_rescisao_previa.py:1` | 165 |
-| **Testes** | **192/200** | [nao verificado]
-
-### Contrato entregue para E2b
-
-- O participante guarda `recibo_previa` e tem unicidade condicional por pessoa, mês e ano. `app/folha/models.py:270-290`.
-- `fotografia_rescisao(veredito)` devolve os valores cadastrais, recorte, linhas ordenadas, exclusões, situação e referências, normalizados para JSON. `app/folha/services/rescisao_veredito.py:60-98`.
-- `recibo_da_previa(foto, *, correcao, confirmado, motivo)` conserva os cinco campos prescritos, incluindo o PK da versão-base ou `None`. `app/folha/services/rescisao_veredito.py:101-105`.
-- A entrada travada aceita `conferir_acesso`, que recebe a pessoa relida e deve lançar exceção em caso de recusa. `app/folha/services/rescisao_veredito.py:223-244`.
-- A opção interna `recibo_repeticao` recompõe a versão-base quando encontra o recibo completo no sucessor vigente. O retorno `sucessor_recomposto` identifica o participante cuja cópia guardada E2b poderá entregar após conferir a fotografia e `pode_gerar`. `app/folha/services/rescisao_veredito.py:146-156,215`.
-
-### RED e mutantes literais
-
-Motivos esperados por inspeção da base. Execução do RED e morte dos mutantes [nao verificado].
-
-| Teste | RED esperado na BASE | Defeito a plantar | [nao verificado]
-|---|---|---|
-| `test_banco_recusa_duas_rescisoes_vigentes` | Admite 05/12 e 10/12 simultaneamente. | `fields=('colaborador', 'mes', 'ano')` → `fields=('colaborador', 'data_demissao')`. `app/folha/models.py:288`. |
-| `test_migration_preserva_acervo_mensal` | Recibo ausente no esquema. | Retirar `('recibo_previa', models.JSONField(default=dict)),`. `app/folha/migrations/0015_rescisao_e_quem_saiu_no_mensal.py:132`. |
-| `test_foto_exclusoes_e_situacao` | Fotografia inexistente. | `return foto` → `return foto['linhas']`. As fotografias com exclusões diferentes ficam iguais. `app/folha/services/rescisao_veredito.py:98`. |
-| `test_foto_preserva_identidade_e_ordem` | Fotografia inexistente. | `linhas=list(montagem['linhas'])` → `linhas=sorted(montagem['linhas'])`. Altera a ordem apresentada. `app/folha/services/rescisao_veredito.py:82`. |
-| `test_recompor_primeira_emissao_respeita_marca` | Recomposição inexistente. | `correcao=recibo['correcao']` → `correcao=True`. A primeira solicitação passa indevidamente pelas condições de correção. `app/folha/services/rescisao_veredito.py:156`. |
-| `test_recompor_versao_vencida` | Recomposição inexistente. | `vigente.pk == sucessor.pk` → `True`. Um recibo vencido volta a identificar sucessor recomposto. `app/folha/services/rescisao_veredito.py:149`. |
-| `test_autorizacao_apos_releitura` | Entrada sem suporte à conferência de acesso. | Retirar o bloco `if conferir_acesso is not None:` com sua chamada. A ordem esperada falha. `app/folha/services/rescisao_veredito.py:242-243`. |
-
-### Guardas
-
-- Contrato dos campos, substituição de data, unicidade física e reaplicação da migration. `app/folha/tests/test_rescisao_esquema.py:56-209`.
-- Fixtures de x_7 adaptadas, incluindo preferência pela mesma data e outra competência. `app/folha/tests/test_rescisao_veredito.py:141-226`.
-- Leitura repetível, ordem de trava e leitor E1 preservados. `app/folha/tests/test_rescisao_veredito.py:297-320`, `app/colaboradores/tests/test_empresa_data_inicio_rescisao.py:169-179`.
-
-A análise sintática por AST dos seis arquivos e a conferência de espaços do diff passaram. Suíte, RED executado, mutantes, aplicação física da migration, acervo intermediário e os dois vermelhos herdados permanecem [nao verificado]. [nao verificado]
-
-**Pendente de certificação pelo Code e pelo opus final**, conforme `app/docs/LEIS.md:149`.
-
-## 28/12 00:20 · sessao bd4af40d637a · - · - · origem=Ronald (tmux)
-
-RESUMO: achado | casos 31 | acerta 0 | erra 0 | so a medida 31 | sem resposta 0 | proximo: completar os insumos de D1 e D2 e conferir D8 e D9 | onde: app/ponto/turnos.py:1890
-
-A prova aritmética foi possível em vários casos. A prova integral da atribuição, da pausa e dos minutos depende dos insumos indicados na última coluna. Os resultados dos candidatos anteriores constam de x_3. O resultado do desenho único em execução está [nao verificado].
-
-## 1. Prova dos 31 casos
-
-As respostas legais e as marcas foram extraídas dos anexos fornecidos. Os minutos precedidos de `≈` foram calculados pelas marcas sem segundos.
-
-| ID | Pessoa | Dia | A lei manda | O desenho dá | Passo | Veredito | O que falta |
-|---|---|---|---|---|---|---|---|
-| 22 | col1069 | 08/12/26 | CADASTRO. Primeiro par em 08/12, retorno em 08 ou 09/12. LEIS.md:118–119 | Se contínuo, jornada de 08/12, pausa de 71 min e ≈643 min líquidos. | D1–D3, D6. turnos.py:1474 | SO A MEDIDA | DP: marcos reais, classe e papéis. |
-| 23 | col1069 | 09/12/26 | CADASTRO. Retorno pertence a 08 ou 09/12. LEIS.md:118–119 | Se contínuo, 01:05–05:58 pertence a 08/12. Se separado, D6 julga o segundo par. | D1–D3, D6. turnos.py:308 | SO A MEDIDA | DP: marcos reais, classe e ata. |
-| 24 | col1102 | 18/12/26 | BATIDA. Confirmar par de seis minutos e a propriedade do retorno. LEIS.md:78,119 | Par de seis minutos potencialmente válido. Vão de 8h15 até 18:56. Jornada noturna possível de ≈659 min, pausa 60. | D1–D3, D5–D6. turnos.py:124,1493 | SO A MEDIDA | DP: validade do par curto, ata, classe e marcos noturnos. |
-| 25 | col1102 | 19/12/26 | CADASTRO. Retorno 01:00–06:55 pertence a 18 ou 19/12. LEIS.md:118–119 | Se contínuo, entrega os 355 min da segunda perna a 18/12. | D1–D3, D6. turnos.py:308,1474 | SO A MEDIDA | DP: marcos reais, classe e ata. |
-| 26 | col1102 | 20/12/26 | CADASTRO. Dia do retorno pendente. Pausa paga 0. LEIS.md:80,119 | Se contínuo, reúne em 20/12. Gozo 59,4 min, indenização 0 se devido 60. Alvo trabalhado 654,7 min. | D3, D6–D9. motor_calculo_v2.py:3206–3230 | SO A MEDIDA | DP: cadastro real. Classe, devido e preservação de HE e descontos zerados. |
-| 27 | col1102 | 22/12/26 | CADASTRO. Retorno pertence a 22 ou 23/12. LEIS.md:118–119 | Se contínuo, jornada de 22/12, pausa ≈61 min, líquido ≈654 min. | D1–D3, D6. turnos.py:1474 | SO A MEDIDA | DP: marcos reais, classe e ata. |
-| 28 | col114 | 04/11/26 | DECIDIDO. Quatro marcas da jornada de 04/11. LEIS.md:82,119 | Se contínuo, um par 12:50–21:11, pausa 60 e líquido 441 min. | D1–D3, D6–D7. turnos.py:1474 | SO A MEDIDA | Classe e reconhecimento das marcas internas como pausa. |
-| 43 | col174 | 24/10/26 | x_4: possível entrada esquecida, chamado pede entrada e folha segura após condição do DP. LEIS.md:652 | Jornada de 24/10 em aberto. Se confirmados os papéis, pausa 59:34, trecho comprovável 85:46, indenização 0. | D2–D4, D6–D7. turnos.py:1669 | SO A MEDIDA | DP: limpeza da lista, entrada real e confirmação dos papéis. |
-| 44 | col174 | 25/10/26 | Trabalhado 0 de pares fechados, pausa indenizada 0. Entrada de 26/10 02:27:46 em aberto. LEIS.md:119,122,131 | Conserva a entrada aberta em 25/10 pelos marcos 21:00–05:00, se confirmada sua propriedade. | D2, D5–D7. turnos.py:308,1504 | SO A MEDIDA | Ata e confirmação de que as marcas vizinhas pertencem às outras jornadas. |
-| 45 | col174 | 26/10/26 | x_4: entrada esquecida possível. A E de 26/10 pertence a 25/10. LEIS.md:119,652 | Se confirmada a entrada esquecida, jornada de 26/10 em aberto, pausa 60:43, trecho comprovável 80:44, indenização 0. | D2–D6. turnos.py:223,1669 | SO A MEDIDA | DP: entrada real, lista limpa e propriedade das marcas. |
-| 46 | col174 | 01/11/26 | x_4: possível entrada esquecida. Cinco marcas anteriores pertencem a 31/10. LEIS.md:119,652 | Se confirmados os papéis, dia 01/11 em aberto, pausa 59:59, trecho comprovável 81:47, indenização 0. | D2–D4, D6–D7. turnos.py:1669 | SO A MEDIDA | DP: entrada real, lista limpa e papéis das duas E anteriores. |
-| 47 | col174 | 14/11/26 | Madrugada seguinte pertence a 14/11. LEIS.md:119 | D3 elimina o veto C1. Pode reunir a cauda 05:30–06:33 no dia 14. | D3, D6. turnos.py:1474 | SO A MEDIDA | Entrada, demais marcas, classe e ata. |
-| 50 | col220 | 10/11/26 | Trabalhado 430:26, pausa indenizada 0. LEIS.md:80,158 | Se aplicável a saída posicional, 486:04 − 55:38 = 430:26 no dia 10. | D3–D4, D6, D8–D9. turnos.py:621 | SO A MEDIDA | Ata, classe, devido e alcance da janela. |
-| 51 | col220 | 12/11/26 | Trabalhado 421:22, pausa indenizada 0. LEIS.md:80,158 | Saída posicional às 06:00:20, se comprovada. Líquido 481:09 − 59:47 = 421:22. | D4, D6, D8–D9. turnos.py:621 | SO A MEDIDA | Papéis, classe, devido e marcos externos. |
-| 52 | col220 | 19/12/26 | Trabalhado 487:56, pausa indenizada 0. LEIS.md:80,158 | Se reconhecida a saída posicional, 569:39 − 81:43 = 487:56 no dia 19. | D3–D4, D6, D8–D9. turnos.py:621 | SO A MEDIDA | Ata, classe, marcos e propriedade das três marcas anteriores. |
-| 56 | col278 | 06/11/26 | DECIDIDO. Quatro marcas no dia 06. Pausa paga 0. LEIS.md:80,82,158 | Se contínuo, pausa 60 e líquido factual ≈426. Pode retirar os 60 min indenizados indevidamente. | D3–D4, D7–D9. motor_calculo_v2.py:3673–3690 | SO A MEDIDA | Classe, devido, janela e preservação dos 410,5 min, HE e descontos zerados. |
-| 71 | col474 | 17/12/26 | Trabalhado 504:56, pausa indenizada 0. Madrugada pertence a 17/12. LEIS.md:80,119 | Se contínuo, 564:58 − 60:02 = 504:56 no dia 17. | D3, D6, D8–D9. turnos.py:1474 | SO A MEDIDA | Classe, ata, devido e janela. |
-| 72 | col474 | 18/12/26 | DECIDIDO. Madrugada pertence a 17/12. Noite pertence a 18/12. LEIS.md:82,119 | Se contínuo, separa as noites pelo vão de 14h34 e reúne cada pausa de 60 min. | D1–D3, D5–D6. turnos.py:1453,1474 | SO A MEDIDA | Classe e confirmação dos papéis internos nas duas noites. |
-| 73 | col474 | 19/12/26 | Ficha: LEI NAO RESPONDE sobre união em folga. x_4: separador por classe resolve condicionalmente. PROMPTS.md:2852 | Em Base ou Plantão, jornada de 19/12, pausa 60 e líquido ≈509 min. Partido separa. | D1–D3, D6. turnos.py:1283 | SO A MEDIDA | Classe, papéis e vínculo da folga. |
-| 74 | col474 | 20/12/26 | Ficha: LEI NAO RESPONDE sobre retorno da folga. Noite de 20/12 pertence a 20/12. LEIS.md:119, PROMPTS.md:2852 | Em classe contínua, madrugada em 19/12 e noite em 20/12, cada pausa de 60 min. | D1–D3, D6. turnos.py:1283,1474 | SO A MEDIDA | Classe, ata e vínculo da jornada anterior. |
-| 75 | col474 | 21/12/26 | DECIDIDO. Madrugada pertence a 20/12, noite a 21/12. LEIS.md:82,119 | Se contínuo, duas jornadas separadas, cada uma com ≈506 min líquidos e pausa de 60. | D1–D3, D5–D6. turnos.py:1474 | SO A MEDIDA | Classe, ata e propriedade das marcas na virada da competência. |
-| 76 | col474 | 22/12/26 | DECIDIDO. Marcas pertencem a 21/12. Nenhuma jornada iniciada em 22/12. LEIS.md:119 | Se contínuo, entrega 01:00–05:00 à jornada de 21/12, com pausa de 60. | D3, D6. turnos.py:308,1474 | SO A MEDIDA | Classe, ata e confirmação da continuidade. |
-| 78 | col502 | 01/10/26 | Trabalhado 435, pausa 86, atraso 5, antecipada 0. LEIS.md:113,158 | Se contínuo, 521 − 86 = 435 min. D8 aplica teto da pontualidade. | D3–D4, D7–D9. motor_calculo_v2.py:1402 | SO A MEDIDA | Classe, marcos e previsto para provar atraso 5 e antecipada 0. |
-| 79 | col502 | 01/12/26 | Trabalhado 599:41, pausa indenizada 0. Conta desde 07:00. LEIS.md:80,82,117 | Com janela diurna aplicável, 660:06 − 60:25 = 599:41. | D3–D4, D7–D9. motor_calculo_v2.py:1931,3673 | SO A MEDIDA | Classe, marco de saída, configuração da janela e apuração da pontualidade. |
-| 80 | col532 | 26/09/26 | Trabalhado 285, pausa 0, atraso 0, antecipada 0. LEIS.md:121,158 | Par 07:00–11:45 mede 285 min se válido. D8 julga as pontas. | D2, D6, D8. motor_calculo_v2.py:1748 | SO A MEDIDA | Papéis, marcos e previsto do dia. |
-| 134 | col820 | 31/08/26 | BATIDA. Jornada identificável em 31/08. Fronteira anterior incerta. LEIS.md:119,121–122 | E de 30/08 22:00 até 01/09 00:01 excede 26 h. Grupo de 31/08 pode formar 420 min líquidos, pausa 60. | D2–D3, D5–D6. turnos.py:390,1453 | SO A MEDIDA | DP: saída de 30/08 e confirmação da entrada de 31/08. Classe e ata. |
-| 135 | col820 | 01/09/26 | DECIDIDO. Trabalhado 419:58, pausa indenizada 0, jornada de 01/09. LEIS.md:80,119 | Com D8 aplicável, 480:13 − 60:15 = 419:58. Separam os grupos vizinhos. | D3, D6, D8–D9. CORTES.md:916, motor_calculo_v2.py:3193 | SO A MEDIDA | Classe abrangida por D8, ata e devido. |
-| 136 | col820 | 06/09/26 | DECIDIDO. Jornada de 06/09, folga trabalhada. LEIS.md:117,119 | Se contínuo, pausa ≈62 e líquido ≈408 min. Folga confirmada dispensa janela. | D1–D3, D6–D8. motor_calculo_v2.py:1778 | SO A MEDIDA | Classe, papéis e confirmação do previsto zero. |
-| 139 | col849 | 13/12/26 | Trabalhado 263, pausa 54, atraso 0, antecipada 157. LEIS.md:113,158 | Se contínuo, 317 − 54 = 263 min. Teto seria 157 com previsto líquido de 420. | D3–D4, D8–D9. motor_calculo_v2.py:1402 | SO A MEDIDA | Classe, marcos, previsto e cálculo da antecipada. |
-| 143 | col911 | 08/09/26 | DECIDIDO. Todas as marcas no dia 08. Pausa paga 12,4 min. LEIS.md:80,119,158 | Com devido 70 e gozo 57:38, D9 entrega 12:22, ou 12,4 min arredondados. | D3–D4, D7–D9. motor_calculo_v2.py:3681–3690 | SO A MEDIDA | Classe, ata, janela e preservação dos 461,2 min trabalhados, HE e descontos zerados. |
-| 159 | col946 | 06/10/26 | CADASTRO. Jornada de 06/10. Faltam marcos reais da pausa. LEIS.md:119 | Se contínuo, grupo 12:57–21:23, pausa ≈71, líquido ≈435 min. | D1–D3, D6–D7. turnos.py:1474 | SO A MEDIDA | DP: marcos reais da pausa, classe e ata. |
-
-Nos casos 73 e 74, o separador da V6 esclarece a pergunta registrada na ficha. A resposta individual depende da classe e dos papéis, conforme x_4, seção 4. Por isso ambos ficam em **SO A MEDIDA**. `app/docs/PROMPTS.md:2852`, `app/docs/LEIS.md:121`.
-
-## 2. Conferência das contas financeiras
-
-| Caso | Diferença que o desenho precisa resolver | Condição a conferir |
-|---|---|---|
-| 26 | Pausa paga 60 → 0. Trabalhado 654,7 preservado. | D9 recebe o gozo real e D8 conserva as pontas pertinentes. motor_calculo_v2.py:3193–3230 |
-| 56 | Pausa paga 60 → 0. Trabalhado 410,5 preservado. | D9 reconhece a pausa deslocada. D8 mantém a janela diurna. motor_calculo_v2.py:3638–3690 |
-| 79 | Pausa paga 60 → 0. Trabalhado 593 → 599,7. Desconto 9,8 → 3,1, conforme o candidato medido. | Entrada efetiva às 07:00 e recálculo da pontualidade. motor_calculo_v2.py:1969,1402 |
-| 143 | Pausa paga 70 → 12,4. Candidato 1 entregou 21,2. Trabalhado de referência 461,2. | D9 utiliza os 57:38 efetivamente gozados. motor_calculo_v2.py:3681–3690 |
-
-A confirmação desses valores para o desenho único está [nao verificado].
-
-## 3. ERRA e PIORA
-
-**Nenhum ERRA ou PIORA integral demonstrado neste lote.** As divergências numéricas dos candidatos estão em x_3. A execução dos nove passos ainda está [nao verificado].
-
-## 4. Passos que ficaram ambíguos
-
-| Passo | Ambiguidade encontrada no lote | Menor esclarecimento necessário |
-|---|---|---|
-| D1 | O separador depende da classe, ausente em numerosos casos. | Definir a classe pelo DNA do vínculo daquele dia. `app/escala/servico_jornada.py:130–166` |
-| D2–D3 | Nos casos 43, 45 e 46, D3 começa pela entrada comprovada, mas ela pode estar faltando. | Explicitar a sequência saída da pausa, retorno e saída final, condicionada à limpeza pelo DP. `app/docs/LEIS.md:652` |
-| D3–D4 | O critério posicional existente exige uma única borda fechada e nenhuma pausa previamente marcada. D3 pretende reconhecer a pausa antes. | Definir a passagem de D3 para D4 de modo compatível com as duas condições. `app/ponto/turnos.py:621–685` |
-| D5–D6 | No caso 45, entre a E de 26/10 e a primeira marca de 27/10 decorrem 24h12min10s. O teto de 26 h admite essa extensão temporal. | Exigir prova positiva de continuidade antes de fechar com a marca da jornada seguinte. `app/ponto/turnos.py:1453`, `app/docs/LEIS.md:119` |
-| D6 | Nos casos 43, 45 e 46, falta a entrada cujo dia D6 utilizaria. | Explicitar a atribuição da jornada incompleta pelos marcos da véspera, aproveitando o tratamento existente da saída órfã. `app/ponto/turnos.py:299–305` |
-| D7 | O adaptador atual exclui turnos sem entrada dos períodos financeiros. | Definir como entregar o trecho comprovável posterior ao retorno junto do estado de entrada faltante. `app/ponto/adaptador_motor.py:60–70` |
-| D8–D9 | O trabalho factual do caso 79 mede 656:53. A resposta legal após a janela diurna é 599:41. | Explicitar qual parcela D9 desconta do trabalhado apurado em turnos diurnos. `app/ponto/motor_calculo_v2.py:1931,3666–3690` |
-| D9 | A pausa efetiva pode cair na cauda. O corte específico da cauda determina tratamento próprio. | Explicitar a precedência dessa exceção sobre a fórmula geral do suprimido. `app/docs/PROMPTS.md:3071` |
-
-**Placar final conferido:** 0 + 0 + 31 + 0 = 31 casos. A certificação integral permanece pendente dos insumos individualizados na tabela. [nao verificado]
-
-## 28/12 00:19 · sessao 97971c603151 · - · - · origem=Ronald (tmux)
-
-RESUMO: achado | zeram fora do motor 3 | zeram com o motor 13 | zeram so com a saida do circulo 3 | ficam 4 | proximo: decidir a saida dos tres e conferir o contrato do fechamento | onde: app/ponto/tests/test_contract_no_batida_date.py:406
-
-**Parecer:** o desenho pode eliminar 19 dos 23 lugares, mediante as condições abaixo. Os quatro restantes exigem solução própria para as causas F, H e E. Mesmo resolvido o círculo, o placar permanece em 19/20 enquanto houver dívida J. `app/docs/CORTES.md:1325-1330`, `app/core/contratos_estruturais.py:225-230`.
-
-## 1. Os 23 lugares
-
-A classificação considera o desenho completo de x_2 como hipótese. ZERA significa que existe um caminho identificado no código para eliminar a pergunta paralela. A prova de funcionamento permanece [nao verificado].
-
-| J | Lugar atual e expressão | Pergunta que faz | Com o desenho |
-|---|---|---|---|
-| J01 | `app/chamados/services/disputa_emissao.py::_orfao_resolvido_cross_meianoite:810` — `_tz.localtime(t.entrada.timestamp).date()` | A entrada pertence à virada que resolve a cobrança? | **FICA.** H precisa identificar a jornada específica do chamado. |
-| J02 | `app/chamados/services/disputa_emissao.py::_orfao_resolvido_cross_meianoite:811` — `_tz.localtime(t.saida.timestamp).date()` | A saída fecha aquela jornada através da meia-noite? | **FICA.** Deve ser resolvido junto com J01, preservando as cobranças legítimas. |
-| J03 | `app/escala/utils.py::montar_grade_prevista_periodo_por_turno:1994` — `locs[_k][0].date()` | Em qual linha da grade colocar a marca que sobrou? | **FICA.** F precisa ler o dia julgado por PK e preservar a saída que fecha o turno. |
-| J04 | `app/ponto/calculador/nucleo.py::minutos_do_oraculo:220` — `tu[0].date()` | Em qual dia agrupar os minutos do turno construído por sequência? | **FICA até resolver o círculo.** Depois, lê o dia entregue pelo juiz ou o ramo é aposentado. |
-| J05 | `app/ponto/janelas.py::competencia_fechada:100` — `_tz.localtime(timestamp).date()` | A competência física da marca está protegida? | **FICA.** A guarda consulta deliberadamente o dia do turno e o dia físico. |
-| J06 | `app/ponto/motor_calculo_v2.py::_periodos_pelo_marco:635` — `localizar(b.timestamp).date()` | Quais dias consultar para reconstruir períodos pela ata? | **ZERA com motor.** D1–D7 entregam períodos e ata já compostos. |
-| J07 | `app/ponto/motor_calculo_v2.py::_periodos_pelo_marco:743` — `localizar(e).date()` | A qual dia pertence o período que será substituído? | **ZERA com motor.** Lê o dia do período julgado. |
-| J08 | `app/ponto/motor_calculo_v2.py::_periodos_pelo_marco:744` — `localizar(k).date()` | A qual dia pertencem os intervalos que serão substituídos? | **ZERA com motor.** Recebe as pausas do mesmo período. |
-| J09 | `app/ponto/motor_calculo_v2.py::MotorBase._dia_do_turno_do_par:1060` — `_ent.date()` | Qual dia governa a janela financeira do par quando falta resposta no mapa? | **ZERA com motor.** Recebe `dia_jornada` da autoridade. |
-| J10 | `app/ponto/motor_calculo_v2.py::MotorBase._previsto_do_dia:1470` — `quando.date()` | Qual previsto líquido deve consultar? | **ZERA com motor.** Consulta o previsto do dia entregue. |
-| J11 | `app/ponto/motor_calculo_v2.py::MotorBase._intervalo_descontado_no_dia:1556` — `quando.date()` | Qual intervalo já está descontado do previsto? | **ZERA com motor.** Consulta a declaração da jornada entregue. |
-| J12 | `app/ponto/motor_calculo_v2.py::MotorBase._julgar_pontualidade:2441` — `e.date()` | Qual DNA e vínculo fornecem os marcos? | **ZERA com motor.** Consulta os marcos da jornada julgada. |
-| J13 | `app/ponto/motor_calculo_v2.py::MotorBase._julgar_pontualidade:2481` — `e.date()` | Em qual data construir o marco de entrada? | **ZERA com motor.** Usa o marco do dia julgado. |
-| J14 | `app/ponto/motor_calculo_v2.py::MotorBase._julgar_pontualidade:2506` — `e.date()` | Qual dia governa a pontualidade da volta da pausa? | **ZERA com motor.** Usa a pausa e os marcos daquela jornada. |
-| J15 | `app/ponto/motor_calculo_v2.py::MotorBase._julgar_pontualidade:2586` — `e.date()` | Deve recuar um dia para construir o marco noturno? | **ZERA com motor.** A posição do marco vem do dia e DNA julgados. |
-| J16 | `app/ponto/motor_calculo_v2.py::MotorBase._julgar_pontualidade:2588` — `e.date()` | Qual data usar no outro ramo da mesma decisão? | **ZERA com motor.** Mesma fonte de J15. |
-| J17 | `app/ponto/motor_calculo_v2.py::MotorBase._julgar_pontualidade:2598` — `localizar(entrada).date()` | Em qual dia construir o marco de saída sem cruzamento previsto? | **ZERA com motor.** Usa o marco associado à jornada. |
-| J18 | `app/ponto/motor_calculo_v2.py::MotorBase.calcular_mes:2798` — `entrada_local.date()` | Qual dia atribuir ao par que não consta no mapa? | **ZERA com motor.** Todo período apurável recebe seu dia da autoridade. |
-| J19 | `app/ponto/motor_calculo_v2.py::MotorBase.calcular_mes:2826` — `data_jornada = _prev_dj` | O vão de até seis horas permite herdar o dia anterior? | **FICA até resolver o círculo.** A propriedade da jornada passa a ser decidida inteiramente pelo juiz. |
-| J20 | `app/ponto/propositor.py::dia_posicional_completo:364` — `_tzp.localdate(b.timestamp)` | Quais marcas entram na prova posicional de completude? | **FICA até resolver o círculo.** Precisa selecionar as marcas pelo dia julgado e preservar a prova de completude. |
-| J21 | `app/ponto/services/fechamento.py::apurar_por_fatia:255` — `_data_local(b.timestamp)` | Quais marcas entram na fatia de determinado vínculo? | **ZERA condicionalmente.** Recebe jornadas julgadas e depois recorta por vínculo e dia. |
-| J22 | `app/ponto/services/fechamento.py::recalcular_fechamento_mes:1048` — `timezone.localtime(b.timestamp).date()` | Em quais dias existe presença sem cobertura das fatias? | **ZERA condicionalmente.** Lê presença pelo dia julgado das marcas. |
-| J23 | `app/ponto/services/fechamento.py::recalcular_fechamento_mes:1094` — `timezone.localtime(_p_orf.entrada).date()` | Em qual dia publicar os minutos do período órfão? | **ZERA condicionalmente.** Lê o dia associado à identidade daquele período. |
-
-Conferência da contagem: o registro expande os cinco ordinais de `e.date()` separadamente, produzindo os 23 lugares. `app/ponto/tests/test_contract_no_batida_date.py:173-339,387-406`.
-
-## 2. Os 14 lugares do motor
-
-### A entrada única que os antecede
-
-A autoridade reúne as marcas apuráveis, ata, DNA, vínculos, jornadas vizinhas e instante de referência. Entrega dia, identidade do par, pausas efetivas e estado aberto ou fechado. Espelho, fechamento, histórico e C9 precisam consumir essa mesma geometria. `app/ponto/turnos.py:3154-3249,3309-3395`, `app/docs/CORTES.md:1005-1006`.
-
-Hoje o adaptador entrega `(entrada, saída)` e perde o dia. O motor monta outro mapa posteriormente. `app/ponto/adaptador_motor.py:80-81`, `app/ponto/motor_calculo_v2.py:2734-2743`.
-
-| Grupo | Quantidade | Condição que permite zerar |
-|---|---:|---|
-| B — J06, J07, J08, J18 | 4 | Ata e marcas compostas antes do motor, com dia por identidade do par e sem fallback civil. `motor_calculo_v2.py:635,743-744,993-1004,2798` |
-| A — J09, J12–J17 | 7 | Janela e pontualidade recebem o dia julgado, com DNA e marcos daquele vínculo. `motor_calculo_v2.py:1060,2441-2598` |
-| A — J10, J11 | 2 | Previsto, pausa devida e intervalo descontado recebem o mesmo dia, inclusive nas chamadas auxiliares. `motor_calculo_v2.py:1470,1556,2127,3214,3289,3681,3719` |
-| Herança — J19 | 1 | O juiz distingue continuidade de jornada nova pela classe, ata e vínculo. A competência recorta depois dessa decisão. `motor_calculo_v2.py:2800-2851`, `app/docs/LEIS.md:119,155` |
-
-**Os 13 primeiros zeram pela troca de origem e propagação do dia.** J19 também perde sua necessidade técnica, mas exige a decisão própria do item seguinte. `app/docs/CORTES.md:1321-1322,1330`.
-
-Condições adicionais para proteger a conta:
-
-- J06–J08 precisam preservar todas as pausas comprovadas, seus segundos e a propriedade das marcas. `app/ponto/motor_calculo_v2.py:689-778`.
-- J09–J17 precisam distinguir trabalhado factual, base de HE e pontualidade. A propagação do dia, sozinha, não resolve a valoração da entrada e da pausa. `app/ponto/motor_calculo_v2.py:1931-1969,3196-3232,3663-3692`.
-- J18 precisa reconhecer também entradas cujo tipo gravado não corresponde ao papel julgado. `app/ponto/motor_calculo_v2.py:993-1004`, `app/docs/LEIS.md:121`.
-- J19 precisa conservar as caudas legítimas, separar vínculos e impedir pagamento duplicado na virada. `app/docs/LEIS.md:119,155`, `app/ponto/motor_calculo_v2.py:2800-2851`.
-
-O portão do V4 permanece obrigatório. Os contraexemplos de borda da competência e turno vivo entram antes dos 14 lugares. A autorização para alterações financeiras exige decisão específica. `app/docs/CORTES.md:1000,1006,1317,1329-1331`, `CLAUDE.md:123`.
-
-## 3. Saídas propostas para o círculo
-
-### J19 — Herança
-
-**Opção A — Recomendada.** Devolver J19 à fatia da DIA que troca a origem dos períodos, por aval próprio, após a entrada única estar provada. Já houve autorização nesse sentido, posteriormente substituída. `app/docs/CORTES.md:1078,1330`.
-
-- Arquivos mínimos: `app/ponto/motor_calculo_v2.py:2764-2842` e `app/ponto/tests/test_ramo2_heranca_vao.py:424-464`.
-- Estimativa de 25–50 linhas de motor e 15–30 de testes, uma volta conjunta com a troca de origem. [nao verificado] [nao verificado]
-- Se os dois julgamentos da virada deixarem de existir, mais 15–35 linhas de `app/ponto/services/fechamento.py:355-417`, compartilhadas com J21. [nao verificado]
-
-**Opção B.** Manter a VAO como dona e permitir expressamente sua fatia antes do 20/20, depois da convergência do juiz. A autorização também precisa rever a condição anterior de limpeza com valor igual. `app/docs/BACKLOG.md:2441`, `app/docs/CORTES.md:1330`.
-
-- Mesmo custo de código, uma volta própria e uma integração adicional. Estimativa [nao verificado].
-- Maior risco de convivência temporária entre a herança e a nova origem. `app/ponto/motor_calculo_v2.py:2800-2826`.
-
-**Para o colaborador:** a cauda legítima continua no dia de início. A jornada independente pertence ao próprio dia, inclusive com efeito sobre feriado e DSR. Na troca de vínculo, o RED precisa exigir 240 minutos em D e 300 em D+1. O teste existente ainda espera ambos em D. `app/docs/LEIS.md:119,155`, `app/ponto/tests/test_ramo2_heranca_vao.py:437-464`.
-
-**Risco e perda:** retirar cedo pode perder trabalho legítimo ou duplicar apuração. Deixar como está conserva a atribuição por distância. Dos 42 pares informados no parecer, a herança acertou 11, errou quatro e deixou 27 dependentes de outras informações. `x_5_parecer_de_2412.md:29`, `app/ponto/motor_calculo_v2.py:2800-2826`.
-
-### J04 — Oráculo
-
-O próprio calculador possui um ramo que recebe `pares` com dia declarado. O comando ainda usa o ramo que monta turnos por sequência e os agrupa pela primeira marca. `app/ponto/calculador/nucleo.py:101-122,196-220`, `app/ponto/management/commands/e6_oraculo.py:156-163`.
-
-**Opção A — Recomendada.** Antecipar, por aval próprio, a liquidação da APOSENTA-ORACULO. Preservar os serviços necessários à classificação de divergências e substituir o critério independente pelos casos certificados pela regra, conforme o corte já existente. `app/docs/PROMPTS.md:3766`, `app/docs/BACKLOG.md:2969`.
-
-- Núcleo, comando e oito arquivos importadores identificados, incluindo `app/ponto/management/commands/e6_oraculo.py:195-213`, `app/ponto/services/teto_na_lista.py:86` e `app/folha/portas_retencao.py:376-378`.
-- Aproximadamente 100 linhas do ramo de sequência sujeitas à remoção. Demais linhas e total de arquivos da liquidação [nao verificado]. Proposta de duas fatias, uma volta cada. [nao verificado]
-
-**Opção B.** Fazer uma ponte temporária. Alimentar os consumidores restantes com os pares e dias julgados. Retirar o ramo de sequência e seus testes agora, deixando a liquidação restante para a obra dona. `app/ponto/calculador/nucleo.py:120,132-236`.
-
-- Dois arquivos centrais, testes e aproximadamente 20–50 linhas de alimentação, além da remoção do ramo antigo. Uma volta sugerida. Estimativa [nao verificado]. [nao verificado]
-
-**Para o colaborador:** podem mudar a classificação das divergências e as filas que dependem dela. O impacto financeiro direto dessa retirada está [nao verificado]. `app/ponto/management/commands/e6_oraculo.py:195-213`.
-
-**Risco e perda:** retirar o agrupador sem preservar seus consumidores pode alterar indevidamente listas de cadastro, retenções e diagnósticos. A aposentadoria também elimina uma comparação independente por sequência. A prova substituta precisa ter gabarito externo ao juiz. Mantendo o código antigo, J04 permanece pela L-111, inclusive se perder os chamadores. `app/docs/PROMPTS.md:3766`, `app/docs/LEIS.md:139`.
-
-### J20 — Propositor
-
-A completude posicional seleciona marcas pelo calendário, examina os marcos do vínculo e pode vetar uma cobrança apesar de o turno materializado continuar aberto. `app/ponto/propositor.py:277-368`, `app/chamados/reconciliador.py:84-117`.
-
-**Opção A — Recomendada como primeiro passo.** Antecipar a fatia correspondente da bateria v3 mediante aval próprio. Selecionar as marcas apuráveis pelo dia julgado por PK, usando a mesma carga e preservando a prova posicional conservadora até completar a bateria. `app/ponto/turnos.py:3371-3387,3406-3409`.
-
-- Arquivos centrais: `app/ponto/propositor.py`, `app/ponto/turnos.py` e `app/chamados/reconciliador.py`.
-- Estimativa de 35–90 linhas e uma volta. Alcance das demais portas [nao verificado].
-- Uma carga compartilhada é condição relevante. A tentativa anterior consumiu três voltas e foi bloqueada também pelo custo de consultas. `app/docs/RELATO.md:3869,3881,3899,3904`.
-
-**Opção B.** Retirar definitivamente o veto e fazer o reconciliador consultar o fechamento da jornada específica pelo juiz, após certificar os casos que dependem exclusivamente do propositor. `app/ponto/propositor.py:341-368`, `app/chamados/reconciliador.py:84-117`.
-
-- Dois arquivos centrais mais `turnos.py`, se precisar ampliar a entrega da autoridade.
-- Retirada potencial de aproximadamente 90 linhas e acréscimo de 15–40. Duas voltas propostas, prova e substituição. Estimativa [nao verificado].
-
-**Para o colaborador:** conforme o dado fornecido, o propositor segura 648 dos 3.847 turnos abertos. Em 401 deles é a única proteção. Dos 532 turnos com saída que escapam dessa proteção, o juiz resolve 499. A correção pela lei dos 401 exclusivos e dos 33 restantes está [nao verificado]. `x_5_parecer_de_2412.md:49`.
-
-**Risco e perda:** a retirada prematura pode reabrir cobranças indevidas. Conservar a seleção civil pode continuar ocultando furos reais. O RED deve proteger tanto a jornada efetivamente completa quanto a incompleta. `app/chamados/tests/test_turno_aberto_veto_posicional.py:50-61`.
-
-## 4. Causas F, H e B
-
-As três seguem fechadas para construir. `app/docs/CORTES.md:1582`.
-
-| Causa | O que o lugar precisa |
-|---|---|
-| F — J03 | Consumir corretamente a saída que fecha a jornada antes de destinar a sobra pelo dia julgado. Preservar a sobra genuinamente órfã. `app/escala/utils.py:1994-2012`, `app/escala/tests/test_sobra_na_borda_nao_vira_intervalo.py:233-246` |
-| H — J01/J02 | Ligações estáveis entre chamado e jornada, inclusive após correção do instante da entrada. Uma jornada vizinha fechada não basta para resolver o chamado. Conferir também a guarda de `app/escala/servico_jornada.py:245-260`. `app/chamados/services/disputa_emissao.py:802-814,872-882`, `app/docs/RELATO.md:369` |
-| B — J06/J07/J08/J18 | Um mapa completo de períodos julgados, inclusive quando o papel da marca difere do tipo gravado. Preservar o caso dos 240 minutos e o feriado do dia da jornada, além dos 15 pares de outro dia exigidos como RED. `app/ponto/motor_calculo_v2.py:993-1004`, `app/ponto/tests/test_noturno_v4_janela_dia_do_turno.py:214-219`, `app/docs/CORTES.md:1078,1322` |
-
-## 5. A guarda e os três lugares do fechamento
-
-**J05 FICA.** O dia físico serve à proteção da competência da marca. A guarda também precisa proteger a competência da jornada. A primeira entrada confirmada ainda exige separar a data declarada do formulário do dia julgado. Só depois da prova própria da causa E poderá reclassificar-se a projeção física como P. `app/ponto/janelas.py:87-112`, `app/chamados/services/materializacao.py:636-653,1874-1886`, `app/docs/CORTES.md:1325`.
-
-**J21 ZERA** se a fatia receber jornadas completas, identificadas pelo vínculo e dia, antes de recortar. As duas bordas continuam necessárias para carregar marcas candidatas. `app/ponto/services/fechamento.py:255,369-420`.
-
-**J22 ZERA** se a descoberta de presença fora das fatias usar o dia julgado e distinguir uma cauda pertencente à jornada anterior de uma presença realmente sem vínculo. `app/ponto/services/fechamento.py:1045-1052`.
-
-**J23 ZERA** se cada período órfão carregar seu dia na origem. Existe mapa de dia por identidade do período publicado pelo motor, mas sua utilização depende da cura da origem. `app/ponto/services/fechamento.py:1093-1097`, `app/ponto/motor_calculo_v2.py:321,3146`.
-
-Os três podem baixar pelo contrato externo se receberem diretamente a resposta única da autoridade. Caso J23 continue dependendo do mapa atual do motor, sua baixa terá de esperar a cura desse mapa. `app/ponto/turnos.py:3119-3127`, `app/ponto/motor_calculo_v2.py:2798-2826`.
-
-## 6. A conta e o placar
-
-| Destino pelo desenho | Lugares | Total |
-|---|---|---:|
-| Fora do motor, condicionado ao fechamento | J21–J23 | 3 |
-| Motor, incluindo a futura solução de B | J06–J18 | 13 |
-| Decisão sobre o círculo | J04, J19, J20 | 3 |
-| Ficam com o desenho contratado | J01–J03, J05 | 4 |
-| **Total** | | **23** |
-
-Base da classificação: `app/ponto/tests/test_contract_no_batida_date.py:173-339`, `app/docs/CORTES.md:1321-1330,1582`.
-
-| Cenário | J restantes | Placar resultante |
-|---|---:|---:|
-| Estado atual | 23 | 19/20 |
-| Desenho externo completo | 20 | 19/20 |
-| Externo + motor, mantendo B fechada | 11 | 19/20 |
-| Externo + motor, incluindo B | 7 | 19/20 |
-| Externo + motor + saída dos três do círculo | 4 | 19/20 |
-| Também resolvidas F, H e E, com todas as provas | 0 | 20/20 condicionado |
-
-Projeções condicionais à execução e ao portão estrutural, `app/core/contratos_estruturais.py:225-230,1061-1063`, `app/core/tests/test_selo_contratos_estruturais.py:81-98`.
-
-Se o fechamento de J23 depender da futura troca do mapa do motor, a distribuição por etapa passa a ser dois externos e 14 dependentes do motor, conservando três do círculo e quatro restantes. `app/ponto/services/fechamento.py:1094`, `app/ponto/motor_calculo_v2.py:2798-2826`.
-
-**Conclusão:** resolver o círculo é necessário, mas insuficiente para chegar ao 20/20. A decisão precisa considerar também os quatro lugares restantes e a condição de entrada única do fechamento. Nenhuma baixa está provada como pronta para pouso. `app/docs/CORTES.md:1006,1330,1582`, `app/ponto/tests/test_contract_no_batida_date.py:615-618`.
-
-## 28/12 00:19 · sessao 951b20255bd8 · - · - · origem=Ronald (tmux)
-
-RESUMO: achado | casos 31 | acerta 0 | erra 0 | so a medida 30 | sem resposta 1 | proximo: completar as atas, classes e marcos faltantes | onde: app/ponto/turnos.py:1177
-
-A prova distingue a conta factual demonstrável do resultado que o desenho efetivamente entregaria após aplicar classe, ata, cadastro e janela financeira. Os dados faltantes estão identificados em cada caso. `app/ponto/motor_calculo_v2.py:1748,2129`
-
-As referências a `x_3_casos.md` e `x_4_a_lei_respondida_de_novo.md` correspondem às linhas dos anexos fornecidos.
-
-## 1. Prova dos 31 casos
-
-| ID | Pessoa | Dia | A lei manda | O desenho dá | Passo | Veredito | O que falta |
-|---:|---|---|---|---|---|---|---|
-| 48 | col202 | 26/11 | Trabalhado 529, pausa 12, atraso 0, antecipada 0. `x_3_casos.md:4` | 07:00–16:01, menos 12 = 529 min factuais | D3/D7/D9, `turnos.py:527` | SO A MEDIDA | Classe, papéis e pontualidade [nao verificado] |
-| 54 | col263 | 24/08 | Um grupo do dia 24, pausa paga 0. `x_3_casos.md:6-7` | 08:50–19:00, gozo 59,8 min, indenização zero se devido 60 | D3/D9, `motor_calculo_v2.py:3682` | SO A MEDIDA | Classe, devido e janela para conferir os 432,6 min [nao verificado] |
-| 55 | col263 | 02/12 | Trabalhado 605, pausa 7, atraso 0, antecipada 0. `x_3_casos.md:9` | 08:50–19:02, menos 7 = 605 min factuais | D3/D7/D9, `turnos.py:527` | SO A MEDIDA | Classe, papéis e pontualidade [nao verificado] |
-| 63 | col438 | 09/09 | Pausa paga 0, união em folga sem resposta. `x_3_casos.md:11-12` | Base ou Plantão admite reunião, Partido separa, gozo informado 58,5 min | D1/D3/D9, `PROMPTS.md:2852` | SEM RESPOSTA | Classe, ata e decisão integral da geometria [nao verificado] |
-| 81 | col587 | 23/08 | CADASTRO, grupos 08:57–13:05 e 13:58–17:18. `x_3_casos.md:14` | Pode reunir com pausa de 53 min no dia 23 | D1/D3, `turnos.py:1474` | SO A MEDIDA | DP deve confirmar marcos reais e classe [nao verificado] |
-| 82 | col587 | 06/09 | CADASTRO, grupos 08:59–13:01 e 13:57–17:20. `x_3_casos.md:16` | Pode reunir com pausa de 56 min no dia 06 | D1/D3, `turnos.py:1474` | SO A MEDIDA | DP deve confirmar marcos reais e classe [nao verificado] |
-| 83 | col587 | 20/09 | CADASTRO, grupos 09:08–13:00 e 13:59–17:21. `x_3_casos.md:18` | Pode reunir com pausa de 59 min no dia 20 | D1/D3, `turnos.py:1474` | SO A MEDIDA | DP deve confirmar marcos reais e classe [nao verificado] |
-| 84 | col587 | 04/10 | BATIDA, saída às 14:59 ou 19:00. `x_3_casos.md:20` | Pausa possível de 57 min, fechamento ainda indeterminado | D2–D4, `turnos.py:665-685` | SO A MEDIDA | DP deve confirmar saída e papel da quinta marca [nao verificado] |
-| 85 | col587 | 18/10 | CADASTRO, grupos 09:01–12:59 e 13:59–17:17. `x_3_casos.md:22` | Pode reunir com pausa de 60 min no dia 18 | D1/D3, `turnos.py:1474` | SO A MEDIDA | DP deve confirmar marcos reais e classe [nao verificado] |
-| 86 | col587 | 01/11 | CADASTRO, grupos 08:56–13:01 e 14:01–17:23. `x_3_casos.md:24` | Pode reunir com pausa de 60 min no dia 01 | D1/D3, `turnos.py:1474` | SO A MEDIDA | DP deve confirmar marcos reais e classe [nao verificado] |
-| 87 | col587 | 15/11 | CADASTRO, grupos 08:57–13:02 e 13:58–17:20. `x_3_casos.md:26` | Pode reunir com pausa de 56 min no dia 15 | D1/D3, `turnos.py:1474` | SO A MEDIDA | DP deve confirmar marcos reais e classe [nao verificado] |
-| 88 | col587 | 29/11 | CADASTRO, grupos 08:59–13:01 e 13:59–17:22. `x_3_casos.md:28` | Pode reunir com pausa de 58 min no dia 29 | D1/D3, `turnos.py:1474` | SO A MEDIDA | DP deve confirmar marcos reais e classe [nao verificado] |
-| 89 | col587 | 13/12 | CADASTRO, grupos 08:58–13:00 e 13:58–17:20. `x_3_casos.md:30` | Pode reunir com pausa de 58 min no dia 13 | D1/D3, `turnos.py:1474` | SO A MEDIDA | DP deve confirmar marcos reais e classe [nao verificado] |
-| 90 | col587 | 20/12 | CADASTRO, grupos 08:59–12:59 e 14:29–17:25. `x_3_casos.md:32` | Vão anterior de 11h01, possível jornada diurna com pausa de 90 min | D1–D3/D6, `PROMPTS.md:2852` | SO A MEDIDA | DP deve confirmar marcos, classe e papel de 21:58 [nao verificado] |
-| 122 | col707 | 03/10 | 10:00, 12:02, 13:03, 22:07 no dia 03, folga trabalhada. `x_3_casos.md:34` | Bordas 10:00–22:07, pausa de 61 min se confirmadas as marcas internas | D2/D3/D6, `LEIS.md:119` | SO A MEDIDA | Marcas internas, classe e papel de 09:56 do dia 04 [nao verificado] |
-| 140 | col872 | 14/09 | 09:58, 13:08, 14:09, 18:31 no dia 14. `x_3_casos.md:36` | Bordas 09:58–18:31, pausa de 61 min se comprovada | D2/D7, `turnos.py:781` | SO A MEDIDA | As duas marcas internas não constam do campo marcas, falta ata e classe [nao verificado] |
-| 144 | col915 | 12/10 | 13:03, 15:01, 15:57, 21:23 no dia 12. `x_3_casos.md:38` | Bordas 13:03–21:23, pausa de 56 min se comprovada | D2/D7, `turnos.py:781` | SO A MEDIDA | Marcas internas, ata e classe [nao verificado] |
-| 145 | col915 | 15/10 | CADASTRO, 08:04, 12:15, 13:10, 16:23 no dia 15. `x_3_casos.md:40` | Bordas 08:04–16:23, pausa possível de 55 min | D1/D2/D7, `LEIS.md:118` | SO A MEDIDA | DP deve confirmar horário real diurno e marcas internas [nao verificado] |
-| 146 | col922 | 18/12 | BATIDA, manhã anterior incerta, madrugada de 19 pertence ao dia 18. `x_3_casos.md:42-43` | Pode reunir 23:51–09:23 com pausa de 60 min, manhã anterior continua incerta | D2/D3/D6, `turnos.py:255` | SO A MEDIDA | DP deve confirmar papéis de 23:52 e 06:02, saídas e classe [nao verificado] |
-| 147 | col922 | 19/12 | Nenhuma jornada nova, cauda pertence ao dia 18. `x_3_casos.md:45` | D6 mantém a cauda no dia 18 se D3 confirmar a jornada inteira | D3/D6, `LEIS.md:119` | SO A MEDIDA | Classe, ata e propriedade da cauda [nao verificado] |
-| 148 | col922 | 20/12 | Uma jornada do dia 20, trabalhado 525:12, indenização 0. `x_3_casos.md:47-48` | 584:44 menos 59:32 = 525:12 factuais, zero se devido 60 min | D3/D6–D9, `LEIS.md:80,119` | SO A MEDIDA | Classe elegível de D8, marcos e devido cadastral [nao verificado] |
-| 149 | col923 | 24/12 | 19:34, 01:01, 02:00, 05:06 no dia 24. `x_3_casos.md:50` | Jornada possível do dia 24, pausa de 59 min se comprovada | D2/D6/D7, `LEIS.md:119` | SO A MEDIDA | Marcas internas, classe e vínculo da virada [nao verificado] |
-| 150 | col924 | 03/09 | CADASTRO, 13:01, 15:56, 16:57, 21:24 no dia 03. `x_3_casos.md:52` | Bordas 13:01–21:24, pausa possível de 61 min | D1/D2/D7, `LEIS.md:118` | SO A MEDIDA | DP deve confirmar célula, marcos e marcas internas [nao verificado] |
-| 151 | col924 | 14/09 | CADASTRO, separação entre 13 e 14 dependente dos marcos. `x_3_casos.md:54` | Reunião integral 17:07–21:23 do dia seguinte teria 28h16 e é vedada por D5 | D2/D3/D5/D6, `turnos.py:390` | SO A MEDIDA | DP deve confirmar células dos dois dias e papéis da virada [nao verificado] |
-| 152 | col924 | 15/09 | CADASTRO, 13:14, 16:09, 17:08, 21:19 no dia 15. `x_3_casos.md:56` | Vão anterior de 15h51, possível jornada do dia 15 com pausa de 59 min | D1/D3/D6, `PROMPTS.md:2852` | SO A MEDIDA | DP deve confirmar célula, marcos e marcas internas [nao verificado] |
-| 153 | col924 | 08/10 | Trabalhado 559, pausa 60, atraso 0, antecipada 0. `x_3_casos.md:58` | 12:01–22:20, menos 60 = 559 min factuais | D3/D8/D9, `motor_calculo_v2.py:1402` | SO A MEDIDA | Classe, marcos e previsto para demonstrar desconto zero [nao verificado] |
-| 170 | col990 | 25/10 | Separar jornadas de 24/10 e 25/10 pelo vão de 10h. `x_4_a_lei_respondida_de_novo.md:21` | D3 separa pelo vão, ressalvada pausa declarada pela ata | D1/D3/D6, `PROMPTS.md:2852` | SO A MEDIDA | Ata e papéis individuais [nao verificado] |
-| 171 | col990 | 08/11 | Separar jornadas de 07/11 e 08/11 pelo vão de aproximadamente 10h. `x_4_a_lei_respondida_de_novo.md:22` | D3 separa pelo vão, ressalvada pausa declarada pela ata | D1/D3/D6, `PROMPTS.md:2852` | SO A MEDIDA | Ata e papéis individuais [nao verificado] |
-| 172 | col990 | 22/11 | Separar jornadas de 21/11 e 22/11 pelo vão de aproximadamente 9h59. `x_4_a_lei_respondida_de_novo.md:23` | D3 separa pelo vão, ressalvada pausa declarada pela ata | D1/D3/D6, `PROMPTS.md:2852` | SO A MEDIDA | Ata e papéis individuais [nao verificado] |
-| 173 | col990 | 11/12 | Separar 10 e 11/12, pausa paga 0. `x_4_a_lei_respondida_de_novo.md:24`, `x_3_casos.md:66` | Vão de 10h, reunião integral vedada por 26h40, pausa de 60,4 min | D3/D5/D9, `turnos.py:390` | SO A MEDIDA | Devido, ata e conta dos 439,5 min [nao verificado] |
-| 174 | col990 | 20/12 | Separar jornadas de 19/12 e 20/12 pelo vão de aproximadamente 9h59. `x_4_a_lei_respondida_de_novo.md:25` | D3 separa pelo vão, ressalvada pausa declarada pela ata | D1/D3/D6, `PROMPTS.md:2852` | SO A MEDIDA | Ata e papéis individuais [nao verificado] |
-
-## 2. ERRA e PIORA
-
-**Nenhum ERRA demonstrado.** Nenhuma PIORA demonstrada. Os resultados dos candidatos antigos fornecidos em x_3 são insuficientes para estabelecer uma regressão do desenho único [nao verificado].
-
-Três pontos financeiros merecem prova específica.
-
-- **54:** a pausa de 59,8 min produziria indenização zero para devido de 60. Os 432,6 min trabalhados dependem da janela financeira. `app/ponto/motor_calculo_v2.py:1931,3682`
-- **63:** os candidatos mostram HE passando de 0 para 180,4 min e pontualidade de 119,9 para 59,6 min. Se confirmada folga com previsto zero, o teto da pontualidade deve zerá-la. `x_3_casos.md:11`, `app/ponto/motor_calculo_v2.py:1205`
-- **173:** a reunião integral de 26h40 fica proibida, mas a preservação de 439,5 min trabalhados e a indenização zero ainda dependem da conta de D9. `app/ponto/turnos.py:390`, `x_3_casos.md:66`
-
-## 3. Passos do desenho que ficaram ambíguos
-
-| Passo | Ambiguidade neste lote | Condição do código |
-|---|---|---|
-| D1/D3 | A mesma sequência de quatro marcas admite reunião em Base e Plantão e divisão em Partido. | Separadores de 3h, 8h e 0h em `app/ponto/motor_calculo_v2.py:835,3956,3310`. |
-| D2 | Nos casos 122, 140, 144 e 149, marcas internas aparecem na resposta da lei, mas precisam de comprovação na entrada do juiz. | A pausa depende das marcas entregues a `app/ponto/turnos.py:781`. |
-| D3/D4 | O caso 84 exige escolher entre duas possíveis saídas posteriores à pausa. | A condição posicional exige uma figura identificável em `app/ponto/turnos.py:665-685`. |
-| D3/D5 | Nos cinco vãos respondidos novamente, a exceção da ata permanece relevante. No 173, o teto absoluto impede a reunião integral. | `app/docs/PROMPTS.md:2852`, `app/ponto/turnos.py:390`. |
-| D5/D6 | No caso 151, o teto de 26h impede o fechamento integral, mas a divisão correta depende dos papéis das marcas. | `app/ponto/turnos.py:1440-1463`. |
-| D7/D9 | As pausas de 12 e 7 minutos dos casos 48 e 55 precisam chegar à conta pelo valor cru, apesar do piso atual de 15 minutos. | `app/ponto/turnos.py:482,527,781`. |
-| D8 | A conta factual de 148 fecha em 525:12. A classe e o desenho cadastrado que autorizam essa conta financeira estão ausentes. | `app/docs/PROMPTS.md:3980`, `app/ponto/motor_calculo_v2.py:2021`. |
-| D8 | O desconto zero dos casos 48, 55 e 153 depende do previsto e dos marcos. | `app/ponto/motor_calculo_v2.py:1205,1402`. |
-| D9 | A indenização zero dos casos 54, 63, 148 e 173 depende do devido cadastral e do gozo reconhecido. | `app/ponto/motor_calculo_v2.py:2129,3682`. |
-
-**Fecho do lote:** as contas factuais de 48, 55, 148 e 153 coincidem aritmeticamente com a lei fornecida. A aplicação financeira integral permanece SO A MEDIDA pelas condições de D8 e D9. `app/ponto/motor_calculo_v2.py:1931,2129,1205`
-
-## 28/12 00:17 · sessao 2aa7f7fe0808 · - · - · origem=Ronald (tmux)
-
-**J04 e J20 ficam com o desenho da parte 1.** Ambos podem zerar mediante aval próprio para resolver o círculo. `app/docs/CORTES.md:1330`.
-
-- **J04** — `app/ponto/calculador/nucleo.py:220`, `tu[0].date()`. Agrupa períodos do oráculo pelo dia civil. O ramo `pares=` já aceita o dia julgado, mas o comando ainda utiliza o ramo independente. Recomendo antecipar a APOSENTA-ORACULO, preservando a soma dos pares e o classificador de divergência utilizado em produção. `app/ponto/calculador/nucleo.py:120`, `app/ponto/management/commands/e6_oraculo.py:163,195-213`.
-- **J20** — `app/ponto/propositor.py:364`, `_tzp.localdate(b.timestamp) == dia`. Seleciona as marcas para testar a completude posicional. Recomendo carregar marcas apuráveis atribuídas ao dia pelo juiz, usando a mesma carga dos turnos e preservando o veto até testar os casos exclusivos. A retirada definitiva do veto depende da bateria. `app/ponto/propositor.py:277-368`, `app/chamados/reconciliador.py:84-117`, `app/ponto/turnos.py:3406-3409`.
-
-O histórico de J20 demonstra o custo da carga duplicada: três voltas consumidas, regressão de consultas e fechamento sem pouso. `app/docs/RELATO.md:3869,3881,3899,3904`.
-
-Qualquer J remanescente mantém o placar em 19/20. O 20/20 requer todas as exceções vazias e a declaração verde no pouso autorizado. `app/core/contratos_estruturais.py:225-230,1061-1063`, `app/core/tests/test_selo_contratos_estruturais.py:81-98`.
-
-_7770 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7775 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
