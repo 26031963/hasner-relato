@@ -26860,3 +26860,10 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 07:49 colhido PILHA-DA-BATIDA-RECALCULO-INLINE construtor_f2l3d/r.rc (07:44 rc=0): arremate da fatia 2 gravado em c4db0553f; prova com 77 defeitos na pista (r_f2n)
 - 07:53 colhido HORA-ESCRITA-LE-O-MES r_v1/r.rc (07:52 rc=0): volta 1 verde, 9 de 9 defeitos pegos; releitura no Codex e suíte inteira abrindo atrás
 - 07:53 colhido PILHA-DA-BATIDA-RECALCULO-INLINE r_f2n/r.rc (07:52 rc=1): 177 de 178; um teste da rescisão ainda esperava a chamada sem o mapa das contas; acertado, refeita em r_f2o
+- 07:55 colhido CENTRAL-DE-ACAO-LISTA-F5 r_v2int/r.rc (07:53 rc=1): 7.553 de 7.554; uma recusa nova da porta não estava na lista de palavras que o teste lê; acertada em 9c704379d, com a hora escrita igual à cura que sobe antes; prova relargada (r_v2inu) e leitura da última volta armada atrás
+- 07:56 colhido HORA-ESCRITA-LE-O-MES verif_2/r.rc (07:55 rc=0): 2 bloqueios de novo, no mesmo arquivo: data escrita à mão que ainda vira hora e um minuto comido; teto de 1 volta gasto
+- 07:56 LAÇO HORA-ESCRITA-LE-O-MES (07:56): disparado por arquivo e por contagem que não caiu (2 e 2); o Codex decide só entre reduzir ao que cabe ou encerrar (laco_1); proposta a conferir: tirar só a data que o próprio formulário escreve, que cobre 282 das 283 notas, e deixar o texto livre como está no ar
+- 07:56 superado HORA-ESCRITA-LE-O-MES c16/volta/r.rc (07:55 rc=2): parou sozinha pela leitura
+- 07:56 superado HORA-ESCRITA-LE-O-MES c16/host/r.rc (07:55 rc=2): idem
+- 07:56 superado HORA-ESCRITA-LE-O-MES c16/pouso/r.rc (07:55 rc=2): idem, nada subiu
+- 07:57 colhido CENTRAL-DE-ACAO-LISTA-F5 construtor_c17/r.rc (07:56 rc=0): junção sem a tabela pronta e sem o link gravada em 304ce49d4, ruff e mypy limpos, nenhum aviso da tabela sobrando; prova r_c17 na pista e teste do caso de origem no navegador (construtor_n1) no Codex

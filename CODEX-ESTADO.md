@@ -1,7 +1,220 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 07:48** · publicado em **28/12/2026 07:52** (UTC-3)
+> Ultima resposta processada: **28/12/2026 07:58** · publicado em **28/12/2026 07:58** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 07:58 · sessao d8464e99463a · HORA-ESCRITA-LE-O-MES · leitura · origem=Code
+
+RESUMO: encerrar | cura 0 notas de 0 pessoas | fica 283 | onde: app/chamados/services/declaracao_texto.py:648
+
+### 1. LEI
+
+A redução é permitida com o teto gasto. A lei diz expressamente: “Estourado o teto, decide so entre reduzir ao que cabe no teto ou encerrar pela saida do item (3), sujeitos ao PRINCIPIO e a PARADA 2.” (CLAUDE.md:280-281)
+
+Entretanto, a redução pelo prefixo ainda admite regressão em texto livre, conforme o contraexemplo do item 4. O PRINCIPIO determina que regressão criada pela volta bloqueia o pouso. Cabe **encerrar pela saída existente**. (CLAUDE.md:166-171,270-272) [nao verificado]
+
+### 2. IMPACTO
+
+| Medida | Notas | Pessoas |
+|---|---:|---:|
+| Erro medido | 283 | 133 |
+| Alvo potencial da redução | 282 | 132 a 133 |
+| Texto livre residual | 1 | 1 |
+
+Fonte: x_5_producao_com_a_volta.md:5-9. A sobreposição das pessoas entre as duas classes e a conformidade literal das 282 notas estão [nao verificado].
+
+A nota livre declara 15:00 e é lida como 08:15. Cabe em lista ao DP, com solicitação de resposta pelo formulário de horário e aviso simples já existente. (x_5_producao_com_a_volta.md:14-18; app/chamados/services/aviso_pendencia.py:12-19)
+
+As duas saídas indevidas já gravadas cabem na porta de retratação do Espelho, mediante decisão humana. (x_4_producao.md:12-27; app/ponto/urls.py:67; app/ponto/services/retratar_humano.py:159-191)
+
+### 3. PRODUTOR
+
+O único escritor localizado desse prefixo é `declarar_hora_colab`. (app/chamados/services/declaracao_texto.py:460-462)
+
+O formato literal é:
+
+```text
+[Declaracao de horario] ENTRADA de DD/MM: HH:MM - motivo
+[Declaracao de horario] SAIDA de DD/MM: HH:MM - motivo
+```
+
+- Sem acentos, com caixa e espaços fixos.
+- Dia e mês com zero à esquerda, sem ano.
+- Hora no formato `HH:MM`.
+- Motivo entre `Esqueci de bater`, `O app nao funcionou`, `Outro motivo` e `sem motivo informado`.
+
+(app/chamados/services/declaracao_texto.py:168-169,326-333,460-462)
+
+O escritor canônico da resposta também produz notas com os prefixos `[Resposta automatica - disputa]` e `[Resposta corrigida - disputa]`, fora do alcance da expressão proposta. (app/chamados/services/disputa_emissao.py:1774-1785)
+
+Formatos históricos e outros produtores em versões anteriores estão [nao verificado].
+
+### 4. REGRESSÃO
+
+**Existe contraexemplo alcançável pela API de produção.**
+
+Considere um colaborador escrevendo livremente:
+
+```text
+[Declaracao de horario] ENTRADA de 24/12: 07:00 - exemplo errado;
+minha hora foi 12:07
+```
+
+| Leitor | Resultado |
+|---|---|
+| No ar | `12:07` |
+| Redução pelo prefixo | `None` |
+
+O leitor anterior captura `12:07` duas vezes e elimina a duplicidade. Retirada a data, passa a encontrar dois horários distintos, `07:00` e `12:07`, e recusa a proposta. (x_1_cura_hoje.patch; app/chamados/services/declaracao_texto.py:25,41-48)
+
+A API aceita esse conteúdo livre e o grava como nota do colaborador. O leitor consome essas notas indistintamente. (app/api/views.py:976-983; app/chamados/services/declaracao_texto.py:648)
+
+O `tipo='declaracao_horario'` informado pelo produtor não é persistido como campo da nota. Portanto, o prefixo literal não comprova sua procedência. (app/chamados/services/nota.py:75-108; app/chamados/models.py:1887-1914)
+
+A ocorrência desse contraexemplo na base está [nao verificado].
+
+### 5. MENOS E MAIS
+
+**Existe uma saída menor, já disponível.** O formulário grava a hora em `PerguntaDisputa.resposta_colab` antes de anexar a nota. A tela do admin exibe essa resposta e oferece validação direta pelo identificador da pergunta. (app/chamados/services/declaracao_texto.py:456-462; app/chamados/services/disputa_emissao.py:1701-1703; app/templates/chamados/partials/modal_fio.html:224,324-327)
+
+Usar essa porta e encaminhar as divergências medidas ao DP cabe no encerramento do item (3). (CLAUDE.md:270-272)
+
+Automatizar a associação inequívoca entre nota, pergunta e resposta histórica exigiria ampliar o desenho, pois a nota carece desse vínculo. Não cabe no teto gasto. (app/chamados/models.py:1887-1914; CLAUDE.md:280-281)
+
+Dias afetados, impacto financeiro total por competência e identidade Git da cópia estão [nao verificado].
+
+## 28/12 07:56 · sessao 752e23dab0f2 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
+
+RESUMO: verde | conflitos resolvidos 9 de 9 | proximo: Code confere RED-CERTO e consultas | onde: app/chamados/views_resolver.py:336
+
+1. **Lista viva.** Página, gaveta e pílulas usam a leitura da main. Os cobráveis são calculados antes da paginação. `app/chamados/views_resolver.py:345`, `app/chamados/views_resolver.py:429`, `app/chamados/services/resolver.py:174`.
+2. **Avisos retirados.** Serviço de publicação idêntico ao da main. Escritores liberados dessa dependência e modelo preservado. `app/chamados/services/lista_resolver_lavrada.py:217`, `app/chamados/models.py:4120`, `app/chamados/models.py:5704`, `app/chamados/views_cobrar.py:127`, `app/chamados/services/fio.py:1285`.
+3. **Link da Central.** Retirado o repasse acrescentado pela F5. Preservado o retorno existente da main. `app/templates/chamados/resolver.html:26`, `app/chamados/views_resolver.py:380`.
+4. **F5 preservada.** Validação, cobrança assinada, conversa, telefone e atos de Mais permanecem. A origem Resolver exige a confirmação inclusive quando os campos da oferta foram omitidos. `app/chamados/views_resolver.py:284`, `app/chamados/views_resolver.py:316`, `app/chamados/views_resolver.py:484`, `app/chamados/services/resolver_caso.py:313`, `app/chamados/views.py:1445`.
+5. **Testes preservados.** As 207 declarações de teste dos oito arquivos ajustados permanecem, com seis renomeações decorrentes da retirada da tabela. [nao verificado]
+6. **Consultas.** Preservados os tetos de 75 consultas da main e as provas de custo constante. Nenhum teto numérico foi alterado. Contagem efetiva com a F5 [não verificado]. `app/chamados/tests/test_resolver.py:613`, `app/chamados/tests/test_resolver.py:649`, `app/chamados/tests/test_resolver_decide.py:376`.
+
+### Linhas retiradas dos testes [nao verificado]
+
+Referências abaixo na BASE `955e877b7335890b720aae206d682249a3815ffb`.
+
+| Arquivo | Linhas retiradas ou substituídas |
+|---|---|
+| `app/chamados/tests/test_e4b_c6_memoria.py` | 164–165 |
+| `app/chamados/tests/test_resolver_decide.py` | 183–186 |
+| `app/chamados/tests/test_resolver_cobrar_massa.py` | 9, 18–19, 54–56, 59, 91, 121, 134, 174, 189, 341, 532, 534, 537, 539, 545, 547, 551–580 |
+| `app/chamados/tests/test_resolver_conversa.py` | 13, 45–47, 72, 96, 105, 114, 137, 188, 215, 226, 228, 230, 234, 242 |
+| `app/chamados/tests/test_resolver_mais_fio.py` | 11, 85, 134, 264, 343 |
+| `app/chamados/tests/test_resolver_mais_portas.py` | 12, 67, 79, 148, 254, 344, 357–358, 363 |
+| `app/chamados/tests/test_resolver_validacao_lote.py` | 11, 15–16, 118, 120–124, 161–162, 278, 280–292 |
+| `app/tenants/test_isolamento.py` | 85 |
+
+### Volta dos botões
+
+- **Marcar, validar várias e Cobrar todos:** endereço atual da própria lista, conservando o recorte. `app/templates/chamados/partials/_js_resolver.html:149`, `app/templates/chamados/partials/_js_resolver.html:722`.
+- **Validar todas e Ver a conversa:** releitura do mesmo caso na gaveta. `app/templates/chamados/partials/_resolver_pessoa.html:117`, `app/templates/chamados/partials/_resolver_pessoa.html:144`.
+- **Perguntar, regularizar disputa e aplicar hora, reabrir pela TI:** porta `resolver_decidir` e releitura da gaveta. `app/chamados/views_resolver.py:494`, `app/chamados/views_resolver.py:575`.
+- **Reenviar, conferir e encerrar:** portas compartilhadas, com `X-Resolver: 1` e retorno padrão `chamados:resolver`. `app/templates/chamados/partials/_js_resolver.html:537`, `app/chamados/views.py:1437`, `app/chamados/views.py:1544`, `app/chamados/services/acoes_disputa.py:308`.
+- **Regularizar batidas:** painel de regularização existente, cujo botão de volta leva ao atendimento. `app/chamados/services/resolver_caso.py:360`, `app/templates/chamados/regularizacao_painel.html:45`.
+- **Telefone:** link `tel:`. `app/templates/chamados/partials/_resolver_pessoa.html:21`.
+
+### RED-CERTO para o Code
+
+Mutantes propostos, com execução [não verificado].
+
+| Teste | Mutante a eliminar | [nao verificado]
+|---|---|
+| `test_ancora_mudou_durante_leitura_viva` | Retirar a conferência da âncora em `app/chamados/views_resolver.py:261`. A resposta reapontada indevidamente recebe marcação. Teste em `app/chamados/tests/test_resolver_validacao_lote.py:117`. |
+| `test_envio_e_resolver_dia_no_navegador` | Retirar `X-Resolver` do POST. Teste em `app/chamados/tests/test_resolver_decide.py:1381`. |
+| P6 | Retirar `resolver` da condição que exige a confirmação. O POST sem oferta passa indevidamente. Teste em `app/chamados/tests/test_resolver_mais_portas.py:152`. |
+| C11 e C12 | Suprimir a deduplicação diária ou reservar durante a prévia. Testes em `app/chamados/tests/test_resolver_cobrar_massa.py:522` e `app/chamados/tests/test_resolver_cobrar_massa.py:534`. |
+| R9 | Gravar a nota fora da transação protegida pela trilha. Teste em `app/chamados/tests/test_resolver_conversa.py:216`. |
+| M26 e V14 | Suprimir o encerramento efetivo ou contornar a porta de validação. Testes em `app/chamados/tests/test_resolver_mais_portas.py:343` e `app/chamados/tests/test_resolver_validacao_lote.py:283`. |
+
+### Conferência da entrega
+
+- Todos os marcadores resolvidos. A BASE continha 12 blocos físicos para os nove conflitos contabilizados no brief.
+- AST e referências globais conferidos em 35 arquivos Python. Tags dos três templates da Resolver balanceadas.
+- `git diff --check` sem achados. HEAD permanece na BASE. Apenas arquivos autorizados foram modificados.
+- Suíte, execução dos mutantes, navegador e contagens efetivas de SQL **[não verificado]**. Certificação pendente do Code e do opus verificador. [nao verificado]
+
+Diff entregue na cópia, sem commit. [nao verificado]
+
+## 28/12 07:55 · sessao 5de630bcbf4d · HORA-ESCRITA-LE-O-MES · verificador · origem=Code
+
+RESUMO: achado | bloqueia 2 | saldo 1 | onde: app/chamados/services/declaracao_texto.py:27
+
+### 1. Bloqueio 1 — data que vira hora
+
+Fechou para datas convencionais na ordem dia/mês/ano, mas ainda há contraexemplos. Resultados por leitura estática de `app/chamados/services/declaracao_texto.py:25-48`.
+
+| Texto literal | Resultado |
+|---|---|
+| `14/12:07:00` | 07:00 |
+| `14.12:07:00` | 07:00 |
+| `14-12:07:00` | 07:00 |
+| `14/12/23:07:00` | 07:00 |
+| `Data:14/12:07:00` | **12:07** |
+| `2026-12-14:07:00` | **14:07** |
+| `dia 14 :08:00` | **14:08** |
+
+**Bloqueio mantido.** A proteção `(?<!:)` impede a retirada da data imediatamente após um rótulo terminado em dois-pontos. A expressão também deixa escapar a data ISO e a variante de `dia` com espaço antes dos dois-pontos. (`app/chamados/services/declaracao_texto.py:27-30`)
+
+### 2. Bloqueio 2 — hora com segundos
+
+**Fechado nos casos decididos.**
+
+| Texto literal | Resultado |
+|---|---|
+| `cheguei 07:00:15` | 07:00 |
+| `cheguei 07: 00:15` | `None` |
+| `posto 12: 07:00` | `None` |
+| `dia 14:08:00` | `None` |
+
+Resultados por leitura estática de `app/chamados/services/declaracao_texto.py:25-48`.
+
+### 3. O que a volta criou
+
+| Texto literal | Resultado |
+|---|---|
+| `08:00-12:00` | `None` |
+| `7/8h` | 08:00 |
+| `dia 14: 8h` | 08:00 |
+| `bom dia 07:00` | 07:00 |
+| `meio dia 12:05` | 12:05 |
+| `entrei 7:05-10 min depois` | 07:05 |
+| `entrei 7: 05-10 min depois` | **07:00** |
+| `entrei 7h 05-10 min depois` | **07:00** |
+
+**Novo bloqueio.** Nos dois últimos exemplos, a retirada da suposta data `05-10` apaga os minutos verdadeiros. O leitor anterior devolvia 07:05. A volta fabrica 07:00. (`app/chamados/services/declaracao_texto.py:25-48`, anexo `x_2_volta.patch`)
+
+A porta aceita esses textos livremente, grava a nota como sendo do colaborador e o leitor pode oferecer a hora incorreta quando houver marco faltante compatível. Isso satisfaz o critério de bloqueio do PRINCIPIO. (`app/api/views.py:976-983`, `app/chamados/services/declaracao_texto.py:648-675`, `CLAUDE.md:166-171`)
+
+### 4. Os testes [nao verificado]
+
+Por inspeção estática, há testes que caem com a retirada: [nao verificado]
+
+- Da limpeza da data e da guarda de ambiguidade.
+- De `(?<!:)`, da fronteira numérica `\b` e da proteção contra `h`.
+- Do ano opcional e dos tratamentos de `bom dia` na dúvida e `meio dia` na data.
+
+(`app/chamados/tests/test_declaracao_texto.py:39-50`)
+
+**Saldo 1 — cobertura incompleta.** Há alterações que sobrevivem à matriz existente, entre elas:
+
+- Retirar o ponto dos separadores de data.
+- Retirar `(?<!bom )` de `_RE_DATA`.
+- Retirar `(?<!meio )` de `_RE_DUVIDA`.
+- Retirar a tolerância a espaços antes dos dois-pontos.
+- Retirar `re.I` das expressões novas.
+
+(`app/chamados/services/declaracao_texto.py:27-30`, `app/chamados/tests/test_declaracao_texto.py:39-50`)
+
+### 5. Menos e mais
+
+Nenhum código órfão identificado. A retirada da data e a guarda de ambiguidade têm funções necessárias e consumidores diretos. (`app/chamados/services/declaracao_texto.py:27-40`)
+
+A identidade Git da cópia, a execução individual dos mutantes e a ocorrência dos novos contraexemplos em produção permanecem [nao verificado].
 
 ## 28/12 07:48 · sessao 95c650d0ec7f · HORA-ESCRITA-LE-O-MES · leitura · origem=Code
 
@@ -620,278 +833,4 @@ RESUMO: bloqueia 3 | fila 3 | commit 71b1eccb73351e8cce3cef680e4de4b8268de52d | 
 
 Classificação pelo `CLAUDE.md:166`. Identidade Git da cópia, execução dos testes e contagem atual de contas [nao verificado]. [nao verificado]
 
-## 28/12 06:54 · sessao e3abb4b52d7e · FOLHA-GESTAO-ETAPA-3 · leitura · origem=Code
-
-RESUMO: achado | itens 173 | sumiu 0 | na escrita diferente 84 | commit 1ccff577855bda0921c43df67cd8bb4a4a993e1b | proximo: resolver as diferenças que retiram leitura ou impedem gravação | onde: app/folha/services/gestao_fechamento.py:125-129
-| Nº e nome | Na nova: arquivo:linha | Comparação |
-|---|---|---|
-| R01 Competência anterior | app/templates/folha/_gestao_barra.html:3 | igual |
-| R02 Competência atual | app/templates/folha/_gestao_barra.html:4 | igual |
-| R03 Competência seguinte | app/templates/folha/_gestao_barra.html:5 | igual |
-| R04 Atualizado | app/templates/folha/_gestao_barra.html:6 | igual |
-| R05 Aviso de retrato desatualizado | app/folha/views_gestao.py:344-347 | na escrita diferente, acrescenta situação atual e hora da foto, conforme resposta x_3(3) |
-| R06 PDF | app/folha/views_retrato.py:439-455 | na escrita diferente, termos da Folha e responsáveis com zero omitidos |
-| R07 Raio-X | app/templates/folha/_gestao_barra.html:8-11 | igual |
-| R08 Tela anterior | app/folha/views_gestao.py:276-293 | na escrita diferente, em Mais > Tela anterior, item (5), preserva empresa e competência, perde contexto de retorno |
-| R09 Folha — total | app/folha/retrato_folha.py:1099 | igual |
-| R10 Entram | app/folha/retrato_folha.py:1090-1093 | igual |
-| R11 Bloqueados | app/folha/retrato_folha.py:1090-1095 | na escrita diferente, Falta resolver, com subtotal isolado dos bloqueados |
-| R12 Rescisão | app/folha/retrato_folha.py:1093 | igual |
-| R13 Admin | app/folha/retrato_folha.py:1097-1098 | igual |
-| R14 Colab | app/folha/retrato_folha.py:1049,1097 | na escrita diferente, Colaborador |
-| R15 Hoje | app/folha/retrato_folha.py:1097-1098 | na escrita diferente, aparece se positivo ou selecionado |
-| R16 Sem ação disponível | app/folha/retrato_folha.py:1097-1098 | na escrita diferente, aparece se positivo ou selecionado |
-| R17 Sem leitura (sistema) | app/folha/retrato_folha.py:1097-1098 | na escrita diferente, aparece se positivo ou selecionado |
-| R18 1 dia | app/folha/retrato_folha.py:1103-1107 | na escrita diferente, aparece também com saldo selecionado pelo endereço |
-| R19 2 a 5 | app/folha/retrato_folha.py:1103-1107 | na escrita diferente, aparece também com saldo selecionado pelo endereço |
-| R20 6 ou mais | app/folha/retrato_folha.py:1103-1107 | na escrita diferente, aparece também com saldo selecionado pelo endereço |
-| R21 Cadastro | app/folha/retrato_folha.py:1103-1107 | na escrita diferente, aparece também com saldo selecionado pelo endereço |
-| R22 Tipo | app/folha/retrato_folha.py:716-740,1036-1043,1079-1089 | na escrita diferente, Motivo com tipos agrupados |
-| R23 Legenda das cores | app/folha/retrato_folha.py:1049; app/templates/folha/_gestao_barra.html:20 | na escrita diferente, Colaborador |
-| R24 Empresa / Todas as empresas | app/templates/folha/_gestao_empresa.html:1-6 | igual |
-| R25 Dias que seguram, de | app/templates/core/_filtro_campos.html:43; app/templates/folha/gestao.html:34 | igual |
-| R26 Dias que seguram, até | app/templates/core/_filtro_campos.html:48; app/templates/folha/gestao.html:34 | igual |
-| R27 Nomes de A a Z, de | app/templates/core/_filtro_campos.html:59; app/templates/folha/gestao.html:34 | igual |
-| R28 Nomes de A a Z, até | app/templates/core/_filtro_campos.html:65; app/templates/folha/gestao.html:34 | igual |
-| R29 Praça | app/templates/core/_filtro_campos.html:75; app/templates/folha/gestao.html:34 | igual |
-| R30 Posto | app/templates/core/_filtro_campos.html:84; app/templates/folha/gestao.html:34 | igual |
-| R31 Escala | app/templates/core/_filtro_campos.html:93; app/templates/folha/gestao.html:34 | igual |
-| R32 Nome ou CPF | app/templates/core/_filtro_campos.html:106; app/templates/folha/gestao.html:34 | igual |
-| R33 Número do total filtrado | app/templates/core/_filtro_ativos.html:11 | igual |
-| R34 Filtro ativo e × | app/templates/core/_filtro_ativos.html:12-19 | igual |
-| R35 Sem filtro | app/templates/core/_filtro_ativos.html:20-22 | igual |
-| R36 Limpar filtros | app/templates/core/_filtro_ativos.html:24-29 | igual |
-| R37 Sem retrato lavrado | app/templates/folha/_gestao_lista.html:3-4 | na escrita diferente, aviso resumido, sem explicação de lavratura |
-| R38 Coluna LED | app/templates/folha/_gestao_lista.html:27,40 | na escrita diferente, LED acompanhado do texto Responsável |
-| R39 Clique no LED que filtra pelo dono ou balde | app/templates/folha/_gestao_lista.html:40; app/folha/views_gestao.py:42-43 | igual |
-| R40 Colaborador | app/templates/folha/_gestao_lista.html:27,36 | igual |
-| R41 Nome abre gaveta | app/templates/folha/_gestao_lista.html:36; app/folha/views_gestao.py:356 | na escrita diferente, link oculto para quem não possui permissão de cadastro |
-| R42 Posto | app/templates/folha/_gestao_lista.html:37 | na escrita diferente, sem posto quando ausente |
-| R43 Escala | app/templates/folha/_gestao_lista.html:38 | na escrita diferente, sem escala quando ausente |
-| R44 Por quê | app/templates/folha/_gestao_lista.html:39,46 | na escrita diferente, Motivo na linha e detalhe na seta |
-| R45 Dias que seguram | app/templates/folha/_gestao_lista.html:27,41 | na escrita diferente, cabeçalho Dias |
-| R46 Nenhuma pessoa no recorte | app/templates/folha/_gestao_lista.html:5-8,49-50 | na escrita diferente, mensagem adicional Nenhum motivo neste recorte |
-| R47 Ordem por balde, saldo e desempate | app/folha/views_gestao.py:81-105 | na escrita diferente, abertura agrupada por motivo, ordem preservada dentro dos grupos |
-| R48 Total no Raio-X | app/templates/folha/_retrato_raiox.html:28-29; app/folha/views_gestao.py:360 | igual |
-| R49 Ontem × hoje | app/templates/folha/_retrato_raiox.html:31-33 | igual |
-| R50 Enviadas hoje | app/templates/folha/_retrato_raiox.html:41 | igual |
-| R51 Enviadas 7d | app/templates/folha/_retrato_raiox.html:41 | igual |
-| R52 Abertas hoje | app/templates/folha/_retrato_raiox.html:42 | igual |
-| R53 Abertas 7d | app/templates/folha/_retrato_raiox.html:42 | igual |
-| R54 Respondidas hoje | app/templates/folha/_retrato_raiox.html:43 | igual |
-| R55 Respondidas 7d | app/templates/folha/_retrato_raiox.html:43 | igual |
-| R56 Tipo e quantidade | app/templates/folha/_retrato_raiox.html:54-55 | igual |
-| R57 LED do Raio-X | app/templates/folha/_retrato_raiox.html:67 | igual |
-| R58 Nome abre gaveta | app/templates/folha/_retrato_raiox.html:68-72 | igual |
-| R59 Motivo e detalhe | app/templates/folha/_retrato_raiox.html:74 | igual |
-| R60 Dias | app/templates/folha/_retrato_raiox.html:74 | igual |
-| R61 Nenhuma pessoa | app/templates/folha/_retrato_raiox.html:79-80 | igual |
-| R62 O que fazer · folha, competência | app/templates/folha/_retrato_o_que_fazer.html:28 | igual |
-| R63 Por quê | app/templates/folha/_retrato_o_que_fazer.html:33-39 | igual |
-| R64 Depende de | app/templates/folha/_retrato_o_que_fazer.html:33-39 | igual |
-| R65 O que destrava | app/templates/folha/_retrato_o_que_fazer.html:33-39 | igual |
-| R66 Tipo | app/templates/folha/_retrato_o_que_fazer.html:33-39 | igual |
-| R67 Dias | app/templates/folha/_retrato_o_que_fazer.html:33-39 | igual |
-| R68 Datas | app/templates/folha/_retrato_o_que_fazer.html:44-50 | igual |
-| R69 Sem porta | app/templates/folha/_retrato_o_que_fazer.html:47 | igual |
-| R70 Sem leitura | app/templates/folha/_retrato_o_que_fazer.html:47 | igual |
-| R71 Sem batida (rescisão) | app/templates/folha/_retrato_o_que_fazer.html:57-61 | igual |
-| R72 Links por dia, data e motivo | app/templates/folha/_retrato_o_que_fazer.html:67-87 | igual |
-| R73 Estado do dia e rótulo | app/templates/folha/_retrato_o_que_fazer.html:92-94 | igual |
-| R74 Legenda da gaveta | app/templates/folha/_retrato_o_que_fazer.html:102 | igual |
-| R75 Folha/Exportação do menu preservando o recorte | app/templates/folha/gestao.html:4-5; app/templates/base.html:346-356 | igual |
-| A01 Fechamento Mensal | app/templates/folha/gestao.html:16 | na escrita diferente, Folha |
-| A02 Voltar | app/templates/folha/gestao.html:10-12 | igual |
-| A03 Painel de Gestão | app/templates/folha/gestao.html:13-15 | igual |
-| A04 Competência anterior | app/templates/folha/_gestao_barra.html:3 | igual |
-| A05 Mês/ano atual | app/templates/folha/_gestao_barra.html:4 | na escrita diferente, MM/AAAA |
-| A06 Competência seguinte | app/templates/folha/_gestao_barra.html:5 | igual |
-| A07 Empresa / Todas as empresas | app/templates/folha/_gestao_empresa.html:1-5; app/folha/views_retrato.py:162-170 | na escrita diferente, guarda preferência da empresa |
-| A08 Filtrar | app/templates/folha/_gestao_empresa.html:1-2 | na escrita diferente, seleção automática, sem botão separado |
-| A09 Total, clique limpa filtro | app/folha/views_gestao.py:239-247 | na escrita diferente, Total do recorte de busca e motivos, limpa situação |
-| A10 Aprovados | app/folha/services/gestao_fechamento.py:40-42; app/folha/views_gestao.py:249-252 | na escrita diferente, zero oculto, item (2), filtro global |
-| A11 Turno aberto | app/folha/services/gestao_fechamento.py:32-34; app/folha/views_gestao.py:249-252 | na escrita diferente, zero oculto, item (2), filtro global |
-| A12 Sem ancora | app/folha/services/gestao_fechamento.py:35-36,82-90 | na escrita diferente, Sem âncora, contado ao abrir colunas, item (2) |
-| A13 Sem escala | app/folha/services/gestao_fechamento.py:30-31,86-88 | na escrita diferente, contador também abre lista filtrada |
-| A14 † Rescisao | app/folha/retrato_folha.py:1090-1093; app/templates/folha/_gestao_colunas.html:19-21 | na escrita diferente, balde da fotografia, perde contador e filtro vivo da tela anterior |
-| A15 Sem calculo | app/folha/services/gestao_fechamento.py:37-39; app/folha/views_gestao.py:249-252 | na escrita diferente, Sem cálculo, agora filtra a lista |
-| A16 Folha / Exportar | app/folha/views_gestao.py:285-286 | na escrita diferente, em Mais, link condicionado à permissão de exportar |
-| A17 Raio-X da competencia | app/folha/views_gestao.py:283-284 | na escrita diferente, Raio-X dia a dia, em Mais |
-| A18 Quem cobrar | app/folha/views_gestao.py:287-290 | na escrita diferente, transmite intervalo da competência e exige permissão de equipe para exibir |
-| A19 Reavaliar vazios | app/folha/views_gestao.py:293; app/templates/ponto/fechamento.html:91-98 | a um clique em Mais > Tela anterior, item (5) |
-| A20 Recalcular | app/folha/views_gestao.py:293; app/templates/ponto/fechamento.html:102-111 | a um clique em Mais > Tela anterior, item (5) |
-| A21 Total, card | app/folha/views_gestao.py:239-247 | na escrita diferente, quadro Situação, total do recorte |
-| A22 Ativos | app/folha/services/gestao_fechamento.py:24,97 | na escrita diferente, quadro Situação, zero omitido |
-| A23 Deslig. na janela | app/folha/services/gestao_fechamento.py:24,97 | na escrita diferente, Desligados |
-| A24 Afast./ferias | app/folha/services/gestao_fechamento.py:24,97 | na escrita diferente, Afast./férias, agora visível no quadro |
-| A25 Aprovados, card | app/folha/views_gestao.py:249-252 | na escrita diferente, quadro Situação, zero omitido |
-| A26 Pendentes, card | app/folha/services/gestao_fechamento.py:43-47 | na escrita diferente, somente aberto sem turno aberto, item (2) |
-| A27 Buscar... | app/templates/ponto/fechamento.html:167,185-187; app/docs/CORTES.md:2962 | não vem, item (6), busca antiga |
-| A28 Todos | app/folha/views_gestao.py:239-247 | na escrita diferente, Total abre colunas sem filtro de situação |
-| A29 Pendente | app/folha/services/gestao_fechamento.py:43-50 | na escrita diferente, Pendentes, definição literal de aberto |
-| A30 T. Aberto | app/folha/services/gestao_fechamento.py:32-43 | na escrita diferente, Turno aberto inclui aprovados com turno aberto |
-| A31 Aprovado | app/folha/views_gestao.py:249-252 | na escrita diferente, Aprovados, quadro Situação |
-| A32 Com Inc. | app/templates/ponto/fechamento.html:167,193; app/docs/CORTES.md:2962 | não vem, item (6), filtro de inconsistência |
-| A33 <50% | app/templates/ponto/fechamento.html:167,196; app/docs/CORTES.md:2962 | não vem, item (6), faixa |
-| A34 50–79 | app/templates/ponto/fechamento.html:167,197; app/docs/CORTES.md:2962 | não vem, item (6), faixa |
-| A35 80–99 | app/templates/ponto/fechamento.html:167,198; app/docs/CORTES.md:2962 | não vem, item (6), faixa |
-| A36 ✓ 100% | app/templates/ponto/fechamento.html:167,199; app/docs/CORTES.md:2962 | não vem, item (6), faixa |
-| A37 Cego | app/templates/ponto/fechamento.html:167,200; app/docs/CORTES.md:2962 | não vem, item (6), faixa |
-| A38 Recalcular, duplicado | app/folha/views_gestao.py:293; app/templates/ponto/fechamento.html:102-111 | a um clique em Mais > Tela anterior, item (5), pelo botão visível |
-| A39 ⚠ Sem cálculo | app/folha/views_gestao.py:249-252 | na escrita diferente, contador no quadro Situação |
-| A40 ⚠ Sem escala | app/folha/views_gestao.py:249-252 | na escrita diferente, contador no quadro Situação |
-| A41 Fechar período | app/templates/ponto/fechamento.html:167,223-234; app/docs/CORTES.md:2962 | não vem, item (6), fechar mês |
-| A42 Período fechado | app/templates/ponto/fechamento.html:167,236-237; app/docs/CORTES.md:2962 | não vem, item (6), bloco fechar mês |
-| A43 Motivo (obrigatório) | app/templates/ponto/fechamento.html:167,244-245; app/docs/CORTES.md:2962 | não vem, item (6), reabrir mês |
-| A44 Reabrir período | app/templates/ponto/fechamento.html:167,238-248; app/docs/CORTES.md:2962 | não vem, item (6), reabrir mês |
-| A45 Mensagens e avisos do ato | app/templates/base.html:338; app/templates/base_app.html:92 | na escrita diferente, mensagem flutuante, sem bloco próprio |
-| A46 Colaborador, nome e clique na linha | app/templates/folha/_gestao_colunas.html:10-17 | na escrita diferente, seta abre pessoa, nome abre cadastro |
-| A47 Caixa de seleção | app/templates/ponto/_fech_linha.html:4; app/docs/CORTES.md:2962 | não vem, item (6), aprovar selecionados |
-| A48 † Data do desligamento | app/templates/folha/_gestao_colunas.html:19-22 | igual |
-| A49 Prontidao, %, barra e horas previstas/apuradas | app/templates/folha/_gestao_pessoa.html:5-14 | na escrita diferente, explicações ao passar o mouse reduzidas |
-| A50 ✓ entra, espelho, sem cod, cód. inválido, rescisao, não medido | app/templates/folha/_gestao_colunas.html:27-33 | na escrita diferente, coluna própria e explicações reduzidas |
-| A51 Link HE sem decisão, dia e minutos | app/templates/folha/_gestao_colunas.html:32; app/templates/folha/_gestao_pessoa.html:1-4,23 | igual |
-| A52 Posto | app/templates/folha/_gestao_colunas.html:34 | igual |
-| A53 Escala e A definir | app/templates/folha/_gestao_colunas.html:35-39 | igual |
-| A54 Causa provavel, com evidência | app/templates/folha/_gestao_colunas.html:41-43; app/templates/folha/_gestao_pessoa.html:28-29 | na escrita diferente, Causa provável, também na pessoa aberta |
-| A55 Trabalhadas | app/templates/folha/_gestao_colunas.html:44 | igual |
-| A56 Noturnas | app/templates/folha/_gestao_colunas.html:45 | igual |
-| A57 Extras | app/templates/folha/_gestao_colunas.html:46 | igual |
-| A58 DSR | app/templates/folha/_gestao_colunas.html:47 | igual |
-| A59 T.Ab. | app/templates/folha/_gestao_colunas.html:48; app/folha/services/gestao_fechamento.py:157 | na escrita diferente, T. abertos |
-| A60 Status — Aprovado, T. Aberto, Pendente, Sem dados | app/templates/folha/_gestao_colunas.html:49; app/folha/services/gestao_fechamento.py:37-51 | na escrita diferente, exportado fica sem etiqueta, conforme x_3(1) |
-| A61 Reabrir pessoa | app/templates/folha/_gestao_pessoa.html:53-75; app/folha/services/gestao_fechamento.py:123-129 | na escrita diferente, exige abrir pessoa, dispensa confirmação, oculta ato em competência guardada e para pessoa fora do escopo cadastral |
-| A62 Nenhum colaborador | app/templates/folha/_gestao_colunas.html:57-58 | na escrita diferente, Nenhuma pessoa neste recorte |
-| A63 Carregando mais N | app/templates/folha/_gestao_colunas.html:76-81; app/folha/views_gestao.py:185 | na escrita diferente, páginas de 50, avanço manual |
-| A64 Ordem pior para melhor | app/folha/services/gestao_fechamento.py:83-84,165-169; app/ponto/services/fechamento_lista.py:138-143 | igual |
-| A65 Ordenar pelas 11 colunas | app/templates/folha/_gestao_colunas.html:63-67; app/folha/services/gestao_fechamento.py:146-169 | na escrita diferente, 12 colunas, ordenação global, sem persistência local da ordem |
-| A66 Redimensionar coluna e ajuste por duplo clique | app/templates/folha/gestao.html:53-66; app/static/js/hasner-table.js:131-190 | na escrita diferente, mesma operação, preferência de largura própria da nova tabela |
-| A67 ← Página | app/templates/folha/_gestao_colunas.html:77 | na escrita diferente, Anterior |
-| A68 Página N de N, N registros | app/templates/folha/_gestao_colunas.html:78 | na escrita diferente, pessoas |
-| A69 → Página | app/templates/folha/_gestao_colunas.html:79 | na escrita diferente, Próxima |
-| A70 Seletor de página | app/templates/folha/_gestao_colunas.html:3-7,80 | igual |
-| A71 Selecione um colaborador | app/templates/folha/_gestao_colunas.html:12-17 | na escrita diferente, seta na linha, sem frase inicial |
-| A72 Carregando... | app/templates/folha/gestao.html:9,36 | na escrita diferente, Carregando… |
-| A73 Nome da pessoa no painel | app/templates/folha/_gestao_colunas.html:11-17,51-54 | na escrita diferente, nome permanece na linha acima do detalhe |
-| A74 Empresa no painel | app/templates/folha/_gestao_colunas.html:17; app/templates/colaboradores/partials/_cabecalho_drawer.html:38 | na escrita diferente, empresa na gaveta de cadastro, ausente no detalhe da seta |
-| A75 Posto no painel | app/templates/folha/_gestao_colunas.html:34,51-54 | na escrita diferente, posto permanece na linha acima do detalhe |
-| A76 Status no painel | app/templates/folha/_gestao_pessoa.html:25; app/folha/services/gestao_fechamento.py:107-114 | na escrita diferente, situação pelo fechamento gravado |
-| A77 Ver espelho, link direto | app/templates/folha/_gestao_pessoa.html:19-22; app/folha/views_gestao.py:357 | na escrita diferente, link direto condicionado à condição de gestor |
-| A78 Perfil | app/templates/folha/_gestao_colunas.html:17; app/templates/colaboradores/partials/painel_colaborador.html:147-154 | na escrita diferente, pela gaveta de cadastro |
-| A79 Trabalhadas no painel | app/templates/folha/_gestao_pessoa.html:33 | na escrita diferente, fechamento gravado, item (3) |
-| A80 Noturnas no painel | app/templates/folha/_gestao_pessoa.html:34 | na escrita diferente, fechamento gravado, item (3) |
-| A81 Extras no painel | app/templates/folha/_gestao_pessoa.html:35 | na escrita diferente, fechamento gravado, item (3) |
-| A82 DSR no painel | app/templates/folha/_gestao_pessoa.html:36 | na escrita diferente, fechamento gravado, item (3) |
-| A83 Banco H. | app/templates/folha/_gestao_pessoa.html:42 | na escrita diferente, Banco de horas gravado, sem vermelho no negativo |
-| A84 Turnos abertos | app/templates/folha/_gestao_pessoa.html:40 | na escrita diferente, número gravado, sem etiqueta colorida |
-| A85 Inconsistências | app/templates/folha/_gestao_pessoa.html:41 | na escrita diferente, número gravado, sem etiqueta colorida |
-| A86 Aprovado em | app/templates/folha/_gestao_pessoa.html:26 | igual |
-| A87 Ausências, quantidade, data, tipo e status | app/templates/folha/_gestao_pessoa.html:46-48 | na escrita diferente, exibe inclusive zero e sem mensal, status em texto |
-| A88 Justificativas, quantidade, data, tipo e status | app/templates/folha/_gestao_pessoa.html:49-51 | na escrita diferente, exibe inclusive zero e sem mensal, status em texto |
-| A89 Resolva os N turnos abertos antes de aprovar | app/templates/folha/_gestao_pessoa.html:69-71 | na escrita diferente, aviso pelo número gravado |
-| A90 Aprovar fechamento | app/templates/folha/_gestao_pessoa.html:61-75; app/folha/services/gestao_fechamento.py:123-129 | na escrita diferente, restrições adicionais na exibição do botão, porta preservada |
-| A91 Fechamento aprovado em data/hora | app/templates/folha/_gestao_pessoa.html:25-26 | na escrita diferente, Situação Aprovado e Aprovado em
-
-[truncado em 20000 de 35649 caracteres]
-
-## 28/12 06:50 · sessao f01c6ac00308 · - · - · origem=Ronald (tmux)
-
-A51–A98: 48 itens, 30 diferenças, 14 iguais, 1 permanece na Tela anterior, 3 não vêm pelo item (6), zero SUMIU. Comparação estática, comportamento em navegador e produção [nao verificado].
-
-| Nº e nome | Na nova | Destino |
-|---|---|---|
-| A51 Link HE sem decisão, dia e minutos | app/templates/folha/_gestao_colunas.html:32; app/templates/folha/_gestao_pessoa.html:1-4,23 | igual, também na pessoa aberta |
-| A52 Posto | app/templates/folha/_gestao_colunas.html:34 | igual |
-| A53 Escala e A definir | app/templates/folha/_gestao_colunas.html:35-39 | igual |
-| A54 Causa provável, com evidência | app/templates/folha/_gestao_colunas.html:41-43; app/templates/folha/_gestao_pessoa.html:16,28-29 | na escrita diferente, acentos corrigidos em alguns rótulos, evidência também visível no detalhe |
-| A55 Trabalhadas | app/templates/folha/_gestao_colunas.html:44 | igual |
-| A56 Noturnas | app/templates/folha/_gestao_colunas.html:45 | igual |
-| A57 Extras | app/templates/folha/_gestao_colunas.html:46 | igual |
-| A58 DSR | app/templates/folha/_gestao_colunas.html:47 | igual |
-| A59 T.Ab. | app/templates/folha/_gestao_colunas.html:48 | igual |
-| A60 Status — Aprovado, T. Aberto, Pendente, Sem dados | app/templates/folha/_gestao_colunas.html:49; app/folha/services/gestao_fechamento.py:37-51 | na escrita diferente, estado exportado fica sem rótulo, decisão x3(1) |
-| A61 Reabrir pessoa | app/templates/folha/_gestao_pessoa.html:53-75; app/folha/services/gestao_fechamento.py:123-129; app/ponto/views.py:1482-1505 | na escrita diferente, exige abrir pessoa, passou a dispensar confirmação e omite o ato na competência guardada e fora do escopo cadastral, além da tranca |
-| A62 Nenhum colaborador | app/templates/folha/_gestao_colunas.html:57-58 | na escrita diferente, “Nenhuma pessoa neste recorte” |
-| A63 Carregando mais N | app/templates/folha/_gestao_colunas.html:76-81; app/folha/views_gestao.py:185 | na escrita diferente, paginação de 50 por pedido, sem carregamento automático dos demais lotes |
-| A64 Ordem pior para melhor | app/folha/services/gestao_fechamento.py:83-84,165-169; app/ponto/services/fechamento_lista.py:138-143 | igual |
-| A65 Ordenar pelas 11 colunas | app/templates/folha/_gestao_colunas.html:63-67; app/folha/services/gestao_fechamento.py:146-169; app/folha/views_gestao.py:175-185 | na escrita diferente, 12 colunas, ordenação global no servidor pela URL, sem guardar a ordenação no navegador como antes |
-| A66 Redimensionar coluna e ajuste por duplo clique | app/templates/folha/gestao.html:53-66; app/templates/folha/_gestao_colunas.html:61; app/static/js/hasner-table.js:63-85,131-190 | na escrita diferente, mesmo mecanismo de largura, preferência em chave própria, larguras anteriormente gravadas não são reaproveitadas |
-| A67 ← Página | app/templates/folha/_gestao_colunas.html:77 | na escrita diferente, “Anterior” |
-| A68 Página N de N, N registros | app/templates/folha/_gestao_colunas.html:78 | na escrita diferente, “pessoas” |
-| A69 → Página | app/templates/folha/_gestao_colunas.html:79 | na escrita diferente, “Próxima” |
-| A70 Seletor de página | app/templates/folha/_gestao_colunas.html:3-7,80; app/folha/views_gestao.py:199 | igual |
-| A71 Selecione um colaborador | app/templates/folha/_gestao_colunas.html:12-17 | na escrita diferente, seta na linha, sem a frase de instrução do painel |
-| A72 Carregando... | app/templates/folha/gestao.html:9,36 | na escrita diferente, “Carregando…” |
-| A73 Nome da pessoa no painel | app/templates/folha/_gestao_colunas.html:11-17,51-54 | na escrita diferente, permanece na linha acima do detalhe |
-| A74 Empresa no painel | app/templates/folha/_gestao_colunas.html:17; app/templates/colaboradores/partials/_cabecalho_drawer.html:38 | na escrita diferente, empresa truncada na gaveta de cadastro, condicional à permissão, sem empresa no detalhe aberto pela seta |
-| A75 Posto no painel | app/templates/folha/_gestao_colunas.html:34,51-54; app/templates/colaboradores/partials/_cabecalho_drawer.html:39 | na escrita diferente, posto na linha acima do detalhe e na gaveta |
-| A76 Status no painel | app/templates/folha/_gestao_pessoa.html:25; app/folha/services/gestao_fechamento.py:107-114 | na escrita diferente, situação pela leitura gravada, antes turnos do objeto lido, exportado sem rótulo por x3(1) |
-| A77 Ver espelho, link direto | app/templates/folha/_gestao_pessoa.html:19-22; app/folha/views_gestao.py:232,357 | na escrita diferente, só aparece para gestor, pela guarda vigente do espelho |
-| A78 Perfil | app/templates/folha/_gestao_colunas.html:17; app/templates/colaboradores/partials/painel_colaborador.html:147-154 | na escrita diferente, via gaveta de cadastro |
-| A79 Trabalhadas no painel | app/templates/folha/_gestao_pessoa.html:33; app/folha/services/gestao_fechamento.py:107-114 | na escrita diferente, mensal gravado, item (3) |
-| A80 Noturnas no painel | app/templates/folha/_gestao_pessoa.html:34; app/folha/services/gestao_fechamento.py:107-114 | na escrita diferente, mensal gravado, item (3) |
-| A81 Extras no painel | app/templates/folha/_gestao_pessoa.html:35; app/folha/services/gestao_fechamento.py:107-114 | na escrita diferente, mensal gravado, item (3) |
-| A82 DSR no painel | app/templates/folha/_gestao_pessoa.html:36; app/folha/services/gestao_fechamento.py:107-114 | na escrita diferente, mensal gravado, item (3) |
-| A83 Banco H. | app/templates/folha/_gestao_pessoa.html:42; app/folha/services/gestao_fechamento.py:107-114 | na escrita diferente, Banco de horas, gravado, sem vermelho para saldo negativo |
-| A84 Turnos abertos | app/templates/folha/_gestao_pessoa.html:40; app/folha/services/gestao_fechamento.py:110-114 | na escrita diferente, gravado, sem etiqueta colorida no detalhe |
-| A85 Inconsistências | app/templates/folha/_gestao_pessoa.html:41; app/folha/services/gestao_fechamento.py:107-114 | na escrita diferente, gravado, sem etiqueta colorida |
-| A86 Aprovado em | app/templates/folha/_gestao_pessoa.html:26 | igual |
-| A87 Ausências, quantidade, data, tipo e status | app/templates/folha/_gestao_pessoa.html:46-48; app/folha/services/gestao_fechamento.py:119-120 | na escrita diferente, mostra inclusive zero e sem mensal, status em texto corrido |
-| A88 Justificativas, quantidade, data, tipo e status | app/templates/folha/_gestao_pessoa.html:49-51; app/folha/services/gestao_fechamento.py:121-122 | na escrita diferente, mostra inclusive zero e sem mensal, status em texto corrido |
-| A89 Resolva os N turnos abertos antes de aprovar | app/templates/folha/_gestao_pessoa.html:69-71; app/folha/services/gestao_fechamento.py:110,127-129 | na escrita diferente, aviso usa turnos gravados e só aparece onde o ato é oferecido, antes painel usava turnos online |
-| A90 Aprovar fechamento | app/templates/folha/_gestao_pessoa.html:61-75; app/folha/services/gestao_fechamento.py:123-129; app/ponto/views.py:1509-1564 | na escrita diferente, mesma porta, botão omitido em guardada e fora do escopo cadastral, desabilitado pelos turnos gravados, juiz da porta permanece online |
-| A91 Fechamento aprovado em data/hora | app/templates/folha/_gestao_pessoa.html:25-26 | na escrita diferente, “Situação Aprovado” e “Aprovado em”, sem caixa de confirmação verde |
-| A92 Nenhum dado calculado para este período | app/templates/folha/_gestao_pessoa.html:44 | igual |
-| A93 Recalcular → | app/folha/views_gestao.py:293; app/templates/ponto/partials/painel_fechamento.html:116; app/ponto/views.py:1256-1257 | a um clique em Mais > Tela anterior, item (5), o antigo link GET do detalhe não efetua recálculo |
-| A94 Selecionar visíveis | app/docs/CORTES.md:2962; app/templates/ponto/fechamento.html:147-150 | não vem, item (6) |
-| A95 N selecionados | app/docs/CORTES.md:2962; app/templates/ponto/fechamento.html:145-146 | não vem, item (6) |
-| A96 Aprovar selecionados | app/docs/CORTES.md:2962; app/templates/ponto/fechamento.html:151-165 | não vem, item (6) |
-| A97 Desde, data inicial da escala | app/templates/folha/_gestao_colunas.html:38 | igual |
-| A98 Folha/Exportação do menu preservando recorte | app/templates/folha/gestao.html:4-5,23-24; app/templates/base.html:259,346-356; app/folha/views.py:90-107,576-588 | igual, destino preserva competência com empresa selecionada |
-
-**Diferenças individuais**
-
-- A54 — leitura, rótulos com acentos corrigidos, nenhuma informação perdida. app/templates/folha/_gestao_pessoa.html:16.
-- A60 — leitura, perde etiqueta de exportado conforme x3(1). app/folha/services/gestao_fechamento.py:48-51.
-- A61 — gravação, perde confirmação prévia e possibilidade de reabrir pela tela nova quando guardada ou fora do escopo cadastral. app/templates/ponto/_fech_linha.html:61-68; app/templates/folha/_gestao_pessoa.html:61-75; app/folha/services/gestao_fechamento.py:125-129.
-- A62 — leitura, apenas texto alternativo equivalente. app/templates/folha/_gestao_colunas.html:58.
-- A63 — leitura, precisa mudar página manualmente. app/templates/folha/_gestao_colunas.html:76-81.
-- A65 — gravação de preferência local, perde armazenamento da preferência de ordenação, ganha ordenação global e coluna adicional. app/templates/folha/gestao.html:53-60; app/static/js/hasner-table.js:80-85,192-219; app/folha/views_gestao.py:175-185.
-- A66 — gravação de preferência local, precisa ajustar as larguras previamente personalizadas na tela anterior. app/templates/ponto/fechamento.html:261; app/templates/folha/_gestao_colunas.html:61; app/static/js/hasner-table.js:63-85.
-- A67 — leitura, seta vira “Anterior”. app/templates/folha/_gestao_colunas.html:77.
-- A68 — leitura, “registros” vira “pessoas”. app/templates/folha/_gestao_colunas.html:78.
-- A69 — leitura, seta vira “Próxima”. app/templates/folha/_gestao_colunas.html:79.
-- A71 — leitura, perde frase de orientação inicial. app/templates/ponto/fechamento.html:289-291; app/templates/folha/_gestao_colunas.html:12-17.
-- A72 — leitura, diferença de reticências, nenhuma perda informacional. app/templates/folha/gestao.html:36.
-- A73 — leitura, nome deixa de ser repetido no detalhe. app/templates/folha/_gestao_colunas.html:11-17,51-54.
-- A74 — leitura, perde empresa no detalhe inline, disponível na gaveta com permissão, nome abreviado. app/templates/ponto/partials/painel_fechamento.html:7; app/templates/folha/_gestao_colunas.html:17; app/templates/colaboradores/partials/_cabecalho_drawer.html:38.
-- A75 — leitura, posto permanece na linha, perde repetição no painel. app/templates/folha/_gestao_colunas.html:34,51-54.
-- A76 — leitura, perde turno online no julgamento da etiqueta, segue o mensal gravado e x3(1). app/ponto/views.py:1019; app/folha/services/gestao_fechamento.py:107-114.
-- A77 — leitura, link direto oculto para usuário que não é gestor. A antiga porta permite ao não gestor ler o próprio espelho. app/templates/folha/_gestao_pessoa.html:19-22; app/folha/views_gestao.py:357; app/ponto/views.py:116-128.
-- A78 — leitura, necessita passar primeiro pelo nome e gaveta de cadastro. app/templates/folha/_gestao_colunas.html:17; app/templates/colaboradores/partials/painel_colaborador.html:147-154.
-- A79 — leitura, perde apuração online das trabalhadas no painel, conforme item (3). app/ponto/views.py:1019; app/templates/folha/_gestao_pessoa.html:33.
-- A80 — leitura, perde apuração online das noturnas no painel, conforme item (3). app/ponto/views.py:1019; app/templates/folha/_gestao_pessoa.html:34.
-- A81 — leitura, perde apuração online das extras no painel, conforme item (3). app/ponto/views.py:1019; app/templates/folha/_gestao_pessoa.html:35.
-- A82 — leitura, perde apuração online do DSR no painel, conforme item (3). app/ponto/views.py:1019; app/templates/folha/_gestao_pessoa.html:36.
-- A83 — leitura, perde banco online e alerta vermelho de saldo negativo. app/templates/ponto/partials/painel_fechamento.html:36-38; app/templates/folha/_gestao_pessoa.html:42.
-- A84 — leitura, perde número online e destaque colorido no painel. app/templates/ponto/partials/painel_fechamento.html:39-40; app/templates/folha/_gestao_pessoa.html:40.
-- A85 — leitura, perde número online e destaque colorido. app/templates/ponto/partials/painel_fechamento.html:41-42; app/templates/folha/_gestao_pessoa.html:41.
-- A87 — leitura, perde destaque colorido por status, passa a ter contador zero mesmo sem mensal. app/templates/ponto/partials/painel_fechamento.html:27,49-60; app/templates/folha/_gestao_pessoa.html:46-48.
-- A88 — leitura, perde destaque colorido por status, passa a ter contador zero mesmo sem mensal. app/templates/ponto/partials/painel_fechamento.html:27,62-73; app/templates/folha/_gestao_pessoa.html:49-51.
-- A89 — leitura, aviso pode divergir da leitura online da porta. app/folha/services/gestao_fechamento.py:110; app/templates/folha/_gestao_pessoa.html:69-71; app/ponto/views.py:1528,1553-1561.
-- A90 — gravação, perde possibilidade de aprovar pela tela nova em guardada ou fora do escopo cadastral. Se gravado tem turno aberto e lido não tem, botão permanece desabilitado apesar de a porta poder aprovar. app/folha/services/gestao_fechamento.py:125-129; app/templates/folha/_gestao_pessoa.html:69-74; app/ponto/views.py:1509-1564.
-- A91 — leitura, perde apresentação verde de aprovação, permanece a data. app/templates/ponto/partials/painel_fechamento.html:107-110; app/templates/folha/_gestao_pessoa.html:25-26.
-
-**Gravação que exige atenção:** a guarda adicional dos atos alcança a competência 09/2026 exportada, conforme app/ponto/services/fechamento.py:39-45,1951-1963. Os atos antigos continuam aptos a gravar carimbos pelas portas existentes, app/ponto/services/fechamento.py:1664-1669,1694-1700. Os testes novos deliberadamente exigem a supressão dos atos pela Folha na guardada, app/folha/tests/test_gestao_atos.py:198-206,329-336. O item (4) do corte proíbe nova regra de aprovação e reabertura, app/docs/CORTES.md:2960,2966. Os testes foram somente lidos, execução [nao verificado].
-
-## 28/12 06:49 · sessao d529813a7114 · - · - · origem=Ronald (tmux)
-
-A01–A50 conferidos e enviados para consolidação. Classificação proposta de 10 iguais, 25 diferenças, 3 pela Tela anterior e 12 exclusões do item (6), sem `SUMIU` integral.
-
-Achados que merecem destaque:
-
-- A14 — a contagem de rescisões passou a depender da fotografia, enquanto a anterior consultava o universo vigente. `app/folha/retrato_folha.py:1090-1093`, `app/ponto/views.py:1243`.
-- A30 — o novo filtro inclui aprovados com turno aberto, enquanto o filtro oculto anterior consultava a etiqueta individual. Ocorrência em produção [nao verificado]. `app/folha/services/gestao_fechamento.py:32-43`, `app/templates/ponto/fechamento.html:300-313`.
-- A49–A50 — números e vereditos preservados, com redução dos textos explicativos dos indicadores. `app/templates/folha/_gestao_pessoa.html:5-14`, `app/templates/folha/_gestao_colunas.html:27-33`, `app/templates/ponto/_fech_linha.html:5-26`.
-
-_7903 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7906 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
