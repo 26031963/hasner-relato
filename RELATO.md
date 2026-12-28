@@ -19797,6 +19797,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**28/12 08:13:47 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:1f5c8719f7 (385 car., na trilha privada)
+
 **28/12 07:36:34 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:55a185b69c (668 car., na trilha privada)
 
 **28/12 06:53:57 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:1abfd582dc (261 car., na trilha privada)
@@ -26880,3 +26882,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 08:07 superado FOLHA-GESTAO-ETAPA-3 verif_v1/r.rc (08:06 rc=75): a prova não saiu verde; a leitura foi rearmada em verif_v1c, atrás de r_v1c
 - 08:08 superado FOLHA-GESTAO-ETAPA-3 r_v1c/r.rc (08:07 rc=1): erro meu, a pasta nasceu sem o remendo do item 18; nada rodou. Refeita em r_v1d
 - 08:08 superado FOLHA-GESTAO-ETAPA-3 verif_v1c/r.rc (08:07 rc=75): a leitura foi rearmada em verif_v1d, atrás de r_v1d
+- 08:12 CENTRAL-DE-ACAO-LISTA-F5: comboio c17 armado com o item 18 e só a cobrança da Central (bf1d98cf6). Os botões da Resolver saem deste comboio: o item (7) do RESOLVER-NADA-FALTA-2712-2020 proíbe botão novo que traga de volta a espera de 14 s, e hoje a lista leva de 11 a 21 s ao vivo, sem a tabela pronta da F4. As duas formas ficam prontas em cópia, com a F4 e sem ela, e a escolha vai ao topo depois da leitura
+- 08:13 superado CENTRAL-DE-ACAO-LISTA-F5 r_c17h/r.rc (08:13 rc=0): código certo verde (56 e 47 testes); parei os defeitos, iguais aos da r_v2ih, para dar a vez da pista à cobrança
