@@ -26799,3 +26799,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 06:38 colhido FOLHA-GESTAO-ETAPA-3 r_b7/r.rc (06:37 rc=0): caso de origem no navegador, 4 de 4 em 1366 e 1920 e nas duas cascas; os 4 defeitos pegos. Faltam a r_e4 (blocos 1 a 6, 58 defeitos), a leitura e a tabela da comparação
 - 06:39 colhido FOLHA-GESTAO-ETAPA-3 r_e4/r.rc (06:20 rc=1): vizinhos 2.203 verdes; folha com 3 testes para trás dos blocos 4 e 5 (o led virou link, a pergunta de frescor sai em lote, função nova no registro). Acertados em 1ccff5778 (folha-e3-b8), sem linha de produto; r_e4b na pista
 - 06:39 superado FOLHA-GESTAO-ETAPA-3 verif_e4/r.rc (06:20 rc=75): esperava a r_e4; verif_e4b armada atrás da r_e4b
+- 06:44 colhido CENTRAL-DE-ACAO-LISTA-F5 laco_v2b/r.rc (06:41 rc=0): continua; Cobrar todos e Regularizar batidas ficam. A volta 2, a última, em três lotes e dois pousos: a cobrança sobe primeiro, sozinha
+- 06:44 colhido PILHA-DA-BATIDA-RECALCULO-INLINE r_l123h/r.rc (06:41 rc=0): fatia 1 em 9d3303053, código certo verde e os 50 defeitos pegos; verif_f1h lendo. Falta o número medido (medida_f1, a partir das 07:45)
+- 06:44 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: volta 2, lote 1 (cobrança, construtor_v2a) e lote 2 (hora escrita na conversa, construtor_v2b) -> Codex; lote 3 (validação, conversa, perguntas) sobre o lote 1
