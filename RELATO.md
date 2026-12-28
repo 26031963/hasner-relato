@@ -19797,6 +19797,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**28/12 08:38:29 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:5ffbd6d7ec (2195 car., na trilha privada)
+
 **28/12 08:13:47 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:1f5c8719f7 (385 car., na trilha privada)
 
 **28/12 07:36:34 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:55a185b69c (668 car., na trilha privada)
@@ -26890,3 +26892,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 08:21 colhido CENTRAL-DE-ACAO-LISTA-F5 r_meio/r.rc (08:19 rc=1): 314 de 316; a única queda, nas duas formas, é do teste do navegador, que não estava pronto para a cobrança que grava a reserva antes do envio. O acerto já existia na junção dos botões e faltava no primeiro pouso; levado para lá em c90a0557f, só teste, produto igual a bf1d98cf6
 - 08:21 CENTRAL-DE-ACAO-LISTA-F5: r_p1 e dois_clientes_p1, do commit antigo, parados por mim antes do veredito e refeitos em r_p1b e dois_clientes_p1b; comboio c17 rearmado sobre c90a0557f
 - 08:32 colhido CENTRAL-DE-ACAO-LISTA-F5 r_c17/r.rc (08:32 rc=0): a junção dos botões sem a tabela pronta passou no app chamados inteiro, 7.515 testes verdes, mais 287 da obra; faltam o caso de origem no navegador (r_n1) e a leitura da volta 2
+- 08:39 colhido FOLHA-GESTAO-ETAPA-3 r_v1d/r.rc (08:39 rc=0): parcial, parada por mim para a Resolver passar na frente; código certo verde (184 testes) e um defeito escapou: a pessoa de outra empresa mostraria competência guardada sem ser. O código está certo; o teste foi fortalecido em 425afd1a7 e o resto dos defeitos roda na r_v1e, depois da r_v2inu
+- 08:40 colhido PILHA-DA-BATIDA-RECALCULO-INLINE medida_f1/r.rc (08:39 rc=0): tempo medido na sombra, 27 batidas da rajada das 07:00, 3 rodadas de cada jeito, 0 erro e resultado final igual nos dois. A batida responde em 1,1 s na mediana, contra 2,5 a 2,9 s hoje; o pior cai de 12,0 para 5,1 s. A conta do mês chega em 30 s na mediana e 72,6 s no pior caso; o contrato estimava perto de 20 s
+- 08:40 DESPACHO PILHA-DA-BATIDA-RECALCULO-INLINE: causa_espera -> Codex leitura com sonda de produção: por que a conta espera 30 s, os 620 eventos de 16 pessoas que nunca saem da fila em produção, e o menor conserto dentro do contrato
